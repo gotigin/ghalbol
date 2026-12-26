@@ -460,6 +460,12 @@ background_limited	Para economizar bateria, seu celular pode parar o Ghal Bol en
 background_maker	Seu celular ainda para o Ghal Bol enquanto a tela está apagada. Muitos celulares têm uma segunda configuração para isso.\n\nEncontre o Ghal Bol na próxima página e permita que ele inicie sozinho e funcione em segundo plano.
 background_free	Seu celular deixa o Ghal Bol funcionar com a tela apagada. Mensagens e chamadas podem chegar até você.
 background_open	Abrir as configurações do celular
+allow_title	Seu celular não permite isto
+allow_notices	Notificações
+allow_lock_screen	Chamadas na tela de bloqueio
+allow_microphone	Microfone
+allow_camera	Câmera
+background_switch	Se a chave nessa página já estiver ativada, isso não basta: toque nas palavras ao lado e escolha o uso sem limites.
 
 # ——— Your turn ———
 filter_all	Todas

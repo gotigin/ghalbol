@@ -460,6 +460,12 @@ background_limited	ባትሪ ለመቆጠብ ስልክዎ ማያ ገጹ ሲጠ�
 background_maker	ስልክዎ ማያ ገጹ ሲጠፋ አሁንም Ghal Bolን ያቆማል። ብዙ ስልኮች ለዚህ ሁለተኛ ቅንብር አላቸው።\n\nበሚቀጥለው ገጽ ላይ Ghal Bolን ይፈልጉና በራሱ እንዲጀምር እና ከበስተጀርባ እንዲሠራ ይፍቀዱ።
 background_free	ስልክዎ ማያ ገጹ ጠፍቶ Ghal Bol እንዲሠራ ይፈቅዳል። መልዕክቶችና ጥሪዎች ሊደርሱዎት ይችላሉ።
 background_open	የስልክ ቅንብሮችን ክፈት
+allow_title	ስልክዎ ይህን አይፈቅድም
+allow_notices	ማሳወቂያዎች
+allow_lock_screen	በመቆለፊያ ማያ ገጽ ላይ ጥሪዎች
+allow_microphone	ማይክሮፎን
+allow_camera	ካሜራ
+background_switch	በዚያ ገጽ ላይ ያለው ማብሪያ አስቀድሞ በርቶ ከሆነ በቂ አይደለም፦ ከጎኑ ያሉትን ቃላት ነክተው ያለ ገደብ መጠቀምን ይምረጡ።
 
 # ——— Your turn ———
 filter_all	ሁሉም

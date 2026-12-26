@@ -460,6 +460,12 @@ background_limited	Zaradi varčevanja z baterijo lahko telefon ustavi Ghal Bol, 
 background_maker	Telefon Ghal Bol pri izklopljenem zaslonu še vedno ustavlja. Mnogi telefoni imajo za to drugo nastavitev.\n\nNa naslednji strani poiščite Ghal Bol in mu dovolite, da se sam zažene in deluje v ozadju.
 background_free	Telefon pusti, da Ghal Bol deluje tudi pri izklopljenem zaslonu. Sporočila in klici vas lahko dosežejo.
 background_open	Odpri nastavitve telefona
+allow_title	Vaš telefon tega ne dovoli
+allow_notices	Obvestila
+allow_lock_screen	Klici na zaklenjenem zaslonu
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Če je stikalo na tisti strani že vklopljeno, to ni dovolj: tapnite besede ob njem in izberite uporabo brez omejitev.
 
 # ——— Your turn ———
 filter_all	Vsi

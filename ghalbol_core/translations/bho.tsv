@@ -438,6 +438,12 @@ background_limited	बैटरी बचावे खातिर, स्क्
 background_maker	स्क्रीन बंद रहला पर राउर फोन अबहियो Ghal Bol के रोकेला। बहुते फोन में एकरा खातिर दोसर सेटिंग होला।\n\nअगिला पन्ना पर Ghal Bol खोजीं आ ओकरा अपने से चालू होखे आ पीछे चलत रहे दीं।
 background_free	स्क्रीन बंद रहला पर राउर फोन Ghal Bol के चले देला। संदेश आ कॉल रउरा तक पहुँच सकेला।
 background_open	फोन के सेटिंग खोलीं
+allow_title	रउआ फोन एकर अनुमति नइखे देत
+allow_notices	सूचना
+allow_lock_screen	लॉक स्क्रीन पर कॉल
+allow_microphone	माइक
+allow_camera	कैमरा
+background_switch	ओह पन्ना पर स्विच पहिले से चालू होखे तबो काफी नइखे: बगल के शब्दन पर दबाईं आ बिना रोक-टोक इस्तेमाल चुनीं।
 
 # ——— Your turn ———
 filter_all	सब

@@ -438,6 +438,12 @@ background_limited	Untuk menjimatkan bateri, telefon anda mungkin menghentikan G
 background_maker	Telefon anda masih menghentikan Ghal Bol semasa skrin padam. Banyak telefon mempunyai tetapan kedua untuk ini.\n\nCari Ghal Bol pada halaman seterusnya dan benarkan ia bermula sendiri dan berjalan di latar belakang.
 background_free	Telefon anda membenarkan Ghal Bol berjalan semasa skrin padam. Mesej dan panggilan boleh sampai kepada anda.
 background_open	Buka tetapan telefon
+allow_title	Telefon anda tidak membenarkan ini
+allow_notices	Pemberitahuan
+allow_lock_screen	Panggilan pada skrin kunci
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Jika suis di halaman itu sudah dihidupkan, itu belum mencukupi: ketik perkataan di sebelahnya dan pilih penggunaan tanpa had.
 
 # ——— Your turn ———
 filter_all	Semua

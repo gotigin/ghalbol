@@ -460,6 +460,12 @@ background_limited	Oñongatu hag̃ua batería, ne pumbyry ikatu omombyta Ghal Bo
 background_maker	Ne pumbyry gueteri omombyta Ghal Bol mba'erechaha ogue jave. Heta pumbyry oguereko mokõiha ñemboheko upevarã.\n\nEheka Ghal Bol pe kuatiarogue oúvape ha eheja toñepyrũ ijehegui ha tomba'apo tapykuépe.
 background_free	Ne pumbyry oheja Ghal Bol omba'apo mba'erechaha ogue jave. Marandu ha ñehenói ikatu oguahẽ ndéve.
 background_open	Eipe'a pumbyry ñemboheko
+allow_title	Ne pumbyry ndohejái ko'ã mba'e
+allow_notices	Marandu'i
+allow_lock_screen	Ñehenói mba'erechaha oñembotýva ári
+allow_microphone	Ñe'ẽjokoha
+allow_camera	Ta'ãnganohẽha
+background_switch	Pe kuatiaroguépe pe mbogueha oñemyendýma jepe, nda'éi upévante: ejopy ñe'ẽ ijykérepe oĩva ha eiporavo jeporu jokoha'ỹre.
 
 # ——— Your turn ———
 filter_all	Opavave

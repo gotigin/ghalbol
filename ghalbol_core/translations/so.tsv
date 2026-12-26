@@ -460,6 +460,12 @@ background_limited	Si uu batariga u badbaadiyo, taleefankaagu wuxuu joojin karaa
 background_maker	Taleefankaagu weli wuu joojiyaa Ghal Bol marka shaashaddu damantahay. Taleefanno badan ayaa arrintan u leh dejin labaad.\n\nKa raadi Ghal Bol bogga xiga oo u oggolow inuu iskiis u bilaabmo oo gadaal ka shaqeeyo.
 background_free	Taleefankaagu wuxuu u oggol yahay Ghal Bol inuu shaqeeyo marka shaashaddu damantahay. Fariimaha iyo wicitaannadu way ku soo gaari karaan.
 background_open	Fur dejinta taleefanka
+allow_title	Taleefankaagu ma oggola tan
+allow_notices	Ogeysiisyada
+allow_lock_screen	Wicitaannada shaashadda qufulka
+allow_microphone	Makarafoon
+allow_camera	Kaamirada
+background_switch	Haddii furaha boggaas uu horeba u shidan yahay, taasi kuma filna: taabo erayada agtiisa ku yaal oo dooro isticmaal aan xad lahayn.
 
 # ——— Your turn ———
 filter_all	Dhammaan

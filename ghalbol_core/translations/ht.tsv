@@ -460,6 +460,12 @@ background_limited	Pou ekonomize batri, telefòn ou ka kanpe Ghal Bol pandan ekr
 background_maker	Telefòn ou toujou kanpe Ghal Bol pandan ekran an etenn. Anpil telefòn gen yon dezyèm paramèt pou sa.\n\nChèche Ghal Bol nan pwochen paj la epi kite l kòmanse poukont li ak travay an aryèplan.
 background_free	Telefòn ou kite Ghal Bol mache pandan ekran an etenn. Mesaj ak apèl ka rive jwenn ou.
 background_open	Louvri paramèt telefòn nan
+allow_title	Telefòn ou pa pèmèt sa
+allow_notices	Notifikasyon
+allow_lock_screen	Apèl sou ekran ki bloke a
+allow_microphone	Mikwo
+allow_camera	Kamera
+background_switch	Si bouton ki sou paj sa a deja limen, sa pa sifi: tape sou mo ki bò kote l yo epi chwazi itilizasyon san limit.
 
 # ——— Your turn ———
 filter_all	Tout

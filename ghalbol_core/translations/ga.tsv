@@ -438,6 +438,12 @@ background_limited	Chun ceallraí a shábháil, d'fhéadfadh do ghuthán Ghal Bo
 background_maker	Stopann do ghuthán Ghal Bol fós agus an scáileán múchta. Tá an dara socrú chuige seo ar go leor guthán.\n\nAimsigh Ghal Bol ar an gcéad leathanach eile agus lig dó tosú leis féin agus rith sa chúlra.
 background_free	Ligeann do ghuthán do Ghal Bol rith agus an scáileán múchta. Is féidir le teachtaireachtaí agus glaonna tú a shroicheadh.
 background_open	Oscail socruithe an ghutháin
+allow_title	Ní cheadaíonn do ghuthán é seo
+allow_notices	Fógraí
+allow_lock_screen	Glaonna ar an scáileán glasála
+allow_microphone	Micreafón
+allow_camera	Ceamara
+background_switch	Má tá an lasc ar an leathanach sin ar siúl cheana, ní leor é sin: tapáil na focail in aice leis agus roghnaigh úsáid gan teorainn.
 
 # ——— Your turn ———
 filter_all	Gach ceann

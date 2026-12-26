@@ -438,6 +438,12 @@ background_limited	I arbed batri, gall eich ffôn stopio Ghal Bol tra bo'r sgrin
 background_maker	Mae eich ffôn yn dal i stopio Ghal Bol tra bo'r sgrin i ffwrdd. Mae gan lawer o ffonau ail osodiad ar gyfer hyn.\n\nDewch o hyd i Ghal Bol ar y dudalen nesaf a gadewch iddo gychwyn ei hun a rhedeg yn y cefndir.
 background_free	Mae eich ffôn yn gadael i Ghal Bol redeg tra bo'r sgrin i ffwrdd. Gall negeseuon a galwadau eich cyrraedd.
 background_open	Agor gosodiadau'r ffôn
+allow_title	Nid yw eich ffôn yn caniatáu hyn
+allow_notices	Hysbysiadau
+allow_lock_screen	Galwadau ar y sgrin glo
+allow_microphone	Meicroffon
+allow_camera	Camera
+background_switch	Os yw'r switsh ar y dudalen honno ymlaen yn barod, nid yw hynny'n ddigon: tapiwch y geiriau wrth ei ymyl a dewiswch ddefnydd heb gyfyngiadau.
 
 # ——— Your turn ———
 filter_all	Pob un

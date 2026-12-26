@@ -39,7 +39,7 @@ mod pane_divider;
 use std::collections::HashMap;
 use makepad_widgets::*;
 
-use ghalbol_core::host::{self, UnlockedSession};
+use ghalbol_core::host::{self, MissingPermissions, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
 use app_voice_note::VoiceNotes;
@@ -235,6 +235,15 @@ pub struct App {
     /// When the app came back: a pause is noticed up to two seconds later.
     #[rust]
     look_at_background_at: Option<std::time::Instant>,
+    /// Android's question about notices is open.
+    #[rust]
+    asking_notices: bool,
+    /// Notices are answered: look whether something is missing to be reached.
+    #[rust]
+    look_at_permissions: bool,
+    /// What the page "allow" is about.
+    #[rust]
+    allow: MissingPermissions,
     /// Account file chosen to open, before its password is given.
     #[rust]
     account_file: Option<Vec<u8>>,
@@ -651,6 +660,7 @@ impl App {
                 self.look_at_microphone(cx);
                 self.look_at_copies_again(cx);
                 self.look_at_background_again(cx);
+                self.look_at_permissions_again(cx);
                 if let Some(url) = host::take_view_invite() {
                     if self.session.is_some() && !self.ui_locked && !self.only_chat {
                         self.ask_to_join(cx, &url);

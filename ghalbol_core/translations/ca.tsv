@@ -438,6 +438,12 @@ background_limited	Per estalviar bateria, el telèfon pot aturar Ghal Bol mentre
 background_maker	El telèfon encara atura Ghal Bol mentre la pantalla està apagada. Molts telèfons tenen un segon ajust per a això.\n\nBusca Ghal Bol a la pàgina següent i permet que s'iniciï sol i que funcioni en segon pla.
 background_free	El telèfon deixa que Ghal Bol funcioni amb la pantalla apagada. Els missatges i les trucades et poden arribar.
 background_open	Obre la configuració del telèfon
+allow_title	El telèfon no ho permet
+allow_notices	Notificacions
+allow_lock_screen	Trucades a la pantalla de bloqueig
+allow_microphone	Micròfon
+allow_camera	Càmera
+background_switch	Si l'interruptor d'aquella pàgina ja està activat, no n'hi ha prou: toqueu les paraules del costat i trieu l'ús sense límits.
 
 # ——— Your turn ———
 filter_all	Tots

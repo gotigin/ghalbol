@@ -3,7 +3,7 @@
 //! The pictures themselves live in `call_stage.rs`.
 use std::time::{Duration, Instant};
 
-use ghalbol_core::host::{self, CallPhase, CallView};
+use ghalbol_core::host::{self, CallPhase, CallView, MissingPermissions};
 use makepad_widgets::*;
 
 use crate::App;
@@ -26,7 +26,8 @@ pub(crate) enum AfterQuestion {
     Dial { peer: String, video: bool },
     /// The call that was tapped: another one may have come in meanwhile.
     Accept { call_id: String },
-    CallCamera { call_id: String },
+    /// In that call, asked at this time.
+    CallCamera { call_id: String, at: Instant },
     /// Asked again during a call, at this time.
     Microphone(Instant),
     Scan,
@@ -540,7 +541,7 @@ impl App {
             if view.video && view.camera_on {
                 let done = host::set_call_camera_enabled(false);
                 self.after_call_button(cx, done);
-            } else if !self.ask_first(false, true, AfterQuestion::CallCamera { call_id }) {
+            } else if !self.ask_first(false, true, AfterQuestion::CallCamera { call_id, at: Instant::now() }) {
                 self.call_camera_on(cx);
             }
         }
@@ -583,9 +584,14 @@ impl App {
     }
 
     /// Go on whatever was allowed: without a microphone or camera the call still brings the
-    /// other person's sound and picture, and a scan says that it has no camera.
+    /// other person's sound and picture. What cannot go on says what is missing.
     pub(crate) fn question_answered(&mut self, cx: &mut Cx) {
+        if std::mem::take(&mut self.asking_notices) {
+            self.look_at_permissions = true;
+        }
         self.look_at_microphone(cx);
+        self.sync_allow_row(cx);
+        let missing = MissingPermissions::now();
         self.read_call();
         let same = |id: &str| self.call_open && self.call.view.call_id == id;
         match self.after_question.take() {
@@ -593,14 +599,33 @@ impl App {
                 self.dial_now(cx, &peer, video)
             }
             Some(AfterQuestion::Accept { call_id }) if same(&call_id) => self.accept_call(cx),
-            Some(AfterQuestion::CallCamera { call_id }) if same(&call_id) => self.call_camera_on(cx),
+            Some(AfterQuestion::CallCamera { call_id, at }) if same(&call_id) => {
+                if !missing.has(MissingPermissions::CAMERA) {
+                    self.call_camera_on(cx);
+                } else if at.elapsed() < NOBODY_ANSWERS_SOONER {
+                    host::open_app_settings();
+                } else {
+                    self.show_call_error(
+                        cx,
+                        format!("{}: {}", i18n::tr("allow_title"), i18n::tr("allow_camera")),
+                    );
+                }
+            }
             Some(AfterQuestion::Microphone(at)) => {
                 if self.call.mic_refused && at.elapsed() < NOBODY_ANSWERS_SOONER {
                     host::open_app_settings();
                 }
             }
             Some(AfterQuestion::Scan) if self.page == "scan" => {
+                if missing.has(MissingPermissions::CAMERA) {
+                    self.end_qr_scan_ui();
+                    self.open_allow_page(cx, MissingPermissions::CAMERA);
+                    return;
+                }
                 self.show_scan(cx, host::start_qr_scan())
+            }
+            Some(AfterQuestion::VoiceNote) if missing.has(MissingPermissions::MICROPHONE) => {
+                self.open_allow_page(cx, MissingPermissions::MICROPHONE);
             }
             // The call ended or the page was closed meanwhile. A voice note starts with a new
             // press, because the finger has left the button.

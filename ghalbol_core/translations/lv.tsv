@@ -438,6 +438,12 @@ background_limited	Lai taupītu akumulatoru, tālrunis var apturēt Ghal Bol, ka
 background_maker	Tālrunis joprojām aptur Ghal Bol, kamēr ekrāns ir izslēgts. Daudzos tālruņos tam ir otrs iestatījums.\n\nAtrodiet Ghal Bol nākamajā lapā un ļaujiet tai pašai startēt un darboties fonā.
 background_free	Tālrunis ļauj Ghal Bol darboties, kad ekrāns ir izslēgts. Ziņas un zvani var jūs sasniegt.
 background_open	Atvērt tālruņa iestatījumus
+allow_title	Jūsu tālrunis to neatļauj
+allow_notices	Paziņojumi
+allow_lock_screen	Zvani bloķēšanas ekrānā
+allow_microphone	Mikrofons
+allow_camera	Kamera
+background_switch	Ja slēdzis tajā lapā jau ir ieslēgts, ar to nepietiek: pieskarieties vārdiem blakus un izvēlieties lietošanu bez ierobežojumiem.
 
 # ——— Your turn ———
 filter_all	Visas

@@ -460,6 +460,12 @@ background_limited	為了省電，手機可能會在螢幕關閉時停止 Ghal B
 background_maker	手機在螢幕關閉時仍會停止 Ghal Bol。許多手機對此還有第二項設定。\n\n請在下一頁找到 Ghal Bol，允許它自行啟動並在背景執行。
 background_free	手機允許 Ghal Bol 在螢幕關閉時執行。訊息和來電可以送達。
 background_open	開啟手機設定
+allow_title	您的手機不允許以下功能
+allow_notices	通知
+allow_lock_screen	鎖定畫面上的來電
+allow_microphone	麥克風
+allow_camera	相機
+background_switch	即使該頁面上的開關已經打開，仍然不夠：請點按旁邊的文字，然後選擇無限制使用。
 
 # ——— Your turn ———
 filter_all	全部

@@ -460,6 +460,12 @@ background_limited	Aby oszczędzać baterię, telefon może zatrzymywać Ghal Bo
 background_maker	Telefon nadal zatrzymuje Ghal Bol, gdy ekran jest wyłączony. Wiele telefonów ma do tego drugie ustawienie.\n\nZnajdź Ghal Bol na następnej stronie i pozwól mu uruchamiać się samemu i działać w tle.
 background_free	Telefon pozwala Ghal Bol działać przy wyłączonym ekranie. Wiadomości i połączenia mogą do Ciebie dotrzeć.
 background_open	Otwórz ustawienia telefonu
+allow_title	Telefon na to nie pozwala
+allow_notices	Powiadomienia
+allow_lock_screen	Połączenia na ekranie blokady
+allow_microphone	Mikrofon
+allow_camera	Aparat
+background_switch	Jeśli przełącznik na tej stronie jest już włączony, to nie wystarczy: dotknij słów obok niego i wybierz używanie bez ograniczeń.
 
 # ——— Your turn ———
 filter_all	Wszystkie

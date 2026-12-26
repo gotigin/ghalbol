@@ -460,6 +460,12 @@ background_limited	Bateriata waqaychanapaq, pantalla wañusqa kaptin telefonoyki
 background_maker	Telefonoyki pantalla wañusqa kaptin Ghal Bol nisqata sayachichkanraqmi. Achka telefonokuna chaypaq iskay kaq churanata hap'in.\n\nQatiq p'anqapi Ghal Bol nisqata maskhay, hinaspa kikillanmanta qallarichun, qhipapipas llamk'achun.
 background_free	Telefonoyki pantalla wañusqa kaptinpas Ghal Bol llamk'ananta saqin. Willakuykuna, waqyaykunapas chayamusunkiman.
 background_open	Telefonop churanankunata kichay
+allow_title	Telefonoyki kayta mana saqinchu
+allow_notices	Willakuykuna
+allow_lock_screen	Wichqasqa pantallapi waqyaykuna
+allow_microphone	Micrófono
+allow_camera	Kamara
+background_switch	Chay p'anqapi botón ña hap'ichisqa kaptinpas manam aypanchu: waqtanpi kaq simikunata ñit'iy, hinaspa mana hark'asqa llamk'achiyta akllay.
 
 # ——— Your turn ———
 filter_all	Llapan

@@ -460,6 +460,12 @@ background_limited	Ukuze yonge ibhethri, ifoni yakho ingase imise i-Ghal Bol uma
 background_maker	Ifoni yakho isalokhu imisa i-Ghal Bol uma isikrini sicishiwe. Amafoni amaningi anesilungiselelo sesibili salokhu.\n\nThola i-Ghal Bol ekhasini elilandelayo uyivumele iziqalele futhi isebenze ngemuva.
 background_free	Ifoni yakho ivumela i-Ghal Bol isebenze uma isikrini sicishiwe. Imilayezo namakholi kungafika kuwe.
 background_open	Vula izilungiselelo zefoni
+allow_title	Ifoni yakho ayikuvumeli lokhu
+allow_notices	Izaziso
+allow_lock_screen	Izingcingo esikrinini esikhiyiwe
+allow_microphone	Imakrofoni
+allow_camera	Ikhamera
+background_switch	Uma iswishi ekulelo khasi isivele ivuliwe, lokho akwanele: thepha amagama aseceleni kwayo bese ukhetha ukusebenzisa ngaphandle kwemikhawulo.
 
 # ——— Your turn ———
 filter_all	Zonke

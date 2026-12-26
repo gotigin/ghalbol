@@ -460,6 +460,12 @@ background_limited	Për të kursyer baterinë, telefoni mund ta ndalë Ghal Bol 
 background_maker	Telefoni ende e ndal Ghal Bol ndërsa ekrani është i fikur. Shumë telefona kanë një cilësim të dytë për këtë.\n\nGjej Ghal Bol në faqen tjetër dhe lejoje të nisë vetë dhe të punojë në sfond.
 background_free	Telefoni e lë Ghal Bol të punojë me ekran të fikur. Mesazhet dhe thirrjet mund të të arrijnë.
 background_open	Hap cilësimet e telefonit
+allow_title	Telefoni juaj nuk e lejon këtë
+allow_notices	Njoftimet
+allow_lock_screen	Thirrjet në ekranin e kyçjes
+allow_microphone	Mikrofoni
+allow_camera	Kamera
+background_switch	Nëse çelësi në atë faqe është tashmë i ndezur, kjo nuk mjafton: prekni fjalët pranë tij dhe zgjidhni përdorimin pa kufizime.
 
 # ——— Your turn ———
 filter_all	Të gjitha

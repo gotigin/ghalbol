@@ -461,6 +461,12 @@ background_limited	To save battery, your phone may stop Ghal Bol while the scree
 background_maker	Your phone still stops Ghal Bol while the screen is off. Many phones have a second setting for this.\n\nFind Ghal Bol on the next page and allow it to start by itself and to run in the background.
 background_free	Your phone lets Ghal Bol run while the screen is off. Messages and calls can reach you.
 background_open	Open phone settings
+allow_title	Your phone does not allow this
+allow_notices	Notifications
+allow_lock_screen	Calls on the lock screen
+allow_microphone	Microphone
+allow_camera	Camera
+background_switch	If a switch on that page is already on, that is not enough: tap the words beside it and choose use without limits.
 
 # ——— Which chats the list shows ———
 filter_all	All

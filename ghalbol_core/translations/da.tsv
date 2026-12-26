@@ -460,6 +460,12 @@ background_limited	For at spare batteri kan din telefon stoppe Ghal Bol, mens sk
 background_maker	Din telefon stopper stadig Ghal Bol, mens skærmen er slukket. Mange telefoner har en anden indstilling til det.\n\nFind Ghal Bol på næste side, og tillad, at appen starter af sig selv og kører i baggrunden.
 background_free	Din telefon lader Ghal Bol køre, mens skærmen er slukket. Beskeder og opkald kan nå frem til dig.
 background_open	Åbn telefonens indstillinger
+allow_title	Din telefon tillader ikke dette
+allow_notices	Notifikationer
+allow_lock_screen	Opkald på låseskærmen
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Hvis kontakten på den side allerede er slået til, er det ikke nok: tryk på ordene ved siden af, og vælg brug uden begrænsninger.
 
 # ——— Your turn ———
 filter_all	Alle

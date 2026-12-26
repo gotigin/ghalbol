@@ -460,6 +460,12 @@ background_limited	Ban pynneh ia ka battery, ka phone jong phi ka lah ban pynsan
 background_maker	Ka phone jong phi ka dang pynsangeh ia ka Ghal Bol haba lip ka screen. Bun ki phone ki don ka setting kaba ar na ka bynta kane.\n\nWad ia ka Ghal Bol ha ka page kaba bud bad ai ba kan sdang hi bad kan trei ha ka background.
 background_free	Ka phone jong phi ka ai ba ka Ghal Bol kan trei wat haba lip ka screen. Ki jingthoh bad ki khot ki lah ban poi sha phi.
 background_open	Plie ia ki jingpynbeit ka phone
+allow_title	Ka phone jong phi kam shah ia kane
+allow_notices	Ki jingpyntip
+allow_lock_screen	Ki khot ha ka lock screen
+allow_microphone	Mic
+allow_camera	Kamera
+background_switch	Lada ka switch ha kata ka page ka la on lypa, kam pat biang: nion ia ki kyntien harud jong ka bad jied ban pyndonkam khlem jingkhang.
 
 # ——— Your turn ———
 filter_all	Baroh

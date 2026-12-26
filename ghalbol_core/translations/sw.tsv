@@ -460,6 +460,12 @@ background_limited	Ili kuokoa betri, simu yako inaweza kusimamisha Ghal Bol waka
 background_maker	Simu yako bado inasimamisha Ghal Bol wakati skrini imezimwa. Simu nyingi zina mpangilio wa pili kwa hili.\n\nTafuta Ghal Bol kwenye ukurasa unaofuata na uiruhusu ijianzishe yenyewe na ifanye kazi chinichini.
 background_free	Simu yako inaruhusu Ghal Bol ifanye kazi wakati skrini imezimwa. Ujumbe na simu zinaweza kukufikia.
 background_open	Fungua mipangilio ya simu
+allow_title	Simu yako hairuhusu hili
+allow_notices	Arifa
+allow_lock_screen	Simu kwenye skrini iliyofungwa
+allow_microphone	Maikrofoni
+allow_camera	Kamera
+background_switch	Ikiwa swichi kwenye ukurasa huo tayari imewashwa, hiyo haitoshi: gusa maneno yaliyo kando yake na uchague matumizi bila kikomo.
 
 # ——— Your turn ———
 filter_all	Zote

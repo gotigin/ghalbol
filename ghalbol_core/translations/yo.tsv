@@ -460,6 +460,12 @@ background_limited	Láti fi agbára bátìrì pamọ́, fóònù rẹ lè dá Gh
 background_maker	Fóònù rẹ ṣì ń dá Ghal Bol dúró nígbà tí ojú ẹ̀rọ bá kú. Ọ̀pọ̀ fóònù ní ètò kejì fún èyí.\n\nWá Ghal Bol ní ojú ìwé tó kàn, kí o sì jẹ́ kó máa bẹ̀rẹ̀ fúnra rẹ̀ kó sì máa ṣiṣẹ́ ní ẹ̀yìn.
 background_free	Fóònù rẹ ń jẹ́ kí Ghal Bol ṣiṣẹ́ nígbà tí ojú ẹ̀rọ bá kú. Àtẹ̀jíṣẹ́ àti ìpè lè dé ọ̀dọ̀ rẹ.
 background_open	Ṣí ètò fóònù
+allow_title	Fóònù rẹ kò gba èyí láyè
+allow_notices	Ìfitónilétí
+allow_lock_screen	Ìpè lórí ojú ẹ̀rọ títìpa
+allow_microphone	Máíkì
+allow_camera	Kámẹ́rà
+background_switch	Bí bọ́tìnì ojú ìwé yẹn bá ti wà ní títàn, ìyẹn kò tó: tẹ àwọn ọ̀rọ̀ tó wà lẹ́gbẹ̀ẹ́ rẹ̀, kí o sì yan lílò láìsí ìdíwọ́.
 
 # ——— Your turn ———
 filter_all	Gbogbo

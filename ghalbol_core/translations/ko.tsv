@@ -460,6 +460,12 @@ background_limited	배터리를 아끼려고 화면이 꺼져 있는 동안 휴�
 background_maker	화면이 꺼져 있는 동안 휴대전화가 여전히 Ghal Bol을 중지합니다. 많은 휴대전화에는 이를 위한 두 번째 설정이 있습니다.\n\n다음 페이지에서 Ghal Bol을 찾아 스스로 시작하고 백그라운드에서 실행되도록 허용하세요.
 background_free	화면이 꺼져 있어도 Ghal Bol이 실행됩니다. 메시지와 전화를 받을 수 있습니다.
 background_open	휴대전화 설정 열기
+allow_title	휴대전화에서 허용되지 않은 항목
+allow_notices	알림
+allow_lock_screen	잠금 화면의 전화
+allow_microphone	마이크
+allow_camera	카메라
+background_switch	그 페이지의 스위치가 이미 켜져 있어도 충분하지 않습니다. 옆에 있는 글자를 누르고 제한 없는 사용을 선택하세요.
 
 # ——— Your turn ———
 filter_all	전체

@@ -215,19 +215,92 @@ public final class GhalbolCallActivity extends Activity {
 
     // ---- What the app may do ----
 
-    /** Notices, once somebody is signed in. Without them a call cannot show on a locked phone. */
-    public static void askNotices(final Activity activity) {
+    /** What {@link #missing} counts. The same bits are in host/identity.rs. */
+    private static final int NOTICES = 1;
+    private static final int LOCK_SCREEN = 2;
+    private static final int MICROPHONE = 4;
+    private static final int CAMERA = 8;
+
+    /**
+     * Ask for notices, once somebody is signed in. Without them a call cannot show on a locked
+     * phone. False when there is nothing to ask; otherwise as {@link #askMedia}.
+     */
+    public static boolean askNotices(final Activity activity) {
+        final String notices = "android.permission.POST_NOTIFICATIONS";
+        if (Build.VERSION.SDK_INT < 33 || allowed(activity, notices)) {
+            return false;
+        }
         activity.runOnUiThread(
                 new Runnable() {
                     @Override
                     public void run() {
-                        String notices = "android.permission.POST_NOTIFICATIONS";
-                        if (Build.VERSION.SDK_INT >= 33 && !allowed(activity, notices)) {
-                            activity.requestPermissions(
-                                    new String[] {notices}, PERMISSION_REQUEST);
-                        } else {
-                            askForLockScreen(activity);
+                        activity.requestPermissions(new String[] {notices}, PERMISSION_REQUEST);
+                    }
+                });
+        return true;
+    }
+
+    /** What the person or the phone does not allow, of what this device has. */
+    public static int missing(Context context) {
+        NotificationManager manager =
+                (NotificationManager) context.getSystemService(NOTIFICATION_SERVICE);
+        PackageManager device = context.getPackageManager();
+        int missing = manager.areNotificationsEnabled() ? 0 : NOTICES;
+        if (!mayCoverLockScreen(manager)) {
+            missing |= LOCK_SCREEN;
+        }
+        if (device.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)
+                && !allowed(context, Manifest.permission.RECORD_AUDIO)) {
+            missing |= MICROPHONE;
+        }
+        if (device.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
+                && !allowed(context, Manifest.permission.CAMERA)) {
+            missing |= CAMERA;
+        }
+        return missing;
+    }
+
+    /** True once for notices and once for the lock screen, when they are missing. */
+    public static boolean takeMissingNotice(Context context) {
+        SharedPreferences told = context.getSharedPreferences("ghalbol_calls", MODE_PRIVATE);
+        int before = told.getInt("missing_told", 0);
+        int now = missing(context) & (NOTICES | LOCK_SCREEN) & ~before;
+        if (now == 0) {
+            return false;
+        }
+        told.edit().putInt("missing_told", before | now).apply();
+        return true;
+    }
+
+    /** The phone's page for the first of {@code what}. */
+    public static void openMissing(final Activity activity, final int what) {
+        final Uri app = Uri.parse("package:" + activity.getPackageName());
+        activity.runOnUiThread(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        Intent page = null;
+                        if ((what & NOTICES) != 0) {
+                            page =
+                                    new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                            .putExtra(
+                                                    Settings.EXTRA_APP_PACKAGE,
+                                                    activity.getPackageName());
+                        } else if ((what & LOCK_SCREEN) != 0) {
+                            page =
+                                    new Intent(
+                                            "android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT",
+                                            app);
                         }
+                        try {
+                            if (page != null) {
+                                activity.startActivity(page);
+                                return;
+                            }
+                        } catch (RuntimeException e) {
+                            android.util.Log.w("ghalbol", "permission page: " + e);
+                        }
+                        openAppSettings(activity);
                     }
                 });
     }
@@ -289,32 +362,17 @@ public final class GhalbolCallActivity extends Activity {
 
     /**
      * Android 14 has a switch of its own for calls over the lock screen. It is on for a new app
-     * unless the store turned it off. Then open its page, once.
+     * unless the store turned it off.
      */
-    private static void askForLockScreen(Activity activity) {
+    private static boolean mayCoverLockScreen(NotificationManager manager) {
         if (Build.VERSION.SDK_INT < 34) {
-            return;
-        }
-        SharedPreferences asked = activity.getSharedPreferences("ghalbol_calls", MODE_PRIVATE);
-        if (asked.getBoolean("lock_screen_asked", false)) {
-            return;
+            return true;
         }
         try {
-            NotificationManager manager =
-                    (NotificationManager) activity.getSystemService(NOTIFICATION_SERVICE);
-            Object allowed =
-                    NotificationManager.class
-                            .getMethod("canUseFullScreenIntent")
-                            .invoke(manager);
-            if (Boolean.FALSE.equals(allowed)) {
-                asked.edit().putBoolean("lock_screen_asked", true).apply();
-                activity.startActivity(
-                        new Intent(
-                                "android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT",
-                                Uri.parse("package:" + activity.getPackageName())));
-            }
+            return !Boolean.FALSE.equals(
+                    NotificationManager.class.getMethod("canUseFullScreenIntent").invoke(manager));
         } catch (ReflectiveOperationException | RuntimeException e) {
-            // Without the page the call still shows as a banner.
+            return true;
         }
     }
 

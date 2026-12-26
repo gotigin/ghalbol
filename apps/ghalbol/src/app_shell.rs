@@ -1271,7 +1271,8 @@ impl App {
             self.ask_to_join(cx, &raw);
         }
         self.reopen_read_gate_if_needed();
-        host::ask_for_notices();
+        self.asking_notices = host::ask_for_notices();
+        self.look_at_permissions = !self.asking_notices;
     }
 
     /// Lock: only the password screen may show until the password, key or fingerprint opens it
@@ -1666,6 +1667,7 @@ impl App {
             ),
             "copies" | "copies_kept" | "no_copy" => self.open_copies_page(cx, page),
             "background" => self.show_background_sheet(cx),
+            "allow" => self.show_allow_sheet(cx),
             "password" => self.show_sheet(
                 cx,
                 page,

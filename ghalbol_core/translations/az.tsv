@@ -460,6 +460,12 @@ background_limited	Batareyaya qənaət üçün telefonunuz ekran sönülü oland
 background_maker	Telefonunuz ekran sönülü olanda hələ də Ghal Bol-u dayandırır. Bir çox telefonda bunun üçün ikinci ayar var.\n\nNövbəti səhifədə Ghal Bol-u tapın, onun özü başlamasına və arxa fonda işləməsinə icazə verin.
 background_free	Telefonunuz ekran sönülü olanda Ghal Bol-un işləməsinə icazə verir. Mesajlar və zənglər sizə çata bilər.
 background_open	Telefon ayarlarını aç
+allow_title	Telefonunuz buna icazə vermir
+allow_notices	Bildirişlər
+allow_lock_screen	Kilid ekranında zənglər
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Həmin səhifədəki açar artıq yanılıdırsa, bu kifayət deyil: yanındakı sözlərə toxunun və məhdudiyyətsiz istifadəni seçin.
 
 # ——— Your turn ———
 filter_all	Hamısı

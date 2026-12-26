@@ -4,7 +4,7 @@ use std::time::Duration;
 use std::time::Instant;
 
 use makepad_widgets::*;
-use ghalbol_core::host;
+use ghalbol_core::host::{self, MissingPermissions};
 use ghalbol_core::links::{self, Page, SUPPORT_EMAIL};
 use ghalbol_core::problem_note;
 use crate::App;
@@ -28,6 +28,7 @@ impl App {
             (ids!(licences_button), "licences"),
             (ids!(problem_button), "problem_nav"),
             (ids!(background_button), "background_title"),
+            (ids!(allow_button), "allow_title"),
             (ids!(menu_report_button), "report"),
         ];
         for (id, key) in labels {
@@ -44,6 +45,14 @@ impl App {
         self.ui
             .widget(cx, ids!(background_button))
             .set_visible(cx, cfg!(target_os = "android"));
+        self.sync_allow_row(cx);
+    }
+
+    /// In Settings only while something is missing.
+    pub(crate) fn sync_allow_row(&self, cx: &mut Cx) {
+        self.ui
+            .widget(cx, ids!(allow_button))
+            .set_visible(cx, !MissingPermissions::now().is_empty());
     }
 
     pub(crate) fn sync_problem_row(&self, cx: &mut Cx) {
@@ -75,6 +84,9 @@ impl App {
         if self.ui.button(cx, ids!(background_button)).clicked(actions) {
             self.open_page(cx, "background");
         }
+        if self.ui.button(cx, ids!(allow_button)).clicked(actions) {
+            self.open_allow_page(cx, MissingPermissions::ALL);
+        }
         if self.ui.button(cx, ids!(menu_report_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             if !self.open_peer.is_empty() {
@@ -90,26 +102,82 @@ impl App {
             host::Background::Limited => "background_limited",
             host::Background::Maker => "background_maker",
         };
+        let mut text = i18n::tr(body);
+        if body == "background_limited" {
+            // Seen on vivo: the switch was on, and the phone went on saving.
+            text = format!("{text}\n\n{}", i18n::tr("background_switch"));
+        }
         let (title, action) = (i18n::tr("background_title"), i18n::tr("background_open"));
-        self.show_sheet(cx, "background", &title, i18n::tr(body), &action);
+        self.show_sheet(cx, "background", &title, text, &action);
+    }
+
+    /// Say that `what` is not allowed, with the way to the phone's settings.
+    pub(crate) fn open_allow_page(&mut self, cx: &mut Cx, what: MissingPermissions) {
+        self.allow = what;
+        self.open_page(cx, "allow");
+    }
+
+    /// Of what the page "allow" is about.
+    pub(crate) fn missing(&self) -> MissingPermissions {
+        MissingPermissions::now().only(self.allow)
+    }
+
+    pub(crate) fn show_allow_sheet(&mut self, cx: &mut Cx) {
+        let missing = self.missing();
+        let lines = [
+            (MissingPermissions::NOTICES, "allow_notices"),
+            (MissingPermissions::LOCK_SCREEN, "allow_lock_screen"),
+            (MissingPermissions::MICROPHONE, "allow_microphone"),
+            (MissingPermissions::CAMERA, "allow_camera"),
+        ];
+        let body: Vec<String> =
+            lines.into_iter().filter(|(one, _)| missing.has(*one)).map(|(_, key)| format!("• {}", i18n::tr(key))).collect();
+        let (title, action) = (i18n::tr("allow_title"), i18n::tr("background_open"));
+        self.show_sheet(cx, "allow", &title, body.join("\n"), &action);
+    }
+
+    /// Back in the app, perhaps from the phone's settings.
+    #[cfg(target_os = "android")]
+    pub(crate) fn look_at_permissions_again(&mut self, cx: &mut Cx) {
+        self.sync_allow_row(cx);
+        if self.page == "allow" {
+            if self.missing().is_empty() {
+                self.close_sheet(cx);
+            } else {
+                self.show_allow_sheet(cx);
+            }
+        }
+    }
+
+    /// Once, after the question about notices: without them nobody notices a message or a call.
+    pub(crate) fn tell_about_permissions(&mut self, cx: &mut Cx) {
+        if !self.look_at_permissions || self.is_busy() {
+            return;
+        }
+        self.look_at_permissions = false;
+        if host::take_missing_notice() {
+            self.open_allow_page(cx, MissingPermissions::TO_BE_REACHED);
+        }
+    }
+
+    /// A page that comes by itself would interrupt something.
+    fn is_busy(&self) -> bool {
+        let reads_a_chat = !self.open_peer.is_empty() && (self.shell_split || self.narrow_show_room);
+        // Before the first unlock there is no session, and what was told cannot be read yet.
+        self.session.is_none()
+            || self.ui_locked
+            || self.only_chat
+            || self.must_choose_copies
+            || self.asking_notices
+            || self.call_open
+            || !self.page.is_empty()
+            || reads_a_chat
     }
 
     /// Once, after the phone has stopped the app or at the first start on a phone known for that, and
     /// only where it interrupts nothing.
     pub(crate) fn tell_about_background(&mut self, cx: &mut Cx) {
-        if !self.look_at_background {
-            return;
-        }
-        let reads_a_chat = !self.open_peer.is_empty() && (self.shell_split || self.narrow_show_room);
-        // Before the first unlock there is no session, and what was told cannot be read yet.
-        let busy = self.session.is_none()
-            || self.ui_locked
-            || self.only_chat
-            || self.must_choose_copies
-            || self.call_open
-            || !self.page.is_empty()
-            || reads_a_chat;
-        if busy {
+        if !self.look_at_background || self.is_busy() {
             return;
         }
         if host::take_background_notice(&self.namespace) {

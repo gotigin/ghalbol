@@ -390,14 +390,65 @@ mod imp {
         })
     }
 
-    pub fn ask_notices() -> Result<(), String> {
+    pub fn ask_notices() -> Result<bool, String> {
+        let mut asked = false;
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            asked = env
+                .call_static_method(
+                    &page,
+                    jni_str!("askNotices"),
+                    jni_sig!("(Landroid/app/Activity;)Z"),
+                    &[JValue::Object(context)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(asked)
+    }
+
+    pub fn take_missing_notice() -> Result<bool, String> {
+        let mut due = false;
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            due = env
+                .call_static_method(
+                    &page,
+                    jni_str!("takeMissingNotice"),
+                    jni_sig!("(Landroid/content/Context;)Z"),
+                    &[JValue::Object(context)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(due)
+    }
+
+    pub fn missing_permissions() -> Result<i32, String> {
+        let mut missing = 0;
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            missing = env
+                .call_static_method(
+                    &page,
+                    jni_str!("missing"),
+                    jni_sig!("(Landroid/content/Context;)I"),
+                    &[JValue::Object(context)],
+                )?
+                .i()?;
+            Ok(())
+        })?;
+        Ok(missing)
+    }
+
+    pub fn open_missing(what: i32) -> Result<(), String> {
         with_context(|env, context| {
             let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(
                 &page,
-                jni_str!("askNotices"),
-                jni_sig!("(Landroid/app/Activity;)V"),
-                &[JValue::Object(context)],
+                jni_str!("openMissing"),
+                jni_sig!("(Landroid/app/Activity;I)V"),
+                &[JValue::Object(context), JValue::Int(what)],
             )?;
             Ok(())
         })
@@ -1148,9 +1199,34 @@ pub fn hold_microphone(in_call: bool) {
 }
 
 #[cfg(target_os = "android")]
-pub fn ask_notices() {
-    if let Err(e) = imp::ask_notices() {
+pub fn ask_notices() -> bool {
+    imp::ask_notices().unwrap_or_else(|e| {
         crate::flow_log::warn("app", format!("asking for notices: {e}"));
+        false
+    })
+}
+
+/// Bits as in [`crate::host::MissingPermissions`].
+#[cfg(target_os = "android")]
+pub fn missing_permissions() -> i32 {
+    imp::missing_permissions().unwrap_or_else(|e| {
+        crate::flow_log::warn("app", format!("permissions: {e}"));
+        0
+    })
+}
+
+#[cfg(target_os = "android")]
+pub fn take_missing_notice() -> bool {
+    imp::take_missing_notice().unwrap_or_else(|e| {
+        crate::flow_log::warn("app", format!("permissions: {e}"));
+        false
+    })
+}
+
+#[cfg(target_os = "android")]
+pub fn open_missing(what: i32) {
+    if let Err(e) = imp::open_missing(what) {
+        crate::flow_log::warn("app", format!("permission page: {e}"));
     }
 }
 

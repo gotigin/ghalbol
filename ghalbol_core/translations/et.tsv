@@ -438,6 +438,12 @@ background_limited	Aku säästmiseks võib telefon Ghal Boli peatada, kui ekraan
 background_maker	Telefon peatab Ghal Boli endiselt, kui ekraan on väljas. Paljudel telefonidel on selle jaoks teine seade.\n\nOtsi järgmiselt lehelt Ghal Bol ning luba tal ise käivituda ja taustal töötada.
 background_free	Telefon laseb Ghal Bolil töötada ka siis, kui ekraan on väljas. Sõnumid ja kõned saavad sinuni jõuda.
 background_open	Ava telefoni seaded
+allow_title	Teie telefon ei luba seda
+allow_notices	Märguanded
+allow_lock_screen	Kõned lukustuskuval
+allow_microphone	Mikrofon
+allow_camera	Kaamera
+background_switch	Kui lüliti sellel lehel on juba sees, siis sellest ei piisa: puudutage selle kõrval olevaid sõnu ja valige piiranguteta kasutus.
 
 # ——— Your turn ———
 filter_all	Kõik
