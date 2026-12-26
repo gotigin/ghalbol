@@ -723,13 +723,10 @@ impl CoordHttpClient {
         Ok(serde_json::from_str(&body).map_err(|e| e.to_string())?)
     }
 
-    /// The session that this identity has now, if any.
-    pub(crate) fn session_token(&self, ident: &DecryptedIdentity) -> Option<String> {
-        let wire = normalize_contact_identity_wire(&ident.identity_wire()).ok()?;
-        match self.cached_session(&wire)? {
-            CoordSession::Token(token) => Some(token),
-            CoordSession::Unsupported => None,
-        }
+    /// Whether this identity is signed in.
+    pub(crate) fn is_signed_in(&self, ident: &DecryptedIdentity) -> bool {
+        normalize_contact_identity_wire(&ident.identity_wire())
+            .is_ok_and(|wire| matches!(self.cached_session(&wire), Some(CoordSession::Token(_))))
     }
 
     /// The servers that carry calls and their UDP ports. None where coord knows only itself.
@@ -749,21 +746,6 @@ impl CoordHttpClient {
             Some((p["url"].as_str()?.to_string(), u16::try_from(p["udp_port"].as_u64()?).ok()?))
         };
         Ok(v["relays"].as_array().into_iter().flatten().filter_map(place).collect())
-    }
-
-    /// Tell coord how many milliseconds away the servers are. Nothing: only coord itself will do.
-    pub fn tell_distances(
-        &self,
-        ident: &DecryptedIdentity,
-        ms: &HashMap<String, u16>,
-    ) -> Result<(), CoordError> {
-        let url = format!("{}/v1/relays/distances", self.base);
-        let body = serde_json::json!({ "ms": ms });
-        let status = self.send_signed_in(ident, |http, _| http.post(&url).json(&body))?.status();
-        if !status.is_success() {
-            return Err(CoordError::refused(status, format!("distances HTTP {status}")));
-        }
-        Ok(())
     }
 
     pub fn heartbeat(&self, ident: &DecryptedIdentity) -> Result<CoordPeerRecord, CoordError> {

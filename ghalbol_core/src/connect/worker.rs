@@ -610,7 +610,6 @@ fn run_connect_upkeep(
                 format!("accepting pending bridge call_id={}", item.call_id),
             );
             let bridge_id = item.bridge_id.clone();
-            let elsewhere = item.meeting.elsewhere;
             sess.note_bridge_join(&caller);
             let accept_result = super::bridge_ws::accept_bridge_pending(
                 Arc::clone(&reg),
@@ -624,10 +623,8 @@ fn run_connect_upkeep(
             if let Ok(mut inflight) = BRIDGE_ACCEPT_INFLIGHT.lock() {
                 inflight.remove(&bridge_id);
             }
-            // One on another server is offered until coord hears from there that we have come.
-            let done = accept_result
-                .inspect_err(|e| native_log::warn("bridge", format!("accept pending bridge failed: {e}")));
-            if done.is_err() || elsewhere {
+            if let Err(e) = accept_result {
+                native_log::warn("bridge", format!("accept pending bridge failed: {e}"));
                 if let Ok(mut g) = BRIDGE_ACCEPT_BACKOFF.lock() {
                     g.insert(bridge_id, now_ms + BRIDGE_ACCEPT_RETRY_MS);
                     if g.len() > 64 {

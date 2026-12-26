@@ -132,20 +132,24 @@ two people far from coord need not send their call there and back
 `GHALBOL_COORD_RELAY_OF` set: it answers only `/health`, `/v1/bridge/connect` and UDP, and knows no
 identities.
 
-- **Choice:** each device asks coord for the servers, measures the round trip to each with the
-  question of the [address service](#address-service-udp), and tells coord. For each bridge coord takes
-  the server with the smallest sum for both people, if that saves at least 20 ms. The numbers are kept
-  in memory only, for 12 hours, and told again with each new session. A device that told nothing
-  (an older app, UDP blocked, the way to coord hidden) always gets coord itself.
+- **Choice:** each app measures the round trip to each server with the question of the
+  [address service](#address-service-udp). Every bridge begins on coord. An app that finds
+  `"others": true` in the answer connects with `near=<server>~<milliseconds>,…`, but only when the
+  other person may see its address ([`address_privacy.rs`](../ghalbol_core/src/address_privacy.rs)),
+  because the picked server tells roughly where someone is. It then waits for a text message:
+  `"here"`, or `{"there": {…}}` with the ticket for another server. Coord sends it when both are
+  there. It names another server only if both have said `near` and that one saves at least 20 ms for
+  both together. Coord keeps none of these numbers. Older apps never say `near`, and stay.
 - **Tickets:** the bridge id carries the kind and a time limit, and each side's token is an HMAC over
   it with the secret that the servers share. Another server takes nobody without one, and each
   ticket opens one bridge.
 - **Reports:** every 15 seconds, and when a bridge starts or ends, the other server tells coord which
-  bridges it carries. An offer whose two sides have met is then no longer handed out, and the
-  bridge counts for the limit per identity. A server that is silent for 40 seconds gets no calls.
+  bridges it carries. They count for the limit per identity. A server that is silent for 40 seconds
+  gets no calls.
 - **When it fails:** the app gives another server 5 seconds to connect and 8 until the peer is there.
-  Then it asks for a bridge on coord itself (`main_server: true`), and avoids a server that it could
-  not reach for 6 hours or until the network changes.
+  Then it asks for a new bridge and connects without `near`, and leaves out a server that it could not
+  reach for 6 hours or until the network changes. A running call that lost its connection also
+  goes without `near`.
 - **Names:** production apps accept only `https://relay-<letters or digits>.ghalbol.com` besides coord's
   own host, and only from coord's answer ([`endpoint_guard.rs`](../ghalbol_core/src/endpoint_guard.rs)).
 
@@ -153,18 +157,21 @@ identities.
 
 A cloud provider does not stop at a limit, it bills more. With `GHALBOL_COORD_MONTH_GB` the server
 counts what the machine's network interface sends and receives, and saves in steps
-([`traffic.rs`](../ghalbol_coord/src/traffic.rs)):
+([`traffic.rs`](../ghalbol_coord/src/traffic.rs)). The allowance covers both ways, but beyond it only
+what goes out is billed. So the first steps follow what the server sends, compared with half of the
+allowance, and the last one begins when both ways together have used it up:
 
-| Used this month (UTC) | or in one day | One direction of a call | of a file transfer | Media over UDP |
+| Sent this month (UTC) | or in one day | One direction of a call | of a file transfer | Media over UDP |
 |---|---|---|---|---|
 | below 80 % | below 10 % | no limit | no limit | yes |
-| from 80 % | from 10 % | 80 KB/s | 30 KB/s | not for new bridges |
-| from 92 % | from 15 % | 25 KB/s | 4 KB/s | not for new bridges |
-| from 100 % | | the same, and all together what `GHALBOL_COORD_EXTRA_GB` leaves for the rest of the month (at least 12 KB/s) | | no |
+| from 80 % | from 10 % | 80 KB/s | 30 KB/s | no |
+| from 92 % | from 15 % | 25 KB/s | 4 KB/s | no |
+| allowance used up | | an equal part of what `GHALBOL_COORD_EXTRA_GB` leaves for the rest of the month (at least 12 KB/s for all), and not more than above | | no |
 
 - No bridge is refused, so calls still ring and find their direct path. The server slows a bridge down
   by reading later, and the sending app makes its picture smaller. The first 64 KB of a call and 256 KB
-  of a file bridge are not slowed.
+  of a file bridge are not slowed (16 KB when the allowance is used up). While the server saves, a
+  message of more than 64 KB ends the bridge; the apps send 8 KB at most.
 - `video_kbps` in the bridge answers tells the app at once what fits; 0 means voice only, with few
   bytes. The app then also keeps files waiting for a direct connection. A direct path has no limit.
 - The count is in `traffic.json` next to the database, and survives restarts of the program and the
@@ -274,11 +281,10 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 | POST | `/v1/heartbeat` | `{ "public_key_hex" }` + session | Refresh own `last_heartbeat` |
 | GET | `/v1/peers/{identity_wire}` | Path = identity wire (URL-encode `:` as `%3A`) + session | One online peer or **404** |
 | POST | `/v1/bridge/challenge` | `{ "caller_identity_wire" }` | Nonce for bridge request |
-| POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url`, `relay_udp_port`, `video_kbps`. Optional `main_server: true`: not on another call server |
+| POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url`, `relay_udp_port`, `video_kbps`. and `others` ([several call servers](#several-call-servers)) |
 | GET | `/v1/bridge/pending` | session; optional `?identity_wire=` must be the caller's own | Incoming bridge offers. With `?wait=<seconds>` (at most 50) the answer comes when there is an offer or the time is over (`waited: true`) |
-| GET | `/v1/bridge/connect` | `?bridge_id=&token=` | **WebSocket upgrade** — opaque byte pipe |
+| GET | `/v1/bridge/connect` | `?bridge_id=&token=`, `&near=` when there are [several call servers](#several-call-servers) | **WebSocket upgrade** — opaque byte pipe |
 | GET | `/v1/relays` | session | The call servers with their UDP ports; empty when there is only this one |
-| POST | `/v1/relays/distances` | `{ "ms": { "<server URL>": <milliseconds> } }` + session | How far this device is from each; empty: only coord itself |
 | POST | `/v1/relay/report` | signed by another call server | Which bridges it carries |
 | GET | `/internal/online` | — | Number of peers online, for the operator on the server itself; **404** through nginx |
 

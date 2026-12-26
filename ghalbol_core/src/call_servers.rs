@@ -1,21 +1,18 @@
 //! The servers that carry calls, when there is more than one (`ghalbol_coord/src/relays.rs`).
 //!
-//! Coord picks the server for each bridge: the one with the shortest way from one person to the
-//! other. For that every device measures how far away the servers are, with the question of
-//! [`crate::call_addr`], and tells coord. A device that has told nothing always gets coord itself.
-//!
-//! Coord forgets the distances when it restarts, and then every session is new. So they are told
-//! again with each new session, and measured again on another network or after some hours.
+//! Every device measures how far away they are, with the question of [`crate::call_addr`]. Coord
+//! hears it only on a bridge to a person who may see our address, and forgets it at once
+//! ([`near`]). When both sides have said it, coord may send them to a server that is nearer.
 
 use std::collections::HashMap;
 use std::net::{SocketAddr, UdpSocket};
-use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
 use crate::DecryptedIdentity;
 use crate::coord::CoordHttpClient;
 use crate::p2p::native_log;
+use crate::public_key_util::normalize_contact_identity_wire;
 
 const LOOK_EVERY: Duration = Duration::from_secs(5);
 const MEASURED_FOR: Duration = Duration::from_secs(6 * 3600);
@@ -34,10 +31,8 @@ struct State {
     looked: Option<Instant>,
     not_before: Option<Instant>,
     busy: bool,
-    /// The session with which coord was told last.
-    told: Option<String>,
-    /// Round trip in milliseconds by server URL.
-    measured: Option<(HashMap<String, u16>, Instant)>,
+    /// Round trip in milliseconds by server name, coord first.
+    measured: Option<(Vec<(String, u16)>, Instant)>,
     avoided: HashMap<String, Instant>,
     /// Counts networks, so that a measurement on the one before is not kept.
     network: u64,
@@ -48,26 +43,36 @@ fn state() -> MutexGuard<'static, State> {
     STATE.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// What the server of the latest bridge wants at most as video.
-static VIDEO_KBPS: AtomicU32 = AtomicU32::new(NO_LIMIT);
-const NO_LIMIT: u32 = u32::MAX;
+/// What the server of the bridge to each person wants at most as video.
+static LIMITS: std::sync::LazyLock<Mutex<HashMap<String, u32>>> = std::sync::LazyLock::new(Mutex::default);
 
-pub fn note_video_limit(kbps: Option<u32>) {
-    VIDEO_KBPS.store(kbps.unwrap_or(NO_LIMIT), Ordering::Relaxed);
+fn limits() -> MutexGuard<'static, HashMap<String, u32>> {
+    LIMITS.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// The server saves traffic: at most this many bits per second for video that goes through it, and
-/// no large files.
-pub fn video_limit_bps() -> Option<u32> {
-    match VIDEO_KBPS.load(Ordering::Relaxed) {
-        NO_LIMIT => None,
-        kbps => Some(kbps.saturating_mul(1000)),
-    }
+fn key_of(peer: &str) -> String {
+    normalize_contact_identity_wire(peer).unwrap_or_else(|_| peer.to_string())
 }
 
-/// Our server has used up its allowance: a call that goes through it is voice only, with few bytes.
-pub fn voice_only() -> bool {
-    video_limit_bps() == Some(0)
+/// The session with `peer` goes over this bridge now, or over none.
+pub fn note_limit(peer: &str, video_kbps: Option<u32>) {
+    match video_kbps {
+        Some(kbps) => limits().insert(key_of(peer), kbps),
+        None => limits().remove(&key_of(peer)),
+    };
+}
+
+/// The server between us and `peer` saves traffic: no large files.
+pub fn is_limited(peer: &str) -> bool {
+    limits().contains_key(&key_of(peer))
+}
+
+/// The most that this call may send as video while it goes through a server that saves traffic.
+/// 0: only voice, and that with few bytes.
+pub fn video_limit_bps(call_id: &str) -> Option<u32> {
+    let peer = crate::p2p::call_active::peer_of(call_id)?;
+    let kbps = *limits().get(&key_of(&peer))?;
+    (!crate::call_direct::is_direct(call_id)).then(|| kbps.saturating_mul(1000))
 }
 
 /// The part of a URL that names the server.
@@ -80,23 +85,35 @@ pub fn same_server(a: &str, b: &str) -> bool {
     server_of(a).eq_ignore_ascii_case(server_of(b))
 }
 
-/// A bridge on this server could not be opened. Coord hears it at once, so the next one is
-/// elsewhere.
+/// A bridge on this server could not be opened: not there any more from this network.
 pub fn note_failed(url: &str) {
-    let mut g = state();
-    g.avoided.insert(server_of(url).to_ascii_lowercase(), Instant::now());
-    g.told = None;
-    g.looked = None;
-    g.not_before = None;
+    state().avoided.insert(name_of(url), Instant::now());
 }
 
 pub fn network_changed() {
     let mut g = state();
     g.network += 1;
     g.measured = None;
-    g.told = None;
     g.avoided.clear();
     g.not_before = Some(Instant::now() + NETWORK_SETTLES);
+}
+
+/// How far away the servers are, as coord reads it. `None` when there is no choice.
+pub fn near() -> Option<String> {
+    // While the way to coord hides our address, nothing goes to another server.
+    if crate::reachability::active_socks().is_some() {
+        return None;
+    }
+    let mut g = state();
+    g.avoided.retain(|_, at| at.elapsed() < AVOIDED_FOR);
+    let known: Vec<String> = g
+        .measured
+        .iter()
+        .flat_map(|(all, _)| all)
+        .filter(|(name, _)| !g.avoided.contains_key(name))
+        .map(|(name, ms)| format!("{name}~{ms}"))
+        .collect();
+    (known.len() > 1).then(|| known.join(","))
 }
 
 /// Called again and again while the app runs. Does its work on a thread of its own.
@@ -116,30 +133,27 @@ pub fn tick(identity: &DecryptedIdentity) {
         return;
     };
     // Signing in is left to others: this alone is no reason to go online.
-    let Some(session) = client.session_token(identity) else {
+    if !client.is_signed_in(identity) {
         return;
-    };
+    }
     let network = {
         let mut g = state();
-        let old = g.measured.as_ref().is_some_and(|(_, at)| at.elapsed() > MEASURED_FOR);
-        if !old && g.told.as_ref() == Some(&session) {
+        if g.measured.as_ref().is_some_and(|(_, at)| at.elapsed() < MEASURED_FOR)
+            || crate::reachability::active_socks().is_some()
+        {
             return;
-        }
-        if old {
-            g.measured = None;
         }
         g.busy = true;
         g.network
     };
     let identity = identity.clone();
     std::thread::spawn(move || {
-        let done = tell(&client, &identity);
+        let done = measure_all(&client, &identity);
         let mut g = state();
         g.busy = false;
         match done {
             Ok(measured) if g.network == network => {
-                g.measured = Some(measured);
-                g.told = Some(session);
+                g.measured = Some((measured, Instant::now()));
             }
             Ok(_) => {}
             Err(e) => {
@@ -150,53 +164,26 @@ pub fn tick(identity: &DecryptedIdentity) {
     });
 }
 
-/// Returns what was measured, now or before.
-fn tell(
+fn measure_all(
     client: &CoordHttpClient,
     identity: &DecryptedIdentity,
-) -> Result<(HashMap<String, u16>, Instant), String> {
-    let before = state().measured.clone();
-    let servers: Vec<(String, u16)> = client
-        .relays(identity)?
-        .into_iter()
-        .take(MAX_SERVERS)
-        .filter(|(url, _)| {
-            crate::endpoint_guard::check_call_server(url, client.base_url())
-                .inspect_err(|e| native_log::warn("bridge", format!("call server ignored: {e}")))
-                .is_ok()
-        })
-        .collect();
-    if servers.is_empty() {
-        return Ok((HashMap::new(), Instant::now()));
+) -> Result<Vec<(String, u16)>, String> {
+    let servers = client.relays(identity)?.into_iter().take(MAX_SERVERS).filter(|(url, _)| {
+        crate::endpoint_guard::check_call_server(url, client.base_url())
+            .inspect_err(|e| native_log::warn("bridge", format!("call server ignored: {e}")))
+            .is_ok()
+    });
+    let asked: Vec<_> =
+        servers.map(|(url, port)| std::thread::spawn(move || Some((name_of(&url), measure(&url, port)?)))).collect();
+    let measured: Vec<_> = asked.into_iter().filter_map(|a| a.join().ok()?).collect();
+    if !measured.is_empty() {
+        native_log::info("bridge", format!("call servers measured (ms): {measured:?}"));
     }
-    // While the way to coord hides our address, nothing goes to a server directly.
-    let hidden = crate::reachability::active_socks().is_some();
-    let known = before.filter(|(ms, _)| servers.iter().all(|(url, _)| ms.contains_key(url)));
-    let measured = match known {
-        Some(known) => known,
-        None if hidden => (HashMap::new(), Instant::now()),
-        None => (measure_all(&servers), Instant::now()),
-    };
-    let mut ms = measured.0.clone();
-    {
-        let mut g = state();
-        g.avoided.retain(|_, at| at.elapsed() < AVOIDED_FOR);
-        ms.retain(|url, _| !hidden && !g.avoided.contains_key(&server_of(url).to_ascii_lowercase()));
-    }
-    client.tell_distances(identity, &ms)?;
-    native_log::info("bridge", format!("call servers measured (ms): {ms:?}"));
     Ok(measured)
 }
 
-fn measure_all(servers: &[(String, u16)]) -> HashMap<String, u16> {
-    std::thread::scope(|s| {
-        let asked: Vec<_> =
-            servers.iter().map(|(url, port)| (url, s.spawn(|| measure(url, *port)))).collect();
-        asked
-            .into_iter()
-            .filter_map(|(url, answer)| Some((url.clone(), answer.join().ok()??)))
-            .collect()
-    })
+fn name_of(url: &str) -> String {
+    server_of(url).to_ascii_lowercase()
 }
 
 fn measure(url: &str, udp_port: u16) -> Option<u16> {
@@ -330,14 +317,9 @@ mod tests {
             tokio::task::spawn_blocking(ask).await.unwrap()
         }
 
-        async fn is_near(&self, coord: &Server, near: &Server, far: &Server) {
-            let ms = HashMap::from([(near.url.clone(), 5), (far.url.clone(), 150)]);
-            self.ask(coord, move |c, id| c.tell_distances(id, &ms)).await.unwrap();
-        }
-
         async fn calls(&self, coord: &Server, peer: &Person) -> crate::connect::bridge_client::BridgeRequestResult {
             let peer = peer.id.identity_wire();
-            self.ask(coord, move |c, id| bridge_request(c, id, &peer, "call-1", false)).await.unwrap()
+            self.ask(coord, move |c, id| bridge_request(c, id, &peer, "call-1")).await.unwrap()
         }
 
         async fn offers(&self, coord: &Server) -> Vec<serde_json::Value> {
@@ -345,17 +327,38 @@ mod tests {
             v["pending"].as_array().unwrap().clone()
         }
 
+        /// The offer of the peer, ready to be taken.
+        async fn offered(&self, coord: &Server) -> crate::connect::bridge_client::BridgeRequestResult {
+            let offers = self.offers(coord).await;
+            assert_eq!(offers.len(), 1);
+            let offer = bridge_pending_item_from_json(&offers[0], &coord.url).unwrap();
+            let (bridge_id, token, meeting) = (offer.bridge_id, offer.token, offer.meeting);
+            crate::connect::bridge_client::BridgeRequestResult { bridge_id, token, meeting }
+        }
+
         async fn connect(
             &self,
             peer: &Person,
             bridge: crate::connect::bridge_client::BridgeRequestResult,
             caller: bool,
+            near: Option<&str>,
         ) -> Result<(), String> {
             let events = std::sync::mpsc::channel().0;
             let (registry, session) = (Arc::clone(&self.registry), Arc::clone(&self.session));
-            let peer = peer.id.identity_wire();
-            connect_bridge_session(registry, session, self.id.clone(), events, peer, bridge, caller).await
+            let (peer, near) = (peer.id.identity_wire(), near.map(str::to_string));
+            connect_bridge_session(registry, session, self.id.clone(), events, peer, bridge, caller, near).await
         }
+    }
+
+    /// Both connect, each saying `near` or not. Returns how it went for each.
+    async fn meet(
+        coord: &Server,
+        (a, a_near): (&Person, Option<&str>),
+        (b, b_near): (&Person, Option<&str>),
+    ) -> (Result<(), String>, Result<(), String>) {
+        let bridge = a.calls(coord, b).await;
+        let offer = b.offered(coord).await;
+        tokio::join!(a.connect(b, bridge, true, a_near), b.connect(a, offer, false, b_near))
     }
 
     async fn until(what: &str, mut done: impl AsyncFnMut() -> bool) {
@@ -368,42 +371,44 @@ mod tests {
         panic!("never: {what}");
     }
 
+    async fn carried(server: &Server) -> usize {
+        server.app.bridge.carried_count().await
+    }
+
+    fn end(a: &Person, b: &Person) {
+        a.registry.remove_session(&b.id.identity_wire());
+        b.registry.remove_session(&a.id.identity_wire());
+    }
+
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    async fn two_people_meet_on_the_server_that_is_near_to_both() {
+    async fn two_people_go_to_the_nearer_server_only_when_both_agree() {
         let (main, other) = two_servers().await;
         let (a, b) = (Person::new(), Person::new());
         let listed = a.ask(&main, |c, id| c.relays(id)).await.unwrap();
         assert_eq!(listed, [(main.url.clone(), 3478), (other.url.clone(), 3478)]);
-        // Nobody has said where they are. The other server's first report may still be on its way.
-        assert!(!a.calls(&main, &b).await.meeting.elsewhere);
-        a.is_near(&main, &other, &main).await;
-        assert!(!a.calls(&main, &b).await.meeting.elsewhere);
-        b.is_near(&main, &other, &main).await;
-        until("elsewhere", async || a.calls(&main, &b).await.meeting.elsewhere).await;
-
-        let bridge = a.calls(&main, &b).await;
-        assert!(same_server(&bridge.meeting.connect_url, &other.url));
-        let offers = b.offers(&main).await;
-        assert_eq!(offers.len(), 1);
-        let offer = bridge_pending_item_from_json(&offers[0], &main.url).unwrap();
-        assert!(offer.meeting.elsewhere);
-        let taken = crate::connect::bridge_client::BridgeRequestResult {
-            bridge_id: offer.bridge_id,
-            token: offer.token,
-            meeting: offer.meeting,
+        let near = |coord: u16, relay: u16| {
+            Some(format!("{}~{coord},{}~{relay}", name_of(&main.url), name_of(&other.url)))
         };
-        let again = taken.clone();
-        let (x, y) = tokio::join!(a.connect(&b, bridge, true), b.connect(&a, taken, false));
-        assert_eq!((x, y), (Ok(()), Ok(())));
-        assert!(a.registry.writer_open(&b.id.identity_wire()));
-        // Coord hears that they have met, and offers it no more.
-        until("no offer", async || b.offers(&main).await.is_empty()).await;
+        let (near_other, near_main) = (near(150, 5), near(5, 150));
+        // Its first report may still be on its way.
+        until("another server", async || a.calls(&main, &b).await.meeting.others).await;
 
-        // When it has ended, its ticket opens no second one.
-        a.registry.remove_session(&b.id.identity_wire());
-        b.registry.remove_session(&a.id.identity_wire());
-        let late = tokio::time::timeout(Duration::from_secs(3), b.connect(&a, again, true)).await;
-        assert!(!matches!(late, Ok(Ok(()))));
+        // One of the two says nothing, or coord is nearer: they stay, and the answer to the request
+        // looks the same in every case.
+        for (x, y) in [(&None, &None), (&near_other, &None), (&None, &near_other), (&near_main, &near_main)] {
+            let done = meet(&main, (&a, x.as_deref()), (&b, y.as_deref())).await;
+            assert_eq!(done, (Ok(()), Ok(())), "{x:?} {y:?}");
+            assert_eq!((carried(&main).await, carried(&other).await), (1, 0), "{x:?} {y:?}");
+            end(&a, &b);
+            until("ended", async || carried(&main).await == 0).await;
+        }
+
+        let started = Instant::now();
+        let done = meet(&main, (&a, near_other.as_deref()), (&b, near_other.as_deref())).await;
+        assert_eq!(done, (Ok(()), Ok(())));
+        assert!(started.elapsed() < Duration::from_secs(3), "{:?}", started.elapsed());
+        assert_eq!((carried(&main).await, carried(&other).await), (0, 1));
+        assert!(b.offers(&main).await.is_empty());
         main.stop();
         other.stop();
     }
@@ -412,28 +417,58 @@ mod tests {
     async fn a_call_goes_through_coord_when_the_other_server_is_gone() {
         let (main, other) = two_servers().await;
         let (a, b) = (Person::new(), Person::new());
-        a.is_near(&main, &other, &main).await;
-        b.is_near(&main, &other, &main).await;
-        until("elsewhere", async || a.calls(&main, &b).await.meeting.elsewhere).await;
+        let near = format!("{}~150,{}~5", name_of(&main.url), name_of(&other.url));
+        until("another server", async || a.calls(&main, &b).await.meeting.others).await;
         other.stop();
         tokio::time::sleep(Duration::from_millis(200)).await;
 
-        let bridge = a.calls(&main, &b).await;
-        assert!(bridge.meeting.elsewhere);
         let started = Instant::now();
-        assert!(a.connect(&b, bridge, true).await.is_err());
+        let done = meet(&main, (&a, Some(&near)), (&b, Some(&near))).await;
+        let not_there = || Err(crate::connect::bridge_ws::NOT_THERE.to_string());
+        assert_eq!(done, (not_there(), not_there()));
         assert!(started.elapsed() < Duration::from_secs(6));
-        let peer = b.id.identity_wire();
-        let bridge = a.ask(&main, move |c, id| bridge_request(c, id, &peer, "call-1", true)).await.unwrap();
-        assert!(!bridge.meeting.elsewhere);
-        // The new offer takes the place of the old one.
-        let offers = b.offers(&main).await;
-        assert_eq!(offers.len(), 1);
-        assert_eq!(offers[0]["bridge_id"], bridge.bridge_id);
-        // From now on this device wants no server but coord.
-        a.ask(&main, |c, id| c.tell_distances(id, &HashMap::new())).await.unwrap();
-        assert!(!b.calls(&main, &a).await.meeting.elsewhere);
+        // The next one stays.
+        assert_eq!(meet(&main, (&a, None), (&b, Some(&near))).await, (Ok(()), Ok(())));
         main.stop();
+    }
+
+    /// Only one of the two gets through to the other server. The other one is still waiting there
+    /// when the peer already asks again.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_call_goes_through_coord_when_only_one_reaches_the_other_server() {
+        use futures_util::StreamExt;
+        let (main, other) = two_servers().await;
+        let (a, b) = (Person::new(), Person::new());
+        let near = format!("{}~150,{}~5", name_of(&main.url), name_of(&other.url));
+        until("another server", async || a.calls(&main, &b).await.meeting.others).await;
+        let bridge = a.calls(&main, &b).await;
+        let offer = b.offered(&main).await;
+        // B hears where to go, but does not get there.
+        let url = format!("{}?bridge_id={}&token={}&near={near}", offer.meeting.connect_url, offer.bridge_id, offer.token);
+        let lost = async {
+            let (mut ws, _) = tokio_tungstenite::connect_async(url).await.unwrap();
+            ws.next().await.unwrap().unwrap().into_text().unwrap().contains("there")
+        };
+        let started = Instant::now();
+        let (x, sent) = tokio::join!(a.connect(&b, bridge, true, Some(&near)), lost);
+        assert!(sent);
+        assert_eq!(x, Err(crate::connect::bridge_ws::NOT_THERE.to_string()));
+        assert!(started.elapsed() < Duration::from_secs(10));
+        assert_eq!(meet(&main, (&a, None), (&b, Some(&near))).await, (Ok(()), Ok(())));
+        main.stop();
+        other.stop();
+    }
+
+    #[test]
+    fn a_limit_belongs_to_one_person() {
+        let wire = || crate::create_keystore_v1("pw", None).unwrap().1.identity_wire();
+        let (a, b) = (wire(), wire());
+        note_limit(&a, Some(0));
+        assert!(is_limited(&a) && !is_limited(&b));
+        note_limit(&b, None);
+        assert!(is_limited(&a));
+        note_limit(&a, None);
+        assert!(!is_limited(&a));
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -448,21 +483,15 @@ mod tests {
         assert_eq!((meeting.video_kbps, meeting.relay_udp_port), (None, Some(3478)));
 
         let traffic = main.app.bridge.traffic();
-        traffic.note(0, "boot", 0);
-        assert_eq!(traffic.note(2 * GB, "boot", 60), ghalbol_coord::Level::Last);
+        let io = |sent| ghalbol_coord::Io { received: sent, sent };
+        traffic.note(io(0), "boot", 0);
+        assert_eq!(traffic.note(io(GB), "boot", 60), ghalbol_coord::Level::Last);
         let bridge = a.calls(&main, &b).await;
         assert_eq!((bridge.meeting.video_kbps, bridge.meeting.relay_udp_port), (Some(0), None));
-        let offer = bridge_pending_item_from_json(&b.offers(&main).await[0], &main.url).unwrap();
-        let taken = crate::connect::bridge_client::BridgeRequestResult {
-            bridge_id: offer.bridge_id,
-            token: offer.token,
-            meeting: offer.meeting,
-        };
         let started = Instant::now();
-        let (x, y) = tokio::join!(a.connect(&b, bridge, true), b.connect(&a, taken, false));
-        assert_eq!((x, y), (Ok(()), Ok(())));
+        assert_eq!(meet(&main, (&a, None), (&b, None)).await, (Ok(()), Ok(())));
         assert!(started.elapsed() < Duration::from_secs(3), "{:?}", started.elapsed());
-        note_video_limit(None);
+        assert!(is_limited(&b.id.identity_wire()));
         main.stop();
     }
 }

@@ -352,11 +352,9 @@ pub async fn run_video_session(
                     engine.delivered_bps(),
                 );
                 adaptive.note_twice(crate::call_direct::sends_twice(&call_id));
-                let direct = crate::call_direct::is_direct(&call_id);
-                adaptive.note_server_limit(
-                    crate::call_servers::video_limit_bps().filter(|_| !direct),
-                );
-                let only_voice = !direct && crate::call_servers::voice_only();
+                let limit = crate::call_servers::video_limit_bps(&call_id);
+                adaptive.note_server_limit(limit);
+                let only_voice = limit == Some(0);
                 if std::mem::replace(&mut voice_only, only_voice) && !only_voice {
                     controls.force_keyframe.store(true, Ordering::Relaxed);
                 }

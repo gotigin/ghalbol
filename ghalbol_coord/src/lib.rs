@@ -25,7 +25,7 @@ pub use bridge::BridgeRegistry;
 pub use config::ServerConfig;
 pub use error::ServerError;
 pub use relays::{Place, Relays};
-pub use traffic::{Level, Traffic};
+pub use traffic::{Io, Level, Traffic};
 pub use identity::MAX_IDENTITY_PARAM_LEN;
 pub use limits::HEARTBEAT_MAX_HITS;
 pub use session::session_challenge_bytes;

@@ -5,9 +5,10 @@
 //! A ticket is the bridge id with a time limit inside and, as the token of each side, an HMAC over it
 //! with a secret that the servers share. So the main server need not ask before it hands one out.
 //!
-//! Each device measures how far away the servers are and tells the main server, which picks the one
-//! with the shortest way from one side to the other. A device that has told nothing (an older app)
-//! always gets the main server.
+//! Every bridge begins on the main server. When both apps say there how far away the servers are, it
+//! picks the one with the shortest way from one side to the other and sends both there. An app says
+//! so only to a person who may see its address, and nothing of it is kept. Without a word from
+//! both (older apps never say one) the bridge stays.
 //!
 //! The other servers report every few seconds which bridges they carry. This also shows that they
 //! are there: one that is silent gets no calls.
@@ -26,7 +27,6 @@ use tokio::sync::Notify;
 
 use crate::config::ServerConfig;
 use crate::error::{ApiResult, ServerError};
-use crate::json_extract::ApiJson;
 use crate::routes::RouteState;
 use crate::traffic::{Level, unix_now};
 
@@ -50,12 +50,10 @@ const TAG_HEADER: &str = "x-ghalbol-tag";
 /// Keeps a report below the largest request body.
 pub const MAX_CARRIED: usize = 1_000;
 
-/// How long a device's distances count. Apps tell them again with every new session.
-const DISTANCES_KEPT: Duration = Duration::from_secs(12 * 3600);
-const MAX_DEVICES: usize = 50_000;
 /// Another server has to save this many milliseconds. Below that nobody hears a difference.
 const WORTH_MS: u32 = 20;
 const MAX_MS: u16 = 5_000;
+const MAX_DISTANCES_LEN: usize = 2_048;
 
 /// A server that carries bridges.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -123,12 +121,8 @@ struct Seen {
     level: Level,
 }
 
-#[derive(Default)]
-struct Known {
-    seen: HashMap<usize, Seen>,
-    /// Milliseconds to the main server and to each of the others, as each device measured them.
-    distances: HashMap<String, (Vec<Option<u16>>, Instant)>,
-}
+/// Milliseconds to the main server and to each of the others, as an app measured them.
+pub(crate) type Distances = Vec<Option<u16>>;
 
 pub struct Relays {
     secret: Option<String>,
@@ -136,7 +130,7 @@ pub struct Relays {
     places: Vec<Place>,
     /// Set on a server that carries bridges for this main server.
     main: Option<String>,
-    known: Mutex<Known>,
+    seen: Mutex<HashMap<usize, Seen>>,
     /// The bridges that this server carries have changed.
     pub(crate) changed: Notify,
 }
@@ -171,13 +165,13 @@ impl Relays {
             secret,
             places,
             main: config.relay_of.clone(),
-            known: Mutex::default(),
+            seen: Mutex::default(),
             changed: Notify::new(),
         }
     }
 
-    fn lock(&self) -> MutexGuard<'_, Known> {
-        self.known.lock().unwrap_or_else(|e| e.into_inner())
+    fn lock(&self) -> MutexGuard<'_, HashMap<usize, Seen>> {
+        self.seen.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     pub(crate) fn issue(&self, files: bool, valid_for: Duration) -> Option<Ticket> {
@@ -221,48 +215,34 @@ impl Relays {
         Some(Ticket::new(secret, bridge_id.to_string(), files, valid_for))
     }
 
+    /// Whether there is another server to send anybody to.
+    pub(crate) fn has_others(&self) -> bool {
+        self.places.len() > 1 && self.lock().values().any(|s| s.at.elapsed() < SILENT_AFTER)
+    }
+
+    /// `coord.ghalbol.com~40,relay-us.ghalbol.com~120`: milliseconds by server name.
+    pub(crate) fn read_distances(&self, said: &str) -> Distances {
+        let said = if said.len() <= MAX_DISTANCES_LEN { said } else { "" };
+        let ms: HashMap<&str, u16> =
+            said.split(',').filter_map(|s| s.split_once('~')).filter_map(|(n, ms)| Some((n, ms.parse().ok()?))).collect();
+        let name = |p: &Place| p.url.split_once("://").map_or(p.url.clone(), |(_, name)| name.to_string());
+        self.places.iter().map(|p| ms.get(name(p).as_str()).map(|ms| (*ms).min(MAX_MS))).collect()
+    }
+
     /// The server with the shortest way between the two, unless that is this one.
-    pub(crate) fn pick(&self, caller: &str, callee: &str, own: Level) -> Option<Picked> {
-        if self.places.len() < 2 {
-            return None;
-        }
+    pub(crate) fn pick(&self, a: &Distances, b: &Distances, own: Level) -> Option<Picked> {
         let g = self.lock();
-        let of = |wire: &str| {
-            let (ms, at) = g.distances.get(&wire.to_ascii_lowercase())?;
-            (at.elapsed() < DISTANCES_KEPT).then_some(ms)
-        };
-        let (a, b) = (of(caller)?, of(callee)?);
         let way = |i: usize| Some(u32::from((*a.get(i)?)?) + u32::from((*b.get(i)?)?));
         let here = way(0)?;
         let (ms, index) = (1..self.places.len())
-            .filter(|i| {
-                g.seen.get(i).is_some_and(|s| s.at.elapsed() < SILENT_AFTER && s.level <= own)
-            })
+            .filter(|i| g.get(i).is_some_and(|s| s.at.elapsed() < SILENT_AFTER && s.level <= own))
             .filter_map(|i| Some((way(i)?, i)))
             .min()?;
         (ms + WORTH_MS <= here).then(|| Picked { index, place: self.places[index].clone() })
     }
 
     pub(crate) fn level_of(&self, index: usize) -> Level {
-        self.lock().seen.get(&index).map_or(Level::Normal, |s| s.level)
-    }
-
-    /// Distances by URL. An empty list: this device should get only the main server.
-    fn note_distances(&self, wire: &str, ms: &HashMap<String, u16>) {
-        let mut g = self.lock();
-        let wire = wire.to_ascii_lowercase();
-        if ms.is_empty() {
-            g.distances.remove(&wire);
-            return;
-        }
-        if g.distances.len() >= MAX_DEVICES && !g.distances.contains_key(&wire) {
-            g.distances.retain(|_, (_, at)| at.elapsed() < DISTANCES_KEPT);
-            if g.distances.len() >= MAX_DEVICES {
-                return;
-            }
-        }
-        let list = self.places.iter().map(|p| ms.get(&p.url).map(|ms| (*ms).min(MAX_MS))).collect();
-        g.distances.insert(wire, (list, Instant::now()));
+        self.lock().get(&index).map_or(Level::Normal, |s| s.level)
     }
 
     fn sign(&self, time: &str, body: &[u8]) -> Option<Hmac<Sha256>> {
@@ -280,11 +260,11 @@ impl Relays {
         let index = (1..self.places.len()).find(|i| self.places[*i].url == report.url)?;
         let mut g = self.lock();
         // Each counts once, and an older one that arrives late not at all.
-        if g.seen.get(&index).is_some_and(|s| s.time_ms >= time_ms) {
+        if g.get(&index).is_some_and(|s| s.time_ms >= time_ms) {
             return None;
         }
         let level = Level::from_u8(report.level);
-        g.seen.insert(index, Seen { at: Instant::now(), time_ms, level });
+        g.insert(index, Seen { at: Instant::now(), time_ms, level });
         Some((index, report.bridges))
     }
 
@@ -360,22 +340,6 @@ pub async fn get_relays(
     Ok(axum::Json(RelayList { relays }))
 }
 
-#[derive(Deserialize)]
-pub struct Distances {
-    /// Round trip in milliseconds by server URL.
-    ms: HashMap<String, u16>,
-}
-
-pub async fn post_distances(
-    State(state): State<Arc<RouteState>>,
-    headers: HeaderMap,
-    ApiJson(req): ApiJson<Distances>,
-) -> ApiResult<axum::Json<serde_json::Value>> {
-    let wire = state.signed_in(&headers)?;
-    state.app.bridge.relays().note_distances(&wire, &req.ms);
-    Ok(axum::Json(serde_json::json!({ "ok": true })))
-}
-
 pub async fn post_report(
     State(state): State<Arc<RouteState>>,
     headers: HeaderMap,
@@ -426,12 +390,11 @@ mod tests {
     }
 
     fn alive(relays: &Relays, index: usize, level: Level) {
-        relays.lock().seen.insert(index, Seen { at: Instant::now(), time_ms: 0, level });
+        relays.lock().insert(index, Seen { at: Instant::now(), time_ms: 0, level });
     }
 
-    fn measured(relays: &Relays, wire: &str, main: u16, us: u16, eu: u16) {
-        let ms = [("https://main.example", main), ("https://us.example", us), ("https://eu.example", eu)];
-        relays.note_distances(wire, &ms.map(|(url, ms)| (url.to_string(), ms)).into());
+    fn at(relays: &Relays, main: u16, us: u16, eu: u16) -> Distances {
+        relays.read_distances(&format!("main.example~{main},us.example~{us},eu.example~{eu}"))
     }
 
     #[test]
@@ -447,42 +410,40 @@ mod tests {
     fn the_shortest_way_between_the_two_counts() {
         let relays = main_server();
         let pick = |a, b| relays.pick(a, b, Level::Normal).map(|p| p.index);
-        measured(&relays, "NewYork", 190, 10, 80);
-        measured(&relays, "london", 115, 77, 8);
-        measured(&relays, "delhi", 25, 200, 130);
-        assert_eq!(pick("newyork", "newyork2"), None);
-        assert_eq!(pick("newyork", "london"), Some(1));
-        assert_eq!(pick("london", "NEWYORK"), Some(1));
-        assert_eq!(pick("delhi", "london"), None);
-        // An older app has told nothing.
-        assert_eq!(pick("newyork", "old"), None);
-        // One that cannot reach the others any more.
-        relays.note_distances("london", &HashMap::new());
-        assert_eq!(pick("newyork", "london"), None);
+        let new_york = &at(&relays, 190, 10, 80);
+        let london = &at(&relays, 115, 77, 8);
+        let delhi = &at(&relays, 25, 200, 130);
+        assert_eq!(pick(new_york, london), Some(1));
+        assert_eq!(pick(london, new_york), Some(1));
+        assert_eq!(pick(delhi, london), None);
+        // One that cannot reach the others, and nonsense.
+        assert_eq!(pick(new_york, &relays.read_distances("main.example~40")), None);
+        for said in ["", "~", "us.example~x,main.example~-1", &"us.example~1,".repeat(500)] {
+            assert_eq!(relays.read_distances(said), [None, None, None]);
+        }
     }
 
     #[test]
     fn a_small_gain_is_not_worth_it() {
         let relays = main_server();
-        measured(&relays, "a", 50, 41, 900);
-        measured(&relays, "b", 50, 40, 900);
-        assert_eq!(relays.pick("a", "b", Level::Normal), None);
-        measured(&relays, "b", 50, 39, 900);
-        assert!(relays.pick("a", "b", Level::Normal).is_some());
+        let a = at(&relays, 50, 41, 900);
+        assert_eq!(relays.pick(&a, &at(&relays, 50, 40, 900), Level::Normal), None);
+        assert!(relays.pick(&a, &at(&relays, 50, 39, 900), Level::Normal).is_some());
     }
 
     #[test]
     fn a_silent_or_saving_server_gets_no_calls() {
         let relays = main_server();
-        for wire in ["a", "b"] {
-            measured(&relays, wire, 200, 10, 90);
-        }
-        let pick = |own| relays.pick("a", "b", own).map(|p| p.index);
+        let both = at(&relays, 200, 10, 90);
+        let pick = |own| relays.pick(&both, &both, own).map(|p| p.index);
         alive(&relays, 1, Level::Saving);
         assert_eq!(pick(Level::Normal), Some(2));
         assert_eq!(pick(Level::Saving), Some(1));
-        relays.lock().seen.remove(&2);
+        relays.lock().remove(&2);
         assert_eq!(pick(Level::Normal), None);
+        assert!(relays.has_others());
+        relays.lock().remove(&1);
+        assert!(!relays.has_others());
     }
 
     #[test]

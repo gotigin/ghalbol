@@ -237,8 +237,7 @@ pub async fn run_media_session(
                 wire_gap.take_ms(),
             )),
             _ = stop_poll.tick() => {
-                let only_voice = crate::call_servers::voice_only()
-                    && !crate::call_direct::is_direct(&controls.call_id);
+                let only_voice = crate::call_servers::video_limit_bps(&controls.call_id) == Some(0);
                 if std::mem::replace(&mut small, only_voice) != only_voice {
                     engine.set_small(only_voice);
                 }

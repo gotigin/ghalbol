@@ -16,6 +16,8 @@ pub struct Meeting {
     pub connect_url: String,
     /// Not coord itself, but another of our servers.
     pub elsewhere: bool,
+    /// Coord knows other servers and can send both of us there.
+    pub others: bool,
     /// The server also passes on this bridge's media over UDP, on this port.
     pub relay_udp_port: Option<u16>,
     /// The server saves traffic, see [`crate::call_servers::video_limit_bps`].
@@ -31,6 +33,7 @@ impl Meeting {
         Ok(Self {
             connect_url: connect_url.to_string(),
             elsewhere: !crate::call_servers::same_server(connect_url, coord_base),
+            others: answer["others"].as_bool().unwrap_or(false),
             relay_udp_port: relay_udp_port(answer),
             video_kbps: video_kbps.and_then(|k| u32::try_from(k).ok()),
         })
@@ -84,13 +87,11 @@ fn validate_bridge_connect_url(url: &str, coord_base: &str) -> Result<(), String
     crate::endpoint_guard::check_bridge_connect_url(t, coord_base)
 }
 
-/// `main_server`: on coord itself, because another server did not work just now.
 pub fn bridge_request(
     client: &CoordHttpClient,
     ident: &crate::DecryptedIdentity,
     peer_identity_wire: &str,
     call_id: &str,
-    main_server: bool,
 ) -> Result<BridgeRequestResult, crate::coord::CoordError> {
     let caller = crate::identity::normalize_identity_wire(&ident.identity_wire())?;
     let ch_url = format!("{}/v1/bridge/challenge", client.base_url());
@@ -120,7 +121,6 @@ pub fn bridge_request(
             "call_id": call_id,
             "nonce_hex": nonce_hex,
             "signature_hex": hex::encode(sig),
-            "main_server": main_server,
         }),
     )?;
     native_log::info(

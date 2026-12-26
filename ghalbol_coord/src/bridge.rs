@@ -4,6 +4,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use axum::body::Bytes;
 use axum::extract::ws::{Message, WebSocket};
 use axum::extract::{Query, State, WebSocketUpgrade};
 use axum::http::HeaderMap;
@@ -20,8 +21,8 @@ use crate::error::{ApiResult, ServerError};
 use crate::identity::{check_identity_param_len, normalize_identity_wire};
 use crate::json_extract::ApiJson;
 use crate::relay::{Relay, RelayPlace};
-use crate::relays::{MAX_CARRIED, Picked, Relays};
-use crate::traffic::{Level, Pace, Traffic};
+use crate::relays::{Distances, MAX_CARRIED, Picked, Relays};
+use crate::traffic::{Level, MAX_MESSAGE_SAVING, Pace, Traffic};
 use crate::routes::RouteState;
 
 #[derive(Clone)]
@@ -67,7 +68,7 @@ impl Drop for OfferWait {
 struct BridgeInner {
     pending: HashMap<String, PendingBridge>,
     active: HashMap<String, ActiveBridge>,
-    /// Bridges that this main server handed out and another server carries.
+    /// Bridges that this main server has sent to another one.
     elsewhere: HashMap<String, Elsewhere>,
     /// Tickets of the main server that have come here, until they expire. Each opens one bridge.
     taken: HashMap<String, Instant>,
@@ -77,7 +78,9 @@ struct Elsewhere {
     caller_wire: String,
     callee_wire: String,
     server: usize,
+    /// By the other server; until then, when the two were sent there.
     reported: Instant,
+    seen: bool,
 }
 
 #[derive(Clone)]
@@ -89,16 +92,17 @@ struct PendingBridge {
     caller_token: String,
     callee_token: String,
     expires: Instant,
-    /// Another server carries it.
-    at: Option<Picked>,
 }
 
 struct ActiveBridge {
     caller_wire: String,
     callee_wire: String,
     call_id: String,
-    caller_tx: Option<tokio::sync::mpsc::Sender<Vec<u8>>>,
-    callee_tx: Option<tokio::sync::mpsc::Sender<Vec<u8>>>,
+    caller_tx: Option<tokio::sync::mpsc::Sender<Message>>,
+    callee_tx: Option<tokio::sync::mpsc::Sender<Message>>,
+    /// How far away the servers are for each side, if its app has said it.
+    caller_near: Option<Distances>,
+    callee_near: Option<Distances>,
     /// Frames received before the peer side connected — Noise msg1 must not be dropped.
     to_caller: Vec<Vec<u8>>,
     to_callee: Vec<Vec<u8>>,
@@ -171,22 +175,60 @@ impl BridgeRegistry {
         g.active.iter().filter(|(_, a)| a.was_paired).map(|(id, _)| id.clone()).collect()
     }
 
-    /// Another server says which bridges it carries now. An offer whose two sides have met there is
-    /// not offered any more.
+    pub async fn carried_count(&self) -> usize {
+        self.carried().await.len()
+    }
+
+    /// Another server says which bridges it carries now.
     pub(crate) async fn carried_elsewhere(&self, server: usize, bridges: Vec<String>) {
-        let now = Instant::now();
         let bridges: HashSet<String> = bridges.into_iter().collect();
         let mut g = self.inner.lock().await;
-        g.elsewhere.retain(|id, b| b.server != server || bridges.contains(id));
-        for id in bridges {
-            if let Some(known) = g.elsewhere.get_mut(&id) {
-                known.reported = now;
-            } else if g.pending.get(&id).is_some_and(|p| p.is_at(server)) {
-                let Some(p) = g.pending.remove(&id) else { continue };
-                let (caller_wire, callee_wire) = (p.caller_wire, p.callee_wire);
-                g.elsewhere.insert(id, Elsewhere { caller_wire, callee_wire, server, reported: now });
+        g.elsewhere.retain(|id, b| {
+            if b.server != server {
+                return true;
+            }
+            if bridges.contains(id) {
+                (b.seen, b.reported) = (true, Instant::now());
+                return true;
+            }
+            !b.seen && b.reported.elapsed() < UNTIL_SEEN
+        });
+    }
+
+    /// The two sides have met here. When both apps have said how far away the servers are and
+    /// another one is nearer, tell them to go there. False: the bridge stays.
+    fn send_elsewhere(
+        &self,
+        here: &ServerConfig,
+        bridge: &ActiveBridge,
+        moved: &mut Option<(String, Elsewhere)>,
+    ) -> bool {
+        let sides = [(&bridge.caller_tx, &bridge.caller_near), (&bridge.callee_tx, &bridge.callee_near)];
+        let at = match sides {
+            [(_, Some(a)), (_, Some(b))] => self.relays.pick(a, b, self.traffic.level()),
+            _ => None,
+        };
+        let ticket =
+            at.as_ref().and_then(|_| self.relays.issue(is_for_files(&bridge.call_id), self.pending_ttl()));
+        let place = |token: &str| match (&at, &ticket) {
+            (Some(at), Some(t)) => Place::There(BridgeRequestResponse {
+                bridge_id: t.bridge_id.clone(),
+                token: token.to_string(),
+                meeting: self.meeting(here, Some(at)),
+            }),
+            _ => Place::Here,
+        };
+        let tokens = ticket.as_ref().map_or(["", ""], |t| [&t.caller_token, &t.callee_token]);
+        for ((tx, near), token) in sides.into_iter().zip(tokens) {
+            if let (Some(tx), Some(_)) = (tx, near) {
+                let _ = tx.try_send(place(token).message());
             }
         }
+        let (Some(at), Some(ticket)) = (at, ticket) else { return false };
+        let (caller_wire, callee_wire) = (bridge.caller_wire.clone(), bridge.callee_wire.clone());
+        let (server, reported) = (at.index, Instant::now());
+        *moved = Some((ticket.bridge_id, Elsewhere { caller_wire, callee_wire, server, reported, seen: false }));
+        true
     }
 
     /// Let in the holder of a ticket of the main server.
@@ -212,7 +254,6 @@ impl BridgeRegistry {
                 caller_token: ticket.caller_token,
                 callee_token: ticket.callee_token,
                 expires,
-                at: None,
             },
         );
     }
@@ -227,6 +268,7 @@ impl BridgeRegistry {
             connect_url: bridge_connect_ws_url(url),
             relay_udp_port: udp_port.filter(|_| level == Level::Normal),
             video_kbps: level.video_kbps(),
+            others: at.is_none() && self.relays.has_others(),
         }
     }
 
@@ -274,7 +316,7 @@ impl BridgeRegistry {
                 call_id: b.call_id.clone(),
                 caller_identity_wire: b.caller_wire.clone(),
                 token: b.callee_token.clone(),
-                meeting: self.meeting(here, b.at.as_ref()),
+                meeting: self.meeting(here, None),
             })
             .collect()
     }
@@ -300,7 +342,6 @@ impl BridgeRegistry {
         caller: &str,
         callee: &str,
         call_id: &str,
-        at: Option<Picked>,
     ) -> Result<(String, String), ServerError> {
         if caller.eq_ignore_ascii_case(callee) {
             return Err(ServerError::BadRequest(
@@ -319,15 +360,8 @@ impl BridgeRegistry {
         if g.pending.len() >= MAX_TOTAL_PENDING_BRIDGES {
             return Err(ServerError::RateLimited("bridge pending capacity".into()));
         }
-        let ticket = match &at {
-            Some(_) => self.relays.issue(is_for_files(call_id), self.pending_ttl()),
-            None => None,
-        };
-        let at = at.filter(|_| ticket.is_some());
-        let (bridge_id, caller_token, callee_token) = match ticket {
-            Some(t) => (t.bridge_id, t.caller_token, t.callee_token),
-            None => (random_bridge_id(), random_token(), random_token()),
-        };
+        let (bridge_id, caller_token, callee_token) =
+            (random_bridge_id(), random_token(), random_token());
         g.pending.insert(
             bridge_id.clone(),
             PendingBridge {
@@ -338,7 +372,6 @@ impl BridgeRegistry {
                 caller_token: caller_token.clone(),
                 callee_token,
                 expires: Instant::now() + self.pending_ttl(),
-                at,
             },
         );
         Ok((bridge_id, caller_token))
@@ -351,12 +384,6 @@ impl BridgeRegistry {
         if let Some(active) = g.active.remove(bridge_id) {
             active.notify.notify_waiters();
         }
-    }
-}
-
-impl PendingBridge {
-    fn is_at(&self, server: usize) -> bool {
-        self.at.as_ref().is_some_and(|p| p.index == server)
     }
 }
 
@@ -485,11 +512,15 @@ const MAX_CONNECT_TOKEN_LEN: usize = 128;
 const MAX_RELAY_OUTBOUND_FRAMES: usize = 64;
 /// A side that takes nothing for this long is gone.
 const MAX_FORWARD_WAIT: Duration = Duration::from_secs(20);
+/// While a sender waits for the traffic limit.
+const LOOK_AT_LIMIT: Duration = Duration::from_secs(5);
+/// The other server has this long to report a bridge that was sent there.
+const UNTIL_SEEN: Duration = Duration::from_secs(45);
 
 /// Hand one frame to the other leg. While that leg is slow nothing more is read from the sender,
 /// whose app then notices and sends less. False when the other leg is gone.
-async fn forward_to_peer(peer_tx: &tokio::sync::mpsc::Sender<Vec<u8>>, data: &[u8]) -> bool {
-    peer_tx.send_timeout(data.to_vec(), MAX_FORWARD_WAIT).await.is_ok()
+async fn forward_to_peer(peer_tx: &tokio::sync::mpsc::Sender<Message>, data: Bytes) -> bool {
+    peer_tx.send_timeout(Message::Binary(data), MAX_FORWARD_WAIT).await.is_ok()
 }
 
 fn tokens_equal(a: &str, b: &str) -> bool {
@@ -571,9 +602,6 @@ pub struct BridgeRequestBody {
     pub signature_hex: String,
     #[serde(default)]
     pub caller_identity_wire: Option<String>,
-    /// The app could not get through on another server just now.
-    #[serde(default)]
-    pub main_server: bool,
 }
 
 /// Where the two sides of a bridge connect to.
@@ -587,6 +615,24 @@ pub struct Meeting {
     /// files.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub video_kbps: Option<u32>,
+    /// There are more servers: say with `near` how far away they are, and wait for [`Place`].
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub others: bool,
+}
+
+/// The first message to an app that has said `near`, once both sides are there.
+#[derive(Serialize)]
+#[serde(rename_all = "snake_case")]
+enum Place {
+    Here,
+    /// Both go on to another server.
+    There(BridgeRequestResponse),
+}
+
+impl Place {
+    fn message(&self) -> Message {
+        Message::Text(serde_json::to_string(self).unwrap_or_default().into())
+    }
 }
 
 #[derive(Serialize)]
@@ -601,6 +647,8 @@ pub struct BridgeRequestResponse {
 pub struct BridgeConnectQuery {
     pub bridge_id: String,
     pub token: String,
+    /// See [`Relays::read_distances`].
+    pub near: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -645,12 +693,8 @@ pub async fn post_bridge_request(
 
     let registry = state.app.bridge.clone();
     // One lock: replace, cap check, insert. Split locks raced past max_per_peer.
-    let at = match req.main_server {
-        true => None,
-        false => registry.relays.pick(&caller, &callee, registry.traffic.level()),
-    };
-    let meeting = registry.meeting(&state.app.config, at.as_ref());
-    let (bridge_id, caller_token) = registry.admit(&caller, &callee, call_id, at).await?;
+    let meeting = registry.meeting(&state.app.config, None);
+    let (bridge_id, caller_token) = registry.admit(&caller, &callee, call_id).await?;
 
     {
         let mut ch = state.challenges.lock().await;
@@ -733,13 +777,14 @@ pub async fn ws_bridge_connect(
     State(state): State<Arc<RouteState>>,
     Query(q): Query<BridgeConnectQuery>,
 ) -> impl IntoResponse {
-    let registry = state.app.bridge.clone();
+    let app = Arc::clone(&state.app);
     ws.max_message_size(MAX_WS_MESSAGE_BYTES)
         .max_frame_size(MAX_WS_MESSAGE_BYTES)
-        .on_upgrade(move |socket| handle_bridge_socket(socket, registry, q))
+        .on_upgrade(move |socket| handle_bridge_socket(socket, app, q))
 }
 
-async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: BridgeConnectQuery) {
+async fn handle_bridge_socket(socket: WebSocket, app: Arc<crate::AppState>, q: BridgeConnectQuery) {
+    let registry = app.bridge.clone();
     let bridge_id = q.bridge_id.trim().to_string();
     let token = q.token.trim().to_string();
     if bridge_id.is_empty()
@@ -773,7 +818,8 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
         return;
     };
 
-    let (tx, mut rx) = tokio::sync::mpsc::channel::<Vec<u8>>(MAX_RELAY_OUTBOUND_FRAMES);
+    let near = q.near.as_deref().map(|said| registry.relays.read_distances(said));
+    let (tx, mut rx) = tokio::sync::mpsc::channel::<Message>(MAX_RELAY_OUTBOUND_FRAMES);
     let notify = Arc::new(Notify::new());
     let (paired, flush_to_self, cancel) = {
         let mut g = registry.inner.lock().await;
@@ -781,6 +827,7 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
             tracing::warn!(bridge_id = %bridge_id, "bridge connect rejected — active capacity");
             return;
         }
+        let mut moved = None;
         let (paired, flush, cancel) = {
             let active = g
                 .active
@@ -791,6 +838,8 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
                     call_id: pending.call_id.clone(),
                     caller_tx: None,
                     callee_tx: None,
+                    caller_near: None,
+                    callee_near: None,
                     to_caller: Vec::new(),
                     to_callee: Vec::new(),
                     bytes_relayed: 0,
@@ -804,13 +853,16 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
                     return;
                 }
                 active.caller_tx = Some(tx.clone());
+                active.caller_near = near;
             } else if active.callee_tx.is_some() {
                 tracing::warn!(bridge_id = %bridge_id, "bridge connect rejected — callee already attached");
                 return;
             } else {
                 active.callee_tx = Some(tx.clone());
+                active.callee_near = near;
             }
-            let paired = active.caller_tx.is_some() && active.callee_tx.is_some();
+            let met = active.caller_tx.is_some() && active.callee_tx.is_some();
+            let paired = met && !registry.send_elsewhere(&app.config, active, &mut moved);
             if paired {
                 active.was_paired = true;
                 let tokens = [&*pending.caller_token, &*pending.callee_token];
@@ -827,8 +879,13 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
             let cancel = Arc::clone(&active.notify);
             (paired, flush, cancel)
         };
-        if paired {
+        if paired || moved.is_some() {
             g.pending.remove(&bridge_id);
+        }
+        if let Some((new_id, bridge)) = moved {
+            // The two leave by themselves when they have read where to go.
+            g.active.remove(&bridge_id);
+            g.elsewhere.insert(new_id, bridge);
         }
         (paired, flush, cancel)
     };
@@ -840,7 +897,7 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
 
     // Deliver any frames the peer sent before we connected (critical for Noise XX msg1).
     for bytes in flush_to_self {
-        if tx.try_send(bytes).is_err() {
+        if tx.try_send(Message::Binary(bytes.into())).is_err() {
             tracing::warn!(bridge_id = %bridge_id, role = %role, "bridge relay queue full on connect");
             let mut g = registry.inner.lock().await;
             detach_bridge_role(&mut g, &bridge_id, role);
@@ -851,8 +908,8 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
     let (mut ws_tx, mut ws_rx) = socket.split();
     let relay_cancel = Arc::clone(&cancel);
     let relay_task = tokio::spawn(async move {
-        while let Some(bytes) = rx.recv().await {
-            if ws_tx.send(Message::Binary(bytes.into())).await.is_err() {
+        while let Some(message) = rx.recv().await {
+            if ws_tx.send(message).await.is_err() {
                 // Outbound stalled (slow/dead peer). Wake the read loop now — do not hold
                 // `active` until idle timeout while the peer leg is still paired.
                 relay_cancel.notify_waiters();
@@ -874,8 +931,11 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
                         if data.is_empty() {
                             continue;
                         }
-                        last_activity = Instant::now();
-                        let wait = registry.traffic.wait(&mut pace, data.len());
+                        if data.len() > MAX_MESSAGE_SAVING && registry.traffic.level() != Level::Normal {
+                            tracing::warn!(bridge_id = %bridge_id, bytes = data.len(), "message too large while saving");
+                            break;
+                        }
+                        let mut wait = registry.traffic.wait(&mut pace, data.len());
                         let forward = {
                             let mut g = registry.inner.lock().await;
                             if let Some(a) = g.active.get_mut(&bridge_id) {
@@ -913,7 +973,7 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
                             None => break,
                             Some(Ok(peer_tx)) => {
                                 let forwarded = tokio::select! {
-                                    ok = forward_to_peer(&peer_tx, &data) => ok,
+                                    ok = forward_to_peer(&peer_tx, data) => ok,
                                     _ = cancel.notified() => break,
                                 };
                                 if !forwarded {
@@ -924,17 +984,25 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
                                     );
                                     break;
                                 }
-                                last_activity = Instant::now();
                             }
                             Some(Err(())) => {}
                         }
                         // Until then nothing more is read, and the sender notices.
-                        if !wait.is_zero() {
-                            tokio::select! {
-                                () = tokio::time::sleep(wait) => {}
-                                _ = cancel.notified() => break,
+                        // Asked again on the way, because the limit may change.
+                        let ended = loop {
+                            if wait.is_zero() {
+                                break false;
                             }
+                            tokio::select! {
+                                () = tokio::time::sleep(wait.min(LOOK_AT_LIMIT)) => {}
+                                _ = cancel.notified() => break true,
+                            }
+                            wait = registry.traffic.wait(&mut pace, 0);
+                        };
+                        if ended {
+                            break;
                         }
+                        last_activity = Instant::now();
                     }
                     Some(Ok(Message::Close(_))) | None => break,
                     Some(Err(_)) => break,
@@ -1060,7 +1128,6 @@ mod tests {
                     caller_token: "t1".into(),
                     callee_token: "t2".into(),
                     expires: now + Duration::from_secs(60),
-                    at: None,
                 },
             );
             g.pending.insert(
@@ -1073,7 +1140,6 @@ mod tests {
                     caller_token: "t3".into(),
                     callee_token: "t4".into(),
                     expires: now - Duration::from_secs(1),
-                    at: None,
                 },
             );
         }
@@ -1100,7 +1166,6 @@ mod tests {
                     caller_token: "a".into(),
                     callee_token: "b".into(),
                     expires: now + Duration::from_secs(90),
-                    at: None,
                 },
             );
         }
@@ -1116,7 +1181,7 @@ mod tests {
         for i in 0..12 {
             let reg = reg.clone();
             tasks.push(tokio::spawn(async move {
-                reg.admit("caller", &format!("callee-{i}"), &format!("c-{i}"), None)
+                reg.admit("caller", &format!("callee-{i}"), &format!("c-{i}"))
                     .await
                     .is_ok()
             }));
@@ -1134,9 +1199,9 @@ mod tests {
     #[tokio::test]
     async fn replace_frees_a_slot_and_expired_pending_drops_half_open() {
         let reg = registry_for_test(1, 90);
-        let (id, _token) = reg.admit("caller", "callee", "c1", None).await.unwrap();
-        assert!(reg.admit("caller", "other", "c2", None).await.is_err());
-        let (replaced, _) = reg.admit("caller", "callee", "c3", None).await.unwrap();
+        let (id, _token) = reg.admit("caller", "callee", "c1").await.unwrap();
+        assert!(reg.admit("caller", "other", "c2").await.is_err());
+        let (replaced, _) = reg.admit("caller", "callee", "c3").await.unwrap();
         assert_ne!(id, replaced);
         assert_eq!(pending_ids(&reg).await, vec![replaced.clone()]);
 
@@ -1152,6 +1217,8 @@ mod tests {
                     call_id: pending.call_id.clone(),
                     caller_tx: Some(tx),
                     callee_tx: None,
+                    caller_near: None,
+                    callee_near: None,
                     to_caller: Vec::new(),
                     to_callee: Vec::new(),
                     bytes_relayed: 0,
@@ -1191,6 +1258,8 @@ mod tests {
             call_id: call_id.into(),
             caller_tx: None,
             callee_tx: None,
+            caller_near: None,
+            callee_near: None,
             to_caller: Vec::new(),
             to_callee: Vec::new(),
             bytes_relayed: 0,
@@ -1241,7 +1310,7 @@ mod tests {
     #[tokio::test]
     async fn paired_bridge_frees_slots_when_first_leg_detaches() {
         let reg = registry_for_test(4, 90);
-        let (bridge_id, _caller_tok) = reg.admit("caller", "callee", "c-pair", None).await.unwrap();
+        let (bridge_id, _caller_tok) = reg.admit("caller", "callee", "c-pair").await.unwrap();
         let notify = Arc::new(Notify::new());
         let (caller_tx, _caller_rx) = tokio::sync::mpsc::channel(MAX_RELAY_OUTBOUND_FRAMES);
         let (callee_tx, _callee_rx) = tokio::sync::mpsc::channel(MAX_RELAY_OUTBOUND_FRAMES);
@@ -1256,6 +1325,8 @@ mod tests {
                     call_id: pending.call_id.clone(),
                     caller_tx: Some(caller_tx),
                     callee_tx: Some(callee_tx),
+                    caller_near: None,
+                    callee_near: None,
                     to_caller: Vec::new(),
                     to_callee: Vec::new(),
                     bytes_relayed: 0,
@@ -1293,12 +1364,11 @@ mod tests {
                         caller_token: "a".into(),
                         callee_token: "b".into(),
                         expires: now + Duration::from_secs(90),
-                        at: None,
-                    },
+                        },
                 );
             }
         }
-        let err = reg.admit("fresh-caller", "fresh-callee", "c-new", None).await;
+        let err = reg.admit("fresh-caller", "fresh-callee", "c-new").await;
         assert!(matches!(
             err,
             Err(ServerError::RateLimited(ref m)) if m.contains("pending capacity")
@@ -1309,7 +1379,7 @@ mod tests {
     async fn callee_pending_poll_respects_response_cap() {
         let reg = registry_for_test(128, 90);
         for i in 0..48u8 {
-            reg.admit(&format!("caller-{i}"), "victim", &format!("cap-{i}"), None)
+            reg.admit(&format!("caller-{i}"), "victim", &format!("cap-{i}"))
                 .await
                 .unwrap();
         }
@@ -1328,22 +1398,22 @@ mod tests {
     #[tokio::test(start_paused = true)]
     async fn a_full_queue_makes_the_sender_wait() {
         let (tx, mut rx) = tokio::sync::mpsc::channel(1);
-        assert!(forward_to_peer(&tx, &[1]).await);
+        assert!(forward_to_peer(&tx, Bytes::from_static(&[1])).await);
         let waiting = tokio::spawn({
             let tx = tx.clone();
-            async move { forward_to_peer(&tx, &[2]).await }
+            async move { forward_to_peer(&tx, Bytes::from_static(&[2])).await }
         });
         tokio::time::sleep(Duration::from_secs(5)).await;
         assert!(!waiting.is_finished());
-        assert_eq!(rx.recv().await, Some(vec![1]));
+        assert_eq!(rx.recv().await, Some(Message::Binary(Bytes::from_static(&[1]))));
         assert!(waiting.await.unwrap());
-        assert!(!forward_to_peer(&tx, &[3]).await, "nothing taken for too long");
+        assert!(!forward_to_peer(&tx, Bytes::from_static(&[3])).await, "nothing taken for too long");
     }
 
     #[tokio::test]
     async fn admit_revoke_does_not_leave_peer_count() {
         let reg = registry_for_test(2, 90);
-        let (id, _) = reg.admit("caller", "callee", "c1", None).await.unwrap();
+        let (id, _) = reg.admit("caller", "callee", "c1").await.unwrap();
         assert_eq!(reg.count_for_peer("caller").await, 1);
         reg.revoke_admitted(&id).await;
         assert_eq!(reg.count_for_peer("caller").await, 0);
@@ -1383,7 +1453,6 @@ mod tests {
                     caller_token: "ct".into(),
                     callee_token: "kt".into(),
                     expires: expired,
-                    at: None,
                 },
             );
             g.active.insert(
@@ -1394,6 +1463,8 @@ mod tests {
                     call_id: "c-expire".into(),
                     caller_tx: Some(caller_tx),
                     callee_tx: None,
+                    caller_near: None,
+                    callee_near: None,
                     to_caller: Vec::new(),
                     to_callee: Vec::new(),
                     bytes_relayed: 0,
@@ -1415,7 +1486,7 @@ mod tests {
     #[tokio::test]
     async fn pending_expire_then_new_admit_and_replace_combo() {
         let reg = registry_for_test(2, 1);
-        let (stale_id, _) = reg.admit("caller", "callee", "call-stale", None).await.unwrap();
+        let (stale_id, _) = reg.admit("caller", "callee", "call-stale").await.unwrap();
         assert_eq!(reg.count_for_peer("caller").await, 1);
 
         tokio::time::sleep(Duration::from_millis(1100)).await;
@@ -1423,11 +1494,11 @@ mod tests {
         assert!(reg.inner.lock().await.pending.is_empty());
         assert_eq!(reg.count_for_peer("caller").await, 0);
 
-        let (fresh_id, _) = reg.admit("caller", "callee", "call-fresh", None).await.unwrap();
+        let (fresh_id, _) = reg.admit("caller", "callee", "call-fresh").await.unwrap();
         assert_ne!(stale_id, fresh_id);
         assert_eq!(reg.count_for_peer("caller").await, 1);
 
-        let (chained_id, _) = reg.admit("caller", "callee", "call-chain", None).await.unwrap();
+        let (chained_id, _) = reg.admit("caller", "callee", "call-chain").await.unwrap();
         assert_ne!(chained_id, fresh_id);
         assert_eq!(reg.count_for_peer("caller").await, 1);
         let pending = reg.inner.lock().await.pending.get(&chained_id).cloned();
@@ -1447,6 +1518,8 @@ mod tests {
                     call_id: p.call_id,
                     caller_tx: Some(tx),
                     callee_tx: None,
+                    caller_near: None,
+                    callee_near: None,
                     to_caller: Vec::new(),
                     to_callee: Vec::new(),
                     bytes_relayed: 0,
@@ -1462,7 +1535,7 @@ mod tests {
         assert_eq!(reg.count_for_peer("caller").await, 0);
         assert!(reg.inner.lock().await.active.is_empty());
 
-        let (after_id, _) = reg.admit("caller", "callee", "call-after", None).await.unwrap();
+        let (after_id, _) = reg.admit("caller", "callee", "call-after").await.unwrap();
         assert_eq!(reg.count_for_peer("caller").await, 1);
         assert!(reg.inner.lock().await.pending.contains_key(&after_id));
     }
@@ -1484,6 +1557,8 @@ mod tests {
                     call_id: "c-bp".into(),
                     caller_tx: Some(caller_leg_tx),
                     callee_tx: Some(callee_leg_tx),
+                    caller_near: None,
+                    callee_near: None,
                     to_caller: Vec::new(),
                     to_callee: Vec::new(),
                     bytes_relayed: 0,

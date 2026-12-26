@@ -1,10 +1,13 @@
 //! Keeps this server's traffic within what is paid for.
 //!
-//! A cloud provider does not stop at a limit, it bills more. So the server counts what goes through
-//! its network interface (everything on the machine, both directions) and saves in steps as the
-//! month's allowance runs out. Only calls and files that go through this server are affected, and
-//! none is refused: they get slower, the sending app notices and makes its picture smaller, and
-//! voice still fits. Direct calls and text messages don't pass through here.
+//! A cloud provider does not stop at a limit, it bills more. A month's allowance covers what comes in
+//! and what goes out, but beyond it only what goes out costs money. So the steps follow what this
+//! server sends, which nobody can drive up by throwing packets at it, and the last one begins
+//! when everything together has used up the allowance.
+//!
+//! Only calls and files that go through this server are affected, and none is refused: they get
+//! slower, the sending app notices and makes its picture smaller, and voice still fits. Direct
+//! calls and text messages don't pass through here.
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU8, Ordering};
@@ -20,7 +23,8 @@ const EVERY: Duration = Duration::from_secs(10);
 const SAVE_EVERY: u32 = 6;
 const DAY: u64 = 86_400;
 
-/// Percent of the month's allowance from which on the server saves.
+/// Percent of what may be sent in a month (half of the allowance: what goes out has come in before)
+/// from which on the server saves.
 const SAVING_FROM: u64 = 80;
 const TIGHT_FROM: u64 = 92;
 /// The same for one day, so that a single day cannot use up the month.
@@ -31,10 +35,13 @@ const DAY_TIGHT_FROM: u64 = 15;
 /// direct way for a file.
 const CALL_BURST: f64 = 64.0 * 1024.0;
 const FILES_BURST: f64 = 256.0 * 1024.0;
+const LAST_BURST: f64 = 16.0 * 1024.0;
+/// While the server saves. Our apps send 8 KB at most.
+pub(crate) const MAX_MESSAGE_SAVING: usize = 64 * 1024;
 /// Even without any money left calls can still be set up, and one can be talked over.
 const LAST_RATE_MIN: f64 = 12_000.0;
-/// The longest that one message makes its sender wait.
-const LONGEST_WAIT: Duration = Duration::from_secs(10);
+/// Bridges that have sent something within this time share what is left.
+const SHARE_EVERY: Duration = Duration::from_secs(5);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(u8)]
@@ -45,7 +52,7 @@ pub enum Level {
     Saving,
     /// The smallest picture and voice.
     Tight,
-    /// The allowance is used up: all bridges together share what may still be spent.
+    /// The allowance is used up: the bridges share what may still be spent.
     Last,
 }
 
@@ -88,36 +95,37 @@ pub struct Pace {
     /// Below zero: this many bytes too early.
     left: f64,
     at: Instant,
+    /// The last [`SHARE_EVERY`] in which it was counted.
+    counted_in: u64,
 }
 
 impl Pace {
     pub fn new(files: bool) -> Self {
-        Self { files, left: Self::burst(files), at: Instant::now() }
+        let left = if files { FILES_BURST } else { CALL_BURST };
+        Self { files, left, at: Instant::now(), counted_in: u64::MAX }
     }
 
-    fn burst(files: bool) -> f64 {
-        if files { FILES_BURST } else { CALL_BURST }
-    }
-
-    fn wait(&mut self, level: Level, bytes: usize, now: Instant) -> Duration {
-        let burst = Self::burst(self.files);
+    /// Counts these bytes, and says how long until the next ones may come. `share`: what is left
+    /// for this direction at [`Level::Last`].
+    fn wait(&mut self, level: Level, share: f64, bytes: usize, now: Instant) -> Duration {
+        let burst = match (level, self.files) {
+            (Level::Last, _) => LAST_BURST,
+            (_, true) => FILES_BURST,
+            (_, false) => CALL_BURST,
+        };
+        let since = now.saturating_duration_since(self.at).as_secs_f64();
+        self.at = now;
         let Some(rate) = level.rate(self.files) else {
             self.left = burst;
-            self.at = now;
             return Duration::ZERO;
         };
-        take(&mut self.left, &mut self.at, burst, rate, bytes, now)
+        let rate = if level == Level::Last { rate.min(share) } else { rate };
+        self.left = (self.left + since * rate).min(burst) - bytes as f64;
+        if self.left >= 0.0 {
+            return Duration::ZERO;
+        }
+        Duration::try_from_secs_f64(-self.left / rate).unwrap_or(Duration::MAX)
     }
-}
-
-fn take(left: &mut f64, at: &mut Instant, burst: f64, rate: f64, bytes: usize, now: Instant) -> Duration {
-    let since = now.saturating_duration_since(*at).as_secs_f64();
-    *at = now;
-    *left = (*left + since * rate).min(burst) - bytes as f64;
-    if *left >= 0.0 {
-        return Duration::ZERO;
-    }
-    Duration::from_secs_f64((-*left / rate).min(LONGEST_WAIT.as_secs_f64()))
 }
 
 /// What has gone through the interface. Also the file it is kept in.
@@ -125,22 +133,37 @@ fn take(left: &mut f64, at: &mut Instant, burst: f64, rate: f64, bytes: usize, n
 struct Counted {
     /// Months and days since 1970, in UTC.
     month: u64,
+    /// In and out.
     month_bytes: u64,
+    month_out: u64,
+    /// Sent when the allowance was used up already: this is billed.
+    month_paid: u64,
     day: u64,
-    day_bytes: u64,
-    /// The interface's own counter when it was last read, and the system start it belongs to.
-    counter: u64,
+    day_out: u64,
+    /// The interface's own counters when they were last read, and the system start they belong to.
+    counter: Io,
     boot: String,
 }
 
+/// Bytes that came in and went out.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Io {
+    pub received: u64,
+    pub sent: u64,
+}
+
 impl Counted {
-    fn note(&mut self, counter: u64, boot: &str, now: u64) {
+    fn note(&mut self, counter: Io, boot: &str, now: u64, allowed: u64) {
+        // Smaller: the interface was set up anew.
+        let more = |new: u64, old: u64| new.checked_sub(old).unwrap_or(new);
         let new = if self.boot == boot {
-            // Smaller: the interface was set up anew.
-            counter.checked_sub(self.counter).unwrap_or(counter)
+            Io {
+                received: more(counter.received, self.counter.received),
+                sent: more(counter.sent, self.counter.sent),
+            }
         } else if self.boot.is_empty() {
             // Never counted before: what went by earlier belongs to no known month.
-            0
+            Io::default()
         } else {
             counter
         };
@@ -148,19 +171,23 @@ impl Counted {
         self.boot = boot.to_string();
         let (month, day) = (month_of(now).0, now / DAY);
         if self.month != month {
-            (self.month, self.month_bytes) = (month, 0);
+            (self.month, self.month_bytes, self.month_out, self.month_paid) = (month, 0, 0, 0);
         }
         if self.day != day {
-            (self.day, self.day_bytes) = (day, 0);
+            (self.day, self.day_out) = (day, 0);
         }
-        self.month_bytes = self.month_bytes.saturating_add(new);
-        self.day_bytes = self.day_bytes.saturating_add(new);
+        if self.month_bytes >= allowed {
+            self.month_paid = self.month_paid.saturating_add(new.sent);
+        }
+        self.month_bytes = self.month_bytes.saturating_add(new.received).saturating_add(new.sent);
+        self.month_out = self.month_out.saturating_add(new.sent);
+        self.day_out = self.day_out.saturating_add(new.sent);
     }
 
     fn level(&self, allowed: u64) -> Level {
-        let percent = |bytes: u64| (u128::from(bytes) * 100 / u128::from(allowed.max(1))) as u64;
-        let (month, day) = (percent(self.month_bytes), percent(self.day_bytes));
-        if month >= 100 {
+        let percent = |sent: u64| (u128::from(sent) * 200 / u128::from(allowed.max(1))) as u64;
+        let (month, day) = (percent(self.month_out), percent(self.day_out));
+        if self.month_bytes >= allowed {
             Level::Last
         } else if month >= TIGHT_FROM || day >= DAY_TIGHT_FROM {
             Level::Tight
@@ -204,8 +231,25 @@ struct Shared {
     counted: Counted,
     /// What all bridges together may still send at [`Level::Last`].
     last_rate: f64,
-    left: f64,
-    at: Instant,
+    /// How many directions of bridges have sent something in this [`SHARE_EVERY`] and in the last.
+    period: u64,
+    senders: [u32; 2],
+}
+
+impl Shared {
+    /// The part of one direction.
+    fn share(&mut self, pace: &mut Pace, period: u64, sends: bool) -> f64 {
+        if self.period != period {
+            let before = if period == self.period + 1 { self.senders[0] } else { 0 };
+            (self.period, self.senders) = (period, [0, before]);
+        }
+        if sends && pace.counted_in != period {
+            pace.counted_in = period;
+            self.senders[0] += 1;
+        }
+        // A call has two.
+        self.last_rate / f64::from(self.senders[0].max(self.senders[1]).max(2))
+    }
 }
 
 pub struct Traffic {
@@ -214,6 +258,7 @@ pub struct Traffic {
     /// What may be paid for beyond that.
     extra: u64,
     level: AtomicU8,
+    started: Instant,
     shared: Mutex<Shared>,
 }
 
@@ -223,11 +268,12 @@ impl Traffic {
             allowed,
             extra,
             level: AtomicU8::new(0),
+            started: Instant::now(),
             shared: Mutex::new(Shared {
                 counted: Counted::default(),
                 last_rate: LAST_RATE_MIN,
-                left: 0.0,
-                at: Instant::now(),
+                period: 0,
+                senders: [0; 2],
             }),
         }
     }
@@ -243,23 +289,22 @@ impl Traffic {
     /// How long the sender of these bytes waits before its next ones are read.
     pub fn wait(&self, pace: &mut Pace, bytes: usize) -> Duration {
         let (level, now) = (self.level(), Instant::now());
-        let own = pace.wait(level, bytes, now);
-        if level < Level::Last {
-            return own;
-        }
-        let mut g = self.lock();
-        let Shared { last_rate, left, at, .. } = &mut *g;
-        own.max(take(left, at, *last_rate, *last_rate, bytes, now))
+        let share = if level == Level::Last {
+            let period = now.saturating_duration_since(self.started).as_secs() / SHARE_EVERY.as_secs();
+            self.lock().share(pace, period, bytes > 0)
+        } else {
+            0.0
+        };
+        pace.wait(level, share, bytes, now)
     }
 
-    /// The interface counter stands at `counter` since the system start `boot`.
-    pub fn note(&self, counter: u64, boot: &str, now: u64) -> Level {
+    /// The interface counters stand at `counter` since the system start `boot`.
+    pub fn note(&self, counter: Io, boot: &str, now: u64) -> Level {
         let mut g = self.lock();
-        g.counted.note(counter, boot, now);
+        g.counted.note(counter, boot, now, self.allowed);
         let level = g.counted.level(self.allowed);
-        let left = (self.allowed + self.extra).saturating_sub(g.counted.month_bytes);
-        // Each byte passed on is counted twice, coming in and going out.
-        g.last_rate = (left as f64 / month_of(now).1.max(1) as f64 / 2.0).max(LAST_RATE_MIN);
+        let left = self.extra.saturating_sub(g.counted.month_paid);
+        g.last_rate = (left as f64 / month_of(now).1.max(1) as f64).max(LAST_RATE_MIN);
         self.level.store(level as u8, Ordering::Relaxed);
         level
     }
@@ -295,12 +340,14 @@ impl Traffic {
                     continue;
                 };
                 let level = traffic.note(counter, boot, unix_now());
-                relay.stop(level == Level::Last);
+                // Media over UDP is not slowed down, so it goes through the bridge from now on.
+                relay.stop(level != Level::Normal);
                 let counted = traffic.lock().counted.clone();
                 if level != before || n == 0 {
                     tracing::info!(
                         ?level,
                         month_mb = counted.month_bytes / 1_000_000,
+                        sent_mb = counted.month_out / 1_000_000,
                         allowed_mb = traffic.allowed / 1_000_000,
                         "traffic of this month"
                     );
@@ -330,12 +377,12 @@ fn save(file: &Path, counted: &Counted) -> std::io::Result<()> {
     std::fs::rename(new, file)
 }
 
-fn read_counter(interface: &str) -> Option<u64> {
+fn read_counter(interface: &str) -> Option<Io> {
     let read = |name: &str| -> Option<u64> {
         let path = format!("/sys/class/net/{interface}/statistics/{name}");
         std::fs::read_to_string(path).ok()?.trim().parse().ok()
     };
-    Some(read("rx_bytes")?.saturating_add(read("tx_bytes")?))
+    Some(Io { received: read("rx_bytes")?, sent: read("tx_bytes")? })
 }
 
 /// The interface of the IPv4 default route.
@@ -366,69 +413,104 @@ mod tests {
         assert_eq!(month_of(1_835_395_200), (58 * 12 + 1, DAY));
     }
 
+    fn io(received: u64, sent: u64) -> Io {
+        Io { received, sent }
+    }
+
     #[test]
     fn counts_over_restarts_and_starts_again_each_month() {
         let mut c = Counted::default();
-        c.note(500, "a", DEC);
-        assert_eq!(c.month_bytes, 0);
-        c.note(800, "a", DEC + 10);
-        assert_eq!((c.month_bytes, c.day_bytes), (300, 300));
+        let mut note = |counter, boot, now| {
+            c.note(counter, boot, now, 1_000);
+            (c.month_bytes, c.month_out, c.day_out, c.month_paid)
+        };
+        assert_eq!(note(io(400, 100), "a", DEC), (0, 0, 0, 0));
+        assert_eq!(note(io(600, 200), "a", DEC + 10), (300, 100, 100, 0));
         // The program was away, the machine not.
-        c.note(1_000, "a", DEC + DAY);
-        assert_eq!((c.month_bytes, c.day_bytes), (500, 200));
-        c.note(40, "b", DEC + DAY + 10);
-        assert_eq!(c.month_bytes, 540);
-        c.note(50, "b", DEC + 31 * DAY);
-        assert_eq!((c.month_bytes, c.day_bytes), (10, 10));
+        assert_eq!(note(io(700, 250), "a", DEC + DAY), (450, 150, 50, 0));
+        assert_eq!(note(io(500, 60), "b", DEC + DAY + 10), (1_010, 210, 110, 0));
+        // The allowance is used up: from now on what goes out costs money.
+        assert_eq!(note(io(900, 90), "b", DEC + DAY + 20), (1_440, 240, 140, 30));
+        assert_eq!(note(io(905, 95), "b", DEC + 31 * DAY), (10, 5, 5, 0));
     }
 
     #[test]
     fn saves_more_as_the_allowance_runs_out() {
-        let level = |month, day| {
-            Counted { month_bytes: month * GB, day_bytes: day * GB, ..Default::default() }.level(1000 * GB)
+        let level = |all: u64, sent: u64, day: u64| {
+            let (month_bytes, month_out, day_out) = (all * GB, sent * GB, day * GB);
+            Counted { month_bytes, month_out, day_out, ..Default::default() }.level(1000 * GB)
         };
-        assert_eq!(level(799, 99), Level::Normal);
-        assert_eq!(level(800, 0), Level::Saving);
-        assert_eq!(level(920, 0), Level::Tight);
-        assert_eq!(level(1000, 0), Level::Last);
-        assert_eq!(level(100, 100), Level::Saving);
-        assert_eq!(level(150, 150), Level::Tight);
+        assert_eq!(level(798, 399, 49), Level::Normal);
+        assert_eq!(level(800, 400, 0), Level::Saving);
+        assert_eq!(level(920, 460, 0), Level::Tight);
+        assert_eq!(level(1000, 500, 0), Level::Last);
+        assert_eq!(level(100, 50, 50), Level::Saving);
+        assert_eq!(level(150, 75, 75), Level::Tight);
+        // What others send to us changes nothing until it has used up the allowance.
+        assert_eq!(level(999, 20, 20), Level::Normal);
+        assert_eq!(level(1000, 20, 20), Level::Last);
     }
 
     #[test]
     fn a_bridge_is_slowed_to_its_rate() {
         let start = Instant::now();
         let mut pace = Pace::new(false);
-        assert_eq!(pace.wait(Level::Normal, 10_000_000, start), Duration::ZERO);
-        assert_eq!(pace.wait(Level::Tight, 60_000, start), Duration::ZERO);
-        // Read again only when told to: ten seconds carry what the rate allows.
-        let (mut now, mut sent) = (start, 0);
-        while now < start + Duration::from_secs(10) {
-            now += pace.wait(Level::Tight, 1_000, now).max(Duration::from_millis(1));
-            sent += 1_000;
+        assert_eq!(pace.wait(Level::Normal, 0.0, 10_000_000, start), Duration::ZERO);
+        assert_eq!(pace.wait(Level::Tight, 0.0, 60_000, start), Duration::ZERO);
+        // Read again only when told to: ten seconds carry what the rate allows, in small messages
+        // and in large ones.
+        for size in [1_000, MAX_MESSAGE_SAVING] {
+            let mut pace = Pace::new(false);
+            let (mut now, mut sent) = (start, 0);
+            while now < start + Duration::from_secs(100) {
+                now += pace.wait(Level::Tight, 0.0, size, now).max(Duration::from_millis(1));
+                sent += size;
+            }
+            assert!((2_500_000..=2_650_000).contains(&sent), "{sent}");
         }
-        assert!((245_000..=260_000).contains(&sent), "{sent}");
         // Voice alone never waits.
         let mut voice = Pace::new(false);
         for i in 0..1_000u32 {
             let at = start + Duration::from_millis(20) * i;
-            assert_eq!(voice.wait(Level::Tight, 200, at), Duration::ZERO);
+            assert_eq!(voice.wait(Level::Tight, 0.0, 200, at), Duration::ZERO);
         }
     }
 
     #[test]
     fn bridges_share_what_may_still_be_spent() {
         let t = Traffic::new(1000 * GB, 60 * GB);
-        t.note(0, "a", DEC);
-        assert_eq!(t.note(1000 * GB, "a", DEC + 21 * DAY), Level::Last);
-        // 60 GB for ten days, coming in and going out.
-        assert!((34_000.0..35_000.0).contains(&t.lock().last_rate));
-        let mut paces: Vec<Pace> = (0..20).map(|_| Pace::new(false)).collect();
-        let longest = paces.iter_mut().map(|p| t.wait(p, 10_000)).max().unwrap();
-        assert!(longest > Duration::from_secs(4), "{longest:?}");
+        t.note(io(0, 0), "a", DEC);
+        assert_eq!(t.note(io(500 * GB, 500 * GB), "a", DEC + 21 * DAY), Level::Last);
+        // 60 GB for ten days.
+        assert!((69_000.0..70_000.0).contains(&t.lock().last_rate));
         // Nothing left: calls can still be set up.
-        t.note(1100 * GB, "a", DEC + 22 * DAY);
+        t.note(io(600 * GB, 600 * GB), "a", DEC + 22 * DAY);
         assert_eq!(t.lock().last_rate, LAST_RATE_MIN);
+    }
+
+    /// At the last step one call has room for its voice, whatever another one sends.
+    #[test]
+    fn a_greedy_bridge_holds_up_only_itself() {
+        let start = Instant::now();
+        let mut shared = Shared {
+            counted: Counted::default(),
+            last_rate: 4.0 * 6_000.0,
+            period: 0,
+            senders: [0; 2],
+        };
+        let mut wait = |pace: &mut Pace, bytes: usize, ms: u64| {
+            let share = shared.share(pace, ms / 5_000, bytes > 0);
+            pace.wait(Level::Last, share, bytes, start + Duration::from_millis(ms))
+        };
+        let (mut a, mut b) = (Pace::new(false), Pace::new(false));
+        let (mut greedy, mut other) = (Pace::new(false), Pace::new(false));
+        assert!(wait(&mut greedy, MAX_MESSAGE_SAVING, 0) > Duration::from_secs(1));
+        let mut longest = Duration::ZERO;
+        for ms in (0..60_000).step_by(20) {
+            wait(&mut other, 60, ms);
+            longest = longest.max(wait(&mut a, 100, ms)).max(wait(&mut b, 100, ms));
+        }
+        assert!(longest < Duration::from_millis(50), "{longest:?}");
     }
 
     #[test]

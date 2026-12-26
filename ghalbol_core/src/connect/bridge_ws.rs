@@ -41,7 +41,7 @@ pub(crate) fn bridge_coord_client() -> Result<CoordHttpClient, String> {
 }
 
 /// Coord returns `https://…/v1/bridge/connect`; tungstenite needs `wss://`.
-fn bridge_ws_url(connect_url: &str, bridge_id: &str, token: &str) -> String {
+fn bridge_ws_url(connect_url: &str, bridge_id: &str, token: &str, near: Option<&str>) -> String {
     let base = connect_url.trim().trim_end_matches('/');
     let path = base.split('?').next().unwrap_or(base);
     let ws = if let Some(rest) = path.strip_prefix("https://") {
@@ -53,7 +53,8 @@ fn bridge_ws_url(connect_url: &str, bridge_id: &str, token: &str) -> String {
     };
     let bid = crate::identity::percent_encode_uri_component(bridge_id.trim());
     let tok = crate::identity::percent_encode_uri_component(token.trim());
-    format!("{ws}?bridge_id={bid}&token={tok}")
+    let near = near.map(|n| format!("&near={}", crate::identity::percent_encode_uri_component(n)));
+    format!("{ws}?bridge_id={bid}&token={tok}{}", near.unwrap_or_default())
 }
 
 /// Callee-side bridge notification from `GET /v1/bridge/pending`.
@@ -67,7 +68,7 @@ pub struct BridgePendingItem {
 }
 
 const WS_CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
-/// To another server than coord. After that the bridge is asked for again, on coord itself.
+/// To another server than coord. After that the bridge is asked for again and stays on coord.
 const WS_CONNECT_TIMEOUT_ELSEWHERE: Duration = Duration::from_secs(5);
 const WS_DIAL_ATTEMPT_TIMEOUT: Duration = Duration::from_secs(4);
 /// Match coord `MAX_WS_MESSAGE_BYTES` — drop hostile frames before duplex fill.
@@ -214,20 +215,82 @@ async fn dial_bridge_ws(
     Err(last)
 }
 
+/// Both were sent to another server and did not meet there. A new bridge without `near` stays here.
+pub(crate) const NOT_THERE: &str = "no session on the other call server";
+/// How long the peer may take to come to the other server.
+const ELSEWHERE_LIMIT: Duration = Duration::from_secs(8);
+/// How long the peer may take to come to coord, like the handshake after it.
+const PLACE_LIMIT: Duration = Duration::from_secs(20);
+
+/// What to say as `near` on a bridge to `peer`: nothing to a person who may not see our address,
+/// because which server is picked tells roughly where we are.
+pub(crate) fn near_for(session: &SessionState, peer: &str) -> Option<String> {
+    session.may_show_address_to(peer).then(crate::call_servers::near).flatten()
+}
+
+async fn open_bridge(
+    bridge: &BridgeRequestResult,
+    near: Option<&str>,
+) -> Result<(BridgeWs, Option<SocketAddr>), String> {
+    let url = bridge_ws_url(&bridge.meeting.connect_url, &bridge.bridge_id, &bridge.token, near);
+    open_bridge_ws(&url, &bridge.meeting).await.map_err(|msg| {
+        if crate::coord::ws_refusal_status(&msg) == Some(400) {
+            format!(
+                "bridge ws connect: {msg} (nginx must proxy Upgrade/Connection for /v1/bridge/connect — see ghalbol_coord/deploy/nginx-coord.conf)"
+            )
+        } else {
+            format!("bridge ws connect: {msg}")
+        }
+    })
+}
+
+/// Coord says where the two meet as soon as both are there. `None`: here.
+async fn place_to_meet(ws: &mut BridgeWs, coord: &str) -> Result<Option<BridgeRequestResult>, String> {
+    let said = tokio::time::timeout(PLACE_LIMIT, async {
+        loop {
+            match ws.next().await {
+                Some(Ok(Message::Text(said))) => return Ok(said),
+                Some(Ok(Message::Ping(_) | Message::Pong(_))) => {}
+                _ => return Err("bridge ended before the peer came".to_string()),
+            }
+        }
+    })
+    .await
+    .map_err(|_| "peer did not come to the bridge".to_string())??;
+    read_place(&said, coord)
+}
+
+fn read_place(said: &str, coord: &str) -> Result<Option<BridgeRequestResult>, String> {
+    let said: serde_json::Value = serde_json::from_str(said).map_err(|e| format!("bridge place: {e}"))?;
+    if said == "here" {
+        return Ok(None);
+    }
+    let there = &said["there"];
+    let text = |key: &str| there[key].as_str().ok_or("bridge place incomplete");
+    let (bridge_id, token) = (text("bridge_id")?, text("token")?);
+    validate_bridge_id(bridge_id)?;
+    validate_bridge_token(token)?;
+    let meeting = Meeting::read(there, coord)?;
+    Ok(Some(BridgeRequestResult { bridge_id: bridge_id.into(), token: token.into(), meeting }))
+}
+
 /// Open bridge WSS and run Noise+mux (same as LAN) over relayed binary frames.
 ///
 /// Both peers dial **outbound** WSS to coord (docs), but Noise XX still needs asymmetric
 /// roles: **caller = initiator**, **callee = responder**.
+///
+/// `near`: how far away our servers are ([`crate::call_servers::near`]), if the peer may learn
+/// roughly where we are. Then coord may send both of us to another one.
 pub async fn connect_bridge_session(
     registry: Arc<PeerSessionRegistry>,
     session: Arc<SessionState>,
     identity: crate::DecryptedIdentity,
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
     peer_wire: SessionPeer,
-    bridge: BridgeRequestResult,
+    mut bridge: BridgeRequestResult,
     noise_initiator: bool,
+    near: Option<String>,
 ) -> Result<(), String> {
-    let url = bridge_ws_url(&bridge.meeting.connect_url, &bridge.bridge_id, &bridge.token);
     native_log::info(
         "bridge",
         format!(
@@ -241,18 +304,20 @@ pub async fn connect_bridge_session(
             }
         ),
     );
-    crate::call_servers::note_video_limit(bridge.meeting.video_kbps);
-    let (ws, server) = open_bridge_ws(&url, &bridge.meeting)
-        .await
-        .map_err(|msg| {
-            if crate::coord::ws_refusal_status(&msg) == Some(400) {
-                format!(
-                    "bridge ws connect: {msg} (nginx must proxy Upgrade/Connection for /v1/bridge/connect — see ghalbol_coord/deploy/nginx-coord.conf)"
-                )
-            } else {
-                format!("bridge ws connect: {msg}")
-            }
-        })?;
+    let near = near.filter(|_| bridge.meeting.others && !bridge.meeting.elsewhere);
+    let (mut ws, mut server) = open_bridge(&bridge, near.as_deref()).await?;
+    if near.is_some() {
+        if let Some(there) = place_to_meet(&mut ws, &bridge.meeting.connect_url).await? {
+            native_log::info("bridge", format!("both go to {}", there.meeting.connect_url));
+            let _ = ws.close(None).await;
+            (ws, server) = open_bridge(&there, None).await.map_err(|e| {
+                native_log::warn("bridge", format!("other call server: {e}"));
+                NOT_THERE.to_string()
+            })?;
+            bridge = there;
+        }
+    }
+    crate::call_servers::note_limit(&peer_wire, bridge.meeting.video_kbps);
     // Filled once this bridge carries the session. When both sides ask for one at the same moment,
     // the relay must not be the one of the bridge that is given up.
     let relay = Arc::new(std::sync::Mutex::new(None));
@@ -310,7 +375,7 @@ pub async fn connect_bridge_session(
     let reg_watch = Arc::clone(&registry);
     let peer_watch = peer_wire.clone();
     let (read, write) = tokio::io::split(noise_io);
-    let started = start_session_io(
+    let start = start_session_io(
         registry,
         session,
         identity,
@@ -321,13 +386,18 @@ pub async fn connect_bridge_session(
         None,
         read,
         write,
-    )
-    .await;
+    );
+    // One of the two may not get through to another server.
+    let started = match bridge.meeting.elsewhere {
+        true => tokio::time::timeout(ELSEWHERE_LIMIT, start).await.unwrap_or(false),
+        false => start.await,
+    };
 
     if !started || !reg_watch.has_session(&peer_watch) {
         relay_ws_in.abort();
         relay_ws_out.abort();
-        return Err("bridge noise session not established".into());
+        let why = if bridge.meeting.elsewhere { NOT_THERE } else { "bridge noise session not established" };
+        return Err(why.into());
     }
     if let Some((server, port)) = server.zip(bridge.meeting.relay_udp_port) {
         let server = SocketAddr::new(server.ip(), port);
@@ -412,6 +482,7 @@ pub async fn accept_bridge_pending(
     caller_wire: SessionPeer,
     pending: BridgePendingItem,
 ) -> Result<(), String> {
+    let near = near_for(&session, &caller_wire);
     let bridge = BridgeRequestResult {
         bridge_id: pending.bridge_id,
         token: pending.token,
@@ -425,13 +496,14 @@ pub async fn accept_bridge_pending(
         caller_wire,
         bridge,
         false, // callee = Noise responder
+        near,
     )
     .await
 }
 
 /// Turn an offered bridge down: a bridge ends for both sides when one of them leaves it.
 pub async fn decline_bridge_pending(pending: BridgePendingItem) {
-    let url = bridge_ws_url(&pending.meeting.connect_url, &pending.bridge_id, &pending.token);
+    let url = bridge_ws_url(&pending.meeting.connect_url, &pending.bridge_id, &pending.token, None);
     if let Ok((mut ws, _)) = open_bridge_ws(&url, &pending.meeting).await {
         let _ = ws.close(None).await;
     }
@@ -441,12 +513,11 @@ pub async fn decline_bridge_pending(pending: BridgePendingItem) {
 pub fn bridge_request_for_call(
     peer_identity_wire: &str,
     call_id: &str,
-    main_server: bool,
 ) -> Result<BridgeRequestResult, String> {
     let ident = crate::session_runtime::unlocked_identity_clone()?;
     let client = bridge_coord_client()?;
     let ask = || {
-        super::bridge_client::bridge_request(&client, &ident, peer_identity_wire, call_id, main_server)
+        super::bridge_client::bridge_request(&client, &ident, peer_identity_wire, call_id)
     };
     // A request that went out twice (`CoordHttpClient::ask_in_call`) is refused the second time,
     // and the first answer may be lost. The new one takes the place of that bridge.
@@ -466,7 +537,7 @@ mod tests {
         let u = bridge_ws_url(
             "https://coord.ghalbol.com:8443/v1/bridge/connect",
             "bid",
-            "tok",
+            "tok", None
         );
         assert_eq!(
             u,
@@ -479,7 +550,7 @@ mod tests {
         let u = bridge_ws_url(
             "wss://coord.ghalbol.com:8443/v1/bridge/connect",
             "bid",
-            "tok",
+            "tok", None
         );
         assert_eq!(
             u,
@@ -501,7 +572,7 @@ mod tests {
         let u = bridge_ws_url(
             "wss://coord/v1/bridge/connect?stale=1",
             "ab",
-            "cd",
+            "cd", None
         );
         assert_eq!(u, "wss://coord/v1/bridge/connect?bridge_id=ab&token=cd");
     }

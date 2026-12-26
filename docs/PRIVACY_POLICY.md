@@ -120,7 +120,7 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 **Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
 
-**Nearest server:** Where we run more than one server for calls, versions of the app that support this measure how many milliseconds away each one is and tell the coordination server, so that a call can go through the one nearest to both people. These times are not stored on disk and expire after 12 hours.
+**Nearest server:** Where we run more than one server for calls, versions of the app that support this measure how many milliseconds away each one is. When a call or a large file with one of your contacts goes through our servers, your app may tell the coordination server these times, so that the one nearest to both of you can be used. It does so only for contacts who may see your IP address, and not when you hide it. The server uses the times for that one connection and does not store them.
 
 **Who can ask:** Only a device that has signed in with its own identity can ask whether a given public key is online. There is no list of people who are online.
 

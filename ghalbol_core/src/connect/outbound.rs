@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use super::bridge_ws::{bridge_request_for_call, connect_bridge_session};
+use super::bridge_ws::{NOT_THERE, bridge_request_for_call, connect_bridge_session, near_for};
 use super::chat_room_session::begin_chat_room_session;
 use super::frames::{
     build_pending_outbound_frame, fetch_attachment_for_peer, send_availability_status_to_peer,
@@ -545,33 +545,22 @@ pub(crate) async fn open_wan_session(
         format!("wan call bridge requesting call_id={cid}"),
     );
     let connect = async {
-        let ask = async |main_server| {
+        let open = async |near| {
             let (peer_hex, cid) = (peer_hex.clone(), cid.clone());
-            let ask = move || bridge_request_for_call(&peer_hex, &cid, main_server);
-            tokio::task::spawn_blocking(ask)
+            let bridge = tokio::task::spawn_blocking(move || bridge_request_for_call(&peer_hex, &cid))
                 .await
                 .unwrap_or_else(|e| Err(e.to_string()))
-                .map_err(|e| format!("request: {e}"))
-        };
-        // caller = Noise initiator
-        let open = |bridge| {
+                .map_err(|e| format!("request: {e}"))?;
             let (reg, sess) = (Arc::clone(&reg), Arc::clone(&sess));
-            connect_bridge_session(reg, sess, id.clone(), ev.clone(), pw.clone(), bridge, true)
+            // caller = Noise initiator
+            connect_bridge_session(reg, sess, id.clone(), ev.clone(), pw.clone(), bridge, true, near).await
         };
-        let bridge = ask(false).await?;
-        if !bridge.meeting.elsewhere {
-            return open(bridge).await;
+        // A running call wants its session back at once, without looking for the best server.
+        let near = if running { None } else { near_for(&sess, &pw) };
+        match open(near).await {
+            Err(e) if e == NOT_THERE && !writer_open_for_peer(&reg.writers, &pw) => open(None).await,
+            done => done,
         }
-        // One of the two may not get through to that server.
-        match tokio::time::timeout(ELSEWHERE_LIMIT, open(bridge)).await {
-            Ok(Ok(())) => return Ok(()),
-            Ok(Err(e)) => native_log::warn("bridge", format!("other call server: {e}")),
-            Err(_) => native_log::info("bridge", "nobody at the other call server".to_string()),
-        }
-        if writer_open_for_peer(&reg.writers, &pw) {
-            return Ok(());
-        }
-        open(ask(true).await?).await
     };
     // One that began on the network from before would only fail after seconds.
     let stuck = async {
@@ -588,9 +577,6 @@ pub(crate) async fn open_wan_session(
         }
     }
 }
-
-/// How long the peer may take to come to a server other than coord. Then both meet on coord itself.
-const ELSEWHERE_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
 
 /// Dial the public TCP addresses the peer registered, if any.
 async fn dial_published_addrs(
