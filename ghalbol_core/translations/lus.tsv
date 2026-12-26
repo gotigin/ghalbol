@@ -454,6 +454,13 @@ call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet raw
 only_chat	He chat chauh hi entir rawh
 only_chat_line	He chat chauh hi a inhawng. A dang zawng chuan i password a mamawh.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Screen a mih laia thuchah leh call
+background_limited	Battery ren nan, screen a mih chuan i phone-in Ghal Bol a titawp thei. Chutiang chuan thuchah a lo thleng tlai a, call i hmu lo thei.\n\nA dawta page-ah chuan Ghal Bol chu battery khap bithliah awm lova hman phal rawh.
+background_maker	Screen a mih chuan i phone-in Ghal Bol a la titawp reng. Phone tam takin hemi atan hian setting pahnihna an nei.\n\nA dawta page-ah Ghal Bol zawng la, amaha inṭan tur leh background-a kal turin phal rawh.
+background_free	Screen a mih pawhin i phone-in Ghal Bol a kaltir. Thuchah leh call in a thleng thei che.
+background_open	Phone remkhawh hawng rawh
+
 # ——— Your turn ———
 filter_all	Zawng zawng
 filter_unread	Chhiar loh

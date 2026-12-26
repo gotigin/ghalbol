@@ -193,7 +193,7 @@ Linux debug data: `~/.local/share/com.ghalbol.debug/` (release: `~/.local/share/
 | Coord register / bridge 401 after an upgrade | Server older than the client's signing domains — redeploy coord + delivery from the same commit |
 | Android: read on screen, sender single tick | `set_app_visible(false)` while backgrounded; resume must reopen the read gate |
 | Android: no messages after reboot or update until app opened | Activity is the process and the key is locked; `GhalbolBootReceiver` posts a "tap to open" notification (id 71002). Android 10+ forbids the app opening itself |
-| Android: no messages with screen off | Battery optimization / OEM autostart — not the read gate alone |
+| Android: no messages with screen off | The phone paused the app. App log: "the phone paused the app for … s" (`background.rs`); Settings → "Messages and calls with the screen off"; [PRODUCTION_RELEASE.md](docs/PRODUCTION_RELEASE.md) |
 | Linux: quiet after login | Autostart `~/.config/autostart/com.ghalbol.desktop` starts `ghalbol-app` (release builds only — dev builds never install autostart) |
 | Incoming-call tap does not show UI | Poll + D-Bus activate in `incoming_call_notify.rs` |
 

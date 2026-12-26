@@ -432,6 +432,13 @@ call_not_heard	Hindi ka naririnig ng kausap mo. I-tap para payagan ang mikropono
 only_chat	Ipakita lang ang chat na ito
 only_chat_line	Ang chat na ito lang ang bukas. Kailangan ang password mo para sa lahat ng iba pa.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Mga mensahe at tawag kapag patay ang screen
+background_limited	Para makatipid sa baterya, puwedeng ihinto ng phone mo ang Ghal Bol habang patay ang screen. Nahuhuli noon ang mga mensahe, at puwede kang makaligtaan ng tawag.\n\nSa susunod na page, hayaang gamitin ng Ghal Bol ang baterya nang walang limitasyon.
+background_maker	Inihihinto pa rin ng phone mo ang Ghal Bol habang patay ang screen. Maraming phone ang may ikalawang setting para dito.\n\nHanapin ang Ghal Bol sa susunod na page at payagan itong magsimula nang kusa at tumakbo sa background.
+background_free	Hinahayaan ng phone mo na tumakbo ang Ghal Bol habang patay ang screen. Makakarating sa iyo ang mga mensahe at tawag.
+background_open	Buksan ang mga setting ng phone
+
 # ——— Your turn ———
 filter_all	Lahat
 filter_unread	Hindi pa nabasa
