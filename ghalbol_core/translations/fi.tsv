@@ -438,6 +438,12 @@ background_limited	Säästääkseen akkua puhelimesi voi pysäyttää sovellukse
 background_maker	Puhelimesi pysäyttää yhä sovelluksen Ghal Bol, kun näyttö on pois päältä. Monissa puhelimissa on tätä varten toinen asetus.\n\nEtsi seuraavalta sivulta Ghal Bol ja salli sen käynnistyä itse ja toimia taustalla.
 background_free	Puhelimesi antaa sovelluksen Ghal Bol toimia näytön ollessa pois päältä. Viestit ja puhelut voivat tavoittaa sinut.
 background_open	Avaa puhelimen asetukset
+allow_title	Puhelimesi ei salli tätä
+allow_notices	Ilmoitukset
+allow_lock_screen	Puhelut lukitusnäytöllä
+allow_microphone	Mikrofoni
+allow_camera	Kamera
+background_switch	Jos sivun kytkin on jo päällä, se ei riitä: napauta sen vieressä olevia sanoja ja valitse käyttö ilman rajoituksia.\n\n“Salli käyttö taustalla” → “Ei rajoituksia”
 
 # ——— Your turn ———
 filter_all	Kaikki

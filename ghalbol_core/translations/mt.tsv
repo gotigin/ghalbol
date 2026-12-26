@@ -460,6 +460,12 @@ background_limited	Biex jiffranka l-batterija, it-telefon jista' jwaqqaf lil Gha
 background_maker	It-telefon għadu jwaqqaf lil Ghal Bol waqt li l-iskrin ikun mitfi. Ħafna telefons għandhom it-tieni setting għal dan.\n\nSib lil Ghal Bol fil-paġna li jmiss u ħallih jibda waħdu u jaħdem fl-isfond.
 background_free	It-telefon iħalli lil Ghal Bol jaħdem bl-iskrin mitfi. Il-messaġġi u s-sejħiet jistgħu jaslulek.
 background_open	Iftaħ is-settings tat-telefon
+allow_title	It-telefon tiegħek ma jippermettix dan
+allow_notices	Notifiki
+allow_lock_screen	Telefonati fuq l-iskrin imsakkar
+allow_microphone	Mikrofonu
+allow_camera	Kamera
+background_switch	Jekk l-iswiċċ f'dik il-paġna diġà mixgħul, dan mhux biżżejjed: taptap il-kliem ta' ħdejh u agħżel l-użu bla limiti.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Kollha

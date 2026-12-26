@@ -142,6 +142,8 @@ enum PhoneSetting {
     /// Android leaves the app out of its battery saving.
     Free,
     Saving,
+    /// The same, on a phone whose maker is known to pause apps as soon as the screen is off.
+    SavingStrict,
     /// The person or the phone forbade the app to run in the background.
     Forbidden,
 }
@@ -155,6 +157,7 @@ fn phone_setting() -> PhoneSetting {
     match state {
         s if s & 2 != 0 => PhoneSetting::Forbidden,
         s if s & 1 != 0 => PhoneSetting::Free,
+        s if s & 4 != 0 => PhoneSetting::SavingStrict,
         _ => PhoneSetting::Saving,
     }
 }
@@ -182,11 +185,12 @@ fn standing(setting: PhoneSetting, paused: u8) -> Background {
     match setting {
         PhoneSetting::Free if paused < 2 => Background::Free,
         PhoneSetting::Free => Background::Maker,
-        PhoneSetting::Saving | PhoneSetting::Forbidden => Background::Limited,
+        PhoneSetting::Saving | PhoneSetting::SavingStrict | PhoneSetting::Forbidden => Background::Limited,
     }
 }
 
-/// The step of telling that is due, as it is remembered afterwards. Only after a real stop, and at
+/// The step of telling that is due, as it is remembered afterwards. Only after a real stop, or before
+/// the first one on a phone that is known for it: there no message comes while the screen is off. At
 /// most once for Android's setting and once for the maker's.
 fn step_due(setting: PhoneSetting, paused: u8, told: u8) -> Option<u8> {
     let step = match standing(setting, paused) {
@@ -240,6 +244,17 @@ mod tests {
         assert_eq!(stop_between(s(2), s(302)), Some(Stop::Asleep(s(300))));
         assert_eq!(stop_between(s(32), s(302)), Some(Stop::Paused(s(30))), "both");
         assert_eq!(stop_between(s(2), Duration::ZERO), None, "the clock was set back");
+    }
+
+    #[test]
+    fn a_phone_known_for_pausing_apps_is_told_before_the_first_pause() {
+        use PhoneSetting::*;
+        assert_eq!(step_due(SavingStrict, 0, 0), Some(1), "at the first start");
+        assert_eq!(step_due(SavingStrict, 0, 1), None, "once");
+        assert_eq!(step_due(SavingStrict, 1, 1), None, "also when it then happens");
+        assert_eq!(step_due(Free, 0, 0), None, "allowed already");
+        assert_eq!(step_due(Free, 2, 1), Some(2), "allowed, and still paused");
+        assert_eq!(standing(SavingStrict, 0), Background::Limited);
     }
 
     #[test]

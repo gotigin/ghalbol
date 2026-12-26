@@ -460,6 +460,12 @@ background_limited	Pour économiser la batterie, votre téléphone peut arrêter
 background_maker	Votre téléphone arrête encore Ghal Bol quand l’écran est éteint. Beaucoup de téléphones ont un second réglage pour cela.\n\nCherchez Ghal Bol sur la page suivante et autorisez-le à démarrer seul et à fonctionner en arrière-plan.
 background_free	Votre téléphone laisse Ghal Bol fonctionner écran éteint. Les messages et les appels peuvent vous parvenir.
 background_open	Ouvrir les réglages du téléphone
+allow_title	Votre téléphone n'autorise pas ceci
+allow_notices	Notifications
+allow_lock_screen	Appels sur l'écran de verrouillage
+allow_microphone	Microphone
+allow_camera	Appareil photo
+background_switch	Si l'interrupteur de cette page est déjà activé, cela ne suffit pas : touchez les mots à côté et choisissez l'utilisation sans limites.\n\n“Autoriser l'utilisation en arrière-plan” → “Sans restriction”
 
 # ——— Your turn ———
 filter_all	Toutes

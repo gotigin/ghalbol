@@ -438,6 +438,12 @@ background_limited	बैटरी बचाए बर, स्क्रीन �
 background_maker	स्क्रीन बंद रहे म तुंहर फोन अभी घलो Ghal Bol ल रोकथे। कतको फोन म एकर बर दूसर सेटिंग होथे।\n\nअगला पन्ना म Ghal Bol खोजव अउ ओला अपने आप चालू होवन अउ पाछू चलत रहन देवव।
 background_free	स्क्रीन बंद रहे म घलो तुंहर फोन Ghal Bol ल चलन देथे। संदेस अउ कॉल तुंहर तीर पहुँच सकथे।
 background_open	फोन के सेटिंग खोलव
+allow_title	तुंहर फोन एकर अनुमति नइ देवय
+allow_notices	सूचना
+allow_lock_screen	लॉक स्क्रीन म कॉल
+allow_microphone	माइक
+allow_camera	कैमरा
+background_switch	ओ पन्ना म स्विच पहिली ले चालू हे तभो काफी नइ हे: बाजू के शब्द मन ल दबावव अउ बिना रोक-टोक इस्तेमाल चुनव।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सब्बो

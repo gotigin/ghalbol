@@ -460,6 +460,12 @@ background_limited	Da bi štedio bateriju, telefon može zaustaviti Ghal Bol dok
 background_maker	Telefon i dalje zaustavlja Ghal Bol dok je ekran isključen. Mnogi telefoni imaju drugu postavku za to.\n\nPronađite Ghal Bol na sljedećoj stranici i dozvolite mu da se sam pokreće i radi u pozadini.
 background_free	Telefon dopušta da Ghal Bol radi dok je ekran isključen. Poruke i pozivi mogu stići do vas.
 background_open	Otvori postavke telefona
+allow_title	Vaš telefon ovo ne dozvoljava
+allow_notices	Obavještenja
+allow_lock_screen	Pozivi na zaključanom ekranu
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Ako je prekidač na toj stranici već uključen, to nije dovoljno: dodirnite riječi pored njega i izaberite korištenje bez ograničenja.\n\n“Omogućavanje korištenja u pozadini” → “Neograničeno”
 
 # ——— Your turn ———
 filter_all	Sve

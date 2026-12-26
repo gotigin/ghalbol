@@ -460,6 +460,12 @@ background_limited	Para poupar bateria, o telemóvel pode parar o Ghal Bol enqua
 background_maker	O telemóvel continua a parar o Ghal Bol enquanto o ecrã está desligado. Muitos telemóveis têm uma segunda definição para isto.\n\nProcure o Ghal Bol na página seguinte e permita que inicie sozinho e funcione em segundo plano.
 background_free	O telemóvel deixa o Ghal Bol funcionar com o ecrã desligado. As mensagens e as chamadas podem chegar até si.
 background_open	Abrir as definições do telemóvel
+allow_title	O seu telemóvel não permite isto
+allow_notices	Notificações
+allow_lock_screen	Chamadas no ecrã de bloqueio
+allow_microphone	Microfone
+allow_camera	Câmara
+background_switch	Se o interruptor nessa página já estiver ligado, isso não chega: toque nas palavras ao lado e escolha a utilização sem limites.\n\n“Permitir a utilização em segundo plano” → “Sem restrições”
 
 # ——— Your turn ———
 filter_all	Todas

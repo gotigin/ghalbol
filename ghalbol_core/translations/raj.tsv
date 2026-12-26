@@ -460,6 +460,12 @@ background_limited	बैटरी बचाबा सारू, स्क्र
 background_maker	स्क्रीन बंद हुवै जद थारो फोन अजै ई Ghal Bol नै रोकै है। घणा फोनां में इण सारू दूजी सेटिंग हुवै।\n\nअगलै पानै माथै Ghal Bol सोधो अर उणनै आपै आप चालू हुवण अर लारै चालबा दो।
 background_free	स्क्रीन बंद हुवै जद ई थारो फोन Ghal Bol नै चालबा देवै। संदेसा अर कॉल थारै तांई पूग सकै है।
 background_open	फोन री सेटिंग खोलो
+allow_title	थांरो फोन इणरी इजाजत कोनी देवै
+allow_notices	सूचनावां
+allow_lock_screen	लॉक स्क्रीन माथै कॉल
+allow_microphone	माइक
+allow_camera	कैमरो
+background_switch	उण पानै माथै स्विच पैली सूं चालू हुवै तो ई काफी कोनी: उणरै कनै रा सबदां माथै दबाओ अर बिना रोक-टोक बापरणो चुणो।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सगळा

@@ -35,12 +35,76 @@ pub fn default_app_namespace() -> String {
         })
 }
 
-/// Ask once per run for notices, if they are not allowed yet: calls and messages need them.
-pub fn ask_for_notices() {
+/// Ask once per run for notices, if they are not allowed yet: calls and messages need them. True
+/// as in [`ask_for_media`].
+pub fn ask_for_notices() -> bool {
     #[cfg(target_os = "android")]
     {
-        static ASKED: std::sync::Once = std::sync::Once::new();
-        ASKED.call_once(crate::incoming_call_android::ask_notices);
+        use std::sync::atomic::{AtomicBool, Ordering};
+        static ASKED: AtomicBool = AtomicBool::new(false);
+        !ASKED.swap(true, Ordering::SeqCst) && crate::incoming_call_android::ask_notices()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        false
+    }
+}
+
+/// What Android does not allow the app, of what the device has. Nothing on other systems.
+/// The same bits are in `GhalbolCallActivity.java`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct MissingPermissions(i32);
+
+impl MissingPermissions {
+    pub const NOTICES: Self = Self(1);
+    /// An incoming call on the locked screen; a switch of its own since Android 14.
+    pub const LOCK_SCREEN: Self = Self(2);
+    pub const MICROPHONE: Self = Self(4);
+    pub const CAMERA: Self = Self(8);
+    pub const ALL: Self = Self(15);
+    /// What reaches a person who is not looking at the app.
+    pub const TO_BE_REACHED: Self = Self(3);
+
+    pub fn now() -> Self {
+        #[cfg(target_os = "android")]
+        {
+            Self(crate::incoming_call_android::missing_permissions())
+        }
+        #[cfg(not(target_os = "android"))]
+        {
+            Self::default()
+        }
+    }
+
+    pub fn only(self, of: Self) -> Self {
+        Self(self.0 & of.0)
+    }
+
+    pub fn has(self, one: Self) -> bool {
+        self.0 & one.0 != 0
+    }
+
+    pub fn is_empty(self) -> bool {
+        self.0 == 0
+    }
+
+    /// The phone's page for the first of them.
+    pub fn open_settings(self) {
+        #[cfg(target_os = "android")]
+        crate::incoming_call_android::open_missing(self.0);
+    }
+}
+
+/// Whether to say now, unasked, that notices or calls over the lock screen are not allowed. True
+/// once for each.
+pub fn take_missing_notice() -> bool {
+    #[cfg(target_os = "android")]
+    {
+        crate::incoming_call_android::take_missing_notice()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        false
     }
 }
 

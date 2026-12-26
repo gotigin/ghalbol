@@ -460,6 +460,12 @@ background_limited	Telefonunuz pil tasarrufu için ekran kapalıyken Ghal Bol'u 
 background_maker	Telefonunuz ekran kapalıyken Ghal Bol'u hâlâ durduruyor. Birçok telefonda bunun için ikinci bir ayar vardır.\n\nSonraki sayfada Ghal Bol'u bulun, kendiliğinden başlamasına ve arka planda çalışmasına izin verin.
 background_free	Telefonunuz ekran kapalıyken Ghal Bol'un çalışmasına izin veriyor. Mesajlar ve aramalar size ulaşabilir.
 background_open	Telefon ayarlarını aç
+allow_title	Telefonunuz buna izin vermiyor
+allow_notices	Bildirimler
+allow_lock_screen	Kilit ekranında aramalar
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	O sayfadaki anahtar zaten açıksa bu yeterli değildir: yanındaki sözcüklere dokunun ve sınırsız kullanımı seçin.\n\n“Arka planda kullanıma izin ver” → “Kısıtlanmamış”
 
 # ——— Your turn ———
 filter_all	Tümü

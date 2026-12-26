@@ -460,6 +460,12 @@ background_limited	Battery ren nan, screen a mih chuan i phone-in Ghal Bol a tit
 background_maker	Screen a mih chuan i phone-in Ghal Bol a la titawp reng. Phone tam takin hemi atan hian setting pahnihna an nei.\n\nA dawta page-ah Ghal Bol zawng la, amaha inṭan tur leh background-a kal turin phal rawh.
 background_free	Screen a mih pawhin i phone-in Ghal Bol a kaltir. Thuchah leh call in a thleng thei che.
 background_open	Phone remkhawh hawng rawh
+allow_title	I phone hian hei hi a phal lo
+allow_notices	Hriattirna
+allow_lock_screen	Lock screen-a call
+allow_microphone	Microphone
+allow_camera	Camera
+background_switch	Chu page-a switch chu on tawh mah se, a tawk lo: a bula thu awmte chu hmet la, khap bithliah awm lova hman kha thlang rawh.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Zawng zawng

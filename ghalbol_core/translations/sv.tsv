@@ -460,6 +460,12 @@ background_limited	För att spara batteri kan telefonen stoppa Ghal Bol medan sk
 background_maker	Telefonen stoppar fortfarande Ghal Bol medan skärmen är av. Många telefoner har en andra inställning för detta.\n\nHitta Ghal Bol på nästa sida och tillåt att appen startar själv och körs i bakgrunden.
 background_free	Telefonen låter Ghal Bol köra medan skärmen är av. Meddelanden och samtal kan nå fram till dig.
 background_open	Öppna telefonens inställningar
+allow_title	Din telefon tillåter inte detta
+allow_notices	Aviseringar
+allow_lock_screen	Samtal på låsskärmen
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Om reglaget på den sidan redan är på räcker det inte: tryck på orden bredvid och välj användning utan begränsningar.\n\n“Tillåt bakgrundsanvändning” → “Obegränsad”
 
 # ——— Your turn ———
 filter_all	Alla

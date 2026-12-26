@@ -460,6 +460,12 @@ background_limited	Na úsporu batérie môže telefón Ghal Bol zastaviť, keď 
 background_maker	Telefón Ghal Bol pri vypnutej obrazovke stále zastavuje. Mnohé telefóny majú na to druhé nastavenie.\n\nNájdite na ďalšej stránke Ghal Bol a povoľte mu, aby sa sám spúšťal a bežal na pozadí.
 background_free	Telefón necháva Ghal Bol bežať aj pri vypnutej obrazovke. Správy a hovory k vám môžu doraziť.
 background_open	Otvoriť nastavenia telefónu
+allow_title	Váš telefón toto nepovoľuje
+allow_notices	Oznámenia
+allow_lock_screen	Hovory na zamknutej obrazovke
+allow_microphone	Mikrofón
+allow_camera	Fotoaparát
+background_switch	Ak je prepínač na tej stránke už zapnutý, nestačí to: ťuknite na slová vedľa neho a vyberte používanie bez obmedzení.\n\n“Povoliť používanie na pozadí” → “Bez obmedzení”
 
 # ——— Your turn ———
 filter_all	Všetky

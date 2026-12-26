@@ -438,6 +438,12 @@ background_limited	ব্যাটারি বাচিরিনা বাগ�
 background_maker	স্ক্রিন বন্ধ তংফুরু নিনি ফোন তাবুক ব' Ghal Bol ন বন্ধ খালাইঅ। কৗবাং ফোনঅ অবনি বাগই কৗনৗই সেটিং তংঅ।\n\nউলনি পাতাঅ Ghal Bol ন নাইদি তেই বন বিনি সাকনি আরম্ভ অংনা তেই উলঅ চলিনা রিদি।
 background_free	স্ক্রিন বন্ধ তংফুরু ব' নিনি ফোন Ghal Bol ন চলিনা রিঅ। খবর তেই কল নুংনি সিমি ফাইনা মান'অ।
 background_open	ফোননি সেটিং খুলকদি
+allow_title	নিনি ফোন ইমানি অনুমতি রিয়া
+allow_notices	নোটিফিকেশন
+allow_lock_screen	লক স্ক্রিনঅ কল
+allow_microphone	মাইক্রোফোন
+allow_camera	ক্যামেরা
+background_switch	আ পাতাঅ সুইচ আগেন খুলকজাক তংখেব' আব' চাংয়া: গানানি ককরগন তিপদি তেই সীমা কুরুই ব্যবহার সাইচুংদি।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	জত

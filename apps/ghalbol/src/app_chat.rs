@@ -120,6 +120,10 @@ impl App {
                 host::open_background_settings();
                 return;
             }
+            "allow" => {
+                self.missing().open_settings();
+                return;
+            }
             "log" => Ok(String::new()),
             "report" | "problem" => self.send_mail_sheet(cx, &page),
             "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
@@ -1454,6 +1458,7 @@ impl App {
         }
         self.refresh_qr_preview(cx);
         self.take_qr(cx);
+        self.tell_about_permissions(cx);
         self.tell_about_background(cx);
     }
 

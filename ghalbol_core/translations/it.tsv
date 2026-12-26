@@ -438,6 +438,12 @@ background_limited	Per risparmiare batteria, il telefono può fermare Ghal Bol m
 background_maker	Il telefono ferma ancora Ghal Bol mentre lo schermo è spento. Molti telefoni hanno una seconda impostazione per questo.\n\nCerca Ghal Bol nella pagina successiva e permettigli di avviarsi da solo e di funzionare in background.
 background_free	Il telefono lascia funzionare Ghal Bol a schermo spento. Messaggi e chiamate possono raggiungerti.
 background_open	Apri le impostazioni del telefono
+allow_title	Il tuo telefono non lo consente
+allow_notices	Notifiche
+allow_lock_screen	Chiamate sulla schermata di blocco
+allow_microphone	Microfono
+allow_camera	Fotocamera
+background_switch	Se l'interruttore in quella pagina è già attivo, non basta: tocca le parole accanto e scegli l'uso senza limiti.\n\n“Consenti l'utilizzo in background” → “Senza limitazioni”
 
 # ——— Your turn ———
 filter_all	Tutte

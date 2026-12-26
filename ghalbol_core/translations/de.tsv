@@ -438,6 +438,12 @@ background_limited	Um Akku zu sparen, kann Ihr Telefon Ghal Bol anhalten, währe
 background_maker	Ihr Telefon hält Ghal Bol immer noch an, während das Display aus ist. Viele Telefone haben dafür eine zweite Einstellung.\n\nSuchen Sie Ghal Bol auf der nächsten Seite und erlauben Sie, dass es von selbst startet und im Hintergrund läuft.
 background_free	Ihr Telefon lässt Ghal Bol auch bei ausgeschaltetem Display laufen. Nachrichten und Anrufe können Sie erreichen.
 background_open	Telefoneinstellungen öffnen
+allow_title	Ihr Telefon erlaubt das nicht
+allow_notices	Benachrichtigungen
+allow_lock_screen	Anrufe auf dem Sperrbildschirm
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Wenn ein Schalter auf dieser Seite schon an ist, reicht das nicht: Tippen Sie auf die Wörter daneben und wählen Sie die Nutzung ohne Einschränkung.\n\n“Hintergrundnutzung zulassen” → “Uneingeschränkt”
 
 # ——— Your turn ———
 filter_all	Alle

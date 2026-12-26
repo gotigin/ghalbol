@@ -460,6 +460,12 @@ background_limited	Để tiết kiệm pin, điện thoại có thể dừng Gha
 background_maker	Điện thoại vẫn dừng Ghal Bol khi màn hình tắt. Nhiều điện thoại có thêm một cài đặt thứ hai cho việc này.\n\nTìm Ghal Bol ở trang tiếp theo, rồi cho phép ứng dụng tự khởi động và chạy trong nền.
 background_free	Điện thoại cho phép Ghal Bol chạy khi màn hình tắt. Tin nhắn và cuộc gọi có thể đến được bạn.
 background_open	Mở cài đặt điện thoại
+allow_title	Điện thoại của bạn không cho phép điều này
+allow_notices	Thông báo
+allow_lock_screen	Cuộc gọi trên màn hình khóa
+allow_microphone	Micrô
+allow_camera	Máy ảnh
+background_switch	Nếu công tắc trên trang đó đã bật thì vẫn chưa đủ: hãy chạm vào dòng chữ bên cạnh và chọn sử dụng không giới hạn.\n\n“Cho phép sử dụng ở chế độ nền” → “Không hạn chế”
 
 # ——— Your turn ———
 filter_all	Tất cả

@@ -460,6 +460,12 @@ background_limited	Az akkumulátor kímélése érdekében a telefon leállítha
 background_maker	A telefon még mindig leállítja a Ghal Bolt, amíg a képernyő ki van kapcsolva. Sok telefonon van erre egy második beállítás.\n\nKeresse meg a Ghal Bolt a következő oldalon, és engedélyezze, hogy magától elinduljon és a háttérben fusson.
 background_free	A telefon kikapcsolt képernyőnél is futni hagyja a Ghal Bolt. Az üzenetek és hívások elérhetik.
 background_open	A telefon beállításainak megnyitása
+allow_title	A telefonja ezt nem engedélyezi
+allow_notices	Értesítések
+allow_lock_screen	Hívások a zárolási képernyőn
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Ha azon az oldalon a kapcsoló már be van kapcsolva, az nem elég: koppintson a mellette lévő szavakra, és válassza a korlátlan használatot.\n\n“Háttérbeli futtatás engedélyezése” → “Korlátlan”
 
 # ——— Your turn ———
 filter_all	Összes

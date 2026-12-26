@@ -438,6 +438,12 @@ background_limited	Untuk menghemat baterai, ponsel Anda bisa menghentikan Ghal B
 background_maker	Ponsel Anda masih menghentikan Ghal Bol saat layar mati. Banyak ponsel punya pengaturan kedua untuk ini.\n\nCari Ghal Bol di halaman berikutnya, lalu izinkan aplikasi ini mulai sendiri dan berjalan di latar belakang.
 background_free	Ponsel Anda membiarkan Ghal Bol berjalan saat layar mati. Pesan dan panggilan bisa sampai ke Anda.
 background_open	Buka pengaturan ponsel
+allow_title	Ponsel Anda tidak mengizinkan ini
+allow_notices	Notifikasi
+allow_lock_screen	Panggilan di layar kunci
+allow_microphone	Mikrofon
+allow_camera	Kamera
+background_switch	Jika sakelar di halaman itu sudah aktif, itu belum cukup: ketuk kata-kata di sebelahnya dan pilih penggunaan tanpa batas.\n\n“Izinkan penggunaan latar belakang” → “Tidak dibatasi”
 
 # ——— Your turn ———
 filter_all	Semua

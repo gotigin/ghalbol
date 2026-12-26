@@ -460,6 +460,12 @@ background_limited	Om battery te spaar, kan jou foon Ghal Bol stop terwyl die sk
 background_maker	Jou foon stop Ghal Bol steeds terwyl die skerm af is. Baie fone het 'n tweede instelling hiervoor.\n\nSoek Ghal Bol op die volgende bladsy en laat dit toe om self te begin en in die agtergrond te loop.
 background_free	Jou foon laat Ghal Bol loop terwyl die skerm af is. Boodskappe en oproepe kan jou bereik.
 background_open	Maak die foon se instellings oop
+allow_title	Jou foon laat dit nie toe nie
+allow_notices	Kennisgewings
+allow_lock_screen	Oproepe op die sluitskerm
+allow_microphone	Mikrofoon
+allow_camera	Kamera
+background_switch	As 'n skakelaar op daardie bladsy reeds aan is, is dit nie genoeg nie: tik op die woorde langsaan en kies gebruik sonder beperkings.\n\n“Laat agtergrondgebruik toe” → “Onbeperk”
 
 # ——— Your turn ———
 filter_all	Alles

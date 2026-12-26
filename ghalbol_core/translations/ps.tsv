@@ -460,6 +460,12 @@ background_limited	د بیټرۍ د سپما لپاره، ستاسو تلیفو�
 background_maker	ستاسو تلیفون لا هم د سکرین د بندېدو پر مهال Ghal Bol دروي. ډېر تلیفونونه د دې لپاره دویم تنظیم لري.\n\nپه بله پاڼه کې Ghal Bol ومومئ او اجازه ورکړئ چې پخپله پیل شي او په شالید کې کار وکړي.
 background_free	ستاسو تلیفون Ghal Bol ته اجازه ورکوي چې د بند سکرین سره کار وکړي. پیغامونه او زنګونه تاسو ته رسېدلی شي.
 background_open	د تلیفون تنظیمات خلاص کړئ
+allow_title	ستاسو تلیفون د دې اجازه نه ورکوي
+allow_notices	خبرتیاوې
+allow_lock_screen	په قلف سکرین زنګونه
+allow_microphone	مایکروفون
+allow_camera	کامره
+background_switch	که په هغه پاڼه کې سویچ له مخکې چالان وي، دا بس نه دی: د هغه تر څنګ ټکي ووهئ او بې حده کارول وټاکئ.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	ټول

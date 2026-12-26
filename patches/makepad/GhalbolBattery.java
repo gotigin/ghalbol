@@ -75,7 +75,10 @@ public final class GhalbolBattery extends BroadcastReceiver {
         }
     }
 
-    /** 1: left out of Android's battery saving. 2: the person or the phone forbade the background. */
+    /**
+     * 1: left out of Android's battery saving. 2: the person or the phone forbade the background. 4:
+     * the phone's maker is known to pause apps as soon as the screen is off.
+     */
     public static int state(Context context) {
         PowerManager power = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
         int state = power.isIgnoringBatteryOptimizations(context.getPackageName()) ? 1 : 0;
@@ -86,7 +89,27 @@ public final class GhalbolBattery extends BroadcastReceiver {
                 state |= 2;
             }
         }
+        if (isStrictMaker(Build.MANUFACTURER) || isStrictMaker(Build.BRAND)) {
+            state |= 4;
+        }
         return state;
+    }
+
+    /**
+     * Makers whose phones pause apps by a power saving of their own. Seen by us on vivo; for the
+     * others it is widely reported. A wrong one costs the person one page, shown once.
+     */
+    private static final String[] STRICT_MAKERS = {
+        "vivo", "iqoo", "xiaomi", "redmi", "poco", "oppo", "realme", "oneplus", "huawei", "honor",
+    };
+
+    private static boolean isStrictMaker(String name) {
+        for (String maker : STRICT_MAKERS) {
+            if (maker.equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

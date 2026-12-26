@@ -438,6 +438,12 @@ background_limited	Om batterij te sparen kan je telefoon Ghal Bol stoppen terwij
 background_maker	Je telefoon stopt Ghal Bol nog steeds terwijl het scherm uit is. Veel telefoons hebben hiervoor een tweede instelling.\n\nZoek Ghal Bol op de volgende pagina en sta toe dat de app zelf start en op de achtergrond werkt.
 background_free	Je telefoon laat Ghal Bol werken terwijl het scherm uit is. Berichten en oproepen kunnen je bereiken.
 background_open	Telefooninstellingen openen
+allow_title	Je telefoon staat dit niet toe
+allow_notices	Meldingen
+allow_lock_screen	Oproepen op het vergrendelscherm
+allow_microphone	Microfoon
+allow_camera	Camera
+background_switch	Als een schakelaar op die pagina al aan staat, is dat niet genoeg: tik op de woorden ernaast en kies gebruik zonder beperkingen.\n\n“Achtergrondgebruik toestaan” → “Onbeperkt”
 
 # ——— Your turn ———
 filter_all	Alle

@@ -460,6 +460,12 @@ background_limited	Don adana batir, wayarka za ta iya tsayar da Ghal Bol yayin d
 background_maker	Har yanzu wayarka tana tsayar da Ghal Bol yayin da allo yake kashe. Wayoyi da yawa suna da saiti na biyu don wannan.\n\nNemo Ghal Bol a shafi na gaba ka bar ta ta fara da kanta kuma ta yi aiki a bayan fage.
 background_free	Wayarka tana barin Ghal Bol ta yi aiki yayin da allo yake kashe. Saƙonni da kira za su iya isa gare ka.
 background_open	Buɗe saitunan waya
+allow_title	Wayarka ba ta yarda da wannan ba
+allow_notices	Sanarwa
+allow_lock_screen	Kira a kan allon kulle
+allow_microphone	Makirufo
+allow_camera	Kyamara
+background_switch	Idan maɓallin da ke shafin a kunne yake tuni, hakan bai isa ba: taɓa kalmomin da ke gefensa ka zaɓi amfani ba tare da iyaka ba.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Duka

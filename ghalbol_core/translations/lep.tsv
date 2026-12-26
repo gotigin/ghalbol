@@ -460,6 +460,12 @@ background_limited	Battery thóp-shang-ká, screen óf nyí-ba ho sá phone-nun 
 background_maker	Screen óf nyí-ba ho sá phone-nun tyet-lat Ghal Bol chót-á. Phone gyáp-ká áre-sá setting nyet-bo nyí.\n\nLóng page-ká Ghal Bol vyet, ká ór-ká áryum-nun kasu ká background-ká zuk kón.
 background_free	Screen óf nyí-ba-lá ho sá phone-nun Ghal Bol zuk kón. Message ká call ho-ló thí khu.
 background_open	Phone-sá setting khul
+allow_title	Ado phone-nun a-re byi ma-khan
+allow_notices	Notification
+allow_lock_screen	Lock screen-ká call
+allow_microphone	Mic
+allow_camera	Camera
+background_switch	Ore page-ká switch on nyí gang-lá ma-gún: ore sang ríng-ká tap zuk ká limit ma-nyin-ná zuk-shang dyam.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Gumdung

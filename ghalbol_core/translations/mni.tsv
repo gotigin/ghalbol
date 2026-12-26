@@ -460,6 +460,12 @@ background_limited	ꯕꯦꯇꯔꯤ ꯀꯅꯕꯒꯤꯗꯃꯛ, ꯁ꯭ꯀ꯭ꯔꯤ�
 background_maker	ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ ꯍꯧꯖꯤꯛꯁꯨ Ghal Bol ꯂꯦꯞꯍꯜꯂꯤ꯫ ꯐꯣꯟ ꯀꯌꯥꯗ ꯃꯁꯤꯒꯤꯗꯃꯛ ꯑꯅꯤꯁꯨꯕ ꯁꯦꯝꯐꯝ ꯑꯃ ꯂꯩ꯫\n\nꯃꯊꯪꯒꯤ ꯂꯃꯥꯏꯗ Ghal Bol ꯊꯤꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯃꯁꯥꯅ ꯍꯧꯕ ꯑꯃꯁꯨꯡ ꯃꯅꯨꯡꯗ ꯆꯠꯄ ꯌꯥꯍꯟꯕꯤꯌꯨ꯫
 background_free	ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗꯁꯨ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ Ghal Bol ꯆꯠꯍꯜꯂꯤ꯫ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯕ ꯌꯥꯏ꯫
 background_open	ꯐꯣꯟꯒꯤ ꯁꯦꯝꯐꯝ ꯍꯥꯡꯗꯣꯛꯎ
+allow_title	ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ ꯃꯁꯤ ꯌꯥꯍꯟꯗꯦ
+allow_notices	ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯟ
+allow_lock_screen	ꯂꯣꯛ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗ ꯀꯣꯜ
+allow_microphone	ꯃꯥꯏꯛ
+allow_camera	ꯀꯦꯃꯦꯔꯥ
+background_switch	ꯂꯃꯥꯏ ꯑꯗꯨꯗ ꯁ꯭ꯋꯤꯆ ꯍꯥꯟꯅꯅ ꯑꯣꯟ ꯇꯧꯔꯕꯁꯨ ꯃꯇꯤꯛ ꯆꯥꯗꯦ: ꯃꯅꯥꯛꯀꯤ ꯋꯥꯍꯩꯗ ꯅꯝꯃꯨ ꯑꯃꯁꯨꯡ ꯉꯝꯈꯩ ꯌꯥꯎꯗꯕ ꯁꯤꯖꯤꯟꯅꯕ ꯈꯟꯃꯨ꯫\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	ꯄꯨꯝꯅꯃꯛ

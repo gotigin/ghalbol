@@ -460,6 +460,12 @@ background_limited	כדי לחסוך בסוללה, הטלפון עלול לעצ�
 background_maker	הטלפון עדיין עוצר את Ghal Bol כשהמסך כבוי. בטלפונים רבים יש לכך הגדרה שנייה.\n\nמצאו את Ghal Bol בדף הבא ואפשרו לו להתחיל לבד ולפעול ברקע.
 background_free	הטלפון מאפשר ל-Ghal Bol לפעול כשהמסך כבוי. הודעות ושיחות יכולות להגיע אליכם.
 background_open	פתיחת הגדרות הטלפון
+allow_title	הטלפון שלך לא מאפשר את זה
+allow_notices	התראות
+allow_lock_screen	שיחות במסך הנעילה
+allow_microphone	מיקרופון
+allow_camera	מצלמה
+background_switch	אם המתג בדף ההוא כבר מופעל, זה לא מספיק: יש להקיש על המילים שלידו ולבחור שימוש ללא הגבלה.\n\n“הרשאה לשימוש ברקע” → “ללא הגבלות”
 
 # ——— Your turn ———
 filter_all	הכול
