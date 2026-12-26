@@ -289,9 +289,9 @@ pub struct App {
     /// A message kept where it is while the chat around it changes.
     #[rust]
     held: Option<(crate::chat_scroll::Place, crate::chat_scroll::Settle)>,
-    /// Height of the visible chat when it last stood at its end; `None` when it did not.
+    /// Heights of the chat when it last stood at its end; `None` when it did not.
     #[rust]
-    chat_end: Option<f64>,
+    chat_end: Option<crate::chat_scroll::AtEnd>,
     /// Where the chat stood when a photo was opened over it; `None` at its end.
     #[rust]
     photo_place: Option<crate::chat_scroll::Place>,

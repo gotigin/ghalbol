@@ -42,6 +42,28 @@ pub(crate) struct Place {
     y: f64,
 }
 
+/// The chat when it last stood at its end.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct AtEnd {
+    /// Height of the part in sight.
+    seen: f64,
+    /// Height of all its messages.
+    whole: f64,
+}
+
+/// What `chat_end` becomes after a drawing, and whether the chat has to go back to its end. `now`
+/// is the chat as drawn, and how far below the part in sight it ends. When neither height changed,
+/// the person scrolled away from the end, and the chat stays where they put it.
+fn end_kept(was: Option<AtEnd>, now: Option<(AtEnd, f64)>) -> (Option<AtEnd>, bool) {
+    let Some((now, below)) = now else {
+        return (None, false);
+    };
+    let room_changed = was.is_some_and(|was| (now.seen - was.seen).abs() > 0.5);
+    let grew_past_the_end = below > 0.5 && was.is_some_and(|was| now.whole - was.whole > 0.5);
+    let go_there = room_changed || grew_past_the_end;
+    ((go_there || below <= 0.5).then_some(now), go_there)
+}
+
 impl App {
     /// True when the last rendered chat row sits within ~140 px of the visible
     /// bottom of `chat_log` (Flutter `_stickToBottomThreshold`), or nothing is drawn yet.
@@ -75,14 +97,10 @@ impl App {
         {
             return;
         }
-        let now = self.chat_end_below(cx);
-        let was_at_end = self.chat_end.is_some();
-        let room_changed = now.zip(self.chat_end).is_some_and(|((height, _), was)| (height - was).abs() > 0.5);
-        let grew_past_the_end = was_at_end && now.is_some_and(|(_, below)| below > 0.5);
-        self.chat_end = now
-            .filter(|(_, below)| room_changed || grew_past_the_end || *below <= 0.5)
-            .map(|(height, _)| height);
-        if room_changed || grew_past_the_end {
+        let now = self.chat_end_below(cx).map(|(seen, below)| (AtEnd { seen, whole: self.chat_height(cx) }, below));
+        let (at_end, go_there) = end_kept(self.chat_end, now);
+        self.chat_end = at_end;
+        if go_there {
             self.pin_chat_bottom(cx);
         }
     }
@@ -214,6 +232,8 @@ impl App {
         if (self.pin.is_some() || self.held.is_some()) && at.is_some_and(|at| self.in_chat_log(cx, at)) {
             self.pin = None;
             self.held = None;
+            // What the chat grew by until now is no reason to go back to its end.
+            self.chat_end = None;
         }
     }
 
@@ -290,5 +310,22 @@ mod tests {
     fn waiting_for_a_restless_chat_ends() {
         let mut settle = Settle::new(STILL_FRAMES);
         assert!((0..=MOST_FRAMES).any(|i| settle.done(100.0 + f64::from(i))));
+    }
+    #[test]
+    fn a_chat_at_its_end_follows_growth_but_not_the_person() {
+        let at = |seen, whole| AtEnd { seen, whole };
+        let was = Some(at(500.0, 2000.0));
+        // Nothing changed.
+        assert_eq!(end_kept(was, Some((at(500.0, 2000.0), 0.0))), (was, false));
+        // The person scrolls up: only the place changed.
+        assert_eq!(end_kept(was, Some((at(500.0, 2000.0), 40.0))), (None, false));
+        // Further up, a file that grows moves nothing.
+        assert_eq!(end_kept(None, Some((at(500.0, 2060.0), 100.0))), (None, false));
+        // A file grew while the chat stood at its end.
+        assert_eq!(end_kept(was, Some((at(500.0, 2060.0), 60.0))), (Some(at(500.0, 2060.0)), true));
+        // The chat got less room.
+        assert_eq!(end_kept(was, Some((at(400.0, 2000.0), 100.0))), (Some(at(400.0, 2000.0)), true));
+        // Not drawn.
+        assert_eq!(end_kept(was, None), (None, false));
     }
 }
