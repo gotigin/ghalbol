@@ -1284,7 +1284,6 @@ impl App {
     /// The rows a chat gives up while the keyboard leaves little room.
     pub(crate) fn show_chat_rows(&mut self, cx: &mut Cx) {
         let roomy = !self.cramped;
-        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy && !self.only_chat && !(self.live_needs_room() && self.live_chat.tight));
         self.ui
             .widget(cx, ids!(older_button))
             .set_visible(cx, roomy && self.has_more && !self.live_needs_room());

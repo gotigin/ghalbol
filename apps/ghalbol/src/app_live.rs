@@ -48,8 +48,6 @@ pub(crate) struct LiveChat {
     on: bool,
     /// The bar as it is on screen.
     painted: Painted,
-    /// It needs the room of the buttons for calls and the menu too (`fit_composer`).
-    pub(crate) tight: bool,
     invited_by: Vec<String>,
     hold: Hold,
     /// The finger holds "Hold to talk".

@@ -567,7 +567,7 @@ script_mod! {
                                 height: Fill
                                 flow: Down
                                 spacing: 0
-                                // Title row + horizontally scrollable action strip (icons).
+                                // One row: back, name, buttons. A long name is shortened.
                                 chat_bar := SolidView{
                                     show_bg: true
                                     draw_bg.color: #EEF2F8
@@ -591,12 +591,12 @@ script_mod! {
                                             visible: false
                                             text: ""
                                             padding: Inset{left: 16. right: 16. top: 10. bottom: 10.}
-                                        }
+                                            // The calls only where the chat is wide (`show_chat_bar`); the menu has them always.
+                                        call_button := IconBtn{ text: "\u{f095}" }
+                                        video_button := IconBtn{ text: "\u{f03d}" }
+                                        chat_menu_button := IconBtn{ text: "\u{f142}" }
                                     }
-                                    chat_actions := HScroll{
-                                        width: Fill
-                                        spacing: 10
-                                        padding: Inset{left: 16. right: 16. top: 20. bottom: 20.}
+                                        // The calls only where the chat is wide (`show_chat_bar`); the menu has them always.
                                         call_button := IconBtn{ text: "\u{f095}" }
                                         video_button := IconBtn{ text: "\u{f03d}" }
                                         chat_menu_button := IconBtn{ text: "\u{f142}" }
