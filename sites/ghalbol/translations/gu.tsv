@@ -14,14 +14,14 @@ data_deletion	ડેટા કાઢી નાખવો
 cancellation	રદ કરવાની નીતિ
 about	અમારા વિશે
 back_home	હોમ પર પાછા
-home_title	Ghal Bol — ગુપ્ત સંદેશવાહક
+home_title	GhalBol — ગુપ્ત સંદેશવાહક
 hero_title	ગુપ્ત ચૅટ, તમારી.
 hero_lede	1:1 લખાણ અને અવાજ/વિડિયો કૉલ — ફોન નંબર વગર; ચાવીઓ અને નોંધ તમારા ઉપકરણ પર.
 cta_see	સંદેશવાહક જુઓ
 cta_play	Play પર લો
-hero_alt	Ghal Bol: તરત, ખાનગી, ઉપકરણો વચ્ચે સીધા સંદેશ અને કૉલ
+hero_alt	GhalBol: તરત, ખાનગી, ઉપકરણો વચ્ચે સીધા સંદેશ અને કૉલ
 product_eyebrow	ઉત્પાદન
-product_title	Ghal Bol સંદેશવાહક
+product_title	GhalBol સંદેશવાહક
 feat_e2e_title	છેડેથી છેડા સુધીની ચૅટ
 feat_e2e_body	સંદેશ તમારા ઉપકરણ પર સીલ થાય છે. મેળવનાર સ્વીકારે ત્યાં સુધી વિતરણ પેટીમાં ફક્ત અપારદર્શક સાઇફરટેક્સ્ટ રહે છે.
 feat_call_title	અવાજ અને વિડિયો કૉલ
@@ -30,31 +30,31 @@ feat_id_title	ઉપકરણની પોતાની ઓળખ
 feat_id_body	દરેક ઇન્સ્ટૉલ સ્થાનિક ક્રિપ્ટોગ્રાફિક ઓળખ બનાવે છે. QR કે લિંકથી આમંત્રણ — ફોન નંબર કે સામાજિક લૉગિન વગર.
 cta_google_play	Google Play
 cta_linux_dl	Linux ડાઉનલોડ
-invite_eyebrow	Ghal Bol · આમંત્રણ
+invite_eyebrow	GhalBol · આમંત્રણ
 invite_band_title	એક વાર સ્કૅન. ઑનલાઇન હો ત્યારે જોડાઓ.
-invite_step1	Ghal Bol માં આમંત્રણથી તમારી https://ghalbol.com/connect/… લિંક કે QR વહેંચો.
-invite_step2	તેઓ તે Ghal Bol માં ખોલે છે (અથવા પહેલાં Play / Linux થી ઇન્સ્ટૉલ કરે છે).
+invite_step1	GhalBol માં આમંત્રણથી તમારી https://ghalbol.com/connect/… લિંક કે QR વહેંચો.
+invite_step2	તેઓ તે GhalBol માં ખોલે છે (અથવા પહેલાં Play / Linux થી ઇન્સ્ટૉલ કરે છે).
 invite_step3	બંને પહોંચી શકે ત્યારે ચૅટ અને કૉલ જોડાય છે.
-plat_eyebrow	Ghal Bol · પ્લૅટફૉર્મ
+plat_eyebrow	GhalBol · પ્લૅટફૉર્મ
 plat_title	આજે Android અને Linux
 plat_android	Android
-plat_android_body	Play થી Ghal Bol ઇન્સ્ટૉલ કરો. ચકાસેલ App Links શક્ય હોય ત્યારે આમંત્રણ સીધા ઍપમાં ખોલે છે.
+plat_android_body	Play થી GhalBol ઇન્સ્ટૉલ કરો. ચકાસેલ App Links શક્ય હોય ત્યારે આમંત્રણ સીધા ઍપમાં ખોલે છે.
 cta_open_play	Play સ્ટોર ખોલો
 plat_linux	Linux x86_64
 plat_linux_body	પ્રકાશન આર્કાઇવ કાઢો, પછી ./install.sh (દર વપરાશકર્તા) અથવા જગ્યાએ અજમાવવા ./run.sh.
 names_eyebrow	નામ
 names_title	ટ્રેડમાર્ક, કંપની, બ્રાન્ડ
-names_body	Gotigin ટ્રેડમાર્ક છે (જ્યાં ટેક્નોલોજી શોધને મળે છે). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED કંપની છે. Ghal Bol સંચાર ઉત્પાદનોની બ્રાન્ડ છે; આ સાઇટ ghalbol.com છે. સંદેશવાહક એ છે જે આજે બહાર પડે છે. પૅકેજ નામ અને ડોમેન ghalbol રહે છે — એક શબ્દ. અલગ કૅમલ-કેસ બ્રાન્ડ નથી.
+names_body	Gotigin ટ્રેડમાર્ક છે (જ્યાં ટેક્નોલોજી શોધને મળે છે). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED કંપની છે. GhalBol સંચાર ઉત્પાદનોની બ્રાન્ડ છે; આ સાઇટ ghalbol.com છે. સંદેશવાહક એ છે જે આજે બહાર પડે છે. પૅકેજ નામ અને ડોમેન ghalbol રહે છે — એક શબ્દ.
 linux_eyebrow	ડેસ્કટૉપ
-linux_title	Linux માટે Ghal Bol
+linux_title	Linux માટે GhalBol
 linux_lead	x86_64 ઉત્પાદન બંડલ. આર્કાઇવ કાઢો, પછી ./install.sh ચલાવો (દર વપરાશકર્તા, ~/.local માં) અથવા જગ્યાએ અજમાવવા ./run.sh.
 linux_download	Linux બંડલ ડાઉનલોડ
 invite_kicker	આમંત્રણ
-invite_h1	Ghal Bol પર જોડાઓ
+invite_h1	GhalBol પર જોડાઓ
 invite_embedded_title	બીજી ઍપની અંદર ખુલ્યું (દા.ત. WhatsApp)
-invite_embedded_body	આ અંદરનું બ્રાઉઝર Ghal Bol ખોલી શકતું નથી. મેનૂ દબાવી આ પાનું Chrome માં ખોલો, અથવા ઍપ લિંક કૉપિ કરી Ghal Bol → જોડાઓ માં ચોંટાડો.
-invite_hint	નીચે Ghal Bol માં ખોલો દબાવો. કશું ન થાય તો ઍપ લિંક કૉપિ કરી Ghal Bol (જોડાઓ) માં ચોંટાડો.
-invite_open	Ghal Bol માં ખોલો
+invite_embedded_body	આ અંદરનું બ્રાઉઝર GhalBol ખોલી શકતું નથી. મેનૂ દબાવી આ પાનું Chrome માં ખોલો, અથવા ઍપ લિંક કૉપિ કરી GhalBol → જોડાઓ માં ચોંટાડો.
+invite_hint	નીચે GhalBol માં ખોલો દબાવો. કશું ન થાય તો ઍપ લિંક કૉપિ કરી GhalBol (જોડાઓ) માં ચોંટાડો.
+invite_open	GhalBol માં ખોલો
 copy_web	વેબ લિંક કૉપિ કરો
 copy_app	ઍપ લિંક કૉપિ કરો
 invite_install	ઍપ ઇન્સ્ટૉલ કરો
@@ -63,7 +63,7 @@ copy_done	{label} કૉપિ થયું
 copy_prompt	આ {label} કૉપિ કરો
 label_web	વેબ લિંક
 label_app	ઍપ લિંક
-notfound_title	પાનું મળ્યું નહીં — Ghal Bol
+notfound_title	પાનું મળ્યું નહીં — GhalBol
 notfound_h1	પાનું મળ્યું નહીં
 notfound_body	આ સરનામે કશું નથી. આમંત્રણ લિંક આવી દેખાય છે: ghalbol.com/connect/… — તે આખી કૉપિ થઈ છે કે નહીં તે જુઓ.
 lang_search_placeholder	{n} ભાષાઓમાં શોધો…

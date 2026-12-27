@@ -14,14 +14,14 @@ data_deletion	Διαγραφή δεδομένων
 cancellation	Ακύρωση
 about	Σχετικά
 back_home	Πίσω στην αρχική
-home_title	Ghal Bol — κρυπτογραφημένη εφαρμογή μηνυμάτων
+home_title	GhalBol — κρυπτογραφημένη εφαρμογή μηνυμάτων
 hero_title	Κρυπτογραφημένη συνομιλία, δική σας.
 hero_lede	Κείμενο 1:1 και κλήσεις φωνής/βίντεο — χωρίς αριθμό τηλεφώνου· κλειδιά και απομαγνητοφωνήσεις στη συσκευή σας.
 cta_see	Δείτε την εφαρμογή μηνυμάτων
 cta_play	Αποκτήστε το στο Play
-hero_alt	Ghal Bol: σε πραγματικό χρόνο, ιδιωτικά, μηνύματα και κλήσεις απευθείας ανάμεσα σε συσκευές
+hero_alt	GhalBol: σε πραγματικό χρόνο, ιδιωτικά, μηνύματα και κλήσεις απευθείας ανάμεσα σε συσκευές
 product_eyebrow	Προϊόν
-product_title	Εφαρμογή μηνυμάτων Ghal Bol
+product_title	Εφαρμογή μηνυμάτων GhalBol
 feat_e2e_title	Συνομιλία από άκρη σε άκρη
 feat_e2e_body	Τα μηνύματα σφραγίζονται στη συσκευή σας. Το κιβώτιο παράδοσης κρατά μόνο αδιαφανές κρυπτοκείμενο ώσπου ο παραλήπτης να επιβεβαιώσει.
 feat_call_title	Κλήσεις φωνής και βίντεο
@@ -30,31 +30,31 @@ feat_id_title	Ταυτότητα που ανήκει στη συσκευή
 feat_id_body	Κάθε εγκατάσταση δημιουργεί μια τοπική κρυπτογραφική ταυτότητα. Πρόσκληση με QR ή σύνδεσμο — χωρίς αριθμό τηλεφώνου και χωρίς κοινωνική σύνδεση.
 cta_google_play	Google Play
 cta_linux_dl	Λήψη Linux
-invite_eyebrow	Ghal Bol · Προσκλήσεις
+invite_eyebrow	GhalBol · Προσκλήσεις
 invite_band_title	Μία σάρωση. Σύνδεση όταν είστε σε σύνδεση.
-invite_step1	Μοιραστείτε τον σύνδεσμο https://ghalbol.com/connect/… ή το QR από την Πρόσκληση στο Ghal Bol.
-invite_step2	Ο άλλος το ανοίγει στο Ghal Bol (ή εγκαθιστά πρώτα από το Play ή το Linux).
+invite_step1	Μοιραστείτε τον σύνδεσμο https://ghalbol.com/connect/… ή το QR από την Πρόσκληση στο GhalBol.
+invite_step2	Ο άλλος το ανοίγει στο GhalBol (ή εγκαθιστά πρώτα από το Play ή το Linux).
 invite_step3	Όταν και οι δύο είναι προσβάσιμοι, η συνομιλία και οι κλήσεις συνδέονται.
-plat_eyebrow	Ghal Bol · Πλατφόρμες
+plat_eyebrow	GhalBol · Πλατφόρμες
 plat_title	Σήμερα Android και Linux
 plat_android	Android
-plat_android_body	Εγκαταστήστε το Ghal Bol από το Play. Τα επαληθευμένα App Links ανοίγουν τις προσκλήσεις κατευθείαν στην εφαρμογή όταν γίνεται.
+plat_android_body	Εγκαταστήστε το GhalBol από το Play. Τα επαληθευμένα App Links ανοίγουν τις προσκλήσεις κατευθείαν στην εφαρμογή όταν γίνεται.
 cta_open_play	Άνοιγμα του Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Αποσυμπιέστε το αρχείο της έκδοσης, έπειτα ./install.sh (ανά χρήστη) ή ./run.sh για δοκιμή επί τόπου.
 names_eyebrow	Ονόματα
 names_title	Εμπορικό σήμα, εταιρεία, μάρκα
-names_body	Το Gotigin είναι το εμπορικό σήμα (Εκεί όπου η τεχνολογία συναντά την ανακάλυψη). Η GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED είναι η εταιρεία. Το Ghal Bol είναι η μάρκα των προϊόντων επικοινωνίας· αυτός ο ιστότοπος είναι το ghalbol.com. Η εφαρμογή μηνυμάτων είναι αυτό που βγαίνει σήμερα. Τα ονόματα πακέτων και ο τομέας μένουν ghalbol — μία λέξη. Δεν υπάρχει ξεχωριστή μάρκα σε camel case.
+names_body	Το Gotigin είναι το εμπορικό σήμα (Εκεί όπου η τεχνολογία συναντά την ανακάλυψη). Η GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED είναι η εταιρεία. Το GhalBol είναι η μάρκα των προϊόντων επικοινωνίας· αυτός ο ιστότοπος είναι το ghalbol.com. Η εφαρμογή μηνυμάτων είναι αυτό που βγαίνει σήμερα. Τα ονόματα πακέτων και ο τομέας μένουν ghalbol — μία λέξη.
 linux_eyebrow	Επιφάνεια εργασίας
-linux_title	Ghal Bol για Linux
+linux_title	GhalBol για Linux
 linux_lead	Πακέτο παραγωγής x86_64. Αποσυμπιέστε το αρχείο και τρέξτε ./install.sh (ανά χρήστη, στο ~/.local) ή ./run.sh για δοκιμή επί τόπου.
 linux_download	Λήψη του πακέτου Linux
 invite_kicker	Πρόσκληση
-invite_h1	Συμμετοχή στο Ghal Bol
+invite_h1	Συμμετοχή στο GhalBol
 invite_embedded_title	Άνοιξε μέσα σε άλλη εφαρμογή (π.χ. WhatsApp)
-invite_embedded_body	Αυτό το ενσωματωμένο πρόγραμμα περιήγησης δεν μπορεί να ανοίξει το Ghal Bol. Αγγίξτε το μενού και ανοίξτε αυτή τη σελίδα στο Chrome, ή αντιγράψτε τον σύνδεσμο της εφαρμογής και επικολλήστε τον στο Ghal Bol → Συμμετοχή.
-invite_hint	Αγγίξτε παρακάτω Άνοιγμα στο Ghal Bol. Αν δεν γίνει τίποτα, αντιγράψτε τον σύνδεσμο της εφαρμογής και επικολλήστε τον στο Ghal Bol (Συμμετοχή).
-invite_open	Άνοιγμα στο Ghal Bol
+invite_embedded_body	Αυτό το ενσωματωμένο πρόγραμμα περιήγησης δεν μπορεί να ανοίξει το GhalBol. Αγγίξτε το μενού και ανοίξτε αυτή τη σελίδα στο Chrome, ή αντιγράψτε τον σύνδεσμο της εφαρμογής και επικολλήστε τον στο GhalBol → Συμμετοχή.
+invite_hint	Αγγίξτε παρακάτω Άνοιγμα στο GhalBol. Αν δεν γίνει τίποτα, αντιγράψτε τον σύνδεσμο της εφαρμογής και επικολλήστε τον στο GhalBol (Συμμετοχή).
+invite_open	Άνοιγμα στο GhalBol
 copy_web	Αντιγραφή συνδέσμου ιστού
 copy_app	Αντιγραφή συνδέσμου εφαρμογής
 invite_install	Εγκατάσταση της εφαρμογής
@@ -63,7 +63,7 @@ copy_done	Το {label} αντιγράφηκε
 copy_prompt	Αντιγράψτε αυτό το {label}
 label_web	Σύνδεσμος ιστού
 label_app	Σύνδεσμος εφαρμογής
-notfound_title	Η σελίδα δεν βρέθηκε — Ghal Bol
+notfound_title	Η σελίδα δεν βρέθηκε — GhalBol
 notfound_h1	Η σελίδα δεν βρέθηκε
 notfound_body	Σε αυτή τη διεύθυνση δεν υπάρχει τίποτα. Ένας σύνδεσμος πρόσκλησης μοιάζει έτσι: ghalbol.com/connect/… — ελέγξτε ότι αντιγράφηκε ολόκληρος.
 lang_search_placeholder	Αναζήτηση σε {n} γλώσσες…

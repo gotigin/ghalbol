@@ -14,14 +14,14 @@ data_deletion	ডেটা ফাংনাই
 cancellation	বাতিল নি নিয়ম
 about	চুংনি বাগৈ
 back_home	নোক থাং উল্টা
-home_title	Ghal Bol — গোপন বার্তাবাহক
+home_title	GhalBol — গোপন বার্তাবাহক
 hero_title	নংনি গোপন কথা.
 hero_lede	1:1 লেখা বই কণ্ঠ/ভিডিও কল — ফোন নম্বর নংগা, চাবি বই কপি প্রতি নংনি ডিভাইসও.
 cta_see	বার্তাবাহক নুং
 cta_play	Play ও লা
-hero_alt	Ghal Bol: আসল সময়ে, ব্যক্তিগত, ডিভাইস থাং ডিভাইস থাং বার্তা বই কল
+hero_alt	GhalBol: আসল সময়ে, ব্যক্তিগত, ডিভাইস থাং ডিভাইস থাং বার্তা বই কল
 product_eyebrow	উৎপাদন
-product_title	Ghal Bol বার্তাবাহক
+product_title	GhalBol বার্তাবাহক
 feat_e2e_title	দুই প্রান্ত থাং কথা
 feat_e2e_body	বার্তা নংনি ডিভাইসও সীল হয়. ডেলিভারি বাক্স পাওয়াকারী রাজি হওয়া থাং অস্পষ্ট গোপন লেখা রাখে.
 feat_call_title	কণ্ঠ বই ভিডিও কল
@@ -30,31 +30,31 @@ feat_id_title	ডিভাইসনি নিজের পরিচয়
 feat_id_body	প্রতি ইনস্টল জাগানি ক্রিপ্টোগ্রাফিক পরিচয় গড়ে. QR নংগা লিঙ্কনি আমন্ত্রণ — ফোন নম্বর নংগা সামাজিক লগইন নংগা.
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
-invite_eyebrow	Ghal Bol · আমন্ত্রণ
+invite_eyebrow	GhalBol · আমন্ত্রণ
 invite_band_title	একবার স্ক্যান খা. অনলাইন হলে জোড়.
-invite_step1	Ghal Bol নি আমন্ত্রণ থাং https://ghalbol.com/connect/… লিঙ্ক নংগা QR ভাগ খা.
-invite_step2	বোরো উহা Ghal Bol ও খুলে (নংগা আগে Play / Linux থাং ইনস্টল খা).
+invite_step1	GhalBol নি আমন্ত্রণ থাং https://ghalbol.com/connect/… লিঙ্ক নংগা QR ভাগ খা.
+invite_step2	বোরো উহা GhalBol ও খুলে (নংগা আগে Play / Linux থাং ইনস্টল খা).
 invite_step3	দুই জন পৌঁছালে কথা বই কল জোড়ে.
-plat_eyebrow	Ghal Bol · মঞ্চ
+plat_eyebrow	GhalBol · মঞ্চ
 plat_title	আজ Android বই Linux
 plat_android	Android
-plat_android_body	Play থাং Ghal Bol ইনস্টল খা. যাচাই App Links আমন্ত্রণ সম্ভব হলে সরাসরি অ্যাপও খুলে.
+plat_android_body	Play থাং GhalBol ইনস্টল খা. যাচাই App Links আমন্ত্রণ সম্ভব হলে সরাসরি অ্যাপও খুলে.
 cta_open_play	Play Store খুল
 plat_linux	Linux x86_64
 plat_linux_body	রিলিজ আর্কাইভ খুল, উত্তরে ./install.sh (প্রতি ব্যবহারকারী) নংগা জাগাও চেষ্টা লাগি ./run.sh.
 names_eyebrow	নাম
 names_title	ট্রেডমার্ক, কোম্পানি, ব্র্যান্ড
-names_body	Gotigin ট্রেডমার্ক (তেকনোলজি আবিষ্কার বাহাইনা জাগা). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানি. Ghal Bol যোগাযোগ উৎপাদননি ব্র্যান্ড; ই সাইট ghalbol.com. বার্তাবাহক আজ বাইরো ইনা. প্যাকেজ নাম বই ডোমেন ghalbol হিসাবে থাং — এক কথা. আলাদা camel-case ব্র্যান্ড নংগা.
+names_body	Gotigin ট্রেডমার্ক (তেকনোলজি আবিষ্কার বাহাইনা জাগা). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানি. GhalBol যোগাযোগ উৎপাদননি ব্র্যান্ড; ই সাইট ghalbol.com. বার্তাবাহক আজ বাইরো ইনা. প্যাকেজ নাম বই ডোমেন ghalbol হিসাবে থাং — এক কথা.
 linux_eyebrow	ডেস্কটপ
-linux_title	Linux লাগি Ghal Bol
+linux_title	Linux লাগি GhalBol
 linux_lead	x86_64 উৎপাদন বান্ডিল. আর্কাইভ খুল ./install.sh (প্রতি ব্যবহারকারী, ~/.local ভিতরে) নংগা জাগাও চেষ্টা লাগি ./run.sh চালা.
 linux_download	Linux বান্ডিল ডাউনলোড খা
 invite_kicker	আমন্ত্রণ
-invite_h1	Ghal Bol ও জোড়
+invite_h1	GhalBol ও জোড়
 invite_embedded_title	আন অ্যাপনি ভিতরে খুলে (উদাহরণ WhatsApp)
-invite_embedded_body	ই ভিতরনি ব্রাউজার Ghal Bol খুলতে পারে নংগা. মেনু চাপ দি ই পাতা Chrome ও খুল, নংগা অ্যাপ লিঙ্ক কপি খা Ghal Bol → জোড় ও পেস্ট খা.
-invite_hint	তলে Ghal Bol ও খুল চাপ. কিছু নংগা হলে অ্যাপ লিঙ্ক কপি খা Ghal Bol (জোড়) ও পেস্ট খা.
-invite_open	Ghal Bol ও খুল
+invite_embedded_body	ই ভিতরনি ব্রাউজার GhalBol খুলতে পারে নংগা. মেনু চাপ দি ই পাতা Chrome ও খুল, নংগা অ্যাপ লিঙ্ক কপি খা GhalBol → জোড় ও পেস্ট খা.
+invite_hint	তলে GhalBol ও খুল চাপ. কিছু নংগা হলে অ্যাপ লিঙ্ক কপি খা GhalBol (জোড়) ও পেস্ট খা.
+invite_open	GhalBol ও খুল
 copy_web	ওয়েব লিঙ্ক কপি খা
 copy_app	অ্যাপ লিঙ্ক কপি খা
 invite_install	অ্যাপ ইনস্টল খা
@@ -63,7 +63,7 @@ copy_done	{label} কপি হইসে
 copy_prompt	ই {label} কপি খা
 label_web	ওয়েব লিঙ্ক
 label_app	অ্যাপ লিঙ্ক
-notfound_title	পাতা মিলে নংগা — Ghal Bol
+notfound_title	পাতা মিলে নংগা — GhalBol
 notfound_h1	পাতা মিলে নংগা
 notfound_body	ই ঠিকানাও কিছু নংগা. আমন্ত্রণ লিঙ্ক ghalbol.com/connect/… লেখা দেখায় — পুরো কপি হইসে নুং.
 lang_search_placeholder	{n} কক নাইসিদি…

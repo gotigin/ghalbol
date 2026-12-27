@@ -1,6 +1,6 @@
 // ghalbol.com — Makepad brand SPA (Wadhu pattern).
 // Trademark: Gotigin. Company: GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED.
-// Brand: Ghal Bol. Legal/connect/download are HTML in the same Hosting tree.
+// Brand: GhalBol. Legal/connect/download are HTML in the same Hosting tree.
 script_mod! {
     use mod.prelude.widgets.*
     use mod.widgets.*
@@ -495,7 +495,7 @@ script_mod! {
     startup() do #(App::script_component(vm)){
         ui: Root{
             main_window := Window{
-                window.title: "Ghal Bol — encrypted messenger"
+                window.title: "GhalBol — encrypted messenger"
                 window.inner_size: vec2(1280, 800)
                 pass.clear_color: Surface
                 body +: {
@@ -531,7 +531,7 @@ script_mod! {
                                     }
                                     brand_name := Label{
                                         width: Fit
-                                        text: "Ghal Bol"
+                                        text: "GhalBol"
                                         draw_text +: {
                                             color: Navy
                                             text_style: theme.font_bold{font_size: 16.}
@@ -593,7 +593,7 @@ script_mod! {
                                         width: Fill height: Fit
                                         flow: Down
                                         spacing: 16.
-                                        Eyebrow{ body: "Ghal Bol" }
+                                        Eyebrow{ body: "GhalBol" }
                                         hero_title := Headline{ body: "Encrypted chat you own." }
                                         hero_lede := Lede{ body: "1:1 text and voice/video calls — no phone number, keys and transcripts on your device." }
                                         cta_row := View{
@@ -620,7 +620,7 @@ script_mod! {
 
                             product := BandAlt{
                                 product_eyebrow := Eyebrow{ body: "Product" }
-                                product_title := Subhead{ body: "Ghal Bol messenger" }
+                                product_title := Subhead{ body: "GhalBol messenger" }
                                 feature_grid := View{
                                     width: Fill height: Fit
                                     flow: Right
@@ -649,15 +649,15 @@ script_mod! {
                             }
 
                             invite := Band{
-                                invite_eyebrow := Eyebrow{ body: "Ghal Bol · Invites" }
+                                invite_eyebrow := Eyebrow{ body: "GhalBol · Invites" }
                                 invite_title := Subhead{ body: "Scan once. Connect when online." }
-                                invite_step1 := Body{ body: "1 — Share your https://ghalbol.com/connect/… link or QR from Invite in Ghal Bol." }
-                                invite_step2 := Body{ body: "2 — They open it in Ghal Bol (or install from Play / Linux first)." }
+                                invite_step1 := Body{ body: "1 — Share your https://ghalbol.com/connect/… link or QR from Invite in GhalBol." }
+                                invite_step2 := Body{ body: "2 — They open it in GhalBol (or install from Play / Linux first)." }
                                 invite_step3 := Body{ body: "3 — When both are reachable, chat and calls connect." }
                             }
 
                             platforms := BandAlt{
-                                plat_eyebrow := Eyebrow{ body: "Ghal Bol · Platforms" }
+                                plat_eyebrow := Eyebrow{ body: "GhalBol · Platforms" }
                                 plat_title := Subhead{ body: "Android and Linux today" }
                                 plat_cards := View{
                                     width: Fill height: Fit
@@ -665,7 +665,7 @@ script_mod! {
                                     spacing: 16.
                                     plat_android := Panel{
                                         plat_android_title := CardTitle{ body: "Android" }
-                                        plat_android_body := Body{ body: "Install Ghal Bol from Play. Verified App Links open invites straight into the app when possible." }
+                                        plat_android_body := Body{ body: "Install GhalBol from Play. Verified App Links open invites straight into the app when possible." }
                                         cta_open_play := PrimaryBtn{ text: "Open Play Store" }
                                     }
                                     plat_linux := Panel{
@@ -679,7 +679,7 @@ script_mod! {
                             names := Band{
                                 names_eyebrow := Eyebrow{ body: "Names" }
                                 names_title := Subhead{ body: "Trademark, company, brand" }
-                                names_body := Body{ body: "Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is the company. Ghal Bol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word. There is no separate camel-case brand." }
+                                names_body := Body{ body: "Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is the company. GhalBol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word." }
                             }
 
                             closing := BandAlt{
@@ -704,7 +704,7 @@ script_mod! {
                                     foot_linux := GhostBtn{ text: "Linux" }
                                     foot_gotigin := GhostBtn{ text: "gotigin.com" }
                                 }
-                                Body{ body: "Gotigin · GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED · Ghal Bol" }
+                                Body{ body: "Gotigin · GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED · GhalBol" }
                                 Body{ body: "© 2026 GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED" }
                             }
 

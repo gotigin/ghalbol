@@ -14,14 +14,14 @@ data_deletion	การ​ลบ​ข้อมูล
 cancellation	การ​ยกเลิก
 about	เกี่ยว​กับ
 back_home	กลับ​หน้า​แรก
-home_title	Ghal Bol — ผู้​ส่ง​สาร​ที่​เข้า​รหัส
+home_title	GhalBol — ผู้​ส่ง​สาร​ที่​เข้า​รหัส
 hero_title	แชต​ที่​เข้า​รหัส​ซึ่ง​เป็น​ของ​คุณ.
 hero_lede	ข้อความ 1:1 และ​โทร​เสียง/วิดีโอ — ไม่มี​เบอร์​โทร; กุญแจ​และ​บันทึก​อยู่​บน​อุปกรณ์​ของ​คุณ.
 cta_see	ดู​ผู้​ส่ง​สาร
 cta_play	รับ​บน Play
-hero_alt	Ghal Bol: ทันที, ส่วน​ตัว, ข้อความ​และ​สาย​ตรง​ระหว่าง​อุปกรณ์
+hero_alt	GhalBol: ทันที, ส่วน​ตัว, ข้อความ​และ​สาย​ตรง​ระหว่าง​อุปกรณ์
 product_eyebrow	ผลิตภัณฑ์
-product_title	ผู้​ส่ง​สาร Ghal Bol
+product_title	ผู้​ส่ง​สาร GhalBol
 feat_e2e_title	แชตจาก​ปลาย​ถึง​ปลาย
 feat_e2e_body	ข้อความ​ถูก​ผนึก​บน​อุปกรณ์​ของ​คุณ. กล่อง​ส่ง​เก็บ​เฉพาะ​ไซ​เฟอร์​เท็กซ์​ทึบ​จนกว่า​ผู้รับ​จะ​ยืนยัน.
 feat_call_title	โทร​เสียง​และ​วิดีโอ
@@ -30,31 +30,31 @@ feat_id_title	ตัว​ตน​ที่​อุปกรณ์​เป็
 feat_id_body	ทุก​การ​ติด​ตั้ง​สร้าง​ตัว​ตน​เข้า​รหัส​ใน​เครื่อง. เชิญ​ด้วย QR หรือ​ลิงก์ — ไม่มี​เบอร์​โทร​หรือ​การ​เข้า​สู่​ระบบ​สังคม.
 cta_google_play	Google Play
 cta_linux_dl	ดาวน์โหลด Linux
-invite_eyebrow	Ghal Bol · คำ​เชิญ
+invite_eyebrow	GhalBol · คำ​เชิญ
 invite_band_title	สแกน​ครั้ง​เดียว. เชื่อม​เมื่อ​ออนไลน์.
-invite_step1	แชร์​ลิงก์ https://ghalbol.com/connect/… หรือ QR จาก​คำ​เชิญ​ใน Ghal Bol.
-invite_step2	อีก​ฝ่าย​เปิด​ใน Ghal Bol (หรือ​ติด​ตั้ง​จาก Play หรือ Linux ก่อน).
+invite_step1	แชร์​ลิงก์ https://ghalbol.com/connect/… หรือ QR จาก​คำ​เชิญ​ใน GhalBol.
+invite_step2	อีก​ฝ่าย​เปิด​ใน GhalBol (หรือ​ติด​ตั้ง​จาก Play หรือ Linux ก่อน).
 invite_step3	เมื่อ​ทั้ง​คู่​ติดต่อ​ได้​แชต​และ​สาย​จะ​เชื่อม.
-plat_eyebrow	Ghal Bol · แพลตฟอร์ม
+plat_eyebrow	GhalBol · แพลตฟอร์ม
 plat_title	วัน​นี้​มี Android และ Linux
 plat_android	Android
-plat_android_body	ติด​ตั้ง Ghal Bol จาก Play. App Links ที่​ตรวจ​แล้ว​เปิด​คำ​เชิญ​เข้า​แอป​โดยตรง​เมื่อ​ทำได้.
+plat_android_body	ติด​ตั้ง GhalBol จาก Play. App Links ที่​ตรวจ​แล้ว​เปิด​คำ​เชิญ​เข้า​แอป​โดยตรง​เมื่อ​ทำได้.
 cta_open_play	เปิด Play Store
 plat_linux	Linux x86_64
 plat_linux_body	แตก​ไฟล์​เก็บ​รุ่น​แล้ว ./install.sh (ต่อ​ผู้​ใช้) หรือ ./run.sh เพื่อ​ลอง​ที่​ที่.
 names_eyebrow	ชื่อ
 names_title	เครื่องหมายการค้า, บริษัท, แบรนด์
-names_body	Gotigin คือ​เครื่องหมายการค้า (ที่​ซึ่ง​เทคโนโลยี​พบ​การ​ค้น​พบ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED คือ​บริษัท. Ghal Bol คือ​แบรนด์​ของ​ผลิตภัณฑ์​สื่อสาร; ไซต์​นี้​คือ ghalbol.com. ผู้​ส่ง​สาร​คือ​สิ่ง​ที่​ออก​วัน​นี้. ชื่อ​แพ็ก​เกจและ​โดเมน​ยัง​เป็น ghalbol — คำ​เดียว. ไม่มี​แบรนด์ camel case แยก.
+names_body	Gotigin คือ​เครื่องหมายการค้า (ที่​ซึ่ง​เทคโนโลยี​พบ​การ​ค้น​พบ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED คือ​บริษัท. GhalBol คือ​แบรนด์​ของ​ผลิตภัณฑ์​สื่อสาร; ไซต์​นี้​คือ ghalbol.com. ผู้​ส่ง​สาร​คือ​สิ่ง​ที่​ออก​วัน​นี้. ชื่อ​แพ็ก​เกจและ​โดเมน​ยัง​เป็น ghalbol — คำ​เดียว.
 linux_eyebrow	เด​สก์ท็อป
-linux_title	Ghal Bol สำหรับ Linux
+linux_title	GhalBol สำหรับ Linux
 linux_lead	ชุด​ผลิต x86_64. แตก​ไฟล์​เก็บ​แล้ว​เรียก ./install.sh (ต่อ​ผู้​ใช้​ไป​ที่ ~/.local) หรือ ./run.sh เพื่อ​ลอง​ที่​ที่.
 linux_download	ดาวน์โหลด​ชุด Linux
 invite_kicker	คำ​เชิญ
-invite_h1	ร่วม​ใน Ghal Bol
+invite_h1	ร่วม​ใน GhalBol
 invite_embedded_title	เปิด​ภายใน​แอป​อื่น (เช่น WhatsApp)
-invite_embedded_body	เบราว์เซอร์​ใน​ตัว​นี้​เปิด Ghal Bol ไม่​ได้. แตะ​เมนู​แล้ว​เปิด​หน้า​นี้​ใน Chrome หรือ​คัด​ลอก​ลิงก์​แอป​แล้ว​วาง​ใน Ghal Bol → ร่วม.
-invite_hint	แตะ​เปิด​ใน Ghal Bol ด้าน​ล่าง. ถ้า​ไม่มี​อะไร​เกิด​ขึ้น​ให้​คัด​ลอก​ลิงก์​แอป​แล้ว​วาง​ใน Ghal Bol (ร่วม).
-invite_open	เปิด​ใน Ghal Bol
+invite_embedded_body	เบราว์เซอร์​ใน​ตัว​นี้​เปิด GhalBol ไม่​ได้. แตะ​เมนู​แล้ว​เปิด​หน้า​นี้​ใน Chrome หรือ​คัด​ลอก​ลิงก์​แอป​แล้ว​วาง​ใน GhalBol → ร่วม.
+invite_hint	แตะ​เปิด​ใน GhalBol ด้าน​ล่าง. ถ้า​ไม่มี​อะไร​เกิด​ขึ้น​ให้​คัด​ลอก​ลิงก์​แอป​แล้ว​วาง​ใน GhalBol (ร่วม).
+invite_open	เปิด​ใน GhalBol
 copy_web	คัด​ลอก​ลิงก์​เว็บ
 copy_app	คัด​ลอก​ลิงก์​แอป
 invite_install	ติด​ตั้ง​แอป
@@ -63,7 +63,7 @@ copy_done	คัด​ลอก {label} แล้ว
 copy_prompt	คัด​ลอก {label} นี้
 label_web	ลิงก์​เว็บ
 label_app	ลิงก์​แอป
-notfound_title	ไม่​พบ​หน้า — Ghal Bol
+notfound_title	ไม่​พบ​หน้า — GhalBol
 notfound_h1	ไม่​พบ​หน้า
 notfound_body	ไม่มี​อะไร​ที่​ที่​อยู่​นี้. ลิงก์​เชิญ​มี​รูป​แบบ ghalbol.com/connect/… — ตรวจ​ว่า​คัด​ลอก​มา​ครบ.
 lang_search_placeholder	ค้นหา​จาก {n} ภาษา…

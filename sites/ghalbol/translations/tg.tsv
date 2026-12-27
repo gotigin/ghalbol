@@ -14,14 +14,14 @@ data_deletion	Нест кардани додаҳо
 cancellation	Бекоркунӣ
 about	Дар бораи мо
 back_home	Бозгашт ба асосӣ
-home_title	Ghal Bol — паёмрасони рамзгузорӣ
+home_title	GhalBol — паёмрасони рамзгузорӣ
 hero_title	Сӯҳбати рамзгузоришуда, ки аз они шумост.
 hero_lede	Матн ва зангҳои овоз/видеои 1:1 — бе рақами телефон, калидҳо ва транскриптҳо дар дастгоҳи шумо.
 cta_see	Паёмрасонро бинед
 cta_play	Дар Play гиред
-hero_alt	Ghal Bol: дар вақти воқеӣ, хусусӣ, паём ва занг аз дастгоҳ ба дастгоҳ
+hero_alt	GhalBol: дар вақти воқеӣ, хусусӣ, паём ва занг аз дастгоҳ ба дастгоҳ
 product_eyebrow	Маҳсул
-product_title	Паёмрасони Ghal Bol
+product_title	Паёмрасони GhalBol
 feat_e2e_title	Сӯҳбат аз канор то канор
 feat_e2e_body	Паёмҳо дар дастгоҳи шумо мӯҳр мешаванд. Қуттии расонидан то тасдиқи гиранда танҳо матни ношаффофи рамзро нигоҳ медорад.
 feat_call_title	Зангҳои овоз ва видео
@@ -30,31 +30,31 @@ feat_id_title	Ҳувияти дастгоҳ
 feat_id_body	Ҳар насб ҳувияти криптографии маҳаллӣ месозад. Бо QR ё пайванд даъват кунед — бе рақами телефон ва бе вуруди иҷтимоӣ.
 cta_google_play	Google Play
 cta_linux_dl	Боргирии Linux
-invite_eyebrow	Ghal Bol · Даъватҳо
+invite_eyebrow	GhalBol · Даъватҳо
 invite_band_title	Як бор скан кунед. Вақте онлайн ҳастед, пайванд шавед.
-invite_step1	Пайванди https://ghalbol.com/connect/… ё QR-ро аз Даъват дар Ghal Bol мубодила кунед.
-invite_step2	Онҳо онро дар Ghal Bol мекушоянд (ё аввал аз Play / Linux насб мекунанд).
+invite_step1	Пайванди https://ghalbol.com/connect/… ё QR-ро аз Даъват дар GhalBol мубодила кунед.
+invite_step2	Онҳо онро дар GhalBol мекушоянд (ё аввал аз Play / Linux насб мекунанд).
 invite_step3	Вақте ҳар ду дастрасанд, сӯҳбат ва зангҳо мепайванданд.
-plat_eyebrow	Ghal Bol · Платформаҳо
+plat_eyebrow	GhalBol · Платформаҳо
 plat_title	Имрӯз Android ва Linux
 plat_android	Android
-plat_android_body	Ghal Bol-ро аз Play насб кунед. App Links тасдиқшуда даъватҳоро ҳангоми имкон рост ба барнома мекушоянд.
+plat_android_body	GhalBol-ро аз Play насб кунед. App Links тасдиқшуда даъватҳоро ҳангоми имкон рост ба барнома мекушоянд.
 cta_open_play	Кушодани Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Бойгонии нашрро кушоед, баъд ./install.sh (барои ҳар корбар) ё ./run.sh барои озмоиш дар ҷо.
 names_eyebrow	Номҳо
 names_title	Нишони тиҷоратӣ, ширкат, бренд
-names_body	Gotigin нишони тиҷоратӣ аст (Ҷое, ки технология бо кашфиёт вомехӯрад). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ширкат аст. Ghal Bol бренди маҳсулоти муошират аст; ин сайт ghalbol.com аст. Паёмрасон он чизест, ки имрӯз мебарояд. Номҳои баста ва домен ghalbol мемонанд — як калима. Бренди ҷудогонаи camel-case нест.
+names_body	Gotigin нишони тиҷоратӣ аст (Ҷое, ки технология бо кашфиёт вомехӯрад). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ширкат аст. GhalBol бренди маҳсулоти муошират аст; ин сайт ghalbol.com аст. Паёмрасон он чизест, ки имрӯз мебарояд. Номҳои баста ва домен ghalbol мемонанд — як калима.
 linux_eyebrow	Мизи корӣ
-linux_title	Ghal Bol барои Linux
+linux_title	GhalBol барои Linux
 linux_lead	Бастаи истеҳсолии x86_64. Бойгониро кушоед ва ./install.sh (барои ҳар корбар, ба ~/.local) ё ./run.sh-ро барои озмоиш дар ҷо иҷро кунед.
 linux_download	Бастаи Linux-ро боргирӣ кунед
 invite_kicker	Даъват
-invite_h1	Ба Ghal Bol ҳамроҳ шавед
+invite_h1	Ба GhalBol ҳамроҳ шавед
 invite_embedded_title	Дар дохили барномаи дигар кушода шуд (масалан WhatsApp)
-invite_embedded_body	Ин мурургари дарунсохт Ghal Bol-ро кушода наметавонад. Менюро пахш кунед ва ин саҳифаро дар Chrome кушоед, ё пайванди барномаро нусха бардошта дар Ghal Bol → Ҳамроҳ шавед гузоред.
-invite_hint	Дар поён Кушодан дар Ghal Bol-ро пахш кунед. Агар чизе нашавад, пайванди барномаро нусха бардошта дар Ghal Bol (Ҳамроҳ шавед) гузоред.
-invite_open	Кушодан дар Ghal Bol
+invite_embedded_body	Ин мурургари дарунсохт GhalBol-ро кушода наметавонад. Менюро пахш кунед ва ин саҳифаро дар Chrome кушоед, ё пайванди барномаро нусха бардошта дар GhalBol → Ҳамроҳ шавед гузоред.
+invite_hint	Дар поён Кушодан дар GhalBol-ро пахш кунед. Агар чизе нашавад, пайванди барномаро нусха бардошта дар GhalBol (Ҳамроҳ шавед) гузоред.
+invite_open	Кушодан дар GhalBol
 copy_web	Пайванди веб нусха бардоштан
 copy_app	Пайванди барнома нусха бардоштан
 invite_install	Барномаро насб кардан
@@ -63,7 +63,7 @@ copy_done	{label} нусха бардошта шуд
 copy_prompt	Ин {label} нусха бардоред
 label_web	Пайванди веб
 label_app	Пайванди барнома
-notfound_title	Саҳифа ёфт нашуд — Ghal Bol
+notfound_title	Саҳифа ёфт нашуд — GhalBol
 notfound_h1	Саҳифа ёфт нашуд
 notfound_body	Дар ин нишонӣ чизе нест. Пайванди даъват мисли ghalbol.com/connect/… менамояд — тафтиш кунед, ки пурра нусха бардошта шудааст.
 lang_search_placeholder	Ҷустуҷӯ дар {n} забон…

@@ -14,14 +14,14 @@ data_deletion	Tħassir tad-data
 cancellation	Kanċellazzjoni
 about	Dwarna
 back_home	Lura għall-bidu
-home_title	Ghal Bol — messaġġier ikkriptat
+home_title	GhalBol — messaġġier ikkriptat
 hero_title	Chat ikkriptat li huwa tiegħek.
 hero_lede	Test 1:1 u sejħiet vuċi/vidjo — mingħajr numru tat-telefon, ċwievet u traskrizzjonijiet fuq it-tagħmir tiegħek.
 cta_see	Ara l-messaġġier
 cta_play	Ħudu fuq Play
-hero_alt	Ghal Bol: fil-ħin reali, privat, messaġġi u sejħiet minn tagħmir għal tagħmir
+hero_alt	GhalBol: fil-ħin reali, privat, messaġġi u sejħiet minn tagħmir għal tagħmir
 product_eyebrow	Prodott
-product_title	Messaġġier Ghal Bol
+product_title	Messaġġier GhalBol
 feat_e2e_title	Chat minn tarf sa tarf
 feat_e2e_body	Il-messaġġi jiġu ssiġillati fuq it-tagħmir tiegħek. Il-kaxxa tal-kunsinna żżomm biss test ċifrat opak sakemm ir-riċevitur jikkonferma.
 feat_call_title	Sejħiet tal-vuċi u l-vidjo
@@ -30,31 +30,31 @@ feat_id_title	Identità tal-apparat
 feat_id_body	Kull installazzjoni toħloq identità kriptografika lokali. Stieden b'QR jew ħolqa — mingħajr numru tat-telefon u mingħajr dħul soċjali.
 cta_google_play	Google Play
 cta_linux_dl	Tniżżil ta' Linux
-invite_eyebrow	Ghal Bol · Stediniet
+invite_eyebrow	GhalBol · Stediniet
 invite_band_title	Skennja darba. Ikkonnettja meta tkun online.
-invite_step1	Aqsam il-ħolqa https://ghalbol.com/connect/… jew il-QR minn Stedina f'Ghal Bol.
-invite_step2	Jiftħuha f'Ghal Bol (jew jinstallaw l-ewwel minn Play / Linux).
+invite_step1	Aqsam il-ħolqa https://ghalbol.com/connect/… jew il-QR minn Stedina f'GhalBol.
+invite_step2	Jiftħuha f'GhalBol (jew jinstallaw l-ewwel minn Play / Linux).
 invite_step3	Meta t-tnejn ikunu jistgħu jintlaħqu, iċ-chat u s-sejħiet jikkonnettjaw.
-plat_eyebrow	Ghal Bol · Pjattaformi
+plat_eyebrow	GhalBol · Pjattaformi
 plat_title	Illum Android u Linux
 plat_android	Android
-plat_android_body	Installa Ghal Bol minn Play. App Links ivverifikati jiftħu l-istediniet dritt fl-app meta jkun possibbli.
+plat_android_body	Installa GhalBol minn Play. App Links ivverifikati jiftħu l-istediniet dritt fl-app meta jkun possibbli.
 cta_open_play	Iftaħ Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Oħroġ l-arkivju tar-rilaxx, imbagħad ./install.sh (għal kull utent) jew ./run.sh biex tipprovaha fil-post.
 names_eyebrow	Ismijiet
 names_title	Marka, kumpanija, ditta
-names_body	Gotigin hija l-marka (Fejn it-teknoloġija tiltaqa' mal-iskoperta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED hija l-kumpanija. Ghal Bol hija l-marka għall-prodotti tal-komunikazzjoni; dan is-sit huwa ghalbol.com. Il-messaġġier huwa dak li joħroġ illum. L-ismijiet tal-pakketti u d-dominju jibqgħu ghalbol — kelma waħda. M'hemmx marka camel-case separata.
+names_body	Gotigin hija l-marka (Fejn it-teknoloġija tiltaqa' mal-iskoperta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED hija l-kumpanija. GhalBol hija l-marka għall-prodotti tal-komunikazzjoni; dan is-sit huwa ghalbol.com. Il-messaġġier huwa dak li joħroġ illum. L-ismijiet tal-pakketti u d-dominju jibqgħu ghalbol — kelma waħda.
 linux_eyebrow	Skrivanija
-linux_title	Ghal Bol għal Linux
+linux_title	GhalBol għal Linux
 linux_lead	Pakkett ta' produzzjoni x86_64. Oħroġ l-arkivju u mexxi ./install.sh (għal kull utent, f'~/.local) jew ./run.sh biex tipprovaha fil-post.
 linux_download	Niżżel il-pakkett Linux
 invite_kicker	Stedina
-invite_h1	Ingħaqad ma' Ghal Bol
+invite_h1	Ingħaqad ma' GhalBol
 invite_embedded_title	Miftuħ ġewwa app oħra (eż. WhatsApp)
-invite_embedded_body	Dan il-browser integrat ma jistax jiftaħ Ghal Bol. Agħfas il-menu u iftaħ din il-paġna f'Chrome, jew ikkopja l-ħolqa tal-app u waħħalha f'Ghal Bol → Ingħaqad.
-invite_hint	Agħfas Iftaħ f'Ghal Bol hawn taħt. Jekk ma jiġri xejn, ikkopja l-ħolqa tal-app u waħħalha f'Ghal Bol (Ingħaqad).
-invite_open	Iftaħ f'Ghal Bol
+invite_embedded_body	Dan il-browser integrat ma jistax jiftaħ GhalBol. Agħfas il-menu u iftaħ din il-paġna f'Chrome, jew ikkopja l-ħolqa tal-app u waħħalha f'GhalBol → Ingħaqad.
+invite_hint	Agħfas Iftaħ f'GhalBol hawn taħt. Jekk ma jiġri xejn, ikkopja l-ħolqa tal-app u waħħalha f'GhalBol (Ingħaqad).
+invite_open	Iftaħ f'GhalBol
 copy_web	Ikkopja l-ħolqa tal-web
 copy_app	Ikkopja l-ħolqa tal-app
 invite_install	Installa l-app
@@ -63,7 +63,7 @@ copy_done	{label} ġie kkupjat
 copy_prompt	Ikkopja dan {label}
 label_web	Ħolqa tal-web
 label_app	Ħolqa tal-app
-notfound_title	Il-paġna ma nstabitx — Ghal Bol
+notfound_title	Il-paġna ma nstabitx — GhalBol
 notfound_h1	Il-paġna ma nstabitx
 notfound_body	M'hemm xejn f'dan l-indirizz. Ħolqa ta' stedina tidher bħal ghalbol.com/connect/… — iċċekkja li ġiet ikkupjata kollha.
 lang_search_placeholder	Fittex fost {n}-il lingwa…

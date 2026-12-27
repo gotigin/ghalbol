@@ -14,14 +14,14 @@ data_deletion	የውሂብ ስረዛ
 cancellation	ስረዛ
 about	ስለ እኛ
 back_home	ወደ መነሻ ተመለስ
-home_title	Ghal Bol — የተመሠጠረ መልእክተኛ
+home_title	GhalBol — የተመሠጠረ መልእክተኛ
 hero_title	የእርስዎ የተመሠጠረ ውይይት።
 hero_lede	1:1 ጽሑፍ እና የድምፅ/ቪዲዮ ጥሪዎች — የስልክ ቁጥር የለም፣ ቁልፎች እና ግልባጮች በመሣሪያዎ ላይ።
 cta_see	መልእክተኛውን ይመልከቱ
 cta_play	በ Play ላይ ያግኙት
-hero_alt	Ghal Bol፦ በእውነተኛ ጊዜ፣ የግል፣ ከመሣሪያ ወደ መሣሪያ መልእክቶች እና ጥሪዎች
+hero_alt	GhalBol፦ በእውነተኛ ጊዜ፣ የግል፣ ከመሣሪያ ወደ መሣሪያ መልእክቶች እና ጥሪዎች
 product_eyebrow	ምርት
-product_title	የ Ghal Bol መልእክተኛ
+product_title	የ GhalBol መልእክተኛ
 feat_e2e_title	ከጫፍ እስከ ጫፍ ውይይት
 feat_e2e_body	መልእክቶች በመሣሪያዎ ላይ ይታተማሉ። የመድረሻ ሳጥኑ ተቀባዩ እስኪያረጋግጥ ድረስ ግልጽ ያልሆነ ምስጢራዊ ጽሑፍ ብቻ ይይዛል።
 feat_call_title	የድምፅ እና የቪዲዮ ጥሪዎች
@@ -30,31 +30,31 @@ feat_id_title	የመሣሪያው የራሱ ማንነት
 feat_id_body	እያንዳንዱ ጭነት የአካባቢ ምስጠራዊ ማንነት ይፈጥራል። በ QR ወይም በአገናኝ ይጋብዙ — የስልክ ቁጥር ወይም ማህበራዊ መግቢያ የለም።
 cta_google_play	Google Play
 cta_linux_dl	የ Linux ማውረድ
-invite_eyebrow	Ghal Bol · ግብዣዎች
+invite_eyebrow	GhalBol · ግብዣዎች
 invite_band_title	አንድ ጊዜ ይቃኙ። በመስመር ላይ ሲሆኑ ይገናኙ።
-invite_step1	የእርስዎን https://ghalbol.com/connect/… አገናኝ ወይም QR ከ Ghal Bol ግብዣ ያጋሩ።
-invite_step2	በ Ghal Bol ውስጥ ይከፍቱታል (ወይም መጀመሪያ ከ Play / Linux ይጭናሉ)።
+invite_step1	የእርስዎን https://ghalbol.com/connect/… አገናኝ ወይም QR ከ GhalBol ግብዣ ያጋሩ።
+invite_step2	በ GhalBol ውስጥ ይከፍቱታል (ወይም መጀመሪያ ከ Play / Linux ይጭናሉ)።
 invite_step3	ሁለቱም ሲደርሱ ውይይት እና ጥሪዎች ይገናኛሉ።
-plat_eyebrow	Ghal Bol · መድረኮች
+plat_eyebrow	GhalBol · መድረኮች
 plat_title	ዛሬ Android እና Linux
 plat_android	Android
-plat_android_body	Ghal Bolን ከ Play ይጫኑ። የተረጋገጡ App Links ግብዣዎችን በሚቻልበት ጊዜ ቀጥታ ወደ መተግበሪያው ይከፍታሉ።
+plat_android_body	GhalBolን ከ Play ይጫኑ። የተረጋገጡ App Links ግብዣዎችን በሚቻልበት ጊዜ ቀጥታ ወደ መተግበሪያው ይከፍታሉ።
 cta_open_play	Play Store ክፈት
 plat_linux	Linux x86_64
 plat_linux_body	የልቀት ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ) ወይም በቦታው ለመሞከር ./run.sh።
 names_eyebrow	ስሞች
 names_title	የንግድ ምልክት፣ ኩባንያ፣ ብራንድ
-names_body	Gotigin የንግድ ምልክት ነው (ቴክኖሎጂ ግኝትን የሚገናኝበት ቦታ)። GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ኩባንያው ነው። Ghal Bol የመገናኛ ምርቶች ብራንድ ነው። ይህ ጣቢያ ghalbol.com ነው። መልእክተኛው ዛሬ የሚወጣው ነው። የጥቅል ስሞች እና ጎራው ghalbol ሆነው ይቀራሉ — አንድ ቃል። የተለየ camel-case ብራንድ የለም።
+names_body	Gotigin የንግድ ምልክት ነው (ቴክኖሎጂ ግኝትን የሚገናኝበት ቦታ)። GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ኩባንያው ነው። GhalBol የመገናኛ ምርቶች ብራንድ ነው። ይህ ጣቢያ ghalbol.com ነው። መልእክተኛው ዛሬ የሚወጣው ነው። የጥቅል ስሞች እና ጎራው ghalbol ሆነው ይቀራሉ — አንድ ቃል።
 linux_eyebrow	ዴስክቶፕ
-linux_title	ለ Linux Ghal Bol
+linux_title	ለ Linux GhalBol
 linux_lead	የ x86_64 ምርት ጥቅል። ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ፣ በ ~/.local ውስጥ) ወይም በቦታው ለመሞከር ./run.sh ያሂዱ።
 linux_download	የ Linux ጥቅል ያውርዱ
 invite_kicker	ግብዣ
-invite_h1	በ Ghal Bol ይቀላቀሉ
+invite_h1	በ GhalBol ይቀላቀሉ
 invite_embedded_title	በሌላ መተግበሪያ ውስጥ ተከፍቷል (ለምሳሌ WhatsApp)
-invite_embedded_body	ይህ ውስጣዊ አሳሽ Ghal Bolን መክፈት አይችልም። ምናሌውን ይንኩ እና ይህን ገጽ በ Chrome ይክፈቱ፣ ወይም የመተግበሪያ አገናኙን ይቅዱ እና በ Ghal Bol → ይቀላቀሉ ውስጥ ይለጥፉ።
-invite_hint	ከታች በ Ghal Bol ክፈት ይንኩ። ምንም ካልሆነ የመተግበሪያ አገናኙን ይቅዱ እና በ Ghal Bol (ይቀላቀሉ) ውስጥ ይለጥፉ።
-invite_open	በ Ghal Bol ክፈት
+invite_embedded_body	ይህ ውስጣዊ አሳሽ GhalBolን መክፈት አይችልም። ምናሌውን ይንኩ እና ይህን ገጽ በ Chrome ይክፈቱ፣ ወይም የመተግበሪያ አገናኙን ይቅዱ እና በ GhalBol → ይቀላቀሉ ውስጥ ይለጥፉ።
+invite_hint	ከታች በ GhalBol ክፈት ይንኩ። ምንም ካልሆነ የመተግበሪያ አገናኙን ይቅዱ እና በ GhalBol (ይቀላቀሉ) ውስጥ ይለጥፉ።
+invite_open	በ GhalBol ክፈት
 copy_web	የድር አገናኝ ቅዳ
 copy_app	የመተግበሪያ አገናኝ ቅዳ
 invite_install	መተግበሪያውን ጫን
@@ -63,7 +63,7 @@ copy_done	{label} ተቀድቷል
 copy_prompt	ይህን {label} ቅዳ
 label_web	የድር አገናኝ
 label_app	የመተግበሪያ አገናኝ
-notfound_title	ገጹ አልተገኘም — Ghal Bol
+notfound_title	ገጹ አልተገኘም — GhalBol
 notfound_h1	ገጹ አልተገኘም
 notfound_body	በዚህ አድራሻ ምንም የለም። የግብዣ አገናኝ እንደ ghalbol.com/connect/… ይመስላል — ሙሉ በሙሉ መቅዳቱን ያረጋግጡ።
 lang_search_placeholder	ከ{n} ቋንቋዎች መካከል ይፈልጉ…

@@ -14,14 +14,14 @@ data_deletion	Pagbura ng data
 cancellation	Pagkansela
 about	Tungkol
 back_home	Bumalik sa tahanan
-home_title	Ghal Bol — naka-encrypt na mensahero
+home_title	GhalBol — naka-encrypt na mensahero
 hero_title	Naka-encrypt na chat na sa iyo.
 hero_lede	Teksto at tawag na boses/video na 1:1 — walang numero ng telepono, mga susi at transcript sa iyong device.
 cta_see	Tingnan ang mensahero
 cta_play	Kunin ito sa Play
-hero_alt	Ghal Bol: sa tunay na oras, pribado, mga mensahe at tawag mula device patungo sa device
+hero_alt	GhalBol: sa tunay na oras, pribado, mga mensahe at tawag mula device patungo sa device
 product_eyebrow	Produkto
-product_title	Mensaherong Ghal Bol
+product_title	Mensaherong GhalBol
 feat_e2e_title	Chat mula dulo hanggang dulo
 feat_e2e_body	Sinaselyuhan ang mga mensahe sa iyong device. Tanging tekstong sikreto at malabo ang hawak ng mailbox ng paghahatid hanggang kumpirmahin ng tatanggap.
 feat_call_title	Mga tawag na boses at video
@@ -30,31 +30,31 @@ feat_id_title	Pagkakakilanlang pag-aari ng device
 feat_id_body	Bawat install ay lumilikha ng lokal na pagkakakilanlang kriptograpiko. Mag-imbita gamit ang QR o link — walang numero ng telepono at walang social na pag-login.
 cta_google_play	Google Play
 cta_linux_dl	Download ng Linux
-invite_eyebrow	Ghal Bol · Mga imbitasyon
+invite_eyebrow	GhalBol · Mga imbitasyon
 invite_band_title	I-scan nang isang beses. Kumonekta kapag online.
-invite_step1	Ibahagi ang link na https://ghalbol.com/connect/… o ang QR mula sa Imbitasyon sa Ghal Bol.
-invite_step2	Binubuksan nila ito sa Ghal Bol (o ini-install muna mula sa Play / Linux).
+invite_step1	Ibahagi ang link na https://ghalbol.com/connect/… o ang QR mula sa Imbitasyon sa GhalBol.
+invite_step2	Binubuksan nila ito sa GhalBol (o ini-install muna mula sa Play / Linux).
 invite_step3	Kapag parehong abot, kumokonekta ang chat at ang mga tawag.
-plat_eyebrow	Ghal Bol · Mga plataporma
+plat_eyebrow	GhalBol · Mga plataporma
 plat_title	Android at Linux ngayon
 plat_android	Android
-plat_android_body	I-install ang Ghal Bol mula sa Play. Binubuksan ng napatunayang App Links ang mga imbitasyon diretso sa app kung maaari.
+plat_android_body	I-install ang GhalBol mula sa Play. Binubuksan ng napatunayang App Links ang mga imbitasyon diretso sa app kung maaari.
 cta_open_play	Buksan ang Play Store
 plat_linux	Linux x86_64
 plat_linux_body	I-extract ang archive ng release, saka ./install.sh (bawat user) o ./run.sh para subukan sa lugar.
 names_eyebrow	Mga pangalan
 names_title	Tatar, kumpanya, tatak
-names_body	Ang Gotigin ang tatar (Kung saan nagtatagpo ang teknolohiya at ang pagtuklas). Ang GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ang kumpanya. Ang Ghal Bol ang tatak para sa mga produkto ng komunikasyon; ang site na ito ay ghalbol.com. Ang mensahero ang lumalabas ngayon. Ang mga pangalan ng package at ang domain ay nananatiling ghalbol — isang salita. Walang hiwalay na tatak na camel-case.
+names_body	Ang Gotigin ang tatar (Kung saan nagtatagpo ang teknolohiya at ang pagtuklas). Ang GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ang kumpanya. Ang GhalBol ang tatak para sa mga produkto ng komunikasyon; ang site na ito ay ghalbol.com. Ang mensahero ang lumalabas ngayon. Ang mga pangalan ng package at ang domain ay nananatiling ghalbol — isang salita.
 linux_eyebrow	Mesa
-linux_title	Ghal Bol para sa Linux
+linux_title	GhalBol para sa Linux
 linux_lead	Bundle ng produksyon na x86_64. I-extract ang archive, saka patakbuhin ang ./install.sh (bawat user, sa ~/.local) o ./run.sh para subukan sa lugar.
 linux_download	I-download ang bundle ng Linux
 invite_kicker	Imbitasyon
-invite_h1	Sumali sa Ghal Bol
+invite_h1	Sumali sa GhalBol
 invite_embedded_title	Binuksan sa loob ng ibang app (hal. WhatsApp)
-invite_embedded_body	Hindi mabuksan ng built-in na browser na ito ang Ghal Bol. I-tap ang menu at buksan ang pahinang ito sa Chrome, o kopyahin ang link ng app at i-paste sa Ghal Bol → Sumali.
-invite_hint	I-tap ang Buksan sa Ghal Bol sa ibaba. Kung walang mangyari, kopyahin ang link ng app at i-paste sa Ghal Bol (Sumali).
-invite_open	Buksan sa Ghal Bol
+invite_embedded_body	Hindi mabuksan ng built-in na browser na ito ang GhalBol. I-tap ang menu at buksan ang pahinang ito sa Chrome, o kopyahin ang link ng app at i-paste sa GhalBol → Sumali.
+invite_hint	I-tap ang Buksan sa GhalBol sa ibaba. Kung walang mangyari, kopyahin ang link ng app at i-paste sa GhalBol (Sumali).
+invite_open	Buksan sa GhalBol
 copy_web	Kopyahin ang link sa web
 copy_app	Kopyahin ang link ng app
 invite_install	I-install ang app
@@ -63,7 +63,7 @@ copy_done	Nakopya ang {label}
 copy_prompt	Kopyahin ang {label} na ito
 label_web	Link sa web
 label_app	Link ng app
-notfound_title	Hindi natagpuan ang pahina — Ghal Bol
+notfound_title	Hindi natagpuan ang pahina — GhalBol
 notfound_h1	Hindi natagpuan ang pahina
 notfound_body	Walang anuman sa adres na ito. Ang link ng imbitasyon ay mukhang ghalbol.com/connect/… — tiyaking nakopya nang buo.
 lang_search_placeholder	Maghanap sa {n} wika…

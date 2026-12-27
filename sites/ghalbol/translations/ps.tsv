@@ -14,14 +14,14 @@ data_deletion	د معلوماتو ړنګول
 cancellation	لغوه کول
 about	په اړه
 back_home	کور ته بېرته
-home_title	Ghal Bol — کوډ شوی پیغام رسوونکی
+home_title	GhalBol — کوډ شوی پیغام رسوونکی
 hero_title	کوډ شوې خبرې چې ستاسو دي.
 hero_lede	1:1 لیک او غږ/ویډیو زنګونه — د تلیفون شمېره نشته، کیلي او نقلونه ستاسو په وسیله کې.
 cta_see	پیغام رسوونکی وګورئ
 cta_play	پر Play یې واخلئ
-hero_alt	Ghal Bol: په رښتیني وخت، خصوصي، له وسیلې تر وسیلې پیغامونه او زنګونه
+hero_alt	GhalBol: په رښتیني وخت، خصوصي، له وسیلې تر وسیلې پیغامونه او زنګونه
 product_eyebrow	محصول
-product_title	د Ghal Bol پیغام رسوونکی
+product_title	د GhalBol پیغام رسوونکی
 feat_e2e_title	له سر تر پایه خبرې
 feat_e2e_body	پیغامونه ستاسو په وسیله کې مهر کېږي. د رسېدو صندوق یوازې ناڅرګند کوډ شوی لیک ساتي تر څو ترلاسه کوونکی یې ومني.
 feat_call_title	غږ او ویډیو زنګونه
@@ -30,31 +30,31 @@ feat_id_title	د وسیلې خپله پېژندنه
 feat_id_body	هر نصب یوه ځايي کوډیزه پېژندنه جوړوي. په QR یا لینک بلنه — د تلیفون شمېره یا ټولنیز ننوتل نشته.
 cta_google_play	Google Play
 cta_linux_dl	د Linux ښکته کول
-invite_eyebrow	Ghal Bol · بلنې
+invite_eyebrow	GhalBol · بلنې
 invite_band_title	یو ځل سکین کړئ. کله چې آنلاین شئ ونښلئ.
-invite_step1	خپل https://ghalbol.com/connect/… لینک یا QR د Ghal Bol په بلنه کې شریک کړئ.
-invite_step2	هغوی یې په Ghal Bol کې پرانیزي (یا لومړی له Play / Linux نصبوي).
+invite_step1	خپل https://ghalbol.com/connect/… لینک یا QR د GhalBol په بلنه کې شریک کړئ.
+invite_step2	هغوی یې په GhalBol کې پرانیزي (یا لومړی له Play / Linux نصبوي).
 invite_step3	کله چې دواړه د رسېدو وړ وي، خبرې او زنګونه نښلي.
-plat_eyebrow	Ghal Bol · پلیټفارمونه
+plat_eyebrow	GhalBol · پلیټفارمونه
 plat_title	نن Android او Linux
 plat_android	Android
-plat_android_body	Ghal Bol له Play نصب کړئ. تایید شوي App Links بلنې کله چې ممکن وي مستقیم اپلیکیشن ته پرانیزي.
+plat_android_body	GhalBol له Play نصب کړئ. تایید شوي App Links بلنې کله چې ممکن وي مستقیم اپلیکیشن ته پرانیزي.
 cta_open_play	Play Store پرانیزئ
 plat_linux	Linux x86_64
 plat_linux_body	د خپرونې آرشیف وباسئ، بیا ./install.sh (هر کارن) یا ./run.sh چې په ځای یې وازمویئ.
 names_eyebrow	نومونه
 names_title	سوداګریزه نښه، شرکت، نښه
-names_body	Gotigin سوداګریزه نښه ده (چیرې چې ټکنالوژي له موندنې سره یوځای کېږي). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED شرکت دی. Ghal Bol د اړیکو د محصولاتو نښه ده؛ دا سایټ ghalbol.com دی. پیغام رسوونکی هغه څه دي چې نن وځي. د کڅوړې نومونه او ډومین ghalbol پاتې کېږي — یوه کلمه. بېله camel-case نښه نشته.
+names_body	Gotigin سوداګریزه نښه ده (چیرې چې ټکنالوژي له موندنې سره یوځای کېږي). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED شرکت دی. GhalBol د اړیکو د محصولاتو نښه ده؛ دا سایټ ghalbol.com دی. پیغام رسوونکی هغه څه دي چې نن وځي. د کڅوړې نومونه او ډومین ghalbol پاتې کېږي — یوه کلمه.
 linux_eyebrow	ډیسکټاپ
-linux_title	د Linux لپاره Ghal Bol
+linux_title	د Linux لپاره GhalBol
 linux_lead	د x86_64 تولید بنډل. آرشیف وباسئ، بیا ./install.sh (هر کارن، ~/.local کې) یا ./run.sh چې په ځای یې وازمویئ.
 linux_download	د Linux بنډل ښکته کړئ
 invite_kicker	بلنه
-invite_h1	پر Ghal Bol یوځای شئ
+invite_h1	پر GhalBol یوځای شئ
 invite_embedded_title	د بل اپلیکیشن دننه پرانیستل شو (لکه WhatsApp)
-invite_embedded_body	دا دنني براوزر Ghal Bol نه شي پرانیستلی. مینو کېکاږئ او دا پاڼه په Chrome کې پرانیزئ، یا د اپلیکیشن لینک کاپي کړئ او په Ghal Bol → یوځای کېدو کې یې پیسټ کړئ.
-invite_hint	لاندې په Ghal Bol کې پرانیزئ کېکاږئ. که څه ونه شي، د اپلیکیشن لینک کاپي کړئ او د Ghal Bol دننه (یوځای کېدل) یې پیسټ کړئ.
-invite_open	په Ghal Bol کې پرانیزئ
+invite_embedded_body	دا دنني براوزر GhalBol نه شي پرانیستلی. مینو کېکاږئ او دا پاڼه په Chrome کې پرانیزئ، یا د اپلیکیشن لینک کاپي کړئ او په GhalBol → یوځای کېدو کې یې پیسټ کړئ.
+invite_hint	لاندې په GhalBol کې پرانیزئ کېکاږئ. که څه ونه شي، د اپلیکیشن لینک کاپي کړئ او د GhalBol دننه (یوځای کېدل) یې پیسټ کړئ.
+invite_open	په GhalBol کې پرانیزئ
 copy_web	ویب لینک کاپي کړئ
 copy_app	د اپلیکیشن لینک کاپي کړئ
 invite_install	اپلیکیشن نصب کړئ
@@ -63,7 +63,7 @@ copy_done	{label} کاپي شو
 copy_prompt	دا {label} کاپي کړئ
 label_web	ویب لینک
 label_app	د اپلیکیشن لینک
-notfound_title	پاڼه ونه موندل شوه — Ghal Bol
+notfound_title	پاڼه ونه موندل شوه — GhalBol
 notfound_h1	پاڼه ونه موندل شوه
 notfound_body	په دې پته کې څه نشته. د بلنې لینک د ghalbol.com/connect/… په څېر ښکاري — وګورئ چې بشپړ کاپي شوی و.
 lang_search_placeholder	په {n} ژبو کې ولټوئ…

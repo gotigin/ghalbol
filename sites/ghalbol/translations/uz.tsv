@@ -14,14 +14,14 @@ data_deletion	Ma'lumotlarni o'chirish
 cancellation	Bekor qilish
 about	Biz haqimizda
 back_home	Bosh sahifaga qaytish
-home_title	Ghal Bol — shifrlangan xabarchi
+home_title	GhalBol — shifrlangan xabarchi
 hero_title	Sizga tegishli shifrlangan chat.
 hero_lede	1:1 matn va ovoz/video qo'ng'iroqlar — telefon raqamisiz, kalitlar va transkriptlar qurilmangizda.
 cta_see	Xabarchini ko'ring
 cta_play	Play orqali oling
-hero_alt	Ghal Bol: haqiqiy vaqtda, shaxsiy, qurilmadan qurilmaga xabar va qo'ng'iroq
+hero_alt	GhalBol: haqiqiy vaqtda, shaxsiy, qurilmadan qurilmaga xabar va qo'ng'iroq
 product_eyebrow	Mahsulot
-product_title	Ghal Bol xabarchisi
+product_title	GhalBol xabarchisi
 feat_e2e_title	Chetidan chetigacha chat
 feat_e2e_body	Xabarlar qurilmangizda muhrlanadi. Yetkazish qutisi qabul qiluvchi tasdiqlaguncha faqat shaffof bo'lmagan shifr matnni saqlaydi.
 feat_call_title	Ovoz va video qo'ng'iroqlar
@@ -30,31 +30,31 @@ feat_id_title	Qurilmaga tegishli shaxs
 feat_id_body	Har bir o'rnatish mahalliy kriptografik shaxs yaratadi. QR yoki havola bilan taklif qiling — telefon raqamisiz va ijtimoiy kirishsiz.
 cta_google_play	Google Play
 cta_linux_dl	Linux yuklab olish
-invite_eyebrow	Ghal Bol · Takliflar
+invite_eyebrow	GhalBol · Takliflar
 invite_band_title	Bir marta skanerlang. Onlayn bo'lganda ulaning.
-invite_step1	Ghal Bol dagi Taklifdan https://ghalbol.com/connect/… havolangizni yoki QR ni ulashing.
-invite_step2	Ular uni Ghal Bol da ochadilar (yoki avval Play / Linux dan o'rnatadilar).
+invite_step1	GhalBol dagi Taklifdan https://ghalbol.com/connect/… havolangizni yoki QR ni ulashing.
+invite_step2	Ular uni GhalBol da ochadilar (yoki avval Play / Linux dan o'rnatadilar).
 invite_step3	Ikkisi ham yetarli bo'lganda chat va qo'ng'iroqlar ulanadi.
-plat_eyebrow	Ghal Bol · Platformalar
+plat_eyebrow	GhalBol · Platformalar
 plat_title	Bugun Android va Linux
 plat_android	Android
-plat_android_body	Ghal Bol ni Play dan o'rnating. Tasdiqlangan App Links takliflarni mumkin bo'lsa to'g'ridan-to'g'ri ilovada ochadi.
+plat_android_body	GhalBol ni Play dan o'rnating. Tasdiqlangan App Links takliflarni mumkin bo'lsa to'g'ridan-to'g'ri ilovada ochadi.
 cta_open_play	Play Store ni ochish
 plat_linux	Linux x86_64
 plat_linux_body	Chiqarish arxivini oching, so'ng ./install.sh (foydalanuvchi uchun) yoki joyida sinash uchun ./run.sh.
 names_eyebrow	Nomlar
 names_title	Savdo belgisi, kompaniya, brend
-names_body	Gotigin savdo belgisidir (Texnologiya kashfiyot bilan uchrashadigan joy). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniyadir. Ghal Bol aloqa mahsulotlari brendidir; bu sayt ghalbol.com. Xabarchi bugun chiqayotganidir. Paket nomlari va domen ghalbol bo'lib qoladi — bitta so'z. Alohida camel-case brendi yo'q.
+names_body	Gotigin savdo belgisidir (Texnologiya kashfiyot bilan uchrashadigan joy). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniyadir. GhalBol aloqa mahsulotlari brendidir; bu sayt ghalbol.com. Xabarchi bugun chiqayotganidir. Paket nomlari va domen ghalbol bo'lib qoladi — bitta so'z.
 linux_eyebrow	Ish stoli
-linux_title	Linux uchun Ghal Bol
+linux_title	Linux uchun GhalBol
 linux_lead	x86_64 ishlab chiqarish to'plami. Arxivni ochib, ./install.sh (foydalanuvchi uchun, ~/.local ichiga) yoki joyida sinash uchun ./run.sh ni ishga tushiring.
 linux_download	Linux to'plamini yuklab olish
 invite_kicker	Taklif
-invite_h1	Ghal Bol ga qo'shilish
+invite_h1	GhalBol ga qo'shilish
 invite_embedded_title	Boshqa ilova ichida ochilgan (masalan WhatsApp)
-invite_embedded_body	Bu o'rnatilgan brauzer Ghal Bol ni ocha olmaydi. Menyuni bosing va bu sahifani Chrome da oching, yoki ilova havolasini nusxa olib Ghal Bol → Qo'shilish ichiga joylang.
-invite_hint	Pastda Ghal Bol da ochish tugmasini bosing. Hech narsa bo'lmasa, ilova havolasini nusxa olib Ghal Bol (Qo'shilish) ichiga joylang.
-invite_open	Ghal Bol da ochish
+invite_embedded_body	Bu o'rnatilgan brauzer GhalBol ni ocha olmaydi. Menyuni bosing va bu sahifani Chrome da oching, yoki ilova havolasini nusxa olib GhalBol → Qo'shilish ichiga joylang.
+invite_hint	Pastda GhalBol da ochish tugmasini bosing. Hech narsa bo'lmasa, ilova havolasini nusxa olib GhalBol (Qo'shilish) ichiga joylang.
+invite_open	GhalBol da ochish
 copy_web	Veb havolasini nusxa olish
 copy_app	Ilova havolasini nusxa olish
 invite_install	Ilovani o'rnatish
@@ -63,7 +63,7 @@ copy_done	{label} nusxa olindi
 copy_prompt	Shu {label} ni nusxa oling
 label_web	Veb havolasi
 label_app	Ilova havolasi
-notfound_title	Sahifa topilmadi — Ghal Bol
+notfound_title	Sahifa topilmadi — GhalBol
 notfound_h1	Sahifa topilmadi
 notfound_body	Bu manzilda hech narsa yo'q. Taklif havolasi ghalbol.com/connect/… ga o'xshaydi — to'liq nusxa olinganini tekshiring.
 lang_search_placeholder	{n} til orasidan qidirish…

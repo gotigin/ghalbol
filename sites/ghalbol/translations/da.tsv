@@ -14,14 +14,14 @@ data_deletion	Sletning af data
 cancellation	Opsigelse
 about	Om os
 back_home	Tilbage til hjem
-home_title	Ghal Bol — krypteret beskedtjeneste
+home_title	GhalBol — krypteret beskedtjeneste
 hero_title	Krypteret chat, der er din.
 hero_lede	Tekst 1:1 og tale-/videoopkald — intet telefonnummer; nøgler og udskrifter på din enhed.
 cta_see	Se beskedtjenesten
 cta_play	Hent den på Play
-hero_alt	Ghal Bol: i realtid, privat, beskeder og opkald direkte mellem enheder
+hero_alt	GhalBol: i realtid, privat, beskeder og opkald direkte mellem enheder
 product_eyebrow	Produkt
-product_title	Ghal Bols beskedtjeneste
+product_title	GhalBols beskedtjeneste
 feat_e2e_title	Chat fra ende til ende
 feat_e2e_body	Beskeder forsegles på din enhed. Leveringspostkassen holder kun uigennemsigtig chiffertekst, indtil modtageren bekræfter.
 feat_call_title	Tale- og videoopkald
@@ -30,31 +30,31 @@ feat_id_title	Identitet, enheden ejer
 feat_id_body	Hver installation skaber en lokal kryptografisk identitet. Inviter med QR eller link — intet telefonnummer og intet login via sociale netværk.
 cta_google_play	Google Play
 cta_linux_dl	Linux-hentning
-invite_eyebrow	Ghal Bol · Invitationer
+invite_eyebrow	GhalBol · Invitationer
 invite_band_title	Skan én gang. Forbind, når du er online.
-invite_step1	Del dit link https://ghalbol.com/connect/… eller QR fra Inviter i Ghal Bol.
-invite_step2	Den anden åbner det i Ghal Bol (eller installerer først fra Play eller Linux).
+invite_step1	Del dit link https://ghalbol.com/connect/… eller QR fra Inviter i GhalBol.
+invite_step2	Den anden åbner det i GhalBol (eller installerer først fra Play eller Linux).
 invite_step3	Når begge kan nås, forbindes chat og opkald.
-plat_eyebrow	Ghal Bol · Platforme
+plat_eyebrow	GhalBol · Platforme
 plat_title	I dag Android og Linux
 plat_android	Android
-plat_android_body	Installer Ghal Bol fra Play. Bekræftede App Links åbner invitationer direkte i appen, når det kan lade sig gøre.
+plat_android_body	Installer GhalBol fra Play. Bekræftede App Links åbner invitationer direkte i appen, når det kan lade sig gøre.
 cta_open_play	Åbn Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Pak udgivelsesarkivet ud, derefter ./install.sh (pr. bruger) eller ./run.sh for at prøve på stedet.
 names_eyebrow	Navne
 names_title	Varemærke, virksomhed, mærke
-names_body	Gotigin er varemærket (Der hvor teknologien møder opdagelsen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er virksomheden. Ghal Bol er mærket for kommunikationsprodukter; dette websted er ghalbol.com. Beskedtjenesten er det, der udgives i dag. Pakkenavne og domæne forbliver ghalbol — ét ord. Der er ikke et separat mærke i camel case.
+names_body	Gotigin er varemærket (Der hvor teknologien møder opdagelsen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er virksomheden. GhalBol er mærket for kommunikationsprodukter; dette websted er ghalbol.com. Beskedtjenesten er det, der udgives i dag. Pakkenavne og domæne forbliver ghalbol — ét ord.
 linux_eyebrow	Skrivebord
-linux_title	Ghal Bol til Linux
+linux_title	GhalBol til Linux
 linux_lead	Produktionspakke til x86_64. Pak arkivet ud, og kør derefter ./install.sh (pr. bruger, til ~/.local) eller ./run.sh for at prøve på stedet.
 linux_download	Hent Linux-pakken
 invite_kicker	Invitation
-invite_h1	Deltag på Ghal Bol
+invite_h1	Deltag på GhalBol
 invite_embedded_title	Åbnet inde i en anden app (f.eks. WhatsApp)
-invite_embedded_body	Denne indbyggede browser kan ikke åbne Ghal Bol. Tryk på menuen, og åbn siden i Chrome, eller kopiér applinket og indsæt det i Ghal Bol → Deltag.
-invite_hint	Tryk på Åbn i Ghal Bol nedenfor. Sker der ingenting, kopiér applinket og indsæt det i Ghal Bol (Deltag).
-invite_open	Åbn i Ghal Bol
+invite_embedded_body	Denne indbyggede browser kan ikke åbne GhalBol. Tryk på menuen, og åbn siden i Chrome, eller kopiér applinket og indsæt det i GhalBol → Deltag.
+invite_hint	Tryk på Åbn i GhalBol nedenfor. Sker der ingenting, kopiér applinket og indsæt det i GhalBol (Deltag).
+invite_open	Åbn i GhalBol
 copy_web	Kopiér weblink
 copy_app	Kopiér applink
 invite_install	Installer appen
@@ -63,7 +63,7 @@ copy_done	{label} kopieret
 copy_prompt	Kopiér denne {label}
 label_web	Weblink
 label_app	Applink
-notfound_title	Siden blev ikke fundet — Ghal Bol
+notfound_title	Siden blev ikke fundet — GhalBol
 notfound_h1	Siden blev ikke fundet
 notfound_body	Der er intet på denne adresse. Et invitationslink ser sådan ud: ghalbol.com/connect/… — tjek, at det blev kopieret helt.
 lang_search_placeholder	Søg i {n} sprog…

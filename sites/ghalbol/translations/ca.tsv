@@ -14,14 +14,14 @@ data_deletion	Supressió de dades
 cancellation	Cancel·lació
 about	Quant a nosaltres
 back_home	Torna a l'inici
-home_title	Ghal Bol — missatger xifrat
+home_title	GhalBol — missatger xifrat
 hero_title	Xat xifrat que és vostre.
 hero_lede	Trucades de text i de veu/vídeo 1:1 — sense número de telèfon, claus i transcripcions al vostre dispositiu.
 cta_see	Vegeu el missatger
 cta_play	Aconseguiu-lo a Play
-hero_alt	Ghal Bol: en temps real, privat, missatges i trucades d'igual a igual
+hero_alt	GhalBol: en temps real, privat, missatges i trucades d'igual a igual
 product_eyebrow	Producte
-product_title	Missatger Ghal Bol
+product_title	Missatger GhalBol
 feat_e2e_title	Xat d'extrem a extrem
 feat_e2e_body	Els missatges es segellen al vostre dispositiu. La bústia de lliurament només guarda text xifrat opac fins que el destinatari el confirma.
 feat_call_title	Trucades de veu i vídeo
@@ -30,31 +30,31 @@ feat_id_title	Identitat de l'aparell
 feat_id_body	Cada instal·lació crea una identitat criptogràfica local. Convideu amb QR o enllaç — sense número de telèfon ni inici de sessió social.
 cta_google_play	Google Play
 cta_linux_dl	Baixada de Linux
-invite_eyebrow	Ghal Bol · Invitacions
+invite_eyebrow	GhalBol · Invitacions
 invite_band_title	Escanegeu una vegada. Connecteu-vos quan sigueu en línia.
-invite_step1	Compartiu l'enllaç https://ghalbol.com/connect/… o el QR des d'Invitació a Ghal Bol.
-invite_step2	L'obren a Ghal Bol (o l'instal·len primer des de Play / Linux).
+invite_step1	Compartiu l'enllaç https://ghalbol.com/connect/… o el QR des d'Invitació a GhalBol.
+invite_step2	L'obren a GhalBol (o l'instal·len primer des de Play / Linux).
 invite_step3	Quan tots dos són accessibles, el xat i les trucades es connecten.
-plat_eyebrow	Ghal Bol · Plataformes
+plat_eyebrow	GhalBol · Plataformes
 plat_title	Avui Android i Linux
 plat_android	Android
-plat_android_body	Instal·leu Ghal Bol des de Play. Els App Links verificats obren les invitacions directament a l'aplicació quan és possible.
+plat_android_body	Instal·leu GhalBol des de Play. Els App Links verificats obren les invitacions directament a l'aplicació quan és possible.
 cta_open_play	Obre Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Extraieu l'arxiu de la versió i després ./install.sh (per usuari) o ./run.sh per provar-ho al lloc.
 names_eyebrow	Noms
 names_title	Marca registrada, empresa, marca
-names_body	Gotigin és la marca registrada (On la tecnologia es troba amb el descobriment). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED és l'empresa. Ghal Bol és la marca dels productes de comunicació; aquest lloc és ghalbol.com. El missatger és el que surt avui. Els noms dels paquets i el domini es queden en ghalbol — una paraula. No hi ha una marca a part en camel-case.
+names_body	Gotigin és la marca registrada (On la tecnologia es troba amb el descobriment). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED és l'empresa. GhalBol és la marca dels productes de comunicació; aquest lloc és ghalbol.com. El missatger és el que surt avui. Els noms dels paquets i el domini es queden en ghalbol — una paraula.
 linux_eyebrow	Escriptori
-linux_title	Ghal Bol per a Linux
+linux_title	GhalBol per a Linux
 linux_lead	Paquet de producció x86_64. Extraieu l'arxiu i executeu ./install.sh (per usuari, a ~/.local) o ./run.sh per provar-ho al lloc.
 linux_download	Baixeu el paquet Linux
 invite_kicker	Invitació
-invite_h1	Uniu-vos a Ghal Bol
+invite_h1	Uniu-vos a GhalBol
 invite_embedded_title	Obert dins d'una altra aplicació (p. ex. WhatsApp)
-invite_embedded_body	Aquest navegador integrat no pot obrir Ghal Bol. Toqueu el menú i obriu aquesta pàgina a Chrome, o copieu l'enllaç de l'aplicació i enganxeu-lo a Ghal Bol → Uneix-t'hi.
-invite_hint	Toqueu Obre a Ghal Bol a sota. Si no passa res, copieu l'enllaç de l'aplicació i enganxeu-lo a Ghal Bol (Uneix-t'hi).
-invite_open	Obre a Ghal Bol
+invite_embedded_body	Aquest navegador integrat no pot obrir GhalBol. Toqueu el menú i obriu aquesta pàgina a Chrome, o copieu l'enllaç de l'aplicació i enganxeu-lo a GhalBol → Uneix-t'hi.
+invite_hint	Toqueu Obre a GhalBol a sota. Si no passa res, copieu l'enllaç de l'aplicació i enganxeu-lo a GhalBol (Uneix-t'hi).
+invite_open	Obre a GhalBol
 copy_web	Copia l'enllaç web
 copy_app	Copia l'enllaç de l'aplicació
 invite_install	Instal·la l'aplicació
@@ -63,7 +63,7 @@ copy_done	{label} copiat
 copy_prompt	Copia aquest {label}
 label_web	Enllaç web
 label_app	Enllaç de l'aplicació
-notfound_title	Pàgina no trobada — Ghal Bol
+notfound_title	Pàgina no trobada — GhalBol
 notfound_h1	Pàgina no trobada
 notfound_body	No hi ha res en aquesta adreça. Un enllaç d'invitació té l'aspecte de ghalbol.com/connect/… — comproveu que s'ha copiat sencer.
 lang_search_placeholder	Cerca entre {n} llengües…

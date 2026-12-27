@@ -14,14 +14,14 @@ data_deletion	Veri silme
 cancellation	İptal
 about	Hakkında
 back_home	Ana sayfaya dön
-home_title	Ghal Bol — şifreli ileti uygulaması
+home_title	GhalBol — şifreli ileti uygulaması
 hero_title	Size ait şifreli sohbet.
 hero_lede	1:1 yazı ve ses/görüntü aramaları — telefon numarası yok; anahtarlar ve kayıtlar sizin aygıtınızda.
 cta_see	İleti uygulamasını görün
 cta_play	Play’den alın
-hero_alt	Ghal Bol: anlık, özel, aygıtlar arasında doğrudan iletiler ve aramalar
+hero_alt	GhalBol: anlık, özel, aygıtlar arasında doğrudan iletiler ve aramalar
 product_eyebrow	Ürün
-product_title	Ghal Bol ileti uygulaması
+product_title	GhalBol ileti uygulaması
 feat_e2e_title	Uçtan uca sohbet
 feat_e2e_body	İletiler aygıtınızda mühürlenir. Teslim kutusu, alıcı onaylayana dek yalnızca opak şifreli metin tutar.
 feat_call_title	Ses ve görüntü aramaları
@@ -30,31 +30,31 @@ feat_id_title	Aygıtın kendi kimliği
 feat_id_body	Her kurulum yerel bir şifreleme kimliği oluşturur. QR veya bağlantıyla davet — telefon numarası ya da sosyal oturum yok.
 cta_google_play	Google Play
 cta_linux_dl	Linux indirmesi
-invite_eyebrow	Ghal Bol · Davetler
+invite_eyebrow	GhalBol · Davetler
 invite_band_title	Bir kez tarayın. Çevrimiçi olunca bağlanın.
-invite_step1	Ghal Bol içindeki Davet’ten https://ghalbol.com/connect/… bağlantınızı veya QR kodunu paylaşın.
-invite_step2	Karşı taraf onu Ghal Bol’da açar (ya da önce Play veya Linux’tan kurar).
+invite_step1	GhalBol içindeki Davet’ten https://ghalbol.com/connect/… bağlantınızı veya QR kodunu paylaşın.
+invite_step2	Karşı taraf onu GhalBol’da açar (ya da önce Play veya Linux’tan kurar).
 invite_step3	İkisi de erişilebilir olunca sohbet ve aramalar bağlanır.
-plat_eyebrow	Ghal Bol · Platformlar
+plat_eyebrow	GhalBol · Platformlar
 plat_title	Bugün Android ve Linux
 plat_android	Android
-plat_android_body	Ghal Bol’u Play’den kurun. Doğrulanmış App Links, mümkün olduğunda davetleri doğrudan uygulamada açar.
+plat_android_body	GhalBol’u Play’den kurun. Doğrulanmış App Links, mümkün olduğunda davetleri doğrudan uygulamada açar.
 cta_open_play	Play Store’u aç
 plat_linux	Linux x86_64
 plat_linux_body	Yayın arşivini açın, sonra ./install.sh (kullanıcı başına) veya yerinde denemek için ./run.sh.
 names_eyebrow	Adlar
 names_title	Ticari marka, şirket, marka
-names_body	Gotigin ticari markadır (Teknolojinin keşifle buluştuğu yer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED şirkettir. Ghal Bol iletişim ürünlerinin markasıdır; bu site ghalbol.com’dur. İleti uygulaması bugün çıkan şeydir. Paket adları ve alan adı ghalbol kalır — tek sözcük. Ayrı bir camel case marka yoktur.
+names_body	Gotigin ticari markadır (Teknolojinin keşifle buluştuğu yer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED şirkettir. GhalBol iletişim ürünlerinin markasıdır; bu site ghalbol.com’dur. İleti uygulaması bugün çıkan şeydir. Paket adları ve alan adı ghalbol kalır — tek sözcük.
 linux_eyebrow	Masaüstü
-linux_title	Linux için Ghal Bol
+linux_title	Linux için GhalBol
 linux_lead	x86_64 üretim paketi. Arşivi açın, sonra ./install.sh çalıştırın (kullanıcı başına, ~/.local içine) veya yerinde denemek için ./run.sh.
 linux_download	Linux paketini indir
 invite_kicker	Davet
-invite_h1	Ghal Bol’da katılın
+invite_h1	GhalBol’da katılın
 invite_embedded_title	Başka bir uygulamanın içinde açıldı (ör. WhatsApp)
-invite_embedded_body	Bu yerleşik tarayıcı Ghal Bol’u açamaz. Menüye dokunup bu sayfayı Chrome’da açın veya uygulama bağlantısını kopyalayıp Ghal Bol → Katıl içine yapıştırın.
-invite_hint	Aşağıda Ghal Bol’da aç’a dokunun. Bir şey olmazsa uygulama bağlantısını kopyalayıp Ghal Bol (Katıl) içine yapıştırın.
-invite_open	Ghal Bol’da aç
+invite_embedded_body	Bu yerleşik tarayıcı GhalBol’u açamaz. Menüye dokunup bu sayfayı Chrome’da açın veya uygulama bağlantısını kopyalayıp GhalBol → Katıl içine yapıştırın.
+invite_hint	Aşağıda GhalBol’da aç’a dokunun. Bir şey olmazsa uygulama bağlantısını kopyalayıp GhalBol (Katıl) içine yapıştırın.
+invite_open	GhalBol’da aç
 copy_web	Web bağlantısını kopyala
 copy_app	Uygulama bağlantısını kopyala
 invite_install	Uygulamayı kur
@@ -63,7 +63,7 @@ copy_done	{label} kopyalandı
 copy_prompt	Bu {label} öğesini kopyala
 label_web	Web bağlantısı
 label_app	Uygulama bağlantısı
-notfound_title	Sayfa bulunamadı — Ghal Bol
+notfound_title	Sayfa bulunamadı — GhalBol
 notfound_h1	Sayfa bulunamadı
 notfound_body	Bu adreste bir şey yok. Davet bağlantısı şöyle görünür: ghalbol.com/connect/… — tümünün kopyalandığını kontrol edin.
 lang_search_placeholder	{n} dilde arayın…

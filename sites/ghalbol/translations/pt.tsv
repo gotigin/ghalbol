@@ -14,14 +14,14 @@ data_deletion	Exclusão de dados
 cancellation	Cancelamento
 about	Sobre
 back_home	Voltar ao início
-home_title	Ghal Bol — mensageiro criptografado
+home_title	GhalBol — mensageiro criptografado
 hero_title	Chat criptografado que é seu.
 hero_lede	Texto 1:1 e chamadas de voz e vídeo — sem número de telefone; chaves e transcrições no seu dispositivo.
 cta_see	Ver o mensageiro
 cta_play	Baixar no Play
-hero_alt	Ghal Bol: em tempo real, privado, mensagens e chamadas ponto a ponto
+hero_alt	GhalBol: em tempo real, privado, mensagens e chamadas ponto a ponto
 product_eyebrow	Produto
-product_title	Mensageiro Ghal Bol
+product_title	Mensageiro GhalBol
 feat_e2e_title	Chat de ponta a ponta
 feat_e2e_body	As mensagens são seladas no seu dispositivo. A caixa de entrega guarda só texto cifrado opaco até que quem recebe confirme.
 feat_call_title	Chamadas de voz e vídeo
@@ -30,31 +30,31 @@ feat_id_title	Identidade do dispositivo
 feat_id_body	Cada instalação cria uma identidade criptográfica local. Convite por QR ou por link — sem número de telefone nem login de rede social.
 cta_google_play	Google Play
 cta_linux_dl	Download para Linux
-invite_eyebrow	Ghal Bol · Convites
+invite_eyebrow	GhalBol · Convites
 invite_band_title	Um escaneamento. Conexão quando estiver online.
-invite_step1	Compartilhe seu link https://ghalbol.com/connect/… ou o QR em Convidar no Ghal Bol.
-invite_step2	A outra pessoa abre no Ghal Bol (ou instala antes pelo Play ou pelo Linux).
+invite_step1	Compartilhe seu link https://ghalbol.com/connect/… ou o QR em Convidar no GhalBol.
+invite_step2	A outra pessoa abre no GhalBol (ou instala antes pelo Play ou pelo Linux).
 invite_step3	Quando os dois estão alcançáveis, o chat e as chamadas conectam.
-plat_eyebrow	Ghal Bol · Plataformas
+plat_eyebrow	GhalBol · Plataformas
 plat_title	Hoje, Android e Linux
 plat_android	Android
-plat_android_body	Instale o Ghal Bol pelo Play. App Links verificados abrem convites direto no app quando possível.
+plat_android_body	Instale o GhalBol pelo Play. App Links verificados abrem convites direto no app quando possível.
 cta_open_play	Abrir a Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Extraia o arquivo da versão e depois ./install.sh (por usuário) ou ./run.sh para experimentar no lugar.
 names_eyebrow	Nomes
 names_title	Marca registrada, empresa, marca
-names_body	Gotigin é a marca registrada (Onde a tecnologia encontra a descoberta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED é a empresa. Ghal Bol é a marca dos produtos de comunicação; este site é ghalbol.com. O mensageiro é o que se publica hoje. Nomes de pacote e o domínio continuam ghalbol — uma palavra só. Não há uma marca separada em camel case.
+names_body	Gotigin é a marca registrada (Onde a tecnologia encontra a descoberta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED é a empresa. GhalBol é a marca dos produtos de comunicação; este site é ghalbol.com. O mensageiro é o que se publica hoje. Nomes de pacote e o domínio continuam ghalbol — uma palavra só.
 linux_eyebrow	Desktop
-linux_title	Ghal Bol para Linux
+linux_title	GhalBol para Linux
 linux_lead	Pacote de produção x86_64. Extraia o arquivo e depois execute ./install.sh (por usuário, em ~/.local) ou ./run.sh para experimentar no lugar.
 linux_download	Baixar o pacote Linux
 invite_kicker	Convite
-invite_h1	Entrar no Ghal Bol
+invite_h1	Entrar no GhalBol
 invite_embedded_title	Aberto dentro de outro app (p. ex. WhatsApp)
-invite_embedded_body	Este navegador embutido não consegue abrir o Ghal Bol. Toque no menu e abra esta página no Chrome, ou copie o link do app e cole em Ghal Bol → Entrar.
-invite_hint	Toque em Abrir no Ghal Bol, abaixo. Se nada acontecer, copie o link do app e cole no Ghal Bol (Entrar).
-invite_open	Abrir no Ghal Bol
+invite_embedded_body	Este navegador embutido não consegue abrir o GhalBol. Toque no menu e abra esta página no Chrome, ou copie o link do app e cole em GhalBol → Entrar.
+invite_hint	Toque em Abrir no GhalBol, abaixo. Se nada acontecer, copie o link do app e cole no GhalBol (Entrar).
+invite_open	Abrir no GhalBol
 copy_web	Copiar link da web
 copy_app	Copiar link do app
 invite_install	Instalar o app
@@ -63,7 +63,7 @@ copy_done	{label} copiado
 copy_prompt	Copiar este {label}
 label_web	Link da web
 label_app	Link do app
-notfound_title	Página não encontrada — Ghal Bol
+notfound_title	Página não encontrada — GhalBol
 notfound_h1	Página não encontrada
 notfound_body	Não há nada neste endereço. Um link de convite é assim: ghalbol.com/connect/… — confira se foi copiado por inteiro.
 lang_search_placeholder	Busque entre {n} idiomas…
