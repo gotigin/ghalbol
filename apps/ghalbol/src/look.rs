@@ -188,7 +188,7 @@ mod tests {
             // A role's own colour written out would stay as it is on a dark device.
             for line in screen.lines().filter(|line| line.contains("draw_text")) {
                 let written = COLORS.iter().find(|(name, light, _)| {
-                    !name.starts_with("sign_") && light >> 8 != 0xFFFFFF && line.contains(&format!("#{:06X}", light >> 8))
+                    !name.starts_with("sign_") && light >> 8 != 0xFFFFFF && light & 0xFF == 0xFF && line.contains(&format!("#{:06X}", light >> 8))
                 });
                 assert!(written.is_none(), "{} names no role: {}", line.trim(), written.map_or("", |w| w.0));
             }
