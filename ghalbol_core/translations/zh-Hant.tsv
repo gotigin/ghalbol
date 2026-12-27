@@ -96,7 +96,6 @@ waiting_for_biometrics	正在等待生物辨識…
 locked_hint	輸入密碼以顯示聊天。網路會保持連線。
 
 # ——— Hub, chats and contacts ———
-search_contacts	搜尋聯絡人…
 no_chats_yet	還沒有聊天
 no_chats_body	掃描 QR 碼或貼上邀請，即可開始 1:1 聊天。
 no_matches	沒有符合的結果
@@ -489,3 +488,9 @@ live_talk	按住說話
 live_speaks	{name} 正在說話
 live_declined	{name} 現在無法進入 Live。
 msg_live_hidden	隱藏地址時無法使用 Live。
+search_chats	搜尋…
+mute_messages	將訊息靜音
+unmute_messages	取消訊息靜音
+mute_hours	8 小時
+mute_week	1 週
+mute_always	永久

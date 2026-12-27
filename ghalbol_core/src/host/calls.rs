@@ -100,6 +100,11 @@ pub fn set_app_locked(locked: bool) {
     }
 }
 
+#[cfg(any(test, target_os = "linux", target_os = "android"))]
+pub(crate) fn app_locked() -> bool {
+    APP_LOCKED.load(Ordering::SeqCst)
+}
+
 /// Off, whatever the call was doing with it. Nothing happens without a video call.
 pub fn turn_call_camera_off() {
     if let Some(cfg) = camera_off_command() {

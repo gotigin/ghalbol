@@ -21,6 +21,7 @@ mod imp {
     const CHANNEL: &str = "ghalbol";
     const CALL_PAGE: &str = "GhalbolCallActivity";
     const BATTERY: &str = "GhalbolBattery";
+    const REPLY: &str = "GhalbolReply";
     const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
@@ -208,6 +209,25 @@ mod imp {
                 jni_sig!("(Z)Landroid/app/Notification$Builder;"),
                 &[JValue::Bool(true)],
             )?;
+            if let Look::Message(chat) = &look
+                && crate::message_notify::may_reply(chat)
+            {
+                let page = app_class(env, context, REPLY)?;
+                let chat = env.new_string(chat)?;
+                let label = env.new_string(crate::i18n::tc("reply"))?;
+                env.call_static_method(
+                    &page,
+                    jni_str!("addTo"),
+                    jni_sig!("(Landroid/app/Notification$Builder;Landroid/content/Context;ILjava/lang/String;Ljava/lang/String;)V"),
+                    &[
+                        JValue::Object(&builder),
+                        JValue::Object(context),
+                        JValue::Int(id),
+                        JValue::Object(&chat),
+                        JValue::Object(&label),
+                    ],
+                )?;
+            }
             let notification = env
                 .call_method(
                     &builder,
@@ -1254,6 +1274,24 @@ pub fn ask_media(microphone: bool, camera: bool) -> bool {
         crate::flow_log::warn("app", format!("asking for microphone or camera: {e}"));
         false
     })
+}
+
+/// What was typed under "Reply" on a notice (`GhalbolReply`).
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_makepad_android_GhalbolReply_send(
+    mut env: jni::EnvUnowned<'_>,
+    _class: jni::sys::jclass,
+    chat: jni::objects::JString<'_>,
+    text: jni::objects::JString<'_>,
+) {
+    let typed = env
+        .with_env(|env| -> jni::errors::Result<_> { Ok((chat.try_to_string(env)?, text.try_to_string(env)?)) })
+        .into_outcome();
+    if let jni::Outcome::Ok((chat, text)) = typed {
+        // Android waits for this call on the thread that also draws.
+        std::thread::spawn(move || crate::message_notify::reply_from_notice(&chat, &text));
+    }
 }
 
 /// What `GhalbolCallActivity` (the call page over the lock screen) asks and does.

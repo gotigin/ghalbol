@@ -88,7 +88,6 @@ still_unlocking	তাবুকসা লচক খুলকগৗ তং…
 unlocking	লচক খুলকগৗ তং…
 waiting_for_biometrics	বায়োমেট্রিকনি বাগই নাইতং…
 locked_hint	চ্যাট নাইনা বাগই পাসওয়ার্ড সৗইদি। নেটওয়ার্ক জরা খালাই তংগো।
-search_contacts	কনট্যাক্ট নাইদি…
 no_chats_yet	তাবুকসা চ্যাট তংয়া
 no_chats_body	1:1 চ্যাট আরম্ভ খালাইনা বাগই QR স্ক্যান খালাইদি এবা নিমন্ত্রণ পেস্ট খালাইদি।
 no_matches	বাইসা মানয়া
@@ -467,3 +466,9 @@ live_talk	কক সানানি নারঅই রমদি
 live_speaks	{name} কক সাই তংগ
 live_declined	{name} তাবুক Live অংনাই মানয়া।
 msg_live_hidden	নিনি ঠিকানা হুইজাক জরা Live অংয়া।
+search_chats	নাইদি…
+mute_messages	খবর মিউট খালাইদি
+unmute_messages	খবর আনমিউট খালাইদি
+mute_hours	8 ঘন্টানি বাগৗই
+mute_week	1 হাপ্তানি বাগৗই
+mute_always	জতৗফান

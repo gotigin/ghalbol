@@ -88,7 +88,6 @@ still_unlocking	ابھی ان لاک ہو رہا ہے…
 unlocking	ان لاک ہو رہا ہے…
 waiting_for_biometrics	بایومیٹرکس کا انتظار…
 locked_hint	چیٹس دیکھنے کے لیے اپنا پاس ورڈ لکھیں۔ نیٹ ورک جڑا رہتا ہے۔
-search_contacts	رابطے تلاش کریں…
 no_chats_yet	ابھی کوئی چیٹ نہیں
 no_chats_body	1:1 چیٹ شروع کرنے کے لیے QR اسکین کریں یا دعوت نامہ پیسٹ کریں۔
 no_matches	کچھ نہیں ملا
@@ -467,3 +466,9 @@ live_talk	بات کرنے کے لیے دبائے رکھیں
 live_speaks	{name} بات کر رہے ہیں
 live_declined	{name} ابھی Live نہیں ہو سکتے۔
 msg_live_hidden	آپ کا پتا چھپا ہو تو Live ممکن نہیں۔
+search_chats	تلاش کریں…
+mute_messages	پیغامات خاموش کریں
+unmute_messages	پیغامات کی آواز کھولیں
+mute_hours	8 گھنٹے کے لیے
+mute_week	1 ہفتے کے لیے
+mute_always	ہمیشہ

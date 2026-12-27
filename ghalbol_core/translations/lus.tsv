@@ -96,7 +96,6 @@ waiting_for_biometrics	Biometrics nghak mek…
 locked_hint	Chat-te en turin i password ziak rawh. Network chu a inzawm reng ang.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Contact zawng…
 no_chats_yet	Chat a la awm lo
 no_chats_body	1:1 chat ṭan turin QR scan rawh emaw sawmna dah rawh.
 no_matches	A inmil a awm lo
@@ -489,3 +488,9 @@ live_talk	Tawng turin hmet reng rawh
 live_speaks	{name} a tawng mek
 live_declined	{name} hi tunah Live thei lo.
 msg_live_hidden	I address thup a nih laiin Live a theih loh.
+search_chats	Zawng…
+mute_messages	Thuchah aw thup
+unmute_messages	Thuchah aw hawng
+mute_hours	Darkar 8 chhung
+mute_week	Kar 1 chhung
+mute_always	Engtiklai pawhin

@@ -473,6 +473,7 @@ script_mod! {
                                         if index >= state.roster.len() { return }
                                         let row = state.roster[index]
                                         mod.state.selected_pk = row.pk
+                                        mod.state.selected_mid = row.mid
                                         mod.state.open_gen = mod.state.open_gen + 1
                                         ui.chat_log.render()
                                     }
@@ -494,6 +495,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
+                                                    side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
                                                     side.badge.visible: row.unread != "0"
@@ -512,7 +514,13 @@ script_mod! {
                                         else for i, row in state.roster {
                                             // Open room = green wash, unread = blue wash with a
                                             // count badge (Flutter roster chrome).
-                                            if row.pk == state.selected_pk
+                                            if row.mid != ""
+                                                FoundRow{
+                                                    top.title.text: row.title
+                                                    top.at.text: row.at
+                                                    preview.text: row.preview
+                                                }
+                                            else if row.pk == state.selected_pk
                                                 RosterRow{
                                                     draw_bg.color: #D6E8FF
                                                     avatar.draw_bg.color: #A8CBFF
@@ -521,6 +529,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
+                                                    side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
                                                     side.badge.visible: row.unread != "0"
@@ -538,6 +547,7 @@ script_mod! {
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
                                                     body.preview.draw_text.color: #0B1220
+                                                    side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
                                                     side.badge.visible: true
@@ -550,6 +560,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
+                                                    side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
                                                     side.badge.visible: false
@@ -690,6 +701,18 @@ script_mod! {
                                         padding: Inset{left: 16. right: 16. top: 4. bottom: 8.}
                                         contact_hide_address_switch := Switch{ text: "Hide my address" }
                                         contact_hide_address_warning_lbl := WarningText{ text: "" }
+                                    }
+                                    // The times come into sight with a tap on "Mute messages".
+                                    menu_mute_button := MenuRow{ sign: "\u{f1f6}" text: "" visible: false }
+                                    menu_mute_times := View{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        padding: Inset{left: 32.}
+                                        mute_hours_button := MenuRow{ sign: "\u{f017}" text: "" }
+                                        mute_week_button := MenuRow{ sign: "\u{f133}" text: "" }
+                                        mute_always_button := MenuRow{ sign: "\u{f1f6}" text: "" }
                                     }
                                     menu_old_button := MenuRow{ sign: "\u{f1da}" text: "" visible: false }
                                     menu_block_button := MenuRow{ sign: "\u{f05e}" text: "Block" }

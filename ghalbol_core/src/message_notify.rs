@@ -30,10 +30,44 @@ pub(crate) fn notify_inbound(sender_pk: &str, arrived: Arrived) {
     if pk.is_empty() {
         return;
     }
+    if contact_of(pk).is_some_and(|c| c.is_muted()) {
+        return;
+    }
     #[cfg(test)]
-    test_tally_inbound(&pk);
+    test_tally_inbound(pk);
     let title = crate::host::peer_display_name(pk);
     imp::show(pk, &title, &arrived.body());
+}
+
+fn contact_of(pk: &str) -> Option<crate::contacts_v1::SavedContact> {
+    let ns = crate::dm_event_handler::active_app_namespace()?;
+    crate::contacts_v1::find_by_public_key(&ns, pk).ok().flatten()
+}
+
+/// Whether the notice of a message from `pk` offers to answer it: not while the app is locked or
+/// somebody else holds the device.
+#[cfg(any(test, target_os = "linux", target_os = "android"))]
+pub(crate) fn may_reply(pk: &str) -> bool {
+    !crate::host::app_locked()
+        && !crate::host::names_only_one()
+        && contact_of(pk).is_some_and(|c| c.is_known && !c.is_blocked)
+}
+
+/// The person typed `text` into the notice of the chat with `pk`.
+#[cfg(any(test, target_os = "linux", target_os = "android"))]
+pub(crate) fn reply_from_notice(pk: &str, text: &str) {
+    if text.trim().is_empty() {
+        return;
+    }
+    let sent = if may_reply(pk) { crate::host::send_text(pk, text) } else { Err("not unlocked".into()) };
+    match sent {
+        Ok(()) => clear_for_peer(pk),
+        Err(e) => {
+            crate::flow_log::warn("DM/notify", format!("not sent from the notice: {e}"));
+            // The notice comes back, or it would look as if the answer had gone.
+            imp::show(pk, &crate::host::peer_display_name(pk), &Arrived::Text.body());
+        }
+    }
 }
 
 /// A call from `caller_pk` rang and was not answered.
@@ -188,6 +222,7 @@ mod imp {
     }
 
     fn show_as(slot: String, pk: &str, title: &str, body: &str, category: &'static str) {
+        let reply = (category == "im.received" && super::may_reply(pk)).then(|| crate::i18n::tc("reply"));
         linux_notice::show(
             slot,
             Notice {
@@ -198,6 +233,7 @@ mod imp {
                 sound: Some("message-new-instant"),
                 category,
                 click: Click::Chat(key(pk)),
+                reply,
             },
         );
     }

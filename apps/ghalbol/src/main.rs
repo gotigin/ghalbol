@@ -31,6 +31,7 @@ mod app_live;
 mod app_message;
 mod app_old_messages;
 mod app_only_chat;
+mod app_search;
 mod app_shell;
 mod app_voice_note;
 mod page_drag;
@@ -48,6 +49,7 @@ use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
 use app_voice_note::VoiceNotes;
 use app_live::LiveChat;
+use app_search::MessageSearch;
 use app_shell::asks_for_password;
 use hub_history::*;
 use env_load::*;
@@ -160,6 +162,8 @@ pub struct App {
     #[rust]
     search: String,
     #[rust]
+    message_search: MessageSearch,
+    #[rust]
     paste: String,
     #[rust]
     add_pk: String,
@@ -267,6 +271,11 @@ pub struct App {
     window_limit: usize,
     #[rust]
     has_more: bool,
+    /// Set while the chat shows a part of itself that ends before its newest message.
+    #[rust]
+    window_end: Option<host::WindowEnd>,
+    #[rust]
+    newest: Option<host::NewestLine>,
     #[rust]
     lang: String,
     #[rust]
@@ -423,6 +432,7 @@ impl AppMain for App {
                     transcript: ""
                     lines: []
                     selected_pk: ""
+                    selected_mid: ""
                     call_line: ""
                     open_gen: 0
                     play_gen: 0

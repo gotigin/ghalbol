@@ -96,7 +96,6 @@ waiting_for_biometrics	Väntar på biometri…
 locked_hint	Ange ditt lösenord för att visa chattar. Nätverket förblir anslutet.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Sök kontakter…
 no_chats_yet	Inga chattar än
 no_chats_body	Skanna en QR-kod eller klistra in en inbjudan för att starta en 1:1-chatt.
 no_matches	Inga träffar
@@ -489,3 +488,9 @@ live_talk	Håll in för att prata
 live_speaks	{name} pratar
 live_declined	{name} kan inte gå Live just nu.
 msg_live_hidden	Live är inte möjligt medan din adress är dold.
+search_chats	Sök…
+mute_messages	Stäng av ljudet för meddelanden
+unmute_messages	Slå på ljudet för meddelanden
+mute_hours	I 8 timmar
+mute_week	I 1 vecka
+mute_always	Alltid

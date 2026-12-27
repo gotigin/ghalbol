@@ -96,7 +96,6 @@ waiting_for_biometrics	Jakskil ba mikkang-ko sanenga…
 locked_hint	Golporang-ko nikna nang·ni password-ko seokbo. Network-a bakrimenga.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Contact sandibo…
 no_chats_yet	Da·o ba·sa golpo dongja
 no_chats_body	1:1 golpo a·bachengna QR scan ka·bo ba invitation-ko paste ka·bo.
 no_matches	Man·ja
@@ -489,3 +488,9 @@ live_talk	Agan·na sikao rim·bo
 live_speaks	{name} agan·enga
 live_declined	{name} da·o Live ong·na man·ja.
 msg_live_hidden	Na·ni address-ko donnuenga somoio Live man·ja.
+search_chats	Sandibo…
+mute_messages	Kattarangna ku·rang bon·bo
+unmute_messages	Kattarangna ku·rang ka·bo
+mute_hours	Ghonta 8 na
+mute_week	Antti 1 na
+mute_always	Pangnan

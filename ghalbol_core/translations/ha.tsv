@@ -96,7 +96,6 @@ waiting_for_biometrics	Ana jiran yatsa ko fuska…
 locked_hint	Shigar da kalmar wucewarka don nuna hirarraki. Hanyar sadarwa tana nan a haɗe.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Nemi lambobin sadarwa…
 no_chats_yet	Babu hira tukuna
 no_chats_body	Duba QR ko liƙa gayyata don fara hira ta 1:1.
 no_matches	Babu abin da ya dace
@@ -489,3 +488,9 @@ live_talk	Riƙe don yin magana
 live_speaks	{name} na magana
 live_declined	{name} ba zai iya shiga Live yanzu ba.
 msg_live_hidden	Live ba zai yiwu ba yayin da adireshinka yake a ɓoye.
+search_chats	Nema…
+mute_messages	Kashe sautin saƙonni
+unmute_messages	Kunna sautin saƙonni
+mute_hours	Na awa 8
+mute_week	Na mako 1
+mute_always	Koyaushe

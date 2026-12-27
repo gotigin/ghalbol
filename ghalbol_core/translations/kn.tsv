@@ -88,7 +88,6 @@ still_unlocking	ಇನ್ನೂ ಅನ್‌ಲಾಕ್ ಆಗುತ್ತಿ�
 unlocking	ಅನ್‌ಲಾಕ್ ಆಗುತ್ತಿದೆ…
 waiting_for_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ…
 locked_hint	ಚಾಟ್‌ಗಳನ್ನು ನೋಡಲು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ. ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕದಲ್ಲೇ ಇರುತ್ತದೆ.
-search_contacts	ಸಂಪರ್ಕಗಳನ್ನು ಹುಡುಕಿ…
 no_chats_yet	ಇನ್ನೂ ಚಾಟ್‌ಗಳಿಲ್ಲ
 no_chats_body	1:1 ಚಾಟ್ ಆರಂಭಿಸಲು QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಆಹ್ವಾನ ಅಂಟಿಸಿ.
 no_matches	ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ
@@ -467,3 +466,9 @@ live_talk	ಮಾತನಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ
 live_speaks	{name} ಮಾತನಾಡುತ್ತಿದ್ದಾರೆ
 live_declined	{name} ಈಗ Live ಆಗಲು ಸಾಧ್ಯವಿಲ್ಲ.
 msg_live_hidden	ನಿಮ್ಮ ವಿಳಾಸ ಮರೆಮಾಡಿರುವಾಗ Live ಸಾಧ್ಯವಿಲ್ಲ.
+search_chats	ಹುಡುಕಿ…
+mute_messages	ಸಂದೇಶಗಳನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ
+unmute_messages	ಸಂದೇಶಗಳನ್ನು ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ
+mute_hours	8 ಗಂಟೆಗಳ ಕಾಲ
+mute_week	1 ವಾರದ ಕಾಲ
+mute_always	ಯಾವಾಗಲೂ

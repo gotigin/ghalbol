@@ -96,7 +96,6 @@ waiting_for_biometrics	Dang ap ia ka shaphlang…
 locked_hint	Thoh ka ktien rieh jong phi ban pyni ia ki jingiakren. Ka network ka dang iasoh.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Wad kontak…
 no_chats_yet	Ym pat don jingiakren
 no_chats_body	Scan ia ka QR ne pynshong ka jingkhot ban sdang ia ka jingiakren 1:1.
 no_matches	Ym shem ei ei
@@ -489,3 +488,9 @@ live_talk	Bat ban kren
 live_speaks	{name} u dang kren
 live_declined	{name} um lah ban Live mynta.
 msg_live_hidden	Ym lah ban leh Live haba la buhrieh ia ka address jong phi.
+search_chats	Wad…
+mute_messages	Pyntlot sur ki jingthoh
+unmute_messages	Pynwan sur ki jingthoh
+mute_hours	Na ka bynta 8 kynta
+mute_week	Na ka bynta 1 taiew
+mute_always	Man ka por

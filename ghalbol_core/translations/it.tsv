@@ -88,7 +88,6 @@ still_unlocking	Sblocco ancora in corso…
 unlocking	Sblocco in corso…
 waiting_for_biometrics	In attesa della biometria…
 locked_hint	Inserisci la password per vedere le chat. La connessione di rete resta attiva.
-search_contacts	Cerca contatti…
 no_chats_yet	Ancora nessuna chat
 no_chats_body	Scansiona un QR o incolla un invito per iniziare una chat 1:1.
 no_matches	Nessun risultato
@@ -467,3 +466,9 @@ live_talk	Tieni premuto per parlare
 live_speaks	{name} sta parlando
 live_declined	{name} non può attivare Live adesso.
 msg_live_hidden	Live non è possibile mentre il tuo indirizzo è nascosto.
+search_chats	Cerca…
+mute_messages	Silenzia messaggi
+unmute_messages	Riattiva audio messaggi
+mute_hours	Per 8 ore
+mute_week	Per 1 settimana
+mute_always	Sempre

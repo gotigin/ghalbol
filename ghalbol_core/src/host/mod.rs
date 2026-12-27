@@ -9,6 +9,7 @@ mod identity;
 mod live;
 mod messaging;
 mod platform;
+mod search;
 
 #[cfg(test)]
 #[path = "tests.rs"]
@@ -22,6 +23,7 @@ pub use identity::*;
 pub use live::*;
 pub use messaging::*;
 pub use platform::*;
+pub use search::*;
 
 use crate::app_paths::storage_config_for_namespace;
 use serde_json::Value;

@@ -64,7 +64,6 @@ pub(crate) fn roster_matches(row: &RosterEntry, search: &str) -> bool {
     }
     row.title.to_lowercase().contains(&q)
         || row.public_key_hex.to_lowercase().contains(&q)
-        || row.preview.to_lowercase().contains(&q)
 }
 
 /// Identity wires compare case-insensitively in roster + open-room state.
@@ -617,6 +616,7 @@ pub(crate) mod bubble_tests {
             is_blocked: false,
             hide_address: false,
             your_turn: false,
+            muted: false,
         }
     }
 
@@ -794,11 +794,11 @@ pub(crate) mod bubble_tests {
     }
 
     #[test]
-    fn roster_matches_title_preview_and_key() {
+    fn roster_matches_title_and_key() {
         let row = contact();
         assert!(super::roster_matches(&row, "bob"));
         assert!(super::roster_matches(&row, "AABB"));
-        assert!(super::roster_matches(&row, "see"));
+        assert!(!super::roster_matches(&row, "see"), "messages are looked through apart");
         assert!(!super::roster_matches(&row, "zzz"));
     }
 

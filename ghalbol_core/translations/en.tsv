@@ -97,7 +97,6 @@ waiting_for_biometrics	Waiting for biometrics…
 locked_hint	Enter your password to show chats. The network stays connected.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Search contacts…
 no_chats_yet	No chats yet
 no_chats_body	Scan a QR or paste an invitation to start a 1:1 chat.
 no_matches	No matches
@@ -490,3 +489,10 @@ live_talk	Hold to talk
 live_speaks	{name} is speaking
 live_declined	{name} can't go live right now.
 msg_live_hidden	Live is not possible while your address is hidden.
+# Search and muted chats
+search_chats	Search…
+mute_messages	Mute messages
+unmute_messages	Unmute messages
+mute_hours	For 8 hours
+mute_week	For 1 week
+mute_always	Always

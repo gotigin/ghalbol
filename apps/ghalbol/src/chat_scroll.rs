@@ -1,4 +1,5 @@
 //! Where the open chat stands: at its newest message, or at the one being read.
+use ghalbol_core::host;
 use makepad_widgets::makepad_platform::event::TouchState;
 use makepad_widgets::*;
 
@@ -10,6 +11,10 @@ const STILL_FRAMES: u8 = 6;
 const PHOTO_FRAMES: u8 = 2;
 /// Give up after this many: something in the chat keeps changing its height.
 const MOST_FRAMES: u16 = 300;
+/// Messages loaded at a time, and at most: the chat is drawn whole. Beyond that the part of the
+/// chat that is loaded moves along.
+const PAGE: usize = 50;
+const MOST_ROWS: usize = 500;
 
 /// Waits until the chat is laid out. Texts and photos get their heights over several frames, and
 /// `set_scroll_pos` clamps to the height drawn last.
@@ -71,6 +76,9 @@ impl App {
         if !self.open_photo.is_empty() {
             return self.photo_place.is_none();
         }
+        if self.window_end.is_some() {
+            return false;
+        }
         self.chat_end_below(cx).is_none_or(|(_, below)| below <= 140.0)
     }
 
@@ -95,6 +103,10 @@ impl App {
             || self.held.is_some()
             || !self.open_photo.is_empty()
         {
+            return;
+        }
+        if self.window_end.is_some() {
+            self.chat_end = None;
             return;
         }
         let now = self.chat_end_below(cx).map(|(seen, below)| (AtEnd { seen, whole: self.chat_height(cx) }, below));
@@ -260,33 +272,78 @@ impl App {
         self.ui.view(cx, ids!(chat_area)).redraw(cx);
     }
 
-    /// Load the next older messages once the person has scrolled to the first one.
-    pub(crate) fn maybe_autoload_older(&mut self, cx: &mut Cx) {
+    /// Go to the newest message, also from a part of the chat that ends before it.
+    pub(crate) fn show_newest(&mut self, cx: &mut Cx) {
+        if self.window_end.take().is_some() {
+            self.window_limit = 0;
+            self.refresh_transcript(cx);
+        }
+        self.unseen = 0;
+        self.pin_chat_bottom(cx);
+    }
+
+    /// Load the next messages once the person has scrolled to the first or the last one.
+    pub(crate) fn maybe_autoload(&mut self, cx: &mut Cx) {
         // A finger that still drags would put the chat back to where the drag began.
-        if !self.has_more
+        if !(self.has_more || self.window_end.is_some())
             || self.open_peer.is_empty()
             || !self.open_photo.is_empty()
             || self.chat_touched
             || self.pin.is_some()
             || self.held.is_some()
+            || self.reveal.is_some()
         {
+            return;
+        }
+        if self.window_end.is_some() && self.chat_end_below(cx).is_some_and(|(_, below)| below <= 8.0) {
+            self.load_newer(cx);
             return;
         }
         let log = self.ui.view(cx, ids!(chat_log));
         let log_rect = log.area().rect(cx);
         // The first child is the status line.
         let first = log.borrow().and_then(|inner| Some(inner.children.get(1)?.1.area().rect(cx)));
-        if log_rect.size.y > 0.0 && first.is_some_and(|r| r.size.y > 0.0 && r.pos.y >= log_rect.pos.y - 8.0) {
+        if self.has_more
+            && log_rect.size.y > 0.0
+            && first.is_some_and(|r| r.size.y > 0.0 && r.pos.y >= log_rect.pos.y - 8.0) {
             self.load_older(cx);
         }
     }
 
     pub(crate) fn load_older(&mut self, cx: &mut Cx) {
         let place = self.chat_place(cx);
-        self.window_limit = self.transcript_limit() + 50;
+        let limit = self.transcript_limit() + PAGE;
+        if limit > MOST_ROWS {
+            // The newest ones make room, unless they are the ones being read.
+            let end = self.chat_rows.len().saturating_sub(PAGE);
+            let reading = place.as_ref().and_then(|p| self.message_row(&p.id));
+            if reading.is_none_or(|row| row + PAGE > end) {
+                return;
+            }
+            self.end_window_at(end, 0);
+        }
+        self.window_limit = limit.min(MOST_ROWS);
         self.refresh_transcript(cx);
         if let Some(place) = place {
             self.keep_place(cx, place);
+        }
+    }
+
+    fn load_newer(&mut self, cx: &mut Cx) {
+        let place = self.chat_place(cx);
+        self.end_window_at(self.chat_rows.len(), PAGE);
+        self.window_limit = (self.transcript_limit() + PAGE).min(MOST_ROWS);
+        self.refresh_transcript(cx);
+        if let Some(place) = place {
+            self.keep_place(cx, place);
+        }
+    }
+
+    /// The part of the chat that is loaded next ends `newer` messages after the last of the first
+    /// `rows` rows.
+    fn end_window_at(&mut self, rows: usize, newer: usize) {
+        if let Some(row) = self.chat_rows[..rows].iter().rfind(|r| !r.id().is_empty()) {
+            self.window_end = Some(host::WindowEnd { message_id: row.id().to_string(), newer });
         }
     }
 }

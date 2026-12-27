@@ -725,7 +725,7 @@ impl App {
         });
         let field_hints = [
             (ids!(secret_input), tx("private_key_hex")),
-            (ids!(search_input), tx("search_contacts")),
+            (ids!(search_input), tx("search_chats")),
             (ids!(composer), tx("message")),
             (ids!(display_name_input), tx("your_name_optional")),
         ];
@@ -815,6 +815,7 @@ impl App {
         let pk_val = script_eval!(cx, { mod.state.selected_pk });
         let pk = splash_string(cx, pk_val);
         self.open_chat(cx, &pk);
+        self.open_found_message(cx);
     }
 
     fn open_chat(&mut self, cx: &mut Cx, pk: &str) {
@@ -864,7 +865,7 @@ impl App {
         }
         if opened_room {
             // A chat that was loaded while it was hidden (after a lock) is not at its end.
-            self.pin_chat_bottom(cx);
+            self.show_newest(cx);
             self.record_hub_nav();
         }
     }
@@ -984,7 +985,12 @@ impl App {
         }
         self.chat_rev = host::transcript_revision(&self.namespace, &self.open_peer);
         self.painted_day = chat_time::today();
-        let mut page = match host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit()) {
+        let mut page = match host::load_transcript_until(
+            &session.app_namespace,
+            &self.open_peer,
+            self.transcript_limit(),
+            self.window_end.as_ref(),
+        ) {
             Ok(page) => page,
             Err(e) => {
                 let err = clamp_ui_display_line(&format!("Could not load chat: {e}"));
@@ -1008,13 +1014,25 @@ impl App {
         if keep_painted_transcript(page.lines.len(), room_changed, self.chat_lines_len) {
             return;
         }
+        let newest = std::mem::replace(&mut self.newest, page.newest.clone());
+        let older_part = self.window_end.is_some();
+        if !page.has_newer {
+            self.window_end = None;
+        } else if !room_changed && self.newest != newest {
+            if self.newest.as_ref().is_some_and(|n| n.outgoing) {
+                // Whoever writes goes back to the newest messages.
+                self.show_newest(cx);
+                return;
+            }
+            self.unseen += 1;
+        }
         // A freshly opened room lands on the newest line, and so does anything the person
         // sends. What arrives moves the view only if it was already near the end.
-        let fresh = if room_changed { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
-        let grew = fresh.count > 0 || page.lines.len() > self.chat_lines_len;
+        let fresh = if room_changed || older_part { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
+        let grew = !older_part && (fresh.count > 0 || page.lines.len() > self.chat_lines_len);
         // A message may only get taller, such as a file that is paused or has arrived.
         let at_end = self.message_menu.is_empty() && (self.pin.is_some() || self.chat_end.is_some());
-        let follow = room_changed || fresh.own || at_end || (grew && self.chat_log_near_bottom(cx));
+        let follow = room_changed || fresh.own || (at_end && !older_part) || (grew && self.chat_log_near_bottom(cx));
         if !follow && fresh.count > 0 && page.has_more {
             // The oldest lines fell out of the window, which would move what is being read.
             self.window_limit = self.transcript_limit() + fresh.count;
@@ -1171,6 +1189,7 @@ impl App {
             self.search = live;
         }
         let ver = host::contacts_version();
+        self.search_in_messages(ver);
         if ver == self.roster_ver && self.roster_query == self.search {
             return;
         }
@@ -1206,16 +1225,16 @@ impl App {
             mod.state.t_no_reply = #(i18n::tr("no_reply_needed"))
             true
         });
-        for row in roster {
+        for row in &roster {
             // The name of the open chat comes from here, also when the list leaves it out.
             self.roster_rows.push((row.public_key_hex.clone(), row.title.clone()));
             let open = self.shell_split && peer_public_key_eq(&row.public_key_hex, &self.open_peer);
-            if row.is_blocked || !roster_matches(&row, &self.search) || !filter.shows(&row, open) {
+            if row.is_blocked || !roster_matches(row, &self.search) || !filter.shows(row, open) {
                 continue;
             }
             let title = row.title.clone();
             let pk = row.public_key_hex.clone();
-            let initial = roster_initial(&row);
+            let initial = roster_initial(row);
             let status = i18n::shown_preview(&row.availability);
             let preview = if self.is_invited_live(&pk) {
                 i18n::trf("live_invited", &[("name", &title)])
@@ -1226,6 +1245,7 @@ impl App {
             };
             let unknown = if row.is_known { "0" } else { "1" };
             let unread = row.unread.to_string();
+            let muted = if row.muted { "1" } else { "0" };
             shown += 1;
             script_eval!(cx, {
                 mod.state.roster.push({
@@ -1236,10 +1256,14 @@ impl App {
                     unknown: #(unknown)
                     pk: #(pk)
                     unread: #(unread)
+                    muted: #(muted)
+                    mid: ""
                 })
                 true
             });
         }
+        let found = self.push_found_messages(cx, &roster);
+        shown += found.unwrap_or(0);
         // Flutter empty-search copy — distinguish "no chats" from "no match".
         // Stable roster_empty_* widgets (not on_render) so title/body swap when the
         // list stays empty.
@@ -1248,7 +1272,7 @@ impl App {
         } else {
             filter.empty_texts()
         };
-        let show_empty = shown == 0;
+        let show_empty = shown == 0 && found.is_some();
         let title_lbl = empty_title.clone();
         let body_lbl = empty_body.clone();
         script_eval!(cx, {
@@ -1444,7 +1468,7 @@ impl App {
                 if rev != self.chat_rev || self.painted_day != chat_time::today() {
                     self.refresh_transcript(cx);
                 }
-                self.maybe_autoload_older(cx);
+                self.maybe_autoload(cx);
                 self.sync_newest_button(cx);
             }
         }
@@ -1458,6 +1482,7 @@ impl App {
     }
 
     fn take_job_results(&mut self, cx: &mut Cx) {
+        self.take_found_messages(cx);
         if let Some(version) = crate::bg_jobs::take_update() {
             let button = self.ui.button(cx, ids!(update_button));
             button.set_text(cx, &i18n::trf("update_ready", &[("version", &version)]));

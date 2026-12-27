@@ -96,7 +96,6 @@ waiting_for_biometrics	Biometrika gözlənilir…
 locked_hint	Söhbətləri göstərmək üçün parolunuzu daxil edin. Şəbəkə bağlantısı qalır.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Kontaktlarda axtar…
 no_chats_yet	Hələ söhbət yoxdur
 no_chats_body	1:1 söhbətə başlamaq üçün QR skan edin və ya dəvət yapışdırın.
 no_matches	Uyğunluq yoxdur
@@ -489,3 +488,9 @@ live_talk	Danışmaq üçün basıb saxlayın
 live_speaks	{name} danışır
 live_declined	{name} indi Live rejiminə keçə bilmir.
 msg_live_hidden	Ünvanınız gizli olanda Live mümkün deyil.
+search_chats	Axtar…
+mute_messages	Mesajları səssiz et
+unmute_messages	Mesajların səsini aç
+mute_hours	8 saatlıq
+mute_week	1 həftəlik
+mute_always	Həmişə

@@ -96,7 +96,6 @@ waiting_for_biometrics	Qed nistennew il-bijometrika…
 locked_hint	Daħħal il-password biex tara ċ-chats. In-netwerk jibqa' konness.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Fittex kuntatti…
 no_chats_yet	Għad m'hemm l-ebda chat
 no_chats_body	Skennja QR jew waħħal stedina biex tibda chat 1:1.
 no_matches	L-ebda riżultat
@@ -489,3 +488,9 @@ live_talk	Żomm biex titkellem
 live_speaks	{name} qed jitkellem
 live_declined	{name} ma jistax jidħol Live bħalissa.
 msg_live_hidden	Live mhux possibbli waqt li l-indirizz tiegħek ikun moħbi.
+search_chats	Fittex…
+mute_messages	Itfi l-ħoss tal-messaġġi
+unmute_messages	Ixgħel il-ħoss tal-messaġġi
+mute_hours	Għal 8 sigħat
+mute_week	Għal ġimgħa
+mute_always	Dejjem

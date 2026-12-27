@@ -96,7 +96,6 @@ waiting_for_biometrics	Kulindwe i-biometric…
 locked_hint	Faka iphasiwedi yakho ukuze ubone izingxoxo. Inethiwekhi ihlala ixhunyiwe.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Sesha oxhumana nabo…
 no_chats_yet	Azikabi khona izingxoxo
 no_chats_body	Skena i-QR noma unamathisele isimemo ukuze uqale ingxoxo ye-1:1.
 no_matches	Akukho okufanayo
@@ -489,3 +488,9 @@ live_talk	Bamba ukuze ukhulume
 live_speaks	U-{name} uyakhuluma
 live_declined	U-{name} akakwazi ukungena ku-Live manje.
 msg_live_hidden	I-Live ayinakwenzeka ngenkathi ikheli lakho lifihliwe.
+search_chats	Sesha…
+mute_messages	Thulisa imilayezo
+unmute_messages	Susa ukuthulisa imilayezo
+mute_hours	Amahora angu-8
+mute_week	Iviki elingu-1
+mute_always	Njalo

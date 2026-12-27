@@ -26,6 +26,8 @@ Ghal Bol is a private messenger for two people: messages, voice notes, files, an
 - Replies, reactions with any emoji, pinned messages, and delivered and read marks
 - Change a message after sending it. Both of you can see the earlier versions
 - Delete a message for both of you
+- Search in all your messages, on your device only
+- Mute a chat, and answer from the notification
 - Links open with a tap, after showing you the full address
 - Voice notes at 1.5 or double speed, and a bar to go back to any place
 - Photos and files. Large files go straight to the other device and continue after a break
