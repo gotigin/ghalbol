@@ -87,6 +87,9 @@ impl MatchEvent for App {
                 self.refresh_roster(cx);
             }
         }
+        if self.ui.button(cx, ids!(search_clear)).clicked(actions) {
+            self.clear_search(cx);
+        }
         if let Some(text) = self.ui.text_input(cx, ids!(paste_input)).changed(actions) {
             self.paste = text;
         }
@@ -264,9 +267,6 @@ impl MatchEvent for App {
                 None => self.show_chat_error(cx, "No picture chosen".into()),
             }
         }
-        if self.ui.button(cx, ids!(contacts_button)).clicked(actions) {
-            self.open_page(cx, "contacts");
-        }
         if self.ui.button(cx, ids!(blocked_button)).clicked(actions) {
             self.open_page(cx, "blocked");
         }
@@ -276,7 +276,9 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(back_button)).clicked(actions) {
             let _ = self.navigate_back(cx, false);
         }
-        if self.ui.button(cx, ids!(sheet_action)).clicked(actions) {
+        if self.ui.button(cx, ids!(sheet_action)).clicked(actions)
+            || self.ui.button(cx, ids!(sheet_stop)).clicked(actions)
+        {
             self.sheet_go(cx);
         }
         if self.ui.button(cx, ids!(delivery_button)).clicked(actions) {
@@ -327,11 +329,7 @@ impl MatchEvent for App {
             || self.ui.menu_row(cx, ids!(menu_block_button)).clicked(actions)
         {
             self.set_chat_menu_open(cx, false);
-            let peer = self.open_peer.clone();
-            if !peer.is_empty() {
-                let _ = host::set_blocked(&self.namespace, &peer, true);
-                self.close_open_room(cx);
-            }
+            self.open_page(cx, "block");
         }
         if self.ui.button(cx, ids!(chat_menu_button)).clicked(actions) {
             let open = !self.chat_menu_open;

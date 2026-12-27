@@ -389,7 +389,7 @@ impl App {
         if let Some(qw) = host::take_delivery_quota_warning() {
             self.delivery_hint = qw;
         } else {
-            self.delivery_hint = host::delivery_offline_hint().unwrap_or_default();
+            self.delivery_hint = host::delivery_offline_hint().map(|h| i18n::shown_error(&h)).unwrap_or_default();
         }
         self.paint_chat_status_line(cx, &call);
         // One call can follow another between two looks: it must not inherit the first one's state.

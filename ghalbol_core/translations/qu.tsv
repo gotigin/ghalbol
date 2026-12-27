@@ -37,6 +37,8 @@ remove	Qichuy
 rename	Sutinta tikray
 remove_contact	Kontaktota qichuy
 remove_contact_body	{name} manañam kontaktoykikunapichu kanqa. Willakuykunaqa kay aparatopim qhipan.
+block_body	{name} manañam willakuyta apachimuyta nitaq waqyamuyta atinqachu.
+messages_waiting	Manaraq chayaq willakuykuna: {n}
 share	Minkakuyta rakiy
 paste	Minkakuy t'inkita k'askachiy
 paste_body	Huk ghalbol:// utaq https://ghalbol.com/connect/ t'inkita k'askachiy.
@@ -48,7 +50,6 @@ decline	Mana chaskiy
 flip_camera	Kamarata tikray
 camera_on	Kamara hap'ichisqa
 camera_off	Kamara wañuchisqa
-delivery	Chayachiy waqaychana
 log	App qillqasqa
 key	Pakasqa kichana
 key_body	Uraypi app pakasqa simiykita qillqay, hinaspa kichanata rikuchiy. Sapallayki kaspalla kayta ruway.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Biometría kichayta hap'ichiy
 disable_biometric_unlock	Biometría kichayta wañuchiy
 secret_help	Pakasqa kaqta rikunaykipaqqa app pakasqa simim munakun. Waqaychasqakunata pakasqa simiykiwan kuska waqaychay.
 nav_language	Simi — kay app rikuchinanpa simin
-nav_delivery	Chayachiy waqaychana
 nav_log	App qillqasqa — kay sesionpa qhawarinan
 nav_about	Kachkay, Imamanta ima
 language_body	Kay apppa siminta akllay. Kikin simipi sutikunaqa app apamusqan qillqa lit'ikunatam munanku.
@@ -172,8 +172,6 @@ clear	Pichay
 biometric_unlock	Biometría kichay
 biometric_body	App pakasqa simiykita qillqay, hinaspa ruk'ana unanchaykiwan utaq uyaykiwan takyachiy. Pakasqa simiykiqa Android Keystore nisqapi pakasqa qhepan; hayk'appas pakasqa simiykiwan kichawaqraqmi.
 enable	Hap'ichiy
-loading_delivery_mailbox	Chayachiy willakuy wasita apamuchkan…
-extending_ttl	TTL nisqata mast'archkan…
 changing_password	Pakasqa simita tikrachkan…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Imayna kasqa pichasqa
 msg_status_saved	Imayna kasqa waqaychasqa: {status}
 msg_display_name_cleared	Rikuchisqa suti pichasqa
 msg_display_name_saved	Rikuchisqa suti waqaychasqa — musuq minkakuykuna apanqa
-msg_ttl_extended	TTL mast'arisqa
 msg_no_log_lines	Manaraqmi qillqasqa siq'ikuna kanchu.
-msg_delivery_mailbox	Chayachiy willakuy wasi
-msg_delivery_connected	T'inkisqa: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Rakiy: {used} / {total} ({percent}%)
-msg_delivery_stored	Waqaychasqa willakuykuna: {count}
 msg_alternate_path	GhalBolman chayanapaq huk ñanta llamk'achichkan.
 msg_no_network	Manam llika kanchu — willakuykunaqa antacha t'inkikunankama suyanqa.
 msg_network_blocked_locally	Kay llikaqa kaypi hark'asqa rikch'akun (Wi‑Fi yaykuy utaq DNS). Willakuykunaqa suyachkanmi.
 msg_hosts_blocked	GhalBol servidorkunaqa kay llikapi hark'asqa rikch'akun. Tor kaptinqa huk ñanta mask'achkan.
-msg_delivery_offline	Chayachiyqa mana t'inkisqachu — willakuy suyachkan; willakuy wasi kaptinmi huk runa chaskinqa.
-msg_delivery_offline_error	Chayachiyqa mana t'inkisqachu — willakuy suyachkan. {error}
 msg_queued_until_online	T'inkikunankama suyachkan
 msg_banner_incoming	Chayamuq waqyay · {name}
 msg_banner_calling	{name} nisqaman waqyachkan…

@@ -33,6 +33,8 @@ remove	Eemalda
 rename	Nimeta ümber
 remove_contact	Eemalda kontakt
 remove_contact_body	{name} ei ole enam sinu kontaktide seas. Sõnumid jäävad sellesse seadmesse.
+block_body	{name} ei saa teile enam sõnumeid saata ega helistada.
+messages_waiting	Veel kohale toimetamata sõnumeid: {n}
 share	Jaga kutset
 paste	Kleebi kutselink
 paste_body	Kleebi ghalbol:// või https://ghalbol.com/connect/ link.
@@ -44,7 +46,6 @@ decline	Keeldu
 flip_camera	Pööra kaamerat
 camera_on	Kaamera sees
 camera_off	Kaamera väljas
-delivery	Edastuse salvestusruum
 log	Rakenduse logi
 key	Privaatvõti
 key_body	Sisesta allpool rakenduse parool ja seejärel kuva võti. Tee seda ainult privaatses kohas.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Luba biomeetriline avamine
 disable_biometric_unlock	Keela biomeetriline avamine
 secret_help	Salajase võtme vaatamiseks on vaja rakenduse parooli. Hoia varukoopiaid koos parooliga.
 nav_language	Keel — selle rakenduse kuvakeel
-nav_delivery	Edastuse salvestusruum
 nav_log	Rakenduse logi — seansi diagnostika
 nav_about	Saadavus ja teave
 language_body	Vali selle rakenduse keel. Keelte omakeelsed nimed vajavad rakendusega kaasas olevaid fonte.
@@ -160,8 +160,6 @@ clear	Tühjenda
 biometric_unlock	Biomeetriline avamine
 biometric_body	Sisesta rakenduse parool ja kinnita sõrmejälje või näoga. Sinu parool jääb Android Keystore’is krüpteerituks; parooliga saad avada igal ajal.
 enable	Luba
-loading_delivery_mailbox	Edastuspostkasti laadimine…
-extending_ttl	TTL-i pikendamine…
 changing_password	Parooli muutmine…
 notify_new_message	Uus sõnum
 notify_voice_message	Häälsõnum
@@ -301,19 +299,11 @@ msg_status_cleared	Olek tühjendatud
 msg_status_saved	Olek salvestatud: {status}
 msg_display_name_cleared	Kuvatav nimi tühjendatud
 msg_display_name_saved	Kuvatav nimi salvestatud — uued kutsed sisaldavad seda
-msg_ttl_extended	TTL pikendatud
 msg_no_log_lines	Logiridu veel pole.
-msg_delivery_mailbox	Edastuspostkast
-msg_delivery_connected	Ühendatud: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvoot: {used} / {total} ({percent}%)
-msg_delivery_stored	Salvestatud sõnumid: {count}
 msg_alternate_path	GhalBol võrguga ühendamiseks kasutatakse alternatiivset teed.
 msg_no_network	Võrku pole — sõnumid jäävad järjekorda, kuni seade on võrgus.
 msg_network_blocked_locally	See võrk näib olevat kohalikult blokeeritud (Wi‑Fi sisselogimine või DNS). Sõnumid jäävad järjekorda.
 msg_hosts_blocked	GhalBol serverid näivad selles võrgus olevat blokeeritud. Kui Tor on saadaval, proovitakse alternatiivset teed.
-msg_delivery_offline	Edastus pole ühenduses — sõnum on järjekorras; saaja saab selle, kui postkast on kättesaadav.
-msg_delivery_offline_error	Edastus pole ühenduses — sõnum on järjekorras. {error}
 msg_queued_until_online	Järjekorras, kuni ühendus taastub
 msg_banner_incoming	Sissetulev kõne · {name}
 msg_banner_calling	Helistamine: {name}…

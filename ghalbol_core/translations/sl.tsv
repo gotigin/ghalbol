@@ -37,6 +37,8 @@ remove	Odstrani
 rename	Preimenuj
 remove_contact	Odstrani stik
 remove_contact_body	{name} ne bo več med vašimi stiki. Sporočila ostanejo v tej napravi.
+block_body	{name} vam ne bo mogel več pisati ali vas klicati.
+messages_waiting	Še nedostavljena sporočila: {n}
 share	Deli povabilo
 paste	Prilepi povezavo povabila
 paste_body	Prilepite povezavo ghalbol:// ali https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Zavrni
 flip_camera	Obrni kamero
 camera_on	Kamera vklopljena
 camera_off	Kamera izklopljena
-delivery	Shramba za dostavo
 log	Dnevnik aplikacije
 key	Zasebni ključ
 key_body	Spodaj vnesite geslo aplikacije, nato prikažite ključ. To storite samo na zasebnem mestu.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Vklopi biometrično odklepanje
 disable_biometric_unlock	Izklopi biometrično odklepanje
 secret_help	Za ogled skrivnosti je potrebno geslo aplikacije. Varnostne kopije hranite skupaj z geslom.
 nav_language	Jezik — jezik prikaza te aplikacije
-nav_delivery	Shramba za dostavo
 nav_log	Dnevnik aplikacije — diagnostika seje
 nav_about	Razpoložljivost in O aplikaciji
 language_body	Izberite jezik te aplikacije. Izvirna imena potrebujejo vgrajene pisave.
@@ -172,8 +172,6 @@ clear	Počisti
 biometric_unlock	Biometrično odklepanje
 biometric_body	Vnesite geslo aplikacije, nato potrdite s prstnim odtisom ali obrazom. Geslo ostane šifrirano v Android Keystore; z geslom lahko še vedno odklenete kadar koli.
 enable	Vklopi
-loading_delivery_mailbox	Nalaganje poštnega predala za dostavo…
-extending_ttl	Podaljševanje TTL…
 changing_password	Spreminjanje gesla…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Stanje počiščeno
 msg_status_saved	Stanje shranjeno: {status}
 msg_display_name_cleared	Prikazno ime počiščeno
 msg_display_name_saved	Prikazno ime shranjeno — nova povabila ga vsebujejo
-msg_ttl_extended	TTL podaljšan
 msg_no_log_lines	Dnevnik je še prazen.
-msg_delivery_mailbox	Poštni predal za dostavo
-msg_delivery_connected	Povezano: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvota: {used} / {total} ({percent} %)
-msg_delivery_stored	Shranjena sporočila: {count}
 msg_alternate_path	Uporablja se nadomestna pot do omrežja GhalBol.
 msg_no_network	Ni omrežja — sporočila ostanejo v čakalni vrsti, dokler naprava ni povezana.
 msg_network_blocked_locally	Videti je, da je to omrežje lokalno blokirano (prijava v Wi‑Fi ali DNS). Sporočila ostanejo v čakalni vrsti.
 msg_hosts_blocked	Videti je, da so strežniki GhalBol v tem omrežju blokirani. Če je Tor na voljo, se poskuša nadomestna pot.
-msg_delivery_offline	Dostava ni na voljo — sporočilo je v čakalni vrsti; druga oseba ga bo prejela, ko bo poštni predal dosegljiv.
-msg_delivery_offline_error	Dostava ni na voljo — sporočilo je v čakalni vrsti. {error}
 msg_queued_until_online	V čakalni vrsti do povezave
 msg_banner_incoming	Dohodni klic · {name}
 msg_banner_calling	Klicanje: {name}…

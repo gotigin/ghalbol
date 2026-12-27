@@ -37,6 +37,8 @@ remove	წაშლა
 rename	სახელის შეცვლა
 remove_contact	კონტაქტის წაშლა
 remove_contact_body	{name} აღარ იქნება თქვენს კონტაქტებში. შეტყობინებები ამ მოწყობილობაზე რჩება.
+block_body	{name} ვეღარ შეძლებს თქვენთვის შეტყობინების გაგზავნას ან დარეკვას.
+messages_waiting	ჯერ მიუწოდებელი შეტყობინებები: {n}
 share	მოწვევის გაზიარება
 paste	მოწვევის ბმულის ჩასმა
 paste_body	ჩასვით ghalbol:// ან https://ghalbol.com/connect/ ბმული.
@@ -48,7 +50,6 @@ decline	უარყოფა
 flip_camera	კამერის შეცვლა
 camera_on	კამერა ჩართულია
 camera_off	კამერა გამორთულია
-delivery	მიწოდების საცავი
 log	აპის ჟურნალი
 key	პირადი გასაღები
 key_body	შეიყვანეთ აპის პაროლი ქვემოთ, შემდეგ აჩვენეთ გასაღები. გააკეთეთ ეს მხოლოდ განმარტოებულ ადგილას.
@@ -154,7 +155,6 @@ enable_biometric_unlock	ბიომეტრიული განბლოკ�
 disable_biometric_unlock	ბიომეტრიული განბლოკვის გამორთვა
 secret_help	საიდუმლოს სანახავად საჭიროა აპის პაროლი. სარეზერვო ასლები პაროლთან ერთად შეინახეთ.
 nav_language	ენა — აპის ჩვენების ენა
-nav_delivery	მიწოდების საცავი
 nav_log	აპის ჟურნალი — სესიის დიაგნოსტიკა
 nav_about	ხელმისაწვდომობა და შესახებ
 language_body	აირჩიეთ აპის ენა. მშობლიური სახელების საჩვენებლად საჭიროა ჩაშენებული შრიფტები.
@@ -172,8 +172,6 @@ clear	გასუფთავება
 biometric_unlock	ბიომეტრიული განბლოკვა
 biometric_body	შეიყვანეთ აპის პაროლი, შემდეგ დაადასტურეთ თითის ანაბეჭდით ან სახით. თქვენი პაროლი დაშიფრული რჩება Android Keystore-ში; პაროლით განბლოკვა ყოველთვის შეგიძლიათ.
 enable	ჩართვა
-loading_delivery_mailbox	მიწოდების საფოსტო ყუთი იტვირთება…
-extending_ttl	TTL-ის გახანგრძლივება…
 changing_password	პაროლი იცვლება…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	სტატუსი გასუფთავდა
 msg_status_saved	სტატუსი შენახულია: {status}
 msg_display_name_cleared	საჩვენებელი სახელი გასუფთავდა
 msg_display_name_saved	საჩვენებელი სახელი შენახულია — ახალი მოწვევები მას შეიცავს
-msg_ttl_extended	TTL გახანგრძლივდა
 msg_no_log_lines	ჟურნალში ჩანაწერები ჯერ არ არის.
-msg_delivery_mailbox	მიწოდების საფოსტო ყუთი
-msg_delivery_connected	დაკავშირებულია: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	კვოტა: {used} / {total} ({percent}%)
-msg_delivery_stored	შენახული შეტყობინებები: {count}
 msg_alternate_path	GhalBol-თან დასაკავშირებლად გამოიყენება ალტერნატიული გზა.
 msg_no_network	ქსელი არ არის — შეტყობინებები რიგში რჩება, სანამ მოწყობილობა ქსელს არ დაუკავშირდება.
 msg_network_blocked_locally	ეს ქსელი ადგილობრივად დაბლოკილი ჩანს (Wi‑Fi-ში შესვლა ან DNS). შეტყობინებები რიგში რჩება.
 msg_hosts_blocked	GhalBol-ის სერვერები ამ ქსელში დაბლოკილი ჩანს. ვცდილობთ ალტერნატიულ გზას Tor-ით, თუ ის ხელმისაწვდომია.
-msg_delivery_offline	მიწოდება კავშირგარეშეა — შეტყობინება რიგშია; კონტაქტი მას მიიღებს, როცა საფოსტო ყუთი ხელმისაწვდომი გახდება.
-msg_delivery_offline_error	მიწოდება კავშირგარეშეა — შეტყობინება რიგშია. {error}
 msg_queued_until_online	რიგშია კავშირის აღდგენამდე
 msg_banner_incoming	შემომავალი ზარი · {name}
 msg_banner_calling	ირეკება {name}…

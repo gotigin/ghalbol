@@ -37,6 +37,8 @@ remove	Ka saar
 rename	Beddel magaca
 remove_contact	Ka saar xiriirka
 remove_contact_body	{name} kuma sii jiri doono xiriirradaada. Farriimuhu waxay ku hadhayaan qalabkan.
+block_body	{name} mar dambe kuma soo diri karo farriin kumana soo wici karo.
+messages_waiting	Fariimaha aan weli gaarin: {n}
 share	Wadaag casuumadda
 paste	Ku dheji xiriirka casuumadda
 paste_body	Ku dheji xiriir ghalbol:// ama https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Diid
 flip_camera	Beddel kamaradda
 camera_on	Kamaradda waa shidan tahay
 camera_off	Kamaradda waa dansan tahay
-delivery	Kaydka gaarsiinta
 log	Diiwaanka app-ka
 key	Furaha gaarka ah
 key_body	Hoos ku qor erayga sirta ee app-ka, kadibna muuji furaha. Tan ku samee meel gaar ah oo keliya.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Daar furitaanka far ama weji
 disable_biometric_unlock	Dami furitaanka far ama weji
 secret_help	Erayga sirta ee app-ka ayaa loo baahan yahay si sirta loo arko. Kaydadka la hay erayga sirta.
 nav_language	Luqadda — luqadda lagu muujiyo app-kan
-nav_delivery	Kaydka gaarsiinta
 nav_log	Diiwaanka app-ka — baaritaanka fadhiga
 nav_about	Helitaanka iyo Ku saabsan
 language_body	Dooro luqadda app-kan. Magacyada asalka ahi waxay u baahan yihiin farta qoraalka ee lagu daray.
@@ -172,8 +172,6 @@ clear	Tirtir
 biometric_unlock	Furitaanka far ama weji
 biometric_body	Qor erayga sirta ee app-ka, kadibna ku xaqiiji far ama weji. Erayga sirtaadu wuxuu ku jiraa Android Keystore isagoo sirsan; weli waxaad ku furi kartaa erayga sirta waqti kasta.
 enable	Daar
-loading_delivery_mailbox	Waa la soo rarayaa sanduuqa gaarsiinta…
-extending_ttl	Waa la kordhinayaa TTL…
 changing_password	Waa la beddelayaa erayga sirta…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Xaaladda waa la tirtiray
 msg_status_saved	Xaaladda waa la kaydiyay: {status}
 msg_display_name_cleared	Magaca muuqda waa la tirtiray
 msg_display_name_saved	Magaca muuqda waa la kaydiyay — casuumadaha cusubi way ku jiri doonaan
-msg_ttl_extended	TTL waa la kordhiyay
 msg_no_log_lines	Weli diiwaan ma jiro.
-msg_delivery_mailbox	Sanduuqa gaarsiinta
-msg_delivery_connected	Ku xidhan: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Qoondada: {used} / {total} ({percent}%)
-msg_delivery_stored	Fariimaha la kaydiyay: {count}
 msg_alternate_path	Waxaa la isticmaalayaa waddo kale oo lagu gaaro GhalBol.
 msg_no_network	Shabakad ma jirto — fariimuhu way sugayaan ilaa qalabku internet helo.
 msg_network_blocked_locally	Shabakaddan waxay u muuqataa mid gudaha laga xannibay (gelitaanka Wi‑Fi ama DNS). Fariimuhu way sugayaan.
 msg_hosts_blocked	Serverada GhalBol waxay u muuqdaan kuwo shabakaddan laga xannibay. Waddo kale ayaa la isku dayayaa haddii Tor la heli karo.
-msg_delivery_offline	Gaarsiintu ma xidhna — fariinta waa la safeeyay; qofka kale wuu heli doonaa marka sanduuqa la gaari karo.
-msg_delivery_offline_error	Gaarsiintu ma xidhna — fariinta waa la safeeyay. {error}
 msg_queued_until_online	Waa sugaysaa ilaa internet la helo
 msg_banner_incoming	Wicitaan soo galaya · {name}
 msg_banner_calling	Waa la wacayaa {name}…

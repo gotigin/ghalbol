@@ -37,6 +37,8 @@ remove	削除
 rename	名前を変更
 remove_contact	連絡先を削除
 remove_contact_body	{name}は連絡先に表示されなくなります。メッセージはこの端末に残ります。
+block_body	{name}さんは、あなたにメッセージを送ったり電話をかけたりできなくなります。
+messages_waiting	まだ届いていないメッセージ: {n}
 share	招待を共有
 paste	招待リンクを貼り付け
 paste_body	ghalbol:// または https://ghalbol.com/connect/ のリンクを貼り付けてください。
@@ -48,7 +50,6 @@ decline	拒否
 flip_camera	カメラ切替
 camera_on	カメラ オン
 camera_off	カメラ オフ
-delivery	配信ストレージ
 log	アプリログ
 key	秘密鍵
 key_body	下にアプリのパスワードを入力してから鍵を表示します。人目のない場所でのみ行ってください。
@@ -154,7 +155,6 @@ enable_biometric_unlock	生体認証でのロック解除をオン
 disable_biometric_unlock	生体認証でのロック解除をオフ
 secret_help	秘密鍵を表示するにはアプリのパスワードが必要です。バックアップはパスワードと一緒に保管してください。
 nav_language	言語 — このアプリの表示言語
-nav_delivery	配信ストレージ
 nav_log	アプリログ — このセッションの診断情報
 nav_about	オンライン状態と情報
 language_body	このアプリの言語を選んでください。各言語の名前の表示には、同梱の文字フォントが必要です。
@@ -172,8 +172,6 @@ clear	クリア
 biometric_unlock	生体認証でロック解除
 biometric_body	アプリのパスワードを入力し、指紋または顔で確認してください。パスワードは Android Keystore に暗号化して保存されます。パスワードでのロック解除もいつでも使えます。
 enable	オンにする
-loading_delivery_mailbox	配信メールボックスを読み込んでいます…
-extending_ttl	TTL を延長しています…
 changing_password	パスワードを変更しています…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	ステータスをクリアしました
 msg_status_saved	ステータスを保存しました：{status}
 msg_display_name_cleared	表示名をクリアしました
 msg_display_name_saved	表示名を保存しました — 新しい招待に含まれます
-msg_ttl_extended	TTL を延長しました
 msg_no_log_lines	ログはまだありません。
-msg_delivery_mailbox	配信メールボックス
-msg_delivery_connected	接続：{connected}
-msg_delivery_url	アドレス：{url}
-msg_delivery_quota	容量：{used} / {total}（{percent}%）
-msg_delivery_stored	保存中のメッセージ：{count}
 msg_alternate_path	別の経路で GhalBol に接続しています。
 msg_no_network	ネットワークがありません — 端末がオンラインになるまでメッセージは送信待ちになります。
 msg_network_blocked_locally	このネットワークはローカルで制限されているようです（Wi‑Fi のログインまたは DNS）。メッセージは送信待ちのままです。
 msg_hosts_blocked	このネットワークでは GhalBol のサーバーがブロックされているようです。Tor が使える場合は別の経路を試します。
-msg_delivery_offline	配信サービスがオフラインです — メッセージは送信待ちです。メールボックスに接続できるようになると相手に届きます。
-msg_delivery_offline_error	配信サービスがオフラインです — メッセージは送信待ちです。{error}
 msg_queued_until_online	オンラインになるまで送信待ち
 msg_banner_incoming	着信 · {name}
 msg_banner_calling	{name} さんに発信中…

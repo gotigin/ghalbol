@@ -37,6 +37,8 @@ remove	ລຶບ
 rename	ປ່ຽນ​ຊື່
 remove_contact	ລຶບ​ລາຍຊື່​ຕິດຕໍ່
 remove_contact_body	{name} ຈະ​ບໍ່​ຢູ່​ໃນ​ລາຍຊື່​ຕິດຕໍ່​ຂອງ​ທ່ານ​ອີກ ຂໍ້ຄວາມ​ຍັງ​ຢູ່​ໃນ​ອຸປະກອນ​ນີ້
+block_body	{name} ຈະບໍ່ສາມາດສົ່ງຂໍ້ຄວາມ ຫຼື ໂທຫາທ່ານໄດ້ອີກ.
+messages_waiting	ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄປຮອດ: {n}
 share	ແບ່ງປັນ​ຄຳເຊີນ
 paste	ວາງ​ລິ້ງ​ຄຳເຊີນ
 paste_body	ວາງ​ລິ້ງ ghalbol:// ຫຼື https://ghalbol.com/connect/
@@ -48,7 +50,6 @@ decline	ປະຕິເສດ
 flip_camera	ສະຫຼັບ​ກ້ອງ
 camera_on	ເປີດ​ກ້ອງ
 camera_off	ປິດ​ກ້ອງ
-delivery	ບ່ອນ​ເກັບ​ການ​ສົ່ງ
 log	ບັນທຶກ​ແອັບ
 key	ກະແຈ​ສ່ວນຕົວ
 key_body	ໃສ່​ລະຫັດຜ່ານ​ແອັບ​ຂ້າງ​ລຸ່ມ ແລ້ວ​ຈຶ່ງ​ສະແດງ​ກະແຈ ເຮັດ​ສິ່ງ​ນີ້​ສະເພາະ​ໃນ​ບ່ອນ​ສ່ວນຕົວ​ເທົ່ານັ້ນ
@@ -154,7 +155,6 @@ enable_biometric_unlock	ເປີດ​ໃຊ້​ການ​ປົດ​ລ�
 disable_biometric_unlock	ປິດ​ການ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
 secret_help	ຕ້ອງ​ໃຊ້​ລະຫັດຜ່ານ​ແອັບ​ເພື່ອ​ເບິ່ງ​ກະແຈ​ລັບ ເກັບ​ຂໍ້ມູນ​ສຳຮອງ​ໄວ້​ຄູ່​ກັບ​ລະຫັດຜ່ານ
 nav_language	ພາສາ — ພາສາ​ທີ່​ສະແດງ​ໃນ​ແອັບ​ນີ້
-nav_delivery	ບ່ອນ​ເກັບ​ການ​ສົ່ງ
 nav_log	ບັນທຶກ​ແອັບ — ຂໍ້ມູນ​ວິເຄາະ​ບັນຫາ​ຂອງ​ການ​ໃຊ້​ງານ
 nav_about	ສະຖານະ​ແລະ​ກ່ຽວກັບ
 language_body	ເລືອກ​ພາສາ​ຂອງ​ແອັບ​ນີ້ ຊື່​ພາສາ​ໃນ​ຕົວ​ອັກສອນ​ຂອງ​ຕົນ​ຕ້ອງ​ໃຊ້​ຟອນ​ທີ່​ມາ​ກັບ​ແອັບ
@@ -172,8 +172,6 @@ clear	ລ້າງ
 biometric_unlock	ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
 biometric_body	ໃສ່​ລະຫັດຜ່ານ​ແອັບ ແລ້ວ​ຢືນຢັນ​ດ້ວຍ​ລາຍນິ້ວມື​ຫຼື​ໃບໜ້າ ລະຫັດຜ່ານ​ຂອງ​ທ່ານ​ຖືກ​ເຂົ້າລະຫັດ​ໄວ້​ໃນ Android Keystore ທ່ານ​ຍັງ​ປົດ​ລັອກ​ດ້ວຍ​ລະຫັດຜ່ານ​ໄດ້​ທຸກ​ເວລາ
 enable	ເປີດ​ໃຊ້
-loading_delivery_mailbox	ກຳລັງ​ໂຫຼດ​ກ່ອງ​ຂໍ້ຄວາມ​ການ​ສົ່ງ…
-extending_ttl	ກຳລັງ​ຂະຫຍາຍ TTL…
 changing_password	ກຳລັງ​ປ່ຽນ​ລະຫັດຜ່ານ…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	ລ້າງ​ສະຖານະ​ແລ້ວ
 msg_status_saved	ບັນທຶກ​ສະຖານະ​ແລ້ວ: {status}
 msg_display_name_cleared	ລ້າງ​ຊື່​ທີ່​ສະແດງ​ແລ້ວ
 msg_display_name_saved	ບັນທຶກ​ຊື່​ທີ່​ສະແດງ​ແລ້ວ — ຄຳເຊີນ​ໃໝ່​ຈະ​ມີ​ຊື່​ນີ້
-msg_ttl_extended	ຂະຫຍາຍ TTL ແລ້ວ
 msg_no_log_lines	ຍັງ​ບໍ່​ມີ​ບັນທຶກ
-msg_delivery_mailbox	ກ່ອງ​ຂໍ້ຄວາມ​ການ​ສົ່ງ
-msg_delivery_connected	ເຊື່ອມຕໍ່​ແລ້ວ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ໂຄຕ້າ: {used} / {total} ({percent}%)
-msg_delivery_stored	ຂໍ້ຄວາມ​ທີ່​ເກັບ​ໄວ້: {count}
 msg_alternate_path	ກຳລັງ​ໃຊ້​ເສັ້ນທາງ​ສຳຮອງ​ເພື່ອ​ເຊື່ອມຕໍ່ GhalBol
 msg_no_network	ບໍ່​ມີ​ເຄືອຂ່າຍ — ຂໍ້ຄວາມ​ຈະ​ລໍ​ໃນ​ຄິວ​ຈົນ​ກວ່າ​ອຸປະກອນ​ຈະ​ອອນລາຍ
 msg_network_blocked_locally	ເຄືອຂ່າຍ​ນີ້​ເບິ່ງ​ຄື​ຖືກ​ບລັອກ​ໃນ​ທ້ອງຖິ່ນ (ການ​ເຂົ້າ​ສູ່​ລະບົບ Wi‑Fi ຫຼື DNS) ຂໍ້ຄວາມ​ຈະ​ລໍ​ໃນ​ຄິວ
 msg_hosts_blocked	ໂຮສ GhalBol ເບິ່ງ​ຄື​ຖືກ​ບລັອກ​ໃນ​ເຄືອຂ່າຍ​ນີ້ ກຳລັງ​ລອງ​ເສັ້ນທາງ​ສຳຮອງ​ຖ້າ​ມີ Tor
-msg_delivery_offline	ການ​ສົ່ງ​ອອບລາຍ — ຂໍ້ຄວາມ​ຢູ່​ໃນ​ຄິວ ອີກ​ຝ່າຍ​ຈະ​ໄດ້ຮັບ​ເມື່ອ​ເຊື່ອມຕໍ່​ກ່ອງ​ຂໍ້ຄວາມ​ໄດ້
-msg_delivery_offline_error	ການ​ສົ່ງ​ອອບລາຍ — ຂໍ້ຄວາມ​ຢູ່​ໃນ​ຄິວ {error}
 msg_queued_until_online	ລໍ​ໃນ​ຄິວ​ຈົນ​ກວ່າ​ຈະ​ອອນລາຍ
 msg_banner_incoming	ສາຍ​ເຂົ້າ · {name}
 msg_banner_calling	ກຳລັງ​ໂທ​ຫາ {name}…

@@ -37,6 +37,8 @@ remove	Xóa
 rename	Đổi tên
 remove_contact	Xóa liên hệ
 remove_contact_body	{name} sẽ không còn trong danh bạ của bạn. Tin nhắn vẫn ở trên thiết bị này.
+block_body	{name} sẽ không thể nhắn tin hoặc gọi cho bạn nữa.
+messages_waiting	Tin nhắn chưa được gửi tới: {n}
 share	Chia sẻ lời mời
 paste	Dán liên kết mời
 paste_body	Dán liên kết ghalbol:// hoặc https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Từ chối
 flip_camera	Đổi camera
 camera_on	Bật camera
 camera_off	Tắt camera
-delivery	Kho chuyển tin
 log	Nhật ký ứng dụng
 key	Khóa riêng tư
 key_body	Nhập mật khẩu ứng dụng bên dưới, rồi hiện khóa. Chỉ làm việc này ở nơi riêng tư.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Bật mở khóa sinh trắc học
 disable_biometric_unlock	Tắt mở khóa sinh trắc học
 secret_help	Cần mật khẩu ứng dụng để xem khóa bí mật. Hãy giữ bản sao lưu cùng mật khẩu.
 nav_language	Ngôn ngữ — ngôn ngữ hiển thị của ứng dụng
-nav_delivery	Kho chuyển tin
 nav_log	Nhật ký ứng dụng — chẩn đoán phiên làm việc
 nav_about	Trạng thái và Giới thiệu
 language_body	Chọn ngôn ngữ cho ứng dụng này. Tên ngôn ngữ gốc cần các phông chữ đi kèm.
@@ -172,8 +172,6 @@ clear	Xóa
 biometric_unlock	Mở khóa sinh trắc học
 biometric_body	Nhập mật khẩu ứng dụng, rồi xác nhận bằng vân tay hoặc khuôn mặt. Mật khẩu của bạn được mã hóa trong Android Keystore; bạn vẫn có thể mở khóa bằng mật khẩu bất cứ lúc nào.
 enable	Bật
-loading_delivery_mailbox	Đang tải hộp thư chuyển tin…
-extending_ttl	Đang gia hạn TTL…
 changing_password	Đang đổi mật khẩu…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Đã xóa trạng thái
 msg_status_saved	Đã lưu trạng thái: {status}
 msg_display_name_cleared	Đã xóa tên hiển thị
 msg_display_name_saved	Đã lưu tên hiển thị — lời mời mới sẽ có tên này
-msg_ttl_extended	Đã gia hạn TTL
 msg_no_log_lines	Chưa có dòng nhật ký nào.
-msg_delivery_mailbox	Hộp thư chuyển tin
-msg_delivery_connected	Đã kết nối: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Hạn mức: {used} / {total} ({percent}%)
-msg_delivery_stored	Tin nhắn đã lưu: {count}
 msg_alternate_path	Đang dùng đường thay thế để kết nối tới GhalBol.
 msg_no_network	Không có mạng — tin nhắn sẽ chờ cho đến khi thiết bị trực tuyến.
 msg_network_blocked_locally	Mạng này có vẻ bị chặn cục bộ (đăng nhập Wi‑Fi hoặc DNS). Tin nhắn sẽ chờ gửi.
 msg_hosts_blocked	Máy chủ GhalBol có vẻ bị chặn trên mạng này. Đang thử đường thay thế nếu có Tor.
-msg_delivery_offline	Chuyển tin đang ngoại tuyến — tin nhắn đang chờ; người kia sẽ nhận được khi hộp thư kết nối lại.
-msg_delivery_offline_error	Chuyển tin đang ngoại tuyến — tin nhắn đang chờ. {error}
 msg_queued_until_online	Chờ đến khi trực tuyến
 msg_banner_incoming	Cuộc gọi đến · {name}
 msg_banner_calling	Đang gọi {name}…

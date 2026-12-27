@@ -33,6 +33,8 @@ remove	ہٹٲوِو
 rename	ناو بدلٲوِو
 remove_contact	رابطہٕ ہٹٲوِو
 remove_contact_body	{name} روزِ نہٕ وۄنۍ تُہنٛدیٚن رابطن منٛز۔ پیغام روزن یتھ ڈیوائسس پؠٹھ۔
+block_body	{name} ہیٚکہِ نہٕ وۄنۍ تُہۍ پیغام سوٗزِتھ یا کال کٔرِتھ۔
+messages_waiting	وُنہِ نہٕ واتۍ مٕتۍ پیغام: {n}
 share	دعوت شیئر کٔرِو
 paste	دعوت لِنک پیسٹ کٔرِو
 paste_body	اکھ ghalbol:// یا https://ghalbol.com/connect/ لِنک پیسٹ کٔرِو۔
@@ -44,7 +46,6 @@ decline	نامنظور
 flip_camera	کیمرہ بدلٲوِو
 camera_on	کیمرہ آن
 camera_off	کیمرہ آف
-delivery	ڈیلیوری سٹوریج
 log	ایپ لاگ
 key	پرائیویٹ کی
 key_body	تلہٕ لیٚکھِو پنُن ایپ پاس ورڈ، پتہٕ ہٲوِو کی۔ یہ کٔرِو صرف کُنہِ پرائیویٹ جایہِ۔
@@ -142,7 +143,6 @@ enable_biometric_unlock	بایومیٹرک ان لاک آن کٔرِو
 disable_biometric_unlock	بایومیٹرک ان لاک آف کٔرِو
 secret_help	راز وُچھنہٕ خٲطرٕ چھُ ایپ پاس ورڈ ضروٗری۔ بیک اپ تھٲوِو پنٕنِس پاس ورڈس سٟتؠ۔
 nav_language	زبان — یتھ ایپ ہٕنٛز ڈسپلے زبان
-nav_delivery	ڈیلیوری سٹوریج
 nav_log	ایپ لاگ — سیشن تشخیص
 nav_about	دستیٲبی تہٕ بابت
 language_body	یتھ ایپ خٲطرٕ زبان ژٲرِو۔ مقٲمی ناو ہاونہٕ خٲطرٕ چھِ ایپس منٛز شٲمِل رسم الخط فونٹ ضروٗری۔
@@ -160,8 +160,6 @@ clear	صاف کٔرِو
 biometric_unlock	بایومیٹرک ان لاک
 biometric_body	پنُن ایپ پاس ورڈ لیٚکھِو، پتہٕ اوٚنٛگجِ نِشانہٕ یا بُتھِ سٟتؠ تصدیق کٔرِو۔ تُہُنٛد پاس ورڈ روزِ Android Keystore منٛز انکرپٹڈ؛ تُہۍ ہیٚکِو ہر وِزِ پاس ورڈ سٟتؠ تہِ ان لاک کٔرِتھ۔
 enable	آن کٔرِو
-loading_delivery_mailbox	ڈیلیوری میل باکس لوڈ گژھان…
-extending_ttl	TTL بڑاونہٕ یِوان…
 changing_password	پاس ورڈ بدلاونہٕ یِوان…
 notify_new_message	نوٚو پیغام
 notify_voice_message	وائس پیغام
@@ -301,19 +299,11 @@ msg_status_cleared	سٹیٹس گوو صاف
 msg_status_saved	سٹیٹس محفوظ: {status}
 msg_display_name_cleared	ڈسپلے ناو گوو صاف
 msg_display_name_saved	ڈسپلے ناو محفوظ — نٔوۍ دعوتن منٛز آسہِ یہ شٲمِل
-msg_ttl_extended	TTL آو بڑاونہٕ
 msg_no_log_lines	وُنی چھےٚ نہٕ کانٛہہ لاگ لائن۔
-msg_delivery_mailbox	ڈیلیوری میل باکس
-msg_delivery_connected	جُڑِتھ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	کوٹا: {used} / {total} ({percent}%)
-msg_delivery_stored	محفوظ پیغام: {count}
 msg_alternate_path	GhalBol تام واتنہٕ خٲطرٕ چھےٚ بیٚیہِ وَتھ ورتاونہٕ یِوان۔
 msg_no_network	نیٹ ورک نہٕ — پیغام روزن قطارِ منٛز یوٚت تام نہٕ ڈیوائس آن لائن گژھِ۔
 msg_network_blocked_locally	یہ نیٹ ورک چھُ مقٲمی طور بلاک باسان (Wi‑Fi لاگ اِن یا DNS)۔ پیغام روزن قطارِ منٛز۔
 msg_hosts_blocked	یتھ نیٹ ورکس پیٹھ چھِ GhalBol سرور بلاک باسان۔ اگر Tor دستیاب آسہِ، بیٚیہِ وَتھ چھےٚ آزماونہٕ یِوان۔
-msg_delivery_offline	ڈیلیوری آف لائن — پیغام قطارِ منٛز؛ میل باکس واتنہٕ پتہٕ میلہِ یہ بیٚیِس شخصس۔
-msg_delivery_offline_error	ڈیلیوری آف لائن — پیغام قطارِ منٛز۔ {error}
 msg_queued_until_online	آن لائن گژھنَس تام قطارِ منٛز
 msg_banner_incoming	اِنکمنگ کال · {name}
 msg_banner_calling	{name} کال لگاونہٕ یِوان…

@@ -38,6 +38,39 @@ impl App {
         }
     }
 
+    /// The ✕ in the field is there while there is something to clear.
+    pub(crate) fn show_search_clear(&self, cx: &mut Cx) {
+        let clear = self.ui.widget(cx, ids!(search_clear));
+        if clear.visible() == self.search.is_empty() {
+            clear.set_visible(cx, !self.search.is_empty());
+        }
+    }
+
+    /// Back to the whole list of chats. False if nothing was searched for, or the list is hidden.
+    pub(crate) fn clear_search(&mut self, cx: &mut Cx) -> bool {
+        let list_shown = self.session.is_some()
+            && !self.ui_locked
+            && !self.only_chat
+            && self.page.is_empty()
+            && self.hub_tab == 0
+            && (self.shell_split || !self.narrow_show_room);
+        if !list_shown || self.ui.text_input(cx, ids!(search_input)).text().is_empty() {
+            return false;
+        }
+        self.ui.text_input(cx, ids!(search_input)).set_text(cx, "");
+        self.ui.view(cx, ids!(roster_list)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+        self.refresh_roster(cx);
+        true
+    }
+
+    /// The list goes out of sight: a field that kept the cursor would open the keyboard again
+    /// each time the list comes back.
+    pub(crate) fn leave_search_field(&self, cx: &mut Cx) {
+        if cx.has_key_focus(self.ui.text_input(cx, ids!(search_input)).area()) {
+            Self::close_keyboard(cx);
+        }
+    }
+
     pub(crate) fn forget_search(&mut self) {
         bg_jobs::forget_search();
         self.message_search = MessageSearch::default();

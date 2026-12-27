@@ -33,6 +33,8 @@ remove	Hapus
 rename	Ganti nama
 remove_contact	Hapus kontak
 remove_contact_body	{name} tidak akan ada lagi di kontak Anda. Pesan tetap ada di perangkat ini.
+block_body	{name} tidak bisa lagi mengirim pesan atau menelepon Anda.
+messages_waiting	Pesan yang belum terkirim: {n}
 share	Bagikan undangan
 paste	Tempel tautan undangan
 paste_body	Tempel tautan ghalbol:// atau https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Tolak
 flip_camera	Balik kamera
 camera_on	Kamera nyala
 camera_off	Kamera mati
-delivery	Penyimpanan pengiriman
 log	Log aplikasi
 key	Kunci pribadi
 key_body	Masukkan kata sandi aplikasi di bawah, lalu tampilkan kuncinya. Lakukan ini hanya di tempat yang privat.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Aktifkan buka kunci biometrik
 disable_biometric_unlock	Nonaktifkan buka kunci biometrik
 secret_help	Kata sandi aplikasi diperlukan untuk melihat rahasia ini. Simpan cadangan bersama kata sandi Anda.
 nav_language	Bahasa — bahasa tampilan aplikasi ini
-nav_delivery	Penyimpanan pengiriman
 nav_log	Log aplikasi — diagnostik sesi
 nav_about	Ketersediaan dan Tentang
 language_body	Pilih bahasa untuk aplikasi ini. Nama asli bahasa memerlukan font aksara yang disertakan.
@@ -160,8 +160,6 @@ clear	Hapus
 biometric_unlock	Buka kunci biometrik
 biometric_body	Masukkan kata sandi aplikasi, lalu konfirmasi dengan sidik jari atau wajah. Kata sandi Anda tetap terenkripsi di Android Keystore; Anda tetap bisa membuka kunci dengan kata sandi kapan saja.
 enable	Aktifkan
-loading_delivery_mailbox	Memuat kotak surat pengiriman…
-extending_ttl	Memperpanjang TTL…
 changing_password	Mengubah kata sandi…
 notify_new_message	Pesan baru
 notify_voice_message	Pesan suara
@@ -301,19 +299,11 @@ msg_status_cleared	Status dihapus
 msg_status_saved	Status disimpan: {status}
 msg_display_name_cleared	Nama tampilan dihapus
 msg_display_name_saved	Nama tampilan disimpan — undangan baru menyertakannya
-msg_ttl_extended	TTL diperpanjang
 msg_no_log_lines	Belum ada baris log.
-msg_delivery_mailbox	Kotak surat pengiriman
-msg_delivery_connected	Terhubung: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kuota: {used} / {total} ({percent}%)
-msg_delivery_stored	Pesan tersimpan: {count}
 msg_alternate_path	Memakai jalur alternatif untuk menjangkau GhalBol.
 msg_no_network	Tidak ada jaringan — pesan tetap dalam antrean sampai perangkat online.
 msg_network_blocked_locally	Jaringan ini tampaknya diblokir secara lokal (login Wi‑Fi atau DNS). Pesan tetap dalam antrean.
 msg_hosts_blocked	Server GhalBol tampaknya diblokir di jaringan ini. Mencoba jalur alternatif jika Tor tersedia.
-msg_delivery_offline	Pengiriman offline — pesan masuk antrean; penerima akan mendapatkannya saat kotak surat dapat dijangkau.
-msg_delivery_offline_error	Pengiriman offline — pesan masuk antrean. {error}
 msg_queued_until_online	Dalam antrean sampai online
 msg_banner_incoming	Panggilan masuk · {name}
 msg_banner_calling	Menelepon {name}…

@@ -96,7 +96,7 @@ impl App {
                     Err("Could not start join.".into())
                 }
             }
-            "rename" | "remove_contact" => match self.contact_sheet_go(cx, &page) {
+            "rename" | "remove_contact" | "block" => match self.contact_sheet_go(cx, &page) {
                 Ok(()) => return,
                 Err(e) => Err(e),
             },
@@ -104,23 +104,7 @@ impl App {
                 let status = self.add_alias.trim().to_string();
                 self.save_availability(&status)
             }
-            "delivery" => {
-                let mid = self.paste.trim();
-                if mid.is_empty() {
-                    // Refresh — reopen paints a fresh summary + quota.
-                    self.open_page(cx, "delivery");
-                    return;
-                }
-                if crate::bg_jobs::start_extend_ttl(mid.to_string()) {
-                    let extending = i18n::tr("extending_ttl");
-                    script_eval!(cx, {
-                        mod.state.sheet_body = #(extending.clone())
-                        ui.sheet_copy.render()
-                    });
-                    self.sync_sheet_body_text(cx, &extending);
-                }
-                return;
-            }
+            "delivery" | "log" => Ok(String::new()),
             "background" => {
                 host::open_background_settings();
                 return;
@@ -129,7 +113,6 @@ impl App {
                 self.missing().open_settings();
                 return;
             }
-            "log" => Ok(String::new()),
             "report" | "problem" => self.send_mail_sheet(cx, &page),
             "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
             "invite" => {
@@ -661,7 +644,7 @@ impl App {
             (tx("download"), tx("open"), tx("save_short"), tx("unknown"));
         let scan_chip = tx("scan");
         let contacts_title = contacts_menu.clone();
-        let (nav_contacts, nav_blocked) = (contacts_menu.clone(), tx("nav_blocked"));
+        let nav_blocked = tx("nav_blocked");
         let (invite_title, show_qr_full) = (tx("invite"), tx("show_qr_invitation"));
         let (copy_invite, copy_key, join_title) =
             (tx("copy_invitation_link"), tx("copy_public_key"), tx("join_someone"));
@@ -684,7 +667,7 @@ impl App {
             tx("secret_help"),
         );
         let (nav_language, nav_delivery, nav_log, nav_about) =
-            (tx("nav_language"), tx("nav_delivery"), tx("nav_log"), tx("nav_about"));
+            (tx("nav_language"), tx("delivery_short"), tx("nav_log"), tx("nav_about"));
         let (trust_text, trust_add, trust_block) =
             (tx("trust_unknown_text"), tx("add_short"), tx("block"));
         let (show_label, back_label, bio_button, delete_label) = (
@@ -767,7 +750,6 @@ impl App {
             ui.join_button.set_text(#(join))
             ui.scan_button.set_text(#(scan_chip))
             ui.scan_file_button.set_text(#(nav_qr_pic))
-            ui.contacts_button.set_text(#(nav_contacts))
             ui.blocked_button.set_text(#(nav_blocked))
             ui.delivery_button.set_text(#(delivery))
             ui.log_button.set_text(#(nav_log))
@@ -860,6 +842,9 @@ impl App {
                 self.hub_history.replace_top(self.hub_snapshot());
             }
             return;
+        }
+        if !self.shell_split {
+            self.leave_search_field(cx);
         }
         let opened_room = if !self.shell_split {
             let was = self.narrow_show_room;
@@ -1223,6 +1208,7 @@ impl App {
         if live != self.search {
             self.search = live;
         }
+        self.show_search_clear(cx);
         let ver = host::contacts_version();
         self.search_in_messages(ver);
         if ver == self.roster_ver && self.roster_query == self.search {
@@ -1240,6 +1226,7 @@ impl App {
             mod.state.roster = []
             true
         });
+        self.show_contacts(cx, &roster);
         self.push_roster_rows(cx, roster);
         script_eval!(cx, { ui.roster_list.render() });
     }
@@ -1418,7 +1405,7 @@ impl App {
                 self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
                 self.save_drafts_soon(cx);
                 self.clear_chat_notice();
-                self.delivery_hint = host::delivery_offline_hint().unwrap_or_default();
+                self.delivery_hint = host::delivery_offline_hint().map(|h| i18n::shown_error(&h)).unwrap_or_default();
                 self.refresh_transcript(cx);
                 self.refresh_call_line(cx);
                 // Own send always lands on the new line (Flutter `force: true`).
@@ -1573,15 +1560,15 @@ impl App {
                 }
             }
         }
-        if let Some(body) = crate::bg_jobs::take_delivery_summary() {
-            if self.page == "delivery" {
-                let body = i18n::shown(&body);
-                script_eval!(cx, {
-                    mod.state.sheet_body = #(body.clone())
-                    ui.sheet_copy.render()
-                });
-                self.sync_sheet_body_text(cx, &body);
-            }
+        if let Some(state) = crate::bg_jobs::take_delivery_state()
+            && self.page == "delivery"
+        {
+            let body = delivery_text(state.connected, Some(state.waiting));
+            script_eval!(cx, {
+                mod.state.sheet_body = #(body.clone())
+                ui.sheet_copy.render()
+            });
+            self.sync_sheet_body_text(cx, &body);
         }
         if let Some(result) = crate::bg_jobs::take_password_change() {
             let msg = match result {
@@ -1594,21 +1581,6 @@ impl App {
                     ui.sheet_copy.render()
                 });
                 self.sync_sheet_body_text(cx, &msg);
-            }
-        }
-        if let Some(result) = crate::bg_jobs::take_extend_ttl() {
-            match result {
-                Ok(_) => self.open_page(cx, "delivery"),
-                Err(e) => {
-                    let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
-                    if self.page == "delivery" {
-                        script_eval!(cx, {
-                            mod.state.sheet_body = #(e.clone())
-                            ui.sheet_copy.render()
-                        });
-                        self.sync_sheet_body_text(cx, &e);
-                    }
-                }
             }
         }
     }

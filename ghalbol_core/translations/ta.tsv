@@ -37,6 +37,8 @@ remove	நீக்கு
 rename	பெயரை மாற்று
 remove_contact	தொடர்பை நீக்கு
 remove_contact_body	{name} இனி உங்கள் தொடர்புகளில் இருக்காது. செய்திகள் இந்தச் சாதனத்தில் இருக்கும்.
+block_body	{name} இனி உங்களுக்குச் செய்தி அனுப்பவோ அழைக்கவோ முடியாது.
+messages_waiting	இன்னும் சென்றடையாத செய்திகள்: {n}
 share	அழைப்பிதழைப் பகிர்
 paste	அழைப்பிதழ் இணைப்பை ஒட்டு
 paste_body	ghalbol:// அல்லது https://ghalbol.com/connect/ இணைப்பை ஒட்டவும்.
@@ -48,7 +50,6 @@ decline	நிராகரி
 flip_camera	கேமராவை மாற்று
 camera_on	கேமரா இயக்கத்தில்
 camera_off	கேமரா அணைப்பில்
-delivery	டெலிவரி சேமிப்பகம்
 log	செயலி பதிவு
 key	தனிப்பட்ட சாவி
 key_body	கீழே உங்கள் செயலி கடவுச்சொல்லை உள்ளிட்டு, பிறகு சாவியைக் காட்டவும். தனிமையான இடத்தில் மட்டும் இதைச் செய்யவும்.
@@ -154,7 +155,6 @@ enable_biometric_unlock	பயோமெட்ரிக் திறப்பை 
 disable_biometric_unlock	பயோமெட்ரிக் திறப்பை முடக்கு
 secret_help	ரகசியத்தைப் பார்க்க செயலி கடவுச்சொல் தேவை. காப்புப்பிரதிகளை உங்கள் கடவுச்சொல்லுடன் வைத்திருங்கள்.
 nav_language	மொழி — இந்தச் செயலியின் காட்சி மொழி
-nav_delivery	டெலிவரி சேமிப்பகம்
 nav_log	செயலி பதிவு — அமர்வுக் கண்டறிதல்கள்
 nav_about	கிடைக்கும் நிலை மற்றும் பற்றி
 language_body	இந்தச் செயலிக்கான மொழியைத் தேர்ந்தெடுக்கவும். தாய்மொழிப் பெயர்களுக்கு உள்ளிணைந்த எழுத்துருக்கள் தேவை.
@@ -172,8 +172,6 @@ clear	அழி
 biometric_unlock	பயோமெட்ரிக் திறப்பு
 biometric_body	உங்கள் செயலி கடவுச்சொல்லை உள்ளிட்டு, கைரேகை அல்லது முகம் மூலம் உறுதிப்படுத்தவும். உங்கள் கடவுச்சொல் Android Keystore-இல் மறையாக்கப்பட்டு இருக்கும்; எப்போது வேண்டுமானாலும் கடவுச்சொல்லாலும் திறக்கலாம்.
 enable	இயக்கு
-loading_delivery_mailbox	டெலிவரி அஞ்சல்பெட்டியை ஏற்றுகிறது…
-extending_ttl	TTL-ஐ நீட்டிக்கிறது…
 changing_password	கடவுச்சொல்லை மாற்றுகிறது…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	நிலை அழிக்கப்பட்டது
 msg_status_saved	நிலை சேமிக்கப்பட்டது: {status}
 msg_display_name_cleared	காட்சிப் பெயர் அழிக்கப்பட்டது
 msg_display_name_saved	காட்சிப் பெயர் சேமிக்கப்பட்டது — புதிய அழைப்பிதழ்களில் அது இருக்கும்
-msg_ttl_extended	TTL நீட்டிக்கப்பட்டது
 msg_no_log_lines	இன்னும் பதிவு வரிகள் இல்லை.
-msg_delivery_mailbox	டெலிவரி அஞ்சல்பெட்டி
-msg_delivery_connected	இணைப்பு: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ஒதுக்கீடு: {used} / {total} ({percent}%)
-msg_delivery_stored	சேமிக்கப்பட்ட செய்திகள்: {count}
 msg_alternate_path	GhalBol-ஐ அடைய மாற்றுப் பாதையைப் பயன்படுத்துகிறது.
 msg_no_network	நெட்வொர்க் இல்லை — சாதனம் ஆன்லைனுக்கு வரும் வரை செய்திகள் வரிசையில் இருக்கும்.
 msg_network_blocked_locally	இந்த நெட்வொர்க் உள்ளூரிலேயே தடுக்கப்பட்டதாகத் தெரிகிறது (Wi‑Fi உள்நுழைவு அல்லது DNS). செய்திகள் வரிசையில் இருக்கும்.
 msg_hosts_blocked	இந்த நெட்வொர்க்கில் GhalBol சர்வர்கள் தடுக்கப்பட்டதாகத் தெரிகிறது. Tor கிடைத்தால் மாற்றுப் பாதையை முயல்கிறது.
-msg_delivery_offline	டெலிவரி ஆஃப்லைனில் — செய்தி வரிசையில் உள்ளது; அஞ்சல்பெட்டியை அடைய முடிந்ததும் பெறுநருக்குக் கிடைக்கும்.
-msg_delivery_offline_error	டெலிவரி ஆஃப்லைனில் — செய்தி வரிசையில் உள்ளது. {error}
 msg_queued_until_online	ஆன்லைன் ஆகும் வரை வரிசையில்
 msg_banner_incoming	உள்வரும் அழைப்பு · {name}
 msg_banner_calling	{name}-ஐ அழைக்கிறது…

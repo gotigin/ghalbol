@@ -33,6 +33,8 @@ remove	ದೆಪ್ಪುಲೆ
 rename	ಪುದರ್ ಬದಲ್ ಮಲ್ಪುಲೆ
 remove_contact	ಸಂಪರ್ಕ ದೆಪ್ಪುಲೆ
 remove_contact_body	{name} ನನ ಇರೆನ ಸಂಪರ್ಕೊಡು ಉಪ್ಪುಜಿ. ಸಂದೇಶೊಲು ಈ ಸಾಧನೊಡೇ ಒರಿಪುಂಡು.
+block_body	{name} ನನ ದುಂಬು ನಿಕ್ಲೆಗ್ ಸಂದೇಶ ಕಡಪುಡಿಯರೆ ಅತ್ತಂಡ ಕಾಲ್ ಮಲ್ಪರೆ ಆಪುಜಿ.
+messages_waiting	ನನಲಾ ಎತ್ತಂದಿ ಸಂದೇಶೊಲು: {n}
 share	ಆಹ್ವಾನ ಶೇರ್ ಮಲ್ಪುಲೆ
 paste	ಆಹ್ವಾನ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ
 paste_body	ghalbol:// ಅತ್ತ್ಂಡ https://ghalbol.com/connect/ ಲಿಂಕ್‌ನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
@@ -44,7 +46,6 @@ decline	ನಿರಾಕರಣೆ
 flip_camera	ಕ್ಯಾಮೆರಾ ಬದಲ್
 camera_on	ಕ್ಯಾಮೆರಾ ಆನ್
 camera_off	ಕ್ಯಾಮೆರಾ ಆಫ್
-delivery	ಡೆಲಿವರಿ ಸಂಗ್ರಹ
 log	ಆ್ಯಪ್ ಲಾಗ್
 key	ಖಾಸಗಿ ಕೀ
 key_body	ತಿರ್ತ್ ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಕೀನ್ ತೋಜಾಲೆ. ಉಂದೆನ್ ಏರ್‌ಲಾ ಇಜ್ಜಂದಿನ ಜಾಗೆಡ್ ಮಾತ್ರ ಮಲ್ಪುಲೆ.
@@ -142,7 +143,6 @@ enable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ�
 disable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆಫ್ ಮಲ್ಪುಲೆ
 secret_help	ರಹಸ್ಯ ಕೀನ್ ತೂಯೆರೆ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಬೋಡು. ಬ್ಯಾಕಪ್‌ಲೆನ್ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್‌ದೊಟ್ಟುಗು ಒರಿಪಾಲೆ.
 nav_language	ಬಾಸೆ — ಈ ಆ್ಯಪ್‌ದ ಬಾಸೆ
-nav_delivery	ಡೆಲಿವರಿ ಸಂಗ್ರಹ
 nav_log	ಆ್ಯಪ್ ಲಾಗ್ — ಸೆಷನ್ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್
 nav_about	ಲಭ್ಯತೆ ಬೊಕ್ಕ ವಿವರ
 language_body	ಈ ಆ್ಯಪ್‌ದ ಬಾಸೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ. ಬಾಸೆಲೆನ ಸ್ಥಳೀಯ ಪುದರ್‌ಲೆಗ್ ಆ್ಯಪ್‌ದೊಟ್ಟುಗು ಬರ್ಪಿನ ಲಿಪಿ ಫಾಂಟ್‌ಲು ಬೋಡು.
@@ -160,8 +160,6 @@ clear	ತೆರಿಪಾಲೆ
 biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್
 biometric_body	ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಬೆರಳಚ್ಚು ಅತ್ತ್ಂಡ ಮೋನೆಡ್ದ್ ಖಚಿತ ಮಲ್ಪುಲೆ. ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ Android Keystore ಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆದ್ ಉಪ್ಪುಂಡು; ಏಪಲಾ ಪಾಸ್‌ವರ್ಡ್‌ಡ್ದ್‌ಲಾ ಅನ್‌ಲಾಕ್ ಮಲ್ಪೊಲಿ.
 enable	ಆನ್ ಮಲ್ಪುಲೆ
-loading_delivery_mailbox	ಡೆಲಿವರಿ ಮೇಲ್‌ಬಾಕ್ಸ್ ಲೋಡ್ ಆವೊಂದುಂಡು…
-extending_ttl	TTL ಎಚ್ಚ ಮಲ್ತೊಂದುಂಡು…
 changing_password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್ ಆವೊಂದುಂಡು…
 notify_new_message	ಪೊಸ ಸಂದೇಶ
 notify_voice_message	ವಾಯ್ಸ್ ಸಂದೇಶ
@@ -301,19 +299,11 @@ msg_status_cleared	ಸ್ಥಿತಿ ತೆರಿಪಾಂಡ್
 msg_status_saved	ಸ್ಥಿತಿ ಸೇವ್ ಆಂಡ್: {status}
 msg_display_name_cleared	ತೋಜುನ ಪುದರ್ ತೆರಿಪಾಂಡ್
 msg_display_name_saved	ತೋಜುನ ಪುದರ್ ಸೇವ್ ಆಂಡ್ — ಪೊಸ ಆಹ್ವಾನೊಲೆಡ್ ಉಂದು ಉಪ್ಪುಂಡು
-msg_ttl_extended	TTL ಎಚ್ಚ ಆಂಡ್
 msg_no_log_lines	ನನಲಾ ಲಾಗ್ ಸಾಲ್‌ಲು ಇಜ್ಜಿ.
-msg_delivery_mailbox	ಡೆಲಿವರಿ ಮೇಲ್‌ಬಾಕ್ಸ್
-msg_delivery_connected	ಸಂಪರ್ಕ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ಕೋಟಾ: {used} / {total} ({percent}%)
-msg_delivery_stored	ಸಂಗ್ರಹ ಆಯಿನ ಸಂದೇಶೊಲು: {count}
 msg_alternate_path	GhalBol ಗ್ ಎತ್ತೆರೆ ಬೇತೆ ದಾರಿ ಉಪಯೋಗ ಮಲ್ತೊಂದುಂಡು.
 msg_no_network	ನೆಟ್‌ವರ್ಕ್ ಇಜ್ಜಿ — ಸಾಧನ ಆನ್‌ಲೈನ್ ಆಪಿನ ಮುಟ್ಟ ಸಂದೇಶೊಲು ಸಾಲ್‌ಡ್ ಉಪ್ಪುಂಡು.
 msg_network_blocked_locally	ಈ ನೆಟ್‌ವರ್ಕ್ ಮುಲ್ಪನೇ ಬ್ಲಾಕ್ ಆತಿಲೆಕ್ಕ ತೋಜುಂಡು (ವೈ-ಫೈ ಲಾಗಿನ್ ಅತ್ತ್ಂಡ DNS). ಸಂದೇಶೊಲು ಸಾಲ್‌ಡ್ ಉಪ್ಪುಂಡು.
 msg_hosts_blocked	ಈ ನೆಟ್‌ವರ್ಕ್‌ಡ್ GhalBol ಸರ್ವರ್‌ಲು ಬ್ಲಾಕ್ ಆತಿಲೆಕ್ಕ ತೋಜುಂಡು. Tor ಲಭ್ಯ ಉಂಡಂಡ ಬೇತೆ ದಾರಿ ಪ್ರಯತ್ನ ಮಲ್ತೊಂದುಂಡು.
-msg_delivery_offline	ಡೆಲಿವರಿ ಆಫ್‌ಲೈನ್ ಉಂಡು — ಸಂದೇಶ ಸಾಲ್‌ಡ್ ಉಂಡು; ಮೇಲ್‌ಬಾಕ್ಸ್ ಎತ್ತುನಗ ಬೇತೆ ವ್ಯಕ್ತಿಗ್ ಎತ್ತುಂಡು.
-msg_delivery_offline_error	ಡೆಲಿವರಿ ಆಫ್‌ಲೈನ್ ಉಂಡು — ಸಂದೇಶ ಸಾಲ್‌ಡ್ ಉಂಡು. {error}
 msg_queued_until_online	ಆನ್‌ಲೈನ್ ಆಪಿನ ಮುಟ್ಟ ಸಾಲ್‌ಡ್ ಉಂಡು
 msg_banner_incoming	ಬರ್ಪಿನ ಕಾಲ್ · {name}
 msg_banner_calling	{name} ಗ್ ಕಾಲ್ ಮಲ್ತೊಂದುಂಡು…

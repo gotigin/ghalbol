@@ -28,6 +28,11 @@ const FIELDS: [(&[LiveId], &[LiveId]); 6] = [
     (ids!(alias_input), ids!(sheet_scroll)),
 ];
 
+/// Pages whose button takes something away; it is red.
+fn takes_away(page: &str) -> bool {
+    matches!(page, "remove_contact" | "block")
+}
+
 impl App {
     fn field_in_use(&self, cx: &mut Cx) -> Option<(Area, Area)> {
         FIELDS.iter().find_map(|(field, page)| {
@@ -69,12 +74,13 @@ impl App {
 
     /// Pages where every row is a choice of its own have no button at the bottom.
     pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
-        let is_list = matches!(self.page.as_str(), "contacts" | "blocked" | "lang" | "copies_kept");
+        let is_list = matches!(self.page.as_str(), "blocked" | "lang" | "copies_kept");
         let nobody = self.page == crate::app_forward::PAGE && !self.forward.as_ref().is_some_and(|f| f.has_people());
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
-        self.ui
-            .widget(cx, ids!(sheet_action))
-            .set_visible(cx, room && !is_list && !nobody);
+        let shown = room && !is_list && !nobody;
+        let stop = takes_away(&self.page);
+        self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, shown && !stop);
+        self.ui.widget(cx, ids!(sheet_stop)).set_visible(cx, shown && stop);
     }
 
     /// After a draw: scroll the page so that the field in use is on it.
@@ -131,7 +137,10 @@ impl App {
 
     /// The person closed the keyboard: a field that kept the cursor would open it again.
     pub(crate) fn release_field(&mut self, cx: &mut Cx) {
-        if self.field_in_use(cx).is_some() {
+        let searching = [ids!(search_input), ids!(people_search)]
+            .iter()
+            .any(|id| cx.has_key_focus(self.ui.text_input(cx, *id).area()));
+        if searching || self.field_in_use(cx).is_some() {
             Self::close_keyboard(cx);
         }
     }

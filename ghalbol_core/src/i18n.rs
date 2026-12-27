@@ -566,9 +566,15 @@ fn log_detail(msg: &str) {
 }
 
 /// A chat preview or call-history line the engine wrote ("Voice message
-/// 0:05", "Missed Voice call") in `lang`. Only `msg_preview_*` / `msg_call_*`
+/// 0:05", "Missed voice call") in `lang`. Only `msg_preview_*` / `msg_call_*`
 /// texts are read: anything else is what a person typed and stays as is.
 pub fn shown_preview(lang: &str, msg: &str) -> String {
+    // Chats from older versions have these with a capital letter.
+    let msg = match msg {
+        "Missed Voice call" => "Missed voice call",
+        "Missed Video call" => "Missed video call",
+        _ => msg,
+    };
     if table_language(lang) == "en" {
         return msg.to_string();
     }

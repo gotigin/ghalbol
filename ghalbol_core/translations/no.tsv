@@ -37,6 +37,8 @@ remove	Fjern
 rename	Gi nytt navn
 remove_contact	Fjern kontakt
 remove_contact_body	{name} er ikke lenger blant kontaktene dine. Meldingene blir på denne enheten.
+block_body	{name} kan ikke lenger sende deg meldinger eller ringe deg.
+messages_waiting	Meldinger som ikke er levert ennå: {n}
 share	Del invitasjon
 paste	Lim inn invitasjonslenke
 paste_body	Lim inn en ghalbol://- eller https://ghalbol.com/connect/-lenke.
@@ -48,7 +50,6 @@ decline	Avvis
 flip_camera	Bytt kamera
 camera_on	Kamera på
 camera_off	Kamera av
-delivery	Leveringslager
 log	Applogg
 key	Privat nøkkel
 key_body	Skriv inn app-passordet nedenfor, og vis deretter nøkkelen. Gjør dette bare der ingen ser deg.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Slå på biometrisk opplåsing
 disable_biometric_unlock	Slå av biometrisk opplåsing
 secret_help	App-passordet kreves for å se hemmeligheten. Oppbevar sikkerhetskopier sammen med passordet.
 nav_language	Språk — visningsspråk for appen
-nav_delivery	Leveringslager
 nav_log	Applogg — diagnostikk for økten
 nav_about	Tilgjengelighet og Om
 language_body	Velg språk for appen. Navn på originalspråket krever de medfølgende skriftene.
@@ -172,8 +172,6 @@ clear	Tøm
 biometric_unlock	Biometrisk opplåsing
 biometric_body	Skriv inn app-passordet, og bekreft deretter med fingeravtrykk eller ansikt. Passordet lagres kryptert i Android Keystore; du kan fortsatt låse opp med passordet når som helst.
 enable	Slå på
-loading_delivery_mailbox	Laster inn leveringspostkassen…
-extending_ttl	Forlenger TTL…
 changing_password	Endrer passord…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Status fjernet
 msg_status_saved	Status lagret: {status}
 msg_display_name_cleared	Visningsnavn fjernet
 msg_display_name_saved	Visningsnavn lagret — nye invitasjoner inneholder det
-msg_ttl_extended	TTL forlenget
 msg_no_log_lines	Ingen logglinjer ennå.
-msg_delivery_mailbox	Leveringspostkasse
-msg_delivery_connected	Tilkoblet: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvote: {used} / {total} ({percent} %)
-msg_delivery_stored	Lagrede meldinger: {count}
 msg_alternate_path	Bruker en alternativ vei for å nå GhalBol.
 msg_no_network	Ikke noe nettverk — meldinger venter i kø til enheten er på nett.
 msg_network_blocked_locally	Dette nettverket ser ut til å være blokkert lokalt (Wi‑Fi-pålogging eller DNS). Meldinger venter i kø.
 msg_hosts_blocked	GhalBols servere ser ut til å være blokkert på dette nettverket. Prøver en alternativ vei hvis Tor er tilgjengelig.
-msg_delivery_offline	Leveringen er frakoblet — meldingen er i kø; mottakeren får den når postkassen kan nås.
-msg_delivery_offline_error	Leveringen er frakoblet — meldingen er i kø. {error}
 msg_queued_until_online	I kø til enheten er på nett
 msg_banner_incoming	Innkommende anrop · {name}
 msg_banner_calling	Ringer {name}…

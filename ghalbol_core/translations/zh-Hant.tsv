@@ -37,6 +37,8 @@ remove	移除
 rename	重新命名
 remove_contact	移除聯絡人
 remove_contact_body	{name} 將不再出現在你的聯絡人中。訊息會保留在這部裝置上。
+block_body	{name} 將無法再傳訊息給你或打電話給你。
+messages_waiting	尚未送達的訊息：{n}
 share	分享邀請
 paste	貼上邀請連結
 paste_body	貼上 ghalbol:// 或 https://ghalbol.com/connect/ 連結。
@@ -48,7 +50,6 @@ decline	拒絕
 flip_camera	切換鏡頭
 camera_on	開啟相機
 camera_off	關閉相機
-delivery	遞送儲存空間
 log	應用程式記錄
 key	私鑰
 key_body	請在下方輸入應用程式密碼，然後顯示私鑰。請只在沒有旁人的地方操作。
@@ -154,7 +155,6 @@ enable_biometric_unlock	啟用生物辨識解鎖
 disable_biometric_unlock	停用生物辨識解鎖
 secret_help	查看私鑰需要應用程式密碼。請將備份和密碼一起保管好。
 nav_language	語言 — 此應用程式的顯示語言
-nav_delivery	遞送儲存空間
 nav_log	應用程式記錄 — 本次工作階段的診斷資訊
 nav_about	上線狀態與關於
 language_body	選擇此應用程式的語言。各語言的原文名稱需要內建的文字字型才能顯示。
@@ -172,8 +172,6 @@ clear	清除
 biometric_unlock	生物辨識解鎖
 biometric_body	輸入應用程式密碼，然後用指紋或臉部確認。你的密碼會加密保存在 Android Keystore 中；你隨時仍可用密碼解鎖。
 enable	啟用
-loading_delivery_mailbox	正在載入遞送信箱…
-extending_ttl	正在延長 TTL…
 changing_password	正在變更密碼…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	已清除狀態
 msg_status_saved	已儲存狀態：{status}
 msg_display_name_cleared	已清除顯示名稱
 msg_display_name_saved	已儲存顯示名稱 — 新的邀請會包含此名稱
-msg_ttl_extended	已延長 TTL
 msg_no_log_lines	還沒有記錄。
-msg_delivery_mailbox	遞送信箱
-msg_delivery_connected	已連線：{connected}
-msg_delivery_url	網址：{url}
-msg_delivery_quota	配額：{used} / {total}（{percent}%）
-msg_delivery_stored	已儲存的訊息：{count}
 msg_alternate_path	正在使用備用路徑連上 GhalBol。
 msg_no_network	沒有網路 — 訊息會在佇列中等候，直到裝置連上網路。
 msg_network_blocked_locally	此網路似乎在本地受到限制（Wi‑Fi 登入或 DNS）。訊息會留在佇列中。
 msg_hosts_blocked	GhalBol 的伺服器在此網路上似乎遭到封鎖。如果 Tor 可用，將嘗試備用路徑。
-msg_delivery_offline	遞送服務離線 — 訊息已排入佇列；信箱恢復連線後對方就會收到。
-msg_delivery_offline_error	遞送服務離線 — 訊息已排入佇列。{error}
 msg_queued_until_online	排隊中，連上網路後傳送
 msg_banner_incoming	來電 · {name}
 msg_banner_calling	正在撥打給 {name}…

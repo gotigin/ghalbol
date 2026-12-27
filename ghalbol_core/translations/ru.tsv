@@ -33,6 +33,8 @@ remove	Удалить
 rename	Переименовать
 remove_contact	Удалить контакт
 remove_contact_body	{name} больше не будет в ваших контактах. Сообщения останутся на этом устройстве.
+block_body	{name} больше не сможет писать вам и звонить.
+messages_waiting	Ещё не доставленные сообщения: {n}
 share	Поделиться приглашением
 paste	Вставить ссылку-приглашение
 paste_body	Вставьте ссылку ghalbol:// или https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Отклонить
 flip_camera	Сменить камеру
 camera_on	Камера вкл.
 camera_off	Камера выкл.
-delivery	Хранилище доставки
 log	Журнал приложения
 key	Закрытый ключ
 key_body	Введите ниже пароль приложения, затем покажите ключ. Делайте это только там, где вас никто не видит.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Включить разблокировку по био�
 disable_biometric_unlock	Отключить разблокировку по биометрии
 secret_help	Чтобы увидеть секретный ключ, нужен пароль приложения. Храните резервные копии вместе с паролем.
 nav_language	Язык — язык интерфейса приложения
-nav_delivery	Хранилище доставки
 nav_log	Журнал приложения — диагностика сеанса
 nav_about	Статус и о приложении
 language_body	Выберите язык приложения. Для названий языков на родной письменности нужны встроенные шрифты.
@@ -160,8 +160,6 @@ clear	Очистить
 biometric_unlock	Разблокировка по биометрии
 biometric_body	Введите пароль приложения, затем подтвердите отпечатком пальца или лицом. Пароль хранится в зашифрованном виде в Android Keystore; разблокировать паролем можно в любой момент.
 enable	Включить
-loading_delivery_mailbox	Загрузка почтового ящика доставки…
-extending_ttl	Продление TTL…
 changing_password	Смена пароля…
 notify_new_message	Новое сообщение
 notify_voice_message	Голосовое сообщение
@@ -301,19 +299,11 @@ msg_status_cleared	Статус очищен
 msg_status_saved	Статус сохранён: {status}
 msg_display_name_cleared	Отображаемое имя очищено
 msg_display_name_saved	Имя сохранено — оно будет в новых приглашениях
-msg_ttl_extended	TTL продлён
 msg_no_log_lines	В журнале пока нет записей.
-msg_delivery_mailbox	Почтовый ящик доставки
-msg_delivery_connected	Подключено: {connected}
-msg_delivery_url	Адрес: {url}
-msg_delivery_quota	Квота: {used} / {total} ({percent}%)
-msg_delivery_stored	Сохранённых сообщений: {count}
 msg_alternate_path	Используется обходной путь для связи с GhalBol.
 msg_no_network	Нет сети — сообщения ждут в очереди, пока устройство не выйдет в сеть.
 msg_network_blocked_locally	Похоже, эта сеть заблокирована локально (вход в Wi‑Fi или DNS). Сообщения ждут в очереди.
 msg_hosts_blocked	Похоже, серверы GhalBol заблокированы в этой сети. Пробуем обходной путь, если доступен Tor.
-msg_delivery_offline	Доставка недоступна — сообщение в очереди; собеседник получит его, когда почтовый ящик станет доступен.
-msg_delivery_offline_error	Доставка недоступна — сообщение в очереди. {error}
 msg_queued_until_online	В очереди до подключения к сети
 msg_banner_incoming	Входящий звонок · {name}
 msg_banner_calling	Вызов: {name}…

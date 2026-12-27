@@ -37,6 +37,8 @@ remove	Neħħi
 rename	Ibdel l-isem
 remove_contact	Neħħi l-kuntatt
 remove_contact_body	{name} ma jibqax fil-kuntatti tiegħek. Il-messaġġi jibqgħu fuq dan l-apparat.
+block_body	{name} ma jkunx jista' aktar jibgħatlek messaġġi jew iċempillek.
+messages_waiting	Messaġġi li għadhom ma waslux: {n}
 share	Aqsam l-istedina
 paste	Waħħal il-link tal-istedina
 paste_body	Waħħal link ghalbol:// jew https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Irrifjuta
 flip_camera	Aqleb il-kamera
 camera_on	Kamera mixgħula
 camera_off	Kamera mitfija
-delivery	Ħażna tal-kunsinna
 log	Reġistru tal-app
 key	Ċavetta privata
 key_body	Daħħal il-password tal-app hawn taħt, imbagħad uri ċ-ċavetta. Agħmel dan biss f'post privat.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Attiva l-ftuħ bil-bijometrika
 disable_biometric_unlock	Itfi l-ftuħ bil-bijometrika
 secret_help	Il-password tal-app hija meħtieġa biex tara s-sigriet. Żomm il-backups flimkien mal-password tiegħek.
 nav_language	Lingwa — il-lingwa tal-app
-nav_delivery	Ħażna tal-kunsinna
 nav_log	Reġistru tal-app — dijanjostika tas-sessjoni
 nav_about	Disponibbiltà u Dwar
 language_body	Agħżel il-lingwa ta' din l-app. L-ismijiet nattivi jeħtieġu t-tipi tal-ittri inklużi.
@@ -172,8 +172,6 @@ clear	Ħassar
 biometric_unlock	Ftuħ bil-bijometrika
 biometric_body	Daħħal il-password tal-app, imbagħad ikkonferma bil-marka tas-saba' jew bil-wiċċ. Il-password tiegħek tibqa' kkriptata f'Android Keystore; xorta tista' tiftaħ bil-password meta trid.
 enable	Attiva
-loading_delivery_mailbox	Qed titgħabba l-kaxxa postali tal-kunsinna…
-extending_ttl	Qed jiġi estiż it-TTL…
 changing_password	Qed tinbidel il-password…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	L-istatus tħassar
 msg_status_saved	Status salvat: {status}
 msg_display_name_cleared	L-isem muri tħassar
 msg_display_name_saved	L-isem muri ġie salvat — l-istediniet ġodda jinkluduh
-msg_ttl_extended	It-TTL ġie estiż
 msg_no_log_lines	Għad m'hemm l-ebda linja fir-reġistru.
-msg_delivery_mailbox	Kaxxa postali tal-kunsinna
-msg_delivery_connected	Konness: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
-msg_delivery_stored	Messaġġi maħżuna: {count}
 msg_alternate_path	Qed tintuża triq alternattiva biex jintlaħaq GhalBol.
 msg_no_network	M'hemmx netwerk — il-messaġġi jibqgħu fil-kju sakemm l-apparat jikkonnettja.
 msg_network_blocked_locally	Dan in-netwerk jidher imblukkat lokalment (dħul fil-Wi‑Fi jew DNS). Il-messaġġi jibqgħu fil-kju.
 msg_hosts_blocked	Is-servers ta' GhalBol jidhru mblukkati fuq dan in-netwerk. Qed tiġi ppruvata triq alternattiva jekk Tor ikun disponibbli.
-msg_delivery_offline	Il-kunsinna mhix konnessa — il-messaġġ tpoġġa fil-kju; il-kuntatt jirċevih meta l-kaxxa postali tkun tista' tintlaħaq.
-msg_delivery_offline_error	Il-kunsinna mhix konnessa — il-messaġġ tpoġġa fil-kju. {error}
 msg_queued_until_online	Fil-kju sakemm jikkonnettja
 msg_banner_incoming	Sejħa dieħla · {name}
 msg_banner_calling	Qed iċċempel lil {name}…

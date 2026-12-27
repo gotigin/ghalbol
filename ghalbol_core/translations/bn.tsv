@@ -33,6 +33,8 @@ remove	সরান
 rename	নাম বদলান
 remove_contact	পরিচিতি সরান
 remove_contact_body	{name} আর আপনার পরিচিতিতে থাকবে না। বার্তাগুলি এই ডিভাইসে থাকবে।
+block_body	{name} আপনাকে আর বার্তা পাঠাতে বা কল করতে পারবেন না।
+messages_waiting	এখনও পৌঁছায়নি এমন বার্তা: {n}
 share	আমন্ত্রণ শেয়ার করুন
 paste	আমন্ত্রণ লিঙ্ক পেস্ট করুন
 paste_body	একটি ghalbol:// বা https://ghalbol.com/connect/ লিঙ্ক পেস্ট করুন।
@@ -44,7 +46,6 @@ decline	প্রত্যাখ্যান
 flip_camera	ক্যামেরা ঘোরান
 camera_on	ক্যামেরা চালু
 camera_off	ক্যামেরা বন্ধ
-delivery	ডেলিভারি স্টোরেজ
 log	অ্যাপ লগ
 key	প্রাইভেট কী
 key_body	নিচে আপনার অ্যাপ পাসওয়ার্ড দিন, তারপর কী দেখুন। শুধু নিরিবিলি জায়গায় এটা করুন।
@@ -142,7 +143,6 @@ enable_biometric_unlock	বায়োমেট্রিক আনলক চা
 disable_biometric_unlock	বায়োমেট্রিক আনলক বন্ধ করুন
 secret_help	গোপন কী দেখতে অ্যাপ পাসওয়ার্ড লাগে। ব্যাকআপ আর পাসওয়ার্ড একসঙ্গে রাখুন।
 nav_language	ভাষা — এই অ্যাপের প্রদর্শনের ভাষা
-nav_delivery	ডেলিভারি স্টোরেজ
 nav_log	অ্যাপ লগ — এই সেশনের ডায়াগনস্টিক্স
 nav_about	উপলভ্যতা ও সম্পর্কে
 language_body	এই অ্যাপের ভাষা বাছুন। নিজস্ব লিপিতে নাম দেখাতে সঙ্গে থাকা ফন্ট লাগে।
@@ -160,8 +160,6 @@ clear	মুছুন
 biometric_unlock	বায়োমেট্রিক আনলক
 biometric_body	আপনার অ্যাপ পাসওয়ার্ড দিন, তারপর আঙুলের ছাপ বা মুখ দিয়ে নিশ্চিত করুন। পাসওয়ার্ড অ্যান্ড্রয়েড কী-স্টোরে এনক্রিপ্ট করা থাকে; যেকোনো সময় পাসওয়ার্ড দিয়েও আনলক করতে পারবেন।
 enable	চালু করুন
-loading_delivery_mailbox	ডেলিভারি মেলবক্স লোড হচ্ছে…
-extending_ttl	TTL বাড়ানো হচ্ছে…
 changing_password	পাসওয়ার্ড বদলানো হচ্ছে…
 notify_new_message	নতুন মেসেজ
 notify_voice_message	ভয়েস মেসেজ
@@ -301,19 +299,11 @@ msg_status_cleared	স্ট্যাটাস মুছে ফেলা হয�
 msg_status_saved	স্ট্যাটাস সেভ হয়েছে: {status}
 msg_display_name_cleared	প্রদর্শিত নাম মুছে ফেলা হয়েছে
 msg_display_name_saved	প্রদর্শিত নাম সেভ হয়েছে — নতুন আমন্ত্রণে এটি থাকবে
-msg_ttl_extended	TTL বাড়ানো হয়েছে
 msg_no_log_lines	এখনও কোনো লগ নেই।
-msg_delivery_mailbox	ডেলিভারি মেলবক্স
-msg_delivery_connected	সংযুক্ত: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	কোটা: {used} / {total} ({percent}%)
-msg_delivery_stored	জমা মেসেজ: {count}
 msg_alternate_path	GhalBol-এ পৌঁছাতে বিকল্প পথ ব্যবহার করা হচ্ছে।
 msg_no_network	নেটওয়ার্ক নেই — ডিভাইস অনলাইন না হওয়া পর্যন্ত মেসেজ সারিতে থাকবে।
 msg_network_blocked_locally	এই নেটওয়ার্ক স্থানীয়ভাবে আটকানো মনে হচ্ছে (ওয়াই-ফাই লগইন বা DNS)। মেসেজ সারিতে থাকবে।
 msg_hosts_blocked	এই নেটওয়ার্কে GhalBol-এর সার্ভার আটকানো মনে হচ্ছে। Tor থাকলে বিকল্প পথে চেষ্টা করা হচ্ছে।
-msg_delivery_offline	ডেলিভারি অফলাইন — মেসেজ সারিতে আছে; মেলবক্সে পৌঁছানো গেলে অন্যজন পাবেন।
-msg_delivery_offline_error	ডেলিভারি অফলাইন — মেসেজ সারিতে আছে। {error}
 msg_queued_until_online	অনলাইন না হওয়া পর্যন্ত সারিতে
 msg_banner_incoming	ইনকামিং কল · {name}
 msg_banner_calling	{name}-কে কল করা হচ্ছে…

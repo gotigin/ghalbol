@@ -37,6 +37,8 @@ remove	हटाओ
 rename	नांव बदळो
 remove_contact	संपर्क हटाओ
 remove_contact_body	{name} अबै थांरै संपर्कां मांय कोनी रैवैला। संदेस इण डिवाइस माथै रैवैला।
+block_body	{name} अबै थानै संदेसा कोनी भेज सकै अर कॉल ई कोनी कर सकै।
+messages_waiting	हाल तांई नीं पूग्या संदेसा: {n}
 share	न्यूतो साझा करो
 paste	न्यूता रो लिंक चिपकाओ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ वाळो लिंक चिपकाओ।
@@ -48,7 +50,6 @@ decline	मना करो
 flip_camera	कैमरो पलटो
 camera_on	कैमरो चालू
 camera_off	कैमरो बंद
-delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	प्राइवेट की
 key_body	नीचै थारो ऐप पासवर्ड भरो, फेर की देखो। ओ काम फगत एकांत जगां मांय करो।
@@ -154,7 +155,6 @@ enable_biometric_unlock	बायोमेट्रिक ताळो चाल
 disable_biometric_unlock	बायोमेट्रिक ताळो बंद करो
 secret_help	गुपत की देखबा सारू ऐप पासवर्ड चाईजै। बैकअप थारै पासवर्ड रै साथै राखो।
 nav_language	भाषा — इण ऐप री दिखाबा री भाषा
-nav_delivery	डिलीवरी स्टोरेज
 nav_log	ऐप लॉग — सेसन री जांच
 nav_about	उपलब्धता अर जाणकारी
 language_body	इण ऐप री भाषा चुणो। मूळ नांवां सारू साथै आयोड़ा लिपि फॉन्ट चाईजै।
@@ -172,8 +172,6 @@ clear	साफ करो
 biometric_unlock	बायोमेट्रिक ताळो
 biometric_body	थारो ऐप पासवर्ड भरो, फेर अंगूठै री छाप या चेहरै सूं पक्को करो। थारो पासवर्ड Android Keystore मांय एन्क्रिप्ट रैवै; थूं कदै भी पासवर्ड सूं ताळो खोल सकै।
 enable	चालू करो
-loading_delivery_mailbox	डिलीवरी मेलबॉक्स खुल रियो है…
-extending_ttl	TTL बधा रिया हां…
 changing_password	पासवर्ड बदल रिया हां…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	स्टेटस हटग्यो
 msg_status_saved	स्टेटस सेव होग्यो: {status}
 msg_display_name_cleared	दिखाबा रो नांव हटग्यो
 msg_display_name_saved	दिखाबा रो नांव सेव होग्यो — नया न्यूता मांय ओ रैवैला
-msg_ttl_extended	TTL बधग्यो
 msg_no_log_lines	हाल तांई कोई लॉग कोनी।
-msg_delivery_mailbox	डिलीवरी मेलबॉक्स
-msg_delivery_connected	जुड़ियोड़ो: {connected}
-msg_delivery_url	पतो: {url}
-msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
-msg_delivery_stored	राख्योड़ा संदेसा: {count}
 msg_alternate_path	GhalBol तांई पूगबा सारू दूजो रस्तो काम मांय ले रिया हां।
 msg_no_network	नेटवर्क कोनी — डिवाइस ऑनलाइन होवै जद तांई संदेसा कतार मांय रैवैला।
 msg_network_blocked_locally	ओ नेटवर्क अठै ई बंद लागै (Wi‑Fi लॉगिन या DNS)। संदेसा कतार मांय रैवैला।
 msg_hosts_blocked	इण नेटवर्क माथै GhalBol रा सर्वर बंद लागै। Tor उपलब्ध होवै तो दूजो रस्तो अजमा रिया हां।
-msg_delivery_offline	डिलीवरी ऑफलाइन — संदेसो कतार मांय है; मेलबॉक्स तांई पूगबा माथै सामलै नै मिल जावैला।
-msg_delivery_offline_error	डिलीवरी ऑफलाइन — संदेसो कतार मांय है। {error}
 msg_queued_until_online	ऑनलाइन होवै जद तांई कतार मांय
 msg_banner_incoming	आवती कॉल · {name}
 msg_banner_calling	{name} नै कॉल कर रिया हां…

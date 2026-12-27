@@ -37,6 +37,8 @@ remove	لرې کړئ
 rename	نوم بدل کړئ
 remove_contact	اړیکه لرې کړئ
 remove_contact_body	{name} به نور ستاسو په اړیکو کې نه وي. پیغامونه په دې وسیله کې پاتې کېږي.
+block_body	{name} نور نه شي کولی تاسو ته پیغام ولېږي یا زنګ ووهي.
+messages_waiting	لا نه رسېدلي پیغامونه: {n}
 share	بلنه شریکه کړئ
 paste	د بلنې لینک پېست کړئ
 paste_body	یو ghalbol:// یا https://ghalbol.com/connect/ لینک پېست کړئ.
@@ -48,7 +50,6 @@ decline	ردول
 flip_camera	کمره واړوئ
 camera_on	کمره روښانه
 camera_off	کمره بنده
-delivery	د رسولو زېرمه
 log	د اپ لاګ
 key	خصوصي کیلي
 key_body	لاندې د اپ پټنوم ولیکئ، بیا کیلي وښایئ. دا کار یوازې په یوه خصوصي ځای کې وکړئ.
@@ -154,7 +155,6 @@ enable_biometric_unlock	د ګوتې نښې خلاصول فعال کړئ
 disable_biometric_unlock	د ګوتې نښې خلاصول غیرفعال کړئ
 secret_help	د پټې کیلي د لیدو لپاره د اپ پټنوم اړین دی. بیک اپونه له پټنوم سره یوځای وساتئ.
 nav_language	ژبه — د دې اپ د ښودنې ژبه
-nav_delivery	د رسولو زېرمه
 nav_log	د اپ لاګ — د دې ناستې تشخیص
 nav_about	شتون او په اړه
 language_body	د دې اپ ژبه وټاکئ. اصلي نومونه د اپ سره راغلو فونټونو ته اړتیا لري.
@@ -172,8 +172,6 @@ clear	پاکول
 biometric_unlock	د ګوتې نښې خلاصول
 biometric_body	د اپ پټنوم ولیکئ، بیا یې د ګوتې نښې یا مخ په واسطه تایید کړئ. ستاسو پټنوم په Android Keystore کې کوډ شوی پاتې کېږي؛ هر وخت کولی شئ په پټنوم هم خلاص یې کړئ.
 enable	فعالول
-loading_delivery_mailbox	د رسولو صندوق راپورته کېږي…
-extending_ttl	د ساتلو موده (TTL) اوږدېږي…
 changing_password	پټنوم بدلېږي…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	حالت پاک شو
 msg_status_saved	حالت خوندي شو: {status}
 msg_display_name_cleared	ښکاره نوم پاک شو
 msg_display_name_saved	ښکاره نوم خوندي شو — نوې بلنې به یې ولري
-msg_ttl_extended	د ساتلو موده (TTL) اوږده شوه
 msg_no_log_lines	تر اوسه په لاګ کې هېڅ کرښه نشته.
-msg_delivery_mailbox	د رسولو صندوق
-msg_delivery_connected	نښلول شوی: {connected}
-msg_delivery_url	پته: {url}
-msg_delivery_quota	برخه: {used} / {total} ({percent}%)
-msg_delivery_stored	خوندي شوي پیغامونه: {count}
 msg_alternate_path	GhalBol ته د رسېدو لپاره بدیله لاره کارول کېږي.
 msg_no_network	شبکه نشته — پیغامونه تر هغه په کتار کې پاتې کېږي چې وسیله آنلاین شي.
 msg_network_blocked_locally	داسې ښکاري چې دا شبکه په محلي توګه بنده ده (د Wi‑Fi ننوتل یا DNS). پیغامونه په کتار کې پاتې کېږي.
 msg_hosts_blocked	داسې ښکاري چې د GhalBol سرورونه په دې شبکه کې بند دي. که Tor شتون ولري، بدیله لاره ازمویل کېږي.
-msg_delivery_offline	رسول آفلاین دي — پیغام په کتار کې دی؛ کله چې د رسولو صندوق ته لاسرسی وشي، بل لوری به یې ترلاسه کړي.
-msg_delivery_offline_error	رسول آفلاین دي — پیغام په کتار کې دی. {error}
 msg_queued_until_online	تر آنلاین کېدو پورې په کتار کې
 msg_banner_incoming	راتلونکی زنګ · {name}
 msg_banner_calling	{name} ته زنګ وهل کېږي…

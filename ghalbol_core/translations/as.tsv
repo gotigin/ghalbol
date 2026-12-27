@@ -33,6 +33,8 @@ remove	আঁতৰাওক
 rename	নাম সলনি কৰক
 remove_contact	যোগাযোগ আঁতৰাওক
 remove_contact_body	{name} আপোনাৰ যোগাযোগত আৰু নাথাকিব। বাৰ্তাবোৰ এই ডিভাইচত থাকিব।
+block_body	{name}-এ আপোনাক আৰু বাৰ্তা পঠিয়াব বা কল কৰিব নোৱাৰিব।
+messages_waiting	এতিয়াও নোপোৱা বাৰ্তা: {n}
 share	আমন্ত্ৰণ শ্বেয়াৰ কৰক
 paste	আমন্ত্ৰণ লিংক পেষ্ট কৰক
 paste_body	এটা ghalbol:// বা https://ghalbol.com/connect/ লিংক পেষ্ট কৰক।
@@ -44,7 +46,6 @@ decline	নাকচ কৰক
 flip_camera	কেমেৰা সলনি কৰক
 camera_on	কেমেৰা অন
 camera_off	কেমেৰা অফ
-delivery	ডেলিভাৰী ষ্ট'ৰেজ
 log	এপ লগ
 key	প্ৰাইভেট কী
 key_body	তলত আপোনাৰ এপ পাছৱৰ্ড দিয়ক, তাৰ পিছত কী চাওক। কেৱল নিৰিবিলি ঠাইত এইটো কৰক।
@@ -142,7 +143,6 @@ enable_biometric_unlock	বায়'মেট্ৰিক আনলক অন �
 disable_biometric_unlock	বায়'মেট্ৰিক আনলক অফ কৰক
 secret_help	গোপন কী চাবলৈ এপ পাছৱৰ্ড লাগে। বেকআপ আৰু পাছৱৰ্ড একেলগে ৰাখক।
 nav_language	ভাষা — এই এপৰ প্ৰদৰ্শনৰ ভাষা
-nav_delivery	ডেলিভাৰী ষ্ট'ৰেজ
 nav_log	এপ লগ — এই ছেছনৰ ডায়গনষ্টিক্স
 nav_about	উপলব্ধতা আৰু বিষয়ে
 language_body	এই এপৰ ভাষা বাছক। নিজা লিপিত নাম দেখুৱাবলৈ লগত থকা ফণ্ট লাগে।
@@ -160,8 +160,6 @@ clear	মচক
 biometric_unlock	বায়'মেট্ৰিক আনলক
 biometric_body	আপোনাৰ এপ পাছৱৰ্ড দিয়ক, তাৰ পিছত আঙুলিৰ ছাপ বা মুখেৰে নিশ্চিত কৰক। পাছৱৰ্ড এণ্ড্ৰইড কী-ষ্ট'ৰত এনক্ৰিপ্ট কৰি ৰখা হয়; যিকোনো সময়তে পাছৱৰ্ডেৰেও আনলক কৰিব পাৰিব।
 enable	অন কৰক
-loading_delivery_mailbox	ডেলিভাৰী মেইলবক্স লোড হৈ আছে…
-extending_ttl	TTL বঢ়োৱা হৈছে…
 changing_password	পাছৱৰ্ড সলনি কৰা হৈছে…
 notify_new_message	নতুন বাৰ্তা
 notify_voice_message	ভইচ বাৰ্তা
@@ -301,19 +299,11 @@ msg_status_cleared	ষ্টেটাছ মচা হ'ল
 msg_status_saved	ষ্টেটাছ সংৰক্ষিত: {status}
 msg_display_name_cleared	প্ৰদৰ্শিত নাম মচা হ'ল
 msg_display_name_saved	প্ৰদৰ্শিত নাম সংৰক্ষিত — নতুন আমন্ত্ৰণত ই থাকিব
-msg_ttl_extended	TTL বঢ়োৱা হ'ল
 msg_no_log_lines	এতিয়ালৈকে কোনো লগ নাই।
-msg_delivery_mailbox	ডেলিভাৰী মেইলবক্স
-msg_delivery_connected	সংযুক্ত: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ক'টা: {used} / {total} ({percent}%)
-msg_delivery_stored	জমা বাৰ্তা: {count}
 msg_alternate_path	GhalBol-লৈ যাবলৈ বিকল্প পথ ব্যৱহাৰ কৰা হৈছে।
 msg_no_network	নেটৱৰ্ক নাই — ডিভাইচ অনলাইন নোহোৱালৈকে বাৰ্তা শাৰীত থাকিব।
 msg_network_blocked_locally	এই নেটৱৰ্ক স্থানীয়ভাৱে বন্ধ কৰা যেন লাগিছে (ৱাই-ফাই লগইন বা DNS)। বাৰ্তা শাৰীত থাকিব।
 msg_hosts_blocked	এই নেটৱৰ্কত GhalBol-ৰ ছাৰ্ভাৰ বন্ধ কৰা যেন লাগিছে। Tor থাকিলে বিকল্প পথেৰে চেষ্টা কৰা হৈছে।
-msg_delivery_offline	ডেলিভাৰী অফলাইন — বাৰ্তা শাৰীত আছে; মেইলবক্সলৈ যাব পৰা হ'লে আনজনে পাব।
-msg_delivery_offline_error	ডেলিভাৰী অফলাইন — বাৰ্তা শাৰীত আছে। {error}
 msg_queued_until_online	অনলাইন নোহোৱালৈকে শাৰীত
 msg_banner_incoming	অহা কল · {name}
 msg_banner_calling	{name}-ক কল কৰা হৈছে…

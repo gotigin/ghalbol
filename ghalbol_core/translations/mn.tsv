@@ -33,6 +33,8 @@ remove	Хасах
 rename	Нэр солих
 remove_contact	Харилцагчийг хасах
 remove_contact_body	{name} таны харилцагчдад байхгүй болно. Мессежүүд энэ төхөөрөмж дээр үлдэнэ.
+block_body	{name} цаашид танд мессеж бичих, залгах боломжгүй болно.
+messages_waiting	Хараахан хүрээгүй мессеж: {n}
 share	Урилга хуваалцах
 paste	Урилгын холбоос буулгах
 paste_body	ghalbol:// эсвэл https://ghalbol.com/connect/ холбоос буулгана уу.
@@ -44,7 +46,6 @@ decline	Татгалзах
 flip_camera	Камер солих
 camera_on	Камер асаалттай
 camera_off	Камер унтраалттай
-delivery	Хүргэлтийн сан
 log	Аппын лог
 key	Хувийн түлхүүр
 key_body	Доор аппын нууц үгээ оруулаад түлхүүрийг харуулна уу. Үүнийг зөвхөн ганцаараа байхдаа хийнэ үү.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Биометр тайлалт асаах
 disable_biometric_unlock	Биометр тайлалт унтраах
 secret_help	Нууц түлхүүрийг харахад аппын нууц үг шаардлагатай. Нөөц хуулбараа нууц үгтэйгээ хамт хадгална уу.
 nav_language	Хэл — аппын дэлгэцийн хэл
-nav_delivery	Хүргэлтийн сан
 nav_log	Аппын лог — сессийн оношлогоо
 nav_about	Төлөв ба аппын тухай
 language_body	Энэ аппын хэлийг сонгоно уу. Хэлний өөрийн нэрийг харуулахад суулгасан фонт хэрэгтэй.
@@ -160,8 +160,6 @@ clear	Арилгах
 biometric_unlock	Биометр тайлалт
 biometric_body	Аппын нууц үгээ оруулаад хурууны хээ эсвэл царайгаар баталгаажуулна уу. Таны нууц үг Android Keystore-д шифрлэгдсэн хэвээр байна; хүссэн үедээ нууц үгээрээ ч тайлж болно.
 enable	Асаах
-loading_delivery_mailbox	Хүргэлтийн шуудангийн хайрцгийг ачаалж байна…
-extending_ttl	TTL сунгаж байна…
 changing_password	Нууц үг сольж байна…
 notify_new_message	Шинэ мессеж
 notify_voice_message	Дуут мессеж
@@ -301,19 +299,11 @@ msg_status_cleared	Төлөв арилгагдлаа
 msg_status_saved	Төлөв хадгалагдлаа: {status}
 msg_display_name_cleared	Харагдах нэр арилгагдлаа
 msg_display_name_saved	Харагдах нэр хадгалагдлаа — шинэ урилгад орно
-msg_ttl_extended	TTL сунгагдлаа
 msg_no_log_lines	Одоогоор логийн бичлэг алга.
-msg_delivery_mailbox	Хүргэлтийн шуудангийн хайрцаг
-msg_delivery_connected	Холбогдсон: {connected}
-msg_delivery_url	Хаяг: {url}
-msg_delivery_quota	Хязгаар: {used} / {total} ({percent}%)
-msg_delivery_stored	Хадгалсан мессеж: {count}
 msg_alternate_path	GhalBol-д хүрэхийн тулд өөр зам ашиглаж байна.
 msg_no_network	Сүлжээ алга — төхөөрөмж сүлжээнд холбогдох хүртэл мессежүүд дараалалд хүлээнэ.
 msg_network_blocked_locally	Энэ сүлжээ дотоодоос хаагдсан бололтой (Wi‑Fi нэвтрэх хуудас эсвэл DNS). Мессежүүд дараалалд хүлээнэ.
 msg_hosts_blocked	Энэ сүлжээнд GhalBol серверүүд хаагдсан бололтой. Tor боломжтой бол өөр замаар оролдож байна.
-msg_delivery_offline	Хүргэлтийн үйлчилгээ холбогдохгүй байна — мессеж дараалалд байна; шуудангийн хайрцаг холбогдоход хүлээн авагч авна.
-msg_delivery_offline_error	Хүргэлтийн үйлчилгээ холбогдохгүй байна — мессеж дараалалд байна. {error}
 msg_queued_until_online	Сүлжээнд холбогдох хүртэл дараалалд
 msg_banner_incoming	Ирж буй дуудлага · {name}
 msg_banner_calling	{name} руу залгаж байна…

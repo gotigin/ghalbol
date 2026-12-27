@@ -33,6 +33,8 @@ remove	Премахни
 rename	Преименувай
 remove_contact	Премахни контакта
 remove_contact_body	{name} вече няма да е в контактите ви. Съобщенията остават на това устройство.
+block_body	{name} вече няма да може да ви пише или да ви се обажда.
+messages_waiting	Още недоставени съобщения: {n}
 share	Сподели покана
 paste	Постави линк за покана
 paste_body	Поставете линк ghalbol:// или https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Откажи
 flip_camera	Смени камерата
 camera_on	Камера вкл.
 camera_off	Камера изкл.
-delivery	Хранилище за доставка
 log	Дневник на приложението
 key	Частен ключ
 key_body	Въведете паролата на приложението по-долу и после покажете ключа. Правете това само там, където никой не ви вижда.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Включи отключване с биометрия
 disable_biometric_unlock	Изключи отключване с биометрия
 secret_help	За да видите тайния ключ, е нужна паролата на приложението. Пазете резервните копия заедно с паролата.
 nav_language	Език — език на интерфейса на приложението
-nav_delivery	Хранилище за доставка
 nav_log	Дневник на приложението — диагностика на сесията
 nav_about	Статус и относно
 language_body	Изберете езика на приложението. За имената на езиците в собствената им писменост са нужни вградените шрифтове.
@@ -160,8 +160,6 @@ clear	Изчисти
 biometric_unlock	Отключване с биометрия
 biometric_body	Въведете паролата на приложението, после потвърдете с пръстов отпечатък или лице. Паролата се пази шифрована в Android Keystore; винаги можете да отключите и с паролата.
 enable	Включи
-loading_delivery_mailbox	Зареждане на пощенската кутия за доставка…
-extending_ttl	Удължаване на TTL…
 changing_password	Смяна на паролата…
 notify_new_message	Ново съобщение
 notify_voice_message	Гласово съобщение
@@ -301,19 +299,11 @@ msg_status_cleared	Статусът е изчистен
 msg_status_saved	Статусът е запазен: {status}
 msg_display_name_cleared	Показваното име е изчистено
 msg_display_name_saved	Името е запазено — новите покани ще го съдържат
-msg_ttl_extended	TTL е удължен
 msg_no_log_lines	В дневника още няма записи.
-msg_delivery_mailbox	Пощенска кутия за доставка
-msg_delivery_connected	Свързано: {connected}
-msg_delivery_url	Адрес: {url}
-msg_delivery_quota	Квота: {used} / {total} ({percent}%)
-msg_delivery_stored	Запазени съобщения: {count}
 msg_alternate_path	Използва се заобиколен път до GhalBol.
 msg_no_network	Няма мрежа — съобщенията чакат на опашка, докато устройството се свърже.
 msg_network_blocked_locally	Тази мрежа изглежда блокирана локално (вход в Wi‑Fi или DNS). Съобщенията чакат на опашка.
 msg_hosts_blocked	Сървърите на GhalBol изглеждат блокирани в тази мрежа. Опитваме заобиколен път, ако е наличен Tor.
-msg_delivery_offline	Доставката е недостъпна — съобщението чака на опашка; другият човек ще го получи, когато пощенската кутия стане достъпна.
-msg_delivery_offline_error	Доставката е недостъпна — съобщението чака на опашка. {error}
 msg_queued_until_online	На опашка до свързване към мрежата
 msg_banner_incoming	Входящо обаждане · {name}
 msg_banner_calling	Обаждане на {name}…

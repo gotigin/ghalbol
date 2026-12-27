@@ -642,18 +642,7 @@
     }
 
     #[test]
-    fn extend_and_fetch_reject_bad_message_ids() {
-        assert!(
-            extend_mailbox_ttl("")
-                .unwrap_err()
-                .contains("not valid")
-        );
-        let long = "m".repeat(129);
-        assert!(
-            extend_mailbox_ttl(&long)
-                .unwrap_err()
-                .contains("not valid")
-        );
+    fn fetch_rejects_bad_message_ids() {
         assert!(
             fetch_attachment(PEER, "")
                 .unwrap_err()

@@ -33,6 +33,8 @@ remove	Noņemt
 rename	Pārdēvēt
 remove_contact	Noņemt kontaktu
 remove_contact_body	{name} vairs nebūs jūsu kontaktos. Ziņas paliek šajā ierīcē.
+block_body	{name} vairs nevarēs jums rakstīt vai zvanīt.
+messages_waiting	Vēl nepiegādātās ziņas: {n}
 share	Kopīgot uzaicinājumu
 paste	Ielīmēt uzaicinājuma saiti
 paste_body	Ielīmējiet ghalbol:// vai https://ghalbol.com/connect/ saiti.
@@ -44,7 +46,6 @@ decline	Noraidīt
 flip_camera	Apgriezt kameru
 camera_on	Kamera ieslēgta
 camera_off	Kamera izslēgta
-delivery	Piegādes krātuve
 log	Lietotnes žurnāls
 key	Privātā atslēga
 key_body	Ievadiet lietotnes paroli zemāk un pēc tam parādiet atslēgu. Dariet to tikai privātā vietā.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Ieslēgt biometrisko atbloķēšanu
 disable_biometric_unlock	Izslēgt biometrisko atbloķēšanu
 secret_help	Lai skatītu noslēpumu, vajadzīga lietotnes parole. Glabājiet rezerves kopijas kopā ar paroli.
 nav_language	Valoda — šīs lietotnes saskarnes valoda
-nav_delivery	Piegādes krātuve
 nav_log	Lietotnes žurnāls — sesijas diagnostika
 nav_about	Pieejamība un par lietotni
 language_body	Izvēlieties šīs lietotnes valodu. Valodu nosaukumiem oriģinālrakstībā vajadzīgi iekļautie fonti.
@@ -160,8 +160,6 @@ clear	Notīrīt
 biometric_unlock	Biometriskā atbloķēšana
 biometric_body	Ievadiet lietotnes paroli un apstipriniet ar pirksta nospiedumu vai seju. Jūsu parole paliek šifrēta Android Keystore; ar paroli joprojām varat atbloķēt jebkurā laikā.
 enable	Ieslēgt
-loading_delivery_mailbox	Ielādē piegādes pastkastīti…
-extending_ttl	Pagarina TTL…
 changing_password	Maina paroli…
 notify_new_message	Jauna ziņa
 notify_voice_message	Balss ziņa
@@ -301,19 +299,11 @@ msg_status_cleared	Statuss notīrīts
 msg_status_saved	Statuss saglabāts: {status}
 msg_display_name_cleared	Parādāmais vārds notīrīts
 msg_display_name_saved	Parādāmais vārds saglabāts — jaunie uzaicinājumi to ietvers
-msg_ttl_extended	TTL pagarināts
 msg_no_log_lines	Žurnālā vēl nav ierakstu.
-msg_delivery_mailbox	Piegādes pastkastīte
-msg_delivery_connected	Savienots: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvota: {used} / {total} ({percent}%)
-msg_delivery_stored	Saglabātās ziņas: {count}
 msg_alternate_path	GhalBol tiek sasniegts pa alternatīvu ceļu.
 msg_no_network	Nav tīkla — ziņas gaida rindā, līdz ierīce būs tiešsaistē.
 msg_network_blocked_locally	Šķiet, ka šis tīkls ir bloķēts lokāli (Wi‑Fi pieteikšanās vai DNS). Ziņas gaida rindā.
 msg_hosts_blocked	Šķiet, ka GhalBol serveri šajā tīklā ir bloķēti. Tiek mēģināts alternatīvs ceļš, ja ir pieejams Tor.
-msg_delivery_offline	Piegāde bezsaistē — ziņa ir rindā; adresāts to saņems, kad pastkastīte būs sasniedzama.
-msg_delivery_offline_error	Piegāde bezsaistē — ziņa ir rindā. {error}
 msg_queued_until_online	Rindā, līdz būs tiešsaiste
 msg_banner_incoming	Ienākošais zvans · {name}
 msg_banner_calling	Zvana kontaktam {name}…

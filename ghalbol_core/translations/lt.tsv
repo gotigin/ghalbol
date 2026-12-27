@@ -33,6 +33,8 @@ remove	Pašalinti
 rename	Pervadinti
 remove_contact	Pašalinti kontaktą
 remove_contact_body	{name} nebebus jūsų kontaktuose. Žinutės lieka šiame įrenginyje.
+block_body	{name} nebegalės jums rašyti ar skambinti.
+messages_waiting	Dar nepristatytos žinutės: {n}
 share	Bendrinti pakvietimą
 paste	Įklijuoti pakvietimo nuorodą
 paste_body	Įklijuokite ghalbol:// arba https://ghalbol.com/connect/ nuorodą.
@@ -44,7 +46,6 @@ decline	Atmesti
 flip_camera	Apversti kamerą
 camera_on	Kamera įjungta
 camera_off	Kamera išjungta
-delivery	Pristatymo saugykla
 log	Programos žurnalas
 key	Privatusis raktas
 key_body	Žemiau įveskite programos slaptažodį, tada parodykite raktą. Darykite tai tik privačioje vietoje.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Įjungti biometrinį atrakinimą
 disable_biometric_unlock	Išjungti biometrinį atrakinimą
 secret_help	Norint peržiūrėti slaptą raktą, reikia programos slaptažodžio. Atsargines kopijas laikykite kartu su slaptažodžiu.
 nav_language	Kalba — šios programos rodymo kalba
-nav_delivery	Pristatymo saugykla
 nav_log	Programos žurnalas — seanso diagnostika
 nav_about	Pasiekiamumas ir Apie
 language_body	Pasirinkite šios programos kalbą. Kalbų pavadinimams originalo rašmenimis reikia kartu pateiktų šriftų.
@@ -160,8 +160,6 @@ clear	Išvalyti
 biometric_unlock	Biometrinis atrakinimas
 biometric_body	Įveskite programos slaptažodį, tada patvirtinkite piršto atspaudu arba veidu. Jūsų slaptažodis lieka užšifruotas Android Keystore; atrakinti slaptažodžiu galite bet kada.
 enable	Įjungti
-loading_delivery_mailbox	Įkeliama pristatymo pašto dėžutė…
-extending_ttl	Pratęsiamas TTL…
 changing_password	Keičiamas slaptažodis…
 notify_new_message	Nauja žinutė
 notify_voice_message	Balso žinutė
@@ -301,19 +299,11 @@ msg_status_cleared	Būsena išvalyta
 msg_status_saved	Būsena išsaugota: {status}
 msg_display_name_cleared	Rodomas vardas išvalytas
 msg_display_name_saved	Rodomas vardas išsaugotas — jis bus naujuose pakvietimuose
-msg_ttl_extended	TTL pratęstas
 msg_no_log_lines	Žurnalo įrašų dar nėra.
-msg_delivery_mailbox	Pristatymo pašto dėžutė
-msg_delivery_connected	Prisijungta: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvota: {used} / {total} ({percent} %)
-msg_delivery_stored	Saugomos žinutės: {count}
 msg_alternate_path	GhalBol pasiekiamas alternatyviu keliu.
 msg_no_network	Nėra tinklo — žinutės lieka eilėje, kol įrenginys prisijungs prie interneto.
 msg_network_blocked_locally	Panašu, kad šis tinklas užblokuotas vietoje (Wi‑Fi prisijungimas arba DNS). Žinutės lieka eilėje.
 msg_hosts_blocked	Panašu, kad GhalBol serveriai šiame tinkle užblokuoti. Jei Tor pasiekiamas, bandomas alternatyvus kelias.
-msg_delivery_offline	Pristatymas neprisijungęs — žinutė eilėje; gavėjas ją gaus, kai pašto dėžutė bus pasiekiama.
-msg_delivery_offline_error	Pristatymas neprisijungęs — žinutė eilėje. {error}
 msg_queued_until_online	Eilėje, kol atsiras ryšys
 msg_banner_incoming	Gaunamas skambutis · {name}
 msg_banner_calling	Skambinama: {name}…

@@ -37,6 +37,8 @@ remove	Esory
 rename	Hanova anarana
 remove_contact	Esory ny mpifandray
 remove_contact_body	Tsy ho ao amin'ny mpifandray aminao intsony i {name}. Mijanona ato amin'ity fitaovana ity ny hafatra.
+block_body	Tsy afaka mandefa hafatra na miantso anao intsony i {name}.
+messages_waiting	Hafatra mbola tsy tonga: {n}
 share	Zarao ny fanasana
 paste	Apetaho ny rohy fanasana
 paste_body	Apetaho rohy ghalbol:// na https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Lavo
 flip_camera	Avadiho ny fakan-tsary
 camera_on	Mandeha ny fakan-tsary
 camera_off	Maty ny fakan-tsary
-delivery	Fitahirizana fandefasana
 log	Diarin'ny app
 key	Lakile manokana
 key_body	Ampidiro eo ambany ny teny miafin'ny app, dia asehoy ny lakile. Ataovy any amin'ny toerana mitokana ihany izany.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Alefaso ny fanokafana amin'ny dian-tanana na tarehy
 disable_biometric_unlock	Ajanony ny fanokafana amin'ny dian-tanana na tarehy
 secret_help	Ilaina ny teny miafin'ny app hijerena ny tsiambaratelo. Tazomy miaraka amin'ny teny miafinao ny tahiry.
 nav_language	Fiteny — ny fiteny asehon'ity app ity
-nav_delivery	Fitahirizana fandefasana
 nav_log	Diarin'ny app — fitiliana ny fotoana ankehitriny
 nav_about	Fahafahana sy Momba
 language_body	Safidio ny fitenin'ity app ity. Mila ny endri-tsoratra natao ho an'ny soratra tsirairay ny anarana amin'ny fiteny tany am-boalohany.
@@ -172,8 +172,6 @@ clear	Fafao
 biometric_unlock	Fanokafana amin'ny dian-tanana na tarehy
 biometric_body	Ampidiro ny teny miafin'ny app, dia hamafiso amin'ny dian-tanana na tarehy. Voaaro ao amin'ny Android Keystore ny teny miafinao; mbola afaka manokatra amin'ny teny miafinao foana ianao.
 enable	Alefaso
-loading_delivery_mailbox	Mampiditra ny boaty fandefasana…
-extending_ttl	Manitatra ny TTL…
 changing_password	Manova ny teny miafina…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Voafafa ny sata
 msg_status_saved	Voatahiry ny sata: {status}
 msg_display_name_cleared	Voafafa ny anarana aseho
 msg_display_name_saved	Voatahiry ny anarana aseho — ho ao amin'ny fanasana vaovao izany
-msg_ttl_extended	Nitarina ny TTL
 msg_no_log_lines	Mbola tsy misy diary.
-msg_delivery_mailbox	Boaty fandefasana
-msg_delivery_connected	Mifandray: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Fetra: {used} / {total} ({percent}%)
-msg_delivery_stored	Hafatra voatahiry: {count}
 msg_alternate_path	Mampiasa lalana hafa hahatongavana amin'ny GhalBol.
 msg_no_network	Tsy misy tambajotra — miandry ny hafatra mandra-pifandray amin'ny internet ny fitaovana.
 msg_network_blocked_locally	Toa voasakana eto an-toerana ity tambajotra ity (fidirana Wi‑Fi na DNS). Miandry ny hafatra.
 msg_hosts_blocked	Toa voasakana amin'ity tambajotra ity ny mpizara GhalBol. Manandrana lalana hafa raha misy Tor.
-msg_delivery_offline	Tsy mandeha ny fandefasana — miandry ny hafatra; ho azon'ilay olona izany rehefa tratra ny boaty.
-msg_delivery_offline_error	Tsy mandeha ny fandefasana — miandry ny hafatra. {error}
 msg_queued_until_online	Miandry ny internet
 msg_banner_incoming	Antso miditra · {name}
 msg_banner_calling	Miantso an'i {name}…

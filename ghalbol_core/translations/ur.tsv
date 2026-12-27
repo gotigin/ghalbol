@@ -33,6 +33,8 @@ remove	ہٹائیں
 rename	نام بدلیں
 remove_contact	رابطہ ہٹائیں
 remove_contact_body	{name} اب آپ کے رابطوں میں نہیں رہے گا۔ پیغامات اس ڈیوائس پر رہیں گے۔
+block_body	{name} اب آپ کو پیغام نہیں بھیج سکیں گے اور نہ کال کر سکیں گے۔
+messages_waiting	ابھی تک نہ پہنچے پیغامات: {n}
 share	دعوت نامہ شیئر کریں
 paste	دعوت کا لنک پیسٹ کریں
 paste_body	ghalbol:// یا https://ghalbol.com/connect/ لنک پیسٹ کریں۔
@@ -44,7 +46,6 @@ decline	مسترد کریں
 flip_camera	کیمرا بدلیں
 camera_on	کیمرا آن
 camera_off	کیمرا آف
-delivery	ڈیلیوری اسٹوریج
 log	ایپ لاگ
 key	نجی کلید
 key_body	نیچے اپنا ایپ پاس ورڈ لکھیں، پھر کلید دکھائیں۔ یہ صرف کسی تنہا جگہ پر کریں۔
@@ -142,7 +143,6 @@ enable_biometric_unlock	بایومیٹرک ان لاک آن کریں
 disable_biometric_unlock	بایومیٹرک ان لاک بند کریں
 secret_help	خفیہ کلید دیکھنے کے لیے ایپ پاس ورڈ ضروری ہے۔ بیک اپ اپنے پاس ورڈ کے ساتھ رکھیں۔
 nav_language	زبان — اس ایپ کی ڈسپلے زبان
-nav_delivery	ڈیلیوری اسٹوریج
 nav_log	ایپ لاگ — سیشن کی جانچ کی معلومات
 nav_about	دستیابی اور تعارف
 language_body	اس ایپ کی زبان منتخب کریں۔ مقامی نام دکھانے کے لیے ساتھ آنے والے رسم الخط کے فونٹس درکار ہیں۔
@@ -160,8 +160,6 @@ clear	صاف کریں
 biometric_unlock	بایومیٹرک ان لاک
 biometric_body	اپنا ایپ پاس ورڈ لکھیں، پھر فنگر پرنٹ یا چہرے سے تصدیق کریں۔ آپ کا پاس ورڈ Android Keystore میں انکرپٹڈ رہتا ہے؛ آپ کسی بھی وقت پاس ورڈ سے بھی ان لاک کر سکتے ہیں۔
 enable	آن کریں
-loading_delivery_mailbox	ڈیلیوری میل باکس لوڈ ہو رہا ہے…
-extending_ttl	TTL بڑھایا جا رہا ہے…
 changing_password	پاس ورڈ بدلا جا رہا ہے…
 notify_new_message	نیا پیغام
 notify_voice_message	صوتی پیغام
@@ -301,19 +299,11 @@ msg_status_cleared	اسٹیٹس صاف کر دیا
 msg_status_saved	اسٹیٹس محفوظ ہو گیا: {status}
 msg_display_name_cleared	ڈسپلے نام صاف کر دیا
 msg_display_name_saved	ڈسپلے نام محفوظ ہو گیا — نئے دعوت ناموں میں یہ شامل ہوگا
-msg_ttl_extended	TTL بڑھا دیا گیا
 msg_no_log_lines	ابھی کوئی لاگ نہیں۔
-msg_delivery_mailbox	ڈیلیوری میل باکس
-msg_delivery_connected	جڑا ہوا: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	حد: {used} / {total} ({percent}%)
-msg_delivery_stored	محفوظ پیغامات: {count}
 msg_alternate_path	GhalBol تک پہنچنے کے لیے متبادل راستہ استعمال ہو رہا ہے۔
 msg_no_network	نیٹ ورک نہیں — ڈیوائس آن لائن ہونے تک پیغامات قطار میں رہیں گے۔
 msg_network_blocked_locally	یہ نیٹ ورک مقامی طور پر بلاک لگتا ہے (Wi‑Fi لاگ اِن یا DNS)۔ پیغامات قطار میں رہیں گے۔
 msg_hosts_blocked	اس نیٹ ورک پر GhalBol سرورز بلاک لگتے ہیں۔ Tor دستیاب ہو تو متبادل راستہ آزمایا جا رہا ہے۔
-msg_delivery_offline	ڈیلیوری آف لائن — پیغام قطار میں ہے؛ میل باکس تک رسائی ہونے پر دوسرے شخص کو مل جائے گا۔
-msg_delivery_offline_error	ڈیلیوری آف لائن — پیغام قطار میں ہے۔ {error}
 msg_queued_until_online	آن لائن ہونے تک قطار میں
 msg_banner_incoming	آنے والی کال · {name}
 msg_banner_calling	{name} کو کال کی جا رہی ہے…

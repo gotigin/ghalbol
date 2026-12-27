@@ -33,6 +33,8 @@ remove	Tynnu
 rename	Ailenwi
 remove_contact	Tynnu'r cyswllt
 remove_contact_body	Ni fydd {name} yn eich cysylltiadau mwyach. Bydd y negeseuon yn aros ar y ddyfais hon.
+block_body	Ni all {name} anfon negeseuon atoch na'ch ffonio mwyach.
+messages_waiting	Negeseuon heb gyrraedd eto: {n}
 share	Rhannu gwahoddiad
 paste	Gludo dolen gwahoddiad
 paste_body	Gludwch ddolen ghalbol:// neu https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Gwrthod
 flip_camera	Troi'r camera
 camera_on	Camera ymlaen
 camera_off	Camera i ffwrdd
-delivery	Storfa ddanfon
 log	Log yr ap
 key	Allwedd breifat
 key_body	Rhowch gyfrinair yr ap isod, yna dangoswch yr allwedd. Gwnewch hyn mewn lle preifat yn unig.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Galluogi datgloi biometrig
 disable_biometric_unlock	Analluogi datgloi biometrig
 secret_help	Mae angen cyfrinair yr ap i weld y gyfrinach. Cadwch gopïau wrth gefn gyda'ch cyfrinair.
 nav_language	Iaith — iaith dangos yr ap hwn
-nav_delivery	Storfa ddanfon
 nav_log	Log yr ap — diagnosteg y sesiwn
 nav_about	Argaeledd ac Ynghylch
 language_body	Dewiswch iaith yr ap hwn. Mae enwau brodorol angen y ffontiau sgript sydd wedi'u cynnwys.
@@ -160,8 +160,6 @@ clear	Clirio
 biometric_unlock	Datgloi biometrig
 biometric_body	Rhowch gyfrinair yr ap, yna cadarnhewch ag olion bysedd neu wyneb. Mae eich cyfrinair yn aros wedi'i amgryptio yn Android Keystore; gallwch ddatgloi â'ch cyfrinair unrhyw bryd o hyd.
 enable	Galluogi
-loading_delivery_mailbox	Yn llwytho'r blwch post danfon…
-extending_ttl	Yn ymestyn y TTL…
 changing_password	Yn newid y cyfrinair…
 notify_new_message	Neges newydd
 notify_voice_message	Neges llais
@@ -301,19 +299,11 @@ msg_status_cleared	Statws wedi'i glirio
 msg_status_saved	Statws wedi'i gadw: {status}
 msg_display_name_cleared	Enw dangos wedi'i glirio
 msg_display_name_saved	Enw dangos wedi'i gadw — bydd gwahoddiadau newydd yn ei gynnwys
-msg_ttl_extended	TTL wedi'i ymestyn
 msg_no_log_lines	Dim llinellau log eto.
-msg_delivery_mailbox	Blwch post danfon
-msg_delivery_connected	Wedi cysylltu: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Cwota: {used} / {total} ({percent}%)
-msg_delivery_stored	Negeseuon wedi'u storio: {count}
 msg_alternate_path	Yn defnyddio llwybr arall i gyrraedd GhalBol.
 msg_no_network	Dim rhwydwaith — mae negeseuon yn aros yn y ciw nes bod y ddyfais ar-lein.
 msg_network_blocked_locally	Mae'n edrych fel bod y rhwydwaith hwn wedi'i rwystro'n lleol (mewngofnodi Wi‑Fi neu DNS). Mae negeseuon yn aros yn y ciw.
 msg_hosts_blocked	Mae'n edrych fel bod gweinyddion GhalBol wedi'u rhwystro ar y rhwydwaith hwn. Yn rhoi cynnig ar lwybr arall os yw Tor ar gael.
-msg_delivery_offline	Danfon all-lein — neges yn y ciw; bydd y person arall yn ei chael pan fydd y blwch post ar gael.
-msg_delivery_offline_error	Danfon all-lein — neges yn y ciw. {error}
 msg_queued_until_online	Yn y ciw nes bod ar-lein
 msg_banner_incoming	Galwad i mewn · {name}
 msg_banner_calling	Yn galw {name}…

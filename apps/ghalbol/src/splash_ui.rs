@@ -421,9 +421,18 @@ script_mod! {
                                     flow: Down
                                     spacing: 10
                                     update_button := HubDestBtn{ text: "" visible: false }
-                                    search_input := Field{
-                                        empty_text: "Search contacts…"
+                                    View{
                                         width: Fill
+                                        height: Fit
+                                        flow: Overlay
+                                        align: Align{x: 1.0 y: 0.5}
+                                        search_input := Field{
+                                            empty_text: "Search…"
+                                            width: Fill
+                                            padding: Inset{left: 16. right: 48. top: 13. bottom: 13.}
+                                        }
+                                        // Only while something is written (`show_search_clear`).
+                                        search_clear := ClearBtn{ visible: false }
                                     }
                                     // Which chats the list shows (`app_chat_list.rs`).
                                     roster_filters := HScroll{
@@ -1662,8 +1671,32 @@ script_mod! {
                                     draw_text.color: look.ink
                                     draw_text.text_style.font_size: 24
                                 }
-                                contacts_button := HubDestBtn{ text: "Contacts" }
                                 add_contact_button := HubDestBtn{ text: "Add contact" }
+                                contacts_list := View{
+                                    width: Fill
+                                    height: Fit
+                                    flow: Down
+                                    spacing: 10
+                                    on_render: ||{
+                                        // Without any child the names drawn before would stay.
+                                        if state.contacts.len() == 0 {
+                                            Selectable{
+                                                width: Fill
+                                                text: state.contacts_none
+                                                draw_text.color: look.soft
+                                            }
+                                        }
+                                        for i, row in state.contacts {
+                                            PersonBtn{
+                                                text: row.name
+                                                on_click: ||{
+                                                    mod.state.person = row.pk
+                                                    mod.state.person_gen = mod.state.person_gen + 1
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                                 blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
                             }
                             }
@@ -1906,8 +1939,8 @@ script_mod! {
                                             text: state.sheet_body
                                             draw_text.color: look.soft
                                         }
-                                    // One button a person: the name opens the chat; with an
-                                    // action the name stands beside the button for it.
+                                    // The name stands beside the button for the action, or is
+                                    // itself the button that chooses the person.
                                     for i, row in state.people {
                                         if state.people_action == "choose"
                                             MenuRow{
@@ -1916,17 +1949,6 @@ script_mod! {
                                                 draw_text.max_lines: 1
                                                 draw_bg.color: if row.on { look.mine } else { look.card }
                                                 draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
-                                                text: row.name
-                                                on_click: ||{
-                                                    mod.state.person = row.pk
-                                                    mod.state.person_gen = mod.state.person_gen + 1
-                                                }
-                                            }
-                                        else if state.people_action == ""
-                                            Quiet{
-                                                width: Fill
-                                                align: Align{x: 0 y: 0.5}
-                                                label_walk: Walk{width: Fill, height: Fit}
                                                 text: row.name
                                                 on_click: ||{
                                                     mod.state.person = row.pk
@@ -2123,6 +2145,8 @@ script_mod! {
                             }
                         }
                         sheet_action := StackPrimaryBtn{ text: "Save" }
+                        // In its place where the button takes something away (`takes_away`).
+                        sheet_stop := StackStopBtn{ text: "" visible: false }
                         no_copy_button := StackSecondaryBtn{ text: "" visible: false }
                         }
                     }

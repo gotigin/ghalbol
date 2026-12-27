@@ -33,6 +33,8 @@ remove	هٽايو
 rename	نالو بدلايو
 remove_contact	رابطو هٽايو
 remove_contact_body	{name} هاڻي توهان جي رابطن ۾ نه رهندو. پيغام هن ڊوائيس تي رهندا.
+block_body	{name} هاڻي اوهان کي پيغام موڪلي يا ڪال ڪري نه سگهندو.
+messages_waiting	اڃا نه پهتل پيغام: {n}
 share	دعوت شيئر ڪريو
 paste	دعوت جي لنڪ پيسٽ ڪريو
 paste_body	ghalbol:// يا https://ghalbol.com/connect/ لنڪ پيسٽ ڪريو.
@@ -44,7 +46,6 @@ decline	رد ڪريو
 flip_camera	ڪئميرا بدلايو
 camera_on	ڪئميرا آن
 camera_off	ڪئميرا آف
-delivery	پهچ جو اسٽوريج
 log	ايپ لاگ
 key	نجي چاٻي
 key_body	هيٺ پنهنجو ايپ پاسورڊ لکو، پوءِ چاٻي ڏيکاريو. اهو رڳو اڪيلائي ۾ ڪريو.
@@ -142,7 +143,6 @@ enable_biometric_unlock	بائيوميٽرڪ ان لاڪ آن ڪريو
 disable_biometric_unlock	بائيوميٽرڪ ان لاڪ بند ڪريو
 secret_help	ڳجهي چاٻي ڏسڻ لاءِ ايپ پاسورڊ ضروري آهي. بيڪ اپ پنهنجي پاسورڊ سان گڏ رکو.
 nav_language	ٻولي — هن ايپ جي ڏيکاءَ واري ٻولي
-nav_delivery	پهچ جو اسٽوريج
 nav_log	ايپ لاگ — سيشن جي جاچ جي معلومات
 nav_about	دستيابي ۽ بابت
 language_body	هن ايپ جي ٻولي چونڊيو. مقامي نالا ڏيکارڻ لاءِ ايپ سان آيل لپي جا فونٽ گهربل آهن.
@@ -160,8 +160,6 @@ clear	صاف ڪريو
 biometric_unlock	بائيوميٽرڪ ان لاڪ
 biometric_body	پنهنجو ايپ پاسورڊ لکو، پوءِ آڱر جي نشان يا چهري سان تصديق ڪريو. اوهان جو پاسورڊ Android Keystore ۾ انڪرپٽ ٿيل رهي ٿو؛ اوهان ڪنهن به وقت پاسورڊ سان به ان لاڪ ڪري سگهو ٿا.
 enable	آن ڪريو
-loading_delivery_mailbox	پهچ جو ميل باڪس لوڊ ٿي رهيو آهي…
-extending_ttl	TTL وڌايو پيو وڃي…
 changing_password	پاسورڊ بدلايو پيو وڃي…
 notify_new_message	نئون پيغام
 notify_voice_message	آواز پيغام
@@ -301,19 +299,11 @@ msg_status_cleared	اسٽيٽس صاف ڪيو ويو
 msg_status_saved	اسٽيٽس محفوظ ٿيو: {status}
 msg_display_name_cleared	ڏيکاريل نالو صاف ڪيو ويو
 msg_display_name_saved	ڏيکاريل نالو محفوظ ٿيو — نين دعوتن ۾ اهو شامل هوندو
-msg_ttl_extended	TTL وڌايو ويو
 msg_no_log_lines	اڃا ڪو لاگ ناهي.
-msg_delivery_mailbox	پهچ جو ميل باڪس
-msg_delivery_connected	ڳنڍيل: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	حد: {used} / {total} ({percent}%)
-msg_delivery_stored	محفوظ ٿيل پيغام: {count}
 msg_alternate_path	GhalBol تائين پهچڻ لاءِ ٻيو رستو استعمال ٿي رهيو آهي.
 msg_no_network	نيٽ ورڪ ناهي — ڊوائيس آن لائن ٿيڻ تائين پيغام قطار ۾ رهندا.
 msg_network_blocked_locally	هي نيٽ ورڪ مقامي طور بلاڪ لڳي ٿو (Wi‑Fi لاگ ان يا DNS). پيغام قطار ۾ رهندا.
 msg_hosts_blocked	هن نيٽ ورڪ تي GhalBol سرور بلاڪ لڳن ٿا. جيڪڏهن Tor دستياب آهي ته ٻيو رستو آزمايو پيو وڃي.
-msg_delivery_offline	پهچ آف لائن — پيغام قطار ۾ آهي؛ ميل باڪس تائين پهچ ٿيڻ تي ٻئي شخص کي ملي ويندو.
-msg_delivery_offline_error	پهچ آف لائن — پيغام قطار ۾ آهي. {error}
 msg_queued_until_online	آن لائن ٿيڻ تائين قطار ۾
 msg_banner_incoming	ايندڙ ڪال · {name}
 msg_banner_calling	{name} کي ڪال ٿي رهي آهي…

@@ -187,11 +187,11 @@ Tapping resend:
 
 # Extend TTL
 
-While a message is still **queued** on the server, the sender may **extend TTL** (within server min/max bounds). Expired messages must be **resent** (new upload) — extend is rejected once `state=expired`.
+While a message is still **queued** on the server, the sender may **extend TTL** (within server min/max bounds). Expired messages must be **resent** (new upload) — extend is rejected once `state=expired`. The app doesn't use it: the server keeps a message for 30 days from the start, the longest it allows.
 
 # User-visible mailbox
 
-The app shows each user **their own** pending metadata only: `message_id`, `size_bytes`, `expires_at`, `state`. The server never exposes plaintext or other users' quota/mailbox rows. See [`GHALBOL_DELIVERY_WIRE_V1.md`](GHALBOL_DELIVERY_WIRE_V1.md).
+The server tells each user about **their own** rows only: `message_id`, `size_bytes`, `expires_at`, `state`. The app's page **Delivery** shows none of that, only whether it is connected and how many of one's own messages have not arrived, counted on the device. The server never exposes plaintext or other users' quota/mailbox rows. See [`GHALBOL_DELIVERY_WIRE_V1.md`](GHALBOL_DELIVERY_WIRE_V1.md).
 
 # Resend Behaviour
 

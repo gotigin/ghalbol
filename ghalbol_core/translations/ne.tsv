@@ -37,6 +37,8 @@ remove	हटाउनुहोस्
 rename	नाम बदल्नुहोस्
 remove_contact	सम्पर्क हटाउनुहोस्
 remove_contact_body	{name} अब तपाईंको सम्पर्कमा रहने छैन। सन्देशहरू यही यन्त्रमा रहन्छन्।
+block_body	{name} ले अब तपाईंलाई सन्देश पठाउन वा कल गर्न सक्नुहुने छैन।
+messages_waiting	अझै नपुगेका सन्देश: {n}
 share	निमन्त्रणा सेयर गर्नुहोस्
 paste	निमन्त्रणा लिंक टाँस्नुहोस्
 paste_body	ghalbol:// वा https://ghalbol.com/connect/ लिंक टाँस्नुहोस्।
@@ -48,7 +50,6 @@ decline	अस्वीकार
 flip_camera	क्यामेरा फेर्नुहोस्
 camera_on	क्यामेरा खुला
 camera_off	क्यामेरा बन्द
-delivery	डेलिभरी भण्डारण
 log	एप लग
 key	निजी साँचो
 key_body	तल आफ्नो एप पासवर्ड हाल्नुहोस्, अनि साँचो देखाउनुहोस्। यो एकान्त ठाउँमा मात्र गर्नुहोस्।
@@ -154,7 +155,6 @@ enable_biometric_unlock	बायोमेट्रिकले खोल्न�
 disable_biometric_unlock	बायोमेट्रिकले खोल्ने सुविधा बन्द गर्नुहोस्
 secret_help	गोप्य साँचो हेर्न एप पासवर्ड चाहिन्छ। ब्याकअप आफ्नो पासवर्डसँगै राख्नुहोस्।
 nav_language	भाषा — यो एपको देखाउने भाषा
-nav_delivery	डेलिभरी भण्डारण
 nav_log	एप लग — यस सत्रको जाँच विवरण
 nav_about	उपलब्धता र बारेमा
 language_body	यो एपको भाषा छान्नुहोस्। मूल नामहरू देखाउन साथमा आएका लिपि फन्ट चाहिन्छ।
@@ -172,8 +172,6 @@ clear	खाली गर्नुहोस्
 biometric_unlock	बायोमेट्रिकले खोल्ने
 biometric_body	आफ्नो एप पासवर्ड हाल्नुहोस्, अनि औंठाछाप वा अनुहारले पुष्टि गर्नुहोस्। तपाईंको पासवर्ड Android Keystore मा इन्क्रिप्ट भएर रहन्छ; तपाईं जुनसुकै बेला पासवर्डले खोल्न सक्नुहुन्छ।
 enable	चालु गर्नुहोस्
-loading_delivery_mailbox	डेलिभरी मेलबक्स लोड हुँदैछ…
-extending_ttl	TTL बढाउँदै…
 changing_password	पासवर्ड बदल्दै…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	स्थिति हटाइयो
 msg_status_saved	स्थिति सेभ भयो: {status}
 msg_display_name_cleared	देखिने नाम हटाइयो
 msg_display_name_saved	देखिने नाम सेभ भयो — नयाँ निमन्त्रणामा यो समावेश हुन्छ
-msg_ttl_extended	TTL बढाइयो
 msg_no_log_lines	अहिलेसम्म कुनै लग छैन।
-msg_delivery_mailbox	डेलिभरी मेलबक्स
-msg_delivery_connected	जोडिएको: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
-msg_delivery_stored	राखिएका सन्देश: {count}
 msg_alternate_path	GhalBol सम्म पुग्न वैकल्पिक बाटो प्रयोग हुँदैछ।
 msg_no_network	नेटवर्क छैन — उपकरण अनलाइन नभएसम्म सन्देश लाइनमा रहन्छन्।
 msg_network_blocked_locally	यो नेटवर्क स्थानीय रूपमा रोकिएको देखिन्छ (Wi‑Fi लगइन वा DNS)। सन्देश लाइनमा रहन्छन्।
 msg_hosts_blocked	यो नेटवर्कमा GhalBol सर्भरहरू रोकिएका देखिन्छन्। Tor उपलब्ध भए वैकल्पिक बाटो प्रयास गर्दैछ।
-msg_delivery_offline	डेलिभरी अफलाइन छ — सन्देश लाइनमा छ; मेलबक्ससम्म पुग्न सकेपछि अर्को व्यक्तिले पाउनुहुनेछ।
-msg_delivery_offline_error	डेलिभरी अफलाइन छ — सन्देश लाइनमा छ। {error}
 msg_queued_until_online	अनलाइन नभएसम्म लाइनमा
 msg_banner_incoming	आउँदै गरेको कल · {name}
 msg_banner_calling	{name} लाई कल गर्दै…

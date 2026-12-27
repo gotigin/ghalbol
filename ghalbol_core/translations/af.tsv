@@ -37,6 +37,8 @@ remove	Verwyder
 rename	Hernoem
 remove_contact	Verwyder kontak
 remove_contact_body	{name} sal nie meer in jou kontakte wees nie. Die boodskappe bly op hierdie toestel.
+block_body	{name} kan nie meer vir jou boodskappe stuur of jou bel nie.
+messages_waiting	Boodskappe nog nie afgelewer nie: {n}
 share	Deel uitnodiging
 paste	Plak uitnodigingskakel
 paste_body	Plak ’n ghalbol:// of https://ghalbol.com/connect/ skakel.
@@ -48,7 +50,6 @@ decline	Weier
 flip_camera	Draai kamera om
 camera_on	Kamera aan
 camera_off	Kamera af
-delivery	Afleweringsberging
 log	Toepassingslog
 key	Privaat sleutel
 key_body	Voer hieronder jou toepassingswagwoord in en wys dan die sleutel. Doen dit net op ’n privaat plek.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Skakel biometriese ontsluiting aan
 disable_biometric_unlock	Skakel biometriese ontsluiting af
 secret_help	Die toepassingswagwoord is nodig om die geheim te sien. Hou rugsteune saam met jou wagwoord.
 nav_language	Taal — vertoontaal vir hierdie toepassing
-nav_delivery	Afleweringsberging
 nav_log	Toepassingslog — sessiediagnostiek
 nav_about	Beskikbaarheid en Oor
 language_body	Kies die taal vir hierdie toepassing. Inheemse name benodig die ingeslote skriflettertipes.
@@ -172,8 +172,6 @@ clear	Maak skoon
 biometric_unlock	Biometriese ontsluiting
 biometric_body	Voer jou toepassingswagwoord in en bevestig dan met vingerafdruk of gesig. Jou wagwoord bly geënkripteer in Android Keystore; jy kan steeds enige tyd met jou wagwoord ontsluit.
 enable	Skakel aan
-loading_delivery_mailbox	Laai afleweringsposbus…
-extending_ttl	Verleng TTL…
 changing_password	Verander wagwoord…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Status skoongemaak
 msg_status_saved	Status gestoor: {status}
 msg_display_name_cleared	Vertoonnaam skoongemaak
 msg_display_name_saved	Vertoonnaam gestoor — nuwe uitnodigings sluit dit in
-msg_ttl_extended	TTL verleng
 msg_no_log_lines	Nog geen loglyne nie.
-msg_delivery_mailbox	Afleweringsposbus
-msg_delivery_connected	Gekoppel: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
-msg_delivery_stored	Gestoorde boodskappe: {count}
 msg_alternate_path	Gebruik ’n alternatiewe roete om GhalBol te bereik.
 msg_no_network	Geen netwerk nie — boodskappe bly in die tou totdat die toestel aanlyn is.
 msg_network_blocked_locally	Hierdie netwerk lyk plaaslik geblokkeer (Wi‑Fi-aanmelding of DNS). Boodskappe bly in die tou.
 msg_hosts_blocked	GhalBol-bedieners lyk geblokkeer op hierdie netwerk. Probeer ’n alternatiewe roete as Tor beskikbaar is.
-msg_delivery_offline	Aflewering vanlyn — boodskap in tou; die ander persoon kry dit wanneer die posbus bereikbaar is.
-msg_delivery_offline_error	Aflewering vanlyn — boodskap in tou. {error}
 msg_queued_until_online	In tou totdat jy aanlyn is
 msg_banner_incoming	Inkomende oproep · {name}
 msg_banner_calling	Bel {name}…

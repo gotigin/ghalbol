@@ -33,6 +33,8 @@ remove	Bain
 rename	Athainmnigh
 remove_contact	Bain an teagmhálaí
 remove_contact_body	Ní bheidh {name} i measc do theagmhálaithe a thuilleadh. Fanann na teachtaireachtaí ar an ngléas seo.
+block_body	Ní bheidh {name} in ann teachtaireachtaí a chur chugat ná glaoch ort níos mó.
+messages_waiting	Teachtaireachtaí nár seachadadh fós: {n}
 share	Comhroinn cuireadh
 paste	Greamaigh nasc cuiridh
 paste_body	Greamaigh nasc ghalbol:// nó https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Diúltaigh
 flip_camera	Iompaigh an ceamara
 camera_on	Ceamara ar siúl
 camera_off	Ceamara múchta
-delivery	Stóras seachadta
 log	Logchomhad na haipe
 key	Eochair phríobháideach
 key_body	Cuir isteach pasfhocal na haipe thíos, ansin taispeáin an eochair. Ná déan é seo ach in áit phríobháideach.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Cumasaigh díghlasáil bhithmhéadrach
 disable_biometric_unlock	Díchumasaigh díghlasáil bhithmhéadrach
 secret_help	Tá pasfhocal na haipe ag teastáil chun an rún a fheiceáil. Coinnigh cúltacaí le do phasfhocal.
 nav_language	Teanga — teanga taispeána na haipe seo
-nav_delivery	Stóras seachadta
 nav_log	Logchomhad na haipe — diagnóisic an tseisiúin
 nav_about	Infhaighteacht agus Faoin aip
 language_body	Roghnaigh teanga na haipe seo. Teastaíonn na clónna scripte atá san aip chun ainmneacha dúchais a thaispeáint.
@@ -160,8 +160,6 @@ clear	Glan
 biometric_unlock	Díghlasáil bhithmhéadrach
 biometric_body	Cuir isteach pasfhocal na haipe, ansin deimhnigh le méarlorg nó le d'aghaidh. Fanann do phasfhocal criptithe in Android Keystore; is féidir leat díghlasáil le do phasfhocal am ar bith fós.
 enable	Cumasaigh
-loading_delivery_mailbox	Bosca poist seachadta á lódáil…
-extending_ttl	TTL á shíneadh…
 changing_password	Pasfhocal á athrú…
 notify_new_message	Teachtaireacht nua
 notify_voice_message	Teachtaireacht ghutha
@@ -301,19 +299,11 @@ msg_status_cleared	Stádas glanta
 msg_status_saved	Stádas sábháilte: {status}
 msg_display_name_cleared	Ainm taispeána glanta
 msg_display_name_saved	Ainm taispeána sábháilte — beidh sé ar chuirí nua
-msg_ttl_extended	TTL sínte
 msg_no_log_lines	Níl aon línte loga fós.
-msg_delivery_mailbox	Bosca poist seachadta
-msg_delivery_connected	Ceangailte: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Cuóta: {used} / {total} ({percent}%)
-msg_delivery_stored	Teachtaireachtaí stóráilte: {count}
 msg_alternate_path	Bealach eile á úsáid chun GhalBol a shroicheadh.
 msg_no_network	Gan líonra — fanann teachtaireachtaí sa scuaine go dtí go mbíonn an gléas ar líne.
 msg_network_blocked_locally	Is cosúil go bhfuil an líonra seo bactha go háitiúil (logáil isteach Wi‑Fi nó DNS). Fanann teachtaireachtaí sa scuaine.
 msg_hosts_blocked	Is cosúil go bhfuil freastalaithe GhalBol bactha ar an líonra seo. Bealach eile á thriail má tá Tor ar fáil.
-msg_delivery_offline	Seachadadh as líne — teachtaireacht sa scuaine; gheobhaidh an duine eile í nuair is féidir an bosca poist a shroicheadh.
-msg_delivery_offline_error	Seachadadh as líne — teachtaireacht sa scuaine. {error}
 msg_queued_until_online	Sa scuaine go dtí go mbeidh tú ar líne
 msg_banner_incoming	Glao isteach · {name}
 msg_banner_calling	Ag glaoch ar {name}…

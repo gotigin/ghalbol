@@ -37,6 +37,8 @@ remove	Galbo
 rename	Bimungko dingtangata
 remove_contact	Contactko galbo
 remove_contact_body	{name} nang·ni contact-o dongjawa. Message-rang ia device-ona dongskagen.
+block_body	{name} na·ako da·oniko katta watatna ba call ka·na man·jawa.
+messages_waiting	Da·o ba·sa man·kugija katta: {n}
 share	Invitation-ko ra·rimbo
 paste	Invitation link paste ka·bo
 paste_body	ghalbol:// ba https://ghalbol.com/connect/ link-ko paste ka·bo.
@@ -48,7 +50,6 @@ decline	Ra·jawa
 flip_camera	Camera dakgrikbo
 camera_on	Camera ka·enga
 camera_off	Camera bon·aha
-delivery	Watatani ra·kingani
 log	App-ni log
 key	An·tangni chabi
 key_body	Ning·o app password-ko seokbo, uni ja·mano chabi-ko mesokbo. Ia-ko sakanti jagao ka·bo.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Jakskil-chi tala ka·ako a·bachengbo
 disable_biometric_unlock	Jakskil-chi tala ka·ako bon·bo
 secret_help	Gopgipa chabi-ko nikna app password nanga. Backuprang-ko nang·ni password-ming ra·kingbo.
 nav_language	Ku·sik — ia app-ni ku·sik
-nav_delivery	Watatani ra·kingani
 nav_log	App-ni log — ia session-ni nik·ani
 nav_about	Dongani aro Gimin
 language_body	Ia app-na ku·sik-ko sebo. An·tangni ku·sik-o bimungrang-na app-ming re·bagipa fontrang nanga.
@@ -172,8 +172,6 @@ clear	Kangkalbo
 biometric_unlock	Jakskil-chi tala ka·ani
 biometric_body	Nang·ni app password-ko seokbo, uni ja·mano jakskil ba mikkang-chi bebe ka·bo. Nang·ni password-a Android Keystore-o encrypt ka·e dong·a; nang·a maikai somoio password-chi tala ka·na man·a.
 enable	A·bachengbo
-loading_delivery_mailbox	Watatani mailbox ka·enga…
-extending_ttl	TTL-ko prangatenga…
 changing_password	Password dakgrikenga…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Status kangkalaha
 msg_status_saved	Status ra·kingaha: {status}
 msg_display_name_cleared	Mesokna bimung kangkalaha
 msg_display_name_saved	Mesokna bimung ra·kingaha — gital invitationrang-o ia dongen
-msg_ttl_extended	TTL prangataha
 msg_no_log_lines	Da·o ba·sa log dongja.
-msg_delivery_mailbox	Watatani mailbox
-msg_delivery_connected	Bakrimaha: {connected}
-msg_delivery_url	Address: {url}
-msg_delivery_quota	Jaga: {used} / {total} ({percent}%)
-msg_delivery_stored	Ra·kinggipa katta: {count}
 msg_alternate_path	GhalBol-chi re·bana gipin rama-ko ba·ra·enga.
 msg_no_network	Network dongja — device-a online ong·na skang katta-rang sanenggen.
 msg_network_blocked_locally	Ia network-a ia-o block ka·gipa ong·a (Wi‑Fi login ba DNS). Katta-rang sanenggen.
 msg_hosts_blocked	Ia network-o GhalBol-ni serverrang block ka·gipa ong·a. Tor dong·ode gipin rama-ko nisienga.
-msg_delivery_offline	Watatani offline — katta sanenga; mailbox-chi re·bana man·ode uamang-a ra·gen.
-msg_delivery_offline_error	Watatani offline — katta sanenga. {error}
 msg_queued_until_online	Online ong·na skang sanenga
 msg_banner_incoming	Re·bagipa call · {name}
 msg_banner_calling	{name}-ko call ka·enga…

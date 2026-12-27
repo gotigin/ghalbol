@@ -37,6 +37,8 @@ remove	Жою
 rename	Атын өзгерту
 remove_contact	Контактіні жою
 remove_contact_body	{name} енді контактілеріңізде болмайды. Хабарлар осы құрылғыда қалады.
+block_body	{name} енді сізге хабарлама жібере немесе қоңырау шала алмайды.
+messages_waiting	Әлі жеткізілмеген хабарлар: {n}
 share	Шақыруды бөлісу
 paste	Шақыру сілтемесін қою
 paste_body	ghalbol:// немесе https://ghalbol.com/connect/ сілтемесін қойыңыз.
@@ -48,7 +50,6 @@ decline	Қабылдамау
 flip_camera	Камераны ауыстыру
 camera_on	Камера қосулы
 camera_off	Камера өшірулі
-delivery	Жеткізу қоймасы
 log	Қолданба журналы
 key	Жеке кілт
 key_body	Төменге қолданба құпиясөзін енгізіп, кілтті көрсетіңіз. Мұны тек ешкім көрмейтін жерде жасаңыз.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Биометриялық ашуды қосу
 disable_biometric_unlock	Биометриялық ашуды өшіру
 secret_help	Құпия кілтті көру үшін қолданба құпиясөзі қажет. Сақтық көшірмелерді құпиясөзіңізбен бірге сақтаңыз.
 nav_language	Тіл — осы қолданбаның интерфейс тілі
-nav_delivery	Жеткізу қоймасы
 nav_log	Қолданба журналы — сеанс диагностикасы
 nav_about	Күй және қолданба туралы
 language_body	Осы қолданбаның тілін таңдаңыз. Тілдердің өз атауларын көрсету үшін қолданбамен бірге келетін қаріптер керек.
@@ -172,8 +172,6 @@ clear	Тазарту
 biometric_unlock	Биометриялық ашу
 biometric_body	Қолданба құпиясөзін енгізіп, саусақ ізі немесе бет арқылы растаңыз. Құпиясөзіңіз Android Keystore ішінде шифрланған күйде қалады; кез келген уақытта құпиясөзбен де аша аласыз.
 enable	Қосу
-loading_delivery_mailbox	Жеткізу пошта жәшігі жүктелуде…
-extending_ttl	TTL ұзартылуда…
 changing_password	Құпиясөз өзгертілуде…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Күй тазартылды
 msg_status_saved	Күй сақталды: {status}
 msg_display_name_cleared	Көрсетілетін аты тазартылды
 msg_display_name_saved	Көрсетілетін аты сақталды — жаңа шақыруларда көрсетіледі
-msg_ttl_extended	TTL ұзартылды
 msg_no_log_lines	Журналда әзірге жазба жоқ.
-msg_delivery_mailbox	Жеткізу пошта жәшігі
-msg_delivery_connected	Қосылған: {connected}
-msg_delivery_url	Мекенжай: {url}
-msg_delivery_quota	Квота: {used} / {total} ({percent}%)
-msg_delivery_stored	Сақталған хабарлар: {count}
 msg_alternate_path	GhalBol желісіне жету үшін балама жол пайдаланылуда.
 msg_no_network	Желі жоқ — құрылғы желіге қосылғанша хабарлар кезекте тұрады.
 msg_network_blocked_locally	Бұл желі жергілікті түрде бұғатталған сияқты (Wi‑Fi кіру беті немесе DNS). Хабарлар кезекте тұр.
 msg_hosts_blocked	Бұл желіде GhalBol серверлері бұғатталған сияқты. Tor болса, балама жол сынап көрілуде.
-msg_delivery_offline	Жеткізу желіден тыс — хабар кезекке қойылды; пошта жәшігі қолжетімді болғанда екінші адамға жетеді.
-msg_delivery_offline_error	Жеткізу желіден тыс — хабар кезекке қойылды. {error}
 msg_queued_until_online	Желіге қосылғанша кезекте
 msg_banner_incoming	Кіріс қоңырау · {name}
 msg_banner_calling	Қоңырау шалынуда: {name}…

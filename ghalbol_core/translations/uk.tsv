@@ -33,6 +33,8 @@ remove	Видалити
 rename	Перейменувати
 remove_contact	Видалити контакт
 remove_contact_body	{name} більше не буде у ваших контактах. Повідомлення залишаться на цьому пристрої.
+block_body	{name} більше не зможе писати вам і телефонувати.
+messages_waiting	Ще не доставлені повідомлення: {n}
 share	Поділитися запрошенням
 paste	Вставити посилання-запрошення
 paste_body	Вставте посилання ghalbol:// або https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Відхилити
 flip_camera	Змінити камеру
 camera_on	Камера увімк.
 camera_off	Камера вимк.
-delivery	Сховище доставки
 log	Журнал застосунку
 key	Закритий ключ
 key_body	Введіть нижче пароль застосунку, потім покажіть ключ. Робіть це лише там, де вас ніхто не бачить.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Увімкнути розблокування за бі�
 disable_biometric_unlock	Вимкнути розблокування за біометрією
 secret_help	Щоб побачити секретний ключ, потрібен пароль застосунку. Зберігайте резервні копії разом із паролем.
 nav_language	Мова — мова інтерфейсу застосунку
-nav_delivery	Сховище доставки
 nav_log	Журнал застосунку — діагностика сеансу
 nav_about	Статус і про застосунок
 language_body	Виберіть мову застосунку. Для назв мов рідним письмом потрібні вбудовані шрифти.
@@ -160,8 +160,6 @@ clear	Очистити
 biometric_unlock	Розблокування за біометрією
 biometric_body	Введіть пароль застосунку, потім підтвердьте відбитком пальця або обличчям. Пароль зберігається в зашифрованому вигляді в Android Keystore; розблокувати паролем можна будь-коли.
 enable	Увімкнути
-loading_delivery_mailbox	Завантаження поштової скриньки доставки…
-extending_ttl	Продовження TTL…
 changing_password	Зміна пароля…
 notify_new_message	Нове повідомлення
 notify_voice_message	Голосове повідомлення
@@ -301,19 +299,11 @@ msg_status_cleared	Статус очищено
 msg_status_saved	Статус збережено: {status}
 msg_display_name_cleared	Відображуване ім’я очищено
 msg_display_name_saved	Ім’я збережено — воно буде в нових запрошеннях
-msg_ttl_extended	TTL продовжено
 msg_no_log_lines	У журналі ще немає записів.
-msg_delivery_mailbox	Поштова скринька доставки
-msg_delivery_connected	Підключено: {connected}
-msg_delivery_url	Адреса: {url}
-msg_delivery_quota	Квота: {used} / {total} ({percent}%)
-msg_delivery_stored	Збережених повідомлень: {count}
 msg_alternate_path	Використовується обхідний шлях до GhalBol.
 msg_no_network	Немає мережі — повідомлення чекають у черзі, доки пристрій не з’явиться в мережі.
 msg_network_blocked_locally	Схоже, цю мережу заблоковано локально (вхід у Wi‑Fi або DNS). Повідомлення чекають у черзі.
 msg_hosts_blocked	Схоже, сервери GhalBol заблоковано в цій мережі. Пробуємо обхідний шлях, якщо доступний Tor.
-msg_delivery_offline	Доставка недоступна — повідомлення в черзі; співрозмовник отримає його, коли поштова скринька стане доступною.
-msg_delivery_offline_error	Доставка недоступна — повідомлення в черзі. {error}
 msg_queued_until_online	У черзі до підключення до мережі
 msg_banner_incoming	Вхідний дзвінок · {name}
 msg_banner_calling	Виклик: {name}…

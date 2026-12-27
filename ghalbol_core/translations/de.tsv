@@ -33,6 +33,8 @@ remove	Entfernen
 rename	Umbenennen
 remove_contact	Kontakt entfernen
 remove_contact_body	{name} ist dann nicht mehr in Ihren Kontakten. Die Nachrichten bleiben auf diesem Gerät.
+block_body	{name} kann Ihnen dann nicht mehr schreiben und Sie nicht mehr anrufen.
+messages_waiting	Noch nicht zugestellte Nachrichten: {n}
 share	Einladung teilen
 paste	Einladungslink einfügen
 paste_body	Fügen Sie einen ghalbol://- oder https://ghalbol.com/connect/-Link ein.
@@ -44,7 +46,6 @@ decline	Ablehnen
 flip_camera	Kamera wechseln
 camera_on	Kamera an
 camera_off	Kamera aus
-delivery	Zustellspeicher
 log	App-Protokoll
 key	Privater Schlüssel
 key_body	Geben Sie unten Ihr App-Passwort ein und zeigen Sie dann den Schlüssel an. Tun Sie das nur, wenn niemand zusieht.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Biometrisches Entsperren aktivieren
 disable_biometric_unlock	Biometrisches Entsperren deaktivieren
 secret_help	Zum Anzeigen des Geheimnisses ist das App-Passwort nötig. Bewahren Sie Sicherungen zusammen mit Ihrem Passwort auf.
 nav_language	Sprache — Anzeigesprache dieser App
-nav_delivery	Zustellspeicher
 nav_log	App-Protokoll — Diagnose dieser Sitzung
 nav_about	Erreichbarkeit und Info
 language_body	Wählen Sie die Sprache dieser App. Für die Namen in Originalschrift werden die mitgelieferten Schriftarten benötigt.
@@ -160,8 +160,6 @@ clear	Löschen
 biometric_unlock	Biometrisches Entsperren
 biometric_body	Geben Sie Ihr App-Passwort ein und bestätigen Sie dann mit Fingerabdruck oder Gesicht. Ihr Passwort bleibt verschlüsselt im Android Keystore; Sie können jederzeit auch mit Ihrem Passwort entsperren.
 enable	Aktivieren
-loading_delivery_mailbox	Zustellpostfach wird geladen…
-extending_ttl	TTL wird verlängert…
 changing_password	Passwort wird geändert…
 notify_new_message	Neue Nachricht
 notify_voice_message	Sprachnachricht
@@ -301,19 +299,11 @@ msg_status_cleared	Status gelöscht
 msg_status_saved	Status gespeichert: {status}
 msg_display_name_cleared	Anzeigename gelöscht
 msg_display_name_saved	Anzeigename gespeichert — neue Einladungen enthalten ihn
-msg_ttl_extended	TTL verlängert
 msg_no_log_lines	Noch keine Protokollzeilen.
-msg_delivery_mailbox	Zustellpostfach
-msg_delivery_connected	Verbunden: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kontingent: {used} / {total} ({percent} %)
-msg_delivery_stored	Gespeicherte Nachrichten: {count}
 msg_alternate_path	GhalBol wird über einen alternativen Weg erreicht.
 msg_no_network	Kein Netzwerk — Nachrichten warten, bis das Gerät online ist.
 msg_network_blocked_locally	Dieses Netzwerk scheint lokal gesperrt zu sein (WLAN-Anmeldung oder DNS). Nachrichten warten in der Warteschlange.
 msg_hosts_blocked	GhalBol-Server scheinen in diesem Netzwerk gesperrt zu sein. Ein alternativer Weg wird versucht, falls Tor verfügbar ist.
-msg_delivery_offline	Zustellung offline — Nachricht wartet; der Kontakt erhält sie, sobald das Postfach erreichbar ist.
-msg_delivery_offline_error	Zustellung offline — Nachricht wartet. {error}
 msg_queued_until_online	Wartet, bis eine Verbindung besteht
 msg_banner_incoming	Eingehender Anruf · {name}
 msg_banner_calling	{name} wird angerufen…

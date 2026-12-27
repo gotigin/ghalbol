@@ -33,6 +33,8 @@ remove	हटावऽ
 rename	नाम बदलऽ
 remove_contact	संपर्क हटावऽ
 remove_contact_body	{name} अब तोहर संपर्क में न रहतो। संदेस ई डिवाइस पर रहतो।
+block_body	{name} अब अपने के संदेश न भेज सकऽ हथ आउ न कॉल कर सकऽ हथ।
+messages_waiting	अभी तक न पहुँचल संदेश: {n}
 share	न्योता भेजऽ
 paste	न्योता लिंक चिपकावऽ
 paste_body	ghalbol:// भा https://ghalbol.com/connect/ लिंक चिपकावऽ।
@@ -44,7 +46,6 @@ decline	मना करऽ
 flip_camera	कैमरा पलटऽ
 camera_on	कैमरा चालू
 camera_off	कैमरा बंद
-delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	निजी चाबी
 key_body	नीचे अपन ऐप पासवर्ड लिखऽ, फेनु चाबी देखावऽ। ई खाली अकेले में करऽ।
@@ -142,7 +143,6 @@ enable_biometric_unlock	बायोमेट्रिक अनलॉक चा
 disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करऽ
 secret_help	गुप्त चाबी देखे ला ऐप पासवर्ड चाही। बैकअप अपन पासवर्ड के साथे रखऽ।
 nav_language	भाषा — ई ऐप के देखावे के भाषा
-nav_delivery	डिलीवरी स्टोरेज
 nav_log	ऐप लॉग — ई सत्र के जाँच
 nav_about	उपलब्धता आउ जानकारी
 language_body	ई ऐप ला भाषा चुनऽ। अपन लिपि में नाम देखावे ला ऐप के साथे आएल फॉन्ट चाही।
@@ -160,8 +160,6 @@ clear	मिटावऽ
 biometric_unlock	बायोमेट्रिक अनलॉक
 biometric_body	अपन ऐप पासवर्ड लिखऽ, फेनु फिंगरप्रिंट भा चेहरा से पक्का करऽ। अपने के पासवर्ड Android Keystore में एन्क्रिप्ट होके रहऽ हे; अपने कभियो पासवर्ड से अनलॉक कर सकऽ हऽ।
 enable	चालू करऽ
-loading_delivery_mailbox	डिलीवरी मेलबॉक्स लोड हो रहल हे…
-extending_ttl	TTL बढ़ रहल हे…
 changing_password	पासवर्ड बदल रहल हे…
 notify_new_message	नया संदेश
 notify_voice_message	वॉइस संदेश
@@ -301,19 +299,11 @@ msg_status_cleared	स्टेटस मिटा देल गेल
 msg_status_saved	स्टेटस सहेजल गेल: {status}
 msg_display_name_cleared	देखावे वला नाम मिटा देल गेल
 msg_display_name_saved	देखावे वला नाम सहेजल गेल — नया न्योता में ई रहतइ
-msg_ttl_extended	TTL बढ़ा देल गेल
 msg_no_log_lines	अभी कोई लॉग नञ हे।
-msg_delivery_mailbox	डिलीवरी मेलबॉक्स
-msg_delivery_connected	जुड़ल: {connected}
-msg_delivery_url	पता: {url}
-msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
-msg_delivery_stored	सहेजल संदेश: {count}
 msg_alternate_path	GhalBol तक पहुँचे ला दोसर रस्ता लगावल जा रहल हे।
 msg_no_network	नेटवर्क नञ हे — डिवाइस ऑनलाइन होवे तक संदेश कतार में रहतइ।
 msg_network_blocked_locally	ई नेटवर्क हियें रुकल लगऽ हे (Wi‑Fi लॉगिन भा DNS)। संदेश कतार में रहतइ।
 msg_hosts_blocked	ई नेटवर्क पर GhalBol के सर्वर रुकल लगऽ हे। Tor मिलतइ त दोसर रस्ता आजमावल जइतइ।
-msg_delivery_offline	डिलीवरी ऑफलाइन हे — संदेश कतार में हे; मेलबॉक्स तक पहुँच होते सामने वला के मिल जइतइ।
-msg_delivery_offline_error	डिलीवरी ऑफलाइन हे — संदेश कतार में हे। {error}
 msg_queued_until_online	ऑनलाइन होवे तक कतार में
 msg_banner_incoming	आवइत कॉल · {name}
 msg_banner_calling	{name} के कॉल लग रहल हे…

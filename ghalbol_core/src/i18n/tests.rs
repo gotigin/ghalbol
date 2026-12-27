@@ -132,7 +132,7 @@ fn messages_match_their_keys_and_carry_values() {
     assert_eq!(values, vec![("name".to_string(), "notes.pdf".to_string())]);
     assert_eq!(message_key("Voice call · Alice · End-to-end encrypted").unwrap().0, "msg_banner_voice");
     assert_eq!(message_key("Voice call · 1:05").unwrap().0, "msg_call_duration");
-    assert_eq!(message_key("Missed Video call").unwrap().0, "msg_call_missed_video");
+    assert_eq!(message_key("Missed video call").unwrap().0, "msg_call_missed_video");
     assert_eq!(message_key("Video call · no answer").unwrap().0, "msg_call_no_answer");
     assert_eq!(message_key("Voice call · declined").unwrap().0, "msg_call_declined");
     assert!(message_key("hello there").is_none());
@@ -162,10 +162,9 @@ fn other_languages_read_messages_and_errors() {
     // A technical error reads as its kind only, also inside another message.
     assert_eq!(shown_error("hi", "mediacodec decoder dequeue in: -1"), hi("err_video"));
     assert_eq!(shown_error("en", "ws read: boom"), t("en", "err_network"));
-    let offline = "Delivery offline — message queued. ws read: boom";
     for lang in ["en", "hi"] {
         let network = t(lang, "err_network");
-        assert_eq!(shown(lang, offline), tf(lang, "msg_delivery_offline_error", &[("error", &network)]));
+        assert_eq!(shown_error(lang, &t("en", "err_network")), network);
         // Read twice, it stays the same.
         assert_eq!(shown_error(lang, &network), network);
     }
@@ -177,7 +176,9 @@ fn other_languages_read_messages_and_errors() {
     assert_eq!(shown_error("hi", &hi("msg_select_chat_first")), hi("msg_select_chat_first"));
     assert_eq!(shown_error("es", &tf("es", "msg_message_too_long", &[("kb", "64")])), tf("es", "msg_message_too_long", &[("kb", "64")]));
     // Previews only read engine-written lines.
-    assert_eq!(shown_preview("hi", "Missed Voice call"), hi("msg_call_missed_voice"));
+    assert_eq!(shown_preview("hi", "Missed voice call"), hi("msg_call_missed_voice"));
+    assert_eq!(shown_preview("hi", "Missed Video call"), hi("msg_call_missed_video"), "from an older version");
+    assert_eq!(shown_preview("en", "Missed Video call"), "Missed video call");
     assert_eq!(shown_preview("hi", "Contact added"), "Contact added");
 }
 

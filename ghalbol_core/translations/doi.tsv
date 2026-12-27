@@ -33,6 +33,8 @@ remove	हटाओ
 rename	नां बदलो
 remove_contact	संपर्क हटाओ
 remove_contact_body	{name} हून तुंदे संपर्कें च नेईं रौह्ग। संदेश इस डिवाइस पर गै रौह्ङन।
+block_body	{name} हून तुसेंगी संदेश नेईं भेजी सकग ते नां गै कॉल करी सकग।
+messages_waiting	अजें नेईं पुज्जे दे संदेश: {n}
 share	न्योता शेयर करो
 paste	न्योते दा लिंक पेस्ट करो
 paste_body	इक ghalbol:// जां https://ghalbol.com/connect/ लिंक पेस्ट करो।
@@ -44,7 +46,6 @@ decline	नामंजूर
 flip_camera	कैमरा बदलो
 camera_on	कैमरा चालू
 camera_off	कैमरा बंद
-delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	प्राइवेट की
 key_body	थल्लै अपना ऐप पासवर्ड लिखो, फ्ही की दिक्खो। एह् सिर्फ कुसै निजी थाह्र पर करो।
@@ -142,7 +143,6 @@ enable_biometric_unlock	बायोमेट्रिक अनलॉक चा
 disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करो
 secret_help	गुप्त की दिक्खने आस्तै ऐप पासवर्ड ज़रूरी ऐ। बैकअप अपने पासवर्ड कन्नै सांभियै रक्खो।
 nav_language	भाशा — इस ऐप दी डिस्प्ले भाशा
-nav_delivery	डिलीवरी स्टोरेज
 nav_log	ऐप लॉग — सेशन दी जांच
 nav_about	उपलब्धता ते बारे च
 language_body	इस ऐप आस्तै भाशा चुनो। अपनी लिपि च नां दस्सने आस्तै ऐप च शामल फॉन्ट लोड़चदे न।
@@ -160,8 +160,6 @@ clear	साफ करो
 biometric_unlock	बायोमेट्रिक अनलॉक
 biometric_body	अपना ऐप पासवर्ड लिखो, फ्ही उंगली दे निशान जां चेह्रे कन्नै पक्का करो। तुंदा पासवर्ड Android Keystore च इनक्रिप्ट होइयै रौंह्दा ऐ; तुस कदें बी पासवर्ड कन्नै अनलॉक करी सकदे ओ।
 enable	चालू करो
-loading_delivery_mailbox	डिलीवरी मेलबॉक्स लोड होआ करदा ऐ…
-extending_ttl	TTL बधाया जा करदा ऐ…
 changing_password	पासवर्ड बदलोआ करदा ऐ…
 notify_new_message	नमां संदेश
 notify_voice_message	वॉइस संदेश
@@ -301,19 +299,11 @@ msg_status_cleared	स्टेटस साफ होई गेआ
 msg_status_saved	स्टेटस सेव होई गेआ: {status}
 msg_display_name_cleared	डिस्प्ले नां साफ होई गेआ
 msg_display_name_saved	डिस्प्ले नां सेव होई गेआ — नमें न्योतें च एह् शामल होग
-msg_ttl_extended	TTL बधाई दित्ता
 msg_no_log_lines	अजें कोई लॉग लाइन नेईं।
-msg_delivery_mailbox	डिलीवरी मेलबॉक्स
-msg_delivery_connected	जुड़े दा: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
-msg_delivery_stored	सेव कीते गेदे संदेश: {count}
 msg_alternate_path	GhalBol तगर पुज्जने आस्तै दूआ रस्ता बरतेआ जा करदा ऐ।
 msg_no_network	नेटवर्क नेईं — डिवाइस ऑनलाइन होने तगर संदेश कतार च रौंह्गन।
 msg_network_blocked_locally	एह् नेटवर्क इत्थें गै ब्लॉक लगदा ऐ (Wi‑Fi लॉगिन जां DNS)। संदेश कतार च रौंह्गन।
 msg_hosts_blocked	इस नेटवर्क पर GhalBol सर्वर ब्लॉक लगदे न। जेकर Tor उपलब्ध ऐ तां दूआ रस्ता अजमाया जा करदा ऐ।
-msg_delivery_offline	डिलीवरी ऑफलाइन — संदेश कतार च ऐ; मेलबॉक्स तगर पुज्जने पर दूए माह्नू गी थ्होई जाग।
-msg_delivery_offline_error	डिलीवरी ऑफलाइन — संदेश कतार च ऐ। {error}
 msg_queued_until_online	ऑनलाइन होने तगर कतार च
 msg_banner_incoming	आंदी कॉल · {name}
 msg_banner_calling	{name} गी कॉल करा करदे…

@@ -37,6 +37,8 @@ remove	बोखार
 rename	मुं सोलाय
 remove_contact	कन्टेक्ट बोखार
 remove_contact_body	{name} आ नोंथांनि कन्टेक्टाव थालाय। मेसेजफोरा बे डिभाइसाव थागोन।
+block_body	{name} आ दानिफ्राय नोंथांनो खौरां दैथाय हरनो एबा कल खालामनो हाया।
+messages_waiting	दासिमबो मोनफैयि खौरां: {n}
 share	निमन्त्रण रान
 paste	निमन्त्रणनि लिंक फजं
 paste_body	ghalbol:// एबा https://ghalbol.com/connect/ लिंक फजं।
@@ -48,7 +50,6 @@ decline	नेवसि
 flip_camera	केमेरा सोलाय
 camera_on	केमेरा खेव
 camera_off	केमेरा बन्द
-delivery	डेलिभारि जमा थाननाय
 log	एप लग
 key	प्राइभेट कि
 key_body	सिंथाराव नोंनि एप पासवार्ड लिर, बेनि उनाव कि दिन्थि। बेखौ गावसिगोनलाय जायगायाव खालाम।
@@ -154,7 +155,6 @@ enable_biometric_unlock	बायअमेट्रिक खुलि होन
 disable_biometric_unlock	बायअमेट्रिक खुलि होनाय अफ खालाम
 secret_help	गुप्त कि नुनो एप पासवार्ड नांगौ। ब्याकआपफोरखौ नोंनि पासवार्डजों लोगोसे दोन।
 nav_language	राव — बे एपनि दिन्थिनाय राव
-nav_delivery	डेलिभारि जमा थाननाय
 nav_log	एप लग — सेसननि जांखान्थि
 nav_about	थानाय आरो सोमोन्दै
 language_body	बे एपनि थाखाय राव सायख। गावनि हांखोआव मुंफोर दिन्थिनो एपजों लोगोसे फैनाय फन्ट नांगौ।
@@ -172,8 +172,6 @@ clear	बोखार
 biometric_unlock	बायअमेट्रिक खुलि होनाय
 biometric_body	नोंनि एप पासवार्ड लिर, उनाव आसिनि दाग एबा मोखांजों थार खालाम। नोंनि पासवार्डआ Android Keystore आव एनक्रिप्ट जानानै थायो; नों जेसिमबो नोंनि पासवार्डजों खुलि होनो हागोन।
 enable	अन खालाम
-loading_delivery_mailbox	डेलिभारि मेइलबक्स ल'ड जागासिनो दं…
-extending_ttl	TTL गोलाव खालामगासिनो दं…
 changing_password	पासवार्ड सोलायगासिनो दं…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	स्टेटास बोखारबाय
 msg_status_saved	स्टेटास थिना दोनबाय: {status}
 msg_display_name_cleared	दिन्थिनाय मुं बोखारबाय
 msg_display_name_saved	दिन्थिनाय मुं थिना दोनबाय — गोदान निमन्त्रणफोराव बेयो थागोन
-msg_ttl_extended	TTL गोलाव खालामबाय
 msg_no_log_lines	दासिम लग गैया।
-msg_delivery_mailbox	डेलिभारि मेइलबक्स
-msg_delivery_connected	फोनांजाबबाय: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	जायगा: {used} / {total} ({percent}%)
-msg_delivery_stored	जमा थानाय खौरां: {count}
 msg_alternate_path	GhalBol आव सौनो गुबुन लामा बाहायगासिनो दं।
 msg_no_network	नेटवार्क गैया — डिभाइसआ अनलाइन जानायनि सिम खौरांफोरा लाइनआव थागोन।
 msg_network_blocked_locally	बे नेटवार्कआ बेयावनो होबथानाय बादि नुजायो (Wi‑Fi लगइन एबा DNS)। खौरांफोरा लाइनआव थागोन।
 msg_hosts_blocked	बे नेटवार्कआव GhalBol नि होस्टफोरा होबथानाय बादि नुजायो। Tor थाब्ला गुबुन लामा नाजागोन।
-msg_delivery_offline	डेलिभारि अफलाइन — खौरांआ लाइनआव दं; मेइलबक्सआव सौनो हायोब्ला गुबुन मानसिआ बेखौ मोनगोन।
-msg_delivery_offline_error	डेलिभारि अफलाइन — खौरांआ लाइनआव दं। {error}
 msg_queued_until_online	अनलाइन जानायनि सिम लाइनआव दं
 msg_banner_incoming	फैगासिनो थानाय कल · {name}
 msg_banner_calling	{name} खौ कल खालामगासिनो दं…

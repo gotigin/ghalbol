@@ -38,6 +38,8 @@ remove	Remove
 rename	Rename
 remove_contact	Remove contact
 remove_contact_body	{name} will no longer be in your contacts. The messages stay on this device.
+block_body	{name} can't send you messages or call you any more.
+messages_waiting	Messages not delivered yet: {n}
 share	Share invitation
 paste	Paste invitation link
 paste_body	Paste a ghalbol:// or https://ghalbol.com/connect/ link.
@@ -49,7 +51,6 @@ decline	Decline
 flip_camera	Flip camera
 camera_on	Camera on
 camera_off	Camera off
-delivery	Delivery storage
 log	App log
 key	Private key
 key_body	Enter your app password below, then show the key. Do this only in a private place.
@@ -155,7 +156,6 @@ enable_biometric_unlock	Enable biometric unlock
 disable_biometric_unlock	Disable biometric unlock
 secret_help	App password is required to view the secret. Keep backups with your password.
 nav_language	Language — display language for this app
-nav_delivery	Delivery storage
 nav_log	App log — session diagnostics
 nav_about	Availability and About
 language_body	Choose the language for this app. Native names need the bundled script fonts.
@@ -173,8 +173,6 @@ clear	Clear
 biometric_unlock	Biometric unlock
 biometric_body	Enter your app password, then confirm with fingerprint or face. Your password stays encrypted in Android Keystore; you can still unlock with your password any time.
 enable	Enable
-loading_delivery_mailbox	Loading delivery mailbox…
-extending_ttl	Extending TTL…
 changing_password	Changing password…
 
 # ——— Phone and desktop notifications ———
@@ -320,19 +318,11 @@ msg_status_cleared	Status cleared
 msg_status_saved	Status saved: {status}
 msg_display_name_cleared	Display name cleared
 msg_display_name_saved	Display name saved — new invitations include it
-msg_ttl_extended	TTL extended
 msg_no_log_lines	No log lines yet.
-msg_delivery_mailbox	Delivery mailbox
-msg_delivery_connected	Connected: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Quota: {used} / {total} ({percent}%)
-msg_delivery_stored	Stored messages: {count}
 msg_alternate_path	Using an alternate path to reach GhalBol.
 msg_no_network	No network — messages stay queued until the device is online.
 msg_network_blocked_locally	This network looks blocked locally (Wi‑Fi login or DNS). Messages stay queued.
 msg_hosts_blocked	GhalBol hosts look blocked on this network. Trying an alternate path if Tor is available.
-msg_delivery_offline	Delivery offline — message queued; peer will get it when the mailbox is reachable.
-msg_delivery_offline_error	Delivery offline — message queued. {error}
 msg_queued_until_online	Queued until online
 msg_banner_incoming	Incoming call · {name}
 msg_banner_calling	Calling {name}…
@@ -349,8 +339,8 @@ msg_preview_away	Away
 msg_preview_in_call	In a call
 msg_call_voice	Voice call
 msg_call_video	Video call
-msg_call_missed_voice	Missed Voice call
-msg_call_missed_video	Missed Video call
+msg_call_missed_voice	Missed voice call
+msg_call_missed_video	Missed video call
 msg_call_cancelled	{kind} · cancelled
 msg_call_no_answer	{kind} · no answer
 msg_call_declined	{kind} · declined

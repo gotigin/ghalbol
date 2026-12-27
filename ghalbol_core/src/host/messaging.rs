@@ -121,109 +121,47 @@ pub fn drop_picked_file(app_namespace: &str, path: &str) {
     }
 }
 
-pub fn delivery_summary() -> String {
-    let status = crate::delivery_runtime::delivery_connection_status();
-    let list = crate::delivery_runtime::delivery_mailbox_list(true);
-    let connected = status
-        .get("connected")
-        .and_then(|v| v.as_bool())
-        .unwrap_or(false);
-    let url = status
-        .get("delivery_url")
-        .and_then(|v| v.as_str())
-        .unwrap_or("(not set)");
-    let err = status
-        .get("last_error")
-        .and_then(|v| v.as_str())
-        .unwrap_or("");
-    let quota = status.get("quota").cloned().unwrap_or(Value::Null);
-    let used = quota
-        .get("used_bytes")
-        .or_else(|| quota.get("used"))
-        .and_then(|v| v.as_u64());
-    let alloc = quota
-        .get("allocated_bytes")
-        .or_else(|| quota.get("allocated"))
-        .and_then(|v| v.as_u64());
-    let quota_line = match (used, alloc) {
-        (Some(u), Some(a)) if a > 0 => {
-            format!(
-                "Quota: {} / {} ({:.0}%)\n",
-                format_bytes(u),
-                format_bytes(a),
-                (u as f64 / a as f64) * 100.0
-            )
+/// How the messages of this device stand, for a person to read.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct DeliveryState {
+    pub connected: bool,
+    /// Own messages that have not reached the other person yet.
+    pub waiting: usize,
+}
+
+/// Reads all chats, so not on the UI thread.
+pub fn delivery_state(app_namespace: &str) -> DeliveryState {
+    let now = crate::call_state::now_ms();
+    let contacts = crate::contacts_v1::list_contacts(app_namespace).unwrap_or_default();
+    let waiting = match crate::dm_transcript_store::read_chats(app_namespace) {
+        Ok(chats) => contacts
+            .iter()
+            .filter(|c| c.has_public_key() && !c.is_blocked)
+            .flat_map(|c| {
+                crate::dm_transcript_store::merged_lines(&chats, app_namespace, std::slice::from_ref(&c.public_key_hex), None)
+            })
+            .filter(|line| waits(line, now))
+            .count(),
+        Err(e) => {
+            log_warning("Delivery", &format!("waiting messages not counted: {e}"));
+            0
         }
-        _ => String::new(),
     };
-    let rows = list
-        .pointer("/snapshot/rows")
-        .and_then(|v| v.as_array())
-        .cloned()
-        .unwrap_or_default();
-    let list_err = list.get("error").and_then(|v| v.as_str()).unwrap_or("");
-    let mut body = format!(
-        "Delivery mailbox\nConnected: {connected}\nURL: {url}\n{quota_line}Stored messages: {}\n",
-        rows.len()
-    );
-    if !err.is_empty() {
-        body.push_str(err);
-        body.push('\n');
-    }
-    if !list_err.is_empty() {
-        body.push_str(list_err);
-        body.push('\n');
-    }
-    for row in rows.iter().take(40) {
-        let mid = row
-            .get("message_id")
-            .and_then(|v| v.as_str())
-            .unwrap_or("?");
-        let state = row.get("state").and_then(|v| v.as_str()).unwrap_or("?");
-        let size = row.get("size_bytes").and_then(|v| v.as_u64()).unwrap_or(0);
-        let exp = row
-            .get("expires_at_ms")
-            .and_then(|v| v.as_i64())
-            .unwrap_or(0);
-        body.push_str(&format!(
-            "· {mid}  {state}  {}  expires_ms={exp}\n",
-            format_bytes(size)
-        ));
-    }
-    if rows.len() > 40 {
-        body.push_str(&format!("…and {} more\n", rows.len() - 40));
-    }
-    body.push_str(
-        "\nQueued rows can be extended (Refresh then Extend). Expired rows need Tap to resend in chat.",
-    );
-    body
+    DeliveryState { connected: delivery_connected(), waiting }
 }
 
-fn format_bytes(n: u64) -> String {
-    const KB: u64 = 1024;
-    const MB: u64 = KB * 1024;
-    if n >= MB {
-        format!("{:.1} MB", n as f64 / MB as f64)
-    } else if n >= KB {
-        format!("{:.1} KB", n as f64 / KB as f64)
-    } else {
-        format!("{n} B")
-    }
+pub fn delivery_connected() -> bool {
+    crate::delivery_runtime::delivery_connection_status()["connected"] == true
 }
 
-/// Extend TTL for a still-queued mailbox message (to 30 days from now, the most the server keeps one).
-pub fn extend_mailbox_ttl(message_id: &str) -> Result<(), String> {
-    let mid = require_delivery_message_id(message_id)?;
-    let v = crate::delivery_runtime::delivery_extend_ttl(&mid, 30 * 24 * 3600);
-    if v.get("ok").and_then(|x| x.as_bool()) == Some(true) {
-        Ok(())
-    } else {
-        Err(v
-            .get("error")
-            .and_then(|x| x.as_str())
-            .unwrap_or("extend failed")
-            .to_string())
-    }
+/// The mailbox keeps a message for 30 days. An older one without an answer waits nowhere.
+const KEPT_MS: i64 = 30 * 24 * 60 * 60 * 1000;
+
+fn waits(line: &crate::dm_transcript_store::StoredChatLine, now_ms: i64) -> bool {
+    line.outgoing
+        && matches!(line.delivery.as_str(), "pending" | "sent")
+        && matches!(line.msg_kind.as_str(), "" | "text" | "voice" | "attachment_offer")
+        && line.created_at_ms.is_some_and(|at| now_ms - at < KEPT_MS)
 }
 
 /// Resend a failed/expired outbound text, voice note, or attachment as a **new** upload.
@@ -328,19 +266,7 @@ pub fn delivery_offline_hint() -> Option<String> {
                 .into(),
         );
     }
-    let err = status
-        .get("last_error")
-        .and_then(|v| v.as_str())
-        .unwrap_or("")
-        .trim();
-    if err.is_empty() {
-        Some(
-            "Delivery offline — message queued; peer will get it when the mailbox is reachable."
-                .into(),
-        )
-    } else {
-        Some(format!("Delivery offline — message queued. {err}"))
-    }
+    Some(crate::i18n::t("en", "err_network"))
 }
 
 /// A line of the app itself for the in-app log.

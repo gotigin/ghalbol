@@ -37,6 +37,8 @@ remove	Ukloni
 rename	Preimenuj
 remove_contact	Ukloni kontakt
 remove_contact_body	{name} više neće biti u vašim kontaktima. Poruke ostaju na ovom uređaju.
+block_body	{name} vam više ne može slati poruke ni zvati vas.
+messages_waiting	Još neisporučene poruke: {n}
 share	Podijeli pozivnicu
 paste	Zalijepi poveznicu pozivnice
 paste_body	Zalijepite poveznicu ghalbol:// ili https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Odbij
 flip_camera	Okreni kameru
 camera_on	Kamera uključena
 camera_off	Kamera isključena
-delivery	Pohrana za dostavu
 log	Zapisnik aplikacije
 key	Privatni ključ
 key_body	Unesite lozinku aplikacije u nastavku, a zatim prikažite ključ. Učinite to samo na privatnom mjestu.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Uključi biometrijsko otključavanje
 disable_biometric_unlock	Isključi biometrijsko otključavanje
 secret_help	Za prikaz tajne potrebna je lozinka aplikacije. Sigurnosne kopije čuvajte zajedno s lozinkom.
 nav_language	Jezik — jezik prikaza ove aplikacije
-nav_delivery	Pohrana za dostavu
 nav_log	Zapisnik aplikacije — dijagnostika sesije
 nav_about	Dostupnost i O aplikaciji
 language_body	Odaberite jezik ove aplikacije. Izvorni nazivi trebaju ugrađene fontove pisama.
@@ -172,8 +172,6 @@ clear	Očisti
 biometric_unlock	Biometrijsko otključavanje
 biometric_body	Unesite lozinku aplikacije, a zatim potvrdite otiskom prsta ili licem. Lozinka ostaje šifrirana u Android Keystoreu; lozinkom uvijek možete otključati.
 enable	Uključi
-loading_delivery_mailbox	Učitavanje sandučića za dostavu…
-extending_ttl	Produljenje TTL-a…
 changing_password	Mijenjanje lozinke…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Status je obrisan
 msg_status_saved	Status spremljen: {status}
 msg_display_name_cleared	Ime za prikaz je obrisano
 msg_display_name_saved	Ime za prikaz spremljeno — nove pozivnice ga sadrže
-msg_ttl_extended	TTL produljen
 msg_no_log_lines	Zapisnik je još prazan.
-msg_delivery_mailbox	Sandučić za dostavu
-msg_delivery_connected	Povezano: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvota: {used} / {total} ({percent} %)
-msg_delivery_stored	Spremljene poruke: {count}
 msg_alternate_path	Koristi se zamjenski put do mreže GhalBol.
 msg_no_network	Nema mreže — poruke ostaju u redu dok uređaj ne bude na mreži.
 msg_network_blocked_locally	Čini se da je ova mreža lokalno blokirana (prijava na Wi‑Fi ili DNS). Poruke ostaju u redu.
 msg_hosts_blocked	Čini se da su poslužitelji GhalBol blokirani na ovoj mreži. Pokušava se zamjenski put ako je Tor dostupan.
-msg_delivery_offline	Dostava nije dostupna — poruka je u redu; druga osoba primit će je kad sandučić bude dostupan.
-msg_delivery_offline_error	Dostava nije dostupna — poruka je u redu. {error}
 msg_queued_until_online	U redu dok ne budete na mreži
 msg_banner_incoming	Dolazni poziv · {name}
 msg_banner_calling	Pozivanje: {name}…

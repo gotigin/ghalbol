@@ -37,6 +37,8 @@ remove	ลบ
 rename	เปลี่ยน​ชื่อ
 remove_contact	ลบ​รายชื่อ​ติดต่อ
 remove_contact_body	{name} จะ​ไม่​อยู่​ใน​รายชื่อ​ติดต่อ​ของ​คุณ​อีก ข้อความ​ยัง​อยู่​ใน​อุปกรณ์​นี้
+block_body	{name} จะ​ส่ง​ข้อความ​หรือ​โทร​หา​คุณ​ไม่ได้​อีก​ต่อไป
+messages_waiting	ข้อความ​ที่​ยัง​ส่ง​ไม่ถึง: {n}
 share	แชร์​คำ​เชิญ
 paste	วาง​ลิงก์​คำ​เชิญ
 paste_body	วาง​ลิงก์ ghalbol:// หรือ https://ghalbol.com/connect/
@@ -48,7 +50,6 @@ decline	ปฏิเสธ
 flip_camera	สลับ​กล้อง
 camera_on	เปิด​กล้อง
 camera_off	ปิด​กล้อง
-delivery	ที่​เก็บ​การ​นำ​ส่ง
 log	บันทึก​แอป
 key	คีย์​ส่วนตัว
 key_body	ใส่​รหัสผ่าน​แอป​ด้านล่าง แล้ว​จึง​แสดง​คีย์ ทำ​เฉพาะ​ใน​ที่​ส่วนตัว​เท่านั้น
@@ -154,7 +155,6 @@ enable_biometric_unlock	เปิด​ใช้​การ​ปลด​ล�
 disable_biometric_unlock	ปิด​การ​ปลด​ล็อก​ด้วย​ไบโอเมตริก
 secret_help	ต้อง​ใช้​รหัสผ่าน​แอป​เพื่อ​ดู​คีย์​ลับ เก็บ​ข้อมูลสำรอง​ไว้​คู่​กับ​รหัสผ่าน
 nav_language	ภาษา — ภาษา​ที่​แสดง​ใน​แอป​นี้
-nav_delivery	ที่​เก็บ​การ​นำ​ส่ง
 nav_log	บันทึก​แอป — ข้อมูล​วินิจฉัย​ของ​เซสชัน
 nav_about	สถานะ​และ​เกี่ยวกับ
 language_body	เลือก​ภาษา​ของ​แอป​นี้ ชื่อ​ภาษา​ใน​อักษร​ของ​ตัว​เอง​ต้อง​ใช้​ฟอนต์​ที่​มา​กับ​แอป
@@ -172,8 +172,6 @@ clear	ล้าง
 biometric_unlock	ปลด​ล็อก​ด้วย​ไบโอเมตริก
 biometric_body	ใส่​รหัสผ่าน​แอป แล้ว​ยืนยัน​ด้วย​ลายนิ้วมือ​หรือ​ใบหน้า รหัสผ่าน​ของ​คุณ​ถูก​เข้ารหัส​ไว้​ใน Android Keystore คุณ​ยัง​ปลด​ล็อก​ด้วย​รหัสผ่าน​ได้​ทุก​เมื่อ
 enable	เปิด​ใช้
-loading_delivery_mailbox	กำลัง​โหลด​กล่อง​ข้อความ​นำ​ส่ง…
-extending_ttl	กำลัง​ขยาย TTL…
 changing_password	กำลัง​เปลี่ยน​รหัสผ่าน…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	ล้าง​สถานะ​แล้ว
 msg_status_saved	บันทึก​สถานะ​แล้ว: {status}
 msg_display_name_cleared	ล้าง​ชื่อ​ที่​แสดง​แล้ว
 msg_display_name_saved	บันทึก​ชื่อ​ที่​แสดง​แล้ว — คำ​เชิญ​ใหม่​จะ​มี​ชื่อ​นี้
-msg_ttl_extended	ขยาย TTL แล้ว
 msg_no_log_lines	ยัง​ไม่​มี​บันทึก
-msg_delivery_mailbox	กล่อง​ข้อความ​นำ​ส่ง
-msg_delivery_connected	เชื่อมต่อ​แล้ว: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	โควตา: {used} / {total} ({percent}%)
-msg_delivery_stored	ข้อความ​ที่​เก็บ​ไว้: {count}
 msg_alternate_path	กำลัง​ใช้​เส้นทาง​สำรอง​เพื่อ​เชื่อมต่อ GhalBol
 msg_no_network	ไม่​มี​เครือข่าย — ข้อความ​จะ​รอ​ใน​คิว​จนกว่า​อุปกรณ์​จะ​ออนไลน์
 msg_network_blocked_locally	เครือข่าย​นี้​ดู​เหมือน​ถูก​บล็อก​ใน​พื้นที่ (การ​ลง​ชื่อ​เข้า Wi‑Fi หรือ DNS) ข้อความ​จะ​รอ​ใน​คิว
 msg_hosts_blocked	โฮสต์ GhalBol ดู​เหมือน​ถูก​บล็อก​ใน​เครือข่าย​นี้ กำลัง​ลอง​เส้นทาง​สำรอง​หาก​มี Tor
-msg_delivery_offline	การ​นำ​ส่ง​ออฟไลน์ — ข้อความ​อยู่​ใน​คิว อีก​ฝ่าย​จะ​ได้​รับ​เมื่อ​เชื่อมต่อ​กล่อง​ข้อความ​ได้
-msg_delivery_offline_error	การ​นำ​ส่ง​ออฟไลน์ — ข้อความ​อยู่​ใน​คิว {error}
 msg_queued_until_online	รอ​ใน​คิว​จนกว่า​จะ​ออนไลน์
 msg_banner_incoming	สาย​เรียก​เข้า · {name}
 msg_banner_calling	กำลัง​โทร​หา {name}…

@@ -37,6 +37,8 @@ remove	हटाएँ
 rename	नाम बदलें
 remove_contact	संपर्क हटाएँ
 remove_contact_body	{name} अब आपके संपर्कों में नहीं रहेगा। संदेश इस डिवाइस पर बने रहेंगे।
+block_body	{name} अब आपको संदेश नहीं भेज सकेंगे और न कॉल कर सकेंगे।
+messages_waiting	अभी तक न पहुँचे संदेश: {n}
 share	आमंत्रण साझा करें
 paste	आमंत्रण लिंक चिपकाएँ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकाएँ।
@@ -48,7 +50,6 @@ decline	अस्वीकारें
 flip_camera	कैमरा बदलें
 camera_on	कैमरा चालू
 camera_off	कैमरा बंद
-delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	निजी कुंजी
 key_body	नीचे अपना ऐप पासवर्ड डालें, फिर कुंजी दिखाएँ। ऐसा सिर्फ़ किसी निजी जगह पर करें।
@@ -154,7 +155,6 @@ enable_biometric_unlock	बायोमेट्रिक अनलॉक चा
 disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करें
 secret_help	गुप्त कुंजी देखने के लिए ऐप पासवर्ड ज़रूरी है। बैकअप अपने पासवर्ड के साथ रखें।
 nav_language	भाषा — इस ऐप की प्रदर्शन भाषा
-nav_delivery	डिलीवरी स्टोरेज
 nav_log	ऐप लॉग — इस सत्र की जाँच जानकारी
 nav_about	उपलब्धता और परिचय
 language_body	इस ऐप की भाषा चुनें। मूल नाम दिखाने के लिए साथ आए लिपि फ़ॉन्ट चाहिए।
@@ -172,8 +172,6 @@ clear	साफ़ करें
 biometric_unlock	बायोमेट्रिक अनलॉक
 biometric_body	अपना ऐप पासवर्ड डालें, फिर फ़िंगरप्रिंट या चेहरे से पुष्टि करें। आपका पासवर्ड Android Keystore में एन्क्रिप्टेड रहता है; आप कभी भी पासवर्ड से अनलॉक कर सकते हैं।
 enable	चालू करें
-loading_delivery_mailbox	डिलीवरी मेलबॉक्स लोड हो रहा है…
-extending_ttl	TTL बढ़ाया जा रहा है…
 changing_password	पासवर्ड बदला जा रहा है…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	स्टेटस हटाया गया
 msg_status_saved	स्टेटस सहेजा गया: {status}
 msg_display_name_cleared	प्रदर्शित नाम हटाया गया
 msg_display_name_saved	प्रदर्शित नाम सहेजा गया — नए आमंत्रणों में यह शामिल होगा
-msg_ttl_extended	TTL बढ़ाया गया
 msg_no_log_lines	अभी कोई लॉग नहीं।
-msg_delivery_mailbox	डिलीवरी मेलबॉक्स
-msg_delivery_connected	जुड़ा है: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
-msg_delivery_stored	सहेजे गए संदेश: {count}
 msg_alternate_path	GhalBol तक पहुँचने के लिए दूसरा रास्ता इस्तेमाल हो रहा है।
 msg_no_network	नेटवर्क नहीं है — डिवाइस ऑनलाइन होने तक संदेश कतार में रहेंगे।
 msg_network_blocked_locally	यह नेटवर्क स्थानीय रूप से रुका हुआ लगता है (Wi‑Fi लॉगिन या DNS)। संदेश कतार में रहेंगे।
 msg_hosts_blocked	इस नेटवर्क पर GhalBol सर्वर ब्लॉक लगते हैं। Tor उपलब्ध हो तो दूसरा रास्ता आज़माया जा रहा है।
-msg_delivery_offline	डिलीवरी ऑफ़लाइन है — संदेश कतार में है; मेलबॉक्स तक पहुँच होने पर सामने वाले को मिल जाएगा।
-msg_delivery_offline_error	डिलीवरी ऑफ़लाइन है — संदेश कतार में है। {error}
 msg_queued_until_online	ऑनलाइन होने तक कतार में
 msg_banner_incoming	आने वाली कॉल · {name}
 msg_banner_calling	{name} को कॉल कर रहे हैं…
