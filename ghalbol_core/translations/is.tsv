@@ -78,8 +78,6 @@ hint_import_key	Límdu einkalykil og veldu reiknirit hans (secp256k1, ed25519 e�
 import_existing_key	Flytja inn fyrirliggjandi lykil
 password_hint	Lykilorð
 private_key_hex	Einkalykill (sextándakerfi)
-show	Sýna
-hide	Fela
 unlock_with_biometrics	Opna með lífkennum
 forgot_password	Gleymdirðu lykilorðinu?
 delete_identity	Eyða auðkenni af þessu tæki
@@ -144,7 +142,7 @@ secret_help	Lykilorð forritsins þarf til að skoða leynilykilinn. Geymdu öry
 nav_language	Tungumál — birtingarmál forritsins
 nav_log	Atvikaskrá — greining á lotu
 nav_about	Staða og Um
-language_body	Veldu tungumál forritsins. Heiti tungumála á eigin máli þurfa leturgerðirnar sem fylgja forritinu.
+language_body	Veldu tungumál forritsins.
 current_password	Núverandi lykilorð
 new_password	Nýtt lykilorð
 confirm_new_password	Staðfesta nýtt lykilorð

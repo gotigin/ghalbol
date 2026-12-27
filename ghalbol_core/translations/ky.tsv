@@ -78,8 +78,6 @@ hint_import_key	Купуя ачкычты коюп, анын алгоритми�
 import_existing_key	Бар ачкычты импорттоо
 password_hint	Сырсөз
 private_key_hex	Купуя ачкыч (он алтылык)
-show	Көрсөтүү
-hide	Жашыруу
 unlock_with_biometrics	Биометрия менен ачуу
 forgot_password	Сырсөздү унуттуңузбу?
 delete_identity	Бул түзмөктөгү инсандыкты өчүрүү
@@ -144,7 +142,7 @@ secret_help	Жашыруун ачкычты көрүү үчүн колдонмо
 nav_language	Тил — колдонмонун интерфейс тили
 nav_log	Колдонмо журналы — сеанс диагностикасы
 nav_about	Абал жана колдонмо тууралуу
-language_body	Бул колдонмонун тилин тандаңыз. Тилдердин өз аттарын көрсөтүү үчүн камтылган ариптер керек.
+language_body	Бул колдонмонун тилин тандаңыз.
 current_password	Учурдагы сырсөз
 new_password	Жаңы сырсөз
 confirm_new_password	Жаңы сырсөздү ырастаңыз

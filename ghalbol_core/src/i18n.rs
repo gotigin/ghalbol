@@ -152,6 +152,19 @@ pub const LANGUAGES: &[LanguageInfo] = &[
     LanguageInfo { code: "gn", name_en: "Guarani", native_name: "Avañe'ẽ", region: "Americas" },
 ];
 
+/// The languages whose own name, English name or code contains `search`; all of them for none.
+pub fn find_languages(search: &str) -> Vec<&'static LanguageInfo> {
+    let search = search.trim().to_lowercase();
+    LANGUAGES
+        .iter()
+        .filter(|lang| {
+            lang.native_name.to_lowercase().contains(&search)
+                || lang.name_en.to_lowercase().contains(&search)
+                || lang.code.eq_ignore_ascii_case(&search)
+        })
+        .collect()
+}
+
 /// The OS language (`LANG`, e.g. `hi_IN.UTF-8`) as a catalogue code.
 pub fn system_code() -> String {
     let raw = std::env::var("LANG").unwrap_or_default();

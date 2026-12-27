@@ -1,4 +1,5 @@
 //! App methods (Makepad shell).
+use crate::nav_bar::NavBarWidgetRefExt;
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, FileStanding, RosterEntry};
@@ -10,6 +11,7 @@ use crate::chat_helpers::*;
 use crate::chat_photo::{self, ChatPhoto, ChatPhotoAction};
 use crate::env_load::*;
 use crate::i18n;
+use crate::menu_row;
 use crate::voice_bar::VoiceBarAction;
 
 impl App {
@@ -285,28 +287,8 @@ impl App {
             mod.state.people = []
             true
         });
-        let mut last_region = "";
-        for lang in i18n::LANGUAGES {
-            if lang.region != last_region {
-                last_region = lang.region;
-                let region = lang.region.to_string();
-                script_eval!(cx, {
-                    mod.state.languages.push({ code: "" name: #(region) })
-                    true
-                });
-            }
-            let code = lang.code.to_string();
-            let name = if lang.native_name == lang.name_en {
-                lang.native_name.to_string()
-            } else {
-                format!("{} — {}", lang.native_name, lang.name_en)
-            };
-            script_eval!(cx, {
-                mod.state.languages.push({ code: #(code) name: #(name) })
-                true
-            });
-        }
-        script_eval!(cx, { ui.sheet_copy.render() });
+        self.ui.text_input(cx, ids!(people_search)).set_text(cx, "");
+        self.paint_languages(cx, "");
         self.sync_sheet_copy_text(cx, &lang_title_sync, &lang_body_sync);
         self.show_copies_box(cx, "lang");
         self.show_sheet_button(cx, self.keyboard_free);
@@ -316,8 +298,61 @@ impl App {
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(alias_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(people_title)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(people_search_row)).set_visible(cx, true);
         self.set_screen(cx, "sheet");
         self.record_hub_nav();
+    }
+
+    /// The languages that `search` finds, by region, with a mark at the one in use.
+    fn paint_languages(&mut self, cx: &mut Cx, search: &str) {
+        script_eval!(cx, {
+            mod.state.languages = []
+            true
+        });
+        let found = i18n::find_languages(search);
+        if found.is_empty() {
+            let name = i18n::tr("no_matches");
+            script_eval!(cx, {
+                mod.state.languages.push({ code: "" name: #(name) sign: "" on: false })
+                true
+            });
+        }
+        let mut last_region = "";
+        for lang in found {
+            if lang.region != last_region {
+                last_region = lang.region;
+                let region = lang.region.to_string();
+                script_eval!(cx, {
+                    mod.state.languages.push({ code: "" name: #(region) sign: "" on: false })
+                    true
+                });
+            }
+            let on = lang.code == self.lang;
+            let sign = if on { menu_row::CHOSEN } else { menu_row::NOT_CHOSEN };
+            let code = lang.code.to_string();
+            let name = if lang.native_name == lang.name_en {
+                lang.native_name.to_string()
+            } else {
+                format!("{} — {}", lang.native_name, lang.name_en)
+            };
+            script_eval!(cx, {
+                mod.state.languages.push({ code: #(code) name: #(name) sign: #(sign) on: #(on) })
+                true
+            });
+        }
+        script_eval!(cx, { ui.sheet_copy.render() });
+        self.ui.widget(cx, ids!(sheet_view)).redraw(cx);
+    }
+
+    pub(crate) fn on_language_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        if self.page != "lang" {
+            return;
+        }
+        if let Some(search) = self.ui.text_input(cx, ids!(people_search)).changed(actions) {
+            self.paint_languages(cx, &search);
+            self.ui.view(cx, ids!(sheet_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+        }
     }
 
     pub(crate) fn sync_play(&mut self, cx: &mut Cx) {
@@ -603,42 +638,28 @@ impl App {
         let scan_nav = scan.clone();
         let delivery_nav = delivery.clone();
         let show_qr = invitation.clone();
+        let bottom = [chats.clone(), contacts.clone(), invite_tab.clone(), settings.clone()];
         let nav = [
-            chats.clone(),
-            chats.clone(),
             chats.clone(),
             chats,
             contacts.clone(),
-            contacts.clone(),
-            contacts.clone(),
             contacts,
             invite_tab.clone(),
-            invite_tab.clone(),
-            invite_tab.clone(),
             invite_tab,
-            settings.clone(),
-            settings.clone(),
             settings.clone(),
             settings,
         ];
         let [
             tab_chats_l,
             tab_chats_on_l,
-            bottom_chats_l,
-            bottom_chats_on_l,
             tab_contacts_l,
             tab_contacts_on_l,
-            bottom_contacts_l,
-            bottom_contacts_on_l,
             tab_invite_l,
             tab_invite_on_l,
-            bottom_invite_l,
-            bottom_invite_on_l,
             tab_settings_l,
             tab_settings_on_l,
-            bottom_settings_l,
-            bottom_settings_on_l,
         ] = nav;
+        self.ui.nav_bar(cx, ids!(bottom_nav_bar)).set_words(cx, bottom);
         let _ = unlock; // push_identity_copy owns the identity button's words.
         let tx = |k: &str| i18n::phrase(lang, k);
         let (t_download, t_open, t_save, t_unknown) =
@@ -671,8 +692,7 @@ impl App {
             (tx("nav_language"), tx("delivery_short"), tx("nav_log"), tx("nav_about"));
         let (trust_text, trust_add, trust_block) =
             (tx("trust_unknown_text"), tx("add_short"), tx("block"));
-        let (show_label, back_label, bio_button, delete_label) = (
-            tx("show"),
+        let (back_label, bio_button, delete_label) = (
             tx("back"),
             tx("unlock_with_biometrics"),
             tx("delete_identity"),
@@ -684,8 +704,6 @@ impl App {
             tx("status_in_call"),
             tx("clear"),
         );
-        let secret_eye_label = show_label.clone();
-        let again_eye_label = show_label.clone();
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
@@ -698,9 +716,6 @@ impl App {
             mod.state.t_open = #(t_open)
             mod.state.t_save = #(t_save)
             mod.state.t_unknown = #(t_unknown)
-            ui.password_eye.set_text(#(show_label))
-            ui.again_eye.set_text(#(again_eye_label))
-            ui.secret_eye.set_text(#(secret_eye_label))
             ui.biometric_button.set_text(#(bio_button))
             ui.delete_button.set_text(#(delete_label))
             ui.back_button.set_text(#(back_label))
@@ -768,20 +783,12 @@ impl App {
             // Hub peers — idle + active faces share the same label.
             ui.tab_chats.set_text(#(tab_chats_l))
             ui.tab_chats_on.set_text(#(tab_chats_on_l))
-            ui.bottom_chats.set_text(#(bottom_chats_l))
-            ui.bottom_chats_on.set_text(#(bottom_chats_on_l))
             ui.tab_contacts.set_text(#(tab_contacts_l))
             ui.tab_contacts_on.set_text(#(tab_contacts_on_l))
-            ui.bottom_contacts.set_text(#(bottom_contacts_l))
-            ui.bottom_contacts_on.set_text(#(bottom_contacts_on_l))
             ui.tab_invite.set_text(#(tab_invite_l))
             ui.tab_invite_on.set_text(#(tab_invite_on_l))
-            ui.bottom_invite.set_text(#(bottom_invite_l))
-            ui.bottom_invite_on.set_text(#(bottom_invite_on_l))
             ui.tab_settings.set_text(#(tab_settings_l))
             ui.tab_settings_on.set_text(#(tab_settings_on_l))
-            ui.bottom_settings.set_text(#(bottom_settings_l))
-            ui.bottom_settings_on.set_text(#(bottom_settings_on_l))
             // Room ⋮ menu + peer HubDest rows (composer IconBtn glyphs stay FA).
             ui.menu_call_button.set_text(#(voice_call))
             ui.menu_video_button.set_text(#(video_call))
@@ -1260,6 +1267,7 @@ impl App {
             let pk = row.public_key_hex.clone();
             let initial = roster_initial(row);
             let status = i18n::shown_preview(&row.availability);
+            let missed = if host::is_missed_call(&row.preview) { "1" } else { "0" };
             let preview = if self.is_invited_live(&pk) {
                 i18n::trf("live_invited", &[("name", &title)])
             } else if row.preview.is_empty() {
@@ -1277,6 +1285,7 @@ impl App {
                     initial: #(initial)
                     status: #(status)
                     preview: #(preview)
+                    missed: #(missed)
                     unknown: #(unknown)
                     pk: #(pk)
                     unread: #(unread)

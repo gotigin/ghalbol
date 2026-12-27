@@ -78,8 +78,6 @@ hint_import_key	Mag-paste ng pribadong key at piliin ang algorithm nito (secp256
 import_existing_key	Mag-import ng dati nang key
 password_hint	Password
 private_key_hex	Pribadong key (hex)
-show	Ipakita
-hide	Itago
 unlock_with_biometrics	I-unlock gamit ang biometrics
 forgot_password	Nakalimutan ang password?
 delete_identity	Burahin ang identity sa device na ito
@@ -144,7 +142,7 @@ secret_help	Kailangan ang password ng app para makita ang lihim na ito. Itabi an
 nav_language	Wika — wikang ipinapakita ng app na ito
 nav_log	Log ng app — diagnostics ng session
 nav_about	Availability at Tungkol
-language_body	Piliin ang wika ng app na ito. Kailangan ng mga katutubong pangalan ang mga kasamang font ng sulat.
+language_body	Piliin ang wika ng app na ito.
 current_password	Kasalukuyang password
 new_password	Bagong password
 confirm_new_password	Kumpirmahin ang bagong password

@@ -78,8 +78,6 @@ hint_import_key	निजी चाबी चिपकाईं आ ओकर �
 import_existing_key	पहिले से बनल चाबी इंपोर्ट करीं
 password_hint	पासवर्ड
 private_key_hex	निजी चाबी (हेक्स)
-show	देखाईं
-hide	लुकाईं
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करीं
 forgot_password	पासवर्ड भुला गइल?
 delete_identity	एह डिवाइस से पहचान मिटाईं
@@ -144,7 +142,7 @@ secret_help	गुप्त चाबी देखे खातिर ऐप प
 nav_language	भाषा — एह ऐप के देखावे के भाषा
 nav_log	ऐप लॉग — एह सत्र के जाँच
 nav_about	उपलब्धता आ जानकारी
-language_body	एह ऐप खातिर भाषा चुनीं। अपना लिपि में नाम देखावे खातिर ऐप में आइल फॉन्ट चाहीं।
+language_body	एह ऐप खातिर भाषा चुनीं।
 current_password	अभी के पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नया पासवर्ड पक्का करीं

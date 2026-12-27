@@ -84,8 +84,6 @@ hint_import_key	Emboja peteĩ yave ñemi ha eiporavo ialgoritmo (secp256k1, ed25
 import_existing_key	Gueru peteĩ yave oĩmava
 password_hint	Ñe'ẽñemi
 private_key_hex	Yave ñemi (hex)
-show	Hechauka
-hide	Mokañy
 unlock_with_biometrics	Pe'a biometría rupive
 forgot_password	Nderesarái ñe'ẽñemígui?
 delete_identity	Mboguete ñeikuaaukaha ko mba'e'okágui
@@ -156,7 +154,7 @@ secret_help	Tekotevẽ app ñe'ẽñemi rehecha hag̃ua mba'e ñemi. Eñongatu �
 nav_language	Ñe'ẽ — ko app ñe'ẽ ojehechaukáva
 nav_log	App rembiasakue — ko jeike rembiapo
 nav_about	Jeguereko ha Rehegua
-language_body	Eiporavo ko app ñe'ẽ. Téra ñe'ẽ teetéme oikotevẽ app oguerúva tai.
+language_body	Eiporavo ko app ñe'ẽ.
 current_password	Ñe'ẽñemi ko'ag̃agua
 new_password	Ñe'ẽñemi pyahu
 confirm_new_password	Moneĩ ñe'ẽñemi pyahu

@@ -78,8 +78,6 @@ hint_import_key	Liitä yksityinen avain ja valitse sen algoritmi (secp256k1, ed2
 import_existing_key	Tuo olemassa oleva avain
 password_hint	Salasana
 private_key_hex	Yksityinen avain (heksa)
-show	Näytä
-hide	Piilota
 unlock_with_biometrics	Avaa biometriikalla
 forgot_password	Unohditko salasanan?
 delete_identity	Poista identiteetti tältä laitteelta
@@ -144,7 +142,7 @@ secret_help	Salaisen avaimen näyttämiseen tarvitaan sovelluksen salasana. Säi
 nav_language	Kieli — tämän sovelluksen näyttökieli
 nav_log	Sovellusloki — istunnon diagnostiikka
 nav_about	Tavoitettavuus ja tietoja
-language_body	Valitse tämän sovelluksen kieli. Kielten omat nimet tarvitsevat sovelluksen mukana tulevat fontit.
+language_body	Valitse tämän sovelluksen kieli.
 current_password	Nykyinen salasana
 new_password	Uusi salasana
 confirm_new_password	Vahvista uusi salasana

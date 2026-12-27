@@ -84,8 +84,6 @@ hint_import_key	Lẹ kọ́kọ́rọ́ àdáni kan, kí o sì yan àlùgóríd�
 import_existing_key	Mú kọ́kọ́rọ́ tí ó wà tẹ́lẹ̀ wọlé
 password_hint	Ọ̀rọ̀ ìgbaniwọlé
 private_key_hex	Kọ́kọ́rọ́ àdáni (hex)
-show	Fihàn
-hide	Má fihàn
 unlock_with_biometrics	Ṣí pẹ̀lú ìka tàbí ojú
 forgot_password	Ṣé o gbàgbé ọ̀rọ̀ ìgbaniwọlé?
 delete_identity	Pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
@@ -156,7 +154,7 @@ secret_help	A nílò ọ̀rọ̀ ìgbaniwọlé áàpù láti rí àṣírí ná
 nav_language	Èdè — èdè ìfihàn fún áàpù yìí
 nav_log	Àkọsílẹ̀ áàpù — àyẹ̀wò ìgbà yìí
 nav_about	Wíwà àti Nípa
-language_body	Yan èdè fún áàpù yìí. Orúkọ èdè ní ìkọ̀wé tiwọn nílò àwọn fọ́ǹtì tí a fi kún un.
+language_body	Yan èdè fún áàpù yìí.
 current_password	Ọ̀rọ̀ ìgbaniwọlé lọ́wọ́lọ́wọ́
 new_password	Ọ̀rọ̀ ìgbaniwọlé tuntun
 confirm_new_password	Jẹ́rìí ọ̀rọ̀ ìgbaniwọlé tuntun

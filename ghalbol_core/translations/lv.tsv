@@ -78,8 +78,6 @@ hint_import_key	Ielīmējiet privāto atslēgu un izvēlieties tās algoritmu (s
 import_existing_key	Importēt esošu atslēgu
 password_hint	Parole
 private_key_hex	Privātā atslēga (hex)
-show	Rādīt
-hide	Slēpt
 unlock_with_biometrics	Atbloķēt ar biometriju
 forgot_password	Aizmirsāt paroli?
 delete_identity	Dzēst identitāti šajā ierīcē
@@ -144,7 +142,7 @@ secret_help	Lai skatītu noslēpumu, vajadzīga lietotnes parole. Glabājiet rez
 nav_language	Valoda — šīs lietotnes saskarnes valoda
 nav_log	Lietotnes žurnāls — sesijas diagnostika
 nav_about	Pieejamība un par lietotni
-language_body	Izvēlieties šīs lietotnes valodu. Valodu nosaukumiem oriģinālrakstībā vajadzīgi iekļautie fonti.
+language_body	Izvēlieties šīs lietotnes valodu.
 current_password	Pašreizējā parole
 new_password	Jaunā parole
 confirm_new_password	Apstipriniet jauno paroli

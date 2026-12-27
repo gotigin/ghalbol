@@ -93,6 +93,8 @@ script_mod! {
     mod.widgets.TextInput.draw_text.text_style.font_family = WorldFonts
     mod.widgets.CallButton.draw_sign.text_style.font_family = WorldFonts
     mod.widgets.CallButton.draw_word.text_style.font_family = WorldFonts
+    mod.widgets.NavBar.draw_sign.text_style.font_family = WorldFonts
+    mod.widgets.NavBar.draw_word.text_style.font_family = WorldFonts
     mod.widgets.VoiceBar.draw_sign.text_style.font_family = WorldFonts
     mod.widgets.VoiceBar.draw_time.text_style.font_family = WorldFonts
     mod.widgets.VoiceBar.draw_speed.text_style.font_family = WorldFonts
@@ -191,7 +193,8 @@ script_mod! {
         height: Fit
         flow: Right{wrap: true}
         align: Align{x: 0.5 y: 0.5}
-        label_walk: Walk{width: Fit, height: Fit, margin: Inset{left: 4. right: 4. top: 0. bottom: 0.}}
+        label_walk: Walk{width: Fill, height: Fit, margin: Inset{left: 4. right: 4. top: 0. bottom: 0.}}
+        label_align: Align{x: 0.5 y: 0.5}
         draw_text.max_lines: 4
         draw_text.text_overflow: Clip
     }
@@ -200,7 +203,8 @@ script_mod! {
         height: Fit
         flow: Right{wrap: true}
         align: Align{x: 0.5 y: 0.5}
-        label_walk: Walk{width: Fit, height: Fit, margin: Inset{left: 4. right: 4. top: 0. bottom: 0.}}
+        label_walk: Walk{width: Fill, height: Fit, margin: Inset{left: 4. right: 4. top: 0. bottom: 0.}}
+        label_align: Align{x: 0.5 y: 0.5}
         draw_text.max_lines: 4
         draw_text.text_overflow: Clip
     }
@@ -209,7 +213,8 @@ script_mod! {
         height: Fit
         flow: Right{wrap: true}
         align: Align{x: 0.5 y: 0.5}
-        label_walk: Walk{width: Fit, height: Fit, margin: Inset{left: 4. right: 4. top: 0. bottom: 0.}}
+        label_walk: Walk{width: Fill, height: Fit, margin: Inset{left: 4. right: 4. top: 0. bottom: 0.}}
+        label_align: Align{x: 0.5 y: 0.5}
         draw_text.max_lines: 4
         draw_text.text_overflow: Clip
     }
@@ -642,79 +647,23 @@ script_mod! {
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 13
     }
-    // Phone bottom peers (<720) — scrollable chips; same idle/active Overlay rule.
-    // Phone bottom peers carry no mark, so the label is centred with even
-    // padding. (They used the rail's 36 px mark gutter: labels sat off-centre
-    // and only three of the four peers fitted a 360 px phone.)
-    let NavChip = Button{
-        width: Fit{min: FitBound.Abs(72.)}
-        height: 56
-        padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
-        align: Align{x: 0.5 y: 0.5}
-        grab_key_focus: false
-        reset_hover_on_click: true
-        label_walk: Walk{width: Fit, height: Fit, margin: Inset{left: 0. right: 0.}}
-        icon_walk: Walk{width: 0. height: 0.}
-        draw_bg.border_size: 0.0
-        draw_bg.border_radius: 12.0
-        draw_bg.color: #00000000
-        draw_bg.color_hover: look.hover
-        draw_bg.color_down: look.down
-        draw_bg.color_focus: #00000000
-        draw_bg.border_color: #00000000
+    // Rail mark, the same sign as in the bar of a phone (`nav_bar.rs`). It sits in a `NavMarkSlot`
+    // laid over the tab (Overlay slot): the slot centres it. `paint_nav_tabs` gives it the colour of
+    // the words beside it.
+    let NavMark = Label{
+        width: Fit
+        height: Fit
+        padding: 0
         draw_text.color: look.soft
-        draw_text.color_hover: look.ink
-        draw_text.color_down: look.ink
-        draw_text.color_focus: look.soft
-        draw_text.text_style.font_size: 12
-    }
-    let NavChipOn = Button{
-        width: Fit{min: FitBound.Abs(72.)}
-        height: 56
-        padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
-        align: Align{x: 0.5 y: 0.5}
-        grab_key_focus: false
-        reset_hover_on_click: true
-        label_walk: Walk{width: Fit, height: Fit, margin: Inset{left: 0. right: 0.}}
-        icon_walk: Walk{width: 0. height: 0.}
-        draw_bg.border_size: 0.0
-        draw_bg.border_radius: 12.0
-        draw_bg.color: look.brand
-        draw_bg.color_hover: look.brand
-        draw_bg.color_down: look.brand_down
-        draw_bg.color_focus: look.brand
-        draw_bg.border_color: look.brand
-        draw_text.color: #FFFFFF
-        draw_text.color_hover: #FFFFFF
-        draw_text.color_down: #FFFFFF
-        draw_text.color_focus: #FFFFFF
-        draw_text.text_style.font_size: 12
-    }
-    // Rail mark. It sits in a `NavMarkSlot` laid over the tab (Overlay slot):
-    // the slot's padding and align place it. `abs_pos` here is window space,
-    // which put every mark outside its tab.
-    let NavMark = Image{
-        width: 22
-        height: 22
-        fit: ImageFit.Stretch
-        // 1.0 while its tab is selected: the marks are navy, and so is the
-        // selected tab, so they are lightened there (`paint_nav_tabs`), and all of them on a dark bar.
-        draw_bg +: {
-            lit: instance(0.0)
-            wash: uniform(look.mark_wash)
-            pixel: fn() {
-                let color = self.get_color()
-                return Pal.premul(vec4(mix(color.xyz, vec3(1.0, 1.0, 1.0), max(self.lit * 0.85, self.wash.w)), color.w * self.opacity))
-            }
-        }
+        draw_text.text_style.font_size: 13
     }
     let NavMarkSlot = View{
-        width: Fit
-        height: 42
+        width: 40
+        height: 46
         // Same top margin as RailTab, so the mark centres on a one-line label.
         margin: Inset{left: 0. right: 0. top: 4. bottom: 0.}
-        align: Align{x: 0.0 y: 0.5}
-        padding: Inset{left: 12. right: 0. top: 0. bottom: 0.}
+        align: Align{x: 0.5 y: 0.5}
+        padding: Inset{left: 10. right: 6. top: 0. bottom: 0.}
     }
     // A message that the search found: whose chat, when, and the words around the hit.
     let FoundRow = RoundedView{
@@ -806,13 +755,28 @@ script_mod! {
                 max_lines: 1
                 text_overflow: Ellipsis
             }
-            preview := Label{
+            last := View{
                 width: Fill
-                text: ""
-                draw_text.color: look.faint
-                draw_text.text_style.font_size: 13
-                max_lines: 1
-                text_overflow: Ellipsis
+                height: Fit
+                flow: Right
+                spacing: 6
+                align: Align{y: 0.5}
+                // The newest line is a call nobody answered here.
+                missed := Label{
+                    visible: false
+                    text: "\u{f095}"
+                    draw_text.color: look.stop
+                    draw_text.text_style.font_size: 11
+                    draw_text.text_style.font_family: WorldFonts
+                }
+                preview := Label{
+                    width: Fill
+                    text: ""
+                    draw_text.color: look.faint
+                    draw_text.text_style.font_size: 13
+                    max_lines: 1
+                    text_overflow: Ellipsis
+                }
             }
         }
         side := View{
@@ -1139,8 +1103,6 @@ script_mod! {
     mod.widgets.Bar = Bar
     mod.widgets.RailTab = RailTab
     mod.widgets.RailTabOn = RailTabOn
-    mod.widgets.NavChip = NavChip
-    mod.widgets.NavChipOn = NavChipOn
     mod.widgets.NavMark = NavMark
     mod.widgets.NavMarkSlot = NavMarkSlot
     mod.widgets.RosterRow = RosterRow

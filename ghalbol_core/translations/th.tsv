@@ -84,8 +84,6 @@ hint_import_key	วาง​คีย์​ส่วนตัว​แล้ว�
 import_existing_key	นำ​เข้า​คีย์​ที่​มี​อยู่
 password_hint	รหัสผ่าน
 private_key_hex	คีย์​ส่วนตัว (ฐานสิบหก)
-show	แสดง
-hide	ซ่อน
 unlock_with_biometrics	ปลด​ล็อก​ด้วย​ไบโอเมตริก
 forgot_password	ลืม​รหัสผ่าน?
 delete_identity	ลบ​ตัวตน​บน​อุปกรณ์​นี้
@@ -156,7 +154,7 @@ secret_help	ต้อง​ใช้​รหัสผ่าน​แอป​�
 nav_language	ภาษา — ภาษา​ที่​แสดง​ใน​แอป​นี้
 nav_log	บันทึก​แอป — ข้อมูล​วินิจฉัย​ของ​เซสชัน
 nav_about	สถานะ​และ​เกี่ยวกับ
-language_body	เลือก​ภาษา​ของ​แอป​นี้ ชื่อ​ภาษา​ใน​อักษร​ของ​ตัว​เอง​ต้อง​ใช้​ฟอนต์​ที่​มา​กับ​แอป
+language_body	เลือก​ภาษา​ของ​แอป​นี้
 current_password	รหัสผ่าน​ปัจจุบัน
 new_password	รหัสผ่าน​ใหม่
 confirm_new_password	ยืนยัน​รหัสผ่าน​ใหม่

@@ -166,7 +166,7 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                 }
-                                password_eye := Quiet{ text: "Show" }
+                                password_eye := IconBtn{ text: "\u{f06e}" }
                             }
                             // A new password is typed twice: nobody can reset a mistyped one.
                             again_row := View{
@@ -182,7 +182,7 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                 }
-                                again_eye := Quiet{ text: "Show" }
+                                again_eye := IconBtn{ text: "\u{f06e}" }
                             }
                             secret_row := View{
                                 width: Fill
@@ -196,7 +196,7 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                 }
-                                secret_eye := Quiet{ text: "Show" }
+                                secret_eye := IconBtn{ text: "\u{f06e}" }
                             }
                             unlock_button := StackPrimaryBtn{ text: "Continue" }
                             // Only while an identity is made or imported: before the first message.
@@ -362,31 +362,31 @@ script_mod! {
                                 width: Fill height: Fit flow: Overlay
                                 tab_chats := RailTab{ text: "Chats" }
                                 tab_chats_on := RailTabOn{ text: "Chats" visible: false }
-                                NavMarkSlot{ mark_chats := NavMark{} }
+                                NavMarkSlot{ mark_chats := NavMark{ text: "\u{f086}" } }
                             }
                             rail_contacts_slot := View{
                                 width: Fill height: Fit flow: Overlay
                                 tab_contacts := RailTab{ text: "Contacts" }
                                 tab_contacts_on := RailTabOn{ text: "Contacts" visible: false }
-                                NavMarkSlot{ mark_contacts := NavMark{} }
+                                NavMarkSlot{ mark_contacts := NavMark{ text: "\u{f500}" } }
                             }
                             rail_invite_slot := View{
                                 width: Fill height: Fit flow: Overlay
                                 tab_invite := RailTab{ text: "Invite" }
                                 tab_invite_on := RailTabOn{ text: "Invite" visible: false }
-                                NavMarkSlot{ mark_invite := NavMark{} }
+                                NavMarkSlot{ mark_invite := NavMark{ text: "\u{f234}" } }
                             }
                             rail_settings_slot := View{
                                 width: Fill height: Fit flow: Overlay
                                 tab_settings := RailTab{ text: "Settings" }
                                 tab_settings_on := RailTabOn{ text: "Settings" visible: false }
-                                NavMarkSlot{ mark_settings := NavMark{} }
+                                NavMarkSlot{ mark_settings := NavMark{ text: "\u{f013}" } }
                             }
                             Filler{}
                             rail_lock_slot := View{
                                 width: Fill height: Fit flow: Overlay
                                 lock_button := RailTab{ text: "Lock" }
-                                NavMarkSlot{ mark_lock := NavMark{} }
+                                NavMarkSlot{ mark_lock := NavMark{ text: "\u{f023}" } }
                             }
                         }
                         rail_divider := SolidView{
@@ -531,7 +531,8 @@ script_mod! {
                                                     body.title.text: row.title
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
-                                                    body.preview.text: row.preview
+                                                    body.last.missed.visible: row.missed == "1"
+                                                    body.last.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -565,7 +566,8 @@ script_mod! {
                                                     body.title.text: row.title
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
-                                                    body.preview.text: row.preview
+                                                    body.last.missed.visible: row.missed == "1"
+                                                    body.last.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -582,8 +584,9 @@ script_mod! {
                                                     body.title.draw_text.color: look.link
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
-                                                    body.preview.text: row.preview
-                                                    body.preview.draw_text.color: look.ink
+                                                    body.last.missed.visible: row.missed == "1"
+                                                    body.last.preview.text: row.preview
+                                                    body.last.preview.draw_text.color: look.ink
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -596,7 +599,8 @@ script_mod! {
                                                     body.title.text: row.title
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
-                                                    body.preview.text: row.preview
+                                                    body.last.missed.visible: row.missed == "1"
+                                                    body.last.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -1854,36 +1858,8 @@ script_mod! {
                             height: Fit
                             flow: Right
                             spacing: 0
-                            padding: Inset{left: 8. right: 8. top: 8. bottom: 8.}
-                            align: Align{y: 0.5}
-                            bottom_nav_scroll := HScroll{
-                                width: Fill
-                                height: 64
-                                // All four peers fit a 360 px phone; a narrower
-                                // window (or a long translation) scrolls.
-                                spacing: 6
-                                padding: Inset{left: 4. right: 4. top: 4. bottom: 4.}
-                                bottom_chats_slot := View{
-                                    width: Fit height: Fit flow: Overlay
-                                    bottom_chats := NavChip{ text: "Chats" }
-                                    bottom_chats_on := NavChipOn{ text: "Chats" visible: false }
-                                }
-                                bottom_contacts_slot := View{
-                                    width: Fit height: Fit flow: Overlay
-                                    bottom_contacts := NavChip{ text: "Contacts" }
-                                    bottom_contacts_on := NavChipOn{ text: "Contacts" visible: false }
-                                }
-                                bottom_invite_slot := View{
-                                    width: Fit height: Fit flow: Overlay
-                                    bottom_invite := NavChip{ text: "Invite" }
-                                    bottom_invite_on := NavChipOn{ text: "Invite" visible: false }
-                                }
-                                bottom_settings_slot := View{
-                                    width: Fit height: Fit flow: Overlay
-                                    bottom_settings := NavChip{ text: "Settings" }
-                                    bottom_settings_on := NavChipOn{ text: "Settings" visible: false }
-                                }
-                            }
+                            padding: Inset{left: 2. right: 2. top: 4. bottom: 4.}
+                            bottom_nav_bar := NavBar{}
                         }
                     }
                     sheet_view := Panel{
@@ -2003,17 +1979,21 @@ script_mod! {
                                     if state.languages.len() > 0
                                         for i, row in state.languages {
                                             if row.code == ""
-                                                Selectable{
+                                                // A Label: a field keeps its text when the search
+                                                // puts another region in its place.
+                                                Label{
                                                     width: Fill
-                                                    margin: Inset{left: 4. right: 4. top: 12. bottom: 4.}
+                                                    padding: Inset{left: 4. right: 4. top: 12. bottom: 4.}
                                                     text: row.name
                                                     draw_text.color: look.faint
                                                     draw_text.text_style.font_size: 12
                                                 }
                                             else
-                                                Quiet{
-                                                    width: Fill
-                                                    label_walk: Walk{width: Fill, height: Fit}
+                                                MenuRow{
+                                                    sign: row.sign
+                                                    margin: 0
+                                                    draw_bg.color: if row.on { look.mine } else { look.card }
+                                                    draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
                                                     text: row.name
                                                     on_click: ||{
                                                         mod.state.lang_code = row.code
@@ -2124,7 +2104,7 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                 }
-                                paste_eye := Quiet{ text: "Show" visible: false }
+                                paste_eye := IconBtn{ text: "\u{f06e}" visible: false }
                             }
                             pk_row := View{
                                 width: Fill
@@ -2137,7 +2117,7 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                 }
-                                pk_eye := Quiet{ text: "Show" visible: false }
+                                pk_eye := IconBtn{ text: "\u{f06e}" visible: false }
                             }
                             alias_row := View{
                                 width: Fill
@@ -2150,7 +2130,7 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                 }
-                                alias_eye := Quiet{ text: "Show" visible: false }
+                                alias_eye := IconBtn{ text: "\u{f06e}" visible: false }
                             }
                             status_row := View{
                                 visible: false
@@ -2537,26 +2517,33 @@ script_mod! {
                                     View{
                                         width: Fill
                                         height: Fit
-                                        flow: Down
-                                        padding: Inset{left: 52. right: 4. top: 0. bottom: 0.}
-                                        call_state_line := Label{
+                                        flow: Right
+                                        padding: Inset{left: 4. right: 4. top: 0. bottom: 0.}
+                                        // The words begin where the name begins, beside the button.
+                                        call_line_inset := View{ width: 48 height: 1 }
+                                        View{
                                             width: Fill
-                                            text: ""
-                                            draw_text.color: #D5E0EE
-                                            draw_text.text_style.font_size: 11
-                                            flow: Right{wrap: true}
-                                            max_lines: 2
-                                            text_overflow: Ellipsis
-                                        }
-                                        call_error_line := Label{
-                                            visible: false
-                                            width: Fill
-                                            text: ""
-                                            draw_text.color: #FFB4AB
-                                            draw_text.text_style.font_size: 11
-                                            flow: Right{wrap: true}
-                                            max_lines: 3
-                                            text_overflow: Ellipsis
+                                            height: Fit
+                                            flow: Down
+                                            call_state_line := Label{
+                                                width: Fill
+                                                text: ""
+                                                draw_text.color: #D5E0EE
+                                                draw_text.text_style.font_size: 11
+                                                flow: Right{wrap: true}
+                                                max_lines: 2
+                                                text_overflow: Ellipsis
+                                            }
+                                            call_error_line := Label{
+                                                visible: false
+                                                width: Fill
+                                                text: ""
+                                                draw_text.color: #FFB4AB
+                                                draw_text.text_style.font_size: 11
+                                                flow: Right{wrap: true}
+                                                max_lines: 3
+                                                text_overflow: Ellipsis
+                                            }
                                         }
                                     }
                                 }

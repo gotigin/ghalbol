@@ -84,8 +84,6 @@ hint_import_key	Şəxsi açarı yapışdırın və onun alqoritmini seçin (secp
 import_existing_key	Mövcud açarı idxal et
 password_hint	Parol
 private_key_hex	Şəxsi açar (hex)
-show	Göstər
-hide	Gizlət
 unlock_with_biometrics	Biometrika ilə kilidi aç
 forgot_password	Parolu unutmusunuz?
 delete_identity	Bu cihazdakı şəxsiyyəti sil
@@ -156,7 +154,7 @@ secret_help	Gizli açarı görmək üçün tətbiq parolu tələb olunur. Ehtiya
 nav_language	Dil — bu tətbiqin interfeys dili
 nav_log	Tətbiq jurnalı — sessiya diaqnostikası
 nav_about	Status və Haqqında
-language_body	Bu tətbiqin dilini seçin. Dillərin öz adlarını göstərmək üçün tətbiqlə gələn şriftlər lazımdır.
+language_body	Bu tətbiqin dilini seçin.
 current_password	Cari parol
 new_password	Yeni parol
 confirm_new_password	Yeni parolu təsdiqləyin

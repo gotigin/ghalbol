@@ -12,13 +12,14 @@ fn format_duration(ms: i64) -> String {
 }
 
 const VIDEO_CALL: &str = "Video call";
+const VOICE_CALL: &str = "Voice call";
 
 /// A call that had video stays a video call, also when both cameras were off at the end.
 fn call_kind(snap: &ActiveCallSnapshot) -> &'static str {
     if snap.had_video || snap.video_active {
         VIDEO_CALL
     } else {
-        "Voice call"
+        VOICE_CALL
     }
 }
 
@@ -68,6 +69,14 @@ fn summary_text(kind: &str, end: End) -> String {
     }
 }
 
+/// Whether a chat's newest line is a call that nobody answered on this device.
+pub fn is_missed_call(preview: &str) -> bool {
+    [VOICE_CALL, VIDEO_CALL].iter().any(|kind| {
+        // Chats from older versions have it with a capital letter.
+        preview == summary_text(kind, End::Missed) || preview == format!("Missed {kind}")
+    })
+}
+
 /// Append a local-only call summary to the peer transcript (no wire send).
 pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
     let Some(ns) = crate::dm_event_handler::active_app_namespace() else {
@@ -113,7 +122,10 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
     let added = crate::dm_transcript_store::append_if_new(&ns, peer, line);
     // The same end can come twice, and a declined call is no news when the caller hangs up.
     if matches!(added, Ok(true)) && !crate::contacts_v1::is_shut_out(&ns, peer) {
-        crate::dm_event_handler::restore_preview(&ns, peer);
+        // Not when the chat is open in front of the person, as with a message.
+        let unread = end == End::Missed
+            && !crate::connect::ui_session::inbound_suppresses_hub_unread(peer, peer);
+        crate::dm_event_handler::restore_preview(&ns, peer, unread);
         if end == End::Missed {
             crate::message_notify::notify_missed_call(peer, kind == VIDEO_CALL);
         }

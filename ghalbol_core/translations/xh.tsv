@@ -84,8 +84,6 @@ hint_import_key	Ncamathisela isitshixo sabucala uze ukhethe i-algorithm yaso (se
 import_existing_key	Ngenisa isitshixo esele sikhona
 password_hint	Iphasiwedi
 private_key_hex	Isitshixo sabucala (hex)
-show	Bonisa
-hide	Fihla
 unlock_with_biometrics	Vula nge-biometric
 forgot_password	Ulibele iphasiwedi?
 delete_identity	Cima isazisi kwesi sixhobo
@@ -156,7 +154,7 @@ secret_help	Iphasiwedi yosetyenziso iyafuneka ukuze ubone imfihlo. Gcina iikopi 
 nav_language	Ulwimi — ulwimi lokubonisa losetyenziso
 nav_log	Ilog yosetyenziso — uhlolo lweseshoni
 nav_about	Ukufumaneka kunye Malunga
-language_body	Khetha ulwimi losetyenziso. Amagama emveli afuna iifonti zemibhalo ezifakiweyo.
+language_body	Khetha ulwimi losetyenziso.
 current_password	Iphasiwedi yangoku
 new_password	Iphasiwedi entsha
 confirm_new_password	Qinisekisa iphasiwedi entsha

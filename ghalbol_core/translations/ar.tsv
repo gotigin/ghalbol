@@ -84,8 +84,6 @@ hint_import_key	الصق مفتاحًا خاصًا واختر خوارزميته
 import_existing_key	استيراد مفتاح موجود
 password_hint	كلمة المرور
 private_key_hex	المفتاح الخاص (ست عشري)
-show	إظهار
-hide	إخفاء
 unlock_with_biometrics	الفتح بالبصمة
 forgot_password	هل نسيت كلمة المرور؟
 delete_identity	حذف الهوية من هذا الجهاز
@@ -156,7 +154,7 @@ secret_help	كلمة مرور التطبيق مطلوبة لعرض المفتا�
 nav_language	اللغة — لغة عرض هذا التطبيق
 nav_log	سجل التطبيق — تشخيص الجلسة
 nav_about	التوفر وحول التطبيق
-language_body	اختر لغة هذا التطبيق. تحتاج الأسماء الأصلية إلى خطوط الكتابة المضمّنة.
+language_body	اختر لغة هذا التطبيق.
 current_password	كلمة المرور الحالية
 new_password	كلمة المرور الجديدة
 confirm_new_password	تأكيد كلمة المرور الجديدة

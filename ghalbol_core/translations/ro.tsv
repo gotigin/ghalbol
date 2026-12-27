@@ -78,8 +78,6 @@ hint_import_key	Lipește o cheie privată și alege algoritmul ei (secp256k1, ed
 import_existing_key	Importă o cheie existentă
 password_hint	Parolă
 private_key_hex	Cheie privată (hex)
-show	Afișează
-hide	Ascunde
 unlock_with_biometrics	Deblochează biometric
 forgot_password	Ai uitat parola?
 delete_identity	Șterge identitatea de pe acest dispozitiv
@@ -144,7 +142,7 @@ secret_help	Pentru a vedea secretul e nevoie de parola aplicației. Păstrează 
 nav_language	Limbă — limba de afișare a aplicației
 nav_log	Jurnal aplicație — diagnostic pentru această sesiune
 nav_about	Disponibilitate și Despre
-language_body	Alege limba aplicației. Numele în scrierea originală au nevoie de fonturile incluse.
+language_body	Alege limba aplicației.
 current_password	Parola actuală
 new_password	Parola nouă
 confirm_new_password	Confirmă parola nouă

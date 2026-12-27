@@ -84,8 +84,6 @@ hint_import_key	मोनसे प्राइभेट कि फजं आर
 import_existing_key	दङा कि लाबो
 password_hint	पासवार्ड
 private_key_hex	प्राइभेट कि (हेक्स)
-show	दिन्थि
-hide	दोबथि
 unlock_with_biometrics	बायअमेट्रिकजों खुलि हो
 forgot_password	पासवार्ड बावगारबाय?
 delete_identity	बे डिभाइसनि सिनायथि बोखार
@@ -156,7 +154,7 @@ secret_help	गुप्त कि नुनो एप पासवार्ड 
 nav_language	राव — बे एपनि दिन्थिनाय राव
 nav_log	एप लग — सेसननि जांखान्थि
 nav_about	थानाय आरो सोमोन्दै
-language_body	बे एपनि थाखाय राव सायख। गावनि हांखोआव मुंफोर दिन्थिनो एपजों लोगोसे फैनाय फन्ट नांगौ।
+language_body	बे एपनि थाखाय राव सायख।
 current_password	दानोनि पासवार्ड
 new_password	गोदान पासवार्ड
 confirm_new_password	गोदान पासवार्ड थार खालाम

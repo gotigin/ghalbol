@@ -78,8 +78,6 @@ hint_import_key	Вставьте закрытый ключ и выберите �
 import_existing_key	Импортировать существующий ключ
 password_hint	Пароль
 private_key_hex	Закрытый ключ (шестнадцатеричный)
-show	Показать
-hide	Скрыть
 unlock_with_biometrics	Разблокировать по биометрии
 forgot_password	Забыли пароль?
 delete_identity	Удалить профиль с этого устройства
@@ -144,7 +142,7 @@ secret_help	Чтобы увидеть секретный ключ, нужен п
 nav_language	Язык — язык интерфейса приложения
 nav_log	Журнал приложения — диагностика сеанса
 nav_about	Статус и о приложении
-language_body	Выберите язык приложения. Для названий языков на родной письменности нужны встроенные шрифты.
+language_body	Выберите язык приложения.
 current_password	Текущий пароль
 new_password	Новый пароль
 confirm_new_password	Повторите новый пароль

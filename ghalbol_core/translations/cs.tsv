@@ -84,8 +84,6 @@ hint_import_key	Vložte soukromý klíč a vyberte jeho algoritmus (secp256k1, e
 import_existing_key	Importovat existující klíč
 password_hint	Heslo
 private_key_hex	Soukromý klíč (hex)
-show	Zobrazit
-hide	Skrýt
 unlock_with_biometrics	Odemknout biometrikou
 forgot_password	Zapomněli jste heslo?
 delete_identity	Smazat identitu z tohoto zařízení
@@ -156,7 +154,7 @@ secret_help	K zobrazení tajného klíče je potřeba heslo aplikace. Zálohy uc
 nav_language	Jazyk — jazyk zobrazení této aplikace
 nav_log	Protokol aplikace — diagnostika relace
 nav_about	Dostupnost a o aplikaci
-language_body	Vyberte jazyk této aplikace. Názvy v původních jazycích potřebují přibalená písma.
+language_body	Vyberte jazyk této aplikace.
 current_password	Současné heslo
 new_password	Nové heslo
 confirm_new_password	Potvrďte nové heslo

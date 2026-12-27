@@ -84,8 +84,6 @@ hint_import_key	Mado igodo nzuzo wee họrọ algọridim ya (secp256k1, ed25519
 import_existing_key	Bubata igodo dị adị
 password_hint	Okwuntughe
 private_key_hex	Igodo nzuzo (hex)
-show	Gosi
-hide	Zoo
 unlock_with_biometrics	Kpọghee site na biometrik
 forgot_password	Ichefuru okwuntughe?
 delete_identity	Hichapụ njirimara na ngwaọrụ a
@@ -156,7 +154,7 @@ secret_help	A chọrọ okwuntughe ngwa iji hụ ihe nzuzo ahụ. Debe ndabere n
 nav_language	Asụsụ — asụsụ ngosi maka ngwa a
 nav_log	Ndekọ ngwa — nchọpụta nsogbu nke oge a
 nav_about	Ọnọdụ na Maka
-language_body	Họrọ asụsụ maka ngwa a. Aha obodo chọrọ mkpụrụedemede ndị etinyere n'ime ngwa.
+language_body	Họrọ asụsụ maka ngwa a.
 current_password	Okwuntughe ugbu a
 new_password	Okwuntughe ọhụrụ
 confirm_new_password	Kwado okwuntughe ọhụrụ

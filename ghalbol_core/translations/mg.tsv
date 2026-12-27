@@ -84,8 +84,6 @@ hint_import_key	Apetaho ny lakile manokana ary safidio ny algorithm-ny (secp256k
 import_existing_key	Hampiditra lakile efa misy
 password_hint	Teny miafina
 private_key_hex	Lakile manokana (hex)
-show	Asehoy
-hide	Afeno
 unlock_with_biometrics	Sokafy amin'ny dian-tanana na tarehy
 forgot_password	Hadino ny teny miafina?
 delete_identity	Fafao ny famantarana amin'ity fitaovana ity
@@ -156,7 +154,7 @@ secret_help	Ilaina ny teny miafin'ny app hijerena ny tsiambaratelo. Tazomy miara
 nav_language	Fiteny — ny fiteny asehon'ity app ity
 nav_log	Diarin'ny app — fitiliana ny fotoana ankehitriny
 nav_about	Fahafahana sy Momba
-language_body	Safidio ny fitenin'ity app ity. Mila ny endri-tsoratra natao ho an'ny soratra tsirairay ny anarana amin'ny fiteny tany am-boalohany.
+language_body	Safidio ny fitenin'ity app ity.
 current_password	Teny miafina ankehitriny
 new_password	Teny miafina vaovao
 confirm_new_password	Hamafiso ny teny miafina vaovao

@@ -84,8 +84,6 @@ hint_import_key	தனிப்பட்ட சாவியை ஒட்டி �
 import_existing_key	ஏற்கனவே உள்ள சாவியை இறக்குமதி செய்
 password_hint	கடவுச்சொல்
 private_key_hex	தனிப்பட்ட சாவி (ஹெக்ஸ்)
-show	காட்டு
-hide	மறை
 unlock_with_biometrics	பயோமெட்ரிக் மூலம் திற
 forgot_password	கடவுச்சொல்லை மறந்துவிட்டீர்களா?
 delete_identity	இந்தச் சாதனத்திலுள்ள அடையாளத்தை நீக்கு
@@ -156,10 +154,10 @@ secret_help	ரகசியத்தைப் பார்க்க செயல
 nav_language	மொழி — இந்தச் செயலியின் காட்சி மொழி
 nav_log	செயலி பதிவு — அமர்வுக் கண்டறிதல்கள்
 nav_about	கிடைக்கும் நிலை மற்றும் பற்றி
-language_body	இந்தச் செயலிக்கான மொழியைத் தேர்ந்தெடுக்கவும். தாய்மொழிப் பெயர்களுக்கு உள்ளிணைந்த எழுத்துருக்கள் தேவை.
+language_body	இந்தச் செயலிக்கான மொழியைத் தேர்ந்தெடுக்கவும்.
 current_password	தற்போதைய கடவுச்சொல்
 new_password	புதிய கடவுச்சொல்
-confirm_new_password	புதிய கடவுச்சொல்லை உறுதிப்படுத்து
+confirm_new_password	புதிய கடவுச்சொல் மீண்டும்
 public_key	பொதுச் சாவி
 display_name	காட்சிப் பெயர்
 custom_status	தனிப்பயன் நிலை

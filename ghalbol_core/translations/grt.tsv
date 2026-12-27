@@ -84,8 +84,6 @@ hint_import_key	An·tangni chabi-ko paste ka·bo aro uni algorithm-ko sebo (secp
 import_existing_key	Dongenggipa chabi-ko ra·bao
 password_hint	Password
 private_key_hex	An·tangni chabi (hex)
-show	Mesokbo
-hide	Mesokjabo
 unlock_with_biometrics	Jakskil ba mikkang-chi tala ka·bo
 forgot_password	Password-ko gualma?
 delete_identity	Ia device-oni identity-ko galbo
@@ -156,7 +154,7 @@ secret_help	Gopgipa chabi-ko nikna app password nanga. Backuprang-ko nang·ni pa
 nav_language	Ku·sik — ia app-ni ku·sik
 nav_log	App-ni log — ia session-ni nik·ani
 nav_about	Dongani aro Gimin
-language_body	Ia app-na ku·sik-ko sebo. An·tangni ku·sik-o bimungrang-na app-ming re·bagipa fontrang nanga.
+language_body	Ia app-na ku·sik-ko sebo.
 current_password	Da·oni password
 new_password	Gital password
 confirm_new_password	Gital password-ko gimik seokbo

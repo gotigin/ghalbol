@@ -259,9 +259,9 @@ impl App {
         self.stage(cx, |stage, cx| stage.set_bars(cx, bars, eased));
     }
 
-    /// An error on the call screen; it leaves by itself.
-    fn show_call_error(&mut self, cx: &mut Cx, msg: String) {
-        self.call.error = Some((msg, Instant::now() + ERROR_STAYS));
+    /// Red words on the call screen, already in the person's language; they leave by themselves.
+    fn show_call_error(&mut self, cx: &mut Cx, words: String) {
+        self.call.error = Some((words, Instant::now() + ERROR_STAYS));
         self.show_call_buttons(cx);
         self.paint_call(cx);
     }
@@ -276,7 +276,7 @@ impl App {
         let connecting = banner.starts_with("Connecting").then_some(banner.as_str());
         let line = call_state_text(&view, connecting, secs);
         let note = if connected && connecting.is_none() { call_clock(secs) } else { "\u{f095}".into() };
-        let error = self.call.error.as_ref().map(|(msg, _)| i18n::shown_error(msg));
+        let error = self.call.error.as_ref().map(|(words, _)| words.clone());
         let name = host::call_peer_label();
         let initial = call_avatar_initial(&name);
 
@@ -312,6 +312,7 @@ impl App {
             (ids!(call_state_line), error.is_none()),
             (ids!(call_peer_block), !video),
             (ids!(call_shrink_button), !incoming),
+            (ids!(call_line_inset), !incoming),
             (ids!(call_layout_button), video && connected),
             (ids!(call_full_button), video && (desktop || filled.is_some())),
             (ids!(flip_camera_button), video && !desktop && view.camera_on),
@@ -662,7 +663,7 @@ impl App {
                 self.show_call_buttons(cx);
                 self.paint_call(cx);
             }
-            Err(e) => self.show_call_error(cx, e),
+            Err(e) => self.show_call_error(cx, i18n::shown_error(&e)),
         }
     }
 }

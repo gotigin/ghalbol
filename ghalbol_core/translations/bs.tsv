@@ -84,8 +84,6 @@ hint_import_key	Zalijepite privatni ključ i izaberite njegov algoritam (secp256
 import_existing_key	Uvezi postojeći ključ
 password_hint	Lozinka
 private_key_hex	Privatni ključ (hex)
-show	Prikaži
-hide	Sakrij
 unlock_with_biometrics	Otključaj biometrijom
 forgot_password	Zaboravili ste lozinku?
 delete_identity	Izbriši identitet s ovog uređaja
@@ -156,7 +154,7 @@ secret_help	Za prikaz tajne potrebna je lozinka aplikacije. Rezervne kopije čuv
 nav_language	Jezik — jezik prikaza ove aplikacije
 nav_log	Zapisnik aplikacije — dijagnostika sesije
 nav_about	Dostupnost i O aplikaciji
-language_body	Izaberite jezik ove aplikacije. Izvorni nazivi trebaju ugrađene fontove pisama.
+language_body	Izaberite jezik ove aplikacije.
 current_password	Trenutna lozinka
 new_password	Nova lozinka
 confirm_new_password	Potvrdite novu lozinku

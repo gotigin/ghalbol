@@ -78,8 +78,6 @@ hint_import_key	Gizlin açary goýuň we onuň algoritmini saýlaň (secp256k1, 
 import_existing_key	Bar bolan açary import et
 password_hint	Parol
 private_key_hex	Gizlin açar (on altylyk)
-show	Görkez
-hide	Gizle
 unlock_with_biometrics	Biometriýa bilen aç
 forgot_password	Paroly unutdyňyzmy?
 delete_identity	Bu enjamdaky şahsyýeti poz
@@ -144,7 +142,7 @@ secret_help	Gizlin açary görmek üçin programmanyň paroly gerek. Ätiýaçly
 nav_language	Dil — programmanyň görkeziş dili
 nav_log	Programmanyň žurnaly — sessiýa diagnostikasy
 nav_about	Ýagdaý we programma barada
-language_body	Bu programmanyň dilini saýlaň. Dilleriň öz atlaryny görkezmek üçin goşulan şriftler gerek.
+language_body	Bu programmanyň dilini saýlaň.
 current_password	Häzirki parol
 new_password	Täze parol
 confirm_new_password	Täze paroly tassyklaň

@@ -78,8 +78,6 @@ hint_import_key	اکھ پرائیویٹ کی پیسٹ کٔرِو تہٕ امیُ
 import_existing_key	موجودٕ کی امپورٹ کٔرِو
 password_hint	پاس ورڈ
 private_key_hex	پرائیویٹ کی (ہیکس)
-show	ہٲوِو
-hide	ژھپٲوِو
 unlock_with_biometrics	بایومیٹرکس سٟتؠ ان لاک کٔرِو
 forgot_password	پاس ورڈ مٔشِتھ گوو؟
 delete_identity	یتھ ڈیوائسس پیٹھ شناخت ڈیلیٹ کٔرِو
@@ -144,7 +142,7 @@ secret_help	راز وُچھنہٕ خٲطرٕ چھُ ایپ پاس ورڈ ضرو�
 nav_language	زبان — یتھ ایپ ہٕنٛز ڈسپلے زبان
 nav_log	ایپ لاگ — سیشن تشخیص
 nav_about	دستیٲبی تہٕ بابت
-language_body	یتھ ایپ خٲطرٕ زبان ژٲرِو۔ مقٲمی ناو ہاونہٕ خٲطرٕ چھِ ایپس منٛز شٲمِل رسم الخط فونٹ ضروٗری۔
+language_body	یتھ ایپ خٲطرٕ زبان ژٲرِو۔
 current_password	موجودٕ پاس ورڈ
 new_password	نوٚو پاس ورڈ
 confirm_new_password	نوٚو پاس ورڈ دوبارٕ لیٚکھِو

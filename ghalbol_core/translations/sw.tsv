@@ -84,8 +84,6 @@ hint_import_key	Bandika ufunguo binafsi na uchague algoriti yake (secp256k1, ed2
 import_existing_key	Leta ufunguo uliopo
 password_hint	Nenosiri
 private_key_hex	Ufunguo binafsi (hex)
-show	Onyesha
-hide	Ficha
 unlock_with_biometrics	Fungua kwa bayometriki
 forgot_password	Umesahau nenosiri?
 delete_identity	Futa utambulisho kwenye kifaa hiki
@@ -156,7 +154,7 @@ secret_help	Nenosiri la programu linahitajika ili kuona siri. Weka nakala rudufu
 nav_language	Lugha — lugha ya kuonyesha ya programu hii
 nav_log	Kumbukumbu za programu — uchunguzi wa kipindi
 nav_about	Upatikanaji na Kuhusu
-language_body	Chagua lugha ya programu hii. Majina asilia yanahitaji fonti za maandishi zilizojumuishwa.
+language_body	Chagua lugha ya programu hii.
 current_password	Nenosiri la sasa
 new_password	Nenosiri jipya
 confirm_new_password	Thibitisha nenosiri jipya

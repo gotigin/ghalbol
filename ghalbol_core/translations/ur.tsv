@@ -78,8 +78,6 @@ hint_import_key	نجی کلید پیسٹ کریں اور اس کا الگورت�
 import_existing_key	موجودہ کلید درآمد کریں
 password_hint	پاس ورڈ
 private_key_hex	نجی کلید (ہیکس)
-show	دکھائیں
-hide	چھپائیں
 unlock_with_biometrics	بایومیٹرکس سے ان لاک کریں
 forgot_password	پاس ورڈ بھول گئے؟
 delete_identity	اس ڈیوائس سے شناخت حذف کریں
@@ -144,7 +142,7 @@ secret_help	خفیہ کلید دیکھنے کے لیے ایپ پاس ورڈ ضر
 nav_language	زبان — اس ایپ کی ڈسپلے زبان
 nav_log	ایپ لاگ — سیشن کی جانچ کی معلومات
 nav_about	دستیابی اور تعارف
-language_body	اس ایپ کی زبان منتخب کریں۔ مقامی نام دکھانے کے لیے ساتھ آنے والے رسم الخط کے فونٹس درکار ہیں۔
+language_body	اس ایپ کی زبان منتخب کریں۔
 current_password	موجودہ پاس ورڈ
 new_password	نیا پاس ورڈ
 confirm_new_password	نیا پاس ورڈ دوبارہ لکھیں

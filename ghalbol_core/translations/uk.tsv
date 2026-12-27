@@ -78,8 +78,6 @@ hint_import_key	Вставте закритий ключ і виберіть й�
 import_existing_key	Імпортувати наявний ключ
 password_hint	Пароль
 private_key_hex	Закритий ключ (шістнадцятковий)
-show	Показати
-hide	Сховати
 unlock_with_biometrics	Розблокувати за біометрією
 forgot_password	Забули пароль?
 delete_identity	Видалити профіль із цього пристрою
@@ -144,7 +142,7 @@ secret_help	Щоб побачити секретний ключ, потрібе�
 nav_language	Мова — мова інтерфейсу застосунку
 nav_log	Журнал застосунку — діагностика сеансу
 nav_about	Статус і про застосунок
-language_body	Виберіть мову застосунку. Для назв мов рідним письмом потрібні вбудовані шрифти.
+language_body	Виберіть мову застосунку.
 current_password	Поточний пароль
 new_password	Новий пароль
 confirm_new_password	Повторіть новий пароль

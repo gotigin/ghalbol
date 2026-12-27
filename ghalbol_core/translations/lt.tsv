@@ -78,8 +78,6 @@ hint_import_key	Įklijuokite privatųjį raktą ir pasirinkite jo algoritmą (se
 import_existing_key	Importuoti esamą raktą
 password_hint	Slaptažodis
 private_key_hex	Privatusis raktas (šešioliktainis)
-show	Rodyti
-hide	Slėpti
 unlock_with_biometrics	Atrakinti biometrija
 forgot_password	Pamiršote slaptažodį?
 delete_identity	Ištrinti tapatybę iš šio įrenginio
@@ -144,7 +142,7 @@ secret_help	Norint peržiūrėti slaptą raktą, reikia programos slaptažodžio
 nav_language	Kalba — šios programos rodymo kalba
 nav_log	Programos žurnalas — seanso diagnostika
 nav_about	Pasiekiamumas ir Apie
-language_body	Pasirinkite šios programos kalbą. Kalbų pavadinimams originalo rašmenimis reikia kartu pateiktų šriftų.
+language_body	Pasirinkite šios programos kalbą.
 current_password	Dabartinis slaptažodis
 new_password	Naujas slaptažodis
 confirm_new_password	Patvirtinkite naują slaptažodį

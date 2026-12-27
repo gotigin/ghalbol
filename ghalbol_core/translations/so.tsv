@@ -84,8 +84,6 @@ hint_import_key	Ku dheji furaha gaarka ah oo dooro algorithm-kiisa (secp256k1, e
 import_existing_key	Soo deji fure jira
 password_hint	Erayga sirta
 private_key_hex	Furaha gaarka ah (hex)
-show	Muuji
-hide	Qari
 unlock_with_biometrics	Ku fur far ama weji
 forgot_password	Ma ilowday erayga sirta?
 delete_identity	Tirtir aqoonsiga qalabkan
@@ -156,7 +154,7 @@ secret_help	Erayga sirta ee app-ka ayaa loo baahan yahay si sirta loo arko. Kayd
 nav_language	Luqadda — luqadda lagu muujiyo app-kan
 nav_log	Diiwaanka app-ka — baaritaanka fadhiga
 nav_about	Helitaanka iyo Ku saabsan
-language_body	Dooro luqadda app-kan. Magacyada asalka ahi waxay u baahan yihiin farta qoraalka ee lagu daray.
+language_body	Dooro luqadda app-kan.
 current_password	Erayga sirta ee hadda
 new_password	Erayga sirta cusub
 confirm_new_password	Xaqiiji erayga sirta cusub

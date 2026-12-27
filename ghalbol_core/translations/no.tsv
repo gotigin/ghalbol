@@ -84,8 +84,6 @@ hint_import_key	Lim inn en privat nøkkel og velg algoritmen (secp256k1, ed25519
 import_existing_key	Importer en eksisterende nøkkel
 password_hint	Passord
 private_key_hex	Privat nøkkel (hex)
-show	Vis
-hide	Skjul
 unlock_with_biometrics	Lås opp med biometri
 forgot_password	Glemt passordet?
 delete_identity	Slett identiteten på denne enheten
@@ -156,7 +154,7 @@ secret_help	App-passordet kreves for å se hemmeligheten. Oppbevar sikkerhetskop
 nav_language	Språk — visningsspråk for appen
 nav_log	Applogg — diagnostikk for økten
 nav_about	Tilgjengelighet og Om
-language_body	Velg språk for appen. Navn på originalspråket krever de medfølgende skriftene.
+language_body	Velg språk for appen.
 current_password	Nåværende passord
 new_password	Nytt passord
 confirm_new_password	Bekreft nytt passord

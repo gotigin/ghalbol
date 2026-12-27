@@ -84,8 +84,6 @@ hint_import_key	Pynshong ka kunji shimet bad jied ia ka algorithm jong ka (secp2
 import_existing_key	Wallam ia ka kunji ba la don
 password_hint	Ktien rieh
 private_key_hex	Kunji shimet (hex)
-show	Pyni
-hide	Buhrieh
 unlock_with_biometrics	Plie da ka shaphlang ne ka khmat
 forgot_password	Phi klet ia ka ktien rieh?
 delete_identity	Pyndam ia ka jingithuh na kane ka tiar
@@ -156,7 +154,7 @@ secret_help	Donkam ka ktien rieh app ban peit ia kaei kaba rieh. Buh ia ki jingp
 nav_language	Ka ktien — ka ktien ba pyni ha kane ka app
 nav_log	Ka log app — ka jingpeit bniah jong kane ka por
 nav_about	Ka jingdon bad Shaphang
-language_body	Jied ia ka ktien na ka bynta kane ka app. Ki kyrteng ha la ka ktien ki donkam ia ki font ba wan lang.
+language_body	Jied ia ka ktien na ka bynta kane ka app.
 current_password	Ktien rieh kaba mynta
 new_password	Ktien rieh thymmai
 confirm_new_password	Pynshisha ia ka ktien rieh thymmai

@@ -84,8 +84,6 @@ hint_import_key	निजी साँचो टाँस्नुहोस् �
 import_existing_key	भइरहेको साँचो आयात गर्नुहोस्
 password_hint	पासवर्ड
 private_key_hex	निजी साँचो (हेक्स)
-show	देखाउनुहोस्
-hide	लुकाउनुहोस्
 unlock_with_biometrics	बायोमेट्रिकले खोल्नुहोस्
 forgot_password	पासवर्ड बिर्सनुभयो?
 delete_identity	यस उपकरणबाट पहिचान मेटाउनुहोस्
@@ -156,7 +154,7 @@ secret_help	गोप्य साँचो हेर्न एप पासव�
 nav_language	भाषा — यो एपको देखाउने भाषा
 nav_log	एप लग — यस सत्रको जाँच विवरण
 nav_about	उपलब्धता र बारेमा
-language_body	यो एपको भाषा छान्नुहोस्। मूल नामहरू देखाउन साथमा आएका लिपि फन्ट चाहिन्छ।
+language_body	यो एपको भाषा छान्नुहोस्।
 current_password	हालको पासवर्ड
 new_password	नयाँ पासवर्ड
 confirm_new_password	नयाँ पासवर्ड पुष्टि गर्नुहोस्

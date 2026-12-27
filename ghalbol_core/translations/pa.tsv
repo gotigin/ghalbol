@@ -78,8 +78,6 @@ hint_import_key	ਨਿੱਜੀ ਕੁੰਜੀ ਪੇਸਟ ਕਰੋ ਅਤੇ
 import_existing_key	ਮੌਜੂਦਾ ਕੁੰਜੀ ਆਯਾਤ ਕਰੋ
 password_hint	ਪਾਸਵਰਡ
 private_key_hex	ਨਿੱਜੀ ਕੁੰਜੀ (ਹੈਕਸ)
-show	ਦਿਖਾਓ
-hide	ਲੁਕਾਓ
 unlock_with_biometrics	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਨਾਲ ਅਨਲਾਕ ਕਰੋ
 forgot_password	ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?
 delete_identity	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਛਾਣ ਮਿਟਾਓ
@@ -144,7 +142,7 @@ secret_help	ਗੁਪਤ ਕੁੰਜੀ ਦੇਖਣ ਲਈ ਐਪ ਪਾਸਵ
 nav_language	ਭਾਸ਼ਾ — ਇਸ ਐਪ ਦੀ ਡਿਸਪਲੇ ਭਾਸ਼ਾ
 nav_log	ਐਪ ਲੌਗ — ਸੈਸ਼ਨ ਜਾਂਚ ਜਾਣਕਾਰੀ
 nav_about	ਉਪਲਬਧਤਾ ਅਤੇ ਬਾਰੇ
-language_body	ਇਸ ਐਪ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ। ਮੂਲ ਨਾਮ ਦਿਖਾਉਣ ਲਈ ਨਾਲ ਆਏ ਲਿਪੀ ਫੌਂਟਾਂ ਦੀ ਲੋੜ ਹੈ।
+language_body	ਇਸ ਐਪ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ।
 current_password	ਮੌਜੂਦਾ ਪਾਸਵਰਡ
 new_password	ਨਵਾਂ ਪਾਸਵਰਡ
 confirm_new_password	ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਲਿਖੋ

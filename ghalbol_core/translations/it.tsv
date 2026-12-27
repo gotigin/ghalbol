@@ -78,8 +78,6 @@ hint_import_key	Incolla una chiave privata e scegli il suo algoritmo (secp256k1,
 import_existing_key	Importa una chiave esistente
 password_hint	Password
 private_key_hex	Chiave privata (esadecimale)
-show	Mostra
-hide	Nascondi
 unlock_with_biometrics	Sblocca con biometria
 forgot_password	Password dimenticata?
 delete_identity	Elimina l'identità da questo dispositivo
@@ -144,7 +142,7 @@ secret_help	Per vedere il segreto serve la password dell'app. Conserva i backup 
 nav_language	Lingua — lingua di visualizzazione dell'app
 nav_log	Log dell'app — diagnostica della sessione
 nav_about	Disponibilità e informazioni
-language_body	Scegli la lingua dell'app. I nomi nella scrittura originale richiedono i font inclusi.
+language_body	Scegli la lingua dell'app.
 current_password	Password attuale
 new_password	Nuova password
 confirm_new_password	Conferma nuova password

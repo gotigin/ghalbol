@@ -78,8 +78,6 @@ hint_import_key	ప్రైవేట్ కీని పేస్ట్ చే�
 import_existing_key	ఉన్న కీని దిగుమతి చేయండి
 password_hint	పాస్‌వర్డ్
 private_key_hex	ప్రైవేట్ కీ (హెక్స్)
-show	చూపు
-hide	దాచు
 unlock_with_biometrics	బయోమెట్రిక్స్‌తో అన్‌లాక్
 forgot_password	పాస్‌వర్డ్ మర్చిపోయారా?
 delete_identity	ఈ పరికరంలో గుర్తింపు తొలగించు
@@ -144,7 +142,7 @@ secret_help	రహస్య కీని చూడడానికి యాప�
 nav_language	భాష — ఈ యాప్ ప్రదర్శన భాష
 nav_log	యాప్ లాగ్ — సెషన్ డయాగ్నస్టిక్స్
 nav_about	అందుబాటు, గురించి
-language_body	ఈ యాప్ భాషను ఎంచుకోండి. భాషల స్థానిక పేర్లకు యాప్‌తో వచ్చే లిపి ఫాంట్లు అవసరం.
+language_body	ఈ యాప్ భాషను ఎంచుకోండి.
 current_password	ప్రస్తుత పాస్‌వర్డ్
 new_password	కొత్త పాస్‌వర్డ్
 confirm_new_password	కొత్త పాస్‌వర్డ్ నిర్ధారించండి

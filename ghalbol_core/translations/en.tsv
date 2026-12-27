@@ -85,8 +85,6 @@ hint_import_key	Paste a private key and choose its algorithm (secp256k1, ed25519
 import_existing_key	Import an existing key
 password_hint	Password
 private_key_hex	Private key hex
-show	Show
-hide	Hide
 unlock_with_biometrics	Unlock with biometrics
 forgot_password	Forgot password?
 delete_identity	Delete identity on this device
@@ -157,7 +155,7 @@ secret_help	App password is required to view the secret. Keep backups with your 
 nav_language	Language — display language for this app
 nav_log	App log — session diagnostics
 nav_about	Availability and About
-language_body	Choose the language for this app. Native names need the bundled script fonts.
+language_body	Choose the language for this app.
 current_password	Current password
 new_password	New password
 confirm_new_password	Confirm new password

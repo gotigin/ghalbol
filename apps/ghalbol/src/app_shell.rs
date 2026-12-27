@@ -25,7 +25,11 @@ struct Strip {
     bar_band: f64,
 }
 
-const STRIPS: [Strip; 4] = [
+/// Beside a password: an eye, and one crossed out.
+const SHOW_SIGN: &str = "\u{f06e}";
+const HIDE_SIGN: &str = "\u{f070}";
+
+const STRIPS: [Strip; 3] = [
     Strip {
         path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_filters)],
         bar_band: 0.0,
@@ -33,10 +37,6 @@ const STRIPS: [Strip; 4] = [
     Strip {
         path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_actions)],
         bar_band: 20.0,
-    },
-    Strip {
-        path: &[ids!(hub_view), ids!(bottom_nav), ids!(bottom_nav_scroll)],
-        bar_band: 4.0,
     },
     Strip {
         path: &[ids!(identity_view), ids!(algo_row)],
@@ -1684,15 +1684,16 @@ impl App {
         field.set_is_password(cx, secret);
         self.ui.widget(cx, eye).set_visible(cx, secret);
         if secret {
-            self.ui.button(cx, eye).set_text(cx, &i18n::tr("show"));
+            self.ui.button(cx, eye).set_text(cx, SHOW_SIGN);
         }
     }
 
     pub(crate) fn toggle_secret_field(&mut self, cx: &mut Cx, input: &[LiveId], eye: &[LiveId]) {
         let field = self.ui.text_input(cx, input);
         field.toggle_is_password(cx);
-        let label = i18n::tr(if field.is_password() { "show" } else { "hide" });
-        self.ui.button(cx, eye).set_text(cx, &label);
+        // A sign, not a word: "Show" is so long in some languages that it left no room for the field.
+        let sign = if field.is_password() { SHOW_SIGN } else { HIDE_SIGN };
+        self.ui.button(cx, eye).set_text(cx, sign);
     }
 
     pub(crate) fn open_page(&mut self, cx: &mut Cx, page: &str) {

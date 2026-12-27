@@ -1,0 +1,71 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -611,7 +611,14 @@
+         });
+         let max_width_in_lpxs = self.options.max_width_in_lpxs.unwrap_or(row.width_in_lpxs);
+         let remaining_width_in_lpxs = max_width_in_lpxs - row.width_in_lpxs;
+-        row.origin_in_lpxs.x = self.options.align * remaining_width_in_lpxs;
++        // The spaces that end a wrapped row are in its width but are not seen. A centred row stood
++        // half a space too far left with them, and a full one was cut off at the left edge.
++        let end_space_in_lpxs = row.end_space_in_lpxs();
++        row.origin_in_lpxs.x = self.options.align * (remaining_width_in_lpxs + end_space_in_lpxs);
++        if self.direction == shaper::Direction::Rtl {
++            // There the spaces stand on the left, in front of the words.
++            row.origin_in_lpxs.x -= end_space_in_lpxs;
++        }
+         row.origin_in_lpxs.y = self.current_point_in_lpxs.y;
+         self.current_row_start = self.current_row_end;
+         if newline {
+@@ -1453,6 +1460,16 @@
+ }
+ 
+ impl LaidoutRow {
++    /// The width of the spaces at the end of the row, in reading order.
++    fn end_space_in_lpxs(&self) -> f32 {
++        let words = self.text.trim_end_matches(' ').len();
++        self.glyphs
++            .iter()
++            .filter(|glyph| glyph.cluster >= words)
++            .map(|glyph| glyph.advance_in_lpxs())
++            .sum()
++    }
++
+     pub fn line_spacing_in_lpxs(&self, next_row: &LaidoutRow) -> f32 {
+         (self.line_gap_in_lpxs - self.descender_in_lpxs + next_row.ascender_in_lpxs)
+             * next_row.line_spacing_scale
+@@ -2367,6 +2384,35 @@
+     }
+ 
+     #[test]
++    fn a_full_centred_row_does_not_start_outside() {
++        let mut layouter = real_font_layouter();
++        for words in ["remove this device", "\u{200F}אבג דהו"] {
++            let mut centred = |text: &str, max_width: f32| {
++                layouter.get_or_layout(BorrowedLayoutParams {
++                    text,
++                    style: super::Style {
++                        font_family_id: LATIN_FAMILY.into(),
++                        font_size_in_pts: 12.0,
++                        color: None,
++                    },
++                    options: LayoutOptions {
++                        max_width_in_lpxs: Some(max_width),
++                        wrap: true,
++                        align: 0.5,
++                        ..LayoutOptions::default()
++                    },
++                })
++            };
++            let max_width = centred(words, 10_000.0).rows[0].width_in_lpxs + 0.5;
++            let laidout = centred(&format!("{words} {words}"), max_width);
++            let row = &laidout.rows[0];
++            let ink = row.glyphs.iter().filter(|glyph| glyph.cluster < words.len());
++            let start = ink.map(|glyph| glyph.origin_in_lpxs.x).fold(f32::MAX, f32::min);
++            assert!((row.origin_in_lpxs.x + start - 0.25).abs() < 0.01, "{words}");
++        }
++    }
++
++    #[test]
+     fn a_latin_row_of_an_rtl_paragraph_ends_on_the_left() {
+         let mut layouter = real_font_layouter();
+         let family = layouter.get_or_load_font_family(LATIN_FAMILY.into());

@@ -84,8 +84,6 @@ hint_import_key	貼上私鑰並選擇其演算法（secp256k1、ed25519 或 ecds
 import_existing_key	匯入現有私鑰
 password_hint	密碼
 private_key_hex	私鑰（十六進位）
-show	顯示
-hide	隱藏
 unlock_with_biometrics	使用生物辨識解鎖
 forgot_password	忘記密碼？
 delete_identity	刪除此裝置上的身分
@@ -156,7 +154,7 @@ secret_help	查看私鑰需要應用程式密碼。請將備份和密碼一起�
 nav_language	語言 — 此應用程式的顯示語言
 nav_log	應用程式記錄 — 本次工作階段的診斷資訊
 nav_about	上線狀態與關於
-language_body	選擇此應用程式的語言。各語言的原文名稱需要內建的文字字型才能顯示。
+language_body	選擇此應用程式的語言。
 current_password	目前的密碼
 new_password	新密碼
 confirm_new_password	確認新密碼

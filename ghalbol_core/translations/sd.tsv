@@ -78,8 +78,6 @@ hint_import_key	نجي چاٻي پيسٽ ڪريو ۽ ان جو الگورتهم 
 import_existing_key	موجوده چاٻي درآمد ڪريو
 password_hint	پاسورڊ
 private_key_hex	نجي چاٻي (هيڪس)
-show	ڏيکاريو
-hide	لڪايو
 unlock_with_biometrics	بائيوميٽرڪس سان ان لاڪ ڪريو
 forgot_password	پاسورڊ وساري ڇڏيو؟
 delete_identity	هن ڊوائيس تان سڃاڻپ ختم ڪريو
@@ -144,7 +142,7 @@ secret_help	ڳجهي چاٻي ڏسڻ لاءِ ايپ پاسورڊ ضروري آ�
 nav_language	ٻولي — هن ايپ جي ڏيکاءَ واري ٻولي
 nav_log	ايپ لاگ — سيشن جي جاچ جي معلومات
 nav_about	دستيابي ۽ بابت
-language_body	هن ايپ جي ٻولي چونڊيو. مقامي نالا ڏيکارڻ لاءِ ايپ سان آيل لپي جا فونٽ گهربل آهن.
+language_body	هن ايپ جي ٻولي چونڊيو.
 current_password	موجوده پاسورڊ
 new_password	نئون پاسورڊ
 confirm_new_password	نئون پاسورڊ ٻيهر لکو

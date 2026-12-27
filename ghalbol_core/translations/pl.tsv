@@ -84,8 +84,6 @@ hint_import_key	Wklej klucz prywatny i wybierz jego algorytm (secp256k1, ed25519
 import_existing_key	Importuj istniejący klucz
 password_hint	Hasło
 private_key_hex	Klucz prywatny (hex)
-show	Pokaż
-hide	Ukryj
 unlock_with_biometrics	Odblokuj biometrią
 forgot_password	Nie pamiętasz hasła?
 delete_identity	Usuń tożsamość z tego urządzenia
@@ -156,7 +154,7 @@ secret_help	Aby zobaczyć sekret, potrzebne jest hasło aplikacji. Przechowuj ko
 nav_language	Język — język wyświetlania aplikacji
 nav_log	Dziennik aplikacji — diagnostyka sesji
 nav_about	Dostępność i informacje
-language_body	Wybierz język aplikacji. Nazwy w językach natywnych wymagają dołączonych czcionek.
+language_body	Wybierz język aplikacji.
 current_password	Obecne hasło
 new_password	Nowe hasło
 confirm_new_password	Potwierdź nowe hasło

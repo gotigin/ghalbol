@@ -84,8 +84,6 @@ hint_import_key	प्राइवेट की चिपकाओ अर उण
 import_existing_key	पैली री की लाओ
 password_hint	पासवर्ड
 private_key_hex	प्राइवेट की (हेक्स)
-show	दिखाओ
-hide	छुपाओ
 unlock_with_biometrics	बायोमेट्रिक सूं ताळो खोलो
 forgot_password	पासवर्ड भूलग्या?
 delete_identity	इण डिवाइस सूं पहचाण मिटाओ
@@ -156,7 +154,7 @@ secret_help	गुपत की देखबा सारू ऐप पासव
 nav_language	भाषा — इण ऐप री दिखाबा री भाषा
 nav_log	ऐप लॉग — सेसन री जांच
 nav_about	उपलब्धता अर जाणकारी
-language_body	इण ऐप री भाषा चुणो। मूळ नांवां सारू साथै आयोड़ा लिपि फॉन्ट चाईजै।
+language_body	इण ऐप री भाषा चुणो।
 current_password	अबार रो पासवर्ड
 new_password	नयो पासवर्ड
 confirm_new_password	नयो पासवर्ड पक्को करो

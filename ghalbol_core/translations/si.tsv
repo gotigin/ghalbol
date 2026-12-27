@@ -84,8 +84,6 @@ hint_import_key	පෞද්ගලික යතුරක් අලවා එහ�
 import_existing_key	පවතින යතුරක් ආයාත කරන්න
 password_hint	මුරපදය
 private_key_hex	පෞද්ගලික යතුර (හෙක්ස්)
-show	පෙන්වන්න
-hide	සඟවන්න
 unlock_with_biometrics	ජෛවමිතික ලෙස අගුළු හරින්න
 forgot_password	මුරපදය අමතකද?
 delete_identity	මෙම උපාංගයේ අනන්‍යතාව මකන්න
@@ -156,7 +154,7 @@ secret_help	රහස බැලීමට යෙදුම් මුරපදය �
 nav_language	භාෂාව — මෙම යෙදුමේ පෙන්වන භාෂාව
 nav_log	යෙදුම් ලොගය — සැසි දෝෂ නිර්ණය
 nav_about	ලබාගත හැකි බව සහ පිළිබඳව
-language_body	මෙම යෙදුම සඳහා භාෂාව තෝරන්න. ස්වදේශීය නම් සඳහා යෙදුම සමඟ එන අකුරු අවශ්‍යයි.
+language_body	මෙම යෙදුම සඳහා භාෂාව තෝරන්න.
 current_password	වත්මන් මුරපදය
 new_password	නව මුරපදය
 confirm_new_password	නව මුරපදය තහවුරු කරන්න

@@ -78,8 +78,6 @@ hint_import_key	ખાનગી કી પેસ્ટ કરો અને ત�
 import_existing_key	હાલની કી આયાત કરો
 password_hint	પાસવર્ડ
 private_key_hex	ખાનગી કી (હેક્સ)
-show	બતાવો
-hide	છુપાવો
 unlock_with_biometrics	બાયોમેટ્રિક્સથી અનલૉક કરો
 forgot_password	પાસવર્ડ ભૂલી ગયા?
 delete_identity	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખો
@@ -144,7 +142,7 @@ secret_help	ગુપ્ત કી જોવા ઍપ પાસવર્ડ જ
 nav_language	ભાષા — આ ઍપની દેખાવની ભાષા
 nav_log	ઍપ લૉગ — સત્રની તપાસ માહિતી
 nav_about	ઉપલબ્ધતા અને વિશે
-language_body	આ ઍપની ભાષા પસંદ કરો. મૂળ નામો દેખાડવા સાથે આવેલા લિપિ ફૉન્ટ જોઈએ.
+language_body	આ ઍપની ભાષા પસંદ કરો.
 current_password	હાલનો પાસવર્ડ
 new_password	નવો પાસવર્ડ
 confirm_new_password	નવો પાસવર્ડ ફરી લખો

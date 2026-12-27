@@ -78,8 +78,6 @@ hint_import_key	Plak een privésleutel en kies het algoritme ervan (secp256k1, e
 import_existing_key	Bestaande sleutel importeren
 password_hint	Wachtwoord
 private_key_hex	Privésleutel (hex)
-show	Tonen
-hide	Verbergen
 unlock_with_biometrics	Ontgrendelen met biometrie
 forgot_password	Wachtwoord vergeten?
 delete_identity	Identiteit op dit apparaat verwijderen
@@ -144,7 +142,7 @@ secret_help	Het app-wachtwoord is nodig om het geheim te bekijken. Bewaar back-u
 nav_language	Taal — weergavetaal van deze app
 nav_log	App-logboek — diagnose van deze sessie
 nav_about	Beschikbaarheid en Over
-language_body	Kies de taal van deze app. Namen in het eigen schrift hebben de meegeleverde lettertypen nodig.
+language_body	Kies de taal van deze app.
 current_password	Huidig wachtwoord
 new_password	Nieuw wachtwoord
 confirm_new_password	Nieuw wachtwoord bevestigen

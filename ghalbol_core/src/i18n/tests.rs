@@ -303,3 +303,13 @@ fn a_sent_message_has_no_zero_width_spaces() {
         assert!(!t(code, SENT_AS_A_MESSAGE).contains('\u{200B}'), "{code}: {SENT_AS_A_MESSAGE}");
     }
 }
+
+#[test]
+fn a_language_is_found_by_both_names_and_its_code() {
+    let codes = |search: &str| find_languages(search).iter().map(|l| l.code).collect::<Vec<_>>();
+    assert_eq!(codes(" ").len(), LANGUAGES.len());
+    assert_eq!(codes("हिन्दी"), ["hi"]);
+    assert_eq!(codes("TAMIL"), ["ta"]);
+    assert!(codes("de").contains(&"de"));
+    assert!(codes("no such language").is_empty());
+}

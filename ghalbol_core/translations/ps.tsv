@@ -84,8 +84,6 @@ hint_import_key	یوه خصوصي کیلي پېست کړئ او د هغې الګ
 import_existing_key	موجوده کیلي راوړئ
 password_hint	پټنوم
 private_key_hex	خصوصي کیلي (هېګز)
-show	ښودل
-hide	پټول
 unlock_with_biometrics	د ګوتې نښې یا مخ په واسطه خلاصول
 forgot_password	پټنوم مو هېر دی؟
 delete_identity	له دې وسیلې هویت ړنګ کړئ
@@ -156,7 +154,7 @@ secret_help	د پټې کیلي د لیدو لپاره د اپ پټنوم اړی�
 nav_language	ژبه — د دې اپ د ښودنې ژبه
 nav_log	د اپ لاګ — د دې ناستې تشخیص
 nav_about	شتون او په اړه
-language_body	د دې اپ ژبه وټاکئ. اصلي نومونه د اپ سره راغلو فونټونو ته اړتیا لري.
+language_body	د دې اپ ژبه وټاکئ.
 current_password	اوسنی پټنوم
 new_password	نوی پټنوم
 confirm_new_password	نوی پټنوم تایید کړئ

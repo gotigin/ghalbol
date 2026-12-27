@@ -84,8 +84,6 @@ hint_import_key	Տեղադրեք գաղտնի բանալի և ընտրեք դր�
 import_existing_key	Ներմուծել առկա բանալի
 password_hint	Գաղտնաբառ
 private_key_hex	Գաղտնի բանալի (hex)
-show	Ցույց տալ
-hide	Թաքցնել
 unlock_with_biometrics	Ապակողպել կենսաչափությամբ
 forgot_password	Մոռացե՞լ եք գաղտնաբառը
 delete_identity	Ջնջել ինքնությունն այս սարքից
@@ -106,7 +104,7 @@ you_key	Դուք  {key}
 you	Դուք
 contact	Կոնտակտ
 unknown	Անհայտ
-message	Հաղորդագրություն
+message	Գրեք…
 no_messages_yet	Դեռ հաղորդագրություններ չկան
 scan	Սկանավորել
 trust_unknown_text	Դուք դեռ չեք ավելացրել այս մարդուն։
@@ -156,7 +154,7 @@ secret_help	Գաղտնիքը տեսնելու համար պահանջվում է
 nav_language	Լեզու — հավելվածի ցուցադրման լեզուն
 nav_log	Հավելվածի մատյան — նստաշրջանի ախտորոշում
 nav_about	Հասանելիություն և «Մասին»
-language_body	Ընտրեք հավելվածի լեզուն։ Լեզուների բնօրինակ անունների համար անհրաժեշտ են ներդրված տառատեսակները։
+language_body	Ընտրեք հավելվածի լեզուն։
 current_password	Ներկայիս գաղտնաբառ
 new_password	Նոր գաղտնաբառ
 confirm_new_password	Հաստատեք նոր գաղտնաբառը

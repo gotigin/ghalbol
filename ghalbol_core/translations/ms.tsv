@@ -78,8 +78,6 @@ hint_import_key	Tampal kunci peribadi dan pilih algoritmanya (secp256k1, ed25519
 import_existing_key	Import kunci sedia ada
 password_hint	Kata laluan
 private_key_hex	Kunci peribadi (hex)
-show	Tunjuk
-hide	Sembunyi
 unlock_with_biometrics	Buka kunci dengan biometrik
 forgot_password	Lupa kata laluan?
 delete_identity	Padam identiti pada peranti ini
@@ -144,7 +142,7 @@ secret_help	Kata laluan apl diperlukan untuk melihat rahsia ini. Simpan sandaran
 nav_language	Bahasa — bahasa paparan apl ini
 nav_log	Log apl — diagnostik sesi
 nav_about	Ketersediaan dan Perihal
-language_body	Pilih bahasa untuk apl ini. Nama asal bahasa memerlukan fon tulisan yang disertakan.
+language_body	Pilih bahasa untuk apl ini.
 current_password	Kata laluan semasa
 new_password	Kata laluan baharu
 confirm_new_password	Sahkan kata laluan baharu

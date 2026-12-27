@@ -84,8 +84,6 @@ hint_import_key	ວາງ​ກະແຈ​ສ່ວນຕົວ ແລ້ວ​
 import_existing_key	ນຳເຂົ້າ​ກະແຈ​ທີ່​ມີ​ຢູ່​ແລ້ວ
 password_hint	ລະຫັດຜ່ານ
 private_key_hex	ກະແຈ​ສ່ວນຕົວ (ເລກ​ຖານ​ສິບຫົກ)
-show	ສະແດງ
-hide	ເຊື່ອງ
 unlock_with_biometrics	ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
 forgot_password	ລືມ​ລະຫັດຜ່ານ?
 delete_identity	ລຶບ​ຕົວຕົນ​ໃນ​ອຸປະກອນ​ນີ້
@@ -156,7 +154,7 @@ secret_help	ຕ້ອງ​ໃຊ້​ລະຫັດຜ່ານ​ແອັ�
 nav_language	ພາສາ — ພາສາ​ທີ່​ສະແດງ​ໃນ​ແອັບ​ນີ້
 nav_log	ບັນທຶກ​ແອັບ — ຂໍ້ມູນ​ວິເຄາະ​ບັນຫາ​ຂອງ​ການ​ໃຊ້​ງານ
 nav_about	ສະຖານະ​ແລະ​ກ່ຽວກັບ
-language_body	ເລືອກ​ພາສາ​ຂອງ​ແອັບ​ນີ້ ຊື່​ພາສາ​ໃນ​ຕົວ​ອັກສອນ​ຂອງ​ຕົນ​ຕ້ອງ​ໃຊ້​ຟອນ​ທີ່​ມາ​ກັບ​ແອັບ
+language_body	ເລືອກ​ພາສາ​ຂອງ​ແອັບ​ນີ້
 current_password	ລະຫັດຜ່ານ​ປັດຈຸບັນ
 new_password	ລະຫັດຜ່ານ​ໃໝ່
 confirm_new_password	ຢືນຢັນ​ລະຫັດຜ່ານ​ໃໝ່

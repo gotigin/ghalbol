@@ -84,8 +84,6 @@ hint_import_key	Pega unha chave privada e escolle o seu algoritmo (secp256k1, ed
 import_existing_key	Importar unha chave existente
 password_hint	Contrasinal
 private_key_hex	Chave privada (hex)
-show	Mostrar
-hide	Ocultar
 unlock_with_biometrics	Desbloquear con biometría
 forgot_password	Esqueciches o contrasinal?
 delete_identity	Eliminar a identidade deste dispositivo
@@ -156,7 +154,7 @@ secret_help	Precísase o contrasinal da app para ver o segredo. Garda as copias 
 nav_language	Idioma — idioma de visualización desta app
 nav_log	Rexistro da app — diagnóstico da sesión
 nav_about	Dispoñibilidade e Acerca de
-language_body	Escolle o idioma desta app. Os nomes nativos precisan as fontes de escritura incluídas.
+language_body	Escolle o idioma desta app.
 current_password	Contrasinal actual
 new_password	Novo contrasinal
 confirm_new_password	Confirmar novo contrasinal

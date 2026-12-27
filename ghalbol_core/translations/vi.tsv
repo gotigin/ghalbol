@@ -84,8 +84,6 @@ hint_import_key	Dán khóa riêng tư và chọn thuật toán của nó (secp25
 import_existing_key	Nhập khóa có sẵn
 password_hint	Mật khẩu
 private_key_hex	Khóa riêng tư (hex)
-show	Hiện
-hide	Ẩn
 unlock_with_biometrics	Mở khóa bằng sinh trắc học
 forgot_password	Quên mật khẩu?
 delete_identity	Xóa danh tính trên thiết bị này
@@ -156,7 +154,7 @@ secret_help	Cần mật khẩu ứng dụng để xem khóa bí mật. Hãy gi�
 nav_language	Ngôn ngữ — ngôn ngữ hiển thị của ứng dụng
 nav_log	Nhật ký ứng dụng — chẩn đoán phiên làm việc
 nav_about	Trạng thái và Giới thiệu
-language_body	Chọn ngôn ngữ cho ứng dụng này. Tên ngôn ngữ gốc cần các phông chữ đi kèm.
+language_body	Chọn ngôn ngữ cho ứng dụng này.
 current_password	Mật khẩu hiện tại
 new_password	Mật khẩu mới
 confirm_new_password	Xác nhận mật khẩu mới
