@@ -80,12 +80,31 @@ pub(super) fn lookup_backoff_map() -> &'static Mutex<HashMap<String, CoordLookup
 /// Serializes unit tests that mutate the process-global lookup backoff map, or that a network change
 /// in another test would disturb.
 #[cfg(test)]
-pub(crate) fn lookup_backoff_test_lock() -> std::sync::MutexGuard<'static, ()> {
-    static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
-    let m = LOCK.get_or_init(|| Mutex::new(()));
-    match m.lock() {
-        Ok(g) => g,
-        Err(p) => p.into_inner(),
+pub(crate) fn lookup_backoff_test_lock() -> TestLock {
+    static LOCK: Mutex<()> = Mutex::new(());
+    if TEST_LOCK_HELD.get() {
+        return TestLock(None);
+    }
+    let guard = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    TEST_LOCK_HELD.set(true);
+    TestLock(Some(guard))
+}
+
+#[cfg(test)]
+thread_local! {
+    static TEST_LOCK_HELD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// A test holds it for its whole body; what it calls takes it again on the same thread.
+#[cfg(test)]
+pub(crate) struct TestLock(Option<std::sync::MutexGuard<'static, ()>>);
+
+#[cfg(test)]
+impl Drop for TestLock {
+    fn drop(&mut self) {
+        if self.0.is_some() {
+            TEST_LOCK_HELD.set(false);
+        }
     }
 }
 
