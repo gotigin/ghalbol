@@ -57,6 +57,8 @@ if [[ -z "$EXE" ]]; then
   exit 1
 fi
 
+windows_check_dlls "$EXE"
+
 WIN_EXE="$(desktop_bin_name).exe"
 cp -f "$EXE" "$STAGE/$WIN_EXE"
 makepad_copy_desktop_resources "$STAGE"

@@ -56,6 +56,12 @@ function Assert-OneCopy([string]$After) {
     Show-Copies
     throw "expected one running copy after $After"
   }
+  # Without a window it stopped before it began, for example at a missing DLL.
+  Write-Host "window '$($copies[0].MainWindowTitle)'"
+  if (-not $copies[0].MainWindowTitle) {
+    Show-Copies
+    throw "no window after $After"
+  }
   return $copies[0].Id
 }
 
