@@ -149,8 +149,9 @@ fn work(jobs: &Receiver<Job>) {
             #[cfg(target_os = "windows")]
             Job::Listen => {}
             Job::Show(slot, notice) => {
-                if let Err(e) = desktop.show(&slot, &notice) {
-                    crate::flow_log::warn("notice", format!("not shown: {e}"));
+                match desktop.show(&slot, &notice) {
+                    Ok(()) => crate::flow_log::info("notice", format!("shown: {:?}", notice.kind)),
+                    Err(e) => crate::flow_log::warn("notice", format!("not shown: {e}")),
                 }
             }
             Job::Close(slot) => {

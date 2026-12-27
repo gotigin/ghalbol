@@ -29,6 +29,14 @@ function Save-Screen([string]$Name) {
   $picture.Save((Join-Path $PictureDir "$Name.png"))
 }
 function Get-Copies { @(Get-Process -Name 'ghalbol-app' -ErrorAction SilentlyContinue) }
+# Starts the app inside its package and returns the file with what it writes.
+function Start-InPackage {
+  $text = Join-Path $env:TEMP 'packaged.txt'
+  $exe = Join-Path $layout 'ghalbol-app.exe'
+  Set-Content $text ''
+  Invoke-CommandInDesktopPackage -PackageFamilyName $app.Split('!')[0] -AppId 'App' -Command 'cmd.exe' -Args "/c `"$exe 2>> $text`"" | Out-Null
+  return $text
+}
 # What a wrong number of copies needs to be understood.
 function Show-Copies {
   $ErrorActionPreference = 'Continue'
@@ -38,11 +46,8 @@ function Show-Copies {
   }
   Write-Host "now $(Get-Date -Format 'HH:mm:ss'), pipes: $([IO.Directory]::GetFiles('\\.\pipe\') -match 'ghalbol')"
   foreach ($copy in Get-Copies) { Write-Host "$($copy.Id) answers: $($copy.Responding), window '$($copy.MainWindowTitle)'" }
-  # One more inside the package, to read what it writes.
-  $text = Join-Path $env:TEMP 'packaged.txt'
-  $exe = Join-Path $layout 'ghalbol-app.exe'
-  $family = $app.Split('!')[0]
-  Invoke-CommandInDesktopPackage -PackageFamilyName $family -AppId 'App' -Command 'cmd.exe' -Args "/c `"whoami /groups > $text & $exe 2>> $text & echo ended >> $text`""
+  # One more, to read what it writes.
+  $text = Start-InPackage
   Start-Sleep -Seconds 20
   Get-Content $text | Out-String | Write-Host
   Write-Host "20 seconds later: $((Get-Copies).Id -join ', ')"
@@ -109,16 +114,18 @@ try {
   Start-Process "shell:AppsFolder\$app"
   if ((Assert-OneCopy 'closing and starting') -eq $first) { throw 'the first copy did not close' }
 
-  # The notice that asks for the password.
-  $look = {
-    param($app)
-    [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
-    foreach ($toast in [Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory($app)) { $toast.Content.GetXml() }
-  }
-  # Windows PowerShell: the newer one cannot name these types.
-  $notices = @(powershell.exe -NoProfile -Command $look -args $app)
+  # The notice that asks for the password. The window takes it away as soon as it has the focus,
+  # so the app itself says that Windows took it.
+  Get-Copies | Stop-Process -Force
+  Start-Sleep -Seconds 1
+  $text = Start-InPackage
+  Start-Sleep -Seconds 12
+  $notices = @(Get-Content $text | Select-String '\[notice\]')
   Write-Host "notices: $notices"
-  if (-not ($notices -match '<toast ')) { throw 'no notice asks for the password' }
+  if (-not ($notices -match 'shown: Unlock') -or ($notices -match 'not shown|not be heard')) {
+    Get-Content $text | Out-String | Write-Host
+    throw 'no notice asks for the password'
+  }
 } finally {
   Get-Copies | Stop-Process -Force
   Remove-Item $account -ErrorAction SilentlyContinue
