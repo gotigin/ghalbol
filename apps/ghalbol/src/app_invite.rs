@@ -143,7 +143,11 @@ impl App {
             .set_file_name(FILE_NAME)
             .save_file()?;
         if place.extension().is_none() {
-            place.set_extension("png");
+            // The dialog asked about replacing the name as typed, not about this one.
+            let png = place.with_extension("png");
+            if !png.exists() {
+                place = png;
+            }
         }
         let place = place.display().to_string();
         Some(
