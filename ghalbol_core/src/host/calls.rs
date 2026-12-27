@@ -98,6 +98,7 @@ pub fn set_app_locked(locked: bool) {
     APP_LOCKED.store(locked, Ordering::SeqCst);
     if locked {
         turn_call_camera_off();
+        crate::message_notify::take_replies();
     }
 }
 
