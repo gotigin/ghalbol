@@ -59,7 +59,7 @@ impl App {
     /// above the keyboard it would be a strip of nothing.
     pub(crate) fn keep_edge_free(&mut self, cx: &mut Cx) {
         let edge = (cx.display_context.safe_area_insets.bottom - self.keyboard_height).max(0.0);
-        for (page, more) in [(ids!(identity_view), 0.0), (ids!(hub_view), 0.0), (ids!(send_files_view), 0.0), (ids!(sheet_view), SHEET_BOTTOM)] {
+        for (page, more) in [(ids!(identity_view), 0.0), (ids!(hub_view), 0.0), (ids!(send_files_view), 0.0), (ids!(camera_view), 0.0), (ids!(sheet_view), SHEET_BOTTOM)] {
             if let Some(mut page) = self.ui.view(cx, page).borrow_mut() {
                 page.layout.padding.bottom = edge + more;
             }

@@ -38,6 +38,8 @@ mod workers;
 mod test_pattern;
 
 pub use capture::{desktop_capture_backend, spawn_gated_camera};
+#[cfg(not(target_os = "android"))]
+pub(crate) use capture::spawn_camera_capture;
 #[cfg(test)]
 pub use codec::NullVideoCodec;
 pub use codec::{RawVideoFrame, VideoDecoder, VideoEncoder};
@@ -48,6 +50,8 @@ pub(crate) use backlog::{Backlog, PathTime, Waiting};
 pub use session::{VideoControls, VideoStreams, run_video_session};
 #[cfg(target_os = "android")]
 pub use android_video::{flip_camera, front_camera};
+#[cfg(any(target_os = "android", test))]
+pub(crate) use android_video::upright_rotation;
 
 use codec::EncodedVideoFrame;
 use crate::call_media::{MediaCrypto, MediaFrame};

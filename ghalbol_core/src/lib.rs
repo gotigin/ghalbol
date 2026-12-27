@@ -15,6 +15,8 @@
 
 #[cfg(target_os = "android")]
 mod android_camera;
+#[cfg(any(target_os = "android", test))]
+mod android_held;
 mod android_biometric;
 #[cfg(target_os = "android")]
 mod android_app;
@@ -146,6 +148,7 @@ mod multiaddr_local;
 mod p2p_runtime;
 mod peer_id_util;
 pub mod photo;
+pub mod photo_camera;
 mod piece_file;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod links;
