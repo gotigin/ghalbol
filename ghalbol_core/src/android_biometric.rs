@@ -25,6 +25,7 @@ struct VaultV1 {
 #[cfg(target_os = "android")]
 mod imp {
     use super::*;
+    use crate::incoming_call_android::app_class;
     use jni::objects::{JByteArray, JObject, JValue};
     use jni::{JavaVM, jni_sig, jni_str};
 
@@ -85,8 +86,7 @@ mod imp {
 
     pub fn biometric_hardware_available() -> Result<bool, String> {
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let avail = env
                 .call_static_method(
                     &helper,
@@ -102,8 +102,7 @@ mod imp {
     pub fn keystore_key_present(namespace: &str) -> Result<bool, String> {
         let ns = namespace.to_string();
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let jns = env.new_string(&ns)?;
             let present = env
                 .call_static_method(
@@ -120,8 +119,7 @@ mod imp {
     pub fn delete_keystore_key(namespace: &str) -> Result<(), String> {
         let ns = namespace.to_string();
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let jns = env.new_string(&ns)?;
             env.call_static_method(
                 &helper,
@@ -133,12 +131,17 @@ mod imp {
         })
     }
 
+    /// Cancelled, not recognised, or a finger was added since: the words say what to do now.
+    fn not_confirmed(detail: &str, words: &str) -> String {
+        crate::flow_log::warn("biometric", detail);
+        words.into()
+    }
+
     fn wrap_password(namespace: &str, password: &[u8]) -> Result<(Vec<u8>, Vec<u8>), String> {
         let ns = namespace.to_string();
         let pwd = password.to_vec();
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let jns = env.new_string(&ns)?;
             let jpwd = env.byte_array_from_slice(&pwd)?;
             let packed = env
@@ -173,8 +176,7 @@ mod imp {
     fn unwrap_password(namespace: &str, iv: &[u8], ct: &[u8]) -> Result<Vec<u8>, String> {
         let ns = namespace.to_string();
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let jns = env.new_string(&ns)?;
             let jiv = env.byte_array_from_slice(iv)?;
             let jct = env.byte_array_from_slice(ct)?;
@@ -256,7 +258,7 @@ mod imp {
 
     pub fn enable_biometric_after_unlock(namespace: &str, password: &str) -> Result<(), String> {
         let pwd = Zeroizing::new(password.as_bytes().to_vec());
-        let (iv, ct) = wrap_password(namespace, &pwd)?;
+        let (iv, ct) = wrap_password(namespace, &pwd).map_err(|e| not_confirmed(&e, "Confirm with biometrics"))?;
         write_vault(namespace, &iv, &ct)?;
         Ok(())
     }
@@ -278,7 +280,8 @@ mod imp {
             vault.ct.as_bytes(),
         )
         .map_err(|e| format!("vault ct: {e}"))?;
-        let pwd_bytes = unwrap_password(namespace, &iv, &ct)?;
+        let pwd_bytes = unwrap_password(namespace, &iv, &ct)
+            .map_err(|e| not_confirmed(&e, "App password is required."))?;
         let password = String::from_utf8(pwd_bytes).map_err(|_| "bad password utf8".to_string())?;
         Ok(Zeroizing::new(password))
     }

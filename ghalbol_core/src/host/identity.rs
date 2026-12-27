@@ -597,6 +597,15 @@ pub fn unlock_with_biometric(app_namespace: &str) -> Result<UnlockedSession, Str
     unlock(app_namespace, &password)
 }
 
+/// The fingerprint or face in place of the password, for a locked app whose account is still open.
+pub fn relock_with_biometric(app_namespace: &str) -> Result<(), String> {
+    if !biometric_unlock_available(app_namespace) {
+        return Err("Biometric unlock is not available.".into());
+    }
+    let password = crate::android_biometric::biometric_unlock_password(app_namespace)?;
+    reveal_secret(app_namespace, &password).map(|_| ())
+}
+
 #[cfg(test)]
 mod password_gate_tests {
     use super::{MAX_APP_PASSWORD_BYTES, require_app_password, reject_oversized_password};

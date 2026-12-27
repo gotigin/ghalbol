@@ -57,7 +57,8 @@ pub fn unlock_busy() -> bool {
 
 /// Biometric unlock (Android) off the UI thread: the system prompt blocks until the person
 /// answers. Shares the unlock slot with password unlock; returns false if a job is running.
-pub fn start_biometric_unlock(namespace: String) -> bool {
+/// `relock_only`: the account is open already, only this window is locked.
+pub fn start_biometric_unlock(namespace: String, relock_only: bool) -> bool {
     {
         let mut s = lock_slot(unlock_slot());
         if s.busy {
@@ -69,16 +70,23 @@ pub fn start_biometric_unlock(namespace: String) -> bool {
     let _ = std::thread::Builder::new()
         .name("ghalbol-biometric-unlock".into())
         .spawn(move || {
-            let outcome = match host::unlock_with_biometric(&namespace) {
-                Ok(session) => {
-                    let net_status = network_status(&session.app_namespace);
-                    UnlockOutcome::Session {
-                        session,
-                        creating: false,
-                        net_status,
-                    }
+            let outcome = if relock_only {
+                match host::relock_with_biometric(&namespace) {
+                    Ok(()) => UnlockOutcome::RelockOk { public_key_hex: String::new() },
+                    Err(e) => UnlockOutcome::Err(e),
                 }
-                Err(e) => UnlockOutcome::Err(e),
+            } else {
+                match host::unlock_with_biometric(&namespace) {
+                    Ok(session) => {
+                        let net_status = network_status(&session.app_namespace);
+                        UnlockOutcome::Session {
+                            session,
+                            creating: false,
+                            net_status,
+                        }
+                    }
+                    Err(e) => UnlockOutcome::Err(e),
+                }
             };
             {
                 let mut s = lock_slot(unlock_slot());
