@@ -78,6 +78,7 @@ Product text acks travel on the **delivery** path ([GHALBOL_DELIVERY.md](GHALBOL
 - Delivery ack is always sent for accepted inbound text.
 - Read ack is sent for new inbound text only while that room is open and the app is showing it.
 - On leave, `host::set_open_room(None)` freezes `chat_room_exit_at_ms` and drains pending read acks for messages received while the room was open. New mail after leave gets delivery ack only. If the app stopped before that drain, the next pass looks at every contact that was left, and reads the chats once for the whole pass.
+- Receipts go out one at a time on the session that also brings the mail. When something new comes in between two of them, the rest waits until it is taken, so opening a chat with hundreds of unread messages does not hold up new ones.
 - Linux: do not treat a brief focus loss as leaving the room. Android: when the app is not visible, do not send new read acks for the open room.
 
 ## Transcripts
