@@ -159,8 +159,8 @@ build, `sites/ghalbol/scripts/makepad-tools.sh` applies, in this order:
    `patches/makepad/`): `wasm_no_instant_retained_upload`,
    `no_duplicate_vulkan_bitflags_cfg_if`, `android_slug_msdf_first_paint`,
    `wasm_sync_msdf_no_threads`, and the text patches that every platform uses
-   (`MAKEPAD_TEXT_PATCHES` in `scripts/makepad-text-patches.sh`: directions and
-   line breaks, see the second table);
+   (`MAKEPAD_TEXT_PATCHES` in `scripts/makepad-text-patches.sh`: directions,
+   line breaks and row heights, see the second table);
 2. every `sites/ghalbol/patches/makepad/*.patch`, in name order. A patch that
    is already in the checkout is skipped; one that neither applies nor is
    already there stops the build.
@@ -200,6 +200,7 @@ The text patches are applied by the Android, desktop and web scripts alike:
 | `line_break_times` | A time or a ratio broke at its colon (`1:` / `1 chat`) | Wrapping: digits around a colon stay together |
 | `rtl_row_hanging_space` | A full right-to-left row kept its trailing space on the right, so it started one space short of the right margin and could clip on the left | Right-to-left paragraphs (from `rtl_paragraph_direction`): the space that ends a wrapped row sits on its left; a Latin-only row in such a paragraph also goes through the bidi pass. No change to left-to-right text |
 | `line_break_more_scripts` | The same as `line_break_script_punctuation` for more scripts | Wrapping: the full stops and commas of Armenian, Tibetan, Burmese, Ethiopic, Khmer, Ol Chiki and Meetei Mayek no longer start a row, and the Burmese `၎` stays with the rest of its word (`၎င်း`) |
+| `text_rows_fit_every_script` | A row was as high as the first (Latin) font says, so deep letters (Tamil, `हूँ`, Khmer, Telugu, Kannada…) were cut off at the bottom of a label, and the marks that a font moves up or down (Arabic, Urdu, Khmer, Bengali, Thai) stayed at the height of the line | Rows grow by what their letters really need; rows of Latin text keep their height. Marks sit where the font puts them |
 
 Checked and **not** ported from Kumkaj (rev 915ce7c):
 `web_to_wasm_block_skip` — 1f60033 already contains the upstream fix

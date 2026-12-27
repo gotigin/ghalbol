@@ -1,0 +1,143 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -515,6 +515,7 @@
+         let mut x = start_x;
+         let mut glyphs = Vec::with_capacity(text.glyphs.len());
+         for glyph in &text.glyphs {
++            let y_offset_in_ems = glyph.y_offset_in_ems;
+             let mut glyph = LaidoutGlyph {
+                 origin_in_lpxs: Point::ZERO,
+                 font: glyph.font.clone(),
+@@ -526,6 +527,8 @@
+                 offset_in_ems: glyph.offset_in_ems,
+             };
+             glyph.origin_in_lpxs.x = x;
++            // Marks above and below, and the dots of Arabic letters, are moved to their letter.
++            glyph.origin_in_lpxs.y = -y_offset_in_ems * glyph.font_size_in_lpxs;
+             x += glyph.advance_in_lpxs();
+             glyphs.push(glyph);
+         }
+@@ -550,6 +553,22 @@
+             font.map_or(0.0, |font| font.descender_in_ems()) * font_size_in_lpxs;
+         let line_gap_in_lpxs = font.map_or(0.0, |font| font.line_gap_in_ems()) * font_size_in_lpxs;
+         let cap_height_in_lpxs = font.map_or(0.0, |font| font.cap_height_in_ems()) * font_size_in_lpxs;
++        // The first font is made for Latin letters. Those of other scripts reach further up or
++        // down, and the row makes room for the ones that stand in it.
++        let (ink_above_in_ems, ink_below_in_ems) = ink_of_glyphs(&self.glyphs);
++        let shift_in_lpxs = ink_shift(ascender_in_lpxs, -descender_in_lpxs, cap_height_in_lpxs);
++        let edge_in_lpxs = INK_EDGE_IN_EMS * font_size_in_lpxs;
++        let room_above_in_lpxs = (ink_above_in_ems * font_size_in_lpxs - shift_in_lpxs.min(0.0)
++            + edge_in_lpxs
++            - ascender_in_lpxs)
++            .max(0.0);
++        let room_below_in_lpxs = (ink_below_in_ems * font_size_in_lpxs
++            + shift_in_lpxs.max(0.0)
++            + edge_in_lpxs
++            + descender_in_lpxs)
++            .max(0.0);
++        let ascender_in_lpxs = ascender_in_lpxs + room_above_in_lpxs;
++        let descender_in_lpxs = descender_in_lpxs - room_below_in_lpxs;
+ 
+         let text = self
+             .text
+@@ -565,6 +584,8 @@
+             ascender_in_lpxs,
+             descender_in_lpxs,
+             line_gap_in_lpxs,
++            room_above_in_lpxs,
++            room_below_in_lpxs,
+             cap_height_in_lpxs,
+             line_spacing_scale: self.options.line_spacing_scale,
+             glyphs,
+@@ -1273,13 +1294,11 @@
+         let (Some(first), Some(last)) = (self.rows.first(), self.rows.last()) else {
+             return 0.0;
+         };
+-        let ascender = first.ascender_in_lpxs;
+-        let cap_height = first.cap_height_in_lpxs;
+-        let descender = -last.descender_in_lpxs;
+-        if cap_height <= 0.0 || cap_height > ascender {
+-            return 0.0;
+-        }
+-        (descender + cap_height - ascender) * 0.5
++        ink_shift(
++            first.ascender_in_lpxs - first.room_above_in_lpxs,
++            -last.descender_in_lpxs - last.room_below_in_lpxs,
++            first.cap_height_in_lpxs,
++        )
+     }
+ 
+     pub fn cursor_to_position(&self, cursor: Cursor) -> CursorPosition {
+@@ -1422,6 +1441,10 @@
+     pub ascender_in_lpxs: f32,
+     pub descender_in_lpxs: f32,
+     pub line_gap_in_lpxs: f32,
++    /// What the ascender and the descender got on top of the first font's own, for letters that
++    /// reach further.
++    pub room_above_in_lpxs: f32,
++    pub room_below_in_lpxs: f32,
+     /// Height of a capital above this row's baseline, or `0.0` when the row's
+     /// font has no capital to measure (see [`Font::cap_height_in_ems`]).
+     pub cap_height_in_lpxs: f32,
+@@ -1549,6 +1572,30 @@
+     }
+ }
+ 
++/// Kept free beyond the letters: their edges are soft, and rows begin between two pixels.
++const INK_EDGE_IN_EMS: f32 = 0.04;
++
++/// See [`LaidoutText::ink_center_offset_in_lpxs`].
++fn ink_shift(ascender: f32, descender: f32, cap_height: f32) -> f32 {
++    if cap_height <= 0.0 || cap_height > ascender {
++        return 0.0;
++    }
++    (descender + cap_height - ascender) * 0.5
++}
++
++/// How far the drawn letters reach above and below the line they stand on.
++fn ink_of_glyphs(glyphs: &[LaidoutGlyph]) -> (f32, f32) {
++    let (mut above, mut below) = (0.0f32, 0.0f32);
++    for glyph in glyphs {
++        if let Some(ink) = glyph.font.glyph_outline_bounds_in_ems(glyph.id, &mut None) {
++            let lower = glyph.origin_in_lpxs.y / glyph.font_size_in_lpxs;
++            above = above.max(ink.origin.y + ink.size.height - lower);
++            below = below.max(lower - ink.origin.y);
++        }
++    }
++    (above, below)
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::{
+@@ -2118,6 +2165,30 @@
+     /// The appended ellipsis glyphs are stamped with `cluster == text.len()`,
+     /// past every real grapheme — the one place a row can point beyond its
+     /// own text.
++    /// Tamil and Khmer signs hang deeper than the first font's letters, Arabic marks stand higher.
++    #[test]
++    fn a_row_has_room_for_all_its_letters() {
++        let mut layouter = real_font_layouter();
++        let mut size = |text: &str| {
++            let text = wrapped_layout(&mut layouter, LATIN_FAMILY, text, 1000.0, None, false);
++            (text.rows[0].ascender_in_lpxs, -text.rows[0].descender_in_lpxs, text)
++        };
++        let (above, below, latin) = size("Hxg");
++        let shift = latin.ink_center_offset_in_lpxs();
++        assert_eq!((latin.rows[0].room_above_in_lpxs, latin.rows[0].room_below_in_lpxs), (0.0, 0.0));
++        let (tall, _, accents) = size("\u{1EA8}");
++        assert!(tall > above, "{tall} {above}");
++        assert_eq!(accents.ink_center_offset_in_lpxs(), shift);
++        for text in [latin, accents] {
++            let row = &text.rows[0];
++            let (up, down) = super::ink_of_glyphs(&row.glyphs);
++            let size = row.glyphs[0].font_size_in_lpxs;
++            assert!(up * size - shift < row.ascender_in_lpxs);
++            assert!(down * size + shift < -row.descender_in_lpxs);
++        }
++        assert!(below > 0.0);
++    }
++
+     fn ends_with_ellipsis(text: &LaidoutText) -> bool {
+         let last_row = text.rows.last().expect("layout always yields a row");
+         last_row

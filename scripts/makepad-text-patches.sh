@@ -18,6 +18,9 @@ MAKEPAD_TEXT_PATCHES=(
   line_break_cjk_opening_brackets
   line_break_complex_runs_whole
   line_break_times
+  # Deep and tall letters (Tamil, Khmer, Urdu…) are not cut off at the edge of a line, and the dots
+  # and marks of Arabic, Khmer, Bengali… stand at the height their font gives.
+  text_rows_fit_every_script
   # Not text: a click on a notice brings the window to the front (Linux, Wayland and X11).
   linux_raise_window
   # Not text: the app opens on a computer without a graphics card that fits (virtual, remote).
