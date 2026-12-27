@@ -1,4 +1,5 @@
 //! MatchEvent / action routing for the Makepad shell.
+use crate::nav_bar::NavBarWidgetRefExt;
 use makepad_widgets::*;
 use ghalbol_core::host;
 use crate::App;
@@ -31,6 +32,7 @@ impl MatchEvent for App {
         self.on_copies_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.on_forward_actions(cx, actions);
+        self.on_language_actions(cx, actions);
         self.on_chat_list_actions(cx, actions);
         self.sync_algorithm(cx);
         if let Some(text) = self.ui.text_input(cx, ids!(password_input)).changed(actions) {
@@ -167,31 +169,28 @@ impl MatchEvent for App {
             // Everything that starts a chat is there: show, copy, paste or scan an invitation.
             self.set_hub_tab(cx, 2);
         }
+        let bottom = self.ui.nav_bar(cx, ids!(bottom_nav_bar)).chosen(actions);
         if self.ui.button(cx, ids!(tab_chats)).clicked(actions)
             || self.ui.button(cx, ids!(tab_chats_on)).clicked(actions)
-            || self.ui.button(cx, ids!(bottom_chats)).clicked(actions)
-            || self.ui.button(cx, ids!(bottom_chats_on)).clicked(actions)
+            || bottom == Some(0)
         {
             self.set_hub_tab(cx, 0);
         }
         if self.ui.button(cx, ids!(tab_contacts)).clicked(actions)
             || self.ui.button(cx, ids!(tab_contacts_on)).clicked(actions)
-            || self.ui.button(cx, ids!(bottom_contacts)).clicked(actions)
-            || self.ui.button(cx, ids!(bottom_contacts_on)).clicked(actions)
+            || bottom == Some(1)
         {
             self.set_hub_tab(cx, 1);
         }
         if self.ui.button(cx, ids!(tab_invite)).clicked(actions)
             || self.ui.button(cx, ids!(tab_invite_on)).clicked(actions)
-            || self.ui.button(cx, ids!(bottom_invite)).clicked(actions)
-            || self.ui.button(cx, ids!(bottom_invite_on)).clicked(actions)
+            || bottom == Some(2)
         {
             self.set_hub_tab(cx, 2);
         }
         if self.ui.button(cx, ids!(tab_settings)).clicked(actions)
             || self.ui.button(cx, ids!(tab_settings_on)).clicked(actions)
-            || self.ui.button(cx, ids!(bottom_settings)).clicked(actions)
-            || self.ui.button(cx, ids!(bottom_settings_on)).clicked(actions)
+            || bottom == Some(3)
         {
             self.push_settings_pane(cx);
             self.set_hub_tab(cx, 3);

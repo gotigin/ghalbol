@@ -79,8 +79,6 @@ import_existing_key	Імпартаваць наяўны ключ
 create_new_identity	Стварыць новы профіль
 password_hint	Пароль
 private_key_hex	Закрыты ключ (шаснаццатковы)
-show	Паказаць
-hide	Схаваць
 unlock_with_biometrics	Разблакіраваць па біяметрыі
 forgot_password	Забылі пароль?
 delete_identity	Выдаліць профіль з гэтай прылады
@@ -99,7 +97,7 @@ you_key	Вы  {key}
 you	Вы
 contact	Кантакт
 unknown	Невядомы
-message	Паведамленне
+message	Напісаць…
 no_messages_yet	Паведамленняў пакуль няма
 scan	Сканаваць
 trust_unknown_text	Вы яшчэ не дадалі гэтага чалавека.
@@ -145,7 +143,7 @@ secret_help	Каб убачыць сакрэтны ключ, патрэбны п
 nav_language	Мова — мова інтэрфейсу праграмы
 nav_log	Журнал праграмы — дыягностыка сеанса
 nav_about	Статус і пра праграму
-language_body	Выберыце мову праграмы. Для назваў моў роднай пісьменнасцю патрэбныя ўбудаваныя шрыфты.
+language_body	Выберыце мову праграмы.
 current_password	Бягучы пароль
 new_password	Новы пароль
 confirm_new_password	Паўтарыце новы пароль

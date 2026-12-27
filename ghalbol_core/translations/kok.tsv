@@ -79,8 +79,6 @@ import_existing_key	आसपाची की इम्पोर्ट करा
 create_new_identity	नवी वळख तयार करात
 password_hint	पासवर्ड
 private_key_hex	प्रायव्हेट की (हेक्स)
-show	दाखयात
-hide	लिपयात
 unlock_with_biometrics	बायोमेट्रिकान अनलॉक करात
 forgot_password	पासवर्ड विसरले?
 delete_identity	ह्या डिव्हायसाचेर वळख काडून उडयात
@@ -145,7 +143,7 @@ secret_help	गुपीत की पळोवंक ॲप पासवर्�
 nav_language	भास — ह्या ॲपाची डिस्प्ले भास
 nav_log	ॲप लॉग — सेशन तपासणी
 nav_about	उपलब्धताय आनी विशीं
-language_body	ह्या ॲपा खातीर भास वेंचात. मूळ लिपयेंत नांवां दाखोवंक ॲपांतले फॉन्ट गरजेचे.
+language_body	ह्या ॲपा खातीर भास वेंचात.
 current_password	सद्याचो पासवर्ड
 new_password	नवो पासवर्ड
 confirm_new_password	नवो पासवर्ड परत घालात

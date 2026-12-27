@@ -79,8 +79,6 @@ import_existing_key	আগের কী ইমপোর্ট করুন
 create_new_identity	নতুন পরিচয় তৈরি করুন
 password_hint	পাসওয়ার্ড
 private_key_hex	প্রাইভেট কী (হেক্স)
-show	দেখান
-hide	লুকান
 unlock_with_biometrics	বায়োমেট্রিক দিয়ে আনলক
 forgot_password	পাসওয়ার্ড ভুলে গেছেন?
 delete_identity	এই ডিভাইস থেকে পরিচয় মুছুন
@@ -145,7 +143,7 @@ secret_help	গোপন কী দেখতে অ্যাপ পাসওয�
 nav_language	ভাষা — এই অ্যাপের প্রদর্শনের ভাষা
 nav_log	অ্যাপ লগ — এই সেশনের ডায়াগনস্টিক্স
 nav_about	উপলভ্যতা ও সম্পর্কে
-language_body	এই অ্যাপের ভাষা বাছুন। নিজস্ব লিপিতে নাম দেখাতে সঙ্গে থাকা ফন্ট লাগে।
+language_body	এই অ্যাপের ভাষা বাছুন।
 current_password	বর্তমান পাসওয়ার্ড
 new_password	নতুন পাসওয়ার্ড
 confirm_new_password	নতুন পাসওয়ার্ড আবার দিন

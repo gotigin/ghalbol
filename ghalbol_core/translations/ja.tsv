@@ -85,8 +85,6 @@ import_existing_key	既存の鍵を読み込む
 create_new_identity	新しいアイデンティティを作成
 password_hint	パスワード
 private_key_hex	秘密鍵（16進数）
-show	表示
-hide	非表示
 unlock_with_biometrics	生体認証でロック解除
 forgot_password	パスワードを忘れた場合
 delete_identity	この端末のアイデンティティを削除
@@ -157,7 +155,7 @@ secret_help	秘密鍵を表示するにはアプリのパスワードが必要�
 nav_language	言語 — このアプリの表示言語
 nav_log	アプリログ — このセッションの診断情報
 nav_about	オンライン状態と情報
-language_body	このアプリの言語を選んでください。各言語の名前の表示には、同梱の文字フォントが必要です。
+language_body	このアプリの言語を選んでください。
 current_password	現在のパスワード
 new_password	新しいパスワード
 confirm_new_password	新しいパスワード（確認）

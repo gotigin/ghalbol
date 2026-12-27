@@ -201,6 +201,8 @@ The text patches are applied by the Android, desktop and web scripts alike:
 | `rtl_row_hanging_space` | A full right-to-left row kept its trailing space on the right, so it started one space short of the right margin and could clip on the left | Right-to-left paragraphs (from `rtl_paragraph_direction`): the space that ends a wrapped row sits on its left; a Latin-only row in such a paragraph also goes through the bidi pass. No change to left-to-right text |
 | `line_break_more_scripts` | The same as `line_break_script_punctuation` for more scripts | Wrapping: the full stops and commas of Armenian, Tibetan, Burmese, Ethiopic, Khmer, Ol Chiki and Meetei Mayek no longer start a row, and the Burmese `၎` stays with the rest of its word (`၎င်း`) |
 | `text_rows_fit_every_script` | A row was as high as the first (Latin) font says, so deep letters (Tamil, `हूँ`, Khmer, Telugu, Kannada…) were cut off at the bottom of a label, and the marks that a font moves up or down (Arabic, Urdu, Khmer, Bengali, Thai) stayed at the height of the line | Rows grow by what their letters really need; rows of Latin text keep their height. Marks sit where the font puts them |
+| `rows_align_without_end_space` | The space that ends a wrapped row counted as part of it, so centred rows stood too far left and a full one lost its first letter at the edge | Centred and right-aligned text: rows are placed by their words |
+| `field_hint_fits` | A hint too long for its field went on in a second row outside the box | Fields: a long hint gets smaller, and if it needs two rows the field grows with it |
 
 Checked and **not** ported from Kumkaj (rev 915ce7c):
 `web_to_wasm_block_skip` — 1f60033 already contains the upstream fix

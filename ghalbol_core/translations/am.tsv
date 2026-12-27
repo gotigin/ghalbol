@@ -85,8 +85,6 @@ import_existing_key	ያለ ቁልፍ አስገባ
 create_new_identity	አዲስ ማንነት ፍጠር
 password_hint	የይለፍ ቃል
 private_key_hex	የግል ቁልፍ (ሄክስ)
-show	አሳይ
-hide	ደብቅ
 unlock_with_biometrics	በባዮሜትሪክ ክፈት
 forgot_password	የይለፍ ቃል ረሱ?
 delete_identity	በዚህ መሣሪያ ላይ ያለውን ማንነት ሰርዝ
@@ -157,7 +155,7 @@ secret_help	ሚስጥሩን ለማየት የመተግበሪያ የይለፍ ቃ�
 nav_language	ቋንቋ — የዚህ መተግበሪያ ማሳያ ቋንቋ
 nav_log	የመተግበሪያ ምዝግብ — የዚህ ክፍለ ጊዜ ምርመራ
 nav_about	ተገኝነት እና ስለ
-language_body	የዚህን መተግበሪያ ቋንቋ ይምረጡ። የቋንቋዎቹ ስሞች በራሳቸው ፊደል እንዲታዩ የተካተቱት ቅርጸ ቁምፊዎች ያስፈልጋሉ።
+language_body	የዚህን መተግበሪያ ቋንቋ ይምረጡ።
 current_password	የአሁኑ የይለፍ ቃል
 new_password	አዲስ የይለፍ ቃል
 confirm_new_password	አዲሱን የይለፍ ቃል ያረጋግጡ

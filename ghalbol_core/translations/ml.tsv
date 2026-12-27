@@ -79,8 +79,6 @@ import_existing_key	നിലവിലുള്ള കീ ഇമ്പോർട�
 create_new_identity	പുതിയ ഐഡന്റിറ്റി സൃഷ്ടിക്കുക
 password_hint	പാസ്‌വേഡ്
 private_key_hex	പ്രൈവറ്റ് കീ (ഹെക്സ്)
-show	കാണിക്കുക
-hide	മറയ്ക്കുക
 unlock_with_biometrics	ബയോമെട്രിക്സ് വഴി അൺലോക്ക്
 forgot_password	പാസ്‌വേഡ് മറന്നോ?
 delete_identity	ഈ ഉപകരണത്തിലെ ഐഡന്റിറ്റി ഇല്ലാതാക്കുക
@@ -145,7 +143,7 @@ secret_help	രഹസ്യ കീ കാണാൻ ആപ്പ് പാസ്�
 nav_language	ഭാഷ — ഈ ആപ്പിന്റെ പ്രദർശന ഭാഷ
 nav_log	ആപ്പ് ലോഗ് — സെഷൻ ഡയഗ്നോസ്റ്റിക്സ്
 nav_about	ലഭ്യതയും വിവരവും
-language_body	ഈ ആപ്പിന്റെ ഭാഷ തിരഞ്ഞെടുക്കുക. ഭാഷകളുടെ തനതു പേരുകൾക്ക് ആപ്പിനൊപ്പമുള്ള ലിപി ഫോണ്ടുകൾ ആവശ്യമാണ്.
+language_body	ഈ ആപ്പിന്റെ ഭാഷ തിരഞ്ഞെടുക്കുക.
 current_password	നിലവിലെ പാസ്‌വേഡ്
 new_password	പുതിയ പാസ്‌വേഡ്
 confirm_new_password	പുതിയ പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക

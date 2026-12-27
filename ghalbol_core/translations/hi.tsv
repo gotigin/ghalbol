@@ -85,8 +85,6 @@ import_existing_key	मौजूदा कुंजी आयात करें
 create_new_identity	नई पहचान बनाएँ
 password_hint	पासवर्ड
 private_key_hex	निजी कुंजी (हेक्स)
-show	दिखाएँ
-hide	छिपाएँ
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करें
 forgot_password	पासवर्ड भूल गए?
 delete_identity	इस डिवाइस से पहचान मिटाएँ
@@ -157,7 +155,7 @@ secret_help	गुप्त कुंजी देखने के लिए ऐ
 nav_language	भाषा — इस ऐप की प्रदर्शन भाषा
 nav_log	ऐप लॉग — इस सत्र की जाँच जानकारी
 nav_about	उपलब्धता और परिचय
-language_body	इस ऐप की भाषा चुनें। मूल नाम दिखाने के लिए साथ आए लिपि फ़ॉन्ट चाहिए।
+language_body	इस ऐप की भाषा चुनें।
 current_password	मौजूदा पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नए पासवर्ड की पुष्टि करें

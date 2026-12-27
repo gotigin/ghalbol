@@ -85,8 +85,6 @@ import_existing_key	导入现有私钥
 create_new_identity	创建新身份
 password_hint	密码
 private_key_hex	私钥（十六进制）
-show	显示
-hide	隐藏
 unlock_with_biometrics	使用生物识别解锁
 forgot_password	忘记密码？
 delete_identity	删除此设备上的身份
@@ -157,7 +155,7 @@ secret_help	查看私钥需要应用密码。请将备份和密码一起保管�
 nav_language	语言 — 此应用的显示语言
 nav_log	应用日志 — 本次会话的诊断信息
 nav_about	在线状态与关于
-language_body	选择此应用的语言。各语言的本地名称需要内置的文字字体才能显示。
+language_body	选择此应用的语言。
 current_password	当前密码
 new_password	新密码
 confirm_new_password	确认新密码

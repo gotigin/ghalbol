@@ -85,8 +85,6 @@ import_existing_key	Mavjud kalitni import qilish
 create_new_identity	Yangi identifikator yaratish
 password_hint	Parol
 private_key_hex	Shaxsiy kalit (hex)
-show	Koʻrsatish
-hide	Yashirish
 unlock_with_biometrics	Biometriya bilan ochish
 forgot_password	Parolni unutdingizmi?
 delete_identity	Bu qurilmadagi identifikatorni oʻchirish
@@ -157,7 +155,7 @@ secret_help	Maxfiy kalitni koʻrish uchun ilova paroli talab qilinadi. Zaxira nu
 nav_language	Til — bu ilovaning interfeys tili
 nav_log	Ilova jurnali — seans diagnostikasi
 nav_about	Holat va ilova haqida
-language_body	Bu ilova tilini tanlang. Tillarning oʻz nomlarini koʻrsatish uchun ilova bilan keladigan shriftlar kerak.
+language_body	Bu ilova tilini tanlang.
 current_password	Joriy parol
 new_password	Yangi parol
 confirm_new_password	Yangi parolni tasdiqlang

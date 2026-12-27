@@ -85,8 +85,6 @@ import_existing_key	Key awm sa import rawh
 create_new_identity	Nihna thar siam rawh
 password_hint	Password
 private_key_hex	Private key (hex)
-show	Entir
-hide	Thup
 unlock_with_biometrics	Biometrics hmangin hawng
 forgot_password	Password i theihnghilh em?
 delete_identity	He device-a nihna paih
@@ -157,7 +155,7 @@ secret_help	Thuruk en turin app password a ngai. Backup chu i password nen dah d
 nav_language	Ṭawng — he app ṭawng lantir
 nav_log	App log — session chhinchhiahna
 nav_about	Awmna leh chungchang
-language_body	He app ṭawng tur thlang rawh. Ṭawng hming dik takte hi app-a font tel hmangin a lang.
+language_body	He app ṭawng tur thlang rawh.
 current_password	Password tuna
 new_password	Password thar
 confirm_new_password	Password thar nemnghet

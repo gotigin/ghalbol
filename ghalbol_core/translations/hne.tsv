@@ -79,8 +79,6 @@ import_existing_key	पहिली ले बने चाबी इंपो�
 create_new_identity	नवा पहचान बनावव
 password_hint	पासवर्ड
 private_key_hex	निजी चाबी (हेक्स)
-show	देखावव
-hide	लुकावव
 unlock_with_biometrics	बायोमेट्रिक ले अनलॉक करव
 forgot_password	पासवर्ड भुला गे?
 delete_identity	ए डिवाइस ले पहचान मिटावव
@@ -145,7 +143,7 @@ secret_help	गुप्त चाबी देखे बर ऐप पासव
 nav_language	भाषा — ए ऐप के देखाए के भाषा
 nav_log	ऐप लॉग — ए सत्र के जाँच
 nav_about	उपलब्धता अउ जानकारी
-language_body	ए ऐप बर भाषा चुनव। अपन लिपि म नाव देखाए बर ऐप संग आए फॉन्ट लागथे।
+language_body	ए ऐप बर भाषा चुनव।
 current_password	अभी के पासवर्ड
 new_password	नवा पासवर्ड
 confirm_new_password	नवा पासवर्ड पक्का करव

@@ -79,8 +79,6 @@ import_existing_key	Importa una clau existent
 create_new_identity	Crea una identitat nova
 password_hint	Contrasenya
 private_key_hex	Clau privada (hex)
-show	Mostra
-hide	Amaga
 unlock_with_biometrics	Desbloqueja amb biometria
 forgot_password	Has oblidat la contrasenya?
 delete_identity	Suprimeix la identitat d'aquest dispositiu
@@ -145,7 +143,7 @@ secret_help	Cal la contrasenya de l'aplicació per veure el secret. Guarda les c
 nav_language	Idioma — idioma de l'aplicació
 nav_log	Registre de l'aplicació — diagnòstic de la sessió
 nav_about	Disponibilitat i Quant a
-language_body	Tria l'idioma d'aquesta aplicació. Els noms natius necessiten les fonts d'escriptura incloses.
+language_body	Tria l'idioma d'aquesta aplicació.
 current_password	Contrasenya actual
 new_password	Contrasenya nova
 confirm_new_password	Confirma la contrasenya nova

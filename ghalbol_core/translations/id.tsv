@@ -79,8 +79,6 @@ import_existing_key	Impor kunci yang sudah ada
 create_new_identity	Buat identitas baru
 password_hint	Kata sandi
 private_key_hex	Kunci pribadi (hex)
-show	Tampilkan
-hide	Sembunyikan
 unlock_with_biometrics	Buka dengan biometrik
 forgot_password	Lupa kata sandi?
 delete_identity	Hapus identitas di perangkat ini
@@ -145,7 +143,7 @@ secret_help	Kata sandi aplikasi diperlukan untuk melihat rahasia ini. Simpan cad
 nav_language	Bahasa — bahasa tampilan aplikasi ini
 nav_log	Log aplikasi — diagnostik sesi
 nav_about	Ketersediaan dan Tentang
-language_body	Pilih bahasa untuk aplikasi ini. Nama asli bahasa memerlukan font aksara yang disertakan.
+language_body	Pilih bahasa untuk aplikasi ini.
 current_password	Kata sandi saat ini
 new_password	Kata sandi baru
 confirm_new_password	Konfirmasi kata sandi baru

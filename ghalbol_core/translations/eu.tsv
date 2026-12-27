@@ -85,8 +85,6 @@ import_existing_key	Inportatu lehendik dagoen gako bat
 create_new_identity	Sortu identitate berria
 password_hint	Pasahitza
 private_key_hex	Gako pribatua (hex)
-show	Erakutsi
-hide	Ezkutatu
 unlock_with_biometrics	Desblokeatu biometriaz
 forgot_password	Pasahitza ahaztu duzu?
 delete_identity	Ezabatu identitatea gailu honetatik
@@ -157,7 +155,7 @@ secret_help	Aplikazioaren pasahitza behar da sekretua ikusteko. Gorde babeskopia
 nav_language	Hizkuntza — aplikazio honen bistaratze-hizkuntza
 nav_log	Aplikazioaren erregistroa — saioaren diagnostikoa
 nav_about	Erabilgarritasuna eta Honi buruz
-language_body	Aukeratu aplikazio honen hizkuntza. Jatorrizko izenek aplikazioarekin datozen idazkera-letra-tipoak behar dituzte.
+language_body	Aukeratu aplikazio honen hizkuntza.
 current_password	Uneko pasahitza
 new_password	Pasahitz berria
 confirm_new_password	Berretsi pasahitz berria

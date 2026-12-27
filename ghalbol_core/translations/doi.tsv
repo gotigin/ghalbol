@@ -79,8 +79,6 @@ import_existing_key	मौजूदा की इंपोर्ट करो
 create_new_identity	नमीं पन्छान बनाओ
 password_hint	पासवर्ड
 private_key_hex	प्राइवेट की (हेक्स)
-show	दस्सो
-hide	छपाओ
 unlock_with_biometrics	बायोमेट्रिक कन्नै अनलॉक करो
 forgot_password	पासवर्ड भुल्ली गे?
 delete_identity	इस डिवाइस परा पन्छान मटाओ
@@ -145,7 +143,7 @@ secret_help	गुप्त की दिक्खने आस्तै ऐप 
 nav_language	भाशा — इस ऐप दी डिस्प्ले भाशा
 nav_log	ऐप लॉग — सेशन दी जांच
 nav_about	उपलब्धता ते बारे च
-language_body	इस ऐप आस्तै भाशा चुनो। अपनी लिपि च नां दस्सने आस्तै ऐप च शामल फॉन्ट लोड़चदे न।
+language_body	इस ऐप आस्तै भाशा चुनो।
 current_password	मौजूदा पासवर्ड
 new_password	नमां पासवर्ड
 confirm_new_password	नमां पासवर्ड फ्ही लिखो

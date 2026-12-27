@@ -85,8 +85,6 @@ import_existing_key	Uvozi obstoječi ključ
 create_new_identity	Ustvari novo identiteto
 password_hint	Geslo
 private_key_hex	Zasebni ključ (hex)
-show	Prikaži
-hide	Skrij
 unlock_with_biometrics	Odkleni z biometrijo
 forgot_password	Ste pozabili geslo?
 delete_identity	Izbriši identiteto iz te naprave
@@ -157,7 +155,7 @@ secret_help	Za ogled skrivnosti je potrebno geslo aplikacije. Varnostne kopije h
 nav_language	Jezik — jezik prikaza te aplikacije
 nav_log	Dnevnik aplikacije — diagnostika seje
 nav_about	Razpoložljivost in O aplikaciji
-language_body	Izberite jezik te aplikacije. Izvirna imena potrebujejo vgrajene pisave.
+language_body	Izberite jezik te aplikacije.
 current_password	Trenutno geslo
 new_password	Novo geslo
 confirm_new_password	Potrdite novo geslo

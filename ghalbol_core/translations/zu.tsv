@@ -85,8 +85,6 @@ import_existing_key	Ngenisa ukhiye osuvele ukhona
 create_new_identity	Dala umazisi omusha
 password_hint	Iphasiwedi
 private_key_hex	Ukhiye oyimfihlo (hex)
-show	Bonisa
-hide	Fihla
 unlock_with_biometrics	Vula nge-biometric
 forgot_password	Ukhohlwe iphasiwedi?
 delete_identity	Susa umazisi kule divayisi
@@ -157,7 +155,7 @@ secret_help	Iphasiwedi yohlelo iyadingeka ukuze ubone imfihlo. Gcina izipele kan
 nav_language	Ulimi — ulimi lokubonisa lwalolu hlelo
 nav_log	Ilogi yohlelo — ukuxilonga kweseshini
 nav_about	Ukutholakala futhi Mayelana
-language_body	Khetha ulimi lwalolu hlelo. Amagama endabuko adinga amafonti ezinhlamvu afakiwe.
+language_body	Khetha ulimi lwalolu hlelo.
 current_password	Iphasiwedi yamanje
 new_password	Iphasiwedi entsha
 confirm_new_password	Qinisekisa iphasiwedi entsha

@@ -85,8 +85,6 @@ import_existing_key	ހުރި ކީއެއް އިމްޕޯޓްކުރޭ
 create_new_identity	އައު ހުވިއްޔަތެއް ހަދާ
 password_hint	ޕާސްވަރޑް
 private_key_hex	ޕްރައިވެޓް ކީ (ހެކްސް)
-show	ދައްކާ
-hide	ފޮރުވާ
 unlock_with_biometrics	ބައިއޯމެޓްރިކްސް އިން ހުޅުވާ
 forgot_password	ޕާސްވަރޑް ހަނދާން ނެތުނީތަ؟
 delete_identity	މި ޑިވައިސްގައިވާ ހުވިއްޔަތު ފޮހެލާ
@@ -157,7 +155,7 @@ secret_help	ސިއްރު ބެލުމަށް އެޕް ޕާސްވަރޑް ބޭނުނ
 nav_language	ބަސް — މި އެޕްގައި ދައްކާ ބަސް
 nav_log	އެޕް ލޮގް — ސެޝަންގެ ޑައިގްނޯސްޓިކްސް
 nav_about	ހުރި ހާލު އަދި މަޢުލޫމާތު
-language_body	މި އެޕަށް ބަސް ހޮވައްވާ. ބަސްތަކުގެ އަމިއްލަ ނަންތައް ދެއްކުމަށް އެޕާއެކު އަންނަ ފޮންޓުތައް ބޭނުންވޭ.
+language_body	މި އެޕަށް ބަސް ހޮވައްވާ.
 current_password	މިހާރުގެ ޕާސްވަރޑް
 new_password	އައު ޕާސްވަރޑް
 confirm_new_password	އައު ޕާސްވަރޑް ކަށަވަރުކުރޭ

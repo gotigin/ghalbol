@@ -78,9 +78,7 @@ hint_import_key	Kleebi privaatvõti ja vali selle algoritm (secp256k1, ed25519 v
 import_existing_key	Impordi olemasolev võti
 create_new_identity	Loo uus identiteet
 password_hint	Parool
-private_key_hex	Privaatvõti (kuueteistkümnendsüsteemis)
-show	Näita
-hide	Peida
+private_key_hex	Privaatvõti (hex)
 unlock_with_biometrics	Ava biomeetriaga
 forgot_password	Unustasid parooli?
 delete_identity	Kustuta identiteet sellest seadmest
@@ -145,7 +143,7 @@ secret_help	Salajase võtme vaatamiseks on vaja rakenduse parooli. Hoia varukoop
 nav_language	Keel — selle rakenduse kuvakeel
 nav_log	Rakenduse logi — seansi diagnostika
 nav_about	Saadavus ja teave
-language_body	Vali selle rakenduse keel. Keelte omakeelsed nimed vajavad rakendusega kaasas olevaid fonte.
+language_body	Vali selle rakenduse keel.
 current_password	Praegune parool
 new_password	Uus parool
 confirm_new_password	Kinnita uus parool

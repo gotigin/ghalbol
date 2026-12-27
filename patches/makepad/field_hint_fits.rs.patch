@@ -1,0 +1,64 @@
+--- a/widgets/src/text_input.rs
++++ b/widgets/src/text_input.rs
+@@ -632,6 +632,9 @@
+     /// Cached maximum vertical scroll offset from the last draw pass. Used during event
+     /// handling to ensure boundary checks match exactly (avoiding floating-point
+     /// mismatch between draw-time and event-time computations).
++    /// As last drawn; a field without a text is as high as its hint.
++    #[rust]
++    hint_height: f64,
+     #[rust]
+     cached_max_scroll_y: f64,
+     /// Cached maximum horizontal scroll offset from the last draw pass.
+@@ -1071,11 +1074,41 @@
+         ));
+     }
+ 
++    /// A hint that is too long for its field gets smaller, and only one that would become too small
++    /// to read goes on in another row.
++    fn draw_hint(&mut self, cx: &mut Cx2d, mut walk: Walk) -> Rect {
++        const SMALLEST: f32 = 0.65;
++        const IN_ROWS: f32 = 0.8;
++        let usual_size = self.draw_text.text_style.font_size;
++        let room = cx.turtle().inner_rect().size.x as f32;
++        let mut beside = 0.0;
++        if !self.walk.width.is_fit() && room > 0.0 {
++            let scale = self.draw_text.font_scale;
++            let hint = self.draw_text.layout(cx, 0.0, 0.0, None, false, self.label_align, &self.empty_text);
++            let (width, height) = (hint.size_in_lpxs.width * scale, hint.size_in_lpxs.height * scale);
++            if width > room {
++                // A little less than what fits, because widths are rounded for each size.
++                let fitting = room / width * 0.99;
++                let shrink = if fitting >= SMALLEST { fitting } else { IN_ROWS };
++                self.draw_text.text_style.font_size = usual_size * shrink;
++                if fitting >= SMALLEST {
++                    // The field stays as high as with a short hint.
++                    beside = (height * (1.0 - shrink) / 2.0) as f64;
++                    walk.margin.top += beside;
++                    walk.margin.bottom += beside;
++                }
++            }
++        }
++        let rect = self.draw_text.draw_walk(cx, walk, self.label_align, &self.empty_text);
++        self.draw_text.text_style.font_size = usual_size;
++        self.hint_height = rect.size.y + 2.0 * beside;
++        rect
++    }
++
+     fn draw_text(&mut self, cx: &mut Cx2d) -> Rect {
+         let inner_walk = self.inner_walk();
+         let text_rect = if self.text.is_empty() {
+-            self.draw_text
+-                .draw_walk(cx, inner_walk, self.label_align, &self.empty_text)
++            self.draw_hint(cx, inner_walk)
+         } else {
+             let laidout_text = self.laidout_text.as_ref().unwrap();
+             self.draw_text
+@@ -1358,6 +1391,7 @@
+             // selection rects) consistent, since they all compensate for it.
+             let text_height =
+                 (laidout_text.size_in_lpxs.height * self.draw_text.font_scale) as f64;
++            let text_height = if self.text.is_empty() { self.hint_height } else { text_height };
+             let centering = (text_height - height) * 0.5;
+             self.cached_max_scroll_y = 0.0;
+             // Guard NaN (an unresolved turtle size), which the old clamp

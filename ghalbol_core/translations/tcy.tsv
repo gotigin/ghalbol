@@ -79,8 +79,6 @@ import_existing_key	ಉಪ್ಪುನ ಕೀನ್ ಆಮದು ಮಲ್ಪು
 create_new_identity	ಪೊಸ ಗುರುತು ರಚನೆ ಮಲ್ಪುಲೆ
 password_hint	ಪಾಸ್‌ವರ್ಡ್
 private_key_hex	ಖಾಸಗಿ ಕೀ (ಹೆಕ್ಸ್)
-show	ತೋಜಾಲೆ
-hide	ದೆಂಗಾಲೆ
 unlock_with_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಡ್ದ್ ಅನ್‌ಲಾಕ್
 forgot_password	ಪಾಸ್‌ವರ್ಡ್ ಮರತ್ತರೆ?
 delete_identity	ಈ ಸಾಧನೊಡ್ದ್ ಗುರುತುನ್ ಡಿಲೀಟ್ ಮಲ್ಪುಲೆ
@@ -145,7 +143,7 @@ secret_help	ರಹಸ್ಯ ಕೀನ್ ತೂಯೆರೆ ಆ್ಯಪ್ ಪ�
 nav_language	ಬಾಸೆ — ಈ ಆ್ಯಪ್‌ದ ಬಾಸೆ
 nav_log	ಆ್ಯಪ್ ಲಾಗ್ — ಸೆಷನ್ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್
 nav_about	ಲಭ್ಯತೆ ಬೊಕ್ಕ ವಿವರ
-language_body	ಈ ಆ್ಯಪ್‌ದ ಬಾಸೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ. ಬಾಸೆಲೆನ ಸ್ಥಳೀಯ ಪುದರ್‌ಲೆಗ್ ಆ್ಯಪ್‌ದೊಟ್ಟುಗು ಬರ್ಪಿನ ಲಿಪಿ ಫಾಂಟ್‌ಲು ಬೋಡು.
+language_body	ಈ ಆ್ಯಪ್‌ದ ಬಾಸೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.
 current_password	ಇತ್ತೆದ ಪಾಸ್‌ವರ್ಡ್
 new_password	ಪೊಸ ಪಾಸ್‌ವರ್ಡ್
 confirm_new_password	ಪೊಸ ಪಾಸ್‌ವರ್ಡ್ ಖಚಿತ ಮಲ್ಪುಲೆ

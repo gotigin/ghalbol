@@ -85,8 +85,6 @@ import_existing_key	Injiza urufunguzo rusanzwe
 create_new_identity	Kora umwirondoro mushya
 password_hint	Ijambobanga
 private_key_hex	Urufunguzo bwite (hex)
-show	Erekana
-hide	Hisha
 unlock_with_biometrics	Fungura ukoresheje igikumwe cyangwa isura
 forgot_password	Wibagiwe ijambobanga?
 delete_identity	Siba umwirondoro kuri iki gikoresho
@@ -157,7 +155,7 @@ secret_help	Ijambobanga rya porogaramu rirakenewe kugira ngo urebe ibanga. Bika 
 nav_language	Ururimi — ururimi rw'iyi porogaramu
 nav_log	Inyandiko za porogaramu — isuzuma ry'iki gihe
 nav_about	Kuboneka n'Ibyerekeye
-language_body	Hitamo ururimi rw'iyi porogaramu. Amazina mu ndimi kavukire akenera imyandikire yashyizwemo.
+language_body	Hitamo ururimi rw'iyi porogaramu.
 current_password	Ijambobanga ry'ubu
 new_password	Ijambobanga rishya
 confirm_new_password	Emeza ijambobanga rishya

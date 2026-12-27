@@ -85,8 +85,6 @@ import_existing_key	Enpòte yon kle ki egziste deja
 create_new_identity	Kreye yon nouvo idantite
 password_hint	Modpas
 private_key_hex	Kle prive (hex)
-show	Montre
-hide	Kache
 unlock_with_biometrics	Debloke ak biyometri
 forgot_password	Ou bliye modpas la?
 delete_identity	Efase idantite sou aparèy sa a
@@ -157,7 +155,7 @@ secret_help	Ou bezwen modpas aplikasyon an pou wè sekrè a. Kenbe sovgad yo ans
 nav_language	Lang — lang aplikasyon sa a ap parèt
 nav_log	Jounal aplikasyon — dyagnostik sesyon an
 nav_about	Disponiblite ak Enfòmasyon
-language_body	Chwazi lang pou aplikasyon sa a. Non natif yo bezwen polis ekriti ki vini ak aplikasyon an.
+language_body	Chwazi lang pou aplikasyon sa a.
 current_password	Modpas kounye a
 new_password	Nouvo modpas
 confirm_new_password	Konfime nouvo modpas

@@ -85,8 +85,6 @@ import_existing_key	Meglévő kulcs importálása
 create_new_identity	Új identitás létrehozása
 password_hint	Jelszó
 private_key_hex	Privát kulcs (hex)
-show	Megjelenítés
-hide	Elrejtés
 unlock_with_biometrics	Feloldás biometrikus azonosítással
 forgot_password	Elfelejtette a jelszavát?
 delete_identity	Identitás törlése erről az eszközről
@@ -157,7 +155,7 @@ secret_help	A titkos kulcs megtekintéséhez az alkalmazásjelszó szükséges. 
 nav_language	Nyelv — az alkalmazás megjelenítési nyelve
 nav_log	Alkalmazásnapló — munkamenet-diagnosztika
 nav_about	Elérhetőség és névjegy
-language_body	Válassza ki az alkalmazás nyelvét. Az eredeti írású nyelvnevekhez a mellékelt betűtípusok kellenek.
+language_body	Válassza ki az alkalmazás nyelvét.
 current_password	Jelenlegi jelszó
 new_password	Új jelszó
 confirm_new_password	Új jelszó megerősítése

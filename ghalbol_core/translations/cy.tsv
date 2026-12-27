@@ -79,8 +79,6 @@ import_existing_key	Mewnforio allwedd sy'n bodoli
 create_new_identity	Creu hunaniaeth newydd
 password_hint	Cyfrinair
 private_key_hex	Allwedd breifat (hex)
-show	Dangos
-hide	Cuddio
 unlock_with_biometrics	Datgloi â biometreg
 forgot_password	Wedi anghofio'ch cyfrinair?
 delete_identity	Dileu'r hunaniaeth ar y ddyfais hon
@@ -145,7 +143,7 @@ secret_help	Mae angen cyfrinair yr ap i weld y gyfrinach. Cadwch gopïau wrth ge
 nav_language	Iaith — iaith dangos yr ap hwn
 nav_log	Log yr ap — diagnosteg y sesiwn
 nav_about	Argaeledd ac Ynghylch
-language_body	Dewiswch iaith yr ap hwn. Mae enwau brodorol angen y ffontiau sgript sydd wedi'u cynnwys.
+language_body	Dewiswch iaith yr ap hwn.
 current_password	Cyfrinair presennol
 new_password	Cyfrinair newydd
 confirm_new_password	Cadarnhau'r cyfrinair newydd
