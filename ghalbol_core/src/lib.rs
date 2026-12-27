@@ -15,6 +15,8 @@
 
 #[cfg(target_os = "android")]
 mod android_camera;
+#[cfg(any(target_os = "android", test))]
+mod android_held;
 mod android_biometric;
 #[cfg(target_os = "android")]
 mod android_app;

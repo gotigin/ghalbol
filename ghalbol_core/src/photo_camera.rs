@@ -153,14 +153,15 @@ impl Planes<'_> {
     }
 }
 
-/// A picture came from the camera of `round`. `turn` brings it upright.
-fn arrived(round: u64, planes: &Planes, turn: i32, front: bool) {
+/// A picture came from the camera of `round`. `turn` brings it upright on the screen, `photo_turn`
+/// in a photo: the screen may stay as it is while the phone is held sideways.
+fn arrived(round: u64, planes: &Planes, turn: i32, photo_turn: i32, front: bool) {
     if ROUND.load(Ordering::SeqCst) != round || !planes.is_whole() {
         return;
     }
     if let Some(ns) = lock(&WANTED).take() {
         // Not mirrored: writing in the photo can be read.
-        let (width, height, rgb) = planes.points::<3>(1, turn, false);
+        let (width, height, rgb) = planes.points::<3>(1, photo_turn, false);
         let started = std::thread::Builder::new()
             .name("ghalbol-photo".into())
             .spawn(move || keep(round, ns, width, height, &rgb));
@@ -201,6 +202,7 @@ fn keep(round: u64, ns: String, width: u32, height: u32, rgb: &[u8]) {
 #[cfg(target_os = "android")]
 mod device {
     use std::os::raw::c_void;
+    use std::sync::Mutex;
     use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU64, Ordering};
 
     use super::Planes;
@@ -208,6 +210,7 @@ mod device {
         AImage, AImage_delete, AImage_getPlaneData, AImage_getPlanePixelStride, AImage_getPlaneRowStride,
         AImageReader, AImageReader_acquireLatestImage, Camera, Facing, photo_size,
     };
+    use crate::android_held::Watch;
 
     // The camera's callback gets no word from us, and there is one stream at a time.
     static ROUND: AtomicU64 = AtomicU64::new(0);
@@ -216,6 +219,7 @@ mod device {
     static WIDTH: AtomicI32 = AtomicI32::new(0);
     static HEIGHT: AtomicI32 = AtomicI32::new(0);
     static SCREEN: AtomicI32 = AtomicI32::new(0);
+    static HELD: Mutex<Option<Watch>> = Mutex::new(None);
 
     pub(super) struct Stream {
         _camera: Camera,
@@ -232,8 +236,15 @@ mod device {
             FRONT.store(camera.front, Ordering::SeqCst);
             SENSOR.store(camera.sensor_orientation, Ordering::SeqCst);
             look_at_screen();
+            *super::lock(&HELD) = Some(Watch::start());
             ROUND.store(round, Ordering::SeqCst);
             Ok(Self { _camera: camera })
+        }
+    }
+
+    impl Drop for Stream {
+        fn drop(&mut self) {
+            *super::lock(&HELD) = None;
         }
     }
 
@@ -252,12 +263,10 @@ mod device {
             }
             if let Some(planes) = planes(image) {
                 let front = FRONT.load(Ordering::SeqCst);
-                let turn = crate::call_video::upright_rotation(
-                    front,
-                    SENSOR.load(Ordering::SeqCst),
-                    SCREEN.load(Ordering::SeqCst),
-                );
-                super::arrived(ROUND.load(Ordering::SeqCst), &planes, turn, front);
+                let screen = SCREEN.load(Ordering::SeqCst);
+                let held = super::lock(&HELD).as_ref().and_then(Watch::degrees).unwrap_or(screen);
+                let upright = |turned| crate::call_video::upright_rotation(front, SENSOR.load(Ordering::SeqCst), turned);
+                super::arrived(ROUND.load(Ordering::SeqCst), &planes, upright(screen), upright(held), front);
             }
             AImage_delete(image);
         }
@@ -309,7 +318,7 @@ mod device {
                 .name("ghalbol-photo-frames".into())
                 .spawn(move || {
                     while let Some(frame) = frames.blocking_recv() {
-                        super::arrived(round, &planes(&frame), 0, true);
+                        super::arrived(round, &planes(&frame), 0, 0, true);
                     }
                 })
                 .map_err(|e| format!("camera thread: {e}"))?;

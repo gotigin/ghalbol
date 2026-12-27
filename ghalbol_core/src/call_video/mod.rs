@@ -50,7 +50,7 @@ pub(crate) use backlog::{Backlog, PathTime, Waiting};
 pub use session::{VideoControls, VideoStreams, run_video_session};
 #[cfg(target_os = "android")]
 pub use android_video::{flip_camera, front_camera};
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", test))]
 pub(crate) use android_video::upright_rotation;
 
 use codec::EncodedVideoFrame;
