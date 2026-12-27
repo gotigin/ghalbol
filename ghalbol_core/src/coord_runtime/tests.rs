@@ -148,6 +148,7 @@ mod tests {
 
     #[test]
     fn network_handover_clears_registered_on() {
+        let _guard = lookup_backoff_test_lock();
         if let Ok(mut r) = coord_globals().registered_on.lock() {
             r.insert("https://coord.example.test".into());
         }
@@ -163,6 +164,8 @@ mod tests {
 
     #[test]
     fn network_handover_invalidate_clears_lookup_backoff() {
+        // For the whole test: another one could clear the map before the first check.
+        let _guard = lookup_backoff_test_lock();
         let secret =
             crate::identity::generate_secret(crate::identity::IdentityAlgorithm::Secp256k1)
                 .expect("secret");
@@ -175,25 +178,9 @@ mod tests {
         let norm = crate::public_key_util::normalize_contact_identity_wire(&pk)
             .expect("normalize");
         sync_coord_lookup_peer_not_found(&pk, 2_000, 1_000_000);
-        {
-            let _guard = lookup_backoff_test_lock();
-            assert!(
-                lookup_backoff_map()
-                    .lock()
-                    .map(|m| m.contains_key(&norm))
-                    .unwrap_or(false)
-            );
-        }
+        assert!(lookup_backoff_map().lock().unwrap().contains_key(&norm));
         coord_invalidate_presence_on_network_change();
-        {
-            let _guard = lookup_backoff_test_lock();
-            assert!(
-                lookup_backoff_map()
-                    .lock()
-                    .map(|m| !m.contains_key(&norm))
-                    .unwrap_or(false)
-            );
-        }
+        assert!(!lookup_backoff_map().lock().unwrap().contains_key(&norm));
         clear_coord_lookup_backoff_for_pk(&pk);
     }
 

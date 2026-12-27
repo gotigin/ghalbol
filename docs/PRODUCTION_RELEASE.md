@@ -158,7 +158,7 @@ The app does not ask for `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`. Play allows tha
 
 ### P1.1 CI
 
-`.github/workflows/ci.yml` (warnings are errors):
+`.github/workflows/ci.yml`, on every pull request and after every merge into `pre-production` or `main` (warnings are errors):
 
 | Job | What |
 |-----|------|
