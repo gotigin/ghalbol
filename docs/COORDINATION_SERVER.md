@@ -173,8 +173,8 @@ allowance, and the last one begins when both ways together have used it up:
   of a file bridge are not slowed (16 KB when the allowance is used up). While the server saves, a
   message of more than 64 KB ends the bridge; the apps send 8 KB at most.
 - When the allowance is used up, `GHALBOL_COORD_EXTRA_GB` is what may still be paid for in this month.
-  Each day until its end gets an equal part of what is left. One voice call uses about 14 KB/s of
-  it, or 50 MB an hour: 15 GB are about 300 hours. When the part of a day is used up, the bridges
+  Each day until its end gets an equal part of what is left. One voice call uses about 18 KB/s of
+  it, or 65 MB an hour: 15 GB are about 230 hours. When the part of a day is used up, the bridges
   share the rate at which the rest would last until the end of the month (at least 3 KB/s for
   all). Bridges that hardly send anything have a quarter of it together. That is enough to ring and
   to find a direct path, but often not for voice.
