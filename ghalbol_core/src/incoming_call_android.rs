@@ -247,6 +247,19 @@ mod imp {
         })
     }
 
+    pub fn take_replies() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, REPLY)?;
+            env.call_static_method(
+                &page,
+                jni_str!("takeBack"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
     /// One of the app's own classes. Found through the app's class loader: threads that Rust
     /// started only know the system's.
     pub(crate) fn app_class<'a>(
@@ -1598,6 +1611,12 @@ pub fn cancel_chat(peer_public_key_hex: &str) {
     };
     let _ = imp::cancel(android_message_notification_id(peer_public_key_hex));
     let _ = imp::cancel(android_missed_call_notification_id(peer_public_key_hex));
+}
+
+/// The notices stay, without the field to answer in.
+#[cfg(target_os = "android")]
+pub fn take_replies() -> Result<(), String> {
+    imp::take_replies()
 }
 
 /// After signing out no notice may show who wrote.

@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.service.notification.StatusBarNotification;
 
 /**
  * "Reply" on the notice of a new message. {@code incoming_call_android.rs} adds it to the notice;
@@ -45,6 +46,39 @@ public final class GhalbolReply extends BroadcastReceiver {
             reply.setAuthenticationRequired(true);
         }
         notice.addAction(reply.build());
+    }
+
+    /** Called from Rust when the app is locked: the notices stay, without a sound and without the field. */
+    static void takeBack(Context context) {
+        NotificationManager notices =
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || notices == null) {
+            return;
+        }
+        for (StatusBarNotification shown : notices.getActiveNotifications()) {
+            Notification notice = shown.getNotification();
+            if (!hasField(notice)) {
+                continue;
+            }
+            Notification without =
+                    Notification.Builder.recoverBuilder(context, notice)
+                            .setOnlyAlertOnce(true)
+                            .build();
+            // Not with setActions(): the builder keeps the old buttons when the new list is empty.
+            without.actions = null;
+            notices.notify(shown.getTag(), shown.getId(), without);
+        }
+    }
+
+    private static boolean hasField(Notification notice) {
+        if (notice.actions != null) {
+            for (Notification.Action action : notice.actions) {
+                if (action.getRemoteInputs() != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     @Override

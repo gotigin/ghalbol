@@ -24,6 +24,7 @@ pub(crate) enum Click {
     Unlock,
 }
 
+#[derive(Clone)]
 pub(crate) struct Notice {
     pub title: String,
     pub body: String,
@@ -41,13 +42,14 @@ pub(crate) struct Notice {
 enum Job {
     Show(String, Notice),
     Close(String),
+    TakeReplies,
     CloseAll(Sender<()>),
 }
 
 struct Shown {
     id: u32,
     count: u32,
-    click: Click,
+    notice: Notice,
 }
 
 type Slots = Arc<Mutex<HashMap<String, Shown>>>;
@@ -59,6 +61,11 @@ pub(crate) fn show(slot: String, notice: Notice) {
 
 pub(crate) fn close(slot: &str) {
     send(Job::Close(slot.to_string()));
+}
+
+/// The notices that offer an answer stay, without the field.
+pub(crate) fn take_replies() {
+    send(Job::TakeReplies);
 }
 
 /// Before the app exits: nobody would answer a click any more.
@@ -105,7 +112,8 @@ fn work(jobs: &Receiver<Job>) {
                         bus = connect(&slots);
                     }
                     let Some(connection) = &bus else { break };
-                    match post(connection, &slots, &slot, &notice) {
+                    let (replaces, count) = lock(&slots).get(&slot).map_or((0, 1), |s| (s.id, s.count + 1));
+                    match post(connection, &slots, &slot, &notice, replaces, count) {
                         Ok(()) => break,
                         Err(e) => {
                             crate::flow_log::warn("notice", format!("not shown: {e}"));
@@ -118,6 +126,20 @@ fn work(jobs: &Receiver<Job>) {
                 let gone = lock(&slots).remove(&slot);
                 if let (Some(connection), Some(shown)) = (&bus, gone) {
                     close_id(connection, shown.id);
+                }
+            }
+            Job::TakeReplies => {
+                let Some(connection) = &bus else { continue };
+                let open: Vec<_> = lock(&slots)
+                    .iter()
+                    .filter(|(_, shown)| shown.notice.reply.is_some())
+                    .map(|(slot, shown)| (slot.clone(), shown.id, shown.count, shown.notice.clone()))
+                    .collect();
+                for (slot, id, count, notice) in open {
+                    let silent = Notice { reply: None, sound: None, ..notice };
+                    if let Err(e) = post(connection, &slots, &slot, &silent, id, count) {
+                        crate::flow_log::warn("notice", format!("still offers an answer: {e}"));
+                    }
                 }
             }
             Job::CloseAll(done) => {
@@ -151,8 +173,15 @@ fn connect(slots: &Slots) -> Option<Connection> {
     Some(connection)
 }
 
-fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> zbus::Result<()> {
-    let (replaces, count) = lock(slots).get(slot).map_or((0, 1), |s| (s.id, s.count + 1));
+/// `replaces` is the notice to put it in the place of, 0 for none.
+fn post(
+    connection: &Connection,
+    slots: &Slots,
+    slot: &str,
+    notice: &Notice,
+    replaces: u32,
+    count: u32,
+) -> zbus::Result<()> {
     let title = title(&notice.title, if notice.counted { count } else { 1 });
     // Servers reject or hang on long ones, and read the text as markup.
     let body = escape(&notice.body.chars().take(256).collect::<String>());
@@ -164,6 +193,8 @@ fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> 
     ]);
     if let Some(sound) = notice.sound {
         hints.insert("sound-name", Value::from(sound));
+    } else {
+        hints.insert("suppress-sound", Value::from(true));
     }
     let open = crate::i18n::tc("notify_open_app");
     let mut actions = vec!["default", open.as_str()];
@@ -189,7 +220,7 @@ fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> 
         ),
     )?;
     let id: u32 = reply.body().deserialize()?;
-    lock(slots).insert(slot.to_string(), Shown { id, count, click: notice.click.clone() });
+    lock(slots).insert(slot.to_string(), Shown { id, count, notice: notice.clone() });
     Ok(())
 }
 
@@ -227,7 +258,7 @@ fn listen(signals: MessageIterator, slots: &Slots) {
                 let Ok((id, _action)) = message.body().deserialize::<(u32, String)>() else {
                     continue;
                 };
-                let click = lock(slots).values().find(|s| s.id == id).map(|s| s.click.clone());
+                let click = lock(slots).values().find(|s| s.id == id).map(|s| s.notice.click.clone());
                 if let Some(click) = click {
                     let token = token.take().filter(|(of, _)| *of == id).map(|(_, token)| token);
                     clicked(click, token.unwrap_or_default());
@@ -237,7 +268,7 @@ fn listen(signals: MessageIterator, slots: &Slots) {
                 let Ok((id, text)) = message.body().deserialize::<(u32, String)>() else {
                     continue;
                 };
-                let click = lock(slots).values().find(|s| s.id == id).map(|s| s.click.clone());
+                let click = lock(slots).values().find(|s| s.id == id).map(|s| s.notice.click.clone());
                 if let Some(Click::Chat(peer)) = click {
                     crate::message_notify::reply_from_notice(&peer, &text);
                 }

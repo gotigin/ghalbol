@@ -82,6 +82,28 @@ fn outbox_in_flight_mx() -> &'static Mutex<HashSet<String>> {
     M.get_or_init(|| Mutex::new(HashSet::new()))
 }
 
+/// How long a finished upload is remembered: longer than reading any chat takes.
+const UPLOADED_KEPT: Duration = Duration::from_secs(120);
+
+/// When the uploads of the last minutes were done, by message_id.
+fn uploaded_mx() -> &'static Mutex<HashMap<String, Instant>> {
+    static M: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
+    M.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// Call it once the transcript says so, and before the upload's claim is released.
+fn remember_uploaded(message_id: &str) {
+    if let Ok(mut m) = uploaded_mx().lock() {
+        m.retain(|_, done| done.elapsed() < UPLOADED_KEPT);
+        m.insert(message_id.to_string(), Instant::now());
+    }
+}
+
+/// True: a chat read at `read` may still show this message as waiting, although it is sent.
+fn uploaded_since(message_id: &str, read: Instant) -> bool {
+    uploaded_mx().lock().is_ok_and(|m| m.get(message_id).is_some_and(|done| *done >= read))
+}
+
 /// The texts to one person leave in the order they were written.
 #[derive(Default)]
 struct TextLine {
@@ -1228,6 +1250,7 @@ fn apply_delivery_upload_ok(recipient: &str, message_id: &str, resp: &Value, not
         let replaced = resp.get("replaced").and_then(Value::as_bool).unwrap_or(false);
         let _ = crate::dm_transcript_store::uploaded(&ns, recipient, message_id, nothing, replaced);
     }
+    remember_uploaded(message_id);
     enqueue_delivery_gossip_event(GossipChatEvent::OutboundSent {
         message_id: message_id.to_string(),
     });
@@ -1530,6 +1553,7 @@ pub fn delivery_outbox_upkeep() {
         if !is_valid_public_key_hex(pk) {
             continue;
         }
+        let read = Instant::now();
         let rows = match load_merged(&ns, &[pk.to_string()], None) {
             Ok(r) => r,
             Err(_) => {
@@ -1554,7 +1578,8 @@ pub fn delivery_outbox_upkeep() {
             let is_text = matches!(row.msg_kind.trim(), "text" | "" | crate::chat_about::HELD);
             waiting |= is_text
                 || matches!(row.msg_kind.trim(), "voice" | "attachment_offer" | crate::chat_resync::PART);
-            if outbox_upload_in_flight(mid) || (behind && is_text) {
+            // In this order: an upload is remembered before its claim is released.
+            if outbox_upload_in_flight(mid) || uploaded_since(mid, read) || (behind && is_text) {
                 continue;
             }
             if !outbox_due_for_retry(mid, now) {
@@ -2491,6 +2516,16 @@ mod tests {
         }
         assert!(try_claim_outbox_upload(mid));
         release_outbox_upload(mid);
+    }
+
+    #[test]
+    fn a_chat_read_before_the_upload_ended_does_not_send_it_again() {
+        let mid = "uploaded-while-reading-mid";
+        let before = Instant::now();
+        assert!(!uploaded_since(mid, before));
+        remember_uploaded(mid);
+        assert!(uploaded_since(mid, before));
+        assert!(!uploaded_since(mid, Instant::now() + Duration::from_millis(1)));
     }
 
     #[tokio::test]
