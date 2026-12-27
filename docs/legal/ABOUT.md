@@ -29,7 +29,7 @@ GhalBol is encrypted 1:1 chat and voice/video calls. Identity and transcripts st
 | Incorporation | 24 June 2026 |
 | Registered office | Gosiya Manzil, Darbargadh, Dhoraji, Rajkot, Gujarat 360410, India |
 | Support | [support@gotigin.com](mailto:support@gotigin.com) |
-| Director (official) | [mearaj@gmail.com](mailto:mearaj@gmail.com) |
+| Director (official) | [mearaj@gotigin.com](mailto:mearaj@gotigin.com) |
 
 ## Legal links
 
