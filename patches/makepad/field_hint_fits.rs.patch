@@ -1,15 +1,15 @@
 --- a/widgets/src/text_input.rs
 +++ b/widgets/src/text_input.rs
-@@ -632,6 +632,9 @@
-     /// Cached maximum vertical scroll offset from the last draw pass. Used during event
-     /// handling to ensure boundary checks match exactly (avoiding floating-point
+@@ -634,6 +634,9 @@
      /// mismatch between draw-time and event-time computations).
+     #[rust]
+     cached_max_scroll_y: f64,
 +    /// As last drawn; a field without a text is as high as its hint.
 +    #[rust]
 +    hint_height: f64,
-     #[rust]
-     cached_max_scroll_y: f64,
      /// Cached maximum horizontal scroll offset from the last draw pass.
+     #[rust]
+     cached_max_scroll_x: f64,
 @@ -1071,11 +1074,41 @@
          ));
      }

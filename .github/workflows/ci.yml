@@ -99,6 +99,9 @@ jobs:
         # Runner images preinstall the NDK; ANDROID_NDK_LATEST_HOME is set by the image.
         run: ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" ./scripts/check_android.sh
 
+      - name: Our changes go into a fresh Makepad checkout, as in the store builds
+        run: ./scripts/check_makepad_checkout.sh
+
   scripts:
     name: Packaging scripts
     runs-on: ubuntu-latest
