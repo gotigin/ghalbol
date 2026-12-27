@@ -56,12 +56,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="ghalbol" android:host="connect" />
             </intent-filter>
+            <!-- Only hosts that answer /.well-known/assetlinks.json themselves: www.ghalbol.com redirects, so it
+                 can't be verified, and up to Android 11 one such host stops the links of all the others. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="ghalbol.com" android:pathPrefix="/connect" />
-                <data android:scheme="https" android:host="www.ghalbol.com" android:pathPrefix="/connect" />
             </intent-filter>
         </activity>
         <!-- The only page that shows over the lock screen: a call's name and buttons, no chats. -->

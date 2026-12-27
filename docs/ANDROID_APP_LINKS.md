@@ -5,8 +5,9 @@ The Makepad app registers invite URLs in `AndroidManifest.xml` and handles them 
 ## 1. App build (done in repo)
 
 - `https://ghalbol.com/connect/<public_key_hex>` (`android:autoVerify="true"`)
-- `https://www.ghalbol.com/connect/<public_key_hex>` (`android:autoVerify="true"`)
 - `ghalbol://connect/<public_key_hex>`
+
+`www.ghalbol.com` is left out on purpose. It redirects to `ghalbol.com`, and Google accepts no redirect for `assetlinks.json`, so that host can't be verified. Play Console then reports a failing deep link, and up to Android 11 the links of **all** hosts stay in the browser when one fails. The app never makes a `www` invite link.
 
 After unlock, the hub runs the same join flow as paste/scan.
 
@@ -14,9 +15,9 @@ After unlock, the hub runs the same join flow as paste/scan.
 
 For links tapped in Chrome to **open Ghal Bol directly** (not only “Open with…”), publish Digital Asset Links on the website:
 
-**URL:** `https://ghalbol.com/.well-known/assetlinks.json` (and `www.ghalbol.com` — same file via Hosting)
+**URL:** `https://ghalbol.com/.well-known/assetlinks.json`
 
-**In repo:** `sites/ghalbol/static/.well-known/assetlinks.json` (holds the release signing fingerprint). Deploy with [WEB_SITE.md](WEB_SITE.md). Get the SHA-256 from Play Console → App integrity → App signing key certificate.
+**In repo:** `sites/ghalbol/static/.well-known/assetlinks.json` (holds the release signing fingerprint). Deploy with [WEB_SITE.md](WEB_SITE.md). Get the SHA-256 from Play Console → Protected with Play → Play Store protection → Manage Play app signing → App signing key certificate (in older layouts: Test and release → App integrity).
 
 Example (replace SHA-256 cert fingerprints if template):
 
@@ -35,7 +36,7 @@ Example (replace SHA-256 cert fingerprints if template):
 ]
 ```
 
-Play App Signing: use the **app signing key** fingerprint from Play Console → App integrity, not only your upload key.
+Play App Signing: use the **app signing key** fingerprint from that page, not your upload key.
 
 Dev installs (`com.ghalbol.debug`) need **their own** `assetlinks` entry with the debug keystore fingerprint, or test `ghalbol://connect/…` links (custom scheme, no `assetlinks`). Release sideloads and Play use `com.ghalbol`.
 
@@ -49,7 +50,15 @@ Print a fingerprint (and a debug package JSON stub):
 
 Paste the SHA into `sites/ghalbol/static/.well-known/assetlinks.json` as a second target for `com.ghalbol.debug` when testing App Links on sideload builds.
 
-## 3. Verify on device
+## 3. Verify
+
+What Google reads from the website, without a device:
+
+```bash
+curl "https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://ghalbol.com&relation=delegate_permission/common.handle_all_urls"
+```
+
+On a device:
 
 ```bash
 adb shell pm get-app-links com.ghalbol
