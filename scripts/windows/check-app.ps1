@@ -29,12 +29,33 @@ function Save-Screen([string]$Name) {
   $picture.Save((Join-Path $PictureDir "$Name.png"))
 }
 function Get-Copies { @(Get-Process -Name 'ghalbol-app' -ErrorAction SilentlyContinue) }
+# What a wrong number of copies needs to be understood.
+function Show-Copies {
+  $ErrorActionPreference = 'Continue'
+  Get-CimInstance Win32_Process -Filter "Name = 'ghalbol-app.exe'" | ForEach-Object {
+    $who = (Invoke-CimMethod -InputObject $_ -MethodName GetOwner).User
+    Write-Host "$($_.ProcessId) by $who, session $($_.SessionId), parent $($_.ParentProcessId), since $($_.CreationDate.ToString('HH:mm:ss')): $($_.CommandLine)"
+  }
+  Write-Host "now $(Get-Date -Format 'HH:mm:ss'), pipes: $([IO.Directory]::GetFiles('\\.\pipe\') -match 'ghalbol')"
+  foreach ($copy in Get-Copies) { Write-Host "$($copy.Id) answers: $($copy.Responding), window '$($copy.MainWindowTitle)'" }
+  # One more inside the package, to read what it writes.
+  $text = Join-Path $env:TEMP 'packaged.txt'
+  $exe = Join-Path $layout 'ghalbol-app.exe'
+  $family = $app.Split('!')[0]
+  Invoke-CommandInDesktopPackage -PackageFamilyName $family -AppId 'App' -Command 'cmd.exe' -Args "/c `"whoami /groups > $text & $exe 2>> $text & echo ended >> $text`""
+  Start-Sleep -Seconds 20
+  Get-Content $text | Out-String | Write-Host
+  Write-Host "20 seconds later: $((Get-Copies).Id -join ', ')"
+}
 function Assert-OneCopy([string]$After) {
   Start-Sleep -Seconds 12
   $copies = Get-Copies
   Write-Host "after ${After}: $($copies.Count) running, id $($copies.Id -join ', ')"
   Save-Screen $After.Replace(' ', '-')
-  if ($copies.Count -ne 1) { throw "expected one running copy after $After" }
+  if ($copies.Count -ne 1) {
+    Show-Copies
+    throw "expected one running copy after $After"
+  }
   return $copies[0].Id
 }
 
