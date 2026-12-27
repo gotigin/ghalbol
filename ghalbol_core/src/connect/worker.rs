@@ -786,6 +786,9 @@ fn retry_waiting_call_signal(
     {
         return;
     }
+    if signal.signal_kind == crate::call_sig_v1::CallSigKind::Invite {
+        crate::wake::call(&signal.recipient_public_key_hex);
+    }
     let open = super::outbound::open_wan_session(
         Arc::clone(registry),
         Arc::clone(session),

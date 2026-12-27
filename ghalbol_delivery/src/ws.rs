@@ -9,6 +9,7 @@ use crate::envelope::{parse_wire_message_id, validate_envelope};
 use crate::error::DeliveryError;
 use crate::policy::PolicyLimits;
 use crate::store::{MailboxStore, PendingRef, QuotaStatus, Receipt};
+use crate::wake::{Wake, check_address};
 use crate::OpsCounters;
 use crate::socket::{FRAME_BYTES, WebSocket, send_piece, upgrade};
 use axum::extract::Request;
@@ -666,6 +667,7 @@ pub struct WsState {
     pub registry: SessionRegistry,
     pub shutdown: tokio::sync::watch::Receiver<bool>,
     pub ops: Arc<OpsCounters>,
+    pub(crate) wake: Option<Arc<Wake>>,
     pub limits: ConnLimits,
 }
 
@@ -949,6 +951,7 @@ async fn process_frame(
         "mailbox.ttl.extend" => {
             handle_extend(frame, state, authenticated, op_nonce_hex, challenges).await
         }
+        "wake.set" | "wake.call" => handle_wake(&frame_type, &frame, state, authenticated),
         "quota.status" => handle_quota(state, authenticated).await,
         "ping" => Ok(Some(json!({ "type": "pong" }))),
         _ => Err(DeliveryError::BadRequest(format!(
@@ -1041,7 +1044,7 @@ async fn handle_session_auth(
     let quota = state.store.quota_status(&norm)?;
     push_quota_warning(state, &norm, &quota).await;
 
-    Ok(Some(json!({
+    let mut ready = json!({
         "type": "session.ready",
         "identity_wire": norm,
         "op_nonce_hex": op_nonce_hex_val,
@@ -1058,7 +1061,11 @@ async fn handle_session_auth(
             "used_bytes": quota.used_bytes,
             "pending_count": quota.pending_count,
         }
-    })))
+    });
+    if let Some(wake) = &state.wake {
+        ready["wake_key"] = json!(wake.public_key);
+    }
+    Ok(Some(ready))
 }
 
 /// Re-parse a stored mailbox blob before fan-out on reconnect.
@@ -1137,6 +1144,9 @@ async fn handle_upload(
             Some(now_ms),
         )
         .await;
+    if let Some(wake) = &state.wake {
+        wake.message_waits(&state.store, &recipient_wire, now_ms);
+    }
     push_quota_warning(state, session, &quota).await;
 
     Ok(Some(json!({
@@ -1362,6 +1372,36 @@ async fn handle_extend(
     })))
 }
 
+/// A phone's address for the wake-up signal, or a call that should wake its callee. There is no
+/// answer unless the request is wrong: a caller must not learn whether the callee has an address.
+fn handle_wake(
+    frame_type: &str,
+    frame: &Value,
+    state: &Arc<WsState>,
+    authenticated: &Option<String>,
+) -> Result<Option<Value>, DeliveryError> {
+    let session = authenticated
+        .as_ref()
+        .ok_or_else(|| DeliveryError::Unauthorized("session not ready".into()))?;
+    let field = |name: &str| {
+        frame
+            .get(name)
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| DeliveryError::BadRequest(format!("missing {name}")))
+    };
+    let Some(wake) = &state.wake else {
+        return Ok(None);
+    };
+    match frame_type {
+        "wake.set" => state.store.keep_wake_address(session, check_address(field("address")?)?)?,
+        _ => {
+            let callee = crate::identity::normalize_identity_wire(field("recipient_wire")?)?;
+            wake.call(&state.store, &callee);
+        }
+    }
+    Ok(None)
+}
+
 async fn handle_quota(
     state: &Arc<WsState>,
     authenticated: &Option<String>,
@@ -1392,6 +1432,9 @@ fn error_frame(code: &str, message: &str, request_id: Option<Value>) -> Value {
 
 /// As long as the longest time a message may wait for its recipient.
 const FINISHED_RETENTION: Duration = Duration::from_secs(30 * 24 * 3600);
+
+/// An app sends its address with every connection. One that was away for this long is gone.
+const WAKE_ADDRESS_RETENTION: Duration = Duration::from_secs(60 * 24 * 3600);
 
 pub fn spawn_stall_sweeper(
     registry: &SessionRegistry,
@@ -1433,6 +1476,9 @@ pub fn spawn_ttl_sweeper(
                 _ = interval.tick() => {
                     if let Err(e) = store.purge_finished(FINISHED_RETENTION) {
                         tracing::warn!(error = %e, "purge of finished messages failed");
+                    }
+                    if let Err(e) = store.purge_wake_addresses(WAKE_ADDRESS_RETENTION) {
+                        tracing::warn!(error = %e, "purge of old wake-up addresses failed");
                     }
                     if let Ok(expired) = store.sweep_expired() {
                         let n = expired.len() as u64;

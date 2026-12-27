@@ -239,6 +239,7 @@ pub async fn connect_and_auth(
             .get("features")
             .and_then(Value::as_array)
             .is_some_and(|f| f.iter().any(|name| name == "inbox.drop")),
+        wake_key: ready.get("wake_key").and_then(Value::as_str).map(String::from),
         cancel,
     })
 }
@@ -270,6 +271,8 @@ pub struct DeliverySession {
     pub quota: Value,
     /// The server knows `inbox.drop`.
     pub can_drop: bool,
+    /// The server can wake a paused phone, with this key ([`crate::wake`]).
+    pub(crate) wake_key: Option<String>,
     cancel: Option<&'static AtomicBool>,
 }
 
@@ -660,6 +663,11 @@ impl DeliverySession {
         Ok(resp)
     }
 
+
+    /// A request that the server answers only if it is wrong.
+    pub(crate) async fn tell(&mut self, frame: &Value) -> Result<(), String> {
+        self.write.send(Message::Text(frame.to_string().into())).await.map_err(|e| format!("ws send: {e}"))
+    }
 
     /// Grows with every byte from the server, also in the middle of a large message.
     pub(crate) fn arrived(&self) -> u64 {
