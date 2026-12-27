@@ -31,7 +31,8 @@ Ghal Bol is a private messenger for two people: messages, voice notes, files, an
 - Mute a chat, and answer from the notification
 - Links open with a tap, after showing you the full address
 - Voice notes at 1.5 or double speed, and a bar to go back to any place
-- Photos and files. Large files go straight to the other device and continue after a break
+- Photos, taken in the chat or picked, with a caption. Share from other apps, and forward to several people
+- Files. Large files go straight to the other device and continue after a break
 - "Show only this chat": hand somebody your phone without showing them your other chats
 
 **Easy to begin**
@@ -96,7 +97,7 @@ Play Console asks for a declaration, with a short video, for each foreground ser
 
 | Type | Text |
 | --- | --- |
-| Remote messaging | Ghal Bol has no accounts and uses no push service, so messages and calls reach a person only over a connection that the app itself holds. The service starts when the person unlocks the app and ends when they log out. A notice shows that it is on. Without it, messages and calls would not arrive while another app is in front. |
+| Remote messaging | Messages and calls of Ghal Bol come over an encrypted connection that the app itself holds, because no server can read them. The service keeps it open from unlocking the app to logging out, and a notice shows that it is on. Google's push service only sends an empty signal when the phone has paused the app. It holds no message and no call, so the app must be running to get them. Without the service, messages and calls would come late or not at all while another app is in front. |
 | Microphone | During a voice or video call that the person started or answered, the microphone stays on when they switch to another app. It ends with the call. |
 
 Video for the first: unlock the app, show the notice, switch to another app, and let a message and a call arrive. For the second: answer a call, switch to another app and keep talking.
