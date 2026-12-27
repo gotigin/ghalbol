@@ -769,13 +769,19 @@ script_mod! {
                     draw_text.text_style.font_size: 11
                     draw_text.text_style.font_family: WorldFonts
                 }
-                preview := Label{
+                // In a column like the name above, so that both begin at the same place.
+                words := View{
                     width: Fill
-                    text: ""
-                    draw_text.color: look.faint
-                    draw_text.text_style.font_size: 13
-                    max_lines: 1
-                    text_overflow: Ellipsis
+                    height: Fit
+                    flow: Down
+                    preview := Label{
+                        width: Fill
+                        text: ""
+                        draw_text.color: look.faint
+                        draw_text.text_style.font_size: 13
+                        max_lines: 1
+                        text_overflow: Ellipsis
+                    }
                 }
             }
         }

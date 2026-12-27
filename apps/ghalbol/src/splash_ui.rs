@@ -532,7 +532,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.last.missed.visible: row.missed == "1"
-                                                    body.last.preview.text: row.preview
+                                                    body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -567,7 +567,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.last.missed.visible: row.missed == "1"
-                                                    body.last.preview.text: row.preview
+                                                    body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -585,8 +585,8 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.last.missed.visible: row.missed == "1"
-                                                    body.last.preview.text: row.preview
-                                                    body.last.preview.draw_text.color: look.ink
+                                                    body.last.words.preview.text: row.preview
+                                                    body.last.words.preview.draw_text.color: look.ink
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -600,7 +600,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.last.missed.visible: row.missed == "1"
-                                                    body.last.preview.text: row.preview
+                                                    body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -2518,9 +2518,9 @@ script_mod! {
                                         width: Fill
                                         height: Fit
                                         flow: Right
-                                        padding: Inset{left: 4. right: 4. top: 0. bottom: 0.}
+                                        padding: Inset{left: 0. right: 4. top: 0. bottom: 0.}
                                         // The words begin where the name begins, beside the button.
-                                        call_line_inset := View{ width: 48 height: 1 }
+                                        call_line_inset := View{ width: 49 height: 1 }
                                         View{
                                             width: Fill
                                             height: Fit
