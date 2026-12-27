@@ -395,6 +395,10 @@ impl AppMain for App {
         load_env_once();
         if !vm.is_reload() {
             let ns = host::default_app_namespace();
+            // No window yet. The copy that runs already has come to the front.
+            if !host::is_first_copy(&ns, link_argument().as_deref()) {
+                std::process::exit(0);
+            }
             let exists = host::keystore_exists(&ns);
             let primary = if exists {
                 "Unlock"
@@ -473,6 +477,15 @@ impl AppMain for App {
     }
 }
 
+/// The invitation link the app was started with.
+fn link_argument() -> Option<String> {
+    let link = std::env::args().skip(1).find(|arg| {
+        let t = arg.trim();
+        t.starts_with("ghalbol://") || t.contains("ghalbol.com/connect/")
+    })?;
+    Some(strip_surrounding_quotes(&link))
+}
+
 impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
@@ -527,11 +540,8 @@ impl App {
             #[cfg(target_os = "linux")]
             host::set_window_focused(false);
             host::desktop_session_start(&self.namespace);
-            if let Some(arg) = std::env::args().skip(1).find(|arg| {
-                let t = arg.trim();
-                t.starts_with("ghalbol://") || t.contains("ghalbol.com/connect/")
-            }) {
-                self.pending_invite = strip_surrounding_quotes(&arg);
+            if let Some(link) = link_argument() {
+                self.pending_invite = link;
             }
             start_ui_poll();
             host::on_call_picture(signal_picture);
@@ -547,6 +557,7 @@ impl App {
                 let _ = host::end_call();
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
+                    host::leave_to_next_copy();
                     // The app can go on without a window.
                     self.session = None;
                     host::close_notices();
@@ -685,13 +696,7 @@ impl App {
                 self.look_at_copies_again(cx);
                 self.look_at_background_again(cx);
                 self.look_at_permissions_again(cx);
-                if let Some(url) = host::take_view_invite() {
-                    if self.session.is_some() && !self.ui_locked && !self.only_chat {
-                        self.ask_to_join(cx, &url);
-                    } else {
-                        self.pending_invite = url;
-                    }
-                }
+                self.open_new_link(cx);
             }
             _ => {}
         }

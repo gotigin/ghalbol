@@ -1151,6 +1151,16 @@ impl App {
         }
     }
 
+    /// An invitation link was opened while the app runs.
+    pub(crate) fn open_new_link(&mut self, cx: &mut Cx) {
+        let Some(link) = host::take_view_invite() else { return };
+        if self.session.is_some() && !self.ui_locked && !self.only_chat {
+            self.ask_to_join(cx, &link);
+        } else {
+            self.pending_invite = link;
+        }
+    }
+
     /// Deep-link / argv invite waiting since before unlock.
     pub(crate) fn take_pending_invite_raw(&mut self) -> Option<String> {
         let raw = std::mem::take(&mut self.pending_invite);

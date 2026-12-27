@@ -495,7 +495,8 @@ pub fn take_tapped_chat(app_namespace: &str) -> Option<String> {
     known.ok().flatten().filter(|c| !c.is_blocked).map(|c| c.public_key_hex)
 }
 
-/// Invite URL from the Android view intent, once per distinct link.
+/// Invitation link that the running app was opened with: Android's view intent, once per distinct
+/// link; on a computer the link that a second copy was started with.
 pub fn take_view_invite() -> Option<String> {
     #[cfg(target_os = "android")]
     {
@@ -513,10 +514,34 @@ pub fn take_view_invite() -> Option<String> {
         *seen = url.clone();
         return Some(url);
     }
-    #[cfg(not(target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    {
+        crate::one_copy::take_link()
+    }
+    #[cfg(not(any(target_os = "android", target_os = "linux", target_os = "windows")))]
     {
         None
     }
+}
+
+/// Desktop, before the window opens: false when this account is open in a running copy already.
+/// That copy came to the front and has `link`, so this one must end.
+pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {
+    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    {
+        crate::one_copy::is_first(app_namespace, link)
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
+    {
+        let _ = (app_namespace, link);
+        true
+    }
+}
+
+/// The app is ending: a copy started now waits for that and then opens itself.
+pub fn leave_to_next_copy() {
+    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    crate::one_copy::closing();
 }
 
 /// No password or private key field is on screen any more. Android keeps the last text field's

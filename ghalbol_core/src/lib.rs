@@ -111,6 +111,10 @@ mod message_notify;
 mod linux_desktop_launch;
 #[cfg(target_os = "linux")]
 mod linux_notice;
+#[cfg(any(target_os = "linux", target_os = "windows"))]
+mod one_copy;
+#[cfg(target_os = "windows")]
+mod windows_window;
 #[cfg(not(target_arch = "wasm32"))]
 mod offline_seal_v1;
 mod session_key_common;
