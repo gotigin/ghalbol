@@ -23,6 +23,7 @@ mod env_load;
 mod bg_jobs;
 mod app_actions;
 mod app_call;
+mod app_camera;
 mod app_chat;
 mod app_chat_list;
 mod app_copies;
@@ -366,6 +367,9 @@ pub struct App {
     /// Picked photos and files that wait for a caption and Send (`app_send_files.rs`).
     #[rust]
     files_to_send: Option<crate::app_send_files::FilesToSend>,
+    /// The page that takes a photo (`app_camera.rs`).
+    #[rust]
+    camera_page: Option<crate::app_camera::CameraPage>,
     /// What is passed on, while the person chooses who gets it (`app_forward.rs`).
     #[rust]
     forward: Option<crate::app_forward::Forward>,
@@ -668,6 +672,7 @@ impl App {
                 self.apply_reveal(cx);
                 self.focus_name_field(cx);
                 self.slide_call_bars(cx, event);
+                self.follow_camera(cx);
                 if self.first_frames > 0 {
                     self.first_frames -= 1;
                     cx.redraw_all();
@@ -710,6 +715,7 @@ impl App {
         }
         // Not on a pause: Android's question about the microphone is one.
         if matches!(event, Event::Background) {
+            self.close_camera_page(cx);
             self.end_live();
         }
         if self.divider_pointer(cx, event) {
@@ -755,6 +761,7 @@ impl App {
             self.keep_field_in_view(cx);
             self.fit_composer(cx);
             self.show_last_words(cx);
+            self.sync_camera_button(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here

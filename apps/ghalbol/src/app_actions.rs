@@ -20,6 +20,7 @@ impl MatchEvent for App {
         }
         self.on_photo_actions(cx, actions);
         self.on_files_to_send_actions(cx, actions);
+        self.on_camera_actions(cx, actions);
         self.on_voice_actions(cx, actions);
         self.on_emoji_actions(cx, actions);
         self.on_message_actions(cx, actions);

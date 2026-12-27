@@ -1622,6 +1622,13 @@ script_mod! {
                                             submit_on_enter: true
                                             flow: Right{wrap: true}
                                         }
+                                        // Only while nothing is written (`sync_camera_button`).
+                                        camera_button := IconBtn{
+                                            width: 40
+                                            height: 40
+                                            text: "\u{f030}"
+                                            draw_text.text_style.font_size: 16
+                                        }
                                         // Press (not click-up): IME reflow must not move the
                                         // hit target before FingerUp. grab_key_focus is off on IconGo.
                                         send_button := IconGo{
@@ -2164,6 +2171,103 @@ script_mod! {
                         photo_full := ChatPhoto{ full: true width: Fill height: Fill }
                     }
                     // What was picked to be sent, before it goes (`app_send_files.rs`).
+                    // The camera of the chat (`app_camera.rs`): the buttons lie over the picture.
+                    camera_view := SolidView{
+                        visible: false
+                        show_bg: true
+                        draw_bg.color: #000000
+                        width: Fill
+                        height: Fill
+                        flow: Overlay
+                        padding: Inset{
+                            top: (mod.widgets.SAFE_INSET_PAD_TOP)
+                            bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM)
+                            left: (mod.widgets.SAFE_INSET_PAD_LEFT)
+                            right: (mod.widgets.SAFE_INSET_PAD_RIGHT)
+                        }
+                        View{
+                            width: Fill
+                            height: Fill
+                            align: Center
+                            camera_picture := Image{
+                                visible: false
+                                width: Fill
+                                height: Fill
+                                fit: ImageFit.Smallest
+                            }
+                        }
+                        View{
+                            width: Fill
+                            height: Fill
+                            padding: 24
+                            align: Center
+                            camera_says := Label{
+                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                flow: Right{wrap: true}
+                                text: ""
+                                draw_text.color: #FFFFFF
+                                draw_text.text_style.font_size: 15
+                            }
+                        }
+                        View{
+                            width: Fill
+                            height: Fill
+                            flow: Down
+                            // Dark behind the name: the picture may be white there.
+                            SolidView{
+                                show_bg: true
+                                draw_bg.color: #00000080
+                                width: Fill
+                                height: Fit
+                                flow: Right
+                                spacing: 8
+                                padding: 10
+                                align: Align{y: 0.5}
+                                camera_close := CallTool{ draw_bg.color: #00000000 text: "\u{f00d}" }
+                                camera_to := Label{
+                                    width: Fill
+                                    text: ""
+                                    draw_text.color: #FFFFFF
+                                    draw_text.text_style.font_size: 15
+                                    max_lines: 1
+                                    text_overflow: Ellipsis
+                                }
+                            }
+                            View{ width: Fill height: Fill }
+                            View{
+                                width: Fill
+                                height: 104
+                                flow: Overlay
+                                align: Center
+                                RoundedView{
+                                    width: 76
+                                    height: 76
+                                    align: Center
+                                    draw_bg.color: #00000060
+                                    draw_bg.border_size: 4.0
+                                    draw_bg.border_color: #FFFFFF
+                                    draw_bg.border_radius: 37.0
+                                    camera_shutter := CallTool{
+                                        width: 60
+                                        height: 60
+                                        text: ""
+                                        draw_bg.border_radius: 30.0
+                                        draw_bg.color: #FFFFFF
+                                        draw_bg.color_hover: #E6EBF2
+                                        draw_bg.color_down: #9FB0C3
+                                        draw_bg.color_focus: #FFFFFF
+                                    }
+                                }
+                                View{
+                                    width: Fill
+                                    height: Fill
+                                    align: Align{x: 1.0 y: 0.5}
+                                    padding: Inset{right: 24.}
+                                    camera_flip := CallTool{ width: 48 height: 48 draw_bg.color: #00000080 text: "\u{f2f1}" }
+                                }
+                            }
+                        }
+                    }
                     send_files_view := SolidView{
                         visible: false
                         show_bg: true

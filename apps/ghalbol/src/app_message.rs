@@ -605,6 +605,7 @@ impl App {
 
     /// Lock and logout: message texts and photos leave the screens' memory.
     pub(crate) fn forget_messages(&mut self, cx: &mut Cx) {
+        self.close_camera_page(cx);
         self.drop_files_to_send(cx);
         self.forward = None;
         chat_photo::forget_all();

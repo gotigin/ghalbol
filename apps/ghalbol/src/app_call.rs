@@ -32,6 +32,7 @@ pub(crate) enum AfterQuestion {
     /// Asked again during a call, at this time.
     Microphone(Instant),
     Scan,
+    Photo,
     VoiceNote,
 }
 
@@ -623,6 +624,7 @@ impl App {
                 }
                 self.show_scan(cx, host::start_qr_scan())
             }
+            Some(AfterQuestion::Photo) => self.open_camera_page(cx),
             Some(AfterQuestion::VoiceNote) if missing.has(MissingPermissions::MICROPHONE) => {
                 self.open_allow_page(cx, MissingPermissions::MICROPHONE);
             }

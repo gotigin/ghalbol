@@ -266,6 +266,7 @@ impl App {
         self.hide_shown_key(cx);
         self.forget_typed_passwords(cx);
         self.close_photo(cx);
+        self.close_camera_page(cx);
         self.close_message_menu(cx);
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
@@ -453,7 +454,7 @@ impl App {
         // The menu covers the chat it belongs to, so it goes first.
         let menu = self.chat_menu_open;
         self.set_chat_menu_open(cx, false);
-        if menu || self.close_photo(cx) || self.drop_files_to_send(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
+        if menu || self.close_photo(cx) || self.close_camera_page(cx) || self.drop_files_to_send(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
             clear_exit_back_arm();
             return true;
         }

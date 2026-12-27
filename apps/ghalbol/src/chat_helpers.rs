@@ -597,6 +597,7 @@ pub(crate) mod bubble_tests {
         let sources = [
             include_str!("app_actions.rs"),
             include_str!("app_call.rs"),
+            include_str!("app_camera.rs"),
             include_str!("app_chat.rs"),
             include_str!("app_contact.rs"),
             include_str!("app_forward.rs"),
