@@ -1873,11 +1873,16 @@ script_mod! {
                             }
                         }
                         // Outside the scroller, so that it stays while the list below moves.
-                        people_search := Field{
+                        // In a row of its own: a text field can't be hidden (it has no `visible`).
+                        people_search_row := View{
                             visible: false
-                            empty_text: "Search contacts…"
                             width: Fill
                             height: Fit
+                            people_search := Field{
+                                empty_text: "Search contacts…"
+                                width: Fill
+                                height: Fit
+                            }
                         }
                         sheet_scroll := VScroll{
                             spacing: 14

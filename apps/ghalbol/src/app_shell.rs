@@ -1537,7 +1537,7 @@ impl App {
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, show_paste);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, show_pk);
         self.ui.widget(cx, ids!(alias_row)).set_visible(cx, show_alias);
-        for id in [ids!(people_search), ids!(people_title)] {
+        for id in [ids!(people_search_row), ids!(people_title)] {
             self.ui.widget(cx, id).set_visible(cx, page == crate::app_forward::PAGE);
         }
         self.mask_page_fields(cx);
