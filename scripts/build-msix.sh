@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# MSIX packager for the Ghal Bol Windows messenger (Store / sideload).
+# MSIX packager for the GhalBol Windows messenger (Store / sideload).
 # Called by apps/ghalbol/scripts/msix.sh after it exports:
 #   GHALBOL_APP_DIR, GHALBOL_BIN_NAME, GHALBOL_MSIX_NAME (display label),
 #   GHALBOL_MSIX_IDENTITY (Identity Name — never change once published),
 #   GHALBOL_MSI_PKG_PROD / GHALBOL_MSI_PKG_DEV (reuse Windows package dirs),
 #   GHALBOL_MSI_PACKAGE_PROD (script that builds the Windows folder package).
 #
-#   ./apps/ghalbol/scripts/msix.sh        # prod → dist/Ghal Bol-<ver>.msix
-#   ./apps/ghalbol/scripts/msix.sh dev    # → dist/Ghal Bol Dev-<ver>.msix
+#   ./apps/ghalbol/scripts/msix.sh        # prod → dist/GhalBol-<ver>.msix
+#   ./apps/ghalbol/scripts/msix.sh dev    # → dist/GhalBol Dev-<ver>.msix
 #
 # Packs with Microsoft makemsix on Linux (valid AppxBlockMap for Partner Center).
 # Bash + ImageMagick.
@@ -27,11 +27,10 @@ MODE="${1:-prod}"
 : "${GHALBOL_MSI_PKG_DEV:?}"
 : "${GHALBOL_MSI_PACKAGE_PROD:?}"
 
-# Defaults match the same Partner Center account as the other Gotigin desktop
-# apps. Override if Partner Center Product identity shows a different CN /
-# display name — those values must match the Store listing exactly.
+# As Partner Center shows them under Product identity. The Store refuses a package
+# with other values.
 PUBLISHER="${GHALBOL_MSIX_PUBLISHER:-CN=373E2948-B702-453F-A991-0E7B4F78F562}"
-PUBLISHER_DISPLAY="${GHALBOL_MSIX_PUBLISHER_DISPLAY:-GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED}"
+PUBLISHER_DISPLAY="${GHALBOL_MSIX_PUBLISHER_DISPLAY:-Mearaj Bhagad}"
 
 case "$MODE" in
   prod|production)
@@ -108,7 +107,7 @@ bash "$ROOT/scripts/msix/pack_msix.sh" \
   --display "$LABEL" \
   --version "$VER" \
   --exe "$EXE" \
-  --description "Ghal Bol — end-to-end encrypted messenger" \
+  --description "GhalBol — end-to-end encrypted messenger" \
   --icon-png "$ICON"
 
 # Optional: sign when a PFX is provided (sideload only; Store re-signs).

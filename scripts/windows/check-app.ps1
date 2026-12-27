@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS
-  Start the Ghal Bol Store package on a test machine and look at what it does.
+  Start the GhalBol Store package on a test machine and look at what it does.
 
 .DESCRIPTION
   Installs the unpacked .msix (developer mode, so no signature), starts the app three times (from
   the menu twice, once by an invitation link) and checks that one copy runs. Then puts a made-up
   account file in its place and checks that the start asks for the password with a notice.
 
-  Only for a machine that has no Ghal Bol account: .github/workflows/packages.yml runs it.
+  Only for a machine that has no GhalBol account: .github/workflows/packages.yml runs it.
   Keep this file ASCII: Windows PowerShell 5.1 reads BOM-less scripts as ANSI.
 #>
 param(
@@ -17,7 +17,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $data = Join-Path $env:LOCALAPPDATA 'com.ghalbol\data'
 $account = Join-Path $data 'keystore_v1.json'
-if (Test-Path $account) { throw "There is a Ghal Bol account on this computer: $account" }
+if (Test-Path $account) { throw "There is a GhalBol account on this computer: $account" }
 New-Item -ItemType Directory -Force -Path $PictureDir | Out-Null
 
 function Save-Screen([string]$Name) {
@@ -54,6 +54,20 @@ $app = "$((Get-AppxPackage -Name $name).PackageFamilyName)!App"
 Write-Host "installed: $app"
 
 try {
+  # The program without its package, to see what it writes.
+  $exe = Join-Path $layout 'ghalbol-app.exe'
+  $running = Start-Process $exe -PassThru -RedirectStandardError "$env:TEMP\first.txt"
+  Start-Sleep -Seconds 10
+  $clock = [Diagnostics.Stopwatch]::StartNew()
+  $second = Start-Process $exe -ArgumentList 'ghalbol://connect/test' -PassThru -RedirectStandardError "$env:TEMP\second.txt"
+  $ended = $second.WaitForExit(20000)
+  Write-Host "second start ended: $ended after $($clock.ElapsedMilliseconds) ms"
+  Get-Content "$env:TEMP\first.txt", "$env:TEMP\second.txt" | Select-String '\[start\]|\[notice\]|panic' | Write-Host
+  if (-not $ended -or $running.HasExited) { throw 'the second start must end, and the first stay' }
+  if (-not (Select-String -Path "$env:TEMP\first.txt" -Pattern 'started again, for an invitation' -Quiet)) { throw 'the link did not reach the first copy' }
+  $running | Stop-Process -Force
+  Start-Sleep -Seconds 1
+
   Start-Process "shell:AppsFolder\$app"
   $first = Assert-OneCopy 'the first start'
   Start-Process "shell:AppsFolder\$app"

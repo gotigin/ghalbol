@@ -11,7 +11,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
-PAYLOAD="" OUT="" LAYOUT="" NAME="" PUBLISHER="" PUBLISHER_DISPLAY="GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"
+PAYLOAD="" OUT="" LAYOUT="" NAME="" PUBLISHER="" PUBLISHER_DISPLAY=""
 DISPLAY="" VERSION="" EXE="" DESCRIPTION="" ICON=""
 
 usage() {
@@ -37,7 +37,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-: "${PAYLOAD:?}" "${OUT:?}" "${LAYOUT:?}" "${NAME:?}" "${PUBLISHER:?}"
+: "${PAYLOAD:?}" "${OUT:?}" "${LAYOUT:?}" "${NAME:?}" "${PUBLISHER:?}" "${PUBLISHER_DISPLAY:?}"
 : "${DISPLAY:?}" "${VERSION:?}" "${EXE:?}" "${ICON:?}"
 DESCRIPTION="${DESCRIPTION:-$DISPLAY}"
 
@@ -190,7 +190,7 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
       <Extensions>
         <uap:Extension Category="windows.protocol">
           <uap:Protocol Name="ghalbol">
-            <uap:DisplayName>Ghal Bol invite</uap:DisplayName>
+            <uap:DisplayName>GhalBol invite</uap:DisplayName>
           </uap:Protocol>
         </uap:Extension>
         <!-- Starts at sign-in, like the MSI, so that messages and calls arrive. Windows Settings

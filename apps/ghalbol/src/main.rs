@@ -55,39 +55,57 @@ use app_shell::asks_for_password;
 use hub_history::*;
 use env_load::*;
 
-// Android/APK only ships fonts listed here (plus the International set).
-// WorldFonts `self:resources/fonts/…` members must match these logical paths
-// or glyphs render as boxes / missing icons.
-app_main!(
-    App,
-    font_assets: [
-        "makepad_widgets/resources/fa-solid-900.ttf",
-        "ghalbol_app/resources/fonts/NotoSans-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansDevanagari-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansBengali-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansTamil-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansTelugu-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansGujarati-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansKannada-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansMalayalam-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansGurmukhi-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansOriya-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansArabic-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansHebrew-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansThai-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansSinhala-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansMyanmar-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansKhmer-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansLao-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansTibetan-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansEthiopic-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansThaana-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansGeorgian-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansArmenian-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansMeeteiMayek-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansOlChiki-Regular.ttf",
-    ]
-);
+/// Makepad's start. In a module of its own, because a computer asks something before it.
+mod start {
+    use super::App;
+    use makepad_widgets::*;
+
+    // Android/APK only ships fonts listed here (plus the International set).
+    // WorldFonts `self:resources/fonts/…` members must match these logical paths
+    // or glyphs render as boxes / missing icons.
+    app_main!(
+        App,
+        font_assets: [
+            "makepad_widgets/resources/fa-solid-900.ttf",
+            "ghalbol_app/resources/fonts/NotoSans-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansDevanagari-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansBengali-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansTamil-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansTelugu-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansGujarati-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansKannada-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansMalayalam-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansGurmukhi-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansOriya-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansArabic-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansHebrew-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansThai-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansSinhala-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansMyanmar-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansKhmer-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansLao-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansTibetan-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansEthiopic-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansThaana-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansGeorgian-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansArmenian-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansMeeteiMayek-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansOlChiki-Regular.ttf",
+        ]
+    );
+
+    #[cfg(not(target_os = "android"))]
+    pub(crate) const MAKEPAD: fn() = main;
+}
+
+#[cfg(not(target_os = "android"))]
+fn main() {
+    load_env_once();
+    // The copy that runs already has come to the front and has the link.
+    if host::is_first_copy(&host::default_app_namespace(), link_argument().as_deref()) {
+        start::MAKEPAD();
+    }
+}
 
 
 /// Room above the keyboard, in layout points, from which a chat keeps its call buttons.
@@ -413,10 +431,6 @@ impl AppMain for App {
         load_env_once();
         if !vm.is_reload() {
             let ns = host::default_app_namespace();
-            // No window yet. The copy that runs already has come to the front.
-            if !host::is_first_copy(&ns, link_argument().as_deref()) {
-                std::process::exit(0);
-            }
             let exists = host::keystore_exists(&ns);
             let primary = if exists {
                 "Unlock"

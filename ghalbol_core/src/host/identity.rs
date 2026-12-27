@@ -524,7 +524,7 @@ pub fn take_view_invite() -> Option<String> {
     }
 }
 
-/// Desktop, before the window opens: false when this account is open in a running copy already.
+/// Desktop, before anything else: false when this account is open in a running copy already.
 /// That copy came to the front and has `link`, so this one must end.
 pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {
     #[cfg(any(target_os = "linux", target_os = "windows"))]

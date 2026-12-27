@@ -146,7 +146,7 @@ jobs:
       - name: Build
         run: |
           ./apps/ghalbol/scripts/msix.sh
-          mv "dist/Ghal Bol-"*.msix dist/ghalbol-windows-x64.msix
+          mv "dist/GhalBol-"*.msix dist/ghalbol-windows-x64.msix
       - name: Static check
         run: ./scripts/windows/wack-precheck.sh dist/windows/ghalbol-app.exe dist/ghalbol-windows-x64.msix
       - uses: actions/upload-artifact@v4
