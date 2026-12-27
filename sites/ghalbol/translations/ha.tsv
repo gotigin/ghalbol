@@ -51,18 +51,15 @@ linux_lead	Damfarin samarwa na x86_64. Buɗe ajiya, sai ka gudanar da ./install.
 linux_download	Zazzage damfarin Linux
 invite_kicker	Gayyata
 invite_h1	Shiga a GhalBol
-invite_embedded_title	An buɗe a cikin wata manhaja (misali WhatsApp)
-invite_embedded_body	Wannan burauzar ciki ba za ta iya buɗe GhalBol ba. Taɓa menu ka buɗe wannan shafi a Chrome, ko ka kwafi mahaɗin manhaja ka manne shi a GhalBol → Shiga.
-invite_hint	Taɓa Buɗe a GhalBol a ƙasa. Idan babu abin da ya faru, kwafi mahaɗin manhaja ka manne shi a GhalBol (Shiga).
+invite_come_back	Ka dawo wannan shafi ka buɗe gayyatar.
+invite_again	Ka koma hirar ka sake taɓa gayyatar, ko ka kwafi mahaɗin ka manna shi a GhalBol a ƙarƙashin “Shiga”.
+invite_not_here	GhalBol ba ya aiki a wannan na'ura tukuna. Ka buɗe wannan gayyata a wayar Android ko kwamfutar Linux.
 invite_open	Buɗe a GhalBol
 copy_web	Kwafi mahaɗin yanar gizo
-copy_app	Kwafi mahaɗin manhaja
 invite_install	Shigar da manhaja
-invite_bad	Yi amfani da mahaɗi kamar https://ghalbol.com/connect/<public_key_hex>
 copy_done	An kwafi {label}
 copy_prompt	Kwafi wannan {label}
 label_web	Mahaɗin yanar gizo
-label_app	Mahaɗin manhaja
 notfound_title	Ba a sami shafi ba — GhalBol
 notfound_h1	Ba a sami shafi ba
 notfound_body	Babu komai a wannan adireshin. Mahaɗin gayyata yana kama da haka: ghalbol.com/connect/… — duba an kwafa shi gaba ɗaya.

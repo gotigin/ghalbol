@@ -51,18 +51,15 @@ linux_lead	Производственный пакет x86_64. Распакуй�
 linux_download	Скачать пакет Linux
 invite_kicker	Приглашение
 invite_h1	Присоединиться в GhalBol
-invite_embedded_title	Открыто внутри другого приложения (например, WhatsApp)
-invite_embedded_body	Этот встроенный браузер не может открыть GhalBol. Нажмите меню и откройте страницу в Chrome или скопируйте ссылку приложения и вставьте её в GhalBol → Войти.
-invite_hint	Нажмите ниже «Открыть в GhalBol». Если ничего не произойдёт, скопируйте ссылку приложения и вставьте её в GhalBol (Войти).
+invite_come_back	Вернитесь на эту страницу и откройте приглашение.
+invite_again	Вернитесь в чат и нажмите на приглашение ещё раз или скопируйте ссылку и вставьте её в GhalBol в разделе “Присоединиться”.
+invite_not_here	GhalBol пока не работает на этом устройстве. Откройте это приглашение на телефоне Android или компьютере Linux.
 invite_open	Открыть в GhalBol
 copy_web	Копировать веб-ссылку
-copy_app	Копировать ссылку приложения
 invite_install	Установить приложение
-invite_bad	Используйте ссылку вида https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} скопировано
 copy_prompt	Скопируйте этот {label}
 label_web	Веб-ссылка
-label_app	Ссылка приложения
 notfound_title	Страница не найдена — GhalBol
 notfound_h1	Страница не найдена
 notfound_body	По этому адресу ничего нет. Ссылка-приглашение выглядит так: ghalbol.com/connect/… — проверьте, что она скопирована целиком.

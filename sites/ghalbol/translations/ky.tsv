@@ -51,18 +51,15 @@ linux_lead	x86_64 өндүрүш топтому. Архивди ачып, ./inst
 linux_download	Linux топтомун жүктөө
 invite_kicker	Чакыруу
 invite_h1	GhalBolго кошулуу
-invite_embedded_title	Башка колдонмонун ичинде ачылган (мисалы WhatsApp)
-invite_embedded_body	Бул орнотулган браузер GhalBol колдонмосун ача албайт. Менюну басып, бул бетти Chrome'до ачыңыз, же колдонмо шилтемесин көчүрүп, GhalBol → Кошулуу ичине чаптаңыз.
-invite_hint	Төмөндө GhalBol ичинде ачуу баскычын басыңыз. Эч нерсе болбосо, колдонмо шилтемесин көчүрүп, GhalBol (Кошулуу) ичине чаптаңыз.
+invite_come_back	Бул бетке кайтып келип, чакырууну ачыңыз.
+invite_again	Чатка кайтып, чакырууну кайра басыңыз же шилтемени көчүрүп, GhalBol ичиндеги “Кошулуу” бөлүмүнө чаптаңыз.
+invite_not_here	GhalBol бул түзмөктө азырынча иштебейт. Бул чакырууну Android телефондо же Linux компьютерде ачыңыз.
 invite_open	GhalBol ичинде ачуу
 copy_web	Веб шилтемесин көчүрүү
-copy_app	Колдонмо шилтемесин көчүрүү
 invite_install	Колдонмону орнотуу
-invite_bad	https://ghalbol.com/connect/<public_key_hex> сыяктуу шилтемени колдонуңуз
 copy_done	{label} көчүрүлдү
 copy_prompt	Бул {label} көчүрүү
 label_web	Веб шилтемеси
-label_app	Колдонмо шилтемеси
 notfound_title	Бет табылган жок — GhalBol
 notfound_h1	Бет табылган жок
 notfound_body	Бул даректе эч нерсе жок. Чакыруу шилтемеси ghalbol.com/connect/… сыяктуу көрүнөт — толук көчүрүлгөнүн текшериңиз.

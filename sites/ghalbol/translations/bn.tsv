@@ -51,18 +51,15 @@ linux_lead	x86_64 প্রোডাকশন বান্ডিল। আর্
 linux_download	Linux বান্ডিল ডাউনলোড
 invite_kicker	আমন্ত্রণ
 invite_h1	GhalBol-এ যোগ দিন
-invite_embedded_title	অন্য অ্যাপের ভিতরে খোলা (যেমন WhatsApp)
-invite_embedded_body	এই ভিতরের ব্রাউজার GhalBol খুলতে পারে না। মেনু থেকে এই পাতা Chrome-এ খুলুন, বা অ্যাপ লিঙ্ক কপি করে GhalBol → যোগ-এ আটকান।
-invite_hint	নিচে GhalBol-এ খুলুন চাপুন। কিছু না হলে অ্যাপ লিঙ্ক কপি করে GhalBol-এর যোগ-এ আটকান।
+invite_come_back	এই পাতায় ফিরে এসে আমন্ত্রণটি খুলুন।
+invite_again	চ্যাটে ফিরে গিয়ে আমন্ত্রণে আবার ট্যাপ করুন, অথবা লিঙ্কটি কপি করে GhalBol-এর “যোগ দিন”-এ পেস্ট করুন।
+invite_not_here	GhalBol এখনও এই ডিভাইসে চলে না। এই আমন্ত্রণটি একটি Android ফোন বা Linux কম্পিউটারে খুলুন।
 invite_open	GhalBol-এ খুলুন
 copy_web	ওয়েব লিঙ্ক কপি
-copy_app	অ্যাপ লিঙ্ক কপি
 invite_install	অ্যাপ ইনস্টল করুন
-invite_bad	এমন লিঙ্ক ব্যবহার করুন: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} কপি হয়েছে
 copy_prompt	এই {label} কপি করুন
 label_web	ওয়েব লিঙ্ক
-label_app	অ্যাপ লিঙ্ক
 notfound_title	পাতা পাওয়া যায়নি — GhalBol
 notfound_h1	পাতা পাওয়া যায়নি
 notfound_body	এই ঠিকানায় কিছু নেই। আমন্ত্রণ লিঙ্ক এমন দেখায়: ghalbol.com/connect/… — পুরোটা কপি হয়েছে কিনা দেখুন।

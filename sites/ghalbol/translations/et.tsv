@@ -51,18 +51,15 @@ linux_lead	x86_64 tootmispakett. Paki arhiiv lahti ja käivita ./install.sh (kas
 linux_download	Laadi alla Linuxi pakett
 invite_kicker	Kutse
 invite_h1	Liitu GhalBoliga
-invite_embedded_title	Avatud teises rakenduses (nt WhatsApp)
-invite_embedded_body	See sisseehitatud brauser ei saa GhalBoli avada. Puuduta menüüd ja ava see leht Chrome’is või kopeeri rakenduse link ja kleebi see kohta GhalBol → Liitu.
-invite_hint	Puuduta allpool Ava GhalBolis. Kui midagi ei juhtu, kopeeri rakenduse link ja kleebi see GhalBoli (Liitu).
+invite_come_back	Tule tagasi sellele lehele ja ava kutse.
+invite_again	Mine tagasi vestlusse ja puuduta kutset uuesti või kopeeri link ja kleebi see GhalBolis kohta “Liitu”.
+invite_not_here	GhalBol selles seadmes veel ei tööta. Ava see kutse Androidi telefonis või Linuxi arvutis.
 invite_open	Ava GhalBolis
 copy_web	Kopeeri veebilink
-copy_app	Kopeeri rakenduse link
 invite_install	Paigalda rakendus
-invite_bad	Kasuta linki nagu https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} on kopeeritud
 copy_prompt	Kopeeri see {label}
 label_web	Veebilink
-label_app	Rakenduse link
 notfound_title	Lehte ei leitud — GhalBol
 notfound_h1	Lehte ei leitud
 notfound_body	Sellel aadressil ei ole midagi. Kutselink näeb välja nagu ghalbol.com/connect/… — kontrolli, et see kopeeriti tervenisti.

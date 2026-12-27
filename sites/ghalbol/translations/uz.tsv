@@ -51,18 +51,15 @@ linux_lead	x86_64 ishlab chiqarish to'plami. Arxivni ochib, ./install.sh (foydal
 linux_download	Linux to'plamini yuklab olish
 invite_kicker	Taklif
 invite_h1	GhalBol ga qo'shilish
-invite_embedded_title	Boshqa ilova ichida ochilgan (masalan WhatsApp)
-invite_embedded_body	Bu o'rnatilgan brauzer GhalBol ni ocha olmaydi. Menyuni bosing va bu sahifani Chrome da oching, yoki ilova havolasini nusxa olib GhalBol → Qo'shilish ichiga joylang.
-invite_hint	Pastda GhalBol da ochish tugmasini bosing. Hech narsa bo'lmasa, ilova havolasini nusxa olib GhalBol (Qo'shilish) ichiga joylang.
+invite_come_back	Shu sahifaga qaytib keling va taklifni oching.
+invite_again	Suhbatga qaytib, taklifni yana bosing yoki havolani nusxalab, GhalBol ichida “Qoʻshilish” boʻlimiga qoʻying.
+invite_not_here	GhalBol hozircha bu qurilmada ishlamaydi. Bu taklifni Android telefonda yoki Linux kompyuterda oching.
 invite_open	GhalBol da ochish
 copy_web	Veb havolasini nusxa olish
-copy_app	Ilova havolasini nusxa olish
 invite_install	Ilovani o'rnatish
-invite_bad	https://ghalbol.com/connect/<public_key_hex> kabi havoladan foydalaning
 copy_done	{label} nusxa olindi
 copy_prompt	Shu {label} ni nusxa oling
 label_web	Veb havolasi
-label_app	Ilova havolasi
 notfound_title	Sahifa topilmadi — GhalBol
 notfound_h1	Sahifa topilmadi
 notfound_body	Bu manzilda hech narsa yo'q. Taklif havolasi ghalbol.com/connect/… ga o'xshaydi — to'liq nusxa olinganini tekshiring.

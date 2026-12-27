@@ -51,18 +51,15 @@ linux_lead	Produkčný balík x86_64. Rozbaľte archív a spustite ./install.sh 
 linux_download	Stiahnuť balík Linux
 invite_kicker	Pozvánka
 invite_h1	Pripojte sa na GhalBol
-invite_embedded_title	Otvorené v inej aplikácii (napr. WhatsApp)
-invite_embedded_body	Tento vstavaný prehliadač nevie otvoriť GhalBol. Klepnite na ponuku a otvorte túto stránku v Chrome, alebo skopírujte odkaz aplikácie a vložte ho do GhalBol → Pripojiť.
-invite_hint	Klepnite nižšie na Otvoriť v GhalBol. Keď sa nič nestane, skopírujte odkaz aplikácie a vložte ho do GhalBol (Pripojiť).
+invite_come_back	Vráťte sa na túto stránku a otvorte pozvánku.
+invite_again	Vráťte sa do chatu a ťuknite na pozvánku znova, alebo skopírujte odkaz a vložte ho v GhalBol do časti “Pripojiť sa”.
+invite_not_here	GhalBol na tomto zariadení zatiaľ nefunguje. Otvorte túto pozvánku na telefóne s Androidom alebo počítači s Linuxom.
 invite_open	Otvoriť v GhalBol
 copy_web	Kopírovať webový odkaz
-copy_app	Kopírovať odkaz aplikácie
 invite_install	Nainštalovať aplikáciu
-invite_bad	Použite odkaz ako https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} skopírované
 copy_prompt	Skopírujte tento {label}
 label_web	Webový odkaz
-label_app	Odkaz aplikácie
 notfound_title	Stránka sa nenašla — GhalBol
 notfound_h1	Stránka sa nenašla
 notfound_body	Na tejto adrese nič nie je. Odkaz pozvánky vyzerá takto: ghalbol.com/connect/… — skontrolujte, že sa skopíroval celý.

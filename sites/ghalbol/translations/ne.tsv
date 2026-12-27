@@ -51,18 +51,15 @@ linux_lead	x86_64 उत्पादन बन्डल। अभिलेख �
 linux_download	Linux बन्डल डाउनलोड गर्नुहोस्
 invite_kicker	निमन्त्रणा
 invite_h1	GhalBol मा जोडिनुहोस्
-invite_embedded_title	अर्को एपभित्र खोलियो (जस्तै WhatsApp)
-invite_embedded_body	यो बिल्ट-इन ब्राउजरले GhalBol खोल्न सक्दैन। मेनु थिचेर यो पृष्ठ Chrome मा खोल्नुहोस्, वा एप लिंक कपी गरेर GhalBol → जोडिनुहोस् मा टाँस्नुहोस्।
-invite_hint	तल GhalBol मा खोल्नुहोस् थिच्नुहोस्। केही नभए एप लिंक कपी गरेर GhalBol (जोडिनुहोस्) मा टाँस्नुहोस्।
+invite_come_back	यो पृष्ठमा फर्केर निमन्त्रणा खोल्नुहोस्।
+invite_again	च्याटमा फर्केर निमन्त्रणामा फेरि थिच्नुहोस्, वा लिंक कपी गरेर GhalBol मा “जोडिनुहोस्” मा टाँस्नुहोस्।
+invite_not_here	GhalBol अझै यो उपकरणमा चल्दैन। यो निमन्त्रणा Android फोन वा Linux कम्प्युटरमा खोल्नुहोस्।
 invite_open	GhalBol मा खोल्नुहोस्
 copy_web	वेब लिंक कपी गर्नुहोस्
-copy_app	एप लिंक कपी गर्नुहोस्
 invite_install	एप इन्स्टल गर्नुहोस्
-invite_bad	https://ghalbol.com/connect/<public_key_hex> जस्तो लिंक प्रयोग गर्नुहोस्
 copy_done	{label} कपी भयो
 copy_prompt	यो {label} कपी गर्नुहोस्
 label_web	वेब लिंक
-label_app	एप लिंक
 notfound_title	पृष्ठ भेटिएन — GhalBol
 notfound_h1	पृष्ठ भेटिएन
 notfound_body	यो ठेगानामा केही छैन। निमन्त्रणा लिंक ghalbol.com/connect/… जस्तो देखिन्छ — पूरै कपी भयो कि हेर्नुहोस्।

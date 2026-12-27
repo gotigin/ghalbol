@@ -51,18 +51,15 @@ linux_lead	x86_64 उत्पादन बंडल. आर्काईव्�
 linux_download	Linux बंडल डाउनलोड करात
 invite_kicker	आमंत्रण
 invite_h1	GhalBol ॲपांत जोडात
-invite_embedded_title	हेर ॲपांत उगडलें (देखीक WhatsApp)
-invite_embedded_body	हो आंतलो ब्राउझर GhalBol उगडूंक शकत ना. मेनू दाबून हें पान Chrome ब्राउझरांत उगडात, वा ॲप लिंक कॉपी करून GhalBol → जोडात हातूंत पेस्ट करात.
-invite_hint	सकयल GhalBol ॲपांत उगडात दाबात. कितेंच जावंक ना जाल्यार ॲप लिंक कॉपी करून GhalBol (जोडात) हातूंत पेस्ट करात.
+invite_come_back	ह्या पानाचेर परत येयात आनी आमंत्रण उगडात.
+invite_again	चॅटांत परत वचून आमंत्रण परत दाबात, वा लिंक कॉपी करून GhalBol हातूंत “जोडात” हांगा पेस्ट करात.
+invite_not_here	GhalBol अजून ह्या साधनाचेर चलना. हें आमंत्रण Android फोनार वा Linux संगणकाचेर उगडात.
 invite_open	GhalBol ॲपांत उगडात
 copy_web	वेब लिंक कॉपी करात
-copy_app	ॲप लिंक कॉपी करात
 invite_install	ॲप इंस्टॉल करात
-invite_bad	https://ghalbol.com/connect/<public_key_hex> सारखी लिंक वापरात
 copy_done	{label} कॉपी जालां
 copy_prompt	हो {label} कॉपी करात
 label_web	वेब लिंक
-label_app	ॲप लिंक
 notfound_title	पान मेळूंक ना — GhalBol
 notfound_h1	पान मेळूंक ना
 notfound_body	ह्या नाम्याचेर कितेंच ना. आमंत्रण लिंक ghalbol.com/connect/… सारकी दिसता — पुराय कॉपी जाल्या काय पळयात.

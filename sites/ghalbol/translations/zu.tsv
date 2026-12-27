@@ -51,18 +51,15 @@ linux_lead	Iphakheji yokukhiqiza ye-x86_64. Khipha ingobo bese uqalisa i-./insta
 linux_download	Landa iphakheji ye-Linux
 invite_kicker	Isimemo
 invite_h1	Joyina ku-GhalBol
-invite_embedded_title	Kuvulwe ngaphakathi kwe-app enye (isib. i-WhatsApp)
-invite_embedded_body	Le bhrawuza eyakhelwe ngaphakathi ayikwazi ukuvula i-GhalBol. Thepha imenyu bese uvula leli khasi ku-Chrome, noma ukopishe isixhumanisi se-app usifake ku-GhalBol → Joyina.
-invite_hint	Ngezansi thepha Vula ku-GhalBol. Uma kungasebenzi lutho, kopisha isixhumanisi se-app usifake ku-GhalBol (Joyina).
+invite_come_back	Buyela kuleli khasi uvule isimemo.
+invite_again	Buyela engxoxweni uthephe isimemo futhi, noma ukopishe isixhumanisi usinamathisele ku-GhalBol ngaphansi kuka-“Joyina”.
+invite_not_here	I-GhalBol ayikasebenzi kule divayisi. Vula lesi simemo efonini ye-Android noma kukhompyutha ye-Linux.
 invite_open	Vula ku-GhalBol
 copy_web	Kopisha isixhumanisi sewebhu
-copy_app	Kopisha isixhumanisi se-app
 invite_install	Faka i-app
-invite_bad	Sebenzisa isixhumanisi esifana ne-https://ghalbol.com/connect/<public_key_hex>
 copy_done	I-{label} ikopishiwe
 copy_prompt	Kopisha le {label}
 label_web	Isixhumanisi sewebhu
-label_app	Isixhumanisi se-app
 notfound_title	Ikhasi alitholakalanga — GhalBol
 notfound_h1	Ikhasi alitholakalanga
 notfound_body	Akukho lutho kuleli kheli. Isixhumanisi sesimemo sibukeka njenge-ghalbol.com/connect/… — hlola ukuthi sikopishwe ngokuphelele.

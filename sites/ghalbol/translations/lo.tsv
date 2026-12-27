@@ -51,18 +51,15 @@ linux_lead	ມັດ​ຜະລິດ x86_64. ແຕກ​ແຟ້ມ, ແລ�
 linux_download	ດາວ​ໂຫຼດມັດ Linux
 invite_kicker	ຄຳ​ເຊີນ
 invite_h1	ເຂົ້າຮ່ວມ​ໃນ GhalBol
-invite_embedded_title	ເປີດ​ພາຍ​ໃນ​ແອັ​ບອື່ນ (ເຊັ່ນ WhatsApp)
-invite_embedded_body	ບຣາວ​ເຊີ​ໃນ​ນີ້​ເປີດ GhalBol ບໍ່ໄດ້. ແຕະ​ເມ​ນູ​ແລ້ວ​ເປີດໜ້າ​ນີ້​ໃນ Chrome, ຫຼື​ສຳເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ໃນ GhalBol → ເຂົ້າຮ່ວມ.
-invite_hint	ແຕະ​ເປີດ​ໃນ GhalBol ຂ້າງ​ລຸ່ມ. ຖ້າ​ບໍ່ມີ​ຫຍັງ, ສຳເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ພາຍໃນ GhalBol (ເຂົ້າຮ່ວມ).
+invite_come_back	ກັບ​ມາ​ໜ້າ​ນີ້ ແລ້ວ​ເປີດ​ຄຳ​ເຊີນ.
+invite_again	ກັບ​ໄປ​ທີ່​ແຊັດ​ແລ້ວ​ແຕະ​ຄຳ​ເຊີນ​ອີກ​ຄັ້ງ ຫຼື​ສຳເນົາ​ລິ້ງ​ແລ້ວ​ວາງ​ໃນ GhalBol ທີ່ “ເຂົ້າຮ່ວມ”.
+invite_not_here	GhalBol ຍັງ​ໃຊ້​ໃນ​ອຸປະກອນ​ນີ້​ບໍ່​ໄດ້. ເປີດ​ຄຳ​ເຊີນ​ນີ້​ໃນ​ໂທລະສັບ Android ຫຼື​ຄອມພິວເຕີ Linux.
 invite_open	ເປີດ​ໃນ GhalBol
 copy_web	ສຳເນົາ​ລິ້ງ​ເວັບ
-copy_app	ສຳເນົາ​ລິ້ງ​ແອັບ
 invite_install	ຕິດ​ຕັ້ງ​ແອັບ
-invite_bad	ໃຊ້​ລິ້ງ​ແບບ https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} ສຳເນົາ​ແລ້ວ
 copy_prompt	ສຳເນົາ {label} ນີ້
 label_web	ລິ້ງ​ເວັບ
-label_app	ລິ້ງ​ແອັບ
 notfound_title	ບໍ່​ພົບ​ໜ້າ — GhalBol
 notfound_h1	ບໍ່​ພົບ​ໜ້າ
 notfound_body	ບໍ່ມີ​ຫຍັງ​ທີ່​ທີ່ຢູ່​ນີ້. ລິ້ງ​ເຊີນ​ເບິ່ງຄື ghalbol.com/connect/… — ກວດ​ວ່າ​ສຳເນົາ​ຄົບ.

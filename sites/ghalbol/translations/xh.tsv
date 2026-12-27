@@ -51,18 +51,15 @@ linux_lead	Ipakethe yemveliso ye-x86_64. Khupha ingobo uze uqalise i-./install.s
 linux_download	Khuphela ipakethe ye-Linux
 invite_kicker	Isimemo
 invite_h1	Joyina ku-GhalBol
-invite_embedded_title	Kuvulwe ngaphakathi kwe-app enye (umz. i-WhatsApp)
-invite_embedded_body	Le bhrawuza eyakhelwe ngaphakathi ayinakuvula i-GhalBol. Cofa uluhlu uze uvule eli phepha ku-Chrome, okanye ukope ikhonkco le-app ulifake ku-GhalBol → Joyina.
-invite_hint	Ngezantsi cofa Vula ku-GhalBol. Ukuba akukho nto yenzekayo, kopa ikhonkco le-app ulifake ku-GhalBol (Joyina).
+invite_come_back	Buyela kweli phepha uze uvule isimemo.
+invite_again	Buyela kwincoko uze ucofe isimemo kwakhona, okanye ukope ikhonkco uze ulincamathisele kwi-GhalBol phantsi ko-“Joyina”.
+invite_not_here	I-GhalBol ayikasebenzi kwesi sixhobo. Vula esi simemo kwifowuni ye-Android okanye kwikhompyutha ye-Linux.
 invite_open	Vula ku-GhalBol
 copy_web	Kopa ikhonkco lewebhu
-copy_app	Kopa ikhonkco le-app
 invite_install	Faka i-app
-invite_bad	Sebenzisa ikhonkco elifana ne-https://ghalbol.com/connect/<public_key_hex>
 copy_done	I-{label} ikotshiwe
 copy_prompt	Kopa le {label}
 label_web	Ikhonkco lewebhu
-label_app	Ikhonkco le-app
 notfound_title	Iphepha alifunyanwanga — GhalBol
 notfound_h1	Iphepha alifunyanwanga
 notfound_body	Akukho nto kule dilesi. Ikhonkco lesimemo libonakala njenge-ghalbol.com/connect/… — jonga ukuba likotshiwe ngokupheleleyo.

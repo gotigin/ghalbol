@@ -51,18 +51,15 @@ linux_lead	x86_64 production bundle. Archive chu chhuah la, ./install.sh (user t
 linux_download	Linux bundle download rawh
 invite_kicker	Sawmna
 invite_h1	GhalBol-ah tel rawh
-invite_embedded_title	App dang chhungah a hawng (entirnan WhatsApp)
-invite_embedded_body	He browser ina siam hian GhalBol a hawng thei lo. Menu kha hmet la, he phek hi Chrome-ah hawng rawh, emaw app link chu copy la, GhalBol → Tel-ah paste rawh.
-invite_hint	A hnuai ah GhalBol-ah hawng kha hmet rawh. Engmah a awm loh chuan app link chu copy la, GhalBol (Tel)-ah paste rawh.
+invite_come_back	He phek-ah hian lo kir leh la, sawmna chu hawng rawh.
+invite_again	Chat-ah kir leh la, sawmna chu hmet leh rawh, emaw link chu copy la, GhalBol-ah “Tel rawh” hnuaiah paste rawh.
+invite_not_here	GhalBol hi he device-ah hian a la kal thei lo. He sawmna hi Android phone emaw Linux computer-ah hawng rawh.
 invite_open	GhalBol-ah hawng rawh
 copy_web	Web link copy rawh
-copy_app	App link copy rawh
 invite_install	App install rawh
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ang link hmang rawh
 copy_done	{label} a copy a
 copy_prompt	He {label} hi copy rawh
 label_web	Web zawmna
-label_app	App zawmna
 notfound_title	Phek a awm lo — GhalBol
 notfound_h1	Phek a awm lo
 notfound_body	He address-ah engmah a awm lo. Invite link chu ghalbol.com/connect/… ang a ni — a kim takin copy a ni em en rawh.

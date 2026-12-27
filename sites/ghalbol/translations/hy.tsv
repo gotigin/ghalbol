@@ -51,18 +51,15 @@ linux_lead	x86_64 արտադրական փաթեթ. Հանեք արխիվը, ապ
 linux_download	Ներբեռնել Linux փաթեթը
 invite_kicker	Հրավեր
 invite_h1	Միանալ GhalBol-ում
-invite_embedded_title	Բացվել է այլ հավելվածի ներսում (օր. WhatsApp)
-invite_embedded_body	Այս ներկառուցված դիտարկիչը չի կարող բացել GhalBol-ը. Հպեք ընտրացանկին և բացեք այս էջը Chrome-ում, կամ պատճենեք հավելվածի հղումը և տեղադրեք այն GhalBol → Միանալ-ում.
-invite_hint	Հպեք ներքևի Բացել GhalBol-ում. Եթե ոչինչ չլինի, պատճենեք հավելվածի հղումը և տեղադրեք այն GhalBol-ի ներսում (Միանալ).
+invite_come_back	Վերադարձեք այս էջ և բացեք հրավերը.
+invite_again	Վերադարձեք զրույց և կրկին հպեք հրավերին, կամ պատճենեք հղումը և տեղադրեք այն GhalBol-ում՝ “Միանալ” բաժնում.
+invite_not_here	GhalBol-ը դեռ չի աշխատում այս սարքում. Բացեք այս հրավերը Android հեռախոսով կամ Linux համակարգչով.
 invite_open	Բացել GhalBol-ում
 copy_web	Պատճենել վեբ հղումը
-copy_app	Պատճենել հավելվածի հղումը
 invite_install	Տեղադրել հավելվածը
-invite_bad	Օգտագործեք https://ghalbol.com/connect/<public_key_hex> նման հղում
 copy_done	{label} պատճենվեց
 copy_prompt	Պատճենել այս {label}-ը
 label_web	Վեբ հղում
-label_app	Հավելվածի հղում
 notfound_title	Էջը չի գտնվել — GhalBol
 notfound_h1	Էջը չի գտնվել
 notfound_body	Այս հասցեում ոչինչ չկա. Հրավերի հղումը նման է ghalbol.com/connect/… — ստուգեք, որ այն ամբողջությամբ է պատճենվել.

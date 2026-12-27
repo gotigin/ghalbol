@@ -160,7 +160,7 @@ One-time: `npm i -g firebase-tools && firebase login`.
 | `/` | Home — Play Store + Linux download |
 | `/download/linux` | Links to the Linux packages on GitHub Releases, and the archive |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file when present |
-| `/connect/<public-key-hex>` | Invite handoff (`ghalbol://`, copy links) |
+| `/connect/<public-key-hex>` | Invite handoff: get the app, then open the invitation |
 | `/privacy` | Privacy (mirrors `docs/PRIVACY_POLICY.md`) |
 | `/terms` | Terms (`docs/legal/TERMS.md`) |
 | `/licences` | Open-source licences; the text file is copied from the app's resources |

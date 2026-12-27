@@ -51,18 +51,15 @@ linux_lead	x86_64 framleiðslupakki. Afþjappaðu safninu og keyrðu ./install.s
 linux_download	Sækja Linux pakkann
 invite_kicker	Boð
 invite_h1	Taktu þátt í GhalBol
-invite_embedded_title	Opnað inni í öðru forriti (t.d. WhatsApp)
-invite_embedded_body	Þessi innbyggði vafri getur ekki opnað GhalBol. Ýttu á valmyndina og opnaðu þessa síðu í Chrome, eða afritaðu forritstengilinn og límdu hann í GhalBol → Taka þátt.
-invite_hint	Ýttu á Opna í GhalBol hér fyrir neðan. Ef ekkert gerist, afritaðu forritstengilinn og límdu hann í GhalBol (Taka þátt).
+invite_come_back	Komdu aftur á þessa síðu og opnaðu boðið.
+invite_again	Farðu aftur í spjallið og ýttu aftur á boðið, eða afritaðu tengilinn og límdu hann í GhalBol undir “Tengjast”.
+invite_not_here	GhalBol virkar ekki enn á þessu tæki. Opnaðu þetta boð í Android-síma eða Linux-tölvu.
 invite_open	Opna í GhalBol
 copy_web	Afrita vefstengil
-copy_app	Afrita forritstengil
 invite_install	Setja upp forritið
-invite_bad	Notaðu tengil eins og https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} afritað
 copy_prompt	Afrita þetta {label}
 label_web	Vefstengill
-label_app	Forritstengill
 notfound_title	Síða fannst ekki — GhalBol
 notfound_h1	Síða fannst ekki
 notfound_body	Ekkert er á þessu vistfangi. Boðstengill lítur út eins og ghalbol.com/connect/… — athugaðu að hann hafi verið afritaður í heild.

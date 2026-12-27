@@ -51,18 +51,15 @@ linux_lead	حزمة إنتاج x86_64. فك الأرشيف، ثم شغّل ./ins
 linux_download	نزّل حزمة Linux
 invite_kicker	دعوة
 invite_h1	انضم على GhalBol
-invite_embedded_title	فُتح داخل تطبيق آخر (مثل WhatsApp)
-invite_embedded_body	هذا المتصفح المدمج لا يستطيع فتح GhalBol. المس القائمة وافتح هذه الصفحة في Chrome، أو انسخ رابط التطبيق والصقه في GhalBol → انضمام.
-invite_hint	المس «فتح في GhalBol» أدناه. إن لم يحدث شيء، انسخ رابط التطبيق والصقه في GhalBol (انضمام).
+invite_come_back	عد إلى هذه الصفحة وافتح الدعوة.
+invite_again	عد إلى المحادثة والمس الدعوة مرة أخرى، أو انسخ الرابط والصقه في GhalBol ضمن “انضمام”.
+invite_not_here	لا يعمل GhalBol على هذا الجهاز بعد. افتح هذه الدعوة على هاتف Android أو حاسوب Linux.
 invite_open	افتح في GhalBol
 copy_web	انسخ رابط الويب
-copy_app	انسخ رابط التطبيق
 invite_install	ثبّت التطبيق
-invite_bad	استخدم رابطًا مثل https://ghalbol.com/connect/<public_key_hex>
 copy_done	تم نسخ {label}
 copy_prompt	انسخ {label} هذا
 label_web	رابط الويب
-label_app	رابط التطبيق
 notfound_title	الصفحة غير موجودة — GhalBol
 notfound_h1	الصفحة غير موجودة
 notfound_body	لا شيء في هذا العنوان. رابط الدعوة يبدو هكذا: ghalbol.com/connect/… — تأكد أنه نُسخ كاملاً.

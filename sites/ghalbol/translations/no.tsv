@@ -51,18 +51,15 @@ linux_lead	Produksjonspakke for x86_64. Pakk ut arkivet, og kjør deretter ./ins
 linux_download	Last ned Linux-pakken
 invite_kicker	Invitasjon
 invite_h1	Bli med på GhalBol
-invite_embedded_title	Åpnet inni en annen app (f.eks. WhatsApp)
-invite_embedded_body	Denne innebygde nettleseren kan ikke åpne GhalBol. Trykk på menyen og åpne siden i Chrome, eller kopier applenken og lim den inn i GhalBol → Bli med.
-invite_hint	Trykk på Åpne i GhalBol nedenfor. Skjer det ingenting, kopier applenken og lim den inn i GhalBol (Bli med).
+invite_come_back	Kom tilbake til denne siden og åpne invitasjonen.
+invite_again	Gå tilbake til chatten og trykk på invitasjonen igjen, eller kopier lenken og lim den inn i GhalBol under “Bli med”.
+invite_not_here	GhalBol fungerer ikke på denne enheten ennå. Åpne denne invitasjonen på en Android-telefon eller en Linux-datamaskin.
 invite_open	Åpne i GhalBol
 copy_web	Kopier nettlenke
-copy_app	Kopier applenke
 invite_install	Installer appen
-invite_bad	Bruk en lenke som https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} kopiert
 copy_prompt	Kopier denne {label}
 label_web	Nettlenke
-label_app	Applenke
 notfound_title	Siden ble ikke funnet — GhalBol
 notfound_h1	Siden ble ikke funnet
 notfound_body	Det er ingenting på denne adressen. En invitasjonslenke ser slik ut: ghalbol.com/connect/… — sjekk at den ble kopiert hel.

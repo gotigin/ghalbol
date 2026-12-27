@@ -51,18 +51,15 @@ linux_lead	x86_64 ޕްރޮޑަކްޝަން ބަންޑަލް. އާކައިވް ނ
 linux_download	Linux ބަންޑަލް ޑައުންލޯޑްކުރާ
 invite_kicker	އިންވައިޓް
 invite_h1	GhalBol ގައި ގުޅޭ
-invite_embedded_title	އެހެން އެޕްއެއްގެ ތެރޭގައި ހުޅުވިފައި (މިސާލަކަށް WhatsApp)
-invite_embedded_body	މި ތެރޭގެ ބްރައުޒަރުން GhalBol ހުޅުވެވޭކަށް ނުވޭ. މެނޫ ފިއްތާ މި ސަފްޙާ Chrome ގައި ހުޅުވާ، ނުވަތަ އެޕް ލިންކު ކޮޕީކުރާ GhalBol → ގުޅުމުގައި ޕޭސްޓްކުރާ.
-invite_hint	ތިރީގައި GhalBol ގައި ހުޅުވާ ފިއްތާ. ކޮންމެވެސް އެއްޗެއް ނުވެއްޖެނަމަ އެޕް ލިންކު ކޮޕީކުރާ GhalBol (ގުޅުން) ގެ ތެރޭގައި ޕޭސްޓްކުރާ.
+invite_come_back	މި ސަފްޙާއަށް އެނބުރި އައިސް އިންވައިޓް ހުޅުވާ.
+invite_again	ޗެޓަށް އެނބުރި ގޮސް އިންވައިޓަށް އަލުން ފިއްތާ، ނުވަތަ ލިންކު ކޮޕީކޮށް GhalBol ގެ “ގުޅޭ” ގައި ޕޭސްޓްކުރާ.
+invite_not_here	GhalBol އަދި މި ޑިވައިސްގައި ނުހިނގާ. މި އިންވައިޓް Android ފޯނެއްގައި ނުވަތަ Linux ކޮމްޕިއުޓަރެއްގައި ހުޅުވާ.
 invite_open	GhalBol ގައި ހުޅުވާ
 copy_web	ވެބް ލިންކު ކޮޕީކުރާ
-copy_app	އެޕް ލިންކު ކޮޕީކުރާ
 invite_install	އެޕް އިންސްޓޯލްކުރާ
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ފަދަ ލިންކެއް ބޭނުންކުރާ
 copy_done	{label} ކޮޕީވިއްޖެ
 copy_prompt	މި {label} ކޮޕީކުރާ
 label_web	ވެބް ލިންކު
-label_app	އެޕް ލިންކު
 notfound_title	ސަފްޙާ ނުފެނުނީ — GhalBol
 notfound_h1	ސަފްޙާ ނުފެނުނީ
 notfound_body	މި އެޑްރެސްގައި އެއްޗެއް ނެތް. އިންވައިޓް ލިންކު ފެންނަނީ ghalbol.com/connect/… ފަދަ — ފުރިހަމައަށް ކޮޕީވިފައިވާތޯ ބައްލަވާ.

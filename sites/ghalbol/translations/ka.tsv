@@ -51,18 +51,15 @@ linux_lead	x86_64 საწარმოო პაკეტი. ამოიღ�
 linux_download	ჩამოტვირთეთ Linux პაკეტი
 invite_kicker	მოწვევა
 invite_h1	შემოუერთდით GhalBol-ს
-invite_embedded_title	გაიხსნა სხვა აპის შიგნით (მაგ. WhatsApp)
-invite_embedded_body	ამ ჩაშენებულ ბრაუზერს არ შეუძლია GhalBol-ის გახსნა. შეეხეთ მენიუს და გახსენით ეს გვერდი Chrome-ში, ან დააკოპირეთ აპის ბმული და ჩასვით GhalBol → შეერთებაში.
-invite_hint	შეეხეთ ქვემოთ GhalBol-ში გახსნას. თუ არაფერი მოხდება, დააკოპირეთ აპის ბმული და ჩასვით GhalBol-ის შიგნით (შეერთება).
+invite_come_back	დაბრუნდით ამ გვერდზე და გახსენით მოწვევა.
+invite_again	დაბრუნდით ჩატში და კვლავ შეეხეთ მოწვევას, ან დააკოპირეთ ბმული და ჩასვით GhalBol-ში, განყოფილებაში “შეერთება”.
+invite_not_here	GhalBol ამ მოწყობილობაზე ჯერ არ მუშაობს. გახსენით ეს მოწვევა Android ტელეფონზე ან Linux კომპიუტერზე.
 invite_open	გახსენით GhalBol-ში
 copy_web	დააკოპირეთ ვებ ბმული
-copy_app	დააკოპირეთ აპის ბმული
 invite_install	დააყენეთ აპი
-invite_bad	გამოიყენეთ ბმული, როგორიცაა https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} დაკოპირდა
 copy_prompt	დააკოპირეთ ეს {label}
 label_web	ვებ ბმული
-label_app	აპის ბმული
 notfound_title	გვერდი ვერ მოიძებნა — GhalBol
 notfound_h1	გვერდი ვერ მოიძებნა
 notfound_body	ამ მისამართზე არაფერია. მოწვევის ბმული ჰგავს ghalbol.com/connect/… — შეამოწმეთ, რომ სრულად დაკოპირდა.

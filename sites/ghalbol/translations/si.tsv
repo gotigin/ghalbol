@@ -51,18 +51,15 @@ linux_lead	x86_64 නිෂ්පාදන බණ්ඩලය. සංරක්�
 linux_download	Linux බණ්ඩලය බාගන්න
 invite_kicker	ආරාධනාව
 invite_h1	GhalBol වෙත එක්වන්න
-invite_embedded_title	වෙනත් යෙදුමක් ඇතුළත විවෘත විය (උදාහරණ WhatsApp)
-invite_embedded_body	මෙම ඇතුළත් බ්‍රව්සරයට GhalBol විවෘත කළ නොහැක. මෙනුව තට්ටු කර මෙම පිටුව Chrome හි විවෘත කරන්න, නැතහොත් යෙදුම් සබැඳිය පිටපත් කර GhalBol → එක්වන්න තුළ අලවන්න.
-invite_hint	පහළ GhalBol හි විවෘත කරන්න තට්ටු කරන්න. කිසිවක් නොවුණොත් යෙදුම් සබැඳිය පිටපත් කර GhalBol (එක්වන්න) තුළ අලවන්න.
+invite_come_back	මෙම පිටුවට ආපසු පැමිණ ආරාධනාව විවෘත කරන්න.
+invite_again	කතාබහට ආපසු ගොස් ආරාධනාව නැවත තට්ටු කරන්න, නැතහොත් සබැඳිය පිටපත් කර GhalBol හි “සම්බන්ධ වන්න” තුළ අලවන්න.
+invite_not_here	GhalBol තවම මෙම උපාංගයේ ක්‍රියා නොකරයි. මෙම ආරාධනාව Android දුරකථනයක හෝ Linux පරිගණකයක විවෘත කරන්න.
 invite_open	GhalBol හි විවෘත කරන්න
 copy_web	වෙබ් සබැඳිය පිටපත් කරන්න
-copy_app	යෙදුම් සබැඳිය පිටපත් කරන්න
 invite_install	යෙදුම ස්ථාපනය කරන්න
-invite_bad	https://ghalbol.com/connect/<public_key_hex> වැනි සබැඳියක් භාවිත කරන්න
 copy_done	{label} පිටපත් විය
 copy_prompt	මෙම {label} පිටපත් කරන්න
 label_web	වෙබ් සබැඳිය
-label_app	යෙදුම් සබැඳිය
 notfound_title	පිටුව හමු නොවීය — GhalBol
 notfound_h1	පිටුව හමු නොවීය
 notfound_body	මෙම ලිපිනයේ කිසිවක් නැත. ආරාධනා සබැඳිය ghalbol.com/connect/… මෙන් පෙනේ — සම්පූර්ණයෙන් පිටපත් වූයේ දැයි බලන්න.
