@@ -149,7 +149,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
 | `ghalbol/drafts-{key id}.sealed` | Text written and not sent yet, by chat (`drafts.rs`). Not in a copy of the account. Removed when there is none |
 | `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
-| `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |
+| `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, whether the invitation carries it, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |
 
 ### Encrypted storage
 

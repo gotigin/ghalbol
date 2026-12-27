@@ -17,18 +17,27 @@ const FOR_OTHERS: u32 = 1024;
 const FILE_NAME: &str = "GhalBol-QR.png";
 
 impl App {
-    /// The https link of the own invitation, with the name chosen for it.
+    /// The https link of the own invitation, with the display name unless it was taken out.
     fn own_invitation(&self) -> Result<String, String> {
         let session = self.session.as_ref().ok_or("Unlock first")?;
-        let alias = host::local_display_name(&self.namespace);
-        let alias = (!alias.is_empty()).then_some(alias.as_str());
-        host::invite_links(&session.identity_wire, alias).map(|(https, _)| https)
+        let name = host::name_in_invitation(&self.namespace);
+        host::invite_links(&session.identity_wire, name.as_deref()).map(|(https, _)| https)
     }
 
     pub(crate) fn open_invite_page(&mut self, cx: &mut Cx) {
-        let link = self.own_invitation().unwrap_or_default();
         let action = i18n::tr(if cfg!(target_os = "android") { "share" } else { "copy_link" });
         self.show_sheet(cx, PAGE, &i18n::tr("your_qr_invitation"), String::new(), &action);
+        self.show_invite_buttons(cx);
+        self.show_own_invitation(cx);
+    }
+
+    /// Link, picture and the switch for the name, as they are now.
+    fn show_own_invitation(&mut self, cx: &mut Cx) {
+        let link = self.own_invitation().unwrap_or_default();
+        let name = host::local_display_name(&self.namespace);
+        let switch = self.ui.check_box(cx, ids!(invite_name_switch));
+        switch.set_text(&format!("{}: {name}", i18n::tr("display_name_title")));
+        switch.set_active(cx, host::name_in_invitation(&self.namespace).is_some(), Animate::No);
         self.paste = link.clone();
         self.ui.text_input(cx, ids!(paste_input)).set_text(cx, &link);
         if let Some(png) = qr_png(&link, ON_PAGE) {
@@ -67,7 +76,9 @@ impl App {
     /// Android has a share menu, a computer has not.
     pub(crate) fn show_invite_buttons(&self, cx: &mut Cx) {
         let android = cfg!(target_os = "android");
+        let has_name = self.session.is_some() && !host::local_display_name(&self.namespace).is_empty();
         for (id, show) in [
+            (ids!(invite_name_box), has_name),
             (ids!(invite_share_button), android),
             (ids!(qr_link_button), android),
             (ids!(qr_copy_button), !android),
@@ -97,6 +108,11 @@ impl App {
                 Err(e) => i18n::shown_error(&e),
             };
             self.pane_note(cx, ids!(invite_note_lbl), &note);
+        }
+        if let Some(with) = self.ui.check_box(cx, ids!(invite_name_switch)).changed(actions) {
+            let kept = host::set_name_in_invitation(&self.namespace, with);
+            self.show_own_invitation(cx);
+            self.show_invite_result(cx, kept.map(|()| String::new()));
         }
         #[cfg(target_os = "android")]
         {

@@ -2086,6 +2086,13 @@ script_mod! {
                                         height: 280
                                     }
                                 }
+                                // Only for people who gave themselves a name.
+                                invite_name_box := View{
+                                    visible: false
+                                    width: Fill
+                                    height: Fit
+                                    invite_name_switch := Switch{ text: "" }
+                                }
                                 ActionStack{
                                     qr_link_button := StackSecondaryBtn{ text: "Copy link" visible: false }
                                     qr_copy_button := StackSecondaryBtn{ text: "Copy QR picture" visible: false }

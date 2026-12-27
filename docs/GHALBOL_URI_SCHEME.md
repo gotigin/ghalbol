@@ -12,7 +12,7 @@
 
 Coordination server URL is configured per device (env / native preferences), not in the invite URI.
 
-**Wire map (v3):** `ghalbol.share: "ghalbol_connect_v1"`, `format_version: 3`, `identity_wire` (full wire), optional `global_alias` (peer-chosen display name on the wire; not unique).
+**Wire map (v3):** `ghalbol.share: "ghalbol_connect_v1"`, `format_version: 3`, `identity_wire` (full wire), optional `global_alias` (peer-chosen display name on the wire; not unique). The person can leave it out on the Invite page.
 
 **Wire map (v2):** `format_version: 2`, `public_key_hex` holds the identity wire; optional `peer_alias`.
 

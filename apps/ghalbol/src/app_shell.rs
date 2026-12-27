@@ -1665,6 +1665,7 @@ impl App {
             ids!(google_switch),
             ids!(file_switch),
             ids!(messages_switch),
+            ids!(invite_name_switch),
         ] {
             let switch = self.ui.check_box(cx, id);
             let on = switch.active(cx);
