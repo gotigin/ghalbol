@@ -45,6 +45,7 @@ impl App {
             (ids!(roster_title_row), !(self.cramped && searching)),
             (ids!(roster_actions), !(self.cramped && searching)),
             (ids!(sheet_back_row), !self.cramped),
+            (ids!(send_files_strip), !self.cramped && self.files_to_send.as_ref().is_some_and(|f| f.are_several())),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);
         }
@@ -58,7 +59,7 @@ impl App {
     /// above the keyboard it would be a strip of nothing.
     pub(crate) fn keep_edge_free(&mut self, cx: &mut Cx) {
         let edge = (cx.display_context.safe_area_insets.bottom - self.keyboard_height).max(0.0);
-        for (page, more) in [(ids!(identity_view), 0.0), (ids!(hub_view), 0.0), (ids!(sheet_view), SHEET_BOTTOM)] {
+        for (page, more) in [(ids!(identity_view), 0.0), (ids!(hub_view), 0.0), (ids!(send_files_view), 0.0), (ids!(sheet_view), SHEET_BOTTOM)] {
             if let Some(mut page) = self.ui.view(cx, page).borrow_mut() {
                 page.layout.padding.bottom = edge + more;
             }
@@ -116,7 +117,7 @@ impl App {
     /// The screens were set anew (the phone turned): an empty field shows its hint as dark as text
     /// until its animator, which still holds the state, plays it again.
     pub(crate) fn show_hints_again(&mut self, cx: &mut Cx) {
-        let others: [&[LiveId]; 2] = [ids!(search_input), ids!(composer)];
+        let others: [&[LiveId]; 3] = [ids!(search_input), ids!(composer), ids!(send_files_caption)];
         for id in FIELDS.iter().map(|(field, _)| *field).chain(others) {
             let field = self.ui.text_input(cx, id);
             let Some(mut field) = field.borrow_mut() else { continue };

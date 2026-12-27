@@ -586,6 +586,7 @@ mod tests {
             direct: false,
             small_b64: String::new(),
             text: String::new(),
+            caption: "three letters".into(),
         };
         for env in [
             build_text_envelope(&a, "m1", &to, "hi", None, 900, 1_000).unwrap(),

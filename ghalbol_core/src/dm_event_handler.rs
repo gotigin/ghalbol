@@ -229,6 +229,7 @@ pub fn persist_inbound_attachment_offer_on_wire(
     from_peer_id: &str,
     message_id: &str,
     file_name: &str,
+    caption: &str,
     mime_type: &str,
     size_bytes: u64,
     proof: Option<&Proof>,
@@ -237,14 +238,13 @@ pub fn persist_inbound_attachment_offer_on_wire(
     received_at_ms: i64,
     local_path: Option<&str>,
 ) -> bool {
-    let preview = crate::attach_v1::attachment_preview(file_name);
     let mut ev = serde_json::json!({
         "kind": "dm_message",
         "from": from_peer_id,
         "id": message_id,
         "msg_kind": "attachment_offer",
-        "text": preview,
         "file_name": file_name,
+        "caption": caption,
         "mime_type": mime_type,
         "size_bytes": size_bytes,
         "proof": proof.map(Proof::to_json),
@@ -463,8 +463,11 @@ fn newest_message(ns: &str, conv_key: &str) -> Result<Option<(String, Option<i64
     let view = crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1))
         .map_err(|e| e.to_string())?;
     Ok(view.lines.into_iter().next().map(|l| {
-        let text = match l.line.msg_kind.as_str() {
-            crate::chat_about::DELETED => crate::chat_about::DELETED_TEXT.to_string(),
+        let text = match (l.line.msg_kind.as_str(), &l.line.file_name) {
+            (crate::chat_about::DELETED, _) => crate::chat_about::DELETED_TEXT.to_string(),
+            (_, Some(name)) => {
+                crate::attach_v1::attachment_line(name, l.line.caption.as_deref().unwrap_or_default())
+            }
             _ => l.line.text,
         };
         (text, l.line.created_at_ms)
@@ -649,6 +652,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         duration_ms: None,
         audio_path: None,
         file_name: None,
+        caption: None,
         mime_type: None,
         size_bytes: None,
         local_path: None,
@@ -848,6 +852,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         duration_ms,
         audio_path: Some(audio_path.to_string()),
         file_name: None,
+        caption: None,
         mime_type: Some("audio/opus".to_string()),
         size_bytes: None,
         local_path: Some(audio_path.to_string()),
@@ -941,12 +946,11 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
     if poll_replay {
         skip_unread = true;
     }
-    let preview = ev
-        .get("text")
+    let caption = ev
+        .get("caption")
         .and_then(|v| v.as_str())
-        .filter(|s| !s.trim().is_empty())
-        .map(str::to_string)
-        .unwrap_or_else(|| crate::attach_v1::attachment_preview(file_name));
+        .filter(|s| !s.is_empty() && s.len() <= crate::attach_v1::MAX_CAPTION_BYTES);
+    let preview = crate::attach_v1::attachment_line(file_name, caption.unwrap_or_default());
     let mut changed = false;
     if is_valid_public_key_hex(&sender_pk) {
         if find_by_public_key(ns, &sender_pk).ok().flatten().is_none() {
@@ -1003,7 +1007,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
     };
     let line = StoredChatLine {
         local_id: format!("bg-{created_at_ms}-{}", from_key.len()),
-        text: preview,
+        text: crate::attach_v1::attachment_preview(file_name),
         outgoing: false,
         from: Some(line_from.clone()),
         message_id: Some(msg_id.to_string()),
@@ -1020,6 +1024,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
         duration_ms: None,
         audio_path: None,
         file_name: Some(file_name.to_string()),
+        caption: caption.map(str::to_string),
         mime_type: Some(mime_type.to_string()),
         size_bytes,
         local_path: ev
@@ -1459,6 +1464,7 @@ pub(crate) mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -1593,6 +1599,7 @@ pub(crate) mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -1663,6 +1670,7 @@ pub(crate) mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -1736,6 +1744,7 @@ pub(crate) mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -1797,6 +1806,7 @@ pub(crate) mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -1888,6 +1898,7 @@ pub(crate) mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,

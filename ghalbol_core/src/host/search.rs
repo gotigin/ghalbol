@@ -45,11 +45,13 @@ pub fn search_messages(app_namespace: &str, query: &str, limit: usize) -> Result
             let Some(message_id) = line.message_id.as_ref().filter(|_| has_own_words(&line.msg_kind)) else {
                 continue;
             };
-            if let Some(at) = place_of(&line.text, &words) {
+            // A photo's caption, or else the name of its file.
+            let texts = [line.caption.as_deref().unwrap_or_default(), line.text.as_str()];
+            if let Some((text, at)) = texts.into_iter().find_map(|t| Some((t, place_of(t, &words)?))) {
                 found.push(FoundMessage {
                     public_key_hex: contact.public_key_hex.clone(),
                     message_id: message_id.clone(),
-                    text: snippet(&line.text, at),
+                    text: snippet(text, at),
                     outgoing: line.outgoing,
                     at_ms: line.created_at_ms.unwrap_or(0),
                 });
@@ -61,7 +63,7 @@ pub fn search_messages(app_namespace: &str, query: &str, limit: usize) -> Result
     Ok(found)
 }
 
-/// Text that a person wrote, or the name of a file.
+/// Text that a person wrote, or a file with its caption.
 fn has_own_words(kind: &str) -> bool {
     matches!(kind, "" | "text" | "attachment_offer")
 }

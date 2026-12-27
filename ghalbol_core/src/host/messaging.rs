@@ -2,6 +2,7 @@
 
 use serde_json::{json, Value};
 
+pub use crate::attach_v1::MAX_CAPTION_BYTES;
 pub use crate::chat_about::{Question, Quote, Version};
 pub use crate::file_transfer::{Action as FileAction, Standing as FileStanding};
 use crate::chat_about::{About, AboutKind};
@@ -69,11 +70,15 @@ fn validate_outbound_attachment_path(file_path: &str) -> Result<String, String> 
     Ok(path.to_string())
 }
 
-pub fn send_attachment(peer_public_key_hex: &str, file_path: &str) -> Result<(), String> {
+/// Send a file with the text below it, empty for none.
+pub fn send_attachment(peer_public_key_hex: &str, file_path: &str, caption: &str) -> Result<(), String> {
     let peer = require_contact_pk(peer_public_key_hex)?;
     let path = validate_outbound_attachment_path(file_path)?;
     note_outbound_trust(&peer)?;
-    let cfg = json!({ "file_path": path });
+    if caption.trim().len() > MAX_CAPTION_BYTES {
+        return Err("attachment caption too long".into());
+    }
+    let cfg = json!({ "file_path": path, "caption": caption });
     json_error(
         &p2p_runtime::p2p_send_attachment(&peer, &cfg),
         "could not send attachment",
@@ -92,18 +97,28 @@ pub fn file_standings(app_namespace: &str) -> std::collections::HashMap<String, 
     crate::file_transfer::standings(app_namespace)
 }
 
-/// Android: send a file picked as a `content://` URI. It is copied into app storage first, because
-/// the picker gives access to it only for now, and because the transcript keeps the sender's local
-/// path for **Open**.
+/// Name and size of a file that [`send_attachment`] could send, or `None` when it is gone.
+pub fn file_to_send(path: &str) -> Option<(String, u64)> {
+    let name = std::path::Path::new(path).file_name()?.to_string_lossy().into_owned();
+    Some((name, crate::local_media::len(&crate::local_media::active_config(), path)?))
+}
+
+/// Android: keep a file picked as a `content://` URI, encrypted, in app storage, and give its path
+/// for [`send_attachment`]. The picker gives access to it only for now, and the transcript keeps
+/// the sender's local path for **Open**.
 #[cfg(target_os = "android")]
-pub fn send_picked_attachment(
-    app_namespace: &str,
-    peer_public_key_hex: &str,
-    picked: &str,
-) -> Result<(), String> {
+pub fn keep_picked_file(app_namespace: &str, picked: &str) -> Result<String, String> {
     let (name, _, mut file) = crate::incoming_call_android::open_content_uri(picked)?;
     let path = crate::attach_v1::stage_picked_file(app_namespace, &name, &mut file)?;
-    send_attachment(peer_public_key_hex, &path.display().to_string())
+    Ok(path.display().to_string())
+}
+
+/// Remove a file kept by [`keep_picked_file`] that is not sent after all.
+#[cfg(target_os = "android")]
+pub fn drop_picked_file(app_namespace: &str, path: &str) {
+    if let Err(e) = crate::attach_v1::drop_staged_file(app_namespace, path) {
+        log_warning("Files", &format!("a file that was not sent is still kept: {e}"));
+    }
 }
 
 pub fn delivery_summary() -> String {
@@ -262,7 +277,7 @@ pub fn resend_failed(peer_public_key_hex: &str, old_message_id: &str) -> Result<
             .map(str::trim)
             .filter(|s| !s.is_empty())
             .ok_or_else(|| "attachment file missing for resend".to_string())?;
-        return send_attachment(&peer, path);
+        return send_attachment(&peer, path, line.caption.as_deref().unwrap_or_default());
     }
     Err(format!("cannot resend msg_kind={kind}"))
 }
@@ -453,6 +468,8 @@ pub struct ChatLine {
     pub audio_path: String,
     pub local_path: String,
     pub message_id: String,
+    /// What was written below a photo or file.
+    pub caption: String,
     /// Attachment size when known (offer / downloaded), else 0.
     pub size_bytes: u64,
     /// Quoted message, when this one answers another.
@@ -628,6 +645,7 @@ pub fn load_transcript_until(
                     .and_then(|x| x.as_str())
                     .unwrap_or("")
                     .to_string(),
+                caption: text_of(&line, "caption"),
                 size_bytes: line.get("size_bytes").and_then(|x| x.as_u64()).unwrap_or(0),
                 at_ms: line.get("created_at_ms").and_then(|x| x.as_i64()).unwrap_or(0),
                 unsigned: line.get("unsigned").and_then(|x| x.as_bool()) == Some(true),

@@ -23,6 +23,8 @@ pub const MAX_FILE_SIZE_BYTES: u64 = 100 * 1024 * 1024;
 /// Sealed inner JSON budget for delivery + LAN DM (matches voice).
 pub const ATTACH_MAX_SEALED_INNER_BYTES: usize = 3 * 1024 * 1024;
 pub const ATTACH_MSG_VERSION: u32 = 2;
+/// Longest text below a photo or file.
+pub const MAX_CAPTION_BYTES: usize = 4 * 1024;
 pub const CHUNK_SIZE_BYTES: usize = 64 * 1024;
 /// As long as a message waits in the mailbox: whoever comes back after weeks still gets the file.
 pub const DEFAULT_TTL_MS: i64 = 30 * 24 * 60 * 60 * 1_000;
@@ -62,7 +64,6 @@ pub struct AttachmentOfferMeta {
 pub struct StagedAttachment {
     pub blob_id: String,
     pub offer_json: Value,
-    pub preview: String,
     pub file_name: String,
     pub mime_type: String,
     pub size_plaintext: u64,
@@ -170,6 +171,14 @@ pub fn attachment_preview(file_name: &str) -> String {
     format!("📎 {}", file_name.trim().if_empty("file"))
 }
 
+/// A file in one line, such as in the chat list: what was written below it, else its name.
+pub(crate) fn attachment_line(file_name: &str, caption: &str) -> String {
+    match caption.trim() {
+        "" => attachment_preview(file_name),
+        caption => format!("📎 {}", caption.replace('\n', " ")),
+    }
+}
+
 trait IfEmpty {
     fn if_empty<'a>(&'a self, fallback: &'a str) -> &'a str;
 }
@@ -196,7 +205,7 @@ fn attach_root(app_namespace: &str) -> Result<PathBuf, String> {
 }
 
 /// Keep a picked file, encrypted, as `{attach}/outgoing/{unique}/{name}` so the file keeps its name.
-#[cfg(target_os = "android")]
+#[cfg(any(test, target_os = "android"))]
 pub fn stage_picked_file(
     app_namespace: &str,
     name: &str,
@@ -209,6 +218,15 @@ pub fn stage_picked_file(
     let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
     crate::local_media::write_from(&cfg, &p, content).map_err(|e| format!("attach copy: {e}"))?;
     Ok(p)
+}
+
+/// Remove what [`stage_picked_file`] kept. Any other path is left alone.
+#[cfg(any(test, target_os = "android"))]
+pub fn drop_staged_file(app_namespace: &str, path: &str) -> Result<(), String> {
+    if !Path::new(path).starts_with(attach_root(app_namespace)?.join("outgoing")) {
+        return Ok(());
+    }
+    crate::local_media::remove(&crate::app_paths::storage_config_for_namespace(app_namespace), path)
 }
 
 fn downloads_root(app_namespace: &str) -> Result<PathBuf, String> {
@@ -238,6 +256,9 @@ pub struct AttachmentInner {
     /// What versions that do not know such offers show instead.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub text: String,
+    /// What the sender wrote below it.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub caption: String,
 }
 
 impl AttachmentInner {
@@ -253,12 +274,19 @@ impl AttachmentInner {
             direct: true,
             small_b64: String::new(),
             text: attachment_preview(file_name),
+            caption: String::new(),
         }
     }
 
     /// The same message for someone who has the file already.
     pub(crate) fn without_content(&self) -> Self {
         Self::offer(&self.file_name, &self.mime_type, self.size_plaintext, &self.sha256_plaintext)
+            .with_caption(&self.caption)
+    }
+
+    pub(crate) fn with_caption(mut self, caption: &str) -> Self {
+        self.caption = caption.to_string();
+        self
     }
 
     pub(crate) fn with_small_copy(mut self, jpeg: Option<&[u8]>) -> Self {
@@ -300,6 +328,9 @@ impl AttachmentInner {
         if self.file_name.chars().count() > 512 {
             return Err("attachment file_name too long".to_string());
         }
+        if self.caption.len() > MAX_CAPTION_BYTES {
+            return Err("attachment caption too long".to_string());
+        }
         if self.sha256_plaintext.trim().is_empty() {
             return Err("attachment sha256_plaintext empty".to_string());
         }
@@ -312,6 +343,7 @@ impl AttachmentInner {
             name: &self.file_name,
             mime: &self.mime_type,
             size: self.size_plaintext,
+            caption: &self.caption,
         }
     }
 
@@ -420,6 +452,7 @@ pub fn pack_attachment_for_mailbox(
         direct: false,
         small_b64: String::new(),
         text: String::new(),
+        caption: String::new(),
     };
     let _ = inner.to_json_bytes()?;
     Ok(inner)
@@ -427,7 +460,8 @@ pub fn pack_attachment_for_mailbox(
 
 /// Whether a file of `len` bytes goes from device to device instead of through the mailbox.
 pub(crate) fn is_large(len: u64) -> bool {
-    len > ATTACH_MAX_SEALED_INNER_BYTES as u64 * 3 / 4
+    // In base64, with room for the caption and the other fields.
+    len > (ATTACH_MAX_SEALED_INNER_BYTES - 16 * 1024) as u64 * 3 / 4
 }
 
 /// Where a received file is kept, as in the transcript.
@@ -529,7 +563,6 @@ pub fn stage_file_for_offer(
     }
     Ok(StagedAttachment {
         blob_id: blob_id.to_string(),
-        preview: attachment_preview(&clean_name),
         file_name: clean_name,
         mime_type: clean_mime,
         size_plaintext: len,
@@ -904,6 +937,26 @@ mod tests {
     }
 
     #[test]
+    fn a_picked_file_is_kept_until_it_is_dropped() {
+        let _serial = crate::app_paths::test_storage_isolation_lock().lock().unwrap_or_else(|e| e.into_inner());
+        let td = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "dev.picked";
+        let cfg = crate::app_paths::storage_config_for_namespace(ns);
+        let there = |path: &str| crate::local_media::len(&cfg, path).is_some();
+        let picked = stage_picked_file(ns, "tea.jpg", &mut b"picture".as_slice()).unwrap();
+        let picked = picked.to_str().unwrap();
+        let arrived = downloads_root(ns).unwrap().join("m1-tea.jpg");
+        crate::local_media::write(&cfg, &arrived, b"theirs").unwrap();
+        let arrived = arrived.to_str().unwrap();
+        assert!(there(picked));
+        drop_staged_file(ns, picked).unwrap();
+        drop_staged_file(ns, arrived).unwrap();
+        assert_eq!((there(picked), there(arrived)), (false, true));
+        crate::app_paths::clear_test_data_directory();
+    }
+
+    #[test]
     fn encrypt_decrypt_roundtrip_and_hash_verify() {
         let key = [9u8; 32];
         let plain = b"hello attachment";
@@ -949,6 +1002,7 @@ mod tests {
             direct: false,
             small_b64: String::new(),
             text: String::new(),
+            caption: String::new(),
         };
         assert!(inner.validate().is_err());
         inner.size_plaintext = 1;
@@ -987,6 +1041,7 @@ mod tests {
             direct: false,
             small_b64: String::new(),
             text: String::new(),
+            caption: String::new(),
         };
         assert!(inner.validate().is_err());
     }

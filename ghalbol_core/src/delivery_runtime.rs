@@ -877,6 +877,7 @@ pub(crate) fn keep_attachment(
         "",
         message_id,
         &inner.file_name,
+        &inner.caption,
         &inner.mime_type,
         inner.size_plaintext,
         proof,
@@ -893,7 +894,7 @@ pub(crate) fn keep_attachment(
             sender_wire,
             message_id,
             "attachment_offer",
-            Some(crate::attach_v1::attachment_preview(&inner.file_name)),
+            Some(crate::attach_v1::attachment_line(&inner.file_name, &inner.caption)),
             None,
             created,
             Some(now),
@@ -1053,6 +1054,7 @@ pub(crate) fn append_outbound_transcript(
         duration_ms: None,
         audio_path: None,
         file_name: None,
+        caption: None,
         mime_type: None,
         size_bytes: None,
         local_path: None,
@@ -1109,6 +1111,7 @@ pub(crate) fn append_outbound_voice_transcript(
         duration_ms: Some(duration_ms),
         audio_path: audio_path.clone(),
         file_name: None,
+        caption: None,
         mime_type: Some("audio/opus".to_string()),
         size_bytes: Some(opus_blob.len() as u64),
         local_path: audio_path,
@@ -1606,7 +1609,8 @@ pub fn delivery_outbox_upkeep() {
                             file_name,
                             mime,
                         ),
-                    };
+                    }
+                    .map(|inner| inner.with_caption(row.caption.as_deref().unwrap_or_default()));
                     match packed {
                         Ok(inner) => {
                             spawn_delivery_attachment_upload(

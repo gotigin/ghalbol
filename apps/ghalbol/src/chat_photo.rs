@@ -17,6 +17,14 @@ use crate::chat_helpers::rgba_to_bgra_texture;
 script_mod! {
     use mod.prelude.widgets.*
 
+    mod.widgets.PhotoWordsBase = #(PhotoWords::register_widget(vm))
+
+    mod.widgets.PhotoWords = set_type_default() do mod.widgets.PhotoWordsBase{
+        ..mod.widgets.Label
+        width: Fit
+        height: Fit
+    }
+
     mod.widgets.ChatPhotoBase = #(ChatPhoto::register_widget(vm))
 
     mod.widgets.ChatPhoto = set_type_default() do mod.widgets.ChatPhotoBase{
@@ -24,15 +32,18 @@ script_mod! {
         height: Fit
         path: ""
         full: false
+        tile: false
         draw_bg +: {
             picture: texture_2d(float)
+            // The part of the picture that is shown, from its middle.
+            part: uniform(vec2(1.0, 1.0))
             // 0 until the picture is there.
             shown: uniform(0.0)
             radius: uniform(9.0)
             pixel: fn() {
                 let sdf = Sdf2d.viewport(self.pos * self.rect_size)
                 sdf.box(0.0, 0.0, self.rect_size.x, self.rect_size.y, self.radius)
-                let color = self.picture.sample(self.pos).xyz
+                let color = self.picture.sample((self.pos - vec2(0.5, 0.5)) * self.part + vec2(0.5, 0.5)).xyz
                 sdf.fill(vec4(mix(vec3(0.80, 0.84, 0.89), color, self.shown), 1.0))
                 return sdf.result
             }
@@ -47,6 +58,8 @@ const FULL_PIXELS: u32 = 2560;
 const CHAT_SIZE: DVec2 = DVec2 { x: 260.0, y: 320.0 };
 const LOADING_SIZE: DVec2 = DVec2 { x: 220.0, y: 165.0 };
 const MIN_SIDE: f64 = 72.0;
+/// Points a finger moves to get to the next photo.
+const SWIPE: f64 = 50.0;
 /// Photos kept ready; the ones not drawn for longest go first. More than a tall screen shows.
 const KEPT: usize = 48;
 
@@ -173,6 +186,8 @@ pub(crate) fn forget_all() {
 #[derive(Clone, Debug, Default)]
 pub enum ChatPhotoAction {
     Tapped(String),
+    /// Swiped sideways on the page before sending: to the next one, or back.
+    Swiped { next: bool },
     #[default]
     None,
 }
@@ -195,12 +210,27 @@ pub struct ChatPhoto {
     /// Fill the screen instead of a chat bubble.
     #[live]
     full: bool,
+    /// Fill its own size, cutting off what does not fit: one of several in a row.
+    #[live]
+    tile: bool,
 }
 
 /// `picture` inside `space`, in its own shape and not enlarged past `largest_scale`.
 fn fit(picture: DVec2, space: DVec2, largest_scale: f64) -> DVec2 {
     let scale = (space.x / picture.x).min(space.y / picture.y).min(largest_scale);
     picture * scale
+}
+
+/// The part of `picture` that fills `space` without changing its shape.
+fn part_shown(picture: DVec2, space: DVec2) -> DVec2 {
+    let (picture, space) = (picture.x / picture.y, space.x / space.y);
+    dvec2((space / picture).min(1.0), (picture / space).min(1.0))
+}
+
+/// The widest that something inside the frame of the bubble can be.
+fn room_in_bubble(cx: &mut Cx2d) -> f64 {
+    let frame = cx.turtle().padding();
+    (cx.current_turtle_max_width().unwrap_or(CHAT_SIZE.x) - frame.left - frame.right).max(1.0)
 }
 
 fn chat_size(picture: Option<DVec2>, widest: f64) -> DVec2 {
@@ -229,6 +259,12 @@ impl Widget for ChatPhoto {
             Hit::FingerUp(up) if up.is_over && up.was_tap() && up.is_primary_hit() => {
                 cx.widget_action(self.widget_uid(), ChatPhotoAction::Tapped(self.path.clone()));
             }
+            Hit::FingerUp(up) if self.full && up.is_primary_hit() => {
+                let moved = up.abs - up.abs_start;
+                if moved.x.abs() > SWIPE && moved.x.abs() > 2.0 * moved.y.abs() {
+                    cx.widget_action(self.widget_uid(), ChatPhotoAction::Swiped { next: moved.x < 0.0 });
+                }
+            }
             _ => {}
         }
     }
@@ -244,8 +280,13 @@ impl Widget for ChatPhoto {
             let area = cx.walk_turtle(walk);
             let size = ready.as_ref().map_or(dvec2(0.0, 0.0), |(_, s)| fit(*s, area.size, f64::MAX));
             (Rect { pos: area.pos + (area.size - size) * 0.5, size }, ready)
+        } else if self.tile {
+            let rect = cx.walk_turtle(walk);
+            // Of a long row only those on screen.
+            let near = rect.pos.x < cx.current_pass_size().x && rect.pos.x + rect.size.x > 0.0;
+            (rect, if near { get(false) } else { None })
         } else {
-            let widest = cx.current_turtle_max_width().unwrap_or(CHAT_SIZE.x).max(1.0);
+            let widest = room_in_bubble(cx);
             let size = chat_size(PHOTOS.with_borrow(|p| p.sizes.get(&self.path).copied()), widest);
             let rect = cx.walk_turtle(Walk {
                 width: Size::Fixed(size.x),
@@ -264,11 +305,43 @@ impl Widget for ChatPhoto {
             0.0
         };
         self.draw_bg.set_uniform(cx, live_id!(shown), &[shown]);
+        let part = match &ready {
+            Some((_, size)) if self.tile => part_shown(*size, rect.size),
+            _ => dvec2(1.0, 1.0),
+        };
+        self.draw_bg.set_uniform(cx, live_id!(part), &[part.x as f32, part.y as f32]);
         if self.full {
             self.draw_bg.set_uniform(cx, live_id!(radius), &[0.0]);
         }
         self.draw_bg.draw_abs(cx, rect);
         DrawStep::done()
+    }
+}
+
+/// The caption of a photo: no wider than the widest photo, and never wider than the room.
+#[derive(Script, ScriptHook, Widget)]
+pub struct PhotoWords {
+    #[source]
+    source: ScriptObjectRef,
+    #[deref]
+    label: Label,
+}
+
+impl Widget for PhotoWords {
+    fn handle_event(&mut self, cx: &mut Cx, event: &Event, scope: &mut Scope) {
+        self.label.handle_event(cx, event, scope);
+    }
+
+    fn draw_walk(&mut self, cx: &mut Cx2d, scope: &mut Scope, walk: Walk) -> DrawStep {
+        let room = room_in_bubble(cx).min(CHAT_SIZE.x);
+        // Around the label, because its own margin would cut off the ends of its lines.
+        let beside = walk.margin;
+        cx.begin_turtle(Walk::fit(), Layout { padding: beside, ..Layout::flow_down() });
+        let most = (room - beside.left - beside.right).max(1.0);
+        let width = Size::Fit { min: None, max: Some(FitBound::Abs(most)) };
+        let step = self.label.draw_walk(cx, scope, Walk { width, margin: Inset::default(), ..walk });
+        cx.end_turtle();
+        step
     }
 }
 
@@ -283,6 +356,12 @@ mod tests {
         // Narrow phone: never wider than the room.
         assert_eq!(chat_size(Some(dvec2(640.0, 480.0)), 200.0).x, 200.0);
         assert_eq!(chat_size(None, 110.0), dvec2(110.0, 82.5));
+    }
+
+    #[test]
+    fn a_tile_shows_the_middle_in_its_own_shape() {
+        assert_eq!(part_shown(dvec2(400.0, 200.0), dvec2(50.0, 50.0)), dvec2(0.5, 1.0));
+        assert_eq!(part_shown(dvec2(200.0, 400.0), dvec2(50.0, 50.0)), dvec2(1.0, 0.5));
     }
 
     #[test]

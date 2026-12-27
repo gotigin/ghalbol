@@ -153,6 +153,7 @@ fn part_row(id: &str, outgoing: bool, text: &str, about: &About, at_ms: i64) -> 
         duration_ms: None,
         audio_path: None,
         file_name: None,
+        caption: None,
         mime_type: None,
         size_bytes: None,
         local_path: None,
@@ -234,15 +235,18 @@ fn from_wire(raw: &Value, me: &str, peer: &str, asked_at: i64) -> Option<StoredC
             row.text = crate::voice_msg_v1::voice_preview(row.duration_ms?);
             row.mime_type = Some("audio/opus".into());
             row.file_name = None;
+            row.caption = None;
             row.about = None;
         }
         "attachment_offer" => {
             row.text = crate::attach_v1::attachment_preview(row.file_name.as_deref()?);
+            row.caption = row.caption.filter(|c| c.len() <= crate::attach_v1::MAX_CAPTION_BYTES);
             row.about = None;
         }
         _ => {
             row.duration_ms = None;
             row.file_name = None;
+            row.caption = None;
             row.mime_type = None;
             row.size_bytes = None;
         }
@@ -328,7 +332,7 @@ pub(crate) mod tests {
         // Large files, as their offers were signed. The one from A is still on its way to B.
         let file = |writer: &DecryptedIdentity, reader: &DecryptedIdentity, id: &str, at| {
             let mut row = row(writer, reader, &b, id, "film.mov", None, at);
-            let content = Content::File { sha256: "11ee", name: "film.mov", mime: "video/quicktime", size: 3_000_000_000 };
+            let content = Content::File { sha256: "11ee", name: "film.mov", mime: "video/quicktime", size: 3_000_000_000, caption: "" };
             row.proof = Some(Proof::sign(writer, &reader.identity_wire(), id, at, &content).unwrap());
             (row.msg_kind, row.size_bytes) = ("attachment_offer".into(), Some(3_000_000_000));
             (row.file_name, row.mime_type) = (Some("film.mov".into()), Some("video/quicktime".into()));
@@ -457,7 +461,7 @@ pub(crate) mod tests {
     fn a_file_and_a_voice_note_come_back_as_entries_without_content() {
         let (a, b) = (person(), person());
         let (a_wire, b_wire) = (a.identity_wire(), b.identity_wire());
-        let photo = Content::File { sha256: "00ff", name: "tea.jpg", mime: "image/jpeg", size: 9 };
+        let photo = Content::File { sha256: "00ff", name: "tea.jpg", mime: "image/jpeg", size: 9, caption: "our tea" };
         let sound = Content::Voice { sha256: "00ff", duration_ms: 2_000 };
         for (writer, reader) in [(&a, &b), (&b, &a)] {
             for (kind, content) in [("attachment_offer", &photo), ("voice", &sound)] {
@@ -469,6 +473,7 @@ pub(crate) mod tests {
                     (kept.duration_ms, kept.audio_path) = (Some(2_000), Some("/b/f1.opus".into()));
                 } else {
                     (kept.file_name, kept.mime_type) = (Some("tea.jpg".into()), Some("image/jpeg".into()));
+                    kept.caption = Some("our tea".into());
                     (kept.size_bytes, kept.local_path) = (Some(9), Some("/b/tea.jpg".into()));
                 }
                 let sent = to_wire(&kept);

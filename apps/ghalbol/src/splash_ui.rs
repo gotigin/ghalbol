@@ -775,6 +775,9 @@ script_mod! {
                                                             PhotoBubble{
                                                                 draw_bg.color: #D6E8FF
                                                                 photo.path: line.path
+                                                                align.x: line.words_from
+                                                                words.visible: line.words != ""
+                                                                words.text: line.words
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
@@ -916,6 +919,9 @@ script_mod! {
                                                             PhotoBubble{
                                                                 draw_bg.color: #FFFFFF
                                                                 photo.path: line.path
+                                                                align.x: line.words_from
+                                                                words.visible: line.words != ""
+                                                                words.text: line.words
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: false
                                                             }
@@ -945,6 +951,16 @@ script_mod! {
                                                                         draw_text.text_style.font_size: 14
                                                                         max_lines: 2
                                                                         text_overflow: Ellipsis
+                                                                    }
+                                                                    if line.words != "" Label{
+                                                                        padding: 0
+                                                                        margin: Inset{left: 3. right: 12. top: 0. bottom: 0.}
+                                                                        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                        flow: Right{wrap: true}
+                                                                        text: line.words
+                                                                        draw_text.color: #0B1220
+                                                                        draw_text.text_style.font_size: 15
+                                                                        max_lines: 1000000
                                                                     }
                                                                     Label{
                                                                         margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
@@ -1006,6 +1022,16 @@ script_mod! {
                                                                         draw_text.text_style.font_size: 14
                                                                         max_lines: 2
                                                                         text_overflow: Ellipsis
+                                                                    }
+                                                                    if line.words != "" Label{
+                                                                        padding: 0
+                                                                        margin: Inset{left: 3. right: 12. top: 0. bottom: 0.}
+                                                                        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                        flow: Right{wrap: true}
+                                                                        text: line.words
+                                                                        draw_text.color: #0B1220
+                                                                        draw_text.text_style.font_size: 15
+                                                                        max_lines: 1000000
                                                                     }
                                                                     Label{
                                                                         margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
@@ -2099,6 +2125,147 @@ script_mod! {
                             photo_save_button := IconBtn{ text: "\u{f019}" }
                         }
                         photo_full := ChatPhoto{ full: true width: Fill height: Fill }
+                    }
+                    // What was picked to be sent, before it goes (`app_send_files.rs`).
+                    send_files_view := SolidView{
+                        visible: false
+                        show_bg: true
+                        draw_bg.color: #000000
+                        width: Fill
+                        height: Fill
+                        flow: Down
+                        align: Align{x: 0.5}
+                        padding: Inset{
+                            top: (mod.widgets.SAFE_INSET_PAD_TOP)
+                            bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM)
+                            left: (mod.widgets.SAFE_INSET_PAD_LEFT)
+                            right: (mod.widgets.SAFE_INSET_PAD_RIGHT)
+                        }
+                        View{
+                            width: Fill
+                            height: Fit
+                            flow: Right
+                            spacing: 8
+                            padding: 10
+                            align: Align{y: 0.5}
+                            send_files_close := CallTool{ text: "\u{f00d}" }
+                            View{
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 2
+                                send_files_to := Label{
+                                    width: Fill
+                                    text: ""
+                                    draw_text.color: #FFFFFF
+                                    draw_text.text_style.font_size: 15
+                                    max_lines: 1
+                                    text_overflow: Ellipsis
+                                }
+                                send_files_note := Label{
+                                    width: Fill
+                                    text: ""
+                                    draw_text.color: #B8C4D2
+                                    draw_text.text_style.font_size: 12
+                                    max_lines: 2
+                                    text_overflow: Ellipsis
+                                    flow: Right{wrap: true}
+                                }
+                            }
+                            send_files_remove := CallTool{ text: "\u{f1f8}" }
+                        }
+                        send_files_photo := ChatPhoto{ full: true width: Fill height: Fill }
+                        send_files_card := View{
+                            visible: false
+                            width: Fill
+                            height: Fill
+                            flow: Down
+                            spacing: 14
+                            padding: 24
+                            align: Center
+                            Label{
+                                text: "\u{f15b}"
+                                draw_text.color: #FFFFFF
+                                draw_text.text_style.font_size: 48
+                                draw_text.text_style.font_family: WorldFonts
+                            }
+                            send_files_name := Label{
+                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                flow: Right{wrap: true}
+                                text: ""
+                                draw_text.color: #FFFFFF
+                                draw_text.text_style.font_size: 15
+                                max_lines: 4
+                                text_overflow: Ellipsis
+                            }
+                        }
+                        // Only with more than one of them. A render sets the view it fills back to
+                        // what is written here, so another one is shown and hidden.
+                        send_files_strip := View{
+                            visible: false
+                            width: Fill{max: 760}
+                            height: Fit
+                            send_files_row := HScroll{
+                                width: Fill
+                                height: 72
+                                flow: Right
+                                spacing: 6
+                                padding: Inset{left: 10. right: 10. top: 8. bottom: 8.}
+                                on_render: ||{
+                                    for i, item in state.send_files {
+                                        RoundedView{
+                                            width: 56
+                                            height: 56
+                                            padding: 3
+                                            draw_bg.border_size: 0.0
+                                            draw_bg.border_radius: 11.0
+                                            draw_bg.color: if item.on { #0183FB } else { #000000 }
+                                            if item.photo
+                                                ChatPhoto{ tile: true width: 50 height: 50 path: item.path }
+                                            else
+                                                CallTool{
+                                                    width: 50
+                                                    height: 50
+                                                    draw_bg.border_radius: 9.0
+                                                    text: "\u{f15b}"
+                                                    on_click: ||{
+                                                        mod.state.send_file = item.path
+                                                        mod.state.send_file_gen = mod.state.send_file_gen + 1
+                                                    }
+                                                }
+                                        }
+                                    }
+                                    if state.send_files.len() == 0 View{ width: 0 height: 0 }
+                                }
+                            }
+                        }
+                        View{
+                            // A line of text wider than this is hard to read on a large screen.
+                            width: Fill{max: 760}
+                            height: Fit
+                            flow: Right
+                            spacing: 6
+                            padding: 10
+                            align: Align{y: 1.0}
+                            send_files_add := CallTool{ width: 40 height: 40 text: "\u{f067}" }
+                            send_files_caption := Field{
+                                empty_text: "Message"
+                                width: Fill
+                                height: Fit{max: FitBound.Abs(100)}
+                                padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+                                draw_bg.border_radius: 20.0
+                                is_multiline: true
+                                submit_on_enter: true
+                                flow: Right{wrap: true}
+                            }
+                            // Pressed, like the one of the chat: the keyboard may move it.
+                            send_files_go := IconGo{
+                                width: 40
+                                height: 40
+                                text: "\u{f1d8}"
+                                draw_text.text_style.font_size: 16
+                            }
+                        }
                     }
                     // The call. `call_stage` draws the pictures (`call_stage.rs`), on a voice call
                     // the avatar block takes their place; the bars lie over both and slide away.

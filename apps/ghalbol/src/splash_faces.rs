@@ -874,7 +874,8 @@ script_mod! {
         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
         height: Fit
         flow: Down
-        align: Align{x: 1.0}
+        // The side its words start on: `x: 1.0` for right-to-left ones.
+        align: Align{x: 0.0}
         spacing: 2
         padding: 4
         margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
@@ -882,7 +883,18 @@ script_mod! {
         draw_bg.border_radius: 12.0
         draw_bg.color: #FFFFFF
         photo := mod.widgets.ChatPhoto{}
-        meta := View{
+        // What was written below it.
+        words := mod.widgets.PhotoWords{
+            visible: false
+            margin: Inset{left: 10. right: 10. top: 6. bottom: 2.}
+            padding: 0
+            flow: Right{wrap: true}
+            text: ""
+            draw_text.color: #0B1220
+            draw_text.text_style.font_size: 15
+            max_lines: 1000000
+        }
+        meta := mod.widgets.BubbleFoot{
             width: Fit
             height: Fit
             flow: Right

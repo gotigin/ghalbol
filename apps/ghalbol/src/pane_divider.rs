@@ -137,7 +137,7 @@ pub(crate) fn list_width(window_w: f64, rail: f64, chosen: Option<f64>) -> f64 {
 impl App {
     fn divider_on_screen(&self, cx: &mut Cx) -> bool {
         // A hidden view keeps the area it was last drawn with.
-        self.open_photo.is_empty()
+        !self.chat_is_covered()
             && [ids!(hub_view), ids!(chats_pane), ids!(chat_divider)]
                 .into_iter()
                 .all(|id| self.ui.widget(cx, id).visible())

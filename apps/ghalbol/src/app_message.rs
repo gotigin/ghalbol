@@ -33,7 +33,9 @@ const SWIPE_MAX: f64 = 72.0;
 pub(crate) struct Row {
     id: String,
     kind: String,
+    /// What was written below a photo or file, if anything, else the line that names it.
     text: String,
+    has_caption: bool,
     outgoing: bool,
     my_reaction: String,
     reply_to: String,
@@ -58,7 +60,8 @@ impl Row {
         Self {
             id: line.message_id.clone(),
             kind: line.kind.clone(),
-            text: line.text.clone(),
+            text: if line.caption.is_empty() { line.text.clone() } else { line.caption.clone() },
+            has_caption: !line.caption.is_empty(),
             outgoing: line.outgoing,
             my_reaction: line.my_reaction.clone(),
             reply_to: line.reply_to.as_ref().map(|q| q.id.clone()).unwrap_or_default(),
@@ -100,7 +103,7 @@ impl Row {
                 Some(FileStanding::Cancelled | FileStanding::Gone) | None => {}
             }
             out.push(("reply", "reply"));
-            if self.is_text() {
+            if self.is_text() || self.has_caption {
                 out.push(("copy", "copy"));
             }
             // One that did not get through is sent again first.
@@ -223,7 +226,7 @@ impl App {
 
     pub(crate) fn in_chat_log(&self, cx: &mut Cx, at: DVec2) -> bool {
         self.page.is_empty()
-            && self.open_photo.is_empty()
+            && !self.chat_is_covered()
             && !self.call_covers_app()
             && !self.call_holds_pointer(cx, at)
             && !self.ui_locked
@@ -583,6 +586,7 @@ impl App {
 
     /// Lock and logout: message texts and photos leave the screens' memory.
     pub(crate) fn forget_messages(&mut self, cx: &mut Cx) {
+        self.drop_files_to_send(cx);
         chat_photo::forget_all();
         self.close_message_menu(cx);
         self.set_reply(cx, None);
@@ -773,6 +777,7 @@ mod tests {
             id: "m".into(),
             kind: kind.into(),
             text: String::new(),
+            has_caption: false,
             outgoing,
             my_reaction: String::new(),
             reply_to: String::new(),
@@ -810,6 +815,7 @@ mod tests {
             local_path: String::new(),
             message_id: id.into(),
             size_bytes: 0,
+            caption: String::new(),
             reply_to: None,
             my_reaction: String::new(),
             their_reaction: String::new(),

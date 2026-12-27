@@ -287,6 +287,8 @@ pub struct StoredChatLine {
     /// Local Opus/file path after decrypt (per-device; not on the wire).
     pub audio_path: Option<String>,
     pub file_name: Option<String>,
+    /// What the sender wrote below a photo or file.
+    pub caption: Option<String>,
     pub mime_type: Option<String>,
     pub size_bytes: Option<u64>,
     pub local_path: Option<String>,
@@ -342,6 +344,9 @@ impl StoredChatLine {
         }
         if let Some(n) = &self.file_name {
             m["file_name"] = Value::String(n.clone());
+        }
+        if let Some(c) = &self.caption {
+            m["caption"] = Value::String(c.clone());
         }
         if let Some(mt) = &self.mime_type {
             m["mime_type"] = Value::String(mt.clone());
@@ -427,6 +432,7 @@ impl StoredChatLine {
                 .and_then(|v| v.as_str())
                 .map(str::to_string),
             file_name,
+            caption: obj.get("caption").and_then(|v| v.as_str()).map(str::to_string),
             mime_type: obj
                 .get("mime_type")
                 .and_then(|v| v.as_str())
@@ -1969,6 +1975,7 @@ mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -2136,6 +2143,7 @@ mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -2173,6 +2181,7 @@ mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -2233,6 +2242,7 @@ mod tests {
                     duration_ms: None,
                     audio_path: None,
                     file_name: None,
+                    caption: None,
                     mime_type: None,
                     size_bytes: None,
                     local_path: None,
@@ -2323,6 +2333,7 @@ mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -2346,6 +2357,7 @@ mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -2475,6 +2487,7 @@ mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -2505,6 +2518,7 @@ mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -2605,6 +2619,7 @@ mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -2633,6 +2648,7 @@ mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -2703,6 +2719,7 @@ mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -2756,6 +2773,7 @@ mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -2808,6 +2826,7 @@ mod tests {
             duration_ms: None,
             audio_path: None,
             file_name: None,
+            caption: None,
             mime_type: None,
             size_bytes: None,
             local_path: None,
@@ -2926,6 +2945,7 @@ mod tests {
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,
@@ -2984,6 +3004,7 @@ mod tests {
                             duration_ms: None,
                             audio_path: None,
                             file_name: None,
+                            caption: None,
                             mime_type: None,
                             size_bytes: None,
                             local_path: None,
