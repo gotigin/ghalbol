@@ -115,6 +115,21 @@ impl Row {
     }
 }
 
+/// The Font Awesome sign beside an option.
+fn option_sign(action: &str) -> &'static str {
+    match action {
+        "file_pause" => "\u{f04c}",
+        "file_resume" => "\u{f04b}",
+        "file_cancel" => "\u{f00d}",
+        "reply" => "\u{f3e5}",
+        "copy" => "\u{f0c5}",
+        "edit" => "\u{f304}",
+        "pin" | "unpin" => "\u{f08d}",
+        "remove" | "delete_for_me" | "delete_for_everyone" => "\u{f1f8}",
+        _ => "",
+    }
+}
+
 /// What a transcript holds that was not painted before.
 #[derive(Default)]
 pub(crate) struct Fresh {
@@ -352,8 +367,9 @@ impl App {
         for (action, key) in options {
             let label = i18n::tr(key);
             let risky = if action.starts_with("delete") || action == "remove" { "1" } else { "0" };
+            let sign = option_sign(action);
             script_eval!(cx, {
-                mod.state.message_options.push({ action: #(action) label: #(label) risky: #(risky) })
+                mod.state.message_options.push({ action: #(action) sign: #(sign) label: #(label) risky: #(risky) })
                 true
             });
         }
@@ -741,5 +757,18 @@ mod tests {
     #[test]
     fn a_deleted_message_can_only_be_removed() {
         assert_eq!(row("deleted", false, false, false).options(false), [("remove", "remove")]);
+    }
+
+    #[test]
+    fn every_option_has_a_sign() {
+        let transfers = [None, Some(FileStanding::Moving(1)), Some(FileStanding::Paused(1)), Some(FileStanding::Cancelled)];
+        for transfer in transfers {
+            for pinned in [true, false] {
+                let row = Row { transfer, ..row("text", true, false, false) };
+                for (action, _) in row.options(pinned).into_iter().chain(row.remove_options()) {
+                    assert_ne!(option_sign(action), "", "{action}");
+                }
+            }
+        }
     }
 }

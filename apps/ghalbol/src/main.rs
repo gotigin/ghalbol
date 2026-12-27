@@ -34,6 +34,7 @@ mod app_only_chat;
 mod app_shell;
 mod app_voice_note;
 mod page_drag;
+mod menu_row;
 mod pane_divider;
 
 use std::collections::HashMap;
@@ -389,6 +390,7 @@ impl AppMain for App {
         // Before the faces: they give these widgets the app's fonts too.
         crate::call_stage::script_mod(vm);
         crate::call_button::script_mod(vm);
+        crate::menu_row::script_mod(vm);
         crate::pane_divider::script_mod(vm);
         crate::bubble_foot::script_mod(vm);
         crate::splash_faces::script_mod(vm);

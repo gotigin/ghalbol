@@ -786,7 +786,12 @@ script_mod! {
             }
         }
     }
-    let MenuRow = Quiet{
+    // A row of a menu with its sign where the words begin (`menu_row.rs`). A widget of its own, so
+    // it takes over the faces of `Quiet`, the nearest first: a splat keeps what is there already.
+    let MenuRow = mod.widgets.MenuRowBase{
+        ..Quiet,
+        ..mod.widgets.Button,
+        ..mod.widgets.ButtonFlat,
         width: Fill
         height: Fit
         padding: Inset{left: 20. right: 20. top: 16. bottom: 16.}
@@ -797,6 +802,19 @@ script_mod! {
         draw_text.max_lines: 3
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
+        draw_sign +: {
+            color: #5A6B7D
+            text_style.font_family: WorldFonts
+            text_style.font_size: 14
+        }
+    }
+    // One that takes something away for good.
+    let MenuRowStop = MenuRow{
+        draw_text.color: #C62828
+        draw_text.color_hover: #C62828
+        draw_text.color_down: #C62828
+        draw_text.color_focus: #C62828
+        draw_sign.color: #C62828
     }
     // A photo with its time, in a thin frame.
     let PhotoBubble = RoundedView{
@@ -1006,6 +1024,7 @@ script_mod! {
     mod.widgets.NavMarkSlot = NavMarkSlot
     mod.widgets.RosterRow = RosterRow
     mod.widgets.MenuRow = MenuRow
+    mod.widgets.MenuRowStop = MenuRowStop
     mod.widgets.Bubble = Bubble
     mod.widgets.VScroll = VScroll
     mod.widgets.HScroll = HScroll

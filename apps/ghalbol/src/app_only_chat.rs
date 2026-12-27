@@ -7,6 +7,7 @@ use ghalbol_core::host;
 use makepad_widgets::*;
 use crate::App;
 use crate::i18n;
+use crate::menu_row::MenuRowWidgetRefExt;
 
 impl App {
     /// One chat is on the screen and nothing else may open.
@@ -26,7 +27,7 @@ impl App {
     }
 
     pub(crate) fn on_only_chat_actions(&mut self, cx: &mut Cx, actions: &Actions) {
-        if self.ui.button(cx, ids!(menu_only_button)).clicked(actions) {
+        if self.ui.menu_row(cx, ids!(menu_only_button)).clicked(actions) {
             self.start_only_chat(cx);
         }
         if self.ui.button(cx, ids!(only_unlock_button)).clicked(actions) {

@@ -9,6 +9,7 @@ use ghalbol_core::links::{self, Page, SUPPORT_EMAIL};
 use ghalbol_core::problem_note;
 use crate::App;
 use crate::i18n;
+use crate::menu_row::MenuRowWidgetRefExt;
 
 /// The clocks notice a pause up to two seconds after the app runs again.
 const LOOK_FOR_PAUSE: Duration = Duration::from_secs(4);
@@ -87,7 +88,7 @@ impl App {
         if self.ui.button(cx, ids!(allow_button)).clicked(actions) {
             self.open_allow_page(cx, MissingPermissions::ALL);
         }
-        if self.ui.button(cx, ids!(menu_report_button)).clicked(actions) {
+        if self.ui.menu_row(cx, ids!(menu_report_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             if !self.open_peer.is_empty() {
                 self.open_page(cx, "report");

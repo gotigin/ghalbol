@@ -12,6 +12,7 @@ use crate::App;
 use crate::app_call::AfterQuestion;
 use crate::chat_helpers::roster_title_for_key;
 use crate::i18n;
+use crate::menu_row::MenuRowWidgetRefExt;
 
 /// The box beside the message field is small: it shows the end of what the other person writes.
 const LINES: usize = 4;
@@ -221,7 +222,7 @@ impl App {
     }
 
     pub(crate) fn on_live_actions(&mut self, cx: &mut Cx, actions: &Actions) {
-        let start = self.ui.button(cx, ids!(menu_live_button)).clicked(actions);
+        let start = self.ui.menu_row(cx, ids!(menu_live_button)).clicked(actions);
         if start {
             self.set_chat_menu_open(cx, false);
         }

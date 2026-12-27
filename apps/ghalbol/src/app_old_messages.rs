@@ -3,6 +3,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, ChatLine, Question};
 use crate::App;
 use crate::i18n;
+use crate::menu_row::MenuRowWidgetRefExt;
 
 /// What stands beside the time of a question for old messages.
 pub(crate) fn state_of(line: &ChatLine) -> Option<String> {
@@ -16,7 +17,7 @@ pub(crate) fn state_of(line: &ChatLine) -> Option<String> {
 
 impl App {
     pub(crate) fn on_old_messages_actions(&mut self, cx: &mut Cx, actions: &Actions) {
-        if self.ui.button(cx, ids!(menu_old_button)).clicked(actions) {
+        if self.ui.menu_row(cx, ids!(menu_old_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             self.open_page(cx, "old_ask");
         }
