@@ -204,7 +204,7 @@ fn attach_root(app_namespace: &str) -> Result<PathBuf, String> {
 }
 
 /// Keep a picked file, encrypted, as `{attach}/outgoing/{unique}/{name}` so the file keeps its name.
-#[cfg(target_os = "android")]
+#[cfg(any(test, target_os = "android"))]
 pub fn stage_picked_file(
     app_namespace: &str,
     name: &str,
@@ -219,15 +219,13 @@ pub fn stage_picked_file(
     Ok(p)
 }
 
-/// Remove what [`stage_picked_file`] kept, with its own folder. Any other path is left alone.
-#[cfg(target_os = "android")]
-pub fn drop_staged_file(app_namespace: &str, path: &Path) {
-    let Ok(outgoing) = attach_root(app_namespace).map(|p| p.join("outgoing")) else {
-        return;
-    };
-    if let Some(folder) = path.parent().filter(|f| f.parent() == Some(outgoing.as_path())) {
-        let _ = fs::remove_dir_all(folder);
+/// Remove what [`stage_picked_file`] kept. Any other path is left alone.
+#[cfg(any(test, target_os = "android"))]
+pub fn drop_staged_file(app_namespace: &str, path: &str) -> Result<(), String> {
+    if !Path::new(path).starts_with(attach_root(app_namespace)?.join("outgoing")) {
+        return Ok(());
     }
+    crate::local_media::remove(&crate::app_paths::storage_config_for_namespace(app_namespace), path)
 }
 
 fn downloads_root(app_namespace: &str) -> Result<PathBuf, String> {
@@ -938,6 +936,26 @@ mod tests {
     }
 
     #[test]
+    fn a_picked_file_is_kept_until_it_is_dropped() {
+        let _serial = crate::app_paths::test_storage_isolation_lock().lock().unwrap_or_else(|e| e.into_inner());
+        let td = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "dev.picked";
+        let cfg = crate::app_paths::storage_config_for_namespace(ns);
+        let there = |path: &str| crate::local_media::len(&cfg, path).is_some();
+        let picked = stage_picked_file(ns, "tea.jpg", &mut b"picture".as_slice()).unwrap();
+        let picked = picked.to_str().unwrap();
+        let arrived = downloads_root(ns).unwrap().join("m1-tea.jpg");
+        crate::local_media::write(&cfg, &arrived, b"theirs").unwrap();
+        let arrived = arrived.to_str().unwrap();
+        assert!(there(picked));
+        drop_staged_file(ns, picked).unwrap();
+        drop_staged_file(ns, arrived).unwrap();
+        assert_eq!((there(picked), there(arrived)), (false, true));
+        crate::app_paths::clear_test_data_directory();
+    }
+
+    #[test]
     fn encrypt_decrypt_roundtrip_and_hash_verify() {
         let key = [9u8; 32];
         let plain = b"hello attachment";
@@ -983,7 +1001,7 @@ mod tests {
             direct: false,
             small_b64: String::new(),
             text: String::new(),
-        caption: String::new(),
+            caption: String::new(),
         };
         assert!(inner.validate().is_err());
         inner.size_plaintext = 1;
@@ -1022,7 +1040,7 @@ mod tests {
             direct: false,
             small_b64: String::new(),
             text: String::new(),
-        caption: String::new(),
+            caption: String::new(),
         };
         assert!(inner.validate().is_err());
     }
