@@ -2044,6 +2044,46 @@ fn secret_fields(page: &str) -> [bool; 3] {
 mod chat_status_tests {
     use super::{asks_for_password, invite_join_error_targets_chat, notice_time, screen_allowed};
 
+    /// `self.ui.widget(cx, ids!(name))` returns the first widget of that name. A second one stays
+    /// without its words and its taps, and nothing else reports it.
+    #[test]
+    fn every_name_on_the_screens_is_used_once() {
+        let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let mut on_screens = std::collections::BTreeMap::<String, usize>::new();
+        let mut elsewhere = std::collections::BTreeSet::new();
+        for file in std::fs::read_dir(src).unwrap() {
+            let path = file.unwrap().path();
+            if path.extension().is_none_or(|ext| ext != "rs") {
+                continue;
+            }
+            let screens = path.ends_with("splash_ui.rs");
+            for line in std::fs::read_to_string(&path).unwrap().lines() {
+                let code = line.split("//").next().unwrap_or_default();
+                let mut parts: Vec<&str> = code.split(":=").collect();
+                parts.pop();
+                for part in parts {
+                    let word = |c: char| c.is_alphanumeric() || c == '_';
+                    let name = part.trim_end().rsplit(|c| !word(c)).next().unwrap_or_default();
+                    if name.is_empty() {
+                        continue;
+                    }
+                    if screens {
+                        *on_screens.entry(name.to_string()).or_default() += 1;
+                    } else {
+                        elsewhere.insert(name.to_string());
+                    }
+                }
+            }
+        }
+        assert!(on_screens.len() > 100, "the names were not found: {}", on_screens.len());
+        let twice: Vec<_> = on_screens
+            .iter()
+            .filter(|(name, count)| **count > 1 || elsewhere.contains(*name))
+            .map(|(name, _)| name)
+            .collect();
+        assert!(twice.is_empty(), "give each its own name: {twice:?}");
+    }
+
     #[test]
     fn a_locked_app_has_only_the_password_screen_and_the_call() {
         for screen in ["hub", "sheet", "identity"] {

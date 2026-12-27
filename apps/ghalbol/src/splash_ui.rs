@@ -639,11 +639,7 @@ script_mod! {
                                             visible: false
                                             text: ""
                                             padding: Inset{left: 16. right: 16. top: 10. bottom: 10.}
-                                            // The calls only where the chat is wide (`show_chat_bar`); the menu has them always.
-                                        call_button := IconBtn{ text: "\u{f095}" }
-                                        video_button := IconBtn{ text: "\u{f03d}" }
-                                        chat_menu_button := IconBtn{ text: "\u{f142}" }
-                                    }
+                                        }
                                         // The calls only where the chat is wide (`show_chat_bar`); the menu has them always.
                                         call_button := IconBtn{ text: "\u{f095}" }
                                         video_button := IconBtn{ text: "\u{f03d}" }
@@ -2603,7 +2599,7 @@ script_mod! {
                                         flow: Right
                                         spacing: 4
                                         mute_button := CallButton{ sign: "\u{f130}" }
-                                        camera_button := CallButton{ sign: "\u{f03d}" }
+                                        call_camera_button := CallButton{ sign: "\u{f03d}" }
                                         speaker_button := CallButton{ sign: "\u{f028}" }
                                         end_call_button := CallButton{
                                             sign: "\u{f3dd}"
