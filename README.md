@@ -150,6 +150,7 @@ Needs Xvfb, xdotool, ImageMagick, tesseract (English), xclip, jq, ss, setsid, bw
 ```bash
 scripts/dev-two-window-proof.sh --call voice     # then a voice call; evidence in .dev/proof-<timestamp>/
 scripts/dev-two-window-proof.sh --call video     # voice plus each window's remote picture
+scripts/dev-two-window-proof.sh --call switch    # a voice call; each side turns its camera on, off and on
 ```
 
 `--call` runs only in the network namespace (it refuses host mode, and it refuses when the dev

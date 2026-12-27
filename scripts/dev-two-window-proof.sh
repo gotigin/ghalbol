@@ -2,9 +2,11 @@
 # Two-window proof for DEVELOPMENT builds: two GhalBol desktop apps (apps/ghalbol built with
 # GHALBOL_ENV=development, which bakes coord http://127.0.0.1:18865 and delivery
 # ws://127.0.0.1:18870) exchange a text message through the LOCAL dev delivery server only —
-# and with --call, then hold a voice or video call with each other through the local servers.
+# and with --call, then hold a voice or video call with each other through the local servers, or
+# (switch) a voice call in which each side turns its camera on, off and on with the call screen's
+# camera button.
 #
-#   scripts/dev-two-window-proof.sh [--no-netns] [--call voice|video] [OUT_DIR]
+#   scripts/dev-two-window-proof.sh [--no-netns] [--call voice|video|switch] [OUT_DIR]
 #
 # OUT_DIR must be new or empty (default: .dev/proof-<timestamp>/) and is never the owner's HOME,
 # anything under ~/.local/share or ~/.config, or production data. What it does, the way a person
@@ -147,8 +149,8 @@ while (($#)); do
       else
         CALL="${1#--call=}"
       fi
-      [[ "$CALL" == voice || "$CALL" == video ]] || {
-        echo "dev-two-window-proof: --call needs voice or video" >&2
+      [[ "$CALL" == voice || "$CALL" == video || "$CALL" == switch ]] || {
+        echo "dev-two-window-proof: --call needs voice, video or switch" >&2
         exit 1
       }
       ;;
@@ -602,6 +604,9 @@ outer_main() {
       if [[ "$CALL" == video ]]; then
         echo "A shows B's video:          $(result_get VIDEO_A) (call/video-check.txt)"
         echo "B shows A's video:          $(result_get VIDEO_B) (call/video-check.txt)"
+      fi
+      if [[ "$CALL" == switch ]]; then
+        echo "cameras on and off:         $(result_get CAMERA_SWITCHES) (shots/*-2*-*.png)"
       fi
       echo "bridge sockets (bytes):     $(result_get BRIDGE_BYTES) (call/bridge-sockets.txt)"
     fi
@@ -1696,6 +1701,67 @@ camera_on() {
   grep -q 'first_local_frame' "$OUT/app-$side.log" || fail "$side: its camera sent no frame after pressing the camera button"
 }
 
+# camera_press <side> <word on the button> <on|off>: press the camera button and wait until that
+# side's camera is open or closed (the test pattern logs when it starts and ends).
+camera_press() {
+  local side="$1" word="$2" want="$3" xy up down log_file="$OUT/app-$1.log" _
+  wake_call "$side"
+  # shellcheck disable=SC2086 # the word is one or two words
+  xy="$(wait_text "$side" 8 any $word)" || { shot "$side" 29-no-button; fail "$side: no button \"$word\" on the call screen"; }
+  # shellcheck disable=SC2086 # "x y"
+  click "$side" $xy
+  for _ in $(seq 1 40); do
+    up="$(grep -c 'test pattern started' "$log_file")" || true
+    down="$(grep -c 'test pattern ended' "$log_file")" || true
+    if [[ "$want" == on ]] && ((up == down + 1)); then break; fi
+    if [[ "$want" == off ]] && ((up == down && up > 0)); then break; fi
+    sleep 0.25
+  done
+  log "$side: pressed \"$word\" at $xy; its camera opened $up and closed $down times (wanted: $want)"
+  if [[ "$want" == on ]]; then ((up == down + 1)); else ((up == down)); fi ||
+    fail "$side: its camera did not turn $want"
+}
+
+# camera_switches: a voice call becomes a video call from each side, and in the video call each
+# side's camera goes off and on again. The button's word is checked in every state.
+camera_switches() {
+  local side
+  camera_press B "Video call" on
+  sleep 2
+  shot A 21-B-turned-video-on
+  shot B 21-B-turned-video-on
+  camera_press A "Camera off" on
+  sleep 2
+  video_check A B
+  video_check B A
+  [[ "$(result_get VIDEO_A_OK)$(result_get VIDEO_B_OK)" == yesyes ]] || fail "a picture is missing with both cameras on"
+  camera_press A "Camera on" off
+  sleep 2
+  shot A 22-A-camera-off
+  shot B 22-A-camera-off
+  camera_press A "Camera off" on
+  camera_press B "Camera on" off
+  sleep 2
+  shot A 23-B-camera-off
+  shot B 23-B-camera-off
+  camera_press B "Camera off" on
+  sleep 2
+  video_check A B
+  video_check B A
+  [[ "$(result_get VIDEO_A_OK)$(result_get VIDEO_B_OK)" == yesyes ]] || fail "a picture is missing after the cameras were off"
+  camera_press B "Camera on" off
+  camera_press A "Camera on" off
+  for side in A B; do
+    wait_text "$side" 10 any Video call >/dev/null || fail "$side: with both cameras off it is not a voice call again"
+    shot "$side" 24-both-off
+  done
+  camera_press A "Video call" on
+  sleep 2
+  shot A 25-A-turned-video-on
+  shot B 25-A-turned-video-on
+  result CAMERA_SWITCHES yes
+}
+
 # call_drive: A calls B from the chat menu, B accepts, both call screens name the call, it runs
 # CALL_SECS seconds (speaker byte offsets mark the connected span), A hangs up.
 call_drive() {
@@ -1762,6 +1828,7 @@ call_drive() {
     video_check A B
     video_check B A
   fi
+  [[ "$CALL" != switch ]] || camera_switches
   sleep 2
   bridge_snapshot during-call
   shot A 14-in-call
@@ -1922,6 +1989,7 @@ call_evidence() {
     [[ "$(result_get "CALL_CONNECTED_$side")" == yes ]] || ok=no
     [[ "$(result_get "AUDIO_${side}_OK")" == yes ]] || ok=no
     if [[ "$CALL" == video ]]; then [[ "$(result_get "VIDEO_${side}_OK")" == yes ]] || ok=no; fi
+    if [[ "$CALL" == switch ]]; then [[ "$(result_get CAMERA_SWITCHES)" == yes ]] || ok=no; fi
   done
   result CALL_OK "$ok"
   log "call ($CALL): connected A $(result_get CALL_CONNECTED_A) B $(result_get CALL_CONNECTED_B); audio A $(result_get AUDIO_A_OK) B $(result_get AUDIO_B_OK)$([[ "$CALL" == video ]] && echo "; video A $(result_get VIDEO_A_OK) B $(result_get VIDEO_B_OK)") — $ok"
