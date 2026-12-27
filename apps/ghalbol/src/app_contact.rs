@@ -5,6 +5,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, RosterEntry};
 use crate::App;
 use crate::chat_helpers::*;
+use crate::menu_row::MenuRowWidgetRefExt;
 use crate::{i18n, short_key, splash_f64, splash_string};
 
 /// The name a person gave to this contact. Without one the list shows a short key, which is no
@@ -49,7 +50,7 @@ impl App {
             (ids!(menu_rename_button), "rename"),
             (ids!(menu_remove_button), "remove_contact"),
         ] {
-            if self.ui.button(cx, id).clicked(actions) {
+            if self.ui.menu_row(cx, id).clicked(actions) {
                 self.set_chat_menu_open(cx, false);
                 self.open_page(cx, page);
             }

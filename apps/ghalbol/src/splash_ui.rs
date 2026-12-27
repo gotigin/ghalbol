@@ -674,13 +674,13 @@ script_mod! {
                                     flow: Down
                                     spacing: 0
                                     padding: Inset{left: 8. right: 8. top: 4. bottom: 8.}
-                                    menu_call_button := MenuRow{ text: "Voice call" }
-                                    menu_video_button := MenuRow{ text: "Video call" }
-                                    menu_live_button := MenuRow{ visible: false text: "" }
-                                    menu_share_button := MenuRow{ text: "Share invitation" }
-                                    menu_join_button := MenuRow{ text: "Join someone" }
-                                    menu_add_button := MenuRow{ text: "Add contact" }
-                                    menu_rename_button := MenuRow{ visible: false text: "" }
+                                    menu_call_button := MenuRow{ sign: "\u{f095}" text: "Voice call" }
+                                    menu_video_button := MenuRow{ sign: "\u{f03d}" text: "Video call" }
+                                    menu_live_button := MenuRow{ sign: "\u{f519}" visible: false text: "" }
+                                    menu_share_button := MenuRow{ sign: "\u{f1e0}" text: "Share invitation" }
+                                    menu_join_button := MenuRow{ sign: "\u{f0c1}" text: "Join someone" }
+                                    menu_add_button := MenuRow{ sign: "\u{f234}" text: "Add contact" }
+                                    menu_rename_button := MenuRow{ sign: "\u{f304}" visible: false text: "" }
                                     // This contact only; the switch in Settings covers everyone.
                                     menu_hide_address := View{
                                         visible: false
@@ -691,19 +691,12 @@ script_mod! {
                                         contact_hide_address_switch := Switch{ text: "Hide my address" }
                                         contact_hide_address_warning_lbl := WarningText{ text: "" }
                                     }
-                                    menu_old_button := MenuRow{ text: "" visible: false }
-                                    menu_block_button := MenuRow{ text: "Block" }
-                                    menu_report_button := MenuRow{ text: "" }
-                                    menu_remove_button := MenuRow{
-                                        visible: false
-                                        text: ""
-                                        draw_text.color: #C62828
-                                        draw_text.color_hover: #C62828
-                                        draw_text.color_down: #C62828
-                                        draw_text.color_focus: #C62828
-                                    }
-                                    menu_only_button := MenuRow{ text: "" }
-                                    menu_lock_button := MenuRow{ text: "Lock" }
+                                    menu_old_button := MenuRow{ sign: "\u{f1da}" text: "" visible: false }
+                                    menu_block_button := MenuRow{ sign: "\u{f05e}" text: "Block" }
+                                    menu_report_button := MenuRow{ sign: "\u{f024}" text: "" }
+                                    menu_remove_button := MenuRowStop{ sign: "\u{f235}" visible: false text: "" }
+                                    menu_only_button := MenuRow{ sign: "\u{f075}" text: "" }
+                                    menu_lock_button := MenuRow{ sign: "\u{f023}" text: "Lock" }
                                 }
                                 chat_area := View{
                                     width: Fill
@@ -1211,17 +1204,26 @@ script_mod! {
                                                 }
                                             } }
                                             for i, row in state.message_options {
-                                                MenuRow{
-                                                    text: row.label
-                                                    padding: Inset{left: 20. right: 20. top: 12. bottom: 12.}
-                                                    grab_key_focus: false
-                                                    if row.risky == "1"
-                                                        draw_text.color: #C62828
-                                                    on_click: ||{
-                                                        mod.state.option = row.action
-                                                        mod.state.option_gen = mod.state.option_gen + 1
+                                                if row.risky == "1"
+                                                    MenuRowStop{
+                                                        sign: row.sign
+                                                        text: row.label
+                                                        padding: Inset{left: 20. right: 20. top: 12. bottom: 12.}
+                                                        on_click: ||{
+                                                            mod.state.option = row.action
+                                                            mod.state.option_gen = mod.state.option_gen + 1
+                                                        }
                                                     }
-                                                }
+                                                else
+                                                    MenuRow{
+                                                        sign: row.sign
+                                                        text: row.label
+                                                        padding: Inset{left: 20. right: 20. top: 12. bottom: 12.}
+                                                        on_click: ||{
+                                                            mod.state.option = row.action
+                                                            mod.state.option_gen = mod.state.option_gen + 1
+                                                        }
+                                                    }
                                             }
                                         }
                                     }

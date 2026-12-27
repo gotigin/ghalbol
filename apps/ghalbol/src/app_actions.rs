@@ -4,6 +4,7 @@ use ghalbol_core::host;
 use crate::App;
 use crate::chat_helpers::*;
 use crate::i18n;
+use crate::menu_row::MenuRowWidgetRefExt;
 
 impl MatchEvent for App {
     fn handle_back_pressed(&mut self, cx: &mut Cx) -> bool {
@@ -302,7 +303,7 @@ impl MatchEvent for App {
             self.apply_status_preset(cx, "");
         }
         if self.ui.button(cx, ids!(trust_add_button)).clicked(actions)
-            || self.ui.button(cx, ids!(menu_add_button)).clicked(actions)
+            || self.ui.menu_row(cx, ids!(menu_add_button)).clicked(actions)
         {
             self.set_chat_menu_open(cx, false);
             let peer = self.open_peer.clone();
@@ -318,7 +319,7 @@ impl MatchEvent for App {
             self.refresh_roster(cx);
         }
         if self.ui.button(cx, ids!(trust_block_button)).clicked(actions)
-            || self.ui.button(cx, ids!(menu_block_button)).clicked(actions)
+            || self.ui.menu_row(cx, ids!(menu_block_button)).clicked(actions)
         {
             self.set_chat_menu_open(cx, false);
             let peer = self.open_peer.clone();
@@ -331,23 +332,23 @@ impl MatchEvent for App {
             let open = !self.chat_menu_open;
             self.set_chat_menu_open(cx, open);
         }
-        if self.ui.button(cx, ids!(menu_call_button)).clicked(actions) {
+        if self.ui.menu_row(cx, ids!(menu_call_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             self.dial(cx, false);
         }
-        if self.ui.button(cx, ids!(menu_video_button)).clicked(actions) {
+        if self.ui.menu_row(cx, ids!(menu_video_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             self.dial(cx, true);
         }
-        if self.ui.button(cx, ids!(menu_share_button)).clicked(actions) {
+        if self.ui.menu_row(cx, ids!(menu_share_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             self.open_page(cx, "invite");
         }
-        if self.ui.button(cx, ids!(menu_join_button)).clicked(actions) {
+        if self.ui.menu_row(cx, ids!(menu_join_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             self.open_page(cx, "join");
         }
-        if self.ui.button(cx, ids!(menu_lock_button)).clicked(actions)
+        if self.ui.menu_row(cx, ids!(menu_lock_button)).clicked(actions)
             || self.ui.button(cx, ids!(hub_lock_button)).clicked(actions)
         {
             self.set_chat_menu_open(cx, false);
