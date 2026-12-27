@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Echdynnwch archif y rhyddhad, yna ./install.sh (fesul defnyddiwr) neu ./run.sh i roi cynnig arni yn ei lle.
 names_eyebrow	Enwau
 names_title	Nod masnach, cwmni, brand
-names_body	Gotigin yw'r nod masnach (Lle mae technoleg yn cwrdd â darganfod). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yw'r cwmni. GhalBol yw'r brand ar gyfer cynhyrchion cyfathrebu; y safle hwn yw ghalbol.com. Y negesydd yw'r hyn sy'n dod allan heddiw. Mae enwau pecynnau a'r parth yn aros yn ghalbol — un gair. Nid oes brand camel-case ar wahân.
+names_body	Gotigin yw'r nod masnach (Lle mae technoleg yn cwrdd â darganfod). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yw'r cwmni. GhalBol yw'r brand ar gyfer cynhyrchion cyfathrebu; y safle hwn yw ghalbol.com. Y negesydd yw'r hyn sy'n dod allan heddiw. Mae enwau pecynnau a'r parth yn aros yn ghalbol — un gair.
 linux_eyebrow	Bwrdd gwaith
 linux_title	GhalBol ar gyfer Linux
 linux_lead	Pecyn cynhyrchu x86_64. Echdynnwch yr archif ac yna rhedwch ./install.sh (fesul defnyddiwr, i ~/.local) neu ./run.sh i roi cynnig arni yn ei lle.

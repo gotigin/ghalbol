@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	แตก​ไฟล์​เก็บ​รุ่น​แล้ว ./install.sh (ต่อ​ผู้​ใช้) หรือ ./run.sh เพื่อ​ลอง​ที่​ที่.
 names_eyebrow	ชื่อ
 names_title	เครื่องหมายการค้า, บริษัท, แบรนด์
-names_body	Gotigin คือ​เครื่องหมายการค้า (ที่​ซึ่ง​เทคโนโลยี​พบ​การ​ค้น​พบ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED คือ​บริษัท. GhalBol คือ​แบรนด์​ของ​ผลิตภัณฑ์​สื่อสาร; ไซต์​นี้​คือ ghalbol.com. ผู้​ส่ง​สาร​คือ​สิ่ง​ที่​ออก​วัน​นี้. ชื่อ​แพ็ก​เกจและ​โดเมน​ยัง​เป็น ghalbol — คำ​เดียว. ไม่มี​แบรนด์ camel case แยก.
+names_body	Gotigin คือ​เครื่องหมายการค้า (ที่​ซึ่ง​เทคโนโลยี​พบ​การ​ค้น​พบ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED คือ​บริษัท. GhalBol คือ​แบรนด์​ของ​ผลิตภัณฑ์​สื่อสาร; ไซต์​นี้​คือ ghalbol.com. ผู้​ส่ง​สาร​คือ​สิ่ง​ที่​ออก​วัน​นี้. ชื่อ​แพ็ก​เกจและ​โดเมน​ยัง​เป็น ghalbol — คำ​เดียว.
 linux_eyebrow	เด​สก์ท็อป
 linux_title	GhalBol สำหรับ Linux
 linux_lead	ชุด​ผลิต x86_64. แตก​ไฟล์​เก็บ​แล้ว​เรียก ./install.sh (ต่อ​ผู้​ใช้​ไป​ที่ ~/.local) หรือ ./run.sh เพื่อ​ลอง​ที่​ที่.

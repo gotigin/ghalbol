@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Разопаковайте архива на изданието, после ./install.sh (за потребител) или ./run.sh, за да пробвате на място.
 names_eyebrow	Имена
 names_title	Търговска марка, компания, марка
-names_body	Gotigin е търговската марка (Където технологията среща откритието). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED е компанията. GhalBol е марката за комуникационни продукти; този сайт е ghalbol.com. Месинджърът е това, което излиза днес. Имената на пакетите и домейнът остават ghalbol — една дума. Няма отделна марка в camel-case.
+names_body	Gotigin е търговската марка (Където технологията среща откритието). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED е компанията. GhalBol е марката за комуникационни продукти; този сайт е ghalbol.com. Месинджърът е това, което излиза днес. Имената на пакетите и домейнът остават ghalbol — една дума.
 linux_eyebrow	Работен плот
 linux_title	GhalBol за Linux
 linux_lead	Производствен пакет x86_64. Разопаковайте архива и пуснете ./install.sh (за потребител, в ~/.local) или ./run.sh, за да пробвате на място.

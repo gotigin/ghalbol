@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	නිකුතු සංරක්ෂිතය ගලවා, පසුව ./install.sh (පරිශීලකයෙකුට) හෝ එම ස්ථානයේ උත්සාහයට ./run.sh.
 names_eyebrow	නම්
 names_title	වෙළඳ ලකුණ, සමාගම, සන්නාමය
-names_body	Gotigin වෙළඳ ලකුණයි (තාක්ෂණය සොයාගැනීම හමුවන තැන). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED සමාගමයි. GhalBol සන්නිවේදන නිෂ්පාදනවල සන්නාමයයි; මෙම අඩවිය ghalbol.com. පණිවිඩකරු අද පිටවන්නේය. පැකේජ නම් සහ වසම ghalbol ලෙස පවතී — එක් වචනයක්. වෙනම camel-case සන්නාමයක් නැත.
+names_body	Gotigin වෙළඳ ලකුණයි (තාක්ෂණය සොයාගැනීම හමුවන තැන). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED සමාගමයි. GhalBol සන්නිවේදන නිෂ්පාදනවල සන්නාමයයි; මෙම අඩවිය ghalbol.com. පණිවිඩකරු අද පිටවන්නේය. පැකේජ නම් සහ වසම ghalbol ලෙස පවතී — එක් වචනයක්.
 linux_eyebrow	ඩෙස්ක්ටොප්
 linux_title	Linux සඳහා GhalBol
 linux_lead	x86_64 නිෂ්පාදන බණ්ඩලය. සංරක්ෂිතය ගලවා ./install.sh (පරිශීලකයෙකුට, ~/.local තුළ) හෝ එම ස්ථානයේ උත්සාහයට ./run.sh ධාවනය කරන්න.

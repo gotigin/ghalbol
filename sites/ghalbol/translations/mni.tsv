@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	ꯔꯤꯂꯤꯖ ꯑꯥꯔꯀꯥꯏꯕ ꯊꯣꯡꯕꯤꯌꯨ, ꯃꯇꯨꯡꯗ ./install.sh (ꯁꯤꯖꯤꯟꯅꯔꯤꯕ ꯈꯨꯗꯤꯡꯃꯛ) ꯅꯠꯔꯒꯥ ꯃꯐꯝꯗ ꯍꯣꯠꯅꯕ ./run.sh.
 names_eyebrow	ꯃꯃꯤꯡꯁꯤꯡ
 names_title	ꯕꯦꯄꯥꯔ ꯃꯤꯡ, ꯀꯝꯄꯦꯅꯤ, ꯕ꯭ꯔꯥꯟꯗ
-names_body	Gotigin ꯕꯦꯄꯥꯔ ꯃꯤꯡꯅꯤ (ꯇꯦꯛꯅꯣꯂꯣꯖꯤ ꯊꯤꯕꯒ ꯎꯅꯕ ꯃꯐꯝ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ꯀꯝꯄꯦꯅꯤꯅꯤ. GhalBol ꯄꯥꯎ ꯄꯨꯛꯅꯤꯡ ꯄ꯭ꯔꯣꯗꯛꯇꯒꯤ ꯕ꯭ꯔꯥꯟꯗꯅꯤ. ꯁꯥꯏꯠ ꯑꯁꯤ ghalbol.com ꯅꯤ. ꯃꯦꯁꯦꯟꯖꯔ ꯉꯁꯤ ꯊꯣꯔꯛꯄꯅꯤ. ꯄꯦꯀꯦꯖ ꯃꯃꯤꯡ ꯑꯃꯁꯨꯡ ꯗꯣꯃꯦꯟ ghalbol ꯍꯥꯏꯅ ꯂꯩ — ꯋꯥꯍꯩ ꯑꯃ. ꯇꯣꯏꯅꯕ camel-case ꯕ꯭ꯔꯥꯟꯗ ꯂꯩꯇꯦ.
+names_body	Gotigin ꯕꯦꯄꯥꯔ ꯃꯤꯡꯅꯤ (ꯇꯦꯛꯅꯣꯂꯣꯖꯤ ꯊꯤꯕꯒ ꯎꯅꯕ ꯃꯐꯝ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ꯀꯝꯄꯦꯅꯤꯅꯤ. GhalBol ꯄꯥꯎ ꯄꯨꯛꯅꯤꯡ ꯄ꯭ꯔꯣꯗꯛꯇꯒꯤ ꯕ꯭ꯔꯥꯟꯗꯅꯤ. ꯁꯥꯏꯠ ꯑꯁꯤ ghalbol.com ꯅꯤ. ꯃꯦꯁꯦꯟꯖꯔ ꯉꯁꯤ ꯊꯣꯔꯛꯄꯅꯤ. ꯄꯦꯀꯦꯖ ꯃꯃꯤꯡ ꯑꯃꯁꯨꯡ ꯗꯣꯃꯦꯟ ghalbol ꯍꯥꯏꯅ ꯂꯩ — ꯋꯥꯍꯩ ꯑꯃ.
 linux_eyebrow	ꯗꯦꯁ꯭ꯛꯇꯣꯞ
 linux_title	Linux ꯒꯤꯗꯃꯛ GhalBol
 linux_lead	x86_64 ꯊꯣꯔꯛꯄ ꯕꯟꯗꯜ. ꯑꯥꯔꯀꯥꯏꯕ ꯊꯣꯡꯕꯤꯌꯨ, ꯃꯇꯨꯡꯗ ./install.sh (ꯁꯤꯖꯤꯟꯅꯔꯤꯕ ꯈꯨꯗꯤꯡꯃꯛ, ~/.local ꯃꯅꯨꯡꯗ) ꯅꯠꯔꯒꯥ ꯃꯐꯝꯗ ꯍꯣꯠꯅꯕ ./run.sh ꯆꯠꯍꯟꯕꯤꯌꯨ.

@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	విడుదల ఆర్కైవ్‌ను విప్పి, తర్వాత ./install.sh (వినియోగదారుకు) లేదా అక్కడే ప్రయత్నించేందుకు ./run.sh.
 names_eyebrow	పేర్లు
 names_title	ట్రేడ్‌మార్క్, కంపెనీ, బ్రాండ్
-names_body	Gotigin ట్రేడ్‌మార్క్ (సాంకేతికత ఆవిష్కరణను కలిసే చోటు). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED కంపెనీ. GhalBol సంభాషణ ఉత్పత్తుల బ్రాండ్; ఈ సైట్ ghalbol.com. సందేశవాహకమే ఈరోజు వస్తుంది. ప్యాకేజీ పేర్లు మరియు డొమైన్ ghalbolగానే ఉంటాయి — ఒక పదం. వేరే ఒంటె అక్షర బ్రాండ్ లేదు.
+names_body	Gotigin ట్రేడ్‌మార్క్ (సాంకేతికత ఆవిష్కరణను కలిసే చోటు). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED కంపెనీ. GhalBol సంభాషణ ఉత్పత్తుల బ్రాండ్; ఈ సైట్ ghalbol.com. సందేశవాహకమే ఈరోజు వస్తుంది. ప్యాకేజీ పేర్లు మరియు డొమైన్ ghalbolగానే ఉంటాయి — ఒక పదం.
 linux_eyebrow	డెస్క్‌టాప్
 linux_title	Linux కోసం GhalBol
 linux_lead	x86_64 ఉత్పత్తి బండిల్. ఆర్కైవ్‌ను విప్పి, తర్వాత ./install.sh నడపండి (వినియోగదారుకు, ~/.localలో) లేదా అక్కడే ప్రయత్నించేందుకు ./run.sh.

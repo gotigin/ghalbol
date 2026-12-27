@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Khupha ingobo yeshishini, emva koko ./install.sh (ngomsebenzisi ngamnye) okanye ./run.sh ukuze uzame apho.
 names_eyebrow	Amagama
 names_title	Uphawu lorhwebo, inkampani, uphawu
-names_body	I-Gotigin luphawu lorhwebo (Apho ubugcisa buhlangana nokufumanisa). I-GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yinkampani. I-GhalBol luphawu lweemveliso zonxibelelwano; esi sayithi ngu-ghalbol.com. Isithunywa yile nto iphuma namhlanje. Amagama eepakethe nedomeyini ahlala e-ghalbol — igama elinye. Alukho uphawu olwahlukileyo lwe-camel-case.
+names_body	I-Gotigin luphawu lorhwebo (Apho ubugcisa buhlangana nokufumanisa). I-GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yinkampani. I-GhalBol luphawu lweemveliso zonxibelelwano; esi sayithi ngu-ghalbol.com. Isithunywa yile nto iphuma namhlanje. Amagama eepakethe nedomeyini ahlala e-ghalbol — igama elinye.
 linux_eyebrow	Idesika
 linux_title	I-GhalBol ye-Linux
 linux_lead	Ipakethe yemveliso ye-x86_64. Khupha ingobo uze uqalise i-./install.sh (ngomsebenzisi ngamnye, ku-~/.local) okanye i-./run.sh ukuze uzame apho.

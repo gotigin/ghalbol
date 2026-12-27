@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	ریلیز آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh.
 names_eyebrow	ناو
 names_title	تجارتی نشان، کمپنی، برانڈ
-names_body	Gotigin چھُ تجارتی نشان (یتہِ ٹیکنالوجی دریافتَس سٟتۍ مِلان چھِ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED چھُ کمپنی. GhalBol چھُ رابطٕہٕ پروڈکٹ ہُند برانڈ؛ یہِ سائٹ چھُ ghalbol.com. پٲغام رساوُن والہِ چھُ از نِران. پیکج ناو تہٕ ڈومین چھِ ghalbol روزان — اکھ لفظ. الگ camel-case برانڈ چھُنہٕ.
+names_body	Gotigin چھُ تجارتی نشان (یتہِ ٹیکنالوجی دریافتَس سٟتۍ مِلان چھِ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED چھُ کمپنی. GhalBol چھُ رابطٕہٕ پروڈکٹ ہُند برانڈ؛ یہِ سائٹ چھُ ghalbol.com. پٲغام رساوُن والہِ چھُ از نِران. پیکج ناو تہٕ ڈومین چھِ ghalbol روزان — اکھ لفظ.
 linux_eyebrow	ڈیسک ٹاپ
 linux_title	Linux خٲطرٕ GhalBol
 linux_lead	x86_64 پیداوار بنڈل. آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف، ~/.local اندر) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh چلاوِو.

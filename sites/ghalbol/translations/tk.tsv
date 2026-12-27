@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Çykarylyş arhiwini açyň, soň ./install.sh (ulanyjy üçin) ýa-da ýerinde synamak üçin ./run.sh.
 names_eyebrow	Atlar
 names_title	Söwda belgisi, kompaniýa, brend
-names_body	Gotigin söwda belgisidir (Tehnologiýa açyş bilen duşýan ýer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniýadyr. GhalBol aragatnaşyk önümleriniň brendidir; bu sahypa ghalbol.com. Habarçy şu gün çykýanydyr. Paket atlary we domen ghalbol bolup galýar — bir söz. Aýratyn camel-case brendi ýok.
+names_body	Gotigin söwda belgisidir (Tehnologiýa açyş bilen duşýan ýer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniýadyr. GhalBol aragatnaşyk önümleriniň brendidir; bu sahypa ghalbol.com. Habarçy şu gün çykýanydyr. Paket atlary we domen ghalbol bolup galýar — bir söz.
 linux_eyebrow	Iş stoly
 linux_title	Linux üçin GhalBol
 linux_lead	x86_64 önümçilik toplumy. Arhiwi açyp, ./install.sh (ulanyjy üçin, ~/.local içine) ýa-da ýerinde synamak üçin ./run.sh işlediň.

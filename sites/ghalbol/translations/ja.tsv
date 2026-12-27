@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	リリースの書庫を展開し、./install.sh（ユーザーごと）または ./run.sh でその場で試します。
 names_eyebrow	名称
 names_title	商標、会社、ブランド
-names_body	Gotigin は商標です（技術が発見と出会う場所）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED が会社です。GhalBol はコミュニケーション製品のブランドで、このサイトは ghalbol.com です。メッセンジャーが、いま出しているものです。パッケージ名とドメインは ghalbol のまま — 一語です。別のキャメルケースのブランドはありません。
+names_body	Gotigin は商標です（技術が発見と出会う場所）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED が会社です。GhalBol はコミュニケーション製品のブランドで、このサイトは ghalbol.com です。メッセンジャーが、いま出しているものです。パッケージ名とドメインは ghalbol のまま — 一語です。
 linux_eyebrow	デスクトップ
 linux_title	Linux 向け GhalBol
 linux_lead	x86_64 の製品版一式。書庫を展開し、./install.sh（ユーザーごと、~/.local へ）または ./run.sh でその場で試します。

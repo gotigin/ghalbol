@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Paki lahti väljalaskearhiiv, siis ./install.sh (kasutaja kohta) või ./run.sh, et proovida kohapeal.
 names_eyebrow	Nimed
 names_title	Kaubamärk, ettevõte, bränd
-names_body	Gotigin on kaubamärk (Kus tehnoloogia kohtub avastusega). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on ettevõte. GhalBol on bränd suhtlustoodetele; see sait on ghalbol.com. Sõnumitooja on see, mis täna ilmub. Paketinimed ja domeen jäävad ghalbol — üks sõna. Eraldi camel-case brändi ei ole.
+names_body	Gotigin on kaubamärk (Kus tehnoloogia kohtub avastusega). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on ettevõte. GhalBol on bränd suhtlustoodetele; see sait on ghalbol.com. Sõnumitooja on see, mis täna ilmub. Paketinimed ja domeen jäävad ghalbol — üks sõna.
 linux_eyebrow	Töölaud
 linux_title	GhalBol Linuxile
 linux_lead	x86_64 tootmispakett. Paki arhiiv lahti ja käivita ./install.sh (kasutaja kohta, kausta ~/.local) või ./run.sh, et proovida kohapeal.

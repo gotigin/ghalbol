@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Csomagolja ki a kiadás archívumát, majd ./install.sh (felhasználónként) vagy ./run.sh a helybeni próbához.
 names_eyebrow	Nevek
 names_title	Védjegy, társaság, márka
-names_body	A Gotigin a védjegy (Ahol a technológia találkozik a felfedezéssel). A GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED a társaság. A GhalBol a kommunikációs termékek márkája; ez az oldal a ghalbol.com. Az üzenetküldő az, ami ma megjelenik. A csomagnevek és a tartomány ghalbol marad — egy szó. Nincs külön camel case márka.
+names_body	A Gotigin a védjegy (Ahol a technológia találkozik a felfedezéssel). A GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED a társaság. A GhalBol a kommunikációs termékek márkája; ez az oldal a ghalbol.com. Az üzenetküldő az, ami ma megjelenik. A csomagnevek és a tartomány ghalbol marad — egy szó.
 linux_eyebrow	Asztal
 linux_title	GhalBol Linuxra
 linux_lead	x86_64 gyártási csomag. Csomagolja ki az archívumot, majd futtassa a ./install.sh fájlt (felhasználónként, a ~/.local könyvtárba) vagy a ./run.sh fájlt a helybeni próbához.

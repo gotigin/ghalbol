@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Чыгарылыш архивин ачыңыз, андан кийин ./install.sh (колдонуучуга) же ордунда сыноо үчүн ./run.sh.
 names_eyebrow	Аталыштар
 names_title	Соода белгиси, компания, бренд
-names_body	Gotigin — соода белгиси (Технология ачылыш менен жолуккан жер). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — компания. GhalBol — байланыш өнүмдөрүнүн бренди; бул сайт ghalbol.com. Кабарчы — бүгүн чыкканы. Топтом аталыштары менен домен ghalbol бойдон калат — бир сөз. Өзүнчө camel-case бренди жок.
+names_body	Gotigin — соода белгиси (Технология ачылыш менен жолуккан жер). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — компания. GhalBol — байланыш өнүмдөрүнүн бренди; бул сайт ghalbol.com. Кабарчы — бүгүн чыкканы. Топтом аталыштары менен домен ghalbol бойдон калат — бир сөз.
 linux_eyebrow	Иш тактасы
 linux_title	Linux үчүн GhalBol
 linux_lead	x86_64 өндүрүш топтому. Архивди ачып, ./install.sh (колдонуучуга, ~/.local ичине) же ордунда сыноо үчүн ./run.sh иштетиңиз.

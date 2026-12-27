@@ -44,7 +44,7 @@ plat_linux	لینکس x86_64
 plat_linux_body	ریلیز آرکائیو نکالیں، پھر ./install.sh (فی صارف) یا وہیں آزمانے کے لیے ./run.sh چلائیں۔
 names_eyebrow	نام
 names_title	ٹریڈ مارک، کمپنی، برانڈ
-names_body	Gotigin ٹریڈ مارک ہے (Where Technology Meets Discovery)۔ GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED کمپنی ہے۔ GhalBol مواصلاتی مصنوعات کا برانڈ ہے؛ یہ سائٹ ghalbol.com ہے۔ میسنجر وہی ہے جو آج بھیجا جاتا ہے۔ پیکج نام اور ڈومین ghalbol رہتے ہیں — ایک لفظ۔ کوئی الگ کیمیل کیس برانڈ نہیں۔
+names_body	Gotigin ٹریڈ مارک ہے (Where Technology Meets Discovery)۔ GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED کمپنی ہے۔ GhalBol مواصلاتی مصنوعات کا برانڈ ہے؛ یہ سائٹ ghalbol.com ہے۔ میسنجر وہی ہے جو آج بھیجا جاتا ہے۔ پیکج نام اور ڈومین ghalbol رہتے ہیں — ایک لفظ۔
 linux_eyebrow	ڈیسک ٹاپ
 linux_title	لینکس کے لیے GhalBol
 linux_lead	x86_64 پروڈکشن بنڈل۔ آرکائیو نکالیں، پھر ./install.sh چلائیں (فی صارف، ~/.local میں) یا وہیں آزمانے کے لیے ./run.sh۔

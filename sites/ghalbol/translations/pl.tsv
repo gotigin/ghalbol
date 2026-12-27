@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Rozpakuj archiwum wydania, potem ./install.sh (dla użytkownika) albo ./run.sh, żeby sprawdzić na miejscu.
 names_eyebrow	Nazwy
 names_title	Znak towarowy, firma, marka
-names_body	Gotigin to znak towarowy (Gdzie technologia spotyka odkrycie). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED to firma. GhalBol to marka produktów do komunikacji; ta strona to ghalbol.com. Komunikator jest tym, co wychodzi dziś. Nazwy pakietów i domena zostają ghalbol — jedno słowo. Nie ma osobnej marki w camel case.
+names_body	Gotigin to znak towarowy (Gdzie technologia spotyka odkrycie). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED to firma. GhalBol to marka produktów do komunikacji; ta strona to ghalbol.com. Komunikator jest tym, co wychodzi dziś. Nazwy pakietów i domena zostają ghalbol — jedno słowo.
 linux_eyebrow	Pulpit
 linux_title	GhalBol na Linux
 linux_lead	Pakiet produkcyjny x86_64. Rozpakuj archiwum, potem uruchom ./install.sh (dla użytkownika, do ~/.local) albo ./run.sh, żeby sprawdzić na miejscu.

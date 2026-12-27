@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Pura julkaisuarkisto, sitten ./install.sh (käyttäjää kohti) tai ./run.sh kokeillaksesi paikallaan.
 names_eyebrow	Nimet
 names_title	Tavaramerkki, yhtiö, tuotemerkki
-names_body	Gotigin on tavaramerkki (Siellä missä teknologia kohtaa löytämisen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on yhtiö. GhalBol on viestintätuotteiden tuotemerkki; tämä sivusto on ghalbol.com. Viestiohjelma on se, mikä julkaistaan tänään. Pakettien nimet ja verkkotunnus pysyvät ghalbol — yksi sana. Erillistä camel case -merkkiä ei ole.
+names_body	Gotigin on tavaramerkki (Siellä missä teknologia kohtaa löytämisen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on yhtiö. GhalBol on viestintätuotteiden tuotemerkki; tämä sivusto on ghalbol.com. Viestiohjelma on se, mikä julkaistaan tänään. Pakettien nimet ja verkkotunnus pysyvät ghalbol — yksi sana.
 linux_eyebrow	Työpöytä
 linux_title	GhalBol Linuxille
 linux_lead	x86_64-tuotantopaketti. Pura arkisto ja aja sitten ./install.sh (käyttäjää kohti, hakemistoon ~/.local) tai ./run.sh kokeillaksesi paikallaan.

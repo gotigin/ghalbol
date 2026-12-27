@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Yọ àkójọpọ̀ ìtẹ̀jáde, lẹ́yìn náà ./install.sh (fún olùlò kọ̀ọ̀kan) tàbí ./run.sh láti gbìyànjú ní ibẹ̀.
 names_eyebrow	Àwọn orúkọ
 names_title	Àmì ìṣòwò, ilé iṣẹ́, àmì
-names_body	Gotigin ni àmì ìṣòwò (Ibí ìmọ̀ ẹ̀rọ tí pàdé ìwárí). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni ilé iṣẹ́. GhalBol ni àmì fún àwọn ọjà ìbánisọ̀rọ̀; ojú òpó yìí ni ghalbol.com. Oníṣẹ́ ìránṣẹ́ ni ohun tó ń jáde lónìí. Àwọn orúkọ pákéèjì àti ibùgbé ń wà gẹ́gẹ́ bí ghalbol — ọ̀rọ̀ kan. Kò sí àmì camel-case ọtọ̀.
+names_body	Gotigin ni àmì ìṣòwò (Ibí ìmọ̀ ẹ̀rọ tí pàdé ìwárí). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni ilé iṣẹ́. GhalBol ni àmì fún àwọn ọjà ìbánisọ̀rọ̀; ojú òpó yìí ni ghalbol.com. Oníṣẹ́ ìránṣẹ́ ni ohun tó ń jáde lónìí. Àwọn orúkọ pákéèjì àti ibùgbé ń wà gẹ́gẹ́ bí ghalbol — ọ̀rọ̀ kan.
 linux_eyebrow	Tábìlì iṣẹ́
 linux_title	GhalBol fún Linux
 linux_lead	Pákéèjì iṣelọ́pọ̀ x86_64. Yọ àkójọpọ̀ kí o sì ṣe ./install.sh (fún olùlò kọ̀ọ̀kan, sínú ~/.local) tàbí ./run.sh láti gbìyànjú ní ibẹ̀.

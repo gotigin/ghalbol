@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	חלצו את ארכיון המהדורה, ואז ./install.sh (למשתמש) או ./run.sh כדי לנסות במקום.
 names_eyebrow	שמות
 names_title	סימן מסחר, חברה, מותג
-names_body	Gotigin הוא סימן המסחר (המקום שבו הטכנולוגיה פוגשת את הגילוי). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED היא החברה. GhalBol הוא המותג למוצרי תקשורת; האתר הזה הוא ghalbol.com. המסר הוא מה שיוצא היום. שמות החבילות והדומיין נשארים ghalbol — מילה אחת. אין מותג נפרד ב-camel case.
+names_body	Gotigin הוא סימן המסחר (המקום שבו הטכנולוגיה פוגשת את הגילוי). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED היא החברה. GhalBol הוא המותג למוצרי תקשורת; האתר הזה הוא ghalbol.com. המסר הוא מה שיוצא היום. שמות החבילות והדומיין נשארים ghalbol — מילה אחת.
 linux_eyebrow	שולחן עבודה
 linux_title	GhalBol ל-Linux
 linux_lead	חבילת ייצור ל-x86_64. חלצו את הארכיון, ואז הריצו ./install.sh (למשתמש, אל ~/.local) או ./run.sh כדי לנסות במקום.

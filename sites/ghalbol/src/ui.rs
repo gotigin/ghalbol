@@ -679,7 +679,7 @@ script_mod! {
                             names := Band{
                                 names_eyebrow := Eyebrow{ body: "Names" }
                                 names_title := Subhead{ body: "Trademark, company, brand" }
-                                names_body := Body{ body: "Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is the company. GhalBol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word. There is no separate camel-case brand." }
+                                names_body := Body{ body: "Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is the company. GhalBol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word." }
                             }
 
                             closing := BandAlt{

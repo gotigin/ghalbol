@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Atpakojiet laidiena arhīvu, tad ./install.sh (katram lietotājam) vai ./run.sh, lai izmēģinātu uz vietas.
 names_eyebrow	Nosaukumi
 names_title	Preču zīme, uzņēmums, zīmols
-names_body	Gotigin ir preču zīme (Kur tehnoloģija satiek atklājumu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ir uzņēmums. GhalBol ir zīmols saziņas produktiem; šī vietne ir ghalbol.com. Ziņotājs ir tas, kas iznāk šodien. Pakotņu nosaukumi un domēns paliek ghalbol — viens vārds. Atsevišķa camel-case zīmola nav.
+names_body	Gotigin ir preču zīme (Kur tehnoloģija satiek atklājumu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ir uzņēmums. GhalBol ir zīmols saziņas produktiem; šī vietne ir ghalbol.com. Ziņotājs ir tas, kas iznāk šodien. Pakotņu nosaukumi un domēns paliek ghalbol — viens vārds.
 linux_eyebrow	Darbvirsma
 linux_title	GhalBol Linux ierīcēm
 linux_lead	x86_64 ražošanas pakotne. Atpakojiet arhīvu un palaidiet ./install.sh (katram lietotājam, mapē ~/.local) vai ./run.sh, lai izmēģinātu uz vietas.

@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Bain an chartlann eisiúna, ansin ./install.sh (in aghaidh an úsáideora) nó ./run.sh chun triail a bhaint as san áit.
 names_eyebrow	Ainmneacha
 names_title	Trádmharc, cuideachta, branda
-names_body	Is é Gotigin an trádmharc (Áit a mbuaileann an teicneolaíocht leis an bhfionnachtain). Is í GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED an chuideachta. Is é GhalBol an branda do tháirgí cumarsáide; is é an suíomh seo ghalbol.com. Is é an teachtaire an rud a thagann amach inniu. Fanann ainmneacha pacáiste agus an fearann ghalbol — focal amháin. Níl branda camel-case ar leith ann.
+names_body	Is é Gotigin an trádmharc (Áit a mbuaileann an teicneolaíocht leis an bhfionnachtain). Is í GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED an chuideachta. Is é GhalBol an branda do tháirgí cumarsáide; is é an suíomh seo ghalbol.com. Is é an teachtaire an rud a thagann amach inniu. Fanann ainmneacha pacáiste agus an fearann ghalbol — focal amháin.
 linux_eyebrow	Deasc
 linux_title	GhalBol do Linux
 linux_lead	Pacáiste táirgeachta x86_64. Bain an chartlann agus rith ./install.sh (in aghaidh an úsáideora, isteach i ~/.local) nó ./run.sh chun triail a bhaint as san áit.

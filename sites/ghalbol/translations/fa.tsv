@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	بایگانی انتشار را باز کنید، سپس ./install.sh (برای هر کاربر) یا ./run.sh برای آزمایش در جا.
 names_eyebrow	نام‌ها
 names_title	علامت تجاری، شرکت، نشان
-names_body	Gotigin علامت تجاری است (جایی که فناوری به کشف می‌رسد). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED شرکت است. GhalBol نشان محصولات ارتباط است؛ این سایت ghalbol.com است. پیام‌رسان همان است که امروز منتشر می‌شود. نام بسته‌ها و دامنه ghalbol می‌مانند — یک واژه. نشان جداگانه‌ای به سبک camel case نیست.
+names_body	Gotigin علامت تجاری است (جایی که فناوری به کشف می‌رسد). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED شرکت است. GhalBol نشان محصولات ارتباط است؛ این سایت ghalbol.com است. پیام‌رسان همان است که امروز منتشر می‌شود. نام بسته‌ها و دامنه ghalbol می‌مانند — یک واژه.
 linux_eyebrow	دسکتاپ
 linux_title	GhalBol برای Linux
 linux_lead	بستهٔ تولید x86_64. بایگانی را باز کنید، سپس ./install.sh را اجرا کنید (برای هر کاربر، در ~/.local) یا ./run.sh برای آزمایش در جا.

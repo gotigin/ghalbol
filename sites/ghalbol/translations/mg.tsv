@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Esory ny tahirin-kevitra famoahana, avy eo ./install.sh (isan'ny mpampiasa) na ./run.sh hizaha toerana.
 names_eyebrow	Anarana
 names_title	Marika varotra, orinasa, marika
-names_body	Gotigin no marika varotra (Izay ihaonan'ny teknolojia sy ny fahitana). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED no orinasa. GhalBol no marika ho an'ny vokatra fifandraisana; ity tranokala ity dia ghalbol.com. Ny iraka no mivoaka anio. Ny anaran'ny fonosana sy ny sehatra dia mijanona ho ghalbol — teny iray. Tsy misy marika camel-case misaraka.
+names_body	Gotigin no marika varotra (Izay ihaonan'ny teknolojia sy ny fahitana). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED no orinasa. GhalBol no marika ho an'ny vokatra fifandraisana; ity tranokala ity dia ghalbol.com. Ny iraka no mivoaka anio. Ny anaran'ny fonosana sy ny sehatra dia mijanona ho ghalbol — teny iray.
 linux_eyebrow	Birao
 linux_title	GhalBol ho an'ny Linux
 linux_lead	Fonosana famokarana x86_64. Esory ny tahiry ary alefaso ./install.sh (isan'ny mpampiasa, ao amin'ny ~/.local) na ./run.sh hizaha toerana.

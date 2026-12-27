@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Eipe'a ñeñongatu ñemosẽ, upéi ./install.sh (peteĩteĩ puruhárape) térã ./run.sh eha'ã hag̃ua upépe.
 names_eyebrow	Téra
 names_title	Terañemi, atýra, terañemi
-names_body	Gotigin ha'e terañemi (Moõpa tembiporu ojuajú ojejuhúvare). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ha'e atýra. GhalBol ha'e terañemi mba'e ñe'ẽmondo; ko tenda ha'e ghalbol.com. Ñe'ẽmondoha ha'e ojehecháva ko árape. Téra mbyaty ha tenda opyta ghalbol — ñe'ẽ peteĩ. Ndaipóri terañemi camel-case ambuéva.
+names_body	Gotigin ha'e terañemi (Moõpa tembiporu ojuajú ojejuhúvare). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ha'e atýra. GhalBol ha'e terañemi mba'e ñe'ẽmondo; ko tenda ha'e ghalbol.com. Ñe'ẽmondoha ha'e ojehecháva ko árape. Téra mbyaty ha tenda opyta ghalbol — ñe'ẽ peteĩ.
 linux_eyebrow	Mesa mba'apo
 linux_title	GhalBol Linux peg̃uarã
 linux_lead	Mbyaty apo x86_64. Eipe'a ñeñongatu ha ejapo ./install.sh (peteĩteĩ puruhárape, ~/.local ryepýpe) térã ./run.sh eha'ã hag̃ua upépe.
