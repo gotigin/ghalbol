@@ -58,39 +58,57 @@ use app_shell::asks_for_password;
 use hub_history::*;
 use env_load::*;
 
-// Android/APK only ships fonts listed here (plus the International set).
-// WorldFonts `self:resources/fonts/…` members must match these logical paths
-// or glyphs render as boxes / missing icons.
-app_main!(
-    App,
-    font_assets: [
-        "makepad_widgets/resources/fa-solid-900.ttf",
-        "ghalbol_app/resources/fonts/NotoSans-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansDevanagari-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansBengali-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansTamil-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansTelugu-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansGujarati-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansKannada-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansMalayalam-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansGurmukhi-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansOriya-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansArabic-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansHebrew-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansThai-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansSinhala-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansMyanmar-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansKhmer-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansLao-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansTibetan-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansEthiopic-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansThaana-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansGeorgian-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansArmenian-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansMeeteiMayek-Regular.ttf",
-        "ghalbol_app/resources/fonts/NotoSansOlChiki-Regular.ttf",
-    ]
-);
+/// Makepad's start. In a module of its own, because a computer asks something before it.
+mod start {
+    use super::App;
+    use makepad_widgets::*;
+
+    // Android/APK only ships fonts listed here (plus the International set).
+    // WorldFonts `self:resources/fonts/…` members must match these logical paths
+    // or glyphs render as boxes / missing icons.
+    app_main!(
+        App,
+        font_assets: [
+            "makepad_widgets/resources/fa-solid-900.ttf",
+            "ghalbol_app/resources/fonts/NotoSans-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansDevanagari-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansBengali-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansTamil-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansTelugu-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansGujarati-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansKannada-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansMalayalam-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansGurmukhi-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansOriya-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansArabic-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansHebrew-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansThai-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansSinhala-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansMyanmar-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansKhmer-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansLao-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansTibetan-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansEthiopic-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansThaana-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansGeorgian-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansArmenian-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansMeeteiMayek-Regular.ttf",
+            "ghalbol_app/resources/fonts/NotoSansOlChiki-Regular.ttf",
+        ]
+    );
+
+    #[cfg(not(target_os = "android"))]
+    pub(crate) const MAKEPAD: fn() = main;
+}
+
+#[cfg(not(target_os = "android"))]
+fn main() {
+    load_env_once();
+    // The copy that runs already has come to the front and has the link.
+    if host::is_first_copy(&host::default_app_namespace(), link_argument().as_deref()) {
+        start::MAKEPAD();
+    }
+}
 
 
 /// Room above the keyboard, in layout points, from which a chat keeps its call buttons.
@@ -506,6 +524,15 @@ impl AppMain for App {
     }
 }
 
+/// The invitation link the app was started with.
+fn link_argument() -> Option<String> {
+    let link = std::env::args().skip(1).find(|arg| {
+        let t = arg.trim();
+        t.starts_with("ghalbol://") || t.contains("ghalbol.com/connect/")
+    })?;
+    Some(strip_surrounding_quotes(&link))
+}
+
 impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
@@ -558,14 +585,11 @@ impl App {
             // Before unlock: a copy opened in another app may be left from the last run.
             host::remove_opened_copies();
             // Started at login, the window can stay behind others: the first focus says it is not.
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "windows"))]
             host::set_window_focused(false);
             host::desktop_session_start(&self.namespace);
-            if let Some(arg) = std::env::args().skip(1).find(|arg| {
-                let t = arg.trim();
-                t.starts_with("ghalbol://") || t.contains("ghalbol.com/connect/")
-            }) {
-                self.pending_invite = strip_surrounding_quotes(&arg);
+            if let Some(link) = link_argument() {
+                self.pending_invite = link;
             }
             start_ui_poll();
             host::on_call_picture(signal_picture);
@@ -581,14 +605,15 @@ impl App {
                 let _ = host::end_call();
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
+                    host::leave_to_next_copy();
                     // The app can go on without a window.
                     self.session = None;
                     host::close_notices();
                 }
             }
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "windows"))]
             Event::WindowGotFocus(_) => host::set_window_focused(true),
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "windows"))]
             Event::WindowLostFocus(_) => host::set_window_focused(false),
             // What the first two frames show can be the bare background: a new device draws a third
             // one by itself when Android reports the screen's edges, Android 8 has no such report.
@@ -722,13 +747,7 @@ impl App {
                 self.look_at_copies_again(cx);
                 self.look_at_background_again(cx);
                 self.look_at_permissions_again(cx);
-                if let Some(url) = host::take_view_invite() {
-                    if self.session.is_some() && !self.ui_locked && !self.only_chat {
-                        self.ask_to_join(cx, &url);
-                    } else {
-                        self.pending_invite = url;
-                    }
-                }
+                self.open_new_link(cx);
             }
             _ => {}
         }

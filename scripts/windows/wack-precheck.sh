@@ -22,6 +22,9 @@ fails=0
 ok() { echo "PASS  $*"; }
 bad() { echo "FAIL  $*"; fails=$((fails + 1)); }
 
+# shellcheck source=../windows-env.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../windows-env.sh"
+set +e
 OBJDUMP=$(command -v x86_64-w64-mingw32-objdump || command -v objdump)
 [[ -f "$EXE" ]] || { echo "no such exe: $EXE" >&2; exit 2; }
 hdr="$("$OBJDUMP" -p "$EXE" 2>/dev/null)"
@@ -34,6 +37,7 @@ case "$sub" in
   *"Windows GUI"*) ok "GUI subsystem" ;;
   *) echo "NOTE  $sub (a dev package keeps the console; production must be GUI)" ;;
 esac
+windows_check_dlls "$EXE" && ok "needs only what Windows has" || bad "needs a library of the compiler"
 "$OBJDUMP" -h "$EXE" | grep -q '\.rsrc' && ok "resource section" || bad "no .rsrc (manifest / version / icon missing — build.rs win_resources)"
 strs="$(strings "$EXE")"
 grep -q 'requestedExecutionLevel level="asInvoker"' <<<"$strs" && ok "manifest: asInvoker" || bad "manifest: no requestedExecutionLevel asInvoker"

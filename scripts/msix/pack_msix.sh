@@ -11,7 +11,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
-PAYLOAD="" OUT="" LAYOUT="" NAME="" PUBLISHER="" PUBLISHER_DISPLAY="GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED"
+PAYLOAD="" OUT="" LAYOUT="" NAME="" PUBLISHER="" PUBLISHER_DISPLAY=""
 DISPLAY="" VERSION="" EXE="" DESCRIPTION="" ICON=""
 
 usage() {
@@ -37,7 +37,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-: "${PAYLOAD:?}" "${OUT:?}" "${LAYOUT:?}" "${NAME:?}" "${PUBLISHER:?}"
+: "${PAYLOAD:?}" "${OUT:?}" "${LAYOUT:?}" "${NAME:?}" "${PUBLISHER:?}" "${PUBLISHER_DISPLAY:?}"
 : "${DISPLAY:?}" "${VERSION:?}" "${EXE:?}" "${ICON:?}"
 DESCRIPTION="${DESCRIPTION:-$DISPLAY}"
 
@@ -88,6 +88,8 @@ D_ESC="$(xml_esc "$DISPLAY")"
 PD_ESC="$(xml_esc "$PUBLISHER_DISPLAY")"
 E_ESC="$(xml_esc "$EXE")"
 DESC_ESC="$(xml_esc "$DESCRIPTION")"
+
+NOTICE_CLASS="7B0C54DE-3F0E-4C1A-9C55-6A4F0E2D91B7"
 
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/ghalbol-msix-stage.XXXXXX")"
 cleanup() { rm -rf "$STAGE"; }
@@ -146,8 +148,9 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
   xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap uap10 desktop rescap">
+  IgnorableNamespaces="uap uap10 desktop com rescap">
   <Identity Name="${N_ESC}" Publisher="${P_ESC}" Version="${VER}" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>${D_ESC}</DisplayName>
@@ -187,7 +190,7 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
       <Extensions>
         <uap:Extension Category="windows.protocol">
           <uap:Protocol Name="ghalbol">
-            <uap:DisplayName>Ghal Bol invite</uap:DisplayName>
+            <uap:DisplayName>GhalBol invite</uap:DisplayName>
           </uap:Protocol>
         </uap:Extension>
         <!-- Starts at sign-in, like the MSI, so that messages and calls arrive. Windows Settings
@@ -196,6 +199,18 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
           Executable="${E_ESC}"
           EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask TaskId="GhalbolStartup" Enabled="true" DisplayName="${D_ESC}" />
+        </desktop:Extension>
+        <!-- A click on a notice, or an answer typed into it, comes to this object of the app.
+             The same number stands in ghalbol_core/src/windows_notice.rs. -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="${E_ESC}" DisplayName="${D_ESC}">
+              <com:Class Id="${NOTICE_CLASS}" DisplayName="${D_ESC}" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+        <desktop:Extension Category="windows.toastNotificationActivation">
+          <desktop:ToastNotificationActivation ToastActivatorCLSID="${NOTICE_CLASS}" />
         </desktop:Extension>
       </Extensions>
     </Application>

@@ -1,12 +1,19 @@
-# Publish Ghal Bol on the Microsoft Store
+# Publish GhalBol on the Microsoft Store
 
 Store package: **MSIX**  
 Desktop id: **`com.ghalbol`**  
-Product name: **Ghal Bol**  
-Identity Name (stable — never rename after publish): **`MearajBhagad.Ghalbol`**  
-(Partner Center **Package/Identity/Name**. Spaces are not allowed; identifiers stay `ghalbol`, same as `com.ghalbol`. Confirm this exact string in Partner Center before the first upload.)  
-Publisher default: **`CN=373E2948-B702-453F-A991-0E7B4F78F562`** · Display: **`GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED`**  
-Copy **Package/Identity/Publisher** from Partner Center Product identity and override `GHALBOL_MSIX_PUBLISHER` / `GHALBOL_MSIX_PUBLISHER_DISPLAY` if those values differ. Do not invent a Publisher CN.  
+Product name: **GhalBol**  
+Store account: the company's Partner Center account (GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED)  
+Identity, copied from its Product identity page on 2026-12-27 (one place in the code: `apps/ghalbol/scripts/msix.sh`; the Store refuses a package with other values, and the name never changes after the first publish):
+
+| Partner Center | Value |
+| --- | --- |
+| Package/Identity/Name | `Gotigin.GhalBol` |
+| Package/Identity/Publisher | `CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A` |
+| Package/Properties/PublisherDisplayName | `Gotigin` |
+| Package family name | `Gotigin.GhalBol_c2rthac0dwa0a` |
+| Store ID | `9NQPZD5HTJP9` |
+
 Product version: Cargo `version` in [`../apps/ghalbol/Cargo.toml`](../apps/ghalbol/Cargo.toml) → MSIX `a.b.c.0`.  
 Local data: `%LOCALAPPDATA%\com.ghalbol\data` (packaged classic / mediumIL — same path as the MSI).  
 Publisher shown in the sideload uninstall entry: **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**
@@ -32,12 +39,8 @@ Publisher shown in the sideload uninstall entry: **GOTIGIN SOFTWARE & HARDWARE P
 From the workspace root:
 
 ```bash
-# Optional — already the packer defaults:
-# export GHALBOL_MSIX_PUBLISHER='CN=373E2948-B702-453F-A991-0E7B4F78F562'
-# export GHALBOL_MSIX_PUBLISHER_DISPLAY='GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED'
-
 ./apps/ghalbol/scripts/msix.sh
-# optional: ./apps/ghalbol/scripts/msix.sh dev   → dist/Ghal Bol Dev-*.msix
+# optional: ./apps/ghalbol/scripts/msix.sh dev   → dist/GhalBol Dev-*.msix
 ```
 
 | Partner Center | Build |
@@ -50,8 +53,8 @@ Outputs:
 
 | Artifact | Path |
 |----------|------|
-| MSIX | `dist/Ghal Bol-<ver>.msix` |
-| Layout (MakeAppx fallback) | `dist/Ghal Bol-<ver>-msix-layout/` |
+| MSIX | `dist/GhalBol-<ver>.msix` |
+| Layout (MakeAppx fallback) | `dist/GhalBol-<ver>-msix-layout/` |
 
 The package is a classic Win32 app (`uap10:RuntimeBehavior="packagedClassicApp"`, `mediumIL`) with `runFullTrust`, network, webcam and microphone, the `ghalbol://` protocol, and a start at sign-in that Windows Settings > Apps > Startup turns off. Payload is `ghalbol-app.exe`, `ghalbol_app/resources`, `makepad_widgets/resources`, and optional Tor / WebTunnel sidecars when they were on the pack host.
 
@@ -67,19 +70,16 @@ Publisher in the manifest must match Partner Center **Package/Identity/Publisher
 Linux static pre-check of the exe and MSIX (WACK-shaped):
 
 ```bash
-./scripts/windows/wack-precheck.sh dist/windows/ghalbol-app.exe "dist/Ghal Bol-<ver>.msix"
+./scripts/windows/wack-precheck.sh dist/windows/ghalbol-app.exe "dist/GhalBol-<ver>.msix"
 ```
 
 On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certification Kit. The workflow **Packages** (`.github/workflows/packages.yml`) builds the MSIX and runs both checks; the file and the report are at the bottom of the run's page.
 
-## Known gaps on Windows
-
-- **No notices.** `message_notify.rs` and `incoming_call_notify.rs` show them on Linux and Android only. A message or call that arrives while Ghal Bol is behind another window is easy to miss. Close this before the first Store release.
-- An invite link, or the menu entry, starts a second copy of the app when one is running already. Linux has this too.
+The same workflow starts the package on Windows, on a computer without a graphics card (`scripts/windows/check-app.ps1`): one copy stays running after a second start and after an invitation link, and the start asks for the password with a notice. It also shows, replaces, clicks and closes real notices (the ignored test in `windows_notice.rs`). The pictures of the screen are in the run's `windows-check` file. Calls, sound and the camera need a person at a real computer.
 
 ## Upload
 
-1. Partner Center → Ghal Bol → Packages
+1. Partner Center → GhalBol → Packages
 2. Upload the `.msix`
 3. Complete Store listing, age rating (not directed at children), privacy policy **https://ghalbol.com/privacy**, capabilities review (`runFullTrust`, network, webcam, microphone, `ghalbol://`)
 4. Submit for certification
@@ -92,7 +92,7 @@ The first submission cannot be automated, and only a person may accept the agree
 
 **Description**
 
-> Ghal Bol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
+> GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
 >
 > Private from the start
 > - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
@@ -112,12 +112,12 @@ The first submission cannot be automated, and only a person may accept the agree
 >
 > Good to know
 > - One-to-one chats only, no groups
-> - Ghal Bol starts when you sign in to Windows. Unlock it once, so that messages and calls reach you. You can turn the start off in Windows Settings, Apps, Startup
+> - GhalBol starts when you sign in to Windows. Unlock it once, so that messages and calls reach you. You can turn the start off in Windows Settings, Apps, Startup
 > - We can't reset your password, because we don't have it. Keep it safe
 
 **Restricted capability `runFullTrust`** (Submission options asks why):
 
-> Ghal Bol is a classic Win32 desktop program written in Rust, packaged as MSIX. It needs runFullTrust to run as such. It runs as the signed-in user, never asks for administrator rights, and uses the camera and microphone only for calls, voice notes, photos taken in a chat and scanning an invitation.
+> GhalBol is a classic Win32 desktop program written in Rust, packaged as MSIX. It needs runFullTrust to run as such. It runs as the signed-in user, never asks for administrator rights, and uses the camera and microphone only for calls, voice notes, photos taken in a chat and scanning an invitation.
 
 **Notes for certification**
 
@@ -140,7 +140,7 @@ The MSI installs to `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `
 ## After upload
 
 - Install from Store (or sideload signed MSIX); create an identity; upgrade once and confirm `%LOCALAPPDATA%\com.ghalbol\data` survives
-- Never change Identity Name `MearajBhagad.Ghalbol` after the first Store publish
+- Never change the Identity Name after the first Store publish
 
 ## Related
 

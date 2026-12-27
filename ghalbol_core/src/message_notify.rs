@@ -2,7 +2,7 @@
 //! that chat is opened. Fired from `dm_event_handler` only when inbound mail bumps unread
 //! (new, not a poll replay, and not read in the open room). The body names what arrived —
 //! message text never leaves the app UI. A call nobody answered leaves one of its own beside it.
-//! A tap on either opens the chat (`take_tapped_chat`). On Linux the title counts what came:
+//! A tap on either opens the chat (`take_tapped_chat`). On a computer the title counts what came:
 //! "Asha (3)".
 
 /// What arrived, for the notification body.
@@ -62,7 +62,7 @@ fn contact_of(pk: &str) -> Option<crate::contacts_v1::SavedContact> {
 
 /// Whether the notice of a message from `pk` offers to answer it: not while the app is locked or
 /// somebody else holds the device.
-#[cfg(any(test, target_os = "linux", target_os = "android"))]
+#[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
 pub(crate) fn may_reply(pk: &str) -> bool {
     !crate::host::app_locked()
         && !crate::host::names_only_one()
@@ -70,7 +70,7 @@ pub(crate) fn may_reply(pk: &str) -> bool {
 }
 
 /// The person typed `text` into the notice of the chat with `pk`.
-#[cfg(any(test, target_os = "linux", target_os = "android"))]
+#[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
 pub(crate) fn reply_from_notice(pk: &str, text: &str) {
     if text.trim().is_empty() {
         return;
@@ -106,7 +106,7 @@ pub(crate) fn notify_missed_call(caller_pk: &str, video: bool) {
 }
 
 /// A missed call and a new message from the same person stand side by side.
-#[cfg(any(test, target_os = "linux"))]
+#[cfg(any(test, target_os = "linux", target_os = "windows"))]
 fn missed_call_key(pk: &str) -> String {
     format!("call:{pk}")
 }
@@ -114,7 +114,7 @@ fn missed_call_key(pk: &str) -> String {
 /// The chat whose notification was tapped, until the app opens it. That can be after the password.
 static TAPPED: Mutex<Option<String>> = Mutex::new(None);
 
-#[cfg(any(test, target_os = "linux", target_os = "android"))]
+#[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
 pub(crate) fn chat_tapped(peer_pk: &str) {
     *TAPPED.lock().unwrap_or_else(|e| e.into_inner()) = Some(peer_pk.trim().to_string());
 }
@@ -233,33 +233,30 @@ mod tests {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 mod imp {
-    use crate::linux_notice::{self, Click, Notice};
+    use crate::desktop_notice::{self, Click, Kind, Notice};
 
     fn key(pk: &str) -> String {
         pk.to_ascii_lowercase()
     }
 
     pub fn show(pk: &str, title: &str, body: &str) {
-        show_as(key(pk), pk, title, body, "im.received");
+        show_as(key(pk), pk, title, body, Kind::Message);
     }
 
     pub fn show_missed_call(pk: &str, title: &str, body: &str) {
-        show_as(super::missed_call_key(&key(pk)), pk, title, body, "call.unanswered");
+        show_as(super::missed_call_key(&key(pk)), pk, title, body, Kind::MissedCall);
     }
 
-    fn show_as(slot: String, pk: &str, title: &str, body: &str, category: &'static str) {
-        let reply = (category == "im.received" && super::may_reply(pk)).then(|| crate::i18n::tc("reply"));
-        linux_notice::show(
+    fn show_as(slot: String, pk: &str, title: &str, body: &str, kind: Kind) {
+        let reply = (kind == Kind::Message && super::may_reply(pk)).then(|| crate::i18n::tc("reply"));
+        desktop_notice::show(
             slot,
             Notice {
+                kind,
                 title: title.to_string(),
                 body: body.to_string(),
-                urgent: false,
-                counted: true,
-                sound: Some("message-new-instant"),
-                category,
                 click: Click::Chat(key(pk)),
                 reply,
             },
@@ -267,12 +264,12 @@ mod imp {
     }
 
     pub fn clear(pk: &str) {
-        linux_notice::close(&key(pk));
-        linux_notice::close(&super::missed_call_key(&key(pk)));
+        desktop_notice::close(&key(pk));
+        desktop_notice::close(&super::missed_call_key(&key(pk)));
     }
 
     pub fn take_replies() {
-        linux_notice::take_replies();
+        desktop_notice::take_replies();
     }
 }
 
@@ -301,7 +298,7 @@ mod imp {
     }
 }
 
-#[cfg(not(any(target_os = "linux", all(target_os = "android", not(test)))))]
+#[cfg(not(any(target_os = "linux", target_os = "windows", all(target_os = "android", not(test)))))]
 mod imp {
     pub fn show(_pk: &str, _title: &str, _body: &str) {}
 

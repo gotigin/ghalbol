@@ -20,6 +20,8 @@ MAKEPAD_TEXT_PATCHES=(
   line_break_times
   # Not text: a click on a notice brings the window to the front (Linux, Wayland and X11).
   linux_raise_window
+  # Not text: the app opens on a computer without a graphics card that fits (virtual, remote).
+  windows_start_without_graphics_card
 )
 
 # has_all_lines <checkout> <patch>: every line the patch adds is in its file. True for a patch that
