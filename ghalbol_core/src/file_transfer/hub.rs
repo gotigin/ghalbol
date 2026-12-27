@@ -745,7 +745,12 @@ impl Hub {
                 self.finished(entry);
             }
             Err(Stopped::Lost) => {}
-            Err(Stopped::Paused) => self.set_state(entry, State::PausedThere),
+            // The person may have cancelled it before the pause was noticed here.
+            Err(Stopped::Paused) => {
+                if list::get(&self.cfg(), &entry.id).is_some_and(|e| e.state == State::Waiting) {
+                    self.set_state(entry, State::PausedThere);
+                }
+            }
             Err(Stopped::Gone | Stopped::WrongFile) => self.set_state(entry, State::Gone),
             Err(Stopped::Storage(e)) => {
                 native_log::warn("files", format!("transfer id={}: {e}", entry.id));
