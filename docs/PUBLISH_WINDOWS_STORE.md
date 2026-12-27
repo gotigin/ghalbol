@@ -117,7 +117,7 @@ The first submission cannot be automated, and only a person may accept the agree
 
 **Restricted capability `runFullTrust`** (Submission options asks why):
 
-> Ghal Bol is a classic Win32 desktop program written in Rust, packaged as MSIX. It needs runFullTrust to run as such. It runs as the signed-in user, never asks for administrator rights, and uses the camera and microphone only for calls, voice notes and scanning an invitation.
+> Ghal Bol is a classic Win32 desktop program written in Rust, packaged as MSIX. It needs runFullTrust to run as such. It runs as the signed-in user, never asks for administrator rights, and uses the camera and microphone only for calls, voice notes, photos taken in a chat and scanning an invitation.
 
 **Notes for certification**
 

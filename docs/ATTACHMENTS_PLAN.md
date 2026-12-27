@@ -118,6 +118,7 @@ Code: `apps/ghalbol/src/app_send_files.rs`, `send_files_view`.
 - The picker lets the person choose several photos and files. All of them go to this page first: the picture large (a file as a sign with its name), a row of small ones to choose from (or swipe), `+` for more, the bin for the one on screen, and below it the caption. **Each has its own caption.** They are sent one after the other, so that they arrive in that order.
 - Android gives access to a picked file only for now, so `host::keep_picked_file` first copies it, encrypted, to `attach/outgoing/`, off the UI thread. Send waits until all are kept. What is taken out, or left behind when the page closes, is removed again (`host::drop_picked_file`).
 - Files that another app shares can go to several people at once; the names stand at the top. The first one gets the kept file, the others a copy each (`host::send_attachment_to`), as with Forward.
+- A photo taken in the chat (`ghalbol_core::photo_camera`) comes to this page as well. It is written straight to `attach/outgoing/`, encrypted, never to the gallery, and carries no place, time or device name. The screen shows a small copy of the camera's pictures; the photo is the next whole one after the press, upright and not mirrored, a JPEG that normally fits into the mailbox.
 - The page closes with Back, when another chat opens, and on lock and log out. An incoming call covers it; after the call it is there again.
 
 ### Forward
