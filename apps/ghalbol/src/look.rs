@@ -111,7 +111,6 @@ pub(crate) fn follow_device(cx: &mut Cx) {
 /// Android tells its settings only through the activity. False while there is none yet.
 #[cfg(target_os = "android")]
 pub(crate) fn install_android_context() -> bool {
-    use makepad_widgets::makepad_platform::makepad_android_state;
     let vm = makepad_android_state::get_java_vm();
     let activity = makepad_android_state::get_activity();
     if vm.is_null() || activity.is_null() {
