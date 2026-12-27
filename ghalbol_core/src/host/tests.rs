@@ -11,7 +11,7 @@
         fn new() -> Self {
             let lock = crate::app_paths::test_storage_isolation_lock()
                 .lock()
-                .unwrap();
+                .unwrap_or_else(|e| e.into_inner());
             let dir = tempfile::TempDir::new().unwrap();
             crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
             Self { _lock: lock, _dir: dir }
