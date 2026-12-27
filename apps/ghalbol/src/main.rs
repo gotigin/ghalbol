@@ -163,6 +163,12 @@ pub struct App {
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
+    /// Unlock screen: "Forgot password?" was tapped, and what is possible is shown.
+    #[rust]
+    forgot: bool,
+    /// Unlock screen: the error in red, in the chosen language.
+    #[rust]
+    identity_problem: String,
     /// Unlock screen: "Delete identity" was tapped. Asks first, and offers to show the private key.
     #[rust]
     confirm_delete: bool,
@@ -235,6 +241,9 @@ pub struct App {
     /// The soft keyboard is on the screen: Back closes it first.
     #[rust]
     keyboard_up: bool,
+    /// When a key of a hardware keyboard was pressed last.
+    #[rust]
+    key_pressed: Option<std::time::Instant>,
     /// It leaves too little room for every row of a chat.
     #[rust]
     cramped: bool,
@@ -460,6 +469,7 @@ impl AppMain for App {
                 mod.state = {
                     screen: "identity"
                     status: ""
+                    problem: ""
                     hint: #(hint)
                     primary: #(primary)
                     self_line: ""
@@ -656,8 +666,8 @@ impl App {
             // focus: that is the user dismissing it (back / IME down arrow).
             // A focused TextInput re-requests the IME on its next draw, so
             // release focus — the keyboard comes back only when the user taps
-            // a field again. Skipped with a hardware keyboard, where Android
-            // hides the soft keyboard on its own while typing continues.
+            // a field again. Not while somebody types on a hardware keyboard: there
+            // Android hides the soft one on its own.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
                 self.keyboard_up = false;
                 self.keyboard_height = 0.0;
@@ -665,7 +675,8 @@ impl App {
                 self.cramped = false;
                 self.show_chat_rows(cx);
                 self.make_room_for_field(cx, self.window_height);
-                if !cx.keyboard.has_physical_keyboard() {
+                let typing = self.key_pressed.is_some_and(|at| at.elapsed().as_secs() < 1);
+                if !(typing && cx.keyboard.has_physical_keyboard()) {
                     self.release_composer_key_focus(cx);
                     self.release_caption(cx);
                     self.release_field(cx);
@@ -761,6 +772,9 @@ impl App {
         }
         if let Event::PermissionResult(_) = event {
             self.question_answered(cx);
+        }
+        if let Event::KeyDown(_) = event {
+            self.key_pressed = Some(std::time::Instant::now());
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());

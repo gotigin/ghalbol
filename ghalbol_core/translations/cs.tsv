@@ -9,7 +9,6 @@ contacts	Kontakty
 blocked_short	Blokovaní
 delivery_short	Doručování
 app_log	Protokol aplikace
-private_key	Soukromý klíč
 password_short	Heslo
 about_short	O aplikaci
 language	Jazyk
@@ -74,15 +73,15 @@ added	Kontakt přidán
 saved_prefix	Uloženo
 
 # ——— Identity screen ———
-create_identity	Vytvořit identitu
-import_identity	Importovat identitu
 hint_unlock	Zadejte heslo a odemkněte toto zařízení.
 hint_unlock_long	Zadejte heslo a odemkněte toto zařízení. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
-hint_create	Zvolte heslo. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
+hint_create	Zvolte heslo.
+no_reset	Nikdo nemůže obnovit vaše heslo, ani my.
+forgot_reinstall	Pokud si ho nepamatujete, odeberte aplikaci a nainstalujte ji znovu. Pak otevřete kopii svého účtu nebo začněte s novým. Zprávy, které nejsou v žádné kopii, budou ztraceny.
+log_out_body	Dokud znovu nezadáte heslo, zprávy a hovory na toto zařízení nedorazí. Nic se nemaže.
 advanced	Pokročilé
 hint_import_key	Vložte soukromý klíč a vyberte jeho algoritmus (secp256k1, ed25519 nebo ecdsa-p256).
 import_existing_key	Importovat existující klíč
-create_new_identity	Vytvořit novou identitu
 password_hint	Heslo
 private_key_hex	Soukromý klíč (hex)
 show	Zobrazit
@@ -193,6 +192,7 @@ biometric_use_password	Použít heslo
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Fotoaparát nelze použít.
+msg_camera_in_call	Fotoaparát právě používá hovor.
 err_video	Video se nepodařilo odeslat ani zobrazit.
 err_sound	Zvuk se nepodařilo nahrát ani přehrát.
 err_voice_note	Hlasovou zprávu se nepodařilo nahrát, odeslat ani přehrát.

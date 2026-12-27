@@ -9,7 +9,6 @@ contacts	Kontaktuak
 blocked_short	Blokeatuak
 delivery_short	Bidalketa
 app_log	Aplikazioaren erregistroa
-private_key	Gako pribatua
 password_short	Pasahitza
 about_short	Honi buruz
 language	Hizkuntza
@@ -74,15 +73,15 @@ added	Kontaktua gehitu da
 saved_prefix	Gordeta
 
 # ——— Identity screen ———
-create_identity	Sortu identitatea
-import_identity	Inportatu identitatea
 hint_unlock	Idatzi pasahitza gailu hau desblokeatzeko.
 hint_unlock_long	Idatzi pasahitza gailu hau desblokeatzeko. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
-hint_create	Aukeratu pasahitz bat. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
+hint_create	Aukeratu pasahitz bat.
+no_reset	Inork ezin du zure pasahitza berrezarri, ezta guk ere.
+forgot_reinstall	Gogoratzen ez baduzu, kendu aplikazioa eta instalatu berriro. Gero ireki zure kontuaren kopia bat edo hasi berri batekin. Inongo kopiatan ez dauden mezuak galdu egiten dira.
+log_out_body	Mezuak eta deiak ez dira gailu honetara iristen pasahitza berriro sartu arte. Ez da ezer ezabatzen.
 advanced	Aurreratua
 hint_import_key	Itsatsi gako pribatu bat eta aukeratu haren algoritmoa (secp256k1, ed25519 edo ecdsa-p256).
 import_existing_key	Inportatu lehendik dagoen gako bat
-create_new_identity	Sortu identitate berria
 password_hint	Pasahitza
 private_key_hex	Gako pribatua (hex)
 show	Erakutsi
@@ -193,6 +192,7 @@ biometric_use_password	Erabili pasahitza
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ezin izan da kamera erabili.
+msg_camera_in_call	Deia kamera erabiltzen ari da.
 err_video	Ezin izan da bideoa bidali edo erakutsi.
 err_sound	Ezin izan da soinua grabatu edo erreproduzitu.
 err_voice_note	Ezin izan da ahots-mezua grabatu, bidali edo erreproduzitu.

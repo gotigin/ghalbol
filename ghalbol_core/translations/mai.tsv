@@ -9,7 +9,6 @@ contacts	संपर्क
 blocked_short	ब्लॉक कएल
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
-private_key	निजी कुंजी
 password_short	पासवर्ड
 about_short	परिचय
 language	भाषा
@@ -74,15 +73,15 @@ added	संपर्क जोड़ल गेल
 saved_prefix	सहेजल गेल
 
 # ——— Identity screen ———
-create_identity	पहिचान बनाउ
-import_identity	पहिचान आयात करू
 hint_unlock	एहि डिवाइसकेँ खोलबाक लेल अपन पासवर्ड लिखू।
 hint_unlock_long	एहि डिवाइसकेँ खोलबाक लेल अपन पासवर्ड लिखू। ऐप पासवर्ड एहि डिवाइसपर अहाँक पहिचानकेँ एन्क्रिप्ट करैत अछि आ कहियो कोनो सर्वरपर नहि पठाओल जाइत अछि।
-hint_create	एकटा पासवर्ड चुनू। ऐप पासवर्ड एहि डिवाइसपर अहाँक पहिचानकेँ एन्क्रिप्ट करैत अछि आ कहियो कोनो सर्वरपर नहि पठाओल जाइत अछि।
+hint_create	एकटा पासवर्ड चुनू।
+no_reset	अहाँक पासवर्ड कियो रीसेट नहि कऽ सकैत अछि, हमहूँ सभ नहि।
+forgot_reinstall	मोन नहि पड़य तँ ऐप हटा कऽ फेरसँ इंस्टॉल करू। तखन अपन खाताक कॉपी खोलू वा नव खातासँ शुरू करू। जे संदेश कोनो कॉपीमे नहि अछि, से हेरा जायत।
+log_out_body	जाधरि अहाँ फेरसँ पासवर्ड नहि देब, एहि डिवाइसपर संदेश आ कॉल नहि आओत। किछु नहि मेटाइत अछि।
 advanced	उन्नत विकल्प
 hint_import_key	निजी कुंजी चिपकाउ आ ओकर एल्गोरिदम चुनू (secp256k1, ed25519 वा ecdsa-p256)।
 import_existing_key	पहिनेसँ रहल कुंजी आयात करू
-create_new_identity	नव पहिचान बनाउ
 password_hint	पासवर्ड
 private_key_hex	निजी कुंजी (हेक्स)
 show	देखाउ
@@ -193,6 +192,7 @@ biometric_use_password	पासवर्ड उपयोग करू
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कैमरा उपयोग नहि भऽ सकल।
+msg_camera_in_call	कैमरा एखन कॉलमे उपयोग भऽ रहल अछि।
 err_video	वीडियो पठाओल वा देखाओल नहि जा सकल।
 err_sound	आवाज रिकॉर्ड वा बजाओल नहि जा सकल।
 err_voice_note	वॉइस संदेश रिकॉर्ड, पठाओल वा बजाओल नहि जा सकल।

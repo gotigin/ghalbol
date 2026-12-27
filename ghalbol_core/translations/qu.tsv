@@ -9,7 +9,6 @@ contacts	Kontaktokuna
 blocked_short	Hark'asqakuna
 delivery_short	Chayachiy
 app_log	App qillqasqa
-private_key	Pakasqa kichana
 password_short	Pakasqa simi
 about_short	Imamanta
 language	Simi
@@ -74,15 +73,15 @@ added	Kontakto yapasqa
 saved_prefix	Waqaychasqa
 
 # ——— Identity screen ———
-create_identity	Runa kayta paqarichiy
-import_identity	Runa kayta apamuy
 hint_unlock	Kay antachata kichanaykipaq pakasqa simiykita qillqay.
 hint_unlock_long	Kay antachata kichanaykipaq pakasqa simiykita qillqay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
-hint_create	Pakasqa simita akllay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
+hint_create	Pakasqa simita akllay.
+no_reset	Manam pipas pakasqa simiykita musuqmanta churayta atinchu, ñuqaykupas manam.
+forgot_reinstall	Mana yuyaspaykiqa, appta qichuy hinaspa musuqmanta churay. Chaymanta cuentaykipa copianta kichay utaq musuqwan qallariy. Mana ima copiapipas kaq willakuykunaqa chinkanqa.
+log_out_body	Willakuykunapas waqyakuykunapas manam kay antaman chayamunqachu pakasqa simiykita yapamanta qillqanaykikama. Manam imapas pichakunchu.
 advanced	Astawan akllanakuna
 hint_import_key	Pakasqa kichanata k'askachiy, hinaspa algoritmonta akllay (secp256k1, ed25519 utaq ecdsa-p256).
 import_existing_key	Kachkaq kichanata apamuy
-create_new_identity	Musuq runa kayta paqarichiy
 password_hint	Pakasqa simi
 private_key_hex	Pakasqa kichana (hex)
 show	Rikuchiy
@@ -193,6 +192,7 @@ biometric_use_password	Pakasqa simita llamk'achiy
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamarata mana llamk'achiy atikurqanchu.
+msg_camera_in_call	Waqyakuymi kamarata llamk'achichkan.
 err_video	Videota mana apachiy nitaq rikuchiy atikurqanchu.
 err_sound	Kunkata mana waqaychay nitaq uyarichiy atikurqanchu.
 err_voice_note	Kunka willakuyta mana waqaychay, apachiy nitaq uyarichiy atikurqanchu.

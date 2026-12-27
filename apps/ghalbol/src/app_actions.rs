@@ -40,12 +40,14 @@ impl MatchEvent for App {
             self.composer = text;
             self.sync_live(cx);
         }
+        let twice = self.ui.widget(cx, ids!(again_row)).visible();
+        let typed = self.ui.text_input(cx, ids!(password_input)).returned(actions).is_some();
+        if typed && twice {
+            self.ui.text_input(cx, ids!(again_input)).set_key_focus(cx);
+        }
         let unlock = self.ui.button(cx, ids!(unlock_button)).clicked(actions)
-            || self
-                .ui
-                .text_input(cx, ids!(password_input))
-                .returned(actions)
-                .is_some();
+            || (typed && !twice)
+            || self.ui.text_input(cx, ids!(again_input)).returned(actions).is_some();
         if unlock {
             if let Some((text, _)) = self
                 .ui
@@ -68,6 +70,9 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(password_eye)).clicked(actions) {
             self.toggle_secret_field(cx, ids!(password_input), ids!(password_eye));
+        }
+        if self.ui.button(cx, ids!(again_eye)).clicked(actions) {
+            self.toggle_secret_field(cx, ids!(again_input), ids!(again_eye));
         }
         if self.ui.button(cx, ids!(secret_eye)).clicked(actions) {
             self.toggle_secret_field(cx, ids!(secret_input), ids!(secret_eye));
@@ -101,10 +106,10 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
             if host::keystore_exists(&self.namespace) || self.has_copy_to_open() {
-                if self.use_key || self.confirm_delete {
+                if self.use_key || self.confirm_delete || self.forgot {
                     self.close_unlock_question(cx);
                 } else {
-                    self.use_key = true;
+                    self.forgot = true;
                     self.reset_unlock_screen(cx);
                 }
             } else {
@@ -113,8 +118,13 @@ impl MatchEvent for App {
                 } else {
                     self.begin_new_account();
                 }
+                self.show_identity_status(cx, "");
                 self.push_identity_copy(cx);
             }
+        }
+        if self.ui.button(cx, ids!(own_key_button)).clicked(actions) {
+            self.use_key = true;
+            self.reset_unlock_screen(cx);
         }
         if self.ui.button(cx, ids!(advanced_button)).clicked(actions) {
             self.choose_algorithm = true;
@@ -159,13 +169,13 @@ impl MatchEvent for App {
                 }
                 Err(e) => {
                     let e = clamp_ui_display_line(&i18n::shown_error(&e));
-                    self.show_identity_status(cx, &e);
+                    self.show_identity_error(cx, &e);
                 }
             }
         }
         if self.ui.button(cx, ids!(new_chat_button)).clicked(actions) {
-            // Everything that starts a chat is there: show, copy, paste or scan an invitation.
-            self.set_hub_tab(cx, 2);
+            // The people one knows, and "Add contact" for everybody else.
+            self.set_hub_tab(cx, 1);
         }
         if self.ui.button(cx, ids!(tab_chats)).clicked(actions)
             || self.ui.button(cx, ids!(tab_chats_on)).clicked(actions)
@@ -343,14 +353,6 @@ impl MatchEvent for App {
             self.set_chat_menu_open(cx, false);
             self.dial(cx, true);
         }
-        if self.ui.menu_row(cx, ids!(menu_share_button)).clicked(actions) {
-            self.set_chat_menu_open(cx, false);
-            self.open_page(cx, "invite");
-        }
-        if self.ui.menu_row(cx, ids!(menu_join_button)).clicked(actions) {
-            self.set_chat_menu_open(cx, false);
-            self.open_page(cx, "join");
-        }
         if self.ui.menu_row(cx, ids!(menu_lock_button)).clicked(actions)
             || self.ui.button(cx, ids!(hub_lock_button)).clicked(actions)
         {
@@ -412,7 +414,7 @@ impl MatchEvent for App {
             self.submit_lock(cx);
         }
         if self.ui.button(cx, ids!(logout_button)).clicked(actions) {
-            self.submit_logout(cx);
+            self.open_page(cx, "log_out");
         }
         if self.ui.button(cx, ids!(language_button)).clicked(actions) {
             self.open_languages(cx);

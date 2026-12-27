@@ -9,7 +9,6 @@ contacts	联系人
 blocked_short	已屏蔽
 delivery_short	投递
 app_log	应用日志
-private_key	私钥
 password_short	密码
 about_short	关于
 language	语言
@@ -74,15 +73,15 @@ added	已添加联系人
 saved_prefix	已保存
 
 # ——— Identity screen ———
-create_identity	创建身份
-import_identity	导入身份
 hint_unlock	输入密码以解锁此设备。
 hint_unlock_long	输入密码以解锁此设备。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
-hint_create	请设置密码。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
+hint_create	请设置密码。
+no_reset	没有人能重置您的密码，我们也不能。
+forgot_reinstall	如果想不起来，请卸载应用并重新安装。然后打开您账号的副本，或以新账号开始。不在任何副本中的消息将会丢失。
+log_out_body	在您再次输入密码之前，这台设备收不到消息和通话。不会删除任何内容。
 advanced	高级
 hint_import_key	粘贴私钥并选择其算法（secp256k1、ed25519 或 ecdsa-p256）。
 import_existing_key	导入现有私钥
-create_new_identity	创建新身份
 password_hint	密码
 private_key_hex	私钥（十六进制）
 show	显示
@@ -193,6 +192,7 @@ biometric_use_password	使用密码
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	无法使用摄像头。
+msg_camera_in_call	通话正在使用摄像头。
 err_video	无法发送或显示视频。
 err_sound	无法录制或播放声音。
 err_voice_note	无法录制、发送或播放语音消息。

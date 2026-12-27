@@ -9,7 +9,6 @@ contacts	Contact-te
 blocked_short	Khap
 delivery_short	Thlenna
 app_log	App log
-private_key	Private key
 password_short	Password
 about_short	Chungchang
 language	Ṭawng
@@ -74,15 +73,15 @@ added	Contact telh a ni
 saved_prefix	Dah tha a ni
 
 # ——— Identity screen ———
-create_identity	Nihna siam
-import_identity	Nihna import
 hint_unlock	He device hawng turin i password ziak rawh.
 hint_unlock_long	He device hawng turin i password ziak rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
-hint_create	Password thlang rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
+hint_create	Password thlang rawh.
+no_reset	Tuman i password an reset thei lo, keini pawh kan thei lo.
+forgot_reinstall	I hriatchhuah theih loh chuan app hi paih la, install leh rawh. Tichuan i account copy hawng la, a nih loh leh a thar nen ṭan rawh. Copy-a awm lo thuchah chu a bo ang.
+log_out_body	I password i chhut leh hma chuan he device-ah hian thuchah leh call a lo lut lo ang. Engmah paih a ni lo.
 advanced	Thlan tur dangte
 hint_import_key	Private key dah la, a algorithm (secp256k1, ed25519, emaw ecdsa-p256) thlang rawh.
 import_existing_key	Key awm sa import rawh
-create_new_identity	Nihna thar siam rawh
 password_hint	Password
 private_key_hex	Private key (hex)
 show	Entir
@@ -193,6 +192,7 @@ biometric_use_password	Password hmang
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Camera hman theih a ni lo.
+msg_camera_in_call	Call hian camera a hmang mek.
 err_video	Video thawn emaw lantir theih a ni lo.
 err_sound	Aw record emaw play theih a ni lo.
 err_voice_note	Aw thuchah record, thawn emaw play theih a ni lo.

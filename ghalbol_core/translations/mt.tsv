@@ -9,7 +9,6 @@ contacts	Kuntatti
 blocked_short	Imblukkati
 delivery_short	Kunsinna
 app_log	Reġistru
-private_key	Ċavetta privata
 password_short	Password
 about_short	Dwar
 language	Lingwa
@@ -74,15 +73,15 @@ added	Kuntatt miżjud
 saved_prefix	Salvat
 
 # ——— Identity screen ———
-create_identity	Oħloq identità
-import_identity	Importa identità
 hint_unlock	Daħħal il-password biex tiftaħ dan l-apparat.
 hint_unlock_long	Daħħal il-password biex tiftaħ dan l-apparat. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
-hint_create	Agħżel password. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
+hint_create	Agħżel password.
+no_reset	Ħadd ma jista' jerġa' jissettja l-password tiegħek, lanqas aħna.
+forgot_reinstall	Jekk ma tiftakarhiex, neħħi l-app u erġa' installaha. Imbagħad iftaħ kopja tal-kont tiegħek jew ibda b'wieħed ġdid. Il-messaġġi li mhuma f'ebda kopja jintilfu.
+log_out_body	Il-messaġġi u t-telefonati ma jaslux fuq dan l-apparat sakemm terġa' ddaħħal il-password. Ma jitħassar xejn.
 advanced	Avvanzat
 hint_import_key	Waħħal ċavetta privata u agħżel l-algoritmu tagħha (secp256k1, ed25519 jew ecdsa-p256).
 import_existing_key	Importa ċavetta eżistenti
-create_new_identity	Oħloq identità ġdida
 password_hint	Password
 private_key_hex	Ċavetta privata (eżadeċimali)
 show	Uri
@@ -193,6 +192,7 @@ biometric_use_password	Uża l-password
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Il-kamera ma setgħetx tintuża.
+msg_camera_in_call	Il-kamera qed tintuża mit-telefonata.
 err_video	Il-vidjo ma setax jintbagħat jew jintwera.
 err_sound	Il-ħoss ma setax jiġi rrekordjat jew jindaqq.
 err_voice_note	In-nota bil-vuċi ma setgħetx tiġi rrekordjata, mibgħuta jew mdoqqa.

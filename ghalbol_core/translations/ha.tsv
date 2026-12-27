@@ -9,7 +9,6 @@ contacts	Lambobin sadarwa
 blocked_short	An toshe
 delivery_short	Isarwa
 app_log	Bayanan manhaja
-private_key	Maɓallin sirri
 password_short	Kalmar wucewa
 about_short	Game da
 language	Harshe
@@ -74,15 +73,15 @@ added	An ƙara lambar sadarwa
 saved_prefix	An ajiye
 
 # ——— Identity screen ———
-create_identity	Ƙirƙiri shaida
-import_identity	Shigo da shaida
 hint_unlock	Shigar da kalmar wucewarka don buɗe wannan na'ura.
 hint_unlock_long	Shigar da kalmar wucewarka don buɗe wannan na'ura. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
-hint_create	Zaɓi kalmar wucewa. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
+hint_create	Zaɓi kalmar wucewa.
+no_reset	Ba wanda zai iya sake saita kalmar wucewarka, ko mu ma.
+forgot_reinstall	Idan ba ka iya tunawa ba, cire manhajar ka sake shigar da ita. Sannan ka buɗe kwafin asusunka ko ka fara da sabo. Saƙonnin da ba su cikin kowane kwafi za su ɓace.
+log_out_body	Saƙonni da kira ba za su iso wannan na'urar ba sai ka sake shigar da kalmar wucewa. Ba a goge komai.
 advanced	Na ci gaba
 hint_import_key	Liƙa maɓallin sirri ka zaɓi algoridim ɗinsa (secp256k1, ed25519, ko ecdsa-p256).
 import_existing_key	Shigo da maɓallin da ke akwai
-create_new_identity	Ƙirƙiri sabuwar shaida
 password_hint	Kalmar wucewa
 private_key_hex	Maɓallin sirri (hex)
 show	Nuna
@@ -193,6 +192,7 @@ biometric_use_password	Yi amfani da kalmar wucewa
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ba a iya amfani da kyamara ba.
+msg_camera_in_call	Kiran yana amfani da kyamarar yanzu.
 err_video	Ba a iya aika ko nuna bidiyo ba.
 err_sound	Ba a iya ɗaukar ko kunna sauti ba.
 err_voice_note	Ba a iya ɗaukar, aika ko kunna saƙon murya ba.

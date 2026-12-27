@@ -9,7 +9,6 @@ contacts	Contactos
 blocked_short	Bloqueados
 delivery_short	Entrega
 app_log	Rexistro da app
-private_key	Chave privada
 password_short	Contrasinal
 about_short	Acerca de
 language	Idioma
@@ -74,15 +73,15 @@ added	Contacto engadido
 saved_prefix	Gardado
 
 # ——— Identity screen ———
-create_identity	Crear identidade
-import_identity	Importar identidade
 hint_unlock	Escribe o contrasinal para desbloquear este dispositivo.
 hint_unlock_long	Escribe o contrasinal para desbloquear este dispositivo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
-hint_create	Escolle un contrasinal. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
+hint_create	Escolle un contrasinal.
+no_reset	Ninguén pode restablecer o teu contrasinal, nin sequera nós.
+forgot_reinstall	Se non o lembras, elimina a app e instálaa de novo. Despois abre unha copia da túa conta ou empeza cunha nova. As mensaxes que non estean en ningunha copia pérdense.
+log_out_body	As mensaxes e as chamadas non chegan a este dispositivo ata que volvas introducir o contrasinal. Non se borra nada.
 advanced	Opcións avanzadas
 hint_import_key	Pega unha chave privada e escolle o seu algoritmo (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importar unha chave existente
-create_new_identity	Crear unha identidade nova
 password_hint	Contrasinal
 private_key_hex	Chave privada (hex)
 show	Mostrar
@@ -193,6 +192,7 @@ biometric_use_password	Usar contrasinal
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Non se puido usar a cámara.
+msg_camera_in_call	A chamada está a usar a cámara.
 err_video	Non se puido enviar nin mostrar o vídeo.
 err_sound	Non se puido gravar nin reproducir o son.
 err_voice_note	Non se puido gravar, enviar nin reproducir a mensaxe de voz.

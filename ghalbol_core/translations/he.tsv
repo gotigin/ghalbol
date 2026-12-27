@@ -9,7 +9,6 @@ contacts	אנשי קשר
 blocked_short	חסומים
 delivery_short	מסירה
 app_log	יומן האפליקציה
-private_key	מפתח פרטי
 password_short	סיסמה
 about_short	אודות
 language	שפה
@@ -74,15 +73,15 @@ added	איש הקשר נוסף
 saved_prefix	נשמר
 
 # ——— Identity screen ———
-create_identity	יצירת זהות
-import_identity	ייבוא זהות
 hint_unlock	הזינו את הסיסמה כדי לפתוח את המכשיר הזה.
 hint_unlock_long	הזינו את הסיסמה כדי לפתוח את המכשיר הזה. סיסמת האפליקציה מצפינה את הזהות שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
-hint_create	בחרו סיסמה. סיסמת האפליקציה מצפינה את הזהות שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
+hint_create	בחרו סיסמה.
+no_reset	אף אחד לא יכול לאפס את הסיסמה שלכם, גם לא אנחנו.
+forgot_reinstall	אם אינכם זוכרים אותה, הסירו את האפליקציה והתקינו אותה מחדש. לאחר מכן פתחו עותק של החשבון או התחילו עם חדש. הודעות שאינן באף עותק יאבדו.
+log_out_body	הודעות ושיחות לא יגיעו למכשיר הזה עד שתזינו שוב את הסיסמה. שום דבר לא נמחק.
 advanced	אפשרויות מתקדמות
 hint_import_key	הדביקו מפתח פרטי ובחרו את האלגוריתם שלו (secp256k1, ed25519 או ecdsa-p256).
 import_existing_key	ייבוא מפתח קיים
-create_new_identity	יצירת זהות חדשה
 password_hint	סיסמה
 private_key_hex	מפתח פרטי (הקסדצימלי)
 show	הצג
@@ -193,6 +192,7 @@ biometric_use_password	שימוש בסיסמה
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	לא ניתן היה להשתמש במצלמה.
+msg_camera_in_call	השיחה משתמשת כעת במצלמה.
 err_video	לא ניתן היה לשלוח או להציג את הווידאו.
 err_sound	לא ניתן היה להקליט או להשמיע את הצליל.
 err_voice_note	לא ניתן היה להקליט, לשלוח או להשמיע את ההודעה הקולית.

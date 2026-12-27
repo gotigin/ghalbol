@@ -7,7 +7,6 @@ contacts	ਸੰਪਰਕ
 blocked_short	ਬਲਾਕ ਕੀਤੇ
 delivery_short	ਡਿਲਿਵਰੀ
 app_log	ਐਪ ਲੌਗ
-private_key	ਨਿੱਜੀ ਕੁੰਜੀ
 password_short	ਪਾਸਵਰਡ
 about_short	ਬਾਰੇ
 language	ਭਾਸ਼ਾ
@@ -68,15 +67,15 @@ call_direct	ਸਿੱਧਾ
 press_back_again_exit	ਬਾਹਰ ਜਾਣ ਲਈ ਦੁਬਾਰਾ ਪਿੱਛੇ ਦਬਾਓ
 added	ਸੰਪਰਕ ਜੁੜ ਗਿਆ
 saved_prefix	ਸੇਵ ਹੋਇਆ
-create_identity	ਪਛਾਣ ਬਣਾਓ
-import_identity	ਪਛਾਣ ਆਯਾਤ ਕਰੋ
 hint_unlock	ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਅਨਲਾਕ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ।
 hint_unlock_long	ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਅਨਲਾਕ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ। ਐਪ ਪਾਸਵਰਡ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਤੁਹਾਡੀ ਪਛਾਣ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕਰਦਾ ਹੈ ਅਤੇ ਕਦੇ ਵੀ ਸਰਵਰ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।
-hint_create	ਇੱਕ ਪਾਸਵਰਡ ਚੁਣੋ। ਐਪ ਪਾਸਵਰਡ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਤੁਹਾਡੀ ਪਛਾਣ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕਰਦਾ ਹੈ ਅਤੇ ਕਦੇ ਵੀ ਸਰਵਰ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।
+hint_create	ਇੱਕ ਪਾਸਵਰਡ ਚੁਣੋ।
+no_reset	ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਕੋਈ ਰੀਸੈੱਟ ਨਹੀਂ ਕਰ ਸਕਦਾ, ਅਸੀਂ ਵੀ ਨਹੀਂ।
+forgot_reinstall	ਯਾਦ ਨਾ ਆਵੇ ਤਾਂ ਐਪ ਹਟਾ ਕੇ ਦੁਬਾਰਾ ਇੰਸਟਾਲ ਕਰੋ। ਫਿਰ ਆਪਣੇ ਖਾਤੇ ਦੀ ਕਾਪੀ ਖੋਲ੍ਹੋ ਜਾਂ ਨਵੇਂ ਖਾਤੇ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ। ਜਿਹੜੇ ਸੁਨੇਹੇ ਕਿਸੇ ਕਾਪੀ ਵਿੱਚ ਨਹੀਂ, ਉਹ ਗੁਆਚ ਜਾਣਗੇ।
+log_out_body	ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਦੁਬਾਰਾ ਪਾਸਵਰਡ ਨਹੀਂ ਪਾਉਂਦੇ, ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਨਹੀਂ ਆਉਣਗੀਆਂ। ਕੁਝ ਵੀ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾਂਦਾ।
 advanced	ਉੱਨਤ ਵਿਕਲਪ
 hint_import_key	ਨਿੱਜੀ ਕੁੰਜੀ ਪੇਸਟ ਕਰੋ ਅਤੇ ਉਸਦਾ ਐਲਗੋਰਿਦਮ ਚੁਣੋ (secp256k1, ed25519 ਜਾਂ ecdsa-p256)।
 import_existing_key	ਮੌਜੂਦਾ ਕੁੰਜੀ ਆਯਾਤ ਕਰੋ
-create_new_identity	ਨਵੀਂ ਪਛਾਣ ਬਣਾਓ
 password_hint	ਪਾਸਵਰਡ
 private_key_hex	ਨਿੱਜੀ ਕੁੰਜੀ (ਹੈਕਸ)
 show	ਦਿਖਾਓ
@@ -177,6 +176,7 @@ biometric_prompt_title	GhalBol ਅਨਲਾਕ ਕਰੋ
 biometric_prompt_subtitle	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ
 biometric_use_password	ਪਾਸਵਰਡ ਵਰਤੋ
 err_camera	ਕੈਮਰਾ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
+msg_camera_in_call	ਕੈਮਰਾ ਇਸ ਵੇਲੇ ਕਾਲ ਵਿੱਚ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ।
 err_video	ਵੀਡੀਓ ਭੇਜੀ ਜਾਂ ਦਿਖਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।
 err_sound	ਆਵਾਜ਼ ਰਿਕਾਰਡ ਜਾਂ ਚਲਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।
 err_voice_note	ਵੌਇਸ ਸੁਨੇਹਾ ਰਿਕਾਰਡ, ਭੇਜਿਆ ਜਾਂ ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।

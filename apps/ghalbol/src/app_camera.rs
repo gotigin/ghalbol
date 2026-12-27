@@ -26,7 +26,7 @@ impl App {
             return;
         }
         if self.call_open && self.call.view.video {
-            self.show_chat_error(cx, i18n::tr("err_camera"));
+            self.show_chat_error(cx, i18n::tr("msg_camera_in_call"));
         } else if !self.ask_first(false, true, AfterQuestion::Photo) {
             self.open_camera_page(cx);
         }

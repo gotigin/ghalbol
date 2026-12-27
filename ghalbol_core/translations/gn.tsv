@@ -9,7 +9,6 @@ contacts	Kontaktokuéra
 blocked_short	Jokopyre
 delivery_short	Ñemondo
 app_log	App rembiasakue
-private_key	Yave ñemi
 password_short	Ñe'ẽñemi
 about_short	Rehegua
 language	Ñe'ẽ
@@ -74,15 +73,15 @@ added	Kontakto ojuajúma
 saved_prefix	Ñongatupyre
 
 # ——— Identity screen ———
-create_identity	Moheñói ñeikuaaukaha
-import_identity	Gueru ñeikuaaukaha
 hint_unlock	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka.
 hint_unlock_long	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
-hint_create	Eiporavo peteĩ ñe'ẽñemi. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
+hint_create	Eiporavo peteĩ ñe'ẽñemi.
+no_reset	Avave ndaikatúi omoĩ jey ne ñe'ẽñemi, ni ore.
+forgot_reinstall	Nemandu'áiramo hese, embogue pe app ha emohenda jey. Upéi eipe'a ne mba'ete kópia térã eñepyrũ ipyahúva ndive. Umi ñe'ẽmondo ndaipórivape mba'eveichagua kópiape okañy.
+log_out_body	Ñe'ẽmondo ha ñehenói ndoguahẽi ko mba'e'okápe emoinge jey peve ne ñe'ẽñemi. Ndojembogúei mba'eve.
 advanced	Hetave jeporavorã
 hint_import_key	Emboja peteĩ yave ñemi ha eiporavo ialgoritmo (secp256k1, ed25519 térã ecdsa-p256).
 import_existing_key	Gueru peteĩ yave oĩmava
-create_new_identity	Moheñói ñeikuaaukaha pyahu
 password_hint	Ñe'ẽñemi
 private_key_hex	Yave ñemi (hex)
 show	Hechauka
@@ -193,6 +192,7 @@ biometric_use_password	Eipuru ñe'ẽñemi
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ndaikatúi ojeipuru ta'ãnganohẽha.
+msg_camera_in_call	Ñehenói oipuru hína ta'ãnganohẽha.
 err_video	Ndaikatúi oñemondo térã ojehechauka ta'ãngamýi.
 err_sound	Ndaikatúi oñengongatu térã oñembopu ñe'ẽ.
 err_voice_note	Ndaikatúi oñengongatu, oñemondo térã oñembopu ñe'ẽ marandu.

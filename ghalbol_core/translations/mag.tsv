@@ -7,7 +7,6 @@ contacts	संपर्क
 blocked_short	ब्लॉक कइल
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
-private_key	निजी चाबी
 password_short	पासवर्ड
 about_short	जानकारी
 language	भाषा
@@ -68,15 +67,15 @@ call_direct	सीधा
 press_back_again_exit	बाहर निकले ला फेनु वापस दबावऽ
 added	संपर्क जुड़ गेल
 saved_prefix	सहेजल गेल
-create_identity	पहचान बनावऽ
-import_identity	पहचान इंपोर्ट करऽ
 hint_unlock	ई डिवाइस के अनलॉक करे ला अपन पासवर्ड लिखऽ।
 hint_unlock_long	ई डिवाइस के अनलॉक करे ला अपन पासवर्ड लिखऽ। ऐप पासवर्ड ई डिवाइस पर अपने के पहचान के एन्क्रिप्ट करऽ हे आउ कभियो सर्वर पर नञ भेजल जा हे।
-hint_create	एगो पासवर्ड चुनऽ। ऐप पासवर्ड ई डिवाइस पर अपने के पहचान के एन्क्रिप्ट करऽ हे आउ कभियो सर्वर पर नञ भेजल जा हे।
+hint_create	एगो पासवर्ड चुनऽ।
+no_reset	अपने के पासवर्ड कोई रीसेट नञ कर सकऽ हे, हमनियो नञ।
+forgot_reinstall	इयाद नञ आवे तो ऐप हटा के फेर से इंस्टॉल करऽ। फेर अपन खाता के कॉपी खोलऽ या नया खाता से सुरू करऽ। जे संदेस कोनो कॉपी में नञ हे, ऊ हेरा जइतइ।
+log_out_body	जब तक फेर से पासवर्ड नञ डालवऽ, ई डिवाइस पर संदेस आउ कॉल नञ अइतइ। कुछो नञ मेटऽ हे।
 advanced	उन्नत विकल्प
 hint_import_key	निजी चाबी चिपकावऽ आउ ओकर एल्गोरिदम चुनऽ (secp256k1, ed25519 भा ecdsa-p256)।
 import_existing_key	पहिले से बनल चाबी इंपोर्ट करऽ
-create_new_identity	नया पहचान बनावऽ
 password_hint	पासवर्ड
 private_key_hex	निजी चाबी (हेक्स)
 show	देखावऽ
@@ -177,6 +176,7 @@ biometric_prompt_title	GhalBol अनलॉक करऽ
 biometric_prompt_subtitle	बायोमेट्रिक से पक्का करऽ
 biometric_use_password	पासवर्ड लगावऽ
 err_camera	कैमरा नञ चल सकल।
+msg_camera_in_call	कैमरा अभी कॉल में चल रहले हे।
 err_video	वीडियो भेजल भा देखावल नञ जा सकल।
 err_sound	आवाज रिकॉर्ड भा बजावल नञ जा सकल।
 err_voice_note	वॉइस संदेश रिकॉर्ड, भेजल भा बजावल नञ जा सकल।

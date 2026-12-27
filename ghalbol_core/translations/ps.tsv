@@ -9,7 +9,6 @@ contacts	اړیکې
 blocked_short	بلاک شوي
 delivery_short	رسول
 app_log	د اپ لاګ
-private_key	خصوصي کیلي
 password_short	پټنوم
 about_short	په اړه
 language	ژبه
@@ -74,15 +73,15 @@ added	اړیکه زیاته شوه
 saved_prefix	خوندي شو
 
 # ——— Identity screen ———
-create_identity	هویت جوړ کړئ
-import_identity	هویت راوړئ
 hint_unlock	د دې وسیلې د خلاصولو لپاره خپل پټنوم ولیکئ.
 hint_unlock_long	د دې وسیلې د خلاصولو لپاره خپل پټنوم ولیکئ. د اپ پټنوم په دې وسیله کې ستاسو هویت کوډ کوي او هېڅکله هېڅ سرور ته نه لېږل کېږي.
-hint_create	یو پټنوم وټاکئ. د اپ پټنوم په دې وسیله کې ستاسو هویت کوډ کوي او هېڅکله هېڅ سرور ته نه لېږل کېږي.
+hint_create	یو پټنوم وټاکئ.
+no_reset	هېڅوک ستاسو پټنوم له سره نشي ټاکلی، حتی موږ هم نه.
+forgot_reinstall	که در په یاد نه شي، اپ لرې کړئ او بیا یې نصب کړئ. بیا د خپل حساب یوه کاپي پرانیزئ یا له نوي سره پیل وکړئ. هغه پیغامونه چې په هېڅ کاپي کې نه وي له منځه ځي.
+log_out_body	تر هغه چې بیا خپل پټنوم ونه لیکئ، پیغامونه او زنګونه دې وسیلې ته نه رارسېږي. هېڅ شی نه ړنګېږي.
 advanced	پرمختللي انتخابونه
 hint_import_key	یوه خصوصي کیلي پېست کړئ او د هغې الګوریتم وټاکئ (secp256k1، ed25519 یا ecdsa-p256).
 import_existing_key	موجوده کیلي راوړئ
-create_new_identity	نوی هویت جوړ کړئ
 password_hint	پټنوم
 private_key_hex	خصوصي کیلي (هېګز)
 show	ښودل
@@ -193,6 +192,7 @@ biometric_use_password	پټنوم وکاروئ
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	کمره ونه کارول شوه.
+msg_camera_in_call	کمره اوس د زنګ له خوا کارول کېږي.
 err_video	ویډیو ونه لېږل شوه یا ونه ښودل شوه.
 err_sound	غږ ثبت یا غږول نه شو.
 err_voice_note	غږیز پیغام ثبت، لېږل یا غږول نه شو.

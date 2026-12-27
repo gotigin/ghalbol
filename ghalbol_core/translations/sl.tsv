@@ -9,7 +9,6 @@ contacts	Stiki
 blocked_short	Blokirani
 delivery_short	Dostava
 app_log	Dnevnik
-private_key	Zasebni ključ
 password_short	Geslo
 about_short	O aplikaciji
 language	Jezik
@@ -74,15 +73,15 @@ added	Stik dodan
 saved_prefix	Shranjeno
 
 # ——— Identity screen ———
-create_identity	Ustvari identiteto
-import_identity	Uvozi identiteto
 hint_unlock	Vnesite geslo, da odklenete to napravo.
 hint_unlock_long	Vnesite geslo, da odklenete to napravo. Geslo aplikacije šifrira vašo identiteto v tej napravi in se nikoli ne pošlje na strežnik.
-hint_create	Izberite geslo. Geslo aplikacije šifrira vašo identiteto v tej napravi in se nikoli ne pošlje na strežnik.
+hint_create	Izberite geslo.
+no_reset	Nihče ne more ponastaviti vašega gesla, niti mi.
+forgot_reinstall	Če se ga ne spomnite, odstranite aplikacijo in jo znova namestite. Nato odprite kopijo svojega računa ali začnite z novim. Sporočila, ki niso v nobeni kopiji, so izgubljena.
+log_out_body	Sporočila in klici ne prispejo v to napravo, dokler znova ne vnesete gesla. Nič se ne izbriše.
 advanced	Napredno
 hint_import_key	Prilepite zasebni ključ in izberite njegov algoritem (secp256k1, ed25519 ali ecdsa-p256).
 import_existing_key	Uvozi obstoječi ključ
-create_new_identity	Ustvari novo identiteto
 password_hint	Geslo
 private_key_hex	Zasebni ključ (hex)
 show	Prikaži
@@ -193,6 +192,7 @@ biometric_use_password	Uporabi geslo
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamere ni bilo mogoče uporabiti.
+msg_camera_in_call	Kamero trenutno uporablja klic.
 err_video	Videa ni bilo mogoče poslati ali prikazati.
 err_sound	Zvoka ni bilo mogoče posneti ali predvajati.
 err_voice_note	Glasovnega sporočila ni bilo mogoče posneti, poslati ali predvajati.

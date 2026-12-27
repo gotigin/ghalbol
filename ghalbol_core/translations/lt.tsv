@@ -7,7 +7,6 @@ contacts	Kontaktai
 blocked_short	Užblokuoti
 delivery_short	Pristatymas
 app_log	Programos žurnalas
-private_key	Privatusis raktas
 password_short	Slaptažodis
 about_short	Apie
 language	Kalba
@@ -68,15 +67,15 @@ call_direct	Tiesiogiai
 press_back_again_exit	Paspauskite Atgal dar kartą, kad išeitumėte
 added	Kontaktas pridėtas
 saved_prefix	Išsaugota
-create_identity	Sukurti tapatybę
-import_identity	Importuoti tapatybę
 hint_unlock	Įveskite slaptažodį, kad atrakintumėte šį įrenginį.
 hint_unlock_long	Įveskite slaptažodį, kad atrakintumėte šį įrenginį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
-hint_create	Pasirinkite slaptažodį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
+hint_create	Pasirinkite slaptažodį.
+no_reset	Niekas negali atkurti jūsų slaptažodžio, net ir mes.
+forgot_reinstall	Jei jo neprisimenate, pašalinkite programą ir įdiekite ją iš naujo. Tada atidarykite savo paskyros kopiją arba pradėkite nuo naujos. Žinutės, kurių nėra jokioje kopijoje, prarandamos.
+log_out_body	Žinutės ir skambučiai nepasieks šio įrenginio, kol vėl neįvesite slaptažodžio. Niekas neištrinama.
 advanced	Išplėstinės parinktys
 hint_import_key	Įklijuokite privatųjį raktą ir pasirinkite jo algoritmą (secp256k1, ed25519 arba ecdsa-p256).
 import_existing_key	Importuoti esamą raktą
-create_new_identity	Sukurti naują tapatybę
 password_hint	Slaptažodis
 private_key_hex	Privatusis raktas (šešioliktainis)
 show	Rodyti
@@ -177,6 +176,7 @@ biometric_prompt_title	Atrakinti GhalBol
 biometric_prompt_subtitle	Patvirtinkite biometrija
 biometric_use_password	Naudoti slaptažodį
 err_camera	Nepavyko naudoti kameros.
+msg_camera_in_call	Kamerą dabar naudoja skambutis.
 err_video	Nepavyko išsiųsti ar parodyti vaizdo.
 err_sound	Nepavyko įrašyti ar paleisti garso.
 err_voice_note	Nepavyko įrašyti, išsiųsti ar paleisti balso žinutės.

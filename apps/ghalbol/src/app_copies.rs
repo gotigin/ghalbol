@@ -191,6 +191,7 @@ impl App {
         if self.ui.button(cx, ids!(new_account_button)).clicked(actions) {
             self.account_file = None;
             self.start_new = true;
+            self.forgot = false;
             self.begin_new_account();
             self.reset_unlock_screen(cx);
         }
@@ -305,7 +306,7 @@ impl App {
             }
             Err(e) => {
                 let e = clamp_ui_display_line(&i18n::shown_error(&e));
-                self.show_identity_status(cx, &e);
+                self.show_identity_error(cx, &e);
             }
         }
     }

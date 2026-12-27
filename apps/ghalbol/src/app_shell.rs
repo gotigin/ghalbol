@@ -104,60 +104,71 @@ impl App {
         // The private key opens the identity on this device when the password is forgotten.
         let copy = !exists && self.has_copy_to_open();
         let by_key = (exists || copy) && self.use_key;
+        // "Forgot password?" first says what is possible.
+        let forgot = (exists || copy) && self.forgot && !by_key;
         // Deleting asks first: the private key must be saved, or nothing opens again.
         let deleting = exists && self.confirm_delete;
+        let setup = !exists && !copy && !self.ui_locked;
+        let creating = setup && self.create_new;
         let primary = i18n::tr(if deleting {
             "nav_show_key"
         } else if exists {
             "unlock"
-        } else if copy {
+        } else if creating {
+            "copy_new_account"
+        } else {
             "copy_open"
-        } else if self.create_new {
-            "create_identity"
-        } else {
-            "import_identity"
         });
-        let hint = i18n::tr(if deleting {
-            "delete_identity_warning"
-        } else if exists && !by_key {
-            "hint_unlock_long"
-        } else if self.create_new && !by_key {
-            "hint_create"
-        } else {
-            "hint_import_key"
-        });
-        let hint = if copy && !by_key {
+        // A password that is chosen here, not one that must fit.
+        let chosen = setup || by_key;
+        let mut hint = if deleting {
+            i18n::tr("delete_identity_warning")
+        } else if forgot {
+            let mut lines = vec![i18n::tr("no_reset"), i18n::tr("copy_settings_note")];
+            // Elsewhere the data can outlive the app.
+            if exists && cfg!(target_os = "android") {
+                lines.push(i18n::tr("forgot_reinstall"));
+            }
+            lines.join("\n\n")
+        } else if creating {
+            format!("{} {}", i18n::tr("hint_create"), i18n::tr("no_reset"))
+        } else if chosen {
+            i18n::tr("hint_import_key")
+        } else if copy {
             self.copy_found_text()
-        } else if exists && !by_key {
-            hint
         } else {
-            format!("{hint}\n\n{}", i18n::tr("msg_password_advice"))
+            i18n::tr("hint_unlock_long")
         };
-        let mode = i18n::tr(if by_key || deleting {
+        let advice = i18n::tr("msg_password_advice");
+        // Once, not again as the error under it.
+        if chosen && self.identity_problem != advice {
+            hint = format!("{hint}\n\n{advice}");
+        }
+        let mode = i18n::tr(if by_key || deleting || forgot {
             "back"
         } else if exists || copy {
             "forgot_password"
-        } else if self.create_new {
+        } else if creating {
             "import_existing_key"
         } else {
-            "create_new_identity"
+            "copy_new_account"
         });
-        let setup = !exists && !copy && !self.ui_locked;
         let show_file = !exists && !by_key && !self.ui_locked;
         let show_new = copy && !by_key;
         // Somebody who was handed the phone with one chat open gets here with **Unlock**.
-        let show_delete = exists && !by_key && !self.only_chat;
-        let show_mode = setup || exists || copy;
-        // Most people never need to know that there is an algorithm.
-        let show_advanced = setup && self.create_new && !self.choose_algorithm;
+        let show_delete = exists && !by_key && !forgot && !self.only_chat;
+        // Most people never need to know that there is a key, or an algorithm.
+        let show_advanced = creating && !self.choose_algorithm;
+        let show_mode = (setup && !show_advanced) || exists || copy;
         let show_algo = (setup && !show_advanced) || by_key;
         let show_secret = by_key || (setup && !self.create_new);
-        let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
+        let password_hint = i18n::tr(if chosen { "new_password" } else { "password_hint" });
         // Somebody who was handed the phone with one chat open needs the password.
         #[cfg(target_os = "android")]
         let show_biometric = exists
             && !by_key
             && !deleting
+            && !forgot
             && !host::names_only_one()
             && host::biometric_unlock_available(&self.namespace);
         #[cfg(not(target_os = "android"))]
@@ -185,6 +196,15 @@ impl App {
             ui.biometric_button.set_visible(#(show_biometric))
             ui.identity_copy.render()
         });
+        for (id, shown) in [
+            (ids!(password_row), !forgot),
+            (ids!(again_row), chosen),
+            (ids!(unlock_button), !forgot),
+            (ids!(own_key_button), forgot),
+        ] {
+            self.ui.widget(cx, id).set_visible(cx, shown);
+        }
+        self.ui.button(cx, ids!(own_key_button)).set_text(cx, &i18n::tr("import_existing_key"));
         // A read-only Selectable bound to state can skip relayout; push the words.
         self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &hint);
         self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
@@ -469,7 +489,7 @@ impl App {
             }
             return true;
         }
-        if self.use_key || self.confirm_delete {
+        if self.use_key || self.confirm_delete || self.forgot {
             clear_exit_back_arm();
             self.close_unlock_question(cx);
             return true;
@@ -747,6 +767,7 @@ impl App {
     /// Leave "Forgot password?" or the delete question for the plain password screen.
     pub(crate) fn close_unlock_question(&mut self, cx: &mut Cx) {
         self.use_key = false;
+        self.forgot = false;
         self.confirm_delete = false;
         self.reset_unlock_screen(cx);
     }
@@ -964,7 +985,9 @@ impl App {
 
     /// The line under the title of the unlock screen.
     pub(crate) fn show_identity_status(&mut self, cx: &mut Cx, text: &str) {
+        self.identity_problem.clear();
         script_eval!(cx, {
+            mod.state.problem = ""
             mod.state.status = #(text.to_string())
             ui.identity_copy.render()
         });
@@ -972,11 +995,27 @@ impl App {
         self.ui.text_input(cx, ids!(status_label)).set_text(cx, text);
     }
 
+    /// Something is wrong with what was typed: in red, unlike [`Self::show_identity_status`].
+    pub(crate) fn show_identity_error(&mut self, cx: &mut Cx, text: &str) {
+        self.show_identity_status(cx, "");
+        self.identity_problem = text.to_string();
+        script_eval!(cx, {
+            mod.state.problem = #(text.to_string())
+            ui.identity_copy.render()
+        });
+        self.ui.text_input(cx, ids!(problem_label)).set_text(cx, text);
+        // The private key that is shown stays there.
+        if !self.key_shown {
+            self.push_identity_copy(cx);
+        }
+    }
+
     /// Forget the typed password and private key, on screen and in memory.
     pub(crate) fn clear_unlock_fields(&mut self, cx: &mut Cx) {
         self.password.clear();
         self.secret.clear();
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
+        self.ui.text_input(cx, ids!(again_input)).set_text(cx, "");
         self.ui.text_input(cx, ids!(secret_input)).set_text(cx, "");
     }
 
@@ -1013,7 +1052,12 @@ impl App {
         self.pull_password(cx);
         let password = self.password.clone();
         if password.is_empty() {
-            self.show_identity_status(cx, &i18n::tr("msg_app_password_required"));
+            self.show_identity_error(cx, &i18n::tr("msg_app_password_required"));
+            return;
+        }
+        let again = self.ui.text_input(cx, ids!(again_input)).text();
+        if self.ui.widget(cx, ids!(again_row)).visible() && again.trim() != password {
+            self.show_identity_error(cx, &i18n::tr("msg_passwords_do_not_match"));
             return;
         }
         if crate::bg_jobs::unlock_busy() {
@@ -1100,7 +1144,7 @@ impl App {
             }
             Err(e) => {
                 let e = clamp_ui_display_line(&i18n::shown_error(&e));
-                self.show_identity_status(cx, &e);
+                self.show_identity_error(cx, &e);
             }
         }
     }
@@ -1140,6 +1184,7 @@ impl App {
                 self.start_new = false;
                 self.clear_unlock_fields(cx);
                 self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
+                self.configure_secret_field(cx, ids!(again_input), ids!(again_eye), true);
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
@@ -1156,7 +1201,7 @@ impl App {
             }
             crate::bg_jobs::UnlockOutcome::Err(e) => {
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
-                self.show_identity_status(cx, &e);
+                self.show_identity_error(cx, &e);
             }
         }
     }
@@ -1342,6 +1387,7 @@ impl App {
         self.ui_locked = true;
         self.forget_messages(cx);
         self.use_key = false;
+        self.forgot = false;
         self.confirm_delete = false;
         host::remove_opened_copies();
         host::stop_voice_play();
@@ -1606,6 +1652,7 @@ impl App {
     /// each field.
     pub(crate) fn mask_fields_again(&mut self, cx: &mut Cx) {
         self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
+        self.configure_secret_field(cx, ids!(again_input), ids!(again_eye), true);
         self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
         self.mask_page_fields(cx);
     }
@@ -1720,6 +1767,10 @@ impl App {
             }
             "report" | "problem" => self.show_mail_sheet(cx, page),
             "rename" | "remove_contact" | "block" => self.show_contact_sheet(cx, page),
+            "log_out" => {
+                let log_out = i18n::tr("log_out");
+                self.show_sheet(cx, page, &log_out, i18n::tr("log_out_body"), &log_out);
+            }
             "old_ask" | "old_send" => self.show_old_messages_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,
@@ -1827,6 +1878,7 @@ impl App {
     fn leave_secret_fields(&mut self, cx: &mut Cx) {
         for id in [
             ids!(password_input),
+            ids!(again_input),
             ids!(secret_input),
             ids!(paste_input),
             ids!(pk_input),

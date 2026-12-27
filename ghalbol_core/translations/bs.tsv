@@ -9,7 +9,6 @@ contacts	Kontakti
 blocked_short	Blokirani
 delivery_short	Dostava
 app_log	Zapisnik
-private_key	Privatni ključ
 password_short	Lozinka
 about_short	O aplikaciji
 language	Jezik
@@ -74,15 +73,15 @@ added	Kontakt dodan
 saved_prefix	Sačuvano
 
 # ——— Identity screen ———
-create_identity	Kreiraj identitet
-import_identity	Uvezi identitet
 hint_unlock	Unesite lozinku da biste otključali ovaj uređaj.
 hint_unlock_long	Unesite lozinku da biste otključali ovaj uređaj. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na server.
-hint_create	Izaberite lozinku. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na server.
+hint_create	Izaberite lozinku.
+no_reset	Niko ne može poništiti vašu lozinku, čak ni mi.
+forgot_reinstall	Ako je se ne možete sjetiti, uklonite aplikaciju i ponovo je instalirajte. Zatim otvorite kopiju svog računa ili počnite s novim. Poruke kojih nema u kopiji su izgubljene.
+log_out_body	Poruke i pozivi ne stižu na ovaj uređaj dok ponovo ne unesete lozinku. Ništa se ne briše.
 advanced	Napredno
 hint_import_key	Zalijepite privatni ključ i izaberite njegov algoritam (secp256k1, ed25519 ili ecdsa-p256).
 import_existing_key	Uvezi postojeći ključ
-create_new_identity	Kreiraj novi identitet
 password_hint	Lozinka
 private_key_hex	Privatni ključ (hex)
 show	Prikaži
@@ -193,6 +192,7 @@ biometric_use_password	Koristi lozinku
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera se nije mogla koristiti.
+msg_camera_in_call	Kameru trenutno koristi poziv.
 err_video	Video se nije mogao poslati ni prikazati.
 err_sound	Zvuk se nije mogao snimiti ni reproducirati.
 err_voice_note	Glasovna poruka nije se mogla snimiti, poslati ni reproducirati.

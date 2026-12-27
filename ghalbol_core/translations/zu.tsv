@@ -9,7 +9,6 @@ contacts	Oxhumana nabo
 blocked_short	Abavinjiwe
 delivery_short	Ukulethwa
 app_log	Ilogi yohlelo
-private_key	Ukhiye oyimfihlo
 password_short	Iphasiwedi
 about_short	Mayelana
 language	Ulimi
@@ -74,15 +73,15 @@ added	Oxhumana naye wengeziwe
 saved_prefix	Kulondoloziwe
 
 # ——— Identity screen ———
-create_identity	Dala umazisi
-import_identity	Ngenisa umazisi
 hint_unlock	Faka iphasiwedi yakho ukuze uvule le divayisi.
 hint_unlock_long	Faka iphasiwedi yakho ukuze uvule le divayisi. Iphasiwedi yohlelo ibethela umazisi wakho kule divayisi futhi ayilokothi ithunyelwe kuseva.
-hint_create	Khetha iphasiwedi. Iphasiwedi yohlelo ibethela umazisi wakho kule divayisi futhi ayilokothi ithunyelwe kuseva.
+hint_create	Khetha iphasiwedi.
+no_reset	Akekho ongasetha kabusha iphasiwedi yakho, ngisho nathi.
+forgot_reinstall	Uma ungayikhumbuli, susa i-app bese uyifaka futhi. Bese uvula ikhophi ye-akhawunti yakho noma uqale ngentsha. Imilayezo engekho kunoma iyiphi ikhophi iyalahleka.
+log_out_body	Imilayezo nezingcingo azifiki kule divayisi uze ufake iphasiwedi yakho futhi. Akukho okususwayo.
 advanced	Okuthuthukile
 hint_import_key	Namathisela ukhiye oyimfihlo bese ukhetha i-algorithm yawo (secp256k1, ed25519, noma ecdsa-p256).
 import_existing_key	Ngenisa ukhiye osuvele ukhona
-create_new_identity	Dala umazisi omusha
 password_hint	Iphasiwedi
 private_key_hex	Ukhiye oyimfihlo (hex)
 show	Bonisa
@@ -193,6 +192,7 @@ biometric_use_password	Sebenzisa iphasiwedi
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ikhamera ayikwazanga ukusetshenziswa.
+msg_camera_in_call	Ikhamera isetshenziswa ucingo manje.
 err_video	Ividiyo ayikwazanga ukuthunyelwa noma ukuboniswa.
 err_sound	Umsindo awukwazanga ukuqoshwa noma ukudlalwa.
 err_voice_note	Umlayezo wezwi awukwazanga ukuqoshwa, ukuthunyelwa noma ukudlalwa.

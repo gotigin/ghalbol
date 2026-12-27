@@ -9,7 +9,6 @@ contacts	Anwani
 blocked_short	Waliozuiwa
 delivery_short	Uwasilishaji
 app_log	Kumbukumbu za programu
-private_key	Ufunguo binafsi
 password_short	Nenosiri
 about_short	Kuhusu
 language	Lugha
@@ -74,15 +73,15 @@ added	Anwani imeongezwa
 saved_prefix	Imehifadhiwa
 
 # ——— Identity screen ———
-create_identity	Unda utambulisho
-import_identity	Leta utambulisho
 hint_unlock	Weka nenosiri lako ili kufungua kifaa hiki.
 hint_unlock_long	Weka nenosiri lako ili kufungua kifaa hiki. Nenosiri la programu husimba utambulisho wako kwenye kifaa hiki na halitumwi kamwe kwa seva.
-hint_create	Chagua nenosiri. Nenosiri la programu husimba utambulisho wako kwenye kifaa hiki na halitumwi kamwe kwa seva.
+hint_create	Chagua nenosiri.
+no_reset	Hakuna anayeweza kuweka upya nenosiri lako, hata sisi.
+forgot_reinstall	Ikiwa hulikumbuki, ondoa programu na uisakinishe tena. Kisha fungua nakala ya akaunti yako au anza na mpya. Ujumbe usio kwenye nakala yoyote utapotea.
+log_out_body	Ujumbe na simu hazifiki kwenye kifaa hiki hadi uweke nenosiri lako tena. Hakuna kinachofutwa.
 advanced	Chaguo za kina
 hint_import_key	Bandika ufunguo binafsi na uchague algoriti yake (secp256k1, ed25519 au ecdsa-p256).
 import_existing_key	Leta ufunguo uliopo
-create_new_identity	Unda utambulisho mpya
 password_hint	Nenosiri
 private_key_hex	Ufunguo binafsi (hex)
 show	Onyesha
@@ -193,6 +192,7 @@ biometric_use_password	Tumia nenosiri
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera haikuweza kutumika.
+msg_camera_in_call	Kamera inatumiwa na simu.
 err_video	Video haikuweza kutumwa au kuonyeshwa.
 err_sound	Sauti haikuweza kurekodiwa au kuchezwa.
 err_voice_note	Ujumbe wa sauti haukuweza kurekodiwa, kutumwa au kuchezwa.

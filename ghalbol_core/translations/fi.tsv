@@ -7,7 +7,6 @@ contacts	Yhteystiedot
 blocked_short	Estetyt
 delivery_short	Toimitus
 app_log	Sovellusloki
-private_key	Yksityinen avain
 password_short	Salasana
 about_short	Tietoja
 language	Kieli
@@ -68,15 +67,15 @@ call_direct	Suora
 press_back_again_exit	Poistu painamalla Takaisin uudelleen
 added	Yhteystieto lisätty
 saved_prefix	Tallennettu
-create_identity	Luo identiteetti
-import_identity	Tuo identiteetti
 hint_unlock	Avaa tämän laitteen lukitus salasanalla.
 hint_unlock_long	Avaa tämän laitteen lukitus salasanalla. Sovelluksen salasana salaa identiteettisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
-hint_create	Valitse salasana. Sovelluksen salasana salaa identiteettisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
+hint_create	Valitse salasana.
+no_reset	Kukaan ei voi palauttaa salasanaasi, emme edes me.
+forgot_reinstall	Jos et muista sitä, poista sovellus ja asenna se uudelleen. Avaa sitten tilisi kopio tai aloita uudella tilillä. Viestit, jotka eivät ole missään kopiossa, katoavat.
+log_out_body	Viestit ja puhelut eivät tule tälle laitteelle, ennen kuin annat salasanasi uudelleen. Mitään ei poisteta.
 advanced	Lisäasetukset
 hint_import_key	Liitä yksityinen avain ja valitse sen algoritmi (secp256k1, ed25519 tai ecdsa-p256).
 import_existing_key	Tuo olemassa oleva avain
-create_new_identity	Luo uusi identiteetti
 password_hint	Salasana
 private_key_hex	Yksityinen avain (heksa)
 show	Näytä
@@ -177,6 +176,7 @@ biometric_prompt_title	Avaa GhalBol
 biometric_prompt_subtitle	Vahvista biometriikalla
 biometric_use_password	Käytä salasanaa
 err_camera	Kameraa ei voitu käyttää.
+msg_camera_in_call	Puhelu käyttää kameraa.
 err_video	Videota ei voitu lähettää tai näyttää.
 err_sound	Ääntä ei voitu tallentaa tai toistaa.
 err_voice_note	Ääniviestiä ei voitu tallentaa, lähettää tai toistaa.

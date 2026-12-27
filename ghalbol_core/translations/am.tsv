@@ -9,7 +9,6 @@ contacts	እውቂያዎች
 blocked_short	የታገዱ
 delivery_short	ማድረሻ
 app_log	የመተግበሪያ ምዝግብ
-private_key	የግል ቁልፍ
 password_short	የይለፍ ቃል
 about_short	ስለ
 language	ቋንቋ
@@ -74,15 +73,15 @@ added	እውቂያ ታክሏል
 saved_prefix	ተቀምጧል
 
 # ——— Identity screen ———
-create_identity	ማንነት ፍጠር
-import_identity	ማንነት አስገባ
 hint_unlock	ይህን መሣሪያ ለመክፈት የይለፍ ቃልዎን ያስገቡ።
 hint_unlock_long	ይህን መሣሪያ ለመክፈት የይለፍ ቃልዎን ያስገቡ። የመተግበሪያ የይለፍ ቃል ማንነትዎን በዚህ መሣሪያ ላይ ያመሰጥራል፤ ወደ አገልጋይ በፍጹም አይላክም።
-hint_create	የይለፍ ቃል ይምረጡ። የመተግበሪያ የይለፍ ቃል ማንነትዎን በዚህ መሣሪያ ላይ ያመሰጥራል፤ ወደ አገልጋይ በፍጹም አይላክም።
+hint_create	የይለፍ ቃል ይምረጡ።
+no_reset	የይለፍ ቃልዎን ማንም ዳግም ማስጀመር አይችልም፣ እኛም እንኳ።
+forgot_reinstall	ማስታወስ ካልቻሉ መተግበሪያውን ያስወግዱና እንደገና ይጫኑት። ከዚያ የመለያዎን ቅጂ ይክፈቱ ወይም በአዲስ ይጀምሩ። በምንም ቅጂ ውስጥ የሌሉ መልእክቶች ይጠፋሉ።
+log_out_body	የይለፍ ቃልዎን እንደገና እስኪያስገቡ ድረስ መልእክቶችና ጥሪዎች ወደዚህ መሣሪያ አይደርሱም። ምንም አይሰረዝም።
 advanced	የላቀ
 hint_import_key	የግል ቁልፍ ይለጥፉና ስልተ ቀመሩን ይምረጡ (secp256k1፣ ed25519 ወይም ecdsa-p256)።
 import_existing_key	ያለ ቁልፍ አስገባ
-create_new_identity	አዲስ ማንነት ፍጠር
 password_hint	የይለፍ ቃል
 private_key_hex	የግል ቁልፍ (ሄክስ)
 show	አሳይ
@@ -193,6 +192,7 @@ biometric_use_password	የይለፍ ቃል ተጠቀም
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	ካሜራውን መጠቀም አልተቻለም።
+msg_camera_in_call	ካሜራውን ጥሪው እየተጠቀመበት ነው።
 err_video	ቪዲዮውን መላክ ወይም ማሳየት አልተቻለም።
 err_sound	ድምፅ መቅዳት ወይም ማጫወት አልተቻለም።
 err_voice_note	የድምፅ መልዕክቱን መቅዳት፣ መላክ ወይም ማጫወት አልተቻለም።

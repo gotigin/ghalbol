@@ -9,7 +9,6 @@ contacts	संपर्क
 blocked_short	ब्लॉक किए
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
-private_key	निजी कुंजी
 password_short	पासवर्ड
 about_short	परिचय
 language	भाषा
@@ -74,15 +73,15 @@ added	संपर्क जोड़ा गया
 saved_prefix	सहेजा गया
 
 # ——— Identity screen ———
-create_identity	पहचान बनाएँ
-import_identity	पहचान आयात करें
 hint_unlock	इस डिवाइस को अनलॉक करने के लिए पासवर्ड डालें।
 hint_unlock_long	इस डिवाइस को अनलॉक करने के लिए पासवर्ड डालें। ऐप पासवर्ड इस डिवाइस पर आपकी पहचान को एन्क्रिप्ट करता है और कभी किसी सर्वर पर नहीं भेजा जाता।
-hint_create	एक पासवर्ड चुनें। ऐप पासवर्ड इस डिवाइस पर आपकी पहचान को एन्क्रिप्ट करता है और कभी किसी सर्वर पर नहीं भेजा जाता।
+hint_create	एक पासवर्ड चुनें।
+no_reset	आपका पासवर्ड कोई रीसेट नहीं कर सकता, हम भी नहीं।
+forgot_reinstall	याद न आए तो ऐप हटाकर फिर से इंस्टॉल करें। फिर अपने खाते की कॉपी खोलें या नए खाते से शुरू करें। जो संदेश किसी कॉपी में नहीं हैं, वे खो जाएँगे।
+log_out_body	जब तक आप फिर से पासवर्ड नहीं डालते, इस डिवाइस पर संदेश और कॉल नहीं आएँगे। कुछ भी मिटाया नहीं जाता।
 advanced	उन्नत विकल्प
 hint_import_key	निजी कुंजी चिपकाएँ और उसका एल्गोरिदम चुनें (secp256k1, ed25519 या ecdsa-p256)।
 import_existing_key	मौजूदा कुंजी आयात करें
-create_new_identity	नई पहचान बनाएँ
 password_hint	पासवर्ड
 private_key_hex	निजी कुंजी (हेक्स)
 show	दिखाएँ
@@ -193,6 +192,7 @@ biometric_use_password	पासवर्ड इस्तेमाल करे�
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कैमरा इस्तेमाल नहीं हो सका।
+msg_camera_in_call	कैमरा अभी कॉल में इस्तेमाल हो रहा है।
 err_video	वीडियो भेजा या दिखाया नहीं जा सका।
 err_sound	आवाज़ रिकॉर्ड या चलाई नहीं जा सकी।
 err_voice_note	वॉइस संदेश रिकॉर्ड, भेजा या चलाया नहीं जा सका।

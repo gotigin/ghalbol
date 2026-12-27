@@ -7,7 +7,6 @@ contacts	Cysylltiadau
 blocked_short	Wedi'u rhwystro
 delivery_short	Danfon
 app_log	Log yr ap
-private_key	Allwedd breifat
 password_short	Cyfrinair
 about_short	Ynghylch
 language	Iaith
@@ -68,15 +67,15 @@ call_direct	Uniongyrchol
 press_back_again_exit	Pwyswch Nôl eto i adael
 added	Cyswllt wedi'i ychwanegu
 saved_prefix	Wedi'i gadw
-create_identity	Creu hunaniaeth
-import_identity	Mewnforio hunaniaeth
 hint_unlock	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon.
 hint_unlock_long	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
-hint_create	Dewiswch gyfrinair. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
+hint_create	Dewiswch gyfrinair.
+no_reset	Ni all neb ailosod eich cyfrinair, ddim hyd yn oed ni.
+forgot_reinstall	Os na allwch ei gofio, tynnwch yr ap a'i osod eto. Yna agorwch gopi o'ch cyfrif neu dechreuwch gydag un newydd. Collir negeseuon nad ydynt mewn unrhyw gopi.
+log_out_body	Nid yw negeseuon a galwadau'n cyrraedd y ddyfais hon nes i chi roi eich cyfrinair eto. Does dim yn cael ei ddileu.
 advanced	Uwch
 hint_import_key	Gludwch allwedd breifat a dewiswch ei halgorithm (secp256k1, ed25519 neu ecdsa-p256).
 import_existing_key	Mewnforio allwedd sy'n bodoli
-create_new_identity	Creu hunaniaeth newydd
 password_hint	Cyfrinair
 private_key_hex	Allwedd breifat (hex)
 show	Dangos
@@ -177,6 +176,7 @@ biometric_prompt_title	Datgloi GhalBol
 biometric_prompt_subtitle	Cadarnhewch â biometreg
 biometric_use_password	Defnyddio cyfrinair
 err_camera	Doedd dim modd defnyddio'r camera.
+msg_camera_in_call	Mae'r alwad yn defnyddio'r camera.
 err_video	Doedd dim modd anfon na dangos y fideo.
 err_sound	Doedd dim modd recordio na chwarae'r sain.
 err_voice_note	Doedd dim modd recordio, anfon na chwarae'r neges llais.

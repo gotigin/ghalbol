@@ -9,7 +9,6 @@ contacts	Kontakter
 blocked_short	Blokerede
 delivery_short	Levering
 app_log	App-log
-private_key	Privat nøgle
 password_short	Adgangskode
 about_short	Om
 language	Sprog
@@ -74,15 +73,15 @@ added	Kontakt tilføjet
 saved_prefix	Gemt
 
 # ——— Identity screen ———
-create_identity	Opret identitet
-import_identity	Importér identitet
 hint_unlock	Indtast din adgangskode for at låse denne enhed op.
 hint_unlock_long	Indtast din adgangskode for at låse denne enhed op. App-adgangskoden krypterer din identitet på denne enhed og sendes aldrig til en server.
-hint_create	Vælg en adgangskode. App-adgangskoden krypterer din identitet på denne enhed og sendes aldrig til en server.
+hint_create	Vælg en adgangskode.
+no_reset	Ingen kan nulstille din adgangskode, heller ikke os.
+forgot_reinstall	Hvis du ikke kan huske den, så fjern appen og installer den igen. Åbn derefter en kopi af din konto, eller start med en ny. Beskeder, der ikke er i en kopi, går tabt.
+log_out_body	Beskeder og opkald når ikke denne enhed, før du indtaster din adgangskode igen. Intet slettes.
 advanced	Avanceret
 hint_import_key	Indsæt en privat nøgle, og vælg dens algoritme (secp256k1, ed25519 eller ecdsa-p256).
 import_existing_key	Importér en eksisterende nøgle
-create_new_identity	Opret en ny identitet
 password_hint	Adgangskode
 private_key_hex	Privat nøgle (hex)
 show	Vis
@@ -193,6 +192,7 @@ biometric_use_password	Brug adgangskode
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameraet kunne ikke bruges.
+msg_camera_in_call	Kameraet bruges af opkaldet.
 err_video	Video kunne ikke sendes eller vises.
 err_sound	Lyd kunne ikke optages eller afspilles.
 err_voice_note	Talebeskeden kunne ikke optages, sendes eller afspilles.

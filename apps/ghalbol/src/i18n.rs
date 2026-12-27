@@ -20,7 +20,6 @@ pub enum Key {
     Blocked,
     Delivery,
     AppLog,
-    PrivateKey,
     PasswordMenu,
     About,
     Language,
@@ -51,7 +50,6 @@ impl Key {
             Key::Blocked => "blocked_short",
             Key::Delivery => "delivery_short",
             Key::AppLog => "app_log",
-            Key::PrivateKey => "private_key",
             Key::PasswordMenu => "password_short",
             Key::About => "about_short",
             Key::Language => "language",
@@ -123,7 +121,7 @@ mod tests {
     fn every_chrome_key_exists_in_english() {
         let keys = [
             Key::Unlock, Key::NewChat, Key::Invitation, Key::Join, Key::Contacts, Key::Blocked,
-            Key::Delivery, Key::AppLog, Key::PrivateKey, Key::PasswordMenu,
+            Key::Delivery, Key::AppLog, Key::PasswordMenu,
             Key::About, Key::Language, Key::Lock, Key::Logout, Key::Older, Key::VoiceCall,
             Key::VideoCall, Key::Block, Key::VoiceNote,
             Key::ChooseFile, Key::Send, Key::ScanQr, Key::QrPicture, Key::Chats, Key::InviteTab,

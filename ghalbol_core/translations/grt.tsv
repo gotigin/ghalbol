@@ -9,7 +9,6 @@ contacts	Contactrang
 blocked_short	Block ka·gipa
 delivery_short	Watatani
 app_log	App-ni log
-private_key	An·tangni chabi
 password_short	Password
 about_short	Gimin
 language	Ku·sik
@@ -74,15 +73,15 @@ added	Contact add ka·aha
 saved_prefix	Ra·kingaha
 
 # ——— Identity screen ———
-create_identity	Identity dakbo
-import_identity	Identity ra·bao
 hint_unlock	Ia device-ko tala ka·na nang·ni password-ko seokbo.
 hint_unlock_long	Ia device-ko tala ka·na nang·ni password-ko seokbo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
-hint_create	Password-ko sebo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
+hint_create	Password-ko sebo.
+no_reset	Na​ni password-ko sawaba reset ka​na man​ja, chingaba man​ja.
+forgot_reinstall	Gisik ra​na man​jaode, app-ko galbo aro install ka​taibo. Uni ja​mano account-ni copy-ko o​bo ba gitalchi a​bachengbo. Copy-o dongja message-rang gimagen.
+log_out_body	Password-ko gaptaijana kingking ia device-ona message aro call sokbaja. Mamingba gimaatja.
 advanced	Gipin seokanirang
 hint_import_key	An·tangni chabi-ko paste ka·bo aro uni algorithm-ko sebo (secp256k1, ed25519 ba ecdsa-p256).
 import_existing_key	Dongenggipa chabi-ko ra·bao
-create_new_identity	Gital identity dakbo
 password_hint	Password
 private_key_hex	An·tangni chabi (hex)
 show	Mesokbo
@@ -193,6 +192,7 @@ biometric_use_password	Password ba·ra·bo
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Camera-ko ba·ra·na man·jaha.
+msg_camera_in_call	Call camera-ko jakkalenga.
 err_video	Video-ko watatna ba mesokna man·jaha.
 err_sound	Ku·rang-ko record ka·na ba bajina man·jaha.
 err_voice_note	Ku·rang katta-ko record ka·na, watatna ba bajina man·jaha.

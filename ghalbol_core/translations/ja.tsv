@@ -9,7 +9,6 @@ contacts	連絡先
 blocked_short	ブロック中
 delivery_short	配信
 app_log	アプリログ
-private_key	秘密鍵
 password_short	パスワード
 about_short	情報
 language	言語
@@ -74,15 +73,15 @@ added	連絡先を追加しました
 saved_prefix	保存しました
 
 # ——— Identity screen ———
-create_identity	アイデンティティを作成
-import_identity	アイデンティティを読み込む
 hint_unlock	この端末のロックを解除するにはパスワードを入力してください。
 hint_unlock_long	この端末のロックを解除するにはパスワードを入力してください。アプリのパスワードはこの端末上であなたのアイデンティティを暗号化し、サーバーに送信されることはありません。
-hint_create	パスワードを選んでください。アプリのパスワードはこの端末上であなたのアイデンティティを暗号化し、サーバーに送信されることはありません。
+hint_create	パスワードを選んでください。
+no_reset	パスワードは誰にもリセットできません。私たちにもできません。
+forgot_reinstall	思い出せない場合は、アプリを削除してもう一度インストールしてください。その後、アカウントのコピーを開くか、新しいアカウントで始めてください。どのコピーにもないメッセージは失われます。
+log_out_body	もう一度パスワードを入力するまで、この端末にはメッセージも通話も届きません。何も削除されません。
 advanced	詳細設定
 hint_import_key	秘密鍵を貼り付けて、そのアルゴリズム（secp256k1、ed25519、ecdsa-p256）を選んでください。
 import_existing_key	既存の鍵を読み込む
-create_new_identity	新しいアイデンティティを作成
 password_hint	パスワード
 private_key_hex	秘密鍵（16進数）
 show	表示
@@ -193,6 +192,7 @@ biometric_use_password	パスワードを使用
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	カメラを使用できませんでした。
+msg_camera_in_call	カメラは通話で使用中です。
 err_video	ビデオを送信または表示できませんでした。
 err_sound	音声を録音または再生できませんでした。
 err_voice_note	ボイスメッセージを録音、送信、または再生できませんでした。

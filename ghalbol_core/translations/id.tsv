@@ -7,7 +7,6 @@ contacts	Kontak
 blocked_short	Diblokir
 delivery_short	Pengiriman
 app_log	Log aplikasi
-private_key	Kunci pribadi
 password_short	Kata sandi
 about_short	Tentang
 language	Bahasa
@@ -68,15 +67,15 @@ call_direct	Langsung
 press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
 added	Kontak ditambahkan
 saved_prefix	Disimpan
-create_identity	Buat identitas
-import_identity	Impor identitas
 hint_unlock	Masukkan kata sandi untuk membuka kunci perangkat ini.
 hint_unlock_long	Masukkan kata sandi untuk membuka kunci perangkat ini. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
-hint_create	Pilih kata sandi. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
+hint_create	Pilih kata sandi.
+no_reset	Tidak ada yang bisa mengatur ulang kata sandi Anda, bahkan kami.
+forgot_reinstall	Jika Anda tidak ingat, hapus aplikasi lalu instal lagi. Kemudian buka salinan akun Anda atau mulai dengan yang baru. Pesan yang tidak ada di salinan mana pun akan hilang.
+log_out_body	Pesan dan panggilan tidak sampai ke perangkat ini sampai Anda memasukkan kata sandi lagi. Tidak ada yang dihapus.
 advanced	Lanjutan
 hint_import_key	Tempel kunci pribadi dan pilih algoritmanya (secp256k1, ed25519, atau ecdsa-p256).
 import_existing_key	Impor kunci yang sudah ada
-create_new_identity	Buat identitas baru
 password_hint	Kata sandi
 private_key_hex	Kunci pribadi (hex)
 show	Tampilkan
@@ -177,6 +176,7 @@ biometric_prompt_title	Buka kunci GhalBol
 biometric_prompt_subtitle	Konfirmasi dengan biometrik
 biometric_use_password	Pakai kata sandi
 err_camera	Kamera tidak dapat digunakan.
+msg_camera_in_call	Kamera sedang digunakan oleh panggilan.
 err_video	Video tidak dapat dikirim atau ditampilkan.
 err_sound	Suara tidak dapat direkam atau diputar.
 err_voice_note	Pesan suara tidak dapat direkam, dikirim, atau diputar.

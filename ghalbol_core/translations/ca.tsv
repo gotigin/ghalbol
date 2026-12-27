@@ -7,7 +7,6 @@ contacts	Contactes
 blocked_short	Bloquejats
 delivery_short	Lliurament
 app_log	Registre de l'aplicació
-private_key	Clau privada
 password_short	Contrasenya
 about_short	Quant a
 language	Idioma
@@ -68,15 +67,15 @@ call_direct	Directe
 press_back_again_exit	Torna a prémer Enrere per sortir
 added	Contacte afegit
 saved_prefix	Desat
-create_identity	Crea una identitat
-import_identity	Importa una identitat
 hint_unlock	Introdueix la contrasenya per desbloquejar aquest dispositiu.
 hint_unlock_long	Introdueix la contrasenya per desbloquejar aquest dispositiu. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
-hint_create	Tria una contrasenya. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
+hint_create	Tria una contrasenya.
+no_reset	Ningú no pot restablir la teva contrasenya, ni tan sols nosaltres.
+forgot_reinstall	Si no la recordes, elimina l'aplicació i torna-la a instal​lar. Després obre una còpia del teu compte o comença amb un de nou. Els missatges que no són a cap còpia es perden.
+log_out_body	Els missatges i les trucades no arriben a aquest dispositiu fins que tornis a introduir la contrasenya. No s'esborra res.
 advanced	Avançat
 hint_import_key	Enganxa una clau privada i tria'n l'algorisme (secp256k1, ed25519 o ecdsa-p256).
 import_existing_key	Importa una clau existent
-create_new_identity	Crea una identitat nova
 password_hint	Contrasenya
 private_key_hex	Clau privada (hex)
 show	Mostra
@@ -177,6 +176,7 @@ biometric_prompt_title	Desbloqueja GhalBol
 biometric_prompt_subtitle	Confirma amb biometria
 biometric_use_password	Fes servir la contrasenya
 err_camera	No s'ha pogut fer servir la càmera.
+msg_camera_in_call	La trucada està fent servir la càmera.
 err_video	No s'ha pogut enviar ni mostrar el vídeo.
 err_sound	No s'ha pogut enregistrar ni reproduir el so.
 err_voice_note	No s'ha pogut enregistrar, enviar ni reproduir el missatge de veu.

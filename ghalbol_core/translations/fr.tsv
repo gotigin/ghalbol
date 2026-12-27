@@ -9,7 +9,6 @@ contacts	Contacts
 blocked_short	Bloqués
 delivery_short	Remise
 app_log	Journal
-private_key	Clé privée
 password_short	Mot de passe
 about_short	À propos
 language	Langue
@@ -74,15 +73,15 @@ added	Contact ajouté
 saved_prefix	Enregistré
 
 # ——— Identity screen ———
-create_identity	Créer une identité
-import_identity	Importer une identité
 hint_unlock	Saisissez votre mot de passe pour déverrouiller cet appareil.
 hint_unlock_long	Saisissez votre mot de passe pour déverrouiller cet appareil. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
-hint_create	Choisissez un mot de passe. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
+hint_create	Choisissez un mot de passe.
+no_reset	Personne ne peut réinitialiser votre mot de passe, pas même nous.
+forgot_reinstall	Si vous ne le retrouvez pas, supprimez l’app et réinstallez-la. Ouvrez ensuite une copie de votre compte ou commencez avec un nouveau. Les messages absents de toute copie sont perdus.
+log_out_body	Les messages et les appels n’arrivent plus sur cet appareil tant que vous n’avez pas saisi à nouveau votre mot de passe. Rien n’est supprimé.
 advanced	Options avancées
 hint_import_key	Collez une clé privée et choisissez son algorithme (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importer une clé existante
-create_new_identity	Créer une nouvelle identité
 password_hint	Mot de passe
 private_key_hex	Clé privée (hex)
 show	Afficher
@@ -193,6 +192,7 @@ biometric_use_password	Utiliser le mot de passe
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Impossible d’utiliser la caméra.
+msg_camera_in_call	La caméra est utilisée par l’appel.
 err_video	Impossible d’envoyer ou d’afficher la vidéo.
 err_sound	Impossible d’enregistrer ou de lire le son.
 err_voice_note	Impossible d’enregistrer, d’envoyer ou de lire le message vocal.

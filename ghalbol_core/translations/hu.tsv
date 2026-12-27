@@ -9,7 +9,6 @@ contacts	Névjegyek
 blocked_short	Letiltottak
 delivery_short	Kézbesítés
 app_log	Alkalmazásnapló
-private_key	Privát kulcs
 password_short	Jelszó
 about_short	Névjegy
 language	Nyelv
@@ -74,15 +73,15 @@ added	Névjegy hozzáadva
 saved_prefix	Mentve
 
 # ——— Identity screen ———
-create_identity	Identitás létrehozása
-import_identity	Identitás importálása
 hint_unlock	Az eszköz feloldásához adja meg a jelszavát.
 hint_unlock_long	Az eszköz feloldásához adja meg a jelszavát. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
-hint_create	Válasszon jelszót. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
+hint_create	Válasszon jelszót.
+no_reset	Senki sem tudja visszaállítani a jelszavát, még mi sem.
+forgot_reinstall	Ha nem jut eszébe, távolítsa el az alkalmazást, és telepítse újra. Ezután nyissa meg fiókja másolatát, vagy kezdjen újat. A másolatban nem szereplő üzenetek elvesznek.
+log_out_body	Az üzenetek és hívások nem érkeznek meg erre az eszközre, amíg újra meg nem adja a jelszavát. Semmi sem törlődik.
 advanced	Speciális
 hint_import_key	Illesszen be egy privát kulcsot, és válassza ki az algoritmusát (secp256k1, ed25519 vagy ecdsa-p256).
 import_existing_key	Meglévő kulcs importálása
-create_new_identity	Új identitás létrehozása
 password_hint	Jelszó
 private_key_hex	Privát kulcs (hex)
 show	Megjelenítés
@@ -193,6 +192,7 @@ biometric_use_password	Jelszó használata
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	A kamera nem használható.
+msg_camera_in_call	A kamerát éppen a hívás használja.
 err_video	A videót nem sikerült elküldeni vagy megjeleníteni.
 err_sound	A hangot nem sikerült rögzíteni vagy lejátszani.
 err_voice_note	A hangüzenetet nem sikerült rögzíteni, elküldeni vagy lejátszani.

@@ -7,7 +7,6 @@ contacts	Kenalan
 blocked_short	Disekat
 delivery_short	Penghantaran
 app_log	Log apl
-private_key	Kunci peribadi
 password_short	Kata laluan
 about_short	Perihal
 language	Bahasa
@@ -68,15 +67,15 @@ call_direct	Terus
 press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
 added	Kenalan ditambah
 saved_prefix	Disimpan
-create_identity	Cipta identiti
-import_identity	Import identiti
 hint_unlock	Masukkan kata laluan anda untuk membuka kunci peranti ini.
 hint_unlock_long	Masukkan kata laluan anda untuk membuka kunci peranti ini. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
-hint_create	Pilih kata laluan. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
+hint_create	Pilih kata laluan.
+no_reset	Tiada sesiapa boleh menetapkan semula kata laluan anda, kami juga tidak.
+forgot_reinstall	Jika anda tidak ingat, buang apl dan pasang semula. Kemudian buka salinan akaun anda atau mula dengan yang baharu. Mesej yang tiada dalam mana-mana salinan akan hilang.
+log_out_body	Mesej dan panggilan tidak sampai ke peranti ini sehingga anda memasukkan kata laluan semula. Tiada apa-apa dipadam.
 advanced	Lanjutan
 hint_import_key	Tampal kunci peribadi dan pilih algoritmanya (secp256k1, ed25519 atau ecdsa-p256).
 import_existing_key	Import kunci sedia ada
-create_new_identity	Cipta identiti baharu
 password_hint	Kata laluan
 private_key_hex	Kunci peribadi (hex)
 show	Tunjuk
@@ -177,6 +176,7 @@ biometric_prompt_title	Buka kunci GhalBol
 biometric_prompt_subtitle	Sahkan dengan biometrik
 biometric_use_password	Guna kata laluan
 err_camera	Kamera tidak dapat digunakan.
+msg_camera_in_call	Kamera sedang digunakan oleh panggilan.
 err_video	Video tidak dapat dihantar atau dipaparkan.
 err_sound	Bunyi tidak dapat dirakam atau dimainkan.
 err_voice_note	Mesej suara tidak dapat dirakam, dihantar atau dimainkan.

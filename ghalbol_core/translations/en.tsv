@@ -10,7 +10,6 @@ contacts	Contacts
 blocked_short	Blocked
 delivery_short	Delivery
 app_log	App log
-private_key	Private key
 password_short	Password
 about_short	About
 language	Language
@@ -75,15 +74,15 @@ added	Contact added
 saved_prefix	Saved
 
 # ——— Identity screen ———
-create_identity	Create identity
-import_identity	Import identity
 hint_unlock	Enter your password to unlock this device.
 hint_unlock_long	Enter your password to unlock this device. An app password encrypts your identity on this device and is never sent to a server.
-hint_create	Choose a password. An app password encrypts your identity on this device and is never sent to a server.
+hint_create	Choose a password.
+no_reset	Nobody can reset your password, not even us.
+forgot_reinstall	If you can't remember it, remove the app and install it again. Then open a copy of your account or start with a new one. Messages that are in no copy are lost.
+log_out_body	Messages and calls don't reach this device until you enter your password again. Nothing is deleted.
 advanced	Advanced
 hint_import_key	Paste a private key and choose its algorithm (secp256k1, ed25519, or ecdsa-p256).
 import_existing_key	Import an existing key
-create_new_identity	Create a new identity
 password_hint	Password
 private_key_hex	Private key hex
 show	Show
@@ -194,6 +193,7 @@ biometric_use_password	Use password
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	The camera could not be used.
+msg_camera_in_call	The camera is in use by the call.
 err_video	Video could not be sent or shown.
 err_sound	Sound could not be recorded or played.
 err_voice_note	The voice message could not be recorded, sent or played.

@@ -9,7 +9,6 @@ contacts	Danh bạ
 blocked_short	Đã chặn
 delivery_short	Chuyển tin
 app_log	Nhật ký ứng dụng
-private_key	Khóa riêng tư
 password_short	Mật khẩu
 about_short	Giới thiệu
 language	Ngôn ngữ
@@ -74,15 +73,15 @@ added	Đã thêm liên hệ
 saved_prefix	Đã lưu
 
 # ——— Identity screen ———
-create_identity	Tạo danh tính
-import_identity	Nhập danh tính
 hint_unlock	Nhập mật khẩu để mở khóa thiết bị này.
 hint_unlock_long	Nhập mật khẩu để mở khóa thiết bị này. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
-hint_create	Chọn mật khẩu. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
+hint_create	Chọn mật khẩu.
+no_reset	Không ai có thể đặt lại mật khẩu của bạn, kể cả chúng tôi.
+forgot_reinstall	Nếu không nhớ ra, hãy gỡ ứng dụng rồi cài lại. Sau đó mở một bản sao tài khoản của bạn hoặc bắt đầu với tài khoản mới. Những tin nhắn không có trong bản sao nào sẽ mất.
+log_out_body	Tin nhắn và cuộc gọi sẽ không đến thiết bị này cho đến khi bạn nhập lại mật khẩu. Không có gì bị xóa.
 advanced	Nâng cao
 hint_import_key	Dán khóa riêng tư và chọn thuật toán của nó (secp256k1, ed25519 hoặc ecdsa-p256).
 import_existing_key	Nhập khóa có sẵn
-create_new_identity	Tạo danh tính mới
 password_hint	Mật khẩu
 private_key_hex	Khóa riêng tư (hex)
 show	Hiện
@@ -193,6 +192,7 @@ biometric_use_password	Dùng mật khẩu
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Không thể dùng camera.
+msg_camera_in_call	Cuộc gọi đang dùng camera.
 err_video	Không thể gửi hoặc hiển thị video.
 err_sound	Không thể ghi hoặc phát âm thanh.
 err_voice_note	Không thể ghi, gửi hoặc phát tin nhắn thoại.

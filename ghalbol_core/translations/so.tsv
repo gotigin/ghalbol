@@ -9,7 +9,6 @@ contacts	Xiriirada
 blocked_short	La xannibay
 delivery_short	Gaarsiin
 app_log	Diiwaanka app-ka
-private_key	Furaha gaarka ah
 password_short	Erayga sirta
 about_short	Ku saabsan
 language	Luqadda
@@ -74,15 +73,15 @@ added	Xiriirka waa la daray
 saved_prefix	La kaydiyay
 
 # ——— Identity screen ———
-create_identity	Samee aqoonsi
-import_identity	Soo deji aqoonsi
 hint_unlock	Qor erayga sirta si aad u furto qalabkan.
 hint_unlock_long	Qor erayga sirta si aad u furto qalabkan. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
-hint_create	Dooro eray sir ah. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
+hint_create	Dooro eray sir ah.
+no_reset	Cidna ma dejin karto eraygaaga sirta ah, xitaa annagu.
+forgot_reinstall	Haddii aad xasuusan weydo, ka saar app-ka oo mar kale ku rakib. Kadib fur koobi akoonkaaga ah ama ku bilow mid cusub. Farriimaha aan ku jirin koobi way lumayaan.
+log_out_body	Farriimaha iyo wicitaannadu ma soo gaaraan qalabkan ilaa aad mar kale geliso eraygaaga sirta ah. Waxba lama tirtiro.
 advanced	Ikhtiyaarro dheeraad ah
 hint_import_key	Ku dheji furaha gaarka ah oo dooro algorithm-kiisa (secp256k1, ed25519, ama ecdsa-p256).
 import_existing_key	Soo deji fure jira
-create_new_identity	Samee aqoonsi cusub
 password_hint	Erayga sirta
 private_key_hex	Furaha gaarka ah (hex)
 show	Muuji
@@ -193,6 +192,7 @@ biometric_use_password	Isticmaal erayga sirta
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamaradda lama isticmaali karin.
+msg_camera_in_call	Kamaradda waxaa hadda isticmaalaya wicitaanka.
 err_video	Muuqaalka lama diri karin ama lama muujin karin.
 err_sound	Codka lama duubi karin ama lama shidi karin.
 err_voice_note	Fariinta codka lama duubi karin, lama diri karin ama lama shidi karin.

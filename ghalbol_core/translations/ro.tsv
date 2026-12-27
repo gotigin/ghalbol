@@ -7,7 +7,6 @@ contacts	Contacte
 blocked_short	Blocați
 delivery_short	Livrare
 app_log	Jurnal aplicație
-private_key	Cheie privată
 password_short	Parolă
 about_short	Despre
 language	Limbă
@@ -68,15 +67,15 @@ call_direct	Direct
 press_back_again_exit	Apasă din nou Înapoi pentru a ieși
 added	Contact adăugat
 saved_prefix	Salvat
-create_identity	Creează identitate
-import_identity	Importă identitate
 hint_unlock	Introdu parola pentru a debloca acest dispozitiv.
 hint_unlock_long	Introdu parola pentru a debloca acest dispozitiv. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
-hint_create	Alege o parolă. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
+hint_create	Alege o parolă.
+no_reset	Nimeni nu îți poate reseta parola, nici măcar noi.
+forgot_reinstall	Dacă nu ți-o amintești, elimină aplicația și instaleaz-o din nou. Apoi deschide o copie a contului tău sau începe cu unul nou. Mesajele care nu sunt în nicio copie se pierd.
+log_out_body	Mesajele și apelurile nu ajung pe acest dispozitiv până nu introduci din nou parola. Nu se șterge nimic.
 advanced	Opțiuni avansate
 hint_import_key	Lipește o cheie privată și alege algoritmul ei (secp256k1, ed25519 sau ecdsa-p256).
 import_existing_key	Importă o cheie existentă
-create_new_identity	Creează o identitate nouă
 password_hint	Parolă
 private_key_hex	Cheie privată (hex)
 show	Afișează
@@ -177,6 +176,7 @@ biometric_prompt_title	Deblochează GhalBol
 biometric_prompt_subtitle	Confirmă biometric
 biometric_use_password	Folosește parola
 err_camera	Camera nu a putut fi folosită.
+msg_camera_in_call	Camera este folosită de apel.
 err_video	Videoclipul nu a putut fi trimis sau afișat.
 err_sound	Sunetul nu a putut fi înregistrat sau redat.
 err_voice_note	Mesajul vocal nu a putut fi înregistrat, trimis sau redat.

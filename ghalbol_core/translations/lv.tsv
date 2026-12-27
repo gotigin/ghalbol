@@ -7,7 +7,6 @@ contacts	Kontakti
 blocked_short	Bloķētie
 delivery_short	Piegāde
 app_log	Lietotnes žurnāls
-private_key	Privātā atslēga
 password_short	Parole
 about_short	Par lietotni
 language	Valoda
@@ -68,15 +67,15 @@ call_direct	Tieši
 press_back_again_exit	Nospiediet “Atpakaļ” vēlreiz, lai izietu
 added	Kontakts pievienots
 saved_prefix	Saglabāts
-create_identity	Izveidot identitāti
-import_identity	Importēt identitāti
 hint_unlock	Ievadiet paroli, lai atbloķētu šo ierīci.
 hint_unlock_long	Ievadiet paroli, lai atbloķētu šo ierīci. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
-hint_create	Izvēlieties paroli. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
+hint_create	Izvēlieties paroli.
+no_reset	Neviens nevar atiestatīt jūsu paroli, pat mēs ne.
+forgot_reinstall	Ja nevarat to atcerēties, noņemiet lietotni un instalējiet to vēlreiz. Tad atveriet sava konta kopiju vai sāciet ar jaunu. Ziņas, kuru nav nevienā kopijā, tiek zaudētas.
+log_out_body	Ziņas un zvani nenonāk šajā ierīcē, līdz atkal ievadāt paroli. Nekas netiek dzēsts.
 advanced	Papildu iespējas
 hint_import_key	Ielīmējiet privāto atslēgu un izvēlieties tās algoritmu (secp256k1, ed25519 vai ecdsa-p256).
 import_existing_key	Importēt esošu atslēgu
-create_new_identity	Izveidot jaunu identitāti
 password_hint	Parole
 private_key_hex	Privātā atslēga (hex)
 show	Rādīt
@@ -177,6 +176,7 @@ biometric_prompt_title	Atbloķēt GhalBol
 biometric_prompt_subtitle	Apstipriniet ar biometriju
 biometric_use_password	Izmantot paroli
 err_camera	Kameru nevarēja izmantot.
+msg_camera_in_call	Kameru pašlaik izmanto zvans.
 err_video	Video nevarēja nosūtīt vai parādīt.
 err_sound	Skaņu nevarēja ierakstīt vai atskaņot.
 err_voice_note	Balss ziņu nevarēja ierakstīt, nosūtīt vai atskaņot.

@@ -9,7 +9,6 @@ contacts	جهات الاتصال
 blocked_short	المحظورون
 delivery_short	التسليم
 app_log	سجل التطبيق
-private_key	المفتاح الخاص
 password_short	كلمة المرور
 about_short	حول
 language	اللغة
@@ -74,15 +73,15 @@ added	تمت إضافة جهة الاتصال
 saved_prefix	تم الحفظ
 
 # ——— Identity screen ———
-create_identity	إنشاء هوية
-import_identity	استيراد هوية
 hint_unlock	أدخل كلمة المرور لفتح قفل هذا الجهاز.
 hint_unlock_long	أدخل كلمة المرور لفتح قفل هذا الجهاز. كلمة مرور التطبيق تشفّر هويتك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
-hint_create	اختر كلمة مرور. كلمة مرور التطبيق تشفّر هويتك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
+hint_create	اختر كلمة مرور.
+no_reset	لا يمكن لأحد إعادة تعيين كلمة مرورك، ولا حتى نحن.
+forgot_reinstall	إذا لم تستطع تذكّرها، فاحذف التطبيق وثبّته من جديد. ثم افتح نسخة من حسابك أو ابدأ بحساب جديد. الرسائل غير الموجودة في أي نسخة تضيع.
+log_out_body	لن تصل الرسائل والمكالمات إلى هذا الجهاز حتى تُدخل كلمة مرورك من جديد. لن يُحذف شيء.
 advanced	خيارات متقدمة
 hint_import_key	الصق مفتاحًا خاصًا واختر خوارزميته (secp256k1 أو ed25519 أو ecdsa-p256).
 import_existing_key	استيراد مفتاح موجود
-create_new_identity	إنشاء هوية جديدة
 password_hint	كلمة المرور
 private_key_hex	المفتاح الخاص (ست عشري)
 show	إظهار
@@ -193,6 +192,7 @@ biometric_use_password	استخدام كلمة المرور
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	تعذّر استخدام الكاميرا.
+msg_camera_in_call	المكالمة تستخدم الكاميرا الآن.
 err_video	تعذّر إرسال الفيديو أو عرضه.
 err_sound	تعذّر تسجيل الصوت أو تشغيله.
 err_voice_note	تعذّر تسجيل الرسالة الصوتية أو إرسالها أو تشغيلها.

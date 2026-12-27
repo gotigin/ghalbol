@@ -9,7 +9,6 @@ contacts	संपर्क
 blocked_short	ब्लॉक करियोड़ा
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
-private_key	प्राइवेट की
 password_short	पासवर्ड
 about_short	जाणकारी
 language	भाषा
@@ -74,15 +73,15 @@ added	संपर्क जुड़ग्यो
 saved_prefix	सेव होग्यो
 
 # ——— Identity screen ———
-create_identity	पहचाण बणाओ
-import_identity	पहचाण लाओ
 hint_unlock	इण डिवाइस रो ताळो खोलबा सारू थारो पासवर्ड भरो।
 hint_unlock_long	इण डिवाइस रो ताळो खोलबा सारू थारो पासवर्ड भरो। ऐप पासवर्ड इण डिवाइस माथै थारी पहचाण नै एन्क्रिप्ट करै है अर कदैई किणी सर्वर माथै कोनी भेज्यो जावै।
-hint_create	एक पासवर्ड चुणो। ऐप पासवर्ड इण डिवाइस माथै थारी पहचाण नै एन्क्रिप्ट करै है अर कदैई किणी सर्वर माथै कोनी भेज्यो जावै।
+hint_create	एक पासवर्ड चुणो।
+no_reset	थारो पासवर्ड कोई रीसेट कोनी कर सकै, म्हे भी कोनी।
+forgot_reinstall	याद नीं आवै तो ऐप हटा'र पाछो इंस्टॉल करो। पछै थारै खातै री कॉपी खोलो या नया खाता सूं सरू करो। जका संदेस किणी कॉपी मांय कोनी, वै गम जासी।
+log_out_body	जद तांई थे पाछो पासवर्ड नीं घालो, इण डिवाइस माथै संदेस अर कॉल कोनी आवै। कीं भी कोनी मिटै।
 advanced	उन्नत विकल्प
 hint_import_key	प्राइवेट की चिपकाओ अर उणरो एल्गोरिदम चुणो (secp256k1, ed25519 या ecdsa-p256)।
 import_existing_key	पैली री की लाओ
-create_new_identity	नई पहचाण बणाओ
 password_hint	पासवर्ड
 private_key_hex	प्राइवेट की (हेक्स)
 show	दिखाओ
@@ -193,6 +192,7 @@ biometric_use_password	पासवर्ड काम मांय लो
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कैमरो काम मांय कोनी लिरीज सक्यो।
+msg_camera_in_call	कैमरो अबार कॉल मांय काम आवै है।
 err_video	वीडियो भेज्यो या दिखायो कोनी जा सक्यो।
 err_sound	आवाज रिकॉर्ड या चलाई कोनी जा सकी।
 err_voice_note	वॉइस संदेसो रिकॉर्ड, भेज्यो या चलायो कोनी जा सक्यो।

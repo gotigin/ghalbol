@@ -70,6 +70,7 @@ impl App {
         };
         self.ui_locked = false;
         self.use_key = false;
+        self.forgot = false;
         self.confirm_delete = false;
         self.clear_unlock_fields(cx);
         self.show_hub(cx, &key, "");
