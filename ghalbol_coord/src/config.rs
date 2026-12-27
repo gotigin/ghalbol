@@ -2,6 +2,8 @@ use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::time::Duration;
 
+use crate::relays::{Place, parse_places};
+
 /// Coord server data root — separate from the Makepad app (`com.ghalbol`).
 /// Keep `com.ghalbol.coord` / `ghalbol_server`: existing installs already use these paths.
 pub const DATA_NAMESPACE: &str = "com.ghalbol.coord";
@@ -46,6 +48,17 @@ pub struct ServerConfig {
     /// UDP ports of the address service ([`crate::addr`]); empty turns it off. The first one also
     /// carries bridged media ([`crate::relay`]).
     pub addr_ports: Vec<u16>,
+    /// Other servers that carry bridged calls ([`crate::relays`]), and the secret shared with them.
+    pub relays: Vec<Place>,
+    pub relay_secret: Option<String>,
+    /// Set on such a server: the main server. It then only carries bridges.
+    pub relay_of: Option<String>,
+    /// Bytes per month that the machine may send and receive ([`crate::traffic`]); 0: no limit.
+    pub month_bytes: u64,
+    /// What may be paid for beyond that.
+    pub extra_bytes: u64,
+    /// Network interface to count; `None`: the one of the default route.
+    pub net_interface: Option<String>,
 }
 
 impl Default for ServerConfig {
@@ -59,6 +72,12 @@ impl Default for ServerConfig {
             public_base_url: "https://coord.ghalbol.com".to_string(),
             require_session: true,
             addr_ports: vec![3478, 3479],
+            relays: Vec::new(),
+            relay_secret: None,
+            relay_of: None,
+            month_bytes: 0,
+            extra_bytes: 0,
+            net_interface: None,
         }
     }
 }
@@ -130,6 +149,23 @@ impl ServerConfig {
         }
         if let Ok(s) = std::env::var("GHALBOL_COORD_REQUIRE_SESSION") {
             cfg.require_session = s.trim() != "0";
+        }
+        let text = |key: &str| {
+            std::env::var(key).ok().map(|v| v.trim().to_string()).filter(|v| !v.is_empty())
+        };
+        cfg.relays = text("GHALBOL_COORD_RELAYS").map(|s| parse_places(&s)).unwrap_or_default();
+        cfg.relay_secret = text("GHALBOL_COORD_RELAY_SECRET");
+        cfg.relay_of = text("GHALBOL_COORD_RELAY_OF");
+        cfg.net_interface = text("GHALBOL_COORD_NET_INTERFACE");
+        for (key, bytes) in [
+            ("GHALBOL_COORD_MONTH_GB", &mut cfg.month_bytes),
+            ("GHALBOL_COORD_EXTRA_GB", &mut cfg.extra_bytes),
+        ] {
+            match text(key).map(|s| s.parse::<u64>()) {
+                Some(Ok(gb)) => *bytes = gb.saturating_mul(1_000_000_000),
+                Some(Err(_)) => tracing::warn!("{key} invalid; ignored"),
+                None => {}
+            }
         }
         cfg
     }

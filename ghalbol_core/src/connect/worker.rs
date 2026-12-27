@@ -471,6 +471,7 @@ fn look_at_network() {
         crate::background::doubt_connections();
         BridgeQuestion::with(BridgeQuestion::give_up);
         super::outbound::note_network_change();
+        crate::call_servers::network_changed();
     }
 }
 
@@ -492,6 +493,7 @@ fn run_connect_upkeep(
         }
     }
     crate::coord_runtime::coord_register_tick(&[]);
+    crate::call_servers::tick(identity);
 
     // TRANSPORT.md scale invariant: urgent → priority → capped background public-TCP dials.
     let sweep_now = chrono_now_ms();

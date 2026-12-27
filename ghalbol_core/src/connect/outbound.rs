@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use super::bridge_ws::{bridge_request_for_call, connect_bridge_session};
+use super::bridge_ws::{NOT_THERE, bridge_request_for_call, connect_bridge_session, near_for};
 use super::chat_room_session::begin_chat_room_session;
 use super::frames::{
     build_pending_outbound_frame, fetch_attachment_for_peer, send_availability_status_to_peer,
@@ -544,31 +544,24 @@ pub(crate) async fn open_wan_session(
         "bridge",
         format!("wan call bridge requesting call_id={cid}"),
     );
-    let peer_hex_b = peer_hex.clone();
-    let cid_b = cid.clone();
-    let bridge = match tokio::task::spawn_blocking(move || {
-        bridge_request_for_call(&peer_hex_b, &cid_b)
-    })
-    .await
-    {
-        Ok(Ok(b)) => b,
-        Ok(Err(e)) => {
-            native_log::warn(
-                "bridge",
-                format!("wan call bridge request failed: {e}"),
-            );
-            return;
-        }
-        Err(e) => {
-            native_log::warn(
-                "bridge",
-                format!("wan call bridge request task: {e}"),
-            );
-            return;
+    let connect = async {
+        let open = async |near| {
+            let (peer_hex, cid) = (peer_hex.clone(), cid.clone());
+            let bridge = tokio::task::spawn_blocking(move || bridge_request_for_call(&peer_hex, &cid))
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()))
+                .map_err(|e| format!("request: {e}"))?;
+            let (reg, sess) = (Arc::clone(&reg), Arc::clone(&sess));
+            // caller = Noise initiator
+            connect_bridge_session(reg, sess, id.clone(), ev.clone(), pw.clone(), bridge, true, near).await
+        };
+        // A running call wants its session back at once, without looking for the best server.
+        let near = if running { None } else { near_for(&sess, &pw) };
+        match open(near).await {
+            Err(e) if e == NOT_THERE && !writer_open_for_peer(&reg.writers, &pw) => open(None).await,
+            done => done,
         }
     };
-    // caller = Noise initiator
-    let connect = connect_bridge_session(reg, sess, id, ev, pw, bridge, true);
     // One that began on the network from before would only fail after seconds.
     let stuck = async {
         NETWORK_CHANGED.notified().await;

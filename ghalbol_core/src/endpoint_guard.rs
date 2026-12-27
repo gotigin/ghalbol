@@ -135,7 +135,8 @@ fn warn_once(key: &str, reason: &str) {
 }
 
 /// A coord bridge `connect_url` must point at the coord that issued it (same host as
-/// `coord_base`) and, as an `http(s)` URL, pass the profile's coord rule.
+/// `coord_base`) or, in production, at one of our other call servers, and, as an `http(s)` URL, pass
+/// the profile's coord rule.
 pub fn check_bridge_connect_url(connect_url: &str, coord_base: &str) -> Result<(), String> {
     check_bridge_connect_url_for(current(), connect_url, coord_base)
 }
@@ -153,14 +154,39 @@ fn check_bridge_connect_url_for(
     } else {
         return Err("connect_url must be ws(s)".into());
     };
-    let (_, host) = endpoint_policy::url_scheme_host(&as_http)?;
-    let (_, coord_host) = endpoint_policy::url_scheme_host(coord_base)?;
-    if host != coord_host {
-        return Err(format!(
-            "connect_url host {host} is not the coord host {coord_host}"
-        ));
+    check_call_server_for(profile, &as_http, coord_base)
+}
+
+/// The same for the `http(s)` base of a server that carries calls.
+pub fn check_call_server(url: &str, coord_base: &str) -> Result<(), String> {
+    check_call_server_for(current(), url, coord_base)
+}
+
+fn check_call_server_for(
+    profile: Option<BuildProfile>,
+    url: &str,
+    coord_base: &str,
+) -> Result<(), String> {
+    let (scheme, host) = endpoint_policy::url_scheme_host(url)?;
+    let (coord_scheme, coord_host) = endpoint_policy::url_scheme_host(coord_base)?;
+    let ours = scheme == "https"
+        && coord_scheme == "https"
+        && endpoint_policy::host_is_production(&coord_host)
+        && is_other_call_server(&host);
+    if host != coord_host && !ours {
+        return Err(format!("host {host} is neither the coord host {coord_host} nor a call server"));
     }
-    allows_for(profile, EndpointKind::Coord, &as_http)
+    allows_for(profile, EndpointKind::Coord, url)
+}
+
+/// `relay-<name>.ghalbol.com`: only names made for this.
+fn is_other_call_server(host: &str) -> bool {
+    host.strip_suffix(endpoint_policy::PRODUCTION_DOMAIN)
+        .and_then(|h| h.strip_suffix('.'))
+        .and_then(|h| h.strip_prefix("relay-"))
+        .is_some_and(|name| {
+            !name.is_empty() && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+        })
 }
 
 #[cfg(test)]
@@ -199,6 +225,30 @@ mod tests {
             home
         )
         .is_err());
+    }
+
+    #[test]
+    fn a_bridge_may_be_on_another_call_server_of_ours() {
+        let coord = "https://coord.ghalbol.com";
+        let check = |profile, url: &str, base: &str| check_bridge_connect_url_for(profile, url, base);
+        let us = "wss://relay-us.ghalbol.com/v1/bridge/connect";
+        assert_eq!(check(Some(Prod), us, coord), Ok(()));
+        for url in [
+            "ws://relay-us.ghalbol.com/v1/bridge/connect",
+            "wss://www.ghalbol.com/v1/bridge/connect",
+            "wss://delivery.ghalbol.com/v1/bridge/connect",
+            "wss://relay-.ghalbol.com/v1/bridge/connect",
+            "wss://relay-us.evil.example/v1/bridge/connect",
+            "wss://relay-us.ghalbol.com.evil.example/v1/bridge/connect",
+            "wss://relay-us.evilghalbol.com/v1/bridge/connect",
+            "wss://relay-a.b.ghalbol.com/v1/bridge/connect",
+            "wss://relay-us.ghalbol.com@evil.example/v1/bridge/connect",
+        ] {
+            assert!(check(Some(Prod), url, coord).is_err(), "{url}");
+        }
+        assert!(check(Some(Dev), us, "http://127.0.0.1:18865").is_err());
+        assert!(check(Some(Dev), us, coord).is_err());
+        assert!(check(None, us, "https://coord.example").is_err());
     }
 
     #[test]

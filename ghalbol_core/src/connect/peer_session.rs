@@ -566,6 +566,9 @@ where
     R: AsyncRead + Unpin + Send + 'static,
     W: AsyncWrite + Unpin + Send + 'static,
 {
+    if direct {
+        crate::call_servers::note_limit(&expected_peer, None);
+    }
     let transport_pk = session.transport_pk();
     let knock_key = knock_key.as_ref();
     let hs_fut = async {

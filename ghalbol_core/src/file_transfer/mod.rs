@@ -35,6 +35,11 @@ use crate::p2p::native_log;
 /// larger needs a direct path or the same network.
 pub(crate) const SERVER_MAX_BYTES: u64 = 50 * 1024 * 1024;
 
+/// None while the server between us and `peer` saves traffic.
+fn server_max_bytes(peer: &str) -> u64 {
+    if crate::call_servers::is_limited(peer) { 0 } else { SERVER_MAX_BYTES }
+}
+
 /// Whether a message on the attachment channel belongs here. Older ones are JSON.
 pub(crate) fn is_message(message: &[u8]) -> bool {
     message.first() == Some(&wire::MARK)

@@ -723,6 +723,31 @@ impl CoordHttpClient {
         Ok(serde_json::from_str(&body).map_err(|e| e.to_string())?)
     }
 
+    /// Whether this identity is signed in.
+    pub(crate) fn is_signed_in(&self, ident: &DecryptedIdentity) -> bool {
+        normalize_contact_identity_wire(&ident.identity_wire())
+            .is_ok_and(|wire| matches!(self.cached_session(&wire), Some(CoordSession::Token(_))))
+    }
+
+    /// The servers that carry calls and their UDP ports. None where coord knows only itself.
+    pub fn relays(&self, ident: &DecryptedIdentity) -> Result<Vec<(String, u16)>, CoordError> {
+        let url = format!("{}/v1/relays", self.base);
+        let resp = self.send_signed_in(ident, |http, _| http.get(&url))?;
+        let status = resp.status();
+        let body = read_coord_http_body(resp)?;
+        if status.as_u16() == 404 {
+            return Ok(Vec::new());
+        }
+        if !status.is_success() {
+            return Err(CoordError::refused(status, format!("relays HTTP {status}")));
+        }
+        let v: serde_json::Value = serde_json::from_str(&body).map_err(|e| e.to_string())?;
+        let place = |p: &serde_json::Value| {
+            Some((p["url"].as_str()?.to_string(), u16::try_from(p["udp_port"].as_u64()?).ok()?))
+        };
+        Ok(v["relays"].as_array().into_iter().flatten().filter_map(place).collect())
+    }
+
     pub fn heartbeat(&self, ident: &DecryptedIdentity) -> Result<CoordPeerRecord, CoordError> {
         let wire = normalize_contact_identity_wire(&ident.identity_wire())?;
         let url = format!("{}/v1/heartbeat", self.base);

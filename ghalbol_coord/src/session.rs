@@ -101,6 +101,11 @@ impl RouteState {
             .ok_or_else(|| ServerError::Unauthorized("session invalid or expired".into()))
     }
 
+    /// The caller, who has to have a session.
+    pub(crate) fn signed_in(&self, headers: &HeaderMap) -> ApiResult<String> {
+        self.caller(headers)?.ok_or_else(|| ServerError::Unauthorized("session required".into()))
+    }
+
     /// Fails when the caller signed in as someone other than `wire`.
     pub(crate) fn caller_is(&self, headers: &HeaderMap, wire: &str) -> ApiResult<()> {
         match self.caller(headers)? {

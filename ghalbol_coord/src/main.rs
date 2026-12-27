@@ -29,6 +29,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let purge = spawn_purge_task(Arc::clone(&state), Arc::clone(&shutdown));
     let bridge_sweep = spawn_bridge_sweep_task(Arc::clone(&state), Arc::clone(&shutdown));
     let addr_service = ghalbol_coord::addr::spawn(&config.addr_ports, state.bridge.relay());
+    let traffic = state.bridge.traffic().spawn(
+        config.database_path.with_file_name("traffic.json"),
+        config.net_interface.clone(),
+        state.bridge.relay(),
+    );
+    let reports = ghalbol_coord::Relays::spawn_reports(Arc::clone(&state));
     let app = app(state);
 
     let counterpart = bind_counterpart_listener(config.listen).await;
@@ -63,7 +69,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
     purge.abort();
     bridge_sweep.abort();
-    for task in addr_service {
+    for task in addr_service.into_iter().chain(traffic).chain(reports) {
         task.abort();
     }
     tracing::info!("ghalbol_coord stopped");

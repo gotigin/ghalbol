@@ -123,6 +123,61 @@ that a server does this; apps and servers without it stay on the TCP bridge.
 A slow receiver makes the bridge wait and the sender notice; the bridge closes only when nothing is
 taken for 20 seconds.
 
+### Several call servers
+
+One coord knows who is online and who calls whom. Other servers can carry bridges for it, so that
+two people far from coord need not send their call there and back
+([`relays.rs`](../ghalbol_coord/src/relays.rs), app side
+[`call_servers.rs`](../ghalbol_core/src/call_servers.rs)). Such a server is the same program with
+`GHALBOL_COORD_RELAY_OF` set: it answers only `/health`, `/v1/bridge/connect` and UDP, and knows no
+identities.
+
+- **Choice:** each app measures the round trip to each server with the question of the
+  [address service](#address-service-udp). Every bridge begins on coord. An app that finds
+  `"others": true` in the answer connects with `near=<server>~<milliseconds>,…`, but only when the
+  other person may see its address ([`address_privacy.rs`](../ghalbol_core/src/address_privacy.rs)),
+  because the picked server tells roughly where someone is. It then waits for a text message:
+  `"here"`, or `{"there": {…}}` with the ticket for another server. Coord sends it when both are
+  there. It names another server only if both have said `near` and that one saves at least 20 ms for
+  both together. Coord keeps none of these numbers. Older apps never say `near`, and stay.
+- **Tickets:** the bridge id carries the kind and a time limit, and each side's token is an HMAC over
+  it with the secret that the servers share. Another server takes nobody without one, and each
+  ticket opens one bridge.
+- **Reports:** every 15 seconds, and when a bridge starts or ends, the other server tells coord which
+  bridges it carries. They count for the limit per identity. A server that is silent for 40 seconds
+  gets no calls.
+- **When it fails:** the app gives another server 5 seconds to connect and 8 until the peer is there.
+  Then it asks for a new bridge and connects without `near`, and leaves out a server that it could not
+  reach for 6 hours or until the network changes. A running call that lost its connection also
+  goes without `near`.
+- **Names:** production apps accept only `https://relay-<letters or digits>.ghalbol.com` besides coord's
+  own host, and only from coord's answer ([`endpoint_guard.rs`](../ghalbol_core/src/endpoint_guard.rs)).
+
+### Monthly traffic limit
+
+A cloud provider does not stop at a limit, it bills more. With `GHALBOL_COORD_MONTH_GB` the server
+counts what the machine's network interface sends and receives, and saves in steps
+([`traffic.rs`](../ghalbol_coord/src/traffic.rs)). The allowance covers both ways, but beyond it only
+what goes out is billed. So the first steps follow what the server sends, compared with half of the
+allowance, and the last one begins when both ways together have used it up:
+
+| Sent this month (UTC) | or in one day | One direction of a call | of a file transfer | Media over UDP |
+|---|---|---|---|---|
+| below 80 % | below 10 % | no limit | no limit | yes |
+| from 80 % | from 10 % | 80 KB/s | 30 KB/s | no |
+| from 92 % | from 15 % | 25 KB/s | 4 KB/s | no |
+| allowance used up | | an equal part of what `GHALBOL_COORD_EXTRA_GB` leaves for the rest of the month (at least 12 KB/s for all), and not more than above | | no |
+
+- No bridge is refused, so calls still ring and find their direct path. The server slows a bridge down
+  by reading later, and the sending app makes its picture smaller. The first 64 KB of a call and 256 KB
+  of a file bridge are not slowed (16 KB when the allowance is used up). While the server saves, a
+  message of more than 64 KB ends the bridge; the apps send 8 KB at most.
+- `video_kbps` in the bridge answers tells the app at once what fits; 0 means voice only, with few
+  bytes. The app then also keeps files waiting for a direct connection. A direct path has no limit.
+- The count is in `traffic.json` next to the database, and survives restarts of the program and the
+  machine. Each server counts for itself. The mailbox is counted when it runs on the same machine,
+  but never slowed down.
+
 ### Bridge limits (server env)
 
 | Parameter | Default | Env |
@@ -226,9 +281,11 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 | POST | `/v1/heartbeat` | `{ "public_key_hex" }` + session | Refresh own `last_heartbeat` |
 | GET | `/v1/peers/{identity_wire}` | Path = identity wire (URL-encode `:` as `%3A`) + session | One online peer or **404** |
 | POST | `/v1/bridge/challenge` | `{ "caller_identity_wire" }` | Nonce for bridge request |
-| POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url`, `relay_udp_port` |
+| POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url`, `relay_udp_port`, `video_kbps`. and `others` ([several call servers](#several-call-servers)) |
 | GET | `/v1/bridge/pending` | session; optional `?identity_wire=` must be the caller's own | Incoming bridge offers. With `?wait=<seconds>` (at most 50) the answer comes when there is an offer or the time is over (`waited: true`) |
-| GET | `/v1/bridge/connect` | `?bridge_id=&token=` | **WebSocket upgrade** — opaque byte pipe |
+| GET | `/v1/bridge/connect` | `?bridge_id=&token=`, `&near=` when there are [several call servers](#several-call-servers) | **WebSocket upgrade** — opaque byte pipe |
+| GET | `/v1/relays` | session | The call servers with their UDP ports; empty when there is only this one |
+| POST | `/v1/relay/report` | signed by another call server | Which bridges it carries |
 | GET | `/internal/online` | — | Number of peers online, for the operator on the server itself; **404** through nginx |
 
 ### Sessions
@@ -260,9 +317,15 @@ Register and bridge challenges are stored separately. Repeating a challenge requ
 | `GHALBOL_COORD_CHALLENGE_TTL_SECS` | Register/bridge challenge TTL (default 120 s) |
 | `GHALBOL_COORD_PRESENCE_TTL_SECS` | Offline threshold (default 90 s) |
 | `GHALBOL_COORD_REQUIRE_SESSION` | `1` (default): lookup, heartbeat and pending offers need a session; `0`: old apps may do without |
+| `GHALBOL_COORD_RELAYS` | Other [call servers](#several-call-servers): `https://relay-us.ghalbol.com, …`; a UDP port other than 3478 follows after a space |
+| `GHALBOL_COORD_RELAY_SECRET` | At least 32 characters, the same on all call servers |
+| `GHALBOL_COORD_RELAY_OF` | On another call server: the URL of coord |
+| `GHALBOL_COORD_MONTH_GB` | [Traffic per month](#monthly-traffic-limit), in and out (default: no limit) |
+| `GHALBOL_COORD_EXTRA_GB` | What may be paid for beyond that (default 0) |
+| `GHALBOL_COORD_NET_INTERFACE` | Interface to count (default: the one of the default route) |
 | `GHALBOL_COORD_PURGE_INTERVAL_SECS` | Background purge (default 30 s) |
 | `GHALBOL_COORD_ADDR_PORTS` | UDP ports of the address service (default `3478,3479`; empty: off). The first also carries [bridged media](#bridged-media-over-udp) |
-| `GHALBOL_COORD_PUBLIC_URL` / `GHALBOL_COORD_BASE_URL` | Public base for `connect_url` in bridge JSON (default `https://coord.ghalbol.com` — always set it; clients refuse a `connect_url` on another host) |
+| `GHALBOL_COORD_PUBLIC_URL` / `GHALBOL_COORD_BASE_URL` | Public base for `connect_url` in bridge JSON (default `https://coord.ghalbol.com` — always set it; clients refuse a `connect_url` on any host but this and our other [call servers](#several-call-servers)) |
 | `GHALBOL_BRIDGE_*` | Bridge limits (table above) |
 
 Deploy walkthrough: [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/README.md), [ghalbol_coord/README.md](../ghalbol_coord/README.md).

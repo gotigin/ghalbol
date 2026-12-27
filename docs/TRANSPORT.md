@@ -391,7 +391,7 @@ Configure **`GHALBOL_COORD_URLS`** in `apps/ghalbol/env/development.env` / `prod
 | **Reconnect** | After drop, repeat lookup from the first server |
 | **Unreachable** | Keep retrying all entries; LAN mDNS unaffected |
 
-Each URL is **HTTP(S) presence + bridge WSS on the same host**.
+Each URL is **HTTP(S) presence + bridge WSS on the same host**. Coord may name another of our call servers for a bridge, `relay-<name>.ghalbol.com`: [COORDINATION_SERVER.md](COORDINATION_SERVER.md#several-call-servers).
 
 ---
 

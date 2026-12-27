@@ -1329,7 +1329,8 @@ pub(crate) async fn start_call_media_for_peer(
     let key = call_key(&session, &pk, &call_id, call_id.clone());
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
     let engine = crate::call_media::MediaEngine::new_opus(key, local_is_a)?;
-    let controls = crate::call_media::MediaControls::new();
+    let mut controls = crate::call_media::MediaControls::new();
+    controls.call_id = call_id.as_str().into();
     let (wire_out_tx, wire_out_rx) = mpsc::channel::<Vec<u8>>(256);
     let (wire_in_tx, mut wire_in_rx) = mpsc::channel::<Vec<u8>>(256);
     session.call_media_register(call_id.clone(), peer.clone(), controls.clone(), wire_in_tx);

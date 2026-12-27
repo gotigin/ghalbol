@@ -53,14 +53,14 @@ impl Mapped {
     }
 }
 
-fn question() -> [u8; REQUEST_LEN] {
+pub(crate) fn question() -> [u8; REQUEST_LEN] {
     let mut q = [0u8; REQUEST_LEN];
     q[..8].copy_from_slice(REQUEST_MAGIC);
     OsRng.fill_bytes(&mut q[8..24]);
     q
 }
 
-fn parse(reply: &[u8], question: &[u8]) -> Option<SocketAddr> {
+pub(crate) fn parse(reply: &[u8], question: &[u8]) -> Option<SocketAddr> {
     if reply.len() != REPLY_LEN || !reply.starts_with(REPLY_MAGIC) || reply[8..24] != question[8..24]
     {
         return None;

@@ -7,9 +7,37 @@ use crate::p2p::native_log;
 pub struct BridgeRequestResult {
     pub bridge_id: String,
     pub token: String,
+    pub meeting: Meeting,
+}
+
+/// Where the two sides of a bridge connect to.
+#[derive(Clone, Debug)]
+pub struct Meeting {
     pub connect_url: String,
+    /// Not coord itself, but another of our servers.
+    pub elsewhere: bool,
+    /// Coord knows other servers and can send both of us there.
+    pub others: bool,
     /// The server also passes on this bridge's media over UDP, on this port.
     pub relay_udp_port: Option<u16>,
+    /// The server saves traffic, see [`crate::call_servers::video_limit_bps`].
+    pub video_kbps: Option<u32>,
+}
+
+impl Meeting {
+    /// From an answer of the coord at `coord_base`.
+    pub(crate) fn read(answer: &serde_json::Value, coord_base: &str) -> Result<Self, String> {
+        let connect_url = answer["connect_url"].as_str().ok_or("missing connect_url")?.trim();
+        validate_bridge_connect_url(connect_url, coord_base)?;
+        let video_kbps = answer["video_kbps"].as_u64();
+        Ok(Self {
+            connect_url: connect_url.to_string(),
+            elsewhere: !crate::call_servers::same_server(connect_url, coord_base),
+            others: answer["others"].as_bool().unwrap_or(false),
+            relay_udp_port: relay_udp_port(answer),
+            video_kbps: video_kbps.and_then(|k| u32::try_from(k).ok()),
+        })
+    }
 }
 
 /// Match coord `handle_bridge_socket` query limits.
@@ -29,7 +57,7 @@ pub(crate) fn validate_bridge_id(id: &str) -> Result<(), String> {
 }
 
 /// Servers without the UDP relay do not name a port.
-pub(crate) fn relay_udp_port(answer: &serde_json::Value) -> Option<u16> {
+fn relay_udp_port(answer: &serde_json::Value) -> Option<u16> {
     let port = answer.get("relay_udp_port")?.as_u64()?;
     u16::try_from(port).ok().filter(|p| *p != 0)
 }
@@ -46,8 +74,9 @@ pub(crate) fn validate_bridge_token(token: &str) -> Result<(), String> {
 }
 
 /// `connect_url` from coord: ws(s), bounded, on the same host as `coord_base` (the coord that
-/// answered), and allowed by the build profile — a coord can never send a client elsewhere.
-pub(crate) fn validate_bridge_connect_url(url: &str, coord_base: &str) -> Result<(), String> {
+/// answered) or on another of our call servers, and allowed by the build profile — a coord can never
+/// send a client to a stranger.
+fn validate_bridge_connect_url(url: &str, coord_base: &str) -> Result<(), String> {
     let t = url.trim();
     if t.is_empty() || t.len() > MAX_BRIDGE_CONNECT_URL_LEN {
         return Err("connect_url invalid".into());
@@ -103,15 +132,12 @@ pub fn bridge_request(
     );
     let bridge_id = resp["bridge_id"].as_str().ok_or("missing bridge_id")?;
     let token = resp["token"].as_str().ok_or("missing token")?;
-    let connect_url = resp["connect_url"].as_str().ok_or("missing connect_url")?;
     validate_bridge_id(bridge_id)?;
     validate_bridge_token(token)?;
-    validate_bridge_connect_url(connect_url, client.base_url())?;
     Ok(BridgeRequestResult {
         bridge_id: bridge_id.to_string(),
         token: token.to_string(),
-        connect_url: connect_url.to_string(),
-        relay_udp_port: relay_udp_port(&resp),
+        meeting: Meeting::read(&resp, client.base_url())?,
     })
 }
 
