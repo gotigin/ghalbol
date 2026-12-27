@@ -86,6 +86,8 @@ jobs:
           cp dist/ghalbol-*-x86_64.pkg.tar.zst dist/ghalbol-linux-x64.pkg.tar.zst
       - name: Install and start
         run: |
+          chown builder dist/ghalbol-linux-x64.pkg.tar.zst
+          runuser -u builder -- ./scripts/linux/publish_aur.sh --try dist/ghalbol-linux-x64.pkg.tar.zst
           pacman -U --noconfirm dist/ghalbol-linux-x64.pkg.tar.zst
           ./scripts/linux/check_installed_package.sh
       - uses: actions/upload-artifact@v4

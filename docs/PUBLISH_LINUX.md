@@ -33,12 +33,13 @@ Files built by hand run only on systems as new as the build machine, so publish 
 2. Tag the commit that is released: `git tag v1.1.0 && git push origin v1.1.0`. The workflow puts the four files and their checksums into a **draft** release.
 3. Try one of the files, then open GitHub → Releases, and press **Publish release**. Until then nobody sees it.
 4. Put the archive of that release into `sites/ghalbol/static/downloads/`, write the version into `linux-version.txt` beside it, add the links to `https://github.com/gotigin/ghalbol/releases/latest/download/<file>` to the download page (first release only), and publish the website ([WEB_SITE.md](WEB_SITE.md)). In this order: the page links to the newest release, and the version file tells installed apps about it.
+5. On an Arch computer whose SSH key is in the AUR account: `./scripts/linux/publish_aur.sh` makes the AUR package from the published release and builds it, without sending anything. `./scripts/linux/publish_aur.sh --push` does the same and publishes it. It stops when somebody else has the name.
 
 ## Stores and lists
 
 | Where | State |
 | --- | --- |
 | Flathub | **Not possible now.** [Its rules](https://docs.flathub.org/docs/for-app-authors/requirements) refuse new apps with code written with AI help, apart from mature projects. Ghal Bol's is. Do not submit it as something else |
-| AUR (Arch) | **Waits.** [No new accounts](https://linuxundich.de/en/arch-linux-aur-registration-closed/) since June 2026, without a date. Somebody with an older account could maintain a `ghalbol-bin` package that fetches the Arch file above. `scripts/linux/arch/PKGBUILD` builds from this checkout and is not meant for the AUR as it is |
-| Snap Store (Ubuntu's app centre) | **Possible later.** It would bring updates by themselves. Needs a snap package, a name that Canonical approves by hand, and its permission for camera and microphone. Not started |
+| AUR (Arch) | **Ready, with the release.** `ghalbol-bin` installs the Arch file above. Gotigin has an account ([no new ones](https://linuxundich.de/en/arch-linux-aur-registration-closed/) since June 2026). See step 5 of the release |
+| Snap Store (Ubuntu's app centre) | **Possible later.** It would bring updates by themselves. Needs a snap package, a name that Canonical approves by hand, and its permission for camera and microphone ([an app that asked in October 2026](https://forum.snapcraft.io/t/auto-connect-request-capy-audio-record-camera-password-manager-service/53783) got it after 13 days). Not started |
 | Own package lists for apt and dnf | Possible later, for updates by themselves. Needs a signing key that must never be lost |
