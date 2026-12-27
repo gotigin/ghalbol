@@ -51,6 +51,7 @@ linux_lead	ชุด​ผลิต x86_64. แตก​ไฟล์​เก็
 linux_download	ดาวน์โหลด​ชุด Linux
 invite_kicker	คำ​เชิญ
 invite_h1	ร่วม​ใน GhalBol
+invite_plain	ติดตั้ง​โดย​ไม่​แสดง​คำ​เชิญ​นี้​ให้ Google Play เห็น
 invite_come_back	กลับ​มา​ที่​หน้า​นี้​แล้ว​เปิด​คำ​เชิญ
 invite_again	กลับ​ไป​ที่​แชต​แล้ว​แตะ​คำ​เชิญ​อีก​ครั้ง หรือ​คัดลอก​ลิงก์​แล้ว​วาง​ใน GhalBol ที่ “เข้า​ร่วม”
 invite_not_here	GhalBol ยัง​ใช้​บน​อุปกรณ์​นี้​ไม่​ได้ เปิด​คำ​เชิญ​นี้​บน​โทรศัพท์ Android หรือ​คอมพิวเตอร์ Linux

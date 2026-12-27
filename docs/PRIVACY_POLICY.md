@@ -142,6 +142,8 @@ To find a direct path, the two devices of an answered call, a large file or "Liv
 
 Invites (e.g. `https://ghalbol.com/connect/<public_key_hex>` or `ghalbol://connect/...`) contain your **public key** and optional display alias. They do **not** embed your private key. Anyone you share an invite with can add you as a contact and attempt to connect while you are online.
 
+**Installing from an invitation (Android):** if you tap **Google Play** on the page of an invitation, the invitation (the public key and the display alias of the person who invites you) is part of the link to Google Play, so that the new app can open it by itself. Google sees it and handles it under [its own privacy policy](https://policies.google.com/privacy). The app asks Google Play for it on this device only while it has no account yet, and does not send it to us. If you do not want that, tap **Install without showing this invitation to Google Play** there and open the invitation again after the installation.
+
 ---
 
 ## Android background processing

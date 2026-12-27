@@ -23,6 +23,7 @@ mod imp {
     const BATTERY: &str = "GhalbolBattery";
     const REPLY: &str = "GhalbolReply";
     const WAKE: &str = "GhalbolWake";
+    const INSTALL_LINK: &str = "GhalbolInstallLink";
     const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
@@ -389,6 +390,32 @@ mod imp {
             )?;
             Ok(())
         })
+    }
+
+    pub fn ask_install_referrer() -> Result<(), String> {
+        with_context(|env, context| {
+            let link = app_class(env, context, INSTALL_LINK)?;
+            env.call_static_method(
+                &link,
+                jni_str!("ask"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn install_referrer() -> Result<String, String> {
+        let mut referrer = String::new();
+        with_context(|env, context| {
+            let link = app_class(env, context, INSTALL_LINK)?;
+            let text = env
+                .call_static_method(&link, jni_str!("referrer"), jni_sig!("()Ljava/lang/String;"), &[])?
+                .l()?;
+            referrer = jni::objects::JString::cast_local(env, text)?.try_to_string(env)?;
+            Ok(())
+        })?;
+        Ok(referrer)
     }
 
     pub fn open_battery_settings(maker: bool) -> Result<(), String> {
@@ -1422,6 +1449,23 @@ pub(crate) fn forget_wake_address() {
     if let Err(e) = imp::forget_wake_address() {
         crate::flow_log::warn("app", format!("wake-up signal: {e}"));
     }
+}
+
+/// See `GhalbolInstallLink.java`.
+#[cfg(target_os = "android")]
+pub(crate) fn ask_install_referrer() {
+    if let Err(e) = imp::ask_install_referrer() {
+        crate::flow_log::warn("app", format!("install link: {e}"));
+    }
+}
+
+/// Empty until Google Play has answered.
+#[cfg(target_os = "android")]
+pub(crate) fn install_referrer() -> String {
+    imp::install_referrer().unwrap_or_else(|e| {
+        crate::flow_log::warn("app", format!("install link: {e}"));
+        String::new()
+    })
 }
 
 /// A call's sound is up: the microphone must go on when another app comes in front.

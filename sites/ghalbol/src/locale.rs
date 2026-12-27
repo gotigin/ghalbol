@@ -57,6 +57,7 @@ pub const EN: &[(&str, &str)] = &[
     ("linux_download", "Download Linux bundle"),
     ("invite_kicker", "Invitation"),
     ("invite_h1", "Join on GhalBol"),
+    ("invite_plain", "Install without showing this invitation to Google Play"),
     ("invite_come_back", "Come back to this page and open the invitation."),
     ("invite_again", "Go back to the chat and tap the invitation again, or copy the link and paste it in GhalBol under Join."),
     ("invite_not_here", "GhalBol does not run on this device yet. Open this invitation on an Android phone or a Linux computer."),

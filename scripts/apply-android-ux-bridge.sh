@@ -175,14 +175,14 @@ grep -B1 -xF -- "$COVER_JOINS" "$WORK/$ACTIVITY" | grep -qxF '        mSurfaceCo
   die "the start picture could not be put over the first frame"
 
 # Whole files (first start, fingerprint, restart notice, call page, background service, power saving,
-# wake-up signal, backup agent, answer to a notice),
+# wake-up signal, link of the installation, backup agent, answer to a notice),
 # and their names in cargo-makepad's fixed list of Java sources.
 registered=""
-for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolBackupAgent GhalbolReply; do
+for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolBackupAgent GhalbolReply; do
   cp "$PATCHES/$j.java" "$WORK/$JAVA_DIR/$j.java"
   registered+="\\n        makepad_java_classes_dir.join(\"$j.java\"),"
 done
-edit "$COMPILE_RS" "the list of Java files" 'GhalbolWake.java' \
+edit "$COMPILE_RS" "the list of Java files" 'GhalbolInstallLink.java' \
   sed "s|^        makepad_java_classes_dir.join(\"MakepadActivity.java\"),\$|&$registered|"
 
 # Google Play takes only apps that target Android 16 (API 36) since 2026-08-31.

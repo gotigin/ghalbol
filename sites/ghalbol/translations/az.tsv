@@ -51,6 +51,7 @@ linux_lead	x86_64 istehsal paketi. Arxivi açın, sonra ./install.sh (istifadə�
 linux_download	Linux paketini endirin
 invite_kicker	Dəvət
 invite_h1	GhalBol-a qoşulun
+invite_plain	Bu dəvəti Google Play-ə göstərmədən quraşdırın
 invite_come_back	Bu səhifəyə qayıdın və dəvəti açın.
 invite_again	Söhbətə qayıdıb dəvətə yenidən toxunun və ya keçidi kopyalayıb GhalBol-da “Qoşul” bölməsinə yapışdırın.
 invite_not_here	GhalBol hələ bu cihazda işləmir. Bu dəvəti Android telefonda və ya Linux kompüterdə açın.

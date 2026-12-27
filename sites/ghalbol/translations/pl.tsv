@@ -51,6 +51,7 @@ linux_lead	Pakiet produkcyjny x86_64. Rozpakuj archiwum, potem uruchom ./install
 linux_download	Pobierz pakiet Linux
 invite_kicker	Zaproszenie
 invite_h1	Dołącz w GhalBol
+invite_plain	Zainstaluj bez pokazywania tego zaproszenia Google Play
 invite_come_back	Wróć na tę stronę i otwórz zaproszenie.
 invite_again	Wróć do czatu i stuknij zaproszenie jeszcze raz albo skopiuj link i wklej go w GhalBol w sekcji “Dołącz”.
 invite_not_here	GhalBol nie działa jeszcze na tym urządzeniu. Otwórz to zaproszenie na telefonie z Androidem lub komputerze z Linuksem.

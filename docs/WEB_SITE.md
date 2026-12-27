@@ -356,6 +356,10 @@ Rules for this page:
 - Text and store buttons are plain HTML, so they show without the script too. The script only
   hides what does not fit the device, in syntax that old phones know.
 - It loads no Analytics: the address holds the name and key of the person who invites.
+- The Google Play link carries the invitation (`&referrer=`): an app without an account asks Play
+  for it (`GhalbolInstallLink.java`) and shows it once the account is made. The privacy policy says so.
+  The small link below the button goes to Play without it, for people who do not want Google to see it;
+  so does **Open in GhalBol** when the app is missing.
 - Do not navigate to the app from script alone; Chrome blocks that unless the user taps the link.
 
 Details: [ANDROID_APP_LINKS.md](ANDROID_APP_LINKS.md), [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md).

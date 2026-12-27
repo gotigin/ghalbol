@@ -527,6 +527,33 @@ pub fn take_view_invite() -> Option<String> {
     }
 }
 
+/// Ask Google Play for the invitation that the app was installed from. Only somebody without an
+/// account is new; the answer is there long before an account is made.
+pub fn ask_install_invite(app_namespace: &str) {
+    #[cfg(target_os = "android")]
+    if !keystore_exists(app_namespace) {
+        crate::incoming_call_android::ask_install_referrer();
+    }
+    #[cfg(not(target_os = "android"))]
+    let _ = app_namespace;
+}
+
+/// The invitation that the app was installed from, once, if [`ask_install_invite`] found one.
+pub fn take_install_invite() -> Option<String> {
+    #[cfg(target_os = "android")]
+    {
+        static TAKEN: std::sync::Once = std::sync::Once::new();
+        let mut invite = None;
+        TAKEN.call_once(|| {
+            let referrer = crate::incoming_call_android::install_referrer();
+            invite = crate::connect_invite_v1::invite_from_referrer(&referrer);
+        });
+        invite
+    }
+    #[cfg(not(target_os = "android"))]
+    None
+}
+
 /// Desktop, before anything else: false when this account is open in a running copy already.
 /// That copy came to the front and has `link`, so this one must end.
 pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {

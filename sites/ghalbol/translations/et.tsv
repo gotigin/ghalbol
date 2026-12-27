@@ -51,6 +51,7 @@ linux_lead	x86_64 tootmispakett. Paki arhiiv lahti ja käivita ./install.sh (kas
 linux_download	Laadi alla Linuxi pakett
 invite_kicker	Kutse
 invite_h1	Liitu GhalBoliga
+invite_plain	Installi nii, et Google Play seda kutset ei näe
 invite_come_back	Tule tagasi sellele lehele ja ava kutse.
 invite_again	Mine tagasi vestlusse ja puuduta kutset uuesti või kopeeri link ja kleebi see GhalBolis kohta “Liitu”.
 invite_not_here	GhalBol selles seadmes veel ei tööta. Ava see kutse Androidi telefonis või Linuxi arvutis.
