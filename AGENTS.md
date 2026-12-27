@@ -80,7 +80,8 @@
 | Start network / dm peers | **Rust** | `host::start_network` |
 | Poll loop (UI refresh only) | **Makepad** | `App::drain_events` |
 | OS network hints (Wi‑Fi link, default route) | **Rust** | `android_network.rs`, `linux_network.rs`, `windows_network.rs`, `network_transport.rs` |
-| New-message notifications | **Rust** | `message_notify.rs` (fired from `dm_event_handler` when unread bumps; cleared by `set_open_room`); Linux posts them through `linux_notice.rs` |
+| New-message notifications | **Rust** | `message_notify.rs` (fired from `dm_event_handler` when unread bumps; cleared by `set_open_room`); a computer posts them through `desktop_notice.rs` (`linux_notice.rs`, `windows_notice.rs`) |
+| One running copy on a computer | **Rust** | `one_copy.rs`; the app asks `host::is_first_copy` before it opens a window |
 | UI words, notification words, error/status translation | **Rust** | `ghalbol_core/translations/<code>.tsv` (every key in every pack), `ghalbol_core/src/i18n.rs`; app calls `i18n::tr` / `shown` / `shown_error` — never a bare English literal on screen |
 | Android camera (calls + QR scan), document picker reads | **Rust** | `android_camera.rs`, `android_qr.rs`, `incoming_call_android.rs` (`read_content_uri`) |
 

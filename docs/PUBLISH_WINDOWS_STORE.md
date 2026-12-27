@@ -72,10 +72,7 @@ Linux static pre-check of the exe and MSIX (WACK-shaped):
 
 On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certification Kit. The workflow **Packages** (`.github/workflows/packages.yml`) builds the MSIX and runs both checks; the file and the report are at the bottom of the run's page.
 
-## Known gaps on Windows
-
-- **No notices.** `message_notify.rs` and `incoming_call_notify.rs` show them on Linux and Android only. A message or call that arrives while Ghal Bol is behind another window is easy to miss. Close this before the first Store release.
-- An invite link, or the menu entry, starts a second copy of the app when one is running already. Linux has this too.
+The same workflow starts the package on Windows (`scripts/windows/check-app.ps1`): one copy stays running after a second start and after an invitation link, and the start asks for the password with a notice. It also shows, replaces, clicks and closes real notices (the ignored test in `windows_notice.rs`). The pictures of the screen are in the run's `windows-check` file. Calls, sound and the camera need a person at a real computer.
 
 ## Upload
 
