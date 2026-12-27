@@ -18,8 +18,8 @@
 # The servers run with a clean environment (no TLS, no inherited GHALBOL_* values)
 # and HOME inside .dev/, so even a default data path stays local.
 #
-# This machine may BE the production home mailbox: ghalbol-delivery (127.0.0.1:8770) and
-# ghalbol-delivery-tunnel. This script never uses the production ports (8765 / 8770 / 8443 /
+# This machine may hold a retired production mailbox (units ghalbol-delivery and
+# ghalbol-delivery-tunnel, port 8770). This script never uses the production ports (8765 / 8770 / 8443 /
 # 55003), production data (~/.local/share/com.ghalbol.{coord,delivery}, com.ghal_bol.*),
 # those systemd units or nginx.
 # 18765-18767 are the Wadhu SMS gateway's. Only processes this script started are signalled.

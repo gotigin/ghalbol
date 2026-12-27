@@ -1,12 +1,5 @@
-# Systemd unit for production VM (coord.ghalbol.com).
-#
-# Install on the server:
-#   sudo cp ghalbol_coord/deploy/ghalbol-coord.service /etc/systemd/system/
-#   sudo systemctl daemon-reload
-#   sudo systemctl enable --now ghalbol-coord
-#
-# Edit User, ExecStart, GHALBOL_COORD_DB (replace REPLACE_VM_USER) before enabling.
-# HTTP/WSS (presence + call bridge) stay on loopback behind nginx.
+# Production unit of coord.ghalbol.com. Install: deploy/README.md. HTTP stays on loopback, nginx
+# is in front. The monthly traffic limit belongs in a drop-in on the server, not in this file.
 
 [Unit]
 Description=Ghal Bol coordination server
@@ -14,18 +7,24 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-Type=simple
-User=REPLACE_VM_USER
-Group=REPLACE_VM_USER
-WorkingDirectory=/home/REPLACE_VM_USER
-ExecStart=/home/REPLACE_VM_USER/ghalbol-coord
-Environment=GHALBOL_COORD_LISTEN=REPLACE_GHALBOL_COORD_LISTEN
-Environment=GHALBOL_COORD_DB=/home/REPLACE_VM_USER/.local/share/com.ghalbol.coord/ghalbol_server
+User=ghalbol-coord
+Group=ghalbol-coord
+WorkingDirectory=/var/lib/ghalbol-coord
+ExecStart=/usr/local/bin/ghalbol-coord
+Environment=GHALBOL_COORD_LISTEN=127.0.0.1:8765
+Environment=GHALBOL_COORD_DB=/var/lib/ghalbol-coord/coord.db
+Environment=GHALBOL_COORD_PUBLIC_URL=https://coord.ghalbol.com
+# Apps from before sessions must keep working.
+Environment=GHALBOL_COORD_REQUIRE_SESSION=0
 Environment=RUST_LOG=info
 UMask=0077
-Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ghalbol-coord
+ProtectHome=yes
+PrivateTmp=yes
+Restart=always
 RestartSec=5
-KillSignal=SIGTERM
 TimeoutStopSec=20
 # Every app that waits for calls holds a connection.
 LimitNOFILE=65536

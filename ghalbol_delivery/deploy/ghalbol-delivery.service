@@ -1,0 +1,36 @@
+# Production unit of delivery.ghalbol.com. Install: ghalbol_coord/deploy/README.md. The mailbox
+# stays on loopback, nginx is in front.
+
+[Unit]
+Description=Ghal Bol delivery server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ghalbol-delivery
+Group=ghalbol-delivery
+WorkingDirectory=/var/lib/ghalbol-delivery
+ExecStart=/usr/local/bin/ghalbol-delivery
+Environment=GHALBOL_DELIVERY_LISTEN=127.0.0.1:8770
+Environment=GHALBOL_DELIVERY_DATA_DIR=/var/lib/ghalbol-delivery
+# Large messages go back to the system at once, not into a reserve of the process.
+Environment=MALLOC_ARENA_MAX=2
+Environment=MALLOC_MMAP_THRESHOLD_=262144
+Environment=RUST_LOG=info
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ghalbol-delivery
+ProtectHome=yes
+PrivateTmp=yes
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+# One open file for each connected device (GHALBOL_DELIVERY_MAX_CONNECTIONS, 4096), and some more.
+LimitNOFILE=8192
+# Last safety net on a server with 1 GB that also runs coord. Measured with 4,000 devices, 320 of
+# them stuck with a full mailbox: under 400 MB. Raise it with the memory of the server.
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target

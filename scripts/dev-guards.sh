@@ -2,12 +2,10 @@
 # Guards for local Ghal Bol dev servers — sourced by scripts/dev-servers.sh and
 # ghalbol_coord/deploy/run_server.sh. Do not execute directly.
 #
-# A developer machine may also BE the production home mailbox: ghalbol-delivery
-# (127.0.0.1:8770, reached from the GCP front through ghalbol-delivery-tunnel), with its data
-# under ~/.local/share/com.ghalbol.delivery. A retired home coord may have left data under
-# ~/.local/share/com.ghalbol.coord (pre-rename: com.ghal_bol.*). The production coord
-# (coord.ghalbol.com) uses 8765 behind nginx on its own VM. Dev servers never use those ports
-# or that data. Ports 18765-18767 belong to the Wadhu SMS gateway.
+# Production uses 8765 (coord) and 8770 (delivery) behind nginx on its own server. A developer
+# machine may still hold the data of a retired home mailbox or home coord, under
+# ~/.local/share/com.ghalbol.delivery and com.ghalbol.coord (pre-rename: com.ghal_bol.*).
+# Dev servers never use those ports or that data. Ports 18765-18767 belong to the Wadhu SMS gateway.
 
 GHALBOL_DEV_FORBIDDEN_PORTS=(8765 8770 8443 55003 18765 18766 18767)
 
