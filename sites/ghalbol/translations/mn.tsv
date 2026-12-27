@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Хувилбарын архивыг задалж, дараа нь ./install.sh (хэрэглэгч бүрээр) эсвэл газар дээр нь турших ./run.sh.
 names_eyebrow	Нэрс
 names_title	Худалдааны тэмдэг, компани, брэнд
-names_body	Gotigin бол худалдааны тэмдэг (Технологи нээлтийг угтах газар). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED бол компани. GhalBol бол харилцааны бүтээгдэхүүний брэнд; энэ сайт ghalbol.com. Зурвасчин өнөөдөр гарч буй зүйл. Багцын нэр ба домэйн ghalbol хэвээр — нэг үг. Тусдаа camel-case брэнд байхгүй.
+names_body	Gotigin бол худалдааны тэмдэг (Технологи нээлтийг угтах газар). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED бол компани. GhalBol бол харилцааны бүтээгдэхүүний брэнд; энэ сайт ghalbol.com. Зурвасчин өнөөдөр гарч буй зүйл. Багцын нэр ба домэйн ghalbol хэвээр — нэг үг.
 linux_eyebrow	Ширээний
 linux_title	Linux-д зориулсан GhalBol
 linux_lead	x86_64 үйлдвэрлэлийн багц. Архивыг задалж ./install.sh (хэрэглэгч бүрээр, ~/.local руу) эсвэл газар дээр нь турших ./run.sh ажиллуулна уу.

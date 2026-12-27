@@ -158,7 +158,7 @@ One-time: `npm i -g firebase-tools && firebase login`.
 | URL | Page |
 | --- | --- |
 | `/` | Home — Play Store + Linux download |
-| `/download/linux` | Linux instructions + tarball link |
+| `/download/linux` | Links to the Linux packages on GitHub Releases, and the archive |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file when present |
 | `/connect/<public-key-hex>` | Invite handoff (`ghalbol://`, copy links) |
 | `/privacy` | Privacy (mirrors `docs/PRIVACY_POLICY.md`) |

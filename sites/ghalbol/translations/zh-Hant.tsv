@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	解壓縮發布封存檔，然後用 ./install.sh（按使用者）或 ./run.sh 就地試用。
 names_eyebrow	名稱
 names_title	商標、公司、品牌
-names_body	Gotigin 是商標（技術與發現相遇之處）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED 是公司。GhalBol 是通訊產品的品牌；本站是 ghalbol.com。通訊軟體是今天交付的產品。包名和網域保持 ghalbol——一個詞。沒有另起的駝峰式品牌。
+names_body	Gotigin 是商標（技術與發現相遇之處）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED 是公司。GhalBol 是通訊產品的品牌；本站是 ghalbol.com。通訊軟體是今天交付的產品。包名和網域保持 ghalbol——一個詞。
 linux_eyebrow	桌面
 linux_title	適用於 Linux 的 GhalBol
 linux_lead	x86_64 生產套件。解壓縮封存檔，然後執行 ./install.sh（按使用者裝到 ~/.local）或 ./run.sh 就地試用。

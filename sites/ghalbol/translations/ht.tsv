@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Dekonprese achiv lansman an, apre ./install.sh (pa itilizatè) oswa ./run.sh pou eseye sou plas.
 names_eyebrow	Non
 names_title	Mak komèsyal, konpayi, mak
-names_body	Gotigin se mak komèsyal la (Kote teknoloji rankontre dekouvèt). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED se konpayi an. GhalBol se mak pou pwodwi kominikasyon; sit sa a se ghalbol.com. Mesaje a se sa ki soti jodi a. Non pake yo ak domèn nan rete ghalbol — yon mo. Pa gen mak camel-case apa.
+names_body	Gotigin se mak komèsyal la (Kote teknoloji rankontre dekouvèt). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED se konpayi an. GhalBol se mak pou pwodwi kominikasyon; sit sa a se ghalbol.com. Mesaje a se sa ki soti jodi a. Non pake yo ak domèn nan rete ghalbol — yon mo.
 linux_eyebrow	Biwo
 linux_title	GhalBol pou Linux
 linux_lead	Pake pwodiksyon x86_64. Dekonprese achiv la, epi kouri ./install.sh (pa itilizatè, nan ~/.local) oswa ./run.sh pou eseye sou plas.

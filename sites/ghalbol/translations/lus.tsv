@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Release archive chu chhuah rawh, chuan ./install.sh (user tin tan) emaw ./run.sh hmunah hman turin.
 names_eyebrow	Hming te
 names_title	Thil neih, company, mar
-names_body	Gotigin chu thil neih a ni (Technology leh hmuhchhuah inhmuhna). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED chu company a ni. GhalBol chu thuchah thil siam mar a ni; he site hi ghalbol.com a ni. Thuchah chu vawiin a chhuak a ni. Package hming leh domain te ghalbol an la ni — thu pakhat. camel-case mar dang a awm lo.
+names_body	Gotigin chu thil neih a ni (Technology leh hmuhchhuah inhmuhna). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED chu company a ni. GhalBol chu thuchah thil siam mar a ni; he site hi ghalbol.com a ni. Thuchah chu vawiin a chhuak a ni. Package hming leh domain te ghalbol an la ni — thu pakhat.
 linux_eyebrow	Computer bung
 linux_title	Linux tan GhalBol
 linux_lead	x86_64 production bundle. Archive chu chhuah la, ./install.sh (user tin tan, ~/.local-ah) emaw ./run.sh hmunah hman turin.

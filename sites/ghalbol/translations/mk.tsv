@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Отпакувајте ја архивата на изданието, па ./install.sh (по корисник) или ./run.sh за да пробате на место.
 names_eyebrow	Имиња
 names_title	Заштитен знак, компанија, марка
-names_body	Gotigin е заштитниот знак (Каде технологијата се среќава со откритието). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED е компанијата. GhalBol е марката за комуникациски производи; овој сајт е ghalbol.com. Гласникот е тоа што излегува денес. Имињата на пакетите и доменот остануваат ghalbol — еден збор. Нема одделна марка во camel-case.
+names_body	Gotigin е заштитниот знак (Каде технологијата се среќава со откритието). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED е компанијата. GhalBol е марката за комуникациски производи; овој сајт е ghalbol.com. Гласникот е тоа што излегува денес. Имињата на пакетите и доменот остануваат ghalbol — еден збор.
 linux_eyebrow	Работна површина
 linux_title	GhalBol за Linux
 linux_lead	Производен пакет x86_64. Отпакувајте ја архивата и пуштете ./install.sh (по корисник, во ~/.local) или ./run.sh за да пробате на место.

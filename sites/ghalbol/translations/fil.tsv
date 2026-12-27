@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	I-extract ang archive ng release, saka ./install.sh (bawat user) o ./run.sh para subukan sa lugar.
 names_eyebrow	Mga pangalan
 names_title	Tatar, kumpanya, tatak
-names_body	Ang Gotigin ang tatar (Kung saan nagtatagpo ang teknolohiya at ang pagtuklas). Ang GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ang kumpanya. Ang GhalBol ang tatak para sa mga produkto ng komunikasyon; ang site na ito ay ghalbol.com. Ang mensahero ang lumalabas ngayon. Ang mga pangalan ng package at ang domain ay nananatiling ghalbol — isang salita. Walang hiwalay na tatak na camel-case.
+names_body	Ang Gotigin ang tatar (Kung saan nagtatagpo ang teknolohiya at ang pagtuklas). Ang GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ang kumpanya. Ang GhalBol ang tatak para sa mga produkto ng komunikasyon; ang site na ito ay ghalbol.com. Ang mensahero ang lumalabas ngayon. Ang mga pangalan ng package at ang domain ay nananatiling ghalbol — isang salita.
 linux_eyebrow	Mesa
 linux_title	GhalBol para sa Linux
 linux_lead	Bundle ng produksyon na x86_64. I-extract ang archive, saka patakbuhin ang ./install.sh (bawat user, sa ~/.local) o ./run.sh para subukan sa lugar.

@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Afþjappaðu útgáfusafninu, svo ./install.sh (á hvern notanda) eða ./run.sh til að prófa á staðnum.
 names_eyebrow	Nöfn
 names_title	Vörumerki, fyrirtæki, merki
-names_body	Gotigin er vörumerkið (Þar sem tækni mætir uppgötvun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er fyrirtækið. GhalBol er merkið fyrir samskiptavörur; þessi síða er ghalbol.com. Skilaboðaforritið er það sem kemur út í dag. Pakkanöfn og lénið haldast ghalbol — eitt orð. Það er ekkert sérstakt camel-case merki.
+names_body	Gotigin er vörumerkið (Þar sem tækni mætir uppgötvun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er fyrirtækið. GhalBol er merkið fyrir samskiptavörur; þessi síða er ghalbol.com. Skilaboðaforritið er það sem kemur út í dag. Pakkanöfn og lénið haldast ghalbol — eitt orð.
 linux_eyebrow	Skjáborð
 linux_title	GhalBol fyrir Linux
 linux_lead	x86_64 framleiðslupakki. Afþjappaðu safninu og keyrðu ./install.sh (á hvern notanda, í ~/.local) eða ./run.sh til að prófa á staðnum.

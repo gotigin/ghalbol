@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Бойгонии нашрро кушоед, баъд ./install.sh (барои ҳар корбар) ё ./run.sh барои озмоиш дар ҷо.
 names_eyebrow	Номҳо
 names_title	Нишони тиҷоратӣ, ширкат, бренд
-names_body	Gotigin нишони тиҷоратӣ аст (Ҷое, ки технология бо кашфиёт вомехӯрад). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ширкат аст. GhalBol бренди маҳсулоти муошират аст; ин сайт ghalbol.com аст. Паёмрасон он чизест, ки имрӯз мебарояд. Номҳои баста ва домен ghalbol мемонанд — як калима. Бренди ҷудогонаи camel-case нест.
+names_body	Gotigin нишони тиҷоратӣ аст (Ҷое, ки технология бо кашфиёт вомехӯрад). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ширкат аст. GhalBol бренди маҳсулоти муошират аст; ин сайт ghalbol.com аст. Паёмрасон он чизест, ки имрӯз мебарояд. Номҳои баста ва домен ghalbol мемонанд — як калима.
 linux_eyebrow	Мизи корӣ
 linux_title	GhalBol барои Linux
 linux_lead	Бастаи истеҳсолии x86_64. Бойгониро кушоед ва ./install.sh (барои ҳар корбар, ба ~/.local) ё ./run.sh-ро барои озмоиш дар ҷо иҷро кунед.

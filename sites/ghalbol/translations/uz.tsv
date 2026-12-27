@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Chiqarish arxivini oching, so'ng ./install.sh (foydalanuvchi uchun) yoki joyida sinash uchun ./run.sh.
 names_eyebrow	Nomlar
 names_title	Savdo belgisi, kompaniya, brend
-names_body	Gotigin savdo belgisidir (Texnologiya kashfiyot bilan uchrashadigan joy). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniyadir. GhalBol aloqa mahsulotlari brendidir; bu sayt ghalbol.com. Xabarchi bugun chiqayotganidir. Paket nomlari va domen ghalbol bo'lib qoladi — bitta so'z. Alohida camel-case brendi yo'q.
+names_body	Gotigin savdo belgisidir (Texnologiya kashfiyot bilan uchrashadigan joy). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniyadir. GhalBol aloqa mahsulotlari brendidir; bu sayt ghalbol.com. Xabarchi bugun chiqayotganidir. Paket nomlari va domen ghalbol bo'lib qoladi — bitta so'z.
 linux_eyebrow	Ish stoli
 linux_title	Linux uchun GhalBol
 linux_lead	x86_64 ishlab chiqarish to'plami. Arxivni ochib, ./install.sh (foydalanuvchi uchun, ~/.local ichiga) yoki joyida sinash uchun ./run.sh ni ishga tushiring.

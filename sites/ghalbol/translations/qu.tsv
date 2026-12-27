@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Lluqsiy waqaychata kichay, chaymanta ./install.sh (sapa llamk'aqpaq) icha ./run.sh chaypi mallinaykipaq.
 names_eyebrow	Sutikuna
 names_title	Rikch'a, ayllu, rikch'a
-names_body	Gotigin rikch'am (Maypi llamk'ana tariywan tinkun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ayllum. GhalBol rimay rurukunapaq rikch'am; kay tiyanaqa ghalbol.com. Willaqqa kunan lluqsiqmi. Q'ipi sutikuna wan tiyana ghalbol kakunku — huk simi. Mana huk camel-case rikch'a kanchu.
+names_body	Gotigin rikch'am (Maypi llamk'ana tariywan tinkun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ayllum. GhalBol rimay rurukunapaq rikch'am; kay tiyanaqa ghalbol.com. Willaqqa kunan lluqsiqmi. Q'ipi sutikuna wan tiyana ghalbol kakunku — huk simi.
 linux_eyebrow	Mesa
 linux_title	Linuxpaq GhalBol
 linux_lead	x86_64 ruway q'ipi. Waqaychata kichay chaymanta ./install.sh (sapa llamk'aqpaq, ~/.local ukhupi) icha ./run.sh chaypi mallinaykipaq purichiy.

@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	ৰিলিজ আৰ্কাইভ উলিয়াই, তাৰ পাছত ./install.sh (প্ৰতি ব্যৱহাৰকাৰীৰ বাবে) বা ঠাইতে চেষ্টাৰ বাবে ./run.sh.
 names_eyebrow	নাম
 names_title	ট্ৰেডমাৰ্ক, কোম্পানী, ব্ৰেণ্ড
-names_body	Gotigin ট্ৰেডমাৰ্ক (য'ত প্ৰযুক্তিয়ে আৱিষ্কাৰ লগ পায়). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানী. GhalBol যোগাযোগ সামগ্ৰীৰ ব্ৰেণ্ড; এই ছাইট ghalbol.com. বাৰ্তাবাহক আজি ওলায়. পেকেজ নাম আৰু ড'মেইন ghalbol থাকি যায় — এটা শব্দ. পৃথক camel-case ব্ৰেণ্ড নাই.
+names_body	Gotigin ট্ৰেডমাৰ্ক (য'ত প্ৰযুক্তিয়ে আৱিষ্কাৰ লগ পায়). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানী. GhalBol যোগাযোগ সামগ্ৰীৰ ব্ৰেণ্ড; এই ছাইট ghalbol.com. বাৰ্তাবাহক আজি ওলায়. পেকেজ নাম আৰু ড'মেইন ghalbol থাকি যায় — এটা শব্দ.
 linux_eyebrow	ডেস্কটপ
 linux_title	Linux ৰ বাবে GhalBol
 linux_lead	x86_64 উৎপাদন বাণ্ডল. আৰ্কাইভ উলিয়াই ./install.sh (প্ৰতি ব্যৱহাৰকাৰীৰ বাবে, ~/.local ত) বা ঠাইতে চেষ্টাৰ বাবে ./run.sh চলাওক.

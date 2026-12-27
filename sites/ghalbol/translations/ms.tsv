@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Ekstrak arkib keluaran, kemudian ./install.sh (setiap pengguna) atau ./run.sh untuk mencuba di tempat.
 names_eyebrow	Nama
 names_title	Cap dagangan, syarikat, jenama
-names_body	Gotigin ialah cap dagangan (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ialah syarikat. GhalBol ialah jenama produk komunikasi; tapak ini ghalbol.com. Utusan ialah apa yang keluar hari ini. Nama pakej dan domain kekal ghalbol — satu perkataan. Tiada jenama camel case yang berasingan.
+names_body	Gotigin ialah cap dagangan (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ialah syarikat. GhalBol ialah jenama produk komunikasi; tapak ini ghalbol.com. Utusan ialah apa yang keluar hari ini. Nama pakej dan domain kekal ghalbol — satu perkataan.
 linux_eyebrow	Desktop
 linux_title	GhalBol untuk Linux
 linux_lead	Berkas pengeluaran x86_64. Ekstrak arkib, kemudian jalankan ./install.sh (setiap pengguna, ke ~/.local) atau ./run.sh untuk mencuba di tempat.

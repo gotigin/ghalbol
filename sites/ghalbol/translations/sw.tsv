@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Fungua kumbukumbu ya toleo, kisha ./install.sh (kwa kila mtumiaji) au ./run.sh ili kujaribu papo hapo.
 names_eyebrow	Majina
 names_title	Alama ya biashara, kampuni, chapa
-names_body	Gotigin ni alama ya biashara (Pale teknolojia inapokutana na ugunduzi). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni kampuni. GhalBol ni chapa ya bidhaa za mawasiliano; tovuti hii ni ghalbol.com. Mjumbe ndiye anayetoka leo. Majina ya vifurushi na kikoa hubaki ghalbol — neno moja. Hakuna chapa tofauti ya camel case.
+names_body	Gotigin ni alama ya biashara (Pale teknolojia inapokutana na ugunduzi). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni kampuni. GhalBol ni chapa ya bidhaa za mawasiliano; tovuti hii ni ghalbol.com. Mjumbe ndiye anayetoka leo. Majina ya vifurushi na kikoa hubaki ghalbol — neno moja.
 linux_eyebrow	Kompyuta ya mezani
 linux_title	GhalBol kwa Linux
 linux_lead	Fungu la uzalishaji la x86_64. Fungua kumbukumbu, kisha endesha ./install.sh (kwa kila mtumiaji, kwenye ~/.local) au ./run.sh ili kujaribu papo hapo.

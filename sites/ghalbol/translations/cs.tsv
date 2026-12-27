@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Rozbalte archiv vydání, pak ./install.sh (pro uživatele) nebo ./run.sh, abyste to zkusili na místě.
 names_eyebrow	Názvy
 names_title	Ochranná známka, společnost, značka
-names_body	Gotigin je ochranná známka (Tam, kde se technologie setkává s objevem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je společnost. GhalBol je značka produktů pro komunikaci; tento web je ghalbol.com. Komunikátor je to, co vychází dnes. Názvy balíčků a doména zůstávají ghalbol — jedno slovo. Samostatná značka ve stylu camel case není.
+names_body	Gotigin je ochranná známka (Tam, kde se technologie setkává s objevem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je společnost. GhalBol je značka produktů pro komunikaci; tento web je ghalbol.com. Komunikátor je to, co vychází dnes. Názvy balíčků a doména zůstávají ghalbol — jedno slovo.
 linux_eyebrow	Plocha
 linux_title	GhalBol pro Linux
 linux_lead	Produkční balíček x86_64. Rozbalte archiv a spusťte ./install.sh (pro uživatele do ~/.local) nebo ./run.sh, abyste to zkusili na místě.

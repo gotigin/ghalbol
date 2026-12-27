@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Extrae el archivo de la versión y luego ./install.sh (por usuario) o ./run.sh para probarlo en el lugar.
 names_eyebrow	Nombres
 names_title	Marca registrada, empresa, marca
-names_body	Gotigin es la marca registrada (Donde la tecnología se encuentra con el descubrimiento). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED es la empresa. GhalBol es la marca de los productos de comunicación; este sitio es ghalbol.com. El mensajero es lo que se publica hoy. Los nombres de paquete y el dominio siguen siendo ghalbol — una sola palabra. No hay una marca aparte en camel case.
+names_body	Gotigin es la marca registrada (Donde la tecnología se encuentra con el descubrimiento). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED es la empresa. GhalBol es la marca de los productos de comunicación; este sitio es ghalbol.com. El mensajero es lo que se publica hoy. Los nombres de paquete y el dominio siguen siendo ghalbol — una sola palabra.
 linux_eyebrow	Escritorio
 linux_title	GhalBol para Linux
 linux_lead	Paquete de producción x86_64. Extrae el archivo y luego ejecuta ./install.sh (por usuario, en ~/.local) o ./run.sh para probarlo en el lugar.

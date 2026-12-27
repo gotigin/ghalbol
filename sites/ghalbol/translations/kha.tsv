@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Pynmih ka archive release, hadien ./install.sh (na ka bynta u nongpyndonkam) ne ./run.sh ban pyrshang ha ka jaka.
 names_eyebrow	Ki kyrteng
 names_title	Ka mar, ka kompani, ka mar
-names_body	Gotigin ka long ka mar (Haba ka teknologi i iakynduh bad ka jingshem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ka long ka kompani. GhalBol ka long ka mar na ka bynta ki jingpule iti khubor; kane ka jaka ka long ghalbol.com. U messenger ka long kaba mih mynta. Ki kyrteng package bad ka domain ki sah ghalbol — ka ktien wei. Ym don ka mar camel-case ba pher.
+names_body	Gotigin ka long ka mar (Haba ka teknologi i iakynduh bad ka jingshem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ka long ka kompani. GhalBol ka long ka mar na ka bynta ki jingpule iti khubor; kane ka jaka ka long ghalbol.com. U messenger ka long kaba mih mynta. Ki kyrteng package bad ka domain ki sah ghalbol — ka ktien wei.
 linux_eyebrow	Ka desk
 linux_title	GhalBol na ka bynta Linux
 linux_lead	Ka package production x86_64. Pynmih ka archive hadien pynlong ./install.sh (na ka bynta u nongpyndonkam, ha ~/.local) ne ./run.sh ban pyrshang ha ka jaka.

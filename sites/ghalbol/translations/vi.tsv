@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Giải nén kho phát hành, rồi ./install.sh (theo người dùng) hoặc ./run.sh để thử tại chỗ.
 names_eyebrow	Tên
 names_title	Nhãn hiệu, công ty, thương hiệu
-names_body	Gotigin là nhãn hiệu (Nơi công nghệ gặp sự khám phá). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED là công ty. GhalBol là thương hiệu sản phẩm truyền thông; trang này là ghalbol.com. Trình nhắn tin là thứ phát hành hôm nay. Tên gói và tên miền vẫn là ghalbol — một từ. Không có thương hiệu camel case riêng.
+names_body	Gotigin là nhãn hiệu (Nơi công nghệ gặp sự khám phá). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED là công ty. GhalBol là thương hiệu sản phẩm truyền thông; trang này là ghalbol.com. Trình nhắn tin là thứ phát hành hôm nay. Tên gói và tên miền vẫn là ghalbol — một từ.
 linux_eyebrow	Máy bàn
 linux_title	GhalBol cho Linux
 linux_lead	Gói sản xuất x86_64. Giải nén kho, rồi chạy ./install.sh (theo người dùng, vào ~/.local) hoặc ./run.sh để thử tại chỗ.
