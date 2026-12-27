@@ -29,7 +29,7 @@ mod desktop {
             SLOT.into(),
             Notice {
                 kind: Kind::Call,
-                title: crate::i18n::tc("notify_incoming_call"),
+                title: crate::call_state::incoming_title(crate::call_state::peer_call_video_enabled(peer_public_key_hex)),
                 body: crate::i18n::tfc("notify_calling_tap_desktop", &[("name", &name)]),
                 click: Click::Call,
                 reply: None,

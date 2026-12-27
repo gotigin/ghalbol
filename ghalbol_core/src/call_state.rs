@@ -177,6 +177,12 @@ pub fn expire_stale_ringing(now_ms: i64) -> Vec<ExpiredRing> {
     expired
 }
 
+/// What a ringing call says of itself: whoever answers wants to know before if it is a video call.
+pub fn incoming_title(video: bool) -> String {
+    let kind = crate::i18n::tc(if video { "video_call" } else { "voice_call" });
+    format!("{} · {kind}", crate::i18n::tc("notify_incoming_call"))
+}
+
 /// Whether the live call for `peer` was started as video (invite / connected).
 pub fn peer_call_video_enabled(peer_pk_hex: &str) -> bool {
     let key = peer_pk_hex.trim().to_ascii_lowercase();

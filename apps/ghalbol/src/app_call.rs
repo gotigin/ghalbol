@@ -73,7 +73,7 @@ fn call_clock(secs: u64) -> String {
 fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> String {
     match view.phase {
         CallPhase::None => String::new(),
-        CallPhase::Incoming => i18n::tr("notify_incoming_call"),
+        CallPhase::Incoming => host::incoming_call_title(view.video),
         CallPhase::Outgoing => i18n::tr("msg_calling"),
         CallPhase::Connected => {
             if let Some(line) = connecting {
