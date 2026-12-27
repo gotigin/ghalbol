@@ -33,7 +33,8 @@ else
   windows_ensure_toolchain
 fi
 
-cargo run -q --manifest-path "$ROOT/Cargo.toml" -p third-party-licences -- --check
+# Runs on this machine, so without the linker options for Windows.
+env -u RUSTFLAGS cargo run -q --manifest-path "$ROOT/Cargo.toml" -p third-party-licences -- --check
 ensure_makepad_text_patches --release --target "$TARGET"
 cargo build -p ghalbol_app --release --target "$TARGET"
 

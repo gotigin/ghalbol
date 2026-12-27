@@ -84,6 +84,47 @@ On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certificati
 3. Complete Store listing, age rating (not directed at children), privacy policy **https://ghalbol.com/privacy**, capabilities review (`runFullTrust`, network, webcam, microphone, `ghalbol://`)
 4. Submit for certification
 
+The first submission cannot be automated, and only a person may accept the agreements and press Submit ([checklist](https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist)).
+
+### Texts and answers
+
+**Category:** Social. **Price:** free. **Markets:** all. **Screenshots:** at least one, four are better, PNG, from the final Windows version.
+
+**Description**
+
+> Ghal Bol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
+>
+> Private from the start
+> - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
+> - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
+> - Chats are kept encrypted on your computer and open with your password
+> - "Hide my address": your contacts never see your internet address
+>
+> Everything a chat needs
+> - Replies, reactions, pinned messages, and delivered and read marks
+> - Change a message after sending it. Both of you can see the earlier versions
+> - Photos, voice notes and files. Large files go straight to the other device and continue after a break
+>
+> Easy to begin
+> - Choose a password and send an invitation link
+> - Keep an encrypted copy of your account in a file, to get it back later
+> - In more than 100 languages
+>
+> Good to know
+> - One-to-one chats only, no groups
+> - Ghal Bol starts when you sign in to Windows. Unlock it once, so that messages and calls reach you. You can turn the start off in Windows Settings, Apps, Startup
+> - We can't reset your password, because we don't have it. Keep it safe
+
+**Restricted capability `runFullTrust`** (Submission options asks why):
+
+> Ghal Bol is a classic Win32 desktop program written in Rust, packaged as MSIX. It needs runFullTrust to run as such. It runs as the signed-in user, never asks for administrator rights, and uses the camera and microphone only for calls, voice notes and scanning an invitation.
+
+**Notes for certification**
+
+> No account with us is needed. Choose any password on the first screen. To try messages and calls, install the app on two computers or on a computer and an Android phone, open Invite on one and open its link on the other.
+
+**Age rating:** people can write, call and send files to people they invited; no public content, no location sharing, no purchases. Every chat has Block and Report.
+
 ## Sideload / USB (not Store)
 
 Per-user MSI (no admin), product version from Cargo:
