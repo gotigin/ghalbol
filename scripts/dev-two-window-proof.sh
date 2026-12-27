@@ -1701,15 +1701,34 @@ camera_on() {
   grep -q 'first_local_frame' "$OUT/app-$side.log" || fail "$side: its camera sent no frame after pressing the camera button"
 }
 
+# camera_word <side> <x> <y>: the word under the camera button, as read at three contrasts. Only
+# that patch is read, enlarged, and only what is white in every color stays: a picture of the call
+# may lie behind it.
+camera_word() {
+  local png="$OUT/run/word-$1.png" at
+  snap "$1" "$png" || return 1
+  for at in 55 65 75; do
+    "$IM" "$png" -crop "116x18+$(($2 - 58))+$(($3 - 9))" +repage -separate -evaluate-sequence min \
+      -resize 400% -threshold "$at%" -negate -bordercolor white -border 20 "$png.$at.png"
+    tesseract "$png.$at.png" - --psm 7 2>/dev/null | tr -s ' \n' ' ' | sed 's/ $//'
+    echo
+  done
+}
+
 # camera_press <side> <word on the button> <on|off>: press the camera button and wait until that
 # side's camera is open or closed (the test pattern logs when it starts and ends).
 camera_press() {
-  local side="$1" word="$2" want="$3" xy up down log_file="$OUT/app-$1.log" _
-  wake_call "$side"
-  # shellcheck disable=SC2086 # the word is one or two words
-  xy="$(wait_text "$side" 8 any $word)" || { shot "$side" 29-no-button; fail "$side: no button \"$word\" on the call screen"; }
+  local side="$1" word="$2" want="$3" read="" up down log_file="$OUT/app-$1.log" _
+  for _ in 1 2 3 4 5; do
+    wake_call "$side" # the buttons of a video call slide away
+    # shellcheck disable=SC2086 # "x y"
+    read="$(camera_word "$side" $CAMERA_AT)" || true
+    ! grep -qxF "$word" <<<"$read" || break
+  done
+  grep -qxF "$word" <<<"$read" || { shot "$side" 29-other-word; fail "$side: the camera button says \"${read//$'\n'/ / }\", not \"$word\""; }
+  wake_call "$side" # reading the word can take longer than the buttons stay
   # shellcheck disable=SC2086 # "x y"
-  click "$side" $xy
+  click "$side" $CAMERA_AT
   for _ in $(seq 1 40); do
     up="$(grep -c 'test pattern started' "$log_file")" || true
     down="$(grep -c 'test pattern ended' "$log_file")" || true
@@ -1717,46 +1736,61 @@ camera_press() {
     if [[ "$want" == off ]] && ((up == down && up > 0)); then break; fi
     sleep 0.25
   done
-  log "$side: pressed \"$word\" at $xy; its camera opened $up and closed $down times (wanted: $want)"
+  log "$side: pressed \"$word\" at $CAMERA_AT; its camera opened $up and closed $down times (wanted: $want)"
   if [[ "$want" == on ]]; then ((up == down + 1)); else ((up == down)); fi ||
     fail "$side: its camera did not turn $want"
+}
+
+# other_moves <side> <yes|no>: whether <side> shows a moving picture of the other person. Looks at
+# the big picture between the bars and above the small one, where nothing else moves.
+other_moves() {
+  local side="$1" want="$2" a="$OUT/run/moves-$1-a.png" b="$OUT/run/moves-$1-b.png" moves=no px=0 _
+  snap "$side" "$a"
+  for _ in 1 2 3 4 5; do
+    sleep 1
+    snap "$side" "$b"
+    px="$(im_compare -extract 1180x420+0+150 -metric AE -fuzz 10% "$a" "$b" null: 2>&1 | awk 'NR == 1 { print int($1) }')" || true
+    if ((${px:-0} >= 2000)); then moves=yes; break; fi
+  done
+  log "$side: the other person's picture moves: $moves (${px:-0} px changed)"
+  [[ "$moves" == "$want" ]] || fail "$side: the other person's picture moves: $moves, wanted $want"
 }
 
 # camera_switches: a voice call becomes a video call from each side, and in the video call each
 # side's camera goes off and on again. The button's word is checked in every state.
 camera_switches() {
-  local side
+  local side CAMERA_AT
+  # Both windows have the same size, so the button is at the same place in both.
+  CAMERA_AT="$(wait_text B 10 any Video call)" || fail "B: no button \"Video call\" on the call screen"
   camera_press B "Video call" on
-  sleep 2
+  other_moves A yes
   shot A 21-B-turned-video-on
   shot B 21-B-turned-video-on
   camera_press A "Camera off" on
-  sleep 2
-  video_check A B
-  video_check B A
-  [[ "$(result_get VIDEO_A_OK)$(result_get VIDEO_B_OK)" == yesyes ]] || fail "a picture is missing with both cameras on"
+  other_moves B yes
   camera_press A "Camera on" off
   sleep 2
+  other_moves B no
   shot A 22-A-camera-off
   shot B 22-A-camera-off
   camera_press A "Camera off" on
+  other_moves B yes
   camera_press B "Camera on" off
   sleep 2
+  other_moves A no
   shot A 23-B-camera-off
   shot B 23-B-camera-off
   camera_press B "Camera off" on
-  sleep 2
-  video_check A B
-  video_check B A
-  [[ "$(result_get VIDEO_A_OK)$(result_get VIDEO_B_OK)" == yesyes ]] || fail "a picture is missing after the cameras were off"
+  other_moves A yes
   camera_press B "Camera on" off
   camera_press A "Camera on" off
+  sleep 2
   for side in A B; do
-    wait_text "$side" 10 any Video call >/dev/null || fail "$side: with both cameras off it is not a voice call again"
+    wait_text "$side" 10 any Voice call >/dev/null || fail "$side: with both cameras off it is not a voice call again"
     shot "$side" 24-both-off
   done
   camera_press A "Video call" on
-  sleep 2
+  other_moves B yes
   shot A 25-A-turned-video-on
   shot B 25-A-turned-video-on
   result CAMERA_SWITCHES yes
