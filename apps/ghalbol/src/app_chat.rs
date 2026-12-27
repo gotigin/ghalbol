@@ -1491,6 +1491,7 @@ impl App {
         // A reopened app asks for the password before it is marked as locked.
         if self.session.is_some() {
             self.open_tapped_chat(cx);
+            self.ask_for_shared(cx);
         }
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).

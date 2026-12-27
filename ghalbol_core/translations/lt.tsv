@@ -476,3 +476,6 @@ mute_always	Visada
 # ——— Photos and passing on ———
 forward	Persiųsti
 forwarded	Persiųsta
+send_to	Siųsti kam…
+go_on	Toliau
+text_sent	Išsiųsta

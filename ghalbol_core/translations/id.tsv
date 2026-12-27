@@ -476,3 +476,6 @@ mute_always	Selalu
 # ——— Photos and passing on ———
 forward	Teruskan
 forwarded	Diteruskan
+send_to	Kirim ke…
+go_on	Lanjut
+text_sent	Terkirim

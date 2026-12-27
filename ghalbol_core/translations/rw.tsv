@@ -498,3 +498,6 @@ mute_always	Buri gihe
 # ——— Photos and passing on ———
 forward	Ohereza undi
 forwarded	Byoherejwe undi
+send_to	Ohereza kuri…
+go_on	Ibikurikira
+text_sent	Byoherejwe

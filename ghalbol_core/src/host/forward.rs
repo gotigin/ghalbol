@@ -1,10 +1,45 @@
-//! Pass a message on to other contacts, as a new message of our own.
+//! Pass a message on to other contacts, as a new message of our own, or what another app shared.
 //!
 //! The people who get it are not told that it was forwarded, nor who wrote it.
 
 use super::{require_contact_pk, require_delivery_message_id, send_attachment, send_text, send_voice_note};
 use crate::dm_transcript_store::StoredChatLine;
 use crate::storage::StorageConfig;
+
+/// What another app handed over through Android's Share menu.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Shared {
+    pub text: String,
+    /// `content://` addresses, for `keep_picked_file`.
+    pub files: Vec<String>,
+}
+
+impl Shared {
+    /// None when nothing in it can be sent. Any app can hand over any address, so one that would
+    /// make this app read its own files is left out.
+    #[cfg(any(test, target_os = "android"))]
+    pub(crate) fn new(text: &str, mut files: Vec<String>, own_package: &str) -> Option<Self> {
+        files.retain(|f| is_of_another_app(f, own_package));
+        let text = text.trim().to_string();
+        (!text.is_empty() || !files.is_empty()).then_some(Self { text, files })
+    }
+}
+
+#[cfg(any(test, target_os = "android"))]
+fn is_of_another_app(address: &str, own_package: &str) -> bool {
+    let Some(rest) = address.strip_prefix("content://") else {
+        return false;
+    };
+    let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
+    // Android decodes `%` and takes away the user in front of `@` before it looks for the app.
+    let app = authority.rsplit('@').next().unwrap_or_default();
+    !app.is_empty() && !authority.contains('%') && !app.starts_with(own_package)
+}
+
+/// What another app shared, once. Ask when the app is unlocked.
+pub fn take_shared() -> Option<Shared> {
+    crate::message_notify::take_shared()
+}
 
 /// What can be passed on of a message, as it reads now.
 enum Content {
@@ -54,6 +89,28 @@ pub fn forward_message(from: &str, message_id: &str, to: &[String]) -> Result<()
     done
 }
 
+/// Send a text to each of `to`.
+pub fn send_text_to(to: &[String], text: &str) -> Result<(), String> {
+    to.iter().fold(Ok(()), |done, peer| done.and(send_text(peer, text)))
+}
+
+/// Send a file to each of `to`; the first one gets the file itself, the others a copy of it if it
+/// lies in our own store.
+pub fn send_attachment_to(to: &[String], path: &str, caption: &str) -> Result<(), String> {
+    let (first, others) = to.split_first().ok_or("nobody was chosen")?;
+    let mut done = Ok(());
+    if !others.is_empty() {
+        let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+        let cfg = crate::app_paths::storage_config_for_namespace(&ns);
+        let (name, _) = super::file_to_send(path).ok_or("could not open attachment file")?;
+        let content = Content::File { path: path.into(), name, caption: caption.into() };
+        for peer in others {
+            done = done.and(send_content(&ns, &cfg, peer, &content));
+        }
+    }
+    done.and(send_attachment(first, path, caption))
+}
+
 fn send_content(ns: &str, cfg: &StorageConfig, peer: &str, content: &Content) -> Result<(), String> {
     match content {
         Content::Text(text) => send_text(peer, text),
@@ -71,6 +128,27 @@ fn send_content(ns: &str, cfg: &StorageConfig, peer: &str, content: &Content) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn another_app_cannot_make_us_send_our_own_files() {
+        let files = |list: &[&str]| list.iter().map(|f| f.to_string()).collect::<Vec<_>>();
+        let shared = |text: &str, list: &[&str]| Shared::new(text, files(list), "com.ghalbol");
+        let photo = "content://media/external/images/media/12";
+        assert_eq!(shared("", &[photo]).unwrap().files, [photo]);
+        assert_eq!(shared(" Look at this ", &[]).unwrap().text, "Look at this");
+        for own in [
+            "file:///data/data/com.ghalbol/files/keystore",
+            "/data/data/com.ghalbol/files/keystore",
+            "content://com.ghalbol.openfile/1/a.jpg",
+            "content://0@com.ghalbol.openfile/1/a.jpg",
+            "content://com%2Eghalbol.openfile/1/a.jpg",
+            "content:///a.jpg",
+        ] {
+            assert_eq!(shared("", &[own]), None, "{own}");
+            assert_eq!(shared("", &[own, photo]).unwrap().files, [photo]);
+        }
+        assert_eq!(shared("  ", &[]), None);
+    }
 
     #[test]
     fn only_what_is_here_can_be_passed_on() {

@@ -498,3 +498,6 @@ mute_always	항상
 # ——— Photos and passing on ———
 forward	전달
 forwarded	전달했습니다
+send_to	받는 사람…
+go_on	다음
+text_sent	보냈습니다

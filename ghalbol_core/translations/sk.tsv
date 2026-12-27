@@ -498,3 +498,6 @@ mute_always	Vždy
 # ——— Photos and passing on ———
 forward	Preposlať
 forwarded	Preposlané
+send_to	Odoslať komu…
+go_on	Ďalej
+text_sent	Odoslané

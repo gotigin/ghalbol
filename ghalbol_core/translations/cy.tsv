@@ -476,3 +476,6 @@ mute_always	Bob amser
 # ——— Photos and passing on ———
 forward	Anfon ymlaen
 forwarded	Wedi’i anfon ymlaen
+send_to	Anfon at…
+go_on	Nesaf
+text_sent	Wedi’i anfon

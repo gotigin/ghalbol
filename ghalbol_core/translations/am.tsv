@@ -498,3 +498,6 @@ mute_always	ሁልጊዜ
 # ——— Photos and passing on ———
 forward	አስተላልፍ
 forwarded	ተላልፏል
+send_to	ላክ ለ…
+go_on	ቀጣይ
+text_sent	ተልኳል

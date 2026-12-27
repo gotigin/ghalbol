@@ -498,3 +498,6 @@ mute_always	ຕະຫຼອດ
 # ——— Photos and passing on ———
 forward	ສົ່ງ​ຕໍ່
 forwarded	ສົ່ງ​ຕໍ່​ແລ້ວ
+send_to	ສົ່ງ​ຫາ…
+go_on	ຕໍ່ໄປ
+text_sent	ສົ່ງ​ແລ້ວ

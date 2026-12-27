@@ -476,3 +476,6 @@ mute_always	Sentiasa
 # ——— Photos and passing on ———
 forward	Majukan
 forwarded	Dimajukan
+send_to	Hantar kepada…
+go_on	Seterusnya
+text_sent	Dihantar

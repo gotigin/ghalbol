@@ -498,3 +498,6 @@ mute_always	Sempre
 # ——— Photos and passing on ———
 forward	Encaminhar
 forwarded	Encaminhada
+send_to	Enviar para…
+go_on	Avançar
+text_sent	Enviado

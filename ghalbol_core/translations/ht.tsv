@@ -498,3 +498,6 @@ mute_always	Toujou
 # ——— Photos and passing on ———
 forward	Transfere
 forwarded	Transfere deja
+send_to	Voye bay…
+go_on	Swivan
+text_sent	Voye deja

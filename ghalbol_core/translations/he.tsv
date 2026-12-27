@@ -498,3 +498,6 @@ mute_always	תמיד
 # ——— Photos and passing on ———
 forward	העברה
 forwarded	הועבר
+send_to	שליחה אל…
+go_on	הבא
+text_sent	נשלח

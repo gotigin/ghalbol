@@ -476,3 +476,6 @@ mute_always	हमेसा
 # ——— Photos and passing on ———
 forward	आगे भेजौ
 forwarded	आगे भेज दीन गा
+send_to	केका भेजौ…
+go_on	आगे
+text_sent	भेज दीन गा

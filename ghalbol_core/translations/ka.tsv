@@ -498,3 +498,6 @@ mute_always	ყოველთვის
 # ——— Photos and passing on ———
 forward	გადაგზავნა
 forwarded	გადაიგზავნა
+send_to	ვის გაეგზავნოს…
+go_on	შემდეგი
+text_sent	გაიგზავნა

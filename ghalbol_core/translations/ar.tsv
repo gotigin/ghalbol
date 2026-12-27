@@ -498,3 +498,6 @@ mute_always	دائمًا
 # ——— Photos and passing on ———
 forward	إعادة توجيه
 forwarded	تمت إعادة التوجيه
+send_to	إرسال إلى…
+go_on	التالي
+text_sent	تم الإرسال

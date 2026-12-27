@@ -476,3 +476,6 @@ mute_always	ਹਮੇਸ਼ਾ
 # ——— Photos and passing on ———
 forward	ਅੱਗੇ ਭੇਜੋ
 forwarded	ਅੱਗੇ ਭੇਜਿਆ ਗਿਆ
+send_to	ਕਿਸ ਨੂੰ ਭੇਜਣਾ ਹੈ…
+go_on	ਅੱਗੇ
+text_sent	ਭੇਜ ਦਿੱਤਾ

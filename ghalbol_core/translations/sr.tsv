@@ -498,3 +498,6 @@ mute_always	Увек
 # ——— Photos and passing on ———
 forward	Проследи
 forwarded	Прослеђено
+send_to	Пошаљи особи…
+go_on	Даље
+text_sent	Послато

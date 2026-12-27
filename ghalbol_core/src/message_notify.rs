@@ -107,6 +107,18 @@ pub(crate) fn take_tapped_chat() -> Option<String> {
     TAPPED.lock().unwrap_or_else(|e| e.into_inner()).take()
 }
 
+/// What another app handed over, until the app asks who gets it. That can be after the password.
+static SHARED: Mutex<Option<crate::host::Shared>> = Mutex::new(None);
+
+#[cfg(target_os = "android")]
+pub(crate) fn shared_with_us(shared: crate::host::Shared) {
+    *SHARED.lock().unwrap_or_else(|e| e.into_inner()) = Some(shared);
+}
+
+pub(crate) fn take_shared() -> Option<crate::host::Shared> {
+    SHARED.lock().unwrap_or_else(|e| e.into_inner()).take()
+}
+
 #[cfg(test)]
 use std::collections::HashMap;
 use std::sync::Mutex;

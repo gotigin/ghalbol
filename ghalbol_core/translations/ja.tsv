@@ -498,3 +498,6 @@ mute_always	常に
 # ——— Photos and passing on ———
 forward	転送
 forwarded	転送しました
+send_to	送信先…
+go_on	次へ
+text_sent	送信しました

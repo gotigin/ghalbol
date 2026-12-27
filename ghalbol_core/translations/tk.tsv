@@ -476,3 +476,6 @@ mute_always	Hemişe
 # ——— Photos and passing on ———
 forward	Başga birine iber
 forwarded	Başga birine iberildi
+send_to	Kime ibermeli…
+go_on	Indiki
+text_sent	Iberildi
