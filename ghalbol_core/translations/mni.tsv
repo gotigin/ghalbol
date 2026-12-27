@@ -96,7 +96,6 @@ waiting_for_biometrics	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯉꯥꯏꯔꯤ…
 locked_hint	ꯆꯦꯠꯁꯤꯡ ꯎꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫ ꯅꯦꯠꯋꯥꯔꯛ ꯃꯈꯥ ꯆꯠꯂꯤ꯫
 
 # ——— Hub, chats and contacts ———
-search_contacts	ꯀꯟꯇꯦꯛ ꯊꯤꯕꯤꯌꯨ…
 no_chats_yet	ꯆꯦꯠ ꯑꯃꯠꯇ ꯂꯩꯗ꯭ꯔꯤ
 no_chats_body	1:1 ꯆꯦꯠ ꯍꯧꯅꯕ QR ꯑꯃ ꯁ꯭ꯀꯦꯟ ꯇꯧ ꯅꯠꯇ꯭ꯔꯒ ꯏꯅꯚꯥꯏꯠ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
 no_matches	ꯃꯥꯟꯅꯕ ꯑꯃꯠꯇ ꯂꯩꯇꯦ
@@ -124,8 +123,6 @@ file_paused	লেপ্লে
 pause	লেপ্পু
 resume	মখা চত্থৌ
 cancel	তোকপা
-playing	ꯄ꯭ꯂꯦ ꯇꯧꯔꯤ
-voice_note_progress	ꯚꯣꯏꯁ ꯅꯣꯠ  {elapsed} / {total}
 release_to_send	{time} · ꯊꯥꯅꯕ ꯊꯥꯗꯣꯛꯎ
 unmute	ꯈꯣꯟꯖꯦꯜ ꯍꯥꯡꯗꯣꯛꯎ
 send_a_file	ꯐꯥꯏꯜ ꯊꯥꯎ
@@ -491,3 +488,9 @@ live_talk	ꯉꯥꯡꯅꯕ ꯅꯝꯗꯨꯅ ꯊꯝꯃꯨ
 live_speaks	{name} ꯅ ꯉꯥꯡꯂꯤ
 live_declined	{name} ꯅ ꯍꯧꯖꯤꯛ Live ꯇꯧꯕ ꯉꯝꯂꯣꯏ꯫
 msg_live_hidden	ꯅꯍꯥꯛꯀꯤ ꯂꯩꯐꯝ ꯂꯣꯠꯂꯤꯉꯩꯗ Live ꯌꯥꯔꯣꯏ꯫
+search_chats	ꯊꯤꯕꯤꯌꯨ…
+mute_messages	ꯃꯦꯁꯦꯖꯒꯤ ꯈꯣꯟꯖꯦꯜ ꯊꯤꯡꯎ
+unmute_messages	ꯃꯦꯁꯦꯖꯒꯤ ꯈꯣꯟꯖꯦꯜ ꯍꯥꯡꯗꯣꯛꯎ
+mute_hours	ꯄꯨꯡ 8 ꯒꯤꯗꯃꯛ
+mute_week	ꯆꯌꯣꯜ 1 ꯒꯤꯗꯃꯛ
+mute_always	ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇ

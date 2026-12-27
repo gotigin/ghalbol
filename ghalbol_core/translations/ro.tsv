@@ -88,7 +88,6 @@ still_unlocking	Încă se deblochează…
 unlocking	Se deblochează…
 waiting_for_biometrics	Se așteaptă biometria…
 locked_hint	Introdu parola pentru a vedea chaturile. Conexiunea la rețea rămâne activă.
-search_contacts	Caută contacte…
 no_chats_yet	Încă nu ai chaturi
 no_chats_body	Scanează un QR sau lipește o invitație pentru a începe un chat 1:1.
 no_matches	Niciun rezultat
@@ -116,8 +115,6 @@ file_paused	În pauză
 pause	Pune pe pauză
 resume	Continuă
 cancel	Anulează
-playing	Se redă
-voice_note_progress	Mesaj vocal  {elapsed} / {total}
 release_to_send	{time} · eliberează pentru a trimite
 unmute	Pornește sunetul
 send_a_file	Trimite un fișier
@@ -469,3 +466,9 @@ live_talk	Ține apăsat ca să vorbești
 live_speaks	{name} vorbește
 live_declined	{name} nu poate porni Live acum.
 msg_live_hidden	Live nu este posibil cât timp adresa ta este ascunsă.
+search_chats	Caută…
+mute_messages	Oprește sunetul mesajelor
+unmute_messages	Pornește sunetul mesajelor
+mute_hours	Timp de 8 ore
+mute_week	Timp de 1 săptămână
+mute_always	Întotdeauna

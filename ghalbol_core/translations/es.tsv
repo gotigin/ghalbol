@@ -96,7 +96,6 @@ waiting_for_biometrics	Esperando la biometría…
 locked_hint	Escribe tu contraseña para ver los chats. La red sigue conectada.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Buscar contactos…
 no_chats_yet	Aún no hay chats
 no_chats_body	Escanea un QR o pega una invitación para empezar un chat 1:1.
 no_matches	Sin resultados
@@ -124,8 +123,6 @@ file_paused	En pausa
 pause	Pausar
 resume	Continuar
 cancel	Cancelar
-playing	Reproduciendo
-voice_note_progress	Nota de voz  {elapsed} / {total}
 release_to_send	{time} · suelta para enviar
 unmute	Activar sonido
 send_a_file	Enviar un archivo
@@ -491,3 +488,9 @@ live_talk	Mantén pulsado para hablar
 live_speaks	{name} está hablando
 live_declined	{name} no puede activar Live ahora.
 msg_live_hidden	Live no es posible mientras tu dirección esté oculta.
+search_chats	Buscar…
+mute_messages	Silenciar mensajes
+unmute_messages	Dejar de silenciar mensajes
+mute_hours	Durante 8 horas
+mute_week	Durante 1 semana
+mute_always	Siempre

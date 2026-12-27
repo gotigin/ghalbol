@@ -96,7 +96,6 @@ waiting_for_biometrics	Várakozás a biometrikus azonosításra…
 locked_hint	A csevegések megjelenítéséhez adja meg a jelszavát. A hálózati kapcsolat megmarad.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Névjegyek keresése…
 no_chats_yet	Még nincsenek csevegések
 no_chats_body	1:1 csevegés indításához olvasson be egy QR-kódot, vagy illesszen be egy meghívót.
 no_matches	Nincs találat
@@ -124,8 +123,6 @@ file_paused	Szüneteltetve
 pause	Szünet
 resume	Folytatás
 cancel	Mégse
-playing	Lejátszás
-voice_note_progress	Hangüzenet  {elapsed} / {total}
 release_to_send	{time} · engedje el a küldéshez
 unmute	Némítás feloldása
 send_a_file	Fájl küldése
@@ -491,3 +488,9 @@ live_talk	Tartsa nyomva a beszédhez
 live_speaks	{name} beszél
 live_declined	{name} most nem tud Live-ra váltani.
 msg_live_hidden	A Live nem lehetséges, amíg a címe rejtve van.
+search_chats	Keresés…
+mute_messages	Üzenetek némítása
+unmute_messages	Üzenetek némításának feloldása
+mute_hours	8 órára
+mute_week	1 hétre
+mute_always	Mindig

@@ -96,7 +96,6 @@ waiting_for_biometrics	बायोमेट्रिकची वाट पा�
 locked_hint	चॅट्स पाहण्यासाठी तुमचा पासवर्ड टाका. नेटवर्क जोडलेले राहते.
 
 # ——— Hub, chats and contacts ———
-search_contacts	संपर्क शोधा…
 no_chats_yet	अजून कोणतेही चॅट नाही
 no_chats_body	1:1 चॅट सुरू करण्यासाठी QR स्कॅन करा किंवा निमंत्रण पेस्ट करा.
 no_matches	काहीही सापडले नाही
@@ -124,8 +123,6 @@ file_paused	थांबवले आहे
 pause	थांबवा
 resume	सुरू ठेवा
 cancel	रद्द करा
-playing	वाजत आहे
-voice_note_progress	व्हॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · पाठवण्यासाठी सोडा
 unmute	अनम्यूट
 send_a_file	फाइल पाठवा
@@ -491,3 +488,9 @@ live_talk	बोलण्यासाठी दाबून ठेवा
 live_speaks	{name} बोलत आहेत
 live_declined	{name} आत्ता Live होऊ शकत नाहीत.
 msg_live_hidden	तुमचा पत्ता लपवलेला असताना Live शक्य नाही.
+search_chats	शोधा…
+mute_messages	संदेश म्यूट करा
+unmute_messages	संदेश अनम्यूट करा
+mute_hours	8 तासांसाठी
+mute_week	1 आठवड्यासाठी
+mute_always	नेहमी

@@ -96,7 +96,6 @@ waiting_for_biometrics	Dutegereje igikumwe cyangwa isura…
 locked_hint	Andika ijambobanga kugira ngo ubone ibiganiro. Umuyoboro ukomeza gukora.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Shakisha abo tuvugana…
 no_chats_yet	Nta biganiro birahari
 no_chats_body	Sikana QR cyangwa ushyiremo ubutumire kugira ngo utangire ikiganiro cya 1:1.
 no_matches	Nta bihuye byabonetse
@@ -124,8 +123,6 @@ file_paused	Byahagaritswe by’agateganyo
 pause	Hagarika by’agateganyo
 resume	Komeza
 cancel	Kureka
-playing	Birimo gukina
-voice_note_progress	Ubutumwa bw'ijwi  {elapsed} / {total}
 release_to_send	{time} · rekura wohereze
 unmute	Kuraho guceceka
 send_a_file	Ohereza dosiye
@@ -491,3 +488,9 @@ live_talk	Kanda ufate kugira ngo uvuge
 live_speaks	{name} aravuga
 live_declined	{name} ntashobora kujya kuri Live ubu.
 msg_live_hidden	Live ntishoboka igihe aderesi yawe ihishe.
+search_chats	Shakisha…
+mute_messages	Cecekesha ubutumwa
+unmute_messages	Kuraho guceceka k'ubutumwa
+mute_hours	Mu masaha 8
+mute_week	Mu cyumweru 1
+mute_always	Buri gihe

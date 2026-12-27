@@ -88,7 +88,6 @@ still_unlocking	وُنی چھُ ان لاک گژھان…
 unlocking	ان لاک گژھان…
 waiting_for_biometrics	بایومیٹرکس پرٛاران…
 locked_hint	چیٹ وُچھنہٕ خٲطرٕ لیٚکھِو پنُن پاس ورڈ۔ نیٹ ورک روزِ جُڑِتھ۔
-search_contacts	رابطہٕ ژھانٛڈِو…
 no_chats_yet	وُنی چھُ نہٕ کانٛہہ چیٹ
 no_chats_body	1:1 چیٹ شروٗع کرنہٕ خٲطرٕ QR سکین کٔرِو یا دعوت پیسٹ کٔرِو۔
 no_matches	کینٛہہ میلیوو نہٕ
@@ -116,8 +115,6 @@ file_paused	رُکٲوِتھ
 pause	رُکٲوِو
 resume	جٲری تھٲوِو
 cancel	منسوٗخ کٔرِو
-playing	چلان
-voice_note_progress	وائس نوٹ  {elapsed} / {total}
 release_to_send	{time} · سوزنہٕ خٲطرٕ ترٛٲوِو
 unmute	انمیوٹ
 send_a_file	فائل سوزِو
@@ -469,3 +466,9 @@ live_talk	کَتھ کرنہٕ خٲطرٕ دَبٲوِتھ تھٲوِو
 live_speaks	{name} چھِ کَتھ کران
 live_declined	{name} ہیٚکَن نہٕ وُنؠ Live گژھِتھ۔
 msg_live_hidden	پَتہٕ چھُپِتھ آسنَس دوران چھُنہٕ Live مُمکِن۔
+search_chats	ژھانٛڈِو…
+mute_messages	پیغام میوٹ کٔرِو
+unmute_messages	پیغام انمیوٹ کٔرِو
+mute_hours	8 گَنٹن خٲطرٕ
+mute_week	1 ہفتہٕ خٲطرٕ
+mute_always	ہمیشہ

@@ -88,7 +88,6 @@ still_unlocking	اڃا ان لاڪ ٿي رهيو آهي…
 unlocking	ان لاڪ ٿي رهيو آهي…
 waiting_for_biometrics	بائيوميٽرڪس جو انتظار…
 locked_hint	چيٽون ڏسڻ لاءِ پنهنجو پاسورڊ لکو. نيٽ ورڪ ڳنڍيل رهي ٿو.
-search_contacts	رابطا ڳوليو…
 no_chats_yet	اڃا ڪا چيٽ ناهي
 no_chats_body	1:1 چيٽ شروع ڪرڻ لاءِ QR اسڪين ڪريو يا دعوت پيسٽ ڪريو.
 no_matches	ڪجهه نه مليو
@@ -116,8 +115,6 @@ file_paused	روڪيل
 pause	روڪيو
 resume	جاري رکو
 cancel	رد ڪريو
-playing	هلي رهيو آهي
-voice_note_progress	آواز نوٽ  {elapsed} / {total}
 release_to_send	{time} · موڪلڻ لاءِ ڇڏيو
 unmute	آواز کوليو
 send_a_file	فائل موڪليو
@@ -469,3 +466,9 @@ live_talk	ڳالهائڻ لاءِ دٻائي رکو
 live_speaks	{name} ڳالهائي رهيو آهي
 live_declined	{name} هينئر Live نٿو ٿي سگهي.
 msg_live_hidden	توهان جو پتو لڪل هجي ته Live ممڪن ناهي.
+search_chats	ڳوليو…
+mute_messages	پيغام خاموش ڪريو
+unmute_messages	پيغامن جو آواز کوليو
+mute_hours	8 ڪلاڪن لاءِ
+mute_week	1 هفتي لاءِ
+mute_always	هميشه

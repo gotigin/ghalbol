@@ -88,7 +88,6 @@ still_unlocking	ನನಲಾ ಅನ್‌ಲಾಕ್ ಆವೊಂದುಂಡ�
 unlocking	ಅನ್‌ಲಾಕ್ ಆವೊಂದುಂಡು…
 waiting_for_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಗಾದ್ ಕಾತೊಂದುಂಡು…
 locked_hint	ಚಾಟ್‌ಲೆನ್ ತೂಯೆರೆ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ. ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕೊಡೇ ಉಪ್ಪುಂಡು.
-search_contacts	ಸಂಪರ್ಕೊಲೆನ್ ನಾಡ್ಲೆ…
 no_chats_yet	ನನಲಾ ಚಾಟ್‌ಲು ಇಜ್ಜಿ
 no_chats_body	1:1 ಚಾಟ್ ಸುರು ಮಲ್ಪೆರೆ QR ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ ಅತ್ತ್ಂಡ ಆಹ್ವಾನೊನು ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
 no_matches	ಒಂಜಿಲಾ ತಿಕ್ಕಿಜಿ
@@ -116,8 +115,6 @@ file_paused	ಉಂತುದುಂಡು
 pause	ಉಂತಾಲೆ
 resume	ದುಂಬರಿಲೆ
 cancel	ರದ್ದ್ ಮಲ್ಪುಲೆ
-playing	ಪ್ಲೇ ಆವೊಂದುಂಡು
-voice_note_progress	ವಾಯ್ಸ್ ನೋಟ್  {elapsed} / {total}
 release_to_send	{time} · ಕಡಪುಡೆರೆ ಬುಡ್ಲೆ
 unmute	ಅನ್‌ಮ್ಯೂಟ್
 send_a_file	ಫೈಲ್ ಕಡಪುಡುಲೆ
@@ -469,3 +466,9 @@ live_talk	ಪಾತೆರೆರೆ ಒತ್ತುದು ಪತ್ತ್‌ಲ�
 live_speaks	{name} ಪಾತೆರೊಂದುಲ್ಲೆರ್
 live_declined	{name} ಇತ್ತೆ Live ಆಪುಜೆರ್.
 msg_live_hidden	ಇರೆನ ವಿಳಾಸ ದೆಂಗಾದುಪ್ಪುನಗ Live ಸಾಧ್ಯ ಇಜ್ಜಿ.
+search_chats	ನಾಡ್ಲೆ…
+mute_messages	ಸಂದೇಶೊಲೆನ್ ಮ್ಯೂಟ್ ಮಲ್ಪುಲೆ
+unmute_messages	ಸಂದೇಶೊಲೆನ್ ಅನ್‌ಮ್ಯೂಟ್ ಮಲ್ಪುಲೆ
+mute_hours	8 ಗಂಟೆಗ್
+mute_week	1 ವಾರೊಗ್
+mute_always	ಏಪಲಾ

@@ -96,7 +96,6 @@ waiting_for_biometrics	Inasubiri bayometriki…
 locked_hint	Weka nenosiri lako ili kuonyesha gumzo. Mtandao unabaki umeunganishwa.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Tafuta anwani…
 no_chats_yet	Bado hakuna gumzo
 no_chats_body	Changanua QR au bandika mwaliko ili kuanza gumzo la 1:1.
 no_matches	Hakuna kinacholingana
@@ -124,8 +123,6 @@ file_paused	Imesitishwa
 pause	Sitisha
 resume	Endelea
 cancel	Ghairi
-playing	Inacheza
-voice_note_progress	Ujumbe wa sauti  {elapsed} / {total}
 release_to_send	{time} · achilia ili kutuma
 unmute	Washa sauti
 send_a_file	Tuma faili
@@ -491,3 +488,9 @@ live_talk	Shikilia ili uongee
 live_speaks	{name} anaongea
 live_declined	{name} hawezi kuingia Live sasa hivi.
 msg_live_hidden	Live haiwezekani wakati anwani yako imefichwa.
+search_chats	Tafuta…
+mute_messages	Zima sauti ya ujumbe
+unmute_messages	Washa sauti ya ujumbe
+mute_hours	Kwa saa 8
+mute_week	Kwa wiki 1
+mute_always	Daima

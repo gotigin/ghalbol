@@ -96,7 +96,6 @@ waiting_for_biometrics	Biometriaren zain…
 locked_hint	Idatzi pasahitza txatak erakusteko. Sarea konektatuta geratzen da.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Bilatu kontaktuak…
 no_chats_yet	Oraindik ez dago txatik
 no_chats_body	Eskaneatu QR bat edo itsatsi gonbidapen bat 1:1 txat bat hasteko.
 no_matches	Ez dago emaitzarik
@@ -124,8 +123,6 @@ file_paused	Pausatuta
 pause	Pausatu
 resume	Jarraitu
 cancel	Utzi
-playing	Erreproduzitzen
-voice_note_progress	Ahots-oharra  {elapsed} / {total}
 release_to_send	{time} · askatu bidaltzeko
 unmute	Aktibatu soinua
 send_a_file	Bidali fitxategi bat
@@ -491,3 +488,9 @@ live_talk	Eutsi sakatuta hitz egiteko
 live_speaks	{name} hitz egiten ari da
 live_declined	{name}: orain ezin du Live piztu.
 msg_live_hidden	Live ez da posible zure helbidea ezkutatuta dagoen bitartean.
+search_chats	Bilatu…
+mute_messages	Isilarazi mezuak
+unmute_messages	Aktibatu mezuen soinua
+mute_hours	8 orduz
+mute_week	Astebetez
+mute_always	Beti

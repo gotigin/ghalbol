@@ -96,7 +96,6 @@ waiting_for_biometrics	Wag vir biometrie…
 locked_hint	Voer jou wagwoord in om kletse te wys. Die netwerk bly gekoppel.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Soek kontakte…
 no_chats_yet	Nog geen kletse nie
 no_chats_body	Skandeer ’n QR of plak ’n uitnodiging om ’n 1:1-klets te begin.
 no_matches	Geen resultate nie
@@ -124,8 +123,6 @@ file_paused	Onderbreek
 pause	Onderbreek
 resume	Gaan voort
 cancel	Kanselleer
-playing	Speel tans
-voice_note_progress	Stemnota  {elapsed} / {total}
 release_to_send	{time} · los om te stuur
 unmute	Ontdemp
 send_a_file	Stuur ’n lêer
@@ -491,3 +488,9 @@ live_talk	Hou in om te praat
 live_speaks	{name} praat
 live_declined	{name} kan nie nou Live gaan nie.
 msg_live_hidden	Live is nie moontlik terwyl jou adres versteek is nie.
+search_chats	Soek…
+mute_messages	Demp boodskappe
+unmute_messages	Ontdemp boodskappe
+mute_hours	Vir 8 uur
+mute_week	Vir 1 week
+mute_always	Altyd

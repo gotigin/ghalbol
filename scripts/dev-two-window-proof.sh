@@ -82,9 +82,8 @@
 # other side's tone; video: that, and each window showing a picture that is not blank and
 # changes).
 #
-# Safety — this machine may BE Ghal Bol's production home mailbox:
-# - ghalbol-delivery / ghalbol-delivery-tunnel (127.0.0.1:8770, reverse tunnel to the GCP
-#   front), production data (~/.local/share/com.ghalbol.{coord,delivery}, com.ghal_bol.*) and nginx are never
+# Safety — this machine may hold Ghal Bol's retired home mailbox:
+# - its units ghalbol-delivery / ghalbol-delivery-tunnel (127.0.0.1:8770), production data (~/.local/share/com.ghalbol.{coord,delivery}, com.ghal_bol.*) and nginx are never
 #   touched; the script only reads `systemctl --user show` and `journalctl --user` for them;
 # - dev servers only through scripts/dev-servers.sh (coord :18865, delivery :18870, .dev/);
 # - the apps never see the owner's HOME, ~/.local/share/com.ghalbol.debug, autostart or

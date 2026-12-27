@@ -88,7 +88,6 @@ still_unlocking	अद्यापि अनलॉक भवति…
 unlocking	अनलॉक भवति…
 waiting_for_biometrics	बायोमेट्रिक-प्रतीक्षा…
 locked_hint	संवादान् द्रष्टुं स्वगुप्तशब्दं लिखतु। जालं संयुक्तम् एव तिष्ठति।
-search_contacts	सम्पर्कान् अन्विष्यतु…
 no_chats_yet	अधुना यावत् संवादाः न सन्ति
 no_chats_body	1:1 संवादम् आरब्धुं QR स्कैन करोतु अथवा आमन्त्रणं स्थापयतु।
 no_matches	किमपि न प्राप्तम्
@@ -116,8 +115,6 @@ file_paused	विरमितम्
 pause	विरमयतु
 resume	अनुवर्तयतु
 cancel	निरस्यतु
-playing	वाद्यते
-voice_note_progress	ध्वनि-सन्देशः  {elapsed} / {total}
 release_to_send	{time} · प्रेषयितुं मुञ्चतु
 unmute	मौनं त्यजतु
 send_a_file	सञ्चिकां प्रेषयतु
@@ -469,3 +466,9 @@ live_talk	वक्तुं नुत्वा धारयतु
 live_speaks	{name} वदति
 live_declined	{name} इदानीं Live कर्तुं न शक्नोति।
 msg_live_hidden	भवतः सङ्केतः गोपितः चेत् Live न शक्यते।
+search_chats	अन्विष्यतु…
+mute_messages	सन्देशान् मौनं करोतु
+unmute_messages	सन्देशानां मौनं त्यजतु
+mute_hours	8 होराः यावत्
+mute_week	1 सप्ताहं यावत्
+mute_always	सर्वदा

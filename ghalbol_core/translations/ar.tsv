@@ -96,7 +96,6 @@ waiting_for_biometrics	في انتظار البصمة…
 locked_hint	أدخل كلمة المرور لعرض المحادثات. يبقى الاتصال بالشبكة قائمًا.
 
 # ——— Hub, chats and contacts ———
-search_contacts	البحث في جهات الاتصال…
 no_chats_yet	لا توجد محادثات بعد
 no_chats_body	امسح رمز QR أو الصق دعوة لبدء محادثة 1:1.
 no_matches	لا توجد نتائج
@@ -124,8 +123,6 @@ file_paused	متوقف مؤقتًا
 pause	إيقاف مؤقت
 resume	متابعة
 cancel	إلغاء
-playing	قيد التشغيل
-voice_note_progress	رسالة صوتية  {elapsed} / {total}
 release_to_send	{time} · أفلِت للإرسال
 unmute	إلغاء الكتم
 send_a_file	إرسال ملف
@@ -491,3 +488,9 @@ live_talk	اضغط باستمرار للتحدث
 live_speaks	{name} يتحدث الآن
 live_declined	لا يمكن تشغيل Live مع {name} الآن.
 msg_live_hidden	لا يمكن استخدام Live وعنوانك مخفي.
+search_chats	بحث…
+mute_messages	كتم الرسائل
+unmute_messages	إلغاء كتم الرسائل
+mute_hours	لمدة 8 ساعات
+mute_week	لمدة أسبوع
+mute_always	دائمًا

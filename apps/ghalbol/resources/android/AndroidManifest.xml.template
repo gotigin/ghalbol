@@ -90,6 +90,10 @@
             android:name="dev.makepad.android.GhalbolBattery"
             android:process=":alarm"
             android:exported="false" />
+        <!-- What was typed under "Reply" on a notice. -->
+        <receiver
+            android:name="dev.makepad.android.GhalbolReply"
+            android:exported="false" />
         <receiver
             android:name="dev.makepad.android.GhalbolBootReceiver"
             android:exported="true"

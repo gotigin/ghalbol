@@ -88,7 +88,6 @@ still_unlocking	હજી અનલૉક થાય છે…
 unlocking	અનલૉક થાય છે…
 waiting_for_biometrics	બાયોમેટ્રિક્સની રાહ જોવાય છે…
 locked_hint	ચેટ જોવા તમારો પાસવર્ડ લખો. નેટવર્ક જોડાયેલું રહે છે.
-search_contacts	સંપર્કો શોધો…
 no_chats_yet	હજી કોઈ ચેટ નથી
 no_chats_body	1:1 ચેટ શરૂ કરવા QR સ્કૅન કરો અથવા આમંત્રણ પેસ્ટ કરો.
 no_matches	કંઈ મળ્યું નહીં
@@ -116,8 +115,6 @@ file_paused	થોભાવેલું
 pause	થોભાવો
 resume	ચાલુ રાખો
 cancel	રદ કરો
-playing	વાગે છે
-voice_note_progress	વૉઇસ નોટ  {elapsed} / {total}
 release_to_send	{time} · મોકલવા છોડો
 unmute	અનમ્યૂટ
 send_a_file	ફાઇલ મોકલો
@@ -469,3 +466,9 @@ live_talk	બોલવા માટે દબાવી રાખો
 live_speaks	{name} બોલી રહ્યા છે
 live_declined	{name} અત્યારે Live થઈ શકતા નથી.
 msg_live_hidden	તમારું સરનામું છુપાયેલું હોય ત્યારે Live શક્ય નથી.
+search_chats	શોધો…
+mute_messages	સંદેશા મ્યૂટ કરો
+unmute_messages	સંદેશા અનમ્યૂટ કરો
+mute_hours	8 કલાક માટે
+mute_week	1 અઠવાડિયા માટે
+mute_always	હંમેશા

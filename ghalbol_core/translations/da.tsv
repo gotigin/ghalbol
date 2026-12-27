@@ -96,7 +96,6 @@ waiting_for_biometrics	Venter på biometri…
 locked_hint	Indtast din adgangskode for at se chats. Netværket forbliver forbundet.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Søg i kontakter…
 no_chats_yet	Ingen chats endnu
 no_chats_body	Scan en QR-kode, eller indsæt en invitation for at starte en 1:1-chat.
 no_matches	Ingen resultater
@@ -124,8 +123,6 @@ file_paused	Sat på pause
 pause	Sæt på pause
 resume	Fortsæt
 cancel	Annuller
-playing	Afspiller
-voice_note_progress	Talebesked  {elapsed} / {total}
 release_to_send	{time} · slip for at sende
 unmute	Lyd til
 send_a_file	Send en fil
@@ -491,3 +488,9 @@ live_talk	Hold nede for at tale
 live_speaks	{name} taler
 live_declined	{name} kan ikke gå Live nu.
 msg_live_hidden	Live er ikke muligt, mens din adresse er skjult.
+search_chats	Søg…
+mute_messages	Slå lyden fra for beskeder
+unmute_messages	Slå lyden til for beskeder
+mute_hours	I 8 timer
+mute_week	I 1 uge
+mute_always	Altid

@@ -96,7 +96,6 @@ waiting_for_biometrics	Ap tann biyometri…
 locked_hint	Antre modpas ou pou montre chat yo. Rezo a rete konekte.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Chèche kontak…
 no_chats_yet	Poko gen chat
 no_chats_body	Eskane yon QR oswa kole yon envitasyon pou kòmanse yon chat 1:1.
 no_matches	Anyen pa koresponn
@@ -124,8 +123,6 @@ file_paused	An poz
 pause	Mete an poz
 resume	Kontinye
 cancel	Anile
-playing	Ap jwe
-voice_note_progress	Nòt vokal  {elapsed} / {total}
 release_to_send	{time} · lage pou voye
 unmute	Remete son
 send_a_file	Voye yon fichye
@@ -491,3 +488,9 @@ live_talk	Kenbe peze pou w pale
 live_speaks	{name} ap pale
 live_declined	{name} pa ka pase an Live kounye a.
 msg_live_hidden	Live pa posib pandan adrès ou kache.
+search_chats	Chèche…
+mute_messages	Koupe son mesaj yo
+unmute_messages	Remete son mesaj yo
+mute_hours	Pou 8 èdtan
+mute_week	Pou 1 semèn
+mute_always	Toujou

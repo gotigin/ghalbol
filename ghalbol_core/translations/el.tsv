@@ -96,7 +96,6 @@ waiting_for_biometrics	Αναμονή για βιομετρικά…
 locked_hint	Εισαγάγετε τον κωδικό σας για να δείτε τις συνομιλίες. Το δίκτυο παραμένει συνδεδεμένο.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Αναζήτηση επαφών…
 no_chats_yet	Δεν υπάρχουν συνομιλίες ακόμη
 no_chats_body	Σαρώστε ένα QR ή επικολλήστε μια πρόσκληση για να ξεκινήσετε συνομιλία 1:1.
 no_matches	Κανένα αποτέλεσμα
@@ -124,8 +123,6 @@ file_paused	Σε παύση
 pause	Παύση
 resume	Συνέχεια
 cancel	Ακύρωση
-playing	Αναπαραγωγή
-voice_note_progress	Φωνητικό μήνυμα  {elapsed} / {total}
 release_to_send	{time} · αφήστε για αποστολή
 unmute	Κατάργηση σίγασης
 send_a_file	Αποστολή αρχείου
@@ -491,3 +488,9 @@ live_talk	Κρατήστε πατημένο για ομιλία
 live_speaks	Μιλάει: {name}
 live_declined	Το Live δεν είναι δυνατό τώρα ({name}).
 msg_live_hidden	Το Live δεν είναι δυνατό όσο η διεύθυνσή σας είναι κρυμμένη.
+search_chats	Αναζήτηση…
+mute_messages	Σίγαση μηνυμάτων
+unmute_messages	Κατάργηση σίγασης μηνυμάτων
+mute_hours	Για 8 ώρες
+mute_week	Για 1 εβδομάδα
+mute_always	Πάντα

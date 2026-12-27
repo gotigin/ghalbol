@@ -96,7 +96,6 @@ waiting_for_biometrics	Kulindwe i-biometric…
 locked_hint	Faka iphasiwedi yakho ukuze ubone iincoko. Inethiwekhi ihlala iqhagamshelwe.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Khangela abaqhagamshelwano…
 no_chats_yet	Akukabikho ncoko
 no_chats_body	Skena i-QR okanye uncamathisele isimemo ukuze uqale incoko ye-1:1.
 no_matches	Akukho zifanayo
@@ -124,8 +123,6 @@ file_paused	Kunqunyanyisiwe
 pause	Nqumamisa
 resume	Qhubeka
 cancel	Rhoxisa
-playing	Kuyadlala
-voice_note_progress	Inowuthi yelizwi  {elapsed} / {total}
 release_to_send	{time} · yeka ukuze uthumele
 unmute	Susa ukuthulisa
 send_a_file	Thumela ifayile
@@ -491,3 +488,9 @@ live_talk	Bamba ukuze uthethe
 live_speaks	U-{name} uyathetha
 live_declined	U-{name} akanakho ukungena ku-Live ngoku.
 msg_live_hidden	I-Live ayinakwenzeka ngelixa idilesi yakho ifihliwe.
+search_chats	Khangela…
+mute_messages	Thulisa imiyalezo
+unmute_messages	Susa ukuthulisa imiyalezo
+mute_hours	Iiyure ezi-8
+mute_week	Iveki e-1
+mute_always	Ngalo lonke ixesha

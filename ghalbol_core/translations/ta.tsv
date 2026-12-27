@@ -96,7 +96,6 @@ waiting_for_biometrics	பயோமெட்ரிக்கிற்காகக
 locked_hint	அரட்டைகளைக் காட்ட உங்கள் கடவுச்சொல்லை உள்ளிடவும். நெட்வொர்க் இணைப்பில் இருக்கும்.
 
 # ——— Hub, chats and contacts ———
-search_contacts	தொடர்புகளைத் தேடு…
 no_chats_yet	இன்னும் அரட்டைகள் இல்லை
 no_chats_body	1:1 அரட்டையைத் தொடங்க QR-ஐ ஸ்கேன் செய்யவும் அல்லது அழைப்பிதழை ஒட்டவும்.
 no_matches	பொருத்தங்கள் இல்லை
@@ -124,8 +123,6 @@ file_paused	இடைநிறுத்தப்பட்டது
 pause	இடைநிறுத்து
 resume	தொடர்
 cancel	ரத்துசெய்
-playing	இயங்குகிறது
-voice_note_progress	குரல் குறிப்பு  {elapsed} / {total}
 release_to_send	{time} · அனுப்ப விடுவிக்கவும்
 unmute	ஒலியை இயக்கு
 send_a_file	கோப்பை அனுப்பு
@@ -491,3 +488,9 @@ live_talk	பேச அழுத்திப் பிடிக்கவும�
 live_speaks	{name} பேசுகிறார்
 live_declined	{name} இப்போது Live-இல் இணைய முடியாது.
 msg_live_hidden	உங்கள் முகவரி மறைக்கப்பட்டிருக்கும்போது Live இயலாது.
+search_chats	தேடு…
+mute_messages	செய்திகளை ஒலியடக்கு
+unmute_messages	செய்திகளின் ஒலியை இயக்கு
+mute_hours	8 மணிநேரத்திற்கு
+mute_week	1 வாரத்திற்கு
+mute_always	எப்போதும்

@@ -140,6 +140,8 @@ pub mod photo;
 mod piece_file;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod links;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod web_links;
 pub mod update_check;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod problem_note;
@@ -162,6 +164,8 @@ mod android_qr;
 mod desktop_media;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 mod voice_note;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+mod voice_player;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 mod live_voice;
 

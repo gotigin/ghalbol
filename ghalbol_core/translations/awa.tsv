@@ -88,7 +88,6 @@ still_unlocking	अबहिन अनलॉक होत है…
 unlocking	अनलॉक होत है…
 waiting_for_biometrics	बायोमेट्रिक कै इंतजार है…
 locked_hint	चैट देखै खातिर आपन पासवर्ड लिखौ। नेटवर्क जुड़ा रहत है।
-search_contacts	संपर्क खोजौ…
 no_chats_yet	अबहिन कौनो चैट नाहीं
 no_chats_body	1:1 चैट सुरू करै खातिर QR स्कैन करौ या न्योता चिपकावौ।
 no_matches	कुछ नाहीं मिला
@@ -116,8 +115,6 @@ file_paused	रुका अहै
 pause	रोकौ
 resume	जारी राखौ
 cancel	रद्द करौ
-playing	बाजत है
-voice_note_progress	वॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · भेजै खातिर छोड़ौ
 unmute	म्यूट हटावौ
 send_a_file	फाइल भेजौ
@@ -469,3 +466,9 @@ live_talk	बोलै खातिर दबाए रहा
 live_speaks	{name} बोलत हैं
 live_declined	{name} अबहीं Live नाहीं होइ सकत हैं।
 msg_live_hidden	पता छुपा होय तौ Live नाहीं होइ सकत।
+search_chats	खोजौ…
+mute_messages	संदेस म्यूट करौ
+unmute_messages	संदेस से म्यूट हटावौ
+mute_hours	8 घंटा खातिर
+mute_week	1 हफ्ता खातिर
+mute_always	हमेसा

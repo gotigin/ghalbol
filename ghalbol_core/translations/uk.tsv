@@ -88,7 +88,6 @@ still_unlocking	Ще розблоковується…
 unlocking	Розблокування…
 waiting_for_biometrics	Очікування біометрії…
 locked_hint	Введіть пароль, щоб показати чати. Мережа залишається підключеною.
-search_contacts	Пошук контактів…
 no_chats_yet	Чатів ще немає
 no_chats_body	Відскануйте QR або вставте запрошення, щоб почати чат 1:1.
 no_matches	Нічого не знайдено
@@ -116,8 +115,6 @@ file_paused	Призупинено
 pause	Призупинити
 resume	Продовжити
 cancel	Скасувати
-playing	Відтворення
-voice_note_progress	Голосове повідомлення  {elapsed} / {total}
 release_to_send	{time} · відпустіть, щоб надіслати
 unmute	Увімк. мікрофон
 send_a_file	Надіслати файл
@@ -469,3 +466,9 @@ live_talk	Утримуйте, щоб говорити
 live_speaks	{name} говорить
 live_declined	{name} зараз не може ввімкнути Live.
 msg_live_hidden	Live неможливий, поки вашу адресу приховано.
+search_chats	Пошук…
+mute_messages	Вимкнути звук повідомлень
+unmute_messages	Увімкнути звук повідомлень
+mute_hours	На 8 годин
+mute_week	На 1 тиждень
+mute_always	Завжди

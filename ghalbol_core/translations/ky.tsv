@@ -88,7 +88,6 @@ still_unlocking	Дагы эле ачылууда…
 unlocking	Ачылууда…
 waiting_for_biometrics	Биометрия күтүлүүдө…
 locked_hint	Маектерди көрүү үчүн сырсөздү жазыңыз. Тармак туташкан бойдон калат.
-search_contacts	Байланыштарды издөө…
 no_chats_yet	Азырынча маектер жок
 no_chats_body	1:1 маек баштоо үчүн QR скандаңыз же чакырууну коюңуз.
 no_matches	Эч нерсе табылган жок
@@ -116,8 +115,6 @@ file_paused	Тындырылды
 pause	Тындыруу
 resume	Улантуу
 cancel	Жокко чыгаруу
-playing	Ойнотулууда
-voice_note_progress	Үн билдирүү  {elapsed} / {total}
 release_to_send	{time} · жөнөтүү үчүн коё бериңиз
 unmute	Үнүн кайтаруу
 send_a_file	Файл жөнөтүү
@@ -469,3 +466,9 @@ live_talk	Сүйлөө үчүн басып туруңуз
 live_speaks	{name} сүйлөп жатат
 live_declined	{name} азыр Live'ды күйгүзө албайт.
 msg_live_hidden	Дарегиңиз жашырылып турганда Live мүмкүн эмес.
+search_chats	Издөө…
+mute_messages	Билдирүүлөрдүн үнүн өчүрүү
+unmute_messages	Билдирүүлөрдүн үнүн кайтаруу
+mute_hours	8 саатка
+mute_week	1 жумага
+mute_always	Дайыма

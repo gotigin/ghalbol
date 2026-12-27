@@ -88,7 +88,6 @@ still_unlocking	Fós á dhíghlasáil…
 unlocking	Á dhíghlasáil…
 waiting_for_biometrics	Ag fanacht le bithmhéadracht…
 locked_hint	Cuir isteach do phasfhocal chun na comhráite a thaispeáint. Fanann an líonra ceangailte.
-search_contacts	Cuardaigh teagmhálaithe…
 no_chats_yet	Níl aon chomhráite fós
 no_chats_body	Scan QR nó greamaigh cuireadh chun comhrá 1:1 a thosú.
 no_matches	Níor aimsíodh aon rud
@@ -116,8 +115,6 @@ file_paused	Ar sos
 pause	Cuir ar sos
 resume	Lean ar aghaidh
 cancel	Cealaigh
-playing	Á sheinm
-voice_note_progress	Nóta gutha  {elapsed} / {total}
 release_to_send	{time} · scaoil chun é a sheoladh
 unmute	Díbhalbhaigh
 send_a_file	Seol comhad
@@ -469,3 +466,9 @@ live_talk	Coinnigh síos chun labhairt
 live_speaks	Tá {name} ag caint
 live_declined	Ní féidir le {name} dul Live anois.
 msg_live_hidden	Ní féidir Live a úsáid fad is atá do sheoladh folaithe.
+search_chats	Cuardaigh…
+mute_messages	Balbhaigh teachtaireachtaí
+unmute_messages	Díbhalbhaigh teachtaireachtaí
+mute_hours	Ar feadh 8 n-uaire
+mute_week	Ar feadh 1 seachtain
+mute_always	I gcónaí

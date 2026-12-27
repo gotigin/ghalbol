@@ -96,7 +96,6 @@ waiting_for_biometrics	Се чека биометрија…
 locked_hint	Внесете ја лозинката за да се прикажат разговорите. Мрежата останува поврзана.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Пребарај контакти…
 no_chats_yet	Сè уште нема разговори
 no_chats_body	Скенирајте QR или залепете покана за да започнете разговор 1:1.
 no_matches	Нема резултати
@@ -124,8 +123,6 @@ file_paused	Паузирано
 pause	Паузирај
 resume	Продолжи
 cancel	Откажи
-playing	Се репродуцира
-voice_note_progress	Гласовна порака  {elapsed} / {total}
 release_to_send	{time} · пуштете за да испратите
 unmute	Вклучи звук
 send_a_file	Испрати датотека
@@ -491,3 +488,9 @@ live_talk	Држете за да зборувате
 live_speaks	{name} зборува
 live_declined	{name} сега не може да вклучи Live.
 msg_live_hidden	Live не е можен додека вашата адреса е сокриена.
+search_chats	Пребарај…
+mute_messages	Исклучи звук за пораки
+unmute_messages	Вклучи звук за пораки
+mute_hours	За 8 часа
+mute_week	За 1 недела
+mute_always	Секогаш

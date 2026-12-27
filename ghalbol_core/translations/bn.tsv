@@ -88,7 +88,6 @@ still_unlocking	এখনও আনলক হচ্ছে…
 unlocking	আনলক হচ্ছে…
 waiting_for_biometrics	বায়োমেট্রিকের অপেক্ষায়…
 locked_hint	চ্যাট দেখতে পাসওয়ার্ড দিন। নেটওয়ার্ক সংযুক্ত থাকে।
-search_contacts	পরিচিতি খুঁজুন…
 no_chats_yet	এখনও কোনো চ্যাট নেই
 no_chats_body	1:1 চ্যাট শুরু করতে QR স্ক্যান করুন বা আমন্ত্রণ পেস্ট করুন।
 no_matches	কিছু মেলেনি
@@ -116,8 +115,6 @@ file_paused	থামানো আছে
 pause	থামান
 resume	চালিয়ে যান
 cancel	বাতিল করুন
-playing	চলছে
-voice_note_progress	ভয়েস নোট  {elapsed} / {total}
 release_to_send	{time} · ছাড়লে পাঠানো হবে
 unmute	আনমিউট
 send_a_file	ফাইল পাঠান
@@ -469,3 +466,9 @@ live_talk	কথা বলতে চেপে ধরে রাখুন
 live_speaks	{name} কথা বলছেন
 live_declined	{name} এখন Live হতে পারছেন না।
 msg_live_hidden	আপনার ঠিকানা লুকানো থাকলে Live সম্ভব নয়।
+search_chats	খুঁজুন…
+mute_messages	মেসেজ মিউট করুন
+unmute_messages	মেসেজ আনমিউট করুন
+mute_hours	8 ঘণ্টার জন্য
+mute_week	1 সপ্তাহের জন্য
+mute_always	সবসময়

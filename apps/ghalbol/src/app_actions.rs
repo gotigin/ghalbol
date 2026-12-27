@@ -19,6 +19,8 @@ impl MatchEvent for App {
             }
         }
         self.on_photo_actions(cx, actions);
+        self.on_voice_actions(cx, actions);
+        self.on_emoji_actions(cx, actions);
         self.on_message_actions(cx, actions);
         self.on_help_actions(cx, actions);
         self.on_old_messages_actions(cx, actions);

@@ -88,7 +88,6 @@ still_unlocking	Encara s'està desbloquejant…
 unlocking	S'està desbloquejant…
 waiting_for_biometrics	S'està esperant la biometria…
 locked_hint	Introdueix la contrasenya per mostrar els xats. La xarxa continua connectada.
-search_contacts	Cerca contactes…
 no_chats_yet	Encara no hi ha xats
 no_chats_body	Escaneja un QR o enganxa una invitació per començar un xat 1:1.
 no_matches	Cap coincidència
@@ -116,8 +115,6 @@ file_paused	En pausa
 pause	Pausa
 resume	Continua
 cancel	Cancel·la
-playing	S'està reproduint
-voice_note_progress	Nota de veu  {elapsed} / {total}
 release_to_send	{time} · deixa anar per enviar
 unmute	Activa el so
 send_a_file	Envia un fitxer
@@ -469,3 +466,9 @@ live_talk	Mantén premut per parlar
 live_speaks	{name} parla
 live_declined	{name} no pot activar Live ara.
 msg_live_hidden	Live no és possible mentre la teva adreça està amagada.
+search_chats	Cerca…
+mute_messages	Silencia els missatges
+unmute_messages	Activa el so dels missatges
+mute_hours	Durant 8 hores
+mute_week	Durant 1 setmana
+mute_always	Sempre

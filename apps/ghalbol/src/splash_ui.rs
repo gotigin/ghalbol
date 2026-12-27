@@ -473,6 +473,7 @@ script_mod! {
                                         if index >= state.roster.len() { return }
                                         let row = state.roster[index]
                                         mod.state.selected_pk = row.pk
+                                        mod.state.selected_mid = row.mid
                                         mod.state.open_gen = mod.state.open_gen + 1
                                         ui.chat_log.render()
                                     }
@@ -494,6 +495,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
+                                                    side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
                                                     side.badge.visible: row.unread != "0"
@@ -512,7 +514,13 @@ script_mod! {
                                         else for i, row in state.roster {
                                             // Open room = green wash, unread = blue wash with a
                                             // count badge (Flutter roster chrome).
-                                            if row.pk == state.selected_pk
+                                            if row.mid != ""
+                                                FoundRow{
+                                                    top.title.text: row.title
+                                                    top.at.text: row.at
+                                                    preview.text: row.preview
+                                                }
+                                            else if row.pk == state.selected_pk
                                                 RosterRow{
                                                     draw_bg.color: #D6E8FF
                                                     avatar.draw_bg.color: #A8CBFF
@@ -521,6 +529,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
+                                                    side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
                                                     side.badge.visible: row.unread != "0"
@@ -538,6 +547,7 @@ script_mod! {
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
                                                     body.preview.draw_text.color: #0B1220
+                                                    side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
                                                     side.badge.visible: true
@@ -550,6 +560,7 @@ script_mod! {
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
+                                                    side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
                                                     side.badge.visible: false
@@ -691,6 +702,18 @@ script_mod! {
                                         contact_hide_address_switch := Switch{ text: "Hide my address" }
                                         contact_hide_address_warning_lbl := WarningText{ text: "" }
                                     }
+                                    // The times come into sight with a tap on "Mute messages".
+                                    menu_mute_button := MenuRow{ sign: "\u{f1f6}" text: "" visible: false }
+                                    menu_mute_times := View{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        padding: Inset{left: 32.}
+                                        mute_hours_button := MenuRow{ sign: "\u{f017}" text: "" }
+                                        mute_week_button := MenuRow{ sign: "\u{f133}" text: "" }
+                                        mute_always_button := MenuRow{ sign: "\u{f1f6}" text: "" }
+                                    }
                                     menu_old_button := MenuRow{ sign: "\u{f1da}" text: "" visible: false }
                                     menu_block_button := MenuRow{ sign: "\u{f05e}" text: "Block" }
                                     menu_report_button := MenuRow{ sign: "\u{f024}" text: "" }
@@ -762,6 +785,22 @@ script_mod! {
                                                                 else
                                                                     meta.tick.draw_text.color: #7A8B9C
                                                             }
+                                                        else if line.action == "voice"
+                                                            VoiceBubble{
+                                                                draw_bg.color: #D6E8FF
+                                                                bar.path: line.path
+                                                                bar.message_id: line.voice_mid
+                                                                bar.duration_ms: line.voice_ms
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: true
+                                                                meta.tick.text: line.tick
+                                                                if line.read == "1"
+                                                                    meta.tick.draw_text.color: #34B7F1
+                                                                else if line.read == "failed"
+                                                                    meta.tick.draw_text.color: #D84315
+                                                                else
+                                                                    meta.tick.draw_text.color: #7A8B9C
+                                                            }
                                                         else if line.action != ""
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -780,7 +819,6 @@ script_mod! {
                                                                     on_click: ||{
                                                                         mod.state.play_path = line.path
                                                                         mod.state.play_action = line.action
-                                                                        mod.state.play_voice_mid = line.voice_mid
                                                                         mod.state.play_gen = mod.state.play_gen + 1
                                                                     }
                                                                 }
@@ -1012,6 +1050,15 @@ script_mod! {
                                                                     }
                                                                 }
                                                             }
+                                                        else if line.action == "voice"
+                                                            VoiceBubble{
+                                                                draw_bg.color: #FFFFFF
+                                                                bar.path: line.path
+                                                                bar.message_id: line.voice_mid
+                                                                bar.duration_ms: line.voice_ms
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: false
+                                                            }
                                                         else if line.action != ""
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -1031,7 +1078,6 @@ script_mod! {
                                                                     on_click: ||{
                                                                         mod.state.play_path = line.path
                                                                         mod.state.play_action = line.action
-                                                                        mod.state.play_voice_mid = line.voice_mid
                                                                         mod.state.play_gen = mod.state.play_gen + 1
                                                                     }
                                                                 }
@@ -1184,6 +1230,7 @@ script_mod! {
                                                 for i, face in state.message_faces {
                                                     if face.mine == "1"
                                                         IconBtn{
+                                                            width: 40
                                                             text: face.text
                                                             draw_text.text_style.font_size: 20
                                                             draw_bg.color: #BFD9FF
@@ -1194,6 +1241,7 @@ script_mod! {
                                                         }
                                                     else
                                                         IconBtn{
+                                                            width: 40
                                                             text: face.text
                                                             draw_text.text_style.font_size: 20
                                                             on_click: ||{
@@ -1201,6 +1249,14 @@ script_mod! {
                                                                 mod.state.option_gen = mod.state.option_gen + 1
                                                             }
                                                         }
+                                                }
+                                                IconBtn{
+                                                    width: 40
+                                                    text: "\u{2b}"
+                                                    on_click: ||{
+                                                        mod.state.option = "more_faces"
+                                                        mod.state.option_gen = mod.state.option_gen + 1
+                                                    }
                                                 }
                                             } }
                                             for i, row in state.message_options {
@@ -1226,6 +1282,22 @@ script_mod! {
                                                     }
                                             }
                                         }
+                                    }
+                                }
+                                // Every emoji, in the place of the options (`emoji_grid.rs`).
+                                emoji_panel := SolidView{
+                                    visible: false
+                                    show_bg: true
+                                    draw_bg.color: #FFFFFF
+                                    width: Fill
+                                    height: Fit
+                                    flow: Down
+                                    padding: Inset{left: 8. right: 8. top: 6. bottom: 0.}
+                                    emoji_kinds := mod.widgets.EmojiGrid{ kinds: true }
+                                    emoji_scroll := VScroll{
+                                        height: Fit{max: FitBound.Rel{base: Base.Unused, factor: 0.6}}
+                                        padding: Inset{left: 0. right: 0. top: 4. bottom: 8.}
+                                        emoji_grid := mod.widgets.EmojiGrid{}
                                     }
                                 }
                                 // In the place of the composer while only this chat may be seen.

@@ -96,7 +96,6 @@ waiting_for_biometrics	ජෛවමිතික තහවුරුව සඳහ�
 locked_hint	කතාබහ පෙන්වීමට ඔබේ මුරපදය ඇතුළත් කරන්න. ජාලය සම්බන්ධව පවතී.
 
 # ——— Hub, chats and contacts ———
-search_contacts	සම්බන්ධතා සොයන්න…
 no_chats_yet	තවම කතාබහ නැත
 no_chats_body	1:1 කතාබහක් ආරම්භ කිරීමට QR එකක් ස්කෑන් කරන්න හෝ ආරාධනාවක් අලවන්න.
 no_matches	ගැළපීම් නැත
@@ -124,8 +123,6 @@ file_paused	විරාම කර ඇත
 pause	විරාම කරන්න
 resume	දිගටම කරගෙන යන්න
 cancel	අවලංගු කරන්න
-playing	වාදනය වෙමින්
-voice_note_progress	හඬ සටහන  {elapsed} / {total}
 release_to_send	{time} · යැවීමට අතහරින්න
 unmute	හඬ සක්‍රිය කරන්න
 send_a_file	ගොනුවක් යවන්න
@@ -491,3 +488,9 @@ live_talk	කතා කිරීමට ඔබාගෙන සිටින්න
 live_speaks	{name} කතා කරයි
 live_declined	{name}ට දැන් Live විය නොහැක.
 msg_live_hidden	ඔබේ ලිපිනය සඟවා ඇති විට Live කළ නොහැක.
+search_chats	සොයන්න…
+mute_messages	පණිවිඩ නිහඬ කරන්න
+unmute_messages	පණිවිඩවල හඬ සක්‍රිය කරන්න
+mute_hours	පැය 8කට
+mute_week	සති 1කට
+mute_always	සැමවිටම

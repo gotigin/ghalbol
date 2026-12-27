@@ -661,3 +661,66 @@ pub fn start_attachment_fetch(peer: String, offer_id: String) -> bool {
 pub fn take_attachment_fetch() -> Option<AttachmentFetchJob> {
     lock_slot(attach_fetch_slot()).result.take()
 }
+
+// --- Search in the messages -------------------------------------------------
+
+struct SearchSlot {
+    busy: bool,
+    /// The newest words looked for; a search that runs is not waited for by the ones in between.
+    wanted: Option<(String, String, usize)>,
+    /// Counted up when nobody wants the results any more.
+    round: u64,
+    result: Option<(String, Vec<host::FoundMessage>)>,
+}
+
+fn search_slot() -> &'static Mutex<SearchSlot> {
+    static S: OnceLock<Mutex<SearchSlot>> = OnceLock::new();
+    S.get_or_init(|| Mutex::new(SearchSlot { busy: false, wanted: None, round: 0, result: None }))
+}
+
+/// Look for `words` in all messages; the chats are read and opened off the UI thread.
+pub fn start_search(namespace: String, words: String, limit: usize) {
+    {
+        let mut s = lock_slot(search_slot());
+        s.wanted = Some((namespace, words, limit));
+        if s.busy {
+            return;
+        }
+        s.busy = true;
+    }
+    let started = std::thread::Builder::new().name("ghalbol-search".into()).spawn(|| {
+        loop {
+            let (round, (namespace, words, limit)) = {
+                let mut s = lock_slot(search_slot());
+                let Some(wanted) = s.wanted.take() else {
+                    s.busy = false;
+                    return;
+                };
+                (s.round, wanted)
+            };
+            let found = host::search_messages(&namespace, &words, limit).unwrap_or_default();
+            {
+                let mut s = lock_slot(search_slot());
+                if s.round == round {
+                    s.result = Some((words, found));
+                }
+            }
+            wake_ui();
+        }
+    });
+    if started.is_err() {
+        lock_slot(search_slot()).busy = false;
+    }
+}
+
+/// The words and what was found for them.
+pub fn take_search() -> Option<(String, Vec<host::FoundMessage>)> {
+    lock_slot(search_slot()).result.take()
+}
+
+pub fn forget_search() {
+    let mut s = lock_slot(search_slot());
+    s.wanted = None;
+    s.result = None;
+    s.round += 1;
+}

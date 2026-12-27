@@ -35,6 +35,7 @@ mod linux {
                 sound: Some("phone-incoming-call"),
                 category: "call.incoming",
                 click: Click::Call,
+                reply: None,
             },
         );
     }

@@ -239,3 +239,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - `file_waiting`, `file_no_direct`, `file_paused`, `pause`, `resume`, `cancel` were added together on 2026-12-24 and have had no native review. Check first that `resume` reads as "continue the transfer" and `cancel` as "give it up", not as "close this menu".
 ### Battery saving — all packs
 - `background_title`, `background_limited`, `background_maker`, `background_free`, `background_open` were added together on 2026-12-25 and have had no native review. Check first that "use the battery without limits" matches the words of Android's own battery page in that language ("Unrestricted"), and that "run in the background" is understood.
+### Search and muted chats — all packs
+- `search_chats`, `mute_messages`, `unmute_messages`, `mute_hours`, `mute_week`, `mute_always` were added together on 2026-12-27 and have had no native review. Check first that "mute" is about the sound of notices, not the microphone (`mute` is the microphone in a call), and that `mute_always` reads as "until I change it". lep keeps English words for the times; brx, grt, kha, sat, trp and mni need review most.

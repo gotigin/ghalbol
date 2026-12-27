@@ -34,6 +34,8 @@ pub(crate) struct Notice {
     pub sound: Option<&'static str>,
     pub category: &'static str,
     pub click: Click,
+    /// Name of the field to answer in, where the desktop has one.
+    pub reply: Option<String>,
 }
 
 enum Job {
@@ -164,6 +166,11 @@ fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> 
         hints.insert("sound-name", Value::from(sound));
     }
     let open = crate::i18n::tc("notify_open_app");
+    let mut actions = vec!["default", open.as_str()];
+    if let Some(reply) = notice.reply.as_deref().filter(|_| has_reply_field(connection)) {
+        actions.extend(["inline-reply", reply]);
+        hints.insert("x-kde-reply-placeholder-text", Value::from(reply));
+    }
     let icon = crate::linux_desktop_launch::icon_file();
     let reply = connection.call_method(
         Some(SERVER),
@@ -176,7 +183,7 @@ fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> 
             icon,
             title,
             body,
-            vec!["default", open.as_str()],
+            actions,
             hints,
             -1i32,
         ),
@@ -184,6 +191,14 @@ fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> 
     let id: u32 = reply.body().deserialize()?;
     lock(slots).insert(slot.to_string(), Shown { id, count, click: notice.click.clone() });
     Ok(())
+}
+
+/// KDE has a field in the notice itself; others would show a button that does nothing.
+fn has_reply_field(connection: &Connection) -> bool {
+    let answer = connection.call_method(Some(SERVER), PATH, Some(SERVER), "GetCapabilities", &());
+    answer
+        .and_then(|a| a.body().deserialize::<Vec<String>>())
+        .is_ok_and(|all| all.iter().any(|c| c == "inline-reply"))
 }
 
 fn title(title: &str, count: u32) -> String {
@@ -216,6 +231,15 @@ fn listen(signals: MessageIterator, slots: &Slots) {
                 if let Some(click) = click {
                     let token = token.take().filter(|(of, _)| *of == id).map(|(_, token)| token);
                     clicked(click, token.unwrap_or_default());
+                }
+            }
+            "NotificationReplied" => {
+                let Ok((id, text)) = message.body().deserialize::<(u32, String)>() else {
+                    continue;
+                };
+                let click = lock(slots).values().find(|s| s.id == id).map(|s| s.click.clone());
+                if let Some(Click::Chat(peer)) = click {
+                    crate::message_notify::reply_from_notice(&peer, &text);
                 }
             }
             "NotificationClosed" => {
@@ -251,6 +275,7 @@ mod tests {
             sound: None,
             category: "call.incoming",
             click: Click::Call,
+            reply: None,
         };
         assert!(!send(Job::Show("call".into(), notice)));
     }

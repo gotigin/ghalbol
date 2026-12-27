@@ -96,7 +96,6 @@ waiting_for_biometrics	बायोमेट्रिक री उडीक…
 locked_hint	चैट देखबा सारू थारो पासवर्ड भरो। नेटवर्क जुड़ियोड़ो रैवै है।
 
 # ——— Hub, chats and contacts ———
-search_contacts	संपर्क सोधो…
 no_chats_yet	हाल तांई कोई चैट कोनी
 no_chats_body	1:1 चैट सरू करबा सारू QR स्कैन करो या न्यूतो चिपकाओ।
 no_matches	कीं कोनी मिल्यो
@@ -124,8 +123,6 @@ file_paused	रुक्योड़ो
 pause	रोको
 resume	चालू राखो
 cancel	रद्द करो
-playing	चाल रियो है
-voice_note_progress	वॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · भेजबा सारू छोड़ो
 unmute	आवाज चालू
 send_a_file	फाइल भेजो
@@ -491,3 +488,9 @@ live_talk	बोलण सारू दबायां राखो
 live_speaks	{name} बोल रिया है
 live_declined	{name} अबार Live कोनी हो सकै।
 msg_live_hidden	पतो लुक्योड़ो हुवै जद Live कोनी हो सकै।
+search_chats	सोधो…
+mute_messages	संदेसां री आवाज बंद करो
+unmute_messages	संदेसां री आवाज चालू करो
+mute_hours	8 घंटा सारू
+mute_week	1 हफ्ता सारू
+mute_always	हमेसा

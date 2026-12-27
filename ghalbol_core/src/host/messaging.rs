@@ -196,10 +196,10 @@ fn format_bytes(n: u64) -> String {
     }
 }
 
-/// Extend TTL for a still-queued mailbox message (default +7 days).
+/// Extend TTL for a still-queued mailbox message (to 30 days from now, the most the server keeps one).
 pub fn extend_mailbox_ttl(message_id: &str) -> Result<(), String> {
     let mid = require_delivery_message_id(message_id)?;
-    let v = crate::delivery_runtime::delivery_extend_ttl(&mid, 7 * 24 * 3600);
+    let v = crate::delivery_runtime::delivery_extend_ttl(&mid, 30 * 24 * 3600);
     if v.get("ok").and_then(|x| x.as_bool()) == Some(true) {
         Ok(())
     } else {
@@ -477,10 +477,15 @@ pub struct ChatLine {
     pub question: Option<Question>,
 }
 
+pub use crate::dm_transcript_store::{NewestLine, WindowEnd};
+
 pub struct TranscriptPage {
     pub lines: Vec<ChatLine>,
     pub pinned: Option<Quote>,
     pub has_more: bool,
+    /// The window ends before the newest message.
+    pub has_newer: bool,
+    pub newest: Option<NewestLine>,
 }
 
 /// Monotonic in-memory revision of the peer's transcript (bumped on every store
@@ -493,9 +498,6 @@ pub fn transcript_revision(app_namespace: &str, peer_public_key_hex: &str) -> u6
     };
     crate::dm_transcript_store::thread_revision_for_keys(app_namespace, &[peer])
 }
-
-/// UI page size ceiling — larger requests still work but are clamped for responsiveness.
-const MAX_TRANSCRIPT_PAGE: usize = 500;
 
 fn text_of(raw: &Value, key: &str) -> String {
     raw.get(key).and_then(|x| x.as_str()).unwrap_or("").to_string()
@@ -539,11 +541,22 @@ pub fn load_transcript(
     peer_public_key_hex: &str,
     limit: usize,
 ) -> Result<TranscriptPage, String> {
+    load_transcript_until(app_namespace, peer_public_key_hex, limit, None)
+}
+
+/// A window of `limit` messages that may end before the newest one.
+pub fn load_transcript_until(
+    app_namespace: &str,
+    peer_public_key_hex: &str,
+    limit: usize,
+    end: Option<&WindowEnd>,
+) -> Result<TranscriptPage, String> {
     let peer = require_contact_pk(peer_public_key_hex)?;
     let cfg = json!({
         "app_namespace": app_namespace,
         "conversation_keys": [peer],
-        "limit": limit.clamp(1, MAX_TRANSCRIPT_PAGE),
+        "limit": limit.max(1),
+        "window_end": end.map(|e| json!({ "message_id": e.message_id, "newer": e.newer })),
     });
     let v = p2p_runtime::p2p_transcript_load_merged(&cfg);
     if v.get("ok").and_then(|x| x.as_bool()) == Some(false) {
@@ -563,6 +576,11 @@ pub fn load_transcript(
     let transfers = file_standings(app_namespace);
     Ok(TranscriptPage {
         has_more,
+        has_newer: v.get("has_newer").and_then(|x| x.as_bool()).unwrap_or(false),
+        newest: v.get("newest").filter(|n| n.is_object()).map(|n| NewestLine {
+            message_id: text_of(n, "message_id"),
+            outgoing: n.get("outgoing").and_then(|x| x.as_bool()).unwrap_or(false),
+        }),
         pinned,
         lines: lines
             .into_iter()
@@ -824,6 +842,25 @@ pub fn voice_line(duration_ms: u32) -> String {
 /// Active voice-note playback `(path, elapsed_ms, duration_ms)`, if any.
 pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()
+}
+
+/// How much of this voice note is behind, 0 to 1, and whether it plays now.
+pub fn voice_play_place(path: &str) -> (f32, bool) {
+    crate::voice_note::voice_play_place(path)
+}
+
+/// Go to this place in a voice note, 0 to 1.
+pub fn voice_play_seek(path: &str, part: f32) {
+    crate::voice_note::voice_play_seek(path, part);
+}
+
+/// How fast voice notes play, in percent.
+pub fn voice_speed() -> u32 {
+    crate::voice_note::voice_speed()
+}
+
+pub fn voice_speed_next() -> u32 {
+    crate::voice_note::voice_speed_next()
 }
 
 pub fn stop_voice_play() {

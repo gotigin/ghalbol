@@ -96,7 +96,6 @@ waiting_for_biometrics	Biometriya kutilmoqda…
 locked_hint	Chatlarni koʻrsatish uchun parolingizni kiriting. Tarmoq ulangan holda qoladi.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Kontaktlardan qidirish…
 no_chats_yet	Hali chatlar yoʻq
 no_chats_body	1:1 chatni boshlash uchun QR skanerlang yoki taklifni qoʻying.
 no_matches	Mos kelmadi
@@ -124,8 +123,6 @@ file_paused	To‘xtatib turilgan
 pause	To‘xtatib turish
 resume	Davom etish
 cancel	Bekor qilish
-playing	Ijro etilmoqda
-voice_note_progress	Ovozli xabar  {elapsed} / {total}
 release_to_send	{time} · yuborish uchun barmogʻingizni qoʻyib yuboring
 unmute	Ovozni yoqish
 send_a_file	Fayl yuborish
@@ -491,3 +488,9 @@ live_talk	Gapirish uchun bosib turing
 live_speaks	{name} gapirmoqda
 live_declined	{name} hozir Live’ni yoqa olmaydi.
 msg_live_hidden	Manzilingiz yashirilgan paytda Live mumkin emas.
+search_chats	Qidirish…
+mute_messages	Xabarlar ovozini oʻchirish
+unmute_messages	Xabarlar ovozini yoqish
+mute_hours	8 soatga
+mute_week	1 haftaga
+mute_always	Doim

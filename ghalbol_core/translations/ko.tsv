@@ -96,7 +96,6 @@ waiting_for_biometrics	생체 인증 대기 중…
 locked_hint	채팅을 보려면 비밀번호를 입력하세요. 네트워크 연결은 유지됩니다.
 
 # ——— Hub, chats and contacts ———
-search_contacts	연락처 검색…
 no_chats_yet	아직 채팅이 없습니다
 no_chats_body	QR을 스캔하거나 초대를 붙여넣어 1:1 채팅을 시작하세요.
 no_matches	일치하는 항목 없음
@@ -124,8 +123,6 @@ file_paused	일시중지됨
 pause	일시중지
 resume	계속
 cancel	취소
-playing	재생 중
-voice_note_progress	음성 메시지  {elapsed} / {total}
 release_to_send	{time} · 손을 떼면 전송
 unmute	음소거 해제
 send_a_file	파일 보내기
@@ -491,3 +488,9 @@ live_talk	누르고 말하기
 live_speaks	{name} 님이 말하는 중
 live_declined	{name} 님은 지금 Live를 할 수 없습니다.
 msg_live_hidden	주소를 숨기는 동안에는 Live를 사용할 수 없습니다.
+search_chats	검색…
+mute_messages	메시지 알림 끄기
+unmute_messages	메시지 알림 켜기
+mute_hours	8시간 동안
+mute_week	1주일 동안
+mute_always	항상

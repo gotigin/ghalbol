@@ -130,7 +130,27 @@ pub struct TranscriptThreadView {
     pub pinned: Option<Quote>,
     /// True when older lines exist before the returned window (paginated load only).
     pub has_more: bool,
+    /// True when newer lines exist after the returned window.
+    pub has_newer: bool,
+    /// The newest line of the whole chat, also when the window ends before it.
+    pub newest: Option<NewestLine>,
 }
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NewestLine {
+    pub message_id: String,
+    pub outgoing: bool,
+}
+
+/// Where a window ends that does not end at the newest line: so many lines after this message.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WindowEnd {
+    pub message_id: String,
+    pub newer: usize,
+}
+
+/// Most messages a window gets at once: a chat is drawn whole, so a longer page would be slow.
+const MAX_PAGE: usize = 500;
 
 /// Paginated thread view: when [limit] is `Some(n)`, returns at most the newest `n`
 /// lines and sets `has_more` if older lines exist. `None` returns the full thread
@@ -145,12 +165,35 @@ pub fn thread_view_limited(
     match_inbound_from_peer_id: Option<&str>,
     limit: Option<usize>,
 ) -> Result<TranscriptThreadView, TranscriptStoreError> {
+    thread_view_until(app_namespace, conversation_keys, match_inbound_from_peer_id, limit, None)
+}
+
+/// Like [`thread_view_limited`], with a window that may end earlier. A message that is not in the
+/// chat leaves the window at the newest line.
+pub fn thread_view_until(
+    app_namespace: &str,
+    conversation_keys: &[String],
+    match_inbound_from_peer_id: Option<&str>,
+    limit: Option<usize>,
+    end: Option<&WindowEnd>,
+) -> Result<TranscriptThreadView, TranscriptStoreError> {
     let Shown { lines: mut all, pinned } =
         shown(load_merged(app_namespace, conversation_keys, match_inbound_from_peer_id)?);
     let revision = thread_revision_for_keys(app_namespace, conversation_keys);
+    let newest = all.last().map(|l| NewestLine {
+        message_id: l.line.message_id.clone().unwrap_or_default(),
+        outgoing: l.line.outgoing,
+    });
+    let count = all.len();
+    if let Some(end) = end
+        && let Some(at) = all.iter().position(|l| l.line.message_id.as_deref() == Some(&end.message_id))
+    {
+        all.truncate(at.saturating_add(1).saturating_add(end.newer));
+    }
+    let has_newer = all.len() < count;
     let (lines, has_more) = match limit {
         Some(n) => {
-            let n = n.clamp(1, 500);
+            let n = n.clamp(1, MAX_PAGE);
             if n < all.len() {
                 let start = all.len() - n;
                 (all.split_off(start), true)
@@ -165,6 +208,8 @@ pub fn thread_view_limited(
         lines,
         pinned,
         has_more,
+        has_newer,
+        newest,
     })
 }
 
@@ -2209,6 +2254,19 @@ mod tests {
         let none = thread_view_limited(ns, &[pk.to_string()], None, None).unwrap();
         assert_eq!(none.lines.len(), 5);
         assert!(!none.has_more);
+        assert!(!none.has_newer);
+        // A window around an older message.
+        let around = |id: &str, newer| {
+            let end = WindowEnd { message_id: id.into(), newer };
+            let page = thread_view_until(ns, &[pk.to_string()], None, Some(2), Some(&end)).unwrap();
+            assert_eq!(page.newest.as_ref().map(|n| n.message_id.as_str()), Some("mid4"));
+            let texts: Vec<_> = page.lines.iter().map(|l| l.line.text.clone()).collect();
+            (texts.join(" "), page.has_more, page.has_newer)
+        };
+        assert_eq!(around("mid1", 1), ("m1 m2".into(), true, true));
+        assert_eq!(around("mid0", 0), ("m0".into(), false, true));
+        assert_eq!(around("mid3", 7), ("m3 m4".into(), true, false));
+        assert_eq!(around("gone", 0), ("m3 m4".into(), true, false));
     }
 
     #[test]

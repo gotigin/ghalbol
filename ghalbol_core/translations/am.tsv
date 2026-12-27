@@ -96,7 +96,6 @@ waiting_for_biometrics	ባዮሜትሪክን በመጠበቅ ላይ…
 locked_hint	ውይይቶችን ለማሳየት የይለፍ ቃልዎን ያስገቡ። አውታረ መረቡ እንደተገናኘ ይቆያል።
 
 # ——— Hub, chats and contacts ———
-search_contacts	እውቂያዎችን ፈልግ…
 no_chats_yet	እስካሁን ውይይት የለም
 no_chats_body	የ1:1 ውይይት ለመጀመር QR ይቃኙ ወይም ግብዣ ይለጥፉ።
 no_matches	ምንም የሚዛመድ የለም
@@ -124,8 +123,6 @@ file_paused	ቆሟል
 pause	ለጊዜው አቁም
 resume	ቀጥል
 cancel	ሰርዝ
-playing	በመጫወት ላይ
-voice_note_progress	የድምፅ መልዕክት  {elapsed} / {total}
 release_to_send	{time} · ለመላክ ይልቀቁ
 unmute	ድምፅ አብራ
 send_a_file	ፋይል ላክ
@@ -491,3 +488,9 @@ live_talk	ለመናገር ተጭነው ይያዙ
 live_speaks	{name} እየተናገረ ነው
 live_declined	{name} አሁን Live መሆን አይችልም።
 msg_live_hidden	አድራሻዎ ተደብቆ እያለ Live አይቻልም።
+search_chats	ፈልግ…
+mute_messages	የመልዕክት ድምፅ አጥፋ
+unmute_messages	የመልዕክት ድምፅ አብራ
+mute_hours	ለ8 ሰዓታት
+mute_week	ለ1 ሳምንት
+mute_always	ሁልጊዜ

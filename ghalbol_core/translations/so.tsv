@@ -96,7 +96,6 @@ waiting_for_biometrics	Waxaa la sugayaa farta ama wejiga…
 locked_hint	Qor erayga sirta si aad u aragto sheekooyinka. Shabakaddu way sii xidhnaanaysaa.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Raadi xiriirada…
 no_chats_yet	Weli sheeko ma jirto
 no_chats_body	Iska sawir QR ama ku dheji casuumad si aad u bilowdo sheeko 1:1 ah.
 no_matches	Wax u dhigma lama helin
@@ -124,8 +123,6 @@ file_paused	Waa la hakiyay
 pause	Haki
 resume	Sii wad
 cancel	Jooji
-playing	Waa shidan yahay
-voice_note_progress	Fariin cod  {elapsed} / {total}
 release_to_send	{time} · sii daa si aad u dirto
 unmute	Ka qaad aamusnaanta
 send_a_file	Dir fayl
@@ -491,3 +488,9 @@ live_talk	Hay si aad u hadasho
 live_speaks	{name} ayaa hadlaya
 live_declined	{name} hadda ma geli karo Live.
 msg_live_hidden	Live suurtagal ma aha inta cinwaankaagu qarsoon yahay.
+search_chats	Raadi…
+mute_messages	Aamusi fariimaha
+unmute_messages	Ka qaad aamusnaanta fariimaha
+mute_hours	8 saacadood
+mute_week	1 toddobaad
+mute_always	Had iyo jeer

@@ -96,7 +96,6 @@ waiting_for_biometrics	ממתין לזיהוי ביומטרי…
 locked_hint	הזינו את הסיסמה כדי להציג את הצ׳אטים. החיבור לרשת נשאר פעיל.
 
 # ——— Hub, chats and contacts ———
-search_contacts	חיפוש אנשי קשר…
 no_chats_yet	עדיין אין צ׳אטים
 no_chats_body	סרקו QR או הדביקו הזמנה כדי להתחיל צ׳אט 1:1.
 no_matches	אין תוצאות
@@ -124,8 +123,6 @@ file_paused	מושהה
 pause	השהיה
 resume	המשך
 cancel	ביטול
-playing	מתנגן
-voice_note_progress	הודעה קולית  {elapsed} / {total}
 release_to_send	{time} · שחררו כדי לשלוח
 unmute	בטל השתקה
 send_a_file	שליחת קובץ
@@ -491,3 +488,9 @@ live_talk	החזיקו כדי לדבר
 live_speaks	הדיבור כעת של {name}
 live_declined	אי אפשר להפעיל Live עם {name} כרגע.
 msg_live_hidden	Live אינו אפשרי כשהכתובת שלכם מוסתרת.
+search_chats	חיפוש…
+mute_messages	השתקת הודעות
+unmute_messages	ביטול השתקת הודעות
+mute_hours	ל-8 שעות
+mute_week	לשבוע אחד
+mute_always	תמיד

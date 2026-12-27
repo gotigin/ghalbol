@@ -88,7 +88,6 @@ still_unlocking	Joprojām atbloķē…
 unlocking	Atbloķē…
 waiting_for_biometrics	Gaida biometriju…
 locked_hint	Ievadiet paroli, lai parādītu tērzēšanas. Tīkla savienojums saglabājas.
-search_contacts	Meklēt kontaktus…
 no_chats_yet	Vēl nav tērzēšanu
 no_chats_body	Noskenējiet QR vai ielīmējiet uzaicinājumu, lai sāktu 1:1 tērzēšanu.
 no_matches	Nav atbilstību
@@ -116,8 +115,6 @@ file_paused	Pauzēts
 pause	Pauzēt
 resume	Turpināt
 cancel	Atcelt
-playing	Atskaņo
-voice_note_progress	Balss ziņa  {elapsed} / {total}
 release_to_send	{time} · atlaidiet, lai nosūtītu
 unmute	Ieslēgt skaņu
 send_a_file	Sūtīt failu
@@ -469,3 +466,9 @@ live_talk	Turiet, lai runātu
 live_speaks	{name} runā
 live_declined	{name} tagad nevar ieslēgt Live.
 msg_live_hidden	Live nav iespējams, kamēr jūsu adrese ir paslēpta.
+search_chats	Meklēt…
+mute_messages	Izslēgt ziņu skaņu
+unmute_messages	Ieslēgt ziņu skaņu
+mute_hours	Uz 8 stundām
+mute_week	Uz 1 nedēļu
+mute_always	Vienmēr

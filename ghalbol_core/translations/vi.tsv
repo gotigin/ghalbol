@@ -96,7 +96,6 @@ waiting_for_biometrics	Đang chờ sinh trắc học…
 locked_hint	Nhập mật khẩu để xem các cuộc trò chuyện. Mạng vẫn được kết nối.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Tìm liên hệ…
 no_chats_yet	Chưa có cuộc trò chuyện
 no_chats_body	Quét mã QR hoặc dán lời mời để bắt đầu trò chuyện 1:1.
 no_matches	Không có kết quả
@@ -124,8 +123,6 @@ file_paused	Đã tạm dừng
 pause	Tạm dừng
 resume	Tiếp tục
 cancel	Hủy
-playing	Đang phát
-voice_note_progress	Tin nhắn thoại  {elapsed} / {total}
 release_to_send	{time} · thả ra để gửi
 unmute	Bật tiếng
 send_a_file	Gửi tệp
@@ -491,3 +488,9 @@ live_talk	Giữ để nói
 live_speaks	{name} đang nói
 live_declined	{name} không thể vào Live lúc này.
 msg_live_hidden	Không thể dùng Live khi địa chỉ của bạn đang ẩn.
+search_chats	Tìm kiếm…
+mute_messages	Tắt thông báo tin nhắn
+unmute_messages	Bật thông báo tin nhắn
+mute_hours	Trong 8 giờ
+mute_week	Trong 1 tuần
+mute_always	Luôn luôn

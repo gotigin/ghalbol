@@ -88,7 +88,6 @@ still_unlocking	Avataan yhä…
 unlocking	Avataan…
 waiting_for_biometrics	Odotetaan biometriikkaa…
 locked_hint	Näytä keskustelut antamalla salasana. Verkkoyhteys pysyy päällä.
-search_contacts	Hae yhteystietoja…
 no_chats_yet	Ei vielä keskusteluja
 no_chats_body	Aloita 1:1-keskustelu skannaamalla QR tai liittämällä kutsu.
 no_matches	Ei tuloksia
@@ -116,8 +115,6 @@ file_paused	Keskeytetty
 pause	Keskeytä
 resume	Jatka
 cancel	Peruuta
-playing	Toistetaan
-voice_note_progress	Ääniviesti  {elapsed} / {total}
 release_to_send	{time} · lähetä vapauttamalla
 unmute	Poista mykistys
 send_a_file	Lähetä tiedosto
@@ -469,3 +466,9 @@ live_talk	Puhu pitämällä painettuna
 live_speaks	{name} puhuu
 live_declined	{name} ei voi nyt aloittaa Liveä.
 msg_live_hidden	Live ei ole mahdollinen, kun osoitteesi on piilotettu.
+search_chats	Hae…
+mute_messages	Mykistä viestit
+unmute_messages	Poista viestien mykistys
+mute_hours	8 tunniksi
+mute_week	1 viikoksi
+mute_always	Aina

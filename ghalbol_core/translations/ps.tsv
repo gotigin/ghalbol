@@ -96,7 +96,6 @@ waiting_for_biometrics	د ګوتې نښې یا مخ په تمه…
 locked_hint	د چیټونو د لیدو لپاره خپل پټنوم ولیکئ. شبکه نښلول شوې پاتې کېږي.
 
 # ——— Hub, chats and contacts ———
-search_contacts	اړیکې ولټوئ…
 no_chats_yet	تر اوسه هېڅ چیټ نشته
 no_chats_body	د 1:1 چیټ د پیلولو لپاره QR سکین کړئ یا بلنه پېست کړئ.
 no_matches	هېڅ ونه موندل شو
@@ -124,8 +123,6 @@ file_paused	درول شوی
 pause	ودروئ
 resume	دوام ورکړئ
 cancel	لغوه کړئ
-playing	غږېږي
-voice_note_progress	غږیز پیغام  {elapsed} / {total}
 release_to_send	{time} · د لېږلو لپاره یې پرېږدئ
 unmute	غږ خلاص کړئ
 send_a_file	فایل ولېږئ
@@ -491,3 +488,9 @@ live_talk	د خبرو لپاره یې کېکاږلې ونیسئ
 live_speaks	{name} خبرې کوي
 live_declined	{name} اوس Live نشي چالانولی.
 msg_live_hidden	تر څو چې ستاسو پته پټه وي، Live ممکن نه دی.
+search_chats	ولټوئ…
+mute_messages	پیغامونه غلي کړئ
+unmute_messages	د پیغامونو غږ خلاص کړئ
+mute_hours	د 8 ساعتونو لپاره
+mute_week	د 1 اوونۍ لپاره
+mute_always	تل

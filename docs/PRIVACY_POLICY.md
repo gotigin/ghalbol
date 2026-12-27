@@ -1,6 +1,6 @@
 # Ghal Bol — Privacy Policy
 
-**Last updated:** 25 December 2026
+**Last updated:** 27 December 2026
 
 | | |
 | --- | --- |
@@ -80,7 +80,7 @@ A copy holds your identity, your contacts and your settings. It also holds your 
 When you send a **chat message**:
 
 1. Your device encrypts the payload with keys derived from your identity and the recipient’s.
-2. Opaque ciphertext is uploaded to the **Ghal Bol delivery server** (temporary mailbox). The server cannot decrypt it.
+2. Opaque ciphertext is uploaded to the **Ghal Bol delivery server** (temporary mailbox), where it waits for the recipient for up to 30 days. The server cannot decrypt it.
 3. The recipient downloads, decrypts locally, and sends delivery/read signals through the same mailbox path.
 
 **Signatures:** Each message you send carries your digital signature. It is stored with the message on your device and on the recipient's device, inside the encrypted part, so our servers don't see it. It lets the recipient be sure the message is from you, and it could also let them prove to others what you wrote. Deleting a message for everyone also asks the recipient's app to erase its signature.
@@ -146,7 +146,7 @@ Invites (e.g. `https://ghalbol.com/connect/<public_key_hex>` or `ghalbol://conne
 
 ## Android background processing
 
-On Android, a background service keeps the app connected from unlock until you log out, so that messages and calls arrive while you use other apps or after you swipe the app away. A quiet notice shows that it is on. During a call it also keeps the microphone on when you switch to another app, until the call ends. Incoming calls, new messages and a locked keystore post notifications. A new-message notification shows the contact's name and only "New message", "Voice message" or "File" — never the message text. After a phone restart or an app update, `GhalbolBootReceiver` posts a notification saying Ghal Bol is off until you open and unlock it (it cannot open the app by itself on Android 10+); the notification holds no contact or message data. OEM battery limits may still delay mail until the process is running. Android's backup gets nothing from the app except the encrypted copy described under "Copies of your account", and only if you chose it.
+On Android, a background service keeps the app connected from unlock until you log out, so that messages and calls arrive while you use other apps or after you swipe the app away. A quiet notice shows that it is on. During a call it also keeps the microphone on when you switch to another app, until the call ends. Incoming calls, new messages and a locked keystore post notifications. A new-message notification shows the contact's name and only "New message", "Voice message" or "File" — never the message text. You can answer from it; what you type there passes through Android's notification system to the app, which then encrypts and sends it. After a phone restart or an app update, `GhalbolBootReceiver` posts a notification saying Ghal Bol is off until you open and unlock it (it cannot open the app by itself on Android 10+); the notification holds no contact or message data. OEM battery limits may still delay mail until the process is running. Android's backup gets nothing from the app except the encrypted copy described under "Copies of your account", and only if you chose it.
 
 ---
 
@@ -177,7 +177,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | Service | Role | Data involved |
 |---------|------|----------------|
 | **Ghal Bol coordination server** | Presence, endpoint lookup, WAN call byte bridge | Public key, endpoints, heartbeats; opaque bridged call bytes (not decrypted) |
-| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL, deleted 30 days after delivery or expiry |
+| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery, at most 30 days; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a Ghal Bol host failed | Whether general HTTPS works; not used for ads |

@@ -96,7 +96,6 @@ waiting_for_biometrics	Miandry ny dian-tanana na tarehy…
 locked_hint	Ampidiro ny teny miafinao hahitana ny resaka. Mijanona mifandray ihany ny tambajotra.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Hikaroka mpifandray…
 no_chats_yet	Mbola tsy misy resaka
 no_chats_body	Skaneo QR na apetaho fanasana hanombohana resaka 1:1.
 no_matches	Tsy misy mifanaraka
@@ -124,8 +123,6 @@ file_paused	Naato
 pause	Ato
 resume	Tohizo
 cancel	Foano
-playing	Mandeha
-voice_note_progress	Hafatra am-peo  {elapsed} / {total}
 release_to_send	{time} · avelao handefasana
 unmute	Avereno ny feo
 send_a_file	Handefa rakitra
@@ -491,3 +488,9 @@ live_talk	Tsindrio tsy avela mba hitenenana
 live_speaks	Miteny i {name}
 live_declined	Tsy afaka mandeha Live i {name} izao.
 msg_live_hidden	Tsy azo atao ny Live raha mbola miafina ny adiresinao.
+search_chats	Hikaroka…
+mute_messages	Ampangino ny hafatra
+unmute_messages	Avereno ny feon'ny hafatra
+mute_hours	Mandritra ny 8 ora
+mute_week	Mandritra ny 1 herinandro
+mute_always	Foana

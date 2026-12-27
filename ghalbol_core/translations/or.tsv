@@ -88,7 +88,6 @@ still_unlocking	ଏବେ ବି ଅନଲକ୍ ହେଉଛି…
 unlocking	ଅନଲକ୍ ହେଉଛି…
 waiting_for_biometrics	ବାୟୋମେଟ୍ରିକ୍ ପାଇଁ ଅପେକ୍ଷା…
 locked_hint	ଚାଟ୍ ଦେଖିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ। ନେଟୱାର୍କ ସଂଯୁକ୍ତ ରହେ।
-search_contacts	ଯୋଗାଯୋଗ ଖୋଜନ୍ତୁ…
 no_chats_yet	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଚାଟ୍ ନାହିଁ
 no_chats_body	1:1 ଚାଟ୍ ଆରମ୍ଭ କରିବାକୁ QR ସ୍କାନ୍ କରନ୍ତୁ କିମ୍ବା ନିମନ୍ତ୍ରଣ ପେଷ୍ଟ କରନ୍ତୁ।
 no_matches	କିଛି ମିଳିଲା ନାହିଁ
@@ -116,8 +115,6 @@ file_paused	ବିରତ ଅଛି
 pause	ବିରତ କରନ୍ତୁ
 resume	ଜାରି ରଖନ୍ତୁ
 cancel	ବାତିଲ୍ କରନ୍ତୁ
-playing	ଚାଲୁଛି
-voice_note_progress	ଭଏସ୍ ନୋଟ୍  {elapsed} / {total}
 release_to_send	{time} · ଛାଡ଼ିଲେ ପଠାଯିବ
 unmute	ଅନମ୍ୟୁଟ୍
 send_a_file	ଫାଇଲ୍ ପଠାନ୍ତୁ
@@ -469,3 +466,9 @@ live_talk	କଥା କହିବାକୁ ଦବାଇ ଧରନ୍ତୁ
 live_speaks	{name} କଥା କହୁଛନ୍ତି
 live_declined	{name} ବର୍ତ୍ତମାନ Live ହୋଇପାରିବେ ନାହିଁ।
 msg_live_hidden	ଆପଣଙ୍କ ଠିକଣା ଲୁଚିଥିବା ବେଳେ Live ସମ୍ଭବ ନୁହେଁ।
+search_chats	ଖୋଜନ୍ତୁ…
+mute_messages	ମେସେଜ୍ ମ୍ୟୁଟ୍ କରନ୍ତୁ
+unmute_messages	ମେସେଜ୍ ଅନମ୍ୟୁଟ୍ କରନ୍ତୁ
+mute_hours	8 ଘଣ୍ଟା ପାଇଁ
+mute_week	1 ସପ୍ତାହ ପାଇଁ
+mute_always	ସବୁବେଳେ

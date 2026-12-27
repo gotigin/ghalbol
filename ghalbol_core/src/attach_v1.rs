@@ -24,7 +24,8 @@ pub const MAX_FILE_SIZE_BYTES: u64 = 100 * 1024 * 1024;
 pub const ATTACH_MAX_SEALED_INNER_BYTES: usize = 3 * 1024 * 1024;
 pub const ATTACH_MSG_VERSION: u32 = 2;
 pub const CHUNK_SIZE_BYTES: usize = 64 * 1024;
-pub const DEFAULT_TTL_MS: i64 = 7 * 24 * 60 * 60 * 1_000;
+/// As long as a message waits in the mailbox: whoever comes back after weeks still gets the file.
+pub const DEFAULT_TTL_MS: i64 = 30 * 24 * 60 * 60 * 1_000;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ServeState {

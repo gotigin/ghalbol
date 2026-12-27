@@ -88,7 +88,6 @@ still_unlocking	ਅਜੇ ਅਨਲਾਕ ਹੋ ਰਿਹਾ ਹੈ…
 unlocking	ਅਨਲਾਕ ਹੋ ਰਿਹਾ ਹੈ…
 waiting_for_biometrics	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਦੀ ਉਡੀਕ…
 locked_hint	ਚੈਟਾਂ ਦੇਖਣ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ। ਨੈੱਟਵਰਕ ਜੁੜਿਆ ਰਹਿੰਦਾ ਹੈ।
-search_contacts	ਸੰਪਰਕ ਖੋਜੋ…
 no_chats_yet	ਅਜੇ ਕੋਈ ਚੈਟ ਨਹੀਂ
 no_chats_body	1:1 ਚੈਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ QR ਸਕੈਨ ਕਰੋ ਜਾਂ ਸੱਦਾ ਪੇਸਟ ਕਰੋ।
 no_matches	ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ
@@ -116,8 +115,6 @@ file_paused	ਰੁਕਿਆ ਹੋਇਆ
 pause	ਰੋਕੋ
 resume	ਜਾਰੀ ਰੱਖੋ
 cancel	ਰੱਦ ਕਰੋ
-playing	ਚੱਲ ਰਿਹਾ ਹੈ
-voice_note_progress	ਵੌਇਸ ਨੋਟ  {elapsed} / {total}
 release_to_send	{time} · ਭੇਜਣ ਲਈ ਛੱਡੋ
 unmute	ਅਨਮਿਊਟ
 send_a_file	ਫ਼ਾਈਲ ਭੇਜੋ
@@ -469,3 +466,9 @@ live_talk	ਬੋਲਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ
 live_speaks	{name} ਬੋਲ ਰਹੇ ਹਨ
 live_declined	{name} ਹੁਣ Live ਨਹੀਂ ਹੋ ਸਕਦੇ।
 msg_live_hidden	ਤੁਹਾਡਾ ਪਤਾ ਲੁਕਿਆ ਹੋਣ ਵੇਲੇ Live ਸੰਭਵ ਨਹੀਂ ਹੈ।
+search_chats	ਖੋਜੋ…
+mute_messages	ਸੁਨੇਹੇ ਮਿਊਟ ਕਰੋ
+unmute_messages	ਸੁਨੇਹੇ ਅਨਮਿਊਟ ਕਰੋ
+mute_hours	8 ਘੰਟਿਆਂ ਲਈ
+mute_week	1 ਹਫ਼ਤੇ ਲਈ
+mute_always	ਹਮੇਸ਼ਾ

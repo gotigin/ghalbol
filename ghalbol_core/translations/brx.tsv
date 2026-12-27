@@ -96,7 +96,6 @@ waiting_for_biometrics	बायअमेट्रिकनि थाखाय �
 locked_hint	चेटफोर नुनो नोंनि पासवार्ड लिर। नेटवार्कआ फोनांजाबनानै थागोन।
 
 # ——— Hub, chats and contacts ———
-search_contacts	कन्टेक्ट नागिर…
 no_chats_yet	दासिम चेट गैया
 no_chats_body	1:1 चेट जागायनो मोनसे QR स्केन खालाम एबा निमन्त्रण फजं।
 no_matches	मिलानाय गैया
@@ -124,8 +123,6 @@ file_paused	थाद'नाय जाबाय
 pause	थाद'
 resume	जारि लाखि
 cancel	नेवसि
-playing	बाजिगासिनो दं
-voice_note_progress	भइस नट  {elapsed} / {total}
 release_to_send	{time} · हरनो आगान्थि बोखार
 unmute	म्युट बोखार
 send_a_file	फाइल हर
@@ -491,3 +488,9 @@ live_talk	रायज्लायनो नारना ला
 live_speaks	{name} आ रायज्लाय गासिनो दं
 live_declined	{name} आ दा Live जानो हाया।
 msg_live_hidden	नोंथांनि ठिकाना एरसोनाय अब्लाव Live जानाय हाया।
+search_chats	नागिर…
+mute_messages	खौरां म्युट खालाम
+unmute_messages	खौरां म्युट बोखार
+mute_hours	8 घन्टानि थाखाय
+mute_week	1 सप्ताहनि थाखाय
+mute_always	जेब्लाबो

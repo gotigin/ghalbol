@@ -10,6 +10,7 @@ use crate::chat_helpers::*;
 use crate::chat_photo::{self, ChatPhoto, ChatPhotoAction};
 use crate::env_load::*;
 use crate::i18n;
+use crate::voice_bar::VoiceBarAction;
 
 impl App {
 
@@ -341,23 +342,15 @@ impl App {
         let path = splash_string(cx, path_val);
         let action_val = script_eval!(cx, { mod.state.play_action });
         let action = splash_string(cx, action_val);
-        let voice_mid_val = script_eval!(cx, { mod.state.play_voice_mid });
-        let voice_mid = splash_string(cx, voice_mid_val);
         // Files are not opened, saved, fetched or sent again in a chat that is only shown.
-        if path.is_empty() || (self.only_chat && action != "voice") {
+        if path.is_empty() || self.only_chat {
             return;
         }
         let peer = self.open_peer.clone();
         // **Open** on a file that would run as a program saves it instead.
         let save_instead =
-            !matches!(action.as_str(), "voice" | "fetch" | "save" | "resend") && host::file_can_run(&path);
-        let msg: Result<String, String> = if action == "voice" {
-            if !peer.is_empty() && !voice_mid.is_empty() {
-                host::play_voice_note(&peer, &voice_mid, &path)
-            } else {
-                host::play_voice_file(&path)
-            }
-        } else if action == "fetch" {
+            !matches!(action.as_str(), "fetch" | "save" | "resend") && host::file_can_run(&path);
+        let msg: Result<String, String> = if action == "fetch" {
             if crate::bg_jobs::attachment_fetch_busy() {
                 Ok("Downloading".into())
             } else if crate::bg_jobs::start_attachment_fetch(peer, path) {
@@ -376,10 +369,7 @@ impl App {
             host::open_local_file(&path).map(|()| "Opened".into())
         };
         let note = match &msg {
-            // A note that plays shows it itself.
-            Ok(text) if !matches!(action.as_str(), "file" | "voice") || save_instead => {
-                text.clone()
-            }
+            Ok(text) if action != "file" || save_instead => text.clone(),
             Err(e) => e.clone(),
             Ok(_) => String::new(),
         };
@@ -414,6 +404,31 @@ impl App {
             if let Some(saved) = self.save_file(cx, &path) {
                 self.show_photo_note(cx, saved);
             }
+        }
+    }
+
+    pub(crate) fn on_voice_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        for action in actions {
+            let Some(action) = action.as_widget_action() else {
+                continue;
+            };
+            match action.cast::<VoiceBarAction>() {
+                // The end of the hold that opened the options is not a tap.
+                VoiceBarAction::Toggle(path, message_id) if self.message_menu.is_empty() => {
+                    let played = if self.open_peer.is_empty() || message_id.is_empty() {
+                        host::play_voice_file(&path)
+                    } else {
+                        host::play_voice_note(&self.open_peer, &message_id, &path)
+                    };
+                    if let Err(e) = played {
+                        self.show_chat_error(cx, e);
+                    }
+                }
+                VoiceBarAction::Changed => {}
+                _ => continue,
+            }
+            // The note that played before shows that it stopped, and every one the new speed.
+            self.ui.view(cx, ids!(chat_log)).redraw(cx);
         }
     }
 
@@ -710,7 +725,7 @@ impl App {
         });
         let field_hints = [
             (ids!(secret_input), tx("private_key_hex")),
-            (ids!(search_input), tx("search_contacts")),
+            (ids!(search_input), tx("search_chats")),
             (ids!(composer), tx("message")),
             (ids!(display_name_input), tx("your_name_optional")),
         ];
@@ -800,6 +815,7 @@ impl App {
         let pk_val = script_eval!(cx, { mod.state.selected_pk });
         let pk = splash_string(cx, pk_val);
         self.open_chat(cx, &pk);
+        self.open_found_message(cx);
     }
 
     fn open_chat(&mut self, cx: &mut Cx, pk: &str) {
@@ -849,7 +865,7 @@ impl App {
         }
         if opened_room {
             // A chat that was loaded while it was hidden (after a lock) is not at its end.
-            self.pin_chat_bottom(cx);
+            self.show_newest(cx);
             self.record_hub_nav();
         }
     }
@@ -969,7 +985,12 @@ impl App {
         }
         self.chat_rev = host::transcript_revision(&self.namespace, &self.open_peer);
         self.painted_day = chat_time::today();
-        let mut page = match host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit()) {
+        let mut page = match host::load_transcript_until(
+            &session.app_namespace,
+            &self.open_peer,
+            self.transcript_limit(),
+            self.window_end.as_ref(),
+        ) {
             Ok(page) => page,
             Err(e) => {
                 let err = clamp_ui_display_line(&format!("Could not load chat: {e}"));
@@ -993,13 +1014,25 @@ impl App {
         if keep_painted_transcript(page.lines.len(), room_changed, self.chat_lines_len) {
             return;
         }
+        let newest = std::mem::replace(&mut self.newest, page.newest.clone());
+        let older_part = self.window_end.is_some();
+        if !page.has_newer {
+            self.window_end = None;
+        } else if !room_changed && self.newest != newest {
+            if self.newest.as_ref().is_some_and(|n| n.outgoing) {
+                // Whoever writes goes back to the newest messages.
+                self.show_newest(cx);
+                return;
+            }
+            self.unseen += 1;
+        }
         // A freshly opened room lands on the newest line, and so does anything the person
         // sends. What arrives moves the view only if it was already near the end.
-        let fresh = if room_changed { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
-        let grew = fresh.count > 0 || page.lines.len() > self.chat_lines_len;
+        let fresh = if room_changed || older_part { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
+        let grew = !older_part && (fresh.count > 0 || page.lines.len() > self.chat_lines_len);
         // A message may only get taller, such as a file that is paused or has arrived.
         let at_end = self.message_menu.is_empty() && (self.pin.is_some() || self.chat_end.is_some());
-        let follow = room_changed || fresh.own || at_end || (grew && self.chat_log_near_bottom(cx));
+        let follow = room_changed || fresh.own || (at_end && !older_part) || (grew && self.chat_log_near_bottom(cx));
         if !follow && fresh.count > 0 && page.has_more {
             // The oldest lines fell out of the window, which would move what is being read.
             self.window_limit = self.transcript_limit() + fresh.count;
@@ -1027,7 +1060,6 @@ impl App {
             mod.state.lines = []
             true
         });
-        let playing = host::voice_play_progress();
         let mut previous_ms = None;
         self.chat_rows.clear();
         self.show_pinned(cx, page.pinned);
@@ -1054,23 +1086,6 @@ impl App {
                 Some(q) => (quote_author(q, &peer_title), i18n::shown_preview(&q.text)),
                 None => Default::default(),
             };
-            if line.kind == "voice"
-                && let Some((ref path, elapsed, duration)) = playing
-                && !line.audio_path.is_empty()
-                && line.audio_path == *path
-            {
-                bubble.body = format!(
-                    "■  {}",
-                    i18n::trf(
-                        "voice_note_progress",
-                        &[
-                            ("elapsed", &format_mmss(elapsed)),
-                            ("total", &format_mmss(duration.max(1))),
-                        ],
-                    )
-                );
-                bubble.detail = i18n::tr("playing");
-            }
             let body = bubble.body;
             let detail = bubble.detail;
             let caption = bubble.caption;
@@ -1117,6 +1132,7 @@ impl App {
             } else {
                 (open, String::new())
             };
+            let voice_ms = f64::from(line.duration_ms);
             let voice_mid = if line.kind == "voice" && !line.message_id.is_empty() {
                 line.message_id.clone()
             } else {
@@ -1143,6 +1159,7 @@ impl App {
                     path: #(open)
                     action: #(action)
                     voice_mid: #(voice_mid)
+                    voice_ms: #(voice_ms)
                     day: #(day)
                     quote_who: #(quote_who)
                     quote: #(quote)
@@ -1172,6 +1189,7 @@ impl App {
             self.search = live;
         }
         let ver = host::contacts_version();
+        self.search_in_messages(ver);
         if ver == self.roster_ver && self.roster_query == self.search {
             return;
         }
@@ -1207,16 +1225,16 @@ impl App {
             mod.state.t_no_reply = #(i18n::tr("no_reply_needed"))
             true
         });
-        for row in roster {
+        for row in &roster {
             // The name of the open chat comes from here, also when the list leaves it out.
             self.roster_rows.push((row.public_key_hex.clone(), row.title.clone()));
             let open = self.shell_split && peer_public_key_eq(&row.public_key_hex, &self.open_peer);
-            if row.is_blocked || !roster_matches(&row, &self.search) || !filter.shows(&row, open) {
+            if row.is_blocked || !roster_matches(row, &self.search) || !filter.shows(row, open) {
                 continue;
             }
             let title = row.title.clone();
             let pk = row.public_key_hex.clone();
-            let initial = roster_initial(&row);
+            let initial = roster_initial(row);
             let status = i18n::shown_preview(&row.availability);
             let preview = if self.is_invited_live(&pk) {
                 i18n::trf("live_invited", &[("name", &title)])
@@ -1227,6 +1245,7 @@ impl App {
             };
             let unknown = if row.is_known { "0" } else { "1" };
             let unread = row.unread.to_string();
+            let muted = if row.muted { "1" } else { "0" };
             shown += 1;
             script_eval!(cx, {
                 mod.state.roster.push({
@@ -1237,10 +1256,14 @@ impl App {
                     unknown: #(unknown)
                     pk: #(pk)
                     unread: #(unread)
+                    muted: #(muted)
+                    mid: ""
                 })
                 true
             });
         }
+        let found = self.push_found_messages(cx, &roster);
+        shown += found.unwrap_or(0);
         // Flutter empty-search copy — distinguish "no chats" from "no match".
         // Stable roster_empty_* widgets (not on_render) so title/body swap when the
         // list stays empty.
@@ -1249,7 +1272,7 @@ impl App {
         } else {
             filter.empty_texts()
         };
-        let show_empty = shown == 0;
+        let show_empty = shown == 0 && found.is_some();
         let title_lbl = empty_title.clone();
         let body_lbl = empty_body.clone();
         script_eval!(cx, {
@@ -1446,34 +1469,13 @@ impl App {
                 if rev != self.chat_rev || self.painted_day != chat_time::today() {
                     self.refresh_transcript(cx);
                 }
-                self.maybe_autoload_older(cx);
+                self.maybe_autoload(cx);
                 self.sync_newest_button(cx);
             }
         }
         self.sync_voice_bar(cx);
         self.sync_live(cx);
         self.paint_chat_notice(cx);
-        // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
-        match host::voice_play_progress() {
-            Some((_, elapsed, _)) => {
-                let sec = elapsed / 1000;
-                if !self.voice_playing_ui || sec != self.voice_play_tick_sec {
-                    self.voice_playing_ui = true;
-                    self.voice_play_tick_sec = sec;
-                    if !self.open_peer.is_empty() && self.page.is_empty() {
-                        self.refresh_transcript(cx);
-                    }
-                }
-            }
-            None if self.voice_playing_ui => {
-                self.voice_playing_ui = false;
-                self.voice_play_tick_sec = 0;
-                if !self.open_peer.is_empty() && self.page.is_empty() {
-                    self.refresh_transcript(cx);
-                }
-            }
-            None => {}
-        }
         self.refresh_qr_preview(cx);
         self.take_qr(cx);
         self.tell_about_permissions(cx);
@@ -1481,6 +1483,7 @@ impl App {
     }
 
     fn take_job_results(&mut self, cx: &mut Cx) {
+        self.take_found_messages(cx);
         if let Some(version) = crate::bg_jobs::take_update() {
             let button = self.ui.button(cx, ids!(update_button));
             button.set_text(cx, &i18n::trf("update_ready", &[("version", &version)]));

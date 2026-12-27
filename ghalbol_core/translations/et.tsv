@@ -88,7 +88,6 @@ still_unlocking	Avamine kestab…
 unlocking	Avamine…
 waiting_for_biometrics	Biomeetria ootel…
 locked_hint	Vestluste nägemiseks sisesta parool. Võrguühendus jääb alles.
-search_contacts	Otsi kontakte…
 no_chats_yet	Vestlusi veel pole
 no_chats_body	1:1 vestluse alustamiseks skanni QR või kleebi kutse.
 no_matches	Vasteid pole
@@ -116,8 +115,6 @@ file_paused	Peatatud
 pause	Peata
 resume	Jätka
 cancel	Tühista
-playing	Esitamine
-voice_note_progress	Häälsõnum  {elapsed} / {total}
 release_to_send	{time} · saatmiseks vabasta
 unmute	Tühista vaigistus
 send_a_file	Saada fail
@@ -469,3 +466,9 @@ live_talk	Rääkimiseks hoia all
 live_speaks	{name} räägib
 live_declined	{name} ei saa praegu Live’i minna.
 msg_live_hidden	Live pole võimalik, kui su aadress on peidetud.
+search_chats	Otsi…
+mute_messages	Vaigista sõnumid
+unmute_messages	Tühista sõnumite vaigistus
+mute_hours	8 tunniks
+mute_week	1 nädalaks
+mute_always	Alati

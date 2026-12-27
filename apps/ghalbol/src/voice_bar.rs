@@ -1,0 +1,299 @@
+//! A voice note in the chat: play and pause, a bar to drag along, and how fast it plays.
+
+use ghalbol_core::host;
+use makepad_widgets::*;
+
+use crate::chat_helpers::format_mmss;
+
+script_mod! {
+    use mod.prelude.widgets.*
+
+    set_type_default() do #(DrawVoiceTrack::script_shader(vm)){
+        ..mod.draw.DrawQuad
+        color: uniform(#B4C1D0)
+        color_on: uniform(#0B6FD6)
+        pixel: fn() {
+            let size = self.rect_size
+            let at = self.pos * size
+            let middle = size.y * 0.5
+            // The knob stays whole at both ends.
+            let knob = 6.0
+            let x = knob + (size.x - 2.0 * knob) * self.part
+            let along = clamp(at.x, knob, size.x - knob)
+            let line = clamp(2.0 - length(at - vec2(along, middle)), 0.0, 1.0)
+            let dot = clamp(knob + 0.5 - length(at - vec2(x, middle)), 0.0, 1.0)
+            let line_color = mix(self.color_on, self.color, step(x, at.x))
+            let color = mix(line_color, self.color_on, dot)
+            let a = max(line, dot) * color.w
+            return vec4(color.xyz * a, a)
+        }
+    }
+
+    mod.widgets.VoiceBarBase = #(VoiceBar::register_widget(vm))
+
+    mod.widgets.VoiceBar = set_type_default() do mod.widgets.VoiceBarBase{
+        width: 236
+        height: 48
+        draw_play +: {
+            color: #0B6FD6
+            pixel: fn() {
+                let sdf = Sdf2d.viewport(self.pos * self.rect_size)
+                let r = self.rect_size.x * 0.5
+                sdf.circle(r, r, r - 0.5)
+                sdf.fill(self.color)
+                return sdf.result
+            }
+        }
+        draw_sign +: { color: #FFFFFF text_style.font_size: 12 }
+        draw_time +: { color: #5A6B7D text_style.font_size: 11 }
+        draw_speed +: { color: #0B5CB8 text_style.font_size: 12 }
+    }
+}
+
+const PLAY: &str = "\u{f04b}";
+const PAUSE: &str = "\u{f04c}";
+/// The round button, and the room for "1.5×" at the other end.
+const BUTTON: f64 = 38.0;
+const SPEED_WIDTH: f64 = 44.0;
+const GAP: f64 = 8.0;
+const TRACK_HEIGHT: f64 = 28.0;
+/// What `VoiceBubble` leaves free at the left and right, which the widest width still counts.
+const BUBBLE_SIDES: f64 = 18.0;
+/// Seconds between two pictures of a note that plays.
+const TICK: f64 = 0.1;
+
+#[derive(Script, ScriptHook)]
+#[repr(C)]
+struct DrawVoiceTrack {
+    #[deref]
+    draw_super: DrawQuad,
+    /// How much is behind, 0 to 1.
+    #[live]
+    part: f32,
+}
+
+#[derive(Clone, Debug, Default)]
+pub enum VoiceBarAction {
+    #[default]
+    None,
+    /// Play this file, or pause it: path and message id.
+    Toggle(String, String),
+    /// The person chose another place or speed.
+    Changed,
+}
+
+/// Where a finger came down.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Part {
+    Button,
+    Track,
+    Speed,
+}
+
+#[derive(Script, ScriptHook, Widget)]
+pub struct VoiceBar {
+    #[uid]
+    uid: WidgetUid,
+    #[source]
+    source: ScriptObjectRef,
+    #[walk]
+    walk: Walk,
+    #[layout]
+    layout: Layout,
+    #[live]
+    draw_track: DrawVoiceTrack,
+    #[live]
+    draw_play: DrawColor,
+    #[live]
+    draw_sign: DrawText,
+    #[live]
+    draw_time: DrawText,
+    #[live]
+    draw_speed: DrawText,
+    #[live]
+    path: String,
+    #[live]
+    message_id: String,
+    #[live]
+    duration_ms: f64,
+    #[redraw]
+    #[rust]
+    area: Area,
+    #[rust]
+    tick: Timer,
+    #[rust]
+    pressed: Option<Part>,
+    /// Place under the finger that drags, 0 to 1.
+    #[rust]
+    dragged: Option<f32>,
+}
+
+fn track_of(size: DVec2) -> Rect {
+    let from = BUTTON + GAP;
+    Rect { pos: dvec2(from, 0.0), size: dvec2((size.x - from - GAP - SPEED_WIDTH).max(1.0), TRACK_HEIGHT) }
+}
+
+fn part_at(at: DVec2, size: DVec2) -> Part {
+    let track = track_of(size);
+    if at.x < track.pos.x - GAP * 0.5 {
+        Part::Button
+    } else if at.x < track.pos.x + track.size.x + GAP * 0.5 {
+        Part::Track
+    } else {
+        Part::Speed
+    }
+}
+
+fn place_at(x: f64, size: DVec2) -> f32 {
+    let track = track_of(size);
+    // The middle of the knob runs between the two ends of the line.
+    let knob = 6.0;
+    (((x - track.pos.x - knob) / (track.size.x - 2.0 * knob).max(1.0)) as f32).clamp(0.0, 1.0)
+}
+
+/// "1×", "1.5×", "2×".
+fn speed_words(percent: u32) -> String {
+    format!("{}×", f64::from(percent) / 100.0)
+}
+
+impl VoiceBar {
+    fn let_go(&mut self, cx: &mut Cx, up: &FingerUpEvent, rect: Rect) {
+        let uid = self.widget_uid();
+        let dragged = self.dragged.take();
+        // `page_drag` ends a press far away when the page scrolls instead.
+        let kept = (up.abs.y - up.abs_start.y).abs() < 1000.0;
+        match self.pressed.take() {
+            Some(Part::Track) if kept => {
+                if let Some(part) = dragged {
+                    host::voice_play_seek(&self.path, part);
+                    cx.widget_action(uid, VoiceBarAction::Changed);
+                }
+            }
+            Some(part) if up.is_over && up.was_tap() && part_at(up.abs - rect.pos, rect.size) == part => {
+                if part == Part::Button {
+                    let action = VoiceBarAction::Toggle(self.path.clone(), self.message_id.clone());
+                    cx.widget_action(uid, action);
+                } else {
+                    host::voice_speed_next();
+                    cx.widget_action(uid, VoiceBarAction::Changed);
+                }
+            }
+            _ => {}
+        }
+        self.redraw(cx);
+    }
+}
+
+impl Widget for VoiceBar {
+    fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+        if self.tick.is_event(event).is_some() {
+            self.tick = Timer::empty();
+            self.redraw(cx);
+        }
+        let rect = self.area.rect(cx);
+        match event.hits(cx, self.area) {
+            Hit::FingerHoverIn(_) => cx.set_cursor(MouseCursor::Hand),
+            Hit::FingerDown(down) if down.is_primary_hit() => {
+                let part = part_at(down.abs - rect.pos, rect.size);
+                self.pressed = Some(part);
+                if part == Part::Track {
+                    self.dragged = Some(place_at(down.abs.x - rect.pos.x, rect.size));
+                    self.redraw(cx);
+                }
+            }
+            Hit::FingerMove(moved) if self.pressed == Some(Part::Track) => {
+                self.dragged = Some(place_at(moved.abs.x - rect.pos.x, rect.size));
+                self.redraw(cx);
+            }
+            Hit::FingerLongPress(_) => {
+                // The options of the message open.
+                self.pressed = None;
+                self.dragged = None;
+                self.redraw(cx);
+            }
+            Hit::FingerUp(up) => self.let_go(cx, &up, rect),
+            _ => {}
+        }
+    }
+
+    fn draw_walk(&mut self, cx: &mut Cx2d, _scope: &mut Scope, walk: Walk) -> DrawStep {
+        let widest = cx.current_turtle_max_width().unwrap_or(f64::MAX) - BUBBLE_SIDES;
+        let walk = match walk.width {
+            Size::Fixed(w) => Walk { width: Size::Fixed(w.min(widest.max(BUTTON * 3.0))), ..walk },
+            _ => walk,
+        };
+        cx.begin_turtle(walk, Layout::default());
+        let rect = cx.turtle().rect();
+        let (part, playing) = host::voice_play_place(&self.path);
+        let part = self.dragged.unwrap_or(part);
+
+        let button = Rect { pos: rect.pos + dvec2(0.0, (rect.size.y - BUTTON) * 0.5), size: dvec2(BUTTON, BUTTON) };
+        self.draw_play.draw_abs(cx, button);
+        let centred = |cx: &mut Cx2d, draw: &mut DrawText, room: Rect, words: &str| {
+            let place = Walk { abs_pos: Some(room.pos), ..Walk::fixed(room.size.x, room.size.y) };
+            cx.begin_turtle(place, Layout { align: Align { x: 0.5, y: 0.5 }, ..Layout::default() });
+            draw.draw_walk(cx, Walk::fit(), Align::default(), words);
+            cx.end_turtle();
+        };
+        // The triangle looks centred a little to the right.
+        let nudge = dvec2(if playing { 0.0 } else { 1.5 }, 0.0);
+        let sign = Rect { pos: button.pos + nudge, size: button.size };
+        centred(cx, &mut self.draw_sign, sign, if playing { PAUSE } else { PLAY });
+
+        let track = track_of(rect.size);
+        let track = Rect { pos: rect.pos + track.pos, size: track.size };
+        self.draw_track.part = part;
+        self.draw_track.draw_abs(cx, track);
+        let shown_ms = if part > 0.0 { self.duration_ms * f64::from(part) } else { self.duration_ms };
+        self.draw_time.draw_abs(cx, track.pos + dvec2(5.0, TRACK_HEIGHT - 2.0), &format_mmss(shown_ms as u32));
+
+        let speed = Rect {
+            pos: dvec2(rect.pos.x + rect.size.x - SPEED_WIDTH, rect.pos.y),
+            size: dvec2(SPEED_WIDTH, rect.size.y),
+        };
+        centred(cx, &mut self.draw_speed, speed, &speed_words(host::voice_speed()));
+        cx.end_turtle_with_area(&mut self.area);
+        if playing && self.tick.is_empty() {
+            self.tick = cx.start_timeout(TICK);
+        }
+        DrawStep::done()
+    }
+}
+
+impl VoiceBarRef {
+    /// This point is on the bar, where a finger drags along the note.
+    pub fn drags_at(&self, cx: &Cx, at: DVec2) -> bool {
+        self.borrow().is_some_and(|inner| {
+            let rect = inner.area.rect(cx);
+            rect.contains(at) && part_at(at - rect.pos, rect.size) == Part::Track
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SIZE: DVec2 = DVec2 { x: 236.0, y: 48.0 };
+
+    #[test]
+    fn button_bar_and_speed_have_their_own_room() {
+        assert_eq!(part_at(dvec2(10.0, 20.0), SIZE), Part::Button);
+        assert_eq!(part_at(dvec2(100.0, 20.0), SIZE), Part::Track);
+        assert_eq!(part_at(dvec2(220.0, 20.0), SIZE), Part::Speed);
+    }
+
+    #[test]
+    fn the_bar_reaches_both_ends_of_the_note() {
+        let track = track_of(SIZE);
+        assert_eq!(place_at(track.pos.x, SIZE), 0.0);
+        assert_eq!(place_at(track.pos.x + track.size.x, SIZE), 1.0);
+        assert!((place_at(track.pos.x + track.size.x * 0.5, SIZE) - 0.5).abs() < 0.001);
+        assert_eq!(place_at(-50.0, SIZE), 0.0);
+    }
+
+    #[test]
+    fn speeds_read_as_people_write_them() {
+        assert_eq!([100, 150, 200].map(speed_words), ["1×", "1.5×", "2×"]);
+    }
+}

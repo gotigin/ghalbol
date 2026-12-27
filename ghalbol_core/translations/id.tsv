@@ -88,7 +88,6 @@ still_unlocking	Masih membuka kunci…
 unlocking	Membuka kunci…
 waiting_for_biometrics	Menunggu biometrik…
 locked_hint	Masukkan kata sandi untuk menampilkan obrolan. Jaringan tetap terhubung.
-search_contacts	Cari kontak…
 no_chats_yet	Belum ada obrolan
 no_chats_body	Pindai QR atau tempel undangan untuk memulai obrolan 1:1.
 no_matches	Tidak ada yang cocok
@@ -116,8 +115,6 @@ file_paused	Dijeda
 pause	Jeda
 resume	Lanjutkan
 cancel	Batalkan
-playing	Memutar
-voice_note_progress	Pesan suara  {elapsed} / {total}
 release_to_send	{time} · lepas untuk mengirim
 unmute	Bunyikan
 send_a_file	Kirim file
@@ -469,3 +466,9 @@ live_talk	Tahan untuk berbicara
 live_speaks	{name} sedang berbicara
 live_declined	{name} tidak bisa Live sekarang.
 msg_live_hidden	Live tidak bisa digunakan selama alamat Anda disembunyikan.
+search_chats	Cari…
+mute_messages	Bisukan pesan
+unmute_messages	Bunyikan pesan
+mute_hours	Selama 8 jam
+mute_week	Selama 1 minggu
+mute_always	Selalu

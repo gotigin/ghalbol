@@ -96,7 +96,6 @@ waiting_for_biometrics	Čakanje na biometrijo…
 locked_hint	Vnesite geslo za prikaz klepetov. Omrežje ostane povezano.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Iskanje stikov…
 no_chats_yet	Še ni klepetov
 no_chats_body	Skenirajte QR ali prilepite povabilo za začetek klepeta 1:1.
 no_matches	Ni zadetkov
@@ -124,8 +123,6 @@ file_paused	Zaustavljeno
 pause	Začasno ustavi
 resume	Nadaljuj
 cancel	Prekliči
-playing	Predvajanje
-voice_note_progress	Glasovno sporočilo  {elapsed} / {total}
 release_to_send	{time} · spustite za pošiljanje
 unmute	Vklopi zvok
 send_a_file	Pošlji datoteko
@@ -491,3 +488,9 @@ live_talk	Držite za govor
 live_speaks	{name} govori
 live_declined	{name} zdaj ne more vklopiti Live.
 msg_live_hidden	Live ni mogoč, dokler je vaš naslov skrit.
+search_chats	Iskanje…
+mute_messages	Utišaj sporočila
+unmute_messages	Vklopi zvok sporočil
+mute_hours	Za 8 ur
+mute_week	Za 1 teden
+mute_always	Vedno

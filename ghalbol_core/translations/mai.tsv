@@ -96,7 +96,6 @@ waiting_for_biometrics	बायोमेट्रिकक प्रतीक�
 locked_hint	चैट देखबाक लेल अपन पासवर्ड लिखू। नेटवर्क जुड़ल रहैत अछि।
 
 # ——— Hub, chats and contacts ———
-search_contacts	संपर्क खोजू…
 no_chats_yet	एखन धरि कोनो चैट नहि
 no_chats_body	1:1 चैट शुरू करबाक लेल QR स्कैन करू वा निमंत्रण चिपकाउ।
 no_matches	किछु नहि भेटल
@@ -124,8 +123,6 @@ file_paused	रुकल अछि
 pause	रोकू
 resume	जारी राखू
 cancel	रद्द करू
-playing	बाजि रहल अछि
-voice_note_progress	वॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · पठेबाक लेल छोड़ू
 unmute	अनम्यूट
 send_a_file	फाइल पठाउ
@@ -491,3 +488,9 @@ live_talk	बजबाक लेल दबौने रहू
 live_speaks	{name} बाजि रहल छथि
 live_declined	{name} एखन Live नहि भऽ सकैत छथि।
 msg_live_hidden	पता नुकायल रहला पर Live संभव नहि अछि।
+search_chats	खोजू…
+mute_messages	संदेश म्यूट करू
+unmute_messages	संदेश अनम्यूट करू
+mute_hours	8 घंटा लेल
+mute_week	1 सप्ताह लेल
+mute_always	सदिखन

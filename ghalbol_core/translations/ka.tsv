@@ -96,7 +96,6 @@ waiting_for_biometrics	ბიომეტრიის მოლოდინი�
 locked_hint	ჩატების სანახავად შეიყვანეთ პაროლი. ქსელი კავშირზე რჩება.
 
 # ——— Hub, chats and contacts ———
-search_contacts	კონტაქტების ძებნა…
 no_chats_yet	ჩატები ჯერ არ არის
 no_chats_body	დაასკანერეთ QR ან ჩასვით მოწვევა 1:1 ჩატის დასაწყებად.
 no_matches	არაფერი მოიძებნა
@@ -124,8 +123,6 @@ file_paused	შეჩერებულია
 pause	შეჩერება
 resume	გაგრძელება
 cancel	გაუქმება
-playing	უკრავს
-voice_note_progress	ხმოვანი შეტყობინება  {elapsed} / {total}
 release_to_send	{time} · გაუშვით გასაგზავნად
 unmute	ხმის ჩართვა
 send_a_file	ფაილის გაგზავნა
@@ -491,3 +488,9 @@ live_talk	სალაპარაკოდ დააჭირეთ და გ�
 live_speaks	{name} საუბრობს
 live_declined	{name} ახლა ვერ ჩართავს Live-ს.
 msg_live_hidden	Live შეუძლებელია, სანამ თქვენი მისამართი დამალულია.
+search_chats	ძებნა…
+mute_messages	შეტყობინებების დადუმება
+unmute_messages	შეტყობინებების ხმის ჩართვა
+mute_hours	8 საათით
+mute_week	1 კვირით
+mute_always	ყოველთვის

@@ -88,7 +88,6 @@ still_unlocking	Enn að opna…
 unlocking	Opnar…
 waiting_for_biometrics	Bíður eftir lífkennum…
 locked_hint	Sláðu inn lykilorðið til að sýna spjallið. Nettengingin helst virk.
-search_contacts	Leita í tengiliðum…
 no_chats_yet	Ekkert spjall enn
 no_chats_body	Skannaðu QR eða límdu boð til að hefja 1:1 spjall.
 no_matches	Engar niðurstöður
@@ -116,8 +115,6 @@ file_paused	Í bið
 pause	Setja í bið
 resume	Halda áfram
 cancel	Hætta við
-playing	Spilar
-voice_note_progress	Talskilaboð  {elapsed} / {total}
 release_to_send	{time} · slepptu til að senda
 unmute	Kveikja á hljóði
 send_a_file	Senda skrá
@@ -469,3 +466,9 @@ live_talk	Haltu inni til að tala
 live_speaks	{name} talar
 live_declined	{name} getur ekki farið í Live núna.
 msg_live_hidden	Live er ekki hægt á meðan vistfangið þitt er falið.
+search_chats	Leita…
+mute_messages	Þagga skilaboð
+unmute_messages	Kveikja á hljóði skilaboða
+mute_hours	Í 8 klukkustundir
+mute_week	Í 1 viku
+mute_always	Alltaf

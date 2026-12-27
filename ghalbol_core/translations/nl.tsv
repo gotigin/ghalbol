@@ -88,7 +88,6 @@ still_unlocking	Nog bezig met ontgrendelen…
 unlocking	Ontgrendelen…
 waiting_for_biometrics	Wachten op biometrie…
 locked_hint	Voer je wachtwoord in om je chats te zien. De netwerkverbinding blijft actief.
-search_contacts	Contacten zoeken…
 no_chats_yet	Nog geen chats
 no_chats_body	Scan een QR-code of plak een uitnodiging om een 1:1-chat te starten.
 no_matches	Geen resultaten
@@ -116,8 +115,6 @@ file_paused	Gepauzeerd
 pause	Pauzeren
 resume	Doorgaan
 cancel	Annuleren
-playing	Speelt af
-voice_note_progress	Spraakbericht  {elapsed} / {total}
 release_to_send	{time} · loslaten om te versturen
 unmute	Dempen opheffen
 send_a_file	Bestand versturen
@@ -469,3 +466,9 @@ live_talk	Houd ingedrukt om te praten
 live_speaks	{name} praat
 live_declined	{name} kan nu niet Live gaan.
 msg_live_hidden	Live is niet mogelijk zolang je adres verborgen is.
+search_chats	Zoeken…
+mute_messages	Berichten dempen
+unmute_messages	Dempen van berichten opheffen
+mute_hours	8 uur lang
+mute_week	1 week lang
+mute_always	Altijd

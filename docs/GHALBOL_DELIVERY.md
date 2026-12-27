@@ -151,11 +151,11 @@ Pending queue limit:
 TTL:
 
 ```
-7 days
+30 days
 
 ```
 
-After 7 days:
+After 30 days:
 
 - message expires
 - server deletes it
@@ -181,7 +181,7 @@ Tapping resend:
 
 - uploads encrypted message again
 - starts a NEW delivery attempt
-- resets TTL to another 7 days
+- resets TTL to another 30 days
 
 ---
 
@@ -223,13 +223,13 @@ Day 1
 
 Send
 
-Expires Day 8
+Expires Day 31
 
 Day 3
 
 Resend
 
-Expires Day 10
+Expires Day 33
 
 Day 6
 
@@ -388,15 +388,15 @@ The delivery server solves these cleanly.
 
 `GHALBOL_DELIVERY_URL=wss://delivery.ghalbol.com:55003`
 
-When the operator moves the backend (home PC → cloud), **repoint the A record** for `delivery.ghalbol.com` (set by hand in the domain's DNS) — not the app. Clients reconnect to the same URL after a brief DNS propagation blip.
+When the operator moves the backend to another server, **repoint the A record** for `delivery.ghalbol.com` (set by hand in the domain's DNS) — not the app. Clients reconnect to the same URL after a brief DNS propagation blip.
 
 | Concern | Owner |
 |---------|--------|
-| Home mailbox + tunnel, GCP front (nginx WSS + cert) | [`ghalbol_delivery/deploy/`](../ghalbol_delivery/deploy/) — see [DELIVERY_HOME.md](../ghalbol_delivery/deploy/DELIVERY_HOME.md) |
+| Server: unit, nginx, certificate | [`ghalbol_coord/deploy/README.md`](../ghalbol_coord/deploy/README.md), one guide for both servers |
 | Client URL | `apps/ghalbol/env/production.env` — canonical `delivery.ghalbol.com` |
 | Calls / bridge | Unchanged — [`ghalbol_coord`](../ghalbol_coord/) only |
 
-Home stack keeps the mailbox on loopback **8770**. Public `delivery.ghalbol.com:55003` terminates on the existing GCP coord VM and reaches the home mailbox through an outbound reverse tunnel. DNS is fixed: see [SERVERS_AND_DNS.md](SERVERS_AND_DNS.md).
+The mailbox listens on loopback **8770** on the same server as coord; nginx terminates TLS on `delivery.ghalbol.com:55003`. DNS is fixed: see [SERVERS_AND_DNS.md](SERVERS_AND_DNS.md).
 
 ---
 
@@ -404,17 +404,20 @@ Home stack keeps the mailbox on loopback **8770**. Public `delivery.ghalbol.com:
 
 Pending ciphertext lives in SQLite (`mailbox.db`). All rows are opaque envelopes keyed by `(sender_wire, message_id)` — safe to export as a file.
 
+Prepare the new server first, and let the old nginx pass coord on to it: [ghalbol_coord/deploy/README.md § Move to another server](../ghalbol_coord/deploy/README.md#move-to-another-server). Try steps 2 to 5 with a copy of the data before; the real pause is then under a minute.
+
 | Step | Action |
 |------|--------|
-| 1 | Stop the old service to freeze uploads, then run `mailbox-stats` |
-| 2 | `ghalbol_delivery export-mailbox --out archive.tar.zst` |
-| 3 | Copy archive to the prepared new host and stop its service |
-| 4 | `ghalbol_delivery import-mailbox --in archive.tar.zst --replace` |
-| 5 | Verify stats, then start the new service |
-| 6 | Flip DNS A record for `delivery.ghalbol.com` |
-| 7 | `./ghalbol_delivery/deploy/verify_delivery.sh` |
+| 1 | Stop the old service. Its port must be closed. Run `ghalbol-delivery mailbox-stats` and keep the counts |
+| 2 | `ghalbol-delivery export-mailbox --out archive.tar.zst`, note its `sha256sum` |
+| 3 | Copy the archive to the new server and compare the checksum. The service there is stopped |
+| 4 | `ghalbol-delivery import-mailbox --in archive.tar.zst --replace`, as the user of the service, with the same `GHALBOL_DELIVERY_DATA_DIR` as the unit |
+| 5 | `mailbox-stats` must show the same counts. Then start the new service |
+| 6 | Let the old nginx pass port 55003 on to the new server. The pause ends here |
+| 7 | Change the A record of `delivery.ghalbol.com` |
+| 8 | Disable the old service, delete the archives |
 
-Full runbook: [DELIVERY_HOME.md § Mailbox migration](../ghalbol_delivery/deploy/DELIVERY_HOME.md#mailbox-migration-home--new-host).
+When a check fails before step 6, stop the new service and start the old one again: nothing was removed there. Never run both at once, or messages are lost.
 
 Ephemeral WebSocket sessions are not migrated; clients reconnect automatically.
 

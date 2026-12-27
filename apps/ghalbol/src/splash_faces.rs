@@ -86,10 +86,15 @@ script_mod! {
     // before this script runs. Point the classes themselves at WorldFonts
     // so every label, button, and field falls through to the script fonts.
     mod.widgets.Label.draw_text.text_style.font_family = WorldFonts
+    mod.widgets.LinkText.draw_text.text_style.font_family = WorldFonts
     mod.widgets.Button.draw_text.text_style.font_family = WorldFonts
     mod.widgets.TextInput.draw_text.text_style.font_family = WorldFonts
     mod.widgets.CallButton.draw_sign.text_style.font_family = WorldFonts
     mod.widgets.CallButton.draw_word.text_style.font_family = WorldFonts
+    mod.widgets.VoiceBar.draw_sign.text_style.font_family = WorldFonts
+    mod.widgets.VoiceBar.draw_time.text_style.font_family = WorldFonts
+    mod.widgets.VoiceBar.draw_speed.text_style.font_family = WorldFonts
+    mod.widgets.EmojiGrid.draw_text.text_style.font_family = WorldFonts
     mod.widgets.CallStage.draw_mark.text_style.font_family = WorldFonts
     mod.widgets.CallStage.draw_note.text_style.font_family = WorldFonts
 
@@ -513,9 +518,8 @@ script_mod! {
                     text_overflow: Ellipsis
                 }
             }
-            body := Label{
+            body := LinkText{
                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                flow: Right{wrap: true}
                 text: ""
                 draw_text.color: #0B1220
                 draw_text.text_style.font_size: 15
@@ -694,6 +698,48 @@ script_mod! {
         align: Align{x: 0.0 y: 0.5}
         padding: Inset{left: 12. right: 0. top: 0. bottom: 0.}
     }
+    // A message that the search found: whose chat, when, and the words around the hit.
+    let FoundRow = RoundedView{
+        width: Fill
+        height: Fit
+        flow: Down
+        spacing: 2
+        padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+        draw_bg.border_radius: 10.0
+        draw_bg.border_size: 0.0
+        draw_bg.color: #FFFFFF
+        top := View{
+            width: Fill
+            height: Fit
+            flow: Right
+            spacing: 8
+            align: Align{y: 0.5}
+            title := Label{
+                width: Fill
+                padding: 0
+                text: ""
+                draw_text.color: #0B1220
+                draw_text.text_style.font_size: 14
+                max_lines: 1
+                text_overflow: Ellipsis
+            }
+            at := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 11
+            }
+        }
+        preview := Label{
+            width: Fill
+            padding: 0
+            text: ""
+            draw_text.color: #5A6B7D
+            draw_text.text_style.font_size: 13
+            max_lines: 2
+            text_overflow: Ellipsis
+        }
+    }
     // Hub roster row (Flutter `chat_hub_screen` chrome): avatar initial, title,
     // availability, preview, right-side "Unknown" chip + unread count badge.
     // No cursor / Button children — `roster_list.on_item_tap` owns the press so a
@@ -757,6 +803,14 @@ script_mod! {
             flow: Down
             spacing: 6
             align: Align{x: 1.0}
+            // New messages show no notice.
+            muted := Label{
+                visible: false
+                text: "\u{f1f6}"
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 12
+                draw_text.text_style.font_family: WorldFonts
+            }
             chip := RoundedView{
                 width: Fit
                 height: Fit
@@ -802,8 +856,8 @@ script_mod! {
         draw_text.max_lines: 3
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
+        // Its colour comes from `sign_color`.
         draw_sign +: {
-            color: #5A6B7D
             text_style.font_family: WorldFonts
             text_style.font_size: 14
         }
@@ -814,7 +868,6 @@ script_mod! {
         draw_text.color_hover: #C62828
         draw_text.color_down: #C62828
         draw_text.color_focus: #C62828
-        draw_sign.color: #C62828
     }
     // A photo with its time, in a thin frame.
     let PhotoBubble = RoundedView{
@@ -844,6 +897,41 @@ script_mod! {
                 draw_text.color: #7A8B9C
                 draw_text.text_style.font_size: 11
                 max_lines: 3
+            }
+            tick := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 12
+                draw_text.text_style.font_family: WorldFonts
+            }
+        }
+    }
+    let VoiceBubble = RoundedView{
+        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+        height: Fit
+        flow: Down
+        align: Align{x: 1.0}
+        spacing: 0
+        padding: Inset{left: 10. right: 8. top: 6. bottom: 6.}
+        margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
+        draw_bg.border_size: 0.0
+        draw_bg.border_radius: 12.0
+        draw_bg.color: #FFFFFF
+        bar := mod.widgets.VoiceBar{}
+        meta := View{
+            width: Fit
+            height: Fit
+            flow: Right
+            spacing: 4
+            align: Align{y: 0.5}
+            caption := Label{
+                width: Fit{max: FitBound.Abs(220.)}
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 11
+                max_lines: 1
+                text_overflow: Ellipsis
             }
             tick := Label{
                 width: Fit
@@ -1014,6 +1102,7 @@ script_mod! {
     mod.widgets.DayMark = DayMark
     mod.widgets.ReactionRow = ReactionRow
     mod.widgets.PhotoBubble = PhotoBubble
+    mod.widgets.VoiceBubble = VoiceBubble
     mod.widgets.Panel = Panel
     mod.widgets.Bar = Bar
     mod.widgets.RailTab = RailTab
@@ -1023,6 +1112,7 @@ script_mod! {
     mod.widgets.NavMark = NavMark
     mod.widgets.NavMarkSlot = NavMarkSlot
     mod.widgets.RosterRow = RosterRow
+    mod.widgets.FoundRow = FoundRow
     mod.widgets.MenuRow = MenuRow
     mod.widgets.MenuRowStop = MenuRowStop
     mod.widgets.Bubble = Bubble

@@ -96,7 +96,6 @@ waiting_for_biometrics	កំពុង​រង់ចាំ​ជីវមាត
 locked_hint	បញ្ចូល​ពាក្យ​សម្ងាត់​ដើម្បី​បង្ហាញ​ការ​ជជែក។ បណ្ដាញ​នៅ​តែ​ភ្ជាប់។
 
 # ——— Hub, chats and contacts ———
-search_contacts	ស្វែងរក​ទំនាក់ទំនង…
 no_chats_yet	មិន​ទាន់​មាន​ការ​ជជែក
 no_chats_body	ស្កេន QR ឬ​បិទ​ភ្ជាប់​ការ​អញ្ជើញ ដើម្បី​ចាប់​ផ្ដើម​ជជែក 1:1។
 no_matches	រក​មិន​ឃើញ
@@ -124,8 +123,6 @@ file_paused	បានផ្អាក
 pause	ផ្អាក
 resume	បន្ត
 cancel	បោះបង់
-playing	កំពុង​ចាក់
-voice_note_progress	សារ​សំឡេង  {elapsed} / {total}
 release_to_send	{time} · លែង​ដើម្បី​ផ្ញើ
 unmute	បើក​សំឡេង
 send_a_file	ផ្ញើ​ឯកសារ
@@ -491,3 +488,9 @@ live_talk	សង្កត់​ជាប់​ដើម្បី​និយា�
 live_speaks	{name} កំពុង​និយាយ
 live_declined	{name} មិន​អាច​ចូល Live នៅ​ពេល​នេះ​ទេ។
 msg_live_hidden	មិន​អាច​ប្រើ Live បាន​ទេ ពេល​អាសយដ្ឋាន​របស់​អ្នក​ត្រូវ​បាន​លាក់។
+search_chats	ស្វែងរក…
+mute_messages	បិទ​សំឡេង​សារ
+unmute_messages	បើក​សំឡេង​សារ
+mute_hours	រយៈពេល 8 ម៉ោង
+mute_week	រយៈពេល 1 សប្ដាហ៍
+mute_always	ជានិច្ច

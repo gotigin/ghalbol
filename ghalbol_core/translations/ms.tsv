@@ -88,7 +88,6 @@ still_unlocking	Masih membuka kunci…
 unlocking	Membuka kunci…
 waiting_for_biometrics	Menunggu biometrik…
 locked_hint	Masukkan kata laluan anda untuk menunjukkan sembang. Rangkaian kekal bersambung.
-search_contacts	Cari kenalan…
 no_chats_yet	Belum ada sembang
 no_chats_body	Imbas QR atau tampal jemputan untuk memulakan sembang 1:1.
 no_matches	Tiada padanan
@@ -116,8 +115,6 @@ file_paused	Dijeda
 pause	Jeda
 resume	Teruskan
 cancel	Batal
-playing	Dimainkan
-voice_note_progress	Nota suara  {elapsed} / {total}
 release_to_send	{time} · lepaskan untuk menghantar
 unmute	Nyahsenyap
 send_a_file	Hantar fail
@@ -469,3 +466,9 @@ live_talk	Tahan untuk bercakap
 live_speaks	{name} sedang bercakap
 live_declined	{name} tidak boleh Live sekarang.
 msg_live_hidden	Live tidak boleh digunakan semasa alamat anda disembunyikan.
+search_chats	Cari…
+mute_messages	Senyapkan mesej
+unmute_messages	Nyahsenyap mesej
+mute_hours	Selama 8 jam
+mute_week	Selama 1 minggu
+mute_always	Sentiasa

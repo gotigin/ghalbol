@@ -96,7 +96,6 @@ waiting_for_biometrics	Biometríata suyachkan…
 locked_hint	Rimanakuykunata rikunaykipaq pakasqa simiykita qillqay. Llika t'inkisqallam qhepan.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Kontaktokunata maskay…
 no_chats_yet	Manaraq rimanakuykuna kanchu
 no_chats_body	1:1 rimanakuyta qallarinaykipaq QR qhawapay utaq minkakuyta k'askachiy.
 no_matches	Manam imapas tarikunchu
@@ -124,8 +123,6 @@ file_paused	Sayachisqa
 pause	Sayachiy
 resume	Qatipay
 cancel	Chinkachiy
-playing	Uyarichichkan
-voice_note_progress	Kunka willakuy  {elapsed} / {total}
 release_to_send	{time} · apachinaykipaq kacharipay
 unmute	Kunkata kutichiy
 send_a_file	Archivota apachiy
@@ -491,3 +488,9 @@ live_talk	Rimanaykipaq ñitispa hap'iy
 live_speaks	{name} rimachkan
 live_declined	{name} kunanqa manam Live kayta atinchu.
 msg_live_hidden	Direccionniyki pakasqa kaptinqa Live mana atikunchu.
+search_chats	Maskay…
+mute_messages	Willakuykunata upallachiy
+unmute_messages	Willakuykunap kunkanta kutichiy
+mute_hours	8 horapaq
+mute_week	1 semanapaq
+mute_always	Wiñaypaq
