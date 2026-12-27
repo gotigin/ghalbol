@@ -494,3 +494,7 @@ unmute_messages	ᱠᱷᱚᱵᱚᱨ ᱟᱲᱟᱝ ᱪᱟᱹᱞᱩ
 mute_hours	8 ᱴᱟᱲᱟᱝ ᱞᱟᱹᱜᱤᱫ
 mute_week	1 ᱦᱟᱯᱛᱟ ᱞᱟᱹᱜᱤᱫ
 mute_always	ᱡᱟᱣᱜᱮ
+
+# ——— Photos and passing on ———
+forward	ᱞᱟᱦᱟ ᱠᱩᱞ ᱢᱮ
+forwarded	ᱞᱟᱦᱟ ᱠᱩᱞ ᱮᱱᱟ

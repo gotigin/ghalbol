@@ -472,3 +472,7 @@ unmute_messages	Habarlaryň sesini aç
 mute_hours	8 sagatlyk
 mute_week	1 hepdelik
 mute_always	Hemişe
+
+# ——— Photos and passing on ———
+forward	Başga birine iber
+forwarded	Başga birine iberildi

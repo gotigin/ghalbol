@@ -494,3 +494,7 @@ unmute_messages	Susa ukuthulisa imilayezo
 mute_hours	Amahora angu-8
 mute_week	Iviki elingu-1
 mute_always	Njalo
+
+# ——— Photos and passing on ———
+forward	Dlulisela
+forwarded	Kudlulisiwe

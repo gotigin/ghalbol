@@ -494,3 +494,7 @@ unmute_messages	Mesajların sesini aç
 mute_hours	8 saat
 mute_week	1 hafta
 mute_always	Her zaman
+
+# ——— Photos and passing on ———
+forward	İlet
+forwarded	İletildi

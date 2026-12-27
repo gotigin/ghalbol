@@ -494,3 +494,7 @@ unmute_messages	ເປີດ​ສຽງ​ຂໍ້ຄວາມ
 mute_hours	ເປັນ​ເວລາ 8 ຊົ່ວໂມງ
 mute_week	ເປັນ​ເວລາ 1 ອາທິດ
 mute_always	ຕະຫຼອດ
+
+# ——— Photos and passing on ———
+forward	ສົ່ງ​ຕໍ່
+forwarded	ສົ່ງ​ຕໍ່​ແລ້ວ

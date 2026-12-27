@@ -494,3 +494,7 @@ unmute_messages	संदेश अनम्यूट करें
 mute_hours	8 घंटे के लिए
 mute_week	1 हफ़्ते के लिए
 mute_always	हमेशा
+
+# ——— Photos and passing on ———
+forward	आगे भेजें
+forwarded	आगे भेजा गया

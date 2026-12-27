@@ -494,3 +494,7 @@ unmute_messages	Ativar som das mensagens
 mute_hours	Por 8 horas
 mute_week	Por 1 semana
 mute_always	Sempre
+
+# ——— Photos and passing on ———
+forward	Encaminhar
+forwarded	Encaminhada

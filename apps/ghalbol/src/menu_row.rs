@@ -15,14 +15,18 @@ const SIDE: f64 = 20.0;
 /// From the edge of the button's padding to the words.
 const WORDS_FROM: f64 = SIGN_WIDTH + 14.0;
 
+/// Beside somebody who can be chosen from a list.
+pub(crate) const NOT_CHOSEN: &str = "\u{f111}";
+pub(crate) const CHOSEN: &str = "\u{f058}";
+
 /// The colour of a sign says what kind of thing the row does, and the same sign has the same colour in
 /// every menu. The colours are in [`look`](crate::look).
 fn sign_color(sign: &str) -> Vec4 {
     let role = match sign {
         // Green, to reach somebody or go on: voice, video, add contact, resume.
         "\u{f095}" | "\u{f03d}" | "\u{f234}" | "\u{f04b}" => "sign_reach",
-        // Blue, to pass on or answer: share, join, reply.
-        "\u{f1e0}" | "\u{f0c1}" | "\u{f3e5}" => "sign_pass",
+        // Blue, to pass on or answer: share, join, reply, forward; and what is chosen.
+        "\u{f1e0}" | "\u{f0c1}" | "\u{f3e5}" | "\u{f064}" | CHOSEN => "sign_pass",
         // Purple, what is special about a chat: live, only this chat, pin.
         "\u{f519}" | "\u{f075}" | "\u{f08d}" => "sign_special",
         // Amber, to change or hold: rename and edit, pause, mute and for how long.
@@ -35,6 +39,8 @@ fn sign_color(sign: &str) -> Vec4 {
         "\u{f05e}" | "\u{f235}" | "\u{f1f8}" | "\u{f00d}" => "stop",
         // Navy, the app itself: lock.
         "\u{f023}" => "brand_ink",
+        // Pale, an empty circle: the words say it all, and the row turns blue when it is chosen.
+        NOT_CHOSEN => "line_hover",
         _ => "soft",
     };
     crate::look::color(role)

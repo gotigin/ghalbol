@@ -472,3 +472,7 @@ unmute_messages	Activa el so dels missatges
 mute_hours	Durant 8 hores
 mute_week	Durant 1 setmana
 mute_always	Sempre
+
+# ——— Photos and passing on ———
+forward	Reenvia
+forwarded	S’ha reenviat

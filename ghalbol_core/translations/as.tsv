@@ -472,3 +472,7 @@ unmute_messages	বাৰ্তা আনমিউট কৰক
 mute_hours	8 ঘণ্টাৰ বাবে
 mute_week	1 সপ্তাহৰ বাবে
 mute_always	সদায়
+
+# ——— Photos and passing on ———
+forward	ফৰৱাৰ্ড কৰক
+forwarded	ফৰৱাৰ্ড কৰা হ’ল

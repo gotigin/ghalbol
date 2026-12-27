@@ -472,3 +472,7 @@ unmute_messages	Tühista sõnumite vaigistus
 mute_hours	8 tunniks
 mute_week	1 nädalaks
 mute_always	Alati
+
+# ——— Photos and passing on ———
+forward	Edasta
+forwarded	Edastatud

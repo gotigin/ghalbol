@@ -74,6 +74,10 @@ impl App {
         let page = self.page.clone();
         let ns = self.namespace.clone();
         let result = match page.as_str() {
+            crate::app_forward::PAGE => {
+                self.forward_now(cx);
+                return;
+            }
             "join" => {
                 let invite = self.paste.trim();
                 if invite.is_empty() {
@@ -740,6 +744,7 @@ impl App {
         let field_hints = [
             (ids!(secret_input), tx("private_key_hex")),
             (ids!(search_input), tx("search_chats")),
+            (ids!(people_search), tx("search_chats")),
             (ids!(composer), tx("message")),
             (ids!(send_files_caption), tx("message")),
             (ids!(display_name_input), tx("your_name_optional")),
@@ -1547,8 +1552,8 @@ impl App {
         }
         #[cfg(target_os = "android")]
         self.take_kept_files(cx);
-        if let Some(sent) = crate::bg_jobs::take_sent_file() {
-            self.show_attach_result(cx, sent);
+        if let Some(sent) = crate::bg_jobs::take_sent() {
+            self.show_send_result(cx, sent);
         }
         if let Some(job) = crate::bg_jobs::take_attachment_fetch() {
             let note = match &job.result {

@@ -109,7 +109,7 @@ pub fn file_to_send(path: &str) -> Option<(String, u64)> {
 #[cfg(target_os = "android")]
 pub fn keep_picked_file(app_namespace: &str, picked: &str) -> Result<String, String> {
     let (name, _, mut file) = crate::incoming_call_android::open_content_uri(picked)?;
-    let path = crate::attach_v1::stage_picked_file(app_namespace, &name, &mut file)?;
+    let path = crate::attach_v1::keep_to_send(app_namespace, &name, &mut file)?;
     Ok(path.display().to_string())
 }
 

@@ -494,3 +494,7 @@ unmute_messages	संदेश अनम्यूट करू
 mute_hours	8 घंटा लेल
 mute_week	1 सप्ताह लेल
 mute_always	सदिखन
+
+# ——— Photos and passing on ———
+forward	आगाँ पठाउ
+forwarded	आगाँ पठाओल गेल

@@ -494,3 +494,7 @@ unmute_messages	メッセージのミュートを解除
 mute_hours	8時間
 mute_week	1週間
 mute_always	常に
+
+# ——— Photos and passing on ———
+forward	転送
+forwarded	転送しました

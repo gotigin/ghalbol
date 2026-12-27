@@ -494,3 +494,7 @@ unmute_messages	Միացնել հաղորդագրությունների ձայն
 mute_hours	8 ժամով
 mute_week	1 շաբաթով
 mute_always	Միշտ
+
+# ——— Photos and passing on ———
+forward	Փոխանցել
+forwarded	Փոխանցված է

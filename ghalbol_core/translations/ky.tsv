@@ -472,3 +472,7 @@ unmute_messages	Билдирүүлөрдүн үнүн кайтаруу
 mute_hours	8 саатка
 mute_week	1 жумага
 mute_always	Дайыма
+
+# ——— Photos and passing on ———
+forward	Башкага жөнөтүү
+forwarded	Башкага жөнөтүлдү

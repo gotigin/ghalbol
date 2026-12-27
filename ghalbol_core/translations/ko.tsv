@@ -494,3 +494,7 @@ unmute_messages	메시지 알림 켜기
 mute_hours	8시간 동안
 mute_week	1주일 동안
 mute_always	항상
+
+# ——— Photos and passing on ———
+forward	전달
+forwarded	전달했습니다
