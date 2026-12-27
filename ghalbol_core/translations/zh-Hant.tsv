@@ -494,3 +494,7 @@ unmute_messages	取消訊息靜音
 mute_hours	8 小時
 mute_week	1 週
 mute_always	永久
+
+# ——— Photos and passing on ———
+forward	轉寄
+forwarded	已轉寄

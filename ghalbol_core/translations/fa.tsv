@@ -494,3 +494,7 @@ unmute_messages	صدادار کردن پیام‌ها
 mute_hours	برای 8 ساعت
 mute_week	برای 1 هفته
 mute_always	همیشه
+
+# ——— Photos and passing on ———
+forward	هدایت
+forwarded	هدایت شد

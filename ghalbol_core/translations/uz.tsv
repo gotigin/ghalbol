@@ -494,3 +494,7 @@ unmute_messages	Xabarlar ovozini yoqish
 mute_hours	8 soatga
 mute_week	1 haftaga
 mute_always	Doim
+
+# ——— Photos and passing on ———
+forward	Uzatish
+forwarded	Uzatildi

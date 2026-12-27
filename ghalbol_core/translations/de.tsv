@@ -472,3 +472,7 @@ unmute_messages	Stummschaltung aufheben
 mute_hours	Für 8 Stunden
 mute_week	Für 1 Woche
 mute_always	Immer
+
+# ——— Photos and passing on ———
+forward	Weiterleiten
+forwarded	Weitergeleitet

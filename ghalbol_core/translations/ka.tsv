@@ -494,3 +494,7 @@ unmute_messages	შეტყობინებების ხმის ჩა�
 mute_hours	8 საათით
 mute_week	1 კვირით
 mute_always	ყოველთვის
+
+# ——— Photos and passing on ———
+forward	გადაგზავნა
+forwarded	გადაიგზავნა

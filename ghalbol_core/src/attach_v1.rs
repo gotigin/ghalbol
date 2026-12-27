@@ -204,9 +204,8 @@ fn attach_root(app_namespace: &str) -> Result<PathBuf, String> {
     Ok(p)
 }
 
-/// Keep a picked file, encrypted, as `{attach}/outgoing/{unique}/{name}` so the file keeps its name.
-#[cfg(any(test, target_os = "android"))]
-pub fn stage_picked_file(
+/// Keep a file that is to be sent, encrypted, as `{attach}/outgoing/{unique}/{name}` so the file keeps its name.
+pub fn keep_to_send(
     app_namespace: &str,
     name: &str,
     content: &mut dyn std::io::Read,
@@ -220,7 +219,7 @@ pub fn stage_picked_file(
     Ok(p)
 }
 
-/// Remove what [`stage_picked_file`] kept. Any other path is left alone.
+/// Remove what [`keep_to_send`] kept. Any other path is left alone.
 #[cfg(any(test, target_os = "android"))]
 pub fn drop_staged_file(app_namespace: &str, path: &str) -> Result<(), String> {
     if !Path::new(path).starts_with(attach_root(app_namespace)?.join("outgoing")) {
@@ -944,7 +943,7 @@ mod tests {
         let ns = "dev.picked";
         let cfg = crate::app_paths::storage_config_for_namespace(ns);
         let there = |path: &str| crate::local_media::len(&cfg, path).is_some();
-        let picked = stage_picked_file(ns, "tea.jpg", &mut b"picture".as_slice()).unwrap();
+        let picked = keep_to_send(ns, "tea.jpg", &mut b"picture".as_slice()).unwrap();
         let picked = picked.to_str().unwrap();
         let arrived = downloads_root(ns).unwrap().join("m1-tea.jpg");
         crate::local_media::write(&cfg, &arrived, b"theirs").unwrap();

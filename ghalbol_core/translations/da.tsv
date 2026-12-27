@@ -494,3 +494,7 @@ unmute_messages	Slå lyden til for beskeder
 mute_hours	I 8 timer
 mute_week	I 1 uge
 mute_always	Altid
+
+# ——— Photos and passing on ———
+forward	Videresend
+forwarded	Videresendt

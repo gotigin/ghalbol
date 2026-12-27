@@ -70,10 +70,11 @@ impl App {
     /// Pages where every row is a choice of its own have no button at the bottom.
     pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
         let is_list = matches!(self.page.as_str(), "contacts" | "blocked" | "lang" | "copies_kept");
+        let nobody = self.page == crate::app_forward::PAGE && !self.forward.as_ref().is_some_and(|f| f.has_people());
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
         self.ui
             .widget(cx, ids!(sheet_action))
-            .set_visible(cx, room && !is_list);
+            .set_visible(cx, room && !is_list && !nobody);
     }
 
     /// After a draw: scroll the page so that the field in use is on it.
@@ -117,7 +118,7 @@ impl App {
     /// The screens were set anew (the phone turned): an empty field shows its hint as dark as text
     /// until its animator, which still holds the state, plays it again.
     pub(crate) fn show_hints_again(&mut self, cx: &mut Cx) {
-        let others: [&[LiveId]; 3] = [ids!(search_input), ids!(composer), ids!(send_files_caption)];
+        let others: [&[LiveId]; 4] = [ids!(search_input), ids!(people_search), ids!(composer), ids!(send_files_caption)];
         for id in FIELDS.iter().map(|(field, _)| *field).chain(others) {
             let field = self.ui.text_input(cx, id);
             let Some(mut field) = field.borrow_mut() else { continue };

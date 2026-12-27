@@ -472,3 +472,7 @@ unmute_messages	सन्देशानां मौनं त्यजतु
 mute_hours	8 होराः यावत्
 mute_week	1 सप्ताहं यावत्
 mute_always	सर्वदा
+
+# ——— Photos and passing on ———
+forward	अग्रे प्रेषयतु
+forwarded	अग्रे प्रेषितम्

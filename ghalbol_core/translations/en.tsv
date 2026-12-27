@@ -496,3 +496,7 @@ unmute_messages	Unmute messages
 mute_hours	For 8 hours
 mute_week	For 1 week
 mute_always	Always
+
+# ——— Photos and passing on ———
+forward	Forward
+forwarded	Forwarded

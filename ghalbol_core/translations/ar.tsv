@@ -494,3 +494,7 @@ unmute_messages	إلغاء كتم الرسائل
 mute_hours	لمدة 8 ساعات
 mute_week	لمدة أسبوع
 mute_always	دائمًا
+
+# ——— Photos and passing on ———
+forward	إعادة توجيه
+forwarded	تمت إعادة التوجيه

@@ -363,7 +363,7 @@ impl App {
             return;
         };
         // One after the other, so that they arrive in this order.
-        crate::bg_jobs::send_file(move || {
+        crate::bg_jobs::send_off("msg_file_queued", move || {
             let mut sent = Ok(());
             for item in &files.items {
                 sent = sent.and(host::send_attachment(&files.peer, &item.path, item.caption.trim()));

@@ -494,3 +494,7 @@ unmute_messages	Ka qaad aamusnaanta fariimaha
 mute_hours	8 saacadood
 mute_week	1 toddobaad
 mute_always	Had iyo jeer
+
+# ——— Photos and passing on ———
+forward	Gudbi
+forwarded	Waa la gudbiyay
