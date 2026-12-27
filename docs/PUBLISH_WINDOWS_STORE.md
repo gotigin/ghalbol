@@ -4,7 +4,16 @@ Store package: **MSIX**
 Desktop id: **`com.ghalbol`**  
 Product name: **GhalBol**  
 Store account: the company's Partner Center account (GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED)  
-Identity: **not reserved yet**. When the name GhalBol is reserved there, copy the three values of its Product identity page into `apps/ghalbol/scripts/msix.sh` (one place, stand-ins until then) and here. The Store refuses a package with other values, and the Identity Name never changes after the first publish.  
+Identity, copied from its Product identity page on 2026-12-27 (one place in the code: `apps/ghalbol/scripts/msix.sh`; the Store refuses a package with other values, and the name never changes after the first publish):
+
+| Partner Center | Value |
+| --- | --- |
+| Package/Identity/Name | `Gotigin.GhalBol` |
+| Package/Identity/Publisher | `CN=133AEBB7-60E1-4947-BB31-A7C8E52EAB8A` |
+| Package/Properties/PublisherDisplayName | `Gotigin` |
+| Package family name | `Gotigin.GhalBol_c2rthac0dwa0a` |
+| Store ID | `9NQPZD5HTJP9` |
+
 Product version: Cargo `version` in [`../apps/ghalbol/Cargo.toml`](../apps/ghalbol/Cargo.toml) → MSIX `a.b.c.0`.  
 Local data: `%LOCALAPPDATA%\com.ghalbol\data` (packaged classic / mediumIL — same path as the MSI).  
 Publisher shown in the sideload uninstall entry: **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**
