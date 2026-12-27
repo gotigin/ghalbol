@@ -62,7 +62,7 @@ try {
   $second = Start-Process $exe -ArgumentList 'ghalbol://connect/test' -PassThru -RedirectStandardError "$env:TEMP\second.txt"
   $ended = $second.WaitForExit(20000)
   Write-Host "second start ended: $ended after $($clock.ElapsedMilliseconds) ms"
-  Get-Content "$env:TEMP\first.txt", "$env:TEMP\second.txt" | Select-String '\[start\]|\[notice\]|panic' | Write-Host
+  Get-Content "$env:TEMP\first.txt", "$env:TEMP\second.txt" | Select-String '\[start\]|\[notice\]|D3D11|panic' -Context 0, 2 | Out-String | Write-Host
   if (-not $ended -or $running.HasExited) { throw 'the second start must end, and the first stay' }
   if (-not (Select-String -Path "$env:TEMP\first.txt" -Pattern 'started again, for an invitation' -Quiet)) { throw 'the link did not reach the first copy' }
   $running | Stop-Process -Force

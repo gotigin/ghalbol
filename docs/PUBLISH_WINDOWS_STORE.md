@@ -72,7 +72,7 @@ Linux static pre-check of the exe and MSIX (WACK-shaped):
 
 On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certification Kit. The workflow **Packages** (`.github/workflows/packages.yml`) builds the MSIX and runs both checks; the file and the report are at the bottom of the run's page.
 
-The same workflow starts the package on Windows (`scripts/windows/check-app.ps1`): one copy stays running after a second start and after an invitation link, and the start asks for the password with a notice. It also shows, replaces, clicks and closes real notices (the ignored test in `windows_notice.rs`). The pictures of the screen are in the run's `windows-check` file. Calls, sound and the camera need a person at a real computer.
+The same workflow starts the package on Windows, on a computer without a graphics card (`scripts/windows/check-app.ps1`): one copy stays running after a second start and after an invitation link, and the start asks for the password with a notice. It also shows, replaces, clicks and closes real notices (the ignored test in `windows_notice.rs`). The pictures of the screen are in the run's `windows-check` file. Calls, sound and the camera need a person at a real computer.
 
 ## Upload
 
