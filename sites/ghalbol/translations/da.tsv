@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Pak udgivelsesarkivet ud, derefter ./install.sh (pr. bruger) eller ./run.sh for at prøve på stedet.
 names_eyebrow	Navne
 names_title	Varemærke, virksomhed, mærke
-names_body	Gotigin er varemærket (Der hvor teknologien møder opdagelsen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er virksomheden. GhalBol er mærket for kommunikationsprodukter; dette websted er ghalbol.com. Beskedtjenesten er det, der udgives i dag. Pakkenavne og domæne forbliver ghalbol — ét ord. Der er ikke et separat mærke i camel case.
+names_body	Gotigin er varemærket (Der hvor teknologien møder opdagelsen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er virksomheden. GhalBol er mærket for kommunikationsprodukter; dette websted er ghalbol.com. Beskedtjenesten er det, der udgives i dag. Pakkenavne og domæne forbliver ghalbol — ét ord.
 linux_eyebrow	Skrivebord
 linux_title	GhalBol til Linux
 linux_lead	Produktionspakke til x86_64. Pak arkivet ud, og kør derefter ./install.sh (pr. bruger, til ~/.local) eller ./run.sh for at prøve på stedet.

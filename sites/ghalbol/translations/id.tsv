@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Ekstrak arsip rilis, lalu ./install.sh (per pengguna) atau ./run.sh untuk mencoba di tempat.
 names_eyebrow	Nama
 names_title	Merek dagang, perusahaan, merek
-names_body	Gotigin adalah merek dagang (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED adalah perusahaannya. GhalBol adalah merek produk komunikasi; situs ini ghalbol.com. Pengirim pesan adalah yang terbit hari ini. Nama paket dan domain tetap ghalbol — satu kata. Tidak ada merek camel case yang terpisah.
+names_body	Gotigin adalah merek dagang (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED adalah perusahaannya. GhalBol adalah merek produk komunikasi; situs ini ghalbol.com. Pengirim pesan adalah yang terbit hari ini. Nama paket dan domain tetap ghalbol — satu kata.
 linux_eyebrow	Desktop
 linux_title	GhalBol untuk Linux
 linux_lead	Bundel produksi x86_64. Ekstrak arsip, lalu jalankan ./install.sh (per pengguna, ke ~/.local) atau ./run.sh untuk mencoba di tempat.

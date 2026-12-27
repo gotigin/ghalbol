@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Oħroġ l-arkivju tar-rilaxx, imbagħad ./install.sh (għal kull utent) jew ./run.sh biex tipprovaha fil-post.
 names_eyebrow	Ismijiet
 names_title	Marka, kumpanija, ditta
-names_body	Gotigin hija l-marka (Fejn it-teknoloġija tiltaqa' mal-iskoperta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED hija l-kumpanija. GhalBol hija l-marka għall-prodotti tal-komunikazzjoni; dan is-sit huwa ghalbol.com. Il-messaġġier huwa dak li joħroġ illum. L-ismijiet tal-pakketti u d-dominju jibqgħu ghalbol — kelma waħda. M'hemmx marka camel-case separata.
+names_body	Gotigin hija l-marka (Fejn it-teknoloġija tiltaqa' mal-iskoperta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED hija l-kumpanija. GhalBol hija l-marka għall-prodotti tal-komunikazzjoni; dan is-sit huwa ghalbol.com. Il-messaġġier huwa dak li joħroġ illum. L-ismijiet tal-pakketti u d-dominju jibqgħu ghalbol — kelma waħda.
 linux_eyebrow	Skrivanija
 linux_title	GhalBol għal Linux
 linux_lead	Pakkett ta' produzzjoni x86_64. Oħroġ l-arkivju u mexxi ./install.sh (għal kull utent, f'~/.local) jew ./run.sh biex tipprovaha fil-post.

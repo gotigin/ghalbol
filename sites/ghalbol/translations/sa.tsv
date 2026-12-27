@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	विमोचनसङ्ग्रहं निष्कास्य, ततः ./install.sh (प्रत्येकप्रयोक्त्रे) वा स्थाने प्रयोजनाय ./run.sh.
 names_eyebrow	नामानि
 names_title	व्यापारचिह्नम्, कम्पनी, चिह्नम्
-names_body	Gotigin व्यापारचिह्नम् अस्ति (यत्र तन्त्रज्ञानम् अन्वेषणेन मिलति). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कम्पनी अस्ति. GhalBol संचारोत्पादानां चिह्नम्; इदं स्थलं ghalbol.com. सन्देशवाहकः अद्य निर्गच्छति. सञ्चयनामानि डोमेनं च ghalbol तिष्ठन्ति — एकः शब्दः. पृथक् camel-case चिह्नं नास्ति.
+names_body	Gotigin व्यापारचिह्नम् अस्ति (यत्र तन्त्रज्ञानम् अन्वेषणेन मिलति). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कम्पनी अस्ति. GhalBol संचारोत्पादानां चिह्नम्; इदं स्थलं ghalbol.com. सन्देशवाहकः अद्य निर्गच्छति. सञ्चयनामानि डोमेनं च ghalbol तिष्ठन्ति — एकः शब्दः.
 linux_eyebrow	डेस्कटॉप
 linux_title	Linux अर्थे GhalBol
 linux_lead	x86_64 उत्पादनसञ्चयः. सङ्ग्रहं निष्कास्य ./install.sh (प्रत्येकप्रयोक्त्रे, ~/.local मध्ये) वा स्थाने प्रयोजनाय ./run.sh चालयतु.

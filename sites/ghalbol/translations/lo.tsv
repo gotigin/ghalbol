@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	ແຕກ​ແຟ້ມ​ປ່ອຍ, ແລ້ວ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.
 names_eyebrow	ຊື່
 names_title	ເຄື່ອງໝາຍການຄ້າ, ບໍລິສັດ, ແບຣນ
-names_body	Gotigin ແມ່ນ​ເຄື່ອງໝາຍການຄ້າ (ບ່ອນ​ທີ່​ເຕັກ​ໂນ​ໂລ​ຊີ​ພົບ​ການຄົ້ນ​ພົບ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ແມ່ນບໍ​ລິ​ສັດ. GhalBol ແມ່ນ​ແບຣນ​ສຳລັບ​ຜະລິດຕະພັນ​ສື່ສານ. ເວັບ​ນີ້ແມ່ນ ghalbol.com. ຜູ້ສົ່ງຂ່າວ​ແມ່ນ​ສິ່ງ​ທີ່​ອອກ​ມື້ນີ້. ຊື່​ແພັກ​ແລະ​ໂດ​ເມນ​ຢູ່ ghalbol — ຄຳ​ດຽວ. ບໍ່​ມີ​ແບຣນ camel-case ແຍກ.
+names_body	Gotigin ແມ່ນ​ເຄື່ອງໝາຍການຄ້າ (ບ່ອນ​ທີ່​ເຕັກ​ໂນ​ໂລ​ຊີ​ພົບ​ການຄົ້ນ​ພົບ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ແມ່ນບໍ​ລິ​ສັດ. GhalBol ແມ່ນ​ແບຣນ​ສຳລັບ​ຜະລິດຕະພັນ​ສື່ສານ. ເວັບ​ນີ້ແມ່ນ ghalbol.com. ຜູ້ສົ່ງຂ່າວ​ແມ່ນ​ສິ່ງ​ທີ່​ອອກ​ມື້ນີ້. ຊື່​ແພັກ​ແລະ​ໂດ​ເມນ​ຢູ່ ghalbol — ຄຳ​ດຽວ.
 linux_eyebrow	ໂຕະ
 linux_title	GhalBol ສຳລັບ Linux
 linux_lead	ມັດ​ຜະລິດ x86_64. ແຕກ​ແຟ້ມ, ແລ້ວ​ແລ່ນ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້​ເຂົ້າ ~/.local) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.

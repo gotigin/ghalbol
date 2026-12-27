@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Çpaketoni arkivin e lëshimit, pastaj ./install.sh (për përdorues) ose ./run.sh për ta provuar në vend.
 names_eyebrow	Emrat
 names_title	Markë tregtare, kompani, markë
-names_body	Gotigin është marka tregtare (Ku teknologjia takon zbulimin). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED është kompania. GhalBol është marka për produktet e komunikimit; ky sajt është ghalbol.com. Lajmëtari është ajo që del sot. Emrat e paketave dhe domeni mbeten ghalbol — një fjalë. Nuk ka markë të veçantë camel-case.
+names_body	Gotigin është marka tregtare (Ku teknologjia takon zbulimin). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED është kompania. GhalBol është marka për produktet e komunikimit; ky sajt është ghalbol.com. Lajmëtari është ajo që del sot. Emrat e paketave dhe domeni mbeten ghalbol — një fjalë.
 linux_eyebrow	Desktopi
 linux_title	GhalBol për Linux
 linux_lead	Paketë prodhimi x86_64. Çpaketoni arkivin dhe nisni ./install.sh (për përdorues, në ~/.local) ose ./run.sh për ta provuar në vend.

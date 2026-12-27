@@ -50,7 +50,7 @@ pub const EN: &[(&str, &str)] = &[
     ("plat_linux_body", "Extract the release archive, then ./install.sh (per-user) or ./run.sh to try in place."),
     ("names_eyebrow", "Names"),
     ("names_title", "Trademark, company, brand"),
-    ("names_body", "Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is the company. GhalBol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word. There is no separate camel-case brand."),
+    ("names_body", "Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is the company. GhalBol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word."),
     ("linux_eyebrow", "Desktop"),
     ("linux_title", "GhalBol for Linux"),
     ("linux_lead", "x86_64 production bundle. Extract the archive, then run ./install.sh (per-user into ~/.local) or ./run.sh to try it in place."),

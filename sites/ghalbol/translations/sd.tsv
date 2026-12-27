@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	رليز آرڪائيو ڪڍو، پوءِ ./install.sh (هر استعمال ڪندڙ) يا جاءِ تي ڪوشش لاءِ ./run.sh.
 names_eyebrow	نالا
 names_title	واپاري نشان، ڪمپني، برانڊ
-names_body	Gotigin واپاري نشان آهي (جتي ٽيڪنالاجي دريافت سان ملي ٿي). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ڪمپني آهي. GhalBol رابطي جي پراڊڪٽ جو برانڊ آهي؛ هي سائيٽ ghalbol.com آهي. پيغام رسائيندڙ اڄ نڪري ٿو. پيڪيج نالا ۽ ڊومين ghalbol رهندا آهن — هڪ لفظ. الڳ camel-case برانڊ ناهي.
+names_body	Gotigin واپاري نشان آهي (جتي ٽيڪنالاجي دريافت سان ملي ٿي). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ڪمپني آهي. GhalBol رابطي جي پراڊڪٽ جو برانڊ آهي؛ هي سائيٽ ghalbol.com آهي. پيغام رسائيندڙ اڄ نڪري ٿو. پيڪيج نالا ۽ ڊومين ghalbol رهندا آهن — هڪ لفظ.
 linux_eyebrow	ڊيسڪ ٽاپ
 linux_title	Linux لاءِ GhalBol
 linux_lead	x86_64 پيداوار بنڊل. آرڪائيو ڪڍو، پوءِ ./install.sh (هر استعمال ڪندڙ، ~/.local اندر) يا جاءِ تي ڪوشش لاءِ ./run.sh هلايو.

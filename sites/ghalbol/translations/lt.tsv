@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Išpakuokite laidos archyvą, tada ./install.sh (vienam naudotojui) arba ./run.sh, kad išbandytumėte vietoje.
 names_eyebrow	Pavadinimai
 names_title	Prekės ženklas, įmonė, ženklas
-names_body	Gotigin yra prekės ženklas (Kur technologija susitinka su atradimu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yra įmonė. GhalBol yra ryšio produktų ženklas; ši svetainė yra ghalbol.com. Žinučių programa yra tai, kas išeina šiandien. Paketų vardai ir domenas lieka ghalbol — vienas žodis. Atskiras camel-case ženklas neegzistuoja.
+names_body	Gotigin yra prekės ženklas (Kur technologija susitinka su atradimu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yra įmonė. GhalBol yra ryšio produktų ženklas; ši svetainė yra ghalbol.com. Žinučių programa yra tai, kas išeina šiandien. Paketų vardai ir domenas lieka ghalbol — vienas žodis.
 linux_eyebrow	Darbalaukis
 linux_title	GhalBol skirtas Linux
 linux_lead	x86_64 gamybos paketas. Išpakuokite archyvą ir paleiskite ./install.sh (vienam naudotojui, į ~/.local) arba ./run.sh, kad išbandytumėte vietoje.

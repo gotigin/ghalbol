@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	فك أرشيف الإصدار، ثم ./install.sh (لكل مستخدم) أو ./run.sh للتجربة في المكان.
 names_eyebrow	الأسماء
 names_title	علامة تجارية، شركة، علامة
-names_body	Gotigin هي العلامة التجارية (حيث تلتقي التقنية بالاكتشاف). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED هي الشركة. GhalBol علامة منتجات الاتصال؛ هذا الموقع هو ghalbol.com. المراسل هو ما يصدر اليوم. تبقى أسماء الحزم والنطاق ghalbol — كلمة واحدة. لا توجد علامة منفصلة بأسلوب camel case.
+names_body	Gotigin هي العلامة التجارية (حيث تلتقي التقنية بالاكتشاف). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED هي الشركة. GhalBol علامة منتجات الاتصال؛ هذا الموقع هو ghalbol.com. المراسل هو ما يصدر اليوم. تبقى أسماء الحزم والنطاق ghalbol — كلمة واحدة.
 linux_eyebrow	سطح المكتب
 linux_title	GhalBol لـLinux
 linux_lead	حزمة إنتاج x86_64. فك الأرشيف، ثم شغّل ./install.sh (لكل مستخدم في ~/.local) أو ./run.sh للتجربة في المكان.

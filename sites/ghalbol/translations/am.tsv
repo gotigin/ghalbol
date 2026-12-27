@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	የልቀት ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ) ወይም በቦታው ለመሞከር ./run.sh።
 names_eyebrow	ስሞች
 names_title	የንግድ ምልክት፣ ኩባንያ፣ ብራንድ
-names_body	Gotigin የንግድ ምልክት ነው (ቴክኖሎጂ ግኝትን የሚገናኝበት ቦታ)። GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ኩባንያው ነው። GhalBol የመገናኛ ምርቶች ብራንድ ነው። ይህ ጣቢያ ghalbol.com ነው። መልእክተኛው ዛሬ የሚወጣው ነው። የጥቅል ስሞች እና ጎራው ghalbol ሆነው ይቀራሉ — አንድ ቃል። የተለየ camel-case ብራንድ የለም።
+names_body	Gotigin የንግድ ምልክት ነው (ቴክኖሎጂ ግኝትን የሚገናኝበት ቦታ)። GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ኩባንያው ነው። GhalBol የመገናኛ ምርቶች ብራንድ ነው። ይህ ጣቢያ ghalbol.com ነው። መልእክተኛው ዛሬ የሚወጣው ነው። የጥቅል ስሞች እና ጎራው ghalbol ሆነው ይቀራሉ — አንድ ቃል።
 linux_eyebrow	ዴስክቶፕ
 linux_title	ለ Linux GhalBol
 linux_lead	የ x86_64 ምርት ጥቅል። ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ፣ በ ~/.local ውስጥ) ወይም በቦታው ለመሞከር ./run.sh ያሂዱ።

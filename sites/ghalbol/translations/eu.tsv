@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Atera argitalpen-artxiboa, gero ./install.sh (erabiltzaileko) edo ./run.sh bertan probatzeko.
 names_eyebrow	Izenak
 names_title	Marka erregistratua, enpresa, marka
-names_body	Gotigin marka erregistratua da (Teknologia aurkikuntzarekin elkartzen den tokia). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED enpresa da. GhalBol komunikazio-produktuen marka da; gune hau ghalbol.com da. Mezularia da gaur ateratzen dena. Pakete-izenak eta domeinua ghalbol geratzen dira — hitz bat. Ez dago camel-case marka bereizirik.
+names_body	Gotigin marka erregistratua da (Teknologia aurkikuntzarekin elkartzen den tokia). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED enpresa da. GhalBol komunikazio-produktuen marka da; gune hau ghalbol.com da. Mezularia da gaur ateratzen dena. Pakete-izenak eta domeinua ghalbol geratzen dira — hitz bat.
 linux_eyebrow	Mahaigaina
 linux_title	GhalBol Linuxerako
 linux_lead	x86_64 ekoizpen-paketea. Atera artxiboa eta exekutatu ./install.sh (erabiltzaileko, ~/.local barruan) edo ./run.sh bertan probatzeko.

@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	रिलीज अभिलेख कड्ढो, फ्ही ./install.sh (हर प्रयोक्ता आस्तै) जां जगह उप्पर कोशिश आस्तै ./run.sh.
 names_eyebrow	नां
 names_title	ट्रेडमार्क, कंपनी, ब्रांड
-names_body	Gotigin ट्रेडमार्क ऐ (जित्थें तकनीक खोज कन्नै मिलदी ऐ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कंपनी ऐ. GhalBol संचार उत्पाद दा ब्रांड ऐ; एह् साइट ghalbol.com ऐ. संदेशवाहक अज्ज निकळदा ऐ. पैकेज नां ते डोमेन ghalbol रौंह्‌दे न — इक शब्द. अलग camel-case ब्रांड नेईं.
+names_body	Gotigin ट्रेडमार्क ऐ (जित्थें तकनीक खोज कन्नै मिलदी ऐ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कंपनी ऐ. GhalBol संचार उत्पाद दा ब्रांड ऐ; एह् साइट ghalbol.com ऐ. संदेशवाहक अज्ज निकळदा ऐ. पैकेज नां ते डोमेन ghalbol रौंह्‌दे न — इक शब्द.
 linux_eyebrow	डेस्कटॉप
 linux_title	Linux आस्तै GhalBol
 linux_lead	x86_64 उत्पादन बंडल. अभिलेख कड्ढियै ./install.sh (हर प्रयोक्ता आस्तै, ~/.local च) जां जगह उप्पर कोशिश आस्तै ./run.sh चलाओ.

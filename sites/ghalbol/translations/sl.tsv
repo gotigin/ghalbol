@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Razširite arhiv izdaje, nato ./install.sh (na uporabnika) ali ./run.sh, da preizkusite na mestu.
 names_eyebrow	Imena
 names_title	Blagovna znamka, podjetje, znamka
-names_body	Gotigin je blagovna znamka (Kjer se tehnologija sreča z odkritjem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je podjetje. GhalBol je znamka za izdelke sporazumevanja; to mesto je ghalbol.com. Glasnik je tisto, kar danes izide. Imena paketov in domena ostanejo ghalbol — ena beseda. Ni ločene znamke v camel-case.
+names_body	Gotigin je blagovna znamka (Kjer se tehnologija sreča z odkritjem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je podjetje. GhalBol je znamka za izdelke sporazumevanja; to mesto je ghalbol.com. Glasnik je tisto, kar danes izide. Imena paketov in domena ostanejo ghalbol — ena beseda.
 linux_eyebrow	Namizje
 linux_title	GhalBol za Linux
 linux_lead	Proizvodni paket x86_64. Razširite arhiv, nato zaženite ./install.sh (na uporabnika, v ~/.local) ali ./run.sh, da preizkusite na mestu.

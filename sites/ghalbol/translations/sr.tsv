@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Распакујте архиву издања, затим ./install.sh (по кориснику) или ./run.sh да пробате на лицу места.
 names_eyebrow	Имена
 names_title	Жиг, компанија, бренд
-names_body	Gotigin је жиг (Где се технологија среће с открићем). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED је компанија. GhalBol је бренд за производе комуникације; овај сајт је ghalbol.com. Месинџер је оно што данас излази. Имена пакета и домен остају ghalbol — једна реч. Нема засебног camel-case бренда.
+names_body	Gotigin је жиг (Где се технологија среће с открићем). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED је компанија. GhalBol је бренд за производе комуникације; овај сајт је ghalbol.com. Месинџер је оно што данас излази. Имена пакета и домен остају ghalbol — једна реч.
 linux_eyebrow	Радна површина
 linux_title	GhalBol за Linux
 linux_lead	Производни пакет x86_64. Распакујте архиву, затим покрените ./install.sh (по кориснику, у ~/.local) или ./run.sh да пробате на лицу места.

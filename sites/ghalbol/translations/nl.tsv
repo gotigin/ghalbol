@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Pak het release-archief uit, daarna ./install.sh (per gebruiker) of ./run.sh om het ter plaatse te proberen.
 names_eyebrow	Namen
 names_title	Handelsmerk, bedrijf, merk
-names_body	Gotigin is het handelsmerk (Waar technologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is het bedrijf. GhalBol is het merk voor communicatieproducten; deze site is ghalbol.com. De messenger is wat er vandaag uitkomt. Pakketnamen en het domein blijven ghalbol — één woord. Er is geen apart merk in camel case.
+names_body	Gotigin is het handelsmerk (Waar technologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is het bedrijf. GhalBol is het merk voor communicatieproducten; deze site is ghalbol.com. De messenger is wat er vandaag uitkomt. Pakketnamen en het domein blijven ghalbol — één woord.
 linux_eyebrow	Bureaublad
 linux_title	GhalBol voor Linux
 linux_lead	Productiepakket voor x86_64. Pak het archief uit en voer daarna ./install.sh uit (per gebruiker, in ~/.local) of ./run.sh om het ter plaatse te proberen.

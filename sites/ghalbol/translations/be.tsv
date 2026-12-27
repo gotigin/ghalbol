@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Распакуйце архіў выпуску, потым ./install.sh (на карыстальніка) або ./run.sh, каб паспрабаваць на месцы.
 names_eyebrow	Імёны
 names_title	Гандлёвы знак, кампанія, марка
-names_body	Gotigin — гэта гандлёвы знак (Дзе тэхналогія сустракае адкрыццё). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — гэта кампанія. GhalBol — марка для камунікацыйных прадуктаў; гэты сайт — ghalbol.com. Паведамляльнік — тое, што выходзіць сёння. Імёны пакетаў і дамен застаюцца ghalbol — адно слова. Асобнай маркі ў camel-case няма.
+names_body	Gotigin — гэта гандлёвы знак (Дзе тэхналогія сустракае адкрыццё). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — гэта кампанія. GhalBol — марка для камунікацыйных прадуктаў; гэты сайт — ghalbol.com. Паведамляльнік — тое, што выходзіць сёння. Імёны пакетаў і дамен застаюцца ghalbol — адно слова.
 linux_eyebrow	Працоўны стол
 linux_title	GhalBol для Linux
 linux_lead	Вытворчы пакет x86_64. Распакуйце архіў і запусціце ./install.sh (на карыстальніка, у ~/.local) або ./run.sh, каб паспрабаваць на месцы.

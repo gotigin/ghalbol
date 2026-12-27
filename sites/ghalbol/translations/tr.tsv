@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Yayın arşivini açın, sonra ./install.sh (kullanıcı başına) veya yerinde denemek için ./run.sh.
 names_eyebrow	Adlar
 names_title	Ticari marka, şirket, marka
-names_body	Gotigin ticari markadır (Teknolojinin keşifle buluştuğu yer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED şirkettir. GhalBol iletişim ürünlerinin markasıdır; bu site ghalbol.com’dur. İleti uygulaması bugün çıkan şeydir. Paket adları ve alan adı ghalbol kalır — tek sözcük. Ayrı bir camel case marka yoktur.
+names_body	Gotigin ticari markadır (Teknolojinin keşifle buluştuğu yer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED şirkettir. GhalBol iletişim ürünlerinin markasıdır; bu site ghalbol.com’dur. İleti uygulaması bugün çıkan şeydir. Paket adları ve alan adı ghalbol kalır — tek sözcük.
 linux_eyebrow	Masaüstü
 linux_title	Linux için GhalBol
 linux_lead	x86_64 üretim paketi. Arşivi açın, sonra ./install.sh çalıştırın (kullanıcı başına, ~/.local içine) veya yerinde denemek için ./run.sh.

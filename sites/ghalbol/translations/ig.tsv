@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Wepụta ebe nchekwa mwepụta, wee ./install.sh (maka onye ọrụ) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.
 names_eyebrow	Aha
 names_title	Akara ahịa, ụlọ ọrụ, akara
-names_body	Gotigin bụ akara ahịa (Ebe teknụzụ na nchọpụta na-ezute). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED bụ ụlọ ọrụ. GhalBol bụ akara maka ngwaahịa nkwukọrịta; saịtị a bụ ghalbol.com. Onye ozi bụ ihe na-apụta taa. Aha ngwugwu na ngalaba na-anọgide ghalbol — otu okwu. Enweghị akara camel-case dị iche.
+names_body	Gotigin bụ akara ahịa (Ebe teknụzụ na nchọpụta na-ezute). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED bụ ụlọ ọrụ. GhalBol bụ akara maka ngwaahịa nkwukọrịta; saịtị a bụ ghalbol.com. Onye ozi bụ ihe na-apụta taa. Aha ngwugwu na ngalaba na-anọgide ghalbol — otu okwu.
 linux_eyebrow	Desktọpụ
 linux_title	GhalBol maka Linux
 linux_lead	Ngwugwu mmepụta x86_64. Wepụta ebe nchekwa wee mee ./install.sh (maka onye ọrụ, n'ime ~/.local) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.

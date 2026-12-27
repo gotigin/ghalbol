@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	রিলিজ আর্কাইভ খুল, উত্তরে ./install.sh (প্রতি ব্যবহারকারী) নংগা জাগাও চেষ্টা লাগি ./run.sh.
 names_eyebrow	নাম
 names_title	ট্রেডমার্ক, কোম্পানি, ব্র্যান্ড
-names_body	Gotigin ট্রেডমার্ক (তেকনোলজি আবিষ্কার বাহাইনা জাগা). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানি. GhalBol যোগাযোগ উৎপাদননি ব্র্যান্ড; ই সাইট ghalbol.com. বার্তাবাহক আজ বাইরো ইনা. প্যাকেজ নাম বই ডোমেন ghalbol হিসাবে থাং — এক কথা. আলাদা camel-case ব্র্যান্ড নংগা.
+names_body	Gotigin ট্রেডমার্ক (তেকনোলজি আবিষ্কার বাহাইনা জাগা). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানি. GhalBol যোগাযোগ উৎপাদননি ব্র্যান্ড; ই সাইট ghalbol.com. বার্তাবাহক আজ বাইরো ইনা. প্যাকেজ নাম বই ডোমেন ghalbol হিসাবে থাং — এক কথা.
 linux_eyebrow	ডেস্কটপ
 linux_title	Linux লাগি GhalBol
 linux_lead	x86_64 উৎপাদন বান্ডিল. আর্কাইভ খুল ./install.sh (প্রতি ব্যবহারকারী, ~/.local ভিতরে) নংগা জাগাও চেষ্টা লাগি ./run.sh চালা.

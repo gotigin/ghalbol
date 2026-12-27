@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	ರಿಲೀಸ್ ಆರ್ಕೈವ್ ದೆತ್ತ್, ಅವೆರ್ದ್ ಬೊಕ್ಕ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh.
 names_eyebrow	ಪುದರ್
 names_title	ಟ್ರೇಡ್‌ಮಾರ್ಕ್, ಕಂಪನಿ, ಬ್ರಾಂಡ್
-names_body	Gotigin ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (ತಾಂತ್ರಿಕತೆ ಶೋಧನೆನ್ ಸೇರುನ ಜಾಗೆ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ಕಂಪನಿ. GhalBol ಸಂವಹನ ಉತ್ಪನ್ನದ ಬ್ರಾಂಡ್; ಈ ಸೈಟ್ ghalbol.com. ಸಂದೇಶಕಾರ ಇನಿ ಪಿದಯಿ ಬರ್ಪುನವು. ಪ್ಯಾಕೇಜ್ ಪುದರ್ ಬೊಕ್ಕ ಡೊಮೇನ್ ghalbol ಆದ್ ಉಪ್ಪುಂಡು — ಒಂಜಿ ಪದ. ಬೇತೆ camel-case ಬ್ರಾಂಡ್ ಇಜ್ಜಿ.
+names_body	Gotigin ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (ತಾಂತ್ರಿಕತೆ ಶೋಧನೆನ್ ಸೇರುನ ಜಾಗೆ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ಕಂಪನಿ. GhalBol ಸಂವಹನ ಉತ್ಪನ್ನದ ಬ್ರಾಂಡ್; ಈ ಸೈಟ್ ghalbol.com. ಸಂದೇಶಕಾರ ಇನಿ ಪಿದಯಿ ಬರ್ಪುನವು. ಪ್ಯಾಕೇಜ್ ಪುದರ್ ಬೊಕ್ಕ ಡೊಮೇನ್ ghalbol ಆದ್ ಉಪ್ಪುಂಡು — ಒಂಜಿ ಪದ.
 linux_eyebrow	ಡೆಸ್ಕ್‌ಟಾಪ್
 linux_title	Linux ಗ್ GhalBol
 linux_lead	x86_64 ಉತ್ಪಾದನೆ ಬಂಡಲ್. ಆರ್ಕೈವ್ ದೆತ್ತ್ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್, ~/.local ಉಳಯಿ) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh ನಡಪಾಲೆ.

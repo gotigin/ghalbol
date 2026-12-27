@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	ამოიღეთ გამოშვების არქივი, შემდეგ ./install.sh (თითო მომხმარებელზე) ან ./run.sh ადგილზე საცდელად.
 names_eyebrow	სახელები
 names_title	სავაჭრო ნიშანი, კომპანია, ბრენდი
-names_body	Gotigin სავაჭრო ნიშანია (სადაც ტექნოლოგია აღმოჩენას ხვდება). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED კომპანიაა. GhalBol საკომუნიკაციო პროდუქტების ბრენდია. ეს საიტი ghalbol.com-ია. მესენჯერი ისაა, რაც დღეს გამოდის. პაკეტის სახელები და დომენი რჩება ghalbol — ერთი სიტყვა. ცალკე camel-case ბრენდი არ არის.
+names_body	Gotigin სავაჭრო ნიშანია (სადაც ტექნოლოგია აღმოჩენას ხვდება). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED კომპანიაა. GhalBol საკომუნიკაციო პროდუქტების ბრენდია. ეს საიტი ghalbol.com-ია. მესენჯერი ისაა, რაც დღეს გამოდის. პაკეტის სახელები და დომენი რჩება ghalbol — ერთი სიტყვა.
 linux_eyebrow	სამუშაო მაგიდა
 linux_title	GhalBol Linux-ისთვის
 linux_lead	x86_64 საწარმოო პაკეტი. ამოიღეთ არქივი, შემდეგ გაუშვით ./install.sh (თითო მომხმარებელზე, ~/.local-ში) ან ./run.sh ადგილზე საცდელად.

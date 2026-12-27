@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	릴리스 압축을 푼 다음 ./install.sh(사용자별) 또는 ./run.sh로 그 자리에서 시험하세요.
 names_eyebrow	이름
 names_title	상표, 회사, 브랜드
-names_body	Gotigin은 상표입니다(기술이 발견과 만나는 곳). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED가 회사입니다. GhalBol은 통신 제품의 브랜드이고, 이 사이트는 ghalbol.com입니다. 메신저가 오늘 나오는 것입니다. 패키지 이름과 도메인은 ghalbol로 남습니다 — 한 단어. 별도의 카멜 케이스 브랜드는 없습니다.
+names_body	Gotigin은 상표입니다(기술이 발견과 만나는 곳). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED가 회사입니다. GhalBol은 통신 제품의 브랜드이고, 이 사이트는 ghalbol.com입니다. 메신저가 오늘 나오는 것입니다. 패키지 이름과 도메인은 ghalbol로 남습니다 — 한 단어.
 linux_eyebrow	데스크톱
 linux_title	Linux용 GhalBol
 linux_lead	x86_64 제품 묶음. 압축을 푼 다음 ./install.sh(사용자별, ~/.local로) 또는 ./run.sh로 그 자리에서 시험하세요.

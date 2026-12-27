@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	ស្រង់​ប័ណ្ណសារ​ចេញ, រួច ./install.sh (ក្នុង​ម្នាក់) ឬ ./run.sh ដើម្បី​សាកល្បង​នៅកន្លែង.
 names_eyebrow	ឈ្មោះ
 names_title	សញ្ញា​ពាណិជ្ជ, ក្រុមហ៊ុន, ម៉ាក
-names_body	Gotigin គឺ​សញ្ញា​ពាណិជ្ជ (កន្លែង​ដែល​បច្ចេកវិទ្យា​ជួប​ការ​រក​ឃើញ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED គឺ​ក្រុមហ៊ុន. GhalBol គឺ​ម៉ាក​សម្រាប់​ផលិតផល​ទំនាក់ទំនង. គេហទំព័រ​នេះ​គឺ ghalbol.com. អ្នកនាំសារ​គឺ​អ្វី​ដែល​ចេញថ្ងៃ​នេះ. ឈ្មោះ​កញ្ចប់​និង​ដែន​នៅ ghalbol — ពាក្យ​មួយ. គ្មាន​ម៉ាក camel-case ដាច់ដោយឡែក.
+names_body	Gotigin គឺ​សញ្ញា​ពាណិជ្ជ (កន្លែង​ដែល​បច្ចេកវិទ្យា​ជួប​ការ​រក​ឃើញ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED គឺ​ក្រុមហ៊ុន. GhalBol គឺ​ម៉ាក​សម្រាប់​ផលិតផល​ទំនាក់ទំនង. គេហទំព័រ​នេះ​គឺ ghalbol.com. អ្នកនាំសារ​គឺ​អ្វី​ដែល​ចេញថ្ងៃ​នេះ. ឈ្មោះ​កញ្ចប់​និង​ដែន​នៅ ghalbol — ពាក្យ​មួយ.
 linux_eyebrow	ផ្ទៃតុ
 linux_title	GhalBol សម្រាប់ Linux
 linux_lead	បាច់​ផលិត x86_64. ស្រង់​ប័ណ្ណសារ, រួច​ដំណើរការ ./install.sh (ក្នុង​ម្នាក់​ទៅ ~/.local) ឬ ./run.sh ដើម្បី​សាកល្បង​នៅកន្លែង.

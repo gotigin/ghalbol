@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Buɗe ajiyar fitowa, sai ./install.sh (ga kowane mai amfani) ko ./run.sh don gwada a wurin.
 names_eyebrow	Sunaye
 names_title	Alamar kasuwanci, kamfani, alama
-names_body	Gotigin alamar kasuwanci ce (Inda fasaha ta haɗu da gano). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kamfani ne. GhalBol alamar kayayyakin sadarwa ce; wannan shafi ghalbol.com ne. Manzo shi ne abin da ke fitowa yau. Sunayen fakiti da yanki suna kasancewa ghalbol — kalma ɗaya. Babu alama daban ta camel case.
+names_body	Gotigin alamar kasuwanci ce (Inda fasaha ta haɗu da gano). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kamfani ne. GhalBol alamar kayayyakin sadarwa ce; wannan shafi ghalbol.com ne. Manzo shi ne abin da ke fitowa yau. Sunayen fakiti da yanki suna kasancewa ghalbol — kalma ɗaya.
 linux_eyebrow	Tebur
 linux_title	GhalBol don Linux
 linux_lead	Damfarin samarwa na x86_64. Buɗe ajiya, sai ka gudanar da ./install.sh (ga kowane mai amfani, zuwa ~/.local) ko ./run.sh don gwada a wurin.

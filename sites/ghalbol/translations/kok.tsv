@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	रिलीज आर्काईव्ह काडून, उपरांत ./install.sh (वापरप्या खातीर) वा थळार प्रयत्न करपाक ./run.sh.
 names_eyebrow	नांवां
 names_title	ट्रेडमार्क, कंपनी, ब्रांड
-names_body	Gotigin हो ट्रेडमार्क (जंय तंत्रज्ञान सोद मेळटा). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ही कंपनी. GhalBol हो संवाद उत्पाद ब्रांड; ही साइट ghalbol.com. निमाणो आयज भायर सरता. पॅकेज नांवां आनी डोमेन ghalbol उरतात — एक उतरां. वेगळो camel-case ब्रांड ना.
+names_body	Gotigin हो ट्रेडमार्क (जंय तंत्रज्ञान सोद मेळटा). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ही कंपनी. GhalBol हो संवाद उत्पाद ब्रांड; ही साइट ghalbol.com. निमाणो आयज भायर सरता. पॅकेज नांवां आनी डोमेन ghalbol उरतात — एक उतरां.
 linux_eyebrow	डेस्कटॉप
 linux_title	Linux खातीर GhalBol
 linux_lead	x86_64 उत्पादन बंडल. आर्काईव्ह काडून ./install.sh (वापरप्या खातीर, ~/.local भितर) वा थळार प्रयत्न करपाक ./run.sh चलाईत.

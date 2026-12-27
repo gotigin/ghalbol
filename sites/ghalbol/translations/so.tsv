@@ -44,7 +44,7 @@ plat_linux	Linux x86_64
 plat_linux_body	Ka fur kaydka sii-deynta, ka dib ./install.sh (isticmaale kasta) ama ./run.sh si aad meesha ugu tijaabiso.
 names_eyebrow	Magacyo
 names_title	Summad ganacsi, shirkad, summad
-names_body	Gotigin waa summadda ganacsiga (Meesha tignoolajiyadu ay la kulanto daahfurka). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED waa shirkadda. GhalBol waa summadda alaabada isgaarsiinta; goobtani waa ghalbol.com. Wariyaha ayaa maanta soo baxaya. Magacyada xirmada iyo bogga way sii ahaanayaan ghalbol — hal eray. Ma jiro summad camel-case oo gooni ah.
+names_body	Gotigin waa summadda ganacsiga (Meesha tignoolajiyadu ay la kulanto daahfurka). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED waa shirkadda. GhalBol waa summadda alaabada isgaarsiinta; goobtani waa ghalbol.com. Wariyaha ayaa maanta soo baxaya. Magacyada xirmada iyo bogga way sii ahaanayaan ghalbol — hal eray.
 linux_eyebrow	Miiska
 linux_title	GhalBol ee Linux
 linux_lead	Xirmo wax-soo-saar x86_64. Ka fur kaydka ka dibna socodsii ./install.sh (isticmaale kasta, gudaha ~/.local) ama ./run.sh si aad meesha ugu tijaabiso.
