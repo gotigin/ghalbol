@@ -116,8 +116,6 @@ file_paused	थांबयलां
 pause	थांबयात
 resume	चालू दवरात
 cancel	रद्द करात
-playing	वाजता
-voice_note_progress	व्हॉयस नोट  {elapsed} / {total}
 release_to_send	{time} · धाडपाक सोडात
 unmute	अनम्यूट
 send_a_file	फायल धाडात

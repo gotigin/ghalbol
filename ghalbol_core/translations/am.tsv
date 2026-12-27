@@ -124,8 +124,6 @@ file_paused	ቆሟል
 pause	ለጊዜው አቁም
 resume	ቀጥል
 cancel	ሰርዝ
-playing	በመጫወት ላይ
-voice_note_progress	የድምፅ መልዕክት  {elapsed} / {total}
 release_to_send	{time} · ለመላክ ይልቀቁ
 unmute	ድምፅ አብራ
 send_a_file	ፋይል ላክ

@@ -116,8 +116,6 @@ file_paused	رکا ہوا
 pause	روکیں
 resume	جاری رکھیں
 cancel	منسوخ کریں
-playing	چل رہا ہے
-voice_note_progress	وائس نوٹ  {elapsed} / {total}
 release_to_send	{time} · بھیجنے کے لیے چھوڑیں
 unmute	آواز کھولیں
 send_a_file	فائل بھیجیں

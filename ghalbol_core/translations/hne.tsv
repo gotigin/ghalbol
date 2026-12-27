@@ -116,8 +116,6 @@ file_paused	रुके हे
 pause	रोकव
 resume	चालू रखव
 cancel	रद्द करव
-playing	बाजत हे
-voice_note_progress	वॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · भेजे बर छोड़व
 unmute	म्यूट हटावव
 send_a_file	फाइल भेजव

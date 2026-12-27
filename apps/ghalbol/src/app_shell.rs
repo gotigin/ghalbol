@@ -1690,7 +1690,7 @@ impl App {
                     body,
                     &i18n::phrase(&lang, "refresh"),
                 );
-                // Paste a message_id then Save to extend TTL (+7 days) while still queued.
+                // Paste a message_id then Save to extend TTL (to 30 days) while still queued.
             }
             "log" => {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));

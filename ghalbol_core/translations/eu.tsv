@@ -124,8 +124,6 @@ file_paused	Pausatuta
 pause	Pausatu
 resume	Jarraitu
 cancel	Utzi
-playing	Erreproduzitzen
-voice_note_progress	Ahots-oharra  {elapsed} / {total}
 release_to_send	{time} · askatu bidaltzeko
 unmute	Aktibatu soinua
 send_a_file	Bidali fitxategi bat

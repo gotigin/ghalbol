@@ -124,8 +124,6 @@ file_paused	Pozastavené
 pause	Pozastaviť
 resume	Pokračovať
 cancel	Zrušiť
-playing	Prehráva sa
-voice_note_progress	Hlasová správa  {elapsed} / {total}
 release_to_send	{time} · pustite na odoslanie
 unmute	Zrušiť stlmenie
 send_a_file	Odoslať súbor

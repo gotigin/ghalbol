@@ -116,8 +116,6 @@ file_paused	विरमितम्
 pause	विरमयतु
 resume	अनुवर्तयतु
 cancel	निरस्यतु
-playing	वाद्यते
-voice_note_progress	ध्वनि-सन्देशः  {elapsed} / {total}
 release_to_send	{time} · प्रेषयितुं मुञ्चतु
 unmute	मौनं त्यजतु
 send_a_file	सञ्चिकां प्रेषयतु

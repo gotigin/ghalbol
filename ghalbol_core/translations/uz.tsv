@@ -124,8 +124,6 @@ file_paused	To‘xtatib turilgan
 pause	To‘xtatib turish
 resume	Davom etish
 cancel	Bekor qilish
-playing	Ijro etilmoqda
-voice_note_progress	Ovozli xabar  {elapsed} / {total}
 release_to_send	{time} · yuborish uchun barmogʻingizni qoʻyib yuboring
 unmute	Ovozni yoqish
 send_a_file	Fayl yuborish

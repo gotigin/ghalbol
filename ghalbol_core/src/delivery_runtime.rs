@@ -48,8 +48,9 @@ struct DeliveryMirror {
 /// on that it was read. Nothing but that mark is lost when this fails.
 const RECEIPT_ROW_RETRIES: [Duration; 3] = [Duration::from_secs(5), Duration::from_secs(30), Duration::from_secs(120)];
 const MISSED_RECEIPT_TRIES: u32 = 3;
-/// Older messages no longer make the app ask for receipts.
-const MISSED_RECEIPT_MAX_AGE_MS: i64 = 30 * 24 * 60 * 60 * 1000;
+/// Older messages no longer make the app ask for receipts. A message waits up to 30 days in the
+/// mailbox, which then keeps its receipt for another 30.
+const MISSED_RECEIPT_MAX_AGE_MS: i64 = 60 * 24 * 60 * 60 * 1000;
 
 fn mirror_mx() -> &'static Mutex<DeliveryMirror> {
     static M: OnceLock<Mutex<DeliveryMirror>> = OnceLock::new();

@@ -125,8 +125,6 @@ file_paused	Paused
 pause	Pause
 resume	Continue
 cancel	Cancel
-playing	Playing
-voice_note_progress	Voice note  {elapsed} / {total}
 release_to_send	{time} · release to send
 unmute	Unmute
 send_a_file	Send a file

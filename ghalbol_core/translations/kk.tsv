@@ -124,8 +124,6 @@ file_paused	Кідіртілді
 pause	Кідірту
 resume	Жалғастыру
 cancel	Бас тарту
-playing	Ойнатылуда
-voice_note_progress	Дауыстық хабар  {elapsed} / {total}
 release_to_send	{time} · жіберу үшін саусағыңызды босатыңыз
 unmute	Дыбысын қосу
 send_a_file	Файл жіберу

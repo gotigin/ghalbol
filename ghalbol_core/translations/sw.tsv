@@ -124,8 +124,6 @@ file_paused	Imesitishwa
 pause	Sitisha
 resume	Endelea
 cancel	Ghairi
-playing	Inacheza
-voice_note_progress	Ujumbe wa sauti  {elapsed} / {total}
 release_to_send	{time} · achilia ili kutuma
 unmute	Washa sauti
 send_a_file	Tuma faili

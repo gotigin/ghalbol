@@ -116,8 +116,6 @@ file_paused	Saklandy
 pause	Sakla
 resume	Dowam et
 cancel	Ýatyr
-playing	Oýnadylýar
-voice_note_progress	Sesli habar  {elapsed} / {total}
 release_to_send	{time} · ibermek üçin goýberiň
 unmute	Sesi aç
 send_a_file	Faýl iber

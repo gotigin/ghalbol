@@ -139,7 +139,7 @@ Hub preview: e.g. `"Voice message"` or `"🎤 0:45"` via `contacts_v1` preview h
 - **Listen before sending**: a slide up to the lock, or a short tap, records on without the finger; Stop keeps the note in memory, `host::play_voice_draft` plays it (no file, no played receipt), Send or Discard ends it. See `MAKEPAD_UI.md`.
 - **Timer** visible (`mm:ss · release to send` while holding); hard stop at **2:00**.
 - Outbound bubble: duration + sending spinner → ticks when native says so.
-- Inbound bubble: play/pause; simple progress (`elapsed / duration` via `host::voice_play_progress`).
+- Both bubbles: play/pause, a bar to drag along, and the speed (`voice_bar.rs`, `host::voice_play_place`, `voice_play_seek`, `voice_speed_next`). 1.5× and 2× keep the pitch of the voice: `voice_player.rs` puts overlapping pieces closer together (WSOLA) instead of playing the samples faster.
 - **Read receipts:** same as text — room open + read gate.
 - **Played receipts:** `ack_played` / `inbox.played` when inbound voice **finishes playing** (natural end only); no room gate; sender tick upgrades to `played` (blue double-check).
 
@@ -197,7 +197,7 @@ Voice notes are Opus, mono, 48 kHz, at most 120 seconds. The sealed inner stays 
 ## Settled
 
 1. **Sample rate:** 48 kHz, same as calls.
-2. **Bubble:** duration and play. No waveform strip.
+2. **Bubble:** play, a plain bar to drag along, duration and speed. No waveform strip.
 3. **Storage:** decrypted Opus on disk, metadata in the transcript.
 
 ---

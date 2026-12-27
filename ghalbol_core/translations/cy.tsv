@@ -116,8 +116,6 @@ file_paused	Wedi’i oedi
 pause	Oedi
 resume	Parhau
 cancel	Canslo
-playing	Yn chwarae
-voice_note_progress	Nodyn llais  {elapsed} / {total}
 release_to_send	{time} · gollyngwch i anfon
 unmute	Dad-dewi
 send_a_file	Anfon ffeil

@@ -116,8 +116,6 @@ file_paused	In pausa
 pause	Metti in pausa
 resume	Continua
 cancel	Annulla
-playing	In riproduzione
-voice_note_progress	Messaggio vocale  {elapsed} / {total}
 release_to_send	{time} · rilascia per inviare
 unmute	Riattiva audio
 send_a_file	Invia un file

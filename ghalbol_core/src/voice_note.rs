@@ -3,16 +3,17 @@
 //!
 //! PCM is mono 48 kHz, then packed with [`crate::voice_msg_v1`] (≤ 120 s).
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, Sample};
 
 use crate::call_media::{LinearResampler, SAMPLE_RATE_HZ};
+use crate::voice_player::{Player, Playhead, SPEEDS};
 use crate::voice_msg_v1::{self, VOICE_MAX_DURATION_MS, decode_opus_blob_to_pcm, encode_pcm_to_opus_blob};
 
 struct Recording {
@@ -118,8 +119,15 @@ struct PlayingSlot {
     path: String,
     /// Ends this playback only: a note started right after it must not let it go on.
     stop: Arc<AtomicBool>,
-    started: Instant,
-    duration_ms: u32,
+    head: Arc<Playhead>,
+    samples: usize,
+}
+
+impl PlayingSlot {
+    /// How much of the note was played, 0 to 1.
+    fn part(&self) -> f32 {
+        (self.head.at() as f32 / self.samples.max(1) as f32).min(1.0)
+    }
 }
 
 fn playing_slot() -> &'static Mutex<Option<PlayingSlot>> {
@@ -127,20 +135,73 @@ fn playing_slot() -> &'static Mutex<Option<PlayingSlot>> {
     SLOT.get_or_init(|| Mutex::new(None))
 }
 
+/// The note that was stopped or dragged last and does not play, and how much of it is behind.
+static LEFT_AT: Mutex<Option<(String, f32)>> = Mutex::new(None);
+
+/// In percent, for every note until the app ends.
+static SPEED: AtomicU32 = AtomicU32::new(SPEEDS[0]);
+
 /// Active voice-note playback: `(path, elapsed_ms, duration_ms)`.
 pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     let slot = playing_slot().lock().ok()?;
     let p = slot.as_ref()?;
-    let elapsed = p.started.elapsed().as_millis() as u32;
-    Some((p.path.clone(), elapsed.min(p.duration_ms), p.duration_ms))
+    let duration_ms = voice_msg_v1::duration_ms_from_pcm_len(p.samples).max(1);
+    Some((p.path.clone(), (p.part() * duration_ms as f32) as u32, duration_ms))
 }
 
-/// Stop a voice note that is playing.
+/// How much of this note is behind, 0 to 1, and whether it plays now.
+pub fn voice_play_place(path: &str) -> (f32, bool) {
+    if let Ok(slot) = playing_slot().lock()
+        && let Some(playing) = slot.as_ref().filter(|p| p.path == path)
+    {
+        return (playing.part(), true);
+    }
+    let left = LEFT_AT.lock().ok().and_then(|l| l.as_ref().filter(|(p, _)| p == path).map(|(_, part)| *part));
+    (left.unwrap_or(0.0), false)
+}
+
+/// Go to this place in a note, 0 to 1. One that does not play starts there the next time.
+pub fn voice_play_seek(path: &str, part: f32) {
+    let part = part.clamp(0.0, 1.0);
+    if let Ok(slot) = playing_slot().lock()
+        && let Some(playing) = slot.as_ref().filter(|p| p.path == path)
+    {
+        playing.head.go_to((part * playing.samples as f32) as usize);
+        return;
+    }
+    leave_at(path, part);
+}
+
+fn leave_at(path: &str, part: f32) {
+    if let Ok(mut left) = LEFT_AT.lock() {
+        *left = Some((path.to_string(), part));
+    }
+}
+
+pub fn voice_speed() -> u32 {
+    SPEED.load(Ordering::Relaxed)
+}
+
+/// The next of the speeds, also for a note that plays.
+pub fn voice_speed_next() -> u32 {
+    let now = voice_speed();
+    let next = SPEEDS.iter().copied().find(|&s| s > now).unwrap_or(SPEEDS[0]);
+    SPEED.store(next, Ordering::Relaxed);
+    if let Ok(slot) = playing_slot().lock()
+        && let Some(playing) = slot.as_ref()
+    {
+        playing.head.set_speed(next);
+    }
+    next
+}
+
+/// Stop a voice note that is playing. It goes on from there when it is played again.
 pub fn stop_voice_play() {
     if let Ok(mut current) = playing_slot().lock()
         && let Some(playing) = current.take()
     {
         playing.stop.store(true, Ordering::Relaxed);
+        leave_at(&playing.path, playing.part());
     }
 }
 
@@ -177,18 +238,20 @@ fn play_opus_file_inner(
     message_id: Option<String>,
 ) -> Result<bool, String> {
     let path = path.trim();
-    play_opus(path, &read_voice_file(path)?, sender_pk, message_id)
+    let (part, _) = voice_play_place(path);
+    play_opus(path, &read_voice_file(path)?, part, sender_pk, message_id)
 }
 
-/// Play a note that is only in memory, or stop it when it plays. `name` stands for its path in
+/// Play a note that is only in memory from its beginning, or stop it when it plays. `name` stands for its path in
 /// [`voice_play_progress`].
 pub fn play_opus_bytes(name: &str, opus: &[u8]) -> Result<bool, String> {
-    play_opus(name, opus, None, None)
+    play_opus(name, opus, 0.0, None, None)
 }
 
 fn play_opus(
     path: &str,
     bytes: &[u8],
+    from: f32,
     sender_pk: Option<String>,
     message_id: Option<String>,
 ) -> Result<bool, String> {
@@ -201,47 +264,41 @@ fn play_opus(
     let stop = Arc::new(AtomicBool::new(false));
     let pcm = decode_opus_blob_to_pcm(bytes)?;
     let samples = pcm.len();
-    let duration_ms = voice_msg_v1::duration_ms_from_pcm_len(samples).max(1);
+    // One that was heard to the end begins again.
+    let from = if from < 0.99 { from } else { 0.0 };
+    let head = Playhead::new((from * samples as f32) as usize, voice_speed());
     if let Ok(mut current) = playing_slot().lock() {
         *current = Some(PlayingSlot {
             path: path.clone(),
             stop: Arc::clone(&stop),
-            started: Instant::now(),
-            duration_ms,
+            head: Arc::clone(&head),
+            samples,
         });
     }
     let receipt_peer = sender_pk;
     let receipt_mid = message_id;
     thread::spawn(move || {
-        let mut stopped_early = false;
         // A played receipt means the person heard it: never send one when no output
         // device opened (or `play()` failed) and nothing came out of the speaker.
-        let mut audible = false;
-        let mut pcm = pcm.into_iter();
-        let output = start_output(move || pcm.next().unwrap_or(0))
+        let mut heard = false;
+        let mut player = Player::new(pcm, Arc::clone(&head));
+        let output = start_output(move || player.next_sample())
             .and_then(|s| s.play().map(|()| s).map_err(|e| format!("speaker start: {e}")));
         if let Err(e) = &output {
             crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
         }
         if let Ok(stream) = output {
-            audible = true;
-            // Whole note in 100 ms ticks (+ a little tail). Whole seconds alone cut a
-            // 1.9 s note off after 1.2 s.
-            let play_ms = samples.saturating_mul(1000) / SAMPLE_RATE_HZ.max(1) as usize;
-            for _ in 0..(play_ms / 100).saturating_add(3) {
-                if stop.load(Ordering::Relaxed) {
-                    stopped_early = true;
-                    break;
-                }
-                thread::sleep(std::time::Duration::from_millis(100));
-            }
+            heard = wait_for_end(&head, &stop);
             drop(stream);
         }
         let mut natural_complete = false;
         if let Ok(mut current) = playing_slot().lock() {
             if current.as_ref().is_some_and(|s| Arc::ptr_eq(&s.stop, &stop)) {
                 *current = None;
-                natural_complete = audible && !stopped_early;
+                if let Ok(mut left) = LEFT_AT.lock() {
+                    left.take_if(|(left, _)| *left == path);
+                }
+                natural_complete = heard;
             }
         }
         if natural_complete {
@@ -252,6 +309,32 @@ fn play_opus(
         }
     });
     Ok(true)
+}
+
+/// Wait until the note is over. False when it was stopped, or when the speaker takes no more sound.
+fn wait_for_end(head: &Playhead, stop: &AtomicBool) -> bool {
+    const TICK: Duration = Duration::from_millis(50);
+    const STUCK: Duration = Duration::from_secs(5);
+    /// What the speaker still holds when it has taken the last sample.
+    const TAIL: Duration = Duration::from_millis(300);
+    let (mut at, mut moved) = (head.at(), Instant::now());
+    let mut ended = None;
+    loop {
+        if stop.load(Ordering::Relaxed) {
+            return false;
+        }
+        ended = if head.ended() { ended.or_else(|| Some(Instant::now())) } else { None };
+        if ended.is_some_and(|since: Instant| since.elapsed() >= TAIL) {
+            return true;
+        }
+        if head.at() != at {
+            (at, moved) = (head.at(), Instant::now());
+        } else if ended.is_none() && moved.elapsed() > STUCK {
+            crate::flow_log::warn("Voice", "voice note not played: the speaker takes no sound");
+            return false;
+        }
+        thread::sleep(TICK);
+    }
 }
 
 pub(crate) fn start_input(pcm: Arc<Mutex<Vec<i16>>>) -> Result<cpal::Stream, String> {

@@ -124,8 +124,6 @@ file_paused	Zaustavljeno
 pause	Začasno ustavi
 resume	Nadaljuj
 cancel	Prekliči
-playing	Predvajanje
-voice_note_progress	Glasovno sporočilo  {elapsed} / {total}
 release_to_send	{time} · spustite za pošiljanje
 unmute	Vklopi zvok
 send_a_file	Pošlji datoteko

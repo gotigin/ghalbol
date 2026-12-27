@@ -10,6 +10,7 @@ use crate::chat_helpers::*;
 use crate::chat_photo::{self, ChatPhoto, ChatPhotoAction};
 use crate::env_load::*;
 use crate::i18n;
+use crate::voice_bar::VoiceBarAction;
 
 impl App {
 
@@ -342,23 +343,15 @@ impl App {
         let path = splash_string(cx, path_val);
         let action_val = script_eval!(cx, { mod.state.play_action });
         let action = splash_string(cx, action_val);
-        let voice_mid_val = script_eval!(cx, { mod.state.play_voice_mid });
-        let voice_mid = splash_string(cx, voice_mid_val);
         // Files are not opened, saved, fetched or sent again in a chat that is only shown.
-        if path.is_empty() || (self.only_chat && action != "voice") {
+        if path.is_empty() || self.only_chat {
             return;
         }
         let peer = self.open_peer.clone();
         // **Open** on a file that would run as a program saves it instead.
         let save_instead =
-            !matches!(action.as_str(), "voice" | "fetch" | "save" | "resend") && host::file_can_run(&path);
-        let msg: Result<String, String> = if action == "voice" {
-            if !peer.is_empty() && !voice_mid.is_empty() {
-                host::play_voice_note(&peer, &voice_mid, &path)
-            } else {
-                host::play_voice_file(&path)
-            }
-        } else if action == "fetch" {
+            !matches!(action.as_str(), "fetch" | "save" | "resend") && host::file_can_run(&path);
+        let msg: Result<String, String> = if action == "fetch" {
             if crate::bg_jobs::attachment_fetch_busy() {
                 Ok("Downloading".into())
             } else if crate::bg_jobs::start_attachment_fetch(peer, path) {
@@ -377,10 +370,7 @@ impl App {
             host::open_local_file(&path).map(|()| "Opened".into())
         };
         let note = match &msg {
-            // A note that plays shows it itself.
-            Ok(text) if !matches!(action.as_str(), "file" | "voice") || save_instead => {
-                text.clone()
-            }
+            Ok(text) if action != "file" || save_instead => text.clone(),
             Err(e) => e.clone(),
             Ok(_) => String::new(),
         };
@@ -419,6 +409,31 @@ impl App {
             if let Some(saved) = self.save_file(cx, &path) {
                 self.show_photo_note(cx, saved);
             }
+        }
+    }
+
+    pub(crate) fn on_voice_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        for action in actions {
+            let Some(action) = action.as_widget_action() else {
+                continue;
+            };
+            match action.cast::<VoiceBarAction>() {
+                // The end of the hold that opened the options is not a tap.
+                VoiceBarAction::Toggle(path, message_id) if self.message_menu.is_empty() => {
+                    let played = if self.open_peer.is_empty() || message_id.is_empty() {
+                        host::play_voice_file(&path)
+                    } else {
+                        host::play_voice_note(&self.open_peer, &message_id, &path)
+                    };
+                    if let Err(e) = played {
+                        self.show_chat_error(cx, e);
+                    }
+                }
+                VoiceBarAction::Changed => {}
+                _ => continue,
+            }
+            // The note that played before shows that it stopped, and every one the new speed.
+            self.ui.view(cx, ids!(chat_log)).redraw(cx);
         }
     }
 
@@ -1042,7 +1057,6 @@ impl App {
             mod.state.lines = []
             true
         });
-        let playing = host::voice_play_progress();
         let mut previous_ms = None;
         self.chat_rows.clear();
         self.show_pinned(cx, page.pinned);
@@ -1069,23 +1083,6 @@ impl App {
                 Some(q) => (quote_author(q, &peer_title), i18n::shown_preview(&q.text)),
                 None => Default::default(),
             };
-            if line.kind == "voice"
-                && let Some((ref path, elapsed, duration)) = playing
-                && !line.audio_path.is_empty()
-                && line.audio_path == *path
-            {
-                bubble.body = format!(
-                    "■  {}",
-                    i18n::trf(
-                        "voice_note_progress",
-                        &[
-                            ("elapsed", &format_mmss(elapsed)),
-                            ("total", &format_mmss(duration.max(1))),
-                        ],
-                    )
-                );
-                bubble.detail = i18n::tr("playing");
-            }
             let body = bubble.body;
             let detail = bubble.detail;
             let caption = bubble.caption;
@@ -1132,6 +1129,7 @@ impl App {
             } else {
                 (open, String::new())
             };
+            let voice_ms = f64::from(line.duration_ms);
             let voice_mid = if line.kind == "voice" && !line.message_id.is_empty() {
                 line.message_id.clone()
             } else {
@@ -1172,6 +1170,7 @@ impl App {
                     path: #(open)
                     action: #(action)
                     voice_mid: #(voice_mid)
+                    voice_ms: #(voice_ms)
                     day: #(day)
                     quote_who: #(quote_who)
                     quote: #(quote)
@@ -1481,27 +1480,6 @@ impl App {
         self.sync_voice_bar(cx);
         self.sync_live(cx);
         self.paint_chat_notice(cx);
-        // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
-        match host::voice_play_progress() {
-            Some((_, elapsed, _)) => {
-                let sec = elapsed / 1000;
-                if !self.voice_playing_ui || sec != self.voice_play_tick_sec {
-                    self.voice_playing_ui = true;
-                    self.voice_play_tick_sec = sec;
-                    if !self.open_peer.is_empty() && self.page.is_empty() {
-                        self.refresh_transcript(cx);
-                    }
-                }
-            }
-            None if self.voice_playing_ui => {
-                self.voice_playing_ui = false;
-                self.voice_play_tick_sec = 0;
-                if !self.open_peer.is_empty() && self.page.is_empty() {
-                    self.refresh_transcript(cx);
-                }
-            }
-            None => {}
-        }
         self.refresh_qr_preview(cx);
         self.take_qr(cx);
         self.tell_about_permissions(cx);

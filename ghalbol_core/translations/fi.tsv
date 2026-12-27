@@ -116,8 +116,6 @@ file_paused	Keskeytetty
 pause	Keskeytä
 resume	Jatka
 cancel	Peruuta
-playing	Toistetaan
-voice_note_progress	Ääniviesti  {elapsed} / {total}
 release_to_send	{time} · lähetä vapauttamalla
 unmute	Poista mykistys
 send_a_file	Lähetä tiedosto
