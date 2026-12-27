@@ -332,6 +332,8 @@ pub(crate) fn end_call_with(peer_public_key_hex: &str) {
 }
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+pub use crate::call_state::incoming_title as incoming_call_title;
+pub use crate::call_history::is_missed_call;
 pub use crate::call_pictures::{CallPictureFrame, on_call_picture};
 
 /// Local / remote camera pictures of the current call that are newer than the last ones taken.

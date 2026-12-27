@@ -1292,8 +1292,8 @@ pub(crate) use imp::app_class;
 #[cfg(target_os = "android")]
 pub fn show(peer_public_key_hex: &str, _call_id: &str) {
     let name = short_display_name(peer_public_key_hex);
-    let title = crate::i18n::tc("notify_incoming_call");
     let video = crate::call_state::peer_call_video_enabled(peer_public_key_hex);
+    let title = crate::call_state::incoming_title(video);
     // In the order `GhalbolCallActivity.read` takes them.
     let mut words: Vec<String> =
         ["accept", "decline", "end_call", "mute", "unmute", "speaker", "speaker_off"]

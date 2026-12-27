@@ -7,7 +7,6 @@ contacts	Tengiliðir
 blocked_short	Útilokaðir
 delivery_short	Afhending
 app_log	Atvikaskrá
-private_key	Einkalykill
 password_short	Lykilorð
 about_short	Um
 language	Tungumál
@@ -68,15 +67,15 @@ call_direct	Beint
 press_back_again_exit	Ýttu aftur á Til baka til að hætta
 added	Tengilið bætt við
 saved_prefix	Vistað
-create_identity	Búa til auðkenni
-import_identity	Flytja inn auðkenni
 hint_unlock	Sláðu inn lykilorðið til að opna þetta tæki.
 hint_unlock_long	Sláðu inn lykilorðið til að opna þetta tæki. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
-hint_create	Veldu lykilorð. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
+hint_create	Veldu lykilorð.
+no_reset	Enginn getur endurstillt lykilorðið þitt, ekki einu sinni við.
+forgot_reinstall	Ef þú manst það ekki skaltu fjarlægja forritið og setja það upp aftur. Opnaðu síðan afrit af reikningnum þínum eða byrjaðu með nýjan. Skilaboð sem eru ekki í neinu afriti glatast.
+log_out_body	Skilaboð og símtöl berast ekki í þetta tæki fyrr en þú slærð lykilorðið aftur inn. Engu er eytt.
 advanced	Ítarlegt
 hint_import_key	Límdu einkalykil og veldu reiknirit hans (secp256k1, ed25519 eða ecdsa-p256).
 import_existing_key	Flytja inn fyrirliggjandi lykil
-create_new_identity	Búa til nýtt auðkenni
 password_hint	Lykilorð
 private_key_hex	Einkalykill (sextándakerfi)
 unlock_with_biometrics	Opna með lífkennum
@@ -175,6 +174,7 @@ biometric_prompt_title	Opna GhalBol
 biometric_prompt_subtitle	Staðfestu með lífkennum
 biometric_use_password	Nota lykilorð
 err_camera	Ekki var hægt að nota myndavélina.
+msg_camera_in_call	Símtalið er að nota myndavélina.
 err_video	Ekki var hægt að senda eða sýna myndskeið.
 err_sound	Ekki var hægt að taka upp eða spila hljóð.
 err_voice_note	Ekki var hægt að taka upp, senda eða spila talskilaboðin.

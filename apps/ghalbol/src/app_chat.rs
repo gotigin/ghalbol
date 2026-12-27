@@ -102,6 +102,10 @@ impl App {
                 Ok(()) => return,
                 Err(e) => Err(e),
             },
+            "log_out" => {
+                self.submit_logout(cx);
+                return;
+            }
             "about" => {
                 let status = self.add_alias.trim().to_string();
                 self.save_availability(&status)
@@ -609,7 +613,6 @@ impl App {
         let blocked = i18n::text(lang, i18n::Key::Blocked).to_string();
         let delivery = i18n::text(lang, i18n::Key::Delivery).to_string();
         let log = i18n::text(lang, i18n::Key::AppLog).to_string();
-        let key = i18n::text(lang, i18n::Key::PrivateKey).to_string();
         let password = i18n::text(lang, i18n::Key::PasswordMenu).to_string();
         let about = i18n::text(lang, i18n::Key::About).to_string();
         let language = i18n::text(lang, i18n::Key::Language).to_string();
@@ -627,8 +630,6 @@ impl App {
         let contacts_menu = contacts.clone();
         let voice_call = i18n::text(lang, i18n::Key::VoiceCall).to_string();
         let video_call = i18n::text(lang, i18n::Key::VideoCall).to_string();
-        let share_menu = i18n::phrase(lang, "share");
-        let join_menu = join.clone();
         let add_menu = i18n::phrase(lang, "add_short");
         let block_menu = i18n::text(lang, i18n::Key::Block).to_string();
         let lock_menu = lock.clone();
@@ -676,9 +677,9 @@ impl App {
             tx("display_name_title"),
             tx("display_name_help"),
         );
-        let (save_dn, key_title, nav_key, nav_password) = (
+        let (save_dn, expert_title, nav_key, nav_password) = (
             tx("save_display_name"),
-            tx("private_key"),
+            tx("advanced"),
             tx("nav_show_key"),
             tx("nav_change_password"),
         );
@@ -735,7 +736,7 @@ impl App {
             ui.display_name_title_lbl.set_text(#(dn_title))
             ui.display_name_help_lbl.set_text(#(dn_help))
             ui.save_display_name_button.set_text(#(save_dn))
-            ui.key_title_lbl.set_text(#(key_title))
+            ui.expert_title_lbl.set_text(#(expert_title))
             ui.biometric_enable_button.set_text(#(bio_on))
             ui.biometric_disable_button.set_text(#(bio_off))
             ui.secret_help_lbl.set_text(#(secret_help))
@@ -744,6 +745,7 @@ impl App {
         });
         let field_hints = [
             (ids!(secret_input), tx("private_key_hex")),
+            (ids!(again_input), tx("confirm_new_password")),
             (ids!(search_input), tx("search_chats")),
             (ids!(people_search), tx("search_chats")),
             (ids!(composer), tx("message")),
@@ -790,8 +792,6 @@ impl App {
             // Room ⋮ menu + peer HubDest rows (composer IconBtn glyphs stay FA).
             ui.menu_call_button.set_text(#(voice_call))
             ui.menu_video_button.set_text(#(video_call))
-            ui.menu_share_button.set_text(#(share_menu))
-            ui.menu_join_button.set_text(#(join_menu))
             ui.menu_add_button.set_text(#(add_menu))
             ui.menu_block_button.set_text(#(block_menu))
             ui.menu_lock_button.set_text(#(lock_menu))
@@ -801,7 +801,7 @@ impl App {
             ui.delivery_nav_button.set_text(#(nav_delivery))
             ui.invite_button_id.set_text(#(show_qr_full))
         });
-        let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, key, password);
+        let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, password);
         let _ = (about, language, scan_file, contacts_menu);
         // Composer/mic/attach stay FA IconBtn glyphs — keep Key variants constructed
         // so catalogs stay complete without translating onto icon faces.
@@ -1267,6 +1267,7 @@ impl App {
             let pk = row.public_key_hex.clone();
             let initial = roster_initial(row);
             let status = i18n::shown_preview(&row.availability);
+            let missed = if host::is_missed_call(&row.preview) { "1" } else { "0" };
             let preview = if self.is_invited_live(&pk) {
                 i18n::trf("live_invited", &[("name", &title)])
             } else if row.preview.is_empty() {
@@ -1284,6 +1285,7 @@ impl App {
                     initial: #(initial)
                     status: #(status)
                     preview: #(preview)
+                    missed: #(missed)
                     unknown: #(unknown)
                     pk: #(pk)
                     unread: #(unread)
@@ -1597,7 +1599,7 @@ impl App {
     /// The camera has one user: a video call keeps it.
     pub(crate) fn start_qr_scan(&mut self) -> Result<(), String> {
         if self.call_open && self.call.view.video {
-            return Err(i18n::tr("err_camera"));
+            return Err(i18n::tr("msg_camera_in_call"));
         }
         if self.ask_first(false, true, AfterQuestion::Scan) {
             return Ok(());

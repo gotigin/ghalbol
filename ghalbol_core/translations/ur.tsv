@@ -7,7 +7,6 @@ contacts	رابطے
 blocked_short	بلاک شدہ
 delivery_short	ڈیلیوری
 app_log	ایپ لاگ
-private_key	نجی کلید
 password_short	پاس ورڈ
 about_short	تعارف
 language	زبان
@@ -68,15 +67,15 @@ call_direct	براہ راست
 press_back_again_exit	باہر نکلنے کے لیے دوبارہ واپس دبائیں
 added	رابطہ شامل ہو گیا
 saved_prefix	محفوظ ہو گیا
-create_identity	شناخت بنائیں
-import_identity	شناخت درآمد کریں
 hint_unlock	اس ڈیوائس کو ان لاک کرنے کے لیے اپنا پاس ورڈ لکھیں۔
 hint_unlock_long	اس ڈیوائس کو ان لاک کرنے کے لیے اپنا پاس ورڈ لکھیں۔ ایپ پاس ورڈ اس ڈیوائس پر آپ کی شناخت کو انکرپٹ کرتا ہے اور کبھی کسی سرور کو نہیں بھیجا جاتا۔
-hint_create	پاس ورڈ منتخب کریں۔ ایپ پاس ورڈ اس ڈیوائس پر آپ کی شناخت کو انکرپٹ کرتا ہے اور کبھی کسی سرور کو نہیں بھیجا جاتا۔
+hint_create	پاس ورڈ منتخب کریں۔
+no_reset	آپ کا پاس ورڈ کوئی ری سیٹ نہیں کر سکتا، ہم بھی نہیں۔
+forgot_reinstall	یاد نہ آئے تو ایپ ہٹا کر دوبارہ انسٹال کریں۔ پھر اپنے اکاؤنٹ کی کاپی کھولیں یا نئے سے شروع کریں۔ جو پیغامات کسی کاپی میں نہیں وہ ضائع ہو جائیں گے۔
+log_out_body	جب تک آپ دوبارہ پاس ورڈ نہیں ڈالتے، اس ڈیوائس پر پیغامات اور کالیں نہیں آئیں گی۔ کچھ بھی حذف نہیں ہوتا۔
 advanced	مزید اختیارات
 hint_import_key	نجی کلید پیسٹ کریں اور اس کا الگورتھم منتخب کریں (secp256k1، ed25519 یا ecdsa-p256)۔
 import_existing_key	موجودہ کلید درآمد کریں
-create_new_identity	نئی شناخت بنائیں
 password_hint	پاس ورڈ
 private_key_hex	نجی کلید (ہیکس)
 unlock_with_biometrics	بایومیٹرکس سے ان لاک کریں
@@ -175,6 +174,7 @@ biometric_prompt_title	GhalBol ان لاک کریں
 biometric_prompt_subtitle	بایومیٹرکس سے تصدیق کریں
 biometric_use_password	پاس ورڈ استعمال کریں
 err_camera	کیمرا استعمال نہیں ہو سکا۔
+msg_camera_in_call	کیمرہ اس وقت کال میں استعمال ہو رہا ہے۔
 err_video	ویڈیو بھیجی یا دکھائی نہیں جا سکی۔
 err_sound	آواز ریکارڈ یا چلائی نہیں جا سکی۔
 err_voice_note	صوتی پیغام ریکارڈ، بھیجا یا چلایا نہیں جا سکا۔

@@ -7,7 +7,6 @@ contacts	Kontaktid
 blocked_short	Blokeeritud
 delivery_short	Edastus
 app_log	Rakenduse logi
-private_key	Privaatvõti
 password_short	Parool
 about_short	Teave
 language	Keel
@@ -68,15 +67,15 @@ call_direct	Otse
 press_back_again_exit	Väljumiseks vajuta uuesti Tagasi
 added	Kontakt lisatud
 saved_prefix	Salvestatud
-create_identity	Loo identiteet
-import_identity	Impordi identiteet
 hint_unlock	Selle seadme avamiseks sisesta parool.
 hint_unlock_long	Selle seadme avamiseks sisesta parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
-hint_create	Vali parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
+hint_create	Vali parool.
+no_reset	Keegi ei saa sinu parooli lähtestada, isegi mitte meie.
+forgot_reinstall	Kui see ei meenu, eemalda rakendus ja paigalda see uuesti. Seejärel ava oma konto koopia või alusta uuega. Sõnumid, mida üheski koopias pole, lähevad kaotsi.
+log_out_body	Sõnumid ja kõned ei jõua sellesse seadmesse enne, kui sisestad parooli uuesti. Midagi ei kustutata.
 advanced	Täpsemalt
 hint_import_key	Kleebi privaatvõti ja vali selle algoritm (secp256k1, ed25519 või ecdsa-p256).
 import_existing_key	Impordi olemasolev võti
-create_new_identity	Loo uus identiteet
 password_hint	Parool
 private_key_hex	Privaatvõti (hex)
 unlock_with_biometrics	Ava biomeetriaga
@@ -175,6 +174,7 @@ biometric_prompt_title	Ava GhalBol
 biometric_prompt_subtitle	Kinnita biomeetriaga
 biometric_use_password	Kasuta parooli
 err_camera	Kaamerat ei saanud kasutada.
+msg_camera_in_call	Kaamerat kasutab praegu kõne.
 err_video	Videot ei saanud saata ega kuvada.
 err_sound	Heli ei saanud salvestada ega esitada.
 err_voice_note	Häälsõnumit ei saanud salvestada, saata ega esitada.

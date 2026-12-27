@@ -7,7 +7,6 @@ contacts	संपर्क
 blocked_short	ब्लॉक कीन
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
-private_key	निजी चाभी
 password_short	पासवर्ड
 about_short	जानकारी
 language	भासा
@@ -68,15 +67,15 @@ call_direct	सीधा
 press_back_again_exit	बाहर निकरै खातिर फिर से पाछे दबावौ
 added	संपर्क जुड़िगा
 saved_prefix	सहेज लीन गवा
-create_identity	पहचान बनावौ
-import_identity	पहचान इंपोर्ट करौ
 hint_unlock	ई डिवाइस अनलॉक करै खातिर आपन पासवर्ड लिखौ।
 hint_unlock_long	ई डिवाइस अनलॉक करै खातिर आपन पासवर्ड लिखौ। ऐप पासवर्ड ई डिवाइस पै आपकै पहचान एन्क्रिप्ट करत है अउर कबहूँ सर्वर पै नाहीं भेजा जात।
-hint_create	एक पासवर्ड चुनौ। ऐप पासवर्ड ई डिवाइस पै आपकै पहचान एन्क्रिप्ट करत है अउर कबहूँ सर्वर पै नाहीं भेजा जात।
+hint_create	एक पासवर्ड चुनौ।
+no_reset	आपकै पासवर्ड केहू रीसेट नाहीं कै सकत, हमहूँ नाहीं।
+forgot_reinstall	याद न आवै तौ ऐप हटाय कै फिर से इंस्टॉल करौ। फिर अपने खाता कै कॉपी खोलौ या नवा खाता से सुरू करौ। जौन संदेस कौनो कॉपी मा नाहीं हैं, ऊ चला जइहैं।
+log_out_body	जब तक आप फिर से पासवर्ड न डारौ, ई डिवाइस पै संदेस अउर कॉल न अइहैं। कुछ मिटावा नाहीं जात।
 advanced	उन्नत विकल्प
 hint_import_key	निजी चाभी चिपकावौ अउर ओकर एल्गोरिदम चुनौ (secp256k1, ed25519 या ecdsa-p256)।
 import_existing_key	पहिले से बनी चाभी इंपोर्ट करौ
-create_new_identity	नई पहचान बनावौ
 password_hint	पासवर्ड
 private_key_hex	निजी चाभी (हेक्स)
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करौ
@@ -175,6 +174,7 @@ biometric_prompt_title	GhalBol अनलॉक करौ
 biometric_prompt_subtitle	बायोमेट्रिक से पक्का करौ
 biometric_use_password	पासवर्ड लगावौ
 err_camera	कैमरा नाहीं चलि सका।
+msg_camera_in_call	कैमरा अबहीं कॉल मा चलत है।
 err_video	वीडियो भेजा या देखावा नाहीं जाइ सका।
 err_sound	आवाज रिकॉर्ड या बजावा नाहीं जाइ सका।
 err_voice_note	वॉइस संदेस रिकॉर्ड, भेजा या बजावा नाहीं जाइ सका।

@@ -9,7 +9,6 @@ contacts	Contactos
 blocked_short	Bloqueados
 delivery_short	Entrega
 app_log	Registro
-private_key	Clave privada
 password_short	Contraseña
 about_short	Acerca de
 language	Idioma
@@ -74,15 +73,15 @@ added	Contacto añadido
 saved_prefix	Guardado
 
 # ——— Identity screen ———
-create_identity	Crear identidad
-import_identity	Importar identidad
 hint_unlock	Escribe tu contraseña para desbloquear este dispositivo.
 hint_unlock_long	Escribe tu contraseña para desbloquear este dispositivo. La contraseña de la app cifra tu identidad en este dispositivo y nunca se envía a ningún servidor.
-hint_create	Elige una contraseña. La contraseña de la app cifra tu identidad en este dispositivo y nunca se envía a ningún servidor.
+hint_create	Elige una contraseña.
+no_reset	Nadie puede restablecer tu contraseña, ni siquiera nosotros.
+forgot_reinstall	Si no la recuerdas, elimina la app y vuelve a instalarla. Después abre una copia de tu cuenta o empieza con una nueva. Los mensajes que no estén en ninguna copia se pierden.
+log_out_body	Los mensajes y las llamadas no llegan a este dispositivo hasta que vuelvas a introducir tu contraseña. No se borra nada.
 advanced	Opciones avanzadas
 hint_import_key	Pega una clave privada y elige su algoritmo (secp256k1, ed25519 o ecdsa-p256).
 import_existing_key	Importar una clave existente
-create_new_identity	Crear una identidad nueva
 password_hint	Contraseña
 private_key_hex	Clave privada (hex)
 unlock_with_biometrics	Desbloquear con biometría
@@ -191,6 +190,7 @@ biometric_use_password	Usar contraseña
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	No se pudo usar la cámara.
+msg_camera_in_call	La llamada está usando la cámara.
 err_video	No se pudo enviar ni mostrar el video.
 err_sound	No se pudo grabar ni reproducir el sonido.
 err_voice_note	No se pudo grabar, enviar ni reproducir el mensaje de voz.

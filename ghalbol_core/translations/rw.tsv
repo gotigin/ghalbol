@@ -9,7 +9,6 @@ contacts	Abo tuvugana
 blocked_short	Abahagaritswe
 delivery_short	Itangwa
 app_log	Inyandiko za porogaramu
-private_key	Urufunguzo bwite
 password_short	Ijambobanga
 about_short	Ibyerekeye
 language	Ururimi
@@ -74,15 +73,15 @@ added	Uwo tuvugana yongeweho
 saved_prefix	Byabitswe
 
 # ——— Identity screen ———
-create_identity	Kora umwirondoro
-import_identity	Injiza umwirondoro
 hint_unlock	Andika ijambobanga kugira ngo ufungure iki gikoresho.
 hint_unlock_long	Andika ijambobanga kugira ngo ufungure iki gikoresho. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
-hint_create	Hitamo ijambobanga. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
+hint_create	Hitamo ijambobanga.
+no_reset	Nta muntu ushobora guhindura ijambobanga ryawe, natwe ntitwabishobora.
+forgot_reinstall	Niba utaryibuka, kura porogaramu wongere uyishyiremo. Hanyuma ufungure kopi ya konti yawe cyangwa utangirire ku nshya. Ubutumwa butari muri kopi n'imwe buratakara.
+log_out_body	Ubutumwa n'ihamagara ntibigera kuri iki gikoresho kugeza wongeye kwinjiza ijambobanga ryawe. Nta kintu gisibwa.
 advanced	Andi mahitamo
 hint_import_key	Shyiramo urufunguzo bwite hanyuma uhitemo uburyo bwarwo (secp256k1, ed25519, cyangwa ecdsa-p256).
 import_existing_key	Injiza urufunguzo rusanzwe
-create_new_identity	Kora umwirondoro mushya
 password_hint	Ijambobanga
 private_key_hex	Urufunguzo bwite (hex)
 unlock_with_biometrics	Fungura ukoresheje igikumwe cyangwa isura
@@ -191,6 +190,7 @@ biometric_use_password	Koresha ijambobanga
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera ntiyashoboye gukoreshwa.
+msg_camera_in_call	Kamera irimo gukoreshwa n'ihamagara.
 err_video	Videwo ntiyashoboye koherezwa cyangwa kugaragazwa.
 err_sound	Ijwi ntiryashoboye gufatwa cyangwa gukinwa.
 err_voice_note	Ubutumwa bw'ijwi ntibwashoboye gufatwa, koherezwa cyangwa gukinwa.

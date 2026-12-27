@@ -9,7 +9,6 @@ contacts	Mpifandray
 blocked_short	Voasakana
 delivery_short	Fandefasana
 app_log	Diarin'ny app
-private_key	Lakile manokana
 password_short	Teny miafina
 about_short	Momba
 language	Fiteny
@@ -74,15 +73,15 @@ added	Voampiana ny mpifandray
 saved_prefix	Voatahiry
 
 # ——— Identity screen ———
-create_identity	Mamorona famantarana
-import_identity	Hampiditra famantarana
 hint_unlock	Ampidiro ny teny miafinao hanokafana ity fitaovana ity.
 hint_unlock_long	Ampidiro ny teny miafinao hanokafana ity fitaovana ity. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
-hint_create	Misafidiana teny miafina. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
+hint_create	Misafidiana teny miafina.
+no_reset	Tsy misy afaka mamerina ny teny miafinao, na izahay aza.
+forgot_reinstall	Raha tsy tadidinao izany, esory ny app dia apetraho indray. Avy eo sokafy ny kopian'ny kaontinao na manomboha amin'ny vaovao. Very ny hafatra tsy ao anaty kopia.
+log_out_body	Tsy tonga amin'ity fitaovana ity ny hafatra sy ny antso mandra-pampidiranao indray ny teny miafinao. Tsy misy voafafa.
 advanced	Safidy mandroso
 hint_import_key	Apetaho ny lakile manokana ary safidio ny algorithm-ny (secp256k1, ed25519, na ecdsa-p256).
 import_existing_key	Hampiditra lakile efa misy
-create_new_identity	Mamorona famantarana vaovao
 password_hint	Teny miafina
 private_key_hex	Lakile manokana (hex)
 unlock_with_biometrics	Sokafy amin'ny dian-tanana na tarehy
@@ -191,6 +190,7 @@ biometric_use_password	Ampiasao ny teny miafina
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Tsy azo nampiasaina ny fakan-tsary.
+msg_camera_in_call	Ampiasain'ny antso ny fakan-tsary.
 err_video	Tsy azo nalefa na naseho ny horonan-tsary.
 err_sound	Tsy azo noraketina na nalefa ny feo.
 err_voice_note	Tsy azo noraketina, nalefa na nohenoina ny hafatra am-peo.

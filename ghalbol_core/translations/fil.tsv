@@ -7,7 +7,6 @@ contacts	Mga contact
 blocked_short	Naka-block
 delivery_short	Paghahatid
 app_log	Log ng app
-private_key	Pribadong key
 password_short	Password
 about_short	Tungkol
 language	Wika
@@ -68,15 +67,15 @@ call_direct	Direkta
 press_back_again_exit	Pindutin ulit ang Bumalik para lumabas
 added	Naidagdag ang contact
 saved_prefix	Na-save
-create_identity	Gumawa ng identity
-import_identity	Mag-import ng identity
 hint_unlock	Ilagay ang password mo para i-unlock ang device na ito.
 hint_unlock_long	Ilagay ang password mo para i-unlock ang device na ito. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
-hint_create	Pumili ng password. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
+hint_create	Pumili ng password.
+no_reset	Walang makakapag-reset ng password mo, kahit kami.
+forgot_reinstall	Kung hindi mo ito maalala, alisin ang app at i-install ulit. Pagkatapos, buksan ang kopya ng account mo o magsimula sa bago. Mawawala ang mga mensaheng wala sa anumang kopya.
+log_out_body	Hindi darating sa device na ito ang mga mensahe at tawag hangga't hindi mo muling inilalagay ang password mo. Walang mabubura.
 advanced	Higit pang opsyon
 hint_import_key	Mag-paste ng pribadong key at piliin ang algorithm nito (secp256k1, ed25519, o ecdsa-p256).
 import_existing_key	Mag-import ng dati nang key
-create_new_identity	Gumawa ng bagong identity
 password_hint	Password
 private_key_hex	Pribadong key (hex)
 unlock_with_biometrics	I-unlock gamit ang biometrics
@@ -175,6 +174,7 @@ biometric_prompt_title	I-unlock ang GhalBol
 biometric_prompt_subtitle	Kumpirmahin gamit ang biometrics
 biometric_use_password	Gamitin ang password
 err_camera	Hindi magamit ang camera.
+msg_camera_in_call	Ginagamit ng tawag ang camera.
 err_video	Hindi maipadala o maipakita ang video.
 err_sound	Hindi ma-record o ma-play ang tunog.
 err_voice_note	Hindi ma-record, maipadala, o ma-play ang mensaheng boses.

@@ -7,7 +7,6 @@ contacts	Contatti
 blocked_short	Bloccati
 delivery_short	Consegna
 app_log	Log dell'app
-private_key	Chiave privata
 password_short	Password
 about_short	Info
 language	Lingua
@@ -68,15 +67,15 @@ call_direct	Diretta
 press_back_again_exit	Premi di nuovo Indietro per uscire
 added	Contatto aggiunto
 saved_prefix	Salvato
-create_identity	Crea identità
-import_identity	Importa identità
 hint_unlock	Inserisci la password per sbloccare questo dispositivo.
 hint_unlock_long	Inserisci la password per sbloccare questo dispositivo. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
-hint_create	Scegli una password. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
+hint_create	Scegli una password.
+no_reset	Nessuno può reimpostare la tua password, nemmeno noi.
+forgot_reinstall	Se non la ricordi, rimuovi l'app e installala di nuovo. Poi apri una copia del tuo account o inizia con uno nuovo. I messaggi che non sono in nessuna copia vanno persi.
+log_out_body	Messaggi e chiamate non arrivano su questo dispositivo finché non inserisci di nuovo la password. Non viene eliminato nulla.
 advanced	Avanzate
 hint_import_key	Incolla una chiave privata e scegli il suo algoritmo (secp256k1, ed25519 o ecdsa-p256).
 import_existing_key	Importa una chiave esistente
-create_new_identity	Crea una nuova identità
 password_hint	Password
 private_key_hex	Chiave privata (esadecimale)
 unlock_with_biometrics	Sblocca con biometria
@@ -175,6 +174,7 @@ biometric_prompt_title	Sblocca GhalBol
 biometric_prompt_subtitle	Conferma con la biometria
 biometric_use_password	Usa la password
 err_camera	Impossibile usare la fotocamera.
+msg_camera_in_call	La fotocamera è in uso dalla chiamata.
 err_video	Impossibile inviare o mostrare il video.
 err_sound	Impossibile registrare o riprodurre l'audio.
 err_voice_note	Impossibile registrare, inviare o riprodurre il messaggio vocale.

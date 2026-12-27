@@ -9,7 +9,6 @@ contacts	Kontaktet
 blocked_short	Të bllokuar
 delivery_short	Dorëzimi
 app_log	Regjistri
-private_key	Çelësi privat
 password_short	Fjalëkalimi
 about_short	Rreth
 language	Gjuha
@@ -74,15 +73,15 @@ added	Kontakti u shtua
 saved_prefix	U ruajt
 
 # ——— Identity screen ———
-create_identity	Krijo identitet
-import_identity	Importo identitet
 hint_unlock	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje.
 hint_unlock_long	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje. Fjalëkalimi i aplikacionit e kodon identitetin tënd në këtë pajisje dhe nuk dërgohet kurrë në server.
-hint_create	Zgjidh një fjalëkalim. Fjalëkalimi i aplikacionit e kodon identitetin tënd në këtë pajisje dhe nuk dërgohet kurrë në server.
+hint_create	Zgjidh një fjalëkalim.
+no_reset	Askush nuk mund ta rivendosë fjalëkalimin tënd, as ne.
+forgot_reinstall	Nëse nuk e kujton, hiqe aplikacionin dhe instaloje përsëri. Pastaj hap një kopje të llogarisë sate ose fillo me një të re. Mesazhet që nuk janë në asnjë kopje humbasin.
+log_out_body	Mesazhet dhe thirrjet nuk arrijnë në këtë pajisje derisa ta shkruash përsëri fjalëkalimin. Asgjë nuk fshihet.
 advanced	Të përparuara
 hint_import_key	Ngjit një çelës privat dhe zgjidh algoritmin e tij (secp256k1, ed25519 ose ecdsa-p256).
 import_existing_key	Importo një çelës ekzistues
-create_new_identity	Krijo një identitet të ri
 password_hint	Fjalëkalimi
 private_key_hex	Çelësi privat (heksadecimal)
 unlock_with_biometrics	Zhblloko me biometrikë
@@ -191,6 +190,7 @@ biometric_use_password	Përdor fjalëkalimin
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera nuk mund të përdorej.
+msg_camera_in_call	Kamera po përdoret nga thirrja.
 err_video	Videoja nuk mund të dërgohej ose të shfaqej.
 err_sound	Zëri nuk mund të regjistrohej ose të luhej.
 err_voice_note	Mesazhi zanor nuk mund të regjistrohej, dërgohej ose luhej.

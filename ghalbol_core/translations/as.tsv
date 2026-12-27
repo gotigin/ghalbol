@@ -7,7 +7,6 @@ contacts	যোগাযোগ
 blocked_short	ব্লক কৰা
 delivery_short	ডেলিভাৰী
 app_log	এপ লগ
-private_key	প্ৰাইভেট কী
 password_short	পাছৱৰ্ড
 about_short	বিষয়ে
 language	ভাষা
@@ -68,15 +67,15 @@ call_direct	পোনপটীয়া
 press_back_again_exit	ওলাই যাবলৈ আকৌ «উভতি যাওক» টিপক
 added	যোগাযোগ যোগ কৰা হ'ল
 saved_prefix	সংৰক্ষিত
-create_identity	পৰিচয় সৃষ্টি কৰক
-import_identity	পৰিচয় ইমপ'ৰ্ট কৰক
 hint_unlock	এই ডিভাইচ আনলক কৰিবলৈ পাছৱৰ্ড দিয়ক।
 hint_unlock_long	এই ডিভাইচ আনলক কৰিবলৈ পাছৱৰ্ড দিয়ক। এপ পাছৱৰ্ডে এই ডিভাইচত আপোনাৰ পৰিচয় এনক্ৰিপ্ট কৰি ৰাখে আৰু কেতিয়াও কোনো ছাৰ্ভাৰলৈ পঠিওৱা নহয়।
-hint_create	এটা পাছৱৰ্ড বাছক। এপ পাছৱৰ্ডে এই ডিভাইচত আপোনাৰ পৰিচয় এনক্ৰিপ্ট কৰি ৰাখে আৰু কেতিয়াও কোনো ছাৰ্ভাৰলৈ পঠিওৱা নহয়।
+hint_create	এটা পাছৱৰ্ড বাছক।
+no_reset	আপোনাৰ পাছৱৰ্ড কোনেও ৰিছেট কৰিব নোৱাৰে, আমিও নোৱাৰোঁ।
+forgot_reinstall	মনত পেলাব নোৱাৰিলে এপটো আঁতৰাই পুনৰ ইনষ্টল কৰক। তাৰ পিছত আপোনাৰ একাউণ্টৰ কপি খোলক বা নতুনেৰে আৰম্ভ কৰক। কোনো কপিত নথকা বাৰ্তা হেৰাই যাব।
+log_out_body	আপুনি পুনৰ পাছৱৰ্ড নিদিয়ালৈকে এই ডিভাইচত বাৰ্তা আৰু কল নাহে। একো মচা নহয়।
 advanced	উন্নত বিকল্প
 hint_import_key	এটা প্ৰাইভেট কী পেষ্ট কৰক আৰু ইয়াৰ এলগৰিদম বাছক (secp256k1, ed25519 বা ecdsa-p256)।
 import_existing_key	আগৰ কী ইমপ'ৰ্ট কৰক
-create_new_identity	নতুন পৰিচয় সৃষ্টি কৰক
 password_hint	পাছৱৰ্ড
 private_key_hex	প্ৰাইভেট কী (হেক্স)
 unlock_with_biometrics	বায়'মেট্ৰিকেৰে আনলক
@@ -175,6 +174,7 @@ biometric_prompt_title	GhalBol আনলক কৰক
 biometric_prompt_subtitle	বায়'মেট্ৰিকেৰে নিশ্চিত কৰক
 biometric_use_password	পাছৱৰ্ড ব্যৱহাৰ কৰক
 err_camera	কেমেৰা ব্যৱহাৰ কৰিব পৰা নগ'ল।
+msg_camera_in_call	কেমেৰা এতিয়া কলত ব্যৱহাৰ হৈ আছে।
 err_video	ভিডিঅ' পঠিয়াব বা দেখুৱাব পৰা নগ'ল।
 err_sound	শব্দ ৰেকৰ্ড বা বজাব পৰা নগ'ল।
 err_voice_note	ভইচ বাৰ্তা ৰেকৰ্ড, পঠিয়াব বা বজাব পৰা নগ'ল।

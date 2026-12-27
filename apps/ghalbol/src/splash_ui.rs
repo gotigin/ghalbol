@@ -121,6 +121,15 @@ script_mod! {
                                         draw_text.color: look.soft
                                         draw_text.max_lines: 14
                                     }
+                                    if state.problem != ""
+                                        problem_label := Selectable{
+                                            width: Fill
+                                            height: Fit
+                                            label_align: Center
+                                            text: state.problem
+                                            draw_text.color: look.stop
+                                            draw_text.max_lines: 6
+                                        }
                                     if state.status != ""
                                         status_label := Selectable{
                                             width: Fill
@@ -159,6 +168,37 @@ script_mod! {
                                 }
                                 password_eye := IconBtn{ text: "\u{f06e}" }
                             }
+                            // A new password is typed twice: nobody can reset a mistyped one.
+                            again_row := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Right
+                                spacing: 8
+                                align: Align{y: 0.5}
+                                again_input := Field{
+                                    empty_text: "Confirm new password"
+                                    is_password: true
+                                    width: Fill
+                                    height: Fit
+                                }
+                                again_eye := IconBtn{ text: "\u{f06e}" }
+                            }
+                            secret_row := View{
+                                width: Fill
+                                height: Fit
+                                flow: Right
+                                spacing: 8
+                                align: Align{y: 0.5}
+                                secret_input := Field{
+                                    empty_text: "Private key hex"
+                                    is_password: true
+                                    width: Fill
+                                    height: Fit
+                                }
+                                secret_eye := IconBtn{ text: "\u{f06e}" }
+                            }
+                            unlock_button := StackPrimaryBtn{ text: "Continue" }
                             // Only while an identity is made or imported: before the first message.
                             terms_row := View{
                                 width: Fill
@@ -184,25 +224,13 @@ script_mod! {
                                     setup_privacy_button := LinkBtn{ text: "" }
                                 }
                             }
-                            unlock_button := StackPrimaryBtn{ text: "Continue" }
                             only_back_button := StackSecondaryBtn{ text: "" visible: false }
                             biometric_button := StackSecondaryBtn{ text: "Unlock with biometrics" visible: false }
+                            new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
+                            use_file_button := StackSecondaryBtn{ text: "Use my account file" }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
-                            secret_row := View{
-                                width: Fill
-                                height: Fit
-                                flow: Right
-                                spacing: 8
-                                align: Align{y: 0.5}
-                                secret_input := Field{
-                                    empty_text: "Private key hex"
-                                    is_password: true
-                                    width: Fill
-                                    height: Fit
-                                }
-                                secret_eye := IconBtn{ text: "\u{f06e}" }
-                            }
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
+                            own_key_button := StackSecondaryBtn{ text: "" visible: false }
                             // Full-width HScroll — never stack these as Fill-width Down rows
                             // (that removes horizontal pan on Android).
                             algo_row := HScroll{
@@ -291,8 +319,6 @@ script_mod! {
                             }
                             // Well apart from the buttons people use every day.
                             delete_button := StackStopBtn{ margin: Inset{top: 40.} text: "Delete identity on this device" }
-                            use_file_button := StackSecondaryBtn{ text: "Use my account file" }
-                            new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
                             }
                             }
                         }
@@ -505,7 +531,8 @@ script_mod! {
                                                     body.title.text: row.title
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
-                                                    body.preview.text: row.preview
+                                                    body.last.missed.visible: row.missed == "1"
+                                                    body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -539,7 +566,8 @@ script_mod! {
                                                     body.title.text: row.title
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
-                                                    body.preview.text: row.preview
+                                                    body.last.missed.visible: row.missed == "1"
+                                                    body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -556,8 +584,9 @@ script_mod! {
                                                     body.title.draw_text.color: look.link
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
-                                                    body.preview.text: row.preview
-                                                    body.preview.draw_text.color: look.ink
+                                                    body.last.missed.visible: row.missed == "1"
+                                                    body.last.words.preview.text: row.preview
+                                                    body.last.words.preview.draw_text.color: look.ink
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -570,7 +599,8 @@ script_mod! {
                                                     body.title.text: row.title
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
-                                                    body.preview.text: row.preview
+                                                    body.last.missed.visible: row.missed == "1"
+                                                    body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -695,8 +725,6 @@ script_mod! {
                                     menu_call_button := MenuRow{ sign: "\u{f095}" text: "Voice call" }
                                     menu_video_button := MenuRow{ sign: "\u{f03d}" text: "Video call" }
                                     menu_live_button := MenuRow{ sign: "\u{f519}" visible: false text: "" }
-                                    menu_share_button := MenuRow{ sign: "\u{f1e0}" text: "Share invitation" }
-                                    menu_join_button := MenuRow{ sign: "\u{f0c1}" text: "Join someone" }
                                     menu_add_button := MenuRow{ sign: "\u{f234}" text: "Add contact" }
                                     menu_rename_button := MenuRow{ sign: "\u{f304}" visible: false text: "" }
                                     // This contact only; the switch in Settings covers everyone.
@@ -1784,34 +1812,35 @@ script_mod! {
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
-                                key_title_lbl := Selectable{
-                                    text: "Private key"
-                                    draw_text.color: look.ink
-                                    draw_text.text_style.font_size: 16
-                                }
-                                ActionStack{
-                                    key_button := StackSecondaryBtn{ text: "Show private key" }
-                                    password_button := StackSecondaryBtn{ text: "Change password" }
-                                    key_copy_button := StackSecondaryBtn{ text: "Copy public key" }
-                                }
+                                password_button := HubDestBtn{ text: "Change password" }
                                 biometric_enable_button := HubDestBtn{ text: "Enable biometric unlock" visible: false }
                                 biometric_disable_button := StackSecondaryBtn{ text: "Disable biometric unlock" visible: false }
-                                secret_help_lbl := Selectable{
-                                    width: Fill
-                                    text: "App password is required to view the secret. Keep backups with your password."
-                                    draw_text.color: look.faint
-                                }
                                 language_button := HubDestBtn{ text: "Language — display language for this app" }
-                                delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
                                 background_button := HubDestBtn{ text: "" visible: false }
                                 allow_button := HubDestBtn{ text: "" visible: false }
-                                log_button := HubDestBtn{ text: "App log — session diagnostics" }
                                 about_button := HubDestBtn{ text: "Availability and About" }
                                 problem_button := HubDestBtn{ text: "" visible: false }
                                 help_button := HubDestBtn{ text: "" }
                                 terms_button := HubDestBtn{ text: "" }
                                 privacy_button := HubDestBtn{ text: "" }
                                 licences_button := HubDestBtn{ text: "" }
+                                // What most people never need.
+                                expert_title_lbl := Selectable{
+                                    text: "Advanced"
+                                    draw_text.color: look.ink
+                                    draw_text.text_style.font_size: 16
+                                }
+                                secret_help_lbl := Selectable{
+                                    width: Fill
+                                    text: "App password is required to view the secret. Keep backups with your password."
+                                    draw_text.color: look.faint
+                                }
+                                ActionStack{
+                                    key_button := StackSecondaryBtn{ text: "Show private key" }
+                                    key_copy_button := StackSecondaryBtn{ text: "Copy public key" }
+                                }
+                                delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
+                                log_button := HubDestBtn{ text: "App log — session diagnostics" }
                                 version_lbl := Selectable{
                                     text: ""
                                     draw_text.color: look.faint
@@ -2488,26 +2517,33 @@ script_mod! {
                                     View{
                                         width: Fill
                                         height: Fit
-                                        flow: Down
-                                        padding: Inset{left: 52. right: 4. top: 0. bottom: 0.}
-                                        call_state_line := Label{
+                                        flow: Right
+                                        padding: Inset{left: 0. right: 4. top: 0. bottom: 0.}
+                                        // The words begin where the name begins, beside the button.
+                                        call_line_inset := View{ width: 49 height: 1 }
+                                        View{
                                             width: Fill
-                                            text: ""
-                                            draw_text.color: #D5E0EE
-                                            draw_text.text_style.font_size: 11
-                                            flow: Right{wrap: true}
-                                            max_lines: 2
-                                            text_overflow: Ellipsis
-                                        }
-                                        call_error_line := Label{
-                                            visible: false
-                                            width: Fill
-                                            text: ""
-                                            draw_text.color: #FFB4AB
-                                            draw_text.text_style.font_size: 11
-                                            flow: Right{wrap: true}
-                                            max_lines: 3
-                                            text_overflow: Ellipsis
+                                            height: Fit
+                                            flow: Down
+                                            call_state_line := Label{
+                                                width: Fill
+                                                text: ""
+                                                draw_text.color: #D5E0EE
+                                                draw_text.text_style.font_size: 11
+                                                flow: Right{wrap: true}
+                                                max_lines: 2
+                                                text_overflow: Ellipsis
+                                            }
+                                            call_error_line := Label{
+                                                visible: false
+                                                width: Fill
+                                                text: ""
+                                                draw_text.color: #FFB4AB
+                                                draw_text.text_style.font_size: 11
+                                                flow: Right{wrap: true}
+                                                max_lines: 3
+                                                text_overflow: Ellipsis
+                                            }
                                         }
                                     }
                                 }

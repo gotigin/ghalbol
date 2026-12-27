@@ -7,7 +7,6 @@ contacts	Contacten
 blocked_short	Geblokkeerd
 delivery_short	Bezorging
 app_log	App-logboek
-private_key	Privésleutel
 password_short	Wachtwoord
 about_short	Over
 language	Taal
@@ -68,15 +67,15 @@ call_direct	Direct
 press_back_again_exit	Druk nogmaals op Terug om af te sluiten
 added	Contact toegevoegd
 saved_prefix	Opgeslagen
-create_identity	Identiteit maken
-import_identity	Identiteit importeren
 hint_unlock	Voer je wachtwoord in om dit apparaat te ontgrendelen.
 hint_unlock_long	Voer je wachtwoord in om dit apparaat te ontgrendelen. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
-hint_create	Kies een wachtwoord. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
+hint_create	Kies een wachtwoord.
+no_reset	Niemand kan je wachtwoord opnieuw instellen, ook wij niet.
+forgot_reinstall	Als je het niet meer weet, verwijder dan de app en installeer die opnieuw. Open daarna een kopie van je account of begin met een nieuw. Berichten die in geen enkele kopie staan, gaan verloren.
+log_out_body	Berichten en oproepen bereiken dit apparaat pas weer als je je wachtwoord invoert. Er wordt niets verwijderd.
 advanced	Geavanceerd
 hint_import_key	Plak een privésleutel en kies het algoritme ervan (secp256k1, ed25519 of ecdsa-p256).
 import_existing_key	Bestaande sleutel importeren
-create_new_identity	Nieuwe identiteit maken
 password_hint	Wachtwoord
 private_key_hex	Privésleutel (hex)
 unlock_with_biometrics	Ontgrendelen met biometrie
@@ -175,6 +174,7 @@ biometric_prompt_title	GhalBol ontgrendelen
 biometric_prompt_subtitle	Bevestig met biometrie
 biometric_use_password	Wachtwoord gebruiken
 err_camera	De camera kon niet worden gebruikt.
+msg_camera_in_call	De camera wordt gebruikt door de oproep.
 err_video	De video kon niet worden verstuurd of getoond.
 err_sound	Geluid kon niet worden opgenomen of afgespeeld.
 err_voice_note	Het spraakbericht kon niet worden opgenomen, verstuurd of afgespeeld.

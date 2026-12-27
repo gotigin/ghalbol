@@ -755,13 +755,34 @@ script_mod! {
                 max_lines: 1
                 text_overflow: Ellipsis
             }
-            preview := Label{
+            last := View{
                 width: Fill
-                text: ""
-                draw_text.color: look.faint
-                draw_text.text_style.font_size: 13
-                max_lines: 1
-                text_overflow: Ellipsis
+                height: Fit
+                flow: Right
+                spacing: 6
+                align: Align{y: 0.5}
+                // The newest line is a call nobody answered here.
+                missed := Label{
+                    visible: false
+                    text: "\u{f095}"
+                    draw_text.color: look.stop
+                    draw_text.text_style.font_size: 11
+                    draw_text.text_style.font_family: WorldFonts
+                }
+                // In a column like the name above, so that both begin at the same place.
+                words := View{
+                    width: Fill
+                    height: Fit
+                    flow: Down
+                    preview := Label{
+                        width: Fill
+                        text: ""
+                        draw_text.color: look.faint
+                        draw_text.text_style.font_size: 13
+                        max_lines: 1
+                        text_overflow: Ellipsis
+                    }
+                }
             }
         }
         side := View{

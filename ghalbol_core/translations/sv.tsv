@@ -9,7 +9,6 @@ contacts	Kontakter
 blocked_short	Blockerade
 delivery_short	Leverans
 app_log	Applogg
-private_key	Privat nyckel
 password_short	Lösenord
 about_short	Om
 language	Språk
@@ -74,15 +73,15 @@ added	Kontakt tillagd
 saved_prefix	Sparad
 
 # ——— Identity screen ———
-create_identity	Skapa identitet
-import_identity	Importera identitet
 hint_unlock	Ange ditt lösenord för att låsa upp den här enheten.
 hint_unlock_long	Ange ditt lösenord för att låsa upp den här enheten. Applösenordet krypterar din identitet på den här enheten och skickas aldrig till någon server.
-hint_create	Välj ett lösenord. Applösenordet krypterar din identitet på den här enheten och skickas aldrig till någon server.
+hint_create	Välj ett lösenord.
+no_reset	Ingen kan återställa ditt lösenord, inte ens vi.
+forgot_reinstall	Om du inte minns det tar du bort appen och installerar den igen. Öppna sedan en kopia av ditt konto eller börja med ett nytt. Meddelanden som inte finns i någon kopia går förlorade.
+log_out_body	Meddelanden och samtal når inte den här enheten förrän du anger ditt lösenord igen. Inget raderas.
 advanced	Avancerat
 hint_import_key	Klistra in en privat nyckel och välj dess algoritm (secp256k1, ed25519 eller ecdsa-p256).
 import_existing_key	Importera en befintlig nyckel
-create_new_identity	Skapa en ny identitet
 password_hint	Lösenord
 private_key_hex	Privat nyckel (hex)
 unlock_with_biometrics	Lås upp med biometri
@@ -191,6 +190,7 @@ biometric_use_password	Använd lösenord
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameran kunde inte användas.
+msg_camera_in_call	Kameran används av samtalet.
 err_video	Video kunde inte skickas eller visas.
 err_sound	Ljud kunde inte spelas in eller spelas upp.
 err_voice_note	Röstmeddelandet kunde inte spelas in, skickas eller spelas upp.

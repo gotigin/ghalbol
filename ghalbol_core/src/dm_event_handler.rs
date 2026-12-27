@@ -447,10 +447,11 @@ pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
 }
 
 /// The chat list shows the newest line this device has: after a call, or when a contact is added again.
-pub(crate) fn restore_preview(ns: &str, public_key_hex: &str) {
+/// `unread` counts it as news, as a missed call is.
+pub(crate) fn restore_preview(ns: &str, public_key_hex: &str, unread: bool) {
     let done = newest_message(ns, public_key_hex).and_then(|last| {
         let Some((text, at)) = last else { return Ok(()) };
-        crate::contacts_v1::record_thread_message_preview(ns, public_key_hex, &text, false, at)
+        crate::contacts_v1::record_thread_message_preview(ns, public_key_hex, &text, unread, at)
             .map_err(|e| e.to_string())
     });
     if let Err(e) = done {
@@ -2003,6 +2004,30 @@ pub(crate) mod tests {
         record_ring_outcome("blocked", PK_A, false, "missed");
         assert_eq!(shown(), 2);
         crate::message_notify::test_reset_inbound_notify_counts();
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn only_a_missed_call_counts_as_unread_and_not_in_the_open_chat() {
+        use crate::call_history::{is_missed_call, record_ring_outcome};
+        const NS: &str = "test.missed.call.unread";
+        let _store = isolated_store(NS);
+        crate::host::add_contact(NS, PK_A, None).unwrap();
+        let row = || crate::host::list_roster(NS).unwrap().remove(0);
+        record_ring_outcome("declined", PK_A, false, "rejected");
+        record_ring_outcome("mine", PK_A, false, "no_answer");
+        assert_eq!((row().unread, is_missed_call(&row().preview)), (0, false));
+        record_ring_outcome("missed", PK_A, true, "missed");
+        record_ring_outcome("missed", PK_A, true, "remote_hangup");
+        assert_eq!((row().unread, is_missed_call(&row().preview)), (1, true));
+        crate::host::clear_unread(NS, PK_A);
+        crate::p2p::sync_foreground_peer_now(Some(PK_A.to_string()));
+        crate::p2p::set_app_ui_visible(true);
+        crate::p2p::set_app_ack_read_enabled(true);
+        record_ring_outcome("beside the open chat", PK_A, false, "missed");
+        assert_eq!((row().unread, is_missed_call(&row().preview)), (0, true));
+        crate::p2p::sync_foreground_peer_now(None);
+        crate::p2p::set_app_ack_read_enabled(false);
         clear_p2p_handler_context();
     }
 

@@ -7,7 +7,6 @@ contacts	Kontakte
 blocked_short	Blockiert
 delivery_short	Zustellung
 app_log	App-Protokoll
-private_key	Privater Schlüssel
 password_short	Passwort
 about_short	Info
 language	Sprache
@@ -68,15 +67,15 @@ call_direct	Direkt
 press_back_again_exit	Zum Beenden erneut „Zurück“ drücken
 added	Kontakt hinzugefügt
 saved_prefix	Gespeichert
-create_identity	Identität erstellen
-import_identity	Identität importieren
 hint_unlock	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren.
 hint_unlock_long	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
-hint_create	Wählen Sie ein Passwort. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
+hint_create	Wählen Sie ein Passwort.
+no_reset	Niemand kann Ihr Passwort zurücksetzen, auch wir nicht.
+forgot_reinstall	Wenn es Ihnen nicht mehr einfällt, entfernen Sie die App und installieren Sie sie neu. Öffnen Sie dann eine Kopie Ihres Kontos oder beginnen Sie mit einem neuen. Nachrichten, die in keiner Kopie sind, gehen verloren.
+log_out_body	Nachrichten und Anrufe erreichen dieses Gerät erst wieder, wenn Sie Ihr Passwort eingeben. Nichts wird gelöscht.
 advanced	Erweitert
 hint_import_key	Fügen Sie einen privaten Schlüssel ein und wählen Sie seinen Algorithmus (secp256k1, ed25519 oder ecdsa-p256).
 import_existing_key	Vorhandenen Schlüssel importieren
-create_new_identity	Neue Identität erstellen
 password_hint	Passwort
 private_key_hex	Privater Schlüssel (Hex)
 unlock_with_biometrics	Mit Biometrie entsperren
@@ -175,6 +174,7 @@ biometric_prompt_title	GhalBol entsperren
 biometric_prompt_subtitle	Mit Biometrie bestätigen
 biometric_use_password	Passwort verwenden
 err_camera	Die Kamera konnte nicht verwendet werden.
+msg_camera_in_call	Die Kamera wird gerade vom Anruf benutzt.
 err_video	Das Video konnte nicht gesendet oder angezeigt werden.
 err_sound	Ton konnte nicht aufgenommen oder abgespielt werden.
 err_voice_note	Die Sprachnachricht konnte nicht aufgenommen, gesendet oder abgespielt werden.

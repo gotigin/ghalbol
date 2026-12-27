@@ -9,7 +9,6 @@ contacts	聯絡人
 blocked_short	已封鎖
 delivery_short	遞送
 app_log	應用程式記錄
-private_key	私鑰
 password_short	密碼
 about_short	關於
 language	語言
@@ -74,15 +73,15 @@ added	已新增聯絡人
 saved_prefix	已儲存
 
 # ——— Identity screen ———
-create_identity	建立身分
-import_identity	匯入身分
 hint_unlock	輸入密碼以解鎖此裝置。
 hint_unlock_long	輸入密碼以解鎖此裝置。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
-hint_create	請設定密碼。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
+hint_create	請設定密碼。
+no_reset	沒有人能重設您的密碼，我們也不能。
+forgot_reinstall	如果想不起來，請移除應用程式並重新安裝。然後開啟您帳號的副本，或以新帳號開始。不在任何副本中的訊息將會遺失。
+log_out_body	在您再次輸入密碼之前，這部裝置收不到訊息和通話。不會刪除任何內容。
 advanced	進階
 hint_import_key	貼上私鑰並選擇其演算法（secp256k1、ed25519 或 ecdsa-p256）。
 import_existing_key	匯入現有私鑰
-create_new_identity	建立新身分
 password_hint	密碼
 private_key_hex	私鑰（十六進位）
 unlock_with_biometrics	使用生物辨識解鎖
@@ -191,6 +190,7 @@ biometric_use_password	使用密碼
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	無法使用相機。
+msg_camera_in_call	通話正在使用相機。
 err_video	無法傳送或顯示視訊。
 err_sound	無法錄製或播放聲音。
 err_voice_note	無法錄製、傳送或播放語音訊息。

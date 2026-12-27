@@ -9,7 +9,6 @@ contacts	Abaqhagamshelwano
 blocked_short	Ababhlokiweyo
 delivery_short	Ukuhanjiswa
 app_log	Ilog yosetyenziso
-private_key	Isitshixo sabucala
 password_short	Iphasiwedi
 about_short	Malunga
 language	Ulwimi
@@ -74,15 +73,15 @@ added	Umqhagamshelwano wongeziwe
 saved_prefix	Kugciniwe
 
 # ——— Identity screen ———
-create_identity	Yenza isazisi
-import_identity	Ngenisa isazisi
 hint_unlock	Faka iphasiwedi yakho ukuze uvule esi sixhobo.
 hint_unlock_long	Faka iphasiwedi yakho ukuze uvule esi sixhobo. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
-hint_create	Khetha iphasiwedi. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
+hint_create	Khetha iphasiwedi.
+no_reset	Akukho mntu unokuyiseta ngokutsha iphasiwedi yakho, nathi asikwazi.
+forgot_reinstall	Ukuba awuyikhumbuli, susa i-app uze uyifakele kwakhona. Emva koko vula ikopi yeakhawunti yakho okanye uqale ngentsha. Imiyalezo engekho kuyo nayiphi na ikopi iyalahleka.
+log_out_body	Imiyalezo neefowuni azifiki kwesi sixhobo de ufake iphasiwedi yakho kwakhona. Akukho nto icinywayo.
 advanced	Okuphambili
 hint_import_key	Ncamathisela isitshixo sabucala uze ukhethe i-algorithm yaso (secp256k1, ed25519, okanye ecdsa-p256).
 import_existing_key	Ngenisa isitshixo esele sikhona
-create_new_identity	Yenza isazisi esitsha
 password_hint	Iphasiwedi
 private_key_hex	Isitshixo sabucala (hex)
 unlock_with_biometrics	Vula nge-biometric
@@ -191,6 +190,7 @@ biometric_use_password	Sebenzisa iphasiwedi
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ikhamera ayikwazanga ukusetyenziswa.
+msg_camera_in_call	Ikhamera isetyenziswa yifowuni ngoku.
 err_video	Ividiyo ayikwazanga ukuthunyelwa okanye ukuboniswa.
 err_sound	Isandi asikwazanga ukurekhodwa okanye ukudlalwa.
 err_voice_note	Umyalezo welizwi awukwazanga ukurekhodwa, ukuthunyelwa okanye ukudlalwa.

@@ -9,7 +9,6 @@ contacts	Kontakte
 blocked_short	Geblokkeer
 delivery_short	Aflewering
 app_log	Toepassingslog
-private_key	Privaat sleutel
 password_short	Wagwoord
 about_short	Oor
 language	Taal
@@ -74,15 +73,15 @@ added	Kontak bygevoeg
 saved_prefix	Gestoor
 
 # ——— Identity screen ———
-create_identity	Skep identiteit
-import_identity	Voer identiteit in
 hint_unlock	Voer jou wagwoord in om hierdie toestel te ontsluit.
 hint_unlock_long	Voer jou wagwoord in om hierdie toestel te ontsluit. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
-hint_create	Kies ’n wagwoord. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
+hint_create	Kies ’n wagwoord.
+no_reset	Niemand kan jou wagwoord terugstel nie, nie eens ons nie.
+forgot_reinstall	As jy dit nie kan onthou nie, verwyder die toepassing en installeer dit weer. Maak dan 'n kopie van jou rekening oop of begin met 'n nuwe een. Boodskappe wat in geen kopie is nie, is verlore.
+log_out_body	Boodskappe en oproepe bereik nie hierdie toestel voordat jy weer jou wagwoord invoer nie. Niks word uitgevee nie.
 advanced	Gevorderd
 hint_import_key	Plak ’n privaat sleutel en kies sy algoritme (secp256k1, ed25519 of ecdsa-p256).
 import_existing_key	Voer ’n bestaande sleutel in
-create_new_identity	Skep ’n nuwe identiteit
 password_hint	Wagwoord
 private_key_hex	Privaat sleutel (heks)
 unlock_with_biometrics	Ontsluit met biometrie
@@ -191,6 +190,7 @@ biometric_use_password	Gebruik wagwoord
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Die kamera kon nie gebruik word nie.
+msg_camera_in_call	Die oproep gebruik nou die kamera.
 err_video	Video kon nie gestuur of gewys word nie.
 err_sound	Klank kon nie opgeneem of gespeel word nie.
 err_voice_note	Die stemboodskap kon nie opgeneem, gestuur of gespeel word nie.

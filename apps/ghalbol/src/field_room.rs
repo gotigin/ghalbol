@@ -19,8 +19,9 @@ const COMPOSER_MOST: f64 = 100.0;
 
 /// Every field that lies on a scrolling page, with the page. A field outside a scroller (search,
 /// the message box) stays in view because the rows around it make room.
-const FIELDS: [(&[LiveId], &[LiveId]); 6] = [
+const FIELDS: [(&[LiveId], &[LiveId]); 7] = [
     (ids!(password_input), ids!(unlock_scroll)),
+    (ids!(again_input), ids!(unlock_scroll)),
     (ids!(secret_input), ids!(unlock_scroll)),
     (ids!(display_name_input), ids!(settings_scroll)),
     (ids!(paste_input), ids!(sheet_scroll)),
@@ -30,7 +31,7 @@ const FIELDS: [(&[LiveId], &[LiveId]); 6] = [
 
 /// Pages whose button takes something away; it is red.
 fn takes_away(page: &str) -> bool {
-    matches!(page, "remove_contact" | "block")
+    matches!(page, "remove_contact" | "block" | "log_out")
 }
 
 impl App {
@@ -90,7 +91,17 @@ impl App {
         }
         self.field_draws -= 1;
         if let Some((field, page)) = self.field_in_use(cx) {
-            cx.send_trigger(page, Trigger { id: live_id!(scroll_focus_nav), from: field });
+            let (row, whole) = (field.rect(cx), page.rect(cx));
+            // The button that goes on is as important as the field: with both on the page,
+            // nobody has to look for it behind the keyboard.
+            let button = self.ui.widget(cx, ids!(unlock_button)).area();
+            let end = button.rect(cx);
+            let both = end.size.y > 0.0
+                && whole == self.ui.widget(cx, ids!(unlock_scroll)).area().rect(cx)
+                && end.pos.y + end.size.y - row.pos.y + 10.0 <= whole.size.y
+                && row.pos.y >= whole.pos.y;
+            let from = if both { button } else { field };
+            cx.send_trigger(page, Trigger { id: live_id!(scroll_focus_nav), from });
             page.redraw(cx);
         }
     }

@@ -9,7 +9,6 @@ contacts	Kontaktlar
 blocked_short	Bloklananlar
 delivery_short	Çatdırılma
 app_log	Tətbiq jurnalı
-private_key	Şəxsi açar
 password_short	Parol
 about_short	Haqqında
 language	Dil
@@ -74,15 +73,15 @@ added	Kontakt əlavə edildi
 saved_prefix	Saxlanıldı
 
 # ——— Identity screen ———
-create_identity	Şəxsiyyət yarat
-import_identity	Şəxsiyyəti idxal et
 hint_unlock	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin.
 hint_unlock_long	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
-hint_create	Parol seçin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
+hint_create	Parol seçin.
+no_reset	Parolunuzu heç kim sıfırlaya bilməz, hətta biz də.
+forgot_reinstall	Xatırlaya bilmirsinizsə, tətbiqi silin və yenidən quraşdırın. Sonra hesabınızın nüsxəsini açın və ya yenisi ilə başlayın. Heç bir nüsxədə olmayan mesajlar itir.
+log_out_body	Parolunuzu yenidən daxil edənə qədər mesajlar və zənglər bu cihaza gəlmir. Heç nə silinmir.
 advanced	Əlavə seçimlər
 hint_import_key	Şəxsi açarı yapışdırın və onun alqoritmini seçin (secp256k1, ed25519 və ya ecdsa-p256).
 import_existing_key	Mövcud açarı idxal et
-create_new_identity	Yeni şəxsiyyət yarat
 password_hint	Parol
 private_key_hex	Şəxsi açar (hex)
 unlock_with_biometrics	Biometrika ilə kilidi aç
@@ -191,6 +190,7 @@ biometric_use_password	Paroldan istifadə et
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameradan istifadə etmək mümkün olmadı.
+msg_camera_in_call	Kameradan hazırda zəng istifadə edir.
 err_video	Video göndərilə və ya göstərilə bilmədi.
 err_sound	Səs yazıla və ya səsləndirilə bilmədi.
 err_voice_note	Səsli mesaj yazıla, göndərilə və ya səsləndirilə bilmədi.

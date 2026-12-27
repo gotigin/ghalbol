@@ -1,0 +1,16 @@
+--- a/draw/src/text/rasterizer.rs
++++ b/draw/src/text/rasterizer.rs
+@@ -524,6 +524,13 @@
+                 let mut image = self.atlas.get_cached_glyph_image_mut(slot.rect);
+                 {
+                     let size = image.size();
++                    // The slot can hold pixels from before the atlas was emptied. The image
++                    // covers them, its padding would show them as thin lines around the glyph.
++                    for y in 0..size.height {
++                        for x in 0..size.width {
++                            image[Point::new(x, y)] = Default::default();
++                        }
++                    }
+                     image = image.subimage_mut(Rect::from(size).unpad(PADDING));
+                     raster_image.decode_scaled(&mut image);
+                 }

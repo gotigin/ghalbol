@@ -7,7 +7,6 @@ contacts	رابطا
 blocked_short	بلاڪ ٿيل
 delivery_short	پهچ
 app_log	ايپ لاگ
-private_key	نجي چاٻي
 password_short	پاسورڊ
 about_short	بابت
 language	ٻولي
@@ -68,15 +67,15 @@ call_direct	سڌو
 press_back_again_exit	ٻاهر نڪرڻ لاءِ ٻيهر پوئتي دٻايو
 added	رابطو شامل ٿي ويو
 saved_prefix	محفوظ ٿيو
-create_identity	سڃاڻپ ٺاهيو
-import_identity	سڃاڻپ درآمد ڪريو
 hint_unlock	هن ڊوائيس کي ان لاڪ ڪرڻ لاءِ پنهنجو پاسورڊ لکو.
 hint_unlock_long	هن ڊوائيس کي ان لاڪ ڪرڻ لاءِ پنهنجو پاسورڊ لکو. ايپ پاسورڊ هن ڊوائيس تي اوهان جي سڃاڻپ کي انڪرپٽ ڪري ٿو ۽ ڪڏهن به سرور ڏانهن نه موڪليو ويندو آهي.
-hint_create	پاسورڊ چونڊيو. ايپ پاسورڊ هن ڊوائيس تي اوهان جي سڃاڻپ کي انڪرپٽ ڪري ٿو ۽ ڪڏهن به سرور ڏانهن نه موڪليو ويندو آهي.
+hint_create	پاسورڊ چونڊيو.
+no_reset	اوهان جو پاسورڊ ڪو به ري سيٽ نٿو ڪري سگهي، اسان به نه.
+forgot_reinstall	جيڪڏهن ياد نه اچي ته ايپ هٽائي ٻيهر انسٽال ڪريو. پوءِ پنهنجي اڪائونٽ جي ڪاپي کوليو يا نئين سان شروع ڪريو. جيڪي پيغام ڪنهن ڪاپي ۾ ناهن سي گم ٿي ويندا.
+log_out_body	جيستائين اوهان ٻيهر پاسورڊ نه لکندا، هن ڊوائيس تي پيغام ۽ ڪالون نه اينديون. ڪجهه به ختم نٿو ٿئي.
 advanced	وڌيڪ اختيار
 hint_import_key	نجي چاٻي پيسٽ ڪريو ۽ ان جو الگورتهم چونڊيو (secp256k1، ed25519 يا ecdsa-p256).
 import_existing_key	موجوده چاٻي درآمد ڪريو
-create_new_identity	نئين سڃاڻپ ٺاهيو
 password_hint	پاسورڊ
 private_key_hex	نجي چاٻي (هيڪس)
 unlock_with_biometrics	بائيوميٽرڪس سان ان لاڪ ڪريو
@@ -175,6 +174,7 @@ biometric_prompt_title	GhalBol ان لاڪ ڪريو
 biometric_prompt_subtitle	بائيوميٽرڪس سان تصديق ڪريو
 biometric_use_password	پاسورڊ استعمال ڪريو
 err_camera	ڪئميرا استعمال نه ٿي سگهيو.
+msg_camera_in_call	ڪئميرا هن وقت ڪال ۾ استعمال ٿي رهي آهي.
 err_video	وڊيو موڪلي يا ڏيکاري نه سگهي.
 err_sound	آواز رڪارڊ يا هلائي نه سگهيو.
 err_voice_note	آواز پيغام رڪارڊ، موڪلي يا هلائي نه سگهيو.

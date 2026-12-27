@@ -9,7 +9,6 @@ contacts	Kontak
 blocked_short	Bloke
 delivery_short	Livrezon
 app_log	Jounal aplikasyon
-private_key	Kle prive
 password_short	Modpas
 about_short	Enfòmasyon
 language	Lang
@@ -74,15 +73,15 @@ added	Kontak ajoute
 saved_prefix	Sere
 
 # ——— Identity screen ———
-create_identity	Kreye idantite
-import_identity	Enpòte idantite
 hint_unlock	Antre modpas ou pou debloke aparèy sa a.
 hint_unlock_long	Antre modpas ou pou debloke aparèy sa a. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
-hint_create	Chwazi yon modpas. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
+hint_create	Chwazi yon modpas.
+no_reset	Pèsonn pa ka reyinisyalize modpas ou, menm nou menm.
+forgot_reinstall	Si ou pa ka sonje l, retire aplikasyon an epi enstale l ankò. Apre sa, louvri yon kopi kont ou oswa kòmanse ak yon nouvo. Mesaj ki pa nan okenn kopi pèdi.
+log_out_body	Mesaj ak apèl p ap rive sou aparèy sa a jiskaske ou antre modpas ou ankò. Anyen pa efase.
 advanced	Opsyon avanse
 hint_import_key	Kole yon kle prive epi chwazi algoritm li (secp256k1, ed25519 oswa ecdsa-p256).
 import_existing_key	Enpòte yon kle ki egziste deja
-create_new_identity	Kreye yon nouvo idantite
 password_hint	Modpas
 private_key_hex	Kle prive (hex)
 unlock_with_biometrics	Debloke ak biyometri
@@ -191,6 +190,7 @@ biometric_use_password	Sèvi ak modpas
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Pa t ka sèvi ak kamera a.
+msg_camera_in_call	Apèl la ap sèvi ak kamera a.
 err_video	Pa t ka voye oswa montre videyo a.
 err_sound	Pa t ka anrejistre oswa jwe son an.
 err_voice_note	Pa t ka anrejistre, voye oswa jwe mesaj vokal la.

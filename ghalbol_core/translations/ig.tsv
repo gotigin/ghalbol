@@ -9,7 +9,6 @@ contacts	Kọntaktị
 blocked_short	Egbochiri
 delivery_short	Nnyefe
 app_log	Ndekọ ngwa
-private_key	Igodo nzuzo
 password_short	Okwuntughe
 about_short	Maka
 language	Asụsụ
@@ -74,15 +73,15 @@ added	Etinyela kọntaktị
 saved_prefix	Echekwara
 
 # ——— Identity screen ———
-create_identity	Mepụta njirimara
-import_identity	Bubata njirimara
 hint_unlock	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a.
 hint_unlock_long	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
-hint_create	Họrọ okwuntughe. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
+hint_create	Họrọ okwuntughe.
+no_reset	O nweghị onye nwere ike ịtọgharị okwuntughe gị, ọbụna anyị.
+forgot_reinstall	Ọ bụrụ na ị naghị echeta ya, wepụ ngwa ahụ ma wụnye ya ọzọ. Mgbe ahụ mepee otu nnomi akaụntụ gị ma ọ bụ jiri nke ọhụrụ malite. Ozi na-adịghị na nnomi ọ bụla ga-efu.
+log_out_body	Ozi na oku agaghị eru ngwaọrụ a ruo mgbe ị tinyere okwuntughe gị ọzọ. Ọ dịghị ihe a na-ehichapụ.
 advanced	Nhọrọ ndị ọzọ
 hint_import_key	Mado igodo nzuzo wee họrọ algọridim ya (secp256k1, ed25519, ma ọ bụ ecdsa-p256).
 import_existing_key	Bubata igodo dị adị
-create_new_identity	Mepụta njirimara ọhụrụ
 password_hint	Okwuntughe
 private_key_hex	Igodo nzuzo (hex)
 unlock_with_biometrics	Kpọghee site na biometrik
@@ -191,6 +190,7 @@ biometric_use_password	Jiri okwuntughe
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Enweghị ike iji kamera ahụ.
+msg_camera_in_call	Oku ahụ na-eji kamera ahụ ugbu a.
 err_video	Enweghị ike iziga ma ọ bụ igosi vidiyo ahụ.
 err_sound	Enweghị ike idekọ ma ọ bụ ịkpọ ụda ahụ.
 err_voice_note	Enweghị ike idekọ, iziga ma ọ bụ ịkpọ ozi olu ahụ.

@@ -7,7 +7,6 @@ contacts	Teagmhálaithe
 blocked_short	Bactha
 delivery_short	Seachadadh
 app_log	Logchomhad na haipe
-private_key	Eochair phríobháideach
 password_short	Pasfhocal
 about_short	Faoin aip
 language	Teanga
@@ -68,15 +67,15 @@ call_direct	Díreach
 press_back_again_exit	Brúigh Siar arís chun scoir
 added	Teagmhálaí curtha leis
 saved_prefix	Sábháilte
-create_identity	Cruthaigh aitheantas
-import_identity	Iompórtáil aitheantas
 hint_unlock	Cuir isteach do phasfhocal chun an gléas seo a dhíghlasáil.
 hint_unlock_long	Cuir isteach do phasfhocal chun an gléas seo a dhíghlasáil. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
-hint_create	Roghnaigh pasfhocal. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
+hint_create	Roghnaigh pasfhocal.
+no_reset	Ní féidir le duine ar bith do phasfhocal a athshocrú, ní féidir linne fiú.
+forgot_reinstall	Mura cuimhin leat é, bain an aip agus suiteáil arís í. Ansin oscail cóip de do chuntas nó tosaigh le ceann nua. Cailltear teachtaireachtaí nach bhfuil in aon chóip.
+log_out_body	Ní shroicheann teachtaireachtaí ná glaonna an gléas seo go dtí go gcuireann tú do phasfhocal isteach arís. Ní scriostar aon rud.
 advanced	Ardroghanna
 hint_import_key	Greamaigh eochair phríobháideach agus roghnaigh a halgartam (secp256k1, ed25519 nó ecdsa-p256).
 import_existing_key	Iompórtáil eochair atá ann cheana
-create_new_identity	Cruthaigh aitheantas nua
 password_hint	Pasfhocal
 private_key_hex	Eochair phríobháideach (hex)
 unlock_with_biometrics	Díghlasáil le bithmhéadracht
@@ -175,6 +174,7 @@ biometric_prompt_title	Díghlasáil GhalBol
 biometric_prompt_subtitle	Deimhnigh le bithmhéadracht
 biometric_use_password	Úsáid pasfhocal
 err_camera	Níorbh fhéidir an ceamara a úsáid.
+msg_camera_in_call	Tá an ceamara in úsáid ag an nglao.
 err_video	Níorbh fhéidir an físeán a sheoladh ná a thaispeáint.
 err_sound	Níorbh fhéidir an fhuaim a thaifeadadh ná a sheinm.
 err_voice_note	Níorbh fhéidir an teachtaireacht ghutha a thaifeadadh, a sheoladh ná a sheinm.

@@ -15,7 +15,7 @@ We never get a copy. Our servers have no part in it.
 - Contacts, and the settings that belong to a person rather than a device.
 - Messages, when **Include your messages** is on (it is unless switched off). Texts, edits, reactions, and the entries of voice notes and files, but not the sound or the file itself. A large file that was still on its way does not go on after the copy is put back: its sender sees that it is no longer available and can send it again.
 
-Contacts, settings and messages are sealed with the key that also seals the files on the device ([DESIGN.md](DESIGN.md)). It comes from the private key and its algorithm, so those two alone open a copy, without its password: **Forgot password?** on the same screen asks for them and for a new password.
+Contacts, settings and messages are sealed with the key that also seals the files on the device ([DESIGN.md](DESIGN.md)). It comes from the private key and its algorithm, so those two alone open a copy, without its password: **Forgot password?** → **Import an existing key** on the same screen asks for them and for a new password.
 
 A copy keeps the password of the day it was made. The copy in the Google backup is made again when the password changes; a file is not.
 

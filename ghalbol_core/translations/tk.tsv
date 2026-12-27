@@ -7,7 +7,6 @@ contacts	Kontaktlar
 blocked_short	Petiklenen
 delivery_short	Eltip bermek
 app_log	Žurnal
-private_key	Gizlin açar
 password_short	Parol
 about_short	Barada
 language	Dil
@@ -68,15 +67,15 @@ call_direct	Göni
 press_back_again_exit	Çykmak üçin «Yzyna» ýene bir gezek basyň
 added	Kontakt goşuldy
 saved_prefix	Saklandy
-create_identity	Şahsyýet döret
-import_identity	Şahsyýeti import et
 hint_unlock	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň.
 hint_unlock_long	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
-hint_create	Parol saýlaň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
+hint_create	Parol saýlaň.
+no_reset	Parolyňyzy hiç kim täzeden dikeldip bilmez, hatda biz hem.
+forgot_reinstall	Ýadyňyza düşmese, programmany aýryň we täzeden gurnaň. Soňra hasabyňyzyň nusgasyny açyň ýa-da täzesi bilen başlaň. Hiç bir nusgada ýok habarlar ýitýär.
+log_out_body	Parolyňyzy täzeden girizýänçäňiz habarlar we jaňlar bu enjama gelmeýär. Hiç zat pozulmaýar.
 advanced	Goşmaça
 hint_import_key	Gizlin açary goýuň we onuň algoritmini saýlaň (secp256k1, ed25519 ýa-da ecdsa-p256).
 import_existing_key	Bar bolan açary import et
-create_new_identity	Täze şahsyýet döret
 password_hint	Parol
 private_key_hex	Gizlin açar (on altylyk)
 unlock_with_biometrics	Biometriýa bilen aç
@@ -175,6 +174,7 @@ biometric_prompt_title	GhalBol gulpuny aç
 biometric_prompt_subtitle	Biometriýa bilen tassyklaň
 biometric_use_password	Paroly ulan
 err_camera	Kamerany ulanyp bolmady.
+msg_camera_in_call	Kamerany häzir jaň ulanýar.
 err_video	Wideony iberip ýa-da görkezip bolmady.
 err_sound	Sesi ýazga alyp ýa-da oýnadyp bolmady.
 err_voice_note	Sesli habary ýazga alyp, iberip ýa-da oýnadyp bolmady.

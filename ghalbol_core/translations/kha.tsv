@@ -9,7 +9,6 @@ contacts	Ki kontak
 blocked_short	La pynkhang
 delivery_short	Jingpynpoi
 app_log	Ka log app
-private_key	Kunji shimet
 password_short	Ktien rieh
 about_short	Shaphang
 language	Ka ktien
@@ -74,15 +73,15 @@ added	La pyndap ia ka kontak
 saved_prefix	La pynsah
 
 # ——— Identity screen ———
-create_identity	Pynlong jingithuh
-import_identity	Wallam jingithuh
 hint_unlock	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar.
 hint_unlock_long	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
-hint_create	Jied ka ktien rieh. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
+hint_create	Jied ka ktien rieh.
+no_reset	Ym don ba lah ban pynkylla biang ia ka ktien rieh jong phi, wat ngi ruh em.
+forgot_reinstall	Lada phim lah kynmaw, weng ia ka app bad install biang. Nangta plie ia ka copy jong ka account jong phi lane sdang da kaba thymmai. Ki khubor kiba ym don ha kano kano ka copy kin jah.
+log_out_body	Ki khubor bad ki call kim poi ha kane ka tiar haduh ba phin thep biang ia ka ktien rieh. Ym don ba la weng.
 advanced	Kiwei ki jingjied
 hint_import_key	Pynshong ka kunji shimet bad jied ia ka algorithm jong ka (secp256k1, ed25519 ne ecdsa-p256).
 import_existing_key	Wallam ia ka kunji ba la don
-create_new_identity	Pynlong ka jingithuh thymmai
 password_hint	Ktien rieh
 private_key_hex	Kunji shimet (hex)
 unlock_with_biometrics	Plie da ka shaphlang ne ka khmat
@@ -191,6 +190,7 @@ biometric_use_password	Pyndonkam ka ktien rieh
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ym lah ban pyndonkam ia ka kamera.
+msg_camera_in_call	Ka call ka dang pyndonkam ia ka kamera.
 err_video	Ym lah ban phah ne pyni ia ka video.
 err_sound	Ym lah ban rekod ne sawa ia ka sur.
 err_voice_note	Ym lah ban rekod, phah ne sawa ia ka jingthoh sur.
