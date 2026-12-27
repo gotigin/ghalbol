@@ -125,19 +125,38 @@ impl App {
         }
     }
 
-    /// The page "contacts" (a tap opens the chat) or "blocked" (each with its own Unblock).
-    pub(crate) fn show_people(&mut self, cx: &mut Cx, page: &str) {
-        let blocked = page == "blocked";
-        let people = people_of(host::list_roster(&self.namespace).unwrap_or_default(), blocked);
-        let body = match (people.is_empty(), blocked) {
-            (false, _) => String::new(),
-            (true, true) => i18n::tr("blocked_empty"),
-            (true, false) => i18n::tr("none"),
-        };
-        self.show_sheet(cx, page, &i18n::tr(page), body, "");
-        let action = if blocked { i18n::tr("unblock") } else { String::new() };
+    /// The Contacts tab: everybody by name. A tap opens the chat.
+    pub(crate) fn show_contacts(&mut self, cx: &mut Cx, roster: &[RosterEntry]) {
+        let rows: Vec<_> = people_of(roster.to_vec(), false)
+            .into_iter()
+            .map(|r| (r.title, r.public_key_hex))
+            .collect();
+        let now = (i18n::tr("none"), rows);
+        if self.contact_rows.as_ref() == Some(&now) {
+            return;
+        }
         script_eval!(cx, {
-            mod.state.people_action = #(action)
+            mod.state.contacts = []
+            mod.state.contacts_none = #(now.0.clone())
+            true
+        });
+        for (name, pk) in &now.1 {
+            script_eval!(cx, {
+                mod.state.contacts.push({ name: #(name.clone()) pk: #(pk.clone()) })
+                true
+            });
+        }
+        script_eval!(cx, { ui.contacts_list.render() });
+        self.contact_rows = Some(now);
+    }
+
+    /// The blocked people, each with its own Unblock.
+    pub(crate) fn show_blocked(&mut self, cx: &mut Cx) {
+        let people = people_of(host::list_roster(&self.namespace).unwrap_or_default(), true);
+        let body = if people.is_empty() { i18n::tr("blocked_empty") } else { String::new() };
+        self.show_sheet(cx, "blocked", &i18n::tr("blocked"), body, "");
+        script_eval!(cx, {
+            mod.state.people_action = #(i18n::tr("unblock"))
             true
         });
         for person in people {
@@ -150,7 +169,7 @@ impl App {
         script_eval!(cx, { ui.sheet_copy.render() });
     }
 
-    /// Somebody was chosen on one of the pages of [`Self::show_people`].
+    /// Somebody was chosen on the Contacts tab or on a page of people.
     pub(crate) fn sync_person(&mut self, cx: &mut Cx) {
         let gen_val = script_eval!(cx, { mod.state.person_gen });
         let chosen = splash_f64(cx, gen_val);
@@ -160,8 +179,7 @@ impl App {
         self.seen_person = chosen;
         let peer = script_eval!(cx, { mod.state.person });
         let peer = splash_string(cx, peer);
-        if self.page == "contacts" {
-            self.close_sheet(cx);
+        if self.page.is_empty() {
             self.open_joined_peer_chat(cx, &peer);
         } else if self.page == "blocked" {
             match host::set_blocked(&self.namespace, &peer, false) {
@@ -173,7 +191,7 @@ impl App {
         }
     }
 
-    /// The sheet of `page` ("rename" or "remove_contact") for the open chat.
+    /// The sheet of `page` ("rename", "remove_contact" or "block") for the open chat.
     pub(crate) fn show_contact_sheet(&mut self, cx: &mut Cx, page: &str) {
         let Some(contact) = self.roster_entry_of(&self.open_peer) else {
             return;
@@ -184,6 +202,11 @@ impl App {
             self.fill_contact_name(cx);
             self.name_focus_in = 2;
             let _ = cx.new_next_frame();
+        } else if page == "block" {
+            let block = i18n::tr("block");
+            let way_back = ["contacts", "blocked", "unblock"].map(i18n::tr).join(" → ");
+            let body = format!("{}\n\n{way_back}", i18n::trf("block_body", &[("name", &contact.title)]));
+            self.show_sheet(cx, page, &block, body, &block);
         } else {
             let body = i18n::trf("remove_contact_body", &[("name", &contact.title)]);
             let remove = i18n::tr("remove_contact");
@@ -218,7 +241,7 @@ impl App {
         }
     }
 
-    /// The button of the open "rename" or "remove_contact" sheet.
+    /// The button of the open "rename", "remove_contact" or "block" sheet.
     pub(crate) fn contact_sheet_go(&mut self, cx: &mut Cx, page: &str) -> Result<(), String> {
         let peer = self.sheet_peer.clone();
         if page == "rename" {
@@ -233,6 +256,10 @@ impl App {
             host::rename_contact(&self.namespace, &peer, &name)?;
             self.close_sheet(cx);
             self.show_open_title(cx);
+        } else if page == "block" {
+            host::set_blocked(&self.namespace, &peer, true)?;
+            self.close_sheet(cx);
+            self.close_open_room(cx);
         } else {
             host::remove_contact(&self.namespace, &peer)?;
             self.close_sheet(cx);

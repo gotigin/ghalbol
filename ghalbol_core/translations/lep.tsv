@@ -37,6 +37,8 @@ remove	Phyung
 rename	Ming phyó
 remove_contact	Contact phyung
 remove_contact_body	{name} hó-sá contact-ló má-nyin ne. Message-pang áre device-ló bam.
+block_body	{name} re hodom message klóng sá call mat ma-khune.
+messages_waiting	Ma-thíne message: {n}
 share	Invitation zo
 paste	Invitation link paste zuk
 paste_body	ghalbol:// wá https://ghalbol.com/connect/ link paste zuk.
@@ -48,7 +50,6 @@ decline	Mányen
 flip_camera	Camera phyó
 camera_on	Camera nyí
 camera_off	Camera chót
-delivery	Lyo lóm sá zóm-sá
 log	App sá log
 key	Go sá chabi
 key_body	Kyóm-ló app password brí, ká chabi tón. Áre kathóm mí mányó-sá ló zuk.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Biometric unlock nyí zuk
 disable_biometric_unlock	Biometric unlock chót
 secret_help	Sung-sá chabi tón-ná app password nyen. Backup-rem ho sá password ká zóm.
 nav_language	Ring — áre app sá ring
-nav_delivery	Lyo lóm sá zóm-sá
 nav_log	App sá log — áre session sá tham
 nav_about	Nyí-sá ká Tham
 language_body	Áre app sá ring select zuk. A-tsóm ring sá ming-rem tón-ná app ká di-sá font nyen.
@@ -172,8 +172,6 @@ clear	Phyung
 biometric_unlock	Biometric unlock
 biometric_body	Ho sá app password brí, ká biometric ká thyó. Ho sá password Android Keystore-ló encrypt zuk-á nyí; ho password ká unlock kúm-kúm zuk thup.
 enable	Nyí zuk
-loading_delivery_mailbox	Lyo lóm mailbox open zuk ka-nyí…
-extending_ttl	TTL hrong zuk ka-nyí…
 changing_password	Password phyó ka-nyí…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Status phyung-á
 msg_status_saved	Status zóm-á: {status}
 msg_display_name_cleared	Tón-sá ming phyung-á
 msg_display_name_saved	Tón-sá ming zóm-á — invitation thóm-rem-ló nyí
-msg_ttl_extended	TTL hrong zuk-á
 msg_no_log_lines	Log mányó.
-msg_delivery_mailbox	Lyo lóm mailbox
-msg_delivery_connected	Nyot-á: {connected}
-msg_delivery_url	Address: {url}
-msg_delivery_quota	Zóm-sá: {used} / {total} ({percent}%)
-msg_delivery_stored	Zóm-á message: {count}
 msg_alternate_path	GhalBol-ló thí-ná lóm nyím zuk ka-nyí.
 msg_no_network	Network mányó — device online tet message-rem nyí.
 msg_network_blocked_locally	Áre network áre-ló chót-á lyáng (Wi‑Fi login wá DNS). Message-rem nyí.
 msg_hosts_blocked	Áre network-ló GhalBol server-rem chót-á lyáng. Tor nyí-re lóm nyím zuk ka-nyí.
-msg_delivery_offline	Lyo lóm offline — message nyí; mailbox-ló thí-re a-re mí thop.
-msg_delivery_offline_error	Lyo lóm offline — message nyí. {error}
 msg_queued_until_online	Online tet nyí
 msg_banner_incoming	Di-sá call · {name}
 msg_banner_calling	{name} call zuk ka-nyí…

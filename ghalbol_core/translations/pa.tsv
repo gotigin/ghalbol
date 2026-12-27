@@ -33,6 +33,8 @@ remove	ਹਟਾਓ
 rename	ਨਾਮ ਬਦਲੋ
 remove_contact	ਸੰਪਰਕ ਹਟਾਓ
 remove_contact_body	{name} ਹੁਣ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਨਹੀਂ ਰਹੇਗਾ। ਸੁਨੇਹੇ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿਣਗੇ।
+block_body	{name} ਹੁਣ ਤੁਹਾਨੂੰ ਸੁਨੇਹੇ ਨਹੀਂ ਭੇਜ ਸਕਣਗੇ ਅਤੇ ਨਾ ਹੀ ਕਾਲ ਕਰ ਸਕਣਗੇ।
+messages_waiting	ਅਜੇ ਨਾ ਪਹੁੰਚੇ ਸੁਨੇਹੇ: {n}
 share	ਸੱਦਾ ਸਾਂਝਾ ਕਰੋ
 paste	ਸੱਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ
 paste_body	ghalbol:// ਜਾਂ https://ghalbol.com/connect/ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।
@@ -44,7 +46,6 @@ decline	ਇਨਕਾਰ ਕਰੋ
 flip_camera	ਕੈਮਰਾ ਬਦਲੋ
 camera_on	ਕੈਮਰਾ ਚਾਲੂ
 camera_off	ਕੈਮਰਾ ਬੰਦ
-delivery	ਡਿਲਿਵਰੀ ਸਟੋਰੇਜ
 log	ਐਪ ਲੌਗ
 key	ਨਿੱਜੀ ਕੁੰਜੀ
 key_body	ਹੇਠਾਂ ਆਪਣਾ ਐਪ ਪਾਸਵਰਡ ਲਿਖੋ, ਫਿਰ ਕੁੰਜੀ ਦਿਖਾਓ। ਇਹ ਸਿਰਫ਼ ਇਕਾਂਤ ਥਾਂ 'ਤੇ ਕਰੋ।
@@ -142,7 +143,6 @@ enable_biometric_unlock	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ ਚਾ
 disable_biometric_unlock	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ ਬੰਦ ਕਰੋ
 secret_help	ਗੁਪਤ ਕੁੰਜੀ ਦੇਖਣ ਲਈ ਐਪ ਪਾਸਵਰਡ ਲਾਜ਼ਮੀ ਹੈ। ਬੈਕਅੱਪ ਆਪਣੇ ਪਾਸਵਰਡ ਨਾਲ ਰੱਖੋ।
 nav_language	ਭਾਸ਼ਾ — ਇਸ ਐਪ ਦੀ ਡਿਸਪਲੇ ਭਾਸ਼ਾ
-nav_delivery	ਡਿਲਿਵਰੀ ਸਟੋਰੇਜ
 nav_log	ਐਪ ਲੌਗ — ਸੈਸ਼ਨ ਜਾਂਚ ਜਾਣਕਾਰੀ
 nav_about	ਉਪਲਬਧਤਾ ਅਤੇ ਬਾਰੇ
 language_body	ਇਸ ਐਪ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ। ਮੂਲ ਨਾਮ ਦਿਖਾਉਣ ਲਈ ਨਾਲ ਆਏ ਲਿਪੀ ਫੌਂਟਾਂ ਦੀ ਲੋੜ ਹੈ।
@@ -160,8 +160,6 @@ clear	ਸਾਫ਼ ਕਰੋ
 biometric_unlock	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ
 biometric_body	ਆਪਣਾ ਐਪ ਪਾਸਵਰਡ ਲਿਖੋ, ਫਿਰ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਚਿਹਰੇ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ। ਤੁਹਾਡਾ ਪਾਸਵਰਡ Android Keystore ਵਿੱਚ ਇਨਕ੍ਰਿਪਟਡ ਰਹਿੰਦਾ ਹੈ; ਤੁਸੀਂ ਕਦੇ ਵੀ ਪਾਸਵਰਡ ਨਾਲ ਵੀ ਅਨਲਾਕ ਕਰ ਸਕਦੇ ਹੋ।
 enable	ਚਾਲੂ ਕਰੋ
-loading_delivery_mailbox	ਡਿਲਿਵਰੀ ਮੇਲਬਾਕਸ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…
-extending_ttl	TTL ਵਧਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…
 changing_password	ਪਾਸਵਰਡ ਬਦਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…
 notify_new_message	ਨਵਾਂ ਸੁਨੇਹਾ
 notify_voice_message	ਵੌਇਸ ਸੁਨੇਹਾ
@@ -301,19 +299,11 @@ msg_status_cleared	ਸਟੇਟਸ ਸਾਫ਼ ਕੀਤਾ
 msg_status_saved	ਸਟੇਟਸ ਸੇਵ ਹੋਇਆ: {status}
 msg_display_name_cleared	ਡਿਸਪਲੇ ਨਾਮ ਸਾਫ਼ ਕੀਤਾ
 msg_display_name_saved	ਡਿਸਪਲੇ ਨਾਮ ਸੇਵ ਹੋਇਆ — ਨਵੇਂ ਸੱਦਿਆਂ ਵਿੱਚ ਇਹ ਸ਼ਾਮਲ ਹੋਵੇਗਾ
-msg_ttl_extended	TTL ਵਧਾਇਆ ਗਿਆ
 msg_no_log_lines	ਅਜੇ ਕੋਈ ਲੌਗ ਨਹੀਂ।
-msg_delivery_mailbox	ਡਿਲਿਵਰੀ ਮੇਲਬਾਕਸ
-msg_delivery_connected	ਜੁੜਿਆ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ਸੀਮਾ: {used} / {total} ({percent}%)
-msg_delivery_stored	ਸਟੋਰ ਕੀਤੇ ਸੁਨੇਹੇ: {count}
 msg_alternate_path	GhalBol ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਹੋਰ ਰਸਤਾ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ।
 msg_no_network	ਨੈੱਟਵਰਕ ਨਹੀਂ — ਡਿਵਾਈਸ ਦੇ ਔਨਲਾਈਨ ਹੋਣ ਤੱਕ ਸੁਨੇਹੇ ਕਤਾਰ ਵਿੱਚ ਰਹਿਣਗੇ।
 msg_network_blocked_locally	ਇਹ ਨੈੱਟਵਰਕ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਬਲਾਕ ਲੱਗਦਾ ਹੈ (Wi‑Fi ਲੌਗਇਨ ਜਾਂ DNS)। ਸੁਨੇਹੇ ਕਤਾਰ ਵਿੱਚ ਰਹਿਣਗੇ।
 msg_hosts_blocked	ਇਸ ਨੈੱਟਵਰਕ 'ਤੇ GhalBol ਸਰਵਰ ਬਲਾਕ ਲੱਗਦੇ ਹਨ। Tor ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ ਹੋਰ ਰਸਤਾ ਅਜ਼ਮਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।
-msg_delivery_offline	ਡਿਲਿਵਰੀ ਔਫਲਾਈਨ — ਸੁਨੇਹਾ ਕਤਾਰ ਵਿੱਚ ਹੈ; ਮੇਲਬਾਕਸ ਤੱਕ ਪਹੁੰਚ ਹੋਣ 'ਤੇ ਦੂਜੇ ਵਿਅਕਤੀ ਨੂੰ ਮਿਲ ਜਾਵੇਗਾ।
-msg_delivery_offline_error	ਡਿਲਿਵਰੀ ਔਫਲਾਈਨ — ਸੁਨੇਹਾ ਕਤਾਰ ਵਿੱਚ ਹੈ। {error}
 msg_queued_until_online	ਔਨਲਾਈਨ ਹੋਣ ਤੱਕ ਕਤਾਰ ਵਿੱਚ
 msg_banner_incoming	ਆ ਰਹੀ ਕਾਲ · {name}
 msg_banner_calling	{name} ਨੂੰ ਕਾਲ ਕਰ ਰਹੇ ਹਾਂ…

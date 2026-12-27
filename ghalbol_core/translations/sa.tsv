@@ -33,6 +33,8 @@ remove	अपसारयतु
 rename	नाम परिवर्तयतु
 remove_contact	सम्पर्कम् अपसारयतु
 remove_contact_body	{name} इतः परं भवतः सम्पर्केषु न भविष्यति। सन्देशाः अस्मिन् उपकरणे तिष्ठन्ति।
+block_body	{name} इतः परं भवते सन्देशं प्रेषयितुम् आह्वानं वा कर्तुं न शक्ष्यति।
+messages_waiting	अद्यापि न प्राप्ताः सन्देशाः: {n}
 share	आमन्त्रणं प्रेषयतु
 paste	आमन्त्रण-लिङ्कं स्थापयतु
 paste_body	ghalbol:// अथवा https://ghalbol.com/connect/ लिङ्कं स्थापयतु।
@@ -44,7 +46,6 @@ decline	अस्वीकरोतु
 flip_camera	कैमरां परिवर्तयतु
 camera_on	कैमरा चालितः
 camera_off	कैमरा निष्क्रियः
-delivery	वितरण-संग्रहः
 log	अनुप्रयोग-लेखः
 key	निजी कुञ्चिका
 key_body	अधः स्वस्य अनुप्रयोग-गुप्तशब्दं लिखतु, ततः कुञ्चिकां दर्शयतु। एतत् केवलम् एकान्ते स्थाने करोतु।
@@ -142,7 +143,6 @@ enable_biometric_unlock	बायोमेट्रिक-अनलॉक सक
 disable_biometric_unlock	बायोमेट्रिक-अनलॉक निष्क्रियं करोतु
 secret_help	गुप्तकुञ्चिकां द्रष्टुम् अनुप्रयोग-गुप्तशब्दः आवश्यकः। बैकअप स्वगुप्तशब्देन सह रक्षतु।
 nav_language	भाषा — अस्य अनुप्रयोगस्य प्रदर्शन-भाषा
-nav_delivery	वितरण-संग्रहः
 nav_log	अनुप्रयोग-लेखः — सत्र-निदानम्
 nav_about	उपलब्धता विषये च
 language_body	अस्य अनुप्रयोगस्य भाषां चिनोतु। स्वलिप्यां नामानि दर्शयितुम् अनुप्रयोगे अन्तर्भूताः अक्षरशैल्यः आवश्यकाः।
@@ -160,8 +160,6 @@ clear	मार्जयतु
 biometric_unlock	बायोमेट्रिक-अनलॉक
 biometric_body	स्वम् अनुप्रयोग-गुप्तशब्दं लिखतु, ततः अङ्गुलिमुद्रया मुखेन वा पुष्टिं करोतु। भवतः गुप्तशब्दः Android Keystore मध्ये गूढलिखितः तिष्ठति; भवान् कदापि गुप्तशब्देन अपि अनलॉक कर्तुं शक्नोति।
 enable	सक्रियं करोतु
-loading_delivery_mailbox	वितरण-पत्रपेटिका आरोप्यते…
-extending_ttl	TTL वर्ध्यते…
 changing_password	गुप्तशब्दः परिवर्त्यते…
 notify_new_message	नूतनः सन्देशः
 notify_voice_message	ध्वनि-सन्देशः
@@ -301,19 +299,11 @@ msg_status_cleared	स्थितिः मार्जिता
 msg_status_saved	स्थितिः रक्षिता: {status}
 msg_display_name_cleared	प्रदर्श्य-नाम मार्जितम्
 msg_display_name_saved	प्रदर्श्य-नाम रक्षितम् — नूतनेषु आमन्त्रणेषु तत् भविष्यति
-msg_ttl_extended	TTL वर्धितम्
 msg_no_log_lines	अधुना यावत् लेख-पङ्क्तयः न सन्ति।
-msg_delivery_mailbox	वितरण-पत्रपेटिका
-msg_delivery_connected	संयुक्तम्: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	सीमा: {used} / {total} ({percent}%)
-msg_delivery_stored	रक्षिताः सन्देशाः: {count}
 msg_alternate_path	GhalBol प्राप्तुम् अन्यः मार्गः उपयुज्यते।
 msg_no_network	जालं नास्ति — उपकरणं ऑनलाइन यावत् न भवति तावत् सन्देशाः पङ्क्तौ तिष्ठन्ति।
 msg_network_blocked_locally	इदं जालं स्थानीयतया अवरुद्धं प्रतीयते (Wi‑Fi प्रवेशः अथवा DNS)। सन्देशाः पङ्क्तौ तिष्ठन्ति।
 msg_hosts_blocked	अस्मिन् जाले GhalBol सर्वराः अवरुद्धाः प्रतीयन्ते। Tor उपलब्धं चेत् अन्यः मार्गः प्रयुज्यते।
-msg_delivery_offline	वितरणं ऑफलाइन — सन्देशः पङ्क्तौ अस्ति; पत्रपेटिका प्राप्ता चेत् अन्यः जनः तं प्राप्स्यति।
-msg_delivery_offline_error	वितरणं ऑफलाइन — सन्देशः पङ्क्तौ अस्ति। {error}
 msg_queued_until_online	ऑनलाइन-पर्यन्तं पङ्क्तौ
 msg_banner_incoming	आगच्छत् आह्वानम् · {name}
 msg_banner_calling	{name} आहूयते…

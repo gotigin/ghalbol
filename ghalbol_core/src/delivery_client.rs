@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 use tokio_tungstenite::tungstenite::Message;
 
 use crate::delivery_auth::{
-    extend_challenge_bytes, session_challenge_bytes, sign_delivery_challenge,
+    session_challenge_bytes, sign_delivery_challenge,
     upload_challenge_bytes,
 };
 use crate::delivery_msg_v1::{
@@ -628,41 +628,6 @@ impl DeliverySession {
         )
         .await
     }
-
-    /// Extend TTL while the row is still `queued` (rejected once expired — client must resend).
-    pub async fn extend_ttl(
-        &mut self,
-        ident: &crate::DecryptedIdentity,
-        message_id: &str,
-        extend_secs: u64,
-    ) -> Result<Value, String> {
-        let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
-        let op_nonce = parse_nonce32(op_nonce_hex)?;
-        let msg = extend_challenge_bytes(&op_nonce, message_id)?;
-        let sig = sign_delivery_challenge(ident, &msg)?;
-        let frame = json!({
-            "type": "mailbox.ttl.extend",
-            "message_id": message_id,
-            "extend_secs": extend_secs,
-            "op_nonce_hex": op_nonce_hex,
-            "signature_hex": hex::encode(sig),
-        });
-        self.write
-            .send(Message::Text(frame.to_string().into()))
-            .await
-            .map_err(|e| format!("extend send: {e}"))?;
-        let resp = recv_until_type(
-            &mut self.read,
-            &mut self.write,
-            "mailbox.ttl.extended",
-            &mut self.prefetched,
-            self.cancel,
-        )
-        .await?;
-        update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
-        Ok(resp)
-    }
-
 
     /// A request that the server answers only if it is wrong.
     pub(crate) async fn tell(&mut self, frame: &Value) -> Result<(), String> {

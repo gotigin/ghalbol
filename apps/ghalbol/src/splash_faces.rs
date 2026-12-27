@@ -243,6 +243,14 @@ script_mod! {
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
     }
+    // One person of a list: the name opens the chat.
+    let PersonBtn = Quiet{
+        width: Fill
+        align: Align{x: 0 y: 0.5}
+        label_walk: Walk{width: Fill, height: Fit}
+        draw_text.max_lines: 1
+        draw_text.text_overflow: Ellipsis
+    }
     let Switch = Toggle{
         width: Fill
         height: Fit
@@ -339,6 +347,13 @@ script_mod! {
         draw_bg.border_radius: 22.0
         draw_text.text_style.font_size: 18
         draw_text.text_style.font_family: WorldFonts
+    }
+    // ✕ at the end of a field: empties it. It keeps the cursor in the field.
+    let ClearBtn = IconBtn{
+        text: "\u{f00d}"
+        draw_bg.border_size: 0.0
+        draw_bg.color: #00000000
+        draw_text.text_style.font_size: 14
     }
     let IconGo = Go{
         width: 44
@@ -1103,6 +1118,7 @@ script_mod! {
     mod.widgets.StackStopBtn = StackStopBtn
     mod.widgets.ActionStack = ActionStack
     mod.widgets.HubDestBtn = HubDestBtn
+    mod.widgets.PersonBtn = PersonBtn
     mod.widgets.LinkBtn = LinkBtn
     mod.widgets.Switch = Switch
     mod.widgets.WarningText = WarningText
@@ -1110,6 +1126,7 @@ script_mod! {
     mod.widgets.CopyFact = CopyFact
     mod.widgets.Field = Field
     mod.widgets.IconBtn = IconBtn
+    mod.widgets.ClearBtn = ClearBtn
     mod.widgets.IconGo = IconGo
     mod.widgets.CallTool = CallTool
     mod.widgets.Selectable = Selectable

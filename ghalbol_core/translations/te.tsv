@@ -33,6 +33,8 @@ remove	తొలగించు
 rename	పేరు మార్చు
 remove_contact	కాంటాక్ట్ తొలగించు
 remove_contact_body	{name} ఇకపై మీ కాంటాక్ట్‌లలో ఉండరు. సందేశాలు ఈ పరికరంలోనే ఉంటాయి.
+block_body	{name} ఇకపై మీకు సందేశాలు పంపలేరు, కాల్ చేయలేరు.
+messages_waiting	ఇంకా చేరని సందేశాలు: {n}
 share	ఆహ్వానం షేర్ చేయండి
 paste	ఆహ్వాన లింక్ పేస్ట్ చేయండి
 paste_body	ghalbol:// లేదా https://ghalbol.com/connect/ లింక్‌ను పేస్ట్ చేయండి.
@@ -44,7 +46,6 @@ decline	తిరస్కరించు
 flip_camera	కెమెరా మార్చు
 camera_on	కెమెరా ఆన్
 camera_off	కెమెరా ఆఫ్
-delivery	డెలివరీ నిల్వ
 log	యాప్ లాగ్
 key	ప్రైవేట్ కీ
 key_body	కింద మీ యాప్ పాస్‌వర్డ్ ఇచ్చి, తర్వాత కీని చూపండి. ఇది ఏకాంత ప్రదేశంలో మాత్రమే చేయండి.
@@ -142,7 +143,6 @@ enable_biometric_unlock	బయోమెట్రిక్ అన్‌లాక�
 disable_biometric_unlock	బయోమెట్రిక్ అన్‌లాక్ ఆఫ్ చేయి
 secret_help	రహస్య కీని చూడడానికి యాప్ పాస్‌వర్డ్ అవసరం. బ్యాకప్‌లను మీ పాస్‌వర్డ్‌తో కలిపి ఉంచండి.
 nav_language	భాష — ఈ యాప్ ప్రదర్శన భాష
-nav_delivery	డెలివరీ నిల్వ
 nav_log	యాప్ లాగ్ — సెషన్ డయాగ్నస్టిక్స్
 nav_about	అందుబాటు, గురించి
 language_body	ఈ యాప్ భాషను ఎంచుకోండి. భాషల స్థానిక పేర్లకు యాప్‌తో వచ్చే లిపి ఫాంట్లు అవసరం.
@@ -160,8 +160,6 @@ clear	తుడిచివేయి
 biometric_unlock	బయోమెట్రిక్ అన్‌లాక్
 biometric_body	మీ యాప్ పాస్‌వర్డ్ ఇచ్చి, వేలిముద్ర లేదా ముఖంతో నిర్ధారించండి. మీ పాస్‌వర్డ్ Android Keystore లో ఎన్‌క్రిప్ట్ అయి ఉంటుంది; ఎప్పుడైనా పాస్‌వర్డ్‌తో కూడా అన్‌లాక్ చేయవచ్చు.
 enable	ఆన్ చేయి
-loading_delivery_mailbox	డెలివరీ మెయిల్‌బాక్స్ లోడ్ అవుతోంది…
-extending_ttl	TTL పొడిగిస్తోంది…
 changing_password	పాస్‌వర్డ్ మారుస్తోంది…
 notify_new_message	కొత్త సందేశం
 notify_voice_message	వాయిస్ సందేశం
@@ -301,19 +299,11 @@ msg_status_cleared	స్టేటస్ తుడిచివేయబడిం
 msg_status_saved	స్టేటస్ సేవ్ అయింది: {status}
 msg_display_name_cleared	ప్రదర్శన పేరు తుడిచివేయబడింది
 msg_display_name_saved	ప్రదర్శన పేరు సేవ్ అయింది — కొత్త ఆహ్వానాల్లో ఇది ఉంటుంది
-msg_ttl_extended	TTL పొడిగించబడింది
 msg_no_log_lines	ఇంకా లాగ్ లైన్లు లేవు.
-msg_delivery_mailbox	డెలివరీ మెయిల్‌బాక్స్
-msg_delivery_connected	కనెక్ట్ అయింది: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	కోటా: {used} / {total} ({percent}%)
-msg_delivery_stored	నిల్వ ఉన్న సందేశాలు: {count}
 msg_alternate_path	GhalBol ను చేరుకోవడానికి ప్రత్యామ్నాయ మార్గం వాడుతోంది.
 msg_no_network	నెట్‌వర్క్ లేదు — పరికరం ఆన్‌లైన్ అయ్యే వరకు సందేశాలు వరుసలో ఉంటాయి.
 msg_network_blocked_locally	ఈ నెట్‌వర్క్ స్థానికంగా బ్లాక్ అయినట్లుంది (వై-ఫై లాగిన్ లేదా DNS). సందేశాలు వరుసలో ఉంటాయి.
 msg_hosts_blocked	ఈ నెట్‌వర్క్‌లో GhalBol సర్వర్లు బ్లాక్ అయినట్లున్నాయి. Tor అందుబాటులో ఉంటే ప్రత్యామ్నాయ మార్గం ప్రయత్నిస్తోంది.
-msg_delivery_offline	డెలివరీ ఆఫ్‌లైన్‌లో ఉంది — సందేశం వరుసలో ఉంది; మెయిల్‌బాక్స్ అందుబాటులోకి వచ్చినప్పుడు అవతలి వ్యక్తికి అందుతుంది.
-msg_delivery_offline_error	డెలివరీ ఆఫ్‌లైన్‌లో ఉంది — సందేశం వరుసలో ఉంది. {error}
 msg_queued_until_online	ఆన్‌లైన్ అయ్యే వరకు వరుసలో ఉంది
 msg_banner_incoming	ఇన్‌కమింగ్ కాల్ · {name}
 msg_banner_calling	{name} కు కాల్ చేస్తోంది…

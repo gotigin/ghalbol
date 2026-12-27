@@ -37,6 +37,8 @@ remove	Kendu
 rename	Aldatu izena
 remove_contact	Kendu kontaktua
 remove_contact_body	{name} ez da gehiago zure kontaktuetan egongo. Mezuak gailu honetan geratzen dira.
+block_body	{name}-(e)k ezin izango dizu gehiago mezurik bidali, ezta deitu ere.
+messages_waiting	Oraindik entregatu gabeko mezuak: {n}
 share	Partekatu gonbidapena
 paste	Itsatsi gonbidapen-esteka
 paste_body	Itsatsi ghalbol:// edo https://ghalbol.com/connect/ esteka bat.
@@ -48,7 +50,6 @@ decline	Ukatu
 flip_camera	Aldatu kamera
 camera_on	Kamera piztuta
 camera_off	Kamera itzalita
-delivery	Bidalketa-biltegia
 log	Aplikazioaren erregistroa
 key	Gako pribatua
 key_body	Idatzi aplikazioaren pasahitza behean, eta erakutsi gakoa. Egin hau leku pribatu batean soilik.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Gaitu desblokeo biometrikoa
 disable_biometric_unlock	Desgaitu desblokeo biometrikoa
 secret_help	Aplikazioaren pasahitza behar da sekretua ikusteko. Gorde babeskopiak pasahitzarekin batera.
 nav_language	Hizkuntza — aplikazio honen bistaratze-hizkuntza
-nav_delivery	Bidalketa-biltegia
 nav_log	Aplikazioaren erregistroa — saioaren diagnostikoa
 nav_about	Erabilgarritasuna eta Honi buruz
 language_body	Aukeratu aplikazio honen hizkuntza. Jatorrizko izenek aplikazioarekin datozen idazkera-letra-tipoak behar dituzte.
@@ -172,8 +172,6 @@ clear	Garbitu
 biometric_unlock	Desblokeo biometrikoa
 biometric_body	Idatzi aplikazioaren pasahitza, eta berretsi hatz-markarekin edo aurpegiarekin. Zure pasahitza zifratuta geratzen da Android Keystore-n; edonoiz desblokeatu dezakezu pasahitzarekin.
 enable	Gaitu
-loading_delivery_mailbox	Bidalketa-postontzia kargatzen…
-extending_ttl	TTL luzatzen…
 changing_password	Pasahitza aldatzen…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Egoera garbitu da
 msg_status_saved	Egoera gordeta: {status}
 msg_display_name_cleared	Bistaratzeko izena garbitu da
 msg_display_name_saved	Bistaratzeko izena gordeta — gonbidapen berriek izen hori izango dute
-msg_ttl_extended	TTL luzatu da
 msg_no_log_lines	Oraindik ez dago erregistro-lerrorik.
-msg_delivery_mailbox	Bidalketa-postontzia
-msg_delivery_connected	Konektatuta: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kuota: {used} / {total} (%{percent})
-msg_delivery_stored	Gordetako mezuak: {count}
 msg_alternate_path	Beste bide bat erabiltzen GhalBol-era iristeko.
 msg_no_network	Ez dago sarerik — mezuak ilaran geratzen dira gailua linean egon arte.
 msg_network_blocked_locally	Sare hau lokalki blokeatuta dagoela dirudi (Wi‑Fi saio-hasiera edo DNS). Mezuak ilaran geratzen dira.
 msg_hosts_blocked	GhalBol zerbitzariak blokeatuta daudela dirudi sare honetan. Beste bide bat probatzen, Tor erabilgarri badago.
-msg_delivery_offline	Bidalketa lineaz kanpo — mezua ilaran; beste pertsonak jasoko du postontzia eskuragarri dagoenean.
-msg_delivery_offline_error	Bidalketa lineaz kanpo — mezua ilaran. {error}
 msg_queued_until_online	Ilaran, linean egon arte
 msg_banner_incoming	Sarrerako deia · {name}
 msg_banner_calling	Deitzen · {name}…

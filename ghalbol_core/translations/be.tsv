@@ -33,6 +33,8 @@ remove	Выдаліць
 rename	Перайменаваць
 remove_contact	Выдаліць кантакт
 remove_contact_body	{name} больш не будзе ў вашых кантактах. Паведамленні застануцца на гэтай прыладзе.
+block_body	{name} больш не зможа пісаць вам або тэлефанаваць.
+messages_waiting	Яшчэ не дастаўленыя паведамленні: {n}
 share	Падзяліцца запрашэннем
 paste	Уставіць спасылку-запрашэнне
 paste_body	Устаўце спасылку ghalbol:// або https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Адхіліць
 flip_camera	Змяніць камеру
 camera_on	Камера ўкл.
 camera_off	Камера выкл.
-delivery	Сховішча дастаўкі
 log	Журнал праграмы
 key	Закрыты ключ
 key_body	Увядзіце ніжэй пароль праграмы, потым пакажыце ключ. Рабіце гэта толькі там, дзе вас ніхто не бачыць.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Уключыць разблакіроўку па бія�
 disable_biometric_unlock	Выключыць разблакіроўку па біяметрыі
 secret_help	Каб убачыць сакрэтны ключ, патрэбны пароль праграмы. Захоўвайце рэзервовыя копіі разам з паролем.
 nav_language	Мова — мова інтэрфейсу праграмы
-nav_delivery	Сховішча дастаўкі
 nav_log	Журнал праграмы — дыягностыка сеанса
 nav_about	Статус і пра праграму
 language_body	Выберыце мову праграмы. Для назваў моў роднай пісьменнасцю патрэбныя ўбудаваныя шрыфты.
@@ -160,8 +160,6 @@ clear	Ачысціць
 biometric_unlock	Разблакіроўка па біяметрыі
 biometric_body	Увядзіце пароль праграмы, потым пацвердзіце адбіткам пальца або тварам. Пароль захоўваецца ў зашыфраваным выглядзе ў Android Keystore; разблакіраваць паролем можна ў любы час.
 enable	Уключыць
-loading_delivery_mailbox	Загрузка паштовай скрыні дастаўкі…
-extending_ttl	Падаўжэнне TTL…
 changing_password	Змена пароля…
 notify_new_message	Новае паведамленне
 notify_voice_message	Галасавое паведамленне
@@ -301,19 +299,11 @@ msg_status_cleared	Статус ачышчаны
 msg_status_saved	Статус захаваны: {status}
 msg_display_name_cleared	Бачнае імя ачышчана
 msg_display_name_saved	Імя захавана — яно будзе ў новых запрашэннях
-msg_ttl_extended	TTL падоўжаны
 msg_no_log_lines	У журнале пакуль няма запісаў.
-msg_delivery_mailbox	Паштовая скрыня дастаўкі
-msg_delivery_connected	Падключана: {connected}
-msg_delivery_url	Адрас: {url}
-msg_delivery_quota	Квота: {used} / {total} ({percent}%)
-msg_delivery_stored	Захаваных паведамленняў: {count}
 msg_alternate_path	Выкарыстоўваецца абыходны шлях да GhalBol.
 msg_no_network	Няма сеткі — паведамленні чакаюць у чарзе, пакуль прылада не выйдзе ў сетку.
 msg_network_blocked_locally	Падобна, гэтая сетка заблакіравана лакальна (уваход у Wi‑Fi або DNS). Паведамленні чакаюць у чарзе.
 msg_hosts_blocked	Падобна, серверы GhalBol заблакіраваны ў гэтай сетцы. Спрабуем абыходны шлях, калі даступны Tor.
-msg_delivery_offline	Дастаўка недаступная — паведамленне ў чарзе; суразмоўца атрымае яго, калі паштовая скрыня стане даступнай.
-msg_delivery_offline_error	Дастаўка недаступная — паведамленне ў чарзе. {error}
 msg_queued_until_online	У чарзе да падключэння да сеткі
 msg_banner_incoming	Уваходны званок · {name}
 msg_banner_calling	Выклік: {name}…

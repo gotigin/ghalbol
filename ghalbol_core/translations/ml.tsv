@@ -33,6 +33,8 @@ remove	നീക്കം
 rename	പേര് മാറ്റുക
 remove_contact	കോൺടാക്റ്റ് നീക്കുക
 remove_contact_body	{name} ഇനി നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഉണ്ടാകില്ല. സന്ദേശങ്ങൾ ഈ ഉപകരണത്തിൽ തന്നെ ഉണ്ടാകും.
+block_body	{name} എന്നയാൾക്ക് ഇനി നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാനോ വിളിക്കാനോ കഴിയില്ല.
+messages_waiting	ഇതുവരെ എത്താത്ത സന്ദേശങ്ങൾ: {n}
 share	ക്ഷണം പങ്കിടുക
 paste	ക്ഷണ ലിങ്ക് ഒട്ടിക്കുക
 paste_body	ghalbol:// അല്ലെങ്കിൽ https://ghalbol.com/connect/ ലിങ്ക് ഒട്ടിക്കുക.
@@ -44,7 +46,6 @@ decline	നിരസിക്കുക
 flip_camera	ക്യാമറ മാറ്റുക
 camera_on	ക്യാമറ ഓൺ
 camera_off	ക്യാമറ ഓഫ്
-delivery	ഡെലിവറി സംഭരണം
 log	ആപ്പ് ലോഗ്
 key	പ്രൈവറ്റ് കീ
 key_body	താഴെ നിങ്ങളുടെ ആപ്പ് പാസ്‌വേഡ് നൽകി, തുടർന്ന് കീ കാണിക്കുക. ഇത് സ്വകാര്യമായ ഒരിടത്ത് മാത്രം ചെയ്യുക.
@@ -142,7 +143,6 @@ enable_biometric_unlock	ബയോമെട്രിക് അൺലോക്ക�
 disable_biometric_unlock	ബയോമെട്രിക് അൺലോക്ക് ഓഫാക്കുക
 secret_help	രഹസ്യ കീ കാണാൻ ആപ്പ് പാസ്‌വേഡ് ആവശ്യമാണ്. ബാക്കപ്പുകൾ നിങ്ങളുടെ പാസ്‌വേഡിനൊപ്പം സൂക്ഷിക്കുക.
 nav_language	ഭാഷ — ഈ ആപ്പിന്റെ പ്രദർശന ഭാഷ
-nav_delivery	ഡെലിവറി സംഭരണം
 nav_log	ആപ്പ് ലോഗ് — സെഷൻ ഡയഗ്നോസ്റ്റിക്സ്
 nav_about	ലഭ്യതയും വിവരവും
 language_body	ഈ ആപ്പിന്റെ ഭാഷ തിരഞ്ഞെടുക്കുക. ഭാഷകളുടെ തനതു പേരുകൾക്ക് ആപ്പിനൊപ്പമുള്ള ലിപി ഫോണ്ടുകൾ ആവശ്യമാണ്.
@@ -160,8 +160,6 @@ clear	മായ്ക്കുക
 biometric_unlock	ബയോമെട്രിക് അൺലോക്ക്
 biometric_body	നിങ്ങളുടെ ആപ്പ് പാസ്‌വേഡ് നൽകി, വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക. നിങ്ങളുടെ പാസ്‌വേഡ് Android Keystore-ൽ എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും; എപ്പോൾ വേണമെങ്കിലും പാസ്‌വേഡ് ഉപയോഗിച്ചും അൺലോക്ക് ചെയ്യാം.
 enable	ഓണാക്കുക
-loading_delivery_mailbox	ഡെലിവറി മെയിൽബോക്സ് ലോഡ് ചെയ്യുന്നു…
-extending_ttl	TTL നീട്ടുന്നു…
 changing_password	പാസ്‌വേഡ് മാറ്റുന്നു…
 notify_new_message	പുതിയ സന്ദേശം
 notify_voice_message	വോയ്‌സ് സന്ദേശം
@@ -301,19 +299,11 @@ msg_status_cleared	സ്റ്റാറ്റസ് മായ്ച്ചു
 msg_status_saved	സ്റ്റാറ്റസ് സേവ് ചെയ്തു: {status}
 msg_display_name_cleared	പ്രദർശന നാമം മായ്ച്ചു
 msg_display_name_saved	പ്രദർശന നാമം സേവ് ചെയ്തു — പുതിയ ക്ഷണങ്ങളിൽ ഇത് ഉണ്ടാകും
-msg_ttl_extended	TTL നീട്ടി
 msg_no_log_lines	ഇതുവരെ ലോഗ് വരികളില്ല.
-msg_delivery_mailbox	ഡെലിവറി മെയിൽബോക്സ്
-msg_delivery_connected	കണക്റ്റഡ്: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ക്വോട്ട: {used} / {total} ({percent}%)
-msg_delivery_stored	സൂക്ഷിച്ച സന്ദേശങ്ങൾ: {count}
 msg_alternate_path	GhalBol-ൽ എത്താൻ മറ്റൊരു വഴി ഉപയോഗിക്കുന്നു.
 msg_no_network	നെറ്റ്‌വർക്ക് ഇല്ല — ഉപകരണം ഓൺലൈനാകുന്നതുവരെ സന്ദേശങ്ങൾ ക്യൂവിൽ തുടരും.
 msg_network_blocked_locally	ഈ നെറ്റ്‌വർക്ക് പ്രാദേശികമായി ബ്ലോക്ക് ചെയ്തതായി തോന്നുന്നു (വൈ-ഫൈ ലോഗിൻ അല്ലെങ്കിൽ DNS). സന്ദേശങ്ങൾ ക്യൂവിൽ തുടരും.
 msg_hosts_blocked	ഈ നെറ്റ്‌വർക്കിൽ GhalBol സെർവറുകൾ ബ്ലോക്ക് ചെയ്തതായി തോന്നുന്നു. Tor ലഭ്യമെങ്കിൽ മറ്റൊരു വഴി ശ്രമിക്കുന്നു.
-msg_delivery_offline	ഡെലിവറി ഓഫ്‌ലൈനാണ് — സന്ദേശം ക്യൂവിലാണ്; മെയിൽബോക്സ് ലഭ്യമാകുമ്പോൾ മറ്റേയാൾക്ക് ലഭിക്കും.
-msg_delivery_offline_error	ഡെലിവറി ഓഫ്‌ലൈനാണ് — സന്ദേശം ക്യൂവിലാണ്. {error}
 msg_queued_until_online	ഓൺലൈനാകുന്നതുവരെ ക്യൂവിലാണ്
 msg_banner_incoming	ഇൻകമിംഗ് കോൾ · {name}
 msg_banner_calling	{name}-നെ വിളിക്കുന്നു…

@@ -33,6 +33,8 @@ remove	বাদ খালাইদি
 rename	মুং সলাইদি
 remove_contact	কনট্যাক্ট বাদ খালাইদি
 remove_contact_body	{name} নিনি কনট্যাক্টঅ তংগ্লাক। মেসেজরগ অ ডিভাইসঅ তংনাই।
+block_body	{name} তাবুকনি সিমি নৗংনো খবর রহরনা এবা কল খৗলাইনা মানগৗলাক।
+messages_waiting	তাবুক জরা সকয়া খবর: {n}
 share	নিমন্ত্রণ শেয়ার খালাইদি
 paste	নিমন্ত্রণ লিংক পেস্ট খালাইদি
 paste_body	ghalbol:// এবা https://ghalbol.com/connect/ লিংক কাইসা পেস্ট খালাইদি।
@@ -44,7 +46,6 @@ decline	নাসুংদি
 flip_camera	ক্যামেরা সলাইদি
 camera_on	ক্যামেরা অন
 camera_off	ক্যামেরা অফ
-delivery	ডেলিভারি স্টোরেজ
 log	অ্যাপ লগ
 key	প্রাইভেট কী
 key_body	সিংও নিনি অ্যাপ পাসওয়ার্ড সৗইদি, আবনি উল কী নাইদি। বরক কৗরৗই জাগাওসে ইন খালাইদি।
@@ -142,7 +143,6 @@ enable_biometric_unlock	বায়োমেট্রিক লচক খুল
 disable_biometric_unlock	বায়োমেট্রিক লচক খুলকমা অফ খালাইদি
 secret_help	গোপন কী নাইনা বাগই অ্যাপ পাসওয়ার্ড নাংগো। ব্যাকআপ তেই পাসওয়ার্ড বাকসা রাকদি।
 nav_language	কক — ও অ্যাপনি কক
-nav_delivery	ডেলিভারি স্টোরেজ
 nav_log	অ্যাপ লগ — ও সেশননি ডায়াগনস্টিক
 nav_about	তংমানি তেই বিসিং
 language_body	ও অ্যাপনি বাগই কক কাইসা চংদি। সাকনি লিপিও মুং নুকনা বাগই অ্যাপ বাকসা তংমানি ফন্ট নাংগো।
@@ -160,8 +160,6 @@ clear	সুকাকদি
 biometric_unlock	বায়োমেট্রিক লচক খুলকমা
 biometric_body	নিনি অ্যাপ পাসওয়ার্ড সৗইদি, আবনি উল আঙুলনি ছাপ এবা মুখ বাই নিশ্চিত খালাইদি। নিনি পাসওয়ার্ড অ্যান্ড্রয়েড কী-স্টোরও এনক্রিপ্ট খালাই তংগো; বাসুক সমায়ও পাসওয়ার্ড বাই লচক খুলক মানো।
 enable	অন খালাইদি
-loading_delivery_mailbox	ডেলিভারি মেইলবক্স লোড খালাইগৗ তং…
-extending_ttl	TTL বাড়াইগৗ তং…
 changing_password	পাসওয়ার্ড সলাইগৗ তং…
 notify_new_message	কৗতাল খবর
 notify_voice_message	ভয়েস খবর
@@ -301,19 +299,11 @@ msg_status_cleared	স্ট্যাটাস সুকাকখা
 msg_status_saved	স্ট্যাটাস মুথাংখা: {status}
 msg_display_name_cleared	ফুনুকনানি মুং সুকাকখা
 msg_display_name_saved	ফুনুকনানি মুং মুথাংখা — কৗতাল নিমন্ত্রণও ইন তংনাই
-msg_ttl_extended	TTL বাড়াইখা
 msg_no_log_lines	তাবুকসা লগ তংয়া।
-msg_delivery_mailbox	ডেলিভারি মেইলবক্স
-msg_delivery_connected	জরা খালাইজাক: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	কোটা: {used} / {total} ({percent}%)
-msg_delivery_stored	মুথাংজাক খবর: {count}
 msg_alternate_path	GhalBol-ও থুংনা বাগই কৗবাং লামা ব্যবহার খালাইগৗ তং।
 msg_no_network	নেটওয়ার্ক তংয়া — ডিভাইস অনলাইন ফাইয়া পর্যন্ত খবর লাইনও তংনাই।
 msg_network_blocked_locally	ও নেটওয়ার্ক ওনোসে বন্ধ খালাইজাক বাই নুকগো (ওয়াই-ফাই লগইন এবা DNS)। খবর লাইনও তংনাই।
 msg_hosts_blocked	ও নেটওয়ার্কও GhalBol-নি সার্ভার বন্ধ খালাইজাক বাই নুকগো। Tor তংখে কৗবাং লামা বাই চেষ্টা খালাইগৗ তং।
-msg_delivery_offline	ডেলিভারি অফলাইন — খবর লাইনও তং; মেইলবক্সও থুং মানখে বো বরক মাননাই।
-msg_delivery_offline_error	ডেলিভারি অফলাইন — খবর লাইনও তং। {error}
 msg_queued_until_online	অনলাইন ফাইয়া পর্যন্ত লাইনও
 msg_banner_incoming	ফাইগৗ তংমানি কল · {name}
 msg_banner_calling	{name}-ন কল খালাইগৗ তং…

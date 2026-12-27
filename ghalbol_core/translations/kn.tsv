@@ -33,6 +33,8 @@ remove	ತೆಗೆದುಹಾಕಿ
 rename	ಹೆಸರು ಬದಲಿಸಿ
 remove_contact	ಸಂಪರ್ಕ ತೆಗೆದುಹಾಕಿ
 remove_contact_body	{name} ಇನ್ನು ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿ ಇರುವುದಿಲ್ಲ. ಸಂದೇಶಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.
+block_body	{name} ಇನ್ನು ಮುಂದೆ ನಿಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಲು ಅಥವಾ ಕರೆ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.
+messages_waiting	ಇನ್ನೂ ತಲುಪದ ಸಂದೇಶಗಳು: {n}
 share	ಆಹ್ವಾನ ಹಂಚಿಕೊಳ್ಳಿ
 paste	ಆಹ್ವಾನ ಲಿಂಕ್ ಅಂಟಿಸಿ
 paste_body	ghalbol:// ಅಥವಾ https://ghalbol.com/connect/ ಲಿಂಕ್ ಅಂಟಿಸಿ.
@@ -44,7 +46,6 @@ decline	ನಿರಾಕರಿಸಿ
 flip_camera	ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ
 camera_on	ಕ್ಯಾಮೆರಾ ಆನ್
 camera_off	ಕ್ಯಾಮೆರಾ ಆಫ್
-delivery	ಡೆಲಿವರಿ ಸಂಗ್ರಹ
 log	ಆ್ಯಪ್ ಲಾಗ್
 key	ಖಾಸಗಿ ಕೀ
 key_body	ಕೆಳಗೆ ನಿಮ್ಮ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ, ನಂತರ ಕೀ ತೋರಿಸಿ. ಇದನ್ನು ಖಾಸಗಿ ಸ್ಥಳದಲ್ಲಿ ಮಾತ್ರ ಮಾಡಿ.
@@ -142,7 +143,6 @@ enable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ�
 disable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆಫ್ ಮಾಡಿ
 secret_help	ರಹಸ್ಯ ಕೀ ನೋಡಲು ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು. ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಜೊತೆ ಇಟ್ಟುಕೊಳ್ಳಿ.
 nav_language	ಭಾಷೆ — ಈ ಆ್ಯಪ್‌ನ ಪ್ರದರ್ಶನ ಭಾಷೆ
-nav_delivery	ಡೆಲಿವರಿ ಸಂಗ್ರಹ
 nav_log	ಆ್ಯಪ್ ಲಾಗ್ — ಸೆಷನ್ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್
 nav_about	ಲಭ್ಯತೆ ಮತ್ತು ಕುರಿತು
 language_body	ಈ ಆ್ಯಪ್‌ನ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ. ಭಾಷೆಗಳ ಸ್ಥಳೀಯ ಹೆಸರುಗಳಿಗೆ ಆ್ಯಪ್ ಜೊತೆ ಬರುವ ಲಿಪಿ ಫಾಂಟ್‌ಗಳು ಬೇಕು.
@@ -160,8 +160,6 @@ clear	ಅಳಿಸಿ
 biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್
 biometric_body	ನಿಮ್ಮ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ, ನಂತರ ಬೆರಳಚ್ಚು ಅಥವಾ ಮುಖದಿಂದ ದೃಢೀಕರಿಸಿ. ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ Android Keystore ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿ ಇರುತ್ತದೆ; ಯಾವಾಗ ಬೇಕಾದರೂ ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದಲೂ ಅನ್‌ಲಾಕ್ ಮಾಡಬಹುದು.
 enable	ಆನ್ ಮಾಡಿ
-loading_delivery_mailbox	ಡೆಲಿವರಿ ಮೇಲ್‌ಬಾಕ್ಸ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ…
-extending_ttl	TTL ವಿಸ್ತರಿಸಲಾಗುತ್ತಿದೆ…
 changing_password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗುತ್ತಿದೆ…
 notify_new_message	ಹೊಸ ಸಂದೇಶ
 notify_voice_message	ಧ್ವನಿ ಸಂದೇಶ
@@ -301,19 +299,11 @@ msg_status_cleared	ಸ್ಥಿತಿ ಅಳಿಸಲಾಗಿದೆ
 msg_status_saved	ಸ್ಥಿತಿ ಉಳಿಸಲಾಗಿದೆ: {status}
 msg_display_name_cleared	ಪ್ರದರ್ಶನ ಹೆಸರು ಅಳಿಸಲಾಗಿದೆ
 msg_display_name_saved	ಪ್ರದರ್ಶನ ಹೆಸರು ಉಳಿಸಲಾಗಿದೆ — ಹೊಸ ಆಹ್ವಾನಗಳಲ್ಲಿ ಇದು ಇರುತ್ತದೆ
-msg_ttl_extended	TTL ವಿಸ್ತರಿಸಲಾಗಿದೆ
 msg_no_log_lines	ಇನ್ನೂ ಲಾಗ್ ಸಾಲುಗಳಿಲ್ಲ.
-msg_delivery_mailbox	ಡೆಲಿವರಿ ಮೇಲ್‌ಬಾಕ್ಸ್
-msg_delivery_connected	ಸಂಪರ್ಕಿತ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ಕೋಟಾ: {used} / {total} ({percent}%)
-msg_delivery_stored	ಸಂಗ್ರಹಿಸಿದ ಸಂದೇಶಗಳು: {count}
 msg_alternate_path	GhalBol ತಲುಪಲು ಪರ್ಯಾಯ ಮಾರ್ಗ ಬಳಸಲಾಗುತ್ತಿದೆ.
 msg_no_network	ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲ — ಸಾಧನ ಆನ್‌ಲೈನ್ ಆಗುವವರೆಗೆ ಸಂದೇಶಗಳು ಸರದಿಯಲ್ಲಿರುತ್ತವೆ.
 msg_network_blocked_locally	ಈ ನೆಟ್‌ವರ್ಕ್ ಸ್ಥಳೀಯವಾಗಿ ನಿರ್ಬಂಧಿತವಾಗಿರುವಂತಿದೆ (ವೈ-ಫೈ ಲಾಗಿನ್ ಅಥವಾ DNS). ಸಂದೇಶಗಳು ಸರದಿಯಲ್ಲಿರುತ್ತವೆ.
 msg_hosts_blocked	ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ GhalBol ಸರ್ವರ್‌ಗಳು ನಿರ್ಬಂಧಿತವಾಗಿರುವಂತಿದೆ. Tor ಲಭ್ಯವಿದ್ದರೆ ಪರ್ಯಾಯ ಮಾರ್ಗ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ.
-msg_delivery_offline	ಡೆಲಿವರಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದೆ — ಸಂದೇಶ ಸರದಿಯಲ್ಲಿದೆ; ಮೇಲ್‌ಬಾಕ್ಸ್ ತಲುಪುವಂತಾದಾಗ ಇನ್ನೊಬ್ಬರಿಗೆ ತಲುಪುತ್ತದೆ.
-msg_delivery_offline_error	ಡೆಲಿವರಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದೆ — ಸಂದೇಶ ಸರದಿಯಲ್ಲಿದೆ. {error}
 msg_queued_until_online	ಆನ್‌ಲೈನ್ ಆಗುವವರೆಗೆ ಸರದಿಯಲ್ಲಿದೆ
 msg_banner_incoming	ಒಳಬರುವ ಕರೆ · {name}
 msg_banner_calling	{name} ಅವರಿಗೆ ಕರೆ ಮಾಡಲಾಗುತ್ತಿದೆ…

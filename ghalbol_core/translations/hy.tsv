@@ -37,6 +37,8 @@ remove	Հեռացնել
 rename	Վերանվանել
 remove_contact	Հեռացնել կոնտակտը
 remove_contact_body	{name}-ն այլևս ձեր կոնտակտներում չի լինի։ Հաղորդագրությունները մնում են այս սարքում։
+block_body	{name}-ն այլևս չի կարողանա գրել կամ զանգել ձեզ։
+messages_waiting	Դեռ չհասած հաղորդագրություններ՝ {n}
 share	Կիսվել հրավերով
 paste	Տեղադրել հրավերի հղումը
 paste_body	Տեղադրեք ghalbol:// կամ https://ghalbol.com/connect/ հղում։
@@ -48,7 +50,6 @@ decline	Մերժել
 flip_camera	Փոխել տեսախցիկը
 camera_on	Տեսախցիկը միացված է
 camera_off	Տեսախցիկն անջատված է
-delivery	Առաքման պահոց
 log	Հավելվածի մատյան
 key	Գաղտնի բանալի
 key_body	Ներքևում մուտքագրեք հավելվածի գաղտնաբառը, ապա ցույց տվեք բանալին։ Արեք դա միայն առանձին տեղում, որտեղ ոչ ոք չի տեսնում։
@@ -154,7 +155,6 @@ enable_biometric_unlock	Միացնել կենսաչափական ապակողպո
 disable_biometric_unlock	Անջատել կենսաչափական ապակողպումը
 secret_help	Գաղտնիքը տեսնելու համար պահանջվում է հավելվածի գաղտնաբառը։ Պահուստային պատճենները պահեք գաղտնաբառի հետ միասին։
 nav_language	Լեզու — հավելվածի ցուցադրման լեզուն
-nav_delivery	Առաքման պահոց
 nav_log	Հավելվածի մատյան — նստաշրջանի ախտորոշում
 nav_about	Հասանելիություն և «Մասին»
 language_body	Ընտրեք հավելվածի լեզուն։ Լեզուների բնօրինակ անունների համար անհրաժեշտ են ներդրված տառատեսակները։
@@ -172,8 +172,6 @@ clear	Մաքրել
 biometric_unlock	Կենսաչափական ապակողպում
 biometric_body	Մուտքագրեք հավելվածի գաղտնաբառը, ապա հաստատեք մատնահետքով կամ դեմքով։ Ձեր գաղտնաբառը գաղտնագրված պահվում է Android Keystore-ում․ ցանկացած պահի կարող եք ապակողպել նաև գաղտնաբառով։
 enable	Միացնել
-loading_delivery_mailbox	Առաքման փոստարկղը բեռնվում է…
-extending_ttl	TTL-ը երկարաձգվում է…
 changing_password	Գաղտնաբառը փոխվում է…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Կարգավիճակը մաքրվեց
 msg_status_saved	Կարգավիճակը պահվեց՝ {status}
 msg_display_name_cleared	Ցուցադրվող անունը մաքրվեց
 msg_display_name_saved	Ցուցադրվող անունը պահվեց — նոր հրավերներն այն կներառեն
-msg_ttl_extended	TTL-ը երկարաձգվեց
 msg_no_log_lines	Մատյանում դեռ տողեր չկան։
-msg_delivery_mailbox	Առաքման փոստարկղ
-msg_delivery_connected	Միացված է՝ {connected}
-msg_delivery_url	URL՝ {url}
-msg_delivery_quota	Քվոտա՝ {used} / {total} ({percent}%)
-msg_delivery_stored	Պահված հաղորդագրություններ՝ {count}
 msg_alternate_path	GhalBol-ին հասնելու համար օգտագործվում է այլընտրանքային ուղի։
 msg_no_network	Ցանց չկա — հաղորդագրությունները մնում են հերթում, մինչև սարքը միանա ցանցին։
 msg_network_blocked_locally	Այս ցանցը կարծես տեղում արգելափակված է (Wi‑Fi մուտք կամ DNS)։ Հաղորդագրությունները մնում են հերթում։
 msg_hosts_blocked	GhalBol-ի սերվերները կարծես արգելափակված են այս ցանցում։ Փորձում ենք այլընտրանքային ուղի, եթե Tor-ը հասանելի է։
-msg_delivery_offline	Առաքումն անցանց է — հաղորդագրությունը հերթում է․ ստացողը այն կստանա, երբ փոստարկղը հասանելի լինի։
-msg_delivery_offline_error	Առաքումն անցանց է — հաղորդագրությունը հերթում է։ {error}
 msg_queued_until_online	Հերթում է, մինչև սարքը միանա ցանցին
 msg_banner_incoming	Մուտքային զանգ · {name}
 msg_banner_calling	Զանգում ենք {name}-ին…

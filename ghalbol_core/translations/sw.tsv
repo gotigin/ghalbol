@@ -37,6 +37,8 @@ remove	Ondoa
 rename	Badilisha jina
 remove_contact	Ondoa anwani
 remove_contact_body	{name} hatakuwa tena kwenye anwani zako. Ujumbe unabaki kwenye kifaa hiki.
+block_body	{name} hataweza tena kukutumia ujumbe wala kukupigia simu.
+messages_waiting	Ujumbe ambao haujafika bado: {n}
 share	Shiriki mwaliko
 paste	Bandika kiungo cha mwaliko
 paste_body	Bandika kiungo cha ghalbol:// au https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Kataa
 flip_camera	Geuza kamera
 camera_on	Washa kamera
 camera_off	Zima kamera
-delivery	Hifadhi ya uwasilishaji
 log	Kumbukumbu za programu
 key	Ufunguo binafsi
 key_body	Weka nenosiri la programu hapa chini, kisha onyesha ufunguo. Fanya hivi mahali pa faragha tu.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Washa kufungua kwa bayometriki
 disable_biometric_unlock	Zima kufungua kwa bayometriki
 secret_help	Nenosiri la programu linahitajika ili kuona siri. Weka nakala rudufu pamoja na nenosiri lako.
 nav_language	Lugha — lugha ya kuonyesha ya programu hii
-nav_delivery	Hifadhi ya uwasilishaji
 nav_log	Kumbukumbu za programu — uchunguzi wa kipindi
 nav_about	Upatikanaji na Kuhusu
 language_body	Chagua lugha ya programu hii. Majina asilia yanahitaji fonti za maandishi zilizojumuishwa.
@@ -172,8 +172,6 @@ clear	Futa
 biometric_unlock	Kufungua kwa bayometriki
 biometric_body	Weka nenosiri la programu, kisha thibitisha kwa alama ya kidole au uso. Nenosiri lako linabaki limesimbwa kwenye Android Keystore; bado unaweza kufungua kwa nenosiri lako wakati wowote.
 enable	Washa
-loading_delivery_mailbox	Inapakia sanduku la uwasilishaji…
-extending_ttl	Inaongeza TTL…
 changing_password	Inabadilisha nenosiri…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Hali imefutwa
 msg_status_saved	Hali imehifadhiwa: {status}
 msg_display_name_cleared	Jina la kuonyesha limefutwa
 msg_display_name_saved	Jina la kuonyesha limehifadhiwa — mialiko mipya italijumuisha
-msg_ttl_extended	TTL imeongezwa
 msg_no_log_lines	Bado hakuna kumbukumbu.
-msg_delivery_mailbox	Sanduku la uwasilishaji
-msg_delivery_connected	Imeunganishwa: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kiwango: {used} / {total} ({percent}%)
-msg_delivery_stored	Ujumbe uliohifadhiwa: {count}
 msg_alternate_path	Inatumia njia mbadala kufikia GhalBol.
 msg_no_network	Hakuna mtandao — ujumbe unabaki foleni hadi kifaa kiwe mtandaoni.
 msg_network_blocked_locally	Mtandao huu unaonekana kuzuiwa hapa (kuingia kwenye Wi‑Fi au DNS). Ujumbe unabaki foleni.
 msg_hosts_blocked	Seva za GhalBol zinaonekana kuzuiwa kwenye mtandao huu. Inajaribu njia mbadala ikiwa Tor inapatikana.
-msg_delivery_offline	Uwasilishaji haupo mtandaoni — ujumbe uko foleni; mtu mwingine ataupata sanduku likipatikana.
-msg_delivery_offline_error	Uwasilishaji haupo mtandaoni — ujumbe uko foleni. {error}
 msg_queued_until_online	Uko foleni hadi mtandao urudi
 msg_banner_incoming	Simu inayoingia · {name}
 msg_banner_calling	Inampigia {name}…

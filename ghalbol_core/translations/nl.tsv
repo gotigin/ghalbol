@@ -33,6 +33,8 @@ remove	Verwijderen
 rename	Naam wijzigen
 remove_contact	Contact verwijderen
 remove_contact_body	{name} staat dan niet meer in je contacten. De berichten blijven op dit apparaat.
+block_body	{name} kan je geen berichten meer sturen en je niet meer bellen.
+messages_waiting	Nog niet bezorgde berichten: {n}
 share	Uitnodiging delen
 paste	Uitnodigingslink plakken
 paste_body	Plak een ghalbol://- of https://ghalbol.com/connect/-link.
@@ -44,7 +46,6 @@ decline	Weigeren
 flip_camera	Camera wisselen
 camera_on	Camera aan
 camera_off	Camera uit
-delivery	Bezorgopslag
 log	App-logboek
 key	Privésleutel
 key_body	Voer hieronder je app-wachtwoord in en toon dan de sleutel. Doe dit alleen op een plek waar niemand meekijkt.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Biometrisch ontgrendelen inschakelen
 disable_biometric_unlock	Biometrisch ontgrendelen uitschakelen
 secret_help	Het app-wachtwoord is nodig om het geheim te bekijken. Bewaar back-ups samen met je wachtwoord.
 nav_language	Taal — weergavetaal van deze app
-nav_delivery	Bezorgopslag
 nav_log	App-logboek — diagnose van deze sessie
 nav_about	Beschikbaarheid en Over
 language_body	Kies de taal van deze app. Namen in het eigen schrift hebben de meegeleverde lettertypen nodig.
@@ -160,8 +160,6 @@ clear	Wissen
 biometric_unlock	Biometrisch ontgrendelen
 biometric_body	Voer je app-wachtwoord in en bevestig daarna met vingerafdruk of gezicht. Je wachtwoord blijft versleuteld in de Android Keystore; je kunt altijd nog met je wachtwoord ontgrendelen.
 enable	Inschakelen
-loading_delivery_mailbox	Bezorgpostvak laden…
-extending_ttl	TTL verlengen…
 changing_password	Wachtwoord wijzigen…
 notify_new_message	Nieuw bericht
 notify_voice_message	Spraakbericht
@@ -301,19 +299,11 @@ msg_status_cleared	Status gewist
 msg_status_saved	Status opgeslagen: {status}
 msg_display_name_cleared	Weergavenaam gewist
 msg_display_name_saved	Weergavenaam opgeslagen — nieuwe uitnodigingen bevatten die
-msg_ttl_extended	TTL verlengd
 msg_no_log_lines	Nog geen logregels.
-msg_delivery_mailbox	Bezorgpostvak
-msg_delivery_connected	Verbonden: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Quotum: {used} / {total} ({percent}%)
-msg_delivery_stored	Opgeslagen berichten: {count}
 msg_alternate_path	GhalBol wordt via een alternatieve route bereikt.
 msg_no_network	Geen netwerk — berichten blijven in de wachtrij tot het apparaat online is.
 msg_network_blocked_locally	Dit netwerk lijkt lokaal geblokkeerd (wifi-aanmelding of DNS). Berichten blijven in de wachtrij.
 msg_hosts_blocked	GhalBol-servers lijken op dit netwerk geblokkeerd. Er wordt een alternatieve route geprobeerd als Tor beschikbaar is.
-msg_delivery_offline	Bezorging offline — bericht in wachtrij; het contact krijgt het zodra het postvak bereikbaar is.
-msg_delivery_offline_error	Bezorging offline — bericht in wachtrij. {error}
 msg_queued_until_online	In wachtrij tot je online bent
 msg_banner_incoming	Inkomende oproep · {name}
 msg_banner_calling	{name} bellen…

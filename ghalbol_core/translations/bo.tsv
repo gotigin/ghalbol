@@ -37,6 +37,8 @@ remove	ཕྱིར་འཐེན
 rename	མིང་བརྗེ
 remove_contact	འབྲེལ་མི་ཕྱིར་འཐེན
 remove_contact_body	{name} ཁྱེད་ཀྱི་འབྲེལ་མིའི་ནང་མེད་པར་འགྱུར། འཕྲིན་རྣམས་སྒྲིག་ཆས་འདིའི་ནང་གནས།
+block_body	{name} ཡིས་ད་ནས་བཟུང་ཁྱེད་ལ་འཕྲིན་ཡིག་གཏོང་བ་དང་ཁ་པར་གཏོང་མི་ཐུབ།
+messages_waiting	ད་དུང་མ་འབྱོར་བའི་འཕྲིན་ཡིག {n}
 share	གདན་འདྲེན་མཉམ་སྤྱོད
 paste	གདན་འདྲེན་སྦྲེལ་མཐུད་སྦྱར
 paste_body	ghalbol:// ཡང་ན་ https://ghalbol.com/connect/ སྦྲེལ་མཐུད་ཅིག་སྦྱར་རོགས།
@@ -48,7 +50,6 @@ decline	དང་མི་ལེན
 flip_camera	པར་ཆས་བརྗེ
 camera_on	པར་ཆས་ཁ་ཕྱེ་ཡོད
 camera_off	པར་ཆས་བཀག་ཡོད
-delivery	སྐྱེལ་འདྲེན་ཉར་ཚགས
 log	མཉེན་ཆས་ཉིན་ཐོ
 key	སྒེར་གྱི་ལྡེ་མིག
 key_body	གཤམ་དུ་ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་འཇུག་ནས་ལྡེ་མིག་སྟོན་རོགས། འདི་ས་གནས་གསང་བ་ཞིག་ཏུ་ཁོ་ན་བྱེད་རོགས།
@@ -154,7 +155,6 @@ enable_biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད�
 disable_biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད་བཀག
 secret_help	གསང་བ་ལྟ་བར་མཉེན་ཆས་གསང་གྲངས་དགོས། རྗེས་གྲབས་ཁྱེད་ཀྱི་གསང་གྲངས་དང་མཉམ་དུ་ཉར་རོགས།
 nav_language	སྐད་ཡིག — མཉེན་ཆས་འདིའི་མངོན་རྒྱུའི་སྐད་ཡིག
-nav_delivery	སྐྱེལ་འདྲེན་ཉར་ཚགས
 nav_log	མཉེན་ཆས་ཉིན་ཐོ — སྐབས་འདིའི་དཔྱད་ཞིབ
 nav_about	བསྡད་ཡོད་མེད་དང་སྐོར
 language_body	མཉེན་ཆས་འདིའི་སྐད་ཡིག་འདེམས་རོགས། སྐད་ཡིག་རང་མིང་སྟོན་པར་མཉེན་ཆས་དང་མཉམ་དུ་ཡོད་པའི་ཡིག་གཟུགས་དགོས།
@@ -172,8 +172,6 @@ clear	གཙང་སེལ
 biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད
 biometric_body	ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་འཇུག་ནས་མཛུབ་རིས་སམ་གདོང་གིས་གཏན་འཁེལ་བྱེད་རོགས། ཁྱེད་ཀྱི་གསང་གྲངས་ Android Keystore ནང་གསང་སྣོན་ངང་ཉར། ནམ་ཡིན་ཡང་གསང་གྲངས་ཀྱིས་ཟྭ་འབྱེད་ཆོག
 enable	ཁ་ཕྱེ
-loading_delivery_mailbox	སྐྱེལ་འདྲེན་སྦྲག་སྒམ་འཇུག་བཞིན་པ…
-extending_ttl	TTL རིང་དུ་གཏོང་བཞིན་པ…
 changing_password	གསང་གྲངས་བརྗེ་བཞིན་པ…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	གནས་སྟངས་གཙང་སེལ་ཟིན
 msg_status_saved	གནས་སྟངས་ཉར་ཟིན། {status}
 msg_display_name_cleared	མངོན་རྒྱུའི་མིང་གཙང་སེལ་ཟིན
 msg_display_name_saved	མངོན་རྒྱུའི་མིང་ཉར་ཟིན — གདན་འདྲེན་གསར་པའི་ནང་དེ་ཚུད་ཡོང་
-msg_ttl_extended	TTL རིང་དུ་བཏང་ཟིན
 msg_no_log_lines	ད་དུང་ཉིན་ཐོའི་ཕྲེང་མེད།
-msg_delivery_mailbox	སྐྱེལ་འདྲེན་སྦྲག་སྒམ
-msg_delivery_connected	མཐུད་ཡོད་མེད། {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ཚད་གཞི། {used} / {total} ({percent}%)
-msg_delivery_stored	ཉར་བའི་འཕྲིན་ཡིག {count}
 msg_alternate_path	GhalBol ལ་སླེབས་པར་ལམ་གཞན་ཞིག་བེད་སྤྱོད་བྱེད་བཞིན་པ།
 msg_no_network	དྲ་རྒྱ་མེད — སྒྲིག་ཆས་དྲ་ཐོག་ཏུ་མ་ཡོང་བར་འཕྲིན་ཡིག་གྲལ་དུ་སྒུག
 msg_network_blocked_locally	དྲ་རྒྱ་འདི་ས་གནས་ནས་བཀག་ཡོད་པ་འདྲ། (Wi‑Fi ནང་འཛུལ་ལམ་ DNS) འཕྲིན་ཡིག་གྲལ་དུ་སྒུག
 msg_hosts_blocked	དྲ་རྒྱ་འདིའི་སྟེང་ GhalBol ཞབས་ཞུ་འཕྲུལ་ཆས་བཀག་ཡོད་པ་འདྲ། Tor ཡོད་ན་ལམ་གཞན་ཞིག་ཚོད་ལྟ་བྱེད་བཞིན་པ།
-msg_delivery_offline	སྐྱེལ་འདྲེན་དྲ་མེད — འཕྲིན་ཡིག་གྲལ་དུ་སྒུག སྦྲག་སྒམ་ལ་སླེབས་ཐུབ་དུས་ལེན་མཁན་ལ་འབྱོར་ཡོང་།
-msg_delivery_offline_error	སྐྱེལ་འདྲེན་དྲ་མེད — འཕྲིན་ཡིག་གྲལ་དུ་སྒུག {error}
 msg_queued_until_online	དྲ་ཐོག་ཏུ་མ་ཡོང་བར་གྲལ་དུ་སྒུག
 msg_banner_incoming	ཁ་པར་ཡོང་བཞིན་པ · {name}
 msg_banner_calling	{name} ལ་ཁ་པར་གཏོང་བཞིན་པ…

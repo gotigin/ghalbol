@@ -37,6 +37,8 @@ remove	Mboguete
 rename	Emoambue téra
 remove_contact	Emboguete kontakto
 remove_contact_body	{name} ndoikovéima ne kontakto apytépe. Umi ñe'ẽmondo opyta ko mba'e'okápe.
+block_body	{name} ndaikatumavéima omondo ndéve marandu térã nehenói.
+messages_waiting	Marandu noguahẽiva gueteri: {n}
 share	Moherakuã invitasiõ
 paste	Mboja invitasiõ juajuha
 paste_body	Emboja peteĩ juajuha ghalbol:// térã https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Mboyke
 flip_camera	Mbojere ta'ãnganohẽha
 camera_on	Ta'ãnganohẽha hendy
 camera_off	Ta'ãnganohẽha mbogue
-delivery	Ñemondo ñongatuha
 log	App rembiasakue
 key	Yave ñemi
 key_body	Ehai app ñe'ẽñemi guýpe, upéi ehechauka yave. Ejapo kóva peteĩ tenda ñemíme añónte.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Myandy jepe'a biometría rupive
 disable_biometric_unlock	Mbogue jepe'a biometría rupive
 secret_help	Tekotevẽ app ñe'ẽñemi rehecha hag̃ua mba'e ñemi. Eñongatu ñongatujey ne ñe'ẽñemi ndive.
 nav_language	Ñe'ẽ — ko app ñe'ẽ ojehechaukáva
-nav_delivery	Ñemondo ñongatuha
 nav_log	App rembiasakue — ko jeike rembiapo
 nav_about	Jeguereko ha Rehegua
 language_body	Eiporavo ko app ñe'ẽ. Téra ñe'ẽ teetéme oikotevẽ app oguerúva tai.
@@ -172,8 +172,6 @@ clear	Mopotĩ
 biometric_unlock	Jepe'a biometría rupive
 biometric_body	Ehai app ñe'ẽñemi, upéi emoneĩ nde kuã rechaukaha térã nde rova rupive. Ne ñe'ẽñemi opyta oñemoñemi Android Keystore-pe; ikatu reipe'a ne ñe'ẽñemi rupive araka'eve.
 enable	Myandy
-loading_delivery_mailbox	Ohupihína ñemondo marandu ryru…
-extending_ttl	Ombotuichahína TTL…
 changing_password	Omoambuehína ñe'ẽñemi…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Tekotee oñemopotĩma
 msg_status_saved	Tekotee oñeñongatúma: {status}
 msg_display_name_cleared	Téra ojehechaukáva oñemopotĩma
 msg_display_name_saved	Téra ojehechaukáva oñeñongatúma — invitasiõ pyahu oguerekóta
-msg_ttl_extended	TTL oñembotuicháma
 msg_no_log_lines	Ndaipóri gueteri tembiasakue.
-msg_delivery_mailbox	Ñemondo marandu ryru
-msg_delivery_connected	Ojoajúva: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Vore: {used} / {total} ({percent}%)
-msg_delivery_stored	Marandu ñongatupyre: {count}
 msg_alternate_path	Oipuruhína ambue tape oñeg̃uahẽ hag̃ua GhalBol-pe.
 msg_no_network	Ndaipóri ñanduti — marandu oha'arõ mba'e'oka ojoaju peve.
 msg_network_blocked_locally	Ko ñanduti ojekóicha ko'ápe (Wi‑Fi jeike térã DNS). Marandu oha'arõ.
 msg_hosts_blocked	GhalBol mohendaha ojekóicha ko ñandutípe. Oñeha'ãhína ambue tape Tor oĩramo.
-msg_delivery_offline	Ñemondo ndojoajúi — marandu oha'arõ; ambue tapicha ohupytýta marandu ryru oĩ jave.
-msg_delivery_offline_error	Ñemondo ndojoajúi — marandu oha'arõ. {error}
 msg_queued_until_online	Oha'arõ ojoaju peve
 msg_banner_incoming	Ñehenói oúva · {name}
 msg_banner_calling	Ohenóihína {name}-pe…

@@ -37,6 +37,8 @@ remove	Retire
 rename	Chanje non
 remove_contact	Retire kontak
 remove_contact_body	{name} p ap nan kontak ou yo ankò. Mesaj yo rete sou aparèy sa a.
+block_body	{name} p ap ka voye mesaj ba ou ni rele ou ankò.
+messages_waiting	Mesaj ki poko rive: {n}
 share	Pataje envitasyon
 paste	Kole lyen envitasyon
 paste_body	Kole yon lyen ghalbol:// oswa https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Refize
 flip_camera	Vire kamera
 camera_on	Kamera limen
 camera_off	Kamera etenn
-delivery	Depo livrezon
 log	Jounal aplikasyon
 key	Kle prive
 key_body	Antre modpas aplikasyon an anba a, epi montre kle a. Fè sa sèlman nan yon kote prive.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Aktive deblokaj biyometrik
 disable_biometric_unlock	Dezaktive deblokaj biyometrik
 secret_help	Ou bezwen modpas aplikasyon an pou wè sekrè a. Kenbe sovgad yo ansanm ak modpas ou.
 nav_language	Lang — lang aplikasyon sa a ap parèt
-nav_delivery	Depo livrezon
 nav_log	Jounal aplikasyon — dyagnostik sesyon an
 nav_about	Disponiblite ak Enfòmasyon
 language_body	Chwazi lang pou aplikasyon sa a. Non natif yo bezwen polis ekriti ki vini ak aplikasyon an.
@@ -172,8 +172,6 @@ clear	Efase
 biometric_unlock	Deblokaj biyometrik
 biometric_body	Antre modpas aplikasyon an, epi konfime ak anprent dwèt oswa figi ou. Modpas ou rete chifre nan Android Keystore; ou ka toujou debloke ak modpas ou nenpòt ki lè.
 enable	Aktive
-loading_delivery_mailbox	Ap chaje bwat livrezon an…
-extending_ttl	Ap pwolonje TTL…
 changing_password	Ap chanje modpas…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Estati efase
 msg_status_saved	Estati sere: {status}
 msg_display_name_cleared	Non ki parèt efase
 msg_display_name_saved	Non ki parèt sere — nouvo envitasyon yo ap gen li
-msg_ttl_extended	TTL pwolonje
 msg_no_log_lines	Poko gen liy nan jounal la.
-msg_delivery_mailbox	Bwat livrezon
-msg_delivery_connected	Konekte: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kota: {used} / {total} ({percent}%)
-msg_delivery_stored	Mesaj ki sere: {count}
 msg_alternate_path	N ap sèvi ak yon lòt chemen pou rive nan GhalBol.
 msg_no_network	Pa gen rezo — mesaj yo rete an fil datant jiskaske aparèy la sou entènèt.
 msg_network_blocked_locally	Rezo sa a sanble bloke lokalman (koneksyon Wi‑Fi oswa DNS). Mesaj yo rete an fil datant.
 msg_hosts_blocked	Sèvè GhalBol yo sanble bloke sou rezo sa a. N ap eseye yon lòt chemen si Tor disponib.
-msg_delivery_offline	Livrezon pa konekte — mesaj la an fil datant; lòt moun nan ap resevwa l lè bwat la disponib.
-msg_delivery_offline_error	Livrezon pa konekte — mesaj la an fil datant. {error}
 msg_queued_until_online	An fil datant jiskaske ou sou entènèt
 msg_banner_incoming	Apèl k ap antre · {name}
 msg_banner_calling	N ap rele {name}…

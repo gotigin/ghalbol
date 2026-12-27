@@ -37,6 +37,8 @@ remove	Уклони
 rename	Преименуј
 remove_contact	Уклони контакт
 remove_contact_body	{name} више неће бити у вашим контактима. Поруке остају на овом уређају.
+block_body	{name} више неће моћи да вам пише нити да вас зове.
+messages_waiting	Још неиспоручене поруке: {n}
 share	Подели позивницу
 paste	Налепи линк позивнице
 paste_body	Налепите линк ghalbol:// или https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Одбиј
 flip_camera	Окрени камеру
 camera_on	Камера укључена
 camera_off	Камера искључена
-delivery	Складиште за доставу
 log	Записник апликације
 key	Приватни кључ
 key_body	Унесите лозинку апликације испод, а затим прикажите кључ. Учините то само на приватном месту.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Укључи биометријско откључава
 disable_biometric_unlock	Искључи биометријско откључавање
 secret_help	За приказ тајне потребна је лозинка апликације. Резервне копије чувајте заједно с лозинком.
 nav_language	Језик — језик приказа ове апликације
-nav_delivery	Складиште за доставу
 nav_log	Записник апликације — дијагностика сесије
 nav_about	Доступност и О апликацији
 language_body	Изаберите језик ове апликације. За изворне називе потребни су уграђени фонтови писама.
@@ -172,8 +172,6 @@ clear	Обриши
 biometric_unlock	Биометријско откључавање
 biometric_body	Унесите лозинку апликације, а затим потврдите отиском прста или лицем. Лозинка остаје шифрована у Android Keystore-у; лозинком увек можете откључати.
 enable	Укључи
-loading_delivery_mailbox	Учитавање сандучића за доставу…
-extending_ttl	Продужење TTL-а…
 changing_password	Промена лозинке…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Статус је обрисан
 msg_status_saved	Статус сачуван: {status}
 msg_display_name_cleared	Име за приказ је обрисано
 msg_display_name_saved	Име за приказ сачувано — нове позивнице га садрже
-msg_ttl_extended	TTL продужен
 msg_no_log_lines	Записник је још празан.
-msg_delivery_mailbox	Сандучић за доставу
-msg_delivery_connected	Повезано: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Квота: {used} / {total} ({percent} %)
-msg_delivery_stored	Сачуване поруке: {count}
 msg_alternate_path	Користи се алтернативни пут до мреже GhalBol.
 msg_no_network	Нема мреже — поруке остају у реду док уређај не буде на мрежи.
 msg_network_blocked_locally	Чини се да је ова мрежа локално блокирана (пријава на Wi‑Fi или DNS). Поруке остају у реду.
 msg_hosts_blocked	Чини се да су сервери GhalBol блокирани на овој мрежи. Покушава се алтернативни пут ако је Tor доступан.
-msg_delivery_offline	Достава није доступна — порука је у реду; друга особа примит ће је кад сандучић буде доступан.
-msg_delivery_offline_error	Достава није доступна — порука је у реду. {error}
 msg_queued_until_online	У реду док не будете на мрежи
 msg_banner_incoming	Долазни позив · {name}
 msg_banner_calling	Позивање: {name}…

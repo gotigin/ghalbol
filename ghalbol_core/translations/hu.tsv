@@ -37,6 +37,8 @@ remove	Eltávolítás
 rename	Átnevezés
 remove_contact	Névjegy eltávolítása
 remove_contact_body	{name} nem lesz többé a névjegyei között. Az üzenetek ezen az eszközön maradnak.
+block_body	{name} többé nem tud üzenni neked, és nem tud felhívni.
+messages_waiting	Még nem kézbesített üzenetek: {n}
 share	Meghívó megosztása
 paste	Meghívólink beillesztése
 paste_body	Illesszen be egy ghalbol:// vagy https://ghalbol.com/connect/ linket.
@@ -48,7 +50,6 @@ decline	Elutasítás
 flip_camera	Kameraváltás
 camera_on	Kamera be
 camera_off	Kamera ki
-delivery	Kézbesítési tárhely
 log	Alkalmazásnapló
 key	Privát kulcs
 key_body	Írja be lent az alkalmazásjelszót, majd jelenítse meg a kulcsot. Csak zavartalan, privát helyen tegye.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Biometrikus feloldás bekapcsolása
 disable_biometric_unlock	Biometrikus feloldás kikapcsolása
 secret_help	A titkos kulcs megtekintéséhez az alkalmazásjelszó szükséges. A mentéseket a jelszóval együtt őrizze.
 nav_language	Nyelv — az alkalmazás megjelenítési nyelve
-nav_delivery	Kézbesítési tárhely
 nav_log	Alkalmazásnapló — munkamenet-diagnosztika
 nav_about	Elérhetőség és névjegy
 language_body	Válassza ki az alkalmazás nyelvét. Az eredeti írású nyelvnevekhez a mellékelt betűtípusok kellenek.
@@ -172,8 +172,6 @@ clear	Törlés
 biometric_unlock	Biometrikus feloldás
 biometric_body	Adja meg az alkalmazásjelszót, majd erősítse meg ujjlenyomattal vagy arcfelismeréssel. A jelszó titkosítva marad az Android Keystore-ban; jelszóval bármikor feloldhat.
 enable	Bekapcsolás
-loading_delivery_mailbox	Kézbesítési postafiók betöltése…
-extending_ttl	TTL meghosszabbítása…
 changing_password	Jelszó módosítása…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Állapot törölve
 msg_status_saved	Állapot mentve: {status}
 msg_display_name_cleared	Megjelenített név törölve
 msg_display_name_saved	Megjelenített név mentve — az új meghívók már tartalmazzák
-msg_ttl_extended	TTL meghosszabbítva
 msg_no_log_lines	Még nincsenek naplóbejegyzések.
-msg_delivery_mailbox	Kézbesítési postafiók
-msg_delivery_connected	Csatlakozva: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvóta: {used} / {total} ({percent}%)
-msg_delivery_stored	Tárolt üzenetek: {count}
 msg_alternate_path	Másik útvonalon csatlakozunk a GhalBolhoz.
 msg_no_network	Nincs hálózat — az üzenetek sorban várnak, amíg az eszköz online nem lesz.
 msg_network_blocked_locally	Ez a hálózat helyben korlátozottnak tűnik (Wi‑Fi-bejelentkezés vagy DNS). Az üzenetek sorban várnak.
 msg_hosts_blocked	A GhalBol szerverei ezen a hálózaton letiltottnak tűnnek. Másik útvonalat próbálunk, ha a Tor elérhető.
-msg_delivery_offline	A kézbesítés offline — az üzenet sorban vár; a címzett megkapja, amint a postafiók elérhető.
-msg_delivery_offline_error	A kézbesítés offline — az üzenet sorban vár. {error}
 msg_queued_until_online	Sorban vár, amíg online nem lesz
 msg_banner_incoming	Bejövő hívás · {name}
 msg_banner_calling	{name} hívása…

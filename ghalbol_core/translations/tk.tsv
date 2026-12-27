@@ -33,6 +33,8 @@ remove	Aýyr
 rename	Adyny üýtget
 remove_contact	Kontakty aýyr
 remove_contact_body	{name} indi kontaktlaryňyzda bolmaz. Habarlar şu enjamda galýar.
+block_body	{name} indi size habar ýazyp ýa-da jaň edip bilmez.
+messages_waiting	Entek gowşurylmadyk habarlar: {n}
 share	Çakylygy paýlaş
 paste	Çakylyk baglanyşygyny goý
 paste_body	ghalbol:// ýa-da https://ghalbol.com/connect/ baglanyşygyny goýuň.
@@ -44,7 +46,6 @@ decline	Ret et
 flip_camera	Kamerany öwür
 camera_on	Kamera açyk
 camera_off	Kamera öçük
-delivery	Eltip bermek ammary
 log	Programmanyň žurnaly
 key	Gizlin açar
 key_body	Aşakda programmanyň parolyny giriziň, soňra açary görkeziň. Muny diňe ýeke özüňiz bolanyňyzda ediň.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Biometrik açmagy işjeňleşdir
 disable_biometric_unlock	Biometrik açmagy öçür
 secret_help	Gizlin açary görmek üçin programmanyň paroly gerek. Ätiýaçlyk nusgalary parolyňyz bilen bile saklaň.
 nav_language	Dil — programmanyň görkeziş dili
-nav_delivery	Eltip bermek ammary
 nav_log	Programmanyň žurnaly — sessiýa diagnostikasy
 nav_about	Ýagdaý we programma barada
 language_body	Bu programmanyň dilini saýlaň. Dilleriň öz atlaryny görkezmek üçin goşulan şriftler gerek.
@@ -160,8 +160,6 @@ clear	Arassala
 biometric_unlock	Biometrik açmak
 biometric_body	Programmanyň parolyny giriziň, soňra barmak yzy ýa-da ýüz bilen tassyklaň. Parolyňyz Android Keystore içinde şifrlenen ýagdaýda galýar; islän wagtyňyz parol bilen hem açyp bilersiňiz.
 enable	Işjeňleşdir
-loading_delivery_mailbox	Eltip bermek poçta gutusy ýüklenýär…
-extending_ttl	TTL uzaldylýar…
 changing_password	Parol üýtgedilýär…
 notify_new_message	Täze habar
 notify_voice_message	Sesli habar
@@ -301,19 +299,11 @@ msg_status_cleared	Ýagdaý arassalandy
 msg_status_saved	Ýagdaý saklandy: {status}
 msg_display_name_cleared	Görkezilýän at arassalandy
 msg_display_name_saved	Görkezilýän at saklandy — täze çakylyklarda ol bolar
-msg_ttl_extended	TTL uzaldyldy
 msg_no_log_lines	Žurnalda entek ýazgy ýok.
-msg_delivery_mailbox	Eltip bermek poçta gutusy
-msg_delivery_connected	Birikdirildi: {connected}
-msg_delivery_url	Salgy: {url}
-msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
-msg_delivery_stored	Saklanan habarlar: {count}
 msg_alternate_path	GhalBol-a ýetmek üçin başga ýol ulanylýar.
 msg_no_network	Ulgam ýok — enjam ulgama birikýänçä habarlar nobatda galýar.
 msg_network_blocked_locally	Bu ulgam ýerli petiklenen ýaly (Wi‑Fi giriş sahypasy ýa-da DNS). Habarlar nobatda galýar.
 msg_hosts_blocked	Bu ulgamda GhalBol serwerleri petiklenen ýaly. Tor elýeterli bolsa, başga ýol synanyşylýar.
-msg_delivery_offline	Eltip bermek hyzmaty elýeterli däl — habar nobatda; poçta gutusy elýeterli bolanda alyjy ony alar.
-msg_delivery_offline_error	Eltip bermek hyzmaty elýeterli däl — habar nobatda. {error}
 msg_queued_until_online	Ulgama birikýänçä nobatda
 msg_banner_incoming	Gelýän jaň · {name}
 msg_banner_calling	Jaň edilýär: {name}…

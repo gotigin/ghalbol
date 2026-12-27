@@ -37,6 +37,8 @@ remove	Отстрани
 rename	Преименувај
 remove_contact	Отстрани контакт
 remove_contact_body	{name} веќе нема да биде во вашите контакти. Пораките остануваат на овој уред.
+block_body	{name} веќе нема да може да ви пишува или да ви се јавува.
+messages_waiting	Сè уште неиспорачани пораки: {n}
 share	Сподели покана
 paste	Залепи врска за покана
 paste_body	Залепете врска ghalbol:// или https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Одбиј
 flip_camera	Сврти камера
 camera_on	Камерата е вклучена
 camera_off	Камерата е исклучена
-delivery	Складиште за испорака
 log	Дневник на апликацијата
 key	Приватен клуч
 key_body	Внесете ја лозинката на апликацијата подолу, па прикажете го клучот. Правете го ова само на приватно место.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Вклучи биометриско отклучувањ
 disable_biometric_unlock	Исклучи биометриско отклучување
 secret_help	За прикажување на тајната е потребна лозинката на апликацијата. Чувајте ги резервните копии заедно со лозинката.
 nav_language	Јазик — јазик на приказ на апликацијата
-nav_delivery	Складиште за испорака
 nav_log	Дневник на апликацијата — дијагностика на сесијата
 nav_about	Достапност и За апликацијата
 language_body	Изберете го јазикот на апликацијата. За изворните имиња се потребни вградените фонтови за писмата.
@@ -172,8 +172,6 @@ clear	Исчисти
 biometric_unlock	Биометриско отклучување
 biometric_body	Внесете ја лозинката на апликацијата, па потврдете со отпечаток од прст или лице. Лозинката останува шифрирана во Android Keystore; секогаш можете да отклучите и со лозинка.
 enable	Вклучи
-loading_delivery_mailbox	Се вчитува поштенското сандаче за испорака…
-extending_ttl	Се продолжува TTL…
 changing_password	Се менува лозинката…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Статусот е избришан
 msg_status_saved	Статусот е зачуван: {status}
 msg_display_name_cleared	Името за прикажување е избришано
 msg_display_name_saved	Името за прикажување е зачувано — новите покани го содржат
-msg_ttl_extended	TTL е продолжен
 msg_no_log_lines	Дневникот сè уште е празен.
-msg_delivery_mailbox	Поштенско сандаче за испорака
-msg_delivery_connected	Поврзано: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Квота: {used} / {total} ({percent}%)
-msg_delivery_stored	Зачувани пораки: {count}
 msg_alternate_path	Се користи алтернативен пат до мрежата GhalBol.
 msg_no_network	Нема мрежа — пораките чекаат во редица додека уредот не се поврзе.
 msg_network_blocked_locally	Оваа мрежа изгледа локално блокирана (најава на Wi‑Fi или DNS). Пораките чекаат во редица.
 msg_hosts_blocked	Серверите на GhalBol изгледаат блокирани на оваа мрежа. Се обидува алтернативен пат ако Tor е достапен.
-msg_delivery_offline	Испораката не е достапна — пораката чека во редица; другата личност ќе ја добие кога сандачето ќе биде достапно.
-msg_delivery_offline_error	Испораката не е достапна — пораката чека во редица. {error}
 msg_queued_until_online	Во редица додека не се поврзете
 msg_banner_incoming	Дојдовен повик · {name}
 msg_banner_calling	Се повикува {name}…

@@ -37,6 +37,8 @@ remove	Αφαίρεση
 rename	Μετονομασία
 remove_contact	Αφαίρεση επαφής
 remove_contact_body	{name}: δεν θα είναι πια στις επαφές σας. Τα μηνύματα μένουν σε αυτή τη συσκευή.
+block_body	Ο χρήστης {name} δεν θα μπορεί πλέον να σας στέλνει μηνύματα ή να σας καλεί.
+messages_waiting	Μηνύματα που δεν έχουν παραδοθεί ακόμη: {n}
 share	Κοινοποίηση πρόσκλησης
 paste	Επικόλληση συνδέσμου πρόσκλησης
 paste_body	Επικολλήστε έναν σύνδεσμο ghalbol:// ή https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Απόρριψη
 flip_camera	Αλλαγή κάμερας
 camera_on	Κάμερα ανοιχτή
 camera_off	Κάμερα κλειστή
-delivery	Χώρος παράδοσης
 log	Αρχείο καταγραφής
 key	Ιδιωτικό κλειδί
 key_body	Εισαγάγετε τον κωδικό της εφαρμογής παρακάτω και μετά εμφανίστε το κλειδί. Κάντε το μόνο σε ιδιωτικό χώρο.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Ενεργοποίηση βιομετρικού ξεκλ
 disable_biometric_unlock	Απενεργοποίηση βιομετρικού ξεκλειδώματος
 secret_help	Χρειάζεται ο κωδικός της εφαρμογής για να δείτε το μυστικό. Κρατάτε τα αντίγραφα ασφαλείας μαζί με τον κωδικό σας.
 nav_language	Γλώσσα — γλώσσα εμφάνισης της εφαρμογής
-nav_delivery	Χώρος παράδοσης
 nav_log	Αρχείο καταγραφής — διαγνωστικά συνεδρίας
 nav_about	Διαθεσιμότητα και Σχετικά
 language_body	Επιλέξτε τη γλώσσα της εφαρμογής. Τα εγγενή ονόματα χρειάζονται τις ενσωματωμένες γραμματοσειρές.
@@ -172,8 +172,6 @@ clear	Απαλοιφή
 biometric_unlock	Βιομετρικό ξεκλείδωμα
 biometric_body	Εισαγάγετε τον κωδικό της εφαρμογής και επιβεβαιώστε με δακτυλικό αποτύπωμα ή πρόσωπο. Ο κωδικός σας μένει κρυπτογραφημένος στο Android Keystore· μπορείτε πάντα να ξεκλειδώνετε και με τον κωδικό.
 enable	Ενεργοποίηση
-loading_delivery_mailbox	Φόρτωση θυρίδας παράδοσης…
-extending_ttl	Επέκταση TTL…
 changing_password	Αλλαγή κωδικού…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Η κατάσταση διαγράφηκε
 msg_status_saved	Η κατάσταση αποθηκεύτηκε: {status}
 msg_display_name_cleared	Το εμφανιζόμενο όνομα διαγράφηκε
 msg_display_name_saved	Το εμφανιζόμενο όνομα αποθηκεύτηκε — οι νέες προσκλήσεις το περιλαμβάνουν
-msg_ttl_extended	Το TTL επεκτάθηκε
 msg_no_log_lines	Δεν υπάρχουν ακόμη εγγραφές.
-msg_delivery_mailbox	Θυρίδα παράδοσης
-msg_delivery_connected	Συνδεδεμένο: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Όριο: {used} / {total} ({percent}%)
-msg_delivery_stored	Αποθηκευμένα μηνύματα: {count}
 msg_alternate_path	Χρησιμοποιείται εναλλακτική διαδρομή προς το GhalBol.
 msg_no_network	Δεν υπάρχει δίκτυο — τα μηνύματα μένουν στην ουρά μέχρι η συσκευή να συνδεθεί.
 msg_network_blocked_locally	Αυτό το δίκτυο φαίνεται τοπικά αποκλεισμένο (σύνδεση Wi‑Fi ή DNS). Τα μηνύματα μένουν στην ουρά.
 msg_hosts_blocked	Οι διακομιστές του GhalBol φαίνονται αποκλεισμένοι σε αυτό το δίκτυο. Δοκιμάζεται εναλλακτική διαδρομή αν υπάρχει Tor.
-msg_delivery_offline	Η παράδοση είναι εκτός σύνδεσης — το μήνυμα μπήκε στην ουρά· η επαφή θα το λάβει όταν η θυρίδα γίνει προσβάσιμη.
-msg_delivery_offline_error	Η παράδοση είναι εκτός σύνδεσης — το μήνυμα μπήκε στην ουρά. {error}
 msg_queued_until_online	Στην ουρά μέχρι τη σύνδεση
 msg_banner_incoming	Εισερχόμενη κλήση · {name}
 msg_banner_calling	Κλήση προς {name}…

@@ -37,6 +37,8 @@ remove	إزالة
 rename	إعادة تسمية
 remove_contact	إزالة جهة الاتصال
 remove_contact_body	لن يبقى {name} ضمن جهات اتصالك. تبقى الرسائل على هذا الجهاز.
+block_body	لن يتمكن {name} بعد الآن من مراسلتك أو الاتصال بك.
+messages_waiting	رسائل لم تصل بعد: {n}
 share	مشاركة الدعوة
 paste	لصق رابط الدعوة
 paste_body	الصق رابط ghalbol:// أو https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	رفض
 flip_camera	قلب الكاميرا
 camera_on	تشغيل الكاميرا
 camera_off	إيقاف الكاميرا
-delivery	تخزين التسليم
 log	سجل التطبيق
 key	المفتاح الخاص
 key_body	أدخل كلمة مرور التطبيق أدناه، ثم اعرض المفتاح. افعل ذلك في مكان خاص فقط.
@@ -154,7 +155,6 @@ enable_biometric_unlock	تفعيل الفتح بالبصمة
 disable_biometric_unlock	تعطيل الفتح بالبصمة
 secret_help	كلمة مرور التطبيق مطلوبة لعرض المفتاح السري. احتفظ بالنسخ الاحتياطية مع كلمة المرور.
 nav_language	اللغة — لغة عرض هذا التطبيق
-nav_delivery	تخزين التسليم
 nav_log	سجل التطبيق — تشخيص الجلسة
 nav_about	التوفر وحول التطبيق
 language_body	اختر لغة هذا التطبيق. تحتاج الأسماء الأصلية إلى خطوط الكتابة المضمّنة.
@@ -172,8 +172,6 @@ clear	مسح
 biometric_unlock	الفتح بالبصمة
 biometric_body	أدخل كلمة مرور التطبيق، ثم أكّد ببصمة الإصبع أو الوجه. تبقى كلمة المرور مشفّرة في Android Keystore؛ ويمكنك دائمًا الفتح بكلمة المرور.
 enable	تفعيل
-loading_delivery_mailbox	جارٍ تحميل صندوق التسليم…
-extending_ttl	جارٍ تمديد مدة الاحتفاظ (TTL)…
 changing_password	جارٍ تغيير كلمة المرور…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	تم مسح الحالة
 msg_status_saved	حُفظت الحالة: {status}
 msg_display_name_cleared	تم مسح الاسم المعروض
 msg_display_name_saved	حُفظ الاسم المعروض — الدعوات الجديدة تتضمنه
-msg_ttl_extended	تم تمديد مدة الاحتفاظ (TTL)
 msg_no_log_lines	لا توجد أسطر في السجل بعد.
-msg_delivery_mailbox	صندوق التسليم
-msg_delivery_connected	متصل: {connected}
-msg_delivery_url	العنوان: {url}
-msg_delivery_quota	الحصة: {used} / {total} ({percent}%)
-msg_delivery_stored	الرسائل المخزّنة: {count}
 msg_alternate_path	يُستخدم مسار بديل للوصول إلى GhalBol.
 msg_no_network	لا توجد شبكة — تبقى الرسائل في قائمة الانتظار حتى يتصل الجهاز.
 msg_network_blocked_locally	يبدو أن هذه الشبكة محجوبة محليًا (تسجيل دخول Wi‑Fi أو DNS). تبقى الرسائل في قائمة الانتظار.
 msg_hosts_blocked	يبدو أن خوادم GhalBol محجوبة على هذه الشبكة. تجري محاولة مسار بديل إن كان Tor متاحًا.
-msg_delivery_offline	التسليم غير متصل — الرسالة في قائمة الانتظار؛ سيستلمها الطرف الآخر عندما يصبح صندوق التسليم متاحًا.
-msg_delivery_offline_error	التسليم غير متصل — الرسالة في قائمة الانتظار. {error}
 msg_queued_until_online	في الانتظار حتى الاتصال
 msg_banner_incoming	مكالمة واردة · {name}
 msg_banner_calling	جارٍ الاتصال بـ{name}…

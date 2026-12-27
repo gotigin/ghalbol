@@ -37,6 +37,8 @@ remove	Sil
 rename	Adını dəyiş
 remove_contact	Kontaktı sil
 remove_contact_body	{name} artıq kontaktlarınızda olmayacaq. Mesajlar bu cihazda qalır.
+block_body	{name} artıq sizə mesaj yaza və ya zəng edə bilməyəcək.
+messages_waiting	Hələ çatdırılmayan mesajlar: {n}
 share	Dəvəti paylaş
 paste	Dəvət linkini yapışdır
 paste_body	ghalbol:// və ya https://ghalbol.com/connect/ linkini yapışdırın.
@@ -48,7 +50,6 @@ decline	İmtina et
 flip_camera	Kameranı çevir
 camera_on	Kamera açıqdır
 camera_off	Kamera bağlıdır
-delivery	Çatdırılma anbarı
 log	Tətbiq jurnalı
 key	Şəxsi açar
 key_body	Aşağıda tətbiq parolunu daxil edin, sonra açarı göstərin. Bunu yalnız heç kimin görmədiyi yerdə edin.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Biometrik kilid açmanı aktiv et
 disable_biometric_unlock	Biometrik kilid açmanı söndür
 secret_help	Gizli açarı görmək üçün tətbiq parolu tələb olunur. Ehtiyat nüsxələri parolunuzla birlikdə saxlayın.
 nav_language	Dil — bu tətbiqin interfeys dili
-nav_delivery	Çatdırılma anbarı
 nav_log	Tətbiq jurnalı — sessiya diaqnostikası
 nav_about	Status və Haqqında
 language_body	Bu tətbiqin dilini seçin. Dillərin öz adlarını göstərmək üçün tətbiqlə gələn şriftlər lazımdır.
@@ -172,8 +172,6 @@ clear	Təmizlə
 biometric_unlock	Biometrik kilid açma
 biometric_body	Tətbiq parolunu daxil edin, sonra barmaq izi və ya üzlə təsdiqləyin. Parolunuz Android Keystore-da şifrələnmiş qalır; istənilən vaxt parolla da kilidi aça bilərsiniz.
 enable	Aktiv et
-loading_delivery_mailbox	Çatdırılma poçt qutusu yüklənir…
-extending_ttl	TTL uzadılır…
 changing_password	Parol dəyişdirilir…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Status təmizləndi
 msg_status_saved	Status saxlanıldı: {status}
 msg_display_name_cleared	Görünən ad təmizləndi
 msg_display_name_saved	Görünən ad saxlanıldı — yeni dəvətlərdə göstəriləcək
-msg_ttl_extended	TTL uzadıldı
 msg_no_log_lines	Hələ jurnal qeydi yoxdur.
-msg_delivery_mailbox	Çatdırılma poçt qutusu
-msg_delivery_connected	Qoşulub: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvota: {used} / {total} ({percent}%)
-msg_delivery_stored	Saxlanılan mesajlar: {count}
 msg_alternate_path	GhalBol-a çatmaq üçün alternativ yoldan istifadə olunur.
 msg_no_network	Şəbəkə yoxdur — cihaz onlayn olana qədər mesajlar növbədə qalır.
 msg_network_blocked_locally	Bu şəbəkə yerli olaraq bloklanmış görünür (Wi‑Fi girişi və ya DNS). Mesajlar növbədə qalır.
 msg_hosts_blocked	GhalBol serverləri bu şəbəkədə bloklanmış görünür. Tor varsa, alternativ yol sınanılır.
-msg_delivery_offline	Çatdırılma oflayndır — mesaj növbəyə qoyuldu; poçt qutusu əlçatan olanda qarşı tərəfə çatacaq.
-msg_delivery_offline_error	Çatdırılma oflayndır — mesaj növbəyə qoyuldu. {error}
 msg_queued_until_online	Onlayn olana qədər növbədə
 msg_banner_incoming	Gələn zəng · {name}
 msg_banner_calling	Zəng edilir: {name}…

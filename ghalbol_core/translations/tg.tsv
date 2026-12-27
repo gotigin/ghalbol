@@ -33,6 +33,8 @@ remove	Нест кардан
 rename	Иваз кардани ном
 remove_contact	Нест кардани тамос
 remove_contact_body	{name} дигар дар тамосҳои шумо нахоҳад буд. Паёмҳо дар ин дастгоҳ мемонанд.
+block_body	{name} дигар ба шумо паём фиристода ё занг зада наметавонад.
+messages_waiting	Паёмҳои ҳанӯз нарасида: {n}
 share	Фиристодани даъватнома
 paste	Гузоштани пайванди даъват
 paste_body	Пайванди ghalbol:// ё https://ghalbol.com/connect/-ро гузоред.
@@ -44,7 +46,6 @@ decline	Рад кардан
 flip_camera	Гардондани камера
 camera_on	Камера фаъол
 camera_off	Камера хомӯш
-delivery	Анбори расонидан
 log	Сабти барнома
 key	Калиди махфӣ
 key_body	Пароли барномаро дар поён ворид кунед, сипас калидро нишон диҳед. Инро танҳо дар ҷои хилват кунед.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Фаъол кардани кушодани биомет�
 disable_biometric_unlock	Хомӯш кардани кушодани биометрӣ
 secret_help	Барои дидани калиди махфӣ пароли барнома лозим аст. Нусхаҳои эҳтиётиро бо пароли худ нигоҳ доред.
 nav_language	Забон — забони намоиши барнома
-nav_delivery	Анбори расонидан
 nav_log	Сабти барнома — ташхиси ҷаласа
 nav_about	Ҳолат ва дар бораи барнома
 language_body	Забони ин барномаро интихоб кунед. Барои номҳои аслии забонҳо ҳуруфи дарунсохт лозим аст.
@@ -160,8 +160,6 @@ clear	Тоза кардан
 biometric_unlock	Кушодани биометрӣ
 biometric_body	Пароли барномаро ворид кунед, сипас бо изи ангушт ё рӯй тасдиқ кунед. Пароли шумо дар Android Keystore рамзгузоришуда мемонад; ҳар вақт метавонед бо парол низ кушоед.
 enable	Фаъол кардан
-loading_delivery_mailbox	Қуттии почтаи расонидан бор мешавад…
-extending_ttl	TTL дароз карда мешавад…
 changing_password	Парол иваз мешавад…
 notify_new_message	Паёми нав
 notify_voice_message	Паёми овозӣ
@@ -301,19 +299,11 @@ msg_status_cleared	Ҳолат тоза шуд
 msg_status_saved	Ҳолат нигоҳ дошта шуд: {status}
 msg_display_name_cleared	Номи намоишӣ тоза шуд
 msg_display_name_saved	Номи намоишӣ нигоҳ дошта шуд — даъватномаҳои нав онро дар бар мегиранд
-msg_ttl_extended	TTL дароз карда шуд
 msg_no_log_lines	Ҳоло сабтҳо нестанд.
-msg_delivery_mailbox	Қуттии почтаи расонидан
-msg_delivery_connected	Пайваст: {connected}
-msg_delivery_url	Суроға: {url}
-msg_delivery_quota	Ҳаҷм: {used} / {total} ({percent}%)
-msg_delivery_stored	Паёмҳои нигоҳдошташуда: {count}
 msg_alternate_path	Барои расидан ба GhalBol роҳи дигар истифода мешавад.
 msg_no_network	Шабака нест — паёмҳо то пайваст шудани дастгоҳ дар навбат мемонанд.
 msg_network_blocked_locally	Ба назар ин шабака дар маҳал баста шудааст (вуруд ба Wi‑Fi ё DNS). Паёмҳо дар навбат мемонанд.
 msg_hosts_blocked	Ба назар серверҳои GhalBol дар ин шабака баста шудаанд. Агар Tor дастрас бошад, роҳи дигар санҷида мешавад.
-msg_delivery_offline	Хидмати расонидан дастрас нест — паём дар навбат аст; вақте ки қуттии почта дастрас шавад, гиранда онро мегирад.
-msg_delivery_offline_error	Хидмати расонидан дастрас нест — паём дар навбат аст. {error}
 msg_queued_until_online	То пайваст шудан дар навбат
 msg_banner_incoming	Занги воридотӣ · {name}
 msg_banner_calling	Занг ба {name}…

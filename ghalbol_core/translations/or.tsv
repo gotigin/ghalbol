@@ -33,6 +33,8 @@ remove	ହଟାନ୍ତୁ
 rename	ନାମ ବଦଳାନ୍ତୁ
 remove_contact	ଯୋଗାଯୋଗ ହଟାନ୍ତୁ
 remove_contact_body	{name} ଆଉ ଆପଣଙ୍କ ଯୋଗାଯୋଗରେ ରହିବେ ନାହିଁ। ବାର୍ତ୍ତାଗୁଡ଼ିକ ଏହି ଡିଭାଇସରେ ରହିବ।
+block_body	{name} ଆଉ ଆପଣଙ୍କୁ ବାର୍ତ୍ତା ପଠାଇ କିମ୍ବା କଲ୍ କରି ପାରିବେ ନାହିଁ।
+messages_waiting	ଏପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ନଥିବା ବାର୍ତ୍ତା: {n}
 share	ନିମନ୍ତ୍ରଣ ସେୟାର କରନ୍ତୁ
 paste	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ପେଷ୍ଟ କରନ୍ତୁ
 paste_body	ଗୋଟିଏ ghalbol:// କିମ୍ବା https://ghalbol.com/connect/ ଲିଙ୍କ୍ ପେଷ୍ଟ କରନ୍ତୁ।
@@ -44,7 +46,6 @@ decline	ପ୍ରତ୍ୟାଖ୍ୟାନ
 flip_camera	କ୍ୟାମେରା ବଦଳାନ୍ତୁ
 camera_on	କ୍ୟାମେରା ଅନ୍
 camera_off	କ୍ୟାମେରା ଅଫ୍
-delivery	ଡେଲିଭରି ଷ୍ଟୋରେଜ୍
 log	ଆପ୍ ଲଗ୍
 key	ପ୍ରାଇଭେଟ୍ କି
 key_body	ତଳେ ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ, ତା'ପରେ କି ଦେଖନ୍ତୁ। କେବଳ ଏକାନ୍ତ ସ୍ଥାନରେ ଏହା କରନ୍ତୁ।
@@ -142,7 +143,6 @@ enable_biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଚ
 disable_biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ବନ୍ଦ କରନ୍ତୁ
 secret_help	ଗୋପନ କି ଦେଖିବାକୁ ଆପ୍ ପାସୱାର୍ଡ ଦରକାର। ବ୍ୟାକଅପ୍ ଓ ପାସୱାର୍ଡ ଏକାଠି ରଖନ୍ତୁ।
 nav_language	ଭାଷା — ଏହି ଆପ୍‌ର ପ୍ରଦର୍ଶନ ଭାଷା
-nav_delivery	ଡେଲିଭରି ଷ୍ଟୋରେଜ୍
 nav_log	ଆପ୍ ଲଗ୍ — ଏହି ସେସନର ଡାଇଗ୍ନୋଷ୍ଟିକ୍ସ
 nav_about	ଉପଲବ୍ଧତା ଓ ବିଷୟରେ
 language_body	ଏହି ଆପ୍‌ର ଭାଷା ବାଛନ୍ତୁ। ନିଜ ଲିପିରେ ନାମ ଦେଖାଇବାକୁ ସାଙ୍ଗରେ ଥିବା ଫଣ୍ଟ ଦରକାର।
@@ -160,8 +160,6 @@ clear	ଲିଭାନ୍ତୁ
 biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍
 biometric_body	ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ, ତା'ପରେ ଆଙ୍ଗୁଠି ଛାପ କିମ୍ବା ମୁହଁ ଦ୍ୱାରା ନିଶ୍ଚିତ କରନ୍ତୁ। ପାସୱାର୍ଡ ଆଣ୍ଡ୍ରଏଡ୍ କି-ଷ୍ଟୋରରେ ଏନକ୍ରିପ୍ଟ ହୋଇ ରହେ; ଯେକୌଣସି ସମୟରେ ପାସୱାର୍ଡ ଦ୍ୱାରା ବି ଅନଲକ୍ କରିପାରିବେ।
 enable	ଚାଲୁ କରନ୍ତୁ
-loading_delivery_mailbox	ଡେଲିଭରି ମେଲବକ୍ସ ଲୋଡ୍ ହେଉଛି…
-extending_ttl	TTL ବଢ଼ାଯାଉଛି…
 changing_password	ପାସୱାର୍ଡ ବଦଳାଯାଉଛି…
 notify_new_message	ନୂଆ ମେସେଜ୍
 notify_voice_message	ଭଏସ୍ ମେସେଜ୍
@@ -301,19 +299,11 @@ msg_status_cleared	ଷ୍ଟାଟସ୍ ଲିଭାଗଲା
 msg_status_saved	ଷ୍ଟାଟସ୍ ସେଭ ହେଲା: {status}
 msg_display_name_cleared	ଡିସପ୍ଲେ ନାମ ଲିଭାଗଲା
 msg_display_name_saved	ଡିସପ୍ଲେ ନାମ ସେଭ ହେଲା — ନୂଆ ନିମନ୍ତ୍ରଣରେ ଏହା ରହିବ
-msg_ttl_extended	TTL ବଢ଼ାଗଲା
 msg_no_log_lines	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଲଗ୍ ନାହିଁ।
-msg_delivery_mailbox	ଡେଲିଭରି ମେଲବକ୍ସ
-msg_delivery_connected	ସଂଯୁକ୍ତ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	କୋଟା: {used} / {total} ({percent}%)
-msg_delivery_stored	ଜମା ମେସେଜ୍: {count}
 msg_alternate_path	GhalBolରେ ପହଞ୍ଚିବାକୁ ବିକଳ୍ପ ପଥ ବ୍ୟବହାର ହେଉଛି।
 msg_no_network	ନେଟୱାର୍କ ନାହିଁ — ଡିଭାଇସ ଅନଲାଇନ ନହେବା ପର୍ଯ୍ୟନ୍ତ ମେସେଜ୍ ଧାଡ଼ିରେ ରହିବ।
 msg_network_blocked_locally	ଏହି ନେଟୱାର୍କ ସ୍ଥାନୀୟ ଭାବେ ଅବରୁଦ୍ଧ ଲାଗୁଛି (ୱାଇ-ଫାଇ ଲଗଇନ୍ କିମ୍ବା DNS)। ମେସେଜ୍ ଧାଡ଼ିରେ ରହିବ।
 msg_hosts_blocked	ଏହି ନେଟୱାର୍କରେ GhalBolର ସର୍ଭର ଅବରୁଦ୍ଧ ଲାଗୁଛି। Tor ଥିଲେ ବିକଳ୍ପ ପଥରେ ଚେଷ୍ଟା କରାଯାଉଛି।
-msg_delivery_offline	ଡେଲିଭରି ଅଫଲାଇନ — ମେସେଜ୍ ଧାଡ଼ିରେ ଅଛି; ମେଲବକ୍ସରେ ପହଞ୍ଚିହେଲେ ଅନ୍ୟ ବ୍ୟକ୍ତି ପାଇବେ।
-msg_delivery_offline_error	ଡେଲିଭରି ଅଫଲାଇନ — ମେସେଜ୍ ଧାଡ଼ିରେ ଅଛି। {error}
 msg_queued_until_online	ଅନଲାଇନ ନହେବା ପର୍ଯ୍ୟନ୍ତ ଧାଡ଼ିରେ
 msg_banner_incoming	ଆସୁଥିବା କଲ୍ · {name}
 msg_banner_calling	{name}ଙ୍କୁ କଲ୍ କରାଯାଉଛି…

@@ -37,6 +37,8 @@ remove	Usuń
 rename	Zmień nazwę
 remove_contact	Usuń kontakt
 remove_contact_body	{name} zniknie z Twoich kontaktów. Wiadomości zostaną na tym urządzeniu.
+block_body	{name} nie będzie już móc do Ciebie pisać ani dzwonić.
+messages_waiting	Wiadomości jeszcze niedostarczone: {n}
 share	Udostępnij zaproszenie
 paste	Wklej link z zaproszeniem
 paste_body	Wklej link ghalbol:// lub https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Odrzuć
 flip_camera	Przełącz kamerę
 camera_on	Włącz kamerę
 camera_off	Wyłącz kamerę
-delivery	Skrzynka doręczeń
 log	Dziennik aplikacji
 key	Klucz prywatny
 key_body	Wpisz poniżej hasło aplikacji, a potem pokaż klucz. Rób to tylko w ustronnym miejscu.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Włącz odblokowanie biometryczne
 disable_biometric_unlock	Wyłącz odblokowanie biometryczne
 secret_help	Aby zobaczyć sekret, potrzebne jest hasło aplikacji. Przechowuj kopie zapasowe razem z hasłem.
 nav_language	Język — język wyświetlania aplikacji
-nav_delivery	Skrzynka doręczeń
 nav_log	Dziennik aplikacji — diagnostyka sesji
 nav_about	Dostępność i informacje
 language_body	Wybierz język aplikacji. Nazwy w językach natywnych wymagają dołączonych czcionek.
@@ -172,8 +172,6 @@ clear	Wyczyść
 biometric_unlock	Odblokowanie biometryczne
 biometric_body	Wpisz hasło aplikacji, a potem potwierdź odciskiem palca lub twarzą. Hasło pozostaje zaszyfrowane w Android Keystore; zawsze możesz też odblokować hasłem.
 enable	Włącz
-loading_delivery_mailbox	Wczytywanie skrzynki doręczeń…
-extending_ttl	Przedłużanie TTL…
 changing_password	Zmienianie hasła…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Wyczyszczono status
 msg_status_saved	Zapisano status: {status}
 msg_display_name_cleared	Wyczyszczono nazwę wyświetlaną
 msg_display_name_saved	Zapisano nazwę wyświetlaną — nowe zaproszenia będą ją zawierać
-msg_ttl_extended	Przedłużono TTL
 msg_no_log_lines	Brak wpisów w dzienniku.
-msg_delivery_mailbox	Skrzynka doręczeń
-msg_delivery_connected	Połączono: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Limit: {used} / {total} ({percent}%)
-msg_delivery_stored	Przechowywane wiadomości: {count}
 msg_alternate_path	Łączenie z GhalBol inną drogą.
 msg_no_network	Brak sieci — wiadomości czekają w kolejce, aż urządzenie będzie online.
 msg_network_blocked_locally	Ta sieć wygląda na zablokowaną lokalnie (logowanie do Wi‑Fi lub DNS). Wiadomości czekają w kolejce.
 msg_hosts_blocked	Serwery GhalBol wyglądają na zablokowane w tej sieci. Próba innej drogi, jeśli Tor jest dostępny.
-msg_delivery_offline	Doręczanie offline — wiadomość w kolejce; odbiorca ją dostanie, gdy skrzynka będzie osiągalna.
-msg_delivery_offline_error	Doręczanie offline — wiadomość w kolejce. {error}
 msg_queued_until_online	W kolejce do czasu połączenia
 msg_banner_incoming	Połączenie przychodzące · {name}
 msg_banner_calling	Dzwonienie do: {name}…

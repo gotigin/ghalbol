@@ -37,6 +37,8 @@ remove	Susa
 rename	Qamba kabusha
 remove_contact	Susa oxhumana naye
 remove_contact_body	U-{name} ngeke esaba kulabo oxhumana nabo. Imilayezo ihlala kule divayisi.
+block_body	U-{name} ngeke esakwazi ukukuthumelela imilayezo noma ukukushayela ucingo.
+messages_waiting	Imilayezo engakafiki: {n}
 share	Yabelana ngesimemo
 paste	Namathisela ilinki yesimemo
 paste_body	Namathisela ilinki ye-ghalbol:// noma ye-https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Yenqaba
 flip_camera	Phendula ikhamera
 camera_on	Ikhamera ivuliwe
 camera_off	Ikhamera ivaliwe
-delivery	Isitoreji sokulethwa
 log	Ilogi yohlelo
 key	Ukhiye oyimfihlo
 key_body	Faka iphasiwedi yohlelo ngezansi, bese ubonisa ukhiye. Kwenze lokhu kuphela endaweni eyimfihlo.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Vumela ukuvula nge-biometric
 disable_biometric_unlock	Vala ukuvula nge-biometric
 secret_help	Iphasiwedi yohlelo iyadingeka ukuze ubone imfihlo. Gcina izipele kanye nephasiwedi yakho.
 nav_language	Ulimi — ulimi lokubonisa lwalolu hlelo
-nav_delivery	Isitoreji sokulethwa
 nav_log	Ilogi yohlelo — ukuxilonga kweseshini
 nav_about	Ukutholakala futhi Mayelana
 language_body	Khetha ulimi lwalolu hlelo. Amagama endabuko adinga amafonti ezinhlamvu afakiwe.
@@ -172,8 +172,6 @@ clear	Sula
 biometric_unlock	Ukuvula nge-biometric
 biometric_body	Faka iphasiwedi yohlelo, bese uqinisekisa ngesigxivizo somunwe noma ngobuso. Iphasiwedi yakho ihlala ibethelwe ku-Android Keystore; usengavula ngephasiwedi yakho noma nini.
 enable	Vumela
-loading_delivery_mailbox	Ilayisha ibhokisi leposi lokulethwa…
-extending_ttl	Yelula i-TTL…
 changing_password	Ishintsha iphasiwedi…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Isimo sesusiwe
 msg_status_saved	Isimo silondoloziwe: {status}
 msg_display_name_cleared	Igama lokubonisa lisusiwe
 msg_display_name_saved	Igama lokubonisa lilondoloziwe — izimemo ezintsha zizolifaka
-msg_ttl_extended	I-TTL yelulwe
 msg_no_log_lines	Ayikabi khona imigqa yelogi.
-msg_delivery_mailbox	Ibhokisi leposi lokulethwa
-msg_delivery_connected	Kuxhunyiwe: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Isabelo: {used} / {total} ({percent}%)
-msg_delivery_stored	Imilayezo egciniwe: {count}
 msg_alternate_path	Kusetshenziswa enye indlela yokufinyelela i-GhalBol.
 msg_no_network	Ayikho inethiwekhi — imilayezo ihlala emugqeni kuze kube idivayisi ixhunyiwe.
 msg_network_blocked_locally	Le nethiwekhi ibukeka ivinjiwe lapha (ukungena kwe-Wi‑Fi noma i-DNS). Imilayezo ihlala emugqeni.
 msg_hosts_blocked	Amaseva e-GhalBol abukeka evinjiwe kule nethiwekhi. Kuzanywa enye indlela uma i-Tor itholakala.
-msg_delivery_offline	Ukulethwa akuxhunyiwe — umlayezo usemugqeni; omunye umuntu uzowuthola uma ibhokisi leposi selifinyeleleka.
-msg_delivery_offline_error	Ukulethwa akuxhunyiwe — umlayezo usemugqeni. {error}
 msg_queued_until_online	Kusemugqeni kuze kube uxhunyiwe
 msg_banner_incoming	Ikholi engenayo · {name}
 msg_banner_calling	Ishayela u-{name}…

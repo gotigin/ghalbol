@@ -33,6 +33,8 @@ remove	દૂર કરો
 rename	નામ બદલો
 remove_contact	સંપર્ક દૂર કરો
 remove_contact_body	{name} હવે તમારા સંપર્કોમાં નહીં રહે. સંદેશા આ ડિવાઇસ પર રહેશે.
+block_body	{name} હવે તમને સંદેશા મોકલી કે કૉલ કરી શકશે નહીં.
+messages_waiting	હજુ ન પહોંચેલા સંદેશા: {n}
 share	આમંત્રણ શેર કરો
 paste	આમંત્રણ લિંક પેસ્ટ કરો
 paste_body	ghalbol:// અથવા https://ghalbol.com/connect/ લિંક પેસ્ટ કરો.
@@ -44,7 +46,6 @@ decline	નકારો
 flip_camera	કૅમેરા ફેરવો
 camera_on	કૅમેરા ચાલુ
 camera_off	કૅમેરા બંધ
-delivery	ડિલિવરી સ્ટોરેજ
 log	ઍપ લૉગ
 key	ખાનગી કી
 key_body	નીચે તમારો ઍપ પાસવર્ડ લખો, પછી કી બતાવો. આ ફક્ત એકાંતમાં કરો.
@@ -142,7 +143,6 @@ enable_biometric_unlock	બાયોમેટ્રિક અનલૉક ચા
 disable_biometric_unlock	બાયોમેટ્રિક અનલૉક બંધ કરો
 secret_help	ગુપ્ત કી જોવા ઍપ પાસવર્ડ જરૂરી છે. બૅકઅપ તમારા પાસવર્ડ સાથે રાખો.
 nav_language	ભાષા — આ ઍપની દેખાવની ભાષા
-nav_delivery	ડિલિવરી સ્ટોરેજ
 nav_log	ઍપ લૉગ — સત્રની તપાસ માહિતી
 nav_about	ઉપલબ્ધતા અને વિશે
 language_body	આ ઍપની ભાષા પસંદ કરો. મૂળ નામો દેખાડવા સાથે આવેલા લિપિ ફૉન્ટ જોઈએ.
@@ -160,8 +160,6 @@ clear	સાફ કરો
 biometric_unlock	બાયોમેટ્રિક અનલૉક
 biometric_body	તમારો ઍપ પાસવર્ડ લખો, પછી ફિંગરપ્રિન્ટ અથવા ચહેરાથી ખાતરી કરો. તમારો પાસવર્ડ Android Keystore માં એન્ક્રિપ્ટેડ રહે છે; તમે ગમે ત્યારે પાસવર્ડથી પણ અનલૉક કરી શકો છો.
 enable	ચાલુ કરો
-loading_delivery_mailbox	ડિલિવરી મેઇલબૉક્સ લોડ થાય છે…
-extending_ttl	TTL વધારાય છે…
 changing_password	પાસવર્ડ બદલાય છે…
 notify_new_message	નવો સંદેશ
 notify_voice_message	વૉઇસ સંદેશ
@@ -301,19 +299,11 @@ msg_status_cleared	સ્ટેટસ સાફ કર્યું
 msg_status_saved	સ્ટેટસ સાચવ્યું: {status}
 msg_display_name_cleared	દેખાતું નામ સાફ કર્યું
 msg_display_name_saved	દેખાતું નામ સાચવ્યું — નવાં આમંત્રણોમાં તે હશે
-msg_ttl_extended	TTL વધાર્યો
 msg_no_log_lines	હજી કોઈ લૉગ નથી.
-msg_delivery_mailbox	ડિલિવરી મેઇલબૉક્સ
-msg_delivery_connected	જોડાયેલું: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	મર્યાદા: {used} / {total} ({percent}%)
-msg_delivery_stored	સાચવેલા સંદેશા: {count}
 msg_alternate_path	GhalBol સુધી પહોંચવા બીજો માર્ગ વપરાય છે.
 msg_no_network	નેટવર્ક નથી — ડિવાઇસ ઑનલાઇન થાય ત્યાં સુધી સંદેશા કતારમાં રહે છે.
 msg_network_blocked_locally	આ નેટવર્ક સ્થાનિક રીતે અવરોધિત લાગે છે (Wi‑Fi લૉગિન અથવા DNS). સંદેશા કતારમાં રહે છે.
 msg_hosts_blocked	આ નેટવર્ક પર GhalBol સર્વર અવરોધિત લાગે છે. Tor ઉપલબ્ધ હોય તો બીજો માર્ગ અજમાવાય છે.
-msg_delivery_offline	ડિલિવરી ઑફલાઇન — સંદેશ કતારમાં છે; મેઇલબૉક્સ પહોંચમાં આવશે ત્યારે સામેની વ્યક્તિને મળશે.
-msg_delivery_offline_error	ડિલિવરી ઑફલાઇન — સંદેશ કતારમાં છે. {error}
 msg_queued_until_online	ઑનલાઇન થાય ત્યાં સુધી કતારમાં
 msg_banner_incoming	આવતો કૉલ · {name}
 msg_banner_calling	{name} ને કૉલ કરાય છે…

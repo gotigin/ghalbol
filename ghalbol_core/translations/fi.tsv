@@ -33,6 +33,8 @@ remove	Poista
 rename	Nimeä uudelleen
 remove_contact	Poista yhteystieto
 remove_contact_body	{name} ei ole enää yhteystiedoissasi. Viestit jäävät tälle laitteelle.
+block_body	{name} ei voi enää lähettää sinulle viestejä eikä soittaa sinulle.
+messages_waiting	Vielä toimittamattomia viestejä: {n}
 share	Jaa kutsu
 paste	Liitä kutsulinkki
 paste_body	Liitä ghalbol://- tai https://ghalbol.com/connect/-linkki.
@@ -44,7 +46,6 @@ decline	Hylkää
 flip_camera	Käännä kamera
 camera_on	Kamera päälle
 camera_off	Kamera pois
-delivery	Toimitusvarasto
 log	Sovellusloki
 key	Yksityinen avain
 key_body	Anna sovelluksen salasana alle ja näytä sitten avain. Tee tämä vain yksityisessä paikassa.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Ota biometrinen avaus käyttöön
 disable_biometric_unlock	Poista biometrinen avaus käytöstä
 secret_help	Salaisen avaimen näyttämiseen tarvitaan sovelluksen salasana. Säilytä varmuuskopiot salasanasi kanssa.
 nav_language	Kieli — tämän sovelluksen näyttökieli
-nav_delivery	Toimitusvarasto
 nav_log	Sovellusloki — istunnon diagnostiikka
 nav_about	Tavoitettavuus ja tietoja
 language_body	Valitse tämän sovelluksen kieli. Kielten omat nimet tarvitsevat sovelluksen mukana tulevat fontit.
@@ -160,8 +160,6 @@ clear	Tyhjennä
 biometric_unlock	Biometrinen avaus
 biometric_body	Anna sovelluksen salasana ja vahvista sormenjäljellä tai kasvoilla. Salasanasi pysyy salattuna Android Keystoressa; voit aina avata lukituksen myös salasanalla.
 enable	Ota käyttöön
-loading_delivery_mailbox	Ladataan toimituspostilaatikkoa…
-extending_ttl	Pidennetään TTL:ää…
 changing_password	Vaihdetaan salasanaa…
 notify_new_message	Uusi viesti
 notify_voice_message	Ääniviesti
@@ -301,19 +299,11 @@ msg_status_cleared	Tila tyhjennetty
 msg_status_saved	Tila tallennettu: {status}
 msg_display_name_cleared	Näyttönimi tyhjennetty
 msg_display_name_saved	Näyttönimi tallennettu — uudet kutsut sisältävät sen
-msg_ttl_extended	TTL pidennetty
 msg_no_log_lines	Ei vielä lokirivejä.
-msg_delivery_mailbox	Toimituspostilaatikko
-msg_delivery_connected	Yhdistetty: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kiintiö: {used} / {total} ({percent} %)
-msg_delivery_stored	Tallennetut viestit: {count}
 msg_alternate_path	GhalBol -verkkoon yhdistetään vaihtoehtoista reittiä.
 msg_no_network	Ei verkkoa — viestit odottavat jonossa, kunnes laite on verkossa.
 msg_network_blocked_locally	Tämä verkko näyttää olevan estetty paikallisesti (Wi‑Fi-kirjautuminen tai DNS). Viestit odottavat jonossa.
 msg_hosts_blocked	GhalBol -palvelimet näyttävät olevan estettyjä tässä verkossa. Kokeillaan vaihtoehtoista reittiä, jos Tor on käytettävissä.
-msg_delivery_offline	Toimitus ei ole yhteydessä — viesti on jonossa; vastaanottaja saa sen, kun postilaatikko on tavoitettavissa.
-msg_delivery_offline_error	Toimitus ei ole yhteydessä — viesti on jonossa. {error}
 msg_queued_until_online	Jonossa, kunnes yhteys palaa
 msg_banner_incoming	Saapuva puhelu · {name}
 msg_banner_calling	Soitetaan: {name}…

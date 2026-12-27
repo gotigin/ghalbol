@@ -33,6 +33,8 @@ remove	Elimină
 rename	Redenumește
 remove_contact	Elimină contactul
 remove_contact_body	{name} nu va mai fi în contactele tale. Mesajele rămân pe acest dispozitiv.
+block_body	{name} nu vă va mai putea trimite mesaje și nu vă va mai putea suna.
+messages_waiting	Mesaje nelivrate încă: {n}
 share	Distribuie invitația
 paste	Lipește linkul de invitație
 paste_body	Lipește un link ghalbol:// sau https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Respinge
 flip_camera	Schimbă camera
 camera_on	Cameră pornită
 camera_off	Cameră oprită
-delivery	Spațiu de livrare
 log	Jurnal aplicație
 key	Cheie privată
 key_body	Introdu mai jos parola aplicației, apoi afișează cheia. Fă asta doar într-un loc ferit de priviri.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Activează deblocarea biometrică
 disable_biometric_unlock	Dezactivează deblocarea biometrică
 secret_help	Pentru a vedea secretul e nevoie de parola aplicației. Păstrează copiile de rezervă împreună cu parola.
 nav_language	Limbă — limba de afișare a aplicației
-nav_delivery	Spațiu de livrare
 nav_log	Jurnal aplicație — diagnostic pentru această sesiune
 nav_about	Disponibilitate și Despre
 language_body	Alege limba aplicației. Numele în scrierea originală au nevoie de fonturile incluse.
@@ -160,8 +160,6 @@ clear	Șterge
 biometric_unlock	Deblocare biometrică
 biometric_body	Introdu parola aplicației, apoi confirmă cu amprenta sau fața. Parola rămâne criptată în Android Keystore; poți debloca oricând și cu parola.
 enable	Activează
-loading_delivery_mailbox	Se încarcă căsuța de livrare…
-extending_ttl	Se prelungește TTL…
 changing_password	Se schimbă parola…
 notify_new_message	Mesaj nou
 notify_voice_message	Mesaj vocal
@@ -301,19 +299,11 @@ msg_status_cleared	Status șters
 msg_status_saved	Status salvat: {status}
 msg_display_name_cleared	Numele afișat a fost șters
 msg_display_name_saved	Nume afișat salvat — invitațiile noi îl includ
-msg_ttl_extended	TTL prelungit
 msg_no_log_lines	Încă nu există linii în jurnal.
-msg_delivery_mailbox	Căsuța de livrare
-msg_delivery_connected	Conectat: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Cotă: {used} / {total} ({percent}%)
-msg_delivery_stored	Mesaje stocate: {count}
 msg_alternate_path	GhalBol este accesat pe o cale alternativă.
 msg_no_network	Fără rețea — mesajele rămân în așteptare până când dispozitivul este online.
 msg_network_blocked_locally	Această rețea pare blocată local (autentificare Wi‑Fi sau DNS). Mesajele rămân în așteptare.
 msg_hosts_blocked	Serverele GhalBol par blocate în această rețea. Se încearcă o cale alternativă dacă Tor este disponibil.
-msg_delivery_offline	Livrare offline — mesaj în așteptare; contactul îl va primi când căsuța va fi accesibilă.
-msg_delivery_offline_error	Livrare offline — mesaj în așteptare. {error}
 msg_queued_until_online	În așteptare până revii online
 msg_banner_incoming	Apel primit · {name}
 msg_banner_calling	Se apelează {name}…

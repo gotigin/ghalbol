@@ -235,49 +235,37 @@ pub fn patch_relock_pk(outcome: &mut UnlockOutcome, pk: String) {
     }
 }
 
-// --- Delivery mailbox summary ---------------------------------------------
+// --- How the messages stand -------------------------------------------------
 
 struct DeliverySlot {
     busy: bool,
-    result: Option<String>,
+    result: Option<host::DeliveryState>,
 }
 
 fn delivery_slot() -> &'static Mutex<DeliverySlot> {
-    static S: OnceLock<Mutex<DeliverySlot>> = OnceLock::new();
-    S.get_or_init(|| Mutex::new(DeliverySlot {
-        busy: false,
-        result: None,
-    }))
+    static S: Mutex<DeliverySlot> = Mutex::new(DeliverySlot { busy: false, result: None });
+    &S
 }
 
-pub fn delivery_busy() -> bool {
-    lock_slot(delivery_slot()).busy
-}
-
-pub fn start_delivery_summary() -> bool {
+pub fn start_delivery_state(namespace: String) {
     {
         let mut s = lock_slot(delivery_slot());
         if s.busy {
-            return false;
+            return;
         }
-        s.busy = true;
-        s.result = None;
+        *s = DeliverySlot { busy: true, result: None };
     }
-    let _ = std::thread::Builder::new()
-        .name("ghalbol-delivery".into())
-        .spawn(move || {
-            let body = host::delivery_summary();
-            {
-                let mut s = lock_slot(delivery_slot());
-                s.result = Some(body);
-                s.busy = false;
-            }
-            wake_ui();
-        });
-    true
+    let started = std::thread::Builder::new().name("ghalbol-delivery".into()).spawn(move || {
+        let state = host::delivery_state(&namespace);
+        *lock_slot(delivery_slot()) = DeliverySlot { busy: false, result: Some(state) };
+        wake_ui();
+    });
+    if started.is_err() {
+        lock_slot(delivery_slot()).busy = false;
+    }
 }
 
-pub fn take_delivery_summary() -> Option<String> {
+pub fn take_delivery_state() -> Option<host::DeliveryState> {
     lock_slot(delivery_slot()).result.take()
 }
 
@@ -367,48 +355,6 @@ pub fn start_password_change(namespace: String, current: String, new_password: S
 
 pub fn take_password_change() -> Option<Result<String, String>> {
     lock_slot(password_slot()).result.take()
-}
-
-// --- Extend mailbox TTL ---------------------------------------------------
-
-struct TtlSlot {
-    busy: bool,
-    result: Option<Result<String, String>>,
-}
-
-fn ttl_slot() -> &'static Mutex<TtlSlot> {
-    static S: OnceLock<Mutex<TtlSlot>> = OnceLock::new();
-    S.get_or_init(|| Mutex::new(TtlSlot {
-        busy: false,
-        result: None,
-    }))
-}
-
-pub fn start_extend_ttl(mid: String) -> bool {
-    {
-        let mut s = lock_slot(ttl_slot());
-        if s.busy {
-            return false;
-        }
-        s.busy = true;
-        s.result = None;
-    }
-    let _ = std::thread::Builder::new()
-        .name("ghalbol-ttl".into())
-        .spawn(move || {
-            let result = host::extend_mailbox_ttl(&mid).map(|()| "TTL extended".into());
-            {
-                let mut s = lock_slot(ttl_slot());
-                s.result = Some(result);
-                s.busy = false;
-            }
-            wake_ui();
-        });
-    true
-}
-
-pub fn take_extend_ttl() -> Option<Result<String, String>> {
-    lock_slot(ttl_slot()).result.take()
 }
 
 // --- Newer version ----------------------------------------------------------

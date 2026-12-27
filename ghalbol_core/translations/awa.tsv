@@ -33,6 +33,8 @@ remove	हटावौ
 rename	नाम बदलौ
 remove_contact	संपर्क हटावौ
 remove_contact_body	{name} अब तोहरे संपर्क मा न रही। संदेस ई डिवाइस पर बने रहिहैं।
+block_body	{name} अब आपका संदेस नाहीं भेज सकत हैं, न कॉल कइ सकत हैं।
+messages_waiting	अबहीं न पहुँचे संदेस: {n}
 share	न्योता भेजौ
 paste	न्योता लिंक चिपकावौ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकावौ।
@@ -44,7 +46,6 @@ decline	मना करौ
 flip_camera	कैमरा पलटौ
 camera_on	कैमरा चालू
 camera_off	कैमरा बंद
-delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	निजी चाभी
 key_body	नीचे आपन ऐप पासवर्ड लिखौ, फिर चाभी देखावौ। ई बस अकेले मा करौ।
@@ -142,7 +143,6 @@ enable_biometric_unlock	बायोमेट्रिक अनलॉक चा
 disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करौ
 secret_help	गुप्त चाभी देखै खातिर ऐप पासवर्ड चाही। बैकअप आपन पासवर्ड के संग रखौ।
 nav_language	भासा — ई ऐप कै देखावै वाली भासा
-nav_delivery	डिलीवरी स्टोरेज
 nav_log	ऐप लॉग — ई सत्र कै जाँच
 nav_about	उपलब्धता अउर जानकारी
 language_body	ई ऐप खातिर भासा चुनौ। आपन लिपि मा नाम देखावै खातिर ऐप के संग आए फॉन्ट चाही।
@@ -160,8 +160,6 @@ clear	मिटावौ
 biometric_unlock	बायोमेट्रिक अनलॉक
 biometric_body	आपन ऐप पासवर्ड लिखौ, फिर फिंगरप्रिंट या चेहरा से पक्का करौ। आपकै पासवर्ड Android Keystore मा एन्क्रिप्ट होइ कै रहत है; आप कबहूँ भी पासवर्ड से अनलॉक कइ सकत हौ।
 enable	चालू करौ
-loading_delivery_mailbox	डिलीवरी मेलबॉक्स लोड होत है…
-extending_ttl	TTL बढ़त है…
 changing_password	पासवर्ड बदलत है…
 notify_new_message	नवा संदेस
 notify_voice_message	वॉइस संदेस
@@ -301,19 +299,11 @@ msg_status_cleared	स्टेटस मिटाइ दीन गवा
 msg_status_saved	स्टेटस सहेजा गवा: {status}
 msg_display_name_cleared	देखावै वाला नाम मिटाइ दीन गवा
 msg_display_name_saved	देखावै वाला नाम सहेजा गवा — नवा न्योता मा ई रही
-msg_ttl_extended	TTL बढ़ाइ दीन गवा
 msg_no_log_lines	अबहिन कौनो लॉग नाहीं है।
-msg_delivery_mailbox	डिलीवरी मेलबॉक्स
-msg_delivery_connected	जुड़ा: {connected}
-msg_delivery_url	पता: {url}
-msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
-msg_delivery_stored	सहेजे संदेस: {count}
 msg_alternate_path	GhalBol तक पहुँचै खातिर दूसर रस्ता लगावा जात है।
 msg_no_network	नेटवर्क नाहीं — डिवाइस ऑनलाइन होय तक संदेस कतार मा रहिहैं।
 msg_network_blocked_locally	ई नेटवर्क इहैं रुका लागत है (Wi‑Fi लॉगिन या DNS)। संदेस कतार मा रहिहैं।
 msg_hosts_blocked	ई नेटवर्क पै GhalBol कै सर्वर रुके लागत हैं। Tor मिली तौ दूसर रस्ता आजमावा जाई।
-msg_delivery_offline	डिलीवरी ऑफलाइन है — संदेस कतार मा है; मेलबॉक्स तक पहुँच होत ही सामने वाले का मिलि जाई।
-msg_delivery_offline_error	डिलीवरी ऑफलाइन है — संदेस कतार मा है। {error}
 msg_queued_until_online	ऑनलाइन होय तक कतार मा
 msg_banner_incoming	आवत कॉल · {name}
 msg_banner_calling	{name} का कॉल लागत है…

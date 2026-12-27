@@ -33,6 +33,8 @@ remove	Rimuovi
 rename	Rinomina
 remove_contact	Rimuovi contatto
 remove_contact_body	{name} non sarà più nei tuoi contatti. I messaggi restano su questo dispositivo.
+block_body	{name} non potrà più scriverti né chiamarti.
+messages_waiting	Messaggi non ancora consegnati: {n}
 share	Condividi invito
 paste	Incolla link di invito
 paste_body	Incolla un link ghalbol:// o https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Rifiuta
 flip_camera	Cambia fotocamera
 camera_on	Fotocamera attiva
 camera_off	Fotocamera spenta
-delivery	Archivio di consegna
 log	Log dell'app
 key	Chiave privata
 key_body	Inserisci qui sotto la password dell'app, poi mostra la chiave. Fallo solo in un luogo riservato.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Attiva sblocco biometrico
 disable_biometric_unlock	Disattiva sblocco biometrico
 secret_help	Per vedere il segreto serve la password dell'app. Conserva i backup insieme alla password.
 nav_language	Lingua — lingua di visualizzazione dell'app
-nav_delivery	Archivio di consegna
 nav_log	Log dell'app — diagnostica della sessione
 nav_about	Disponibilità e informazioni
 language_body	Scegli la lingua dell'app. I nomi nella scrittura originale richiedono i font inclusi.
@@ -160,8 +160,6 @@ clear	Cancella
 biometric_unlock	Sblocco biometrico
 biometric_body	Inserisci la password dell'app, poi conferma con impronta digitale o volto. La password resta cifrata nell'Android Keystore; puoi sempre sbloccare anche con la password.
 enable	Attiva
-loading_delivery_mailbox	Caricamento della casella di consegna…
-extending_ttl	Estensione del TTL…
 changing_password	Cambio password in corso…
 notify_new_message	Nuovo messaggio
 notify_voice_message	Messaggio vocale
@@ -301,19 +299,11 @@ msg_status_cleared	Stato cancellato
 msg_status_saved	Stato salvato: {status}
 msg_display_name_cleared	Nome visualizzato cancellato
 msg_display_name_saved	Nome visualizzato salvato — i nuovi inviti lo includono
-msg_ttl_extended	TTL esteso
 msg_no_log_lines	Ancora nessuna riga di log.
-msg_delivery_mailbox	Casella di consegna
-msg_delivery_connected	Connesso: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Spazio: {used} / {total} ({percent}%)
-msg_delivery_stored	Messaggi archiviati: {count}
 msg_alternate_path	GhalBol viene raggiunto tramite un percorso alternativo.
 msg_no_network	Nessuna rete — i messaggi restano in coda finché il dispositivo non è online.
 msg_network_blocked_locally	Questa rete sembra bloccata localmente (accesso Wi‑Fi o DNS). I messaggi restano in coda.
 msg_hosts_blocked	I server di GhalBol sembrano bloccati su questa rete. Si prova un percorso alternativo se Tor è disponibile.
-msg_delivery_offline	Consegna offline — messaggio in coda; il contatto lo riceverà quando la casella sarà raggiungibile.
-msg_delivery_offline_error	Consegna offline — messaggio in coda. {error}
 msg_queued_until_online	In coda finché non torni online
 msg_banner_incoming	Chiamata in arrivo · {name}
 msg_banner_calling	Chiamata a {name}…

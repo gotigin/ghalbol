@@ -33,6 +33,8 @@ remove	Fjarlægja
 rename	Endurnefna
 remove_contact	Fjarlægja tengilið
 remove_contact_body	{name} verður ekki lengur í tengiliðunum þínum. Skilaboðin verða áfram í þessu tæki.
+block_body	{name} getur ekki lengur sent þér skilaboð eða hringt í þig.
+messages_waiting	Skilaboð sem hafa ekki enn borist: {n}
 share	Deila boði
 paste	Líma boðstengil
 paste_body	Límdu ghalbol://- eða https://ghalbol.com/connect/-tengil.
@@ -44,7 +46,6 @@ decline	Hafna
 flip_camera	Snúa myndavél
 camera_on	Kveikja á myndavél
 camera_off	Slökkva á myndavél
-delivery	Afhendingargeymsla
 log	Atvikaskrá
 key	Einkalykill
 key_body	Sláðu inn lykilorð forritsins hér fyrir neðan og birtu svo lykilinn. Gerðu þetta aðeins þar sem enginn sér til.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Kveikja á opnun með lífkennum
 disable_biometric_unlock	Slökkva á opnun með lífkennum
 secret_help	Lykilorð forritsins þarf til að skoða leynilykilinn. Geymdu öryggisafrit með lykilorðinu þínu.
 nav_language	Tungumál — birtingarmál forritsins
-nav_delivery	Afhendingargeymsla
 nav_log	Atvikaskrá — greining á lotu
 nav_about	Staða og Um
 language_body	Veldu tungumál forritsins. Heiti tungumála á eigin máli þurfa leturgerðirnar sem fylgja forritinu.
@@ -160,8 +160,6 @@ clear	Hreinsa
 biometric_unlock	Opnun með lífkennum
 biometric_body	Sláðu inn lykilorð forritsins og staðfestu svo með fingrafari eða andliti. Lykilorðið þitt helst dulkóðað í Android Keystore; þú getur alltaf opnað með lykilorðinu.
 enable	Kveikja
-loading_delivery_mailbox	Hleður afhendingarpósthólfi…
-extending_ttl	Lengir TTL…
 changing_password	Breytir lykilorði…
 notify_new_message	Ný skilaboð
 notify_voice_message	Talskilaboð
@@ -301,19 +299,11 @@ msg_status_cleared	Staða hreinsuð
 msg_status_saved	Staða vistuð: {status}
 msg_display_name_cleared	Birtingarnafn hreinsað
 msg_display_name_saved	Birtingarnafn vistað — ný boð innihalda það
-msg_ttl_extended	TTL lengt
 msg_no_log_lines	Engar færslur enn.
-msg_delivery_mailbox	Afhendingarpósthólf
-msg_delivery_connected	Tengt: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvóti: {used} / {total} ({percent}%)
-msg_delivery_stored	Vistuð skilaboð: {count}
 msg_alternate_path	Notar aðra leið til að ná í GhalBol.
 msg_no_network	Ekkert net — skilaboð bíða í biðröð þar til tækið er nettengt.
 msg_network_blocked_locally	Þetta net virðist lokað staðbundið (Wi‑Fi-innskráning eða DNS). Skilaboð bíða í biðröð.
 msg_hosts_blocked	Netþjónar GhalBol virðast lokaðir á þessu neti. Reynir aðra leið ef Tor er í boði.
-msg_delivery_offline	Afhending ótengd — skilaboð í biðröð; viðtakandinn fær þau þegar pósthólfið næst.
-msg_delivery_offline_error	Afhending ótengd — skilaboð í biðröð. {error}
 msg_queued_until_online	Í biðröð þar til nettenging næst
 msg_banner_incoming	Símtal berst · {name}
 msg_banner_calling	Hringir í {name}…

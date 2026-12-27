@@ -155,6 +155,20 @@ pub(crate) fn format_mmss(ms: u32) -> String {
 /// Cap user-visible status / error lines so poll and host errors cannot bloat Splash state.
 pub(crate) const MAX_UI_DISPLAY_CHARS: usize = 320;
 
+/// The page "Delivery": is the app connected, and how many own messages still wait.
+pub(crate) fn delivery_text(connected: bool, waiting: Option<usize>) -> String {
+    let hint = host::delivery_offline_hint().map(|h| i18n::shown_error(&h));
+    let state = if connected {
+        i18n::tr("notify_on")
+    } else {
+        hint.clone().unwrap_or_else(|| i18n::tr("err_network"))
+    };
+    let mut lines = vec![state];
+    lines.extend(hint.filter(|_| connected));
+    lines.extend(waiting.map(|n| i18n::trf("messages_waiting", &[("n", &n.to_string())])));
+    lines.join("\n\n")
+}
+
 pub(crate) fn clamp_ui_display_line(s: &str) -> String {
     let n = s.chars().count();
     if n <= MAX_UI_DISPLAY_CHARS {

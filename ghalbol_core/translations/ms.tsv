@@ -33,6 +33,8 @@ remove	Alih keluar
 rename	Namakan semula
 remove_contact	Alih keluar kenalan
 remove_contact_body	{name} tidak lagi ada dalam kenalan anda. Mesej kekal pada peranti ini.
+block_body	{name} tidak lagi boleh menghantar mesej atau menelefon anda.
+messages_waiting	Mesej yang belum dihantar kepada penerima: {n}
 share	Kongsi jemputan
 paste	Tampal pautan jemputan
 paste_body	Tampal pautan ghalbol:// atau https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Tolak
 flip_camera	Tukar kamera
 camera_on	Kamera hidup
 camera_off	Kamera mati
-delivery	Storan penghantaran
 log	Log apl
 key	Kunci peribadi
 key_body	Masukkan kata laluan apl di bawah, kemudian tunjukkan kunci. Lakukan ini hanya di tempat tertutup.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Dayakan buka kunci biometrik
 disable_biometric_unlock	Lumpuhkan buka kunci biometrik
 secret_help	Kata laluan apl diperlukan untuk melihat rahsia ini. Simpan sandaran bersama kata laluan anda.
 nav_language	Bahasa — bahasa paparan apl ini
-nav_delivery	Storan penghantaran
 nav_log	Log apl — diagnostik sesi
 nav_about	Ketersediaan dan Perihal
 language_body	Pilih bahasa untuk apl ini. Nama asal bahasa memerlukan fon tulisan yang disertakan.
@@ -160,8 +160,6 @@ clear	Kosongkan
 biometric_unlock	Buka kunci biometrik
 biometric_body	Masukkan kata laluan apl anda, kemudian sahkan dengan cap jari atau wajah. Kata laluan anda kekal disulitkan dalam Android Keystore; anda masih boleh membuka kunci dengan kata laluan pada bila-bila masa.
 enable	Dayakan
-loading_delivery_mailbox	Memuatkan peti mel penghantaran…
-extending_ttl	Melanjutkan TTL…
 changing_password	Menukar kata laluan…
 notify_new_message	Mesej baharu
 notify_voice_message	Mesej suara
@@ -301,19 +299,11 @@ msg_status_cleared	Status dikosongkan
 msg_status_saved	Status disimpan: {status}
 msg_display_name_cleared	Nama paparan dikosongkan
 msg_display_name_saved	Nama paparan disimpan — jemputan baharu akan menyertakannya
-msg_ttl_extended	TTL dilanjutkan
 msg_no_log_lines	Belum ada baris log.
-msg_delivery_mailbox	Peti mel penghantaran
-msg_delivery_connected	Bersambung: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kuota: {used} / {total} ({percent}%)
-msg_delivery_stored	Mesej disimpan: {count}
 msg_alternate_path	Menggunakan laluan alternatif untuk mencapai GhalBol.
 msg_no_network	Tiada rangkaian — mesej kekal dalam baris gilir sehingga peranti dalam talian.
 msg_network_blocked_locally	Rangkaian ini kelihatan disekat secara setempat (log masuk Wi‑Fi atau DNS). Mesej kekal dalam baris gilir.
 msg_hosts_blocked	Pelayan GhalBol kelihatan disekat pada rangkaian ini. Mencuba laluan alternatif jika Tor tersedia.
-msg_delivery_offline	Penghantaran di luar talian — mesej dalam baris gilir; penerima akan mendapatnya apabila peti mel boleh dicapai.
-msg_delivery_offline_error	Penghantaran di luar talian — mesej dalam baris gilir. {error}
 msg_queued_until_online	Dalam baris gilir sehingga dalam talian
 msg_banner_incoming	Panggilan masuk · {name}
 msg_banner_calling	Memanggil {name}…

@@ -33,6 +33,8 @@ remove	Alisin
 rename	Palitan ang pangalan
 remove_contact	Alisin ang contact
 remove_contact_body	Mawawala na si {name} sa iyong mga contact. Mananatili ang mga mensahe sa device na ito.
+block_body	Hindi ka na mapapadalhan ng mensahe o matatawagan ni {name}.
+messages_waiting	Mga mensaheng hindi pa naihahatid: {n}
 share	Ibahagi ang imbitasyon
 paste	I-paste ang link ng imbitasyon
 paste_body	Mag-paste ng link na ghalbol:// o https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Tanggihan
 flip_camera	Ibaligtad ang camera
 camera_on	Bukas ang camera
 camera_off	Sarado ang camera
-delivery	Storage ng delivery
 log	Log ng app
 key	Pribadong key
 key_body	Ilagay ang password ng app sa ibaba, saka ipakita ang key. Gawin lang ito sa pribadong lugar.
@@ -142,7 +143,6 @@ enable_biometric_unlock	I-on ang biometric unlock
 disable_biometric_unlock	I-off ang biometric unlock
 secret_help	Kailangan ang password ng app para makita ang lihim na ito. Itabi ang mga backup kasama ng iyong password.
 nav_language	Wika — wikang ipinapakita ng app na ito
-nav_delivery	Storage ng delivery
 nav_log	Log ng app — diagnostics ng session
 nav_about	Availability at Tungkol
 language_body	Piliin ang wika ng app na ito. Kailangan ng mga katutubong pangalan ang mga kasamang font ng sulat.
@@ -160,8 +160,6 @@ clear	I-clear
 biometric_unlock	Pag-unlock gamit ang biometrics
 biometric_body	Ilagay ang password ng app, saka kumpirmahin gamit ang fingerprint o mukha. Nananatiling naka-encrypt ang password mo sa Android Keystore; puwede ka pa ring mag-unlock gamit ang password anumang oras.
 enable	I-on
-loading_delivery_mailbox	Nilo-load ang mailbox ng delivery…
-extending_ttl	Pinahahaba ang TTL…
 changing_password	Pinapalitan ang password…
 notify_new_message	Bagong mensahe
 notify_voice_message	Mensaheng boses
@@ -301,19 +299,11 @@ msg_status_cleared	Na-clear ang status
 msg_status_saved	Na-save ang status: {status}
 msg_display_name_cleared	Na-clear ang pangalang ipinapakita
 msg_display_name_saved	Na-save ang pangalang ipinapakita — kasama na ito sa mga bagong imbitasyon
-msg_ttl_extended	Napahaba ang TTL
 msg_no_log_lines	Wala pang linya ng log.
-msg_delivery_mailbox	Mailbox ng delivery
-msg_delivery_connected	Nakakonekta: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kota: {used} / {total} ({percent}%)
-msg_delivery_stored	Mga nakatabing mensahe: {count}
 msg_alternate_path	Gumagamit ng ibang daan para maabot ang GhalBol.
 msg_no_network	Walang network — nakapila ang mga mensahe hanggang mag-online ang device.
 msg_network_blocked_locally	Mukhang naka-block ang network na ito sa lokal (Wi‑Fi login o DNS). Nakapila ang mga mensahe.
 msg_hosts_blocked	Mukhang naka-block ang mga server ng GhalBol sa network na ito. Susubok ng ibang daan kung available ang Tor.
-msg_delivery_offline	Offline ang delivery — nakapila ang mensahe; matatanggap ito ng kausap mo kapag naabot na ang mailbox.
-msg_delivery_offline_error	Offline ang delivery — nakapila ang mensahe. {error}
 msg_queued_until_online	Nakapila hanggang mag-online
 msg_banner_incoming	Papasok na tawag · {name}
 msg_banner_calling	Tinatawagan si {name}…

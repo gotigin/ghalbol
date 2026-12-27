@@ -37,6 +37,8 @@ remove	ꯂꯧꯊꯣꯛꯎ
 rename	ꯃꯃꯤꯡ ꯍꯣꯡꯗꯣꯛꯎ
 remove_contact	ꯀꯟꯇꯦꯛ ꯂꯧꯊꯣꯛꯎ
 remove_contact_body	{name} ꯅꯍꯥꯛꯀꯤ ꯀꯟꯇꯦꯛꯇ ꯂꯩꯔꯔꯣꯏ꯫ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯂꯩꯒꯅꯤ꯫
+block_body	{name}ꯅ ꯍꯧꯖꯤꯛꯇꯒꯤ ꯅꯍꯥꯛꯄꯨ ꯃꯦꯁꯦꯖ ꯊꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯀꯣꯜ ꯇꯧꯕ ꯉꯝꯂꯔꯣꯏ꯫
+messages_waiting	ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯌꯧꯗ꯭ꯔꯤꯕ ꯃꯦꯁꯦꯖ: {n}
 share	ꯏꯅꯚꯥꯏꯠ ꯁꯦꯌꯔ ꯇꯧ
 paste	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯄꯦꯁ꯭ꯠ ꯇꯧ
 paste_body	ghalbol:// ꯅꯠꯇ꯭ꯔꯒ https://ghalbol.com/connect/ ꯂꯤꯡꯛ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
@@ -48,7 +50,6 @@ decline	ꯌꯥꯗꯦ
 flip_camera	ꯀꯦꯃꯦꯔꯥ ꯍꯣꯡꯎ
 camera_on	ꯀꯦꯃꯦꯔꯥ ꯍꯥꯡꯗꯣꯛꯎ
 camera_off	ꯀꯦꯃꯦꯔꯥ ꯊꯤꯡꯎ
-delivery	ꯗꯦꯂꯤꯚꯔꯤ ꯊꯝꯐꯝ
 log	ꯑꯦꯞ ꯂꯣꯒ
 key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ
 key_body	ꯃꯈꯥꯗ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯀꯤ ꯎꯠꯎ꯫ ꯃꯁꯤ ꯑꯇꯣꯞꯄ ꯃꯤ ꯂꯩꯇꯕ ꯃꯐꯃꯗꯈꯛ ꯇꯧ꯫
@@ -154,7 +155,6 @@ enable_biometric_unlock	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ 
 disable_biometric_unlock	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯕꯟꯗ ꯇꯧ
 secret_help	ꯒꯨꯞꯇ ꯀꯤ ꯎꯅꯕ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯃꯊꯧ ꯇꯥꯏ꯫ ꯕꯦꯛꯑꯞꯁꯤꯡ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗꯒ ꯄꯨꯟꯅ ꯊꯝꯃꯨ꯫
 nav_language	ꯂꯣꯟ — ꯑꯦꯞ ꯑꯁꯤꯒꯤ ꯎꯠꯄ ꯂꯣꯟ
-nav_delivery	ꯗꯦꯂꯤꯚꯔꯤ ꯊꯝꯐꯝ
 nav_log	ꯑꯦꯞ ꯂꯣꯒ — ꯁꯦꯁꯟꯒꯤ ꯌꯦꯡꯁꯤꯟꯕ
 nav_about	ꯐꯪꯕ ꯑꯃꯁꯨꯡ ꯃꯔꯃꯗ
 language_body	ꯑꯦꯞ ꯑꯁꯤꯒꯤꯗꯃꯛ ꯂꯣꯟ ꯈꯅꯕꯤꯌꯨ꯫ ꯂꯣꯟ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯃꯁꯥꯒꯤ ꯃꯌꯦꯛꯇ ꯃꯃꯤꯡ ꯎꯠꯅꯕ ꯑꯦꯞꯇ ꯌꯥꯎꯔꯤꯕ ꯐꯣꯟꯠ ꯃꯊꯧ ꯇꯥꯏ꯫
@@ -172,8 +172,6 @@ clear	ꯁꯦꯡꯗꯣꯛꯎ
 biometric_unlock	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ
 biometric_body	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯈꯨꯠꯌꯦꯛ ꯅꯠꯇ꯭ꯔꯒ ꯃꯃꯥꯏꯅ ꯁꯣꯏꯗꯅ ꯇꯧ꯫ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ Android Keystore ꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯒ ꯂꯩ; ꯅꯍꯥꯛꯅ ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯒꯅꯤ꯫
 enable	ꯆꯂꯨ ꯇꯧ
-loading_delivery_mailbox	ꯗꯦꯂꯤꯚꯔꯤ ꯃꯦꯂꯕꯣꯛꯁ ꯂꯣꯗ ꯇꯧꯔꯤ…
-extending_ttl	TTL ꯁꯥꯡꯍꯜꯂꯤ…
 changing_password	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯤ…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	ꯁ꯭ꯇꯦꯇꯁ ꯂꯧꯊꯣꯛꯂꯦ
 msg_status_saved	ꯁ꯭ꯇꯦꯇꯁ ꯊꯃꯂꯦ: {status}
 msg_display_name_cleared	ꯎꯠꯄ ꯃꯃꯤꯡ ꯂꯧꯊꯣꯛꯂꯦ
 msg_display_name_saved	ꯎꯠꯄ ꯃꯃꯤꯡ ꯊꯃꯂꯦ — ꯑꯅꯧꯕ ꯏꯅꯚꯥꯏꯠꯁꯤꯡꯗ ꯌꯥꯎꯒꯅꯤ
-msg_ttl_extended	TTL ꯁꯥꯡꯍꯜꯂꯦ
 msg_no_log_lines	ꯂꯣꯒ ꯑꯃꯠꯇ ꯂꯩꯗ꯭ꯔꯤ꯫
-msg_delivery_mailbox	ꯗꯦꯂꯤꯚꯔꯤ ꯃꯦꯂꯕꯣꯛꯁ
-msg_delivery_connected	ꯀꯅꯦꯛꯇ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ꯃꯐꯝ: {used} / {total} ({percent}%)
-msg_delivery_stored	ꯊꯝꯂꯤꯕ ꯃꯦꯁꯦꯖ: {count}
 msg_alternate_path	GhalBol ꯗ ꯌꯧꯅꯕ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
 msg_no_network	ꯅꯦꯠꯋꯥꯔꯛ ꯂꯩꯇꯦ — ꯗꯤꯚꯥꯏꯁ ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ꯫
 msg_network_blocked_locally	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤ ꯃꯐꯝ ꯑꯁꯤꯗꯃꯛ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ (Wi‑Fi ꯂꯣꯒꯏꯟ ꯅꯠꯇ꯭ꯔꯒ DNS)꯫ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ꯫
 msg_hosts_blocked	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤꯗ GhalBol ꯍꯣꯁ꯭ꯠꯁꯤꯡ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ꯫ Tor ꯂꯩꯔꯕꯗꯤ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯍꯣꯠꯅꯒꯅꯤ꯫
-msg_delivery_offline	ꯗꯦꯂꯤꯚꯔꯤ ꯑꯣꯐꯂꯥꯏꯟ — ꯃꯦꯁꯦꯖ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯦ; ꯃꯦꯂꯕꯣꯛꯁꯇ ꯌꯧꯕ ꯌꯥꯔꯀꯄꯥ ꯃꯇꯃꯗ ꯑꯇꯣꯞꯄ ꯃꯤꯅ ꯐꯪꯒꯅꯤ꯫
-msg_delivery_offline_error	ꯗꯦꯂꯤꯚꯔꯤ ꯑꯣꯐꯂꯥꯏꯟ — ꯃꯦꯁꯦꯖ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯦ꯫ {error}
 msg_queued_until_online	ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯤ
 msg_banner_incoming	ꯂꯥꯛꯂꯤꯕ ꯀꯣꯜ · {name}
 msg_banner_calling	{name} ꯕꯨ ꯀꯣꯜ ꯇꯧꯔꯤ…

@@ -37,6 +37,8 @@ remove	ඉවත් කරන්න
 rename	නම වෙනස් කරන්න
 remove_contact	සම්බන්ධතාව ඉවත් කරන්න
 remove_contact_body	{name} තවදුරටත් ඔබේ සම්බන්ධතාවල නොසිටී. පණිවිඩ මෙම උපාංගයේ පවතී.
+block_body	{name} හට තවදුරටත් ඔබට පණිවිඩ යැවීමට හෝ ඇමතුම් ගැනීමට නොහැක.
+messages_waiting	තවම නොලැබුණු පණිවිඩ: {n}
 share	ආරාධනාව බෙදාගන්න
 paste	ආරාධනා සබැඳිය අලවන්න
 paste_body	ghalbol:// හෝ https://ghalbol.com/connect/ සබැඳියක් අලවන්න.
@@ -48,7 +50,6 @@ decline	ප්‍රතික්ෂේප කරන්න
 flip_camera	කැමරාව මාරු කරන්න
 camera_on	කැමරාව ක්‍රියාත්මකයි
 camera_off	කැමරාව අක්‍රියයි
-delivery	බෙදාහැරීමේ ගබඩාව
 log	යෙදුම් ලොගය
 key	පෞද්ගලික යතුර
 key_body	පහතින් ඔබේ යෙදුම් මුරපදය ඇතුළත් කර, පසුව යතුර පෙන්වන්න. මෙය කරන්න පෞද්ගලික ස්ථානයක පමණි.
@@ -154,7 +155,6 @@ enable_biometric_unlock	ජෛවමිතික අගුළු හැරීම
 disable_biometric_unlock	ජෛවමිතික අගුළු හැරීම අක්‍රිය කරන්න
 secret_help	රහස බැලීමට යෙදුම් මුරපදය අවශ්‍යයි. උපස්ථ ඔබේ මුරපදය සමඟ තබා ගන්න.
 nav_language	භාෂාව — මෙම යෙදුමේ පෙන්වන භාෂාව
-nav_delivery	බෙදාහැරීමේ ගබඩාව
 nav_log	යෙදුම් ලොගය — සැසි දෝෂ නිර්ණය
 nav_about	ලබාගත හැකි බව සහ පිළිබඳව
 language_body	මෙම යෙදුම සඳහා භාෂාව තෝරන්න. ස්වදේශීය නම් සඳහා යෙදුම සමඟ එන අකුරු අවශ්‍යයි.
@@ -172,8 +172,6 @@ clear	හිස් කරන්න
 biometric_unlock	ජෛවමිතික අගුළු හැරීම
 biometric_body	ඔබේ යෙදුම් මුරපදය ඇතුළත් කර, ඇඟිලි සලකුණ හෝ මුහුණ මගින් තහවුරු කරන්න. ඔබේ මුරපදය Android Keystore තුළ සංකේතනය වී පවතී; ඕනෑම වේලාවක මුරපදයෙන්ද අගුළු හැරිය හැක.
 enable	සක්‍රිය කරන්න
-loading_delivery_mailbox	බෙදාහැරීමේ තැපැල් පෙට්ටිය පූරණය වෙමින්…
-extending_ttl	TTL දීර්ඝ කරමින්…
 changing_password	මුරපදය වෙනස් කරමින්…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	තත්ත්වය ඉවත් කළා
 msg_status_saved	තත්ත්වය සුරැකිණි: {status}
 msg_display_name_cleared	පෙන්වන නම ඉවත් කළා
 msg_display_name_saved	පෙන්වන නම සුරැකිණි — නව ආරාධනාවල එය ඇතුළත් වේ
-msg_ttl_extended	TTL දීර්ඝ කළා
 msg_no_log_lines	තවම ලොග් පේළි නැත.
-msg_delivery_mailbox	බෙදාහැරීමේ තැපැල් පෙට්ටිය
-msg_delivery_connected	සම්බන්ධයි: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	කෝටාව: {used} / {total} ({percent}%)
-msg_delivery_stored	ගබඩා කළ පණිවිඩ: {count}
 msg_alternate_path	GhalBol වෙත ළඟා වීමට විකල්ප මාර්ගයක් භාවිත කරමින්.
 msg_no_network	ජාලයක් නැත — උපාංගය සබැඳි වන තුරු පණිවිඩ පෝලිමේ රැඳේ.
 msg_network_blocked_locally	මෙම ජාලය දේශීයව අවහිර වී ඇති බව පෙනේ (Wi‑Fi පිවිසුම හෝ DNS). පණිවිඩ පෝලිමේ රැඳේ.
 msg_hosts_blocked	මෙම ජාලයේ GhalBol සේවාදායක අවහිර වී ඇති බව පෙනේ. Tor ලබාගත හැකි නම් විකල්ප මාර්ගයක් උත්සාහ කරමින්.
-msg_delivery_offline	බෙදාහැරීම නොබැඳි — පණිවිඩය පෝලිමේ ඇත; තැපැල් පෙට්ටියට ළඟා විය හැකි වූ විට ලබන්නාට එය ලැබේ.
-msg_delivery_offline_error	බෙදාහැරීම නොබැඳි — පණිවිඩය පෝලිමේ ඇත. {error}
 msg_queued_until_online	සබැඳි වන තුරු පෝලිමේ
 msg_banner_incoming	ලැබෙන ඇමතුම · {name}
 msg_banner_calling	{name} අමතමින්…

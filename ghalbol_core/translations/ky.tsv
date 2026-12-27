@@ -33,6 +33,8 @@ remove	Өчүрүү
 rename	Атын өзгөртүү
 remove_contact	Байланышты өчүрүү
 remove_contact_body	{name} мындан ары байланыштарыңызда болбойт. Билдирүүлөр ушул түзмөктө калат.
+block_body	{name} мындан ары сизге жаза да, чала да албайт.
+messages_waiting	Али жеткирилбеген билдирүүлөр: {n}
 share	Чакырууну бөлүшүү
 paste	Чакыруу шилтемесин коюу
 paste_body	ghalbol:// же https://ghalbol.com/connect/ шилтемесин коюңуз.
@@ -44,7 +46,6 @@ decline	Четке кагуу
 flip_camera	Камераны которуу
 camera_on	Камера күйүк
 camera_off	Камера өчүк
-delivery	Жеткирүү сактагычы
 log	Колдонмо журналы
 key	Купуя ачкыч
 key_body	Төмөнгө колдонмонун сырсөзүн жазып, анан ачкычты көрсөтүңүз. Муну жалгыз жерде гана жасаңыз.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Биометриялык ачууну күйгүзүү
 disable_biometric_unlock	Биометриялык ачууну өчүрүү
 secret_help	Жашыруун ачкычты көрүү үчүн колдонмо сырсөзү керек. Камдык көчүрмөлөрдү сырсөзүңүз менен бирге сактаңыз.
 nav_language	Тил — колдонмонун интерфейс тили
-nav_delivery	Жеткирүү сактагычы
 nav_log	Колдонмо журналы — сеанс диагностикасы
 nav_about	Абал жана колдонмо тууралуу
 language_body	Бул колдонмонун тилин тандаңыз. Тилдердин өз аттарын көрсөтүү үчүн камтылган ариптер керек.
@@ -160,8 +160,6 @@ clear	Тазалоо
 biometric_unlock	Биометриялык ачуу
 biometric_body	Колдонмо сырсөзүн жазып, анан манжа изи же жүз менен ырастаңыз. Сырсөзүңүз Android Keystore ичинде шифрленген бойдон калат; каалаган убакта сырсөз менен да ача аласыз.
 enable	Күйгүзүү
-loading_delivery_mailbox	Жеткирүү кутусу жүктөлүүдө…
-extending_ttl	TTL узартылууда…
 changing_password	Сырсөз өзгөртүлүүдө…
 notify_new_message	Жаңы билдирүү
 notify_voice_message	Үн билдирүү
@@ -301,19 +299,11 @@ msg_status_cleared	Абал тазаланды
 msg_status_saved	Абал сакталды: {status}
 msg_display_name_cleared	Көрсөтүлүүчү ат тазаланды
 msg_display_name_saved	Көрсөтүлүүчү ат сакталды — жаңы чакырууларда ал болот
-msg_ttl_extended	TTL узартылды
 msg_no_log_lines	Журналда азырынча жазуулар жок.
-msg_delivery_mailbox	Жеткирүү кутусу
-msg_delivery_connected	Туташкан: {connected}
-msg_delivery_url	Дарек: {url}
-msg_delivery_quota	Квота: {used} / {total} ({percent}%)
-msg_delivery_stored	Сакталган билдирүүлөр: {count}
 msg_alternate_path	GhalBol тармагына жетүү үчүн башка жол колдонулууда.
 msg_no_network	Тармак жок — түзмөк тармакка туташканча билдирүүлөр кезекте турат.
 msg_network_blocked_locally	Бул тармак жергиликтүү бөгөттөлгөн окшойт (Wi‑Fi кирүү барагы же DNS). Билдирүүлөр кезекте турат.
 msg_hosts_blocked	Бул тармакта GhalBol серверлери бөгөттөлгөн окшойт. Tor жеткиликтүү болсо, башка жол сыналууда.
-msg_delivery_offline	Жеткирүү кызматы жеткиликсиз — билдирүү кезекте; кутуга жетүү мүмкүн болгондо алуучу аны алат.
-msg_delivery_offline_error	Жеткирүү кызматы жеткиликсиз — билдирүү кезекте. {error}
 msg_queued_until_online	Тармак пайда болгончо кезекте
 msg_banner_incoming	Кирүүчү чалуу · {name}
 msg_banner_calling	Чалынууда: {name}…

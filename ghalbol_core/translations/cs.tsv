@@ -37,6 +37,8 @@ remove	Odebrat
 rename	Přejmenovat
 remove_contact	Odebrat kontakt
 remove_contact_body	{name} už nebude ve vašich kontaktech. Zprávy zůstanou v tomto zařízení.
+block_body	{name} vám už nebude moci psát ani volat.
+messages_waiting	Dosud nedoručené zprávy: {n}
 share	Sdílet pozvánku
 paste	Vložit odkaz na pozvánku
 paste_body	Vložte odkaz ghalbol:// nebo https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Odmítnout
 flip_camera	Otočit kameru
 camera_on	Zapnout kameru
 camera_off	Vypnout kameru
-delivery	Schránka doručování
 log	Protokol aplikace
 key	Soukromý klíč
 key_body	Níže zadejte heslo aplikace a pak zobrazte klíč. Dělejte to jen v soukromí.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Zapnout biometrické odemykání
 disable_biometric_unlock	Vypnout biometrické odemykání
 secret_help	K zobrazení tajného klíče je potřeba heslo aplikace. Zálohy uchovávejte spolu s heslem.
 nav_language	Jazyk — jazyk zobrazení této aplikace
-nav_delivery	Schránka doručování
 nav_log	Protokol aplikace — diagnostika relace
 nav_about	Dostupnost a o aplikaci
 language_body	Vyberte jazyk této aplikace. Názvy v původních jazycích potřebují přibalená písma.
@@ -172,8 +172,6 @@ clear	Vymazat
 biometric_unlock	Biometrické odemykání
 biometric_body	Zadejte heslo aplikace a potvrďte otiskem prstu nebo obličejem. Heslo zůstává zašifrované v Android Keystore; heslem můžete odemknout kdykoli.
 enable	Zapnout
-loading_delivery_mailbox	Načítání schránky doručování…
-extending_ttl	Prodlužování TTL…
 changing_password	Měnění hesla…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Stav vymazán
 msg_status_saved	Stav uložen: {status}
 msg_display_name_cleared	Zobrazované jméno vymazáno
 msg_display_name_saved	Zobrazované jméno uloženo — nové pozvánky ho budou obsahovat
-msg_ttl_extended	TTL prodlouženo
 msg_no_log_lines	Zatím žádné záznamy v protokolu.
-msg_delivery_mailbox	Schránka doručování
-msg_delivery_connected	Připojeno: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvóta: {used} / {total} ({percent} %)
-msg_delivery_stored	Uložené zprávy: {count}
 msg_alternate_path	Ke GhalBol se připojujeme jinou cestou.
 msg_no_network	Žádná síť — zprávy čekají ve frontě, dokud zařízení nebude online.
 msg_network_blocked_locally	Tato síť vypadá lokálně blokovaná (přihlášení k Wi‑Fi nebo DNS). Zprávy čekají ve frontě.
 msg_hosts_blocked	Servery GhalBol vypadají v této síti blokované. Zkoušíme jinou cestu, pokud je k dispozici Tor.
-msg_delivery_offline	Doručování je offline — zpráva čeká ve frontě; příjemce ji dostane, až bude schránka dostupná.
-msg_delivery_offline_error	Doručování je offline — zpráva čeká ve frontě. {error}
 msg_queued_until_online	Ve frontě do připojení
 msg_banner_incoming	Příchozí hovor · {name}
 msg_banner_calling	Volání: {name}…

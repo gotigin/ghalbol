@@ -281,6 +281,9 @@ impl App {
         }
         self.show_call_layer(cx, screen == "call");
         self.show_files_to_send(cx, screen);
+        if screen != "hub" {
+            self.leave_search_field(cx);
+        }
         if screen == "hub" {
             self.leave_secret_fields(cx);
             self.set_hub_tab(cx, self.hub_tab);
@@ -318,6 +321,7 @@ impl App {
         }
         self.hub_tab = tab;
         if tab != 0 {
+            self.leave_search_field(cx);
             self.narrow_show_room = false;
             if !self.shell_split {
                 host::set_open_room(None);
@@ -478,6 +482,10 @@ impl App {
         if self.only_chat && self.ui_locked {
             clear_exit_back_arm();
             self.back_to_only_chat(cx);
+            return true;
+        }
+        if self.clear_search(cx) {
+            clear_exit_back_arm();
             return true;
         }
         // Back never opens a locked app: there it only leaves the app.
@@ -1364,6 +1372,7 @@ impl App {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
+        self.contact_rows = None;
         self.search.clear();
         self.forget_search();
         script_eval!(cx, {
@@ -1373,6 +1382,8 @@ impl App {
             mod.state.sheet_title = ""
             mod.state.sheet_body = ""
             mod.state.people = []
+            mod.state.contacts = []
+            ui.contacts_list.render()
             ui.roster_list.render()
             ui.chat_log.render()
             ui.sheet_copy.render()
@@ -1432,6 +1443,7 @@ impl App {
         self.drafts.clear();
         self.drafts_saved.clear();
         self.filter = Default::default();
+        self.contact_rows = None;
         self.search.clear();
         self.forget_search();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
@@ -1502,11 +1514,12 @@ impl App {
         let title = i18n::shown(title);
         let body = i18n::shown(&body);
         let action = action.to_string();
+        let stop = action.clone();
         let show_invite = page == "invite";
         let show_scan = page == "scan";
         let show_paste = matches!(
             page,
-            "join" | "key" | "password" | "invite" | "delivery" | "biometric"
+            "join" | "key" | "password" | "invite" | "biometric"
         );
         let show_pk = page == "password";
         let show_alias = matches!(page, "about" | "password" | "rename");
@@ -1520,6 +1533,7 @@ impl App {
             mod.state.people = []
             mod.state.people_action = ""
             ui.sheet_action.set_text(#(action))
+            ui.sheet_stop.set_text(#(stop))
             ui.status_row.set_visible(false)
             ui.invite_frame.set_visible(#(show_invite))
             ui.scan_frame.set_visible(#(show_scan))
@@ -1694,28 +1708,18 @@ impl App {
                 let started = self.start_qr_scan();
                 self.show_scan(cx, started);
             }
-            "contacts" | "blocked" => self.show_people(cx, page),
+            "blocked" => self.show_blocked(cx),
             "delivery" => {
-                let body = if crate::bg_jobs::delivery_busy() {
-                    i18n::tr("loading_delivery_mailbox")
-                } else {
-                    let _ = crate::bg_jobs::start_delivery_summary();
-                    i18n::tr("loading_delivery_mailbox")
-                };
-                self.show_sheet(
-                    cx,
-                    page,
-                    &i18n::phrase(&lang, "delivery"),
-                    body,
-                    &i18n::phrase(&lang, "refresh"),
-                );
-                // Paste a message_id then Save to extend TTL (to 30 days) while still queued.
+                // The number of waiting messages comes a moment later: `take_job_results`.
+                crate::bg_jobs::start_delivery_state(self.namespace.clone());
+                let body = delivery_text(host::delivery_connected(), None);
+                self.show_sheet(cx, page, &i18n::tr("delivery_short"), body, &i18n::tr("refresh"));
             }
             "log" => {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));
             }
             "report" | "problem" => self.show_mail_sheet(cx, page),
-            "rename" | "remove_contact" => self.show_contact_sheet(cx, page),
+            "rename" | "remove_contact" | "block" => self.show_contact_sheet(cx, page),
             "old_ask" | "old_send" => self.show_old_messages_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,

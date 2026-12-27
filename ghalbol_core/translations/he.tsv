@@ -37,6 +37,8 @@ remove	הסר
 rename	שנה שם
 remove_contact	הסר איש קשר
 remove_contact_body	{name} לא יופיע עוד באנשי הקשר שלך. ההודעות נשארות במכשיר הזה.
+block_body	{name} לא יוכל יותר לשלוח לך הודעות או להתקשר אליך.
+messages_waiting	הודעות שעדיין לא נמסרו: {n}
 share	שיתוף ההזמנה
 paste	הדבקת קישור הזמנה
 paste_body	הדביקו קישור ghalbol:// או https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	דחה
 flip_camera	החלפת מצלמה
 camera_on	הפעלת מצלמה
 camera_off	כיבוי מצלמה
-delivery	אחסון מסירה
 log	יומן האפליקציה
 key	מפתח פרטי
 key_body	הזינו את סיסמת האפליקציה למטה, ואז הציגו את המפתח. עשו זאת רק במקום פרטי.
@@ -154,7 +155,6 @@ enable_biometric_unlock	הפעלת פתיחה ביומטרית
 disable_biometric_unlock	השבתת פתיחה ביומטרית
 secret_help	נדרשת סיסמת האפליקציה כדי לראות את המפתח הסודי. שמרו את הגיבויים יחד עם הסיסמה.
 nav_language	שפה — שפת התצוגה של האפליקציה
-nav_delivery	אחסון מסירה
 nav_log	יומן האפליקציה — אבחון ההפעלה הנוכחית
 nav_about	זמינות ואודות
 language_body	בחרו את השפה של האפליקציה. שמות השפות בכתב המקורי דורשים את הגופנים המצורפים.
@@ -172,8 +172,6 @@ clear	נקה
 biometric_unlock	פתיחה ביומטרית
 biometric_body	הזינו את סיסמת האפליקציה, ואז אשרו בטביעת אצבע או בזיהוי פנים. הסיסמה נשמרת מוצפנת ב‑Android Keystore; תמיד אפשר לפתוח גם עם הסיסמה.
 enable	הפעל
-loading_delivery_mailbox	טוען את תיבת המסירה…
-extending_ttl	מאריך את זמן השמירה (TTL)…
 changing_password	משנה סיסמה…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	הסטטוס נוקה
 msg_status_saved	הסטטוס נשמר: {status}
 msg_display_name_cleared	שם התצוגה נוקה
 msg_display_name_saved	שם התצוגה נשמר — הזמנות חדשות כוללות אותו
-msg_ttl_extended	זמן השמירה (TTL) הוארך
 msg_no_log_lines	עדיין אין שורות ביומן.
-msg_delivery_mailbox	תיבת מסירה
-msg_delivery_connected	מחובר: {connected}
-msg_delivery_url	כתובת: {url}
-msg_delivery_quota	מכסה: {used} / {total} ({percent}%)
-msg_delivery_stored	הודעות שמורות: {count}
 msg_alternate_path	משתמש בנתיב חלופי כדי להגיע ל‑GhalBol.
 msg_no_network	אין רשת — ההודעות ממתינות בתור עד שהמכשיר יתחבר.
 msg_network_blocked_locally	נראה שהרשת הזו חסומה מקומית (התחברות ל‑Wi‑Fi או DNS). ההודעות ממתינות בתור.
 msg_hosts_blocked	נראה שהשרתים של GhalBol חסומים ברשת הזו. מנסה נתיב חלופי אם Tor זמין.
-msg_delivery_offline	המסירה לא מקוונת — ההודעה בתור; הצד השני יקבל אותה כשתיבת המסירה תהיה זמינה.
-msg_delivery_offline_error	המסירה לא מקוונת — ההודעה בתור. {error}
 msg_queued_until_online	בתור עד לחיבור
 msg_banner_incoming	שיחה נכנסת · {name}
 msg_banner_calling	מתקשר אל {name}…

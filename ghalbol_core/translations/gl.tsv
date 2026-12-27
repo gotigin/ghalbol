@@ -37,6 +37,8 @@ remove	Quitar
 rename	Cambiar o nome
 remove_contact	Quitar contacto
 remove_contact_body	{name} xa non estará nos teus contactos. As mensaxes quedan neste dispositivo.
+block_body	{name} xa non poderá enviarche mensaxes nin chamarte.
+messages_waiting	Mensaxes aínda sen entregar: {n}
 share	Compartir convite
 paste	Pegar ligazón de convite
 paste_body	Pega unha ligazón ghalbol:// ou https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Rexeitar
 flip_camera	Xirar cámara
 camera_on	Cámara acesa
 camera_off	Cámara apagada
-delivery	Almacenamento de entrega
 log	Rexistro da app
 key	Chave privada
 key_body	Escribe abaixo o contrasinal da app e despois mostra a chave. Faino só nun lugar privado.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Activar desbloqueo biométrico
 disable_biometric_unlock	Desactivar desbloqueo biométrico
 secret_help	Precísase o contrasinal da app para ver o segredo. Garda as copias xunto co contrasinal.
 nav_language	Idioma — idioma de visualización desta app
-nav_delivery	Almacenamento de entrega
 nav_log	Rexistro da app — diagnóstico da sesión
 nav_about	Dispoñibilidade e Acerca de
 language_body	Escolle o idioma desta app. Os nomes nativos precisan as fontes de escritura incluídas.
@@ -172,8 +172,6 @@ clear	Borrar
 biometric_unlock	Desbloqueo biométrico
 biometric_body	Escribe o contrasinal da app e confirma coa pegada dixital ou a cara. O teu contrasinal queda cifrado en Android Keystore; podes desbloquear co contrasinal cando queiras.
 enable	Activar
-loading_delivery_mailbox	Cargando a caixa de entrega…
-extending_ttl	Ampliando o TTL…
 changing_password	Cambiando o contrasinal…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Estado borrado
 msg_status_saved	Estado gardado: {status}
 msg_display_name_cleared	Nome visible borrado
 msg_display_name_saved	Nome visible gardado — os convites novos inclúeno
-msg_ttl_extended	TTL ampliado
 msg_no_log_lines	Aínda non hai liñas no rexistro.
-msg_delivery_mailbox	Caixa de entrega
-msg_delivery_connected	Conectado: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Cota: {used} / {total} ({percent} %)
-msg_delivery_stored	Mensaxes gardadas: {count}
 msg_alternate_path	Usando un camiño alternativo para chegar a GhalBol.
 msg_no_network	Sen rede — as mensaxes quedan en cola ata que o dispositivo estea en liña.
 msg_network_blocked_locally	Esta rede parece bloqueada localmente (inicio de sesión da Wi‑Fi ou DNS). As mensaxes quedan en cola.
 msg_hosts_blocked	Os servidores de GhalBol parecen bloqueados nesta rede. Probando un camiño alternativo se Tor está dispoñible.
-msg_delivery_offline	Entrega sen conexión — mensaxe en cola; a outra persoa recibiraa cando a caixa estea accesible.
-msg_delivery_offline_error	Entrega sen conexión — mensaxe en cola. {error}
 msg_queued_until_online	En cola ata estar en liña
 msg_banner_incoming	Chamada entrante · {name}
 msg_banner_calling	Chamando a {name}…

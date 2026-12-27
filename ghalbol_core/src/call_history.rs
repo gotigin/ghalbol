@@ -61,7 +61,7 @@ fn outcome(facts: Option<CallFacts>, reason: &str, now_ms: i64) -> Outcome {
 fn summary_text(kind: &str, end: End) -> String {
     match end {
         End::Answered(ms) => format!("{kind} · {}", format_duration(ms)),
-        End::Missed => format!("Missed {kind}"),
+        End::Missed => format!("Missed {}", kind.to_lowercase()),
         End::NoAnswer => format!("{kind} · no answer"),
         End::Declined => format!("{kind} · declined"),
         End::Cancelled => format!("{kind} · cancelled"),
@@ -112,11 +112,11 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
     };
     let added = crate::dm_transcript_store::append_if_new(&ns, peer, line);
     // The same end can come twice, and a declined call is no news when the caller hangs up.
-    if end == End::Missed
-        && matches!(added, Ok(true))
-        && !crate::contacts_v1::is_shut_out(&ns, peer)
-    {
-        crate::message_notify::notify_missed_call(peer, kind == VIDEO_CALL);
+    if matches!(added, Ok(true)) && !crate::contacts_v1::is_shut_out(&ns, peer) {
+        crate::dm_event_handler::restore_preview(&ns, peer);
+        if end == End::Missed {
+            crate::message_notify::notify_missed_call(peer, kind == VIDEO_CALL);
+        }
     }
 }
 
@@ -182,11 +182,11 @@ mod tests {
         assert_eq!(line(caller, "remote_reject"), (true, "Voice call · declined".into()));
         assert_eq!(line(caller, "ui_hangup"), (true, "Voice call · cancelled".into()));
         let called = facts(false, None);
-        assert_eq!(line(called, "missed"), (false, "Missed Voice call".into()));
-        assert_eq!(line(called, "remote_hangup"), (false, "Missed Voice call".into()));
+        assert_eq!(line(called, "missed"), (false, "Missed voice call".into()));
+        assert_eq!(line(called, "remote_hangup"), (false, "Missed voice call".into()));
         assert_eq!(line(called, "rejected"), (false, "Voice call · declined".into()));
         // Nothing known of the call, for example after a restart.
-        assert_eq!(line(None, "remote_hangup"), (false, "Missed Voice call".into()));
+        assert_eq!(line(None, "remote_hangup"), (false, "Missed voice call".into()));
     }
 
     #[test]

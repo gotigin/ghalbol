@@ -33,6 +33,8 @@ remove	Elimina
 rename	Canvia el nom
 remove_contact	Elimina el contacte
 remove_contact_body	{name} ja no serà als teus contactes. Els missatges es queden en aquest dispositiu.
+block_body	{name} ja no et podrà enviar missatges ni trucar.
+messages_waiting	Missatges encara no lliurats: {n}
 share	Comparteix la invitació
 paste	Enganxa l'enllaç d'invitació
 paste_body	Enganxa un enllaç ghalbol:// o https://ghalbol.com/connect/.
@@ -44,7 +46,6 @@ decline	Rebutja
 flip_camera	Gira la càmera
 camera_on	Càmera activada
 camera_off	Càmera desactivada
-delivery	Emmagatzematge de lliurament
 log	Registre de l'aplicació
 key	Clau privada
 key_body	Introdueix la contrasenya de l'aplicació a sota i després mostra la clau. Fes-ho només en un lloc privat.
@@ -142,7 +143,6 @@ enable_biometric_unlock	Activa el desbloqueig biomètric
 disable_biometric_unlock	Desactiva el desbloqueig biomètric
 secret_help	Cal la contrasenya de l'aplicació per veure el secret. Guarda les còpies amb la contrasenya.
 nav_language	Idioma — idioma de l'aplicació
-nav_delivery	Emmagatzematge de lliurament
 nav_log	Registre de l'aplicació — diagnòstic de la sessió
 nav_about	Disponibilitat i Quant a
 language_body	Tria l'idioma d'aquesta aplicació. Els noms natius necessiten les fonts d'escriptura incloses.
@@ -160,8 +160,6 @@ clear	Esborra
 biometric_unlock	Desbloqueig biomètric
 biometric_body	Introdueix la contrasenya de l'aplicació i confirma amb l'empremta o la cara. La contrasenya es manté xifrada a Android Keystore; sempre pots desbloquejar amb la contrasenya.
 enable	Activa
-loading_delivery_mailbox	S'està carregant la bústia de lliurament…
-extending_ttl	S'està ampliant el TTL…
 changing_password	S'està canviant la contrasenya…
 notify_new_message	Missatge nou
 notify_voice_message	Missatge de veu
@@ -301,19 +299,11 @@ msg_status_cleared	S'ha esborrat l'estat
 msg_status_saved	S'ha desat l'estat: {status}
 msg_display_name_cleared	S'ha esborrat el nom visible
 msg_display_name_saved	S'ha desat el nom visible — les invitacions noves l'inclouran
-msg_ttl_extended	S'ha ampliat el TTL
 msg_no_log_lines	Encara no hi ha línies de registre.
-msg_delivery_mailbox	Bústia de lliurament
-msg_delivery_connected	Connectat: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Espai usat: {used} / {total} ({percent}%)
-msg_delivery_stored	Missatges desats: {count}
 msg_alternate_path	S'està fent servir un camí alternatiu per arribar a GhalBol.
 msg_no_network	Sense xarxa — els missatges queden a la cua fins que el dispositiu estigui en línia.
 msg_network_blocked_locally	Sembla que aquesta xarxa està bloquejada localment (inici de sessió de la Wi‑Fi o DNS). Els missatges queden a la cua.
 msg_hosts_blocked	Sembla que els servidors de GhalBol estan bloquejats en aquesta xarxa. S'intentarà un camí alternatiu si Tor està disponible.
-msg_delivery_offline	Lliurament fora de línia — missatge a la cua; el destinatari el rebrà quan la bústia estigui accessible.
-msg_delivery_offline_error	Lliurament fora de línia — missatge a la cua. {error}
 msg_queued_until_online	A la cua fins que hi hagi connexió
 msg_banner_incoming	Trucada entrant · {name}
 msg_banner_calling	S'està trucant a {name}…

@@ -37,6 +37,8 @@ remove	移除
 rename	重命名
 remove_contact	移除联系人
 remove_contact_body	{name} 将不再出现在你的联系人中。消息会保留在这台设备上。
+block_body	{name} 将无法再给你发消息或打电话。
+messages_waiting	尚未送达的消息：{n}
 share	分享邀请
 paste	粘贴邀请链接
 paste_body	粘贴 ghalbol:// 或 https://ghalbol.com/connect/ 链接。
@@ -48,7 +50,6 @@ decline	拒绝
 flip_camera	切换摄像头
 camera_on	开启摄像头
 camera_off	关闭摄像头
-delivery	投递存储
 log	应用日志
 key	私钥
 key_body	请在下方输入应用密码，然后显示私钥。请只在无人旁观的地方操作。
@@ -154,7 +155,6 @@ enable_biometric_unlock	启用生物识别解锁
 disable_biometric_unlock	停用生物识别解锁
 secret_help	查看私钥需要应用密码。请将备份和密码一起保管好。
 nav_language	语言 — 此应用的显示语言
-nav_delivery	投递存储
 nav_log	应用日志 — 本次会话的诊断信息
 nav_about	在线状态与关于
 language_body	选择此应用的语言。各语言的本地名称需要内置的文字字体才能显示。
@@ -172,8 +172,6 @@ clear	清除
 biometric_unlock	生物识别解锁
 biometric_body	输入应用密码，然后用指纹或面容确认。你的密码会加密保存在 Android Keystore 中；你随时仍可使用密码解锁。
 enable	启用
-loading_delivery_mailbox	正在加载投递邮箱…
-extending_ttl	正在延长 TTL…
 changing_password	正在更改密码…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	已清除状态
 msg_status_saved	已保存状态：{status}
 msg_display_name_cleared	已清除显示名称
 msg_display_name_saved	已保存显示名称 — 新的邀请将包含此名称
-msg_ttl_extended	已延长 TTL
 msg_no_log_lines	还没有日志。
-msg_delivery_mailbox	投递邮箱
-msg_delivery_connected	已连接：{connected}
-msg_delivery_url	网址：{url}
-msg_delivery_quota	配额：{used} / {total}（{percent}%）
-msg_delivery_stored	已存储的消息：{count}
 msg_alternate_path	正在使用备用线路连接 GhalBol。
 msg_no_network	没有网络 — 消息会排队，直到设备联网。
 msg_network_blocked_locally	此网络似乎在本地受到限制（Wi‑Fi 登录或 DNS）。消息会继续排队。
 msg_hosts_blocked	GhalBol 的服务器在此网络上似乎被屏蔽。如果 Tor 可用，将尝试备用线路。
-msg_delivery_offline	投递服务离线 — 消息已排队；投递邮箱恢复后对方会收到。
-msg_delivery_offline_error	投递服务离线 — 消息已排队。{error}
 msg_queued_until_online	排队中，联网后发送
 msg_banner_incoming	来电 · {name}
 msg_banner_calling	正在呼叫 {name}…

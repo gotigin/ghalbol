@@ -37,6 +37,8 @@ remove	Paih
 rename	A hming thlak
 remove_contact	Contact paih
 remove_contact_body	{name} chu i contact-ah a awm tawh lo ang. Message te chu he device-ah hian a awm reng ang.
+block_body	{name} chuan thuchah a thawn thei tawh lo ang che a, a call thei tawh lo ang che.
+messages_waiting	Thuchah la thleng lo: {n}
 share	Sawmna sem
 paste	Sawmna link dah rawh
 paste_body	ghalbol:// emaw https://ghalbol.com/connect/ link dah rawh.
@@ -48,7 +50,6 @@ decline	Hnar
 flip_camera	Camera thlak
 camera_on	Camera hawng
 camera_off	Camera khar
-delivery	Thlenna dahkhawm
 log	App log
 key	Private key
 key_body	A hnuaiah app password ziak la, chumi hnuah key en rawh. Mi dang awm lohnaah chauh ti rawh.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Biometric hawnna tih nung
 disable_biometric_unlock	Biometric hawnna tih thi
 secret_help	Thuruk en turin app password a ngai. Backup chu i password nen dah dun rawh.
 nav_language	Ṭawng — he app ṭawng lantir
-nav_delivery	Thlenna dahkhawm
 nav_log	App log — session chhinchhiahna
 nav_about	Awmna leh chungchang
 language_body	He app ṭawng tur thlang rawh. Ṭawng hming dik takte hi app-a font tel hmangin a lang.
@@ -172,8 +172,6 @@ clear	Thai fai
 biometric_unlock	Biometric hawnna
 biometric_body	I app password ziak la, kut zungchhuk emaw hmai hmangin nemnghet rawh. I password chu Android Keystore-ah encrypt in a awm; engtik lai pawhin i password hmangin i hawng thei tho.
 enable	Tih nung
-loading_delivery_mailbox	Thlenna mailbox load mek…
-extending_ttl	TTL tih sei mek…
 changing_password	Password thlak mek…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Status paih a ni
 msg_status_saved	Status dah tha a ni: {status}
 msg_display_name_cleared	Hming lantir paih a ni
 msg_display_name_saved	Hming lantir dah tha a ni — sawmna tharah a tel ang
-msg_ttl_extended	TTL tih sei a ni
 msg_no_log_lines	Log a la awm lo.
-msg_delivery_mailbox	Thlenna mailbox
-msg_delivery_connected	Inzawm: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Hmun: {used} / {total} ({percent}%)
-msg_delivery_stored	Thuchah dahkhawm: {count}
 msg_alternate_path	GhalBol thlen nan kawng dang hman mek.
 msg_no_network	Network a awm lo — device online a nih hma loh chu thuchah an nghak ang.
 msg_network_blocked_locally	He network hi hetah khap a ang (Wi‑Fi login emaw DNS). Thuchah an nghak ang.
 msg_hosts_blocked	He network-ah GhalBol host te khap an ang. Tor a awm chuan kawng dang hman tum a ni.
-msg_delivery_offline	Thlenna a offline — thuchah a nghak; mailbox thlen theih a nih hunah a lehlam mi'n a dawng ang.
-msg_delivery_offline_error	Thlenna a offline — thuchah a nghak. {error}
 msg_queued_until_online	Online a nih hma loh chu a nghak
 msg_banner_incoming	Call lo lut · {name}
 msg_banner_calling	{name} call mek…

@@ -52,18 +52,6 @@ pub fn upload_challenge_bytes(nonce: &[u8; 32], message_id: &str, recipient_wire
     .into_bytes())
 }
 
-pub fn extend_challenge_bytes(nonce: &[u8; 32], message_id: &str) -> Result<Vec<u8>, String> {
-    let mid = message_id.trim();
-    reject_challenge_field_empty("message_id", mid)?;
-    reject_challenge_field_too_long("message_id", mid, MAX_DELIVERY_MESSAGE_ID_BYTES)?;
-    Ok(format!(
-        "ghalbol:delivery:extend:v1\n{}\n{}",
-        hex::encode(nonce),
-        mid
-    )
-    .into_bytes())
-}
-
 pub fn sign_delivery_challenge(ident: &DecryptedIdentity, msg: &[u8]) -> Result<Vec<u8>, String> {
     match ident.algorithm() {
         IdentityAlgorithm::Secp256k1 => {
@@ -155,15 +143,12 @@ mod tests {
     }
 
     #[test]
-    fn upload_and_extend_challenges_include_fields() {
+    fn upload_challenge_includes_fields() {
         let nonce = [1u8; 32];
         let up = String::from_utf8(upload_challenge_bytes(&nonce, " mid ", "EEFF").unwrap()).unwrap();
         assert!(up.contains("ghalbol:delivery:upload:v1\n"));
         assert!(up.contains("\nmid\n"));
         assert!(up.ends_with("\neeff"));
-        let ex = String::from_utf8(extend_challenge_bytes(&nonce, " mid ").unwrap()).unwrap();
-        assert!(ex.contains("ghalbol:delivery:extend:v1\n"));
-        assert!(ex.ends_with("\nmid"));
     }
 
     #[test]
@@ -172,7 +157,6 @@ mod tests {
         let long_id = "x".repeat(MAX_DELIVERY_MESSAGE_ID_BYTES + 1);
         let long_wire = "w".repeat(MAX_DELIVERY_IDENTITY_WIRE_BYTES + 1);
         assert!(upload_challenge_bytes(&nonce, &long_id, "ok").is_err());
-        assert!(extend_challenge_bytes(&nonce, &long_id).is_err());
         assert!(session_challenge_bytes(&nonce, &long_wire).is_err());
     }
 
@@ -197,9 +181,9 @@ mod tests {
     #[test]
     fn verify_rejects_tampered_message() {
         let (_ks, id) = create_keystore_v1("pw", None).unwrap();
-        let msg = extend_challenge_bytes(&[2u8; 32], "ok").unwrap();
+        let msg = session_challenge_bytes(&[2u8; 32], "ok").unwrap();
         let sig = sign_delivery_challenge(&id, &msg).unwrap();
-        let bad = extend_challenge_bytes(&[2u8; 32], "nope").unwrap();
+        let bad = session_challenge_bytes(&[2u8; 32], "nope").unwrap();
         assert!(verify_delivery_signature(&id.identity_wire(), &bad, &sig).is_err());
     }
 
@@ -207,7 +191,6 @@ mod tests {
     fn challenge_bytes_reject_blank_fields_after_trim() {
         let nonce = [5u8; 32];
         assert!(upload_challenge_bytes(&nonce, "   ", "wire").is_err());
-        assert!(extend_challenge_bytes(&nonce, "  \t").is_err());
         assert!(session_challenge_bytes(&nonce, "  ").is_err());
         assert!(upload_challenge_bytes(&nonce, "ok", "  ").is_err());
     }

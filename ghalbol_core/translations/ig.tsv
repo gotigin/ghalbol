@@ -37,6 +37,8 @@ remove	Wepụ
 rename	Gbanwee aha
 remove_contact	Wepụ kọntaktị
 remove_contact_body	{name} agaghị anọkwa na kọntaktị gị. Ozi ndị ahụ ga-anọgide na ngwaọrụ a.
+block_body	{name} agaghịzi enwe ike izitere gị ozi ma ọ bụ kpọọ gị.
+messages_waiting	Ozi na-erubeghị: {n}
 share	Kesaa ọkpụkpọ
 paste	Mado njikọ ọkpụkpọ
 paste_body	Mado njikọ ghalbol:// ma ọ bụ https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Jụ
 flip_camera	Tụgharịa kamera
 camera_on	Kamera gbanyere
 camera_off	Kamera gbanyụrụ
-delivery	Nchekwa nnyefe
 log	Ndekọ ngwa
 key	Igodo nzuzo
 key_body	Tinye okwuntughe ngwa gị n'okpuru, wee gosi igodo. Mee nke a naanị n'ebe nzuzo.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Gbanye mkpọghe biometrik
 disable_biometric_unlock	Gbanyụọ mkpọghe biometrik
 secret_help	A chọrọ okwuntughe ngwa iji hụ ihe nzuzo ahụ. Debe ndabere na okwuntughe gị ọnụ.
 nav_language	Asụsụ — asụsụ ngosi maka ngwa a
-nav_delivery	Nchekwa nnyefe
 nav_log	Ndekọ ngwa — nchọpụta nsogbu nke oge a
 nav_about	Ọnọdụ na Maka
 language_body	Họrọ asụsụ maka ngwa a. Aha obodo chọrọ mkpụrụedemede ndị etinyere n'ime ngwa.
@@ -172,8 +172,6 @@ clear	Hichapụ
 biometric_unlock	Mkpọghe biometrik
 biometric_body	Tinye okwuntughe ngwa gị, wee kwado site na mkpịsị aka ma ọ bụ ihu. Okwuntughe gị na-anọgide na-ezoro ezo na Android Keystore; ị ka nwere ike iji okwuntughe gị kpọghee mgbe ọ bụla.
 enable	Gbanye
-loading_delivery_mailbox	Na-ebuli igbe ozi nnyefe…
-extending_ttl	Na-agbatị TTL…
 changing_password	Na-agbanwe okwuntughe…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Ehichapụla ọnọdụ
 msg_status_saved	Echekwara ọnọdụ: {status}
 msg_display_name_cleared	Ehichapụla aha ngosi
 msg_display_name_saved	Echekwara aha ngosi — ọkpụkpọ ọhụrụ ga-etinye ya
-msg_ttl_extended	Agbatịla TTL
 msg_no_log_lines	Enweghị ahịrị ndekọ ka ugbu a.
-msg_delivery_mailbox	Igbe ozi nnyefe
-msg_delivery_connected	Ejikọrọ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Oke: {used} / {total} ({percent}%)
-msg_delivery_stored	Ozi echekwara: {count}
 msg_alternate_path	Na-eji ụzọ ọzọ iru GhalBol.
 msg_no_network	Enweghị netwọk — ozi ga-anọ n'ahịrị ruo mgbe ngwaọrụ jikọrọ na ịntanetị.
 msg_network_blocked_locally	Netwọk a yiri ka egbochiri ya ebe a (nbanye Wi‑Fi ma ọ bụ DNS). Ozi ga-anọ n'ahịrị.
 msg_hosts_blocked	Sava GhalBol yiri ka egbochiri ha na netwọk a. Na-anwa ụzọ ọzọ ma ọ bụrụ na Tor dị.
-msg_delivery_offline	Nnyefe anọghị n'ịntanetị — ozi nọ n'ahịrị; onye nke ọzọ ga-enweta ya mgbe igbe ozi ruru.
-msg_delivery_offline_error	Nnyefe anọghị n'ịntanetị — ozi nọ n'ahịrị. {error}
 msg_queued_until_online	Nọ n'ahịrị ruo mgbe ị jikọrọ
 msg_banner_incoming	Oku na-abata · {name}
 msg_banner_calling	Na-akpọ {name}…

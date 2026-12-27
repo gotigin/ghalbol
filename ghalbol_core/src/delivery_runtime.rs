@@ -39,7 +39,6 @@ struct DeliveryMirror {
     last_error: Option<String>,
     quota: Value,
     policy: Value,
-    mailbox_rows: Vec<Value>,
     /// Set when the server pushes `quota.warning`; cleared when the UI reads it.
     quota_warning: Option<String>,
 }
@@ -1916,72 +1915,6 @@ pub fn delivery_connection_status() -> Value {
         });
     }
     json!({ "ok": true, "connected": false, "delivery_url": delivery_url() })
-}
-
-
-/// Extend a still-queued mailbox row's TTL (server rejects once expired).
-pub fn delivery_extend_ttl(message_id: &str, extend_secs: u64) -> Value {
-    let mid = message_id.trim();
-    if mid.is_empty() {
-        return json!({ "ok": false, "error": "message_id empty" });
-    }
-    let Some(url) = delivery_url() else {
-        return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
-    };
-    let ident = match unlocked_identity_clone() {
-        Ok(i) => i,
-        Err(e) => return json!({ "ok": false, "error": e }),
-    };
-    let ws_url = ws_url_from_base(&url);
-    let mid = mid.to_string();
-    let rt = match tokio::runtime::Builder::new_multi_thread()
-        .enable_all()
-        .build()
-    {
-        Ok(r) => r,
-        Err(e) => return json!({ "ok": false, "error": e.to_string() }),
-    };
-    match rt.block_on(async {
-        let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-        session.extend_ttl(&ident, &mid, extend_secs).await
-    }) {
-        Ok(resp) => json!({ "ok": true, "extended": resp }),
-        Err(e) => json!({ "ok": false, "error": e }),
-    }
-}
-
-pub fn delivery_mailbox_list(include_expired: bool) -> Value {
-    let Some(url) = delivery_url() else {
-        return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
-    };
-    let ident = match unlocked_identity_clone() {
-        Ok(i) => i,
-        Err(e) => return json!({ "ok": false, "error": e }),
-    };
-    let ws_url = ws_url_from_base(&url);
-    let rt = match tokio::runtime::Builder::new_multi_thread()
-        .enable_all()
-        .build()
-    {
-        Ok(r) => r,
-        Err(e) => return json!({ "ok": false, "error": e.to_string() }),
-    };
-    match rt.block_on(async {
-        let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-        session.mailbox_list(include_expired).await
-    }) {
-        Ok(snapshot) => {
-            if let Ok(mut m) = mirror_mx().lock() {
-                m.mailbox_rows = snapshot
-                    .get("rows")
-                    .and_then(|v| v.as_array())
-                    .cloned()
-                    .unwrap_or_default();
-            }
-            json!({ "ok": true, "snapshot": snapshot })
-        }
-        Err(e) => json!({ "ok": false, "error": e }),
-    }
 }
 
 #[cfg(test)]

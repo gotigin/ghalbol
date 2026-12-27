@@ -37,6 +37,8 @@ remove	ᱚᱪᱚᱜ ᱢᱮ
 rename	ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱢᱮ
 remove_contact	ᱡᱚᱜᱟᱡᱚᱜ ᱚᱪᱚᱜ ᱢᱮ
 remove_contact_body	{name} ᱫᱚ ᱟᱢᱟᱜ ᱡᱚᱜᱟᱡᱚᱜ ᱨᱮ ᱵᱟᱭ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱢᱮᱥᱮᱡᱽ ᱠᱚ ᱱᱚᱶᱟ ᱰᱤᱵᱷᱟᱤᱥ ᱨᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾
+block_body	{name} ᱫᱚ ᱱᱤᱛᱚᱜ ᱠᱷᱚᱱ ᱟᱢ ᱴᱷᱮᱱ ᱠᱷᱚᱵᱚᱨ ᱵᱟᱭ ᱠᱩᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱟᱨ ᱠᱚᱞ ᱦᱚᱸ ᱵᱟᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+messages_waiting	ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱝ ᱥᱮᱴᱮᱨ ᱟᱠᱟᱱ ᱠᱷᱚᱵᱚᱨ: {n}
 share	ᱱᱮᱣᱛᱟ ᱦᱟᱹᱴᱤᱧ ᱢᱮ
 paste	ᱱᱮᱣᱛᱟ ᱞᱤᱝᱠ ᱯᱮᱥᱴ ᱢᱮ
 paste_body	ghalbol:// ᱟᱨᱵᱟᱝ https://ghalbol.com/connect/ ᱞᱤᱝᱠ ᱯᱮᱥᱴ ᱢᱮ᱾
@@ -48,7 +50,6 @@ decline	ᱵᱟᱝ ᱦᱟᱛᱟᱣ
 flip_camera	ᱠᱮᱢᱮᱨᱟ ᱵᱚᱫᱚᱞ
 camera_on	ᱠᱮᱢᱮᱨᱟ ᱪᱟᱹᱞᱩ
 camera_off	ᱠᱮᱢᱮᱨᱟ ᱵᱚᱸᱫᱚ
-delivery	ᱰᱮᱞᱤᱵᱷᱟᱨᱤ ᱥᱟᱸᱪᱟᱣ ᱴᱷᱟᱶ
 log	ᱮᱯ ᱞᱚᱜ
 key	ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ
 key_body	ᱞᱟᱛᱟᱨ ᱨᱮ ᱟᱢᱟᱜ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱢᱮ, ᱛᱟᱭᱚᱢ ᱠᱤ ᱩᱫᱩᱜ ᱢᱮ᱾ ᱱᱚᱶᱟ ᱫᱚ ᱮᱴᱟᱜ ᱦᱚᱲ ᱵᱟᱱᱩᱜ ᱴᱷᱟᱶ ᱨᱮ ᱜᱮ ᱠᱟᱹᱢᱤ ᱢᱮ᱾
@@ -154,7 +155,6 @@ enable_biometric_unlock	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ ᱪᱟᱹ
 disable_biometric_unlock	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ ᱵᱚᱸᱫᱚ ᱢᱮ
 secret_help	ᱫᱟᱱᱟᱝ ᱠᱤ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱞᱟᱹᱠᱛᱤᱜ ᱠᱟᱱᱟ᱾ ᱵᱮᱠᱟᱯ ᱠᱚ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱥᱟᱶ ᱫᱚᱦᱚ ᱢᱮ᱾
 nav_language	ᱯᱟᱹᱨᱥᱤ — ᱱᱚᱶᱟ ᱮᱯ ᱨᱮᱭᱟᱜ ᱧᱮᱞᱚᱜ ᱯᱟᱹᱨᱥᱤ
-nav_delivery	ᱰᱮᱞᱤᱵᱷᱟᱨᱤ ᱥᱟᱸᱪᱟᱣ ᱴᱷᱟᱶ
 nav_log	ᱮᱯ ᱞᱚᱜ — ᱥᱮᱥᱚᱱ ᱨᱮᱭᱟᱜ ᱡᱟᱹᱸᱪ
 nav_about	ᱢᱮᱱᱟᱜ ᱟᱨ ᱵᱟᱵᱚᱛ
 language_body	ᱱᱚᱶᱟ ᱮᱯ ᱞᱟᱹᱜᱤᱫ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾ ᱯᱟᱹᱨᱥᱤ ᱧᱩᱛᱩᱢ ᱠᱚ ᱟᱡᱟᱜ ᱚᱞ ᱨᱮ ᱩᱫᱩᱜ ᱞᱟᱹᱜᱤᱫ ᱮᱯ ᱥᱟᱶ ᱦᱟᱡᱩᱜ ᱯᱷᱚᱱᱴ ᱞᱟᱹᱠᱛᱤᱜ ᱠᱟᱱᱟ᱾
@@ -172,8 +172,6 @@ clear	ᱢᱮᱴᱟᱣ ᱢᱮ
 biometric_unlock	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ
 biometric_body	ᱟᱢᱟᱜ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱢᱮ, ᱛᱟᱭᱚᱢ ᱯᱷᱤᱝᱜᱟᱨᱯᱨᱤᱱᱴ ᱟᱨᱵᱟᱝ ᱢᱩᱸᱦ ᱛᱮ ᱥᱟᱹᱨᱤ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱫᱚ Android Keystore ᱨᱮ ᱮᱱᱠᱨᱤᱯᱴ ᱦᱩᱭ ᱠᱟᱛᱮ ᱛᱟᱦᱮᱸᱱᱟ; ᱡᱟᱦᱟᱸ ᱚᱠᱛᱚ ᱦᱚᱸ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱛᱮ ᱡᱷᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾
 enable	ᱪᱟᱹᱞᱩ ᱢᱮ
-loading_delivery_mailbox	ᱰᱮᱞᱤᱵᱷᱟᱨᱤ ᱢᱮᱞᱵᱚᱠᱥ ᱞᱚᱰ ᱦᱩᱭ ᱠᱟᱱᱟ…
-extending_ttl	TTL ᱡᱤᱞᱤᱧ ᱠᱟᱱᱟ…
 changing_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ ᱠᱟᱱᱟ…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	ᱦᱟᱞᱚᱛ ᱢᱮᱴᱟᱣ ᱮᱱᱟ
 msg_status_saved	ᱦᱟᱞᱚᱛ ᱥᱟᱸᱪᱟᱣ ᱮᱱᱟ: {status}
 msg_display_name_cleared	ᱧᱮᱞᱚᱜ ᱧᱩᱛᱩᱢ ᱢᱮᱴᱟᱣ ᱮᱱᱟ
 msg_display_name_saved	ᱧᱮᱞᱚᱜ ᱧᱩᱛᱩᱢ ᱥᱟᱸᱪᱟᱣ ᱮᱱᱟ — ᱱᱟᱶᱟ ᱱᱮᱣᱛᱟ ᱠᱚ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ
-msg_ttl_extended	TTL ᱡᱤᱞᱤᱧ ᱮᱱᱟ
 msg_no_log_lines	ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱞᱚᱜ ᱵᱟᱱᱩᱜᱼᱟ᱾
-msg_delivery_mailbox	ᱰᱮᱞᱤᱵᱷᱟᱨᱤ ᱢᱮᱞᱵᱚᱠᱥ
-msg_delivery_connected	ᱡᱚᱲᱟᱣ: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	ᱴᱷᱟᱶ: {used} / {total} ({percent}%)
-msg_delivery_stored	ᱥᱟᱸᱪᱟᱣ ᱠᱷᱚᱵᱚᱨ: {count}
 msg_alternate_path	GhalBol ᱫᱷᱟᱹᱵᱤᱡ ᱥᱮᱴᱮᱨ ᱞᱟᱹᱜᱤᱫ ᱮᱴᱟᱜ ᱦᱚᱨ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱱᱟ᱾
 msg_no_network	ᱱᱮᱴᱣᱟᱨᱠ ᱵᱟᱱᱩᱜᱼᱟ — ᱰᱤᱵᱟᱭᱤᱥ ᱚᱱᱞᱟᱭᱤᱱ ᱦᱟᱹᱵᱤᱡ ᱠᱷᱚᱵᱚᱨ ᱠᱚ ᱛᱟᱹᱝᱜᱤᱭᱟ᱾
 msg_network_blocked_locally	ᱱᱚᱶᱟ ᱱᱮᱴᱣᱟᱨᱠ ᱫᱚ ᱱᱚᱸᱰᱮ ᱜᱮ ᱵᱞᱚᱠ ᱞᱮᱠᱟ ᱧᱮᱞᱚᱜ ᱠᱟᱱᱟ (Wi‑Fi ᱞᱚᱜᱤᱱ ᱟᱨᱵᱟᱝ DNS)᱾ ᱠᱷᱚᱵᱚᱨ ᱠᱚ ᱛᱟᱹᱝᱜᱤᱭᱟ᱾
 msg_hosts_blocked	ᱱᱚᱶᱟ ᱱᱮᱴᱣᱟᱨᱠ ᱨᱮ GhalBol ᱦᱚᱥᱴ ᱠᱚ ᱵᱞᱚᱠ ᱞᱮᱠᱟ ᱧᱮᱞᱚᱜ ᱠᱟᱱᱟ᱾ Tor ᱢᱮᱱᱟᱜ ᱠᱷᱟᱱ ᱮᱴᱟᱜ ᱦᱚᱨ ᱪᱮᱥᱴᱟᱭᱚᱜᱼᱟ᱾
-msg_delivery_offline	ᱰᱮᱞᱤᱵᱷᱟᱨᱤ ᱚᱯᱷᱞᱟᱭᱤᱱ — ᱠᱷᱚᱵᱚᱨ ᱛᱟᱹᱝᱜᱤ ᱠᱟᱱᱟ; ᱢᱮᱞᱵᱚᱠᱥ ᱥᱮᱴᱮᱨ ᱫᱟᱲᱮ ᱚᱠᱛᱚ ᱮᱴᱟᱜ ᱦᱚᱲ ᱧᱟᱢᱟᱭ᱾
-msg_delivery_offline_error	ᱰᱮᱞᱤᱵᱷᱟᱨᱤ ᱚᱯᱷᱞᱟᱭᱤᱱ — ᱠᱷᱚᱵᱚᱨ ᱛᱟᱹᱝᱜᱤ ᱠᱟᱱᱟ᱾ {error}
 msg_queued_until_online	ᱚᱱᱞᱟᱭᱤᱱ ᱦᱟᱹᱵᱤᱡ ᱛᱟᱹᱝᱜᱤ ᱠᱟᱱᱟ
 msg_banner_incoming	ᱦᱮᱡᱚᱜ ᱠᱚᱞ · {name}
 msg_banner_calling	{name} ᱠᱚᱞ ᱠᱟᱱᱟ…

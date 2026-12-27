@@ -446,7 +446,7 @@ pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
     }
 }
 
-/// A contact is added again: the chat list shows the newest message this device still has.
+/// The chat list shows the newest line this device has: after a call, or when a contact is added again.
 pub(crate) fn restore_preview(ns: &str, public_key_hex: &str) {
     let done = newest_message(ns, public_key_hex).and_then(|last| {
         let Some((text, at)) = last else { return Ok(()) };

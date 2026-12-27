@@ -37,6 +37,8 @@ remove	حذف
 rename	تغییر نام
 remove_contact	حذف مخاطب
 remove_contact_body	{name} دیگر در مخاطبان شما نخواهد بود. پیام‌ها در این دستگاه می‌مانند.
+block_body	{name} دیگر نمی‌تواند به شما پیام بدهد یا با شما تماس بگیرد.
+messages_waiting	پیام‌هایی که هنوز نرسیده‌اند: {n}
 share	اشتراک‌گذاری دعوت
 paste	چسباندن پیوند دعوت
 paste_body	یک پیوند ghalbol:// یا https://ghalbol.com/connect/ بچسبانید.
@@ -48,7 +50,6 @@ decline	رد کردن
 flip_camera	چرخاندن دوربین
 camera_on	روشن کردن دوربین
 camera_off	خاموش کردن دوربین
-delivery	فضای تحویل
 log	گزارش برنامه
 key	کلید خصوصی
 key_body	گذرواژه برنامه را در پایین وارد کنید و سپس کلید را نشان دهید. این کار را فقط در جایی خلوت انجام دهید.
@@ -154,7 +155,6 @@ enable_biometric_unlock	فعال کردن باز کردن با اثر انگشت
 disable_biometric_unlock	غیرفعال کردن باز کردن با اثر انگشت
 secret_help	برای دیدن کلید محرمانه، گذرواژه برنامه لازم است. پشتیبان‌ها را همراه گذرواژه نگه دارید.
 nav_language	زبان — زبان نمایش این برنامه
-nav_delivery	فضای تحویل
 nav_log	گزارش برنامه — عیب‌یابی این نشست
 nav_about	در دسترس بودن و درباره
 language_body	زبان این برنامه را انتخاب کنید. نام‌های بومی به قلم‌های همراه برنامه نیاز دارند.
@@ -172,8 +172,6 @@ clear	پاک کردن
 biometric_unlock	باز کردن با اثر انگشت
 biometric_body	گذرواژه برنامه را وارد کنید، سپس با اثر انگشت یا چهره تأیید کنید. گذرواژه شما رمزگذاری‌شده در Android Keystore می‌ماند؛ همیشه می‌توانید با گذرواژه هم قفل را باز کنید.
 enable	فعال کردن
-loading_delivery_mailbox	در حال بارگیری صندوق تحویل…
-extending_ttl	در حال تمدید زمان نگهداری (TTL)…
 changing_password	در حال تغییر گذرواژه…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	وضعیت پاک شد
 msg_status_saved	وضعیت ذخیره شد: {status}
 msg_display_name_cleared	نام نمایشی پاک شد
 msg_display_name_saved	نام نمایشی ذخیره شد — دعوت‌های تازه آن را دارند
-msg_ttl_extended	زمان نگهداری (TTL) تمدید شد
 msg_no_log_lines	هنوز گزارشی ثبت نشده است.
-msg_delivery_mailbox	صندوق تحویل
-msg_delivery_connected	متصل: {connected}
-msg_delivery_url	نشانی: {url}
-msg_delivery_quota	سهمیه: {used} / {total} ({percent}%)
-msg_delivery_stored	پیام‌های ذخیره‌شده: {count}
 msg_alternate_path	از مسیر جایگزین برای دسترسی به GhalBol استفاده می‌شود.
 msg_no_network	شبکه در دسترس نیست — پیام‌ها تا آنلاین شدن دستگاه در صف می‌مانند.
 msg_network_blocked_locally	به نظر می‌رسد این شبکه به‌صورت محلی مسدود است (ورود به Wi‑Fi یا DNS). پیام‌ها در صف می‌مانند.
 msg_hosts_blocked	به نظر می‌رسد سرورهای GhalBol در این شبکه مسدودند. اگر Tor در دسترس باشد، مسیر جایگزین امتحان می‌شود.
-msg_delivery_offline	تحویل آفلاین است — پیام در صف قرار گرفت؛ وقتی صندوق تحویل در دسترس باشد، طرف مقابل آن را دریافت می‌کند.
-msg_delivery_offline_error	تحویل آفلاین است — پیام در صف قرار گرفت. {error}
 msg_queued_until_online	در صف تا آنلاین شدن
 msg_banner_incoming	تماس ورودی · {name}
 msg_banner_calling	در حال تماس با {name}…

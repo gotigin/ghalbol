@@ -37,6 +37,8 @@ remove	Oʻchirish
 rename	Nomini oʻzgartirish
 remove_contact	Kontaktni oʻchirish
 remove_contact_body	{name} endi kontaktlaringizda boʻlmaydi. Xabarlar shu qurilmada qoladi.
+block_body	{name} endi sizga xabar yubora olmaydi va qoʻngʻiroq qila olmaydi.
+messages_waiting	Hali yetkazilmagan xabarlar: {n}
 share	Taklifni ulashish
 paste	Taklif havolasini qoʻyish
 paste_body	ghalbol:// yoki https://ghalbol.com/connect/ havolasini qoʻying.
@@ -48,7 +50,6 @@ decline	Rad etish
 flip_camera	Kamerani almashtirish
 camera_on	Kamera yoqilgan
 camera_off	Kamera oʻchirilgan
-delivery	Yetkazish ombori
 log	Ilova jurnali
 key	Shaxsiy kalit
 key_body	Pastda ilova parolini kiriting, soʻng kalitni koʻrsating. Buni faqat hech kim koʻrmaydigan joyda qiling.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Biometrik ochishni yoqish
 disable_biometric_unlock	Biometrik ochishni oʻchirish
 secret_help	Maxfiy kalitni koʻrish uchun ilova paroli talab qilinadi. Zaxira nusxalarni parolingiz bilan birga saqlang.
 nav_language	Til — bu ilovaning interfeys tili
-nav_delivery	Yetkazish ombori
 nav_log	Ilova jurnali — seans diagnostikasi
 nav_about	Holat va ilova haqida
 language_body	Bu ilova tilini tanlang. Tillarning oʻz nomlarini koʻrsatish uchun ilova bilan keladigan shriftlar kerak.
@@ -172,8 +172,6 @@ clear	Tozalash
 biometric_unlock	Biometrik ochish
 biometric_body	Ilova parolini kiriting, soʻng barmoq izi yoki yuz orqali tasdiqlang. Parolingiz Android Keystore ichida shifrlangan holda qoladi; istalgan vaqtda parol bilan ham ochishingiz mumkin.
 enable	Yoqish
-loading_delivery_mailbox	Yetkazish pochta qutisi yuklanmoqda…
-extending_ttl	TTL uzaytirilmoqda…
 changing_password	Parol oʻzgartirilmoqda…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Holat tozalandi
 msg_status_saved	Holat saqlandi: {status}
 msg_display_name_cleared	Koʻrsatiladigan ism tozalandi
 msg_display_name_saved	Koʻrsatiladigan ism saqlandi — yangi takliflarda koʻrinadi
-msg_ttl_extended	TTL uzaytirildi
 msg_no_log_lines	Jurnalda hali yozuvlar yoʻq.
-msg_delivery_mailbox	Yetkazish pochta qutisi
-msg_delivery_connected	Ulangan: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kvota: {used} / {total} ({percent}%)
-msg_delivery_stored	Saqlangan xabarlar: {count}
 msg_alternate_path	GhalBol’ga ulanish uchun muqobil yoʻl ishlatilmoqda.
 msg_no_network	Tarmoq yoʻq — qurilma onlayn boʻlguncha xabarlar navbatda turadi.
 msg_network_blocked_locally	Bu tarmoq mahalliy darajada bloklanganga oʻxshaydi (Wi‑Fi kirish sahifasi yoki DNS). Xabarlar navbatda turibdi.
 msg_hosts_blocked	Bu tarmoqda GhalBol serverlari bloklanganga oʻxshaydi. Tor mavjud boʻlsa, muqobil yoʻl sinab koʻrilmoqda.
-msg_delivery_offline	Yetkazish oflayn — xabar navbatga qoʻyildi; pochta qutisiga ulanish mumkin boʻlganda suhbatdoshga yetadi.
-msg_delivery_offline_error	Yetkazish oflayn — xabar navbatga qoʻyildi. {error}
 msg_queued_until_online	Onlayn boʻlguncha navbatda
 msg_banner_incoming	Kiruvchi qoʻngʻiroq · {name}
 msg_banner_calling	Qoʻngʻiroq qilinmoqda: {name}…

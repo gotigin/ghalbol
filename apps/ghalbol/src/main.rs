@@ -306,6 +306,9 @@ pub struct App {
     seen_lang: f64,
     #[rust]
     seen_person: f64,
+    /// The Contacts tab as drawn: what it says without contacts, then names and keys.
+    #[rust]
+    contact_rows: Option<(String, Vec<(String, String)>)>,
     #[rust]
     seen_algo: f64,
     #[rust]
@@ -484,6 +487,9 @@ impl AppMain for App {
                     languages: []
                     people: []
                     people_action: ""
+                    // The Contacts tab, and what it says while there are none.
+                    contacts: []
+                    contacts_none: ""
                     // Page before sending: one entry for each picked file, and the tapped one.
                     send_files: []
                     send_file: ""
@@ -556,6 +562,8 @@ impl App {
             if !self.namespace.is_empty() {
                 self.push_identity_copy(cx);
             }
+            self.show_sheet_button(cx, self.keyboard_free);
+            self.contact_rows = None;
             self.roster_ver = u64::MAX;
             self.refresh_roster(cx);
         }

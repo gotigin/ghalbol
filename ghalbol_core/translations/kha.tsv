@@ -37,6 +37,8 @@ remove	Pynduh noh
 rename	Kylla kyrteng
 remove_contact	Pynduh noh ia ka kontak
 remove_contact_body	{name} kan ym don shuh ha ki kontak jong phi. Ki khubor ki sah ha kane ka device.
+block_body	{name} kan ym lah shuh ban phah jingthoh ne khot ia phi.
+messages_waiting	Ki jingthoh ba khlem pat poi: {n}
 share	Iasam ia ka jingkhot
 paste	Pynshong link jingkhot
 paste_body	Pynshong ka link ghalbol:// ne https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Ym kdew
 flip_camera	Kylla kamera
 camera_on	Kamera la pynlong
 camera_off	Kamera la pyniap
-delivery	Ka jaka jingpynpoi
 log	Ka log app
 key	Ka kunji shimet
 key_body	Thoh ka ktien rieh app harum, nangta pyni ia ka kunji. Leh kane tang ha ka jaka ba marwei.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Pynlong ka jingplie da ka shaphlang
 disable_biometric_unlock	Pyniap ka jingplie da ka shaphlang
 secret_help	Donkam ka ktien rieh app ban peit ia kaei kaba rieh. Buh ia ki jingpynneh lang bad ka ktien rieh jong phi.
 nav_language	Ka ktien — ka ktien ba pyni ha kane ka app
-nav_delivery	Ka jaka jingpynpoi
 nav_log	Ka log app — ka jingpeit bniah jong kane ka por
 nav_about	Ka jingdon bad Shaphang
 language_body	Jied ia ka ktien na ka bynta kane ka app. Ki kyrteng ha la ka ktien ki donkam ia ki font ba wan lang.
@@ -172,8 +172,6 @@ clear	Pynkhuid
 biometric_unlock	Jingplie da ka shaphlang
 biometric_body	Thoh ka ktien rieh app jong phi, nangta pynshisha da ka shaphlang ne ka khmat. Ka ktien rieh jong phi ka sah ba la pynrieh ha Android Keystore; phi lah ban plie da ka ktien rieh man ka por.
 enable	Pynlong
-loading_delivery_mailbox	Dang plie ia ka mailbox jingpynpoi…
-extending_ttl	Dang pynjrong TTL…
 changing_password	Dang kylla ia ka ktien rieh…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	La pynkhuid ia ka status
 msg_status_saved	La pynsah ia ka status: {status}
 msg_display_name_cleared	La pynkhuid ia ka kyrteng
 msg_display_name_saved	La pynsah ia ka kyrteng — ki jingkhot thymmai kin kynthup ia ka
-msg_ttl_extended	La pynjrong ia ka TTL
 msg_no_log_lines	Ym pat don log.
-msg_delivery_mailbox	Ka mailbox jingpynpoi
-msg_delivery_connected	La iasoh: {connected}
-msg_delivery_url	Address: {url}
-msg_delivery_quota	Ka jaka: {used} / {total} ({percent}%)
-msg_delivery_stored	Ki jingthoh ba la buh: {count}
 msg_alternate_path	Dang pyndonkam kawei pat ka lynti ban poi sha GhalBol.
 msg_no_network	Ym don network — ki jingthoh kin ap haduh ba ka tiar ka iasoh.
 msg_network_blocked_locally	Kane ka network ka paw kum ba la khang hangne (login Wi‑Fi ne DNS). Ki jingthoh kin ap.
 msg_hosts_blocked	Ki server GhalBol ki paw kum ba la khang ha kane ka network. Dang pruh kawei pat ka lynti lada Tor ka don.
-msg_delivery_offline	Ka jingpynpoi kam iasoh — ka jingthoh ka ap; u briew un ioh ia ka haba ka mailbox ka lah ban poi.
-msg_delivery_offline_error	Ka jingpynpoi kam iasoh — ka jingthoh ka ap. {error}
 msg_queued_until_online	Ka ap haduh ba ka iasoh
 msg_banner_incoming	Khot ba wan · {name}
 msg_banner_calling	Dang khot ia {name}…

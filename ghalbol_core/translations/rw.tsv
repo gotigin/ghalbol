@@ -37,6 +37,8 @@ remove	Kuraho
 rename	Hindura izina
 remove_contact	Kuraho uwo muvugana
 remove_contact_body	{name} ntazongera kuba mu bo muvugana. Ubutumwa buguma kuri iki gikoresho.
+block_body	{name} ntazongera gushobora kukwandikira cyangwa kuguhamagara.
+messages_waiting	Ubutumwa butaragera: {n}
 share	Sangiza ubutumire
 paste	Shyiramo umurongo w'ubutumire
 paste_body	Shyiramo umurongo wa ghalbol:// cyangwa https://ghalbol.com/connect/.
@@ -48,7 +50,6 @@ decline	Anga
 flip_camera	Hindura kamera
 camera_on	Kamera irakora
 camera_off	Kamera irazimye
-delivery	Ububiko bw'itangwa
 log	Inyandiko za porogaramu
 key	Urufunguzo bwite
 key_body	Andika ijambobanga rya porogaramu hepfo, hanyuma werekane urufunguzo. Bikore gusa uri ahantu hiherereye.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Emerera gufungura n'igikumwe cyangwa isura
 disable_biometric_unlock	Hagarika gufungura n'igikumwe cyangwa isura
 secret_help	Ijambobanga rya porogaramu rirakenewe kugira ngo urebe ibanga. Bika kopi hamwe n'ijambobanga ryawe.
 nav_language	Ururimi — ururimi rw'iyi porogaramu
-nav_delivery	Ububiko bw'itangwa
 nav_log	Inyandiko za porogaramu — isuzuma ry'iki gihe
 nav_about	Kuboneka n'Ibyerekeye
 language_body	Hitamo ururimi rw'iyi porogaramu. Amazina mu ndimi kavukire akenera imyandikire yashyizwemo.
@@ -172,8 +172,6 @@ clear	Siba
 biometric_unlock	Gufungura n'igikumwe cyangwa isura
 biometric_body	Andika ijambobanga rya porogaramu, hanyuma wemeze ukoresheje igikumwe cyangwa isura. Ijambobanga ryawe riguma rihishe muri Android Keystore; ushobora gukomeza gufungura ukoresheje ijambobanga igihe cyose.
 enable	Emerera
-loading_delivery_mailbox	Turimo gufungura agasanduku k'itangwa…
-extending_ttl	Turimo kongera TTL…
 changing_password	Turimo guhindura ijambobanga…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Imiterere yasibwe
 msg_status_saved	Imiterere yabitswe: {status}
 msg_display_name_cleared	Izina rigaragara ryasibwe
 msg_display_name_saved	Izina rigaragara ryabitswe — ubutumire bushya buzaba burimo
-msg_ttl_extended	TTL yongerewe
 msg_no_log_lines	Nta nyandiko zirahari.
-msg_delivery_mailbox	Agasanduku k'itangwa
-msg_delivery_connected	Bihujwe: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Umugabane: {used} / {total} ({percent}%)
-msg_delivery_stored	Ubutumwa bwabitswe: {count}
 msg_alternate_path	Turimo gukoresha indi nzira yo kugera kuri GhalBol.
 msg_no_network	Nta murandasi — ubutumwa burategereza kugeza igikoresho kibonye murandasi.
 msg_network_blocked_locally	Uyu muyoboro usa n'uwahagaritswe aho uri (kwinjira muri Wi‑Fi cyangwa DNS). Ubutumwa burategereza.
 msg_hosts_blocked	Seriveri za GhalBol zisa n'izahagaritswe kuri uyu muyoboro. Turagerageza indi nzira niba Tor iboneka.
-msg_delivery_offline	Itangwa ntirikora — ubutumwa burategereje; undi muntu azabubona agasanduku nikaboneka.
-msg_delivery_offline_error	Itangwa ntirikora — ubutumwa burategereje. {error}
 msg_queued_until_online	Burategereje murandasi
 msg_banner_incoming	Uguhamagaye · {name}
 msg_banner_calling	Turimo guhamagara {name}…

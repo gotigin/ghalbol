@@ -37,6 +37,8 @@ remove	Kaldır
 rename	Yeniden adlandır
 remove_contact	Kişiyi kaldır
 remove_contact_body	{name} artık kişilerinizde olmayacak. Mesajlar bu cihazda kalır.
+block_body	{name} artık size mesaj gönderemez ve sizi arayamaz.
+messages_waiting	Henüz teslim edilmeyen mesajlar: {n}
 share	Daveti paylaş
 paste	Davet bağlantısını yapıştır
 paste_body	Bir ghalbol:// veya https://ghalbol.com/connect/ bağlantısı yapıştırın.
@@ -48,7 +50,6 @@ decline	Reddet
 flip_camera	Kamerayı çevir
 camera_on	Kamera açık
 camera_off	Kamera kapalı
-delivery	İletim deposu
 log	Uygulama günlüğü
 key	Özel anahtar
 key_body	Aşağıya uygulama parolanızı girin, sonra anahtarı gösterin. Bunu yalnızca kimsenin görmediği bir yerde yapın.
@@ -154,7 +155,6 @@ enable_biometric_unlock	Biyometrik kilit açmayı etkinleştir
 disable_biometric_unlock	Biyometrik kilit açmayı kapat
 secret_help	Gizli anahtarı görmek için uygulama parolası gerekir. Yedekleri parolanızla birlikte saklayın.
 nav_language	Dil — bu uygulamanın görüntülenme dili
-nav_delivery	İletim deposu
 nav_log	Uygulama günlüğü — oturum tanılaması
 nav_about	Durum ve Hakkında
 language_body	Bu uygulamanın dilini seçin. Dillerin kendi adları, uygulamayla gelen yazı tiplerini gerektirir.
@@ -172,8 +172,6 @@ clear	Temizle
 biometric_unlock	Biyometrik kilit açma
 biometric_body	Uygulama parolanızı girin, ardından parmak izi veya yüzünüzle onaylayın. Parolanız Android Keystore'da şifreli kalır; dilediğiniz zaman parolanızla da kilidi açabilirsiniz.
 enable	Etkinleştir
-loading_delivery_mailbox	İletim posta kutusu yükleniyor…
-extending_ttl	TTL uzatılıyor…
 changing_password	Parola değiştiriliyor…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	Durum temizlendi
 msg_status_saved	Durum kaydedildi: {status}
 msg_display_name_cleared	Görünen ad temizlendi
 msg_display_name_saved	Görünen ad kaydedildi — yeni davetler bu adı içerir
-msg_ttl_extended	TTL uzatıldı
 msg_no_log_lines	Henüz günlük kaydı yok.
-msg_delivery_mailbox	İletim posta kutusu
-msg_delivery_connected	Bağlı: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	Kota: {used} / {total} (%{percent})
-msg_delivery_stored	Saklanan mesajlar: {count}
 msg_alternate_path	GhalBol'a ulaşmak için alternatif bir yol kullanılıyor.
 msg_no_network	Ağ yok — cihaz çevrimiçi olana kadar mesajlar sırada bekler.
 msg_network_blocked_locally	Bu ağ yerel olarak engellenmiş görünüyor (Wi‑Fi girişi veya DNS). Mesajlar sırada bekliyor.
 msg_hosts_blocked	GhalBol sunucuları bu ağda engellenmiş görünüyor. Tor varsa alternatif bir yol deneniyor.
-msg_delivery_offline	İletim çevrimdışı — mesaj sıraya alındı; posta kutusuna ulaşılabildiğinde karşı tarafa iletilecek.
-msg_delivery_offline_error	İletim çevrimdışı — mesaj sıraya alındı. {error}
 msg_queued_until_online	Çevrimiçi olana kadar sırada
 msg_banner_incoming	Gelen arama · {name}
 msg_banner_calling	{name} aranıyor…

@@ -37,6 +37,8 @@ remove	លុប
 rename	ប្ដូរ​ឈ្មោះ
 remove_contact	លុប​ទំនាក់ទំនង
 remove_contact_body	{name} នឹង​លែង​មាន​ក្នុង​ទំនាក់ទំនង​របស់​អ្នក។ សារ​នៅ​តែ​មាន​លើ​ឧបករណ៍​នេះ។
+block_body	{name} នឹងមិនអាចផ្ញើសារ ឬហៅទៅអ្នកទៀតទេ។
+messages_waiting	សារដែលមិនទាន់បានទៅដល់: {n}
 share	ចែករំលែក​ការ​អញ្ជើញ
 paste	បិទ​ភ្ជាប់​តំណ​អញ្ជើញ
 paste_body	បិទ​ភ្ជាប់​តំណ ghalbol:// ឬ https://ghalbol.com/connect/។
@@ -48,7 +50,6 @@ decline	បដិសេធ
 flip_camera	ប្ដូរ​កាមេរ៉ា
 camera_on	បើក​កាមេរ៉ា
 camera_off	បិទ​កាមេរ៉ា
-delivery	ឃ្លាំង​ផ្ទុក​ការ​បញ្ជូន
 log	កំណត់​ហេតុ​កម្មវិធី
 key	សោ​ឯកជន
 key_body	បញ្ចូល​ពាក្យ​សម្ងាត់​កម្មវិធី​ខាង​ក្រោម រួច​បង្ហាញ​សោ។ ធ្វើ​បែប​នេះ​តែ​នៅ​កន្លែង​ឯកជន​ប៉ុណ្ណោះ។
@@ -154,7 +155,6 @@ enable_biometric_unlock	បើក​ការ​ដោះ​សោ​ដោយ�
 disable_biometric_unlock	បិទ​ការ​ដោះ​សោ​ដោយ​ជីវមាត្រ
 secret_help	ត្រូវ​ការ​ពាក្យ​សម្ងាត់​កម្មវិធី​ដើម្បី​មើល​សោ​សម្ងាត់។ ទុក​ការ​បម្រុង​ទុក​ជាមួយ​ពាក្យ​សម្ងាត់​របស់​អ្នក។
 nav_language	ភាសា — ភាសា​បង្ហាញ​សម្រាប់​កម្មវិធី​នេះ
-nav_delivery	ឃ្លាំង​ផ្ទុក​ការ​បញ្ជូន
 nav_log	កំណត់​ហេតុ​កម្មវិធី — ព័ត៌មាន​វិភាគ​បញ្ហា​នៃ​វគ្គ
 nav_about	ស្ថានភាព​និង​អំពី
 language_body	ជ្រើស​ភាសា​សម្រាប់​កម្មវិធី​នេះ។ ឈ្មោះ​ភាសា​ជា​អក្សរ​ដើម​ត្រូវ​ការ​ពុម្ព​អក្សរ​ដែល​ភ្ជាប់​មក​ជាមួយ។
@@ -172,8 +172,6 @@ clear	សម្អាត
 biometric_unlock	ដោះ​សោ​ដោយ​ជីវមាត្រ
 biometric_body	បញ្ចូល​ពាក្យ​សម្ងាត់​កម្មវិធី រួច​បញ្ជាក់​ដោយ​ស្នាម​ម្រាម​ដៃ​ឬ​មុខ។ ពាក្យ​សម្ងាត់​របស់​អ្នក​ត្រូវ​បាន​អ៊ិនគ្រីប​ក្នុង Android Keystore អ្នក​នៅ​តែ​អាច​ដោះ​សោ​ដោយ​ពាក្យ​សម្ងាត់​បាន​គ្រប់​ពេល។
 enable	បើក
-loading_delivery_mailbox	កំពុង​ផ្ទុក​ប្រអប់​សារ​បញ្ជូន…
-extending_ttl	កំពុង​ពន្យារ TTL…
 changing_password	កំពុង​ប្ដូរ​ពាក្យ​សម្ងាត់…
 
 # ——— Phone and desktop notifications ———
@@ -319,19 +317,11 @@ msg_status_cleared	បាន​សម្អាត​ស្ថានភាព
 msg_status_saved	បាន​រក្សា​ទុក​ស្ថានភាព: {status}
 msg_display_name_cleared	បាន​សម្អាត​ឈ្មោះ​បង្ហាញ
 msg_display_name_saved	បាន​រក្សា​ទុក​ឈ្មោះ​បង្ហាញ — ការ​អញ្ជើញ​ថ្មី​នឹង​មាន​ឈ្មោះ​នេះ
-msg_ttl_extended	បាន​ពន្យារ TTL
 msg_no_log_lines	មិន​ទាន់​មាន​កំណត់​ហេតុ​ទេ។
-msg_delivery_mailbox	ប្រអប់​សារ​បញ្ជូន
-msg_delivery_connected	បាន​ភ្ជាប់: {connected}
-msg_delivery_url	URL: {url}
-msg_delivery_quota	កូតា: {used} / {total} ({percent}%)
-msg_delivery_stored	សារ​ដែល​បាន​រក្សា​ទុក: {count}
 msg_alternate_path	កំពុង​ប្រើ​ផ្លូវ​ជំនួស​ដើម្បី​ភ្ជាប់​ទៅ GhalBol។
 msg_no_network	គ្មាន​បណ្ដាញ — សារ​នៅ​ក្នុង​ជួរ​រហូត​ដល់​ឧបករណ៍​មាន​អ៊ីនធឺណិត។
 msg_network_blocked_locally	បណ្ដាញ​នេះ​ហាក់​ដូច​ត្រូវ​បាន​ទប់ស្កាត់​ក្នុង​តំបន់ (ការ​ចូល Wi‑Fi ឬ DNS)។ សារ​នៅ​ក្នុង​ជួរ។
 msg_hosts_blocked	ម៉ាស៊ីន​មេ GhalBol ហាក់​ដូច​ត្រូវ​បាន​ទប់ស្កាត់​នៅ​លើ​បណ្ដាញ​នេះ។ កំពុង​សាក​ផ្លូវ​ជំនួស​ប្រសិន​បើ​មាន Tor។
-msg_delivery_offline	ការ​បញ្ជូន​មិន​មាន​អ៊ីនធឺណិត — សារ​នៅ​ក្នុង​ជួរ ម្នាក់​ទៀត​នឹង​ទទួល​បាន​ពេល​ប្រអប់​សារ​អាច​ភ្ជាប់​បាន។
-msg_delivery_offline_error	ការ​បញ្ជូន​មិន​មាន​អ៊ីនធឺណិត — សារ​នៅ​ក្នុង​ជួរ។ {error}
 msg_queued_until_online	រង់ចាំ​រហូត​ដល់​មាន​អ៊ីនធឺណិត
 msg_banner_incoming	ការ​ហៅ​ចូល · {name}
 msg_banner_calling	កំពុង​ហៅ {name}…
