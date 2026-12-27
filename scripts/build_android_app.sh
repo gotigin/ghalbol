@@ -210,7 +210,8 @@ if [[ "$GHALBOL_ENV" == "production" && ( "$MODE" == "build" || "$MODE" == "buil
   fi
 fi
 
-cargo makepad android --sdk-path="$SDK_DIR" "${ID_ARGS[@]}" "$MODE" -p ghalbol_app "${EXTRA[@]}" "${SIGN_ARGS[@]}"
+# cargo-makepad reads its own options, the signing ones too, only before the command.
+cargo makepad android --sdk-path="$SDK_DIR" "${ID_ARGS[@]}" "${SIGN_ARGS[@]}" "$MODE" -p ghalbol_app "${EXTRA[@]}"
 if [[ "$MODE" == "build" || "$MODE" == "build-aab" ]]; then
   echo "Finished. Artifacts under target/makepad-android-apk/."
 fi

@@ -22,6 +22,8 @@ on:
       - "ghalbol_core/src/linux_desktop_launch.rs"
       - "ghalbol_core/src/one_copy.rs"
       - "ghalbol_core/src/*_notice.rs"
+      - "patches/makepad/**"
+      - "scripts/makepad-text-patches.sh"
 
 concurrency:
   group: packages-${{ github.ref }}
