@@ -164,7 +164,7 @@ The app requests OS permissions only for features you use:
 |------------|-----|
 | **Internet / network state** | P2P connections and coordination lookups |
 | **Wi‑Fi multicast** (Android) | Local (LAN) peer discovery via mDNS |
-| **Camera** | Scan invitation QR codes; video calls |
+| **Camera** | Scan invitation QR codes; video calls; photos you take in a chat (kept encrypted in the app, not in the gallery) |
 | **Microphone** | Voice and video calls; voice messages |
 | **Notifications** (Android) | Incoming calls, new messages, unlock reminder |
 

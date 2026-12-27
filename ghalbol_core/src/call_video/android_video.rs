@@ -79,7 +79,7 @@ pub fn yuv420888_to_i420(
 
 /// Clockwise rotation that makes a sensor image upright on a screen turned by `display` degrees.
 #[cfg(any(target_os = "android", test))]
-fn upright_rotation(front: bool, sensor: i32, display: i32) -> i32 {
+pub(crate) fn upright_rotation(front: bool, sensor: i32, display: i32) -> i32 {
     let turn = if front { sensor + display } else { sensor - display };
     turn.rem_euclid(360)
 }

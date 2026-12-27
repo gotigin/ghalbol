@@ -85,14 +85,10 @@ impl FilesToSend {
     }
 }
 
-/// Android: remove the copy kept for sending. Elsewhere a file is sent from where it lies.
-#[cfg(target_os = "android")]
+/// Remove what was kept for sending. A file that is sent from where it lies stays there.
 fn drop_kept(namespace: &str, item: &Item) {
     host::drop_picked_file(namespace, &item.path);
 }
-
-#[cfg(not(target_os = "android"))]
-fn drop_kept(_namespace: &str, _item: &Item) {}
 
 /// What fits into a caption, cut between two letters.
 fn caption_that_fits(text: &str) -> &str {
@@ -100,9 +96,9 @@ fn caption_that_fits(text: &str) -> &str {
 }
 
 impl App {
-    /// A photo, or the page before sending, lies over the chat.
+    /// A photo, the camera or the page before sending lies over the chat.
     pub(crate) fn chat_is_covered(&self) -> bool {
-        !self.open_photo.is_empty() || self.files_to_send.is_some()
+        !self.open_photo.is_empty() || self.files_to_send.is_some() || self.camera_page.is_some()
     }
 
     /// Ask for photos and files for the chat with `peer`.
@@ -115,6 +111,15 @@ impl App {
             self.open_files_to_send(cx, vec![peer.to_string()]);
             self.add_files_to_send(cx, paths);
         }
+    }
+
+    /// The photo that was just taken, encrypted at `path`.
+    pub(crate) fn look_at_photo(&mut self, cx: &mut Cx, to: String, path: String) {
+        self.open_files_to_send(cx, vec![to]);
+        if let (Some(files), Some(item)) = (&mut self.files_to_send, Item::new(path)) {
+            files.add(item);
+        }
+        self.paint_files_to_send(cx);
     }
 
     /// Files that another app shared, with the text beside them, before they go to `to`.

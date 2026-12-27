@@ -239,6 +239,7 @@ impl App {
     pub(crate) fn set_open_peer(&mut self, cx: &mut Cx, peer: String) {
         if peer != self.open_peer {
             self.set_chat_menu_open(cx, false);
+            self.close_camera_page(cx);
             self.drop_files_to_send(cx);
             self.keep_recording(cx);
             self.end_live();

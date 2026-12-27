@@ -11,6 +11,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 const AIMAGE_FORMAT_YUV_420_888: u32 = 35;
 const ACAMERA_CONTROL_AE_TARGET_FPS_RANGE: u32 = 0x1_0005;
 const ACAMERA_CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES: u32 = 0x1_0014;
+const ACAMERA_SCALER_AVAILABLE_STREAM_CONFIGURATIONS: u32 = 0xD_000A;
 const TEMPLATE_PREVIEW: u32 = 1;
 const ACAMERA_LENS_FACING: u32 = 524293;
 const ACAMERA_SENSOR_ORIENTATION: u32 = 917518;
@@ -344,6 +345,54 @@ fn steady_fps_range(manager: *mut ACameraManager, id: &CStr) -> Option<[i32; 2]>
         ACameraMetadata_free(meta);
         best
     }
+}
+
+/// The size for taking photos: the largest one of three megapixels or less, in the shape of the sensor
+/// (4:3) if there is one. That is enough for a chat, and the camera still gives a steady stream.
+pub(crate) fn photo_size(facing: Facing) -> (i32, i32) {
+    unsafe {
+        let manager = ACameraManager_create();
+        if manager.is_null() {
+            return SURE_SIZE;
+        }
+        let mut meta = std::ptr::null_mut();
+        let sizes = match pick_camera(manager, facing) {
+            Ok((id, ..))
+                if ACameraManager_getCameraCharacteristics(manager, id.as_ptr(), &mut meta) == 0
+                    && !meta.is_null() =>
+            {
+                let mut entry = std::mem::zeroed::<ACameraMetadataEntry>();
+                let found = ACameraMetadata_getConstEntry(
+                    meta,
+                    ACAMERA_SCALER_AVAILABLE_STREAM_CONFIGURATIONS,
+                    &mut entry,
+                ) == 0
+                    && !entry.data.i32_.is_null();
+                let best = found
+                    .then(|| std::slice::from_raw_parts(entry.data.i32_, entry.count as usize))
+                    .and_then(best_photo_size);
+                ACameraMetadata_free(meta);
+                best
+            }
+            _ => None,
+        };
+        ACameraManager_delete(manager);
+        sizes.unwrap_or(SURE_SIZE)
+    }
+}
+
+/// Every camera has it.
+const SURE_SIZE: (i32, i32) = (640, 480);
+
+/// `streams`: format, width, height and 1 for a stream into the camera, for each one it knows.
+fn best_photo_size(streams: &[i32]) -> Option<(i32, i32)> {
+    const MOST_POINTS: i64 = 3_200_000;
+    streams
+        .chunks_exact(4)
+        .filter(|s| s[0] == AIMAGE_FORMAT_YUV_420_888 as i32 && s[3] == 0)
+        .map(|s| (s[1], s[2]))
+        .filter(|(w, h)| i64::from(*w) * i64::from(*h) <= MOST_POINTS)
+        .max_by_key(|(w, h)| (w * 3 == h * 4, w * h))
 }
 
 /// How far the screen is turned from the device's natural upright: 0, 90, 180 or 270 degrees.

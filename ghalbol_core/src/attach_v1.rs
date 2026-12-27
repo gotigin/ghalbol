@@ -220,7 +220,6 @@ pub fn keep_to_send(
 }
 
 /// Remove what [`keep_to_send`] kept. Any other path is left alone.
-#[cfg(any(test, target_os = "android"))]
 pub fn drop_staged_file(app_namespace: &str, path: &str) -> Result<(), String> {
     if !Path::new(path).starts_with(attach_root(app_namespace)?.join("outgoing")) {
         return Ok(());

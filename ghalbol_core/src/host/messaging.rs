@@ -113,8 +113,8 @@ pub fn keep_picked_file(app_namespace: &str, picked: &str) -> Result<String, Str
     Ok(path.display().to_string())
 }
 
-/// Remove a file kept by [`keep_picked_file`] that is not sent after all.
-#[cfg(target_os = "android")]
+/// Remove a file that was kept for sending (a picked one on Android, a photo taken here) and is not
+/// sent after all. Any other file is left alone.
 pub fn drop_picked_file(app_namespace: &str, path: &str) {
     if let Err(e) = crate::attach_v1::drop_staged_file(app_namespace, path) {
         log_warning("Files", &format!("a file that was not sent is still kept: {e}"));
