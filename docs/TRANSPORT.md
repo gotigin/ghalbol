@@ -235,7 +235,7 @@ when it does not answer within 4 seconds; then a new one is made. During a call 
 again on a new connection after 1.2 seconds (GHALBOL_CONNECT_V1.md, network change during a call). With HTTP/2 the open question of step
 2 and other requests share it too, and a ping every 10 seconds notices when it is dead.
 
-**nginx / home coord:** same vhost must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers.
+**nginx:** the same vhost must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers.
 
 ---
 

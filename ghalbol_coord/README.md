@@ -10,7 +10,7 @@ The bridge does **not** store message bodies or transcripts. Files and backups n
 
 | Host | Install | Notes |
 |------|---------|-------|
-| **GCP** `coord.ghalbol.com` | `./deploy/deploy_server.sh` | See [deploy/GCP.md](deploy/GCP.md) |
+| **Production** `coord.ghalbol.com` | `scripts/deploy_servers.sh coord` | See [deploy/README.md](deploy/README.md) |
 | **Local dev** | `scripts/dev-servers.sh up` (coord + delivery) or `./deploy/run_server.sh` (coord only) | `127.0.0.1:18865`, data under `.dev/` |
 
 Full walkthrough: **[deploy/README.md](deploy/README.md)**. How the servers and DNS fit together: [docs/SERVERS_AND_DNS.md](../docs/SERVERS_AND_DNS.md).
@@ -29,7 +29,7 @@ Binary defaults (what a bare run uses — **never on a production server**, wher
 
 | Setting | Default |
 |---------|---------|
-| Listen (`GHALBOL_COORD_LISTEN`) | `0.0.0.0:8765` (home/GCP units: `127.0.0.1:8765` behind nginx) |
+| Listen (`GHALBOL_COORD_LISTEN`) | `0.0.0.0:8765` (production unit: `127.0.0.1:8765` behind nginx) |
 | SQLite (`GHALBOL_COORD_DB`) | `~/.local/share/com.ghalbol.coord/ghalbol_server/coord.db` |
 | Bridge base (`GHALBOL_COORD_PUBLIC_URL`) | `https://coord.ghalbol.com` |
 
@@ -78,4 +78,4 @@ CGNAT/mobile peers reach each other for **calls** via the WAN bridge (`/v1/bridg
 
 ## Environment
 
-See [docs/COORDINATION_SERVER.md](../docs/COORDINATION_SERVER.md) and `deploy/README.md` for `GHALBOL_COORD_*` / bridge limits.
+See [docs/COORDINATION_SERVER.md](../docs/COORDINATION_SERVER.md) for `GHALBOL_COORD_*` / bridge limits.

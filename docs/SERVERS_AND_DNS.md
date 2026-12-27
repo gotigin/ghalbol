@@ -1,6 +1,6 @@
 # Servers and DNS — plain guide
 
-Status as of 2026-12-21. Keep this file current when a server, port or DNS record changes.
+Status as of 2026-12-27. Keep this file current when a server, port or DNS record changes.
 
 ## The two servers
 
@@ -11,10 +11,15 @@ Status as of 2026-12-21. Keep this file current when a server, port or DNS recor
 
 ## Where they run
 
-| Name the app uses | Lands on | Then goes to |
-|-------------------|----------|--------------|
-| `https://coord.ghalbol.com` | GCP VM (`ghalbolcoord` project, `us-central1-a`), nginx :443 | coord on the VM, `127.0.0.1:8765` |
-| `wss://delivery.ghalbol.com:55003` | the same GCP VM, nginx :55003 | VM `127.0.0.1:18770` → reverse SSH tunnel opened from the home PC → mailbox on the home PC, `127.0.0.1:8770` |
+Both run on one server at AWS in Mumbai, since 2026-12-27.
+
+| Name the app uses | On the server | Program |
+|-------------------|---------------|---------|
+| `https://coord.ghalbol.com` | nginx :443 | coord, `127.0.0.1:8765` |
+| UDP 3478 and 3479 on `coord.ghalbol.com` | no nginx | coord: address service, media of calls through the server |
+| `wss://delivery.ghalbol.com:55003` | nginx :55003 | delivery, `127.0.0.1:8770` |
+
+More call servers in other parts of the world are possible: [COORDINATION_SERVER.md § Several call servers](COORDINATION_SERVER.md#several-call-servers). There is always one mailbox.
 
 These two names are baked into release builds (`apps/ghalbol/env/production.env`). Nothing else is.
 
@@ -24,16 +29,11 @@ All records are set by hand once. Nothing in the repo changes DNS.
 
 | Record | Points to |
 |--------|-----------|
-| `coord` A | GCP VM static IP |
-| `delivery` A | GCP VM static IP (the same VM) |
+| `coord` A and AAAA | the server |
+| `delivery` A | the same server |
 | `ghalbol.com`, `www` | Firebase Hosting (web site, see [WEB_SITE.md](WEB_SITE.md)) |
 
-Certificates: Let's Encrypt on the VM, checked over plain HTTP on port 80 (no DNS API).
-Delivery: [`setup_delivery_front_gcp.sh`](../ghalbol_delivery/deploy/setup_delivery_front_gcp.sh).
-
-## History: coord1 and GoDaddy automation (removed 2026-12-21)
-
-There used to be a second coord, **coord1** (`coord1.ghalbol.com:8443`), on the home PC. Because a home internet address changes, a GoDaddy token kept its A record current (in-process "DDNS" plus a `godaddy-ddns.timer`), asked the router to open port 8443 (UPnP), and wrote `_acme-challenge` TXT records for certificates. No app build used coord1. All of it was removed so DNS stays fixed and no DNS token is needed. Leftovers on an old home install (not in git): `ghalbol-coord1` and `godaddy-ddns` user units, `~/bin/ghalbol-coord`, nginx `/etc/nginx/conf.d/ghalbol-coord1.conf`, the `coord1` A record, and the token files `ghalbol_*/deploy/godaddy-ddns-*.credentials` (still git-ignored).
+Certificates: Let's Encrypt on the server, checked over plain HTTP on port 80 (no DNS API). certbot renews them.
 
 ## Running locally (development)
 
@@ -50,8 +50,11 @@ Development builds already point there (`apps/ghalbol/env/development.env`). For
 
 | What | Command |
 |------|---------|
-| coord on the VM | `./ghalbol_coord/deploy/deploy_server.sh` |
-| home mailbox + tunnel | `./ghalbol_delivery/deploy/install_delivery_home.sh` |
-| delivery front + cert on the VM | `CERTBOT_EMAIL=… ./ghalbol_delivery/deploy/setup_delivery_front_gcp.sh` |
-| check delivery end to end | `./ghalbol_delivery/deploy/verify_delivery.sh` |
-| check coord | `curl -fsS https://coord.ghalbol.com/health` |
+| look, change nothing | `GHALBOL_SERVER=<ssh name> scripts/deploy_servers.sh --check` |
+| coord, delivery or both | `GHALBOL_SERVER=<ssh name> scripts/deploy_servers.sh coord delivery` |
+
+First setup, nginx, and moving to another server: [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/README.md).
+
+## History
+
+Until 2026-12-21 there was a second coord, `coord1.ghalbol.com`, on a home PC with automatic DNS. Until 2026-12-27 coord ran on a Google server and the mailbox on the home PC, reached through a tunnel. Both are gone. An old checkout may still hold DNS token files (`ghalbol_*/deploy/godaddy-ddns-*.credentials`), so git keeps ignoring them. An old home PC may still hold the mailbox of that time; do not start it again.

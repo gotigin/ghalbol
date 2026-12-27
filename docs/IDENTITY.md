@@ -48,7 +48,7 @@ Coord and delivery servers identify peers by **identity wire** (public key), not
 | Path | Owner | Contents |
 |------|-------|----------|
 | `~/.local/share/com.ghalbol.debug/` | Debug **app** (`makepad run`) | Keystore, contacts, transcript for debug builds |
-| `~/.local/share/com.ghalbol.coord/ghalbol_coord/` | **Coord server** (home or GCP) | `coord.db` |
+| `~/.local/share/com.ghalbol.coord/ghalbol_coord/` | **Coord server** (default path; production uses `/var/lib/ghalbol-coord`) | `coord.db` |
 
 The debug app does **not** write identity or chat stores to `com.ghalbol/` unless you run a release build. There is no automatic migration between debug and release namespaces — re-pair or import identity when switching builds.
 

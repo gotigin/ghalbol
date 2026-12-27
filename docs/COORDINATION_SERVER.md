@@ -231,7 +231,7 @@ scripts/dev-servers.sh down
 
 The dev coord always runs with `GHALBOL_COORD_PUBLIC_URL=http://${GHALBOL_DEV_HOST:-127.0.0.1}:18865`, an explicit `GHALBOL_COORD_DB` under `.dev/`, no TLS (`GHALBOL_DEV_LAN=1` binds `0.0.0.0` for Wi-Fi phones). `ghalbol_coord/deploy/run_server.sh` runs the coord alone and refuses to start without `GHALBOL_COORD_PUBLIC_URL` or with a DB under the production data roots.
 
-Binary defaults — **never run them on a production home server**: listen **`0.0.0.0:8765`** (`GHALBOL_COORD_LISTEN`; prod/home units use **`127.0.0.1:8765`** behind nginx); SQLite under `~/.local/share/com.ghalbol.coord/ghalbol_server/coord.db` (namespace **`com.ghalbol.coord`**, not the app `com.ghalbol`) — on a production server that is the live database; `GHALBOL_COORD_PUBLIC_URL` defaults to `https://coord.ghalbol.com`, so a coord without it hands clients the production bridge.
+Binary defaults — **never run them on the production server**: listen **`0.0.0.0:8765`** (`GHALBOL_COORD_LISTEN`; the production unit uses **`127.0.0.1:8765`** behind nginx); SQLite under `~/.local/share/com.ghalbol.coord/ghalbol_server/coord.db` (namespace **`com.ghalbol.coord`**, not the app `com.ghalbol`) — on a production server that is the live database; `GHALBOL_COORD_PUBLIC_URL` defaults to `https://coord.ghalbol.com`, so a coord without it hands clients the production bridge.
 
 ### Automated smoke
 
@@ -256,7 +256,7 @@ Development builds of the app already point at the local coord (`development.env
 ## Production (`coord.ghalbol.com`)
 
 - **HTTPS:** nginx `:443` → `127.0.0.1:8765` ([`deploy/nginx-coord.conf`](../ghalbol_coord/deploy/nginx-coord.conf)).
-- **Install:** `./ghalbol_coord/deploy/deploy_server.sh` — see [deploy/GCP.md](../ghalbol_coord/deploy/GCP.md).
+- **Update:** `scripts/deploy_servers.sh`. Setup: [deploy/README.md](../ghalbol_coord/deploy/README.md).
 
 ```bash
 GHALBOL_COORD_URLS=["https://coord.ghalbol.com"]
@@ -269,7 +269,7 @@ curl -fsS https://coord.ghalbol.com/health
 
 ## DNS
 
-`coord.ghalbol.com` is a fixed A record pointing at the GCP VM's static IP, set by hand once. There is no home coord and no DNS automation any more — [SERVERS_AND_DNS.md](SERVERS_AND_DNS.md).
+`coord.ghalbol.com` has fixed A and AAAA records for the server's address, set by hand — [SERVERS_AND_DNS.md](SERVERS_AND_DNS.md).
 
 ---
 
@@ -353,7 +353,7 @@ Deploy walkthrough: [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/REA
 
 ### Session checklist
 
-1. Coord process running (`ghalbol-coord` systemd unit on the GCP VM).
+1. Coord process running (`ghalbol-coord` systemd unit on the server).
 2. `curl -s https://…/health | jq` — `database: true`, `bridge: true`.
 3. Before a deploy, smoke test on a local coord: `COORD_URL=http://127.0.0.1:18865 ./ghalbol_coord/deploy/smoke_coord.sh`.
 4. App rebuilt with correct `GHALBOL_COORD_URLS`; unlock → `start_network`.

@@ -167,11 +167,9 @@ cargo test -p ghalbol_app
 
 Those cover create/unlock, backup reveal, invite join, block, password change, locale, QR decode, contact trust, availability, transcript pages, the hidden-room read gate, delivery ticks, and every language catalog.
 
-### P1.2 Coord survives reboot
+### P1.2 Servers survive reboot
 
-See [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/README.md). After reboot, `curl -s https://coord.ghalbol.com/health` must return `"service":"ghalbol_coord"`. Deploy with `./ghalbol_coord/deploy/deploy_server.sh` (the script stops the pre-rename `ghal-bol-server` unit so port 8765 is free).
-
-Delivery is the home mailbox: [ghalbol_delivery/deploy/README.md](../ghalbol_delivery/deploy/README.md). `curl -sk https://127.0.0.1:55003/health` on the home host must return `"service":"ghalbol_delivery"`. WAN clients also need a current Let’s Encrypt cert on the GCP front, DNS A for `delivery.ghalbol.com` pointing at that front, and the home reverse tunnel (`ghalbol-delivery-tunnel.service`) connected.
+Both programs run as system units on one server: [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/README.md). After a reboot `GHALBOL_SERVER=<ssh name> scripts/deploy_servers.sh --check` must pass: both names answer, and the monthly traffic limit is set.
 
 ---
 
