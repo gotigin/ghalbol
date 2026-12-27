@@ -1638,6 +1638,13 @@ impl App {
         let texture = rgba_to_bgra_texture(cx, w, h, &rgba);
         let image = self.ui.image(cx, ids!(scan_preview));
         image.set_texture(cx, Some(texture));
+        // The shape of the camera's picture, upright on a phone, within the width of the page.
+        let page = self.ui.widget(cx, ids!(scan_frame)).area().rect(cx).size.x - 24.0;
+        let room = dvec2(if page > 0.0 { page.min(320.0) } else { 240.0 }, 320.0);
+        let scale = (room.x / f64::from(w)).min(room.y / f64::from(h));
+        let (width, height) = (f64::from(w) * scale, f64::from(h) * scale);
+        let mut preview = self.ui.widget(cx, ids!(scan_preview));
+        script_apply_eval!(cx, preview, { width: #(width) height: #(height) });
         // set_texture only auto-redraws inside a draw event; Signal polls need this.
         self.ui.widget(cx, ids!(scan_preview)).redraw(cx);
     }

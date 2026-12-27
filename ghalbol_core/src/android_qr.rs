@@ -1,10 +1,14 @@
 //! Android QR invite scan via NDK Camera2 (back camera). Preview + rqrr on the Y plane.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use std::sync::{Mutex, OnceLock};
 
 const CAP_W: i32 = 640;
 const CAP_H: i32 = 480;
+
+/// How the open camera's sensor is built in, and how the screen is turned, in degrees.
+static SENSOR: AtomicI32 = AtomicI32::new(90);
+static SCREEN: AtomicI32 = AtomicI32::new(0);
 
 enum Scan {
     Idle,
@@ -164,6 +168,7 @@ mod ndk {
     pub fn start_camera() -> Result<(), String> {
         stop_camera();
         let camera = Camera::open(Facing::Back, CAP_W, CAP_H, false, on_image)?;
+        SENSOR.store(camera.sensor_orientation, Ordering::Relaxed);
         if let Ok(mut g) = live().lock() {
             *g = Some(camera);
         }
@@ -229,9 +234,14 @@ pub fn take_qr_scan() -> Option<Result<String, String>> {
 }
 
 pub fn take_qr_preview_rgba() -> Option<(u32, u32, Vec<u8>)> {
-    let mut slot = preview_slot().lock().ok()?;
-    let preview = slot.take()?;
-    Some((preview.w, preview.h, preview.rgba))
+    let preview = preview_slot().lock().ok()?.take()?;
+    // The sensor lies on its side in a phone. The person may turn the phone while they scan.
+    if let Some(screen) = crate::android_camera::display_rotation_degrees() {
+        SCREEN.store(screen, Ordering::Relaxed);
+    }
+    let sensor = SENSOR.load(Ordering::Relaxed);
+    let turn = crate::call_video::upright_rotation(false, sensor, SCREEN.load(Ordering::Relaxed));
+    Some(crate::qr_luma::turn_rgba(preview.w, preview.h, preview.rgba, turn))
 }
 
 pub fn stop_qr_scan() {
