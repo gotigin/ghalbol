@@ -48,7 +48,7 @@
     }
 
     /**
-     * Lets another app read the file opened last or the picture shared last, and nothing else. The
+     * Lets another app read the file opened last or the pictures shared last, and nothing else. The
      * decrypted bytes are only in memory, never in a file, so nothing is left behind however this
      * app ends. Nested here because cargo-makepad compiles a fixed list of Java files.
      */
@@ -56,10 +56,11 @@
         /** Opened: gone when this app is locked. */
         private static Shared sShared;
         /**
-         * Shared: given away on purpose, and some apps read it only when the person sends it, so it
-         * stays when this app is locked meanwhile.
+         * Shared: given away on purpose, and some apps read it only when the person sends it. So it
+         * stays when this app is locked meanwhile, and for a few more shares.
          */
-        private static Shared sOffered;
+        private static final java.util.ArrayDeque<Shared> sOffered = new java.util.ArrayDeque<>();
+        private static final int OFFERED_KEPT = 5;
 
         private static final class Shared extends android.os.ProxyFileDescriptorCallback {
             final Uri uri;
@@ -129,10 +130,10 @@
         static synchronized Uri offer(Context context, String name, String type,
                 java.nio.ByteBuffer content) throws java.io.IOException {
             Shared offered = new Shared(newUri(context, name), name, type, content);
-            if (sOffered != null) {
-                sOffered.close();
+            sOffered.addLast(offered);
+            if (sOffered.size() > OFFERED_KEPT) {
+                sOffered.removeFirst().close();
             }
-            sOffered = offered;
             return offered.uri;
         }
 
@@ -154,8 +155,10 @@
         }
 
         private static synchronized Shared sharedAt(Uri uri) {
-            if (sOffered != null && uri.equals(sOffered.uri)) {
-                return sOffered;
+            for (Shared offered : sOffered) {
+                if (uri.equals(offered.uri)) {
+                    return offered;
+                }
             }
             return sShared != null && uri.equals(sShared.uri) ? sShared : null;
         }

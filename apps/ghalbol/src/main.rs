@@ -697,6 +697,7 @@ impl App {
                 self.focus_name_field(cx);
                 self.slide_call_bars(cx, event);
                 self.follow_camera(cx);
+                self.fit_invite_picture(cx);
                 if self.first_frames > 0 {
                     self.first_frames -= 1;
                     cx.redraw_all();
@@ -786,6 +787,7 @@ impl App {
         if let Event::Draw(_) = event {
             self.stay_at_end(cx);
             self.keep_field_in_view(cx);
+            self.look_at_invite_picture(cx);
             self.fit_composer(cx);
             self.show_last_words(cx);
             self.sync_camera_button(cx);

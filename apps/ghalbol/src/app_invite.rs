@@ -36,6 +36,34 @@ impl App {
         }
     }
 
+    /// The size that the picture should have and has not: nobody can scan one that is higher than
+    /// the page.
+    fn other_picture_side(&self, cx: &mut Cx) -> Option<Size> {
+        let page = self.ui.widget(cx, ids!(sheet_scroll)).area().rect(cx).size.y;
+        let side = Size::Fixed(side_on_page(page));
+        let now = self.ui.image(cx, ids!(invite_qr)).borrow()?.walk.height;
+        (self.page == PAGE && page > 0.0 && now != side).then_some(side)
+    }
+
+    /// After a draw, which tells how high the page is. What is changed here would not be drawn.
+    pub(crate) fn look_at_invite_picture(&mut self, cx: &mut Cx) {
+        if self.other_picture_side(cx).is_some() {
+            let _ = cx.new_next_frame();
+        }
+    }
+
+    /// In the frame after it.
+    pub(crate) fn fit_invite_picture(&mut self, cx: &mut Cx) {
+        let Some(side) = self.other_picture_side(cx) else {
+            return;
+        };
+        if let Some(mut picture) = self.ui.image(cx, ids!(invite_qr)).borrow_mut() {
+            picture.walk.width = side;
+            picture.walk.height = side;
+        }
+        self.ui.widget(cx, ids!(sheet_scroll)).redraw(cx);
+    }
+
     /// Android has a share menu, a computer has not.
     pub(crate) fn show_invite_buttons(&self, cx: &mut Cx) {
         let android = cfg!(target_os = "android");
@@ -157,9 +185,29 @@ impl App {
     }
 }
 
+/// The width of the picture on a page this high, with the white around it.
+fn side_on_page(page: f64) -> f64 {
+    const WHITE_AROUND: f64 = 36.0;
+    // Smaller than this, a camera no longer reads it; then the page scrolls.
+    const SMALLEST: f64 = 120.0;
+    (page - WHITE_AROUND).clamp(SMALLEST, f64::from(ON_PAGE)).floor()
+}
+
 const NO_PICTURE: &str = "The picture could not be made.";
 
 #[cfg(not(target_os = "android"))]
 fn qr_for_others(link: &str) -> Result<::image::GrayImage, String> {
     qr_picture(link, FOR_OTHERS).ok_or(NO_PICTURE.into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::side_on_page;
+
+    #[test]
+    fn the_whole_picture_fits_on_a_low_page() {
+        assert_eq!(side_on_page(700.0), 280.0);
+        assert_eq!(side_on_page(190.5), 154.0);
+        assert_eq!(side_on_page(40.0), 120.0);
+    }
 }
