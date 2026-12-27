@@ -25,8 +25,8 @@ fn sign_color(sign: &str) -> Vec4 {
         "\u{f1e0}" | "\u{f0c1}" | "\u{f3e5}" => 0x0176E0,
         // Purple, what is special about a chat: live, only this chat, pin.
         "\u{f519}" | "\u{f075}" | "\u{f08d}" => 0x7B4DD6,
-        // Amber, to change or hold: rename and edit, pause.
-        "\u{f304}" | "\u{f04c}" => 0xC27200,
+        // Amber, to change or hold: rename and edit, pause, mute and for how long.
+        "\u{f304}" | "\u{f04c}" | "\u{f1f6}" | "\u{f017}" | "\u{f133}" => 0xC27200,
         // Teal, to get what is there: old messages, copy.
         "\u{f1da}" | "\u{f0c5}" => 0x0B8494,
         // Orange, a warning: report.
