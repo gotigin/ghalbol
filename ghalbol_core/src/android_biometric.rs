@@ -25,6 +25,7 @@ struct VaultV1 {
 #[cfg(target_os = "android")]
 mod imp {
     use super::*;
+    use crate::incoming_call_android::app_class;
     use jni::objects::{JByteArray, JObject, JValue};
     use jni::{JavaVM, jni_sig, jni_str};
 
@@ -85,8 +86,7 @@ mod imp {
 
     pub fn biometric_hardware_available() -> Result<bool, String> {
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let avail = env
                 .call_static_method(
                     &helper,
@@ -102,8 +102,7 @@ mod imp {
     pub fn keystore_key_present(namespace: &str) -> Result<bool, String> {
         let ns = namespace.to_string();
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let jns = env.new_string(&ns)?;
             let present = env
                 .call_static_method(
@@ -120,8 +119,7 @@ mod imp {
     pub fn delete_keystore_key(namespace: &str) -> Result<(), String> {
         let ns = namespace.to_string();
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let jns = env.new_string(&ns)?;
             env.call_static_method(
                 &helper,
@@ -137,8 +135,7 @@ mod imp {
         let ns = namespace.to_string();
         let pwd = password.to_vec();
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let jns = env.new_string(&ns)?;
             let jpwd = env.byte_array_from_slice(&pwd)?;
             let packed = env
@@ -173,8 +170,7 @@ mod imp {
     fn unwrap_password(namespace: &str, iv: &[u8], ct: &[u8]) -> Result<Vec<u8>, String> {
         let ns = namespace.to_string();
         with_activity(|env, activity| {
-            let helper =
-                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
             let jns = env.new_string(&ns)?;
             let jiv = env.byte_array_from_slice(iv)?;
             let jct = env.byte_array_from_slice(ct)?;

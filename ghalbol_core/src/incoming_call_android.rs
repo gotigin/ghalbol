@@ -228,7 +228,7 @@ mod imp {
 
     /// One of the app's own classes. Found through the app's class loader: threads that Rust
     /// started only know the system's.
-    fn app_class<'a>(
+    pub(crate) fn app_class<'a>(
         env: &mut jni::Env<'a>,
         context: &JObject<'a>,
         name: &str,
@@ -1103,6 +1103,9 @@ mod imp {
         }
     }
 }
+
+#[cfg(target_os = "android")]
+pub(crate) use imp::app_class;
 
 #[cfg(target_os = "android")]
 pub fn show(peer_public_key_hex: &str, _call_id: &str) {
