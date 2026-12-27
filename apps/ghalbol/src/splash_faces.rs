@@ -802,8 +802,8 @@ script_mod! {
         draw_text.max_lines: 3
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
+        // Its colour comes from `sign_color`.
         draw_sign +: {
-            color: #5A6B7D
             text_style.font_family: WorldFonts
             text_style.font_size: 14
         }
@@ -814,7 +814,6 @@ script_mod! {
         draw_text.color_hover: #C62828
         draw_text.color_down: #C62828
         draw_text.color_focus: #C62828
-        draw_sign.color: #C62828
     }
     // A photo with its time, in a thin frame.
     let PhotoBubble = RoundedView{
