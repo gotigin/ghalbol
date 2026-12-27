@@ -19,7 +19,7 @@ use windows::Win32::UI::Notifications::{
 };
 use windows::core::{BOOL, GUID, HSTRING, IUnknown, Interface, PCWSTR, Ref, Result, implement};
 
-use crate::desktop_notice::{Kind, Notice, Shown, Slots, app_label, clicked};
+use crate::desktop_notice::{Kind, Notice, Shown, Slots, Sound, app_label, clicked};
 
 /// The release app's COM object. The same number stands in `scripts/msix/pack_msix.sh`.
 const RELEASE: GUID = GUID::from_u128(0x7b0c54de_3f0e_4c1a_9c55_6a4f0e2d91b7);
@@ -46,21 +46,33 @@ impl Desktop {
         Self { slots, app_id, last_id: 0 }
     }
 
-    pub fn show(&mut self, slot: &str, notice: &Notice) -> Result<()> {
-        let old = self.slots.lock().get(slot).map(|s| (s.id, s.count + 1));
-        let (id, count) = old.unwrap_or_else(|| {
+    pub fn show(&mut self, slot: &str, notice: &Notice, count: u32, sound: Sound) -> Result<()> {
+        let old = self.slots.lock().get(slot).map(|s| s.id);
+        let id = old.unwrap_or_else(|| {
             self.last_id += 1;
-            (self.last_id, 1)
+            self.last_id
         });
         let document = XmlDocument::new()?;
-        document.LoadXml(&HSTRING::from(xml(id, notice, count)))?;
+        document.LoadXml(&HSTRING::from(xml(id, notice, count, sound)))?;
         let toast = ToastNotification::CreateToastNotification(&document)?;
         // The same tag replaces the older notice.
         toast.SetTag(&HSTRING::from(id.to_string()))?;
         toast.SetGroup(&HSTRING::from(GROUP))?;
-        let shown = Shown { id, count, click: notice.click.clone() };
+        // It changes among the notices, and does not come up once more.
+        toast.SetSuppressPopup(sound == Sound::Silent)?;
+        let shown = Shown { id, count, notice: notice.clone() };
         self.slots.lock().insert(slot.to_string(), shown);
         self.notifier()?.Show(&toast)
+    }
+
+    /// Windows does not say when the person has cleared one away, but keeps a list.
+    pub fn is_up(&self, id: u32) -> bool {
+        let tag = HSTRING::from(id.to_string());
+        let list = ToastNotificationManager::History().and_then(|history| match &self.app_id {
+            Some(app) => history.GetHistoryWithId(app),
+            None => history.GetHistory(),
+        });
+        list.is_ok_and(|list| list.into_iter().any(|toast| toast.Tag().is_ok_and(|t| t == tag)))
     }
 
     pub fn close(&self, id: u32) {
@@ -86,13 +98,14 @@ fn is_packaged() -> bool {
     unsafe { GetCurrentPackageFullName(&mut length, None) != APPMODEL_ERROR_NO_PACKAGE }
 }
 
-fn xml(id: u32, notice: &Notice, count: u32) -> String {
+fn xml(id: u32, notice: &Notice, count: u32, sound: Sound) -> String {
     let title = escape(&notice.title(count));
     let body = escape(&notice.body());
     let open = escape(&crate::i18n::tc("notify_open_app"));
     // A call stays until it is over; Windows wants a button on such a notice. The app itself rings.
     let (scenario, audio) = match notice.kind {
         Kind::Call => (" scenario=\"incomingCall\"", "<audio silent=\"true\"/>"),
+        _ if sound == Sound::Silent => ("", "<audio silent=\"true\"/>"),
         Kind::Unlock => ("", "<audio silent=\"true\"/>"),
         Kind::Message | Kind::MissedCall => ("", "<audio src=\"ms-winsoundevent:Notification.IM\"/>"),
     };
@@ -271,7 +284,7 @@ mod tests {
 
     #[test]
     fn a_name_cannot_change_the_notice() {
-        let xml = xml(7, &notice(Kind::Message, Some("Reply")), 3);
+        let xml = xml(7, &notice(Kind::Message, Some("Reply")), 3, Sound::Heard);
         assert!(xml.contains("<text>&lt;Asha&gt; &amp; &quot;Co&quot;  (3)</text>"));
         assert!(xml.contains("arguments=\"7 reply\""));
         // Windows keeps the notice: it must not say whose chat it is.
@@ -280,7 +293,7 @@ mod tests {
 
     #[test]
     fn a_call_stays_up_and_leaves_the_ringing_to_the_app() {
-        let xml = xml(1, &notice(Kind::Call, None), 1);
+        let xml = xml(1, &notice(Kind::Call, None), 1, Sound::Heard);
         assert!(xml.contains("scenario=\"incomingCall\"") && xml.contains("silent=\"true\""));
         assert!(xml.contains("<action "));
     }
@@ -317,14 +330,22 @@ mod tests {
         let slots = Slots::default();
         let mut desktop = Desktop::new(slots.clone());
         assert!(desktop.app_id.is_some(), "a test program is in no package");
-        desktop.show("02ab", &notice(Kind::Message, Some("Reply"))).unwrap();
+        desktop.show("02ab", &notice(Kind::Message, Some("Reply")), 1, Sound::Heard).unwrap();
         pause();
         assert_eq!(up().0, 1);
-        desktop.show("02ab", &notice(Kind::Message, Some("Reply"))).unwrap();
+        desktop.show("02ab", &notice(Kind::Message, Some("Reply")), 2, Sound::Heard).unwrap();
         pause();
         let (count, xml) = up();
         assert_eq!(count, 1, "the newer notice takes the place of the older");
-        assert!(xml.contains("(2)"), "{xml}");
+        assert!(xml.contains("(2)") && xml.contains("<input"), "{xml}");
+
+        // The app was locked: the same notice, without the field.
+        assert!(desktop.is_up(1) && !desktop.is_up(9));
+        desktop.show("02ab", &notice(Kind::Message, None), 2, Sound::Silent).unwrap();
+        pause();
+        let (count, xml) = up();
+        assert_eq!(count, 1);
+        assert!(xml.contains("(2)") && !xml.contains("<input"), "{xml}");
 
         // What Windows does when the person clicks.
         // SAFETY: COM runs on this thread since `Desktop::new`.
@@ -336,7 +357,7 @@ mod tests {
         assert!(crate::desktop_wake::take_window_raise().is_some());
 
         desktop.close(1);
-        desktop.show("call", &notice(Kind::Call, None)).unwrap();
+        desktop.show("call", &notice(Kind::Call, None), 1, Sound::Heard).unwrap();
         pause();
         let (count, xml) = up();
         assert_eq!(count, 1);

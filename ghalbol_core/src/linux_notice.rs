@@ -9,7 +9,7 @@ use zbus::MatchRule;
 use zbus::blocking::{Connection, MessageIterator};
 use zbus::zvariant::Value;
 
-use crate::desktop_notice::{Kind, Notice, Shown, Slots, clicked};
+use crate::desktop_notice::{Kind, Notice, Shown, Slots, Sound, clicked};
 
 const SERVER: &str = "org.freedesktop.Notifications";
 const PATH: &str = "/org/freedesktop/Notifications";
@@ -24,18 +24,23 @@ impl Desktop {
         Self { slots, bus: None }
     }
 
-    pub fn show(&mut self, slot: &str, notice: &Notice) -> zbus::Result<()> {
+    pub fn show(&mut self, slot: &str, notice: &Notice, count: u32, sound: Sound) -> zbus::Result<()> {
         if let Some(bus) = &self.bus {
-            if post(bus, &self.slots, slot, notice).is_ok() {
+            if post(bus, &self.slots, slot, notice, count, sound).is_ok() {
                 return Ok(());
             }
         }
         // The first notice, or the server has been replaced since the last one.
         self.bus = None;
         let bus = connect(&self.slots)?;
-        post(&bus, &self.slots, slot, notice)?;
+        post(&bus, &self.slots, slot, notice, count, sound)?;
         self.bus = Some(bus);
         Ok(())
+    }
+
+    /// The server says when one is closed (`listen`).
+    pub fn is_up(&self, _id: u32) -> bool {
+        true
     }
 
     pub fn close(&self, id: u32) {
@@ -59,12 +64,19 @@ fn connect(slots: &Slots) -> zbus::Result<Connection> {
     Ok(connection)
 }
 
-fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> zbus::Result<()> {
-    let (replaces, count) = slots.lock().get(slot).map_or((0, 1), |s| (s.id, s.count + 1));
+fn post(
+    connection: &Connection,
+    slots: &Slots,
+    slot: &str,
+    notice: &Notice,
+    count: u32,
+    sound: Sound,
+) -> zbus::Result<()> {
+    let replaces = slots.lock().get(slot).map_or(0, |s| s.id);
     let title = notice.title(count);
     // Servers read it as markup.
     let body = escape(&notice.body());
-    let (category, sound) = match notice.kind {
+    let (category, name) = match notice.kind {
         Kind::Call => ("call.incoming", Some("phone-incoming-call")),
         Kind::MissedCall => ("call.unanswered", Some("message-new-instant")),
         Kind::Message => ("im.received", Some("message-new-instant")),
@@ -76,9 +88,10 @@ fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> 
         ("category", Value::from(category)),
         ("urgency", Value::from(if notice.kind == Kind::Call { 2u8 } else { 1u8 })),
     ]);
-    if let Some(sound) = sound {
-        hints.insert("sound-name", Value::from(sound));
-    }
+    match name.filter(|_| sound == Sound::Heard) {
+        Some(name) => hints.insert("sound-name", Value::from(name)),
+        None => hints.insert("suppress-sound", Value::from(true)),
+    };
     let open = crate::i18n::tc("notify_open_app");
     let mut actions = vec!["default", open.as_str()];
     if let Some(reply) = notice.reply.as_deref().filter(|_| has_reply_field(connection)) {
@@ -103,7 +116,7 @@ fn post(connection: &Connection, slots: &Slots, slot: &str, notice: &Notice) -> 
         ),
     )?;
     let id: u32 = reply.body().deserialize()?;
-    slots.lock().insert(slot.to_string(), Shown { id, count, click: notice.click.clone() });
+    slots.lock().insert(slot.to_string(), Shown { id, count, notice: notice.clone() });
     Ok(())
 }
 

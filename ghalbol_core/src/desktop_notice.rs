@@ -30,6 +30,7 @@ pub(crate) enum Kind {
     Unlock,
 }
 
+#[derive(Clone)]
 pub(crate) struct Notice {
     pub kind: Kind,
     pub title: String,
@@ -55,11 +56,19 @@ impl Notice {
     }
 }
 
+/// Silent: a notice that is up already changes.
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum Sound {
+    Heard,
+    Silent,
+}
+
 enum Job {
     #[cfg(target_os = "windows")]
     Listen,
     Show(String, Notice),
     Close(String),
+    TakeReplies,
     CloseAll(Sender<()>),
 }
 
@@ -67,7 +76,7 @@ enum Job {
 pub(crate) struct Shown {
     pub id: u32,
     pub count: u32,
-    pub click: Click,
+    pub notice: Notice,
 }
 
 /// The notices that are up, by their place.
@@ -80,7 +89,7 @@ impl Slots {
     }
 
     pub fn click(&self, id: u32) -> Option<Click> {
-        self.lock().values().find(|s| s.id == id).map(|s| s.click.clone())
+        self.lock().values().find(|s| s.id == id).map(|s| s.notice.click.clone())
     }
 
     /// The person answered in the notice itself.
@@ -98,6 +107,11 @@ pub(crate) fn show(slot: String, notice: Notice) {
 
 pub(crate) fn close(slot: &str) {
     send(Job::Close(slot.to_string()));
+}
+
+/// The notices that offer an answer stay, without the field.
+pub(crate) fn take_replies() {
+    send(Job::TakeReplies);
 }
 
 /// Before the app exits: nobody would answer a click any more.
@@ -131,7 +145,7 @@ fn send(job: Job) -> bool {
     let mut worker = WORKER.get_or_init(|| Mutex::new(None)).lock().unwrap_or_else(|e| e.into_inner());
     if worker.is_none() {
         // Nothing was posted yet.
-        if matches!(job, Job::Close(_) | Job::CloseAll(_)) {
+        if matches!(job, Job::Close(_) | Job::TakeReplies | Job::CloseAll(_)) {
             return false;
         }
         let (tx, rx) = channel();
@@ -149,7 +163,8 @@ fn work(jobs: &Receiver<Job>) {
             #[cfg(target_os = "windows")]
             Job::Listen => {}
             Job::Show(slot, notice) => {
-                match desktop.show(&slot, &notice) {
+                let count = slots.lock().get(&slot).map_or(1, |s| s.count + 1);
+                match desktop.show(&slot, &notice, count, Sound::Heard) {
                     Ok(()) => crate::flow_log::info("notice", format!("shown: {:?}", notice.kind)),
                     Err(e) => crate::flow_log::warn("notice", format!("not shown: {e}")),
                 }
@@ -158,6 +173,24 @@ fn work(jobs: &Receiver<Job>) {
                 let gone = slots.lock().remove(&slot);
                 if let Some(shown) = gone {
                     desktop.close(shown.id);
+                }
+            }
+            Job::TakeReplies => {
+                let open: Vec<_> = slots
+                    .lock()
+                    .iter()
+                    .filter(|(_, shown)| shown.notice.reply.is_some())
+                    .map(|(slot, shown)| (slot.clone(), shown.id, shown.count, shown.notice.clone()))
+                    .collect();
+                for (slot, id, count, notice) in open {
+                    if !desktop.is_up(id) {
+                        slots.lock().remove(&slot);
+                        continue;
+                    }
+                    let without = Notice { reply: None, ..notice };
+                    if let Err(e) = desktop.show(&slot, &without, count, Sound::Silent) {
+                        crate::flow_log::warn("notice", format!("still offers an answer: {e}"));
+                    }
                 }
             }
             Job::CloseAll(done) => {
