@@ -60,7 +60,7 @@ Manifest already sets `GhalbolBackupAgent` for Android's backup ([ACCOUNT_COPY.m
 4. Data safety from [`DATA_SAFETY.md`](DATA_SAFETY.md)
 5. Content rating — 1:1 chat, not a public feed; not directed at children
 6. Upload the release-signed AAB at version code **greater than** the highest code already on Play (11 is ready)
-7. Declarations that Play asks for with this version: foreground services with a video each, and full-screen notices ([texts](PLAY_STORE_LISTING.md#android-process))
+7. Declarations that Play asks for with this version: foreground services with a video each, and full-screen notices ([texts](PLAY_STORE_LISTING.md#android-process)). Play shows these forms only after the upload, and refuses even an internal test release until the foreground services are answered
 8. Roll out internal testing before production
 
 ## Related

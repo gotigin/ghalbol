@@ -20,7 +20,7 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
 - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
 - Chats are kept encrypted on your device and open with your password, or your fingerprint if you like
-- "Hide my address": your contacts never see your internet address
+- "Hide my address": with this switch on, your contacts never see your internet address
 
 **Everything a chat needs**
 - Replies, reactions with any emoji, pinned messages, and delivered and read marks
@@ -37,13 +37,12 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 
 **Easy to begin**
 - Choose a password and send an invitation link, or let the other person scan your code
-- Get your account back after losing your phone: keep an encrypted copy in your own Google backup, or in a file
+- Get your account back after losing your phone: keep an encrypted copy in your own Google backup, or in a file. Photos and voice messages are not in it
 - In more than 100 languages
 
 **Good to know**
 - One-to-one chats only, no groups
 - After restarting your phone, open GhalBol once and unlock it, so that messages and calls reach you
-- If a network blocks GhalBol, the app can use Tor when it is available
 - We can't reset your password, because we don't have it. Keep it safe
 
 GhalBol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Questions: support@gotigin.com or ghalbol.com.
@@ -113,7 +112,7 @@ Play's own example for "Remote messaging" is passing texts between a person's de
 
 ## App access
 
-No sign-in to hand to the reviewers. Text: "No account with us is needed. Choose any password on the first screen. To try messages and calls, install the app on two devices, open Invite on one and scan the code with the other."
+Choose "restricted", user name "none", password "GhalBol-review-1". Text: "There is no account with us and no login on a server. On the first start, choose a password in the app yourself, for example GhalBol-review-1, type it twice and continue with 'Start with a new account'. Everything is then open. To try messages and calls, install the app on two devices: open Invite on one and scan its code with the other."
 
 ## Banner
 
