@@ -494,3 +494,7 @@ unmute_messages	የመልዕክት ድምፅ አብራ
 mute_hours	ለ8 ሰዓታት
 mute_week	ለ1 ሳምንት
 mute_always	ሁልጊዜ
+
+# ——— Photos and passing on ———
+forward	አስተላልፍ
+forwarded	ተላልፏል

@@ -494,3 +494,7 @@ unmute_messages	Willakuykunap kunkanta kutichiy
 mute_hours	8 horapaq
 mute_week	1 semanapaq
 mute_always	Wiñaypaq
+
+# ——— Photos and passing on ———
+forward	Hukman apachiy
+forwarded	Hukman apachisqaña

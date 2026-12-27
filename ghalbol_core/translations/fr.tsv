@@ -494,3 +494,7 @@ unmute_messages	Rétablir le son des messages
 mute_hours	Pendant 8 heures
 mute_week	Pendant 1 semaine
 mute_always	Toujours
+
+# ——— Photos and passing on ———
+forward	Transférer
+forwarded	Transféré

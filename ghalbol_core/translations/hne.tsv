@@ -472,3 +472,7 @@ unmute_messages	संदेस ले म्यूट हटावव
 mute_hours	8 घंटा बर
 mute_week	1 हफ्ता बर
 mute_always	हमेसा
+
+# ——— Photos and passing on ———
+forward	आगू भेजव
+forwarded	आगू भेज दे गिस

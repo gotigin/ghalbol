@@ -494,3 +494,7 @@ unmute_messages	Remete son mesaj yo
 mute_hours	Pou 8 èdtan
 mute_week	Pou 1 semèn
 mute_always	Toujou
+
+# ——— Photos and passing on ———
+forward	Transfere
+forwarded	Transfere deja

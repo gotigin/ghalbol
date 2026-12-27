@@ -26,6 +26,7 @@ mod app_chat;
 mod app_chat_list;
 mod app_copies;
 mod app_contact;
+mod app_forward;
 mod app_help;
 mod app_live;
 mod app_message;
@@ -346,6 +347,9 @@ pub struct App {
     /// Picked photos and files that wait for a caption and Send (`app_send_files.rs`).
     #[rust]
     files_to_send: Option<crate::app_send_files::FilesToSend>,
+    /// What is passed on, while the person chooses who gets it (`app_forward.rs`).
+    #[rust]
+    forward: Option<crate::app_forward::Forward>,
     #[rust]
     seen_send_file: f64,
     /// Painted messages, same order as `chat_log`; what a hold or a swipe acts on.

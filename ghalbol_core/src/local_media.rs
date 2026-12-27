@@ -60,7 +60,6 @@ pub(crate) fn write(cfg: &StorageConfig, path: &Path, bytes: &[u8]) -> Result<()
 
 /// Save what `content` gives, piece by piece, as a file of the app's own store. The file appears
 /// only once it is complete. Returns its size.
-#[cfg_attr(not(any(test, target_os = "android")), expect(dead_code))]
 pub(crate) fn write_from(cfg: &StorageConfig, path: &Path, content: &mut dyn Read) -> Result<u64, String> {
     let name = path
         .to_str()
@@ -187,6 +186,11 @@ impl Source {
         Ok(())
     }
 
+    /// The whole content, for a function that reads.
+    pub(crate) fn reader(self) -> SourceReader {
+        SourceReader { source: self, next: 0, piece: Zeroizing::new(Vec::new()), read: 0 }
+    }
+
     fn into_bytes(self) -> Result<Vec<u8>, String> {
         if let Self::Whole(mut bytes) = self {
             return Ok(std::mem::take(&mut *bytes));
@@ -195,6 +199,33 @@ impl Source {
         self.copy_to(&mut out)?;
         Ok(out)
     }
+}
+
+pub(crate) struct SourceReader {
+    source: Source,
+    next: u64,
+    piece: Zeroizing<Vec<u8>>,
+    /// How much of `piece` was given out.
+    read: usize,
+}
+
+impl Read for SourceReader {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        if self.read == self.piece.len() && self.next < piece_count(self.source.len()) {
+            self.piece = Zeroizing::new(self.source.read_piece(self.next).map_err(std::io::Error::other)?);
+            self.next += 1;
+            self.read = 0;
+        }
+        let n = buf.len().min(self.piece.len() - self.read);
+        buf[..n].copy_from_slice(&self.piece[self.read..self.read + n]);
+        self.read += n;
+        Ok(n)
+    }
+}
+
+/// Whether `path` means a file of the app's own store, and not one the person sent from elsewhere.
+pub(crate) fn is_own(cfg: &StorageConfig, path: &str) -> bool {
+    own_name(cfg, path).is_some()
 }
 
 /// Name inside the store of the file a transcript row's path means, also after the app's data was
@@ -426,6 +457,10 @@ mod tests {
             assert_eq!(super::len(&cfg, as_text), Some(len as u64));
             assert_eq!(read(&cfg, as_text).unwrap(), content);
             assert_eq!(read_own_file(&cfg, as_text).unwrap(), content);
+            let copy = root.join(format!("attach/outgoing/1/m{len}.mp4"));
+            write_from(&cfg, &copy, &mut own_source(&cfg, as_text).unwrap().reader()).unwrap();
+            assert_eq!(read(&cfg, copy.to_str().unwrap()).unwrap(), content);
+            remove(&cfg, copy.to_str().unwrap()).unwrap();
             assert_eq!(fs::read(copy_for_viewer(&cfg, as_text).unwrap()).unwrap(), content);
             remove(&cfg, as_text).unwrap();
             assert!(read(&cfg, as_text).is_err());

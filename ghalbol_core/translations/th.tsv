@@ -494,3 +494,7 @@ unmute_messages	เปิด​เสียง​ข้อความ
 mute_hours	เป็น​เวลา 8 ชั่วโมง
 mute_week	เป็น​เวลา 1 สัปดาห์
 mute_always	ตลอดไป
+
+# ——— Photos and passing on ———
+forward	ส่ง​ต่อ
+forwarded	ส่ง​ต่อ​แล้ว

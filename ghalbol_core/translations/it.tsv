@@ -472,3 +472,7 @@ unmute_messages	Riattiva audio messaggi
 mute_hours	Per 8 ore
 mute_week	Per 1 settimana
 mute_always	Sempre
+
+# ——— Photos and passing on ———
+forward	Inoltra
+forwarded	Inoltrato

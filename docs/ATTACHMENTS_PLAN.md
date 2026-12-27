@@ -119,6 +119,10 @@ Code: `apps/ghalbol/src/app_send_files.rs`, `send_files_view`.
 - Android gives access to a picked file only for now, so `host::keep_picked_file` first copies it, encrypted, to `attach/outgoing/`, off the UI thread. Send waits until all are kept. What is taken out, or left behind when the page closes, is removed again (`host::drop_picked_file`).
 - The page closes with Back, when another chat opens, and on lock and log out. An incoming call covers it; after the call it is there again.
 
+### Forward
+
+`host::forward_message` sends a photo or file on to other contacts, with its caption. A file in our own encrypted store is copied for each of them to `attach/outgoing/`, piece by piece and encrypted; a file elsewhere on the device is sent from where it is. A file that has not arrived cannot be forwarded.
+
 ---
 
 ## Ownership

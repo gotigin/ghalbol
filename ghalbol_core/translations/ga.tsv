@@ -472,3 +472,7 @@ unmute_messages	Díbhalbhaigh teachtaireachtaí
 mute_hours	Ar feadh 8 n-uaire
 mute_week	Ar feadh 1 seachtain
 mute_always	I gcónaí
+
+# ——— Photos and passing on ———
+forward	Cuir ar aghaidh
+forwarded	Curtha ar aghaidh

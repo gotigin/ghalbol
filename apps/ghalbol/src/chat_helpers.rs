@@ -599,6 +599,8 @@ pub(crate) mod bubble_tests {
             include_str!("app_call.rs"),
             include_str!("app_chat.rs"),
             include_str!("app_contact.rs"),
+            include_str!("app_forward.rs"),
+            include_str!("app_send_files.rs"),
             include_str!("app_message.rs"),
             include_str!("app_only_chat.rs"),
             include_str!("app_shell.rs"),

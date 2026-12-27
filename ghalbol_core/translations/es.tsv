@@ -494,3 +494,7 @@ unmute_messages	Dejar de silenciar mensajes
 mute_hours	Durante 8 horas
 mute_week	Durante 1 semana
 mute_always	Siempre
+
+# ——— Photos and passing on ———
+forward	Reenviar
+forwarded	Mensaje reenviado

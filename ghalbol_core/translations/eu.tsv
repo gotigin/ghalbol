@@ -494,3 +494,7 @@ unmute_messages	Aktibatu mezuen soinua
 mute_hours	8 orduz
 mute_week	Astebetez
 mute_always	Beti
+
+# ——— Photos and passing on ———
+forward	Birbidali
+forwarded	Birbidalita

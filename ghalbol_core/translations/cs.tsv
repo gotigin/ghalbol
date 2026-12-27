@@ -494,3 +494,7 @@ unmute_messages	Zrušit ztlumení zpráv
 mute_hours	Na 8 hodin
 mute_week	Na 1 týden
 mute_always	Vždy
+
+# ——— Photos and passing on ———
+forward	Přeposlat
+forwarded	Přeposláno

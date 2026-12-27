@@ -472,3 +472,7 @@ unmute_messages	Включить звук сообщений
 mute_hours	На 8 часов
 mute_week	На 1 неделю
 mute_always	Всегда
+
+# ——— Photos and passing on ———
+forward	Переслать
+forwarded	Переслано

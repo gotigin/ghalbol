@@ -472,3 +472,7 @@ unmute_messages	Мессежийн дууг нээх
 mute_hours	8 цаг
 mute_week	1 долоо хоног
 mute_always	Үргэлж
+
+# ——— Photos and passing on ———
+forward	Дамжуулах
+forwarded	Дамжууллаа

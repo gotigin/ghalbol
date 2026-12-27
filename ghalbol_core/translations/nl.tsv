@@ -472,3 +472,7 @@ unmute_messages	Dempen van berichten opheffen
 mute_hours	8 uur lang
 mute_week	1 week lang
 mute_always	Altijd
+
+# ——— Photos and passing on ———
+forward	Doorsturen
+forwarded	Doorgestuurd
