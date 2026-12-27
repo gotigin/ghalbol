@@ -154,8 +154,10 @@ impl App {
         let show_secret = by_key || (setup && !self.create_new);
         let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
         #[cfg(target_os = "android")]
+        let locked_here = self.ui_locked && !self.joined_running;
+        #[cfg(target_os = "android")]
         let show_biometric =
-            exists && !by_key && !deleting && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
+            exists && !by_key && !deleting && host::biometric_unlock_available(&self.namespace) && !locked_here;
         #[cfg(not(target_os = "android"))]
         let show_biometric = false;
         let algo_line = if show_algo {
@@ -269,6 +271,10 @@ impl App {
         // Any other screen opened during a call has the call as a small window over it.
         if screen != "call" && self.call_open {
             self.call.small = true;
+            if screen == "identity" {
+                // Whoever types a password here is not looking at the call.
+                host::turn_call_camera_off();
+            }
         }
         self.show_call_layer(cx, screen == "call");
         if screen == "hub" {
@@ -1105,6 +1111,7 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
+                self.joined_running = false;
                 self.set_only_chat(false);
                 self.use_key = false;
                 self.confirm_delete = false;
@@ -1125,6 +1132,8 @@ impl App {
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
+                self.ui_locked = false;
+                self.joined_running = false;
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
@@ -1292,12 +1301,27 @@ impl App {
         self.look_at_permissions = !self.asking_notices;
     }
 
+    /// A window that opens while the account is open (Android closed the last one and kept the app)
+    /// is a locked one: it asks for the password, and a call that is on shows over it.
+    pub(crate) fn join_running_session(&mut self) {
+        self.session = host::running_session(&self.namespace);
+        self.ui_locked = self.session.is_some();
+        self.joined_running = self.ui_locked;
+        // The last window may have left with a chat open; nobody reads it now.
+        host::set_open_room(None);
+        if self.ui_locked {
+            self.drafts = host::drafts(&self.namespace);
+            self.drafts_saved = self.drafts.clone();
+        }
+    }
+
     /// Lock: only the password screen may show until the password, key or fingerprint opens it
     /// (see [`Self::hold_lock`]), and what was readable leaves the screens' memory. The session
     /// stays, because messages and calls keep coming in.
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.end_live();
         self.ui_locked = true;
+        self.joined_running = false;
         self.forget_messages(cx);
         self.use_key = false;
         self.confirm_delete = false;
@@ -1918,6 +1942,11 @@ fn screen_allowed(ui_locked: bool, only_chat: bool, screen: &str) -> &str {
     }
 }
 
+/// The window shows the password screen, or a call over it.
+pub(crate) fn asks_for_password(session: bool, ui_locked: bool) -> bool {
+    !session || ui_locked
+}
+
 /// True when a join error should use the chat status strip (room visible).
 pub(crate) fn invite_join_error_targets_chat(
     open_peer: &str,
@@ -1940,7 +1969,7 @@ fn secret_fields(page: &str) -> [bool; 3] {
 
 #[cfg(test)]
 mod chat_status_tests {
-    use super::{invite_join_error_targets_chat, notice_time, screen_allowed};
+    use super::{asks_for_password, invite_join_error_targets_chat, notice_time, screen_allowed};
 
     #[test]
     fn a_locked_app_has_only_the_password_screen_and_the_call() {
@@ -1952,6 +1981,13 @@ mod chat_status_tests {
         }
         assert_eq!(screen_allowed(true, false, "call"), "call");
         assert_eq!(screen_allowed(false, true, "call"), "call");
+    }
+
+    #[test]
+    fn a_window_is_locked_until_it_was_unlocked_here() {
+        assert!(asks_for_password(false, false), "a new window, or none");
+        assert!(asks_for_password(true, true), "locked, or joined to an account that is open");
+        assert!(!asks_for_password(true, false));
     }
 
     #[test]

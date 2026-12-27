@@ -94,6 +94,12 @@ pub fn session_unlocked() -> bool {
         .is_some()
 }
 
+/// `(public_key_hex, identity_wire)` of the unlocked identity.
+pub(crate) fn unlocked_keys() -> Option<(String, String)> {
+    let held = session_mx().lock().ok()?;
+    held.as_ref().map(|ident| (ident.public_key_hex(), ident.identity_wire()))
+}
+
 /// Installs the unlocked identity for the in-process session.
 pub(crate) fn install_unlocked_identity(
     ident: crate::DecryptedIdentity,
