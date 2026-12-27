@@ -51,18 +51,15 @@ linux_lead	x86_64-produksiebondel. Pak die argief uit en laat loop ./install.sh 
 linux_download	Laai die Linux-bondel af
 invite_kicker	Uitnodiging
 invite_h1	Sluit by GhalBol aan
-invite_embedded_title	Oopgemaak binne ’n ander toepassing (bv. WhatsApp)
-invite_embedded_body	Hierdie ingeboude blaaier kan nie GhalBol oopmaak nie. Tik die kieslys en maak hierdie bladsy in Chrome oop, of kopieer die toepassingskakel en plak dit in GhalBol → Sluit aan.
-invite_hint	Tik hier onder op Maak in GhalBol oop. As niks gebeur nie, kopieer die toepassingskakel en plak dit in GhalBol (Sluit aan).
+invite_come_back	Kom terug na hierdie bladsy en maak die uitnodiging oop.
+invite_again	Gaan terug na die klets en tik weer op die uitnodiging, of kopieer die skakel en plak dit in GhalBol onder “Sluit aan”.
+invite_not_here	GhalBol werk nog nie op hierdie toestel nie. Maak hierdie uitnodiging op ’n Android-foon of ’n Linux-rekenaar oop.
 invite_open	Maak in GhalBol oop
 copy_web	Kopieer webskakel
-copy_app	Kopieer toepassingskakel
 invite_install	Installeer die toepassing
-invite_bad	Gebruik ’n skakel soos https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} gekopieer
 copy_prompt	Kopieer hierdie {label}
 label_web	Webskakel
-label_app	Toepassingskakel
 notfound_title	Bladsy nie gevind nie — GhalBol
 notfound_h1	Bladsy nie gevind nie
 notfound_body	Daar is niks by hierdie adres nie. ’n Uitnodigingskakel lyk soos ghalbol.com/connect/… — maak seker dit is volledig gekopieer.

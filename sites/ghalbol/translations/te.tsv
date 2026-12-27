@@ -51,18 +51,15 @@ linux_lead	x86_64 ఉత్పత్తి బండిల్. ఆర్కై�
 linux_download	Linux బండిల్ డౌన్‌లోడ్
 invite_kicker	ఆహ్వానం
 invite_h1	GhalBolలో చేరండి
-invite_embedded_title	మరో యాప్ లోపల తెరవబడింది (ఉదా. WhatsApp)
-invite_embedded_body	ఈ లోపలి బ్రౌజర్ GhalBolను తెరవలేదు. మెనూను నొక్కి ఈ పేజీని Chromeలో తెరవండి, లేదా యాప్ లింక్‌ను కాపీ చేసి GhalBol → చేరు లో అతికించండి.
-invite_hint	కింద GhalBolలో తెరవండి నొక్కండి. ఏమీ కాకపోతే యాప్ లింక్‌ను కాపీ చేసి GhalBol (చేరు) లో అతికించండి.
+invite_come_back	ఈ పేజీకి తిరిగి వచ్చి ఆహ్వానాన్ని తెరవండి.
+invite_again	చాట్‌కు తిరిగి వెళ్లి ఆహ్వానాన్ని మళ్లీ తాకండి, లేదా లింక్‌ను కాపీ చేసి GhalBol లో “చేరండి” వద్ద అతికించండి.
+invite_not_here	GhalBol ఇంకా ఈ పరికరంలో పనిచేయదు. ఈ ఆహ్వానాన్ని Android ఫోన్‌లో లేదా Linux కంప్యూటర్‌లో తెరవండి.
 invite_open	GhalBolలో తెరవండి
 copy_web	వెబ్ లింక్ కాపీ
-copy_app	యాప్ లింక్ కాపీ
 invite_install	యాప్ ఇన్‌స్టాల్ చేయండి
-invite_bad	ఇలాంటి లింక్ వాడండి: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} కాపీ అయింది
 copy_prompt	ఈ {label}ను కాపీ చేయండి
 label_web	వెబ్ లింక్
-label_app	యాప్ లింక్
 notfound_title	పేజీ కనబడలేదు — GhalBol
 notfound_h1	పేజీ కనబడలేదు
 notfound_body	ఈ చిరునామాలో ఏమీ లేదు. ఆహ్వాన లింక్ ఇలా కనిపిస్తుంది: ghalbol.com/connect/… — పూర్తిగా కాపీ అయిందో చూడండి.

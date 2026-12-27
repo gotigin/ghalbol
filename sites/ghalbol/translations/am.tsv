@@ -51,18 +51,15 @@ linux_lead	የ x86_64 ምርት ጥቅል። ማህደሩን ያውጡ፣ ከዚ
 linux_download	የ Linux ጥቅል ያውርዱ
 invite_kicker	ግብዣ
 invite_h1	በ GhalBol ይቀላቀሉ
-invite_embedded_title	በሌላ መተግበሪያ ውስጥ ተከፍቷል (ለምሳሌ WhatsApp)
-invite_embedded_body	ይህ ውስጣዊ አሳሽ GhalBolን መክፈት አይችልም። ምናሌውን ይንኩ እና ይህን ገጽ በ Chrome ይክፈቱ፣ ወይም የመተግበሪያ አገናኙን ይቅዱ እና በ GhalBol → ይቀላቀሉ ውስጥ ይለጥፉ።
-invite_hint	ከታች በ GhalBol ክፈት ይንኩ። ምንም ካልሆነ የመተግበሪያ አገናኙን ይቅዱ እና በ GhalBol (ይቀላቀሉ) ውስጥ ይለጥፉ።
+invite_come_back	ወደዚህ ገጽ ተመልሰው ግብዣውን ይክፈቱ።
+invite_again	ወደ ውይይቱ ተመልሰው ግብዣውን እንደገና ይንኩ፣ ወይም አገናኙን ቀድተው በ GhalBol ውስጥ “ተቀላቀል” ላይ ይለጥፉ።
+invite_not_here	GhalBol በዚህ መሣሪያ ላይ ገና አይሠራም። ይህን ግብዣ በ Android ስልክ ወይም በ Linux ኮምፒውተር ይክፈቱ።
 invite_open	በ GhalBol ክፈት
 copy_web	የድር አገናኝ ቅዳ
-copy_app	የመተግበሪያ አገናኝ ቅዳ
 invite_install	መተግበሪያውን ጫን
-invite_bad	እንደ https://ghalbol.com/connect/<public_key_hex> ያለ አገናኝ ይጠቀሙ
 copy_done	{label} ተቀድቷል
 copy_prompt	ይህን {label} ቅዳ
 label_web	የድር አገናኝ
-label_app	የመተግበሪያ አገናኝ
 notfound_title	ገጹ አልተገኘም — GhalBol
 notfound_h1	ገጹ አልተገኘም
 notfound_body	በዚህ አድራሻ ምንም የለም። የግብዣ አገናኝ እንደ ghalbol.com/connect/… ይመስላል — ሙሉ በሙሉ መቅዳቱን ያረጋግጡ።

@@ -51,18 +51,15 @@ linux_lead	x86_64 üretim paketi. Arşivi açın, sonra ./install.sh çalıştı
 linux_download	Linux paketini indir
 invite_kicker	Davet
 invite_h1	GhalBol’da katılın
-invite_embedded_title	Başka bir uygulamanın içinde açıldı (ör. WhatsApp)
-invite_embedded_body	Bu yerleşik tarayıcı GhalBol’u açamaz. Menüye dokunup bu sayfayı Chrome’da açın veya uygulama bağlantısını kopyalayıp GhalBol → Katıl içine yapıştırın.
-invite_hint	Aşağıda GhalBol’da aç’a dokunun. Bir şey olmazsa uygulama bağlantısını kopyalayıp GhalBol (Katıl) içine yapıştırın.
+invite_come_back	Bu sayfaya geri dönün ve daveti açın.
+invite_again	Sohbete geri dönüp davete yeniden dokunun ya da bağlantıyı kopyalayıp GhalBol'da “Katıl” altına yapıştırın.
+invite_not_here	GhalBol bu cihazda henüz çalışmıyor. Bu daveti bir Android telefonda veya Linux bilgisayarda açın.
 invite_open	GhalBol’da aç
 copy_web	Web bağlantısını kopyala
-copy_app	Uygulama bağlantısını kopyala
 invite_install	Uygulamayı kur
-invite_bad	Şuna benzer bir bağlantı kullanın: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} kopyalandı
 copy_prompt	Bu {label} öğesini kopyala
 label_web	Web bağlantısı
-label_app	Uygulama bağlantısı
 notfound_title	Sayfa bulunamadı — GhalBol
 notfound_h1	Sayfa bulunamadı
 notfound_body	Bu adreste bir şey yok. Davet bağlantısı şöyle görünür: ghalbol.com/connect/… — tümünün kopyalandığını kontrol edin.

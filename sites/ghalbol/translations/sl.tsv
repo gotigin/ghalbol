@@ -51,18 +51,15 @@ linux_lead	Proizvodni paket x86_64. Razširite arhiv, nato zaženite ./install.s
 linux_download	Prenesite paket Linux
 invite_kicker	Vabilo
 invite_h1	Pridružite se na GhalBol
-invite_embedded_title	Odprto v drugi aplikaciji (npr. WhatsApp)
-invite_embedded_body	Ta vgrajeni brskalnik ne more odpreti GhalBol. Dotaknite se menija in odprite to stran v Chrome ali kopirajte povezavo aplikacije in jo prilepite v GhalBol → Pridruži se.
-invite_hint	Spodaj se dotaknite Odpri v GhalBol. Če se nič ne zgodi, kopirajte povezavo aplikacije in jo prilepite v GhalBol (Pridruži se).
+invite_come_back	Vrnite se na to stran in odprite vabilo.
+invite_again	Vrnite se v klepet in se znova dotaknite vabila ali kopirajte povezavo in jo prilepite v GhalBol pod “Pridruži se”.
+invite_not_here	GhalBol na tej napravi še ne deluje. Odprite to vabilo na telefonu Android ali računalniku Linux.
 invite_open	Odpri v GhalBol
 copy_web	Kopiraj spletno povezavo
-copy_app	Kopiraj povezavo aplikacije
 invite_install	Namesti aplikacijo
-invite_bad	Uporabite povezavo, kot je https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} je kopiran
 copy_prompt	Kopiraj ta {label}
 label_web	Spletna povezava
-label_app	Povezava aplikacije
 notfound_title	Stran ni najdena — GhalBol
 notfound_h1	Stran ni najdena
 notfound_body	Na tem naslovu ni ničesar. Povezava vabila je videti kot ghalbol.com/connect/… — preverite, ali je kopirana v celoti.

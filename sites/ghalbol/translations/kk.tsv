@@ -51,18 +51,15 @@ linux_lead	x86_64 өндірістік бумасы. Мұрағатты ашып
 linux_download	Linux бумасын жүктеу
 invite_kicker	Шақыру
 invite_h1	GhalBol-ға қосылу
-invite_embedded_title	Басқа қолданбаның ішінде ашылған (мысалы WhatsApp)
-invite_embedded_body	Бұл кірістірілген браузер GhalBol қолданбасын аша алмайды. Мәзірді түртіп, осы бетті Chrome-да ашыңыз, немесе қолданба сілтемесін көшіріп, GhalBol → Қосылу ішіне қойыңыз.
-invite_hint	Төменде GhalBol-да ашу түймесін түртіңіз. Ештеңе болмаса, қолданба сілтемесін көшіріп, GhalBol (Қосылу) ішіне қойыңыз.
+invite_come_back	Осы бетке қайта келіп, шақыруды ашыңыз.
+invite_again	Чатқа қайтып, шақыруды қайта түртіңіз немесе сілтемені көшіріп, GhalBol ішіндегі “Қосылу” бөліміне қойыңыз.
+invite_not_here	GhalBol бұл құрылғыда әзірге жұмыс істемейді. Бұл шақыруды Android телефонында немесе Linux компьютерінде ашыңыз.
 invite_open	GhalBol-да ашу
 copy_web	Веб сілтемесін көшіру
-copy_app	Қолданба сілтемесін көшіру
 invite_install	Қолданбаны орнату
-invite_bad	https://ghalbol.com/connect/<public_key_hex> сияқты сілтемені пайдаланыңыз
 copy_done	{label} көшірілді
 copy_prompt	Осы {label} көшіру
 label_web	Веб сілтемесі
-label_app	Қолданба сілтемесі
 notfound_title	Бет табылмады — GhalBol
 notfound_h1	Бет табылмады
 notfound_body	Бұл мекенжайда ештеңе жоқ. Шақыру сілтемесі ghalbol.com/connect/… сияқты көрінеді — толық көшірілгенін тексеріңіз.

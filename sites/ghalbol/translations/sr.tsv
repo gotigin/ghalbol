@@ -51,18 +51,15 @@ linux_lead	Производни пакет x86_64. Распакујте архи
 linux_download	Преузмите Linux пакет
 invite_kicker	Позивница
 invite_h1	Придружите се на GhalBol
-invite_embedded_title	Отворено унутар друге апликације (нпр. WhatsApp)
-invite_embedded_body	Овај уграђени прегледач не може да отвори GhalBol. Додирните мени и отворите ову страницу у Chrome, или копирајте везу апликације и налепите је у GhalBol → Придружи се.
-invite_hint	Додирните Отвори у GhalBol испод. Ако се ништа не деси, копирајте везу апликације и налепите је у GhalBol (Придружи се).
+invite_come_back	Вратите се на ову страницу и отворите позивницу.
+invite_again	Вратите се у ћаскање и поново додирните позивницу или копирајте везу и налепите је у GhalBol под “Придружи се”.
+invite_not_here	GhalBol још не ради на овом уређају. Отворите ову позивницу на Android телефону или Linux рачунару.
 invite_open	Отвори у GhalBol
 copy_web	Копирај веб везу
-copy_app	Копирај везу апликације
 invite_install	Инсталирај апликацију
-invite_bad	Користите везу попут https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} је копиран
 copy_prompt	Копирај овај {label}
 label_web	Веб веза
-label_app	Веза апликације
 notfound_title	Страница није пронађена — GhalBol
 notfound_h1	Страница није пронађена
 notfound_body	На овој адреси нема ничега. Веза позивнице изгледа као ghalbol.com/connect/… — проверите је ли копирана цела.

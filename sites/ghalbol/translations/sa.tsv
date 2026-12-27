@@ -51,18 +51,15 @@ linux_lead	x86_64 उत्पादनसञ्चयः. सङ्ग्रह
 linux_download	Linux सञ्चयम् अवतारयतु
 invite_kicker	आमन्त्रणम्
 invite_h1	GhalBol मध्ये युज्यताम्
-invite_embedded_title	अन्यअनुप्रयोगान्तः विवृतम् (यथा WhatsApp)
-invite_embedded_body	अयं अन्तर्यामी ब्राउजरः GhalBol उद्घाटयितुं न शक्नोति. सूचीं स्पृष्ट्वा इदं पृष्ठं Chrome मध्ये विवृणुतु, वा अनुप्रयोगसूत्रं प्रतिलिप्य GhalBol → युज्यताम् इत्यत्र स्थापयतु.
-invite_hint	अधः GhalBol मध्ये उद्घाटयतु इति स्पृशतु. किमपि न चेत् अनुप्रयोगसूत्रं प्रतिलिप्य GhalBol (युज्यताम्) इत्यत्र स्थापयतु.
+invite_come_back	इदं पृष्ठं प्रत्यागत्य आमन्त्रणम् उद्घाटयतु।
+invite_again	संवादं प्रत्यागत्य आमन्त्रणं पुनः स्पृशतु, अथवा सूत्रं प्रतिलिप्य GhalBol मध्ये “सम्मिलतु” इत्यत्र स्थापयतु।
+invite_not_here	GhalBol अस्मिन् यन्त्रे अद्यापि न चलति। इदम् आमन्त्रणम् Android दूरभाषे Linux सङ्गणके वा उद्घाटयतु।
 invite_open	GhalBol मध्ये उद्घाटयतु
 copy_web	जालसूत्रं प्रतिलिप्यताम्
-copy_app	अनुप्रयोगसूत्रं प्रतिलिप्यताम्
 invite_install	अनुप्रयोगः संस्थाप्यताम्
-invite_bad	https://ghalbol.com/connect/<public_key_hex> इव सूत्रम् उपयुज्यताम्
 copy_done	{label} प्रतिलिपितम्
 copy_prompt	इदं {label} प्रतिलिप्यताम्
 label_web	जालसूत्रम्
-label_app	अनुप्रयोगसूत्रम्
 notfound_title	पृष्ठं न लब्धम् — GhalBol
 notfound_h1	पृष्ठं न लब्धम्
 notfound_body	अस्मिन् पत्ते किमपि नास्ति. आमन्त्रणसूत्रं ghalbol.com/connect/… इव दृश्यते — पूर्णं प्रतिलिपितं चेति पश्यतु.

@@ -51,18 +51,15 @@ linux_lead	Gói sản xuất x86_64. Giải nén kho, rồi chạy ./install.sh 
 linux_download	Tải gói Linux
 invite_kicker	Lời mời
 invite_h1	Tham gia trên GhalBol
-invite_embedded_title	Mở bên trong ứng dụng khác (ví dụ WhatsApp)
-invite_embedded_body	Trình duyệt gắn sẵn này không mở được GhalBol. Chạm trình đơn và mở trang này trong Chrome, hoặc sao chép liên kết ứng dụng rồi dán vào GhalBol → Tham gia.
-invite_hint	Chạm Mở trong GhalBol bên dưới. Nếu không có gì xảy ra, sao chép liên kết ứng dụng và dán vào GhalBol (Tham gia).
+invite_come_back	Quay lại trang này và mở lời mời.
+invite_again	Quay lại cuộc trò chuyện và chạm vào lời mời lần nữa, hoặc sao chép liên kết rồi dán vào GhalBol ở mục “Tham gia”.
+invite_not_here	GhalBol chưa chạy được trên thiết bị này. Hãy mở lời mời này trên điện thoại Android hoặc máy tính Linux.
 invite_open	Mở trong GhalBol
 copy_web	Sao chép liên kết web
-copy_app	Sao chép liên kết ứng dụng
 invite_install	Cài ứng dụng
-invite_bad	Dùng liên kết dạng https://ghalbol.com/connect/<public_key_hex>
 copy_done	Đã sao chép {label}
 copy_prompt	Sao chép {label} này
 label_web	Liên kết web
-label_app	Liên kết ứng dụng
 notfound_title	Không thấy trang — GhalBol
 notfound_h1	Không thấy trang
 notfound_body	Địa chỉ này không có gì. Liên kết mời trông như thế này: ghalbol.com/connect/… — kiểm tra đã sao chép đủ.

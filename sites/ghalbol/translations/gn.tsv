@@ -51,18 +51,15 @@ linux_lead	Mbyaty apo x86_64. Eipe'a ñeñongatu ha ejapo ./install.sh (peteĩte
 linux_download	Emboguejy Linux mbyaty
 invite_kicker	Ñehenói
 invite_h1	Eike GhalBol-pe
-invite_embedded_title	Ojepe'a ambue tembipuru'i ryepýpe (techapyrã WhatsApp)
-invite_embedded_body	Ko kundaha oĩva ryepýpe ndaikatúi oipe'a GhalBol. Ejopy poravorã ha eipe'a ko kuatiarogue Chrome-pe, térã emonguatia joaju tembipuru'i ha emoĩ GhalBol → Eike ryepýpe.
-invite_hint	Yvy gotyo ejopy Eipe'a GhalBol-pe. Ndaipóriramo mba'eve, emonguatia joaju tembipuru'i ha emoĩ GhalBol (Eike) ryepýpe.
+invite_come_back	Ejevy ko kuatiaroguépe ha eipe'a ñehenói.
+invite_again	Ejevy ñemongetahápe ha ejopy jey ñehenói, térã emonguatia joaju ha emoĩ GhalBol-pe, “Eike” ryepýpe.
+invite_not_here	GhalBol ndoikói gueteri ko tembipurúpe. Eipe'a ko ñehenói peteĩ pumbyry Android-pe térã mohendaha Linux-pe.
 invite_open	Eipe'a GhalBol-pe
 copy_web	Emonguatia joaju ñanduti
-copy_app	Emonguatia joaju tembipuru'i
 invite_install	Emoĩ tembipuru'i
-invite_bad	Eiporu peteĩ joaju https://ghalbol.com/connect/<public_key_hex> ichagua
 copy_done	{label} oñemonguatia
 copy_prompt	Emonguatia ko {label}
 label_web	Joaju ñanduti
-label_app	Joaju tembipuru'i
 notfound_title	Ndojejuhúi kuatiarogue — GhalBol
 notfound_h1	Ndojejuhúi kuatiarogue
 notfound_body	Ndaipóri mba'eve ko tendápe. Joaju ñehenói ojehecha ghalbol.com/connect/…icha — ehecha oñemonguatiaha'e opaite.

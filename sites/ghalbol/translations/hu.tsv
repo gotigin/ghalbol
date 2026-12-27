@@ -51,18 +51,15 @@ linux_lead	x86_64 gyártási csomag. Csomagolja ki az archívumot, majd futtassa
 linux_download	A Linux-csomag letöltése
 invite_kicker	Meghívó
 invite_h1	Csatlakozás a GhalBolon
-invite_embedded_title	Egy másik alkalmazáson belül nyílt meg (pl. WhatsApp)
-invite_embedded_body	Ez a beépített böngésző nem tudja megnyitni a GhalBolt. Érintse meg a menüt, és nyissa meg ezt az oldalt a Chrome-ban, vagy másolja az alkalmazáshivatkozást, és illessze be ide: GhalBol → Csatlakozás.
-invite_hint	Érintse meg lent a Megnyitás a GhalBolban gombot. Ha semmi nem történik, másolja az alkalmazáshivatkozást, és illessze be a GhalBolba (Csatlakozás).
+invite_come_back	Térjen vissza erre az oldalra, és nyissa meg a meghívót.
+invite_again	Térjen vissza a csevegéshez, és érintse meg újra a meghívót, vagy másolja a hivatkozást, és illessze be a GhalBolban itt: “Csatlakozás”.
+invite_not_here	A GhalBol ezen az eszközön még nem működik. Nyissa meg ezt a meghívót Android telefonon vagy Linux számítógépen.
 invite_open	Megnyitás a GhalBolban
 copy_web	Weblink másolása
-copy_app	Alkalmazáshivatkozás másolása
 invite_install	Az alkalmazás telepítése
-invite_bad	Használjon ilyen hivatkozást: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} másolva
 copy_prompt	Másolja ezt: {label}
 label_web	Weblink
-label_app	Alkalmazáshivatkozás
 notfound_title	Az oldal nem található — GhalBol
 notfound_h1	Az oldal nem található
 notfound_body	Ezen a címen nincs semmi. A meghívóhivatkozás így néz ki: ghalbol.com/connect/… — ellenőrizze, hogy teljes egészében másolódott-e.

@@ -51,18 +51,15 @@ linux_lead	x86_64 उत्पादन बंडल. अभिलेख नि�
 linux_download	Linux बंडल डाउनलोड करीं
 invite_kicker	निमंत्रण
 invite_h1	GhalBol में जुड़ीं
-invite_embedded_title	दोसर ऐप भीतर खुलल (जेना WhatsApp)
-invite_embedded_body	ई भीतर के ब्राउजर GhalBol नइ खोल सके ला. मेनू दबा के ई पृष्ठ Chrome में खोलीं, वा ऐप लिंक कॉपी के GhalBol → जुड़ीं में चिपकाईं.
-invite_hint	नीचे GhalBol में खोलीं दबाईं. किछु नइ भइल त ऐप लिंक कॉपी के GhalBol (जुड़ीं) में चिपकाईं.
+invite_come_back	एह पन्ना पर वापस आईं आ निमंत्रण खोलीं.
+invite_again	चैट में वापस जाके निमंत्रण फेर से दबाईं, भा लिंक कॉपी क के GhalBol में “जुड़ीं” में चिपकाईं.
+invite_not_here	GhalBol अबहीं एह डिवाइस पर ना चले ला. ई निमंत्रण Android फोन भा Linux कंप्यूटर पर खोलीं.
 invite_open	GhalBol में खोलीं
 copy_web	वेब लिंक कॉपी करीं
-copy_app	ऐप लिंक कॉपी करीं
 invite_install	ऐप इंस्टॉल करीं
-invite_bad	https://ghalbol.com/connect/<public_key_hex> जइसन लिंक उपयोग करीं
 copy_done	{label} कॉपी हो गइल
 copy_prompt	ई {label} कॉपी करीं
 label_web	वेब लिंक
-label_app	ऐप लिंक
 notfound_title	पृष्ठ नइ भेटल — GhalBol
 notfound_h1	पृष्ठ नइ भेटल
 notfound_body	एहि पता पर किछु नइखे. निमंत्रण लिंक ghalbol.com/connect/… जइसन बुझात बा — पूरा कॉपी होल बा कि देखीं.

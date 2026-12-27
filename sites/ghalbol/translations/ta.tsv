@@ -51,18 +51,15 @@ linux_lead	x86_64 உற்பத்திப் பொதி. காப்ப�
 linux_download	Linux பொதியைப் பதிவிறக்கு
 invite_kicker	அழைப்பு
 invite_h1	GhalBol-இல் சேருங்கள்
-invite_embedded_title	வேறொரு செயலிக்குள் திறக்கப்பட்டது (எ.கா. WhatsApp)
-invite_embedded_body	இந்த உள்ளமை உலாவி GhalBol-ஐத் திறக்க முடியாது. பட்டியலைத் தொட்டு இந்தப் பக்கத்தை Chrome-இல் திறங்கள், அல்லது செயலி இணைப்பை நகலெடுத்து GhalBol → சேர்-இல் ஒட்டுங்கள்.
-invite_hint	கீழே GhalBol-இல் திற என்பதைத் தொடுங்கள். ஒன்றும் நடக்கவில்லை என்றால் செயலி இணைப்பை நகலெடுத்து GhalBol (சேர்) இல் ஒட்டுங்கள்.
+invite_come_back	இந்தப் பக்கத்திற்குத் திரும்பி வந்து அழைப்பைத் திறங்கள்.
+invite_again	அரட்டைக்குத் திரும்பி அழைப்பை மீண்டும் தொடுங்கள், அல்லது இணைப்பை நகலெடுத்து GhalBol-இல் “இணை” என்பதில் ஒட்டுங்கள்.
+invite_not_here	GhalBol இன்னும் இந்தச் சாதனத்தில் இயங்காது. இந்த அழைப்பை Android ஃபோனில் அல்லது Linux கணினியில் திறங்கள்.
 invite_open	GhalBol-இல் திற
 copy_web	வலை இணைப்பை நகலெடு
-copy_app	செயலி இணைப்பை நகலெடு
 invite_install	செயலியை நிறுவு
-invite_bad	இப்படி ஒரு இணைப்பைப் பயன்படுத்துங்கள்: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} நகலெடுக்கப்பட்டது
 copy_prompt	இந்த {label}-ஐ நகலெடுங்கள்
 label_web	வலை இணைப்பு
-label_app	செயலி இணைப்பு
 notfound_title	பக்கம் இல்லை — GhalBol
 notfound_h1	பக்கம் இல்லை
 notfound_body	இந்த முகவரியில் ஒன்றுமில்லை. அழைப்பு இணைப்பு இப்படி இருக்கும்: ghalbol.com/connect/… — முழுதும் நகலெடுக்கப்பட்டதா என்று பாருங்கள்.

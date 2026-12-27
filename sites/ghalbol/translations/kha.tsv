@@ -51,18 +51,15 @@ linux_lead	Ka package production x86_64. Pynmih ka archive hadien pynlong ./inst
 linux_download	Download ka package Linux
 invite_kicker	Ka khot
 invite_h1	Rung ha GhalBol
-invite_embedded_title	La plie hapoh ka app bawei (kum WhatsApp)
-invite_embedded_body	Kane ka browser ba la tei kam lah ban plie GhalBol. Ktah ka menu bad plie kane ka slaid ha Chrome, ne copy ka link ka app bad paste ha GhalBol → Rung.
-invite_hint	Hapoh ktah Plie ha GhalBol. Lada ym don jingjia, copy ka link ka app bad paste ha GhalBol (Rung).
+invite_come_back	Wan phai sha kane ka slaid bad plie ia ka khot.
+invite_again	Leit phai sha ka chat bad ktah biang ia ka khot, ne copy ia ka link bad paste ha GhalBol hapoh “Iasoh”.
+invite_not_here	GhalBol kam pat treikam ha kane ka device. Plie ia kane ka khot ha ka phone Android ne ka computer Linux.
 invite_open	Plie ha GhalBol
 copy_web	Copy ka link web
-copy_app	Copy ka link ka app
 invite_install	Install ka app
-invite_bad	Pynpyndonkam ka link kum https://ghalbol.com/connect/<public_key_hex>
 copy_done	La copy {label}
 copy_prompt	Copy ia kane {label}
 label_web	Ka link web
-label_app	Ka link ka app
 notfound_title	Ym shem ka slaid — GhalBol
 notfound_h1	Ym shem ka slaid
 notfound_body	Ym don eiei ha kane ka address. Ka link khot ka ieng kum ghalbol.com/connect/… — peit ba la copy baroh.

@@ -51,18 +51,15 @@ linux_lead	x86_64 پروڈکشن بنڈل۔ آرکائیو نکالیں، پھر
 linux_download	لینکس بنڈل ڈاؤن لوڈ کریں
 invite_kicker	دعوت
 invite_h1	GhalBol پر شامل ہوں
-invite_embedded_title	کسی اور ایپ کے اندر کھلا (مثلاً WhatsApp)
-invite_embedded_body	یہ اندرونی براؤزر GhalBol نہیں کھول سکتا۔ مینو سے یہ صفحہ Chrome میں کھولیں، یا ایپ لنک کاپی کر کے GhalBol → Join میں چسپاں کریں۔
-invite_hint	نیچے GhalBol میں کھولیں دبائیں۔ کچھ نہ ہو تو ایپ لنک کاپی کر کے GhalBol کے Join میں چسپاں کریں۔
+invite_come_back	اس صفحے پر واپس آئیں اور دعوت کھولیں۔
+invite_again	چیٹ میں واپس جا کر دعوت پر دوبارہ ٹیپ کریں، یا لنک کاپی کر کے GhalBol میں “شامل ہوں” میں پیسٹ کریں۔
+invite_not_here	GhalBol ابھی اس ڈیوائس پر نہیں چلتا۔ یہ دعوت کسی Android فون یا Linux کمپیوٹر پر کھولیں۔
 invite_open	GhalBol میں کھولیں
 copy_web	ویب لنک کاپی کریں
-copy_app	ایپ لنک کاپی کریں
 invite_install	ایپ انسٹال کریں
-invite_bad	ایسا لنک استعمال کریں: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} کاپی ہو گیا
 copy_prompt	یہ {label} کاپی کریں
 label_web	ویب لنک
-label_app	ایپ لنک
 notfound_title	صفحہ نہیں ملا — GhalBol
 notfound_h1	صفحہ نہیں ملا
 notfound_body	اس پتے پر کچھ نہیں۔ دعوتی لنک ایسا ہوتا ہے: ghalbol.com/connect/… — دیکھیں کہ وہ پورا کاپی ہوا ہے۔

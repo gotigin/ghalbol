@@ -51,18 +51,15 @@ linux_lead	x86_64 پيداوار بنڊل. آرڪائيو ڪڍو، پوءِ ./in
 linux_download	Linux بنڊل ڊائون لوڊ ڪريو
 invite_kicker	دعوت
 invite_h1	GhalBol تي شامل ٿيو
-invite_embedded_title	ٻي ايپ اندر کليو (مثال WhatsApp)
-invite_embedded_body	هي اندروني برائوزر GhalBol نٿو کولي سگهي. مينيو دٻايو ۽ هي صفحو Chrome ۾ کوليو، يا ايپ لنڪ ڪاپي ڪري GhalBol → شامل ٿيو ۾ پيسٽ ڪريو.
-invite_hint	هيٺ GhalBol ۾ کوليو دٻايو. جيڪڏهن ڪجهه نه ٿئي، ايپ لنڪ ڪاپي ڪري GhalBol (شامل ٿيو) اندر پيسٽ ڪريو.
+invite_come_back	هن صفحي تي واپس اچو ۽ دعوت کوليو.
+invite_again	چيٽ ۾ واپس وڃي دعوت کي ٻيهر دٻايو، يا لنڪ ڪاپي ڪري GhalBol ۾ “شامل ٿيو” ۾ پيسٽ ڪريو.
+invite_not_here	GhalBol اڃا هن ڊوائيس تي نٿو هلي. هي دعوت Android فون يا Linux ڪمپيوٽر تي کوليو.
 invite_open	GhalBol ۾ کوليو
 copy_web	ويب لنڪ ڪاپي ڪريو
-copy_app	ايپ لنڪ ڪاپي ڪريو
 invite_install	ايپ انسٽال ڪريو
-invite_bad	https://ghalbol.com/connect/<public_key_hex> جهڙو لنڪ استعمال ڪريو
 copy_done	{label} ڪاپي ٿيو
 copy_prompt	هي {label} ڪاپي ڪريو
 label_web	ويب لنڪ
-label_app	ايپ لنڪ
 notfound_title	صفحو نه مليو — GhalBol
 notfound_h1	صفحو نه مليو
 notfound_body	هن پتي تي ڪجهه ناهي. دعوت جو لنڪ ghalbol.com/connect/… جهڙو ڏسجي ٿو — ڏسو ته مڪمل ڪاپي ٿيو هو.

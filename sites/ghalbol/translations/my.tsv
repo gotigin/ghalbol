@@ -51,18 +51,15 @@ linux_lead	x86_64 ထုတ်လုပ်​အထုပ်. မှတ်တမ
 linux_download	Linux အထုပ်​ဒေါင်း​လု​ဒ်
 invite_kicker	ဖိတ်ကြား​ချက်
 invite_h1	GhalBol တွင်​ပါဝင်​ပါ
-invite_embedded_title	အခြား​အ​က်​ပ်​ထဲ​ဖွင့်​ခဲ့ (ဥပမာ WhatsApp)
-invite_embedded_body	ဤ​အတွင်း​ဘ​ရောက်​ဇာ​က GhalBol ကို​မ​ဖွင့်​နိုင်. မီ​နူး​ကို​နှိပ်​ပြီး​ဤ​စာမျက်နှာ​ကို Chrome တွင်​ဖွင့်, သို့မဟုတ်​အ​က်​ပ်​လင့်​ကို​ကူး​ပြီး GhalBol → ပါဝင်​တွင်​ကပ်.
-invite_hint	အောက်​တွင် GhalBol တွင်​ဖွင့်​ကို​နှိပ်. ဘာ​မှ​မ​ဖြစ်​လျှင်​အ​က်​ပ်​လင့်​ကို​ကူး​ပြီး GhalBol (ပါဝင်) ထဲ​ကပ်.
+invite_come_back	ဤ​စာမျက်နှာ​သို့​ပြန်​လာ​ပြီး​ဖိတ်ကြားချက်​ကို​ဖွင့်​ပါ။
+invite_again	စကားဝိုင်း​သို့​ပြန်​သွား​ပြီး​ဖိတ်ကြားချက်​ကို​ထပ်​နှိပ်​ပါ၊ သို့မဟုတ်​လင့်​ကို​ကူး​ပြီး GhalBol ရှိ “ပါဝင်​ရန်” တွင်​ကပ်​ပါ။
+invite_not_here	GhalBol သည်​ဤ​စက်​တွင်​အလုပ်​မ​လုပ်​သေး​ပါ။ ဤ​ဖိတ်ကြားချက်​ကို Android ဖုန်း​သို့မဟုတ် Linux ကွန်ပျူတာ​တွင်​ဖွင့်​ပါ။
 invite_open	GhalBol တွင်​ဖွင့်
 copy_web	ဝ​က်​ဘ်​လင့်​ကူး
-copy_app	အ​က်​ပ်​လင့်​ကူး
 invite_install	အ​က်​ပ်​တပ်​ဆင်
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ကဲ့သို့​လင့်​သုံး​ပါ
 copy_done	{label} ကူး​ပြီး
 copy_prompt	ဤ {label} ကို​ကူး
 label_web	ဝ​က်​ဘ်​လင့်
-label_app	အ​က်​ပ်​လင့်
 notfound_title	စာမျက်နှာ​မ​တွေ့ — GhalBol
 notfound_h1	စာမျက်နှာ​မ​တွေ့
 notfound_body	ဤ​လိပ်စာ​တွင်​ဘာ​မှ​မ​ရှိ. ဖိတ်​လင့်​သည် ghalbol.com/connect/… ပုံစံ — အပြည့်​ကူး​ခဲ့​ကြောင်း​စစ်​ပါ.

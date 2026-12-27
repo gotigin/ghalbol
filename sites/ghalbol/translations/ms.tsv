@@ -51,18 +51,15 @@ linux_lead	Berkas pengeluaran x86_64. Ekstrak arkib, kemudian jalankan ./install
 linux_download	Muat turun berkas Linux
 invite_kicker	Jemputan
 invite_h1	Sertai di GhalBol
-invite_embedded_title	Dibuka di dalam aplikasi lain (cth. WhatsApp)
-invite_embedded_body	Pelayar terbina ini tidak dapat membuka GhalBol. Ketik menu dan buka halaman ini dalam Chrome, atau salin pautan aplikasi dan tampal di GhalBol → Sertai.
-invite_hint	Ketik Buka dalam GhalBol di bawah. Jika tiada apa-apa berlaku, salin pautan aplikasi dan tampal di GhalBol (Sertai).
+invite_come_back	Kembali ke halaman ini dan buka jemputan.
+invite_again	Kembali ke sembang dan ketik jemputan sekali lagi, atau salin pautan dan tampal di GhalBol pada “Sertai”.
+invite_not_here	GhalBol belum berfungsi pada peranti ini. Buka jemputan ini pada telefon Android atau komputer Linux.
 invite_open	Buka dalam GhalBol
 copy_web	Salin pautan web
-copy_app	Salin pautan aplikasi
 invite_install	Pasang aplikasi
-invite_bad	Guna pautan seperti https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} disalin
 copy_prompt	Salin {label} ini
 label_web	Pautan web
-label_app	Pautan aplikasi
 notfound_title	Halaman tidak dijumpai — GhalBol
 notfound_h1	Halaman tidak dijumpai
 notfound_body	Tiada apa-apa di alamat ini. Pautan jemputan kelihatan seperti ghalbol.com/connect/… — semak ia disalin penuh.
