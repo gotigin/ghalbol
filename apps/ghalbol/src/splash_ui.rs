@@ -1747,6 +1747,7 @@ script_mod! {
                                 }
                                 invite_button_id := StackPrimaryBtn{ text: "Show QR invitation" }
                                 ActionStack{
+                                    invite_share_button := StackSecondaryBtn{ text: "Share invitation" visible: false }
                                     invite_copy_button := StackSecondaryBtn{ text: "Copy invitation link" }
                                 }
                                 invite_note_lbl := Selectable{
@@ -2067,17 +2068,35 @@ script_mod! {
                                 }
                                 copies_explain_button := StackSecondaryBtn{ text: "" }
                             }
-                            invite_frame := SolidView{
+                            invite_box := View{
                                 visible: false
-                                show_bg: true
-                                draw_bg.color: #FFFFFF
                                 width: Fill
                                 height: Fit
-                                padding: 18
-                                align: Center
-                                invite_qr := Image{
-                                    width: 280
-                                    height: 280
+                                flow: Down
+                                spacing: 12
+                                SolidView{
+                                    show_bg: true
+                                    draw_bg.color: #FFFFFF
+                                    width: Fill
+                                    height: Fit
+                                    padding: 18
+                                    align: Center
+                                    invite_qr := Image{
+                                        width: 280
+                                        height: 280
+                                    }
+                                }
+                                // Only for people who gave themselves a name.
+                                invite_name_box := View{
+                                    visible: false
+                                    width: Fill
+                                    height: Fit
+                                    invite_name_switch := Switch{ text: "" }
+                                }
+                                ActionStack{
+                                    qr_link_button := StackSecondaryBtn{ text: "Copy link" visible: false }
+                                    qr_copy_button := StackSecondaryBtn{ text: "Copy QR picture" visible: false }
+                                    qr_save_button := StackSecondaryBtn{ text: "Save QR picture" visible: false }
                                 }
                             }
                             scan_frame := SolidView{

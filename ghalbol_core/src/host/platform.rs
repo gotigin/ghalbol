@@ -139,3 +139,9 @@ pub fn write_picked_file(picked: &str, bytes: &[u8]) -> Result<(), String> {
     }
     std::fs::write(picked, bytes).map_err(|e| format!("could not save the file: {e}"))
 }
+
+/// Offer a PNG and the words that go with it in Android's share menu.
+#[cfg(target_os = "android")]
+pub fn share_picture(title: &str, words: &str, name: &str, mut png: Vec<u8>) -> Result<(), String> {
+    crate::incoming_call_android::share_picture(title, words, name, &mut png)
+}

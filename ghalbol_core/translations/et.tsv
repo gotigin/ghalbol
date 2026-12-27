@@ -126,6 +126,9 @@ nav_scan_invite	Skanni kutse QR kaameraga
 nav_qr_picture	Liitu QR-pildi abil — PNG või JPEG
 your_qr_invitation	Sinu QR-kutse
 copy_link	Kopeeri link
+copy_qr_picture	Kopeeri QR-pilt
+save_qr_picture	Salvesta QR-pilt
+msg_qr_picture_copied	QR-pilt kopeeritud
 invitation_link	Kutselink
 scan_again	Skanni uuesti
 choose_qr_picture	Vali QR-pilt

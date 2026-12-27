@@ -126,6 +126,9 @@ nav_scan_invite	Scan cuireadh QR leis an gceamara
 nav_qr_picture	Ceangail ó phictiúr QR — PNG nó JPEG
 your_qr_invitation	Do chuireadh QR
 copy_link	Cóipeáil nasc
+copy_qr_picture	Cóipeáil pictiúr QR
+save_qr_picture	Sábháil pictiúr QR
+msg_qr_picture_copied	Pictiúr QR cóipeáilte
 invitation_link	Nasc cuiridh
 scan_again	Scan arís
 choose_qr_picture	Roghnaigh pictiúr QR

@@ -126,6 +126,9 @@ nav_scan_invite	Сканаваць QR-запрашэнне камерай
 nav_qr_picture	Далучыцца па відарысе з QR — PNG або JPEG
 your_qr_invitation	Ваша QR-запрашэнне
 copy_link	Скапіяваць спасылку
+copy_qr_picture	Скапіяваць відарыс з QR
+save_qr_picture	Захаваць відарыс з QR
+msg_qr_picture_copied	Відарыс з QR скапіяваны
 invitation_link	Спасылка-запрашэнне
 scan_again	Сканаваць зноў
 choose_qr_picture	Выберыце відарыс з QR

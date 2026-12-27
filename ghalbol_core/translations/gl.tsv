@@ -136,6 +136,9 @@ nav_scan_invite	Escanear o QR do convite coa cámara
 nav_qr_picture	Unirse desde unha imaxe QR — PNG ou JPEG
 your_qr_invitation	O teu convite QR
 copy_link	Copiar ligazón
+copy_qr_picture	Copiar imaxe QR
+save_qr_picture	Gardar imaxe QR
+msg_qr_picture_copied	Imaxe QR copiada
 invitation_link	Ligazón de convite
 scan_again	Escanear de novo
 choose_qr_picture	Escolle unha imaxe QR

@@ -136,6 +136,9 @@ nav_scan_invite	Scan ia ka QR jingkhot da ka kamera
 nav_qr_picture	Iasoh na ka dur QR — PNG ne JPEG
 your_qr_invitation	Ka jingkhot QR jong phi
 copy_link	Kopi ia ka link
+copy_qr_picture	Kopi ia ka dur QR
+save_qr_picture	Pynsah ia ka dur QR
+msg_qr_picture_copied	La kopi ia ka dur QR
 invitation_link	Ka link jingkhot
 scan_again	Scan biang
 choose_qr_picture	Jied ka dur QR

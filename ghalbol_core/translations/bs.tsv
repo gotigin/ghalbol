@@ -136,6 +136,9 @@ nav_scan_invite	Skeniraj QR pozivnice kamerom
 nav_qr_picture	Pridruži se iz slike QR koda — PNG ili JPEG
 your_qr_invitation	Vaša QR pozivnica
 copy_link	Kopiraj link
+copy_qr_picture	Kopiraj sliku QR koda
+save_qr_picture	Sačuvaj sliku QR koda
+msg_qr_picture_copied	Slika QR koda kopirana
 invitation_link	Link pozivnice
 scan_again	Skeniraj ponovo
 choose_qr_picture	Izaberite sliku QR koda

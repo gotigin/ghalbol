@@ -136,6 +136,9 @@ nav_scan_invite	የግብዣ QR በካሜራ ቃኝ
 nav_qr_picture	ከQR ምስል ተቀላቀል — PNG ወይም JPEG
 your_qr_invitation	የእርስዎ የQR ግብዣ
 copy_link	አገናኝ ቅዳ
+copy_qr_picture	የQR ምስል ቅዳ
+save_qr_picture	የQR ምስል አስቀምጥ
+msg_qr_picture_copied	የQR ምስሉ ተቀድቷል
 invitation_link	የግብዣ አገናኝ
 scan_again	እንደገና ቃኝ
 choose_qr_picture	የQR ምስል ይምረጡ

@@ -136,6 +136,9 @@ nav_scan_invite	Camera hmangin sawmna QR scan rawh
 nav_qr_picture	QR thlalak aṭangin tel — PNG emaw JPEG
 your_qr_invitation	I QR sawmna
 copy_link	Link copy
+copy_qr_picture	QR thlalak copy
+save_qr_picture	QR thlalak dah tha
+msg_qr_picture_copied	QR thlalak copy a ni
 invitation_link	Sawmna link
 scan_again	Scan leh rawh
 choose_qr_picture	QR thlalak thlang rawh

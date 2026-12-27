@@ -126,6 +126,9 @@ nav_scan_invite	Imbas QR jemputan dengan kamera
 nav_qr_picture	Sertai daripada gambar QR — PNG atau JPEG
 your_qr_invitation	Jemputan QR anda
 copy_link	Salin pautan
+copy_qr_picture	Salin gambar QR
+save_qr_picture	Simpan gambar QR
+msg_qr_picture_copied	Gambar QR disalin
 invitation_link	Pautan jemputan
 scan_again	Imbas semula
 choose_qr_picture	Pilih gambar QR

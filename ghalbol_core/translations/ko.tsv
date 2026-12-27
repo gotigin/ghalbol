@@ -136,6 +136,9 @@ nav_scan_invite	카메라로 초대 QR 스캔
 nav_qr_picture	QR 사진으로 참여 — PNG 또는 JPEG
 your_qr_invitation	내 QR 초대
 copy_link	링크 복사
+copy_qr_picture	QR 사진 복사
+save_qr_picture	QR 사진 저장
+msg_qr_picture_copied	QR 사진을 복사했습니다
 invitation_link	초대 링크
 scan_again	다시 스캔
 choose_qr_picture	QR 사진 선택

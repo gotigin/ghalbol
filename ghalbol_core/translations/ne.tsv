@@ -136,6 +136,9 @@ nav_scan_invite	क्यामेराले निमन्त्रणा QR
 nav_qr_picture	QR तस्बिरबाट जोडिनुहोस् — PNG वा JPEG
 your_qr_invitation	तपाईंको QR निमन्त्रणा
 copy_link	लिंक कपी गर्नुहोस्
+copy_qr_picture	QR तस्बिर कपी गर्नुहोस्
+save_qr_picture	QR तस्बिर सेभ गर्नुहोस्
+msg_qr_picture_copied	QR तस्बिर कपी भयो
 invitation_link	निमन्त्रणा लिंक
 scan_again	फेरि स्क्यान गर्नुहोस्
 choose_qr_picture	QR तस्बिर छान्नुहोस्

@@ -126,6 +126,9 @@ nav_scan_invite	ဖိတ်ကြားချက်​QR​ကို​ကင�
 nav_qr_picture	QR​ပုံ​မှ​ပါဝင်​ရန် — PNG​သို့မဟုတ်​JPEG
 your_qr_invitation	သင့်​QR​ဖိတ်ကြားချက်
 copy_link	လင့်ခ်​ကူးယူ​ရန်
+copy_qr_picture	QR​ပုံ​ကူးယူ​ရန်
+save_qr_picture	QR​ပုံ​သိမ်း​ရန်
+msg_qr_picture_copied	QR​ပုံ​ကူးယူ​ပြီး
 invitation_link	ဖိတ်ကြားချက်​လင့်ခ်
 scan_again	ထပ်​စကင်ဖတ်​ရန်
 choose_qr_picture	QR​ပုံ​ရွေး​ရန်

@@ -136,6 +136,9 @@ nav_scan_invite	用摄像头扫描邀请二维码
 nav_qr_picture	通过二维码图片加入 — PNG 或 JPEG
 your_qr_invitation	你的二维码邀请
 copy_link	复制链接
+copy_qr_picture	复制二维码图片
+save_qr_picture	保存二维码图片
+msg_qr_picture_copied	已复制二维码图片
 invitation_link	邀请链接
 scan_again	重新扫描
 choose_qr_picture	选择二维码图片

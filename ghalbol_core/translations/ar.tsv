@@ -136,6 +136,9 @@ nav_scan_invite	مسح رمز QR للدعوة بالكاميرا
 nav_qr_picture	الانضمام من صورة QR — PNG أو JPEG
 your_qr_invitation	دعوة QR الخاصة بك
 copy_link	نسخ الرابط
+copy_qr_picture	نسخ صورة QR
+save_qr_picture	حفظ صورة QR
+msg_qr_picture_copied	تم نسخ صورة QR
 invitation_link	رابط الدعوة
 scan_again	المسح مرة أخرى
 choose_qr_picture	اختر صورة QR

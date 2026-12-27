@@ -136,6 +136,9 @@ nav_scan_invite	カメラで招待QRをスキャン
 nav_qr_picture	QR画像から参加 — PNG または JPEG
 your_qr_invitation	あなたのQR招待
 copy_link	リンクをコピー
+copy_qr_picture	QR画像をコピー
+save_qr_picture	QR画像を保存
+msg_qr_picture_copied	QR画像をコピーしました
 invitation_link	招待リンク
 scan_again	もう一度スキャン
 choose_qr_picture	QR画像を選択

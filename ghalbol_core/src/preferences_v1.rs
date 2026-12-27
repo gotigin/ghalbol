@@ -68,6 +68,9 @@ pub struct PreferencesV1 {
     /// How far the person was told that the phone stops the app ([`crate::background`]).
     #[serde(skip)]
     background_told: u8,
+    /// The own invitation leaves out `local_display_name`.
+    #[serde(skip)]
+    invite_without_name: bool,
     /// Sealed from the start, so there is never a readable one.
     #[serde(skip)]
     copies: CopySettings,
@@ -95,6 +98,8 @@ struct PrivatePreferences {
     copies: CopySettings,
     #[serde(default)]
     background_told: u8,
+    #[serde(default)]
+    invite_without_name: bool,
 }
 
 /// Which copies of the account the person keeps ([`crate::account_copy`]).
@@ -161,6 +166,7 @@ impl PreferencesV1 {
         self.local_display_name = self.local_display_name.take().or(private.local_display_name);
         self.chat_list_width = self.chat_list_width.or(private.chat_list_width);
         self.background_told = self.background_told.max(private.background_told);
+        self.invite_without_name |= private.invite_without_name;
     }
 
     fn private(&self) -> PrivatePreferences {
@@ -172,6 +178,7 @@ impl PreferencesV1 {
             chat_list_width: self.chat_list_width,
             copies: self.copies,
             background_told: self.background_told,
+            invite_without_name: self.invite_without_name,
         }
     }
 
@@ -227,6 +234,7 @@ impl Default for PreferencesV1 {
             hide_address: false,
             chat_list_width: None,
             background_told: 0,
+            invite_without_name: false,
             copies: CopySettings::default(),
             unreadable: false,
         }
@@ -683,6 +691,19 @@ pub fn local_display_name_set(
     })
 }
 
+pub fn invite_without_name_get(cfg: &StorageConfig) -> Result<bool, KeystoreStorageError> {
+    with_prefs_io(|| Ok(load_preferences_v1(cfg)?.invite_without_name))
+}
+
+pub fn invite_without_name_set(cfg: &StorageConfig, without: bool) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        local_store::current_key()?;
+        prefs.invite_without_name = without;
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
 /// Removes `preferences_v1.json` for [cfg] if present.
 pub fn delete_preferences_v1_file(cfg: &StorageConfig) -> Result<(), KeystoreStorageError> {
     with_prefs_io(|| {
@@ -802,6 +823,12 @@ mod tests {
         background_told_set(&cfg, 2).unwrap();
         ui_locale_set(&cfg, "en").unwrap();
         assert_eq!(background_told_get(&cfg).unwrap(), 2);
+        assert!(!invite_without_name_get(&cfg).unwrap(), "the name is in it by default");
+        invite_without_name_set(&cfg, true).unwrap();
+        local_display_name_set(&cfg, "Asha").unwrap();
+        assert!(invite_without_name_get(&cfg).unwrap());
+        invite_without_name_set(&cfg, false).unwrap();
+        assert!(!invite_without_name_get(&cfg).unwrap());
     }
 
     #[test]

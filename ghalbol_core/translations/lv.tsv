@@ -126,6 +126,9 @@ nav_scan_invite	Skenēt uzaicinājuma QR ar kameru
 nav_qr_picture	Pievienoties no QR attēla — PNG vai JPEG
 your_qr_invitation	Jūsu QR uzaicinājums
 copy_link	Kopēt saiti
+copy_qr_picture	Kopēt QR attēlu
+save_qr_picture	Saglabāt QR attēlu
+msg_qr_picture_copied	QR attēls nokopēts
 invitation_link	Uzaicinājuma saite
 scan_again	Skenēt vēlreiz
 choose_qr_picture	Izvēlieties QR attēlu

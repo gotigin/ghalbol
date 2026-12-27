@@ -136,6 +136,9 @@ nav_scan_invite	Davet QR'ını kamerayla tara
 nav_qr_picture	QR resminden katıl — PNG veya JPEG
 your_qr_invitation	QR davetiniz
 copy_link	Bağlantıyı kopyala
+copy_qr_picture	QR resmini kopyala
+save_qr_picture	QR resmini kaydet
+msg_qr_picture_copied	QR resmi kopyalandı
 invitation_link	Davet bağlantısı
 scan_again	Tekrar tara
 choose_qr_picture	Bir QR resmi seçin

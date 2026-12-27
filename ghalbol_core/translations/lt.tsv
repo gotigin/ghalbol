@@ -126,6 +126,9 @@ nav_scan_invite	Nuskaityti pakvietimo QR kamera
 nav_qr_picture	Prisijungti iš QR paveikslėlio — PNG arba JPEG
 your_qr_invitation	Jūsų QR pakvietimas
 copy_link	Kopijuoti nuorodą
+copy_qr_picture	Kopijuoti QR paveikslėlį
+save_qr_picture	Išsaugoti QR paveikslėlį
+msg_qr_picture_copied	QR paveikslėlis nukopijuotas
 invitation_link	Pakvietimo nuoroda
 scan_again	Nuskaityti dar kartą
 choose_qr_picture	Pasirinkite QR paveikslėlį

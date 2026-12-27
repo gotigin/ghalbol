@@ -136,6 +136,9 @@ nav_scan_invite	ދައުވަތު QR ކެމެރާއިން ސްކޭންކުރޭ
 nav_qr_picture	QR ފޮޓޯއަކުން ގުޅޭ — PNG ނުވަތަ JPEG
 your_qr_invitation	ތިބާގެ QR ދައުވަތު
 copy_link	ލިންކު ކޮޕީކުރޭ
+copy_qr_picture	QR ފޮޓޯ ކޮޕީކުރޭ
+save_qr_picture	QR ފޮޓޯ ރައްކާކުރޭ
+msg_qr_picture_copied	QR ފޮޓޯ ކޮޕީކުރެވިއްޖެ
 invitation_link	ދައުވަތު ލިންކު
 scan_again	އަލުން ސްކޭންކުރޭ
 choose_qr_picture	QR ފޮޓޯއެއް ހޮވާ

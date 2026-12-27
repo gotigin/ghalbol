@@ -34,9 +34,11 @@ unicode-segmentation = "1.13"
 # Every emoji, by kind.
 emojis = "0.9"
 
-# Desktop file pickers only — rfd has no Android backend.
+# Desktop only: file pickers (rfd has no Android backend), and pictures on the clipboard, which
+# Makepad's own clipboard cannot hold.
 [target.'cfg(not(target_os = "android"))'.dependencies]
 rfd = "0.15"
+arboard = { version = "3.6", default-features = false, features = ["image-data", "wayland-data-control"] }
 
 # Must match makepad-platform's crates.io pin so JNI_OnLoad is not linked twice.
 [target.'cfg(target_os = "android")'.dependencies]

@@ -126,6 +126,9 @@ nav_scan_invite	Сканирай QR покана с камерата
 nav_qr_picture	Присъедини се от картинка с QR — PNG или JPEG
 your_qr_invitation	Вашата QR покана
 copy_link	Копирай линка
+copy_qr_picture	Копирай картинката с QR
+save_qr_picture	Запази картинката с QR
+msg_qr_picture_copied	Картинката с QR е копирана
 invitation_link	Линк за покана
 scan_again	Сканирай отново
 choose_qr_picture	Изберете картинка с QR

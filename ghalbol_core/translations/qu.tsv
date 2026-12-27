@@ -136,6 +136,9 @@ nav_scan_invite	Minkakuy QR nisqata kamarawan qhawapay
 nav_qr_picture	QR siq'imanta yaykuy — PNG utaq JPEG
 your_qr_invitation	QR minkakuyniyki
 copy_link	T'inkita kopiay
+copy_qr_picture	QR siq'ita kopiay
+save_qr_picture	QR siq'ita waqaychay
+msg_qr_picture_copied	QR siq'i kopiasqa
 invitation_link	Minkakuy t'inki
 scan_again	Wakmanta qhawapay
 choose_qr_picture	QR siq'ita akllay

@@ -126,6 +126,9 @@ nav_scan_invite	ڪئميرا سان دعوت جو QR اسڪين ڪريو
 nav_qr_picture	QR تصوير مان شامل ٿيو — PNG يا JPEG
 your_qr_invitation	اوهان جي QR دعوت
 copy_link	لنڪ ڪاپي ڪريو
+copy_qr_picture	QR تصوير ڪاپي ڪريو
+save_qr_picture	QR تصوير محفوظ ڪريو
+msg_qr_picture_copied	QR تصوير ڪاپي ٿي وئي
 invitation_link	دعوت جي لنڪ
 scan_again	ٻيهر اسڪين ڪريو
 choose_qr_picture	QR تصوير چونڊيو

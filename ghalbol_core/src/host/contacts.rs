@@ -212,6 +212,18 @@ pub fn set_muted(app_namespace: &str, public_key_hex: &str, mute: Mute) -> Resul
     Ok(())
 }
 
+/// The name that the own invitation carries: the display name, if there is one and the person has
+/// not taken it out ([`set_name_in_invitation`]).
+pub fn name_in_invitation(app_namespace: &str) -> Option<String> {
+    let name = super::local_display_name(app_namespace);
+    let without = crate::preferences_v1::invite_without_name_get(&super::cfg(app_namespace)).unwrap_or(true);
+    (!name.is_empty() && !without).then_some(name)
+}
+
+pub fn set_name_in_invitation(app_namespace: &str, with: bool) -> Result<(), String> {
+    crate::preferences_v1::invite_without_name_set(&super::cfg(app_namespace), !with).map_err(|e| e.to_string())
+}
+
 /// The invitation of `identity_wire`. A bare key without its algorithm counts as secp256k1.
 pub fn invite_links(identity_wire: &str, alias: Option<&str>) -> Result<(String, String), String> {
     let map = crate::connect_invite_v1::build_connect_invite_wire_map(

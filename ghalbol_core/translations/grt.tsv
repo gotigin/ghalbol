@@ -136,6 +136,9 @@ nav_scan_invite	Camera-chi invitation QR scan ka·bo
 nav_qr_picture	QR-ni sawi-oni bakrimbo — PNG ba JPEG
 your_qr_invitation	Nang·ni QR invitation
 copy_link	Link copy ka·bo
+copy_qr_picture	QR-ni sawi copy ka·bo
+save_qr_picture	QR-ni sawi ra·kingbo
+msg_qr_picture_copied	QR-ni sawi copy ka·aha
 invitation_link	Invitation link
 scan_again	Gimik scan ka·bo
 choose_qr_picture	QR-ni sawi sebo

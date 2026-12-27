@@ -136,6 +136,9 @@ nav_scan_invite	Skano QR-në e ftesës me kamerë
 nav_qr_picture	Bashkohu nga një foto QR — PNG ose JPEG
 your_qr_invitation	Ftesa jote QR
 copy_link	Kopjo lidhjen
+copy_qr_picture	Kopjo foton QR
+save_qr_picture	Ruaj foton QR
+msg_qr_picture_copied	Fotoja QR u kopjua
 invitation_link	Lidhja e ftesës
 scan_again	Skano përsëri
 choose_qr_picture	Zgjidh një foto QR

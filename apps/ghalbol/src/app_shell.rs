@@ -1561,7 +1561,7 @@ impl App {
         let body = i18n::shown(&body);
         let action = action.to_string();
         let stop = action.clone();
-        let show_invite = page == "invite";
+        let show_invite = page == crate::app_invite::PAGE;
         let show_scan = page == "scan";
         let show_paste = matches!(
             page,
@@ -1581,7 +1581,7 @@ impl App {
             ui.sheet_action.set_text(#(action))
             ui.sheet_stop.set_text(#(stop))
             ui.status_row.set_visible(false)
-            ui.invite_frame.set_visible(#(show_invite))
+            ui.invite_box.set_visible(#(show_invite))
             ui.scan_frame.set_visible(#(show_scan))
             ui.paste_row.set_visible(#(show_paste))
             ui.pk_row.set_visible(#(show_pk))
@@ -1592,7 +1592,7 @@ impl App {
         self.show_copies_box(cx, page);
         self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
-        self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, show_invite);
+        self.ui.widget(cx, ids!(invite_box)).set_visible(cx, show_invite);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, show_scan);
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, show_paste);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, show_pk);
@@ -1665,6 +1665,7 @@ impl App {
             ids!(google_switch),
             ids!(file_switch),
             ids!(messages_switch),
+            ids!(invite_name_switch),
         ] {
             let switch = self.ui.check_box(cx, id);
             let on = switch.active(cx);
@@ -1705,33 +1706,7 @@ impl App {
         };
         let lang = self.lang.clone();
         match page {
-            "invite" => {
-                let alias = host::local_display_name(&self.namespace);
-                let links = host::invite_links(
-                    &session.identity_wire,
-                    if alias.is_empty() {
-                        None
-                    } else {
-                        Some(alias.as_str())
-                    },
-                )
-                .unwrap_or_default();
-                self.show_sheet(
-                    cx,
-                    page,
-                    &i18n::tr("your_qr_invitation"),
-                    String::new(),
-                    &i18n::tr("copy_link"),
-                );
-                self.paste = links.0.clone();
-                self.ui.text_input(cx, ids!(paste_input)).set_text(cx, &links.0);
-                if let Some(png) = qr_png(&links.0) {
-                    let _ = self
-                        .ui
-                        .image(cx, ids!(invite_qr))
-                        .load_png_from_data(cx, &png);
-                }
-            }
+            crate::app_invite::PAGE => self.open_invite_page(cx),
             "join" => self.show_sheet(
                 cx,
                 page,

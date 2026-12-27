@@ -136,6 +136,9 @@ nav_scan_invite	Taklif QR kodini kamera bilan skanerlash
 nav_qr_picture	QR rasmidan qoʻshilish — PNG yoki JPEG
 your_qr_invitation	QR taklifingiz
 copy_link	Havolani nusxalash
+copy_qr_picture	QR rasmini nusxalash
+save_qr_picture	QR rasmini saqlash
+msg_qr_picture_copied	QR rasmi nusxalandi
 invitation_link	Taklif havolasi
 scan_again	Qayta skanerlash
 choose_qr_picture	QR rasmini tanlang

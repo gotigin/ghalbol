@@ -126,6 +126,9 @@ nav_scan_invite	Scanează QR-ul de invitație cu camera
 nav_qr_picture	Alătură-te dintr-o imagine QR — PNG sau JPEG
 your_qr_invitation	Invitația ta QR
 copy_link	Copiază linkul
+copy_qr_picture	Copiază imaginea QR
+save_qr_picture	Salvează imaginea QR
+msg_qr_picture_copied	Imagine QR copiată
 invitation_link	Link de invitație
 scan_again	Scanează din nou
 choose_qr_picture	Alege o imagine QR

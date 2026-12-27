@@ -126,6 +126,9 @@ nav_scan_invite	Çakylyk QR koduny kamera bilen skanirle
 nav_qr_picture	QR suratyndan goşul — PNG ýa-da JPEG
 your_qr_invitation	Siziň QR çakylygyňyz
 copy_link	Baglanyşygy göçür
+copy_qr_picture	QR suratyny göçür
+save_qr_picture	QR suratyny sakla
+msg_qr_picture_copied	QR suraty göçürildi
 invitation_link	Çakylyk baglanyşygy
 scan_again	Täzeden skanirle
 choose_qr_picture	QR suratyny saýla

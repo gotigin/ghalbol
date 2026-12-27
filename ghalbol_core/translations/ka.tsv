@@ -136,6 +136,9 @@ nav_scan_invite	მოწვევის QR-ის სკანირება �
 nav_qr_picture	შეერთება QR სურათიდან — PNG ან JPEG
 your_qr_invitation	თქვენი QR მოწვევა
 copy_link	ბმულის კოპირება
+copy_qr_picture	QR სურათის კოპირება
+save_qr_picture	QR სურათის შენახვა
+msg_qr_picture_copied	QR სურათი დაკოპირდა
 invitation_link	მოწვევის ბმული
 scan_again	ხელახლა სკანირება
 choose_qr_picture	აირჩიეთ QR სურათი

@@ -136,6 +136,9 @@ nav_scan_invite	סריקת QR של הזמנה במצלמה
 nav_qr_picture	הצטרפות מתמונת QR — PNG או JPEG
 your_qr_invitation	הזמנת ה‑QR שלכם
 copy_link	העתק קישור
+copy_qr_picture	העתק תמונת QR
+save_qr_picture	שמור תמונת QR
+msg_qr_picture_copied	תמונת ה-QR הועתקה
 invitation_link	קישור הזמנה
 scan_again	סרוק שוב
 choose_qr_picture	בחרו תמונת QR

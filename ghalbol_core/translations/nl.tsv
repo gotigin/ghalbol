@@ -126,6 +126,9 @@ nav_scan_invite	Uitnodigings-QR scannen met de camera
 nav_qr_picture	Deelnemen via QR-afbeelding — PNG of JPEG
 your_qr_invitation	Jouw QR-uitnodiging
 copy_link	Link kopiëren
+copy_qr_picture	QR-afbeelding kopiëren
+save_qr_picture	QR-afbeelding opslaan
+msg_qr_picture_copied	QR-afbeelding gekopieerd
 invitation_link	Uitnodigingslink
 scan_again	Opnieuw scannen
 choose_qr_picture	Kies een QR-afbeelding

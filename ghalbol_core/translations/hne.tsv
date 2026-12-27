@@ -126,6 +126,9 @@ nav_scan_invite	कैमरा ले नेवता QR स्कैन कर
 nav_qr_picture	QR फोटू ले जुड़व — PNG या JPEG
 your_qr_invitation	तुंहर QR नेवता
 copy_link	लिंक कॉपी करव
+copy_qr_picture	QR फोटू कॉपी करव
+save_qr_picture	QR फोटू सहेजव
+msg_qr_picture_copied	QR फोटू कॉपी होगे
 invitation_link	नेवता लिंक
 scan_again	फेर स्कैन करव
 choose_qr_picture	QR फोटू चुनव

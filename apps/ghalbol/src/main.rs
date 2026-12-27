@@ -30,6 +30,7 @@ mod app_copies;
 mod app_contact;
 mod app_forward;
 mod app_help;
+mod app_invite;
 mod app_live;
 mod app_message;
 mod app_old_messages;
@@ -556,6 +557,7 @@ impl App {
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.mask_fields_again(cx);
             self.show_switches_again(cx);
+            self.show_invite_buttons(cx);
             self.paint_nav_tabs(cx);
             self.show_hints_again(cx);
             // The widths of the columns are set anew with the screens too.
@@ -695,6 +697,7 @@ impl App {
                 self.focus_name_field(cx);
                 self.slide_call_bars(cx, event);
                 self.follow_camera(cx);
+                self.fit_invite_picture(cx);
                 if self.first_frames > 0 {
                     self.first_frames -= 1;
                     cx.redraw_all();
@@ -784,6 +787,7 @@ impl App {
         if let Event::Draw(_) = event {
             self.stay_at_end(cx);
             self.keep_field_in_view(cx);
+            self.look_at_invite_picture(cx);
             self.fit_composer(cx);
             self.show_last_words(cx);
             self.sync_camera_button(cx);

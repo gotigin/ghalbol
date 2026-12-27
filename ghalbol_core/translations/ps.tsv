@@ -136,6 +136,9 @@ nav_scan_invite	د بلنې QR په کمره سکین کړئ
 nav_qr_picture	د QR له انځور څخه ګډون — PNG یا JPEG
 your_qr_invitation	ستاسو د QR بلنه
 copy_link	لینک کاپي کړئ
+copy_qr_picture	د QR انځور کاپي کړئ
+save_qr_picture	د QR انځور خوندي کړئ
+msg_qr_picture_copied	د QR انځور کاپي شو
 invitation_link	د بلنې لینک
 scan_again	بیا سکین کړئ
 choose_qr_picture	د QR انځور وټاکئ

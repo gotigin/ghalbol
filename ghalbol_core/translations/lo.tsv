@@ -136,6 +136,9 @@ nav_scan_invite	ສະແກນ QR ຄຳເຊີນ​ດ້ວຍ​ກ້ອ
 nav_qr_picture	ເຂົ້າຮ່ວມ​ຈາກ​ຮູບ QR — PNG ຫຼື JPEG
 your_qr_invitation	QR ຄຳເຊີນ​ຂອງ​ທ່ານ
 copy_link	ສຳເນົາ​ລິ້ງ
+copy_qr_picture	ສຳເນົາ​ຮູບ QR
+save_qr_picture	ບັນທຶກ​ຮູບ QR
+msg_qr_picture_copied	ສຳເນົາ​ຮູບ QR ​ແລ້ວ
 invitation_link	ລິ້ງ​ຄຳເຊີນ
 scan_again	ສະແກນ​ອີກ​ຄັ້ງ
 choose_qr_picture	ເລືອກ​ຮູບ QR

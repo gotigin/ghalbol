@@ -126,6 +126,9 @@ nav_scan_invite	कैमरा से न्योता QR स्कैन क
 nav_qr_picture	QR फोटो से जुड़ऽ — PNG भा JPEG
 your_qr_invitation	अपने के QR न्योता
 copy_link	लिंक कॉपी करऽ
+copy_qr_picture	QR फोटो कॉपी करऽ
+save_qr_picture	QR फोटो सहेजऽ
+msg_qr_picture_copied	QR फोटो कॉपी हो गेल
 invitation_link	न्योता लिंक
 scan_again	फेनु स्कैन करऽ
 choose_qr_picture	QR फोटो चुनऽ

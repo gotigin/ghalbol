@@ -136,6 +136,9 @@ nav_scan_invite	Camera ká invitation QR scan zuk
 nav_qr_picture	QR photo nun nyot — PNG wá JPEG
 your_qr_invitation	Ho sá QR invitation
 copy_link	Link copy zuk
+copy_qr_picture	QR sá photo copy zuk
+save_qr_picture	QR sá photo zóm
+msg_qr_picture_copied	QR sá photo copy zuk-á
 invitation_link	Invitation sá link
 scan_again	Scan kasu zuk
 choose_qr_picture	QR photo select zuk

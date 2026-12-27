@@ -420,29 +420,32 @@ pub(crate) fn save_status_line(status: &str) -> Result<String, String> {
     })
 }
 
-pub(crate) fn qr_png(text: &str) -> Option<Vec<u8>> {
-    use ::image::ImageEncoder;
+/// `text` as a black QR code on white with its margin, at least `size` pixels wide.
+pub(crate) fn qr_picture(text: &str, size: u32) -> Option<::image::GrayImage> {
     // Match invite URI ceiling — oversized paste must not hang QR encode.
     if text.len() > 8 * 1024 {
         return None;
     }
     let code = qrcode::QrCode::new(text.as_bytes()).ok()?;
-    let img = code
-        .render::<::image::Luma<u8>>()
-        .quiet_zone(true)
-        .min_dimensions(280, 280)
-        .dark_color(::image::Luma([0]))
-        .light_color(::image::Luma([255]))
-        .build();
+    Some(
+        code.render::<::image::Luma<u8>>()
+            .quiet_zone(true)
+            .min_dimensions(size, size)
+            .dark_color(::image::Luma([0]))
+            .light_color(::image::Luma([255]))
+            .build(),
+    )
+}
+
+pub(crate) fn qr_png(text: &str, size: u32) -> Option<Vec<u8>> {
+    png_of(&qr_picture(text, size)?)
+}
+
+fn png_of(img: &::image::GrayImage) -> Option<Vec<u8>> {
+    use ::image::ImageEncoder;
     let mut png = Vec::new();
-    let encoder = ::image::codecs::png::PngEncoder::new(&mut png);
-    encoder
-        .write_image(
-            img.as_raw(),
-            img.width(),
-            img.height(),
-            ::image::ExtendedColorType::L8,
-        )
+    ::image::codecs::png::PngEncoder::new(&mut png)
+        .write_image(img.as_raw(), img.width(), img.height(), ::image::ExtendedColorType::L8)
         .ok()?;
     Some(png)
 }
@@ -541,30 +544,71 @@ pub(crate) mod android_pick {
 /// Makepad's own clipboard, which every other platform uses directly.
 pub(crate) fn copy_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
     #[cfg(target_os = "linux")]
-    {
-        for (bin, args) in [
-            ("wl-copy", vec![] as Vec<&str>),
-            ("xclip", vec!["-selection", "clipboard"]),
-            ("xsel", vec!["--clipboard", "--input"]),
-        ] {
-            let Ok(mut child) = std::process::Command::new(bin)
-                .args(&args)
-                .stdin(std::process::Stdio::piped())
-                .spawn()
-            else {
-                continue;
-            };
-            if let Some(mut stdin) = child.stdin.take() {
-                use std::io::Write;
-                let _ = stdin.write_all(text.as_bytes());
-            }
-            if child.wait().map(|s| s.success()).unwrap_or(false) {
-                return Ok(());
-            }
-        }
+    if copy_with_a_tool(
+        &[
+            ("wl-copy", &[]),
+            ("xclip", &["-selection", "clipboard"]),
+            ("xsel", &["--clipboard", "--input"]),
+        ],
+        text.as_bytes(),
+    ) {
+        return Ok(());
     }
     cx.copy_to_clipboard(text);
     Ok(())
+}
+
+/// Like [`copy_to_clipboard`]; Makepad's clipboard holds no pictures.
+#[cfg(not(target_os = "android"))]
+pub(crate) fn copy_picture_to_clipboard(picture: &::image::GrayImage) -> Result<(), String> {
+    #[cfg(target_os = "linux")]
+    if let Some(png) = png_of(picture)
+        && copy_with_a_tool(
+            &[
+                ("wl-copy", &["--type", "image/png"]),
+                ("xclip", &["-selection", "clipboard", "-t", "image/png"]),
+            ],
+            &png,
+        )
+    {
+        return Ok(());
+    }
+    // On Linux the picture is on the clipboard only as long as this lives.
+    static CLIPBOARD: std::sync::Mutex<Option<arboard::Clipboard>> = std::sync::Mutex::new(None);
+    let mut clipboard = CLIPBOARD.lock().unwrap_or_else(|e| e.into_inner());
+    if clipboard.is_none() {
+        *clipboard = Some(arboard::Clipboard::new().map_err(|e| e.to_string())?);
+    }
+    let Some(clipboard) = clipboard.as_mut() else {
+        return Ok(());
+    };
+    let rgba: Vec<u8> = picture.as_raw().iter().flat_map(|&l| [l, l, l, 255]).collect();
+    clipboard
+        .set_image(arboard::ImageData {
+            width: picture.width() as usize,
+            height: picture.height() as usize,
+            bytes: rgba.into(),
+        })
+        .map_err(|e| e.to_string())
+}
+
+/// Give `bytes` to the first of these programs that is there and takes them.
+#[cfg(target_os = "linux")]
+fn copy_with_a_tool(tools: &[(&str, &[&str])], bytes: &[u8]) -> bool {
+    tools.iter().any(|(bin, args)| {
+        let Ok(mut child) = std::process::Command::new(bin)
+            .args(*args)
+            .stdin(std::process::Stdio::piped())
+            .spawn()
+        else {
+            return false;
+        };
+        if let Some(mut stdin) = child.stdin.take() {
+            use std::io::Write;
+            let _ = stdin.write_all(bytes);
+        }
+        child.wait().is_ok_and(|s| s.success())
+    })
 }
 
 pub(crate) fn apply_algo_chip_style(cx: &mut Cx, button: &mut WidgetRef, on: bool) {
@@ -592,7 +636,7 @@ pub(crate) fn apply_algo_chip_style(cx: &mut Cx, button: &mut WidgetRef, on: boo
 #[cfg(test)]
 pub(crate) mod bubble_tests {
     use super::{bubble_of, can_fetch, chat_title, earlier_of};
-    use ghalbol_core::host::{ChatLine, RosterEntry};
+    use ghalbol_core::host::{self, ChatLine, RosterEntry};
 
     #[test]
     fn the_title_names_the_person_written_to() {
@@ -686,10 +730,36 @@ pub(crate) mod bubble_tests {
         assert_eq!(data[1], (255u32 << 24) | (1 << 16) | (2 << 8) | 3);
     }
 
+    /// As somebody gets it who is given the picture: whole, in the dark look too, and made smaller
+    /// and coarser by the app it came through.
+    #[test]
+    fn a_shared_qr_picture_reads_as_the_invitation() {
+        let key = ghalbol_core::create_keystore_v1("pw", None).unwrap().1.public_key_hex();
+        let (link, _) = host::invite_links(&key, Some("Amélie Ωμέγα अमृता 小林")).unwrap();
+        let png = super::qr_png(&link, 1024).unwrap();
+        let dir = std::env::temp_dir().join(format!("ghalbol-qr-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let read = |name: &str, picture: &::image::DynamicImage| {
+            let file = dir.join(name);
+            picture.save(&file).unwrap();
+            host::decode_qr_file(file.to_str().unwrap()).unwrap()
+        };
+        let whole = ::image::load_from_memory(&png).unwrap();
+        assert!(whole.width() >= 1024 && whole.width() == whole.height());
+        assert_eq!(read("whole.png", &whole), link);
+        let small = whole.resize(480, 480, ::image::imageops::FilterType::Triangle);
+        assert_eq!(read("small.png", &small), link);
+        // On a black page: the white margin belongs to the picture.
+        let mut page = ::image::GrayImage::new(whole.width() + 400, whole.height() + 400);
+        ::image::imageops::overlay(&mut page, &whole.to_luma8(), 200, 200);
+        assert_eq!(read("dark.png", &page.into()), link);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     #[test]
     fn qr_png_rejects_oversized_payload() {
         let huge = "a".repeat(8 * 1024 + 1);
-        assert!(super::qr_png(&huge).is_none());
+        assert!(super::qr_png(&huge, 280).is_none());
     }
 
     #[test]

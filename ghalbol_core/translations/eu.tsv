@@ -136,6 +136,9 @@ nav_scan_invite	Eskaneatu gonbidapen-QR-a kamerarekin
 nav_qr_picture	Batu QR irudi batetik — PNG edo JPEG
 your_qr_invitation	Zure QR gonbidapena
 copy_link	Kopiatu esteka
+copy_qr_picture	Kopiatu QR irudia
+save_qr_picture	Gorde QR irudia
+msg_qr_picture_copied	QR irudia kopiatu da
 invitation_link	Gonbidapen-esteka
 scan_again	Eskaneatu berriro
 choose_qr_picture	Aukeratu QR irudi bat

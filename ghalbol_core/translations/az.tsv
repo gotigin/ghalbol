@@ -136,6 +136,9 @@ nav_scan_invite	Dəvət QR kodunu kamera ilə skan et
 nav_qr_picture	QR şəklindən qoşul — PNG və ya JPEG
 your_qr_invitation	QR dəvətiniz
 copy_link	Linki kopyala
+copy_qr_picture	QR şəklini kopyala
+save_qr_picture	QR şəklini saxla
+msg_qr_picture_copied	QR şəkli kopyalandı
 invitation_link	Dəvət linki
 scan_again	Yenidən skan et
 choose_qr_picture	QR şəkli seçin

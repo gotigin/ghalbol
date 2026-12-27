@@ -126,6 +126,9 @@ nav_scan_invite	ക്യാമറ ഉപയോഗിച്ച് ക്ഷണ Q
 nav_qr_picture	QR ചിത്രത്തിൽ നിന്ന് ചേരുക — PNG അല്ലെങ്കിൽ JPEG
 your_qr_invitation	നിങ്ങളുടെ QR ക്ഷണം
 copy_link	ലിങ്ക് പകർത്തുക
+copy_qr_picture	QR ചിത്രം പകർത്തുക
+save_qr_picture	QR ചിത്രം സേവ് ചെയ്യുക
+msg_qr_picture_copied	QR ചിത്രം പകർത്തി
 invitation_link	ക്ഷണ ലിങ്ക്
 scan_again	വീണ്ടും സ്കാൻ ചെയ്യുക
 choose_qr_picture	QR ചിത്രം തിരഞ്ഞെടുക്കുക

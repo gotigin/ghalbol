@@ -136,6 +136,9 @@ nav_scan_invite	Шақыру QR кодын камерамен сканерлеу
 nav_qr_picture	QR суретінен қосылу — PNG немесе JPEG
 your_qr_invitation	Сіздің QR шақыруыңыз
 copy_link	Сілтемені көшіру
+copy_qr_picture	QR суретін көшіру
+save_qr_picture	QR суретін сақтау
+msg_qr_picture_copied	QR суреті көшірілді
 invitation_link	Шақыру сілтемесі
 scan_again	Қайта сканерлеу
 choose_qr_picture	QR суретін таңдаңыз
