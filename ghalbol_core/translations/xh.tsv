@@ -136,6 +136,9 @@ nav_scan_invite	Skena i-QR yesimemo ngekhamera
 nav_qr_picture	Joyina ngomfanekiso we-QR — PNG okanye JPEG
 your_qr_invitation	Isimemo sakho se-QR
 copy_link	Kopa ikhonkco
+copy_qr_picture	Kopa umfanekiso we-QR
+save_qr_picture	Gcina umfanekiso we-QR
+msg_qr_picture_copied	Umfanekiso we-QR ukopiwe
 invitation_link	Ikhonkco lesimemo
 scan_again	Skena kwakhona
 choose_qr_picture	Khetha umfanekiso we-QR

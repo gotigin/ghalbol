@@ -121,13 +121,9 @@ impl App {
             }
             "report" | "problem" => self.send_mail_sheet(cx, &page),
             "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
-            "invite" => {
-                let link = self.paste.trim();
-                if link.is_empty() {
-                    Err("Invitation link is empty.".into())
-                } else {
-                    copy_to_clipboard(cx, link).map(|()| "Invitation copied".into())
-                }
+            crate::app_invite::PAGE => {
+                self.invite_sheet_go(cx);
+                return;
             }
             "scan" => {
                 match self.start_qr_scan() {
@@ -188,7 +184,6 @@ impl App {
                     self.open_page(cx, &page);
                 } else if page == "key"
                     || page == "password"
-                    || page == "invite"
                     || page == "scan"
                     || page == "biometric"
                 {
@@ -292,7 +287,7 @@ impl App {
         self.sync_sheet_copy_text(cx, &lang_title_sync, &lang_body_sync);
         self.show_copies_box(cx, "lang");
         self.show_sheet_button(cx, self.keyboard_free);
-        self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(invite_box)).set_visible(cx, false);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, false);
@@ -706,6 +701,7 @@ impl App {
         );
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
+        self.push_invite_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
         self.push_only_chat_texts(cx);

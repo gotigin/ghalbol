@@ -136,6 +136,9 @@ nav_scan_invite	Σάρωση QR πρόσκλησης με την κάμερα
 nav_qr_picture	Σύνδεση από εικόνα QR — PNG ή JPEG
 your_qr_invitation	Η πρόσκλησή σας QR
 copy_link	Αντιγραφή συνδέσμου
+copy_qr_picture	Αντιγραφή εικόνας QR
+save_qr_picture	Αποθήκευση εικόνας QR
+msg_qr_picture_copied	Η εικόνα QR αντιγράφηκε
 invitation_link	Σύνδεσμος πρόσκλησης
 scan_again	Νέα σάρωση
 choose_qr_picture	Επιλέξτε εικόνα QR

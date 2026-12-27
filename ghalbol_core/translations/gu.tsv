@@ -126,6 +126,9 @@ nav_scan_invite	કૅમેરાથી આમંત્રણ QR સ્કૅ�
 nav_qr_picture	QR ચિત્રથી જોડાઓ — PNG અથવા JPEG
 your_qr_invitation	તમારું QR આમંત્રણ
 copy_link	લિંક કૉપિ કરો
+copy_qr_picture	QR ચિત્ર કૉપિ કરો
+save_qr_picture	QR ચિત્ર સાચવો
+msg_qr_picture_copied	QR ચિત્ર કૉપિ થયું
 invitation_link	આમંત્રણ લિંક
 scan_again	ફરી સ્કૅન કરો
 choose_qr_picture	QR ચિત્ર પસંદ કરો

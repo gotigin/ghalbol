@@ -136,6 +136,9 @@ nav_scan_invite	Naskenovat QR pozvánku fotoaparátem
 nav_qr_picture	Připojit se z obrázku s QR — PNG nebo JPEG
 your_qr_invitation	Vaše QR pozvánka
 copy_link	Kopírovat odkaz
+copy_qr_picture	Kopírovat obrázek s QR
+save_qr_picture	Uložit obrázek s QR
+msg_qr_picture_copied	Obrázek s QR zkopírován
 invitation_link	Odkaz na pozvánku
 scan_again	Skenovat znovu
 choose_qr_picture	Vyberte obrázek s QR kódem

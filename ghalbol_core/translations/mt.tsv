@@ -136,6 +136,9 @@ nav_scan_invite	Skennja l-QR tal-istedina bil-kamera
 nav_qr_picture	Ingħaqad minn stampa QR — PNG jew JPEG
 your_qr_invitation	L-istedina QR tiegħek
 copy_link	Ikkopja l-link
+copy_qr_picture	Ikkopja l-istampa QR
+save_qr_picture	Salva l-istampa QR
+msg_qr_picture_copied	L-istampa QR ġiet ikkupjata
 invitation_link	Link tal-istedina
 scan_again	Skennja mill-ġdid
 choose_qr_picture	Agħżel stampa QR

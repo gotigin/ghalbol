@@ -126,6 +126,9 @@ nav_scan_invite	Скан кардани QR-и даъват бо камера
 nav_qr_picture	Пайвастан аз расми QR — PNG ё JPEG
 your_qr_invitation	Даъватномаи QR-и шумо
 copy_link	Нусха бардоштани пайванд
+copy_qr_picture	Нусха бардоштани расми QR
+save_qr_picture	Нигоҳ доштани расми QR
+msg_qr_picture_copied	Расми QR нусха бардошта шуд
 invitation_link	Пайванди даъват
 scan_again	Боз скан кардан
 choose_qr_picture	Интихоби расми QR

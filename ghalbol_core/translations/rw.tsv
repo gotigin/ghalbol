@@ -136,6 +136,9 @@ nav_scan_invite	Sikana QR y'ubutumire ukoresheje kamera
 nav_qr_picture	Injira ukoresheje ifoto ya QR — PNG cyangwa JPEG
 your_qr_invitation	Ubutumire bwawe bwa QR
 copy_link	Koporora umurongo
+copy_qr_picture	Koporora ifoto ya QR
+save_qr_picture	Bika ifoto ya QR
+msg_qr_picture_copied	Ifoto ya QR yakoporowe
 invitation_link	Umurongo w'ubutumire
 scan_again	Ongera usikane
 choose_qr_picture	Hitamo ifoto ya QR

@@ -812,6 +812,32 @@ mod imp {
         }
     }
 
+    pub fn share_picture(title: &str, words: &str, name: &str, png: &mut [u8]) -> Result<(), String> {
+        with_context(|env, context| {
+            let title = env.new_string(title)?;
+            let words = env.new_string(words)?;
+            let name = env.new_string(name)?;
+            // SAFETY: Java copies the bytes before the call returns and keeps no reference.
+            let buffer = unsafe { env.new_direct_byte_buffer(png.as_mut_ptr(), png.len()) }?;
+            let done = env.call_method(
+                context,
+                jni_str!("sharePicture"),
+                jni_sig!("(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/nio/ByteBuffer;)V"),
+                &[
+                    JValue::Object(&title),
+                    JValue::Object(&words),
+                    JValue::Object(&name),
+                    JValue::Object(&buffer),
+                ],
+            );
+            // A Java error left pending would stop the app at its next call.
+            if done.is_err() {
+                env.exception_clear();
+            }
+            done.map(|_| ())
+        })
+    }
+
     pub fn close_opened_file() -> Result<(), String> {
         with_context(|env, context| {
             let done = env.call_method(
@@ -1700,6 +1726,12 @@ pub fn view_intent_url() -> Option<String> {
 #[cfg(target_os = "android")]
 pub fn open_file(name: &str, content: &mut [u8]) -> Result<(), String> {
     imp::open_file(name, content)
+}
+
+/// Offer a PNG and the words that go with it in Android's share menu, from memory.
+#[cfg(target_os = "android")]
+pub(crate) fn share_picture(title: &str, words: &str, name: &str, png: &mut [u8]) -> Result<(), String> {
+    imp::share_picture(title, words, name, png)
 }
 
 /// End the other app's access to the file given to [`open_file`].

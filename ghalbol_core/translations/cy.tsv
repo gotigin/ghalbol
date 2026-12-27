@@ -126,6 +126,9 @@ nav_scan_invite	Sganio QR gwahoddiad â'r camera
 nav_qr_picture	Ymuno o lun QR — PNG neu JPEG
 your_qr_invitation	Eich gwahoddiad QR
 copy_link	Copïo dolen
+copy_qr_picture	Copïo llun QR
+save_qr_picture	Cadw llun QR
+msg_qr_picture_copied	Llun QR wedi'i gopïo
 invitation_link	Dolen gwahoddiad
 scan_again	Sganio eto
 choose_qr_picture	Dewiswch lun QR

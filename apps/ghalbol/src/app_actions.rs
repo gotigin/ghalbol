@@ -30,6 +30,7 @@ impl MatchEvent for App {
         self.on_only_chat_actions(cx, actions);
         self.on_live_actions(cx, actions);
         self.on_copies_actions(cx, actions);
+        self.on_invite_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.on_forward_actions(cx, actions);
         self.on_language_actions(cx, actions);
@@ -213,26 +214,6 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(invite_button_id)).clicked(actions) {
             self.open_page(cx, "invite");
-        }
-        if self.ui.button(cx, ids!(invite_copy_button)).clicked(actions) {
-            if let Some(session) = self.session.clone() {
-                let alias = host::local_display_name(&self.namespace);
-                let msg = match host::invite_links(
-                    &session.identity_wire,
-                    if alias.is_empty() {
-                        None
-                    } else {
-                        Some(alias.as_str())
-                    },
-                ) {
-                    Ok((https, _)) => match copy_to_clipboard(cx, &https) {
-                        Ok(()) => i18n::tr("msg_invitation_copied_join"),
-                        Err(e) => i18n::shown_error(&e),
-                    },
-                    Err(e) => i18n::shown_error(&e),
-                };
-                self.pane_note(cx, ids!(invite_note_lbl), &msg);
-            }
         }
         if self.ui.button(cx, ids!(key_copy_button)).clicked(actions) {
             if let Some(session) = self.session.clone() {

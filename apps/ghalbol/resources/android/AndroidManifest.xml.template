@@ -86,7 +86,7 @@
             android:launchMode="singleInstance"
             android:taskAffinity=""
             android:theme="@style/MakepadAppTheme" />
-        <!-- "Open": lets another app read the one file opened last. -->
+        <!-- "Open" and "Share": let another app read the one file opened or shared last. -->
         <provider
             android:name="dev.makepad.android.MakepadActivity$OpenFileProvider"
             android:authorities="{package_id}.openfile"

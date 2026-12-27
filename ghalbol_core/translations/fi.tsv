@@ -126,6 +126,9 @@ nav_scan_invite	Skannaa kutsun QR kameralla
 nav_qr_picture	Liity QR-kuvasta — PNG tai JPEG
 your_qr_invitation	QR-kutsusi
 copy_link	Kopioi linkki
+copy_qr_picture	Kopioi QR-kuva
+save_qr_picture	Tallenna QR-kuva
+msg_qr_picture_copied	QR-kuva kopioitu
 invitation_link	Kutsulinkki
 scan_again	Skannaa uudelleen
 choose_qr_picture	Valitse QR-kuva

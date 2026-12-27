@@ -136,6 +136,9 @@ nav_scan_invite	Skandeer uitnodiging-QR met kamera
 nav_qr_picture	Sluit aan vanaf QR-prent — PNG of JPEG
 your_qr_invitation	Jou QR-uitnodiging
 copy_link	Kopieer skakel
+copy_qr_picture	Kopieer QR-prent
+save_qr_picture	Stoor QR-prent
+msg_qr_picture_copied	QR-prent gekopieer
 invitation_link	Uitnodigingskakel
 scan_again	Skandeer weer
 choose_qr_picture	Kies ’n QR-prent

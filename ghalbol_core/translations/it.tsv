@@ -126,6 +126,9 @@ nav_scan_invite	Scansiona il QR di invito con la fotocamera
 nav_qr_picture	Unisciti da un'immagine QR — PNG o JPEG
 your_qr_invitation	Il tuo invito QR
 copy_link	Copia link
+copy_qr_picture	Copia immagine QR
+save_qr_picture	Salva immagine QR
+msg_qr_picture_copied	Immagine QR copiata
 invitation_link	Link di invito
 scan_again	Scansiona di nuovo
 choose_qr_picture	Scegli un'immagine QR

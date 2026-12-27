@@ -126,6 +126,9 @@ nav_scan_invite	Урилгын QR-г камераар уншуулах
 nav_qr_picture	QR зурагаас нэгдэх — PNG эсвэл JPEG
 your_qr_invitation	Таны QR урилга
 copy_link	Холбоос хуулах
+copy_qr_picture	QR зураг хуулах
+save_qr_picture	QR зураг хадгалах
+msg_qr_picture_copied	QR зураг хуулагдлаа
 invitation_link	Урилгын холбоос
 scan_again	Дахин уншуулах
 choose_qr_picture	QR зураг сонгох

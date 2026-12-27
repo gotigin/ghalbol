@@ -136,6 +136,9 @@ nav_scan_invite	Duba QR na gayyata da kyamara
 nav_qr_picture	Shiga daga hoton QR — PNG ko JPEG
 your_qr_invitation	Gayyatarka ta QR
 copy_link	Kwafi hanya
+copy_qr_picture	Kwafi hoton QR
+save_qr_picture	Ajiye hoton QR
+msg_qr_picture_copied	An kwafi hoton QR
 invitation_link	Hanyar gayyata
 scan_again	Sake dubawa
 choose_qr_picture	Zaɓi hoton QR

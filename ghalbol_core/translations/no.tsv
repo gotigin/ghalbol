@@ -136,6 +136,9 @@ nav_scan_invite	Skann invitasjonens QR-kode med kameraet
 nav_qr_picture	Bli med fra QR-bilde — PNG eller JPEG
 your_qr_invitation	QR-invitasjonen din
 copy_link	Kopier lenke
+copy_qr_picture	Kopier QR-bilde
+save_qr_picture	Lagre QR-bilde
+msg_qr_picture_copied	QR-bildet er kopiert
 invitation_link	Invitasjonslenke
 scan_again	Skann på nytt
 choose_qr_picture	Velg et QR-bilde

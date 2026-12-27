@@ -126,6 +126,9 @@ nav_scan_invite	ক্যামেরা বাই নিমন্ত্রণ Q
 nav_qr_picture	QR ছবিনি জরা খালাইদি — PNG এবা JPEG
 your_qr_invitation	নিনি QR নিমন্ত্রণ
 copy_link	লিংক কপি খালাইদি
+copy_qr_picture	QR ছবি কপি খালাইদি
+save_qr_picture	QR ছবি মুথাংদি
+msg_qr_picture_copied	QR ছবি কপি খালাইখা
 invitation_link	নিমন্ত্রণ লিংক
 scan_again	তেই স্ক্যান খালাইদি
 choose_qr_picture	QR ছবি কাইসা চংদি

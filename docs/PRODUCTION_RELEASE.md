@@ -90,7 +90,7 @@ Use two machines that are not on the same LAN (or one on mobile data via the And
 | # | Step |
 |---|------|
 | 1 | A: create identity and save an account file |
-| 2 | A: My invitation, share the link or QR |
+| 2 | A: Invite, share the link or the QR picture (Android: Share invitation; computer: copy or save) |
 | 3 | B: Scan QR, QR picture, or Join → paste |
 | 4 | A sees B after connect |
 | 5 | A sends text → B receives |

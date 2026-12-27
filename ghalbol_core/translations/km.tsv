@@ -136,6 +136,9 @@ nav_scan_invite	ស្កេន QR អញ្ជើញ​ដោយ​កាមេ
 nav_qr_picture	ចូល​រួម​ពី​រូប QR — PNG ឬ JPEG
 your_qr_invitation	QR អញ្ជើញ​របស់​អ្នក
 copy_link	ចម្លង​តំណ
+copy_qr_picture	ចម្លង​រូប QR
+save_qr_picture	រក្សា​ទុក​រូប QR
+msg_qr_picture_copied	បាន​ចម្លង​រូប QR
 invitation_link	តំណ​អញ្ជើញ
 scan_again	ស្កេន​ម្ដង​ទៀត
 choose_qr_picture	ជ្រើស​រូប QR

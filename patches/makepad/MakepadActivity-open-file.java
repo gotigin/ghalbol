@@ -21,18 +21,45 @@
         }
     }
 
+    /**
+     * Hand a picture and the words that belong to it to an app that the person picks in Android's
+     * share menu. `content` is only valid during this call.
+     */
+    public void sharePicture(String title, String words, String name, java.nio.ByteBuffer content)
+            throws java.io.IOException {
+        String type = "image/png";
+        Uri uri = OpenFileProvider.offer(this, name, type, content);
+        Intent send = new Intent(Intent.ACTION_SEND)
+            .setType(type)
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .putExtra(Intent.EXTRA_TEXT, words)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        // The permission to read the picture, also for the preview in the menu itself.
+        send.setClipData(android.content.ClipData.newUri(getContentResolver(), name, uri));
+        // This app takes what others share, so it would offer itself.
+        startActivity(Intent.createChooser(send, title)
+            .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS,
+                new android.content.ComponentName[] {getComponentName()}));
+    }
+
     /** The app the file was opened in can read it no longer. */
     public void closePrivateFile() {
         OpenFileProvider.close();
     }
 
     /**
-     * Lets one other app read the file opened last, and nothing else. The decrypted bytes are only
-     * in memory, never in a file, so nothing is left behind however this app ends. Nested here
-     * because cargo-makepad compiles a fixed list of Java files.
+     * Lets another app read the file opened last or the picture shared last, and nothing else. The
+     * decrypted bytes are only in memory, never in a file, so nothing is left behind however this
+     * app ends. Nested here because cargo-makepad compiles a fixed list of Java files.
      */
     public static final class OpenFileProvider extends android.content.ContentProvider {
+        /** Opened: gone when this app is locked. */
         private static Shared sShared;
+        /**
+         * Shared: given away on purpose, and some apps read it only when the person sends it, so it
+         * stays when this app is locked meanwhile.
+         */
+        private static Shared sOffered;
 
         private static final class Shared extends android.os.ProxyFileDescriptorCallback {
             final Uri uri;
@@ -95,15 +122,28 @@
         static synchronized Uri share(Context context, String name, String type,
                 java.nio.ByteBuffer content) throws java.io.IOException {
             close();
-            // The random part keeps an earlier permission from reaching a later file.
-            Uri uri = new Uri.Builder()
+            sShared = new Shared(newUri(context, name), name, type, content);
+            return sShared.uri;
+        }
+
+        static synchronized Uri offer(Context context, String name, String type,
+                java.nio.ByteBuffer content) throws java.io.IOException {
+            Shared offered = new Shared(newUri(context, name), name, type, content);
+            if (sOffered != null) {
+                sOffered.close();
+            }
+            sOffered = offered;
+            return offered.uri;
+        }
+
+        /** The random part keeps an earlier permission from reaching a later file. */
+        private static Uri newUri(Context context, String name) {
+            return new Uri.Builder()
                 .scheme("content")
                 .authority(context.getPackageName() + ".openfile")
                 .appendPath(java.util.UUID.randomUUID().toString())
                 .appendPath(name)
                 .build();
-            sShared = new Shared(uri, name, type, content);
-            return uri;
         }
 
         static synchronized void close() {
@@ -114,6 +154,9 @@
         }
 
         private static synchronized Shared sharedAt(Uri uri) {
+            if (sOffered != null && uri.equals(sOffered.uri)) {
+                return sOffered;
+            }
             return sShared != null && uri.equals(sShared.uri) ? sShared : null;
         }
 

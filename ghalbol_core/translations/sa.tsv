@@ -126,6 +126,9 @@ nav_scan_invite	कैमरया आमन्त्रण-QR स्कैन �
 nav_qr_picture	QR चित्रेण सम्मिलतु — PNG अथवा JPEG
 your_qr_invitation	भवतः QR आमन्त्रणम्
 copy_link	लिङ्कं प्रतिलिखतु
+copy_qr_picture	QR चित्रं प्रतिलिखतु
+save_qr_picture	QR चित्रं रक्षतु
+msg_qr_picture_copied	QR चित्रं प्रतिलिखितम्
 invitation_link	आमन्त्रण-लिङ्कम्
 scan_again	पुनः स्कैन करोतु
 choose_qr_picture	QR चित्रं चिनोतु

@@ -126,6 +126,9 @@ nav_scan_invite	Skanna QR-boð með myndavél
 nav_qr_picture	Tengjast með QR-mynd — PNG eða JPEG
 your_qr_invitation	QR-boðið þitt
 copy_link	Afrita tengil
+copy_qr_picture	Afrita QR-mynd
+save_qr_picture	Vista QR-mynd
+msg_qr_picture_copied	QR-mynd afrituð
 invitation_link	Boðstengill
 scan_again	Skanna aftur
 choose_qr_picture	Veldu QR-mynd

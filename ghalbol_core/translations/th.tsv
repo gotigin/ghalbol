@@ -136,6 +136,9 @@ nav_scan_invite	สแกน QR คำ​เชิญ​ด้วย​กล้
 nav_qr_picture	เข้า​ร่วม​จาก​รูป QR — PNG หรือ JPEG
 your_qr_invitation	QR คำ​เชิญ​ของ​คุณ
 copy_link	คัดลอก​ลิงก์
+copy_qr_picture	คัดลอก​รูป QR
+save_qr_picture	บันทึก​รูป QR
+msg_qr_picture_copied	คัดลอก​รูป QR ​แล้ว
 invitation_link	ลิงก์​คำ​เชิญ
 scan_again	สแกน​อีกครั้ง
 choose_qr_picture	เลือก​รูป QR

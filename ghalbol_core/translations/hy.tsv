@@ -136,6 +136,9 @@ nav_scan_invite	Սկանավորել հրավերի QR կոդը տեսախցիկ
 nav_qr_picture	Միանալ QR նկարից — PNG կամ JPEG
 your_qr_invitation	Ձեր QR հրավերը
 copy_link	Պատճենել հղումը
+copy_qr_picture	Պատճենել QR նկարը
+save_qr_picture	Պահել QR նկարը
+msg_qr_picture_copied	QR նկարը պատճենվեց
 invitation_link	Հրավերի հղում
 scan_again	Կրկին սկանավորել
 choose_qr_picture	Ընտրեք QR նկար

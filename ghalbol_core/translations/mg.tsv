@@ -136,6 +136,9 @@ nav_scan_invite	Skaneo amin'ny fakan-tsary ny QR fanasana
 nav_qr_picture	Hiditra amin'ny sarin'ny QR — PNG na JPEG
 your_qr_invitation	Ny fanasanao QR
 copy_link	Adikao ny rohy
+copy_qr_picture	Adikao ny sarin'ny QR
+save_qr_picture	Tehirizo ny sarin'ny QR
+msg_qr_picture_copied	Voadika ny sarin'ny QR
 invitation_link	Rohy fanasana
 scan_again	Skaneo indray
 choose_qr_picture	Misafidiana sarin'ny QR

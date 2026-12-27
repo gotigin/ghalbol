@@ -126,6 +126,9 @@ nav_scan_invite	کیمرہ سٟتؠ دعوت QR سکین کٔرِو
 nav_qr_picture	QR تصویرِ سٟتؠ شٲمِل گژھِو — PNG یا JPEG
 your_qr_invitation	تُہٕنٛز QR دعوت
 copy_link	لِنک کاپی کٔرِو
+copy_qr_picture	QR تصویر کاپی کٔرِو
+save_qr_picture	QR تصویر محفوظ کٔرِو
+msg_qr_picture_copied	QR تصویر آیہ کاپی کرنہٕ
 invitation_link	دعوت لِنک
 scan_again	بیٚیہِ سکین کٔرِو
 choose_qr_picture	QR تصویر ژٲرِو

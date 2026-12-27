@@ -136,6 +136,9 @@ nav_scan_invite	Kamaradda ku sawir QR-ka casuumadda
 nav_qr_picture	Ku biir sawir QR ah — PNG ama JPEG
 your_qr_invitation	Casuumaddaada QR
 copy_link	Koobi xiriirka
+copy_qr_picture	Koobi sawirka QR
+save_qr_picture	Kaydi sawirka QR
+msg_qr_picture_copied	Sawirka QR waa la koobiyay
 invitation_link	Xiriirka casuumadda
 scan_again	Mar kale sawir
 choose_qr_picture	Dooro sawir QR ah

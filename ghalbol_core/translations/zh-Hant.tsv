@@ -136,6 +136,9 @@ nav_scan_invite	用相機掃描邀請 QR 碼
 nav_qr_picture	透過 QR 碼圖片加入 — PNG 或 JPEG
 your_qr_invitation	你的 QR 碼邀請
 copy_link	複製連結
+copy_qr_picture	複製 QR 碼圖片
+save_qr_picture	儲存 QR 碼圖片
+msg_qr_picture_copied	已複製 QR 碼圖片
 invitation_link	邀請連結
 scan_again	重新掃描
 choose_qr_picture	選擇 QR 碼圖片

@@ -136,6 +136,9 @@ nav_scan_invite	Meghívó QR-kódjának beolvasása kamerával
 nav_qr_picture	Csatlakozás QR-képből — PNG vagy JPEG
 your_qr_invitation	Az Ön QR-meghívója
 copy_link	Link másolása
+copy_qr_picture	QR-kép másolása
+save_qr_picture	QR-kép mentése
+msg_qr_picture_copied	QR-kép másolva
 invitation_link	Meghívólink
 scan_again	Újra beolvasás
 choose_qr_picture	Válasszon QR-képet

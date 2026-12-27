@@ -136,6 +136,9 @@ nav_scan_invite	اسکن QR دعوت با دوربین
 nav_qr_picture	پیوستن از تصویر QR — PNG یا JPEG
 your_qr_invitation	دعوت QR شما
 copy_link	کپی پیوند
+copy_qr_picture	کپی تصویر QR
+save_qr_picture	ذخیره تصویر QR
+msg_qr_picture_copied	تصویر QR کپی شد
 invitation_link	پیوند دعوت
 scan_again	اسکن دوباره
 choose_qr_picture	انتخاب تصویر QR

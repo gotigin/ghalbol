@@ -136,6 +136,9 @@ nav_scan_invite	Changanua QR ya mwaliko kwa kamera
 nav_qr_picture	Jiunge kutoka picha ya QR — PNG au JPEG
 your_qr_invitation	Mwaliko wako wa QR
 copy_link	Nakili kiungo
+copy_qr_picture	Nakili picha ya QR
+save_qr_picture	Hifadhi picha ya QR
+msg_qr_picture_copied	Picha ya QR imenakiliwa
 invitation_link	Kiungo cha mwaliko
 scan_again	Changanua tena
 choose_qr_picture	Chagua picha ya QR

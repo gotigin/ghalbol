@@ -136,6 +136,9 @@ nav_scan_invite	Eskane QR envitasyon an ak kamera
 nav_qr_picture	Antre apati yon foto QR — PNG oswa JPEG
 your_qr_invitation	Envitasyon QR ou
 copy_link	Kopye lyen
+copy_qr_picture	Kopye foto QR
+save_qr_picture	Sere foto QR
+msg_qr_picture_copied	Foto QR kopye
 invitation_link	Lyen envitasyon
 scan_again	Eskane ankò
 choose_qr_picture	Chwazi yon foto QR
