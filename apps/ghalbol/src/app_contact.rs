@@ -2,7 +2,7 @@
 //! from the ⋮ menu of its chat.
 use makepad_widgets::makepad_draw::text::selection::Cursor;
 use makepad_widgets::*;
-use ghalbol_core::host::{self, RosterEntry};
+use ghalbol_core::host::{self, Mute, RosterEntry};
 use crate::App;
 use crate::chat_helpers::*;
 use crate::menu_row::MenuRowWidgetRefExt;
@@ -40,6 +40,9 @@ impl App {
         for (id, key) in [
             (ids!(menu_rename_button), "rename"),
             (ids!(menu_remove_button), "remove_contact"),
+            (ids!(mute_hours_button), "mute_hours"),
+            (ids!(mute_week_button), "mute_week"),
+            (ids!(mute_always_button), "mute_always"),
         ] {
             self.ui.button(cx, id).set_text(cx, &i18n::tr(key));
         }
@@ -55,11 +58,37 @@ impl App {
                 self.open_page(cx, page);
             }
         }
+        if self.ui.menu_row(cx, ids!(menu_mute_button)).clicked(actions) {
+            if self.roster_entry_of(&self.open_peer).is_some_and(|c| c.muted) {
+                self.mute_open_chat(cx, Mute::Off);
+            } else {
+                let times = self.ui.widget(cx, ids!(menu_mute_times));
+                times.set_visible(cx, !times.visible());
+            }
+        }
+        for (id, mute) in [
+            (ids!(mute_hours_button), Mute::EightHours),
+            (ids!(mute_week_button), Mute::Week),
+            (ids!(mute_always_button), Mute::Always),
+        ] {
+            if self.ui.menu_row(cx, id).clicked(actions) {
+                self.mute_open_chat(cx, mute);
+            }
+        }
         if self.page == "rename"
             && self.ui.text_input(cx, ids!(alias_input)).returned(actions).is_some()
         {
             self.sheet_go(cx);
         }
+    }
+
+    fn mute_open_chat(&mut self, cx: &mut Cx, mute: Mute) {
+        self.set_chat_menu_open(cx, false);
+        if let Err(e) = host::set_muted(&self.namespace, &self.open_peer, mute) {
+            self.show_chat_error(cx, e);
+        }
+        self.roster_ver = u64::MAX;
+        self.refresh_roster(cx);
     }
 
     /// The rows of the ⋮ menu that are only for a contact: rename, remove, and "Hide my address".
@@ -72,6 +101,7 @@ impl App {
             ids!(menu_remove_button),
             ids!(menu_hide_address),
             ids!(menu_old_button),
+            ids!(menu_mute_button),
         ] {
             self.ui.widget(cx, id).set_visible(cx, contact.is_some());
         }
@@ -81,7 +111,10 @@ impl App {
         self.ui
             .widget(cx, ids!(menu_add_button))
             .set_visible(cx, contact.is_none());
+        self.ui.widget(cx, ids!(menu_mute_times)).set_visible(cx, false);
         if let Some(c) = contact {
+            let mute = if c.muted { "unmute_messages" } else { "mute_messages" };
+            self.ui.button(cx, ids!(menu_mute_button)).set_text(cx, &i18n::tr(mute));
             self.ui
                 .check_box(cx, ids!(contact_hide_address_switch))
                 .set_active(cx, c.hide_address, Animate::No);
@@ -230,6 +263,7 @@ mod tests {
             availability: String::new(),
             hide_address: false,
             your_turn: false,
+            muted: false,
         }
     }
 

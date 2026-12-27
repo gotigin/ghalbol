@@ -88,7 +88,6 @@ still_unlocking	Vis dar atrakinama…
 unlocking	Atrakinama…
 waiting_for_biometrics	Laukiama biometrijos…
 locked_hint	Įveskite slaptažodį, kad būtų rodomi pokalbiai. Ryšys su tinklu išlieka.
-search_contacts	Ieškoti kontaktų…
 no_chats_yet	Pokalbių dar nėra
 no_chats_body	Nuskaitykite QR arba įklijuokite pakvietimą, kad pradėtumėte 1:1 pokalbį.
 no_matches	Atitikmenų nėra
@@ -467,3 +466,9 @@ live_talk	Laikykite ir kalbėkite
 live_speaks	{name} kalba
 live_declined	{name} dabar negali įjungti Live.
 msg_live_hidden	Live negalimas, kol jūsų adresas paslėptas.
+search_chats	Ieškoti…
+mute_messages	Nutildyti žinutes
+unmute_messages	Įjungti žinučių garsą
+mute_hours	8 valandoms
+mute_week	1 savaitei
+mute_always	Visada

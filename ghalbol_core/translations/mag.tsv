@@ -88,7 +88,6 @@ still_unlocking	अभियो अनलॉक हो रहल हे…
 unlocking	अनलॉक हो रहल हे…
 waiting_for_biometrics	बायोमेट्रिक के इंतजार हे…
 locked_hint	चैट देखे ला अपन पासवर्ड लिखऽ। नेटवर्क जुड़ल रहऽ हे।
-search_contacts	संपर्क खोजऽ…
 no_chats_yet	अभी कोई चैट नञ हे
 no_chats_body	1:1 चैट सुरू करे ला QR स्कैन करऽ भा न्योता चिपकावऽ।
 no_matches	कुछ नञ मिलल
@@ -467,3 +466,9 @@ live_talk	बोले ला दबइले रहऽ
 live_speaks	{name} बोल रहलथिन हे
 live_declined	{name} अभी Live नञ हो सकऽ हथिन।
 msg_live_hidden	पता छिपल रहे पर Live नञ हो सकऽ हई।
+search_chats	खोजऽ…
+mute_messages	संदेश म्यूट करऽ
+unmute_messages	संदेश से म्यूट हटावऽ
+mute_hours	8 घंटा ला
+mute_week	1 हफ्ता ला
+mute_always	हमेशा

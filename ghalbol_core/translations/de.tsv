@@ -88,7 +88,6 @@ still_unlocking	Wird noch entsperrt…
 unlocking	Wird entsperrt…
 waiting_for_biometrics	Warte auf Biometrie…
 locked_hint	Geben Sie Ihr Passwort ein, um die Chats anzuzeigen. Die Netzwerkverbindung bleibt bestehen.
-search_contacts	Kontakte suchen…
 no_chats_yet	Noch keine Chats
 no_chats_body	Scannen Sie einen QR-Code oder fügen Sie eine Einladung ein, um einen 1:1-Chat zu beginnen.
 no_matches	Keine Treffer
@@ -467,3 +466,9 @@ live_talk	Zum Sprechen halten
 live_speaks	{name} spricht
 live_declined	{name} kann gerade nicht live gehen.
 msg_live_hidden	Live ist nicht möglich, solange Ihre Adresse verborgen ist.
+search_chats	Suchen…
+mute_messages	Nachrichten stummschalten
+unmute_messages	Stummschaltung aufheben
+mute_hours	Für 8 Stunden
+mute_week	Für 1 Woche
+mute_always	Immer

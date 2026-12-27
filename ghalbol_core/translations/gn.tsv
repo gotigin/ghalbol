@@ -96,7 +96,6 @@ waiting_for_biometrics	Oha'arõ biometría…
 locked_hint	Ehai ne ñe'ẽñemi rehechauka hag̃ua ñomongetakuéra. Ñanduti opyta oñembojoajúvo.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Heka kontakto…
 no_chats_yet	Ndaipóri gueteri ñomongeta
 no_chats_body	Emohesa'ỹijo peteĩ QR térã emboja peteĩ invitasiõ reñepyrũ hag̃ua ñomongeta 1:1.
 no_matches	Ndojejuhúi mba'eve
@@ -489,3 +488,9 @@ live_talk	Ejopy are reñe’ẽ hag̃ua
 live_speaks	{name} oñe’ẽ hína
 live_declined	{name} ndaikatúi oike Live-pe ko’ág̃a.
 msg_live_hidden	Live ndaikatúi nde kundaharape oñemoñemi aja.
+search_chats	Heka…
+mute_messages	Mokirirĩ marandu
+unmute_messages	Mbopu jey marandu
+mute_hours	8 aravo pukukue
+mute_week	1 arapokõindy pukukue
+mute_always	Akói

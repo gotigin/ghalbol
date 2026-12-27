@@ -96,7 +96,6 @@ waiting_for_biometrics	Venter på biometri…
 locked_hint	Skriv inn passordet for å vise chattene. Nettverket forblir tilkoblet.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Søk i kontakter…
 no_chats_yet	Ingen chatter ennå
 no_chats_body	Skann en QR-kode eller lim inn en invitasjon for å starte en 1:1-chat.
 no_matches	Ingen treff
@@ -489,3 +488,9 @@ live_talk	Hold inne for å snakke
 live_speaks	{name} snakker
 live_declined	{name} kan ikke gå Live nå.
 msg_live_hidden	Live er ikke mulig mens adressen din er skjult.
+search_chats	Søk…
+mute_messages	Slå av lyden for meldinger
+unmute_messages	Slå på lyden for meldinger
+mute_hours	I 8 timer
+mute_week	I 1 uke
+mute_always	Alltid

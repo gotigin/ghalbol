@@ -96,7 +96,6 @@ waiting_for_biometrics	Čaká sa na biometriku…
 locked_hint	Zadajte heslo a zobrazte chaty. Sieť zostáva pripojená.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Hľadať kontakty…
 no_chats_yet	Zatiaľ žiadne chaty
 no_chats_body	Naskenujte QR kód alebo vložte pozvánku a začnite chat 1:1.
 no_matches	Žiadne výsledky
@@ -489,3 +488,9 @@ live_talk	Podržte a hovorte
 live_speaks	{name} hovorí
 live_declined	{name} teraz nemôže zapnúť Live.
 msg_live_hidden	Live nie je možné, kým je vaša adresa skrytá.
+search_chats	Hľadať…
+mute_messages	Stlmiť správy
+unmute_messages	Zrušiť stlmenie správ
+mute_hours	Na 8 hodín
+mute_week	Na 1 týždeň
+mute_always	Vždy

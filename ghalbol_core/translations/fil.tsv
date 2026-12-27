@@ -88,7 +88,6 @@ still_unlocking	Nag-a-unlock pa…
 unlocking	Nag-a-unlock…
 waiting_for_biometrics	Hinihintay ang biometrics…
 locked_hint	Ilagay ang password mo para ipakita ang mga chat. Nananatiling nakakonekta ang network.
-search_contacts	Maghanap ng contact…
 no_chats_yet	Wala pang chat
 no_chats_body	Mag-scan ng QR o mag-paste ng imbitasyon para magsimula ng 1:1 na chat.
 no_matches	Walang tugma
@@ -467,3 +466,9 @@ live_talk	Pindutin nang matagal para magsalita
 live_speaks	Nagsasalita si {name}
 live_declined	Hindi makapag-Live si {name} ngayon.
 msg_live_hidden	Hindi puwede ang Live habang nakatago ang address mo.
+search_chats	Maghanap…
+mute_messages	I-mute ang mga mensahe
+unmute_messages	I-unmute ang mga mensahe
+mute_hours	Sa loob ng 8 oras
+mute_week	Sa loob ng 1 linggo
+mute_always	Palagi

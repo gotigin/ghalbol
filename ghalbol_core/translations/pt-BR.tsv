@@ -96,7 +96,6 @@ waiting_for_biometrics	Aguardando a biometria…
 locked_hint	Digite sua senha para ver as conversas. A rede continua conectada.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Buscar contatos…
 no_chats_yet	Nenhuma conversa ainda
 no_chats_body	Leia um QR ou cole um convite para começar uma conversa 1:1.
 no_matches	Nenhum resultado
@@ -489,3 +488,9 @@ live_talk	Segure para falar
 live_speaks	{name} está falando
 live_declined	{name} não pode ativar o Live agora.
 msg_live_hidden	O Live não é possível enquanto seu endereço está oculto.
+search_chats	Buscar…
+mute_messages	Silenciar mensagens
+unmute_messages	Ativar som das mensagens
+mute_hours	Por 8 horas
+mute_week	Por 1 semana
+mute_always	Sempre

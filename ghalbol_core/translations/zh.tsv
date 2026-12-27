@@ -96,7 +96,6 @@ waiting_for_biometrics	正在等待生物识别…
 locked_hint	输入密码以显示聊天。网络仍保持连接。
 
 # ——— Hub, chats and contacts ———
-search_contacts	搜索联系人…
 no_chats_yet	还没有聊天
 no_chats_body	扫描二维码或粘贴邀请，即可开始 1:1 聊天。
 no_matches	没有匹配结果
@@ -489,3 +488,9 @@ live_talk	按住说话
 live_speaks	{name} 正在说话
 live_declined	{name} 现在无法进入 Live。
 msg_live_hidden	隐藏地址时无法使用 Live。
+search_chats	搜索…
+mute_messages	消息静音
+unmute_messages	取消消息静音
+mute_hours	8 小时
+mute_week	1 周
+mute_always	始终

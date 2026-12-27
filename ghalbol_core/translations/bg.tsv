@@ -88,7 +88,6 @@ still_unlocking	Все още се отключва…
 unlocking	Отключване…
 waiting_for_biometrics	Изчакване на биометрия…
 locked_hint	Въведете паролата си, за да видите чатовете. Мрежата остава свързана.
-search_contacts	Търсене на контакти…
 no_chats_yet	Още няма чатове
 no_chats_body	Сканирайте QR или поставете покана, за да започнете чат 1:1.
 no_matches	Няма съвпадения
@@ -467,3 +466,9 @@ live_talk	Задръжте, за да говорите
 live_speaks	{name} говори
 live_declined	{name} не може да включи Live сега.
 msg_live_hidden	Live не е възможен, докато адресът ви е скрит.
+search_chats	Търсене…
+mute_messages	Заглушаване на съобщенията
+unmute_messages	Включване на звука на съобщенията
+mute_hours	За 8 часа
+mute_week	За 1 седмица
+mute_always	Винаги

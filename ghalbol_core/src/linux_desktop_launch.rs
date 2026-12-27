@@ -198,6 +198,7 @@ pub fn notify_unlock_needed() {
             sound: None,
             category: "im",
             click: crate::linux_notice::Click::Unlock,
+            reply: None,
         },
     );
 }

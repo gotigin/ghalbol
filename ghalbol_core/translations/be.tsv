@@ -88,7 +88,6 @@ still_unlocking	Яшчэ разблакіруецца…
 unlocking	Разблакіроўка…
 waiting_for_biometrics	Чаканне біяметрыі…
 locked_hint	Увядзіце пароль, каб паказаць чаты. Сетка застаецца падключанай.
-search_contacts	Пошук кантактаў…
 no_chats_yet	Чатаў пакуль няма
 no_chats_body	Адсканіруйце QR або ўстаўце запрашэнне, каб пачаць чат 1:1.
 no_matches	Нічога не знойдзена
@@ -467,3 +466,9 @@ live_talk	Утрымлівайце, каб гаварыць
 live_speaks	{name} гаворыць
 live_declined	{name} зараз не можа ўключыць Live.
 msg_live_hidden	Live немагчымы, пакуль ваш адрас схаваны.
+search_chats	Пошук…
+mute_messages	Адключыць гук паведамленняў
+unmute_messages	Уключыць гук паведамленняў
+mute_hours	На 8 гадзін
+mute_week	На 1 тыдзень
+mute_always	Заўсёды

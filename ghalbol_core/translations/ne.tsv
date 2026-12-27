@@ -96,7 +96,6 @@ waiting_for_biometrics	बायोमेट्रिक पर्खँदै�
 locked_hint	च्याट हेर्न आफ्नो पासवर्ड हाल्नुहोस्। नेटवर्क जोडिएकै रहन्छ।
 
 # ——— Hub, chats and contacts ———
-search_contacts	सम्पर्क खोज्नुहोस्…
 no_chats_yet	अहिलेसम्म कुनै च्याट छैन
 no_chats_body	1:1 च्याट सुरु गर्न QR स्क्यान गर्नुहोस् वा निमन्त्रणा टाँस्नुहोस्।
 no_matches	केही भेटिएन
@@ -489,3 +488,9 @@ live_talk	बोल्न थिचिराख्नुहोस्
 live_speaks	{name} बोल्दै हुनुहुन्छ
 live_declined	{name} अहिले Live हुन सक्नुहुन्न।
 msg_live_hidden	तपाईंको ठेगाना लुकाइएको बेला Live सम्भव छैन।
+search_chats	खोज्नुहोस्…
+mute_messages	सन्देश म्युट गर्नुहोस्
+unmute_messages	सन्देश अनम्युट गर्नुहोस्
+mute_hours	8 घण्टाका लागि
+mute_week	1 हप्ताका लागि
+mute_always	सधैँ

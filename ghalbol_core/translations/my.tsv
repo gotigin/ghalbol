@@ -88,7 +88,6 @@ still_unlocking	သော့​ဖွင့်​နေ​ဆဲ…
 unlocking	သော့​ဖွင့်​နေ​သည်…
 waiting_for_biometrics	ဇီဝ​အချက်အလက်​ကို​စောင့်​နေ​သည်…
 locked_hint	ချတ်​များ​ကို​ပြ​ရန်​စကားဝှက်​ထည့်​ပါ။ ကွန်ရက်​ချိတ်ဆက်​ထား​ဆဲ​ဖြစ်​သည်။
-search_contacts	အဆက်အသွယ်​ရှာ​ရန်…
 no_chats_yet	ချတ်​မ​ရှိ​သေး​ပါ
 no_chats_body	1:1​ချတ်​စ​ရန်​QR​စကင်ဖတ်​ပါ​သို့မဟုတ်​ဖိတ်ကြားချက်​ကူးထည့်​ပါ။
 no_matches	ကိုက်ညီ​မှု​မ​ရှိ​ပါ
@@ -467,3 +466,9 @@ live_talk	စကားပြောရန် ဖိထားပါ
 live_speaks	{name} စကား​ပြော​နေ​သည်
 live_declined	{name} သည် ယခု Live မ​လုပ်​နိုင်​ပါ။
 msg_live_hidden	သင့်လိပ်စာကို ဖျောက်ထားစဉ် Live မသုံးနိုင်ပါ။
+search_chats	ရှာ​ရန်…
+mute_messages	မက်ဆေ့ချ်​အသံ​ပိတ်​ရန်
+unmute_messages	မက်ဆေ့ချ်​အသံ​ဖွင့်​ရန်
+mute_hours	8 နာရီ​ကြာ
+mute_week	1 ပတ်​ကြာ
+mute_always	အမြဲတမ်း

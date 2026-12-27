@@ -96,7 +96,6 @@ waiting_for_biometrics	སྐྱེ་དངོས་ངོས་འཛིན་
 locked_hint	གླེང་མོལ་སྟོན་པར་ཁྱེད་ཀྱི་གསང་གྲངས་འཇུག་རོགས། དྲ་རྒྱ་མཐུད་ནས་སྡོད།
 
 # ——— Hub, chats and contacts ———
-search_contacts	འབྲེལ་མི་འཚོལ…
 no_chats_yet	ད་དུང་གླེང་མོལ་མེད
 no_chats_body	1:1 གླེང་མོལ་འགོ་འཛུགས་པར་ QR ཞིག་བཤེར་འབེབས་བྱེད་པའམ་གདན་འདྲེན་ཞིག་སྦྱར་རོགས།
 no_matches	མཐུན་པ་མ་རྙེད
@@ -489,3 +488,9 @@ live_talk	སྐད་ཆ་བཤད་པར་མནན་ནས་འཛི�
 live_speaks	{name} སྐད་ཆ་བཤད་བཞིན་འདུག
 live_declined	{name} ད་ལྟ་ Live བྱེད་ཐུབ་ཀྱི་མི་འདུག
 msg_live_hidden	ཁྱེད་ཀྱི་ཁ་བྱང་སྦས་ཡོད་སྐབས་ Live བྱེད་མི་ཐུབ།
+search_chats	འཚོལ…
+mute_messages	འཕྲིན་ཡིག་གི་སྒྲ་སྐྱིལ
+unmute_messages	འཕྲིན་ཡིག་གི་སྒྲ་ཁ་ཕྱེ
+mute_hours	ཆུ་ཚོད་ 8 རིང
+mute_week	གཟའ་འཁོར་ 1 རིང
+mute_always	རྟག་པར

@@ -94,6 +94,8 @@ pub struct SavedContact {
     pub hide_address: bool,
     /// They wrote last, and the person has neither answered nor said that no reply is needed.
     pub your_turn: bool,
+    /// No notices of new messages before this time ([`set_contact_muted`]); `i64::MAX` is for good.
+    pub muted_until_ms: Option<i64>,
 }
 
 impl SavedContact {
@@ -113,6 +115,7 @@ impl SavedContact {
             chat_room_exit_at_ms: None,
             hide_address: false,
             your_turn: false,
+            muted_until_ms: None,
         }
     }
 
@@ -129,6 +132,10 @@ impl SavedContact {
             && self.last_message_at_ms.is_none()
     }
 
+    pub fn is_muted(&self) -> bool {
+        self.muted_until_ms.is_some_and(|until| now_ms() < until)
+    }
+
     pub fn conversation_key(&self) -> String {
         self.public_key_hex.trim().to_string()
     }
@@ -143,6 +150,9 @@ impl SavedContact {
         });
         if !self.public_key_hex.is_empty() {
             m["public_key_hex"] = Value::String(self.public_key_hex.clone());
+        }
+        if self.is_muted() {
+            m["muted_until_ms"] = serde_json::json!(self.muted_until_ms);
         }
         if let Some(a) = &self.display_alias {
             if !a.is_empty() {
@@ -234,6 +244,7 @@ impl SavedContact {
             your_turn: obj.get("your_turn").and_then(|v| v.as_bool()).unwrap_or_else(|| {
                 obj.get("unread_count").and_then(|v| v.as_u64()).is_some_and(|n| n > 0)
             }),
+            muted_until_ms: obj.get("muted_until_ms").and_then(|v| v.as_i64()),
         })
     }
 }
@@ -363,6 +374,7 @@ fn merge_loaded_contacts(a: &SavedContact, b: &SavedContact) -> SavedContact {
         // Showing the address by mistake is worse than hiding it.
         hide_address: a.hide_address || b.hide_address,
         your_turn: newer.your_turn,
+        muted_until_ms: a.muted_until_ms.max(b.muted_until_ms),
     }
 }
 
@@ -774,6 +786,7 @@ pub fn upsert_contact(
             chat_room_exit_at_ms: contact.chat_room_exit_at_ms.or(base.chat_room_exit_at_ms),
             hide_address: base.hide_address,
             your_turn: base.your_turn,
+            muted_until_ms: base.muted_until_ms,
         };
         if let Some(i) = idx {
             list[i] = next.clone();
@@ -838,6 +851,7 @@ pub fn merge_discovered_peer_id(
             chat_room_exit_at_ms: None,
             hide_address: false,
             your_turn: false,
+            muted_until_ms: None,
         },
     )?;
     Ok(())
@@ -940,6 +954,26 @@ pub fn set_contact_hide_address(
             )));
         };
         list[i].hide_address = hide;
+        list[i].updated_at_ms = Some(now_ms());
+        Ok(((), all))
+    })
+}
+
+/// No notices of new messages from this contact before `until_ms`; `None` allows them again.
+pub fn set_contact_muted(
+    app_namespace: &str,
+    public_key_hex: &str,
+    until_ms: Option<i64>,
+) -> Result<(), ContactsError> {
+    with_store(app_namespace, |_path, mut all| {
+        let list = all.entry(app_namespace.to_string()).or_default();
+        let Some(i) = index_of_public_key_hex(list, public_key_hex) else {
+            return Err(ContactsError::Io(std::io::Error::new(
+                std::io::ErrorKind::NotFound,
+                "contact not found",
+            )));
+        };
+        list[i].muted_until_ms = until_ms;
         list[i].updated_at_ms = Some(now_ms());
         Ok(((), all))
     })
@@ -1088,6 +1122,7 @@ fn record_preview(
             chat_room_exit_at_ms: c.chat_room_exit_at_ms,
             hide_address: c.hide_address,
             your_turn,
+            muted_until_ms: c.muted_until_ms,
         };
         Ok(((), all))
     })
@@ -1123,7 +1158,7 @@ fn truncate_preview(s: &str) -> String {
     out
 }
 
-fn now_ms() -> i64 {
+pub(crate) fn now_ms() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis() as i64)
@@ -1211,6 +1246,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1231,6 +1267,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1253,6 +1290,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1283,6 +1321,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1313,6 +1352,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1348,6 +1388,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1370,6 +1411,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1394,6 +1436,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1481,6 +1524,7 @@ mod tests {
                             chat_room_exit_at_ms: None,
                             hide_address: false,
                             your_turn: false,
+                            muted_until_ms: None,
                         },
                     )
                 })
@@ -1518,6 +1562,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1540,6 +1585,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1663,6 +1709,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -1713,6 +1760,7 @@ mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();

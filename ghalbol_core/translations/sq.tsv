@@ -96,7 +96,6 @@ waiting_for_biometrics	Në pritje të biometrikës…
 locked_hint	Shkruaj fjalëkalimin për të parë bisedat. Rrjeti mbetet i lidhur.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Kërko kontakte…
 no_chats_yet	Ende pa biseda
 no_chats_body	Skano një QR ose ngjit një ftesë për të nisur një bisedë 1:1.
 no_matches	Asnjë rezultat
@@ -489,3 +488,9 @@ live_talk	Mbajeni shtypur për të folur
 live_speaks	{name} po flet
 live_declined	{name} nuk mund ta ndezë Live tani.
 msg_live_hidden	Live nuk është i mundur ndërsa adresa juaj është e fshehur.
+search_chats	Kërko…
+mute_messages	Hiq zërin e mesazheve
+unmute_messages	Rikthe zërin e mesazheve
+mute_hours	Për 8 orë
+mute_week	Për 1 javë
+mute_always	Gjithmonë

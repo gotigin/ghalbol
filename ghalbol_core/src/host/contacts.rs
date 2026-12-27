@@ -20,6 +20,8 @@ pub struct RosterEntry {
     pub hide_address: bool,
     /// They wrote last and wait for an answer.
     pub your_turn: bool,
+    /// New messages from them show no notice.
+    pub muted: bool,
 }
 
 /// What someone reads who opens, scans or pastes the invitation they made themselves.
@@ -75,6 +77,7 @@ pub fn add_contact(
         chat_room_exit_at_ms: None,
         hide_address: false,
         your_turn: false,
+        muted_until_ms: None,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     if saved.last_message_at_ms.is_none() {
@@ -113,6 +116,7 @@ pub fn rename_contact(
         chat_room_exit_at_ms: None,
         hide_address: false,
         your_turn: false,
+        muted_until_ms: None,
     };
     let _ = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     Ok(())
@@ -153,6 +157,7 @@ pub fn remove_contact(app_namespace: &str, public_key_hex: &str) -> Result<(), S
         chat_room_exit_at_ms: None,
         hide_address: false,
         your_turn: false,
+        muted_until_ms: None,
     };
     contacts_v1::remove_contact(app_namespace, &contact).map_err(|e| e.to_string())
 }
@@ -178,6 +183,33 @@ pub fn set_contact_hide_address(
 ) -> Result<(), String> {
     let pk = super::require_contact_pk(public_key_hex)?;
     contacts_v1::set_contact_hide_address(app_namespace, &pk, hide).map_err(|e| e.to_string())
+}
+
+/// How long the messages of one contact show no notice.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mute {
+    EightHours,
+    Week,
+    Always,
+    Off,
+}
+
+/// Mute the messages of one contact on this device. They still arrive and count as unread, and
+/// calls still ring. The contact is not told.
+pub fn set_muted(app_namespace: &str, public_key_hex: &str, mute: Mute) -> Result<(), String> {
+    const HOUR_MS: i64 = 60 * 60 * 1000;
+    let pk = super::require_contact_pk(public_key_hex)?;
+    let until = match mute {
+        Mute::EightHours => Some(contacts_v1::now_ms() + 8 * HOUR_MS),
+        Mute::Week => Some(contacts_v1::now_ms() + 7 * 24 * HOUR_MS),
+        Mute::Always => Some(i64::MAX),
+        Mute::Off => None,
+    };
+    contacts_v1::set_contact_muted(app_namespace, &pk, until).map_err(|e| e.to_string())?;
+    if until.is_some() {
+        crate::message_notify::clear_for_peer(&pk);
+    }
+    Ok(())
 }
 
 /// The invitation of `identity_wire`. A bare key without its algorithm counts as secp256k1.
@@ -297,6 +329,7 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
         .filter(|s| !s.is_empty())
         .map(str::to_string)
         .unwrap_or_else(|| short_key(&c.public_key_hex));
+    let muted = c.is_muted();
     let preview = c
         .last_message_preview
         .unwrap_or_default()
@@ -312,6 +345,7 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
         availability: c.availability_status.unwrap_or_default(),
         hide_address: c.hide_address,
         your_turn: c.your_turn,
+        muted,
     }
 }
 

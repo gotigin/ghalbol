@@ -96,7 +96,6 @@ waiting_for_biometrics	Ó ń dúró de ìka tàbí ojú…
 locked_hint	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti fi àwọn ìjíròrò hàn. Nẹ́tíwọ́ọ̀kì ṣì wà ní ìsopọ̀.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Wá olùbásọ̀rọ̀…
 no_chats_yet	Kò sí ìjíròrò síbẹ̀
 no_chats_body	Ṣàyẹ̀wò QR kan tàbí lẹ ìfiwépè láti bẹ̀rẹ̀ ìjíròrò 1:1.
 no_matches	Kò sí èyí tó bá a mu
@@ -489,3 +488,9 @@ live_talk	Dì í mú láti sọ̀rọ̀
 live_speaks	{name} ń sọ̀rọ̀
 live_declined	{name} kò lè wọ Live báyìí.
 msg_live_hidden	Live kò ṣeé ṣe nígbà tí àdírẹ́sì rẹ bá wà ní ìpamọ́.
+search_chats	Wá…
+mute_messages	Pa ohùn àtẹ̀jíṣẹ́
+unmute_messages	Ṣí ohùn àtẹ̀jíṣẹ́
+mute_hours	Fún wákàtí 8
+mute_week	Fún ọ̀sẹ̀ 1
+mute_always	Nígbà gbogbo

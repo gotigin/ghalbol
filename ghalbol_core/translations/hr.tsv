@@ -96,7 +96,6 @@ waiting_for_biometrics	Čeka se biometrija…
 locked_hint	Unesite lozinku za prikaz razgovora. Mreža ostaje povezana.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Pretraži kontakte…
 no_chats_yet	Još nema razgovora
 no_chats_body	Skenirajte QR ili zalijepite pozivnicu za početak razgovora 1:1.
 no_matches	Nema rezultata
@@ -489,3 +488,9 @@ live_talk	Držite za govor
 live_speaks	{name} govori
 live_declined	{name} sada ne može uključiti Live.
 msg_live_hidden	Live nije moguć dok je vaša adresa skrivena.
+search_chats	Pretraži…
+mute_messages	Utišaj poruke
+unmute_messages	Uključi zvuk poruka
+mute_hours	Na 8 sati
+mute_week	Na 1 tjedan
+mute_always	Uvijek
