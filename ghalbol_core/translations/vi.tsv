@@ -54,7 +54,7 @@ key	Khóa riêng tư
 key_body	Nhập mật khẩu ứng dụng bên dưới, rồi hiện khóa. Chỉ làm việc này ở nơi riêng tư.
 password	Đổi mật khẩu
 password_body	Nhập mật khẩu ứng dụng hiện tại, rồi nhập mật khẩu mới hai lần. Các bản sao lưu cũ vẫn dùng mật khẩu cũ, vì vậy hãy xuất bản sao lưu mới sau đó.
-about	Giới thiệu Ghal Bol
+about	Giới thiệu GhalBol
 about_body	Ứng dụng nhắn tin mã hóa đầu cuối. Mỗi thiết bị giữ lịch sử trò chuyện riêng.
 no_status	Chưa đặt trạng thái
 back	Quay lại
@@ -180,16 +180,16 @@ changing_password	Đang đổi mật khẩu…
 notify_new_message	Tin nhắn mới
 notify_voice_message	Tin nhắn thoại
 notify_file	Tệp
-notify_open_app	Mở Ghal Bol
+notify_open_app	Mở GhalBol
 notify_incoming_call	Cuộc gọi đến
 notify_calling	{name} đang gọi
-notify_calling_tap_desktop	{name} đang gọi — nhấn để trả lời trong Ghal Bol
+notify_calling_tap_desktop	{name} đang gọi — nhấn để trả lời trong GhalBol
 notify_unlock_to_receive	Nhập mật khẩu để nhận tin nhắn
-notify_boot_title	Ghal Bol đang tắt — bạn không thể nhận tin nhắn hoặc cuộc gọi
-notify_boot_body	Điện thoại đã khởi động lại nên Ghal Bol đã dừng. Nhấn vào đây để mở và mở khóa. Cho đến lúc đó, tin nhắn và cuộc gọi mới sẽ không đến được bạn.
-notify_update_title	Ghal Bol đã được cập nhật — hãy mở để tiếp tục nhận tin nhắn
-notify_update_body	Bản cập nhật đã đóng Ghal Bol. Nhấn vào đây để mở và mở khóa. Cho đến lúc đó, tin nhắn và cuộc gọi mới sẽ không đến được bạn.
-biometric_prompt_title	Mở khóa Ghal Bol
+notify_boot_title	GhalBol đang tắt — bạn không thể nhận tin nhắn hoặc cuộc gọi
+notify_boot_body	Điện thoại đã khởi động lại nên GhalBol đã dừng. Nhấn vào đây để mở và mở khóa. Cho đến lúc đó, tin nhắn và cuộc gọi mới sẽ không đến được bạn.
+notify_update_title	GhalBol đã được cập nhật — hãy mở để tiếp tục nhận tin nhắn
+notify_update_body	Bản cập nhật đã đóng GhalBol. Nhấn vào đây để mở và mở khóa. Cho đến lúc đó, tin nhắn và cuộc gọi mới sẽ không đến được bạn.
+biometric_prompt_title	Mở khóa GhalBol
 biometric_prompt_subtitle	Xác nhận bằng sinh trắc học
 biometric_use_password	Dùng mật khẩu
 
@@ -204,7 +204,7 @@ err_picture	Không thể đọc ảnh.
 err_invite	Không thể đọc lời mời này.
 err_identity	Không thể mở hoặc lưu danh tính của bạn.
 err_security	Kiểm tra bảo mật không thành công.
-err_network	Không thể kết nối tới mạng Ghal Bol.
+err_network	Không thể kết nối tới mạng GhalBol.
 err_message	Không thể xử lý tin nhắn.
 err_storage	Không thể đọc hoặc ghi dữ liệu trên thiết bị này.
 err_other	Đã xảy ra lỗi.
@@ -221,7 +221,7 @@ msg_key_other_identity	Khóa riêng tư này thuộc về một danh tính khác
 msg_biometric_not_available	Không có mở khóa sinh trắc học.
 msg_biometric_enabled	Đã bật mở khóa sinh trắc học. Bạn có thể mở khóa từ màn hình danh tính.
 msg_identity_deleted	Đã xóa danh tính khỏi thiết bị này
-msg_not_a_copy	Tệp đó không phải là tài khoản Ghal Bol.
+msg_not_a_copy	Tệp đó không phải là tài khoản GhalBol.
 msg_reveal_key_warning	Bất kỳ ai có khóa này đều có thể điều khiển danh tính này.
 msg_password_changed	Đã đổi mật khẩu. Hãy xuất bản sao lưu mới. Các bản sao lưu cũ vẫn dùng mật khẩu cũ.
 msg_enter_current_and_new	Nhập mật khẩu hiện tại và mật khẩu mới.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Khóa công khai không hợp lệ.
 msg_invalid_peer	Người nhận không hợp lệ.
 msg_invalid_recipient	Người nhận không hợp lệ.
 msg_peer_is_self	Bạn không thể dùng danh tính của chính mình làm liên hệ.
-msg_not_an_invite	Đây không phải lời mời kết nối Ghal Bol.
+msg_not_an_invite	Đây không phải lời mời kết nối GhalBol.
 msg_invite_too_long	Liên kết mời quá dài.
 msg_not_unlocked	Ứng dụng chưa được mở khóa.
 msg_identity_not_unlocked	Danh tính chưa được mở khóa.
@@ -326,10 +326,10 @@ msg_delivery_connected	Đã kết nối: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Hạn mức: {used} / {total} ({percent}%)
 msg_delivery_stored	Tin nhắn đã lưu: {count}
-msg_alternate_path	Đang dùng đường thay thế để kết nối tới Ghal Bol.
+msg_alternate_path	Đang dùng đường thay thế để kết nối tới GhalBol.
 msg_no_network	Không có mạng — tin nhắn sẽ chờ cho đến khi thiết bị trực tuyến.
 msg_network_blocked_locally	Mạng này có vẻ bị chặn cục bộ (đăng nhập Wi‑Fi hoặc DNS). Tin nhắn sẽ chờ gửi.
-msg_hosts_blocked	Máy chủ Ghal Bol có vẻ bị chặn trên mạng này. Đang thử đường thay thế nếu có Tor.
+msg_hosts_blocked	Máy chủ GhalBol có vẻ bị chặn trên mạng này. Đang thử đường thay thế nếu có Tor.
 msg_delivery_offline	Chuyển tin đang ngoại tuyến — tin nhắn đang chờ; người kia sẽ nhận được khi hộp thư kết nối lại.
 msg_delivery_offline_error	Chuyển tin đang ngoại tuyến — tin nhắn đang chờ. {error}
 msg_queued_until_online	Chờ đến khi trực tuyến
@@ -365,7 +365,7 @@ copy	Sao chép
 edit	Chỉnh sửa
 edited	Đã chỉnh sửa
 not_signed	Không có chữ ký
-not_signed_why	Tin nhắn này không có chữ ký, nên sau này không ai chứng minh được ai đã viết. Thường điều đó có nghĩa là nó được gửi từ phiên bản Ghal Bol cũ hơn.
+not_signed_why	Tin nhắn này không có chữ ký, nên sau này không ai chứng minh được ai đã viết. Thường điều đó có nghĩa là nó được gửi từ phiên bản GhalBol cũ hơn.
 pin	Ghim
 unpin	Bỏ ghim
 delete_for_me	Xóa ở phía tôi
@@ -383,7 +383,7 @@ help	Trợ giúp
 licences	Giấy phép mã nguồn mở
 report	Báo cáo
 report_body	Viết cho {email} chuyện đã xảy ra. Bạn cũng có thể chặn người này.
-problem_nav	Ghal Bol đã gặp sự cố — gửi báo cáo
+problem_nav	GhalBol đã gặp sự cố — gửi báo cáo
 problem_body	Báo cáo cho biết ứng dụng bị lỗi ở đâu. Trong đó không có tin nhắn, tên hay khóa.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Lấy lại tài khoản của bạn
 copy_title	Nếu bạn mất thiết bị này hoặc gỡ ứng dụng
 copy_intro	Tài khoản và danh bạ của bạn chỉ có ở đây. Không ai khác có chúng, kể cả chúng tôi. Hãy giữ một bản sao để có thể lấy lại.
 copy_google	Bản sao trong bản sao lưu Google của bạn
-copy_google_body	Tự trở lại khi bạn cài lại Ghal Bol.
+copy_google_body	Tự trở lại khi bạn cài lại GhalBol.
 copy_need	Bạn cần gì
-copy_google_need	Mật khẩu Ghal Bol của bạn, một tài khoản Google và khóa màn hình trên điện thoại này.
+copy_google_need	Mật khẩu GhalBol của bạn, một tài khoản Google và khóa màn hình trên điện thoại này.
 copy_who	Ai có thể lấy được
-copy_google_who	Google giữ bản sao nhưng không mở được. Google thấy được rằng bạn dùng Ghal Bol.
+copy_google_who	Google giữ bản sao nhưng không mở được. Google thấy được rằng bạn dùng GhalBol.
 copy_know	Nên biết
 copy_google_know	Điện thoại tự tạo bản sao, nhiều nhất là vài giờ một lần.
 copy_file	Một tệp do bạn giữ
 copy_file_body	Bạn lưu ở đâu tùy ý, ví dụ trên máy tính hoặc USB.
-copy_file_need	Tệp đó và mật khẩu Ghal Bol của bạn. Cũng dùng được trên điện thoại khác hoặc máy tính.
+copy_file_need	Tệp đó và mật khẩu GhalBol của bạn. Cũng dùng được trên điện thoại khác hoặc máy tính.
 copy_file_who	Chỉ người có cả tệp lẫn mật khẩu của bạn.
 copy_file_know	Những người bạn thêm sau này không có trong đó. Thỉnh thoảng hãy lưu tệp mới.
 copy_messages	Bao gồm tin nhắn của bạn
@@ -421,7 +421,7 @@ copy_save_file	Lưu tệp mới
 copy_settings_note	Mỗi bản sao chỉ mở được bằng mật khẩu bạn dùng khi nó được tạo.
 copy_explain	Đọc xem mỗi cách làm gì
 copy_welcome	Chào mừng trở lại
-copy_found	Chúng tôi tìm thấy tài khoản của bạn trong bản sao lưu Google của bạn. Nhập mật khẩu Ghal Bol để mở.
+copy_found	Chúng tôi tìm thấy tài khoản của bạn trong bản sao lưu Google của bạn. Nhập mật khẩu GhalBol để mở.
 copy_file_found	Đây là tệp tài khoản của bạn. Nhập mật khẩu bạn dùng khi lưu nó.
 copy_open	Mở tài khoản của tôi
 copy_use_file	Dùng tệp tài khoản của tôi
@@ -436,7 +436,7 @@ old_send_body	Người này xin tất cả tin nhắn của cuộc trò chuyện
 old_sent	Đã gửi tin nhắn cũ
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol đang bật — bạn có thể nhận tin nhắn và cuộc gọi
+notify_on	GhalBol đang bật — bạn có thể nhận tin nhắn và cuộc gọi
 
 # ——— First start ———
 first_start_note	Đang chuẩn bị ứng dụng. Việc này chỉ cần sau khi cài đặt hoặc cập nhật.
@@ -453,9 +453,9 @@ only_chat_line	Chỉ cuộc trò chuyện này đang mở. Mọi thứ khác đ�
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Tin nhắn và cuộc gọi khi tắt màn hình
-background_limited	Để tiết kiệm pin, điện thoại có thể dừng Ghal Bol khi màn hình tắt. Khi đó tin nhắn đến muộn và bạn có thể lỡ cuộc gọi.\n\nỞ trang tiếp theo, hãy cho phép Ghal Bol dùng pin không giới hạn.
-background_maker	Điện thoại vẫn dừng Ghal Bol khi màn hình tắt. Nhiều điện thoại có thêm một cài đặt thứ hai cho việc này.\n\nTìm Ghal Bol ở trang tiếp theo, rồi cho phép ứng dụng tự khởi động và chạy trong nền.
-background_free	Điện thoại cho phép Ghal Bol chạy khi màn hình tắt. Tin nhắn và cuộc gọi có thể đến được bạn.
+background_limited	Để tiết kiệm pin, điện thoại có thể dừng GhalBol khi màn hình tắt. Khi đó tin nhắn đến muộn và bạn có thể lỡ cuộc gọi.\n\nỞ trang tiếp theo, hãy cho phép GhalBol dùng pin không giới hạn.
+background_maker	Điện thoại vẫn dừng GhalBol khi màn hình tắt. Nhiều điện thoại có thêm một cài đặt thứ hai cho việc này.\n\nTìm GhalBol ở trang tiếp theo, rồi cho phép ứng dụng tự khởi động và chạy trong nền.
+background_free	Điện thoại cho phép GhalBol chạy khi màn hình tắt. Tin nhắn và cuộc gọi có thể đến được bạn.
 background_open	Mở cài đặt điện thoại
 allow_title	Điện thoại của bạn không cho phép điều này
 allow_notices	Thông báo

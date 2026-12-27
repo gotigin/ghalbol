@@ -246,7 +246,7 @@ pub(crate) fn app_label() -> String {
     std::env::var("GHALBOL_APP_LABEL")
         .ok()
         .filter(|l| !l.trim().is_empty())
-        .unwrap_or_else(|| "Ghal Bol".to_string())
+        .unwrap_or_else(|| "GhalBol".to_string())
 }
 
 #[cfg(test)]

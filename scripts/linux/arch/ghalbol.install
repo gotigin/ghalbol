@@ -1,4 +1,4 @@
-# Pacman hooks for the Ghal Bol Arch package. User data stays in
+# Pacman hooks for the GhalBol Arch package. User data stays in
 # ~/.local/share/com.ghalbol and is not created or removed here.
 
 post_install() {

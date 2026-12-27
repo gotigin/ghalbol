@@ -1,6 +1,6 @@
 # ghalbol_coord
 
-Production **coordination** server for Ghal Bol: signed peer registration, SQLite presence, endpoint lookup, and a co-located **WAN call byte bridge** (pairs two outbound WebSockets and forwards opaque ciphertext — see [docs/GHALBOL_CONNECT_V1.md](../docs/GHALBOL_CONNECT_V1.md)).
+Production **coordination** server for GhalBol: signed peer registration, SQLite presence, endpoint lookup, and a co-located **WAN call byte bridge** (pairs two outbound WebSockets and forwards opaque ciphertext — see [docs/GHALBOL_CONNECT_V1.md](../docs/GHALBOL_CONNECT_V1.md)).
 
 The bridge does **not** store message bodies or transcripts. Files and backups never go through it.
 

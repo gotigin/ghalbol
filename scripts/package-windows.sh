@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Production Windows x86_64 package for the Ghal Bol messenger.
+# Production Windows x86_64 package for the GhalBol messenger.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -65,7 +65,7 @@ stage_desktop_package "$STAGE" windows
 SIZE="$(du -h "$STAGE/$WIN_EXE" | awk '{print $1}')"
 
 cat >"$STAGE/README.txt" <<EOF
-Ghal Bol messenger — Windows (production)
+GhalBol messenger — Windows (production)
 =================================
 App id:   ${GHALBOL_APP_ID}
 Label:    ${GHALBOL_APP_LABEL}
@@ -73,23 +73,23 @@ Exe size: ${SIZE}
 Target:   $TARGET (x86_64 — Windows 10 and 11)
 
 Install (recommended MSI):
-  apps/ghalbol/scripts/msi.sh → dist/Ghal Bol-<ver>.msi
-  Per-user, no admin, into %LOCALAPPDATA%\\Programs\\Ghal Bol\\
+  apps/ghalbol/scripts/msi.sh → dist/GhalBol-<ver>.msi
+  Per-user, no admin, into %LOCALAPPDATA%\\Programs\\GhalBol\\
 
 Folder install (USB / no MSI):
   Double-click Setup.bat
-→ %LOCALAPPDATA%\\Programs\\Ghal Bol\\
+→ %LOCALAPPDATA%\\Programs\\GhalBol\\
 
 Portable run (no install):
   .\\${WIN_EXE}
 
 Uninstall:
-  Start Menu → Uninstall Ghal Bol
+  Start Menu → Uninstall GhalBol
   or double-click Uninstall.bat
 
 Publisher: GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED
 Trademark: Gotigin
-Brand:     Ghal Bol
+Brand:     GhalBol
 Privacy:   https://ghalbol.com/privacy
 Support:   https://ghalbol.com/support
 EOF

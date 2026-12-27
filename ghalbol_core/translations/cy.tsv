@@ -50,7 +50,7 @@ key	Allwedd breifat
 key_body	Rhowch gyfrinair yr ap isod, yna dangoswch yr allwedd. Gwnewch hyn mewn lle preifat yn unig.
 password	Newid cyfrinair
 password_body	Teipiwch eich cyfrinair presennol, yna'r cyfrinair newydd ddwywaith. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r hen gyfrinair, felly allforiwch gopi newydd wedyn.
-about	Ynghylch Ghal Bol
+about	Ynghylch GhalBol
 about_body	Negesydd wedi'i amgryptio o ben i ben. Mae pob dyfais yn cadw ei hanes sgwrsio ei hun.
 no_status	Dim statws wedi'i osod
 back	Nôl
@@ -166,16 +166,16 @@ changing_password	Yn newid y cyfrinair…
 notify_new_message	Neges newydd
 notify_voice_message	Neges llais
 notify_file	Ffeil
-notify_open_app	Agor Ghal Bol
+notify_open_app	Agor GhalBol
 notify_incoming_call	Galwad i mewn
 notify_calling	Mae {name} yn galw
-notify_calling_tap_desktop	Mae {name} yn galw — tapiwch i ateb yn Ghal Bol
+notify_calling_tap_desktop	Mae {name} yn galw — tapiwch i ateb yn GhalBol
 notify_unlock_to_receive	Rhowch eich cyfrinair i dderbyn negeseuon
-notify_boot_title	Mae Ghal Bol wedi diffodd — allwch chi ddim derbyn negeseuon na galwadau
-notify_boot_body	Ailgychwynnodd eich ffôn, felly stopiodd Ghal Bol. Tapiwch yma i'w agor a'i ddatgloi. Nes i chi wneud hynny, fydd negeseuon a galwadau newydd ddim yn eich cyrraedd.
-notify_update_title	Cafodd Ghal Bol ei ddiweddaru — agorwch ef i barhau i gael negeseuon
-notify_update_body	Caeodd y diweddariad Ghal Bol. Tapiwch yma i'w agor a'i ddatgloi. Nes i chi wneud hynny, fydd negeseuon a galwadau newydd ddim yn eich cyrraedd.
-biometric_prompt_title	Datgloi Ghal Bol
+notify_boot_title	Mae GhalBol wedi diffodd — allwch chi ddim derbyn negeseuon na galwadau
+notify_boot_body	Ailgychwynnodd eich ffôn, felly stopiodd GhalBol. Tapiwch yma i'w agor a'i ddatgloi. Nes i chi wneud hynny, fydd negeseuon a galwadau newydd ddim yn eich cyrraedd.
+notify_update_title	Cafodd GhalBol ei ddiweddaru — agorwch ef i barhau i gael negeseuon
+notify_update_body	Caeodd y diweddariad GhalBol. Tapiwch yma i'w agor a'i ddatgloi. Nes i chi wneud hynny, fydd negeseuon a galwadau newydd ddim yn eich cyrraedd.
+biometric_prompt_title	Datgloi GhalBol
 biometric_prompt_subtitle	Cadarnhewch â biometreg
 biometric_use_password	Defnyddio cyfrinair
 err_camera	Doedd dim modd defnyddio'r camera.
@@ -188,7 +188,7 @@ err_picture	Doedd dim modd darllen y llun.
 err_invite	Doedd dim modd darllen y gwahoddiad hwn.
 err_identity	Doedd dim modd agor na chadw eich hunaniaeth.
 err_security	Methodd gwiriad diogelwch.
-err_network	Doedd dim modd cyrraedd rhwydwaith Ghal Bol.
+err_network	Doedd dim modd cyrraedd rhwydwaith GhalBol.
 err_message	Doedd dim modd prosesu'r neges.
 err_storage	Doedd dim modd darllen nac ysgrifennu data ar y ddyfais hon.
 err_other	Aeth rhywbeth o'i le.
@@ -203,7 +203,7 @@ msg_key_other_identity	Mae'r allwedd breifat hon yn perthyn i hunaniaeth arall.
 msg_biometric_not_available	Dydy datgloi biometrig ddim ar gael.
 msg_biometric_enabled	Datgloi biometrig wedi'i alluogi. Gallwch ddatgloi o'r sgrin hunaniaeth.
 msg_identity_deleted	Hunaniaeth wedi'i dileu o'r ddyfais hon
-msg_not_a_copy	Nid cyfrif Ghal Bol yw'r ffeil honno.
+msg_not_a_copy	Nid cyfrif GhalBol yw'r ffeil honno.
 msg_reveal_key_warning	Gall unrhyw un sydd â'r allwedd hon reoli'r hunaniaeth hon.
 msg_password_changed	Cyfrinair wedi'i newid. Allforiwch gopi wrth gefn newydd. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r hen gyfrinair.
 msg_enter_current_and_new	Rhowch y cyfrinair presennol a chyfrinair newydd.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Dydy'r allwedd gyhoeddus ddim yn ddilys.
 msg_invalid_peer	Cyswllt annilys.
 msg_invalid_recipient	Derbynnydd annilys.
 msg_peer_is_self	Allwch chi ddim defnyddio eich hunaniaeth eich hun fel cyswllt.
-msg_not_an_invite	Dydy hwn ddim yn wahoddiad Ghal Bol.
+msg_not_an_invite	Dydy hwn ddim yn wahoddiad GhalBol.
 msg_invite_too_long	Mae'r ddolen gwahoddiad yn rhy hir.
 msg_not_unlocked	Dydy'r ap ddim wedi'i ddatgloi.
 msg_identity_not_unlocked	Dydy'r hunaniaeth ddim wedi'i datgloi.
@@ -308,10 +308,10 @@ msg_delivery_connected	Wedi cysylltu: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Cwota: {used} / {total} ({percent}%)
 msg_delivery_stored	Negeseuon wedi'u storio: {count}
-msg_alternate_path	Yn defnyddio llwybr arall i gyrraedd Ghal Bol.
+msg_alternate_path	Yn defnyddio llwybr arall i gyrraedd GhalBol.
 msg_no_network	Dim rhwydwaith — mae negeseuon yn aros yn y ciw nes bod y ddyfais ar-lein.
 msg_network_blocked_locally	Mae'n edrych fel bod y rhwydwaith hwn wedi'i rwystro'n lleol (mewngofnodi Wi‑Fi neu DNS). Mae negeseuon yn aros yn y ciw.
-msg_hosts_blocked	Mae'n edrych fel bod gweinyddion Ghal Bol wedi'u rhwystro ar y rhwydwaith hwn. Yn rhoi cynnig ar lwybr arall os yw Tor ar gael.
+msg_hosts_blocked	Mae'n edrych fel bod gweinyddion GhalBol wedi'u rhwystro ar y rhwydwaith hwn. Yn rhoi cynnig ar lwybr arall os yw Tor ar gael.
 msg_delivery_offline	Danfon all-lein — neges yn y ciw; bydd y person arall yn ei chael pan fydd y blwch post ar gael.
 msg_delivery_offline_error	Danfon all-lein — neges yn y ciw. {error}
 msg_queued_until_online	Yn y ciw nes bod ar-lein
@@ -343,7 +343,7 @@ copy	Copïo
 edit	Golygu
 edited	Golygwyd
 not_signed	Heb ei lofnodi
-not_signed_why	Does dim llofnod ar y neges hon, felly ni all neb brofi'n ddiweddarach pwy a'i hysgrifennodd. Fel arfer mae'n golygu iddi gael ei hanfon o fersiwn hŷn o Ghal Bol.
+not_signed_why	Does dim llofnod ar y neges hon, felly ni all neb brofi'n ddiweddarach pwy a'i hysgrifennodd. Fel arfer mae'n golygu iddi gael ei hanfon o fersiwn hŷn o GhalBol.
 pin	Pinio
 unpin	Dadbinio
 delete_for_me	Dileu i mi
@@ -361,7 +361,7 @@ help	Cymorth
 licences	Trwyddedau cod agored
 report	Adrodd
 report_body	Ysgrifennwch at {email} beth ddigwyddodd. Gallwch hefyd rwystro'r person hwn.
-problem_nav	Cafodd Ghal Bol broblem — anfonwch adroddiad
+problem_nav	Cafodd GhalBol broblem — anfonwch adroddiad
 problem_body	Mae'r adroddiad yn dweud ble methodd yr ap. Nid oes ynddo negeseuon, enwau nac allweddi.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Cael eich cyfrif yn ôl
 copy_title	Os collwch chi'r ddyfais hon neu dynnu'r ap
 copy_intro	Dim ond yma mae eich cyfrif a'ch cysylltiadau. Does gan neb arall nhw, ddim hyd yn oed ni. Cadwch gopi er mwyn gallu eu cael yn ôl.
 copy_google	Copi yn eich copi wrth gefn Google
-copy_google_body	Yn dod yn ôl ar ei ben ei hun pan osodwch Ghal Bol eto.
+copy_google_body	Yn dod yn ôl ar ei ben ei hun pan osodwch GhalBol eto.
 copy_need	Beth sydd ei angen
-copy_google_need	Eich cyfrinair Ghal Bol, cyfrif Google a chlo sgrin ar y ffôn hwn.
+copy_google_need	Eich cyfrinair GhalBol, cyfrif Google a chlo sgrin ar y ffôn hwn.
 copy_who	Pwy allai gael gafael arno
-copy_google_who	Mae Google yn cadw'r copi ond ni all ei agor. Gall Google weld eich bod yn defnyddio Ghal Bol.
+copy_google_who	Mae Google yn cadw'r copi ond ni all ei agor. Gall Google weld eich bod yn defnyddio GhalBol.
 copy_know	Da gwybod
 copy_google_know	Mae'r ffôn yn gwneud y copi ei hun, bob ychydig oriau ar y mwyaf.
 copy_file	Ffeil rydych chi'n ei chadw
 copy_file_body	Rydych yn ei chadw lle mynnoch, er enghraifft ar gyfrifiadur neu gof bach USB.
-copy_file_need	Y ffeil a'ch cyfrinair Ghal Bol. Mae'n gweithio ar ffôn arall neu gyfrifiadur hefyd.
+copy_file_need	Y ffeil a'ch cyfrinair GhalBol. Mae'n gweithio ar ffôn arall neu gyfrifiadur hefyd.
 copy_file_who	Dim ond rhywun sydd â'r ffeil a'ch cyfrinair.
 copy_file_know	Nid yw pobl a ychwanegwch wedyn ynddi. Cadwch ffeil newydd bob hyn a hyn.
 copy_messages	Cynnwys eich negeseuon
@@ -399,7 +399,7 @@ copy_save_file	Cadw ffeil newydd
 copy_settings_note	Dim ond â'r cyfrinair oedd gennych pan wnaed ef y mae pob copi'n agor.
 copy_explain	Darllen beth mae'r ddau'n ei wneud
 copy_welcome	Croeso'n ôl
-copy_found	Cawsom hyd i'ch cyfrif yn eich copi wrth gefn Google. Rhowch eich cyfrinair Ghal Bol i'w agor.
+copy_found	Cawsom hyd i'ch cyfrif yn eich copi wrth gefn Google. Rhowch eich cyfrinair GhalBol i'w agor.
 copy_file_found	Dyma ffeil eich cyfrif. Rhowch y cyfrinair oedd gennych pan gadwoch chi hi.
 copy_open	Agor fy nghyfrif
 copy_use_file	Defnyddio ffeil fy nghyfrif
@@ -414,7 +414,7 @@ old_send_body	Mae'r person hwn yn gofyn am holl negeseuon y sgwrs hon. Yn gyntaf
 old_sent	Hen negeseuon wedi'u hanfon
 
 # ——— Android: the notice of the background service ———
-notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau
+notify_on	Mae GhalBol ymlaen — gallwch dderbyn negeseuon a galwadau
 
 # ——— First start ———
 first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddaru y mae angen hyn.
@@ -431,9 +431,9 @@ only_chat_line	Dim ond y sgwrs hon sydd ar agor. Mae angen eich cyfrinair ar gyf
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Negeseuon a galwadau gyda'r sgrin i ffwrdd
-background_limited	I arbed batri, gall eich ffôn stopio Ghal Bol tra bo'r sgrin i ffwrdd. Yna bydd negeseuon yn dod yn hwyr, a gallech golli galwad.\n\nAr y dudalen nesaf, gadewch i Ghal Bol ddefnyddio'r batri heb gyfyngiad.
-background_maker	Mae eich ffôn yn dal i stopio Ghal Bol tra bo'r sgrin i ffwrdd. Mae gan lawer o ffonau ail osodiad ar gyfer hyn.\n\nDewch o hyd i Ghal Bol ar y dudalen nesaf a gadewch iddo gychwyn ei hun a rhedeg yn y cefndir.
-background_free	Mae eich ffôn yn gadael i Ghal Bol redeg tra bo'r sgrin i ffwrdd. Gall negeseuon a galwadau eich cyrraedd.
+background_limited	I arbed batri, gall eich ffôn stopio GhalBol tra bo'r sgrin i ffwrdd. Yna bydd negeseuon yn dod yn hwyr, a gallech golli galwad.\n\nAr y dudalen nesaf, gadewch i GhalBol ddefnyddio'r batri heb gyfyngiad.
+background_maker	Mae eich ffôn yn dal i stopio GhalBol tra bo'r sgrin i ffwrdd. Mae gan lawer o ffonau ail osodiad ar gyfer hyn.\n\nDewch o hyd i GhalBol ar y dudalen nesaf a gadewch iddo gychwyn ei hun a rhedeg yn y cefndir.
+background_free	Mae eich ffôn yn gadael i GhalBol redeg tra bo'r sgrin i ffwrdd. Gall negeseuon a galwadau eich cyrraedd.
 background_open	Agor gosodiadau'r ffôn
 allow_title	Nid yw eich ffôn yn caniatáu hyn
 allow_notices	Hysbysiadau

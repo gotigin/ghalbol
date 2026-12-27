@@ -54,7 +54,7 @@ key	秘密鍵
 key_body	下にアプリのパスワードを入力してから鍵を表示します。人目のない場所でのみ行ってください。
 password	パスワードを変更
 password_body	現在のアプリのパスワードを入力し、新しいパスワードを2回入力してください。以前のバックアップは古いパスワードのままなので、変更後は新しいバックアップを書き出してください。
-about	Ghal Bol について
+about	GhalBol について
 about_body	エンドツーエンドで暗号化されたメッセンジャー。各端末がそれぞれ自分の会話履歴を保存します。
 no_status	ステータス未設定
 back	戻る
@@ -180,16 +180,16 @@ changing_password	パスワードを変更しています…
 notify_new_message	新しいメッセージ
 notify_voice_message	ボイスメッセージ
 notify_file	ファイル
-notify_open_app	Ghal Bol を開く
+notify_open_app	GhalBol を開く
 notify_incoming_call	着信
 notify_calling	{name} さんから着信
-notify_calling_tap_desktop	{name} さんから着信 — タップして Ghal Bol で応答
+notify_calling_tap_desktop	{name} さんから着信 — タップして GhalBol で応答
 notify_unlock_to_receive	メッセージを受信するにはパスワードを入力してください
-notify_boot_title	Ghal Bol が停止しています — メッセージや通話を受信できません
-notify_boot_body	スマートフォンが再起動したため、Ghal Bol が停止しました。ここをタップして開き、ロックを解除してください。それまでは新しいメッセージや通話が届きません。
-notify_update_title	Ghal Bol が更新されました — メッセージを受信し続けるには開いてください
-notify_update_body	アップデートにより Ghal Bol が終了しました。ここをタップして開き、ロックを解除してください。それまでは新しいメッセージや通話が届きません。
-biometric_prompt_title	Ghal Bol のロックを解除
+notify_boot_title	GhalBol が停止しています — メッセージや通話を受信できません
+notify_boot_body	スマートフォンが再起動したため、GhalBol が停止しました。ここをタップして開き、ロックを解除してください。それまでは新しいメッセージや通話が届きません。
+notify_update_title	GhalBol が更新されました — メッセージを受信し続けるには開いてください
+notify_update_body	アップデートにより GhalBol が終了しました。ここをタップして開き、ロックを解除してください。それまでは新しいメッセージや通話が届きません。
+biometric_prompt_title	GhalBol のロックを解除
 biometric_prompt_subtitle	生体認証で確認
 biometric_use_password	パスワードを使用
 
@@ -204,7 +204,7 @@ err_picture	画像を読み取れませんでした。
 err_invite	この招待を読み取れませんでした。
 err_identity	アイデンティティを開くか保存できませんでした。
 err_security	セキュリティチェックに失敗しました。
-err_network	Ghal Bol ネットワークに接続できませんでした。
+err_network	GhalBol ネットワークに接続できませんでした。
 err_message	メッセージを処理できませんでした。
 err_storage	この端末でデータを読み書きできませんでした。
 err_other	問題が発生しました。
@@ -221,7 +221,7 @@ msg_key_other_identity	この秘密鍵は別のアイデンティティのもの
 msg_biometric_not_available	生体認証でのロック解除は利用できません。
 msg_biometric_enabled	生体認証でのロック解除をオンにしました。アイデンティティ画面からロックを解除できます。
 msg_identity_deleted	この端末からアイデンティティを削除しました
-msg_not_a_copy	このファイルは Ghal Bol のアカウントではありません。
+msg_not_a_copy	このファイルは GhalBol のアカウントではありません。
 msg_reveal_key_warning	この鍵を持つ人は誰でも、このアイデンティティを操作できます。
 msg_password_changed	パスワードを変更しました。新しいバックアップを書き出してください。以前のバックアップは古いパスワードのままです。
 msg_enter_current_and_new	現在のパスワードと新しいパスワードを入力してください。
@@ -308,7 +308,7 @@ msg_public_key_invalid	公開鍵が正しくありません。
 msg_invalid_peer	連絡先が正しくありません。
 msg_invalid_recipient	宛先が正しくありません。
 msg_peer_is_self	自分自身のアイデンティティは追加できません。
-msg_not_an_invite	Ghal Bol の接続招待ではありません。
+msg_not_an_invite	GhalBol の接続招待ではありません。
 msg_invite_too_long	招待リンクが長すぎます。
 msg_not_unlocked	ロックが解除されていません。
 msg_identity_not_unlocked	アイデンティティのロックが解除されていません。
@@ -326,10 +326,10 @@ msg_delivery_connected	接続：{connected}
 msg_delivery_url	アドレス：{url}
 msg_delivery_quota	容量：{used} / {total}（{percent}%）
 msg_delivery_stored	保存中のメッセージ：{count}
-msg_alternate_path	別の経路で Ghal Bol に接続しています。
+msg_alternate_path	別の経路で GhalBol に接続しています。
 msg_no_network	ネットワークがありません — 端末がオンラインになるまでメッセージは送信待ちになります。
 msg_network_blocked_locally	このネットワークはローカルで制限されているようです（Wi‑Fi のログインまたは DNS）。メッセージは送信待ちのままです。
-msg_hosts_blocked	このネットワークでは Ghal Bol のサーバーがブロックされているようです。Tor が使える場合は別の経路を試します。
+msg_hosts_blocked	このネットワークでは GhalBol のサーバーがブロックされているようです。Tor が使える場合は別の経路を試します。
 msg_delivery_offline	配信サービスがオフラインです — メッセージは送信待ちです。メールボックスに接続できるようになると相手に届きます。
 msg_delivery_offline_error	配信サービスがオフラインです — メッセージは送信待ちです。{error}
 msg_queued_until_online	オンラインになるまで送信待ち
@@ -365,7 +365,7 @@ copy	コピー
 edit	編集
 edited	編集済み
 not_signed	署名なし
-not_signed_why	このメッセージには署名がないため、誰が書いたかを後から証明できません。多くの場合、古いバージョンの Ghal Bol から送信されたものです。
+not_signed_why	このメッセージには署名がないため、誰が書いたかを後から証明できません。多くの場合、古いバージョンの GhalBol から送信されたものです。
 pin	ピン留め
 unpin	ピン留めを外す
 delete_for_me	自分の画面から削除
@@ -383,7 +383,7 @@ help	ヘルプ
 licences	オープンソースライセンス
 report	報告
 report_body	何があったかを {email} にお知らせください。この相手をブロックすることもできます。
-problem_nav	Ghal Bol に問題が発生しました — レポートを送信
+problem_nav	GhalBol に問題が発生しました — レポートを送信
 problem_body	レポートには、アプリのどこで問題が起きたかが書かれています。メッセージ、名前、鍵は含まれません。
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	アカウントを取り戻す
 copy_title	この端末をなくしたり、アプリを削除したりしたら
 copy_intro	アカウントと連絡先はここにしかありません。ほかの誰も、私たちも持っていません。取り戻せるように、コピーを残しておきましょう。
 copy_google	Google バックアップ内のコピー
-copy_google_body	Ghal Bol をもう一度インストールすると自動で戻ります。
+copy_google_body	GhalBol をもう一度インストールすると自動で戻ります。
 copy_need	必要なもの
-copy_google_need	Ghal Bol のパスワード、Google アカウント、この電話の画面ロック。
+copy_google_need	GhalBol のパスワード、Google アカウント、この電話の画面ロック。
 copy_who	アクセスできる可能性のある人
-copy_google_who	Google はコピーを保管しますが、開くことはできません。あなたが Ghal Bol を使っていることは Google にわかります。
+copy_google_who	Google はコピーを保管しますが、開くことはできません。あなたが GhalBol を使っていることは Google にわかります。
 copy_know	知っておくこと
 copy_google_know	コピーは電話が自動で作ります。多くても数時間に1回です。
 copy_file	自分で保管するファイル
 copy_file_body	パソコンや USB メモリなど、好きな場所に保存できます。
-copy_file_need	ファイルと Ghal Bol のパスワード。別の電話やパソコンでも使えます。
+copy_file_need	ファイルと GhalBol のパスワード。別の電話やパソコンでも使えます。
 copy_file_who	ファイルとあなたのパスワードの両方を持つ人だけです。
 copy_file_know	後から追加した人は含まれません。ときどき新しいファイルを保存してください。
 copy_messages	メッセージも含める
@@ -421,7 +421,7 @@ copy_save_file	新しいファイルを保存
 copy_settings_note	どのコピーも、作成したときのパスワードでしか開けません。
 copy_explain	それぞれの働きを読む
 copy_welcome	おかえりなさい
-copy_found	Google バックアップにあなたのアカウントが見つかりました。Ghal Bol のパスワードを入力して開いてください。
+copy_found	Google バックアップにあなたのアカウントが見つかりました。GhalBol のパスワードを入力して開いてください。
 copy_file_found	これはあなたのアカウントファイルです。保存したときのパスワードを入力してください。
 copy_open	アカウントを開く
 copy_use_file	アカウントファイルを使う
@@ -436,7 +436,7 @@ old_send_body	この人は、このチャットのすべてのメッセージを
 old_sent	以前のメッセージを送信済み
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol は動作中です — メッセージと通話を受けられます
+notify_on	GhalBol は動作中です — メッセージと通話を受けられます
 
 # ——— First start ———
 first_start_note	アプリを準備しています。これが必要なのは、インストールまたはアップデートの後だけです。
@@ -453,9 +453,9 @@ only_chat_line	開いているのはこのチャットだけです。それ以�
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	画面オフ中のメッセージと通話
-background_limited	電池を節約するため、画面がオフの間にスマートフォンが Ghal Bol を停止することがあります。するとメッセージが遅れて届き、着信を逃すことがあります。\n\n次のページで、Ghal Bol が制限なしで電池を使えるようにしてください。
-background_maker	画面がオフの間、スマートフォンがまだ Ghal Bol を停止しています。多くの機種には、このための設定がもう一つあります。\n\n次のページで Ghal Bol を探し、自動で起動してバックグラウンドで動作することを許可してください。
-background_free	画面がオフの間も Ghal Bol は動作できます。メッセージと通話が届きます。
+background_limited	電池を節約するため、画面がオフの間にスマートフォンが GhalBol を停止することがあります。するとメッセージが遅れて届き、着信を逃すことがあります。\n\n次のページで、GhalBol が制限なしで電池を使えるようにしてください。
+background_maker	画面がオフの間、スマートフォンがまだ GhalBol を停止しています。多くの機種には、このための設定がもう一つあります。\n\n次のページで GhalBol を探し、自動で起動してバックグラウンドで動作することを許可してください。
+background_free	画面がオフの間も GhalBol は動作できます。メッセージと通話が届きます。
 background_open	スマートフォンの設定を開く
 allow_title	お使いの電話で許可されていません
 allow_notices	通知

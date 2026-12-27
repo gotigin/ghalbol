@@ -2,7 +2,7 @@
 
 **Decided 2026-12-24 by the project owner. Do not build or promise any of this.**
 
-Earlier versions of this file planned a paid backup of chats on Ghal Bol servers with its own
+Earlier versions of this file planned a paid backup of chats on GhalBol servers with its own
 payments ("Tier 3"), a server that stores large files for contacts who are offline ("Tier 2"), and
 plans where customers rent their own server. All of it is dropped. None of it was ever built, in the
 app or in the servers.
@@ -17,7 +17,7 @@ anything for a backup.
 
 **What follows from it:**
 
-- Ghal Bol is free. There is nothing to buy, subscribe to or cancel.
+- GhalBol is free. There is nothing to buy, subscribe to or cancel.
 - A backup goes to the user's own cloud or into a file they keep, never to our servers.
 - A file too large for the mailbox goes straight between two devices that are online together
   ([ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md)). No server keeps it for later.

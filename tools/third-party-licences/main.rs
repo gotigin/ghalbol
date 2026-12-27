@@ -173,7 +173,7 @@ impl Texts {
 
 fn render(found: &[Package], fonts: &Path) -> Result<String> {
     let mut out = String::from(
-        "Ghal Bol is built with the work of many people. Thank you.\n\
+        "GhalBol is built with the work of many people. Thank you.\n\
          Below: every part, its licence, then the licence texts.\n\n",
     );
     let mut texts = Texts::default();

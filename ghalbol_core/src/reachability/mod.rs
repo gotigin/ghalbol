@@ -33,7 +33,7 @@ pub fn on_direct_transport_failed(err: &str, ghalbol_host: Option<&str>) -> bool
         return false;
     }
     let os = os_network_snapshot();
-    // Probe when this looks like a Ghal Bol host failure and the OS claims a network.
+    // Probe when this looks like a GhalBol host failure and the OS claims a network.
     // Timeouts alone are not censorship — classification needs the probe result.
     let needs_probe = ghalbol_host.is_some() && os.has_internet;
     let internet_probe = if needs_probe {

@@ -136,11 +136,11 @@ Per-user MSI (no admin), product version from Cargo:
 
 ```bash
 ./apps/ghalbol/scripts/msi.sh
-# → dist/Ghal Bol-<ver>.msi
-# optional: ./apps/ghalbol/scripts/msi.sh dev  → dist/Ghal Bol Dev-<ver>.msi
+# → dist/GhalBol-<ver>.msi
+# optional: ./apps/ghalbol/scripts/msi.sh dev  → dist/GhalBol Dev-<ver>.msi
 ```
 
-The MSI installs to `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart, Finish “Launch Ghal Bol”. Uninstall asks whether to delete identity, contacts and chats; upgrades keep data. Folder package + `Setup.bat` remains: `./scripts/package-windows.sh` → `dist/windows/`. `apps/ghalbol/scripts/windows-dev.sh` is the debug-id package (`com.ghalbol.debug`).
+The MSI installs to `%LOCALAPPDATA%\Programs\GhalBol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart, Finish “Launch GhalBol”. Uninstall asks whether to delete identity, contacts and chats; upgrades keep data. Folder package + `Setup.bat` remains: `./scripts/package-windows.sh` → `dist/windows/`. `apps/ghalbol/scripts/windows-dev.sh` is the debug-id package (`com.ghalbol.debug`).
 
 ## After upload
 

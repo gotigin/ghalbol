@@ -50,7 +50,7 @@ key	Einkalykill
 key_body	Sláðu inn lykilorð forritsins hér fyrir neðan og birtu svo lykilinn. Gerðu þetta aðeins þar sem enginn sér til.
 password	Breyta lykilorði
 password_body	Sláðu inn núverandi lykilorð forritsins og svo nýja lykilorðið tvisvar. Eldri öryggisafrit nota áfram gamla lykilorðið, svo flyttu út nýtt öryggisafrit eftir þetta.
-about	Um Ghal Bol
+about	Um GhalBol
 about_body	Spjallforrit með dulkóðun enda á milli. Hvert tæki geymir sinn eigin spjallferil.
 no_status	Engin staða valin
 back	Til baka
@@ -166,16 +166,16 @@ changing_password	Breytir lykilorði…
 notify_new_message	Ný skilaboð
 notify_voice_message	Talskilaboð
 notify_file	Skrá
-notify_open_app	Opna Ghal Bol
+notify_open_app	Opna GhalBol
 notify_incoming_call	Símtal berst
 notify_calling	{name} hringir
-notify_calling_tap_desktop	{name} hringir — ýttu til að svara í Ghal Bol
+notify_calling_tap_desktop	{name} hringir — ýttu til að svara í GhalBol
 notify_unlock_to_receive	Sláðu inn lykilorðið til að taka á móti skilaboðum
-notify_boot_title	Slökkt er á Ghal Bol — þú getur ekki tekið á móti skilaboðum eða símtölum
-notify_boot_body	Síminn þinn endurræstist og því stöðvaðist Ghal Bol. Ýttu hér til að opna forritið og aflæsa því. Þangað til berast ný skilaboð og símtöl ekki til þín.
-notify_update_title	Ghal Bol var uppfært — opnaðu það til að fá áfram skilaboð
-notify_update_body	Uppfærslan lokaði Ghal Bol. Ýttu hér til að opna forritið og aflæsa því. Þangað til berast ný skilaboð og símtöl ekki til þín.
-biometric_prompt_title	Opna Ghal Bol
+notify_boot_title	Slökkt er á GhalBol — þú getur ekki tekið á móti skilaboðum eða símtölum
+notify_boot_body	Síminn þinn endurræstist og því stöðvaðist GhalBol. Ýttu hér til að opna forritið og aflæsa því. Þangað til berast ný skilaboð og símtöl ekki til þín.
+notify_update_title	GhalBol var uppfært — opnaðu það til að fá áfram skilaboð
+notify_update_body	Uppfærslan lokaði GhalBol. Ýttu hér til að opna forritið og aflæsa því. Þangað til berast ný skilaboð og símtöl ekki til þín.
+biometric_prompt_title	Opna GhalBol
 biometric_prompt_subtitle	Staðfestu með lífkennum
 biometric_use_password	Nota lykilorð
 err_camera	Ekki var hægt að nota myndavélina.
@@ -188,7 +188,7 @@ err_picture	Ekki var hægt að lesa myndina.
 err_invite	Ekki var hægt að lesa þetta boð.
 err_identity	Ekki var hægt að opna eða vista auðkennið þitt.
 err_security	Öryggisathugun mistókst.
-err_network	Ekki náðist samband við Ghal Bol-netið.
+err_network	Ekki náðist samband við GhalBol-netið.
 err_message	Ekki var hægt að vinna úr skilaboðunum.
 err_storage	Ekki var hægt að lesa eða skrifa gögn á þessu tæki.
 err_other	Eitthvað fór úrskeiðis.
@@ -203,7 +203,7 @@ msg_key_other_identity	Þessi einkalykill tilheyrir öðru auðkenni.
 msg_biometric_not_available	Opnun með lífkennum er ekki í boði.
 msg_biometric_enabled	Kveikt á opnun með lífkennum. Þú getur opnað af auðkennisskjánum.
 msg_identity_deleted	Auðkenni eytt af þessu tæki
-msg_not_a_copy	Þessi skrá er ekki Ghal Bol-reikningur.
+msg_not_a_copy	Þessi skrá er ekki GhalBol-reikningur.
 msg_reveal_key_warning	Hver sem hefur þennan lykil getur stjórnað þessu auðkenni.
 msg_password_changed	Lykilorði breytt. Flyttu út nýtt öryggisafrit. Eldri öryggisafrit nota áfram gamla lykilorðið.
 msg_enter_current_and_new	Sláðu inn núverandi lykilorð og nýtt lykilorð.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Dreifilykillinn er ekki gildur.
 msg_invalid_peer	Auðkenni hins aðilans er ógilt.
 msg_invalid_recipient	Viðtakandinn er ógildur.
 msg_peer_is_self	Þú getur ekki bætt eigin auðkenni við sem tengilið.
-msg_not_an_invite	Þetta er ekki boð frá Ghal Bol.
+msg_not_an_invite	Þetta er ekki boð frá GhalBol.
 msg_invite_too_long	Boðstengillinn er of langur.
 msg_not_unlocked	Forritið hefur ekki verið opnað.
 msg_identity_not_unlocked	Auðkennið hefur ekki verið opnað.
@@ -308,10 +308,10 @@ msg_delivery_connected	Tengt: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kvóti: {used} / {total} ({percent}%)
 msg_delivery_stored	Vistuð skilaboð: {count}
-msg_alternate_path	Notar aðra leið til að ná í Ghal Bol.
+msg_alternate_path	Notar aðra leið til að ná í GhalBol.
 msg_no_network	Ekkert net — skilaboð bíða í biðröð þar til tækið er nettengt.
 msg_network_blocked_locally	Þetta net virðist lokað staðbundið (Wi‑Fi-innskráning eða DNS). Skilaboð bíða í biðröð.
-msg_hosts_blocked	Netþjónar Ghal Bol virðast lokaðir á þessu neti. Reynir aðra leið ef Tor er í boði.
+msg_hosts_blocked	Netþjónar GhalBol virðast lokaðir á þessu neti. Reynir aðra leið ef Tor er í boði.
 msg_delivery_offline	Afhending ótengd — skilaboð í biðröð; viðtakandinn fær þau þegar pósthólfið næst.
 msg_delivery_offline_error	Afhending ótengd — skilaboð í biðröð. {error}
 msg_queued_until_online	Í biðröð þar til nettenging næst
@@ -343,7 +343,7 @@ copy	Afrita
 edit	Breyta
 edited	Breytt
 not_signed	Óundirritað
-not_signed_why	Þessi skilaboð eru ekki undirrituð, svo enginn getur síðar sannað hver skrifaði þau. Oftast þýðir það að þau voru send úr eldri útgáfu af Ghal Bol.
+not_signed_why	Þessi skilaboð eru ekki undirrituð, svo enginn getur síðar sannað hver skrifaði þau. Oftast þýðir það að þau voru send úr eldri útgáfu af GhalBol.
 pin	Festa
 unpin	Losa
 delete_for_me	Eyða hjá mér
@@ -361,7 +361,7 @@ help	Hjálp
 licences	Leyfi opins hugbúnaðar
 report	Tilkynna
 report_body	Skrifaðu til {email} hvað gerðist. Þú getur líka lokað á viðkomandi.
-problem_nav	Vandamál kom upp í Ghal Bol — senda skýrslu
+problem_nav	Vandamál kom upp í GhalBol — senda skýrslu
 problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilaboð, nöfn eða lyklar.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Að fá reikninginn aftur
 copy_title	Ef þú týnir tækinu eða fjarlægir forritið
 copy_intro	Reikningurinn þinn og tengiliðir eru aðeins til hér. Enginn annar hefur þá, ekki einu sinni við. Geymdu afrit svo þú getir fengið þá aftur.
 copy_google	Afrit í Google-öryggisafritinu þínu
-copy_google_body	Kemur sjálfkrafa aftur þegar þú setur Ghal Bol upp á ný.
+copy_google_body	Kemur sjálfkrafa aftur þegar þú setur GhalBol upp á ný.
 copy_need	Það sem þú þarft
-copy_google_need	Ghal Bol-lykilorðið þitt, Google-reikning og skjálás á þessum síma.
+copy_google_need	GhalBol-lykilorðið þitt, Google-reikning og skjálás á þessum síma.
 copy_who	Hver gæti komist í það
-copy_google_who	Google geymir afritið en getur ekki opnað það. Google sér að þú notar Ghal Bol.
+copy_google_who	Google geymir afritið en getur ekki opnað það. Google sér að þú notar GhalBol.
 copy_know	Gott að vita
 copy_google_know	Síminn gerir afritið sjálfur, í mesta lagi á nokkurra klukkustunda fresti.
 copy_file	Skrá sem þú geymir
 copy_file_body	Þú vistar hana þar sem þú vilt, til dæmis á tölvu eða USB-lykli.
-copy_file_need	Skrána og Ghal Bol-lykilorðið þitt. Virkar líka á öðrum síma eða tölvu.
+copy_file_need	Skrána og GhalBol-lykilorðið þitt. Virkar líka á öðrum síma eða tölvu.
 copy_file_who	Aðeins sá sem hefur bæði skrána og lykilorðið þitt.
 copy_file_know	Fólk sem þú bætir við síðar er ekki í henni. Vistaðu nýja skrá af og til.
 copy_messages	Taka skilaboðin með
@@ -399,7 +399,7 @@ copy_save_file	Vista nýja skrá
 copy_settings_note	Hvert afrit opnast aðeins með lykilorðinu sem þú hafðir þegar það var gert.
 copy_explain	Lesa hvað hvort um sig gerir
 copy_welcome	Velkomin aftur
-copy_found	Við fundum reikninginn þinn í Google-öryggisafritinu. Sláðu inn Ghal Bol-lykilorðið þitt til að opna hann.
+copy_found	Við fundum reikninginn þinn í Google-öryggisafritinu. Sláðu inn GhalBol-lykilorðið þitt til að opna hann.
 copy_file_found	Þetta er reikningsskráin þín. Sláðu inn lykilorðið sem þú hafðir þegar þú vistaðir hana.
 copy_open	Opna reikninginn minn
 copy_use_file	Nota reikningsskrána mína
@@ -414,7 +414,7 @@ old_send_body	Þessi manneskja biður um öll skilaboð í þessu spjalli. Gakkt
 old_sent	Gömul skilaboð send
 
 # ——— Android: the notice of the background service ———
-notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og símtölum
+notify_on	Kveikt er á GhalBol — þú getur tekið á móti skilaboðum og símtölum
 
 # ——— First start ———
 first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir uppsetningu eða uppfærslu.
@@ -431,9 +431,9 @@ only_chat_line	Aðeins þetta spjall er opið. Allt annað krefst lykilorðsins 
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Skilaboð og símtöl þegar slökkt er á skjánum
-background_limited	Til að spara rafhlöðuna getur síminn stöðvað Ghal Bol á meðan slökkt er á skjánum. Þá koma skilaboð seint og þú getur misst af símtali.\n\nLeyfðu Ghal Bol að nota rafhlöðuna án takmarkana á næstu síðu.
-background_maker	Síminn stöðvar Ghal Bol enn á meðan slökkt er á skjánum. Margir símar hafa aðra stillingu fyrir þetta.\n\nFinndu Ghal Bol á næstu síðu og leyfðu forritinu að ræsa sig sjálft og keyra í bakgrunni.
-background_free	Síminn leyfir Ghal Bol að keyra á meðan slökkt er á skjánum. Skilaboð og símtöl geta borist þér.
+background_limited	Til að spara rafhlöðuna getur síminn stöðvað GhalBol á meðan slökkt er á skjánum. Þá koma skilaboð seint og þú getur misst af símtali.\n\nLeyfðu GhalBol að nota rafhlöðuna án takmarkana á næstu síðu.
+background_maker	Síminn stöðvar GhalBol enn á meðan slökkt er á skjánum. Margir símar hafa aðra stillingu fyrir þetta.\n\nFinndu GhalBol á næstu síðu og leyfðu forritinu að ræsa sig sjálft og keyra í bakgrunni.
+background_free	Síminn leyfir GhalBol að keyra á meðan slökkt er á skjánum. Skilaboð og símtöl geta borist þér.
 background_open	Opna stillingar símans
 allow_title	Síminn þinn leyfir þetta ekki
 allow_notices	Tilkynningar

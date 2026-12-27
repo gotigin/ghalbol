@@ -54,7 +54,7 @@ key	Go sá chabi
 key_body	Kyóm-ló app password brí, ká chabi tón. Áre kathóm mí mányó-sá ló zuk.
 password	Password phyó
 password_body	Ho sá áre-sá app password brí, ká password thóm nyet-pá brí. Backup nyim-rem password nyim-ká unlock, áre lyáng backup thóm thón.
-about	Ghal Bol sá tham
+about	GhalBol sá tham
 about_body	Lyo-mí nun nyen-mí tet encrypt zuk-á messenger. Device kát-kát-ká a-tsóm chat zóm.
 no_status	Status mányó
 back	Nyim
@@ -180,16 +180,16 @@ changing_password	Password phyó ka-nyí…
 notify_new_message	Message thóm
 notify_voice_message	Aw message
 notify_file	File thóm
-notify_open_app	Ghal Bol open zuk
+notify_open_app	GhalBol open zuk
 notify_incoming_call	Di-sá call
 notify_calling	{name} call zuk ka-nyí
-notify_calling_tap_desktop	{name} call zuk ka-nyí — Ghal Bol-ló nyen-ná tap zuk
+notify_calling_tap_desktop	{name} call zuk ka-nyí — GhalBol-ló nyen-ná tap zuk
 notify_unlock_to_receive	Message thop-ná ho sá password brí
-notify_boot_title	Ghal Bol chót-á — ho message ká call thop mathup
-notify_boot_body	Ho sá phone kasu nyí-á, Ghal Bol chót-á. Open zuk ká unlock zuk-ná áre-ló tap zuk. Ho zuk tet, message thóm ká call ho-ló mathí.
-notify_update_title	Ghal Bol update zuk-á — message thop-ná open zuk
-notify_update_body	Update Ghal Bol chót-á. Open zuk ká unlock zuk-ná áre-ló tap zuk. Ho zuk tet, message thóm ká call ho-ló mathí.
-biometric_prompt_title	Ghal Bol unlock zuk
+notify_boot_title	GhalBol chót-á — ho message ká call thop mathup
+notify_boot_body	Ho sá phone kasu nyí-á, GhalBol chót-á. Open zuk ká unlock zuk-ná áre-ló tap zuk. Ho zuk tet, message thóm ká call ho-ló mathí.
+notify_update_title	GhalBol update zuk-á — message thop-ná open zuk
+notify_update_body	Update GhalBol chót-á. Open zuk ká unlock zuk-ná áre-ló tap zuk. Ho zuk tet, message thóm ká call ho-ló mathí.
+biometric_prompt_title	GhalBol unlock zuk
 biometric_prompt_subtitle	Biometric ká thyó
 biometric_use_password	Password ká unlock
 
@@ -204,7 +204,7 @@ err_picture	Photo lóm mathup.
 err_invite	Áre invitation lóm mathup.
 err_identity	Ho sá identity open wá zóm mathup.
 err_security	Security tham ryú mányó.
-err_network	Ghal Bol network-ló thí mathup.
+err_network	GhalBol network-ló thí mathup.
 err_message	Message zuk mathup.
 err_storage	Áre device-ló data lóm wá brí mathup.
 err_other	Kát ryú mányó.
@@ -221,7 +221,7 @@ msg_key_other_identity	Áre go sá chabi identity kát-sá gum.
 msg_biometric_not_available	Biometric unlock mányó.
 msg_biometric_enabled	Biometric unlock nyí zuk-á. Identity screen nun unlock zuk thup.
 msg_identity_deleted	Áre device nun identity phyung-á
-msg_not_a_copy	Óre file Ghal Bol account ma-gó.
+msg_not_a_copy	Óre file GhalBol account ma-gó.
 msg_reveal_key_warning	Áre chabi nyí-sá mí áre identity zuk thup.
 msg_password_changed	Password phyó-á. Backup thóm thón. Backup nyim-rem password nyim ká ót unlock.
 msg_enter_current_and_new	Áre-sá password ká password thóm brí.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Public chabi ryú mányó.
 msg_invalid_peer	Áre contact ryú mányó.
 msg_invalid_recipient	Thop-sá mí ryú mányó.
 msg_peer_is_self	Ho a-tsóm nyot mathup — identity nyím nyen.
-msg_not_an_invite	Áre Ghal Bol invitation mányó.
+msg_not_an_invite	Áre GhalBol invitation mányó.
 msg_invite_too_long	Invitation link hrong-ka.
 msg_not_unlocked	Unlock zuk mányó.
 msg_identity_not_unlocked	Identity unlock zuk mányó.
@@ -326,10 +326,10 @@ msg_delivery_connected	Nyot-á: {connected}
 msg_delivery_url	Address: {url}
 msg_delivery_quota	Zóm-sá: {used} / {total} ({percent}%)
 msg_delivery_stored	Zóm-á message: {count}
-msg_alternate_path	Ghal Bol-ló thí-ná lóm nyím zuk ka-nyí.
+msg_alternate_path	GhalBol-ló thí-ná lóm nyím zuk ka-nyí.
 msg_no_network	Network mányó — device online tet message-rem nyí.
 msg_network_blocked_locally	Áre network áre-ló chót-á lyáng (Wi‑Fi login wá DNS). Message-rem nyí.
-msg_hosts_blocked	Áre network-ló Ghal Bol server-rem chót-á lyáng. Tor nyí-re lóm nyím zuk ka-nyí.
+msg_hosts_blocked	Áre network-ló GhalBol server-rem chót-á lyáng. Tor nyí-re lóm nyím zuk ka-nyí.
 msg_delivery_offline	Lyo lóm offline — message nyí; mailbox-ló thí-re a-re mí thop.
 msg_delivery_offline_error	Lyo lóm offline — message nyí. {error}
 msg_queued_until_online	Online tet nyí
@@ -365,7 +365,7 @@ copy	Copy zuk
 edit	Edit zuk
 edited	Edit zuk-á
 not_signed	Soi ma-nyin
-not_signed_why	Áre message soi ma-nyin, lóng-ná sáre brí-bo tó-lá prove zuk ma-khin. Ghal Bol nyim-ká version nun thóm-bo gum.
+not_signed_why	Áre message soi ma-nyin, lóng-ná sáre brí-bo tó-lá prove zuk ma-khin. GhalBol nyim-ká version nun thóm-bo gum.
 pin	Pin zuk
 unpin	Pin phyung
 delete_for_me	Kasu re phyung
@@ -383,7 +383,7 @@ help	Rung
 licences	Open source license-rem
 report	Report zuk
 report_body	Shú ngún-bo {email} ká brí. Ho áre maró chót lá zuk khu.
-problem_nav	Ghal Bol ká problem ngún — report lyo
+problem_nav	GhalBol ká problem ngún — report lyo
 problem_body	Report-re app sá-re mányó-bo dun. Áre ká message, bríyáng ká chabi mányó.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Ho-sá account lóng-lá thóp
 copy_title	Áre device mát wá app phyung-gang
 copy_intro	Ho-sá account sá contact-rem áre-ká tet nyí. Tó-lá ma-nyin, ká-yú-ká yáng ma-nyin. Lóng-lá thóp-shang copy kát dop.
 copy_google	Ho-sá Google backup-ká copy
-copy_google_body	Ghal Bol lóng-lá install zuk-gang ádo-nun lát.
+copy_google_body	GhalBol lóng-lá install zuk-gang ádo-nun lát.
 copy_need	Ho-ká shú gát
-copy_google_need	Ho-sá Ghal Bol password, Google account kát, sá áre phone-ká screen lock.
+copy_google_need	Ho-sá GhalBol password, Google account kát, sá áre phone-ká screen lock.
 copy_who	Tó thóp-khin
-copy_google_who	Google copy dop, gang-lá khul ma-khin. Ho Ghal Bol zuk-bo Google-nun shí-khin.
+copy_google_who	Google copy dop, gang-lá khul ma-khin. Ho GhalBol zuk-bo Google-nun shí-khin.
 copy_know	Yá-gát
 copy_google_know	Phone ádo-nun copy zuk, gyáp-ná ghanta kátsám-ká kát.
 copy_file	Ho dop-bo file
 copy_file_body	Ho gát-bá dop, computer wá USB-ká.
-copy_file_need	File sá ho-sá Ghal Bol password. Tó-lá phone wá computer-ká yáng zuk.
+copy_file_need	File sá ho-sá GhalBol password. Tó-lá phone wá computer-ká yáng zuk.
 copy_file_who	File sá ho-sá password nyet nyí-bo tet.
 copy_file_know	Lóng thóm-bo maró-rem áre-ká ma-nyin. Gó-gó áre lyáng file dop.
 copy_messages	Ho-sá message-rem thóm
@@ -421,7 +421,7 @@ copy_save_file	Áre lyáng file dop
 copy_settings_note	Copy gun óre zuk-bá nyí-bo password-nun tet khul.
 copy_explain	Kát-kát-nun shú zuk-bo brí lyo
 copy_welcome	Lóng-lá lát-bo khámri
-copy_found	Ho-sá account ho-sá Google backup-ká thóp. Khul-shang ho-sá Ghal Bol password brí.
+copy_found	Ho-sá account ho-sá Google backup-ká thóp. Khul-shang ho-sá GhalBol password brí.
 copy_file_found	Áre ho-sá account file gó. Dop-bá nyí-bo password brí.
 copy_open	Kasu account khul
 copy_use_file	Kasu account file zuk
@@ -436,7 +436,7 @@ old_send_body	Áre maró áre chat-sá message gun mát-nyí. Thóm-ká ho-re ny
 old_sent	Áyáng message lyo-bo
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol on nyí — ho message ká call thop khu
+notify_on	GhalBol on nyí — ho message ká call thop khu
 
 # ——— First start ———
 first_start_note	App ká ready zuk bám. Áre install lyok update zuk-nun-re gót gát.
@@ -453,9 +453,9 @@ only_chat_line	Aré chat zóng open nyí. Gun-ná ho sá password gát.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Screen óf nyí-ba message ká call
-background_limited	Battery thóp-shang-ká, screen óf nyí-ba ho sá phone-nun Ghal Bol chót khu. Óre-ká message lyáng thí, ká call ma-thop-ne khu.\n\nLóng page-ká Ghal Bol-ká battery limit ma-nyin-ná zuk kón.
-background_maker	Screen óf nyí-ba ho sá phone-nun tyet-lat Ghal Bol chót-á. Phone gyáp-ká áre-sá setting nyet-bo nyí.\n\nLóng page-ká Ghal Bol vyet, ká ór-ká áryum-nun kasu ká background-ká zuk kón.
-background_free	Screen óf nyí-ba-lá ho sá phone-nun Ghal Bol zuk kón. Message ká call ho-ló thí khu.
+background_limited	Battery thóp-shang-ká, screen óf nyí-ba ho sá phone-nun GhalBol chót khu. Óre-ká message lyáng thí, ká call ma-thop-ne khu.\n\nLóng page-ká GhalBol-ká battery limit ma-nyin-ná zuk kón.
+background_maker	Screen óf nyí-ba ho sá phone-nun tyet-lat GhalBol chót-á. Phone gyáp-ká áre-sá setting nyet-bo nyí.\n\nLóng page-ká GhalBol vyet, ká ór-ká áryum-nun kasu ká background-ká zuk kón.
+background_free	Screen óf nyí-ba-lá ho sá phone-nun GhalBol zuk kón. Message ká call ho-ló thí khu.
 background_open	Phone-sá setting khul
 allow_title	Ado phone-nun a-re byi ma-khan
 allow_notices	Notification

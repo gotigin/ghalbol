@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On a system where a Ghal Bol package has just been installed: are all libraries there, is the menu
+# On a system where a GhalBol package has just been installed: are all libraries there, is the menu
 # entry valid, and does the app stay open? Needs Xvfb. Changes nothing outside a throwaway home.
 set -euo pipefail
 BIN=/usr/lib/ghalbol/ghalbol-app

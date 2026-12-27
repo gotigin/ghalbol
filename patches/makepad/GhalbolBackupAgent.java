@@ -19,7 +19,7 @@ import java.nio.file.Files;
  * docs/ACCOUNT_COPY.md.
  *
  * <p>This is a key/value backup on purpose. The other kind (Auto Backup) closes the app to read its
- * files, and Ghal Bol would then miss messages and calls until somebody opens and unlocks it.
+ * files, and GhalBol would then miss messages and calls until somebody opens and unlocks it.
  *
  * <p>Files in {@code copy/} of the app's data folder: {@code account} and {@code messages} go out,
  * {@code found-account} and {@code found-messages} came back, {@code status} says how the last

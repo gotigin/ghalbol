@@ -1,4 +1,4 @@
-# Ghal Bol - per-user Windows uninstall. Started by Uninstall.bat or "Apps & features".
+# GhalBol - per-user Windows uninstall. Started by Uninstall.bat or "Apps & features".
 # Removes the install, its shortcuts and registry entries, and - only if you type YES -
 # this install's identity, contacts and chats.
 # Keep this file ASCII: Windows PowerShell 5.1 reads BOM-less scripts as ANSI.

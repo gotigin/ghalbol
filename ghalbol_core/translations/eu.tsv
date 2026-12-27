@@ -54,7 +54,7 @@ key	Gako pribatua
 key_body	Idatzi aplikazioaren pasahitza behean, eta erakutsi gakoa. Egin hau leku pribatu batean soilik.
 password	Aldatu pasahitza
 password_body	Idatzi aplikazioaren uneko pasahitza, eta gero pasahitz berria bi aldiz. Babeskopia zaharrek pasahitz zaharra erabiltzen dute oraindik; beraz, esportatu babeskopia berri bat ondoren.
-about	Ghal Bol-i buruz
+about	GhalBol-i buruz
 about_body	Muturretik muturrera zifratutako mezularitza. Gailu bakoitzak bere elkarrizketa-historia gordetzen du.
 no_status	Egoerarik ez
 back	Atzera
@@ -180,16 +180,16 @@ changing_password	Pasahitza aldatzen…
 notify_new_message	Mezu berria
 notify_voice_message	Ahots-mezua
 notify_file	Fitxategia
-notify_open_app	Ireki Ghal Bol
+notify_open_app	Ireki GhalBol
 notify_incoming_call	Sarrerako deia
 notify_calling	{name} deitzen ari da
-notify_calling_tap_desktop	{name} deitzen ari da — sakatu Ghal Bol-en erantzuteko
+notify_calling_tap_desktop	{name} deitzen ari da — sakatu GhalBol-en erantzuteko
 notify_unlock_to_receive	Idatzi pasahitza mezuak jasotzeko
-notify_boot_title	Ghal Bol itzalita dago — ezin duzu mezurik edo deirik jaso
-notify_boot_body	Telefonoa berrabiarazi da, eta Ghal Bol gelditu egin da. Sakatu hemen ireki eta desblokeatzeko. Hori egin arte, mezu eta dei berriak ez zaizkizu iritsiko.
-notify_update_title	Ghal Bol eguneratu da — ireki mezuak jasotzen jarraitzeko
-notify_update_body	Eguneratzeak Ghal Bol itxi du. Sakatu hemen ireki eta desblokeatzeko. Hori egin arte, mezu eta dei berriak ez zaizkizu iritsiko.
-biometric_prompt_title	Desblokeatu Ghal Bol
+notify_boot_title	GhalBol itzalita dago — ezin duzu mezurik edo deirik jaso
+notify_boot_body	Telefonoa berrabiarazi da, eta GhalBol gelditu egin da. Sakatu hemen ireki eta desblokeatzeko. Hori egin arte, mezu eta dei berriak ez zaizkizu iritsiko.
+notify_update_title	GhalBol eguneratu da — ireki mezuak jasotzen jarraitzeko
+notify_update_body	Eguneratzeak GhalBol itxi du. Sakatu hemen ireki eta desblokeatzeko. Hori egin arte, mezu eta dei berriak ez zaizkizu iritsiko.
+biometric_prompt_title	Desblokeatu GhalBol
 biometric_prompt_subtitle	Berretsi biometriaz
 biometric_use_password	Erabili pasahitza
 
@@ -204,7 +204,7 @@ err_picture	Ezin izan da irudia irakurri.
 err_invite	Ezin izan da gonbidapen hau irakurri.
 err_identity	Ezin izan da zure identitatea ireki edo gorde.
 err_security	Segurtasun-egiaztapen batek huts egin du.
-err_network	Ezin izan da Ghal Bol sarera iritsi.
+err_network	Ezin izan da GhalBol sarera iritsi.
 err_message	Ezin izan da mezua prozesatu.
 err_storage	Ezin izan da gailu honetako datuak irakurri edo idatzi.
 err_other	Zerbaitek huts egin du.
@@ -221,7 +221,7 @@ msg_key_other_identity	Gako pribatu hau beste identitate batena da.
 msg_biometric_not_available	Desblokeo biometrikoa ez dago erabilgarri.
 msg_biometric_enabled	Desblokeo biometrikoa gaituta. Identitate-pantailatik desblokeatu dezakezu.
 msg_identity_deleted	Identitatea gailu honetatik ezabatu da
-msg_not_a_copy	Fitxategi hori ez da Ghal Bol kontu bat.
+msg_not_a_copy	Fitxategi hori ez da GhalBol kontu bat.
 msg_reveal_key_warning	Gako hau duen edonork kontrola dezake identitate hau.
 msg_password_changed	Pasahitza aldatu da. Esportatu babeskopia berri bat. Babeskopia zaharrek pasahitz zaharra erabiltzen dute oraindik.
 msg_enter_current_and_new	Idatzi uneko pasahitza eta pasahitz berri bat.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Gako publikoa ez da baliozkoa.
 msg_invalid_peer	Kontaktua ez da baliozkoa.
 msg_invalid_recipient	Hartzailea ez da baliozkoa.
 msg_peer_is_self	Ezin duzu zeure burua kontaktu gisa erabili.
-msg_not_an_invite	Hau ez da Ghal Bol gonbidapen bat.
+msg_not_an_invite	Hau ez da GhalBol gonbidapen bat.
 msg_invite_too_long	Gonbidapen-esteka luzeegia da.
 msg_not_unlocked	Aplikazioa ez dago desblokeatuta.
 msg_identity_not_unlocked	Identitatea ez dago desblokeatuta.
@@ -326,10 +326,10 @@ msg_delivery_connected	Konektatuta: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kuota: {used} / {total} (%{percent})
 msg_delivery_stored	Gordetako mezuak: {count}
-msg_alternate_path	Beste bide bat erabiltzen Ghal Bol-era iristeko.
+msg_alternate_path	Beste bide bat erabiltzen GhalBol-era iristeko.
 msg_no_network	Ez dago sarerik — mezuak ilaran geratzen dira gailua linean egon arte.
 msg_network_blocked_locally	Sare hau lokalki blokeatuta dagoela dirudi (Wi‑Fi saio-hasiera edo DNS). Mezuak ilaran geratzen dira.
-msg_hosts_blocked	Ghal Bol zerbitzariak blokeatuta daudela dirudi sare honetan. Beste bide bat probatzen, Tor erabilgarri badago.
+msg_hosts_blocked	GhalBol zerbitzariak blokeatuta daudela dirudi sare honetan. Beste bide bat probatzen, Tor erabilgarri badago.
 msg_delivery_offline	Bidalketa lineaz kanpo — mezua ilaran; beste pertsonak jasoko du postontzia eskuragarri dagoenean.
 msg_delivery_offline_error	Bidalketa lineaz kanpo — mezua ilaran. {error}
 msg_queued_until_online	Ilaran, linean egon arte
@@ -365,7 +365,7 @@ copy	Kopiatu
 edit	Editatu
 edited	Editatua
 not_signed	Sinadurarik gabe
-not_signed_why	Mezu honek ez du sinadurarik, beraz inork ezin izango du gero frogatu nork idatzi zuen. Normalean Ghal Bol-en bertsio zaharrago batetik bidali zela esan nahi du.
+not_signed_why	Mezu honek ez du sinadurarik, beraz inork ezin izango du gero frogatu nork idatzi zuen. Normalean GhalBol-en bertsio zaharrago batetik bidali zela esan nahi du.
 pin	Finkatu
 unpin	Utzi finkatzeari
 delete_for_me	Ezabatu niretzat
@@ -383,7 +383,7 @@ help	Laguntza
 licences	Kode irekiko lizentziak
 report	Salatu
 report_body	Idatzi {email} helbidera zer gertatu den. Pertsona hau blokeatu ere egin dezakezu.
-problem_nav	Ghal Bol-ek arazo bat izan du — bidali txostena
+problem_nav	GhalBol-ek arazo bat izan du — bidali txostena
 problem_body	Txostenak aplikazioak non huts egin duen esaten du. Ez dauka mezurik, izenik edo gakorik.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Zure kontua berreskuratzea
 copy_title	Gailu hau galtzen baduzu edo aplikazioa kentzen baduzu
 copy_intro	Zure kontua eta kontaktuak hemen bakarrik daude. Beste inork ez ditu, guk ere ez. Gorde kopia bat, berreskuratu ahal izateko.
 copy_google	Kopia zure Google babeskopian
-copy_google_body	Berez itzultzen da Ghal Bol berriro instalatzean.
+copy_google_body	Berez itzultzen da GhalBol berriro instalatzean.
 copy_need	Zer behar duzun
-copy_google_need	Zure Ghal Bol pasahitza, Google kontu bat eta pantaila-blokeoa telefono honetan.
+copy_google_need	Zure GhalBol pasahitza, Google kontu bat eta pantaila-blokeoa telefono honetan.
 copy_who	Nor irits liteke hara
-copy_google_who	Googlek kopia gordetzen du, baina ezin du ireki. Googlek ikus dezake Ghal Bol erabiltzen duzula.
+copy_google_who	Googlek kopia gordetzen du, baina ezin du ireki. Googlek ikus dezake GhalBol erabiltzen duzula.
 copy_know	Jakitea komeni da
 copy_google_know	Telefonoak berak egiten du kopia, gehienez ordu gutxiro.
 copy_file	Zuk gordetzen duzun fitxategia
 copy_file_body	Nahi duzun lekuan gordetzen duzu, adibidez ordenagailu batean edo USB memoria batean.
-copy_file_need	Fitxategia eta zure Ghal Bol pasahitza. Beste telefono edo ordenagailu batean ere balio du.
+copy_file_need	Fitxategia eta zure GhalBol pasahitza. Beste telefono edo ordenagailu batean ere balio du.
 copy_file_who	Fitxategia eta zure pasahitza dituenak bakarrik.
 copy_file_know	Geroago gehitutako pertsonak ez daude barruan. Gorde fitxategi berri bat noizean behin.
 copy_messages	Sartu zure mezuak
@@ -421,7 +421,7 @@ copy_save_file	Gorde fitxategi berri bat
 copy_settings_note	Kopia bakoitza egin zenean zenuen pasahitzarekin bakarrik irekitzen da.
 copy_explain	Irakurri bakoitzak zer egiten duen
 copy_welcome	Ongi etorri berriro
-copy_found	Zure kontua aurkitu dugu zure Google babeskopian. Idatzi zure Ghal Bol pasahitza irekitzeko.
+copy_found	Zure kontua aurkitu dugu zure Google babeskopian. Idatzi zure GhalBol pasahitza irekitzeko.
 copy_file_found	Hau zure kontuaren fitxategia da. Idatzi gorde zenuenean zenuen pasahitza.
 copy_open	Ireki nire kontua
 copy_use_file	Erabili nire kontuaren fitxategia
@@ -436,7 +436,7 @@ old_send_body	Pertsona honek txat honetako mezu guztiak eskatzen ditu. Lehenik z
 old_sent	Mezu zaharrak bidalita
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol piztuta dago — mezuak eta deiak jaso ditzakezu
+notify_on	GhalBol piztuta dago — mezuak eta deiak jaso ditzakezu
 
 # ——— First start ———
 first_start_note	Aplikazioa prestatzen ari da. Instalatu edo eguneratu ondoren bakarrik behar da.
@@ -453,9 +453,9 @@ only_chat_line	Txat hau bakarrik dago irekita. Gainerako guztirako zure pasahitz
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Mezuak eta deiak pantaila itzalita
-background_limited	Bateria aurrezteko, telefonoak Ghal Bol geldi dezake pantaila itzalita dagoenean. Orduan mezuak berandu iristen dira, eta dei bat gal dezakezu.\n\nHurrengo orrian, utzi Ghal Boli bateria mugarik gabe erabiltzen.
-background_maker	Telefonoak oraindik Ghal Bol gelditzen du pantaila itzalita dagoenean. Telefono askok bigarren ezarpen bat dute horretarako.\n\nBilatu Ghal Bol hurrengo orrian eta baimendu bere kabuz abiaraztea eta atzeko planoan exekutatzea.
-background_free	Telefonoak Ghal Bol martxan uzten du pantaila itzalita dagoenean. Mezuak eta deiak irits dakizkizuke.
+background_limited	Bateria aurrezteko, telefonoak GhalBol geldi dezake pantaila itzalita dagoenean. Orduan mezuak berandu iristen dira, eta dei bat gal dezakezu.\n\nHurrengo orrian, utzi GhalBoli bateria mugarik gabe erabiltzen.
+background_maker	Telefonoak oraindik GhalBol gelditzen du pantaila itzalita dagoenean. Telefono askok bigarren ezarpen bat dute horretarako.\n\nBilatu GhalBol hurrengo orrian eta baimendu bere kabuz abiaraztea eta atzeko planoan exekutatzea.
+background_free	Telefonoak GhalBol martxan uzten du pantaila itzalita dagoenean. Mezuak eta deiak irits dakizkizuke.
 background_open	Ireki telefonoaren ezarpenak
 allow_title	Zure telefonoak ez du hau baimentzen
 allow_notices	Jakinarazpenak

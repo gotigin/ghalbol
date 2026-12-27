@@ -1,5 +1,5 @@
 # Maintainer: Gotigin Software & Hardware Private Limited
-# Arch Linux package for the production Ghal Bol messenger.
+# Arch Linux package for the production GhalBol messenger.
 # Build from this git checkout: ./scripts/package_arch.sh
 # The files under /usr/lib/ghalbol are the same payload the Linux tarball
 # installs to ~/.local/lib/ghalbol. User data stays in ~/.local/share/com.ghalbol.
@@ -7,7 +7,7 @@
 pkgname=ghalbol
 pkgver=1.1.0
 pkgrel=1
-pkgdesc='Ghal Bol messenger — encrypted voice, video and text'
+pkgdesc='GhalBol messenger — encrypted voice, video and text'
 arch=('x86_64')
 url='https://ghalbol.com'
 license=('MIT' 'Apache-2.0')
@@ -45,7 +45,7 @@ makedepends=(
   'wayland'
 )
 optdepends=(
-  'tor: local Tor after a classified block of the Ghal Bol servers'
+  'tor: local Tor after a classified block of the GhalBol servers'
 )
 install=ghalbol.install
 # makepkg's default lto and --as-needed drop the native static libraries
@@ -66,7 +66,7 @@ prepare() {
   local root ver
   root="$(_ghalbol_root)"
   if [[ ! -f "$root/Cargo.toml" || ! -f "$root/scripts/package_linux_release.sh" ]]; then
-    echo "error: PKGBUILD must be built from the Ghal Bol git checkout (scripts/linux/arch)" >&2
+    echo "error: PKGBUILD must be built from the GhalBol git checkout (scripts/linux/arch)" >&2
     return 1
   fi
   ver="$(_ghalbol_cargo_toml_version "$root")"

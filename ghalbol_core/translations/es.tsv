@@ -54,7 +54,7 @@ key	Clave privada
 key_body	Escribe la contraseña de la app abajo y luego muestra la clave. Hazlo solo en un lugar privado.
 password	Cambiar contraseña
 password_body	Escribe tu contraseña actual de la app y luego la nueva dos veces. Las copias anteriores siguen usando la contraseña antigua, así que exporta una copia nueva después.
-about	Acerca de Ghal Bol
+about	Acerca de GhalBol
 about_body	Mensajería cifrada de extremo a extremo. Cada dispositivo guarda su propio historial.
 no_status	Sin estado
 back	Atrás
@@ -180,16 +180,16 @@ changing_password	Cambiando la contraseña…
 notify_new_message	Mensaje nuevo
 notify_voice_message	Mensaje de voz
 notify_file	Archivo
-notify_open_app	Abrir Ghal Bol
+notify_open_app	Abrir GhalBol
 notify_incoming_call	Llamada entrante
 notify_calling	{name} te está llamando
-notify_calling_tap_desktop	{name} te está llamando — toca para contestar en Ghal Bol
+notify_calling_tap_desktop	{name} te está llamando — toca para contestar en GhalBol
 notify_unlock_to_receive	Escribe tu contraseña para recibir mensajes
-notify_boot_title	Ghal Bol está apagado — no puedes recibir mensajes ni llamadas
-notify_boot_body	Tu teléfono se reinició y Ghal Bol se detuvo. Toca aquí para abrirlo y desbloquearlo. Hasta entonces no te llegarán mensajes ni llamadas nuevos.
-notify_update_title	Ghal Bol se actualizó — ábrelo para seguir recibiendo mensajes
-notify_update_body	La actualización cerró Ghal Bol. Toca aquí para abrirlo y desbloquearlo. Hasta entonces no te llegarán mensajes ni llamadas nuevos.
-biometric_prompt_title	Desbloquear Ghal Bol
+notify_boot_title	GhalBol está apagado — no puedes recibir mensajes ni llamadas
+notify_boot_body	Tu teléfono se reinició y GhalBol se detuvo. Toca aquí para abrirlo y desbloquearlo. Hasta entonces no te llegarán mensajes ni llamadas nuevos.
+notify_update_title	GhalBol se actualizó — ábrelo para seguir recibiendo mensajes
+notify_update_body	La actualización cerró GhalBol. Toca aquí para abrirlo y desbloquearlo. Hasta entonces no te llegarán mensajes ni llamadas nuevos.
+biometric_prompt_title	Desbloquear GhalBol
 biometric_prompt_subtitle	Confirma con biometría
 biometric_use_password	Usar contraseña
 
@@ -204,7 +204,7 @@ err_picture	No se pudo leer la imagen.
 err_invite	No se pudo leer esta invitación.
 err_identity	No se pudo abrir ni guardar tu identidad.
 err_security	Falló una comprobación de seguridad.
-err_network	No se pudo conectar con la red de Ghal Bol.
+err_network	No se pudo conectar con la red de GhalBol.
 err_message	No se pudo procesar el mensaje.
 err_storage	No se pudieron leer ni escribir datos en este dispositivo.
 err_other	Algo salió mal.
@@ -221,7 +221,7 @@ msg_key_other_identity	Esta clave privada pertenece a otra identidad.
 msg_biometric_not_available	El desbloqueo biométrico no está disponible.
 msg_biometric_enabled	Desbloqueo biométrico activado. Puedes desbloquear desde la pantalla de identidad.
 msg_identity_deleted	Identidad eliminada de este dispositivo
-msg_not_a_copy	Ese archivo no es una cuenta de Ghal Bol.
+msg_not_a_copy	Ese archivo no es una cuenta de GhalBol.
 msg_reveal_key_warning	Cualquiera que tenga esta clave puede controlar esta identidad.
 msg_password_changed	Contraseña cambiada. Exporta una copia nueva. Las copias anteriores siguen usando la contraseña antigua.
 msg_enter_current_and_new	Escribe la contraseña actual y una nueva.
@@ -308,7 +308,7 @@ msg_public_key_invalid	La clave pública no es válida.
 msg_invalid_peer	El contacto no es válido.
 msg_invalid_recipient	El destinatario no es válido.
 msg_peer_is_self	No puedes usar tu propia identidad como contacto.
-msg_not_an_invite	No es una invitación de Ghal Bol.
+msg_not_an_invite	No es una invitación de GhalBol.
 msg_invite_too_long	El enlace de invitación es demasiado largo.
 msg_not_unlocked	La app no está desbloqueada.
 msg_identity_not_unlocked	Tu identidad no está desbloqueada.
@@ -326,10 +326,10 @@ msg_delivery_connected	Conectado: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Cuota: {used} / {total} ({percent}%)
 msg_delivery_stored	Mensajes guardados: {count}
-msg_alternate_path	Usando una ruta alternativa para llegar a Ghal Bol.
+msg_alternate_path	Usando una ruta alternativa para llegar a GhalBol.
 msg_no_network	Sin red — los mensajes quedan en cola hasta que el dispositivo tenga conexión.
 msg_network_blocked_locally	Esta red parece bloqueada localmente (inicio de sesión Wi‑Fi o DNS). Los mensajes quedan en cola.
-msg_hosts_blocked	Los servidores de Ghal Bol parecen bloqueados en esta red. Probando una ruta alternativa si Tor está disponible.
+msg_hosts_blocked	Los servidores de GhalBol parecen bloqueados en esta red. Probando una ruta alternativa si Tor está disponible.
 msg_delivery_offline	Entrega sin conexión — mensaje en cola; el contacto lo recibirá cuando el buzón esté accesible.
 msg_delivery_offline_error	Entrega sin conexión — mensaje en cola. {error}
 msg_queued_until_online	En cola hasta tener conexión
@@ -365,7 +365,7 @@ copy	Copiar
 edit	Editar
 edited	Editado
 not_signed	Sin firma
-not_signed_why	Este mensaje no tiene firma, así que nadie podrá demostrar después quién lo escribió. Normalmente significa que se envió desde una versión anterior de Ghal Bol.
+not_signed_why	Este mensaje no tiene firma, así que nadie podrá demostrar después quién lo escribió. Normalmente significa que se envió desde una versión anterior de GhalBol.
 pin	Fijar
 unpin	Dejar de fijar
 delete_for_me	Eliminar para mí
@@ -383,7 +383,7 @@ help	Ayuda
 licences	Licencias de código abierto
 report	Denunciar
 report_body	Escribe a {email} qué pasó. También puedes bloquear a esta persona.
-problem_nav	Ghal Bol tuvo un problema: enviar un informe
+problem_nav	GhalBol tuvo un problema: enviar un informe
 problem_body	El informe dice dónde falló la aplicación. No contiene mensajes, nombres ni claves.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Recuperar tu cuenta
 copy_title	Si pierdes este dispositivo o quitas la app
 copy_intro	Tu cuenta y tus contactos solo existen aquí. Nadie más los tiene, ni siquiera nosotros. Guarda una copia para poder recuperarlos.
 copy_google	Copia en tu copia de seguridad de Google
-copy_google_body	Vuelve sola cuando instalas Ghal Bol otra vez.
+copy_google_body	Vuelve sola cuando instalas GhalBol otra vez.
 copy_need	Qué necesitas
-copy_google_need	Tu contraseña de Ghal Bol, una cuenta de Google y un bloqueo de pantalla en este teléfono.
+copy_google_need	Tu contraseña de GhalBol, una cuenta de Google y un bloqueo de pantalla en este teléfono.
 copy_who	Quién podría acceder
-copy_google_who	Google guarda la copia, pero no puede abrirla. Google puede ver que usas Ghal Bol.
+copy_google_who	Google guarda la copia, pero no puede abrirla. Google puede ver que usas GhalBol.
 copy_know	Conviene saber
 copy_google_know	El teléfono hace la copia solo, como mucho cada pocas horas.
 copy_file	Un archivo que guardas tú
 copy_file_body	Lo guardas donde quieras, por ejemplo en un ordenador o una memoria USB.
-copy_file_need	El archivo y tu contraseña de Ghal Bol. También sirve en otro teléfono o en un ordenador.
+copy_file_need	El archivo y tu contraseña de GhalBol. También sirve en otro teléfono o en un ordenador.
 copy_file_who	Solo alguien que tenga el archivo y tu contraseña.
 copy_file_know	Las personas que añadas después no están en él. Guarda un archivo nuevo de vez en cuando.
 copy_messages	Incluir tus mensajes
@@ -421,7 +421,7 @@ copy_save_file	Guardar un archivo nuevo
 copy_settings_note	Cada copia solo se abre con la contraseña que tenías cuando se hizo.
 copy_explain	Leer qué hace cada una
 copy_welcome	Hola de nuevo
-copy_found	Encontramos tu cuenta en tu copia de seguridad de Google. Escribe tu contraseña de Ghal Bol para abrirla.
+copy_found	Encontramos tu cuenta en tu copia de seguridad de Google. Escribe tu contraseña de GhalBol para abrirla.
 copy_file_found	Este es el archivo de tu cuenta. Escribe la contraseña que tenías cuando lo guardaste.
 copy_open	Abrir mi cuenta
 copy_use_file	Usar el archivo de mi cuenta
@@ -436,7 +436,7 @@ old_send_body	Esta persona pide todos los mensajes de este chat. Primero asegúr
 old_sent	Mensajes antiguos enviados
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol está activo: puedes recibir mensajes y llamadas
+notify_on	GhalBol está activo: puedes recibir mensajes y llamadas
 
 # ——— First start ———
 first_start_note	Preparando la aplicación. Esto solo hace falta después de instalarla o actualizarla.
@@ -453,9 +453,9 @@ only_chat_line	Solo este chat está abierto. Para todo lo demás hace falta tu c
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Mensajes y llamadas con la pantalla apagada
-background_limited	Para ahorrar batería, tu teléfono puede detener Ghal Bol mientras la pantalla está apagada. Entonces los mensajes llegan tarde y puedes perder una llamada.\n\nEn la página siguiente, deja que Ghal Bol use la batería sin límites.
-background_maker	Tu teléfono sigue deteniendo Ghal Bol mientras la pantalla está apagada. Muchos teléfonos tienen un segundo ajuste para esto.\n\nBusca Ghal Bol en la página siguiente y permite que se inicie solo y funcione en segundo plano.
-background_free	Tu teléfono deja que Ghal Bol funcione con la pantalla apagada. Los mensajes y las llamadas pueden llegarte.
+background_limited	Para ahorrar batería, tu teléfono puede detener GhalBol mientras la pantalla está apagada. Entonces los mensajes llegan tarde y puedes perder una llamada.\n\nEn la página siguiente, deja que GhalBol use la batería sin límites.
+background_maker	Tu teléfono sigue deteniendo GhalBol mientras la pantalla está apagada. Muchos teléfonos tienen un segundo ajuste para esto.\n\nBusca GhalBol en la página siguiente y permite que se inicie solo y funcione en segundo plano.
+background_free	Tu teléfono deja que GhalBol funcione con la pantalla apagada. Los mensajes y las llamadas pueden llegarte.
 background_open	Abrir los ajustes del teléfono
 allow_title	Tu teléfono no permite esto
 allow_notices	Notificaciones

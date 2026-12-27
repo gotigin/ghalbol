@@ -54,7 +54,7 @@ key	Urufunguzo bwite
 key_body	Andika ijambobanga rya porogaramu hepfo, hanyuma werekane urufunguzo. Bikore gusa uri ahantu hiherereye.
 password	Hindura ijambobanga
 password_body	Andika ijambobanga ryawe ry'ubu, hanyuma irishya kabiri. Kopi za kera ziracyakoresha ijambobanga rya kera, bityo nyuma y'ibi ohereza kopi nshya.
-about	Ibyerekeye Ghal Bol
+about	Ibyerekeye GhalBol
 about_body	Porogaramu y'ubutumwa buhishe kuva ku wohereza kugeza ku wakira. Buri gikoresho kibika amateka yacyo y'ibiganiro.
 no_status	Nta miterere yashyizweho
 back	Subira inyuma
@@ -180,16 +180,16 @@ changing_password	Turimo guhindura ijambobanga…
 notify_new_message	Ubutumwa bushya
 notify_voice_message	Ubutumwa bw'ijwi
 notify_file	Dosiye
-notify_open_app	Fungura Ghal Bol
+notify_open_app	Fungura GhalBol
 notify_incoming_call	Uguhamagaye
 notify_calling	{name} arakuhamagara
-notify_calling_tap_desktop	{name} arakuhamagara — kanda witabe muri Ghal Bol
+notify_calling_tap_desktop	{name} arakuhamagara — kanda witabe muri GhalBol
 notify_unlock_to_receive	Andika ijambobanga kugira ngo wakire ubutumwa
-notify_boot_title	Ghal Bol irazimye — ntushobora kwakira ubutumwa cyangwa guhamagarwa
-notify_boot_body	Telefoni yawe yongeye gutangira, bityo Ghal Bol irahagarara. Kanda hano kugira ngo uyifungure. Kugeza ubikoze, ubutumwa bushya n'abaguhamagara ntibizakugeraho.
-notify_update_title	Ghal Bol yavuguruwe — yifungure kugira ngo ukomeze kwakira ubutumwa
-notify_update_body	Ivugurura ryafunze Ghal Bol. Kanda hano kugira ngo uyifungure. Kugeza ubikoze, ubutumwa bushya n'abaguhamagara ntibizakugeraho.
-biometric_prompt_title	Fungura Ghal Bol
+notify_boot_title	GhalBol irazimye — ntushobora kwakira ubutumwa cyangwa guhamagarwa
+notify_boot_body	Telefoni yawe yongeye gutangira, bityo GhalBol irahagarara. Kanda hano kugira ngo uyifungure. Kugeza ubikoze, ubutumwa bushya n'abaguhamagara ntibizakugeraho.
+notify_update_title	GhalBol yavuguruwe — yifungure kugira ngo ukomeze kwakira ubutumwa
+notify_update_body	Ivugurura ryafunze GhalBol. Kanda hano kugira ngo uyifungure. Kugeza ubikoze, ubutumwa bushya n'abaguhamagara ntibizakugeraho.
+biometric_prompt_title	Fungura GhalBol
 biometric_prompt_subtitle	Emeza ukoresheje igikumwe cyangwa isura
 biometric_use_password	Koresha ijambobanga
 
@@ -204,7 +204,7 @@ err_picture	Ifoto ntiyashoboye gusomwa.
 err_invite	Ubu butumire ntibwashoboye gusomwa.
 err_identity	Umwirondoro wawe ntiwashoboye gufungurwa cyangwa kubikwa.
 err_security	Igenzura ry'umutekano ryanze.
-err_network	Ntibyashobotse kugera ku muyoboro wa Ghal Bol.
+err_network	Ntibyashobotse kugera ku muyoboro wa GhalBol.
 err_message	Ubutumwa ntibwashoboye gutunganywa.
 err_storage	Ntibyashobotse gusoma cyangwa kwandika amakuru kuri iki gikoresho.
 err_other	Hari ikitagenze neza.
@@ -221,7 +221,7 @@ msg_key_other_identity	Uru rufunguzo bwite ni urw'undi mwirondoro.
 msg_biometric_not_available	Gufungura n'igikumwe cyangwa isura ntibiboneka.
 msg_biometric_enabled	Gufungura n'igikumwe cyangwa isura byemerewe. Ushobora gufungura uhereye kuri ecran y'umwirondoro.
 msg_identity_deleted	Umwirondoro wasibwe kuri iki gikoresho
-msg_not_a_copy	Iyo dosiye si konti ya Ghal Bol.
+msg_not_a_copy	Iyo dosiye si konti ya GhalBol.
 msg_reveal_key_warning	Umuntu wese ufite uru rufunguzo ashobora kugenzura uyu mwirondoro.
 msg_password_changed	Ijambobanga ryahinduwe. Ohereza kopi nshya. Kopi za kera ziracyakoresha ijambobanga rya kera.
 msg_enter_current_and_new	Andika ijambobanga ry'ubu n'irishya.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Urufunguzo rusange si rwo.
 msg_invalid_peer	Undi muntu ntiyemewe.
 msg_invalid_recipient	Uwakira ntiyemewe.
 msg_peer_is_self	Ntushobora kwivugisha; umwirondoro w'undi muntu ugomba gutandukana n'uwawe.
-msg_not_an_invite	Ubu si ubutumire bwa Ghal Bol.
+msg_not_an_invite	Ubu si ubutumire bwa GhalBol.
 msg_invite_too_long	Umurongo w'ubutumire ni muremure cyane.
 msg_not_unlocked	Porogaramu ntirafungurwa.
 msg_identity_not_unlocked	Umwirondoro ntarafungurwa.
@@ -326,10 +326,10 @@ msg_delivery_connected	Bihujwe: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Umugabane: {used} / {total} ({percent}%)
 msg_delivery_stored	Ubutumwa bwabitswe: {count}
-msg_alternate_path	Turimo gukoresha indi nzira yo kugera kuri Ghal Bol.
+msg_alternate_path	Turimo gukoresha indi nzira yo kugera kuri GhalBol.
 msg_no_network	Nta murandasi — ubutumwa burategereza kugeza igikoresho kibonye murandasi.
 msg_network_blocked_locally	Uyu muyoboro usa n'uwahagaritswe aho uri (kwinjira muri Wi‑Fi cyangwa DNS). Ubutumwa burategereza.
-msg_hosts_blocked	Seriveri za Ghal Bol zisa n'izahagaritswe kuri uyu muyoboro. Turagerageza indi nzira niba Tor iboneka.
+msg_hosts_blocked	Seriveri za GhalBol zisa n'izahagaritswe kuri uyu muyoboro. Turagerageza indi nzira niba Tor iboneka.
 msg_delivery_offline	Itangwa ntirikora — ubutumwa burategereje; undi muntu azabubona agasanduku nikaboneka.
 msg_delivery_offline_error	Itangwa ntirikora — ubutumwa burategereje. {error}
 msg_queued_until_online	Burategereje murandasi
@@ -365,7 +365,7 @@ copy	Koporora
 edit	Hindura
 edited	Byahinduwe
 not_signed	Ntiryasinywe
-not_signed_why	Ubu butumwa nta mukono bufite, bityo nyuma nta wushobora kwemeza uwabwanditse. Akenshi bivuze ko bwoherejwe buvuye muri verisiyo ishaje ya Ghal Bol.
+not_signed_why	Ubu butumwa nta mukono bufite, bityo nyuma nta wushobora kwemeza uwabwanditse. Akenshi bivuze ko bwoherejwe buvuye muri verisiyo ishaje ya GhalBol.
 pin	Pina
 unpin	Kuraho pini
 delete_for_me	Siba kuri njye
@@ -383,7 +383,7 @@ help	Ubufasha
 licences	Impushya za porogaramu zifunguye
 report	Tanga raporo
 report_body	Andikira {email} ibyabaye. Ushobora no guhagarika uyu muntu.
-problem_nav	Ghal Bol yagize ikibazo — ohereza raporo
+problem_nav	GhalBol yagize ikibazo — ohereza raporo
 problem_body	Raporo ivuga aho porogaramu yananiriwe. Nta butumwa, amazina cyangwa imfunguzo birimo.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Kugarura konti yawe
 copy_title	Nutakaza iki gikoresho cyangwa ugakuraho porogaramu
 copy_intro	Konti yawe n'abo muvugana biri hano gusa. Nta wundi ubifite, natwe ntabyo dufite. Bika kopi kugira ngo ushobore kubigarura.
 copy_google	Kopi iri mu bubiko bwawe bwa Google
-copy_google_body	Igaruka ubwayo iyo wongeye gushyiramo Ghal Bol.
+copy_google_body	Igaruka ubwayo iyo wongeye gushyiramo GhalBol.
 copy_need	Ibyo ukeneye
-copy_google_need	Ijambobanga ryawe rya Ghal Bol, konti ya Google, n'urufunguzo rwa ecran kuri iyi telefoni.
+copy_google_need	Ijambobanga ryawe rya GhalBol, konti ya Google, n'urufunguzo rwa ecran kuri iyi telefoni.
 copy_who	Uwashobora kuyigeraho
-copy_google_who	Google ibika kopi ariko ntishobora kuyifungura. Google ishobora kubona ko ukoresha Ghal Bol.
+copy_google_who	Google ibika kopi ariko ntishobora kuyifungura. Google ishobora kubona ko ukoresha GhalBol.
 copy_know	Ni byiza kumenya
 copy_google_know	Telefoni ikora kopi ubwayo, kenshi cyane rimwe mu masaha make.
 copy_file	Dosiye wibikira
 copy_file_body	Uyibika aho ushaka, urugero kuri mudasobwa cyangwa USB.
-copy_file_need	Dosiye n'ijambobanga ryawe rya Ghal Bol. Ikora no ku yindi telefoni cyangwa mudasobwa.
+copy_file_need	Dosiye n'ijambobanga ryawe rya GhalBol. Ikora no ku yindi telefoni cyangwa mudasobwa.
 copy_file_who	Ufite dosiye n'ijambobanga ryawe byombi gusa.
 copy_file_know	Abantu wongeraho nyuma ntibarimo. Ujye ubika dosiye nshya rimwe na rimwe.
 copy_messages	Shyiramo ubutumwa bwawe
@@ -421,7 +421,7 @@ copy_save_file	Bika dosiye nshya
 copy_settings_note	Buri kopi ifungurwa gusa n'ijambobanga wari ufite igihe yakorwaga.
 copy_explain	Soma icyo buri imwe ikora
 copy_welcome	Murakaza neza nanone
-copy_found	Twabonye konti yawe mu bubiko bwawe bwa Google. Andika ijambobanga rya Ghal Bol kugira ngo uyifungure.
+copy_found	Twabonye konti yawe mu bubiko bwawe bwa Google. Andika ijambobanga rya GhalBol kugira ngo uyifungure.
 copy_file_found	Iyi ni dosiye ya konti yawe. Andika ijambobanga wari ufite igihe wayibikaga.
 copy_open	Fungura konti yanjye
 copy_use_file	Koresha dosiye ya konti yanjye
@@ -436,7 +436,7 @@ old_send_body	Uyu muntu arasaba ubutumwa bwose bw'iki kiganiro. Banza wemeze ko 
 old_sent	Ubutumwa bwa kera bwoherejwe
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol irakora — ushobora kwakira ubutumwa n'amahamagara
+notify_on	GhalBol irakora — ushobora kwakira ubutumwa n'amahamagara
 
 # ——— First start ———
 first_start_note	Porogaramu iri gutegurwa. Ibi bikenerwa gusa nyuma yo kuyishyiramo cyangwa kuyivugurura.
@@ -453,9 +453,9 @@ only_chat_line	Iki kiganiro ni cyo cyonyine gifunguye. Ibindi byose bisaba ijamb
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Ubutumwa n'abahamagara igihe ecran izimye
-background_limited	Kugira ngo izigame bateri, telefoni yawe ishobora guhagarika Ghal Bol igihe ecran izimye. Icyo gihe ubutumwa buza butinze, kandi ushobora kubura uguhamagaye.\n\nKu rupapuro rukurikira, emerera Ghal Bol gukoresha bateri nta mupaka.
-background_maker	Telefoni yawe iracyahagarika Ghal Bol igihe ecran izimye. Telefoni nyinshi zifite irindi genamiterere rya kabiri kuri ibi.\n\nShaka Ghal Bol ku rupapuro rukurikira, uyemerere kwitangiza no gukora inyuma.
-background_free	Telefoni yawe ireka Ghal Bol igakora igihe ecran izimye. Ubutumwa n'abaguhamagara bishobora kukugeraho.
+background_limited	Kugira ngo izigame bateri, telefoni yawe ishobora guhagarika GhalBol igihe ecran izimye. Icyo gihe ubutumwa buza butinze, kandi ushobora kubura uguhamagaye.\n\nKu rupapuro rukurikira, emerera GhalBol gukoresha bateri nta mupaka.
+background_maker	Telefoni yawe iracyahagarika GhalBol igihe ecran izimye. Telefoni nyinshi zifite irindi genamiterere rya kabiri kuri ibi.\n\nShaka GhalBol ku rupapuro rukurikira, uyemerere kwitangiza no gukora inyuma.
+background_free	Telefoni yawe ireka GhalBol igakora igihe ecran izimye. Ubutumwa n'abaguhamagara bishobora kukugeraho.
 background_open	Fungura igenamiterere rya telefoni
 allow_title	Telefone yawe ntiyemera ibi
 allow_notices	Imenyesha

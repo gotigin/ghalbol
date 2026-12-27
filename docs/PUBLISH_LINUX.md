@@ -1,4 +1,4 @@
-# Publish Ghal Bol for Linux
+# Publish GhalBol for Linux
 
 State of the rules: 2026-12-27. All files are x86_64 and hold the same app.
 
@@ -39,7 +39,7 @@ Files built by hand run only on systems as new as the build machine, so publish 
 
 | Where | State |
 | --- | --- |
-| Flathub | **Not possible now.** [Its rules](https://docs.flathub.org/docs/for-app-authors/requirements) refuse new apps with code written with AI help, apart from mature projects. Ghal Bol's is. Do not submit it as something else |
+| Flathub | **Not possible now.** [Its rules](https://docs.flathub.org/docs/for-app-authors/requirements) refuse new apps with code written with AI help, apart from mature projects. GhalBol's is. Do not submit it as something else |
 | AUR (Arch) | **Ready, with the release.** `ghalbol-bin` installs the Arch file above. Gotigin has an account ([no new ones](https://linuxundich.de/en/arch-linux-aur-registration-closed/) since June 2026). See step 5 of the release |
 | Snap Store (Ubuntu's app centre) | **Possible later.** It would bring updates by themselves. Needs a snap package, a name that Canonical approves by hand, and its permission for camera and microphone ([an app that asked in October 2026](https://forum.snapcraft.io/t/auto-connect-request-capy-audio-record-camera-password-manager-service/53783) got it after 13 days). Not started |
 | Own package lists for apt and dnf | Possible later, for updates by themselves. Needs a signing key that must never be lost |

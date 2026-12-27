@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# Guards for local Ghal Bol dev servers — sourced by scripts/dev-servers.sh and
+# Guards for local GhalBol dev servers — sourced by scripts/dev-servers.sh and
 # ghalbol_coord/deploy/run_server.sh. Do not execute directly.
 #
 # Production uses 8765 (coord) and 8770 (delivery) behind nginx on its own server. A developer

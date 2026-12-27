@@ -1,6 +1,6 @@
-# Ghal Bol — product story
+# GhalBol — product story
 
-**Gotigin** is the trademark. **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** is the company. **Ghal Bol** is the communication brand. The product that ships is the **Ghal Bol messenger** (public name Ghal Bol, `com.ghalbol`).
+**Gotigin** is the trademark. **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** is the company. **GhalBol** is the communication brand. The product that ships is the **GhalBol messenger** (public name GhalBol, `com.ghalbol`).
 
 The name means communication. The product is for two people who want to talk without handing a phone number to a cloud archive.
 
@@ -13,9 +13,9 @@ The name means communication. The product is for two people who want to talk wit
 - Place a voice or video call. The call prefers a direct path and can use the coordination bridge when NAT requires it. The bridge does not decrypt media
 - Keep the transcript on this device. The other person’s device has its own copy
 - Unlock with the app password. On Android, optionally unlock with biometrics after the first password unlock
-- Reach Ghal Bol’s own coord and delivery servers. The app always tries those servers directly first. If the network looks like it is blocking Ghal Bol (and not merely offline), it can use Tor, including WebTunnel when that client is available
+- Reach GhalBol’s own coord and delivery servers. The app always tries those servers directly first. If the network looks like it is blocking GhalBol (and not merely offline), it can use Tor, including WebTunnel when that client is available
 
-Ghal Bol is free and runs on Ghal Bol-operated coordination and delivery. There is no paid plan, and none is planned ([why](PREMIUM_SERVICES.md)).
+GhalBol is free and runs on GhalBol-operated coordination and delivery. There is no paid plan, and none is planned ([why](PREMIUM_SERVICES.md)).
 
 Guest scans host. Mutual QR is not required.
 
@@ -25,7 +25,7 @@ Guest scans host. Mutual QR is not required.
 - Not a group chat, feed, or public profile
 - Not a cloud that keeps your chats. A copy goes only where you choose, your own Google backup or a file, encrypted ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)). Without one, uninstall removes everything; the messages of a chat can still come back from the other person, if they agree. We cannot restore a forgotten app password; your private key and its algorithm can set a new one
 - Not a paid service. There is nothing to buy or cancel
-- Not spelled **GhalBol**. That camel case is not a brand
+- One word, **GhalBol**, as in the stores. “Ghal Bol” only in a title
 
 ## Where it runs
 

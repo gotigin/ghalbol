@@ -1,4 +1,4 @@
-# Ghal Bol Connect v1 — native transport wire spec
+# GhalBol Connect v1 — native transport wire spec
 
 Status: **shipping** — the production native connect stack (mDNS + TCP + Noise + channel mux +
 coord bridge) for **voice/video calls**. **Text messaging** is out of scope here: it always goes

@@ -215,7 +215,7 @@
           var value = words[key] || pack[key];
           if (value) marked[i].textContent = value;
         }
-        if (words.boot_loading) mark.setAttribute('aria-label', 'Ghal Bol — ' + words.boot_loading);
+        if (words.boot_loading) mark.setAttribute('aria-label', 'GhalBol — ' + words.boot_loading);
         say(sayingKey, sayingN);
       })
       .catch(function () {}); // English stays

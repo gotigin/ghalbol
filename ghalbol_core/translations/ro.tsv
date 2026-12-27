@@ -50,7 +50,7 @@ key	Cheie privată
 key_body	Introdu mai jos parola aplicației, apoi afișează cheia. Fă asta doar într-un loc ferit de priviri.
 password	Schimbă parola
 password_body	Scrie parola actuală a aplicației, apoi de două ori parola nouă. Copiile de rezervă mai vechi folosesc tot parola veche, așa că exportă apoi o copie nouă.
-about	Despre Ghal Bol
+about	Despre GhalBol
 about_body	Mesagerie criptată end-to-end. Fiecare dispozitiv își păstrează propriul istoric.
 no_status	Niciun status setat
 back	Înapoi
@@ -166,16 +166,16 @@ changing_password	Se schimbă parola…
 notify_new_message	Mesaj nou
 notify_voice_message	Mesaj vocal
 notify_file	Fișier
-notify_open_app	Deschide Ghal Bol
+notify_open_app	Deschide GhalBol
 notify_incoming_call	Apel primit
 notify_calling	{name} te sună
-notify_calling_tap_desktop	{name} te sună — atinge pentru a răspunde în Ghal Bol
+notify_calling_tap_desktop	{name} te sună — atinge pentru a răspunde în GhalBol
 notify_unlock_to_receive	Introdu parola pentru a primi mesaje
-notify_boot_title	Ghal Bol este oprit — nu poți primi mesaje sau apeluri
-notify_boot_body	Telefonul s-a repornit, așa că Ghal Bol s-a oprit. Atinge aici pentru a-l deschide și debloca. Până atunci, mesajele și apelurile noi nu ajung la tine.
-notify_update_title	Ghal Bol a fost actualizat — deschide-l ca să primești în continuare mesaje
-notify_update_body	Actualizarea a închis Ghal Bol. Atinge aici pentru a-l deschide și debloca. Până atunci, mesajele și apelurile noi nu ajung la tine.
-biometric_prompt_title	Deblochează Ghal Bol
+notify_boot_title	GhalBol este oprit — nu poți primi mesaje sau apeluri
+notify_boot_body	Telefonul s-a repornit, așa că GhalBol s-a oprit. Atinge aici pentru a-l deschide și debloca. Până atunci, mesajele și apelurile noi nu ajung la tine.
+notify_update_title	GhalBol a fost actualizat — deschide-l ca să primești în continuare mesaje
+notify_update_body	Actualizarea a închis GhalBol. Atinge aici pentru a-l deschide și debloca. Până atunci, mesajele și apelurile noi nu ajung la tine.
+biometric_prompt_title	Deblochează GhalBol
 biometric_prompt_subtitle	Confirmă biometric
 biometric_use_password	Folosește parola
 err_camera	Camera nu a putut fi folosită.
@@ -188,7 +188,7 @@ err_picture	Imaginea nu a putut fi citită.
 err_invite	Această invitație nu a putut fi citită.
 err_identity	Identitatea ta nu a putut fi deschisă sau salvată.
 err_security	O verificare de securitate a eșuat.
-err_network	Rețeaua Ghal Bol nu poate fi accesată.
+err_network	Rețeaua GhalBol nu poate fi accesată.
 err_message	Mesajul nu a putut fi procesat.
 err_storage	Datele de pe acest dispozitiv nu au putut fi citite sau scrise.
 err_other	Ceva nu a mers bine.
@@ -203,7 +203,7 @@ msg_key_other_identity	Această cheie privată aparține altei identități.
 msg_biometric_not_available	Deblocarea biometrică nu este disponibilă.
 msg_biometric_enabled	Deblocarea biometrică este activată. Poți debloca din ecranul de identitate.
 msg_identity_deleted	Identitatea a fost ștearsă de pe acest dispozitiv
-msg_not_a_copy	Acel fișier nu este un cont Ghal Bol.
+msg_not_a_copy	Acel fișier nu este un cont GhalBol.
 msg_reveal_key_warning	Oricine are această cheie poate controla această identitate.
 msg_password_changed	Parola a fost schimbată. Exportă o copie de rezervă nouă. Copiile mai vechi folosesc tot parola veche.
 msg_enter_current_and_new	Introdu parola actuală și o parolă nouă.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Cheia publică nu este validă.
 msg_invalid_peer	Contact nevalid.
 msg_invalid_recipient	Destinatar nevalid.
 msg_peer_is_self	Nu te poți adăuga pe tine ca contact.
-msg_not_an_invite	Aceasta nu este o invitație Ghal Bol.
+msg_not_an_invite	Aceasta nu este o invitație GhalBol.
 msg_invite_too_long	Linkul de invitație este prea lung.
 msg_not_unlocked	Aplicația nu este deblocată.
 msg_identity_not_unlocked	Identitatea nu este deblocată.
@@ -308,10 +308,10 @@ msg_delivery_connected	Conectat: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Cotă: {used} / {total} ({percent}%)
 msg_delivery_stored	Mesaje stocate: {count}
-msg_alternate_path	Ghal Bol este accesat pe o cale alternativă.
+msg_alternate_path	GhalBol este accesat pe o cale alternativă.
 msg_no_network	Fără rețea — mesajele rămân în așteptare până când dispozitivul este online.
 msg_network_blocked_locally	Această rețea pare blocată local (autentificare Wi‑Fi sau DNS). Mesajele rămân în așteptare.
-msg_hosts_blocked	Serverele Ghal Bol par blocate în această rețea. Se încearcă o cale alternativă dacă Tor este disponibil.
+msg_hosts_blocked	Serverele GhalBol par blocate în această rețea. Se încearcă o cale alternativă dacă Tor este disponibil.
 msg_delivery_offline	Livrare offline — mesaj în așteptare; contactul îl va primi când căsuța va fi accesibilă.
 msg_delivery_offline_error	Livrare offline — mesaj în așteptare. {error}
 msg_queued_until_online	În așteptare până revii online
@@ -343,7 +343,7 @@ copy	Copiază
 edit	Editează
 edited	Editat
 not_signed	Fără semnătură
-not_signed_why	Acest mesaj nu are semnătură, așa că nimeni nu poate dovedi mai târziu cine l-a scris. De obicei înseamnă că a fost trimis dintr-o versiune mai veche de Ghal Bol.
+not_signed_why	Acest mesaj nu are semnătură, așa că nimeni nu poate dovedi mai târziu cine l-a scris. De obicei înseamnă că a fost trimis dintr-o versiune mai veche de GhalBol.
 pin	Fixează
 unpin	Anulează fixarea
 delete_for_me	Șterge pentru mine
@@ -361,7 +361,7 @@ help	Ajutor
 licences	Licențe open source
 report	Raportează
 report_body	Scrie la {email} ce s-a întâmplat. Poți și să blochezi această persoană.
-problem_nav	Ghal Bol a avut o problemă — trimite un raport
+problem_nav	GhalBol a avut o problemă — trimite un raport
 problem_body	Raportul spune unde a eșuat aplicația. Nu conține mesaje, nume sau chei.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Recuperarea contului
 copy_title	Dacă pierzi acest dispozitiv sau ștergi aplicația
 copy_intro	Contul și contactele tale există doar aici. Nimeni altcineva nu le are, nici măcar noi. Păstrează o copie, ca să le poți recupera.
 copy_google	Copie în backupul tău Google
-copy_google_body	Revine singură când instalezi din nou Ghal Bol.
+copy_google_body	Revine singură când instalezi din nou GhalBol.
 copy_need	De ce ai nevoie
-copy_google_need	Parola ta Ghal Bol, un cont Google și blocarea ecranului pe acest telefon.
+copy_google_need	Parola ta GhalBol, un cont Google și blocarea ecranului pe acest telefon.
 copy_who	Cine ar putea ajunge la ea
-copy_google_who	Google păstrează copia, dar nu o poate deschide. Google poate vedea că folosești Ghal Bol.
+copy_google_who	Google păstrează copia, dar nu o poate deschide. Google poate vedea că folosești GhalBol.
 copy_know	Bine de știut
 copy_google_know	Telefonul face copia singur, cel mult la câteva ore.
 copy_file	Un fișier pe care îl păstrezi
 copy_file_body	Îl salvezi unde vrei, de exemplu pe un calculator sau pe un stick USB.
-copy_file_need	Fișierul și parola ta Ghal Bol. Merge și pe alt telefon sau pe un calculator.
+copy_file_need	Fișierul și parola ta GhalBol. Merge și pe alt telefon sau pe un calculator.
 copy_file_who	Doar cineva care are și fișierul, și parola ta.
 copy_file_know	Persoanele adăugate mai târziu nu sunt în el. Salvează din când în când un fișier nou.
 copy_messages	Include mesajele tale
@@ -399,7 +399,7 @@ copy_save_file	Salvează un fișier nou
 copy_settings_note	Fiecare copie se deschide doar cu parola pe care o aveai când a fost făcută.
 copy_explain	Citește ce face fiecare
 copy_welcome	Bine ai revenit
-copy_found	Am găsit contul tău în backupul tău Google. Introdu parola Ghal Bol ca să îl deschizi.
+copy_found	Am găsit contul tău în backupul tău Google. Introdu parola GhalBol ca să îl deschizi.
 copy_file_found	Acesta este fișierul contului tău. Introdu parola pe care o aveai când l-ai salvat.
 copy_open	Deschide contul meu
 copy_use_file	Folosește fișierul contului meu
@@ -414,7 +414,7 @@ old_send_body	Această persoană cere toate mesajele acestei conversații. Mai �
 old_sent	Mesaje vechi trimise
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol este pornit — poți primi mesaje și apeluri
+notify_on	GhalBol este pornit — poți primi mesaje și apeluri
 
 # ——— First start ———
 first_start_note	Aplicația se pregătește. Acest lucru este necesar doar după instalare sau actualizare.
@@ -431,9 +431,9 @@ only_chat_line	Doar acest chat este deschis. Pentru orice altceva este nevoie de
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Mesaje și apeluri cu ecranul stins
-background_limited	Pentru a economisi bateria, telefonul poate opri Ghal Bol cât timp ecranul este stins. Atunci mesajele vin târziu și poți pierde un apel.\n\nPe pagina următoare, permite ca Ghal Bol să folosească bateria fără restricții.
-background_maker	Telefonul oprește în continuare Ghal Bol cât timp ecranul este stins. Multe telefoane au o a doua setare pentru asta.\n\nGăsește Ghal Bol pe pagina următoare și permite-i să pornească singur și să ruleze în fundal.
-background_free	Telefonul lasă Ghal Bol să funcționeze cu ecranul stins. Mesajele și apelurile pot ajunge la tine.
+background_limited	Pentru a economisi bateria, telefonul poate opri GhalBol cât timp ecranul este stins. Atunci mesajele vin târziu și poți pierde un apel.\n\nPe pagina următoare, permite ca GhalBol să folosească bateria fără restricții.
+background_maker	Telefonul oprește în continuare GhalBol cât timp ecranul este stins. Multe telefoane au o a doua setare pentru asta.\n\nGăsește GhalBol pe pagina următoare și permite-i să pornească singur și să ruleze în fundal.
+background_free	Telefonul lasă GhalBol să funcționeze cu ecranul stins. Mesajele și apelurile pot ajunge la tine.
 background_open	Deschide setările telefonului
 allow_title	Telefonul nu permite acest lucru
 allow_notices	Notificări

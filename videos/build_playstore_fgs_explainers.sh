@@ -20,7 +20,7 @@ render_slide() {
     -gravity North -font "$FONT_BOLD" -pointsize 54 -annotate +0+$((H * 22 / 100)) "$title" \
     \( -size 900x -background none -fill "$WHITE" -font "$FONT_REG" -pointsize 38 -gravity center -interline-spacing 8 "caption:$body" \) \
     -gravity North -geometry +0+$((H * 32 / 100)) -composite \
-    -fill "$MUTED" -font "$FONT_REG" -pointsize 28 -gravity North -annotate +0+$((H * 88 / 100)) "Ghal Bol · P2P · $step" \
+    -fill "$MUTED" -font "$FONT_REG" -pointsize 28 -gravity North -annotate +0+$((H * 88 / 100)) "GhalBol · P2P · $step" \
     "$out"
 }
 
@@ -50,26 +50,26 @@ slides_to_mp4() {
 }
 
 slides_to_mp4 camera FOREGROUND_SERVICE_CAMERA_PLAYSTORE_EXPLANATION.mp4 <<'SLIDES'
-Ghal Bol|Peer-to-peer encrypted messenger.\nVideo calls are a core feature of the app.
-Why the camera?|A video call only works if your contact can see you live.\nGhal Bol streams camera video directly to them—nothing is stored on our servers.
+GhalBol|Peer-to-peer encrypted messenger.\nVideo calls are a core feature of the app.
+Why the camera?|A video call only works if your contact can see you live.\nGhalBol streams camera video directly to them—nothing is stored on our servers.
 You stay in control|Camera turns on only when you tap Video during an active call.\nAndroid shows the camera privacy indicator while capture runs.
 Encrypted peer-to-peer|Frames are encoded and sent over your open P2P connection to the person you called.\nNo cloud upload. No third-party video hosting.
-Why a foreground service?|Calls run in Ghal Bol’s networking process so chat and media stay connected.\nFOREGROUND_SERVICE_CAMERA lets that process keep sending your video for the call.
+Why a foreground service?|Calls run in GhalBol’s networking process so chat and media stay connected.\nFOREGROUND_SERVICE_CAMERA lets that process keep sending your video for the call.
 When it stops|Camera capture ends when you turn video off, hang up, or sign out.\nIt is never used outside a call you started or accepted.
 SLIDES
 
 slides_to_mp4 microphone FOREGROUND_SERVICE_MICROPHONE_PLAYSTORE_EXPLANATION.mp4 <<'SLIDES'
-Ghal Bol|Peer-to-peer encrypted messenger.\nVoice calls are a core feature of the app.
+GhalBol|Peer-to-peer encrypted messenger.\nVoice calls are a core feature of the app.
 Why the microphone?|Voice calls need live audio from your mic, sent in real time to your contact.\nThis is direct P2P communication—not a server-side voice mailbox.
 You stay in control|The mic is used only after you start or accept a voice call.\nAndroid shows the microphone indicator while the call is active.
 Encrypted peer-to-peer|Audio is encoded and streamed over your open P2P connection.\nWe do not record calls or store them on a central server.
-Why a foreground service?|Calls run in Ghal Bol’s networking process alongside encrypted chat.\nFOREGROUND_SERVICE_MICROPHONE keeps capture reliable for the whole call.
+Why a foreground service?|Calls run in GhalBol’s networking process alongside encrypted chat.\nFOREGROUND_SERVICE_MICROPHONE keeps capture reliable for the whole call.
 When it stops|Microphone capture ends when you hang up or sign out.\nThere is no always-on listening outside active calls.
 SLIDES
 
 slides_to_mp4 remote_messaging FOREGROUND_SERVICE_REMOTE_MESSAGING_PLAYSTORE_EXPLANATION.mp4 <<'SLIDES'
-Ghal Bol|Peer-to-peer encrypted messenger.\nText chat works directly between your devices.
-Always-on when signed in|After you unlock, Ghal Bol keeps your P2P connection ready so peers can reach you.
+GhalBol|Peer-to-peer encrypted messenger.\nText chat works directly between your devices.
+Always-on when signed in|After you unlock, GhalBol keeps your P2P connection ready so peers can reach you.
 Visible notification|A low-priority notification says “Listening for messages” so you know networking is active.
 Receive texts in the background|Inbound messages and delivery signals arrive even when the chat screen is not open.
 SLIDES

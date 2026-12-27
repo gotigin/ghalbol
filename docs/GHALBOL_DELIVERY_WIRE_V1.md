@@ -1,4 +1,4 @@
-# Ghal Bol delivery wire — v1
+# GhalBol delivery wire — v1
 
 Canonical WebSocket + HTTP contract for [`ghalbol_delivery`](../ghalbol_delivery/).
 

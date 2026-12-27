@@ -1,7 +1,7 @@
 {
   "name": "ghalbol-website",
   "private": true,
-  "description": "ghalbol.com \u2014 Firebase Analytics client for the static Ghal Bol site",
+  "description": "ghalbol.com \u2014 Firebase Analytics client for the static GhalBol site",
   "scripts": {
     "build:firebase": "esbuild client/firebase-init.js --bundle --format=iife --outfile=static/js/firebase-init.js --minify",
     "build": "npm run build:firebase"

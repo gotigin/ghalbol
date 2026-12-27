@@ -86,7 +86,7 @@ mod imp {
         }
         let channel_class = env.find_class(jni_str!("android/app/NotificationChannel"))?;
         let id = env.new_string(CHANNEL)?;
-        let name = env.new_string("Ghal Bol")?;
+        let name = env.new_string("GhalBol")?;
         let channel = env.new_object(
             &channel_class,
             jni_sig!("(Ljava/lang/String;Ljava/lang/CharSequence;I)V"),
@@ -1640,7 +1640,7 @@ pub fn notify_unlock_needed() {
     }
     if imp::post(
         imp::UNLOCK_ID,
-        "Ghal Bol",
+        "GhalBol",
         &crate::i18n::tc("notify_unlock_to_receive"),
         imp::Look::Reminder,
     )

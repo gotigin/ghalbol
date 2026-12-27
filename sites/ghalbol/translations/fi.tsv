@@ -14,14 +14,14 @@ data_deletion	Tietojen poisto
 cancellation	Peruutus
 about	Tietoa
 back_home	Takaisin etusivulle
-home_title	Ghal Bol — salattu viestiohjelma
+home_title	GhalBol — salattu viestiohjelma
 hero_title	Salattu keskustelu, joka on sinun.
 hero_lede	1:1-teksti sekä ääni- ja videopuhelut — ei puhelinnumeroa; avaimet ja litteroinnit laitteellasi.
 cta_see	Katso viestiohjelma
 cta_play	Hae Playsta
-hero_alt	Ghal Bol: reaaliaikainen, yksityinen, viestit ja puhelut suoraan laitteiden välillä
+hero_alt	GhalBol: reaaliaikainen, yksityinen, viestit ja puhelut suoraan laitteiden välillä
 product_eyebrow	Tuote
-product_title	Ghal Bol -viestiohjelma
+product_title	GhalBol -viestiohjelma
 feat_e2e_title	Päästä päähän -keskustelu
 feat_e2e_body	Viestit sinetöidään laitteellasi. Toimituslaatikko säilyttää vain läpinäkymätöntä salatekstiä, kunnes vastaanottaja vahvistaa.
 feat_call_title	Ääni- ja videopuhelut
@@ -30,31 +30,31 @@ feat_id_title	Laitteen oma henkilöllisyys
 feat_id_body	Jokainen asennus luo paikallisen salaushenkilöllisyyden. Kutsu QR:llä tai linkillä — ei puhelinnumeroa eikä sosiaalista kirjautumista.
 cta_google_play	Google Play
 cta_linux_dl	Linux-lataus
-invite_eyebrow	Ghal Bol · Kutsut
+invite_eyebrow	GhalBol · Kutsut
 invite_band_title	Skannaa kerran. Yhdistä kun olet verkossa.
-invite_step1	Jaa linkkisi https://ghalbol.com/connect/… tai QR kutsusta Ghal Bolissa.
-invite_step2	Toinen avaa sen Ghal Bolissa (tai asentaa ensin Playsta tai Linuxista).
+invite_step1	Jaa linkkisi https://ghalbol.com/connect/… tai QR kutsusta GhalBolissa.
+invite_step2	Toinen avaa sen GhalBolissa (tai asentaa ensin Playsta tai Linuxista).
 invite_step3	Kun molemmat ovat tavoitettavissa, keskustelu ja puhelut yhdistyvät.
-plat_eyebrow	Ghal Bol · Alustat
+plat_eyebrow	GhalBol · Alustat
 plat_title	Tänään Android ja Linux
 plat_android	Android
-plat_android_body	Asenna Ghal Bol Playsta. Vahvistetut App Links avaavat kutsut suoraan sovellukseen kun se on mahdollista.
+plat_android_body	Asenna GhalBol Playsta. Vahvistetut App Links avaavat kutsut suoraan sovellukseen kun se on mahdollista.
 cta_open_play	Avaa Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Pura julkaisuarkisto, sitten ./install.sh (käyttäjää kohti) tai ./run.sh kokeillaksesi paikallaan.
 names_eyebrow	Nimet
 names_title	Tavaramerkki, yhtiö, tuotemerkki
-names_body	Gotigin on tavaramerkki (Siellä missä teknologia kohtaa löytämisen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on yhtiö. Ghal Bol on viestintätuotteiden tuotemerkki; tämä sivusto on ghalbol.com. Viestiohjelma on se, mikä julkaistaan tänään. Pakettien nimet ja verkkotunnus pysyvät ghalbol — yksi sana. Erillistä camel case -merkkiä ei ole.
+names_body	Gotigin on tavaramerkki (Siellä missä teknologia kohtaa löytämisen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on yhtiö. GhalBol on viestintätuotteiden tuotemerkki; tämä sivusto on ghalbol.com. Viestiohjelma on se, mikä julkaistaan tänään. Pakettien nimet ja verkkotunnus pysyvät ghalbol — yksi sana. Erillistä camel case -merkkiä ei ole.
 linux_eyebrow	Työpöytä
-linux_title	Ghal Bol Linuxille
+linux_title	GhalBol Linuxille
 linux_lead	x86_64-tuotantopaketti. Pura arkisto ja aja sitten ./install.sh (käyttäjää kohti, hakemistoon ~/.local) tai ./run.sh kokeillaksesi paikallaan.
 linux_download	Lataa Linux-paketti
 invite_kicker	Kutsu
-invite_h1	Liity Ghal Boliin
+invite_h1	Liity GhalBoliin
 invite_embedded_title	Avattu toisen sovelluksen sisällä (esim. WhatsApp)
-invite_embedded_body	Tämä sisäinen selain ei voi avata Ghal Bolia. Napauta valikkoa ja avaa tämä sivu Chromessa, tai kopioi sovelluslinkki ja liitä se kohtaan Ghal Bol → Liity.
-invite_hint	Napauta alta Avaa Ghal Bolissa. Jos mitään ei tapahdu, kopioi sovelluslinkki ja liitä se Ghal Boliin (Liity).
-invite_open	Avaa Ghal Bolissa
+invite_embedded_body	Tämä sisäinen selain ei voi avata GhalBolia. Napauta valikkoa ja avaa tämä sivu Chromessa, tai kopioi sovelluslinkki ja liitä se kohtaan GhalBol → Liity.
+invite_hint	Napauta alta Avaa GhalBolissa. Jos mitään ei tapahdu, kopioi sovelluslinkki ja liitä se GhalBoliin (Liity).
+invite_open	Avaa GhalBolissa
 copy_web	Kopioi verkkolinkki
 copy_app	Kopioi sovelluslinkki
 invite_install	Asenna sovellus
@@ -63,7 +63,7 @@ copy_done	{label} kopioitu
 copy_prompt	Kopioi tämä {label}
 label_web	Verkkolinkki
 label_app	Sovelluslinkki
-notfound_title	Sivua ei löydy — Ghal Bol
+notfound_title	Sivua ei löydy — GhalBol
 notfound_h1	Sivua ei löydy
 notfound_body	Tässä osoitteessa ei ole mitään. Kutsulinkki näyttää tältä: ghalbol.com/connect/… — tarkista, että se kopioitiin kokonaan.
 lang_search_placeholder	Hae {n} kielestä…

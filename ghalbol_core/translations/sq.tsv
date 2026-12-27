@@ -54,7 +54,7 @@ key	Çelësi privat
 key_body	Shkruaj fjalëkalimin e aplikacionit më poshtë, pastaj shfaq çelësin. Bëje këtë vetëm në një vend privat.
 password	Ndrysho fjalëkalimin
 password_body	Shkruaj fjalëkalimin aktual të aplikacionit, pastaj fjalëkalimin e ri dy herë. Kopjet rezervë më të vjetra mbajnë fjalëkalimin e vjetër, prandaj eksporto një kopje të re pas kësaj.
-about	Rreth Ghal Bol
+about	Rreth GhalBol
 about_body	Aplikacion mesazhesh me enkriptim nga skaji në skaj. Çdo pajisje mban historikun e vet të bisedave.
 no_status	Pa status
 back	Prapa
@@ -180,16 +180,16 @@ changing_password	Po ndryshohet fjalëkalimi…
 notify_new_message	Mesazh i ri
 notify_voice_message	Mesazh zanor
 notify_file	Skedar
-notify_open_app	Hap Ghal Bol
+notify_open_app	Hap GhalBol
 notify_incoming_call	Thirrje hyrëse
 notify_calling	{name} po të telefonon
-notify_calling_tap_desktop	{name} po të telefonon — prek për t'u përgjigjur në Ghal Bol
+notify_calling_tap_desktop	{name} po të telefonon — prek për t'u përgjigjur në GhalBol
 notify_unlock_to_receive	Shkruaj fjalëkalimin për të marrë mesazhe
-notify_boot_title	Ghal Bol është i fikur — nuk mund të marrësh mesazhe ose thirrje
-notify_boot_body	Telefoni u rinis, ndaj Ghal Bol u ndal. Prek këtu për ta hapur dhe zhbllokuar. Derisa ta bësh, mesazhet dhe thirrjet e reja nuk do të të arrijnë.
-notify_update_title	Ghal Bol u përditësua — hape për të vazhduar të marrësh mesazhe
-notify_update_body	Përditësimi e mbylli Ghal Bol. Prek këtu për ta hapur dhe zhbllokuar. Derisa ta bësh, mesazhet dhe thirrjet e reja nuk do të të arrijnë.
-biometric_prompt_title	Zhblloko Ghal Bol
+notify_boot_title	GhalBol është i fikur — nuk mund të marrësh mesazhe ose thirrje
+notify_boot_body	Telefoni u rinis, ndaj GhalBol u ndal. Prek këtu për ta hapur dhe zhbllokuar. Derisa ta bësh, mesazhet dhe thirrjet e reja nuk do të të arrijnë.
+notify_update_title	GhalBol u përditësua — hape për të vazhduar të marrësh mesazhe
+notify_update_body	Përditësimi e mbylli GhalBol. Prek këtu për ta hapur dhe zhbllokuar. Derisa ta bësh, mesazhet dhe thirrjet e reja nuk do të të arrijnë.
+biometric_prompt_title	Zhblloko GhalBol
 biometric_prompt_subtitle	Konfirmo me biometrikë
 biometric_use_password	Përdor fjalëkalimin
 
@@ -204,7 +204,7 @@ err_picture	Fotoja nuk mund të lexohej.
 err_invite	Kjo ftesë nuk mund të lexohej.
 err_identity	Identiteti yt nuk mund të hapej ose ruhej.
 err_security	Një kontroll sigurie dështoi.
-err_network	Nuk u arrit rrjeti i Ghal Bol.
+err_network	Nuk u arrit rrjeti i GhalBol.
 err_message	Mesazhi nuk mund të përpunohej.
 err_storage	Të dhënat në këtë pajisje nuk mund të lexoheshin ose shkruheshin.
 err_other	Diçka shkoi keq.
@@ -221,7 +221,7 @@ msg_key_other_identity	Ky çelës privat i përket një identiteti tjetër.
 msg_biometric_not_available	Zhbllokimi biometrik nuk është i disponueshëm.
 msg_biometric_enabled	Zhbllokimi biometrik u aktivizua. Mund të zhbllokosh nga ekrani i identitetit.
 msg_identity_deleted	Identiteti u fshi nga kjo pajisje
-msg_not_a_copy	Ai skedar nuk është llogari Ghal Bol.
+msg_not_a_copy	Ai skedar nuk është llogari GhalBol.
 msg_reveal_key_warning	Kushdo që ka këtë çelës mund ta kontrollojë këtë identitet.
 msg_password_changed	Fjalëkalimi u ndryshua. Eksporto një kopje rezervë të re. Kopjet më të vjetra mbajnë fjalëkalimin e vjetër.
 msg_enter_current_and_new	Shkruaj fjalëkalimin aktual dhe një fjalëkalim të ri.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Çelësi publik nuk është i vlefshëm.
 msg_invalid_peer	Kontakt i pavlefshëm.
 msg_invalid_recipient	Marrës i pavlefshëm.
 msg_peer_is_self	Nuk mund të përdorësh identitetin tënd si kontakt.
-msg_not_an_invite	Kjo nuk është ftesë e Ghal Bol.
+msg_not_an_invite	Kjo nuk është ftesë e GhalBol.
 msg_invite_too_long	Lidhja e ftesës është shumë e gjatë.
 msg_not_unlocked	Aplikacioni nuk është zhbllokuar.
 msg_identity_not_unlocked	Identiteti nuk është zhbllokuar.
@@ -326,10 +326,10 @@ msg_delivery_connected	I lidhur: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kuota: {used} / {total} ({percent}%)
 msg_delivery_stored	Mesazhe të ruajtura: {count}
-msg_alternate_path	Po përdoret një rrugë alternative për të arritur Ghal Bol.
+msg_alternate_path	Po përdoret një rrugë alternative për të arritur GhalBol.
 msg_no_network	Pa rrjet — mesazhet mbeten në radhë derisa pajisja të lidhet.
 msg_network_blocked_locally	Ky rrjet duket i bllokuar lokalisht (hyrje në Wi‑Fi ose DNS). Mesazhet mbeten në radhë.
-msg_hosts_blocked	Serverët e Ghal Bol duken të bllokuar në këtë rrjet. Po provohet një rrugë alternative nëse Tor është i disponueshëm.
+msg_hosts_blocked	Serverët e GhalBol duken të bllokuar në këtë rrjet. Po provohet një rrugë alternative nëse Tor është i disponueshëm.
 msg_delivery_offline	Dorëzimi jashtë linje — mesazhi u vu në radhë; kontakti do ta marrë kur kutia të jetë e arritshme.
 msg_delivery_offline_error	Dorëzimi jashtë linje — mesazhi u vu në radhë. {error}
 msg_queued_until_online	Në radhë derisa të lidhet
@@ -365,7 +365,7 @@ copy	Kopjo
 edit	Ndrysho
 edited	E ndryshuar
 not_signed	Pa nënshkrim
-not_signed_why	Ky mesazh nuk ka nënshkrim, ndaj askush nuk mund të vërtetojë më vonë kush e shkroi. Zakonisht do të thotë se u dërgua nga një version më i vjetër i Ghal Bol.
+not_signed_why	Ky mesazh nuk ka nënshkrim, ndaj askush nuk mund të vërtetojë më vonë kush e shkroi. Zakonisht do të thotë se u dërgua nga një version më i vjetër i GhalBol.
 pin	Fikso
 unpin	Hiq fiksimin
 delete_for_me	Fshi për mua
@@ -383,7 +383,7 @@ help	Ndihmë
 licences	Licencat me kod të hapur
 report	Raporto
 report_body	Shkruaj te {email} çfarë ndodhi. Mund ta bllokosh edhe këtë person.
-problem_nav	Ghal Bol pati një problem — dërgo një raport
+problem_nav	GhalBol pati një problem — dërgo një raport
 problem_body	Raporti tregon ku dështoi aplikacioni. Nuk përmban mesazhe, emra apo çelësa.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Rimarrja e llogarisë suaj
 copy_title	Nëse humbni këtë pajisje ose hiqni aplikacionin
 copy_intro	Llogaria dhe kontaktet tuaja janë vetëm këtu. Askush tjetër nuk i ka, as ne. Mbani një kopje që t'i merrni dot përsëri.
 copy_google	Kopje në kopjen tuaj rezervë të Google
-copy_google_body	Kthehet vetë kur instaloni përsëri Ghal Bol.
+copy_google_body	Kthehet vetë kur instaloni përsëri GhalBol.
 copy_need	Çfarë ju duhet
-copy_google_need	Fjalëkalimi juaj i Ghal Bol, një llogari Google dhe kyçje ekrani në këtë telefon.
+copy_google_need	Fjalëkalimi juaj i GhalBol, një llogari Google dhe kyçje ekrani në këtë telefon.
 copy_who	Kush mund ta marrë
-copy_google_who	Google e ruan kopjen, por nuk e hap dot. Google sheh që përdorni Ghal Bol.
+copy_google_who	Google e ruan kopjen, por nuk e hap dot. Google sheh që përdorni GhalBol.
 copy_know	Mirë ta dini
 copy_google_know	Telefoni e bën kopjen vetë, e shumta çdo pak orë.
 copy_file	Një skedar që e mbani ju
 copy_file_body	E ruani ku të doni, për shembull në një kompjuter ose në një USB.
-copy_file_need	Skedari dhe fjalëkalimi juaj i Ghal Bol. Funksionon edhe në një telefon tjetër ose kompjuter.
+copy_file_need	Skedari dhe fjalëkalimi juaj i GhalBol. Funksionon edhe në një telefon tjetër ose kompjuter.
 copy_file_who	Vetëm dikush që ka edhe skedarin, edhe fjalëkalimin tuaj.
 copy_file_know	Njerëzit që shtoni më vonë nuk janë në të. Ruani herë pas here një skedar të ri.
 copy_messages	Përfshi mesazhet tuaja
@@ -421,7 +421,7 @@ copy_save_file	Ruaj një skedar të ri
 copy_settings_note	Çdo kopje hapet vetëm me fjalëkalimin që kishit kur u bë.
 copy_explain	Lexo çfarë bën secila
 copy_welcome	Mirë se u kthyet
-copy_found	E gjetëm llogarinë tuaj në kopjen tuaj rezervë të Google. Shkruani fjalëkalimin e Ghal Bol për ta hapur.
+copy_found	E gjetëm llogarinë tuaj në kopjen tuaj rezervë të Google. Shkruani fjalëkalimin e GhalBol për ta hapur.
 copy_file_found	Ky është skedari i llogarisë suaj. Shkruani fjalëkalimin që kishit kur e ruajtët.
 copy_open	Hap llogarinë time
 copy_use_file	Përdor skedarin e llogarisë sime
@@ -436,7 +436,7 @@ old_send_body	Ky person kërkon të gjitha mesazhet e kësaj bisede. Së pari si
 old_sent	Mesazhet e vjetra u dërguan
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol është i ndezur — mund të marrësh mesazhe dhe thirrje
+notify_on	GhalBol është i ndezur — mund të marrësh mesazhe dhe thirrje
 
 # ——— First start ———
 first_start_note	Aplikacioni po përgatitet. Kjo nevojitet vetëm pas instalimit ose përditësimit.
@@ -453,9 +453,9 @@ only_chat_line	Vetëm kjo bisedë është e hapur. Për gjithçka tjetër duhet 
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Mesazhe dhe thirrje me ekran të fikur
-background_limited	Për të kursyer baterinë, telefoni mund ta ndalë Ghal Bol ndërsa ekrani është i fikur. Atëherë mesazhet vijnë me vonesë dhe mund të humbësh një thirrje.\n\nNë faqen tjetër, lejo që Ghal Bol ta përdorë baterinë pa kufizime.
-background_maker	Telefoni ende e ndal Ghal Bol ndërsa ekrani është i fikur. Shumë telefona kanë një cilësim të dytë për këtë.\n\nGjej Ghal Bol në faqen tjetër dhe lejoje të nisë vetë dhe të punojë në sfond.
-background_free	Telefoni e lë Ghal Bol të punojë me ekran të fikur. Mesazhet dhe thirrjet mund të të arrijnë.
+background_limited	Për të kursyer baterinë, telefoni mund ta ndalë GhalBol ndërsa ekrani është i fikur. Atëherë mesazhet vijnë me vonesë dhe mund të humbësh një thirrje.\n\nNë faqen tjetër, lejo që GhalBol ta përdorë baterinë pa kufizime.
+background_maker	Telefoni ende e ndal GhalBol ndërsa ekrani është i fikur. Shumë telefona kanë një cilësim të dytë për këtë.\n\nGjej GhalBol në faqen tjetër dhe lejoje të nisë vetë dhe të punojë në sfond.
+background_free	Telefoni e lë GhalBol të punojë me ekran të fikur. Mesazhet dhe thirrjet mund të të arrijnë.
 background_open	Hap cilësimet e telefonit
 allow_title	Telefoni juaj nuk e lejon këtë
 allow_notices	Njoftimet

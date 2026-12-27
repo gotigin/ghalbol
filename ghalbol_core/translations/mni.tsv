@@ -54,7 +54,7 @@ key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ
 key_body	ꯃꯈꯥꯗ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯀꯤ ꯎꯠꯎ꯫ ꯃꯁꯤ ꯑꯇꯣꯞꯄ ꯃꯤ ꯂꯩꯇꯕ ꯃꯐꯃꯗꯈꯛ ꯇꯧ꯫
 password	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯎ
 password_body	ꯍꯧꯖꯤꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯅꯤꯔꯛ ꯏꯕꯤꯌꯨ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯑꯔꯤꯕ ꯄꯥꯁꯋꯥꯔꯗꯃꯛ ꯃꯊꯧ ꯇꯥꯔꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯃꯁꯤꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯅꯧꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ꯫
-about	Ghal Bol ꯒꯤ ꯃꯔꯃꯗ
+about	GhalBol ꯒꯤ ꯃꯔꯃꯗ
 about_body	ꯑꯦꯟꯗ-ꯇꯨ-ꯑꯦꯟꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯃꯦꯁꯦꯟꯖꯔ꯫ ꯗꯤꯚꯥꯏꯁ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯃꯁꯥꯒꯤ ꯆꯦꯠꯀꯤ ꯔꯦꯀꯣꯔꯗ ꯃꯁꯥꯅ ꯊꯝꯃꯤ꯫
 no_status	ꯁ꯭ꯇꯦꯇꯁ ꯂꯩꯇꯦ
 back	ꯍꯟꯖꯤꯜꯂꯨ
@@ -180,16 +180,16 @@ changing_password	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯤ…
 notify_new_message	ꯑꯅꯧꯕ ꯃꯦꯁꯦꯖ
 notify_voice_message	ꯚꯣꯏꯁ ꯃꯦꯁꯦꯖ
 notify_file	ꯐꯥꯏꯜ
-notify_open_app	Ghal Bol ꯍꯥꯡꯗꯣꯛꯎ
+notify_open_app	GhalBol ꯍꯥꯡꯗꯣꯛꯎ
 notify_incoming_call	ꯂꯥꯛꯂꯤꯕ ꯀꯣꯜ
 notify_calling	{name} ꯅ ꯀꯣꯜ ꯇꯧꯔꯤ
-notify_calling_tap_desktop	{name} ꯅ ꯀꯣꯜ ꯇꯧꯔꯤ — Ghal Bol ꯗ ꯄꯥꯎꯈꯨꯝ ꯄꯤꯅꯕ ꯅꯝꯃꯨ
+notify_calling_tap_desktop	{name} ꯅ ꯀꯣꯜ ꯇꯧꯔꯤ — GhalBol ꯗ ꯄꯥꯎꯈꯨꯝ ꯄꯤꯅꯕ ꯅꯝꯃꯨ
 notify_unlock_to_receive	ꯃꯦꯁꯦꯖ ꯐꯪꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ
-notify_boot_title	Ghal Bol ꯂꯦꯞꯂꯦ — ꯅꯍꯥꯛꯅ ꯃꯦꯁꯦꯖ ꯅꯠꯇ꯭ꯔꯒ ꯀꯣꯜ ꯐꯪꯕ ꯉꯃꯗꯦ
-notify_boot_body	ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯧꯔꯀꯈꯤꯕꯅ Ghal Bol ꯂꯦꯞꯂꯦ꯫ ꯃꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯃꯐꯝ ꯑꯁꯤꯗ ꯅꯝꯃꯨ꯫ ꯅꯍꯥꯛꯅ ꯍꯥꯡꯗꯣꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯑꯅꯧꯕ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯔꯣꯏ꯫
-notify_update_title	Ghal Bol ꯑꯞꯗꯦꯠ ꯇꯧꯔꯦ — ꯃꯦꯁꯦꯖ ꯐꯪꯂꯛꯅꯕ ꯍꯥꯡꯗꯣꯛꯎ
-notify_update_body	ꯑꯞꯗꯦꯠꯅ Ghal Bol ꯊꯤꯡꯖꯤꯜꯂꯦ꯫ ꯃꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯃꯐꯝ ꯑꯁꯤꯗ ꯅꯝꯃꯨ꯫ ꯅꯍꯥꯛꯅ ꯍꯥꯡꯗꯣꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯑꯅꯧꯕ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯔꯣꯏ꯫
-biometric_prompt_title	Ghal Bol ꯍꯥꯡꯗꯣꯛꯎ
+notify_boot_title	GhalBol ꯂꯦꯞꯂꯦ — ꯅꯍꯥꯛꯅ ꯃꯦꯁꯦꯖ ꯅꯠꯇ꯭ꯔꯒ ꯀꯣꯜ ꯐꯪꯕ ꯉꯃꯗꯦ
+notify_boot_body	ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯧꯔꯀꯈꯤꯕꯅ GhalBol ꯂꯦꯞꯂꯦ꯫ ꯃꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯃꯐꯝ ꯑꯁꯤꯗ ꯅꯝꯃꯨ꯫ ꯅꯍꯥꯛꯅ ꯍꯥꯡꯗꯣꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯑꯅꯧꯕ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯔꯣꯏ꯫
+notify_update_title	GhalBol ꯑꯞꯗꯦꯠ ꯇꯧꯔꯦ — ꯃꯦꯁꯦꯖ ꯐꯪꯂꯛꯅꯕ ꯍꯥꯡꯗꯣꯛꯎ
+notify_update_body	ꯑꯞꯗꯦꯠꯅ GhalBol ꯊꯤꯡꯖꯤꯜꯂꯦ꯫ ꯃꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯃꯐꯝ ꯑꯁꯤꯗ ꯅꯝꯃꯨ꯫ ꯅꯍꯥꯛꯅ ꯍꯥꯡꯗꯣꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯑꯅꯧꯕ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯔꯣꯏ꯫
+biometric_prompt_title	GhalBol ꯍꯥꯡꯗꯣꯛꯎ
 biometric_prompt_subtitle	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛꯅ ꯁꯣꯏꯗꯅ ꯇꯧ
 biometric_use_password	ꯄꯥꯁꯋꯥꯔꯗ ꯁꯤꯖꯤꯟꯅꯎ
 
@@ -204,7 +204,7 @@ err_picture	ꯃꯃꯤ ꯄꯥꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_invite	ꯏꯅꯚꯥꯏꯠ ꯑꯁꯤ ꯄꯥꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_identity	ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_security	ꯉꯥꯀꯁꯦꯟꯕꯒꯤ ꯆꯦꯛ ꯑꯃ ꯃꯥꯌ ꯄꯥꯛꯈꯤꯗꯦ꯫
-err_network	Ghal Bol ꯅꯦꯠꯋꯥꯔꯛꯇ ꯌꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_network	GhalBol ꯅꯦꯠꯋꯥꯔꯛꯇ ꯌꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_message	ꯃꯦꯁꯦꯖ ꯑꯁꯤ ꯄ꯭ꯔꯣꯁꯦꯁ ꯇꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_storage	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯗꯦꯇꯥ ꯄꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯏꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_other	ꯑꯔꯥꯟꯕ ꯑꯃ ꯊꯣꯛꯂꯦ꯫
@@ -221,7 +221,7 @@ msg_key_other_identity	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯁꯤ ꯑꯇꯣꯞꯄ
 msg_biometric_not_available	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯐꯪꯗꯦ꯫
 msg_biometric_enabled	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯆꯂꯨ ꯇꯧꯔꯦ꯫ ꯅꯍꯥꯛꯅ ꯃꯁꯛꯀꯤ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗꯒꯤ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯒꯅꯤ꯫
 msg_identity_deleted	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯂꯦ
-msg_not_a_copy	ꯐꯥꯏꯜ ꯑꯗꯨ Ghal Bol ꯑꯦꯀꯥꯎꯟꯠ ꯅꯠꯇꯦ꯫
+msg_not_a_copy	ꯐꯥꯏꯜ ꯑꯗꯨ GhalBol ꯑꯦꯀꯥꯎꯟꯠ ꯅꯠꯇꯦ꯫
 msg_reveal_key_warning	ꯀꯤ ꯑꯁꯤ ꯂꯩꯕ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯃꯁꯛ ꯑꯁꯤ ꯀꯟꯠꯔꯣꯜ ꯇꯧꯕ ꯌꯥꯏ꯫
 msg_password_changed	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯦ꯫ ꯑꯅꯧꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯑꯔꯤꯕ ꯄꯥꯁꯋꯥꯔꯗꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
 msg_enter_current_and_new	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
@@ -308,7 +308,7 @@ msg_public_key_invalid	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯆꯨꯃꯗꯦ꯫
 msg_invalid_peer	ꯀꯟꯇꯦꯛ ꯆꯨꯃꯗꯦ꯫
 msg_invalid_recipient	ꯐꯪꯒꯗꯕ ꯃꯤ ꯆꯨꯃꯗꯦ꯫
 msg_peer_is_self	ꯅꯍꯥꯛ ꯏꯁꯥꯒ ꯀꯅꯦꯛꯇ ꯇꯧꯕ ꯌꯥꯗꯦ — ꯑꯇꯣꯞꯄ ꯃꯁꯛ ꯃꯊꯧ ꯇꯥꯏ꯫
-msg_not_an_invite	ꯃꯁꯤ Ghal Bol ꯏꯅꯚꯥꯏꯠ ꯅꯠꯇꯦ꯫
+msg_not_an_invite	ꯃꯁꯤ GhalBol ꯏꯅꯚꯥꯏꯠ ꯅꯠꯇꯦ꯫
 msg_invite_too_long	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯌꯥꯝꯅ ꯁꯥꯡꯏ꯫
 msg_not_unlocked	ꯑꯦꯞ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯍꯥꯡꯗꯣꯛꯇ꯭ꯔꯤ꯫
 msg_identity_not_unlocked	ꯃꯁꯛ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯍꯥꯡꯗꯣꯛꯇ꯭ꯔꯤ꯫
@@ -326,10 +326,10 @@ msg_delivery_connected	ꯀꯅꯦꯛꯇ: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	ꯃꯐꯝ: {used} / {total} ({percent}%)
 msg_delivery_stored	ꯊꯝꯂꯤꯕ ꯃꯦꯁꯦꯖ: {count}
-msg_alternate_path	Ghal Bol ꯗ ꯌꯧꯅꯕ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
+msg_alternate_path	GhalBol ꯗ ꯌꯧꯅꯕ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
 msg_no_network	ꯅꯦꯠꯋꯥꯔꯛ ꯂꯩꯇꯦ — ꯗꯤꯚꯥꯏꯁ ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ꯫
 msg_network_blocked_locally	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤ ꯃꯐꯝ ꯑꯁꯤꯗꯃꯛ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ (Wi‑Fi ꯂꯣꯒꯏꯟ ꯅꯠꯇ꯭ꯔꯒ DNS)꯫ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ꯫
-msg_hosts_blocked	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤꯗ Ghal Bol ꯍꯣꯁ꯭ꯠꯁꯤꯡ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ꯫ Tor ꯂꯩꯔꯕꯗꯤ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯍꯣꯠꯅꯒꯅꯤ꯫
+msg_hosts_blocked	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤꯗ GhalBol ꯍꯣꯁ꯭ꯠꯁꯤꯡ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ꯫ Tor ꯂꯩꯔꯕꯗꯤ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯍꯣꯠꯅꯒꯅꯤ꯫
 msg_delivery_offline	ꯗꯦꯂꯤꯚꯔꯤ ꯑꯣꯐꯂꯥꯏꯟ — ꯃꯦꯁꯦꯖ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯦ; ꯃꯦꯂꯕꯣꯛꯁꯇ ꯌꯧꯕ ꯌꯥꯔꯀꯄꯥ ꯃꯇꯃꯗ ꯑꯇꯣꯞꯄ ꯃꯤꯅ ꯐꯪꯒꯅꯤ꯫
 msg_delivery_offline_error	ꯗꯦꯂꯤꯚꯔꯤ ꯑꯣꯐꯂꯥꯏꯟ — ꯃꯦꯁꯦꯖ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯦ꯫ {error}
 msg_queued_until_online	ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯤ
@@ -365,7 +365,7 @@ copy	ꯀꯣꯄꯤ ꯇꯧ
 edit	ꯁꯦꯝꯗꯣꯛꯎ
 edited	ꯁꯦꯝꯗꯣꯛꯂꯦ
 not_signed	ꯈꯨꯠꯌꯦꯛ ꯄꯤꯗꯕ
-not_signed_why	ꯃꯦꯁꯦꯖ ꯑꯁꯤꯗ ꯈꯨꯠꯌꯦꯛ ꯌꯥꯎꯗꯦ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯃꯁꯤ ꯀꯅꯥꯅ ꯏꯈꯤꯕꯅꯣ ꯍꯥꯏꯕ ꯃꯇꯨꯡꯗ ꯀꯅꯥꯒꯨꯝꯕꯅ ꯎꯠꯄ ꯉꯝꯂꯣꯏ꯫ ꯑꯌꯥꯝꯕ ꯃꯇꯝꯗ ꯃꯁꯤ Ghal Bol ꯒꯤ ꯑꯔꯤꯕ ꯚꯔꯖꯟꯗꯒꯤ ꯊꯥꯔꯛꯄꯅꯤ꯫
+not_signed_why	ꯃꯦꯁꯦꯖ ꯑꯁꯤꯗ ꯈꯨꯠꯌꯦꯛ ꯌꯥꯎꯗꯦ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯃꯁꯤ ꯀꯅꯥꯅ ꯏꯈꯤꯕꯅꯣ ꯍꯥꯏꯕ ꯃꯇꯨꯡꯗ ꯀꯅꯥꯒꯨꯝꯕꯅ ꯎꯠꯄ ꯉꯝꯂꯣꯏ꯫ ꯑꯌꯥꯝꯕ ꯃꯇꯝꯗ ꯃꯁꯤ GhalBol ꯒꯤ ꯑꯔꯤꯕ ꯚꯔꯖꯟꯗꯒꯤ ꯊꯥꯔꯛꯄꯅꯤ꯫
 pin	ꯄꯤꯟ ꯇꯧ
 unpin	ꯄꯤꯟ ꯂꯧꯊꯣꯛꯎ
 delete_for_me	ꯑꯩꯒꯤꯗꯃꯛ ꯃꯨꯠꯊꯠꯎ
@@ -383,7 +383,7 @@ help	ꯃꯇꯦꯡ
 licences	ꯑꯣꯄꯟ ꯁꯣꯔꯁ ꯂꯥꯏꯁꯦꯟꯁ
 report	ꯔꯤꯄꯣꯔꯠ ꯇꯧ
 report_body	ꯀꯔꯤ ꯊꯣꯛꯈꯤꯕꯒꯦ {email} ꯗ ꯏꯕꯤꯌꯨ꯫ ꯃꯤ ꯑꯁꯤ ꯕ꯭ꯂꯣꯛꯁꯨ ꯇꯧꯕ ꯌꯥꯏ꯫
-problem_nav	Ghal Bol ꯗ ꯑꯋꯥꯕ ꯊꯣꯛꯈꯤ — ꯔꯤꯄꯣꯔꯠ ꯊꯥꯎ
+problem_nav	GhalBol ꯗ ꯑꯋꯥꯕ ꯊꯣꯛꯈꯤ — ꯔꯤꯄꯣꯔꯠ ꯊꯥꯎ
 problem_body	ꯑꯦꯞ ꯑꯁꯤ ꯀꯗꯥꯏꯗ ꯁꯣꯏꯈꯤꯕꯒꯦ ꯔꯤꯄꯣꯔꯠꯅ ꯍꯥꯏ꯫ ꯃꯁꯤꯗ ꯃꯦꯁꯦꯖ, ꯃꯃꯤꯡ ꯅꯠꯇ꯭ꯔꯒ ꯀꯤ ꯌꯥꯎꯗꯦ꯫
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃꯨꯛ ꯐꯪꯕ
 copy_title	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯃꯥꯡꯂꯕꯗꯤ ꯅꯠꯇ꯭ꯔꯒ ꯑꯦꯞ ꯂꯧꯊꯣꯛꯂꯕꯗꯤ
 copy_intro	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯁꯤꯡ ꯃꯐꯝ ꯑꯁꯤꯗꯈꯛꯇ ꯂꯩ꯫ ꯑꯇꯣꯞꯄ ꯀꯅꯥꯗꯁꯨ ꯂꯩꯇꯦ, ꯑꯩꯈꯣꯏꯗꯁꯨ ꯂꯩꯇꯦ꯫ ꯑꯃꯨꯛ ꯐꯪꯅꯕ ꯀꯣꯄꯤ ꯑꯃ ꯊꯝꯕꯤꯌꯨ꯫
 copy_google	ꯅꯍꯥꯛꯀꯤ Google ꯕꯦꯛꯑꯞꯇ ꯀꯣꯄꯤ
-copy_google_body	Ghal Bol ꯑꯃꯨꯛ ꯏꯟꯁ꯭ꯇꯣꯜ ꯇꯧꯔꯕꯗ ꯃꯁꯥꯅ ꯍꯜꯂꯛꯏ꯫
+copy_google_body	GhalBol ꯑꯃꯨꯛ ꯏꯟꯁ꯭ꯇꯣꯜ ꯇꯧꯔꯕꯗ ꯃꯁꯥꯅ ꯍꯜꯂꯛꯏ꯫
 copy_need	ꯅꯍꯥꯛꯅ ꯃꯊꯧ ꯇꯥꯕ
-copy_google_need	ꯅꯍꯥꯛꯀꯤ Ghal Bol ꯄꯥꯁꯋꯥꯔꯗ, Google ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃ, ꯑꯃꯁꯨꯡ ꯐꯣꯟ ꯑꯁꯤꯗ ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯂꯣꯛ꯫
+copy_google_need	ꯅꯍꯥꯛꯀꯤ GhalBol ꯄꯥꯁꯋꯥꯔꯗ, Google ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃ, ꯑꯃꯁꯨꯡ ꯐꯣꯟ ꯑꯁꯤꯗ ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯂꯣꯛ꯫
 copy_who	ꯃꯁꯤ ꯀꯅꯥꯅ ꯐꯪꯕ ꯌꯥꯕꯒꯦ
-copy_google_who	Google ꯅ ꯀꯣꯄꯤ ꯊꯝꯃꯤ, ꯑꯗꯨꯕꯨ ꯍꯥꯡꯗꯣꯛꯄ ꯉꯝꯗꯦ꯫ ꯅꯍꯥꯛꯅ Ghal Bol ꯁꯤꯖꯤꯟꯅꯔꯤꯕ Google ꯅ ꯎꯕ ꯌꯥꯏ꯫
+copy_google_who	Google ꯅ ꯀꯣꯄꯤ ꯊꯝꯃꯤ, ꯑꯗꯨꯕꯨ ꯍꯥꯡꯗꯣꯛꯄ ꯉꯝꯗꯦ꯫ ꯅꯍꯥꯛꯅ GhalBol ꯁꯤꯖꯤꯟꯅꯔꯤꯕ Google ꯅ ꯎꯕ ꯌꯥꯏ꯫
 copy_know	ꯈꯪꯕ ꯐꯩ
 copy_google_know	ꯐꯣꯟꯅ ꯀꯣꯄꯤ ꯃꯁꯥꯅ ꯁꯦꯝꯃꯤ, ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯌꯥꯝꯂꯕꯗ ꯄꯨꯡ ꯈꯔꯗ ꯑꯃꯨꯛ꯫
 copy_file	ꯅꯍꯥꯛꯅ ꯊꯝꯕ ꯐꯥꯏꯜ ꯑꯃ
 copy_file_body	ꯅꯍꯥꯛꯅ ꯄꯥꯝꯕ ꯃꯐꯝꯗ ꯁꯦꯚ ꯇꯧ, ꯈꯨꯗꯝ ꯑꯣꯏꯅ ꯀꯝꯞꯌꯨꯇꯔ ꯅꯠꯇ꯭ꯔꯒ USB ꯗ꯫
-copy_file_need	ꯐꯥꯏꯜ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ Ghal Bol ꯄꯥꯁꯋꯥꯔꯗ꯫ ꯃꯁꯤ ꯑꯇꯣꯞꯄ ꯐꯣꯟ ꯅꯠꯇ꯭ꯔꯒ ꯀꯝꯞꯌꯨꯇꯔꯗꯁꯨ ꯊꯕꯛ ꯇꯧꯏ꯫
+copy_file_need	ꯐꯥꯏꯜ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ GhalBol ꯄꯥꯁꯋꯥꯔꯗ꯫ ꯃꯁꯤ ꯑꯇꯣꯞꯄ ꯐꯣꯟ ꯅꯠꯇ꯭ꯔꯒ ꯀꯝꯞꯌꯨꯇꯔꯗꯁꯨ ꯊꯕꯛ ꯇꯧꯏ꯫
 copy_file_who	ꯐꯥꯏꯜ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯅꯤꯃꯛ ꯂꯩꯕ ꯃꯤꯈꯛꯇꯅ꯫
 copy_file_know	ꯃꯇꯨꯡꯗ ꯍꯥꯞꯆꯤꯟꯕ ꯃꯤꯁꯤꯡ ꯃꯁꯤꯗ ꯌꯥꯎꯗꯦ꯫ ꯃꯇꯝ ꯃꯇꯝꯒꯤ ꯑꯅꯧꯕ ꯐꯥꯏꯜ ꯁꯦꯚ ꯇꯧ꯫
 copy_messages	ꯅꯍꯥꯛꯀꯤ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯌꯥꯎꯍꯟꯂꯨ
@@ -421,7 +421,7 @@ copy_save_file	ꯑꯅꯧꯕ ꯐꯥꯏꯜ ꯁꯦꯚ ꯇꯧ
 copy_settings_note	ꯀꯣꯄꯤ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯁꯤ ꯁꯦꯝꯕ ꯃꯇꯝꯗ ꯂꯩꯔꯝꯕ ꯄꯥꯁꯋꯥꯔꯗꯈꯛꯇꯅ ꯍꯥꯡꯉꯤ꯫
 copy_explain	ꯑꯃꯃꯝꯅ ꯀꯔꯤ ꯇꯧꯕꯒꯦ ꯄꯥꯕꯤꯌꯨ
 copy_welcome	ꯑꯃꯨꯛ ꯇꯔꯥꯝꯅ ꯑꯣꯛꯆꯔꯤ
-copy_found	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯅꯍꯥꯛꯀꯤ Google ꯕꯦꯛꯑꯞꯇ ꯐꯪꯂꯦ꯫ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ Ghal Bol ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
+copy_found	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯅꯍꯥꯛꯀꯤ Google ꯕꯦꯛꯑꯞꯇ ꯐꯪꯂꯦ꯫ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ GhalBol ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
 copy_file_found	ꯃꯁꯤ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯐꯥꯏꯜꯅꯤ꯫ ꯃꯁꯤ ꯁꯦꯚ ꯇꯧꯕ ꯃꯇꯝꯗ ꯂꯩꯔꯝꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
 copy_open	ꯑꯩꯒꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯍꯥꯡꯗꯣꯛꯎ
 copy_use_file	ꯑꯩꯒꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯐꯥꯏꯜ ꯁꯤꯖꯤꯟꯅꯧ
@@ -436,7 +436,7 @@ old_send_body	ꯃꯤ ꯑꯁꯤꯅ ꯆꯦꯠ ꯑꯁꯤꯒꯤ ꯃꯦꯁꯦꯖ ꯄ�
 old_sent	ꯑꯔꯤꯕ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯊꯥꯈ꯭ꯔꯦ
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol ꯆꯠꯂꯤ — ꯅꯍꯥꯛꯅ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯐꯪꯕ ꯌꯥꯏ
+notify_on	GhalBol ꯆꯠꯂꯤ — ꯅꯍꯥꯛꯅ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯐꯪꯕ ꯌꯥꯏ
 
 # ——— First start ———
 first_start_note	ꯑꯦꯞ ꯁꯦꯝ ꯁꯥꯔꯤ꯫ ꯃꯁꯤ ꯏꯟꯁꯇꯣꯜ ꯅꯠꯇ꯭ꯔꯒ ꯑꯞꯗꯦꯠ ꯇꯧꯔꯕ ꯃꯇꯨꯡꯗ ꯈꯛꯇ ꯃꯊꯧ ꯇꯥꯏ꯫
@@ -453,9 +453,9 @@ only_chat_line	ꯆꯦꯠ ꯑꯁꯤꯈꯛꯇ ꯍꯥꯡꯏ꯫ ꯑꯇꯩ ꯄꯨꯝ�
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜ
-background_limited	ꯕꯦꯇꯔꯤ ꯀꯅꯕꯒꯤꯗꯃꯛ, ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ Ghal Bol ꯂꯦꯞꯍꯟꯕ ꯌꯥꯏ꯫ ꯃꯇꯃ ꯑꯗꯨꯗ ꯃꯦꯁꯦꯖ ꯊꯦꯡꯅ ꯌꯧꯏ, ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯊꯦꯡꯊꯕ ꯌꯥꯏ꯫\n\nꯃꯊꯪꯒꯤ ꯂꯃꯥꯏꯗ Ghal Bol ꯕꯨ ꯉꯝꯈꯩ ꯌꯥꯎꯗꯅ ꯕꯦꯇꯔꯤ ꯁꯤꯖꯤꯟꯅꯍꯟꯕꯤꯌꯨ꯫
-background_maker	ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ ꯍꯧꯖꯤꯛꯁꯨ Ghal Bol ꯂꯦꯞꯍꯜꯂꯤ꯫ ꯐꯣꯟ ꯀꯌꯥꯗ ꯃꯁꯤꯒꯤꯗꯃꯛ ꯑꯅꯤꯁꯨꯕ ꯁꯦꯝꯐꯝ ꯑꯃ ꯂꯩ꯫\n\nꯃꯊꯪꯒꯤ ꯂꯃꯥꯏꯗ Ghal Bol ꯊꯤꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯃꯁꯥꯅ ꯍꯧꯕ ꯑꯃꯁꯨꯡ ꯃꯅꯨꯡꯗ ꯆꯠꯄ ꯌꯥꯍꯟꯕꯤꯌꯨ꯫
-background_free	ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗꯁꯨ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ Ghal Bol ꯆꯠꯍꯜꯂꯤ꯫ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯕ ꯌꯥꯏ꯫
+background_limited	ꯕꯦꯇꯔꯤ ꯀꯅꯕꯒꯤꯗꯃꯛ, ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ GhalBol ꯂꯦꯞꯍꯟꯕ ꯌꯥꯏ꯫ ꯃꯇꯃ ꯑꯗꯨꯗ ꯃꯦꯁꯦꯖ ꯊꯦꯡꯅ ꯌꯧꯏ, ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯊꯦꯡꯊꯕ ꯌꯥꯏ꯫\n\nꯃꯊꯪꯒꯤ ꯂꯃꯥꯏꯗ GhalBol ꯕꯨ ꯉꯝꯈꯩ ꯌꯥꯎꯗꯅ ꯕꯦꯇꯔꯤ ꯁꯤꯖꯤꯟꯅꯍꯟꯕꯤꯌꯨ꯫
+background_maker	ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ ꯍꯧꯖꯤꯛꯁꯨ GhalBol ꯂꯦꯞꯍꯜꯂꯤ꯫ ꯐꯣꯟ ꯀꯌꯥꯗ ꯃꯁꯤꯒꯤꯗꯃꯛ ꯑꯅꯤꯁꯨꯕ ꯁꯦꯝꯐꯝ ꯑꯃ ꯂꯩ꯫\n\nꯃꯊꯪꯒꯤ ꯂꯃꯥꯏꯗ GhalBol ꯊꯤꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯃꯁꯥꯅ ꯍꯧꯕ ꯑꯃꯁꯨꯡ ꯃꯅꯨꯡꯗ ꯆꯠꯄ ꯌꯥꯍꯟꯕꯤꯌꯨ꯫
+background_free	ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯃꯨꯠꯂꯕ ꯃꯇꯃꯗꯁꯨ ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ GhalBol ꯆꯠꯍꯜꯂꯤ꯫ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯕ ꯌꯥꯏ꯫
 background_open	ꯐꯣꯟꯒꯤ ꯁꯦꯝꯐꯝ ꯍꯥꯡꯗꯣꯛꯎ
 allow_title	ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟꯅ ꯃꯁꯤ ꯌꯥꯍꯟꯗꯦ
 allow_notices	ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯟ

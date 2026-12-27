@@ -1,4 +1,4 @@
-# Play Data safety — Ghal Bol
+# Play Data safety — GhalBol
 
 Paste guidance for Play Console. The public policy is https://ghalbol.com/privacy ([`PRIVACY_POLICY.md`](PRIVACY_POLICY.md)).
 

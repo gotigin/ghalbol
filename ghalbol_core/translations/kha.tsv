@@ -54,7 +54,7 @@ key	Ka kunji shimet
 key_body	Thoh ka ktien rieh app harum, nangta pyni ia ka kunji. Leh kane tang ha ka jaka ba marwei.
 password	Kylla ktien rieh
 password_body	Thoh ka ktien rieh app kaba mynta, nangta ka ktien rieh thymmai arsien. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh barim, te pynmih ia ka jingpynneh thymmai hadien kane.
-about	Shaphang Ghal Bol
+about	Shaphang GhalBol
 about_body	Ka jingiakren ba la pynrieh na u nongphah haduh u nongioh. Man la ka tiar ka buh ia ki jingthoh jong ka hi.
 no_status	Ym don status
 back	Phai
@@ -180,16 +180,16 @@ changing_password	Dang kylla ia ka ktien rieh…
 notify_new_message	Jingthoh thymmai
 notify_voice_message	Jingthoh sur
 notify_file	File
-notify_open_app	Plie Ghal Bol
+notify_open_app	Plie GhalBol
 notify_incoming_call	Khot ba wan
 notify_calling	{name} u dang khot
-notify_calling_tap_desktop	{name} u dang khot — nion ban jubab ha Ghal Bol
+notify_calling_tap_desktop	{name} u dang khot — nion ban jubab ha GhalBol
 notify_unlock_to_receive	Thoh ka ktien rieh jong phi ban ioh ia ki jingthoh
-notify_boot_title	Ghal Bol ka iap — phi ym lah ban ioh jingthoh ne khot
-notify_boot_body	Ka phone jong phi ka la sdang biang, te Ghal Bol ka la ieng. Nion hangne ban plie ia ka. Haduh ba phi leh kumta, ki jingthoh bad ki khot thymmai kin ym poi sha phi.
-notify_update_title	Ghal Bol ka la pynthymmai — plie ia ka ban bteng ioh jingthoh
-notify_update_body	Ka jingpynthymmai ka la khang ia Ghal Bol. Nion hangne ban plie ia ka. Haduh ba phi leh kumta, ki jingthoh bad ki khot thymmai kin ym poi sha phi.
-biometric_prompt_title	Plie ia Ghal Bol
+notify_boot_title	GhalBol ka iap — phi ym lah ban ioh jingthoh ne khot
+notify_boot_body	Ka phone jong phi ka la sdang biang, te GhalBol ka la ieng. Nion hangne ban plie ia ka. Haduh ba phi leh kumta, ki jingthoh bad ki khot thymmai kin ym poi sha phi.
+notify_update_title	GhalBol ka la pynthymmai — plie ia ka ban bteng ioh jingthoh
+notify_update_body	Ka jingpynthymmai ka la khang ia GhalBol. Nion hangne ban plie ia ka. Haduh ba phi leh kumta, ki jingthoh bad ki khot thymmai kin ym poi sha phi.
+biometric_prompt_title	Plie ia GhalBol
 biometric_prompt_subtitle	Pynshisha da ka shaphlang
 biometric_use_password	Pyndonkam ka ktien rieh
 
@@ -204,7 +204,7 @@ err_picture	Ym lah ban pule ia ka dur.
 err_invite	Ym lah ban pule ia kane ka jingkhot.
 err_identity	Ym lah ban plie ne pynsah ia ka jingithuh jong phi.
 err_security	Ka jingpeit shaphang ka jingshngain ka la kyllon.
-err_network	Ym lah ban poi sha ka network Ghal Bol.
+err_network	Ym lah ban poi sha ka network GhalBol.
 err_message	Ym lah ban pyntreikam ia ka jingthoh.
 err_storage	Ym lah ban pule ne thoh ia ki data ha kane ka tiar.
 err_other	Don kaei kaei ba la bakla.
@@ -221,7 +221,7 @@ msg_key_other_identity	Kane ka kunji shimet ka long jong kawei pat ka jingithuh.
 msg_biometric_not_available	Ka jingplie da ka shaphlang kam don.
 msg_biometric_enabled	La pynlong ia ka jingplie da ka shaphlang. Phi lah ban plie na ka jaka jingithuh.
 msg_identity_deleted	La pyndam ia ka jingithuh na kane ka tiar
-msg_not_a_copy	Kata ka file ka dei wat ka account Ghal Bol.
+msg_not_a_copy	Kata ka file ka dei wat ka account GhalBol.
 msg_reveal_key_warning	Uno uno uba don ia kane ka kunji u lah ban synshar ia kane ka jingithuh.
 msg_password_changed	La kylla ia ka ktien rieh. Pynmih ia ka jingpynneh thymmai. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh barim.
 msg_enter_current_and_new	Thoh ka ktien rieh kaba mynta bad ka ktien rieh thymmai.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Ka kunji paidbah kam biang.
 msg_invalid_peer	Kane ka kontak kam biang.
 msg_invalid_recipient	U nongioh um biang.
 msg_peer_is_self	Phi ym lah ban pyndap ia lade — donkam ka jingithuh kawei pat.
-msg_not_an_invite	Kane kam long ka jingkhot Ghal Bol.
+msg_not_an_invite	Kane kam long ka jingkhot GhalBol.
 msg_invite_too_long	Ka link jingkhot ka jrong palat.
 msg_not_unlocked	Ym pat plie.
 msg_identity_not_unlocked	Ka jingithuh ka ym pat plie.
@@ -326,10 +326,10 @@ msg_delivery_connected	La iasoh: {connected}
 msg_delivery_url	Address: {url}
 msg_delivery_quota	Ka jaka: {used} / {total} ({percent}%)
 msg_delivery_stored	Ki jingthoh ba la buh: {count}
-msg_alternate_path	Dang pyndonkam kawei pat ka lynti ban poi sha Ghal Bol.
+msg_alternate_path	Dang pyndonkam kawei pat ka lynti ban poi sha GhalBol.
 msg_no_network	Ym don network — ki jingthoh kin ap haduh ba ka tiar ka iasoh.
 msg_network_blocked_locally	Kane ka network ka paw kum ba la khang hangne (login Wi‑Fi ne DNS). Ki jingthoh kin ap.
-msg_hosts_blocked	Ki server Ghal Bol ki paw kum ba la khang ha kane ka network. Dang pruh kawei pat ka lynti lada Tor ka don.
+msg_hosts_blocked	Ki server GhalBol ki paw kum ba la khang ha kane ka network. Dang pruh kawei pat ka lynti lada Tor ka don.
 msg_delivery_offline	Ka jingpynpoi kam iasoh — ka jingthoh ka ap; u briew un ioh ia ka haba ka mailbox ka lah ban poi.
 msg_delivery_offline_error	Ka jingpynpoi kam iasoh — ka jingthoh ka ap. {error}
 msg_queued_until_online	Ka ap haduh ba ka iasoh
@@ -365,7 +365,7 @@ copy	Kopi
 edit	Pynkylla
 edited	La pynkylla
 not_signed	Khlem soi
-not_signed_why	Kane ka message ka khlem soi, kumta hadien ym don uba lah ban pynshisha uno u la thoh. Bunsien ka mut ba la phah na ka version barim jong ka Ghal Bol.
+not_signed_why	Kane ka message ka khlem soi, kumta hadien ym don uba lah ban pynshisha uno u la thoh. Bunsien ka mut ba la phah na ka version barim jong ka GhalBol.
 pin	Pin
 unpin	Weng ia ka pin
 delete_for_me	Pyndam na ka bynta nga
@@ -383,7 +383,7 @@ help	Jingiarap
 licences	Ki license open source
 report	Ujor
 report_body	Thoh sha {email} aiu ka la jia. Phi lah ruh ban pynkhang ia une u briew.
-problem_nav	Ghal Bol ka la ioh jingeh — phah ia ka report
+problem_nav	GhalBol ka la ioh jingeh — phah ia ka report
 problem_body	Ka report ka ong haei ka app ka la bakla. Ym don jingthoh, kyrteng ne kunji hapoh.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Ban ioh biang ia ka account jong phi
 copy_title	Lada phi pynduh ia kane ka tiar ne weng ia ka app
 copy_intro	Ka account bad ki kontak jong phi ki don hangne hi. Ym don kiwei ki ba don, wat ma ngi ruh. Buh shi copy khnang ba phin lah ban ioh biang.
 copy_google	Copy ha ka Google backup jong phi
-copy_google_body	Ka wan phai hi haba phi install biang ia ka Ghal Bol.
+copy_google_body	Ka wan phai hi haba phi install biang ia ka GhalBol.
 copy_need	Kaei kaba phi donkam
-copy_google_need	Ka ktien rieh Ghal Bol jong phi, ka account Google, bad ka screen lock ha kane ka phone.
+copy_google_need	Ka ktien rieh GhalBol jong phi, ka account Google, bad ka screen lock ha kane ka phone.
 copy_who	Mano ba lah ban ioh ia ka
-copy_google_who	Google ka buh ia ka copy hynrei kam lah ban plie. Google ka lah ban iohi ba phi pyndonkam ia ka Ghal Bol.
+copy_google_who	Google ka buh ia ka copy hynrei kam lah ban plie. Google ka lah ban iohi ba phi pyndonkam ia ka GhalBol.
 copy_know	Ka bha ban tip
 copy_google_know	Ka phone ka shna ia ka copy hi, haduh shisien ha katto katne ki kynta.
 copy_file	Ka file kaba phi buh
 copy_file_body	Buh ha kano kano ka jaka kaba phi mon, kum ha ka computer ne USB.
-copy_file_need	Ka file bad ka ktien rieh Ghal Bol jong phi. Ka treikam ruh ha kawei pat ka phone ne computer.
+copy_file_need	Ka file bad ka ktien rieh GhalBol jong phi. Ka treikam ruh ha kawei pat ka phone ne computer.
 copy_file_who	Tang uba don baroh ar ka file bad ka ktien rieh jong phi.
 copy_file_know	Ki briew kiba phi bsut hadien kim don hapoh. Buh ka file thymmai teng teng.
 copy_messages	Kynthup ia ki message jong phi
@@ -421,7 +421,7 @@ copy_save_file	Buh ka file thymmai
 copy_settings_note	Man ka copy ka plie tang da ka ktien rieh kaba phi don haba la shna ia ka.
 copy_explain	Pule kaei kaba kawei pa kawei ka leh
 copy_welcome	Khublei ba phi wan phai
-copy_found	Ngi la shem ia ka account jong phi ha ka Google backup jong phi. Thoh ka ktien rieh Ghal Bol ban plie ia ka.
+copy_found	Ngi la shem ia ka account jong phi ha ka Google backup jong phi. Thoh ka ktien rieh GhalBol ban plie ia ka.
 copy_file_found	Kane ka dei ka file account jong phi. Thoh ka ktien rieh kaba phi don haba phi buh ia ka.
 copy_open	Plie ia ka account jong nga
 copy_use_file	Pyndonkam ia ka file account jong nga
@@ -436,7 +436,7 @@ old_send_body	Une u briew u pan ia baroh ki message jong kane ka chat. Shwa thik
 old_sent	La phah ia ki message barim
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot
+notify_on	GhalBol ka trei — phi lah ban ioh jingthoh bad khot
 
 # ——— First start ———
 first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la install lane pynthymmai.
@@ -453,9 +453,9 @@ only_chat_line	Tang kane ka jingiakren kaba plie. Kiwei pat baroh ki donkam ia k
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Ki jingthoh bad ki khot haba lip ka screen
-background_limited	Ban pynneh ia ka battery, ka phone jong phi ka lah ban pynsangeh ia ka Ghal Bol haba lip ka screen. Kumta ki jingthoh ki poi slem, bad phi lah ban duh ia ka khot.\n\nHa ka page kaba bud, ai ba ka Ghal Bol kan pyndonkam ia ka battery khlem jingkhang.
-background_maker	Ka phone jong phi ka dang pynsangeh ia ka Ghal Bol haba lip ka screen. Bun ki phone ki don ka setting kaba ar na ka bynta kane.\n\nWad ia ka Ghal Bol ha ka page kaba bud bad ai ba kan sdang hi bad kan trei ha ka background.
-background_free	Ka phone jong phi ka ai ba ka Ghal Bol kan trei wat haba lip ka screen. Ki jingthoh bad ki khot ki lah ban poi sha phi.
+background_limited	Ban pynneh ia ka battery, ka phone jong phi ka lah ban pynsangeh ia ka GhalBol haba lip ka screen. Kumta ki jingthoh ki poi slem, bad phi lah ban duh ia ka khot.\n\nHa ka page kaba bud, ai ba ka GhalBol kan pyndonkam ia ka battery khlem jingkhang.
+background_maker	Ka phone jong phi ka dang pynsangeh ia ka GhalBol haba lip ka screen. Bun ki phone ki don ka setting kaba ar na ka bynta kane.\n\nWad ia ka GhalBol ha ka page kaba bud bad ai ba kan sdang hi bad kan trei ha ka background.
+background_free	Ka phone jong phi ka ai ba ka GhalBol kan trei wat haba lip ka screen. Ki jingthoh bad ki khot ki lah ban poi sha phi.
 background_open	Plie ia ki jingpynbeit ka phone
 allow_title	Ka phone jong phi kam shah ia kane
 allow_notices	Ki jingpyntip

@@ -32,11 +32,11 @@ fn defaults(profile: BuildProfile) -> BTreeMap<&'static str, &'static str> {
     match profile {
         BuildProfile::Production => BTreeMap::from([
             ("GHALBOL_APP_ID", "com.ghalbol"),
-            ("GHALBOL_APP_LABEL", "Ghal Bol"),
+            ("GHALBOL_APP_LABEL", "GhalBol"),
         ]),
         BuildProfile::Development => BTreeMap::from([
             ("GHALBOL_APP_ID", "com.ghalbol.debug"),
-            ("GHALBOL_APP_LABEL", "Ghal Bol Dev"),
+            ("GHALBOL_APP_LABEL", "GhalBol Dev"),
         ]),
     }
 }
@@ -133,12 +133,12 @@ fn main() {
         }
     } else if profile == BuildProfile::Production {
         panic!(
-            "Ghal Bol production env file missing at {} — refusing release bake with defaults",
+            "GhalBol production env file missing at {} — refusing release bake with defaults",
             env_path.display()
         );
     } else {
         println!(
-            "cargo:warning=Ghal Bol env file missing at {} — using built-in defaults",
+            "cargo:warning=GhalBol env file missing at {} — using built-in defaults",
             env_path.display()
         );
     }
@@ -158,7 +158,7 @@ fn main() {
             let v = vars.get(req).map(String::as_str).unwrap_or("");
             if v.is_empty() {
                 panic!(
-                    "Ghal Bol production env file at {} missing required key {}",
+                    "GhalBol production env file at {} missing required key {}",
                     env_path.display(),
                     req
                 );
@@ -190,7 +190,7 @@ fn main() {
     let violations = endpoint_policy::check_env(profile, |key| vars.get(key).map(String::as_str));
     if !violations.is_empty() {
         panic!(
-            "Ghal Bol {profile_name} env at {} breaks the endpoint policy (dev = local, release = production):\n  - {}",
+            "GhalBol {profile_name} env at {} breaks the endpoint policy (dev = local, release = production):\n  - {}",
             env_path.display(),
             violations.join("\n  - ")
         );

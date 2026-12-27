@@ -14,14 +14,14 @@ data_deletion	Duomenų ištrynimas
 cancellation	Atšaukimas
 about	Apie
 back_home	Atgal į pradžią
-home_title	Ghal Bol — šifruota žinučių programa
+home_title	GhalBol — šifruota žinučių programa
 hero_title	Šifruotas pokalbis, kuris yra jūsų.
 hero_lede	1:1 tekstas ir balso/vaizdo skambučiai — be telefono numerio, raktai ir nuorašai jūsų įrenginyje.
 cta_see	Žiūrėti žinučių programą
 cta_play	Gaukite per Play
-hero_alt	Ghal Bol: realiu laiku, privatu, žinutės ir skambučiai tarp įrenginių
+hero_alt	GhalBol: realiu laiku, privatu, žinutės ir skambučiai tarp įrenginių
 product_eyebrow	Produktas
-product_title	Ghal Bol žinučių programa
+product_title	GhalBol žinučių programa
 feat_e2e_title	Pokalbiai nuo galo iki galo
 feat_e2e_body	Žinutės užantspauduojamos jūsų įrenginyje. Pristatymo dėžutė laiko tik neskaidrų šifrą, kol gavėjas patvirtina.
 feat_call_title	Balso ir vaizdo skambučiai
@@ -30,31 +30,31 @@ feat_id_title	Įrenginiui priklausanti tapatybė
 feat_id_body	Kiekvienas diegimas sukuria vietinę kriptografinę tapatybę. Kvieskite per QR arba nuorodą — be telefono numerio ir be socialinio prisijungimo.
 cta_google_play	Google Play
 cta_linux_dl	Linux atsisiuntimas
-invite_eyebrow	Ghal Bol · Kvietimai
+invite_eyebrow	GhalBol · Kvietimai
 invite_band_title	Nuskaitykite kartą. Prisijunkite, kai esate tinkle.
-invite_step1	Pasidalykite nuoroda https://ghalbol.com/connect/… arba QR iš Kvietimo programoje Ghal Bol.
-invite_step2	Jie atidaro ją Ghal Bol (arba pirmiausia įdiegia iš Play / Linux).
+invite_step1	Pasidalykite nuoroda https://ghalbol.com/connect/… arba QR iš Kvietimo programoje GhalBol.
+invite_step2	Jie atidaro ją GhalBol (arba pirmiausia įdiegia iš Play / Linux).
 invite_step3	Kai abu pasiekiami, pokalbis ir skambučiai susijungia.
-plat_eyebrow	Ghal Bol · Platformos
+plat_eyebrow	GhalBol · Platformos
 plat_title	Šiandien Android ir Linux
 plat_android	Android
-plat_android_body	Įdiekite Ghal Bol iš Play. Patvirtintos App Links atidaro kvietimus tiesiai programoje, kai galima.
+plat_android_body	Įdiekite GhalBol iš Play. Patvirtintos App Links atidaro kvietimus tiesiai programoje, kai galima.
 cta_open_play	Atidaryti Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Išpakuokite laidos archyvą, tada ./install.sh (vienam naudotojui) arba ./run.sh, kad išbandytumėte vietoje.
 names_eyebrow	Pavadinimai
 names_title	Prekės ženklas, įmonė, ženklas
-names_body	Gotigin yra prekės ženklas (Kur technologija susitinka su atradimu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yra įmonė. Ghal Bol yra ryšio produktų ženklas; ši svetainė yra ghalbol.com. Žinučių programa yra tai, kas išeina šiandien. Paketų vardai ir domenas lieka ghalbol — vienas žodis. Atskiras camel-case ženklas neegzistuoja.
+names_body	Gotigin yra prekės ženklas (Kur technologija susitinka su atradimu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yra įmonė. GhalBol yra ryšio produktų ženklas; ši svetainė yra ghalbol.com. Žinučių programa yra tai, kas išeina šiandien. Paketų vardai ir domenas lieka ghalbol — vienas žodis. Atskiras camel-case ženklas neegzistuoja.
 linux_eyebrow	Darbalaukis
-linux_title	Ghal Bol skirtas Linux
+linux_title	GhalBol skirtas Linux
 linux_lead	x86_64 gamybos paketas. Išpakuokite archyvą ir paleiskite ./install.sh (vienam naudotojui, į ~/.local) arba ./run.sh, kad išbandytumėte vietoje.
 linux_download	Atsisiųsti Linux paketą
 invite_kicker	Kvietimas
-invite_h1	Prisijunkite prie Ghal Bol
+invite_h1	Prisijunkite prie GhalBol
 invite_embedded_title	Atidaryta kitoje programoje (pvz. WhatsApp)
-invite_embedded_body	Ši įtaisyta naršyklė negali atidaryti Ghal Bol. Palieskite meniu ir atidarykite šį puslapį per Chrome, arba nukopijuokite programos nuorodą ir įklijuokite ją į Ghal Bol → Prisijungti.
-invite_hint	Žemiau palieskite Atidaryti Ghal Bol. Jei nieko neįvyksta, nukopijuokite programos nuorodą ir įklijuokite ją į Ghal Bol (Prisijungti).
-invite_open	Atidaryti Ghal Bol
+invite_embedded_body	Ši įtaisyta naršyklė negali atidaryti GhalBol. Palieskite meniu ir atidarykite šį puslapį per Chrome, arba nukopijuokite programos nuorodą ir įklijuokite ją į GhalBol → Prisijungti.
+invite_hint	Žemiau palieskite Atidaryti GhalBol. Jei nieko neįvyksta, nukopijuokite programos nuorodą ir įklijuokite ją į GhalBol (Prisijungti).
+invite_open	Atidaryti GhalBol
 copy_web	Kopijuoti žiniatinklio nuorodą
 copy_app	Kopijuoti programos nuorodą
 invite_install	Įdiegti programą
@@ -63,7 +63,7 @@ copy_done	{label} nukopijuota
 copy_prompt	Kopijuoti šį {label}
 label_web	Žiniatinklio nuoroda
 label_app	Programos nuoroda
-notfound_title	Puslapis nerastas — Ghal Bol
+notfound_title	Puslapis nerastas — GhalBol
 notfound_h1	Puslapis nerastas
 notfound_body	Šiuo adresu nieko nėra. Kvietimo nuoroda atrodo kaip ghalbol.com/connect/… — patikrinkite, ar nukopijuota visa.
 lang_search_placeholder	Ieškokite tarp {n} kalbų…

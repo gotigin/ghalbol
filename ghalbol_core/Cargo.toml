@@ -36,7 +36,6 @@ x25519-dalek = { version = "2", features = ["static_secrets"] }
 flate2 = "1"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-futures = "0.3"
 futures-util = "0.3"
 tokio-tungstenite = { version = "0.28", default-features = false, features = ["connect", "handshake", "rustls-tls-webpki-roots"] }
 rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std"] }

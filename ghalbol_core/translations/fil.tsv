@@ -50,7 +50,7 @@ key	Pribadong key
 key_body	Ilagay ang password ng app sa ibaba, saka ipakita ang key. Gawin lang ito sa pribadong lugar.
 password	Palitan ang password
 password_body	I-type ang kasalukuyang password ng app, saka ang bagong password nang dalawang beses. Ginagamit pa rin ng mga lumang backup ang lumang password, kaya mag-export ng bagong backup pagkatapos nito.
-about	Tungkol sa Ghal Bol
+about	Tungkol sa GhalBol
 about_body	Messenger na naka-encrypt mula dulo hanggang dulo. Bawat device ay may sariling kopya ng usapan.
 no_status	Walang nakatakdang status
 back	Bumalik
@@ -166,16 +166,16 @@ changing_password	Pinapalitan ang password…
 notify_new_message	Bagong mensahe
 notify_voice_message	Mensaheng boses
 notify_file	File
-notify_open_app	Buksan ang Ghal Bol
+notify_open_app	Buksan ang GhalBol
 notify_incoming_call	Papasok na tawag
 notify_calling	Tumatawag si {name}
-notify_calling_tap_desktop	Tumatawag si {name} — i-tap para sagutin sa Ghal Bol
+notify_calling_tap_desktop	Tumatawag si {name} — i-tap para sagutin sa GhalBol
 notify_unlock_to_receive	Ilagay ang password mo para makatanggap ng mga mensahe
-notify_boot_title	Naka-off ang Ghal Bol — hindi ka makakatanggap ng mensahe o tawag
-notify_boot_body	Nag-restart ang phone mo, kaya huminto ang Ghal Bol. I-tap dito para buksan at i-unlock ito. Hangga't hindi mo ito ginagawa, hindi makakarating sa iyo ang mga bagong mensahe at tawag.
-notify_update_title	Na-update ang Ghal Bol — buksan ito para patuloy na makatanggap ng mensahe
-notify_update_body	Isinara ng update ang Ghal Bol. I-tap dito para buksan at i-unlock ito. Hangga't hindi mo ito ginagawa, hindi makakarating sa iyo ang mga bagong mensahe at tawag.
-biometric_prompt_title	I-unlock ang Ghal Bol
+notify_boot_title	Naka-off ang GhalBol — hindi ka makakatanggap ng mensahe o tawag
+notify_boot_body	Nag-restart ang phone mo, kaya huminto ang GhalBol. I-tap dito para buksan at i-unlock ito. Hangga't hindi mo ito ginagawa, hindi makakarating sa iyo ang mga bagong mensahe at tawag.
+notify_update_title	Na-update ang GhalBol — buksan ito para patuloy na makatanggap ng mensahe
+notify_update_body	Isinara ng update ang GhalBol. I-tap dito para buksan at i-unlock ito. Hangga't hindi mo ito ginagawa, hindi makakarating sa iyo ang mga bagong mensahe at tawag.
+biometric_prompt_title	I-unlock ang GhalBol
 biometric_prompt_subtitle	Kumpirmahin gamit ang biometrics
 biometric_use_password	Gamitin ang password
 err_camera	Hindi magamit ang camera.
@@ -188,7 +188,7 @@ err_picture	Hindi mabasa ang larawan.
 err_invite	Hindi mabasa ang imbitasyong ito.
 err_identity	Hindi mabuksan o ma-save ang iyong identity.
 err_security	Pumalya ang isang security check.
-err_network	Hindi maabot ang network ng Ghal Bol.
+err_network	Hindi maabot ang network ng GhalBol.
 err_message	Hindi maproseso ang mensahe.
 err_storage	Hindi makabasa o makasulat ng data sa device na ito.
 err_other	Nagkaroon ng problema.
@@ -203,7 +203,7 @@ msg_key_other_identity	Ang pribadong key na ito ay sa ibang identity.
 msg_biometric_not_available	Hindi available ang biometric unlock.
 msg_biometric_enabled	Naka-on na ang biometric unlock. Puwede kang mag-unlock mula sa screen ng identity.
 msg_identity_deleted	Nabura ang identity sa device na ito
-msg_not_a_copy	Hindi Ghal Bol account ang file na iyon.
+msg_not_a_copy	Hindi GhalBol account ang file na iyon.
 msg_reveal_key_warning	Sinumang may key na ito ay makokontrol ang identity na ito.
 msg_password_changed	Napalitan ang password. Mag-export ng bagong backup. Ginagamit pa rin ng mga lumang backup ang lumang password.
 msg_enter_current_and_new	Ilagay ang kasalukuyang password at ang bagong password.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Hindi valid ang pampublikong key.
 msg_invalid_peer	Hindi valid ang contact.
 msg_invalid_recipient	Hindi valid ang tatanggap.
 msg_peer_is_self	Hindi mo puwedeng idagdag ang sarili mong identity.
-msg_not_an_invite	Hindi ito imbitasyon ng Ghal Bol.
+msg_not_an_invite	Hindi ito imbitasyon ng GhalBol.
 msg_invite_too_long	Masyadong mahaba ang link ng imbitasyon.
 msg_not_unlocked	Hindi pa naka-unlock ang app.
 msg_identity_not_unlocked	Hindi pa naka-unlock ang identity.
@@ -308,10 +308,10 @@ msg_delivery_connected	Nakakonekta: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kota: {used} / {total} ({percent}%)
 msg_delivery_stored	Mga nakatabing mensahe: {count}
-msg_alternate_path	Gumagamit ng ibang daan para maabot ang Ghal Bol.
+msg_alternate_path	Gumagamit ng ibang daan para maabot ang GhalBol.
 msg_no_network	Walang network — nakapila ang mga mensahe hanggang mag-online ang device.
 msg_network_blocked_locally	Mukhang naka-block ang network na ito sa lokal (Wi‑Fi login o DNS). Nakapila ang mga mensahe.
-msg_hosts_blocked	Mukhang naka-block ang mga server ng Ghal Bol sa network na ito. Susubok ng ibang daan kung available ang Tor.
+msg_hosts_blocked	Mukhang naka-block ang mga server ng GhalBol sa network na ito. Susubok ng ibang daan kung available ang Tor.
 msg_delivery_offline	Offline ang delivery — nakapila ang mensahe; matatanggap ito ng kausap mo kapag naabot na ang mailbox.
 msg_delivery_offline_error	Offline ang delivery — nakapila ang mensahe. {error}
 msg_queued_until_online	Nakapila hanggang mag-online
@@ -343,7 +343,7 @@ copy	Kopyahin
 edit	I-edit
 edited	Na-edit
 not_signed	Walang pirma
-not_signed_why	Walang lagda ang mensaheng ito, kaya walang makapagpapatunay sa bandang huli kung sino ang sumulat nito. Kadalasan, ipinadala ito mula sa mas lumang bersyon ng Ghal Bol.
+not_signed_why	Walang lagda ang mensaheng ito, kaya walang makapagpapatunay sa bandang huli kung sino ang sumulat nito. Kadalasan, ipinadala ito mula sa mas lumang bersyon ng GhalBol.
 pin	I-pin
 unpin	I-unpin
 delete_for_me	Burahin para sa akin
@@ -361,7 +361,7 @@ help	Tulong
 licences	Mga lisensyang open source
 report	I-report
 report_body	Isulat sa {email} kung ano ang nangyari. Maaari mo ring i-block ang taong ito.
-problem_nav	Nagkaproblema ang Ghal Bol — magpadala ng ulat
+problem_nav	Nagkaproblema ang GhalBol — magpadala ng ulat
 problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe, pangalan, o key.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Pagbawi sa iyong account
 copy_title	Kung mawala ang device na ito o alisin mo ang app
 copy_intro	Dito lang umiiral ang iyong account at mga contact. Walang ibang mayroon nito, kahit kami. Magtago ng kopya para mabawi mo ang mga ito.
 copy_google	Kopya sa iyong Google backup
-copy_google_body	Kusang bumabalik kapag in-install mong muli ang Ghal Bol.
+copy_google_body	Kusang bumabalik kapag in-install mong muli ang GhalBol.
 copy_need	Ang kailangan mo
-copy_google_need	Ang iyong Ghal Bol password, isang Google account, at screen lock sa teleponong ito.
+copy_google_need	Ang iyong GhalBol password, isang Google account, at screen lock sa teleponong ito.
 copy_who	Sino ang maaaring makakuha nito
-copy_google_who	Itinatago ng Google ang kopya pero hindi ito mabubuksan. Nakikita ng Google na gumagamit ka ng Ghal Bol.
+copy_google_who	Itinatago ng Google ang kopya pero hindi ito mabubuksan. Nakikita ng Google na gumagamit ka ng GhalBol.
 copy_know	Mabuting malaman
 copy_google_know	Kusang ginagawa ng telepono ang kopya, pinakamadalas na tuwing ilang oras.
 copy_file	Isang file na ikaw ang nagtatago
 copy_file_body	I-save mo ito kung saan mo gusto, halimbawa sa computer o USB stick.
-copy_file_need	Ang file at ang iyong Ghal Bol password. Gumagana rin ito sa ibang telepono o sa computer.
+copy_file_need	Ang file at ang iyong GhalBol password. Gumagana rin ito sa ibang telepono o sa computer.
 copy_file_who	Tanging ang may hawak ng file at ng iyong password.
 copy_file_know	Wala rito ang mga taong idaragdag mo sa ibang pagkakataon. Mag-save ng bagong file paminsan-minsan.
 copy_messages	Isama ang iyong mga mensahe
@@ -399,7 +399,7 @@ copy_save_file	Mag-save ng bagong file
 copy_settings_note	Bawat kopya ay nabubuksan lang sa password na gamit mo noong ginawa ito.
 copy_explain	Basahin ang nagagawa ng bawat isa
 copy_welcome	Maligayang pagbabalik
-copy_found	Nakita namin ang iyong account sa iyong Google backup. Ilagay ang iyong Ghal Bol password para buksan ito.
+copy_found	Nakita namin ang iyong account sa iyong Google backup. Ilagay ang iyong GhalBol password para buksan ito.
 copy_file_found	Ito ang file ng iyong account. Ilagay ang password na gamit mo noong na-save mo ito.
 copy_open	Buksan ang account ko
 copy_use_file	Gamitin ang file ng account ko
@@ -414,7 +414,7 @@ old_send_body	Hinihingi ng taong ito ang lahat ng mensahe sa chat na ito. Tiyaki
 old_sent	Naipadala ang mga lumang mensahe
 
 # ——— Android: the notice of the background service ———
-notify_on	Naka-on ang Ghal Bol — makakatanggap ka ng mga mensahe at tawag
+notify_on	Naka-on ang GhalBol — makakatanggap ka ng mga mensahe at tawag
 
 # ——— First start ———
 first_start_note	Inihahanda ang app. Kailangan lang ito pagkatapos mag-install o mag-update.
@@ -431,9 +431,9 @@ only_chat_line	Ang chat na ito lang ang bukas. Kailangan ang password mo para sa
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Mga mensahe at tawag kapag patay ang screen
-background_limited	Para makatipid sa baterya, puwedeng ihinto ng phone mo ang Ghal Bol habang patay ang screen. Nahuhuli noon ang mga mensahe, at puwede kang makaligtaan ng tawag.\n\nSa susunod na page, hayaang gamitin ng Ghal Bol ang baterya nang walang limitasyon.
-background_maker	Inihihinto pa rin ng phone mo ang Ghal Bol habang patay ang screen. Maraming phone ang may ikalawang setting para dito.\n\nHanapin ang Ghal Bol sa susunod na page at payagan itong magsimula nang kusa at tumakbo sa background.
-background_free	Hinahayaan ng phone mo na tumakbo ang Ghal Bol habang patay ang screen. Makakarating sa iyo ang mga mensahe at tawag.
+background_limited	Para makatipid sa baterya, puwedeng ihinto ng phone mo ang GhalBol habang patay ang screen. Nahuhuli noon ang mga mensahe, at puwede kang makaligtaan ng tawag.\n\nSa susunod na page, hayaang gamitin ng GhalBol ang baterya nang walang limitasyon.
+background_maker	Inihihinto pa rin ng phone mo ang GhalBol habang patay ang screen. Maraming phone ang may ikalawang setting para dito.\n\nHanapin ang GhalBol sa susunod na page at payagan itong magsimula nang kusa at tumakbo sa background.
+background_free	Hinahayaan ng phone mo na tumakbo ang GhalBol habang patay ang screen. Makakarating sa iyo ang mga mensahe at tawag.
 background_open	Buksan ang mga setting ng phone
 allow_title	Hindi ito pinapayagan ng telepono mo
 allow_notices	Mga notification

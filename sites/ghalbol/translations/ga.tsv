@@ -14,14 +14,14 @@ data_deletion	Scriosadh sonraí
 cancellation	Cealú
 about	Fúinn
 back_home	Ar ais abhaile
-home_title	Ghal Bol — teachtaire criptithe
+home_title	GhalBol — teachtaire criptithe
 hero_title	Comhrá criptithe ar leatsa é.
 hero_lede	Téacs agus glaonna gutha/físe 1:1 — gan uimhir fóin, eochracha agus tras-scríbhinní ar do ghléas.
 cta_see	Féach ar an teachtaire
 cta_play	Faigh é ar Play
-hero_alt	Ghal Bol: fíor-ama, príobháideach, teachtaireachtaí agus glaonna ó ghléas go gléas
+hero_alt	GhalBol: fíor-ama, príobháideach, teachtaireachtaí agus glaonna ó ghléas go gléas
 product_eyebrow	Táirge
-product_title	Teachtaire Ghal Bol
+product_title	Teachtaire GhalBol
 feat_e2e_title	Comhrá ó cheann ceann
 feat_e2e_body	Séalaítear teachtaireachtaí ar do ghléas. Ní choinníonn an bosca seachadta ach téacs criptithe teimhneach go dtí go ndeimhníonn an faighteoir é.
 feat_call_title	Glaonna gutha agus físe
@@ -30,31 +30,31 @@ feat_id_title	Aitheantas ar leis an ngléas é
 feat_id_body	Cruthaíonn gach suiteáil aitheantas cripteagrafach áitiúil. Tabhair cuireadh le QR nó nasc — gan uimhir fóin agus gan síniú isteach sóisialta.
 cta_google_play	Google Play
 cta_linux_dl	Íoslódáil Linux
-invite_eyebrow	Ghal Bol · Cuirí
+invite_eyebrow	GhalBol · Cuirí
 invite_band_title	Scanáil uair amháin. Ceangail nuair a bhíonn tú ar líne.
-invite_step1	Roinn do nasc https://ghalbol.com/connect/… nó QR ó Chuireadh in Ghal Bol.
-invite_step2	Osclaíonn siad é in Ghal Bol (nó suiteálann siad ó Play / Linux ar dtús).
+invite_step1	Roinn do nasc https://ghalbol.com/connect/… nó QR ó Chuireadh in GhalBol.
+invite_step2	Osclaíonn siad é in GhalBol (nó suiteálann siad ó Play / Linux ar dtús).
 invite_step3	Nuair a bhíonn an bheirt inrochtana, nascann comhrá agus glaonna.
-plat_eyebrow	Ghal Bol · Ardáin
+plat_eyebrow	GhalBol · Ardáin
 plat_title	Android agus Linux inniu
 plat_android	Android
-plat_android_body	Suiteáil Ghal Bol ó Play. Osclaíonn App Links fíoraithe cuirí díreach san aip nuair is féidir.
+plat_android_body	Suiteáil GhalBol ó Play. Osclaíonn App Links fíoraithe cuirí díreach san aip nuair is féidir.
 cta_open_play	Oscail Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Bain an chartlann eisiúna, ansin ./install.sh (in aghaidh an úsáideora) nó ./run.sh chun triail a bhaint as san áit.
 names_eyebrow	Ainmneacha
 names_title	Trádmharc, cuideachta, branda
-names_body	Is é Gotigin an trádmharc (Áit a mbuaileann an teicneolaíocht leis an bhfionnachtain). Is í GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED an chuideachta. Is é Ghal Bol an branda do tháirgí cumarsáide; is é an suíomh seo ghalbol.com. Is é an teachtaire an rud a thagann amach inniu. Fanann ainmneacha pacáiste agus an fearann ghalbol — focal amháin. Níl branda camel-case ar leith ann.
+names_body	Is é Gotigin an trádmharc (Áit a mbuaileann an teicneolaíocht leis an bhfionnachtain). Is í GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED an chuideachta. Is é GhalBol an branda do tháirgí cumarsáide; is é an suíomh seo ghalbol.com. Is é an teachtaire an rud a thagann amach inniu. Fanann ainmneacha pacáiste agus an fearann ghalbol — focal amháin. Níl branda camel-case ar leith ann.
 linux_eyebrow	Deasc
-linux_title	Ghal Bol do Linux
+linux_title	GhalBol do Linux
 linux_lead	Pacáiste táirgeachta x86_64. Bain an chartlann agus rith ./install.sh (in aghaidh an úsáideora, isteach i ~/.local) nó ./run.sh chun triail a bhaint as san áit.
 linux_download	Íoslódáil pacáiste Linux
 invite_kicker	Cuireadh
-invite_h1	Bí páirteach ar Ghal Bol
+invite_h1	Bí páirteach ar GhalBol
 invite_embedded_title	Osclaíodh taobh istigh d'aip eile (m.sh. WhatsApp)
-invite_embedded_body	Ní féidir leis an mbrabhsálaí ionsuite seo Ghal Bol a oscailt. Tapáil an roghchlár agus oscail an leathanach seo i Chrome, nó cóipeáil nasc na haipe agus greamaigh é in Ghal Bol → Bí páirteach.
-invite_hint	Tapáil Oscail in Ghal Bol thíos. Mura dtarlaíonn aon rud, cóipeáil nasc na haipe agus greamaigh é in Ghal Bol (Bí páirteach).
-invite_open	Oscail in Ghal Bol
+invite_embedded_body	Ní féidir leis an mbrabhsálaí ionsuite seo GhalBol a oscailt. Tapáil an roghchlár agus oscail an leathanach seo i Chrome, nó cóipeáil nasc na haipe agus greamaigh é in GhalBol → Bí páirteach.
+invite_hint	Tapáil Oscail in GhalBol thíos. Mura dtarlaíonn aon rud, cóipeáil nasc na haipe agus greamaigh é in GhalBol (Bí páirteach).
+invite_open	Oscail in GhalBol
 copy_web	Cóipeáil nasc gréasáin
 copy_app	Cóipeáil nasc na haipe
 invite_install	Suiteáil an aip
@@ -63,7 +63,7 @@ copy_done	Cóipeáladh {label}
 copy_prompt	Cóipeáil an {label} seo
 label_web	Nasc gréasáin
 label_app	Nasc na haipe
-notfound_title	Níor aimsíodh an leathanach — Ghal Bol
+notfound_title	Níor aimsíodh an leathanach — GhalBol
 notfound_h1	Níor aimsíodh an leathanach
 notfound_body	Níl faic ag an seoladh seo. Breathnaíonn nasc cuireadh mar ghalbol.com/connect/… — seiceáil gur cóipeáladh ina iomláine é.
 lang_search_placeholder	Cuardaigh {n} teanga…

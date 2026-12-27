@@ -2,7 +2,7 @@
 //!
 //! The question is one small file on ghalbol.com, written with the package it stands beside. It
 //! carries nothing about the person or the app, and takes the way through Tor when the network
-//! blocks Ghal Bol. The app never downloads or installs anything by itself.
+//! blocks GhalBol. The app never downloads or installs anything by itself.
 
 use std::io::Read;
 

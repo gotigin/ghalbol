@@ -367,7 +367,7 @@ fn parse_path_style_invite(input: &str) -> Result<Value, String> {
         let pk_seg = rest
             .strip_prefix(CONNECT_PATH_SEGMENT)
             .or_else(|| rest.strip_prefix(&format!("{CONNECT_PATH_SEGMENT}/")))
-            .ok_or_else(|| "not a Ghal Bol connect invite".to_string())?
+            .ok_or_else(|| "not a GhalBol connect invite".to_string())?
             .trim_start_matches('/');
         let pk_seg = identity_path_segment_only(pk_seg)?;
         let pk = parse_public_key_path_segment(pk_seg)?;
@@ -382,7 +382,7 @@ fn parse_path_style_invite(input: &str) -> Result<Value, String> {
             let pk_seg = rest
                 .strip_prefix(CONNECT_PATH_SEGMENT)
                 .or_else(|| rest.strip_prefix(&format!("{CONNECT_PATH_SEGMENT}/")))
-                .ok_or_else(|| "not a Ghal Bol connect invite".to_string())?
+                .ok_or_else(|| "not a GhalBol connect invite".to_string())?
                 .trim_start_matches('/');
             let pk_seg = identity_path_segment_only(pk_seg)?;
             let pk = parse_public_key_path_segment(pk_seg)?;
@@ -390,7 +390,7 @@ fn parse_path_style_invite(input: &str) -> Result<Value, String> {
         }
     }
 
-    Err("not a Ghal Bol connect invite".to_string())
+    Err("not a GhalBol connect invite".to_string())
 }
 
 /// Parse invite URI → wire map (before verification).

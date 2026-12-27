@@ -14,14 +14,14 @@ data_deletion	Pemadaman data
 cancellation	Pembatalan
 about	Perihal
 back_home	Kembali ke laman
-home_title	Ghal Bol — utusan disulitkan
+home_title	GhalBol — utusan disulitkan
 hero_title	Sembang disulitkan milik anda.
 hero_lede	Teks 1:1 serta panggilan suara/video — tanpa nombor telefon; kunci dan transkrip pada peranti anda.
 cta_see	Lihat utusan
 cta_play	Dapatkan di Play
-hero_alt	Ghal Bol: serta-merta, peribadi, mesej dan panggilan terus antara peranti
+hero_alt	GhalBol: serta-merta, peribadi, mesej dan panggilan terus antara peranti
 product_eyebrow	Produk
-product_title	Utusan Ghal Bol
+product_title	Utusan GhalBol
 feat_e2e_title	Sembang hujung ke hujung
 feat_e2e_body	Mesej dimeterai pada peranti anda. Peti penghantaran hanya menyimpan teks sifer legap sehingga penerima mengakuinya.
 feat_call_title	Panggilan suara dan video
@@ -30,31 +30,31 @@ feat_id_title	Identiti milik peranti
 feat_id_body	Setiap pemasangan mencipta identiti kriptografi tempatan. Jemput dengan QR atau pautan — tanpa nombor telefon atau log masuk sosial.
 cta_google_play	Google Play
 cta_linux_dl	Muat turun Linux
-invite_eyebrow	Ghal Bol · Jemputan
+invite_eyebrow	GhalBol · Jemputan
 invite_band_title	Imbas sekali. Sambung apabila dalam talian.
-invite_step1	Kongsi pautan https://ghalbol.com/connect/… atau QR daripada Jemput dalam Ghal Bol.
-invite_step2	Mereka membukanya dalam Ghal Bol (atau memasang dahulu daripada Play atau Linux).
+invite_step1	Kongsi pautan https://ghalbol.com/connect/… atau QR daripada Jemput dalam GhalBol.
+invite_step2	Mereka membukanya dalam GhalBol (atau memasang dahulu daripada Play atau Linux).
 invite_step3	Apabila kedua-duanya boleh dihubungi, sembang dan panggilan bersambung.
-plat_eyebrow	Ghal Bol · Platform
+plat_eyebrow	GhalBol · Platform
 plat_title	Hari ini Android dan Linux
 plat_android	Android
-plat_android_body	Pasang Ghal Bol daripada Play. App Links yang disahkan membuka jemputan terus ke dalam aplikasi apabila boleh.
+plat_android_body	Pasang GhalBol daripada Play. App Links yang disahkan membuka jemputan terus ke dalam aplikasi apabila boleh.
 cta_open_play	Buka Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Ekstrak arkib keluaran, kemudian ./install.sh (setiap pengguna) atau ./run.sh untuk mencuba di tempat.
 names_eyebrow	Nama
 names_title	Cap dagangan, syarikat, jenama
-names_body	Gotigin ialah cap dagangan (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ialah syarikat. Ghal Bol ialah jenama produk komunikasi; tapak ini ghalbol.com. Utusan ialah apa yang keluar hari ini. Nama pakej dan domain kekal ghalbol — satu perkataan. Tiada jenama camel case yang berasingan.
+names_body	Gotigin ialah cap dagangan (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ialah syarikat. GhalBol ialah jenama produk komunikasi; tapak ini ghalbol.com. Utusan ialah apa yang keluar hari ini. Nama pakej dan domain kekal ghalbol — satu perkataan. Tiada jenama camel case yang berasingan.
 linux_eyebrow	Desktop
-linux_title	Ghal Bol untuk Linux
+linux_title	GhalBol untuk Linux
 linux_lead	Berkas pengeluaran x86_64. Ekstrak arkib, kemudian jalankan ./install.sh (setiap pengguna, ke ~/.local) atau ./run.sh untuk mencuba di tempat.
 linux_download	Muat turun berkas Linux
 invite_kicker	Jemputan
-invite_h1	Sertai di Ghal Bol
+invite_h1	Sertai di GhalBol
 invite_embedded_title	Dibuka di dalam aplikasi lain (cth. WhatsApp)
-invite_embedded_body	Pelayar terbina ini tidak dapat membuka Ghal Bol. Ketik menu dan buka halaman ini dalam Chrome, atau salin pautan aplikasi dan tampal di Ghal Bol → Sertai.
-invite_hint	Ketik Buka dalam Ghal Bol di bawah. Jika tiada apa-apa berlaku, salin pautan aplikasi dan tampal di Ghal Bol (Sertai).
-invite_open	Buka dalam Ghal Bol
+invite_embedded_body	Pelayar terbina ini tidak dapat membuka GhalBol. Ketik menu dan buka halaman ini dalam Chrome, atau salin pautan aplikasi dan tampal di GhalBol → Sertai.
+invite_hint	Ketik Buka dalam GhalBol di bawah. Jika tiada apa-apa berlaku, salin pautan aplikasi dan tampal di GhalBol (Sertai).
+invite_open	Buka dalam GhalBol
 copy_web	Salin pautan web
 copy_app	Salin pautan aplikasi
 invite_install	Pasang aplikasi
@@ -63,7 +63,7 @@ copy_done	{label} disalin
 copy_prompt	Salin {label} ini
 label_web	Pautan web
 label_app	Pautan aplikasi
-notfound_title	Halaman tidak dijumpai — Ghal Bol
+notfound_title	Halaman tidak dijumpai — GhalBol
 notfound_h1	Halaman tidak dijumpai
 notfound_body	Tiada apa-apa di alamat ini. Pautan jemputan kelihatan seperti ghalbol.com/connect/… — semak ia disalin penuh.
 lang_search_placeholder	Cari {n} bahasa…

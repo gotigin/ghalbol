@@ -1,4 +1,4 @@
-# Ghal Bol calls — signaling (`ghalbol_call_v1`)
+# GhalBol calls — signaling (`ghalbol_call_v1`)
 
 **Status:** Signaling implemented in Rust (`call_sig_v1.rs`, `call_state.rs`). **Voice and video media** run in Rust over native connect substreams — see [GHALBOL_CALL_NATIVE_V2.md](GHALBOL_CALL_NATIVE_V2.md) (voice) and [GHALBOL_VIDEO_NATIVE_V1.md](GHALBOL_VIDEO_NATIVE_V1.md) (video).
 

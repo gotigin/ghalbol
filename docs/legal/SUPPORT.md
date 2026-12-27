@@ -1,4 +1,4 @@
-# Ghal Bol support
+# GhalBol support
 
 _Last updated: 25 December 2026_
 

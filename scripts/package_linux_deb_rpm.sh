@@ -46,7 +46,7 @@ LIBS="$(cd "$DEB" && dpkg-shlibdeps -O "$BIN" | sed -n 's/^shlibs:Depends=//p')"
 DOC="$DEB/root/usr/share/doc/ghalbol"
 mkdir -p "$DOC" "$DEB/root/DEBIAN"
 {
-  echo "Ghal Bol, https://github.com/gotigin/ghalbol"
+  echo "GhalBol, https://github.com/gotigin/ghalbol"
   echo "Licence: MIT or Apache-2.0, as you choose."
   echo
   cat "$ROOT/LICENSE-MIT"

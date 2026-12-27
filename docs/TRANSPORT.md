@@ -12,7 +12,7 @@
 
 ## Summary
 
-Ghal Bol separates **chat protocol** from **transport**:
+GhalBol separates **chat protocol** from **transport**:
 
 | Layer | Implementation |
 |-------|----------------|

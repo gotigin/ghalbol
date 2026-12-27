@@ -54,7 +54,7 @@ key	المفتاح الخاص
 key_body	أدخل كلمة مرور التطبيق أدناه، ثم اعرض المفتاح. افعل ذلك في مكان خاص فقط.
 password	تغيير كلمة المرور
 password_body	اكتب كلمة مرور التطبيق الحالية، ثم كلمة المرور الجديدة مرتين. النسخ الاحتياطية القديمة تبقى بكلمة المرور القديمة، لذا صدّر نسخة احتياطية جديدة بعد ذلك.
-about	حول Ghal Bol
+about	حول GhalBol
 about_body	تطبيق مراسلة مشفّر من طرف إلى طرف. يحتفظ كل جهاز بسجل محادثاته الخاص.
 no_status	لم تُحدَّد حالة
 back	رجوع
@@ -180,16 +180,16 @@ changing_password	جارٍ تغيير كلمة المرور…
 notify_new_message	رسالة جديدة
 notify_voice_message	رسالة صوتية
 notify_file	ملف
-notify_open_app	افتح Ghal Bol
+notify_open_app	افتح GhalBol
 notify_incoming_call	مكالمة واردة
 notify_calling	{name} يتصل بك
-notify_calling_tap_desktop	{name} يتصل بك — اضغط للرد في Ghal Bol
+notify_calling_tap_desktop	{name} يتصل بك — اضغط للرد في GhalBol
 notify_unlock_to_receive	أدخل كلمة المرور لاستلام الرسائل
-notify_boot_title	Ghal Bol متوقف — لا يمكنك استلام الرسائل أو المكالمات
-notify_boot_body	أُعيد تشغيل هاتفك، فتوقف Ghal Bol. اضغط هنا لفتحه وفتح قفله. إلى أن تفعل ذلك، لن تصلك الرسائل والمكالمات الجديدة.
-notify_update_title	تم تحديث Ghal Bol — افتحه لتستمر في تلقي الرسائل
-notify_update_body	أغلق التحديث Ghal Bol. اضغط هنا لفتحه وفتح قفله. إلى أن تفعل ذلك، لن تصلك الرسائل والمكالمات الجديدة.
-biometric_prompt_title	فتح قفل Ghal Bol
+notify_boot_title	GhalBol متوقف — لا يمكنك استلام الرسائل أو المكالمات
+notify_boot_body	أُعيد تشغيل هاتفك، فتوقف GhalBol. اضغط هنا لفتحه وفتح قفله. إلى أن تفعل ذلك، لن تصلك الرسائل والمكالمات الجديدة.
+notify_update_title	تم تحديث GhalBol — افتحه لتستمر في تلقي الرسائل
+notify_update_body	أغلق التحديث GhalBol. اضغط هنا لفتحه وفتح قفله. إلى أن تفعل ذلك، لن تصلك الرسائل والمكالمات الجديدة.
+biometric_prompt_title	فتح قفل GhalBol
 biometric_prompt_subtitle	أكّد بالبصمة
 biometric_use_password	استخدام كلمة المرور
 
@@ -204,7 +204,7 @@ err_picture	تعذّرت قراءة الصورة.
 err_invite	تعذّرت قراءة هذه الدعوة.
 err_identity	تعذّر فتح هويتك أو حفظها.
 err_security	فشل فحص أمني.
-err_network	تعذّر الوصول إلى شبكة Ghal Bol.
+err_network	تعذّر الوصول إلى شبكة GhalBol.
 err_message	تعذّرت معالجة الرسالة.
 err_storage	تعذّرت قراءة البيانات أو كتابتها على هذا الجهاز.
 err_other	حدث خطأ ما.
@@ -221,7 +221,7 @@ msg_key_other_identity	هذا المفتاح الخاص يخص هوية أخرى
 msg_biometric_not_available	الفتح بالبصمة غير متاح.
 msg_biometric_enabled	تم تفعيل الفتح بالبصمة. يمكنك فتح القفل من شاشة الهوية.
 msg_identity_deleted	حُذفت الهوية من هذا الجهاز
-msg_not_a_copy	هذا الملف ليس حساب Ghal Bol.
+msg_not_a_copy	هذا الملف ليس حساب GhalBol.
 msg_reveal_key_warning	أي شخص يملك هذا المفتاح يمكنه التحكم بهذه الهوية.
 msg_password_changed	تم تغيير كلمة المرور. صدّر نسخة احتياطية جديدة. النسخ الاحتياطية القديمة تبقى بكلمة المرور القديمة.
 msg_enter_current_and_new	أدخل كلمة المرور الحالية وكلمة مرور جديدة.
@@ -308,7 +308,7 @@ msg_public_key_invalid	المفتاح العام غير صالح.
 msg_invalid_peer	جهة الاتصال غير صالحة.
 msg_invalid_recipient	المستلم غير صالح.
 msg_peer_is_self	لا يمكنك إضافة هويتك أنت كجهة اتصال.
-msg_not_an_invite	هذه ليست دعوة اتصال من Ghal Bol.
+msg_not_an_invite	هذه ليست دعوة اتصال من GhalBol.
 msg_invite_too_long	رابط الدعوة طويل جدًا.
 msg_not_unlocked	التطبيق غير مفتوح القفل.
 msg_identity_not_unlocked	الهوية غير مفتوحة القفل.
@@ -326,10 +326,10 @@ msg_delivery_connected	متصل: {connected}
 msg_delivery_url	العنوان: {url}
 msg_delivery_quota	الحصة: {used} / {total} ({percent}%)
 msg_delivery_stored	الرسائل المخزّنة: {count}
-msg_alternate_path	يُستخدم مسار بديل للوصول إلى Ghal Bol.
+msg_alternate_path	يُستخدم مسار بديل للوصول إلى GhalBol.
 msg_no_network	لا توجد شبكة — تبقى الرسائل في قائمة الانتظار حتى يتصل الجهاز.
 msg_network_blocked_locally	يبدو أن هذه الشبكة محجوبة محليًا (تسجيل دخول Wi‑Fi أو DNS). تبقى الرسائل في قائمة الانتظار.
-msg_hosts_blocked	يبدو أن خوادم Ghal Bol محجوبة على هذه الشبكة. تجري محاولة مسار بديل إن كان Tor متاحًا.
+msg_hosts_blocked	يبدو أن خوادم GhalBol محجوبة على هذه الشبكة. تجري محاولة مسار بديل إن كان Tor متاحًا.
 msg_delivery_offline	التسليم غير متصل — الرسالة في قائمة الانتظار؛ سيستلمها الطرف الآخر عندما يصبح صندوق التسليم متاحًا.
 msg_delivery_offline_error	التسليم غير متصل — الرسالة في قائمة الانتظار. {error}
 msg_queued_until_online	في الانتظار حتى الاتصال
@@ -365,7 +365,7 @@ copy	نسخ
 edit	تعديل
 edited	معدّلة
 not_signed	غير موقّعة
-not_signed_why	هذه الرسالة بلا توقيع، لذلك لا يستطيع أحد لاحقًا إثبات من كتبها. يعني هذا عادةً أنها أُرسلت من إصدار أقدم من Ghal Bol.
+not_signed_why	هذه الرسالة بلا توقيع، لذلك لا يستطيع أحد لاحقًا إثبات من كتبها. يعني هذا عادةً أنها أُرسلت من إصدار أقدم من GhalBol.
 pin	تثبيت
 unpin	إلغاء التثبيت
 delete_for_me	حذف لديّ
@@ -383,7 +383,7 @@ help	المساعدة
 licences	تراخيص المصادر المفتوحة
 report	إبلاغ
 report_body	اكتب إلى {email} ما حدث. يمكنك أيضًا حظر هذا الشخص.
-problem_nav	واجه Ghal Bol مشكلة — أرسل تقريرًا
+problem_nav	واجه GhalBol مشكلة — أرسل تقريرًا
 problem_body	يوضح التقرير أين تعطل التطبيق. لا يحتوي على رسائل أو أسماء أو مفاتيح.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	استعادة حسابك
 copy_title	إذا فقدت هذا الجهاز أو أزلت التطبيق
 copy_intro	حسابك وجهات اتصالك موجودة هنا فقط. لا يملكها أحد غيرك، ولا حتى نحن. احتفظ بنسخة لتتمكن من استعادتها.
 copy_google	نسخة في نسختك الاحتياطية على Google
-copy_google_body	تعود من تلقاء نفسها عندما تثبّت Ghal Bol مرة أخرى.
+copy_google_body	تعود من تلقاء نفسها عندما تثبّت GhalBol مرة أخرى.
 copy_need	ما تحتاج إليه
-copy_google_need	كلمة مرور Ghal Bol، وحساب Google، وقفل شاشة على هذا الهاتف.
+copy_google_need	كلمة مرور GhalBol، وحساب Google، وقفل شاشة على هذا الهاتف.
 copy_who	من قد يصل إليها
-copy_google_who	يحفظ Google النسخة لكنه لا يستطيع فتحها. ويمكن لـ Google أن يرى أنك تستخدم Ghal Bol.
+copy_google_who	يحفظ Google النسخة لكنه لا يستطيع فتحها. ويمكن لـ Google أن يرى أنك تستخدم GhalBol.
 copy_know	من الجيد أن تعرف
 copy_google_know	ينشئ الهاتف النسخة بنفسه، مرة كل بضع ساعات على الأكثر.
 copy_file	ملف تحتفظ به أنت
 copy_file_body	تحفظه حيث تشاء، على حاسوب أو ذاكرة USB مثلًا.
-copy_file_need	الملف وكلمة مرور Ghal Bol. ويعمل أيضًا على هاتف آخر أو على حاسوب.
+copy_file_need	الملف وكلمة مرور GhalBol. ويعمل أيضًا على هاتف آخر أو على حاسوب.
 copy_file_who	فقط من يملك الملف وكلمة مرورك معًا.
 copy_file_know	الأشخاص الذين تضيفهم لاحقًا ليسوا فيه. احفظ ملفًا جديدًا من حين لآخر.
 copy_messages	تضمين رسائلك
@@ -421,7 +421,7 @@ copy_save_file	حفظ ملف جديد
 copy_settings_note	لا تُفتح كل نسخة إلا بكلمة المرور التي كانت لديك عند إنشائها.
 copy_explain	اقرأ ما تفعله كل واحدة
 copy_welcome	مرحبًا بعودتك
-copy_found	وجدنا حسابك في نسختك الاحتياطية على Google. أدخل كلمة مرور Ghal Bol لفتحه.
+copy_found	وجدنا حسابك في نسختك الاحتياطية على Google. أدخل كلمة مرور GhalBol لفتحه.
 copy_file_found	هذا ملف حسابك. أدخل كلمة المرور التي كانت لديك عندما حفظته.
 copy_open	افتح حسابي
 copy_use_file	استخدم ملف حسابي
@@ -436,7 +436,7 @@ old_send_body	يطلب هذا الشخص كل رسائل هذه المحادثة
 old_sent	أُرسلت الرسائل القديمة
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol يعمل — يمكنك تلقي الرسائل والمكالمات
+notify_on	GhalBol يعمل — يمكنك تلقي الرسائل والمكالمات
 
 # ——— First start ———
 first_start_note	يجري تجهيز التطبيق. هذا لازم فقط بعد التثبيت أو التحديث.
@@ -453,9 +453,9 @@ only_chat_line	هذه المحادثة وحدها مفتوحة. كل ما عدا
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	الرسائل والمكالمات والشاشة مطفأة
-background_limited	لتوفير البطارية، قد يوقف هاتفك Ghal Bol والشاشة مطفأة. عندها تصل الرسائل متأخرة، وقد تفوتك مكالمة.\n\nفي الصفحة التالية، اسمح لـ Ghal Bol باستخدام البطارية بلا قيود.
-background_maker	ما زال هاتفك يوقف Ghal Bol والشاشة مطفأة. في هواتف كثيرة إعداد ثانٍ لذلك.\n\nابحث عن Ghal Bol في الصفحة التالية واسمح له بالبدء تلقائيًا وبالعمل في الخلفية.
-background_free	يسمح هاتفك لـ Ghal Bol بالعمل والشاشة مطفأة. يمكن أن تصلك الرسائل والمكالمات.
+background_limited	لتوفير البطارية، قد يوقف هاتفك GhalBol والشاشة مطفأة. عندها تصل الرسائل متأخرة، وقد تفوتك مكالمة.\n\nفي الصفحة التالية، اسمح لـ GhalBol باستخدام البطارية بلا قيود.
+background_maker	ما زال هاتفك يوقف GhalBol والشاشة مطفأة. في هواتف كثيرة إعداد ثانٍ لذلك.\n\nابحث عن GhalBol في الصفحة التالية واسمح له بالبدء تلقائيًا وبالعمل في الخلفية.
+background_free	يسمح هاتفك لـ GhalBol بالعمل والشاشة مطفأة. يمكن أن تصلك الرسائل والمكالمات.
 background_open	افتح إعدادات الهاتف
 allow_title	هاتفك لا يسمح بهذا
 allow_notices	الإشعارات

@@ -1,8 +1,8 @@
-# AI agent guide — Ghal Bol workspace
+# AI agent guide — GhalBol workspace
 
 **Read this file first** in a new session. Then **`docs/DESIGN.md`** before changing P2P, acks, invites, or persistence. Transport: **`docs/TRANSPORT.md`** — especially § **Connectivity lifecycle**, § **Network truth**, § **Asymmetric LAN↔WAN mux recovery**. UI shell: **`docs/MAKEPAD_UI.md`**. Names: **`docs/GHALBOL_BRAND.md`**. Makepad faces (selection / wrap / intent): **`.cursor/rules/makepad-layout-faces.mdc`**. Responsive (narrow **and** graceful growth on wide): **`.cursor/rules/responsive-graceful-wide.mdc`** · DESIGN § Always responsive.
 
-**Names:** **Gotigin** = trademark. **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** = company. **Ghal Bol** = communication brand (parallel to Kumkaj’s BOS brand). The shipping product is the **Ghal Bol messenger** under `apps/ghalbol/` (public app name Ghal Bol, `com.ghalbol`). Do not invent a camel-case **GhalBol** brand. UI is per-product; `ghalbol_core` is the shared communication logic stack. Identifiers (`ghalbol_*`, `ghalbol://`, on-disk names) stay one word.
+**Names:** **Gotigin** = trademark. **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** = company. **GhalBol** = communication brand (parallel to Kumkaj’s BOS brand). The shipping product is the **GhalBol messenger** under `apps/ghalbol/` (public app name GhalBol, `com.ghalbol`). Write the name as one word, **GhalBol**; “Ghal Bol” only in a title. UI is per-product; `ghalbol_core` is the shared communication logic stack. Identifiers (`ghalbol_*`, `ghalbol://`, on-disk names) stay one word.
 
 **Connectivity policy (agents):** `docs/TRANSPORT.md` § **Connectivity lifecycle**, § **Network truth**, § **Parallel LAN + WAN transport**. Do **not** throttle coord bridge lookup or WAN recovery ticks because of informal “don’t flood” notes — throttle **storms** only. Register when **publishable endpoints change**, not every tick.
 
@@ -23,7 +23,7 @@
  local ISP breakage, never for loopback / LAN / IP-literal endpoints) — `ghalbol_core::reachability`,
  [docs/REACHABILITY_PLAN.md](docs/REACHABILITY_PLAN.md).
 1. **`ghalbol_core` (Rust) owns all product logic** — crypto, keystore, **text** (`delivery_runtime`), **calls** (native connect), contacts, transcripts, invite codec. The app calls **`ghalbol_core::host`** in-process.
-2. **`ghalbol_app` (Makepad 2) is the only Ghal Bol UI.** Screens, navigation, hub, composer, and delivery ticks. Hub peers are **Chats · Contacts · Invite · Settings** (+ Lock) — no More hub; selection is idle+active Overlay (`paint_nav_tabs`). Intent→face: navigate = `HubDestBtn`, submit = `Go`/`StackPrimaryBtn`, destroy = `Stop`. **Do not re-implement ack policy, outbox, or transcript merge in the UI.** The open room is **`host::set_open_room`**. App visibility (read gate) is **`host::set_app_visible`**. **Do not** HTTP coord lookup or register from the UI. Splash is `script_mod!`. Where Makepad 2 lacks a widget, fill the gap in Splash. See `docs/MAKEPAD_UI.md`.
+2. **`ghalbol_app` (Makepad 2) is the only GhalBol UI.** Screens, navigation, hub, composer, and delivery ticks. Hub peers are **Chats · Contacts · Invite · Settings** (+ Lock) — no More hub; selection is idle+active Overlay (`paint_nav_tabs`). Intent→face: navigate = `HubDestBtn`, submit = `Go`/`StackPrimaryBtn`, destroy = `Stop`. **Do not re-implement ack policy, outbox, or transcript merge in the UI.** The open room is **`host::set_open_room`**. App visibility (read gate) is **`host::set_app_visible`**. **Do not** HTTP coord lookup or register from the UI. Splash is `script_mod!`. Where Makepad 2 lacks a widget, fill the gap in Splash. See `docs/MAKEPAD_UI.md`.
 3. **`docs/DESIGN.md` is canonical** for architecture; **`docs/TRANSPORT.md`** for transport and connectivity policy. Wire detail: `docs/GHALBOL_DM_MSG_V1.md`. Invites: `docs/GHALBOL_URI_SCHEME.md`. If code and agent-editable docs disagree, **fix both in the same change**.
 4. **Guest scans host QR** — guest stores host `public_key_hex` and dials. **Host may have zero contacts** until first inbound. **Never** require mutual QR or “both sides need each other’s key from QR”.
 5. **Do not stop / restart native connect on every contact change** — use `register_dm_peer` / `sync_contacts` hot-register only.
@@ -37,7 +37,7 @@
 | Path | Role |
 |------|------|
 | `ghalbol_core/` | Rust library (`rlib`). Product logic. UI entry: `host` |
-| `apps/ghalbol/` | Makepad 2 UI (Ghal Bol chat). Calls `ghalbol_core::host` in-process |
+| `apps/ghalbol/` | Makepad 2 UI (GhalBol chat). Calls `ghalbol_core::host` in-process |
 | `ghalbol_coord/` | Coordination + WAN call bridge |
 | `ghalbol_delivery/` | Delivery server (text mailbox) |
 | `tools/` | Per-product cargo entrypoints (`ghalbol-dev`, `ghalbol-windows-dev`, `ghalbol-android-dev`) |
@@ -130,8 +130,8 @@ cargo check -p ghalbol_app --target x86_64-pc-windows-gnu # Windows (CI)
 
 # Packaging
 ./scripts/package-windows.sh          # production Windows folder → dist/windows/
-./apps/ghalbol/scripts/msi.sh         # per-user MSI → dist/Ghal Bol-<ver>.msi
-./apps/ghalbol/scripts/msix.sh        # Store MSIX → dist/Ghal Bol-<ver>.msix
+./apps/ghalbol/scripts/msi.sh         # per-user MSI → dist/GhalBol-<ver>.msi
+./apps/ghalbol/scripts/msix.sh        # Store MSIX → dist/GhalBol-<ver>.msix
 ./scripts/package_linux_release.sh    # Linux tarball
 ./scripts/package_linux_deb_rpm.sh    # .deb and .rpm from the same build → dist/
 ./scripts/package_arch.sh             # Arch Linux package (makepkg) → dist/

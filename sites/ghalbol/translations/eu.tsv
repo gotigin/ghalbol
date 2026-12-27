@@ -14,14 +14,14 @@ data_deletion	Datuen ezabatzea
 cancellation	Ezeztapena
 about	Guri buruz
 back_home	Itzuli hasierara
-home_title	Ghal Bol — mezularia zifratua
+home_title	GhalBol — mezularia zifratua
 hero_title	Zure txat zifratua.
 hero_lede	1:1 testua eta ahots/bideo deiak — telefono-zenbakirik gabe, gakoak eta transkripzioak zure gailuan.
 cta_see	Ikusi mezularia
 cta_play	Eskuratu Playen
-hero_alt	Ghal Bol: denbora errealean, pribatua, mezuak eta deiak gailutik gailura
+hero_alt	GhalBol: denbora errealean, pribatua, mezuak eta deiak gailutik gailura
 product_eyebrow	Produktua
-product_title	Ghal Bol mezularia
+product_title	GhalBol mezularia
 feat_e2e_title	Muturretik muturrerako txata
 feat_e2e_body	Mezuak zure gailuan zigilatzen dira. Entrega-postontziak testu zifratu opakua bakarrik gordetzen du hartzaileak baieztatu arte.
 feat_call_title	Ahots- eta bideo-deiak
@@ -30,31 +30,31 @@ feat_id_title	Gailuaren identitatea
 feat_id_body	Instalazio bakoitzak identitate kriptografiko lokal bat sortzen du. Gonbidatu QR edo esteka bidez — telefono-zenbakirik eta saio sozialik gabe.
 cta_google_play	Google Play
 cta_linux_dl	Linux deskarga
-invite_eyebrow	Ghal Bol · Gonbidapenak
+invite_eyebrow	GhalBol · Gonbidapenak
 invite_band_title	Eskaneatu behin. Konektatu linean zaudenean.
-invite_step1	Partekatu https://ghalbol.com/connect/… esteka edo QR Ghal Boleko Gonbidapenetik.
-invite_step2	Ghal Bolen irekitzen dute (edo lehenik Play / Linux bidez instalatzen dute).
+invite_step1	Partekatu https://ghalbol.com/connect/… esteka edo QR GhalBoleko Gonbidapenetik.
+invite_step2	GhalBolen irekitzen dute (edo lehenik Play / Linux bidez instalatzen dute).
 invite_step3	Biak eskuragarri daudenean, txata eta deiak konektatzen dira.
-plat_eyebrow	Ghal Bol · Plataformak
+plat_eyebrow	GhalBol · Plataformak
 plat_title	Gaur Android eta Linux
 plat_android	Android
-plat_android_body	Instalatu Ghal Bol Playtik. Egiaztatutako App Links gonbidapenak aplikazioan zuzenean irekitzen dituzte ahal denean.
+plat_android_body	Instalatu GhalBol Playtik. Egiaztatutako App Links gonbidapenak aplikazioan zuzenean irekitzen dituzte ahal denean.
 cta_open_play	Ireki Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Atera argitalpen-artxiboa, gero ./install.sh (erabiltzaileko) edo ./run.sh bertan probatzeko.
 names_eyebrow	Izenak
 names_title	Marka erregistratua, enpresa, marka
-names_body	Gotigin marka erregistratua da (Teknologia aurkikuntzarekin elkartzen den tokia). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED enpresa da. Ghal Bol komunikazio-produktuen marka da; gune hau ghalbol.com da. Mezularia da gaur ateratzen dena. Pakete-izenak eta domeinua ghalbol geratzen dira — hitz bat. Ez dago camel-case marka bereizirik.
+names_body	Gotigin marka erregistratua da (Teknologia aurkikuntzarekin elkartzen den tokia). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED enpresa da. GhalBol komunikazio-produktuen marka da; gune hau ghalbol.com da. Mezularia da gaur ateratzen dena. Pakete-izenak eta domeinua ghalbol geratzen dira — hitz bat. Ez dago camel-case marka bereizirik.
 linux_eyebrow	Mahaigaina
-linux_title	Ghal Bol Linuxerako
+linux_title	GhalBol Linuxerako
 linux_lead	x86_64 ekoizpen-paketea. Atera artxiboa eta exekutatu ./install.sh (erabiltzaileko, ~/.local barruan) edo ./run.sh bertan probatzeko.
 linux_download	Deskargatu Linux paketea
 invite_kicker	Gonbidapena
-invite_h1	Bat egin Ghal Bolen
+invite_h1	Bat egin GhalBolen
 invite_embedded_title	Beste aplikazio baten barruan irekita (adib. WhatsApp)
-invite_embedded_body	Nabigatzaile txertatu honek ezin du Ghal Bol ireki. Ukitu menua eta ireki orri hau Chrome-n, edo kopiatu aplikazioaren esteka eta itsatsi Ghal Bol → Bat egin atalean.
-invite_hint	Ukitu behean Ireki Ghal Bolen. Ez bada ezer gertatzen, kopiatu aplikazioaren esteka eta itsatsi Ghal Bol (Bat egin) barruan.
-invite_open	Ireki Ghal Bolen
+invite_embedded_body	Nabigatzaile txertatu honek ezin du GhalBol ireki. Ukitu menua eta ireki orri hau Chrome-n, edo kopiatu aplikazioaren esteka eta itsatsi GhalBol → Bat egin atalean.
+invite_hint	Ukitu behean Ireki GhalBolen. Ez bada ezer gertatzen, kopiatu aplikazioaren esteka eta itsatsi GhalBol (Bat egin) barruan.
+invite_open	Ireki GhalBolen
 copy_web	Kopiatu web esteka
 copy_app	Kopiatu aplikazioaren esteka
 invite_install	Instalatu aplikazioa
@@ -63,7 +63,7 @@ copy_done	{label} kopiatu da
 copy_prompt	Kopiatu {label} hau
 label_web	Web esteka
 label_app	Aplikazioaren esteka
-notfound_title	Orria ez da aurkitu — Ghal Bol
+notfound_title	Orria ez da aurkitu — GhalBol
 notfound_h1	Orria ez da aurkitu
 notfound_body	Ez dago ezer helbide honetan. Gonbidapen-esteka batek itxura hau du: ghalbol.com/connect/… — egiaztatu osorik kopiatu dela.
 lang_search_placeholder	Bilatu {n} hizkuntzen artean…

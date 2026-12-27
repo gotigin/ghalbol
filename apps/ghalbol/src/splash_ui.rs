@@ -20,7 +20,7 @@ script_mod! {
             }
             main_window := Window{
                 window.inner_size: vec2(1180, 760)
-                window.title: "Ghal Bol"
+                window.title: "GhalBol"
                 // A press on an empty place may begin a scroll, which leaves the keyboard open.
                 // A tap there closes it: a text field gives up the cursor by itself.
                 grab_key_focus: false
@@ -108,7 +108,7 @@ script_mod! {
                                     // Fit + parent align:Center so the brand sits on the same axis as the form.
                                     Selectable{
                                         width: Fit
-                                        text: "Ghal Bol"
+                                        text: "GhalBol"
                                         draw_text.color: look.ink
                                         draw_text.text_style.font_size: 30
                                     }
@@ -322,7 +322,7 @@ script_mod! {
                             HeadRow{
                                 padding: Inset{left: 12. right: 0. top: 0. bottom: 0.}
                                 Label{
-                                    text: "Ghal Bol"
+                                    text: "GhalBol"
                                     padding: 0
                                     draw_text.color: look.brand_ink
                                     draw_text.text_style.font_size: 15
@@ -393,7 +393,7 @@ script_mod! {
                                     spacing: 0
                                     roster_title_row := HeadRow{
                                         Label{
-                                            text: "Ghal Bol"
+                                            text: "GhalBol"
                                             padding: 0
                                             draw_text.color: look.ink
                                             draw_text.text_style.font_size: 17

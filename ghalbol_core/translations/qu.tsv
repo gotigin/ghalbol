@@ -54,7 +54,7 @@ key	Pakasqa kichana
 key_body	Uraypi app pakasqa simiykita qillqay, hinaspa kichanata rikuchiy. Sapallayki kaspalla kayta ruway.
 password	Pakasqa simita tikray
 password_body	Kunan app pakasqa simiykita qillqay, hinaspa musuq pakasqa simita iskay kutita. Ñawpaq waqaychasqakunaqa mawk'a pakasqa simiwanraqmi llamk'an, chayrayku kay qhipata musuq waqaychasqata hurquy.
-about	Ghal Bolmanta
+about	GhalBolmanta
 about_body	Puntanmanta puntankama pakasqa willakuy app. Sapa antachan kikin rimanakuy qillqasqanta waqaychan.
 no_status	Mana imayna kasqa kanchu
 back	Kutiy
@@ -180,16 +180,16 @@ changing_password	Pakasqa simita tikrachkan…
 notify_new_message	Musuq willakuy
 notify_voice_message	Kunka willakuy
 notify_file	Archivo
-notify_open_app	Ghal Bol kichay
+notify_open_app	GhalBol kichay
 notify_incoming_call	Chayamuq waqyay
 notify_calling	{name} waqyamusunki
-notify_calling_tap_desktop	{name} waqyamusunki — Ghal Bolpi kutichinaykipaq ñit'iy
+notify_calling_tap_desktop	{name} waqyamusunki — GhalBolpi kutichinaykipaq ñit'iy
 notify_unlock_to_receive	Willakuykunata chaskinaykipaq pakasqa simiykita qillqay
-notify_boot_title	Ghal Bol wañusqa — manam willakuykunata waqyaykunatapas chaskiwaqchu
-notify_boot_body	Telefonoyki wakmanta qallarirqan, chayrayku Ghal Bol sayarirqan. Kichanaykipaq, kichaykunaykipaqwan kaypi ñit'iy. Chayta ruwanaykikama, musuq willakuykunapas waqyaykunapas manam chayamusunkichu.
-notify_update_title	Ghal Bol musuqchasqa — willakuykunata chaskinaykipaq kichay
-notify_update_body	Musuqchayqa Ghal Bolta wichqarqan. Kichanaykipaq, kichaykunaykipaqwan kaypi ñit'iy. Chayta ruwanaykikama, musuq willakuykunapas waqyaykunapas manam chayamusunkichu.
-biometric_prompt_title	Ghal Bol kichay
+notify_boot_title	GhalBol wañusqa — manam willakuykunata waqyaykunatapas chaskiwaqchu
+notify_boot_body	Telefonoyki wakmanta qallarirqan, chayrayku GhalBol sayarirqan. Kichanaykipaq, kichaykunaykipaqwan kaypi ñit'iy. Chayta ruwanaykikama, musuq willakuykunapas waqyaykunapas manam chayamusunkichu.
+notify_update_title	GhalBol musuqchasqa — willakuykunata chaskinaykipaq kichay
+notify_update_body	Musuqchayqa GhalBolta wichqarqan. Kichanaykipaq, kichaykunaykipaqwan kaypi ñit'iy. Chayta ruwanaykikama, musuq willakuykunapas waqyaykunapas manam chayamusunkichu.
+biometric_prompt_title	GhalBol kichay
 biometric_prompt_subtitle	Biometríawan takyachiy
 biometric_use_password	Pakasqa simita llamk'achiy
 
@@ -204,7 +204,7 @@ err_picture	Siq'ita mana ñawinchay atikurqanchu.
 err_invite	Kay minkakuyta mana ñawinchay atikurqanchu.
 err_identity	Runa kayniykita mana kichay nitaq waqaychay atikurqanchu.
 err_security	Huk waqaychakuy qhawarisqa mana allinchu karqan.
-err_network	Ghal Bol llikaman mana chayay atikurqanchu.
+err_network	GhalBol llikaman mana chayay atikurqanchu.
 err_message	Willakuyta mana ruwakuy atikurqanchu.
 err_storage	Kay antachapi willakunakunata mana ñawinchay nitaq qillqay atikurqanchu.
 err_other	Imapas mana allinchu rikurirqan.
@@ -221,7 +221,7 @@ msg_key_other_identity	Kay pakasqa kichanaqa huk runa kaypaqmi.
 msg_biometric_not_available	Biometría kichayqa manam kanchu.
 msg_biometric_enabled	Biometría kichay hap'ichisqa. Runa kay pantallamanta kichawaqmi.
 msg_identity_deleted	Runa kay kay antachamanta pichasqa
-msg_not_a_copy	Chay willañiqiqa manan Ghal Bol cuentachu.
+msg_not_a_copy	Chay willañiqiqa manan GhalBol cuentachu.
 msg_reveal_key_warning	Pipas kay kichanayuq kaspaqa kay runa kayta kamachinmanmi.
 msg_password_changed	Pakasqa simi tikrasqa. Musuq waqaychasqata hurquy. Ñawpaq waqaychasqakunaqa mawk'a pakasqa simiwanraqmi llamk'anku.
 msg_enter_current_and_new	Kunan pakasqa simita musuq pakasqa simitawan qillqay.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Rikuchisqa kichanaqa manam allinchu.
 msg_invalid_peer	Kontaktoqa manam allinchu.
 msg_invalid_recipient	Chaskiqqa manam allinchu.
 msg_peer_is_self	Manam kikiykipa runa kayniykitaqa kontakto hina churawaqchu.
-msg_not_an_invite	Kayqa manam Ghal Bol minkakuychu.
+msg_not_an_invite	Kayqa manam GhalBol minkakuychu.
 msg_invite_too_long	Minkakuy t'inkiqa ancha sunim.
 msg_not_unlocked	Appqa manam kichasqachu.
 msg_identity_not_unlocked	Runa kayqa manam kichasqachu.
@@ -326,10 +326,10 @@ msg_delivery_connected	T'inkisqa: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Rakiy: {used} / {total} ({percent}%)
 msg_delivery_stored	Waqaychasqa willakuykuna: {count}
-msg_alternate_path	Ghal Bolman chayanapaq huk ñanta llamk'achichkan.
+msg_alternate_path	GhalBolman chayanapaq huk ñanta llamk'achichkan.
 msg_no_network	Manam llika kanchu — willakuykunaqa antacha t'inkikunankama suyanqa.
 msg_network_blocked_locally	Kay llikaqa kaypi hark'asqa rikch'akun (Wi‑Fi yaykuy utaq DNS). Willakuykunaqa suyachkanmi.
-msg_hosts_blocked	Ghal Bol servidorkunaqa kay llikapi hark'asqa rikch'akun. Tor kaptinqa huk ñanta mask'achkan.
+msg_hosts_blocked	GhalBol servidorkunaqa kay llikapi hark'asqa rikch'akun. Tor kaptinqa huk ñanta mask'achkan.
 msg_delivery_offline	Chayachiyqa mana t'inkisqachu — willakuy suyachkan; willakuy wasi kaptinmi huk runa chaskinqa.
 msg_delivery_offline_error	Chayachiyqa mana t'inkisqachu — willakuy suyachkan. {error}
 msg_queued_until_online	T'inkikunankama suyachkan
@@ -365,7 +365,7 @@ copy	Kopiay
 edit	Allichay
 edited	Allichasqa
 not_signed	Mana firmayuq
-not_signed_why	Kay willayqa manan firmayuqchu, chayrayku qhipaman mana pipas pi qillqasqanta rikuchiyta atinqachu. Yaqa sapa kutin Ghal Bolpa ñawpaq kaqninmanta kachamusqa kayninta niyta munan.
+not_signed_why	Kay willayqa manan firmayuqchu, chayrayku qhipaman mana pipas pi qillqasqanta rikuchiyta atinqachu. Yaqa sapa kutin GhalBolpa ñawpaq kaqninmanta kachamusqa kayninta niyta munan.
 pin	Takyachiy
 unpin	Takyachisqata qichuy
 delete_for_me	Ñuqallapaq pichay
@@ -383,7 +383,7 @@ help	Yanapay
 licences	Kichasqa qallariy lisinsiyakuna
 report	Willay
 report_body	{email} nisqaman qillqay ima pasasqanta. Kay runata hark'ayta atillankitaq.
-problem_nav	Ghal Bol sasachakuyniyuq karqan — willakuyta apachiy
+problem_nav	GhalBol sasachakuyniyuq karqan — willakuyta apachiy
 problem_body	Kay willakuyqa nin maypi app pantasqanta. Manam willakuykuna, sutikuna, kichanakuna kanchu.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Cuentaykita kutichikuy
 copy_title	Kay antachata chinkachinki utaq app-ta qichunki chayqa
 copy_intro	Cuentayki kontaktoykikunapas kayllapin kan. Manan huk runapa kanchu, ñuqaykupapas manan. Huk kopiata waqaychay kutichikunaykipaq.
 copy_google	Google waqaychasqaykipi kopia
-copy_google_body	Kikillanmanta kutimun Ghal Bol-ta yapamanta churaptiyki.
+copy_google_body	Kikillanmanta kutimun GhalBol-ta yapamanta churaptiyki.
 copy_need	Imatan munanki
-copy_google_need	Ghal Bol pakasqa simiyki, huk Google cuenta, kay telefonopi qhawana wichq'anapas.
+copy_google_need	GhalBol pakasqa simiyki, huk Google cuenta, kay telefonopi qhawana wichq'anapas.
 copy_who	Pitaq chayman chayanman
-copy_google_who	Googleqa kopiata waqaychan, ichaqa manan kichayta atinchu. Google rikuyta atin Ghal Bol-ta llamk'achisqaykita.
+copy_google_who	Googleqa kopiata waqaychan, ichaqa manan kichayta atinchu. Google rikuyta atin GhalBol-ta llamk'achisqaykita.
 copy_know	Allinmi yachay
 copy_google_know	Telefonoqa kikinmi kopiata ruwan, aswan sapa iskay kimsa horakunallapi.
 copy_file	Qam waqaychasqayki willañiqi
 copy_file_body	Maypi munasqaykipi waqaychanki, ahinataq computadorapi utaq USB-pi.
-copy_file_need	Willañiqi, Ghal Bol pakasqa simiykipas. Huk telefonopipas computadorapipas llamk'anmi.
+copy_file_need	Willañiqi, GhalBol pakasqa simiykipas. Huk telefonopipas computadorapipas llamk'anmi.
 copy_file_who	Willañiqiyuq pakasqa simiykiyuqpas kaq runalla.
 copy_file_know	Qhipaman yapasqayki runakunaqa manan chaypichu. Mayninpi musuq willañiqita waqaychay.
 copy_messages	Willayniykikunatapas churay
@@ -421,7 +421,7 @@ copy_save_file	Musuq willañiqita waqaychay
 copy_settings_note	Sapa kopiaqa ruwasqa kaptin pakasqa simiykillawanmi kichakun.
 copy_explain	Sapanka imata ruwasqanta ñawinchay
 copy_welcome	Allin kutimuy
-copy_found	Cuentaykita Google waqaychasqaykipi tarirqayku. Kichanaykipaq Ghal Bol pakasqa simiykita qillqay.
+copy_found	Cuentaykita Google waqaychasqaykipi tarirqayku. Kichanaykipaq GhalBol pakasqa simiykita qillqay.
 copy_file_found	Kayqa cuentaykipa willañiqinmi. Waqaychasqayki pacha pakasqa simiykita qillqay.
 copy_open	Cuentayta kichay
 copy_use_file	Cuentaypa willañiqinta llamk'achiy
@@ -436,7 +436,7 @@ old_send_body	Kay runaqa kay rimanakuypa llapan willayninkunata mañakuchkan. Ñ
 old_sent	Ñawpa willaykuna apachisqaña
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atinki
+notify_on	GhalBol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atinki
 
 # ——— First start ———
 first_start_note	Ruwana wakichikuchkan. Kayqa churasqa utaq musuqchasqa qhepallanmi necesario.
@@ -453,9 +453,9 @@ only_chat_line	Kay rimanakuylla kichasqa kachkan. Wakin tukuypaqqa pakasqa simiy
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Pantalla wañusqa kaptin willakuykuna, waqyaykunapas
-background_limited	Bateriata waqaychanapaq, pantalla wañusqa kaptin telefonoyki Ghal Bol nisqata sayachinman. Chaymanta willakuykuna qhipata chayamun, huk waqyaytapas chinkachiwaqmi.\n\nQatiq p'anqapi, Ghal Bol bateriata mana hark'asqa llamk'achichun.
-background_maker	Telefonoyki pantalla wañusqa kaptin Ghal Bol nisqata sayachichkanraqmi. Achka telefonokuna chaypaq iskay kaq churanata hap'in.\n\nQatiq p'anqapi Ghal Bol nisqata maskhay, hinaspa kikillanmanta qallarichun, qhipapipas llamk'achun.
-background_free	Telefonoyki pantalla wañusqa kaptinpas Ghal Bol llamk'ananta saqin. Willakuykuna, waqyaykunapas chayamusunkiman.
+background_limited	Bateriata waqaychanapaq, pantalla wañusqa kaptin telefonoyki GhalBol nisqata sayachinman. Chaymanta willakuykuna qhipata chayamun, huk waqyaytapas chinkachiwaqmi.\n\nQatiq p'anqapi, GhalBol bateriata mana hark'asqa llamk'achichun.
+background_maker	Telefonoyki pantalla wañusqa kaptin GhalBol nisqata sayachichkanraqmi. Achka telefonokuna chaypaq iskay kaq churanata hap'in.\n\nQatiq p'anqapi GhalBol nisqata maskhay, hinaspa kikillanmanta qallarichun, qhipapipas llamk'achun.
+background_free	Telefonoyki pantalla wañusqa kaptinpas GhalBol llamk'ananta saqin. Willakuykuna, waqyaykunapas chayamusunkiman.
 background_open	Telefonop churanankunata kichay
 allow_title	Telefonoyki kayta mana saqinchu
 allow_notices	Willakuykuna

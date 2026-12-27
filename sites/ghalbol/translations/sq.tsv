@@ -14,14 +14,14 @@ data_deletion	Fshirja e të dhënave
 cancellation	Anulimi
 about	Rreth nesh
 back_home	Kthehu te kreu
-home_title	Ghal Bol — lajmëtar i shifruar
+home_title	GhalBol — lajmëtar i shifruar
 hero_title	Bisedë e shifruar që është e juaja.
 hero_lede	Tekst 1:1 dhe thirrje zëri/video — pa numër telefoni, çelësat dhe transkriptet në pajisjen tuaj.
 cta_see	Shihni lajmëtarin
 cta_play	Merreni në Play
-hero_alt	Ghal Bol: në kohë reale, privat, mesazhe dhe thirrje nga pajisja te pajisja
+hero_alt	GhalBol: në kohë reale, privat, mesazhe dhe thirrje nga pajisja te pajisja
 product_eyebrow	Produkti
-product_title	Lajmëtari Ghal Bol
+product_title	Lajmëtari GhalBol
 feat_e2e_title	Bisedë nga skaji në skaj
 feat_e2e_body	Mesazhet vulosen në pajisjen tuaj. Kutia e dorëzimit mban vetëm tekst të shifruar të errët derisa marrësi ta konfirmojë.
 feat_call_title	Thirrje zëri dhe video
@@ -30,31 +30,31 @@ feat_id_title	Identitet që i përket pajisjes
 feat_id_body	Çdo instalim krijon një identitet kriptografik lokal. Ftoni me QR ose lidhje — pa numër telefoni dhe pa hyrje shoqërore.
 cta_google_play	Google Play
 cta_linux_dl	Shkarkim Linux
-invite_eyebrow	Ghal Bol · Ftesa
+invite_eyebrow	GhalBol · Ftesa
 invite_band_title	Skanoni një herë. Lidhuni kur jeni në linjë.
-invite_step1	Ndani lidhjen https://ghalbol.com/connect/… ose QR nga Ftesa në Ghal Bol.
-invite_step2	E hapin në Ghal Bol (ose e instalojnë së pari nga Play / Linux).
+invite_step1	Ndani lidhjen https://ghalbol.com/connect/… ose QR nga Ftesa në GhalBol.
+invite_step2	E hapin në GhalBol (ose e instalojnë së pari nga Play / Linux).
 invite_step3	Kur të dy janë të arritshëm, biseda dhe thirrjet lidhen.
-plat_eyebrow	Ghal Bol · Platformat
+plat_eyebrow	GhalBol · Platformat
 plat_title	Sot Android dhe Linux
 plat_android	Android
-plat_android_body	Instaloni Ghal Bol nga Play. App Links të verifikuara i hapin ftesat drejt në aplikacion kur është e mundur.
+plat_android_body	Instaloni GhalBol nga Play. App Links të verifikuara i hapin ftesat drejt në aplikacion kur është e mundur.
 cta_open_play	Hap Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Çpaketoni arkivin e lëshimit, pastaj ./install.sh (për përdorues) ose ./run.sh për ta provuar në vend.
 names_eyebrow	Emrat
 names_title	Markë tregtare, kompani, markë
-names_body	Gotigin është marka tregtare (Ku teknologjia takon zbulimin). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED është kompania. Ghal Bol është marka për produktet e komunikimit; ky sajt është ghalbol.com. Lajmëtari është ajo që del sot. Emrat e paketave dhe domeni mbeten ghalbol — një fjalë. Nuk ka markë të veçantë camel-case.
+names_body	Gotigin është marka tregtare (Ku teknologjia takon zbulimin). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED është kompania. GhalBol është marka për produktet e komunikimit; ky sajt është ghalbol.com. Lajmëtari është ajo që del sot. Emrat e paketave dhe domeni mbeten ghalbol — një fjalë. Nuk ka markë të veçantë camel-case.
 linux_eyebrow	Desktopi
-linux_title	Ghal Bol për Linux
+linux_title	GhalBol për Linux
 linux_lead	Paketë prodhimi x86_64. Çpaketoni arkivin dhe nisni ./install.sh (për përdorues, në ~/.local) ose ./run.sh për ta provuar në vend.
 linux_download	Shkarkoni paketën Linux
 invite_kicker	Ftesë
-invite_h1	Bashkohuni në Ghal Bol
+invite_h1	Bashkohuni në GhalBol
 invite_embedded_title	Hapur brenda një aplikacioni tjetër (p.sh. WhatsApp)
-invite_embedded_body	Ky shfletues i brendshëm nuk mund të hapë Ghal Bol. Prekni menynë dhe hapeni këtë faqe në Chrome, ose kopjoni lidhjen e aplikacionit dhe ngjiteni te Ghal Bol → Bashkohu.
-invite_hint	Prekni Hap në Ghal Bol më poshtë. Nëse nuk ndodh asgjë, kopjoni lidhjen e aplikacionit dhe ngjiteni te Ghal Bol (Bashkohu).
-invite_open	Hap në Ghal Bol
+invite_embedded_body	Ky shfletues i brendshëm nuk mund të hapë GhalBol. Prekni menynë dhe hapeni këtë faqe në Chrome, ose kopjoni lidhjen e aplikacionit dhe ngjiteni te GhalBol → Bashkohu.
+invite_hint	Prekni Hap në GhalBol më poshtë. Nëse nuk ndodh asgjë, kopjoni lidhjen e aplikacionit dhe ngjiteni te GhalBol (Bashkohu).
+invite_open	Hap në GhalBol
 copy_web	Kopjo lidhjen e uebit
 copy_app	Kopjo lidhjen e aplikacionit
 invite_install	Instalo aplikacionin
@@ -63,7 +63,7 @@ copy_done	{label} u kopjua
 copy_prompt	Kopjo këtë {label}
 label_web	Lidhje uebi
 label_app	Lidhje aplikacioni
-notfound_title	Faqja nuk u gjet — Ghal Bol
+notfound_title	Faqja nuk u gjet — GhalBol
 notfound_h1	Faqja nuk u gjet
 notfound_body	Nuk ka asgjë në këtë adresë. Një lidhje ftese duket si ghalbol.com/connect/… — kontrolloni që është kopjuar e plotë.
 lang_search_placeholder	Kërko në {n} gjuhë…

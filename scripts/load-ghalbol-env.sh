@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Source from other scripts:  source "$ROOT/scripts/load-ghalbol-env.sh" development
-# Exports keys from the Ghal Bol env file and sets GHALBOL_ENV.
+# Exports keys from the GhalBol env file and sets GHALBOL_ENV.
 #
 # Product env files live with each app crate (apps/<app>/env/, not the
-# workspace root) so every Ghal Bol product owns its own ids/labels.
+# workspace root) so every GhalBol product owns its own ids/labels.
 # Which app: GHALBOL_ENV_DIR wins, else GHALBOL_APP_DIR, else apps/ghalbol.
 load_ghalbol_env() {
   local name="${1:?usage: load_ghalbol_env development|production}"
   case "$name" in
     development|production) ;;
     *)
-      echo "Invalid Ghal Bol env profile: $name (want development|production)" >&2
+      echo "Invalid GhalBol env profile: $name (want development|production)" >&2
       return 1
       ;;
   esac
   local root="${GHALBOL_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
   local file="${GHALBOL_ENV_DIR:-${GHALBOL_APP_DIR:-$root/apps/ghalbol}/env}/${name}.env"
   if [[ ! -f "$file" ]]; then
-    echo "Missing Ghal Bol env file: $file" >&2
+    echo "Missing GhalBol env file: $file" >&2
     return 1
   fi
   # Do not inherit product ids from the caller shell — a stale export must not
@@ -30,7 +30,7 @@ load_ghalbol_env() {
     GHALBOL_COORD_INSECURE_TLS
   local -A _ghalbol_env_from_file=()
   local file_ghalbol_env=""
-  # Parse KEY=VALUE (don't `source` — unquoted spaces break bash, e.g. Ghal Bol Dev).
+  # Parse KEY=VALUE (don't `source` — unquoted spaces break bash, e.g. GhalBol Dev).
   while IFS= read -r line || [[ -n "$line" ]]; do
     line="${line#"${line%%[![:space:]]*}"}"
     [[ -z "$line" || "$line" == \#* ]] && continue
@@ -82,7 +82,7 @@ load_ghalbol_env() {
       fi
     done
   fi
-  echo "Ghal Bol env: $name (APP_ID=${GHALBOL_APP_ID} LABEL=${GHALBOL_APP_LABEL} COORD=${GHALBOL_COORD_URLS:-} DELIVERY=${GHALBOL_DELIVERY_URL:-})"
+  echo "GhalBol env: $name (APP_ID=${GHALBOL_APP_ID} LABEL=${GHALBOL_APP_LABEL} COORD=${GHALBOL_COORD_URLS:-} DELIVERY=${GHALBOL_DELIVERY_URL:-})"
 }
 
 # Loopback or RFC 1918 IPv4 literal (mirrors ghalbol_core::endpoint_policy::check_dev_host).

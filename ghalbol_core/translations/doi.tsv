@@ -50,7 +50,7 @@ key	प्राइवेट की
 key_body	थल्लै अपना ऐप पासवर्ड लिखो, फ्ही की दिक्खो। एह् सिर्फ कुसै निजी थाह्र पर करो।
 password	पासवर्ड बदलो
 password_body	अपना मौजूदा ऐप पासवर्ड लिखो, फ्ही नमां पासवर्ड दो बारी। पराने बैकअप पराने पासवर्ड कन्नै गै खुलदे न, इस करी इसदे बाद नमां बैकअप एक्सपोर्ट करो।
-about	Ghal Bol दे बारे च
+about	GhalBol दे बारे च
 about_body	एंड-टू-एंड इनक्रिप्टेड मैसेंजर। हर डिवाइस अपना चैट रिकॉर्ड आपूं रखदा ऐ।
 no_status	कोई स्टेटस नेईं
 back	वापस
@@ -166,16 +166,16 @@ changing_password	पासवर्ड बदलोआ करदा ऐ…
 notify_new_message	नमां संदेश
 notify_voice_message	वॉइस संदेश
 notify_file	फाइल
-notify_open_app	Ghal Bol खोह्लो
+notify_open_app	GhalBol खोह्लो
 notify_incoming_call	आंदी कॉल
 notify_calling	{name} कॉल करा करदा ऐ
-notify_calling_tap_desktop	{name} कॉल करा करदा ऐ — Ghal Bol च जवाब देने आस्तै दबाओ
+notify_calling_tap_desktop	{name} कॉल करा करदा ऐ — GhalBol च जवाब देने आस्तै दबाओ
 notify_unlock_to_receive	संदेश हासल करने आस्तै अपना पासवर्ड लिखो
-notify_boot_title	Ghal Bol बंद ऐ — तुसें गी संदेश जां कॉल नेईं औंगन
-notify_boot_body	तुंदा फोन दबारा चालू होआ, इस करी Ghal Bol रुकी गेआ। इसगी खोह्लने ते अनलॉक करने आस्तै इत्थें दबाओ। जिच्चर तुस एह् नेईं करदे, नमें संदेश ते कॉल तुंदे तगर नेईं पुज्जङन।
-notify_update_title	Ghal Bol अपडेट होई गेआ — संदेश लैंदे रौह्ने आस्तै इसगी खोह्लो
-notify_update_body	अपडेट ने Ghal Bol बंद करी दित्ता। इसगी खोह्लने ते अनलॉक करने आस्तै इत्थें दबाओ। जिच्चर तुस एह् नेईं करदे, नमें संदेश ते कॉल तुंदे तगर नेईं पुज्जङन।
-biometric_prompt_title	Ghal Bol अनलॉक करो
+notify_boot_title	GhalBol बंद ऐ — तुसें गी संदेश जां कॉल नेईं औंगन
+notify_boot_body	तुंदा फोन दबारा चालू होआ, इस करी GhalBol रुकी गेआ। इसगी खोह्लने ते अनलॉक करने आस्तै इत्थें दबाओ। जिच्चर तुस एह् नेईं करदे, नमें संदेश ते कॉल तुंदे तगर नेईं पुज्जङन।
+notify_update_title	GhalBol अपडेट होई गेआ — संदेश लैंदे रौह्ने आस्तै इसगी खोह्लो
+notify_update_body	अपडेट ने GhalBol बंद करी दित्ता। इसगी खोह्लने ते अनलॉक करने आस्तै इत्थें दबाओ। जिच्चर तुस एह् नेईं करदे, नमें संदेश ते कॉल तुंदे तगर नेईं पुज्जङन।
+biometric_prompt_title	GhalBol अनलॉक करो
 biometric_prompt_subtitle	बायोमेट्रिक कन्नै पक्का करो
 biometric_use_password	पासवर्ड बरतो
 err_camera	कैमरा बरतेआ नेईं जाई सकेआ।
@@ -188,7 +188,7 @@ err_picture	तस्वीर पढ़ी नेईं जाई सकी।
 err_invite	एह् न्योता पढ़ेआ नेईं जाई सकेआ।
 err_identity	तुंदी पन्छान खोह्ली जां सेव नेईं होई सकी।
 err_security	इक सुरक्षा जांच फेल होई गेई।
-err_network	Ghal Bol नेटवर्क तगर नेईं पुज्जी सके।
+err_network	GhalBol नेटवर्क तगर नेईं पुज्जी सके।
 err_message	संदेश प्रोसेस नेईं होई सकेआ।
 err_storage	इस डिवाइस पर डेटा पढ़ेआ जां लिखेआ नेईं जाई सकेआ।
 err_other	किश गड़बड़ होई गेई।
@@ -203,7 +203,7 @@ msg_key_other_identity	एह् प्राइवेट की कुसै �
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नेईं।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू होई गेआ। तुस पन्छान आह्ली स्क्रीन परा अनलॉक करी सकदे ओ।
 msg_identity_deleted	इस डिवाइस परा पन्छान मटाई दित्ती गेई
-msg_not_a_copy	ओह् फाइल Ghal Bol दा खाता नेईं ऐ।
+msg_not_a_copy	ओह् फाइल GhalBol दा खाता नेईं ऐ।
 msg_reveal_key_warning	जिस कोल एह् की होग, ओह् इस पन्छान गी चलाई सकदा ऐ।
 msg_password_changed	पासवर्ड बदली गेआ। नमां बैकअप एक्सपोर्ट करो। पराने बैकअप पराने पासवर्ड कन्नै गै खुलदे न।
 msg_enter_current_and_new	मौजूदा पासवर्ड ते इक नमां पासवर्ड लिखो।
@@ -290,7 +290,7 @@ msg_public_key_invalid	पब्लिक की ठीक नेईं ऐ।
 msg_invalid_peer	एह् संपर्क ठीक नेईं ऐ।
 msg_invalid_recipient	पाने आह्ला ठीक नेईं ऐ।
 msg_peer_is_self	तुस अपने आपै गी संपर्क नेईं बनाई सकदे।
-msg_not_an_invite	एह् Ghal Bol दा न्योता नेईं ऐ।
+msg_not_an_invite	एह् GhalBol दा न्योता नेईं ऐ।
 msg_invite_too_long	न्योते दा लिंक बड़ा लम्मा ऐ।
 msg_not_unlocked	ऐप अनलॉक नेईं ऐ।
 msg_identity_not_unlocked	पन्छान अनलॉक नेईं ऐ।
@@ -308,10 +308,10 @@ msg_delivery_connected	जुड़े दा: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
 msg_delivery_stored	सेव कीते गेदे संदेश: {count}
-msg_alternate_path	Ghal Bol तगर पुज्जने आस्तै दूआ रस्ता बरतेआ जा करदा ऐ।
+msg_alternate_path	GhalBol तगर पुज्जने आस्तै दूआ रस्ता बरतेआ जा करदा ऐ।
 msg_no_network	नेटवर्क नेईं — डिवाइस ऑनलाइन होने तगर संदेश कतार च रौंह्गन।
 msg_network_blocked_locally	एह् नेटवर्क इत्थें गै ब्लॉक लगदा ऐ (Wi‑Fi लॉगिन जां DNS)। संदेश कतार च रौंह्गन।
-msg_hosts_blocked	इस नेटवर्क पर Ghal Bol सर्वर ब्लॉक लगदे न। जेकर Tor उपलब्ध ऐ तां दूआ रस्ता अजमाया जा करदा ऐ।
+msg_hosts_blocked	इस नेटवर्क पर GhalBol सर्वर ब्लॉक लगदे न। जेकर Tor उपलब्ध ऐ तां दूआ रस्ता अजमाया जा करदा ऐ।
 msg_delivery_offline	डिलीवरी ऑफलाइन — संदेश कतार च ऐ; मेलबॉक्स तगर पुज्जने पर दूए माह्नू गी थ्होई जाग।
 msg_delivery_offline_error	डिलीवरी ऑफलाइन — संदेश कतार च ऐ। {error}
 msg_queued_until_online	ऑनलाइन होने तगर कतार च
@@ -343,7 +343,7 @@ copy	कॉपी करो
 edit	बदलो
 edited	बदलेआ गेदा
 not_signed	बिना दस्तखत दा
-not_signed_why	इस सनेहे पर दस्तखत नेईं न, इस करी बाद च कोई साबत नेईं करी सकदा जे एह् कुस लिखेआ। आम तौर पर इसदा मतलब ऐ जे एह् Ghal Bol दे पराने वर्जन थमां भेजेआ गेआ।
+not_signed_why	इस सनेहे पर दस्तखत नेईं न, इस करी बाद च कोई साबत नेईं करी सकदा जे एह् कुस लिखेआ। आम तौर पर इसदा मतलब ऐ जे एह् GhalBol दे पराने वर्जन थमां भेजेआ गेआ।
 pin	पिन करो
 unpin	पिन हटाओ
 delete_for_me	मेरे आस्तै मटाओ
@@ -361,7 +361,7 @@ help	मदद
 licences	ओपन-सोर्स लाइसेंस
 report	शिकायत करो
 report_body	केह् होआ, {email} पर लिखो। तुस इस माह्नू गी ब्लॉक बी करी सकदे ओ।
-problem_nav	Ghal Bol च गड़बड़ होई ही — रिपोर्ट भेजो
+problem_nav	GhalBol च गड़बड़ होई ही — रिपोर्ट भेजो
 problem_body	रिपोर्ट दसदी ऐ जे ऐप कुत्थें खराब होआ। इस च कोई संदेश, नां जां की नेईं ऐ।
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	अपना खाता वापस पाना
 copy_title	जेकर एह् डिवाइस गुआची जा जां तुस ऐप हटाई देओ
 copy_intro	तुंदा खाता ते संपर्क सिर्फ इत्थें गै न। होर कुसै कोल नेईं, साढ़े कोल बी नेईं। इक कापी रक्खो, तां जे उनेंगी वापस पाई सको।
 copy_google	तुंदे Google बैकअप च कापी
-copy_google_body	Ghal Bol दबारा इंस्टाल करने पर अपने आप वापस आई जंदी ऐ।
+copy_google_body	GhalBol दबारा इंस्टाल करने पर अपने आप वापस आई जंदी ऐ।
 copy_need	तुसेंगी के चाहिदा
-copy_google_need	तुंदा Ghal Bol पासवर्ड, इक Google खाता ते इस फोन पर स्क्रीन लाक।
+copy_google_need	तुंदा GhalBol पासवर्ड, इक Google खाता ते इस फोन पर स्क्रीन लाक।
 copy_who	इस तगर कु'न पुज्जी सकदा ऐ
-copy_google_who	Google कापी रखदा ऐ, पर उसी खोह्ली नेईं सकदा। Google दिक्खी सकदा ऐ जे तुस Ghal Bol बरतदे ओ।
+copy_google_who	Google कापी रखदा ऐ, पर उसी खोह्ली नेईं सकदा। Google दिक्खी सकदा ऐ जे तुस GhalBol बरतदे ओ।
 copy_know	जानना चंगा ऐ
 copy_google_know	फोन कापी अपने आप बनांदा ऐ, मते थमां मते हर किश घैंटें च।
 copy_file	इक फाइल जेह्ड़ी तुस रक्खो
 copy_file_body	जित्थें चाह्ओ सांभो, जि'यां कंप्यूटर जां USB पर।
-copy_file_need	फाइल ते तुंदा Ghal Bol पासवर्ड। एह् दूए फोन जां कंप्यूटर पर बी चलदी ऐ।
+copy_file_need	फाइल ते तुंदा GhalBol पासवर्ड। एह् दूए फोन जां कंप्यूटर पर बी चलदी ऐ।
 copy_file_who	सिर्फ ओह् जिसदे कोल फाइल ते तुंदा पासवर्ड दोऐ होन।
 copy_file_know	बाद च जोड़े दे लोक इस च नेईं होंदे। कदें-कदें नमीं फाइल सांभो।
 copy_messages	अपने सनेहे शामल करो
@@ -399,7 +399,7 @@ copy_save_file	नमीं फाइल सांभो
 copy_settings_note	हर कापी सिर्फ उस्सै पासवर्ड कन्नै खुल्लदी ऐ जेह्ड़ा उसी बनांदे बेल्लै तुंदा हा।
 copy_explain	पढ़ो जे हर इक के करदी ऐ
 copy_welcome	वापसी पर सुआगत ऐ
-copy_found	असेंगी तुंदा खाता तुंदे Google बैकअप च मिलेआ। उसी खोह्लने आस्तै अपना Ghal Bol पासवर्ड लिखो।
+copy_found	असेंगी तुंदा खाता तुंदे Google बैकअप च मिलेआ। उसी खोह्लने आस्तै अपना GhalBol पासवर्ड लिखो।
 copy_file_found	एह् तुंदी खाता फाइल ऐ। ओह् पासवर्ड लिखो जेह्ड़ा इसी सांभदे बेल्लै हा।
 copy_open	मेरा खाता खोह्लो
 copy_use_file	मेरी खाता फाइल बरतो
@@ -414,7 +414,7 @@ old_send_body	एह् माह्‌नू इस चैट दे सार�
 old_sent	पराने सनेहे भेजी दित्ते
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol चालू ऐ — तुसेंगी संदेश ते कॉल औंगन
+notify_on	GhalBol चालू ऐ — तुसेंगी संदेश ते कॉल औंगन
 
 # ——— First start ———
 first_start_note	ऐप तैयार होआ दा ऐ। एह् सिर्फ इंस्टॉल जां अपडेट दे बाद जरूरी ऐ।
@@ -431,9 +431,9 @@ only_chat_line	सिर्फ एह् चैट खु'ल्ली दी �
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	स्क्रीन बंद होने पर संदेश ते कॉल
-background_limited	बैटरी बचाने आस्तै, स्क्रीन बंद होने पर तुंदा फोन Ghal Bol गी रोकी सकदा ऐ। उसलै संदेश देरी कन्नै औंदे न, ते कॉल छुट्टी सकदी ऐ।\n\nअगले सफे पर Ghal Bol गी बगैर रोक-टोक बैटरी बरतने देओ।
-background_maker	स्क्रीन बंद होने पर तुंदा फोन अजें बी Ghal Bol गी रोकदा ऐ। मते फोनें च इसदे आस्तै दूई सेटिंग होंदी ऐ।\n\nअगले सफे पर Ghal Bol तुप्पो ते उसगी अपने आप चालू होने ते पिच्छें चलदे रौह्ने देओ।
-background_free	स्क्रीन बंद होने पर बी तुंदा फोन Ghal Bol गी चलने दिंदा ऐ। संदेश ते कॉल तुंदे तगर पुज्जी सकदे न।
+background_limited	बैटरी बचाने आस्तै, स्क्रीन बंद होने पर तुंदा फोन GhalBol गी रोकी सकदा ऐ। उसलै संदेश देरी कन्नै औंदे न, ते कॉल छुट्टी सकदी ऐ।\n\nअगले सफे पर GhalBol गी बगैर रोक-टोक बैटरी बरतने देओ।
+background_maker	स्क्रीन बंद होने पर तुंदा फोन अजें बी GhalBol गी रोकदा ऐ। मते फोनें च इसदे आस्तै दूई सेटिंग होंदी ऐ।\n\nअगले सफे पर GhalBol तुप्पो ते उसगी अपने आप चालू होने ते पिच्छें चलदे रौह्ने देओ।
+background_free	स्क्रीन बंद होने पर बी तुंदा फोन GhalBol गी चलने दिंदा ऐ। संदेश ते कॉल तुंदे तगर पुज्जी सकदे न।
 background_open	फोन दी सेटिंग खोह्लो
 allow_title	तुंदा फोन इसदी इजाजत नेईं दिंदा
 allow_notices	सूचनां

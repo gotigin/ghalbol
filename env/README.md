@@ -26,7 +26,7 @@ The app's real configuration lives with the app: `apps/ghalbol/env/development.e
   production URL from any source.
 - Development builds never install login autostart, the menu entry or the `ghalbol://` handler
   (only release builds do), and the Android dev APK is its own app
-  (`com.ghalbol.debug`, "Ghal Bol Dev").
+  (`com.ghalbol.debug`, "GhalBol Dev").
 
 ### Phones, emulators and other PCs
 

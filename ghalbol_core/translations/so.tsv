@@ -54,7 +54,7 @@ key	Furaha gaarka ah
 key_body	Hoos ku qor erayga sirta ee app-ka, kadibna muuji furaha. Tan ku samee meel gaar ah oo keliya.
 password	Beddel erayga sirta
 password_body	Qor erayga sirta ee hadda, kadibna erayga cusub laba jeer. Kaydadkii hore weli waxay isticmaalaan erayga sirta ee hore, markaa kadib dhoofi kayd cusub.
-about	Ku saabsan Ghal Bol
+about	Ku saabsan GhalBol
 about_body	Farriimo laga sirgeeyay dhinac ilaa dhinac. Qalab kastaa wuxuu hayaa qoraalkiisa sheekada.
 no_status	Xaalad lama dejin
 back	Dib u noqo
@@ -180,16 +180,16 @@ changing_password	Waa la beddelayaa erayga sirta…
 notify_new_message	Fariin cusub
 notify_voice_message	Fariin cod
 notify_file	Fayl
-notify_open_app	Fur Ghal Bol
+notify_open_app	Fur GhalBol
 notify_incoming_call	Wicitaan soo galaya
 notify_calling	{name} ayaa ku soo wacaya
-notify_calling_tap_desktop	{name} ayaa ku soo wacaya — taabo si aad uga jawaabto Ghal Bol
+notify_calling_tap_desktop	{name} ayaa ku soo wacaya — taabo si aad uga jawaabto GhalBol
 notify_unlock_to_receive	Qor erayga sirta si aad u hesho fariimaha
-notify_boot_title	Ghal Bol waa dansan yahay — ma heli kartid fariimo ama wicitaanno
-notify_boot_body	Taleefankaagu dib ayuu u bilaabmay, sidaa darteed Ghal Bol wuu istaagay. Halkan taabo si aad u furto. Ilaa aad sidaas samayso, fariimaha iyo wicitaannada cusubi kuu ma soo gaari doonaan.
-notify_update_title	Ghal Bol waa la cusbooneysiiyay — fur si aad u sii hesho fariimaha
-notify_update_body	Cusbooneysiintu waxay xidhay Ghal Bol. Halkan taabo si aad u furto. Ilaa aad sidaas samayso, fariimaha iyo wicitaannada cusubi kuu ma soo gaari doonaan.
-biometric_prompt_title	Fur Ghal Bol
+notify_boot_title	GhalBol waa dansan yahay — ma heli kartid fariimo ama wicitaanno
+notify_boot_body	Taleefankaagu dib ayuu u bilaabmay, sidaa darteed GhalBol wuu istaagay. Halkan taabo si aad u furto. Ilaa aad sidaas samayso, fariimaha iyo wicitaannada cusubi kuu ma soo gaari doonaan.
+notify_update_title	GhalBol waa la cusbooneysiiyay — fur si aad u sii hesho fariimaha
+notify_update_body	Cusbooneysiintu waxay xidhay GhalBol. Halkan taabo si aad u furto. Ilaa aad sidaas samayso, fariimaha iyo wicitaannada cusubi kuu ma soo gaari doonaan.
+biometric_prompt_title	Fur GhalBol
 biometric_prompt_subtitle	Ku xaqiiji far ama weji
 biometric_use_password	Isticmaal erayga sirta
 
@@ -204,7 +204,7 @@ err_picture	Sawirka lama akhrin karin.
 err_invite	Casuumaddan lama akhrin karin.
 err_identity	Aqoonsigaaga lama furi karin ama lama kaydin karin.
 err_security	Hubin ammaan ayaa fashilantay.
-err_network	Shabakadda Ghal Bol lama gaari karin.
+err_network	Shabakadda GhalBol lama gaari karin.
 err_message	Fariinta lama habayn karin.
 err_storage	Xogta qalabkan lama akhrin karin ama laguma qori karin.
 err_other	Wax baa khaldamay.
@@ -221,7 +221,7 @@ msg_key_other_identity	Furahan gaarka ah wuxuu leeyahay aqoonsi kale.
 msg_biometric_not_available	Furitaanka far ama weji lama heli karo.
 msg_biometric_enabled	Furitaanka far ama weji waa la daray. Waxaad ka furi kartaa shaashadda aqoonsiga.
 msg_identity_deleted	Aqoonsiga waa laga tirtiray qalabkan
-msg_not_a_copy	Faylkaasi maaha akoon Ghal Bol.
+msg_not_a_copy	Faylkaasi maaha akoon GhalBol.
 msg_reveal_key_warning	Qof kasta oo haysta furahan wuu maamuli karaa aqoonsigan.
 msg_password_changed	Erayga sirta waa la beddelay. Dhoofi kayd cusub. Kaydadkii hore weli waxay isticmaalaan erayga sirta ee hore.
 msg_enter_current_and_new	Qor erayga sirta ee hadda iyo mid cusub.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Furaha guud ma saxna.
 msg_invalid_peer	Qofka kale ma saxna.
 msg_invalid_recipient	Qaataha ma saxna.
 msg_peer_is_self	Ma la xiriiri kartid naftaada; aqoonsiga qofka kale waa inuu ka duwan yahay kaaga.
-msg_not_an_invite	Tani ma aha casuumad Ghal Bol.
+msg_not_an_invite	Tani ma aha casuumad GhalBol.
 msg_invite_too_long	Xiriirka casuumaddu aad buu u dheer yahay.
 msg_not_unlocked	App-ka lama furin.
 msg_identity_not_unlocked	Aqoonsiga lama furin.
@@ -326,10 +326,10 @@ msg_delivery_connected	Ku xidhan: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Qoondada: {used} / {total} ({percent}%)
 msg_delivery_stored	Fariimaha la kaydiyay: {count}
-msg_alternate_path	Waxaa la isticmaalayaa waddo kale oo lagu gaaro Ghal Bol.
+msg_alternate_path	Waxaa la isticmaalayaa waddo kale oo lagu gaaro GhalBol.
 msg_no_network	Shabakad ma jirto — fariimuhu way sugayaan ilaa qalabku internet helo.
 msg_network_blocked_locally	Shabakaddan waxay u muuqataa mid gudaha laga xannibay (gelitaanka Wi‑Fi ama DNS). Fariimuhu way sugayaan.
-msg_hosts_blocked	Serverada Ghal Bol waxay u muuqdaan kuwo shabakaddan laga xannibay. Waddo kale ayaa la isku dayayaa haddii Tor la heli karo.
+msg_hosts_blocked	Serverada GhalBol waxay u muuqdaan kuwo shabakaddan laga xannibay. Waddo kale ayaa la isku dayayaa haddii Tor la heli karo.
 msg_delivery_offline	Gaarsiintu ma xidhna — fariinta waa la safeeyay; qofka kale wuu heli doonaa marka sanduuqa la gaari karo.
 msg_delivery_offline_error	Gaarsiintu ma xidhna — fariinta waa la safeeyay. {error}
 msg_queued_until_online	Waa sugaysaa ilaa internet la helo
@@ -365,7 +365,7 @@ copy	Koobi
 edit	Wax ka beddel
 edited	Wax laga beddelay
 not_signed	Aan la saxiixin
-not_signed_why	Fariintan saxiix ma leh, sidaas darteed qofna ma caddayn karo hadhow cidda qortay. Badanaa waxay ka dhigan tahay in laga soo diray nooc hore oo Ghal Bol ah.
+not_signed_why	Fariintan saxiix ma leh, sidaas darteed qofna ma caddayn karo hadhow cidda qortay. Badanaa waxay ka dhigan tahay in laga soo diray nooc hore oo GhalBol ah.
 pin	Ku dheji
 unpin	Ka fuji
 delete_for_me	Iiga tirtir
@@ -383,7 +383,7 @@ help	Caawin
 licences	Shatiyada isha furan
 report	Soo sheeg
 report_body	U qor {email} waxa dhacay. Qofkan waad xannibi kartaa sidoo kale.
-problem_nav	Ghal Bol cillad ayaa ku dhacday — dir warbixin
+problem_nav	GhalBol cillad ayaa ku dhacday — dir warbixin
 problem_body	Warbixintu waxay sheegaysaa meesha uu app-ku ku fashilmay. Kuma jiraan farriimo, magacyo ama furayaal.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Soo celinta akoonkaaga
 copy_title	Haddii aad lumiso aaladdan ama aad ka saarto abka
 copy_intro	Akoonkaaga iyo xiriirradaadu halkan oo keliya ayay ku jiraan. Cid kale ma hayso, xataa annagu ma hayno. Hayso koobi si aad u soo ceshato.
 copy_google	Koobi ku jira kaydkaaga Google
-copy_google_body	Iskiis ayuu u soo noqdaa marka aad Ghal Bol mar kale rakibto.
+copy_google_body	Iskiis ayuu u soo noqdaa marka aad GhalBol mar kale rakibto.
 copy_need	Waxaad u baahan tahay
-copy_google_need	Erayga sirta ee Ghal Bol, akoon Google, iyo qufulka shaashadda ee telefoonkan.
+copy_google_need	Erayga sirta ee GhalBol, akoon Google, iyo qufulka shaashadda ee telefoonkan.
 copy_who	Yaa heli kara
-copy_google_who	Google way haysaa koobiga laakiin ma furi karto. Google way arki kartaa inaad isticmaasho Ghal Bol.
+copy_google_who	Google way haysaa koobiga laakiin ma furi karto. Google way arki kartaa inaad isticmaasho GhalBol.
 copy_know	Way fiican tahay inaad ogaato
 copy_google_know	Telefoonku iskiis ayuu koobiga u sameeyaa, ugu badnaan dhowrkii saacadoodba mar.
 copy_file	Fayl aad adigu haysato
 copy_file_body	Waxaad ku kaydisaa meeshaad rabto, tusaale ahaan kombiyuutar ama USB.
-copy_file_need	Faylka iyo erayga sirta ee Ghal Bol. Wuxuu sidoo kale ka shaqeeyaa telefoon kale ama kombiyuutar.
+copy_file_need	Faylka iyo erayga sirta ee GhalBol. Wuxuu sidoo kale ka shaqeeyaa telefoon kale ama kombiyuutar.
 copy_file_who	Kaliya qof haysta faylka iyo eraygaaga sirta labadaba.
 copy_file_know	Dadka aad hadhow ku darto kuma jiraan. Mararka qaarkood kaydi fayl cusub.
 copy_messages	Ku dar fariimahaaga
@@ -421,7 +421,7 @@ copy_save_file	Kaydi fayl cusub
 copy_settings_note	Koobi kasta wuxuu ku furmaa oo keliya erayga sirta ee aad lahayd markii la sameeyey.
 copy_explain	Akhri waxa mid walba qabto
 copy_welcome	Ku soo dhawoow mar kale
-copy_found	Waxaan akoonkaaga ka helnay kaydkaaga Google. Geli erayga sirta ee Ghal Bol si aad u furto.
+copy_found	Waxaan akoonkaaga ka helnay kaydkaaga Google. Geli erayga sirta ee GhalBol si aad u furto.
 copy_file_found	Kani waa faylka akoonkaaga. Geli erayga sirta ee aad lahayd markii aad kaydisay.
 copy_open	Fur akoonkayga
 copy_use_file	Isticmaal faylka akoonkayga
@@ -436,7 +436,7 @@ old_send_body	Qofkani wuxuu codsanayaa dhammaan fariimaha sheekadan. Marka hore 
 old_sent	Fariimihii hore waa la diray
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol wuu shidan yahay — waad heli kartaa farriimo iyo wicitaanno
+notify_on	GhalBol wuu shidan yahay — waad heli kartaa farriimo iyo wicitaanno
 
 # ——— First start ———
 first_start_note	App-ka waa la diyaarinayaa. Tani waxay lagama maarmaan tahay oo keliya kadib rakibidda ama cusboonaysiinta.
@@ -453,9 +453,9 @@ only_chat_line	Sheekadan oo keliya ayaa furan. Wax kasta oo kale waxay u baahan 
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Fariimaha iyo wicitaannada marka shaashaddu damantahay
-background_limited	Si uu batariga u badbaadiyo, taleefankaagu wuxuu joojin karaa Ghal Bol marka shaashaddu damantahay. Markaas fariimuhu way soo daahaan, wicitaanna waad seegi kartaa.\n\nBogga xiga, u oggolow Ghal Bol inuu batariga isticmaalo xad la'aan.
-background_maker	Taleefankaagu weli wuu joojiyaa Ghal Bol marka shaashaddu damantahay. Taleefanno badan ayaa arrintan u leh dejin labaad.\n\nKa raadi Ghal Bol bogga xiga oo u oggolow inuu iskiis u bilaabmo oo gadaal ka shaqeeyo.
-background_free	Taleefankaagu wuxuu u oggol yahay Ghal Bol inuu shaqeeyo marka shaashaddu damantahay. Fariimaha iyo wicitaannadu way ku soo gaari karaan.
+background_limited	Si uu batariga u badbaadiyo, taleefankaagu wuxuu joojin karaa GhalBol marka shaashaddu damantahay. Markaas fariimuhu way soo daahaan, wicitaanna waad seegi kartaa.\n\nBogga xiga, u oggolow GhalBol inuu batariga isticmaalo xad la'aan.
+background_maker	Taleefankaagu weli wuu joojiyaa GhalBol marka shaashaddu damantahay. Taleefanno badan ayaa arrintan u leh dejin labaad.\n\nKa raadi GhalBol bogga xiga oo u oggolow inuu iskiis u bilaabmo oo gadaal ka shaqeeyo.
+background_free	Taleefankaagu wuxuu u oggol yahay GhalBol inuu shaqeeyo marka shaashaddu damantahay. Fariimaha iyo wicitaannadu way ku soo gaari karaan.
 background_open	Fur dejinta taleefanka
 allow_title	Taleefankaagu ma oggola tan
 allow_notices	Ogeysiisyada

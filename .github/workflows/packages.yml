@@ -222,6 +222,6 @@ jobs:
           cd files
           mv linux/* arch/* .
           sha256sum ghalbol-linux-x64.* > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --draft --title "Ghal Bol $version" \
+          gh release create "$GITHUB_REF_NAME" --draft --title "GhalBol $version" \
             --notes "Linux packages. How to install: https://ghalbol.com/download/linux" \
             ghalbol-linux-x64.* SHA256SUMS

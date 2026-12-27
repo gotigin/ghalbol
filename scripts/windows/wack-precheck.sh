@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Static pre-check (Linux) of what the Windows App Certification Kit reads from
-# a Ghal Bol Windows build, so most WACK failures show up before a Windows box:
+# a GhalBol Windows build, so most WACK failures show up before a Windows box:
 #
 #   scripts/windows/wack-precheck.sh <app.exe> [<package.msix>]
 #

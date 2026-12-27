@@ -403,7 +403,7 @@ mod tests {
 
     #[test]
     fn production_bake_rejects_local_urls_and_override_knobs() {
-        let base = "GHALBOL_ENV=production\nGHALBOL_APP_ID=com.ghalbol\nGHALBOL_APP_LABEL=\"Ghal Bol\"\n";
+        let base = "GHALBOL_ENV=production\nGHALBOL_APP_ID=com.ghalbol\nGHALBOL_APP_LABEL=\"GhalBol\"\n";
         let good = format!(
             "{base}GHALBOL_COORD_URLS=[\"https://coord.ghalbol.com\"]\nGHALBOL_DELIVERY_URL=wss://delivery.ghalbol.com:55003\n"
         );

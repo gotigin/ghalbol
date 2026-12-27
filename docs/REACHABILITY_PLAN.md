@@ -1,6 +1,6 @@
 # Censorship-resistant reachability
 
-**Status:** Shipping in `ghalbol_core::reachability`. Direct HTTPS/WSS is always first. The client classifies failures and escalates to Tor SOCKS (optional WebTunnel PT) only when the failure looks like blocking. The app talks to Ghal Bol coord and delivery.
+**Status:** Shipping in `ghalbol_core::reachability`. Direct HTTPS/WSS is always first. The client classifies failures and escalates to Tor SOCKS (optional WebTunnel PT) only when the failure looks like blocking. The app talks to GhalBol coord and delivery.
 
 **Canonical product split:** unchanged — see [DESIGN.md](DESIGN.md) § Goals and [TRANSPORT.md](TRANSPORT.md).
 
@@ -17,7 +17,7 @@ Do **not** redesign delivery or coord (no DHT-for-mail, no “text becomes P2P�
 
 Production clients use company endpoints (`coord.ghalbol.com`, `delivery.ghalbol.com`). If a network **blocks those names/IPs/SNI**, the app may install but **cannot reach** the same services. The servers and protocols stay the same; the issue is **reachability**.
 
-Normal production use on an unblocked network does **not** need Tor. The mailbox and coord remain Ghal Bol-operated services.
+Normal production use on an unblocked network does **not** need Tor. The mailbox and coord remain GhalBol-operated services.
 
 ## Dial order (non-negotiable)
 
@@ -68,7 +68,7 @@ WebTunnel (when spawning Tor): `GHALBOL_WEBTUNNEL_CLIENT` or `webtunnel-client` 
 
 Desktop packaging (`scripts/pack-reachability-sidecars.sh`, run from `stage_desktop_package`) copies those sidecars when they are present on the build host. A package without them is still a complete production app: it uses company coord/delivery over clearnet. Android production builds use the same client: Orbot or another local SOCKS on 9050/9150 is enough; a stock phone without Tor still uses direct.
 
-If classification wants the alternate path and no SOCKS or Tor binary is available, the chat chrome says Ghal Bol hosts look blocked and messages stay queued until a path exists.
+If classification wants the alternate path and no SOCKS or Tor binary is available, the chat chrome says GhalBol hosts look blocked and messages stay queued until a path exists.
 
 Chat chrome (`host::delivery_offline_hint`) distinguishes offline, local/captive, likely blocking, and “using an alternate path.”
 

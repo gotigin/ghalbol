@@ -1,4 +1,4 @@
-// Windows .exe resources for the Ghal Bol messenger — `include!`d by
+// Windows .exe resources for the GhalBol messenger — `include!`d by
 // apps/ghalbol/build.rs and called once from its `main`.
 //
 // The Windows App Certification Kit and the Store read three things from a
@@ -55,7 +55,7 @@ fn embed_windows_resources(manifest_dir: &std::path::Path, label: &str) {
     };
     let product = clean(label);
     let product = if product.is_empty() {
-        clean("Ghal Bol")
+        clean("GhalBol")
     } else {
         product
     };

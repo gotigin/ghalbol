@@ -14,14 +14,14 @@ data_deletion	លុប​ទិន្នន័យ
 cancellation	ការលុបចោល
 about	អំពី
 back_home	ត្រឡប់ទៅ​ផ្ទះ
-home_title	Ghal Bol — អ្នកនាំសារ​អ៊ិនគ្រីប
+home_title	GhalBol — អ្នកនាំសារ​អ៊ិនគ្រីប
 hero_title	ជជែក​អ៊ិនគ្រីប​ដែល​ជា​របស់​អ្នក.
 hero_lede	1:1 អត្ថបទ​និង​ការ​ហៅ​សំឡេង/វីដេអូ — គ្មាន​លេខទូរស័ព្ទ, សោ​និង​ចម្លង​លើ​ឧបករណ៍​របស់​អ្នក.
 cta_see	មើល​អ្នកនាំសារ
 cta_play	យក​លើ Play
-hero_alt	Ghal Bol: ពេល​ពិត, ឯកជន, សារ​និង​ការ​ហៅ​ពី​ឧបករណ៍​ទៅ​ឧបករណ៍
+hero_alt	GhalBol: ពេល​ពិត, ឯកជន, សារ​និង​ការ​ហៅ​ពី​ឧបករណ៍​ទៅ​ឧបករណ៍
 product_eyebrow	ផលិតផល
-product_title	អ្នកនាំសារ Ghal Bol
+product_title	អ្នកនាំសារ GhalBol
 feat_e2e_title	ជជែក​ពី​ចុង​ទៅ​ចុង
 feat_e2e_body	សារ​ត្រូវ​បិទ​ត្រា​លើ​ឧបករណ៍​របស់​អ្នក. ប្រអប់​បញ្ជូន​រក្សា​តែ​អក្សរសម្ងាត់​ស្រអាប់​រហូតដល់​អ្នកទទួល​ទទួលស្គាល់.
 feat_call_title	ការ​ហៅ​សំឡេង​និង​វីដេអូ
@@ -30,31 +30,31 @@ feat_id_title	អត្តសញ្ញាណ​របស់​ឧបករណ៍
 feat_id_body	រាល់​ការដំឡើង​បង្កើត​អត្តសញ្ញាណ​គ្រីប​ក្នុង​តំបន់. អញ្ជើញ​ដោយ QR ឬ​តំណ — គ្មាន​លេខទូរស័ព្ទ​ឬ​ការ​ចូល​សង្គម.
 cta_google_play	Google Play
 cta_linux_dl	ទាញ​យក Linux
-invite_eyebrow	Ghal Bol · ការ​អញ្ជើញ
+invite_eyebrow	GhalBol · ការ​អញ្ជើញ
 invite_band_title	ស្កេន​ម្ដង. ភ្ជាប់​ពេល​អន​ឡាញ.
-invite_step1	ចែករំលែក​តំណ https://ghalbol.com/connect/… ឬ QR របស់​អ្នក​ពី​ការ​អញ្ជើញ​ក្នុង Ghal Bol.
-invite_step2	ពួកគេ​បើក​វា​ក្នុង Ghal Bol (ឬ​ដំឡើង​ពី Play / Linux សិន).
+invite_step1	ចែករំលែក​តំណ https://ghalbol.com/connect/… ឬ QR របស់​អ្នក​ពី​ការ​អញ្ជើញ​ក្នុង GhalBol.
+invite_step2	ពួកគេ​បើក​វា​ក្នុង GhalBol (ឬ​ដំឡើង​ពី Play / Linux សិន).
 invite_step3	ពេល​ទាំងពីរ​អាច​ទៅដល់, ជជែក​និង​ការ​ហៅ​ភ្ជាប់.
-plat_eyebrow	Ghal Bol · វេទិកា
+plat_eyebrow	GhalBol · វេទិកា
 plat_title	ថ្ងៃនេះ Android និង Linux
 plat_android	Android
-plat_android_body	ដំឡើង Ghal Bol ពី Play. App Links ដែល​ផ្ទៀងផ្ទាត់​បើក​ការ​អញ្ជើញ​ត្រង់​ទៅ​កម្មវិធី​ពេល​អាច.
+plat_android_body	ដំឡើង GhalBol ពី Play. App Links ដែល​ផ្ទៀងផ្ទាត់​បើក​ការ​អញ្ជើញ​ត្រង់​ទៅ​កម្មវិធី​ពេល​អាច.
 cta_open_play	បើក Play Store
 plat_linux	Linux x86_64
 plat_linux_body	ស្រង់​ប័ណ្ណសារ​ចេញ, រួច ./install.sh (ក្នុង​ម្នាក់) ឬ ./run.sh ដើម្បី​សាកល្បង​នៅកន្លែង.
 names_eyebrow	ឈ្មោះ
 names_title	សញ្ញា​ពាណិជ្ជ, ក្រុមហ៊ុន, ម៉ាក
-names_body	Gotigin គឺ​សញ្ញា​ពាណិជ្ជ (កន្លែង​ដែល​បច្ចេកវិទ្យា​ជួប​ការ​រក​ឃើញ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED គឺ​ក្រុមហ៊ុន. Ghal Bol គឺ​ម៉ាក​សម្រាប់​ផលិតផល​ទំនាក់ទំនង. គេហទំព័រ​នេះ​គឺ ghalbol.com. អ្នកនាំសារ​គឺ​អ្វី​ដែល​ចេញថ្ងៃ​នេះ. ឈ្មោះ​កញ្ចប់​និង​ដែន​នៅ ghalbol — ពាក្យ​មួយ. គ្មាន​ម៉ាក camel-case ដាច់ដោយឡែក.
+names_body	Gotigin គឺ​សញ្ញា​ពាណិជ្ជ (កន្លែង​ដែល​បច្ចេកវិទ្យា​ជួប​ការ​រក​ឃើញ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED គឺ​ក្រុមហ៊ុន. GhalBol គឺ​ម៉ាក​សម្រាប់​ផលិតផល​ទំនាក់ទំនង. គេហទំព័រ​នេះ​គឺ ghalbol.com. អ្នកនាំសារ​គឺ​អ្វី​ដែល​ចេញថ្ងៃ​នេះ. ឈ្មោះ​កញ្ចប់​និង​ដែន​នៅ ghalbol — ពាក្យ​មួយ. គ្មាន​ម៉ាក camel-case ដាច់ដោយឡែក.
 linux_eyebrow	ផ្ទៃតុ
-linux_title	Ghal Bol សម្រាប់ Linux
+linux_title	GhalBol សម្រាប់ Linux
 linux_lead	បាច់​ផលិត x86_64. ស្រង់​ប័ណ្ណសារ, រួច​ដំណើរការ ./install.sh (ក្នុង​ម្នាក់​ទៅ ~/.local) ឬ ./run.sh ដើម្បី​សាកល្បង​នៅកន្លែង.
 linux_download	ទាញ​យក​បាច់ Linux
 invite_kicker	ការ​អញ្ជើញ
-invite_h1	ចូលរួម​លើ Ghal Bol
+invite_h1	ចូលរួម​លើ GhalBol
 invite_embedded_title	បាន​បើក​ក្នុង​កម្មវិធី​ផ្សេង (ឧ. WhatsApp)
-invite_embedded_body	កម្មវិធី​រុករក​ក្នុង​នេះ​មិន​អាច​បើក Ghal Bol. ប៉ះ​ម៉ឺនុយ​ហើយ​បើក​ទំព័រ​នេះ​ក្នុង Chrome, ឬ​ចម្លង​តំណ​កម្មវិធី​ហើយ​បិទភ្ជាប់​ក្នុង Ghal Bol → ចូលរួម.
-invite_hint	ប៉ះ​បើក​ក្នុង Ghal Bol ខាងក្រោម. បើ​គ្មានអ្វី​កើតឡើង, ចម្លង​តំណ​កម្មវិធី​ហើយ​បិទភ្ជាប់​ក្នុង Ghal Bol (ចូលរួម).
-invite_open	បើក​ក្នុង Ghal Bol
+invite_embedded_body	កម្មវិធី​រុករក​ក្នុង​នេះ​មិន​អាច​បើក GhalBol. ប៉ះ​ម៉ឺនុយ​ហើយ​បើក​ទំព័រ​នេះ​ក្នុង Chrome, ឬ​ចម្លង​តំណ​កម្មវិធី​ហើយ​បិទភ្ជាប់​ក្នុង GhalBol → ចូលរួម.
+invite_hint	ប៉ះ​បើក​ក្នុង GhalBol ខាងក្រោម. បើ​គ្មានអ្វី​កើតឡើង, ចម្លង​តំណ​កម្មវិធី​ហើយ​បិទភ្ជាប់​ក្នុង GhalBol (ចូលរួម).
+invite_open	បើក​ក្នុង GhalBol
 copy_web	ចម្លង​តំណ​វេប
 copy_app	ចម្លង​តំណ​កម្មវិធី
 invite_install	ដំឡើង​កម្មវិធី
@@ -63,7 +63,7 @@ copy_done	{label} បាន​ចម្លង
 copy_prompt	ចម្លង {label} នេះ
 label_web	តំណ​វេប
 label_app	តំណ​កម្មវិធី
-notfound_title	រក​ទំព័រ​មិនឃើញ — Ghal Bol
+notfound_title	រក​ទំព័រ​មិនឃើញ — GhalBol
 notfound_h1	រក​ទំព័រ​មិនឃើញ
 notfound_body	គ្មានអ្វី​នៅ​អាសយដ្ឋាន​នេះ. តំណ​អញ្ជើញ​មើលទៅ​ដូច ghalbol.com/connect/… — ពិនិត្យ​ថា​វា​ត្រូវ​បាន​ចម្លង​ពេញ.
 lang_search_placeholder	ស្វែងរក​ក្នុងចំណោម {n} ភាសា…

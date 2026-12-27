@@ -1,4 +1,4 @@
-//! Ghal Bol coordination server binary.
+//! GhalBol coordination server binary.
 //!
 //! Presence and endpoint discovery only — no chat transcripts or message payloads.
 

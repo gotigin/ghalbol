@@ -14,14 +14,14 @@ data_deletion	Andmete kustutamine
 cancellation	Tühistamine
 about	Meist
 back_home	Tagasi avalehele
-home_title	Ghal Bol — krüpteeritud sõnumitooja
+home_title	GhalBol — krüpteeritud sõnumitooja
 hero_title	Krüpteeritud vestlus, mis on teie oma.
 hero_lede	1:1 tekst ning hääl-/videokõned — ilma telefoninumbrita, võtmed ja transkriptsioonid teie seadmes.
 cta_see	Vaata sõnumitoojat
 cta_play	Hangi see Play kaudu
-hero_alt	Ghal Bol: reaalajas, privaatne, sõnumid ja kõned seadmelt seadmele
+hero_alt	GhalBol: reaalajas, privaatne, sõnumid ja kõned seadmelt seadmele
 product_eyebrow	Toode
-product_title	Ghal Bol sõnumitooja
+product_title	GhalBol sõnumitooja
 feat_e2e_title	Otsast otsani vestlus
 feat_e2e_body	Sõnumid pitseeritakse teie seadmes. Kohaletoimetuse postkast hoiab ainult läbipaistmatut šifrit, kuni saaja kinnitab.
 feat_call_title	Hääl- ja videokõned
@@ -30,31 +30,31 @@ feat_id_title	Seadmele kuuluv identiteet
 feat_id_body	Iga paigaldus loob kohaliku krüptograafilise identiteedi. Kutsu QR või lingiga — ilma telefoninumbri ja sotsiaalse sisselogimiseta.
 cta_google_play	Google Play
 cta_linux_dl	Linuxi allalaadimine
-invite_eyebrow	Ghal Bol · Kutsed
+invite_eyebrow	GhalBol · Kutsed
 invite_band_title	Skanni üks kord. Ühendu, kui oled võrgus.
-invite_step1	Jaga linki https://ghalbol.com/connect/… või QR-i Ghal Boli Kutsest.
-invite_step2	Nad avavad selle Ghal Bolis (või paigaldavad esmalt Play / Linux kaudu).
+invite_step1	Jaga linki https://ghalbol.com/connect/… või QR-i GhalBoli Kutsest.
+invite_step2	Nad avavad selle GhalBolis (või paigaldavad esmalt Play / Linux kaudu).
 invite_step3	Kui mõlemad on kättesaadavad, ühenduvad vestlus ja kõned.
-plat_eyebrow	Ghal Bol · Platvormid
+plat_eyebrow	GhalBol · Platvormid
 plat_title	Täna Android ja Linux
 plat_android	Android
-plat_android_body	Paigalda Ghal Bol Play kaudu. Kinnitatud App Links avavad kutsed võimalusel otse rakendusse.
+plat_android_body	Paigalda GhalBol Play kaudu. Kinnitatud App Links avavad kutsed võimalusel otse rakendusse.
 cta_open_play	Ava Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Paki lahti väljalaskearhiiv, siis ./install.sh (kasutaja kohta) või ./run.sh, et proovida kohapeal.
 names_eyebrow	Nimed
 names_title	Kaubamärk, ettevõte, bränd
-names_body	Gotigin on kaubamärk (Kus tehnoloogia kohtub avastusega). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on ettevõte. Ghal Bol on bränd suhtlustoodetele; see sait on ghalbol.com. Sõnumitooja on see, mis täna ilmub. Paketinimed ja domeen jäävad ghalbol — üks sõna. Eraldi camel-case brändi ei ole.
+names_body	Gotigin on kaubamärk (Kus tehnoloogia kohtub avastusega). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on ettevõte. GhalBol on bränd suhtlustoodetele; see sait on ghalbol.com. Sõnumitooja on see, mis täna ilmub. Paketinimed ja domeen jäävad ghalbol — üks sõna. Eraldi camel-case brändi ei ole.
 linux_eyebrow	Töölaud
-linux_title	Ghal Bol Linuxile
+linux_title	GhalBol Linuxile
 linux_lead	x86_64 tootmispakett. Paki arhiiv lahti ja käivita ./install.sh (kasutaja kohta, kausta ~/.local) või ./run.sh, et proovida kohapeal.
 linux_download	Laadi alla Linuxi pakett
 invite_kicker	Kutse
-invite_h1	Liitu Ghal Boliga
+invite_h1	Liitu GhalBoliga
 invite_embedded_title	Avatud teises rakenduses (nt WhatsApp)
-invite_embedded_body	See sisseehitatud brauser ei saa Ghal Boli avada. Puuduta menüüd ja ava see leht Chrome’is või kopeeri rakenduse link ja kleebi see kohta Ghal Bol → Liitu.
-invite_hint	Puuduta allpool Ava Ghal Bolis. Kui midagi ei juhtu, kopeeri rakenduse link ja kleebi see Ghal Boli (Liitu).
-invite_open	Ava Ghal Bolis
+invite_embedded_body	See sisseehitatud brauser ei saa GhalBoli avada. Puuduta menüüd ja ava see leht Chrome’is või kopeeri rakenduse link ja kleebi see kohta GhalBol → Liitu.
+invite_hint	Puuduta allpool Ava GhalBolis. Kui midagi ei juhtu, kopeeri rakenduse link ja kleebi see GhalBoli (Liitu).
+invite_open	Ava GhalBolis
 copy_web	Kopeeri veebilink
 copy_app	Kopeeri rakenduse link
 invite_install	Paigalda rakendus
@@ -63,7 +63,7 @@ copy_done	{label} on kopeeritud
 copy_prompt	Kopeeri see {label}
 label_web	Veebilink
 label_app	Rakenduse link
-notfound_title	Lehte ei leitud — Ghal Bol
+notfound_title	Lehte ei leitud — GhalBol
 notfound_h1	Lehte ei leitud
 notfound_body	Sellel aadressil ei ole midagi. Kutselink näeb välja nagu ghalbol.com/connect/… — kontrolli, et see kopeeriti tervenisti.
 lang_search_placeholder	Otsi {n} keele seast…

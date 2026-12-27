@@ -50,7 +50,7 @@ key	প্রাইভেট কী
 key_body	সিংও নিনি অ্যাপ পাসওয়ার্ড সৗইদি, আবনি উল কী নাইদি। বরক কৗরৗই জাগাওসে ইন খালাইদি।
 password	পাসওয়ার্ড সলাইদি
 password_body	নিনি তাবুকনি অ্যাপ পাসওয়ার্ড সৗইদি, আবনি উল কৗতাল পাসওয়ার্ড নৗইজাক সৗইদি। আগনি ব্যাকআপরগও আগনি পাসওয়ার্ডসে তংনাই, আবনি বাগই বেনি উল কৗতাল ব্যাকআপ এক্সপোর্ট খালাইদি।
-about	Ghal Bol বিসিং
+about	GhalBol বিসিং
 about_body	এন্ড-টু-এন্ড এনক্রিপ্টেড মেসেঞ্জার। ডিভাইস কাইসা কাইসা বো সাকনি কথা সাক মুথাংগো।
 no_status	স্ট্যাটাস তংয়া
 back	ফাই
@@ -166,16 +166,16 @@ changing_password	পাসওয়ার্ড সলাইগৗ তং…
 notify_new_message	কৗতাল খবর
 notify_voice_message	ভয়েস খবর
 notify_file	ফাইল
-notify_open_app	Ghal Bol খুলকদি
+notify_open_app	GhalBol খুলকদি
 notify_incoming_call	ফাইগৗ তংমানি কল
 notify_calling	{name} কল খালাইগৗ তং
-notify_calling_tap_desktop	{name} কল খালাইগৗ তং — Ghal Bol-ও কল ধরনা বাগই তিপদি
+notify_calling_tap_desktop	{name} কল খালাইগৗ তং — GhalBol-ও কল ধরনা বাগই তিপদি
 notify_unlock_to_receive	খবর মাননা বাগই পাসওয়ার্ড সৗইদি
-notify_boot_title	Ghal Bol বন্ধ — খবর এবা কল মানয়া
-notify_boot_body	ফোন তেই আরম্ভ খালাইখা, আবনি বাগই Ghal Bol বন্ধ খালাইখা। খুলকনা তেই লচক খুলকনা বাগই ওনো তিপদি। বো খালাইয়া পর্যন্ত কৗতাল খবর তেই কল নুংনি সিমি ফাইয়া।
-notify_update_title	Ghal Bol আপডেট খালাইখা — খবর মাননা বাগই খুলকদি
-notify_update_body	আপডেটনি বাগই Ghal Bol বন্ধ খালাইখা। খুলকনা তেই লচক খুলকনা বাগই ওনো তিপদি। বো খালাইয়া পর্যন্ত কৗতাল খবর তেই কল নুংনি সিমি ফাইয়া।
-biometric_prompt_title	Ghal Bol লচক খুলকদি
+notify_boot_title	GhalBol বন্ধ — খবর এবা কল মানয়া
+notify_boot_body	ফোন তেই আরম্ভ খালাইখা, আবনি বাগই GhalBol বন্ধ খালাইখা। খুলকনা তেই লচক খুলকনা বাগই ওনো তিপদি। বো খালাইয়া পর্যন্ত কৗতাল খবর তেই কল নুংনি সিমি ফাইয়া।
+notify_update_title	GhalBol আপডেট খালাইখা — খবর মাননা বাগই খুলকদি
+notify_update_body	আপডেটনি বাগই GhalBol বন্ধ খালাইখা। খুলকনা তেই লচক খুলকনা বাগই ওনো তিপদি। বো খালাইয়া পর্যন্ত কৗতাল খবর তেই কল নুংনি সিমি ফাইয়া।
+biometric_prompt_title	GhalBol লচক খুলকদি
 biometric_prompt_subtitle	বায়োমেট্রিক বাই নিশ্চিত খালাইদি
 biometric_use_password	পাসওয়ার্ড বাই খালাইদি
 err_camera	ক্যামেরা ব্যবহার খালাই মানয়াখা।
@@ -188,7 +188,7 @@ err_picture	ছবি পড়ি মানয়াখা।
 err_invite	ও নিমন্ত্রণ পড়ি মানয়াখা।
 err_identity	নিনি পরিচয় খুলক এবা মুথাং মানয়াখা।
 err_security	সুরক্ষা পরীক্ষা কাইসা ফেল খালাইখা।
-err_network	Ghal Bol নেটওয়ার্কও থুং মানয়াখা।
+err_network	GhalBol নেটওয়ার্কও থুং মানয়াখা।
 err_message	খবর প্রক্রিয়া খালাই মানয়াখা।
 err_storage	ও ডিভাইসও ডেটা পড়ি এবা সৗই মানয়াখা।
 err_other	বাইসা ভুল খালাইখা।
@@ -203,7 +203,7 @@ msg_key_other_identity	ও প্রাইভেট কী কুবুন প�
 msg_biometric_not_available	বায়োমেট্রিক লচক খুলকমা তংয়া।
 msg_biometric_enabled	বায়োমেট্রিক লচক খুলকমা অন খালাইখা। পরিচয় স্ক্রিননি লচক খুলক মানো।
 msg_identity_deleted	ও ডিভাইসনি পরিচয় সুকাকখা
-msg_not_a_copy	আ ফাইল Ghal Bol অ্যাকাউন্ট ওয়া।
+msg_not_a_copy	আ ফাইল GhalBol অ্যাকাউন্ট ওয়া।
 msg_reveal_key_warning	ও কী বাসুক বরকনি তংখে, বো ও পরিচয় চালাই মাননাই।
 msg_password_changed	পাসওয়ার্ড সলাইখা। কৗতাল ব্যাকআপ এক্সপোর্ট খালাইদি। আগনি ব্যাকআপরগও আগনি পাসওয়ার্ডসে তংনাই।
 msg_enter_current_and_new	তাবুকনি পাসওয়ার্ড তেই কৗতাল পাসওয়ার্ড কাইসা সৗইদি।
@@ -290,7 +290,7 @@ msg_public_key_invalid	পাবলিক কী থিক তংয়া।
 msg_invalid_peer	ও কনট্যাক্ট থিক তংয়া।
 msg_invalid_recipient	মাননানি বরক থিক তংয়া।
 msg_peer_is_self	নুং সাকন কনট্যাক্ট বাই যোগ খালাই মানয়া।
-msg_not_an_invite	ইন Ghal Bol নিমন্ত্রণ তংয়া।
+msg_not_an_invite	ইন GhalBol নিমন্ত্রণ তংয়া।
 msg_invite_too_long	নিমন্ত্রণ লিংক বেসি কৗলাই।
 msg_not_unlocked	অ্যাপ লচক খুলকয়া।
 msg_identity_not_unlocked	পরিচয় লচক খুলকয়া।
@@ -308,10 +308,10 @@ msg_delivery_connected	জরা খালাইজাক: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	কোটা: {used} / {total} ({percent}%)
 msg_delivery_stored	মুথাংজাক খবর: {count}
-msg_alternate_path	Ghal Bol-ও থুংনা বাগই কৗবাং লামা ব্যবহার খালাইগৗ তং।
+msg_alternate_path	GhalBol-ও থুংনা বাগই কৗবাং লামা ব্যবহার খালাইগৗ তং।
 msg_no_network	নেটওয়ার্ক তংয়া — ডিভাইস অনলাইন ফাইয়া পর্যন্ত খবর লাইনও তংনাই।
 msg_network_blocked_locally	ও নেটওয়ার্ক ওনোসে বন্ধ খালাইজাক বাই নুকগো (ওয়াই-ফাই লগইন এবা DNS)। খবর লাইনও তংনাই।
-msg_hosts_blocked	ও নেটওয়ার্কও Ghal Bol-নি সার্ভার বন্ধ খালাইজাক বাই নুকগো। Tor তংখে কৗবাং লামা বাই চেষ্টা খালাইগৗ তং।
+msg_hosts_blocked	ও নেটওয়ার্কও GhalBol-নি সার্ভার বন্ধ খালাইজাক বাই নুকগো। Tor তংখে কৗবাং লামা বাই চেষ্টা খালাইগৗ তং।
 msg_delivery_offline	ডেলিভারি অফলাইন — খবর লাইনও তং; মেইলবক্সও থুং মানখে বো বরক মাননাই।
 msg_delivery_offline_error	ডেলিভারি অফলাইন — খবর লাইনও তং। {error}
 msg_queued_until_online	অনলাইন ফাইয়া পর্যন্ত লাইনও
@@ -343,7 +343,7 @@ copy	কপি খালাইদি
 edit	সোলাইদি
 edited	সোলাইখা
 not_signed	সই কারাই
-not_signed_why	অ খবরঅ সই কারাই, আবনি বাগই সাব' সৗইখা উলঅ সাবব' প্রমাণ খালাইনানি মানগলাক। অব Ghal Bol নি আগনি ভার্সন বাই হরজাকখা হিনমানি।
+not_signed_why	অ খবরঅ সই কারাই, আবনি বাগই সাব' সৗইখা উলঅ সাবব' প্রমাণ খালাইনানি মানগলাক। অব GhalBol নি আগনি ভার্সন বাই হরজাকখা হিনমানি।
 pin	পিন খালাইদি
 unpin	পিন সুকাকদি
 delete_for_me	আনি বাগৗই সুকাকদি
@@ -361,7 +361,7 @@ help	চুবামুং
 licences	ওপেন সোর্স লাইসেন্স
 report	নালিশ খালাইদি
 report_body	তাম' অংখা, {email} অ সৗইদি। নৗং ও বরকন' ব্লক ব' খালাই মানো।
-problem_nav	Ghal Bol অ সমস্যা অংখা — রিপোর্ট হরদি
+problem_nav	GhalBol অ সমস্যা অংখা — রিপোর্ট হরদি
 problem_body	অ্যাপ বর' ভুল অংখা, রিপোর্ট সাঅ। ওঅ খবর, মুং এবা কী তংয়া।
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	নিনি অ্যাকাউন্ট তাইসা মা
 copy_title	অ ডিভাইস কমায়খে এবা অ্যাপ সুকাকখে
 copy_intro	নিনি অ্যাকাউন্ট তাই কনট্যাক্ট রগ অরসে তংগো। গুবুন সাবনি ব' কারাই, চিনি ব' কারাই। তাইসা মাননা বাগই কাইসা কপি তনদি।
 copy_google	নিনি Google ব্যাকআপঅ কপি
-copy_google_body	Ghal Bol তাইসা ইনস্টল খালাইখে সাকনি ফাইফিলো।
+copy_google_body	GhalBol তাইসা ইনস্টল খালাইখে সাকনি ফাইফিলো।
 copy_need	নিনি তাম' নাংগো
-copy_google_need	নিনি Ghal Bol পাসওয়ার্ড, কাইসা Google অ্যাকাউন্ট তাই অ ফোনঅ স্ক্রিন লক।
+copy_google_need	নিনি GhalBol পাসওয়ার্ড, কাইসা Google অ্যাকাউন্ট তাই অ ফোনঅ স্ক্রিন লক।
 copy_who	অবন' সাব' মাননা মানো
-copy_google_who	Google কপিন' তনো, ফিয়া খুলিনানি মানয়া। নৗং Ghal Bol তাংমানি Google নুকনানি মানো।
+copy_google_who	Google কপিন' তনো, ফিয়া খুলিনানি মানয়া। নৗং GhalBol তাংমানি Google নুকনানি মানো।
 copy_know	সিমানি কাহাম
 copy_google_know	ফোন সাকনি কপি খালাইয়ো, বাংখে ঘন্টা কিসা কিসাঅ ওয়াইসা।
 copy_file	নৗং তনমানি ফাইল
 copy_file_body	নৗং নাইমানি জাগাঅ তনদি, কম্পিউটার এবা USB অ।
-copy_file_need	ফাইল তাই নিনি Ghal Bol পাসওয়ার্ড। গুবুন ফোন এবা কম্পিউটারঅ ব' সামুং তাংগো।
+copy_file_need	ফাইল তাই নিনি GhalBol পাসওয়ার্ড। গুবুন ফোন এবা কম্পিউটারঅ ব' সামুং তাংগো।
 copy_file_who	ফাইল তাই নিনি পাসওয়ার্ড কৗনৗই ব' তংমা বরকসে।
 copy_file_know	উলঅ জরা খালাইমা বরকরগ অরঅ তংয়া। জরানি জরা কৗতাল ফাইল তনদি।
 copy_messages	নিনি খবর রগন' ব' তিসাদি
@@ -399,7 +399,7 @@ copy_save_file	কৗতাল ফাইল তনদি
 copy_settings_note	কপি বেবাগ অবন' খালাইফুরু তংমা পাসওয়ার্ড বাইসে খুলিয়ো।
 copy_explain	কাইসা কাইসা তাম' খালাইয়ো পড়িদি
 copy_welcome	তাইসা খুলুমখা
-copy_found	নিনি অ্যাকাউন্ট নিনি Google ব্যাকআপঅ মানখা। খুলিনা বাগই নিনি Ghal Bol পাসওয়ার্ড সৗইদি।
+copy_found	নিনি অ্যাকাউন্ট নিনি Google ব্যাকআপঅ মানখা। খুলিনা বাগই নিনি GhalBol পাসওয়ার্ড সৗইদি।
 copy_file_found	অব নিনি অ্যাকাউন্ট ফাইল। অবন' তনফুরু তংমা পাসওয়ার্ড সৗইদি।
 copy_open	আনি অ্যাকাউন্ট খুলিদি
 copy_use_file	আনি অ্যাকাউন্ট ফাইল তাংদি
@@ -414,7 +414,7 @@ old_send_body	অ বরক অ চ্যাটনি জতন' খবর র�
 old_sent	খবর কৗচাম রগ রহরখা
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol চালু তংগো — নৗং খবর তেই কল মাননাই
+notify_on	GhalBol চালু তংগো — নৗং খবর তেই কল মাননাই
 
 # ——— First start ———
 first_start_note	এপ তিয়ার অংগই তংগো। আব ইনস্টল এবা আপডেট খালাইমানি উল' সে নাংগো।
@@ -431,9 +431,9 @@ only_chat_line	খালি অ চ্যাট খুলকজাক তংগ�
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	স্ক্রিন বন্ধ তংফুরু খবর তেই কল
-background_limited	ব্যাটারি বাচিরিনা বাগই, স্ক্রিন বন্ধ তংফুরু নিনি ফোন Ghal Bol ন বন্ধ খালাইনা মান'অ। আফুরু খবর দেরি খালাই ফাইঅ, তেই কল মিস অংনা মান'অ।\n\nউলনি পাতাঅ Ghal Bol ন সীমা কুরুইখে ব্যাটারি ব্যবহার খালাইনা রিদি।
-background_maker	স্ক্রিন বন্ধ তংফুরু নিনি ফোন তাবুক ব' Ghal Bol ন বন্ধ খালাইঅ। কৗবাং ফোনঅ অবনি বাগই কৗনৗই সেটিং তংঅ।\n\nউলনি পাতাঅ Ghal Bol ন নাইদি তেই বন বিনি সাকনি আরম্ভ অংনা তেই উলঅ চলিনা রিদি।
-background_free	স্ক্রিন বন্ধ তংফুরু ব' নিনি ফোন Ghal Bol ন চলিনা রিঅ। খবর তেই কল নুংনি সিমি ফাইনা মান'অ।
+background_limited	ব্যাটারি বাচিরিনা বাগই, স্ক্রিন বন্ধ তংফুরু নিনি ফোন GhalBol ন বন্ধ খালাইনা মান'অ। আফুরু খবর দেরি খালাই ফাইঅ, তেই কল মিস অংনা মান'অ।\n\nউলনি পাতাঅ GhalBol ন সীমা কুরুইখে ব্যাটারি ব্যবহার খালাইনা রিদি।
+background_maker	স্ক্রিন বন্ধ তংফুরু নিনি ফোন তাবুক ব' GhalBol ন বন্ধ খালাইঅ। কৗবাং ফোনঅ অবনি বাগই কৗনৗই সেটিং তংঅ।\n\nউলনি পাতাঅ GhalBol ন নাইদি তেই বন বিনি সাকনি আরম্ভ অংনা তেই উলঅ চলিনা রিদি।
+background_free	স্ক্রিন বন্ধ তংফুরু ব' নিনি ফোন GhalBol ন চলিনা রিঅ। খবর তেই কল নুংনি সিমি ফাইনা মান'অ।
 background_open	ফোননি সেটিং খুলকদি
 allow_title	নিনি ফোন ইমানি অনুমতি রিয়া
 allow_notices	নোটিফিকেশন

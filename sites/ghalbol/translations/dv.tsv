@@ -14,14 +14,14 @@ data_deletion	ޑޭޓާ ފޮހެލުން
 cancellation	ކެންސަލްކުރުން
 about	ގުޅޭ
 back_home	ގެ އަށް ފަހަތަށް
-home_title	Ghal Bol — އެންކްރިޕްޓް މެސެންޖަރ
+home_title	GhalBol — އެންކްރިޕްޓް މެސެންޖަރ
 hero_title	ތިބާގެ އެންކްރިޕްޓް ޗެޓް.
 hero_lede	1:1 ލިޔުން އަދި އަޑު/ވީޑިއޯ ކޯލް — ފޯނު ނަމްބަރެއް ނެތް، ކީ އަދި ޓްރާންސްކްރިޕްޓް ތިބާގެ ޑިވައިސްގައި.
 cta_see	މެސެންޖަރ ބައްލަވާ
 cta_play	Play ގައި ނަގާ
-hero_alt	Ghal Bol: ރިއަލްޓައިމް، ޕްރައިވެޓް، ޑިވައިސްއިން ޑިވައިސްއަށް މެސެޖް އަދި ކޯލް
+hero_alt	GhalBol: ރިއަލްޓައިމް، ޕްރައިވެޓް، ޑިވައިސްއިން ޑިވައިސްއަށް މެސެޖް އަދި ކޯލް
 product_eyebrow	ޕްރޮޑަކްޓް
-product_title	Ghal Bol މެސެންޖަރ
+product_title	GhalBol މެސެންޖަރ
 feat_e2e_title	އެންޑް-ޓު-އެންޑް ޗެޓް
 feat_e2e_body	މެސެޖްތައް ތިބާގެ ޑިވައިސްގައި ސީލްކުރެވޭ. ލިބުމުގެ މެއިލްބޮކްސްގައި ލިބިވަޑައިގަންނަވާ ފަރާތު ގަބޫލުކުރާން ނުފެންނަ ސިފަރްޓެކްސްޓް އޮތްނެވެ.
 feat_call_title	އަޑު އަދި ވީޑިއޯ ކޯލް
@@ -30,31 +30,31 @@ feat_id_title	ޑިވައިސްގެ އަމިއްލަ ޝަނާސް
 feat_id_body	ކޮންމެ އިންސްޓޯލެއް ލޯކަލް ކްރިޕްޓޮގްރަފިކް ޝަނާސްއެއް އުފެއްދޭ. QR ނުވަތަ ލިންކުން އިންވައިޓް — ފޯނު ނަމްބަރެއް ނުވަތަ ސޯޝަލް ލޮގިނެއް ނެތް.
 cta_google_play	Google Play
 cta_linux_dl	Linux ޑައުންލޯޑް
-invite_eyebrow	Ghal Bol · އިންވައިޓްތައް
+invite_eyebrow	GhalBol · އިންވައިޓްތައް
 invite_band_title	އެއްފަހަރު ސްކޭންކުރާ. އޮންލައިންވާ ވަގުތު ގުޅާ.
-invite_step1	Ghal Bol ގެ އިންވައިޓްއިން ތިބާގެ https://ghalbol.com/connect/… ލިންކު ނުވަތަ QR ޝެއަރކުރާ.
-invite_step2	އެމީހުން އެކަމެއް Ghal Bol ގައި ހުޅުވާ (ނުވަތަ ފުރަތަމަ Play / Linux އިން އިންސްޓޯލްކުރާ).
+invite_step1	GhalBol ގެ އިންވައިޓްއިން ތިބާގެ https://ghalbol.com/connect/… ލިންކު ނުވަތަ QR ޝެއަރކުރާ.
+invite_step2	އެމީހުން އެކަމެއް GhalBol ގައި ހުޅުވާ (ނުވަތަ ފުރަތަމަ Play / Linux އިން އިންސްޓޯލްކުރާ).
 invite_step3	ދެމީހުންވެސް ލިބޭ ވަގުތު ޗެޓް އަދި ކޯލް ގުޅޭ.
-plat_eyebrow	Ghal Bol · ޕްލެޓްފޯމްތައް
+plat_eyebrow	GhalBol · ޕްލެޓްފޯމްތައް
 plat_title	މިއަދު Android އަދި Linux
 plat_android	Android
-plat_android_body	Play އިން Ghal Bol އިންސްޓޯލްކުރާ. ވެރިފައިކޮށްފައިވާ App Links އިންވައިޓް ހުރިހާ ވަގުތުގައި ސީދާ އެޕްގައި ހުޅުވޭ.
+plat_android_body	Play އިން GhalBol އިންސްޓޯލްކުރާ. ވެރިފައިކޮށްފައިވާ App Links އިންވައިޓް ހުރިހާ ވަގުތުގައި ސީދާ އެޕްގައި ހުޅުވޭ.
 cta_open_play	Play Store ހުޅުވާ
 plat_linux	Linux x86_64
 plat_linux_body	ރިލީޒް އާކައިވް ނެރޭ، ދެން ./install.sh (ކޮންމެ ޔޫސަރަކަށް) ނުވަތަ ތަނުގައި ޓްރައިކުރަން ./run.sh.
 names_eyebrow	ނަންތައް
 names_title	ޓްރޭޑްމާކް، ކުންފުނި، ބްރޭންޑް
-names_body	Gotigin އަކީ ޓްރޭޑްމާކް (ޓެކްނޮލޮޖީ ހޯދުމާ ބައްދަލުވާ ތަން). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED އަކީ ކުންފުނި. Ghal Bol އަކީ މުޢާމަލާތުގެ ޕްރޮޑަކްޓްތަކުގެ ބްރޭންޑް. މި ސައިޓަކީ ghalbol.com. މެސެންޖަރ އަކީ މިއަދު ނިކުމެފައިވާ އެއް. ޕެކޭޖް ނަންތައް އަދި ޑޮމެއިން ހުންނަނީ ghalbol — އެއް ބަސް. ވަކި camel-case ބްރޭންޑެއް ނެތް.
+names_body	Gotigin އަކީ ޓްރޭޑްމާކް (ޓެކްނޮލޮޖީ ހޯދުމާ ބައްދަލުވާ ތަން). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED އަކީ ކުންފުނި. GhalBol އަކީ މުޢާމަލާތުގެ ޕްރޮޑަކްޓްތަކުގެ ބްރޭންޑް. މި ސައިޓަކީ ghalbol.com. މެސެންޖަރ އަކީ މިއަދު ނިކުމެފައިވާ އެއް. ޕެކޭޖް ނަންތައް އަދި ޑޮމެއިން ހުންނަނީ ghalbol — އެއް ބަސް. ވަކި camel-case ބްރޭންޑެއް ނެތް.
 linux_eyebrow	ޑެސްކްޓޮޕް
-linux_title	Linux އަށް Ghal Bol
+linux_title	Linux އަށް GhalBol
 linux_lead	x86_64 ޕްރޮޑަކްޝަން ބަންޑަލް. އާކައިވް ނެރޭ، ދެން ./install.sh (ކޮންމެ ޔޫސަރަކަށް، ~/.local ގެ ތެރޭގައި) ނުވަތަ ތަނުގައި ޓްރައިކުރަން ./run.sh ހިންގާ.
 linux_download	Linux ބަންޑަލް ޑައުންލޯޑްކުރާ
 invite_kicker	އިންވައިޓް
-invite_h1	Ghal Bol ގައި ގުޅޭ
+invite_h1	GhalBol ގައި ގުޅޭ
 invite_embedded_title	އެހެން އެޕްއެއްގެ ތެރޭގައި ހުޅުވިފައި (މިސާލަކަށް WhatsApp)
-invite_embedded_body	މި ތެރޭގެ ބްރައުޒަރުން Ghal Bol ހުޅުވެވޭކަށް ނުވޭ. މެނޫ ފިއްތާ މި ސަފްޙާ Chrome ގައި ހުޅުވާ، ނުވަތަ އެޕް ލިންކު ކޮޕީކުރާ Ghal Bol → ގުޅުމުގައި ޕޭސްޓްކުރާ.
-invite_hint	ތިރީގައި Ghal Bol ގައި ހުޅުވާ ފިއްތާ. ކޮންމެވެސް އެއްޗެއް ނުވެއްޖެނަމަ އެޕް ލިންކު ކޮޕީކުރާ Ghal Bol (ގުޅުން) ގެ ތެރޭގައި ޕޭސްޓްކުރާ.
-invite_open	Ghal Bol ގައި ހުޅުވާ
+invite_embedded_body	މި ތެރޭގެ ބްރައުޒަރުން GhalBol ހުޅުވެވޭކަށް ނުވޭ. މެނޫ ފިއްތާ މި ސަފްޙާ Chrome ގައި ހުޅުވާ، ނުވަތަ އެޕް ލިންކު ކޮޕީކުރާ GhalBol → ގުޅުމުގައި ޕޭސްޓްކުރާ.
+invite_hint	ތިރީގައި GhalBol ގައި ހުޅުވާ ފިއްތާ. ކޮންމެވެސް އެއްޗެއް ނުވެއްޖެނަމަ އެޕް ލިންކު ކޮޕީކުރާ GhalBol (ގުޅުން) ގެ ތެރޭގައި ޕޭސްޓްކުރާ.
+invite_open	GhalBol ގައި ހުޅުވާ
 copy_web	ވެބް ލިންކު ކޮޕީކުރާ
 copy_app	އެޕް ލިންކު ކޮޕީކުރާ
 invite_install	އެޕް އިންސްޓޯލްކުރާ
@@ -63,7 +63,7 @@ copy_done	{label} ކޮޕީވިއްޖެ
 copy_prompt	މި {label} ކޮޕީކުރާ
 label_web	ވެބް ލިންކު
 label_app	އެޕް ލިންކު
-notfound_title	ސަފްޙާ ނުފެނުނީ — Ghal Bol
+notfound_title	ސަފްޙާ ނުފެނުނީ — GhalBol
 notfound_h1	ސަފްޙާ ނުފެނުނީ
 notfound_body	މި އެޑްރެސްގައި އެއްޗެއް ނެތް. އިންވައިޓް ލިންކު ފެންނަނީ ghalbol.com/connect/… ފަދަ — ފުރިހަމައަށް ކޮޕީވިފައިވާތޯ ބައްލަވާ.
 lang_search_placeholder	{n} ބަހުގެ ތެރެއިން ހޯއްދަވާ…

@@ -2,7 +2,7 @@
 name = "ghalbol_coord"
 version = "0.1.0"
 edition = "2024"
-description = "Ghal Bol coordination server (presence, endpoint discovery)"
+description = "GhalBol coordination server (presence, endpoint discovery)"
 publish = false
 
 [[bin]]

@@ -54,7 +54,7 @@ key	Ufunguo binafsi
 key_body	Weka nenosiri la programu hapa chini, kisha onyesha ufunguo. Fanya hivi mahali pa faragha tu.
 password	Badilisha nenosiri
 password_body	Andika nenosiri la sasa la programu, kisha nenosiri jipya mara mbili. Nakala rudufu za zamani bado zinatumia nenosiri la zamani, kwa hivyo hamisha nakala mpya baada ya hapa.
-about	Kuhusu Ghal Bol
+about	Kuhusu GhalBol
 about_body	Programu ya ujumbe iliyosimbwa kwa njia fiche mwanzo hadi mwisho. Kila kifaa huhifadhi historia yake ya mazungumzo.
 no_status	Hakuna hali iliyowekwa
 back	Rudi
@@ -180,16 +180,16 @@ changing_password	Inabadilisha nenosiri…
 notify_new_message	Ujumbe mpya
 notify_voice_message	Ujumbe wa sauti
 notify_file	Faili
-notify_open_app	Fungua Ghal Bol
+notify_open_app	Fungua GhalBol
 notify_incoming_call	Simu inayoingia
 notify_calling	{name} anapiga simu
-notify_calling_tap_desktop	{name} anapiga simu — gusa ili kujibu kwenye Ghal Bol
+notify_calling_tap_desktop	{name} anapiga simu — gusa ili kujibu kwenye GhalBol
 notify_unlock_to_receive	Weka nenosiri lako ili kupokea ujumbe
-notify_boot_title	Ghal Bol imezimwa — huwezi kupokea ujumbe wala simu
-notify_boot_body	Simu yako iliwashwa upya, kwa hivyo Ghal Bol ilisimama. Gusa hapa ili kuifungua. Hadi ufanye hivyo, ujumbe na simu mpya hazitakufikia.
-notify_update_title	Ghal Bol imesasishwa — ifungue ili uendelee kupokea ujumbe
-notify_update_body	Sasisho lilifunga Ghal Bol. Gusa hapa ili kuifungua. Hadi ufanye hivyo, ujumbe na simu mpya hazitakufikia.
-biometric_prompt_title	Fungua Ghal Bol
+notify_boot_title	GhalBol imezimwa — huwezi kupokea ujumbe wala simu
+notify_boot_body	Simu yako iliwashwa upya, kwa hivyo GhalBol ilisimama. Gusa hapa ili kuifungua. Hadi ufanye hivyo, ujumbe na simu mpya hazitakufikia.
+notify_update_title	GhalBol imesasishwa — ifungue ili uendelee kupokea ujumbe
+notify_update_body	Sasisho lilifunga GhalBol. Gusa hapa ili kuifungua. Hadi ufanye hivyo, ujumbe na simu mpya hazitakufikia.
+biometric_prompt_title	Fungua GhalBol
 biometric_prompt_subtitle	Thibitisha kwa bayometriki
 biometric_use_password	Tumia nenosiri
 
@@ -204,7 +204,7 @@ err_picture	Picha haikuweza kusomwa.
 err_invite	Mwaliko huu haukuweza kusomwa.
 err_identity	Utambulisho wako haukuweza kufunguliwa au kuhifadhiwa.
 err_security	Ukaguzi wa usalama umeshindwa.
-err_network	Imeshindwa kufikia mtandao wa Ghal Bol.
+err_network	Imeshindwa kufikia mtandao wa GhalBol.
 err_message	Ujumbe haukuweza kuchakatwa.
 err_storage	Imeshindwa kusoma au kuandika data kwenye kifaa hiki.
 err_other	Hitilafu fulani imetokea.
@@ -221,7 +221,7 @@ msg_key_other_identity	Ufunguo huu binafsi ni wa utambulisho mwingine.
 msg_biometric_not_available	Kufungua kwa bayometriki hakupatikani.
 msg_biometric_enabled	Kufungua kwa bayometriki kumewashwa. Unaweza kufungua kutoka skrini ya utambulisho.
 msg_identity_deleted	Utambulisho umefutwa kwenye kifaa hiki
-msg_not_a_copy	Faili hiyo si akaunti ya Ghal Bol.
+msg_not_a_copy	Faili hiyo si akaunti ya GhalBol.
 msg_reveal_key_warning	Yeyote mwenye ufunguo huu anaweza kudhibiti utambulisho huu.
 msg_password_changed	Nenosiri limebadilishwa. Hamisha nakala rudufu mpya. Nakala za zamani bado zinatumia nenosiri la zamani.
 msg_enter_current_and_new	Weka nenosiri la sasa na nenosiri jipya.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Ufunguo wa umma si sahihi.
 msg_invalid_peer	Mtu huyu si sahihi.
 msg_invalid_recipient	Mpokeaji si sahihi.
 msg_peer_is_self	Huwezi kujiongeza wewe mwenyewe.
-msg_not_an_invite	Huu si mwaliko wa Ghal Bol.
+msg_not_an_invite	Huu si mwaliko wa GhalBol.
 msg_invite_too_long	Kiungo cha mwaliko ni kirefu mno.
 msg_not_unlocked	Programu haijafunguliwa.
 msg_identity_not_unlocked	Utambulisho haujafunguliwa.
@@ -326,10 +326,10 @@ msg_delivery_connected	Imeunganishwa: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kiwango: {used} / {total} ({percent}%)
 msg_delivery_stored	Ujumbe uliohifadhiwa: {count}
-msg_alternate_path	Inatumia njia mbadala kufikia Ghal Bol.
+msg_alternate_path	Inatumia njia mbadala kufikia GhalBol.
 msg_no_network	Hakuna mtandao — ujumbe unabaki foleni hadi kifaa kiwe mtandaoni.
 msg_network_blocked_locally	Mtandao huu unaonekana kuzuiwa hapa (kuingia kwenye Wi‑Fi au DNS). Ujumbe unabaki foleni.
-msg_hosts_blocked	Seva za Ghal Bol zinaonekana kuzuiwa kwenye mtandao huu. Inajaribu njia mbadala ikiwa Tor inapatikana.
+msg_hosts_blocked	Seva za GhalBol zinaonekana kuzuiwa kwenye mtandao huu. Inajaribu njia mbadala ikiwa Tor inapatikana.
 msg_delivery_offline	Uwasilishaji haupo mtandaoni — ujumbe uko foleni; mtu mwingine ataupata sanduku likipatikana.
 msg_delivery_offline_error	Uwasilishaji haupo mtandaoni — ujumbe uko foleni. {error}
 msg_queued_until_online	Uko foleni hadi mtandao urudi
@@ -365,7 +365,7 @@ copy	Nakili
 edit	Hariri
 edited	Imehaririwa
 not_signed	Haijasainiwa
-not_signed_why	Ujumbe huu hauna sahihi, kwa hiyo baadaye hakuna anayeweza kuthibitisha nani aliuandika. Kwa kawaida ina maana ulitumwa kutoka toleo la zamani la Ghal Bol.
+not_signed_why	Ujumbe huu hauna sahihi, kwa hiyo baadaye hakuna anayeweza kuthibitisha nani aliuandika. Kwa kawaida ina maana ulitumwa kutoka toleo la zamani la GhalBol.
 pin	Bandika
 unpin	Bandua
 delete_for_me	Futa kwangu
@@ -383,7 +383,7 @@ help	Msaada
 licences	Leseni za programu huria
 report	Ripoti
 report_body	Andika kwa {email} kilichotokea. Unaweza pia kumzuia mtu huyu.
-problem_nav	Ghal Bol ilipata tatizo — tuma ripoti
+problem_nav	GhalBol ilipata tatizo — tuma ripoti
 problem_body	Ripoti inasema programu ilishindwa wapi. Haina ujumbe, majina wala funguo.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Kurudisha akaunti yako
 copy_title	Ukipoteza kifaa hiki au ukiondoa programu
 copy_intro	Akaunti yako na anwani zako ziko hapa tu. Hakuna mwingine aliye nazo, hata sisi. Weka nakala ili uweze kuzirudisha.
 copy_google	Nakala katika hifadhi yako ya Google
-copy_google_body	Hurudi yenyewe unaposakinisha Ghal Bol tena.
+copy_google_body	Hurudi yenyewe unaposakinisha GhalBol tena.
 copy_need	Unachohitaji
-copy_google_need	Nenosiri lako la Ghal Bol, akaunti ya Google na kifunga skrini kwenye simu hii.
+copy_google_need	Nenosiri lako la GhalBol, akaunti ya Google na kifunga skrini kwenye simu hii.
 copy_who	Nani anaweza kuipata
-copy_google_who	Google huhifadhi nakala lakini haiwezi kuifungua. Google inaweza kuona kwamba unatumia Ghal Bol.
+copy_google_who	Google huhifadhi nakala lakini haiwezi kuifungua. Google inaweza kuona kwamba unatumia GhalBol.
 copy_know	Vizuri kujua
 copy_google_know	Simu hutengeneza nakala yenyewe, mara moja kila baada ya saa chache kwa wingi.
 copy_file	Faili unayoitunza
 copy_file_body	Unaihifadhi popote upendapo, kwa mfano kwenye kompyuta au USB.
-copy_file_need	Faili na nenosiri lako la Ghal Bol. Inafanya kazi pia kwenye simu nyingine au kompyuta.
+copy_file_need	Faili na nenosiri lako la GhalBol. Inafanya kazi pia kwenye simu nyingine au kompyuta.
 copy_file_who	Mtu mwenye faili pamoja na nenosiri lako tu.
 copy_file_know	Watu unaoongeza baadaye hawamo. Hifadhi faili mpya mara kwa mara.
 copy_messages	Jumuisha ujumbe wako
@@ -421,7 +421,7 @@ copy_save_file	Hifadhi faili mpya
 copy_settings_note	Kila nakala hufunguka tu kwa nenosiri ulilokuwa nalo ilipotengenezwa.
 copy_explain	Soma kila moja inafanya nini
 copy_welcome	Karibu tena
-copy_found	Tumepata akaunti yako katika hifadhi yako ya Google. Weka nenosiri lako la Ghal Bol ili kuifungua.
+copy_found	Tumepata akaunti yako katika hifadhi yako ya Google. Weka nenosiri lako la GhalBol ili kuifungua.
 copy_file_found	Hii ni faili ya akaunti yako. Weka nenosiri ulilokuwa nalo ulipoihifadhi.
 copy_open	Fungua akaunti yangu
 copy_use_file	Tumia faili ya akaunti yangu
@@ -436,7 +436,7 @@ old_send_body	Mtu huyu anaomba ujumbe wote wa gumzo hili. Kwanza hakikisha kwamb
 old_sent	Ujumbe wa zamani umetumwa
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol imewashwa — unaweza kupokea ujumbe na simu
+notify_on	GhalBol imewashwa — unaweza kupokea ujumbe na simu
 
 # ——— First start ———
 first_start_note	Programu inaandaliwa. Hii inahitajika tu baada ya kusakinisha au kusasisha.
@@ -453,9 +453,9 @@ only_chat_line	Gumzo hili tu ndilo limefunguliwa. Mengine yote yanahitaji nenosi
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Ujumbe na simu skrini ikiwa imezimwa
-background_limited	Ili kuokoa betri, simu yako inaweza kusimamisha Ghal Bol wakati skrini imezimwa. Hapo ujumbe huchelewa kufika, na unaweza kukosa simu.\n\nKwenye ukurasa unaofuata, ruhusu Ghal Bol itumie betri bila kikomo.
-background_maker	Simu yako bado inasimamisha Ghal Bol wakati skrini imezimwa. Simu nyingi zina mpangilio wa pili kwa hili.\n\nTafuta Ghal Bol kwenye ukurasa unaofuata na uiruhusu ijianzishe yenyewe na ifanye kazi chinichini.
-background_free	Simu yako inaruhusu Ghal Bol ifanye kazi wakati skrini imezimwa. Ujumbe na simu zinaweza kukufikia.
+background_limited	Ili kuokoa betri, simu yako inaweza kusimamisha GhalBol wakati skrini imezimwa. Hapo ujumbe huchelewa kufika, na unaweza kukosa simu.\n\nKwenye ukurasa unaofuata, ruhusu GhalBol itumie betri bila kikomo.
+background_maker	Simu yako bado inasimamisha GhalBol wakati skrini imezimwa. Simu nyingi zina mpangilio wa pili kwa hili.\n\nTafuta GhalBol kwenye ukurasa unaofuata na uiruhusu ijianzishe yenyewe na ifanye kazi chinichini.
+background_free	Simu yako inaruhusu GhalBol ifanye kazi wakati skrini imezimwa. Ujumbe na simu zinaweza kukufikia.
 background_open	Fungua mipangilio ya simu
 allow_title	Simu yako hairuhusu hili
 allow_notices	Arifa

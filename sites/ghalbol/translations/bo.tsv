@@ -14,14 +14,14 @@ data_deletion	གཞི་གྲངས་སུབ་པ།
 cancellation	ཆ་མེད་གཏོང་བ།
 about	ང་ཚོའི་སྐོར།
 back_home	ཁྱིམ་ལ་ཕྱིར་ལོག
-home_title	Ghal Bol — གསང་བའི་འཕྲིན་སྐྱེལ།
+home_title	GhalBol — གསང་བའི་འཕྲིན་སྐྱེལ།
 hero_title	ཁྱེད་རང་གི་གསང་བའི་གླེང་མོལ།
 hero_lede	1:1 ཡི་གེ་དང་སྐད་/བརྙན་འབོད་ — ཁ་པར་ཨང་གྲངས་མེད། ལྡེ་མིག་དང་ཟིན་ཐོ་ཁྱེད་ཀྱི་སྒྲིག་ཆས་སྟེང་།
 cta_see	འཕྲིན་སྐྱེལ་ལ་ལྟ།
 cta_play	Play སྟེང་ནས་ལོངས།
-hero_alt	Ghal Bol: དུས་ཐོག སྒེར་གྱི། སྒྲིག་ཆས་ནས་སྒྲིག་ཆས་སུ་འཕྲིན་དང་འབོད།
+hero_alt	GhalBol: དུས་ཐོག སྒེར་གྱི། སྒྲིག་ཆས་ནས་སྒྲིག་ཆས་སུ་འཕྲིན་དང་འབོད།
 product_eyebrow	ཐོན་རྫས།
-product_title	Ghal Bol འཕྲིན་སྐྱེལ།
+product_title	GhalBol འཕྲིན་སྐྱེལ།
 feat_e2e_title	མགོ་ནས་མཇུག་གི་གླེང་མོལ།
 feat_e2e_body	འཕྲིན་ཁྱེད་ཀྱི་སྒྲིག་ཆས་སྟེང་དམ་འབྱར་བྱེད། སླེབས་སྒམ་གྱིས་ལེན་མཁན་གྱིས་ཁས་ལེན་བར་དུ་མི་གསལ་བའི་གསང་ཡིག་ཁོ་ན་འཛིན།
 feat_call_title	སྐད་དང་བརྙན་འབོད།
@@ -30,31 +30,31 @@ feat_id_title	སྒྲིག་ཆས་རང་གི་ངོ་བོ།
 feat_id_body	སྒྲིག་འཇུག་རེ་རེས་ས་གནས་ཀྱི་གསང་རྟགས་ངོ་བོ་བཟོ། QR ཡང་ན་སྦྲེལ་ཐག་གིས་མགྲོན་འབོད་ — ཁ་པར་ཨང་གྲངས་སམ་སྤྱི་ཚོགས་ནང་འཛུལ་མེད།
 cta_google_play	Google Play
 cta_linux_dl	Linux ཕབ་ལེན།
-invite_eyebrow	Ghal Bol · མགྲོན་འབོད།
+invite_eyebrow	GhalBol · མགྲོན་འབོད།
 invite_band_title	ཐེངས་གཅིག་བཤར། དྲ་ཐོག་ཏུ་ཡོད་སྐབས་འབྲེལ།
-invite_step1	Ghal Bol གི་མགྲོན་འབོད་ནས་ཁྱེད་ཀྱི་ https://ghalbol.com/connect/… སྦྲེལ་ཐག་ཡང་ན་ QR མཉམ་སྤྱོད།
-invite_step2	ཁོང་ཚོས་ Ghal Bol ནང་ཁ་ཕྱེ (ཡང་ན་སྔོན་ལ་ Play / Linux ནས་སྒྲིག་འཇུག)།
+invite_step1	GhalBol གི་མགྲོན་འབོད་ནས་ཁྱེད་ཀྱི་ https://ghalbol.com/connect/… སྦྲེལ་ཐག་ཡང་ན་ QR མཉམ་སྤྱོད།
+invite_step2	ཁོང་ཚོས་ GhalBol ནང་ཁ་ཕྱེ (ཡང་ན་སྔོན་ལ་ Play / Linux ནས་སྒྲིག་འཇུག)།
 invite_step3	གཉིས་ཀ་འབྱོར་ཐུབ་སྐབས་གླེང་མོལ་དང་འབོད་འབྲེལ་།
-plat_eyebrow	Ghal Bol · སྟེགས་བུ།
+plat_eyebrow	GhalBol · སྟེགས་བུ།
 plat_title	དེ་རིང་ Android དང་ Linux
 plat_android	Android
-plat_android_body	Play ནས་ Ghal Bol སྒྲིག་འཇུག App Links བདེན་པ་ཡིན་ན་མགྲོན་འབོད་ཐུབ་སྐབས་ཉེར་སྤྱོད་ནང་ཐད་ཀར་ཁ་ཕྱེ།
+plat_android_body	Play ནས་ GhalBol སྒྲིག་འཇུག App Links བདེན་པ་ཡིན་ན་མགྲོན་འབོད་ཐུབ་སྐབས་ཉེར་སྤྱོད་ནང་ཐད་ཀར་ཁ་ཕྱེ།
 cta_open_play	Play Store ཁ་ཕྱེ།
 plat_linux	Linux x86_64
 plat_linux_body	ཐོན་སྐབས་ཡིག་ཚགས་ཕྱིར་འདོན། དེ་ནས་ ./install.sh (སྤྱོད་མཁན་རེར) ཡང་ན་ས་གནས་སུ་ཚོད་ལྟར་ ./run.sh.
 names_eyebrow	མིང་།
 names_title	ཚོང་རྟགས། ཀུང་སི། རྟགས།
-names_body	Gotigin ནི་ཚོང་རྟགས་ཡིན (ལག་རྩལ་དང་རྙེད་པ་འཕྲད་ས)། GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ནི་ཀུང་སི་ཡིན། Ghal Bol ནི་འབྲེལ་འདྲིས་ཐོན་རྫས་ཀྱི་རྟགས་ཡིན། དྲ་ཚིགས་འདི་ ghalbol.com ཡིན། འཕྲིན་སྐྱེལ་ནི་དེ་རིང་ཐོན་པ་ཡིན། ཐུམ་སྒྲིལ་མིང་དང་ཁྱབ་ཁོངས་ ghalbol ལ་གནས་ — ཚིག་གཅིག ཁ་བྲལ་བའི་ camel-case རྟགས་མེད།
+names_body	Gotigin ནི་ཚོང་རྟགས་ཡིན (ལག་རྩལ་དང་རྙེད་པ་འཕྲད་ས)། GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ནི་ཀུང་སི་ཡིན། GhalBol ནི་འབྲེལ་འདྲིས་ཐོན་རྫས་ཀྱི་རྟགས་ཡིན། དྲ་ཚིགས་འདི་ ghalbol.com ཡིན། འཕྲིན་སྐྱེལ་ནི་དེ་རིང་ཐོན་པ་ཡིན། ཐུམ་སྒྲིལ་མིང་དང་ཁྱབ་ཁོངས་ ghalbol ལ་གནས་ — ཚིག་གཅིག ཁ་བྲལ་བའི་ camel-case རྟགས་མེད།
 linux_eyebrow	ཅོག་ངོས།
-linux_title	Linux ལ་ Ghal Bol
+linux_title	Linux ལ་ GhalBol
 linux_lead	x86_64 ཐོན་སྐྱེད་ཐུམ་སྒྲིལ། ཡིག་ཚགས་ཕྱིར་འདོན། དེ་ནས་ ./install.sh (སྤྱོད་མཁན་རེར། ~/.local ནང་) ཡང་ན་ས་གནས་སུ་ཚོད་ལྟར་ ./run.sh འཁོར།
 linux_download	Linux ཐུམ་སྒྲིལ་ཕབ་ལེན།
 invite_kicker	མགྲོན་འབོད།
-invite_h1	Ghal Bol ལ་ཞུགས།
+invite_h1	GhalBol ལ་ཞུགས།
 invite_embedded_title	ཉེར་སྤྱོད་གཞན་ནང་ཁ་ཕྱེ (དཔེར་ན་ WhatsApp)
-invite_embedded_body	ནང་གི་ལྟ་ཆས་ཀྱིས་ Ghal Bol ཁ་ཕྱེ་མི་ཐུབ། ཐོ་གཞུང་མནན་ནས་ཤོག་ངོས་འདི་ Chrome ནང་ཁ་ཕྱེ། ཡང་ན་ཉེར་སྤྱོད་སྦྲེལ་ཐག་འདྲ་བཤུས་ནས་ Ghal Bol → ཞུགས་ནང་སྦྱར།
-invite_hint	འོག་ཏུ་ Ghal Bol ནང་ཁ་ཕྱེ་མནན། གང་ཡང་མ་བྱུང་ན་ཉེར་སྤྱོད་སྦྲེལ་ཐག་འདྲ་བཤུས་ནས་ Ghal Bol (ཞུགས) ནང་སྦྱར།
-invite_open	Ghal Bol ནང་ཁ་ཕྱེ།
+invite_embedded_body	ནང་གི་ལྟ་ཆས་ཀྱིས་ GhalBol ཁ་ཕྱེ་མི་ཐུབ། ཐོ་གཞུང་མནན་ནས་ཤོག་ངོས་འདི་ Chrome ནང་ཁ་ཕྱེ། ཡང་ན་ཉེར་སྤྱོད་སྦྲེལ་ཐག་འདྲ་བཤུས་ནས་ GhalBol → ཞུགས་ནང་སྦྱར།
+invite_hint	འོག་ཏུ་ GhalBol ནང་ཁ་ཕྱེ་མནན། གང་ཡང་མ་བྱུང་ན་ཉེར་སྤྱོད་སྦྲེལ་ཐག་འདྲ་བཤུས་ནས་ GhalBol (ཞུགས) ནང་སྦྱར།
+invite_open	GhalBol ནང་ཁ་ཕྱེ།
 copy_web	དྲ་བའི་སྦྲེལ་ཐག་འདྲ་བཤུས།
 copy_app	ཉེར་སྤྱོད་སྦྲེལ་ཐག་འདྲ་བཤུས།
 invite_install	ཉེར་སྤྱོད་སྒྲིག་འཇུག
@@ -63,7 +63,7 @@ copy_done	{label} འདྲ་བཤུས་ཟིན།
 copy_prompt	{label} འདི་འདྲ་བཤུས།
 label_web	དྲ་བའི་སྦྲེལ་ཐག
 label_app	ཉེར་སྤྱོད་སྦྲེལ་ཐག
-notfound_title	ཤོག་ངོས་མ་རྙེད་ — Ghal Bol
+notfound_title	ཤོག་ངོས་མ་རྙེད་ — GhalBol
 notfound_h1	ཤོག་ངོས་མ་རྙེད།
 notfound_body	ཁ་བྱང་འདིར་གང་ཡང་མེད། མགྲོན་འབོད་སྦྲེལ་ཐག་ ghalbol.com/connect/… ལྟར་སྣང་ — ཆ་ཚང་འདྲ་བཤུས་ཡིན་མིན་ལྟ་རོགས།
 lang_search_placeholder	སྐད་ཡིག {n} ནང་ནས་འཚོལ་རོགས…

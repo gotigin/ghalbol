@@ -14,14 +14,14 @@ data_deletion	दत्तांशअपमार्जनम्
 cancellation	निरसन-नीतिः
 about	अस्माकं विषये
 back_home	गृहं प्रतिनिवर्तस्व
-home_title	Ghal Bol — गुप्तसन्देशवाहकः
+home_title	GhalBol — गुप्तसन्देशवाहकः
 hero_title	तव गुप्तसंलापः.
 hero_lede	1:1 पाठः स्वरचित्रसम्भाषणाः च — दूरभाषसङ्ख्या नास्ति, कुञ्चिकाः प्रतिलिपयः च तव उपकरणे.
 cta_see	सन्देशवाहकं पश्यतु
 cta_play	Play इत्यत्र लभ्यताम्
-hero_alt	Ghal Bol: वास्तविककाले, निजीम्, उपकरणाद् उपकरणं प्रति सन्देशाः सम्भाषणानि च
+hero_alt	GhalBol: वास्तविककाले, निजीम्, उपकरणाद् उपकरणं प्रति सन्देशाः सम्भाषणानि च
 product_eyebrow	उत्पादः
-product_title	Ghal Bol सन्देशवाहकः
+product_title	GhalBol सन्देशवाहकः
 feat_e2e_title	अन्ततः अन्तं संलापः
 feat_e2e_body	सन्देशाः तव उपकरणे मुद्र्यन्ते. प्रदानपेटिका प्राप्तारं यावत् न स्वीकरोति तावत् केवलम् अपारदर्शकगुप्तपाठं धारयति.
 feat_call_title	स्वरचित्रसम्भाषणानि
@@ -30,31 +30,31 @@ feat_id_title	उपकरणस्य स्वकीया पहचान
 feat_id_body	प्रत्येकम् संस्थापनं स्थानीयगुप्तपहचानं करोति. QR वा सूत्रेण आमन्त्रणम् — दूरभाषसङ्ख्या सामाजिकप्रवेशः च न.
 cta_google_play	Google Play
 cta_linux_dl	Linux अवतरणम्
-invite_eyebrow	Ghal Bol · आमन्त्रणानि
+invite_eyebrow	GhalBol · आमन्त्रणानि
 invite_band_title	एकवारं परीक्ष्यताम्. जाले सति युज्यताम्.
-invite_step1	Ghal Bol आमन्त्रणात् https://ghalbol.com/connect/… सूत्रं वा QR विभज्यताम्.
-invite_step2	ते Ghal Bol मध्ये विवृण्वन्ति (वा प्रथमं Play / Linux तः संस्थापयन्ति).
+invite_step1	GhalBol आमन्त्रणात् https://ghalbol.com/connect/… सूत्रं वा QR विभज्यताम्.
+invite_step2	ते GhalBol मध्ये विवृण्वन्ति (वा प्रथमं Play / Linux तः संस्थापयन्ति).
 invite_step3	उभौ प्राप्यौ चेत् संलापः सम्भाषणानि च युज्यन्ते.
-plat_eyebrow	Ghal Bol · मञ्चानि
+plat_eyebrow	GhalBol · मञ्चानि
 plat_title	अद्य Android Linux च
 plat_android	Android
-plat_android_body	Play तः Ghal Bol संस्थाप्यताम्. परीक्षितानि App Links आमन्त्रणानि शक्ये साक्षात् अनुप्रयोगे विवृण्वन्ति.
+plat_android_body	Play तः GhalBol संस्थाप्यताम्. परीक्षितानि App Links आमन्त्रणानि शक्ये साक्षात् अनुप्रयोगे विवृण्वन्ति.
 cta_open_play	Play Store उद्घाट्यताम्
 plat_linux	Linux x86_64
 plat_linux_body	विमोचनसङ्ग्रहं निष्कास्य, ततः ./install.sh (प्रत्येकप्रयोक्त्रे) वा स्थाने प्रयोजनाय ./run.sh.
 names_eyebrow	नामानि
 names_title	व्यापारचिह्नम्, कम्पनी, चिह्नम्
-names_body	Gotigin व्यापारचिह्नम् अस्ति (यत्र तन्त्रज्ञानम् अन्वेषणेन मिलति). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कम्पनी अस्ति. Ghal Bol संचारोत्पादानां चिह्नम्; इदं स्थलं ghalbol.com. सन्देशवाहकः अद्य निर्गच्छति. सञ्चयनामानि डोमेनं च ghalbol तिष्ठन्ति — एकः शब्दः. पृथक् camel-case चिह्नं नास्ति.
+names_body	Gotigin व्यापारचिह्नम् अस्ति (यत्र तन्त्रज्ञानम् अन्वेषणेन मिलति). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कम्पनी अस्ति. GhalBol संचारोत्पादानां चिह्नम्; इदं स्थलं ghalbol.com. सन्देशवाहकः अद्य निर्गच्छति. सञ्चयनामानि डोमेनं च ghalbol तिष्ठन्ति — एकः शब्दः. पृथक् camel-case चिह्नं नास्ति.
 linux_eyebrow	डेस्कटॉप
-linux_title	Linux अर्थे Ghal Bol
+linux_title	Linux अर्थे GhalBol
 linux_lead	x86_64 उत्पादनसञ्चयः. सङ्ग्रहं निष्कास्य ./install.sh (प्रत्येकप्रयोक्त्रे, ~/.local मध्ये) वा स्थाने प्रयोजनाय ./run.sh चालयतु.
 linux_download	Linux सञ्चयम् अवतारयतु
 invite_kicker	आमन्त्रणम्
-invite_h1	Ghal Bol मध्ये युज्यताम्
+invite_h1	GhalBol मध्ये युज्यताम्
 invite_embedded_title	अन्यअनुप्रयोगान्तः विवृतम् (यथा WhatsApp)
-invite_embedded_body	अयं अन्तर्यामी ब्राउजरः Ghal Bol उद्घाटयितुं न शक्नोति. सूचीं स्पृष्ट्वा इदं पृष्ठं Chrome मध्ये विवृणुतु, वा अनुप्रयोगसूत्रं प्रतिलिप्य Ghal Bol → युज्यताम् इत्यत्र स्थापयतु.
-invite_hint	अधः Ghal Bol मध्ये उद्घाटयतु इति स्पृशतु. किमपि न चेत् अनुप्रयोगसूत्रं प्रतिलिप्य Ghal Bol (युज्यताम्) इत्यत्र स्थापयतु.
-invite_open	Ghal Bol मध्ये उद्घाटयतु
+invite_embedded_body	अयं अन्तर्यामी ब्राउजरः GhalBol उद्घाटयितुं न शक्नोति. सूचीं स्पृष्ट्वा इदं पृष्ठं Chrome मध्ये विवृणुतु, वा अनुप्रयोगसूत्रं प्रतिलिप्य GhalBol → युज्यताम् इत्यत्र स्थापयतु.
+invite_hint	अधः GhalBol मध्ये उद्घाटयतु इति स्पृशतु. किमपि न चेत् अनुप्रयोगसूत्रं प्रतिलिप्य GhalBol (युज्यताम्) इत्यत्र स्थापयतु.
+invite_open	GhalBol मध्ये उद्घाटयतु
 copy_web	जालसूत्रं प्रतिलिप्यताम्
 copy_app	अनुप्रयोगसूत्रं प्रतिलिप्यताम्
 invite_install	अनुप्रयोगः संस्थाप्यताम्
@@ -63,7 +63,7 @@ copy_done	{label} प्रतिलिपितम्
 copy_prompt	इदं {label} प्रतिलिप्यताम्
 label_web	जालसूत्रम्
 label_app	अनुप्रयोगसूत्रम्
-notfound_title	पृष्ठं न लब्धम् — Ghal Bol
+notfound_title	पृष्ठं न लब्धम् — GhalBol
 notfound_h1	पृष्ठं न लब्धम्
 notfound_body	अस्मिन् पत्ते किमपि नास्ति. आमन्त्रणसूत्रं ghalbol.com/connect/… इव दृश्यते — पूर्णं प्रतिलिपितं चेति पश्यतु.
 lang_search_placeholder	{n} भाषासु अन्विष्यन्तु…

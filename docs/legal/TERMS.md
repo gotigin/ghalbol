@@ -1,12 +1,12 @@
-# Ghal Bol terms of use
+# GhalBol terms of use
 
 _Last updated: 25 December 2026_
 
 ## Agreement
 
-By installing or using the Ghal Bol messenger (Android, Linux, or Windows) or ghalbol.com, you agree to these Terms.
+By installing or using the GhalBol messenger (Android, Linux, or Windows) or ghalbol.com, you agree to these Terms.
 
-**Ghal Bol** is a brand of **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** (the company; “we”). **Gotigin** is the company’s trademark. CIN U62011GJ2026PTC179660 · Udyam UDYAM-GJ-20-0301312. Registered office: Gosiya Manzil, Darbargadh, Dhoraji, Rajkot, Gujarat 360410, India.
+**GhalBol** is a brand of **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** (the company; “we”). **Gotigin** is the company’s trademark. CIN U62011GJ2026PTC179660 · Udyam UDYAM-GJ-20-0301312. Registered office: Gosiya Manzil, Darbargadh, Dhoraji, Rajkot, Gujarat 360410, India.
 
 Privacy: [ghalbol.com/privacy](https://ghalbol.com/privacy)  
 Support: [ghalbol.com/support](https://ghalbol.com/support)  
@@ -14,7 +14,7 @@ Data deletion: [ghalbol.com/data-deletion](https://ghalbol.com/data-deletion)
 
 ## The product
 
-Ghal Bol is an encrypted 1:1 messenger. Chat history stays on devices, and in a copy if you choose to keep one. A delivery server holds temporary ciphertext it cannot read. Calls are designed to travel peer-to-peer or through an opaque coordination bridge. There is no phone-number account and no cloud chat archive operated by us. The app is free and uses Ghal Bol-operated coordination and delivery.
+GhalBol is an encrypted 1:1 messenger. Chat history stays on devices, and in a copy if you choose to keep one. A delivery server holds temporary ciphertext it cannot read. Calls are designed to travel peer-to-peer or through an opaque coordination bridge. There is no phone-number account and no cloud chat archive operated by us. The app is free and uses GhalBol-operated coordination and delivery.
 
 ## Licence
 
@@ -23,7 +23,7 @@ Ghal Bol is an encrypted 1:1 messenger. Chat history stays on devices, and in a 
 
 ## Stores
 
-If you install Ghal Bol from Google Play or the Microsoft Store, that store’s terms also apply. Where they conflict on payment, refunds, or distribution, the store’s terms control for that install.
+If you install GhalBol from Google Play or the Microsoft Store, that store’s terms also apply. Where they conflict on payment, refunds, or distribution, the store’s terms control for that install.
 
 ## Acceptable use
 
@@ -57,11 +57,11 @@ We may stop operating the default coordination or delivery servers for abuse or 
 
 ## No warranty
 
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, GHAL BOL IS PROVIDED **“AS IS”** AND **“AS AVAILABLE”**, WITHOUT WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR UNINTERRUPTED DELIVERY OF MESSAGES OR CALLS.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, GHALBOL IS PROVIDED **“AS IS”** AND **“AS AVAILABLE”**, WITHOUT WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR UNINTERRUPTED DELIVERY OF MESSAGES OR CALLS.
 
 ## Limitation of liability
 
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COMPANY IS NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR LOST-PROFIT DAMAGES, OR FOR LOST MESSAGES OR DATA. TOTAL LIABILITY FOR A CLAIM RELATING TO GHAL BOL IS LIMITED TO INR 5,000. The messenger is offered free of charge.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COMPANY IS NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR LOST-PROFIT DAMAGES, OR FOR LOST MESSAGES OR DATA. TOTAL LIABILITY FOR A CLAIM RELATING TO GHALBOL IS LIMITED TO INR 5,000. The messenger is offered free of charge.
 
 ## Governing law
 

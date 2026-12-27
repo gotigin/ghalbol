@@ -50,7 +50,7 @@ key	نجی کلید
 key_body	نیچے اپنا ایپ پاس ورڈ لکھیں، پھر کلید دکھائیں۔ یہ صرف کسی تنہا جگہ پر کریں۔
 password	پاس ورڈ بدلیں
 password_body	اپنا موجودہ ایپ پاس ورڈ لکھیں، پھر نیا پاس ورڈ دو بار لکھیں۔ پرانے بیک اپ اب بھی پرانا پاس ورڈ استعمال کرتے ہیں، اس لیے اس کے بعد نیا بیک اپ برآمد کریں۔
-about	Ghal Bol کا تعارف
+about	GhalBol کا تعارف
 about_body	اینڈ ٹو اینڈ انکرپٹڈ میسنجر۔ ہر ڈیوائس گفتگو کا اپنا ریکارڈ رکھتا ہے۔
 no_status	کوئی اسٹیٹس نہیں
 back	واپس
@@ -166,16 +166,16 @@ changing_password	پاس ورڈ بدلا جا رہا ہے…
 notify_new_message	نیا پیغام
 notify_voice_message	صوتی پیغام
 notify_file	فائل
-notify_open_app	Ghal Bol کھولیں
+notify_open_app	GhalBol کھولیں
 notify_incoming_call	آنے والی کال
 notify_calling	{name} کال کر رہے ہیں
-notify_calling_tap_desktop	{name} کال کر رہے ہیں — Ghal Bol میں جواب دینے کے لیے ٹیپ کریں
+notify_calling_tap_desktop	{name} کال کر رہے ہیں — GhalBol میں جواب دینے کے لیے ٹیپ کریں
 notify_unlock_to_receive	پیغامات وصول کرنے کے لیے اپنا پاس ورڈ لکھیں
-notify_boot_title	Ghal Bol بند ہے — آپ کو پیغامات یا کالیں نہیں ملیں گی
-notify_boot_body	آپ کا فون دوبارہ شروع ہوا، اس لیے Ghal Bol رک گیا۔ اسے کھول کر ان لاک کرنے کے لیے یہاں ٹیپ کریں۔ جب تک آپ ایسا نہیں کرتے، نئے پیغامات اور کالیں آپ تک نہیں پہنچیں گی۔
-notify_update_title	Ghal Bol اپ ڈیٹ ہو گیا — پیغامات ملتے رہنے کے لیے اسے کھولیں
-notify_update_body	اپ ڈیٹ نے Ghal Bol بند کر دیا۔ اسے کھول کر ان لاک کرنے کے لیے یہاں ٹیپ کریں۔ جب تک آپ ایسا نہیں کرتے، نئے پیغامات اور کالیں آپ تک نہیں پہنچیں گی۔
-biometric_prompt_title	Ghal Bol ان لاک کریں
+notify_boot_title	GhalBol بند ہے — آپ کو پیغامات یا کالیں نہیں ملیں گی
+notify_boot_body	آپ کا فون دوبارہ شروع ہوا، اس لیے GhalBol رک گیا۔ اسے کھول کر ان لاک کرنے کے لیے یہاں ٹیپ کریں۔ جب تک آپ ایسا نہیں کرتے، نئے پیغامات اور کالیں آپ تک نہیں پہنچیں گی۔
+notify_update_title	GhalBol اپ ڈیٹ ہو گیا — پیغامات ملتے رہنے کے لیے اسے کھولیں
+notify_update_body	اپ ڈیٹ نے GhalBol بند کر دیا۔ اسے کھول کر ان لاک کرنے کے لیے یہاں ٹیپ کریں۔ جب تک آپ ایسا نہیں کرتے، نئے پیغامات اور کالیں آپ تک نہیں پہنچیں گی۔
+biometric_prompt_title	GhalBol ان لاک کریں
 biometric_prompt_subtitle	بایومیٹرکس سے تصدیق کریں
 biometric_use_password	پاس ورڈ استعمال کریں
 err_camera	کیمرا استعمال نہیں ہو سکا۔
@@ -188,7 +188,7 @@ err_picture	تصویر پڑھی نہیں جا سکی۔
 err_invite	یہ دعوت نامہ پڑھا نہیں جا سکا۔
 err_identity	آپ کی شناخت کھولی یا محفوظ نہیں کی جا سکی۔
 err_security	سیکیورٹی جانچ ناکام ہو گئی۔
-err_network	Ghal Bol نیٹ ورک تک رسائی نہیں ہو سکی۔
+err_network	GhalBol نیٹ ورک تک رسائی نہیں ہو سکی۔
 err_message	پیغام پر کارروائی نہیں ہو سکی۔
 err_storage	اس ڈیوائس پر ڈیٹا پڑھا یا لکھا نہیں جا سکا۔
 err_other	کچھ غلط ہو گیا۔
@@ -203,7 +203,7 @@ msg_key_other_identity	یہ نجی کلید کسی اور شناخت کی ہے۔
 msg_biometric_not_available	بایومیٹرک ان لاک دستیاب نہیں ہے۔
 msg_biometric_enabled	بایومیٹرک ان لاک آن ہو گیا۔ آپ شناخت کی اسکرین سے ان لاک کر سکتے ہیں۔
 msg_identity_deleted	اس ڈیوائس سے شناخت حذف کر دی گئی
-msg_not_a_copy	وہ فائل Ghal Bol کا اکاؤنٹ نہیں ہے۔
+msg_not_a_copy	وہ فائل GhalBol کا اکاؤنٹ نہیں ہے۔
 msg_reveal_key_warning	جس کے پاس یہ کلید ہو، وہ اس شناخت کو استعمال کر سکتا ہے۔
 msg_password_changed	پاس ورڈ بدل گیا۔ نیا بیک اپ برآمد کریں۔ پرانے بیک اپ اب بھی پرانا پاس ورڈ استعمال کرتے ہیں۔
 msg_enter_current_and_new	موجودہ پاس ورڈ اور نیا پاس ورڈ لکھیں۔
@@ -290,7 +290,7 @@ msg_public_key_invalid	عوامی کلید درست نہیں ہے۔
 msg_invalid_peer	یہ رابطہ درست نہیں ہے۔
 msg_invalid_recipient	وصول کنندہ درست نہیں ہے۔
 msg_peer_is_self	آپ خود کو رابطے کے طور پر شامل نہیں کر سکتے۔
-msg_not_an_invite	یہ Ghal Bol دعوت نامہ نہیں ہے۔
+msg_not_an_invite	یہ GhalBol دعوت نامہ نہیں ہے۔
 msg_invite_too_long	دعوت کا لنک بہت لمبا ہے۔
 msg_not_unlocked	ایپ ان لاک نہیں ہے۔
 msg_identity_not_unlocked	شناخت ان لاک نہیں ہے۔
@@ -308,10 +308,10 @@ msg_delivery_connected	جڑا ہوا: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	حد: {used} / {total} ({percent}%)
 msg_delivery_stored	محفوظ پیغامات: {count}
-msg_alternate_path	Ghal Bol تک پہنچنے کے لیے متبادل راستہ استعمال ہو رہا ہے۔
+msg_alternate_path	GhalBol تک پہنچنے کے لیے متبادل راستہ استعمال ہو رہا ہے۔
 msg_no_network	نیٹ ورک نہیں — ڈیوائس آن لائن ہونے تک پیغامات قطار میں رہیں گے۔
 msg_network_blocked_locally	یہ نیٹ ورک مقامی طور پر بلاک لگتا ہے (Wi‑Fi لاگ اِن یا DNS)۔ پیغامات قطار میں رہیں گے۔
-msg_hosts_blocked	اس نیٹ ورک پر Ghal Bol سرورز بلاک لگتے ہیں۔ Tor دستیاب ہو تو متبادل راستہ آزمایا جا رہا ہے۔
+msg_hosts_blocked	اس نیٹ ورک پر GhalBol سرورز بلاک لگتے ہیں۔ Tor دستیاب ہو تو متبادل راستہ آزمایا جا رہا ہے۔
 msg_delivery_offline	ڈیلیوری آف لائن — پیغام قطار میں ہے؛ میل باکس تک رسائی ہونے پر دوسرے شخص کو مل جائے گا۔
 msg_delivery_offline_error	ڈیلیوری آف لائن — پیغام قطار میں ہے۔ {error}
 msg_queued_until_online	آن لائن ہونے تک قطار میں
@@ -343,7 +343,7 @@ copy	کاپی کریں
 edit	ترمیم کریں
 edited	ترمیم شدہ
 not_signed	بغیر دستخط
-not_signed_why	اس پیغام پر دستخط نہیں ہیں، اس لیے بعد میں کوئی ثابت نہیں کر سکتا کہ اسے کس نے لکھا۔ عام طور پر اس کا مطلب ہے کہ یہ Ghal Bol کے پرانے ورژن سے بھیجا گیا۔
+not_signed_why	اس پیغام پر دستخط نہیں ہیں، اس لیے بعد میں کوئی ثابت نہیں کر سکتا کہ اسے کس نے لکھا۔ عام طور پر اس کا مطلب ہے کہ یہ GhalBol کے پرانے ورژن سے بھیجا گیا۔
 pin	پن کریں
 unpin	پن ہٹائیں
 delete_for_me	میرے لیے حذف کریں
@@ -361,7 +361,7 @@ help	مدد
 licences	اوپن سورس لائسنس
 report	شکایت کریں
 report_body	کیا ہوا، {email} پر لکھیں۔ آپ اس شخص کو بلاک بھی کر سکتے ہیں۔
-problem_nav	Ghal Bol میں مسئلہ پیش آیا — رپورٹ بھیجیں
+problem_nav	GhalBol میں مسئلہ پیش آیا — رپورٹ بھیجیں
 problem_body	رپورٹ بتاتی ہے کہ ایپ کہاں ناکام ہوئی۔ اس میں کوئی پیغام، نام یا کلید نہیں ہے۔
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	اپنا اکاؤنٹ واپس پانا
 copy_title	اگر یہ ڈیوائس کھو جائے یا آپ ایپ ہٹا دیں
 copy_intro	آپ کا اکاؤنٹ اور رابطے صرف یہیں ہیں۔ کسی اور کے پاس نہیں، ہمارے پاس بھی نہیں۔ ایک کاپی رکھیں تاکہ آپ انہیں واپس پا سکیں۔
 copy_google	آپ کے Google بیک اپ میں کاپی
-copy_google_body	Ghal Bol دوبارہ انسٹال کرنے پر خود واپس آ جاتی ہے۔
+copy_google_body	GhalBol دوبارہ انسٹال کرنے پر خود واپس آ جاتی ہے۔
 copy_need	آپ کو کیا چاہیے
-copy_google_need	آپ کا Ghal Bol پاس ورڈ، ایک Google اکاؤنٹ، اور اس فون پر اسکرین لاک۔
+copy_google_need	آپ کا GhalBol پاس ورڈ، ایک Google اکاؤنٹ، اور اس فون پر اسکرین لاک۔
 copy_who	اس تک کون پہنچ سکتا ہے
-copy_google_who	Google کاپی رکھتا ہے مگر اسے کھول نہیں سکتا۔ Google دیکھ سکتا ہے کہ آپ Ghal Bol استعمال کرتے ہیں۔
+copy_google_who	Google کاپی رکھتا ہے مگر اسے کھول نہیں سکتا۔ Google دیکھ سکتا ہے کہ آپ GhalBol استعمال کرتے ہیں۔
 copy_know	جاننا اچھا ہے
 copy_google_know	فون خود کاپی بناتا ہے، زیادہ سے زیادہ ہر چند گھنٹے بعد۔
 copy_file	ایک فائل جو آپ رکھیں
 copy_file_body	آپ اسے جہاں چاہیں محفوظ کریں، مثلاً کمپیوٹر یا USB پر۔
-copy_file_need	فائل اور آپ کا Ghal Bol پاس ورڈ۔ یہ دوسرے فون یا کمپیوٹر پر بھی کام کرتی ہے۔
+copy_file_need	فائل اور آپ کا GhalBol پاس ورڈ۔ یہ دوسرے فون یا کمپیوٹر پر بھی کام کرتی ہے۔
 copy_file_who	صرف وہ جس کے پاس فائل بھی ہو اور آپ کا پاس ورڈ بھی۔
 copy_file_know	بعد میں شامل کیے گئے لوگ اس میں نہیں ہوتے۔ کبھی کبھی نئی فائل محفوظ کریں۔
 copy_messages	اپنے پیغامات شامل کریں
@@ -399,7 +399,7 @@ copy_save_file	نئی فائل محفوظ کریں
 copy_settings_note	ہر کاپی صرف اس پاس ورڈ سے کھلتی ہے جو اسے بناتے وقت آپ کا تھا۔
 copy_explain	پڑھیں کہ ہر ایک کیا کرتی ہے
 copy_welcome	واپسی پر خوش آمدید
-copy_found	ہمیں آپ کا اکاؤنٹ آپ کے Google بیک اپ میں ملا۔ اسے کھولنے کے لیے اپنا Ghal Bol پاس ورڈ درج کریں۔
+copy_found	ہمیں آپ کا اکاؤنٹ آپ کے Google بیک اپ میں ملا۔ اسے کھولنے کے لیے اپنا GhalBol پاس ورڈ درج کریں۔
 copy_file_found	یہ آپ کی اکاؤنٹ فائل ہے۔ وہ پاس ورڈ درج کریں جو اسے محفوظ کرتے وقت آپ کا تھا۔
 copy_open	میرا اکاؤنٹ کھولیں
 copy_use_file	میری اکاؤنٹ فائل استعمال کریں
@@ -414,7 +414,7 @@ old_send_body	یہ شخص اس چیٹ کے تمام پیغامات مانگ رہ
 old_sent	پرانے پیغامات بھیج دیے گئے
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol چالو ہے — آپ کو پیغامات اور کالیں مل سکتی ہیں
+notify_on	GhalBol چالو ہے — آپ کو پیغامات اور کالیں مل سکتی ہیں
 
 # ——— First start ———
 first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال یا اپ ڈیٹ کے بعد ضروری ہوتا ہے۔
@@ -431,9 +431,9 @@ only_chat_line	صرف یہ چیٹ کھلی ہے۔ باقی سب کے لیے آپ
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	اسکرین بند ہونے پر پیغامات اور کالیں
-background_limited	بیٹری بچانے کے لیے، اسکرین بند ہونے پر آپ کا فون Ghal Bol کو روک سکتا ہے۔ تب پیغامات دیر سے آتے ہیں، اور کوئی کال چھوٹ سکتی ہے۔\n\nاگلے صفحے پر Ghal Bol کو بغیر کسی حد کے بیٹری استعمال کرنے دیں۔
-background_maker	اسکرین بند ہونے پر آپ کا فون اب بھی Ghal Bol کو روکتا ہے۔ بہت سے فونوں میں اس کے لیے دوسری ترتیب ہوتی ہے۔\n\nاگلے صفحے پر Ghal Bol تلاش کریں اور اسے خود شروع ہونے اور پس منظر میں چلنے دیں۔
-background_free	اسکرین بند ہونے پر بھی آپ کا فون Ghal Bol کو چلنے دیتا ہے۔ پیغامات اور کالیں آپ تک پہنچ سکتی ہیں۔
+background_limited	بیٹری بچانے کے لیے، اسکرین بند ہونے پر آپ کا فون GhalBol کو روک سکتا ہے۔ تب پیغامات دیر سے آتے ہیں، اور کوئی کال چھوٹ سکتی ہے۔\n\nاگلے صفحے پر GhalBol کو بغیر کسی حد کے بیٹری استعمال کرنے دیں۔
+background_maker	اسکرین بند ہونے پر آپ کا فون اب بھی GhalBol کو روکتا ہے۔ بہت سے فونوں میں اس کے لیے دوسری ترتیب ہوتی ہے۔\n\nاگلے صفحے پر GhalBol تلاش کریں اور اسے خود شروع ہونے اور پس منظر میں چلنے دیں۔
+background_free	اسکرین بند ہونے پر بھی آپ کا فون GhalBol کو چلنے دیتا ہے۔ پیغامات اور کالیں آپ تک پہنچ سکتی ہیں۔
 background_open	فون کی ترتیبات کھولیں
 allow_title	آپ کا فون اس کی اجازت نہیں دیتا
 allow_notices	اطلاعات

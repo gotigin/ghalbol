@@ -1,10 +1,10 @@
-# Ghal Bol messenger — the shipping product under the Ghal Bol brand.
+# GhalBol messenger — the shipping product under the GhalBol brand.
 # Gotigin is the trademark. Links ghalbol_core in-process (Makepad 2 UI + Rust product logic).
 [package]
 name = "ghalbol_app"
 version = "1.1.0"
 edition = "2024"
-description = "Ghal Bol messenger — E2EE voice/video and text. Brand: Ghal Bol. Trademark: Gotigin."
+description = "GhalBol messenger — E2EE voice/video and text. Brand: GhalBol. Trademark: Gotigin."
 license = "MIT OR Apache-2.0"
 publish = false
 # Bakes env/development.env or production.env into the binary. Must stay in [package]
@@ -14,7 +14,7 @@ build = "build.rs"
 # Packager metadata: production id. Dev installs use development.env (com.ghalbol.debug) via scripts.
 [package.metadata.packager]
 identifier = "com.ghalbol"
-product_name = "Ghal Bol"
+product_name = "GhalBol"
 
 # Play already has the Flutter app up to version code 9 (1.0.1); each upload must be higher. 10 is
 # left out: test builds carried it.

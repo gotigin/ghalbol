@@ -22,7 +22,7 @@ pub fn install(app_namespace: &str, version: &str) {
         return;
     };
     let head = format!(
-        "Ghal Bol {version} · {} {}",
+        "GhalBol {version} · {} {}",
         std::env::consts::OS,
         std::env::consts::ARCH
     );
@@ -94,12 +94,12 @@ mod tests {
         let path = std::env::temp_dir().join(format!("ghalbol-problem-{}", std::process::id()));
         let _ = fs::remove_file(&path);
         for _ in 0..1_000 {
-            add_line(&path, "Ghal Bol 1.1.0", "app/src/main.rs:1:2 (main)");
+            add_line(&path, "GhalBol 1.1.0", "app/src/main.rs:1:2 (main)");
         }
         let text = fs::read_to_string(&path).unwrap();
         let _ = fs::remove_file(&path);
-        assert!(text.starts_with("Ghal Bol 1.1.0\napp/src/main.rs:1:2 (main)\n"));
-        assert_eq!(text.matches("Ghal Bol").count(), 1);
+        assert!(text.starts_with("GhalBol 1.1.0\napp/src/main.rs:1:2 (main)\n"));
+        assert_eq!(text.matches("GhalBol").count(), 1);
         assert!(text.len() < MAX_BYTES as usize + 64);
     }
 }

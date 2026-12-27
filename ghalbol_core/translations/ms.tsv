@@ -50,7 +50,7 @@ key	Kunci peribadi
 key_body	Masukkan kata laluan apl di bawah, kemudian tunjukkan kunci. Lakukan ini hanya di tempat tertutup.
 password	Tukar kata laluan
 password_body	Taip kata laluan apl semasa, kemudian kata laluan baharu dua kali. Sandaran lama masih menggunakan kata laluan lama, jadi eksport sandaran baharu selepas ini.
-about	Perihal Ghal Bol
+about	Perihal GhalBol
 about_body	Aplikasi pesanan yang disulitkan hujung ke hujung. Setiap peranti menyimpan transkripnya sendiri.
 no_status	Tiada status ditetapkan
 back	Kembali
@@ -166,16 +166,16 @@ changing_password	Menukar kata laluan…
 notify_new_message	Mesej baharu
 notify_voice_message	Mesej suara
 notify_file	Fail
-notify_open_app	Buka Ghal Bol
+notify_open_app	Buka GhalBol
 notify_incoming_call	Panggilan masuk
 notify_calling	{name} memanggil
-notify_calling_tap_desktop	{name} memanggil — ketik untuk menjawab dalam Ghal Bol
+notify_calling_tap_desktop	{name} memanggil — ketik untuk menjawab dalam GhalBol
 notify_unlock_to_receive	Masukkan kata laluan anda untuk menerima mesej
-notify_boot_title	Ghal Bol dimatikan — anda tidak boleh menerima mesej atau panggilan
-notify_boot_body	Telefon anda dimulakan semula, jadi Ghal Bol berhenti. Ketik di sini untuk membuka dan membuka kuncinya. Selagi belum, mesej dan panggilan baharu tidak akan sampai kepada anda.
-notify_update_title	Ghal Bol telah dikemas kini — bukanya untuk terus menerima mesej
-notify_update_body	Kemas kini telah menutup Ghal Bol. Ketik di sini untuk membuka dan membuka kuncinya. Selagi belum, mesej dan panggilan baharu tidak akan sampai kepada anda.
-biometric_prompt_title	Buka kunci Ghal Bol
+notify_boot_title	GhalBol dimatikan — anda tidak boleh menerima mesej atau panggilan
+notify_boot_body	Telefon anda dimulakan semula, jadi GhalBol berhenti. Ketik di sini untuk membuka dan membuka kuncinya. Selagi belum, mesej dan panggilan baharu tidak akan sampai kepada anda.
+notify_update_title	GhalBol telah dikemas kini — bukanya untuk terus menerima mesej
+notify_update_body	Kemas kini telah menutup GhalBol. Ketik di sini untuk membuka dan membuka kuncinya. Selagi belum, mesej dan panggilan baharu tidak akan sampai kepada anda.
+biometric_prompt_title	Buka kunci GhalBol
 biometric_prompt_subtitle	Sahkan dengan biometrik
 biometric_use_password	Guna kata laluan
 err_camera	Kamera tidak dapat digunakan.
@@ -188,7 +188,7 @@ err_picture	Gambar tidak dapat dibaca.
 err_invite	Jemputan ini tidak dapat dibaca.
 err_identity	Identiti anda tidak dapat dibuka atau disimpan.
 err_security	Semakan keselamatan gagal.
-err_network	Tidak dapat mencapai rangkaian Ghal Bol.
+err_network	Tidak dapat mencapai rangkaian GhalBol.
 err_message	Mesej tidak dapat diproses.
 err_storage	Tidak dapat membaca atau menulis data pada peranti ini.
 err_other	Ada sesuatu yang tidak kena.
@@ -203,7 +203,7 @@ msg_key_other_identity	Kunci peribadi ini milik identiti lain.
 msg_biometric_not_available	Buka kunci biometrik tidak tersedia.
 msg_biometric_enabled	Buka kunci biometrik didayakan. Anda boleh membuka kunci dari skrin identiti.
 msg_identity_deleted	Identiti dipadam daripada peranti ini
-msg_not_a_copy	Fail itu bukan akaun Ghal Bol.
+msg_not_a_copy	Fail itu bukan akaun GhalBol.
 msg_reveal_key_warning	Sesiapa yang memiliki kunci ini boleh mengawal identiti ini.
 msg_password_changed	Kata laluan ditukar. Eksport sandaran baharu. Sandaran lama masih menggunakan kata laluan lama.
 msg_enter_current_and_new	Masukkan kata laluan semasa dan kata laluan baharu.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Kunci awam tidak sah.
 msg_invalid_peer	Kenalan tidak sah.
 msg_invalid_recipient	Penerima tidak sah.
 msg_peer_is_self	Anda tidak boleh menambah identiti anda sendiri.
-msg_not_an_invite	Ini bukan jemputan Ghal Bol.
+msg_not_an_invite	Ini bukan jemputan GhalBol.
 msg_invite_too_long	Pautan jemputan terlalu panjang.
 msg_not_unlocked	Apl belum dibuka kunci.
 msg_identity_not_unlocked	Identiti belum dibuka kunci.
@@ -308,10 +308,10 @@ msg_delivery_connected	Bersambung: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kuota: {used} / {total} ({percent}%)
 msg_delivery_stored	Mesej disimpan: {count}
-msg_alternate_path	Menggunakan laluan alternatif untuk mencapai Ghal Bol.
+msg_alternate_path	Menggunakan laluan alternatif untuk mencapai GhalBol.
 msg_no_network	Tiada rangkaian — mesej kekal dalam baris gilir sehingga peranti dalam talian.
 msg_network_blocked_locally	Rangkaian ini kelihatan disekat secara setempat (log masuk Wi‑Fi atau DNS). Mesej kekal dalam baris gilir.
-msg_hosts_blocked	Pelayan Ghal Bol kelihatan disekat pada rangkaian ini. Mencuba laluan alternatif jika Tor tersedia.
+msg_hosts_blocked	Pelayan GhalBol kelihatan disekat pada rangkaian ini. Mencuba laluan alternatif jika Tor tersedia.
 msg_delivery_offline	Penghantaran di luar talian — mesej dalam baris gilir; penerima akan mendapatnya apabila peti mel boleh dicapai.
 msg_delivery_offline_error	Penghantaran di luar talian — mesej dalam baris gilir. {error}
 msg_queued_until_online	Dalam baris gilir sehingga dalam talian
@@ -343,7 +343,7 @@ copy	Salin
 edit	Edit
 edited	Diedit
 not_signed	Tanpa tandatangan
-not_signed_why	Mesej ini tiada tandatangan, jadi tiada siapa dapat membuktikan kemudian siapa yang menulisnya. Biasanya ini bermakna ia dihantar daripada versi Ghal Bol yang lebih lama.
+not_signed_why	Mesej ini tiada tandatangan, jadi tiada siapa dapat membuktikan kemudian siapa yang menulisnya. Biasanya ini bermakna ia dihantar daripada versi GhalBol yang lebih lama.
 pin	Semat
 unpin	Nyahsemat
 delete_for_me	Padam untuk saya
@@ -361,7 +361,7 @@ help	Bantuan
 licences	Lesen sumber terbuka
 report	Laporkan
 report_body	Tulis kepada {email} apa yang berlaku. Anda juga boleh menyekat orang ini.
-problem_nav	Ghal Bol menghadapi masalah — hantar laporan
+problem_nav	GhalBol menghadapi masalah — hantar laporan
 problem_body	Laporan menyatakan di mana aplikasi gagal. Tiada mesej, nama atau kunci di dalamnya.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Mendapatkan semula akaun anda
 copy_title	Jika anda kehilangan peranti ini atau membuang aplikasi
 copy_intro	Akaun dan kenalan anda hanya ada di sini. Tiada orang lain memilikinya, kami pun tidak. Simpan satu salinan supaya anda boleh mendapatkannya semula.
 copy_google	Salinan dalam sandaran Google anda
-copy_google_body	Kembali sendiri apabila anda memasang Ghal Bol semula.
+copy_google_body	Kembali sendiri apabila anda memasang GhalBol semula.
 copy_need	Apa yang anda perlukan
-copy_google_need	Kata laluan Ghal Bol anda, akaun Google dan kunci skrin pada telefon ini.
+copy_google_need	Kata laluan GhalBol anda, akaun Google dan kunci skrin pada telefon ini.
 copy_who	Siapa yang boleh mendapatkannya
-copy_google_who	Google menyimpan salinan itu tetapi tidak dapat membukanya. Google boleh melihat bahawa anda menggunakan Ghal Bol.
+copy_google_who	Google menyimpan salinan itu tetapi tidak dapat membukanya. Google boleh melihat bahawa anda menggunakan GhalBol.
 copy_know	Baik untuk diketahui
 copy_google_know	Telefon membuat salinan sendiri, paling kerap setiap beberapa jam.
 copy_file	Fail yang anda simpan
 copy_file_body	Simpan di mana-mana sahaja, contohnya pada komputer atau pemacu USB.
-copy_file_need	Fail itu dan kata laluan Ghal Bol anda. Ia juga berfungsi pada telefon lain atau komputer.
+copy_file_need	Fail itu dan kata laluan GhalBol anda. Ia juga berfungsi pada telefon lain atau komputer.
 copy_file_who	Hanya orang yang mempunyai fail itu dan kata laluan anda.
 copy_file_know	Orang yang anda tambah kemudian tiada di dalamnya. Simpan fail baharu sekali-sekala.
 copy_messages	Sertakan mesej anda
@@ -399,7 +399,7 @@ copy_save_file	Simpan fail baharu
 copy_settings_note	Setiap salinan hanya terbuka dengan kata laluan yang anda ada semasa ia dibuat.
 copy_explain	Baca fungsi setiap satu
 copy_welcome	Selamat kembali
-copy_found	Kami menemui akaun anda dalam sandaran Google anda. Masukkan kata laluan Ghal Bol untuk membukanya.
+copy_found	Kami menemui akaun anda dalam sandaran Google anda. Masukkan kata laluan GhalBol untuk membukanya.
 copy_file_found	Ini fail akaun anda. Masukkan kata laluan yang anda ada semasa menyimpannya.
 copy_open	Buka akaun saya
 copy_use_file	Gunakan fail akaun saya
@@ -414,7 +414,7 @@ old_send_body	Orang ini meminta semua mesej sembang ini. Pastikan dahulu bahawa 
 old_sent	Mesej lama dihantar
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol dihidupkan — anda boleh menerima mesej dan panggilan
+notify_on	GhalBol dihidupkan — anda boleh menerima mesej dan panggilan
 
 # ——— First start ———
 first_start_note	Apl sedang disediakan. Ini hanya perlu selepas pemasangan atau kemas kini.
@@ -431,9 +431,9 @@ only_chat_line	Hanya sembang ini dibuka. Yang lain semuanya memerlukan kata lalu
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Mesej dan panggilan semasa skrin padam
-background_limited	Untuk menjimatkan bateri, telefon anda mungkin menghentikan Ghal Bol semasa skrin padam. Mesej lalu tiba lewat, dan anda boleh terlepas panggilan.\n\nPada halaman seterusnya, benarkan Ghal Bol menggunakan bateri tanpa had.
-background_maker	Telefon anda masih menghentikan Ghal Bol semasa skrin padam. Banyak telefon mempunyai tetapan kedua untuk ini.\n\nCari Ghal Bol pada halaman seterusnya dan benarkan ia bermula sendiri dan berjalan di latar belakang.
-background_free	Telefon anda membenarkan Ghal Bol berjalan semasa skrin padam. Mesej dan panggilan boleh sampai kepada anda.
+background_limited	Untuk menjimatkan bateri, telefon anda mungkin menghentikan GhalBol semasa skrin padam. Mesej lalu tiba lewat, dan anda boleh terlepas panggilan.\n\nPada halaman seterusnya, benarkan GhalBol menggunakan bateri tanpa had.
+background_maker	Telefon anda masih menghentikan GhalBol semasa skrin padam. Banyak telefon mempunyai tetapan kedua untuk ini.\n\nCari GhalBol pada halaman seterusnya dan benarkan ia bermula sendiri dan berjalan di latar belakang.
+background_free	Telefon anda membenarkan GhalBol berjalan semasa skrin padam. Mesej dan panggilan boleh sampai kepada anda.
 background_open	Buka tetapan telefon
 allow_title	Telefon anda tidak membenarkan ini
 allow_notices	Pemberitahuan

@@ -50,7 +50,7 @@ key	প্ৰাইভেট কী
 key_body	তলত আপোনাৰ এপ পাছৱৰ্ড দিয়ক, তাৰ পিছত কী চাওক। কেৱল নিৰিবিলি ঠাইত এইটো কৰক।
 password	পাছৱৰ্ড সলনি কৰক
 password_body	আপোনাৰ বৰ্তমানৰ এপ পাছৱৰ্ড দিয়ক, তাৰ পিছত নতুন পাছৱৰ্ড দুবাৰ দিয়ক। পুৰণি বেকআপত পুৰণি পাছৱৰ্ডেই থাকিব, সেয়েহে ইয়াৰ পিছত নতুন বেকআপ এক্সপ'ৰ্ট কৰক।
-about	Ghal Bol-ৰ বিষয়ে
+about	GhalBol-ৰ বিষয়ে
 about_body	এণ্ড-টু-এণ্ড এনক্ৰিপ্টেড মেছেঞ্জাৰ। প্ৰতিটো ডিভাইচে নিজৰ কথোপকথন নিজে ৰাখে।
 no_status	কোনো ষ্টেটাছ নাই
 back	উভতি যাওক
@@ -166,16 +166,16 @@ changing_password	পাছৱৰ্ড সলনি কৰা হৈছে…
 notify_new_message	নতুন বাৰ্তা
 notify_voice_message	ভইচ বাৰ্তা
 notify_file	ফাইল
-notify_open_app	Ghal Bol খোলক
+notify_open_app	GhalBol খোলক
 notify_incoming_call	অহা কল
 notify_calling	{name}-এ কল কৰিছে
-notify_calling_tap_desktop	{name}-এ কল কৰিছে — Ghal Bol-ত ধৰিবলৈ টিপক
+notify_calling_tap_desktop	{name}-এ কল কৰিছে — GhalBol-ত ধৰিবলৈ টিপক
 notify_unlock_to_receive	বাৰ্তা পাবলৈ পাছৱৰ্ড দিয়ক
-notify_boot_title	Ghal Bol বন্ধ — বাৰ্তা বা কল নাহিব
-notify_boot_body	ফোন ৰিষ্টাৰ্ট হোৱাৰ বাবে Ghal Bol বন্ধ হৈ গ'ল। খুলি আনলক কৰিবলৈ ইয়াত টিপক। সেয়া নকৰালৈকে নতুন বাৰ্তা আৰু কল আপোনাৰ ওচৰলৈ নাহিব।
-notify_update_title	Ghal Bol আপডেট হ'ল — বাৰ্তা পাই থাকিবলৈ খোলক
-notify_update_body	আপডেটৰ ফলত Ghal Bol বন্ধ হৈ গ'ল। খুলি আনলক কৰিবলৈ ইয়াত টিপক। সেয়া নকৰালৈকে নতুন বাৰ্তা আৰু কল আপোনাৰ ওচৰলৈ নাহিব।
-biometric_prompt_title	Ghal Bol আনলক কৰক
+notify_boot_title	GhalBol বন্ধ — বাৰ্তা বা কল নাহিব
+notify_boot_body	ফোন ৰিষ্টাৰ্ট হোৱাৰ বাবে GhalBol বন্ধ হৈ গ'ল। খুলি আনলক কৰিবলৈ ইয়াত টিপক। সেয়া নকৰালৈকে নতুন বাৰ্তা আৰু কল আপোনাৰ ওচৰলৈ নাহিব।
+notify_update_title	GhalBol আপডেট হ'ল — বাৰ্তা পাই থাকিবলৈ খোলক
+notify_update_body	আপডেটৰ ফলত GhalBol বন্ধ হৈ গ'ল। খুলি আনলক কৰিবলৈ ইয়াত টিপক। সেয়া নকৰালৈকে নতুন বাৰ্তা আৰু কল আপোনাৰ ওচৰলৈ নাহিব।
+biometric_prompt_title	GhalBol আনলক কৰক
 biometric_prompt_subtitle	বায়'মেট্ৰিকেৰে নিশ্চিত কৰক
 biometric_use_password	পাছৱৰ্ড ব্যৱহাৰ কৰক
 err_camera	কেমেৰা ব্যৱহাৰ কৰিব পৰা নগ'ল।
@@ -188,7 +188,7 @@ err_picture	ছবিখন পঢ়িব পৰা নগ'ল।
 err_invite	এই আমন্ত্ৰণটো পঢ়িব পৰা নগ'ল।
 err_identity	আপোনাৰ পৰিচয় খুলিব বা সংৰক্ষণ কৰিব পৰা নগ'ল।
 err_security	এটা সুৰক্ষা পৰীক্ষা বিফল হ'ল।
-err_network	Ghal Bol নেটৱৰ্কলৈ যাব পৰা নগ'ল।
+err_network	GhalBol নেটৱৰ্কলৈ যাব পৰা নগ'ল।
 err_message	বাৰ্তাটো প্ৰক্ৰিয়া কৰিব পৰা নগ'ল।
 err_storage	এই ডিভাইচত ডেটা পঢ়িব বা লিখিব পৰা নগ'ল।
 err_other	কিবা এটা ভুল হ'ল।
@@ -203,7 +203,7 @@ msg_key_other_identity	এই প্ৰাইভেট কী অন্য এ�
 msg_biometric_not_available	বায়'মেট্ৰিক আনলক উপলব্ধ নহয়।
 msg_biometric_enabled	বায়'মেট্ৰিক আনলক অন হ'ল। পৰিচয় স্ক্ৰীণৰ পৰা আনলক কৰিব পাৰিব।
 msg_identity_deleted	এই ডিভাইচৰ পৰা পৰিচয় মচা হ'ল
-msg_not_a_copy	সেই ফাইলটো Ghal Bol একাউণ্ট নহয়।
+msg_not_a_copy	সেই ফাইলটো GhalBol একাউণ্ট নহয়।
 msg_reveal_key_warning	এই কী যাৰ হাতত থাকিব, তেওঁ এই পৰিচয় নিয়ন্ত্ৰণ কৰিব পাৰিব।
 msg_password_changed	পাছৱৰ্ড সলনি হ'ল। নতুন বেকআপ এক্সপ'ৰ্ট কৰক। পুৰণি বেকআপত পুৰণি পাছৱৰ্ডেই থাকিব।
 msg_enter_current_and_new	বৰ্তমানৰ পাছৱৰ্ড আৰু এটা নতুন পাছৱৰ্ড দিয়ক।
@@ -290,7 +290,7 @@ msg_public_key_invalid	পাব্লিক কী শুদ্ধ নহয়
 msg_invalid_peer	এই যোগাযোগ শুদ্ধ নহয়।
 msg_invalid_recipient	প্ৰাপক শুদ্ধ নহয়।
 msg_peer_is_self	নিজকে যোগাযোগ হিচাপে যোগ কৰিব নোৱাৰি।
-msg_not_an_invite	এইটো Ghal Bol আমন্ত্ৰণ নহয়।
+msg_not_an_invite	এইটো GhalBol আমন্ত্ৰণ নহয়।
 msg_invite_too_long	আমন্ত্ৰণ লিংকটো অতি দীঘল।
 msg_not_unlocked	এপ আনলক কৰা হোৱা নাই।
 msg_identity_not_unlocked	পৰিচয় আনলক কৰা হোৱা নাই।
@@ -308,10 +308,10 @@ msg_delivery_connected	সংযুক্ত: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	ক'টা: {used} / {total} ({percent}%)
 msg_delivery_stored	জমা বাৰ্তা: {count}
-msg_alternate_path	Ghal Bol-লৈ যাবলৈ বিকল্প পথ ব্যৱহাৰ কৰা হৈছে।
+msg_alternate_path	GhalBol-লৈ যাবলৈ বিকল্প পথ ব্যৱহাৰ কৰা হৈছে।
 msg_no_network	নেটৱৰ্ক নাই — ডিভাইচ অনলাইন নোহোৱালৈকে বাৰ্তা শাৰীত থাকিব।
 msg_network_blocked_locally	এই নেটৱৰ্ক স্থানীয়ভাৱে বন্ধ কৰা যেন লাগিছে (ৱাই-ফাই লগইন বা DNS)। বাৰ্তা শাৰীত থাকিব।
-msg_hosts_blocked	এই নেটৱৰ্কত Ghal Bol-ৰ ছাৰ্ভাৰ বন্ধ কৰা যেন লাগিছে। Tor থাকিলে বিকল্প পথেৰে চেষ্টা কৰা হৈছে।
+msg_hosts_blocked	এই নেটৱৰ্কত GhalBol-ৰ ছাৰ্ভাৰ বন্ধ কৰা যেন লাগিছে। Tor থাকিলে বিকল্প পথেৰে চেষ্টা কৰা হৈছে।
 msg_delivery_offline	ডেলিভাৰী অফলাইন — বাৰ্তা শাৰীত আছে; মেইলবক্সলৈ যাব পৰা হ'লে আনজনে পাব।
 msg_delivery_offline_error	ডেলিভাৰী অফলাইন — বাৰ্তা শাৰীত আছে। {error}
 msg_queued_until_online	অনলাইন নোহোৱালৈকে শাৰীত
@@ -343,7 +343,7 @@ copy	কপি কৰক
 edit	সম্পাদনা কৰক
 edited	সম্পাদিত
 not_signed	স্বাক্ষৰবিহীন
-not_signed_why	এই বাৰ্তাত স্বাক্ষৰ নাই, সেয়ে ইয়াক কোনে লিখিছিল পিছত কোনেও প্ৰমাণ কৰিব নোৱাৰে। সাধাৰণতে ইয়াৰ অৰ্থ এইটো Ghal Bol ৰ পুৰণি সংস্কৰণৰ পৰা পঠিওৱা হৈছিল।
+not_signed_why	এই বাৰ্তাত স্বাক্ষৰ নাই, সেয়ে ইয়াক কোনে লিখিছিল পিছত কোনেও প্ৰমাণ কৰিব নোৱাৰে। সাধাৰণতে ইয়াৰ অৰ্থ এইটো GhalBol ৰ পুৰণি সংস্কৰণৰ পৰা পঠিওৱা হৈছিল।
 pin	পিন কৰক
 unpin	আনপিন কৰক
 delete_for_me	মোৰ বাবে মচক
@@ -361,7 +361,7 @@ help	সহায়
 licences	মুক্ত উৎসৰ অনুজ্ঞাপত্ৰ
 report	অভিযোগ কৰক
 report_body	কি হ'ল সেয়া {email} লৈ লিখক। আপুনি এই ব্যক্তিক ব্লকো কৰিব পাৰে।
-problem_nav	Ghal Bol ত সমস্যা হৈছিল — প্ৰতিবেদন পঠিয়াওক
+problem_nav	GhalBol ত সমস্যা হৈছিল — প্ৰতিবেদন পঠিয়াওক
 problem_body	এপটো ক'ত বিফল হ'ল সেয়া প্ৰতিবেদনে কয়। ইয়াত কোনো বাৰ্তা, নাম বা কী নাথাকে।
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	আপোনাৰ একাউণ্ট ঘূৰাই পোৱ
 copy_title	যদি এই ডিভাইচ হেৰায় বা আপুনি এপটো আঁতৰায়
 copy_intro	আপোনাৰ একাউণ্ট আৰু যোগাযোগ কেৱল ইয়াতে আছে। আন কাৰো ওচৰত নাই, আমাৰ ওচৰতো নাই। সেইবোৰ ঘূৰাই পাবলৈ এটা প্ৰতিলিপি ৰাখক।
 copy_google	আপোনাৰ Google বেকআপত প্ৰতিলিপি
-copy_google_body	Ghal Bol পুনৰ ইনষ্টল কৰিলে নিজেই ঘূৰি আহে।
+copy_google_body	GhalBol পুনৰ ইনষ্টল কৰিলে নিজেই ঘূৰি আহে।
 copy_need	আপোনাক কি লাগিব
-copy_google_need	আপোনাৰ Ghal Bol পাছৱৰ্ড, এটা Google একাউণ্ট আৰু এই ফোনত স্ক্ৰীন লক।
+copy_google_need	আপোনাৰ GhalBol পাছৱৰ্ড, এটা Google একাউণ্ট আৰু এই ফোনত স্ক্ৰীন লক।
 copy_who	কোনে ইয়াক পাব পাৰে
-copy_google_who	Google এ প্ৰতিলিপি ৰাখে কিন্তু খুলিব নোৱাৰে। আপুনি Ghal Bol ব্যৱহাৰ কৰাটো Google এ দেখিব পাৰে।
+copy_google_who	Google এ প্ৰতিলিপি ৰাখে কিন্তু খুলিব নোৱাৰে। আপুনি GhalBol ব্যৱহাৰ কৰাটো Google এ দেখিব পাৰে।
 copy_know	জনা ভাল
 copy_google_know	ফোনে নিজেই প্ৰতিলিপি বনায়, সৰ্বাধিক কেইঘণ্টামানৰ মূৰে মূৰে।
 copy_file	আপুনি ৰখা এটা ফাইল
 copy_file_body	য'ত ইচ্ছা তাতে সংৰক্ষণ কৰক, যেনে কম্পিউটাৰত বা USB ত।
-copy_file_need	ফাইলটো আৰু আপোনাৰ Ghal Bol পাছৱৰ্ড। ই আন ফোন বা কম্পিউটাৰতো কাম কৰে।
+copy_file_need	ফাইলটো আৰু আপোনাৰ GhalBol পাছৱৰ্ড। ই আন ফোন বা কম্পিউটাৰতো কাম কৰে।
 copy_file_who	কেৱল যাৰ ওচৰত ফাইল আৰু আপোনাৰ পাছৱৰ্ড দুয়োটা আছে।
 copy_file_know	পিছত যোগ কৰা লোক ইয়াত নাথাকে। মাজে মাজে নতুন ফাইল সংৰক্ষণ কৰক।
 copy_messages	আপোনাৰ বাৰ্তাও ৰাখক
@@ -399,7 +399,7 @@ copy_save_file	নতুন ফাইল সংৰক্ষণ কৰক
 copy_settings_note	প্ৰতিটো প্ৰতিলিপি কেৱল ইয়াক বনাওঁতে আপোনাৰ যি পাছৱৰ্ড আছিল তাৰেহে খোলে।
 copy_explain	কোনটোৱে কি কৰে পঢ়ক
 copy_welcome	পুনৰ স্বাগতম
-copy_found	আপোনাৰ Google বেকআপত আপোনাৰ একাউণ্ট পোৱা গ'ল। ইয়াক খুলিবলৈ আপোনাৰ Ghal Bol পাছৱৰ্ড দিয়ক।
+copy_found	আপোনাৰ Google বেকআপত আপোনাৰ একাউণ্ট পোৱা গ'ল। ইয়াক খুলিবলৈ আপোনাৰ GhalBol পাছৱৰ্ড দিয়ক।
 copy_file_found	এইটো আপোনাৰ একাউণ্ট ফাইল। ইয়াক সংৰক্ষণ কৰোঁতে থকা পাছৱৰ্ড দিয়ক।
 copy_open	মোৰ একাউণ্ট খোলক
 copy_use_file	মোৰ একাউণ্ট ফাইল ব্যৱহাৰ কৰক
@@ -414,7 +414,7 @@ old_send_body	এই ব্যক্তিয়ে এই চাটৰ সক�
 old_sent	পুৰণি বাৰ্তা পঠিওৱা হ’ল
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol চলি আছে — আপুনি বাৰ্তা আৰু কল পাব
+notify_on	GhalBol চলি আছে — আপুনি বাৰ্তা আৰু কল পাব
 
 # ——— First start ———
 first_start_note	এপটো সাজু কৰা হৈছে। ইনষ্টল বা আপডেট কৰাৰ পিছতহে ইয়াৰ প্ৰয়োজন হয়।
@@ -431,9 +431,9 @@ only_chat_line	কেৱল এই চেটটো খোলা আছে। ব
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	স্ক্ৰীন বন্ধ থাকোঁতে বাৰ্তা আৰু কল
-background_limited	বেটাৰী বচাবলৈ, স্ক্ৰীন বন্ধ থাকোঁতে আপোনাৰ ফোনে Ghal Bol বন্ধ কৰি দিব পাৰে। তেতিয়া বাৰ্তা পলমকৈ আহে, আৰু কোনো কল হেৰাই যাব পাৰে।\n\nপৰৱৰ্তী পৃষ্ঠাত Ghal Bolক কোনো সীমা নোহোৱাকৈ বেটাৰী ব্যৱহাৰ কৰিবলৈ দিয়ক।
-background_maker	স্ক্ৰীন বন্ধ থাকোঁতে আপোনাৰ ফোনে এতিয়াও Ghal Bol বন্ধ কৰে। বহু ফোনত ইয়াৰ বাবে দ্বিতীয় এটা ছেটিং থাকে।\n\nপৰৱৰ্তী পৃষ্ঠাত Ghal Bol বিচাৰক আৰু ইয়াক নিজে আৰম্ভ হ'বলৈ আৰু বেকগ্ৰাউণ্ডত চলিবলৈ দিয়ক।
-background_free	স্ক্ৰীন বন্ধ থাকোঁতেও আপোনাৰ ফোনে Ghal Bolক চলিবলৈ দিয়ে। বাৰ্তা আৰু কল আপোনাৰ ওচৰলৈ আহিব পাৰে।
+background_limited	বেটাৰী বচাবলৈ, স্ক্ৰীন বন্ধ থাকোঁতে আপোনাৰ ফোনে GhalBol বন্ধ কৰি দিব পাৰে। তেতিয়া বাৰ্তা পলমকৈ আহে, আৰু কোনো কল হেৰাই যাব পাৰে।\n\nপৰৱৰ্তী পৃষ্ঠাত GhalBolক কোনো সীমা নোহোৱাকৈ বেটাৰী ব্যৱহাৰ কৰিবলৈ দিয়ক।
+background_maker	স্ক্ৰীন বন্ধ থাকোঁতে আপোনাৰ ফোনে এতিয়াও GhalBol বন্ধ কৰে। বহু ফোনত ইয়াৰ বাবে দ্বিতীয় এটা ছেটিং থাকে।\n\nপৰৱৰ্তী পৃষ্ঠাত GhalBol বিচাৰক আৰু ইয়াক নিজে আৰম্ভ হ'বলৈ আৰু বেকগ্ৰাউণ্ডত চলিবলৈ দিয়ক।
+background_free	স্ক্ৰীন বন্ধ থাকোঁতেও আপোনাৰ ফোনে GhalBolক চলিবলৈ দিয়ে। বাৰ্তা আৰু কল আপোনাৰ ওচৰলৈ আহিব পাৰে।
 background_open	ফোনৰ ছেটিংছ খোলক
 allow_title	আপোনাৰ ফোনে ইয়াৰ অনুমতি নিদিয়ে
 allow_notices	জাননী

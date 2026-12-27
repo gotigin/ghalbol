@@ -54,7 +54,7 @@ key	Súkromný kľúč
 key_body	Nižšie zadajte heslo aplikácie a potom zobrazte kľúč. Robte to len v súkromí.
 password	Zmeniť heslo
 password_body	Zadajte súčasné heslo aplikácie a potom dvakrát nové heslo. Staršie zálohy naďalej používajú staré heslo, preto potom exportujte novú zálohu.
-about	O aplikácii Ghal Bol
+about	O aplikácii GhalBol
 about_body	Komunikátor s koncovým šifrovaním. Každé zariadenie si uchováva vlastnú históriu konverzácií.
 no_status	Stav nie je nastavený
 back	Späť
@@ -180,16 +180,16 @@ changing_password	Mení sa heslo…
 notify_new_message	Nová správa
 notify_voice_message	Hlasová správa
 notify_file	Súbor
-notify_open_app	Otvoriť Ghal Bol
+notify_open_app	Otvoriť GhalBol
 notify_incoming_call	Prichádzajúci hovor
 notify_calling	Volá {name}
-notify_calling_tap_desktop	Volá {name} — ťuknutím prijmete v Ghal Bol
+notify_calling_tap_desktop	Volá {name} — ťuknutím prijmete v GhalBol
 notify_unlock_to_receive	Zadajte heslo, aby ste mohli prijímať správy
-notify_boot_title	Ghal Bol je vypnutý — neprijímate správy ani hovory
-notify_boot_body	Telefón sa reštartoval, takže sa Ghal Bol zastavil. Ťuknutím sem ho otvorte a odomknite. Dovtedy k vám nové správy ani hovory nedorazia.
-notify_update_title	Ghal Bol bol aktualizovaný — otvorte ho, aby ste naďalej dostávali správy
-notify_update_body	Aktualizácia Ghal Bol zatvorila. Ťuknutím sem ho otvorte a odomknite. Dovtedy k vám nové správy ani hovory nedorazia.
-biometric_prompt_title	Odomknúť Ghal Bol
+notify_boot_title	GhalBol je vypnutý — neprijímate správy ani hovory
+notify_boot_body	Telefón sa reštartoval, takže sa GhalBol zastavil. Ťuknutím sem ho otvorte a odomknite. Dovtedy k vám nové správy ani hovory nedorazia.
+notify_update_title	GhalBol bol aktualizovaný — otvorte ho, aby ste naďalej dostávali správy
+notify_update_body	Aktualizácia GhalBol zatvorila. Ťuknutím sem ho otvorte a odomknite. Dovtedy k vám nové správy ani hovory nedorazia.
+biometric_prompt_title	Odomknúť GhalBol
 biometric_prompt_subtitle	Potvrďte biometrikou
 biometric_use_password	Použiť heslo
 
@@ -204,7 +204,7 @@ err_picture	Obrázok sa nepodarilo prečítať.
 err_invite	Túto pozvánku sa nepodarilo prečítať.
 err_identity	Vašu identitu sa nepodarilo otvoriť ani uložiť.
 err_security	Bezpečnostná kontrola zlyhala.
-err_network	Nepodarilo sa spojiť so sieťou Ghal Bol.
+err_network	Nepodarilo sa spojiť so sieťou GhalBol.
 err_message	Správu sa nepodarilo spracovať.
 err_storage	Údaje na tomto zariadení sa nedajú čítať ani zapisovať.
 err_other	Niečo sa pokazilo.
@@ -221,7 +221,7 @@ msg_key_other_identity	Tento súkromný kľúč patrí k inej identite.
 msg_biometric_not_available	Biometrické odomykanie nie je k dispozícii.
 msg_biometric_enabled	Biometrické odomykanie je zapnuté. Môžete odomykať na obrazovke identity.
 msg_identity_deleted	Identita bola z tohto zariadenia odstránená
-msg_not_a_copy	Tento súbor nie je účet Ghal Bol.
+msg_not_a_copy	Tento súbor nie je účet GhalBol.
 msg_reveal_key_warning	Ktokoľvek s týmto kľúčom môže túto identitu ovládať.
 msg_password_changed	Heslo zmenené. Exportujte novú zálohu. Staršie zálohy naďalej používajú staré heslo.
 msg_enter_current_and_new	Zadajte súčasné heslo a nové heslo.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Verejný kľúč nie je platný.
 msg_invalid_peer	Neplatný kontakt.
 msg_invalid_recipient	Neplatný príjemca.
 msg_peer_is_self	Nemôžete pridať vlastnú identitu ako kontakt.
-msg_not_an_invite	Toto nie je pozvánka Ghal Bol.
+msg_not_an_invite	Toto nie je pozvánka GhalBol.
 msg_invite_too_long	Odkaz na pozvánku je príliš dlhý.
 msg_not_unlocked	Aplikácia nie je odomknutá.
 msg_identity_not_unlocked	Identita nie je odomknutá.
@@ -326,10 +326,10 @@ msg_delivery_connected	Pripojené: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kvóta: {used} / {total} ({percent} %)
 msg_delivery_stored	Uložené správy: {count}
-msg_alternate_path	K Ghal Bol sa pripájame inou cestou.
+msg_alternate_path	K GhalBol sa pripájame inou cestou.
 msg_no_network	Žiadna sieť — správy čakajú v poradí, kým zariadenie nebude online.
 msg_network_blocked_locally	Táto sieť vyzerá lokálne blokovaná (prihlásenie do Wi‑Fi alebo DNS). Správy čakajú v poradí.
-msg_hosts_blocked	Servery Ghal Bol vyzerajú v tejto sieti blokované. Skúšame inú cestu, ak je k dispozícii Tor.
+msg_hosts_blocked	Servery GhalBol vyzerajú v tejto sieti blokované. Skúšame inú cestu, ak je k dispozícii Tor.
 msg_delivery_offline	Doručovanie je offline — správa čaká v poradí; príjemca ju dostane, keď bude schránka dostupná.
 msg_delivery_offline_error	Doručovanie je offline — správa čaká v poradí. {error}
 msg_queued_until_online	V poradí do pripojenia
@@ -365,7 +365,7 @@ copy	Kopírovať
 edit	Upraviť
 edited	Upravené
 not_signed	Bez podpisu
-not_signed_why	Táto správa nemá podpis, takže neskôr nikto nedokáže, kto ju napísal. Zvyčajne to znamená, že bola odoslaná zo staršej verzie Ghal Bol.
+not_signed_why	Táto správa nemá podpis, takže neskôr nikto nedokáže, kto ju napísal. Zvyčajne to znamená, že bola odoslaná zo staršej verzie GhalBol.
 pin	Pripnúť
 unpin	Odopnúť
 delete_for_me	Odstrániť u mňa
@@ -383,7 +383,7 @@ help	Pomoc
 licences	Licencie otvoreného softvéru
 report	Nahlásiť
 report_body	Napíšte na {email}, čo sa stalo. Túto osobu môžete aj zablokovať.
-problem_nav	Ghal Bol mal problém — odoslať hlásenie
+problem_nav	GhalBol mal problém — odoslať hlásenie
 problem_body	Hlásenie hovorí, kde aplikácia zlyhala. Neobsahuje správy, mená ani kľúče.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Získanie účtu späť
 copy_title	Ak stratíte toto zariadenie alebo odstránite aplikáciu
 copy_intro	Váš účet a kontakty existujú len tu. Nikto iný ich nemá, ani my nie. Uchovajte si kópiu, aby ste ich mohli získať späť.
 copy_google	Kópia vo vašej zálohe Google
-copy_google_body	Vráti sa sama, keď Ghal Bol znova nainštalujete.
+copy_google_body	Vráti sa sama, keď GhalBol znova nainštalujete.
 copy_need	Čo potrebujete
-copy_google_need	Svoje heslo ku Ghal Bol, účet Google a zámku obrazovky na tomto telefóne.
+copy_google_need	Svoje heslo ku GhalBol, účet Google a zámku obrazovky na tomto telefóne.
 copy_who	Kto by sa k nej mohol dostať
-copy_google_who	Google kópiu uchováva, ale nemôže ju otvoriť. Google vidí, že používate Ghal Bol.
+copy_google_who	Google kópiu uchováva, ale nemôže ju otvoriť. Google vidí, že používate GhalBol.
 copy_know	Dobré vedieť
 copy_google_know	Telefón robí kópiu sám, najviac každých pár hodín.
 copy_file	Súbor, ktorý si uchováte
 copy_file_body	Uložíte ho, kam chcete, napríklad do počítača alebo na USB kľúč.
-copy_file_need	Súbor a svoje heslo ku Ghal Bol. Funguje aj na inom telefóne alebo počítači.
+copy_file_need	Súbor a svoje heslo ku GhalBol. Funguje aj na inom telefóne alebo počítači.
 copy_file_who	Len niekto, kto má súbor aj vaše heslo.
 copy_file_know	Ľudia, ktorých pridáte neskôr, v ňom nie sú. Občas uložte nový súbor.
 copy_messages	Zahrnúť vaše správy
@@ -421,7 +421,7 @@ copy_save_file	Uložiť nový súbor
 copy_settings_note	Každá kópia sa otvorí len heslom, ktoré ste mali, keď vznikla.
 copy_explain	Prečítať, čo ktorá robí
 copy_welcome	Vitajte späť
-copy_found	Našli sme váš účet vo vašej zálohe Google. Zadajte heslo ku Ghal Bol a otvorte ho.
+copy_found	Našli sme váš účet vo vašej zálohe Google. Zadajte heslo ku GhalBol a otvorte ho.
 copy_file_found	Toto je súbor vášho účtu. Zadajte heslo, ktoré ste mali, keď ste ho uložili.
 copy_open	Otvoriť môj účet
 copy_use_file	Použiť súbor môjho účtu
@@ -436,7 +436,7 @@ old_send_body	Táto osoba žiada o všetky správy z tohto četu. Najprv sa uist
 old_sent	Staré správy odoslané
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory
+notify_on	GhalBol je zapnutý — môžete prijímať správy a hovory
 
 # ——— First start ———
 first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii alebo aktualizácii.
@@ -453,9 +453,9 @@ only_chat_line	Otvorený je len tento chat. Všetko ostatné vyžaduje vaše hes
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Správy a hovory pri vypnutej obrazovke
-background_limited	Na úsporu batérie môže telefón Ghal Bol zastaviť, keď je obrazovka vypnutá. Správy potom prichádzajú neskoro a môžete zmeškať hovor.\n\nNa ďalšej stránke povoľte aplikácii Ghal Bol používať batériu bez obmedzení.
-background_maker	Telefón Ghal Bol pri vypnutej obrazovke stále zastavuje. Mnohé telefóny majú na to druhé nastavenie.\n\nNájdite na ďalšej stránke Ghal Bol a povoľte mu, aby sa sám spúšťal a bežal na pozadí.
-background_free	Telefón necháva Ghal Bol bežať aj pri vypnutej obrazovke. Správy a hovory k vám môžu doraziť.
+background_limited	Na úsporu batérie môže telefón GhalBol zastaviť, keď je obrazovka vypnutá. Správy potom prichádzajú neskoro a môžete zmeškať hovor.\n\nNa ďalšej stránke povoľte aplikácii GhalBol používať batériu bez obmedzení.
+background_maker	Telefón GhalBol pri vypnutej obrazovke stále zastavuje. Mnohé telefóny majú na to druhé nastavenie.\n\nNájdite na ďalšej stránke GhalBol a povoľte mu, aby sa sám spúšťal a bežal na pozadí.
+background_free	Telefón necháva GhalBol bežať aj pri vypnutej obrazovke. Správy a hovory k vám môžu doraziť.
 background_open	Otvoriť nastavenia telefónu
 allow_title	Váš telefón toto nepovoľuje
 allow_notices	Oznámenia

@@ -54,7 +54,7 @@ key	Shaxsiy kalit
 key_body	Pastda ilova parolini kiriting, soʻng kalitni koʻrsating. Buni faqat hech kim koʻrmaydigan joyda qiling.
 password	Parolni oʻzgartirish
 password_body	Joriy ilova parolini, soʻng yangi parolni ikki marta kiriting. Eski zaxira nusxalar eski parol bilan qoladi, shuning uchun keyin yangi zaxira nusxa oling.
-about	Ghal Bol haqida
+about	GhalBol haqida
 about_body	Boshdan-oxir shifrlangan messenjer. Har bir qurilma oʻz yozishmalar tarixini saqlaydi.
 no_status	Holat belgilanmagan
 back	Orqaga
@@ -180,16 +180,16 @@ changing_password	Parol oʻzgartirilmoqda…
 notify_new_message	Yangi xabar
 notify_voice_message	Ovozli xabar
 notify_file	Fayl
-notify_open_app	Ghal Bol’ni ochish
+notify_open_app	GhalBol’ni ochish
 notify_incoming_call	Kiruvchi qoʻngʻiroq
 notify_calling	{name} qoʻngʻiroq qilmoqda
-notify_calling_tap_desktop	{name} qoʻngʻiroq qilmoqda — Ghal Bol’da javob berish uchun bosing
+notify_calling_tap_desktop	{name} qoʻngʻiroq qilmoqda — GhalBol’da javob berish uchun bosing
 notify_unlock_to_receive	Xabarlarni olish uchun parolingizni kiriting
-notify_boot_title	Ghal Bol oʻchiq — xabar va qoʻngʻiroqlarni ololmaysiz
-notify_boot_body	Telefoningiz qayta yongani uchun Ghal Bol toʻxtadi. Uni ochib, qulfini ochish uchun shu yerni bosing. Shunday qilmaguningizcha yangi xabarlar va qoʻngʻiroqlar sizga yetib kelmaydi.
-notify_update_title	Ghal Bol yangilandi — xabarlarni olishda davom etish uchun uni oching
-notify_update_body	Yangilanish Ghal Bol’ni yopib qoʻydi. Uni ochib, qulfini ochish uchun shu yerni bosing. Shunday qilmaguningizcha yangi xabarlar va qoʻngʻiroqlar sizga yetib kelmaydi.
-biometric_prompt_title	Ghal Bol qulfini ochish
+notify_boot_title	GhalBol oʻchiq — xabar va qoʻngʻiroqlarni ololmaysiz
+notify_boot_body	Telefoningiz qayta yongani uchun GhalBol toʻxtadi. Uni ochib, qulfini ochish uchun shu yerni bosing. Shunday qilmaguningizcha yangi xabarlar va qoʻngʻiroqlar sizga yetib kelmaydi.
+notify_update_title	GhalBol yangilandi — xabarlarni olishda davom etish uchun uni oching
+notify_update_body	Yangilanish GhalBol’ni yopib qoʻydi. Uni ochib, qulfini ochish uchun shu yerni bosing. Shunday qilmaguningizcha yangi xabarlar va qoʻngʻiroqlar sizga yetib kelmaydi.
+biometric_prompt_title	GhalBol qulfini ochish
 biometric_prompt_subtitle	Biometriya bilan tasdiqlang
 biometric_use_password	Paroldan foydalanish
 
@@ -204,7 +204,7 @@ err_picture	Rasmni oʻqib boʻlmadi.
 err_invite	Bu taklifni oʻqib boʻlmadi.
 err_identity	Identifikatoringizni ochib yoki saqlab boʻlmadi.
 err_security	Xavfsizlik tekshiruvidan oʻtmadi.
-err_network	Ghal Bol tarmogʻiga ulanib boʻlmadi.
+err_network	GhalBol tarmogʻiga ulanib boʻlmadi.
 err_message	Xabarni qayta ishlab boʻlmadi.
 err_storage	Bu qurilmada maʼlumotlarni oʻqib yoki yozib boʻlmadi.
 err_other	Nimadir xato ketdi.
@@ -221,7 +221,7 @@ msg_key_other_identity	Bu maxfiy kalit boshqa identifikatorga tegishli.
 msg_biometric_not_available	Biometrik ochish mavjud emas.
 msg_biometric_enabled	Biometrik ochish yoqildi. Qulfni identifikator ekranidan ochishingiz mumkin.
 msg_identity_deleted	Identifikator bu qurilmadan oʻchirildi
-msg_not_a_copy	Bu fayl Ghal Bol hisobi emas.
+msg_not_a_copy	Bu fayl GhalBol hisobi emas.
 msg_reveal_key_warning	Bu kalitga ega boʻlgan har kim bu identifikatorni boshqara oladi.
 msg_password_changed	Parol oʻzgartirildi. Yangi zaxira nusxani eksport qiling. Eski zaxira nusxalar eski parol bilan qoladi.
 msg_enter_current_and_new	Joriy parolni va yangi parolni kiriting.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Ochiq kalit yaroqsiz.
 msg_invalid_peer	Kontakt yaroqsiz.
 msg_invalid_recipient	Qabul qiluvchi yaroqsiz.
 msg_peer_is_self	Oʻzingizni kontakt sifatida qoʻsha olmaysiz.
-msg_not_an_invite	Bu Ghal Bol taklifi emas.
+msg_not_an_invite	Bu GhalBol taklifi emas.
 msg_invite_too_long	Taklif havolasi juda uzun.
 msg_not_unlocked	Qulf ochilmagan.
 msg_identity_not_unlocked	Identifikator qulfi ochilmagan.
@@ -326,10 +326,10 @@ msg_delivery_connected	Ulangan: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kvota: {used} / {total} ({percent}%)
 msg_delivery_stored	Saqlangan xabarlar: {count}
-msg_alternate_path	Ghal Bol’ga ulanish uchun muqobil yoʻl ishlatilmoqda.
+msg_alternate_path	GhalBol’ga ulanish uchun muqobil yoʻl ishlatilmoqda.
 msg_no_network	Tarmoq yoʻq — qurilma onlayn boʻlguncha xabarlar navbatda turadi.
 msg_network_blocked_locally	Bu tarmoq mahalliy darajada bloklanganga oʻxshaydi (Wi‑Fi kirish sahifasi yoki DNS). Xabarlar navbatda turibdi.
-msg_hosts_blocked	Bu tarmoqda Ghal Bol serverlari bloklanganga oʻxshaydi. Tor mavjud boʻlsa, muqobil yoʻl sinab koʻrilmoqda.
+msg_hosts_blocked	Bu tarmoqda GhalBol serverlari bloklanganga oʻxshaydi. Tor mavjud boʻlsa, muqobil yoʻl sinab koʻrilmoqda.
 msg_delivery_offline	Yetkazish oflayn — xabar navbatga qoʻyildi; pochta qutisiga ulanish mumkin boʻlganda suhbatdoshga yetadi.
 msg_delivery_offline_error	Yetkazish oflayn — xabar navbatga qoʻyildi. {error}
 msg_queued_until_online	Onlayn boʻlguncha navbatda
@@ -365,7 +365,7 @@ copy	Nusxalash
 edit	Tahrirlash
 edited	Tahrirlangan
 not_signed	Imzosiz
-not_signed_why	Bu xabarda imzo yoʻq, shuning uchun uni kim yozganini keyin hech kim isbotlay olmaydi. Odatda bu uning Ghal Bolning eski versiyasidan yuborilganini bildiradi.
+not_signed_why	Bu xabarda imzo yoʻq, shuning uchun uni kim yozganini keyin hech kim isbotlay olmaydi. Odatda bu uning GhalBolning eski versiyasidan yuborilganini bildiradi.
 pin	Qadash
 unpin	Qadashni bekor qilish
 delete_for_me	Menda oʻchirish
@@ -383,7 +383,7 @@ help	Yordam
 licences	Ochiq kod litsenziyalari
 report	Shikoyat qilish
 report_body	Nima boʻlganini {email} manziliga yozing. Bu odamni bloklashingiz ham mumkin.
-problem_nav	Ghal Bol’da muammo yuz berdi — hisobot yuborish
+problem_nav	GhalBol’da muammo yuz berdi — hisobot yuborish
 problem_body	Hisobot ilova qayerda ishdan chiqqanini aytadi. Unda xabar, ism yoki kalit yoʻq.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Hisobingizni qaytarib olish
 copy_title	Agar bu qurilmani yoʻqotsangiz yoki ilovani oʻchirsangiz
 copy_intro	Hisobingiz va kontaktlaringiz faqat shu yerda. Ular boshqa hech kimda, hatto bizda ham yoʻq. Qaytarib olish uchun nusxasini saqlang.
 copy_google	Google zaxirangizdagi nusxa
-copy_google_body	Ghal Bolni qayta oʻrnatganingizda oʻzi qaytadi.
+copy_google_body	GhalBolni qayta oʻrnatganingizda oʻzi qaytadi.
 copy_need	Sizga nima kerak
-copy_google_need	Ghal Bol parolingiz, Google hisobi va shu telefonda ekran qulfi.
+copy_google_need	GhalBol parolingiz, Google hisobi va shu telefonda ekran qulfi.
 copy_who	Unga kim yeta oladi
-copy_google_who	Google nusxani saqlaydi, lekin ocha olmaydi. Google Ghal Bol ishlatishingizni koʻradi.
+copy_google_who	Google nusxani saqlaydi, lekin ocha olmaydi. Google GhalBol ishlatishingizni koʻradi.
 copy_know	Bilib qoʻying
 copy_google_know	Telefon nusxani oʻzi yaratadi, koʻpi bilan bir necha soatda bir marta.
 copy_file	Oʻzingiz saqlaydigan fayl
 copy_file_body	Xohlagan joyingizga saqlaysiz, masalan, kompyuterga yoki USB xotiraga.
-copy_file_need	Fayl va Ghal Bol parolingiz. Boshqa telefonda yoki kompyuterda ham ishlaydi.
+copy_file_need	Fayl va GhalBol parolingiz. Boshqa telefonda yoki kompyuterda ham ishlaydi.
 copy_file_who	Faqat ham fayl, ham parolingizga ega boʻlgan odam.
 copy_file_know	Keyin qoʻshgan odamlaringiz unda yoʻq. Vaqti-vaqti bilan yangi fayl saqlang.
 copy_messages	Xabarlaringizni ham qoʻshish
@@ -421,7 +421,7 @@ copy_save_file	Yangi fayl saqlash
 copy_settings_note	Har bir nusxa faqat yaratilgan paytdagi parolingiz bilan ochiladi.
 copy_explain	Har biri nima qilishini oʻqish
 copy_welcome	Xush kelibsiz, qaytganingiz bilan
-copy_found	Hisobingizni Google zaxirangizdan topdik. Uni ochish uchun Ghal Bol parolingizni kiriting.
+copy_found	Hisobingizni Google zaxirangizdan topdik. Uni ochish uchun GhalBol parolingizni kiriting.
 copy_file_found	Bu hisob faylingiz. Uni saqlagan paytdagi parolingizni kiriting.
 copy_open	Hisobimni ochish
 copy_use_file	Hisob faylimdan foydalanish
@@ -436,7 +436,7 @@ old_send_body	Bu odam ushbu suhbatdagi barcha xabarlarni so‘rayapti. Avval bu 
 old_sent	Eski xabarlar yuborildi
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol yoniq — xabar va qoʻngʻiroqlarni qabul qila olasiz
+notify_on	GhalBol yoniq — xabar va qoʻngʻiroqlarni qabul qila olasiz
 
 # ——— First start ———
 first_start_note	Ilova tayyorlanmoqda. Bu faqat oʻrnatilgandan yoki yangilangandan keyin kerak boʻladi.
@@ -453,9 +453,9 @@ only_chat_line	Faqat shu chat ochiq. Qolgan hammasi uchun parolingiz kerak.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Ekran oʻchiq paytda xabarlar va qoʻngʻiroqlar
-background_limited	Batareyani tejash uchun telefoningiz ekran oʻchiq paytda Ghal Bolni toʻxtatishi mumkin. Shunda xabarlar kech keladi va qoʻngʻiroqni oʻtkazib yuborishingiz mumkin.\n\nKeyingi sahifada Ghal Bolga batareyadan cheklovsiz foydalanishga ruxsat bering.
-background_maker	Telefoningiz ekran oʻchiq paytda hali ham Ghal Bolni toʻxtatyapti. Koʻp telefonlarda buning uchun ikkinchi sozlama bor.\n\nKeyingi sahifadan Ghal Bolni toping va uning oʻzi ishga tushishi hamda fonda ishlashiga ruxsat bering.
-background_free	Telefoningiz ekran oʻchiq paytda ham Ghal Bolga ishlashga ruxsat beradi. Xabarlar va qoʻngʻiroqlar sizga yetib kela oladi.
+background_limited	Batareyani tejash uchun telefoningiz ekran oʻchiq paytda GhalBolni toʻxtatishi mumkin. Shunda xabarlar kech keladi va qoʻngʻiroqni oʻtkazib yuborishingiz mumkin.\n\nKeyingi sahifada GhalBolga batareyadan cheklovsiz foydalanishga ruxsat bering.
+background_maker	Telefoningiz ekran oʻchiq paytda hali ham GhalBolni toʻxtatyapti. Koʻp telefonlarda buning uchun ikkinchi sozlama bor.\n\nKeyingi sahifadan GhalBolni toping va uning oʻzi ishga tushishi hamda fonda ishlashiga ruxsat bering.
+background_free	Telefoningiz ekran oʻchiq paytda ham GhalBolga ishlashga ruxsat beradi. Xabarlar va qoʻngʻiroqlar sizga yetib kela oladi.
 background_open	Telefon sozlamalarini ochish
 allow_title	Telefoningiz bunga ruxsat bermaydi
 allow_notices	Bildirishnomalar

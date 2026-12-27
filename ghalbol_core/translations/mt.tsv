@@ -54,7 +54,7 @@ key	Ċavetta privata
 key_body	Daħħal il-password tal-app hawn taħt, imbagħad uri ċ-ċavetta. Agħmel dan biss f'post privat.
 password	Ibdel il-password
 password_body	Ikteb il-password attwali tal-app, imbagħad il-password il-ġdida darbtejn. Il-backups qodma jibqgħu bil-password l-antika, għalhekk esporta backup ġdid wara dan.
-about	Dwar Ghal Bol
+about	Dwar GhalBol
 about_body	App tal-messaġġi kkriptata minn tarf għal tarf. Kull apparat iżomm l-istorja tal-chats tiegħu.
 no_status	L-ebda status
 back	Lura
@@ -180,16 +180,16 @@ changing_password	Qed tinbidel il-password…
 notify_new_message	Messaġġ ġdid
 notify_voice_message	Messaġġ bil-vuċi
 notify_file	Fajl
-notify_open_app	Iftaħ Ghal Bol
+notify_open_app	Iftaħ GhalBol
 notify_incoming_call	Sejħa dieħla
 notify_calling	{name} qed iċemplek
-notify_calling_tap_desktop	{name} qed iċemplek — agħfas biex twieġeb f'Ghal Bol
+notify_calling_tap_desktop	{name} qed iċemplek — agħfas biex twieġeb f'GhalBol
 notify_unlock_to_receive	Daħħal il-password biex tirċievi l-messaġġi
-notify_boot_title	Ghal Bol huwa mitfi — ma tistax tirċievi messaġġi jew sejħiet
-notify_boot_body	It-telefon reġa' beda, u għalhekk Ghal Bol waqaf. Agħfas hawn biex tiftħu u tħollu. Sakemm tagħmel dan, messaġġi u sejħiet ġodda mhux se jaslulek.
-notify_update_title	Ghal Bol ġie aġġornat — iftħu biex tibqa' tirċievi l-messaġġi
-notify_update_body	L-aġġornament għalaq Ghal Bol. Agħfas hawn biex tiftħu u tħollu. Sakemm tagħmel dan, messaġġi u sejħiet ġodda mhux se jaslulek.
-biometric_prompt_title	Iftaħ Ghal Bol
+notify_boot_title	GhalBol huwa mitfi — ma tistax tirċievi messaġġi jew sejħiet
+notify_boot_body	It-telefon reġa' beda, u għalhekk GhalBol waqaf. Agħfas hawn biex tiftħu u tħollu. Sakemm tagħmel dan, messaġġi u sejħiet ġodda mhux se jaslulek.
+notify_update_title	GhalBol ġie aġġornat — iftħu biex tibqa' tirċievi l-messaġġi
+notify_update_body	L-aġġornament għalaq GhalBol. Agħfas hawn biex tiftħu u tħollu. Sakemm tagħmel dan, messaġġi u sejħiet ġodda mhux se jaslulek.
+biometric_prompt_title	Iftaħ GhalBol
 biometric_prompt_subtitle	Ikkonferma bil-bijometrika
 biometric_use_password	Uża l-password
 
@@ -204,7 +204,7 @@ err_picture	L-istampa ma setgħetx tinqara.
 err_invite	Din l-istedina ma setgħetx tinqara.
 err_identity	L-identità tiegħek ma setgħetx tinfetaħ jew tiġi salvata.
 err_security	Kontroll tas-sigurtà falla.
-err_network	Ma setax jintlaħaq in-netwerk ta' Ghal Bol.
+err_network	Ma setax jintlaħaq in-netwerk ta' GhalBol.
 err_message	Il-messaġġ ma setax jiġi pproċessat.
 err_storage	Ma setgħetx tinqara jew tinkiteb dejta fuq dan l-apparat.
 err_other	Xi ħaġa marret ħażin.
@@ -221,7 +221,7 @@ msg_key_other_identity	Din iċ-ċavetta privata hija ta' identità oħra.
 msg_biometric_not_available	Il-ftuħ bil-bijometrika mhux disponibbli.
 msg_biometric_enabled	Il-ftuħ bil-bijometrika ġie attivat. Tista' tiftaħ mill-iskrin tal-identità.
 msg_identity_deleted	L-identità tħassret minn dan l-apparat
-msg_not_a_copy	Dak il-fajl mhuwiex kont ta' Ghal Bol.
+msg_not_a_copy	Dak il-fajl mhuwiex kont ta' GhalBol.
 msg_reveal_key_warning	Kull min għandu din iċ-ċavetta jista' jikkontrolla din l-identità.
 msg_password_changed	Il-password inbidlet. Esporta backup ġdid. Il-backups qodma jibqgħu bil-password l-antika.
 msg_enter_current_and_new	Daħħal il-password attwali u password ġdida.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Iċ-ċavetta pubblika mhijiex valida.
 msg_invalid_peer	Kuntatt mhux validu.
 msg_invalid_recipient	Riċevitur mhux validu.
 msg_peer_is_self	Ma tistax tuża l-identità tiegħek stess bħala kuntatt.
-msg_not_an_invite	Din mhijiex stedina ta' Ghal Bol.
+msg_not_an_invite	Din mhijiex stedina ta' GhalBol.
 msg_invite_too_long	Il-link tal-istedina huwa twil wisq.
 msg_not_unlocked	L-app mhijiex miftuħa.
 msg_identity_not_unlocked	L-identità mhijiex miftuħa.
@@ -326,10 +326,10 @@ msg_delivery_connected	Konness: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
 msg_delivery_stored	Messaġġi maħżuna: {count}
-msg_alternate_path	Qed tintuża triq alternattiva biex jintlaħaq Ghal Bol.
+msg_alternate_path	Qed tintuża triq alternattiva biex jintlaħaq GhalBol.
 msg_no_network	M'hemmx netwerk — il-messaġġi jibqgħu fil-kju sakemm l-apparat jikkonnettja.
 msg_network_blocked_locally	Dan in-netwerk jidher imblukkat lokalment (dħul fil-Wi‑Fi jew DNS). Il-messaġġi jibqgħu fil-kju.
-msg_hosts_blocked	Is-servers ta' Ghal Bol jidhru mblukkati fuq dan in-netwerk. Qed tiġi ppruvata triq alternattiva jekk Tor ikun disponibbli.
+msg_hosts_blocked	Is-servers ta' GhalBol jidhru mblukkati fuq dan in-netwerk. Qed tiġi ppruvata triq alternattiva jekk Tor ikun disponibbli.
 msg_delivery_offline	Il-kunsinna mhix konnessa — il-messaġġ tpoġġa fil-kju; il-kuntatt jirċevih meta l-kaxxa postali tkun tista' tintlaħaq.
 msg_delivery_offline_error	Il-kunsinna mhix konnessa — il-messaġġ tpoġġa fil-kju. {error}
 msg_queued_until_online	Fil-kju sakemm jikkonnettja
@@ -365,7 +365,7 @@ copy	Ikkopja
 edit	Editja
 edited	Editjat
 not_signed	Mhux iffirmat
-not_signed_why	Dan il-messaġġ m'għandux firma, għalhekk ħadd ma jista' jipprova aktar tard min kitbu. Is-soltu jfisser li ntbagħat minn verżjoni eqdem ta' Ghal Bol.
+not_signed_why	Dan il-messaġġ m'għandux firma, għalhekk ħadd ma jista' jipprova aktar tard min kitbu. Is-soltu jfisser li ntbagħat minn verżjoni eqdem ta' GhalBol.
 pin	Waħħal
 unpin	Neħħi t-twaħħil
 delete_for_me	Ħassar għalija
@@ -383,7 +383,7 @@ help	Għajnuna
 licences	Liċenzji ta' sors miftuħ
 report	Irrapporta
 report_body	Ikteb lil {email} x'ġara. Tista' wkoll timblokka lil din il-persuna.
-problem_nav	Ghal Bol kellu problema — ibgħat rapport
+problem_nav	GhalBol kellu problema — ibgħat rapport
 problem_body	Ir-rapport jgħid fejn l-app falliet. Ma fihx messaġġi, ismijiet jew ċwievet.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Kif tieħu l-kont tiegħek lura
 copy_title	Jekk titlef dan l-apparat jew tneħħi l-app
 copy_intro	Il-kont u l-kuntatti tiegħek jeżistu hawn biss. Ħadd ieħor m'għandu, lanqas aħna. Żomm kopja biex tkun tista' tiħodhom lura.
 copy_google	Kopja fil-backup tiegħek ta' Google
-copy_google_body	Tiġi lura waħedha meta terġa' tinstalla Ghal Bol.
+copy_google_body	Tiġi lura waħedha meta terġa' tinstalla GhalBol.
 copy_need	X'għandek bżonn
-copy_google_need	Il-password tiegħek ta' Ghal Bol, kont ta' Google u lock tal-iskrin fuq dan it-telefon.
+copy_google_need	Il-password tiegħek ta' GhalBol, kont ta' Google u lock tal-iskrin fuq dan it-telefon.
 copy_who	Min jista' jasal għaliha
-copy_google_who	Google iżomm il-kopja imma ma jistax jiftaħha. Google jista' jara li tuża Ghal Bol.
+copy_google_who	Google iżomm il-kopja imma ma jistax jiftaħha. Google jista' jara li tuża GhalBol.
 copy_know	Tajjeb tkun taf
 copy_google_know	It-telefon jagħmel il-kopja waħdu, l-aktar kull ftit sigħat.
 copy_file	Fajl li żżomm int
 copy_file_body	Issalvah fejn trid, pereżempju fuq kompjuter jew USB stick.
-copy_file_need	Il-fajl u l-password tiegħek ta' Ghal Bol. Jaħdem ukoll fuq telefon ieħor jew kompjuter.
+copy_file_need	Il-fajl u l-password tiegħek ta' GhalBol. Jaħdem ukoll fuq telefon ieħor jew kompjuter.
 copy_file_who	Biss xi ħadd li għandu kemm il-fajl kif ukoll il-password tiegħek.
 copy_file_know	In-nies li żżid wara mhumiex fih. Salva fajl ġdid minn żmien għal żmien.
 copy_messages	Inkludi l-messaġġi tiegħek
@@ -421,7 +421,7 @@ copy_save_file	Salva fajl ġdid
 copy_settings_note	Kull kopja tinfetaħ biss bil-password li kellek meta saret.
 copy_explain	Aqra x'tagħmel kull waħda
 copy_welcome	Merħba lura
-copy_found	Sibna l-kont tiegħek fil-backup tiegħek ta' Google. Daħħal il-password ta' Ghal Bol biex tiftħu.
+copy_found	Sibna l-kont tiegħek fil-backup tiegħek ta' Google. Daħħal il-password ta' GhalBol biex tiftħu.
 copy_file_found	Dan huwa l-fajl tal-kont tiegħek. Daħħal il-password li kellek meta salvajtu.
 copy_open	Iftaħ il-kont tiegħi
 copy_use_file	Uża l-fajl tal-kont tiegħi
@@ -436,7 +436,7 @@ old_send_body	Din il-persuna qed titlob il-messaġġi kollha ta' din iċ-chat. L
 old_sent	Il-messaġġi l-qodma ntbagħtu
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol mixgħul — tista' tirċievi messaġġi u telefonati
+notify_on	GhalBol mixgħul — tista' tirċievi messaġġi u telefonati
 
 # ——— First start ———
 first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjoni jew aġġornament.
@@ -453,9 +453,9 @@ only_chat_line	Dan iċ-chat biss huwa miftuħ. Għal kull ħaġa oħra trid il-p
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Messaġġi u sejħiet bl-iskrin mitfi
-background_limited	Biex jiffranka l-batterija, it-telefon jista' jwaqqaf lil Ghal Bol waqt li l-iskrin ikun mitfi. Imbagħad il-messaġġi jaslu tard, u tista' titlef sejħa.\n\nFil-paġna li jmiss, ħalli lil Ghal Bol juża l-batterija mingħajr limiti.
-background_maker	It-telefon għadu jwaqqaf lil Ghal Bol waqt li l-iskrin ikun mitfi. Ħafna telefons għandhom it-tieni setting għal dan.\n\nSib lil Ghal Bol fil-paġna li jmiss u ħallih jibda waħdu u jaħdem fl-isfond.
-background_free	It-telefon iħalli lil Ghal Bol jaħdem bl-iskrin mitfi. Il-messaġġi u s-sejħiet jistgħu jaslulek.
+background_limited	Biex jiffranka l-batterija, it-telefon jista' jwaqqaf lil GhalBol waqt li l-iskrin ikun mitfi. Imbagħad il-messaġġi jaslu tard, u tista' titlef sejħa.\n\nFil-paġna li jmiss, ħalli lil GhalBol juża l-batterija mingħajr limiti.
+background_maker	It-telefon għadu jwaqqaf lil GhalBol waqt li l-iskrin ikun mitfi. Ħafna telefons għandhom it-tieni setting għal dan.\n\nSib lil GhalBol fil-paġna li jmiss u ħallih jibda waħdu u jaħdem fl-isfond.
+background_free	It-telefon iħalli lil GhalBol jaħdem bl-iskrin mitfi. Il-messaġġi u s-sejħiet jistgħu jaslulek.
 background_open	Iftaħ is-settings tat-telefon
 allow_title	It-telefon tiegħek ma jippermettix dan
 allow_notices	Notifiki

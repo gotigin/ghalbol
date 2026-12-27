@@ -50,7 +50,7 @@ key	Eochair phríobháideach
 key_body	Cuir isteach pasfhocal na haipe thíos, ansin taispeáin an eochair. Ná déan é seo ach in áit phríobháideach.
 password	Athraigh an pasfhocal
 password_body	Clóscríobh do phasfhocal reatha, ansin an pasfhocal nua faoi dhó. Úsáideann cúltacaí níos sine an seanphasfhocal fós, mar sin easpórtáil cúltaca nua ina dhiaidh seo.
-about	Maidir le Ghal Bol
+about	Maidir le GhalBol
 about_body	Teachtaire criptithe ó cheann ceann. Coinníonn gach gléas a stair chomhrá féin.
 no_status	Níl aon stádas socraithe
 back	Siar
@@ -166,16 +166,16 @@ changing_password	Pasfhocal á athrú…
 notify_new_message	Teachtaireacht nua
 notify_voice_message	Teachtaireacht ghutha
 notify_file	Comhad
-notify_open_app	Oscail Ghal Bol
+notify_open_app	Oscail GhalBol
 notify_incoming_call	Glao isteach
 notify_calling	{name} ag glaoch
-notify_calling_tap_desktop	{name} ag glaoch — tapáil chun freagairt in Ghal Bol
+notify_calling_tap_desktop	{name} ag glaoch — tapáil chun freagairt in GhalBol
 notify_unlock_to_receive	Cuir isteach do phasfhocal chun teachtaireachtaí a fháil
-notify_boot_title	Tá Ghal Bol múchta — ní féidir leat teachtaireachtaí ná glaonna a fháil
-notify_boot_body	Atosaíodh do ghuthán, mar sin stop Ghal Bol. Tapáil anseo chun é a oscailt agus a dhíghlasáil. Go dtí sin, ní shroichfidh teachtaireachtaí ná glaonna nua thú.
-notify_update_title	Nuashonraíodh Ghal Bol — oscail é chun teachtaireachtaí a fháil i gcónaí
-notify_update_body	Dhún an nuashonrú Ghal Bol. Tapáil anseo chun é a oscailt agus a dhíghlasáil. Go dtí sin, ní shroichfidh teachtaireachtaí ná glaonna nua thú.
-biometric_prompt_title	Díghlasáil Ghal Bol
+notify_boot_title	Tá GhalBol múchta — ní féidir leat teachtaireachtaí ná glaonna a fháil
+notify_boot_body	Atosaíodh do ghuthán, mar sin stop GhalBol. Tapáil anseo chun é a oscailt agus a dhíghlasáil. Go dtí sin, ní shroichfidh teachtaireachtaí ná glaonna nua thú.
+notify_update_title	Nuashonraíodh GhalBol — oscail é chun teachtaireachtaí a fháil i gcónaí
+notify_update_body	Dhún an nuashonrú GhalBol. Tapáil anseo chun é a oscailt agus a dhíghlasáil. Go dtí sin, ní shroichfidh teachtaireachtaí ná glaonna nua thú.
+biometric_prompt_title	Díghlasáil GhalBol
 biometric_prompt_subtitle	Deimhnigh le bithmhéadracht
 biometric_use_password	Úsáid pasfhocal
 err_camera	Níorbh fhéidir an ceamara a úsáid.
@@ -188,7 +188,7 @@ err_picture	Níorbh fhéidir an pictiúr a léamh.
 err_invite	Níorbh fhéidir an cuireadh seo a léamh.
 err_identity	Níorbh fhéidir d'aitheantas a oscailt ná a shábháil.
 err_security	Theip ar sheiceáil slándála.
-err_network	Níorbh fhéidir líonra Ghal Bol a shroicheadh.
+err_network	Níorbh fhéidir líonra GhalBol a shroicheadh.
 err_message	Níorbh fhéidir an teachtaireacht a phróiseáil.
 err_storage	Níorbh fhéidir sonraí a léamh ná a scríobh ar an ngléas seo.
 err_other	Chuaigh rud éigin mícheart.
@@ -203,7 +203,7 @@ msg_key_other_identity	Baineann an eochair phríobháideach seo le haitheantas e
 msg_biometric_not_available	Níl díghlasáil bhithmhéadrach ar fáil.
 msg_biometric_enabled	Díghlasáil bhithmhéadrach cumasaithe. Is féidir leat díghlasáil ón scáileán aitheantais.
 msg_identity_deleted	Aitheantas scriosta ón ngléas seo
-msg_not_a_copy	Ní cuntas Ghal Bol an comhad sin.
+msg_not_a_copy	Ní cuntas GhalBol an comhad sin.
 msg_reveal_key_warning	Is féidir le duine ar bith a bhfuil an eochair seo aige an t-aitheantas seo a rialú.
 msg_password_changed	Pasfhocal athraithe. Easpórtáil cúltaca nua. Úsáideann cúltacaí níos sine an seanphasfhocal fós.
 msg_enter_current_and_new	Cuir isteach an pasfhocal reatha agus pasfhocal nua.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Níl an eochair phoiblí bailí.
 msg_invalid_peer	Teagmhálaí neamhbhailí.
 msg_invalid_recipient	Faighteoir neamhbhailí.
 msg_peer_is_self	Ní féidir d'aitheantas féin a úsáid mar theagmhálaí.
-msg_not_an_invite	Ní cuireadh Ghal Bol é seo.
+msg_not_an_invite	Ní cuireadh GhalBol é seo.
 msg_invite_too_long	Tá an nasc cuiridh rófhada.
 msg_not_unlocked	Níl an aip díghlasáilte.
 msg_identity_not_unlocked	Níl an t-aitheantas díghlasáilte.
@@ -308,10 +308,10 @@ msg_delivery_connected	Ceangailte: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Cuóta: {used} / {total} ({percent}%)
 msg_delivery_stored	Teachtaireachtaí stóráilte: {count}
-msg_alternate_path	Bealach eile á úsáid chun Ghal Bol a shroicheadh.
+msg_alternate_path	Bealach eile á úsáid chun GhalBol a shroicheadh.
 msg_no_network	Gan líonra — fanann teachtaireachtaí sa scuaine go dtí go mbíonn an gléas ar líne.
 msg_network_blocked_locally	Is cosúil go bhfuil an líonra seo bactha go háitiúil (logáil isteach Wi‑Fi nó DNS). Fanann teachtaireachtaí sa scuaine.
-msg_hosts_blocked	Is cosúil go bhfuil freastalaithe Ghal Bol bactha ar an líonra seo. Bealach eile á thriail má tá Tor ar fáil.
+msg_hosts_blocked	Is cosúil go bhfuil freastalaithe GhalBol bactha ar an líonra seo. Bealach eile á thriail má tá Tor ar fáil.
 msg_delivery_offline	Seachadadh as líne — teachtaireacht sa scuaine; gheobhaidh an duine eile í nuair is féidir an bosca poist a shroicheadh.
 msg_delivery_offline_error	Seachadadh as líne — teachtaireacht sa scuaine. {error}
 msg_queued_until_online	Sa scuaine go dtí go mbeidh tú ar líne
@@ -343,7 +343,7 @@ copy	Cóipeáil
 edit	Cuir in eagar
 edited	Curtha in eagar
 not_signed	Gan síniú
-not_signed_why	Níl aon síniú ar an teachtaireacht seo, mar sin ní féidir le haon duine a chruthú níos déanaí cé a scríobh í. De ghnáth ciallaíonn sé gur ó leagan níos sine de Ghal Bol a seoladh í.
+not_signed_why	Níl aon síniú ar an teachtaireacht seo, mar sin ní féidir le haon duine a chruthú níos déanaí cé a scríobh í. De ghnáth ciallaíonn sé gur ó leagan níos sine de GhalBol a seoladh í.
 pin	Pionnáil
 unpin	Díphionnáil
 delete_for_me	Scrios domsa
@@ -361,7 +361,7 @@ help	Cabhair
 licences	Ceadúnais foinse oscailte
 report	Tuairiscigh
 report_body	Scríobh chuig {email} faoinar tharla. Is féidir leat an duine seo a bhlocáil freisin.
-problem_nav	Bhí fadhb ag Ghal Bol — seol tuairisc
+problem_nav	Bhí fadhb ag GhalBol — seol tuairisc
 problem_body	Deir an tuairisc cár theip ar an aip. Níl teachtaireachtaí, ainmneacha ná eochracha inti.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Do chuntas a fháil ar ais
 copy_title	Má chailleann tú an gléas seo nó má bhaineann tú an aip
 copy_intro	Níl do chuntas agus do theagmhálaithe ach anseo. Níl siad ag aon duine eile, ná againne. Coinnigh cóip ionas gur féidir leat iad a fháil ar ais.
 copy_google	Cóip i do chúltaca Google
-copy_google_body	Tagann sí ar ais uaithi féin nuair a shuiteálann tú Ghal Bol arís.
+copy_google_body	Tagann sí ar ais uaithi féin nuair a shuiteálann tú GhalBol arís.
 copy_need	Cad atá uait
-copy_google_need	Do phasfhocal Ghal Bol, cuntas Google agus glas scáileáin ar an bhfón seo.
+copy_google_need	Do phasfhocal GhalBol, cuntas Google agus glas scáileáin ar an bhfón seo.
 copy_who	Cé a d'fhéadfadh teacht uirthi
-copy_google_who	Coinníonn Google an chóip ach ní féidir leis í a oscailt. Feiceann Google go n-úsáideann tú Ghal Bol.
+copy_google_who	Coinníonn Google an chóip ach ní féidir leis í a oscailt. Feiceann Google go n-úsáideann tú GhalBol.
 copy_know	Is fiú a fhios a bheith agat
 copy_google_know	Déanann an fón an chóip uaidh féin, gach cúpla uair an chloig ar a mhéad.
 copy_file	Comhad a choinníonn tú féin
 copy_file_body	Sábhálann tú é cibé áit is mian leat, mar shampla ar ríomhaire nó ar mhéaróg USB.
-copy_file_need	An comhad agus do phasfhocal Ghal Bol. Oibríonn sé ar fhón eile nó ar ríomhaire freisin.
+copy_file_need	An comhad agus do phasfhocal GhalBol. Oibríonn sé ar fhón eile nó ar ríomhaire freisin.
 copy_file_who	Duine a bhfuil an comhad agus do phasfhocal araon aige, agus é sin amháin.
 copy_file_know	Níl daoine a chuireann tú leis níos déanaí ann. Sábháil comhad nua anois is arís.
 copy_messages	Cuir do theachtaireachtaí san áireamh
@@ -399,7 +399,7 @@ copy_save_file	Sábháil comhad nua
 copy_settings_note	Ní osclaíonn gach cóip ach leis an bpasfhocal a bhí agat nuair a rinneadh í.
 copy_explain	Léigh cad a dhéanann gach ceann
 copy_welcome	Fáilte ar ais
-copy_found	Fuaireamar do chuntas i do chúltaca Google. Cuir isteach do phasfhocal Ghal Bol chun é a oscailt.
+copy_found	Fuaireamar do chuntas i do chúltaca Google. Cuir isteach do phasfhocal GhalBol chun é a oscailt.
 copy_file_found	Seo é comhad do chuntais. Cuir isteach an pasfhocal a bhí agat nuair a shábháil tú é.
 copy_open	Oscail mo chuntas
 copy_use_file	Úsáid comhad mo chuntais
@@ -414,7 +414,7 @@ old_send_body	Tá an duine seo ag iarraidh theachtaireachtaí uile an chomhrá s
 old_sent	Seoladh na seanteachtaireachtaí
 
 # ——— Android: the notice of the background service ———
-notify_on	Tá Ghal Bol ar siúl — is féidir leat teachtaireachtaí agus glaonna a fháil
+notify_on	Tá GhalBol ar siúl — is féidir leat teachtaireachtaí agus glaonna a fháil
 
 # ——— First start ———
 first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála nó nuashonraithe.
@@ -431,9 +431,9 @@ only_chat_line	Níl ach an comhrá seo oscailte. Tá do phasfhocal ag teastáil 
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Teachtaireachtaí agus glaonna agus an scáileán múchta
-background_limited	Chun ceallraí a shábháil, d'fhéadfadh do ghuthán Ghal Bol a stopadh agus an scáileán múchta. Tagann teachtaireachtaí go mall ansin, agus d'fhéadfá glao a chailleadh.\n\nAr an gcéad leathanach eile, lig do Ghal Bol an ceallraí a úsáid gan teorainn.
-background_maker	Stopann do ghuthán Ghal Bol fós agus an scáileán múchta. Tá an dara socrú chuige seo ar go leor guthán.\n\nAimsigh Ghal Bol ar an gcéad leathanach eile agus lig dó tosú leis féin agus rith sa chúlra.
-background_free	Ligeann do ghuthán do Ghal Bol rith agus an scáileán múchta. Is féidir le teachtaireachtaí agus glaonna tú a shroicheadh.
+background_limited	Chun ceallraí a shábháil, d'fhéadfadh do ghuthán GhalBol a stopadh agus an scáileán múchta. Tagann teachtaireachtaí go mall ansin, agus d'fhéadfá glao a chailleadh.\n\nAr an gcéad leathanach eile, lig do GhalBol an ceallraí a úsáid gan teorainn.
+background_maker	Stopann do ghuthán GhalBol fós agus an scáileán múchta. Tá an dara socrú chuige seo ar go leor guthán.\n\nAimsigh GhalBol ar an gcéad leathanach eile agus lig dó tosú leis féin agus rith sa chúlra.
+background_free	Ligeann do ghuthán do GhalBol rith agus an scáileán múchta. Is féidir le teachtaireachtaí agus glaonna tú a shroicheadh.
 background_open	Oscail socruithe an ghutháin
 allow_title	Ní cheadaíonn do ghuthán é seo
 allow_notices	Fógraí

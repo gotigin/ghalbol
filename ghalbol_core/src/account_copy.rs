@@ -45,7 +45,7 @@ const MAX_PLAIN_BYTES: u64 = 128 * 1024 * 1024;
 /// Fields of a message that only mean something on the device that has the file.
 const LOCAL_FIELDS: [&str; 2] = ["audio_path", "local_path"];
 
-pub(crate) const NOT_A_COPY: &str = "That file is not a Ghal Bol account.";
+pub(crate) const NOT_A_COPY: &str = "That file is not a GhalBol account.";
 
 #[derive(Serialize, Deserialize)]
 struct Lock {

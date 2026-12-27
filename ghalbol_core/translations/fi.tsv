@@ -50,7 +50,7 @@ key	Yksityinen avain
 key_body	Anna sovelluksen salasana alle ja näytä sitten avain. Tee tämä vain yksityisessä paikassa.
 password	Vaihda salasana
 password_body	Kirjoita nykyinen sovelluksen salasana ja sitten uusi salasana kahdesti. Vanhat varmuuskopiot käyttävät yhä vanhaa salasanaa, joten vie tämän jälkeen uusi varmuuskopio.
-about	Tietoja sovelluksesta Ghal Bol
+about	Tietoja sovelluksesta GhalBol
 about_body	Päästä päähän salattu viestisovellus. Jokainen laite säilyttää oman keskusteluhistoriansa.
 no_status	Tilaa ei ole asetettu
 back	Takaisin
@@ -166,16 +166,16 @@ changing_password	Vaihdetaan salasanaa…
 notify_new_message	Uusi viesti
 notify_voice_message	Ääniviesti
 notify_file	Tiedosto
-notify_open_app	Avaa Ghal Bol
+notify_open_app	Avaa GhalBol
 notify_incoming_call	Saapuva puhelu
 notify_calling	{name} soittaa
-notify_calling_tap_desktop	{name} soittaa — vastaa Ghal Bol -sovelluksessa napauttamalla
+notify_calling_tap_desktop	{name} soittaa — vastaa GhalBol -sovelluksessa napauttamalla
 notify_unlock_to_receive	Anna salasana, jotta voit vastaanottaa viestejä
-notify_boot_title	Ghal Bol ei ole käynnissä — et voi vastaanottaa viestejä tai puheluja
-notify_boot_body	Puhelimesi käynnistyi uudelleen, joten Ghal Bol pysähtyi. Avaa sovellus ja sen lukitus napauttamalla tätä. Siihen asti uudet viestit ja puhelut eivät tavoita sinua.
-notify_update_title	Ghal Bol päivitettiin — avaa se, jotta saat edelleen viestejä
-notify_update_body	Päivitys sulki Ghal Bol -sovelluksen. Avaa sovellus ja sen lukitus napauttamalla tätä. Siihen asti uudet viestit ja puhelut eivät tavoita sinua.
-biometric_prompt_title	Avaa Ghal Bol
+notify_boot_title	GhalBol ei ole käynnissä — et voi vastaanottaa viestejä tai puheluja
+notify_boot_body	Puhelimesi käynnistyi uudelleen, joten GhalBol pysähtyi. Avaa sovellus ja sen lukitus napauttamalla tätä. Siihen asti uudet viestit ja puhelut eivät tavoita sinua.
+notify_update_title	GhalBol päivitettiin — avaa se, jotta saat edelleen viestejä
+notify_update_body	Päivitys sulki GhalBol -sovelluksen. Avaa sovellus ja sen lukitus napauttamalla tätä. Siihen asti uudet viestit ja puhelut eivät tavoita sinua.
+biometric_prompt_title	Avaa GhalBol
 biometric_prompt_subtitle	Vahvista biometriikalla
 biometric_use_password	Käytä salasanaa
 err_camera	Kameraa ei voitu käyttää.
@@ -188,7 +188,7 @@ err_picture	Kuvaa ei voitu lukea.
 err_invite	Tätä kutsua ei voitu lukea.
 err_identity	Identiteettiäsi ei voitu avata tai tallentaa.
 err_security	Turvatarkistus epäonnistui.
-err_network	Ghal Bol -verkkoon ei saatu yhteyttä.
+err_network	GhalBol -verkkoon ei saatu yhteyttä.
 err_message	Viestiä ei voitu käsitellä.
 err_storage	Tietoja ei voitu lukea tai kirjoittaa tällä laitteella.
 err_other	Jokin meni vikaan.
@@ -203,7 +203,7 @@ msg_key_other_identity	Tämä yksityinen avain kuuluu toiselle identiteetille.
 msg_biometric_not_available	Biometrinen avaus ei ole käytettävissä.
 msg_biometric_enabled	Biometrinen avaus on otettu käyttöön. Voit avata lukituksen identiteettinäytöltä.
 msg_identity_deleted	Identiteetti poistettu tältä laitteelta
-msg_not_a_copy	Tiedosto ei ole Ghal Bol -tili.
+msg_not_a_copy	Tiedosto ei ole GhalBol -tili.
 msg_reveal_key_warning	Kuka tahansa, jolla on tämä avain, voi hallita tätä identiteettiä.
 msg_password_changed	Salasana vaihdettu. Vie uusi varmuuskopio. Vanhat varmuuskopiot käyttävät yhä vanhaa salasanaa.
 msg_enter_current_and_new	Anna nykyinen salasana ja uusi salasana.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Julkinen avain ei kelpaa.
 msg_invalid_peer	Toisen henkilön tunniste ei kelpaa.
 msg_invalid_recipient	Vastaanottaja ei kelpaa.
 msg_peer_is_self	Et voi lisätä omaa identiteettiäsi yhteystiedoksi.
-msg_not_an_invite	Tämä ei ole Ghal Bol -kutsu.
+msg_not_an_invite	Tämä ei ole GhalBol -kutsu.
 msg_invite_too_long	Kutsulinkki on liian pitkä.
 msg_not_unlocked	Sovelluksen lukitusta ei ole avattu.
 msg_identity_not_unlocked	Identiteetin lukitusta ei ole avattu.
@@ -308,10 +308,10 @@ msg_delivery_connected	Yhdistetty: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kiintiö: {used} / {total} ({percent} %)
 msg_delivery_stored	Tallennetut viestit: {count}
-msg_alternate_path	Ghal Bol -verkkoon yhdistetään vaihtoehtoista reittiä.
+msg_alternate_path	GhalBol -verkkoon yhdistetään vaihtoehtoista reittiä.
 msg_no_network	Ei verkkoa — viestit odottavat jonossa, kunnes laite on verkossa.
 msg_network_blocked_locally	Tämä verkko näyttää olevan estetty paikallisesti (Wi‑Fi-kirjautuminen tai DNS). Viestit odottavat jonossa.
-msg_hosts_blocked	Ghal Bol -palvelimet näyttävät olevan estettyjä tässä verkossa. Kokeillaan vaihtoehtoista reittiä, jos Tor on käytettävissä.
+msg_hosts_blocked	GhalBol -palvelimet näyttävät olevan estettyjä tässä verkossa. Kokeillaan vaihtoehtoista reittiä, jos Tor on käytettävissä.
 msg_delivery_offline	Toimitus ei ole yhteydessä — viesti on jonossa; vastaanottaja saa sen, kun postilaatikko on tavoitettavissa.
 msg_delivery_offline_error	Toimitus ei ole yhteydessä — viesti on jonossa. {error}
 msg_queued_until_online	Jonossa, kunnes yhteys palaa
@@ -343,7 +343,7 @@ copy	Kopioi
 edit	Muokkaa
 edited	Muokattu
 not_signed	Ei allekirjoitettu
-not_signed_why	Tässä viestissä ei ole allekirjoitusta, joten kukaan ei voi myöhemmin todistaa, kuka sen kirjoitti. Yleensä se on lähetetty Ghal Bolin vanhemmasta versiosta.
+not_signed_why	Tässä viestissä ei ole allekirjoitusta, joten kukaan ei voi myöhemmin todistaa, kuka sen kirjoitti. Yleensä se on lähetetty GhalBolin vanhemmasta versiosta.
 pin	Kiinnitä
 unpin	Irrota
 delete_for_me	Poista minulta
@@ -361,7 +361,7 @@ help	Ohje
 licences	Avoimen lähdekoodin lisenssit
 report	Ilmoita
 report_body	Kirjoita osoitteeseen {email}, mitä tapahtui. Voit myös estää henkilön.
-problem_nav	Ghal Bolissa oli ongelma — lähetä raportti
+problem_nav	GhalBolissa oli ongelma — lähetä raportti
 problem_body	Raportti kertoo, missä sovellus epäonnistui. Siinä ei ole viestejä, nimiä eikä avaimia.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Tilin saaminen takaisin
 copy_title	Jos kadotat tämän laitteen tai poistat sovelluksen
 copy_intro	Tilisi ja yhteystietosi ovat vain täällä. Kenelläkään muulla ei ole niitä, ei edes meillä. Säilytä kopio, niin saat ne takaisin.
 copy_google	Kopio Google-varmuuskopiossasi
-copy_google_body	Palaa itsestään, kun asennat Ghal Bolin uudelleen.
+copy_google_body	Palaa itsestään, kun asennat GhalBolin uudelleen.
 copy_need	Mitä tarvitset
-copy_google_need	Ghal Bol -salasanasi, Google-tilin ja näytön lukituksen tässä puhelimessa.
+copy_google_need	GhalBol -salasanasi, Google-tilin ja näytön lukituksen tässä puhelimessa.
 copy_who	Kuka voisi päästä siihen käsiksi
-copy_google_who	Google säilyttää kopion mutta ei voi avata sitä. Google näkee, että käytät Ghal Bolia.
+copy_google_who	Google säilyttää kopion mutta ei voi avata sitä. Google näkee, että käytät GhalBolia.
 copy_know	Hyvä tietää
 copy_google_know	Puhelin tekee kopion itse, enintään muutaman tunnin välein.
 copy_file	Tiedosto, jota säilytät itse
 copy_file_body	Tallennat sen minne haluat, esimerkiksi tietokoneelle tai USB-tikulle.
-copy_file_need	Tiedoston ja Ghal Bol -salasanasi. Toimii myös toisessa puhelimessa tai tietokoneella.
+copy_file_need	Tiedoston ja GhalBol -salasanasi. Toimii myös toisessa puhelimessa tai tietokoneella.
 copy_file_who	Vain joku, jolla on sekä tiedosto että salasanasi.
 copy_file_know	Myöhemmin lisäämäsi ihmiset eivät ole siinä. Tallenna silloin tällöin uusi tiedosto.
 copy_messages	Ota viestisi mukaan
@@ -399,7 +399,7 @@ copy_save_file	Tallenna uusi tiedosto
 copy_settings_note	Jokainen kopio avautuu vain sillä salasanalla, joka sinulla oli, kun se tehtiin.
 copy_explain	Lue, mitä kumpikin tekee
 copy_welcome	Tervetuloa takaisin
-copy_found	Löysimme tilisi Google-varmuuskopiostasi. Avaa se antamalla Ghal Bol -salasanasi.
+copy_found	Löysimme tilisi Google-varmuuskopiostasi. Avaa se antamalla GhalBol -salasanasi.
 copy_file_found	Tämä on tilitiedostosi. Anna salasana, joka sinulla oli, kun tallensit sen.
 copy_open	Avaa tilini
 copy_use_file	Käytä tilitiedostoani
@@ -414,7 +414,7 @@ old_send_body	Tämä henkilö pyytää kaikkia tämän keskustelun viestejä. Va
 old_sent	Vanhat viestit lähetetty
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol on päällä — voit vastaanottaa viestejä ja puheluita
+notify_on	GhalBol on päällä — voit vastaanottaa viestejä ja puheluita
 
 # ——— First start ———
 first_start_note	Sovellusta valmistellaan. Tämä on tarpeen vain asennuksen tai päivityksen jälkeen.
@@ -431,9 +431,9 @@ only_chat_line	Vain tämä keskustelu on auki. Kaikki muu vaatii salasanasi.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Viestit ja puhelut näytön ollessa pois päältä
-background_limited	Säästääkseen akkua puhelimesi voi pysäyttää sovelluksen Ghal Bol, kun näyttö on pois päältä. Silloin viestit tulevat myöhässä, ja puhelu voi jäädä vastaamatta.\n\nSalli seuraavalla sivulla, että Ghal Bol käyttää akkua rajoituksetta.
-background_maker	Puhelimesi pysäyttää yhä sovelluksen Ghal Bol, kun näyttö on pois päältä. Monissa puhelimissa on tätä varten toinen asetus.\n\nEtsi seuraavalta sivulta Ghal Bol ja salli sen käynnistyä itse ja toimia taustalla.
-background_free	Puhelimesi antaa sovelluksen Ghal Bol toimia näytön ollessa pois päältä. Viestit ja puhelut voivat tavoittaa sinut.
+background_limited	Säästääkseen akkua puhelimesi voi pysäyttää sovelluksen GhalBol, kun näyttö on pois päältä. Silloin viestit tulevat myöhässä, ja puhelu voi jäädä vastaamatta.\n\nSalli seuraavalla sivulla, että GhalBol käyttää akkua rajoituksetta.
+background_maker	Puhelimesi pysäyttää yhä sovelluksen GhalBol, kun näyttö on pois päältä. Monissa puhelimissa on tätä varten toinen asetus.\n\nEtsi seuraavalta sivulta GhalBol ja salli sen käynnistyä itse ja toimia taustalla.
+background_free	Puhelimesi antaa sovelluksen GhalBol toimia näytön ollessa pois päältä. Viestit ja puhelut voivat tavoittaa sinut.
 background_open	Avaa puhelimen asetukset
 allow_title	Puhelimesi ei salli tätä
 allow_notices	Ilmoitukset

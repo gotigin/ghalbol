@@ -40,7 +40,7 @@ impl App {
             .set_text(cx, &i18n::tr("terms_agree"));
         self.ui
             .text_input(cx, ids!(version_lbl))
-            .set_text(cx, &format!("Ghal Bol {VERSION}"));
+            .set_text(cx, &format!("GhalBol {VERSION}"));
         self.sync_problem_row(cx);
         // Only phones stop apps that are not on the screen.
         self.ui
@@ -227,7 +227,7 @@ impl App {
             let about = format!("{}: {}\n\n", i18n::tr("public_key"), self.sheet_peer);
             links::write_to_support(&i18n::tr("report"), &about)?;
         } else {
-            links::write_to_support("Ghal Bol", &problem_note::read().unwrap_or_default())?;
+            links::write_to_support("GhalBol", &problem_note::read().unwrap_or_default())?;
             problem_note::drop_note();
             self.sync_problem_row(cx);
         }

@@ -1,4 +1,4 @@
-# Ghal Bol app — language packs: what a native speaker should check
+# GhalBol app — language packs: what a native speaker should check
 
 All 113 packs in `ghalbol_core/translations/` were written on 2026-12-19 by Claude (no human
 translator). They pass the format tests (every key, placeholders, nothing left in English), but
@@ -107,7 +107,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-27: `send_to` (title above a list of people), `go_on` (button to the next step) and `text_sent` (a short
   notice) added to every pack by Claude. Not read by native speakers.
   Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
-- Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
+- Open for GhalBol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.
 
@@ -129,19 +129,19 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - pl: Skrzynka doręczeń / Doręczanie; magazyn kluczy; "Szyfrowanie end-to-end"; Zaraz wracam.
 - cs: úložiště klíčů; Schránka doručování; Koncově šifrováno.
 - sk: "v poradí" for queue; Denník aplikácie; Koncovo šifrované.
-- hu: Ön form; Névjegyek (contacts) vs Névjegy (about) clash; Feloldás; brand case endings (Ghal Bolban…).
+- hu: Ön form; Névjegyek (contacts) vs Névjegy (about) clash; Feloldás; brand case endings (GhalBolban…).
 ### hy, sv, no, da
 - hy: name case suffixes {name}-ը; Դուրս գալ vs Khaynjo Ելք; Armenian full stop.
 - sv: totalsträckskrypterad; publik nyckel; Säkerhetskopia (Khaynjo: Säkerhetskopiering); Hämtade filer.
 - no: anrop; Blokker/opphev; Nedlastinger.
 - da: adgangskode; Hent; Overførsler folder name; end-to-end-krypteret.
 ### sr, hr, bs, sl, mk
-- Khaynjo sr "Бацкуп" is wrong (Khaynjo fix for its owner) — Ghal Bol uses Резервна копија.
+- Khaynjo sr "Бацкуп" is wrong (Khaynjo fix for its owner) — GhalBol uses Резервна копија.
 - bs derived from hr — check for Croatian-only words; sr converted from Latin draft — check for hr/bs wording; Разговор vs Ћаскање.
 - sl: Sporočilnik (coinage) for Messenger; Stanje for status. mk: Гласник; "Исклучи звук" long for call bar.
 ### tr, az, kk, uz
 - tr: İletim / İletim deposu; Sesi kapat; Müsait.
-- az: şəxsiyyət for identity (unsure); Ghal Bol-u hyphen suffixes.
+- az: şəxsiyyət for identity (unsure); GhalBol-u hyphen suffixes.
 - kk: идентификатор (loan); Уақытша жоқ.
 - uz: ʻ U+02BB; identifikator; Aloqada / Joyida yoʻq.
 ### so, rw, mg (no seed, no Khaynjo reference — written from scratch)
@@ -204,7 +204,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - km: Speaker ឧបករណ៍បំពងសំឡេង may be too wide for a button.
 ### gu, pa, ur, sd
 - gu: સાર્વજનિક/ખાનગી કી; દેખાતું નામ. pa: masculine "{name} ਕਾਲ ਕਰ ਰਿਹਾ ਹੈ". ur: respectful plural. sd: آواز ڪال vs وائيس ڪال; masculine verbs.
-- Brand now in Latin "Ghal Bol" (old seeds transliterated it).
+- Brand now in Latin "GhalBol" (old seeds transliterated it).
 ### ky, tg, tk, mn
 - ky: маек, инсандык; Ордунда жок.
 - tg: Пӯшидан/Кушодан (Khaynjo) also mean close/open — "Қулф кардан" clearer?
@@ -219,13 +219,13 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - bn: মেসেজ vs বার্তা; পরিচিতি. as: ভইচ/ভিডিঅ' spellings, শাৰী. or: ଧାଡ଼ି, ଉଠାନ୍ତୁ.
 - trp: weakest pack, rewritten in Bengali script; Khaynjo trp has letter-by-letter transliterations (বাচকুপ, পাসুওরদ) — Khaynjo issue.
 ### fi, is, et, lt (no seed/Khaynjo)
-- fi: Toimitus*; "Ghal Bol -sovellus" to avoid case endings.
+- fi: Toimitus*; "GhalBol -sovellus" to avoid case endings.
 - is: dreifilykill; Upptekin(n); Opna for unlock.
 - et: long hex label "(kuueteistkümnendsüsteemis)".
-- lt: feminine "Ghal Bol išjungta" (implied programa).
+- lt: feminine "GhalBol išjungta" (implied programa).
 ### lv, ga, cy, ca (no seed/Khaynjo)
 - lv: nosaukumvieta; "Zvana kontaktam {name}…".
-- ga: Irish mutations next to Ghal Bol/{name} need native eye.
+- ga: Irish mutations next to GhalBol/{name} need native eye.
 - cy: Lawrlwythiadau; "e" for seconds.
 - ca: Softcatalà style; "Espai usat:" (checker refused "Quota:" which is valid Catalan — checker too strict).
 ### te, kn, tcy, ml — tcy needs most review

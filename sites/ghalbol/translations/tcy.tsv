@@ -14,14 +14,14 @@ data_deletion	ಡೇಟಾ ದೆತ್ತ್ ಪಾಡುನ
 cancellation	ರದ್ದತಿ ನೀತಿ
 about	ಎಂಕುಲೆನ ಬಗ್ಗೆ
 back_home	ಇಲ್ಲ್‌ಗ್ ಪಿರ ಬನ್ನಗ
-home_title	Ghal Bol — ರಹಸ್ಯ ಸಂದೇಶಕಾರ
+home_title	GhalBol — ರಹಸ್ಯ ಸಂದೇಶಕಾರ
 hero_title	ಈರೆನ ರಹಸ್ಯ ಪಾತೆರ.
 hero_lede	1:1 ಪಠ್ಯ ಬೊಕ್ಕ ಧ್ವನಿ/ವೀಡಿಯೊ ಕಾಲ್ — ಫೋನ್ ನಂಬರ್ ಇಜ್ಜಿ, ಕೀಲಿ ಬೊಕ್ಕ ಪ್ರತಿ ಈರೆನ ಸಾಧನಡ್.
 cta_see	ಸಂದೇಶಕಾರನ್ ತೂಲೆ
 cta_play	Play ಡ್ ದೆತೊನುಲೆ
-hero_alt	Ghal Bol: ನಿಜ ಸಮಯಡ್, ಖಾಸಗಿ, ಸಾಧನಡ್ದ್ ಸಾಧನಗ್ ಸಂದೇಶ ಬೊಕ್ಕ ಕಾಲ್
+hero_alt	GhalBol: ನಿಜ ಸಮಯಡ್, ಖಾಸಗಿ, ಸಾಧನಡ್ದ್ ಸಾಧನಗ್ ಸಂದೇಶ ಬೊಕ್ಕ ಕಾಲ್
 product_eyebrow	ಉತ್ಪನ್ನ
-product_title	Ghal Bol ಸಂದೇಶಕಾರ
+product_title	GhalBol ಸಂದೇಶಕಾರ
 feat_e2e_title	ರಡ್ಡ್ ಕೊನೆಡ್ದ್ ಪಾತೆರ
 feat_e2e_body	ಸಂದೇಶ ಈರೆನ ಸಾಧನಡ್ ಮುದ್ರೆ ಆಪುಂಡು. ಡೆಲಿವರಿ ಪೆಟ್ಟಿಗೆಡ್ ಪಡೆಯುನಕುಲು ಒಪ್ಪುನವರ ಮುಟ್ಟ ಅಪಾರದರ್ಶಕ ರಹಸ್ಯ ಪಠ್ಯ ಉಪ್ಪುಂಡು.
 feat_call_title	ಧ್ವನಿ ಬೊಕ್ಕ ವೀಡಿಯೊ ಕಾಲ್
@@ -30,31 +30,31 @@ feat_id_title	ಸಾಧನದ ಸ್ವಂತ ಗುರುತು
 feat_id_body	ಪ್ರತಿ ಇನ್‌ಸ್ಟಾಲ್ ಜಾಗೆದ ಕ್ರಿಪ್ಟೋಗ್ರಾಫಿಕ್ ಗುರುತು ಮಲ್ಪುಂಡು. QR ಅತ್ತ್ಂಡ ಲಿಂಕ್ ಡ್ ಆಹ್ವಾನ — ಫೋನ್ ನಂಬರ್ ಅತ್ತ್ಂಡ ಸಾಮಾಜಿಕ ಲಾಗಿನ್ ಇಜ್ಜಿ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ಡೌನ್‌ಲೋಡ್
-invite_eyebrow	Ghal Bol · ಆಹ್ವಾನ
+invite_eyebrow	GhalBol · ಆಹ್ವಾನ
 invite_band_title	ಒರ ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ. ಆನ್‌ಲೈನ್ ಆನಗ ಸೇರುಲೆ.
-invite_step1	Ghal Bol ದ ಆಹ್ವಾನಡ್ದ್ https://ghalbol.com/connect/… ಲಿಂಕ್ ಅತ್ತ್ಂಡ QR ಪಟ್ಟುಲೆ.
-invite_step2	ಆರ್ Ghal Bol ಡ್ ತೆರೆಯುವೆರ್ (ಅತ್ತ್ಂಡ ಸುರುಕು Play / Linux ಡ್ದ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುವೆರ್).
+invite_step1	GhalBol ದ ಆಹ್ವಾನಡ್ದ್ https://ghalbol.com/connect/… ಲಿಂಕ್ ಅತ್ತ್ಂಡ QR ಪಟ್ಟುಲೆ.
+invite_step2	ಆರ್ GhalBol ಡ್ ತೆರೆಯುವೆರ್ (ಅತ್ತ್ಂಡ ಸುರುಕು Play / Linux ಡ್ದ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುವೆರ್).
 invite_step3	ರಡ್ಡ್ ಜನಲ ತಿಕ್ಕುನಗ ಪಾತೆರ ಬೊಕ್ಕ ಕಾಲ್ ಸೇರುಂಡು.
-plat_eyebrow	Ghal Bol · ವೇದಿಕೆ
+plat_eyebrow	GhalBol · ವೇದಿಕೆ
 plat_title	ಇನಿ Android ಬೊಕ್ಕ Linux
 plat_android	Android
-plat_android_body	Play ಡ್ದ್ Ghal Bol ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ. ಪರೀಕ್ಷಿತ App Links ಆಹ್ವಾನನ್ ಸಾಧ್ಯ ಆನಗ ನೇರ ಆ್ಯಪ್‌ಡ್ ತೆರೆಯುಂಡು.
+plat_android_body	Play ಡ್ದ್ GhalBol ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ. ಪರೀಕ್ಷಿತ App Links ಆಹ್ವಾನನ್ ಸಾಧ್ಯ ಆನಗ ನೇರ ಆ್ಯಪ್‌ಡ್ ತೆರೆಯುಂಡು.
 cta_open_play	Play Store ತೆರೆಯಲೆ
 plat_linux	Linux x86_64
 plat_linux_body	ರಿಲೀಸ್ ಆರ್ಕೈವ್ ದೆತ್ತ್, ಅವೆರ್ದ್ ಬೊಕ್ಕ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh.
 names_eyebrow	ಪುದರ್
 names_title	ಟ್ರೇಡ್‌ಮಾರ್ಕ್, ಕಂಪನಿ, ಬ್ರಾಂಡ್
-names_body	Gotigin ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (ತಾಂತ್ರಿಕತೆ ಶೋಧನೆನ್ ಸೇರುನ ಜಾಗೆ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ಕಂಪನಿ. Ghal Bol ಸಂವಹನ ಉತ್ಪನ್ನದ ಬ್ರಾಂಡ್; ಈ ಸೈಟ್ ghalbol.com. ಸಂದೇಶಕಾರ ಇನಿ ಪಿದಯಿ ಬರ್ಪುನವು. ಪ್ಯಾಕೇಜ್ ಪುದರ್ ಬೊಕ್ಕ ಡೊಮೇನ್ ghalbol ಆದ್ ಉಪ್ಪುಂಡು — ಒಂಜಿ ಪದ. ಬೇತೆ camel-case ಬ್ರಾಂಡ್ ಇಜ್ಜಿ.
+names_body	Gotigin ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (ತಾಂತ್ರಿಕತೆ ಶೋಧನೆನ್ ಸೇರುನ ಜಾಗೆ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ಕಂಪನಿ. GhalBol ಸಂವಹನ ಉತ್ಪನ್ನದ ಬ್ರಾಂಡ್; ಈ ಸೈಟ್ ghalbol.com. ಸಂದೇಶಕಾರ ಇನಿ ಪಿದಯಿ ಬರ್ಪುನವು. ಪ್ಯಾಕೇಜ್ ಪುದರ್ ಬೊಕ್ಕ ಡೊಮೇನ್ ghalbol ಆದ್ ಉಪ್ಪುಂಡು — ಒಂಜಿ ಪದ. ಬೇತೆ camel-case ಬ್ರಾಂಡ್ ಇಜ್ಜಿ.
 linux_eyebrow	ಡೆಸ್ಕ್‌ಟಾಪ್
-linux_title	Linux ಗ್ Ghal Bol
+linux_title	Linux ಗ್ GhalBol
 linux_lead	x86_64 ಉತ್ಪಾದನೆ ಬಂಡಲ್. ಆರ್ಕೈವ್ ದೆತ್ತ್ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್, ~/.local ಉಳಯಿ) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh ನಡಪಾಲೆ.
 linux_download	Linux ಬಂಡಲ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ
 invite_kicker	ಆಹ್ವಾನ
-invite_h1	Ghal Bol ಗ್ ಸೇರುಲೆ
+invite_h1	GhalBol ಗ್ ಸೇರುಲೆ
 invite_embedded_title	ಬೇತೆ ಆ್ಯಪ್ ಉಳಯಿ ತೆರಂದ್ಂಡ್ (ಉದಾಹರಣೆ WhatsApp)
-invite_embedded_body	ಈ ಉಳಯಿದ ಬ್ರೌಸರ್ Ghal Bol ನ್ ತೆರೆಯೆರೆ ಆಪುಜಿ. ಮೆನು ಒತ್ತ್ ದ್ ಈ ಪುಟನ್ Chrome ಡ್ ತೆರೆಯಲೆ, ಅತ್ತ್ಂಡ ಆ್ಯಪ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ತ್ Ghal Bol → ಸೇರುಲೆ ಡ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
-invite_hint	ತಿರ್ತ್ Ghal Bol ಡ್ ತೆರೆಯಲೆ ಒತ್ತುಲೆ. ಏನ್ ಆಯಿಜಿ ಪಂಡ ಆ್ಯಪ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ತ್ Ghal Bol (ಸೇರುಲೆ) ಡ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
-invite_open	Ghal Bol ಡ್ ತೆರೆಯಲೆ
+invite_embedded_body	ಈ ಉಳಯಿದ ಬ್ರೌಸರ್ GhalBol ನ್ ತೆರೆಯೆರೆ ಆಪುಜಿ. ಮೆನು ಒತ್ತ್ ದ್ ಈ ಪುಟನ್ Chrome ಡ್ ತೆರೆಯಲೆ, ಅತ್ತ್ಂಡ ಆ್ಯಪ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ತ್ GhalBol → ಸೇರುಲೆ ಡ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+invite_hint	ತಿರ್ತ್ GhalBol ಡ್ ತೆರೆಯಲೆ ಒತ್ತುಲೆ. ಏನ್ ಆಯಿಜಿ ಪಂಡ ಆ್ಯಪ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ತ್ GhalBol (ಸೇರುಲೆ) ಡ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+invite_open	GhalBol ಡ್ ತೆರೆಯಲೆ
 copy_web	ವೆಬ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ಪುಲೆ
 copy_app	ಆ್ಯಪ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ಪುಲೆ
 invite_install	ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ
@@ -63,7 +63,7 @@ copy_done	{label} ನಕಲ್ ಆಂಡ್
 copy_prompt	ಈ {label} ನ್ ನಕಲ್ ಮಲ್ಪುಲೆ
 label_web	ವೆಬ್ ಲಿಂಕ್
 label_app	ಆ್ಯಪ್ ಲಿಂಕ್
-notfound_title	ಪುಟ ತಿಕ್ಕಿಜಿ — Ghal Bol
+notfound_title	ಪುಟ ತಿಕ್ಕಿಜಿ — GhalBol
 notfound_h1	ಪುಟ ತಿಕ್ಕಿಜಿ
 notfound_body	ಈ ವಿಳಾಸಡ್ ಏನ್ ಇಜ್ಜಿ. ಆಹ್ವಾನ ಲಿಂಕ್ ghalbol.com/connect/… ಲೆಕ್ಕ ತೋಜುಂಡು — ಪೂರ್ತಿ ನಕಲ್ ಆಂಡಾ ತೂಲೆ.
 lang_search_placeholder	{n} ಬಾಸೆಲೆಡ್ ನಾಡ್ಲೆ…

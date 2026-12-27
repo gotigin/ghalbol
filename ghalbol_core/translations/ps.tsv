@@ -54,7 +54,7 @@ key	خصوصي کیلي
 key_body	لاندې د اپ پټنوم ولیکئ، بیا کیلي وښایئ. دا کار یوازې په یوه خصوصي ځای کې وکړئ.
 password	پټنوم بدل کړئ
 password_body	د اپ اوسنی پټنوم ولیکئ، بیا نوی پټنوم دوه ځله. زاړه بیک اپونه لا هم په زاړه پټنوم خلاصېږي، نو له دې وروسته نوی بیک اپ صادر کړئ.
-about	د Ghal Bol په اړه
+about	د GhalBol په اړه
 about_body	له سر تر سره کوډ شوی پیغام رسوونکی. هره وسیله د خبرو خپل ریکارډ ساتي.
 no_status	هېڅ حالت نه دی ټاکل شوی
 back	شاته
@@ -180,16 +180,16 @@ changing_password	پټنوم بدلېږي…
 notify_new_message	نوی پیغام
 notify_voice_message	غږیز پیغام
 notify_file	فایل
-notify_open_app	Ghal Bol خلاص کړئ
+notify_open_app	GhalBol خلاص کړئ
 notify_incoming_call	راتلونکی زنګ
 notify_calling	{name} زنګ وهي
-notify_calling_tap_desktop	{name} زنګ وهي — په Ghal Bol کې د ځواب لپاره ټک کړئ
+notify_calling_tap_desktop	{name} زنګ وهي — په GhalBol کې د ځواب لپاره ټک کړئ
 notify_unlock_to_receive	د پیغامونو د ترلاسه کولو لپاره خپل پټنوم ولیکئ
-notify_boot_title	Ghal Bol بند دی — پیغامونه یا زنګونه نه شئ ترلاسه کولی
-notify_boot_body	ستاسو تلیفون بیا چالان شو، نو Ghal Bol ودرېد. دلته ټک کړئ ترڅو یې خلاص او قلف یې پرانیزئ. تر هغه چې دا ونه کړئ، نوي پیغامونه او زنګونه تاسو ته نه رسېږي.
-notify_update_title	Ghal Bol تازه شو — خلاص یې کړئ ترڅو پیغامونه ترلاسه کړئ
-notify_update_body	تازه کولو Ghal Bol بند کړ. دلته ټک کړئ ترڅو یې خلاص او قلف یې پرانیزئ. تر هغه چې دا ونه کړئ، نوي پیغامونه او زنګونه تاسو ته نه رسېږي.
-biometric_prompt_title	Ghal Bol خلاص کړئ
+notify_boot_title	GhalBol بند دی — پیغامونه یا زنګونه نه شئ ترلاسه کولی
+notify_boot_body	ستاسو تلیفون بیا چالان شو، نو GhalBol ودرېد. دلته ټک کړئ ترڅو یې خلاص او قلف یې پرانیزئ. تر هغه چې دا ونه کړئ، نوي پیغامونه او زنګونه تاسو ته نه رسېږي.
+notify_update_title	GhalBol تازه شو — خلاص یې کړئ ترڅو پیغامونه ترلاسه کړئ
+notify_update_body	تازه کولو GhalBol بند کړ. دلته ټک کړئ ترڅو یې خلاص او قلف یې پرانیزئ. تر هغه چې دا ونه کړئ، نوي پیغامونه او زنګونه تاسو ته نه رسېږي.
+biometric_prompt_title	GhalBol خلاص کړئ
 biometric_prompt_subtitle	د ګوتې نښې یا مخ په واسطه تایید کړئ
 biometric_use_password	پټنوم وکاروئ
 
@@ -204,7 +204,7 @@ err_picture	انځور ونه لوستل شو.
 err_invite	دا بلنه ونه لوستل شوه.
 err_identity	ستاسو هویت خلاص یا خوندي نه شو.
 err_security	یوه امنیتي ازموینه ناکامه شوه.
-err_network	د Ghal Bol شبکې ته لاسرسی ونه شو.
+err_network	د GhalBol شبکې ته لاسرسی ونه شو.
 err_message	پیغام پروسس نه شو.
 err_storage	په دې وسیله کې معلومات ولوستل یا ولیکل نه شول.
 err_other	یوه ستونزه پېښه شوه.
@@ -221,7 +221,7 @@ msg_key_other_identity	دا خصوصي کیلي د بل هویت ده.
 msg_biometric_not_available	د ګوتې نښې خلاصول شتون نه لري.
 msg_biometric_enabled	د ګوتې نښې خلاصول فعال شو. د هویت له پاڼې یې خلاصولی شئ.
 msg_identity_deleted	هویت له دې وسیلې ړنګ شو
-msg_not_a_copy	هغه فایل د Ghal Bol حساب نه دی.
+msg_not_a_copy	هغه فایل د GhalBol حساب نه دی.
 msg_reveal_key_warning	هر څوک چې دا کیلي ولري، کولی شي دا هویت کنټرول کړي.
 msg_password_changed	پټنوم بدل شو. نوی بیک اپ صادر کړئ. زاړه بیک اپونه لا هم په زاړه پټنوم خلاصېږي.
 msg_enter_current_and_new	اوسنی پټنوم او یو نوی پټنوم ولیکئ.
@@ -308,7 +308,7 @@ msg_public_key_invalid	عامه کیلي سمه نه ده.
 msg_invalid_peer	اړیکه سمه نه ده.
 msg_invalid_recipient	ترلاسه کوونکی سم نه دی.
 msg_peer_is_self	تاسو نه شئ کولی خپل هویت د اړیکې په توګه زیات کړئ.
-msg_not_an_invite	دا د Ghal Bol د نښلولو بلنه نه ده.
+msg_not_an_invite	دا د GhalBol د نښلولو بلنه نه ده.
 msg_invite_too_long	د بلنې لینک ډېر اوږد دی.
 msg_not_unlocked	اپ لا نه دی خلاص شوی.
 msg_identity_not_unlocked	هویت لا نه دی خلاص شوی.
@@ -326,10 +326,10 @@ msg_delivery_connected	نښلول شوی: {connected}
 msg_delivery_url	پته: {url}
 msg_delivery_quota	برخه: {used} / {total} ({percent}%)
 msg_delivery_stored	خوندي شوي پیغامونه: {count}
-msg_alternate_path	Ghal Bol ته د رسېدو لپاره بدیله لاره کارول کېږي.
+msg_alternate_path	GhalBol ته د رسېدو لپاره بدیله لاره کارول کېږي.
 msg_no_network	شبکه نشته — پیغامونه تر هغه په کتار کې پاتې کېږي چې وسیله آنلاین شي.
 msg_network_blocked_locally	داسې ښکاري چې دا شبکه په محلي توګه بنده ده (د Wi‑Fi ننوتل یا DNS). پیغامونه په کتار کې پاتې کېږي.
-msg_hosts_blocked	داسې ښکاري چې د Ghal Bol سرورونه په دې شبکه کې بند دي. که Tor شتون ولري، بدیله لاره ازمویل کېږي.
+msg_hosts_blocked	داسې ښکاري چې د GhalBol سرورونه په دې شبکه کې بند دي. که Tor شتون ولري، بدیله لاره ازمویل کېږي.
 msg_delivery_offline	رسول آفلاین دي — پیغام په کتار کې دی؛ کله چې د رسولو صندوق ته لاسرسی وشي، بل لوری به یې ترلاسه کړي.
 msg_delivery_offline_error	رسول آفلاین دي — پیغام په کتار کې دی. {error}
 msg_queued_until_online	تر آنلاین کېدو پورې په کتار کې
@@ -365,7 +365,7 @@ copy	کاپي کړئ
 edit	سمول
 edited	سم شوی
 not_signed	بې لاسلیکه
-not_signed_why	دا پیغام لاسلیک نه لري، نو وروسته هېڅوک نه شي ثابتولی چې چا لیکلی دی. معمولاً دا مانا لري چې د Ghal Bol له زړې نسخې لېږل شوی دی.
+not_signed_why	دا پیغام لاسلیک نه لري، نو وروسته هېڅوک نه شي ثابتولی چې چا لیکلی دی. معمولاً دا مانا لري چې د GhalBol له زړې نسخې لېږل شوی دی.
 pin	پن کړئ
 unpin	پن لرې کړئ
 delete_for_me	زما لپاره ړنګ کړئ
@@ -383,7 +383,7 @@ help	مرسته
 licences	د خلاصې سرچینې جوازونه
 report	راپور ورکړئ
 report_body	څه چې پېښ شوي، {email} ته یې ولیکئ. تاسو دا کس بندولی هم شئ.
-problem_nav	Ghal Bol له ستونزې سره مخ شو — راپور ولېږئ
+problem_nav	GhalBol له ستونزې سره مخ شو — راپور ولېږئ
 problem_body	راپور وايي چې اپلیکېشن چېرته پاتې راغی. پیغامونه، نومونه یا کیلي پکې نشته.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	خپل حساب بېرته ترلاسه کول
 copy_title	که دا وسیله ورکه کړئ یا اپ لرې کړئ
 copy_intro	ستاسو حساب او اړیکې یوازې دلته دي. بل هېڅوک یې نه لري، موږ یې هم نه لرو. یوه کاپي وساتئ چې بېرته یې ترلاسه کړای شئ.
 copy_google	ستاسو په Google بک اپ کې کاپي
-copy_google_body	کله چې Ghal Bol بیا نصب کړئ، پخپله بېرته راځي.
+copy_google_body	کله چې GhalBol بیا نصب کړئ، پخپله بېرته راځي.
 copy_need	څه ته اړتیا لرئ
-copy_google_need	ستاسو د Ghal Bol پټنوم، د Google حساب او په دې تلیفون کې د سکرین قفل.
+copy_google_need	ستاسو د GhalBol پټنوم، د Google حساب او په دې تلیفون کې د سکرین قفل.
 copy_who	څوک ورته رسېدای شي
-copy_google_who	Google کاپي ساتي خو خلاصولی یې نه شي. Google لیدلی شي چې تاسو Ghal Bol کاروئ.
+copy_google_who	Google کاپي ساتي خو خلاصولی یې نه شي. Google لیدلی شي چې تاسو GhalBol کاروئ.
 copy_know	ښه ده پوه شئ
 copy_google_know	تلیفون پخپله کاپي جوړوي، ډېر تر ډېره په هرو څو ساعتونو کې.
 copy_file	یو فایل چې تاسو یې ساتئ
 copy_file_body	هر چېرې چې غواړئ خوندي یې کړئ، لکه په کمپیوټر یا USB کې.
-copy_file_need	فایل او ستاسو د Ghal Bol پټنوم. په بل تلیفون یا کمپیوټر کې هم کار کوي.
+copy_file_need	فایل او ستاسو د GhalBol پټنوم. په بل تلیفون یا کمپیوټر کې هم کار کوي.
 copy_file_who	یوازې هغه څوک چې فایل او ستاسو پټنوم دواړه ولري.
 copy_file_know	هغه کسان چې وروسته یې زیاتوئ پکې نه وي. کله ناکله نوی فایل خوندي کړئ.
 copy_messages	خپل پیغامونه هم شامل کړئ
@@ -421,7 +421,7 @@ copy_save_file	نوی فایل خوندي کړئ
 copy_settings_note	هره کاپي یوازې په هغه پټنوم خلاصېږي چې د جوړېدو پر وخت مو درلود.
 copy_explain	ولولئ چې هره یوه څه کوي
 copy_welcome	بېرته ښه راغلاست
-copy_found	ستاسو حساب مو ستاسو په Google بک اپ کې وموند. د خلاصولو لپاره یې خپل د Ghal Bol پټنوم ولیکئ.
+copy_found	ستاسو حساب مو ستاسو په Google بک اپ کې وموند. د خلاصولو لپاره یې خپل د GhalBol پټنوم ولیکئ.
 copy_file_found	دا ستاسو د حساب فایل دی. هغه پټنوم ولیکئ چې د خوندي کولو پر وخت مو درلود.
 copy_open	زما حساب خلاص کړئ
 copy_use_file	زما د حساب فایل وکاروئ
@@ -436,7 +436,7 @@ old_send_body	دا کس د دې چټ ټول پیغامونه غواړي. لوم�
 old_sent	زاړه پیغامونه ولېږل شول
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol چالان دی — تاسو پیغامونه او زنګونه ترلاسه کولی شئ
+notify_on	GhalBol چالان دی — تاسو پیغامونه او زنګونه ترلاسه کولی شئ
 
 # ——— First start ———
 first_start_note	اپلیکېشن چمتو کېږي. دا یوازې له نصبولو یا تازه کولو وروسته اړین دی.
@@ -453,9 +453,9 @@ only_chat_line	یوازې دا چیټ خلاص دی. نور ټول ستاسو پ
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	پیغامونه او زنګونه کله چې سکرین بند وي
-background_limited	د بیټرۍ د سپما لپاره، ستاسو تلیفون کولی شي د سکرین د بندېدو پر مهال Ghal Bol ودروي. بیا پیغامونه ناوخته رارسېږي، او کېدای شي کوم زنګ درنه پاتې شي.\n\nپه بله پاڼه کې Ghal Bol ته اجازه ورکړئ چې بیټرۍ بې له محدودیته وکاروي.
-background_maker	ستاسو تلیفون لا هم د سکرین د بندېدو پر مهال Ghal Bol دروي. ډېر تلیفونونه د دې لپاره دویم تنظیم لري.\n\nپه بله پاڼه کې Ghal Bol ومومئ او اجازه ورکړئ چې پخپله پیل شي او په شالید کې کار وکړي.
-background_free	ستاسو تلیفون Ghal Bol ته اجازه ورکوي چې د بند سکرین سره کار وکړي. پیغامونه او زنګونه تاسو ته رسېدلی شي.
+background_limited	د بیټرۍ د سپما لپاره، ستاسو تلیفون کولی شي د سکرین د بندېدو پر مهال GhalBol ودروي. بیا پیغامونه ناوخته رارسېږي، او کېدای شي کوم زنګ درنه پاتې شي.\n\nپه بله پاڼه کې GhalBol ته اجازه ورکړئ چې بیټرۍ بې له محدودیته وکاروي.
+background_maker	ستاسو تلیفون لا هم د سکرین د بندېدو پر مهال GhalBol دروي. ډېر تلیفونونه د دې لپاره دویم تنظیم لري.\n\nپه بله پاڼه کې GhalBol ومومئ او اجازه ورکړئ چې پخپله پیل شي او په شالید کې کار وکړي.
+background_free	ستاسو تلیفون GhalBol ته اجازه ورکوي چې د بند سکرین سره کار وکړي. پیغامونه او زنګونه تاسو ته رسېدلی شي.
 background_open	د تلیفون تنظیمات خلاص کړئ
 allow_title	ستاسو تلیفون د دې اجازه نه ورکوي
 allow_notices	خبرتیاوې

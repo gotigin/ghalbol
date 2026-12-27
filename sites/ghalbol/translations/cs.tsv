@@ -14,14 +14,14 @@ data_deletion	Výmaz dat
 cancellation	Zrušení
 about	O nás
 back_home	Zpět domů
-home_title	Ghal Bol — šifrovaný komunikátor
+home_title	GhalBol — šifrovaný komunikátor
 hero_title	Šifrovaný chat, který je váš.
 hero_lede	Text 1:1 a hlasové a video hovory — bez telefonního čísla; klíče a přepisy na vašem zařízení.
 cta_see	Zobrazit komunikátor
 cta_play	Získat na Play
-hero_alt	Ghal Bol: živě, soukromě, zprávy a hovory přímo mezi zařízeními
+hero_alt	GhalBol: živě, soukromě, zprávy a hovory přímo mezi zařízeními
 product_eyebrow	Produkt
-product_title	Komunikátor Ghal Bol
+product_title	Komunikátor GhalBol
 feat_e2e_title	Chat od konce ke konci
 feat_e2e_body	Zprávy se pečetí na vašem zařízení. Schránka doručení drží jen neprůhledný šifrovaný text, dokud příjemce nepotvrdí.
 feat_call_title	Hlasové a video hovory
@@ -30,31 +30,31 @@ feat_id_title	Totožnost zařízení
 feat_id_body	Každá instalace vytvoří místní kryptografickou totožnost. Pozvánka přes QR nebo odkaz — bez telefonního čísla a bez přihlášení přes sociální síť.
 cta_google_play	Google Play
 cta_linux_dl	Stažení pro Linux
-invite_eyebrow	Ghal Bol · Pozvánky
+invite_eyebrow	GhalBol · Pozvánky
 invite_band_title	Jedno skenování. Spojení, až budete online.
-invite_step1	Sdílejte odkaz https://ghalbol.com/connect/… nebo QR z Pozvat v Ghal Bol.
-invite_step2	Druhá strana jej otevře v Ghal Bol (nebo nejdřív nainstaluje z Play či Linux).
+invite_step1	Sdílejte odkaz https://ghalbol.com/connect/… nebo QR z Pozvat v GhalBol.
+invite_step2	Druhá strana jej otevře v GhalBol (nebo nejdřív nainstaluje z Play či Linux).
 invite_step3	Když jsou oba dostupní, chat a hovory se spojí.
-plat_eyebrow	Ghal Bol · Platformy
+plat_eyebrow	GhalBol · Platformy
 plat_title	Dnes Android a Linux
 plat_android	Android
-plat_android_body	Nainstalujte Ghal Bol z Play. Ověřené App Links otevírají pozvánky rovnou v aplikaci, když to jde.
+plat_android_body	Nainstalujte GhalBol z Play. Ověřené App Links otevírají pozvánky rovnou v aplikaci, když to jde.
 cta_open_play	Otevřít Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Rozbalte archiv vydání, pak ./install.sh (pro uživatele) nebo ./run.sh, abyste to zkusili na místě.
 names_eyebrow	Názvy
 names_title	Ochranná známka, společnost, značka
-names_body	Gotigin je ochranná známka (Tam, kde se technologie setkává s objevem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je společnost. Ghal Bol je značka produktů pro komunikaci; tento web je ghalbol.com. Komunikátor je to, co vychází dnes. Názvy balíčků a doména zůstávají ghalbol — jedno slovo. Samostatná značka ve stylu camel case není.
+names_body	Gotigin je ochranná známka (Tam, kde se technologie setkává s objevem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je společnost. GhalBol je značka produktů pro komunikaci; tento web je ghalbol.com. Komunikátor je to, co vychází dnes. Názvy balíčků a doména zůstávají ghalbol — jedno slovo. Samostatná značka ve stylu camel case není.
 linux_eyebrow	Plocha
-linux_title	Ghal Bol pro Linux
+linux_title	GhalBol pro Linux
 linux_lead	Produkční balíček x86_64. Rozbalte archiv a spusťte ./install.sh (pro uživatele do ~/.local) nebo ./run.sh, abyste to zkusili na místě.
 linux_download	Stáhnout balíček Linux
 invite_kicker	Pozvánka
-invite_h1	Připojte se na Ghal Bol
+invite_h1	Připojte se na GhalBol
 invite_embedded_title	Otevřeno v jiné aplikaci (např. WhatsApp)
-invite_embedded_body	Tento vestavěný prohlížeč neumí otevřít Ghal Bol. Klepněte na nabídku a otevřete tuto stránku v Chrome, nebo zkopírujte odkaz aplikace a vložte ho do Ghal Bol → Připojit.
-invite_hint	Klepněte níže na Otevřít v Ghal Bol. Když se nic nestane, zkopírujte odkaz aplikace a vložte ho do Ghal Bol (Připojit).
-invite_open	Otevřít v Ghal Bol
+invite_embedded_body	Tento vestavěný prohlížeč neumí otevřít GhalBol. Klepněte na nabídku a otevřete tuto stránku v Chrome, nebo zkopírujte odkaz aplikace a vložte ho do GhalBol → Připojit.
+invite_hint	Klepněte níže na Otevřít v GhalBol. Když se nic nestane, zkopírujte odkaz aplikace a vložte ho do GhalBol (Připojit).
+invite_open	Otevřít v GhalBol
 copy_web	Kopírovat webový odkaz
 copy_app	Kopírovat odkaz aplikace
 invite_install	Nainstalovat aplikaci
@@ -63,7 +63,7 @@ copy_done	{label} zkopírováno
 copy_prompt	Zkopírujte tento {label}
 label_web	Webový odkaz
 label_app	Odkaz aplikace
-notfound_title	Stránka nenalezena — Ghal Bol
+notfound_title	Stránka nenalezena — GhalBol
 notfound_h1	Stránka nenalezena
 notfound_body	Na této adrese nic není. Odkaz pozvánky vypadá takto: ghalbol.com/connect/… — zkontrolujte, že se zkopíroval celý.
 lang_search_placeholder	Hledejte mezi {n} jazyky…

@@ -54,7 +54,7 @@ key	Kle prive
 key_body	Antre modpas aplikasyon an anba a, epi montre kle a. Fè sa sèlman nan yon kote prive.
 password	Chanje modpas
 password_body	Tape modpas aplikasyon w genyen kounye a, epi nouvo modpas la de fwa. Ansyen sovgad yo toujou sèvi ak ansyen modpas la, kidonk ekspòte yon nouvo sovgad apre sa.
-about	Konsènan Ghal Bol
+about	Konsènan GhalBol
 about_body	Mesaj chifre de bout an bout. Chak aparèy kenbe pwòp istwa konvèsasyon pa l.
 no_status	Pa gen estati
 back	Retounen
@@ -180,16 +180,16 @@ changing_password	Ap chanje modpas…
 notify_new_message	Nouvo mesaj
 notify_voice_message	Mesaj vokal
 notify_file	Fichye
-notify_open_app	Louvri Ghal Bol
+notify_open_app	Louvri GhalBol
 notify_incoming_call	Apèl k ap antre
 notify_calling	{name} ap rele w
-notify_calling_tap_desktop	{name} ap rele w — tape pou reponn nan Ghal Bol
+notify_calling_tap_desktop	{name} ap rele w — tape pou reponn nan GhalBol
 notify_unlock_to_receive	Antre modpas ou pou resevwa mesaj
-notify_boot_title	Ghal Bol etenn — ou pa ka resevwa mesaj ni apèl
-notify_boot_body	Telefòn ou te rekòmanse, kidonk Ghal Bol te kanpe. Tape la a pou louvri l epi debloke l. Jiskaske ou fè sa, nouvo mesaj ak apèl p ap rive jwenn ou.
-notify_update_title	Ghal Bol te mete ajou — louvri l pou kontinye resevwa mesaj
-notify_update_body	Mizajou a te fèmen Ghal Bol. Tape la a pou louvri l epi debloke l. Jiskaske ou fè sa, nouvo mesaj ak apèl p ap rive jwenn ou.
-biometric_prompt_title	Debloke Ghal Bol
+notify_boot_title	GhalBol etenn — ou pa ka resevwa mesaj ni apèl
+notify_boot_body	Telefòn ou te rekòmanse, kidonk GhalBol te kanpe. Tape la a pou louvri l epi debloke l. Jiskaske ou fè sa, nouvo mesaj ak apèl p ap rive jwenn ou.
+notify_update_title	GhalBol te mete ajou — louvri l pou kontinye resevwa mesaj
+notify_update_body	Mizajou a te fèmen GhalBol. Tape la a pou louvri l epi debloke l. Jiskaske ou fè sa, nouvo mesaj ak apèl p ap rive jwenn ou.
+biometric_prompt_title	Debloke GhalBol
 biometric_prompt_subtitle	Konfime ak biyometri
 biometric_use_password	Sèvi ak modpas
 
@@ -204,7 +204,7 @@ err_picture	Pa t ka li foto a.
 err_invite	Pa t ka li envitasyon sa a.
 err_identity	Pa t ka louvri oswa sere idantite ou.
 err_security	Yon verifikasyon sekirite echwe.
-err_network	Pa t ka jwenn rezo Ghal Bol la.
+err_network	Pa t ka jwenn rezo GhalBol la.
 err_message	Pa t ka trete mesaj la.
 err_storage	Pa t ka li oswa ekri done sou aparèy sa a.
 err_other	Gen yon bagay ki pa mache.
@@ -221,7 +221,7 @@ msg_key_other_identity	Kle prive sa a se pou yon lòt idantite.
 msg_biometric_not_available	Deblokaj biyometrik pa disponib.
 msg_biometric_enabled	Deblokaj biyometrik aktive. Ou ka debloke sou ekran idantite a.
 msg_identity_deleted	Idantite efase sou aparèy sa a
-msg_not_a_copy	Fichye sa a pa yon kont Ghal Bol.
+msg_not_a_copy	Fichye sa a pa yon kont GhalBol.
 msg_reveal_key_warning	Nenpòt moun ki gen kle sa a ka kontwole idantite sa a.
 msg_password_changed	Modpas la chanje. Ekspòte yon nouvo sovgad. Ansyen sovgad yo toujou sèvi ak ansyen modpas la.
 msg_enter_current_and_new	Antre modpas kounye a ak yon nouvo modpas.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Kle piblik la pa valab.
 msg_invalid_peer	Kontak la pa valab.
 msg_invalid_recipient	Destinatè a pa valab.
 msg_peer_is_self	Ou pa ka sèvi ak pwòp idantite ou kòm kontak.
-msg_not_an_invite	Sa a pa yon envitasyon Ghal Bol.
+msg_not_an_invite	Sa a pa yon envitasyon GhalBol.
 msg_invite_too_long	Lyen envitasyon an twò long.
 msg_not_unlocked	Aplikasyon an pa debloke.
 msg_identity_not_unlocked	Idantite a pa debloke.
@@ -326,10 +326,10 @@ msg_delivery_connected	Konekte: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kota: {used} / {total} ({percent}%)
 msg_delivery_stored	Mesaj ki sere: {count}
-msg_alternate_path	N ap sèvi ak yon lòt chemen pou rive nan Ghal Bol.
+msg_alternate_path	N ap sèvi ak yon lòt chemen pou rive nan GhalBol.
 msg_no_network	Pa gen rezo — mesaj yo rete an fil datant jiskaske aparèy la sou entènèt.
 msg_network_blocked_locally	Rezo sa a sanble bloke lokalman (koneksyon Wi‑Fi oswa DNS). Mesaj yo rete an fil datant.
-msg_hosts_blocked	Sèvè Ghal Bol yo sanble bloke sou rezo sa a. N ap eseye yon lòt chemen si Tor disponib.
+msg_hosts_blocked	Sèvè GhalBol yo sanble bloke sou rezo sa a. N ap eseye yon lòt chemen si Tor disponib.
 msg_delivery_offline	Livrezon pa konekte — mesaj la an fil datant; lòt moun nan ap resevwa l lè bwat la disponib.
 msg_delivery_offline_error	Livrezon pa konekte — mesaj la an fil datant. {error}
 msg_queued_until_online	An fil datant jiskaske ou sou entènèt
@@ -365,7 +365,7 @@ copy	Kopye
 edit	Modifye
 edited	Modifye deja
 not_signed	San siyati
-not_signed_why	Mesaj sa a pa gen siyati, kidonk pèsonn pa ka pwouve pita ki moun ki ekri l. Souvan sa vle di yo te voye l soti nan yon ansyen vèsyon Ghal Bol.
+not_signed_why	Mesaj sa a pa gen siyati, kidonk pèsonn pa ka pwouve pita ki moun ki ekri l. Souvan sa vle di yo te voye l soti nan yon ansyen vèsyon GhalBol.
 pin	Epengle
 unpin	Retire epeng
 delete_for_me	Efase pou mwen
@@ -383,7 +383,7 @@ help	Èd
 licences	Lisans kòd sous lib
 report	Siyale
 report_body	Ekri {email} sa ki te pase. Ou ka bloke moun sa a tou.
-problem_nav	Ghal Bol te gen yon pwoblèm — voye yon rapò
+problem_nav	GhalBol te gen yon pwoblèm — voye yon rapò
 problem_body	Rapò a di ki kote aplikasyon an te echwe. Li pa gen mesaj, non oswa kle ladan l.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Jwenn kont ou ankò
 copy_title	Si ou pèdi aparèy sa a oswa retire aplikasyon an
 copy_intro	Kont ou ak kontak ou yo egziste isit la sèlman. Pèsonn lòt pa genyen yo, menm nou menm. Kenbe yon kopi pou ou ka jwenn yo ankò.
 copy_google	Kopi nan sovgad Google ou
-copy_google_body	Li tounen poukont li lè ou enstale Ghal Bol ankò.
+copy_google_body	Li tounen poukont li lè ou enstale GhalBol ankò.
 copy_need	Sa ou bezwen
-copy_google_need	Modpas Ghal Bol ou, yon kont Google ak yon vewouyaj ekran sou telefòn sa a.
+copy_google_need	Modpas GhalBol ou, yon kont Google ak yon vewouyaj ekran sou telefòn sa a.
 copy_who	Ki moun ki ta ka jwenn li
-copy_google_who	Google kenbe kopi a men li pa ka louvri l. Google ka wè ou itilize Ghal Bol.
+copy_google_who	Google kenbe kopi a men li pa ka louvri l. Google ka wè ou itilize GhalBol.
 copy_know	Bon pou konnen
 copy_google_know	Telefòn nan fè kopi a poukont li, omaksimòm chak kèk èdtan.
 copy_file	Yon fichye ou kenbe
 copy_file_body	Ou sove l kote ou vle, pa egzanp sou yon òdinatè oswa yon kle USB.
-copy_file_need	Fichye a ak modpas Ghal Bol ou. Li mache tou sou yon lòt telefòn oswa yon òdinatè.
+copy_file_need	Fichye a ak modpas GhalBol ou. Li mache tou sou yon lòt telefòn oswa yon òdinatè.
 copy_file_who	Sèlman yon moun ki gen ni fichye a ni modpas ou.
 copy_file_know	Moun ou ajoute pita pa ladan l. Sove yon nouvo fichye tanzantan.
 copy_messages	Mete mesaj ou yo ladan l
@@ -421,7 +421,7 @@ copy_save_file	Sove yon nouvo fichye
 copy_settings_note	Chak kopi louvri sèlman ak modpas ou te genyen lè yo te fè l.
 copy_explain	Li sa chak fè
 copy_welcome	Byenveni ankò
-copy_found	Nou jwenn kont ou nan sovgad Google ou. Antre modpas Ghal Bol ou pou louvri l.
+copy_found	Nou jwenn kont ou nan sovgad Google ou. Antre modpas GhalBol ou pou louvri l.
 copy_file_found	Sa a se fichye kont ou. Antre modpas ou te genyen lè ou te sove l.
 copy_open	Louvri kont mwen
 copy_use_file	Itilize fichye kont mwen
@@ -436,7 +436,7 @@ old_send_body	Moun sa a mande tout mesaj chat sa a. Anvan, asire w se li menm vr
 old_sent	Ansyen mesaj yo voye
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol limen — ou ka resevwa mesaj ak apèl
+notify_on	GhalBol limen — ou ka resevwa mesaj ak apèl
 
 # ——— First start ———
 first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon oswa mizajou.
@@ -453,9 +453,9 @@ only_chat_line	Se chat sa a sèlman ki louvri. Tout rès la mande modpas ou.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Mesaj ak apèl lè ekran an etenn
-background_limited	Pou ekonomize batri, telefòn ou ka kanpe Ghal Bol pandan ekran an etenn. Lè sa a mesaj yo rive an reta, epi ou ka rate yon apèl.\n\nNan pwochen paj la, kite Ghal Bol sèvi ak batri a san limit.
-background_maker	Telefòn ou toujou kanpe Ghal Bol pandan ekran an etenn. Anpil telefòn gen yon dezyèm paramèt pou sa.\n\nChèche Ghal Bol nan pwochen paj la epi kite l kòmanse poukont li ak travay an aryèplan.
-background_free	Telefòn ou kite Ghal Bol mache pandan ekran an etenn. Mesaj ak apèl ka rive jwenn ou.
+background_limited	Pou ekonomize batri, telefòn ou ka kanpe GhalBol pandan ekran an etenn. Lè sa a mesaj yo rive an reta, epi ou ka rate yon apèl.\n\nNan pwochen paj la, kite GhalBol sèvi ak batri a san limit.
+background_maker	Telefòn ou toujou kanpe GhalBol pandan ekran an etenn. Anpil telefòn gen yon dezyèm paramèt pou sa.\n\nChèche GhalBol nan pwochen paj la epi kite l kòmanse poukont li ak travay an aryèplan.
+background_free	Telefòn ou kite GhalBol mache pandan ekran an etenn. Mesaj ak apèl ka rive jwenn ou.
 background_open	Louvri paramèt telefòn nan
 allow_title	Telefòn ou pa pèmèt sa
 allow_notices	Notifikasyon

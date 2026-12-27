@@ -1,4 +1,4 @@
-//! Neutral internet probes (clearnet, not Ghal Bol hosts).
+//! Neutral internet probes (clearnet, not GhalBol hosts).
 
 use std::time::Duration;
 
@@ -27,7 +27,7 @@ pub fn general_internet_works() -> bool {
     }
 }
 
-/// Whether `err` plausibly means only the Ghal Bol host failed (not entire stack).
+/// Whether `err` plausibly means only the GhalBol host failed (not entire stack).
 pub fn err_targets_ghalbol_host(err: &str, host: &str) -> bool {
     let e = err.to_ascii_lowercase();
     let h = host.to_ascii_lowercase();

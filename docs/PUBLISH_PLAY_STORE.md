@@ -1,7 +1,7 @@
-# Publish Ghal Bol on Google Play
+# Publish GhalBol on Google Play
 
 Application id: **`com.ghalbol`**  
-Public name: **Ghal Bol**  
+Public name: **GhalBol**  
 Developer: **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**  
 Listing copy: [`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md)  
 Data safety: [`DATA_SAFETY.md`](DATA_SAFETY.md)

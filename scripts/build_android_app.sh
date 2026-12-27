@@ -2,7 +2,7 @@
 # Android install+run. **Default is DEBUG** (apps/ghalbol/env/development.env → the local dev
 # stack, scripts/dev-servers.sh). Production (*.ghalbol.com) is opt-in via --release only.
 # Dev = local, release = production: a development build is installed as its own app —
-# package com.ghalbol.debug, label "Ghal Bol Dev" — so it never replaces com.ghalbol.
+# package com.ghalbol.debug, label "GhalBol Dev" — so it never replaces com.ghalbol.
 #
 #   ./scripts/build_android_app.sh           # debug   → development.env
 #   ./scripts/build_android_app.sh --debug   # same
@@ -145,11 +145,11 @@ unset CARGO_TARGET_DIR || true
 
 echo "Android build: ${EXTRA[*]:-debug} · env=$GHALBOL_ENV (apps/ghalbol/env/$GHALBOL_ENV.env)." >&2
 # A development APK is a separate app (package + label); production keeps the Cargo.toml
-# packager identity com.ghalbol / "Ghal Bol".
+# packager identity com.ghalbol / "GhalBol".
 ID_ARGS=()
 if [[ "$GHALBOL_ENV" == "development" ]]; then
-  ID_ARGS=(--package-name=com.ghalbol.debug "--app-label=Ghal Bol Dev")
-  echo "Development APK: package com.ghalbol.debug, label \"Ghal Bol Dev\" — talks only to the local dev stack (scripts/dev-servers.sh up)." >&2
+  ID_ARGS=(--package-name=com.ghalbol.debug "--app-label=GhalBol Dev")
+  echo "Development APK: package com.ghalbol.debug, label \"GhalBol Dev\" — talks only to the local dev stack (scripts/dev-servers.sh up)." >&2
 else
   echo "Production APK: package com.ghalbol — production endpoints (*.ghalbol.com) only." >&2
 fi
