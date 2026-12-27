@@ -153,11 +153,13 @@ impl App {
         let show_algo = (setup && !show_advanced) || by_key;
         let show_secret = by_key || (setup && !self.create_new);
         let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
+        // Somebody who was handed the phone with one chat open needs the password.
         #[cfg(target_os = "android")]
-        let locked_here = self.ui_locked && !self.joined_running;
-        #[cfg(target_os = "android")]
-        let show_biometric =
-            exists && !by_key && !deleting && host::biometric_unlock_available(&self.namespace) && !locked_here;
+        let show_biometric = exists
+            && !by_key
+            && !deleting
+            && !host::names_only_one()
+            && host::biometric_unlock_available(&self.namespace);
         #[cfg(not(target_os = "android"))]
         let show_biometric = false;
         let algo_line = if show_algo {
@@ -989,7 +991,7 @@ impl App {
             self.show_identity_status(cx, &i18n::tr("still_unlocking"));
             return;
         }
-        if !crate::bg_jobs::start_biometric_unlock(self.namespace.clone()) {
+        if !crate::bg_jobs::start_biometric_unlock(self.namespace.clone(), self.ui_locked) {
             self.show_identity_status(cx, &i18n::tr("still_unlocking"));
             return;
         }
@@ -1111,7 +1113,6 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
-                self.joined_running = false;
                 self.set_only_chat(false);
                 self.use_key = false;
                 self.confirm_delete = false;
@@ -1133,7 +1134,6 @@ impl App {
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
                 self.ui_locked = false;
-                self.joined_running = false;
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
@@ -1306,7 +1306,6 @@ impl App {
     pub(crate) fn join_running_session(&mut self) {
         self.session = host::running_session(&self.namespace);
         self.ui_locked = self.session.is_some();
-        self.joined_running = self.ui_locked;
         // The last window may have left with a chat open; nobody reads it now.
         host::set_open_room(None);
         if self.ui_locked {
@@ -1321,7 +1320,6 @@ impl App {
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.end_live();
         self.ui_locked = true;
-        self.joined_running = false;
         self.forget_messages(cx);
         self.use_key = false;
         self.confirm_delete = false;

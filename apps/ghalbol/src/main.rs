@@ -228,9 +228,6 @@ pub struct App {
     /// "Show only this chat": only the open chat can be read until the password is given.
     #[rust]
     only_chat: bool,
-    /// This window joined an account that was open already, and nobody has unlocked it here yet.
-    #[rust]
-    joined_running: bool,
     /// A new account: the choice of copies must be answered once.
     #[rust]
     must_choose_copies: bool,

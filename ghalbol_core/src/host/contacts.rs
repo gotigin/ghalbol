@@ -253,6 +253,11 @@ pub fn name_only(peer: Option<&str>) {
     }
 }
 
+/// Somebody else may hold the device ([`name_only`]), also after its window was closed.
+pub fn names_only_one() -> bool {
+    NAME_ONLY.lock().unwrap_or_else(|e| e.into_inner()).is_some()
+}
+
 /// Contact alias, else a short key — call banner and message notifications.
 pub(crate) fn peer_display_name(peer_pk_hex: &str) -> String {
     let pk = peer_pk_hex.trim();

@@ -172,9 +172,12 @@
         crate::set_p2p_handler_context(ns);
         add_contact(ns, PEER, Some("Ada")).unwrap();
         add_contact(ns, OTHER, Some("Bo")).unwrap();
+        assert!(!names_only_one());
         name_only(Some(PEER));
+        assert!(names_only_one());
         assert_eq!((peer_display_name(PEER), peer_display_name(OTHER)), ("Ada".into(), "Ghal Bol".into()));
         name_only(None);
+        assert!(!names_only_one());
         assert_eq!(peer_display_name(OTHER), "Bo");
         crate::dm_event_handler::clear_p2p_handler_context();
     }
