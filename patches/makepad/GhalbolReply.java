@@ -62,9 +62,10 @@ public final class GhalbolReply extends BroadcastReceiver {
             }
             Notification without =
                     Notification.Builder.recoverBuilder(context, notice)
-                            .setActions()
                             .setOnlyAlertOnce(true)
                             .build();
+            // Not with setActions(): the builder keeps the old buttons when the new list is empty.
+            without.actions = null;
             notices.notify(shown.getTag(), shown.getId(), without);
         }
     }
