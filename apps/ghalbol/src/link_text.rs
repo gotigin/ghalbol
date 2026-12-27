@@ -11,13 +11,15 @@ use makepad_widgets::*;
 script_mod! {
     use mod.prelude.widgets.*
 
+    let look = mod.look
+
     mod.widgets.LinkTextBase = #(LinkText::register_widget(vm))
 
     mod.widgets.LinkText = set_type_default() do mod.widgets.LinkTextBase{
         width: Fit
         height: Fit
         flow: Right{wrap: true}
-        link_color: #0B5CB8
+        link_color: look.link
         // As the theme's Label.
         draw_text +: {
             ink_centered: true

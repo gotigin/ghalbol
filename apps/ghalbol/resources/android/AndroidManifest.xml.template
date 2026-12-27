@@ -41,7 +41,7 @@
         android:largeHeap="true">
         <activity
             android:name=".{class_name}"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustNothing"
@@ -68,7 +68,7 @@
         <!-- The only page that shows over the lock screen: a call's name and buttons, no chats. -->
         <activity
             android:name="dev.makepad.android.GhalbolCallActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleInstance"
