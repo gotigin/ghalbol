@@ -313,3 +313,9 @@ fn a_language_is_found_by_both_names_and_its_code() {
     assert!(codes("de").contains(&"de"));
     assert!(codes("no such language").is_empty());
 }
+
+#[test]
+fn a_computer_without_a_camera_is_not_a_missing_file() {
+    let said = "Could not open device 0: V4L2 Error: No such file or directory (os error 2)";
+    assert_eq!(error_kind(said).key(), "err_camera");
+}

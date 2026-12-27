@@ -732,7 +732,7 @@ pub fn error_kind(msg: &str) -> ErrorKind {
     use ErrorKind::*;
     let m = msg.to_lowercase();
     const RULES: &[(&[&str], ErrorKind)] = &[
-        (&["camera", "capture request", "preview"], Camera),
+        (&["camera", "capture request", "preview", "could not open device"], Camera),
         (&["h264", "mediacodec", "openh264", "video", "keyframe", "sps/pps"], Video),
         (&["voice", "recording", "duration_ms", "opus blob", "audio_b64"], VoiceNote),
         (
