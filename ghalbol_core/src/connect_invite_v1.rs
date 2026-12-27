@@ -420,6 +420,16 @@ pub fn verify_ghalbol_connect_invite_value(v: &Value) -> Result<(), String> {
     }
 }
 
+/// The invitation in a Google Play link (`&referrer=`), put there by the invitation page of the
+/// website. Some versions of Play hand it over still encoded.
+#[cfg(any(test, target_os = "android"))]
+pub(crate) fn invite_from_referrer(referrer: &str) -> Option<String> {
+    let referrer = referrer.trim();
+    [referrer.to_string(), percent_decode_query_component(referrer)]
+        .into_iter()
+        .find(|link| parse_connect_invite_uri(link).is_ok())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -628,5 +638,18 @@ mod tests {
             elapsed < std::time::Duration::from_secs(1),
             "200× invite URI parse took {elapsed:?} (budget 1s)"
         );
+    }
+
+    #[test]
+    fn invitation_from_a_play_link() {
+        let (_ks, id) = create_keystore_v1("pw", None).unwrap();
+        let link = format!("https://ghalbol.com/connect/{}?alias=Asha%20%26%20Ravi", id.public_key_hex());
+        let encoded = percent_encode_query_component(&link);
+        for referrer in [link.as_str(), encoded.as_str()] {
+            assert_eq!(invite_from_referrer(referrer).as_deref(), Some(link.as_str()));
+        }
+        for other in ["", "utm_source=google-play&utm_medium=organic", "https://example.com/connect/x"] {
+            assert_eq!(invite_from_referrer(other), None);
+        }
     }
 }

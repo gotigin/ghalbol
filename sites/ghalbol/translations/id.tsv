@@ -51,6 +51,7 @@ linux_lead	Bundel produksi x86_64. Ekstrak arsip, lalu jalankan ./install.sh (pe
 linux_download	Unduh bundel Linux
 invite_kicker	Undangan
 invite_h1	Gabung di GhalBol
+invite_plain	Pasang tanpa memperlihatkan undangan ini kepada Google Play
 invite_come_back	Kembali ke halaman ini dan buka undangannya.
 invite_again	Kembali ke obrolan dan ketuk undangannya lagi, atau salin tautannya lalu tempel di GhalBol pada “Gabung”.
 invite_not_here	GhalBol belum berjalan di perangkat ini. Buka undangan ini di ponsel Android atau komputer Linux.

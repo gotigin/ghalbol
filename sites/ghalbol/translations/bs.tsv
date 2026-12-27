@@ -51,6 +51,7 @@ linux_lead	Proizvodni paket x86_64. Raspakujte arhivu, zatim pokrenite ./install
 linux_download	Preuzmite Linux paket
 invite_kicker	Pozivnica
 invite_h1	Pridružite se na GhalBol
+invite_plain	Instaliraj bez prikazivanja ove pozivnice Google Playu
 invite_come_back	Vratite se na ovu stranicu i otvorite pozivnicu.
 invite_again	Vratite se u razgovor i ponovo dodirnite pozivnicu ili kopirajte vezu i nalijepite je u GhalBol pod “Pridruži se”.
 invite_not_here	GhalBol još ne radi na ovom uređaju. Otvorite ovu pozivnicu na Android telefonu ili Linux računaru.

@@ -51,6 +51,7 @@ linux_lead	x86_64-produksiebondel. Pak die argief uit en laat loop ./install.sh 
 linux_download	Laai die Linux-bondel af
 invite_kicker	Uitnodiging
 invite_h1	Sluit by GhalBol aan
+invite_plain	Installeer sonder om hierdie uitnodiging vir Google Play te wys
 invite_come_back	Kom terug na hierdie bladsy en maak die uitnodiging oop.
 invite_again	Gaan terug na die klets en tik weer op die uitnodiging, of kopieer die skakel en plak dit in GhalBol onder “Sluit aan”.
 invite_not_here	GhalBol werk nog nie op hierdie toestel nie. Maak hierdie uitnodiging op ’n Android-foon of ’n Linux-rekenaar oop.

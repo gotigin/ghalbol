@@ -605,6 +605,7 @@ impl App {
                     self.pending_invite = url;
                 }
             }
+            host::ask_install_invite(&self.namespace);
             // Before unlock: a copy opened in another app may be left from the last run.
             host::remove_opened_copies();
             // Started at login, the window can stay behind others: the first focus says it is not.

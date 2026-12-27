@@ -51,6 +51,7 @@ linux_lead	Berkas pengeluaran x86_64. Ekstrak arkib, kemudian jalankan ./install
 linux_download	Muat turun berkas Linux
 invite_kicker	Jemputan
 invite_h1	Sertai di GhalBol
+invite_plain	Pasang tanpa menunjukkan jemputan ini kepada Google Play
 invite_come_back	Kembali ke halaman ini dan buka jemputan.
 invite_again	Kembali ke sembang dan ketik jemputan sekali lagi, atau salin pautan dan tampal di GhalBol pada “Sertai”.
 invite_not_here	GhalBol belum berfungsi pada peranti ini. Buka jemputan ini pada telefon Android atau komputer Linux.

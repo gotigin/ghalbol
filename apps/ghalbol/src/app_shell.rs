@@ -1218,10 +1218,12 @@ impl App {
 
     /// Deep-link / argv invite waiting since before unlock.
     pub(crate) fn take_pending_invite_raw(&mut self) -> Option<String> {
+        // Taken in any case: a link opened since then replaces it.
+        let installed_from = host::take_install_invite();
         let raw = std::mem::take(&mut self.pending_invite);
         let raw = raw.trim();
         if raw.is_empty() {
-            return None;
+            return installed_from;
         }
         Some(raw.to_string())
     }

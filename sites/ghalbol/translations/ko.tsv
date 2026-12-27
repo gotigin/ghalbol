@@ -51,6 +51,7 @@ linux_lead	x86_64 제품 묶음. 압축을 푼 다음 ./install.sh(사용자별,
 linux_download	Linux 묶음 다운로드
 invite_kicker	초대
 invite_h1	GhalBol에 참여
+invite_plain	이 초대를 Google Play에 보이지 않고 설치
 invite_come_back	이 페이지로 돌아와 초대를 여세요.
 invite_again	채팅으로 돌아가 초대를 다시 누르거나, 링크를 복사해 GhalBol의 “참여”에 붙여 넣으세요.
 invite_not_here	GhalBol은 아직 이 기기에서 실행되지 않습니다. 이 초대를 Android 휴대전화나 Linux 컴퓨터에서 여세요.

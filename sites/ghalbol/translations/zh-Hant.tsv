@@ -51,6 +51,7 @@ linux_lead	x86_64 生產套件。解壓縮封存檔，然後執行 ./install.sh�
 linux_download	下載 Linux 套件
 invite_kicker	邀請
 invite_h1	在 GhalBol 上加入
+invite_plain	安裝，但不讓 Google Play 看到此邀請
 invite_come_back	安裝後回到此頁面，開啟邀請。
 invite_again	回到聊天，再次點按邀請；或複製連結，貼到 GhalBol 的「加入」中。
 invite_not_here	GhalBol 尚不支援此裝置。請在 Android 手機或 Linux 電腦上開啟此邀請。

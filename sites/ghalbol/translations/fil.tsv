@@ -51,6 +51,7 @@ linux_lead	Bundle ng produksyon na x86_64. I-extract ang archive, saka patakbuhi
 linux_download	I-download ang bundle ng Linux
 invite_kicker	Imbitasyon
 invite_h1	Sumali sa GhalBol
+invite_plain	I-install nang hindi ipinapakita ang imbitasyong ito sa Google Play
 invite_come_back	Bumalik sa pahinang ito at buksan ang imbitasyon.
 invite_again	Bumalik sa chat at i-tap muli ang imbitasyon, o kopyahin ang link at i-paste sa GhalBol sa ilalim ng “Sumali”.
 invite_not_here	Hindi pa gumagana ang GhalBol sa device na ito. Buksan ang imbitasyong ito sa isang Android phone o Linux computer.
