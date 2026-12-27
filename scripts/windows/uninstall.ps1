@@ -65,6 +65,14 @@ if ($command -and $command.Contains($exe)) {
     Remove-Item -Path $proto -Recurse -Force
 }
 
+# What the app writes for its notices (ghalbol_core/src/windows_notice.rs).
+$notices = "HKCU:\Software\Classes\AppUserModelId\$appId"
+$class = (Get-ItemProperty -Path $notices -ErrorAction SilentlyContinue).CustomActivator
+if ($class -match '^\{[0-9A-Fa-f-]{36}\}$') {
+    Remove-Item -LiteralPath "HKCU:\Software\Classes\CLSID\$class" -Recurse -Force -ErrorAction SilentlyContinue
+}
+Remove-Item -LiteralPath $notices -Recurse -Force -ErrorAction SilentlyContinue
+
 Set-Location $env:TEMP
 Remove-Item -LiteralPath $installDir -Recurse -Force
 Write-Host "$label uninstalled."

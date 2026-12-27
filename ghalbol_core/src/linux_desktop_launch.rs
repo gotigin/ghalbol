@@ -1,10 +1,7 @@
-//! What the app installs on a Linux desktop (login start, menu entry, icon), the notice that asks
-//! for the password, and the call tones.
+//! What the app installs on a Linux desktop: login start, menu entry, icon.
 
 use std::path::Path;
-use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::OnceLock;
-use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Freedesktop app ids are reverse-DNS tokens — reject anything that could confuse D-Bus / gtk-launch.
 fn app_id_is_safe(app_id: &str) -> bool {
@@ -73,14 +70,6 @@ fn skip_desktop_install() -> bool {
     skip_desktop_integration()
 }
 
-/// The name people know the app by.
-pub(crate) fn app_label() -> String {
-    std::env::var("GHALBOL_APP_LABEL")
-        .ok()
-        .filter(|l| !l.trim().is_empty())
-        .unwrap_or_else(|| "Ghal Bol".to_string())
-}
-
 const ICON: &[u8] = include_bytes!("../../apps/ghalbol/resources/icon_128.png");
 
 /// The app's icon as a file, for notices of a copy that is not installed. Empty if there is none.
@@ -131,7 +120,7 @@ pub fn install_user_autostart() {
     if !app_id_is_safe(&app_id) {
         return;
     }
-    let label = app_label();
+    let label = crate::desktop_notice::app_label();
     let packaged = has_its_own_menu_entry(&exe);
     // Install a Freedesktop icon so the dock / app menu show Ghal Bol, not a generic glyph.
     let icon_dir = std::path::PathBuf::from(format!(
@@ -171,99 +160,6 @@ pub fn install_user_autostart() {
     }
 }
 
-/// At most one unlock banner every 5 minutes (session start + locked inbound both call this).
-const UNLOCK_NOTIFY_COOLDOWN_MS: u64 = 5 * 60 * 1000;
-const UNLOCK_SLOT: &str = "unlock";
-
-fn unlock_notify_last_ms() -> &'static AtomicU64 {
-    static LAST: OnceLock<AtomicU64> = OnceLock::new();
-    LAST.get_or_init(|| AtomicU64::new(0))
-}
-
-fn now_ms() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis() as u64)
-        .unwrap_or(0)
-}
-
-pub fn notify_unlock_needed() {
-    if skip_desktop_install() {
-        return;
-    }
-    let now = now_ms();
-    let last = unlock_notify_last_ms().load(Ordering::Relaxed);
-    if now.saturating_sub(last) < UNLOCK_NOTIFY_COOLDOWN_MS {
-        return;
-    }
-    unlock_notify_last_ms().store(now, Ordering::Relaxed);
-    crate::linux_notice::show(
-        UNLOCK_SLOT.into(),
-        crate::linux_notice::Notice {
-            title: app_label(),
-            body: crate::i18n::tc("notify_unlock_to_receive"),
-            urgent: false,
-            counted: false,
-            sound: None,
-            category: "im",
-            click: crate::linux_notice::Click::Unlock,
-            reply: None,
-        },
-    );
-}
-
-pub(crate) fn close_unlock_notice() {
-    crate::linux_notice::close(UNLOCK_SLOT);
-}
-
-/// Short tone so an incoming call is audible while the window is open.
-pub fn play_incoming_ring() {
-    play_tone("ghalbol-ring.wav", 880.0);
-}
-
-/// Short tone while an outgoing call is still connecting.
-pub fn play_ringback() {
-    play_tone("ghalbol-ringback.wav", 440.0);
-}
-
-fn play_tone(file_name: &str, hz: f32) {
-    let bytes = ring_tone(hz);
-    let path = std::env::temp_dir().join(file_name);
-    std::thread::spawn(move || {
-        if std::fs::write(&path, bytes).is_ok() {
-            let _ = std::process::Command::new("paplay").arg(&path).status();
-        }
-    });
-}
-
-fn ring_tone(hz: f32) -> Vec<u8> {
-    let rate = 16000u32;
-    let samples = rate / 2;
-    let mut pcm = Vec::with_capacity(samples as usize * 2);
-    for i in 0..samples {
-        let t = i as f32 / rate as f32;
-        let env = if i < 400 { i as f32 / 400.0 } else { 1.0 };
-        let s = (t * hz * std::f32::consts::TAU).sin() * env * 0.25;
-        pcm.extend_from_slice(&((s * i16::MAX as f32) as i16).to_le_bytes());
-    }
-    let data_len = pcm.len() as u32;
-    let mut wav = Vec::with_capacity(44 + pcm.len());
-    wav.extend_from_slice(b"RIFF");
-    wav.extend_from_slice(&(36 + data_len).to_le_bytes());
-    wav.extend_from_slice(b"WAVEfmt ");
-    wav.extend_from_slice(&16u32.to_le_bytes());
-    wav.extend_from_slice(&1u16.to_le_bytes());
-    wav.extend_from_slice(&1u16.to_le_bytes());
-    wav.extend_from_slice(&rate.to_le_bytes());
-    wav.extend_from_slice(&(rate * 2).to_le_bytes());
-    wav.extend_from_slice(&2u16.to_le_bytes());
-    wav.extend_from_slice(&16u16.to_le_bytes());
-    wav.extend_from_slice(b"data");
-    wav.extend_from_slice(&data_len.to_le_bytes());
-    wav.extend_from_slice(&pcm);
-    wav
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -290,14 +186,6 @@ mod tests {
     fn only_a_system_package_has_its_own_menu_entry() {
         assert!(has_its_own_menu_entry(Path::new("/usr/lib/ghalbol/ghalbol-app")));
         assert!(!has_its_own_menu_entry(Path::new("/home/a/.local/lib/ghalbol/ghalbol-app")));
-    }
-
-    #[test]
-    fn ring_wav_is_a_pcm_file() {
-        let wav = ring_tone(880.0);
-        assert!(wav.starts_with(b"RIFF"));
-        assert!(wav.windows(4).any(|w| w == b"WAVE"));
-        assert!(wav.len() > 44);
     }
 
     #[test]

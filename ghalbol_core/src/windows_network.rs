@@ -229,6 +229,8 @@ mod tests {
             }),
             index: None,
             oper_status: if_addrs::IfOperStatus::Up,
+            #[cfg(windows)]
+            adapter_name: String::new(),
         };
         assert!(!windows_wifi_link_up(
             &[stale_wifi],

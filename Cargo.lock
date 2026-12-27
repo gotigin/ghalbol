@@ -1953,6 +1953,7 @@ dependencies = [
  "tracing-subscriber",
  "webpki-roots 0.26.11",
  "windows 0.62.2 (registry+https://github.com/rust-lang/crates.io-index)",
+ "windows-core 0.62.2 (registry+https://github.com/rust-lang/crates.io-index)",
  "x25519-dalek",
  "zbus",
  "zeroize",

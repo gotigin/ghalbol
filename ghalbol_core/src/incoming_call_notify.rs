@@ -1,8 +1,8 @@
 //! The notice of an incoming call: one per call, gone when it is answered, declined or over.
 
-#[cfg(target_os = "linux")]
-mod linux {
-    use crate::linux_notice::{self, Click, Notice};
+#[cfg(any(target_os = "linux", target_os = "windows"))]
+mod desktop {
+    use crate::desktop_notice::{self, Click, Kind, Notice};
     use std::sync::Mutex;
 
     const SLOT: &str = "call";
@@ -25,15 +25,12 @@ mod linux {
             return;
         }
         let name = crate::host::peer_display_name(peer_public_key_hex);
-        linux_notice::show(
+        desktop_notice::show(
             SLOT.into(),
             Notice {
+                kind: Kind::Call,
                 title: crate::i18n::tc("notify_incoming_call"),
                 body: crate::i18n::tfc("notify_calling_tap_desktop", &[("name", &name)]),
-                urgent: true,
-                counted: false,
-                sound: Some("phone-incoming-call"),
-                category: "call.incoming",
                 click: Click::Call,
                 reply: None,
             },
@@ -43,19 +40,19 @@ mod linux {
     pub fn dismiss() {
         let mut active = ACTIVE.lock().unwrap_or_else(|e| e.into_inner());
         if active.take().is_some() {
-            linux_notice::close(SLOT);
+            desktop_notice::close(SLOT);
         }
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 pub fn show_incoming_call(peer_public_key_hex: &str, call_id: &str) {
-    linux::show(peer_public_key_hex, call_id);
+    desktop::show(peer_public_key_hex, call_id);
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 pub fn dismiss_incoming_call() {
-    linux::dismiss();
+    desktop::dismiss();
 }
 
 #[cfg(target_os = "android")]
@@ -68,15 +65,15 @@ pub fn dismiss_incoming_call() {
     crate::incoming_call_android::dismiss();
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "android")))]
+#[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
 pub fn show_incoming_call(_peer_public_key_hex: &str, _call_id: &str) {}
 
-#[cfg(not(any(target_os = "linux", target_os = "android")))]
+#[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
 pub fn dismiss_incoming_call() {}
 
-#[cfg(all(test, target_os = "linux"))]
+#[cfg(all(test, any(target_os = "linux", target_os = "windows")))]
 mod tests {
-    use super::linux::is_new;
+    use super::desktop::is_new;
 
     #[test]
     fn a_call_has_one_notice() {

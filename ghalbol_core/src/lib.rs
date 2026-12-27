@@ -113,6 +113,12 @@ mod linux_desktop_launch;
 mod linux_notice;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 mod one_copy;
+#[cfg(any(target_os = "linux", target_os = "windows"))]
+mod call_tones;
+#[cfg(any(target_os = "linux", target_os = "windows"))]
+mod desktop_notice;
+#[cfg(target_os = "windows")]
+mod windows_notice;
 #[cfg(target_os = "windows")]
 mod windows_window;
 #[cfg(not(target_arch = "wasm32"))]

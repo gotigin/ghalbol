@@ -54,6 +54,16 @@ function PromptDeleteLocalData() {
                 deleteRegTree(shell, "HKCU\\Software\\Classes\\ghalbol");
             }
         } catch (eProto) {}
+        // What the app writes for its notices (ghalbol_core/src/windows_notice.rs).
+        try {
+            var notices = "HKCU\\Software\\Classes\\AppUserModelId\\__APP_ID__\\";
+            var notice = shell.RegRead(notices + "CustomActivator");
+            shell.RegDelete(notices);
+            if (/^\{[0-9A-Fa-f-]{36}\}$/.test(notice)) {
+                shell.RegDelete("HKCU\\Software\\Classes\\CLSID\\" + notice + "\\LocalServer32\\");
+                shell.RegDelete("HKCU\\Software\\Classes\\CLSID\\" + notice + "\\");
+            }
+        } catch (eNotice) {}
 
         var dataRoot =
             shell.ExpandEnvironmentStrings("%LOCALAPPDATA%") + "\\com.ghalbol\\data";

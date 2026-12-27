@@ -7,7 +7,7 @@ static CALL: AtomicBool = AtomicBool::new(false);
 static UNLOCK: AtomicBool = AtomicBool::new(false);
 static RAISE: Mutex<Option<String>> = Mutex::new(None);
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 pub(crate) fn call_tapped() {
     CALL.store(true, Ordering::Release);
 }
@@ -16,7 +16,7 @@ pub(crate) fn take_incoming_call_wake() -> bool {
     CALL.swap(false, Ordering::AcqRel)
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 pub(crate) fn unlock_tapped() {
     UNLOCK.store(true, Ordering::Release);
 }

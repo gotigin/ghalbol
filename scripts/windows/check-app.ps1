@@ -1,0 +1,86 @@
+<#
+.SYNOPSIS
+  Start the Ghal Bol Store package on a test machine and look at what it does.
+
+.DESCRIPTION
+  Installs the unpacked .msix (developer mode, so no signature), starts the app three times (from
+  the menu twice, once by an invitation link) and checks that one copy runs. Then puts a made-up
+  account file in its place and checks that the start asks for the password with a notice.
+
+  Only for a machine that has no Ghal Bol account: .github/workflows/packages.yml runs it.
+  Keep this file ASCII: Windows PowerShell 5.1 reads BOM-less scripts as ANSI.
+#>
+param(
+  [Parameter(Mandatory)][string]$Package,
+  [Parameter(Mandatory)][string]$PictureDir
+)
+$ErrorActionPreference = 'Stop'
+$data = Join-Path $env:LOCALAPPDATA 'com.ghalbol\data'
+$account = Join-Path $data 'keystore_v1.json'
+if (Test-Path $account) { throw "There is a Ghal Bol account on this computer: $account" }
+New-Item -ItemType Directory -Force -Path $PictureDir | Out-Null
+
+function Save-Screen([string]$Name) {
+  Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+  $area = [Windows.Forms.SystemInformation]::VirtualScreen
+  $picture = New-Object Drawing.Bitmap $area.Width, $area.Height
+  $pen = [Drawing.Graphics]::FromImage($picture)
+  try { $pen.CopyFromScreen($area.Location, [Drawing.Point]::Empty, $area.Size) } catch { Write-Host "no picture: $_" }
+  $picture.Save((Join-Path $PictureDir "$Name.png"))
+}
+function Get-Copies { @(Get-Process -Name 'ghalbol-app' -ErrorAction SilentlyContinue) }
+function Assert-OneCopy([string]$After) {
+  Start-Sleep -Seconds 12
+  $copies = Get-Copies
+  Write-Host "after ${After}: $($copies.Count) running, id $($copies.Id -join ', ')"
+  Save-Screen $After.Replace(' ', '-')
+  if ($copies.Count -ne 1) { throw "expected one running copy after $After" }
+  return $copies[0].Id
+}
+
+$unlock = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock'
+New-Item -Path $unlock -Force | Out-Null
+Set-ItemProperty -Path $unlock -Name AllowDevelopmentWithoutDevLicense -Value 1 -Type DWord
+
+$layout = Join-Path $env:TEMP 'ghalbol-layout'
+Remove-Item $layout -Recurse -Force -ErrorAction SilentlyContinue
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path $Package).Path, $layout)
+$manifest = Join-Path $layout 'AppxManifest.xml'
+$name = ([xml](Get-Content $manifest)).Package.Identity.Name
+Get-AppxPackage -Name $name | Remove-AppxPackage
+Add-AppxPackage -Register $manifest
+$app = "$((Get-AppxPackage -Name $name).PackageFamilyName)!App"
+Write-Host "installed: $app"
+
+try {
+  Start-Process "shell:AppsFolder\$app"
+  $first = Assert-OneCopy 'the first start'
+  Start-Process "shell:AppsFolder\$app"
+  if ((Assert-OneCopy 'the second start') -ne $first) { throw 'the first copy did not stay' }
+  Start-Process 'ghalbol://connect/test'
+  if ((Assert-OneCopy 'an invitation link') -ne $first) { throw 'the first copy did not stay' }
+
+  # Closed and started again at once: the new copy waits for the old one.
+  (Get-Process -Id $first).CloseMainWindow() | Out-Null
+  New-Item -ItemType Directory -Force -Path $data | Out-Null
+  Set-Content -Path $account -Value '{}'
+  Start-Process "shell:AppsFolder\$app"
+  if ((Assert-OneCopy 'closing and starting') -eq $first) { throw 'the first copy did not close' }
+
+  # The notice that asks for the password.
+  $look = {
+    param($app)
+    [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
+    foreach ($toast in [Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory($app)) { $toast.Content.GetXml() }
+  }
+  # Windows PowerShell: the newer one cannot name these types.
+  $notices = @(powershell.exe -NoProfile -Command $look -args $app)
+  Write-Host "notices: $notices"
+  if (-not ($notices -match '<toast ')) { throw 'no notice asks for the password' }
+} finally {
+  Get-Copies | Stop-Process -Force
+  Remove-Item $account -ErrorAction SilentlyContinue
+  Get-AppxPackage -Name $name | Remove-AppxPackage
+}
+Write-Host 'OK'

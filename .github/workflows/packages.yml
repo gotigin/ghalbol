@@ -20,6 +20,8 @@ on:
       - "scripts/windows/**"
       - "apps/ghalbol/scripts/msix.sh"
       - "ghalbol_core/src/linux_desktop_launch.rs"
+      - "ghalbol_core/src/one_copy.rs"
+      - "ghalbol_core/src/*_notice.rs"
 
 concurrency:
   group: packages-${{ github.ref }}
@@ -152,6 +154,16 @@ jobs:
           name: windows
           path: dist/ghalbol-windows-x64.msix
           if-no-files-found: error
+      # Tests of the Windows parts, run on Windows below.
+      - name: Build tests
+        run: |
+          program="$(cargo test -p ghalbol_core --lib --no-run --target x86_64-pc-windows-gnu --message-format=json | jq -r 'select(.profile.test == true and .executable != null) | .executable' | tail -1)"
+          mv "$program" dist/ghalbol-tests.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-tests
+          path: dist/ghalbol-tests.exe
+          if-no-files-found: error
 
   try-windows:
     name: Install on Windows
@@ -162,6 +174,19 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           name: windows
+      - uses: actions/download-artifact@v5
+        with:
+          name: windows-tests
+      - name: One copy, notices and call tones
+        shell: pwsh
+        run: |
+          ./ghalbol-tests.exe one_copy notice call_tones call_notify message_notify windows_network
+          if ($LASTEXITCODE) { exit 1 }
+          ./ghalbol-tests.exe --ignored --nocapture windows_shows_replaces
+          if ($LASTEXITCODE) { exit 1 }
+      - name: The app itself
+        shell: pwsh
+        run: ./scripts/windows/check-app.ps1 -Package ghalbol-windows-x64.msix -PictureDir "$env:RUNNER_TEMP\wack"
       - name: Microsoft's own check (App Certification Kit)
         shell: pwsh
         run: ./scripts/windows/run-wack.ps1 -Package ghalbol-windows-x64.msix -ReportDir "$env:RUNNER_TEMP\wack"
@@ -169,7 +194,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows-check
-          path: ${{ runner.temp }}/wack/*.xml
+          path: ${{ runner.temp }}/wack
 
   draft-release:
     name: Draft release

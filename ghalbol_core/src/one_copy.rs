@@ -106,6 +106,8 @@ fn taken_over(handover: Handover) -> bool {
     if CLOSING.load(Ordering::Acquire) {
         return false;
     }
+    let what = if handover.link.is_empty() { "the window" } else { "an invitation" };
+    crate::flow_log::info("start", format!("started again, for {what}"));
     if !handover.link.is_empty() {
         *LINK.lock().unwrap_or_else(|e| e.into_inner()) = Some(handover.link);
     }
