@@ -394,6 +394,13 @@ pub fn session_unlocked() -> bool {
     session_runtime::session_unlocked()
 }
 
+/// The account that is already open when a window starts. Android can close the window and keep
+/// the app running: calls and messages go on, and the new window belongs to them.
+pub fn running_session(app_namespace: &str) -> Option<UnlockedSession> {
+    let (public_key_hex, identity_wire) = session_runtime::unlocked_keys()?;
+    Some(UnlockedSession { app_namespace: app_namespace.to_string(), public_key_hex, identity_wire })
+}
+
 pub fn unlock_with_options(
     app_namespace: &str,
     password: &str,

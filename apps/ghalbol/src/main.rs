@@ -44,6 +44,7 @@ use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
 use app_voice_note::VoiceNotes;
 use app_live::LiveChat;
+use app_shell::asks_for_password;
 use hub_history::*;
 use env_load::*;
 
@@ -226,6 +227,9 @@ pub struct App {
     /// "Show only this chat": only the open chat can be read until the password is given.
     #[rust]
     only_chat: bool,
+    /// This window joined an account that was open already, and nobody has unlocked it here yet.
+    #[rust]
+    joined_running: bool,
     /// A new account: the choice of copies must be answered once.
     #[rust]
     must_choose_copies: bool,
@@ -465,6 +469,7 @@ impl AppMain for App {
         });
         self.on_event(cx, event);
         self.hold_lock(cx);
+        host::set_app_locked(asks_for_password(self.session.is_some(), self.ui_locked));
         self.keep_talking(cx);
     }
 }
@@ -532,8 +537,10 @@ impl App {
             start_ui_poll();
             host::on_call_picture(signal_picture);
             host::on_live_change(signal_live);
+            self.join_running_session();
             self.push_identity_copy(cx);
             self.apply_language(cx);
+            self.refresh_call_line(cx);
         }
         match event {
             Event::Shutdown | Event::QuitRequested(_) => {
@@ -541,6 +548,8 @@ impl App {
                 let _ = host::end_call();
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
+                    // The app can go on without a window.
+                    self.session = None;
                     host::close_notices();
                 }
             }

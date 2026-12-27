@@ -1,5 +1,7 @@
 //! Voice/video calls, speaker, mic, and call chrome helpers.
 
+use std::sync::atomic::{AtomicBool, Ordering};
+
 use serde_json::{Value, json};
 
 use crate::call_state;
@@ -76,16 +78,53 @@ pub fn accept_incoming_call() -> Result<(), String> {
     }
     let _ = start_call_media();
     if video {
-        // Answering a video call turns our camera on, as dialing one does.
-        let cfg = json!({
-            "action": "start",
-            "call_id": call_id,
-            "recipient_public_key_hex": peer,
-            "camera_enabled": true,
-        });
-        let _ = p2p_runtime::p2p_call_video(&cfg);
+        let _ = p2p_runtime::p2p_call_video(&answer_with_video(&call_id, &peer));
     }
     Ok(())
+}
+
+/// True until a window says that the app is open, and again whenever it is locked or has no window.
+static APP_LOCKED: AtomicBool = AtomicBool::new(true);
+
+/// The window says whether it asks for the password. Locking turns the camera of a call off; the
+/// person turns it on again on the call screen.
+pub fn set_app_locked(locked: bool) {
+    if APP_LOCKED.load(Ordering::SeqCst) == locked {
+        return;
+    }
+    // Not between the two halves of an answer: its camera would come on after this.
+    let _answering = accept_incoming_once().lock().unwrap_or_else(|e| e.into_inner());
+    APP_LOCKED.store(locked, Ordering::SeqCst);
+    if locked {
+        turn_call_camera_off();
+    }
+}
+
+/// Off, whatever the call was doing with it. Nothing happens without a video call.
+pub fn turn_call_camera_off() {
+    if let Some(cfg) = camera_off_command() {
+        let _ = p2p_runtime::p2p_call_video(&cfg);
+    }
+}
+
+fn camera_off_command() -> Option<Value> {
+    let (call_id, peer) = current_call().ok()?;
+    // Without a record yet the answer is still on its way, and the camera may follow it.
+    let voice_only = crate::p2p::call_active::snapshot().is_some_and(|s| {
+        s.call_id == call_id && !s.camera_on && !s.video_active && !call_state::peer_call_video_enabled(&peer)
+    });
+    (!voice_only).then(|| json!({ "action": "set_camera_enabled", "call_id": call_id, "enabled": false }))
+}
+
+/// Answering a video call turns our camera on, as dialing one does. In a locked app it stays off
+/// until the person turns it on.
+fn answer_with_video(call_id: &str, peer: &str) -> Value {
+    json!({
+        "action": "start",
+        "call_id": call_id,
+        "recipient_public_key_hex": peer,
+        "camera_enabled": !APP_LOCKED.load(Ordering::SeqCst),
+    })
 }
 
 pub fn start_video_call(peer_public_key_hex: &str) -> Result<String, String> {
@@ -508,6 +547,62 @@ fn resolve_end_call_target() -> Option<(String, String)> {
         return Some((call_id, peer));
     }
     active_call().lock().ok().and_then(|g| g.clone())
+}
+
+#[cfg(test)]
+mod locked_app_tests {
+    use super::*;
+    use crate::call_sig_v1::CallSigKind;
+
+    const PK: &str = "03d5b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+
+    fn hold(call_id: &str) {
+        call_state::clear_all_calls();
+        crate::p2p::call_active::clear();
+        *active_call().lock().unwrap() = Some((call_id.into(), PK.into()));
+    }
+
+    fn let_go() {
+        call_state::clear_all_calls();
+        crate::p2p::call_active::clear();
+        *active_call().lock().unwrap() = None;
+        set_app_locked(true);
+    }
+
+    #[test]
+    fn an_answer_in_a_locked_app_leaves_the_camera_off() {
+        let _lock = call_state::lock_call_state_tests();
+        set_app_locked(false);
+        assert_eq!(answer_with_video("c", PK)["camera_enabled"], true);
+        set_app_locked(true);
+        assert_eq!(answer_with_video("c", PK)["camera_enabled"], false);
+    }
+
+    #[test]
+    fn locking_reaches_the_camera_of_every_video_call() {
+        let _lock = call_state::lock_call_state_tests();
+        let off = || camera_off_command().is_some_and(|c| c["call_id"] == "v" && c["enabled"] == false);
+        hold("v");
+        assert!(off(), "answered a moment ago, nothing has started yet");
+        crate::p2p::call_active::on_voice_start("v", PK);
+        crate::p2p::call_active::on_video_start("v", PK, true);
+        assert!(off(), "the camera is on");
+        hold("v");
+        crate::p2p::call_active::on_voice_start("v", PK);
+        call_state::apply_inbound_ex(PK, "v", CallSigKind::Invite, true).unwrap();
+        assert!(off(), "the sound has started and the camera has not");
+        let_go();
+    }
+
+    #[test]
+    fn locking_says_nothing_about_a_camera_in_a_voice_call() {
+        let _lock = call_state::lock_call_state_tests();
+        hold("a");
+        crate::p2p::call_active::on_voice_start("a", PK);
+        assert!(camera_off_command().is_none());
+        let_go();
+        assert!(camera_off_command().is_none(), "no call");
+    }
 }
 
 #[cfg(test)]

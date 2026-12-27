@@ -9,6 +9,7 @@ use makepad_widgets::*;
 use crate::App;
 use crate::call_button::CallButtonWidgetRefExt;
 use crate::call_stage::{CallStage, CallStageAction, Side};
+use crate::app_shell::asks_for_password;
 use crate::chat_helpers::*;
 use crate::i18n;
 
@@ -104,7 +105,7 @@ impl App {
 
     /// The screen under the call.
     fn base_screen(&self) -> &'static str {
-        if self.session.is_none() || self.ui_locked {
+        if asks_for_password(self.session.is_some(), self.ui_locked) {
             "identity"
         } else if self.page.is_empty() {
             "hub"

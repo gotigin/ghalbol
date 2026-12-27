@@ -76,6 +76,9 @@
         let session = unlock_with_options(ns, "correct horse", Some("secp256k1"), None).unwrap();
         assert!(keystore_exists(ns));
         assert!(session_unlocked());
+        let joined = running_session(ns).unwrap();
+        assert_eq!(joined.public_key_hex, session.public_key_hex);
+        assert_eq!(joined.identity_wire, session.identity_wire);
         assert!(session.public_key_hex.len() >= 64);
 
         let revealed = reveal_secret(ns, "correct horse").unwrap();
@@ -122,6 +125,7 @@
         delete_identity(ns, "new horse").unwrap();
         assert!(!keystore_exists(ns));
         assert!(!session_unlocked());
+        assert!(running_session(ns).is_none());
     }
 
     const PEER: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";

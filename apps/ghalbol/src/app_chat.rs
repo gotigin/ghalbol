@@ -1416,7 +1416,7 @@ impl App {
             return;
         }
         // Notification tap while Lock hid the hub — show the unlock face again.
-        if wake_unlock && self.ui_locked {
+        if wake_unlock && self.ui_locked && !self.call_covers_app() {
             script_eval!(cx, {
                 mod.state.screen = "identity"
                 ui.identity_copy.render()
