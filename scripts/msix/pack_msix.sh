@@ -145,8 +145,9 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap uap10 rescap">
+  IgnorableNamespaces="uap uap10 desktop rescap">
   <Identity Name="${N_ESC}" Publisher="${P_ESC}" Version="${VER}" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>${D_ESC}</DisplayName>
@@ -189,6 +190,13 @@ cat >"$STAGE/AppxManifest.xml" <<EOF
             <uap:DisplayName>Ghal Bol invite</uap:DisplayName>
           </uap:Protocol>
         </uap:Extension>
+        <!-- Starts at sign-in, like the MSI, so that messages and calls arrive. Windows Settings
+             > Apps > Startup turns it off. -->
+        <desktop:Extension Category="windows.startupTask"
+          Executable="${E_ESC}"
+          EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="GhalbolStartup" Enabled="true" DisplayName="${D_ESC}" />
+        </desktop:Extension>
       </Extensions>
     </Application>
   </Applications>

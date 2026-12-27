@@ -105,6 +105,12 @@ fn window_class() -> String {
     name.to_string_lossy().into_owned()
 }
 
+/// A .deb, .rpm or Arch package brings the menu entry and the icon itself, and takes them away again.
+/// Entries in the home folder would stay behind, and hide those of the package.
+fn has_its_own_menu_entry(exe: &Path) -> bool {
+    exe.starts_with("/usr/lib/ghalbol")
+}
+
 /// Login autostart and a menu entry for this binary. One process: the app itself.
 ///
 /// Release builds only: the app installs its compile-time profile into core at startup, and a
@@ -126,21 +132,24 @@ pub fn install_user_autostart() {
         return;
     }
     let label = app_label();
+    let packaged = has_its_own_menu_entry(&exe);
     // Install a Freedesktop icon so the dock / app menu show Ghal Bol, not a generic glyph.
     let icon_dir = std::path::PathBuf::from(format!(
         "{home}/.local/share/icons/hicolor/128x128/apps"
     ));
-    if std::fs::create_dir_all(&icon_dir).is_ok() {
+    if !packaged && std::fs::create_dir_all(&icon_dir).is_ok() {
         let icon_path = icon_dir.join(format!("{app_id}.png"));
         let _ = std::fs::write(&icon_path, ICON);
     }
     // Quote Exec so paths with spaces (or desktop reserved chars) stay one argv token.
     let exe_q = desktop_exec_quoted(&exe);
+    // Without the program, a package that was removed, nothing starts and nothing complains.
+    let exe_try = desktop_entry_escape(&exe.display().to_string());
     let label_safe = desktop_entry_escape(&label);
     // Ties the window to this entry: its name and icon in the dock and on notices.
     let class = desktop_entry_escape(&window_class());
     let autostart = format!(
-        "[Desktop Entry]\nType=Application\nName={label_safe}\nExec={exe_q}\nIcon={app_id}\nStartupNotify=true\nX-GNOME-Autostart-enabled=true\n",
+        "[Desktop Entry]\nType=Application\nName={label_safe}\nTryExec={exe_try}\nExec={exe_q}\nIcon={app_id}\nStartupNotify=true\nX-GNOME-Autostart-enabled=true\n",
     );
     let applications = format!(
         "[Desktop Entry]\nType=Application\nName={label_safe}\nExec={exe_q} %u\nIcon={app_id}\nStartupNotify=true\nStartupWMClass={class}\nMimeType=x-scheme-handler/ghalbol;\n",
@@ -150,7 +159,7 @@ pub fn install_user_autostart() {
     if std::fs::create_dir_all(&auto_dir).is_ok() {
         let _ = std::fs::write(auto_dir.join(format!("{app_id}.desktop")), autostart);
     }
-    if std::fs::create_dir_all(&apps_dir).is_ok() {
+    if !packaged && std::fs::create_dir_all(&apps_dir).is_ok() {
         let file = apps_dir.join(format!("{app_id}.desktop"));
         let _ = std::fs::write(&file, applications);
         let _ = std::process::Command::new("xdg-mime")
@@ -274,6 +283,12 @@ mod tests {
         let spaced = desktop_exec_quoted(Path::new("/opt/Ghal Bol/bin"));
         assert_eq!(spaced, "\"/opt/Ghal Bol/bin\"");
         assert_eq!(desktop_entry_escape("A\nB"), "A B");
+    }
+
+    #[test]
+    fn only_a_system_package_has_its_own_menu_entry() {
+        assert!(has_its_own_menu_entry(Path::new("/usr/lib/ghalbol/ghalbol-app")));
+        assert!(!has_its_own_menu_entry(Path::new("/home/a/.local/lib/ghalbol/ghalbol-app")));
     }
 
     #[test]

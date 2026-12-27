@@ -53,7 +53,7 @@ Outputs:
 | MSIX | `dist/Ghal Bol-<ver>.msix` |
 | Layout (MakeAppx fallback) | `dist/Ghal Bol-<ver>-msix-layout/` |
 
-The package is a classic Win32 app (`uap10:RuntimeBehavior="packagedClassicApp"`, `mediumIL`) with `runFullTrust`, network, webcam and microphone, and the `ghalbol://` protocol. Payload is `ghalbol-app.exe`, `ghalbol_app/resources`, `makepad_widgets/resources`, and optional Tor / WebTunnel sidecars when they were on the pack host.
+The package is a classic Win32 app (`uap10:RuntimeBehavior="packagedClassicApp"`, `mediumIL`) with `runFullTrust`, network, webcam and microphone, the `ghalbol://` protocol, and a start at sign-in that Windows Settings > Apps > Startup turns off. Payload is `ghalbol-app.exe`, `ghalbol_app/resources`, `makepad_widgets/resources`, and optional Tor / WebTunnel sidecars when they were on the pack host.
 
 The `.msix` may be **unsigned** for Partner Center — the Store re-signs after certification. Optional local sideload signing (Windows `signtool` + your own `.pfx`):
 
@@ -70,7 +70,12 @@ Linux static pre-check of the exe and MSIX (WACK-shaped):
 ./scripts/windows/wack-precheck.sh dist/windows/ghalbol-app.exe "dist/Ghal Bol-<ver>.msix"
 ```
 
-On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certification Kit.
+On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certification Kit. The workflow **Packages** (`.github/workflows/packages.yml`) builds the MSIX and runs both checks; the file and the report are at the bottom of the run's page.
+
+## Known gaps on Windows
+
+- **No notices.** `message_notify.rs` and `incoming_call_notify.rs` show them on Linux and Android only. A message or call that arrives while Ghal Bol is behind another window is easy to miss. Close this before the first Store release.
+- An invite link, or the menu entry, starts a second copy of the app when one is running already. Linux has this too.
 
 ## Upload
 

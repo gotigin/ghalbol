@@ -132,11 +132,12 @@ cargo check -p ghalbol_app --target x86_64-pc-windows-gnu # Windows (CI)
 ./apps/ghalbol/scripts/msi.sh         # per-user MSI → dist/Ghal Bol-<ver>.msi
 ./apps/ghalbol/scripts/msix.sh        # Store MSIX → dist/Ghal Bol-<ver>.msix
 ./scripts/package_linux_release.sh    # Linux tarball
+./scripts/package_linux_deb_rpm.sh    # .deb and .rpm from the same build → dist/
 ./scripts/package_arch.sh             # Arch Linux package (makepkg) → dist/
 ./scripts/build_android_app.sh        # Android (cargo-makepad; --release / --aab for Play)
 ```
 
-CI (`.github/workflows/ci.yml`) builds with `-D warnings` on Linux, Windows and Android — a warning anywhere fails it. `cargo check` of the app **bin** for Android always fails (`main` not found); use `scripts/check_android.sh`.
+CI (`.github/workflows/ci.yml`) builds with `-D warnings` on Linux, Windows and Android — a warning anywhere fails it. `packages.yml` builds, installs and starts the Linux packages and the Store MSIX when packaging files change. `cargo check` of the app **bin** for Android always fails (`main` not found); use `scripts/check_android.sh`.
 
 Per-app env: `apps/ghalbol/env/{development,production}.env`, baked by `apps/ghalbol/build.rs` into `$OUT_DIR/ghalbol.env` (`GHALBOL_ENV`, else the Cargo profile) and loaded once at startup by `load_env_once` in `main.rs` (process env → optional `env/.env.<profile>` → baked). **Dev = local, release = production:** `build.rs` fails the bake unless production has only `https` / `wss` URLs on `*.ghalbol.com` (no `GHALBOL_COORD_DIAL` / `GHALBOL_DELIVERY_URL_LOCAL` / `GHALBOL_COORD_INSECURE_TLS` / `GHALBOL_COORD_URL` / `GHALBOL_COORD_BASE`) and development only `http` / `ws` on loopback / RFC 1918 (`GHALBOL_DEV_HOST` swaps 127.0.0.1 at build time). `load_env_once` hands the compile-time profile to core (`host::install_build_profile`); core (`endpoint_policy.rs`, `endpoint_guard.rs`) then ignores endpoint overrides in release builds and refuses policy-breaking coord / delivery / bridge URLs in both. Never point a dev build at production or a release build at a local server — see `env/README.md`. `GHALBOL_APP_ID` picks the data namespace (`host::default_app_namespace`). Keep `build = "build.rs"` inside `[package]` of `apps/ghalbol/Cargo.toml` — cargo-makepad's Android wrapper needs it. Scripts export the env via `scripts/load-ghalbol-env.sh`.
 
