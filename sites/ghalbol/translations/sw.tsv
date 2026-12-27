@@ -51,18 +51,15 @@ linux_lead	Fungu la uzalishaji la x86_64. Fungua kumbukumbu, kisha endesha ./ins
 linux_download	Pakua fungu la Linux
 invite_kicker	Mwaliko
 invite_h1	Jiunge kwenye GhalBol
-invite_embedded_title	Imefunguliwa ndani ya programu nyingine (k.m. WhatsApp)
-invite_embedded_body	Kivinjari hiki cha ndani hakiwezi kufungua GhalBol. Gusa menyu na ufungue ukurasa huu kwenye Chrome, au nakili kiungo cha programu na ukibandike kwenye GhalBol → Jiunge.
-invite_hint	Gusa Fungua kwenye GhalBol hapa chini. Ikiwa hakuna kinachotokea, nakili kiungo cha programu na ukibandike kwenye GhalBol (Jiunge).
+invite_come_back	Rudi kwenye ukurasa huu na ufungue mwaliko.
+invite_again	Rudi kwenye gumzo na uguse mwaliko tena, au nakili kiungo na ukibandike katika GhalBol chini ya “Jiunge”.
+invite_not_here	GhalBol bado haifanyi kazi kwenye kifaa hiki. Fungua mwaliko huu kwenye simu ya Android au kompyuta ya Linux.
 invite_open	Fungua kwenye GhalBol
 copy_web	Nakili kiungo cha wavuti
-copy_app	Nakili kiungo cha programu
 invite_install	Sakinisha programu
-invite_bad	Tumia kiungo kama https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} imenakiliwa
 copy_prompt	Nakili {label} hii
 label_web	Kiungo cha wavuti
-label_app	Kiungo cha programu
 notfound_title	Ukurasa haujapatikana — GhalBol
 notfound_h1	Ukurasa haujapatikana
 notfound_body	Hakuna kitu kwenye anwani hii. Kiungo cha mwaliko kinaonekana hivi: ghalbol.com/connect/… — angalia kimenakiliwa kizima.

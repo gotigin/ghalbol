@@ -51,18 +51,15 @@ linux_lead	x86_64 gamybos paketas. Išpakuokite archyvą ir paleiskite ./install
 linux_download	Atsisiųsti Linux paketą
 invite_kicker	Kvietimas
 invite_h1	Prisijunkite prie GhalBol
-invite_embedded_title	Atidaryta kitoje programoje (pvz. WhatsApp)
-invite_embedded_body	Ši įtaisyta naršyklė negali atidaryti GhalBol. Palieskite meniu ir atidarykite šį puslapį per Chrome, arba nukopijuokite programos nuorodą ir įklijuokite ją į GhalBol → Prisijungti.
-invite_hint	Žemiau palieskite Atidaryti GhalBol. Jei nieko neįvyksta, nukopijuokite programos nuorodą ir įklijuokite ją į GhalBol (Prisijungti).
+invite_come_back	Grįžkite į šį puslapį ir atidarykite kvietimą.
+invite_again	Grįžkite į pokalbį ir vėl palieskite kvietimą arba nukopijuokite nuorodą ir įklijuokite ją „GhalBol“ skiltyje “Prisijungti”.
+invite_not_here	GhalBol šiame įrenginyje dar neveikia. Atidarykite šį kvietimą Android telefone arba Linux kompiuteryje.
 invite_open	Atidaryti GhalBol
 copy_web	Kopijuoti žiniatinklio nuorodą
-copy_app	Kopijuoti programos nuorodą
 invite_install	Įdiegti programą
-invite_bad	Naudokite nuorodą, tokią kaip https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} nukopijuota
 copy_prompt	Kopijuoti šį {label}
 label_web	Žiniatinklio nuoroda
-label_app	Programos nuoroda
 notfound_title	Puslapis nerastas — GhalBol
 notfound_h1	Puslapis nerastas
 notfound_body	Šiuo adresu nieko nėra. Kvietimo nuoroda atrodo kaip ghalbol.com/connect/… — patikrinkite, ar nukopijuota visa.

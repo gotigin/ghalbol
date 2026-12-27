@@ -51,18 +51,15 @@ linux_lead	ชุด​ผลิต x86_64. แตก​ไฟล์​เก็
 linux_download	ดาวน์โหลด​ชุด Linux
 invite_kicker	คำ​เชิญ
 invite_h1	ร่วม​ใน GhalBol
-invite_embedded_title	เปิด​ภายใน​แอป​อื่น (เช่น WhatsApp)
-invite_embedded_body	เบราว์เซอร์​ใน​ตัว​นี้​เปิด GhalBol ไม่​ได้. แตะ​เมนู​แล้ว​เปิด​หน้า​นี้​ใน Chrome หรือ​คัด​ลอก​ลิงก์​แอป​แล้ว​วาง​ใน GhalBol → ร่วม.
-invite_hint	แตะ​เปิด​ใน GhalBol ด้าน​ล่าง. ถ้า​ไม่มี​อะไร​เกิด​ขึ้น​ให้​คัด​ลอก​ลิงก์​แอป​แล้ว​วาง​ใน GhalBol (ร่วม).
+invite_come_back	กลับ​มา​ที่​หน้า​นี้​แล้ว​เปิด​คำ​เชิญ
+invite_again	กลับ​ไป​ที่​แชต​แล้ว​แตะ​คำ​เชิญ​อีก​ครั้ง หรือ​คัดลอก​ลิงก์​แล้ว​วาง​ใน GhalBol ที่ “เข้า​ร่วม”
+invite_not_here	GhalBol ยัง​ใช้​บน​อุปกรณ์​นี้​ไม่​ได้ เปิด​คำ​เชิญ​นี้​บน​โทรศัพท์ Android หรือ​คอมพิวเตอร์ Linux
 invite_open	เปิด​ใน GhalBol
 copy_web	คัด​ลอก​ลิงก์​เว็บ
-copy_app	คัด​ลอก​ลิงก์​แอป
 invite_install	ติด​ตั้ง​แอป
-invite_bad	ใช้​ลิงก์​แบบ https://ghalbol.com/connect/<public_key_hex>
 copy_done	คัด​ลอก {label} แล้ว
 copy_prompt	คัด​ลอก {label} นี้
 label_web	ลิงก์​เว็บ
-label_app	ลิงก์​แอป
 notfound_title	ไม่​พบ​หน้า — GhalBol
 notfound_h1	ไม่​พบ​หน้า
 notfound_body	ไม่มี​อะไร​ที่​ที่​อยู่​นี้. ลิงก์​เชิญ​มี​รูป​แบบ ghalbol.com/connect/… — ตรวจ​ว่า​คัด​ลอก​มา​ครบ.

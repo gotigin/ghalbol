@@ -51,18 +51,15 @@ linux_lead	x86_64 উৎপাদন বাণ্ডল. আৰ্কাইভ �
 linux_download	Linux বাণ্ডল ডাউনলোড কৰক
 invite_kicker	নিমন্ত্ৰণ
 invite_h1	GhalBol ত যোগ দিয়ক
-invite_embedded_title	আন এপৰ ভিতৰত খুলিছে (যেনে WhatsApp)
-invite_embedded_body	এই ভিতৰৰ ব্ৰাউজাৰে GhalBol খুলিব নোৱাৰে. মেনু হেঁচি এই পৃষ্ঠা Chrome ত খোলক, বা এপ লিংক কপি কৰি GhalBol → যোগ দিয়ক ত পেষ্ট কৰক.
-invite_hint	তলত GhalBol ত খোলক হেঁচক. একো নহ'লে এপ লিংক কপি কৰি GhalBol (যোগ দিয়ক) ত পেষ্ট কৰক.
+invite_come_back	এই পৃষ্ঠালৈ ঘূৰি আহি নিমন্ত্ৰণখন খোলক.
+invite_again	চেটলৈ ঘূৰি গৈ নিমন্ত্ৰণখন আকৌ টিপক, বা লিংকটো কপি কৰি GhalBol ৰ “যোগ দিয়ক” ত পেষ্ট কৰক.
+invite_not_here	GhalBol এতিয়াও এই ডিভাইচত নচলে. এই নিমন্ত্ৰণ Android ফোন বা Linux কম্পিউটাৰত খোলক.
 invite_open	GhalBol ত খোলক
 copy_web	ৱেব লিংক কপি কৰক
-copy_app	এপ লিংক কপি কৰক
 invite_install	এপ ইনষ্টল কৰক
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ৰ দৰে লিংক ব্যৱহাৰ কৰক
 copy_done	{label} কপি হ'ল
 copy_prompt	এই {label} কপি কৰক
 label_web	ৱেব লিংক
-label_app	এপ লিংক
 notfound_title	পৃষ্ঠা পোৱা নগ'ল — GhalBol
 notfound_h1	পৃষ্ঠা পোৱা নগ'ল
 notfound_body	এই ঠিকনাত একো নাই. নিমন্ত্ৰণ লিংক ghalbol.com/connect/… ৰ দৰে দেখা যায় — সম্পূৰ্ণকৈ কপি হ'ল নে চাওক.

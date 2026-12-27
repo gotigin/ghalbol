@@ -51,18 +51,15 @@ linux_lead	x86_64 ekoizpen-paketea. Atera artxiboa eta exekutatu ./install.sh (e
 linux_download	Deskargatu Linux paketea
 invite_kicker	Gonbidapena
 invite_h1	Bat egin GhalBolen
-invite_embedded_title	Beste aplikazio baten barruan irekita (adib. WhatsApp)
-invite_embedded_body	Nabigatzaile txertatu honek ezin du GhalBol ireki. Ukitu menua eta ireki orri hau Chrome-n, edo kopiatu aplikazioaren esteka eta itsatsi GhalBol → Bat egin atalean.
-invite_hint	Ukitu behean Ireki GhalBolen. Ez bada ezer gertatzen, kopiatu aplikazioaren esteka eta itsatsi GhalBol (Bat egin) barruan.
+invite_come_back	Itzuli orri honetara eta ireki gonbidapena.
+invite_again	Itzuli txatera eta ukitu berriro gonbidapena, edo kopiatu esteka eta itsatsi GhalBol-en, “Batu” atalean.
+invite_not_here	GhalBol oraindik ez dabil gailu honetan. Ireki gonbidapen hau Android telefono batean edo Linux ordenagailu batean.
 invite_open	Ireki GhalBolen
 copy_web	Kopiatu web esteka
-copy_app	Kopiatu aplikazioaren esteka
 invite_install	Instalatu aplikazioa
-invite_bad	Erabili honelako esteka bat: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} kopiatu da
 copy_prompt	Kopiatu {label} hau
 label_web	Web esteka
-label_app	Aplikazioaren esteka
 notfound_title	Orria ez da aurkitu — GhalBol
 notfound_h1	Orria ez da aurkitu
 notfound_body	Ez dago ezer helbide honetan. Gonbidapen-esteka batek itxura hau du: ghalbol.com/connect/… — egiaztatu osorik kopiatu dela.

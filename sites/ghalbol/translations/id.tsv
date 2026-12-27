@@ -51,18 +51,15 @@ linux_lead	Bundel produksi x86_64. Ekstrak arsip, lalu jalankan ./install.sh (pe
 linux_download	Unduh bundel Linux
 invite_kicker	Undangan
 invite_h1	Gabung di GhalBol
-invite_embedded_title	Dibuka di dalam aplikasi lain (mis. WhatsApp)
-invite_embedded_body	Peramban bawaan ini tidak bisa membuka GhalBol. Ketuk menu dan buka halaman ini di Chrome, atau salin tautan aplikasi lalu tempel di GhalBol → Gabung.
-invite_hint	Ketuk Buka di GhalBol di bawah. Jika tidak terjadi apa-apa, salin tautan aplikasi dan tempel di GhalBol (Gabung).
+invite_come_back	Kembali ke halaman ini dan buka undangannya.
+invite_again	Kembali ke obrolan dan ketuk undangannya lagi, atau salin tautannya lalu tempel di GhalBol pada “Gabung”.
+invite_not_here	GhalBol belum berjalan di perangkat ini. Buka undangan ini di ponsel Android atau komputer Linux.
 invite_open	Buka di GhalBol
 copy_web	Salin tautan web
-copy_app	Salin tautan aplikasi
 invite_install	Pasang aplikasi
-invite_bad	Pakai tautan seperti https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} disalin
 copy_prompt	Salin {label} ini
 label_web	Tautan web
-label_app	Tautan aplikasi
 notfound_title	Halaman tidak ditemukan — GhalBol
 notfound_h1	Halaman tidak ditemukan
 notfound_body	Tidak ada apa-apa di alamat ini. Tautan undangan tampak seperti ghalbol.com/connect/… — periksa apakah tersalin utuh.

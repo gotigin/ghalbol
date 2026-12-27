@@ -51,18 +51,15 @@ linux_lead	Productiepakket voor x86_64. Pak het archief uit en voer daarna ./ins
 linux_download	Linux-pakket downloaden
 invite_kicker	Uitnodiging
 invite_h1	Meedoen op GhalBol
-invite_embedded_title	Geopend in een andere app (bijv. WhatsApp)
-invite_embedded_body	Deze ingebouwde browser kan GhalBol niet openen. Tik op het menu en open deze pagina in Chrome, of kopieer de app-link en plak die in GhalBol → Deelnemen.
-invite_hint	Tik hieronder op Openen in GhalBol. Gebeurt er niets, kopieer dan de app-link en plak die in GhalBol (Deelnemen).
+invite_come_back	Kom terug naar deze pagina en open de uitnodiging.
+invite_again	Ga terug naar de chat en tik nog eens op de uitnodiging, of kopieer de link en plak die in GhalBol onder “Deelnemen”.
+invite_not_here	GhalBol werkt nog niet op dit apparaat. Open deze uitnodiging op een Android-telefoon of een Linux-computer.
 invite_open	Openen in GhalBol
 copy_web	Weblink kopiëren
-copy_app	App-link kopiëren
 invite_install	App installeren
-invite_bad	Gebruik een link zoals https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} gekopieerd
 copy_prompt	Kopieer deze {label}
 label_web	Weblink
-label_app	App-link
 notfound_title	Pagina niet gevonden — GhalBol
 notfound_h1	Pagina niet gevonden
 notfound_body	Op dit adres staat niets. Een uitnodigingslink ziet er zo uit: ghalbol.com/connect/… — kijk of die helemaal is gekopieerd.

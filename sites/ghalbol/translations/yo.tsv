@@ -51,18 +51,15 @@ linux_lead	Pákéèjì iṣelọ́pọ̀ x86_64. Yọ àkójọpọ̀ kí o sì 
 linux_download	Gbà pákéèjì Linux sílẹ̀
 invite_kicker	Ìpè
 invite_h1	Darapọ̀ mọ́ GhalBol
-invite_embedded_title	A ṣí i nínú áàpù mìíràn (àpẹẹrẹ WhatsApp)
-invite_embedded_body	Aṣàwárí tí a kọ́ sínú yìí kò lè ṣí GhalBol. Tẹ àkójọ kí o sì ṣí ojú ewé yìí nínú Chrome, tàbí ṣe àwòkọ ìtọ́kasí áàpù kí o sì lẹ̀ ẹ́ sínú GhalBol → Darapọ̀.
-invite_hint	Tẹ Ṣí nínú GhalBol ní ìsàlẹ̀. Bí kò bá ṣẹlẹ̀, ṣe àwòkọ ìtọ́kasí áàpù kí o sì lẹ̀ ẹ́ sínú GhalBol (Darapọ̀).
+invite_come_back	Padà sí ojú ìwé yìí kí o sì ṣí ìpè náà.
+invite_again	Padà sí ìfọ̀rọ̀wérọ̀ náà kí o tún tẹ ìpè náà, tàbí kí o ṣe àwòkọ ìtọ́kasí náà kí o sì lẹ̀ ẹ́ mọ́ GhalBol lábẹ́ “Darapọ̀”.
+invite_not_here	GhalBol kò tíì ṣiṣẹ́ lórí ẹ̀rọ yìí. Ṣí ìpè yìí lórí fóònù Android tàbí kọ̀ǹpútà Linux.
 invite_open	Ṣí nínú GhalBol
 copy_web	Ṣe àwòkọ ìtọ́kasí wẹ́ẹ̀bù
-copy_app	Ṣe àwòkọ ìtọ́kasí áàpù
 invite_install	Fi áàpù sórí ẹ̀rọ
-invite_bad	Lo ìtọ́kasí bíi https://ghalbol.com/connect/<public_key_hex>
 copy_done	A ti ṣe àwòkọ {label}
 copy_prompt	Ṣe àwòkọ {label} yìí
 label_web	Ìtọ́kasí wẹ́ẹ̀bù
-label_app	Ìtọ́kasí áàpù
 notfound_title	A kò rí ojú ewé — GhalBol
 notfound_h1	A kò rí ojú ewé
 notfound_body	Kò sí nǹkan ní àdírẹ́sì yìí. Ìtọ́kasí ìpè dàbí ghalbol.com/connect/… — ṣàyẹ̀wò pé a ṣe àwòkọ rẹ̀ ní kíkún.

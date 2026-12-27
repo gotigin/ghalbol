@@ -51,18 +51,15 @@ linux_lead	Pakkett ta' produzzjoni x86_64. Oħroġ l-arkivju u mexxi ./install.s
 linux_download	Niżżel il-pakkett Linux
 invite_kicker	Stedina
 invite_h1	Ingħaqad ma' GhalBol
-invite_embedded_title	Miftuħ ġewwa app oħra (eż. WhatsApp)
-invite_embedded_body	Dan il-browser integrat ma jistax jiftaħ GhalBol. Agħfas il-menu u iftaħ din il-paġna f'Chrome, jew ikkopja l-ħolqa tal-app u waħħalha f'GhalBol → Ingħaqad.
-invite_hint	Agħfas Iftaħ f'GhalBol hawn taħt. Jekk ma jiġri xejn, ikkopja l-ħolqa tal-app u waħħalha f'GhalBol (Ingħaqad).
+invite_come_back	Erġa' lura f'din il-paġna u iftaħ l-istedina.
+invite_again	Erġa' lura fiċ-chat u erġa' agħfas l-istedina, jew ikkopja l-ħolqa u waħħalha f'GhalBol taħt “Ingħaqad”.
+invite_not_here	GhalBol għadu ma jaħdimx fuq dan l-apparat. Iftaħ din l-istedina fuq telefon Android jew kompjuter Linux.
 invite_open	Iftaħ f'GhalBol
 copy_web	Ikkopja l-ħolqa tal-web
-copy_app	Ikkopja l-ħolqa tal-app
 invite_install	Installa l-app
-invite_bad	Uża ħolqa bħal https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} ġie kkupjat
 copy_prompt	Ikkopja dan {label}
 label_web	Ħolqa tal-web
-label_app	Ħolqa tal-app
 notfound_title	Il-paġna ma nstabitx — GhalBol
 notfound_h1	Il-paġna ma nstabitx
 notfound_body	M'hemm xejn f'dan l-indirizz. Ħolqa ta' stedina tidher bħal ghalbol.com/connect/… — iċċekkja li ġiet ikkupjata kollha.

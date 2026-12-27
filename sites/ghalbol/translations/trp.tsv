@@ -51,18 +51,15 @@ linux_lead	x86_64 উৎপাদন বান্ডিল. আর্কাই�
 linux_download	Linux বান্ডিল ডাউনলোড খা
 invite_kicker	আমন্ত্রণ
 invite_h1	GhalBol ও জোড়
-invite_embedded_title	আন অ্যাপনি ভিতরে খুলে (উদাহরণ WhatsApp)
-invite_embedded_body	ই ভিতরনি ব্রাউজার GhalBol খুলতে পারে নংগা. মেনু চাপ দি ই পাতা Chrome ও খুল, নংগা অ্যাপ লিঙ্ক কপি খা GhalBol → জোড় ও পেস্ট খা.
-invite_hint	তলে GhalBol ও খুল চাপ. কিছু নংগা হলে অ্যাপ লিঙ্ক কপি খা GhalBol (জোড়) ও পেস্ট খা.
+invite_come_back	অ পাতাঅ কিফিলই ফাইদি তেই আমন্ত্রণ খুলদি.
+invite_again	চ্যাটঅ কিফিলই থাংগই আমন্ত্রণন' তেইব' তকদি, এবা লিঙ্ক কপি খালাই GhalBol অ “জরা খালাইদি” অ পেস্ট খালাইদি.
+invite_not_here	GhalBol তাবুক অ ডিভাইসঅ চলিয়া. অ আমন্ত্রণন' Android ফোন এবা Linux কম্পিউটারঅ খুলদি.
 invite_open	GhalBol ও খুল
 copy_web	ওয়েব লিঙ্ক কপি খা
-copy_app	অ্যাপ লিঙ্ক কপি খা
 invite_install	অ্যাপ ইনস্টল খা
-invite_bad	https://ghalbol.com/connect/<public_key_hex> লেখা লিঙ্ক ব্যবহার খা
 copy_done	{label} কপি হইসে
 copy_prompt	ই {label} কপি খা
 label_web	ওয়েব লিঙ্ক
-label_app	অ্যাপ লিঙ্ক
 notfound_title	পাতা মিলে নংগা — GhalBol
 notfound_h1	পাতা মিলে নংগা
 notfound_body	ই ঠিকানাও কিছু নংগা. আমন্ত্রণ লিঙ্ক ghalbol.com/connect/… লেখা দেখায় — পুরো কপি হইসে নুং.

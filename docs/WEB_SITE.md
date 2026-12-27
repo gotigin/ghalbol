@@ -62,7 +62,7 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 | Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
 | HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
 | Media | `sites/ghalbol/static/media/` — app icon, feature graphic, `link-preview.jpg` (from `apps/ghalbol/resources` / `docs/assets`) |
-| Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home does not |
+| Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home and the invite page do not |
 | Hosting config | `sites/ghalbol/firebase.json` → staged `public/` |
 | Project | `sites/ghalbol/.firebaserc` → **`ghalbol`** |
 | Android App Links | `sites/ghalbol/static/.well-known/assetlinks.json` |
@@ -204,7 +204,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/download/linux` | Linux instructions + link to the tarball |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
 | `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed copies compare it with their own once a day |
-| `/connect/<public-key-hex>` | Invite handoff — `ghalbol://connect/…`, copy web / app link |
+| `/connect/<public-key-hex>` | Invite handoff: get the app, then open the invitation ([behaviour](#invite-link-behaviour)) |
 | `/licences` | Open-source licences |
 | `/privacy` | Privacy policy (keep in sync with [PRIVACY_POLICY.md](PRIVACY_POLICY.md)) |
 | `/terms` | Terms ([legal/TERMS.md](legal/TERMS.md)) |
@@ -217,7 +217,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/.well-known/assetlinks.json` | Digital Asset Links for verified HTTPS → app |
 
 Optional query on invites: `?alias=Name` only. The public key is 64 or 66 hex
-characters.
+characters, for some with the algorithm in front (`ed25519%3A…`).
 
 ## Local preview (preferred before deploy)
 
@@ -310,7 +310,7 @@ cd sites/ghalbol && npm install
 
 ## Analytics
 
-The **website's HTML pages** load Firebase Analytics (Measurement ID in
+The **website's HTML pages**, except the invite page, load Firebase Analytics (Measurement ID in
 `client/firebase-init.js`) on ghalbol.com only; a page served from this
 machine or the LAN loads none (`client/site-env.js`). The Makepad home's CSP
 allows no third-party connections. The **core app** does not ship advertising
@@ -318,15 +318,27 @@ or third-party analytics SDKs — see [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
 ## Invite link behaviour
 
+`static/connect/index.html`. A person who gets an invitation usually has no GhalBol yet, so the
+page is two steps: install the app, then open the invitation.
+
 | Situation | What happens |
 |-----------|----------------|
-| **Android + app installed + App Links verified** | `https://ghalbol.com/connect/…` opens **Ghal Bol** directly |
-| **Android + app installed, verification pending** | Browser shows this page; **Open in Ghal Bol** is a real `<a href="ghalbol://connect/…">` |
-| **No app installed** | Web page links to Play Store or the Linux download |
-| **Desktop browser** | Same invite page. If Ghal Bol is installed, `ghalbol://connect/…` opens the app and joins after unlock. Otherwise paste the link in **Join**. |
+| **Android, app installed, App Links verified** | `https://ghalbol.com/connect/…` opens **GhalBol** directly, no page |
+| **Android browser** | Google Play first. **Open in GhalBol** is an `intent:` link: it opens the app, and without the app it goes to Google Play |
+| **Browser inside another app** (WhatsApp, Instagram, any WebView) | Google Play first. Then: tap the invitation in the chat again, or copy the link for **Join**. No link into the app, because these browsers answer it with an error page |
+| **Linux** | Linux download first. **Open in GhalBol** is `ghalbol://connect/…` |
+| **iPhone, iPad, Windows, Mac** | One sentence: GhalBol does not run on this device yet; and **Copy web link** |
+| **Incomplete link** | The text of the 404 page |
 
-**Open in Ghal Bol** is an HTML link. Do not navigate to `ghalbol://` from
-script alone; Chrome blocks that unless the user taps the link.
+Rules for this page:
+
+- It must be readable whatever else fails. Its style and its script are inside the file, nothing
+  comes from another host, and the languages load after the page. Until 2026-12-28 it waited for
+  the style sheet of Google Fonts, and the screen stayed empty until that answered.
+- Text and store buttons are plain HTML, so they show without the script too. The script only
+  hides what does not fit the device, in syntax that old phones know.
+- It loads no Analytics: the address holds the name and key of the person who invites.
+- Do not navigate to the app from script alone; Chrome blocks that unless the user taps the link.
 
 Details: [ANDROID_APP_LINKS.md](ANDROID_APP_LINKS.md), [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md).
 

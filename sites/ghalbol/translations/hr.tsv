@@ -51,18 +51,15 @@ linux_lead	Proizvodni paket x86_64. Raspakirajte arhivu, zatim pokrenite ./insta
 linux_download	Preuzmite Linux paket
 invite_kicker	Pozivnica
 invite_h1	Pridružite se na GhalBol
-invite_embedded_title	Otvoreno unutar druge aplikacije (npr. WhatsApp)
-invite_embedded_body	Ovaj ugrađeni preglednik ne može otvoriti GhalBol. Dodirnite izbornik i otvorite ovu stranicu u Chrome, ili kopirajte poveznicu aplikacije i zalijepite je u GhalBol → Pridruži se.
-invite_hint	Dodirnite Otvori u GhalBol ispod. Ako se ništa ne dogodi, kopirajte poveznicu aplikacije i zalijepite je u GhalBol (Pridruži se).
+invite_come_back	Vratite se na ovu stranicu i otvorite pozivnicu.
+invite_again	Vratite se u razgovor i ponovno dodirnite pozivnicu ili kopirajte poveznicu i zalijepite je u GhalBol pod “Pridruži se”.
+invite_not_here	GhalBol još ne radi na ovom uređaju. Otvorite ovu pozivnicu na Android telefonu ili Linux računalu.
 invite_open	Otvori u GhalBol
 copy_web	Kopiraj web-poveznicu
-copy_app	Kopiraj poveznicu aplikacije
 invite_install	Instaliraj aplikaciju
-invite_bad	Upotrijebite poveznicu poput https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} je kopiran
 copy_prompt	Kopiraj ovaj {label}
 label_web	Web-poveznica
-label_app	Poveznica aplikacije
 notfound_title	Stranica nije pronađena — GhalBol
 notfound_h1	Stranica nije pronađena
 notfound_body	Na ovoj adresi nema ničega. Poveznica pozivnice izgleda kao ghalbol.com/connect/… — provjerite je li kopirana cijela.

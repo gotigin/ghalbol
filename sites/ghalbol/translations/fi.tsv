@@ -51,18 +51,15 @@ linux_lead	x86_64-tuotantopaketti. Pura arkisto ja aja sitten ./install.sh (käy
 linux_download	Lataa Linux-paketti
 invite_kicker	Kutsu
 invite_h1	Liity GhalBoliin
-invite_embedded_title	Avattu toisen sovelluksen sisällä (esim. WhatsApp)
-invite_embedded_body	Tämä sisäinen selain ei voi avata GhalBolia. Napauta valikkoa ja avaa tämä sivu Chromessa, tai kopioi sovelluslinkki ja liitä se kohtaan GhalBol → Liity.
-invite_hint	Napauta alta Avaa GhalBolissa. Jos mitään ei tapahdu, kopioi sovelluslinkki ja liitä se GhalBoliin (Liity).
+invite_come_back	Palaa tälle sivulle ja avaa kutsu.
+invite_again	Palaa keskusteluun ja napauta kutsua uudelleen, tai kopioi linkki ja liitä se GhalBolissa kohtaan “Liity”.
+invite_not_here	GhalBol ei vielä toimi tällä laitteella. Avaa tämä kutsu Android-puhelimella tai Linux-tietokoneella.
 invite_open	Avaa GhalBolissa
 copy_web	Kopioi verkkolinkki
-copy_app	Kopioi sovelluslinkki
 invite_install	Asenna sovellus
-invite_bad	Käytä linkkiä kuten https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} kopioitu
 copy_prompt	Kopioi tämä {label}
 label_web	Verkkolinkki
-label_app	Sovelluslinkki
 notfound_title	Sivua ei löydy — GhalBol
 notfound_h1	Sivua ei löydy
 notfound_body	Tässä osoitteessa ei ole mitään. Kutsulinkki näyttää tältä: ghalbol.com/connect/… — tarkista, että se kopioitiin kokonaan.

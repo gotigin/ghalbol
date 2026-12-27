@@ -51,18 +51,15 @@ linux_lead	Бастаи истеҳсолии x86_64. Бойгониро кушо
 linux_download	Бастаи Linux-ро боргирӣ кунед
 invite_kicker	Даъват
 invite_h1	Ба GhalBol ҳамроҳ шавед
-invite_embedded_title	Дар дохили барномаи дигар кушода шуд (масалан WhatsApp)
-invite_embedded_body	Ин мурургари дарунсохт GhalBol-ро кушода наметавонад. Менюро пахш кунед ва ин саҳифаро дар Chrome кушоед, ё пайванди барномаро нусха бардошта дар GhalBol → Ҳамроҳ шавед гузоред.
-invite_hint	Дар поён Кушодан дар GhalBol-ро пахш кунед. Агар чизе нашавад, пайванди барномаро нусха бардошта дар GhalBol (Ҳамроҳ шавед) гузоред.
+invite_come_back	Ба ин саҳифа баргардед ва даъватро кушоед.
+invite_again	Ба чат баргардед ва даъватро боз пахш кунед, ё пайвандро нусха бардошта, дар GhalBol дар “Пайвастан” гузоред.
+invite_not_here	GhalBol дар ин дастгоҳ ҳоло кор намекунад. Ин даъватро дар телефони Android ё компютери Linux кушоед.
 invite_open	Кушодан дар GhalBol
 copy_web	Пайванди веб нусха бардоштан
-copy_app	Пайванди барнома нусха бардоштан
 invite_install	Барномаро насб кардан
-invite_bad	Пайванде мисли https://ghalbol.com/connect/<public_key_hex> истифода баред
 copy_done	{label} нусха бардошта шуд
 copy_prompt	Ин {label} нусха бардоред
 label_web	Пайванди веб
-label_app	Пайванди барнома
 notfound_title	Саҳифа ёфт нашуд — GhalBol
 notfound_h1	Саҳифа ёфт нашуд
 notfound_body	Дар ин нишонӣ чизе нест. Пайванди даъват мисли ghalbol.com/connect/… менамояд — тафтиш кунед, ки пурра нусха бардошта шудааст.

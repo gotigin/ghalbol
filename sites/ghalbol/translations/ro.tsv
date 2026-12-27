@@ -51,18 +51,15 @@ linux_lead	Pachet de producție x86_64. Extrage arhiva, apoi rulează ./install.
 linux_download	Descarcă pachetul Linux
 invite_kicker	Invitație
 invite_h1	Alătură-te pe GhalBol
-invite_embedded_title	Deschis în altă aplicație (de ex. WhatsApp)
-invite_embedded_body	Acest browser încorporat nu poate deschide GhalBol. Atinge meniul și deschide pagina în Chrome, sau copiază linkul aplicației și lipește-l în GhalBol → Alătură-te.
-invite_hint	Atinge mai jos Deschide în GhalBol. Dacă nu se întâmplă nimic, copiază linkul aplicației și lipește-l în GhalBol (Alătură-te).
+invite_come_back	Reveniți la această pagină și deschideți invitația.
+invite_again	Reveniți la conversație și atingeți din nou invitația sau copiați linkul și lipiți-l în GhalBol la “Alătură-te”.
+invite_not_here	GhalBol nu funcționează încă pe acest dispozitiv. Deschideți această invitație pe un telefon Android sau un computer Linux.
 invite_open	Deschide în GhalBol
 copy_web	Copiază linkul web
-copy_app	Copiază linkul aplicației
 invite_install	Instalează aplicația
-invite_bad	Folosește un link ca https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} copiat
 copy_prompt	Copiază acest {label}
 label_web	Link web
-label_app	Linkul aplicației
 notfound_title	Pagina nu a fost găsită — GhalBol
 notfound_h1	Pagina nu a fost găsită
 notfound_body	La această adresă nu este nimic. Un link de invitație arată așa: ghalbol.com/connect/… — verifică să fi fost copiat întreg.

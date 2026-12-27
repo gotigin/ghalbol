@@ -58,14 +58,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://ghalbol.com/connect
 
 If verification fails, Android keeps opening the browser until `assetlinks.json` is correct.
 
-**Web invite page (research-backed):**
-
-| Where the link opens | Open in Ghal Bol | Reliable fallback |
-|----------------------|------------------|-------------------|
-| **Chrome / Samsung Internet** (address bar browser) | `ghalbol://` link works when Play app installed | Copy app link → paste in Ghal Bol |
-| **WhatsApp / Instagram / in-app WebView** | **Does not work** — WebView cannot launch `ghalbol://` or `intent://` (toast: “App not installed…”) | ⋮ → **Open in Chrome**, or copy app link → paste in app |
-
-This is **not** “friend didn’t install Ghal Bol.” Same APK from Play; different **browser shell**. See `sites/ghalbol/static/index.html` and the banner on the invite page when UA is embedded.
+**Without the app, or in a browser inside another app:** the page at `/connect/…` takes over, see [WEB_SITE.md](WEB_SITE.md#invite-link-behaviour). The browsers inside WhatsApp, Instagram and others cannot open `ghalbol://` or `intent:` links.
 
 **Verified HTTPS App Links:** If `pm get-app-links com.ghalbol` shows `ghalbol.com: verified`, tapping `https://ghalbol.com/connect/…` in **Chrome** should open the app directly (no web page). If the web page appears, the link was opened in an in-app browser or App Links are not verified on that device.
 

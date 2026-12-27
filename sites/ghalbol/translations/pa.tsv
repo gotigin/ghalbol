@@ -51,18 +51,15 @@ linux_lead	x86_64 ਉਤਪਾਦਨ ਬੰਡਲ। ਆਰਕਾਈਵ ਖੋ�
 linux_download	Linux ਬੰਡਲ ਡਾਊਨਲੋਡ
 invite_kicker	ਸੱਦਾ
 invite_h1	GhalBol ਉੱਤੇ ਜੁੜੋ
-invite_embedded_title	ਕਿਸੇ ਹੋਰ ਐਪ ਅੰਦਰ ਖੁੱਲ੍ਹਿਆ (ਜਿਵੇਂ WhatsApp)
-invite_embedded_body	ਇਹ ਅੰਦਰਲਾ ਬ੍ਰਾਊਜ਼ਰ GhalBol ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦਾ। ਮੀਨੂ ਦਬਾ ਕੇ ਇਹ ਸਫ਼ਾ Chrome ਵਿੱਚ ਖੋਲ੍ਹੋ, ਜਾਂ ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰਕੇ GhalBol → ਜੁੜੋ ਵਿੱਚ ਚਿਪਕਾਓ।
-invite_hint	ਹੇਠਾਂ GhalBol ਵਿੱਚ ਖੋਲ੍ਹੋ ਦਬਾਓ। ਕੁਝ ਨਾ ਹੋਵੇ ਤਾਂ ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰਕੇ GhalBol (ਜੁੜੋ) ਵਿੱਚ ਚਿਪਕਾਓ।
+invite_come_back	ਇਸ ਸਫ਼ੇ 'ਤੇ ਵਾਪਸ ਆਓ ਅਤੇ ਸੱਦਾ ਖੋਲ੍ਹੋ।
+invite_again	ਚੈਟ ਵਿੱਚ ਵਾਪਸ ਜਾ ਕੇ ਸੱਦੇ 'ਤੇ ਦੁਬਾਰਾ ਟੈਪ ਕਰੋ, ਜਾਂ ਲਿੰਕ ਕਾਪੀ ਕਰਕੇ GhalBol ਵਿੱਚ “ਜੁੜੋ” ਵਿੱਚ ਚਿਪਕਾਓ।
+invite_not_here	GhalBol ਅਜੇ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਨਹੀਂ ਚੱਲਦਾ। ਇਹ ਸੱਦਾ ਕਿਸੇ Android ਫ਼ੋਨ ਜਾਂ Linux ਕੰਪਿਊਟਰ 'ਤੇ ਖੋਲ੍ਹੋ।
 invite_open	GhalBol ਵਿੱਚ ਖੋਲ੍ਹੋ
 copy_web	ਵੈੱਬ ਲਿੰਕ ਕਾਪੀ ਕਰੋ
-copy_app	ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰੋ
 invite_install	ਐਪ ਇੰਸਟਾਲ ਕਰੋ
-invite_bad	ਇਹੋ ਜਿਹਾ ਲਿੰਕ ਵਰਤੋ: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} ਕਾਪੀ ਹੋ ਗਿਆ
 copy_prompt	ਇਹ {label} ਕਾਪੀ ਕਰੋ
 label_web	ਵੈੱਬ ਲਿੰਕ
-label_app	ਐਪ ਲਿੰਕ
 notfound_title	ਸਫ਼ਾ ਨਹੀਂ ਮਿਲਿਆ — GhalBol
 notfound_h1	ਸਫ਼ਾ ਨਹੀਂ ਮਿਲਿਆ
 notfound_body	ਇਸ ਪਤੇ ਉੱਤੇ ਕੁਝ ਨਹੀਂ। ਸੱਦਾ ਲਿੰਕ ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਦਾ ਹੈ: ghalbol.com/connect/… — ਵੇਖੋ ਕਿ ਉਹ ਪੂਰਾ ਕਾਪੀ ਹੋਇਆ ਹੈ।

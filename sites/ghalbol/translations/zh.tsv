@@ -51,18 +51,15 @@ linux_lead	x86_64 生产套件。解压归档，然后运行 ./install.sh（按�
 linux_download	下载 Linux 套件
 invite_kicker	邀请
 invite_h1	在 GhalBol 上加入
-invite_embedded_title	在另一个应用里打开（例如 WhatsApp）
-invite_embedded_body	这个内置浏览器打不开 GhalBol。点菜单，用 Chrome 打开本页，或复制应用链接，粘贴到 GhalBol → 加入。
-invite_hint	点下面的「在 GhalBol 中打开」。如果没有反应，复制应用链接，粘贴到 GhalBol（加入）。
+invite_come_back	安装后回到此页面，打开邀请。
+invite_again	回到聊天，再次点按邀请；或复制链接，粘贴到 GhalBol 的“加入”中。
+invite_not_here	GhalBol 尚不支持此设备。请在 Android 手机或 Linux 电脑上打开此邀请。
 invite_open	在 GhalBol 中打开
 copy_web	复制网页链接
-copy_app	复制应用链接
 invite_install	安装应用
-invite_bad	请使用这样的链接：https://ghalbol.com/connect/<public_key_hex>
 copy_done	已复制{label}
 copy_prompt	复制此{label}
 label_web	网页链接
-label_app	应用链接
 notfound_title	找不到页面 — GhalBol
 notfound_h1	找不到页面
 notfound_body	这个地址上什么也没有。邀请链接形如 ghalbol.com/connect/…——请确认已完整复制。
