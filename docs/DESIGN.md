@@ -67,7 +67,7 @@ The UI shows `delivery` only after the transcript on disk says so.
 | ✓✓ | `delivered` | Recipient got it |
 | ✓✓ in blue | `read` | Recipient had the room open |
 
-Product chat uses this delivery tick model only.
+Product chat uses this delivery tick model only. The line about a call has no tick: each device writes its own.
 
 ## Room open, leave, and read acks
 

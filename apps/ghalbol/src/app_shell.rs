@@ -441,7 +441,10 @@ impl App {
                 host::CallBackNav::None => {}
             }
         }
-        if self.close_photo(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
+        // The menu covers the chat it belongs to, so it goes first.
+        let menu = self.chat_menu_open;
+        self.set_chat_menu_open(cx, false);
+        if menu || self.close_photo(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
             clear_exit_back_arm();
             return true;
         }

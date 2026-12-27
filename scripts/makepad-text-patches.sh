@@ -12,11 +12,12 @@ MAKEPAD_TEXT_PATCHES=(
   rtl_paragraph_direction
   rtl_row_hanging_space
   # The full stop of Hindi, Urdu, Chinese… does not begin a line, a bracket does not end one, and
-  # Thai, Lao, Khmer and Burmese do not break inside words.
+  # Thai, Lao, Khmer and Burmese do not break inside words. Nor do times and ratios (17:57, 1:1).
   line_break_script_punctuation
   line_break_more_scripts
   line_break_cjk_opening_brackets
   line_break_complex_runs_whole
+  line_break_times
   # Not text: a click on a notice brings the window to the front (Linux, Wayland and X11).
   linux_raise_window
 )
