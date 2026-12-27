@@ -48,6 +48,29 @@ pub fn is_ghalbol_invite(text: &str) -> bool {
     crate::connect_invite_v1::parse_connect_invite_uri(text.trim()).is_ok()
 }
 
+/// Turns a picture of four bytes a point clockwise by 0, 90, 180 or 270 degrees.
+#[cfg(any(target_os = "android", test))]
+pub(crate) fn turn_rgba(width: u32, height: u32, data: Vec<u8>, degrees: i32) -> (u32, u32, Vec<u8>) {
+    let (w, h) = (width as usize, height as usize);
+    if degrees == 0 || data.len() != w * h * 4 {
+        return (width, height, data);
+    }
+    let (out_w, out_h) = if degrees == 180 { (w, h) } else { (h, w) };
+    let mut out = Vec::with_capacity(data.len());
+    for y in 0..out_h {
+        for x in 0..out_w {
+            let (from_x, from_y) = match degrees {
+                90 => (y, h - 1 - x),
+                180 => (w - 1 - x, h - 1 - y),
+                _ => (w - 1 - y, x),
+            };
+            let at = (from_y * w + from_x) * 4;
+            out.extend_from_slice(&data[at..at + 4]);
+        }
+    }
+    (out_w as u32, out_h as u32, out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -81,5 +104,17 @@ mod tests {
         // usize::MAX/2 * 3 would overflow on 64-bit; checked_mul must reject.
         let err = decode_luma(usize::MAX / 2, 3, &[0u8; 8]).unwrap_err();
         assert!(err.contains("empty"), "{err}");
+    }
+
+    #[test]
+    fn a_turned_picture_keeps_its_points() {
+        // a b c
+        // d e f
+        let picture = |letters: &str| letters.bytes().flat_map(|b| [b; 4]).collect::<Vec<u8>>();
+        let turned = |degrees| turn_rgba(3, 2, picture("abcdef"), degrees);
+        assert_eq!(turned(0), (3, 2, picture("abcdef")));
+        assert_eq!(turned(90), (2, 3, picture("daebfc")));
+        assert_eq!(turned(180), (3, 2, picture("fedcba")));
+        assert_eq!(turned(270), (2, 3, picture("cfbead")));
     }
 }
