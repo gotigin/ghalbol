@@ -549,17 +549,17 @@ pub(crate) fn copy_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
 pub(crate) fn apply_algo_chip_style(cx: &mut Cx, button: &mut WidgetRef, on: bool) {
     if on {
         script_apply_eval!(cx, button, {
-            draw_bg.color: #D6E8FF
-            draw_bg.color_hover: #BFD9FF
-            draw_bg.color_down: #A8CBFF
-            draw_bg.color_focus: #D6E8FF
+            draw_bg.color: mod.look.mine
+            draw_bg.color_hover: mod.look.mine_hover
+            draw_bg.color_down: mod.look.mine_down
+            draw_bg.color_focus: mod.look.mine
         });
     } else {
         script_apply_eval!(cx, button, {
-            draw_bg.color: #FFFFFF
-            draw_bg.color_hover: #DCE4F0
-            draw_bg.color_down: #C5D0DE
-            draw_bg.color_focus: #FFFFFF
+            draw_bg.color: mod.look.card
+            draw_bg.color_hover: mod.look.hover
+            draw_bg.color_down: mod.look.down
+            draw_bg.color_focus: mod.look.card
         });
     }
     button.redraw(cx);

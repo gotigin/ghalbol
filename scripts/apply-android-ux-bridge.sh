@@ -153,7 +153,7 @@ edit "$ACTIVITY" "Android 8.0 keyboard check" '(Build.VERSION.SDK_INT < 27 || de
 # What the cover says while the first screen waits for its programs: fields beside the cover overlay,
 # the methods, and the end of it together with the cover.
 edit "$ACTIVITY" "first start fields" 'private MakepadShaderCompileScreen mShaderCompileScreen;' \
-  sed 's|^    private FrameLayout mSurfaceCoverOverlay;$|&\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|'
+  sed 's|^    private FrameLayout mSurfaceCoverOverlay;$|&\n    private MakepadShaderCompileScreen mShaderCompileScreen;|'
 before '    public void onBackPressed()' MakepadActivity-shader-compile-minimal.java \
   'public void showFirstStartProgress('
 edit "$ACTIVITY" "first start end" '            removeShaderCompileScreen();' \

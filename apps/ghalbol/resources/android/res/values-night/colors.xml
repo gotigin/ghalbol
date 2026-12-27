@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- `page` of the dark look (src/look.rs), so that the first screen follows without a flash. -->
+    <color name="start_background">#FF0F1723</color>
+</resources>

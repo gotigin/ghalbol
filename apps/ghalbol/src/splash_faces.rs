@@ -4,6 +4,8 @@ use makepad_widgets::*;
 
 script_mod! {
     use mod.prelude.widgets.*
+
+    let look = mod.look
     use mod.widgets.*
 
     // Each face is a `let` here and is exported onto `mod.widgets` at the end
@@ -113,20 +115,20 @@ script_mod! {
         reset_hover_on_click: true
         draw_bg.border_size: 1.0
         draw_bg.border_radius: 10.0
-        draw_bg.color: #FFFFFF
-        draw_bg.color_hover: #DCE4F0
-        draw_bg.color_down: #C5D0DE
-        draw_bg.color_focus: #FFFFFF
+        draw_bg.color: look.card
+        draw_bg.color_hover: look.hover
+        draw_bg.color_down: look.down
+        draw_bg.color_focus: look.card
         // One even outline: the theme's second stop fades the bottom edge.
         draw_bg.border_color_2: vec4(-1.0, -1.0, -1.0, -1.0)
-        draw_bg.border_color: #C5D0DE
-        draw_bg.border_color_hover: #C5D0DE
-        draw_bg.border_color_down: #C5D0DE
+        draw_bg.border_color: look.line
+        draw_bg.border_color_hover: look.line
+        draw_bg.border_color_down: look.down
         draw_bg.border_color_focus: #0183FB
-        draw_text.color: #0B1220
-        draw_text.color_hover: #0B1220
-        draw_text.color_down: #0B1220
-        draw_text.color_focus: #0B1220
+        draw_text.color: look.ink
+        draw_text.color_hover: look.ink
+        draw_text.color_down: look.ink
+        draw_text.color_focus: look.ink
         draw_text.text_style.font_size: 13
     }
     let Go = Button{
@@ -167,20 +169,20 @@ script_mod! {
         reset_hover_on_click: true
         draw_bg.border_size: 1.0
         draw_bg.border_radius: 10.0
-        draw_bg.color: #FFFFFF
-        draw_bg.color_hover: #FDECEA
-        draw_bg.color_down: #F8D7D4
-        draw_bg.color_focus: #FFFFFF
+        draw_bg.color: look.card
+        draw_bg.color_hover: look.stop_hover
+        draw_bg.color_down: look.stop_down
+        draw_bg.color_focus: look.card
         // One even outline: the theme's second stop fades the bottom edge.
         draw_bg.border_color_2: vec4(-1.0, -1.0, -1.0, -1.0)
-        draw_bg.border_color: #E8B4B0
-        draw_bg.border_color_hover: #E8B4B0
-        draw_bg.border_color_down: #E8B4B0
-        draw_bg.border_color_focus: #C62828
-        draw_text.color: #C62828
-        draw_text.color_hover: #C62828
-        draw_text.color_down: #C62828
-        draw_text.color_focus: #C62828
+        draw_bg.border_color: look.stop_line
+        draw_bg.border_color_hover: look.stop_line
+        draw_bg.border_color_down: look.stop_line
+        draw_bg.border_color_focus: look.stop
+        draw_text.color: look.stop
+        draw_text.color_hover: look.stop
+        draw_text.color_down: look.stop
+        draw_text.color_focus: look.stop
         draw_text.text_style.font_size: 13
     }
     // Full-width multi-word CTAs — wrap + center; never Chip/ellipsis.
@@ -222,11 +224,11 @@ script_mod! {
     let LinkBtn = Quiet{
         padding: Inset{left: 8. right: 8. top: 12. bottom: 12.}
         draw_bg.border_size: 0.0
-        draw_bg.color: #EEF2F8
-        draw_bg.color_focus: #EEF2F8
-        draw_text.color: #0165C8
-        draw_text.color_hover: #0165C8
-        draw_text.color_down: #0165C8
+        draw_bg.color: look.page
+        draw_bg.color_focus: look.page
+        draw_text.color: look.link
+        draw_text.color_hover: look.link
+        draw_text.color_down: look.link
     }
     let HubDestBtn = Quiet{
         width: Fill
@@ -253,19 +255,19 @@ script_mod! {
             size: 24.0
             border_size: 1.0
             border_radius: 12.0
-            color: #FFFFFF
-            color_focus: #FFFFFF
+            color: look.card
+            color_focus: look.card
             color_active: #0183FB
-            border_color: #7A8B9C
+            border_color: look.faint
             border_color_focus: #0183FB
             border_color_active: #015CB5
-            mark_color: #5A6B7D
+            mark_color: look.soft
             mark_color_active: #FFFFFF
         }
         draw_text +: {
-            color: #0B1220
-            color_focus: #0B1220
-            color_active: #0B1220
+            color: look.ink
+            color_focus: look.ink
+            color_active: look.ink
         }
         // Makepad's hover colours cover the "on" colour, so a switch just tapped looked off.
         animator +: {
@@ -295,28 +297,28 @@ script_mod! {
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         draw_bg.border_size: 1.0
         draw_bg.border_radius: 22.0
-        draw_bg.color: #FFFFFF
-        draw_bg.color_hover: #FFFFFF
-        draw_bg.color_focus: #FFFFFF
-        draw_bg.color_down: #FFFFFF
-        draw_bg.color_empty: #FFFFFF
+        draw_bg.color: look.card
+        draw_bg.color_hover: look.card
+        draw_bg.color_focus: look.card
+        draw_bg.color_down: look.card
+        draw_bg.color_empty: look.card
         // One even outline: the theme's second stop fades the bottom edge.
         draw_bg.border_color_2: vec4(-1.0, -1.0, -1.0, -1.0)
-        draw_bg.border_color: #C5D0DE
-        draw_bg.border_color_hover: #8A9BB0
+        draw_bg.border_color: look.line
+        draw_bg.border_color_hover: look.line_hover
         draw_bg.border_color_focus: #0183FB
         draw_bg.border_color_down: #0183FB
-        draw_bg.border_color_empty: #C5D0DE
-        draw_text.color: #0B1220
-        draw_text.color_hover: #0B1220
-        draw_text.color_focus: #0B1220
-        draw_text.color_down: #0B1220
-        draw_text.color_empty: #7A8B9C
-        draw_text.color_empty_hover: #7A8B9C
-        draw_text.color_empty_focus: #7A8B9C
+        draw_bg.border_color_empty: look.line
+        draw_text.color: look.ink
+        draw_text.color_hover: look.ink
+        draw_text.color_focus: look.ink
+        draw_text.color_down: look.ink
+        draw_text.color_empty: look.faint
+        draw_text.color_empty_hover: look.faint
+        draw_text.color_empty_focus: look.faint
         draw_text.text_style.font_size: 15
         // Theme default caret is white — invisible on our white fields.
-        draw_cursor.color: #0B1220
+        draw_cursor.color: look.ink
         // Selection is drawn *over* glyphs — keep alpha so ink stays readable.
         draw_selection.color: #0183FB40
         draw_selection.color_hover: #0183FB55
@@ -386,7 +388,7 @@ script_mod! {
         draw_bg.border_color_focus: #00000000
         draw_bg.border_color_down: #00000000
         draw_bg.border_color_empty: #00000000
-        draw_text.color: #0B1220
+        draw_text.color: look.ink
         // A text to read looks the same whether or not it has the focus.
         draw_text +: {
             get_color: fn() { return self.color }
@@ -403,7 +405,7 @@ script_mod! {
     // A warning that must be readable in full: wraps the same way as the help texts around it.
     // Red on every light panel of the app (at least 4.5:1).
     let WarningText = Selectable{
-        draw_text.color: #C62828
+        draw_text.color: look.stop
         draw_text.text_style.font_size: 13
     }
     // One way to keep a copy of the account: a white card.
@@ -415,7 +417,7 @@ script_mod! {
         padding: Inset{left: 16. right: 16. top: 14. bottom: 16.}
         draw_bg.border_size: 0.0
         draw_bg.border_radius: 18.0
-        draw_bg.color: #FFFFFF
+        draw_bg.color: look.card
     }
     // A question about it, and the answer.
     let CopyFact = View{
@@ -424,7 +426,7 @@ script_mod! {
         flow: Down
         spacing: 2
         ask := Selectable{
-            draw_text.color: #566579
+            draw_text.color: look.soft
             draw_text.text_style.font_size: 11
         }
         answer := Selectable{
@@ -452,7 +454,7 @@ script_mod! {
         margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
         draw_bg.border_size: 0.0
         draw_bg.border_radius: 12.0
-        draw_bg.color: #FFFFFF
+        draw_bg.color: look.card
         // `max_lines` and `text_overflow` are Label's own fields: Label copies
         // them over `draw_text` on every draw, so `draw_text.max_lines` on a
         // Label does nothing. Without them a Fit{max} label is laid out on
@@ -476,12 +478,12 @@ script_mod! {
                 padding: Inset{left: 10. right: 0. top: 5. bottom: 5.}
                 draw_bg.border_size: 0.0
                 draw_bg.border_radius: 7.0
-                draw_bg.color: #0B122014
+                draw_bg.color: look.shade
                 who := Label{
                     margin: Inset{left: 0. right: 10.}
                     width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                     text: ""
-                    draw_text.color: #0B6FD6
+                    draw_text.color: look.link
                     draw_text.text_style.font_size: 12
                     max_lines: 1
                     text_overflow: Ellipsis
@@ -491,7 +493,7 @@ script_mod! {
                     width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                     flow: Right{wrap: true}
                     text: ""
-                    draw_text.color: #5A6B7D
+                    draw_text.color: look.soft
                     draw_text.text_style.font_size: 13
                     max_lines: 2
                     text_overflow: Ellipsis
@@ -506,13 +508,13 @@ script_mod! {
                 padding: Inset{left: 10. right: 0. top: 5. bottom: 5.}
                 draw_bg.border_size: 0.0
                 draw_bg.border_radius: 7.0
-                draw_bg.color: #0B122014
+                draw_bg.color: look.shade
                 words := Label{
                     margin: Inset{left: 0. right: 10.}
                     width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                     flow: Right{wrap: true}
                     text: ""
-                    draw_text.color: #5A6B7D
+                    draw_text.color: look.soft
                     draw_text.text_style.font_size: 13
                     max_lines: 1000000
                     text_overflow: Ellipsis
@@ -521,7 +523,7 @@ script_mod! {
             body := LinkText{
                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                 text: ""
-                draw_text.color: #0B1220
+                draw_text.color: look.ink
                 draw_text.text_style.font_size: 15
                 max_lines: 1000000
                 text_overflow: Ellipsis
@@ -535,7 +537,7 @@ script_mod! {
             caption := Label{
                 width: Fit
                 text: ""
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 11
                 max_lines: 1
                 text_overflow: Ellipsis
@@ -545,7 +547,7 @@ script_mod! {
             tick := Label{
                 width: Fit
                 text: ""
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 12
                 draw_text.text_style.font_family: WorldFonts
             }
@@ -553,13 +555,13 @@ script_mod! {
     }
     let Panel = SolidView{
         show_bg: true
-        draw_bg.color: #FFFFFF
+        draw_bg.color: look.card
         width: Fill
         height: Fill
     }
     let Bar = SolidView{
         show_bg: true
-        draw_bg.color: #EEF2F8
+        draw_bg.color: look.page
         width: Fill
         height: Fit
         flow: Right
@@ -585,14 +587,14 @@ script_mod! {
         draw_bg.border_size: 0.0
         draw_bg.border_radius: 12.0
         draw_bg.color: #00000000
-        draw_bg.color_hover: #DCE4F0
-        draw_bg.color_down: #C5D0DE
+        draw_bg.color_hover: look.hover
+        draw_bg.color_down: look.down
         draw_bg.color_focus: #00000000
         draw_bg.border_color: #00000000
-        draw_text.color: #5A6B7D
-        draw_text.color_hover: #0B1220
-        draw_text.color_down: #0B1220
-        draw_text.color_focus: #5A6B7D
+        draw_text.color: look.soft
+        draw_text.color_hover: look.ink
+        draw_text.color_down: look.ink
+        draw_text.color_focus: look.soft
         draw_text.max_lines: 2
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 13
@@ -612,11 +614,11 @@ script_mod! {
         icon_walk: Walk{width: 0. height: 0.}
         draw_bg.border_size: 0.0
         draw_bg.border_radius: 12.0
-        draw_bg.color: #10236D
-        draw_bg.color_hover: #10236D
-        draw_bg.color_down: #0C1C55
-        draw_bg.color_focus: #10236D
-        draw_bg.border_color: #10236D
+        draw_bg.color: look.brand
+        draw_bg.color_hover: look.brand
+        draw_bg.color_down: look.brand_down
+        draw_bg.color_focus: look.brand
+        draw_bg.border_color: look.brand
         draw_text.color: #FFFFFF
         draw_text.color_hover: #FFFFFF
         draw_text.color_down: #FFFFFF
@@ -641,14 +643,14 @@ script_mod! {
         draw_bg.border_size: 0.0
         draw_bg.border_radius: 12.0
         draw_bg.color: #00000000
-        draw_bg.color_hover: #DCE4F0
-        draw_bg.color_down: #C5D0DE
+        draw_bg.color_hover: look.hover
+        draw_bg.color_down: look.down
         draw_bg.color_focus: #00000000
         draw_bg.border_color: #00000000
-        draw_text.color: #5A6B7D
-        draw_text.color_hover: #0B1220
-        draw_text.color_down: #0B1220
-        draw_text.color_focus: #5A6B7D
+        draw_text.color: look.soft
+        draw_text.color_hover: look.ink
+        draw_text.color_down: look.ink
+        draw_text.color_focus: look.soft
         draw_text.text_style.font_size: 12
     }
     let NavChipOn = Button{
@@ -662,11 +664,11 @@ script_mod! {
         icon_walk: Walk{width: 0. height: 0.}
         draw_bg.border_size: 0.0
         draw_bg.border_radius: 12.0
-        draw_bg.color: #10236D
-        draw_bg.color_hover: #10236D
-        draw_bg.color_down: #0C1C55
-        draw_bg.color_focus: #10236D
-        draw_bg.border_color: #10236D
+        draw_bg.color: look.brand
+        draw_bg.color_hover: look.brand
+        draw_bg.color_down: look.brand_down
+        draw_bg.color_focus: look.brand
+        draw_bg.border_color: look.brand
         draw_text.color: #FFFFFF
         draw_text.color_hover: #FFFFFF
         draw_text.color_down: #FFFFFF
@@ -681,12 +683,13 @@ script_mod! {
         height: 22
         fit: ImageFit.Stretch
         // 1.0 while its tab is selected: the marks are navy, and so is the
-        // selected tab, so they are lightened there (`paint_nav_tabs`).
+        // selected tab, so they are lightened there (`paint_nav_tabs`), and all of them on a dark bar.
         draw_bg +: {
             lit: instance(0.0)
+            wash: uniform(look.mark_wash)
             pixel: fn() {
                 let color = self.get_color()
-                return Pal.premul(vec4(mix(color.xyz, vec3(1.0, 1.0, 1.0), self.lit * 0.85), color.w * self.opacity))
+                return Pal.premul(vec4(mix(color.xyz, vec3(1.0, 1.0, 1.0), max(self.lit * 0.85, self.wash.w)), color.w * self.opacity))
             }
         }
     }
@@ -707,7 +710,7 @@ script_mod! {
         padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
         draw_bg.border_radius: 10.0
         draw_bg.border_size: 0.0
-        draw_bg.color: #FFFFFF
+        draw_bg.color: look.card
         top := View{
             width: Fill
             height: Fit
@@ -718,7 +721,7 @@ script_mod! {
                 width: Fill
                 padding: 0
                 text: ""
-                draw_text.color: #0B1220
+                draw_text.color: look.ink
                 draw_text.text_style.font_size: 14
                 max_lines: 1
                 text_overflow: Ellipsis
@@ -726,7 +729,7 @@ script_mod! {
             at := Label{
                 width: Fit
                 text: ""
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 11
             }
         }
@@ -734,7 +737,7 @@ script_mod! {
             width: Fill
             padding: 0
             text: ""
-            draw_text.color: #5A6B7D
+            draw_text.color: look.soft
             draw_text.text_style.font_size: 13
             max_lines: 2
             text_overflow: Ellipsis
@@ -753,17 +756,17 @@ script_mod! {
         align: Align{y: 0.5}
         draw_bg.border_radius: 10.0
         draw_bg.border_size: 0.0
-        draw_bg.color: #FFFFFF
+        draw_bg.color: look.card
         avatar := RoundedView{
             width: 44
             height: 44
             align: Center
             draw_bg.border_radius: 22.0
             draw_bg.border_size: 0.0
-            draw_bg.color: #D6E8FF
+            draw_bg.color: look.mine
             initial := Label{
                 text: "?"
-                draw_text.color: #0183FB
+                draw_text.color: look.accent
                 draw_text.text_style.font_size: 17
             }
         }
@@ -775,7 +778,7 @@ script_mod! {
             title := Label{
                 width: Fill
                 text: ""
-                draw_text.color: #0B1220
+                draw_text.color: look.ink
                 draw_text.text_style.font_size: 15
                 max_lines: 1
                 text_overflow: Ellipsis
@@ -783,7 +786,7 @@ script_mod! {
             status := Label{
                 width: Fill
                 text: ""
-                draw_text.color: #0183FB
+                draw_text.color: look.accent
                 draw_text.text_style.font_size: 12
                 max_lines: 1
                 text_overflow: Ellipsis
@@ -791,7 +794,7 @@ script_mod! {
             preview := Label{
                 width: Fill
                 text: ""
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 13
                 max_lines: 1
                 text_overflow: Ellipsis
@@ -807,7 +810,7 @@ script_mod! {
             muted := Label{
                 visible: false
                 text: "\u{f1f6}"
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 12
                 draw_text.text_style.font_family: WorldFonts
             }
@@ -817,11 +820,11 @@ script_mod! {
                 padding: Inset{left: 8. right: 8. top: 3. bottom: 3.}
                 draw_bg.border_radius: 8.0
                 draw_bg.border_size: 1.0
-                draw_bg.border_color: #F0C27B
-                draw_bg.color: #FFF3DC
+                draw_bg.border_color: look.warn_line
+                draw_bg.color: look.warn
                 label := Label{
                     text: "Unknown"
-                    draw_text.color: #8A5A00
+                    draw_text.color: look.warn_ink
                     draw_text.text_style.font_size: 11
                 }
             }
@@ -864,10 +867,10 @@ script_mod! {
     }
     // One that takes something away for good.
     let MenuRowStop = MenuRow{
-        draw_text.color: #C62828
-        draw_text.color_hover: #C62828
-        draw_text.color_down: #C62828
-        draw_text.color_focus: #C62828
+        draw_text.color: look.stop
+        draw_text.color_hover: look.stop
+        draw_text.color_down: look.stop
+        draw_text.color_focus: look.stop
     }
     // A photo with its time, in a thin frame.
     let PhotoBubble = RoundedView{
@@ -880,7 +883,7 @@ script_mod! {
         margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
         draw_bg.border_size: 0.0
         draw_bg.border_radius: 12.0
-        draw_bg.color: #FFFFFF
+        draw_bg.color: look.card
         photo := mod.widgets.ChatPhoto{}
         meta := View{
             width: Fit
@@ -894,14 +897,14 @@ script_mod! {
                 width: Fit{max: FitBound.Abs(240.)}
                 flow: Right{wrap: true}
                 text: ""
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 11
                 max_lines: 3
             }
             tick := Label{
                 width: Fit
                 text: ""
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 12
                 draw_text.text_style.font_family: WorldFonts
             }
@@ -917,7 +920,7 @@ script_mod! {
         margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
         draw_bg.border_size: 0.0
         draw_bg.border_radius: 12.0
-        draw_bg.color: #FFFFFF
+        draw_bg.color: look.card
         bar := mod.widgets.VoiceBar{}
         meta := View{
             width: Fit
@@ -928,7 +931,7 @@ script_mod! {
             caption := Label{
                 width: Fit{max: FitBound.Abs(220.)}
                 text: ""
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 11
                 max_lines: 1
                 text_overflow: Ellipsis
@@ -936,7 +939,7 @@ script_mod! {
             tick := Label{
                 width: Fit
                 text: ""
-                draw_text.color: #7A8B9C
+                draw_text.color: look.faint
                 draw_text.text_style.font_size: 12
                 draw_text.text_style.font_family: WorldFonts
             }
@@ -957,13 +960,13 @@ script_mod! {
             height: Fit
             padding: Inset{left: 8. right: 8. top: 3. bottom: 3.}
             draw_bg.border_size: 1.0
-            draw_bg.border_color: #DCE4F0
+            draw_bg.border_color: look.hover
             draw_bg.border_radius: 11.0
-            draw_bg.color: #FFFFFF
+            draw_bg.color: look.card
             faces := Label{
                 width: Fit
                 text: ""
-                draw_text.color: #5A6B7D
+                draw_text.color: look.soft
                 draw_text.text_style.font_size: 13
                 draw_text.text_style.font_family: WorldFonts
                 max_lines: 1
@@ -984,11 +987,11 @@ script_mod! {
             padding: Inset{left: 12. right: 12. top: 5. bottom: 5.}
             draw_bg.border_size: 0.0
             draw_bg.border_radius: 10.0
-            draw_bg.color: #F7F3EC
+            draw_bg.color: look.day
             name := Label{
                 width: Fit
                 text: ""
-                draw_text.color: #5A6B7D
+                draw_text.color: look.soft
                 draw_text.text_style.font_size: 12
                 max_lines: 1
             }
@@ -1050,7 +1053,7 @@ script_mod! {
     // Hub action strip — tall finger band; title above stays compact (no HScroll).
     let ActionBar = ScrollXView{
         show_bg: true
-        draw_bg.color: #EEF2F8
+        draw_bg.color: look.page
         width: Fill
         height: 96
         flow: Right

@@ -5,14 +5,16 @@ use makepad_widgets::*;
 script_mod! {
     use mod.prelude.widgets.*
 
+    let look = mod.look
+
     mod.widgets.EmojiGridBase = #(EmojiGrid::register_widget(vm))
 
     mod.widgets.EmojiGrid = set_type_default() do mod.widgets.EmojiGridBase{
         width: Fill
         height: Fit
-        draw_text +: { color: #0B1220 text_style.font_size: 20 }
+        draw_text +: { color: look.ink text_style.font_size: 20 }
         draw_chosen +: {
-            color: #D6E8FF
+            color: look.mine
             pixel: fn() {
                 let sdf = Sdf2d.viewport(self.pos * self.rect_size)
                 sdf.box(1.0, 1.0, self.rect_size.x - 2.0, self.rect_size.y - 2.0, 8.0)
