@@ -51,18 +51,15 @@ linux_lead	បាច់​ផលិត x86_64. ស្រង់​ប័ណ្ណ
 linux_download	ទាញ​យក​បាច់ Linux
 invite_kicker	ការ​អញ្ជើញ
 invite_h1	ចូលរួម​លើ GhalBol
-invite_embedded_title	បាន​បើក​ក្នុង​កម្មវិធី​ផ្សេង (ឧ. WhatsApp)
-invite_embedded_body	កម្មវិធី​រុករក​ក្នុង​នេះ​មិន​អាច​បើក GhalBol. ប៉ះ​ម៉ឺនុយ​ហើយ​បើក​ទំព័រ​នេះ​ក្នុង Chrome, ឬ​ចម្លង​តំណ​កម្មវិធី​ហើយ​បិទភ្ជាប់​ក្នុង GhalBol → ចូលរួម.
-invite_hint	ប៉ះ​បើក​ក្នុង GhalBol ខាងក្រោម. បើ​គ្មានអ្វី​កើតឡើង, ចម្លង​តំណ​កម្មវិធី​ហើយ​បិទភ្ជាប់​ក្នុង GhalBol (ចូលរួម).
+invite_come_back	ត្រឡប់​មក​ទំព័រ​នេះ​វិញ ហើយ​បើក​ការ​អញ្ជើញ។
+invite_again	ត្រឡប់​ទៅ​ការ​ជជែក​វិញ ហើយ​ប៉ះ​ការ​អញ្ជើញ​ម្តង​ទៀត ឬ​ចម្លង​តំណ​ហើយ​បិទភ្ជាប់​ក្នុង GhalBol ត្រង់ “ចូល​រួម”។
+invite_not_here	GhalBol មិន​ទាន់​ដំណើរការ​លើ​ឧបករណ៍​នេះ​ទេ។ បើក​ការ​អញ្ជើញ​នេះ​លើ​ទូរស័ព្ទ Android ឬ​កុំព្យូទ័រ Linux។
 invite_open	បើក​ក្នុង GhalBol
 copy_web	ចម្លង​តំណ​វេប
-copy_app	ចម្លង​តំណ​កម្មវិធី
 invite_install	ដំឡើង​កម្មវិធី
-invite_bad	ប្រើ​តំណ​ដូច https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} បាន​ចម្លង
 copy_prompt	ចម្លង {label} នេះ
 label_web	តំណ​វេប
-label_app	តំណ​កម្មវិធី
 notfound_title	រក​ទំព័រ​មិនឃើញ — GhalBol
 notfound_h1	រក​ទំព័រ​មិនឃើញ
 notfound_body	គ្មានអ្វី​នៅ​អាសយដ្ឋាន​នេះ. តំណ​អញ្ជើញ​មើលទៅ​ដូច ghalbol.com/connect/… — ពិនិត្យ​ថា​វា​ត្រូវ​បាន​ចម្លង​ពេញ.

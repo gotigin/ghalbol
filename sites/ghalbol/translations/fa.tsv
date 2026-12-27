@@ -51,18 +51,15 @@ linux_lead	بستهٔ تولید x86_64. بایگانی را باز کنید، �
 linux_download	بارگیری بستهٔ Linux
 invite_kicker	دعوت
 invite_h1	در GhalBol بپیوندید
-invite_embedded_title	درون اپ دیگری باز شده (مثلاً WhatsApp)
-invite_embedded_body	این مرورگر درونی نمی‌تواند GhalBol را باز کند. منو را بزنید و این صفحه را در Chrome باز کنید، یا پیوند اپ را کپی کرده در GhalBol → پیوستن بچسبانید.
-invite_hint	پایین «باز کردن در GhalBol» را بزنید. اگر چیزی نشد، پیوند اپ را کپی کرده در GhalBol (پیوستن) بچسبانید.
+invite_come_back	به این صفحه برگردید و دعوت را باز کنید.
+invite_again	به گفتگو برگردید و دوباره روی دعوت بزنید، یا پیوند را کپی کنید و در GhalBol در بخش “پیوستن” بچسبانید.
+invite_not_here	GhalBol هنوز روی این دستگاه کار نمی‌کند. این دعوت را روی گوشی Android یا رایانهٔ Linux باز کنید.
 invite_open	باز کردن در GhalBol
 copy_web	کپی پیوند وب
-copy_app	کپی پیوند اپ
 invite_install	نصب اپ
-invite_bad	پیوندی مانند این به کار ببرید: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} کپی شد
 copy_prompt	این {label} را کپی کنید
 label_web	پیوند وب
-label_app	پیوند اپ
 notfound_title	صفحه پیدا نشد — GhalBol
 notfound_h1	صفحه پیدا نشد
 notfound_body	در این نشانی چیزی نیست. پیوند دعوت این‌گونه است: ghalbol.com/connect/… — بررسی کنید کامل کپی شده باشد.

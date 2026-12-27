@@ -51,18 +51,15 @@ linux_lead	x86_64 ražošanas pakotne. Atpakojiet arhīvu un palaidiet ./install
 linux_download	Lejupielādēt Linux pakotni
 invite_kicker	Uzaicinājums
 invite_h1	Pievienojieties GhalBol
-invite_embedded_title	Atvērts citā lietotnē (piem. WhatsApp)
-invite_embedded_body	Šis iebūvētais pārlūks nevar atvērt GhalBol. Pieskarieties izvēlnei un atveriet šo lapu Chrome, vai kopējiet lietotnes saiti un ielīmējiet to GhalBol → Pievienoties.
-invite_hint	Zemāk pieskarieties Atvērt GhalBol. Ja nekas nenotiek, kopējiet lietotnes saiti un ielīmējiet to GhalBol (Pievienoties).
+invite_come_back	Atgriezieties šajā lapā un atveriet uzaicinājumu.
+invite_again	Atgriezieties tērzēšanā un vēlreiz pieskarieties uzaicinājumam vai nokopējiet saiti un ielīmējiet to GhalBol sadaļā “Pievienoties”.
+invite_not_here	GhalBol šajā ierīcē vēl nedarbojas. Atveriet šo uzaicinājumu Android tālrunī vai Linux datorā.
 invite_open	Atvērt GhalBol
 copy_web	Kopēt tīmekļa saiti
-copy_app	Kopēt lietotnes saiti
 invite_install	Instalēt lietotni
-invite_bad	Izmantojiet saiti, piemēram, https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} ir nokopēts
 copy_prompt	Kopēt šo {label}
 label_web	Tīmekļa saite
-label_app	Lietotnes saite
 notfound_title	Lapa nav atrasta — GhalBol
 notfound_h1	Lapa nav atrasta
 notfound_body	Šajā adresē nekā nav. Uzaicinājuma saite izskatās kā ghalbol.com/connect/… — pārbaudiet, vai tā nokopēta pilnībā.

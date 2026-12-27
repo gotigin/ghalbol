@@ -51,18 +51,15 @@ linux_lead	Pacchetto di produzione x86_64. Estrai l'archivio, poi esegui ./insta
 linux_download	Scarica il pacchetto Linux
 invite_kicker	Invito
 invite_h1	Entra su GhalBol
-invite_embedded_title	Aperto dentro un'altra app (per es. WhatsApp)
-invite_embedded_body	Questo browser integrato non può aprire GhalBol. Tocca il menu e apri questa pagina in Chrome, oppure copia il link dell'app e incollalo in GhalBol → Unisciti.
-invite_hint	Tocca Apri in GhalBol qui sotto. Se non succede nulla, copia il link dell'app e incollalo in GhalBol (Unisciti).
+invite_come_back	Torna su questa pagina e apri l'invito.
+invite_again	Torna alla chat e tocca di nuovo l'invito, oppure copia il link e incollalo in GhalBol sotto “Unisciti”.
+invite_not_here	GhalBol non funziona ancora su questo dispositivo. Apri questo invito su un telefono Android o un computer Linux.
 invite_open	Apri in GhalBol
 copy_web	Copia link web
-copy_app	Copia link dell'app
 invite_install	Installa l'app
-invite_bad	Usa un link come https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} copiato
 copy_prompt	Copia questo {label}
 label_web	Link web
-label_app	Link dell'app
 notfound_title	Pagina non trovata — GhalBol
 notfound_h1	Pagina non trovata
 notfound_body	A questo indirizzo non c'è nulla. Un link di invito ha questa forma: ghalbol.com/connect/… — controlla che sia stato copiato per intero.

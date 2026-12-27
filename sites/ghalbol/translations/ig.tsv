@@ -51,18 +51,15 @@ linux_lead	Ngwugwu mmepụta x86_64. Wepụta ebe nchekwa wee mee ./install.sh (
 linux_download	Budata ngwugwu Linux
 invite_kicker	Ịkpọ
 invite_h1	Sonye na GhalBol
-invite_embedded_title	Emepere n'ime ngwa ọzọ (dịka WhatsApp)
-invite_embedded_body	Ihe nchọgharị a arụnyere enweghị ike imepe GhalBol. Kpatụ ndepụta ma mepee ibe a na Chrome, ma ọ bụ detuo njikọ ngwa tinye ya na GhalBol → Sonye.
-invite_hint	N'okpuru kpatụ Mepee na GhalBol. Ọ bụrụ na ọ nweghị ihe mere, detuo njikọ ngwa tinye ya na GhalBol (Sonye).
+invite_come_back	Laghachi na ibe a ma mepee ịkpọ ahụ.
+invite_again	Laghachi na nkata ahụ ma kpatụ ịkpọ ahụ ọzọ, ma ọ bụ detuo njikọ ahụ ma tinye ya na GhalBol n'okpuru “Sonye”.
+invite_not_here	GhalBol anaghị arụ ọrụ na ngwaọrụ a ugbu a. Mepee ịkpọ a na ekwentị Android ma ọ bụ kọmputa Linux.
 invite_open	Mepee na GhalBol
 copy_web	Detuo njikọ webụ
-copy_app	Detuo njikọ ngwa
 invite_install	Tinye ngwa
-invite_bad	Jiri njikọ dị ka https://ghalbol.com/connect/<public_key_hex>
 copy_done	E deturu {label}
 copy_prompt	Detuo {label} a
 label_web	Njikọ webụ
-label_app	Njikọ ngwa
 notfound_title	Ahụghị ibe — GhalBol
 notfound_h1	Ahụghị ibe
 notfound_body	Ọ nweghị ihe n'adreesị a. Njikọ ịkpọ dị ka ghalbol.com/connect/… — lelee na e deturu ya n'uju.

@@ -51,18 +51,15 @@ linux_lead	Pake y'umusaruro x86_64. Fungura ububiko hanyuma ukore ./install.sh (
 linux_download	Kurura pake ya Linux
 invite_kicker	Ubutumire
 invite_h1	Jya muri GhalBol
-invite_embedded_title	Byafunguwe imbere ya porogaramu ikindi (urugero WhatsApp)
-invite_embedded_body	Iyi mushakisha yubatswe ntishobora gufungura GhalBol. Kanda urutonde hanyuma ufungure iyi paji muri Chrome, cyangwa wandukure umurongo wa porogaramu ukawashyira muri GhalBol → Jya.
-invite_hint	Hasi kanda Fungura muri GhalBol. Niba ntacyo kibaye, wandukure umurongo wa porogaramu ukawashyira muri GhalBol (Jya).
+invite_come_back	Garuka kuri uru rupapuro ufungure ubutumire.
+invite_again	Subira mu kiganiro wongere ukande ku butumire, cyangwa wandukure umurongo uwushyire muri GhalBol munsi ya “Injira”.
+invite_not_here	GhalBol ntirakora kuri iki gikoresho. Fungura ubu butumire kuri telefoni ya Android cyangwa mudasobwa ya Linux.
 invite_open	Fungura muri GhalBol
 copy_web	Wandukure umurongo wa rubuga
-copy_app	Wandukure umurongo wa porogaramu
 invite_install	Shiraho porogaramu
-invite_bad	Koresha umurongo nka https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} yandukuwe
 copy_prompt	Wandukure iyi {label}
 label_web	Umurongo wa rubuga
-label_app	Umurongo wa porogaramu
 notfound_title	Paji ntiyabonetse — GhalBol
 notfound_h1	Paji ntiyabonetse
 notfound_body	Nta kintu kiri kuri iyi aderesi. Umurongo w'ubutumire usa na ghalbol.com/connect/… — reba ko wandukuwe wose.

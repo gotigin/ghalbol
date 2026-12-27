@@ -51,18 +51,15 @@ linux_lead	x86_64 ಉತ್ಪಾದನೆ ಬಂಡಲ್. ಆರ್ಕೈವ�
 linux_download	Linux ಬಂಡಲ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ
 invite_kicker	ಆಹ್ವಾನ
 invite_h1	GhalBol ಗ್ ಸೇರುಲೆ
-invite_embedded_title	ಬೇತೆ ಆ್ಯಪ್ ಉಳಯಿ ತೆರಂದ್ಂಡ್ (ಉದಾಹರಣೆ WhatsApp)
-invite_embedded_body	ಈ ಉಳಯಿದ ಬ್ರೌಸರ್ GhalBol ನ್ ತೆರೆಯೆರೆ ಆಪುಜಿ. ಮೆನು ಒತ್ತ್ ದ್ ಈ ಪುಟನ್ Chrome ಡ್ ತೆರೆಯಲೆ, ಅತ್ತ್ಂಡ ಆ್ಯಪ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ತ್ GhalBol → ಸೇರುಲೆ ಡ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
-invite_hint	ತಿರ್ತ್ GhalBol ಡ್ ತೆರೆಯಲೆ ಒತ್ತುಲೆ. ಏನ್ ಆಯಿಜಿ ಪಂಡ ಆ್ಯಪ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ತ್ GhalBol (ಸೇರುಲೆ) ಡ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+invite_come_back	ಈ ಪುಟೊಗು ಪಿರ ಬತ್ತ್ ಆಹ್ವಾನೊನು ತೆರೆಲೆ.
+invite_again	ಚಾಟ್‌ಗ್ ಪಿರ ಪೋದು ಆಹ್ವಾನೊನು ಕುಡ ಒತ್ತುಲೆ, ಇಜ್ಜಂಡ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ತ್‌ದ್ GhalBol ಡ್ “ಸೇರ್ಲೆ” ಡ್ ಅಂಟಾಲೆ.
+invite_not_here	GhalBol ನನಲಾ ಈ ಸಾಧನೊಡು ನಡಪುಜಿ. ಈ ಆಹ್ವಾನೊನು Android ಫೋನ್ ಅತ್ತಂಡ Linux ಕಂಪ್ಯೂಟರ್‌ಡ್ ತೆರೆಲೆ.
 invite_open	GhalBol ಡ್ ತೆರೆಯಲೆ
 copy_web	ವೆಬ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ಪುಲೆ
-copy_app	ಆ್ಯಪ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ಪುಲೆ
 invite_install	ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ಲೆಕ್ಕ ಲಿಂಕ್ ಬಳಸುಲೆ
 copy_done	{label} ನಕಲ್ ಆಂಡ್
 copy_prompt	ಈ {label} ನ್ ನಕಲ್ ಮಲ್ಪುಲೆ
 label_web	ವೆಬ್ ಲಿಂಕ್
-label_app	ಆ್ಯಪ್ ಲಿಂಕ್
 notfound_title	ಪುಟ ತಿಕ್ಕಿಜಿ — GhalBol
 notfound_h1	ಪುಟ ತಿಕ್ಕಿಜಿ
 notfound_body	ಈ ವಿಳಾಸಡ್ ಏನ್ ಇಜ್ಜಿ. ಆಹ್ವಾನ ಲಿಂಕ್ ghalbol.com/connect/… ಲೆಕ್ಕ ತೋಜುಂಡು — ಪೂರ್ತಿ ನಕಲ್ ಆಂಡಾ ತೂಲೆ.

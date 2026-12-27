@@ -51,18 +51,15 @@ linux_lead	x86_64 उत्पादन बंडल. अभिलेख नि�
 linux_download	Linux बंडल डाउनलोड करो
 invite_kicker	न्योतो
 invite_h1	GhalBol में जुड़ो
-invite_embedded_title	दूजा ऐप भीतर खुल्यो (ज्यूं WhatsApp)
-invite_embedded_body	ओ भीतर रो ब्राउजर GhalBol कोनी खोल सकै. मेनू दबा अर ओ पानो Chrome में खोलो, वा ऐप लिंक कॉपी कर अर GhalBol → जुड़ो में चिपकाओ.
-invite_hint	नीचे GhalBol में खोलो दबाओ. किण भी कोनी होवै तो ऐप लिंक कॉपी कर अर GhalBol (जुड़ो) में चिपकाओ.
+invite_come_back	इण पन्ना माथै पाछा आवो अर न्योतो खोलो.
+invite_again	चैट में पाछा जाय'र न्योता नै फेरूं दबावो, या लिंक कॉपी कर'र GhalBol में “जुड़ो” में चिपकावो.
+invite_not_here	GhalBol हाल इण डिवाइस माथै कोनी चालै. ओ न्योतो Android फोन या Linux कंप्यूटर माथै खोलो.
 invite_open	GhalBol में खोलो
 copy_web	वेब लिंक कॉपी करो
-copy_app	ऐप लिंक कॉपी करो
 invite_install	ऐप इंस्टॉल करो
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ज्यूं लिंक उपयोग करो
 copy_done	{label} कॉपी हो गयो
 copy_prompt	ओ {label} कॉपी करो
 label_web	वेब लिंक
-label_app	ऐप लिंक
 notfound_title	पानो कोनी मिल्यो — GhalBol
 notfound_h1	पानो कोनी मिल्यो
 notfound_body	इण पते पर किण भी कोनी. न्योतो लिंक ghalbol.com/connect/… ज्यूं दिखै है — पूरा कॉपी होयो है कि देखो.

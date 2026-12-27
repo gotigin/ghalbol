@@ -51,18 +51,15 @@ linux_lead	x86_64 दानाय बन्डल. आर्काइभ नि�
 linux_download	Linux बन्डल डाउनलोड खालाम
 invite_kicker	बोसोन
 invite_h1	GhalBol आव फोनांजाब
-invite_embedded_title	गुबुन एप सिङाव खुलिनाय (बिदिन्थि WhatsApp)
-invite_embedded_body	बे सिङनि ब्राउजारआ GhalBol खुलिनो हाया. मेनु नार आरो बे बिलाइखौ Chrome आव खुलि, एबा एप लिंक कपि खालामनानै GhalBol → फोनांजाब आव पेस्ट खालाम.
-invite_hint	गाहायाव GhalBol आव खुलिखौ नार. जेबो जायाब्ला एप लिंक कपि खालामनानै GhalBol (फोनांजाब) आव पेस्ट खालाम.
+invite_come_back	बे बिलाइआव थांफिन आरो बोसोनखौ खेव.
+invite_again	चेटआव थांफिननानै बोसोनखौ फिन नार, एबा लिंकखौ कपि खालामनानै GhalBol नि “फोनांजाब” आव पेस्ट खालाम.
+invite_not_here	GhalBol आ दासिमबो बे डिभाइसआव सोलिया. बे बोसोनखौ Android फन एबा Linux कम्पिउटारआव खेव.
 invite_open	GhalBol आव खुलि
 copy_web	वेब लिंक कपि खालाम
-copy_app	एप लिंक कपि खालाम
 invite_install	एप इन्स्टल खालाम
-invite_bad	https://ghalbol.com/connect/<public_key_hex> बादि लिंक बाहाय
 copy_done	{label} कपि जाबाय
 copy_prompt	बे {label} खौ कपि खालाम
 label_web	वेब लिंक
-label_app	एप लिंक
 notfound_title	बिलाइ मोनाखै — GhalBol
 notfound_h1	बिलाइ मोनाखै
 notfound_body	बे थंआव जेबो गैया. बोसोन लिंक आ ghalbol.com/connect/… बादि नुयो — गासैबो कपि जादों ना नाय.

@@ -51,18 +51,15 @@ linux_lead	x86_64 پیداوار بنڈل. آرکائیو کٔڑِو، پتہٕ 
 linux_download	Linux بنڈل ڈاؤن لوڈ کٔرِو
 invite_kicker	دعوت
 invite_h1	GhalBol پؠٹھ رَلِو
-invite_embedded_title	بیٛاکھ ایپ اندر کھولِو (مثال WhatsApp)
-invite_embedded_body	یہِ اندرونی براوزر چھُنہٕ GhalBol کھولِتھ ہٮ۪کان. مینو دبٲوِو تہٕ یہِ صفحہٕ Chrome منٛز کھولِو، یا ایپ لنک کاپی کٔرِو تہٕ GhalBol → رَلُن منٛز پیسٹ کٔرِو.
-invite_hint	بۄن GhalBol منٛز کھولِو دبٲوِو. اگر کینٛہہ نَہ گژھِہ، ایپ لنک کاپی کٔرِو تہٕ GhalBol (رَلُن) اندر پیسٹ کٔرِو.
+invite_come_back	یَتھ صفحَس پؠٹھ واپس یِیِو تہٕ دعوت کھولِو.
+invite_again	چیٹَس منٛز واپس گژھِو تہٕ دعوتَس پؠٹھ دُبارٕ دبٲوِو، یا لنک کاپی کٔرِو تہٕ GhalBol منٛز “شٲمِل گژھِو” منٛز پیسٹ کٔرِو.
+invite_not_here	GhalBol چھُنہٕ وُنہِ یَتھ آلَس پؠٹھ چلان. یہِ دعوت کھولِو Android فونَس یا Linux کمپیوٹرَس پؠٹھ.
 invite_open	GhalBol منٛز کھولِو
 copy_web	ویب لنک کاپی کٔرِو
-copy_app	ایپ لنک کاپی کٔرِو
 invite_install	ایپ انسٹال کٔرِو
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ہیو لنک استعمال کٔرِو
 copy_done	{label} کاپی گوو
 copy_prompt	یہِ {label} کاپی کٔرِو
 label_web	ویب لنک
-label_app	ایپ لنک
 notfound_title	صفحہٕ لَب نہٕ — GhalBol
 notfound_h1	صفحہٕ لَب نہٕ
 notfound_body	یَتھ پَتہِ پؠٹھ چھُنہٕ کینٛہہ. دعوت لنک چھُ ghalbol.com/connect/… ہیو باسان — وُچھِو زِ پوٗرٕ کاپی گوو.

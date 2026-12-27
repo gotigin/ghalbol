@@ -51,18 +51,15 @@ linux_lead	x86_64 ଉତ୍ପାଦନ ବଣ୍ଡଲ. ଆର୍କାଇଭ �
 linux_download	Linux ବଣ୍ଡଲ ଡାଉନଲୋଡ କରନ୍ତୁ
 invite_kicker	ନିମନ୍ତ୍ରଣ
 invite_h1	GhalBol ରେ ଯୋଗ ଦିଅନ୍ତୁ
-invite_embedded_title	ଅନ୍ୟ ଆପ ଭିତରେ ଖୋଲିଛି (ଯେମିତି WhatsApp)
-invite_embedded_body	ଏହି ଭିତର ବ୍ରାଉଜର GhalBol ଖୋଲିପାରିବ ନାହିଁ. ମେନୁ ଦବାଇ ଏହି ପୃଷ୍ଠା Chrome ରେ ଖୋଲନ୍ତୁ, କିମ୍ବା ଆପ ଲିଙ୍କ କପି କରି GhalBol → ଯୋଗ ଦିଅନ୍ତୁ ରେ ପେଷ୍ଟ କରନ୍ତୁ.
-invite_hint	ତଳେ GhalBol ରେ ଖୋଲନ୍ତୁ ଦବାନ୍ତୁ. କିଛି ନ ହେଲେ ଆପ ଲିଙ୍କ କପି କରି GhalBol (ଯୋଗ ଦିଅନ୍ତୁ) ରେ ପେଷ୍ଟ କରନ୍ତୁ.
+invite_come_back	ଏହି ପୃଷ୍ଠାକୁ ଫେରିଆସି ନିମନ୍ତ୍ରଣ ଖୋଲନ୍ତୁ.
+invite_again	ଚାଟକୁ ଫେରିଯାଇ ନିମନ୍ତ୍ରଣକୁ ପୁଣି ଦବାନ୍ତୁ, କିମ୍ବା ଲିଙ୍କ କପି କରି GhalBol ର “ଯୋଗ ଦିଅନ୍ତୁ” ରେ ପେଷ୍ଟ କରନ୍ତୁ.
+invite_not_here	GhalBol ଏପର୍ଯ୍ୟନ୍ତ ଏହି ଡିଭାଇସରେ ଚାଲେ ନାହିଁ. ଏହି ନିମନ୍ତ୍ରଣ ଏକ Android ଫୋନ କିମ୍ବା Linux କମ୍ପ୍ୟୁଟରରେ ଖୋଲନ୍ତୁ.
 invite_open	GhalBol ରେ ଖୋଲନ୍ତୁ
 copy_web	ୱେବ ଲିଙ୍କ କପି କରନ୍ତୁ
-copy_app	ଆପ ଲିଙ୍କ କପି କରନ୍ତୁ
 invite_install	ଆପ ଇନଷ୍ଟଲ କରନ୍ତୁ
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ପରି ଲିଙ୍କ ବ୍ୟବହାର କରନ୍ତୁ
 copy_done	{label} କପି ହେଲା
 copy_prompt	ଏହି {label} କପି କରନ୍ତୁ
 label_web	ୱେବ ଲିଙ୍କ
-label_app	ଆପ ଲିଙ୍କ
 notfound_title	ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ — GhalBol
 notfound_h1	ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ
 notfound_body	ଏହି ଠିକଣାରେ କିଛି ନାହିଁ. ନିମନ୍ତ୍ରଣ ଲିଙ୍କ ghalbol.com/connect/… ପରି ଦେଖାଯାଏ — ସମ୍ପୂର୍ଣ୍ଣ କପି ହେଲା କି ଦେଖନ୍ତୁ.

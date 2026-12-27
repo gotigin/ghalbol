@@ -51,18 +51,15 @@ linux_lead	חבילת ייצור ל-x86_64. חלצו את הארכיון, ואז
 linux_download	הורדת חבילת Linux
 invite_kicker	הזמנה
 invite_h1	הצטרפות ב-GhalBol
-invite_embedded_title	נפתח בתוך יישום אחר (למשל WhatsApp)
-invite_embedded_body	הדפדפן המובנה הזה לא יכול לפתוח את GhalBol. געו בתפריט ופתחו את העמוד הזה ב-Chrome, או העתיקו את קישור היישום והדביקו אותו ב-GhalBol → הצטרפות.
-invite_hint	געו למטה בפתיחה ב-GhalBol. אם לא קורה דבר, העתיקו את קישור היישום והדביקו אותו ב-GhalBol (הצטרפות).
+invite_come_back	חזרו לעמוד הזה ופתחו את ההזמנה.
+invite_again	חזרו לשיחה וגעו שוב בהזמנה, או העתיקו את הקישור והדביקו אותו ב-GhalBol תחת “הצטרף”.
+invite_not_here	GhalBol עדיין לא פועל במכשיר הזה. פתחו את ההזמנה הזאת בטלפון Android או במחשב Linux.
 invite_open	פתיחה ב-GhalBol
 copy_web	העתקת קישור אינטרנט
-copy_app	העתקת קישור היישום
 invite_install	התקנת היישום
-invite_bad	השתמשו בקישור כמו https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} הועתק
 copy_prompt	העתיקו את {label} הזה
 label_web	קישור אינטרנט
-label_app	קישור היישום
 notfound_title	העמוד לא נמצא — GhalBol
 notfound_h1	העמוד לא נמצא
 notfound_body	אין כלום בכתובת הזאת. קישור הזמנה נראה כך: ghalbol.com/connect/… — בדקו שהועתק במלואו.

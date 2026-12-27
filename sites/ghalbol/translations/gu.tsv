@@ -51,18 +51,15 @@ linux_lead	x86_64 ઉત્પાદન બંડલ. આર્કાઇવ ક�
 linux_download	Linux બંડલ ડાઉનલોડ
 invite_kicker	આમંત્રણ
 invite_h1	GhalBol પર જોડાઓ
-invite_embedded_title	બીજી ઍપની અંદર ખુલ્યું (દા.ત. WhatsApp)
-invite_embedded_body	આ અંદરનું બ્રાઉઝર GhalBol ખોલી શકતું નથી. મેનૂ દબાવી આ પાનું Chrome માં ખોલો, અથવા ઍપ લિંક કૉપિ કરી GhalBol → જોડાઓ માં ચોંટાડો.
-invite_hint	નીચે GhalBol માં ખોલો દબાવો. કશું ન થાય તો ઍપ લિંક કૉપિ કરી GhalBol (જોડાઓ) માં ચોંટાડો.
+invite_come_back	આ પાના પર પાછા આવો અને આમંત્રણ ખોલો.
+invite_again	ચૅટમાં પાછા જઈને આમંત્રણ પર ફરી ટૅપ કરો, અથવા લિંક કૉપિ કરીને GhalBol માં “જોડાઓ” માં પેસ્ટ કરો.
+invite_not_here	GhalBol હજુ આ ડિવાઇસ પર ચાલતું નથી. આ આમંત્રણ Android ફોન અથવા Linux કમ્પ્યુટર પર ખોલો.
 invite_open	GhalBol માં ખોલો
 copy_web	વેબ લિંક કૉપિ કરો
-copy_app	ઍપ લિંક કૉપિ કરો
 invite_install	ઍપ ઇન્સ્ટૉલ કરો
-invite_bad	આવી લિંક વાપરો: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} કૉપિ થયું
 copy_prompt	આ {label} કૉપિ કરો
 label_web	વેબ લિંક
-label_app	ઍપ લિંક
 notfound_title	પાનું મળ્યું નહીં — GhalBol
 notfound_h1	પાનું મળ્યું નહીં
 notfound_body	આ સરનામે કશું નથી. આમંત્રણ લિંક આવી દેખાય છે: ghalbol.com/connect/… — તે આખી કૉપિ થઈ છે કે નહીં તે જુઓ.

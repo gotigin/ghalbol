@@ -51,18 +51,15 @@ linux_lead	x86_64 önümçilik toplumy. Arhiwi açyp, ./install.sh (ulanyjy üç
 linux_download	Linux toplumyny göçürip almak
 invite_kicker	Çakylyk
 invite_h1	GhalBol a goşulmak
-invite_embedded_title	Başga programmanyň içinde açylan (mysal üçin WhatsApp)
-invite_embedded_body	Bu gurlan brauzer GhalBol programmasyny açyp bilmeýär. Menýuny basyň we bu sahypany Chrome da açyň, ýa-da programma baglanyşygyny göçürip GhalBol → Goşulmak içine goýuň.
-invite_hint	Aşakda GhalBol da açmak düwmesini basyň. Hiç zat bolmasa, programma baglanyşygyny göçürip GhalBol (Goşulmak) içine goýuň.
+invite_come_back	Bu sahypa dolanyp geliň we çakylygy açyň.
+invite_again	Söhbete dolanyp, çakylyga ýene basyň ýa-da baglanyşygy göçürip, GhalBol-da “Goşul” bölümine goýuň.
+invite_not_here	GhalBol bu enjamda entek işlemeýär. Bu çakylygy Android telefonda ýa-da Linux kompýuterde açyň.
 invite_open	GhalBol da açmak
 copy_web	Web baglanyşygyny göçürmek
-copy_app	Programma baglanyşygyny göçürmek
 invite_install	Programmany gurnamak
-invite_bad	https://ghalbol.com/connect/<public_key_hex> ýaly baglanyşyk ulanyň
 copy_done	{label} göçürildi
 copy_prompt	Şu {label} göçüriň
 label_web	Web baglanyşygy
-label_app	Programma baglanyşygy
 notfound_title	Sahypa tapylmady — GhalBol
 notfound_h1	Sahypa tapylmady
 notfound_body	Bu salgyda hiç zat ýok. Çakylyk baglanyşygy ghalbol.com/connect/… ýaly görünýär — doly göçürilendigini barlaň.

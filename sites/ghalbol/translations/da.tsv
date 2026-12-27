@@ -51,18 +51,15 @@ linux_lead	Produktionspakke til x86_64. Pak arkivet ud, og kør derefter ./insta
 linux_download	Hent Linux-pakken
 invite_kicker	Invitation
 invite_h1	Deltag på GhalBol
-invite_embedded_title	Åbnet inde i en anden app (f.eks. WhatsApp)
-invite_embedded_body	Denne indbyggede browser kan ikke åbne GhalBol. Tryk på menuen, og åbn siden i Chrome, eller kopiér applinket og indsæt det i GhalBol → Deltag.
-invite_hint	Tryk på Åbn i GhalBol nedenfor. Sker der ingenting, kopiér applinket og indsæt det i GhalBol (Deltag).
+invite_come_back	Kom tilbage til denne side, og åbn invitationen.
+invite_again	Gå tilbage til chatten og tryk på invitationen igen, eller kopiér linket og indsæt det i GhalBol under “Deltag”.
+invite_not_here	GhalBol fungerer endnu ikke på denne enhed. Åbn invitationen på en Android-telefon eller en Linux-computer.
 invite_open	Åbn i GhalBol
 copy_web	Kopiér weblink
-copy_app	Kopiér applink
 invite_install	Installer appen
-invite_bad	Brug et link som https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} kopieret
 copy_prompt	Kopiér denne {label}
 label_web	Weblink
-label_app	Applink
 notfound_title	Siden blev ikke fundet — GhalBol
 notfound_h1	Siden blev ikke fundet
 notfound_body	Der er intet på denne adresse. Et invitationslink ser sådan ud: ghalbol.com/connect/… — tjek, at det blev kopieret helt.

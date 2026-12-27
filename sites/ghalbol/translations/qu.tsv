@@ -51,18 +51,15 @@ linux_lead	x86_64 ruway q'ipi. Waqaychata kichay chaymanta ./install.sh (sapa ll
 linux_download	Linux q'ipita uraykachiy
 invite_kicker	Waqyay
 invite_h1	GhalBolman yaykuy
-invite_embedded_title	Huk app ukhupi kichasqa (hina WhatsApp)
-invite_embedded_body	Kay ukhu wamp'uqqa manam GhalBol ta kichayta atinchu. Akllanata ñit'iy kay raphita Chromepi kichay, icha app t'inkiyta kikinchay GhalBol → Yaykuy ukhupi churay.
-invite_hint	Uraypi GhalBol ukhupi kichay ñit'iy. Mana imapas ruwakuptinqa, app t'inkiyta kikinchay GhalBol (Yaykuy) ukhupi churay.
+invite_come_back	Kay raphiman kutimuy, waqyayta kichay.
+invite_again	Rimanakuyman kutiy, waqyayta huktawan ñit'iy, icha t'inkiyta kikinchaspa GhalBolpi “Yaykuy” nisqapi churay.
+invite_not_here	GhalBol manaraqmi kay aparatupi llamk'anchu. Kay waqyayta Android telefonopi icha Linux computadorapi kichay.
 invite_open	GhalBol ukhupi kichay
 copy_web	Web t'inkiyta kikinchay
-copy_app	App t'inkiyta kikinchay
 invite_install	App ta churay
-invite_bad	https://ghalbol.com/connect/<public_key_hex> hina t'inkiyta llamk'achiy
 copy_done	{label} kikinchasqa
 copy_prompt	Kay {label} ta kikinchay
 label_web	Web t'inkiy
-label_app	App t'inkiy
 notfound_title	Raphi mana tarisqachu — GhalBol
 notfound_h1	Raphi mana tarisqachu
 notfound_body	Kay tiyanapi manam imapas kanchu. Waqyay t'inkiyqa ghalbol.com/connect/… hina rikukun — hunt'a kikinchasqachu qhaway.

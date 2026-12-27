@@ -51,18 +51,15 @@ linux_lead	Bundle ng produksyon na x86_64. I-extract ang archive, saka patakbuhi
 linux_download	I-download ang bundle ng Linux
 invite_kicker	Imbitasyon
 invite_h1	Sumali sa GhalBol
-invite_embedded_title	Binuksan sa loob ng ibang app (hal. WhatsApp)
-invite_embedded_body	Hindi mabuksan ng built-in na browser na ito ang GhalBol. I-tap ang menu at buksan ang pahinang ito sa Chrome, o kopyahin ang link ng app at i-paste sa GhalBol → Sumali.
-invite_hint	I-tap ang Buksan sa GhalBol sa ibaba. Kung walang mangyari, kopyahin ang link ng app at i-paste sa GhalBol (Sumali).
+invite_come_back	Bumalik sa pahinang ito at buksan ang imbitasyon.
+invite_again	Bumalik sa chat at i-tap muli ang imbitasyon, o kopyahin ang link at i-paste sa GhalBol sa ilalim ng “Sumali”.
+invite_not_here	Hindi pa gumagana ang GhalBol sa device na ito. Buksan ang imbitasyong ito sa isang Android phone o Linux computer.
 invite_open	Buksan sa GhalBol
 copy_web	Kopyahin ang link sa web
-copy_app	Kopyahin ang link ng app
 invite_install	I-install ang app
-invite_bad	Gumamit ng link na gaya ng https://ghalbol.com/connect/<public_key_hex>
 copy_done	Nakopya ang {label}
 copy_prompt	Kopyahin ang {label} na ito
 label_web	Link sa web
-label_app	Link ng app
 notfound_title	Hindi natagpuan ang pahina — GhalBol
 notfound_h1	Hindi natagpuan ang pahina
 notfound_body	Walang anuman sa adres na ito. Ang link ng imbitasyon ay mukhang ghalbol.com/connect/… — tiyaking nakopya nang buo.

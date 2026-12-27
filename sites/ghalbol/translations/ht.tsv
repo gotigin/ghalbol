@@ -51,18 +51,15 @@ linux_lead	Pake pwodiksyon x86_64. Dekonprese achiv la, epi kouri ./install.sh (
 linux_download	Telechaje pake Linux la
 invite_kicker	Envitasyon
 invite_h1	Antre nan GhalBol
-invite_embedded_title	Louvri anndan yon lòt aplikasyon (pa egzanp WhatsApp)
-invite_embedded_body	Navigatè entegre sa a pa ka louvri GhalBol. Peze meni an epi louvri paj sa a nan Chrome, oswa kopye lyen aplikasyon an epi kole li nan GhalBol → Antre.
-invite_hint	Peze Louvri nan GhalBol anba a. Si anyen pa rive, kopye lyen aplikasyon an epi kole li nan GhalBol (Antre).
+invite_come_back	Tounen sou paj sa a epi louvri envitasyon an.
+invite_again	Tounen nan chat la epi peze envitasyon an ankò, oswa kopye lyen an epi kole l nan GhalBol anba “Antre”.
+invite_not_here	GhalBol poko mache sou aparèy sa a. Louvri envitasyon sa a sou yon telefòn Android oswa yon òdinatè Linux.
 invite_open	Louvri nan GhalBol
 copy_web	Kopye lyen wèb la
-copy_app	Kopye lyen aplikasyon an
 invite_install	Enstale aplikasyon an
-invite_bad	Sèvi ak yon lyen tankou https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} kopye
 copy_prompt	Kopye {label} sa a
 label_web	Lyen wèb
-label_app	Lyen aplikasyon
 notfound_title	Paj la pa jwenn — GhalBol
 notfound_h1	Paj la pa jwenn
 notfound_body	Pa gen anyen nan adrès sa a. Yon lyen envitasyon sanble ak ghalbol.com/connect/… — verifye li te kopye nèt.

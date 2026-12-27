@@ -51,18 +51,15 @@ linux_lead	x86_64 ಉತ್ಪಾದನಾ ಕಟ್ಟು. ಆರ್ಕೈವ�
 linux_download	Linux ಕಟ್ಟು ಡೌನ್‌ಲೋಡ್
 invite_kicker	ಆಹ್ವಾನ
 invite_h1	GhalBol ನಲ್ಲಿ ಸೇರಿ
-invite_embedded_title	ಬೇರೆ ಅಪ್ಲಿಕೇಶನ್ ಒಳಗೆ ತೆರೆಯಲಾಗಿದೆ (ಉದಾ. WhatsApp)
-invite_embedded_body	ಈ ಒಳ ಬ್ರೌಸರ್ GhalBol ಅನ್ನು ತೆರೆಯಲಾರದು. ಮೆನು ಒತ್ತಿ ಈ ಪುಟವನ್ನು Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ, ಅಥವಾ ಅಪ್ಲಿಕೇಶನ್ ಕೊಂಡಿಯನ್ನು ನಕಲಿಸಿ GhalBol → ಸೇರಿ ಯಲ್ಲಿ ಅಂಟಿಸಿ.
-invite_hint	ಕೆಳಗೆ GhalBol ನಲ್ಲಿ ತೆರೆಯಿರಿ ಒತ್ತಿ. ಏನೂ ಆಗದಿದ್ದರೆ ಅಪ್ಲಿಕೇಶನ್ ಕೊಂಡಿಯನ್ನು ನಕಲಿಸಿ GhalBol (ಸೇರಿ) ಯಲ್ಲಿ ಅಂಟಿಸಿ.
+invite_come_back	ಈ ಪುಟಕ್ಕೆ ಮರಳಿ ಬಂದು ಆಹ್ವಾನವನ್ನು ತೆರೆಯಿರಿ.
+invite_again	ಚಾಟ್‌ಗೆ ಮರಳಿ ಹೋಗಿ ಆಹ್ವಾನವನ್ನು ಮತ್ತೆ ಒತ್ತಿ, ಅಥವಾ ಕೊಂಡಿಯನ್ನು ನಕಲಿಸಿ GhalBol ನಲ್ಲಿ “ಸೇರಿ” ಅಡಿಯಲ್ಲಿ ಅಂಟಿಸಿ.
+invite_not_here	GhalBol ಇನ್ನೂ ಈ ಸಾಧನದಲ್ಲಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. ಈ ಆಹ್ವಾನವನ್ನು Android ಫೋನ್ ಅಥವಾ Linux ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.
 invite_open	GhalBol ನಲ್ಲಿ ತೆರೆಯಿರಿ
 copy_web	ವೆಬ್ ಕೊಂಡಿ ನಕಲಿಸಿ
-copy_app	ಅಪ್ಲಿಕೇಶನ್ ಕೊಂಡಿ ನಕಲಿಸಿ
 invite_install	ಅಪ್ಲಿಕೇಶನ್ ಅನುಸ್ಥಾಪಿಸಿ
-invite_bad	ಹೀಗಿನ ಕೊಂಡಿಯನ್ನು ಬಳಸಿ: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} ನಕಲಿಸಲಾಗಿದೆ
 copy_prompt	ಈ {label} ಅನ್ನು ನಕಲಿಸಿ
 label_web	ವೆಬ್ ಕೊಂಡಿ
-label_app	ಅಪ್ಲಿಕೇಶನ್ ಕೊಂಡಿ
 notfound_title	ಪುಟ ಸಿಗಲಿಲ್ಲ — GhalBol
 notfound_h1	ಪುಟ ಸಿಗಲಿಲ್ಲ
 notfound_body	ಈ ವಿಳಾಸದಲ್ಲಿ ಏನೂ ಇಲ್ಲ. ಆಹ್ವಾನ ಕೊಂಡಿ ಹೀಗೆ ಕಾಣುತ್ತದೆ: ghalbol.com/connect/… — ಅದು ಪೂರ್ಣ ನಕಲಾಗಿದೆಯೇ ನೋಡಿ.

@@ -51,18 +51,15 @@ linux_lead	x86_64 の製品版一式。書庫を展開し、./install.sh（ユ�
 linux_download	Linux 一式をダウンロード
 invite_kicker	招待
 invite_h1	GhalBol に参加
-invite_embedded_title	別のアプリの中で開かれた（例: WhatsApp）
-invite_embedded_body	この内蔵ブラウザは GhalBol を開けません。メニューからこのページを Chrome で開くか、アプリのリンクをコピーして GhalBol → 参加 に貼り付けてください。
-invite_hint	下の「GhalBol で開く」を押します。何も起きなければ、アプリのリンクをコピーして GhalBol（参加）に貼り付けてください。
+invite_come_back	このページに戻って招待を開いてください。
+invite_again	チャットに戻って招待をもう一度タップするか、リンクをコピーして GhalBol の「参加」に貼り付けてください。
+invite_not_here	GhalBol はまだこの端末では使えません。この招待を Android スマートフォンか Linux パソコンで開いてください。
 invite_open	GhalBol で開く
 copy_web	ウェブリンクをコピー
-copy_app	アプリのリンクをコピー
 invite_install	アプリをインストール
-invite_bad	次のようなリンクを使います: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} をコピーしました
 copy_prompt	この {label} をコピー
 label_web	ウェブリンク
-label_app	アプリのリンク
 notfound_title	ページが見つかりません — GhalBol
 notfound_h1	ページが見つかりません
 notfound_body	このアドレスには何もありません。招待リンクは ghalbol.com/connect/… のような形です — すべてコピーされたか確認してください。

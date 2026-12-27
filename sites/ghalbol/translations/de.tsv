@@ -51,18 +51,15 @@ linux_lead	Produktionspaket für x86_64. Entpacken Sie das Archiv, dann führen 
 linux_download	Linux-Paket herunterladen
 invite_kicker	Einladung
 invite_h1	Bei GhalBol mitmachen
-invite_embedded_title	In einer anderen App geöffnet (z. B. WhatsApp)
-invite_embedded_body	Dieser eingebaute Browser kann GhalBol nicht öffnen. Tippen Sie auf das Menü und öffnen Sie diese Seite in Chrome, oder kopieren Sie den App-Link und fügen Sie ihn unter GhalBol → Beitreten ein.
-invite_hint	Tippen Sie unten auf In GhalBol öffnen. Passiert nichts, kopieren Sie den App-Link und fügen Sie ihn in GhalBol (Beitreten) ein.
+invite_come_back	Kommen Sie auf diese Seite zurück und öffnen Sie die Einladung.
+invite_again	Gehen Sie zurück zum Chat und tippen Sie noch einmal auf die Einladung, oder kopieren Sie den Link und fügen Sie ihn in GhalBol unter “Beitreten” ein.
+invite_not_here	GhalBol läuft auf diesem Gerät noch nicht. Öffnen Sie diese Einladung auf einem Android-Telefon oder einem Linux-Computer.
 invite_open	In GhalBol öffnen
 copy_web	Weblink kopieren
-copy_app	App-Link kopieren
 invite_install	App installieren
-invite_bad	Verwenden Sie einen Link wie https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} kopiert
 copy_prompt	Diesen {label} kopieren
 label_web	Weblink
-label_app	App-Link
 notfound_title	Seite nicht gefunden — GhalBol
 notfound_h1	Seite nicht gefunden
 notfound_body	Unter dieser Adresse liegt nichts. Ein Einladungslink sieht so aus: ghalbol.com/connect/… — prüfen Sie, ob er vollständig kopiert wurde.
