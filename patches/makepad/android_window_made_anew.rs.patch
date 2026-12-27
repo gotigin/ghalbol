@@ -1,0 +1,196 @@
+diff --git a/platform/src/os/linux/android/android.rs b/platform/src/os/linux/android/android.rs
+index 9e1b8479..b416ae49 100644
+--- a/platform/src/os/linux/android/android.rs
++++ b/platform/src/os/linux/android/android.rs
+@@ -1328,6 +1328,8 @@ pub(crate) fn handle_message(&mut self, msg: FromJavaMessage) {
+                 if !self.os.ignore_destroy {
+                     self.call_event_handler(&Event::Shutdown);
+                     self.os.quit = true;
++                } else {
++                    android_jni::render_thread_stays();
+                 }
+ 
+                 self.os.ignore_destroy = false;
+@@ -1993,7 +1995,8 @@ pub fn android_entry<F>(activity: *const std::ffi::c_void, startup: F)
+         let activity_thread_id = unsafe { libc_sys::syscall(libc_sys::SYS_GETTID) as u64 };
+         let activity_handle = unsafe { android_jni::fetch_activity_handle(activity) };
+ 
+-        let already_running = android_jni::from_java_messages_already_set();
++        let already_running = android_jni::wait_for_leaving_render_thread()
++            && android_jni::from_java_messages_already_set();
+ 
+         if already_running {
+             android_jni::jni_update_activity(activity_handle);
+@@ -2011,10 +2014,13 @@ pub fn android_entry<F>(activity: *const std::ffi::c_void, startup: F)
+         install_android_panic_hook();
+ 
+         android_jni::jni_set_activity(activity_handle);
++        let render_number = android_jni::new_render_thread();
+         android_jni::jni_set_from_java_tx(from_java_tx);
+ 
+         // lets start a thread
+         std::thread::spawn(move || {
++            // Declared first, so it goes last.
++            let _runs = android_jni::RenderThreadRuns::new(render_number);
+             // SAFETY: This attaches the current thread to the JVM. It's safe as long as we're in the correct thread.
+             unsafe { attach_jni_env() };
+             let mut cx = startup();
+@@ -2073,6 +2079,8 @@ pub fn android_entry<F>(activity: *const std::ffi::c_void, startup: F)
+                         }
+                         signal_surface_ack(&ack);
+                     }
++                    // Nothing is drawn yet: wait for the next activity's surface.
++                    Ok(FromJavaMessage::Destroy) => android_jni::render_thread_stays(),
+                     _ => (),
+                 }
+ 
+diff --git a/platform/src/os/linux/android/android_jni.rs b/platform/src/os/linux/android/android_jni.rs
+index f47c5308..6f540885 100644
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -15,6 +15,7 @@
+     },
+     makepad_android_state::{get_activity, get_java_vm},
+     std::ffi::c_uint,
++    std::sync::atomic::{AtomicBool, Ordering},
+     std::sync::{Arc, Condvar, Mutex},
+     std::time::Duration,
+     std::{
+@@ -275,7 +276,83 @@ pub fn from_java_messages_already_set() -> bool {
+ }
+ 
+ pub fn from_java_messages_clear() {
+-    *MESSAGES_TX.lock().unwrap() = None;
++    // A newer render thread has its own channel by now.
++    let newest = RENDER_THREAD.0.lock().unwrap();
++    if newest.number == RENDER_NUMBER.get() {
++        *MESSAGES_TX.lock().unwrap() = None;
++    }
++}
++
++struct RenderThread {
++    /// The newest one, counted from 1.
++    number: u64,
++    running: bool,
++    /// Its activity is gone, and it is about to end.
++    leaving: bool,
++}
++
++static RENDER_THREAD: (Mutex<RenderThread>, Condvar) = (
++    Mutex::new(RenderThread {
++        number: 0,
++        running: false,
++        leaving: false,
++    }),
++    Condvar::new(),
++);
++
++thread_local! {
++    static RENDER_NUMBER: Cell<u64> = const { Cell::new(0) };
++}
++
++/// Android can destroy the activity and make the next one at once, in the same process. The render
++/// thread of the first one is still ending then, and would swallow the messages of the second. So
++/// wait for its end. False if it takes too long; Android calls an app hung after five seconds.
++pub fn wait_for_leaving_render_thread() -> bool {
++    let (lock, ended) = &RENDER_THREAD;
++    let (thread, timeout) = ended
++        .wait_timeout_while(lock.lock().unwrap(), Duration::from_millis(2500), |thread| {
++            thread.running && thread.leaving
++        })
++        .unwrap();
++    drop(thread);
++    !timeout.timed_out()
++}
++
++/// Call before the render thread starts, and hand the number to it.
++pub fn new_render_thread() -> u64 {
++    let mut thread = RENDER_THREAD.0.lock().unwrap();
++    thread.number += 1;
++    thread.running = true;
++    thread.leaving = false;
++    thread.number
++}
++
++/// The activity is gone, but this thread goes on with the next one.
++pub fn render_thread_stays() {
++    let (lock, ended) = &RENDER_THREAD;
++    lock.lock().unwrap().leaving = false;
++    ended.notify_all();
++}
++
++/// Lives as long as the render thread.
++pub struct RenderThreadRuns;
++
++impl RenderThreadRuns {
++    pub fn new(number: u64) -> Self {
++        RENDER_NUMBER.set(number);
++        Self
++    }
++}
++
++impl Drop for RenderThreadRuns {
++    fn drop(&mut self) {
++        let (lock, ended) = &RENDER_THREAD;
++        let mut thread = lock.lock().unwrap();
++        if thread.number == RENDER_NUMBER.get() {
++            thread.running = false;
++            ended.notify_all();
++        }
++    }
+ }
+ 
+ pub fn jni_update_activity(activity_handle: jni_sys::jobject) {
+@@ -629,14 +706,22 @@ unsafe fn create_native_window_with_env(
+     _data: *mut ndk_sys::AChoreographerFrameCallbackData,
+     _user_data: *mut std::ffi::c_void,
+ ) {
++    VSYNC_POSTED.store(false, Ordering::Relaxed);
+     send_from_java_message(FromJavaMessage::RenderLoop);
+     post_vsync_callback();
+ }
+ 
++/// One is on its way; it may be left from the activity before.
++#[cfg(not(no_android_choreographer))]
++static VSYNC_POSTED: AtomicBool = AtomicBool::new(false);
++
+ #[cfg(not(no_android_choreographer))]
+ pub unsafe fn post_vsync_callback() {
+     if let Some(post_callback) = CHOREOGRAPHER_POST_CALLBACK_FN {
+-        if !CHOREOGRAPHER.is_null() && from_java_messages_already_set() {
++        if !CHOREOGRAPHER.is_null()
++            && from_java_messages_already_set()
++            && !VSYNC_POSTED.swap(true, Ordering::Relaxed)
++        {
+             post_callback(CHOREOGRAPHER, Some(vsync_callback), std::ptr::null_mut());
+         }
+     }
+@@ -646,6 +731,7 @@ pub unsafe fn post_vsync_callback() {
+ /// (API < 29, and `no_android_choreographer` builds such as OHOS). A dedicated
+ /// thread paces frames manually, since there is no system vsync callback.
+ fn init_simple_render_loop(device_refresh_rate: f32) {
++    let number = RENDER_THREAD.0.lock().unwrap().number;
+     std::thread::spawn(move || {
+         let mut last_frame_time = std::time::Instant::now();
+         let target_frame_time = std::time::Duration::from_secs_f32(1.0 / device_refresh_rate);
+@@ -668,7 +754,10 @@ fn init_simple_render_loop(device_refresh_rate: f32) {
+             // here on the first iteration and only becomes `None` at genuine
+             // shutdown. The check is at the top of the loop, before the send,
+             // so a shutdown during the sleep produces no stray send.
+-            if !from_java_messages_already_set() {
++            // A newer render thread has a loop of its own.
++            if !from_java_messages_already_set()
++                || RENDER_THREAD.0.lock().unwrap().number != number
++            {
+                 break;
+             }
+ 
+@@ -766,6 +855,8 @@ fn init_simple_render_loop(device_refresh_rate: f32) {
+     _: *mut jni_sys::JNIEnv,
+     _: jni_sys::jobject,
+ ) {
++    // First, so that the thread can take it back.
++    RENDER_THREAD.0.lock().unwrap().leaving = true;
+     send_from_java_message(FromJavaMessage::Destroy);
+ }
+ 
