@@ -7,6 +7,10 @@ name: Packages
 
 on:
   workflow_dispatch:
+    inputs:
+      source_tag:
+        description: Build the AUR source package from this published tag (empty = this branch)
+        default: ""
   push:
     tags: ["v*"]
   pull_request:
@@ -89,7 +93,7 @@ jobs:
       - name: Install and start
         run: |
           chown builder dist/ghalbol-linux-x64.pkg.tar.zst
-          runuser -u builder -- ./scripts/linux/publish_aur.sh --try dist/ghalbol-linux-x64.pkg.tar.zst
+          runuser -u builder -- ./scripts/linux/publish_aur.sh ghalbol-bin --try dist/ghalbol-linux-x64.pkg.tar.zst
           pacman -U --noconfirm dist/ghalbol-linux-x64.pkg.tar.zst
           ./scripts/linux/check_installed_package.sh
       - uses: actions/upload-artifact@v4
@@ -97,6 +101,60 @@ jobs:
           name: arch
           path: dist/ghalbol-linux-x64.pkg.tar.zst
           if-no-files-found: error
+
+  # What a person's computer does with the AUR package "ghalbol": only the packages that it names
+  # itself are there.
+  arch-source:
+    name: Arch Linux, built from source
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    env:
+      SOURCE_TAG: ${{ inputs.source_tag }}
+    steps:
+      - run: pacman -Syu --noconfirm --needed git
+      - uses: actions/checkout@v6
+      - name: Build
+        run: |
+          git config --global --add safe.directory "$PWD"
+          ver="$(sed -n 's/^version = "\(.*\)"$/\1/p' apps/ghalbol/Cargo.toml | head -1)"
+          useradd -m builder
+          install -d -o builder /var/tmp/aur
+          if [ -n "$SOURCE_TAG" ]; then
+            curl -fsSL -o /var/tmp/aur/source.tar.gz "https://github.com/gotigin/ghalbol/archive/refs/tags/$SOURCE_TAG.tar.gz"
+          else
+            git archive --prefix="ghalbol-$ver/" -o /var/tmp/aur/source.tar.gz HEAD
+          fi
+          ./scripts/linux/publish_aur.sh ghalbol --print >/var/tmp/aur/PKGBUILD
+          (source /var/tmp/aur/PKGBUILD; pacman -S --noconfirm --needed "${depends[@]}" "${makedepends[@]}")
+          rustc --version
+          free_kb() { awk '/^MemAvailable/ {print $2}' /proc/meminfo; }
+          before="$(free_kb)"
+          (while sleep 1; do free_kb; done) >/var/tmp/aur/memory &
+          start="$SECONDS"
+          runuser -u builder -- env PKGDEST=/var/tmp/aur ./scripts/linux/publish_aur.sh ghalbol --try /var/tmp/aur/source.tar.gz
+          kill $!
+          lowest="$(sort -n /var/tmp/aur/memory | head -1)"
+          echo "Build: $(( (SECONDS - start) / 60 )) min $(( (SECONDS - start) % 60 )) s with $(nproc) processors, at most $(( (before - lowest) / 1024 )) MB memory"
+        shell: bash
+      - name: Install and start
+        run: |
+          pacman -S --noconfirm --needed xorg-server-xvfb
+          pacman -U --noconfirm /var/tmp/aur/ghalbol-[0-9]*.pkg.tar.zst
+          ./scripts/linux/check_installed_package.sh
+        shell: bash
+      - name: Only one of ghalbol and ghalbol-bin
+        run: |
+          runuser -u builder -- env PKGDEST=/var/tmp/aur ./scripts/linux/publish_aur.sh ghalbol-bin --try /var/tmp/aur/ghalbol-[0-9]*.pkg.tar.zst
+          if pacman -U --noconfirm /var/tmp/aur/ghalbol-bin-*.pkg.tar.zst; then
+            echo "both packages could be installed" >&2
+            exit 1
+          fi
+          # pacman asks before it replaces one with the other.
+          yes | pacman -U /var/tmp/aur/ghalbol-bin-*.pkg.tar.zst || [ "${PIPESTATUS[1]}" = 0 ]
+          pacman -Q ghalbol-bin
+          if pacman -Qq | grep -qx ghalbol; then exit 1; fi
+          ./scripts/linux/check_installed_package.sh
+        shell: bash
 
   try-linux:
     name: Install on ${{ matrix.image }}
