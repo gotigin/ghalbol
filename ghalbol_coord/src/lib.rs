@@ -1,4 +1,4 @@
-//! Ghal Bol coordination server — presence and endpoint discovery only.
+//! GhalBol coordination server — presence and endpoint discovery only.
 //!
 //! Does not store message content or transcripts. See workspace `README.md`.
 

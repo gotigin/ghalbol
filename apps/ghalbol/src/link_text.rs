@@ -98,7 +98,11 @@ impl LinkText {
         }
         let shift = if self.draw_text.ink_centered { text.ink_center_offset_in_lpxs() } else { 0.0 };
         let scale = self.draw_text.font_scale as f64;
+        // Drawing leaves the color of the last letter behind. After a link at the end, all words
+        // would be drawn as a link the next time.
+        let words = self.draw_text.color;
         let origin = self.draw_text.draw_walk_laidout(cx, walk, &text).pos;
+        self.draw_text.color = words;
         self.draw_line.color = self.link_color;
         for (i, link) in self.links.iter().enumerate() {
             for (rect, base) in spots_of(&text, &link.at) {

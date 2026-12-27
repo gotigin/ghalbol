@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ghal Bol — per-user Linux install from an extracted package (no root).
+# GhalBol — per-user Linux install from an extracted package (no root).
 # Copies the package to ~/.local/lib/<slug>/, links ~/.local/bin/<bin>, and adds the
 # menu entry + icon. The app itself keeps the menu entry current and adds login
 # autostart each time it starts.

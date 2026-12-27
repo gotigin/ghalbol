@@ -1,4 +1,4 @@
-# Ghal Bol web (ghalbol.com)
+# GhalBol web (ghalbol.com)
 
 Public site at **https://ghalbol.com** and **https://www.ghalbol.com** (Firebase
 Hosting). The home `/` is a **Makepad 2 wasm page** (`sites/ghalbol/src/`,
@@ -9,7 +9,7 @@ desktop app (`ghalbol_app`) or the Android app — not in the browser.
 
 ## Languages + countries (hard rule)
 
-Same Gotigin product floor: every Ghal Bol **app and website** supports the
+Same Gotigin product floor: every GhalBol **app and website** supports the
 full language catalogue (**115+ languages**) and **199 countries**.
 The Makepad home reads the language packs itself (`#l=<code>`, else the stored
 choice); `src/locale.rs` mirrors `i18n/en.tsv` for English. The HTML pages
@@ -72,7 +72,7 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 | Makepad fixes | `sites/ghalbol/patches/makepad/` — see [Makepad patches](#makepad-patches-and-what-they-change-in-the-app) |
 
 Home page structure mirrors Kumkaj/Wadhu brand sites (topbar + hero + product
-bands + platforms + footer) with the Ghal Bol palette from
+bands + platforms + footer) with the GhalBol palette from
 [MAKEPAD_UI.md](MAKEPAD_UI.md) § Palette.
 
 ### Staging (`scripts/stage-public.sh`)
@@ -330,12 +330,12 @@ or third-party analytics SDKs — see [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
 | Situation | What happens |
 |-----------|----------------|
-| **Android + app installed + App Links verified** | `https://ghalbol.com/connect/…` opens **Ghal Bol** directly |
-| **Android + app installed, verification pending** | Browser shows this page; **Open in Ghal Bol** is a real `<a href="ghalbol://connect/…">` |
+| **Android + app installed + App Links verified** | `https://ghalbol.com/connect/…` opens **GhalBol** directly |
+| **Android + app installed, verification pending** | Browser shows this page; **Open in GhalBol** is a real `<a href="ghalbol://connect/…">` |
 | **No app installed** | Web page links to Play Store or the Linux download |
-| **Desktop browser** | Same invite page. If Ghal Bol is installed, `ghalbol://connect/…` opens the app and joins after unlock. Otherwise paste the link in **Join**. |
+| **Desktop browser** | Same invite page. If GhalBol is installed, `ghalbol://connect/…` opens the app and joins after unlock. Otherwise paste the link in **Join**. |
 
-**Open in Ghal Bol** is an HTML link. Do not navigate to `ghalbol://` from
+**Open in GhalBol** is an HTML link. Do not navigate to `ghalbol://` from
 script alone; Chrome blocks that unless the user taps the link.
 
 Details: [ANDROID_APP_LINKS.md](ANDROID_APP_LINKS.md), [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md).

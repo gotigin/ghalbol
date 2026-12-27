@@ -14,14 +14,14 @@ data_deletion	ডাটা মচি পেলোৱা
 cancellation	বাতিল নীতি
 about	আমাৰ বিষয়ে
 back_home	ঘৰলৈ উভতি যাওক
-home_title	Ghal Bol — গোপন বাৰ্তাবাহক
+home_title	GhalBol — গোপন বাৰ্তাবাহক
 hero_title	আপোনাৰ গোপন কথা.
 hero_lede	1:1 পাঠ আৰু মাত/ভিডিঅ' কল — ফোন নম্বৰ নাই, চাবি আৰু প্ৰতিলিপি আপোনাৰ সঁজুলিত.
 cta_see	বাৰ্তাবাহক চাওক
 cta_play	Play ত পাওক
-hero_alt	Ghal Bol: প্ৰকৃত সময়ত, ব্যক্তিগত, সঁজুলিৰ পৰা সঁজুলিলৈ বাৰ্তা আৰু কল
+hero_alt	GhalBol: প্ৰকৃত সময়ত, ব্যক্তিগত, সঁজুলিৰ পৰা সঁজুলিলৈ বাৰ্তা আৰু কল
 product_eyebrow	সামগ্ৰী
-product_title	Ghal Bol বাৰ্তাবাহক
+product_title	GhalBol বাৰ্তাবাহক
 feat_e2e_title	দুয়ো মূৰৰ পৰা কথা
 feat_e2e_body	বাৰ্তা আপোনাৰ সঁজুলিত মোহৰ লগাই. ডেলিভাৰী বাকচত প্ৰাপ্তকাৰীয়ে মানি নোলোৱালৈকে কেৱল অস্বচ্ছ গোপন পাঠ থাকে.
 feat_call_title	মাত আৰু ভিডিঅ' কল
@@ -30,31 +30,31 @@ feat_id_title	সঁজুলিৰ নিজৰ পৰিচয়
 feat_id_body	প্ৰতিটো ইনষ্টলে স্থানীয় ক্ৰিপ্টোগ্ৰাফিক পৰিচয় সৃষ্টি কৰে. QR বা লিংকৰে নিমন্ত্ৰণ — ফোন নম্বৰ বা সামাজিক লগইন নাই.
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
-invite_eyebrow	Ghal Bol · নিমন্ত্ৰণ
+invite_eyebrow	GhalBol · নিমন্ত্ৰণ
 invite_band_title	এবাৰ স্কেন কৰক. অনলাইন হ'লে সংযোগ কৰক.
-invite_step1	Ghal Bol ৰ নিমন্ত্ৰণৰ পৰা https://ghalbol.com/connect/… লিংক বা QR বিতৰণ কৰক.
-invite_step2	সিহঁতে Ghal Bol ত খোলে (বা প্ৰথমে Play / Linux ৰ পৰা ইনষ্টল কৰে).
+invite_step1	GhalBol ৰ নিমন্ত্ৰণৰ পৰা https://ghalbol.com/connect/… লিংক বা QR বিতৰণ কৰক.
+invite_step2	সিহঁতে GhalBol ত খোলে (বা প্ৰথমে Play / Linux ৰ পৰা ইনষ্টল কৰে).
 invite_step3	দুয়ো গৈ পালে কথা আৰু কল সংযোগ হয়.
-plat_eyebrow	Ghal Bol · মঞ্চ
+plat_eyebrow	GhalBol · মঞ্চ
 plat_title	আজি Android আৰু Linux
 plat_android	Android
-plat_android_body	Play ৰ পৰা Ghal Bol ইনষ্টল কৰক. পৰীক্ষিত App Links এ নিমন্ত্ৰণ সম্ভৱ হ'লে পোনপটীয়াকৈ এপত খোলে.
+plat_android_body	Play ৰ পৰা GhalBol ইনষ্টল কৰক. পৰীক্ষিত App Links এ নিমন্ত্ৰণ সম্ভৱ হ'লে পোনপটীয়াকৈ এপত খোলে.
 cta_open_play	Play Store খোলক
 plat_linux	Linux x86_64
 plat_linux_body	ৰিলিজ আৰ্কাইভ উলিয়াই, তাৰ পাছত ./install.sh (প্ৰতি ব্যৱহাৰকাৰীৰ বাবে) বা ঠাইতে চেষ্টাৰ বাবে ./run.sh.
 names_eyebrow	নাম
 names_title	ট্ৰেডমাৰ্ক, কোম্পানী, ব্ৰেণ্ড
-names_body	Gotigin ট্ৰেডমাৰ্ক (য'ত প্ৰযুক্তিয়ে আৱিষ্কাৰ লগ পায়). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানী. Ghal Bol যোগাযোগ সামগ্ৰীৰ ব্ৰেণ্ড; এই ছাইট ghalbol.com. বাৰ্তাবাহক আজি ওলায়. পেকেজ নাম আৰু ড'মেইন ghalbol থাকি যায় — এটা শব্দ. পৃথক camel-case ব্ৰেণ্ড নাই.
+names_body	Gotigin ট্ৰেডমাৰ্ক (য'ত প্ৰযুক্তিয়ে আৱিষ্কাৰ লগ পায়). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানী. GhalBol যোগাযোগ সামগ্ৰীৰ ব্ৰেণ্ড; এই ছাইট ghalbol.com. বাৰ্তাবাহক আজি ওলায়. পেকেজ নাম আৰু ড'মেইন ghalbol থাকি যায় — এটা শব্দ. পৃথক camel-case ব্ৰেণ্ড নাই.
 linux_eyebrow	ডেস্কটপ
-linux_title	Linux ৰ বাবে Ghal Bol
+linux_title	Linux ৰ বাবে GhalBol
 linux_lead	x86_64 উৎপাদন বাণ্ডল. আৰ্কাইভ উলিয়াই ./install.sh (প্ৰতি ব্যৱহাৰকাৰীৰ বাবে, ~/.local ত) বা ঠাইতে চেষ্টাৰ বাবে ./run.sh চলাওক.
 linux_download	Linux বাণ্ডল ডাউনলোড কৰক
 invite_kicker	নিমন্ত্ৰণ
-invite_h1	Ghal Bol ত যোগ দিয়ক
+invite_h1	GhalBol ত যোগ দিয়ক
 invite_embedded_title	আন এপৰ ভিতৰত খুলিছে (যেনে WhatsApp)
-invite_embedded_body	এই ভিতৰৰ ব্ৰাউজাৰে Ghal Bol খুলিব নোৱাৰে. মেনু হেঁচি এই পৃষ্ঠা Chrome ত খোলক, বা এপ লিংক কপি কৰি Ghal Bol → যোগ দিয়ক ত পেষ্ট কৰক.
-invite_hint	তলত Ghal Bol ত খোলক হেঁচক. একো নহ'লে এপ লিংক কপি কৰি Ghal Bol (যোগ দিয়ক) ত পেষ্ট কৰক.
-invite_open	Ghal Bol ত খোলক
+invite_embedded_body	এই ভিতৰৰ ব্ৰাউজাৰে GhalBol খুলিব নোৱাৰে. মেনু হেঁচি এই পৃষ্ঠা Chrome ত খোলক, বা এপ লিংক কপি কৰি GhalBol → যোগ দিয়ক ত পেষ্ট কৰক.
+invite_hint	তলত GhalBol ত খোলক হেঁচক. একো নহ'লে এপ লিংক কপি কৰি GhalBol (যোগ দিয়ক) ত পেষ্ট কৰক.
+invite_open	GhalBol ত খোলক
 copy_web	ৱেব লিংক কপি কৰক
 copy_app	এপ লিংক কপি কৰক
 invite_install	এপ ইনষ্টল কৰক
@@ -63,7 +63,7 @@ copy_done	{label} কপি হ'ল
 copy_prompt	এই {label} কপি কৰক
 label_web	ৱেব লিংক
 label_app	এপ লিংক
-notfound_title	পৃষ্ঠা পোৱা নগ'ল — Ghal Bol
+notfound_title	পৃষ্ঠা পোৱা নগ'ল — GhalBol
 notfound_h1	পৃষ্ঠা পোৱা নগ'ল
 notfound_body	এই ঠিকনাত একো নাই. নিমন্ত্ৰণ লিংক ghalbol.com/connect/… ৰ দৰে দেখা যায় — সম্পূৰ্ণকৈ কপি হ'ল নে চাওক.
 lang_search_placeholder	{n}টা ভাষাত বিচাৰক…

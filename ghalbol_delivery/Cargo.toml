@@ -2,7 +2,7 @@
 name = "ghalbol_delivery"
 version = "0.1.0"
 edition = "2024"
-description = "Ghal Bol delivery server (temporary encrypted message mailbox)"
+description = "GhalBol delivery server (temporary encrypted message mailbox)"
 publish = false
 
 [lib]

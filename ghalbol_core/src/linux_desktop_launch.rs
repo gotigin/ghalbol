@@ -122,7 +122,7 @@ pub fn install_user_autostart() {
     }
     let label = crate::desktop_notice::app_label();
     let packaged = has_its_own_menu_entry(&exe);
-    // Install a Freedesktop icon so the dock / app menu show Ghal Bol, not a generic glyph.
+    // Install a Freedesktop icon so the dock / app menu show GhalBol, not a generic glyph.
     let icon_dir = std::path::PathBuf::from(format!(
         "{home}/.local/share/icons/hicolor/128x128/apps"
     ));

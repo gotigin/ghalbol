@@ -16,7 +16,7 @@ import android.widget.TextView;
 
 /**
  * What the cover shows while the graphics driver compiles the programs of the first screen: the
- * app's icon, a sentence in the language chosen in Ghal Bol, and a bar that fills up.
+ * app's icon, a sentence in the language chosen in GhalBol, and a bar that fills up.
  */
 final class MakepadShaderCompileScreen extends ScrollView {
     /** A shorter wait shows only the launch picture behind this. */

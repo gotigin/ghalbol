@@ -1,6 +1,6 @@
-# Ghal Bol — system design
+# GhalBol — system design
 
-How the **Ghal Bol** messenger works today. **Ghal Bol** is the brand; **Gotigin** is the trademark; the company is **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** ([GHALBOL_BRAND.md](GHALBOL_BRAND.md)). Wire detail is in [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md). Invites are in [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md). Connectivity is in [TRANSPORT.md](TRANSPORT.md). UI shell and faces: [MAKEPAD_UI.md](MAKEPAD_UI.md).
+How the **GhalBol** messenger works today. **GhalBol** is the brand; **Gotigin** is the trademark; the company is **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** ([GHALBOL_BRAND.md](GHALBOL_BRAND.md)). Wire detail is in [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md). Invites are in [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md). Connectivity is in [TRANSPORT.md](TRANSPORT.md). UI shell and faces: [MAKEPAD_UI.md](MAKEPAD_UI.md).
 
 ## Goals
 
@@ -184,7 +184,7 @@ A password chosen now (new identity, imported private key, forgotten or changed 
 
 On Linux, a **release** build writes `~/.config/autostart/com.ghalbol.desktop` at launch so the app starts at login; development builds never write autostart, the menu entry or the `ghalbol://` handler (`linux_desktop_launch::install_user_autostart` checks the profile the app compiled in). Installed as a system package, it leaves the menu entry to the package. On Windows the MSI and the Store package register the start at sign-in. If a keystore exists and the session is locked, the app asks for the password. A brief focus change does not turn read acks off. On Android, `host::set_app_visible(false)` runs when the app goes to the background: the open room stays, and new read acks wait until it is visible again.
 
-## Always responsive (every Ghal Bol surface)
+## Always responsive (every GhalBol surface)
 
 Layouts must fit the window — no cropped columns, no controls past the
 right edge, no “designed for one width” grids. Hub chrome already switches

@@ -191,7 +191,7 @@ fn scan_camera_blocking() -> Result<String, String> {
                 let Ok(text) = crate::qr_luma::decode_luma(w, h, &gray) else {
                     continue;
                 };
-                // Keep scanning until the payload is a Ghal Bol connect invite.
+                // Keep scanning until the payload is a GhalBol connect invite.
                 // Other QR codes in view must not stop the session.
                 if !crate::qr_luma::is_ghalbol_invite(&text) {
                     continue;

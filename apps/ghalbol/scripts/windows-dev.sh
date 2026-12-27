@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ghal Bol messenger — development Windows x86_64 package (debug app id).
+# GhalBol messenger — development Windows x86_64 package (debug app id).
 # Uses --release so the .exe stays sane (~tens of MB). Cargo debug PE with
 # Makepad was ~400MB — unusable to copy. Identity still comes from
 # development.env → com.ghalbol.debug (separate install/data from prod).
@@ -67,7 +67,7 @@ stage_desktop_package "$STAGE" windows
 SIZE="$(du -h "$STAGE/$WIN_EXE" | awk '{print $1}')"
 
 cat >"$STAGE/README.txt" <<EOF
-Ghal Bol messenger — Windows (development)
+GhalBol messenger — Windows (development)
 ===================================
 App id:   ${GHALBOL_APP_ID}
 Label:    ${GHALBOL_APP_LABEL}
@@ -77,11 +77,11 @@ Target:   $TARGET
 
 Install:
   Double-click Setup.bat
-→ %LOCALAPPDATA%\\Programs\\Ghal Bol Dev\\
+→ %LOCALAPPDATA%\\Programs\\GhalBol Dev\\
 → data: $(desktop_data_dir_windows_hint)
 
 Uninstall:
-  Start Menu → Uninstall Ghal Bol Dev
+  Start Menu → Uninstall GhalBol Dev
   or double-click Uninstall.bat
 
 Prod:   scripts/package-windows.sh      → dist/windows/

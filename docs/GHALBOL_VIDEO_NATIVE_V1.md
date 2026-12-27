@@ -1,4 +1,4 @@
-# Ghal Bol video calls — native video over the P2P link
+# GhalBol video calls — native video over the P2P link
 
 **Status:** **Shipping** on Linux desktop and Android when both peers negotiate `video_engine: native_v1`. Up to 1280x720 at 30 pictures a second, with the hardware codecs on Android — see § Implementation status.
 

@@ -160,7 +160,7 @@ public final class GhalbolOnlineService extends Service {
                 GhalbolBootReceiver.text(
                         this,
                         "notify_on",
-                        "Ghal Bol is on \u2014 you can receive messages and calls");
+                        "GhalBol is on \u2014 you can receive messages and calls");
         // No sound and no mark on the app's icon: this notice is always there.
         NotificationChannel channel =
                 new NotificationChannel(CHANNEL_ID, text, NotificationManager.IMPORTANCE_LOW);

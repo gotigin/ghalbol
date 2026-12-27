@@ -14,14 +14,14 @@ data_deletion	ഡാറ്റ മായ്ക്കൽ
 cancellation	റദ്ദാക്കൽ നയം
 about	ഞങ്ങളെക്കുറിച്ച്
 back_home	ഹോമിലേക്ക് മടങ്ങൂ
-home_title	Ghal Bol — രഹസ്യ സന്ദേശവാഹകൻ
+home_title	GhalBol — രഹസ്യ സന്ദേശവാഹകൻ
 hero_title	രഹസ്യ ചാറ്റ്, നിങ്ങളുടേത്.
 hero_lede	1:1 എഴുത്തും ശബ്ദ/വീഡിയോ കോളുകളും — ഫോൺ നമ്പറില്ലാതെ; താക്കോലുകളും രേഖകളും നിങ്ങളുടെ ഉപകരണത്തിൽ.
 cta_see	സന്ദേശവാഹകനെ കാണൂ
 cta_play	Play-യിൽ നേടൂ
-hero_alt	Ghal Bol: തൽക്ഷണം, സ്വകാര്യം, ഉപകരണങ്ങൾക്കിടയിൽ നേരിട്ടുള്ള സന്ദേശങ്ങളും കോളുകളും
+hero_alt	GhalBol: തൽക്ഷണം, സ്വകാര്യം, ഉപകരണങ്ങൾക്കിടയിൽ നേരിട്ടുള്ള സന്ദേശങ്ങളും കോളുകളും
 product_eyebrow	ഉൽപ്പന്നം
-product_title	Ghal Bol സന്ദേശവാഹകൻ
+product_title	GhalBol സന്ദേശവാഹകൻ
 feat_e2e_title	അറ്റം മുതൽ അറ്റം വരെ ചാറ്റ്
 feat_e2e_body	സന്ദേശങ്ങൾ നിങ്ങളുടെ ഉപകരണത്തിൽ മുദ്രയിടുന്നു. സ്വീകർത്താവ് സമ്മതിക്കുംവരെ ഡെലിവറി പെട്ടിയിൽ അതാര്യമായ സൈഫർടെക്സ്റ്റ് മാത്രം.
 feat_call_title	ശബ്ദ, വീഡിയോ കോളുകൾ
@@ -30,31 +30,31 @@ feat_id_title	ഉപകരണത്തിന്റെ സ്വന്തം ഐ�
 feat_id_body	ഓരോ ഇൻസ്റ്റാളും പ്രാദേശിക ക്രിപ്റ്റോഗ്രാഫിക് ഐഡന്റിറ്റി ഉണ്ടാക്കുന്നു. QR അല്ലെങ്കിൽ ലിങ്ക് കൊണ്ട് ക്ഷണം — ഫോൺ നമ്പറോ സോഷ്യൽ ലോഗിനോ ഇല്ല.
 cta_google_play	Google Play
 cta_linux_dl	Linux ഡൗൺലോഡ്
-invite_eyebrow	Ghal Bol · ക്ഷണങ്ങൾ
+invite_eyebrow	GhalBol · ക്ഷണങ്ങൾ
 invite_band_title	ഒരു സ്കാൻ. ഓൺലൈനായിരിക്കുമ്പോൾ ചേരൂ.
-invite_step1	Ghal Bol-ലെ ക്ഷണത്തിൽ നിന്ന് നിങ്ങളുടെ https://ghalbol.com/connect/… ലിങ്കോ QR-ഓ പങ്കിടൂ.
-invite_step2	അവർ അത് Ghal Bol-ൽ തുറക്കുന്നു (അല്ലെങ്കിൽ ആദ്യം Play / Linux-ൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുന്നു).
+invite_step1	GhalBol-ലെ ക്ഷണത്തിൽ നിന്ന് നിങ്ങളുടെ https://ghalbol.com/connect/… ലിങ്കോ QR-ഓ പങ്കിടൂ.
+invite_step2	അവർ അത് GhalBol-ൽ തുറക്കുന്നു (അല്ലെങ്കിൽ ആദ്യം Play / Linux-ൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുന്നു).
 invite_step3	രണ്ടുപേരും എത്താവുന്നപ്പോൾ ചാറ്റും കോളുകളും ചേരുന്നു.
-plat_eyebrow	Ghal Bol · പ്ലാറ്റ്‌ഫോമുകൾ
+plat_eyebrow	GhalBol · പ്ലാറ്റ്‌ഫോമുകൾ
 plat_title	ഇന്ന് Android-ഉം Linux-ഉം
 plat_android	Android
-plat_android_body	Play-യിൽ നിന്ന് Ghal Bol ഇൻസ്റ്റാൾ ചെയ്യൂ. പരിശോധിച്ച App Links കഴിയുമ്പോൾ ക്ഷണങ്ങൾ നേരിട്ട് ആപ്പിൽ തുറക്കും.
+plat_android_body	Play-യിൽ നിന്ന് GhalBol ഇൻസ്റ്റാൾ ചെയ്യൂ. പരിശോധിച്ച App Links കഴിയുമ്പോൾ ക്ഷണങ്ങൾ നേരിട്ട് ആപ്പിൽ തുറക്കും.
 cta_open_play	Play സ്റ്റോർ തുറക്കൂ
 plat_linux	Linux x86_64
 plat_linux_body	റിലീസ് ആർക്കൈവ് തുറന്ന്, പിന്നെ ./install.sh (ഓരോ ഉപയോക്താവിനും) അല്ലെങ്കിൽ അവിടെ പരീക്ഷിക്കാൻ ./run.sh.
 names_eyebrow	പേരുകൾ
 names_title	വ്യാപാരമുദ്ര, കമ്പനി, ബ്രാൻഡ്
-names_body	Gotigin വ്യാപാരമുദ്രയാണ് (സാങ്കേതികവിദ്യ കണ്ടെത്തലിനെ കണ്ടുമുട്ടുന്നിടം). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED കമ്പനിയാണ്. Ghal Bol ആശയവിനിമയ ഉൽപ്പന്നങ്ങളുടെ ബ്രാൻഡാണ്; ഈ സൈറ്റ് ghalbol.com ആണ്. സന്ദേശവാഹകനാണ് ഇന്ന് പുറത്തിറങ്ങുന്നത്. പാക്കേജ് പേരുകളും ഡൊമെയ്‌നും ghalbol ആയി നിൽക്കുന്നു — ഒരു വാക്ക്. വേറെ ഒട്ടകക്ഷര ബ്രാൻഡ് ഇല്ല.
+names_body	Gotigin വ്യാപാരമുദ്രയാണ് (സാങ്കേതികവിദ്യ കണ്ടെത്തലിനെ കണ്ടുമുട്ടുന്നിടം). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED കമ്പനിയാണ്. GhalBol ആശയവിനിമയ ഉൽപ്പന്നങ്ങളുടെ ബ്രാൻഡാണ്; ഈ സൈറ്റ് ghalbol.com ആണ്. സന്ദേശവാഹകനാണ് ഇന്ന് പുറത്തിറങ്ങുന്നത്. പാക്കേജ് പേരുകളും ഡൊമെയ്‌നും ghalbol ആയി നിൽക്കുന്നു — ഒരു വാക്ക്. വേറെ ഒട്ടകക്ഷര ബ്രാൻഡ് ഇല്ല.
 linux_eyebrow	ഡെസ്ക്‌ടോപ്പ്
-linux_title	Linux-നുള്ള Ghal Bol
+linux_title	Linux-നുള്ള GhalBol
 linux_lead	x86_64 ഉൽപ്പാദന ബണ്ടിൽ. ആർക്കൈവ് തുറന്ന്, പിന്നെ ./install.sh ഓടിക്കൂ (ഓരോ ഉപയോക്താവിനും, ~/.local-ൽ) അല്ലെങ്കിൽ അവിടെ പരീക്ഷിക്കാൻ ./run.sh.
 linux_download	Linux ബണ്ടിൽ ഡൗൺലോഡ്
 invite_kicker	ക്ഷണം
-invite_h1	Ghal Bol-ൽ ചേരൂ
+invite_h1	GhalBol-ൽ ചേരൂ
 invite_embedded_title	മറ്റൊരു ആപ്പിനുള്ളിൽ തുറന്നു (ഉദാ. WhatsApp)
-invite_embedded_body	ഈ ഉൾ ബ്രൗസറിന് Ghal Bol തുറക്കാനാവില്ല. മെനു തൊട്ട് ഈ പേജ് Chrome-ൽ തുറക്കൂ, അല്ലെങ്കിൽ ആപ്പ് ലിങ്ക് പകർത്തി Ghal Bol → ചേരുക യിൽ ഒട്ടിക്കൂ.
-invite_hint	താഴെ Ghal Bol-ൽ തുറക്കുക അമർത്തൂ. ഒന്നും സംഭവിച്ചില്ലെങ്കിൽ ആപ്പ് ലിങ്ക് പകർത്തി Ghal Bol (ചേരുക) യിൽ ഒട്ടിക്കൂ.
-invite_open	Ghal Bol-ൽ തുറക്കൂ
+invite_embedded_body	ഈ ഉൾ ബ്രൗസറിന് GhalBol തുറക്കാനാവില്ല. മെനു തൊട്ട് ഈ പേജ് Chrome-ൽ തുറക്കൂ, അല്ലെങ്കിൽ ആപ്പ് ലിങ്ക് പകർത്തി GhalBol → ചേരുക യിൽ ഒട്ടിക്കൂ.
+invite_hint	താഴെ GhalBol-ൽ തുറക്കുക അമർത്തൂ. ഒന്നും സംഭവിച്ചില്ലെങ്കിൽ ആപ്പ് ലിങ്ക് പകർത്തി GhalBol (ചേരുക) യിൽ ഒട്ടിക്കൂ.
+invite_open	GhalBol-ൽ തുറക്കൂ
 copy_web	വെബ് ലിങ്ക് പകർത്തൂ
 copy_app	ആപ്പ് ലിങ്ക് പകർത്തൂ
 invite_install	ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യൂ
@@ -63,7 +63,7 @@ copy_done	{label} പകർത്തി
 copy_prompt	ഈ {label} പകർത്തൂ
 label_web	വെബ് ലിങ്ക്
 label_app	ആപ്പ് ലിങ്ക്
-notfound_title	പേജ് കണ്ടെത്തിയില്ല — Ghal Bol
+notfound_title	പേജ് കണ്ടെത്തിയില്ല — GhalBol
 notfound_h1	പേജ് കണ്ടെത്തിയില്ല
 notfound_body	ഈ വിലാസത്തിൽ ഒന്നുമില്ല. ക്ഷണ ലിങ്ക് ഇങ്ങനെ കാണും: ghalbol.com/connect/… — മുഴുവൻ പകർത്തിയോ എന്ന് നോക്കൂ.
 lang_search_placeholder	{n} ഭാഷകളിൽ തിരയൂ…

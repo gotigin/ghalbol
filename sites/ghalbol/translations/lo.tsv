@@ -14,14 +14,14 @@ data_deletion	ລຶບ​ຂໍ້ມູນ
 cancellation	ການຍົກ​ເລີກ
 about	ກ່ຽວກັບ
 back_home	ກັບໄປ​ໜ້າ​ຫຼັກ
-home_title	Ghal Bol — ຜູ້ສົ່ງຂ່າວ​ເຂົ້າ​ລະຫັດ
+home_title	GhalBol — ຜູ້ສົ່ງຂ່າວ​ເຂົ້າ​ລະຫັດ
 hero_title	ສົນທະນາ​ເຂົ້າ​ລະຫັດ​ທີ່​ເປັນ​ຂອງ​ທ່ານ.
 hero_lede	1:1 ຂໍ້ຄວາມ​ແລະ​ການ​ໂທ​ສຽງ/ວິ​ດີ​ໂອ — ບໍ່ມີ​ເບີ​ໂທ, ກະແຈ​ແລະ​ສຳເນົາ​ຢູ່​ອຸປະກອນ​ຂອງ​ທ່ານ.
 cta_see	ເບິ່ງ​ຜູ້ສົ່ງຂ່າວ
 cta_play	ເອົາ​ທີ່ Play
-hero_alt	Ghal Bol: ເວລາ​ຈິງ, ສ່ວນຕົວ, ຂໍ້ຄວາມ​ແລະ​ການ​ໂທ​ຈາກ​ອຸປະກອນ​ຫາ​ອຸປະກອນ
+hero_alt	GhalBol: ເວລາ​ຈິງ, ສ່ວນຕົວ, ຂໍ້ຄວາມ​ແລະ​ການ​ໂທ​ຈາກ​ອຸປະກອນ​ຫາ​ອຸປະກອນ
 product_eyebrow	ຜະລິດຕະພັນ
-product_title	ຜູ້ສົ່ງຂ່າວ Ghal Bol
+product_title	ຜູ້ສົ່ງຂ່າວ GhalBol
 feat_e2e_title	ສົນທະນາ​ຈາກ​ປາຍ​ຫາ​ປາຍ
 feat_e2e_body	ຂໍ້ຄວາມ​ຖືກ​ປະທັບ​ຢູ່​ອຸປະກອນ​ຂອງ​ທ່ານ. ກ່ອງ​ສົ່ງ​ເກັບ​ແຕ່​ຕົວ​ອັກສອນ​ລັບ​ທີ່​ມືດ​ຈົນກວ່າ​ຜູ້ຮັບ​ຮັບຮູ້.
 feat_call_title	ການ​ໂທ​ສຽງ​ແລະ​ວິ​ດີ​ໂອ
@@ -30,31 +30,31 @@ feat_id_title	ຕົວ​ຕົນ​ຂອງ​ອຸປະກອນ
 feat_id_body	ທຸກ​ການ​ຕິດຕັ້ງ​ສ້າງ​ຕົວ​ຕົນ​ລັບ​ໃນ​ທ້ອງຖິ່ນ. ເຊີນ​ດ້ວຍ QR ຫຼື​ລິ້ງ — ບໍ່ມີ​ເບີ​ໂທ​ຫຼື​ການເຂົ້າ​ສັງຄົມ.
 cta_google_play	Google Play
 cta_linux_dl	ດາວ​ໂຫຼດ Linux
-invite_eyebrow	Ghal Bol · ຄຳ​ເຊີນ
+invite_eyebrow	GhalBol · ຄຳ​ເຊີນ
 invite_band_title	ສະ​ແກນ​ຄັ້ງ​ດຽວ. ເຊື່ອມ​ເມື່ອ​ອອນ​ລາຍ.
-invite_step1	ແບ່ງປັນ​ລິ້ງ https://ghalbol.com/connect/… ຫຼື QR ຂອງ​ທ່ານ​ຈາກ​ຄຳ​ເຊີນ​ໃນ Ghal Bol.
-invite_step2	ພວກເຂົາ​ເປີດ​ມັນ​ໃນ Ghal Bol (ຫຼື​ຕິດຕັ້ງ​ຈາກ Play / Linux ກ່ອນ).
+invite_step1	ແບ່ງປັນ​ລິ້ງ https://ghalbol.com/connect/… ຫຼື QR ຂອງ​ທ່ານ​ຈາກ​ຄຳ​ເຊີນ​ໃນ GhalBol.
+invite_step2	ພວກເຂົາ​ເປີດ​ມັນ​ໃນ GhalBol (ຫຼື​ຕິດຕັ້ງ​ຈາກ Play / Linux ກ່ອນ).
 invite_step3	ເມື່ອ​ທັງສອງ​ເຂົ້າເຖິງ​ໄດ້, ສົນທະນາ​ແລະ​ການ​ໂທ​ເຊື່ອມ.
-plat_eyebrow	Ghal Bol · ແພລດຟອມ
+plat_eyebrow	GhalBol · ແພລດຟອມ
 plat_title	ມື້ນີ້ Android ແລະ Linux
 plat_android	Android
-plat_android_body	ຕິດຕັ້ງ Ghal Bol ຈາກ Play. App Links ທີ່​ກວດ​ແລ້ວ​ເປີດ​ຄຳ​ເຊີນ​ຊື່ໆ​ເຂົ້າ​ແອັບ​ເມື່ອ​ໄດ້.
+plat_android_body	ຕິດຕັ້ງ GhalBol ຈາກ Play. App Links ທີ່​ກວດ​ແລ້ວ​ເປີດ​ຄຳ​ເຊີນ​ຊື່ໆ​ເຂົ້າ​ແອັບ​ເມື່ອ​ໄດ້.
 cta_open_play	ເປີດ Play Store
 plat_linux	Linux x86_64
 plat_linux_body	ແຕກ​ແຟ້ມ​ປ່ອຍ, ແລ້ວ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.
 names_eyebrow	ຊື່
 names_title	ເຄື່ອງໝາຍການຄ້າ, ບໍລິສັດ, ແບຣນ
-names_body	Gotigin ແມ່ນ​ເຄື່ອງໝາຍການຄ້າ (ບ່ອນ​ທີ່​ເຕັກ​ໂນ​ໂລ​ຊີ​ພົບ​ການຄົ້ນ​ພົບ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ແມ່ນບໍ​ລິ​ສັດ. Ghal Bol ແມ່ນ​ແບຣນ​ສຳລັບ​ຜະລິດຕະພັນ​ສື່ສານ. ເວັບ​ນີ້ແມ່ນ ghalbol.com. ຜູ້ສົ່ງຂ່າວ​ແມ່ນ​ສິ່ງ​ທີ່​ອອກ​ມື້ນີ້. ຊື່​ແພັກ​ແລະ​ໂດ​ເມນ​ຢູ່ ghalbol — ຄຳ​ດຽວ. ບໍ່​ມີ​ແບຣນ camel-case ແຍກ.
+names_body	Gotigin ແມ່ນ​ເຄື່ອງໝາຍການຄ້າ (ບ່ອນ​ທີ່​ເຕັກ​ໂນ​ໂລ​ຊີ​ພົບ​ການຄົ້ນ​ພົບ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ແມ່ນບໍ​ລິ​ສັດ. GhalBol ແມ່ນ​ແບຣນ​ສຳລັບ​ຜະລິດຕະພັນ​ສື່ສານ. ເວັບ​ນີ້ແມ່ນ ghalbol.com. ຜູ້ສົ່ງຂ່າວ​ແມ່ນ​ສິ່ງ​ທີ່​ອອກ​ມື້ນີ້. ຊື່​ແພັກ​ແລະ​ໂດ​ເມນ​ຢູ່ ghalbol — ຄຳ​ດຽວ. ບໍ່​ມີ​ແບຣນ camel-case ແຍກ.
 linux_eyebrow	ໂຕະ
-linux_title	Ghal Bol ສຳລັບ Linux
+linux_title	GhalBol ສຳລັບ Linux
 linux_lead	ມັດ​ຜະລິດ x86_64. ແຕກ​ແຟ້ມ, ແລ້ວ​ແລ່ນ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້​ເຂົ້າ ~/.local) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.
 linux_download	ດາວ​ໂຫຼດມັດ Linux
 invite_kicker	ຄຳ​ເຊີນ
-invite_h1	ເຂົ້າຮ່ວມ​ໃນ Ghal Bol
+invite_h1	ເຂົ້າຮ່ວມ​ໃນ GhalBol
 invite_embedded_title	ເປີດ​ພາຍ​ໃນ​ແອັ​ບອື່ນ (ເຊັ່ນ WhatsApp)
-invite_embedded_body	ບຣາວ​ເຊີ​ໃນ​ນີ້​ເປີດ Ghal Bol ບໍ່ໄດ້. ແຕະ​ເມ​ນູ​ແລ້ວ​ເປີດໜ້າ​ນີ້​ໃນ Chrome, ຫຼື​ສຳເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ໃນ Ghal Bol → ເຂົ້າຮ່ວມ.
-invite_hint	ແຕະ​ເປີດ​ໃນ Ghal Bol ຂ້າງ​ລຸ່ມ. ຖ້າ​ບໍ່ມີ​ຫຍັງ, ສຳເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ພາຍໃນ Ghal Bol (ເຂົ້າຮ່ວມ).
-invite_open	ເປີດ​ໃນ Ghal Bol
+invite_embedded_body	ບຣາວ​ເຊີ​ໃນ​ນີ້​ເປີດ GhalBol ບໍ່ໄດ້. ແຕະ​ເມ​ນູ​ແລ້ວ​ເປີດໜ້າ​ນີ້​ໃນ Chrome, ຫຼື​ສຳເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ໃນ GhalBol → ເຂົ້າຮ່ວມ.
+invite_hint	ແຕະ​ເປີດ​ໃນ GhalBol ຂ້າງ​ລຸ່ມ. ຖ້າ​ບໍ່ມີ​ຫຍັງ, ສຳເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ພາຍໃນ GhalBol (ເຂົ້າຮ່ວມ).
+invite_open	ເປີດ​ໃນ GhalBol
 copy_web	ສຳເນົາ​ລິ້ງ​ເວັບ
 copy_app	ສຳເນົາ​ລິ້ງ​ແອັບ
 invite_install	ຕິດ​ຕັ້ງ​ແອັບ
@@ -63,7 +63,7 @@ copy_done	{label} ສຳເນົາ​ແລ້ວ
 copy_prompt	ສຳເນົາ {label} ນີ້
 label_web	ລິ້ງ​ເວັບ
 label_app	ລິ້ງ​ແອັບ
-notfound_title	ບໍ່​ພົບ​ໜ້າ — Ghal Bol
+notfound_title	ບໍ່​ພົບ​ໜ້າ — GhalBol
 notfound_h1	ບໍ່​ພົບ​ໜ້າ
 notfound_body	ບໍ່ມີ​ຫຍັງ​ທີ່​ທີ່ຢູ່​ນີ້. ລິ້ງ​ເຊີນ​ເບິ່ງຄື ghalbol.com/connect/… — ກວດ​ວ່າ​ສຳເນົາ​ຄົບ.
 lang_search_placeholder	ຄົ້ນຫາ​ຈາກ {n} ພາສາ…

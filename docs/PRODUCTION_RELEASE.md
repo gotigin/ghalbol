@@ -1,11 +1,11 @@
 # Production release
 
-Checklist for shipping Ghal Bol. The UI is `ghalbol_app` (Makepad 2). It links `ghalbol_core` in-process. Hub peers: **Chats · Contacts · Invite · Settings** (+ Lock) — see [MAKEPAD_UI.md](MAKEPAD_UI.md).
+Checklist for shipping GhalBol. The UI is `ghalbol_app` (Makepad 2). It links `ghalbol_core` in-process. Hub peers: **Chats · Contacts · Invite · Settings** (+ Lock) — see [MAKEPAD_UI.md](MAKEPAD_UI.md).
 
 **Live coord:** `https://coord.ghalbol.com`  
 **Live delivery:** `wss://delivery.ghalbol.com:55003`
 
-The production app talks to those Ghal Bol servers. It does **not** need a self-hosted coord. Paid services and storage on our servers were dropped ([PREMIUM_SERVICES.md](PREMIUM_SERVICES.md)).
+The production app talks to those GhalBol servers. It does **not** need a self-hosted coord. Paid services and storage on our servers were dropped ([PREMIUM_SERVICES.md](PREMIUM_SERVICES.md)).
 
 Reachability: always direct first; Tor/WebTunnel only after a classified block — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md). Desktop packages copy `tor` / WebTunnel sidecars when they exist on the build host. Without sidecars the app is still a complete production client on clearnet.
 
@@ -74,14 +74,14 @@ On first launch a **release** build writes a login autostart entry, a desktop me
 
 ```bash
 ./scripts/package-windows.sh        # production folder → dist/windows/
-./apps/ghalbol/scripts/msi.sh       # production MSI → dist/Ghal Bol-<ver>.msi
-./apps/ghalbol/scripts/msix.sh      # Store MSIX → dist/Ghal Bol-<ver>.msix
+./apps/ghalbol/scripts/msi.sh       # production MSI → dist/GhalBol-<ver>.msi
+./apps/ghalbol/scripts/msix.sh      # Store MSIX → dist/GhalBol-<ver>.msix
 cargo ghalbol-windows-dev           # development (com.ghalbol.debug, local dev stack only) → dist/windows-dev/
 ```
 
 The development package reaches the dev servers of the machine that built it only when built with `GHALBOL_DEV_HOST=<that machine's LAN IP>` and the servers run with `GHALBOL_DEV_LAN=1` and the same `GHALBOL_DEV_HOST` (see [env/README.md](../env/README.md)); with the default `127.0.0.1` it looks for them on the Windows PC itself.
 
-Cross-builds `x86_64-pc-windows-gnu` with mingw. The production exe has no console window and carries the Store/WACK manifest, version info and icon. Sideload with the MSI (per-user, no admin, `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart). The folder + **Setup.bat** path is still there for USB. **Uninstall** deletes identity/contacts/chats only if you confirm. Microsoft Store upload is the MSIX, which starts at sign-in as well — [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md).
+Cross-builds `x86_64-pc-windows-gnu` with mingw. The production exe has no console window and carries the Store/WACK manifest, version info and icon. Sideload with the MSI (per-user, no admin, `%LOCALAPPDATA%\Programs\GhalBol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart). The folder + **Setup.bat** path is still there for USB. **Uninstall** deletes identity/contacts/chats only if you confirm. Microsoft Store upload is the MSIX, which starts at sign-in as well — [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md).
 
 ### P0.2 Two-device test
 

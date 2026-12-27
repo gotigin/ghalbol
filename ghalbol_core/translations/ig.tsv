@@ -54,7 +54,7 @@ key	Igodo nzuzo
 key_body	Tinye okwuntughe ngwa gị n'okpuru, wee gosi igodo. Mee nke a naanị n'ebe nzuzo.
 password	Gbanwee okwuntughe
 password_body	Pịnye okwuntughe ngwa gị ugbu a, wee pịnye nke ọhụrụ ugboro abụọ. Ndabere ochie ka na-eji okwuntughe ochie, ya mere bupụ ndabere ọhụrụ mgbe nke a gasịrị.
-about	Maka Ghal Bol
+about	Maka GhalBol
 about_body	Ngwa ozi ezoro ezo site na njedebe ruo njedebe. Ngwaọrụ ọ bụla na-edebe akụkọ nkata nke ya.
 no_status	Ọ dịghị ọnọdụ etinyere
 back	Azụ
@@ -180,16 +180,16 @@ changing_password	Na-agbanwe okwuntughe…
 notify_new_message	Ozi ọhụrụ
 notify_voice_message	Ozi olu
 notify_file	Faịlụ
-notify_open_app	Mepee Ghal Bol
+notify_open_app	Mepee GhalBol
 notify_incoming_call	Oku na-abata
 notify_calling	{name} na-akpọ gị
-notify_calling_tap_desktop	{name} na-akpọ gị — pịa ka ị zaa na Ghal Bol
+notify_calling_tap_desktop	{name} na-akpọ gị — pịa ka ị zaa na GhalBol
 notify_unlock_to_receive	Tinye okwuntughe gị ka ị nata ozi
-notify_boot_title	Ghal Bol anọghị — ị pụghị ịnata ozi ma ọ bụ oku
-notify_boot_body	Ekwentị gị malitere ọzọ, ya mere Ghal Bol kwụsịrị. Pịa ebe a ka i mepee ma kpọghee ya. Ruo mgbe ị mere nke ahụ, ozi na oku ọhụrụ agaghị eru gị aka.
-notify_update_title	Emelitere Ghal Bol — mepee ya ka ị nọgide na-anata ozi
-notify_update_body	Mmelite ahụ mechiri Ghal Bol. Pịa ebe a ka i mepee ma kpọghee ya. Ruo mgbe ị mere nke ahụ, ozi na oku ọhụrụ agaghị eru gị aka.
-biometric_prompt_title	Kpọghee Ghal Bol
+notify_boot_title	GhalBol anọghị — ị pụghị ịnata ozi ma ọ bụ oku
+notify_boot_body	Ekwentị gị malitere ọzọ, ya mere GhalBol kwụsịrị. Pịa ebe a ka i mepee ma kpọghee ya. Ruo mgbe ị mere nke ahụ, ozi na oku ọhụrụ agaghị eru gị aka.
+notify_update_title	Emelitere GhalBol — mepee ya ka ị nọgide na-anata ozi
+notify_update_body	Mmelite ahụ mechiri GhalBol. Pịa ebe a ka i mepee ma kpọghee ya. Ruo mgbe ị mere nke ahụ, ozi na oku ọhụrụ agaghị eru gị aka.
+biometric_prompt_title	Kpọghee GhalBol
 biometric_prompt_subtitle	Kwado site na biometrik
 biometric_use_password	Jiri okwuntughe
 
@@ -204,7 +204,7 @@ err_picture	Enweghị ike ịgụ foto ahụ.
 err_invite	Enweghị ike ịgụ ọkpụkpọ a.
 err_identity	Enweghị ike imepe ma ọ bụ ichekwa njirimara gị.
 err_security	Nlele nchekwa dara.
-err_network	Enweghị ike iru netwọk Ghal Bol.
+err_network	Enweghị ike iru netwọk GhalBol.
 err_message	Enweghị ike ịhazi ozi ahụ.
 err_storage	Enweghị ike ịgụ ma ọ bụ ide data na ngwaọrụ a.
 err_other	Ihe adịghị mma mere.
@@ -221,7 +221,7 @@ msg_key_other_identity	Igodo nzuzo a bụ nke njirimara ọzọ.
 msg_biometric_not_available	Mkpọghe biometrik adịghị.
 msg_biometric_enabled	Agbanyela mkpọghe biometrik. Ị nwere ike ịkpọghe site na ihuenyo njirimara.
 msg_identity_deleted	Ehichapụla njirimara na ngwaọrụ a
-msg_not_a_copy	Faịlụ ahụ abụghị akaụntụ Ghal Bol.
+msg_not_a_copy	Faịlụ ahụ abụghị akaụntụ GhalBol.
 msg_reveal_key_warning	Onye ọ bụla nwere igodo a nwere ike ịchịkwa njirimara a.
 msg_password_changed	Agbanweela okwuntughe. Bupụ ndabere ọhụrụ. Ndabere ochie ka na-eji okwuntughe ochie.
 msg_enter_current_and_new	Tinye okwuntughe ugbu a na okwuntughe ọhụrụ.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Igodo ọha ahụ ezighị ezi.
 msg_invalid_peer	Kọntaktị ezighị ezi.
 msg_invalid_recipient	Onye nnata ezighị ezi.
 msg_peer_is_self	Ị pụghị iji onwe gị dịka kọntaktị.
-msg_not_an_invite	Nke a abụghị ọkpụkpọ Ghal Bol.
+msg_not_an_invite	Nke a abụghị ọkpụkpọ GhalBol.
 msg_invite_too_long	Njikọ ọkpụkpọ ahụ dị ogologo nke ukwuu.
 msg_not_unlocked	Akpọgheghị ngwa ahụ.
 msg_identity_not_unlocked	Akpọgheghị njirimara gị.
@@ -326,10 +326,10 @@ msg_delivery_connected	Ejikọrọ: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Oke: {used} / {total} ({percent}%)
 msg_delivery_stored	Ozi echekwara: {count}
-msg_alternate_path	Na-eji ụzọ ọzọ iru Ghal Bol.
+msg_alternate_path	Na-eji ụzọ ọzọ iru GhalBol.
 msg_no_network	Enweghị netwọk — ozi ga-anọ n'ahịrị ruo mgbe ngwaọrụ jikọrọ na ịntanetị.
 msg_network_blocked_locally	Netwọk a yiri ka egbochiri ya ebe a (nbanye Wi‑Fi ma ọ bụ DNS). Ozi ga-anọ n'ahịrị.
-msg_hosts_blocked	Sava Ghal Bol yiri ka egbochiri ha na netwọk a. Na-anwa ụzọ ọzọ ma ọ bụrụ na Tor dị.
+msg_hosts_blocked	Sava GhalBol yiri ka egbochiri ha na netwọk a. Na-anwa ụzọ ọzọ ma ọ bụrụ na Tor dị.
 msg_delivery_offline	Nnyefe anọghị n'ịntanetị — ozi nọ n'ahịrị; onye nke ọzọ ga-enweta ya mgbe igbe ozi ruru.
 msg_delivery_offline_error	Nnyefe anọghị n'ịntanetị — ozi nọ n'ahịrị. {error}
 msg_queued_until_online	Nọ n'ahịrị ruo mgbe ị jikọrọ
@@ -365,7 +365,7 @@ copy	Detuo
 edit	Dezie
 edited	Edeziela
 not_signed	Enweghị mbinye aka
-not_signed_why	Ozi a enweghị mbinye aka, ya mere ọ dịghị onye ga-enwe ike igosi ma emechaa onye dere ya. Ọtụtụ mgbe ọ pụtara na e si na ụdị Ghal Bol ochie zite ya.
+not_signed_why	Ozi a enweghị mbinye aka, ya mere ọ dịghị onye ga-enwe ike igosi ma emechaa onye dere ya. Ọtụtụ mgbe ọ pụtara na e si na ụdị GhalBol ochie zite ya.
 pin	Tụnye
 unpin	Wepụ ntụnye
 delete_for_me	Hichapụrụ m
@@ -383,7 +383,7 @@ help	Enyemaka
 licences	Ikikere koodu mepere emepe
 report	Kpesa
 report_body	Degara {email} ihe mere. Ị nwekwara ike igbochi onye a.
-problem_nav	Ghal Bol nwere nsogbu — zipu akụkọ
+problem_nav	GhalBol nwere nsogbu — zipu akụkọ
 problem_body	Akụkọ ahụ na-ekwu ebe ngwa ahụ dara. O nweghị ozi, aha ma ọ bụ igodo.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Ịnwetaghachi akaụntụ gị
 copy_title	Ọ bụrụ na ngwaọrụ a efuo ma ọ bụ ị wepụ ngwa a
 copy_intro	Naanị ebe a ka akaụntụ gị na kọntaktị gị dị. Onye ọzọ enweghị ha, anyị onwe anyị enweghịkwa. Debe otu nnomi ka i nwee ike inwetaghachi ha.
 copy_google	Nnomi na ndabere Google gị
-copy_google_body	Ọ na-alọta n'onwe ya mgbe ị wụnyeghachiri Ghal Bol.
+copy_google_body	Ọ na-alọta n'onwe ya mgbe ị wụnyeghachiri GhalBol.
 copy_need	Ihe ị chọrọ
-copy_google_need	Okwuntughe Ghal Bol gị, akaụntụ Google, na mkpọchi ihuenyo na ekwentị a.
+copy_google_need	Okwuntughe GhalBol gị, akaụntụ Google, na mkpọchi ihuenyo na ekwentị a.
 copy_who	Onye nwere ike inweta ya
-copy_google_who	Google na-edebe nnomi ahụ mana o nweghị ike imepe ya. Google nwere ike ịhụ na ị na-eji Ghal Bol.
+copy_google_who	Google na-edebe nnomi ahụ mana o nweghị ike imepe ya. Google nwere ike ịhụ na ị na-eji GhalBol.
 copy_know	Ọ dị mma ịmara
 copy_google_know	Ekwentị na-eme nnomi ahụ n'onwe ya, ọ kachasị otu ugboro n'awa ole na ole.
 copy_file	Faịlụ gị onwe gị na-edebe
 copy_file_body	Chekwaa ya ebe ọ bụla ịchọrọ, dịka na kọmputa ma ọ bụ USB.
-copy_file_need	Faịlụ ahụ na okwuntughe Ghal Bol gị. Ọ na-arụkwa ọrụ na ekwentị ọzọ ma ọ bụ kọmputa.
+copy_file_need	Faịlụ ahụ na okwuntughe GhalBol gị. Ọ na-arụkwa ọrụ na ekwentị ọzọ ma ọ bụ kọmputa.
 copy_file_who	Naanị onye nwere ma faịlụ ahụ ma okwuntughe gị.
 copy_file_know	Ndị ị tinyere ma emechaa anọghị na ya. Chekwaa faịlụ ọhụrụ site n'oge ruo n'oge.
 copy_messages	Tinyekwa ozi gị
@@ -421,7 +421,7 @@ copy_save_file	Chekwaa faịlụ ọhụrụ
 copy_settings_note	Nnomi ọ bụla na-emepe naanị site na okwuntughe i nwere mgbe e mere ya.
 copy_explain	Gụọ ihe nke ọ bụla na-eme
 copy_welcome	Nnọọ ọzọ
-copy_found	Anyị hụrụ akaụntụ gị na ndabere Google gị. Tinye okwuntughe Ghal Bol gị iji mepee ya.
+copy_found	Anyị hụrụ akaụntụ gị na ndabere Google gị. Tinye okwuntughe GhalBol gị iji mepee ya.
 copy_file_found	Nke a bụ faịlụ akaụntụ gị. Tinye okwuntughe i nwere mgbe i chekwara ya.
 copy_open	Mepee akaụntụ m
 copy_use_file	Jiri faịlụ akaụntụ m
@@ -436,7 +436,7 @@ old_send_body	Onye a na-arịọ ozi niile nke mkparịta ụka a. Buru ụzọ 
 old_sent	Ezipụla ozi ochie
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku
+notify_on	GhalBol na-arụ ọrụ — ị nwere ike ịnata ozi na oku
 
 # ——— First start ———
 first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinyechara ma ọ bụ melitechara ya.
@@ -453,9 +453,9 @@ only_chat_line	Naanị nkata a meghere. Ihe ndị ọzọ niile chọrọ okwunt
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Ozi na oku mgbe ihuenyo gbanyụrụ
-background_limited	Iji chekwaa batrị, ekwentị gị nwere ike ịkwụsị Ghal Bol mgbe ihuenyo gbanyụrụ. Mgbe ahụ ozi na-egbu oge, ma oku nwere ike ịgafe gị.\n\nNa ibe na-esonụ, kwe ka Ghal Bol jiri batrị na-enweghị oke.
-background_maker	Ekwentị gị ka na-akwụsị Ghal Bol mgbe ihuenyo gbanyụrụ. Ọtụtụ ekwentị nwere ntọala nke abụọ maka nke a.\n\nChọta Ghal Bol na ibe na-esonụ ma kwe ka ọ malite n'onwe ya ma na-arụ ọrụ n'azụ.
-background_free	Ekwentị gị na-ekwe ka Ghal Bol na-arụ ọrụ mgbe ihuenyo gbanyụrụ. Ozi na oku nwere ike iru gị aka.
+background_limited	Iji chekwaa batrị, ekwentị gị nwere ike ịkwụsị GhalBol mgbe ihuenyo gbanyụrụ. Mgbe ahụ ozi na-egbu oge, ma oku nwere ike ịgafe gị.\n\nNa ibe na-esonụ, kwe ka GhalBol jiri batrị na-enweghị oke.
+background_maker	Ekwentị gị ka na-akwụsị GhalBol mgbe ihuenyo gbanyụrụ. Ọtụtụ ekwentị nwere ntọala nke abụọ maka nke a.\n\nChọta GhalBol na ibe na-esonụ ma kwe ka ọ malite n'onwe ya ma na-arụ ọrụ n'azụ.
+background_free	Ekwentị gị na-ekwe ka GhalBol na-arụ ọrụ mgbe ihuenyo gbanyụrụ. Ozi na oku nwere ike iru gị aka.
 background_open	Mepee ntọala ekwentị
 allow_title	Ekwentị gị anaghị ekwe ka nke a mee
 allow_notices	Ọkwa

@@ -54,7 +54,7 @@ key	Özel anahtar
 key_body	Aşağıya uygulama parolanızı girin, sonra anahtarı gösterin. Bunu yalnızca kimsenin görmediği bir yerde yapın.
 password	Parolayı değiştir
 password_body	Mevcut uygulama parolanızı, ardından yeni parolayı iki kez yazın. Eski yedekler eski parolayı kullanmaya devam eder; bu yüzden ardından yeni bir yedek alın.
-about	Ghal Bol hakkında
+about	GhalBol hakkında
 about_body	Uçtan uca şifreli mesajlaşma uygulaması. Her cihaz kendi konuşma geçmişini tutar.
 no_status	Durum belirlenmedi
 back	Geri
@@ -180,16 +180,16 @@ changing_password	Parola değiştiriliyor…
 notify_new_message	Yeni mesaj
 notify_voice_message	Sesli mesaj
 notify_file	Dosya
-notify_open_app	Ghal Bol'u aç
+notify_open_app	GhalBol'u aç
 notify_incoming_call	Gelen arama
 notify_calling	{name} arıyor
-notify_calling_tap_desktop	{name} arıyor — Ghal Bol'da yanıtlamak için dokunun
+notify_calling_tap_desktop	{name} arıyor — GhalBol'da yanıtlamak için dokunun
 notify_unlock_to_receive	Mesaj almak için parolanızı girin
-notify_boot_title	Ghal Bol kapalı — mesaj veya arama alamazsınız
-notify_boot_body	Telefonunuz yeniden başladığı için Ghal Bol durdu. Açıp kilidini açmak için buraya dokunun. Bunu yapana kadar yeni mesajlar ve aramalar size ulaşmaz.
-notify_update_title	Ghal Bol güncellendi — mesaj almaya devam etmek için açın
-notify_update_body	Güncelleme Ghal Bol'u kapattı. Açıp kilidini açmak için buraya dokunun. Bunu yapana kadar yeni mesajlar ve aramalar size ulaşmaz.
-biometric_prompt_title	Ghal Bol kilidini aç
+notify_boot_title	GhalBol kapalı — mesaj veya arama alamazsınız
+notify_boot_body	Telefonunuz yeniden başladığı için GhalBol durdu. Açıp kilidini açmak için buraya dokunun. Bunu yapana kadar yeni mesajlar ve aramalar size ulaşmaz.
+notify_update_title	GhalBol güncellendi — mesaj almaya devam etmek için açın
+notify_update_body	Güncelleme GhalBol'u kapattı. Açıp kilidini açmak için buraya dokunun. Bunu yapana kadar yeni mesajlar ve aramalar size ulaşmaz.
+biometric_prompt_title	GhalBol kilidini aç
 biometric_prompt_subtitle	Biyometriyle onaylayın
 biometric_use_password	Parola kullan
 
@@ -204,7 +204,7 @@ err_picture	Resim okunamadı.
 err_invite	Bu davet okunamadı.
 err_identity	Kimliğiniz açılamadı veya kaydedilemedi.
 err_security	Bir güvenlik denetimi başarısız oldu.
-err_network	Ghal Bol ağına ulaşılamadı.
+err_network	GhalBol ağına ulaşılamadı.
 err_message	Mesaj işlenemedi.
 err_storage	Bu cihazda veri okunamadı veya yazılamadı.
 err_other	Bir sorun oluştu.
@@ -221,7 +221,7 @@ msg_key_other_identity	Bu özel anahtar başka bir kimliğe ait.
 msg_biometric_not_available	Biyometrik kilit açma kullanılamıyor.
 msg_biometric_enabled	Biyometrik kilit açma etkinleştirildi. Kimlik ekranından kilidi açabilirsiniz.
 msg_identity_deleted	Kimlik bu cihazdan silindi
-msg_not_a_copy	Bu dosya bir Ghal Bol hesabı değil.
+msg_not_a_copy	Bu dosya bir GhalBol hesabı değil.
 msg_reveal_key_warning	Bu anahtara sahip olan herkes bu kimliği kontrol edebilir.
 msg_password_changed	Parola değiştirildi. Yeni bir yedek dışa aktarın. Eski yedekler eski parolayı kullanmaya devam eder.
 msg_enter_current_and_new	Mevcut parolayı ve yeni bir parola girin.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Açık anahtar geçerli değil.
 msg_invalid_peer	Kişi geçersiz.
 msg_invalid_recipient	Alıcı geçersiz.
 msg_peer_is_self	Kendinizi kişi olarak ekleyemezsiniz.
-msg_not_an_invite	Bu bir Ghal Bol daveti değil.
+msg_not_an_invite	Bu bir GhalBol daveti değil.
 msg_invite_too_long	Davet bağlantısı çok uzun.
 msg_not_unlocked	Kilit açılmadı.
 msg_identity_not_unlocked	Kimliğin kilidi açılmadı.
@@ -326,10 +326,10 @@ msg_delivery_connected	Bağlı: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kota: {used} / {total} (%{percent})
 msg_delivery_stored	Saklanan mesajlar: {count}
-msg_alternate_path	Ghal Bol'a ulaşmak için alternatif bir yol kullanılıyor.
+msg_alternate_path	GhalBol'a ulaşmak için alternatif bir yol kullanılıyor.
 msg_no_network	Ağ yok — cihaz çevrimiçi olana kadar mesajlar sırada bekler.
 msg_network_blocked_locally	Bu ağ yerel olarak engellenmiş görünüyor (Wi‑Fi girişi veya DNS). Mesajlar sırada bekliyor.
-msg_hosts_blocked	Ghal Bol sunucuları bu ağda engellenmiş görünüyor. Tor varsa alternatif bir yol deneniyor.
+msg_hosts_blocked	GhalBol sunucuları bu ağda engellenmiş görünüyor. Tor varsa alternatif bir yol deneniyor.
 msg_delivery_offline	İletim çevrimdışı — mesaj sıraya alındı; posta kutusuna ulaşılabildiğinde karşı tarafa iletilecek.
 msg_delivery_offline_error	İletim çevrimdışı — mesaj sıraya alındı. {error}
 msg_queued_until_online	Çevrimiçi olana kadar sırada
@@ -365,7 +365,7 @@ copy	Kopyala
 edit	Düzenle
 edited	Düzenlendi
 not_signed	İmzasız
-not_signed_why	Bu mesajın imzası yok, bu yüzden kimin yazdığını sonradan kimse kanıtlayamaz. Bu genellikle Ghal Bol'un eski bir sürümünden gönderildiği anlamına gelir.
+not_signed_why	Bu mesajın imzası yok, bu yüzden kimin yazdığını sonradan kimse kanıtlayamaz. Bu genellikle GhalBol'un eski bir sürümünden gönderildiği anlamına gelir.
 pin	Sabitle
 unpin	Sabitlemeyi kaldır
 delete_for_me	Benden sil
@@ -383,7 +383,7 @@ help	Yardım
 licences	Açık kaynak lisansları
 report	Şikâyet et
 report_body	Ne olduğunu {email} adresine yazın. Bu kişiyi engelleyebilirsiniz de.
-problem_nav	Ghal Bol bir sorun yaşadı — rapor gönder
+problem_nav	GhalBol bir sorun yaşadı — rapor gönder
 problem_body	Rapor, uygulamanın nerede hata verdiğini söyler. İçinde mesaj, ad veya anahtar yoktur.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Hesabınızı geri almak
 copy_title	Bu cihazı kaybederseniz veya uygulamayı kaldırırsanız
 copy_intro	Hesabınız ve kişileriniz yalnızca burada. Başka kimsede yok, bizde bile. Geri alabilmek için bir kopya saklayın.
 copy_google	Google yedeğinizde kopya
-copy_google_body	Ghal Bol'u yeniden yüklediğinizde kendiliğinden geri gelir.
+copy_google_body	GhalBol'u yeniden yüklediğinizde kendiliğinden geri gelir.
 copy_need	Gerekenler
-copy_google_need	Ghal Bol parolanız, bir Google hesabı ve bu telefonda ekran kilidi.
+copy_google_need	GhalBol parolanız, bir Google hesabı ve bu telefonda ekran kilidi.
 copy_who	Kim erişebilir
-copy_google_who	Google kopyayı saklar ama açamaz. Google, Ghal Bol kullandığınızı görebilir.
+copy_google_who	Google kopyayı saklar ama açamaz. Google, GhalBol kullandığınızı görebilir.
 copy_know	Bilmekte fayda var
 copy_google_know	Telefon kopyayı kendisi yapar, en çok birkaç saatte bir.
 copy_file	Sakladığınız bir dosya
 copy_file_body	İstediğiniz yere kaydedersiniz, örneğin bir bilgisayara veya USB belleğe.
-copy_file_need	Dosya ve Ghal Bol parolanız. Başka bir telefonda veya bilgisayarda da çalışır.
+copy_file_need	Dosya ve GhalBol parolanız. Başka bir telefonda veya bilgisayarda da çalışır.
 copy_file_who	Yalnızca hem dosyaya hem parolanıza sahip biri.
 copy_file_know	Sonradan eklediğiniz kişiler içinde yoktur. Ara sıra yeni bir dosya kaydedin.
 copy_messages	Mesajlarınızı da ekleyin
@@ -421,7 +421,7 @@ copy_save_file	Yeni bir dosya kaydet
 copy_settings_note	Her kopya yalnızca yapıldığı sıradaki parolanızla açılır.
 copy_explain	Her birinin ne yaptığını oku
 copy_welcome	Tekrar hoş geldiniz
-copy_found	Hesabınızı Google yedeğinizde bulduk. Açmak için Ghal Bol parolanızı girin.
+copy_found	Hesabınızı Google yedeğinizde bulduk. Açmak için GhalBol parolanızı girin.
 copy_file_found	Bu sizin hesap dosyanız. Kaydettiğiniz sıradaki parolanızı girin.
 copy_open	Hesabımı aç
 copy_use_file	Hesap dosyamı kullan
@@ -436,7 +436,7 @@ old_send_body	Bu kişi bu sohbetin tüm mesajlarını istiyor. Önce gerçekten 
 old_sent	Eski mesajlar gönderildi
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol açık — mesaj ve arama alabilirsiniz
+notify_on	GhalBol açık — mesaj ve arama alabilirsiniz
 
 # ——— First start ———
 first_start_note	Uygulama hazırlanıyor. Bu yalnızca yükleme veya güncelleme sonrasında gerekir.
@@ -453,9 +453,9 @@ only_chat_line	Yalnızca bu sohbet açık. Geri kalan her şey için parolanız 
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Ekran kapalıyken mesajlar ve aramalar
-background_limited	Telefonunuz pil tasarrufu için ekran kapalıyken Ghal Bol'u durdurabilir. O zaman mesajlar geç gelir ve bir aramayı kaçırabilirsiniz.\n\nSonraki sayfada Ghal Bol'un pili kısıtlama olmadan kullanmasına izin verin.
-background_maker	Telefonunuz ekran kapalıyken Ghal Bol'u hâlâ durduruyor. Birçok telefonda bunun için ikinci bir ayar vardır.\n\nSonraki sayfada Ghal Bol'u bulun, kendiliğinden başlamasına ve arka planda çalışmasına izin verin.
-background_free	Telefonunuz ekran kapalıyken Ghal Bol'un çalışmasına izin veriyor. Mesajlar ve aramalar size ulaşabilir.
+background_limited	Telefonunuz pil tasarrufu için ekran kapalıyken GhalBol'u durdurabilir. O zaman mesajlar geç gelir ve bir aramayı kaçırabilirsiniz.\n\nSonraki sayfada GhalBol'un pili kısıtlama olmadan kullanmasına izin verin.
+background_maker	Telefonunuz ekran kapalıyken GhalBol'u hâlâ durduruyor. Birçok telefonda bunun için ikinci bir ayar vardır.\n\nSonraki sayfada GhalBol'u bulun, kendiliğinden başlamasına ve arka planda çalışmasına izin verin.
+background_free	Telefonunuz ekran kapalıyken GhalBol'un çalışmasına izin veriyor. Mesajlar ve aramalar size ulaşabilir.
 background_open	Telefon ayarlarını aç
 allow_title	Telefonunuz buna izin vermiyor
 allow_notices	Bildirimler

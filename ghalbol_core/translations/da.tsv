@@ -54,7 +54,7 @@ key	Privat nøgle
 key_body	Indtast din app-adgangskode nedenfor, og vis derefter nøglen. Gør det kun, hvor ingen kan se med.
 password	Skift adgangskode
 password_body	Skriv din nuværende app-adgangskode og derefter den nye adgangskode to gange. Ældre sikkerhedskopier bruger stadig den gamle adgangskode, så eksportér en ny sikkerhedskopi bagefter.
-about	Om Ghal Bol
+about	Om GhalBol
 about_body	End-to-end-krypteret beskedapp. Hver enhed har sin egen beskedhistorik.
 no_status	Ingen status angivet
 back	Tilbage
@@ -180,16 +180,16 @@ changing_password	Skifter adgangskode…
 notify_new_message	Ny besked
 notify_voice_message	Talebesked
 notify_file	Fil
-notify_open_app	Åbn Ghal Bol
+notify_open_app	Åbn GhalBol
 notify_incoming_call	Indgående opkald
 notify_calling	{name} ringer
-notify_calling_tap_desktop	{name} ringer — tryk for at besvare i Ghal Bol
+notify_calling_tap_desktop	{name} ringer — tryk for at besvare i GhalBol
 notify_unlock_to_receive	Indtast din adgangskode for at modtage beskeder
-notify_boot_title	Ghal Bol er slukket — du kan ikke modtage beskeder eller opkald
-notify_boot_body	Din telefon blev genstartet, så Ghal Bol stoppede. Tryk her for at åbne og låse appen op. Indtil du gør det, når nye beskeder og opkald ikke frem til dig.
-notify_update_title	Ghal Bol er opdateret — åbn appen for fortsat at få beskeder
-notify_update_body	Opdateringen lukkede Ghal Bol. Tryk her for at åbne og låse appen op. Indtil du gør det, når nye beskeder og opkald ikke frem til dig.
-biometric_prompt_title	Lås Ghal Bol op
+notify_boot_title	GhalBol er slukket — du kan ikke modtage beskeder eller opkald
+notify_boot_body	Din telefon blev genstartet, så GhalBol stoppede. Tryk her for at åbne og låse appen op. Indtil du gør det, når nye beskeder og opkald ikke frem til dig.
+notify_update_title	GhalBol er opdateret — åbn appen for fortsat at få beskeder
+notify_update_body	Opdateringen lukkede GhalBol. Tryk her for at åbne og låse appen op. Indtil du gør det, når nye beskeder og opkald ikke frem til dig.
+biometric_prompt_title	Lås GhalBol op
 biometric_prompt_subtitle	Bekræft med biometri
 biometric_use_password	Brug adgangskode
 
@@ -204,7 +204,7 @@ err_picture	Billedet kunne ikke læses.
 err_invite	Invitationen kunne ikke læses.
 err_identity	Din identitet kunne ikke åbnes eller gemmes.
 err_security	Et sikkerhedstjek mislykkedes.
-err_network	Kunne ikke nå Ghal Bol-netværket.
+err_network	Kunne ikke nå GhalBol-netværket.
 err_message	Beskeden kunne ikke behandles.
 err_storage	Kunne ikke læse eller skrive data på denne enhed.
 err_other	Noget gik galt.
@@ -221,7 +221,7 @@ msg_key_other_identity	Denne private nøgle hører til en anden identitet.
 msg_biometric_not_available	Biometrisk oplåsning er ikke tilgængelig.
 msg_biometric_enabled	Biometrisk oplåsning er slået til. Du kan låse op fra identitetsskærmen.
 msg_identity_deleted	Identiteten er slettet fra denne enhed
-msg_not_a_copy	Filen er ikke en Ghal Bol-konto.
+msg_not_a_copy	Filen er ikke en GhalBol-konto.
 msg_reveal_key_warning	Alle, der har denne nøgle, kan styre denne identitet.
 msg_password_changed	Adgangskoden er skiftet. Eksportér en ny sikkerhedskopi. Ældre sikkerhedskopier bruger stadig den gamle adgangskode.
 msg_enter_current_and_new	Indtast den nuværende adgangskode og en ny adgangskode.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Den offentlige nøgle er ugyldig.
 msg_invalid_peer	Ugyldig kontakt.
 msg_invalid_recipient	Ugyldig modtager.
 msg_peer_is_self	Du kan ikke tilføje din egen identitet som kontakt.
-msg_not_an_invite	Dette er ikke en Ghal Bol-invitation.
+msg_not_an_invite	Dette er ikke en GhalBol-invitation.
 msg_invite_too_long	Invitationslinket er for langt.
 msg_not_unlocked	Appen er ikke låst op.
 msg_identity_not_unlocked	Identiteten er ikke låst op.
@@ -326,10 +326,10 @@ msg_delivery_connected	Forbundet: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kvote: {used} / {total} ({percent} %)
 msg_delivery_stored	Gemte beskeder: {count}
-msg_alternate_path	Bruger en alternativ vej til Ghal Bol.
+msg_alternate_path	Bruger en alternativ vej til GhalBol.
 msg_no_network	Intet netværk — beskeder venter i kø, indtil enheden er online.
 msg_network_blocked_locally	Dette netværk ser ud til at være blokeret lokalt (Wi‑Fi-login eller DNS). Beskeder venter i kø.
-msg_hosts_blocked	Ghal Bols servere ser ud til at være blokeret på dette netværk. Prøver en alternativ vej, hvis Tor er tilgængelig.
+msg_hosts_blocked	GhalBols servere ser ud til at være blokeret på dette netværk. Prøver en alternativ vej, hvis Tor er tilgængelig.
 msg_delivery_offline	Levering offline — beskeden er sat i kø; modtageren får den, når postkassen kan nås.
 msg_delivery_offline_error	Levering offline — beskeden er sat i kø. {error}
 msg_queued_until_online	I kø, indtil enheden er online
@@ -365,7 +365,7 @@ copy	Kopiér
 edit	Rediger
 edited	Redigeret
 not_signed	Ikke underskrevet
-not_signed_why	Denne besked har ingen signatur, så ingen kan senere bevise, hvem der skrev den. Som regel betyder det, at den er sendt fra en ældre version af Ghal Bol.
+not_signed_why	Denne besked har ingen signatur, så ingen kan senere bevise, hvem der skrev den. Som regel betyder det, at den er sendt fra en ældre version af GhalBol.
 pin	Fastgør
 unpin	Frigør
 delete_for_me	Slet for mig
@@ -383,7 +383,7 @@ help	Hjælp
 licences	Open source-licenser
 report	Anmeld
 report_body	Skriv til {email}, hvad der skete. Du kan også blokere personen.
-problem_nav	Ghal Bol havde et problem — send en rapport
+problem_nav	GhalBol havde et problem — send en rapport
 problem_body	Rapporten siger, hvor appen fejlede. Den indeholder ingen beskeder, navne eller nøgler.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Få din konto tilbage
 copy_title	Hvis du mister denne enhed eller fjerner appen
 copy_intro	Din konto og dine kontakter findes kun her. Ingen andre har dem, heller ikke os. Behold en kopi, så du kan få dem tilbage.
 copy_google	Kopi i din Google-sikkerhedskopi
-copy_google_body	Kommer tilbage af sig selv, når du installerer Ghal Bol igen.
+copy_google_body	Kommer tilbage af sig selv, når du installerer GhalBol igen.
 copy_need	Det skal du bruge
-copy_google_need	Din Ghal Bol-adgangskode, en Google-konto og en skærmlås på denne telefon.
+copy_google_need	Din GhalBol-adgangskode, en Google-konto og en skærmlås på denne telefon.
 copy_who	Hvem kan få fat i den
-copy_google_who	Google gemmer kopien, men kan ikke åbne den. Google kan se, at du bruger Ghal Bol.
+copy_google_who	Google gemmer kopien, men kan ikke åbne den. Google kan se, at du bruger GhalBol.
 copy_know	Godt at vide
 copy_google_know	Telefonen laver selv kopien, højst med få timers mellemrum.
 copy_file	En fil, du selv gemmer
 copy_file_body	Du gemmer den, hvor du vil, for eksempel på en computer eller et USB-stik.
-copy_file_need	Filen og din Ghal Bol-adgangskode. Den virker også på en anden telefon eller en computer.
+copy_file_need	Filen og din GhalBol-adgangskode. Den virker også på en anden telefon eller en computer.
 copy_file_who	Kun en, der har både filen og din adgangskode.
 copy_file_know	Personer, du tilføjer senere, er ikke med. Gem en ny fil en gang imellem.
 copy_messages	Tag dine beskeder med
@@ -421,7 +421,7 @@ copy_save_file	Gem en ny fil
 copy_settings_note	Hver kopi åbnes kun med den adgangskode, du havde, da den blev lavet.
 copy_explain	Læs, hvad de to gør
 copy_welcome	Velkommen tilbage
-copy_found	Vi fandt din konto i din Google-sikkerhedskopi. Indtast din Ghal Bol-adgangskode for at åbne den.
+copy_found	Vi fandt din konto i din Google-sikkerhedskopi. Indtast din GhalBol-adgangskode for at åbne den.
 copy_file_found	Dette er din kontofil. Indtast den adgangskode, du havde, da du gemte den.
 copy_open	Åbn min konto
 copy_use_file	Brug min kontofil
@@ -436,7 +436,7 @@ old_send_body	Denne person beder om alle beskeder i denne chat. Sørg først for
 old_sent	Gamle beskeder sendt
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol er tændt — du kan modtage beskeder og opkald
+notify_on	GhalBol er tændt — du kan modtage beskeder og opkald
 
 # ——— First start ———
 first_start_note	Appen gøres klar. Det er kun nødvendigt efter installation eller opdatering.
@@ -453,9 +453,9 @@ only_chat_line	Kun denne chat er åben. Alt andet kræver din adgangskode.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Beskeder og opkald med slukket skærm
-background_limited	For at spare batteri kan din telefon stoppe Ghal Bol, mens skærmen er slukket. Så kommer beskeder for sent, og du kan gå glip af et opkald.\n\nLad Ghal Bol bruge batteriet uden begrænsninger på næste side.
-background_maker	Din telefon stopper stadig Ghal Bol, mens skærmen er slukket. Mange telefoner har en anden indstilling til det.\n\nFind Ghal Bol på næste side, og tillad, at appen starter af sig selv og kører i baggrunden.
-background_free	Din telefon lader Ghal Bol køre, mens skærmen er slukket. Beskeder og opkald kan nå frem til dig.
+background_limited	For at spare batteri kan din telefon stoppe GhalBol, mens skærmen er slukket. Så kommer beskeder for sent, og du kan gå glip af et opkald.\n\nLad GhalBol bruge batteriet uden begrænsninger på næste side.
+background_maker	Din telefon stopper stadig GhalBol, mens skærmen er slukket. Mange telefoner har en anden indstilling til det.\n\nFind GhalBol på næste side, og tillad, at appen starter af sig selv og kører i baggrunden.
+background_free	Din telefon lader GhalBol køre, mens skærmen er slukket. Beskeder og opkald kan nå frem til dig.
 background_open	Åbn telefonens indstillinger
 allow_title	Din telefon tillader ikke dette
 allow_notices	Notifikationer

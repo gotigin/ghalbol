@@ -14,14 +14,14 @@ data_deletion	ڊيٽا ختم ڪرڻ
 cancellation	منسوخي
 about	بابت
 back_home	گهر ڏانهن واپس
-home_title	Ghal Bol — ڳجھو پيغام رسائيندڙ
+home_title	GhalBol — ڳجھو پيغام رسائيندڙ
 hero_title	ڳجهي ڳالهه جيڪا توهان جي آهي.
 hero_lede	1:1 لکڻ ۽ آواز/وڊيو ڪالون — فون نمبر ناهي، چاٻيون ۽ نقل توهان جي ڊوائيس تي.
 cta_see	پيغام رسائيندڙ ڏسو
 cta_play	Play تي وٺو
-hero_alt	Ghal Bol: اصل وقت، خانگي، ڊوائيس کان ڊوائيس پيغام ۽ ڪالون
+hero_alt	GhalBol: اصل وقت، خانگي، ڊوائيس کان ڊوائيس پيغام ۽ ڪالون
 product_eyebrow	پراڊڪٽ
-product_title	Ghal Bol پيغام رسائيندڙ
+product_title	GhalBol پيغام رسائيندڙ
 feat_e2e_title	آخر کان آخر تائين ڳالهه
 feat_e2e_body	پيغام توهان جي ڊوائيس تي مهر ٿين ٿا. پهچ جو دٻو صرف اڻ ڏٺل ڳجھو لکڻ رکي ٿو جيستائين وصول ڪندڙ تسليم ڪري.
 feat_call_title	آواز ۽ وڊيو ڪالون
@@ -30,31 +30,31 @@ feat_id_title	ڊوائيس جي پنهنجي سڃاڻپ
 feat_id_body	هر انسٽال مقامي ڪرپٽوگرافڪ سڃاڻپ ٺاهي ٿي. QR يا لنڪ سان دعوت — فون نمبر يا سماجي لاگ ان ناهي.
 cta_google_play	Google Play
 cta_linux_dl	Linux ڊائون لوڊ
-invite_eyebrow	Ghal Bol · دعوتون
+invite_eyebrow	GhalBol · دعوتون
 invite_band_title	هڪ ڀيرو اسڪين ڪريو. آن لائن ٿيو ته ڳنڍيو.
-invite_step1	Ghal Bol جي دعوت مان پنهنجو https://ghalbol.com/connect/… لنڪ يا QR شيئر ڪريو.
-invite_step2	اهي ان کي Ghal Bol ۾ کولين ٿا (يا پهرين Play / Linux مان انسٽال ڪن ٿا).
+invite_step1	GhalBol جي دعوت مان پنهنجو https://ghalbol.com/connect/… لنڪ يا QR شيئر ڪريو.
+invite_step2	اهي ان کي GhalBol ۾ کولين ٿا (يا پهرين Play / Linux مان انسٽال ڪن ٿا).
 invite_step3	جڏهن ٻئي پهچي سگهن، ڳالهه ۽ ڪالون ڳنڍجن.
-plat_eyebrow	Ghal Bol · پليٽ فارم
+plat_eyebrow	GhalBol · پليٽ فارم
 plat_title	اڄ Android ۽ Linux
 plat_android	Android
-plat_android_body	Play مان Ghal Bol انسٽال ڪريو. تصديق ٿيل App Links دعوتون ممڪن هجي ته سڌو ايپ ۾ کولين ٿا.
+plat_android_body	Play مان GhalBol انسٽال ڪريو. تصديق ٿيل App Links دعوتون ممڪن هجي ته سڌو ايپ ۾ کولين ٿا.
 cta_open_play	Play Store کوليو
 plat_linux	Linux x86_64
 plat_linux_body	رليز آرڪائيو ڪڍو، پوءِ ./install.sh (هر استعمال ڪندڙ) يا جاءِ تي ڪوشش لاءِ ./run.sh.
 names_eyebrow	نالا
 names_title	واپاري نشان، ڪمپني، برانڊ
-names_body	Gotigin واپاري نشان آهي (جتي ٽيڪنالاجي دريافت سان ملي ٿي). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ڪمپني آهي. Ghal Bol رابطي جي پراڊڪٽ جو برانڊ آهي؛ هي سائيٽ ghalbol.com آهي. پيغام رسائيندڙ اڄ نڪري ٿو. پيڪيج نالا ۽ ڊومين ghalbol رهندا آهن — هڪ لفظ. الڳ camel-case برانڊ ناهي.
+names_body	Gotigin واپاري نشان آهي (جتي ٽيڪنالاجي دريافت سان ملي ٿي). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ڪمپني آهي. GhalBol رابطي جي پراڊڪٽ جو برانڊ آهي؛ هي سائيٽ ghalbol.com آهي. پيغام رسائيندڙ اڄ نڪري ٿو. پيڪيج نالا ۽ ڊومين ghalbol رهندا آهن — هڪ لفظ. الڳ camel-case برانڊ ناهي.
 linux_eyebrow	ڊيسڪ ٽاپ
-linux_title	Linux لاءِ Ghal Bol
+linux_title	Linux لاءِ GhalBol
 linux_lead	x86_64 پيداوار بنڊل. آرڪائيو ڪڍو، پوءِ ./install.sh (هر استعمال ڪندڙ، ~/.local اندر) يا جاءِ تي ڪوشش لاءِ ./run.sh هلايو.
 linux_download	Linux بنڊل ڊائون لوڊ ڪريو
 invite_kicker	دعوت
-invite_h1	Ghal Bol تي شامل ٿيو
+invite_h1	GhalBol تي شامل ٿيو
 invite_embedded_title	ٻي ايپ اندر کليو (مثال WhatsApp)
-invite_embedded_body	هي اندروني برائوزر Ghal Bol نٿو کولي سگهي. مينيو دٻايو ۽ هي صفحو Chrome ۾ کوليو، يا ايپ لنڪ ڪاپي ڪري Ghal Bol → شامل ٿيو ۾ پيسٽ ڪريو.
-invite_hint	هيٺ Ghal Bol ۾ کوليو دٻايو. جيڪڏهن ڪجهه نه ٿئي، ايپ لنڪ ڪاپي ڪري Ghal Bol (شامل ٿيو) اندر پيسٽ ڪريو.
-invite_open	Ghal Bol ۾ کوليو
+invite_embedded_body	هي اندروني برائوزر GhalBol نٿو کولي سگهي. مينيو دٻايو ۽ هي صفحو Chrome ۾ کوليو، يا ايپ لنڪ ڪاپي ڪري GhalBol → شامل ٿيو ۾ پيسٽ ڪريو.
+invite_hint	هيٺ GhalBol ۾ کوليو دٻايو. جيڪڏهن ڪجهه نه ٿئي، ايپ لنڪ ڪاپي ڪري GhalBol (شامل ٿيو) اندر پيسٽ ڪريو.
+invite_open	GhalBol ۾ کوليو
 copy_web	ويب لنڪ ڪاپي ڪريو
 copy_app	ايپ لنڪ ڪاپي ڪريو
 invite_install	ايپ انسٽال ڪريو
@@ -63,7 +63,7 @@ copy_done	{label} ڪاپي ٿيو
 copy_prompt	هي {label} ڪاپي ڪريو
 label_web	ويب لنڪ
 label_app	ايپ لنڪ
-notfound_title	صفحو نه مليو — Ghal Bol
+notfound_title	صفحو نه مليو — GhalBol
 notfound_h1	صفحو نه مليو
 notfound_body	هن پتي تي ڪجهه ناهي. دعوت جو لنڪ ghalbol.com/connect/… جهڙو ڏسجي ٿو — ڏسو ته مڪمل ڪاپي ٿيو هو.
 lang_search_placeholder	{n} ٻولين ۾ ڳوليو…

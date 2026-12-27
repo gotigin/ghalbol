@@ -1,6 +1,6 @@
 # ghalbol_delivery
 
-Temporary encrypted message mailbox for Ghal Bol text delivery.
+Temporary encrypted message mailbox for GhalBol text delivery.
 
 Design: [docs/GHALBOL_DELIVERY.md](../docs/GHALBOL_DELIVERY.md)
 

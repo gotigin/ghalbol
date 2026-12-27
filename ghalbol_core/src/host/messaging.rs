@@ -312,7 +312,7 @@ pub fn delivery_offline_hint() -> Option<String> {
         return None;
     }
     if connected && mode == "alternate" {
-        return Some("Using an alternate path to reach Ghal Bol.".into());
+        return Some("Using an alternate path to reach GhalBol.".into());
     }
     if class == "offline" {
         return Some("No network — messages stay queued until the device is online.".into());
@@ -324,7 +324,7 @@ pub fn delivery_offline_hint() -> Option<String> {
     }
     if class == "likely_censorship" {
         return Some(
-            "Ghal Bol hosts look blocked on this network. Trying an alternate path if Tor is available."
+            "GhalBol hosts look blocked on this network. Trying an alternate path if Tor is available."
                 .into(),
         );
     }

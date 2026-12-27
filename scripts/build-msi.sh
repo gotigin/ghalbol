@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build a per-user MSI from a staged Windows package folder. The app's
 # own msi.sh sets who it is and calls this:
-#   apps/ghalbol/scripts/msi.sh [prod|dev]   -> dist/Ghal Bol[ Dev]-<ver>.msi
+#   apps/ghalbol/scripts/msi.sh [prod|dev]   -> dist/GhalBol[ Dev]-<ver>.msi
 # Required from the caller (no default app — a missing one must fail):
 #   GHALBOL_APP_DIR, GHALBOL_MSI_NAME, GHALBOL_BIN_NAME,
 #   GHALBOL_MSI_UPGRADE_CODE, GHALBOL_MSI_DEV_UPGRADE_CODE (never change them:

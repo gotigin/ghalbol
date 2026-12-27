@@ -54,7 +54,7 @@ key	प्राइवेट की
 key_body	नीचै थारो ऐप पासवर्ड भरो, फेर की देखो। ओ काम फगत एकांत जगां मांय करो।
 password	पासवर्ड बदलो
 password_body	थारो अबार रो ऐप पासवर्ड भरो, फेर नयो पासवर्ड दो बार भरो। जूना बैकअप जूना पासवर्ड सूं ई खुलै, इण वास्तै इणरै पछै नयो बैकअप निकाळो।
-about	Ghal Bol री जाणकारी
+about	GhalBol री जाणकारी
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हरेक डिवाइस आपरी खुद री बातचीत राखै है।
 no_status	कोई स्टेटस कोनी
 back	पाछो
@@ -180,16 +180,16 @@ changing_password	पासवर्ड बदल रिया हां…
 notify_new_message	नयो संदेसो
 notify_voice_message	वॉइस संदेसो
 notify_file	फाइल
-notify_open_app	Ghal Bol खोलो
+notify_open_app	GhalBol खोलो
 notify_incoming_call	आवती कॉल
 notify_calling	{name} कॉल कर रिया है
-notify_calling_tap_desktop	{name} कॉल कर रिया है — Ghal Bol मांय जवाब देबा सारू दबाओ
+notify_calling_tap_desktop	{name} कॉल कर रिया है — GhalBol मांय जवाब देबा सारू दबाओ
 notify_unlock_to_receive	संदेसा पाबा सारू थारो पासवर्ड भरो
-notify_boot_title	Ghal Bol बंद है — थनै संदेसा अर कॉल कोनी मिलैला
-notify_boot_body	थारो फोन फेरूं चालू होयो, इण वास्तै Ghal Bol रुकग्यो। इणनै खोल'र ताळो खोलबा सारू अठै दबाओ। जद तांई थूं ओ कोनी करै, नया संदेसा अर कॉल थारै तांई कोनी पूगैला।
-notify_update_title	Ghal Bol अपडेट होयो — संदेसा मिलता रैवै इण सारू इणनै खोलो
-notify_update_body	अपडेट Ghal Bol नै बंद कर दियो। इणनै खोल'र ताळो खोलबा सारू अठै दबाओ। जद तांई थूं ओ कोनी करै, नया संदेसा अर कॉल थारै तांई कोनी पूगैला।
-biometric_prompt_title	Ghal Bol रो ताळो खोलो
+notify_boot_title	GhalBol बंद है — थनै संदेसा अर कॉल कोनी मिलैला
+notify_boot_body	थारो फोन फेरूं चालू होयो, इण वास्तै GhalBol रुकग्यो। इणनै खोल'र ताळो खोलबा सारू अठै दबाओ। जद तांई थूं ओ कोनी करै, नया संदेसा अर कॉल थारै तांई कोनी पूगैला।
+notify_update_title	GhalBol अपडेट होयो — संदेसा मिलता रैवै इण सारू इणनै खोलो
+notify_update_body	अपडेट GhalBol नै बंद कर दियो। इणनै खोल'र ताळो खोलबा सारू अठै दबाओ। जद तांई थूं ओ कोनी करै, नया संदेसा अर कॉल थारै तांई कोनी पूगैला।
+biometric_prompt_title	GhalBol रो ताळो खोलो
 biometric_prompt_subtitle	बायोमेट्रिक सूं पक्को करो
 biometric_use_password	पासवर्ड काम मांय लो
 
@@ -204,7 +204,7 @@ err_picture	फोटू पढ़ी कोनी जा सकी।
 err_invite	ओ न्यूतो पढ़्यो कोनी जा सक्यो।
 err_identity	थारी पहचाण खुली या सेव कोनी हो सकी।
 err_security	सुरक्षा जांच फेल होगी।
-err_network	Ghal Bol नेटवर्क तांई कोनी पूग सक्या।
+err_network	GhalBol नेटवर्क तांई कोनी पूग सक्या।
 err_message	संदेसो प्रोसेस कोनी हो सक्यो।
 err_storage	इण डिवाइस माथै डेटा पढ़्यो या लिख्यो कोनी जा सक्यो।
 err_other	कीं गड़बड़ होगी।
@@ -221,7 +221,7 @@ msg_key_other_identity	आ प्राइवेट की किणी दू�
 msg_biometric_not_available	बायोमेट्रिक ताळो उपलब्ध कोनी।
 msg_biometric_enabled	बायोमेट्रिक ताळो चालू होग्यो। थूं पहचाण वाळी स्क्रीन सूं ताळो खोल सकै।
 msg_identity_deleted	पहचाण इण डिवाइस सूं मिटगी
-msg_not_a_copy	वा फाइल Ghal Bol रो खातो कोनी।
+msg_not_a_copy	वा फाइल GhalBol रो खातो कोनी।
 msg_reveal_key_warning	जिण कनै आ की है, वो इण पहचाण नै चला सकै है।
 msg_password_changed	पासवर्ड बदलग्यो। नयो बैकअप निकाळो। जूना बैकअप जूना पासवर्ड सूं ई खुलै।
 msg_enter_current_and_new	अबार रो पासवर्ड अर नयो पासवर्ड भरो।
@@ -308,7 +308,7 @@ msg_public_key_invalid	पब्लिक की सही कोनी।
 msg_invalid_peer	ओ संपर्क सही कोनी।
 msg_invalid_recipient	पावण वाळो सही कोनी।
 msg_peer_is_self	थूं खुद नै नीं जोड़ सकै — दूजी पहचाण चाईजै।
-msg_not_an_invite	ओ Ghal Bol रो न्यूतो कोनी।
+msg_not_an_invite	ओ GhalBol रो न्यूतो कोनी।
 msg_invite_too_long	न्यूता रो लिंक घणो लांबो है।
 msg_not_unlocked	ताळो हाल कोनी खुल्यो।
 msg_identity_not_unlocked	पहचाण रो ताळो हाल कोनी खुल्यो।
@@ -326,10 +326,10 @@ msg_delivery_connected	जुड़ियोड़ो: {connected}
 msg_delivery_url	पतो: {url}
 msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
 msg_delivery_stored	राख्योड़ा संदेसा: {count}
-msg_alternate_path	Ghal Bol तांई पूगबा सारू दूजो रस्तो काम मांय ले रिया हां।
+msg_alternate_path	GhalBol तांई पूगबा सारू दूजो रस्तो काम मांय ले रिया हां।
 msg_no_network	नेटवर्क कोनी — डिवाइस ऑनलाइन होवै जद तांई संदेसा कतार मांय रैवैला।
 msg_network_blocked_locally	ओ नेटवर्क अठै ई बंद लागै (Wi‑Fi लॉगिन या DNS)। संदेसा कतार मांय रैवैला।
-msg_hosts_blocked	इण नेटवर्क माथै Ghal Bol रा सर्वर बंद लागै। Tor उपलब्ध होवै तो दूजो रस्तो अजमा रिया हां।
+msg_hosts_blocked	इण नेटवर्क माथै GhalBol रा सर्वर बंद लागै। Tor उपलब्ध होवै तो दूजो रस्तो अजमा रिया हां।
 msg_delivery_offline	डिलीवरी ऑफलाइन — संदेसो कतार मांय है; मेलबॉक्स तांई पूगबा माथै सामलै नै मिल जावैला।
 msg_delivery_offline_error	डिलीवरी ऑफलाइन — संदेसो कतार मांय है। {error}
 msg_queued_until_online	ऑनलाइन होवै जद तांई कतार मांय
@@ -365,7 +365,7 @@ copy	कॉपी करो
 edit	बदळो
 edited	बदळ्योड़ो
 not_signed	बिना दस्तखत रो
-not_signed_why	इण संदेस माथै दस्तखत कोनी, इण वास्तै पछै कोई साबित कोनी कर सकै कै ओ कुण लिख्यो। आम तौर माथै इणरो मतलब है कै ओ Ghal Bol रै जूना वर्जन सूं भेज्यो गयो।
+not_signed_why	इण संदेस माथै दस्तखत कोनी, इण वास्तै पछै कोई साबित कोनी कर सकै कै ओ कुण लिख्यो। आम तौर माथै इणरो मतलब है कै ओ GhalBol रै जूना वर्जन सूं भेज्यो गयो।
 pin	पिन करो
 unpin	पिन हटाओ
 delete_for_me	म्हारै खातर मिटाओ
@@ -383,7 +383,7 @@ help	मदद
 licences	ओपन-सोर्स लाइसेंस
 report	सिकायत करो
 report_body	कांई हुयो, {email} माथै लिखो। थे इण मिनख नै ब्लॉक ई कर सको हो।
-problem_nav	Ghal Bol में गड़बड़ हुई ही — रिपोर्ट भेजो
+problem_nav	GhalBol में गड़बड़ हुई ही — रिपोर्ट भेजो
 problem_body	रिपोर्ट बतावै कै ऐप कठै बिगड़्यो। इण में कोई संदेसो, नांव या की कोनी।
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	थारो खातो पाछो पावणो
 copy_title	जे ओ डिवाइस गम जावै या थे ऐप हटा दो
 copy_intro	थारो खातो अर संपर्क सिरफ अठै ई है। और किणी कनै कोनी, म्हारै कनै भी कोनी। एक कॉपी राखो, जिण सूं पाछा पा सको।
 copy_google	थारै Google बैकअप में कॉपी
-copy_google_body	Ghal Bol फेर इंस्टॉल करियां आपोआप पाछी आ जावै।
+copy_google_body	GhalBol फेर इंस्टॉल करियां आपोआप पाछी आ जावै।
 copy_need	थानै कांई चाइजै
-copy_google_need	थारो Ghal Bol पासवर्ड, एक Google खातो अर इण फोन माथै स्क्रीन लॉक।
+copy_google_need	थारो GhalBol पासवर्ड, एक Google खातो अर इण फोन माथै स्क्रीन लॉक।
 copy_who	इण तांई कुण पूग सकै
-copy_google_who	Google कॉपी राखै, पण खोल कोनी सकै। Google देख सकै कै थे Ghal Bol बरतो हो।
+copy_google_who	Google कॉपी राखै, पण खोल कोनी सकै। Google देख सकै कै थे GhalBol बरतो हो।
 copy_know	जाणणो आछो है
 copy_google_know	फोन कॉपी आपोआप बणावै, घणी सूं घणी हर कीं घंटां में।
 copy_file	एक फाइल जिकी थे राखो
 copy_file_body	जठै चावो बठै सांभो, जियां कंप्यूटर या USB माथै।
-copy_file_need	फाइल अर थारो Ghal Bol पासवर्ड। आ दूजै फोन या कंप्यूटर माथै भी चालै।
+copy_file_need	फाइल अर थारो GhalBol पासवर्ड। आ दूजै फोन या कंप्यूटर माथै भी चालै।
 copy_file_who	सिरफ वो जिण कनै फाइल अर थारो पासवर्ड दोनूं हुवै।
 copy_file_know	पछै जोड़्योड़ा लोग इणमें कोनी हुवै। बीच-बीच में नवी फाइल सांभो।
 copy_messages	थारा संदेस भी राखो
@@ -421,7 +421,7 @@ copy_save_file	नवी फाइल सांभो
 copy_settings_note	हर कॉपी सिरफ उणी पासवर्ड सूं खुलै जिको उणनै बणावती बगत थारो हो।
 copy_explain	पढ़ो कै हर एक कांई करै
 copy_welcome	पाछा पधारो सा
-copy_found	थारो खातो थारै Google बैकअप में मिल्यो। इणनै खोलबा सारू थारो Ghal Bol पासवर्ड भरो।
+copy_found	थारो खातो थारै Google बैकअप में मिल्यो। इणनै खोलबा सारू थारो GhalBol पासवर्ड भरो।
 copy_file_found	आ थारी खाता फाइल है। वो पासवर्ड भरो जिको इणनै सांभती बगत हो।
 copy_open	म्हारो खातो खोलो
 copy_use_file	म्हारी खाता फाइल बरतो
@@ -436,7 +436,7 @@ old_send_body	ओ मिनख इण चैट रा सगळा संदे
 old_sent	जूना संदेस भेज दिया
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol चालू है — थानै संदेसा अर कॉल मिल सकै
+notify_on	GhalBol चालू है — थानै संदेसा अर कॉल मिल सकै
 
 # ——— First start ———
 first_start_note	ऐप त्यार हुय रैयो है। ओ सिरफ इंस्टॉल या अपडेट रै पछै जरूरी हुवै है।
@@ -453,9 +453,9 @@ only_chat_line	खाली आ चैट खुली है। बाकी �
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	स्क्रीन बंद हुवै जद संदेसा अर कॉल
-background_limited	बैटरी बचाबा सारू, स्क्रीन बंद हुवै जद थारो फोन Ghal Bol नै रोक सकै है। जद संदेसा मोड़ा आवै, अर कॉल छूट सकै है।\n\nअगलै पानै माथै Ghal Bol नै बिना रोक-टोक बैटरी बापरबा दो।
-background_maker	स्क्रीन बंद हुवै जद थारो फोन अजै ई Ghal Bol नै रोकै है। घणा फोनां में इण सारू दूजी सेटिंग हुवै।\n\nअगलै पानै माथै Ghal Bol सोधो अर उणनै आपै आप चालू हुवण अर लारै चालबा दो।
-background_free	स्क्रीन बंद हुवै जद ई थारो फोन Ghal Bol नै चालबा देवै। संदेसा अर कॉल थारै तांई पूग सकै है।
+background_limited	बैटरी बचाबा सारू, स्क्रीन बंद हुवै जद थारो फोन GhalBol नै रोक सकै है। जद संदेसा मोड़ा आवै, अर कॉल छूट सकै है।\n\nअगलै पानै माथै GhalBol नै बिना रोक-टोक बैटरी बापरबा दो।
+background_maker	स्क्रीन बंद हुवै जद थारो फोन अजै ई GhalBol नै रोकै है। घणा फोनां में इण सारू दूजी सेटिंग हुवै।\n\nअगलै पानै माथै GhalBol सोधो अर उणनै आपै आप चालू हुवण अर लारै चालबा दो।
+background_free	स्क्रीन बंद हुवै जद ई थारो फोन GhalBol नै चालबा देवै। संदेसा अर कॉल थारै तांई पूग सकै है।
 background_open	फोन री सेटिंग खोलो
 allow_title	थांरो फोन इणरी इजाजत कोनी देवै
 allow_notices	सूचनावां

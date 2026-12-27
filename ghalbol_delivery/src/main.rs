@@ -1,4 +1,4 @@
-//! Ghal Bol delivery server binary.
+//! GhalBol delivery server binary.
 
 use axum_server::tls_rustls::RustlsConfig;
 use ghalbol_delivery::{

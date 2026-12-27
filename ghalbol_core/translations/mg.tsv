@@ -54,7 +54,7 @@ key	Lakile manokana
 key_body	Ampidiro eo ambany ny teny miafin'ny app, dia asehoy ny lakile. Ataovy any amin'ny toerana mitokana ihany izany.
 password	Ovay ny teny miafina
 password_body	Soraty ny teny miafinao ankehitriny, dia ny vaovao indroa. Mbola mampiasa ny teny miafina taloha ny tahiry taloha, koa avoahy tahiry vaovao aorian'izao.
-about	Momba ny Ghal Bol
+about	Momba ny GhalBol
 about_body	Fifanakalozan-kafatra voaaro hatramin'ny mpandefa ka hatramin'ny mpandray. Samy mitahiry ny tantaran'ny resaka ho azy ny fitaovana tsirairay.
 no_status	Tsy misy sata voafaritra
 back	Hiverina
@@ -180,16 +180,16 @@ changing_password	Manova ny teny miafina…
 notify_new_message	Hafatra vaovao
 notify_voice_message	Hafatra am-peo
 notify_file	Rakitra
-notify_open_app	Sokafy ny Ghal Bol
+notify_open_app	Sokafy ny GhalBol
 notify_incoming_call	Antso miditra
 notify_calling	Miantso anao i {name}
-notify_calling_tap_desktop	Miantso anao i {name} — tsindrio hamaliana ao amin'ny Ghal Bol
+notify_calling_tap_desktop	Miantso anao i {name} — tsindrio hamaliana ao amin'ny GhalBol
 notify_unlock_to_receive	Ampidiro ny teny miafinao handraisana hafatra
-notify_boot_title	Maty ny Ghal Bol — tsy afaka mandray hafatra na antso ianao
-notify_boot_body	Nisokatra indray ny findainao, ka nijanona ny Ghal Bol. Tsindrio eto hanokafana azy. Raha tsy manao izany ianao, tsy ho tonga aminao ny hafatra sy antso vaovao.
-notify_update_title	Nohavaozina ny Ghal Bol — sokafy mba hahazoanao hafatra foana
-notify_update_body	Nakaton'ny fanavaozana ny Ghal Bol. Tsindrio eto hanokafana azy. Raha tsy manao izany ianao, tsy ho tonga aminao ny hafatra sy antso vaovao.
-biometric_prompt_title	Sokafy ny Ghal Bol
+notify_boot_title	Maty ny GhalBol — tsy afaka mandray hafatra na antso ianao
+notify_boot_body	Nisokatra indray ny findainao, ka nijanona ny GhalBol. Tsindrio eto hanokafana azy. Raha tsy manao izany ianao, tsy ho tonga aminao ny hafatra sy antso vaovao.
+notify_update_title	Nohavaozina ny GhalBol — sokafy mba hahazoanao hafatra foana
+notify_update_body	Nakaton'ny fanavaozana ny GhalBol. Tsindrio eto hanokafana azy. Raha tsy manao izany ianao, tsy ho tonga aminao ny hafatra sy antso vaovao.
+biometric_prompt_title	Sokafy ny GhalBol
 biometric_prompt_subtitle	Hamafiso amin'ny dian-tanana na tarehy
 biometric_use_password	Ampiasao ny teny miafina
 
@@ -204,7 +204,7 @@ err_picture	Tsy azo novakiana ny sary.
 err_invite	Tsy azo novakiana ity fanasana ity.
 err_identity	Tsy azo nosokafana na notehirizina ny famantaranao.
 err_security	Tsy nahomby ny fanamarinana fiarovana.
-err_network	Tsy tratra ny tambajotra Ghal Bol.
+err_network	Tsy tratra ny tambajotra GhalBol.
 err_message	Tsy azo nokarakaraina ny hafatra.
 err_storage	Tsy azo novakiana na nosoratana ny angona amin'ity fitaovana ity.
 err_other	Nisy olana.
@@ -221,7 +221,7 @@ msg_key_other_identity	An'ny famantarana hafa ity lakile manokana ity.
 msg_biometric_not_available	Tsy misy ny fanokafana amin'ny dian-tanana na tarehy.
 msg_biometric_enabled	Nalefa ny fanokafana amin'ny dian-tanana na tarehy. Afaka manokatra eo amin'ny efijery famantarana ianao.
 msg_identity_deleted	Voafafa tamin'ity fitaovana ity ny famantarana
-msg_not_a_copy	Tsy kaonty Ghal Bol io rakitra io.
+msg_not_a_copy	Tsy kaonty GhalBol io rakitra io.
 msg_reveal_key_warning	Izay manana ity lakile ity dia afaka mifehy ity famantarana ity.
 msg_password_changed	Voaova ny teny miafina. Avoahy tahiry vaovao. Mbola mampiasa ny teny miafina taloha ny tahiry taloha.
 msg_enter_current_and_new	Ampidiro ny teny miafina ankehitriny sy teny miafina vaovao.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Tsy mety ny lakile ampahibemaso.
 msg_invalid_peer	Tsy mety ilay olona.
 msg_invalid_recipient	Tsy mety ny mpandray.
 msg_peer_is_self	Tsy afaka mifandray amin'ny tenanao ianao; tsy maintsy hafa amin'ny anao ny famantaran'ilay olona.
-msg_not_an_invite	Tsy fanasana Ghal Bol ity.
+msg_not_an_invite	Tsy fanasana GhalBol ity.
 msg_invite_too_long	Lava loatra ny rohy fanasana.
 msg_not_unlocked	Mbola tsy voasokatra ny app.
 msg_identity_not_unlocked	Mbola tsy voasokatra ny famantarana.
@@ -326,10 +326,10 @@ msg_delivery_connected	Mifandray: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Fetra: {used} / {total} ({percent}%)
 msg_delivery_stored	Hafatra voatahiry: {count}
-msg_alternate_path	Mampiasa lalana hafa hahatongavana amin'ny Ghal Bol.
+msg_alternate_path	Mampiasa lalana hafa hahatongavana amin'ny GhalBol.
 msg_no_network	Tsy misy tambajotra — miandry ny hafatra mandra-pifandray amin'ny internet ny fitaovana.
 msg_network_blocked_locally	Toa voasakana eto an-toerana ity tambajotra ity (fidirana Wi‑Fi na DNS). Miandry ny hafatra.
-msg_hosts_blocked	Toa voasakana amin'ity tambajotra ity ny mpizara Ghal Bol. Manandrana lalana hafa raha misy Tor.
+msg_hosts_blocked	Toa voasakana amin'ity tambajotra ity ny mpizara GhalBol. Manandrana lalana hafa raha misy Tor.
 msg_delivery_offline	Tsy mandeha ny fandefasana — miandry ny hafatra; ho azon'ilay olona izany rehefa tratra ny boaty.
 msg_delivery_offline_error	Tsy mandeha ny fandefasana — miandry ny hafatra. {error}
 msg_queued_until_online	Miandry ny internet
@@ -365,7 +365,7 @@ copy	Adikao
 edit	Hanova
 edited	Novaina
 not_signed	Tsy misy sonia
-not_signed_why	Tsy misy sonia ity hafatra ity, ka tsy hisy afaka hanaporofo any aoriana hoe iza no nanoratra azy. Matetika dia midika izany fa avy amin'ny kinova taloha an'ny Ghal Bol no nandefasana azy.
+not_signed_why	Tsy misy sonia ity hafatra ity, ka tsy hisy afaka hanaporofo any aoriana hoe iza no nanoratra azy. Matetika dia midika izany fa avy amin'ny kinova taloha an'ny GhalBol no nandefasana azy.
 pin	Apetaho
 unpin	Esory ny petaka
 delete_for_me	Fafao ho ahy
@@ -383,7 +383,7 @@ help	Fanampiana
 licences	Lisansa loharano misokatra
 report	Hitatitra
 report_body	Soraty amin'ny {email} izay nitranga. Azonao sakanana koa io olona io.
-problem_nav	Nisy olana ny Ghal Bol — mandefasa tatitra
+problem_nav	Nisy olana ny GhalBol — mandefasa tatitra
 problem_body	Milaza ny toerana nahatapaka ny app ny tatitra. Tsy misy hafatra, anarana na lakile ao.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Famerenana ny kaontinao
 copy_title	Raha very ity fitaovana ity na esorinao ny fampiharana
 copy_intro	Eto ihany no misy ny kaontinao sy ny mpifandray aminao. Tsy misy olon-kafa manana azy, na izahay aza. Tehirizo ny dika mitovy mba hahafahanao mamerina azy.
 copy_google	Dika mitovy ao amin'ny tahirin'ny Google anao
-copy_google_body	Miverina ho azy rehefa mametraka Ghal Bol indray ianao.
+copy_google_body	Miverina ho azy rehefa mametraka GhalBol indray ianao.
 copy_need	Izay ilainao
-copy_google_need	Ny teny miafinao Ghal Bol, kaonty Google, ary hidin'ny efijery amin'ity finday ity.
+copy_google_need	Ny teny miafinao GhalBol, kaonty Google, ary hidin'ny efijery amin'ity finday ity.
 copy_who	Iza no mety hahazo azy
-copy_google_who	Mitahiry ny dika mitovy ny Google nefa tsy afaka manokatra azy. Hitan'ny Google fa mampiasa Ghal Bol ianao.
+copy_google_who	Mitahiry ny dika mitovy ny Google nefa tsy afaka manokatra azy. Hitan'ny Google fa mampiasa GhalBol ianao.
 copy_know	Tsara ho fantatra
 copy_google_know	Ny finday no manao ny dika mitovy ho azy, isaky ny ora vitsivitsy raha betsaka indrindra.
 copy_file	Rakitra tehirizinao
 copy_file_body	Tehirizinao izay tianao, ohatra amin'ny solosaina na USB.
-copy_file_need	Ny rakitra sy ny teny miafinao Ghal Bol. Mandeha amin'ny finday hafa na solosaina koa.
+copy_file_need	Ny rakitra sy ny teny miafinao GhalBol. Mandeha amin'ny finday hafa na solosaina koa.
 copy_file_who	Izay manana ny rakitra sy ny teny miafinao ihany.
 copy_file_know	Tsy ao anatiny ny olona ampidirinao any aoriana. Mitahiria rakitra vaovao indraindray.
 copy_messages	Ampidiro ny hafatrao
@@ -421,7 +421,7 @@ copy_save_file	Hitahiry rakitra vaovao
 copy_settings_note	Ny dika tsirairay dia misokatra amin'ny teny miafina nanananao fony nanaovana azy ihany.
 copy_explain	Vakio ny asan'ny tsirairay
 copy_welcome	Tongasoa indray
-copy_found	Hitanay ao amin'ny tahirin'ny Google anao ny kaontinao. Ampidiro ny teny miafinao Ghal Bol hanokafana azy.
+copy_found	Hitanay ao amin'ny tahirin'ny Google anao ny kaontinao. Ampidiro ny teny miafinao GhalBol hanokafana azy.
 copy_file_found	Ity ny rakitry ny kaontinao. Ampidiro ny teny miafina nanananao fony nitahiry azy.
 copy_open	Sokafy ny kaontiko
 copy_use_file	Ampiasao ny rakitry ny kaontiko
@@ -436,7 +436,7 @@ old_send_body	Mangataka ny hafatra rehetra amin'ity resaka ity ity olona ity. Ha
 old_sent	Lasa ny hafatra taloha
 
 # ——— Android: the notice of the background service ———
-notify_on	Mandeha ny Ghal Bol — afaka mandray hafatra sy antso ianao
+notify_on	Mandeha ny GhalBol — afaka mandray hafatra sy antso ianao
 
 # ——— First start ———
 first_start_note	Omanina ny fampiharana. Ilaina izany rehefa avy nametraka na nanavao ihany.
@@ -453,9 +453,9 @@ only_chat_line	Ity resaka ity ihany no misokatra. Ny hafa rehetra mila ny teny m
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Hafatra sy antso rehefa maty ny efijery
-background_limited	Mba hitsitsiana ny bateria dia mety hampijanona ny Ghal Bol ny findainao rehefa maty ny efijery. Tara ny hafatra amin'izay, ary mety tsy ho azonao ny antso iray.\n\nEo amin'ny pejy manaraka, avelao ny Ghal Bol hampiasa ny bateria tsy misy fetra.
-background_maker	Mbola mampijanona ny Ghal Bol ny findainao rehefa maty ny efijery. Maro ny finday manana fikirana faharoa momba izany.\n\nTadiavo ao amin'ny pejy manaraka ny Ghal Bol ary avelao izy hanomboka ho azy sy hiasa any ambadika.
-background_free	Avelan'ny findainao hiasa ny Ghal Bol na maty aza ny efijery. Afaka tonga aminao ny hafatra sy antso.
+background_limited	Mba hitsitsiana ny bateria dia mety hampijanona ny GhalBol ny findainao rehefa maty ny efijery. Tara ny hafatra amin'izay, ary mety tsy ho azonao ny antso iray.\n\nEo amin'ny pejy manaraka, avelao ny GhalBol hampiasa ny bateria tsy misy fetra.
+background_maker	Mbola mampijanona ny GhalBol ny findainao rehefa maty ny efijery. Maro ny finday manana fikirana faharoa momba izany.\n\nTadiavo ao amin'ny pejy manaraka ny GhalBol ary avelao izy hanomboka ho azy sy hiasa any ambadika.
+background_free	Avelan'ny findainao hiasa ny GhalBol na maty aza ny efijery. Afaka tonga aminao ny hafatra sy antso.
 background_open	Sokafy ny fikiran'ny finday
 allow_title	Tsy avelan'ny findainao izao
 allow_notices	Fampandrenesana

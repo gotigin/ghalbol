@@ -94,7 +94,7 @@ pub(crate) fn classify_direct_failure(
         }
         return (
             FailureClass::LocalCaptiveOrDnsBroken,
-            "general internet unreachable — not Ghal Bol–specific blocking".into(),
+            "general internet unreachable — not GhalBol–specific blocking".into(),
         );
     }
     if err_looks_local_dns(err) && internet_probe != Some(true) {
@@ -112,14 +112,14 @@ pub(crate) fn classify_direct_failure(
         if err_looks_ghalbol_specific(err, ghalbol_host) || err_looks_censorship(err) {
             return (
                 FailureClass::LikelyCensorship,
-                "Ghal Bol hosts unreachable while general internet works".into(),
+                "GhalBol hosts unreachable while general internet works".into(),
             );
         }
         let e = lower(err);
         if e.contains("timed out") || e.contains("timeout") || e.contains("connect") {
             return (
                 FailureClass::Ambiguous,
-                "timeout to Ghal Bol while internet works".into(),
+                "timeout to GhalBol while internet works".into(),
             );
         }
     }

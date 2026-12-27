@@ -175,7 +175,7 @@
         assert!(!names_only_one());
         name_only(Some(PEER));
         assert!(names_only_one());
-        assert_eq!((peer_display_name(PEER), peer_display_name(OTHER)), ("Ada".into(), "Ghal Bol".into()));
+        assert_eq!((peer_display_name(PEER), peer_display_name(OTHER)), ("Ada".into(), "GhalBol".into()));
         name_only(None);
         assert!(!names_only_one());
         assert_eq!(peer_display_name(OTHER), "Bo");

@@ -54,7 +54,7 @@ key	An·tangni chabi
 key_body	Ning·o app password-ko seokbo, uni ja·mano chabi-ko mesokbo. Ia-ko sakanti jagao ka·bo.
 password	Password dakgrikbo
 password_body	Da·o donggipa app password-ko seokbo, uni ja·mano gital password-ko gimik seokbo. Gimin backuprang-a gimin password-ko ba·ra·kenggen, uni gimin ia-ni ja·mano gital backup ong·katbo.
-about	Ghal Bol-ni gimin
+about	GhalBol-ni gimin
 about_body	Watatgipa-oni ra·gipa-chi encrypt ka·gipa message app. Device sakgipa an·tangni golpo-ko ra·kinga.
 no_status	Status dongja
 back	Ja·man
@@ -180,16 +180,16 @@ changing_password	Password dakgrikenga…
 notify_new_message	Gital katta
 notify_voice_message	Ku·rang katta
 notify_file	File
-notify_open_app	Ghal Bol ka·bo
+notify_open_app	GhalBol ka·bo
 notify_incoming_call	Re·bagipa call
 notify_calling	{name}-a call ka·enga
-notify_calling_tap_desktop	{name}-a call ka·enga — Ghal Bol-o call ra·na tipbo
+notify_calling_tap_desktop	{name}-a call ka·enga — GhalBol-o call ra·na tipbo
 notify_unlock_to_receive	Katta ra·na nang·ni password-ko seokbo
-notify_boot_title	Ghal Bol bon·aha — katta aro call ra·na man·ja
-notify_boot_body	Nang·ni phone-a gimik a·bachengaha, uni gimin Ghal Bol-a chaksoaha. Ia-ko ka·na aro tala ka·na ia-o tipbo. Nang·a ka·na skang, gital katta aro callrang-a nang·chi re·bajawa.
-notify_update_title	Ghal Bol update ka·aha — katta ra·ra·na ia-ko ka·bo
-notify_update_body	Update-a Ghal Bol-ko bon·aha. Ia-ko ka·na aro tala ka·na ia-o tipbo. Nang·a ka·na skang, gital katta aro callrang-a nang·chi re·bajawa.
-biometric_prompt_title	Ghal Bol-ni tala ka·bo
+notify_boot_title	GhalBol bon·aha — katta aro call ra·na man·ja
+notify_boot_body	Nang·ni phone-a gimik a·bachengaha, uni gimin GhalBol-a chaksoaha. Ia-ko ka·na aro tala ka·na ia-o tipbo. Nang·a ka·na skang, gital katta aro callrang-a nang·chi re·bajawa.
+notify_update_title	GhalBol update ka·aha — katta ra·ra·na ia-ko ka·bo
+notify_update_body	Update-a GhalBol-ko bon·aha. Ia-ko ka·na aro tala ka·na ia-o tipbo. Nang·a ka·na skang, gital katta aro callrang-a nang·chi re·bajawa.
+biometric_prompt_title	GhalBol-ni tala ka·bo
 biometric_prompt_subtitle	Jakskil ba mikkang-chi bebe ka·bo
 biometric_use_password	Password ba·ra·bo
 
@@ -204,7 +204,7 @@ err_picture	Sawi-ko porina man·jaha.
 err_invite	Ia invitation-ko porina man·jaha.
 err_identity	Nang·ni identity-ko ka·na ba ra·kingna man·jaha.
 err_security	Security nik·ani-o bebe ong·jaha.
-err_network	Ghal Bol network-chi re·bana man·jaha.
+err_network	GhalBol network-chi re·bana man·jaha.
 err_message	Katta-ko process ka·na man·jaha.
 err_storage	Ia device-o data-ko porina ba seokna man·jaha.
 err_other	Maiba ong·jaha.
@@ -221,7 +221,7 @@ msg_key_other_identity	Ia an·tangni chabi gipin identity-ni ong·a.
 msg_biometric_not_available	Jakskil-chi tala ka·ani ia-o dongja.
 msg_biometric_enabled	Jakskil-chi tala ka·ani a·bachengaha. Identity screen-oni tala ka·na man·a.
 msg_identity_deleted	Ia device-oni identity-ko galaha
-msg_not_a_copy	Ua file Ghal Bol account ong·ja.
+msg_not_a_copy	Ua file GhalBol account ong·ja.
 msg_reveal_key_warning	Ia chabi-ko ra·gipa sawiba ia identity-ko dilna man·a.
 msg_password_changed	Password dakgrikaha. Gital backup ong·katbo. Gimin backuprang-a gimin password-ko ba·ra·kenggen.
 msg_enter_current_and_new	Da·oni password aro gital password-ko seokbo.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Mesokna chabi-a namja.
 msg_invalid_peer	Ia contact-a namja.
 msg_invalid_recipient	Ra·gipa-a namja.
 msg_peer_is_self	Nang·a an·tang-ko add ka·na man·ja — gipin identity nanga.
-msg_not_an_invite	Ia-a Ghal Bol invitation ong·ja.
+msg_not_an_invite	Ia-a GhalBol invitation ong·ja.
 msg_invite_too_long	Invitation link-a prangbata.
 msg_not_unlocked	Da·o ba·sa tala ka·ja.
 msg_identity_not_unlocked	Identity-ni tala da·o ba·sa ka·ja.
@@ -326,10 +326,10 @@ msg_delivery_connected	Bakrimaha: {connected}
 msg_delivery_url	Address: {url}
 msg_delivery_quota	Jaga: {used} / {total} ({percent}%)
 msg_delivery_stored	Ra·kinggipa katta: {count}
-msg_alternate_path	Ghal Bol-chi re·bana gipin rama-ko ba·ra·enga.
+msg_alternate_path	GhalBol-chi re·bana gipin rama-ko ba·ra·enga.
 msg_no_network	Network dongja — device-a online ong·na skang katta-rang sanenggen.
 msg_network_blocked_locally	Ia network-a ia-o block ka·gipa ong·a (Wi‑Fi login ba DNS). Katta-rang sanenggen.
-msg_hosts_blocked	Ia network-o Ghal Bol-ni serverrang block ka·gipa ong·a. Tor dong·ode gipin rama-ko nisienga.
+msg_hosts_blocked	Ia network-o GhalBol-ni serverrang block ka·gipa ong·a. Tor dong·ode gipin rama-ko nisienga.
 msg_delivery_offline	Watatani offline — katta sanenga; mailbox-chi re·bana man·ode uamang-a ra·gen.
 msg_delivery_offline_error	Watatani offline — katta sanenga. {error}
 msg_queued_until_online	Online ong·na skang sanenga
@@ -365,7 +365,7 @@ copy	Copy ka·bo
 edit	Edit ka·bo
 edited	Edit ka·aha
 not_signed	Soi dongja
-not_signed_why	Ia message-o soi dongja, uni gimin ja·mano sawa seaha uko darangba prove ka·na man·jawa. Bang·bata somoio Ghal Bol-ni gitcham version-oni watatgipa ong·a.
+not_signed_why	Ia message-o soi dongja, uni gimin ja·mano sawa seaha uko darangba prove ka·na man·jawa. Bang·bata somoio GhalBol-ni gitcham version-oni watatgipa ong·a.
 pin	Pin ka·bo
 unpin	Pin-ko galbo
 delete_for_me	Angna galbo
@@ -383,7 +383,7 @@ help	Dakchakani
 licences	Open source licenserang
 report	Report ka·bo
 report_body	Maiko ong·ahachim uko {email}-ona sebo. Na·a ia mandeko block-ba ka·na man·gen.
-problem_nav	Ghal Bol-o jelgni ong·aha — report watatbo
+problem_nav	GhalBol-o jelgni ong·aha — report watatbo
 problem_body	App bano gital ong·jahachim uko report agana. Iano katta, bimung aro chabi dongja.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Nang·ni account-ko man·taiani
 copy_title	Na·a ia device-ko gimaatode ba app-ko galode
 copy_intro	Nang·ni account aro contactrang iano-san donga. Gipin darangoba dongja, chingoba dongja. Man·taina gita copy sako rakkibo.
 copy_google	Nang·ni Google backup-o copy
-copy_google_body	Na·a Ghal Bol-ko install ka·taiode an·tangan re·bataia.
+copy_google_body	Na·a GhalBol-ko install ka·taiode an·tangan re·bataia.
 copy_need	Na·na maia nanga
-copy_google_need	Nang·ni Ghal Bol password, Google account sa, aro ia phone-o screen lock.
+copy_google_need	Nang·ni GhalBol password, Google account sa, aro ia phone-o screen lock.
 copy_who	Sawa iako man·na amgen
-copy_google_who	Google copy-ko rakkia, indiba khulina man·ja. Na·a Ghal Bol-ko jakkalengako Google nikna man·a.
+copy_google_who	Google copy-ko rakkia, indiba khulina man·ja. Na·a GhalBol-ko jakkalengako Google nikna man·a.
 copy_know	U·iani nama
 copy_google_know	Phone an·tangan copy-ko daka, bang·bata kan·dikkisa ghontarango changsa.
 copy_file	Na·a rakkigipa file
 copy_file_body	Nang·ni skanggipa biapo rakkibo, jekai computer ba USB-o.
-copy_file_need	File aro nang·ni Ghal Bol password. Gipin phone ba computer-oba kam ka·a.
+copy_file_need	File aro nang·ni GhalBol password. Gipin phone ba computer-oba kam ka·a.
 copy_file_who	File aro nang·ni password gnigipinikan dongani mande-san.
 copy_file_know	Ja·mano dongipa manderang uano dongja. Somoi somoi gital file-ko rakkibo.
 copy_messages	Nang·ni messagerang-ko dakchapbo
@@ -421,7 +421,7 @@ copy_save_file	Gital file-ko rakkibo
 copy_settings_note	Copy pilakan uko dakengon dongipa password-chisan khulia.
 copy_explain	Sakantian maiko daka uko porai·bo
 copy_welcome	Namen re·bataiaha
-copy_found	Nang·ni account-ko nang·ni Google backup-o man·aha. Khulina nang·ni Ghal Bol password-ko seokbo.
+copy_found	Nang·ni account-ko nang·ni Google backup-o man·aha. Khulina nang·ni GhalBol password-ko seokbo.
 copy_file_found	Ia nang·ni account file ong·a. Uko rakkiengon dongipa password-ko seokbo.
 copy_open	Angni account-ko khulibo
 copy_use_file	Angni account file-ko jakkalbo
@@ -436,7 +436,7 @@ old_send_body	Ia mande ia chat-ni pilak messagerangko bi·enga. Skang u·an ong�
 old_sent	Gitcham messagerangko watataha
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol on ong·enga — na·a katta aro callko man·gen
+notify_on	GhalBol on ong·enga — na·a katta aro callko man·gen
 
 # ——— First start ———
 first_start_note	App-ko tariaienga. Iako install ba update dakani ja·mano-san nanga.
@@ -453,9 +453,9 @@ only_chat_line	Ia golporangsan kaoenga. Gipin pilaknan nang·ni password nanga.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Screen chipgipengon katta aro callrang
-background_limited	Battery-ko rakkina, screen chipgipengon nang·ni phone-a Ghal Bol-ko champana man·a. Unosa kattarang dilbeskai re·baa, aro nang·a call-ko gimatna man·a.\n\nIa ja·mano re·bagipa page-o, Ghal Bol-na battery-ko limit gri jakkalna on·bo.
-background_maker	Screen chipgipengon nang·ni phone-a da·oba Ghal Bol-ko champenga. Bang·a phone-rango iana gni·gipa setting donga.\n\nJa·mano re·bagipa page-o Ghal Bol-ko am·bo aro uko an·tangan a·bachengna aro background-o kam ka·na on·bo.
-background_free	Screen chipgipengoba nang·ni phone-a Ghal Bol-ko kam ka·na on·a. Katta aro callrang nang·chi re·bana man·a.
+background_limited	Battery-ko rakkina, screen chipgipengon nang·ni phone-a GhalBol-ko champana man·a. Unosa kattarang dilbeskai re·baa, aro nang·a call-ko gimatna man·a.\n\nIa ja·mano re·bagipa page-o, GhalBol-na battery-ko limit gri jakkalna on·bo.
+background_maker	Screen chipgipengon nang·ni phone-a da·oba GhalBol-ko champenga. Bang·a phone-rango iana gni·gipa setting donga.\n\nJa·mano re·bagipa page-o GhalBol-ko am·bo aro uko an·tangan a·bachengna aro background-o kam ka·na on·bo.
+background_free	Screen chipgipengoba nang·ni phone-a GhalBol-ko kam ka·na on·a. Katta aro callrang nang·chi re·bana man·a.
 background_open	Phone-ni settingrangko khulibo
 allow_title	Nang·ni phone iako on·gija
 allow_notices	Notification-rang

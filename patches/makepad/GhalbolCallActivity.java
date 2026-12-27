@@ -654,7 +654,7 @@ public final class GhalbolCallActivity extends Activity {
                 });
     }
 
-    // `finishAndRemoveTask` everywhere: a plain `finish` leaves an empty second Ghal Bol among the
+    // `finishAndRemoveTask` everywhere: a plain `finish` leaves an empty second GhalBol among the
     // recent apps.
     private void openApp() {
         Intent app = new Intent(this, appActivity(this));

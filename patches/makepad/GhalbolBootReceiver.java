@@ -10,7 +10,7 @@ import android.content.Intent;
 import android.os.Build;
 
 /**
- * After a phone restart (or an app update), Ghal Bol is not running: the Makepad activity is
+ * After a phone restart (or an app update), GhalBol is not running: the Makepad activity is
  * the process, and the identity stays locked until the person unlocks it. Android 10+ does not
  * let an app open its own screen from the background, so instead post a firm notification
  * whose tap opens the app (a notification tap is an allowed activity start).
@@ -21,7 +21,7 @@ import android.os.Build;
  */
 public final class GhalbolBootReceiver extends BroadcastReceiver {
     private static final String CHANNEL_ID = "ghalbol";
-    private static final String CHANNEL_NAME = "Ghal Bol";
+    private static final String CHANNEL_NAME = "GhalBol";
     private static final int UNLOCK_NOTIFICATION_ID = 71002;
 
     @Override
@@ -37,12 +37,12 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                     text(
                             context,
                             "notify_boot_title",
-                            "Ghal Bol is off \u2014 you can't receive messages or calls");
+                            "GhalBol is off \u2014 you can't receive messages or calls");
             body =
                     text(
                             context,
                             "notify_boot_body",
-                            "Your phone restarted, so Ghal Bol stopped. Tap here to open and unlock"
+                            "Your phone restarted, so GhalBol stopped. Tap here to open and unlock"
                                     + " it. Until you do, new messages and calls will not reach"
                                     + " you.");
         } else if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
@@ -50,12 +50,12 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                     text(
                             context,
                             "notify_update_title",
-                            "Ghal Bol was updated \u2014 open it to keep getting messages");
+                            "GhalBol was updated \u2014 open it to keep getting messages");
             body =
                     text(
                             context,
                             "notify_update_body",
-                            "The update closed Ghal Bol. Tap here to open and unlock it. Until you"
+                            "The update closed GhalBol. Tap here to open and unlock it. Until you"
                                     + " do, new messages and calls will not reach you.");
         } else {
             return;
@@ -75,7 +75,7 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                     text(
                             context,
                             "notify_boot_title",
-                            "Ghal Bol is off \u2014 you can't receive messages or calls"),
+                            "GhalBol is off \u2014 you can't receive messages or calls"),
                     text(
                             context,
                             "notify_unlock_to_receive",
@@ -86,7 +86,7 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
     }
 
     /**
-     * A notice word in the language the person chose in Ghal Bol. The app writes them to
+     * A notice word in the language the person chose in GhalBol. The app writes them to
      * {@code files/ghalbol_notice_texts.tsv} (one {@code key<TAB>text} line each) whenever the
      * language is set ({@code write_notice_texts} in {@code incoming_call_android.rs}), so they
      * are there after a restart, before any Rust runs. No file or no key: {@code fallback}.

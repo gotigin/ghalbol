@@ -54,7 +54,7 @@ key	מפתח פרטי
 key_body	הזינו את סיסמת האפליקציה למטה, ואז הציגו את המפתח. עשו זאת רק במקום פרטי.
 password	שינוי סיסמה
 password_body	הקלידו את סיסמת האפליקציה הנוכחית, ואז את הסיסמה החדשה פעמיים. גיבויים ישנים נשארים עם הסיסמה הישנה, לכן ייצאו גיבוי חדש אחרי השינוי.
-about	אודות Ghal Bol
+about	אודות GhalBol
 about_body	אפליקציית הודעות עם הצפנה מקצה לקצה. כל מכשיר שומר היסטוריית שיחות משלו.
 no_status	לא הוגדר סטטוס
 back	חזרה
@@ -180,16 +180,16 @@ changing_password	משנה סיסמה…
 notify_new_message	הודעה חדשה
 notify_voice_message	הודעה קולית
 notify_file	קובץ
-notify_open_app	פתיחת Ghal Bol
+notify_open_app	פתיחת GhalBol
 notify_incoming_call	שיחה נכנסת
 notify_calling	{name} מתקשר/ת
-notify_calling_tap_desktop	{name} מתקשר/ת — הקישו כדי לענות ב‑Ghal Bol
+notify_calling_tap_desktop	{name} מתקשר/ת — הקישו כדי לענות ב‑GhalBol
 notify_unlock_to_receive	הזינו את הסיסמה כדי לקבל הודעות
-notify_boot_title	Ghal Bol כבוי — אי אפשר לקבל הודעות או שיחות
-notify_boot_body	הטלפון הופעל מחדש, ולכן Ghal Bol נעצר. הקישו כאן כדי לפתוח אותו ולבטל את הנעילה. עד אז, הודעות ושיחות חדשות לא יגיעו אליכם.
-notify_update_title	Ghal Bol עודכן — פתחו אותו כדי להמשיך לקבל הודעות
-notify_update_body	העדכון סגר את Ghal Bol. הקישו כאן כדי לפתוח אותו ולבטל את הנעילה. עד אז, הודעות ושיחות חדשות לא יגיעו אליכם.
-biometric_prompt_title	פתיחת Ghal Bol
+notify_boot_title	GhalBol כבוי — אי אפשר לקבל הודעות או שיחות
+notify_boot_body	הטלפון הופעל מחדש, ולכן GhalBol נעצר. הקישו כאן כדי לפתוח אותו ולבטל את הנעילה. עד אז, הודעות ושיחות חדשות לא יגיעו אליכם.
+notify_update_title	GhalBol עודכן — פתחו אותו כדי להמשיך לקבל הודעות
+notify_update_body	העדכון סגר את GhalBol. הקישו כאן כדי לפתוח אותו ולבטל את הנעילה. עד אז, הודעות ושיחות חדשות לא יגיעו אליכם.
+biometric_prompt_title	פתיחת GhalBol
 biometric_prompt_subtitle	אשרו בזיהוי ביומטרי
 biometric_use_password	שימוש בסיסמה
 
@@ -204,7 +204,7 @@ err_picture	לא ניתן היה לקרוא את התמונה.
 err_invite	לא ניתן היה לקרוא את ההזמנה הזו.
 err_identity	לא ניתן היה לפתוח או לשמור את הזהות שלכם.
 err_security	בדיקת אבטחה נכשלה.
-err_network	לא ניתן היה להתחבר לרשת של Ghal Bol.
+err_network	לא ניתן היה להתחבר לרשת של GhalBol.
 err_message	לא ניתן היה לעבד את ההודעה.
 err_storage	לא ניתן היה לקרוא או לכתוב נתונים במכשיר הזה.
 err_other	משהו השתבש.
@@ -221,7 +221,7 @@ msg_key_other_identity	המפתח הפרטי הזה שייך לזהות אחרת
 msg_biometric_not_available	פתיחה ביומטרית אינה זמינה.
 msg_biometric_enabled	הפתיחה הביומטרית הופעלה. אפשר לפתוח ממסך הזהות.
 msg_identity_deleted	הזהות נמחקה מהמכשיר הזה
-msg_not_a_copy	הקובץ הזה אינו חשבון של Ghal Bol.
+msg_not_a_copy	הקובץ הזה אינו חשבון של GhalBol.
 msg_reveal_key_warning	כל מי שיש לו את המפתח הזה יכול לשלוט בזהות הזו.
 msg_password_changed	הסיסמה שונתה. ייצאו גיבוי חדש. גיבויים ישנים נשארים עם הסיסמה הישנה.
 msg_enter_current_and_new	הזינו את הסיסמה הנוכחית וסיסמה חדשה.
@@ -308,7 +308,7 @@ msg_public_key_invalid	המפתח הציבורי אינו תקין.
 msg_invalid_peer	איש הקשר אינו תקין.
 msg_invalid_recipient	הנמען אינו תקין.
 msg_peer_is_self	אי אפשר להוסיף את הזהות שלכם עצמכם כאיש קשר.
-msg_not_an_invite	זו לא הזמנת התחברות של Ghal Bol.
+msg_not_an_invite	זו לא הזמנת התחברות של GhalBol.
 msg_invite_too_long	קישור ההזמנה ארוך מדי.
 msg_not_unlocked	האפליקציה נעולה.
 msg_identity_not_unlocked	הזהות נעולה.
@@ -326,10 +326,10 @@ msg_delivery_connected	מחובר: {connected}
 msg_delivery_url	כתובת: {url}
 msg_delivery_quota	מכסה: {used} / {total} ({percent}%)
 msg_delivery_stored	הודעות שמורות: {count}
-msg_alternate_path	משתמש בנתיב חלופי כדי להגיע ל‑Ghal Bol.
+msg_alternate_path	משתמש בנתיב חלופי כדי להגיע ל‑GhalBol.
 msg_no_network	אין רשת — ההודעות ממתינות בתור עד שהמכשיר יתחבר.
 msg_network_blocked_locally	נראה שהרשת הזו חסומה מקומית (התחברות ל‑Wi‑Fi או DNS). ההודעות ממתינות בתור.
-msg_hosts_blocked	נראה שהשרתים של Ghal Bol חסומים ברשת הזו. מנסה נתיב חלופי אם Tor זמין.
+msg_hosts_blocked	נראה שהשרתים של GhalBol חסומים ברשת הזו. מנסה נתיב חלופי אם Tor זמין.
 msg_delivery_offline	המסירה לא מקוונת — ההודעה בתור; הצד השני יקבל אותה כשתיבת המסירה תהיה זמינה.
 msg_delivery_offline_error	המסירה לא מקוונת — ההודעה בתור. {error}
 msg_queued_until_online	בתור עד לחיבור
@@ -365,7 +365,7 @@ copy	העתק
 edit	עריכה
 edited	נערך
 not_signed	ללא חתימה
-not_signed_why	להודעה הזו אין חתימה, ולכן אי אפשר יהיה להוכיח אחר כך מי כתב אותה. בדרך כלל זה אומר שהיא נשלחה מגרסה ישנה יותר של Ghal Bol.
+not_signed_why	להודעה הזו אין חתימה, ולכן אי אפשר יהיה להוכיח אחר כך מי כתב אותה. בדרך כלל זה אומר שהיא נשלחה מגרסה ישנה יותר של GhalBol.
 pin	הצמד
 unpin	בטל הצמדה
 delete_for_me	מחק אצלי
@@ -383,7 +383,7 @@ help	עזרה
 licences	רישיונות קוד פתוח
 report	דיווח
 report_body	כתבו אל {email} מה קרה. אפשר גם לחסום אדם זה.
-problem_nav	הייתה בעיה ב-Ghal Bol — שליחת דוח
+problem_nav	הייתה בעיה ב-GhalBol — שליחת דוח
 problem_body	הדוח אומר היכן האפליקציה נכשלה. אין בו הודעות, שמות או מפתחות.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	לקבל את החשבון בחזרה
 copy_title	אם תאבדו את המכשיר הזה או תסירו את האפליקציה
 copy_intro	החשבון ואנשי הקשר שלכם נמצאים רק כאן. אין אותם לאף אחד אחר, גם לא לנו. שמרו עותק, כדי שתוכלו לקבל אותם בחזרה.
 copy_google	עותק בגיבוי Google שלכם
-copy_google_body	חוזר מעצמו כשמתקינים שוב את Ghal Bol.
+copy_google_body	חוזר מעצמו כשמתקינים שוב את GhalBol.
 copy_need	מה צריך
-copy_google_need	סיסמת Ghal Bol שלכם, חשבון Google ונעילת מסך בטלפון הזה.
+copy_google_need	סיסמת GhalBol שלכם, חשבון Google ונעילת מסך בטלפון הזה.
 copy_who	מי יכול להגיע אליו
-copy_google_who	Google שומרת את העותק אבל לא יכולה לפתוח אותו. Google יכולה לראות שאתם משתמשים ב-Ghal Bol.
+copy_google_who	Google שומרת את העותק אבל לא יכולה לפתוח אותו. Google יכולה לראות שאתם משתמשים ב-GhalBol.
 copy_know	טוב לדעת
 copy_google_know	הטלפון יוצר את העותק בעצמו, לכל היותר פעם בכמה שעות.
 copy_file	קובץ שאתם שומרים
 copy_file_body	שומרים אותו היכן שרוצים, למשל במחשב או בזיכרון USB.
-copy_file_need	הקובץ וסיסמת Ghal Bol שלכם. זה עובד גם בטלפון אחר או במחשב.
+copy_file_need	הקובץ וסיסמת GhalBol שלכם. זה עובד גם בטלפון אחר או במחשב.
 copy_file_who	רק מי שיש לו גם את הקובץ וגם את הסיסמה שלכם.
 copy_file_know	אנשים שתוסיפו אחר כך לא נמצאים בו. שמרו קובץ חדש מדי פעם.
 copy_messages	לכלול את ההודעות שלכם
@@ -421,7 +421,7 @@ copy_save_file	לשמור קובץ חדש
 copy_settings_note	כל עותק נפתח רק עם הסיסמה שהייתה לכם כשנוצר.
 copy_explain	לקרוא מה כל אחד עושה
 copy_welcome	ברוכים השבים
-copy_found	מצאנו את החשבון שלכם בגיבוי Google שלכם. הזינו את סיסמת Ghal Bol כדי לפתוח אותו.
+copy_found	מצאנו את החשבון שלכם בגיבוי Google שלכם. הזינו את סיסמת GhalBol כדי לפתוח אותו.
 copy_file_found	זה קובץ החשבון שלכם. הזינו את הסיסמה שהייתה לכם כששמרתם אותו.
 copy_open	לפתוח את החשבון שלי
 copy_use_file	להשתמש בקובץ החשבון שלי
@@ -436,7 +436,7 @@ old_send_body	האדם הזה מבקש את כל ההודעות של הצ'אט �
 old_sent	ההודעות הישנות נשלחו
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol פועל — אפשר לקבל הודעות ושיחות
+notify_on	GhalBol פועל — אפשר לקבל הודעות ושיחות
 
 # ——— First start ———
 first_start_note	האפליקציה מתכוננת. זה נדרש רק אחרי התקנה או עדכון.
@@ -453,9 +453,9 @@ only_chat_line	רק הצ׳אט הזה פתוח. לכל השאר נדרשת הס�
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	הודעות ושיחות כשהמסך כבוי
-background_limited	כדי לחסוך בסוללה, הטלפון עלול לעצור את Ghal Bol כשהמסך כבוי. אז הודעות מגיעות באיחור, ואפשר לפספס שיחה.\n\nבדף הבא, אפשרו ל-Ghal Bol להשתמש בסוללה ללא הגבלה.
-background_maker	הטלפון עדיין עוצר את Ghal Bol כשהמסך כבוי. בטלפונים רבים יש לכך הגדרה שנייה.\n\nמצאו את Ghal Bol בדף הבא ואפשרו לו להתחיל לבד ולפעול ברקע.
-background_free	הטלפון מאפשר ל-Ghal Bol לפעול כשהמסך כבוי. הודעות ושיחות יכולות להגיע אליכם.
+background_limited	כדי לחסוך בסוללה, הטלפון עלול לעצור את GhalBol כשהמסך כבוי. אז הודעות מגיעות באיחור, ואפשר לפספס שיחה.\n\nבדף הבא, אפשרו ל-GhalBol להשתמש בסוללה ללא הגבלה.
+background_maker	הטלפון עדיין עוצר את GhalBol כשהמסך כבוי. בטלפונים רבים יש לכך הגדרה שנייה.\n\nמצאו את GhalBol בדף הבא ואפשרו לו להתחיל לבד ולפעול ברקע.
+background_free	הטלפון מאפשר ל-GhalBol לפעול כשהמסך כבוי. הודעות ושיחות יכולות להגיע אליכם.
 background_open	פתיחת הגדרות הטלפון
 allow_title	הטלפון שלך לא מאפשר את זה
 allow_notices	התראות

@@ -8,7 +8,7 @@
 
 ## Overview and goals
 
-Ghal Bol identities are **cryptographic public keys**. The **`algorithm:` prefix is optional only for `secp256k1`** (bare hex); all other algorithms **require** a prefix. The same identity string is used everywhere the product names a contact or peer: invites, roster, coordination lookup, transcript buckets, and UI.
+GhalBol identities are **cryptographic public keys**. The **`algorithm:` prefix is optional only for `secp256k1`** (bare hex); all other algorithms **require** a prefix. The same identity string is used everywhere the product names a contact or peer: invites, roster, coordination lookup, transcript buckets, and UI.
 
 **Goals:**
 
@@ -19,7 +19,7 @@ Ghal Bol identities are **cryptographic public keys**. The **`algorithm:` prefix
 
 **Public key is the only wire identity.** Do not use a transport handle as a roster key, invite payload, coord lookup key, or transcript key. Internal dial helpers may still carry session ids derived from the identity wire — that is transport-internal, not the multi-algo identity contract.
 
-**Algorithm registry rationale:** The enum lists commonly used public-key algorithms. That set overlaps what many P2P stacks happen to support; it is a **convenience reference only** — Ghal Bol does **not** depend on native connect for identity parsing, validation, or storage.
+**Algorithm registry rationale:** The enum lists commonly used public-key algorithms. That set overlaps what many P2P stacks happen to support; it is a **convenience reference only** — GhalBol does **not** depend on native connect for identity parsing, validation, or storage.
 
 ---
 

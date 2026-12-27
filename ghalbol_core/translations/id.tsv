@@ -50,7 +50,7 @@ key	Kunci pribadi
 key_body	Masukkan kata sandi aplikasi di bawah, lalu tampilkan kuncinya. Lakukan ini hanya di tempat yang privat.
 password	Ubah kata sandi
 password_body	Ketik kata sandi aplikasi saat ini, lalu kata sandi baru dua kali. Cadangan lama tetap memakai kata sandi lama, jadi ekspor cadangan baru setelah ini.
-about	Tentang Ghal Bol
+about	Tentang GhalBol
 about_body	Messenger terenkripsi end-to-end. Setiap perangkat menyimpan riwayat obrolannya sendiri.
 no_status	Belum ada status
 back	Kembali
@@ -166,16 +166,16 @@ changing_password	Mengubah kata sandi…
 notify_new_message	Pesan baru
 notify_voice_message	Pesan suara
 notify_file	File
-notify_open_app	Buka Ghal Bol
+notify_open_app	Buka GhalBol
 notify_incoming_call	Panggilan masuk
 notify_calling	{name} menelepon
-notify_calling_tap_desktop	{name} menelepon — ketuk untuk menjawab di Ghal Bol
+notify_calling_tap_desktop	{name} menelepon — ketuk untuk menjawab di GhalBol
 notify_unlock_to_receive	Masukkan kata sandi untuk menerima pesan
-notify_boot_title	Ghal Bol mati — Anda tidak bisa menerima pesan atau panggilan
-notify_boot_body	Ponsel Anda dimulai ulang, jadi Ghal Bol berhenti. Ketuk di sini untuk membuka dan membuka kuncinya. Sampai Anda melakukannya, pesan dan panggilan baru tidak akan sampai ke Anda.
-notify_update_title	Ghal Bol diperbarui — buka agar tetap menerima pesan
-notify_update_body	Pembaruan menutup Ghal Bol. Ketuk di sini untuk membuka dan membuka kuncinya. Sampai Anda melakukannya, pesan dan panggilan baru tidak akan sampai ke Anda.
-biometric_prompt_title	Buka kunci Ghal Bol
+notify_boot_title	GhalBol mati — Anda tidak bisa menerima pesan atau panggilan
+notify_boot_body	Ponsel Anda dimulai ulang, jadi GhalBol berhenti. Ketuk di sini untuk membuka dan membuka kuncinya. Sampai Anda melakukannya, pesan dan panggilan baru tidak akan sampai ke Anda.
+notify_update_title	GhalBol diperbarui — buka agar tetap menerima pesan
+notify_update_body	Pembaruan menutup GhalBol. Ketuk di sini untuk membuka dan membuka kuncinya. Sampai Anda melakukannya, pesan dan panggilan baru tidak akan sampai ke Anda.
+biometric_prompt_title	Buka kunci GhalBol
 biometric_prompt_subtitle	Konfirmasi dengan biometrik
 biometric_use_password	Pakai kata sandi
 err_camera	Kamera tidak dapat digunakan.
@@ -188,7 +188,7 @@ err_picture	Gambar tidak dapat dibaca.
 err_invite	Undangan ini tidak dapat dibaca.
 err_identity	Identitas Anda tidak dapat dibuka atau disimpan.
 err_security	Pemeriksaan keamanan gagal.
-err_network	Tidak dapat menjangkau jaringan Ghal Bol.
+err_network	Tidak dapat menjangkau jaringan GhalBol.
 err_message	Pesan tidak dapat diproses.
 err_storage	Tidak dapat membaca atau menulis data di perangkat ini.
 err_other	Terjadi kesalahan.
@@ -203,7 +203,7 @@ msg_key_other_identity	Kunci pribadi ini milik identitas lain.
 msg_biometric_not_available	Buka kunci biometrik tidak tersedia.
 msg_biometric_enabled	Buka kunci biometrik diaktifkan. Anda dapat membuka kunci dari layar identitas.
 msg_identity_deleted	Identitas dihapus dari perangkat ini
-msg_not_a_copy	File itu bukan akun Ghal Bol.
+msg_not_a_copy	File itu bukan akun GhalBol.
 msg_reveal_key_warning	Siapa pun yang memiliki kunci ini dapat mengendalikan identitas ini.
 msg_password_changed	Kata sandi diubah. Ekspor cadangan baru. Cadangan lama tetap memakai kata sandi lama.
 msg_enter_current_and_new	Masukkan kata sandi saat ini dan kata sandi baru.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Kunci publik tidak valid.
 msg_invalid_peer	Kontak tidak valid.
 msg_invalid_recipient	Penerima tidak valid.
 msg_peer_is_self	Anda tidak dapat menambahkan identitas Anda sendiri.
-msg_not_an_invite	Ini bukan undangan Ghal Bol.
+msg_not_an_invite	Ini bukan undangan GhalBol.
 msg_invite_too_long	Tautan undangan terlalu panjang.
 msg_not_unlocked	Aplikasi belum dibuka kuncinya.
 msg_identity_not_unlocked	Identitas belum dibuka kuncinya.
@@ -308,10 +308,10 @@ msg_delivery_connected	Terhubung: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kuota: {used} / {total} ({percent}%)
 msg_delivery_stored	Pesan tersimpan: {count}
-msg_alternate_path	Memakai jalur alternatif untuk menjangkau Ghal Bol.
+msg_alternate_path	Memakai jalur alternatif untuk menjangkau GhalBol.
 msg_no_network	Tidak ada jaringan — pesan tetap dalam antrean sampai perangkat online.
 msg_network_blocked_locally	Jaringan ini tampaknya diblokir secara lokal (login Wi‑Fi atau DNS). Pesan tetap dalam antrean.
-msg_hosts_blocked	Server Ghal Bol tampaknya diblokir di jaringan ini. Mencoba jalur alternatif jika Tor tersedia.
+msg_hosts_blocked	Server GhalBol tampaknya diblokir di jaringan ini. Mencoba jalur alternatif jika Tor tersedia.
 msg_delivery_offline	Pengiriman offline — pesan masuk antrean; penerima akan mendapatkannya saat kotak surat dapat dijangkau.
 msg_delivery_offline_error	Pengiriman offline — pesan masuk antrean. {error}
 msg_queued_until_online	Dalam antrean sampai online
@@ -343,7 +343,7 @@ copy	Salin
 edit	Edit
 edited	Diedit
 not_signed	Tanpa tanda tangan
-not_signed_why	Pesan ini tidak bertanda tangan, jadi nanti tidak ada yang bisa membuktikan siapa yang menulisnya. Biasanya itu berarti pesan ini dikirim dari versi Ghal Bol yang lebih lama.
+not_signed_why	Pesan ini tidak bertanda tangan, jadi nanti tidak ada yang bisa membuktikan siapa yang menulisnya. Biasanya itu berarti pesan ini dikirim dari versi GhalBol yang lebih lama.
 pin	Sematkan
 unpin	Lepas sematan
 delete_for_me	Hapus untuk saya
@@ -361,7 +361,7 @@ help	Bantuan
 licences	Lisensi sumber terbuka
 report	Laporkan
 report_body	Tulis ke {email} apa yang terjadi. Anda juga dapat memblokir orang ini.
-problem_nav	Ghal Bol mengalami masalah — kirim laporan
+problem_nav	GhalBol mengalami masalah — kirim laporan
 problem_body	Laporan menyebutkan di mana aplikasi gagal. Tidak ada pesan, nama, atau kunci di dalamnya.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Mendapatkan akun Anda kembali
 copy_title	Jika perangkat ini hilang atau aplikasi dihapus
 copy_intro	Akun dan kontak Anda hanya ada di sini. Tidak ada orang lain yang memilikinya, kami pun tidak. Simpan salinannya agar bisa Anda dapatkan kembali.
 copy_google	Salinan di cadangan Google Anda
-copy_google_body	Kembali sendiri saat Anda memasang Ghal Bol lagi.
+copy_google_body	Kembali sendiri saat Anda memasang GhalBol lagi.
 copy_need	Yang Anda perlukan
-copy_google_need	Kata sandi Ghal Bol, akun Google, dan kunci layar di ponsel ini.
+copy_google_need	Kata sandi GhalBol, akun Google, dan kunci layar di ponsel ini.
 copy_who	Siapa yang bisa mendapatkannya
-copy_google_who	Google menyimpan salinannya tetapi tidak bisa membukanya. Google bisa melihat bahwa Anda memakai Ghal Bol.
+copy_google_who	Google menyimpan salinannya tetapi tidak bisa membukanya. Google bisa melihat bahwa Anda memakai GhalBol.
 copy_know	Perlu diketahui
 copy_google_know	Ponsel membuat salinannya sendiri, paling sering setiap beberapa jam.
 copy_file	File yang Anda simpan
 copy_file_body	Simpan di mana saja, misalnya di komputer atau USB.
-copy_file_need	File itu dan kata sandi Ghal Bol Anda. Bisa juga di ponsel lain atau komputer.
+copy_file_need	File itu dan kata sandi GhalBol Anda. Bisa juga di ponsel lain atau komputer.
 copy_file_who	Hanya orang yang memiliki file itu dan kata sandi Anda.
 copy_file_know	Orang yang Anda tambahkan kemudian tidak ada di dalamnya. Simpan file baru sesekali.
 copy_messages	Sertakan pesan Anda
@@ -399,7 +399,7 @@ copy_save_file	Simpan file baru
 copy_settings_note	Setiap salinan hanya terbuka dengan kata sandi yang Anda pakai saat salinan dibuat.
 copy_explain	Baca apa fungsi masing-masing
 copy_welcome	Selamat datang kembali
-copy_found	Kami menemukan akun Anda di cadangan Google Anda. Masukkan kata sandi Ghal Bol untuk membukanya.
+copy_found	Kami menemukan akun Anda di cadangan Google Anda. Masukkan kata sandi GhalBol untuk membukanya.
 copy_file_found	Ini file akun Anda. Masukkan kata sandi yang Anda pakai saat menyimpannya.
 copy_open	Buka akun saya
 copy_use_file	Pakai file akun saya
@@ -414,7 +414,7 @@ old_send_body	Orang ini meminta semua pesan di obrolan ini. Pastikan dulu bahwa 
 old_sent	Pesan lama terkirim
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol aktif — Anda dapat menerima pesan dan panggilan
+notify_on	GhalBol aktif — Anda dapat menerima pesan dan panggilan
 
 # ——— First start ———
 first_start_note	Aplikasi sedang disiapkan. Ini hanya diperlukan setelah pemasangan atau pembaruan.
@@ -431,9 +431,9 @@ only_chat_line	Hanya obrolan ini yang terbuka. Yang lainnya memerlukan kata sand
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Pesan dan panggilan saat layar mati
-background_limited	Untuk menghemat baterai, ponsel Anda bisa menghentikan Ghal Bol saat layar mati. Akibatnya pesan datang terlambat, dan Anda bisa melewatkan panggilan.\n\nDi halaman berikutnya, izinkan Ghal Bol memakai baterai tanpa batasan.
-background_maker	Ponsel Anda masih menghentikan Ghal Bol saat layar mati. Banyak ponsel punya pengaturan kedua untuk ini.\n\nCari Ghal Bol di halaman berikutnya, lalu izinkan aplikasi ini mulai sendiri dan berjalan di latar belakang.
-background_free	Ponsel Anda membiarkan Ghal Bol berjalan saat layar mati. Pesan dan panggilan bisa sampai ke Anda.
+background_limited	Untuk menghemat baterai, ponsel Anda bisa menghentikan GhalBol saat layar mati. Akibatnya pesan datang terlambat, dan Anda bisa melewatkan panggilan.\n\nDi halaman berikutnya, izinkan GhalBol memakai baterai tanpa batasan.
+background_maker	Ponsel Anda masih menghentikan GhalBol saat layar mati. Banyak ponsel punya pengaturan kedua untuk ini.\n\nCari GhalBol di halaman berikutnya, lalu izinkan aplikasi ini mulai sendiri dan berjalan di latar belakang.
+background_free	Ponsel Anda membiarkan GhalBol berjalan saat layar mati. Pesan dan panggilan bisa sampai ke Anda.
 background_open	Buka pengaturan ponsel
 allow_title	Ponsel Anda tidak mengizinkan ini
 allow_notices	Notifikasi

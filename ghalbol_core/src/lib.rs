@@ -1,4 +1,4 @@
-//! `ghalbol` is the **core** of Ghal Bol: keystore, P2P, messaging, contacts, transcripts, invites.
+//! `ghalbol` is the **core** of GhalBol: keystore, P2P, messaging, contacts, transcripts, invites.
 //!
 //! **Makepad (`ghalbol_app`) is the UI** — see workspace `AGENTS.md` and `docs/DESIGN.md`.
 //!

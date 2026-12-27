@@ -14,14 +14,14 @@ data_deletion	Data paihbo
 cancellation	Tihbo dan
 about	Kan chungchang
 back_home	In ah kir rawh
-home_title	Ghal Bol — thuchah thup
+home_title	GhalBol — thuchah thup
 hero_title	I ta chat thup.
 hero_lede	Thuziak leh aw/video call 1:1 — phone number awm lo, key leh transcript te i device-ah.
 cta_see	Thuchah en rawh
 cta_play	Play ah la rawh
-hero_alt	Ghal Bol: hun tak tak ah, thup, device atanga device thuchah leh call
+hero_alt	GhalBol: hun tak tak ah, thup, device atanga device thuchah leh call
 product_eyebrow	Thil siam
-product_title	Ghal Bol thuchah
+product_title	GhalBol thuchah
 feat_e2e_title	Chat a tawp atanga a tawp
 feat_e2e_body	Thuchah te i device-ah a seal a. Thawn bawm chuan a dawn tu a finfiah hma a thuziak thup a vawng.
 feat_call_title	Aw leh video call
@@ -30,31 +30,31 @@ feat_id_title	Device ta identity
 feat_id_body	Install tin a local cryptographic identity a siam. QR emaw link hmangin sawm rawh — phone number awm lo, social login awm lo.
 cta_google_play	Google Play
 cta_linux_dl	Linux la rawh
-invite_eyebrow	Ghal Bol · Sawmna te
+invite_eyebrow	GhalBol · Sawmna te
 invite_band_title	Vawi khat scan rawh. Online i nih hunah inhawng rawh.
-invite_step1	https://ghalbol.com/connect/… link emaw QR chu Ghal Bol Invite atangin sem rawh.
-invite_step2	An Ghal Bol-ah an hawng (emaw Play / Linux atangin an install hmasa).
+invite_step1	https://ghalbol.com/connect/… link emaw QR chu GhalBol Invite atangin sem rawh.
+invite_step2	An GhalBol-ah an hawng (emaw Play / Linux atangin an install hmasa).
 invite_step3	An pahnih an thlen theih hunah chat leh call an inhawng.
-plat_eyebrow	Ghal Bol · Platform te
+plat_eyebrow	GhalBol · Platform te
 plat_title	Vawiin Android leh Linux
 plat_android	Android
-plat_android_body	Ghal Bol chu Play atangin install rawh. App Links finfiah te chuan invite te a theih hunah app-ah an hawng nghal.
+plat_android_body	GhalBol chu Play atangin install rawh. App Links finfiah te chuan invite te a theih hunah app-ah an hawng nghal.
 cta_open_play	Play Store hawng rawh
 plat_linux	Linux x86_64
 plat_linux_body	Release archive chu chhuah rawh, chuan ./install.sh (user tin tan) emaw ./run.sh hmunah hman turin.
 names_eyebrow	Hming te
 names_title	Thil neih, company, mar
-names_body	Gotigin chu thil neih a ni (Technology leh hmuhchhuah inhmuhna). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED chu company a ni. Ghal Bol chu thuchah thil siam mar a ni; he site hi ghalbol.com a ni. Thuchah chu vawiin a chhuak a ni. Package hming leh domain te ghalbol an la ni — thu pakhat. camel-case mar dang a awm lo.
+names_body	Gotigin chu thil neih a ni (Technology leh hmuhchhuah inhmuhna). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED chu company a ni. GhalBol chu thuchah thil siam mar a ni; he site hi ghalbol.com a ni. Thuchah chu vawiin a chhuak a ni. Package hming leh domain te ghalbol an la ni — thu pakhat. camel-case mar dang a awm lo.
 linux_eyebrow	Computer bung
-linux_title	Linux tan Ghal Bol
+linux_title	Linux tan GhalBol
 linux_lead	x86_64 production bundle. Archive chu chhuah la, ./install.sh (user tin tan, ~/.local-ah) emaw ./run.sh hmunah hman turin.
 linux_download	Linux bundle download rawh
 invite_kicker	Sawmna
-invite_h1	Ghal Bol-ah tel rawh
+invite_h1	GhalBol-ah tel rawh
 invite_embedded_title	App dang chhungah a hawng (entirnan WhatsApp)
-invite_embedded_body	He browser ina siam hian Ghal Bol a hawng thei lo. Menu kha hmet la, he phek hi Chrome-ah hawng rawh, emaw app link chu copy la, Ghal Bol → Tel-ah paste rawh.
-invite_hint	A hnuai ah Ghal Bol-ah hawng kha hmet rawh. Engmah a awm loh chuan app link chu copy la, Ghal Bol (Tel)-ah paste rawh.
-invite_open	Ghal Bol-ah hawng rawh
+invite_embedded_body	He browser ina siam hian GhalBol a hawng thei lo. Menu kha hmet la, he phek hi Chrome-ah hawng rawh, emaw app link chu copy la, GhalBol → Tel-ah paste rawh.
+invite_hint	A hnuai ah GhalBol-ah hawng kha hmet rawh. Engmah a awm loh chuan app link chu copy la, GhalBol (Tel)-ah paste rawh.
+invite_open	GhalBol-ah hawng rawh
 copy_web	Web link copy rawh
 copy_app	App link copy rawh
 invite_install	App install rawh
@@ -63,7 +63,7 @@ copy_done	{label} a copy a
 copy_prompt	He {label} hi copy rawh
 label_web	Web zawmna
 label_app	App zawmna
-notfound_title	Phek a awm lo — Ghal Bol
+notfound_title	Phek a awm lo — GhalBol
 notfound_h1	Phek a awm lo
 notfound_body	He address-ah engmah a awm lo. Invite link chu ghalbol.com/connect/… ang a ni — a kim takin copy a ni em en rawh.
 lang_search_placeholder	Ṭawng {n} zawng rawh…

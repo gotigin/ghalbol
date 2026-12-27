@@ -1,4 +1,4 @@
-# Ghal Bol – Delivery Server Design
+# GhalBol – Delivery Server Design
 
 Implementation crate: [`ghalbol_delivery/`](../ghalbol_delivery/).
 

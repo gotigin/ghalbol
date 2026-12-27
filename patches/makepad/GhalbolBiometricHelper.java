@@ -176,7 +176,7 @@ public final class GhalbolBiometricHelper {
                 new BiometricPrompt.Builder(activity)
                         .setTitle(
                                 GhalbolBootReceiver.text(
-                                        activity, "biometric_prompt_title", "Unlock Ghal Bol"))
+                                        activity, "biometric_prompt_title", "Unlock GhalBol"))
                         .setSubtitle(
                                 GhalbolBootReceiver.text(
                                         activity,

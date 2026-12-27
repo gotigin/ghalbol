@@ -54,7 +54,7 @@ key	私鑰
 key_body	請在下方輸入應用程式密碼，然後顯示私鑰。請只在沒有旁人的地方操作。
 password	變更密碼
 password_body	輸入目前的應用程式密碼，再輸入兩次新密碼。舊的備份仍使用舊密碼，因此變更後請匯出新的備份。
-about	關於 Ghal Bol
+about	關於 GhalBol
 about_body	端對端加密的通訊應用程式。每部裝置各自保存自己的聊天記錄。
 no_status	未設定狀態
 back	返回
@@ -180,16 +180,16 @@ changing_password	正在變更密碼…
 notify_new_message	新訊息
 notify_voice_message	語音訊息
 notify_file	檔案
-notify_open_app	開啟 Ghal Bol
+notify_open_app	開啟 GhalBol
 notify_incoming_call	來電
 notify_calling	{name} 來電
-notify_calling_tap_desktop	{name} 來電 — 輕觸即可在 Ghal Bol 中接聽
+notify_calling_tap_desktop	{name} 來電 — 輕觸即可在 GhalBol 中接聽
 notify_unlock_to_receive	輸入密碼以接收訊息
-notify_boot_title	Ghal Bol 已關閉 — 你無法接收訊息或來電
-notify_boot_body	手機已重新開機，Ghal Bol 因此停止執行。輕觸這裡開啟並解鎖。在此之前，新訊息和來電都無法送達。
-notify_update_title	Ghal Bol 已更新 — 請開啟以繼續接收訊息
-notify_update_body	更新關閉了 Ghal Bol。輕觸這裡開啟並解鎖。在此之前，新訊息和來電都無法送達。
-biometric_prompt_title	解鎖 Ghal Bol
+notify_boot_title	GhalBol 已關閉 — 你無法接收訊息或來電
+notify_boot_body	手機已重新開機，GhalBol 因此停止執行。輕觸這裡開啟並解鎖。在此之前，新訊息和來電都無法送達。
+notify_update_title	GhalBol 已更新 — 請開啟以繼續接收訊息
+notify_update_body	更新關閉了 GhalBol。輕觸這裡開啟並解鎖。在此之前，新訊息和來電都無法送達。
+biometric_prompt_title	解鎖 GhalBol
 biometric_prompt_subtitle	使用生物辨識確認
 biometric_use_password	使用密碼
 
@@ -204,7 +204,7 @@ err_picture	無法讀取圖片。
 err_invite	無法讀取此邀請。
 err_identity	無法開啟或儲存你的身分。
 err_security	安全性檢查未通過。
-err_network	無法連上 Ghal Bol 網路。
+err_network	無法連上 GhalBol 網路。
 err_message	無法處理此訊息。
 err_storage	無法在此裝置上讀寫資料。
 err_other	發生錯誤。
@@ -221,7 +221,7 @@ msg_key_other_identity	此私鑰屬於另一個身分。
 msg_biometric_not_available	無法使用生物辨識解鎖。
 msg_biometric_enabled	已啟用生物辨識解鎖。你可以在身分畫面解鎖。
 msg_identity_deleted	已從此裝置刪除身分
-msg_not_a_copy	該檔案不是 Ghal Bol 帳號。
+msg_not_a_copy	該檔案不是 GhalBol 帳號。
 msg_reveal_key_warning	任何人只要擁有此私鑰，就能控制這個身分。
 msg_password_changed	密碼已變更。請匯出新的備份。舊的備份仍使用舊密碼。
 msg_enter_current_and_new	請輸入目前的密碼和新密碼。
@@ -308,7 +308,7 @@ msg_public_key_invalid	公鑰無效。
 msg_invalid_peer	聯絡人無效。
 msg_invalid_recipient	收件人無效。
 msg_peer_is_self	不能新增你自己的身分。
-msg_not_an_invite	這不是 Ghal Bol 連線邀請。
+msg_not_an_invite	這不是 GhalBol 連線邀請。
 msg_invite_too_long	邀請連結太長。
 msg_not_unlocked	尚未解鎖。
 msg_identity_not_unlocked	身分尚未解鎖。
@@ -326,10 +326,10 @@ msg_delivery_connected	已連線：{connected}
 msg_delivery_url	網址：{url}
 msg_delivery_quota	配額：{used} / {total}（{percent}%）
 msg_delivery_stored	已儲存的訊息：{count}
-msg_alternate_path	正在使用備用路徑連上 Ghal Bol。
+msg_alternate_path	正在使用備用路徑連上 GhalBol。
 msg_no_network	沒有網路 — 訊息會在佇列中等候，直到裝置連上網路。
 msg_network_blocked_locally	此網路似乎在本地受到限制（Wi‑Fi 登入或 DNS）。訊息會留在佇列中。
-msg_hosts_blocked	Ghal Bol 的伺服器在此網路上似乎遭到封鎖。如果 Tor 可用，將嘗試備用路徑。
+msg_hosts_blocked	GhalBol 的伺服器在此網路上似乎遭到封鎖。如果 Tor 可用，將嘗試備用路徑。
 msg_delivery_offline	遞送服務離線 — 訊息已排入佇列；信箱恢復連線後對方就會收到。
 msg_delivery_offline_error	遞送服務離線 — 訊息已排入佇列。{error}
 msg_queued_until_online	排隊中，連上網路後傳送
@@ -365,7 +365,7 @@ copy	複製
 edit	編輯
 edited	已編輯
 not_signed	未簽署
-not_signed_why	這則訊息沒有簽章，所以以後沒有人能證明是誰寫的。這通常表示它是從舊版 Ghal Bol 傳送的。
+not_signed_why	這則訊息沒有簽章，所以以後沒有人能證明是誰寫的。這通常表示它是從舊版 GhalBol 傳送的。
 pin	置頂
 unpin	取消置頂
 delete_for_me	為我刪除
@@ -383,7 +383,7 @@ help	說明
 licences	開放原始碼授權
 report	檢舉
 report_body	請寫信到 {email} 說明發生了什麼事。你也可以封鎖此人。
-problem_nav	Ghal Bol 發生問題 — 傳送報告
+problem_nav	GhalBol 發生問題 — 傳送報告
 problem_body	報告會說明應用程式在哪裡出錯，不含訊息、姓名或金鑰。
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	找回你的帳號
 copy_title	如果你遺失此裝置或移除應用程式
 copy_intro	你的帳號和聯絡人只存在這裡。其他人都沒有，我們也沒有。請保留一份副本，以便找回。
 copy_google	Google 備份中的副本
-copy_google_body	重新安裝 Ghal Bol 時會自動恢復。
+copy_google_body	重新安裝 GhalBol 時會自動恢復。
 copy_need	你需要什麼
-copy_google_need	你的 Ghal Bol 密碼、一個 Google 帳號，以及這支手機上的螢幕鎖定。
+copy_google_need	你的 GhalBol 密碼、一個 Google 帳號，以及這支手機上的螢幕鎖定。
 copy_who	誰可能拿到它
-copy_google_who	Google 保存副本，但無法開啟。Google 能看到你在使用 Ghal Bol。
+copy_google_who	Google 保存副本，但無法開啟。Google 能看到你在使用 GhalBol。
 copy_know	值得了解
 copy_google_know	手機會自動製作副本，最多每幾小時一次。
 copy_file	由你保管的檔案
 copy_file_body	你可以儲存到任何位置，例如電腦或隨身碟。
-copy_file_need	該檔案和你的 Ghal Bol 密碼。在另一支手機或電腦上也能用。
+copy_file_need	該檔案和你的 GhalBol 密碼。在另一支手機或電腦上也能用。
 copy_file_who	只有同時擁有該檔案和你的密碼的人。
 copy_file_know	之後新增的人不在其中。請不時儲存一個新檔案。
 copy_messages	包含你的訊息
@@ -421,7 +421,7 @@ copy_save_file	儲存新檔案
 copy_settings_note	每份副本只能用製作它時的密碼開啟。
 copy_explain	了解兩者各有什麼作用
 copy_welcome	歡迎回來
-copy_found	我們在你的 Google 備份中找到了你的帳號。請輸入 Ghal Bol 密碼來開啟。
+copy_found	我們在你的 Google 備份中找到了你的帳號。請輸入 GhalBol 密碼來開啟。
 copy_file_found	這是你的帳號檔案。請輸入儲存它時使用的密碼。
 copy_open	開啟我的帳號
 copy_use_file	使用我的帳號檔案
@@ -436,7 +436,7 @@ old_send_body	這個人想要這個聊天的所有訊息。請先確認真的是
 old_sent	舊訊息已傳送
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol 已開啟 — 你可以接收訊息和來電
+notify_on	GhalBol 已開啟 — 你可以接收訊息和來電
 
 # ——— First start ———
 first_start_note	正在準備應用程式。只有在安裝或更新後才需要。
@@ -453,9 +453,9 @@ only_chat_line	目前只開啟這個聊天。其他內容都需要您的密碼�
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	螢幕關閉時的訊息和來電
-background_limited	為了省電，手機可能會在螢幕關閉時停止 Ghal Bol。這時訊息會延遲送達，你也可能錯過來電。\n\n請在下一頁允許 Ghal Bol 不受限制地使用電池。
-background_maker	手機在螢幕關閉時仍會停止 Ghal Bol。許多手機對此還有第二項設定。\n\n請在下一頁找到 Ghal Bol，允許它自行啟動並在背景執行。
-background_free	手機允許 Ghal Bol 在螢幕關閉時執行。訊息和來電可以送達。
+background_limited	為了省電，手機可能會在螢幕關閉時停止 GhalBol。這時訊息會延遲送達，你也可能錯過來電。\n\n請在下一頁允許 GhalBol 不受限制地使用電池。
+background_maker	手機在螢幕關閉時仍會停止 GhalBol。許多手機對此還有第二項設定。\n\n請在下一頁找到 GhalBol，允許它自行啟動並在背景執行。
+background_free	手機允許 GhalBol 在螢幕關閉時執行。訊息和來電可以送達。
 background_open	開啟手機設定
 allow_title	您的手機不允許以下功能
 allow_notices	通知

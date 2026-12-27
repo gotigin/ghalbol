@@ -1,4 +1,4 @@
-//! Ghal Bol delivery server — temporary encrypted message mailbox.
+//! GhalBol delivery server — temporary encrypted message mailbox.
 //!
 //! See `docs/GHALBOL_DELIVERY.md` and `docs/GHALBOL_DELIVERY_WIRE_V1.md`.
 

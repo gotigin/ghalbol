@@ -1,4 +1,4 @@
-# Ghal Bol connect invites (URI scheme)
+# GhalBol connect invites (URI scheme)
 
 **Format 3 (current emit)** — backward-compatible parse of format 2.
 

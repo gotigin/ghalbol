@@ -2,7 +2,7 @@
 # is in front. The monthly traffic limit belongs in a drop-in on the server, not in this file.
 
 [Unit]
-Description=Ghal Bol coordination server
+Description=GhalBol coordination server
 After=network-online.target
 Wants=network-online.target
 

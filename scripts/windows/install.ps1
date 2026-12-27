@@ -1,4 +1,4 @@
-# Ghal Bol - per-user Windows install (no admin rights). Started by Setup.bat.
+# GhalBol - per-user Windows install (no admin rights). Started by Setup.bat.
 # Copies this package to %LOCALAPPDATA%\Programs\<label>\ and adds Start Menu shortcuts,
 # an "Apps & features" entry, sign-in autostart, and the ghalbol:// invite-link handler.
 # Keep this file ASCII: Windows PowerShell 5.1 reads BOM-less scripts as ANSI.
@@ -70,7 +70,7 @@ $link = $shell.CreateShortcut((Join-Path $menuDir "$label.lnk"))
 $link.TargetPath = $exe
 $link.WorkingDirectory = $installDir
 $link.IconLocation = "$exe,0"
-$link.Description = 'Ghal Bol - end-to-end encrypted messenger'
+$link.Description = 'GhalBol - end-to-end encrypted messenger'
 $link.Save()
 $unlink = $shell.CreateShortcut((Join-Path $menuDir "Uninstall $label.lnk"))
 $unlink.TargetPath = Join-Path $installDir 'Uninstall.bat'
@@ -93,7 +93,7 @@ Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Na
 # ghalbol:// invite links open this install (the last install wins).
 $proto = 'HKCU:\Software\Classes\ghalbol'
 New-Item -Path "$proto\shell\open\command" -Force | Out-Null
-Set-ItemProperty -Path $proto -Name '(default)' -Value 'URL:Ghal Bol invite'
+Set-ItemProperty -Path $proto -Name '(default)' -Value 'URL:GhalBol invite'
 Set-ItemProperty -Path $proto -Name 'URL Protocol' -Value ''
 Set-ItemProperty -Path "$proto\shell\open\command" -Name '(default)' -Value "`"$exe`" `"%1`""
 

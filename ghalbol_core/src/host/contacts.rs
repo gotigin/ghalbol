@@ -301,7 +301,7 @@ pub(crate) fn peer_display_name(peer_pk_hex: &str) -> String {
     }
     let only = NAME_ONLY.lock().unwrap_or_else(|e| e.into_inner()).clone();
     if only.is_some_and(|only| !only.eq_ignore_ascii_case(pk)) {
-        return "Ghal Bol".into();
+        return "GhalBol".into();
     }
     if let Some(ns) = crate::dm_event_handler::active_app_namespace() {
         if let Ok(rows) = contacts_v1::list_contacts(&ns) {

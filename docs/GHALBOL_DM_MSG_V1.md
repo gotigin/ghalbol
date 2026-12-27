@@ -1,6 +1,6 @@
 # Direct messages — `ghalbol_msg_v1`
 
-Ghal Bol uses **one-to-one framed streams** on native protocol **`/ghalbol/msg/1.0.0`**. Messages are **signed JSON envelopes** (`format_version`: **2**) with **algorithm-specific identity signatures** and **transport-layer ciphertext** for text bodies. See [MULTI_ALGO.md](MULTI_ALGO.md). Transport details: [TRANSPORT.md](TRANSPORT.md).
+GhalBol uses **one-to-one framed streams** on native protocol **`/ghalbol/msg/1.0.0`**. Messages are **signed JSON envelopes** (`format_version`: **2**) with **algorithm-specific identity signatures** and **transport-layer ciphertext** for text bodies. See [MULTI_ALGO.md](MULTI_ALGO.md). Transport details: [TRANSPORT.md](TRANSPORT.md).
 
 **Design overview** (layers, chat-room rules, asymmetric contacts): see **[DESIGN.md](DESIGN.md)** first.
 
@@ -210,9 +210,9 @@ Code: `ghalbol_core/src/chat_resync.rs`, screens in `app_old_messages.rs`.
 
 ## Delivery, read state, and sync
 
-Ghal Bol does **not** pull chat history from the other device by itself (somebody can [ask for it](#old-messages-again)). Reliability is **sender resend until ack** plus **recipient-driven read state**. The **local transcript** (`chat_transcript_v1.json`) is the source of truth for what still needs network work; the native node rescans it about every **1 s** while P2P is up.
+GhalBol does **not** pull chat history from the other device by itself (somebody can [ask for it](#old-messages-again)). Reliability is **sender resend until ack** plus **recipient-driven read state**. The **local transcript** (`chat_transcript_v1.json`) is the source of truth for what still needs network work; the native node rescans it about every **1 s** while P2P is up.
 
-**Canonical narrative:** [DESIGN.md](DESIGN.md) § “Message state — intent and how Ghal Bol implements it”.
+**Canonical narrative:** [DESIGN.md](DESIGN.md) § “Message state — intent and how GhalBol implements it”.
 
 ### Intent (summary)
 

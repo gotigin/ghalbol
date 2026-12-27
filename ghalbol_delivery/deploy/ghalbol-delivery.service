@@ -2,7 +2,7 @@
 # stays on loopback, nginx is in front.
 
 [Unit]
-Description=Ghal Bol delivery server
+Description=GhalBol delivery server
 After=network-online.target
 Wants=network-online.target
 

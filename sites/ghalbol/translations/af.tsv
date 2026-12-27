@@ -14,14 +14,14 @@ data_deletion	Dataskrapping
 cancellation	Kansellasie
 about	Oor ons
 back_home	Terug na tuis
-home_title	Ghal Bol — geënkripteerde boodskapper
+home_title	GhalBol — geënkripteerde boodskapper
 hero_title	Geënkripteerde klets wat aan jou behoort.
 hero_lede	1:1-teks en stem-/video-oproepe — geen telefoonnommer nie, sleutels en transkripsies op jou toestel.
 cta_see	Sien die boodskapper
 cta_play	Kry dit op Play
-hero_alt	Ghal Bol: intyds, privaat, eweknie-boodskappe en oproepe
+hero_alt	GhalBol: intyds, privaat, eweknie-boodskappe en oproepe
 product_eyebrow	Produk
-product_title	Ghal Bol-boodskapper
+product_title	GhalBol-boodskapper
 feat_e2e_title	End-tot-end-klets
 feat_e2e_body	Boodskappe word op jou toestel verseël. Die afleweringsbus hou net ondeursigtige syferteks totdat die ontvanger dit bevestig.
 feat_call_title	Stem- en video-oproepe
@@ -30,31 +30,31 @@ feat_id_title	Identiteit op die toestel
 feat_id_body	Elke installasie skep ’n plaaslike kriptografiese identiteit. Nooi met QR of ’n skakel — geen telefoonnommer of sosiale aanmelding nie.
 cta_google_play	Google Play
 cta_linux_dl	Linux-aflaai
-invite_eyebrow	Ghal Bol · Uitnodigings
+invite_eyebrow	GhalBol · Uitnodigings
 invite_band_title	Skandeer een keer. Koppel wanneer julle aanlyn is.
-invite_step1	Deel jou skakel https://ghalbol.com/connect/… of QR vanuit Nooi in Ghal Bol.
-invite_step2	Hulle maak dit in Ghal Bol oop (of installeer eers vanaf Play / Linux).
+invite_step1	Deel jou skakel https://ghalbol.com/connect/… of QR vanuit Nooi in GhalBol.
+invite_step2	Hulle maak dit in GhalBol oop (of installeer eers vanaf Play / Linux).
 invite_step3	Wanneer albei bereikbaar is, koppel klets en oproepe.
-plat_eyebrow	Ghal Bol · Platforme
+plat_eyebrow	GhalBol · Platforme
 plat_title	Vandag Android en Linux
 plat_android	Android
-plat_android_body	Installeer Ghal Bol vanaf Play. Geverifieerde App Links maak uitnodigings reguit in die toepassing oop wanneer dit kan.
+plat_android_body	Installeer GhalBol vanaf Play. Geverifieerde App Links maak uitnodigings reguit in die toepassing oop wanneer dit kan.
 cta_open_play	Maak Play Store oop
 plat_linux	Linux x86_64
 plat_linux_body	Pak die vrystellingsargief uit, dan ./install.sh (per gebruiker) of ./run.sh om dit daar te probeer.
 names_eyebrow	Name
 names_title	Handelsmerk, maatskappy, merk
-names_body	Gotigin is die handelsmerk (Waar tegnologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is die maatskappy. Ghal Bol is die merk vir kommunikasieprodukte; hierdie werf is ghalbol.com. Die boodskapper is wat vandag uitkom. Pakketname en die domein bly ghalbol — een woord. Daar is nie ’n aparte camel-case-merk nie.
+names_body	Gotigin is die handelsmerk (Waar tegnologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is die maatskappy. GhalBol is die merk vir kommunikasieprodukte; hierdie werf is ghalbol.com. Die boodskapper is wat vandag uitkom. Pakketname en die domein bly ghalbol — een woord. Daar is nie ’n aparte camel-case-merk nie.
 linux_eyebrow	Werkskerm
-linux_title	Ghal Bol vir Linux
+linux_title	GhalBol vir Linux
 linux_lead	x86_64-produksiebondel. Pak die argief uit en laat loop ./install.sh (per gebruiker, na ~/.local) of ./run.sh om dit daar te probeer.
 linux_download	Laai die Linux-bondel af
 invite_kicker	Uitnodiging
-invite_h1	Sluit by Ghal Bol aan
+invite_h1	Sluit by GhalBol aan
 invite_embedded_title	Oopgemaak binne ’n ander toepassing (bv. WhatsApp)
-invite_embedded_body	Hierdie ingeboude blaaier kan nie Ghal Bol oopmaak nie. Tik die kieslys en maak hierdie bladsy in Chrome oop, of kopieer die toepassingskakel en plak dit in Ghal Bol → Sluit aan.
-invite_hint	Tik hier onder op Maak in Ghal Bol oop. As niks gebeur nie, kopieer die toepassingskakel en plak dit in Ghal Bol (Sluit aan).
-invite_open	Maak in Ghal Bol oop
+invite_embedded_body	Hierdie ingeboude blaaier kan nie GhalBol oopmaak nie. Tik die kieslys en maak hierdie bladsy in Chrome oop, of kopieer die toepassingskakel en plak dit in GhalBol → Sluit aan.
+invite_hint	Tik hier onder op Maak in GhalBol oop. As niks gebeur nie, kopieer die toepassingskakel en plak dit in GhalBol (Sluit aan).
+invite_open	Maak in GhalBol oop
 copy_web	Kopieer webskakel
 copy_app	Kopieer toepassingskakel
 invite_install	Installeer die toepassing
@@ -63,7 +63,7 @@ copy_done	{label} gekopieer
 copy_prompt	Kopieer hierdie {label}
 label_web	Webskakel
 label_app	Toepassingskakel
-notfound_title	Bladsy nie gevind nie — Ghal Bol
+notfound_title	Bladsy nie gevind nie — GhalBol
 notfound_h1	Bladsy nie gevind nie
 notfound_body	Daar is niks by hierdie adres nie. ’n Uitnodigingskakel lyk soos ghalbol.com/connect/… — maak seker dit is volledig gekopieer.
 lang_search_placeholder	Deursoek {n} tale…

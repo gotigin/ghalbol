@@ -50,7 +50,7 @@ key	Gizlin açar
 key_body	Aşakda programmanyň parolyny giriziň, soňra açary görkeziň. Muny diňe ýeke özüňiz bolanyňyzda ediň.
 password	Paroly üýtget
 password_body	Häzirki paroly, soňra täze paroly iki gezek ýazyň. Köne ätiýaçlyk nusgalar köne paroly ulanmagyny dowam edýär, şonuň üçin mundan soň täze nusga eksport ediň.
-about	Ghal Bol barada
+about	GhalBol barada
 about_body	Başdan-aýak şifrlenen messenjer. Her enjam öz söhbet taryhyny saklaýar.
 no_status	Ýagdaý bellenmedik
 back	Yzyna
@@ -166,16 +166,16 @@ changing_password	Parol üýtgedilýär…
 notify_new_message	Täze habar
 notify_voice_message	Sesli habar
 notify_file	Faýl
-notify_open_app	Ghal Bol aç
+notify_open_app	GhalBol aç
 notify_incoming_call	Gelýän jaň
 notify_calling	{name} jaň edýär
-notify_calling_tap_desktop	{name} jaň edýär — Ghal Bol-da jogap bermek üçin basyň
+notify_calling_tap_desktop	{name} jaň edýär — GhalBol-da jogap bermek üçin basyň
 notify_unlock_to_receive	Habarlary almak üçin parolyňyzy giriziň
-notify_boot_title	Ghal Bol öçük — habarlar we jaňlar gelmeýär
-notify_boot_body	Telefonyňyz täzeden açyldy, şonuň üçin Ghal Bol togtady. Ony açmak we gulpuny açmak üçin şu ýere basyň. Şoňa çenli täze habarlar we jaňlar size gelmez.
-notify_update_title	Ghal Bol täzelendi — habarlary almagy dowam etmek üçin ony açyň
-notify_update_body	Täzelenme Ghal Bol-y ýapdy. Ony açmak we gulpuny açmak üçin şu ýere basyň. Şoňa çenli täze habarlar we jaňlar size gelmez.
-biometric_prompt_title	Ghal Bol gulpuny aç
+notify_boot_title	GhalBol öçük — habarlar we jaňlar gelmeýär
+notify_boot_body	Telefonyňyz täzeden açyldy, şonuň üçin GhalBol togtady. Ony açmak we gulpuny açmak üçin şu ýere basyň. Şoňa çenli täze habarlar we jaňlar size gelmez.
+notify_update_title	GhalBol täzelendi — habarlary almagy dowam etmek üçin ony açyň
+notify_update_body	Täzelenme GhalBol-y ýapdy. Ony açmak we gulpuny açmak üçin şu ýere basyň. Şoňa çenli täze habarlar we jaňlar size gelmez.
+biometric_prompt_title	GhalBol gulpuny aç
 biometric_prompt_subtitle	Biometriýa bilen tassyklaň
 biometric_use_password	Paroly ulan
 err_camera	Kamerany ulanyp bolmady.
@@ -188,7 +188,7 @@ err_picture	Suraty okap bolmady.
 err_invite	Bu çakylygy okap bolmady.
 err_identity	Şahsyýetiňizi açyp ýa-da saklap bolmady.
 err_security	Howpsuzlyk barlagyndan geçmedi.
-err_network	Ghal Bol ulgamyna birigip bolmady.
+err_network	GhalBol ulgamyna birigip bolmady.
 err_message	Habary işläp bolmady.
 err_storage	Bu enjamda maglumaty okap ýa-da ýazyp bolmady.
 err_other	Bir zat ýalňyş gitdi.
@@ -203,7 +203,7 @@ msg_key_other_identity	Bu gizlin açar başga şahsyýete degişli.
 msg_biometric_not_available	Biometrik açmak elýeterli däl.
 msg_biometric_enabled	Biometrik açmak işjeňleşdirildi. Şahsyýet ekranyndan açyp bilersiňiz.
 msg_identity_deleted	Şahsyýet bu enjamdan pozuldy
-msg_not_a_copy	Ol faýl Ghal Bol hasaby däl.
+msg_not_a_copy	Ol faýl GhalBol hasaby däl.
 msg_reveal_key_warning	Bu açar kimde bolsa, şol bu şahsyýeti dolandyryp biler.
 msg_password_changed	Parol üýtgedildi. Täze ätiýaçlyk nusga eksport ediň. Köne nusgalar köne paroly ulanmagyny dowam edýär.
 msg_enter_current_and_new	Häzirki we täze paroly giriziň.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Açyk açar nädogry.
 msg_invalid_peer	Kontakt nädogry.
 msg_invalid_recipient	Alyjy nädogry.
 msg_peer_is_self	Özüňizi kontakt hökmünde goşup bilmersiňiz.
-msg_not_an_invite	Bu Ghal Bol çakylygy däl.
+msg_not_an_invite	Bu GhalBol çakylygy däl.
 msg_invite_too_long	Çakylyk baglanyşygy gaty uzyn.
 msg_not_unlocked	Programmanyň gulpy entek açylmady.
 msg_identity_not_unlocked	Şahsyýetiň gulpy entek açylmady.
@@ -308,10 +308,10 @@ msg_delivery_connected	Birikdirildi: {connected}
 msg_delivery_url	Salgy: {url}
 msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
 msg_delivery_stored	Saklanan habarlar: {count}
-msg_alternate_path	Ghal Bol-a ýetmek üçin başga ýol ulanylýar.
+msg_alternate_path	GhalBol-a ýetmek üçin başga ýol ulanylýar.
 msg_no_network	Ulgam ýok — enjam ulgama birikýänçä habarlar nobatda galýar.
 msg_network_blocked_locally	Bu ulgam ýerli petiklenen ýaly (Wi‑Fi giriş sahypasy ýa-da DNS). Habarlar nobatda galýar.
-msg_hosts_blocked	Bu ulgamda Ghal Bol serwerleri petiklenen ýaly. Tor elýeterli bolsa, başga ýol synanyşylýar.
+msg_hosts_blocked	Bu ulgamda GhalBol serwerleri petiklenen ýaly. Tor elýeterli bolsa, başga ýol synanyşylýar.
 msg_delivery_offline	Eltip bermek hyzmaty elýeterli däl — habar nobatda; poçta gutusy elýeterli bolanda alyjy ony alar.
 msg_delivery_offline_error	Eltip bermek hyzmaty elýeterli däl — habar nobatda. {error}
 msg_queued_until_online	Ulgama birikýänçä nobatda
@@ -343,7 +343,7 @@ copy	Göçür
 edit	Üýtget
 edited	Üýtgedildi
 not_signed	Gol çekilmedik
-not_signed_why	Bu habaryň goly ýok, şonuň üçin ony kimiň ýazandygyny soň hiç kim subut edip bilmez. Adatça bu onuň Ghal Bol-uň köne wersiýasyndan iberilendigini aňladýar.
+not_signed_why	Bu habaryň goly ýok, şonuň üçin ony kimiň ýazandygyny soň hiç kim subut edip bilmez. Adatça bu onuň GhalBol-uň köne wersiýasyndan iberilendigini aňladýar.
 pin	Berkit
 unpin	Berkitmäni aýyr
 delete_for_me	Mende poz
@@ -361,7 +361,7 @@ help	Kömek
 licences	Açyk kod ygtyýarnamalary
 report	Şikaýat et
 report_body	Näme bolandygyny {email} salgysyna ýazyň. Bu adamy petikläp hem bilersiňiz.
-problem_nav	Ghal Bol-da näsazlyk boldy — hasabat iberiň
+problem_nav	GhalBol-da näsazlyk boldy — hasabat iberiň
 problem_body	Hasabat programmanyň nirede bozulandygyny aýdýar. Onda habar, at ýa-da açar ýok.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Hasabyňyzy yzyna almak
 copy_title	Bu enjamy ýitirseňiz ýa-da programmany aýyrsaňyz
 copy_intro	Hasabyňyz we kontaktlaryňyz diňe şu ýerde. Olar başga hiç kimde, hatda bizde-de ýok. Yzyna alyp biler ýaly nusgasyny saklaň.
 copy_google	Google ätiýaçlyk nusgaňyzdaky nusga
-copy_google_body	Ghal Bol-y täzeden guranyňyzda özi gaýdyp gelýär.
+copy_google_body	GhalBol-y täzeden guranyňyzda özi gaýdyp gelýär.
 copy_need	Näme gerek
-copy_google_need	Ghal Bol parolyňyz, Google hasaby we bu telefonda ekran gulpy.
+copy_google_need	GhalBol parolyňyz, Google hasaby we bu telefonda ekran gulpy.
 copy_who	Oňa kim ýetip biler
-copy_google_who	Google nusgany saklaýar, ýöne açyp bilmeýär. Google siziň Ghal Bol ulanýandygyňyzy görýär.
+copy_google_who	Google nusgany saklaýar, ýöne açyp bilmeýär. Google siziň GhalBol ulanýandygyňyzy görýär.
 copy_know	Bilmek peýdaly
 copy_google_know	Telefon nusgany özi ýasaýar, iň köp birnäçe sagatda bir gezek.
 copy_file	Özüňiziň saklaýan faýlyňyz
 copy_file_body	Isleýän ýeriňizde saklaýarsyňyz, meselem, kompýuterde ýa-da USB-de.
-copy_file_need	Faýl we Ghal Bol parolyňyz. Başga telefonda ýa-da kompýuterde-de işleýär.
+copy_file_need	Faýl we GhalBol parolyňyz. Başga telefonda ýa-da kompýuterde-de işleýär.
 copy_file_who	Diňe faýly-da, parolyňyzy-da bilýän adam.
 copy_file_know	Soň goşan adamlaryňyz onda ýok. Wagtal-wagtal täze faýl saklaň.
 copy_messages	Habarlaryňyzy goşuň
@@ -399,7 +399,7 @@ copy_save_file	Täze faýl sakla
 copy_settings_note	Her nusga diňe ýasalan wagtyndaky parolyňyz bilen açylýar.
 copy_explain	Her biriniň näme edýändigini oka
 copy_welcome	Hoş geldiňiz, gaýdyp geleniňize
-copy_found	Hasabyňyzy Google ätiýaçlyk nusgaňyzda tapdyk. Ony açmak üçin Ghal Bol parolyňyzy giriziň.
+copy_found	Hasabyňyzy Google ätiýaçlyk nusgaňyzda tapdyk. Ony açmak üçin GhalBol parolyňyzy giriziň.
 copy_file_found	Bu siziň hasap faýlyňyz. Ony saklan wagtyňyzdaky parolyňyzy giriziň.
 copy_open	Hasabymy aç
 copy_use_file	Hasap faýlymy ulan
@@ -414,7 +414,7 @@ old_send_body	Bu adam şu söhbetdäki ähli habarlary soraýar. Ilki bilen onu�
 old_sent	Köne habarlar iberildi
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol açyk — habar we jaň alyp bilersiňiz
+notify_on	GhalBol açyk — habar we jaň alyp bilersiňiz
 
 # ——— First start ———
 first_start_note	Programma taýýarlanýar. Bu diňe gurnalandan ýa-da täzelenenden soň gerek.
@@ -431,9 +431,9 @@ only_chat_line	Diňe şu söhbet açyk. Galan ähli zat üçin parolyňyz gerek.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Ekran öçükkä habarlar we jaňlar
-background_limited	Batareýany tygşytlamak üçin telefonyňyz ekran öçükkä Ghal Bol-y togtadyp biler. Şonda habarlar giç gelýär we jaňy sypdyryp bilersiňiz.\n\nIndiki sahypada Ghal Bol-a batareýany çäksiz ulanmaga rugsat beriň.
-background_maker	Telefonyňyz ekran öçükkä Ghal Bol-y henizem togtadýar. Köp telefonda munuň üçin ikinji sazlama bar.\n\nIndiki sahypada Ghal Bol-y tapyň we onuň özi başlamagyna hem-de arka planda işlemegine rugsat beriň.
-background_free	Telefonyňyz ekran öçükkä Ghal Bol-yň işlemegine rugsat berýär. Habarlar we jaňlar size gelip biler.
+background_limited	Batareýany tygşytlamak üçin telefonyňyz ekran öçükkä GhalBol-y togtadyp biler. Şonda habarlar giç gelýär we jaňy sypdyryp bilersiňiz.\n\nIndiki sahypada GhalBol-a batareýany çäksiz ulanmaga rugsat beriň.
+background_maker	Telefonyňyz ekran öçükkä GhalBol-y henizem togtadýar. Köp telefonda munuň üçin ikinji sazlama bar.\n\nIndiki sahypada GhalBol-y tapyň we onuň özi başlamagyna hem-de arka planda işlemegine rugsat beriň.
+background_free	Telefonyňyz ekran öçükkä GhalBol-yň işlemegine rugsat berýär. Habarlar we jaňlar size gelip biler.
 background_open	Telefonyň sazlamalaryny aç
 allow_title	Telefonyňyz muňa rugsat bermeýär
 allow_notices	Bildirişler

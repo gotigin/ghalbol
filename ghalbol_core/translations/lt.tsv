@@ -50,7 +50,7 @@ key	Privatusis raktas
 key_body	Žemiau įveskite programos slaptažodį, tada parodykite raktą. Darykite tai tik privačioje vietoje.
 password	Keisti slaptažodį
 password_body	Įveskite dabartinį programos slaptažodį, tada du kartus naująjį. Senesnės atsarginės kopijos vis dar naudoja seną slaptažodį, todėl po to eksportuokite naują atsarginę kopiją.
-about	Apie Ghal Bol
+about	Apie GhalBol
 about_body	Visapusiškai užšifruota pokalbių programa. Kiekvienas įrenginys saugo savo pokalbių istoriją.
 no_status	Būsena nenustatyta
 back	Atgal
@@ -166,16 +166,16 @@ changing_password	Keičiamas slaptažodis…
 notify_new_message	Nauja žinutė
 notify_voice_message	Balso žinutė
 notify_file	Failas
-notify_open_app	Atidaryti Ghal Bol
+notify_open_app	Atidaryti GhalBol
 notify_incoming_call	Gaunamas skambutis
 notify_calling	{name} skambina
-notify_calling_tap_desktop	{name} skambina — palieskite, kad atsilieptumėte Ghal Bol programoje
+notify_calling_tap_desktop	{name} skambina — palieskite, kad atsilieptumėte GhalBol programoje
 notify_unlock_to_receive	Įveskite slaptažodį, kad gautumėte žinutes
-notify_boot_title	Ghal Bol išjungta — negalite gauti žinučių ar skambučių
-notify_boot_body	Telefonas buvo paleistas iš naujo, todėl Ghal Bol sustojo. Palieskite čia, kad atidarytumėte ir atrakintumėte programą. Kol to nepadarysite, naujos žinutės ir skambučiai jūsų nepasieks.
-notify_update_title	Ghal Bol atnaujinta — atidarykite, kad toliau gautumėte žinutes
-notify_update_body	Atnaujinimas uždarė Ghal Bol. Palieskite čia, kad atidarytumėte ir atrakintumėte programą. Kol to nepadarysite, naujos žinutės ir skambučiai jūsų nepasieks.
-biometric_prompt_title	Atrakinti Ghal Bol
+notify_boot_title	GhalBol išjungta — negalite gauti žinučių ar skambučių
+notify_boot_body	Telefonas buvo paleistas iš naujo, todėl GhalBol sustojo. Palieskite čia, kad atidarytumėte ir atrakintumėte programą. Kol to nepadarysite, naujos žinutės ir skambučiai jūsų nepasieks.
+notify_update_title	GhalBol atnaujinta — atidarykite, kad toliau gautumėte žinutes
+notify_update_body	Atnaujinimas uždarė GhalBol. Palieskite čia, kad atidarytumėte ir atrakintumėte programą. Kol to nepadarysite, naujos žinutės ir skambučiai jūsų nepasieks.
+biometric_prompt_title	Atrakinti GhalBol
 biometric_prompt_subtitle	Patvirtinkite biometrija
 biometric_use_password	Naudoti slaptažodį
 err_camera	Nepavyko naudoti kameros.
@@ -188,7 +188,7 @@ err_picture	Nepavyko nuskaityti paveikslėlio.
 err_invite	Nepavyko perskaityti šio pakvietimo.
 err_identity	Nepavyko atidaryti ar išsaugoti jūsų tapatybės.
 err_security	Saugumo patikra nepavyko.
-err_network	Nepavyko pasiekti Ghal Bol tinklo.
+err_network	Nepavyko pasiekti GhalBol tinklo.
 err_message	Nepavyko apdoroti žinutės.
 err_storage	Nepavyko nuskaityti ar įrašyti duomenų šiame įrenginyje.
 err_other	Kažkas nepavyko.
@@ -203,7 +203,7 @@ msg_key_other_identity	Šis privatusis raktas priklauso kitai tapatybei.
 msg_biometric_not_available	Biometrinis atrakinimas negalimas.
 msg_biometric_enabled	Biometrinis atrakinimas įjungtas. Galite atrakinti tapatybės ekrane.
 msg_identity_deleted	Tapatybė ištrinta iš šio įrenginio
-msg_not_a_copy	Šis failas nėra Ghal Bol paskyra.
+msg_not_a_copy	Šis failas nėra GhalBol paskyra.
 msg_reveal_key_warning	Bet kas, turintis šį raktą, gali valdyti šią tapatybę.
 msg_password_changed	Slaptažodis pakeistas. Eksportuokite naują atsarginę kopiją. Senesnės atsarginės kopijos vis dar naudoja seną slaptažodį.
 msg_enter_current_and_new	Įveskite dabartinį ir naują slaptažodį.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Viešasis raktas netinkamas.
 msg_invalid_peer	Kito žmogaus identifikatorius netinkamas.
 msg_invalid_recipient	Gavėjas netinkamas.
 msg_peer_is_self	Negalite pridėti savo tapatybės kaip kontakto.
-msg_not_an_invite	Tai nėra Ghal Bol pakvietimas.
+msg_not_an_invite	Tai nėra GhalBol pakvietimas.
 msg_invite_too_long	Pakvietimo nuoroda per ilga.
 msg_not_unlocked	Programa neatrakinta.
 msg_identity_not_unlocked	Tapatybė neatrakinta.
@@ -308,10 +308,10 @@ msg_delivery_connected	Prisijungta: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kvota: {used} / {total} ({percent} %)
 msg_delivery_stored	Saugomos žinutės: {count}
-msg_alternate_path	Ghal Bol pasiekiamas alternatyviu keliu.
+msg_alternate_path	GhalBol pasiekiamas alternatyviu keliu.
 msg_no_network	Nėra tinklo — žinutės lieka eilėje, kol įrenginys prisijungs prie interneto.
 msg_network_blocked_locally	Panašu, kad šis tinklas užblokuotas vietoje (Wi‑Fi prisijungimas arba DNS). Žinutės lieka eilėje.
-msg_hosts_blocked	Panašu, kad Ghal Bol serveriai šiame tinkle užblokuoti. Jei Tor pasiekiamas, bandomas alternatyvus kelias.
+msg_hosts_blocked	Panašu, kad GhalBol serveriai šiame tinkle užblokuoti. Jei Tor pasiekiamas, bandomas alternatyvus kelias.
 msg_delivery_offline	Pristatymas neprisijungęs — žinutė eilėje; gavėjas ją gaus, kai pašto dėžutė bus pasiekiama.
 msg_delivery_offline_error	Pristatymas neprisijungęs — žinutė eilėje. {error}
 msg_queued_until_online	Eilėje, kol atsiras ryšys
@@ -343,7 +343,7 @@ copy	Kopijuoti
 edit	Redaguoti
 edited	Redaguota
 not_signed	Be parašo
-not_signed_why	Ši žinutė neturi parašo, todėl vėliau niekas negali įrodyti, kas ją parašė. Paprastai tai reiškia, kad ji išsiųsta iš senesnės Ghal Bol versijos.
+not_signed_why	Ši žinutė neturi parašo, todėl vėliau niekas negali įrodyti, kas ją parašė. Paprastai tai reiškia, kad ji išsiųsta iš senesnės GhalBol versijos.
 pin	Prisegti
 unpin	Atsegti
 delete_for_me	Ištrinti man
@@ -361,7 +361,7 @@ help	Pagalba
 licences	Atvirojo kodo licencijos
 report	Pranešti
 report_body	Parašykite adresu {email}, kas nutiko. Šį asmenį taip pat galite užblokuoti.
-problem_nav	„Ghal Bol“ patyrė triktį — siųsti ataskaitą
+problem_nav	„GhalBol“ patyrė triktį — siųsti ataskaitą
 problem_body	Ataskaita nurodo, kur programa sutriko. Joje nėra žinučių, vardų ar raktų.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Paskyros susigrąžinimas
 copy_title	Jei prarasite šį įrenginį ar pašalinsite programėlę
 copy_intro	Jūsų paskyra ir kontaktai yra tik čia. Niekas kitas jų neturi, net mes. Pasilikite kopiją, kad galėtumėte juos susigrąžinti.
 copy_google	Kopija jūsų Google atsarginėje kopijoje
-copy_google_body	Grįžta pati, kai vėl įdiegiate Ghal Bol.
+copy_google_body	Grįžta pati, kai vėl įdiegiate GhalBol.
 copy_need	Ko jums reikia
-copy_google_need	Jūsų Ghal Bol slaptažodžio, Google paskyros ir ekrano užrakto šiame telefone.
+copy_google_need	Jūsų GhalBol slaptažodžio, Google paskyros ir ekrano užrakto šiame telefone.
 copy_who	Kas galėtų ją pasiekti
-copy_google_who	Google saugo kopiją, bet negali jos atidaryti. Google mato, kad naudojate Ghal Bol.
+copy_google_who	Google saugo kopiją, bet negali jos atidaryti. Google mato, kad naudojate GhalBol.
 copy_know	Verta žinoti
 copy_google_know	Telefonas kopiją daro pats, daugiausia kas kelias valandas.
 copy_file	Failas, kurį saugote patys
 copy_file_body	Išsaugote jį kur norite, pavyzdžiui, kompiuteryje ar USB atmintinėje.
-copy_file_need	Failo ir jūsų Ghal Bol slaptažodžio. Tinka ir kitas telefonas ar kompiuteris.
+copy_file_need	Failo ir jūsų GhalBol slaptažodžio. Tinka ir kitas telefonas ar kompiuteris.
 copy_file_who	Tik tas, kas turi ir failą, ir jūsų slaptažodį.
 copy_file_know	Vėliau pridėtų žmonių jame nėra. Retkarčiais išsaugokite naują failą.
 copy_messages	Įtraukti jūsų žinutes
@@ -399,7 +399,7 @@ copy_save_file	Išsaugoti naują failą
 copy_settings_note	Kiekviena kopija atsidaro tik su slaptažodžiu, kurį turėjote ją darant.
 copy_explain	Skaityti, ką daro kiekviena
 copy_welcome	Sveiki sugrįžę
-copy_found	Radome jūsų paskyrą jūsų Google atsarginėje kopijoje. Įveskite Ghal Bol slaptažodį, kad ją atidarytumėte.
+copy_found	Radome jūsų paskyrą jūsų Google atsarginėje kopijoje. Įveskite GhalBol slaptažodį, kad ją atidarytumėte.
 copy_file_found	Tai jūsų paskyros failas. Įveskite slaptažodį, kurį turėjote jį išsaugodami.
 copy_open	Atidaryti mano paskyrą
 copy_use_file	Naudoti mano paskyros failą
@@ -414,7 +414,7 @@ old_send_body	Šis asmuo prašo visų šio pokalbio žinučių. Pirmiausia įsit
 old_sent	Senos žinutės išsiųstos
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol įjungta — galite gauti žinutes ir skambučius
+notify_on	GhalBol įjungta — galite gauti žinutes ir skambučius
 
 # ——— First start ———
 first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo.
@@ -431,9 +431,9 @@ only_chat_line	Atidarytas tik šis pokalbis. Visam kitam reikia jūsų slaptažo
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Žinutės ir skambučiai, kai ekranas išjungtas
-background_limited	Taupydamas bateriją, telefonas gali sustabdyti Ghal Bol, kol ekranas išjungtas. Tada žinutės ateina vėlai ir galite praleisti skambutį.\n\nKitame puslapyje leiskite Ghal Bol naudoti bateriją be apribojimų.
-background_maker	Telefonas vis dar sustabdo Ghal Bol, kol ekranas išjungtas. Daug telefonų tam turi antrą nustatymą.\n\nKitame puslapyje raskite Ghal Bol ir leiskite programai pačiai pasileisti bei veikti fone.
-background_free	Telefonas leidžia Ghal Bol veikti, kai ekranas išjungtas. Žinutės ir skambučiai gali jus pasiekti.
+background_limited	Taupydamas bateriją, telefonas gali sustabdyti GhalBol, kol ekranas išjungtas. Tada žinutės ateina vėlai ir galite praleisti skambutį.\n\nKitame puslapyje leiskite GhalBol naudoti bateriją be apribojimų.
+background_maker	Telefonas vis dar sustabdo GhalBol, kol ekranas išjungtas. Daug telefonų tam turi antrą nustatymą.\n\nKitame puslapyje raskite GhalBol ir leiskite programai pačiai pasileisti bei veikti fone.
+background_free	Telefonas leidžia GhalBol veikti, kai ekranas išjungtas. Žinutės ir skambučiai gali jus pasiekti.
 background_open	Atidaryti telefono nustatymus
 allow_title	Jūsų telefonas to neleidžia
 allow_notices	Pranešimai

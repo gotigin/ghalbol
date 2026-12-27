@@ -35,7 +35,7 @@ unset GHALBOL_APP_ID GHALBOL_APP_LABEL
 printf '%s\n' \
   'GHALBOL_ENV=production' \
   'GHALBOL_APP_ID=com.ghalbol.debug' \
-  'GHALBOL_APP_LABEL="Ghal Bol Dev"' \
+  'GHALBOL_APP_LABEL="GhalBol Dev"' \
   >"$GHALBOL_ENV_DIR/development.env"
 if load_ghalbol_env development 2>/dev/null; then
   fail "expected load to fail on GHALBOL_ENV profile mismatch"

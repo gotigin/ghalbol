@@ -54,7 +54,7 @@ key	私钥
 key_body	请在下方输入应用密码，然后显示私钥。请只在无人旁观的地方操作。
 password	更改密码
 password_body	输入当前应用密码，再输入两次新密码。旧备份仍使用旧密码，因此更改后请导出新的备份。
-about	关于 Ghal Bol
+about	关于 GhalBol
 about_body	端到端加密的通讯应用。每台设备各自保存自己的聊天记录。
 no_status	未设置状态
 back	返回
@@ -180,16 +180,16 @@ changing_password	正在更改密码…
 notify_new_message	新消息
 notify_voice_message	语音消息
 notify_file	文件
-notify_open_app	打开 Ghal Bol
+notify_open_app	打开 GhalBol
 notify_incoming_call	来电
 notify_calling	{name} 来电
-notify_calling_tap_desktop	{name} 来电 — 点按在 Ghal Bol 中接听
+notify_calling_tap_desktop	{name} 来电 — 点按在 GhalBol 中接听
 notify_unlock_to_receive	输入密码以接收消息
-notify_boot_title	Ghal Bol 已关闭 — 你无法接收消息或来电
-notify_boot_body	手机已重启，Ghal Bol 因此停止运行。点按此处打开并解锁。在此之前，新消息和来电都无法送达。
-notify_update_title	Ghal Bol 已更新 — 请打开以继续接收消息
-notify_update_body	更新关闭了 Ghal Bol。点按此处打开并解锁。在此之前，新消息和来电都无法送达。
-biometric_prompt_title	解锁 Ghal Bol
+notify_boot_title	GhalBol 已关闭 — 你无法接收消息或来电
+notify_boot_body	手机已重启，GhalBol 因此停止运行。点按此处打开并解锁。在此之前，新消息和来电都无法送达。
+notify_update_title	GhalBol 已更新 — 请打开以继续接收消息
+notify_update_body	更新关闭了 GhalBol。点按此处打开并解锁。在此之前，新消息和来电都无法送达。
+biometric_prompt_title	解锁 GhalBol
 biometric_prompt_subtitle	使用生物识别确认
 biometric_use_password	使用密码
 
@@ -204,7 +204,7 @@ err_picture	无法读取图片。
 err_invite	无法读取此邀请。
 err_identity	无法打开或保存你的身份。
 err_security	安全检查未通过。
-err_network	无法连接到 Ghal Bol 网络。
+err_network	无法连接到 GhalBol 网络。
 err_message	无法处理此消息。
 err_storage	无法在此设备上读写数据。
 err_other	出了点问题。
@@ -221,7 +221,7 @@ msg_key_other_identity	此私钥属于另一个身份。
 msg_biometric_not_available	生物识别解锁不可用。
 msg_biometric_enabled	已启用生物识别解锁。你可以在身份界面解锁。
 msg_identity_deleted	已从此设备删除身份
-msg_not_a_copy	该文件不是 Ghal Bol 账号。
+msg_not_a_copy	该文件不是 GhalBol 账号。
 msg_reveal_key_warning	任何人只要拥有此私钥，就能控制这个身份。
 msg_password_changed	密码已更改。请导出新的备份。旧备份仍使用旧密码。
 msg_enter_current_and_new	请输入当前密码和新密码。
@@ -308,7 +308,7 @@ msg_public_key_invalid	公钥无效。
 msg_invalid_peer	联系人无效。
 msg_invalid_recipient	收件人无效。
 msg_peer_is_self	不能添加你自己的身份。
-msg_not_an_invite	这不是 Ghal Bol 连接邀请。
+msg_not_an_invite	这不是 GhalBol 连接邀请。
 msg_invite_too_long	邀请链接太长。
 msg_not_unlocked	尚未解锁。
 msg_identity_not_unlocked	身份尚未解锁。
@@ -326,10 +326,10 @@ msg_delivery_connected	已连接：{connected}
 msg_delivery_url	网址：{url}
 msg_delivery_quota	配额：{used} / {total}（{percent}%）
 msg_delivery_stored	已存储的消息：{count}
-msg_alternate_path	正在使用备用线路连接 Ghal Bol。
+msg_alternate_path	正在使用备用线路连接 GhalBol。
 msg_no_network	没有网络 — 消息会排队，直到设备联网。
 msg_network_blocked_locally	此网络似乎在本地受到限制（Wi‑Fi 登录或 DNS）。消息会继续排队。
-msg_hosts_blocked	Ghal Bol 的服务器在此网络上似乎被屏蔽。如果 Tor 可用，将尝试备用线路。
+msg_hosts_blocked	GhalBol 的服务器在此网络上似乎被屏蔽。如果 Tor 可用，将尝试备用线路。
 msg_delivery_offline	投递服务离线 — 消息已排队；投递邮箱恢复后对方会收到。
 msg_delivery_offline_error	投递服务离线 — 消息已排队。{error}
 msg_queued_until_online	排队中，联网后发送
@@ -365,7 +365,7 @@ copy	复制
 edit	编辑
 edited	已编辑
 not_signed	未签名
-not_signed_why	这条消息没有签名，所以以后没人能证明是谁写的。通常这表示它是从旧版 Ghal Bol 发出的。
+not_signed_why	这条消息没有签名，所以以后没人能证明是谁写的。通常这表示它是从旧版 GhalBol 发出的。
 pin	置顶
 unpin	取消置顶
 delete_for_me	为我删除
@@ -383,7 +383,7 @@ help	帮助
 licences	开源许可证
 report	举报
 report_body	请写信到 {email} 说明发生了什么。你也可以屏蔽此人。
-problem_nav	Ghal Bol 出现问题 — 发送报告
+problem_nav	GhalBol 出现问题 — 发送报告
 problem_body	报告会说明应用在哪里出错，不含消息、姓名或密钥。
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	找回你的账号
 copy_title	如果你丢失此设备或卸载应用
 copy_intro	你的账号和联系人只存在这里。其他人都没有，我们也没有。请保留一份副本，以便找回。
 copy_google	Google 备份中的副本
-copy_google_body	重新安装 Ghal Bol 时会自动恢复。
+copy_google_body	重新安装 GhalBol 时会自动恢复。
 copy_need	你需要什么
-copy_google_need	你的 Ghal Bol 密码、一个 Google 账号，以及此手机上的锁屏。
+copy_google_need	你的 GhalBol 密码、一个 Google 账号，以及此手机上的锁屏。
 copy_who	谁可能拿到它
-copy_google_who	Google 保存副本，但无法打开。Google 能看到你在使用 Ghal Bol。
+copy_google_who	Google 保存副本，但无法打开。Google 能看到你在使用 GhalBol。
 copy_know	值得了解
 copy_google_know	手机会自动制作副本，最多每几小时一次。
 copy_file	由你保管的文件
 copy_file_body	你可以保存到任意位置，例如电脑或 U 盘。
-copy_file_need	该文件和你的 Ghal Bol 密码。在另一部手机或电脑上也能用。
+copy_file_need	该文件和你的 GhalBol 密码。在另一部手机或电脑上也能用。
 copy_file_who	只有同时拥有该文件和你的密码的人。
 copy_file_know	之后添加的人不在其中。请不时保存一个新文件。
 copy_messages	包含你的消息
@@ -421,7 +421,7 @@ copy_save_file	保存新文件
 copy_settings_note	每份副本只能用制作它时的密码打开。
 copy_explain	了解两者各有什么作用
 copy_welcome	欢迎回来
-copy_found	我们在你的 Google 备份中找到了你的账号。请输入 Ghal Bol 密码将其打开。
+copy_found	我们在你的 Google 备份中找到了你的账号。请输入 GhalBol 密码将其打开。
 copy_file_found	这是你的账号文件。请输入保存它时使用的密码。
 copy_open	打开我的账号
 copy_use_file	使用我的账号文件
@@ -436,7 +436,7 @@ old_send_body	此人想要这个聊天的所有消息。请先确认确实是本
 old_sent	旧消息已发送
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol 已开启 — 你可以接收消息和来电
+notify_on	GhalBol 已开启 — 你可以接收消息和来电
 
 # ——— First start ———
 first_start_note	正在准备应用。只有在安装或更新后才需要。
@@ -453,9 +453,9 @@ only_chat_line	目前只打开这个聊天。其他内容都需要您的密码�
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	屏幕关闭时的消息和来电
-background_limited	为了省电，手机可能会在屏幕关闭时停止 Ghal Bol。这时消息会延迟送达，你也可能错过来电。\n\n请在下一页允许 Ghal Bol 不受限制地使用电池。
-background_maker	手机在屏幕关闭时仍会停止 Ghal Bol。许多手机对此还有第二项设置。\n\n请在下一页找到 Ghal Bol，允许它自行启动并在后台运行。
-background_free	手机允许 Ghal Bol 在屏幕关闭时运行。消息和来电可以送达。
+background_limited	为了省电，手机可能会在屏幕关闭时停止 GhalBol。这时消息会延迟送达，你也可能错过来电。\n\n请在下一页允许 GhalBol 不受限制地使用电池。
+background_maker	手机在屏幕关闭时仍会停止 GhalBol。许多手机对此还有第二项设置。\n\n请在下一页找到 GhalBol，允许它自行启动并在后台运行。
+background_free	手机允许 GhalBol 在屏幕关闭时运行。消息和来电可以送达。
 background_open	打开手机设置
 allow_title	您的手机不允许以下功能
 allow_notices	通知

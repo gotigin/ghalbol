@@ -100,7 +100,7 @@ pub fn account_file(app_namespace: &str) -> Result<Vec<u8>, String> {
 
 /// The name offered when the file is saved.
 pub fn account_file_name() -> String {
-    format!("Ghal Bol account {}.ghalbol", chrono::Local::now().format("%Y-%m-%d"))
+    format!("GhalBol account {}.ghalbol", chrono::Local::now().format("%Y-%m-%d"))
 }
 
 /// The person saved [`account_file`] somewhere.

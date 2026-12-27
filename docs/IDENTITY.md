@@ -1,6 +1,6 @@
 # Identity model
 
-Ghal Bol uses a **local-first cryptographic identity**.
+GhalBol uses a **local-first cryptographic identity**.
 
 The coordination server does **not** own identities. Identity exists independently from phone numbers, email, and centralized accounts.
 
@@ -85,7 +85,7 @@ Two modes on first launch when **no keystore** exists on the device.
 2. User sets or enters the **app password** (always required — new encryption for raw-key import, or the backup’s password for keystore import).
 3. Imported identity is **fully equivalent** to auto-generated for the same algorithm (same APIs, invites, keystore shape).
 
-Use cases: device migration, multi-device setup, recovery from a **Ghal Bol** backup.
+Use cases: device migration, multi-device setup, recovery from a **GhalBol** backup.
 
 If a keystore already exists, import fails until the user **deletes identity** on that device.
 
@@ -97,8 +97,8 @@ Users may import **any valid 64-hex secp256k1 private key**; the app does not fo
 
 **Recommended sources:**
 
-- a **64-hex secret exported from Ghal Bol** (Settings → Show private key, after app password), or  
-- an **encrypted Ghal Bol keystore backup** from this app.
+- a **64-hex secret exported from GhalBol** (Settings → Show private key, after app password), or  
+- an **encrypted GhalBol keystore backup** from this app.
 
 The first-time UI shows an advisory notice when **Import key** is selected.
 
@@ -151,7 +151,7 @@ Restores the same public key, peer identity, and sync authority on the new devic
 
 ## Ownership philosophy
 
-Ghal Bol identities are:
+GhalBol identities are:
 
 - local-first
 - user-owned

@@ -54,7 +54,7 @@ key	Zasebni ključ
 key_body	Spodaj vnesite geslo aplikacije, nato prikažite ključ. To storite samo na zasebnem mestu.
 password	Spremeni geslo
 password_body	Vnesite trenutno geslo aplikacije, nato dvakrat novo geslo. Starejše varnostne kopije še vedno uporabljajo staro geslo, zato nato izvozite novo kopijo.
-about	O aplikaciji Ghal Bol
+about	O aplikaciji GhalBol
 about_body	Sporočilnik s šifriranjem od konca do konca. Vsaka naprava hrani svoj zapis pogovorov.
 no_status	Stanje ni nastavljeno
 back	Nazaj
@@ -180,16 +180,16 @@ changing_password	Spreminjanje gesla…
 notify_new_message	Novo sporočilo
 notify_voice_message	Glasovno sporočilo
 notify_file	Datoteka
-notify_open_app	Odpri Ghal Bol
+notify_open_app	Odpri GhalBol
 notify_incoming_call	Dohodni klic
 notify_calling	{name} vas kliče
-notify_calling_tap_desktop	{name} vas kliče — tapnite za odgovor v aplikaciji Ghal Bol
+notify_calling_tap_desktop	{name} vas kliče — tapnite za odgovor v aplikaciji GhalBol
 notify_unlock_to_receive	Vnesite geslo za prejemanje sporočil
-notify_boot_title	Ghal Bol ne teče — ne morete prejemati sporočil ali klicev
-notify_boot_body	Telefon se je znova zagnal, zato se je Ghal Bol ustavil. Tapnite tukaj, da ga odprete in odklenete. Dokler tega ne storite, vas nova sporočila in klici ne bodo dosegli.
-notify_update_title	Ghal Bol je posodobljen — odprite ga, da boste še naprej prejemali sporočila
-notify_update_body	Posodobitev je zaprla Ghal Bol. Tapnite tukaj, da ga odprete in odklenete. Dokler tega ne storite, vas nova sporočila in klici ne bodo dosegli.
-biometric_prompt_title	Odkleni Ghal Bol
+notify_boot_title	GhalBol ne teče — ne morete prejemati sporočil ali klicev
+notify_boot_body	Telefon se je znova zagnal, zato se je GhalBol ustavil. Tapnite tukaj, da ga odprete in odklenete. Dokler tega ne storite, vas nova sporočila in klici ne bodo dosegli.
+notify_update_title	GhalBol je posodobljen — odprite ga, da boste še naprej prejemali sporočila
+notify_update_body	Posodobitev je zaprla GhalBol. Tapnite tukaj, da ga odprete in odklenete. Dokler tega ne storite, vas nova sporočila in klici ne bodo dosegli.
+biometric_prompt_title	Odkleni GhalBol
 biometric_prompt_subtitle	Potrdite z biometrijo
 biometric_use_password	Uporabi geslo
 
@@ -204,7 +204,7 @@ err_picture	Slike ni bilo mogoče prebrati.
 err_invite	Tega povabila ni bilo mogoče prebrati.
 err_identity	Vaše identitete ni bilo mogoče odpreti ali shraniti.
 err_security	Varnostno preverjanje ni uspelo.
-err_network	Omrežja Ghal Bol ni mogoče doseči.
+err_network	Omrežja GhalBol ni mogoče doseči.
 err_message	Sporočila ni bilo mogoče obdelati.
 err_storage	Podatkov v tej napravi ni mogoče brati ali pisati.
 err_other	Prišlo je do napake.
@@ -221,7 +221,7 @@ msg_key_other_identity	Ta zasebni ključ pripada drugi identiteti.
 msg_biometric_not_available	Biometrično odklepanje ni na voljo.
 msg_biometric_enabled	Biometrično odklepanje je vklopljeno. Odklenete lahko z zaslona identitete.
 msg_identity_deleted	Identiteta je izbrisana iz te naprave
-msg_not_a_copy	Ta datoteka ni račun Ghal Bol.
+msg_not_a_copy	Ta datoteka ni račun GhalBol.
 msg_reveal_key_warning	Kdor ima ta ključ, lahko upravlja to identiteto.
 msg_password_changed	Geslo je spremenjeno. Izvozite novo varnostno kopijo. Starejše kopije še vedno uporabljajo staro geslo.
 msg_enter_current_and_new	Vnesite trenutno in novo geslo.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Javni ključ ni veljaven.
 msg_invalid_peer	Stik ni veljaven.
 msg_invalid_recipient	Prejemnik ni veljaven.
 msg_peer_is_self	Svoje identitete ne morete dodati kot stik.
-msg_not_an_invite	To ni povabilo za Ghal Bol.
+msg_not_an_invite	To ni povabilo za GhalBol.
 msg_invite_too_long	Povezava povabila je predolga.
 msg_not_unlocked	Aplikacija ni odklenjena.
 msg_identity_not_unlocked	Identiteta ni odklenjena.
@@ -326,10 +326,10 @@ msg_delivery_connected	Povezano: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kvota: {used} / {total} ({percent} %)
 msg_delivery_stored	Shranjena sporočila: {count}
-msg_alternate_path	Uporablja se nadomestna pot do omrežja Ghal Bol.
+msg_alternate_path	Uporablja se nadomestna pot do omrežja GhalBol.
 msg_no_network	Ni omrežja — sporočila ostanejo v čakalni vrsti, dokler naprava ni povezana.
 msg_network_blocked_locally	Videti je, da je to omrežje lokalno blokirano (prijava v Wi‑Fi ali DNS). Sporočila ostanejo v čakalni vrsti.
-msg_hosts_blocked	Videti je, da so strežniki Ghal Bol v tem omrežju blokirani. Če je Tor na voljo, se poskuša nadomestna pot.
+msg_hosts_blocked	Videti je, da so strežniki GhalBol v tem omrežju blokirani. Če je Tor na voljo, se poskuša nadomestna pot.
 msg_delivery_offline	Dostava ni na voljo — sporočilo je v čakalni vrsti; druga oseba ga bo prejela, ko bo poštni predal dosegljiv.
 msg_delivery_offline_error	Dostava ni na voljo — sporočilo je v čakalni vrsti. {error}
 msg_queued_until_online	V čakalni vrsti do povezave
@@ -365,7 +365,7 @@ copy	Kopiraj
 edit	Uredi
 edited	Urejeno
 not_signed	Brez podpisa
-not_signed_why	To sporočilo nima podpisa, zato pozneje nihče ne more dokazati, kdo ga je napisal. Običajno to pomeni, da je bilo poslano iz starejše različice Ghal Bol.
+not_signed_why	To sporočilo nima podpisa, zato pozneje nihče ne more dokazati, kdo ga je napisal. Običajno to pomeni, da je bilo poslano iz starejše različice GhalBol.
 pin	Pripni
 unpin	Odpni
 delete_for_me	Izbriši zame
@@ -383,7 +383,7 @@ help	Pomoč
 licences	Licence odprte kode
 report	Prijavi
 report_body	Na {email} napišite, kaj se je zgodilo. Osebo lahko tudi blokirate.
-problem_nav	Ghal Bol je imel težavo — pošljite poročilo
+problem_nav	GhalBol je imel težavo — pošljite poročilo
 problem_body	Poročilo pove, kje je aplikacija odpovedala. Ne vsebuje sporočil, imen ali ključev.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Povrnitev vašega računa
 copy_title	Če izgubite to napravo ali odstranite aplikacijo
 copy_intro	Vaš račun in stiki obstajajo samo tukaj. Nihče drug jih nima, niti mi ne. Shranite kopijo, da jih boste lahko dobili nazaj.
 copy_google	Kopija v vaši varnostni kopiji Google
-copy_google_body	Vrne se sama, ko znova namestite Ghal Bol.
+copy_google_body	Vrne se sama, ko znova namestite GhalBol.
 copy_need	Kaj potrebujete
-copy_google_need	Svoje geslo za Ghal Bol, račun Google in zaklepanje zaslona na tem telefonu.
+copy_google_need	Svoje geslo za GhalBol, račun Google in zaklepanje zaslona na tem telefonu.
 copy_who	Kdo bi lahko prišel do nje
-copy_google_who	Google hrani kopijo, a je ne more odpreti. Google vidi, da uporabljate Ghal Bol.
+copy_google_who	Google hrani kopijo, a je ne more odpreti. Google vidi, da uporabljate GhalBol.
 copy_know	Dobro je vedeti
 copy_google_know	Telefon naredi kopijo sam, največ vsakih nekaj ur.
 copy_file	Datoteka, ki jo hranite vi
 copy_file_body	Shranite jo, kamor želite, na primer na računalnik ali ključek USB.
-copy_file_need	Datoteko in svoje geslo za Ghal Bol. Deluje tudi na drugem telefonu ali računalniku.
+copy_file_need	Datoteko in svoje geslo za GhalBol. Deluje tudi na drugem telefonu ali računalniku.
 copy_file_who	Samo nekdo, ki ima datoteko in vaše geslo.
 copy_file_know	Oseb, ki jih dodate pozneje, ni v njej. Občasno shranite novo datoteko.
 copy_messages	Vključi vaša sporočila
@@ -421,7 +421,7 @@ copy_save_file	Shrani novo datoteko
 copy_settings_note	Vsaka kopija se odpre samo z geslom, ki ste ga imeli, ko je nastala.
 copy_explain	Preberite, kaj naredi vsaka
 copy_welcome	Dobrodošli nazaj
-copy_found	Vaš račun smo našli v vaši varnostni kopiji Google. Vnesite geslo za Ghal Bol, da ga odprete.
+copy_found	Vaš račun smo našli v vaši varnostni kopiji Google. Vnesite geslo za GhalBol, da ga odprete.
 copy_file_found	To je datoteka vašega računa. Vnesite geslo, ki ste ga imeli, ko ste jo shranili.
 copy_open	Odpri moj račun
 copy_use_file	Uporabi datoteko mojega računa
@@ -436,7 +436,7 @@ old_send_body	Ta oseba prosi za vsa sporočila tega klepeta. Najprej se preprič
 old_sent	Stara sporočila poslana
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol je vklopljen — lahko prejemate sporočila in klice
+notify_on	GhalBol je vklopljen — lahko prejemate sporočila in klice
 
 # ——— First start ———
 first_start_note	Aplikacija se pripravlja. To je potrebno le po namestitvi ali posodobitvi.
@@ -453,9 +453,9 @@ only_chat_line	Odprt je samo ta klepet. Za vse drugo je potrebno vaše geslo.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Sporočila in klici pri izklopljenem zaslonu
-background_limited	Zaradi varčevanja z baterijo lahko telefon ustavi Ghal Bol, ko je zaslon izklopljen. Takrat sporočila prihajajo pozno in lahko zamudite klic.\n\nNa naslednji strani dovolite, da Ghal Bol uporablja baterijo brez omejitev.
-background_maker	Telefon Ghal Bol pri izklopljenem zaslonu še vedno ustavlja. Mnogi telefoni imajo za to drugo nastavitev.\n\nNa naslednji strani poiščite Ghal Bol in mu dovolite, da se sam zažene in deluje v ozadju.
-background_free	Telefon pusti, da Ghal Bol deluje tudi pri izklopljenem zaslonu. Sporočila in klici vas lahko dosežejo.
+background_limited	Zaradi varčevanja z baterijo lahko telefon ustavi GhalBol, ko je zaslon izklopljen. Takrat sporočila prihajajo pozno in lahko zamudite klic.\n\nNa naslednji strani dovolite, da GhalBol uporablja baterijo brez omejitev.
+background_maker	Telefon GhalBol pri izklopljenem zaslonu še vedno ustavlja. Mnogi telefoni imajo za to drugo nastavitev.\n\nNa naslednji strani poiščite GhalBol in mu dovolite, da se sam zažene in deluje v ozadju.
+background_free	Telefon pusti, da GhalBol deluje tudi pri izklopljenem zaslonu. Sporočila in klici vas lahko dosežejo.
 background_open	Odpri nastavitve telefona
 allow_title	Vaš telefon tega ne dovoli
 allow_notices	Obvestila

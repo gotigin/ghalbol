@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ghal Bol — per-user Linux uninstall. Run from the install dir (~/.local/lib/<slug>/).
+# GhalBol — per-user Linux uninstall. Run from the install dir (~/.local/lib/<slug>/).
 # Removes the install, launcher, menu entry, autostart and icon; asks before deleting data.
 set -euo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -1,8 +1,8 @@
-# Ghal Bol legal — public URLs
+# GhalBol legal — public URLs
 
 Names: [`../GHALBOL_BRAND.md`](../GHALBOL_BRAND.md).
 
-**Gotigin** is the trademark. **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** is the company. **Ghal Bol** is the brand. The shipping product is the **Ghal Bol messenger** (`com.ghalbol`).
+**Gotigin** is the trademark. **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** is the company. **GhalBol** is the brand. The shipping product is the **GhalBol messenger** (`com.ghalbol`).
 
 | Document | Public URL | Source |
 | --- | --- | --- |

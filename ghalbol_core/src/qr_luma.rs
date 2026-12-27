@@ -4,7 +4,7 @@
 const MAX_LUMA_DIM: usize = 8_192;
 const MAX_LUMA_PIXELS: usize = 16 * 1024 * 1024;
 
-/// Decode the first QR in a greyscale buffer. Caller filters for Ghal Bol invites.
+/// Decode the first QR in a greyscale buffer. Caller filters for GhalBol invites.
 pub fn decode_luma(width: usize, height: usize, gray: &[u8]) -> Result<String, String> {
     if width == 0 || height == 0 || width > MAX_LUMA_DIM || height > MAX_LUMA_DIM {
         return Err("empty picture".into());
@@ -43,7 +43,7 @@ pub fn decode_image_bytes(bytes: &[u8]) -> Result<String, String> {
     decode_luma(img.width() as usize, img.height() as usize, img.as_raw())
 }
 
-/// True when the payload is a Ghal Bol connect invite (ignore other QRs in view).
+/// True when the payload is a GhalBol connect invite (ignore other QRs in view).
 pub fn is_ghalbol_invite(text: &str) -> bool {
     crate::connect_invite_v1::parse_connect_invite_uri(text.trim()).is_ok()
 }

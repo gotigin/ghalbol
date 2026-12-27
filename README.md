@@ -1,10 +1,10 @@
-# Ghal Bol
+# GhalBol
 
-**Ghal Bol** (ghalbol.com) is the communication brand of **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**. **Gotigin** is the trademark. The shipping product is the **Ghal Bol messenger** — end-to-end encrypted text with voice and video calls. Names: [`docs/GHALBOL_BRAND.md`](docs/GHALBOL_BRAND.md).
+**GhalBol** (ghalbol.com) is the communication brand of **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**. **Gotigin** is the trademark. The shipping product is the **GhalBol messenger** — end-to-end encrypted text with voice and video calls. Names: [`docs/GHALBOL_BRAND.md`](docs/GHALBOL_BRAND.md).
 
 ## Workspace Structure (Kumkaj Model)
 
-This workspace follows the Kumkaj pattern: **Ghal Bol** is the brand; concrete apps live under `apps/` and own their UI independently (**copy-then-diverge**). Unlike Kumkaj, Ghal Bol **does** share `ghalbol_core` (crypto, delivery, calls) across communication products — UI still stays per-app. Do not spell the brand **GhalBol**.
+This workspace follows the Kumkaj pattern: **GhalBol** is the brand; concrete apps live under `apps/` and own their UI independently (**copy-then-diverge**). Unlike Kumkaj, GhalBol **does** share `ghalbol_core` (crypto, delivery, calls) across communication products — UI still stays per-app. Write the name as one word, **GhalBol**; “Ghal Bol” only in a title.
 
 ```
 ghalbol/
@@ -19,7 +19,7 @@ ghalbol/
 ├── ghalbol_coord/               # Coordination server (presence, endpoint discovery)
 ├── ghalbol_delivery/            # Delivery server (text mailbox)
 ├── apps/                         # Product apps — each brand's products live here
-│   └── ghalbol/                  # Ghal Bol messenger (current product)
+│   └── ghalbol/                  # GhalBol messenger (current product)
 │       ├── Cargo.toml            # App crate config
 │       ├── build.rs              # Env baking (development.env → binary)
 │       ├── src/                  # Makepad 2 UI source
@@ -41,8 +41,8 @@ ghalbol/
 ├── dist/                         # Build outputs (gitignored)
 │   ├── windows/                  # Production Windows package (Setup.bat per-user install)
 │   ├── windows-dev/              # Development Windows package
-│   ├── Ghal Bol-<ver>.msi        # Per-user MSI (apps/ghalbol/scripts/msi.sh)
-│   └── Ghal Bol-<ver>.msix       # Microsoft Store MSIX (apps/ghalbol/scripts/msix.sh)
+│   ├── GhalBol-<ver>.msi        # Per-user MSI (apps/ghalbol/scripts/msi.sh)
+│   └── GhalBol-<ver>.msix       # Microsoft Store MSIX (apps/ghalbol/scripts/msix.sh)
 ├── scripts/                      # Shared build/packaging tooling
 │   ├── dev-servers.sh            # Local dev coord :18865 + delivery :18870 (up|down|status)
 │   ├── dev-two-window-proof.sh   # Two dev app windows exchange a text via the local servers
@@ -75,11 +75,11 @@ ghalbol/
 ### Apps own their UI; `ghalbol_core` owns product logic
 - Each `apps/<product>/` owns its UI, resources, env and scripts
 - `ghalbol_core` is the Rust library with product logic (crypto, keystore, delivery, calls, contacts, transcripts) — see `AGENTS.md`
-- Future Ghal Bol products under `apps/` copy UI code from the best-fitting sibling, then diverge
+- Future GhalBol products under `apps/` copy UI code from the best-fitting sibling, then diverge
 - For app code, reuse is **copy-then-diverge**; duplication is preferable to coupling
 
 ### Names
-Order is **Gotigin** (trademark) → **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** (company) → **Ghal Bol** (brand) → **Ghal Bol messenger** (product). Package identifiers stay `ghalbol` with no space. Full table: [`docs/GHALBOL_BRAND.md`](docs/GHALBOL_BRAND.md).
+Order is **Gotigin** (trademark) → **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** (company) → **GhalBol** (brand) → **GhalBol messenger** (product). Package identifiers stay `ghalbol` with no space. Full table: [`docs/GHALBOL_BRAND.md`](docs/GHALBOL_BRAND.md).
 
 ### Per-App Environment
 Each app under `apps/` has its own `env/` directory:
@@ -109,8 +109,8 @@ cargo ghalbol-android-dev
 
 # Production Windows: folder (Setup.bat), MSI sideload, Store MSIX
 ./scripts/package-windows.sh          # → dist/windows/
-./apps/ghalbol/scripts/msi.sh         # → dist/Ghal Bol-<ver>.msi
-./apps/ghalbol/scripts/msix.sh        # → dist/Ghal Bol-<ver>.msix
+./apps/ghalbol/scripts/msi.sh         # → dist/GhalBol-<ver>.msi
+./apps/ghalbol/scripts/msix.sh        # → dist/GhalBol-<ver>.msix
 
 # Production Linux release
 ./scripts/package_linux_release.sh
@@ -161,7 +161,7 @@ connect both ways and the media checks in `call/` to pass.
 
 ## Adding a New Product
 
-When adding a new communication product under the Ghal Bol brand:
+When adding a new communication product under the GhalBol brand:
 
 1. **Create `apps/<product>/`** with its own `Cargo.toml`, `src/`, `resources/`, `env/`, `scripts/`
 2. **Create `tools/<product>-dev/` and `tools/<product>-windows-dev/`** as thin wrapper binaries
@@ -179,5 +179,5 @@ The licences of everything the app is built from are in
 
 ---
 
-**Current product:** Ghal Bol messenger — E2EE text plus voice/video calls (public app name Ghal Bol)
+**Current product:** GhalBol messenger — E2EE text plus voice/video calls (public app name GhalBol)
 **Infrastructure shared across products:** ghalbol_coord, ghalbol_delivery

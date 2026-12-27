@@ -61,7 +61,7 @@ fn every_pack_has_exactly_the_english_keys_and_placeholders() {
 
 /// Words that stay as written in every language.
 const KEEP: &[&str] = &[
-    "Ghal Bol", "ghalbol://", "https://ghalbol.com/connect/", "https://ghalbol.com", "ghalbol.com",
+    "GhalBol", "ghalbol://", "https://ghalbol.com/connect/", "https://ghalbol.com", "ghalbol.com",
     "ghalbol-keystore.json", "secp256k1", "ed25519", "ecdsa-p256", "Android Keystore", "Android",
     "QR", "URI", "URL", "JSON", "PNG", "JPEG", "TTL", "MB", "KB", "Tor", "DNS", "Wi‑Fi", "1:1",
 ];

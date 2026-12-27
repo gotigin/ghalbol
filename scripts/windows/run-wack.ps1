@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Run the Windows App Certification Kit (WACK) on a Ghal Bol Windows package.
+  Run the Windows App Certification Kit (WACK) on a GhalBol Windows package.
 
 .DESCRIPTION
   Store path (the product goal): an .msix from apps/ghalbol/scripts/msix.sh.
@@ -18,8 +18,8 @@
   (https://developer.microsoft.com/windows/downloads/windows-sdk/).
 
 .EXAMPLE
-  .\run-wack.ps1 -Package Z:\dist\Ghal Bol-0.1.0.msix
-  .\run-wack.ps1 -Package Z:\dist\Ghal Bol-0.1.0.msi
+  .\run-wack.ps1 -Package Z:\dist\GhalBol-0.1.0.msix
+  .\run-wack.ps1 -Package Z:\dist\GhalBol-0.1.0.msi
   .\run-wack.ps1 -Cleanup       # remove the test certificate again
 #>
 [CmdletBinding()]
@@ -29,7 +29,7 @@ param(
   [switch]$Cleanup
 )
 $ErrorActionPreference = 'Stop'
-$CertName = 'Ghal Bol WACK test signing'
+$CertName = 'GhalBol WACK test signing'
 
 function Find-SdkTool([string]$name) {
   $roots = @("${env:ProgramFiles(x86)}\Windows Kits\10", "$env:ProgramFiles\Windows Kits\10")

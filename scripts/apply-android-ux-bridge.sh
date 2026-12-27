@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Put Ghal Bol's Android parts into the Makepad checkout the app is built from
+# Put GhalBol's Android parts into the Makepad checkout the app is built from
 # (rev 1f60033 under ~/.cargo/git/checkouts). Called by build_android_app.sh before it packages.
 #
 # Files that the web build leaves alone are made anew on every run, from Makepad's own version plus

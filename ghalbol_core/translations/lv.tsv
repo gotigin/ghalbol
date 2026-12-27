@@ -50,7 +50,7 @@ key	Privātā atslēga
 key_body	Ievadiet lietotnes paroli zemāk un pēc tam parādiet atslēgu. Dariet to tikai privātā vietā.
 password	Mainīt paroli
 password_body	Ievadiet pašreizējo lietotnes paroli un pēc tam divreiz jauno paroli. Vecākās rezerves kopijas joprojām izmanto veco paroli, tāpēc pēc tam eksportējiet jaunu rezerves kopiju.
-about	Par Ghal Bol
+about	Par GhalBol
 about_body	Pilnībā šifrēta ziņapmaiņas lietotne. Katra ierīce glabā savu sarakstes vēsturi.
 no_status	Statuss nav iestatīts
 back	Atpakaļ
@@ -166,16 +166,16 @@ changing_password	Maina paroli…
 notify_new_message	Jauna ziņa
 notify_voice_message	Balss ziņa
 notify_file	Fails
-notify_open_app	Atvērt Ghal Bol
+notify_open_app	Atvērt GhalBol
 notify_incoming_call	Ienākošais zvans
 notify_calling	{name} zvana
-notify_calling_tap_desktop	{name} zvana — pieskarieties, lai atbildētu Ghal Bol
+notify_calling_tap_desktop	{name} zvana — pieskarieties, lai atbildētu GhalBol
 notify_unlock_to_receive	Ievadiet paroli, lai saņemtu ziņas
-notify_boot_title	Ghal Bol ir izslēgts — jūs nevarat saņemt ziņas un zvanus
-notify_boot_body	Tālrunis tika restartēts, tāpēc Ghal Bol apstājās. Pieskarieties šeit, lai to atvērtu un atbloķētu. Līdz tam jaunas ziņas un zvani jūs nesasniegs.
-notify_update_title	Ghal Bol tika atjaunināts — atveriet to, lai turpinātu saņemt ziņas
-notify_update_body	Atjauninājums aizvēra Ghal Bol. Pieskarieties šeit, lai to atvērtu un atbloķētu. Līdz tam jaunas ziņas un zvani jūs nesasniegs.
-biometric_prompt_title	Atbloķēt Ghal Bol
+notify_boot_title	GhalBol ir izslēgts — jūs nevarat saņemt ziņas un zvanus
+notify_boot_body	Tālrunis tika restartēts, tāpēc GhalBol apstājās. Pieskarieties šeit, lai to atvērtu un atbloķētu. Līdz tam jaunas ziņas un zvani jūs nesasniegs.
+notify_update_title	GhalBol tika atjaunināts — atveriet to, lai turpinātu saņemt ziņas
+notify_update_body	Atjauninājums aizvēra GhalBol. Pieskarieties šeit, lai to atvērtu un atbloķētu. Līdz tam jaunas ziņas un zvani jūs nesasniegs.
+biometric_prompt_title	Atbloķēt GhalBol
 biometric_prompt_subtitle	Apstipriniet ar biometriju
 biometric_use_password	Izmantot paroli
 err_camera	Kameru nevarēja izmantot.
@@ -188,7 +188,7 @@ err_picture	Attēlu nevarēja nolasīt.
 err_invite	Šo uzaicinājumu nevarēja nolasīt.
 err_identity	Jūsu identitāti nevarēja atvērt vai saglabāt.
 err_security	Drošības pārbaude neizdevās.
-err_network	Nevarēja sasniegt Ghal Bol tīklu.
+err_network	Nevarēja sasniegt GhalBol tīklu.
 err_message	Ziņu nevarēja apstrādāt.
 err_storage	Nevarēja nolasīt vai ierakstīt datus šajā ierīcē.
 err_other	Kaut kas nogāja greizi.
@@ -203,7 +203,7 @@ msg_key_other_identity	Šī privātā atslēga pieder citai identitātei.
 msg_biometric_not_available	Biometriskā atbloķēšana nav pieejama.
 msg_biometric_enabled	Biometriskā atbloķēšana ieslēgta. Varat atbloķēt identitātes ekrānā.
 msg_identity_deleted	Identitāte izdzēsta no šīs ierīces
-msg_not_a_copy	Šis fails nav Ghal Bol konts.
+msg_not_a_copy	Šis fails nav GhalBol konts.
 msg_reveal_key_warning	Ikviens, kam ir šī atslēga, var pārvaldīt šo identitāti.
 msg_password_changed	Parole nomainīta. Eksportējiet jaunu rezerves kopiju. Vecākās rezerves kopijas joprojām izmanto veco paroli.
 msg_enter_current_and_new	Ievadiet pašreizējo paroli un jaunu paroli.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Publiskā atslēga nav derīga.
 msg_invalid_peer	Nederīgs kontakts.
 msg_invalid_recipient	Nederīgs saņēmējs.
 msg_peer_is_self	Savu identitāti nevar izmantot kā kontaktu.
-msg_not_an_invite	Tas nav Ghal Bol uzaicinājums.
+msg_not_an_invite	Tas nav GhalBol uzaicinājums.
 msg_invite_too_long	Uzaicinājuma saite ir pārāk gara.
 msg_not_unlocked	Lietotne nav atbloķēta.
 msg_identity_not_unlocked	Identitāte nav atbloķēta.
@@ -308,10 +308,10 @@ msg_delivery_connected	Savienots: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kvota: {used} / {total} ({percent}%)
 msg_delivery_stored	Saglabātās ziņas: {count}
-msg_alternate_path	Ghal Bol tiek sasniegts pa alternatīvu ceļu.
+msg_alternate_path	GhalBol tiek sasniegts pa alternatīvu ceļu.
 msg_no_network	Nav tīkla — ziņas gaida rindā, līdz ierīce būs tiešsaistē.
 msg_network_blocked_locally	Šķiet, ka šis tīkls ir bloķēts lokāli (Wi‑Fi pieteikšanās vai DNS). Ziņas gaida rindā.
-msg_hosts_blocked	Šķiet, ka Ghal Bol serveri šajā tīklā ir bloķēti. Tiek mēģināts alternatīvs ceļš, ja ir pieejams Tor.
+msg_hosts_blocked	Šķiet, ka GhalBol serveri šajā tīklā ir bloķēti. Tiek mēģināts alternatīvs ceļš, ja ir pieejams Tor.
 msg_delivery_offline	Piegāde bezsaistē — ziņa ir rindā; adresāts to saņems, kad pastkastīte būs sasniedzama.
 msg_delivery_offline_error	Piegāde bezsaistē — ziņa ir rindā. {error}
 msg_queued_until_online	Rindā, līdz būs tiešsaiste
@@ -343,7 +343,7 @@ copy	Kopēt
 edit	Rediģēt
 edited	Rediģēts
 not_signed	Bez paraksta
-not_signed_why	Šai ziņai nav paraksta, tāpēc vēlāk neviens nevar pierādīt, kas to rakstīja. Parasti tas nozīmē, ka tā sūtīta no vecākas Ghal Bol versijas.
+not_signed_why	Šai ziņai nav paraksta, tāpēc vēlāk neviens nevar pierādīt, kas to rakstīja. Parasti tas nozīmē, ka tā sūtīta no vecākas GhalBol versijas.
 pin	Piespraust
 unpin	Atspraust
 delete_for_me	Dzēst man
@@ -361,7 +361,7 @@ help	Palīdzība
 licences	Atvērtā koda licences
 report	Ziņot
 report_body	Rakstiet uz {email}, kas notika. Varat šo personu arī bloķēt.
-problem_nav	Ghal Bol radās problēma — nosūtīt atskaiti
+problem_nav	GhalBol radās problēma — nosūtīt atskaiti
 problem_body	Atskaite norāda, kur lietotne kļūdījās. Tajā nav ziņu, vārdu vai atslēgu.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Konta atgūšana
 copy_title	Ja pazaudējat šo ierīci vai noņemat lietotni
 copy_intro	Jūsu konts un kontakti ir tikai šeit. Nevienam citam to nav, pat ne mums. Saglabājiet kopiju, lai varētu tos atgūt.
 copy_google	Kopija jūsu Google dublējumā
-copy_google_body	Atgriežas pati, kad atkal instalējat Ghal Bol.
+copy_google_body	Atgriežas pati, kad atkal instalējat GhalBol.
 copy_need	Kas jums vajadzīgs
-copy_google_need	Jūsu Ghal Bol parole, Google konts un ekrāna bloķēšana šajā tālrunī.
+copy_google_need	Jūsu GhalBol parole, Google konts un ekrāna bloķēšana šajā tālrunī.
 copy_who	Kas varētu tai piekļūt
-copy_google_who	Google glabā kopiju, bet nevar to atvērt. Google redz, ka lietojat Ghal Bol.
+copy_google_who	Google glabā kopiju, bet nevar to atvērt. Google redz, ka lietojat GhalBol.
 copy_know	Noderīgi zināt
 copy_google_know	Tālrunis veido kopiju pats, ne biežāk kā ik pēc dažām stundām.
 copy_file	Fails, ko glabājat jūs
 copy_file_body	Saglabājat to, kur vēlaties, piemēram, datorā vai USB zibatmiņā.
-copy_file_need	Fails un jūsu Ghal Bol parole. Der arī cits tālrunis vai dators.
+copy_file_need	Fails un jūsu GhalBol parole. Der arī cits tālrunis vai dators.
 copy_file_who	Tikai kāds, kam ir gan fails, gan jūsu parole.
 copy_file_know	Vēlāk pievienoto cilvēku tajā nav. Laiku pa laikam saglabājiet jaunu failu.
 copy_messages	Iekļaut jūsu ziņas
@@ -399,7 +399,7 @@ copy_save_file	Saglabāt jaunu failu
 copy_settings_note	Katra kopija atveras tikai ar paroli, kas jums bija, kad to izveidoja.
 copy_explain	Lasīt, ko dara katra
 copy_welcome	Laipni lūdzam atpakaļ
-copy_found	Atradām jūsu kontu jūsu Google dublējumā. Ievadiet savu Ghal Bol paroli, lai to atvērtu.
+copy_found	Atradām jūsu kontu jūsu Google dublējumā. Ievadiet savu GhalBol paroli, lai to atvērtu.
 copy_file_found	Šis ir jūsu konta fails. Ievadiet paroli, kas jums bija, kad to saglabājāt.
 copy_open	Atvērt manu kontu
 copy_use_file	Izmantot mana konta failu
@@ -414,7 +414,7 @@ old_send_body	Šis cilvēks lūdz visas šīs tērzēšanas ziņas. Vispirms pā
 old_sent	Vecās ziņas nosūtītas
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol ir ieslēgts — varat saņemt ziņas un zvanus
+notify_on	GhalBol ir ieslēgts — varat saņemt ziņas un zvanus
 
 # ——— First start ———
 first_start_note	Lietotne tiek sagatavota. Tas ir vajadzīgs tikai pēc instalēšanas vai atjaunināšanas.
@@ -431,9 +431,9 @@ only_chat_line	Atvērta ir tikai šī tērzēšana. Visam pārējam vajadzīga j
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Ziņas un zvani, kad ekrāns ir izslēgts
-background_limited	Lai taupītu akumulatoru, tālrunis var apturēt Ghal Bol, kamēr ekrāns ir izslēgts. Tad ziņas pienāk vēlu, un jūs varat palaist garām zvanu.\n\nNākamajā lapā ļaujiet Ghal Bol izmantot akumulatoru bez ierobežojumiem.
-background_maker	Tālrunis joprojām aptur Ghal Bol, kamēr ekrāns ir izslēgts. Daudzos tālruņos tam ir otrs iestatījums.\n\nAtrodiet Ghal Bol nākamajā lapā un ļaujiet tai pašai startēt un darboties fonā.
-background_free	Tālrunis ļauj Ghal Bol darboties, kad ekrāns ir izslēgts. Ziņas un zvani var jūs sasniegt.
+background_limited	Lai taupītu akumulatoru, tālrunis var apturēt GhalBol, kamēr ekrāns ir izslēgts. Tad ziņas pienāk vēlu, un jūs varat palaist garām zvanu.\n\nNākamajā lapā ļaujiet GhalBol izmantot akumulatoru bez ierobežojumiem.
+background_maker	Tālrunis joprojām aptur GhalBol, kamēr ekrāns ir izslēgts. Daudzos tālruņos tam ir otrs iestatījums.\n\nAtrodiet GhalBol nākamajā lapā un ļaujiet tai pašai startēt un darboties fonā.
+background_free	Tālrunis ļauj GhalBol darboties, kad ekrāns ir izslēgts. Ziņas un zvani var jūs sasniegt.
 background_open	Atvērt tālruņa iestatījumus
 allow_title	Jūsu tālrunis to neatļauj
 allow_notices	Paziņojumi

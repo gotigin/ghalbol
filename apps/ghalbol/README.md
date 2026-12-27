@@ -1,13 +1,13 @@
-# Ghal Bol messenger
+# GhalBol messenger
 
-This directory contains the **Ghal Bol** messenger (E2EE chat and calls), built on Makepad 2. **Ghal Bol** is the brand. **Gotigin** is the trademark. The company is **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**.
+This directory contains the **GhalBol** messenger (E2EE chat and calls), built on Makepad 2. **GhalBol** is the brand. **Gotigin** is the trademark. The company is **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**.
 
 ## Overview
 
 - **Package name:** `ghalbol_app` (Makepad crate name)
 - **App ID (prod):** `com.ghalbol`  
 - **App ID (dev):** `com.ghalbol.debug`
-- **Brand:** Ghal Bol (communication). Product: this messenger (`com.ghalbol`)
+- **Brand:** GhalBol (communication). Product: this messenger (`com.ghalbol`)
 - **Shared core:** `ghalbol_core/` (identity, P2P, delivery, crypto)
 
 ## Directory Layout
@@ -51,7 +51,7 @@ cargo ghalbol-android-dev
 |----------|-------------|------------|
 | `GHALBOL_ENV` | `development` | `production` |
 | `GHALBOL_APP_ID` | `com.ghalbol.debug` | `com.ghalbol` |
-| `GHALBOL_APP_LABEL` | `Ghal Bol Dev` | `Ghal Bol` |
+| `GHALBOL_APP_LABEL` | `GhalBol Dev` | `GhalBol` |
 | `GHALBOL_COORD_URLS` | `["http://127.0.0.1:18865"]` (local dev coord) | `["https://coord.ghalbol.com"]` |
 | `GHALBOL_DELIVERY_URL` | `ws://127.0.0.1:18870` (local dev mailbox) | `wss://delivery.ghalbol.com:55003` |
 
@@ -62,7 +62,7 @@ but `https` / `wss` on `*.ghalbol.com` (or with `GHALBOL_COORD_DIAL`, `GHALBOL_D
 anything but `http` / `ws` on loopback / RFC 1918 addresses; `GHALBOL_DEV_HOST=<ip>` at build time
 replaces `127.0.0.1` for phones and other PCs. At run time core enforces the same rule with the
 compiled-in profile (see [`env/README.md`](../../env/README.md)). Development builds never write
-login autostart; the Android dev APK is package `com.ghalbol.debug`, label "Ghal Bol Dev".
+login autostart; the Android dev APK is package `com.ghalbol.debug`, label "GhalBol Dev".
 
 ## Docs
 

@@ -14,14 +14,14 @@ data_deletion	डेटा काडून उडोवप
 cancellation	रद्द करपाचें धोरण
 about	आमचें विशीं
 back_home	घरा परत
-home_title	Ghal Bol — गुप्त निमाणो
+home_title	GhalBol — गुप्त निमाणो
 hero_title	तुमचो गुप्त गप्पां.
 hero_lede	1:1 मजकूर आनी आवाज/व्हिडियो कॉल — फोन नंबर ना, किल्ली आनी उताऱो तुमच्या उपकरणार.
 cta_see	निमाणो पळयात
 cta_play	Play चेर मेळयात
-hero_alt	Ghal Bol: खऱ्या वेळार, खाजगी, उपकरणा सावन उपकरणा मेरेन संदेश आनी कॉल
+hero_alt	GhalBol: खऱ्या वेळार, खाजगी, उपकरणा सावन उपकरणा मेरेन संदेश आनी कॉल
 product_eyebrow	उत्पाद
-product_title	Ghal Bol निमाणो
+product_title	GhalBol निमाणो
 feat_e2e_title	देगे सावन देगे मेरेन गप्पां
 feat_e2e_body	संदेश तुमच्या उपकरणार शिक्का मारतात. वितरण पेटींत घेवपी मान्य करचो मेरेन फकत अपारदर्शक गुप्त मजकूर उरता.
 feat_call_title	आवाज आनी व्हिडियो कॉल
@@ -30,31 +30,31 @@ feat_id_title	उपकरणाची स्वताची वळख
 feat_id_body	दर एक इंस्टॉल थळावी क्रिप्टोग्राफिक वळख तयार करता. QR वा लिंकान आपोवप — फोन नंबर वा सामाजिक लॉगिन ना.
 cta_google_play	Google Play
 cta_linux_dl	Linux डाउनलोड
-invite_eyebrow	Ghal Bol · आमंत्रणां
+invite_eyebrow	GhalBol · आमंत्रणां
 invite_band_title	एक फावट स्कॅन करात. ऑनलाइन आसल्यार जोडात.
-invite_step1	Ghal Bol च्या आमंत्रणांतले https://ghalbol.com/connect/… लिंक वा QR वांटून घेयात.
-invite_step2	ते Ghal Bol ॲपांत उगडटात (वा पयलीं Play / Linux सावन इंस्टॉल करतात).
+invite_step1	GhalBol च्या आमंत्रणांतले https://ghalbol.com/connect/… लिंक वा QR वांटून घेयात.
+invite_step2	ते GhalBol ॲपांत उगडटात (वा पयलीं Play / Linux सावन इंस्टॉल करतात).
 invite_step3	दोगांय पावंक शकल्यार गप्पां आनी कॉल जोडटात.
-plat_eyebrow	Ghal Bol · प्लॅटफॉर्म
+plat_eyebrow	GhalBol · प्लॅटफॉर्म
 plat_title	आयज Android आनी Linux
 plat_android	Android
-plat_android_body	Play सावन Ghal Bol इंस्टॉल करात. तपासिल्लीं App Links आमंत्रणां शक्य आसल्यार थेट ॲपांत उगडटात.
+plat_android_body	Play सावन GhalBol इंस्टॉल करात. तपासिल्लीं App Links आमंत्रणां शक्य आसल्यार थेट ॲपांत उगडटात.
 cta_open_play	Play Store उगडात
 plat_linux	Linux x86_64
 plat_linux_body	रिलीज आर्काईव्ह काडून, उपरांत ./install.sh (वापरप्या खातीर) वा थळार प्रयत्न करपाक ./run.sh.
 names_eyebrow	नांवां
 names_title	ट्रेडमार्क, कंपनी, ब्रांड
-names_body	Gotigin हो ट्रेडमार्क (जंय तंत्रज्ञान सोद मेळटा). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ही कंपनी. Ghal Bol हो संवाद उत्पाद ब्रांड; ही साइट ghalbol.com. निमाणो आयज भायर सरता. पॅकेज नांवां आनी डोमेन ghalbol उरतात — एक उतरां. वेगळो camel-case ब्रांड ना.
+names_body	Gotigin हो ट्रेडमार्क (जंय तंत्रज्ञान सोद मेळटा). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ही कंपनी. GhalBol हो संवाद उत्पाद ब्रांड; ही साइट ghalbol.com. निमाणो आयज भायर सरता. पॅकेज नांवां आनी डोमेन ghalbol उरतात — एक उतरां. वेगळो camel-case ब्रांड ना.
 linux_eyebrow	डेस्कटॉप
-linux_title	Linux खातीर Ghal Bol
+linux_title	Linux खातीर GhalBol
 linux_lead	x86_64 उत्पादन बंडल. आर्काईव्ह काडून ./install.sh (वापरप्या खातीर, ~/.local भितर) वा थळार प्रयत्न करपाक ./run.sh चलाईत.
 linux_download	Linux बंडल डाउनलोड करात
 invite_kicker	आमंत्रण
-invite_h1	Ghal Bol ॲपांत जोडात
+invite_h1	GhalBol ॲपांत जोडात
 invite_embedded_title	हेर ॲपांत उगडलें (देखीक WhatsApp)
-invite_embedded_body	हो आंतलो ब्राउझर Ghal Bol उगडूंक शकत ना. मेनू दाबून हें पान Chrome ब्राउझरांत उगडात, वा ॲप लिंक कॉपी करून Ghal Bol → जोडात हातूंत पेस्ट करात.
-invite_hint	सकयल Ghal Bol ॲपांत उगडात दाबात. कितेंच जावंक ना जाल्यार ॲप लिंक कॉपी करून Ghal Bol (जोडात) हातूंत पेस्ट करात.
-invite_open	Ghal Bol ॲपांत उगडात
+invite_embedded_body	हो आंतलो ब्राउझर GhalBol उगडूंक शकत ना. मेनू दाबून हें पान Chrome ब्राउझरांत उगडात, वा ॲप लिंक कॉपी करून GhalBol → जोडात हातूंत पेस्ट करात.
+invite_hint	सकयल GhalBol ॲपांत उगडात दाबात. कितेंच जावंक ना जाल्यार ॲप लिंक कॉपी करून GhalBol (जोडात) हातूंत पेस्ट करात.
+invite_open	GhalBol ॲपांत उगडात
 copy_web	वेब लिंक कॉपी करात
 copy_app	ॲप लिंक कॉपी करात
 invite_install	ॲप इंस्टॉल करात
@@ -63,7 +63,7 @@ copy_done	{label} कॉपी जालां
 copy_prompt	हो {label} कॉपी करात
 label_web	वेब लिंक
 label_app	ॲप लिंक
-notfound_title	पान मेळूंक ना — Ghal Bol
+notfound_title	पान मेळूंक ना — GhalBol
 notfound_h1	पान मेळूंक ना
 notfound_body	ह्या नाम्याचेर कितेंच ना. आमंत्रण लिंक ghalbol.com/connect/… सारकी दिसता — पुराय कॉपी जाल्या काय पळयात.
 lang_search_placeholder	{n} भासो सोदात…

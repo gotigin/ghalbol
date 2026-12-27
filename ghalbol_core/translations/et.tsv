@@ -50,7 +50,7 @@ key	Privaatvõti
 key_body	Sisesta allpool rakenduse parool ja seejärel kuva võti. Tee seda ainult privaatses kohas.
 password	Muuda parooli
 password_body	Sisesta praegune rakenduse parool ja seejärel kaks korda uus parool. Vanemad varukoopiad kasutavad endiselt vana parooli, seega ekspordi pärast seda uus varukoopia.
-about	Teave: Ghal Bol
+about	Teave: GhalBol
 about_body	Otsast lõpuni krüpteeritud sõnumirakendus. Iga seade hoiab oma vestlusajalugu.
 no_status	Olekut pole määratud
 back	Tagasi
@@ -166,16 +166,16 @@ changing_password	Parooli muutmine…
 notify_new_message	Uus sõnum
 notify_voice_message	Häälsõnum
 notify_file	Fail
-notify_open_app	Ava Ghal Bol
+notify_open_app	Ava GhalBol
 notify_incoming_call	Sissetulev kõne
 notify_calling	{name} helistab
-notify_calling_tap_desktop	{name} helistab — puuduta, et vastata rakenduses Ghal Bol
+notify_calling_tap_desktop	{name} helistab — puuduta, et vastata rakenduses GhalBol
 notify_unlock_to_receive	Sõnumite saamiseks sisesta parool
-notify_boot_title	Ghal Bol on väljas — sa ei saa sõnumeid ega kõnesid
-notify_boot_body	Telefon taaskäivitus, seega Ghal Bol peatus. Puuduta siin, et rakendus avada ja lukust lahti teha. Seni ei jõua uued sõnumid ja kõned sinuni.
-notify_update_title	Ghal Bol uuendati — ava see, et sõnumeid edasi saada
-notify_update_body	Uuendus sulges rakenduse Ghal Bol. Puuduta siin, et rakendus avada ja lukust lahti teha. Seni ei jõua uued sõnumid ja kõned sinuni.
-biometric_prompt_title	Ava Ghal Bol
+notify_boot_title	GhalBol on väljas — sa ei saa sõnumeid ega kõnesid
+notify_boot_body	Telefon taaskäivitus, seega GhalBol peatus. Puuduta siin, et rakendus avada ja lukust lahti teha. Seni ei jõua uued sõnumid ja kõned sinuni.
+notify_update_title	GhalBol uuendati — ava see, et sõnumeid edasi saada
+notify_update_body	Uuendus sulges rakenduse GhalBol. Puuduta siin, et rakendus avada ja lukust lahti teha. Seni ei jõua uued sõnumid ja kõned sinuni.
+biometric_prompt_title	Ava GhalBol
 biometric_prompt_subtitle	Kinnita biomeetriaga
 biometric_use_password	Kasuta parooli
 err_camera	Kaamerat ei saanud kasutada.
@@ -188,7 +188,7 @@ err_picture	Pilti ei saanud lugeda.
 err_invite	Seda kutset ei saanud lugeda.
 err_identity	Sinu identiteeti ei saanud avada ega salvestada.
 err_security	Turvakontroll ebaõnnestus.
-err_network	Ghal Bol võrguga ei saanud ühendust.
+err_network	GhalBol võrguga ei saanud ühendust.
 err_message	Sõnumit ei saanud töödelda.
 err_storage	Selles seadmes ei saanud andmeid lugeda ega kirjutada.
 err_other	Midagi läks valesti.
@@ -203,7 +203,7 @@ msg_key_other_identity	See privaatvõti kuulub teisele identiteedile.
 msg_biometric_not_available	Biomeetriline avamine pole saadaval.
 msg_biometric_enabled	Biomeetriline avamine on lubatud. Saad avada identiteedikuvalt.
 msg_identity_deleted	Identiteet kustutati sellest seadmest
-msg_not_a_copy	See fail ei ole Ghal Boli konto.
+msg_not_a_copy	See fail ei ole GhalBoli konto.
 msg_reveal_key_warning	Igaüks, kellel on see võti, saab seda identiteeti kontrollida.
 msg_password_changed	Parool muudetud. Ekspordi uus varukoopia. Vanemad varukoopiad kasutavad endiselt vana parooli.
 msg_enter_current_and_new	Sisesta praegune parool ja uus parool.
@@ -290,7 +290,7 @@ msg_public_key_invalid	Avalik võti pole kehtiv.
 msg_invalid_peer	Teise inimese tunnus pole kehtiv.
 msg_invalid_recipient	Saaja pole kehtiv.
 msg_peer_is_self	Sa ei saa oma identiteeti kontaktiks lisada.
-msg_not_an_invite	See pole Ghal Bol kutse.
+msg_not_an_invite	See pole GhalBol kutse.
 msg_invite_too_long	Kutselink on liiga pikk.
 msg_not_unlocked	Rakendus pole lukust lahti.
 msg_identity_not_unlocked	Identiteet pole lukust lahti.
@@ -308,10 +308,10 @@ msg_delivery_connected	Ühendatud: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kvoot: {used} / {total} ({percent}%)
 msg_delivery_stored	Salvestatud sõnumid: {count}
-msg_alternate_path	Ghal Bol võrguga ühendamiseks kasutatakse alternatiivset teed.
+msg_alternate_path	GhalBol võrguga ühendamiseks kasutatakse alternatiivset teed.
 msg_no_network	Võrku pole — sõnumid jäävad järjekorda, kuni seade on võrgus.
 msg_network_blocked_locally	See võrk näib olevat kohalikult blokeeritud (Wi‑Fi sisselogimine või DNS). Sõnumid jäävad järjekorda.
-msg_hosts_blocked	Ghal Bol serverid näivad selles võrgus olevat blokeeritud. Kui Tor on saadaval, proovitakse alternatiivset teed.
+msg_hosts_blocked	GhalBol serverid näivad selles võrgus olevat blokeeritud. Kui Tor on saadaval, proovitakse alternatiivset teed.
 msg_delivery_offline	Edastus pole ühenduses — sõnum on järjekorras; saaja saab selle, kui postkast on kättesaadav.
 msg_delivery_offline_error	Edastus pole ühenduses — sõnum on järjekorras. {error}
 msg_queued_until_online	Järjekorras, kuni ühendus taastub
@@ -343,7 +343,7 @@ copy	Kopeeri
 edit	Muuda
 edited	Muudetud
 not_signed	Allkirjastamata
-not_signed_why	Sellel sõnumil pole allkirja, nii et keegi ei saa hiljem tõestada, kes selle kirjutas. Tavaliselt tähendab see, et see saadeti Ghal Boli vanemast versioonist.
+not_signed_why	Sellel sõnumil pole allkirja, nii et keegi ei saa hiljem tõestada, kes selle kirjutas. Tavaliselt tähendab see, et see saadeti GhalBoli vanemast versioonist.
 pin	Kinnita
 unpin	Vabasta
 delete_for_me	Kustuta minu jaoks
@@ -361,7 +361,7 @@ help	Abi
 licences	Avatud lähtekoodi litsentsid
 report	Teata
 report_body	Kirjuta aadressile {email}, mis juhtus. Võid selle inimese ka blokeerida.
-problem_nav	Ghal Bolil oli probleem — saada aruanne
+problem_nav	GhalBolil oli probleem — saada aruanne
 problem_body	Aruanne ütleb, kus rakendus tõrkus. Selles pole sõnumeid, nimesid ega võtmeid.
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	Konto tagasisaamine
 copy_title	Kui kaotate selle seadme või eemaldate rakenduse
 copy_intro	Teie konto ja kontaktid on ainult siin. Kellelgi teisel neid pole, isegi mitte meil. Hoidke koopiat, et saaksite need tagasi.
 copy_google	Koopia teie Google’i varukoopias
-copy_google_body	Tuleb ise tagasi, kui Ghal Boli uuesti installite.
+copy_google_body	Tuleb ise tagasi, kui GhalBoli uuesti installite.
 copy_need	Mida vajate
-copy_google_need	Oma Ghal Boli parooli, Google’i kontot ja ekraanilukku selles telefonis.
+copy_google_need	Oma GhalBoli parooli, Google’i kontot ja ekraanilukku selles telefonis.
 copy_who	Kes võiks sellele ligi pääseda
-copy_google_who	Google hoiab koopiat, kuid ei saa seda avada. Google näeb, et kasutate Ghal Boli.
+copy_google_who	Google hoiab koopiat, kuid ei saa seda avada. Google näeb, et kasutate GhalBoli.
 copy_know	Hea teada
 copy_google_know	Telefon teeb koopia ise, kõige rohkem iga paari tunni järel.
 copy_file	Fail, mida ise hoiate
 copy_file_body	Salvestate selle, kuhu soovite, näiteks arvutisse või mälupulgale.
-copy_file_need	Faili ja oma Ghal Boli parooli. Töötab ka teises telefonis või arvutis.
+copy_file_need	Faili ja oma GhalBoli parooli. Töötab ka teises telefonis või arvutis.
 copy_file_who	Ainult keegi, kellel on nii fail kui ka teie parool.
 copy_file_know	Hiljem lisatud inimesi selles pole. Salvestage aeg-ajalt uus fail.
 copy_messages	Kaasa oma sõnumid
@@ -399,7 +399,7 @@ copy_save_file	Salvesta uus fail
 copy_settings_note	Iga koopia avaneb ainult parooliga, mis teil selle tegemise ajal oli.
 copy_explain	Loe, mida kumbki teeb
 copy_welcome	Tere tulemast tagasi
-copy_found	Leidsime teie konto teie Google’i varukoopiast. Selle avamiseks sisestage oma Ghal Boli parool.
+copy_found	Leidsime teie konto teie Google’i varukoopiast. Selle avamiseks sisestage oma GhalBoli parool.
 copy_file_found	See on teie kontofail. Sisestage parool, mis teil salvestamise ajal oli.
 copy_open	Ava minu konto
 copy_use_file	Kasuta minu kontofaili
@@ -414,7 +414,7 @@ old_send_body	See inimene küsib kõiki selle vestluse sõnumeid. Veendu enne, e
 old_sent	Vanad sõnumid saadetud
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol töötab — saad sõnumeid ja kõnesid vastu võtta
+notify_on	GhalBol töötab — saad sõnumeid ja kõnesid vastu võtta
 
 # ——— First start ———
 first_start_note	Rakendust valmistatakse ette. See on vajalik ainult pärast paigaldamist või uuendamist.
@@ -431,9 +431,9 @@ only_chat_line	Avatud on ainult see vestlus. Kõik muu nõuab sinu parooli.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Sõnumid ja kõned, kui ekraan on väljas
-background_limited	Aku säästmiseks võib telefon Ghal Boli peatada, kui ekraan on väljas. Siis tulevad sõnumid hilja ja mõni kõne võib vahele jääda.\n\nLuba järgmisel lehel Ghal Bolil akut piiranguteta kasutada.
-background_maker	Telefon peatab Ghal Boli endiselt, kui ekraan on väljas. Paljudel telefonidel on selle jaoks teine seade.\n\nOtsi järgmiselt lehelt Ghal Bol ning luba tal ise käivituda ja taustal töötada.
-background_free	Telefon laseb Ghal Bolil töötada ka siis, kui ekraan on väljas. Sõnumid ja kõned saavad sinuni jõuda.
+background_limited	Aku säästmiseks võib telefon GhalBoli peatada, kui ekraan on väljas. Siis tulevad sõnumid hilja ja mõni kõne võib vahele jääda.\n\nLuba järgmisel lehel GhalBolil akut piiranguteta kasutada.
+background_maker	Telefon peatab GhalBoli endiselt, kui ekraan on väljas. Paljudel telefonidel on selle jaoks teine seade.\n\nOtsi järgmiselt lehelt GhalBol ning luba tal ise käivituda ja taustal töötada.
+background_free	Telefon laseb GhalBolil töötada ka siis, kui ekraan on väljas. Sõnumid ja kõned saavad sinuni jõuda.
 background_open	Ava telefoni seaded
 allow_title	Teie telefon ei luba seda
 allow_notices	Märguanded

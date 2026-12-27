@@ -1,5 +1,5 @@
-# Shared Windows UI: one dialog for Ghal Bol local-data wipe.
-# Dot-source and call: $wipe = Get-GhalbolWipeConfirm -AppLabel "Ghal Bol" -DataDir $path
+# Shared Windows UI: one dialog for GhalBol local-data wipe.
+# Dot-source and call: $wipe = Get-GhalbolWipeConfirm -AppLabel "GhalBol" -DataDir $path
 # Returns $true only when the owner ticks delete and confirms.
 # Used by MSI Start Menu "Delete local data" (via delete-local-data.ps1).
 

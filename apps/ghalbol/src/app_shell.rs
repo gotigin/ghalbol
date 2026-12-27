@@ -1537,7 +1537,7 @@ impl App {
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, show_paste);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, show_pk);
         self.ui.widget(cx, ids!(alias_row)).set_visible(cx, show_alias);
-        for id in [ids!(people_search), ids!(people_title)] {
+        for id in [ids!(people_search_row), ids!(people_title)] {
             self.ui.widget(cx, id).set_visible(cx, page == crate::app_forward::PAGE);
         }
         self.mask_page_fields(cx);
@@ -1753,7 +1753,7 @@ impl App {
                     status.clone()
                 };
                 let body = format!(
-                    "Ghal Bol\n{}\n\n{}\n\n{}",
+                    "GhalBol\n{}\n\n{}\n\n{}",
                     i18n::phrase(&lang, "about_body"),
                     i18n::trf("you_key", &[("key", &short_key(&session.public_key_hex))]),
                     status_line

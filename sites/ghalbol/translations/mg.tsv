@@ -14,14 +14,14 @@ data_deletion	Famafana angona
 cancellation	Fanafoanana
 about	Momba anay
 back_home	Hiverina any amin'ny fandraisana
-home_title	Ghal Bol — iraka miafina
+home_title	GhalBol — iraka miafina
 hero_title	Resaka miafina anao.
 hero_lede	Soratra sy antso feo/horonan-tsary 1:1 — tsy misy laharan-telefaona, fanalahidy sy soratra ao amin'ny fitaovanao.
 cta_see	Jereo ny iraka
 cta_play	Alao ao amin'ny Play
-hero_alt	Ghal Bol: amin'ny fotoana tena izy, manokana, hafatra sy antso avy amin'ny fitaovana mankany amin'ny fitaovana
+hero_alt	GhalBol: amin'ny fotoana tena izy, manokana, hafatra sy antso avy amin'ny fitaovana mankany amin'ny fitaovana
 product_eyebrow	Vokatra
-product_title	Iraka Ghal Bol
+product_title	Iraka GhalBol
 feat_e2e_title	Resaka hatramin'ny farany
 feat_e2e_body	Voaisy tombo-kase ao amin'ny fitaovanao ny hafatra. Ny boaty fandefasana dia mitana soratra miafina tsy mazava fotsiny mandra-panamarinana ny mpandray.
 feat_call_title	Antso feo sy horonan-tsary
@@ -30,31 +30,31 @@ feat_id_title	Maha-izy ny fitaovana
 feat_id_body	Ny fametrahana tsirairay dia mamorona maha-izy miafina eo an-toerana. Asao amin'ny QR na rohy — tsy misy laharan-telefaona ary tsy misy fidirana sosialy.
 cta_google_play	Google Play
 cta_linux_dl	Fisintonana Linux
-invite_eyebrow	Ghal Bol · Fanasana
+invite_eyebrow	GhalBol · Fanasana
 invite_band_title	Scanina indray mandeha. Mifandraisa rehefa an-tserasera ianao.
-invite_step1	Zarao ny rohy https://ghalbol.com/connect/… na ny QR avy amin'ny Fanasana ao amin'ny Ghal Bol.
-invite_step2	Sokafan'izy ireo ao amin'ny Ghal Bol izany (na apetrany aloha avy amin'ny Play / Linux).
+invite_step1	Zarao ny rohy https://ghalbol.com/connect/… na ny QR avy amin'ny Fanasana ao amin'ny GhalBol.
+invite_step2	Sokafan'izy ireo ao amin'ny GhalBol izany (na apetrany aloha avy amin'ny Play / Linux).
 invite_step3	Rehefa tratra izy roa, mifandray ny resaka sy ny antso.
-plat_eyebrow	Ghal Bol · Lampihazo
+plat_eyebrow	GhalBol · Lampihazo
 plat_title	Android sy Linux anio
 plat_android	Android
-plat_android_body	Apetraho ny Ghal Bol avy amin'ny Play. Ny App Links voamarina dia manokatra ny fanasana mivantana ao amin'ny fampiharana rehefa azo atao.
+plat_android_body	Apetraho ny GhalBol avy amin'ny Play. Ny App Links voamarina dia manokatra ny fanasana mivantana ao amin'ny fampiharana rehefa azo atao.
 cta_open_play	Sokafy ny Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Esory ny tahirin-kevitra famoahana, avy eo ./install.sh (isan'ny mpampiasa) na ./run.sh hizaha toerana.
 names_eyebrow	Anarana
 names_title	Marika varotra, orinasa, marika
-names_body	Gotigin no marika varotra (Izay ihaonan'ny teknolojia sy ny fahitana). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED no orinasa. Ghal Bol no marika ho an'ny vokatra fifandraisana; ity tranokala ity dia ghalbol.com. Ny iraka no mivoaka anio. Ny anaran'ny fonosana sy ny sehatra dia mijanona ho ghalbol — teny iray. Tsy misy marika camel-case misaraka.
+names_body	Gotigin no marika varotra (Izay ihaonan'ny teknolojia sy ny fahitana). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED no orinasa. GhalBol no marika ho an'ny vokatra fifandraisana; ity tranokala ity dia ghalbol.com. Ny iraka no mivoaka anio. Ny anaran'ny fonosana sy ny sehatra dia mijanona ho ghalbol — teny iray. Tsy misy marika camel-case misaraka.
 linux_eyebrow	Birao
-linux_title	Ghal Bol ho an'ny Linux
+linux_title	GhalBol ho an'ny Linux
 linux_lead	Fonosana famokarana x86_64. Esory ny tahiry ary alefaso ./install.sh (isan'ny mpampiasa, ao amin'ny ~/.local) na ./run.sh hizaha toerana.
 linux_download	Sintomy ny fonosana Linux
 invite_kicker	Fanasana
-invite_h1	Midira ao amin'ny Ghal Bol
+invite_h1	Midira ao amin'ny GhalBol
 invite_embedded_title	Nosokafana ao anatin'ny fampiharana hafa (ohatra WhatsApp)
-invite_embedded_body	Tsy afaka manokatra ny Ghal Bol ity mpitety naorina ity. Tsindrio ny lisitra ary sokafy ity pejy ity ao amin'ny Chrome, na adikao ny rohy fampiharana ary apetraho ao amin'ny Ghal Bol → Midira.
-invite_hint	Tsindrio Sokafy ao amin'ny Ghal Bol etsy ambany. Raha tsy misy mitranga, adikao ny rohy fampiharana ary apetraho ao amin'ny Ghal Bol (Midira).
-invite_open	Sokafy ao amin'ny Ghal Bol
+invite_embedded_body	Tsy afaka manokatra ny GhalBol ity mpitety naorina ity. Tsindrio ny lisitra ary sokafy ity pejy ity ao amin'ny Chrome, na adikao ny rohy fampiharana ary apetraho ao amin'ny GhalBol → Midira.
+invite_hint	Tsindrio Sokafy ao amin'ny GhalBol etsy ambany. Raha tsy misy mitranga, adikao ny rohy fampiharana ary apetraho ao amin'ny GhalBol (Midira).
+invite_open	Sokafy ao amin'ny GhalBol
 copy_web	Adikao ny rohy tranonkala
 copy_app	Adikao ny rohy fampiharana
 invite_install	Apetraho ny fampiharana
@@ -63,7 +63,7 @@ copy_done	{label} voadika
 copy_prompt	Adikao ity {label} ity
 label_web	Rohy tranonkala
 label_app	Rohy fampiharana
-notfound_title	Tsy hita ny pejy — Ghal Bol
+notfound_title	Tsy hita ny pejy — GhalBol
 notfound_h1	Tsy hita ny pejy
 notfound_body	Tsy misy na inona na inona amin'ity adiresy ity. Ny rohy fanasana dia toy ny ghalbol.com/connect/… — jereo raha voadika manontolo.
 lang_search_placeholder	Karohy amin’ny fiteny {n}…

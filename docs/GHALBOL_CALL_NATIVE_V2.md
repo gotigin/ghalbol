@@ -1,4 +1,4 @@
-# Ghal Bol calls — native voice over the P2P link
+# GhalBol calls — native voice over the P2P link
 
 **Status:** **Shipping** on Linux desktop and Android when both peers negotiate `voice_engine: native_v2`. iOS not started.
 
@@ -76,7 +76,7 @@ Defaults to validate, then tune: 48 kHz mono; 20 ms frames; Opus 16–40 kbps VB
 with **in-band FEC** + **DTX**; receive delay adapts (`neteq` crate, a Rust port of WebRTC NetEq); AEC3
 analysis fed the render (playback) stream as the echo reference.
 
-**Crates (proven 1:1-P2P-over-QUIC references, June 2026): `voicemcu`, `proscenium`, `aura`, `occupyashanti/echo`.** All four run **Opus over a direct QUIC connection** (datagrams or length-prefixed streams) with a small jitter buffer + Opus PLC — i.e. exactly this engine's shape. The Ghal Bol voice engine was built from this pattern (`audiopus` + `cpal` + `ringbuf` + in-house jitter + per-frame AES-GCM).
+**Crates (proven 1:1-P2P-over-QUIC references, June 2026): `voicemcu`, `proscenium`, `aura`, `occupyashanti/echo`.** All four run **Opus over a direct QUIC connection** (datagrams or length-prefixed streams) with a small jitter buffer + Opus PLC — i.e. exactly this engine's shape. The GhalBol voice engine was built from this pattern (`audiopus` + `cpal` + `ringbuf` + in-house jitter + per-frame AES-GCM).
 
 | Concern | Crate | Notes |
 |---------|-------|-------|
@@ -237,7 +237,7 @@ See [DESIGN.md](DESIGN.md) § Calls and § Process. Summary:
 
 ### Desktop device-test steps (Linux↔Linux)
 
-1. Quit any running Ghal Bol app.
+1. Quit any running GhalBol app.
 2. `cargo build -p ghalbol_app --release`.
 3. `cargo run -p ghalbol_app --release` on each desktop.
 4. Place a voice call between the two contacts. Prefer headphones on at least one side.

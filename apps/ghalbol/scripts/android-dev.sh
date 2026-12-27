@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Android dev APK build for THIS app (Ghal Bol messenger): loads
+# Android dev APK build for THIS app (GhalBol messenger): loads
 # apps/ghalbol/env/development.env then builds the debug APK.
 # Usage: ./apps/ghalbol/scripts/android-dev.sh   or: cargo ghalbol-android-dev
 #
 # Dev = local, release = production. The APK is its own app — package com.ghalbol.debug,
-# label "Ghal Bol Dev" (scripts/build_android_app.sh passes both to cargo-makepad) — so it
+# label "GhalBol Dev" (scripts/build_android_app.sh passes both to cargo-makepad) — so it
 # can never replace the production com.ghalbol install. It talks only to the local dev stack
 # (scripts/dev-servers.sh up): with the default 127.0.0.1 host, a USB phone or emulator
 # reaches it through `adb reverse` (set up below when a device is attached); for a Wi-Fi
@@ -19,9 +19,9 @@ export GHALBOL_APP_DIR="$ROOT/apps/ghalbol"
 export GHALBOL_ENV_DIR="$GHALBOL_APP_DIR/env"
 load_ghalbol_env development
 
-echo "Building Ghal Bol debug APK..."
+echo "Building GhalBol debug APK..."
 echo "  App ID:   ${GHALBOL_APP_ID:-com.ghalbol.debug} (Android package com.ghalbol.debug)"
-echo "  Label:    ${GHALBOL_APP_LABEL:-Ghal Bol Dev}"
+echo "  Label:    ${GHALBOL_APP_LABEL:-GhalBol Dev}"
 echo "  Coord:    ${GHALBOL_COORD_URLS:-}"
 echo "  Delivery: ${GHALBOL_DELIVERY_URL:-}"
 

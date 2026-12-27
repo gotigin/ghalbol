@@ -14,14 +14,14 @@ data_deletion	ਡਾਟਾ ਮਿਟਾਉਣਾ
 cancellation	ਰੱਦ ਕਰਨ ਦੀ ਨੀਤੀ
 about	ਸਾਡੇ ਬਾਰੇ
 back_home	ਮੁੱਖ ਉੱਤੇ ਵਾਪਸ
-home_title	Ghal Bol — ਗੁਪਤ ਸੁਨੇਹਾਵਾਹਕ
+home_title	GhalBol — ਗੁਪਤ ਸੁਨੇਹਾਵਾਹਕ
 hero_title	ਗੁਪਤ ਗੱਲਬਾਤ, ਤੁਹਾਡੀ।
 hero_lede	1:1 ਲਿਖਤ ਅਤੇ ਆਵਾਜ਼/ਵੀਡੀਓ ਕਾਲਾਂ — ਫ਼ੋਨ ਨੰਬਰ ਤੋਂ ਬਿਨਾਂ; ਕੁੰਜੀਆਂ ਅਤੇ ਰਿਕਾਰਡ ਤੁਹਾਡੇ ਯੰਤਰ ਉੱਤੇ।
 cta_see	ਸੁਨੇਹਾਵਾਹਕ ਵੇਖੋ
 cta_play	Play ਉੱਤੇ ਲਵੋ
-hero_alt	Ghal Bol: ਤੁਰੰਤ, ਨਿੱਜੀ, ਯੰਤਰਾਂ ਵਿਚਕਾਰ ਸਿੱਧੇ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ
+hero_alt	GhalBol: ਤੁਰੰਤ, ਨਿੱਜੀ, ਯੰਤਰਾਂ ਵਿਚਕਾਰ ਸਿੱਧੇ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ
 product_eyebrow	ਉਤਪਾਦ
-product_title	Ghal Bol ਸੁਨੇਹਾਵਾਹਕ
+product_title	GhalBol ਸੁਨੇਹਾਵਾਹਕ
 feat_e2e_title	ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਗੱਲਬਾਤ
 feat_e2e_body	ਸੁਨੇਹੇ ਤੁਹਾਡੇ ਯੰਤਰ ਉੱਤੇ ਮੋਹਰ ਲੱਗਦੇ ਹਨ। ਲੈਣ ਵਾਲਾ ਮੰਨੇ ਤੱਕ ਡਿਲਿਵਰੀ ਡੱਬੇ ਵਿੱਚ ਸਿਰਫ਼ ਅਪਾਰਦਰਸ਼ੀ ਸਾਇਫਰਟੈਕਸਟ ਹੁੰਦਾ ਹੈ।
 feat_call_title	ਆਵਾਜ਼ ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ
@@ -30,31 +30,31 @@ feat_id_title	ਯੰਤਰ ਦੀ ਆਪਣੀ ਪਛਾਣ
 feat_id_body	ਹਰ ਇੰਸਟਾਲ ਇੱਕ ਸਥਾਨਕ ਕ੍ਰਿਪਟੋਗ੍ਰਾਫਿਕ ਪਛਾਣ ਬਣਾਉਂਦਾ ਹੈ। QR ਜਾਂ ਲਿੰਕ ਨਾਲ ਸੱਦਾ — ਫ਼ੋਨ ਨੰਬਰ ਜਾਂ ਸਮਾਜਿਕ ਲੌਗਇਨ ਤੋਂ ਬਿਨਾਂ।
 cta_google_play	Google Play
 cta_linux_dl	Linux ਡਾਊਨਲੋਡ
-invite_eyebrow	Ghal Bol · ਸੱਦੇ
+invite_eyebrow	GhalBol · ਸੱਦੇ
 invite_band_title	ਇੱਕ ਵਾਰ ਸਕੈਨ। ਆਨਲਾਈਨ ਹੋਣ ਤੇ ਜੁੜੋ।
-invite_step1	Ghal Bol ਵਿੱਚ ਸੱਦੇ ਤੋਂ ਆਪਣਾ https://ghalbol.com/connect/… ਲਿੰਕ ਜਾਂ QR ਸਾਂਝਾ ਕਰੋ।
-invite_step2	ਉਹ ਇਸਨੂੰ Ghal Bol ਵਿੱਚ ਖੋਲ੍ਹਦੇ ਹਨ (ਜਾਂ ਪਹਿਲਾਂ Play / Linux ਤੋਂ ਇੰਸਟਾਲ ਕਰਦੇ ਹਨ)।
+invite_step1	GhalBol ਵਿੱਚ ਸੱਦੇ ਤੋਂ ਆਪਣਾ https://ghalbol.com/connect/… ਲਿੰਕ ਜਾਂ QR ਸਾਂਝਾ ਕਰੋ।
+invite_step2	ਉਹ ਇਸਨੂੰ GhalBol ਵਿੱਚ ਖੋਲ੍ਹਦੇ ਹਨ (ਜਾਂ ਪਹਿਲਾਂ Play / Linux ਤੋਂ ਇੰਸਟਾਲ ਕਰਦੇ ਹਨ)।
 invite_step3	ਜਦੋਂ ਦੋਵੇਂ ਪਹੁੰਚਯੋਗ ਹੋਣ, ਗੱਲਬਾਤ ਅਤੇ ਕਾਲਾਂ ਜੁੜਦੀਆਂ ਹਨ।
-plat_eyebrow	Ghal Bol · ਪਲੇਟਫਾਰਮ
+plat_eyebrow	GhalBol · ਪਲੇਟਫਾਰਮ
 plat_title	ਅੱਜ Android ਅਤੇ Linux
 plat_android	Android
-plat_android_body	Play ਤੋਂ Ghal Bol ਇੰਸਟਾਲ ਕਰੋ। ਪੜਤਾਲੇ App Links ਸੰਭਵ ਹੋਣ ਤੇ ਸੱਦੇ ਸਿੱਧੇ ਐਪ ਵਿੱਚ ਖੋਲ੍ਹਦੇ ਹਨ।
+plat_android_body	Play ਤੋਂ GhalBol ਇੰਸਟਾਲ ਕਰੋ। ਪੜਤਾਲੇ App Links ਸੰਭਵ ਹੋਣ ਤੇ ਸੱਦੇ ਸਿੱਧੇ ਐਪ ਵਿੱਚ ਖੋਲ੍ਹਦੇ ਹਨ।
 cta_open_play	Play ਸਟੋਰ ਖੋਲ੍ਹੋ
 plat_linux	Linux x86_64
 plat_linux_body	ਰਿਲੀਜ਼ ਆਰਕਾਈਵ ਖੋਲ੍ਹੋ, ਫਿਰ ./install.sh (ਹਰ ਵਰਤੋਂਕਾਰ) ਜਾਂ ਥਾਂ ਉੱਤੇ ਅਜ਼ਮਾਉਣ ਲਈ ./run.sh।
 names_eyebrow	ਨਾਮ
 names_title	ਟ੍ਰੇਡਮਾਰਕ, ਕੰਪਨੀ, ਬ੍ਰਾਂਡ
-names_body	Gotigin ਟ੍ਰੇਡਮਾਰਕ ਹੈ (ਜਿੱਥੇ ਤਕਨਾਲੋਜੀ ਖੋਜ ਨੂੰ ਮਿਲਦੀ ਹੈ)। GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ਕੰਪਨੀ ਹੈ। Ghal Bol ਸੰਚਾਰ ਉਤਪਾਦਾਂ ਦਾ ਬ੍ਰਾਂਡ ਹੈ; ਇਹ ਸਾਈਟ ghalbol.com ਹੈ। ਸੁਨੇਹਾਵਾਹਕ ਉਹ ਹੈ ਜੋ ਅੱਜ ਨਿਕਲਦਾ ਹੈ। ਪੈਕੇਜ ਨਾਮ ਅਤੇ ਡੋਮੇਨ ghalbol ਰਹਿੰਦੇ ਹਨ — ਇੱਕ ਸ਼ਬਦ। ਵੱਖਰਾ ਕੈਮਲ-ਕੇਸ ਬ੍ਰਾਂਡ ਨਹੀਂ।
+names_body	Gotigin ਟ੍ਰੇਡਮਾਰਕ ਹੈ (ਜਿੱਥੇ ਤਕਨਾਲੋਜੀ ਖੋਜ ਨੂੰ ਮਿਲਦੀ ਹੈ)। GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ਕੰਪਨੀ ਹੈ। GhalBol ਸੰਚਾਰ ਉਤਪਾਦਾਂ ਦਾ ਬ੍ਰਾਂਡ ਹੈ; ਇਹ ਸਾਈਟ ghalbol.com ਹੈ। ਸੁਨੇਹਾਵਾਹਕ ਉਹ ਹੈ ਜੋ ਅੱਜ ਨਿਕਲਦਾ ਹੈ। ਪੈਕੇਜ ਨਾਮ ਅਤੇ ਡੋਮੇਨ ghalbol ਰਹਿੰਦੇ ਹਨ — ਇੱਕ ਸ਼ਬਦ। ਵੱਖਰਾ ਕੈਮਲ-ਕੇਸ ਬ੍ਰਾਂਡ ਨਹੀਂ।
 linux_eyebrow	ਡੈਸਕਟਾਪ
-linux_title	Linux ਲਈ Ghal Bol
+linux_title	Linux ਲਈ GhalBol
 linux_lead	x86_64 ਉਤਪਾਦਨ ਬੰਡਲ। ਆਰਕਾਈਵ ਖੋਲ੍ਹੋ, ਫਿਰ ./install.sh ਚਲਾਓ (ਹਰ ਵਰਤੋਂਕਾਰ, ~/.local ਵਿੱਚ) ਜਾਂ ਥਾਂ ਉੱਤੇ ਅਜ਼ਮਾਉਣ ਲਈ ./run.sh।
 linux_download	Linux ਬੰਡਲ ਡਾਊਨਲੋਡ
 invite_kicker	ਸੱਦਾ
-invite_h1	Ghal Bol ਉੱਤੇ ਜੁੜੋ
+invite_h1	GhalBol ਉੱਤੇ ਜੁੜੋ
 invite_embedded_title	ਕਿਸੇ ਹੋਰ ਐਪ ਅੰਦਰ ਖੁੱਲ੍ਹਿਆ (ਜਿਵੇਂ WhatsApp)
-invite_embedded_body	ਇਹ ਅੰਦਰਲਾ ਬ੍ਰਾਊਜ਼ਰ Ghal Bol ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦਾ। ਮੀਨੂ ਦਬਾ ਕੇ ਇਹ ਸਫ਼ਾ Chrome ਵਿੱਚ ਖੋਲ੍ਹੋ, ਜਾਂ ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰਕੇ Ghal Bol → ਜੁੜੋ ਵਿੱਚ ਚਿਪਕਾਓ।
-invite_hint	ਹੇਠਾਂ Ghal Bol ਵਿੱਚ ਖੋਲ੍ਹੋ ਦਬਾਓ। ਕੁਝ ਨਾ ਹੋਵੇ ਤਾਂ ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰਕੇ Ghal Bol (ਜੁੜੋ) ਵਿੱਚ ਚਿਪਕਾਓ।
-invite_open	Ghal Bol ਵਿੱਚ ਖੋਲ੍ਹੋ
+invite_embedded_body	ਇਹ ਅੰਦਰਲਾ ਬ੍ਰਾਊਜ਼ਰ GhalBol ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦਾ। ਮੀਨੂ ਦਬਾ ਕੇ ਇਹ ਸਫ਼ਾ Chrome ਵਿੱਚ ਖੋਲ੍ਹੋ, ਜਾਂ ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰਕੇ GhalBol → ਜੁੜੋ ਵਿੱਚ ਚਿਪਕਾਓ।
+invite_hint	ਹੇਠਾਂ GhalBol ਵਿੱਚ ਖੋਲ੍ਹੋ ਦਬਾਓ। ਕੁਝ ਨਾ ਹੋਵੇ ਤਾਂ ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰਕੇ GhalBol (ਜੁੜੋ) ਵਿੱਚ ਚਿਪਕਾਓ।
+invite_open	GhalBol ਵਿੱਚ ਖੋਲ੍ਹੋ
 copy_web	ਵੈੱਬ ਲਿੰਕ ਕਾਪੀ ਕਰੋ
 copy_app	ਐਪ ਲਿੰਕ ਕਾਪੀ ਕਰੋ
 invite_install	ਐਪ ਇੰਸਟਾਲ ਕਰੋ
@@ -63,7 +63,7 @@ copy_done	{label} ਕਾਪੀ ਹੋ ਗਿਆ
 copy_prompt	ਇਹ {label} ਕਾਪੀ ਕਰੋ
 label_web	ਵੈੱਬ ਲਿੰਕ
 label_app	ਐਪ ਲਿੰਕ
-notfound_title	ਸਫ਼ਾ ਨਹੀਂ ਮਿਲਿਆ — Ghal Bol
+notfound_title	ਸਫ਼ਾ ਨਹੀਂ ਮਿਲਿਆ — GhalBol
 notfound_h1	ਸਫ਼ਾ ਨਹੀਂ ਮਿਲਿਆ
 notfound_body	ਇਸ ਪਤੇ ਉੱਤੇ ਕੁਝ ਨਹੀਂ। ਸੱਦਾ ਲਿੰਕ ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਦਾ ਹੈ: ghalbol.com/connect/… — ਵੇਖੋ ਕਿ ਉਹ ਪੂਰਾ ਕਾਪੀ ਹੋਇਆ ਹੈ।
 lang_search_placeholder	{n} ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਖੋਜੋ…

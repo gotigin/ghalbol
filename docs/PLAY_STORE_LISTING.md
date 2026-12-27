@@ -4,7 +4,7 @@ Use in [Google Play Console](https://play.google.com/console) for `com.ghalbol`.
 
 ## App name
 
-**Ghal Bol**
+**GhalBol**
 
 ## Short description (≤80 chars)
 
@@ -14,7 +14,7 @@ Private messages, voice and video calls, encrypted. No phone number needed.
 
 At most 4,000 characters. Play shows no bold; leave the stars out.
 
-Ghal Bol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
+GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
 
 **Private from the start**
 - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
@@ -31,7 +31,8 @@ Ghal Bol is a private messenger for two people: messages, voice notes, files, an
 - Mute a chat, and answer from the notification
 - Links open with a tap, after showing you the full address
 - Voice notes at 1.5 or double speed, and a bar to go back to any place
-- Photos and files. Large files go straight to the other device and continue after a break
+- Photos, taken in the chat or picked, with a caption. Share from other apps, and forward to several people
+- Files. Large files go straight to the other device and continue after a break
 - "Show only this chat": hand somebody your phone without showing them your other chats
 
 **Easy to begin**
@@ -41,11 +42,11 @@ Ghal Bol is a private messenger for two people: messages, voice notes, files, an
 
 **Good to know**
 - One-to-one chats only, no groups
-- After restarting your phone, open Ghal Bol once and unlock it, so that messages and calls reach you
-- If a network blocks Ghal Bol, the app can use Tor when it is available
+- After restarting your phone, open GhalBol once and unlock it, so that messages and calls reach you
+- If a network blocks GhalBol, the app can use Tor when it is available
 - We can't reset your password, because we don't have it. Keep it safe
 
-Ghal Bol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Questions: support@gotigin.com or ghalbol.com.
+GhalBol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Questions: support@gotigin.com or ghalbol.com.
 
 ## Category
 
@@ -75,12 +76,13 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 
 At most 500 characters.
 
-Ghal Bol is new from the ground up:
+GhalBol is new from the ground up:
 - Clearer voice and video calls
 - Messages arrive while you use other apps
-- Replies, reactions, pinned messages, and changing a sent message
-- Large files, straight to the other device
-- Get your account back: a copy in your own Google backup or in a file
+- Replies, reactions, forwarding, search, and changing a sent message
+- Photos with captions, and large files straight to the other device
+- Dark look, and muting a chat
+- Get your account back from your own Google backup or a file
 - Hide your internet address
 - Show only one chat when you hand over your phone
 
@@ -96,14 +98,14 @@ Play Console asks for a declaration, with a short video, for each foreground ser
 
 | Type | Text |
 | --- | --- |
-| Remote messaging | Ghal Bol has no accounts and uses no push service, so messages and calls reach a person only over a connection that the app itself holds. The service starts when the person unlocks the app and ends when they log out. A notice shows that it is on. Without it, messages and calls would not arrive while another app is in front. |
+| Remote messaging | Messages and calls of GhalBol come over an encrypted connection that the app itself holds, because no server can read them. The service keeps it open from unlocking the app to logging out, and a notice shows that it is on. Google's push service only sends an empty signal when the phone has paused the app. It holds no message and no call, so the app must be running to get them. Without the service, messages and calls would come late or not at all while another app is in front. |
 | Microphone | During a voice or video call that the person started or answered, the microphone stays on when they switch to another app. It ends with the call. |
 
 Video for the first: unlock the app, show the notice, switch to another app, and let a message and a call arrive. For the second: answer a call, switch to another app and keep talking.
 
 Both declarations also ask what happens when Android delays or stops the service. Messaging: "Messages and calls don't reach the person until they open the app again." Microphone: "The other person no longer hears them."
 
-Play's own example for "Remote messaging" is passing texts between a person's devices, so a reviewer may ask why Ghal Bol uses it. If it is refused, the way out is the type `specialUse` with the same text, which needs a new upload.
+Play's own example for "Remote messaging" is passing texts between a person's devices, so a reviewer may ask why GhalBol uses it. If it is refused, the way out is the type `specialUse` with the same text, which needs a new upload.
 
 **Battery** (no declaration): the app does not have `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`. It only opens the phone's own battery page, which Play allows for every app. Do not add the permission without reading Play's rules for it.
 

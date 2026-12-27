@@ -54,7 +54,7 @@ key	Yave ñemi
 key_body	Ehai app ñe'ẽñemi guýpe, upéi ehechauka yave. Ejapo kóva peteĩ tenda ñemíme añónte.
 password	Moambue ñe'ẽñemi
 password_body	Ehai app ñe'ẽñemi ko'ag̃agua, upéi ñe'ẽñemi pyahu mokõi jey. Ñongatujey ymaguare oipuru gueteri ñe'ẽñemi tuja, upévare emondo okápe ñongatujey pyahu upe rire.
-about	Ghal Bol rehegua
+about	GhalBol rehegua
 about_body	Marandu ñemigua ñepyrũha guive opaha peve. Mba'e'oka ñavõ ongatu iñomongeta rembiasakue.
 no_status	Ndaipóri tekotee
 back	Tapykue
@@ -180,16 +180,16 @@ changing_password	Omoambuehína ñe'ẽñemi…
 notify_new_message	Marandu pyahu
 notify_voice_message	Ñe'ẽ marandu
 notify_file	Marandurenda
-notify_open_app	Mbojuruja Ghal Bol
+notify_open_app	Mbojuruja GhalBol
 notify_incoming_call	Ñehenói oúva
 notify_calling	{name} nehenóihína
-notify_calling_tap_desktop	{name} nehenóihína — eikutu rembohovái hag̃ua Ghal Bol-pe
+notify_calling_tap_desktop	{name} nehenóihína — eikutu rembohovái hag̃ua GhalBol-pe
 notify_unlock_to_receive	Ehai ne ñe'ẽñemi rehupyty hag̃ua marandu
-notify_boot_title	Ghal Bol oñembogue — ndaikatúi rehupyty marandu ni ñehenói
-notify_boot_body	Ne pumbyry oñepyrũ jey, upévare Ghal Bol opyta. Eikutu ko'ápe rembojuruja ha reipe'a hag̃ua. Rejapo peve, marandu ha ñehenói pyahu ndoumo'ãi nendive.
-notify_update_title	Ghal Bol oñembopyahu — embojuruja rehupyty jey hag̃ua marandu
-notify_update_body	Ñembopyahu omboty Ghal Bol. Eikutu ko'ápe rembojuruja ha reipe'a hag̃ua. Rejapo peve, marandu ha ñehenói pyahu ndoumo'ãi nendive.
-biometric_prompt_title	Pe'a Ghal Bol
+notify_boot_title	GhalBol oñembogue — ndaikatúi rehupyty marandu ni ñehenói
+notify_boot_body	Ne pumbyry oñepyrũ jey, upévare GhalBol opyta. Eikutu ko'ápe rembojuruja ha reipe'a hag̃ua. Rejapo peve, marandu ha ñehenói pyahu ndoumo'ãi nendive.
+notify_update_title	GhalBol oñembopyahu — embojuruja rehupyty jey hag̃ua marandu
+notify_update_body	Ñembopyahu omboty GhalBol. Eikutu ko'ápe rembojuruja ha reipe'a hag̃ua. Rejapo peve, marandu ha ñehenói pyahu ndoumo'ãi nendive.
+biometric_prompt_title	Pe'a GhalBol
 biometric_prompt_subtitle	Moneĩ biometría rupive
 biometric_use_password	Eipuru ñe'ẽñemi
 
@@ -204,7 +204,7 @@ err_picture	Ndaikatúi oñemoñe'ẽ ta'ãnga.
 err_invite	Ndaikatúi oñemoñe'ẽ ko invitasiõ.
 err_identity	Ndaikatúi ojepe'a térã oñeñongatu ne ñeikuaaukaha.
 err_security	Peteĩ jehechajey tekorosã rehegua ndoikoporãi.
-err_network	Ndaikatúi ojehupyty Ghal Bol ñanduti.
+err_network	Ndaikatúi ojehupyty GhalBol ñanduti.
 err_message	Ndaikatúi ojejapo marandu ndive.
 err_storage	Ndaikatúi oñemoñe'ẽ térã ojehai mba'ekuaarã ko mba'e'okápe.
 err_other	Oĩ mba'e ndoikoporãiva.
@@ -221,7 +221,7 @@ msg_key_other_identity	Ko yave ñemi ambue ñeikuaaukaha mba'e.
 msg_biometric_not_available	Jepe'a biometría rupive ndaipóri.
 msg_biometric_enabled	Jepe'a biometría rupive oñemyandýma. Ikatu reipe'a ñeikuaaukaha mba'erechaukahágui.
 msg_identity_deleted	Ñeikuaaukaha oñemboguéma ko mba'e'okágui
-msg_not_a_copy	Upe marandurenda ndaha'éi Ghal Bol mba'ete.
+msg_not_a_copy	Upe marandurenda ndaha'éi GhalBol mba'ete.
 msg_reveal_key_warning	Oimeraẽ oguerekóva ko yave ikatu oisãmbyhy ko ñeikuaaukaha.
 msg_password_changed	Ñe'ẽñemi oñemoambuéma. Emondo okápe ñongatujey pyahu. Ñongatujey ymaguare oipuru gueteri ñe'ẽñemi tuja.
 msg_enter_current_and_new	Ehai ñe'ẽñemi ko'ag̃agua ha peteĩ ñe'ẽñemi pyahu.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Yave jeikuaapy ndoikói.
 msg_invalid_peer	Kontakto ndoikói.
 msg_invalid_recipient	Ohupytyva'erã ndoikói.
 msg_peer_is_self	Ndaikatúi reipuru ne ñeikuaaukaha voi kontaktoramo.
-msg_not_an_invite	Kóva ndaha'éi peteĩ Ghal Bol invitasiõ.
+msg_not_an_invite	Kóva ndaha'éi peteĩ GhalBol invitasiõ.
 msg_invite_too_long	Invitasiõ juajuha ipukuetereíma.
 msg_not_unlocked	App ndojepe'ái.
 msg_identity_not_unlocked	Ñeikuaaukaha ndojepe'ái.
@@ -326,10 +326,10 @@ msg_delivery_connected	Ojoajúva: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Vore: {used} / {total} ({percent}%)
 msg_delivery_stored	Marandu ñongatupyre: {count}
-msg_alternate_path	Oipuruhína ambue tape oñeg̃uahẽ hag̃ua Ghal Bol-pe.
+msg_alternate_path	Oipuruhína ambue tape oñeg̃uahẽ hag̃ua GhalBol-pe.
 msg_no_network	Ndaipóri ñanduti — marandu oha'arõ mba'e'oka ojoaju peve.
 msg_network_blocked_locally	Ko ñanduti ojekóicha ko'ápe (Wi‑Fi jeike térã DNS). Marandu oha'arõ.
-msg_hosts_blocked	Ghal Bol mohendaha ojekóicha ko ñandutípe. Oñeha'ãhína ambue tape Tor oĩramo.
+msg_hosts_blocked	GhalBol mohendaha ojekóicha ko ñandutípe. Oñeha'ãhína ambue tape Tor oĩramo.
 msg_delivery_offline	Ñemondo ndojoajúi — marandu oha'arõ; ambue tapicha ohupytýta marandu ryru oĩ jave.
 msg_delivery_offline_error	Ñemondo ndojoajúi — marandu oha'arõ. {error}
 msg_queued_until_online	Oha'arõ ojoaju peve
@@ -365,7 +365,7 @@ copy	Embohasa
 edit	Moambue
 edited	Oñemoambuéma
 not_signed	Ndoguerekói firma
-not_signed_why	Ko marandu ndoguerekói firma, upévare avave ndaikatumo'ãi ohechauka upe rire máva ohai. Jepiveguáicha he'ise oñemondo hague Ghal Bol ymavéva guive.
+not_signed_why	Ko marandu ndoguerekói firma, upévare avave ndaikatumo'ãi ohechauka upe rire máva ohai. Jepiveguáicha he'ise oñemondo hague GhalBol ymavéva guive.
 pin	Emopyta yvate
 unpin	Eipe'a yvategui
 delete_for_me	Embogue chéve g̃uarã
@@ -383,7 +383,7 @@ help	Pytyvõ
 licences	Código abierto ñemoneĩ
 report	Momarandu
 report_body	Ehai {email}-pe mba'épa oiko. Ikatu avei rejoko ko tapicha.
-problem_nav	Ghal Bol oguereko peteĩ apañuãi — emondo marandu
+problem_nav	GhalBol oguereko peteĩ apañuãi — emondo marandu
 problem_body	Ko marandu he'i moõpa ojavy pe app. Ndoguerekói marandu, téra ni yave.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Erekojey hag̃ua ne mba'ete
 copy_title	Reperde ramo ko mba'e'oka térã reipe'a ramo app
 copy_intro	Ne mba'ete ha ne kontaktokuéra oĩ ko'ápe añoite. Ndaipóri ambue oguerekóva, ore jepe ndoroguerekói. Eñongatu peteĩ kópia, ikatu hag̃uáicha erekojey.
 copy_google	Kópia ne Google ñongatujeýpe
-copy_google_body	Ou jey ijehegui remohenda jeývo Ghal Bol.
+copy_google_body	Ou jey ijehegui remohenda jeývo GhalBol.
 copy_need	Mba'épa reikotevẽ
-copy_google_need	Ne ñe'ẽñemi Ghal Bol pegua, peteĩ Google mba'ete ha mba'erechaha jokoha ko pumbyrýpe.
+copy_google_need	Ne ñe'ẽñemi GhalBol pegua, peteĩ Google mba'ete ha mba'erechaha jokoha ko pumbyrýpe.
 copy_who	Mávapa ikatu ohupyty
-copy_google_who	Google oñongatu kópia ha katu ndaikatúi oipe'a. Google ikatu ohecha reipuruha Ghal Bol.
+copy_google_who	Google oñongatu kópia ha katu ndaikatúi oipe'a. Google ikatu ohecha reipuruha GhalBol.
 copy_know	Iporã jaikuaa
 copy_google_know	Pumbyry ojapo kópia ijehegui, hetavéramo mbovymi aravo javeve.
 copy_file	Marandurenda reñongatúva nde
 copy_file_body	Eñongatu moõpa reipotáhape, techapyrã peteĩ mohendahápe térã USB-pe.
-copy_file_need	Upe marandurenda ha ne ñe'ẽñemi Ghal Bol pegua. Omba'apo avei ambue pumbyrýpe térã mohendahápe.
+copy_file_need	Upe marandurenda ha ne ñe'ẽñemi GhalBol pegua. Omba'apo avei ambue pumbyrýpe térã mohendahápe.
 copy_file_who	Oguerekóva añoite marandurenda ha ne ñe'ẽñemi.
 copy_file_know	Umi remoĩva upe rire ndaipóri ipype. Eñongatu sapy'ánte marandurenda pyahu.
 copy_messages	Emoinge ne marandukuéra
@@ -421,7 +421,7 @@ copy_save_file	Eñongatu marandurenda pyahu
 copy_settings_note	Káda kópia ojepe'a ñe'ẽñemi reguereko vaekuépe añoite ojejapo jave.
 copy_explain	Emoñe'ẽ mba'épa ojapo peteĩteĩ
 copy_welcome	Eg̃uahẽporãite jey
-copy_found	Rotopa ne mba'ete ne Google ñongatujeýpe. Ehai ne ñe'ẽñemi Ghal Bol pegua reipe'a hag̃ua.
+copy_found	Rotopa ne mba'ete ne Google ñongatujeýpe. Ehai ne ñe'ẽñemi GhalBol pegua reipe'a hag̃ua.
 copy_file_found	Kóva ne mba'ete marandurenda. Ehai ñe'ẽñemi reguereko vaekue reñongatu jave.
 copy_open	Eipe'a che mba'ete
 copy_use_file	Eipuru che mba'ete marandurenda
@@ -436,7 +436,7 @@ old_send_body	Ko tapicha ojerure opa marandu ko ñomongeta pegua. Ehecha raẽ a
 old_sent	Marandu tuja oñemondóma
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol oikóhina — ikatu rehupyty marandu ha ñehenói
+notify_on	GhalBol oikóhina — ikatu rehupyty marandu ha ñehenói
 
 # ——— First start ———
 first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemohenda térã oñembopyahu rire añoite.
@@ -453,9 +453,9 @@ only_chat_line	Ko ñomongeta añoite ojepe'a. Opa ambuépe g̃uarã oñeikotev�
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Marandu ha ñehenói mba'erechaha ogue jave
-background_limited	Oñongatu hag̃ua batería, ne pumbyry ikatu omombyta Ghal Bol mba'erechaha ogue jave. Upéicharõ marandu oguahẽ tarde, ha ikatu nderehejaséi ñehenói ohasa.\n\nPe kuatiarogue oúvape, eheja Ghal Bol toiporu batería mba'eve jokoha'ỹre.
-background_maker	Ne pumbyry gueteri omombyta Ghal Bol mba'erechaha ogue jave. Heta pumbyry oguereko mokõiha ñemboheko upevarã.\n\nEheka Ghal Bol pe kuatiarogue oúvape ha eheja toñepyrũ ijehegui ha tomba'apo tapykuépe.
-background_free	Ne pumbyry oheja Ghal Bol omba'apo mba'erechaha ogue jave. Marandu ha ñehenói ikatu oguahẽ ndéve.
+background_limited	Oñongatu hag̃ua batería, ne pumbyry ikatu omombyta GhalBol mba'erechaha ogue jave. Upéicharõ marandu oguahẽ tarde, ha ikatu nderehejaséi ñehenói ohasa.\n\nPe kuatiarogue oúvape, eheja GhalBol toiporu batería mba'eve jokoha'ỹre.
+background_maker	Ne pumbyry gueteri omombyta GhalBol mba'erechaha ogue jave. Heta pumbyry oguereko mokõiha ñemboheko upevarã.\n\nEheka GhalBol pe kuatiarogue oúvape ha eheja toñepyrũ ijehegui ha tomba'apo tapykuépe.
+background_free	Ne pumbyry oheja GhalBol omba'apo mba'erechaha ogue jave. Marandu ha ñehenói ikatu oguahẽ ndéve.
 background_open	Eipe'a pumbyry ñemboheko
 allow_title	Ne pumbyry ndohejái ko'ã mba'e
 allow_notices	Marandu'i

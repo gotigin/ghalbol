@@ -54,7 +54,7 @@ key	Privaat sleutel
 key_body	Voer hieronder jou toepassingswagwoord in en wys dan die sleutel. Doen dit net op ’n privaat plek.
 password	Verander wagwoord
 password_body	Tik jou huidige toepassingswagwoord, dan die nuwe wagwoord twee keer. Ouer rugsteune gebruik steeds die ou wagwoord, so voer hierna ’n nuwe rugsteun uit.
-about	Oor Ghal Bol
+about	Oor GhalBol
 about_body	End-tot-end-geënkripteerde boodskapper. Elke toestel hou sy eie geskiedenis.
 no_status	Geen status gestel nie
 back	Terug
@@ -180,16 +180,16 @@ changing_password	Verander wagwoord…
 notify_new_message	Nuwe boodskap
 notify_voice_message	Stemboodskap
 notify_file	Lêer
-notify_open_app	Maak Ghal Bol oop
+notify_open_app	Maak GhalBol oop
 notify_incoming_call	Inkomende oproep
 notify_calling	{name} bel
-notify_calling_tap_desktop	{name} bel — tik om in Ghal Bol te antwoord
+notify_calling_tap_desktop	{name} bel — tik om in GhalBol te antwoord
 notify_unlock_to_receive	Voer jou wagwoord in om boodskappe te ontvang
-notify_boot_title	Ghal Bol is af — jy kan nie boodskappe of oproepe ontvang nie
-notify_boot_body	Jou foon het herbegin, so Ghal Bol het gestop. Tik hier om dit oop te maak en te ontsluit. Totdat jy dit doen, sal nuwe boodskappe en oproepe jou nie bereik nie.
-notify_update_title	Ghal Bol is opgedateer — maak dit oop om boodskappe te bly kry
-notify_update_body	Die opdatering het Ghal Bol gesluit. Tik hier om dit oop te maak en te ontsluit. Totdat jy dit doen, sal nuwe boodskappe en oproepe jou nie bereik nie.
-biometric_prompt_title	Ontsluit Ghal Bol
+notify_boot_title	GhalBol is af — jy kan nie boodskappe of oproepe ontvang nie
+notify_boot_body	Jou foon het herbegin, so GhalBol het gestop. Tik hier om dit oop te maak en te ontsluit. Totdat jy dit doen, sal nuwe boodskappe en oproepe jou nie bereik nie.
+notify_update_title	GhalBol is opgedateer — maak dit oop om boodskappe te bly kry
+notify_update_body	Die opdatering het GhalBol gesluit. Tik hier om dit oop te maak en te ontsluit. Totdat jy dit doen, sal nuwe boodskappe en oproepe jou nie bereik nie.
+biometric_prompt_title	Ontsluit GhalBol
 biometric_prompt_subtitle	Bevestig met biometrie
 biometric_use_password	Gebruik wagwoord
 
@@ -204,7 +204,7 @@ err_picture	Die prent kon nie gelees word nie.
 err_invite	Hierdie uitnodiging kon nie gelees word nie.
 err_identity	Jou identiteit kon nie oopgemaak of gestoor word nie.
 err_security	’n Sekuriteitstoets het misluk.
-err_network	Kon nie die Ghal Bol-netwerk bereik nie.
+err_network	Kon nie die GhalBol-netwerk bereik nie.
 err_message	Die boodskap kon nie verwerk word nie.
 err_storage	Kon nie data op hierdie toestel lees of skryf nie.
 err_other	Iets het verkeerd geloop.
@@ -221,7 +221,7 @@ msg_key_other_identity	Hierdie privaat sleutel behoort aan ’n ander identiteit
 msg_biometric_not_available	Biometriese ontsluiting is nie beskikbaar nie.
 msg_biometric_enabled	Biometriese ontsluiting is aangeskakel. Jy kan vanaf die identiteitskerm ontsluit.
 msg_identity_deleted	Identiteit van hierdie toestel geskrap
-msg_not_a_copy	Daardie lêer is nie 'n Ghal Bol-rekening nie.
+msg_not_a_copy	Daardie lêer is nie 'n GhalBol-rekening nie.
 msg_reveal_key_warning	Enigiemand met hierdie sleutel kan hierdie identiteit beheer.
 msg_password_changed	Wagwoord verander. Voer ’n nuwe rugsteun uit. Ouer rugsteune gebruik steeds die ou wagwoord.
 msg_enter_current_and_new	Voer die huidige wagwoord en ’n nuwe wagwoord in.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Die publieke sleutel is ongeldig.
 msg_invalid_peer	Ongeldige kontak.
 msg_invalid_recipient	Ongeldige ontvanger.
 msg_peer_is_self	Jy kan nie jouself as kontak gebruik nie.
-msg_not_an_invite	Dit is nie ’n Ghal Bol-uitnodiging nie.
+msg_not_an_invite	Dit is nie ’n GhalBol-uitnodiging nie.
 msg_invite_too_long	Die uitnodigingskakel is te lank.
 msg_not_unlocked	Die toepassing is nie ontsluit nie.
 msg_identity_not_unlocked	Jou identiteit is nie ontsluit nie.
@@ -326,10 +326,10 @@ msg_delivery_connected	Gekoppel: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
 msg_delivery_stored	Gestoorde boodskappe: {count}
-msg_alternate_path	Gebruik ’n alternatiewe roete om Ghal Bol te bereik.
+msg_alternate_path	Gebruik ’n alternatiewe roete om GhalBol te bereik.
 msg_no_network	Geen netwerk nie — boodskappe bly in die tou totdat die toestel aanlyn is.
 msg_network_blocked_locally	Hierdie netwerk lyk plaaslik geblokkeer (Wi‑Fi-aanmelding of DNS). Boodskappe bly in die tou.
-msg_hosts_blocked	Ghal Bol-bedieners lyk geblokkeer op hierdie netwerk. Probeer ’n alternatiewe roete as Tor beskikbaar is.
+msg_hosts_blocked	GhalBol-bedieners lyk geblokkeer op hierdie netwerk. Probeer ’n alternatiewe roete as Tor beskikbaar is.
 msg_delivery_offline	Aflewering vanlyn — boodskap in tou; die ander persoon kry dit wanneer die posbus bereikbaar is.
 msg_delivery_offline_error	Aflewering vanlyn — boodskap in tou. {error}
 msg_queued_until_online	In tou totdat jy aanlyn is
@@ -365,7 +365,7 @@ copy	Kopieer
 edit	Wysig
 edited	Gewysig
 not_signed	Nie onderteken nie
-not_signed_why	Hierdie boodskap het geen handtekening nie, dus kan niemand later bewys wie dit geskryf het nie. Gewoonlik beteken dit dat dit van 'n ouer weergawe van Ghal Bol gestuur is.
+not_signed_why	Hierdie boodskap het geen handtekening nie, dus kan niemand later bewys wie dit geskryf het nie. Gewoonlik beteken dit dat dit van 'n ouer weergawe van GhalBol gestuur is.
 pin	Speld vas
 unpin	Maak los
 delete_for_me	Skrap vir my
@@ -383,7 +383,7 @@ help	Hulp
 licences	Oopbronlisensies
 report	Rapporteer
 report_body	Skryf aan {email} wat gebeur het. Jy kan hierdie persoon ook blokkeer.
-problem_nav	Ghal Bol het 'n probleem gehad — stuur 'n verslag
+problem_nav	GhalBol het 'n probleem gehad — stuur 'n verslag
 problem_body	Die verslag sê waar die app misluk het. Dit bevat geen boodskappe, name of sleutels nie.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Kry jou rekening terug
 copy_title	As jy hierdie toestel verloor of die app verwyder
 copy_intro	Jou rekening en kontakte bestaan net hier. Niemand anders het dit nie, ook nie ons nie. Hou 'n kopie sodat jy dit kan terugkry.
 copy_google	Kopie in jou Google-rugsteun
-copy_google_body	Kom vanself terug wanneer jy Ghal Bol weer installeer.
+copy_google_body	Kom vanself terug wanneer jy GhalBol weer installeer.
 copy_need	Wat jy nodig het
-copy_google_need	Jou Ghal Bol-wagwoord, 'n Google-rekening en 'n skermslot op hierdie foon.
+copy_google_need	Jou GhalBol-wagwoord, 'n Google-rekening en 'n skermslot op hierdie foon.
 copy_who	Wie daarby kan uitkom
-copy_google_who	Google bewaar die kopie, maar kan dit nie oopmaak nie. Google kan sien dat jy Ghal Bol gebruik.
+copy_google_who	Google bewaar die kopie, maar kan dit nie oopmaak nie. Google kan sien dat jy GhalBol gebruik.
 copy_know	Goed om te weet
 copy_google_know	Die foon maak die kopie vanself, hoogstens elke paar uur.
 copy_file	'n Lêer wat jy hou
 copy_file_body	Jy stoor dit waar jy wil, byvoorbeeld op 'n rekenaar of 'n USB-stokkie.
-copy_file_need	Die lêer en jou Ghal Bol-wagwoord. Dit werk ook op 'n ander foon of 'n rekenaar.
+copy_file_need	Die lêer en jou GhalBol-wagwoord. Dit werk ook op 'n ander foon of 'n rekenaar.
 copy_file_who	Net iemand wat die lêer én jou wagwoord het.
 copy_file_know	Mense wat jy later byvoeg, is nie daarin nie. Stoor nou en dan 'n nuwe lêer.
 copy_messages	Sluit jou boodskappe in
@@ -421,7 +421,7 @@ copy_save_file	Stoor 'n nuwe lêer
 copy_settings_note	Elke kopie maak net oop met die wagwoord wat jy gehad het toe dit gemaak is.
 copy_explain	Lees wat elkeen doen
 copy_welcome	Welkom terug
-copy_found	Ons het jou rekening in jou Google-rugsteun gevind. Voer jou Ghal Bol-wagwoord in om dit oop te maak.
+copy_found	Ons het jou rekening in jou Google-rugsteun gevind. Voer jou GhalBol-wagwoord in om dit oop te maak.
 copy_file_found	Dit is jou rekeninglêer. Voer die wagwoord in wat jy gehad het toe jy dit gestoor het.
 copy_open	Maak my rekening oop
 copy_use_file	Gebruik my rekeninglêer
@@ -436,7 +436,7 @@ old_send_body	Hierdie persoon vra al die boodskappe van hierdie klets. Maak eers
 old_sent	Ou boodskappe gestuur
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol is aan — jy kan boodskappe en oproepe ontvang
+notify_on	GhalBol is aan — jy kan boodskappe en oproepe ontvang
 
 # ——— First start ———
 first_start_note	Die app word gereed gemaak. Dit is net nodig ná installering of 'n opdatering.
@@ -453,9 +453,9 @@ only_chat_line	Net hierdie klets is oop. Alles anders vereis jou wagwoord.
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Boodskappe en oproepe met die skerm af
-background_limited	Om battery te spaar, kan jou foon Ghal Bol stop terwyl die skerm af is. Dan kom boodskappe laat, en jy kan 'n oproep mis.\n\nLaat Ghal Bol op die volgende bladsy toe om die battery sonder beperkings te gebruik.
-background_maker	Jou foon stop Ghal Bol steeds terwyl die skerm af is. Baie fone het 'n tweede instelling hiervoor.\n\nSoek Ghal Bol op die volgende bladsy en laat dit toe om self te begin en in die agtergrond te loop.
-background_free	Jou foon laat Ghal Bol loop terwyl die skerm af is. Boodskappe en oproepe kan jou bereik.
+background_limited	Om battery te spaar, kan jou foon GhalBol stop terwyl die skerm af is. Dan kom boodskappe laat, en jy kan 'n oproep mis.\n\nLaat GhalBol op die volgende bladsy toe om die battery sonder beperkings te gebruik.
+background_maker	Jou foon stop GhalBol steeds terwyl die skerm af is. Baie fone het 'n tweede instelling hiervoor.\n\nSoek GhalBol op die volgende bladsy en laat dit toe om self te begin en in die agtergrond te loop.
+background_free	Jou foon laat GhalBol loop terwyl die skerm af is. Boodskappe en oproepe kan jou bereik.
 background_open	Maak die foon se instellings oop
 allow_title	Jou foon laat dit nie toe nie
 allow_notices	Kennisgewings

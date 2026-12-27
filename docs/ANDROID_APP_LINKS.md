@@ -13,7 +13,7 @@ After unlock, the hub runs the same join flow as paste/scan.
 
 ## 2. Host verification (required for HTTPS without browser)
 
-For links tapped in Chrome to **open Ghal Bol directly** (not only “Open with…”), publish Digital Asset Links on the website:
+For links tapped in Chrome to **open GhalBol directly** (not only “Open with…”), publish Digital Asset Links on the website:
 
 **URL:** `https://ghalbol.com/.well-known/assetlinks.json`
 
@@ -69,13 +69,13 @@ If verification fails, Android keeps opening the browser until `assetlinks.json`
 
 **Web invite page (research-backed):**
 
-| Where the link opens | Open in Ghal Bol | Reliable fallback |
+| Where the link opens | Open in GhalBol | Reliable fallback |
 |----------------------|------------------|-------------------|
-| **Chrome / Samsung Internet** (address bar browser) | `ghalbol://` link works when Play app installed | Copy app link → paste in Ghal Bol |
+| **Chrome / Samsung Internet** (address bar browser) | `ghalbol://` link works when Play app installed | Copy app link → paste in GhalBol |
 | **WhatsApp / Instagram / in-app WebView** | **Does not work** — WebView cannot launch `ghalbol://` or `intent://` (toast: “App not installed…”) | ⋮ → **Open in Chrome**, or copy app link → paste in app |
 
-This is **not** “friend didn’t install Ghal Bol.” Same APK from Play; different **browser shell**. See `sites/ghalbol/static/index.html` and the banner on the invite page when UA is embedded.
+This is **not** “friend didn’t install GhalBol.” Same APK from Play; different **browser shell**. See `sites/ghalbol/static/index.html` and the banner on the invite page when UA is embedded.
 
 **Verified HTTPS App Links:** If `pm get-app-links com.ghalbol` shows `ghalbol.com: verified`, tapping `https://ghalbol.com/connect/…` in **Chrome** should open the app directly (no web page). If the web page appears, the link was opened in an in-app browser or App Links are not verified on that device.
 
-**Dev builds:** `cargo ghalbol-android-dev` (`scripts/build_android_app.sh` without `--release`) installs package **`com.ghalbol.debug`**, label "Ghal Bol Dev" — it passes `--package-name=com.ghalbol.debug --app-label="Ghal Bol Dev"` to cargo-makepad, so a dev APK never replaces the production `com.ghalbol` app. It talks only to the local dev stack (`scripts/dev-servers.sh up`, see [env/README.md](../env/README.md)). Play App Links target `com.ghalbol`; test invites in dev with `ghalbol://connect/…` links. The dev APK still carries the `https://ghalbol.com/connect` `autoVerify` filter: cargo-makepad reads one manifest template (`apps/ghalbol/resources/android/AndroidManifest.xml.template`) for both profiles, and without a `com.ghalbol.debug` entry in `assetlinks.json` that filter is not verified, so Android leaves those links to the browser / production app.
+**Dev builds:** `cargo ghalbol-android-dev` (`scripts/build_android_app.sh` without `--release`) installs package **`com.ghalbol.debug`**, label "GhalBol Dev" — it passes `--package-name=com.ghalbol.debug --app-label="GhalBol Dev"` to cargo-makepad, so a dev APK never replaces the production `com.ghalbol` app. It talks only to the local dev stack (`scripts/dev-servers.sh up`, see [env/README.md](../env/README.md)). Play App Links target `com.ghalbol`; test invites in dev with `ghalbol://connect/…` links. The dev APK still carries the `https://ghalbol.com/connect` `autoVerify` filter: cargo-makepad reads one manifest template (`apps/ghalbol/resources/android/AndroidManifest.xml.template`) for both profiles, and without a `com.ghalbol.debug` entry in `assetlinks.json` that filter is not verified, so Android leaves those links to the browser / production app.

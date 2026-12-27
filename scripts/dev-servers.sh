@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local Ghal Bol messenger servers for DEVELOPMENT builds. Dev = local, release = production:
+# Local GhalBol messenger servers for DEVELOPMENT builds. Dev = local, release = production:
 # apps/ghalbol/env/development.env points at these servers, production.env at *.ghalbol.com.
 #
 #   scripts/dev-servers.sh up       build, then start ghalbol_coord on :18865 and

@@ -21,7 +21,7 @@ good="$tmpdir/good.env"
 cat >"$good" <<'EOF'
 GHALBOL_ENV=production
 GHALBOL_APP_ID=com.ghalbol
-GHALBOL_APP_LABEL=Ghal Bol
+GHALBOL_APP_LABEL=GhalBol
 INSTALL_SLUG=ghalbol
 BIN_NAME=ghalbol-app
 ENTRY_ID=com.ghalbol
@@ -35,7 +35,7 @@ if desktop_load_manifest "$bad_id" 2>/dev/null; then
 fi
 
 bad_label="$tmpdir/bad-label.env"
-sed 's/Ghal Bol/Ghal\/Bol/' "$good" >"$bad_label"
+sed 's/GhalBol/Ghal\/Bol/' "$good" >"$bad_label"
 if desktop_load_manifest "$bad_label" 2>/dev/null; then
   fail "expected path-like LABEL to be rejected"
 fi

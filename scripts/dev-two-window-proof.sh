@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Two-window proof for DEVELOPMENT builds: two Ghal Bol desktop apps (apps/ghalbol built with
+# Two-window proof for DEVELOPMENT builds: two GhalBol desktop apps (apps/ghalbol built with
 # GHALBOL_ENV=development, which bakes coord http://127.0.0.1:18865 and delivery
 # ws://127.0.0.1:18870) exchange a text message through the LOCAL dev delivery server only —
 # and with --call, then hold a voice or video call with each other through the local servers.
@@ -82,7 +82,7 @@
 # other side's tone; video: that, and each window showing a picture that is not blank and
 # changes).
 #
-# Safety — this machine may hold Ghal Bol's retired home mailbox:
+# Safety — this machine may hold GhalBol's retired home mailbox:
 # - its units ghalbol-delivery / ghalbol-delivery-tunnel (127.0.0.1:8770), production data (~/.local/share/com.ghalbol.{coord,delivery}, com.ghal_bol.*) and nginx are never
 #   touched; the script only reads `systemctl --user show` and `journalctl --user` for them;
 # - dev servers only through scripts/dev-servers.sh (coord :18865, delivery :18870, .dev/);
@@ -434,7 +434,7 @@ outer_main() {
   : >"$OUT/driver.log"
   need_tools
   RUN_START="$(date '+%Y-%m-%d %H:%M:%S')"
-  log "Ghal Bol two-window proof $RUN_ID${CALL:+ with a $CALL call} — evidence in $OUT"
+  log "GhalBol two-window proof $RUN_ID${CALL:+ with a $CALL call} — evidence in $OUT"
   prod_snapshot before
   log "production units before: $(grep -v '^#' "$OUT/prod/units-before.txt" | paste -sd' ' -)"
 
@@ -579,7 +579,7 @@ outer_main() {
     *) net_line="- (not analysed: the run stopped early)" ;;
   esac
   {
-    echo "Ghal Bol two-window proof $RUN_ID ($(date -Is))"
+    echo "GhalBol two-window proof $RUN_ID ($(date -Is))"
     echo "mode:                       $mode ($why)"
     echo "dev servers:                $servers_line"
     echo "apps' env local only:       $env_line"

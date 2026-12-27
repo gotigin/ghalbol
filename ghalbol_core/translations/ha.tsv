@@ -54,7 +54,7 @@ key	Maɓallin sirri
 key_body	Shigar da kalmar wucewar manhaja a ƙasa, sannan ka nuna maɓallin. Ka yi haka a wuri na sirri kawai.
 password	Canza kalmar wucewa
 password_body	Rubuta kalmar wucewar manhaja ta yanzu, sannan sabuwar sau biyu. Tsofaffin madadi suna amfani da tsohuwar kalmar wucewa, don haka ka fitar da sabon madadi bayan wannan.
-about	Game da Ghal Bol
+about	Game da GhalBol
 about_body	Manhajar saƙonni da aka ɓoye daga farko zuwa ƙarshe. Kowace na'ura tana ajiye tarihin hirarta.
 no_status	Ba a saita matsayi ba
 back	Baya
@@ -180,16 +180,16 @@ changing_password	Ana canza kalmar wucewa…
 notify_new_message	Sabon saƙo
 notify_voice_message	Saƙon murya
 notify_file	Fayil
-notify_open_app	Buɗe Ghal Bol
+notify_open_app	Buɗe GhalBol
 notify_incoming_call	Kira mai shigowa
 notify_calling	{name} yana kira
-notify_calling_tap_desktop	{name} yana kira — taɓa don amsawa a Ghal Bol
+notify_calling_tap_desktop	{name} yana kira — taɓa don amsawa a GhalBol
 notify_unlock_to_receive	Shigar da kalmar wucewarka don karɓar saƙonni
-notify_boot_title	Ghal Bol a kashe yake — ba za ka iya karɓar saƙonni ko kira ba
-notify_boot_body	Wayarka ta sake kunnawa, don haka Ghal Bol ta tsaya. Taɓa nan don buɗe ta. Har sai ka yi haka, sababbin saƙonni da kira ba za su iso gare ka ba.
-notify_update_title	An sabunta Ghal Bol — buɗe ta don ci gaba da karɓar saƙonni
-notify_update_body	Sabuntawar ta rufe Ghal Bol. Taɓa nan don buɗe ta. Har sai ka yi haka, sababbin saƙonni da kira ba za su iso gare ka ba.
-biometric_prompt_title	Buɗe Ghal Bol
+notify_boot_title	GhalBol a kashe yake — ba za ka iya karɓar saƙonni ko kira ba
+notify_boot_body	Wayarka ta sake kunnawa, don haka GhalBol ta tsaya. Taɓa nan don buɗe ta. Har sai ka yi haka, sababbin saƙonni da kira ba za su iso gare ka ba.
+notify_update_title	An sabunta GhalBol — buɗe ta don ci gaba da karɓar saƙonni
+notify_update_body	Sabuntawar ta rufe GhalBol. Taɓa nan don buɗe ta. Har sai ka yi haka, sababbin saƙonni da kira ba za su iso gare ka ba.
+biometric_prompt_title	Buɗe GhalBol
 biometric_prompt_subtitle	Tabbatar da yatsa ko fuska
 biometric_use_password	Yi amfani da kalmar wucewa
 
@@ -204,7 +204,7 @@ err_picture	Ba a iya karanta hoton ba.
 err_invite	Ba a iya karanta wannan gayyata ba.
 err_identity	Ba a iya buɗe ko ajiye shaidarka ba.
 err_security	Binciken tsaro ya kasa.
-err_network	Ba a iya isa ga hanyar sadarwar Ghal Bol ba.
+err_network	Ba a iya isa ga hanyar sadarwar GhalBol ba.
 err_message	Ba a iya sarrafa saƙon ba.
 err_storage	Ba a iya karantawa ko rubuta bayanai a wannan na'ura ba.
 err_other	Wani abu ya faru ba daidai ba.
@@ -221,7 +221,7 @@ msg_key_other_identity	Wannan maɓallin sirri na wata shaida ne daban.
 msg_biometric_not_available	Buɗewa da yatsa ko fuska ba ya samuwa.
 msg_biometric_enabled	An kunna buɗewa da yatsa ko fuska. Kana iya buɗewa daga allon shaida.
 msg_identity_deleted	An share shaida daga wannan na'ura
-msg_not_a_copy	Wannan fayil ba asusun Ghal Bol ba ne.
+msg_not_a_copy	Wannan fayil ba asusun GhalBol ba ne.
 msg_reveal_key_warning	Duk wanda ke da wannan maɓalli zai iya sarrafa wannan shaida.
 msg_password_changed	An canza kalmar wucewa. Fitar da sabon madadi. Tsofaffin madadi suna amfani da tsohuwar kalmar wucewa.
 msg_enter_current_and_new	Shigar da kalmar wucewa ta yanzu da sabuwa.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Maɓallin jama'a bai dace ba.
 msg_invalid_peer	Wannan mutumin bai dace ba.
 msg_invalid_recipient	Mai karɓa bai dace ba.
 msg_peer_is_self	Ba za ka iya ƙara kanka ba.
-msg_not_an_invite	Wannan ba gayyatar Ghal Bol ba ce.
+msg_not_an_invite	Wannan ba gayyatar GhalBol ba ce.
 msg_invite_too_long	Hanyar gayyata ta yi tsawo da yawa.
 msg_not_unlocked	Ba a buɗe manhajar ba.
 msg_identity_not_unlocked	Ba a buɗe shaida ba.
@@ -326,10 +326,10 @@ msg_delivery_connected	An haɗa: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Iyaka: {used} / {total} ({percent}%)
 msg_delivery_stored	Saƙonnin da aka ajiye: {count}
-msg_alternate_path	Ana amfani da wata hanya dabam don isa ga Ghal Bol.
+msg_alternate_path	Ana amfani da wata hanya dabam don isa ga GhalBol.
 msg_no_network	Babu hanyar sadarwa — saƙonni suna jira a layi har na'urar ta shiga yanar gizo.
 msg_network_blocked_locally	Wannan hanyar sadarwa kamar an toshe ta a nan (shiga Wi‑Fi ko DNS). Saƙonni suna jira a layi.
-msg_hosts_blocked	Sabobin Ghal Bol kamar an toshe su a wannan hanyar sadarwa. Ana gwada wata hanya dabam idan Tor yana samuwa.
+msg_hosts_blocked	Sabobin GhalBol kamar an toshe su a wannan hanyar sadarwa. Ana gwada wata hanya dabam idan Tor yana samuwa.
 msg_delivery_offline	Isarwa ba ta kan layi — saƙo yana jira; ɗayan mutumin zai same shi idan akwatin ya samu.
 msg_delivery_offline_error	Isarwa ba ta kan layi — saƙo yana jira. {error}
 msg_queued_until_online	Yana jira har a dawo kan layi
@@ -365,7 +365,7 @@ copy	Kwafi
 edit	Gyara
 edited	An gyara
 not_signed	Babu sa hannu
-not_signed_why	Wannan saƙon ba shi da sa hannu, don haka daga baya babu wanda zai iya tabbatar da wanda ya rubuta shi. Yawanci hakan na nufin an aiko shi daga tsohon sigar Ghal Bol.
+not_signed_why	Wannan saƙon ba shi da sa hannu, don haka daga baya babu wanda zai iya tabbatar da wanda ya rubuta shi. Yawanci hakan na nufin an aiko shi daga tsohon sigar GhalBol.
 pin	Liƙa
 unpin	Cire liƙawa
 delete_for_me	Share mini
@@ -383,7 +383,7 @@ help	Taimako
 licences	Lasisin buɗaɗɗen tushe
 report	Kai ƙara
 report_body	Rubuta wa {email} abin da ya faru. Za ka kuma iya toshe wannan mutum.
-problem_nav	Ghal Bol ta sami matsala — aika rahoto
+problem_nav	GhalBol ta sami matsala — aika rahoto
 problem_body	Rahoton yana faɗin inda manhajar ta gaza. Babu saƙonni, sunaye ko maɓallai a ciki.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	Maido da asusunka
 copy_title	Idan ka rasa wannan na'ura ko ka cire manhajar
 copy_intro	Asusunka da lambobin sadarwarka suna nan kawai. Babu wani da yake da su, ko mu ma. Ajiye kwafi don ka iya maido da su.
 copy_google	Kwafi a madadin Google naka
-copy_google_body	Yana dawowa da kansa idan ka sake shigar da Ghal Bol.
+copy_google_body	Yana dawowa da kansa idan ka sake shigar da GhalBol.
 copy_need	Abin da kake buƙata
-copy_google_need	Kalmar wucewarka ta Ghal Bol, asusun Google, da makullin allo a wannan wayar.
+copy_google_need	Kalmar wucewarka ta GhalBol, asusun Google, da makullin allo a wannan wayar.
 copy_who	Wa zai iya samunsa
-copy_google_who	Google na adana kwafin amma ba ya iya buɗe shi. Google na iya ganin kana amfani da Ghal Bol.
+copy_google_who	Google na adana kwafin amma ba ya iya buɗe shi. Google na iya ganin kana amfani da GhalBol.
 copy_know	Yana da kyau ka sani
 copy_google_know	Wayar tana yin kwafin da kanta, a mafi yawa sau ɗaya cikin 'yan sa'o'i.
 copy_file	Fayil da kake ajiyewa
 copy_file_body	Kana ajiye shi inda kake so, misali a kwamfuta ko USB.
-copy_file_need	Fayil ɗin da kalmar wucewarka ta Ghal Bol. Yana aiki a wata waya ko kwamfuta ma.
+copy_file_need	Fayil ɗin da kalmar wucewarka ta GhalBol. Yana aiki a wata waya ko kwamfuta ma.
 copy_file_who	Sai wanda yake da fayil ɗin da kuma kalmar wucewarka.
 copy_file_know	Mutanen da ka ƙara daga baya ba sa ciki. Riƙa ajiye sabon fayil lokaci zuwa lokaci.
 copy_messages	Haɗa da saƙonninka
@@ -421,7 +421,7 @@ copy_save_file	Ajiye sabon fayil
 copy_settings_note	Kowane kwafi yana buɗewa ne kawai da kalmar wucewar da kake da ita lokacin da aka yi shi.
 copy_explain	Karanta abin da kowanne yake yi
 copy_welcome	Barka da dawowa
-copy_found	Mun sami asusunka a madadin Google naka. Shigar da kalmar wucewarka ta Ghal Bol don buɗe shi.
+copy_found	Mun sami asusunka a madadin Google naka. Shigar da kalmar wucewarka ta GhalBol don buɗe shi.
 copy_file_found	Wannan shi ne fayil ɗin asusunka. Shigar da kalmar wucewar da kake da ita lokacin da ka ajiye shi.
 copy_open	Buɗe asusuna
 copy_use_file	Yi amfani da fayil ɗin asusuna
@@ -436,7 +436,7 @@ old_send_body	Wannan mutum yana neman duk saƙonnin wannan hira. Da farko ka tab
 old_sent	An aika tsofaffin saƙonni
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol a kunne take — za ka iya karɓar saƙonni da kira
+notify_on	GhalBol a kunne take — za ka iya karɓar saƙonni da kira
 
 # ——— First start ———
 first_start_note	Ana shirya manhajar. Ana bukatar wannan ne kawai bayan shigarwa ko sabuntawa.
@@ -453,9 +453,9 @@ only_chat_line	Wannan hira kaɗai ce a buɗe. Duk sauran suna buƙatar kalmar wu
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Saƙonni da kira yayin da allo yake kashe
-background_limited	Don adana batir, wayarka za ta iya tsayar da Ghal Bol yayin da allo yake kashe. A lokacin saƙonni suna zuwa a makare, kuma kira zai iya wuce ka.\n\nA shafi na gaba, bar Ghal Bol ta yi amfani da batir ba tare da iyaka ba.
-background_maker	Har yanzu wayarka tana tsayar da Ghal Bol yayin da allo yake kashe. Wayoyi da yawa suna da saiti na biyu don wannan.\n\nNemo Ghal Bol a shafi na gaba ka bar ta ta fara da kanta kuma ta yi aiki a bayan fage.
-background_free	Wayarka tana barin Ghal Bol ta yi aiki yayin da allo yake kashe. Saƙonni da kira za su iya isa gare ka.
+background_limited	Don adana batir, wayarka za ta iya tsayar da GhalBol yayin da allo yake kashe. A lokacin saƙonni suna zuwa a makare, kuma kira zai iya wuce ka.\n\nA shafi na gaba, bar GhalBol ta yi amfani da batir ba tare da iyaka ba.
+background_maker	Har yanzu wayarka tana tsayar da GhalBol yayin da allo yake kashe. Wayoyi da yawa suna da saiti na biyu don wannan.\n\nNemo GhalBol a shafi na gaba ka bar ta ta fara da kanta kuma ta yi aiki a bayan fage.
+background_free	Wayarka tana barin GhalBol ta yi aiki yayin da allo yake kashe. Saƙonni da kira za su iya isa gare ka.
 background_open	Buɗe saitunan waya
 allow_title	Wayarka ba ta yarda da wannan ba
 allow_notices	Sanarwa

@@ -50,7 +50,7 @@ key	निजी चाबी
 key_body	नीचे आपन ऐप पासवर्ड लिखीं, फेर चाबी देखाईं। ई खाली अकेला जगह पर करीं।
 password	पासवर्ड बदलीं
 password_body	अभी वाला ऐप पासवर्ड लिखीं, फेर नया पासवर्ड दू बेर। पुरान बैकअप में पुराने पासवर्ड चली, एह से एकरा बाद नया बैकअप एक्सपोर्ट करीं।
-about	Ghal Bol के बारे में
+about	GhalBol के बारे में
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हर डिवाइस आपन बातचीत अलगे राखेला।
 no_status	कवनो स्टेटस नइखे
 back	पीछे
@@ -166,16 +166,16 @@ changing_password	पासवर्ड बदल रहल बा…
 notify_new_message	नया संदेश
 notify_voice_message	वॉइस संदेश
 notify_file	फाइल
-notify_open_app	Ghal Bol खोलीं
+notify_open_app	GhalBol खोलीं
 notify_incoming_call	आवत कॉल
 notify_calling	{name} कॉल कर रहल बाड़ें
-notify_calling_tap_desktop	{name} कॉल कर रहल बाड़ें — Ghal Bol में उठावे खातिर दबाईं
+notify_calling_tap_desktop	{name} कॉल कर रहल बाड़ें — GhalBol में उठावे खातिर दबाईं
 notify_unlock_to_receive	संदेश पावे खातिर आपन पासवर्ड लिखीं
-notify_boot_title	Ghal Bol बंद बा — रउरा संदेश भा कॉल ना पा सकीं
-notify_boot_body	राउर फोन फेर से चालू भइल, एह से Ghal Bol रुक गइल। खोल के अनलॉक करे खातिर इहाँ दबाईं। तबले नया संदेश आ कॉल रउरा तक ना पहुँची।
-notify_update_title	Ghal Bol अपडेट भइल — संदेश मिलत रहे, एह खातिर एकरा के खोलीं
-notify_update_body	अपडेट Ghal Bol के बंद कर दिहलस। खोल के अनलॉक करे खातिर इहाँ दबाईं। तबले नया संदेश आ कॉल रउरा तक ना पहुँची।
-biometric_prompt_title	Ghal Bol अनलॉक करीं
+notify_boot_title	GhalBol बंद बा — रउरा संदेश भा कॉल ना पा सकीं
+notify_boot_body	राउर फोन फेर से चालू भइल, एह से GhalBol रुक गइल। खोल के अनलॉक करे खातिर इहाँ दबाईं। तबले नया संदेश आ कॉल रउरा तक ना पहुँची।
+notify_update_title	GhalBol अपडेट भइल — संदेश मिलत रहे, एह खातिर एकरा के खोलीं
+notify_update_body	अपडेट GhalBol के बंद कर दिहलस। खोल के अनलॉक करे खातिर इहाँ दबाईं। तबले नया संदेश आ कॉल रउरा तक ना पहुँची।
+biometric_prompt_title	GhalBol अनलॉक करीं
 biometric_prompt_subtitle	बायोमेट्रिक से पक्का करीं
 biometric_use_password	पासवर्ड इस्तेमाल करीं
 err_camera	कैमरा इस्तेमाल ना हो सकल।
@@ -188,7 +188,7 @@ err_picture	फोटो पढ़ल ना जा सकल।
 err_invite	ई न्योता पढ़ल ना जा सकल।
 err_identity	राउर पहचान खोलल भा सहेजल ना जा सकल।
 err_security	सुरक्षा जाँच में गड़बड़ी मिलल।
-err_network	Ghal Bol नेटवर्क तक ना पहुँच सकल।
+err_network	GhalBol नेटवर्क तक ना पहुँच सकल।
 err_message	संदेश पर काम ना हो सकल।
 err_storage	एह डिवाइस पर डेटा पढ़ल भा लिखल ना जा सकल।
 err_other	कुछ गड़बड़ हो गइल।
@@ -203,7 +203,7 @@ msg_key_other_identity	ई निजी चाबी कवनो दोसर �
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नइखे।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू हो गइल। रउरा पहचान वाला स्क्रीन से अनलॉक कर सकीले।
 msg_identity_deleted	पहचान एह डिवाइस से मिटा दिहल गइल
-msg_not_a_copy	ऊ फाइल Ghal Bol के खाता ना ह।
+msg_not_a_copy	ऊ फाइल GhalBol के खाता ना ह।
 msg_reveal_key_warning	जेकरा लगे ई चाबी होई, ऊ एह पहचान के चला सकेला।
 msg_password_changed	पासवर्ड बदल गइल। नया बैकअप एक्सपोर्ट करीं। पुरान बैकअप में अबहियों पुराने पासवर्ड चली।
 msg_enter_current_and_new	अभी के पासवर्ड आ नया पासवर्ड लिखीं।
@@ -290,7 +290,7 @@ msg_public_key_invalid	सार्वजनिक चाबी सही नइ
 msg_invalid_peer	ई संपर्क सही नइखे।
 msg_invalid_recipient	पावे वाला सही नइखे।
 msg_peer_is_self	रउरा अपने आप के ना जोड़ सकीं — संपर्क के पहचान रउरा पहचान से अलग होखे के चाहीं।
-msg_not_an_invite	ई Ghal Bol के न्योता ना ह।
+msg_not_an_invite	ई GhalBol के न्योता ना ह।
 msg_invite_too_long	न्योता के पता बहुत लंबा बा।
 msg_not_unlocked	ऐप अनलॉक नइखे।
 msg_identity_not_unlocked	पहचान अनलॉक नइखे।
@@ -308,10 +308,10 @@ msg_delivery_connected	जुड़ल: {connected}
 msg_delivery_url	पता: {url}
 msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
 msg_delivery_stored	सहेजल संदेश: {count}
-msg_alternate_path	Ghal Bol तक पहुँचे खातिर दोसर रास्ता इस्तेमाल हो रहल बा।
+msg_alternate_path	GhalBol तक पहुँचे खातिर दोसर रास्ता इस्तेमाल हो रहल बा।
 msg_no_network	नेटवर्क नइखे — डिवाइस ऑनलाइन होखे तक संदेश कतार में रही।
 msg_network_blocked_locally	ई नेटवर्क इहें रुकल लागत बा (Wi‑Fi लॉगिन भा DNS)। संदेश कतार में रही।
-msg_hosts_blocked	एह नेटवर्क पर Ghal Bol के सर्वर रुकल लागत बा। Tor मिली त दोसर रास्ता आजमावल जाई।
+msg_hosts_blocked	एह नेटवर्क पर GhalBol के सर्वर रुकल लागत बा। Tor मिली त दोसर रास्ता आजमावल जाई।
 msg_delivery_offline	डिलीवरी ऑफलाइन बा — संदेश कतार में बा; मेलबॉक्स तक पहुँच भइला पर सामने वाला के मिल जाई।
 msg_delivery_offline_error	डिलीवरी ऑफलाइन बा — संदेश कतार में बा। {error}
 msg_queued_until_online	ऑनलाइन होखे तक कतार में
@@ -343,7 +343,7 @@ copy	कॉपी करीं
 edit	बदलीं
 edited	बदलल गइल
 not_signed	बिना दस्तखत के
-not_signed_why	एह संदेश पर दस्तखत नइखे, एह से बाद में केहू साबित ना कर सके कि ई के लिखल। आम तौर पर एकर मतलब बा कि ई Ghal Bol के पुरान वर्जन से भेजल गइल।
+not_signed_why	एह संदेश पर दस्तखत नइखे, एह से बाद में केहू साबित ना कर सके कि ई के लिखल। आम तौर पर एकर मतलब बा कि ई GhalBol के पुरान वर्जन से भेजल गइल।
 pin	पिन करीं
 unpin	पिन हटाईं
 delete_for_me	हमरा खातिर मिटाईं
@@ -361,7 +361,7 @@ help	मदद
 licences	ओपन-सोर्स लाइसेंस
 report	शिकायत करीं
 report_body	का भइल, {email} पर लिखीं। रउरा एह आदमी के ब्लॉक भी कर सकीलें।
-problem_nav	Ghal Bol में गड़बड़ भइल रहे — रिपोर्ट भेजीं
+problem_nav	GhalBol में गड़बड़ भइल रहे — रिपोर्ट भेजीं
 problem_body	रिपोर्ट बतावेला कि ऐप कहाँ बिगड़ल। एह में कवनो संदेश, नाम भा चाबी नइखे।
 
 # ——— Copies of the account ———
@@ -369,16 +369,16 @@ copy_settings	आपन खाता वापस पावल
 copy_title	अगर ई डिवाइस हेरा जाव भा रउरा ऐप हटा दीं
 copy_intro	रउरा खाता आ संपर्क खाली एहिजे बा। आउर केहू के लगे नइखे, हमनियो के लगे ना। एगो कॉपी राखीं, ताकि वापस पा सकीं।
 copy_google	रउरा Google बैकअप में कॉपी
-copy_google_body	Ghal Bol दोबारा इंस्टॉल कइला पर अपने आप वापस आ जाला।
+copy_google_body	GhalBol दोबारा इंस्टॉल कइला पर अपने आप वापस आ जाला।
 copy_need	रउरा का चाहीं
-copy_google_need	रउरा Ghal Bol पासवर्ड, एगो Google खाता आ एह फोन पर स्क्रीन लॉक।
+copy_google_need	रउरा GhalBol पासवर्ड, एगो Google खाता आ एह फोन पर स्क्रीन लॉक।
 copy_who	एकरा ले के पहुँच सकेला
-copy_google_who	Google कॉपी राखेला, बाकिर खोल ना सके। Google देख सकेला कि रउरा Ghal Bol चलावत बानी।
+copy_google_who	Google कॉपी राखेला, बाकिर खोल ना सके। Google देख सकेला कि रउरा GhalBol चलावत बानी।
 copy_know	जानल नीक बा
 copy_google_know	फोन कॉपी अपने आप बनावेला, बेसी से बेसी हर कुछ घंटा पर।
 copy_file	एगो फाइल जे रउरा राखीं
 copy_file_body	जहाँ मन करे उहाँ सहेजीं, जइसे कंप्यूटर भा USB पर।
-copy_file_need	फाइल आ रउरा Ghal Bol पासवर्ड। ई दोसर फोन भा कंप्यूटर पर भी चलेला।
+copy_file_need	फाइल आ रउरा GhalBol पासवर्ड। ई दोसर फोन भा कंप्यूटर पर भी चलेला।
 copy_file_who	खाली ऊ जेकरा लगे फाइल आ रउरा पासवर्ड दुनो होखे।
 copy_file_know	बाद में जोड़ल लोग एह में ना रहेला। बीच-बीच में नया फाइल सहेजीं।
 copy_messages	आपन संदेश शामिल करीं
@@ -399,7 +399,7 @@ copy_save_file	नया फाइल सहेजीं
 copy_settings_note	हर कॉपी खाली ओही पासवर्ड से खुलेला जे ओकरा के बनावत घरी रउरा रहे।
 copy_explain	पढ़ीं कि हर एगो का करेला
 copy_welcome	वापसी पर स्वागत बा
-copy_found	रउरा खाता रउरा Google बैकअप में मिलल। एकरा के खोले खातिर आपन Ghal Bol पासवर्ड लिखीं।
+copy_found	रउरा खाता रउरा Google बैकअप में मिलल। एकरा के खोले खातिर आपन GhalBol पासवर्ड लिखीं।
 copy_file_found	ई रउरा खाता फाइल ह। ऊ पासवर्ड लिखीं जे एकरा के सहेजत घरी रहे।
 copy_open	हमार खाता खोलीं
 copy_use_file	हमार खाता फाइल इस्तेमाल करीं
@@ -414,7 +414,7 @@ old_send_body	ई आदमी एह चैट के सब संदेश �
 old_sent	पुरान संदेश भेज दिहल गइल
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol चालू बा — रउरा संदेश आ कॉल पा सकीलें
+notify_on	GhalBol चालू बा — रउरा संदेश आ कॉल पा सकीलें
 
 # ——— First start ———
 first_start_note	ऐप तैयार हो रहल बा। ई खाली इंस्टॉल भा अपडेट के बाद जरूरी होला।
@@ -431,9 +431,9 @@ only_chat_line	खाली ई चैट खुलल बा। बाकी �
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	स्क्रीन बंद रहला पर संदेश आ कॉल
-background_limited	बैटरी बचावे खातिर, स्क्रीन बंद रहला पर राउर फोन Ghal Bol के रोक सकेला। तब संदेश देर से आवेला, आ कॉल छूट सकेला।\n\nअगिला पन्ना पर Ghal Bol के बिना रोक-टोक बैटरी इस्तेमाल करे दीं।
-background_maker	स्क्रीन बंद रहला पर राउर फोन अबहियो Ghal Bol के रोकेला। बहुते फोन में एकरा खातिर दोसर सेटिंग होला।\n\nअगिला पन्ना पर Ghal Bol खोजीं आ ओकरा अपने से चालू होखे आ पीछे चलत रहे दीं।
-background_free	स्क्रीन बंद रहला पर राउर फोन Ghal Bol के चले देला। संदेश आ कॉल रउरा तक पहुँच सकेला।
+background_limited	बैटरी बचावे खातिर, स्क्रीन बंद रहला पर राउर फोन GhalBol के रोक सकेला। तब संदेश देर से आवेला, आ कॉल छूट सकेला।\n\nअगिला पन्ना पर GhalBol के बिना रोक-टोक बैटरी इस्तेमाल करे दीं।
+background_maker	स्क्रीन बंद रहला पर राउर फोन अबहियो GhalBol के रोकेला। बहुते फोन में एकरा खातिर दोसर सेटिंग होला।\n\nअगिला पन्ना पर GhalBol खोजीं आ ओकरा अपने से चालू होखे आ पीछे चलत रहे दीं।
+background_free	स्क्रीन बंद रहला पर राउर फोन GhalBol के चले देला। संदेश आ कॉल रउरा तक पहुँच सकेला।
 background_open	फोन के सेटिंग खोलीं
 allow_title	रउआ फोन एकर अनुमति नइखे देत
 allow_notices	सूचना

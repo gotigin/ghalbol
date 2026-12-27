@@ -54,7 +54,7 @@ key	Private key
 key_body	A hnuaiah app password ziak la, chumi hnuah key en rawh. Mi dang awm lohnaah chauh ti rawh.
 password	Password thlak
 password_body	I app password tuna mek ziak la, a thar chu vawi hnih ziak rawh. Backup hlui chuan password hlui an la hmang a, chuvangin hemi hnuah backup thar chhuah rawh.
-about	Ghal Bol chungchang
+about	GhalBol chungchang
 about_body	End-to-end encrypt thuchah thawnna. Device tinin mahni chat chhinchhiahna theuh an vawng.
 no_status	Status a awm lo
 back	Kir
@@ -180,16 +180,16 @@ changing_password	Password thlak mek…
 notify_new_message	Thuchah thar
 notify_voice_message	Aw thuchah
 notify_file	File
-notify_open_app	Ghal Bol hawng
+notify_open_app	GhalBol hawng
 notify_incoming_call	Call lo lut
 notify_calling	{name} in a call che
-notify_calling_tap_desktop	{name} in a call che — Ghal Bol-ah chhang turin hmet rawh
+notify_calling_tap_desktop	{name} in a call che — GhalBol-ah chhang turin hmet rawh
 notify_unlock_to_receive	Thuchah dawng turin i password ziak rawh
-notify_boot_title	Ghal Bol a thi — thuchah emaw call i dawng thei lo
-notify_boot_body	I phone a restart avangin Ghal Bol a tawp. Hawng leh turin heta hmet la, hawng rawh. I hawn hma chuan thuchah thar leh call an thleng thei lo ang che.
-notify_update_title	Ghal Bol update a ni — thuchah dawng zel turin hawng rawh
-notify_update_body	Update hian Ghal Bol a khar. Hawng leh turin heta hmet la, hawng rawh. I hawn hma chuan thuchah thar leh call an thleng thei lo ang che.
-biometric_prompt_title	Ghal Bol hawng
+notify_boot_title	GhalBol a thi — thuchah emaw call i dawng thei lo
+notify_boot_body	I phone a restart avangin GhalBol a tawp. Hawng leh turin heta hmet la, hawng rawh. I hawn hma chuan thuchah thar leh call an thleng thei lo ang che.
+notify_update_title	GhalBol update a ni — thuchah dawng zel turin hawng rawh
+notify_update_body	Update hian GhalBol a khar. Hawng leh turin heta hmet la, hawng rawh. I hawn hma chuan thuchah thar leh call an thleng thei lo ang che.
+biometric_prompt_title	GhalBol hawng
 biometric_prompt_subtitle	Biometrics hmangin nemnghet rawh
 biometric_use_password	Password hmang
 
@@ -204,7 +204,7 @@ err_picture	Thlalak chhiar theih a ni lo.
 err_invite	He sawmna hi chhiar theih a ni lo.
 err_identity	I nihna hawn emaw dah tha theih a ni lo.
 err_security	Himna endikna a hlawhchham.
-err_network	Ghal Bol network a thleng thei lo.
+err_network	GhalBol network a thleng thei lo.
 err_message	He thuchah hi siamrem theih a ni lo.
 err_storage	He device-a data chhiar emaw ziak theih a ni lo.
 err_other	Engemaw a dik lo.
@@ -221,7 +221,7 @@ msg_key_other_identity	He private key hi nihna dang ta a ni.
 msg_biometric_not_available	Biometric hawnna a awm lo.
 msg_biometric_enabled	Biometric hawnna tih nung a ni. Nihna screen aṭangin i hawng thei.
 msg_identity_deleted	He device aṭangin nihna paih a ni
-msg_not_a_copy	Chu file chu Ghal Bol account a ni lo.
+msg_not_a_copy	Chu file chu GhalBol account a ni lo.
 msg_reveal_key_warning	He key nei apiangin he nihna hi an thunun thei.
 msg_password_changed	Password thlak a ni. Backup thar chhuah rawh. Backup hlui chuan password hlui an la hmang.
 msg_enter_current_and_new	Password tuna leh password thar ziak rawh.
@@ -308,7 +308,7 @@ msg_public_key_invalid	Public key a dik lo.
 msg_invalid_peer	Contact a dik lo.
 msg_invalid_recipient	Dawngtu a dik lo.
 msg_peer_is_self	Nangmah leh nangmah i inzawm thei lo — nihna dang a ngai.
-msg_not_an_invite	Hei hi Ghal Bol sawmna a ni lo.
+msg_not_an_invite	Hei hi GhalBol sawmna a ni lo.
 msg_invite_too_long	Sawmna link a sei lutuk.
 msg_not_unlocked	App hawn a la ni lo.
 msg_identity_not_unlocked	Nihna hawn a la ni lo.
@@ -326,10 +326,10 @@ msg_delivery_connected	Inzawm: {connected}
 msg_delivery_url	URL: {url}
 msg_delivery_quota	Hmun: {used} / {total} ({percent}%)
 msg_delivery_stored	Thuchah dahkhawm: {count}
-msg_alternate_path	Ghal Bol thlen nan kawng dang hman mek.
+msg_alternate_path	GhalBol thlen nan kawng dang hman mek.
 msg_no_network	Network a awm lo — device online a nih hma loh chu thuchah an nghak ang.
 msg_network_blocked_locally	He network hi hetah khap a ang (Wi‑Fi login emaw DNS). Thuchah an nghak ang.
-msg_hosts_blocked	He network-ah Ghal Bol host te khap an ang. Tor a awm chuan kawng dang hman tum a ni.
+msg_hosts_blocked	He network-ah GhalBol host te khap an ang. Tor a awm chuan kawng dang hman tum a ni.
 msg_delivery_offline	Thlenna a offline — thuchah a nghak; mailbox thlen theih a nih hunah a lehlam mi'n a dawng ang.
 msg_delivery_offline_error	Thlenna a offline — thuchah a nghak. {error}
 msg_queued_until_online	Online a nih hma loh chu a nghak
@@ -365,7 +365,7 @@ copy	Copy
 edit	Siamṭha
 edited	Siamṭhat tawh
 not_signed	Hming ziak lo
-not_signed_why	He message hian hming ziak a nei lo a, chuvangin nakinah tu ziak nge tih tumahin an finfiah thei lo ang. A tlangpuiin Ghal Bol version hlui atanga thawn a ni tihna a ni.
+not_signed_why	He message hian hming ziak a nei lo a, chuvangin nakinah tu ziak nge tih tumahin an finfiah thei lo ang. A tlangpuiin GhalBol version hlui atanga thawn a ni tihna a ni.
 pin	Pin rawh
 unpin	Pin paih
 delete_for_me	Ka tan paih
@@ -383,7 +383,7 @@ help	Ṭanpuina
 licences	Open source license-te
 report	Hekna
 report_body	Thil thleng chu {email} hnenah ziak rawh. He mi hi i khap thei bawk.
-problem_nav	Ghal Bol-ah harsatna a awm — report thawn rawh
+problem_nav	GhalBol-ah harsatna a awm — report thawn rawh
 problem_body	App-in khawiah nge a tlin loh tih report hian a sawi. Thuchah, hming emaw key a awm lo.
 
 # ——— Copies of the account ———
@@ -391,16 +391,16 @@ copy_settings	I account neih let leh dan
 copy_title	He device hi i hloh emaw app i paih emaw chuan
 copy_intro	I account leh contact-te chu hetah chauh hian an awm. Tu dang mahin an nei lo, keini pawhin kan nei lo. I neih let leh theih nan copy pakhat vawng rawh.
 copy_google	I Google backup-a copy
-copy_google_body	Ghal Bol i install leh hunah amahin a lo kir leh ang.
+copy_google_body	GhalBol i install leh hunah amahin a lo kir leh ang.
 copy_need	I mamawh
-copy_google_need	I Ghal Bol password, Google account pakhat, leh he phone-ah hian screen lock.
+copy_google_need	I GhalBol password, Google account pakhat, leh he phone-ah hian screen lock.
 copy_who	Tuin nge hmu thei ang
-copy_google_who	Google hian copy a vawng a, mahse a hawng thei lo. Ghal Bol i hmang tih Google-in a hmu thei.
+copy_google_who	Google hian copy a vawng a, mahse a hawng thei lo. GhalBol i hmang tih Google-in a hmu thei.
 copy_know	Hriat a tha
 copy_google_know	Phone hian copy chu amahin a siam a, darkar engemaw zat danah vawi khat a ni ber.
 copy_file	I vawn tur file
 copy_file_body	I duhna hmunah i dah thei, entirnan computer emaw USB-ah.
-copy_file_need	File leh i Ghal Bol password. Phone dang emaw computer-ah pawh a thawk.
+copy_file_need	File leh i GhalBol password. Phone dang emaw computer-ah pawh a thawk.
 copy_file_who	File leh i password nei kawp chauh.
 copy_file_know	A hnua i dah belhte chu a chhungah an awm lo. A chang changin file thar dah rawh.
 copy_messages	I message-te telh rawh
@@ -421,7 +421,7 @@ copy_save_file	File thar dah rawh
 copy_settings_note	Copy tin chu siam laia i password neihin chauh a hawng thei.
 copy_explain	A tin tinin an thil tih chhiar rawh
 copy_welcome	Lo kir leh rawh, kan lo lawm che
-copy_found	I account chu i Google backup-ah kan hmu. Hawng turin i Ghal Bol password ziak rawh.
+copy_found	I account chu i Google backup-ah kan hmu. Hawng turin i GhalBol password ziak rawh.
 copy_file_found	Hei hi i account file a ni. I dah laia i password neih kha ziak rawh.
 copy_open	Ka account hawng rawh
 copy_use_file	Ka account file hmang rawh
@@ -436,7 +436,7 @@ old_send_body	He mi hian he chat-a message zawng zawng a dil a ni. Amah tak a ni
 old_sent	Message hlui te thawn a ni ta
 
 # ——— Android: the notice of the background service ———
-notify_on	Ghal Bol a nung — thuchah leh call i dawng thei
+notify_on	GhalBol a nung — thuchah leh call i dawng thei
 
 # ——— First start ———
 first_start_note	App buatsaih mek a ni. Hei hi install emaw update zawh chauhin a ngai.
@@ -453,9 +453,9 @@ only_chat_line	He chat chauh hi a inhawng. A dang zawng chuan i password a mamaw
 
 # ——— The phone's battery saving stops the app (Android) ———
 background_title	Screen a mih laia thuchah leh call
-background_limited	Battery ren nan, screen a mih chuan i phone-in Ghal Bol a titawp thei. Chutiang chuan thuchah a lo thleng tlai a, call i hmu lo thei.\n\nA dawta page-ah chuan Ghal Bol chu battery khap bithliah awm lova hman phal rawh.
-background_maker	Screen a mih chuan i phone-in Ghal Bol a la titawp reng. Phone tam takin hemi atan hian setting pahnihna an nei.\n\nA dawta page-ah Ghal Bol zawng la, amaha inṭan tur leh background-a kal turin phal rawh.
-background_free	Screen a mih pawhin i phone-in Ghal Bol a kaltir. Thuchah leh call in a thleng thei che.
+background_limited	Battery ren nan, screen a mih chuan i phone-in GhalBol a titawp thei. Chutiang chuan thuchah a lo thleng tlai a, call i hmu lo thei.\n\nA dawta page-ah chuan GhalBol chu battery khap bithliah awm lova hman phal rawh.
+background_maker	Screen a mih chuan i phone-in GhalBol a la titawp reng. Phone tam takin hemi atan hian setting pahnihna an nei.\n\nA dawta page-ah GhalBol zawng la, amaha inṭan tur leh background-a kal turin phal rawh.
+background_free	Screen a mih pawhin i phone-in GhalBol a kaltir. Thuchah leh call in a thleng thei che.
 background_open	Phone remkhawh hawng rawh
 allow_title	I phone hian hei hi a phal lo
 allow_notices	Hriattirna

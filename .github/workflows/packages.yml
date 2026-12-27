@@ -86,6 +86,8 @@ jobs:
           cp dist/ghalbol-*-x86_64.pkg.tar.zst dist/ghalbol-linux-x64.pkg.tar.zst
       - name: Install and start
         run: |
+          chown builder dist/ghalbol-linux-x64.pkg.tar.zst
+          runuser -u builder -- ./scripts/linux/publish_aur.sh --try dist/ghalbol-linux-x64.pkg.tar.zst
           pacman -U --noconfirm dist/ghalbol-linux-x64.pkg.tar.zst
           ./scripts/linux/check_installed_package.sh
       - uses: actions/upload-artifact@v4
@@ -220,6 +222,6 @@ jobs:
           cd files
           mv linux/* arch/* .
           sha256sum ghalbol-linux-x64.* > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --draft --title "Ghal Bol $version" \
+          gh release create "$GITHUB_REF_NAME" --draft --title "GhalBol $version" \
             --notes "Linux packages. How to install: https://ghalbol.com/download/linux" \
             ghalbol-linux-x64.* SHA256SUMS
