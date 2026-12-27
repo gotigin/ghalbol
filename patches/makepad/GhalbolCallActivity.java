@@ -457,7 +457,7 @@ public final class GhalbolCallActivity extends Activity {
                                         hangUp();
                                     }
                                 });
-                        finish();
+                        finishAndRemoveTask();
                     }
                 });
         mMute.setOnClickListener(
@@ -516,7 +516,7 @@ public final class GhalbolCallActivity extends Activity {
     private void read(Intent intent) {
         String[] words = intent.getStringArrayExtra("words");
         if (words == null || words.length < 9) {
-            finish();
+            finishAndRemoveTask();
             return;
         }
         mWords = words;
@@ -552,7 +552,7 @@ public final class GhalbolCallActivity extends Activity {
             state = NONE;
         }
         if (state == NONE && !mAnswering) {
-            finish();
+            finishAndRemoveTask();
             return;
         }
         if (state == CONNECTED) {
@@ -646,7 +646,7 @@ public final class GhalbolCallActivity extends Activity {
                                         if (ok && openApp) {
                                             openApp();
                                         } else if (!ok) {
-                                            finish();
+                                            finishAndRemoveTask();
                                         }
                                     }
                                 });
@@ -654,11 +654,13 @@ public final class GhalbolCallActivity extends Activity {
                 });
     }
 
+    // `finishAndRemoveTask` everywhere: a plain `finish` leaves an empty second Ghal Bol among the
+    // recent apps.
     private void openApp() {
         Intent app = new Intent(this, appActivity(this));
         app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(app);
-        finish();
+        finishAndRemoveTask();
     }
 
     private boolean locked() {
