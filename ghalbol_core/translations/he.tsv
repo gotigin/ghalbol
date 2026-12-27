@@ -85,8 +85,6 @@ import_existing_key	ייבוא מפתח קיים
 create_new_identity	יצירת זהות חדשה
 password_hint	סיסמה
 private_key_hex	מפתח פרטי (הקסדצימלי)
-show	הצג
-hide	הסתר
 unlock_with_biometrics	פתיחה בזיהוי ביומטרי
 forgot_password	שכחתם את הסיסמה?
 delete_identity	מחיקת הזהות מהמכשיר הזה
@@ -157,7 +155,7 @@ secret_help	נדרשת סיסמת האפליקציה כדי לראות את המ
 nav_language	שפה — שפת התצוגה של האפליקציה
 nav_log	יומן האפליקציה — אבחון ההפעלה הנוכחית
 nav_about	זמינות ואודות
-language_body	בחרו את השפה של האפליקציה. שמות השפות בכתב המקורי דורשים את הגופנים המצורפים.
+language_body	בחרו את השפה של האפליקציה.
 current_password	סיסמה נוכחית
 new_password	סיסמה חדשה
 confirm_new_password	אימות הסיסמה החדשה

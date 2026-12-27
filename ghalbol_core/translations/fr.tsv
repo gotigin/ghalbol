@@ -85,8 +85,6 @@ import_existing_key	Importer une clé existante
 create_new_identity	Créer une nouvelle identité
 password_hint	Mot de passe
 private_key_hex	Clé privée (hex)
-show	Afficher
-hide	Masquer
 unlock_with_biometrics	Déverrouiller par biométrie
 forgot_password	Mot de passe oublié ?
 delete_identity	Supprimer l’identité de cet appareil
@@ -157,7 +155,7 @@ secret_help	Le mot de passe de l’app est nécessaire pour voir le secret. Gard
 nav_language	Langue — langue d’affichage de l’app
 nav_log	Journal de l’app — diagnostic de la session
 nav_about	Disponibilité et À propos
-language_body	Choisissez la langue de l’app. Les noms natifs nécessitent les polices d’écriture fournies.
+language_body	Choisissez la langue de l’app.
 current_password	Mot de passe actuel
 new_password	Nouveau mot de passe
 confirm_new_password	Confirmer le nouveau mot de passe

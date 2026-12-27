@@ -85,8 +85,6 @@ import_existing_key	Бар кілтті импорттау
 create_new_identity	Жаңа идентификатор жасау
 password_hint	Құпиясөз
 private_key_hex	Жеке кілт (он алтылық)
-show	Көрсету
-hide	Жасыру
 unlock_with_biometrics	Биометрия арқылы ашу
 forgot_password	Құпиясөзді ұмыттыңыз ба?
 delete_identity	Осы құрылғыдағы идентификаторды жою
@@ -157,7 +155,7 @@ secret_help	Құпия кілтті көру үшін қолданба құпи�
 nav_language	Тіл — осы қолданбаның интерфейс тілі
 nav_log	Қолданба журналы — сеанс диагностикасы
 nav_about	Күй және қолданба туралы
-language_body	Осы қолданбаның тілін таңдаңыз. Тілдердің өз атауларын көрсету үшін қолданбамен бірге келетін қаріптер керек.
+language_body	Осы қолданбаның тілін таңдаңыз.
 current_password	Ағымдағы құпиясөз
 new_password	Жаңа құпиясөз
 confirm_new_password	Жаңа құпиясөзді растаңыз

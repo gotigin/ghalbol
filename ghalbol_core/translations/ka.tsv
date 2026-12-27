@@ -85,8 +85,6 @@ import_existing_key	არსებული გასაღების იმ�
 create_new_identity	ახალი იდენტობის შექმნა
 password_hint	პაროლი
 private_key_hex	პირადი გასაღები (თექვსმეტობითი)
-show	ჩვენება
-hide	დამალვა
 unlock_with_biometrics	ბიომეტრიით განბლოკვა
 forgot_password	დაგავიწყდათ პაროლი?
 delete_identity	იდენტობის წაშლა ამ მოწყობილობიდან
@@ -157,7 +155,7 @@ secret_help	საიდუმლოს სანახავად საჭი
 nav_language	ენა — აპის ჩვენების ენა
 nav_log	აპის ჟურნალი — სესიის დიაგნოსტიკა
 nav_about	ხელმისაწვდომობა და შესახებ
-language_body	აირჩიეთ აპის ენა. მშობლიური სახელების საჩვენებლად საჭიროა ჩაშენებული შრიფტები.
+language_body	აირჩიეთ აპის ენა.
 current_password	მიმდინარე პაროლი
 new_password	ახალი პაროლი
 confirm_new_password	ახალი პაროლის დადასტურება

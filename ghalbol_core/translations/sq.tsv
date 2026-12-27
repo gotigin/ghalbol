@@ -85,8 +85,6 @@ import_existing_key	Importo një çelës ekzistues
 create_new_identity	Krijo një identitet të ri
 password_hint	Fjalëkalimi
 private_key_hex	Çelësi privat (heksadecimal)
-show	Shfaq
-hide	Fshih
 unlock_with_biometrics	Zhblloko me biometrikë
 forgot_password	Ke harruar fjalëkalimin?
 delete_identity	Fshi identitetin në këtë pajisje
@@ -157,7 +155,7 @@ secret_help	Për të parë sekretin duhet fjalëkalimi i aplikacionit. Mbaji kop
 nav_language	Gjuha — gjuha e shfaqjes së aplikacionit
 nav_log	Regjistri i aplikacionit — diagnostikimi i seancës
 nav_about	Disponueshmëria dhe Rreth
-language_body	Zgjidh gjuhën e aplikacionit. Emrat vendas kanë nevojë për shkronjat e përfshira.
+language_body	Zgjidh gjuhën e aplikacionit.
 current_password	Fjalëkalimi aktual
 new_password	Fjalëkalimi i ri
 confirm_new_password	Konfirmo fjalëkalimin e ri

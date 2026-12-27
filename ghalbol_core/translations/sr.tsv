@@ -85,8 +85,6 @@ import_existing_key	Увези постојећи кључ
 create_new_identity	Направи нови идентитет
 password_hint	Лозинка
 private_key_hex	Приватни кључ (hex)
-show	Прикажи
-hide	Сакриј
 unlock_with_biometrics	Откључај биометријом
 forgot_password	Заборавили сте лозинку?
 delete_identity	Избриши идентитет с овог уређаја
@@ -157,7 +155,7 @@ secret_help	За приказ тајне потребна је лозинка а
 nav_language	Језик — језик приказа ове апликације
 nav_log	Записник апликације — дијагностика сесије
 nav_about	Доступност и О апликацији
-language_body	Изаберите језик ове апликације. За изворне називе потребни су уграђени фонтови писама.
+language_body	Изаберите језик ове апликације.
 current_password	Тренутна лозинка
 new_password	Нова лозинка
 confirm_new_password	Потврдите нову лозинку

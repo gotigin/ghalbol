@@ -85,8 +85,6 @@ import_existing_key	Nyí-á chabi nyot-di
 create_new_identity	Identity thóm zuk
 password_hint	Password brí
 private_key_hex	Go sá chabi (hex)
-show	Tón
-hide	Matón
 unlock_with_biometrics	Biometric ká unlock zuk
 forgot_password	Password mak-á?
 delete_identity	Áre device nun identity phyung
@@ -157,7 +155,7 @@ secret_help	Sung-sá chabi tón-ná app password nyen. Backup-rem ho sá passwor
 nav_language	Ring — áre app sá ring
 nav_log	App sá log — áre session sá tham
 nav_about	Nyí-sá ká Tham
-language_body	Áre app sá ring select zuk. A-tsóm ring sá ming-rem tón-ná app ká di-sá font nyen.
+language_body	Áre app sá ring select zuk.
 current_password	Áre-sá password
 new_password	Password thóm
 confirm_new_password	Password thóm kasu brí

@@ -79,8 +79,6 @@ import_existing_key	Байгаа түлхүүр импортлох
 create_new_identity	Шинэ таних тэмдэг үүсгэх
 password_hint	Нууц үг
 private_key_hex	Хувийн түлхүүр (арван зургаатын)
-show	Харуулах
-hide	Нуух
 unlock_with_biometrics	Биометрээр тайлах
 forgot_password	Нууц үгээ мартсан уу?
 delete_identity	Энэ төхөөрөмж дээрх таних тэмдгийг устгах
@@ -145,7 +143,7 @@ secret_help	Нууц түлхүүрийг харахад аппын нууц ү�
 nav_language	Хэл — аппын дэлгэцийн хэл
 nav_log	Аппын лог — сессийн оношлогоо
 nav_about	Төлөв ба аппын тухай
-language_body	Энэ аппын хэлийг сонгоно уу. Хэлний өөрийн нэрийг харуулахад суулгасан фонт хэрэгтэй.
+language_body	Энэ аппын хэлийг сонгоно уу.
 current_password	Одоогийн нууц үг
 new_password	Шинэ нууц үг
 confirm_new_password	Шинэ нууц үгээ баталгаажуулах

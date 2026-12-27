@@ -85,8 +85,6 @@ import_existing_key	Shigo da maɓallin da ke akwai
 create_new_identity	Ƙirƙiri sabuwar shaida
 password_hint	Kalmar wucewa
 private_key_hex	Maɓallin sirri (hex)
-show	Nuna
-hide	Ɓoye
 unlock_with_biometrics	Buɗe da yatsa ko fuska
 forgot_password	Ka manta kalmar wucewa?
 delete_identity	Share shaida a wannan na'ura
@@ -157,7 +155,7 @@ secret_help	Ana buƙatar kalmar wucewar manhaja don ganin sirrin. Ajiye madadi t
 nav_language	Harshe — harshen nuni na wannan manhaja
 nav_log	Bayanan manhaja — binciken wannan zama
 nav_about	Samuwa da Game da
-language_body	Zaɓi harshen wannan manhaja. Sunayen asali suna buƙatar rubutun haruffan da aka haɗa.
+language_body	Zaɓi harshen wannan manhaja.
 current_password	Kalmar wucewa ta yanzu
 new_password	Sabuwar kalmar wucewa
 confirm_new_password	Tabbatar da sabuwar kalmar wucewa

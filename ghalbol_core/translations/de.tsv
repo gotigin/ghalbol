@@ -79,8 +79,6 @@ import_existing_key	Vorhandenen Schlüssel importieren
 create_new_identity	Neue Identität erstellen
 password_hint	Passwort
 private_key_hex	Privater Schlüssel (Hex)
-show	Anzeigen
-hide	Ausblenden
 unlock_with_biometrics	Mit Biometrie entsperren
 forgot_password	Passwort vergessen?
 delete_identity	Identität auf diesem Gerät löschen
@@ -145,7 +143,7 @@ secret_help	Zum Anzeigen des Geheimnisses ist das App-Passwort nötig. Bewahren 
 nav_language	Sprache — Anzeigesprache dieser App
 nav_log	App-Protokoll — Diagnose dieser Sitzung
 nav_about	Erreichbarkeit und Info
-language_body	Wählen Sie die Sprache dieser App. Für die Namen in Originalschrift werden die mitgelieferten Schriftarten benötigt.
+language_body	Wählen Sie die Sprache dieser App.
 current_password	Aktuelles Passwort
 new_password	Neues Passwort
 confirm_new_password	Neues Passwort bestätigen

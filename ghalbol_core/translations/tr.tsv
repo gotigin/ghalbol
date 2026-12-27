@@ -85,8 +85,6 @@ import_existing_key	Mevcut bir anahtarı içe aktar
 create_new_identity	Yeni kimlik oluştur
 password_hint	Parola
 private_key_hex	Özel anahtar (hex)
-show	Göster
-hide	Gizle
 unlock_with_biometrics	Biyometriyle kilidi aç
 forgot_password	Parolanızı mı unuttunuz?
 delete_identity	Bu cihazdaki kimliği sil
@@ -157,7 +155,7 @@ secret_help	Gizli anahtarı görmek için uygulama parolası gerekir. Yedekleri 
 nav_language	Dil — bu uygulamanın görüntülenme dili
 nav_log	Uygulama günlüğü — oturum tanılaması
 nav_about	Durum ve Hakkında
-language_body	Bu uygulamanın dilini seçin. Dillerin kendi adları, uygulamayla gelen yazı tiplerini gerektirir.
+language_body	Bu uygulamanın dilini seçin.
 current_password	Mevcut parola
 new_password	Yeni parola
 confirm_new_password	Yeni parolayı onaylayın

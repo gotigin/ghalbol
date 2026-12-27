@@ -21,6 +21,10 @@ MAKEPAD_TEXT_PATCHES=(
   # Deep and tall letters (Tamil, Khmer, Urdu…) are not cut off at the edge of a line, and the dots
   # and marks of Arabic, Khmer, Bengali… stand at the height their font gives.
   text_rows_fit_every_script
+  # A centred line stands in the middle, without the space that ends it.
+  rows_align_without_end_space
+  # A hint that is too long for its field gets smaller instead of running out of it.
+  field_hint_fits
   # Not text: a click on a notice brings the window to the front (Linux, Wayland and X11).
   linux_raise_window
   # Not text: the app opens on a computer without a graphics card that fits (virtual, remote).

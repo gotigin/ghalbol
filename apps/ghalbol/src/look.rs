@@ -64,7 +64,6 @@ const COLORS: &[(&str, u32, u32)] = &[
     ("divider", 0xDCE4EEFF, 0x141E2CFF),
     ("grip", 0x8595A8FF, 0x6B7F99FF),
     // How much white goes over the navy pictures beside the tabs.
-    ("mark_wash", 0xFFFFFF00, 0xFFFFFF99),
     // The signs of a menu, by what the row does (`menu_row`).
     ("sign_reach", 0x0A8F5BFF, 0x4CCB94FF),
     ("sign_pass", 0x0176E0FF, 0x5AB0FFFF),

@@ -79,8 +79,6 @@ import_existing_key	Импортирай съществуващ ключ
 create_new_identity	Създай нов профил
 password_hint	Парола
 private_key_hex	Частен ключ (шестнадесетичен)
-show	Покажи
-hide	Скрий
 unlock_with_biometrics	Отключи с биометрия
 forgot_password	Забравена парола?
 delete_identity	Изтрий профила от това устройство
@@ -145,7 +143,7 @@ secret_help	За да видите тайния ключ, е нужна паро
 nav_language	Език — език на интерфейса на приложението
 nav_log	Дневник на приложението — диагностика на сесията
 nav_about	Статус и относно
-language_body	Изберете езика на приложението. За имената на езиците в собствената им писменост са нужни вградените шрифтове.
+language_body	Изберете езика на приложението.
 current_password	Текуща парола
 new_password	Нова парола
 confirm_new_password	Повторете новата парола

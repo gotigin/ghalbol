@@ -79,8 +79,6 @@ import_existing_key	ಇರುವ ಕೀ ಆಮದು ಮಾಡಿ
 create_new_identity	ಹೊಸ ಗುರುತು ರಚಿಸಿ
 password_hint	ಪಾಸ್‌ವರ್ಡ್
 private_key_hex	ಖಾಸಗಿ ಕೀ (ಹೆಕ್ಸ್)
-show	ತೋರಿಸಿ
-hide	ಮರೆಮಾಡಿ
 unlock_with_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ನಿಂದ ಅನ್‌ಲಾಕ್
 forgot_password	ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?
 delete_identity	ಈ ಸಾಧನದಲ್ಲಿ ಗುರುತು ಅಳಿಸಿ
@@ -145,7 +143,7 @@ secret_help	ರಹಸ್ಯ ಕೀ ನೋಡಲು ಆ್ಯಪ್ ಪಾಸ್�
 nav_language	ಭಾಷೆ — ಈ ಆ್ಯಪ್‌ನ ಪ್ರದರ್ಶನ ಭಾಷೆ
 nav_log	ಆ್ಯಪ್ ಲಾಗ್ — ಸೆಷನ್ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್
 nav_about	ಲಭ್ಯತೆ ಮತ್ತು ಕುರಿತು
-language_body	ಈ ಆ್ಯಪ್‌ನ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ. ಭಾಷೆಗಳ ಸ್ಥಳೀಯ ಹೆಸರುಗಳಿಗೆ ಆ್ಯಪ್ ಜೊತೆ ಬರುವ ಲಿಪಿ ಫಾಂಟ್‌ಗಳು ಬೇಕು.
+language_body	ಈ ಆ್ಯಪ್‌ನ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ.
 current_password	ಈಗಿನ ಪಾಸ್‌ವರ್ಡ್
 new_password	ಹೊಸ ಪಾಸ್‌ವರ್ಡ್
 confirm_new_password	ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ

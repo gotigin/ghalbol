@@ -85,8 +85,6 @@ import_existing_key	अस्तित्वातील की इम्पो�
 create_new_identity	नवीन ओळख तयार करा
 password_hint	पासवर्ड
 private_key_hex	खाजगी की (हेक्स)
-show	दाखवा
-hide	लपवा
 unlock_with_biometrics	बायोमेट्रिकने अनलॉक करा
 forgot_password	पासवर्ड विसरलात?
 delete_identity	या डिव्हाइसवरील ओळख हटवा
@@ -157,7 +155,7 @@ secret_help	गुप्त की पाहण्यासाठी ॲप प�
 nav_language	भाषा — या ॲपची प्रदर्शन भाषा
 nav_log	ॲप लॉग — या सत्राची तपासणी माहिती
 nav_about	उपलब्धता आणि माहिती
-language_body	या ॲपची भाषा निवडा. मूळ नावे दाखवण्यासाठी सोबतचे लिपी फॉन्ट लागतात.
+language_body	या ॲपची भाषा निवडा.
 current_password	सध्याचा पासवर्ड
 new_password	नवीन पासवर्ड
 confirm_new_password	नवीन पासवर्डची पुष्टी करा

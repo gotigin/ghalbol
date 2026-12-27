@@ -85,8 +85,6 @@ import_existing_key	Importera en befintlig nyckel
 create_new_identity	Skapa en ny identitet
 password_hint	Lösenord
 private_key_hex	Privat nyckel (hex)
-show	Visa
-hide	Dölj
 unlock_with_biometrics	Lås upp med biometri
 forgot_password	Glömt lösenordet?
 delete_identity	Radera identiteten på den här enheten
@@ -157,7 +155,7 @@ secret_help	Applösenordet krävs för att visa hemligheten. Förvara säkerhets
 nav_language	Språk — visningsspråk för appen
 nav_log	Applogg — diagnostik för sessionen
 nav_about	Tillgänglighet och Om
-language_body	Välj språk för appen. Namnen på originalspråk kräver de medföljande typsnitten.
+language_body	Välj språk för appen.
 current_password	Nuvarande lösenord
 new_password	Nytt lösenord
 confirm_new_password	Bekräfta nytt lösenord

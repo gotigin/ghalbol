@@ -51,8 +51,13 @@ SDK_RS=$ANDROID/sdk.rs
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
   keyboard_room_without_field aab_resource_numbers)
+# Also a patch of every platform, in a file that is made anew here.
+OWN_PATCHES+=(field_hint_fits)
 # apply-makepad-web-patches.sh patches the files of these as well.
-SHARED_PATCHES=(android_slug_msdf_first_paint "${MAKEPAD_TEXT_PATCHES[@]}")
+SHARED_PATCHES=(android_slug_msdf_first_paint)
+for name in "${MAKEPAD_TEXT_PATCHES[@]}"; do
+  [[ " ${OWN_PATCHES[*]} " == *" $name "* ]] || SHARED_PATCHES+=("$name")
+done
 
 # --- 1. Make our files in WORK -------------------------------------------------------------------
 WORK="$(mktemp -d)"
@@ -213,12 +218,21 @@ for text in '"-storepass:env",' '"SIGN_STOREPASS",' '"-keypass:env",' '"SIGN_KEY
 done
 
 # --- 2. Patches in files that the web build changes too ------------------------------------------
+# Tried out in order on copies of the files, because a patch may build on those before it.
+TRIAL="$(mktemp -d)"
+trap 'rm -rf "$WORK" "$TRIAL"' EXIT
 to_apply=()
 for name in "${SHARED_PATCHES[@]}"; do
   p="$PATCHES/$name.rs.patch"
-  if has_all_lines "$MAKEPAD_ROOT" "$p"; then
+  while IFS= read -r f; do
+    [[ -f "$MAKEPAD_ROOT/$f" && ! -f "$TRIAL/$f" ]] || continue
+    mkdir -p "$TRIAL/$(dirname "$f")"
+    cp "$MAKEPAD_ROOT/$f" "$TRIAL/$f"
+  done < <(sed -n 's|^+++ b/\([^\t]*\).*|\1|p' "$p")
+  if has_all_lines "$TRIAL" "$p" 2>/dev/null; then
     echo "  $name already applied"
-  elif mgit apply --check "$p" >/dev/null 2>&1; then
+  elif (cd "$TRIAL" && GIT_CEILING_DIRECTORIES="$(dirname "$TRIAL")" git apply "$p") >/dev/null 2>&1 &&
+    has_all_lines "$TRIAL" "$p"; then
     to_apply+=("$name")
   else
     die "$name.rs.patch neither fits nor is already in $MAKEPAD_ROOT (an older version of it, or a change by hand). Delete that folder, run 'cargo fetch' and build again; the web build puts its own patches back."

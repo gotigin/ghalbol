@@ -85,8 +85,6 @@ import_existing_key	Voer ’n bestaande sleutel in
 create_new_identity	Skep ’n nuwe identiteit
 password_hint	Wagwoord
 private_key_hex	Privaat sleutel (heks)
-show	Wys
-hide	Versteek
 unlock_with_biometrics	Ontsluit met biometrie
 forgot_password	Wagwoord vergeet?
 delete_identity	Skrap identiteit op hierdie toestel
@@ -157,7 +155,7 @@ secret_help	Die toepassingswagwoord is nodig om die geheim te sien. Hou rugsteun
 nav_language	Taal — vertoontaal vir hierdie toepassing
 nav_log	Toepassingslog — sessiediagnostiek
 nav_about	Beskikbaarheid en Oor
-language_body	Kies die taal vir hierdie toepassing. Inheemse name benodig die ingeslote skriflettertipes.
+language_body	Kies die taal vir hierdie toepassing.
 current_password	Huidige wagwoord
 new_password	Nuwe wagwoord
 confirm_new_password	Bevestig nuwe wagwoord

@@ -41,10 +41,14 @@ mod app_voice_note;
 mod page_drag;
 mod link_text;
 mod menu_row;
+mod nav_bar;
 mod pane_divider;
 mod voice_bar;
 mod emoji_grid;
+#[cfg(test)]
+mod word_room;
 
+use crate::nav_bar::NavBarWidgetRefExt;
 use std::collections::HashMap;
 use makepad_widgets::*;
 
@@ -411,9 +415,6 @@ pub struct App {
     /// Room ⋮ menu is open.
     #[rust]
     chat_menu_open: bool,
-    /// Nav WebP marks loaded once into rail Image widgets.
-    #[rust]
-    nav_icons_loaded: bool,
     /// Voice notes being recorded or waiting to be sent.
     #[rust]
     voice: VoiceNotes,
@@ -435,6 +436,7 @@ impl AppMain for App {
         crate::call_stage::script_mod(vm);
         crate::call_button::script_mod(vm);
         crate::menu_row::script_mod(vm);
+        crate::nav_bar::script_mod(vm);
         crate::link_text::script_mod(vm);
         crate::pane_divider::script_mod(vm);
         crate::voice_bar::script_mod(vm);
@@ -544,6 +546,7 @@ impl App {
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.mask_fields_again(cx);
             self.show_switches_again(cx);
+            self.paint_nav_tabs(cx);
             self.show_hints_again(cx);
             // The widths of the columns are set anew with the screens too.
             self.shell_layout_sig = u64::MAX;
@@ -813,64 +816,20 @@ impl App {
             (ids!(tab_invite), ids!(tab_invite_on), tab == 2),
             (ids!(tab_settings), ids!(tab_settings_on), tab == 3),
         ];
-        let bottom: [(&[LiveId], &[LiveId], bool); 4] = [
-            (ids!(bottom_chats), ids!(bottom_chats_on), tab == 0),
-            (ids!(bottom_contacts), ids!(bottom_contacts_on), tab == 1),
-            (ids!(bottom_invite), ids!(bottom_invite_on), tab == 2),
-            (ids!(bottom_settings), ids!(bottom_settings_on), tab == 3),
-        ];
-        for (idle, on, selected) in pairs.into_iter().chain(bottom) {
+        for (idle, on, selected) in pairs {
             // Clear stuck hover/focus so a deselected face never stays lit.
             self.ui.button(cx, idle).reset_hover(cx);
             self.ui.button(cx, on).reset_hover(cx);
             self.ui.widget(cx, idle).set_visible(cx, !selected);
             self.ui.widget(cx, on).set_visible(cx, selected);
         }
-        let marks: [(&[LiveId], bool); 4] = [
-            (ids!(mark_chats), tab == 0),
-            (ids!(mark_contacts), tab == 1),
-            (ids!(mark_invite), tab == 2),
-            (ids!(mark_settings), tab == 3),
-        ];
-        for (path, selected) in marks {
-            let lit = if selected { 1.0 } else { 0.0 };
+        self.ui.nav_bar(cx, ids!(bottom_nav_bar)).select(cx, tab as usize);
+        let marks = [ids!(mark_chats), ids!(mark_contacts), ids!(mark_invite), ids!(mark_settings)];
+        for (peer, path) in marks.into_iter().enumerate() {
+            let ink = if peer == tab as usize { vec4(1.0, 1.0, 1.0, 1.0) } else { look::color("soft") };
             let mut mark = self.ui.widget(cx, path);
-            script_apply_eval!(cx, mark, { draw_bg +: { lit: #(lit) } });
+            script_apply_eval!(cx, mark, { draw_text +: { color: #(ink) } });
         }
-        self.ensure_nav_icons(cx);
-    }
-
-    fn ensure_nav_icons(&mut self, cx: &mut Cx) {
-        if self.nav_icons_loaded {
-            return;
-        }
-        let marks: [(&[LiveId], &[u8]); 5] = [
-            (
-                ids!(mark_chats),
-                include_bytes!("../resources/nav/chats.webp"),
-            ),
-            (
-                ids!(mark_contacts),
-                include_bytes!("../resources/nav/contacts.webp"),
-            ),
-            (
-                ids!(mark_invite),
-                include_bytes!("../resources/nav/invite.webp"),
-            ),
-            (
-                ids!(mark_settings),
-                include_bytes!("../resources/nav/settings.webp"),
-            ),
-            (ids!(mark_lock), include_bytes!("../resources/nav/lock.webp")),
-        ];
-        for (path, bytes) in marks {
-            let img = self.ui.image(cx, path);
-            // A mark that fails to decode leaves a bare label; say so in the log.
-            if let Err(err) = img.load_image_from_data(cx, bytes) {
-                log!("nav mark {path:?} did not load: {err:?}");
-            }
-        }
-        self.nav_icons_loaded = true;
     }
 }
 

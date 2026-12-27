@@ -85,8 +85,6 @@ import_existing_key	Importar una clave existente
 create_new_identity	Crear una identidad nueva
 password_hint	Contraseña
 private_key_hex	Clave privada (hex)
-show	Mostrar
-hide	Ocultar
 unlock_with_biometrics	Desbloquear con biometría
 forgot_password	¿Olvidaste la contraseña?
 delete_identity	Eliminar la identidad de este dispositivo
@@ -157,7 +155,7 @@ secret_help	Necesitas la contraseña de la app para ver el secreto. Guarda las c
 nav_language	Idioma — idioma de esta app
 nav_log	Registro de la app — diagnóstico de la sesión
 nav_about	Disponibilidad y Acerca de
-language_body	Elige el idioma de esta app. Los nombres nativos necesitan las fuentes de escritura incluidas.
+language_body	Elige el idioma de esta app.
 current_password	Contraseña actual
 new_password	Contraseña nueva
 confirm_new_password	Confirmar contraseña nueva

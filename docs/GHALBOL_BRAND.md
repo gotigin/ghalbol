@@ -78,7 +78,7 @@ Palette is sampled from [`docs/assets/app_icon.png`](assets/app_icon.png): cool 
 Future communication products under the GhalBol brand will live in `apps/<product>/` following the same structure as `apps/ghalbol/`. Each product gets its own:
 - App crate with Keystore ID
 - Environment files (development.env, production.env)
-- Resource bundles (fonts, icons, optional `resources/nav/` marks)
+- Resource bundles (fonts, icons)
 - Per-app scripts (dev.sh, android-dev.sh, windows-dev.sh)
 - Tools entry (`tools/<product>-dev`, `tools/<product>-windows-dev`)
 - Its own Splash face copy (intent→face vocabulary recommended; palette may differ)

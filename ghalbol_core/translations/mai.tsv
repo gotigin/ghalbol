@@ -85,8 +85,6 @@ import_existing_key	पहिनेसँ रहल कुंजी आयात
 create_new_identity	नव पहिचान बनाउ
 password_hint	पासवर्ड
 private_key_hex	निजी कुंजी (हेक्स)
-show	देखाउ
-hide	नुकाउ
 unlock_with_biometrics	बायोमेट्रिक सँ खोलू
 forgot_password	पासवर्ड बिसरि गेलहुँ?
 delete_identity	एहि डिवाइससँ पहिचान मेटाउ
@@ -157,7 +155,7 @@ secret_help	गुप्त कुंजी देखबाक लेल ऐप 
 nav_language	भाषा — एहि ऐपक प्रदर्शन भाषा
 nav_log	ऐप लॉग — एहि सत्रक जाँच जानकारी
 nav_about	उपलब्धता आ परिचय
-language_body	एहि ऐपक भाषा चुनू। मूल नाम देखेबाक लेल संग आएल लिपि फॉन्ट चाही।
+language_body	एहि ऐपक भाषा चुनू।
 current_password	वर्तमान पासवर्ड
 new_password	नव पासवर्ड
 confirm_new_password	नव पासवर्डक पुष्टि करू

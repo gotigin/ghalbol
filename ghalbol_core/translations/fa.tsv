@@ -85,8 +85,6 @@ import_existing_key	وارد کردن کلید موجود
 create_new_identity	ساخت هویت جدید
 password_hint	گذرواژه
 private_key_hex	کلید خصوصی (هگزادسیمال)
-show	نمایش
-hide	پنهان کردن
 unlock_with_biometrics	باز کردن با اثر انگشت یا چهره
 forgot_password	گذرواژه را فراموش کرده‌اید؟
 delete_identity	حذف هویت از این دستگاه
@@ -157,7 +155,7 @@ secret_help	برای دیدن کلید محرمانه، گذرواژه برنا�
 nav_language	زبان — زبان نمایش این برنامه
 nav_log	گزارش برنامه — عیب‌یابی این نشست
 nav_about	در دسترس بودن و درباره
-language_body	زبان این برنامه را انتخاب کنید. نام‌های بومی به قلم‌های همراه برنامه نیاز دارند.
+language_body	زبان این برنامه را انتخاب کنید.
 current_password	گذرواژه فعلی
 new_password	گذرواژه جدید
 confirm_new_password	تکرار گذرواژه جدید

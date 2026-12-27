@@ -85,8 +85,6 @@ import_existing_key	Importa ċavetta eżistenti
 create_new_identity	Oħloq identità ġdida
 password_hint	Password
 private_key_hex	Ċavetta privata (eżadeċimali)
-show	Uri
-hide	Aħbi
 unlock_with_biometrics	Iftaħ bil-bijometrika
 forgot_password	Insejt il-password?
 delete_identity	Ħassar l-identità minn dan l-apparat
@@ -157,7 +155,7 @@ secret_help	Il-password tal-app hija meħtieġa biex tara s-sigriet. Żomm il-ba
 nav_language	Lingwa — il-lingwa tal-app
 nav_log	Reġistru tal-app — dijanjostika tas-sessjoni
 nav_about	Disponibbiltà u Dwar
-language_body	Agħżel il-lingwa ta' din l-app. L-ismijiet nattivi jeħtieġu t-tipi tal-ittri inklużi.
+language_body	Agħżel il-lingwa ta' din l-app.
 current_password	Password attwali
 new_password	Password ġdida
 confirm_new_password	Ikkonferma l-password il-ġdida

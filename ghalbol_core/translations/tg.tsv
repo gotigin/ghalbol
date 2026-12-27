@@ -79,8 +79,6 @@ import_existing_key	Воридоти калиди мавҷуда
 create_new_identity	Сохтани ҳувияти нав
 password_hint	Парол
 private_key_hex	Калиди махфӣ (шонздаҳӣ)
-show	Нишон додан
-hide	Пинҳон кардан
 unlock_with_biometrics	Кушодан бо биометрия
 forgot_password	Паролро фаромӯш кардед?
 delete_identity	Нест кардани ҳувият дар ин дастгоҳ
@@ -145,7 +143,7 @@ secret_help	Барои дидани калиди махфӣ пароли бар�
 nav_language	Забон — забони намоиши барнома
 nav_log	Сабти барнома — ташхиси ҷаласа
 nav_about	Ҳолат ва дар бораи барнома
-language_body	Забони ин барномаро интихоб кунед. Барои номҳои аслии забонҳо ҳуруфи дарунсохт лозим аст.
+language_body	Забони ин барномаро интихоб кунед.
 current_password	Пароли ҷорӣ
 new_password	Пароли нав
 confirm_new_password	Тасдиқи пароли нав
