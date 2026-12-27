@@ -116,8 +116,6 @@ file_paused	Í bið
 pause	Setja í bið
 resume	Halda áfram
 cancel	Hætta við
-playing	Spilar
-voice_note_progress	Talskilaboð  {elapsed} / {total}
 release_to_send	{time} · slepptu til að senda
 unmute	Kveikja á hljóði
 send_a_file	Senda skrá

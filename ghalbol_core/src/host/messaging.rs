@@ -826,6 +826,25 @@ pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()
 }
 
+/// How much of this voice note is behind, 0 to 1, and whether it plays now.
+pub fn voice_play_place(path: &str) -> (f32, bool) {
+    crate::voice_note::voice_play_place(path)
+}
+
+/// Go to this place in a voice note, 0 to 1.
+pub fn voice_play_seek(path: &str, part: f32) {
+    crate::voice_note::voice_play_seek(path, part);
+}
+
+/// How fast voice notes play, in percent.
+pub fn voice_speed() -> u32 {
+    crate::voice_note::voice_speed()
+}
+
+pub fn voice_speed_next() -> u32 {
+    crate::voice_note::voice_speed_next()
+}
+
 pub fn stop_voice_play() {
     crate::voice_note::stop_voice_play();
 }

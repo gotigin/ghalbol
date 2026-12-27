@@ -116,8 +116,6 @@ file_paused	થોભાવેલું
 pause	થોભાવો
 resume	ચાલુ રાખો
 cancel	રદ કરો
-playing	વાગે છે
-voice_note_progress	વૉઇસ નોટ  {elapsed} / {total}
 release_to_send	{time} · મોકલવા છોડો
 unmute	અનમ્યૂટ
 send_a_file	ફાઇલ મોકલો

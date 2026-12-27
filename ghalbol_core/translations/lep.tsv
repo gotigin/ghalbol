@@ -124,8 +124,6 @@ file_paused	Pause zuk
 pause	Pause
 resume	Continue zuk
 cancel	Cancel zuk
-playing	Aw pe ka-nyí
-voice_note_progress	Aw message  {elapsed} / {total}
 release_to_send	{time} · lyo-ná ká bryól
 unmute	Aw nyí
 send_a_file	File lyo

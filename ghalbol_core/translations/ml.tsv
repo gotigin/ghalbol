@@ -116,8 +116,6 @@ file_paused	താൽക്കാലികമായി നിർത്തി
 pause	താൽക്കാലികമായി നിർത്തുക
 resume	തുടരുക
 cancel	റദ്ദാക്കുക
-playing	പ്ലേ ചെയ്യുന്നു
-voice_note_progress	വോയ്‌സ് നോട്ട്  {elapsed} / {total}
 release_to_send	{time} · അയയ്ക്കാൻ വിടുക
 unmute	അൺമ്യൂട്ട്
 send_a_file	ഫയൽ അയയ്ക്കുക

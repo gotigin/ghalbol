@@ -124,8 +124,6 @@ file_paused	Satt på pause
 pause	Sett på pause
 resume	Fortsett
 cancel	Avbryt
-playing	Spiller av
-voice_note_progress	Talemelding  {elapsed} / {total}
 release_to_send	{time} · slipp for å sende
 unmute	Lyd på
 send_a_file	Send en fil

@@ -85,6 +85,8 @@ Product text acks travel on the **delivery** path ([GHALBOL_DELIVERY.md](GHALBOL
 
 One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thread by peer id and public key together so the chat is not empty while the roster preview exists. The UI reloads. It does not append.
 
+**Links.** A message is text from somebody else, so it reaches the system's opener in one way only: a web address that `web_links::find` recognised, that the person tapped, saw in full and chose to open (`web_links::open` checks it again). Fixed pages of ours go through `links.rs`. No page is fetched for a preview.
+
 ## Contact trust
 
 `is_known` and `is_blocked` live on the contact row. They are not on the wire.

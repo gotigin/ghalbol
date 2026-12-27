@@ -124,8 +124,6 @@ file_paused	Dayandırılıb
 pause	Fasilə ver
 resume	Davam et
 cancel	Ləğv et
-playing	Səsləndirilir
-voice_note_progress	Səsli mesaj  {elapsed} / {total}
 release_to_send	{time} · göndərmək üçün buraxın
 unmute	Səsi aç
 send_a_file	Fayl göndər

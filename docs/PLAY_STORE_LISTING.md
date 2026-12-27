@@ -23,10 +23,12 @@ Ghal Bol is a private messenger for two people: messages, voice notes, files, an
 - "Hide my address": your contacts never see your internet address
 
 **Everything a chat needs**
-- Replies, reactions, pinned messages, and delivered and read marks
+- Replies, reactions with any emoji, pinned messages, and delivered and read marks
 - Change a message after sending it. Both of you can see the earlier versions
 - Delete a message for both of you
-- Photos, voice notes and files. Large files go straight to the other device and continue after a break
+- Links open with a tap, after showing you the full address
+- Voice notes at 1.5 or double speed, and a bar to go back to any place
+- Photos and files. Large files go straight to the other device and continue after a break
 - "Show only this chat": hand somebody your phone without showing them your other chats
 
 **Easy to begin**

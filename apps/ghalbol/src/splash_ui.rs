@@ -762,6 +762,22 @@ script_mod! {
                                                                 else
                                                                     meta.tick.draw_text.color: #7A8B9C
                                                             }
+                                                        else if line.action == "voice"
+                                                            VoiceBubble{
+                                                                draw_bg.color: #D6E8FF
+                                                                bar.path: line.path
+                                                                bar.message_id: line.voice_mid
+                                                                bar.duration_ms: line.voice_ms
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: true
+                                                                meta.tick.text: line.tick
+                                                                if line.read == "1"
+                                                                    meta.tick.draw_text.color: #34B7F1
+                                                                else if line.read == "failed"
+                                                                    meta.tick.draw_text.color: #D84315
+                                                                else
+                                                                    meta.tick.draw_text.color: #7A8B9C
+                                                            }
                                                         else if line.action != ""
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -780,7 +796,6 @@ script_mod! {
                                                                     on_click: ||{
                                                                         mod.state.play_path = line.path
                                                                         mod.state.play_action = line.action
-                                                                        mod.state.play_voice_mid = line.voice_mid
                                                                         mod.state.play_gen = mod.state.play_gen + 1
                                                                     }
                                                                 }
@@ -1012,6 +1027,15 @@ script_mod! {
                                                                     }
                                                                 }
                                                             }
+                                                        else if line.action == "voice"
+                                                            VoiceBubble{
+                                                                draw_bg.color: #FFFFFF
+                                                                bar.path: line.path
+                                                                bar.message_id: line.voice_mid
+                                                                bar.duration_ms: line.voice_ms
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: false
+                                                            }
                                                         else if line.action != ""
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -1031,7 +1055,6 @@ script_mod! {
                                                                     on_click: ||{
                                                                         mod.state.play_path = line.path
                                                                         mod.state.play_action = line.action
-                                                                        mod.state.play_voice_mid = line.voice_mid
                                                                         mod.state.play_gen = mod.state.play_gen + 1
                                                                     }
                                                                 }
@@ -1184,6 +1207,7 @@ script_mod! {
                                                 for i, face in state.message_faces {
                                                     if face.mine == "1"
                                                         IconBtn{
+                                                            width: 40
                                                             text: face.text
                                                             draw_text.text_style.font_size: 20
                                                             draw_bg.color: #BFD9FF
@@ -1194,6 +1218,7 @@ script_mod! {
                                                         }
                                                     else
                                                         IconBtn{
+                                                            width: 40
                                                             text: face.text
                                                             draw_text.text_style.font_size: 20
                                                             on_click: ||{
@@ -1201,6 +1226,14 @@ script_mod! {
                                                                 mod.state.option_gen = mod.state.option_gen + 1
                                                             }
                                                         }
+                                                }
+                                                IconBtn{
+                                                    width: 40
+                                                    text: "\u{2b}"
+                                                    on_click: ||{
+                                                        mod.state.option = "more_faces"
+                                                        mod.state.option_gen = mod.state.option_gen + 1
+                                                    }
                                                 }
                                             } }
                                             for i, row in state.message_options {
@@ -1226,6 +1259,22 @@ script_mod! {
                                                     }
                                             }
                                         }
+                                    }
+                                }
+                                // Every emoji, in the place of the options (`emoji_grid.rs`).
+                                emoji_panel := SolidView{
+                                    visible: false
+                                    show_bg: true
+                                    draw_bg.color: #FFFFFF
+                                    width: Fill
+                                    height: Fit
+                                    flow: Down
+                                    padding: Inset{left: 8. right: 8. top: 6. bottom: 0.}
+                                    emoji_kinds := mod.widgets.EmojiGrid{ kinds: true }
+                                    emoji_scroll := VScroll{
+                                        height: Fit{max: FitBound.Rel{base: Base.Unused, factor: 0.6}}
+                                        padding: Inset{left: 0. right: 0. top: 4. bottom: 8.}
+                                        emoji_grid := mod.widgets.EmojiGrid{}
                                     }
                                 }
                                 // In the place of the composer while only this chat may be seen.

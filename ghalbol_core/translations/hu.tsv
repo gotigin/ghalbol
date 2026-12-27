@@ -124,8 +124,6 @@ file_paused	Szüneteltetve
 pause	Szünet
 resume	Folytatás
 cancel	Mégse
-playing	Lejátszás
-voice_note_progress	Hangüzenet  {elapsed} / {total}
 release_to_send	{time} · engedje el a küldéshez
 unmute	Némítás feloldása
 send_a_file	Fájl küldése

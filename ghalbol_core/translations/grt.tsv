@@ -124,8 +124,6 @@ file_paused	Dontonga
 pause	Dontongbo
 resume	Dakbabo
 cancel	Cancel ka·bo
-playing	Bajienga
-voice_note_progress	Ku·rang katta  {elapsed} / {total}
 release_to_send	{time} · watatna an·tibo
 unmute	Ku·rang ka·bo
 send_a_file	File watatbo

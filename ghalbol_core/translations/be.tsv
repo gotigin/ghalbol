@@ -116,8 +116,6 @@ file_paused	Прыпынена
 pause	Прыпыніць
 resume	Працягнуць
 cancel	Скасаваць
-playing	Прайграванне
-voice_note_progress	Галасавое паведамленне  {elapsed} / {total}
 release_to_send	{time} · адпусціце, каб адправіць
 unmute	Укл. мікрафон
 send_a_file	Адправіць файл

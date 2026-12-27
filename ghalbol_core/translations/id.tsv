@@ -116,8 +116,6 @@ file_paused	Dijeda
 pause	Jeda
 resume	Lanjutkan
 cancel	Batalkan
-playing	Memutar
-voice_note_progress	Pesan suara  {elapsed} / {total}
 release_to_send	{time} · lepas untuk mengirim
 unmute	Bunyikan
 send_a_file	Kirim file

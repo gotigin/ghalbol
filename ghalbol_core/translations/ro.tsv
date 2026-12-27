@@ -116,8 +116,6 @@ file_paused	În pauză
 pause	Pune pe pauză
 resume	Continuă
 cancel	Anulează
-playing	Se redă
-voice_note_progress	Mesaj vocal  {elapsed} / {total}
 release_to_send	{time} · eliberează pentru a trimite
 unmute	Pornește sunetul
 send_a_file	Trimite un fișier

@@ -86,10 +86,15 @@ script_mod! {
     // before this script runs. Point the classes themselves at WorldFonts
     // so every label, button, and field falls through to the script fonts.
     mod.widgets.Label.draw_text.text_style.font_family = WorldFonts
+    mod.widgets.LinkText.draw_text.text_style.font_family = WorldFonts
     mod.widgets.Button.draw_text.text_style.font_family = WorldFonts
     mod.widgets.TextInput.draw_text.text_style.font_family = WorldFonts
     mod.widgets.CallButton.draw_sign.text_style.font_family = WorldFonts
     mod.widgets.CallButton.draw_word.text_style.font_family = WorldFonts
+    mod.widgets.VoiceBar.draw_sign.text_style.font_family = WorldFonts
+    mod.widgets.VoiceBar.draw_time.text_style.font_family = WorldFonts
+    mod.widgets.VoiceBar.draw_speed.text_style.font_family = WorldFonts
+    mod.widgets.EmojiGrid.draw_text.text_style.font_family = WorldFonts
     mod.widgets.CallStage.draw_mark.text_style.font_family = WorldFonts
     mod.widgets.CallStage.draw_note.text_style.font_family = WorldFonts
 
@@ -513,9 +518,8 @@ script_mod! {
                     text_overflow: Ellipsis
                 }
             }
-            body := Label{
+            body := LinkText{
                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                flow: Right{wrap: true}
                 text: ""
                 draw_text.color: #0B1220
                 draw_text.text_style.font_size: 15
@@ -854,6 +858,41 @@ script_mod! {
             }
         }
     }
+    let VoiceBubble = RoundedView{
+        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+        height: Fit
+        flow: Down
+        align: Align{x: 1.0}
+        spacing: 0
+        padding: Inset{left: 10. right: 8. top: 6. bottom: 6.}
+        margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
+        draw_bg.border_size: 0.0
+        draw_bg.border_radius: 12.0
+        draw_bg.color: #FFFFFF
+        bar := mod.widgets.VoiceBar{}
+        meta := View{
+            width: Fit
+            height: Fit
+            flow: Right
+            spacing: 4
+            align: Align{y: 0.5}
+            caption := Label{
+                width: Fit{max: FitBound.Abs(220.)}
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 11
+                max_lines: 1
+                text_overflow: Ellipsis
+            }
+            tick := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 12
+                draw_text.text_style.font_family: WorldFonts
+            }
+        }
+    }
     // What both people think of the message above; it touches that bubble.
     // Rows of `chat_log`. A render reuses the row drawn at the same place before, and what the new
     // one does not name keeps its old value: every kind of row names all of its layout.
@@ -1014,6 +1053,7 @@ script_mod! {
     mod.widgets.DayMark = DayMark
     mod.widgets.ReactionRow = ReactionRow
     mod.widgets.PhotoBubble = PhotoBubble
+    mod.widgets.VoiceBubble = VoiceBubble
     mod.widgets.Panel = Panel
     mod.widgets.Bar = Bar
     mod.widgets.RailTab = RailTab

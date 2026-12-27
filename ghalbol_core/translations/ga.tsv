@@ -116,8 +116,6 @@ file_paused	Ar sos
 pause	Cuir ar sos
 resume	Lean ar aghaidh
 cancel	Cealaigh
-playing	Á sheinm
-voice_note_progress	Nóta gutha  {elapsed} / {total}
 release_to_send	{time} · scaoil chun é a sheoladh
 unmute	Díbhalbhaigh
 send_a_file	Seol comhad

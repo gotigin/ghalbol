@@ -34,8 +34,11 @@ mod app_only_chat;
 mod app_shell;
 mod app_voice_note;
 mod page_drag;
+mod link_text;
 mod menu_row;
 mod pane_divider;
+mod voice_bar;
+mod emoji_grid;
 
 use std::collections::HashMap;
 use makepad_widgets::*;
@@ -336,6 +339,9 @@ pub struct App {
     /// Id of the message whose options are open; empty when none are.
     #[rust]
     message_menu: String,
+    /// The link its options are for; empty while they are for the message.
+    #[rust]
+    tapped_link: String,
     #[rust]
     seen_option: f64,
     /// Message that the next text answers.
@@ -369,12 +375,6 @@ pub struct App {
     /// Live with the person of the open chat (`app_live.rs`).
     #[rust]
     live_chat: LiveChat,
-    /// Voice-note playback was active on the previous poll (drives progress refresh).
-    #[rust]
-    voice_playing_ui: bool,
-    /// Last voice-play elapsed second painted (throttle transcript refresh).
-    #[rust]
-    voice_play_tick_sec: u32,
     /// Last status strip painted above the transcript (skip `chat_log.render` on poll).
     #[rust]
     painted_call_strip: String,
@@ -388,7 +388,10 @@ impl AppMain for App {
         crate::call_stage::script_mod(vm);
         crate::call_button::script_mod(vm);
         crate::menu_row::script_mod(vm);
+        crate::link_text::script_mod(vm);
         crate::pane_divider::script_mod(vm);
+        crate::voice_bar::script_mod(vm);
+        crate::emoji_grid::script_mod(vm);
         crate::bubble_foot::script_mod(vm);
         crate::splash_faces::script_mod(vm);
         // Before the first namespace read: `GHALBOL_APP_ID` picks the data directory.
@@ -425,7 +428,6 @@ impl AppMain for App {
                     play_gen: 0
                     play_path: ""
                     play_action: ""
-                    play_voice_mid: ""
                     lang_gen: 0
                     message_faces: []
                     message_options: []

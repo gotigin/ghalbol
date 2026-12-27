@@ -124,8 +124,6 @@ file_paused	Kumisiwe okwesikhashana
 pause	Misa okwesikhashana
 resume	Qhubeka
 cancel	Khansela
-playing	Kuyadlala
-voice_note_progress	Inothi lezwi  {elapsed} / {total}
 release_to_send	{time} · yekela ukuze uthumele
 unmute	Susa ukuthulisa
 send_a_file	Thumela ifayela

@@ -124,8 +124,6 @@ file_paused	Në pauzë
 pause	Vendos në pauzë
 resume	Vazhdo
 cancel	Anulo
-playing	Po luhet
-voice_note_progress	Mesazh zanor  {elapsed} / {total}
 release_to_send	{time} · lësho për ta dërguar
 unmute	Rikthe zërin
 send_a_file	Dërgo një skedar
