@@ -79,9 +79,10 @@ At most 500 characters.
 Ghal Bol is new from the ground up:
 - Clearer voice and video calls
 - Messages arrive while you use other apps
-- Replies, reactions, pinned messages, and changing a sent message
-- Large files, straight to the other device
-- Get your account back: a copy in your own Google backup or in a file
+- Replies, reactions, forwarding, search, and changing a sent message
+- Photos with captions, and large files straight to the other device
+- Dark look, and muting a chat
+- Get your account back from your own Google backup or a file
 - Hide your internet address
 - Show only one chat when you hand over your phone
 
