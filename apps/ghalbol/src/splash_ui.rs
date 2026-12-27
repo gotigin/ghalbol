@@ -960,7 +960,7 @@ script_mod! {
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         flow: Right{wrap: true}
                                                                         text: line.words
-                                                                        draw_text.color: #0B1220
+                                                                        draw_text.color: look.ink
                                                                         draw_text.text_style.font_size: 15
                                                                         max_lines: 1000000
                                                                     }
@@ -1031,7 +1031,7 @@ script_mod! {
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         flow: Right{wrap: true}
                                                                         text: line.words
-                                                                        draw_text.color: #0B1220
+                                                                        draw_text.color: look.ink
                                                                         draw_text.text_style.font_size: 15
                                                                         max_lines: 1000000
                                                                     }
@@ -1850,7 +1850,27 @@ script_mod! {
                             width: Fill
                             height: Fit
                             flow: Right
+                            spacing: 14
+                            align: Align{y: 0.5}
                             back_button := Quiet{ text: "Back" }
+                            // Here where a field stands above the list.
+                            people_title := Label{
+                                visible: false
+                                width: Fill
+                                text: ""
+                                draw_text.color: look.ink
+                                draw_text.max_lines: 1
+                                draw_text.text_overflow: Ellipsis
+                                draw_text.text_style.font_family: WorldFonts
+                                draw_text.text_style.font_size: 18
+                            }
+                        }
+                        // Outside the scroller, so that it stays while the list below moves.
+                        people_search := Field{
+                            visible: false
+                            empty_text: "Search contacts…"
+                            width: Fill
+                            height: Fit
                         }
                         sheet_scroll := VScroll{
                             spacing: 14
@@ -1861,21 +1881,36 @@ script_mod! {
                                 flow: Down
                                 spacing: 12
                                 on_render: ||{
-                                    sheet_title := Selectable{
-                                        width: Fill
-                                        text: state.sheet_title
-                                        draw_text.color: look.ink
-                                        draw_text.text_style.font_size: 22
-                                    }
-                                    sheet_body := Selectable{
-                                        width: Fill
-                                        text: state.sheet_body
-                                        draw_text.color: look.soft
-                                    }
+                                    if state.people_action != "choose"
+                                        sheet_title := Selectable{
+                                            width: Fill
+                                            text: state.sheet_title
+                                            draw_text.color: look.ink
+                                            draw_text.text_style.font_size: 22
+                                        }
+                                    if state.people_action != "choose" || state.sheet_body != ""
+                                        sheet_body := Selectable{
+                                            width: Fill
+                                            text: state.sheet_body
+                                            draw_text.color: look.soft
+                                        }
                                     // One button a person: the name opens the chat; with an
                                     // action the name stands beside the button for it.
                                     for i, row in state.people {
-                                        if state.people_action == ""
+                                        if state.people_action == "choose"
+                                            MenuRow{
+                                                sign: row.sign
+                                                margin: 0
+                                                draw_text.max_lines: 1
+                                                draw_bg.color: if row.on { look.mine } else { look.card }
+                                                draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
+                                                text: row.name
+                                                on_click: ||{
+                                                    mod.state.person = row.pk
+                                                    mod.state.person_gen = mod.state.person_gen + 1
+                                                }
+                                            }
+                                        else if state.people_action == ""
                                             Quiet{
                                                 width: Fill
                                                 align: Align{x: 0 y: 0.5}

@@ -1383,6 +1383,7 @@ impl App {
             ids!(pk_input),
             ids!(alias_input),
             ids!(search_input),
+            ids!(people_search),
             ids!(contact_hide_address_warning_lbl),
         ] {
             self.ui.text_input(cx, id).set_text(cx, "");
@@ -1516,6 +1517,7 @@ impl App {
             mod.state.sheet_body = #(body)
             mod.state.languages = []
             mod.state.people = []
+            mod.state.people_action = ""
             ui.sheet_action.set_text(#(action))
             ui.status_row.set_visible(false)
             ui.invite_frame.set_visible(#(show_invite))
@@ -1534,6 +1536,9 @@ impl App {
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, show_paste);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, show_pk);
         self.ui.widget(cx, ids!(alias_row)).set_visible(cx, show_alias);
+        for id in [ids!(people_search), ids!(people_title)] {
+            self.ui.widget(cx, id).set_visible(cx, page == crate::app_forward::PAGE);
+        }
         self.mask_page_fields(cx);
         if paste_secret {
             self.ui
@@ -1870,14 +1875,14 @@ impl App {
         self.show_chat_notice(cx, msg, true);
     }
 
-    pub(crate) fn show_attach_result(&mut self, cx: &mut Cx, sent: Result<(), String>) {
-        let queued = sent.is_ok();
+    /// `sent` holds what to say when it went well (a key of the language packs).
+    pub(crate) fn show_send_result(&mut self, cx: &mut Cx, sent: Result<&'static str, String>) {
         match sent {
-            Ok(()) => self.show_call_line(cx, i18n::tr("msg_file_queued")),
+            Ok(note) => {
+                self.show_call_line(cx, i18n::tr(note));
+                self.refresh_transcript(cx);
+            }
             Err(e) => self.show_chat_error(cx, e),
-        }
-        if queued {
-            self.refresh_transcript(cx);
         }
     }
 

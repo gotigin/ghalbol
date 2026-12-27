@@ -472,3 +472,7 @@ unmute_messages	Poista viestien mykistys
 mute_hours	8 tunniksi
 mute_week	1 viikoksi
 mute_always	Aina
+
+# ——— Photos and passing on ———
+forward	Välitä
+forwarded	Välitetty

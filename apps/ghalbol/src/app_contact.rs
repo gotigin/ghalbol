@@ -168,6 +168,8 @@ impl App {
                 Ok(()) => self.open_page(cx, "blocked"),
                 Err(e) => self.sync_sheet_body_text(cx, &i18n::shown_error(&e)),
             }
+        } else if self.page == crate::app_forward::PAGE {
+            self.toggle_who_gets(cx, &peer);
         }
     }
 

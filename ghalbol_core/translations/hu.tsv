@@ -494,3 +494,7 @@ unmute_messages	Üzenetek némításának feloldása
 mute_hours	8 órára
 mute_week	1 hétre
 mute_always	Mindig
+
+# ——— Photos and passing on ———
+forward	Továbbítás
+forwarded	Továbbítva

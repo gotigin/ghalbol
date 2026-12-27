@@ -494,3 +494,7 @@ unmute_messages	Slå på ljudet för meddelanden
 mute_hours	I 8 timmar
 mute_week	I 1 vecka
 mute_always	Alltid
+
+# ——— Photos and passing on ———
+forward	Vidarebefordra
+forwarded	Vidarebefordrat

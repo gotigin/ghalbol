@@ -494,3 +494,7 @@ unmute_messages	Wyłącz wyciszenie wiadomości
 mute_hours	Na 8 godzin
 mute_week	Na 1 tydzień
 mute_always	Zawsze
+
+# ——— Photos and passing on ———
+forward	Przekaż dalej
+forwarded	Przekazano dalej

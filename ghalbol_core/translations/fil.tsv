@@ -472,3 +472,7 @@ unmute_messages	I-unmute ang mga mensahe
 mute_hours	Sa loob ng 8 oras
 mute_week	Sa loob ng 1 linggo
 mute_always	Palagi
+
+# ——— Photos and passing on ———
+forward	Ipasa
+forwarded	Naipasa na

@@ -494,3 +494,7 @@ unmute_messages	འཕྲིན་ཡིག་གི་སྒྲ་ཁ་ཕྱ�
 mute_hours	ཆུ་ཚོད་ 8 རིང
 mute_week	གཟའ་འཁོར་ 1 རིང
 mute_always	རྟག་པར
+
+# ——— Photos and passing on ———
+forward	གཞན་ལ་བརྒྱུད་གཏོང་
+forwarded	བརྒྱུད་བཏང་ཟིན།

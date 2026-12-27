@@ -494,3 +494,7 @@ unmute_messages	Хабарлардың дыбысын қосу
 mute_hours	8 сағатқа
 mute_week	1 аптаға
 mute_always	Әрқашан
+
+# ——— Photos and passing on ———
+forward	Қайта бағыттау
+forwarded	Қайта бағытталды

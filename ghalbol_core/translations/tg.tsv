@@ -472,3 +472,7 @@ unmute_messages	Фаъол кардани садои паёмҳо
 mute_hours	Барои 8 соат
 mute_week	Барои 1 ҳафта
 mute_always	Ҳамеша
+
+# ——— Photos and passing on ———
+forward	Ба дигарон фиристодан
+forwarded	Ба дигарон фиристода шуд

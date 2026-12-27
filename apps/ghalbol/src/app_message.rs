@@ -36,6 +36,8 @@ pub(crate) struct Row {
     /// What was written below a photo or file, if anything, else the line that names it.
     text: String,
     has_caption: bool,
+    /// Its content is on this device.
+    is_here: bool,
     outgoing: bool,
     my_reaction: String,
     reply_to: String,
@@ -62,6 +64,11 @@ impl Row {
             kind: line.kind.clone(),
             text: if line.caption.is_empty() { line.text.clone() } else { line.caption.clone() },
             has_caption: !line.caption.is_empty(),
+            is_here: match line.kind.as_str() {
+                "voice" => !line.audio_path.is_empty(),
+                "attachment_offer" => !line.local_path.is_empty(),
+                _ => !line.text.trim().is_empty(),
+            },
             outgoing: line.outgoing,
             my_reaction: line.my_reaction.clone(),
             reply_to: line.reply_to.as_ref().map(|q| q.id.clone()).unwrap_or_default(),
@@ -103,6 +110,9 @@ impl Row {
                 Some(FileStanding::Cancelled | FileStanding::Gone) | None => {}
             }
             out.push(("reply", "reply"));
+            if self.is_here {
+                out.push(("forward", "forward"));
+            }
             if self.is_text() || self.has_caption {
                 out.push(("copy", "copy"));
             }
@@ -133,6 +143,7 @@ fn option_sign(action: &str) -> &'static str {
         "file_resume" => "\u{f04b}",
         "file_cancel" => "\u{f00d}",
         "reply" => "\u{f3e5}",
+        "forward" => "\u{f064}",
         "copy" | "copy_link" => "\u{f0c5}",
         "open_link" => "\u{f35d}",
         "edit" => "\u{f304}",
@@ -451,6 +462,10 @@ impl App {
                 self.reply_to_row(cx, row);
                 return;
             }
+            "forward" => {
+                self.ask_who_gets(cx, &id);
+                return;
+            }
             "edit" => {
                 self.edit_row(cx, row);
                 return;
@@ -472,6 +487,10 @@ impl App {
                     || self.editing.as_ref().is_some_and(|e| e.id == id);
                 if option.starts_with("delete") && in_use {
                     self.set_reply(cx, None);
+                }
+                if option.starts_with("delete") && self.chat_rows.len() == 1 {
+                    // An empty chat is right this time (see `keep_painted_transcript`).
+                    self.chat_lines_len = 0;
                 }
                 self.refresh_transcript(cx);
             }
@@ -587,6 +606,7 @@ impl App {
     /// Lock and logout: message texts and photos leave the screens' memory.
     pub(crate) fn forget_messages(&mut self, cx: &mut Cx) {
         self.drop_files_to_send(cx);
+        self.forward = None;
         chat_photo::forget_all();
         self.close_message_menu(cx);
         self.set_reply(cx, None);
@@ -778,6 +798,7 @@ mod tests {
             kind: kind.into(),
             text: String::new(),
             has_caption: false,
+            is_here: true,
             outgoing,
             my_reaction: String::new(),
             reply_to: String::new(),

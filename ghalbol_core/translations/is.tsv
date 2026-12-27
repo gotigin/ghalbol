@@ -472,3 +472,7 @@ unmute_messages	Kveikja á hljóði skilaboða
 mute_hours	Í 8 klukkustundir
 mute_week	Í 1 viku
 mute_always	Alltaf
+
+# ——— Photos and passing on ———
+forward	Áframsenda
+forwarded	Áframsent

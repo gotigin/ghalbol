@@ -585,27 +585,27 @@ pub fn take_qr_picture_join() -> Option<Result<String, String>> {
     lock_slot(qr_join_slot()).result.take()
 }
 
-// --- Send a file (a large one is read to its end first) --------------------------
+// --- Send files and forward (a large file is read to its end first) --------------------------
 
-fn sent_files() -> &'static Mutex<Vec<Result<(), String>>> {
-    static S: Mutex<Vec<Result<(), String>>> = Mutex::new(Vec::new());
+fn sent() -> &'static Mutex<Vec<Result<&'static str, String>>> {
+    static S: Mutex<Vec<Result<&'static str, String>>> = Mutex::new(Vec::new());
     &S
 }
 
-/// Run `send` off the UI thread; [`take_sent_file`] gives its result.
-pub fn send_file(send: impl FnOnce() -> Result<(), String> + Send + 'static) {
+/// Run `send` off the UI thread; [`take_sent`] gives its result, `note` if it went well.
+pub fn send_off(note: &'static str, send: impl FnOnce() -> Result<(), String> + Send + 'static) {
     let started = std::thread::Builder::new().name("ghalbol-send-file".into()).spawn(move || {
-        let sent = send();
-        lock_slot(sent_files()).push(sent);
+        let result = send().map(|()| note);
+        lock_slot(sent()).push(result);
         wake_ui();
     });
     if let Err(e) = started {
-        lock_slot(sent_files()).push(Err(e.to_string()));
+        lock_slot(sent()).push(Err(e.to_string()));
     }
 }
 
-pub fn take_sent_file() -> Option<Result<(), String>> {
-    lock_slot(sent_files()).pop()
+pub fn take_sent() -> Option<Result<&'static str, String>> {
+    lock_slot(sent()).pop()
 }
 
 /// A new number for each page before sending, so that a late answer is not taken for the wrong one.

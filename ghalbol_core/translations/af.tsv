@@ -494,3 +494,7 @@ unmute_messages	Ontdemp boodskappe
 mute_hours	Vir 8 uur
 mute_week	Vir 1 week
 mute_always	Altyd
+
+# ——— Photos and passing on ———
+forward	Stuur aan
+forwarded	Aangestuur

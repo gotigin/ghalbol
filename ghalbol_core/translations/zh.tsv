@@ -494,3 +494,7 @@ unmute_messages	取消消息静音
 mute_hours	8 小时
 mute_week	1 周
 mute_always	始终
+
+# ——— Photos and passing on ———
+forward	转发
+forwarded	已转发

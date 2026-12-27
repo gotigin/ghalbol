@@ -494,3 +494,7 @@ unmute_messages	Uključi zvuk poruka
 mute_hours	Na 8 sati
 mute_week	Na 1 tjedan
 mute_always	Uvijek
+
+# ——— Photos and passing on ———
+forward	Proslijedi
+forwarded	Proslijeđeno

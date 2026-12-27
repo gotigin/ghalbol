@@ -494,3 +494,7 @@ unmute_messages	Bật thông báo tin nhắn
 mute_hours	Trong 8 giờ
 mute_week	Trong 1 tuần
 mute_always	Luôn luôn
+
+# ——— Photos and passing on ———
+forward	Chuyển tiếp
+forwarded	Đã chuyển tiếp

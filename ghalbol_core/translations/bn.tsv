@@ -472,3 +472,7 @@ unmute_messages	মেসেজ আনমিউট করুন
 mute_hours	8 ঘণ্টার জন্য
 mute_week	1 সপ্তাহের জন্য
 mute_always	সবসময়
+
+# ——— Photos and passing on ———
+forward	ফরওয়ার্ড করুন
+forwarded	ফরওয়ার্ড করা হয়েছে

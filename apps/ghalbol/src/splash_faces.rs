@@ -893,7 +893,7 @@ script_mod! {
             padding: 0
             flow: Right{wrap: true}
             text: ""
-            draw_text.color: #0B1220
+            draw_text.color: look.ink
             draw_text.text_style.font_size: 15
             max_lines: 1000000
         }

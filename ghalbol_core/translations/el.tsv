@@ -494,3 +494,7 @@ unmute_messages	Κατάργηση σίγασης μηνυμάτων
 mute_hours	Για 8 ώρες
 mute_week	Για 1 εβδομάδα
 mute_always	Πάντα
+
+# ——— Photos and passing on ———
+forward	Προώθηση
+forwarded	Προωθήθηκε

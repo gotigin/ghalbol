@@ -472,3 +472,7 @@ unmute_messages	Įjungti žinučių garsą
 mute_hours	8 valandoms
 mute_week	1 savaitei
 mute_always	Visada
+
+# ——— Photos and passing on ———
+forward	Persiųsti
+forwarded	Persiųsta

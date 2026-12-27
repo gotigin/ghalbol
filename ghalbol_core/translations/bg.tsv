@@ -472,3 +472,7 @@ unmute_messages	Включване на звука на съобщенията
 mute_hours	За 8 часа
 mute_week	За 1 седмица
 mute_always	Винаги
+
+# ——— Photos and passing on ———
+forward	Препрати
+forwarded	Препратено
