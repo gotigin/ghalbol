@@ -3,6 +3,7 @@
 # Called by apps/ghalbol/scripts/msix.sh after it exports:
 #   GHALBOL_APP_DIR, GHALBOL_BIN_NAME, GHALBOL_MSIX_NAME (display label),
 #   GHALBOL_MSIX_IDENTITY (Identity Name — never change once published),
+#   GHALBOL_MSIX_PUBLISHER, GHALBOL_MSIX_PUBLISHER_DISPLAY (from Partner Center too),
 #   GHALBOL_MSI_PKG_PROD / GHALBOL_MSI_PKG_DEV (reuse Windows package dirs),
 #   GHALBOL_MSI_PACKAGE_PROD (script that builds the Windows folder package).
 #
@@ -11,9 +12,6 @@
 #
 # Packs with Microsoft makemsix on Linux (valid AppxBlockMap for Partner Center).
 # Bash + ImageMagick.
-#
-# Publisher CN must match Partner Center. Override:
-#   GHALBOL_MSIX_PUBLISHER='CN=…' GHALBOL_MSIX_PUBLISHER_DISPLAY='…'
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -27,10 +25,8 @@ MODE="${1:-prod}"
 : "${GHALBOL_MSI_PKG_DEV:?}"
 : "${GHALBOL_MSI_PACKAGE_PROD:?}"
 
-# As Partner Center shows them under Product identity. The Store refuses a package
-# with other values.
-PUBLISHER="${GHALBOL_MSIX_PUBLISHER:-CN=373E2948-B702-453F-A991-0E7B4F78F562}"
-PUBLISHER_DISPLAY="${GHALBOL_MSIX_PUBLISHER_DISPLAY:-Mearaj Bhagad}"
+PUBLISHER="${GHALBOL_MSIX_PUBLISHER:?}"
+PUBLISHER_DISPLAY="${GHALBOL_MSIX_PUBLISHER_DISPLAY:?}"
 
 case "$MODE" in
   prod|production)

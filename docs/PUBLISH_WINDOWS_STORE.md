@@ -3,10 +3,8 @@
 Store package: **MSIX**  
 Desktop id: **`com.ghalbol`**  
 Product name: **GhalBol**  
-Identity Name (stable — never rename after publish): **`MearajBhagad.GhalBol`**  
-(Partner Center **Package/Identity/Name**. Package family `MearajBhagad.GhalBol_661bt7pvxaxg0`, Store ID `9NXWP3HHT4V5`.)  
-Publisher default: **`CN=373E2948-B702-453F-A991-0E7B4F78F562`** · Display: **`Mearaj Bhagad`**  
-All three are copied from Partner Center, Product identity, on 2026-12-27. The Store refuses a package with other values. `GHALBOL_MSIX_PUBLISHER` and `GHALBOL_MSIX_PUBLISHER_DISPLAY` override them.  
+Store account: the company's Partner Center account (GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED)  
+Identity: **not reserved yet**. When the name GhalBol is reserved there, copy the three values of its Product identity page into `apps/ghalbol/scripts/msix.sh` (one place, stand-ins until then) and here. The Store refuses a package with other values, and the Identity Name never changes after the first publish.  
 Product version: Cargo `version` in [`../apps/ghalbol/Cargo.toml`](../apps/ghalbol/Cargo.toml) → MSIX `a.b.c.0`.  
 Local data: `%LOCALAPPDATA%\com.ghalbol\data` (packaged classic / mediumIL — same path as the MSI).  
 Publisher shown in the sideload uninstall entry: **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**
@@ -32,10 +30,6 @@ Publisher shown in the sideload uninstall entry: **GOTIGIN SOFTWARE & HARDWARE P
 From the workspace root:
 
 ```bash
-# Optional — already the packer defaults:
-# export GHALBOL_MSIX_PUBLISHER='CN=373E2948-B702-453F-A991-0E7B4F78F562'
-# export GHALBOL_MSIX_PUBLISHER_DISPLAY='Mearaj Bhagad'
-
 ./apps/ghalbol/scripts/msix.sh
 # optional: ./apps/ghalbol/scripts/msix.sh dev   → dist/GhalBol Dev-*.msix
 ```
@@ -137,7 +131,7 @@ The MSI installs to `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `
 ## After upload
 
 - Install from Store (or sideload signed MSIX); create an identity; upgrade once and confirm `%LOCALAPPDATA%\com.ghalbol\data` survives
-- Never change Identity Name `MearajBhagad.GhalBol` after the first Store publish
+- Never change the Identity Name after the first Store publish
 
 ## Related
 
