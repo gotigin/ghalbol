@@ -14,14 +14,14 @@ data_deletion	Gegevens verwijderen
 cancellation	Opzegging
 about	Over ons
 back_home	Terug naar start
-home_title	Ghal Bol — versleutelde messenger
+home_title	GhalBol — versleutelde messenger
 hero_title	Versleutelde chat die van jou is.
 hero_lede	1:1-tekst en spraak-/videogesprekken — geen telefoonnummer, sleutels en transcripties op je apparaat.
 cta_see	Bekijk de messenger
 cta_play	Haal het op Play
-hero_alt	Ghal Bol: realtime, privé, berichten en gesprekken rechtstreeks tussen apparaten
+hero_alt	GhalBol: realtime, privé, berichten en gesprekken rechtstreeks tussen apparaten
 product_eyebrow	Product
-product_title	Ghal Bol-messenger
+product_title	GhalBol-messenger
 feat_e2e_title	Chat van eind tot eind
 feat_e2e_body	Berichten worden op je apparaat verzegeld. De bezorgbus bevat alleen ondoorzichtige cijfertekst totdat de ontvanger bevestigt.
 feat_call_title	Spraak- en videogesprekken
@@ -30,31 +30,31 @@ feat_id_title	Identiteit op het apparaat
 feat_id_body	Elke installatie maakt een lokale cryptografische identiteit. Uitnodigen met QR of link — zonder telefoonnummer of social login.
 cta_google_play	Google Play
 cta_linux_dl	Linux-download
-invite_eyebrow	Ghal Bol · Uitnodigingen
+invite_eyebrow	GhalBol · Uitnodigingen
 invite_band_title	Eén scan. Verbinden zodra je online bent.
-invite_step1	Deel je link https://ghalbol.com/connect/… of de QR via Uitnodigen in Ghal Bol.
-invite_step2	De ander opent die in Ghal Bol (of installeert eerst via Play of Linux).
+invite_step1	Deel je link https://ghalbol.com/connect/… of de QR via Uitnodigen in GhalBol.
+invite_step2	De ander opent die in GhalBol (of installeert eerst via Play of Linux).
 invite_step3	Als beiden bereikbaar zijn, verbinden chat en gesprekken.
-plat_eyebrow	Ghal Bol · Platformen
+plat_eyebrow	GhalBol · Platformen
 plat_title	Vandaag Android en Linux
 plat_android	Android
-plat_android_body	Installeer Ghal Bol via Play. Geverifieerde App Links openen uitnodigingen rechtstreeks in de app als dat kan.
+plat_android_body	Installeer GhalBol via Play. Geverifieerde App Links openen uitnodigingen rechtstreeks in de app als dat kan.
 cta_open_play	Play Store openen
 plat_linux	Linux x86_64
 plat_linux_body	Pak het release-archief uit, daarna ./install.sh (per gebruiker) of ./run.sh om het ter plaatse te proberen.
 names_eyebrow	Namen
 names_title	Handelsmerk, bedrijf, merk
-names_body	Gotigin is het handelsmerk (Waar technologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is het bedrijf. Ghal Bol is het merk voor communicatieproducten; deze site is ghalbol.com. De messenger is wat er vandaag uitkomt. Pakketnamen en het domein blijven ghalbol — één woord. Er is geen apart merk in camel case.
+names_body	Gotigin is het handelsmerk (Waar technologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is het bedrijf. GhalBol is het merk voor communicatieproducten; deze site is ghalbol.com. De messenger is wat er vandaag uitkomt. Pakketnamen en het domein blijven ghalbol — één woord.
 linux_eyebrow	Bureaublad
-linux_title	Ghal Bol voor Linux
+linux_title	GhalBol voor Linux
 linux_lead	Productiepakket voor x86_64. Pak het archief uit en voer daarna ./install.sh uit (per gebruiker, in ~/.local) of ./run.sh om het ter plaatse te proberen.
 linux_download	Linux-pakket downloaden
 invite_kicker	Uitnodiging
-invite_h1	Meedoen op Ghal Bol
+invite_h1	Meedoen op GhalBol
 invite_embedded_title	Geopend in een andere app (bijv. WhatsApp)
-invite_embedded_body	Deze ingebouwde browser kan Ghal Bol niet openen. Tik op het menu en open deze pagina in Chrome, of kopieer de app-link en plak die in Ghal Bol → Deelnemen.
-invite_hint	Tik hieronder op Openen in Ghal Bol. Gebeurt er niets, kopieer dan de app-link en plak die in Ghal Bol (Deelnemen).
-invite_open	Openen in Ghal Bol
+invite_embedded_body	Deze ingebouwde browser kan GhalBol niet openen. Tik op het menu en open deze pagina in Chrome, of kopieer de app-link en plak die in GhalBol → Deelnemen.
+invite_hint	Tik hieronder op Openen in GhalBol. Gebeurt er niets, kopieer dan de app-link en plak die in GhalBol (Deelnemen).
+invite_open	Openen in GhalBol
 copy_web	Weblink kopiëren
 copy_app	App-link kopiëren
 invite_install	App installeren
@@ -63,7 +63,7 @@ copy_done	{label} gekopieerd
 copy_prompt	Kopieer deze {label}
 label_web	Weblink
 label_app	App-link
-notfound_title	Pagina niet gevonden — Ghal Bol
+notfound_title	Pagina niet gevonden — GhalBol
 notfound_h1	Pagina niet gevonden
 notfound_body	Op dit adres staat niets. Een uitnodigingslink ziet er zo uit: ghalbol.com/connect/… — kijk of die helemaal is gekopieerd.
 lang_search_placeholder	Zoek in {n} talen…

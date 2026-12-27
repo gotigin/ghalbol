@@ -14,14 +14,14 @@ data_deletion	Xóa dữ liệu
 cancellation	Hủy
 about	Giới thiệu
 back_home	Về trang chủ
-home_title	Ghal Bol — trình nhắn tin mã hóa
+home_title	GhalBol — trình nhắn tin mã hóa
 hero_title	Trò chuyện mã hóa thuộc về bạn.
 hero_lede	Chữ 1:1 và cuộc gọi thoại/video — không số điện thoại; khóa và bản ghi trên thiết bị của bạn.
 cta_see	Xem trình nhắn tin
 cta_play	Lấy trên Play
-hero_alt	Ghal Bol: tức thì, riêng tư, tin nhắn và cuộc gọi trực tiếp giữa các thiết bị
+hero_alt	GhalBol: tức thì, riêng tư, tin nhắn và cuộc gọi trực tiếp giữa các thiết bị
 product_eyebrow	Sản phẩm
-product_title	Trình nhắn tin Ghal Bol
+product_title	Trình nhắn tin GhalBol
 feat_e2e_title	Trò chuyện đầu cuối
 feat_e2e_body	Tin nhắn được niêm trên thiết bị của bạn. Hộp chuyển chỉ giữ mật mã mờ cho đến khi người nhận xác nhận.
 feat_call_title	Cuộc gọi thoại và video
@@ -30,31 +30,31 @@ feat_id_title	Danh tính của chính thiết bị
 feat_id_body	Mỗi lần cài tạo một danh tính mật mã tại chỗ. Mời bằng QR hoặc liên kết — không số điện thoại, không đăng nhập mạng xã hội.
 cta_google_play	Google Play
 cta_linux_dl	Tải Linux
-invite_eyebrow	Ghal Bol · Lời mời
+invite_eyebrow	GhalBol · Lời mời
 invite_band_title	Quét một lần. Nối khi đang trực tuyến.
-invite_step1	Chia sẻ liên kết https://ghalbol.com/connect/… hoặc QR từ Lời mời trong Ghal Bol.
-invite_step2	Người kia mở trong Ghal Bol (hoặc cài trước từ Play hoặc Linux).
+invite_step1	Chia sẻ liên kết https://ghalbol.com/connect/… hoặc QR từ Lời mời trong GhalBol.
+invite_step2	Người kia mở trong GhalBol (hoặc cài trước từ Play hoặc Linux).
 invite_step3	Khi cả hai tới được, trò chuyện và cuộc gọi nối.
-plat_eyebrow	Ghal Bol · Nền tảng
+plat_eyebrow	GhalBol · Nền tảng
 plat_title	Hôm nay là Android và Linux
 plat_android	Android
-plat_android_body	Cài Ghal Bol từ Play. App Links đã xác minh mở lời mời thẳng vào ứng dụng khi có thể.
+plat_android_body	Cài GhalBol từ Play. App Links đã xác minh mở lời mời thẳng vào ứng dụng khi có thể.
 cta_open_play	Mở Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Giải nén kho phát hành, rồi ./install.sh (theo người dùng) hoặc ./run.sh để thử tại chỗ.
 names_eyebrow	Tên
 names_title	Nhãn hiệu, công ty, thương hiệu
-names_body	Gotigin là nhãn hiệu (Nơi công nghệ gặp sự khám phá). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED là công ty. Ghal Bol là thương hiệu sản phẩm truyền thông; trang này là ghalbol.com. Trình nhắn tin là thứ phát hành hôm nay. Tên gói và tên miền vẫn là ghalbol — một từ. Không có thương hiệu camel case riêng.
+names_body	Gotigin là nhãn hiệu (Nơi công nghệ gặp sự khám phá). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED là công ty. GhalBol là thương hiệu sản phẩm truyền thông; trang này là ghalbol.com. Trình nhắn tin là thứ phát hành hôm nay. Tên gói và tên miền vẫn là ghalbol — một từ.
 linux_eyebrow	Máy bàn
-linux_title	Ghal Bol cho Linux
+linux_title	GhalBol cho Linux
 linux_lead	Gói sản xuất x86_64. Giải nén kho, rồi chạy ./install.sh (theo người dùng, vào ~/.local) hoặc ./run.sh để thử tại chỗ.
 linux_download	Tải gói Linux
 invite_kicker	Lời mời
-invite_h1	Tham gia trên Ghal Bol
+invite_h1	Tham gia trên GhalBol
 invite_embedded_title	Mở bên trong ứng dụng khác (ví dụ WhatsApp)
-invite_embedded_body	Trình duyệt gắn sẵn này không mở được Ghal Bol. Chạm trình đơn và mở trang này trong Chrome, hoặc sao chép liên kết ứng dụng rồi dán vào Ghal Bol → Tham gia.
-invite_hint	Chạm Mở trong Ghal Bol bên dưới. Nếu không có gì xảy ra, sao chép liên kết ứng dụng và dán vào Ghal Bol (Tham gia).
-invite_open	Mở trong Ghal Bol
+invite_embedded_body	Trình duyệt gắn sẵn này không mở được GhalBol. Chạm trình đơn và mở trang này trong Chrome, hoặc sao chép liên kết ứng dụng rồi dán vào GhalBol → Tham gia.
+invite_hint	Chạm Mở trong GhalBol bên dưới. Nếu không có gì xảy ra, sao chép liên kết ứng dụng và dán vào GhalBol (Tham gia).
+invite_open	Mở trong GhalBol
 copy_web	Sao chép liên kết web
 copy_app	Sao chép liên kết ứng dụng
 invite_install	Cài ứng dụng
@@ -63,7 +63,7 @@ copy_done	Đã sao chép {label}
 copy_prompt	Sao chép {label} này
 label_web	Liên kết web
 label_app	Liên kết ứng dụng
-notfound_title	Không thấy trang — Ghal Bol
+notfound_title	Không thấy trang — GhalBol
 notfound_h1	Không thấy trang
 notfound_body	Địa chỉ này không có gì. Liên kết mời trông như thế này: ghalbol.com/connect/… — kiểm tra đã sao chép đủ.
 lang_search_placeholder	Tìm trong {n} ngôn ngữ…

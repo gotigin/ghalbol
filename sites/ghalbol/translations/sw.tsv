@@ -14,14 +14,14 @@ data_deletion	Kufuta data
 cancellation	Ughairi
 about	Kuhusu
 back_home	Rudi mwanzo
-home_title	Ghal Bol — mjumbe aliyewekwa siri
+home_title	GhalBol — mjumbe aliyewekwa siri
 hero_title	Soga iliyowekwa siri, yako.
 hero_lede	Maandishi 1:1 na simu za sauti/video — bila namba ya simu; funguo na nakala kwenye kifaa chako.
 cta_see	Tazama mjumbe
 cta_play	Ipate kwenye Play
-hero_alt	Ghal Bol: papo hapo, binafsi, ujumbe na simu moja kwa moja kati ya vifaa
+hero_alt	GhalBol: papo hapo, binafsi, ujumbe na simu moja kwa moja kati ya vifaa
 product_eyebrow	Bidhaa
-product_title	Mjumbe wa Ghal Bol
+product_title	Mjumbe wa GhalBol
 feat_e2e_title	Soga kutoka mwisho hadi mwisho
 feat_e2e_body	Ujumbe hutiwa muhuri kwenye kifaa chako. Sanduku la uwasilishaji hushika maandishi fiche yasiyo wazi tu mpaka mpokeaji athibitishe.
 feat_call_title	Simu za sauti na video
@@ -30,31 +30,31 @@ feat_id_title	Utambulisho wa kifaa chenyewe
 feat_id_body	Kila usakinishaji huunda utambulisho wa siri wa karibu. Alika kwa QR au kiungo — bila namba ya simu wala kuingia kwa mtandao wa kijamii.
 cta_google_play	Google Play
 cta_linux_dl	Upakuaji wa Linux
-invite_eyebrow	Ghal Bol · Mialiko
+invite_eyebrow	GhalBol · Mialiko
 invite_band_title	Changanua mara moja. Ungana ukiwa mtandaoni.
-invite_step1	Shiriki kiungo chako https://ghalbol.com/connect/… au QR kutoka Alika ndani ya Ghal Bol.
-invite_step2	Wao hukifungua ndani ya Ghal Bol (au kusakinisha kwanza kutoka Play au Linux).
+invite_step1	Shiriki kiungo chako https://ghalbol.com/connect/… au QR kutoka Alika ndani ya GhalBol.
+invite_step2	Wao hukifungua ndani ya GhalBol (au kusakinisha kwanza kutoka Play au Linux).
 invite_step3	Wote wawili wanapofikika, soga na simu huungana.
-plat_eyebrow	Ghal Bol · Majukwaa
+plat_eyebrow	GhalBol · Majukwaa
 plat_title	Leo Android na Linux
 plat_android	Android
-plat_android_body	Sakinisha Ghal Bol kutoka Play. App Links zilizothibitishwa hufungua mialiko moja kwa moja kwenye programu inapowezekana.
+plat_android_body	Sakinisha GhalBol kutoka Play. App Links zilizothibitishwa hufungua mialiko moja kwa moja kwenye programu inapowezekana.
 cta_open_play	Fungua Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Fungua kumbukumbu ya toleo, kisha ./install.sh (kwa kila mtumiaji) au ./run.sh ili kujaribu papo hapo.
 names_eyebrow	Majina
 names_title	Alama ya biashara, kampuni, chapa
-names_body	Gotigin ni alama ya biashara (Pale teknolojia inapokutana na ugunduzi). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni kampuni. Ghal Bol ni chapa ya bidhaa za mawasiliano; tovuti hii ni ghalbol.com. Mjumbe ndiye anayetoka leo. Majina ya vifurushi na kikoa hubaki ghalbol — neno moja. Hakuna chapa tofauti ya camel case.
+names_body	Gotigin ni alama ya biashara (Pale teknolojia inapokutana na ugunduzi). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni kampuni. GhalBol ni chapa ya bidhaa za mawasiliano; tovuti hii ni ghalbol.com. Mjumbe ndiye anayetoka leo. Majina ya vifurushi na kikoa hubaki ghalbol — neno moja.
 linux_eyebrow	Kompyuta ya mezani
-linux_title	Ghal Bol kwa Linux
+linux_title	GhalBol kwa Linux
 linux_lead	Fungu la uzalishaji la x86_64. Fungua kumbukumbu, kisha endesha ./install.sh (kwa kila mtumiaji, kwenye ~/.local) au ./run.sh ili kujaribu papo hapo.
 linux_download	Pakua fungu la Linux
 invite_kicker	Mwaliko
-invite_h1	Jiunge kwenye Ghal Bol
+invite_h1	Jiunge kwenye GhalBol
 invite_embedded_title	Imefunguliwa ndani ya programu nyingine (k.m. WhatsApp)
-invite_embedded_body	Kivinjari hiki cha ndani hakiwezi kufungua Ghal Bol. Gusa menyu na ufungue ukurasa huu kwenye Chrome, au nakili kiungo cha programu na ukibandike kwenye Ghal Bol → Jiunge.
-invite_hint	Gusa Fungua kwenye Ghal Bol hapa chini. Ikiwa hakuna kinachotokea, nakili kiungo cha programu na ukibandike kwenye Ghal Bol (Jiunge).
-invite_open	Fungua kwenye Ghal Bol
+invite_embedded_body	Kivinjari hiki cha ndani hakiwezi kufungua GhalBol. Gusa menyu na ufungue ukurasa huu kwenye Chrome, au nakili kiungo cha programu na ukibandike kwenye GhalBol → Jiunge.
+invite_hint	Gusa Fungua kwenye GhalBol hapa chini. Ikiwa hakuna kinachotokea, nakili kiungo cha programu na ukibandike kwenye GhalBol (Jiunge).
+invite_open	Fungua kwenye GhalBol
 copy_web	Nakili kiungo cha wavuti
 copy_app	Nakili kiungo cha programu
 invite_install	Sakinisha programu
@@ -63,7 +63,7 @@ copy_done	{label} imenakiliwa
 copy_prompt	Nakili {label} hii
 label_web	Kiungo cha wavuti
 label_app	Kiungo cha programu
-notfound_title	Ukurasa haujapatikana — Ghal Bol
+notfound_title	Ukurasa haujapatikana — GhalBol
 notfound_h1	Ukurasa haujapatikana
 notfound_body	Hakuna kitu kwenye anwani hii. Kiungo cha mwaliko kinaonekana hivi: ghalbol.com/connect/… — angalia kimenakiliwa kizima.
 lang_search_placeholder	Tafuta kati ya lugha {n}…

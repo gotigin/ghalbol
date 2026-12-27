@@ -14,14 +14,14 @@ data_deletion	Дайындарды өчүрүү
 cancellation	Жокко чыгаруу
 about	Биз жөнүндө
 back_home	Башкы бетке кайтуу
-home_title	Ghal Bol — шифрленген кабарчы
+home_title	GhalBol — шифрленген кабарчы
 hero_title	Сизге таандык шифрленген маек.
 hero_lede	1:1 текст жана үн/видео чалуулар — телефон номерисиз, ачкычтар жана транскрипттер сиздин түзмөгүңүздө.
 cta_see	Кабарчыны көрүү
 cta_play	Play аркылуу алуу
-hero_alt	Ghal Bol: чыныгы убакытта, жеке, түзмөктөн түзмөккө билдирүү жана чалуу
+hero_alt	GhalBol: чыныгы убакытта, жеке, түзмөктөн түзмөккө билдирүү жана чалуу
 product_eyebrow	Өнүм
-product_title	Ghal Bol кабарчысы
+product_title	GhalBol кабарчысы
 feat_e2e_title	Четинен четине маек
 feat_e2e_body	Билдирүүлөр сиздин түзмөгүңүздө мөөрлөнөт. Жеткирүү кутусу алуучу ырастаганча тунук эмес шифртекстти гана сактайт.
 feat_call_title	Үн жана видео чалуулар
@@ -30,31 +30,31 @@ feat_id_title	Түзмөккө таандык инсан
 feat_id_body	Ар бир орнотуу жергиликтүү криптографиялык инсан жаратат. QR же шилтеме менен чакырыңыз — телефон номерисиз жана социалдык кирүүсүз.
 cta_google_play	Google Play
 cta_linux_dl	Linux жүктөөсү
-invite_eyebrow	Ghal Bol · Чакыруулар
+invite_eyebrow	GhalBol · Чакыруулар
 invite_band_title	Бир жолу скандаңыз. Тармакта болгондо кошулуңуз.
-invite_step1	Ghal Bol ичиндеги Чакыруудан https://ghalbol.com/connect/… шилтемесин же QR кодун бөлүшүңүз.
-invite_step2	Алар аны Ghal Bol ичинде ачат (же адегенде Play / Linux аркылуу орнотушат).
+invite_step1	GhalBol ичиндеги Чакыруудан https://ghalbol.com/connect/… шилтемесин же QR кодун бөлүшүңүз.
+invite_step2	Алар аны GhalBol ичинде ачат (же адегенде Play / Linux аркылуу орнотушат).
 invite_step3	Экөө тең жеткиликтүү болгондо, маек менен чалуулар кошулат.
-plat_eyebrow	Ghal Bol · Платформалар
+plat_eyebrow	GhalBol · Платформалар
 plat_title	Бүгүн Android жана Linux
 plat_android	Android
-plat_android_body	Ghal Bol колдонмосун Play аркылуу орнотуңуз. Текшерилген App Links чакырууларды мүмкүн болгондо түз колдонмодо ачат.
+plat_android_body	GhalBol колдонмосун Play аркылуу орнотуңуз. Текшерилген App Links чакырууларды мүмкүн болгондо түз колдонмодо ачат.
 cta_open_play	Play Store ачуу
 plat_linux	Linux x86_64
 plat_linux_body	Чыгарылыш архивин ачыңыз, андан кийин ./install.sh (колдонуучуга) же ордунда сыноо үчүн ./run.sh.
 names_eyebrow	Аталыштар
 names_title	Соода белгиси, компания, бренд
-names_body	Gotigin — соода белгиси (Технология ачылыш менен жолуккан жер). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — компания. Ghal Bol — байланыш өнүмдөрүнүн бренди; бул сайт ghalbol.com. Кабарчы — бүгүн чыкканы. Топтом аталыштары менен домен ghalbol бойдон калат — бир сөз. Өзүнчө camel-case бренди жок.
+names_body	Gotigin — соода белгиси (Технология ачылыш менен жолуккан жер). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — компания. GhalBol — байланыш өнүмдөрүнүн бренди; бул сайт ghalbol.com. Кабарчы — бүгүн чыкканы. Топтом аталыштары менен домен ghalbol бойдон калат — бир сөз.
 linux_eyebrow	Иш тактасы
-linux_title	Linux үчүн Ghal Bol
+linux_title	Linux үчүн GhalBol
 linux_lead	x86_64 өндүрүш топтому. Архивди ачып, ./install.sh (колдонуучуга, ~/.local ичине) же ордунда сыноо үчүн ./run.sh иштетиңиз.
 linux_download	Linux топтомун жүктөө
 invite_kicker	Чакыруу
-invite_h1	Ghal Bolго кошулуу
+invite_h1	GhalBolго кошулуу
 invite_embedded_title	Башка колдонмонун ичинде ачылган (мисалы WhatsApp)
-invite_embedded_body	Бул орнотулган браузер Ghal Bol колдонмосун ача албайт. Менюну басып, бул бетти Chrome'до ачыңыз, же колдонмо шилтемесин көчүрүп, Ghal Bol → Кошулуу ичине чаптаңыз.
-invite_hint	Төмөндө Ghal Bol ичинде ачуу баскычын басыңыз. Эч нерсе болбосо, колдонмо шилтемесин көчүрүп, Ghal Bol (Кошулуу) ичине чаптаңыз.
-invite_open	Ghal Bol ичинде ачуу
+invite_embedded_body	Бул орнотулган браузер GhalBol колдонмосун ача албайт. Менюну басып, бул бетти Chrome'до ачыңыз, же колдонмо шилтемесин көчүрүп, GhalBol → Кошулуу ичине чаптаңыз.
+invite_hint	Төмөндө GhalBol ичинде ачуу баскычын басыңыз. Эч нерсе болбосо, колдонмо шилтемесин көчүрүп, GhalBol (Кошулуу) ичине чаптаңыз.
+invite_open	GhalBol ичинде ачуу
 copy_web	Веб шилтемесин көчүрүү
 copy_app	Колдонмо шилтемесин көчүрүү
 invite_install	Колдонмону орнотуу
@@ -63,7 +63,7 @@ copy_done	{label} көчүрүлдү
 copy_prompt	Бул {label} көчүрүү
 label_web	Веб шилтемеси
 label_app	Колдонмо шилтемеси
-notfound_title	Бет табылган жок — Ghal Bol
+notfound_title	Бет табылган жок — GhalBol
 notfound_h1	Бет табылган жок
 notfound_body	Бул даректе эч нерсе жок. Чакыруу шилтемеси ghalbol.com/connect/… сыяктуу көрүнөт — толук көчүрүлгөнүн текшериңиз.
 lang_search_placeholder	{n} тилден издөө…

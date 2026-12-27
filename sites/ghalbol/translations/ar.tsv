@@ -14,14 +14,14 @@ data_deletion	حذف البيانات
 cancellation	الإلغاء
 about	حول
 back_home	العودة إلى الرئيسية
-home_title	Ghal Bol — مراسل مشفّر
+home_title	GhalBol — مراسل مشفّر
 hero_title	دردشة مشفّرة تملكها.
 hero_lede	نص 1:1 ومكالمات صوت وفيديو — بلا رقم هاتف؛ المفاتيح والنصوص على جهازك.
 cta_see	شاهد المراسل
 cta_play	احصل عليه من Play
-hero_alt	Ghal Bol: آنية، خاصة، رسائل ومكالمات مباشرة بين الأجهزة
+hero_alt	GhalBol: آنية، خاصة، رسائل ومكالمات مباشرة بين الأجهزة
 product_eyebrow	المنتج
-product_title	مراسل Ghal Bol
+product_title	مراسل GhalBol
 feat_e2e_title	دردشة من طرف إلى طرف
 feat_e2e_body	تُختم الرسائل على جهازك. صندوق التسليم لا يحتفظ إلا بنص مشفّر مبهم إلى أن يؤكده المستلم.
 feat_call_title	مكالمات صوت وفيديو
@@ -30,31 +30,31 @@ feat_id_title	هوية يملكها الجهاز
 feat_id_body	كل تثبيت ينشئ هوية تشفير محلية. الدعوة بـQR أو برابط — بلا رقم هاتف وبلا دخول عبر شبكة اجتماعية.
 cta_google_play	Google Play
 cta_linux_dl	تنزيل Linux
-invite_eyebrow	Ghal Bol · دعوات
+invite_eyebrow	GhalBol · دعوات
 invite_band_title	مسحة واحدة. اتصال حين تكون متصلاً.
-invite_step1	شارك رابطك https://ghalbol.com/connect/… أو QR من «دعوة» في Ghal Bol.
-invite_step2	يفتحه الطرف الآخر في Ghal Bol (أو يثبّت أولاً من Play أو Linux).
+invite_step1	شارك رابطك https://ghalbol.com/connect/… أو QR من «دعوة» في GhalBol.
+invite_step2	يفتحه الطرف الآخر في GhalBol (أو يثبّت أولاً من Play أو Linux).
 invite_step3	حين يصل الطرفان، تتصل الدردشة والمكالمات.
-plat_eyebrow	Ghal Bol · المنصات
+plat_eyebrow	GhalBol · المنصات
 plat_title	اليوم Android وLinux
 plat_android	Android
-plat_android_body	ثبّت Ghal Bol من Play. تفتح App Links المتحققة الدعوات مباشرة في التطبيق حين يمكن ذلك.
+plat_android_body	ثبّت GhalBol من Play. تفتح App Links المتحققة الدعوات مباشرة في التطبيق حين يمكن ذلك.
 cta_open_play	افتح Play Store
 plat_linux	Linux x86_64
 plat_linux_body	فك أرشيف الإصدار، ثم ./install.sh (لكل مستخدم) أو ./run.sh للتجربة في المكان.
 names_eyebrow	الأسماء
 names_title	علامة تجارية، شركة، علامة
-names_body	Gotigin هي العلامة التجارية (حيث تلتقي التقنية بالاكتشاف). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED هي الشركة. Ghal Bol علامة منتجات الاتصال؛ هذا الموقع هو ghalbol.com. المراسل هو ما يصدر اليوم. تبقى أسماء الحزم والنطاق ghalbol — كلمة واحدة. لا توجد علامة منفصلة بأسلوب camel case.
+names_body	Gotigin هي العلامة التجارية (حيث تلتقي التقنية بالاكتشاف). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED هي الشركة. GhalBol علامة منتجات الاتصال؛ هذا الموقع هو ghalbol.com. المراسل هو ما يصدر اليوم. تبقى أسماء الحزم والنطاق ghalbol — كلمة واحدة.
 linux_eyebrow	سطح المكتب
-linux_title	Ghal Bol لـLinux
+linux_title	GhalBol لـLinux
 linux_lead	حزمة إنتاج x86_64. فك الأرشيف، ثم شغّل ./install.sh (لكل مستخدم في ~/.local) أو ./run.sh للتجربة في المكان.
 linux_download	نزّل حزمة Linux
 invite_kicker	دعوة
-invite_h1	انضم على Ghal Bol
+invite_h1	انضم على GhalBol
 invite_embedded_title	فُتح داخل تطبيق آخر (مثل WhatsApp)
-invite_embedded_body	هذا المتصفح المدمج لا يستطيع فتح Ghal Bol. المس القائمة وافتح هذه الصفحة في Chrome، أو انسخ رابط التطبيق والصقه في Ghal Bol → انضمام.
-invite_hint	المس «فتح في Ghal Bol» أدناه. إن لم يحدث شيء، انسخ رابط التطبيق والصقه في Ghal Bol (انضمام).
-invite_open	افتح في Ghal Bol
+invite_embedded_body	هذا المتصفح المدمج لا يستطيع فتح GhalBol. المس القائمة وافتح هذه الصفحة في Chrome، أو انسخ رابط التطبيق والصقه في GhalBol → انضمام.
+invite_hint	المس «فتح في GhalBol» أدناه. إن لم يحدث شيء، انسخ رابط التطبيق والصقه في GhalBol (انضمام).
+invite_open	افتح في GhalBol
 copy_web	انسخ رابط الويب
 copy_app	انسخ رابط التطبيق
 invite_install	ثبّت التطبيق
@@ -63,7 +63,7 @@ copy_done	تم نسخ {label}
 copy_prompt	انسخ {label} هذا
 label_web	رابط الويب
 label_app	رابط التطبيق
-notfound_title	الصفحة غير موجودة — Ghal Bol
+notfound_title	الصفحة غير موجودة — GhalBol
 notfound_h1	الصفحة غير موجودة
 notfound_body	لا شيء في هذا العنوان. رابط الدعوة يبدو هكذا: ghalbol.com/connect/… — تأكد أنه نُسخ كاملاً.
 lang_search_placeholder	ابحث في {n} لغة…

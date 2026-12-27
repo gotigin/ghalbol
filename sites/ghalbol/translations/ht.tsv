@@ -14,14 +14,14 @@ data_deletion	Efase done
 cancellation	Anilasyon
 about	Sou nou
 back_home	Retounen lakay
-home_title	Ghal Bol — mesaje chifre
+home_title	GhalBol — mesaje chifre
 hero_title	Chat chifre ki pou ou.
 hero_lede	Tèks ak apèl vwa/videyo 1:1 — san nimewo telefòn, kle ak transkripsyon sou aparèy ou.
 cta_see	Gade mesaje a
 cta_play	Jwenn li sou Play
-hero_alt	Ghal Bol: an tan reyèl, prive, mesaj ak apèl ant aparèy
+hero_alt	GhalBol: an tan reyèl, prive, mesaj ak apèl ant aparèy
 product_eyebrow	Pwodwi
-product_title	Mesaje Ghal Bol
+product_title	Mesaje GhalBol
 feat_e2e_title	Chat bout-a-bout
 feat_e2e_body	Mesaj yo sele sou aparèy ou. Bwat livrezon an kenbe sèlman tèks chifre ki pa klè jiskaske moun k ap resevwa a konfime.
 feat_call_title	Apèl vwa ak videyo
@@ -30,31 +30,31 @@ feat_id_title	Idantite ki pou aparèy la
 feat_id_body	Chak enstalasyon kreye yon idantite kriptografik lokal. Envite ak QR oswa lyen — san nimewo telefòn epi san koneksyon sosyal.
 cta_google_play	Google Play
 cta_linux_dl	Telechajman Linux
-invite_eyebrow	Ghal Bol · Envitasyon
+invite_eyebrow	GhalBol · Envitasyon
 invite_band_title	Eskane yon fwa. Konekte lè w sou entènèt.
-invite_step1	Pataje lyen https://ghalbol.com/connect/… ou QR nan Envite nan Ghal Bol.
-invite_step2	Yo louvri li nan Ghal Bol (oswa yo enstale l an premye depi Play / Linux).
+invite_step1	Pataje lyen https://ghalbol.com/connect/… ou QR nan Envite nan GhalBol.
+invite_step2	Yo louvri li nan GhalBol (oswa yo enstale l an premye depi Play / Linux).
 invite_step3	Lè toude ka jwenn youn lòt, chat ak apèl yo konekte.
-plat_eyebrow	Ghal Bol · Platfòm
+plat_eyebrow	GhalBol · Platfòm
 plat_title	Jodi a Android ak Linux
 plat_android	Android
-plat_android_body	Enstale Ghal Bol depi Play. App Links verifye yo louvri envitasyon yo dwat nan aplikasyon an lè sa posib.
+plat_android_body	Enstale GhalBol depi Play. App Links verifye yo louvri envitasyon yo dwat nan aplikasyon an lè sa posib.
 cta_open_play	Louvri Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Dekonprese achiv lansman an, apre ./install.sh (pa itilizatè) oswa ./run.sh pou eseye sou plas.
 names_eyebrow	Non
 names_title	Mak komèsyal, konpayi, mak
-names_body	Gotigin se mak komèsyal la (Kote teknoloji rankontre dekouvèt). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED se konpayi an. Ghal Bol se mak pou pwodwi kominikasyon; sit sa a se ghalbol.com. Mesaje a se sa ki soti jodi a. Non pake yo ak domèn nan rete ghalbol — yon mo. Pa gen mak camel-case apa.
+names_body	Gotigin se mak komèsyal la (Kote teknoloji rankontre dekouvèt). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED se konpayi an. GhalBol se mak pou pwodwi kominikasyon; sit sa a se ghalbol.com. Mesaje a se sa ki soti jodi a. Non pake yo ak domèn nan rete ghalbol — yon mo.
 linux_eyebrow	Biwo
-linux_title	Ghal Bol pou Linux
+linux_title	GhalBol pou Linux
 linux_lead	Pake pwodiksyon x86_64. Dekonprese achiv la, epi kouri ./install.sh (pa itilizatè, nan ~/.local) oswa ./run.sh pou eseye sou plas.
 linux_download	Telechaje pake Linux la
 invite_kicker	Envitasyon
-invite_h1	Antre nan Ghal Bol
+invite_h1	Antre nan GhalBol
 invite_embedded_title	Louvri anndan yon lòt aplikasyon (pa egzanp WhatsApp)
-invite_embedded_body	Navigatè entegre sa a pa ka louvri Ghal Bol. Peze meni an epi louvri paj sa a nan Chrome, oswa kopye lyen aplikasyon an epi kole li nan Ghal Bol → Antre.
-invite_hint	Peze Louvri nan Ghal Bol anba a. Si anyen pa rive, kopye lyen aplikasyon an epi kole li nan Ghal Bol (Antre).
-invite_open	Louvri nan Ghal Bol
+invite_embedded_body	Navigatè entegre sa a pa ka louvri GhalBol. Peze meni an epi louvri paj sa a nan Chrome, oswa kopye lyen aplikasyon an epi kole li nan GhalBol → Antre.
+invite_hint	Peze Louvri nan GhalBol anba a. Si anyen pa rive, kopye lyen aplikasyon an epi kole li nan GhalBol (Antre).
+invite_open	Louvri nan GhalBol
 copy_web	Kopye lyen wèb la
 copy_app	Kopye lyen aplikasyon an
 invite_install	Enstale aplikasyon an
@@ -63,7 +63,7 @@ copy_done	{label} kopye
 copy_prompt	Kopye {label} sa a
 label_web	Lyen wèb
 label_app	Lyen aplikasyon
-notfound_title	Paj la pa jwenn — Ghal Bol
+notfound_title	Paj la pa jwenn — GhalBol
 notfound_h1	Paj la pa jwenn
 notfound_body	Pa gen anyen nan adrès sa a. Yon lyen envitasyon sanble ak ghalbol.com/connect/… — verifye li te kopye nèt.
 lang_search_placeholder	Chèche nan {n} lang…

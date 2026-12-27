@@ -14,14 +14,14 @@ data_deletion	Տվյալների ջնջում
 cancellation	Չեղարկում
 about	Մեր մասին
 back_home	Վերադառնալ գլխավոր
-home_title	Ghal Bol — գաղտնագրված սուրհանդակ
+home_title	GhalBol — գաղտնագրված սուրհանդակ
 hero_title	Գաղտնագրված զրույց, որ ձերն է.
 hero_lede	1:1 տեքստ և ձայն/վիդեո զանգեր — հեռախոսահամար չկա, բանալիներն ու արտագրումները ձեր սարքում.
 cta_see	Տեսնել սուրհանդակը
 cta_play	Վերցնել Play-ում
-hero_alt	Ghal Bol. իրական ժամանակ, մասնավոր, սարքից սարք հաղորդագրություններ և զանգեր
+hero_alt	GhalBol. իրական ժամանակ, մասնավոր, սարքից սարք հաղորդագրություններ և զանգեր
 product_eyebrow	Ապրանք
-product_title	Ghal Bol սուրհանդակ
+product_title	GhalBol սուրհանդակ
 feat_e2e_title	Ծայրից ծայր զրույց
 feat_e2e_body	Հաղորդագրությունները կնքվում են ձեր սարքում. Առաքման արկղը պահում է միայն անթափանց գաղտնագիր, մինչև ստացողը հաստատի.
 feat_call_title	Ձայն և վիդեո զանգեր
@@ -30,31 +30,31 @@ feat_id_title	Սարքին պատկանող ինքնություն
 feat_id_body	Յուրաքանչյուր տեղադրում ստեղծում է տեղական գաղտնագրային ինքնություն. Հրավիրեք QR-ով կամ հղումով — հեռախոսահամար կամ սոցիալական մուտք չկա.
 cta_google_play	Google Play
 cta_linux_dl	Linux ներբեռնում
-invite_eyebrow	Ghal Bol · Հրավերներ
+invite_eyebrow	GhalBol · Հրավերներ
 invite_band_title	Սկանավորեք մեկ անգամ. Միացեք, երբ առցանց եք.
-invite_step1	Կիսվեք ձեր https://ghalbol.com/connect/… հղումով կամ QR-ով Ghal Bol-ի Հրավերից.
-invite_step2	Նրանք այն բացում են Ghal Bol-ում (կամ նախ տեղադրում են Play-ից / Linux-ից).
+invite_step1	Կիսվեք ձեր https://ghalbol.com/connect/… հղումով կամ QR-ով GhalBol-ի Հրավերից.
+invite_step2	Նրանք այն բացում են GhalBol-ում (կամ նախ տեղադրում են Play-ից / Linux-ից).
 invite_step3	Երբ երկուսն էլ հասանելի են, զրույցն ու զանգերը միանում են.
-plat_eyebrow	Ghal Bol · Հարթակներ
+plat_eyebrow	GhalBol · Հարթակներ
 plat_title	Այսօր Android և Linux
 plat_android	Android
-plat_android_body	Տեղադրեք Ghal Bol-ը Play-ից. Հաստատված App Links-ը հնարավորության դեպքում հրավերները բացում է ուղիղ հավելվածում.
+plat_android_body	Տեղադրեք GhalBol-ը Play-ից. Հաստատված App Links-ը հնարավորության դեպքում հրավերները բացում է ուղիղ հավելվածում.
 cta_open_play	Բացել Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Հանեք թողարկման արխիվը, ապա ./install.sh (յուրաքանչյուր օգտատիրոջ) կամ ./run.sh՝ տեղում փորձելու համար.
 names_eyebrow	Անուններ
 names_title	Ապրանքային նշան, ընկերություն, ապրանքանիշ
-names_body	Gotigin-ը ապրանքային նշանն է (Որտեղ տեխնոլոգիան հանդիպում է հայտնագործությանը). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED-ը ընկերությունն է. Ghal Bol-ը հաղորդակցման ապրանքների ապրանքանիշն է. այս կայքը ghalbol.com է. Սուրհանդակն այն է, ինչ դուրս է գալիս այսօր. Փաթեթների անուններն ու դոմենը մնում են ghalbol — մեկ բառ. Առանձին camel-case ապրանքանիշ չկա.
+names_body	Gotigin-ը ապրանքային նշանն է (Որտեղ տեխնոլոգիան հանդիպում է հայտնագործությանը). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED-ը ընկերությունն է. GhalBol-ը հաղորդակցման ապրանքների ապրանքանիշն է. այս կայքը ghalbol.com է. Սուրհանդակն այն է, ինչ դուրս է գալիս այսօր. Փաթեթների անուններն ու դոմենը մնում են ghalbol — մեկ բառ.
 linux_eyebrow	Աշխատասեղան
-linux_title	Ghal Bol Linux-ի համար
+linux_title	GhalBol Linux-ի համար
 linux_lead	x86_64 արտադրական փաթեթ. Հանեք արխիվը, ապա գործարկեք ./install.sh (յուրաքանչյուր օգտատիրոջ, ~/.local-ի մեջ) կամ ./run.sh՝ տեղում փորձելու համար.
 linux_download	Ներբեռնել Linux փաթեթը
 invite_kicker	Հրավեր
-invite_h1	Միանալ Ghal Bol-ում
+invite_h1	Միանալ GhalBol-ում
 invite_embedded_title	Բացվել է այլ հավելվածի ներսում (օր. WhatsApp)
-invite_embedded_body	Այս ներկառուցված դիտարկիչը չի կարող բացել Ghal Bol-ը. Հպեք ընտրացանկին և բացեք այս էջը Chrome-ում, կամ պատճենեք հավելվածի հղումը և տեղադրեք այն Ghal Bol → Միանալ-ում.
-invite_hint	Հպեք ներքևի Բացել Ghal Bol-ում. Եթե ոչինչ չլինի, պատճենեք հավելվածի հղումը և տեղադրեք այն Ghal Bol-ի ներսում (Միանալ).
-invite_open	Բացել Ghal Bol-ում
+invite_embedded_body	Այս ներկառուցված դիտարկիչը չի կարող բացել GhalBol-ը. Հպեք ընտրացանկին և բացեք այս էջը Chrome-ում, կամ պատճենեք հավելվածի հղումը և տեղադրեք այն GhalBol → Միանալ-ում.
+invite_hint	Հպեք ներքևի Բացել GhalBol-ում. Եթե ոչինչ չլինի, պատճենեք հավելվածի հղումը և տեղադրեք այն GhalBol-ի ներսում (Միանալ).
+invite_open	Բացել GhalBol-ում
 copy_web	Պատճենել վեբ հղումը
 copy_app	Պատճենել հավելվածի հղումը
 invite_install	Տեղադրել հավելվածը
@@ -63,7 +63,7 @@ copy_done	{label} պատճենվեց
 copy_prompt	Պատճենել այս {label}-ը
 label_web	Վեբ հղում
 label_app	Հավելվածի հղում
-notfound_title	Էջը չի գտնվել — Ghal Bol
+notfound_title	Էջը չի գտնվել — GhalBol
 notfound_h1	Էջը չի գտնվել
 notfound_body	Այս հասցեում ոչինչ չկա. Հրավերի հղումը նման է ghalbol.com/connect/… — ստուգեք, որ այն ամբողջությամբ է պատճենվել.
 lang_search_placeholder	Որոնել {n} լեզուների մեջ…

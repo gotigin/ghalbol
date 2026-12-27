@@ -14,14 +14,14 @@ data_deletion	Datenlöschung
 cancellation	Kündigung
 about	Über uns
 back_home	Zurück zur Startseite
-home_title	Ghal Bol — verschlüsselter Messenger
+home_title	GhalBol — verschlüsselter Messenger
 hero_title	Verschlüsselter Chat, der Ihnen gehört.
 hero_lede	1:1-Text sowie Sprach- und Videoanrufe — ohne Telefonnummer, Schlüssel und Mitschriften auf Ihrem Gerät.
 cta_see	Messenger ansehen
 cta_play	Bei Play holen
-hero_alt	Ghal Bol: Echtzeit, privat, Peer-to-Peer-Nachrichten und Anrufe
+hero_alt	GhalBol: Echtzeit, privat, Peer-to-Peer-Nachrichten und Anrufe
 product_eyebrow	Produkt
-product_title	Messenger Ghal Bol
+product_title	Messenger GhalBol
 feat_e2e_title	Ende-zu-Ende-Chat
 feat_e2e_body	Nachrichten werden auf Ihrem Gerät versiegelt. Im Zustellpostfach liegt nur undurchsichtiger Geheimtext, bis der Empfänger ihn bestätigt.
 feat_call_title	Sprach- und Videoanrufe
@@ -30,31 +30,31 @@ feat_id_title	Identität auf dem Gerät
 feat_id_body	Jede Installation erzeugt eine lokale kryptografische Identität. Einladung per QR oder Link — ohne Telefonnummer und ohne Anmeldung über ein soziales Netz.
 cta_google_play	Google Play
 cta_linux_dl	Linux-Download
-invite_eyebrow	Ghal Bol · Einladungen
+invite_eyebrow	GhalBol · Einladungen
 invite_band_title	Einmal scannen. Verbinden, sobald Sie online sind.
-invite_step1	Teilen Sie Ihren Link https://ghalbol.com/connect/… oder den QR über Einladen in Ghal Bol.
-invite_step2	Die andere Person öffnet ihn in Ghal Bol (oder installiert die App zuerst über Play oder Linux).
+invite_step1	Teilen Sie Ihren Link https://ghalbol.com/connect/… oder den QR über Einladen in GhalBol.
+invite_step2	Die andere Person öffnet ihn in GhalBol (oder installiert die App zuerst über Play oder Linux).
 invite_step3	Sind beide erreichbar, verbinden sich Chat und Anrufe.
-plat_eyebrow	Ghal Bol · Plattformen
+plat_eyebrow	GhalBol · Plattformen
 plat_title	Heute Android und Linux
 plat_android	Android
-plat_android_body	Installieren Sie Ghal Bol über Play. Verifizierte App Links öffnen Einladungen direkt in der App, wenn das möglich ist.
+plat_android_body	Installieren Sie GhalBol über Play. Verifizierte App Links öffnen Einladungen direkt in der App, wenn das möglich ist.
 cta_open_play	Play Store öffnen
 plat_linux	Linux x86_64
 plat_linux_body	Entpacken Sie das Veröffentlichungsarchiv, dann ./install.sh (pro Benutzer) oder ./run.sh, um es an Ort und Stelle zu starten.
 names_eyebrow	Namen
 names_title	Markenzeichen, Unternehmen, Marke
-names_body	Gotigin ist das Markenzeichen (Wo Technologie auf Entdeckung trifft). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ist das Unternehmen. Ghal Bol ist die Marke für Kommunikationsprodukte; diese Seite ist ghalbol.com. Der Messenger ist das, was heute ausgeliefert wird. Paketnamen und die Domain bleiben ghalbol — ein Wort. Eine eigene Marke in Camel-Case gibt es nicht.
+names_body	Gotigin ist das Markenzeichen (Wo Technologie auf Entdeckung trifft). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ist das Unternehmen. GhalBol ist die Marke für Kommunikationsprodukte; diese Seite ist ghalbol.com. Der Messenger ist das, was heute ausgeliefert wird. Paketnamen und die Domain bleiben ghalbol — ein Wort.
 linux_eyebrow	Desktop
-linux_title	Ghal Bol für Linux
+linux_title	GhalBol für Linux
 linux_lead	Produktionspaket für x86_64. Entpacken Sie das Archiv, dann führen Sie ./install.sh aus (pro Benutzer nach ~/.local) oder ./run.sh, um es an Ort und Stelle zu starten.
 linux_download	Linux-Paket herunterladen
 invite_kicker	Einladung
-invite_h1	Bei Ghal Bol mitmachen
+invite_h1	Bei GhalBol mitmachen
 invite_embedded_title	In einer anderen App geöffnet (z. B. WhatsApp)
-invite_embedded_body	Dieser eingebaute Browser kann Ghal Bol nicht öffnen. Tippen Sie auf das Menü und öffnen Sie diese Seite in Chrome, oder kopieren Sie den App-Link und fügen Sie ihn unter Ghal Bol → Beitreten ein.
-invite_hint	Tippen Sie unten auf In Ghal Bol öffnen. Passiert nichts, kopieren Sie den App-Link und fügen Sie ihn in Ghal Bol (Beitreten) ein.
-invite_open	In Ghal Bol öffnen
+invite_embedded_body	Dieser eingebaute Browser kann GhalBol nicht öffnen. Tippen Sie auf das Menü und öffnen Sie diese Seite in Chrome, oder kopieren Sie den App-Link und fügen Sie ihn unter GhalBol → Beitreten ein.
+invite_hint	Tippen Sie unten auf In GhalBol öffnen. Passiert nichts, kopieren Sie den App-Link und fügen Sie ihn in GhalBol (Beitreten) ein.
+invite_open	In GhalBol öffnen
 copy_web	Weblink kopieren
 copy_app	App-Link kopieren
 invite_install	App installieren
@@ -63,7 +63,7 @@ copy_done	{label} kopiert
 copy_prompt	Diesen {label} kopieren
 label_web	Weblink
 label_app	App-Link
-notfound_title	Seite nicht gefunden — Ghal Bol
+notfound_title	Seite nicht gefunden — GhalBol
 notfound_h1	Seite nicht gefunden
 notfound_body	Unter dieser Adresse liegt nichts. Ein Einladungslink sieht so aus: ghalbol.com/connect/… — prüfen Sie, ob er vollständig kopiert wurde.
 lang_search_placeholder	{n} Sprachen durchsuchen…

@@ -14,14 +14,14 @@ data_deletion	Adattörlés
 cancellation	Lemondás
 about	Rólunk
 back_home	Vissza a kezdőlapra
-home_title	Ghal Bol — titkosított üzenetküldő
+home_title	GhalBol — titkosított üzenetküldő
 hero_title	Titkosított csevegés, amely az Öné.
 hero_lede	1:1 szöveg és hang-/videóhívások — telefonszám nélkül; a kulcsok és a leiratok az Ön eszközén.
 cta_see	Az üzenetküldő megtekintése
 cta_play	Letöltés a Playről
-hero_alt	Ghal Bol: azonnal, magánjellegű, üzenetek és hívások közvetlenül az eszközök között
+hero_alt	GhalBol: azonnal, magánjellegű, üzenetek és hívások közvetlenül az eszközök között
 product_eyebrow	Termék
-product_title	Ghal Bol üzenetküldő
+product_title	GhalBol üzenetküldő
 feat_e2e_title	Végpontok közötti csevegés
 feat_e2e_body	Az üzenetek az Ön eszközén pecsételődnek le. A kézbesítő láda csak átlátszatlan titkosított szöveget tart, amíg a címzett nem igazolja.
 feat_call_title	Hang- és videóhívások
@@ -30,31 +30,31 @@ feat_id_title	Az eszköz saját személyazonossága
 feat_id_body	Minden telepítés helyi kriptográfiai személyazonosságot hoz létre. Meghívás QR-rel vagy hivatkozással — telefonszám és közösségi belépés nélkül.
 cta_google_play	Google Play
 cta_linux_dl	Linux-letöltés
-invite_eyebrow	Ghal Bol · Meghívók
+invite_eyebrow	GhalBol · Meghívók
 invite_band_title	Egy beolvasás. Kapcsolódás, amikor online van.
-invite_step1	Ossza meg a https://ghalbol.com/connect/… hivatkozását vagy a QR-t a Meghívásból a Ghal Bolban.
-invite_step2	A másik fél a Ghal Bolban nyitja meg (vagy előbb telepíti a Playről vagy a Linuxról).
+invite_step1	Ossza meg a https://ghalbol.com/connect/… hivatkozását vagy a QR-t a Meghívásból a GhalBolban.
+invite_step2	A másik fél a GhalBolban nyitja meg (vagy előbb telepíti a Playről vagy a Linuxról).
 invite_step3	Amikor mindketten elérhetők, a csevegés és a hívások összekapcsolódnak.
-plat_eyebrow	Ghal Bol · Platformok
+plat_eyebrow	GhalBol · Platformok
 plat_title	Ma Android és Linux
 plat_android	Android
-plat_android_body	Telepítse a Ghal Bolt a Playről. Az ellenőrzött App Links a meghívókat egyenesen az alkalmazásba nyitja, ha lehet.
+plat_android_body	Telepítse a GhalBolt a Playről. Az ellenőrzött App Links a meghívókat egyenesen az alkalmazásba nyitja, ha lehet.
 cta_open_play	A Play Store megnyitása
 plat_linux	Linux x86_64
 plat_linux_body	Csomagolja ki a kiadás archívumát, majd ./install.sh (felhasználónként) vagy ./run.sh a helybeni próbához.
 names_eyebrow	Nevek
 names_title	Védjegy, társaság, márka
-names_body	A Gotigin a védjegy (Ahol a technológia találkozik a felfedezéssel). A GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED a társaság. A Ghal Bol a kommunikációs termékek márkája; ez az oldal a ghalbol.com. Az üzenetküldő az, ami ma megjelenik. A csomagnevek és a tartomány ghalbol marad — egy szó. Nincs külön camel case márka.
+names_body	A Gotigin a védjegy (Ahol a technológia találkozik a felfedezéssel). A GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED a társaság. A GhalBol a kommunikációs termékek márkája; ez az oldal a ghalbol.com. Az üzenetküldő az, ami ma megjelenik. A csomagnevek és a tartomány ghalbol marad — egy szó.
 linux_eyebrow	Asztal
-linux_title	Ghal Bol Linuxra
+linux_title	GhalBol Linuxra
 linux_lead	x86_64 gyártási csomag. Csomagolja ki az archívumot, majd futtassa a ./install.sh fájlt (felhasználónként, a ~/.local könyvtárba) vagy a ./run.sh fájlt a helybeni próbához.
 linux_download	A Linux-csomag letöltése
 invite_kicker	Meghívó
-invite_h1	Csatlakozás a Ghal Bolon
+invite_h1	Csatlakozás a GhalBolon
 invite_embedded_title	Egy másik alkalmazáson belül nyílt meg (pl. WhatsApp)
-invite_embedded_body	Ez a beépített böngésző nem tudja megnyitni a Ghal Bolt. Érintse meg a menüt, és nyissa meg ezt az oldalt a Chrome-ban, vagy másolja az alkalmazáshivatkozást, és illessze be ide: Ghal Bol → Csatlakozás.
-invite_hint	Érintse meg lent a Megnyitás a Ghal Bolban gombot. Ha semmi nem történik, másolja az alkalmazáshivatkozást, és illessze be a Ghal Bolba (Csatlakozás).
-invite_open	Megnyitás a Ghal Bolban
+invite_embedded_body	Ez a beépített böngésző nem tudja megnyitni a GhalBolt. Érintse meg a menüt, és nyissa meg ezt az oldalt a Chrome-ban, vagy másolja az alkalmazáshivatkozást, és illessze be ide: GhalBol → Csatlakozás.
+invite_hint	Érintse meg lent a Megnyitás a GhalBolban gombot. Ha semmi nem történik, másolja az alkalmazáshivatkozást, és illessze be a GhalBolba (Csatlakozás).
+invite_open	Megnyitás a GhalBolban
 copy_web	Weblink másolása
 copy_app	Alkalmazáshivatkozás másolása
 invite_install	Az alkalmazás telepítése
@@ -63,7 +63,7 @@ copy_done	{label} másolva
 copy_prompt	Másolja ezt: {label}
 label_web	Weblink
 label_app	Alkalmazáshivatkozás
-notfound_title	Az oldal nem található — Ghal Bol
+notfound_title	Az oldal nem található — GhalBol
 notfound_h1	Az oldal nem található
 notfound_body	Ezen a címen nincs semmi. A meghívóhivatkozás így néz ki: ghalbol.com/connect/… — ellenőrizze, hogy teljes egészében másolódott-e.
 lang_search_placeholder	Keresés {n} nyelv között…

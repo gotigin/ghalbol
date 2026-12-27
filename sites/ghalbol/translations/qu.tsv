@@ -14,14 +14,14 @@ data_deletion	Willayta pichay
 cancellation	Chinkachiy
 about	Ñuqaykumanta
 back_home	Wasiman kutiy
-home_title	Ghal Bol — pakasqa willaq
+home_title	GhalBol — pakasqa willaq
 hero_title	Qampa pakasqa rimanakuyki.
 hero_lede	Qillqa wan kunka/widiyu waqyaykuna 1:1 — mana teléfono yupay, llawikuna wan qillqakuna qampa llamk'anaykipi.
 cta_see	Willaqta qhaway
 cta_play	Playpi hap'iy
-hero_alt	Ghal Bol: chiqap pachapi, pakasqa, willaykuna wan waqyaykuna llamk'anamanta llamk'anaman
+hero_alt	GhalBol: chiqap pachapi, pakasqa, willaykuna wan waqyaykuna llamk'anamanta llamk'anaman
 product_eyebrow	Ruru
-product_title	Willaq Ghal Bol
+product_title	Willaq GhalBol
 feat_e2e_title	Rimanakuy manyamanta manyakama
 feat_e2e_body	Willaykuna qampa llamk'anaykipi sellakun. Apachiy qillqa chaskiq chiqaqchaykama mana sut'i pakasqa qillqata waqaychan.
 feat_call_title	Kunka wan widi yu waqyaykuna
@@ -30,31 +30,31 @@ feat_id_title	Llamk'anapaq kikin sut'i
 feat_id_body	Sapa churay kaylla pakasqa sut'ita paqarichin. QR icha t'inkiywan waqyay — mana teléfono yupay, mana ayllu yaykuy.
 cta_google_play	Google Play
 cta_linux_dl	Linux uraykachiy
-invite_eyebrow	Ghal Bol · Waqyaykuna
+invite_eyebrow	GhalBol · Waqyaykuna
 invite_band_title	Huk kuti qhaway. Intirnitpi kaspa tinkukuy.
-invite_step1	https://ghalbol.com/connect/… t'inkiykita icha QR ta Waqyaymanta Ghal Bol ukhupi rakinakuy.
-invite_step2	Paykuna Ghal Bol ukhupi kichanku (icha ñawpaqta Play / Linuxmanta churanku).
+invite_step1	https://ghalbol.com/connect/… t'inkiykita icha QR ta Waqyaymanta GhalBol ukhupi rakinakuy.
+invite_step2	Paykuna GhalBol ukhupi kichanku (icha ñawpaqta Play / Linuxmanta churanku).
 invite_step3	Iskaynin chayanakuptin, rimanakuy wan waqyaykuna tinkukunku.
-plat_eyebrow	Ghal Bol · Pata
+plat_eyebrow	GhalBol · Pata
 plat_title	Kunan Android wan Linux
 plat_android	Android
-plat_android_body	Ghal Bol ta Playmanta churay. Chiqaqchasqa App Links waqyaykunata app ukhupi kichan atikuptin.
+plat_android_body	GhalBol ta Playmanta churay. Chiqaqchasqa App Links waqyaykunata app ukhupi kichan atikuptin.
 cta_open_play	Play Store kichay
 plat_linux	Linux x86_64
 plat_linux_body	Lluqsiy waqaychata kichay, chaymanta ./install.sh (sapa llamk'aqpaq) icha ./run.sh chaypi mallinaykipaq.
 names_eyebrow	Sutikuna
 names_title	Rikch'a, ayllu, rikch'a
-names_body	Gotigin rikch'am (Maypi llamk'ana tariywan tinkun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ayllum. Ghal Bol rimay rurukunapaq rikch'am; kay tiyanaqa ghalbol.com. Willaqqa kunan lluqsiqmi. Q'ipi sutikuna wan tiyana ghalbol kakunku — huk simi. Mana huk camel-case rikch'a kanchu.
+names_body	Gotigin rikch'am (Maypi llamk'ana tariywan tinkun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ayllum. GhalBol rimay rurukunapaq rikch'am; kay tiyanaqa ghalbol.com. Willaqqa kunan lluqsiqmi. Q'ipi sutikuna wan tiyana ghalbol kakunku — huk simi.
 linux_eyebrow	Mesa
-linux_title	Linuxpaq Ghal Bol
+linux_title	Linuxpaq GhalBol
 linux_lead	x86_64 ruway q'ipi. Waqaychata kichay chaymanta ./install.sh (sapa llamk'aqpaq, ~/.local ukhupi) icha ./run.sh chaypi mallinaykipaq purichiy.
 linux_download	Linux q'ipita uraykachiy
 invite_kicker	Waqyay
-invite_h1	Ghal Bolman yaykuy
+invite_h1	GhalBolman yaykuy
 invite_embedded_title	Huk app ukhupi kichasqa (hina WhatsApp)
-invite_embedded_body	Kay ukhu wamp'uqqa manam Ghal Bol ta kichayta atinchu. Akllanata ñit'iy kay raphita Chromepi kichay, icha app t'inkiyta kikinchay Ghal Bol → Yaykuy ukhupi churay.
-invite_hint	Uraypi Ghal Bol ukhupi kichay ñit'iy. Mana imapas ruwakuptinqa, app t'inkiyta kikinchay Ghal Bol (Yaykuy) ukhupi churay.
-invite_open	Ghal Bol ukhupi kichay
+invite_embedded_body	Kay ukhu wamp'uqqa manam GhalBol ta kichayta atinchu. Akllanata ñit'iy kay raphita Chromepi kichay, icha app t'inkiyta kikinchay GhalBol → Yaykuy ukhupi churay.
+invite_hint	Uraypi GhalBol ukhupi kichay ñit'iy. Mana imapas ruwakuptinqa, app t'inkiyta kikinchay GhalBol (Yaykuy) ukhupi churay.
+invite_open	GhalBol ukhupi kichay
 copy_web	Web t'inkiyta kikinchay
 copy_app	App t'inkiyta kikinchay
 invite_install	App ta churay
@@ -63,7 +63,7 @@ copy_done	{label} kikinchasqa
 copy_prompt	Kay {label} ta kikinchay
 label_web	Web t'inkiy
 label_app	App t'inkiy
-notfound_title	Raphi mana tarisqachu — Ghal Bol
+notfound_title	Raphi mana tarisqachu — GhalBol
 notfound_h1	Raphi mana tarisqachu
 notfound_body	Kay tiyanapi manam imapas kanchu. Waqyay t'inkiyqa ghalbol.com/connect/… hina rikukun — hunt'a kikinchasqachu qhaway.
 lang_search_placeholder	{n} simikunapi maskay…

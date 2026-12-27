@@ -47,16 +47,16 @@ if [[ ! -f "$PREVIEW" ]]; then
 fi
 PREVIEW_URL="https://ghalbol.com/media/link-preview.jpg?v=$(sha256sum "$PREVIEW" | cut -c1-10)"
 if ! grep -q 'og:site_name' "$PKG/index.html"; then
-  HEAD_INJECT='        <title>Ghal Bol — encrypted messenger</title>
-        <meta name="description" content="Ghal Bol is the communication brand of GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED. Encrypted 1:1 chat and voice/video calls, no phone number, device-owned identity. Gotigin is the trademark." />
+  HEAD_INJECT='        <title>GhalBol — encrypted messenger</title>
+        <meta name="description" content="GhalBol is the communication brand of GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED. Encrypted 1:1 chat and voice/video calls, no phone number, device-owned identity. Gotigin is the trademark." />
         <link rel="canonical" href="https://ghalbol.com/" />
         <meta name="theme-color" content="#eef2f8" />
         <meta name="robots" content="max-image-preview:large" />
         <link rel="icon" href="./favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="./media/apple-touch-icon.png" />
-        <meta property="og:site_name" content="Ghal Bol" />
-        <meta property="og:title" content="Ghal Bol" />
-        <meta property="og:description" content="Encrypted messenger under the Ghal Bol brand. Trademark Gotigin. Company GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED." />
+        <meta property="og:site_name" content="GhalBol" />
+        <meta property="og:title" content="GhalBol" />
+        <meta property="og:description" content="Encrypted messenger under the GhalBol brand. Trademark Gotigin. Company GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED." />
         <meta property="og:url" content="https://ghalbol.com/" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="en_IN" />
@@ -66,11 +66,11 @@ if ! grep -q 'og:site_name' "$PKG/index.html"; then
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="The ghalbol.com home page: Encrypted chat you own." />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Ghal Bol — encrypted messenger" />
-        <meta name="twitter:description" content="Encrypted messenger under the Ghal Bol brand. Trademark Gotigin. Company GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED." />
+        <meta name="twitter:title" content="GhalBol — encrypted messenger" />
+        <meta name="twitter:description" content="Encrypted messenger under the GhalBol brand. Trademark Gotigin. Company GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED." />
         <meta name="twitter:image" content="'"$PREVIEW_URL"'" />
         <meta name="twitter:image:alt" content="The ghalbol.com home page: Encrypted chat you own." />
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ghal Bol","applicationCategory":"CommunicationApplication","operatingSystem":"Android, Linux","url":"https://ghalbol.com/","image":"https://ghalbol.com/media/link-preview.jpg","description":"Encrypted 1:1 messenger under the Ghal Bol brand. Device-owned identity, no phone number.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Gotigin","legalName":"GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED","url":"https://gotigin.com/"},"downloadUrl":"https://ghalbol.com/downloads/ghalbol-linux-x64.tar.gz","installUrl":"https://play.google.com/store/apps/details?id=com.ghalbol"}</script>'
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GhalBol","applicationCategory":"CommunicationApplication","operatingSystem":"Android, Linux","url":"https://ghalbol.com/","image":"https://ghalbol.com/media/link-preview.jpg","description":"Encrypted 1:1 messenger under the GhalBol brand. Device-owned identity, no phone number.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Gotigin","legalName":"GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED","url":"https://gotigin.com/"},"downloadUrl":"https://ghalbol.com/downloads/ghalbol-linux-x64.tar.gz","installUrl":"https://play.google.com/store/apps/details?id=com.ghalbol"}</script>'
   awk -v head="$HEAD_INJECT" '
     /<title>/ && !titled {
       print head
@@ -88,7 +88,7 @@ if ! grep -q '<noscript>' "$PKG/index.html"; then
   awk '
     /<\/body>/ && !done {
       print "        <noscript>"
-      print "          <h1>Ghal Bol — encrypted messenger</h1>"
+      print "          <h1>GhalBol — encrypted messenger</h1>"
       print "          <p>Encrypted 1:1 chat and voice/video calls. Device-owned identity. No phone number. Trademark Gotigin · GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED.</p>"
       print "          <p><a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/support\">Support</a> · <a href=\"/about\">About</a> · <a href=\"/download/linux\">Linux</a>.</p>"
       print "          <p>Parent: <a href=\"https://gotigin.com/\">gotigin.com</a>.</p>"

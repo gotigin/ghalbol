@@ -14,14 +14,14 @@ data_deletion	数据删除
 cancellation	取消政策
 about	关于
 back_home	返回首页
-home_title	Ghal Bol — 加密通讯
+home_title	GhalBol — 加密通讯
 hero_title	属于你的加密聊天。
 hero_lede	1:1 文字以及语音和视频通话——无需手机号；密钥和记录留在你的设备上。
 cta_see	查看通讯软件
 cta_play	在 Play 获取
-hero_alt	Ghal Bol：实时、私密、设备之间直接传送的消息和通话
+hero_alt	GhalBol：实时、私密、设备之间直接传送的消息和通话
 product_eyebrow	产品
-product_title	Ghal Bol 通讯
+product_title	GhalBol 通讯
 feat_e2e_title	端到端聊天
 feat_e2e_body	消息在你的设备上封存。投递信箱只保存不透明的密文，直到接收方确认。
 feat_call_title	语音和视频通话
@@ -30,31 +30,31 @@ feat_id_title	设备自有身份
 feat_id_body	每次安装都会建立本地加密身份。用 QR 或链接邀请——无需手机号，也无需社交账号登录。
 cta_google_play	Google Play
 cta_linux_dl	Linux 下载
-invite_eyebrow	Ghal Bol · 邀请
+invite_eyebrow	GhalBol · 邀请
 invite_band_title	扫一次。上线后再连接。
-invite_step1	从 Ghal Bol 的邀请里分享你的 https://ghalbol.com/connect/… 链接或 QR。
-invite_step2	对方在 Ghal Bol 中打开（或先从 Play 或 Linux 安装）。
+invite_step1	从 GhalBol 的邀请里分享你的 https://ghalbol.com/connect/… 链接或 QR。
+invite_step2	对方在 GhalBol 中打开（或先从 Play 或 Linux 安装）。
 invite_step3	双方都可达时，聊天和通话就会连上。
-plat_eyebrow	Ghal Bol · 平台
+plat_eyebrow	GhalBol · 平台
 plat_title	目前有 Android 和 Linux
 plat_android	Android
-plat_android_body	从 Play 安装 Ghal Bol。经核验的 App Links 会在可以时把邀请直接打开到应用里。
+plat_android_body	从 Play 安装 GhalBol。经核验的 App Links 会在可以时把邀请直接打开到应用里。
 cta_open_play	打开 Play 商店
 plat_linux	Linux x86_64
 plat_linux_body	解压发布归档，然后用 ./install.sh（按用户）或 ./run.sh 就地试用。
 names_eyebrow	名称
 names_title	商标、公司、品牌
-names_body	Gotigin 是商标（技术与发现相遇之处）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED 是公司。Ghal Bol 是通信产品的品牌；本站是 ghalbol.com。通讯软件是今天交付的产品。包名和域名保持 ghalbol——一个词。没有另起的驼峰式品牌。
+names_body	Gotigin 是商标（技术与发现相遇之处）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED 是公司。GhalBol 是通信产品的品牌；本站是 ghalbol.com。通讯软件是今天交付的产品。包名和域名保持 ghalbol——一个词。
 linux_eyebrow	桌面
-linux_title	适用于 Linux 的 Ghal Bol
+linux_title	适用于 Linux 的 GhalBol
 linux_lead	x86_64 生产套件。解压归档，然后运行 ./install.sh（按用户装到 ~/.local）或 ./run.sh 就地试用。
 linux_download	下载 Linux 套件
 invite_kicker	邀请
-invite_h1	在 Ghal Bol 上加入
+invite_h1	在 GhalBol 上加入
 invite_embedded_title	在另一个应用里打开（例如 WhatsApp）
-invite_embedded_body	这个内置浏览器打不开 Ghal Bol。点菜单，用 Chrome 打开本页，或复制应用链接，粘贴到 Ghal Bol → 加入。
-invite_hint	点下面的「在 Ghal Bol 中打开」。如果没有反应，复制应用链接，粘贴到 Ghal Bol（加入）。
-invite_open	在 Ghal Bol 中打开
+invite_embedded_body	这个内置浏览器打不开 GhalBol。点菜单，用 Chrome 打开本页，或复制应用链接，粘贴到 GhalBol → 加入。
+invite_hint	点下面的「在 GhalBol 中打开」。如果没有反应，复制应用链接，粘贴到 GhalBol（加入）。
+invite_open	在 GhalBol 中打开
 copy_web	复制网页链接
 copy_app	复制应用链接
 invite_install	安装应用
@@ -63,7 +63,7 @@ copy_done	已复制{label}
 copy_prompt	复制此{label}
 label_web	网页链接
 label_app	应用链接
-notfound_title	找不到页面 — Ghal Bol
+notfound_title	找不到页面 — GhalBol
 notfound_h1	找不到页面
 notfound_body	这个地址上什么也没有。邀请链接形如 ghalbol.com/connect/…——请确认已完整复制。
 lang_search_placeholder	搜索 {n} 种语言…

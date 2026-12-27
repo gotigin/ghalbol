@@ -14,14 +14,14 @@ data_deletion	Mba'ekuaarã mbogue
 cancellation	Jeheja rei
 about	Ore rehegua
 back_home	Ejevy ñepyrũme
-home_title	Ghal Bol — ñe'ẽmondoha ñemi
+home_title	GhalBol — ñe'ẽmondoha ñemi
 hero_title	Ñemongeta ñemi nde mba'éva.
 hero_lede	Jehaipy ha ñehenói ayvu/ta'ãngamýi 1:1 — ndaipóri papapy pumbyry, ñe'ẽñemi ha jehaipy oĩ nde mba'e'okápe.
 cta_see	Ehecha ñe'ẽmondoha
 cta_play	Egueru Play-pe
-hero_alt	Ghal Bol: ára pukukue, ñemi, marandu ha ñehenói mba'e'oka guive mba'e'okápe
+hero_alt	GhalBol: ára pukukue, ñemi, marandu ha ñehenói mba'e'oka guive mba'e'okápe
 product_eyebrow	Mba'e
-product_title	Ñe'ẽmondoha Ghal Bol
+product_title	Ñe'ẽmondoha GhalBol
 feat_e2e_title	Ñemongeta tembe'ýgui tembe'ýpe
 feat_e2e_body	Marandu oñemohenda nde mba'e'okápe. Kasilla ñeme'ẽ oguereko jehaipy ñemi ndojehechái peve ohupytyva omoneĩ.
 feat_call_title	Ñehenói ayvu ha ta'ãngamýi
@@ -30,31 +30,31 @@ feat_id_title	Téra mba'e'oka mba'éva
 feat_id_body	Peteĩteĩ ñemoĩ omoheñói téra ñemi tendagua. Ehenói QR térã joaju rupive — ndaipóri papapy pumbyry térã jeike atyguasu.
 cta_google_play	Google Play
 cta_linux_dl	Linux ñemboguejy
-invite_eyebrow	Ghal Bol · Ñehenói
+invite_eyebrow	GhalBol · Ñehenói
 invite_band_title	Ema'ẽ peteĩ jey. Ejuaju reime jave ñandutípe.
-invite_step1	Emoherakuã nde joaju https://ghalbol.com/connect/… térã QR Ñehenóigui Ghal Bol-pe.
-invite_step2	Ha'ekuéra oipe'a Ghal Bol-pe (térã oñepyrũ omoĩ Play / Linux guive).
+invite_step1	Emoherakuã nde joaju https://ghalbol.com/connect/… térã QR Ñehenóigui GhalBol-pe.
+invite_step2	Ha'ekuéra oipe'a GhalBol-pe (térã oñepyrũ omoĩ Play / Linux guive).
 invite_step3	Mokõive ojehupyty jave, ñemongeta ha ñehenói ojoaju.
-plat_eyebrow	Ghal Bol · Tenda
+plat_eyebrow	GhalBol · Tenda
 plat_title	Ko árape Android ha Linux
 plat_android	Android
-plat_android_body	Emoĩ Ghal Bol Play guive. App Links ojehechapyréva oipe'a ñehenói pya'e tembipuru'ípe ikatúramo.
+plat_android_body	Emoĩ GhalBol Play guive. App Links ojehechapyréva oipe'a ñehenói pya'e tembipuru'ípe ikatúramo.
 cta_open_play	Eipe'a Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Eipe'a ñeñongatu ñemosẽ, upéi ./install.sh (peteĩteĩ puruhárape) térã ./run.sh eha'ã hag̃ua upépe.
 names_eyebrow	Téra
 names_title	Terañemi, atýra, terañemi
-names_body	Gotigin ha'e terañemi (Moõpa tembiporu ojuajú ojejuhúvare). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ha'e atýra. Ghal Bol ha'e terañemi mba'e ñe'ẽmondo; ko tenda ha'e ghalbol.com. Ñe'ẽmondoha ha'e ojehecháva ko árape. Téra mbyaty ha tenda opyta ghalbol — ñe'ẽ peteĩ. Ndaipóri terañemi camel-case ambuéva.
+names_body	Gotigin ha'e terañemi (Moõpa tembiporu ojuajú ojejuhúvare). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ha'e atýra. GhalBol ha'e terañemi mba'e ñe'ẽmondo; ko tenda ha'e ghalbol.com. Ñe'ẽmondoha ha'e ojehecháva ko árape. Téra mbyaty ha tenda opyta ghalbol — ñe'ẽ peteĩ.
 linux_eyebrow	Mesa mba'apo
-linux_title	Ghal Bol Linux peg̃uarã
+linux_title	GhalBol Linux peg̃uarã
 linux_lead	Mbyaty apo x86_64. Eipe'a ñeñongatu ha ejapo ./install.sh (peteĩteĩ puruhárape, ~/.local ryepýpe) térã ./run.sh eha'ã hag̃ua upépe.
 linux_download	Emboguejy Linux mbyaty
 invite_kicker	Ñehenói
-invite_h1	Eike Ghal Bol-pe
+invite_h1	Eike GhalBol-pe
 invite_embedded_title	Ojepe'a ambue tembipuru'i ryepýpe (techapyrã WhatsApp)
-invite_embedded_body	Ko kundaha oĩva ryepýpe ndaikatúi oipe'a Ghal Bol. Ejopy poravorã ha eipe'a ko kuatiarogue Chrome-pe, térã emonguatia joaju tembipuru'i ha emoĩ Ghal Bol → Eike ryepýpe.
-invite_hint	Yvy gotyo ejopy Eipe'a Ghal Bol-pe. Ndaipóriramo mba'eve, emonguatia joaju tembipuru'i ha emoĩ Ghal Bol (Eike) ryepýpe.
-invite_open	Eipe'a Ghal Bol-pe
+invite_embedded_body	Ko kundaha oĩva ryepýpe ndaikatúi oipe'a GhalBol. Ejopy poravorã ha eipe'a ko kuatiarogue Chrome-pe, térã emonguatia joaju tembipuru'i ha emoĩ GhalBol → Eike ryepýpe.
+invite_hint	Yvy gotyo ejopy Eipe'a GhalBol-pe. Ndaipóriramo mba'eve, emonguatia joaju tembipuru'i ha emoĩ GhalBol (Eike) ryepýpe.
+invite_open	Eipe'a GhalBol-pe
 copy_web	Emonguatia joaju ñanduti
 copy_app	Emonguatia joaju tembipuru'i
 invite_install	Emoĩ tembipuru'i
@@ -63,7 +63,7 @@ copy_done	{label} oñemonguatia
 copy_prompt	Emonguatia ko {label}
 label_web	Joaju ñanduti
 label_app	Joaju tembipuru'i
-notfound_title	Ndojejuhúi kuatiarogue — Ghal Bol
+notfound_title	Ndojejuhúi kuatiarogue — GhalBol
 notfound_h1	Ndojejuhúi kuatiarogue
 notfound_body	Ndaipóri mba'eve ko tendápe. Joaju ñehenói ojehecha ghalbol.com/connect/…icha — ehecha oñemonguatiaha'e opaite.
 lang_search_placeholder	Eheka {n} ñe’ẽ apytépe…

@@ -14,14 +14,14 @@ data_deletion	දත්ත මකා දැමීම
 cancellation	අවලංගු කිරීම
 about	අප ගැන
 back_home	මුල් පිටුවට ආපසු
-home_title	Ghal Bol — රහස් පණිවිඩකරු
+home_title	GhalBol — රහස් පණිවිඩකරු
 hero_title	ඔබේ රහස් කතාබහ.
 hero_lede	1:1 පෙළ සහ හඬ/වීඩියෝ ඇමතුම් — දුරකථන අංකයක් නැත, යතුරු සහ පිටපත් ඔබේ උපකරණයේ.
 cta_see	පණිවිඩකරු බලන්න
 cta_play	Play මත ලබා ගන්න
-hero_alt	Ghal Bol: සැබෑ වේලාවේ, පෞද්ගලික, උපකරණයෙන් උපකරණයට පණිවිඩ සහ ඇමතුම්
+hero_alt	GhalBol: සැබෑ වේලාවේ, පෞද්ගලික, උපකරණයෙන් උපකරණයට පණිවිඩ සහ ඇමතුම්
 product_eyebrow	නිෂ්පාදනය
-product_title	Ghal Bol පණිවිඩකරු
+product_title	GhalBol පණිවිඩකරු
 feat_e2e_title	කෙළවරෙන් කෙළවරට කතාබහ
 feat_e2e_body	පණිවිඩ ඔබේ උපකරණයේ මුද්‍රා තබයි. බෙදාහැරීමේ පෙට්ටිය ලබන්නා පිළිගන්නා තුරු අපැහැදිලි රහස් පෙළ පමණක් තබා ගනී.
 feat_call_title	හඬ සහ වීඩියෝ ඇමතුම්
@@ -30,31 +30,31 @@ feat_id_title	උපකරණයේම අනන්‍යතාව
 feat_id_body	සෑම ස්ථාපනයක්ම දේශීය ගුප්ත අනන්‍යතාවක් සාදයි. QR හෝ සබැඳියකින් ආරාධනා — දුරකථන අංකයක් හෝ සමාජ පිවිසීමක් නැත.
 cta_google_play	Google Play
 cta_linux_dl	Linux බාගැනීම
-invite_eyebrow	Ghal Bol · ආරාධනා
+invite_eyebrow	GhalBol · ආරාධනා
 invite_band_title	එක් වරක් ස්කෑන් කරන්න. මාර්ගගත වූ විට සම්බන්ධ වන්න.
-invite_step1	Ghal Bol ආරාධනාවෙන් https://ghalbol.com/connect/… සබැඳිය හෝ QR බෙදා ගන්න.
-invite_step2	ඔවුන් එය Ghal Bol හි විවෘත කරයි (හෝ පළමුව Play / Linux වෙතින් ස්ථාපනය කරයි).
+invite_step1	GhalBol ආරාධනාවෙන් https://ghalbol.com/connect/… සබැඳිය හෝ QR බෙදා ගන්න.
+invite_step2	ඔවුන් එය GhalBol හි විවෘත කරයි (හෝ පළමුව Play / Linux වෙතින් ස්ථාපනය කරයි).
 invite_step3	දෙදෙනාම ළඟා විය හැකි විට කතාබහ සහ ඇමතුම් සම්බන්ධ වේ.
-plat_eyebrow	Ghal Bol · වේදිකා
+plat_eyebrow	GhalBol · වේදිකා
 plat_title	අද Android සහ Linux
 plat_android	Android
-plat_android_body	Play වෙතින් Ghal Bol ස්ථාපනය කරන්න. සත්‍යාපිත App Links ආරාධනා හැකි විට කෙලින්ම යෙදුමේ විවෘත කරයි.
+plat_android_body	Play වෙතින් GhalBol ස්ථාපනය කරන්න. සත්‍යාපිත App Links ආරාධනා හැකි විට කෙලින්ම යෙදුමේ විවෘත කරයි.
 cta_open_play	Play Store විවෘත කරන්න
 plat_linux	Linux x86_64
 plat_linux_body	නිකුතු සංරක්ෂිතය ගලවා, පසුව ./install.sh (පරිශීලකයෙකුට) හෝ එම ස්ථානයේ උත්සාහයට ./run.sh.
 names_eyebrow	නම්
 names_title	වෙළඳ ලකුණ, සමාගම, සන්නාමය
-names_body	Gotigin වෙළඳ ලකුණයි (තාක්ෂණය සොයාගැනීම හමුවන තැන). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED සමාගමයි. Ghal Bol සන්නිවේදන නිෂ්පාදනවල සන්නාමයයි; මෙම අඩවිය ghalbol.com. පණිවිඩකරු අද පිටවන්නේය. පැකේජ නම් සහ වසම ghalbol ලෙස පවතී — එක් වචනයක්. වෙනම camel-case සන්නාමයක් නැත.
+names_body	Gotigin වෙළඳ ලකුණයි (තාක්ෂණය සොයාගැනීම හමුවන තැන). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED සමාගමයි. GhalBol සන්නිවේදන නිෂ්පාදනවල සන්නාමයයි; මෙම අඩවිය ghalbol.com. පණිවිඩකරු අද පිටවන්නේය. පැකේජ නම් සහ වසම ghalbol ලෙස පවතී — එක් වචනයක්.
 linux_eyebrow	ඩෙස්ක්ටොප්
-linux_title	Linux සඳහා Ghal Bol
+linux_title	Linux සඳහා GhalBol
 linux_lead	x86_64 නිෂ්පාදන බණ්ඩලය. සංරක්ෂිතය ගලවා ./install.sh (පරිශීලකයෙකුට, ~/.local තුළ) හෝ එම ස්ථානයේ උත්සාහයට ./run.sh ධාවනය කරන්න.
 linux_download	Linux බණ්ඩලය බාගන්න
 invite_kicker	ආරාධනාව
-invite_h1	Ghal Bol වෙත එක්වන්න
+invite_h1	GhalBol වෙත එක්වන්න
 invite_embedded_title	වෙනත් යෙදුමක් ඇතුළත විවෘත විය (උදාහරණ WhatsApp)
-invite_embedded_body	මෙම ඇතුළත් බ්‍රව්සරයට Ghal Bol විවෘත කළ නොහැක. මෙනුව තට්ටු කර මෙම පිටුව Chrome හි විවෘත කරන්න, නැතහොත් යෙදුම් සබැඳිය පිටපත් කර Ghal Bol → එක්වන්න තුළ අලවන්න.
-invite_hint	පහළ Ghal Bol හි විවෘත කරන්න තට්ටු කරන්න. කිසිවක් නොවුණොත් යෙදුම් සබැඳිය පිටපත් කර Ghal Bol (එක්වන්න) තුළ අලවන්න.
-invite_open	Ghal Bol හි විවෘත කරන්න
+invite_embedded_body	මෙම ඇතුළත් බ්‍රව්සරයට GhalBol විවෘත කළ නොහැක. මෙනුව තට්ටු කර මෙම පිටුව Chrome හි විවෘත කරන්න, නැතහොත් යෙදුම් සබැඳිය පිටපත් කර GhalBol → එක්වන්න තුළ අලවන්න.
+invite_hint	පහළ GhalBol හි විවෘත කරන්න තට්ටු කරන්න. කිසිවක් නොවුණොත් යෙදුම් සබැඳිය පිටපත් කර GhalBol (එක්වන්න) තුළ අලවන්න.
+invite_open	GhalBol හි විවෘත කරන්න
 copy_web	වෙබ් සබැඳිය පිටපත් කරන්න
 copy_app	යෙදුම් සබැඳිය පිටපත් කරන්න
 invite_install	යෙදුම ස්ථාපනය කරන්න
@@ -63,7 +63,7 @@ copy_done	{label} පිටපත් විය
 copy_prompt	මෙම {label} පිටපත් කරන්න
 label_web	වෙබ් සබැඳිය
 label_app	යෙදුම් සබැඳිය
-notfound_title	පිටුව හමු නොවීය — Ghal Bol
+notfound_title	පිටුව හමු නොවීය — GhalBol
 notfound_h1	පිටුව හමු නොවීය
 notfound_body	මෙම ලිපිනයේ කිසිවක් නැත. ආරාධනා සබැඳිය ghalbol.com/connect/… මෙන් පෙනේ — සම්පූර්ණයෙන් පිටපත් වූයේ දැයි බලන්න.
 lang_search_placeholder	භාෂා {n}ක් අතර සොයන්න…

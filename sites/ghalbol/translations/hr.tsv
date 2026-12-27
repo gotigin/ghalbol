@@ -14,14 +14,14 @@ data_deletion	Brisanje podataka
 cancellation	Otkazivanje
 about	O nama
 back_home	Natrag na početnu
-home_title	Ghal Bol — šifrirani glasnik
+home_title	GhalBol — šifrirani glasnik
 hero_title	Šifrirani razgovor koji je vaš.
 hero_lede	1:1 tekst i glasovni/video pozivi — bez broja telefona, ključevi i transkripti na vašem uređaju.
 cta_see	Pogledajte glasnik
 cta_play	Preuzmite na Play
-hero_alt	Ghal Bol: u stvarnom vremenu, privatno, poruke i pozivi od uređaja do uređaja
+hero_alt	GhalBol: u stvarnom vremenu, privatno, poruke i pozivi od uređaja do uređaja
 product_eyebrow	Proizvod
-product_title	Glasnik Ghal Bol
+product_title	Glasnik GhalBol
 feat_e2e_title	Razgovor od kraja do kraja
 feat_e2e_body	Poruke se zapečate na vašem uređaju. Sandučić dostave drži samo neproziran šifrat dok primatelj ne potvrdi.
 feat_call_title	Glasovni i video pozivi
@@ -30,31 +30,31 @@ feat_id_title	Identitet na uređaju
 feat_id_body	Svaka instalacija stvara lokalni kriptografski identitet. Pozovite pomoću QR ili poveznice — bez broja telefona i bez društvene prijave.
 cta_google_play	Google Play
 cta_linux_dl	Preuzimanje za Linux
-invite_eyebrow	Ghal Bol · Pozivnice
+invite_eyebrow	GhalBol · Pozivnice
 invite_band_title	Skenirajte jednom. Povežite se kad ste na mreži.
-invite_step1	Podijelite poveznicu https://ghalbol.com/connect/… ili QR iz Pozivnice u Ghal Bol.
-invite_step2	Oni je otvaraju u Ghal Bol (ili je prvo instaliraju s Play / Linux).
+invite_step1	Podijelite poveznicu https://ghalbol.com/connect/… ili QR iz Pozivnice u GhalBol.
+invite_step2	Oni je otvaraju u GhalBol (ili je prvo instaliraju s Play / Linux).
 invite_step3	Kad su oboje dostupni, razgovor i pozivi se povezuju.
-plat_eyebrow	Ghal Bol · Platforme
+plat_eyebrow	GhalBol · Platforme
 plat_title	Danas Android i Linux
 plat_android	Android
-plat_android_body	Instalirajte Ghal Bol s Play. Provjerene App Links otvaraju pozivnice ravno u aplikaciji kad je moguće.
+plat_android_body	Instalirajte GhalBol s Play. Provjerene App Links otvaraju pozivnice ravno u aplikaciji kad je moguće.
 cta_open_play	Otvori Play Store
 plat_linux	Linux x86_64
 plat_linux_body	Raspakirajte arhivu izdanja, zatim ./install.sh (po korisniku) ili ./run.sh da isprobate na licu mjesta.
 names_eyebrow	Imena
 names_title	Žig, tvrtka, brend
-names_body	Gotigin je žig (Gdje se tehnologija susreće s otkrićem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je tvrtka. Ghal Bol je brend za komunikacijske proizvode; ovo web-mjesto je ghalbol.com. Glasnik je ono što danas izlazi. Imena paketa i domena ostaju ghalbol — jedna riječ. Nema zasebnog camel-case brenda.
+names_body	Gotigin je žig (Gdje se tehnologija susreće s otkrićem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je tvrtka. GhalBol je brend za komunikacijske proizvode; ovo web-mjesto je ghalbol.com. Glasnik je ono što danas izlazi. Imena paketa i domena ostaju ghalbol — jedna riječ.
 linux_eyebrow	Radna površina
-linux_title	Ghal Bol za Linux
+linux_title	GhalBol za Linux
 linux_lead	Proizvodni paket x86_64. Raspakirajte arhivu, zatim pokrenite ./install.sh (po korisniku, u ~/.local) ili ./run.sh da isprobate na licu mjesta.
 linux_download	Preuzmite Linux paket
 invite_kicker	Pozivnica
-invite_h1	Pridružite se na Ghal Bol
+invite_h1	Pridružite se na GhalBol
 invite_embedded_title	Otvoreno unutar druge aplikacije (npr. WhatsApp)
-invite_embedded_body	Ovaj ugrađeni preglednik ne može otvoriti Ghal Bol. Dodirnite izbornik i otvorite ovu stranicu u Chrome, ili kopirajte poveznicu aplikacije i zalijepite je u Ghal Bol → Pridruži se.
-invite_hint	Dodirnite Otvori u Ghal Bol ispod. Ako se ništa ne dogodi, kopirajte poveznicu aplikacije i zalijepite je u Ghal Bol (Pridruži se).
-invite_open	Otvori u Ghal Bol
+invite_embedded_body	Ovaj ugrađeni preglednik ne može otvoriti GhalBol. Dodirnite izbornik i otvorite ovu stranicu u Chrome, ili kopirajte poveznicu aplikacije i zalijepite je u GhalBol → Pridruži se.
+invite_hint	Dodirnite Otvori u GhalBol ispod. Ako se ništa ne dogodi, kopirajte poveznicu aplikacije i zalijepite je u GhalBol (Pridruži se).
+invite_open	Otvori u GhalBol
 copy_web	Kopiraj web-poveznicu
 copy_app	Kopiraj poveznicu aplikacije
 invite_install	Instaliraj aplikaciju
@@ -63,7 +63,7 @@ copy_done	{label} je kopiran
 copy_prompt	Kopiraj ovaj {label}
 label_web	Web-poveznica
 label_app	Poveznica aplikacije
-notfound_title	Stranica nije pronađena — Ghal Bol
+notfound_title	Stranica nije pronađena — GhalBol
 notfound_h1	Stranica nije pronađena
 notfound_body	Na ovoj adresi nema ničega. Poveznica pozivnice izgleda kao ghalbol.com/connect/… — provjerite je li kopirana cijela.
 lang_search_placeholder	Pretražite {n} jezika…

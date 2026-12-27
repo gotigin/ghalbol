@@ -14,14 +14,14 @@ data_deletion	डेटा मिटावा
 cancellation	रद्द करै कै नियम
 about	हमार बारे
 back_home	घर वापस
-home_title	Ghal Bol — गुप्त संदेशवाहक
+home_title	GhalBol — गुप्त संदेशवाहक
 hero_title	तुम्हर गुप्त गप्प.
 hero_lede	1:1 पाठ अउर आवाज/वीडियो कॉल — फोन नंबर नाहीं, चाभी अउर प्रतिलिपि तुम्हर उपकरण पर.
 cta_see	संदेशवाहक देखौ
 cta_play	Play पर पावौ
-hero_alt	Ghal Bol: असली समय, निजी, उपकरण से उपकरण तक संदेश अउर कॉल
+hero_alt	GhalBol: असली समय, निजी, उपकरण से उपकरण तक संदेश अउर कॉल
 product_eyebrow	उत्पाद
-product_title	Ghal Bol संदेशवाहक
+product_title	GhalBol संदेशवाहक
 feat_e2e_title	दुनू छोर से गप्प
 feat_e2e_body	संदेश तुम्हर उपकरण पर मोहर लागत अहै. डिलीवरी पेटी में प्राप्तकर्ता स्वीकार नाहीं करे तक खाली अपारदर्शी गुप्त पाठ रहत अहै.
 feat_call_title	आवाज अउर वीडियो कॉल
@@ -30,31 +30,31 @@ feat_id_title	उपकरण के आपन पहचान
 feat_id_body	हर इंस्टॉल स्थानीय क्रिप्टोग्राफिक पहचान बनावत अहै. QR वा लिंक से निमंत्रण — फोन नंबर वा सामाजिक लॉगिन नाहीं.
 cta_google_play	Google Play
 cta_linux_dl	Linux डाउनलोड
-invite_eyebrow	Ghal Bol · निमंत्रण
+invite_eyebrow	GhalBol · निमंत्रण
 invite_band_title	एक बेर स्कैन करौ. ऑनलाइन होखे पर जुड़ौ.
-invite_step1	Ghal Bol के निमंत्रण से https://ghalbol.com/connect/… लिंक वा QR बाँटौ.
-invite_step2	ऊ Ghal Bol में खोलत अहै (वा पहिले Play / Linux से इंस्टॉल करत अहै).
+invite_step1	GhalBol के निमंत्रण से https://ghalbol.com/connect/… लिंक वा QR बाँटौ.
+invite_step2	ऊ GhalBol में खोलत अहै (वा पहिले Play / Linux से इंस्टॉल करत अहै).
 invite_step3	दुनू पहुँच में होखे पर गप्प अउर कॉल जुड़त अहै.
-plat_eyebrow	Ghal Bol · मंच
+plat_eyebrow	GhalBol · मंच
 plat_title	आज Android अउर Linux
 plat_android	Android
-plat_android_body	Play से Ghal Bol इंस्टॉल करौ. जाँचल App Links निमंत्रण के संभव होखे पर सीधे ऐप में खोलत अहै.
+plat_android_body	Play से GhalBol इंस्टॉल करौ. जाँचल App Links निमंत्रण के संभव होखे पर सीधे ऐप में खोलत अहै.
 cta_open_play	Play Store खोलौ
 plat_linux	Linux x86_64
 plat_linux_body	रिलीज अभिलेख निकालौ, फेर ./install.sh (हर प्रयोक्ता खातिर) वा जगह पर कोशिश खातिर ./run.sh.
 names_eyebrow	नाम सब
 names_title	ट्रेडमार्क, कंपनी, ब्रांड
-names_body	Gotigin ट्रेडमार्क अहै (जहाँ तकनीक खोज से मिले अहै). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कंपनी अहै. Ghal Bol संचार उत्पाद के ब्रांड अहै; ई साइट ghalbol.com अहै. संदेशवाहक आज निकलत अहै. पैकेज नाम अउर डोमेन ghalbol रहत अहै — एक शब्द. अलग camel-case ब्रांड नाहीं.
+names_body	Gotigin ट्रेडमार्क अहै (जहाँ तकनीक खोज से मिले अहै). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कंपनी अहै. GhalBol संचार उत्पाद के ब्रांड अहै; ई साइट ghalbol.com अहै. संदेशवाहक आज निकलत अहै. पैकेज नाम अउर डोमेन ghalbol रहत अहै — एक शब्द.
 linux_eyebrow	डेस्कटॉप
-linux_title	Linux खातिर Ghal Bol
+linux_title	Linux खातिर GhalBol
 linux_lead	x86_64 उत्पादन बंडल. अभिलेख निकाल के ./install.sh (हर प्रयोक्ता खातिर, ~/.local में) वा जगह पर कोशिश खातिर ./run.sh चलाऔ.
 linux_download	Linux बंडल डाउनलोड करौ
 invite_kicker	निमंत्रण
-invite_h1	Ghal Bol में जुड़ौ
+invite_h1	GhalBol में जुड़ौ
 invite_embedded_title	दोसर ऐप भीतर खुलल (जेना WhatsApp)
-invite_embedded_body	ई भीतर के ब्राउजर Ghal Bol नाहीं खोलि सकत अहै. मेनू दबा के ई पृष्ठ Chrome में खोलौ, वा ऐप लिंक कॉपी के Ghal Bol → जुड़ौ में चिपकाऔ.
-invite_hint	नीचे Ghal Bol में खोलौ दबाऔ. किछु नाहीं भवा त ऐप लिंक कॉपी के Ghal Bol (जुड़ौ) में चिपकाऔ.
-invite_open	Ghal Bol में खोलौ
+invite_embedded_body	ई भीतर के ब्राउजर GhalBol नाहीं खोलि सकत अहै. मेनू दबा के ई पृष्ठ Chrome में खोलौ, वा ऐप लिंक कॉपी के GhalBol → जुड़ौ में चिपकाऔ.
+invite_hint	नीचे GhalBol में खोलौ दबाऔ. किछु नाहीं भवा त ऐप लिंक कॉपी के GhalBol (जुड़ौ) में चिपकाऔ.
+invite_open	GhalBol में खोलौ
 copy_web	वेब लिंक कॉपी करौ
 copy_app	ऐप लिंक कॉपी करौ
 invite_install	ऐप इंस्टॉल करौ
@@ -63,7 +63,7 @@ copy_done	{label} कॉपी हो गवा
 copy_prompt	ई {label} कॉपी करौ
 label_web	वेब लिंक
 label_app	ऐप लिंक
-notfound_title	पृष्ठ नाहीं भेटल — Ghal Bol
+notfound_title	पृष्ठ नाहीं भेटल — GhalBol
 notfound_h1	पृष्ठ नाहीं भेटल
 notfound_body	एहि पता पर किछु नाहीं अहै. निमंत्रण लिंक ghalbol.com/connect/… जइसन बुझात अहै — पूरा कॉपी होल अहै कि देखौ.
 lang_search_placeholder	{n} भासा मा खोजौ…

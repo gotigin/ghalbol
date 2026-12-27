@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Join on Ghal Bol</title>
-  <meta name="description" content="Open this invite in Ghal Bol to connect.">
+  <title>Join on GhalBol</title>
+  <meta name="description" content="Open this invite in GhalBol to connect.">
   <link rel="canonical" href="https://ghalbol.com/connect">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
   <meta name="theme-color" content="#eef2f8">
   <meta name="robots" content="noindex, max-image-preview:large">
-  <meta property="og:site_name" content="Ghal Bol">
-  <meta property="og:title" content="Join on Ghal Bol">
-  <meta property="og:description" content="Open this invite in Ghal Bol to connect.">
+  <meta property="og:site_name" content="GhalBol">
+  <meta property="og:title" content="Join on GhalBol">
+  <meta property="og:description" content="Open this invite in GhalBol to connect.">
   <meta property="og:url" content="https://ghalbol.com/connect">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
@@ -22,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The ghalbol.com home page: Encrypted chat you own.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Join on Ghal Bol">
-  <meta name="twitter:description" content="Open this invite in Ghal Bol to connect.">
+  <meta name="twitter:title" content="Join on GhalBol">
+  <meta name="twitter:description" content="Open this invite in GhalBol to connect.">
   <meta name="twitter:image" content="https://ghalbol.com/media/link-preview.jpg">
   <meta name="twitter:image:alt" content="The ghalbol.com home page: Encrypted chat you own.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,7 @@
   <header class="topbar" id="topbar">
     <a class="brand" href="/">
       <img src="/media/icon.webp" width="40" height="40" alt="">
-      <span>Ghal Bol</span>
+      <span>GhalBol</span>
     </a>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="topnav" aria-expanded="false" data-i18n="menu">Menu</button>
     <nav class="topnav" id="topnav" aria-label="Site" data-i18n-aria-label="nav_site">
@@ -107,14 +107,14 @@
         <footer class="footer">
           <p><a href="/privacy" data-i18n="privacy">Privacy</a> · <a href="/terms" data-i18n="terms">Terms</a> · <a href="/support" data-i18n="support">Support</a> · <a href="/data-deletion" data-i18n="data_deletion">Data deletion</a> · <a href="/cancellation" data-i18n="cancellation">Cancellation</a> · <a href="/about" data-i18n="about">About</a></p>
           <p><a href="${PLAY}" data-i18n="play">Play</a> · <a href="/download/linux" data-i18n="nav_linux">Linux</a> · <a href="https://gotigin.com">gotigin.com</a></p>
-          <p>Gotigin · GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · Ghal Bol</p>
+          <p>Gotigin · GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · GhalBol</p>
           <p>© 2026 GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</p>
         </footer>`;
     }
 
     function badInvite() {
       return `
-        <h1 data-i18n="invite_h1">Join on Ghal Bol</h1>
+        <h1 data-i18n="invite_h1">Join on GhalBol</h1>
         <p data-i18n="invite_bad">Use a link like https://ghalbol.com/connect/&lt;public_key_hex&gt;</p>
         <a class="btn secondary block" href="/" data-i18n="back_home">Back to home</a>
         ${legalFoot()}
@@ -130,12 +130,12 @@
       const keyRun = `<bdi${alias ? "" : ' dir="ltr"'}>${escapeHtml(display)}</bdi>`;
       const embedded = embeddedBrowser();
       const warn = embedded
-        ? `<div class="warn"><strong data-i18n="invite_embedded_title">Opened inside another app (e.g. WhatsApp)</strong><p data-i18n="invite_embedded_body">This built-in browser cannot open Ghal Bol. Tap the menu and open this page in Chrome, or copy the app link and paste it in Ghal Bol → Join.</p></div>`
-        : `<p data-i18n="invite_hint">Tap Open in Ghal Bol below. If nothing happens, copy the app link and paste it inside Ghal Bol (Join).</p>`;
-      const open = embedded ? "" : `<a class="btn primary block" href="${app}" data-i18n="invite_open">Open in Ghal Bol</a>`;
+        ? `<div class="warn"><strong data-i18n="invite_embedded_title">Opened inside another app (e.g. WhatsApp)</strong><p data-i18n="invite_embedded_body">This built-in browser cannot open GhalBol. Tap the menu and open this page in Chrome, or copy the app link and paste it in GhalBol → Join.</p></div>`
+        : `<p data-i18n="invite_hint">Tap Open in GhalBol below. If nothing happens, copy the app link and paste it inside GhalBol (Join).</p>`;
+      const open = embedded ? "" : `<a class="btn primary block" href="${app}" data-i18n="invite_open">Open in GhalBol</a>`;
       return `
         <p class="eyebrow center" data-i18n="invite_kicker">Invitation</p>
-        <h1 data-i18n="invite_h1">Join on Ghal Bol</h1>
+        <h1 data-i18n="invite_h1">Join on GhalBol</h1>
         <p class="center"><strong>${keyRun}</strong></p>
         ${warn}
         ${open}
@@ -153,7 +153,7 @@
       const parts = pathParts();
       const root = document.getElementById("invite-root");
       const key = parts[0] === "connect" ? (parts[1] || "") : "";
-      document.title = t("invite_h1", "Join on Ghal Bol");
+      document.title = t("invite_h1", "Join on GhalBol");
       if (!isHexKey(key)) {
         root.innerHTML = badInvite();
         return;
@@ -167,7 +167,7 @@
     }
 
     window.addEventListener("site:i18n", function () {
-      document.title = t("invite_h1", "Join on Ghal Bol");
+      document.title = t("invite_h1", "Join on GhalBol");
     });
 
     render();

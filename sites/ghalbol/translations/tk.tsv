@@ -14,14 +14,14 @@ data_deletion	Maglumatlary pozmak
 cancellation	Ýatyrmak
 about	Biz barada
 back_home	Baş sahypa gaýtmak
-home_title	Ghal Bol — şifrlenen habarçy
+home_title	GhalBol — şifrlenen habarçy
 hero_title	Size degişli şifrlenen söhbet.
 hero_lede	1:1 tekst we ses/wideo jaňlar — telefon belgisisiz, açarlar we transkriptler siziň enjamyňyzda.
 cta_see	Habarçyny görmek
 cta_play	Play arkaly almak
-hero_alt	Ghal Bol: hakyky wagtda, şahsy, enjamdan enjama habar we jaň
+hero_alt	GhalBol: hakyky wagtda, şahsy, enjamdan enjama habar we jaň
 product_eyebrow	Önüm
-product_title	Ghal Bol habarçysy
+product_title	GhalBol habarçysy
 feat_e2e_title	Ujyndan ujuna söhbet
 feat_e2e_body	Habarlar siziň enjamyňyzda möhürlenýär. Eltip bermek gutusy kabul ediji tassyklanýança diňe dury däl şifr tekstini saklaýar.
 feat_call_title	Ses we wideo jaňlar
@@ -30,31 +30,31 @@ feat_id_title	Enjama degişli şahsyýet
 feat_id_body	Her gurnama ýerli kriptografik şahsyýet döredýär. QR ýa-da baglanyşyk bilen çagyryň — telefon belgisisiz we jemgyýetçilik girişi bolmazdan.
 cta_google_play	Google Play
 cta_linux_dl	Linux göçürip almak
-invite_eyebrow	Ghal Bol · Çakylyklar
+invite_eyebrow	GhalBol · Çakylyklar
 invite_band_title	Bir gezek skanerläň. Onlaýn bolanyňyzda birleşiň.
-invite_step1	Ghal Bol daky Çakylykdan https://ghalbol.com/connect/… baglanyşygyňyzy ýa-da QR kodyňyzy paýlaşyň.
-invite_step2	Olar ony Ghal Bol da açýarlar (ýa-da ilki Play / Linux dan gurnaýarlar).
+invite_step1	GhalBol daky Çakylykdan https://ghalbol.com/connect/… baglanyşygyňyzy ýa-da QR kodyňyzy paýlaşyň.
+invite_step2	Olar ony GhalBol da açýarlar (ýa-da ilki Play / Linux dan gurnaýarlar).
 invite_step3	Ikisi hem ýetişende söhbet we jaňlar birleşýär.
-plat_eyebrow	Ghal Bol · Platformalar
+plat_eyebrow	GhalBol · Platformalar
 plat_title	Şu gün Android we Linux
 plat_android	Android
-plat_android_body	Ghal Bol programmasyny Play dan gurnaň. Tassyklanan App Links çakylyklary mümkin bolsa gönüden-göni programmada açýar.
+plat_android_body	GhalBol programmasyny Play dan gurnaň. Tassyklanan App Links çakylyklary mümkin bolsa gönüden-göni programmada açýar.
 cta_open_play	Play Store açmak
 plat_linux	Linux x86_64
 plat_linux_body	Çykarylyş arhiwini açyň, soň ./install.sh (ulanyjy üçin) ýa-da ýerinde synamak üçin ./run.sh.
 names_eyebrow	Atlar
 names_title	Söwda belgisi, kompaniýa, brend
-names_body	Gotigin söwda belgisidir (Tehnologiýa açyş bilen duşýan ýer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniýadyr. Ghal Bol aragatnaşyk önümleriniň brendidir; bu sahypa ghalbol.com. Habarçy şu gün çykýanydyr. Paket atlary we domen ghalbol bolup galýar — bir söz. Aýratyn camel-case brendi ýok.
+names_body	Gotigin söwda belgisidir (Tehnologiýa açyş bilen duşýan ýer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniýadyr. GhalBol aragatnaşyk önümleriniň brendidir; bu sahypa ghalbol.com. Habarçy şu gün çykýanydyr. Paket atlary we domen ghalbol bolup galýar — bir söz.
 linux_eyebrow	Iş stoly
-linux_title	Linux üçin Ghal Bol
+linux_title	Linux üçin GhalBol
 linux_lead	x86_64 önümçilik toplumy. Arhiwi açyp, ./install.sh (ulanyjy üçin, ~/.local içine) ýa-da ýerinde synamak üçin ./run.sh işlediň.
 linux_download	Linux toplumyny göçürip almak
 invite_kicker	Çakylyk
-invite_h1	Ghal Bol a goşulmak
+invite_h1	GhalBol a goşulmak
 invite_embedded_title	Başga programmanyň içinde açylan (mysal üçin WhatsApp)
-invite_embedded_body	Bu gurlan brauzer Ghal Bol programmasyny açyp bilmeýär. Menýuny basyň we bu sahypany Chrome da açyň, ýa-da programma baglanyşygyny göçürip Ghal Bol → Goşulmak içine goýuň.
-invite_hint	Aşakda Ghal Bol da açmak düwmesini basyň. Hiç zat bolmasa, programma baglanyşygyny göçürip Ghal Bol (Goşulmak) içine goýuň.
-invite_open	Ghal Bol da açmak
+invite_embedded_body	Bu gurlan brauzer GhalBol programmasyny açyp bilmeýär. Menýuny basyň we bu sahypany Chrome da açyň, ýa-da programma baglanyşygyny göçürip GhalBol → Goşulmak içine goýuň.
+invite_hint	Aşakda GhalBol da açmak düwmesini basyň. Hiç zat bolmasa, programma baglanyşygyny göçürip GhalBol (Goşulmak) içine goýuň.
+invite_open	GhalBol da açmak
 copy_web	Web baglanyşygyny göçürmek
 copy_app	Programma baglanyşygyny göçürmek
 invite_install	Programmany gurnamak
@@ -63,7 +63,7 @@ copy_done	{label} göçürildi
 copy_prompt	Şu {label} göçüriň
 label_web	Web baglanyşygy
 label_app	Programma baglanyşygy
-notfound_title	Sahypa tapylmady — Ghal Bol
+notfound_title	Sahypa tapylmady — GhalBol
 notfound_h1	Sahypa tapylmady
 notfound_body	Bu salgyda hiç zat ýok. Çakylyk baglanyşygy ghalbol.com/connect/… ýaly görünýär — doly göçürilendigini barlaň.
 lang_search_placeholder	{n} dilden gözläň…

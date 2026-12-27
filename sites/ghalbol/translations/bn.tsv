@@ -14,14 +14,14 @@ data_deletion	ডেটা মুছে ফেলা
 cancellation	বাতিলের নীতি
 about	পরিচিতি
 back_home	হোমে ফিরুন
-home_title	Ghal Bol — গুপ্ত বার্তাবাহক
+home_title	GhalBol — গুপ্ত বার্তাবাহক
 hero_title	গুপ্ত চ্যাট, আপনার নিজের।
 hero_lede	1:1 লেখা ও কণ্ঠ/ভিডিও কল — ফোন নম্বর ছাড়া; চাবি ও কথা আপনার ডিভাইসে।
 cta_see	বার্তাবাহক দেখুন
 cta_play	Play-তে নিন
-hero_alt	Ghal Bol: তাৎক্ষণিক, ব্যক্তিগত, ডিভাইসের মধ্যে সরাসরি বার্তা ও কল
+hero_alt	GhalBol: তাৎক্ষণিক, ব্যক্তিগত, ডিভাইসের মধ্যে সরাসরি বার্তা ও কল
 product_eyebrow	পণ্য
-product_title	Ghal Bol বার্তাবাহক
+product_title	GhalBol বার্তাবাহক
 feat_e2e_title	প্রান্ত থেকে প্রান্ত চ্যাট
 feat_e2e_body	বার্তা আপনার ডিভাইসে সিল হয়। পৌঁছানোর বাক্সে কেবল অস্বচ্ছ সাইফারটেক্সট থাকে, যতক্ষণ না গ্রহীতা স্বীকার করে।
 feat_call_title	কণ্ঠ ও ভিডিও কল
@@ -30,31 +30,31 @@ feat_id_title	ডিভাইসের নিজস্ব পরিচয়
 feat_id_body	প্রতিটি ইনস্টল একটি স্থানীয় ক্রিপ্টোগ্রাফিক পরিচয় বানায়। QR বা লিঙ্কে আমন্ত্রণ — ফোন নম্বর বা সামাজিক লগইন ছাড়া।
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
-invite_eyebrow	Ghal Bol · আমন্ত্রণ
+invite_eyebrow	GhalBol · আমন্ত্রণ
 invite_band_title	একবার স্ক্যান। অনলাইনে এলে জুড়ুন।
-invite_step1	Ghal Bol-এর আমন্ত্রণ থেকে আপনার https://ghalbol.com/connect/… লিঙ্ক বা QR ভাগ করুন।
-invite_step2	তারা এটি Ghal Bol-এ খোলে (বা আগে Play / Linux থেকে ইনস্টল করে)।
+invite_step1	GhalBol-এর আমন্ত্রণ থেকে আপনার https://ghalbol.com/connect/… লিঙ্ক বা QR ভাগ করুন।
+invite_step2	তারা এটি GhalBol-এ খোলে (বা আগে Play / Linux থেকে ইনস্টল করে)।
 invite_step3	দুজনে পৌঁছানো গেলে চ্যাট ও কল জোড়ে।
-plat_eyebrow	Ghal Bol · প্ল্যাটফর্ম
+plat_eyebrow	GhalBol · প্ল্যাটফর্ম
 plat_title	আজ Android ও Linux
 plat_android	Android
-plat_android_body	Play থেকে Ghal Bol ইনস্টল করুন। যাচাই করা App Links সম্ভব হলে আমন্ত্রণ সরাসরি অ্যাপে খোলে।
+plat_android_body	Play থেকে GhalBol ইনস্টল করুন। যাচাই করা App Links সম্ভব হলে আমন্ত্রণ সরাসরি অ্যাপে খোলে।
 cta_open_play	Play স্টোর খুলুন
 plat_linux	Linux x86_64
 plat_linux_body	রিলিজ আর্কাইভ খুলুন, তারপর ./install.sh (প্রতি ব্যবহারকারী) বা জায়গায় চেষ্টা করতে ./run.sh।
 names_eyebrow	নাম
 names_title	ট্রেডমার্ক, কোম্পানি, ব্র্যান্ড
-names_body	Gotigin ট্রেডমার্ক (যেখানে প্রযুক্তি আবিষ্কারের সঙ্গে মেলে)। GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানি। Ghal Bol যোগাযোগের পণ্যের ব্র্যান্ড; এই সাইট ghalbol.com। বার্তাবাহকই আজ যা বেরোয়। প্যাকেজের নাম ও ডোমেন ghalbol থাকে — একটি শব্দ। আলাদা ক্যামেল-কেস ব্র্যান্ড নেই।
+names_body	Gotigin ট্রেডমার্ক (যেখানে প্রযুক্তি আবিষ্কারের সঙ্গে মেলে)। GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানি। GhalBol যোগাযোগের পণ্যের ব্র্যান্ড; এই সাইট ghalbol.com। বার্তাবাহকই আজ যা বেরোয়। প্যাকেজের নাম ও ডোমেন ghalbol থাকে — একটি শব্দ।
 linux_eyebrow	ডেস্কটপ
-linux_title	Linux-এর জন্য Ghal Bol
+linux_title	Linux-এর জন্য GhalBol
 linux_lead	x86_64 প্রোডাকশন বান্ডিল। আর্কাইভ খুলুন, তারপর ./install.sh চালান (প্রতি ব্যবহারকারী, ~/.local-এ) বা জায়গায় চেষ্টা করতে ./run.sh।
 linux_download	Linux বান্ডিল ডাউনলোড
 invite_kicker	আমন্ত্রণ
-invite_h1	Ghal Bol-এ যোগ দিন
+invite_h1	GhalBol-এ যোগ দিন
 invite_embedded_title	অন্য অ্যাপের ভিতরে খোলা (যেমন WhatsApp)
-invite_embedded_body	এই ভিতরের ব্রাউজার Ghal Bol খুলতে পারে না। মেনু থেকে এই পাতা Chrome-এ খুলুন, বা অ্যাপ লিঙ্ক কপি করে Ghal Bol → যোগ-এ আটকান।
-invite_hint	নিচে Ghal Bol-এ খুলুন চাপুন। কিছু না হলে অ্যাপ লিঙ্ক কপি করে Ghal Bol-এর যোগ-এ আটকান।
-invite_open	Ghal Bol-এ খুলুন
+invite_embedded_body	এই ভিতরের ব্রাউজার GhalBol খুলতে পারে না। মেনু থেকে এই পাতা Chrome-এ খুলুন, বা অ্যাপ লিঙ্ক কপি করে GhalBol → যোগ-এ আটকান।
+invite_hint	নিচে GhalBol-এ খুলুন চাপুন। কিছু না হলে অ্যাপ লিঙ্ক কপি করে GhalBol-এর যোগ-এ আটকান।
+invite_open	GhalBol-এ খুলুন
 copy_web	ওয়েব লিঙ্ক কপি
 copy_app	অ্যাপ লিঙ্ক কপি
 invite_install	অ্যাপ ইনস্টল করুন
@@ -63,7 +63,7 @@ copy_done	{label} কপি হয়েছে
 copy_prompt	এই {label} কপি করুন
 label_web	ওয়েব লিঙ্ক
 label_app	অ্যাপ লিঙ্ক
-notfound_title	পাতা পাওয়া যায়নি — Ghal Bol
+notfound_title	পাতা পাওয়া যায়নি — GhalBol
 notfound_h1	পাতা পাওয়া যায়নি
 notfound_body	এই ঠিকানায় কিছু নেই। আমন্ত্রণ লিঙ্ক এমন দেখায়: ghalbol.com/connect/… — পুরোটা কপি হয়েছে কিনা দেখুন।
 lang_search_placeholder	{n}টি ভাষায় খুঁজুন…
