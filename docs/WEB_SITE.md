@@ -24,7 +24,7 @@ support, data deletion, cancellation, and about **bodies** stay English
 | Packs | `sites/ghalbol/translations/<code>.tsv` — 110 files; Hindi and Urdu are real |
 | Served | `/i18n/<code>.tsv` after `stage-public.sh` (English has no pack) |
 | Scripts | `sites/_shared/chrome/` kept identical to `static/js/lang-nav.js` and `site-i18n.js` |
-| Fonts | Makepad home: `resources/fonts/` (see [Fonts](#fonts)); HTML pages: `static/fonts/NotoSansDevanagari-Regular.ttf`, `NotoSansArabic-Regular.ttf` (`static/css/site-fonts.css`) |
+| Fonts | Makepad home: `resources/fonts/` (see [Fonts](#fonts)); HTML pages: `static/fonts/` (`static/css/site-fonts.css`) |
 
 Alias codes have no pack of their own: `pt-BR` reads `pt`, `es-MX` reads `es`, `yue` reads `zh-Hant`, `gom` reads `kok`. Other packs start as the English source until someone translates them. New keys: edit `i18n/en.tsv` (and `src/locale.rs` when the home shows the key), translate `hi.tsv` and `ur.tsv`, then:
 
@@ -109,7 +109,7 @@ microphone=(), geolocation=()`, `X-Frame-Options: SAMEORIGIN`.
 | Path | Policy | Why |
 |------|--------|-----|
 | `/` (Makepad home) | `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'` | `'wasm-unsafe-eval'` compiles the wasm; `'unsafe-eval'` is `wasm_bridge.js` (it builds its message readers with `new Function`); `'unsafe-inline'` is the inlined start-up screen and Makepad's module loader. Everything the home fetches (wasm, fonts, packs, pictures) is same-origin |
-| Every other path except Firebase's own `/__/…` (regex `^/(?:[^_]\|_[^_]).*$`) | `'self'` plus Google Analytics (`*.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`, `firebase.googleapis.com`, `firebaseinstallations.googleapis.com`) and Google Fonts | Analytics and fonts on the HTML pages |
+| Every other path except Firebase's own `/__/…` (regex `^/(?:[^_]\|_[^_]).*$`) | `'self'` plus Google Analytics (`*.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`, `firebase.googleapis.com`, `firebaseinstallations.googleapis.com`) | Analytics on the HTML pages |
 
 **Caching:**
 
@@ -146,8 +146,10 @@ Desktop-site / pinch-zoom guard made it into the staged `public/index.html`.
   `./sites/ghalbol/scripts/site-cjk-font.sh`. Fonts are never copied from the
   machine's own font folders. Rerun the script whenever one of those packs
   changes: a character the face lacks draws as an empty box.
-- **HTML pages:** `static/fonts/NotoSansDevanagari-Regular.ttf` and
-  `NotoSansArabic-Regular.ttf` through `static/css/site-fonts.css`.
+- **HTML pages:** `static/fonts/` through `static/css/site-fonts.css`: Outfit,
+  Source Sans 3 (OFL, `OFL-*.txt` beside them), Noto Sans Devanagari and Arabic.
+  Never from Google Fonts: until its style sheet answered, a page stayed empty.
+  The invite page uses the device's own font.
 
 ## Makepad patches (and what they change in the app)
 
