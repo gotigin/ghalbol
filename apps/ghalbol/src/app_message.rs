@@ -3,6 +3,7 @@
 use std::collections::HashSet;
 
 use ghalbol_core::host::{self, ChatLine, FileAction, FileStanding, Quote};
+use ghalbol_core::web_links;
 use makepad_widgets::makepad_draw::text::selection::Cursor;
 use makepad_widgets::makepad_platform::event::TouchState;
 use makepad_widgets::*;
@@ -10,11 +11,20 @@ use makepad_widgets::*;
 use crate::App;
 use crate::chat_helpers::*;
 use crate::chat_photo;
+use crate::emoji_grid::*;
 use crate::env_load::*;
 use crate::i18n;
+use crate::link_text::*;
+use crate::voice_bar::*;
 
 /// Offered above the options, the usual six.
 const FACES: [&str; 6] = ["👍", "❤", "😂", "😮", "😢", "🙏"];
+/// As one of the usual six is written there: the list of all emoji has a mark after the heart, and two
+/// people who choose it mean the same.
+fn face_of(emoji: &str) -> &str {
+    FACES.into_iter().find(|face| *face == emoji.trim_end_matches('\u{FE0F}')).unwrap_or(emoji)
+}
+
 /// Sideways travel that answers a message, and the furthest a message moves with the finger.
 const SWIPE_REPLY: f64 = 56.0;
 const SWIPE_MAX: f64 = 72.0;
@@ -122,7 +132,8 @@ fn option_sign(action: &str) -> &'static str {
         "file_resume" => "\u{f04b}",
         "file_cancel" => "\u{f00d}",
         "reply" => "\u{f3e5}",
-        "copy" => "\u{f0c5}",
+        "copy" | "copy_link" => "\u{f0c5}",
+        "open_link" => "\u{f35d}",
         "edit" => "\u{f304}",
         "pin" | "unpin" => "\u{f08d}",
         "remove" | "delete_for_me" | "delete_for_everyone" => "\u{f1f8}",
@@ -261,6 +272,7 @@ impl App {
                             self.swipe = self
                                 .row_at(cx, touch.abs)
                                 .filter(|&row| !self.only_chat && self.chat_rows[row].is_live())
+                                .filter(|&row| !self.drags_voice_note(cx, row, touch.abs))
                                 .map(|row| Swipe { touch: touch.uid, start: touch.abs, row, moving: false });
                         }
                         TouchState::Move => self.move_swipe(cx, touch.uid, touch.abs),
@@ -379,10 +391,12 @@ impl App {
 
     /// False when no options were open.
     pub(crate) fn close_message_menu(&mut self, cx: &mut Cx) -> bool {
+        self.tapped_link.clear();
         if std::mem::take(&mut self.message_menu).is_empty() {
             return false;
         }
         self.ui.widget(cx, ids!(message_menu)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(emoji_panel)).set_visible(cx, false);
         self.ui.widget(cx, ids!(composer_bar)).set_visible(cx, true);
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
         true
@@ -416,6 +430,19 @@ impl App {
             self.show_message_options(cx, self.chat_rows[row].remove_options());
             return;
         }
+        let link = std::mem::take(&mut self.tapped_link);
+        if let Some(face) = option.strip_prefix("react") {
+            self.react_with(cx, face);
+            return;
+        }
+        if option == "more_faces" {
+            self.ui.widget(cx, ids!(message_menu)).set_visible(cx, false);
+            self.ui.widget(cx, ids!(emoji_panel)).set_visible(cx, true);
+            self.ui.view(cx, ids!(emoji_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+            self.reveal_message(cx, self.message_menu.clone(), false);
+            self.ui.view(cx, ids!(chat_col)).redraw(cx);
+            return;
+        }
         self.close_message_menu(cx);
         let (peer, id) = (self.open_peer.clone(), self.chat_rows[row].id.clone());
         let done = match option.as_str() {
@@ -427,6 +454,8 @@ impl App {
                 self.edit_row(cx, row);
                 return;
             }
+            "open_link" => web_links::open(&link),
+            "copy_link" => copy_to_clipboard(cx, &link),
             "copy" => copy_to_clipboard(cx, &self.chat_rows[row].text),
             "pin" | "unpin" => host::pin_message(&peer, &id, option == "pin"),
             "file_pause" => host::file_action(&id, FileAction::Pause),
@@ -434,12 +463,7 @@ impl App {
             "file_cancel" => host::file_action(&id, FileAction::Cancel),
             "delete_for_me" => host::delete_for_me(&peer, &id),
             "delete_for_everyone" => host::delete_for_everyone(&peer, &id),
-            _ => match option.strip_prefix("react") {
-                // The same face again takes it back.
-                Some(face) if face == self.chat_rows[row].my_reaction => host::react(&peer, &id, ""),
-                Some(face) => host::react(&peer, &id, face),
-                None => return,
-            },
+            _ => return,
         };
         match done {
             Ok(()) => {
@@ -450,6 +474,35 @@ impl App {
                 }
                 self.refresh_transcript(cx);
             }
+            Err(e) => self.show_chat_error(cx, e),
+        }
+    }
+
+    pub(crate) fn on_emoji_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        for action in actions {
+            match action.as_widget_action().map(|a| a.cast::<EmojiGridAction>()) {
+                Some(EmojiGridAction::Kind(kind)) => {
+                    self.ui.emoji_grid(cx, ids!(emoji_kinds)).show(cx, kind);
+                    self.ui.emoji_grid(cx, ids!(emoji_grid)).show(cx, kind);
+                    self.ui.view(cx, ids!(emoji_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+                }
+                Some(EmojiGridAction::Chosen(emoji)) => self.react_with(cx, face_of(emoji)),
+                _ => {}
+            }
+        }
+    }
+
+    fn react_with(&mut self, cx: &mut Cx, face: &str) {
+        let Some(row) = self.message_row(&self.message_menu) else {
+            self.close_message_menu(cx);
+            return;
+        };
+        self.close_message_menu(cx);
+        let row = &self.chat_rows[row];
+        // The same face again takes it back.
+        let face = if row.my_reaction == face { "" } else { face };
+        match host::react(&self.open_peer, &row.id, face) {
+            Ok(()) => self.refresh_transcript(cx),
             Err(e) => self.show_chat_error(cx, e),
         }
     }
@@ -572,7 +625,8 @@ impl App {
 
     /// A tap on the quote in an answer goes to the message it quotes; one on an edited message
     /// shows its earlier versions, or puts them away, one on a question for old messages opens the
-    /// page that answers it, and one on "Not signed" says what that means.
+    /// page that answers it, one on "Not signed" says what that means, and one on a web address
+    /// shows where it leads.
     fn tap_message(&mut self, cx: &mut Cx, at: DVec2) {
         let Some(row) = self.row_at(cx, at) else {
             return;
@@ -588,6 +642,8 @@ impl App {
             && (self.in_part(cx, row, ids!(main), at) || self.in_part(cx, row, ids!(meta), at))
         {
             self.open_question(cx, self.chat_rows[row].id.clone());
+        } else if let Some(link) = self.link_in_row(cx, row, at) {
+            self.show_link(cx, row, link);
         } else if (self.chat_rows[row].edited || self.chat_rows[row].unsigned)
             && (self.in_part(cx, row, ids!(main), at) || self.in_part(cx, row, ids!(meta), at))
         {
@@ -602,6 +658,40 @@ impl App {
                 .get(child_of_row(&self.chat_rows, row))
                 .is_some_and(|(_, child)| child.widget(cx, part).area().rect(cx).contains(at))
         })
+    }
+
+    /// A finger there moves along the note instead of answering it.
+    fn drags_voice_note(&self, cx: &mut Cx, row: usize, at: DVec2) -> bool {
+        self.ui.view(cx, ids!(chat_log)).borrow_mut().is_some_and(|inner| {
+            inner
+                .children
+                .get(child_of_row(&self.chat_rows, row))
+                .is_some_and(|(_, child)| child.voice_bar(cx, ids!(bar)).drags_at(cx, at))
+        })
+    }
+
+    fn link_in_row(&self, cx: &mut Cx, row: usize, at: DVec2) -> Option<String> {
+        let log = self.ui.view(cx, ids!(chat_log));
+        let body = log.borrow_mut()?.children.get(child_of_row(&self.chat_rows, row))?.1.link_text(cx, ids!(main.body));
+        body.link_at(cx, at)
+    }
+
+    /// The words of a message can say anything, so the whole address is shown before it opens.
+    fn show_link(&mut self, cx: &mut Cx, row: usize, link: String) {
+        // Whoever holds the device for one chat only gets no browser.
+        if self.only_chat {
+            return;
+        }
+        self.open_message_menu(cx, row);
+        script_eval!(cx, {
+            mod.state.message_faces = []
+            true
+        });
+        self.ui.widget(cx, ids!(message_unsigned)).set_visible(cx, false);
+        self.ui.label(cx, ids!(message_told)).set_text(cx, &link);
+        self.ui.widget(cx, ids!(message_told)).set_visible(cx, true);
+        self.show_message_options(cx, vec![("open_link", "open"), ("copy_link", "copy")]);
+        self.tapped_link = link;
     }
 
     fn toggle_history(&mut self, cx: &mut Cx, row: usize) {

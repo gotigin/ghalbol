@@ -124,8 +124,6 @@ file_paused	Em pausa
 pause	Colocar em pausa
 resume	Continuar
 cancel	Cancelar
-playing	A reproduzir
-voice_note_progress	Nota de voz  {elapsed} / {total}
 release_to_send	{time} · solte para enviar
 unmute	Ativar som
 send_a_file	Enviar um ficheiro

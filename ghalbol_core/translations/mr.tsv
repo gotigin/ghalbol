@@ -124,8 +124,6 @@ file_paused	थांबवले आहे
 pause	थांबवा
 resume	सुरू ठेवा
 cancel	रद्द करा
-playing	वाजत आहे
-voice_note_progress	व्हॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · पाठवण्यासाठी सोडा
 unmute	अनम्यूट
 send_a_file	फाइल पाठवा

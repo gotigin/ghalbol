@@ -116,8 +116,6 @@ file_paused	روڪيل
 pause	روڪيو
 resume	جاري رکو
 cancel	رد ڪريو
-playing	هلي رهيو آهي
-voice_note_progress	آواز نوٽ  {elapsed} / {total}
 release_to_send	{time} · موڪلڻ لاءِ ڇڏيو
 unmute	آواز کوليو
 send_a_file	فائل موڪليو

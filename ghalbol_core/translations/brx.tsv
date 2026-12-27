@@ -124,8 +124,6 @@ file_paused	थाद'नाय जाबाय
 pause	थाद'
 resume	जारि लाखि
 cancel	नेवसि
-playing	बाजिगासिनो दं
-voice_note_progress	भइस नट  {elapsed} / {total}
 release_to_send	{time} · हरनो आगान्थि बोखार
 unmute	म्युट बोखार
 send_a_file	फाइल हर

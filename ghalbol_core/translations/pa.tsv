@@ -116,8 +116,6 @@ file_paused	ਰੁਕਿਆ ਹੋਇਆ
 pause	ਰੋਕੋ
 resume	ਜਾਰੀ ਰੱਖੋ
 cancel	ਰੱਦ ਕਰੋ
-playing	ਚੱਲ ਰਿਹਾ ਹੈ
-voice_note_progress	ਵੌਇਸ ਨੋਟ  {elapsed} / {total}
 release_to_send	{time} · ਭੇਜਣ ਲਈ ਛੱਡੋ
 unmute	ਅਨਮਿਊਟ
 send_a_file	ਫ਼ਾਈਲ ਭੇਜੋ

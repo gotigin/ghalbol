@@ -124,8 +124,6 @@ file_paused	མཚམས་བཞག་ཟིན
 pause	མཚམས་འཇོག
 resume	མུ་མཐུད
 cancel	རྩིས་མེད
-playing	གཏོང་བཞིན་པ
-voice_note_progress	སྒྲ་འཕྲིན  {elapsed} / {total}
 release_to_send	{time} · གཏོང་བར་ལག་པ་ཐོང་
 unmute	སྒྲ་ཁ་ཕྱེ
 send_a_file	ཡིག་ཆ་གཏོང་

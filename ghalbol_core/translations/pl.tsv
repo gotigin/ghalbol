@@ -124,8 +124,6 @@ file_paused	Wstrzymano
 pause	Wstrzymaj
 resume	Kontynuuj
 cancel	Anuluj
-playing	Odtwarzanie
-voice_note_progress	Wiadomość głosowa  {elapsed} / {total}
 release_to_send	{time} · puść, aby wysłać
 unmute	Wyłącz wyciszenie
 send_a_file	Wyślij plik

@@ -1,6 +1,7 @@
 //! Pages of ghalbol.com and mails to support, opened in the person's browser or mail app.
 //!
-//! Only these fixed places: text from other people never reaches the system's opener.
+//! Only these fixed places. The one thing from other people that reaches the system's opener is a
+//! web address that [`crate::web_links`] checked.
 
 pub const SUPPORT_EMAIL: &str = "support@gotigin.com";
 
@@ -53,7 +54,7 @@ fn percent(text: &str) -> String {
 }
 
 #[cfg(not(target_os = "android"))]
-fn open(address: &str) -> Result<(), String> {
+pub(crate) fn open(address: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     let mut opener = {
         let mut c = std::process::Command::new("rundll32.exe");
@@ -73,7 +74,7 @@ fn open(address: &str) -> Result<(), String> {
 }
 
 #[cfg(target_os = "android")]
-fn open(address: &str) -> Result<(), String> {
+pub(crate) fn open(address: &str) -> Result<(), String> {
     use jni::objects::{JObject, JValue};
     use jni::{JavaVM, jni_sig, jni_str};
 

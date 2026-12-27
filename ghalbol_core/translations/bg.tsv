@@ -116,8 +116,6 @@ file_paused	На пауза
 pause	Пауза
 resume	Продължаване
 cancel	Отказ
-playing	Възпроизвежда се
-voice_note_progress	Гласово съобщение  {elapsed} / {total}
 release_to_send	{time} · пуснете, за да изпратите
 unmute	Вкл. микрофон
 send_a_file	Изпрати файл

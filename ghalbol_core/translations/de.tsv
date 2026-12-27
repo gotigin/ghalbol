@@ -116,8 +116,6 @@ file_paused	Angehalten
 pause	Anhalten
 resume	Fortsetzen
 cancel	Abbrechen
-playing	Wird abgespielt
-voice_note_progress	Sprachnachricht  {elapsed} / {total}
 release_to_send	{time} · zum Senden loslassen
 unmute	Ton an
 send_a_file	Datei senden

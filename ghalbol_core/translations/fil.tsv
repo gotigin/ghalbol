@@ -116,8 +116,6 @@ file_paused	Naka-pause
 pause	I-pause
 resume	Ituloy
 cancel	Kanselahin
-playing	Nagpe-play
-voice_note_progress	Mensaheng boses  {elapsed} / {total}
 release_to_send	{time} · bitawan para ipadala
 unmute	I-unmute
 send_a_file	Magpadala ng file

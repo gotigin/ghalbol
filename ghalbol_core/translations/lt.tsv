@@ -116,8 +116,6 @@ file_paused	Pristabdyta
 pause	Pristabdyti
 resume	Tęsti
 cancel	Atšaukti
-playing	Leidžiama
-voice_note_progress	Balso žinutė  {elapsed} / {total}
 release_to_send	{time} · atleiskite, kad išsiųstumėte
 unmute	Įjungti garsą
 send_a_file	Siųsti failą

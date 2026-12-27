@@ -116,8 +116,6 @@ file_paused	ବିରତ ଅଛି
 pause	ବିରତ କରନ୍ତୁ
 resume	ଜାରି ରଖନ୍ତୁ
 cancel	ବାତିଲ୍ କରନ୍ତୁ
-playing	ଚାଲୁଛି
-voice_note_progress	ଭଏସ୍ ନୋଟ୍  {elapsed} / {total}
 release_to_send	{time} · ଛାଡ଼ିଲେ ପଠାଯିବ
 unmute	ଅନମ୍ୟୁଟ୍
 send_a_file	ଫାଇଲ୍ ପଠାନ୍ତୁ

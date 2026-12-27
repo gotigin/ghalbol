@@ -124,8 +124,6 @@ file_paused	Waa la hakiyay
 pause	Haki
 resume	Sii wad
 cancel	Jooji
-playing	Waa shidan yahay
-voice_note_progress	Fariin cod  {elapsed} / {total}
 release_to_send	{time} · sii daa si aad u dirto
 unmute	Ka qaad aamusnaanta
 send_a_file	Dir fayl

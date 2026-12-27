@@ -116,8 +116,6 @@ file_paused	Gepauzeerd
 pause	Pauzeren
 resume	Doorgaan
 cancel	Annuleren
-playing	Speelt af
-voice_note_progress	Spraakbericht  {elapsed} / {total}
 release_to_send	{time} · loslaten om te versturen
 unmute	Dempen opheffen
 send_a_file	Bestand versturen

@@ -116,8 +116,6 @@ file_paused	Pauzēts
 pause	Pauzēt
 resume	Turpināt
 cancel	Atcelt
-playing	Atskaņo
-voice_note_progress	Balss ziņa  {elapsed} / {total}
 release_to_send	{time} · atlaidiet, lai nosūtītu
 unmute	Ieslēgt skaņu
 send_a_file	Sūtīt failu

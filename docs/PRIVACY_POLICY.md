@@ -1,6 +1,6 @@
 # Ghal Bol — Privacy Policy
 
-**Last updated:** 25 December 2026
+**Last updated:** 27 December 2026
 
 | | |
 | --- | --- |
@@ -80,7 +80,7 @@ A copy holds your identity, your contacts and your settings. It also holds your 
 When you send a **chat message**:
 
 1. Your device encrypts the payload with keys derived from your identity and the recipient’s.
-2. Opaque ciphertext is uploaded to the **Ghal Bol delivery server** (temporary mailbox). The server cannot decrypt it.
+2. Opaque ciphertext is uploaded to the **Ghal Bol delivery server** (temporary mailbox), where it waits for the recipient for up to 30 days. The server cannot decrypt it.
 3. The recipient downloads, decrypts locally, and sends delivery/read signals through the same mailbox path.
 
 **Signatures:** Each message you send carries your digital signature. It is stored with the message on your device and on the recipient's device, inside the encrypted part, so our servers don't see it. It lets the recipient be sure the message is from you, and it could also let them prove to others what you wrote. Deleting a message for everyone also asks the recipient's app to erase its signature.
@@ -177,7 +177,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | Service | Role | Data involved |
 |---------|------|----------------|
 | **Ghal Bol coordination server** | Presence, endpoint lookup, WAN call byte bridge | Public key, endpoints, heartbeats; opaque bridged call bytes (not decrypted) |
-| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL, deleted 30 days after delivery or expiry |
+| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery, at most 30 days; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a Ghal Bol host failed | Whether general HTTPS works; not used for ads |

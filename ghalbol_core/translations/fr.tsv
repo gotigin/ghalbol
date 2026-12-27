@@ -124,8 +124,6 @@ file_paused	En pause
 pause	Mettre en pause
 resume	Continuer
 cancel	Annuler
-playing	Lecture
-voice_note_progress	Message vocal  {elapsed} / {total}
 release_to_send	{time} · relâchez pour envoyer
 unmute	Réactiver le micro
 send_a_file	Envoyer un fichier

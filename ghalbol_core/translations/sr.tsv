@@ -124,8 +124,6 @@ file_paused	Паузирано
 pause	Паузирај
 resume	Настави
 cancel	Откажи
-playing	Репродукује се
-voice_note_progress	Гласовна порука  {elapsed} / {total}
 release_to_send	{time} · отпустите за слање
 unmute	Укључи звук
 send_a_file	Пошаљи датотеку

@@ -151,11 +151,11 @@ Pending queue limit:
 TTL:
 
 ```
-7 days
+30 days
 
 ```
 
-After 7 days:
+After 30 days:
 
 - message expires
 - server deletes it
@@ -181,7 +181,7 @@ Tapping resend:
 
 - uploads encrypted message again
 - starts a NEW delivery attempt
-- resets TTL to another 7 days
+- resets TTL to another 30 days
 
 ---
 
@@ -223,13 +223,13 @@ Day 1
 
 Send
 
-Expires Day 8
+Expires Day 31
 
 Day 3
 
 Resend
 
-Expires Day 10
+Expires Day 33
 
 Day 6
 

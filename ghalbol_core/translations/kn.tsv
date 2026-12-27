@@ -116,8 +116,6 @@ file_paused	ವಿರಾಮಗೊಂಡಿದೆ
 pause	ವಿರಾಮಗೊಳಿಸಿ
 resume	ಮುಂದುವರಿಸಿ
 cancel	ರದ್ದುಮಾಡಿ
-playing	ಪ್ಲೇ ಆಗುತ್ತಿದೆ
-voice_note_progress	ಧ್ವನಿ ಸಂದೇಶ  {elapsed} / {total}
 release_to_send	{time} · ಕಳುಹಿಸಲು ಬಿಡಿ
 unmute	ಅನ್‌ಮ್ಯೂಟ್
 send_a_file	ಫೈಲ್ ಕಳುಹಿಸಿ

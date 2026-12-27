@@ -64,7 +64,7 @@ Server issues a fresh `op_nonce_hex` in `session.ready` and rotates it after eac
   "type": "policy.limits",
   "min_ttl_secs": 3600,
   "max_ttl_secs": 2592000,
-  "default_ttl_secs": 604800
+  "default_ttl_secs": 2592000
 }
 ```
 
@@ -123,7 +123,7 @@ Server stores `envelope` blob + metadata only.
 {
   "type": "message.upload",
   "envelope": { … },
-  "ttl_secs": 604800,
+  "ttl_secs": 2592000,
   "op_nonce_hex": "…",
   "signature_hex": "…"
 }
@@ -435,7 +435,7 @@ Structured fields only: `identity_wire`, `message_id`, `bytes`, `state`, `reject
 | `GHALBOL_DELIVERY_DATA_DIR` | platform data dir |
 | `GHALBOL_DELIVERY_MIN_TTL_SECS` | `3600` |
 | `GHALBOL_DELIVERY_MAX_TTL_SECS` | `2592000` (30d) |
-| `GHALBOL_DELIVERY_DEFAULT_TTL_SECS` | `604800` (7d) |
+| `GHALBOL_DELIVERY_DEFAULT_TTL_SECS` | `2592000` (30d) |
 | `GHALBOL_DELIVERY_QUOTA_BYTES_PER_PEER` | `524288000` (500 MB) |
 | `GHALBOL_DELIVERY_MAX_WS_MESSAGE_BYTES` | `12582912` (12 MiB; hard cap 32 MiB) |
 | `GHALBOL_DELIVERY_MAX_CONNECTIONS` | `4096` |

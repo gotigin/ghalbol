@@ -116,8 +116,6 @@ file_paused	ৰখোৱা হৈছে
 pause	ৰখাওক
 resume	অব্যাহত ৰাখক
 cancel	বাতিল কৰক
-playing	বাজি আছে
-voice_note_progress	ভইচ নোট  {elapsed} / {total}
 release_to_send	{time} · এৰি দিলে পঠিওৱা হ'ব
 unmute	আনমিউট
 send_a_file	ফাইল পঠিয়াওক
