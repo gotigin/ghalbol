@@ -56,7 +56,7 @@ pub fn migrate(conn: &Connection) -> Result<()> {
                 ON pending_messages(sender_wire, state);
              INSERT INTO schema_version (version) VALUES (2);",
         )?;
-        return Ok(());
+        return add_wake_table(conn);
     }
 
     if version == 1 {
@@ -69,7 +69,22 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             "unsupported schema version {version} (expected {SCHEMA_VERSION})"
         )));
     }
-    add_receipt_column(conn, "main")
+    add_receipt_column(conn, "main")?;
+    add_wake_table(conn)
+}
+
+/// Without a new schema version for the same reason as `receipt`. Not part of an exported mailbox:
+/// the apps send their addresses again.
+fn add_wake_table(conn: &Connection) -> Result<()> {
+    conn.execute_batch(
+        "CREATE TABLE IF NOT EXISTS wake_addresses (
+            address TEXT PRIMARY KEY NOT NULL,
+            identity_wire TEXT NOT NULL,
+            set_at_ms INTEGER NOT NULL
+         );
+         CREATE INDEX IF NOT EXISTS idx_wake_identity ON wake_addresses(identity_wire);",
+    )?;
+    Ok(())
 }
 
 /// `receipt` came without a new schema version, so that the previous server still opens this

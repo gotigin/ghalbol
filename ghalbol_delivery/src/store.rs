@@ -72,6 +72,9 @@ pub struct HealthMetrics {
     pub oldest_pending_age_secs: i64,
 }
 
+/// Phones of one identity that are woken.
+const MAX_WAKE_ADDRESSES: i64 = 4;
+
 pub struct MailboxStore {
     conn: Mutex<Connection>,
     quota_per_peer: i64,
@@ -706,6 +709,65 @@ impl MailboxStore {
         Ok(rows)
     }
 
+    /// Whether a message that came at `since_ms` or later still waits for its recipient.
+    pub(crate) fn waits_since(&self, recipient_wire: &str, since_ms: i64) -> Result<bool> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let mut stmt = conn.prepare_cached(
+            "SELECT EXISTS (SELECT 1 FROM pending_messages
+             WHERE recipient_wire = ?1 AND state = 'queued' AND envelope_blob IS NOT NULL
+               AND uploaded_at_ms >= ?2 AND expires_at_ms > ?3)",
+        )?;
+        Ok(stmt.query_row(params![recipient_wire, since_ms, Self::now_ms()], |r| r.get(0))?)
+    }
+
+    /// An address belongs to one installed app, and so to the identity that signed in there last.
+    pub(crate) fn keep_wake_address(&self, identity_wire: &str, address: &str) -> Result<()> {
+        let mut conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let tx = conn.transaction()?;
+        tx.execute(
+            "INSERT INTO wake_addresses (address, identity_wire, set_at_ms) VALUES (?1, ?2, ?3)
+             ON CONFLICT(address) DO UPDATE SET identity_wire = ?2, set_at_ms = ?3",
+            params![address, identity_wire, Self::now_ms()],
+        )?;
+        tx.execute(
+            "DELETE FROM wake_addresses WHERE identity_wire = ?1 AND address NOT IN (
+                SELECT address FROM wake_addresses WHERE identity_wire = ?1
+                ORDER BY set_at_ms DESC, rowid DESC LIMIT ?2)",
+            params![identity_wire, MAX_WAKE_ADDRESSES],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub(crate) fn forget_wake_address(&self, address: &str) -> Result<()> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        conn.execute("DELETE FROM wake_addresses WHERE address = ?1", [address])?;
+        Ok(())
+    }
+
+    pub(crate) fn wake_addresses(&self, identity_wire: &str) -> Result<Vec<String>> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let mut stmt = conn.prepare_cached("SELECT address FROM wake_addresses WHERE identity_wire = ?1")?;
+        let addresses = stmt.query_map([identity_wire], |r| r.get(0))?.collect::<std::result::Result<_, _>>()?;
+        Ok(addresses)
+    }
+
+    pub(crate) fn purge_wake_addresses(&self, older_than: std::time::Duration) -> Result<usize> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let before = Self::now_ms() - older_than.as_millis() as i64;
+        Ok(conn.execute("DELETE FROM wake_addresses WHERE set_at_ms < ?1", [before])?)
+    }
+
     /// `(envelope_blob, expires_at_ms)` of a message that is still waiting.
     pub(crate) fn queued_envelope(&self, sender_wire: &str, message_id: &str) -> Result<Option<(String, i64)>> {
         let conn = self.conn.lock().map_err(|_| {
@@ -956,6 +1018,25 @@ mod tests {
     use crate::db;
     use crate::envelope::ValidatedEnvelope;
     use crate::policy::PolicyLimits;
+
+    #[test]
+    fn a_wake_address_belongs_to_the_last_identity_on_that_phone() {
+        let store = MailboxStore::new(crate::db::open_memory().unwrap(), &DeliveryConfig::default());
+        store.keep_wake_address("a", "phone").unwrap();
+        store.keep_wake_address("b", "phone").unwrap();
+        assert!(store.wake_addresses("a").unwrap().is_empty());
+        assert_eq!(store.wake_addresses("b").unwrap(), ["phone"]);
+        store.forget_wake_address("phone").unwrap();
+        assert!(store.wake_addresses("b").unwrap().is_empty());
+
+        for n in 0..6 {
+            store.keep_wake_address("a", &format!("phone{n}")).unwrap();
+        }
+        assert_eq!(store.wake_addresses("a").unwrap().len(), MAX_WAKE_ADDRESSES as usize);
+        assert_eq!(store.purge_wake_addresses(std::time::Duration::from_secs(60)).unwrap(), 0);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        assert_eq!(store.purge_wake_addresses(std::time::Duration::ZERO).unwrap(), 4);
+    }
 
     #[test]
     fn upload_and_extend() {

@@ -372,15 +372,18 @@ fn delivery_worker_loop(ws_url: String) {
                     delivery_outbox_upkeep();
                     let mut receipt_tries = MISSED_RECEIPT_TRIES;
                     let mut session_drop_err: Option<String> = None;
+                    let mut told = crate::wake::Told::default();
+                    if let Some(key) = &session.wake_key {
+                        crate::wake::ask_for_address(key);
+                    }
                     loop {
                         if stop.load(Ordering::SeqCst) {
                             break;
                         }
-                        let push = tokio::time::timeout(
-                            std::time::Duration::from_secs(1),
-                            session.recv_push(),
-                        )
-                        .await;
+                        let push = tokio::select! {
+                            push = tokio::time::timeout(Duration::from_secs(1), session.recv_push()) => push,
+                            () = crate::wake::news() => Ok(Ok(None)),
+                        };
                         if session.take_pong() {
                             pulse.answered();
                         }
@@ -396,6 +399,15 @@ fn delivery_worker_loop(ws_url: String) {
                             crate::background::keep_awake(MAIL_ARRIVES);
                             set_mirror_error(&e);
                             break;
+                        }
+                        // Also with an open question: a call cannot wait for its answer.
+                        while session.wake_key.is_some()
+                            && let Some(frame) = told.next()
+                        {
+                            if let Err(e) = session.tell(&frame).await {
+                                native_log::warn("delivery", format!("wake-up signal: {e}"));
+                                break;
+                            }
                         }
                         match push {
                             // The mailbox sends it again after the next connection.

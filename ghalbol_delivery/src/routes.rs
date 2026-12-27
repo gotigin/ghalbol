@@ -67,6 +67,7 @@ async fn ws_upgrade(
         registry: state.registry.clone(),
         shutdown: state.shutdown.subscribe(),
         ops: state.ops.clone(),
+        wake: state.wake.clone(),
         limits: ConnLimits::from_config(&state.config),
     });
     accept(request, ws_state)
