@@ -211,7 +211,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | URL | Page |
 |-----|------|
 | `/` | Home (Makepad) — Play Store + **Download for Linux** |
-| `/download/linux` | .deb, .rpm and Arch package (links to the newest GitHub release, so publish that first), and the archive |
+| `/download/linux` | Linux instructions + link to the tarball |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
 | `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed copies compare it with their own once a day |
 | `/connect/<public-key-hex>` | Invite handoff — `ghalbol://connect/…`, copy web / app link |
@@ -274,8 +274,6 @@ in a left-to-right, a right-to-left (ar, ur, fa), a CJK (zh, zh-Hant, ja; also
 at a device pixel ratio of 1.5 and 3) and a Thai pack.
 
 ## Linux desktop bundle
-
-The other Linux files are on GitHub Releases: [PUBLISH_LINUX.md](PUBLISH_LINUX.md).
 
 ```bash
 ./scripts/package_linux_release.sh

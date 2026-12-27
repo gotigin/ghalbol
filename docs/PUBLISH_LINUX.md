@@ -9,7 +9,7 @@ State of the rules: 2026-12-27. All files are x86_64 and hold the same app.
 | `ghalbol-linux-x64.pkg.tar.zst` | Arch Linux and others built on it | `sudo pacman -U ghalbol-linux-x64.pkg.tar.zst` |
 | `ghalbol-linux-x64.tar.gz` | every other system, or without administrator rights | unpack, then `./install.sh` or `./run.sh` |
 
-The .deb, the .rpm and the archive need glibc 2.35: Ubuntu 22.04, Debian 12, Fedora 36 or newer. The files are on GitHub Releases, which costs nothing however many people download them. https://ghalbol.com/download/linux links to them.
+The .deb, the .rpm and the archive need glibc 2.35: Ubuntu 22.04, Debian 12, Fedora 36 or newer. The files are on GitHub Releases, which costs nothing however many people download them. https://ghalbol.com/download/linux still offers only the archive; the links to the other files join it with the first release, not before, because they would lead nowhere.
 
 **Updates.** An installed app asks ghalbol.com once a day for the newest version number and tells the person; it never installs anything. The person downloads and installs the new file. Chats and contacts stay (`~/.local/share/com.ghalbol`), also after removing the package.
 
@@ -32,7 +32,7 @@ Files built by hand run only on systems as new as the build machine, so publish 
 1. The version in `apps/ghalbol/Cargo.toml`, `version_name` below it and `pkgver` in `scripts/linux/arch/PKGBUILD` are the same.
 2. Tag the commit that is released: `git tag v1.1.0 && git push origin v1.1.0`. The workflow puts the four files and their checksums into a **draft** release.
 3. Try one of the files, then open GitHub → Releases, and press **Publish release**. Until then nobody sees it.
-4. Put the archive of that release into `sites/ghalbol/static/downloads/`, write the version into `linux-version.txt` beside it, and publish the website ([WEB_SITE.md](WEB_SITE.md)). In this order: the page links to the newest release, and the version file tells installed apps about it.
+4. Put the archive of that release into `sites/ghalbol/static/downloads/`, write the version into `linux-version.txt` beside it, add the links to `https://github.com/gotigin/ghalbol/releases/latest/download/<file>` to the download page (first release only), and publish the website ([WEB_SITE.md](WEB_SITE.md)). In this order: the page links to the newest release, and the version file tells installed apps about it.
 
 ## Stores and lists
 
