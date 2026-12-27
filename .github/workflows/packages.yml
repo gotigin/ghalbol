@@ -1,0 +1,200 @@
+# The files people install: .deb, .rpm, Arch package, Linux archive, and the MSIX for the Microsoft
+# Store. Each Linux package is installed on the systems it is meant for, and the app is started.
+#
+# Nothing is published. A tag "v1.2.3" puts the Linux files into a draft release, which a person
+# publishes (docs/PUBLISH_LINUX.md).
+name: Packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - .github/workflows/packages.yml
+      - "scripts/package*"
+      - "scripts/linux/**"
+      - "scripts/msix/**"
+      - "scripts/build-msix.sh"
+      - "scripts/desktop-*.sh"
+      - "scripts/windows/**"
+      - "apps/ghalbol/scripts/msix.sh"
+      - "ghalbol_core/src/linux_desktop_launch.rs"
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux archive, .deb and .rpm
+    runs-on: ubuntu-latest
+    # The packages run on systems at least as new as this one.
+    container: ubuntu:22.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Build tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates curl git build-essential clang cmake pkg-config rsync file dpkg-dev rpm zstd \
+            libasound2-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev \
+            libwayland-dev libxkbcommon-dev libpulse-dev libssl-dev
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: linux-package
+      - name: Build
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          ./scripts/package_linux_release.sh
+          ./scripts/package_linux_deb_rpm.sh
+          cp sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz dist/
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/ghalbol-linux-x64.*
+          if-no-files-found: error
+
+  arch:
+    name: Arch Linux package
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Build tools
+        run: |
+          pacman -Syu --noconfirm --needed git clang cmake rust alsa-lib libpulse libx11 libxcursor \
+            libxi libxkbcommon libxrandr mesa pkgconf wayland openssl xdg-utils desktop-file-utils \
+            hicolor-icon-theme libglvnd xorg-server-xvfb
+      - uses: actions/checkout@v6
+      - name: Build
+        # makepkg refuses to run as root.
+        run: |
+          useradd -m builder
+          chown -R builder .
+          runuser -u builder -- git config --global --add safe.directory "$PWD"
+          runuser -u builder -- ./scripts/package_arch.sh
+          cp dist/ghalbol-*-x86_64.pkg.tar.zst dist/ghalbol-linux-x64.pkg.tar.zst
+      - name: Install and start
+        run: |
+          pacman -U --noconfirm dist/ghalbol-linux-x64.pkg.tar.zst
+          ./scripts/linux/check_installed_package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch
+          path: dist/ghalbol-linux-x64.pkg.tar.zst
+          if-no-files-found: error
+
+  try-linux:
+    name: Install on ${{ matrix.image }}
+    needs: linux
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu:22.04
+            install: apt-get update && apt-get install -y ./ghalbol-linux-x64.deb xvfb xauth desktop-file-utils libgl1-mesa-dri
+          - image: ubuntu:latest
+            install: apt-get update && apt-get install -y ./ghalbol-linux-x64.deb xvfb xauth desktop-file-utils libgl1-mesa-dri
+          - image: debian:stable
+            install: apt-get update && apt-get install -y ./ghalbol-linux-x64.deb xvfb xauth desktop-file-utils libgl1-mesa-dri
+          - image: fedora:latest
+            install: dnf install -y ./ghalbol-linux-x64.rpm xorg-x11-server-Xvfb desktop-file-utils mesa-dri-drivers glibc-common
+          - image: opensuse/tumbleweed
+            install: zypper -n install --allow-unsigned-rpm ./ghalbol-linux-x64.rpm xorg-x11-server-Xvfb desktop-file-utils Mesa-dri
+    steps:
+      # The openSUSE image has neither tar nor gzip, which the steps below need.
+      - if: startsWith(matrix.image, 'opensuse')
+        run: zypper -n install tar gzip
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v5
+        with:
+          name: linux
+      - name: Install
+        run: ${{ matrix.install }}
+      - name: Start
+        run: ./scripts/linux/check_installed_package.sh
+
+  windows:
+    name: Microsoft Store package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows-package
+      - name: Build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mingw-w64 mingw-w64-tools nasm cmake imagemagick rsync zip
+          # Ubuntu's ImageMagick 6 calls the same program "convert".
+          command -v magick || sudo ln -s "$(command -v convert)" /usr/local/bin/magick
+      - name: Build
+        run: |
+          ./apps/ghalbol/scripts/msix.sh
+          mv "dist/Ghal Bol-"*.msix dist/ghalbol-windows-x64.msix
+      - name: Static check
+        run: ./scripts/windows/wack-precheck.sh dist/windows/ghalbol-app.exe dist/ghalbol-windows-x64.msix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/ghalbol-windows-x64.msix
+          if-no-files-found: error
+
+  try-windows:
+    name: Install on Windows
+    needs: windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v5
+        with:
+          name: windows
+      - name: Microsoft's own check (App Certification Kit)
+        shell: pwsh
+        run: ./scripts/windows/run-wack.ps1 -Package ghalbol-windows-x64.msix -ReportDir "$env:RUNNER_TEMP\wack"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-check
+          path: ${{ runner.temp }}/wack/*.xml
+
+  draft-release:
+    name: Draft release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, arch, try-linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v5
+        with:
+          path: files
+      - name: Create
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' apps/ghalbol/Cargo.toml | head -1)"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "tag $GITHUB_REF_NAME does not match version $version in apps/ghalbol/Cargo.toml" >&2
+            exit 1
+          fi
+          cd files
+          mv linux/* arch/* .
+          sha256sum ghalbol-linux-x64.* > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --draft --title "Ghal Bol $version" \
+            --notes "Linux packages. How to install: https://ghalbol.com/download/linux" \
+            ghalbol-linux-x64.* SHA256SUMS

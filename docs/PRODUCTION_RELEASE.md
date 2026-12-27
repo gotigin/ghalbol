@@ -58,9 +58,17 @@ tar -tf dist/ghalbol-*-x86_64.pkg.tar.zst
 
 To install on an Arch machine: `sudo pacman -U dist/ghalbol-<ver>-1-x86_64.pkg.tar.zst`.
 
+#### .deb and .rpm
+
+```bash
+./scripts/package_linux_deb_rpm.sh   # after package_linux_release.sh → dist/ghalbol-linux-x64.deb and .rpm
+```
+
+Same files and layout as the Arch package above. What people get is built by the workflow **Packages**, on an old Ubuntu so that it runs on older systems too. How to release: [PUBLISH_LINUX.md](PUBLISH_LINUX.md).
+
 Debug data directory: `~/.local/share/com.ghalbol.debug/`. Release: `~/.local/share/com.ghalbol/`.
 
-On first launch a **release** build writes a login autostart entry, a desktop menu file and the `ghalbol://` handler for the binary you started (development builds never do). If a keystore already exists and the session is locked, it posts an unlock notification.
+On first launch a **release** build writes a login autostart entry, a desktop menu file and the `ghalbol://` handler for the binary you started (development builds never do). If a keystore already exists and the session is locked, it posts an unlock notification. The app of a .deb, .rpm or Arch package writes only the autostart entry, because the package brings the rest.
 
 ### P0.1b Windows package
 
@@ -73,7 +81,7 @@ cargo ghalbol-windows-dev           # development (com.ghalbol.debug, local dev 
 
 The development package reaches the dev servers of the machine that built it only when built with `GHALBOL_DEV_HOST=<that machine's LAN IP>` and the servers run with `GHALBOL_DEV_LAN=1` and the same `GHALBOL_DEV_HOST` (see [env/README.md](../env/README.md)); with the default `127.0.0.1` it looks for them on the Windows PC itself.
 
-Cross-builds `x86_64-pc-windows-gnu` with mingw. The production exe has no console window and carries the Store/WACK manifest, version info and icon. Sideload with the MSI (per-user, no admin, `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart). The folder + **Setup.bat** path is still there for USB. **Uninstall** deletes identity/contacts/chats only if you confirm. Microsoft Store upload is the MSIX — [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md).
+Cross-builds `x86_64-pc-windows-gnu` with mingw. The production exe has no console window and carries the Store/WACK manifest, version info and icon. Sideload with the MSI (per-user, no admin, `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart). The folder + **Setup.bat** path is still there for USB. **Uninstall** deletes identity/contacts/chats only if you confirm. Microsoft Store upload is the MSIX, which starts at sign-in as well — [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md).
 
 ### P0.2 Two-device test
 

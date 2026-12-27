@@ -105,7 +105,7 @@ build() {
 }
 
 package() {
-  local root built libdir apps_dir icon_base size
+  local root
   root="$(_ghalbol_root)"
   cd "$root"
 
@@ -119,49 +119,15 @@ package() {
   source "$root/scripts/desktop-resources.sh"
   # shellcheck source=../../desktop-ids.sh
   source "$root/scripts/desktop-ids.sh"
+  # shellcheck source=../stage-system-root.sh
+  source "$root/scripts/linux/stage-system-root.sh"
   # shellcheck source=../../cargo-target-dir.sh
   source "$root/scripts/cargo-target-dir.sh"
 
   load_ghalbol_env production
   makepad_enable_package_dir
 
-  built="$(cargo_target_dir)/release/ghalbol-app"
-  if [[ ! -f "$built" ]]; then
-    echo "error: built binary not found: $built" >&2
-    return 1
-  fi
-
-  # Same on-disk payload as the Linux tarball / ~/.local/lib/ghalbol install.
-  libdir="$pkgdir/usr/lib/ghalbol"
-  mkdir -p "$libdir"
-  install -Dm755 "$built" "$libdir/$(desktop_bin_name)"
-  makepad_copy_desktop_resources "$libdir"
-  # Arch ships tor as its own package; the app finds it on PATH. Do not copy
-  # the build host's tor binary into this package.
-
-  mkdir -p "$pkgdir/usr/bin"
-  ln -s "/usr/lib/ghalbol/$(desktop_bin_name)" "$pkgdir/usr/bin/$(desktop_bin_name)"
-
-  apps_dir="$pkgdir/usr/share/applications"
-  mkdir -p "$apps_dir"
-  cat >"$apps_dir/$(desktop_entry_id).desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=$GHALBOL_APP_LABEL
-Exec=$(desktop_bin_name) %u
-Icon=$(desktop_entry_id)
-StartupNotify=true
-StartupWMClass=$(desktop_bin_name)
-MimeType=x-scheme-handler/ghalbol;
-EOF
-
-  icon_base="$root/apps/ghalbol/resources"
-  for size in 32 64 128 256 512; do
-    if [[ -f "$icon_base/icon_${size}.png" ]]; then
-      install -Dm644 "$icon_base/icon_${size}.png" \
-        "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$(desktop_entry_id).png"
-    fi
-  done
+  stage_linux_system_root "$pkgdir" "$(cargo_target_dir)/release/ghalbol-app"
 
   install -Dm644 "$root/LICENSE-MIT" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
   install -Dm644 "$root/LICENSE-APACHE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"

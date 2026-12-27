@@ -11,6 +11,7 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [legal/README.md](legal/README.md) | Public privacy, terms, support, deletion, about URLs |
 | [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md) | Play AAB, upload key, version code 11 |
 | [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md) | Windows MSI sideload and Microsoft Store MSIX |
+| [PUBLISH_LINUX.md](PUBLISH_LINUX.md) | Linux packages, where they are published, and which stores are closed to us |
 | [DATA_SAFETY.md](DATA_SAFETY.md) | Play Data safety answers |
 | [DESIGN.md](DESIGN.md) | **Canonical** layers, truthful ticks, room open/close, transcripts, trust, process |
 | [MAKEPAD_UI.md](MAKEPAD_UI.md) | Makepad 2 shell (`ghalbol_app`); palette, intent→face, hub peers, scrolling, `host` |
