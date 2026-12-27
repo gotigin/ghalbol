@@ -275,6 +275,9 @@ static NAME_ONLY: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None)
 /// people that are on screen go away.
 pub fn name_only(peer: Option<&str>) {
     *NAME_ONLY.lock().unwrap_or_else(|e| e.into_inner()) = peer.map(str::to_string);
+    if peer.is_some() {
+        crate::message_notify::take_replies();
+    }
     let (Some(peer), Some(ns)) = (peer, crate::dm_event_handler::active_app_namespace()) else {
         return;
     };

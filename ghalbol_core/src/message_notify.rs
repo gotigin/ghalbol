@@ -36,7 +36,23 @@ pub(crate) fn notify_inbound(sender_pk: &str, arrived: Arrived) {
     #[cfg(test)]
     test_tally_inbound(pk);
     let title = crate::host::peer_display_name(pk);
-    imp::show(pk, &title, &arrived.body());
+    show(pk, &title, &arrived.body());
+}
+
+/// Held while a notice is built and shown, so that none with a field slips in after
+/// [`take_replies`].
+static SHOWING: Mutex<()> = Mutex::new(());
+
+fn show(pk: &str, title: &str, body: &str) {
+    let _one = SHOWING.lock().unwrap_or_else(|e| e.into_inner());
+    imp::show(pk, title, body);
+}
+
+/// The app was locked or handed to somebody else: notices on the screen no longer offer to answer.
+/// What is typed there would be refused, but look as if it had gone.
+pub(crate) fn take_replies() {
+    let _one = SHOWING.lock().unwrap_or_else(|e| e.into_inner());
+    imp::take_replies();
 }
 
 fn contact_of(pk: &str) -> Option<crate::contacts_v1::SavedContact> {
@@ -65,7 +81,7 @@ pub(crate) fn reply_from_notice(pk: &str, text: &str) {
         Err(e) => {
             crate::flow_log::warn("DM/notify", format!("not sent from the notice: {e}"));
             // The notice comes back, or it would look as if the answer had gone.
-            imp::show(pk, &crate::host::peer_display_name(pk), &Arrived::Text.body());
+            show(pk, &crate::host::peer_display_name(pk), &Arrived::Text.body());
         }
     }
 }
@@ -242,6 +258,10 @@ mod imp {
         linux_notice::close(&key(pk));
         linux_notice::close(&super::missed_call_key(&key(pk)));
     }
+
+    pub fn take_replies() {
+        linux_notice::take_replies();
+    }
 }
 
 #[cfg(all(target_os = "android", not(test)))]
@@ -261,6 +281,12 @@ mod imp {
     pub fn clear(pk: &str) {
         crate::incoming_call_android::cancel_chat(pk);
     }
+
+    pub fn take_replies() {
+        if let Err(e) = crate::incoming_call_android::take_replies() {
+            crate::flow_log::warn("DM/notify", format!("notices still offer an answer: {e}"));
+        }
+    }
 }
 
 #[cfg(not(any(target_os = "linux", all(target_os = "android", not(test)))))]
@@ -270,4 +296,6 @@ mod imp {
     pub fn show_missed_call(_pk: &str, _title: &str, _body: &str) {}
 
     pub fn clear(_pk: &str) {}
+
+    pub fn take_replies() {}
 }
