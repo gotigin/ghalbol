@@ -42,7 +42,7 @@ Files built by hand run only on systems as new as the build machine, so publish 
 | `ghalbol` | downloads the source of the version tag and builds it on the person's computer |
 | `ghalbol-bin` | installs the ready Arch file of the release, in seconds |
 
-Both install the same files, and pacman lets only one of them be there: it offers to replace the other. Chats and contacts stay. The templates are in `scripts/linux/aur/`; `publish_aur.sh` fills in the version, the checksum and the package lists of `scripts/linux/arch/PKGBUILD`. `ghalbol` keeps downloaded libraries in its own build folder, because the build changes one of them (`patches/makepad`), and it does not stop at warnings of a newer Rust. The workflow Packages builds it on an Arch system with nothing but the packages it names, installs it, starts the app and swaps it for `ghalbol-bin`; run by hand, it can take the source of a published tag.
+Both install the same files, and pacman lets only one of them be there: it offers to replace the other. Chats and contacts stay. The templates are in `scripts/linux/aur/`; `publish_aur.sh` fills in the version, the checksum and the package lists of `scripts/linux/arch/PKGBUILD`. `ghalbol` keeps downloaded libraries in its own build folder, because the build changes one of them (`patches/makepad`), and it does not stop at warnings of a newer Rust. The build took 6 minutes with 4 processors, 1.4 GB of memory and 3 GB of disk space (version 1.1.0, 2026-12-27). The workflow Packages builds it on an Arch system with nothing but the packages it names, installs it, starts the app and swaps it for `ghalbol-bin`; run by hand, it can take the source of a published tag.
 
 ## Stores and lists
 

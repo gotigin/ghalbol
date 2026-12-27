@@ -122,7 +122,8 @@ if git diff --cached --quiet; then
   exit 0
 fi
 git diff --cached --stat
-git commit -q -m "Version $ver"
+# The public address, not the one of the person who runs this.
+git -c user.name=Gotigin -c user.email=support@gotigin.com commit -q -m "Version $ver"
 if [[ "$push" == 1 ]]; then
   git push origin HEAD:master
   echo "Published: https://aur.archlinux.org/packages/$name"
