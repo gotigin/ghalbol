@@ -5,7 +5,7 @@ use std::time::Duration;
 use crate::connect::new_msg_id_for_ffi;
 use crate::contacts_v1::is_valid_public_key_hex;
 use crate::dm_event_handler::active_app_namespace;
-use crate::message_proof::{Content, Proof};
+use crate::message_proof::Proof;
 use crate::msg_v1::MsgKind;
 use crate::p2p::{OutboundCmd, native_log};
 use crate::session_runtime::unlocked_identity_clone;
@@ -33,12 +33,8 @@ fn existing_outbound_created_at_ms(recipient: &str, message_id: &str) -> Option<
 fn append_outbound_attachment_transcript(
     recipient: &str,
     message_id: &str,
-    file_name: &str,
-    mime_type: &str,
-    size_bytes: u64,
-    sha256: &str,
+    file: &crate::attach_v1::AttachmentInner,
     local_path: &str,
-    preview: &str,
 ) -> i64 {
     let Some(ns) = active_app_namespace() else {
         return now_ms();
@@ -49,10 +45,9 @@ fn append_outbound_attachment_transcript(
     }
     let created_at_ms =
         existing_outbound_created_at_ms(&conv_key, message_id).unwrap_or_else(now_ms);
-    let file = Content::File { sha256, name: file_name, mime: mime_type, size: size_bytes };
     let line = crate::dm_transcript_store::StoredChatLine {
         local_id: message_id.to_string(),
-        text: preview.to_string(),
+        text: crate::attach_v1::attachment_preview(&file.file_name),
         outgoing: true,
         from: None,
         message_id: Some(message_id.to_string()),
@@ -62,22 +57,23 @@ fn append_outbound_attachment_transcript(
         read_ack_sent: false,
         played_ack_sent: false,
         no_proof: false,
-        proof: Proof::for_own_row(&conv_key, message_id, created_at_ms, &file),
+        proof: Proof::for_own_row(&conv_key, message_id, created_at_ms, &file.content()),
         receipt: None,
         about: None,
         msg_kind: "attachment_offer".to_string(),
         duration_ms: None,
         audio_path: None,
-        file_name: Some(file_name.to_string()),
-        mime_type: Some(mime_type.to_string()),
-        size_bytes: Some(size_bytes),
+        file_name: Some(file.file_name.clone()),
+        caption: (!file.caption.is_empty()).then(|| file.caption.clone()),
+        mime_type: Some(file.mime_type.clone()),
+        size_bytes: Some(file.size_plaintext),
         local_path: Some(local_path.to_string()),
     };
     let _ = crate::dm_transcript_store::append_if_new(&ns, &conv_key, line);
     let _ = crate::contacts_v1::record_thread_message_preview(
         &ns,
         &conv_key,
-        preview,
+        &crate::attach_v1::attachment_line(&file.file_name, &file.caption),
         false,
         Some(created_at_ms),
     );
@@ -483,6 +479,7 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
         .map(str::trim)
         .filter(|s| !s.is_empty())
         .unwrap_or("application/octet-stream");
+    let caption = config.get("caption").and_then(|v| v.as_str()).map(str::trim).unwrap_or_default();
     let message_id = new_msg_id_for_ffi();
     let recipient = recipient.trim();
 
@@ -490,15 +487,12 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
         match crate::file_transfer::prepare(&ns, recipient, &message_id, file_path, file_name, mime_type) {
             Ok(None) => {}
             Ok(Some(offer)) => {
+                let offer = offer.with_caption(caption);
                 let written_at_ms = append_outbound_attachment_transcript(
                     recipient,
                     &message_id,
-                    &offer.file_name,
-                    &offer.mime_type,
-                    offer.size_plaintext,
-                    &offer.sha256_plaintext,
+                    &offer,
                     file_path,
-                    &offer.text,
                 );
                 let result = crate::delivery_runtime::delivery_send_attachment(
                     recipient,
@@ -521,16 +515,13 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
         mime_type,
     ) {
         Ok(inner) => {
-            let preview = crate::attach_v1::attachment_preview(&inner.file_name);
+            let inner = inner.with_caption(caption);
+            let preview = crate::attach_v1::attachment_line(&inner.file_name, &inner.caption);
             let written_at_ms = append_outbound_attachment_transcript(
                 recipient,
                 &message_id,
-                &inner.file_name,
-                &inner.mime_type,
-                inner.size_plaintext,
-                &inner.sha256_plaintext,
+                &inner,
                 file_path,
-                &preview,
             );
             let offer_json = match inner.to_json_value() {
                 Ok(v) => v,
@@ -594,22 +585,24 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
                 Ok(s) => s,
                 Err(e) => return json_err(e),
             };
-            append_outbound_attachment_transcript(
-                recipient,
-                &message_id,
+            let shown = crate::attach_v1::AttachmentInner::offer(
                 &staged.file_name,
                 &staged.mime_type,
                 staged.size_plaintext,
                 &staged.sha256_plaintext,
-                file_path,
-                &staged.preview,
-            );
+            )
+            .with_caption(caption);
+            append_outbound_attachment_transcript(recipient, &message_id, &shown, file_path);
+            let mut offer_json = staged.offer_json;
+            if !caption.is_empty() {
+                offer_json["caption"] = serde_json::json!(caption);
+            }
             let blob_id = staged.blob_id.clone();
             let mut result = enqueue_send_attachment_offer(
                 message_id,
                 recipient.to_string(),
-                staged.preview,
-                staged.offer_json,
+                crate::attach_v1::attachment_line(&shown.file_name, caption),
+                offer_json,
                 false,
             );
             if let Some(obj) = result.as_object_mut() {

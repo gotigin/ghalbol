@@ -340,6 +340,12 @@
         assert_eq!(found("boat", 1), ["mid1"]);
         assert_eq!(found("lake boat", 10), ["mid0"]);
         assert!(found("harbour", 10).is_empty());
+        let mut photo = text_line("photo", "IMG_2041.jpg", 5000);
+        photo.msg_kind = "attachment_offer".into();
+        photo.caption = Some("Evening at the harbour".into());
+        crate::dm_transcript_store::append_if_new(ns, PEER, photo).unwrap();
+        assert_eq!(found("harbour", 10), ["photo"]);
+        assert_eq!(found("img_2041", 10), ["photo"]);
         set_blocked(ns, PEER, true).unwrap();
         assert!(found("boat", 10).is_empty());
     }
@@ -367,6 +373,7 @@
             mime_type: None,
             size_bytes: None,
             local_path: None,
+            caption: None,
         }
     }
 
@@ -424,6 +431,7 @@
                     duration_ms: None,
                     audio_path: None,
                     file_name: None,
+                    caption: None,
                     mime_type: None,
                     size_bytes: None,
                     local_path: None,
@@ -664,12 +672,12 @@
         let ns = "test.host.attachgate";
         unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         assert!(
-            send_attachment(PEER, "../etc/passwd")
+            send_attachment(PEER, "../etc/passwd", "")
                 .unwrap_err()
                 .contains("not allowed")
         );
         assert!(
-            send_attachment(PEER, " ")
+            send_attachment(PEER, " ", "")
                 .unwrap_err()
                 .contains("required")
         );
@@ -714,6 +722,7 @@
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,

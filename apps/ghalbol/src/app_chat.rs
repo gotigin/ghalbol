@@ -235,6 +235,7 @@ impl App {
     pub(crate) fn set_open_peer(&mut self, cx: &mut Cx, peer: String) {
         if peer != self.open_peer {
             self.set_chat_menu_open(cx, false);
+            self.drop_files_to_send(cx);
             self.keep_recording(cx);
             self.end_live();
             self.open_peer = peer;
@@ -393,7 +394,11 @@ impl App {
                 && self.open_photo.is_empty()
                 && self.message_menu.is_empty()
             {
-                self.show_photo(cx, path);
+                if self.files_to_send.is_some() {
+                    self.look_at_file_to_send(cx, &path);
+                } else {
+                    self.show_photo(cx, path);
+                }
             }
         }
         if self.ui.button(cx, ids!(photo_back_button)).clicked(actions) {
@@ -473,7 +478,7 @@ impl App {
 
     fn show_photo(&mut self, cx: &mut Cx, path: String) {
         self.release_composer_key_focus(cx);
-        self.photo_place = if self.chat_log_near_bottom(cx) { None } else { self.chat_place(cx) };
+        self.photo_place = self.place_to_keep(cx);
         if let Some(mut photo) = self.ui.widget(cx, ids!(photo_full)).borrow_mut::<ChatPhoto>() {
             photo.show(cx, &path);
         }
@@ -494,11 +499,20 @@ impl App {
         self.ui.widget(cx, ids!(photo_view)).set_visible(cx, false);
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, true);
         self.ui.redraw(cx);
+        self.back_to_place(cx);
+        true
+    }
+
+    /// Where the chat stands, before something covers it; `None` at its end.
+    pub(crate) fn place_to_keep(&mut self, cx: &mut Cx) -> Option<crate::chat_scroll::Place> {
+        if self.chat_log_near_bottom(cx) { None } else { self.chat_place(cx) }
+    }
+
+    pub(crate) fn back_to_place(&mut self, cx: &mut Cx) {
         match self.photo_place.take() {
             Some(place) => self.keep_place(cx, place),
             None => self.pin_chat_bottom(cx),
         }
-        true
     }
 
     /// Draw photos that a worker has finished; the chat stays at its end if it was there, else at
@@ -513,7 +527,7 @@ impl App {
             return;
         }
         self.ui.redraw(cx);
-        if self.open_peer.is_empty() || !self.open_photo.is_empty() {
+        if self.open_peer.is_empty() || self.chat_is_covered() {
             return;
         }
         if at_end {
@@ -727,6 +741,7 @@ impl App {
             (ids!(secret_input), tx("private_key_hex")),
             (ids!(search_input), tx("search_chats")),
             (ids!(composer), tx("message")),
+            (ids!(send_files_caption), tx("message")),
             (ids!(display_name_input), tx("your_name_optional")),
         ];
         for (id, hint) in field_hints {
@@ -1146,10 +1161,24 @@ impl App {
             } else {
                 body
             };
-            let words_from = if i18n::reads_right_to_left(&body) { 1.0 } else { 0.0 };
+            // Below a photo, and on the card of a file, they stand apart from its name.
+            let apart = action == "photo" || (!line.outgoing && matches!(action.as_str(), "fetch" | "file"));
+            let (body, words) = if apart {
+                (body, line.caption.clone())
+            } else if line.caption.is_empty() {
+                (body, String::new())
+            } else {
+                (format!("{body}\n{}", line.caption), String::new())
+            };
+            let words_from = if i18n::reads_right_to_left(if words.is_empty() { &body } else { &words }) {
+                1.0
+            } else {
+                0.0
+            };
             script_eval!(cx, {
                 mod.state.lines.push({
                     body: #(body)
+                    words: #(words)
                     words_from: #(words_from)
                     detail: #(detail)
                     caption: #(caption)
@@ -1516,6 +1545,8 @@ impl App {
                 }
             }
         }
+        #[cfg(target_os = "android")]
+        self.take_kept_files(cx);
         if let Some(sent) = crate::bg_jobs::take_sent_file() {
             self.show_attach_result(cx, sent);
         }

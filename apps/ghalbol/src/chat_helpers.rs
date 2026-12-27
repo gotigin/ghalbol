@@ -471,6 +471,8 @@ pub(crate) mod android_pick {
 
     pub enum Answer {
         Picked(LiveId, String),
+        /// The dialog of [`pick_attachment`] lets the person choose more than one.
+        Several(LiveId, Vec<String>),
         Cancelled(LiveId),
         /// The document that the save dialog made.
         SaveTo(LiveId, String),
@@ -494,7 +496,8 @@ pub(crate) mod android_pick {
 
     pub fn pick_attachment(cx: &mut Cx, peer: &str) {
         *lock_attach_peer(&ATTACH_PEER) = peer.to_string();
-        open(cx, ATTACHMENT, &crate::i18n::tr("send_a_file"), None);
+        let dialog = FileDialog::new().set_id(ATTACHMENT).set_title(crate::i18n::tr("send_a_file"));
+        cx.open_select_file_dialog(dialog.set_multiple(true));
     }
 
     pub fn take_attach_peer() -> String {
@@ -503,6 +506,10 @@ pub(crate) mod android_pick {
 
     pub fn answer(action: &Action) -> Option<Answer> {
         match action.downcast_ref::<FileDialogAction>()? {
+            FileDialogAction::FileSelected { id, paths } if *id == ATTACHMENT => Some(Answer::Several(
+                *id,
+                paths.iter().map(|p| p.to_string_lossy().into_owned()).collect(),
+            )),
             FileDialogAction::FileSelected { id, paths } => Some(Answer::Picked(
                 *id,
                 paths.first()?.to_string_lossy().into_owned(),
@@ -631,6 +638,7 @@ pub(crate) mod bubble_tests {
             local_path: String::new(),
             message_id: String::new(),
             size_bytes: 0,
+            caption: String::new(),
             photo: String::new(),
             reply_to: None,
             my_reaction: String::new(),

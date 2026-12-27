@@ -73,7 +73,7 @@ impl App {
     /// True when the last rendered chat row sits within ~140 px of the visible
     /// bottom of `chat_log` (Flutter `_stickToBottomThreshold`), or nothing is drawn yet.
     pub(crate) fn chat_log_near_bottom(&self, cx: &mut Cx) -> bool {
-        if !self.open_photo.is_empty() {
+        if self.chat_is_covered() {
             return self.photo_place.is_none();
         }
         if self.window_end.is_some() {
@@ -101,7 +101,7 @@ impl App {
             || self.reveal.is_some()
             || self.pin.is_some()
             || self.held.is_some()
-            || !self.open_photo.is_empty()
+            || self.chat_is_covered()
         {
             return;
         }
@@ -287,7 +287,7 @@ impl App {
         // A finger that still drags would put the chat back to where the drag began.
         if !(self.has_more || self.window_end.is_some())
             || self.open_peer.is_empty()
-            || !self.open_photo.is_empty()
+            || self.chat_is_covered()
             || self.chat_touched
             || self.pin.is_some()
             || self.held.is_some()

@@ -279,6 +279,7 @@ impl App {
             }
         }
         self.show_call_layer(cx, screen == "call");
+        self.show_files_to_send(cx, screen);
         if screen == "hub" {
             self.leave_secret_fields(cx);
             self.set_hub_tab(cx, self.hub_tab);
@@ -452,7 +453,7 @@ impl App {
         // The menu covers the chat it belongs to, so it goes first.
         let menu = self.chat_menu_open;
         self.set_chat_menu_open(cx, false);
-        if menu || self.close_photo(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
+        if menu || self.close_photo(cx) || self.drop_files_to_send(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
             clear_exit_back_arm();
             return true;
         }
@@ -1906,10 +1907,9 @@ impl App {
             return;
         }
         match answer {
-            Answer::Picked(id, uri) if id == android_pick::ATTACHMENT => {
+            Answer::Several(id, uris) if id == android_pick::ATTACHMENT => {
                 let peer = android_pick::take_attach_peer();
-                let ns = self.namespace.clone();
-                crate::bg_jobs::send_file(move || host::send_picked_attachment(&ns, &peer, &uri));
+                self.keep_picked_files(cx, &peer, uris);
             }
             Answer::Picked(id, uri) if id == android_pick::ACCOUNT_FILE => {
                 self.use_account_file(cx, &uri);
