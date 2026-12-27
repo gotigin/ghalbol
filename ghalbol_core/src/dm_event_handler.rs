@@ -594,6 +594,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                     chat_room_exit_at_ms: None,
                     hide_address: false,
                     your_turn: false,
+                    muted_until_ms: None,
                 },
             );
         }
@@ -794,6 +795,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
                     chat_room_exit_at_ms: None,
                     hide_address: false,
                     your_turn: false,
+                    muted_until_ms: None,
                 },
             );
         }
@@ -968,6 +970,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
                     chat_room_exit_at_ms: None,
                     hide_address: false,
                     your_turn: false,
+                    muted_until_ms: None,
                 },
             );
         }
@@ -1571,6 +1574,7 @@ pub(crate) mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         );
         append_if_new(
@@ -1644,6 +1648,7 @@ pub(crate) mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         );
         let line = StoredChatLine {
@@ -1714,6 +1719,7 @@ pub(crate) mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         );
         append_if_new(
@@ -1867,6 +1873,7 @@ pub(crate) mod tests {
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         );
         append_if_new(
@@ -1938,6 +1945,41 @@ pub(crate) mod tests {
         crate::host::set_blocked(NS, PK_A, true).unwrap();
         assert!(!says("blocked"));
         assert_eq!(shown().as_deref(), Some("at home"));
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn a_muted_chat_counts_messages_but_shows_no_notice() {
+        use crate::host::{Mute, list_roster, set_muted};
+        const NS: &str = "test.notify.muted";
+        let _store = isolated_store(NS);
+        crate::message_notify::test_reset_inbound_notify_counts();
+        crate::host::add_contact(NS, PK_A, None).unwrap();
+        let mut arrived = 0;
+        let mut one_more = || {
+            arrived += 1;
+            assert!(apply_p2p_event_json(&json!({
+                "kind": "dm_message",
+                "msg_kind": "text",
+                "id": format!("wire-muted-{arrived}"),
+                "text": "ping",
+                "sender_public_key_hex": PK_A,
+                "created_at_ms": 1000 + arrived
+            })));
+            crate::message_notify::test_inbound_notify_count(PK_A)
+        };
+        for mute in [Mute::EightHours, Mute::Week, Mute::Always] {
+            set_muted(NS, PK_A, mute).unwrap();
+            assert_eq!(one_more(), 0);
+        }
+        let row = || list_roster(NS).unwrap().remove(0);
+        assert_eq!((row().muted, row().unread), (true, 3));
+        // The time is over.
+        crate::contacts_v1::set_contact_muted(NS, PK_A, Some(5)).unwrap();
+        assert!(!row().muted);
+        assert_eq!(one_more(), 1);
+        set_muted(NS, PK_A, Mute::Off).unwrap();
+        assert_eq!(one_more(), 2);
         clear_p2p_handler_context();
     }
 

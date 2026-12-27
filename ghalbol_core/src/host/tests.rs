@@ -274,6 +274,7 @@
                 chat_room_exit_at_ms: None,
                 hide_address: false,
                 your_turn: false,
+                muted_until_ms: None,
             },
         )
         .unwrap();
@@ -297,6 +298,83 @@
         assert_eq!(start_video_call(PEER).unwrap_err(), "Blocked");
         lock();
         assert!(!session_unlocked());
+    }
+
+    #[test]
+    fn a_notice_is_answered_only_in_an_open_app_and_to_a_contact() {
+        use crate::message_notify::may_reply;
+        let _iso = Isolate::new();
+        let ns = "test.host.notice";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        crate::dm_event_handler::set_p2p_handler_context(ns);
+        set_app_locked(false);
+        unknown_peer(ns);
+        assert!(!may_reply(PEER));
+        set_blocked(ns, PEER, false).unwrap();
+        assert!(!may_reply(PEER), "a stranger");
+        mark_known(ns, PEER).unwrap();
+        assert!(may_reply(PEER));
+        set_app_locked(true);
+        assert!(!may_reply(PEER));
+        set_app_locked(false);
+        name_only(Some(PEER));
+        assert!(!may_reply(PEER));
+        name_only(None);
+        set_app_locked(true);
+        crate::dm_event_handler::clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn a_search_finds_words_of_every_chat() {
+        let _iso = Isolate::new();
+        let ns = "test.host.search";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        for (i, text) in ["The boat is at the lake", "Which boat?", "The red one"].into_iter().enumerate() {
+            crate::dm_transcript_store::append_if_new(ns, PEER, text_line(&format!("mid{i}"), text, 1000 + i as i64)).unwrap();
+        }
+        let found = |words: &str, limit| -> Vec<String> {
+            search_messages(ns, words, limit).unwrap().into_iter().map(|f| f.message_id).collect()
+        };
+        assert_eq!(found("BOAT", 10), ["mid1", "mid0"]);
+        assert_eq!(found("boat", 1), ["mid1"]);
+        assert_eq!(found("lake boat", 10), ["mid0"]);
+        assert!(found("harbour", 10).is_empty());
+        let mut photo = text_line("photo", "IMG_2041.jpg", 5000);
+        photo.msg_kind = "attachment_offer".into();
+        photo.caption = Some("Evening at the harbour".into());
+        crate::dm_transcript_store::append_if_new(ns, PEER, photo).unwrap();
+        assert_eq!(found("harbour", 10), ["photo"]);
+        assert_eq!(found("img_2041", 10), ["photo"]);
+        set_blocked(ns, PEER, true).unwrap();
+        assert!(found("boat", 10).is_empty());
+    }
+
+    fn text_line(id: &str, text: &str, at: i64) -> crate::dm_transcript_store::StoredChatLine {
+        crate::dm_transcript_store::StoredChatLine {
+            local_id: id.into(),
+            text: text.into(),
+            outgoing: false,
+            from: None,
+            message_id: Some(id.into()),
+            delivery: "delivered".into(),
+            created_at_ms: Some(at),
+            received_at_ms: Some(at),
+            read_ack_sent: false,
+            played_ack_sent: false,
+            no_proof: false,
+            proof: None,
+            receipt: None,
+            about: None,
+            msg_kind: "text".into(),
+            duration_ms: None,
+            audio_path: None,
+            file_name: None,
+            mime_type: None,
+            size_bytes: None,
+            local_path: None,
+            caption: None,
+        }
     }
 
     #[test]

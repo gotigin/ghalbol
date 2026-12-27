@@ -96,7 +96,6 @@ waiting_for_biometrics	Biyometri bekleniyor…
 locked_hint	Sohbetleri göstermek için parolanızı girin. Ağ bağlantısı açık kalır.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Kişilerde ara…
 no_chats_yet	Henüz sohbet yok
 no_chats_body	1:1 sohbet başlatmak için bir QR tarayın veya davet yapıştırın.
 no_matches	Eşleşme yok
@@ -489,3 +488,9 @@ live_talk	Konuşmak için basılı tutun
 live_speaks	{name} konuşuyor
 live_declined	{name} şu anda Live’a geçemiyor.
 msg_live_hidden	Adresiniz gizliyken Live kullanılamaz.
+search_chats	Ara…
+mute_messages	Mesajları sessize al
+unmute_messages	Mesajların sesini aç
+mute_hours	8 saat
+mute_week	1 hafta
+mute_always	Her zaman

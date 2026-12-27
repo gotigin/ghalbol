@@ -96,7 +96,6 @@ waiting_for_biometrics	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱞᱟᱹᱜᱤᱫ ᱛᱟ�
 locked_hint	ᱪᱮᱴ ᱠᱚ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱢᱮ᱾ ᱱᱮᱴᱣᱟᱨᱠ ᱫᱚ ᱡᱚᱲᱟᱣ ᱜᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾
 
 # ——— Hub, chats and contacts ———
-search_contacts	ᱡᱚᱜᱟᱡᱚᱜ ᱥᱮᱸᱫᱽᱨᱟ…
 no_chats_yet	ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱪᱮᱴ ᱵᱟᱱᱩᱜᱼᱟ
 no_chats_body	1:1 ᱪᱮᱴ ᱮᱦᱚᱵ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱹᱝ QR ᱥᱠᱮᱱ ᱢᱮ ᱟᱨᱵᱟᱝ ᱱᱮᱣᱛᱟ ᱯᱮᱥᱴ ᱢᱮ᱾
 no_matches	ᱢᱤᱞᱟᱹᱣ ᱵᱟᱱᱩᱜᱼᱟ
@@ -489,3 +488,9 @@ live_talk	ᱨᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟ ᱠᱟᱛᱮ ᱫᱚᱦᱚᱭ �
 live_speaks	{name} ᱨᱚᱲ ᱮᱫᱟᱭ
 live_declined	{name} ᱱᱤᱛᱚᱜ Live ᱵᱟᱭ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
 msg_live_hidden	ᱟᱢᱟᱜ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱫᱟᱱᱟᱝ ᱛᱟᱦᱮᱸ ᱡᱷᱚᱜ Live ᱵᱟᱝ ᱜᱟᱱᱚᱜᱼᱟ᱾
+search_chats	ᱥᱮᱸᱫᱽᱨᱟ…
+mute_messages	ᱠᱷᱚᱵᱚᱨ ᱟᱲᱟᱝ ᱵᱚᱸᱫᱚ
+unmute_messages	ᱠᱷᱚᱵᱚᱨ ᱟᱲᱟᱝ ᱪᱟᱹᱞᱩ
+mute_hours	8 ᱴᱟᱲᱟᱝ ᱞᱟᱹᱜᱤᱫ
+mute_week	1 ᱦᱟᱯᱛᱟ ᱞᱟᱹᱜᱤᱫ
+mute_always	ᱡᱟᱣᱜᱮ

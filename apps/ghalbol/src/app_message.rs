@@ -28,8 +28,6 @@ fn face_of(emoji: &str) -> &str {
 /// Sideways travel that answers a message, and the furthest a message moves with the finger.
 const SWIPE_REPLY: f64 = 56.0;
 const SWIPE_MAX: f64 = 72.0;
-/// Most messages loaded to find one that a quote or the pinned bar points to.
-const FIND_LIMIT: usize = 500;
 
 /// One painted message.
 pub(crate) struct Row {
@@ -576,7 +574,7 @@ impl App {
             self.set_reply(cx, None);
         }
         if self.ui.button(cx, ids!(newest_button)).clicked(actions) {
-            self.pin_chat_bottom(cx);
+            self.show_newest(cx);
             self.sync_newest_button(cx);
         }
         if self.ui.button(cx, ids!(pinned_button)).clicked(actions)
@@ -625,6 +623,9 @@ impl App {
         self.pin = None;
         self.held = None;
         self.chat_rows.clear();
+        self.window_limit = 0;
+        self.window_end = None;
+        self.newest = None;
     }
 
     /// A tap on the quote in an answer goes to the message it quotes; one on an edited message
@@ -709,10 +710,19 @@ impl App {
         }
     }
 
-    fn jump_to_message(&mut self, cx: &mut Cx, id: String) {
-        if self.message_row(&id).is_none() && self.has_more {
-            self.window_limit = FIND_LIMIT;
+    /// A message that is not loaded is shown with the ones around it.
+    pub(crate) fn jump_to_message(&mut self, cx: &mut Cx, id: String) {
+        if self.message_row(&id).is_none() && (self.has_more || self.window_end.is_some()) {
+            let was = (self.window_limit, self.window_end.clone());
+            self.window_limit = 0;
+            self.window_end = Some(host::WindowEnd { message_id: id.clone(), newer: 25 });
             self.refresh_transcript(cx);
+            if self.message_row(&id).is_none() {
+                // Removed since.
+                (self.window_limit, self.window_end) = was;
+                self.refresh_transcript(cx);
+                return;
+            }
         }
         self.pin = None;
         self.held = None;

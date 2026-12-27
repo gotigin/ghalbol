@@ -96,7 +96,6 @@ waiting_for_biometrics	กำลัง​รอ​ไบโอเมตริก
 locked_hint	ใส่​รหัสผ่าน​เพื่อ​แสดง​แชท เครือข่าย​ยัง​เชื่อมต่อ​อยู่
 
 # ——— Hub, chats and contacts ———
-search_contacts	ค้นหา​รายชื่อ…
 no_chats_yet	ยัง​ไม่​มี​แชท
 no_chats_body	สแกน QR หรือ​วาง​คำ​เชิญ​เพื่อ​เริ่ม​แชท 1:1
 no_matches	ไม่​พบ​ผลลัพธ์
@@ -489,3 +488,9 @@ live_talk	กด​ค้าง​ไว้​เพื่อ​พูด
 live_speaks	{name} กำลัง​พูด
 live_declined	{name} ยัง Live ไม่​ได้​ใน​ตอน​นี้
 msg_live_hidden	ใช้ Live ไม่​ได้​ขณะ​ที่​ซ่อน​ที่อยู่​ของ​คุณ
+search_chats	ค้นหา…
+mute_messages	ปิด​เสียง​ข้อความ
+unmute_messages	เปิด​เสียง​ข้อความ
+mute_hours	เป็น​เวลา 8 ชั่วโมง
+mute_week	เป็น​เวลา 1 สัปดาห์
+mute_always	ตลอดไป

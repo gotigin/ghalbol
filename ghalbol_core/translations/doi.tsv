@@ -88,7 +88,6 @@ still_unlocking	अजें बी अनलॉक होआ करदा ऐ�
 unlocking	अनलॉक होआ करदा ऐ…
 waiting_for_biometrics	बायोमेट्रिक दी उडीक…
 locked_hint	चैट दिक्खने आस्तै अपना पासवर्ड लिखो। नेटवर्क जुड़े दा रौह्ग।
-search_contacts	संपर्क तुप्पो…
 no_chats_yet	अजें कोई चैट नेईं
 no_chats_body	1:1 चैट शुरू करने आस्तै QR स्कैन करो जां न्योता पेस्ट करो।
 no_matches	किश नेईं थ्होआ
@@ -467,3 +466,9 @@ live_talk	बोलने आस्तै दबाई रक्खो
 live_speaks	{name} बोल्लै करदे न
 live_declined	{name} हून Live नेईं होई सकदे।
 msg_live_hidden	पता छपे दा होऐ तां Live नेईं होई सकदा।
+search_chats	तुप्पो…
+mute_messages	संदेश म्यूट करो
+unmute_messages	संदेश अनम्यूट करो
+mute_hours	8 घैंटें लेई
+mute_week	1 हफ्ते लेई
+mute_always	म्हेशां

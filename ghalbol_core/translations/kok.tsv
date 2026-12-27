@@ -88,7 +88,6 @@ still_unlocking	अजून अनलॉक जाता…
 unlocking	अनलॉक जाता…
 waiting_for_biometrics	बायोमेट्रिकाची वाट पळयता…
 locked_hint	चॅट पळोवंक तुमचो पासवर्ड घालात. नेटवर्क जोडिल्लें उरता.
-search_contacts	संपर्क सोदात…
 no_chats_yet	अजून चॅट नात
 no_chats_body	1:1 चॅट सुरू करपाक QR स्कॅन करात वा आमंत्रण पेस्ट करात.
 no_matches	कांयच मेळूंक ना
@@ -467,3 +466,9 @@ live_talk	उलोवपाक दामून धरात
 live_speaks	{name} उलयतात
 live_declined	{name} आतां Live जावंक शकनात.
 msg_live_hidden	तुमचो पत्तो लिपयिल्लो आसतना Live शक्य ना.
+search_chats	सोदात…
+mute_messages	संदेश म्यूट करात
+unmute_messages	संदेश अनम्यूट करात
+mute_hours	8 वरां खातीर
+mute_week	1 सप्तका खातीर
+mute_always	सदांच

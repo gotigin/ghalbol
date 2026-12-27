@@ -698,6 +698,48 @@ script_mod! {
         align: Align{x: 0.0 y: 0.5}
         padding: Inset{left: 12. right: 0. top: 0. bottom: 0.}
     }
+    // A message that the search found: whose chat, when, and the words around the hit.
+    let FoundRow = RoundedView{
+        width: Fill
+        height: Fit
+        flow: Down
+        spacing: 2
+        padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+        draw_bg.border_radius: 10.0
+        draw_bg.border_size: 0.0
+        draw_bg.color: #FFFFFF
+        top := View{
+            width: Fill
+            height: Fit
+            flow: Right
+            spacing: 8
+            align: Align{y: 0.5}
+            title := Label{
+                width: Fill
+                padding: 0
+                text: ""
+                draw_text.color: #0B1220
+                draw_text.text_style.font_size: 14
+                max_lines: 1
+                text_overflow: Ellipsis
+            }
+            at := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 11
+            }
+        }
+        preview := Label{
+            width: Fill
+            padding: 0
+            text: ""
+            draw_text.color: #5A6B7D
+            draw_text.text_style.font_size: 13
+            max_lines: 2
+            text_overflow: Ellipsis
+        }
+    }
     // Hub roster row (Flutter `chat_hub_screen` chrome): avatar initial, title,
     // availability, preview, right-side "Unknown" chip + unread count badge.
     // No cursor / Button children — `roster_list.on_item_tap` owns the press so a
@@ -761,6 +803,14 @@ script_mod! {
             flow: Down
             spacing: 6
             align: Align{x: 1.0}
+            // New messages show no notice.
+            muted := Label{
+                visible: false
+                text: "\u{f1f6}"
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 12
+                draw_text.text_style.font_family: WorldFonts
+            }
             chip := RoundedView{
                 width: Fit
                 height: Fit
@@ -1074,6 +1124,7 @@ script_mod! {
     mod.widgets.NavMark = NavMark
     mod.widgets.NavMarkSlot = NavMarkSlot
     mod.widgets.RosterRow = RosterRow
+    mod.widgets.FoundRow = FoundRow
     mod.widgets.MenuRow = MenuRow
     mod.widgets.MenuRowStop = MenuRowStop
     mod.widgets.Bubble = Bubble

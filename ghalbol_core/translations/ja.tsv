@@ -96,7 +96,6 @@ waiting_for_biometrics	生体認証を待っています…
 locked_hint	チャットを表示するにはパスワードを入力してください。ネットワークは接続されたままです。
 
 # ——— Hub, chats and contacts ———
-search_contacts	連絡先を検索…
 no_chats_yet	チャットはまだありません
 no_chats_body	QRをスキャンするか招待を貼り付けて、1:1 のチャットを始めましょう。
 no_matches	一致するものはありません
@@ -489,3 +488,9 @@ live_talk	押している間話せます
 live_speaks	{name}さんが話しています
 live_declined	{name}さんは今 Live にできません。
 msg_live_hidden	アドレスを隠している間は Live を使えません。
+search_chats	検索…
+mute_messages	メッセージをミュート
+unmute_messages	メッセージのミュートを解除
+mute_hours	8時間
+mute_week	1週間
+mute_always	常に

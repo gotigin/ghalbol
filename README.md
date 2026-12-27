@@ -60,6 +60,7 @@ ghalbol/
 │   ├── build-msi.sh              # Per-user MSI from the Windows package
 │   ├── build-msix.sh             # Store MSIX from the Windows package
 │   ├── package_linux_release.sh  # Linux x86_64 release tarball
+│   ├── package_linux_deb_rpm.sh  # .deb and .rpm from the same build
 │   ├── package_arch.sh           # Arch Linux package (makepkg)
 │   ├── build_android_app.sh      # Android APK / AAB build (cargo-makepad)
 │   ├── check_android.sh          # Android type-check without the SDK (CI)
@@ -113,6 +114,7 @@ cargo ghalbol-android-dev
 
 # Production Linux release
 ./scripts/package_linux_release.sh
+./scripts/package_linux_deb_rpm.sh    # .deb and .rpm → dist/
 ./scripts/package_arch.sh             # Arch Linux (makepkg) → dist/
 
 # Direct Cargo run (legacy, still works)

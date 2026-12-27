@@ -96,7 +96,6 @@ waiting_for_biometrics	Biometric nyí-ka…
 locked_hint	Chat tón-ná ho sá password brí. Network nyot-á nyí.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Contact lam…
 no_chats_yet	Chat mányó
 no_chats_body	1:1 chat zuk-ná QR scan zuk wá invitation paste zuk.
 no_matches	Thop mányó
@@ -489,3 +488,9 @@ live_talk	Ring lí-sá nám tho
 live_speaks	{name} ring bám
 live_declined	{name} álá Live zuk ma khu ne.
 msg_live_hidden	Ádo-sá address mát-bam gang Live ma-khánne.
+search_chats	Lam…
+mute_messages	Message aw chót
+unmute_messages	Message aw nyí
+mute_hours	8 hour
+mute_week	1 week
+mute_always	Always

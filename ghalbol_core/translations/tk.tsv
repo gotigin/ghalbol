@@ -88,7 +88,6 @@ still_unlocking	Heniz açylýar…
 unlocking	Açylýar…
 waiting_for_biometrics	Biometriýa garaşylýar…
 locked_hint	Söhbetleri görkezmek üçin parolyňyzy giriziň. Ulgam birikdirilen ýagdaýda galýar.
-search_contacts	Kontaktlary gözle…
 no_chats_yet	Entek söhbet ýok
 no_chats_body	1:1 söhbet başlamak üçin QR skanirläň ýa-da çakylygy goýuň.
 no_matches	Hiç zat tapylmady
@@ -467,3 +466,9 @@ live_talk	Gürlemek üçin basyp duruň
 live_speaks	{name} gürleýär
 live_declined	{name} häzir Live açyp bilmeýär.
 msg_live_hidden	Salgyňyz gizlinkä Live mümkin däl.
+search_chats	Gözle…
+mute_messages	Habarlaryň sesini öçür
+unmute_messages	Habarlaryň sesini aç
+mute_hours	8 sagatlyk
+mute_week	1 hepdelik
+mute_always	Hemişe

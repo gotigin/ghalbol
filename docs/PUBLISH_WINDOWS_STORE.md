@@ -53,7 +53,7 @@ Outputs:
 | MSIX | `dist/Ghal Bol-<ver>.msix` |
 | Layout (MakeAppx fallback) | `dist/Ghal Bol-<ver>-msix-layout/` |
 
-The package is a classic Win32 app (`uap10:RuntimeBehavior="packagedClassicApp"`, `mediumIL`) with `runFullTrust`, network, webcam and microphone, and the `ghalbol://` protocol. Payload is `ghalbol-app.exe`, `ghalbol_app/resources`, `makepad_widgets/resources`, and optional Tor / WebTunnel sidecars when they were on the pack host.
+The package is a classic Win32 app (`uap10:RuntimeBehavior="packagedClassicApp"`, `mediumIL`) with `runFullTrust`, network, webcam and microphone, the `ghalbol://` protocol, and a start at sign-in that Windows Settings > Apps > Startup turns off. Payload is `ghalbol-app.exe`, `ghalbol_app/resources`, `makepad_widgets/resources`, and optional Tor / WebTunnel sidecars when they were on the pack host.
 
 The `.msix` may be **unsigned** for Partner Center — the Store re-signs after certification. Optional local sideload signing (Windows `signtool` + your own `.pfx`):
 
@@ -70,7 +70,12 @@ Linux static pre-check of the exe and MSIX (WACK-shaped):
 ./scripts/windows/wack-precheck.sh dist/windows/ghalbol-app.exe "dist/Ghal Bol-<ver>.msix"
 ```
 
-On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certification Kit.
+On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certification Kit. The workflow **Packages** (`.github/workflows/packages.yml`) builds the MSIX and runs both checks; the file and the report are at the bottom of the run's page.
+
+## Known gaps on Windows
+
+- **No notices.** `message_notify.rs` and `incoming_call_notify.rs` show them on Linux and Android only. A message or call that arrives while Ghal Bol is behind another window is easy to miss. Close this before the first Store release.
+- An invite link, or the menu entry, starts a second copy of the app when one is running already. Linux has this too.
 
 ## Upload
 
@@ -78,6 +83,47 @@ On Windows, `scripts/windows/run-wack.ps1` runs the real Windows App Certificati
 2. Upload the `.msix`
 3. Complete Store listing, age rating (not directed at children), privacy policy **https://ghalbol.com/privacy**, capabilities review (`runFullTrust`, network, webcam, microphone, `ghalbol://`)
 4. Submit for certification
+
+The first submission cannot be automated, and only a person may accept the agreements and press Submit ([checklist](https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist)).
+
+### Texts and answers
+
+**Category:** Social. **Price:** free. **Markets:** all. **Screenshots:** at least one, four are better, PNG, from the final Windows version.
+
+**Description**
+
+> Ghal Bol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
+>
+> Private from the start
+> - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
+> - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
+> - Chats are kept encrypted on your computer and open with your password
+> - "Hide my address": your contacts never see your internet address
+>
+> Everything a chat needs
+> - Replies, reactions, pinned messages, and delivered and read marks
+> - Change a message after sending it. Both of you can see the earlier versions
+> - Photos, voice notes and files. Large files go straight to the other device and continue after a break
+>
+> Easy to begin
+> - Choose a password and send an invitation link
+> - Keep an encrypted copy of your account in a file, to get it back later
+> - In more than 100 languages
+>
+> Good to know
+> - One-to-one chats only, no groups
+> - Ghal Bol starts when you sign in to Windows. Unlock it once, so that messages and calls reach you. You can turn the start off in Windows Settings, Apps, Startup
+> - We can't reset your password, because we don't have it. Keep it safe
+
+**Restricted capability `runFullTrust`** (Submission options asks why):
+
+> Ghal Bol is a classic Win32 desktop program written in Rust, packaged as MSIX. It needs runFullTrust to run as such. It runs as the signed-in user, never asks for administrator rights, and uses the camera and microphone only for calls, voice notes and scanning an invitation.
+
+**Notes for certification**
+
+> No account with us is needed. Choose any password on the first screen. To try messages and calls, install the app on two computers or on a computer and an Android phone, open Invite on one and open its link on the other.
+
+**Age rating:** people can write, call and send files to people they invited; no public content, no location sharing, no purchases. Every chat has Block and Report.
 
 ## Sideload / USB (not Store)
 

@@ -1354,6 +1354,7 @@ impl App {
         self.add_pk.clear();
         self.add_alias.clear();
         self.search.clear();
+        self.forget_search();
         script_eval!(cx, {
             mod.state.roster = []
             mod.state.lines = []
@@ -1419,6 +1420,8 @@ impl App {
         self.drafts.clear();
         self.drafts_saved.clear();
         self.filter = Default::default();
+        self.search.clear();
+        self.forget_search();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
         self.password.clear();
         self.delivery_hint.clear();

@@ -88,7 +88,6 @@ still_unlocking	Түгжээ тайлсаар байна…
 unlocking	Түгжээ тайлж байна…
 waiting_for_biometrics	Биометрийг хүлээж байна…
 locked_hint	Чатуудыг харахын тулд нууц үгээ оруулна уу. Сүлжээ холбогдсон хэвээр байна.
-search_contacts	Харилцагч хайх…
 no_chats_yet	Одоогоор чат алга
 no_chats_body	1:1 чат эхлүүлэхийн тулд QR уншуулах эсвэл урилга буулгана уу.
 no_matches	Илэрц алга
@@ -467,3 +466,9 @@ live_talk	Ярихын тулд дараад барина уу
 live_speaks	{name} ярьж байна
 live_declined	{name} одоо Live асаах боломжгүй байна.
 msg_live_hidden	Таны хаяг нуугдсан үед Live боломжгүй.
+search_chats	Хайх…
+mute_messages	Мессежийн дууг хаах
+unmute_messages	Мессежийн дууг нээх
+mute_hours	8 цаг
+mute_week	1 долоо хоног
+mute_always	Үргэлж

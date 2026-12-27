@@ -96,7 +96,6 @@ waiting_for_biometrics	Na-eche biometrik…
 locked_hint	Tinye okwuntughe gị ka ị hụ nkata. Netwọk ka jikọrọ.
 
 # ——— Hub, chats and contacts ———
-search_contacts	Chọọ kọntaktị…
 no_chats_yet	Enweghị nkata ka ugbu a
 no_chats_body	Nyochaa QR ma ọ bụ mado ọkpụkpọ ka ịmalite nkata 1:1.
 no_matches	Ọ dịghị ihe dabara
@@ -489,3 +488,9 @@ live_talk	Jide ka ị kwuo okwu
 live_speaks	{name} na-ekwu okwu
 live_declined	{name} enweghị ike ịga Live ugbu a.
 msg_live_hidden	Live agaghị ekwe omume mgbe ezoro adreesị gị.
+search_chats	Chọọ…
+mute_messages	Gbachie ụda ozi
+unmute_messages	Meghee ụda ozi
+mute_hours	Ruo awa 8
+mute_week	Ruo izu 1
+mute_always	Mgbe niile

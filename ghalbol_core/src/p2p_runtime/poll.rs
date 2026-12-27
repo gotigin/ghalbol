@@ -130,11 +130,18 @@ pub fn p2p_transcript_load_merged(config: &Value) -> Value {
         .get("limit")
         .and_then(|v| v.as_u64())
         .filter(|n| *n > 0)
-        .map(|n| (n as usize).min(500));
+        .map(|n| n as usize);
+
+    let end = config.get("window_end").and_then(|v| {
+        Some(crate::dm_transcript_store::WindowEnd {
+            message_id: v.get("message_id")?.as_str()?.to_string(),
+            newer: v.get("newer")?.as_u64()? as usize,
+        })
+    });
 
     // Read-only: return lines to the RPC caller. Do **not** enqueue poll events here —
     // that caused a load → stores_updated → reload feedback loop that pinned chat scroll.
-    let view = match crate::dm_transcript_store::thread_view_limited(ns, &keys, from_peer, limit) {
+    let view = match crate::dm_transcript_store::thread_view_until(ns, &keys, from_peer, limit, end.as_ref()) {
         Ok(v) => v,
         Err(e) => return json_err(format!("{e}")),
     };
@@ -143,6 +150,8 @@ pub fn p2p_transcript_load_merged(config: &Value) -> Value {
         "ok": true,
         "revision": view.revision,
         "has_more": view.has_more,
+        "has_newer": view.has_newer,
+        "newest": view.newest.map(|n| serde_json::json!({ "message_id": n.message_id, "outgoing": n.outgoing })),
         "pinned": view.pinned.as_ref().map(quote_json),
         "lines": view.lines.iter().map(shown_line_json).collect::<Vec<_>>(),
     }))
