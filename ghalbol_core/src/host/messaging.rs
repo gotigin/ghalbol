@@ -196,10 +196,10 @@ fn format_bytes(n: u64) -> String {
     }
 }
 
-/// Extend TTL for a still-queued mailbox message (default +7 days).
+/// Extend TTL for a still-queued mailbox message (to 30 days from now, the most the server keeps one).
 pub fn extend_mailbox_ttl(message_id: &str) -> Result<(), String> {
     let mid = require_delivery_message_id(message_id)?;
-    let v = crate::delivery_runtime::delivery_extend_ttl(&mid, 7 * 24 * 3600);
+    let v = crate::delivery_runtime::delivery_extend_ttl(&mid, 30 * 24 * 3600);
     if v.get("ok").and_then(|x| x.as_bool()) == Some(true) {
         Ok(())
     } else {

@@ -48,7 +48,7 @@ impl Default for DeliveryConfig {
             tls_key: None,
             min_ttl_secs: 3600,
             max_ttl_secs: 30 * 24 * 3600,
-            default_ttl_secs: 7 * 24 * 3600,
+            default_ttl_secs: 30 * 24 * 3600,
             quota_bytes_per_peer: 500 * 1024 * 1024,
             max_ws_message_bytes: DEFAULT_MAX_WS_MESSAGE_BYTES,
             max_connections: DEFAULT_MAX_CONNECTIONS,
@@ -239,11 +239,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_message_waits_thirty_days() {
+        let mut cfg = DeliveryConfig::default();
+        cfg.normalize();
+        assert_eq!(cfg.default_ttl_secs, 30 * 24 * 3600);
+    }
+
+    #[test]
     fn normalize_repairs_inverted_ttl_and_zero_quota() {
         let mut cfg = DeliveryConfig::default();
         cfg.min_ttl_secs = 100;
         cfg.max_ttl_secs = 10;
-        cfg.default_ttl_secs = 7 * 24 * 3600;
+        cfg.default_ttl_secs = 30 * 24 * 3600;
         cfg.quota_bytes_per_peer = 0;
         cfg.max_ws_message_bytes = MAX_WS_MESSAGE_BYTES_CAP + 10;
         cfg.normalize();
