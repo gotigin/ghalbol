@@ -148,7 +148,7 @@ public final class GhalbolBiometricHelper {
                                     cipher,
                                     latch,
                                     err,
-                                    c -> out.set(c.doFinal())));
+                                    c -> out.set(c.doFinal(ciphertext))));
             if (!latch.await(AUTH_TIMEOUT_MS, TimeUnit.MILLISECONDS)) {
                 return null;
             }

@@ -131,6 +131,12 @@ mod imp {
         })
     }
 
+    /// Cancelled, not recognised, or a finger was added since: the words say what to do now.
+    fn not_confirmed(detail: &str, words: &str) -> String {
+        crate::flow_log::warn("biometric", detail);
+        words.into()
+    }
+
     fn wrap_password(namespace: &str, password: &[u8]) -> Result<(Vec<u8>, Vec<u8>), String> {
         let ns = namespace.to_string();
         let pwd = password.to_vec();
@@ -252,7 +258,7 @@ mod imp {
 
     pub fn enable_biometric_after_unlock(namespace: &str, password: &str) -> Result<(), String> {
         let pwd = Zeroizing::new(password.as_bytes().to_vec());
-        let (iv, ct) = wrap_password(namespace, &pwd)?;
+        let (iv, ct) = wrap_password(namespace, &pwd).map_err(|e| not_confirmed(&e, "Confirm with biometrics"))?;
         write_vault(namespace, &iv, &ct)?;
         Ok(())
     }
@@ -274,7 +280,8 @@ mod imp {
             vault.ct.as_bytes(),
         )
         .map_err(|e| format!("vault ct: {e}"))?;
-        let pwd_bytes = unwrap_password(namespace, &iv, &ct)?;
+        let pwd_bytes = unwrap_password(namespace, &iv, &ct)
+            .map_err(|e| not_confirmed(&e, "App password is required."))?;
         let password = String::from_utf8(pwd_bytes).map_err(|_| "bad password utf8".to_string())?;
         Ok(Zeroizing::new(password))
     }
