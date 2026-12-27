@@ -31,6 +31,7 @@ pub fn start_voice_call(peer_public_key_hex: &str) -> Result<String, String> {
         },
     });
     json_error(&p2p_runtime::p2p_call_signal(&cfg), "could not start call")?;
+    crate::wake::call(&peer);
     if let Ok(mut g) = active_call().lock() {
         *g = Some((call_id.clone(), peer));
     }
@@ -167,6 +168,7 @@ pub fn start_video_call(peer_public_key_hex: &str) -> Result<String, String> {
         },
     });
     json_error(&p2p_runtime::p2p_call_signal(&cfg), "could not start call")?;
+    crate::wake::call(&dial_peer);
     if let Ok(mut g) = active_call().lock() {
         *g = Some((call_id.clone(), dial_peer.clone()));
     }

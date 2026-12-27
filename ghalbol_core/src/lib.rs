@@ -28,6 +28,9 @@ mod attach_v1;
 pub use app_paths::detect_keystore_app_namespace;
 #[cfg(not(target_arch = "wasm32"))]
 mod background;
+mod wake;
+#[cfg(not(target_arch = "wasm32"))]
+mod device_look;
 #[cfg(not(target_arch = "wasm32"))]
 mod chat_about;
 mod chat_resync;

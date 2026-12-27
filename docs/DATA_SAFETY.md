@@ -28,6 +28,7 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 | Can users request that data is deleted? | Yes |
 | Personal info: **User IDs** | Collected, not shared, not ephemeral, required. Purpose: App functionality. It is the public key |
 | Contacts: **Contacts** | Collected, not shared, not ephemeral, required. Purpose: App functionality. Not the address book, which the app never reads: until 30 days after delivery the delivery server keeps which public key wrote to which, when, and the size. Play counts such records ("social graph", "contact recency") as contacts |
+| Device or other IDs: **Device or other IDs** | Collected, not shared, not ephemeral, required. Purpose: App functionality. It is the address that Google's push service gives the app for the empty wake-up signal. Google handles it for us, which Play does not count as sharing |
 | Everything else | Not collected: messages, voice notes, photos, files and calls are end-to-end encrypted |
 
 "Show only this chat" sends nothing and changes no answer.

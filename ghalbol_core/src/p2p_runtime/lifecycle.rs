@@ -403,6 +403,7 @@ pub fn p2p_start(config: &Value) -> Value {
 pub fn p2p_stop() {
     native_log::info("p2p", "p2p_stop requested");
     crate::background::stop();
+    crate::wake::forget();
     #[cfg(target_os = "android")]
     crate::incoming_call_android::stay_online(false);
     crate::delivery_runtime::delivery_stop();

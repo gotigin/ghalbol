@@ -328,6 +328,7 @@ Server stores:
 - encrypted payload
 - delivery metadata
 - expiry metadata
+- the push address of a phone that is to be woken ("Waking a paused phone")
 
 Metadata of a finished message is deleted after 30 days. Logs do not name senders or recipients.
 
@@ -336,6 +337,21 @@ Server never stores plaintext.
 Server never possesses private keys.
 
 Identity remains device-owned.
+
+---
+
+# Waking a paused phone
+
+Phones pause apps to save battery, vivo one second after the screen goes dark. The connection of a paused app looks alive, but nobody reads it, so a message waits until the screen comes on. Only the phone's own push service can end the pause: on Android that is Google's (FCM).
+
+- **The signal is empty.** Google learns that a device got a signal from us, and when. It gets no text, no name, no sender, no key of a person, and not whether it is a message or a call. The app wakes up and gets the message or the call the usual way.
+- **Only when it is needed.** For a message the server first waits 3 seconds. If the app has taken it by then, there is no signal. One signal serves all messages that wait, and the next comes 15 seconds later at the earliest. For a call there is no time to wait: the caller's app asks the server, which signals at once, at most every 4 seconds.
+- **The address** of a phone is given by Google to the app and by the app to the server, which keeps it with the identity: at most four phones, until Google says it is no longer valid or 60 days after the app was last connected. At log out the app has Google cancel it.
+- **No Google library and no Firebase project.** The app asks Google Play services directly (`GhalbolWake.java`), as open-source push clients do, and the server uses Google's web push address with a signing key of its own (RFC 8030, RFC 8292). The key is made at the first start, `wake.key` in the data folder. If it is lost, the apps ask for new addresses by themselves.
+- **Phones without Google Play services** get no address and work as before: the app tells the person which battery setting to change ([PRODUCTION_RELEASE.md](PRODUCTION_RELEASE.md)).
+- **If the process has ended**, the signal starts a new one. The identity is locked then, so it can only show the notice that asks for the password.
+
+The server sends signals only if `GHALBOL_DELIVERY_WAKE_URL` is set. Wire: [GHALBOL_DELIVERY_WIRE_V1.md](GHALBOL_DELIVERY_WIRE_V1.md).
 
 ---
 

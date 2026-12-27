@@ -8,6 +8,7 @@
 pub use makepad_widgets;
 
 mod i18n;
+mod look;
 mod splash_faces;
 mod splash_ui;
 mod chat_photo;
@@ -416,6 +417,8 @@ pub struct App {
 impl AppMain for App {
     fn script_mod(vm: &mut ScriptVm) -> ScriptValue {
         crate::makepad_widgets::script_mod(vm);
+        // Before everything that has a colour.
+        look::script_mod(vm);
         crate::chat_photo::script_mod(vm);
         // Before the faces: they give these widgets the app's fonts too.
         crate::call_stage::script_mod(vm);
@@ -541,6 +544,12 @@ impl App {
             self.stop_live_talk(cx);
             self.show_live_bar(cx);
             self.painted_notice.clear();
+            // Which filter and which algorithm is chosen shows in colours given from here.
+            if !self.namespace.is_empty() {
+                self.push_identity_copy(cx);
+            }
+            self.roster_ver = u64::MAX;
+            self.refresh_roster(cx);
         }
         self.watch_voice_slide(cx, event);
         if self.namespace.is_empty() {
@@ -551,14 +560,9 @@ impl App {
             self.speaker_on = true;
             self.roster_ver = u64::MAX;
             #[cfg(target_os = "android")]
-            {
-                let vm = makepad_android_state::get_java_vm();
-                let activity = makepad_android_state::get_activity();
-                if !vm.is_null() && !activity.is_null() {
-                    host::install_android_context(vm.cast(), activity.cast());
-                    // The data directory is known only now.
-                    ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
-                }
+            if look::install_android_context() {
+                // The data directory is known only now.
+                ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
             }
             // After the Android context: the choice is read from the data directory,
             // and the language also writes the restart notice's words for the Java receiver.
@@ -769,6 +773,7 @@ impl App {
                 self.refresh_pictures(cx);
             }
             if due.poll {
+                look::follow_device(cx);
                 self.show_decoded_photos(cx);
                 self.drain_events(cx);
                 // Poll may join via QR / roster bumps — open the room same frame.

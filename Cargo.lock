@@ -1965,6 +1965,7 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "axum-server",
+ "base64",
  "directories",
  "ed25519-dalek",
  "futures",
@@ -1975,6 +1976,7 @@ dependencies = [
  "hyper-util",
  "p256",
  "rand 0.10.2",
+ "reqwest",
  "rusqlite",
  "secp256k1",
  "serde",
