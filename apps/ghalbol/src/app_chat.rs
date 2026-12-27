@@ -865,11 +865,35 @@ impl App {
         composer.set_text(cx, &self.composer);
     }
 
-    /// Unsent text is still there when the app starts again.
+    /// Unsent text is still there when the app starts again. It is on the disk when this returns:
+    /// for when the app closes or logs out.
     pub(crate) fn save_drafts(&mut self, cx: &mut Cx) {
         if self.session.is_none() {
             return;
         }
+        // Also when nothing changed: the last save may still be waiting for the disk.
+        let unsent = self.unsent(cx);
+        self.note_drafts(host::save_drafts(&self.namespace, &unsent), unsent);
+    }
+
+    fn save_drafts_soon(&mut self, cx: &mut Cx) {
+        if self.session.is_none() {
+            return;
+        }
+        let unsent = self.unsent(cx);
+        if unsent != self.drafts_saved {
+            self.note_drafts(host::save_drafts_soon(&self.namespace, unsent.clone()), unsent);
+        }
+    }
+
+    fn note_drafts(&mut self, saved: Result<(), String>, unsent: std::collections::HashMap<String, String>) {
+        if let Err(e) = saved {
+            host::log_warning("Storage", &format!("drafts: {e}"));
+        }
+        self.drafts_saved = unsent;
+    }
+
+    fn unsent(&mut self, cx: &mut Cx) -> std::collections::HashMap<String, String> {
         self.drafts_saved_at = Some(std::time::Instant::now());
         let mut unsent = self.drafts.clone();
         if !self.open_peer.is_empty() {
@@ -882,19 +906,13 @@ impl App {
                 unsent.insert(self.open_peer.clone(), text);
             }
         }
-        if unsent == self.drafts_saved {
-            return;
-        }
-        if let Err(e) = host::save_drafts(&self.namespace, &unsent) {
-            host::log_warning("Storage", &format!("drafts: {e}"));
-        }
-        self.drafts_saved = unsent;
+        unsent
     }
 
     fn save_drafts_now_and_then(&mut self, cx: &mut Cx) {
         let every = std::time::Duration::from_secs(3);
         if self.drafts_saved_at.is_none_or(|at| at.elapsed() >= every) {
-            self.save_drafts(cx);
+            self.save_drafts_soon(cx);
         }
     }
 
@@ -1340,7 +1358,7 @@ impl App {
                 self.set_reply(cx, None);
                 self.composer.clear();
                 self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
-                self.save_drafts(cx);
+                self.save_drafts_soon(cx);
                 self.clear_chat_notice();
                 self.delivery_hint = host::delivery_offline_hint().unwrap_or_default();
                 self.refresh_transcript(cx);

@@ -2016,7 +2016,7 @@ inner_main() {
   local token
   token="$(printf '%d%d%d%d' $((RANDOM % 8 + 2)) $((RANDOM % 8 + 2)) $((RANDOM % 8 + 2)) $((RANDOM % 8 + 2)))"
   MSG_AB="Hello B, this is A. Proof $token"
-  MSG_BA="Hi A, B here. Reply $token"
+  MSG_BA="Reply from B with number $token"
   result MSG_AB "$MSG_AB"
   result MSG_BA "$MSG_BA"
   export MSG_AB MSG_BA

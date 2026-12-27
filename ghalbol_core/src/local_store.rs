@@ -235,6 +235,17 @@ impl Document<'_> {
         }
     }
 
+    /// What was saved last, without waiting for a save that is under way: that takes seconds on a
+    /// busy disk, and the window reads here. The file is replaced as a whole, so this is what it
+    /// held before or after. `None` when the store has to be looked at under its lock.
+    pub(crate) fn read_at_once(&self, key: &StoreKey) -> Option<Zeroizing<Vec<u8>>> {
+        let path = self.sealed_path(key);
+        if self.has_plain() || fs::metadata(&path).ok()?.len() > self.max_bytes + OVERHEAD {
+            return None;
+        }
+        key.open(self.label, fs::read(&path).ok()?).ok().map(Zeroizing::new)
+    }
+
     pub(crate) fn write(&self, key: &StoreKey, plain: &[u8]) -> io::Result<()> {
         // Refuse here: a larger file could never be read back.
         if plain.len() as u64 > self.max_bytes {

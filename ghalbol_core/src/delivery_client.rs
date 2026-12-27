@@ -679,6 +679,11 @@ impl DeliverySession {
         std::mem::take(&mut self.prefetched.ponged)
     }
 
+    /// Something came in while a request was waiting for its answer; the next [`Self::recv_push`] has it.
+    pub(crate) fn mail_waits(&self) -> bool {
+        !self.prefetched.frames.is_empty()
+    }
+
     pub async fn recv_push(&mut self) -> Result<Option<Value>, String> {
         if delivery_canceled(self.cancel) {
             return Err("delivery stopped".into());
