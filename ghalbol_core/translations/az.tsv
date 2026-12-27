@@ -498,3 +498,6 @@ mute_always	Həmişə
 # ——— Photos and passing on ———
 forward	Yönləndir
 forwarded	Yönləndirildi
+send_to	Kimə göndərilsin…
+go_on	Növbəti
+text_sent	Göndərildi

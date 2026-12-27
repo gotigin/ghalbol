@@ -476,3 +476,6 @@ mute_always	Alati
 # ——— Photos and passing on ———
 forward	Edasta
 forwarded	Edastatud
+send_to	Saada kellele…
+go_on	Edasi
+text_sent	Saadetud

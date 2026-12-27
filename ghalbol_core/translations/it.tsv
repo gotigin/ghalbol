@@ -476,3 +476,6 @@ mute_always	Sempre
 # ——— Photos and passing on ———
 forward	Inoltra
 forwarded	Inoltrato
+send_to	Invia a…
+go_on	Avanti
+text_sent	Inviato

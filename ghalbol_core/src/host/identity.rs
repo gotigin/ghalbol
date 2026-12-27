@@ -481,10 +481,13 @@ pub fn contacts_version() -> u64 {
     contacts_v1::contacts_change_version()
 }
 
-/// The app came to the front: remember which chat's notice was tapped, if any.
-pub fn note_tapped_chat() {
+/// The app came to the front: remember which chat's notice was tapped, or what another app shared.
+pub fn note_why_in_front() {
     #[cfg(target_os = "android")]
-    crate::incoming_call_android::read_tapped_chat();
+    {
+        crate::incoming_call_android::read_tapped_chat();
+        crate::incoming_call_android::read_shared();
+    }
 }
 
 /// The contact whose notice was tapped, once. Ask when the app is unlocked.

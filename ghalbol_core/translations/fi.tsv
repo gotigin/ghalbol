@@ -476,3 +476,6 @@ mute_always	Aina
 # ——— Photos and passing on ———
 forward	Välitä
 forwarded	Välitetty
+send_to	Lähetä vastaanottajalle…
+go_on	Seuraava
+text_sent	Lähetetty

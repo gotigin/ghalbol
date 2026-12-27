@@ -500,3 +500,6 @@ mute_always	Always
 # ——— Photos and passing on ———
 forward	Forward
 forwarded	Forwarded
+send_to	Send to…
+go_on	Next
+text_sent	Sent

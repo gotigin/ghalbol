@@ -476,3 +476,6 @@ mute_always	Ҳамеша
 # ——— Photos and passing on ———
 forward	Ба дигарон фиристодан
 forwarded	Ба дигарон фиристода шуд
+send_to	Ба кӣ фиристодан…
+go_on	Оянда
+text_sent	Фиристода шуд

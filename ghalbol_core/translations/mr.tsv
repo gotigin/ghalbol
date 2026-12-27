@@ -498,3 +498,6 @@ mute_always	नेहमी
 # ——— Photos and passing on ———
 forward	पुढे पाठवा
 forwarded	पुढे पाठवले
+send_to	कोणाला पाठवायचे…
+go_on	पुढे
+text_sent	पाठवले

@@ -498,3 +498,6 @@ mute_always	हमेसा
 # ——— Photos and passing on ———
 forward	आगै भेजो
 forwarded	आगै भेज दियो
+send_to	किण नै भेजो…
+go_on	आगै
+text_sent	भेज दियो

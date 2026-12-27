@@ -498,3 +498,6 @@ mute_always	ตลอดไป
 # ——— Photos and passing on ———
 forward	ส่ง​ต่อ
 forwarded	ส่ง​ต่อ​แล้ว
+send_to	ส่ง​ถึง…
+go_on	ถัดไป
+text_sent	ส่ง​แล้ว

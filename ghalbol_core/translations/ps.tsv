@@ -498,3 +498,6 @@ mute_always	تل
 # ——— Photos and passing on ———
 forward	مخکې ولېږئ
 forwarded	مخکې ولېږل شو
+send_to	چا ته ولېږئ…
+go_on	بل
+text_sent	ولېږل شو

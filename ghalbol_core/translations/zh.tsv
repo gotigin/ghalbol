@@ -498,3 +498,6 @@ mute_always	始终
 # ——— Photos and passing on ———
 forward	转发
 forwarded	已转发
+send_to	发送给…
+go_on	下一步
+text_sent	已发送

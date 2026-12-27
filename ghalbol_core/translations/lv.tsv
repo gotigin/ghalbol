@@ -476,3 +476,6 @@ mute_always	Vienmēr
 # ——— Photos and passing on ———
 forward	Pārsūtīt
 forwarded	Pārsūtīts
+send_to	Sūtīt kam…
+go_on	Tālāk
+text_sent	Nosūtīts

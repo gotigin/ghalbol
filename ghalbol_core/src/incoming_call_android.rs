@@ -626,6 +626,114 @@ mod imp {
         chat
     }
 
+    /// What another app shared with this one, once.
+    pub fn take_shared() -> Option<crate::host::Shared> {
+        let mut shared = None;
+        let read = with_context(|env, context| {
+            let result = take_shared_jni(env, context, &mut shared);
+            if env.exception_check() {
+                // The other app's data can be anything, also something that does not open.
+                env.exception_clear();
+            }
+            result
+        });
+        if let Err(e) = read {
+            crate::host::log_warning("Share", &format!("what another app shared could not be read: {e}"));
+        }
+        shared
+    }
+
+    fn take_shared_jni<'a>(
+        env: &mut jni::Env<'a>,
+        context: &JObject<'a>,
+        shared: &mut Option<crate::host::Shared>,
+    ) -> jni::errors::Result<()> {
+        const LAUNCHED_FROM_HISTORY: i32 = 0x0010_0000;
+        let intent = env
+            .call_method(context, jni_str!("getIntent"), jni_sig!("()Landroid/content/Intent;"), &[])?
+            .l()?;
+        if intent.is_null() {
+            return Ok(());
+        }
+        let action = env.call_method(&intent, jni_str!("getAction"), jni_sig!("()Ljava/lang/String;"), &[])?.l()?;
+        let action = string_of(env, &action)?;
+        let several = match action.as_str() {
+            "android.intent.action.SEND" => false,
+            "android.intent.action.SEND_MULTIPLE" => true,
+            _ => return Ok(()),
+        };
+        // First of all, so that nothing in it is read a second time.
+        let main = env.new_string("android.intent.action.MAIN")?;
+        env.call_method(
+            &intent,
+            jni_str!("setAction"),
+            jni_sig!("(Ljava/lang/String;)Landroid/content/Intent;"),
+            &[JValue::Object(&main)],
+        )?;
+        // The recent list starts the app with the intent of an old share.
+        let flags = env.call_method(&intent, jni_str!("getFlags"), jni_sig!("()I"), &[])?.i()?;
+        if flags & LAUNCHED_FROM_HISTORY != 0 {
+            return Ok(());
+        }
+        let key = env.new_string("android.intent.extra.TEXT")?;
+        let text = env
+            .call_method(
+                &intent,
+                jni_str!("getCharSequenceExtra"),
+                jni_sig!("(Ljava/lang/String;)Ljava/lang/CharSequence;"),
+                &[JValue::Object(&key)],
+            )?
+            .l()?;
+        let text = string_of(env, &text)?;
+        let key = env.new_string("android.intent.extra.STREAM")?;
+        let mut files = Vec::new();
+        if several {
+            let list = env
+                .call_method(
+                    &intent,
+                    jni_str!("getParcelableArrayListExtra"),
+                    jni_sig!("(Ljava/lang/String;)Ljava/util/ArrayList;"),
+                    &[JValue::Object(&key)],
+                )?
+                .l()?;
+            if !list.is_null() {
+                let count = env.call_method(&list, jni_str!("size"), jni_sig!("()I"), &[])?.i()?;
+                for i in 0..count {
+                    let file = env
+                        .call_method(&list, jni_str!("get"), jni_sig!("(I)Ljava/lang/Object;"), &[JValue::Int(i)])?
+                        .l()?;
+                    files.push(string_of(env, &file)?);
+                    env.delete_local_ref(file);
+                }
+            }
+        } else {
+            let file = env
+                .call_method(
+                    &intent,
+                    jni_str!("getParcelableExtra"),
+                    jni_sig!("(Ljava/lang/String;)Landroid/os/Parcelable;"),
+                    &[JValue::Object(&key)],
+                )?
+                .l()?;
+            files.push(string_of(env, &file)?);
+        }
+        let package =
+            env.call_method(context, jni_str!("getPackageName"), jni_sig!("()Ljava/lang/String;"), &[])?.l()?;
+        let package = string_of(env, &package)?;
+        *shared = crate::host::Shared::new(&text, files, &package);
+        Ok(())
+    }
+
+    /// `toString()` of a Java object, empty for null.
+    fn string_of(env: &mut jni::Env<'_>, object: &JObject<'_>) -> jni::errors::Result<String> {
+        if object.is_null() {
+            return Ok(String::new());
+        }
+        let text = env.call_method(object, jni_str!("toString"), jni_sig!("()Ljava/lang/String;"), &[])?.l()?;
+        let text = unsafe { jni::objects::JString::from_raw(env, text.into_raw()) };
+        text.try_to_string(env)
+    }
+
     pub fn view_url() -> Option<String> {
         let mut url = String::new();
         let ok = with_context(|env, context| {
@@ -1472,6 +1580,14 @@ pub fn post_missed_call(peer_public_key_hex: &str, title: &str, body: &str) -> R
 pub fn read_tapped_chat() {
     if let Some(chat) = imp::take_tapped_chat() {
         crate::message_notify::chat_tapped(&chat);
+    }
+}
+
+/// Call when the app comes to the front; [`crate::message_notify::take_shared`] hands it on.
+#[cfg(target_os = "android")]
+pub fn read_shared() {
+    if let Some(shared) = imp::take_shared() {
+        crate::message_notify::shared_with_us(shared);
     }
 }
 

@@ -498,3 +498,6 @@ mute_always	Her zaman
 # ——— Photos and passing on ———
 forward	İlet
 forwarded	İletildi
+send_to	Şuraya gönder…
+go_on	İleri
+text_sent	Gönderildi

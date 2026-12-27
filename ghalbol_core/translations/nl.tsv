@@ -476,3 +476,6 @@ mute_always	Altijd
 # ——— Photos and passing on ———
 forward	Doorsturen
 forwarded	Doorgestuurd
+send_to	Versturen naar…
+go_on	Volgende
+text_sent	Verstuurd

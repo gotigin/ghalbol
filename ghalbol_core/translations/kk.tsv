@@ -498,3 +498,6 @@ mute_always	Әрқашан
 # ——— Photos and passing on ———
 forward	Қайта бағыттау
 forwarded	Қайта бағытталды
+send_to	Кімге жіберу…
+go_on	Келесі
+text_sent	Жіберілді

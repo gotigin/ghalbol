@@ -69,6 +69,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="ghalbol.com" android:pathPrefix="/connect" />
             </intent-filter>
+            <!-- The Share menu of other apps: texts, pictures and files (host::take_shared). -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
         </activity>
         <!-- The only page that shows over the lock screen: a call's name and buttons, no chats. -->
         <activity

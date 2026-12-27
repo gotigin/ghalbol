@@ -476,3 +476,6 @@ mute_always	Дайыма
 # ——— Photos and passing on ———
 forward	Башкага жөнөтүү
 forwarded	Башкага жөнөтүлдү
+send_to	Кимге жөнөтүү…
+go_on	Кийинки
+text_sent	Жөнөтүлдү

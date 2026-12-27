@@ -498,3 +498,6 @@ mute_always	Mindig
 # ——— Photos and passing on ———
 forward	Továbbítás
 forwarded	Továbbítva
+send_to	Küldés neki…
+go_on	Tovább
+text_sent	Elküldve
