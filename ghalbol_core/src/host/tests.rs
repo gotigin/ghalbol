@@ -353,6 +353,7 @@
                     duration_ms: None,
                     audio_path: None,
                     file_name: None,
+                    caption: None,
                     mime_type: None,
                     size_bytes: None,
                     local_path: None,
@@ -593,12 +594,12 @@
         let ns = "test.host.attachgate";
         unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         assert!(
-            send_attachment(PEER, "../etc/passwd")
+            send_attachment(PEER, "../etc/passwd", "")
                 .unwrap_err()
                 .contains("not allowed")
         );
         assert!(
-            send_attachment(PEER, " ")
+            send_attachment(PEER, " ", "")
                 .unwrap_err()
                 .contains("required")
         );
@@ -643,6 +644,7 @@
                 duration_ms: None,
                 audio_path: None,
                 file_name: None,
+                caption: None,
                 mime_type: None,
                 size_bytes: None,
                 local_path: None,

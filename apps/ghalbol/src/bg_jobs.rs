@@ -608,6 +608,44 @@ pub fn take_sent_file() -> Option<Result<(), String>> {
     lock_slot(sent_files()).pop()
 }
 
+/// A new number for each page before sending, so that a late answer is not taken for the wrong one.
+#[cfg(target_os = "android")]
+pub fn next_round() -> u64 {
+    static LAST: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    LAST.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1
+}
+
+/// The page it was picked for, and where the file is kept.
+#[cfg(target_os = "android")]
+type KeptFile = (u64, Result<String, String>);
+
+#[cfg(target_os = "android")]
+fn kept_files() -> &'static Mutex<Vec<KeptFile>> {
+    static S: Mutex<Vec<KeptFile>> = Mutex::new(Vec::new());
+    &S
+}
+
+/// Keep picked files encrypted, one after the other; [`take_kept_files`] gives those that are done.
+#[cfg(target_os = "android")]
+pub fn keep_picked_files(namespace: String, round: u64, picked: Vec<String>) {
+    let count = picked.len();
+    let started = std::thread::Builder::new().name("ghalbol-keep-files".into()).spawn(move || {
+        for uri in picked {
+            let kept = host::keep_picked_file(&namespace, &uri);
+            lock_slot(kept_files()).push((round, kept));
+            wake_ui();
+        }
+    });
+    if let Err(e) = started {
+        lock_slot(kept_files()).extend((0..count).map(|_| (round, Err(e.to_string()))));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub fn take_kept_files() -> Vec<KeptFile> {
+    std::mem::take(&mut *lock_slot(kept_files()))
+}
+
 // --- Attachment tap-to-download (host RPC + p2p lock off UI thread) -------------
 
 pub struct AttachmentFetchJob {

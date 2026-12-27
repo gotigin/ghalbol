@@ -19,6 +19,7 @@ impl MatchEvent for App {
             }
         }
         self.on_photo_actions(cx, actions);
+        self.on_files_to_send_actions(cx, actions);
         self.on_message_actions(cx, actions);
         self.on_help_actions(cx, actions);
         self.on_old_messages_actions(cx, actions);
@@ -360,12 +361,7 @@ impl MatchEvent for App {
             if peer.is_empty() {
                 self.show_chat_error(cx, "Select a chat first".into());
             } else {
-                #[cfg(target_os = "android")]
-                android_pick::pick_attachment(cx, &peer);
-                #[cfg(not(target_os = "android"))]
-                if let Some(path) = rfd::FileDialog::new().pick_file() {
-                    crate::bg_jobs::send_file(move || host::send_attachment(&peer, &path.display().to_string()));
-                }
+                self.pick_files_to_send(cx, &peer);
             }
         }
         if self.ui.button(cx, ids!(key_button)).clicked(actions) {

@@ -31,6 +31,7 @@ mod app_live;
 mod app_message;
 mod app_old_messages;
 mod app_only_chat;
+mod app_send_files;
 mod app_shell;
 mod app_voice_note;
 mod page_drag;
@@ -303,7 +304,7 @@ pub struct App {
     /// Heights of the chat when it last stood at its end; `None` when it did not.
     #[rust]
     chat_end: Option<crate::chat_scroll::AtEnd>,
-    /// Where the chat stood when a photo was opened over it; `None` at its end.
+    /// Where the chat stood when a photo or the page before sending covered it; `None` at its end.
     #[rust]
     photo_place: Option<crate::chat_scroll::Place>,
     /// A finger is on the screen.
@@ -330,6 +331,11 @@ pub struct App {
     /// Photo open full screen, by its path; empty when none is.
     #[rust]
     open_photo: String,
+    /// Picked photos and files that wait for a caption and Send (`app_send_files.rs`).
+    #[rust]
+    files_to_send: Option<crate::app_send_files::FilesToSend>,
+    #[rust]
+    seen_send_file: f64,
     /// Painted messages, same order as `chat_log`; what a hold or a swipe acts on.
     #[rust]
     chat_rows: Vec<crate::app_message::Row>,
@@ -437,6 +443,10 @@ impl AppMain for App {
                     languages: []
                     people: []
                     people_action: ""
+                    // Page before sending: one entry for each picked file, and the tapped one.
+                    send_files: []
+                    send_file: ""
+                    send_file_gen: 0
                     person: ""
                     person_gen: 0
                     // "No reply needed" of the chat list.
@@ -460,8 +470,8 @@ impl AppMain for App {
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
         self.watch_live_finger(event);
-        // The call page and the page of a photo are dark, the app is light.
-        cx.set_system_bar_appearance(if self.call_covers_app() || !self.open_photo.is_empty() {
+        // The call page and the pages of photos are dark, the app is light.
+        cx.set_system_bar_appearance(if self.call_covers_app() || self.chat_is_covered() {
             SystemBarAppearance::LightIcons
         } else {
             SystemBarAppearance::Auto
@@ -600,6 +610,7 @@ impl App {
                 self.make_room_for_field(cx, self.window_height);
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
+                    self.release_caption(cx);
                     self.release_field(cx);
                 }
             }
@@ -713,6 +724,7 @@ impl App {
         self.sync_open_chat(cx);
         self.sync_message_option(cx);
         self.sync_person(cx);
+        self.sync_file_to_send(cx);
         self.sync_no_reply(cx);
         self.sync_play(cx);
         self.sync_language(cx);

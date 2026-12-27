@@ -121,6 +121,7 @@ pub(crate) fn erase(line: &StoredChatLine, kind: &str) -> StoredChatLine {
     out.duration_ms = None;
     out.audio_path = None;
     out.file_name = None;
+    out.caption = None;
     out.mime_type = None;
     out.size_bytes = None;
     out.local_path = None;
@@ -178,7 +179,11 @@ pub(crate) struct Shown {
 }
 
 fn quote(line: &StoredChatLine) -> Quote {
-    let text = if line.msg_kind == DELETED { DELETED_TEXT } else { line.text.trim() };
+    let text = match line.caption.as_deref() {
+        _ if line.msg_kind == DELETED => DELETED_TEXT,
+        Some(caption) => caption.trim(),
+        None => line.text.trim(),
+    };
     let mut short: String = text.chars().take(QUOTE_CHARS).collect();
     if short.len() < text.len() {
         short.push('…');

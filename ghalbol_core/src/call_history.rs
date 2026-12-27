@@ -105,6 +105,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         duration_ms: Some(u32::try_from(talked).unwrap_or(u32::MAX)),
         audio_path: None,
         file_name: None,
+        caption: None,
         mime_type: None,
         size_bytes: None,
         local_path: None,

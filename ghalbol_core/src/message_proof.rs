@@ -36,7 +36,8 @@ pub(crate) enum Content<'a> {
     /// `about` is the kind and message id as they are on the wire, also of a kind we don't know.
     Text { text: &'a str, about: Option<(&'a str, &'a str)> },
     Voice { sha256: &'a str, duration_ms: u32 },
-    File { sha256: &'a str, name: &'a str, mime: &'a str, size: u64 },
+    /// `caption` is empty when there is none.
+    File { sha256: &'a str, name: &'a str, mime: &'a str, size: u64, caption: &'a str },
 }
 
 impl<'a> Content<'a> {
@@ -58,6 +59,7 @@ impl<'a> Content<'a> {
             name: field("file_name").unwrap_or("file"),
             mime: field("mime_type").unwrap_or("application/octet-stream"),
             size: inner.get("size_plaintext").and_then(Value::as_u64).unwrap_or(0),
+            caption: field("caption").unwrap_or_default(),
         }
     }
 
@@ -93,9 +95,13 @@ fn signed_bytes(
             number = duration_ms.to_string();
             fields.extend(["voice", sha256.trim(), &number]);
         }
-        Content::File { sha256, name, mime, size } => {
+        Content::File { sha256, name, mime, size, caption } => {
             number = size.to_string();
             fields.extend(["file", sha256.trim(), name.trim(), mime.trim(), &number]);
+            // Without one the signature is that of versions that know no captions.
+            if !caption.is_empty() {
+                fields.extend(["caption", caption]);
+            }
         }
     }
     Ok(length_prefixed(&fields))
@@ -205,6 +211,7 @@ pub fn row_is_proven(row: &StoredChatLine, sender: &str, recipient: &str) -> boo
             name: row.file_name.as_deref().unwrap_or_default(),
             mime: row.mime_type.as_deref().unwrap_or_default(),
             size: row.size_bytes.unwrap_or_default(),
+            caption: row.caption.as_deref().unwrap_or_default(),
         },
     };
     proof.verify(sender, recipient, id, &content).is_ok()
@@ -242,6 +249,16 @@ mod tests {
             fails(&proof, &c_wire, &a, "m1", Content::text("yes", about));
         }
         fails(&Proof { at_ms: 6, ..proof.clone() }, &c_wire, &a, "m1", said);
+    }
+
+    #[test]
+    fn a_signature_covers_what_is_written_below_a_photo() {
+        let (a, b) = (person(Ed25519), person(Secp256k1).identity_wire());
+        let photo = |caption| Content::File { sha256: "00ff", name: "sea.jpg", mime: "image/jpeg", size: 9, caption };
+        let proof = Proof::sign(&a, &b, "m1", 5, &photo("our sea")).unwrap();
+        let checked = |caption| proof.verify(&a.identity_wire(), &b, "m1", &photo(caption));
+        checked("our sea").unwrap();
+        assert!(checked("").is_err() && checked("your sea").is_err());
     }
 
     #[test]

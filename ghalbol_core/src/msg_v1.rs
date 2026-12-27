@@ -133,6 +133,7 @@ pub struct ParsedAttachmentOffer {
     pub created_at_ms: i64,
     pub blob_id: String,
     pub file_name: String,
+    pub caption: String,
     pub mime_type: String,
     pub size_plaintext: u64,
     pub sha256_plaintext: String,
@@ -502,6 +503,7 @@ pub fn parse_envelope_with_transport(
                     created_at_ms: env.created_at_ms,
                     blob_id: env.id.clone(),
                     file_name: inner.file_name,
+                    caption: inner.caption,
                     mime_type: inner.mime_type,
                     size_plaintext: inner.size_plaintext,
                     sha256_plaintext: inner.sha256_plaintext,
@@ -525,6 +527,7 @@ pub fn parse_envelope_with_transport(
                     .and_then(|x| x.as_str())
                     .unwrap_or("file")
                     .to_string(),
+                caption: v.get("caption").and_then(|x| x.as_str()).unwrap_or("").to_string(),
                 mime_type: v
                     .get("mime_type")
                     .and_then(|x| x.as_str())

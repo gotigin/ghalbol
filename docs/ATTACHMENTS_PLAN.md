@@ -56,6 +56,7 @@ LAN (peer on native connect):
 ```
 
 - Sealed to recipient identity for **delivery** (same as text/voice notes). Cap: `ATTACH_MAX_SEALED_INNER_BYTES` = **3 MB** sealed inner.
+- `caption`, when the sender wrote something below the file: [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Attachments. The transcript row keeps it as `caption` (`text` stays the line with the file's name). Chat list, notices and quotes show it instead of the name; it comes back with old messages and is erased with the message.
 - Wire kind remains `attachment_offer` for transcript/`msg_kind` compatibility.
 
 ### Large files
@@ -108,7 +109,15 @@ Starts the fetch and returns immediately. The transfer continues in the node. Re
 
 - Inbound mailbox attachments arrive with `local_path` already set → show **Downloaded**.
 - Download button only when `local_path` empty (transfer still in progress).
-- File picker + send → `host::send_attachment` (Rust chooses mailbox vs LAN stream).
+- Send → `host::send_attachment` with the caption (Rust chooses mailbox vs LAN stream).
+
+### Page before sending
+
+Code: `apps/ghalbol/src/app_send_files.rs`, `send_files_view`.
+
+- The picker lets the person choose several photos and files. All of them go to this page first: the picture large (a file as a sign with its name), a row of small ones to choose from (or swipe), `+` for more, the bin for the one on screen, and below it the caption. **Each has its own caption.** They are sent one after the other, so that they arrive in that order.
+- Android gives access to a picked file only for now, so `host::keep_picked_file` first copies it, encrypted, to `attach/outgoing/`, off the UI thread. Send waits until all are kept. What is taken out, or left behind when the page closes, is removed again (`host::drop_picked_file`).
+- The page closes with Back, when another chat opens, and on lock and log out. An incoming call covers it; after the call it is there again.
 
 ---
 
