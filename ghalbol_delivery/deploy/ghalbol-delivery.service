@@ -13,6 +13,8 @@ WorkingDirectory=/var/lib/ghalbol-delivery
 ExecStart=/usr/local/bin/ghalbol-delivery
 Environment=GHALBOL_DELIVERY_LISTEN=127.0.0.1:8770
 Environment=GHALBOL_DELIVERY_DATA_DIR=/var/lib/ghalbol-delivery
+# Empty signals that wake a paused phone (docs/GHALBOL_DELIVERY.md).
+Environment=GHALBOL_DELIVERY_WAKE_URL=https://fcm.googleapis.com/fcm/send/
 # Large messages go back to the system at once, not into a reserve of the process.
 Environment=MALLOC_ARENA_MAX=2
 Environment=MALLOC_MMAP_THRESHOLD_=262144

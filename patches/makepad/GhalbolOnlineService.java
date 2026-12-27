@@ -71,6 +71,11 @@ public final class GhalbolOnlineService extends Service {
                 });
     }
 
+    /** From unlock to log out. Only on the main thread. */
+    static boolean isWanted() {
+        return sWanted;
+    }
+
     public static void setInCall(final boolean inCall) {
         MAIN.post(
                 new Runnable() {

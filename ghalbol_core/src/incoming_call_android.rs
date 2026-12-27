@@ -22,6 +22,7 @@ mod imp {
     const CALL_PAGE: &str = "GhalbolCallActivity";
     const BATTERY: &str = "GhalbolBattery";
     const REPLY: &str = "GhalbolReply";
+    const WAKE: &str = "GhalbolWake";
     const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
@@ -335,6 +336,46 @@ mod imp {
             Ok(())
         })?;
         Ok(state)
+    }
+
+    pub fn ask_for_wake_address(key: &str) -> Result<(), String> {
+        with_context(|env, context| {
+            let wake = app_class(env, context, WAKE)?;
+            let key = env.new_string(key)?;
+            env.call_static_method(
+                &wake,
+                jni_str!("register"),
+                jni_sig!("(Landroid/content/Context;Ljava/lang/String;)V"),
+                &[JValue::Object(context), JValue::Object(&key)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn wake_address() -> Result<String, String> {
+        let mut address = String::new();
+        with_context(|env, context| {
+            let wake = app_class(env, context, WAKE)?;
+            let text = env
+                .call_static_method(&wake, jni_str!("address"), jni_sig!("()Ljava/lang/String;"), &[])?
+                .l()?;
+            address = jni::objects::JString::cast_local(env, text)?.try_to_string(env)?;
+            Ok(())
+        })?;
+        Ok(address)
+    }
+
+    pub fn forget_wake_address() -> Result<(), String> {
+        with_context(|env, context| {
+            let wake = app_class(env, context, WAKE)?;
+            env.call_static_method(
+                &wake,
+                jni_str!("forget"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
     }
 
     pub fn open_battery_settings(maker: bool) -> Result<(), String> {
@@ -1210,6 +1251,29 @@ pub(crate) fn battery_state() -> i32 {
 pub(crate) fn open_battery_settings(maker: bool) {
     if let Err(e) = imp::open_battery_settings(maker) {
         crate::flow_log::warn("app", format!("battery settings: {e}"));
+    }
+}
+
+/// See `GhalbolWake.java`.
+#[cfg(target_os = "android")]
+pub(crate) fn ask_for_wake_address(key: &str) {
+    if let Err(e) = imp::ask_for_wake_address(key) {
+        crate::flow_log::warn("app", format!("wake-up signal: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn wake_address() -> Option<String> {
+    let address = imp::wake_address()
+        .inspect_err(|e| crate::flow_log::warn("app", format!("wake-up signal: {e}")))
+        .ok()?;
+    (!address.is_empty()).then_some(address)
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn forget_wake_address() {
+    if let Err(e) = imp::forget_wake_address() {
+        crate::flow_log::warn("app", format!("wake-up signal: {e}"));
     }
 }
 

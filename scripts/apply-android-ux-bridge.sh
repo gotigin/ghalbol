@@ -153,7 +153,7 @@ edit "$ACTIVITY" "Android 8.0 keyboard check" '(Build.VERSION.SDK_INT < 27 || de
 # What the cover says while the first screen waits for its programs: fields beside the cover overlay,
 # the methods, and the end of it together with the cover.
 edit "$ACTIVITY" "first start fields" 'private MakepadShaderCompileScreen mShaderCompileScreen;' \
-  sed 's|^    private FrameLayout mSurfaceCoverOverlay;$|&\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|'
+  sed 's|^    private FrameLayout mSurfaceCoverOverlay;$|&\n    private MakepadShaderCompileScreen mShaderCompileScreen;|'
 before '    public void onBackPressed()' MakepadActivity-shader-compile-minimal.java \
   'public void showFirstStartProgress('
 edit "$ACTIVITY" "first start end" '            removeShaderCompileScreen();' \
@@ -167,14 +167,15 @@ edit "$ACTIVITY" "start picture" "$COVER_JOINS" \
 grep -B1 -xF -- "$COVER_JOINS" "$WORK/$ACTIVITY" | grep -qxF '        mSurfaceCoverOverlay.setVisibility(View.VISIBLE);' ||
   die "the start picture could not be put over the first frame"
 
-# Whole files (first start, fingerprint, restart notice, call page, background service, power saving, backup agent, answer to a notice),
+# Whole files (first start, fingerprint, restart notice, call page, background service, power saving,
+# wake-up signal, backup agent, answer to a notice),
 # and their names in cargo-makepad's fixed list of Java sources.
 registered=""
-for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolBackupAgent GhalbolReply; do
+for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolBackupAgent GhalbolReply; do
   cp "$PATCHES/$j.java" "$WORK/$JAVA_DIR/$j.java"
   registered+="\\n        makepad_java_classes_dir.join(\"$j.java\"),"
 done
-edit "$COMPILE_RS" "the list of Java files" 'GhalbolReply.java' \
+edit "$COMPILE_RS" "the list of Java files" 'GhalbolWake.java' \
   sed "s|^        makepad_java_classes_dir.join(\"MakepadActivity.java\"),\$|&$registered|"
 
 # Google Play takes only apps that target Android 16 (API 36) since 2026-08-31.

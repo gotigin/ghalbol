@@ -14,6 +14,7 @@ mod policy;
 mod routes;
 mod socket;
 mod store;
+mod wake;
 mod ws;
 
 pub use config::{DeliveryConfig, DELIVERY_DATA_DIR, DATA_NAMESPACE, default_data_dir};
@@ -72,6 +73,7 @@ pub struct AppState {
     pub registry: SessionRegistry,
     pub shutdown: ShutdownHandle,
     pub ops: Arc<OpsCounters>,
+    wake: Option<Arc<wake::Wake>>,
 }
 
 impl AppState {
@@ -96,6 +98,10 @@ fn assemble(mut config: DeliveryConfig, conn: rusqlite::Connection) -> Result<Ar
     let store = MailboxStore::shared(conn, &config);
     let policy = PolicyLimits::from_config(&config);
     let registry = SessionRegistry::with_limits(config.max_connections, config.max_held_bytes);
+    let wake = match &config.wake_url {
+        Some(url) => Some(Arc::new(wake::Wake::new(url, &config.data_dir)?)),
+        None => None,
+    };
     Ok(Arc::new(AppState {
         config,
         store,
@@ -103,6 +109,7 @@ fn assemble(mut config: DeliveryConfig, conn: rusqlite::Connection) -> Result<Ar
         registry,
         shutdown: ShutdownHandle::new(),
         ops: Arc::new(OpsCounters::default()),
+        wake,
     }))
 }
 

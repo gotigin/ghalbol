@@ -38,7 +38,7 @@ Sign with the device identity key (algorithm-specific, same rules as `POST /v1/r
 1. `session.open` — `{ "type": "session.open", "identity_wire": "…" }`
 2. Server → `session.challenge` — `{ "type": "session.challenge", "nonce_hex": "…" }`
 3. `session.auth` — `{ "type": "session.auth", "signature_hex": "…" }`
-4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`)
+4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`). `wake_key` (base64url, P-256) is there if the server can wake a paused phone
 
 After `session.ready`, the connection is bound to `identity_wire`. All mailbox operations on this socket are scoped to that identity.
 
@@ -213,6 +213,15 @@ Rules:
 ```json
 { "type": "ping" }
 ```
+
+### `wake.set`, `wake.call`
+
+```json
+{ "type": "wake.set", "address": "…" }
+{ "type": "wake.call", "recipient_wire": "…" }
+```
+
+Only if `session.ready` has a `wake_key`. `wake.set` gives the push address of this phone, made for that key; a client sends it once per connection. An address belongs to the identity that sent it last. `wake.call`: the client is calling `recipient_wire`, whose phone may need an empty signal. Neither has an answer, except `error` if the frame is wrong: a caller does not learn whether there is an address. See [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) § Waking a paused phone.
 
 ## Server → client frames
 
@@ -398,6 +407,8 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 | `inbox.read` | Same scope as `inbox.ack`; replay after `read` does not re-notify |
 | `inbox.played` | Same scope as `inbox.ack`; replay after `played` does not re-notify |
 | `inbox.drop` | Same scope as `inbox.ack`, `state=queued`; never notifies |
+| `wake.set` | Own identity only |
+| `wake.call` | Any signed-in identity; at most one signal per callee every 4 seconds |
 
 **Never** return another peer's quota, mailbox rows, or ciphertext to the wrong session.
 
@@ -442,6 +453,7 @@ Structured fields only: `identity_wire`, `message_id`, `bytes`, `state`, `reject
 | `GHALBOL_DELIVERY_MAX_FRAMES_PER_SEC` | `200` |
 | `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS` | `30` |
 | `GHALBOL_DELIVERY_MAX_HELD_BYTES` | `134217728` (128 MiB) |
+| `GHALBOL_DELIVERY_WAKE_URL` | unset: no wake-up signals. Production: `https://fcm.googleapis.com/fcm/send/` |
 
 WebSocket text frames larger than `GHALBOL_DELIVERY_MAX_WS_MESSAGE_BYTES` are rejected (and the socket is closed). Envelope ciphertext is capped at 4 MiB (8 MiB hex), matching the client. Unauthenticated sockets are closed after `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS`. Frames above `GHALBOL_DELIVERY_MAX_FRAMES_PER_SEC` get a `rate_limited` error and are dropped for that second; the socket stays open.
 

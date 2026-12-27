@@ -37,6 +37,8 @@ pub struct DeliveryConfig {
     pub max_pending_messages_per_peer: u64,
     pub max_terminal_rows_per_peer: u64,
     pub max_held_bytes: usize,
+    /// Where the address of a phone is appended to wake its app ([`crate::wake`]); `None`: no signals.
+    pub wake_url: Option<String>,
 }
 
 impl Default for DeliveryConfig {
@@ -57,6 +59,7 @@ impl Default for DeliveryConfig {
             max_pending_messages_per_peer: DEFAULT_MAX_PENDING_MESSAGES_PER_PEER,
             max_terminal_rows_per_peer: DEFAULT_MAX_TERMINAL_ROWS_PER_PEER,
             max_held_bytes: DEFAULT_MAX_HELD_BYTES,
+            wake_url: None,
         }
     }
 }
@@ -144,6 +147,12 @@ impl DeliveryConfig {
         }
         if let Some(v) = env_u64("GHALBOL_DELIVERY_MAX_HELD_BYTES") {
             cfg.max_held_bytes = usize::try_from(v).unwrap_or(DEFAULT_MAX_HELD_BYTES);
+        }
+        if let Ok(s) = std::env::var("GHALBOL_DELIVERY_WAKE_URL") {
+            let t = s.trim();
+            if !t.is_empty() {
+                cfg.wake_url = Some(t.to_string());
+            }
         }
         cfg.normalize();
         cfg

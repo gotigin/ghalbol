@@ -11,7 +11,10 @@
                     mSurfaceCoverOverlay.setVisibility(View.VISIBLE);
                     mSurfaceCoverOverlay.bringToFront();
                     mShaderCompileScreen = new MakepadShaderCompileScreen(MakepadActivity.this);
-                    mShaderCompileScreen.applyColors(mAppBackgroundColor);
+                    // The theme's own: light, or dark on a dark phone.
+                    android.util.TypedValue background = new android.util.TypedValue();
+                    getTheme().resolveAttribute(android.R.attr.colorBackground, background, true);
+                    mShaderCompileScreen.applyColors(background.data);
                     mSurfaceCoverOverlay.addView(mShaderCompileScreen, new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 }

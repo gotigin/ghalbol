@@ -8,10 +8,12 @@ use crate::chat_helpers::format_mmss;
 script_mod! {
     use mod.prelude.widgets.*
 
+    let look = mod.look
+
     set_type_default() do #(DrawVoiceTrack::script_shader(vm)){
         ..mod.draw.DrawQuad
-        color: uniform(#B4C1D0)
-        color_on: uniform(#0B6FD6)
+        color: uniform(look.track)
+        color_on: uniform(look.played)
         pixel: fn() {
             let size = self.rect_size
             let at = self.pos * size
@@ -45,8 +47,8 @@ script_mod! {
             }
         }
         draw_sign +: { color: #FFFFFF text_style.font_size: 12 }
-        draw_time +: { color: #5A6B7D text_style.font_size: 11 }
-        draw_speed +: { color: #0B5CB8 text_style.font_size: 12 }
+        draw_time +: { color: look.soft text_style.font_size: 11 }
+        draw_speed +: { color: look.link text_style.font_size: 12 }
     }
 }
 

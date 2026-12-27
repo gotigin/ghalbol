@@ -5,6 +5,8 @@ use crate::App;
 
 script_mod! {
     use mod.prelude.widgets.*
+
+    let look = mod.look
     use mod.widgets.*
 
     // `mod.state` is created in `App::script_mod` just before this script
@@ -23,40 +25,40 @@ script_mod! {
                 // A tap there closes it: a text field gives up the cursor by itself.
                 grab_key_focus: false
                 // Match Android launch chrome — avoid a long black GL clear before first paint.
-                pass +: {clear_color: #EEF2F8}
+                pass +: {clear_color: look.page}
                 // Drawn only by Makepad without a window system. Its real program takes an old
                 // tablet 11 seconds to compile, while the first screen waits.
                 draw_cursor +: {pixel: fn() {return vec4(0.0, 0.0, 0.0, 0.0)}}
                 // Makepad dark theme draws caption glyphs with color_label_inner (near-white)
-                // on a transparent caption bar. Our clear is #EEF2F8, so min/max/close vanish
-                // under Wayland custom chrome. Force light bar + dark glyphs.
+                // on a transparent caption bar. Our clear is light, so min/max/close vanish
+                // under Wayland custom chrome. Force our own bar and glyphs.
                 caption_bar +: {
-                    draw_bg.color: #EEF2F8
+                    draw_bg.color: look.page
                     caption_label +: {
-                        label +: {draw_text +: {color: #0B1220}}
+                        label +: {draw_text +: {color: look.ink}}
                     }
                     windows_buttons +: {
                         min +: {
                             draw_bg +: {
-                                color: #0B1220
-                                color_hover: #0B1220
-                                color_down: #0B1220
-                                bg_color_hover: #DCE4F0
-                                bg_color_down: #C5D0DE
+                                color: look.ink
+                                color_hover: look.ink
+                                color_down: look.ink
+                                bg_color_hover: look.hover
+                                bg_color_down: look.down
                             }
                         }
                         max +: {
                             draw_bg +: {
-                                color: #0B1220
-                                color_hover: #0B1220
-                                color_down: #0B1220
-                                bg_color_hover: #DCE4F0
-                                bg_color_down: #C5D0DE
+                                color: look.ink
+                                color_hover: look.ink
+                                color_down: look.ink
+                                bg_color_hover: look.hover
+                                bg_color_down: look.down
                             }
                         }
                         close +: {
                             draw_bg +: {
-                                color: #0B1220
+                                color: look.ink
                                 color_hover: #FFFFFF
                                 color_down: #FFFFFF
                                 bg_color_hover: #E81123
@@ -73,7 +75,7 @@ script_mod! {
                     flow: Overlay
                     keyboard_resize: true
                     identity_view := Panel{
-                        draw_bg.color: #EEF2F8
+                        draw_bg.color: look.page
                         width: Fill
                         height: Fill
                         flow: Down
@@ -107,7 +109,7 @@ script_mod! {
                                     Selectable{
                                         width: Fit
                                         text: "Ghal Bol"
-                                        draw_text.color: #0B1220
+                                        draw_text.color: look.ink
                                         draw_text.text_style.font_size: 30
                                     }
                                     // Fill width + label_align:Center — layout align alone leaves wrapped ink left.
@@ -116,7 +118,7 @@ script_mod! {
                                         height: Fit
                                         label_align: Center
                                         text: state.hint
-                                        draw_text.color: #5A6B7D
+                                        draw_text.color: look.soft
                                         draw_text.max_lines: 14
                                     }
                                     if state.status != ""
@@ -125,7 +127,7 @@ script_mod! {
                                             height: Fit
                                             label_align: Center
                                             text: state.status
-                                            draw_text.color: #7A8B9C
+                                            draw_text.color: look.faint
                                             draw_text.max_lines: 4
                                         }
                                     if state.algo_line != ""
@@ -133,7 +135,7 @@ script_mod! {
                                             width: Fit
                                             height: Fit
                                             text: state.algo_line
-                                            draw_text.color: #0183FB
+                                            draw_text.color: look.accent
                                         }
                                 }
                             }
@@ -169,7 +171,7 @@ script_mod! {
                                     height: Fit
                                     label_align: Center
                                     text: ""
-                                    draw_text.color: #5A6B7D
+                                    draw_text.color: look.soft
                                     draw_text.max_lines: 6
                                 }
                                 View{
@@ -211,28 +213,28 @@ script_mod! {
                                     padding: Inset{left: 10. right: 10. top: 0. bottom: 0.}
                                     text: "secp256k1  [on]"
                                     width: Fit
-                                    draw_bg.color: #D6E8FF
-                                    draw_bg.color_hover: #BFD9FF
-                                    draw_bg.color_down: #A8CBFF
-                                    draw_bg.color_focus: #D6E8FF
+                                    draw_bg.color: look.mine
+                                    draw_bg.color_hover: look.mine_hover
+                                    draw_bg.color_down: look.mine_down
+                                    draw_bg.color_focus: look.mine
                                     on_click: ||{
                                         mod.state.algo = "secp256k1"
                                         mod.state.algo_gen = mod.state.algo_gen + 1
                                         ui.algo_secp.set_text("secp256k1  [on]")
                                         ui.algo_ed.set_text("ed25519")
                                         ui.algo_p256.set_text("ecdsa-p256")
-                                        ui.algo_secp.draw_bg.color = #D6E8FF
-                                        ui.algo_secp.draw_bg.color_hover = #BFD9FF
-                                        ui.algo_secp.draw_bg.color_down = #A8CBFF
-                                        ui.algo_secp.draw_bg.color_focus = #D6E8FF
-                                        ui.algo_ed.draw_bg.color = #FFFFFF
-                                        ui.algo_ed.draw_bg.color_hover = #DCE4F0
-                                        ui.algo_ed.draw_bg.color_down = #C5D0DE
-                                        ui.algo_ed.draw_bg.color_focus = #FFFFFF
-                                        ui.algo_p256.draw_bg.color = #FFFFFF
-                                        ui.algo_p256.draw_bg.color_hover = #DCE4F0
-                                        ui.algo_p256.draw_bg.color_down = #C5D0DE
-                                        ui.algo_p256.draw_bg.color_focus = #FFFFFF
+                                        ui.algo_secp.draw_bg.color = look.mine
+                                        ui.algo_secp.draw_bg.color_hover = look.mine_hover
+                                        ui.algo_secp.draw_bg.color_down = look.mine_down
+                                        ui.algo_secp.draw_bg.color_focus = look.mine
+                                        ui.algo_ed.draw_bg.color = look.card
+                                        ui.algo_ed.draw_bg.color_hover = look.hover
+                                        ui.algo_ed.draw_bg.color_down = look.down
+                                        ui.algo_ed.draw_bg.color_focus = look.card
+                                        ui.algo_p256.draw_bg.color = look.card
+                                        ui.algo_p256.draw_bg.color_hover = look.hover
+                                        ui.algo_p256.draw_bg.color_down = look.down
+                                        ui.algo_p256.draw_bg.color_focus = look.card
                                         ui.identity_copy.render()
                                     }
                                 }
@@ -246,18 +248,18 @@ script_mod! {
                                         ui.algo_secp.set_text("secp256k1")
                                         ui.algo_ed.set_text("ed25519  [on]")
                                         ui.algo_p256.set_text("ecdsa-p256")
-                                        ui.algo_ed.draw_bg.color = #D6E8FF
-                                        ui.algo_ed.draw_bg.color_hover = #BFD9FF
-                                        ui.algo_ed.draw_bg.color_down = #A8CBFF
-                                        ui.algo_ed.draw_bg.color_focus = #D6E8FF
-                                        ui.algo_secp.draw_bg.color = #FFFFFF
-                                        ui.algo_secp.draw_bg.color_hover = #DCE4F0
-                                        ui.algo_secp.draw_bg.color_down = #C5D0DE
-                                        ui.algo_secp.draw_bg.color_focus = #FFFFFF
-                                        ui.algo_p256.draw_bg.color = #FFFFFF
-                                        ui.algo_p256.draw_bg.color_hover = #DCE4F0
-                                        ui.algo_p256.draw_bg.color_down = #C5D0DE
-                                        ui.algo_p256.draw_bg.color_focus = #FFFFFF
+                                        ui.algo_ed.draw_bg.color = look.mine
+                                        ui.algo_ed.draw_bg.color_hover = look.mine_hover
+                                        ui.algo_ed.draw_bg.color_down = look.mine_down
+                                        ui.algo_ed.draw_bg.color_focus = look.mine
+                                        ui.algo_secp.draw_bg.color = look.card
+                                        ui.algo_secp.draw_bg.color_hover = look.hover
+                                        ui.algo_secp.draw_bg.color_down = look.down
+                                        ui.algo_secp.draw_bg.color_focus = look.card
+                                        ui.algo_p256.draw_bg.color = look.card
+                                        ui.algo_p256.draw_bg.color_hover = look.hover
+                                        ui.algo_p256.draw_bg.color_down = look.down
+                                        ui.algo_p256.draw_bg.color_focus = look.card
                                         ui.identity_copy.render()
                                     }
                                 }
@@ -271,18 +273,18 @@ script_mod! {
                                         ui.algo_secp.set_text("secp256k1")
                                         ui.algo_ed.set_text("ed25519")
                                         ui.algo_p256.set_text("ecdsa-p256  [on]")
-                                        ui.algo_p256.draw_bg.color = #D6E8FF
-                                        ui.algo_p256.draw_bg.color_hover = #BFD9FF
-                                        ui.algo_p256.draw_bg.color_down = #A8CBFF
-                                        ui.algo_p256.draw_bg.color_focus = #D6E8FF
-                                        ui.algo_secp.draw_bg.color = #FFFFFF
-                                        ui.algo_secp.draw_bg.color_hover = #DCE4F0
-                                        ui.algo_secp.draw_bg.color_down = #C5D0DE
-                                        ui.algo_secp.draw_bg.color_focus = #FFFFFF
-                                        ui.algo_ed.draw_bg.color = #FFFFFF
-                                        ui.algo_ed.draw_bg.color_hover = #DCE4F0
-                                        ui.algo_ed.draw_bg.color_down = #C5D0DE
-                                        ui.algo_ed.draw_bg.color_focus = #FFFFFF
+                                        ui.algo_p256.draw_bg.color = look.mine
+                                        ui.algo_p256.draw_bg.color_hover = look.mine_hover
+                                        ui.algo_p256.draw_bg.color_down = look.mine_down
+                                        ui.algo_p256.draw_bg.color_focus = look.mine
+                                        ui.algo_secp.draw_bg.color = look.card
+                                        ui.algo_secp.draw_bg.color_hover = look.hover
+                                        ui.algo_secp.draw_bg.color_down = look.down
+                                        ui.algo_secp.draw_bg.color_focus = look.card
+                                        ui.algo_ed.draw_bg.color = look.card
+                                        ui.algo_ed.draw_bg.color_hover = look.hover
+                                        ui.algo_ed.draw_bg.color_down = look.down
+                                        ui.algo_ed.draw_bg.color_focus = look.card
                                         ui.identity_copy.render()
                                     }
                                 }
@@ -297,7 +299,7 @@ script_mod! {
                     }
                     hub_view := Panel{
                         visible: false
-                        draw_bg.color: #E4EAF3
+                        draw_bg.color: look.bar
                         flow: Down
                         padding: Inset{
                             top: (mod.widgets.SAFE_INSET_PAD_TOP)
@@ -311,7 +313,7 @@ script_mod! {
                             flow: Right
                         nav_rail := SolidView{
                             show_bg: true
-                            draw_bg.color: #EEF2F8
+                            draw_bg.color: look.page
                             width: 176
                             height: Fill
                             flow: Down
@@ -322,7 +324,7 @@ script_mod! {
                                 Label{
                                     text: "Ghal Bol"
                                     padding: 0
-                                    draw_text.color: #10236D
+                                    draw_text.color: look.brand_ink
                                     draw_text.text_style.font_size: 15
                                     width: Fill
                                     max_lines: 1
@@ -363,7 +365,7 @@ script_mod! {
                         }
                         rail_divider := SolidView{
                             show_bg: true
-                            draw_bg.color: #C5D0DE
+                            draw_bg.color: look.line
                             width: 1
                             height: Fill
                         }
@@ -373,7 +375,7 @@ script_mod! {
                             flow: Right
                             roster_col := SolidView{
                                 show_bg: true
-                                draw_bg.color: #FFFFFF
+                                draw_bg.color: look.card
                                 width: 400
                                 height: Fill
                                 flow: Down
@@ -384,7 +386,7 @@ script_mod! {
                                 // again nest HScroll beside the title on narrow chrome.
                                 roster_bar := SolidView{
                                     show_bg: true
-                                    draw_bg.color: #EEF2F8
+                                    draw_bg.color: look.page
                                     width: Fill
                                     height: Fit
                                     flow: Down
@@ -393,7 +395,7 @@ script_mod! {
                                         Label{
                                             text: "Ghal Bol"
                                             padding: 0
-                                            draw_text.color: #0B1220
+                                            draw_text.color: look.ink
                                             draw_text.text_style.font_size: 17
                                             width: Fill
                                             max_lines: 1
@@ -412,7 +414,7 @@ script_mod! {
                                 }
                                 SolidView{
                                     show_bg: true
-                                    draw_bg.color: #FFFFFF
+                                    draw_bg.color: look.card
                                     width: Fill
                                     height: Fit
                                     padding: Inset{left: 16. right: 16. top: 12. bottom: 12.}
@@ -450,7 +452,7 @@ script_mod! {
                                         height: Fit
                                         label_align: Center
                                         text: "No chats yet"
-                                        draw_text.color: #0B1220
+                                        draw_text.color: look.ink
                                         draw_text.text_style.font_size: 18
                                         draw_text.max_lines: 2
                                     }
@@ -459,7 +461,7 @@ script_mod! {
                                         height: Fit
                                         label_align: Center
                                         text: "Scan a QR or paste an invitation to start a 1:1 chat."
-                                        draw_text.color: #5A6B7D
+                                        draw_text.color: look.soft
                                         draw_text.text_style.font_size: 13
                                         draw_text.max_lines: 4
                                     }
@@ -522,8 +524,8 @@ script_mod! {
                                                 }
                                             else if row.pk == state.selected_pk
                                                 RosterRow{
-                                                    draw_bg.color: #D6E8FF
-                                                    avatar.draw_bg.color: #A8CBFF
+                                                    draw_bg.color: look.mine
+                                                    avatar.draw_bg.color: look.mine_down
                                                     avatar.initial.text: row.initial
                                                     body.title.text: row.title
                                                     body.status.text: row.status
@@ -537,16 +539,16 @@ script_mod! {
                                                 }
                                             else if row.unread != "0"
                                                 RosterRow{
-                                                    draw_bg.color: #E7F3FF
-                                                    avatar.draw_bg.color: #C5E1F7
-                                                    avatar.initial.draw_text.color: #0B5CAB
+                                                    draw_bg.color: look.fresh
+                                                    avatar.draw_bg.color: look.fresh_mark
+                                                    avatar.initial.draw_text.color: look.link
                                                     avatar.initial.text: row.initial
                                                     body.title.text: row.title
-                                                    body.title.draw_text.color: #0B5CAB
+                                                    body.title.draw_text.color: look.link
                                                     body.status.text: row.status
                                                     body.status.visible: row.status != ""
                                                     body.preview.text: row.preview
-                                                    body.preview.draw_text.color: #0B1220
+                                                    body.preview.draw_text.color: look.ink
                                                     side.muted.visible: row.muted == "1"
                                                     side.chip.visible: row.unknown == "1"
                                                     side.chip.label.text: state.t_unknown
@@ -573,7 +575,7 @@ script_mod! {
                             chat_divider := PaneDivider{ visible: false }
                             chat_col := SolidView{
                                 show_bg: true
-                                draw_bg.color: #ECE5DD
+                                draw_bg.color: look.chat
                                 width: Fill
                                 height: Fill
                                 flow: Down
@@ -581,7 +583,7 @@ script_mod! {
                                 // One row: back, name, buttons. A long name is shortened.
                                 chat_bar := SolidView{
                                     show_bg: true
-                                    draw_bg.color: #EEF2F8
+                                    draw_bg.color: look.page
                                     width: Fill
                                     height: Fit
                                     flow: Down
@@ -591,7 +593,7 @@ script_mod! {
                                         chat_title_label := Label{
                                             text: "" // `show_chat_title`
                                             padding: 0
-                                            draw_text.color: #0B1220
+                                            draw_text.color: look.ink
                                             draw_text.text_style.font_size: 17
                                             width: Fill
                                             max_lines: 1
@@ -618,7 +620,7 @@ script_mod! {
                                     trust_banner := SolidView{
                                         visible: false
                                         show_bg: true
-                                        draw_bg.color: #E8F4FD
+                                        draw_bg.color: look.told
                                         width: Fill
                                         height: Fit
                                         flow: Right
@@ -628,7 +630,7 @@ script_mod! {
                                         trust_text_lbl := Label{
                                             width: Fill
                                             text: "You have not added this person yet."
-                                            draw_text.color: #0B1220
+                                            draw_text.color: look.ink
                                             draw_text.text_style.font_size: 13
                                             max_lines: 2
                                             text_overflow: Ellipsis
@@ -636,18 +638,18 @@ script_mod! {
                                         trust_add_button := Quiet{
                                             text: "Add"
                                             padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
-                                            draw_text.color: #0183FB
-                                            draw_text.color_hover: #0183FB
-                                            draw_text.color_down: #0183FB
-                                            draw_text.color_focus: #0183FB
+                                            draw_text.color: look.accent
+                                            draw_text.color_hover: look.accent
+                                            draw_text.color_down: look.accent
+                                            draw_text.color_focus: look.accent
                                         }
                                         trust_block_button := Quiet{
                                             text: "Block"
                                             padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
-                                            draw_text.color: #C62828
-                                            draw_text.color_hover: #C62828
-                                            draw_text.color_down: #C62828
-                                            draw_text.color_focus: #C62828
+                                            draw_text.color: look.stop
+                                            draw_text.color_hover: look.stop
+                                            draw_text.color_down: look.stop
+                                            draw_text.color_focus: look.stop
                                         }
                                     }
                                     // The pinned message; a tap goes to it.
@@ -661,9 +663,9 @@ script_mod! {
                                         label_walk: Walk{width: Fill, height: Fit}
                                         grab_key_focus: false
                                         draw_bg.border_radius: 0.0
-                                        draw_bg.color: #F4F7FB
+                                        draw_bg.color: look.pinned
                                         draw_bg.border_size: 0.0
-                                        draw_text.color: #33475B
+                                        draw_text.color: look.soft_deep
                                         draw_text.max_lines: 1
                                         draw_text.text_overflow: Ellipsis
                                         draw_text.text_style.font_size: 13
@@ -679,7 +681,7 @@ script_mod! {
                                         scroll_bar_y.drag_scrolling: true
                                     }
                                     show_bg: true
-                                    draw_bg.color: #FFFFFF
+                                    draw_bg.color: look.card
                                     width: Fill
                                     height: Fit{max: FitBound.Rel{base: Base.Unused, factor: 1.0}}
                                     flow: Down
@@ -743,7 +745,7 @@ script_mod! {
                                                     max_lines: 4
                                                     text_overflow: Ellipsis
                                                     text: state.call_line
-                                                    draw_text.color: #7A8B9C
+                                                    draw_text.color: look.faint
                                                 }
                                             }
                                             // Two statements (see roster_list): `if … else
@@ -753,7 +755,7 @@ script_mod! {
                                                 Label{
                                                     width: Fill
                                                     text: state.transcript
-                                                    draw_text.color: #5A6B7D
+                                                    draw_text.color: look.soft
                                                 }
                                             }
                                             for i, line in state.lines {
@@ -773,7 +775,7 @@ script_mod! {
                                                         margin: 0
                                                         if line.action == "photo"
                                                             PhotoBubble{
-                                                                draw_bg.color: #D6E8FF
+                                                                draw_bg.color: look.mine
                                                                 photo.path: line.path
                                                                 align.x: line.words_from
                                                                 words.visible: line.words != ""
@@ -782,15 +784,15 @@ script_mod! {
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
                                                                 if line.read == "1"
-                                                                    meta.tick.draw_text.color: #34B7F1
+                                                                    meta.tick.draw_text.color: look.read
                                                                 else if line.read == "failed"
-                                                                    meta.tick.draw_text.color: #D84315
+                                                                    meta.tick.draw_text.color: look.failed
                                                                 else
-                                                                    meta.tick.draw_text.color: #7A8B9C
+                                                                    meta.tick.draw_text.color: look.faint
                                                             }
                                                         else if line.action == "voice"
                                                             VoiceBubble{
-                                                                draw_bg.color: #D6E8FF
+                                                                draw_bg.color: look.mine
                                                                 bar.path: line.path
                                                                 bar.message_id: line.voice_mid
                                                                 bar.duration_ms: line.voice_ms
@@ -798,11 +800,11 @@ script_mod! {
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
                                                                 if line.read == "1"
-                                                                    meta.tick.draw_text.color: #34B7F1
+                                                                    meta.tick.draw_text.color: look.read
                                                                 else if line.read == "failed"
-                                                                    meta.tick.draw_text.color: #D84315
+                                                                    meta.tick.draw_text.color: look.failed
                                                                 else
-                                                                    meta.tick.draw_text.color: #7A8B9C
+                                                                    meta.tick.draw_text.color: look.faint
                                                             }
                                                         else if line.action != ""
                                                             View{
@@ -813,11 +815,11 @@ script_mod! {
                                                                 spacing: 2
                                                                 Bubble{
                                                                     width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                                    draw_bg.color: #D6E8FF
-                                                                    draw_bg.color_hover: #BFD9FF
-                                                                    draw_bg.color_down: #A8CBFF
-                                                                    draw_bg.border_color: #D6E8FF
-                                                                    draw_text.color: #0B1220
+                                                                    draw_bg.color: look.mine
+                                                                    draw_bg.color_hover: look.mine_hover
+                                                                    draw_bg.color_down: look.mine_down
+                                                                    draw_bg.border_color: look.mine
+                                                                    draw_text.color: look.ink
                                                                     text: line.body
                                                                     on_click: ||{
                                                                         mod.state.play_path = line.path
@@ -836,32 +838,32 @@ script_mod! {
                                                                         flow: Right{wrap: true}
                                                                         max_lines: 4
                                                                         text: line.caption
-                                                                        draw_text.color: #7A8B9C
+                                                                        draw_text.color: look.faint
                                                                         draw_text.text_style.font_size: 11
                                                                     }
                                                                     if line.read == "1"
                                                                         Label{
                                                                             text: line.tick
-                                                                            draw_text.color: #34B7F1
+                                                                            draw_text.color: look.read
                                                                             draw_text.text_style.font_size: 12
                                                                         }
                                                                     else if line.read == "failed"
                                                                         Label{
                                                                             text: line.tick
-                                                                            draw_text.color: #D84315
+                                                                            draw_text.color: look.failed
                                                                             draw_text.text_style.font_size: 12
                                                                         }
                                                                     else
                                                                         Label{
                                                                             text: line.tick
-                                                                            draw_text.color: #7A8B9C
+                                                                            draw_text.color: look.faint
                                                                             draw_text.text_style.font_size: 12
                                                                         }
                                                                 }
                                                             }
                                                         else if line.read == "1"
                                                             TextBubble{
-                                                                draw_bg.color: #D6E8FF
+                                                                draw_bg.color: look.mine
                                                                 align.x: line.words_from
                                                                 main.align.x: line.words_from
                                                                 main.body.text: line.body
@@ -873,11 +875,11 @@ script_mod! {
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
-                                                                meta.tick.draw_text.color: #34B7F1
+                                                                meta.tick.draw_text.color: look.read
                                                             }
                                                         else if line.read == "failed"
                                                             TextBubble{
-                                                                draw_bg.color: #D6E8FF
+                                                                draw_bg.color: look.mine
                                                                 align.x: line.words_from
                                                                 main.align.x: line.words_from
                                                                 main.body.text: line.body
@@ -889,11 +891,11 @@ script_mod! {
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
-                                                                meta.tick.draw_text.color: #D84315
+                                                                meta.tick.draw_text.color: look.failed
                                                             }
                                                         else
                                                             TextBubble{
-                                                                draw_bg.color: #D6E8FF
+                                                                draw_bg.color: look.mine
                                                                 align.x: line.words_from
                                                                 main.align.x: line.words_from
                                                                 main.body.text: line.body
@@ -917,7 +919,7 @@ script_mod! {
                                                         margin: 0
                                                         if line.action == "photo"
                                                             PhotoBubble{
-                                                                draw_bg.color: #FFFFFF
+                                                                draw_bg.color: look.card
                                                                 photo.path: line.path
                                                                 align.x: line.words_from
                                                                 words.visible: line.words != ""
@@ -942,12 +944,12 @@ script_mod! {
                                                                     padding: Inset{left: 12. right: 0. top: 10. bottom: 8.}
                                                                     draw_bg.border_radius: 12.0
                                                                     draw_bg.border_size: 0.0
-                                                                    draw_bg.color: #FFFFFF
+                                                                    draw_bg.color: look.card
                                                                     Label{
                                                                         margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         text: line.body
-                                                                        draw_text.color: #0B1220
+                                                                        draw_text.color: look.ink
                                                                         draw_text.text_style.font_size: 14
                                                                         max_lines: 2
                                                                         text_overflow: Ellipsis
@@ -958,7 +960,7 @@ script_mod! {
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         flow: Right{wrap: true}
                                                                         text: line.words
-                                                                        draw_text.color: #0B1220
+                                                                        draw_text.color: look.ink
                                                                         draw_text.text_style.font_size: 15
                                                                         max_lines: 1000000
                                                                     }
@@ -967,7 +969,7 @@ script_mod! {
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         flow: Right{wrap: true}
                                                                         text: line.detail
-                                                                        draw_text.color: #7A8B9C
+                                                                        draw_text.color: look.faint
                                                                         draw_text.text_style.font_size: 12
                                                                         max_lines: 4
                                                                     }
@@ -990,7 +992,7 @@ script_mod! {
                                                                         }
                                                                         Label{
                                                                             text: line.caption
-                                                                            draw_text.color: #7A8B9C
+                                                                            draw_text.color: look.faint
                                                                             draw_text.text_style.font_size: 11
                                                                         }
                                                                     }
@@ -1013,12 +1015,12 @@ script_mod! {
                                                                     padding: Inset{left: 12. right: 0. top: 10. bottom: 8.}
                                                                     draw_bg.border_radius: 12.0
                                                                     draw_bg.border_size: 0.0
-                                                                    draw_bg.color: #FFFFFF
+                                                                    draw_bg.color: look.card
                                                                     Label{
                                                                         margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         text: line.body
-                                                                        draw_text.color: #0B1220
+                                                                        draw_text.color: look.ink
                                                                         draw_text.text_style.font_size: 14
                                                                         max_lines: 2
                                                                         text_overflow: Ellipsis
@@ -1029,7 +1031,7 @@ script_mod! {
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         flow: Right{wrap: true}
                                                                         text: line.words
-                                                                        draw_text.color: #0B1220
+                                                                        draw_text.color: look.ink
                                                                         draw_text.text_style.font_size: 15
                                                                         max_lines: 1000000
                                                                     }
@@ -1038,7 +1040,7 @@ script_mod! {
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         flow: Right{wrap: true}
                                                                         text: line.detail
-                                                                        draw_text.color: #7A8B9C
+                                                                        draw_text.color: look.faint
                                                                         draw_text.text_style.font_size: 12
                                                                         max_lines: 4
                                                                     }
@@ -1070,7 +1072,7 @@ script_mod! {
                                                                         }
                                                                         Label{
                                                                             text: line.caption
-                                                                            draw_text.color: #7A8B9C
+                                                                            draw_text.color: look.faint
                                                                             draw_text.text_style.font_size: 11
                                                                         }
                                                                     }
@@ -1078,7 +1080,7 @@ script_mod! {
                                                             }
                                                         else if line.action == "voice"
                                                             VoiceBubble{
-                                                                draw_bg.color: #FFFFFF
+                                                                draw_bg.color: look.card
                                                                 bar.path: line.path
                                                                 bar.message_id: line.voice_mid
                                                                 bar.duration_ms: line.voice_ms
@@ -1095,11 +1097,11 @@ script_mod! {
                                                                 spacing: 2
                                                                 Bubble{
                                                                     width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                                    draw_bg.color: #FFFFFF
-                                                                    draw_bg.color_hover: #E4EAF3
-                                                                    draw_bg.color_down: #DCE4F0
-                                                                    draw_bg.border_color: #FFFFFF
-                                                                    draw_text.color: #0B1220
+                                                                    draw_bg.color: look.card
+                                                                    draw_bg.color_hover: look.bar
+                                                                    draw_bg.color_down: look.hover
+                                                                    draw_bg.border_color: look.card
+                                                                    draw_text.color: look.ink
                                                                     text: line.body
                                                                     on_click: ||{
                                                                         mod.state.play_path = line.path
@@ -1109,7 +1111,7 @@ script_mod! {
                                                                 }
                                                                 Label{
                                                                     text: line.caption
-                                                                    draw_text.color: #7A8B9C
+                                                                    draw_text.color: look.faint
                                                                     draw_text.text_style.font_size: 11
                                                                 }
                                                             }
@@ -1151,7 +1153,7 @@ script_mod! {
                                             padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
                                             draw_bg.border_radius: 16.0
                                             draw_bg.border_size: 0.0
-                                            draw_bg.color: #2B3A4E
+                                            draw_bg.color: look.notice
                                             notice_lbl := Label{
                                                 padding: 0
                                                 // `paint_chat_notice` sets the most it can be: Base.Line would leave out the
@@ -1204,7 +1206,7 @@ script_mod! {
                                         scroll_bar_y.drag_scrolling: true
                                     }
                                     show_bg: true
-                                    draw_bg.color: #FFFFFF
+                                    draw_bg.color: look.card
                                     width: Fill
                                     height: Fit{max: FitBound.Rel{base: Base.Unused, factor: 0.8}}
                                     flow: Down
@@ -1214,7 +1216,7 @@ script_mod! {
                                         width: Fill
                                         padding: Inset{left: 20. right: 20. top: 2. bottom: 8.}
                                         text: ""
-                                        draw_text.color: #5A6B7D
+                                        draw_text.color: look.soft
                                         draw_text.text_style.font_size: 13
                                         max_lines: 1
                                         text_overflow: Ellipsis
@@ -1226,7 +1228,7 @@ script_mod! {
                                         flow: Right{wrap: true}
                                         padding: Inset{left: 20. right: 20. top: 0. bottom: 8.}
                                         text: ""
-                                        draw_text.color: #5A6B7D
+                                        draw_text.color: look.soft
                                         draw_text.text_style.font_size: 13
                                     }
                                     // Asked to remove an own message: what the other person will see.
@@ -1236,7 +1238,7 @@ script_mod! {
                                         flow: Right{wrap: true}
                                         padding: Inset{left: 20. right: 20. top: 0. bottom: 8.}
                                         text: ""
-                                        draw_text.color: #5A6B7D
+                                        draw_text.color: look.soft
                                         draw_text.text_style.font_size: 13
                                     }
                                     // Rendered apart from the panel: a render applies the declared
@@ -1259,7 +1261,7 @@ script_mod! {
                                                             width: 40
                                                             text: face.text
                                                             draw_text.text_style.font_size: 20
-                                                            draw_bg.color: #BFD9FF
+                                                            draw_bg.color: look.mine_hover
                                                             on_click: ||{
                                                                 mod.state.option = "react" + face.text
                                                                 mod.state.option_gen = mod.state.option_gen + 1
@@ -1314,7 +1316,7 @@ script_mod! {
                                 emoji_panel := SolidView{
                                     visible: false
                                     show_bg: true
-                                    draw_bg.color: #FFFFFF
+                                    draw_bg.color: look.card
                                     width: Fill
                                     height: Fit
                                     flow: Down
@@ -1330,7 +1332,7 @@ script_mod! {
                                 only_bar := SolidView{
                                     visible: false
                                     show_bg: true
-                                    draw_bg.color: #E4EAF3
+                                    draw_bg.color: look.bar
                                     width: Fill
                                     height: Fit
                                     padding: Inset{left: 16. right: 16. top: 14. bottom: 14.}
@@ -1338,7 +1340,7 @@ script_mod! {
                                         width: Fill
                                         flow: Right{wrap: true}
                                         text: ""
-                                        draw_text.color: #5A6B7D
+                                        draw_text.color: look.soft
                                         draw_text.text_style.font_size: 13
                                     }
                                 }
@@ -1346,7 +1348,7 @@ script_mod! {
                                 // gutters, field max ~4 lines then scrolls — not a growing slab.
                                 composer_bar := SolidView{
                                     show_bg: true
-                                    draw_bg.color: #E4EAF3
+                                    draw_bg.color: look.bar
                                     width: Fill
                                     height: Fit
                                     flow: Down
@@ -1363,7 +1365,7 @@ script_mod! {
                                         padding: Inset{left: 12. right: 2. top: 2. bottom: 4.}
                                         draw_bg.border_size: 0.0
                                         draw_bg.border_radius: 10.0
-                                        draw_bg.color: #E3F6EA
+                                        draw_bg.color: look.live
                                         View{
                                             width: Fill
                                             height: Fit
@@ -1381,7 +1383,7 @@ script_mod! {
                                                     max_lines: 3
                                                     text_overflow: Ellipsis
                                                     text: ""
-                                                    draw_text.color: #14663A
+                                                    draw_text.color: look.live_ink
                                                     draw_text.text_style.font_size: 12
                                                 }
                                                 live_line_low := Label{
@@ -1390,7 +1392,7 @@ script_mod! {
                                                     max_lines: 1
                                                     text_overflow: Ellipsis
                                                     text: ""
-                                                    draw_text.color: #14663A
+                                                    draw_text.color: look.live_ink
                                                     draw_text.text_style.font_size: 12
                                                 }
                                                 live_words := Label{
@@ -1399,7 +1401,7 @@ script_mod! {
                                                     flow: Right{wrap: true}
                                                     max_lines: 6
                                                     text: ""
-                                                    draw_text.color: #0B1220
+                                                    draw_text.color: look.ink
                                                     draw_text.text_style.font_size: 14
                                                 }
                                                 // One line, which `show_last_words` moves to its end.
@@ -1413,7 +1415,7 @@ script_mod! {
                                                         padding: theme.mspace_v_1
                                                         flow: Right
                                                         text: ""
-                                                        draw_text.color: #0B1220
+                                                        draw_text.color: look.ink
                                                         draw_text.text_style.font_size: 14
                                                     }
                                                 }
@@ -1470,7 +1472,7 @@ script_mod! {
                                         padding: Inset{left: 12. right: 2. top: 4. bottom: 4.}
                                         draw_bg.border_size: 0.0
                                         draw_bg.border_radius: 10.0
-                                        draw_bg.color: #FFFFFF
+                                        draw_bg.color: look.card
                                         View{
                                             width: Fill
                                             height: Fit
@@ -1479,7 +1481,7 @@ script_mod! {
                                             reply_who := Label{
                                                 width: Fill
                                                 text: ""
-                                                draw_text.color: #0B6FD6
+                                                draw_text.color: look.link
                                                 draw_text.text_style.font_size: 12
                                                 max_lines: 1
                                                 text_overflow: Ellipsis
@@ -1487,7 +1489,7 @@ script_mod! {
                                             reply_words := Label{
                                                 width: Fill
                                                 text: ""
-                                                draw_text.color: #5A6B7D
+                                                draw_text.color: look.soft
                                                 draw_text.text_style.font_size: 13
                                                 max_lines: 1
                                                 text_overflow: Ellipsis
@@ -1516,7 +1518,7 @@ script_mod! {
                                             height: 40
                                             text: "\u{f09c}"
                                             draw_text.text_style.font_size: 16
-                                            draw_text.color: #0160BC
+                                            draw_text.color: look.link
                                         }
                                         record_discard_button := IconBtn{
                                             visible: false
@@ -1524,10 +1526,10 @@ script_mod! {
                                             height: 40
                                             text: "\u{f1f8}"
                                             draw_text.text_style.font_size: 16
-                                            draw_text.color: #D32F2F
-                                            draw_text.color_hover: #D32F2F
-                                            draw_text.color_down: #B71C1C
-                                            draw_text.color_focus: #D32F2F
+                                            draw_text.color: look.stop
+                                            draw_text.color_hover: look.stop
+                                            draw_text.color_down: look.stop
+                                            draw_text.color_focus: look.stop
                                         }
                                         record_play_button := IconBtn{
                                             visible: false
@@ -1535,10 +1537,10 @@ script_mod! {
                                             height: 40
                                             text: "\u{f04b}"
                                             draw_text.text_style.font_size: 16
-                                            draw_text.color: #0160BC
-                                            draw_text.color_hover: #0160BC
-                                            draw_text.color_down: #0B1220
-                                            draw_text.color_focus: #0160BC
+                                            draw_text.color: look.link
+                                            draw_text.color_hover: look.link
+                                            draw_text.color_down: look.ink
+                                            draw_text.color_focus: look.link
                                         }
                                         RoundedView{
                                             width: Fill
@@ -1549,8 +1551,8 @@ script_mod! {
                                             align: Align{y: 0.5}
                                             draw_bg.border_radius: 20.0
                                             draw_bg.border_size: 1.0
-                                            draw_bg.border_color: #C5D0DE
-                                            draw_bg.color: #FFFFFF
+                                            draw_bg.border_color: look.line
+                                            draw_bg.color: look.card
                                             record_dot := RoundedView{
                                                 width: 8
                                                 height: 8
@@ -1560,7 +1562,7 @@ script_mod! {
                                             }
                                             record_timer_label := Label{
                                                 text: "0:00"
-                                                draw_text.color: #0B1220
+                                                draw_text.color: look.ink
                                                 draw_text.text_style.font_size: 14
                                             }
                                         }
@@ -1570,10 +1572,10 @@ script_mod! {
                                             height: 40
                                             text: "\u{f04d}"
                                             draw_text.text_style.font_size: 16
-                                            draw_text.color: #0B1220
-                                            draw_text.color_hover: #0B1220
-                                            draw_text.color_down: #0160BC
-                                            draw_text.color_focus: #0B1220
+                                            draw_text.color: look.ink
+                                            draw_text.color_hover: look.ink
+                                            draw_text.color_down: look.link
+                                            draw_text.color_focus: look.ink
                                         }
                                         record_send_button := IconGo{
                                             width: 40
@@ -1634,7 +1636,7 @@ script_mod! {
                         }
                         contacts_pane := Panel{
                             visible: false
-                            draw_bg.color: #FFFFFF
+                            draw_bg.color: look.card
                             width: Fill
                             height: Fill
                             flow: Down
@@ -1650,7 +1652,7 @@ script_mod! {
                                 padding: 32
                                 contacts_title_lbl := Selectable{
                                     text: "Contacts"
-                                    draw_text.color: #0B1220
+                                    draw_text.color: look.ink
                                     draw_text.text_style.font_size: 24
                                 }
                                 contacts_button := HubDestBtn{ text: "Contacts" }
@@ -1661,7 +1663,7 @@ script_mod! {
                         }
                         invite_pane := Panel{
                             visible: false
-                            draw_bg.color: #FFFFFF
+                            draw_bg.color: look.card
                             width: Fill
                             height: Fill
                             flow: Down
@@ -1676,7 +1678,7 @@ script_mod! {
                                 padding: 32
                                 invite_title_lbl := Selectable{
                                     text: "Invite"
-                                    draw_text.color: #0B1220
+                                    draw_text.color: look.ink
                                     draw_text.text_style.font_size: 24
                                 }
                                 invite_button_id := StackPrimaryBtn{ text: "Show QR invitation" }
@@ -1687,11 +1689,11 @@ script_mod! {
                                     width: Fill
                                     visible: false
                                     text: ""
-                                    draw_text.color: #5A6B7D
+                                    draw_text.color: look.soft
                                 }
                                 join_title_lbl := Selectable{
                                     text: "Join someone"
-                                    draw_text.color: #0B1220
+                                    draw_text.color: look.ink
                                     draw_text.text_style.font_size: 18
                                 }
                                 join_nav_button := HubDestBtn{ text: "Paste invitation link" }
@@ -1702,7 +1704,7 @@ script_mod! {
                         }
                         settings_pane := Panel{
                             visible: false
-                            draw_bg.color: #FFFFFF
+                            draw_bg.color: look.card
                             width: Fill
                             height: Fill
                             flow: Down
@@ -1717,18 +1719,18 @@ script_mod! {
                                 padding: 32
                                 settings_title_lbl := Selectable{
                                     text: "Settings"
-                                    draw_text.color: #0B1220
+                                    draw_text.color: look.ink
                                     draw_text.text_style.font_size: 24
                                 }
                                 display_name_title_lbl := Selectable{
                                     text: "Display name on invitations"
-                                    draw_text.color: #0B1220
+                                    draw_text.color: look.ink
                                     draw_text.text_style.font_size: 16
                                 }
                                 display_name_help_lbl := Selectable{
                                     width: Fill
                                     text: "Optional name guests see when they scan your QR. Saved on this device."
-                                    draw_text.color: #7A8B9C
+                                    draw_text.color: look.faint
                                 }
                                 display_name_input := Field{
                                     empty_text: "Your name (optional)"
@@ -1739,7 +1741,7 @@ script_mod! {
                                     width: Fill
                                     visible: false
                                     text: ""
-                                    draw_text.color: #5A6B7D
+                                    draw_text.color: look.soft
                                 }
                                 hide_address_switch := Switch{ text: "Hide my address" }
                                 hide_address_warning_lbl := WarningText{
@@ -1748,7 +1750,7 @@ script_mod! {
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
                                 key_title_lbl := Selectable{
                                     text: "Private key"
-                                    draw_text.color: #0B1220
+                                    draw_text.color: look.ink
                                     draw_text.text_style.font_size: 16
                                 }
                                 ActionStack{
@@ -1761,7 +1763,7 @@ script_mod! {
                                 secret_help_lbl := Selectable{
                                     width: Fill
                                     text: "App password is required to view the secret. Keep backups with your password."
-                                    draw_text.color: #7A8B9C
+                                    draw_text.color: look.faint
                                 }
                                 language_button := HubDestBtn{ text: "Language — display language for this app" }
                                 delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
@@ -1776,7 +1778,7 @@ script_mod! {
                                 licences_button := HubDestBtn{ text: "" }
                                 version_lbl := Selectable{
                                     text: ""
-                                    draw_text.color: #7A8B9C
+                                    draw_text.color: look.faint
                                 }
                                 logout_button := Stop{ text: "Log out" width: Fit }
                             }
@@ -1786,7 +1788,7 @@ script_mod! {
                         bottom_nav := SolidView{
                             visible: false
                             show_bg: true
-                            draw_bg.color: #E4EAF3
+                            draw_bg.color: look.bar
                             width: Fill
                             height: Fit
                             flow: Right
@@ -1825,7 +1827,7 @@ script_mod! {
                     }
                     sheet_view := Panel{
                         visible: false
-                        draw_bg.color: #EEF2F8
+                        draw_bg.color: look.page
                         width: Fill
                         height: Fill
                         flow: Down
@@ -1856,7 +1858,7 @@ script_mod! {
                                 visible: false
                                 width: Fill
                                 text: ""
-                                draw_text.color: #0B1220
+                                draw_text.color: look.ink
                                 draw_text.max_lines: 1
                                 draw_text.text_overflow: Ellipsis
                                 draw_text.text_style.font_family: WorldFonts
@@ -1883,14 +1885,14 @@ script_mod! {
                                         sheet_title := Selectable{
                                             width: Fill
                                             text: state.sheet_title
-                                            draw_text.color: #0B1220
+                                            draw_text.color: look.ink
                                             draw_text.text_style.font_size: 22
                                         }
                                     if state.people_action != "choose" || state.sheet_body != ""
                                         sheet_body := Selectable{
                                             width: Fill
                                             text: state.sheet_body
-                                            draw_text.color: #5A6B7D
+                                            draw_text.color: look.soft
                                         }
                                     // One button a person: the name opens the chat; with an
                                     // action the name stands beside the button for it.
@@ -1900,8 +1902,8 @@ script_mod! {
                                                 sign: row.sign
                                                 margin: 0
                                                 draw_text.max_lines: 1
-                                                draw_bg.color: if row.on { #D6E8FF } else { #FFFFFF }
-                                                draw_bg.color_hover: if row.on { #BFD9FF } else { #DCE4F0 }
+                                                draw_bg.color: if row.on { look.mine } else { look.card }
+                                                draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
                                                 text: row.name
                                                 on_click: ||{
                                                     mod.state.person = row.pk
@@ -1931,7 +1933,7 @@ script_mod! {
                                                     text: row.name
                                                     max_lines: 2
                                                     text_overflow: Ellipsis
-                                                    draw_text.color: #0B1220
+                                                    draw_text.color: look.ink
                                                     draw_text.text_style.font_size: 14
                                                 }
                                                 Quiet{
@@ -1950,7 +1952,7 @@ script_mod! {
                                                     width: Fill
                                                     margin: Inset{left: 4. right: 4. top: 12. bottom: 4.}
                                                     text: row.name
-                                                    draw_text.color: #7A8B9C
+                                                    draw_text.color: look.faint
                                                     draw_text.text_style.font_size: 12
                                                 }
                                             else
@@ -2002,7 +2004,7 @@ script_mod! {
                                         file_title_lbl := Selectable{ text: "" }
                                         file_state_lbl := Selectable{
                                             text: ""
-                                            draw_text.color: #3B4A5E
+                                            draw_text.color: look.soft_deep
                                         }
                                     }
                                     file_facts := View{
@@ -2026,7 +2028,7 @@ script_mod! {
                                 }
                                 copies_note_lbl := Selectable{
                                     text: ""
-                                    draw_text.color: #3B4A5E
+                                    draw_text.color: look.soft_deep
                                 }
                                 copies_explain_button := StackSecondaryBtn{ text: "" }
                             }

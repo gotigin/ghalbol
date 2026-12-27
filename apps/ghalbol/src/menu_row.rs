@@ -20,35 +20,31 @@ pub(crate) const NOT_CHOSEN: &str = "\u{f111}";
 pub(crate) const CHOSEN: &str = "\u{f058}";
 
 /// The colour of a sign says what kind of thing the row does, and the same sign has the same colour in
-/// every menu. All of them stand out from the white row by at least 3:1.
+/// every menu. The colours are in [`look`](crate::look).
 fn sign_color(sign: &str) -> Vec4 {
-    let rgb = match sign {
+    let role = match sign {
         // Green, to reach somebody or go on: voice, video, add contact, resume.
-        "\u{f095}" | "\u{f03d}" | "\u{f234}" | "\u{f04b}" => 0x0A8F5B,
+        "\u{f095}" | "\u{f03d}" | "\u{f234}" | "\u{f04b}" => "sign_reach",
         // Blue, to pass on or answer: share, join, reply, forward; and what is chosen.
-        "\u{f1e0}" | "\u{f0c1}" | "\u{f3e5}" | "\u{f064}" | CHOSEN => 0x0176E0,
+        "\u{f1e0}" | "\u{f0c1}" | "\u{f3e5}" | "\u{f064}" | CHOSEN => "sign_pass",
         // Purple, what is special about a chat: live, only this chat, pin.
-        "\u{f519}" | "\u{f075}" | "\u{f08d}" => 0x7B4DD6,
+        "\u{f519}" | "\u{f075}" | "\u{f08d}" => "sign_special",
         // Amber, to change or hold: rename and edit, pause, mute and for how long.
-        "\u{f304}" | "\u{f04c}" | "\u{f1f6}" | "\u{f017}" | "\u{f133}" => 0xC27200,
+        "\u{f304}" | "\u{f04c}" | "\u{f1f6}" | "\u{f017}" | "\u{f133}" => "sign_change",
         // Teal, to get what is there: old messages, copy.
-        "\u{f1da}" | "\u{f0c5}" => 0x0B8494,
+        "\u{f1da}" | "\u{f0c5}" => "sign_get",
         // Orange, a warning: report.
-        "\u{f024}" => 0xD9540A,
+        "\u{f024}" => "sign_warn",
         // Red, to stop or take away: block, remove contact, delete, cancel.
-        "\u{f05e}" | "\u{f235}" | "\u{f1f8}" | "\u{f00d}" => 0xC62828,
+        "\u{f05e}" | "\u{f235}" | "\u{f1f8}" | "\u{f00d}" => "stop",
         // Navy, the app itself: lock.
-        "\u{f023}" => 0x10236D,
+        "\u{f023}" => "brand_ink",
         // Pale, an empty circle: the words say it all, and the row turns blue when it is chosen.
-        NOT_CHOSEN => 0xCBD5E1,
-        _ => PLAIN,
+        NOT_CHOSEN => "line_hover",
+        _ => "soft",
     };
-    let part = |shift: u32| ((rgb >> shift) & 0xFF) as f32 / 255.0;
-    vec4(part(16), part(8), part(0), 1.0)
+    crate::look::color(role)
 }
-
-/// Grey, for a sign without a colour of its own.
-const PLAIN: u32 = 0x5A6B7D;
 
 /// A [`Button`] with a Font Awesome sign where its words begin: on the left, and on the right in a
 /// language that is written from the right.

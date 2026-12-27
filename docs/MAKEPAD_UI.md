@@ -104,23 +104,26 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 
 ## Palette (from `docs/assets/app_icon.png`)
 
-Cool communication shell — **not** WhatsApp teal. Sampled from the interlocking bubble mark:
+Cool communication shell — **not** WhatsApp teal. Sampled from the interlocking bubble mark.
 
-| Token | Hex | Use |
-|-------|-----|-----|
-| Surface / clear | `#EEF2F8` | Window clear, bars, rail |
-| Hub wash | `#E4EAF3` | Hub background |
-| Panel | `#FFFFFF` | Cards / panes |
-| Ink | `#0B1220` | Body text (always dark on light faces) |
-| Muted | `#5A6B7D` / `#7A8B9C` | Secondary copy |
-| Border | `#C5D0DE` | Quiet outlines |
-| Primary | `#0183FB` | Submit / `Go` / selection band |
-| Primary hover/down | `#0170D8` / `#015CB5` | |
-| Chrome navy | `#10236D` | Active peer faces, brand wordmark |
-| Soft online | `#01C98A` | Sparingly (presence), not CTAs |
-| Danger | `#C62828` | `Stop` |
+**Light and dark:** the app follows the device, on Android, Linux and Windows, also while it runs; there is no switch of its own. All colours that differ are in one table, `COLORS` in `apps/ghalbol/src/look.rs`: name, light, dark. The screens write `look.` and the name (`look.ink`, `look.card`), Rust asks `look::color("ink")`. Name a colour by what it is for, never write a hex value for something that has a role, and add both columns for a new one; its tests check that words can be read in both looks. The device's wish comes from `host::dark_look()` (`device_look.rs`: Android's `uiMode`, the desktop portal's `color-scheme`, `AppsUseLightTheme` on Windows). On a change `look::follow_device` calls `request_style_reload`: the screens are read again and typed text, open pages and menus stay. What is coloured from Rust (`apply_algo_chip_style`) must be painted again in the `Event::LiveEdit` branch of `on_event`. `GHALBOL_LOOK=dark` or `light` tries a look on any desktop.
 
-**Contrast law:** light faces → dark ink in every animator state; chrome/primary → white ink always. Never flip ink lightness mid-hover.
+| Name | Light | Dark | Use |
+|------|-------|------|-----|
+| `page` | `#EEF2F8` | `#0F1723` | Window clear, bars, rail |
+| `bar` | `#E4EAF3` | `#141E2C` | Hub background, composer, bottom tabs |
+| `chat` | `#ECE5DD` | `#0A1019` | Behind the messages |
+| `card` | `#FFFFFF` | `#1C2738` | Cards, panes, buttons, fields, received messages |
+| `mine` | `#D6E8FF` | `#1D4068` | Own messages, what is chosen |
+| `ink` | `#0B1220` | `#E9EEF5` | Body text |
+| `soft` / `faint` | `#5A6B7D` / `#7A8B9C` | `#AAB8C8` / `#8D9DB0` | Secondary copy |
+| `line` | `#C5D0DE` | `#36475F` | Quiet outlines |
+| `brand` | `#10236D` | `#3459C4` | The open tab, under white words |
+| `stop` | `#C62828` | `#FF8F87` | `Stop`, warnings |
+
+The same in both looks, written where they are used: primary `#0183FB` (hover `#0170D8`, down `#015CB5`) under white words, the call page, an open photo, and the white frame of a QR code, which cameras need.
+
+**Contrast law:** `card`, `page`, `chat` and `mine` carry `ink` in every animator state; primary and `brand` carry white always. Never flip ink lightness mid-hover.
 
 ## Layout tokens
 
@@ -221,9 +224,9 @@ cargo run -p ghalbol_app
 ./scripts/build_android_app.sh             # debug (unoptimized codegen — not a size excuse)
 ```
 
-**Android navigation:** tab / screen switches must redraw **only the active root** and skip no-op `apply_shell_layout` work. Multi-second stalls from redrawing every pane (or blaming APK size) are bugs. Prefer `--release` for device builds; keep `pass.clear_color` / theme window background at `#F7F7F7` so GL init does not flash black.
+**Android navigation:** tab / screen switches must redraw **only the active root** and skip no-op `apply_shell_layout` work. Multi-second stalls from redrawing every pane (or blaming APK size) are bugs. Prefer `--release` for device builds; keep `pass.clear_color` at `look.page` and the theme's window background at `@color/start_background` (`values/colors.xml`, and `values-night` for a dark phone) so GL init does not flash.
 
-**Desktop caption chrome:** Makepad’s default dark theme paints min/max/close with `color_label_inner` (near-white) on a transparent `color_app_caption_bar`. With a light `#F7F7F7` clear that makes the glyphs invisible under Wayland custom chrome. `main_window` overrides the caption bar to `#F7F7F7` and the DesktopButton glyphs to `#111B21` (close keeps the red hover).
+**Desktop caption chrome:** Makepad’s default dark theme paints min/max/close with `color_label_inner` (near-white) on a transparent `color_app_caption_bar`. On the light look that makes the glyphs invisible under Wayland custom chrome. `main_window` sets the caption bar to `look.page` and the DesktopButton glyphs to `look.ink` (close keeps the red hover).
 
 Linux login start is installed on launch (`~/.config/autostart`). An incoming call plays a short tone. Android uses the same crate via cargo-makepad; see [PRODUCTION_RELEASE.md](PRODUCTION_RELEASE.md).
 

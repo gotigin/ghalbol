@@ -110,7 +110,7 @@ pub(crate) fn stop() {
 const ASKING: Duration = Duration::from_secs(crate::delivery_runtime::PULSE_WAIT.as_secs() + 3);
 
 /// After a stop: long enough awake to ask, and the asking.
-fn look_at_connections() {
+pub(crate) fn look_at_connections() {
     keep_awake(ASKING);
     crate::connect::ask_for_calls_again();
     doubt_connections();

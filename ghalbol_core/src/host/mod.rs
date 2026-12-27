@@ -19,6 +19,7 @@ mod tests;
 pub use account_copy::*;
 pub use crate::background::{Background, background, open_background_settings, take_background_notice};
 pub use calls::*;
+pub use crate::device_look::dark_look;
 pub use contacts::*;
 pub use forward::*;
 pub use identity::*;

@@ -23,6 +23,8 @@ const ROOM_MIN: f64 = 320.0;
 script_mod! {
     use mod.prelude.widgets.*
 
+    let look = mod.look
+
     mod.widgets.PaneDividerBase = #(PaneDivider::register_widget(vm))
 
     mod.widgets.PaneDivider = set_type_default() do mod.widgets.PaneDividerBase{
@@ -30,8 +32,8 @@ script_mod! {
         height: Fill
         draw_bg +: {
             lit: instance(0.0)
-            color: uniform(#DCE4EE)
-            grip: uniform(#8595A8)
+            color: uniform(look.divider)
+            grip: uniform(look.grip)
             grip_lit: uniform(#0183FB)
             pixel: fn() {
                 let sdf = Sdf2d.viewport(self.pos * self.rect_size)
