@@ -77,10 +77,11 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 - The line says **Video call** while either camera is on and **Voice call** when both are off, so both devices say the same. The screen follows the same rule: with both cameras off it is the plain voice screen. In the chat, a call in which a camera was ever on is listed as a video call.
 - When nothing arrives from the other side the line says **Connecting** and the buttons stay in sight.
 - A side whose camera is off, or that has sent no picture yet, shows its avatar. Never draw the empty planes: zeroes in YUV are green.
-- A voice call shows the avatar, and its buttons never hide. **Camera** turns it into a video call.
+- A voice call shows the avatar, and its buttons never hide. The camera button there says **Video call** and turns it into one; once either camera is on it says **Camera on** or **Camera off** for the own camera (`camera_face`).
 - End call ignores presses for 0.8 s after Accept, so a double tap on Accept cannot hang up.
 - QR scanning is refused during a video call (one camera), and voice notes during any call (one microphone).
-- Test: `scripts/dev-two-window-proof.sh --call video <dir>`.
+- Test: `scripts/dev-two-window-proof.sh --call video <dir>`, and `--call switch` for the camera button: from voice to video, off and on, from both sides.
+- Every `name :=` in `splash_ui.rs` is unique: `ids!(name)` finds only the first widget of that name, and a second one would get no words and no taps. A test in `app_shell.rs` checks it.
 
 ## Incoming calls on Android
 

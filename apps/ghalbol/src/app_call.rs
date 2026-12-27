@@ -92,6 +92,16 @@ fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> Stri
     }
 }
 
+/// Sign and word of the camera button. In a voice call it says what a tap does, because there is
+/// no camera yet that could be on or off.
+fn camera_face(view: &CallView) -> (&'static str, &'static str) {
+    match (view.video, view.camera_on) {
+        (false, _) => ("\u{f03d}", "video_call"),
+        (true, true) => ("\u{f03d}", "camera_on"),
+        (true, false) => ("\u{f4e2}", "camera_off"),
+    }
+}
+
 /// The buttons may slide away only when there is a live picture to look at.
 fn buttons_may_hide(view: &CallView) -> bool {
     view.phase == CallPhase::Connected && view.video && !view.quiet
@@ -308,7 +318,7 @@ impl App {
             (ids!(accept_call_button), incoming),
             (ids!(call_not_heard_button), !incoming && self.call.mic_refused),
             (ids!(mute_button), !incoming),
-            (ids!(camera_button), !incoming),
+            (ids!(call_camera_button), !incoming),
             (ids!(speaker_button), !incoming),
         ] {
             let widget = self.ui.widget(cx, id);
@@ -329,14 +339,13 @@ impl App {
         if button.text() != sign {
             button.set_text(cx, sign);
         }
-        let camera_on = view.video && view.camera_on;
         let refused = self.call.mic_refused;
         if refused {
             self.ui.button(cx, ids!(call_not_heard_button)).set_text(cx, &i18n::tr("call_not_heard"));
         }
         let buttons = [
             (ids!(mute_button), if self.mic_muted || refused { ("\u{f131}", "unmute") } else { ("\u{f130}", "mute") }, self.mic_muted || refused),
-            (ids!(camera_button), if camera_on { ("\u{f03d}", "camera_on") } else { ("\u{f4e2}", "camera_off") }, view.video && !camera_on),
+            (ids!(call_camera_button), camera_face(&view), view.video && !view.camera_on),
             (ids!(speaker_button), if self.speaker_on { ("\u{f028}", "speaker") } else { ("\u{f6a9}", "speaker_off") }, !self.speaker_on),
             (ids!(end_call_button), ("\u{f3dd}", if incoming { "decline" } else { "end_call" }), false),
             (ids!(accept_call_button), (if view.video { "\u{f03d}" } else { "\u{f095}" }, "accept"), false),
@@ -537,7 +546,7 @@ impl App {
             let done = host::set_speaker(on).map(|()| self.speaker_on = on);
             self.after_call_button(cx, done);
         }
-        if self.ui.call_button(cx, ids!(camera_button)).clicked(actions) {
+        if self.ui.call_button(cx, ids!(call_camera_button)).clicked(actions) {
             let view = &self.call.view;
             let call_id = view.call_id.clone();
             if view.video && view.camera_on {
@@ -682,6 +691,16 @@ mod tests {
         assert!(line.trim_start_matches('\u{f023}').trim_start().starts_with(&direct), "{line}");
         let view = CallView { direct: false, ..view };
         assert!(!call_state_text(&view, None, 5).contains(&direct));
+    }
+
+    #[test]
+    fn a_voice_call_offers_video() {
+        let mut view = CallView { phase: CallPhase::Connected, ..CallView::default() };
+        assert_eq!(camera_face(&view).1, "video_call");
+        view.video = true;
+        assert_eq!(camera_face(&view).1, "camera_off");
+        view.camera_on = true;
+        assert_eq!(camera_face(&view).1, "camera_on");
     }
 
     #[test]
