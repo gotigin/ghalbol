@@ -498,3 +498,6 @@ mute_always	Alltid
 # ——— Photos and passing on ———
 forward	Videresend
 forwarded	Videresendt
+send_to	Send til…
+go_on	Neste
+text_sent	Sendt

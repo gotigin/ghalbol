@@ -476,3 +476,6 @@ mute_always	Винаги
 # ——— Photos and passing on ———
 forward	Препрати
 forwarded	Препратено
+send_to	Изпрати до…
+go_on	Напред
+text_sent	Изпратено

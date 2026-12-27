@@ -476,3 +476,6 @@ mute_always	Заўсёды
 # ——— Photos and passing on ———
 forward	Пераслаць
 forwarded	Пераслана
+send_to	Адправіць каму…
+go_on	Далей
+text_sent	Адпраўлена

@@ -498,3 +498,6 @@ mute_always	सदिखन
 # ——— Photos and passing on ———
 forward	आगाँ पठाउ
 forwarded	आगाँ पठाओल गेल
+send_to	किनका पठाउ…
+go_on	आगाँ
+text_sent	पठाओल गेल

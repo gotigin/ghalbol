@@ -498,3 +498,6 @@ mute_always	Միշտ
 # ——— Photos and passing on ———
 forward	Փոխանցել
 forwarded	Փոխանցված է
+send_to	Ուղարկել…
+go_on	Հաջորդը
+text_sent	Ուղարկվեց

@@ -498,3 +498,6 @@ mute_always	އަބަދުވެސް
 # ——— Photos and passing on ———
 forward	ފޯވަޑްކުރޭ
 forwarded	ފޯވަޑްކޮށްފި
+send_to	ފޮނުވާނީ ކާކަށް…
+go_on	ކުރިއަށް
+text_sent	ފޮނުވިއްޖެ

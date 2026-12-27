@@ -28,7 +28,10 @@ impl Item {
 /// Never empty while it is on screen, except when the first file is still being kept.
 #[derive(Default)]
 pub(crate) struct FilesToSend {
-    peer: String,
+    /// One person, or several for files that another app shared.
+    to: Vec<String>,
+    /// Text that was shared with the files: the caption of the first one.
+    words: String,
     items: Vec<Item>,
     at: usize,
     /// Android: picked files that are not kept yet.
@@ -44,9 +47,12 @@ impl FilesToSend {
     }
 
     /// False when it is there already.
-    fn add(&mut self, item: Item) -> bool {
+    fn add(&mut self, mut item: Item) -> bool {
         let new = self.items.iter().all(|i| i.path != item.path);
         if new {
+            if !self.words.is_empty() {
+                item.caption = std::mem::take(&mut self.words);
+            }
             self.items.push(item);
         }
         new
@@ -106,13 +112,22 @@ impl App {
         #[cfg(not(target_os = "android"))]
         if let Some(paths) = rfd::FileDialog::new().pick_files() {
             let paths = paths.iter().map(|p| p.display().to_string()).collect();
-            self.add_files_to_send(cx, peer, paths);
+            self.open_files_to_send(cx, vec![peer.to_string()]);
+            self.add_files_to_send(cx, paths);
         }
     }
 
+    /// Files that another app shared, with the text beside them, before they go to `to`.
+    pub(crate) fn look_at_shared_files(&mut self, cx: &mut Cx, to: Vec<String>, files: Vec<String>, words: &str) {
+        self.open_files_to_send(cx, to);
+        if let Some(page) = &mut self.files_to_send {
+            page.words = caption_that_fits(words).to_string();
+        }
+        self.add_files_to_send(cx, files);
+    }
+
     #[cfg(not(target_os = "android"))]
-    fn add_files_to_send(&mut self, cx: &mut Cx, peer: &str, paths: Vec<String>) {
-        self.open_files_to_send(cx, peer);
+    fn add_files_to_send(&mut self, cx: &mut Cx, paths: Vec<String>) {
         let Some(files) = &mut self.files_to_send else {
             return;
         };
@@ -147,19 +162,20 @@ impl App {
         }
     }
 
-    fn open_files_to_send(&mut self, cx: &mut Cx, peer: &str) {
+    fn open_files_to_send(&mut self, cx: &mut Cx, to: Vec<String>) {
         if self.files_to_send.is_some() {
             return;
         }
         self.release_composer_key_focus(cx);
         self.photo_place = self.place_to_keep(cx);
+        let names: Vec<_> = to.iter().map(|peer| chat_title(&self.roster_rows, peer)).collect();
         self.files_to_send = Some(FilesToSend {
-            peer: peer.to_string(),
+            to,
             #[cfg(target_os = "android")]
             round: crate::bg_jobs::next_round(),
             ..Default::default()
         });
-        self.ui.label(cx, ids!(send_files_to)).set_text(cx, &chat_title(&self.roster_rows, peer));
+        self.ui.label(cx, ids!(send_files_to)).set_text(cx, &names.join(", "));
         self.show_files_to_send(cx, "hub");
     }
 
@@ -178,10 +194,17 @@ impl App {
     /// Android: keep what the system's dialog gave access to, then show it.
     #[cfg(target_os = "android")]
     pub(crate) fn keep_picked_files(&mut self, cx: &mut Cx, peer: &str, picked: Vec<String>) {
-        if picked.is_empty() || peer.is_empty() || !peer_public_key_eq(peer, &self.open_peer) {
+        // More for the page that is open, or the first ones for the open chat.
+        let more = self.files_to_send.is_some();
+        if picked.is_empty() || !more && (peer.is_empty() || !peer_public_key_eq(peer, &self.open_peer)) {
             return;
         }
-        self.open_files_to_send(cx, peer);
+        self.open_files_to_send(cx, vec![peer.to_string()]);
+        self.add_files_to_send(cx, picked);
+    }
+
+    #[cfg(target_os = "android")]
+    fn add_files_to_send(&mut self, cx: &mut Cx, picked: Vec<String>) {
         if let Some(files) = &mut self.files_to_send {
             files.waiting += picked.len();
             crate::bg_jobs::keep_picked_files(self.namespace.clone(), files.round, picked);
@@ -335,7 +358,7 @@ impl App {
             }
             self.paint_files_to_send(cx);
         } else if self.ui.button(cx, ids!(send_files_add)).clicked(actions) {
-            let peer = files.peer.clone();
+            let peer = files.to.first().cloned().unwrap_or_default();
             self.pick_files_to_send(cx, &peer);
         } else if self.ui.button(cx, ids!(send_files_go)).pressed(actions) || field.returned(actions).is_some() {
             self.send_files(cx);
@@ -366,7 +389,7 @@ impl App {
         crate::bg_jobs::send_off("msg_file_queued", move || {
             let mut sent = Ok(());
             for item in &files.items {
-                sent = sent.and(host::send_attachment(&files.peer, &item.path, item.caption.trim()));
+                sent = sent.and(host::send_attachment_to(&files.to, &item.path, item.caption.trim()));
             }
             sent
         });
@@ -394,6 +417,14 @@ mod tests {
         assert_eq!((files.items[files.at].name.as_str(), files.note().as_str()), ("a", "2.0 KB"));
         files.remove();
         assert!(files.remove().is_none());
+    }
+
+    #[test]
+    fn a_shared_text_becomes_the_caption_of_the_first_file() {
+        let mut files = FilesToSend { words: "Tea at five".into(), ..Default::default() };
+        files.add(item("a"));
+        files.add(item("b"));
+        assert_eq!([files.items[0].caption.as_str(), files.items[1].caption.as_str()], ["Tea at five", ""]);
     }
 
     #[test]

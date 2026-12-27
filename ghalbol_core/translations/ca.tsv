@@ -476,3 +476,6 @@ mute_always	Sempre
 # ——— Photos and passing on ———
 forward	Reenvia
 forwarded	S’ha reenviat
+send_to	Envia a…
+go_on	Següent
+text_sent	S’ha enviat

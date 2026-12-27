@@ -476,3 +476,6 @@ mute_always	Alltaf
 # ——— Photos and passing on ———
 forward	Áframsenda
 forwarded	Áframsent
+send_to	Senda til…
+go_on	Áfram
+text_sent	Sent

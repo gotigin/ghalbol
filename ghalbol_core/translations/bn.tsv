@@ -476,3 +476,6 @@ mute_always	সবসময়
 # ——— Photos and passing on ———
 forward	ফরওয়ার্ড করুন
 forwarded	ফরওয়ার্ড করা হয়েছে
+send_to	কাকে পাঠাবেন…
+go_on	পরবর্তী
+text_sent	পাঠানো হয়েছে

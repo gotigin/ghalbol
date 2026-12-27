@@ -545,7 +545,7 @@ impl App {
             // and the language also writes the restart notice's words for the Java receiver.
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             i18n::set_lang(&self.lang);
-            host::note_tapped_chat();
+            host::note_why_in_front();
             if self.pending_invite.is_empty() {
                 if let Some(url) = host::take_view_invite() {
                     self.pending_invite = url;
@@ -711,7 +711,7 @@ impl App {
                 // A photo or file that came while the system's file picker was in front was counted
                 // as unread. The open chat is being read again.
                 self.reopen_read_gate_if_needed();
-                host::note_tapped_chat();
+                host::note_why_in_front();
                 self.look_at_microphone(cx);
                 self.look_at_copies_again(cx);
                 self.look_at_background_again(cx);

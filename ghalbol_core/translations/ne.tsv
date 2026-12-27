@@ -498,3 +498,6 @@ mute_always	सधैँ
 # ——— Photos and passing on ———
 forward	अगाडि पठाउनुहोस्
 forwarded	अगाडि पठाइयो
+send_to	कसलाई पठाउने…
+go_on	अर्को
+text_sent	पठाइयो

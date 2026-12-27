@@ -476,3 +476,6 @@ mute_always	हमेसा
 # ——— Photos and passing on ———
 forward	आगू भेजव
 forwarded	आगू भेज दे गिस
+send_to	कोन ला भेजव…
+go_on	आगू
+text_sent	भेज दे गिस

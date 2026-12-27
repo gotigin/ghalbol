@@ -476,3 +476,6 @@ mute_always	हमेशा
 # ——— Photos and passing on ———
 forward	आगे भेजऽ
 forwarded	आगे भेज देल गेलइ
+send_to	केकरा भेजऽ…
+go_on	आगे
+text_sent	भेज देल गेलइ

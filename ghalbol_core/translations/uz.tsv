@@ -498,3 +498,6 @@ mute_always	Doim
 # ——— Photos and passing on ———
 forward	Uzatish
 forwarded	Uzatildi
+send_to	Kimga yuborish…
+go_on	Keyingi
+text_sent	Yuborildi

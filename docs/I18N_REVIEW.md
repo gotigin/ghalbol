@@ -104,6 +104,9 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-27: `forward` (on a button: pass this message on) and `forwarded` (a short notice: that was done) added to
   every pack by Claude. Not read by native speakers. Check that the word is the usual one for messages in chat apps.
   Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-27: `send_to` (title above a list of people), `go_on` (button to the next step) and `text_sent` (a short
+  notice) added to every pack by Claude. Not read by native speakers.
+  Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

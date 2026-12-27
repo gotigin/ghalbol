@@ -1,6 +1,6 @@
-//! Pass something on: the page where the person chooses who gets it.
+//! Pass something on, a message or what another app shared: the page where the person chooses who gets it.
 
-use ghalbol_core::host::{self, RosterEntry};
+use ghalbol_core::host::{self, RosterEntry, Shared};
 use makepad_widgets::*;
 
 use crate::App;
@@ -9,15 +9,36 @@ use crate::{i18n, menu_row};
 
 pub(crate) const PAGE: &str = "send_to";
 
-/// A message to pass on, and who was chosen so far.
+enum What {
+    /// The message `id` of the chat with `from`.
+    Message { from: String, id: String },
+    Shared(Shared),
+}
+
+/// What is passed on, and who was chosen so far.
 pub(crate) struct Forward {
-    from: String,
-    message: String,
+    what: What,
     chosen: Vec<String>,
     search: String,
 }
 
 impl Forward {
+    fn new(what: What) -> Self {
+        Self { what, chosen: Vec::new(), search: String::new() }
+    }
+
+    /// The beginning of a shared text, so that the person sees what goes out.
+    fn shown(&self) -> String {
+        const LETTERS: usize = 160;
+        let What::Shared(Shared { text, .. }) = &self.what else {
+            return String::new();
+        };
+        match text.char_indices().nth(LETTERS) {
+            Some((end, _)) => format!("{}…", text[..end].trim_end()),
+            None => text.clone(),
+        }
+    }
+
     pub(crate) fn has_people(&self) -> bool {
         !self.chosen.is_empty()
     }
@@ -50,17 +71,32 @@ impl Forward {
 impl App {
     /// Ask who gets the message `id` of the open chat.
     pub(crate) fn ask_who_gets(&mut self, cx: &mut Cx, id: &str) {
+        let what = What::Message { from: self.open_peer.clone(), id: id.to_string() };
+        self.show_who_gets(cx, what, "forward", "send");
+    }
+
+    /// Ask who gets what another app shared, if it did.
+    pub(crate) fn ask_for_shared(&mut self, cx: &mut Cx) {
+        if self.only_chat || self.must_choose_copies {
+            return;
+        }
+        if let Some(shared) = host::take_shared() {
+            self.drop_files_to_send(cx);
+            if !self.page.is_empty() {
+                self.close_sheet(cx);
+            }
+            let go = if shared.files.is_empty() { "send" } else { "go_on" };
+            self.show_who_gets(cx, What::Shared(shared), "send_to", go);
+        }
+    }
+
+    fn show_who_gets(&mut self, cx: &mut Cx, what: What, title: &str, go: &str) {
         self.release_composer_key_focus(cx);
-        self.forward = Some(Forward {
-            from: self.open_peer.clone(),
-            message: id.to_string(),
-            chosen: Vec::new(),
-            search: String::new(),
-        });
+        self.forward = Some(Forward::new(what));
         self.ui.text_input(cx, ids!(people_search)).set_text(cx, "");
-        let title = i18n::tr("forward");
+        let title = i18n::tr(title);
         self.ui.label(cx, ids!(people_title)).set_text(cx, &title);
-        self.show_sheet(cx, PAGE, &title, String::new(), &i18n::tr("send"));
+        self.show_sheet(cx, PAGE, &title, String::new(), &i18n::tr(go));
         self.paint_who_gets(cx);
     }
 
@@ -70,7 +106,7 @@ impl App {
         };
         let people = forward.people(host::list_roster(&self.namespace).unwrap_or_default());
         let body = match (people.is_empty(), forward.search.is_empty()) {
-            (false, _) => String::new(),
+            (false, _) => forward.shown(),
             (true, true) => i18n::tr("none"),
             (true, false) => i18n::tr("no_matches"),
         };
@@ -113,16 +149,24 @@ impl App {
         }
     }
 
-    /// Send, and go to the chat of the one person who gets it, or back.
+    /// Send, or look at the shared files first. Goes to the chat of the one person who gets it, or back.
     pub(crate) fn forward_now(&mut self, cx: &mut Cx) {
-        let Some(Forward { from, message, chosen, .. }) = self.forward.take_if(|f| f.has_people()) else {
+        let Some(Forward { what, chosen, .. }) = self.forward.take_if(|f| f.has_people()) else {
             return;
         };
         self.close_sheet(cx);
         if let [peer] = chosen.as_slice() {
             self.open_joined_peer_chat(cx, peer);
         }
-        crate::bg_jobs::send_off("forwarded", move || host::forward_message(&from, &message, &chosen));
+        match what {
+            What::Message { from, id } => {
+                crate::bg_jobs::send_off("forwarded", move || host::forward_message(&from, &id, &chosen));
+            }
+            What::Shared(Shared { text, files }) if files.is_empty() => {
+                crate::bg_jobs::send_off("text_sent", move || host::send_text_to(&chosen, &text));
+            }
+            What::Shared(Shared { text, files }) => self.look_at_shared_files(cx, chosen, files, &text),
+        }
     }
 }
 
@@ -143,8 +187,7 @@ mod tests {
         let mut blocked = contact("Asha four", "a4");
         blocked.is_blocked = true;
         let roster = || vec![contact("Ravi", "a1"), contact("Asha", "a2"), stranger.clone(), blocked.clone()];
-        let mut forward =
-            Forward { from: "a9".into(), message: "m".into(), chosen: Vec::new(), search: String::new() };
+        let mut forward = Forward::new(What::Message { from: "a9".into(), id: "m".into() });
         let names = |f: &Forward| f.people(roster()).into_iter().map(|(r, on)| (r.title, on)).collect::<Vec<_>>();
         assert_eq!(names(&forward), [("Ravi".into(), false), ("Asha".into(), false)]);
         forward.toggle("a1");
@@ -153,5 +196,12 @@ mod tests {
         forward.toggle("A1");
         assert!(!forward.has_people());
         assert_eq!(names(&forward), [("Asha".into(), false)]);
+    }
+
+    #[test]
+    fn a_long_shared_text_is_shown_shortened() {
+        let shown = |text: &str| Forward::new(What::Shared(Shared { text: text.into(), files: Vec::new() })).shown();
+        assert_eq!(shown("Tea at five"), "Tea at five");
+        assert_eq!(shown(&"न".repeat(500)), format!("{}…", "न".repeat(160)));
     }
 }

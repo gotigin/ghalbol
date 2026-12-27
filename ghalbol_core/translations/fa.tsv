@@ -498,3 +498,6 @@ mute_always	همیشه
 # ——— Photos and passing on ———
 forward	هدایت
 forwarded	هدایت شد
+send_to	ارسال به…
+go_on	بعدی
+text_sent	ارسال شد
