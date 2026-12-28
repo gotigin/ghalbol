@@ -354,14 +354,16 @@ impl SessionState {
             .is_ok_and(|g| g.get(peer).is_some_and(|at| at.elapsed() < BRIDGE_JOIN_TIME))
     }
 
-    /// The oldest call signal that still matters to the other side and has no connection to go
-    /// out on: without the end of a call, the peer's device rings on.
-    pub(crate) fn waiting_call_signal(
+    /// The call signals that still matter to the other side and have no connection to go out on,
+    /// oldest first: without the end of a call, the peer's device rings on.
+    pub(crate) fn waiting_call_signals(
         &self,
         now_ms: i64,
         connected: impl Fn(&SessionPeer) -> bool,
-    ) -> Option<PendingCallSignal> {
-        let waiting = self.pending_call_signals.read().ok()?;
+    ) -> Vec<PendingCallSignal> {
+        let Ok(waiting) = self.pending_call_signals.read() else {
+            return Vec::new();
+        };
         waiting
             .iter()
             .filter(|s| now_ms.saturating_sub(s.created_at_ms) < CALL_SIGNAL_RETRY_MS)
@@ -370,8 +372,9 @@ impl SessionState {
                 CallSigKind::Invite => crate::call_state::is_dialing(&s.call_id),
                 _ => false,
             })
-            .find(|s| !connected(&s.peer) && !self.is_blocked(&s.peer))
+            .filter(|s| !connected(&s.peer) && !self.is_blocked(&s.peer))
             .cloned()
+            .collect()
     }
 
     pub fn call_media_stop(&self, call_id: &str) -> bool {
@@ -1219,12 +1222,19 @@ mod bound_tests {
         let (s, peer) = (test_session(), "ce".repeat(32));
         s.enqueue_pending_call_signal(call_signal(CallSigKind::Invite, "over", &peer, 1_000));
         s.enqueue_pending_call_signal(call_signal(CallSigKind::VideoOff, "over", &peer, 1_000));
-        assert!(s.waiting_call_signal(1_000, |_| false).is_none(), "nobody dials that call");
+        assert!(s.waiting_call_signals(1_000, |_| false).is_empty(), "nobody dials that call");
         s.enqueue_pending_call_signal(call_signal(CallSigKind::Hangup, "over", &peer, 1_000));
-        let found = s.waiting_call_signal(2_000, |_| false).unwrap();
-        assert_eq!(found.signal_kind, CallSigKind::Hangup);
-        assert!(s.waiting_call_signal(2_000, |_| true).is_none(), "the session sends it");
-        assert!(s.waiting_call_signal(1_000 + CALL_SIGNAL_RETRY_MS, |_| false).is_none());
+        let found = s.waiting_call_signals(2_000, |_| false);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].signal_kind, CallSigKind::Hangup);
+        let other = "cd".repeat(32);
+        crate::call_state::apply_outbound_ex(&other, "next", CallSigKind::Invite, false).unwrap();
+        s.enqueue_pending_call_signal(call_signal(CallSigKind::Invite, "next", &other, 2_000));
+        let found = s.waiting_call_signals(2_000, |_| false);
+        assert_eq!(found.len(), 2, "the call to somebody else doesn't wait behind the old one");
+        crate::call_state::apply_outbound_ex(&other, "next", CallSigKind::Hangup, false).unwrap();
+        assert!(s.waiting_call_signals(2_000, |_| true).is_empty(), "the session sends it");
+        assert!(s.waiting_call_signals(2_000 + CALL_SIGNAL_RETRY_MS, |_| false).is_empty());
     }
 
     #[test]

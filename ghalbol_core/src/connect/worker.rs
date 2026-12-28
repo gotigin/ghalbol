@@ -101,7 +101,8 @@ static CROSSED_BRIDGES: Mutex<VecDeque<String>> = Mutex::new(VecDeque::new());
 const MAX_CROSSED_BRIDGES: usize = 16;
 /// A session this young has just proved that its bridge works.
 const JUST_OPENED: std::time::Duration = std::time::Duration::from_secs(2);
-static CALL_SIGNAL_RETRYING: AtomicBool = AtomicBool::new(false);
+/// To whom [`retry_waiting_call_signals`] opens a connection now.
+static CALL_SIGNAL_RETRYING: Mutex<Vec<SessionPeer>> = Mutex::new(Vec::new());
 const CALL_SIGNAL_RETRY_PAUSE: std::time::Duration = std::time::Duration::from_secs(2);
 const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
 /// A connected call in which nothing has arrived for this long gets a new session, also when the
@@ -512,7 +513,7 @@ fn run_connect_upkeep(
     }
 
     resend_lost_call_signal(&registry, &session, &events_tx);
-    retry_waiting_call_signal(identity, &registry, &session, &events_tx);
+    retry_waiting_call_signals(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let in_call = lost || running_call(&session).is_some();
     let poll_every = if in_call { BRIDGE_PENDING_POLL_CALL_MS } else { BRIDGE_PENDING_POLL_MS };
@@ -745,7 +746,7 @@ fn reopen_call_session(
 }
 
 /// Send the invitation or the end of a call again when the connection it went out on is gone.
-/// What has no connection goes out in [`retry_waiting_call_signal`].
+/// What has no connection goes out in [`retry_waiting_call_signals`].
 fn resend_lost_call_signal(
     registry: &Arc<PeerSessionRegistry>,
     session: &Arc<SessionState>,
@@ -770,40 +771,46 @@ fn resend_lost_call_signal(
     }
 }
 
-/// Connect again for a call signal that found no way out, such as a hangup right after the peer
-/// changed networks.
-fn retry_waiting_call_signal(
+/// Connect again for call signals that found no way out, such as a hangup right after the peer
+/// changed networks. An attempt may take over 20 seconds, so nobody waits for that of another
+/// contact, and the signals that wake a phone don't wait for any.
+fn retry_waiting_call_signals(
     identity: &crate::DecryptedIdentity,
     registry: &Arc<PeerSessionRegistry>,
     session: &Arc<SessionState>,
     events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
 ) {
-    let waiting = session.waiting_call_signal(chrono_now_ms(), |p| registry.writer_open(p));
-    let Some(signal) = waiting else {
-        return;
-    };
-    if !crate::coord_runtime::coord_is_configured()
-        || CALL_SIGNAL_RETRYING.swap(true, Ordering::SeqCst)
-    {
-        return;
+    for signal in session.waiting_call_signals(chrono_now_ms(), |p| registry.writer_open(p)) {
+        if signal.signal_kind == crate::call_sig_v1::CallSigKind::Invite {
+            crate::wake::still_dials(&signal.recipient_public_key_hex);
+        }
+        if !crate::coord_runtime::coord_is_configured() {
+            continue;
+        }
+        {
+            let mut retrying = CALL_SIGNAL_RETRYING.lock().unwrap_or_else(|e| e.into_inner());
+            if retrying.contains(&signal.peer) {
+                continue;
+            }
+            retrying.push(signal.peer.clone());
+        }
+        let peer = signal.peer.clone();
+        let open = super::outbound::open_wan_session(
+            Arc::clone(registry),
+            Arc::clone(session),
+            identity.clone(),
+            events_tx.clone(),
+            signal.peer,
+            signal.recipient_public_key_hex,
+            signal.call_id,
+        );
+        tokio::spawn(async move {
+            open.await;
+            tokio::time::sleep(CALL_SIGNAL_RETRY_PAUSE).await;
+            let mut retrying = CALL_SIGNAL_RETRYING.lock().unwrap_or_else(|e| e.into_inner());
+            retrying.retain(|p| *p != peer);
+        });
     }
-    if signal.signal_kind == crate::call_sig_v1::CallSigKind::Invite {
-        crate::wake::call(&signal.recipient_public_key_hex);
-    }
-    let open = super::outbound::open_wan_session(
-        Arc::clone(registry),
-        Arc::clone(session),
-        identity.clone(),
-        events_tx.clone(),
-        signal.peer,
-        signal.recipient_public_key_hex,
-        signal.call_id,
-    );
-    tokio::spawn(async move {
-        open.await;
-        tokio::time::sleep(CALL_SIGNAL_RETRY_PAUSE).await;
-        CALL_SIGNAL_RETRYING.store(false, Ordering::SeqCst);
-    });
 }
 
 /// Whether an open session of a running call is to be replaced. `silence`: how long nothing has
