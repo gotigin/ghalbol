@@ -159,6 +159,10 @@ impl App {
     /// A file was chosen, plain or locked: the file itself says which.
     pub(crate) fn use_contacts_file(&mut self, cx: &mut Cx, picked: &str) {
         if self.page != IMPORT {
+            // Android closed the window behind the dialog: this is a new one, without the page.
+            self.open_page(cx, IMPORT);
+        }
+        if self.page != IMPORT {
             return;
         }
         let read = host::read_picked_file(picked, host::MAX_CONTACTS_FILE_BYTES)
