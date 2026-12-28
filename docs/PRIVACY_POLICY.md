@@ -1,6 +1,6 @@
 # GhalBol — Privacy Policy
 
-**Last updated:** 27 December 2026
+**Last updated:** 28 December 2026
 
 | | |
 | --- | --- |
