@@ -2157,7 +2157,9 @@ impl App {
             }
             _ => {}
         }
-        if self.ui_locked {
+        // "Forgot password?" on the locked screen asks for the account file.
+        let opens_account = matches!(&answer, Answer::Picked(id, _) if *id == android_pick::ACCOUNT_FILE);
+        if self.ui_locked && (self.only_chat || !opens_account) {
             return;
         }
         match answer {
