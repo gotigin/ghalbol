@@ -5,6 +5,7 @@
 //! in both looks stay where they are used: white words on a blue button, the call page, an open photo,
 //! the white frame a QR code needs.
 
+use std::cell::Cell;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use ghalbol_core::host;
@@ -76,6 +77,10 @@ const COLORS: &[(&str, u32, u32)] = &[
 /// The look the screens were read with.
 static DARK: AtomicBool = AtomicBool::new(false);
 
+thread_local! {
+    static READ: Cell<bool> = const { Cell::new(false) };
+}
+
 fn rgba(role: &str, dark: bool) -> u32 {
     let found = COLORS.iter().find(|(name, ..)| *name == role);
     debug_assert!(found.is_some(), "no colour is named {role}");
@@ -91,8 +96,12 @@ pub(crate) fn color(role: &str) -> Vec4 {
 pub(crate) fn script_mod(vm: &mut ScriptVm) {
     #[cfg(target_os = "android")]
     install_android_context();
-    let dark = host::dark_look();
-    DARK.store(dark, Ordering::Release);
+    // Only at the start of a window, which has a drawing thread of its own. A turned device has this read
+    // again too, but then the screens keep their colours: `follow_device` sees to a new look.
+    if !READ.replace(true) {
+        DARK.store(host::dark_look(), Ordering::Release);
+    }
+    let dark = DARK.load(Ordering::Acquire);
     let look = vm.new_module(id!(look));
     for (name, ..) in COLORS {
         let color = ScriptValue::from_color(rgba(name, dark));
@@ -102,7 +111,8 @@ pub(crate) fn script_mod(vm: &mut ScriptVm) {
 
 /// Has the screens read again once the device looks different.
 pub(crate) fn follow_device(cx: &mut Cx) {
-    if host::dark_look() != DARK.load(Ordering::Acquire) {
+    let dark = host::dark_look();
+    if DARK.swap(dark, Ordering::AcqRel) != dark {
         cx.request_style_reload();
     }
 }

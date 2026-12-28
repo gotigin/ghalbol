@@ -326,3 +326,27 @@ fn every_region_of_the_language_page_has_a_name() {
         assert!(english().contains_key(lang.region), "{}: {}", lang.code, lang.region);
     }
 }
+
+#[test]
+fn the_app_starts_in_a_language_of_the_device() {
+    for (tags, code) in [
+        ("hi-IN,en-IN", "hi"),
+        ("hi_IN.UTF-8", "hi"),
+        ("ta-IN", "ta"),
+        // One we don't have: the next of the person's languages.
+        ("tlh-US,de-DE,en-US", "de"),
+        ("zh-Hant-TW", "zh-Hant"),
+        ("zh-HK", "zh-Hant"),
+        ("zh-Hans-HK", "zh"),
+        ("zh_CN.UTF-8", "zh"),
+        ("pt-BR", "pt-BR"),
+        ("pt-PT", "pt"),
+        ("es-419", "es-MX"),
+        ("nb-NO", "no"),
+        ("in-ID", "id"),
+        ("C.UTF-8", "en"),
+        ("", "en"),
+    ] {
+        assert_eq!(first_known(tags), code, "{tags}");
+    }
+}

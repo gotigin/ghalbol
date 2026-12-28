@@ -571,6 +571,11 @@ impl App {
         self.lang = code.clone();
         i18n::set_lang(&code);
         let _ = host::set_ui_locale(&self.namespace, &code);
+        self.show_new_language(cx);
+        self.close_sheet(cx);
+    }
+
+    fn show_new_language(&mut self, cx: &mut Cx) {
         self.apply_language(cx);
         // Texts painted from Rust (not chrome labels) pick up the new words.
         self.push_identity_copy(cx);
@@ -581,7 +586,20 @@ impl App {
         self.refresh_transcript(cx);
         self.painted_call_strip.clear();
         self.refresh_call_line(cx);
-        self.close_sheet(cx);
+    }
+
+    /// Whoever chose no language in the app has the one of the device, also when that changes while the
+    /// app is open.
+    #[cfg(target_os = "android")]
+    pub(crate) fn follow_device_language(&mut self, cx: &mut Cx) {
+        let code = i18n::system_code();
+        if self.namespace.is_empty() || code == self.lang || host::ui_locale(&self.namespace).is_some() {
+            return;
+        }
+        i18n::set_lang(&code);
+        self.lang = code;
+        // An open page keeps its words until it is opened again: something may be typed there.
+        self.show_new_language(cx);
     }
 
     /// Getting an account back brings its language along.
