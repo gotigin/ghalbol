@@ -470,6 +470,7 @@ pub(crate) mod android_pick {
     use makepad_widgets::makepad_platform::file_dialogs::{FileDialog, FileDialogAction};
     use makepad_widgets::*;
     use std::sync::Mutex;
+    use std::sync::atomic::AtomicBool;
 
     pub const ATTACHMENT: LiveId = live_id!(pick_attachment);
     pub const ACCOUNT_FILE: LiveId = live_id!(pick_account_file);
@@ -521,6 +522,9 @@ pub(crate) mod android_pick {
     /// Content for the place that the save dialog asks for. Not in [`crate::App`]: Android can close the
     /// window behind the dialog, and the answer comes to a new one.
     static TO_SAVE: Mutex<Vec<u8>> = Mutex::new(Vec::new());
+
+    /// The private key's file comes after the account file that is being saved.
+    pub static KEY_FILE_NEXT: AtomicBool = AtomicBool::new(false);
 
     pub fn keep_to_save(bytes: Vec<u8>) {
         *TO_SAVE.lock().unwrap_or_else(|p| p.into_inner()) = bytes;

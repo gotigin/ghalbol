@@ -143,11 +143,12 @@ pub fn write_picked_file(picked: &str, bytes: &[u8]) -> Result<(), String> {
 /// The save dialog made this document, and there is nothing to write to it.
 #[cfg(target_os = "android")]
 pub fn remove_document(document: &str) {
-    // It removes the document when its content can't be had.
-    let _ = crate::incoming_call_android::save_file_to_document(&|_| Err(String::new()), document);
+    if let Err(e) = crate::incoming_call_android::remove_document(document) {
+        crate::flow_log::warn("app", format!("empty document not removed: {e}"));
+    }
 }
 
-/// While the private key is on the screen, Android's list of recent apps gets no picture of it.
+/// While the private key is on the screen, Android's list of recent apps does not show it.
 pub fn secret_shown(shown: bool) {
     #[cfg(target_os = "android")]
     let _ = crate::android_biometric::secret_shown(shown);

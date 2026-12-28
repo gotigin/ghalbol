@@ -2073,25 +2073,31 @@ impl App {
         }
     }
 
-    /// Android closed the window that asked where the file goes. This one, which may ask for the
-    /// password first, saves it all the same, and goes on where it is.
+    /// Android closed the window that asked where the file goes. This one saves it all the same, says
+    /// which file it was, and goes on to the next one if there was another to save.
     #[cfg(target_os = "android")]
     fn save_for_window_before(&mut self, cx: &mut Cx, id: LiveId, uri: &str, bytes: &[u8]) {
         let account = id == android_pick::ACCOUNT_FILE;
         let saved = host::write_picked_file(uri, bytes).and_then(|()| {
             if account { host::note_account_file_saved(&self.namespace) } else { Ok(()) }
         });
-        let text = saved.as_ref().map_or_else(|e| i18n::shown_error(e), |()| i18n::tr("saved_prefix"));
-        if asks_for_password(self.session.is_some(), self.ui_locked) {
-            self.show_identity_status(cx, &text);
-        } else if self.page == "copies" {
-            match saved {
-                Ok(()) => self.sync_sheet_body_text(cx, &text),
-                Err(e) => self.show_copies_error(cx, &e),
-            }
-        } else {
-            self.show_call_line(cx, text);
+        let key_next = account && android_pick::KEY_FILE_NEXT.swap(false, std::sync::atomic::Ordering::Relaxed);
+        let (name, page) = match id {
+            android_pick::ACCOUNT_FILE => ("copy_file", if key_next { "key" } else { "copies_kept" }),
+            android_pick::CONTACTS_FILE => ("contacts_export", crate::app_contacts_file::EXPORT),
+            _ => ("key_file", "key"),
+        };
+        let text = saved.map_or_else(
+            |e| i18n::shown_error(&e),
+            |()| format!("{}: {}", i18n::tr(name), i18n::tr("saved_prefix")),
+        );
+        if self.page != "copies" {
+            self.open_page(cx, page);
+        } else if key_next {
+            self.ui.check_box(cx, ids!(key_switch)).set_active(cx, true, Animate::No);
+            self.name_copies_action(cx);
         }
+        self.sync_sheet_body_text(cx, &text);
     }
 
     #[cfg(target_os = "android")]
@@ -2105,9 +2111,10 @@ impl App {
             let asked = std::mem::take(&mut self.asked_where);
             if *id != android_pick::SAVED_FILE {
                 let bytes = android_pick::take_to_save();
-                if bytes.is_empty() {
+                // A new window asks for the password only after **Lock** or a long time away.
+                if bytes.is_empty() || asks_for_password(self.session.is_some(), self.ui_locked) {
                     host::remove_document(uri);
-                } else if asked && !self.ui_locked {
+                } else if asked {
                     match *id {
                         android_pick::CONTACTS_FILE => self.write_contacts_file(cx, uri),
                         android_pick::KEY_FILE => self.write_key_file(cx, uri, &bytes),

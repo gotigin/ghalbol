@@ -1,39 +1,46 @@
 
     private boolean mSecretShown;
-    private boolean mInFront;
+    private View mSecretCover;
+    private final Runnable mUncoverSecret = new Runnable() {
+        @Override
+        public void run() {
+            if (mSecretCover != null) {
+                mRootLayout.removeView(mSecretCover);
+                mSecretCover = null;
+            }
+        }
+    };
 
-    /** While the private key is on the screen, the list of recent apps gets no picture of it. */
+    /** While the private key is on the screen, the list of recent apps must not show it. */
     public void secretShown(final boolean shown) {
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
                 mSecretShown = shown;
-                // On the way out Android may not have taken its picture yet: see comesToFront.
-                if (shown || mInFront) {
-                    allowRecentsPicture();
+                if (shown && !hasWindowFocus()) {
+                    coverSecret();
                 }
             }
         });
     }
 
-    private void allowRecentsPicture() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            setRecentsScreenshotEnabled(!mSecretShown);
-        } else if (!mSecretShown) {
-            getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+    /**
+     * That list shows the living window at first and a picture of it later, so the key is covered as
+     * soon as something else is in front. The person's own screenshots stay possible.
+     */
+    private void coverSecret() {
+        mRootLayout.removeCallbacks(mUncoverSecret);
+        if (!mSecretShown || mSecretCover != null) {
+            return;
         }
+        mSecretCover = new View(this);
+        mSecretCover.setBackgroundColor(0xFF808080);
+        mRootLayout.addView(mSecretCover, new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
     }
 
-    private void leavesFront() {
-        mInFront = false;
-        // Older Android versions know only this flag. It would also forbid the person's own screenshots,
-        // so it is there only on the way out.
-        if (mSecretShown && Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
-        }
-    }
-
-    private void comesToFront() {
-        mInFront = true;
-        allowRecentsPicture();
+    private void uncoverSecret() {
+        // The app has taken the key off the screen if it was in the background; let it draw that first.
+        mRootLayout.removeCallbacks(mUncoverSecret);
+        mRootLayout.postDelayed(mUncoverSecret, 300);
     }
