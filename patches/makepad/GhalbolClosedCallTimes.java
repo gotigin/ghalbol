@@ -28,9 +28,10 @@ final class GhalbolClosedCallTimes {
     private static final long ON_TIME = 9900;
 
     /**
-     * Whether a signal belongs to a new call. {@code since}: the first signal of the call before;
-     * {@code last}: its latest; {@code declined}: the person doesn't want that one. Then a pause
-     * proves nothing, because apps up to 1.1.1 leave up to 24 seconds between two signals.
+     * Whether a signal needs a notice of its own. {@code since}: the first signal of the call before, or
+     * 0 if its ringing is over; {@code last}: its latest; {@code declined}: the person doesn't want that
+     * one. A pause between signals proves nothing: a busy phone may be late with them, and apps up to
+     * 1.1.1 leave up to 24 seconds between two.
      */
     static boolean another(long now, long since, long last, boolean declined) {
         if (now < last) {
@@ -40,7 +41,7 @@ final class GhalbolClosedCallTimes {
         if (declined) {
             return now - since > DECLINED;
         }
-        return now - last > AFTER_A_SIGNAL || now - since > AT_MOST - AFTER_A_SIGNAL;
+        return now - since > AT_MOST - AFTER_A_SIGNAL;
     }
 
     /** When the ringing ends if no other signal comes. */

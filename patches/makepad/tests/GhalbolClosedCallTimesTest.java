@@ -88,6 +88,12 @@ final class GhalbolClosedCallTimesTest {
         }
         check("three calls in a row", "0-80 80-115", join(calls(45, 0), calls(45, 35, 70)));
         check("a caller with version 1.1.1", "0-35 44-59", 0, 5, 10, 15, 20, 44);
+        if (GhalbolClosedCallTimes.another(125_000, 100_000, 105_000, false)) {
+            throw new AssertionError("it still rings, and a late signal makes it start again");
+        }
+        if (!GhalbolClosedCallTimes.another(125_000, 0, 105_000, false)) {
+            throw new AssertionError("the ringing is over: a new call");
+        }
         // Declined: the rest of that call stays silent, also from 1.1.1.
         for (long s : new long[] {5, 15, 25, 44}) {
             if (GhalbolClosedCallTimes.another(100_000 + s * 1000, 100_000, 100_000, true)) {
