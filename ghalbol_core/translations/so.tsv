@@ -74,7 +74,7 @@ saved_prefix	La kaydiyay
 
 # ——— Identity screen ———
 hint_unlock	Qor erayga sirta si aad u furto qalabkan.
-hint_unlock_long	Qor erayga sirta si aad u furto qalabkan. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
+hint_unlock_long	Qor erayga sirta si aad u furto qalabkan. Erayga sirta ee app-ka wuxuu sirgeeyaa akoonkaaga qalabkan, mana loo diro server.
 hint_create	Dooro eray sir ah.
 no_reset	Cidna ma dejin karto eraygaaga sirta ah, xitaa annagu.
 log_out_body	Farriimaha iyo wicitaannadu ma soo gaaraan qalabkan ilaa aad mar kale geliso eraygaaga sirta ah. Waxba lama tirtiro.
@@ -85,8 +85,8 @@ password_hint	Erayga sirta
 private_key_hex	Furaha gaarka ah (hex)
 unlock_with_biometrics	Ku fur faraha
 forgot_password	Ma ilowday erayga sirta?
-delete_identity	Tirtir aqoonsiga qalabkan
-delete_identity_warning	Tani waxay ka tirtiraysaa aqoonsigaaga qalabkan. La'aanta furahaaga gaarka ah iyo algorithm-kiisa, farriimahaaga iyo xiriiradaada mar dambe lama furi karo. Marka hore kaydi furaha iyo algorithm-ka.
+delete_identity	Tirtir akoonka qalabkan
+delete_identity_warning	Tani waxay ka tirtiraysaa akoonkaaga qalabkan. La'aanta furahaaga gaarka ah iyo algorithm-kiisa, farriimahaaga iyo xiriiradaada mar dambe lama furi karo. Marka hore kaydi furaha iyo algorithm-ka.
 still_unlocking	Weli waa la furayaa…
 unlocking	Waa la furayaa…
 locked_hint	Qor erayga sirta si aad u aragto sheekooyinka. Shabakaddu way sii xidhnaanaysaa.
@@ -155,6 +155,16 @@ nav_language	Luqadda — luqadda lagu muujiyo app-kan
 nav_log	Diiwaanka app-ka — baaritaanka fadhiga
 nav_about	Helitaanka iyo Ku saabsan
 language_body	Dooro luqadda app-kan.
+region_world	Adduunka
+region_india	Hindiya
+region_south_asia	Koonfurta Aasiya
+region_east_asia	Bariga Aasiya
+region_southeast_asia	Koonfur-bari Aasiya
+region_central_asia	Bartamaha Aasiya
+region_middle_east	Bariga Dhexe
+region_europe	Yurub
+region_africa	Afrika
+region_americas	Ameerika
 current_password	Erayga sirta ee hadda
 new_password	Erayga sirta cusub
 confirm_new_password	Xaqiiji erayga sirta cusub
@@ -196,7 +206,7 @@ err_call	Wicitaanku ma xidhmi karin ama ma sii socon karin.
 err_file	Faylka lama diri karin, lama heli karin ama lama kaydin karin.
 err_picture	Sawirka lama akhrin karin.
 err_invite	Casuumaddan lama akhrin karin.
-err_identity	Aqoonsigaaga lama furi karin ama lama kaydin karin.
+err_identity	Akoonkaaga lama furi karin ama lama kaydin karin.
 err_security	Hubin ammaan ayaa fashilantay.
 err_network	Shabakadda GhalBol lama gaari karin.
 err_message	Fariinta lama habayn karin.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Magac-meeleedka app-ka waa lagama maarmaan.
 msg_invalid_app_namespace	Magac-meeleedka app-ka ma saxna.
 msg_too_many_unlock_attempts	Isku day furid oo aad u badan. Wax yar kadib isku day.
 msg_wrong_password	Erayga sirta waa khalad, ama xogta la kaydiyay waa dhaawacan tahay.
-msg_key_other_identity	Furahan gaarka ah wuxuu leeyahay aqoonsi kale.
-msg_identity_deleted	Aqoonsiga waa laga tirtiray qalabkan
+msg_key_other_identity	Furahan gaarka ah wuxuu leeyahay akoon kale.
+msg_identity_deleted	Akoonka waa laga tirtiray qalabkan
 msg_not_a_copy	Faylkaasi maaha akoon GhalBol.
-msg_reveal_key_warning	Qof kasta oo haysta furahan wuu maamuli karaa aqoonsigan.
+msg_reveal_key_warning	Qof kasta oo haysta furahan wuu maamuli karaa akoonkan.
 msg_password_changed	Erayga sirta waa la beddelay. Dhoofi kayd cusub. Kaydadkii hore weli waxay isticmaalaan erayga sirta ee hore.
 msg_enter_current_and_new	Qor erayga sirta ee hadda iyo mid cusub.
 msg_passwords_do_not_match	Erayga sirta cusub iyo xaqiijintu isma laha.

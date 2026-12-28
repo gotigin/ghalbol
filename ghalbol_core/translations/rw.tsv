@@ -74,7 +74,7 @@ saved_prefix	Byabitswe
 
 # ——— Identity screen ———
 hint_unlock	Andika ijambobanga kugira ngo ufungure iki gikoresho.
-hint_unlock_long	Andika ijambobanga kugira ngo ufungure iki gikoresho. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
+hint_unlock_long	Andika ijambobanga kugira ngo ufungure iki gikoresho. Ijambobanga rya porogaramu rihisha konti yawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
 hint_create	Hitamo ijambobanga.
 no_reset	Nta muntu ushobora guhindura ijambobanga ryawe, natwe ntitwabishobora.
 log_out_body	Ubutumwa n'ihamagara ntibigera kuri iki gikoresho kugeza wongeye kwinjiza ijambobanga ryawe. Nta kintu gisibwa.
@@ -85,8 +85,8 @@ password_hint	Ijambobanga
 private_key_hex	Urufunguzo bwite (hex)
 unlock_with_biometrics	Fungura ukoresheje igikumwe
 forgot_password	Wibagiwe ijambobanga?
-delete_identity	Siba umwirondoro kuri iki gikoresho
-delete_identity_warning	Ibi bisiba umwirondoro wawe kuri iki gikoresho. Udafite urufunguzo rwawe bwite n'uburyo bwarwo, ubutumwa bwawe n'abo muvugana ntibizongera gufunguka na rimwe. Banza ubike urufunguzo n'uburyo bwarwo.
+delete_identity	Siba konti kuri iki gikoresho
+delete_identity_warning	Ibi bisiba konti yawe kuri iki gikoresho. Udafite urufunguzo rwawe bwite n'uburyo bwarwo, ubutumwa bwawe n'abo muvugana ntibizongera gufunguka na rimwe. Banza ubike urufunguzo n'uburyo bwarwo.
 still_unlocking	Biracyafungurwa…
 unlocking	Birafungurwa…
 locked_hint	Andika ijambobanga kugira ngo ubone ibiganiro. Umuyoboro ukomeza gukora.
@@ -155,6 +155,16 @@ nav_language	Ururimi — ururimi rw'iyi porogaramu
 nav_log	Inyandiko za porogaramu — isuzuma ry'iki gihe
 nav_about	Kuboneka n'Ibyerekeye
 language_body	Hitamo ururimi rw'iyi porogaramu.
+region_world	Isi
+region_india	Ubuhinde
+region_south_asia	Aziya y'Amajyepfo
+region_east_asia	Aziya y'Iburasirazuba
+region_southeast_asia	Aziya y'Amajyepfo y'Iburasirazuba
+region_central_asia	Aziya yo Hagati
+region_middle_east	Uburasirazuba bwo Hagati
+region_europe	Uburayi
+region_africa	Afurika
+region_americas	Amerika
 current_password	Ijambobanga ry'ubu
 new_password	Ijambobanga rishya
 confirm_new_password	Emeza ijambobanga rishya
@@ -196,7 +206,7 @@ err_call	Guhamagara ntikwashoboye guhuza cyangwa gukomeza.
 err_file	Dosiye ntiyashoboye koherezwa, kwakirwa cyangwa kubikwa.
 err_picture	Ifoto ntiyashoboye gusomwa.
 err_invite	Ubu butumire ntibwashoboye gusomwa.
-err_identity	Umwirondoro wawe ntiwashoboye gufungurwa cyangwa kubikwa.
+err_identity	Konti yawe ntiyashoboye gufungurwa cyangwa kubikwa.
 err_security	Igenzura ry'umutekano ryanze.
 err_network	Ntibyashobotse kugera ku muyoboro wa GhalBol.
 err_message	Ubutumwa ntibwashoboye gutunganywa.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Umwanya w'izina wa porogaramu urakenewe.
 msg_invalid_app_namespace	Umwanya w'izina wa porogaramu ntukwiye.
 msg_too_many_unlock_attempts	Wagerageje gufungura inshuro nyinshi cyane. Ongera ugerageze mu kanya.
 msg_wrong_password	Ijambobanga si ryo, cyangwa amakuru yabitswe yangiritse.
-msg_key_other_identity	Uru rufunguzo bwite ni urw'undi mwirondoro.
-msg_identity_deleted	Umwirondoro wasibwe kuri iki gikoresho
+msg_key_other_identity	Uru rufunguzo bwite ni urw'indi konti.
+msg_identity_deleted	Konti yasibwe kuri iki gikoresho
 msg_not_a_copy	Iyo dosiye si konti ya GhalBol.
-msg_reveal_key_warning	Umuntu wese ufite uru rufunguzo ashobora kugenzura uyu mwirondoro.
+msg_reveal_key_warning	Umuntu wese ufite uru rufunguzo ashobora kugenzura iyi konti.
 msg_password_changed	Ijambobanga ryahinduwe. Ohereza kopi nshya. Kopi za kera ziracyakoresha ijambobanga rya kera.
 msg_enter_current_and_new	Andika ijambobanga ry'ubu n'irishya.
 msg_passwords_do_not_match	Ijambobanga rishya n'iryemeza ntibihuye.

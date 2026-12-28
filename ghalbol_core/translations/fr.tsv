@@ -74,7 +74,7 @@ saved_prefix	Enregistré
 
 # ——— Identity screen ———
 hint_unlock	Saisissez votre mot de passe pour déverrouiller cet appareil.
-hint_unlock_long	Saisissez votre mot de passe pour déverrouiller cet appareil. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
+hint_unlock_long	Saisissez votre mot de passe pour déverrouiller cet appareil. Le mot de passe de l’app chiffre votre compte sur cet appareil et n’est jamais envoyé à un serveur.
 hint_create	Choisissez un mot de passe.
 no_reset	Personne ne peut réinitialiser votre mot de passe, pas même nous.
 log_out_body	Les messages et les appels n’arrivent plus sur cet appareil tant que vous n’avez pas saisi à nouveau votre mot de passe. Rien n’est supprimé.
@@ -85,8 +85,8 @@ password_hint	Mot de passe
 private_key_hex	Clé privée (hex)
 unlock_with_biometrics	Déverrouiller par empreinte
 forgot_password	Mot de passe oublié ?
-delete_identity	Supprimer l’identité de cet appareil
-delete_identity_warning	Cela supprime votre identité de cet appareil. Sans votre clé privée et son algorithme, vos messages et contacts ne pourront plus jamais être ouverts. Enregistrez d’abord la clé et l’algorithme.
+delete_identity	Supprimer le compte de cet appareil
+delete_identity_warning	Cela supprime votre compte de cet appareil. Sans votre clé privée et son algorithme, vos messages et contacts ne pourront plus jamais être ouverts. Enregistrez d’abord la clé et l’algorithme.
 still_unlocking	Déverrouillage en cours…
 unlocking	Déverrouillage…
 locked_hint	Saisissez votre mot de passe pour afficher les discussions. Le réseau reste connecté.
@@ -155,6 +155,16 @@ nav_language	Langue — langue d’affichage de l’app
 nav_log	Journal de l’app — diagnostic de la session
 nav_about	Disponibilité et À propos
 language_body	Choisissez la langue de l’app.
+region_world	Monde
+region_india	Inde
+region_south_asia	Asie du Sud
+region_east_asia	Asie de l’Est
+region_southeast_asia	Asie du Sud-Est
+region_central_asia	Asie centrale
+region_middle_east	Moyen-Orient
+region_europe	Europe
+region_africa	Afrique
+region_americas	Amériques
 current_password	Mot de passe actuel
 new_password	Nouveau mot de passe
 confirm_new_password	Confirmer le nouveau mot de passe
@@ -196,7 +206,7 @@ err_call	L’appel n’a pas pu être établi ou poursuivi.
 err_file	Impossible d’envoyer, de recevoir ou d’enregistrer le fichier.
 err_picture	Impossible de lire l’image.
 err_invite	Impossible de lire cette invitation.
-err_identity	Impossible d’ouvrir ou d’enregistrer votre identité.
+err_identity	Impossible d’ouvrir ou d’enregistrer votre compte.
 err_security	Une vérification de sécurité a échoué.
 err_network	Impossible de joindre le réseau GhalBol.
 err_message	Impossible de traiter le message.
@@ -211,10 +221,10 @@ msg_app_namespace_required	L’espace de noms de l’app est requis.
 msg_invalid_app_namespace	Espace de noms de l’app non valide.
 msg_too_many_unlock_attempts	Trop de tentatives de déverrouillage. Réessayez dans un instant.
 msg_wrong_password	Mot de passe incorrect, ou les données enregistrées sont endommagées.
-msg_key_other_identity	Cette clé privée appartient à une autre identité.
-msg_identity_deleted	Identité supprimée de cet appareil
+msg_key_other_identity	Cette clé privée appartient à un autre compte.
+msg_identity_deleted	Compte supprimé de cet appareil
 msg_not_a_copy	Ce fichier n’est pas un compte GhalBol.
-msg_reveal_key_warning	Toute personne disposant de cette clé peut contrôler cette identité.
+msg_reveal_key_warning	Toute personne disposant de cette clé peut contrôler ce compte.
 msg_password_changed	Mot de passe changé. Exportez une nouvelle sauvegarde. Les anciennes sauvegardes gardent l’ancien mot de passe.
 msg_enter_current_and_new	Saisissez le mot de passe actuel et un nouveau mot de passe.
 msg_passwords_do_not_match	Le nouveau mot de passe et la confirmation ne correspondent pas.

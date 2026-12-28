@@ -68,7 +68,7 @@ press_back_again_exit	બહાર નીકળવા ફરી પાછળ દ
 added	સંપર્ક ઉમેરાયો
 saved_prefix	સાચવ્યું
 hint_unlock	આ ડિવાઇસ અનલૉક કરવા તમારો પાસવર્ડ લખો.
-hint_unlock_long	આ ડિવાઇસ અનલૉક કરવા તમારો પાસવર્ડ લખો. ઍપ પાસવર્ડ આ ડિવાઇસ પર તમારી ઓળખને એન્ક્રિપ્ટ કરે છે અને ક્યારેય સર્વર પર મોકલાતો નથી.
+hint_unlock_long	આ ડિવાઇસ અનલૉક કરવા તમારો પાસવર્ડ લખો. ઍપ પાસવર્ડ આ ડિવાઇસ પર તમારા ખાતાને એન્ક્રિપ્ટ કરે છે અને ક્યારેય સર્વર પર મોકલાતો નથી.
 hint_create	પાસવર્ડ પસંદ કરો.
 no_reset	તમારો પાસવર્ડ કોઈ રીસેટ કરી શકતું નથી, અમે પણ નહીં.
 log_out_body	તમે ફરી પાસવર્ડ નાખો ત્યાં સુધી આ ડિવાઇસ પર સંદેશા અને કૉલ આવશે નહીં. કંઈ કાઢી નખાતું નથી.
@@ -79,8 +79,8 @@ password_hint	પાસવર્ડ
 private_key_hex	ખાનગી કી (હેક્સ)
 unlock_with_biometrics	ફિંગરપ્રિન્ટથી ખોલો
 forgot_password	પાસવર્ડ ભૂલી ગયા?
-delete_identity	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખો
-delete_identity_warning	આનાથી આ ડિવાઇસ પરથી તમારી ઓળખ કાઢી નખાશે. તમારી ખાનગી કી અને તેના અલ્ગોરિધમ વગર તમારા સંદેશા અને સંપર્કો ફરી ક્યારેય ખોલી શકાશે નહીં. પહેલાં કી અને અલ્ગોરિધમ સાચવી લો.
+delete_identity	આ ડિવાઇસ પરથી ખાતું કાઢી નાખો
+delete_identity_warning	આનાથી આ ડિવાઇસ પરથી તમારું ખાતું કાઢી નખાશે. તમારી ખાનગી કી અને તેના અલ્ગોરિધમ વગર તમારા સંદેશા અને સંપર્કો ફરી ક્યારેય ખોલી શકાશે નહીં. પહેલાં કી અને અલ્ગોરિધમ સાચવી લો.
 still_unlocking	હજી અનલૉક થાય છે…
 unlocking	અનલૉક થાય છે…
 locked_hint	ચેટ જોવા તમારો પાસવર્ડ લખો. નેટવર્ક જોડાયેલું રહે છે.
@@ -143,6 +143,16 @@ nav_language	ભાષા — આ ઍપની દેખાવની ભાષ�
 nav_log	ઍપ લૉગ — સત્રની તપાસ માહિતી
 nav_about	ઉપલબ્ધતા અને વિશે
 language_body	આ ઍપની ભાષા પસંદ કરો.
+region_world	વિશ્વ
+region_india	ભારત
+region_south_asia	દક્ષિણ એશિયા
+region_east_asia	પૂર્વ એશિયા
+region_southeast_asia	દક્ષિણ-પૂર્વ એશિયા
+region_central_asia	મધ્ય એશિયા
+region_middle_east	મધ્ય પૂર્વ
+region_europe	યુરોપ
+region_africa	આફ્રિકા
+region_americas	અમેરિકા ખંડ
 current_password	હાલનો પાસવર્ડ
 new_password	નવો પાસવર્ડ
 confirm_new_password	નવો પાસવર્ડ ફરી લખો
@@ -180,7 +190,7 @@ err_call	કૉલ જોડાઈ કે ચાલુ રહી શક્યો
 err_file	ફાઇલ મોકલી, મેળવી કે સાચવી શકાઈ નહીં.
 err_picture	ચિત્ર વાંચી શકાયું નહીં.
 err_invite	આ આમંત્રણ વાંચી શકાયું નહીં.
-err_identity	તમારી ઓળખ ખોલી કે સાચવી શકાઈ નહીં.
+err_identity	તમારું ખાતું ખોલી કે સાચવી શકાયું નહીં.
 err_security	સુરક્ષા તપાસ નિષ્ફળ ગઈ.
 err_network	GhalBol નેટવર્ક સુધી પહોંચી શકાયું નહીં.
 err_message	સંદેશ પ્રક્રિયા કરી શકાયો નહીં.
@@ -193,10 +203,10 @@ msg_app_namespace_required	ઍપ નેમસ્પેસ જરૂરી છ�
 msg_invalid_app_namespace	ઍપ નેમસ્પેસ અમાન્ય છે.
 msg_too_many_unlock_attempts	અનલૉકના ઘણા પ્રયાસ થયા. થોડી વાર પછી ફરી પ્રયાસ કરો.
 msg_wrong_password	પાસવર્ડ ખોટો છે, અથવા સાચવેલો ડેટા બગડી ગયો છે.
-msg_key_other_identity	આ ખાનગી કી બીજી ઓળખની છે.
-msg_identity_deleted	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખી
+msg_key_other_identity	આ ખાનગી કી બીજા ખાતાની છે.
+msg_identity_deleted	આ ડિવાઇસ પરથી ખાતું કાઢી નાખ્યું
 msg_not_a_copy	તે ફાઇલ GhalBol ખાતું નથી.
-msg_reveal_key_warning	આ કી જેની પાસે હોય તે આ ઓળખ ચલાવી શકે છે.
+msg_reveal_key_warning	આ કી જેની પાસે હોય તે આ ખાતું ચલાવી શકે છે.
 msg_password_changed	પાસવર્ડ બદલાયો. નવો બૅકઅપ નિકાસ કરો. જૂના બૅકઅપ હજી જૂનો પાસવર્ડ વાપરે છે.
 msg_enter_current_and_new	હાલનો પાસવર્ડ અને નવો પાસવર્ડ લખો.
 msg_passwords_do_not_match	નવો પાસવર્ડ અને ખાતરી માટેનો પાસવર્ડ મેળ ખાતા નથી.

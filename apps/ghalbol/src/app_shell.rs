@@ -141,6 +141,8 @@ impl App {
             i18n::tr("hint_import_key")
         } else if copy {
             self.copy_found_text()
+        } else if exists && host::password_change_untold(&self.namespace) {
+            format!("{}\n\n{}", i18n::tr("msg_password_changed"), i18n::tr("hint_unlock"))
         } else {
             i18n::tr("hint_unlock_long")
         };
@@ -830,13 +832,14 @@ impl App {
         let show_roster = chats && !only && (split || !self.narrow_show_room);
         let show_chat = chats && room_open;
         let form_w = (window_w - 48.0).clamp(240.0, 360.0);
-        let rail = if window_w >= 1100.0 { 220.0 } else { 176.0 };
+        let rail = crate::rail::width(window_w);
         let roster_w = if split && show_chat && show_roster {
             crate::pane_divider::list_width(window_w, rail, self.chosen_list_w)
         } else {
             0.0
         };
         self.list_w = roster_w;
+        self.rail_w = rail;
         // Cheap fingerprint — geom spam / no-op tab presses must not repaint hub+identity.
         let sig = (window_w as u64)
             ^ ((self.hub_tab as u64) << 40)
@@ -921,6 +924,7 @@ impl App {
                     ..Default::default()
                 },
             );
+            self.fit_rail_words(cx);
         }
         if show_roster {
             let width = if roster_w > 0.0 {
@@ -1161,6 +1165,9 @@ impl App {
             crate::bg_jobs::patch_relock_pk(&mut outcome, pk);
         }
         self.keep_password_for_offer(&outcome);
+        if matches!(outcome, crate::bg_jobs::UnlockOutcome::RelockOk { .. } | crate::bg_jobs::UnlockOutcome::Session { .. }) {
+            host::password_change_told(&self.namespace);
+        }
         match outcome {
             // Back to the one open chat was pressed before the password was checked.
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}

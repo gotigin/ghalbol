@@ -74,7 +74,7 @@ saved_prefix	已保存
 
 # ——— Identity screen ———
 hint_unlock	输入密码以解锁此设备。
-hint_unlock_long	输入密码以解锁此设备。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
+hint_unlock_long	输入密码以解锁此设备。应用密码用于在此设备上加密你的账号，绝不会发送到服务器。
 hint_create	请设置密码。
 no_reset	没有人能重置您的密码，我们也不能。
 log_out_body	在您再次输入密码之前，这台设备收不到消息和通话。不会删除任何内容。
@@ -85,8 +85,8 @@ password_hint	密码
 private_key_hex	私钥（十六进制）
 unlock_with_biometrics	使用指纹解锁
 forgot_password	忘记密码？
-delete_identity	删除此设备上的身份
-delete_identity_warning	这会从此设备删除你的身份。没有私钥及其算法，你的消息和联系人将永远无法再打开。请先保存私钥和算法。
+delete_identity	删除此设备上的账号
+delete_identity_warning	这会从此设备删除你的账号。没有私钥及其算法，你的消息和联系人将永远无法再打开。请先保存私钥和算法。
 still_unlocking	仍在解锁…
 unlocking	正在解锁…
 locked_hint	输入密码以显示聊天。网络仍保持连接。
@@ -155,6 +155,16 @@ nav_language	语言 — 此应用的显示语言
 nav_log	应用日志 — 本次会话的诊断信息
 nav_about	在线状态与关于
 language_body	选择此应用的语言。
+region_world	全球
+region_india	印度
+region_south_asia	南亚
+region_east_asia	东亚
+region_southeast_asia	东南亚
+region_central_asia	中亚
+region_middle_east	中东
+region_europe	欧洲
+region_africa	非洲
+region_americas	美洲
 current_password	当前密码
 new_password	新密码
 confirm_new_password	确认新密码
@@ -196,7 +206,7 @@ err_call	通话无法接通或继续。
 err_file	无法发送、接收或保存文件。
 err_picture	无法读取图片。
 err_invite	无法读取此邀请。
-err_identity	无法打开或保存你的身份。
+err_identity	无法打开或保存你的账号。
 err_security	安全检查未通过。
 err_network	无法连接到 GhalBol 网络。
 err_message	无法处理此消息。
@@ -211,10 +221,10 @@ msg_app_namespace_required	需要应用命名空间。
 msg_invalid_app_namespace	应用命名空间无效。
 msg_too_many_unlock_attempts	解锁尝试次数过多，请稍后再试。
 msg_wrong_password	密码错误，或保存的数据已损坏。
-msg_key_other_identity	此私钥属于另一个身份。
-msg_identity_deleted	已从此设备删除身份
+msg_key_other_identity	此私钥属于另一个账号。
+msg_identity_deleted	已从此设备删除账号
 msg_not_a_copy	该文件不是 GhalBol 账号。
-msg_reveal_key_warning	任何人只要拥有此私钥，就能控制这个身份。
+msg_reveal_key_warning	任何人只要拥有此私钥，就能控制这个账号。
 msg_password_changed	密码已更改。请导出新的备份。旧备份仍使用旧密码。
 msg_enter_current_and_new	请输入当前密码和新密码。
 msg_passwords_do_not_match	新密码与确认密码不一致。

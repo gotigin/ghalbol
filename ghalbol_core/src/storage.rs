@@ -561,9 +561,22 @@ pub fn change_password_v1(
         let secret = parse_secret_bytes_for_algorithm(algorithm, &secret_hex)?;
         let (ks, new_id) =
             create_keystore_v1_from_secret_with_algorithm(new_password, algorithm, &secret, None)?;
+        // Before the lock: the app may be stopped before it can say that the password is changed.
+        if let Err(e) = crate::preferences_v1::untold_lock_set(cfg, Some(hex::encode(&ks.kdf.salt))) {
+            crate::flow_log::warn("Storage", format!("the change of the password is not noted: {e}"));
+        }
         save_new_lock(cfg, &ks, new_password)?;
         Ok(new_id)
     })
+}
+
+/// The password was changed, and the app was stopped before it said so. False if it was stopped
+/// before the new lock was saved: then the old password is still the right one.
+pub(crate) fn password_change_untold_v1(cfg: &StorageConfig) -> Result<bool, KeystoreStorageError> {
+    let Some(salt) = crate::preferences_v1::untold_lock_get(cfg)? else {
+        return Ok(false);
+    };
+    Ok(load_keystore_v1(cfg)?.is_some_and(|stored| hex::encode(&stored.keystore.kdf.salt) == salt))
 }
 
 /// Open the identity of this device with its private key and algorithm, and protect it with

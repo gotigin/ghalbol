@@ -74,7 +74,7 @@ saved_prefix	Guardado
 
 # ——— Identity screen ———
 hint_unlock	Introduza a palavra-passe para desbloquear este dispositivo.
-hint_unlock_long	Introduza a palavra-passe para desbloquear este dispositivo. A palavra-passe da app cifra a sua identidade neste dispositivo e nunca é enviada para um servidor.
+hint_unlock_long	Introduza a palavra-passe para desbloquear este dispositivo. A palavra-passe da app cifra a sua conta neste dispositivo e nunca é enviada para um servidor.
 hint_create	Escolha uma palavra-passe.
 no_reset	Ninguém pode repor a sua palavra-passe, nem mesmo nós.
 log_out_body	As mensagens e chamadas não chegam a este dispositivo até introduzir de novo a palavra-passe. Nada é apagado.
@@ -85,8 +85,8 @@ password_hint	Palavra-passe
 private_key_hex	Chave privada (hex)
 unlock_with_biometrics	Desbloquear com impressão digital
 forgot_password	Esqueceu-se da palavra-passe?
-delete_identity	Eliminar a identidade deste dispositivo
-delete_identity_warning	Isto elimina a sua identidade deste dispositivo. Sem a chave privada e o respetivo algoritmo, as suas mensagens e contactos nunca mais poderão ser abertos. Guarde primeiro a chave e o algoritmo.
+delete_identity	Eliminar a conta deste dispositivo
+delete_identity_warning	Isto elimina a sua conta deste dispositivo. Sem a chave privada e o respetivo algoritmo, as suas mensagens e contactos nunca mais poderão ser abertos. Guarde primeiro a chave e o algoritmo.
 still_unlocking	Ainda a desbloquear…
 unlocking	A desbloquear…
 locked_hint	Introduza a palavra-passe para ver as conversas. A rede continua ligada.
@@ -155,6 +155,16 @@ nav_language	Idioma — idioma de apresentação da app
 nav_log	Registo da app — diagnóstico da sessão
 nav_about	Disponibilidade e Acerca de
 language_body	Escolha o idioma da app.
+region_world	Mundo
+region_india	Índia
+region_south_asia	Ásia Meridional
+region_east_asia	Ásia Oriental
+region_southeast_asia	Sudeste Asiático
+region_central_asia	Ásia Central
+region_middle_east	Médio Oriente
+region_europe	Europa
+region_africa	África
+region_americas	Américas
 current_password	Palavra-passe atual
 new_password	Nova palavra-passe
 confirm_new_password	Confirmar nova palavra-passe
@@ -196,7 +206,7 @@ err_call	Não foi possível estabelecer ou manter a chamada.
 err_file	Não foi possível enviar, receber ou guardar o ficheiro.
 err_picture	Não foi possível ler a imagem.
 err_invite	Não foi possível ler este convite.
-err_identity	Não foi possível abrir ou guardar a sua identidade.
+err_identity	Não foi possível abrir ou guardar a sua conta.
 err_security	Uma verificação de segurança falhou.
 err_network	Não foi possível ligar à rede GhalBol.
 err_message	Não foi possível processar a mensagem.
@@ -211,10 +221,10 @@ msg_app_namespace_required	É necessário o espaço de nomes da app.
 msg_invalid_app_namespace	Espaço de nomes da app inválido.
 msg_too_many_unlock_attempts	Demasiadas tentativas de desbloqueio. Tente novamente daqui a pouco.
 msg_wrong_password	Palavra-passe errada, ou os dados guardados estão danificados.
-msg_key_other_identity	Esta chave privada pertence a outra identidade.
-msg_identity_deleted	Identidade eliminada deste dispositivo
+msg_key_other_identity	Esta chave privada pertence a outra conta.
+msg_identity_deleted	Conta eliminada deste dispositivo
 msg_not_a_copy	Esse ficheiro não é uma conta do GhalBol.
-msg_reveal_key_warning	Quem tiver esta chave pode controlar esta identidade.
+msg_reveal_key_warning	Quem tiver esta chave pode controlar esta conta.
 msg_password_changed	Palavra-passe alterada. Exporte uma nova cópia. As cópias antigas continuam com a palavra-passe antiga.
 msg_enter_current_and_new	Introduza a palavra-passe atual e uma nova.
 msg_passwords_do_not_match	A nova palavra-passe e a confirmação não coincidem.

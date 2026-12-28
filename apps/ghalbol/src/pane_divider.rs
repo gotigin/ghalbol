@@ -212,10 +212,7 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn rail(window_w: f64) -> f64 {
-        if window_w >= 1100.0 { 220.0 } else { 176.0 }
-    }
+    use crate::rail::width as rail;
 
     #[test]
     fn neither_side_gets_too_small_on_any_window() {

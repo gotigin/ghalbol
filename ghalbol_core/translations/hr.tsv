@@ -74,7 +74,7 @@ saved_prefix	Spremljeno
 
 # ——— Identity screen ———
 hint_unlock	Unesite lozinku da biste otključali ovaj uređaj.
-hint_unlock_long	Unesite lozinku da biste otključali ovaj uređaj. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na poslužitelj.
+hint_unlock_long	Unesite lozinku da biste otključali ovaj uređaj. Lozinka aplikacije šifrira vaš račun na ovom uređaju i nikad se ne šalje na poslužitelj.
 hint_create	Odaberite lozinku.
 no_reset	Nitko ne može ponovno postaviti vašu lozinku, čak ni mi.
 log_out_body	Poruke i pozivi ne stižu na ovaj uređaj dok ponovno ne unesete lozinku. Ništa se ne briše.
@@ -85,8 +85,8 @@ password_hint	Lozinka
 private_key_hex	Privatni ključ (hex)
 unlock_with_biometrics	Otključaj otiskom prsta
 forgot_password	Zaboravili ste lozinku?
-delete_identity	Izbriši identitet s ovog uređaja
-delete_identity_warning	Ovo briše vaš identitet s ovog uređaja. Bez privatnog ključa i njegova algoritma vaše se poruke i kontakti više nikad neće moći otvoriti. Prvo spremite ključ i algoritam.
+delete_identity	Izbriši račun s ovog uređaja
+delete_identity_warning	Ovo briše vaš račun s ovog uređaja. Bez privatnog ključa i njegova algoritma vaše se poruke i kontakti više nikad neće moći otvoriti. Prvo spremite ključ i algoritam.
 still_unlocking	Još se otključava…
 unlocking	Otključavanje…
 locked_hint	Unesite lozinku za prikaz razgovora. Mreža ostaje povezana.
@@ -155,6 +155,16 @@ nav_language	Jezik — jezik prikaza ove aplikacije
 nav_log	Zapisnik aplikacije — dijagnostika sesije
 nav_about	Dostupnost i O aplikaciji
 language_body	Odaberite jezik ove aplikacije.
+region_world	Svijet
+region_india	Indija
+region_south_asia	Južna Azija
+region_east_asia	Istočna Azija
+region_southeast_asia	Jugoistočna Azija
+region_central_asia	Srednja Azija
+region_middle_east	Bliski istok
+region_europe	Europa
+region_africa	Afrika
+region_americas	Amerike
 current_password	Trenutačna lozinka
 new_password	Nova lozinka
 confirm_new_password	Potvrdite novu lozinku
@@ -196,7 +206,7 @@ err_call	Poziv se nije mogao uspostaviti ili nastaviti.
 err_file	Datoteka se nije mogla poslati, primiti ni spremiti.
 err_picture	Slika se nije mogla pročitati.
 err_invite	Ova se pozivnica nije mogla pročitati.
-err_identity	Vaš se identitet nije mogao otvoriti ni spremiti.
+err_identity	Vaš se račun nije mogao otvoriti ni spremiti.
 err_security	Sigurnosna provjera nije uspjela.
 err_network	Nije moguće doći do mreže GhalBol.
 err_message	Poruka se nije mogla obraditi.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Potreban je prostor imena aplikacije.
 msg_invalid_app_namespace	Prostor imena aplikacije nije valjan.
 msg_too_many_unlock_attempts	Previše pokušaja otključavanja. Pokušajte ponovno uskoro.
 msg_wrong_password	Pogrešna lozinka ili su spremljeni podaci oštećeni.
-msg_key_other_identity	Ovaj privatni ključ pripada drugom identitetu.
-msg_identity_deleted	Identitet je izbrisan s ovog uređaja
+msg_key_other_identity	Ovaj privatni ključ pripada drugom računu.
+msg_identity_deleted	Račun je izbrisan s ovog uređaja
 msg_not_a_copy	Ta datoteka nije GhalBol račun.
-msg_reveal_key_warning	Tko god ima ovaj ključ, može upravljati ovim identitetom.
+msg_reveal_key_warning	Tko god ima ovaj ključ, može upravljati ovim računom.
 msg_password_changed	Lozinka je promijenjena. Izvezite novu sigurnosnu kopiju. Starije kopije i dalje koriste staru lozinku.
 msg_enter_current_and_new	Unesite trenutačnu i novu lozinku.
 msg_passwords_do_not_match	Nova lozinka i potvrda se ne podudaraju.

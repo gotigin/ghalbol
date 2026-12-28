@@ -68,7 +68,7 @@ press_back_again_exit	Torna a prémer Enrere per sortir
 added	Contacte afegit
 saved_prefix	Desat
 hint_unlock	Introdueix la contrasenya per desbloquejar aquest dispositiu.
-hint_unlock_long	Introdueix la contrasenya per desbloquejar aquest dispositiu. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
+hint_unlock_long	Introdueix la contrasenya per desbloquejar aquest dispositiu. La contrasenya de l'aplicació xifra el teu compte en aquest dispositiu i mai no s'envia a cap servidor.
 hint_create	Tria una contrasenya.
 no_reset	Ningú no pot restablir la teva contrasenya, ni tan sols nosaltres.
 log_out_body	Els missatges i les trucades no arriben a aquest dispositiu fins que tornis a introduir la contrasenya. No s'esborra res.
@@ -79,8 +79,8 @@ password_hint	Contrasenya
 private_key_hex	Clau privada (hex)
 unlock_with_biometrics	Desbloqueja amb l'empremta
 forgot_password	Has oblidat la contrasenya?
-delete_identity	Suprimeix la identitat d'aquest dispositiu
-delete_identity_warning	Això suprimeix la teva identitat d'aquest dispositiu. Sense la clau privada i el seu algorisme, els teus missatges i contactes no es podran tornar a obrir mai més. Desa primer la clau i l'algorisme.
+delete_identity	Suprimeix el compte d'aquest dispositiu
+delete_identity_warning	Això suprimeix el teu compte d'aquest dispositiu. Sense la clau privada i el seu algorisme, els teus missatges i contactes no es podran tornar a obrir mai més. Desa primer la clau i l'algorisme.
 still_unlocking	Encara s'està desbloquejant…
 unlocking	S'està desbloquejant…
 locked_hint	Introdueix la contrasenya per mostrar els xats. La xarxa continua connectada.
@@ -143,6 +143,16 @@ nav_language	Idioma — idioma de l'aplicació
 nav_log	Registre de l'aplicació — diagnòstic de la sessió
 nav_about	Disponibilitat i Quant a
 language_body	Tria l'idioma d'aquesta aplicació.
+region_world	Món
+region_india	Índia
+region_south_asia	Àsia Meridional
+region_east_asia	Àsia Oriental
+region_southeast_asia	Sud-est asiàtic
+region_central_asia	Àsia Central
+region_middle_east	Orient Mitjà
+region_europe	Europa
+region_africa	Àfrica
+region_americas	Amèrica
 current_password	Contrasenya actual
 new_password	Contrasenya nova
 confirm_new_password	Confirma la contrasenya nova
@@ -180,7 +190,7 @@ err_call	No s'ha pogut connectar ni continuar la trucada.
 err_file	No s'ha pogut enviar, rebre ni desar el fitxer.
 err_picture	No s'ha pogut llegir la imatge.
 err_invite	No s'ha pogut llegir aquesta invitació.
-err_identity	No s'ha pogut obrir ni desar la teva identitat.
+err_identity	No s'ha pogut obrir ni desar el teu compte.
 err_security	Ha fallat una comprovació de seguretat.
 err_network	No s'ha pogut accedir a la xarxa de GhalBol.
 err_message	No s'ha pogut processar el missatge.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Cal l'espai de noms de l'aplicació.
 msg_invalid_app_namespace	L'espai de noms de l'aplicació no és vàlid.
 msg_too_many_unlock_attempts	Massa intents de desbloqueig. Torna-ho a provar d'aquí a una estona.
 msg_wrong_password	Contrasenya incorrecta, o les dades desades estan malmeses.
-msg_key_other_identity	Aquesta clau privada pertany a una altra identitat.
-msg_identity_deleted	S'ha suprimit la identitat d'aquest dispositiu
+msg_key_other_identity	Aquesta clau privada pertany a un altre compte.
+msg_identity_deleted	S'ha suprimit el compte d'aquest dispositiu
 msg_not_a_copy	Aquest fitxer no és un compte de GhalBol.
-msg_reveal_key_warning	Qualsevol persona amb aquesta clau pot controlar aquesta identitat.
+msg_reveal_key_warning	Qualsevol persona amb aquesta clau pot controlar aquest compte.
 msg_password_changed	S'ha canviat la contrasenya. Exporta una còpia de seguretat nova. Les còpies antigues continuen fent servir la contrasenya antiga.
 msg_enter_current_and_new	Introdueix la contrasenya actual i una de nova.
 msg_passwords_do_not_match	La contrasenya nova i la confirmació no coincideixen.

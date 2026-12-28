@@ -155,7 +155,18 @@
         remove_contact(other, &joined).unwrap();
         assert!(list_roster(other).unwrap().is_empty());
 
+        assert!(!password_change_untold(ns));
+        assert!(change_password(ns, "wrong horse", "new horse").is_err());
+        assert!(!password_change_untold(ns));
+        let old_lock = crate::storage::load_keystore_v1(&cfg(ns)).unwrap().unwrap().keystore;
         change_password(ns, "correct horse", "new horse").unwrap();
+        assert!(password_change_untold(ns), "stopped before the message");
+        let new_lock = crate::storage::load_keystore_v1(&cfg(ns)).unwrap().unwrap().keystore;
+        crate::storage::save_keystore_v1(&cfg(ns), &old_lock).unwrap();
+        assert!(!password_change_untold(ns), "stopped before the new lock was saved");
+        crate::storage::save_keystore_v1(&cfg(ns), &new_lock).unwrap();
+        password_change_told(ns);
+        assert!(!password_change_untold(ns));
         assert!(reveal_secret(ns, "new horse").is_ok());
         assert!(reveal_secret(ns, "correct horse").is_err());
 
@@ -166,6 +177,7 @@
         assert!(!keystore_exists(ns));
         assert!(!session_unlocked());
         assert!(running_session(ns).is_none());
+        assert_eq!(ui_locale(ns).as_deref(), Some("hi"), "the language belongs to the device");
     }
 
     const PEER: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
