@@ -368,6 +368,11 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(keep_password_button)).clicked(actions) {
             self.close_sheet(cx);
         }
+        if self.ui.button(cx, ids!(ask_button)).clicked(actions)
+            || self.ui.button(cx, ids!(ask_here_button)).clicked(actions)
+        {
+            self.open_page(cx, crate::app_ask_password::PAGE);
+        }
         if self.ui.button(cx, ids!(biometric_disable_button)).clicked(actions) {
             // Whoever switches it off is not asked again.
             host::note_fingerprint_offered();

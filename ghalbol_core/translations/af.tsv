@@ -177,6 +177,14 @@ status_away	Weg
 status_in_call	In ’n oproep
 clear	Maak skoon
 biometric_body	Maak GhalBol met jou vingerafdruk of gesig oop in plaas daarvan om jou wagwoord te tik. Jou wagwoord werk ook altyd.
+ask_password_title	Wanneer om die wagwoord te vra
+ask_away	Ná 5 minute weg
+ask_start	Wanneer GhalBol begin
+ask_start_body	Ook ná 'n opdatering, of nadat hierdie toestel herbegin het.
+ask_never	Moenie op hierdie toestel vra nie
+ask_never_body	Enigiemand wat hierdie toestel kan gebruik terwyl dit ontsluit is, kan jou kletse oopmaak.
+ask_password_note	"Sluit", "Meld af" en "Wys net hierdie klets" vra altyd. Jou wagwoord en jou privaat sleutel bly werk.
+ask_no_place	Hierdie toestel het geen veilige plek om jou sleutel te hou nie, daarom hou GhalBol aan met vra. Op Linux is GNOME Keyring of KWallet so 'n plek.
 enable	Skakel aan
 changing_password	Verander wagwoord…
 

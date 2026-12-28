@@ -165,6 +165,14 @@ status_away	Absent
 status_in_call	En una trucada
 clear	Esborra
 biometric_body	Obre GhalBol amb l'empremta o la cara en lloc d'escriure la contrasenya. La contrasenya també funciona sempre.
+ask_password_title	Quan s'ha de demanar la contrasenya
+ask_away	Després de 5 minuts fora
+ask_start	Quan s'inicia GhalBol
+ask_start_body	També després d'una actualització o de reiniciar aquest dispositiu.
+ask_never	No la demanis en aquest dispositiu
+ask_never_body	Qui pugui fer servir aquest dispositiu mentre està desbloquejat pot obrir els teus xats.
+ask_password_note	«Bloqueja», «Tanca la sessió» i «Mostra només aquest xat» la demanen sempre. La contrasenya i la clau privada continuen funcionant.
+ask_no_place	Aquest dispositiu no té cap lloc segur per desar la teva clau, així que GhalBol continua demanant la contrasenya. A Linux, GNOME Keyring o KWallet són un lloc així.
 enable	Activa
 changing_password	S'està canviant la contrasenya…
 notify_new_message	Missatge nou

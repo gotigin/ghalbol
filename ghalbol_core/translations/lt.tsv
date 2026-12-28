@@ -165,6 +165,14 @@ status_away	Nėra vietoje
 status_in_call	Skambučio metu
 clear	Išvalyti
 biometric_body	Atidarykite „GhalBol“ piršto atspaudu arba veidu, užuot rašę slaptažodį. Slaptažodis taip pat visada veikia.
+ask_password_title	Kada klausti slaptažodžio
+ask_away	Po 5 minučių nebuvimo
+ask_start	Kai „GhalBol“ paleidžiama
+ask_start_body	Taip pat po atnaujinimo arba šio įrenginio paleidimo iš naujo.
+ask_never	Šiame įrenginyje neklausti
+ask_never_body	Kas gali naudotis šiuo atrakintu įrenginiu, gali atidaryti jūsų pokalbius.
+ask_password_note	„Užrakinti“, „Atsijungti“ ir „Rodyti tik šį pokalbį“ klausia visada. Jūsų slaptažodis ir privatusis raktas veikia toliau.
+ask_no_place	Šiame įrenginyje nėra saugios vietos jūsų raktui, todėl „GhalBol“ klausia toliau. „Linux“ sistemoje tokia vieta yra „GNOME Keyring“ arba „KWallet“.
 enable	Įjungti
 changing_password	Keičiamas slaptažodis…
 notify_new_message	Nauja žinutė

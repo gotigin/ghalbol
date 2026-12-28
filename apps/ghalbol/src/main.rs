@@ -22,6 +22,7 @@ mod hub_history;
 mod env_load;
 mod bg_jobs;
 mod app_actions;
+mod app_ask_password;
 mod app_call;
 mod app_camera;
 mod app_chat;
@@ -261,6 +262,9 @@ pub struct App {
     /// The soft keyboard is on the screen: Back closes it first.
     #[rust]
     keyboard_up: bool,
+    /// The app sent the keyboard away with the password page; it is still sliding down.
+    #[rust]
+    keyboard_leaving: bool,
     /// When a key of a hardware keyboard was pressed last.
     #[rust]
     key_pressed: Option<std::time::Instant>,
@@ -351,6 +355,19 @@ pub struct App {
     seen_lang: f64,
     #[rust]
     seen_person: f64,
+    #[rust]
+    seen_ask: f64,
+    /// A tap on "When to ask for the password" is being carried out.
+    #[rust]
+    ask_changing: bool,
+    /// Since when the password page is hidden, because this device doesn't ask and the account is
+    /// being opened.
+    #[rust]
+    password_page_hidden: Option<std::time::Instant>,
+    /// The call that was on when the app left the screen.
+    #[cfg(target_os = "android")]
+    #[rust]
+    call_when_left: Option<String>,
     /// The Contacts tab as drawn: what it says without contacts, then names and keys.
     #[rust]
     contact_rows: Option<(String, Vec<(String, String)>)>,
@@ -529,6 +546,9 @@ impl AppMain for App {
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
                     languages: []
+                    asks: []
+                    ask: ""
+                    ask_gen: 0
                     people: []
                     people_action: ""
                     // The Contacts tab, and what it says while there are none.
@@ -585,6 +605,9 @@ fn link_argument() -> Option<String> {
 
 impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
+        if self.keyboard_already_left(cx, event) {
+            return;
+        }
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.mask_fields_again(cx);
             self.show_switches_again(cx);
@@ -619,7 +642,7 @@ impl App {
             self.begin_new_account();
             #[cfg(not(target_os = "android"))]
             ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
-            self.speaker_on = true;
+            self.speaker_on = host::speaker_on();
             self.roster_ver = u64::MAX;
             #[cfg(target_os = "android")]
             if look::install_android_context() {
@@ -656,12 +679,15 @@ impl App {
             self.push_identity_copy(cx);
             self.apply_language(cx);
             self.show_joined_session(cx);
+            self.open_without_password(cx);
             self.refresh_call_line(cx);
         }
         match event {
             Event::Shutdown | Event::QuitRequested(_) => {
                 self.save_drafts(cx);
-                let _ = host::end_call();
+                if !matches!(event, Event::Shutdown) || host::window_ends_call() {
+                    let _ = host::end_call();
+                }
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
                     host::leave_to_next_copy();
@@ -804,8 +830,11 @@ impl App {
             Event::Background => {
                 host::set_app_visible(false);
                 self.ask_fingerprint = false;
+                self.note_away();
             }
             Event::Foreground | Event::Resume => {
+                // First, so that no chat counts as read.
+                self.lock_after_long_away(cx);
                 host::set_app_visible(true);
                 // A photo or file that came while the system's file picker was in front was counted
                 // as unread. The open chat is being read again.
@@ -819,6 +848,11 @@ impl App {
                 self.open_new_link(cx);
                 // Not on `Resume` alone: the phone's own question may have been the pause before it.
                 self.ask_fingerprint |= matches!(event, Event::Foreground);
+                self.follow_device_language(cx);
+                if self.session.is_none() || self.ui_locked {
+                    // The person may have removed their fingers from the phone meanwhile.
+                    self.push_identity_copy(cx);
+                }
             }
             _ => {}
         }
@@ -849,6 +883,7 @@ impl App {
         self.sync_no_reply(cx);
         self.sync_play(cx);
         self.sync_language(cx);
+        self.sync_ask_password(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
             let due = take_signal();

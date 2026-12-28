@@ -177,6 +177,14 @@ status_away	Awm lo
 status_in_call	Call-ah
 clear	Thai fai
 biometric_body	Password ziah ai chuan i kutzungpui hniak emaw hmai hmangin GhalBol hawng rawh. I password pawh a hman theih reng.
+ask_password_title	Engtikah nge password zawh tur
+ask_away	Minute 5 awm loh hnuah
+ask_start	GhalBol a intan hian
+ask_start_body	Update hnuah emaw, he device hi restart hnuah pawh.
+ask_never	He device-ah hian zawt suh
+ask_never_body	He device hi a inhawn laia hmang thei apiangin i chat-te an hawng thei.
+ask_password_note	"Khar", "Chhuak" leh "He chat chauh hi entir rawh" chuan an zawt fo. I password leh i private key a la hman theih reng.
+ask_no_place	He device-ah hian i key dahna tur hmun him a awm lo, chuvangin GhalBol chuan a zawt zel ang. Linux-ah chuan GNOME Keyring emaw KWallet emaw hi chutiang hmun chu a ni.
 enable	Tih nung
 changing_password	Password thlak mek…
 

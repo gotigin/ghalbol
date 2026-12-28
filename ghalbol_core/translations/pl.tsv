@@ -177,6 +177,14 @@ status_away	Zaraz wracam
 status_in_call	W trakcie rozmowy
 clear	Wyczyść
 biometric_body	Otwieraj GhalBol odciskiem palca lub twarzą zamiast wpisywać hasło. Hasło też zawsze działa.
+ask_password_title	Kiedy pytać o hasło
+ask_away	Po 5 minutach nieobecności
+ask_start	Gdy GhalBol się uruchamia
+ask_start_body	Także po aktualizacji lub ponownym uruchomieniu tego urządzenia.
+ask_never	Nie pytaj na tym urządzeniu
+ask_never_body	Każdy, kto może używać tego urządzenia, gdy jest odblokowane, może otworzyć Twoje czaty.
+ask_password_note	„Zablokuj”, „Wyloguj” i „Pokaż tylko ten czat” zawsze pytają. Twoje hasło i klucz prywatny nadal działają.
+ask_no_place	To urządzenie nie ma bezpiecznego miejsca na Twój klucz, więc GhalBol nadal będzie pytać. W systemie Linux takim miejscem jest GNOME Keyring lub KWallet.
 enable	Włącz
 changing_password	Zmienianie hasła…
 

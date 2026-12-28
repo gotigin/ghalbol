@@ -33,6 +33,8 @@ pub enum UnlockOutcome {
     RelockOk {
         public_key_hex: String,
     },
+    /// The app started, and this device doesn't ask for the password. Without an account it does now.
+    Kept(String),
     Err(String),
     /// The phone's question for the fingerprint did not open the app.
     NoFingerprint(host::NoFingerprint),
@@ -98,6 +100,44 @@ pub fn start_biometric_unlock(namespace: String, relock_only: bool) -> bool {
             wake_ui();
         });
     true
+}
+
+/// Open the account with the key kept on this device, and its network. On Android a start without a
+/// window and the window can come together: the second one waits and finds it open.
+pub(crate) fn open_kept_account(namespace: &str) -> Option<String> {
+    static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+    let _one = lock_slot(&ONE_AT_A_TIME);
+    host::open_without_password(namespace)?;
+    Some(network_status(namespace))
+}
+
+/// Open the account with the key kept on this device, in the unlock slot: the system's key store can
+/// take a moment.
+pub fn start_kept_account(namespace: String) {
+    lock_slot(unlock_slot()).busy = true;
+    let started = std::thread::Builder::new().name("ghalbol-kept-account".into()).spawn(move || {
+        let net_status = open_kept_account(&namespace).unwrap_or_default();
+        *lock_slot(unlock_slot()) = UnlockSlot { busy: false, result: Some(UnlockOutcome::Kept(net_status)) };
+        wake_ui();
+    });
+    if started.is_err() {
+        lock_slot(unlock_slot()).busy = false;
+    }
+}
+
+static ASK_CHANGED: Mutex<Option<Result<(), String>>> = Mutex::new(None);
+
+/// Change how often this device asks. The desktop may ask for the password of its key store.
+pub fn start_ask_change(namespace: String, ask: host::AskPassword) {
+    let _ = std::thread::Builder::new().name("ghalbol-ask-password".into()).spawn(move || {
+        let done = host::set_ask_password(&namespace, ask);
+        *lock_slot(&ASK_CHANGED) = Some(done);
+        wake_ui();
+    });
+}
+
+pub fn take_ask_change() -> Option<Result<(), String>> {
+    lock_slot(&ASK_CHANGED).take()
 }
 
 type FingerprintResult = Result<(), host::NoFingerprint>;

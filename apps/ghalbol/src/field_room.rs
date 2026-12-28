@@ -76,7 +76,10 @@ impl App {
 
     /// Pages where every row is a choice of its own have no button at the bottom.
     pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
-        let is_list = matches!(self.page.as_str(), "blocked" | "lang" | "copies_kept" | crate::app_code::SHOWN);
+        let is_list = matches!(
+            self.page.as_str(),
+            "blocked" | "lang" | "copies_kept" | crate::app_code::SHOWN | crate::app_ask_password::PAGE
+        );
         let nobody = self.page == crate::app_forward::PAGE && !self.forward.as_ref().is_some_and(|f| f.has_people());
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
         let shown = room && !is_list && !nobody;

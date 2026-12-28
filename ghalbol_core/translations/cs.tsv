@@ -177,6 +177,14 @@ status_away	Pryč
 status_in_call	Při hovoru
 clear	Vymazat
 biometric_body	Otevírejte GhalBol otiskem prstu nebo obličejem místo psaní hesla. Heslo funguje také vždy.
+ask_password_title	Kdy se ptát na heslo
+ask_away	Po 5 minutách mimo aplikaci
+ask_start	Při spuštění GhalBol
+ask_start_body	Také po aktualizaci nebo po restartu tohoto zařízení.
+ask_never	Na tomto zařízení se neptat
+ask_never_body	Kdo může používat toto odemčené zařízení, může otevřít vaše chaty.
+ask_password_note	„Zamknout“, „Odhlásit se“ a „Zobrazit jen tento chat“ se ptají vždy. Vaše heslo i soukromý klíč fungují dál.
+ask_no_place	Toto zařízení nemá bezpečné místo pro váš klíč, proto se GhalBol bude ptát dál. V Linuxu je takovým místem GNOME Keyring nebo KWallet.
 enable	Zapnout
 changing_password	Měnění hesla…
 

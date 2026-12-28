@@ -1,5 +1,6 @@
 //! Voice/video calls, speaker, mic, and call chrome helpers.
 
+use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use serde_json::{Value, json};
@@ -102,21 +103,6 @@ pub fn set_app_locked(locked: bool) {
     }
 }
 
-/// The person tapped **Lock** and has not opened the app since.
-static LOCKED_BY_PERSON: AtomicBool = AtomicBool::new(false);
-
-/// **Lock** holds until the password, the key or the fingerprint opens the app, also when its window
-/// is closed meanwhile.
-pub fn hold_lock(hold: bool) {
-    LOCKED_BY_PERSON.store(hold, Ordering::SeqCst);
-}
-
-/// Whether a new window of the running app asks for the password. Not because Android closed the
-/// last one: only after **Lock**, or while somebody else may hold the device.
-pub fn new_window_is_locked() -> bool {
-    LOCKED_BY_PERSON.load(Ordering::SeqCst) || super::names_only_one()
-}
-
 #[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
 pub(crate) fn app_locked() -> bool {
     APP_LOCKED.load(Ordering::SeqCst)
@@ -210,6 +196,29 @@ pub fn set_call_camera_enabled(enabled: bool) -> Result<(), String> {
     json_error(&p2p_runtime::p2p_call_video(&cfg), "could not change camera")
 }
 
+/// Which call the microphone is muted in, and whether the loudspeaker is off: a new window of the app
+/// has to show what the last one set.
+static MUTED_IN: Mutex<Option<String>> = Mutex::new(None);
+static SPEAKER_OFF: AtomicBool = AtomicBool::new(false);
+
+/// The microphone is muted in the call that is on.
+pub fn mic_muted() -> bool {
+    let muted_in = MUTED_IN.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    muted_in.is_some() && current_call().ok().map(|(call_id, _)| call_id) == muted_in
+}
+
+pub fn speaker_on() -> bool {
+    !SPEAKER_OFF.load(Ordering::SeqCst)
+}
+
+/// At the end of a window: it takes the call along, unless Android closed it to make the next one.
+pub fn window_ends_call() -> bool {
+    #[cfg(target_os = "android")]
+    return crate::android_biometric::activity_finishing().unwrap_or(true);
+    #[cfg(not(target_os = "android"))]
+    true
+}
+
 pub fn set_speaker(on: bool) -> Result<(), String> {
     crate::call_media::set_desktop_speaker_on(on);
     #[cfg(target_os = "android")]
@@ -222,6 +231,7 @@ pub fn set_speaker(on: bool) -> Result<(), String> {
         });
         json_error(&p2p_runtime::p2p_call_media(&cfg), "could not change speaker")?;
     }
+    SPEAKER_OFF.store(!on, Ordering::SeqCst);
     Ok(())
 }
 
@@ -232,7 +242,9 @@ pub fn set_mic_muted(muted: bool) -> Result<(), String> {
         "call_id": call_id,
         "muted": muted,
     });
-    json_error(&p2p_runtime::p2p_call_media(&cfg), "could not change mute")
+    json_error(&p2p_runtime::p2p_call_media(&cfg), "could not change mute")?;
+    *MUTED_IN.lock().unwrap_or_else(|e| e.into_inner()) = muted.then_some(call_id);
+    Ok(())
 }
 
 fn current_call() -> Result<(String, String), String> {

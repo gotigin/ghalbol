@@ -305,6 +305,9 @@ impl App {
         self.close_photo(cx);
         self.close_camera_page(cx);
         self.close_message_menu(cx);
+        if screen != "identity" && self.ui.widget(cx, ids!(identity_view)).visible() {
+            self.send_keyboard_away(cx);
+        }
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
@@ -1206,13 +1209,15 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
-                host::hold_lock(false);
+                host::opened_by_person(&self.namespace);
                 self.set_only_chat(false);
                 self.use_key = false;
                 self.by_code = false;
                 self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
-                self.show_hub(cx, &public_key_hex, "");
+                if !self.offer_for_new_account(cx) {
+                    self.show_hub(cx, &public_key_hex, "");
+                }
             }
             crate::bg_jobs::UnlockOutcome::Session {
                 session,
@@ -1232,7 +1237,7 @@ impl App {
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
                 self.ui_locked = false;
-                host::hold_lock(false);
+                host::opened_by_person(&self.namespace);
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
@@ -1261,6 +1266,7 @@ impl App {
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
                 self.show_identity_error(cx, &e);
             }
+            crate::bg_jobs::UnlockOutcome::Kept(net_status) => self.show_kept_account(cx, net_status),
             crate::bg_jobs::UnlockOutcome::NoFingerprint(no) => self.show_no_fingerprint(cx, no),
         }
     }
@@ -1432,7 +1438,7 @@ impl App {
     /// that is on shows over its password screen.
     pub(crate) fn join_running_session(&mut self) {
         self.session = host::running_session(&self.namespace);
-        self.ui_locked = self.session.is_some() && host::new_window_is_locked();
+        self.ui_locked = self.session.is_some() && host::new_window_is_locked(&self.namespace);
         // The last window may have left with a chat open; nobody reads it now.
         host::set_open_room(None);
         if self.session.is_some() {
@@ -1474,8 +1480,10 @@ impl App {
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.end_live();
         self.ui_locked = true;
-        host::hold_lock(true);
+        host::hold_lock(&self.namespace);
         self.offer_password.clear();
+        // An offer that was open comes again after the password.
+        self.must_choose_copies = false;
         self.ask_fingerprint = true;
         self.forget_messages(cx);
         self.use_key = false;
@@ -1571,7 +1579,7 @@ impl App {
         self.page.clear();
         self.end_live();
         self.save_drafts(cx);
-        host::lock();
+        host::log_out(&self.namespace);
         self.forget_messages(cx);
         self.session = None;
         self.offer_password.clear();
@@ -1635,10 +1643,10 @@ impl App {
         }
         self.page = page.to_string();
         // Here and not in show_sheet: the language page opens without that, and must not keep the
-        // button of the fingerprint offer.
-        self.ui
-            .widget(cx, ids!(keep_password_button))
-            .set_visible(cx, page == crate::app_fingerprint::PAGE);
+        // buttons of the fingerprint offer.
+        for id in [ids!(keep_password_button), ids!(ask_here_button)] {
+            self.ui.widget(cx, id).set_visible(cx, page == crate::app_fingerprint::PAGE);
+        }
     }
 
     pub(crate) fn show_sheet(&mut self, cx: &mut Cx, page: &str, title: &str, body: String, action: &str) {
@@ -1675,6 +1683,7 @@ impl App {
             mod.state.sheet_title = #(title)
             mod.state.sheet_body = #(body)
             mod.state.languages = []
+            mod.state.asks = []
             mod.state.people = []
             mod.state.people_action = ""
             ui.sheet_action.set_text(#(action))
@@ -1879,6 +1888,7 @@ impl App {
                 &i18n::tr("enable"),
             ),
             crate::app_fingerprint::PAGE => self.show_fingerprint_offer(cx),
+            crate::app_ask_password::PAGE => self.show_ask_password(cx),
             "about" => {
                 let status = host::availability_status();
                 let status_line = if status.is_empty() {
@@ -1983,6 +1993,33 @@ impl App {
         // A field on a screen that is hidden in the same step never hears that it lost the
         // focus, and would leave the keyboard up.
         cx.hide_text_ime();
+    }
+
+    /// The page behind the password page gets the whole screen at once: while the keyboard slides
+    /// down, the title and the bottom bar would otherwise be missing.
+    fn send_keyboard_away(&mut self, cx: &mut Cx) {
+        if !self.keyboard_up {
+            return;
+        }
+        Self::close_keyboard(cx);
+        let time = cx.seconds_since_app_start();
+        self.on_event(cx, &Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { time }));
+        self.keyboard_leaving = true;
+    }
+
+    /// What Android still reports about a keyboard that `send_keyboard_away` sent away. As soon as
+    /// a field has the cursor, the reports count again.
+    pub(crate) fn keyboard_already_left(&mut self, cx: &Cx, event: &Event) -> bool {
+        let Event::VirtualKeyboard(change) = event else {
+            return false;
+        };
+        let ignore = self.keyboard_leaving && cx.has_key_focus(Area::Empty);
+        let still_sliding = matches!(
+            change,
+            VirtualKeyboardEvent::DidShow { .. } | VirtualKeyboardEvent::WillShow { .. }
+        );
+        self.keyboard_leaving = ignore && still_sliding;
+        ignore
     }
 
     /// Status line above the transcript / call chrome.

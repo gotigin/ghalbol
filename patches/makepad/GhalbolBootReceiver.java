@@ -10,8 +10,9 @@ import android.content.Intent;
 import android.os.Build;
 
 /**
- * After a phone restart (or an app update), GhalBol is not running: the Makepad activity is
- * the process, and the identity stays locked until the person unlocks it. Android 10+ does not
+ * After a phone restart (or an app update), GhalBol is not running. If the person chose that this
+ * device does not ask for the password, {@link GhalbolStart} opens the account here. Otherwise the
+ * identity stays locked until the person unlocks it. Android 10+ does not
  * let an app open its own screen from the background, so instead post a firm notification
  * whose tap opens the app (a notification tap is an allowed activity start).
  *
@@ -25,7 +26,7 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
     private static final int UNLOCK_NOTIFICATION_ID = 71002;
 
     @Override
-    public void onReceive(Context context, Intent intent) {
+    public void onReceive(final Context context, Intent intent) {
         if (intent == null) {
             return;
         }
@@ -60,11 +61,24 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
         } else {
             return;
         }
-        try {
-            postUnlockNotice(context, title, body);
-        } catch (RuntimeException ignored) {
-            // Never crash the receiver (e.g. notifications not allowed on Android 13+).
-        }
+        final PendingResult result = goAsync();
+        GhalbolStart.open(
+                context,
+                new GhalbolStart.Done() {
+                    @Override
+                    public void done(boolean open) {
+                        try {
+                            if (!open) {
+                                postUnlockNotice(context, title, body);
+                            }
+                        } catch (RuntimeException ignored) {
+                            // Never crash the receiver (e.g. notifications not allowed on
+                            // Android 13+).
+                        } finally {
+                            result.finish();
+                        }
+                    }
+                });
     }
 
     /** The process was ended in the background: the same notice, without a reason to explain. */

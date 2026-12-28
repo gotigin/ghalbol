@@ -210,8 +210,34 @@ if [[ "$GHALBOL_ENV" == "production" && ( "$MODE" == "build" || "$MODE" == "buil
   fi
 fi
 
+# With an id, Google Play finds the function names that belong to a crash report.
+if [[ "${#EXTRA[@]}" -gt 0 ]]; then
+  RUSTFLAGS+=" -C link-arg=-Wl,--build-id=sha1"
+fi
+
 # cargo-makepad reads its own options, the signing ones too, only before the command.
-cargo makepad android --sdk-path="$SDK_DIR" "${ID_ARGS[@]}" "${SIGN_ARGS[@]}" "$MODE" -p ghalbol_app "${EXTRA[@]}"
+# GHALBOL_ANDROID_ABIS=armv7 or aarch64,armv7,x86_64 for other processors; the store has aarch64 alone.
+ABIS="${GHALBOL_ANDROID_ABIS:-aarch64}"
+cargo makepad android --sdk-path="$SDK_DIR" --abi="$ABIS" "${ID_ARGS[@]}" "${SIGN_ARGS[@]}" "$MODE" -p ghalbol_app "${EXTRA[@]}"
 if [[ "$MODE" == "build" || "$MODE" == "build-aab" ]]; then
   echo "Finished. Artifacts under target/makepad-android-apk/."
+fi
+
+# The function names for Google Play, to upload beside the bundle: one folder per processor.
+if [[ "$MODE" == "build-aab" ]]; then
+  SYMBOLS="$(mktemp -d)"
+  trap 'rm -rf "$SYMBOLS"' EXIT
+  for abi in ${ABIS//,/ }; do
+    case "$abi" in
+      aarch64) triple=aarch64-linux-android folder=arm64-v8a ;;
+      armv7) triple=armv7-linux-androideabi folder=armeabi-v7a ;;
+      x86_64) triple=x86_64-linux-android folder=x86_64 ;;
+      *) echo "error: no folder for the symbols of $abi" >&2; exit 1 ;;
+    esac
+    mkdir "$SYMBOLS/$folder"
+    cp "$ROOT/target/android/$triple/release/libghalbol_app.so" "$SYMBOLS/$folder/libmakepad.so"
+  done
+  rm -f "$ROOT/target/native-debug-symbols.zip"
+  (cd "$SYMBOLS" && zip -qr "$ROOT/target/native-debug-symbols.zip" .)
+  echo "Function names for Google Play: target/native-debug-symbols.zip."
 fi

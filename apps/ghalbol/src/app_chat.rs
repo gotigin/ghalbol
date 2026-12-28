@@ -280,6 +280,7 @@ impl App {
             mod.state.sheet_title = #(lang_title)
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
+            mod.state.asks = []
             mod.state.people = []
             true
         });
@@ -575,6 +576,11 @@ impl App {
         self.lang = code.clone();
         i18n::set_lang(&code);
         let _ = host::set_ui_locale(&self.namespace, &code);
+        self.show_new_language(cx);
+        self.close_sheet(cx);
+    }
+
+    fn show_new_language(&mut self, cx: &mut Cx) {
         self.apply_language(cx);
         // Texts painted from Rust (not chrome labels) pick up the new words.
         self.push_identity_copy(cx);
@@ -585,7 +591,20 @@ impl App {
         self.refresh_transcript(cx);
         self.painted_call_strip.clear();
         self.refresh_call_line(cx);
-        self.close_sheet(cx);
+    }
+
+    /// Whoever chose no language in the app has the one of the device, also when that changes while the
+    /// app is open.
+    #[cfg(target_os = "android")]
+    pub(crate) fn follow_device_language(&mut self, cx: &mut Cx) {
+        let code = i18n::system_code();
+        if self.namespace.is_empty() || code == self.lang || host::ui_locale(&self.namespace).is_some() {
+            return;
+        }
+        i18n::set_lang(&code);
+        self.lang = code;
+        // An open page keeps its words until it is opened again: something may be typed there.
+        self.show_new_language(cx);
     }
 
     /// Getting an account back brings its language along.
@@ -701,6 +720,9 @@ impl App {
         self.push_copies_texts(cx);
         self.push_code_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
+        for id in [ids!(ask_button), ids!(ask_here_button)] {
+            self.ui.button(cx, id).set_text(cx, &tx("ask_password_title"));
+        }
         self.push_invite_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
@@ -1430,6 +1452,8 @@ impl App {
         self.apply_copies_result(cx);
         self.take_fingerprint_on(cx);
         self.take_found_password(cx);
+        self.take_ask_password(cx);
+        self.stop_hiding_password_page(cx);
         self.ask_fingerprint_when_due(cx);
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {

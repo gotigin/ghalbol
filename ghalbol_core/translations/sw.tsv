@@ -177,6 +177,14 @@ status_away	Sipo
 status_in_call	Nipo kwenye simu
 clear	Futa
 biometric_body	Fungua GhalBol kwa alama ya kidole au uso wako badala ya kuandika nenosiri. Nenosiri lako pia hufanya kazi kila wakati.
+ask_password_title	Wakati wa kuomba nenosiri
+ask_away	Baada ya kuwa mbali dakika 5
+ask_start	GhalBol inapoanza
+ask_start_body	Pia baada ya sasisho, au baada ya kifaa hiki kuwashwa upya.
+ask_never	Usiombe kwenye kifaa hiki
+ask_never_body	Yeyote anayeweza kutumia kifaa hiki kikiwa kimefunguliwa anaweza kufungua gumzo zako.
+ask_password_note	"Funga", "Ondoka" na "Onyesha gumzo hili tu" huomba kila wakati. Nenosiri lako na ufunguo wako binafsi vinaendelea kufanya kazi.
+ask_no_place	Kifaa hiki hakina mahali salama pa kuweka ufunguo wako, kwa hivyo GhalBol itaendelea kuomba. Kwenye Linux, GNOME Keyring au KWallet ni mahali kama hapo.
 enable	Washa
 changing_password	Inabadilisha nenosiri…
 

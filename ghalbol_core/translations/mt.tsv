@@ -177,6 +177,14 @@ status_away	Barra
 status_in_call	F'sejħa
 clear	Ħassar
 biometric_body	Iftaħ GhalBol bil-marka ta' sebgħek jew b'wiċċek minflok tikteb il-password. Il-password tiegħek ukoll taħdem dejjem.
+ask_password_title	Meta tintalab il-password
+ask_away	Wara 5 minuti 'l bogħod
+ask_start	Meta jibda GhalBol
+ask_start_body	Ukoll wara aġġornament, jew wara li dan l-apparat jerġa' jibda.
+ask_never	Titlobx fuq dan l-apparat
+ask_never_body	Kull min jista' juża dan l-apparat waqt li jkun miftuħ jista' jiftaħ iċ-chats tiegħek.
+ask_password_note	"Sakkar", "Oħroġ" u "Uri dan iċ-chat biss" dejjem jitolbuha. Il-password u ċ-ċavetta privata tiegħek jibqgħu jaħdmu.
+ask_no_place	Dan l-apparat m'għandux post sigur għaċ-ċavetta tiegħek, għalhekk GhalBol jibqa' jitlob. Fuq Linux, GNOME Keyring jew KWallet huwa post bħal dan.
 enable	Attiva
 changing_password	Qed tinbidel il-password…
 

@@ -1,0 +1,27 @@
+diff --git a/platform/src/draw_vars.rs b/platform/src/draw_vars.rs
+index e1845b998..b2d216270 100644
+--- a/platform/src/draw_vars.rs
++++ b/platform/src/draw_vars.rs
+@@ -53,10 +53,22 @@ pub struct DrawVars {
+     pub texture_slots: [Option<Texture>; DRAW_CALL_TEXTURE_SLOTS],
+     #[rust]
+     pub uniform_buffer_slots: [Option<UniformBuffer>; DRAW_CALL_UNIFORM_BUFFER_SLOTS],
++    /// Ghalbol: 32-bit ARM would otherwise put 4 bytes of padding behind `dyn_instances`.
++    #[cfg(target_arch = "arm")]
++    #[rust]
++    pub dyn_instances_fill: u32,
+     #[rust([0f32; DRAW_CALL_DYN_INSTANCES])]
+     pub dyn_instances: [f32; DRAW_CALL_DYN_INSTANCES],
+ }
+ 
++// Ghalbol: `as_slice` reads on into the fields behind this struct, so nothing may lie between.
++#[cfg(target_os = "android")]
++const _: () = assert!(
++    std::mem::size_of::<DrawVars>()
++        == std::mem::offset_of!(DrawVars, dyn_instances)
++            + std::mem::size_of::<[f32; DRAW_CALL_DYN_INSTANCES]>()
++);
++
+ impl ScriptHook for DrawVars {
+     fn on_after_apply(
+         &mut self,

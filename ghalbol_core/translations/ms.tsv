@@ -165,6 +165,14 @@ status_away	Tiada di tempat
 status_in_call	Dalam panggilan
 clear	Kosongkan
 biometric_body	Buka GhalBol dengan cap jari atau wajah anda tanpa menaip kata laluan. Kata laluan anda juga sentiasa berfungsi.
+ask_password_title	Bila hendak meminta kata laluan
+ask_away	Selepas 5 minit ditinggalkan
+ask_start	Apabila GhalBol bermula
+ask_start_body	Juga selepas kemas kini, atau selepas peranti ini dimulakan semula.
+ask_never	Jangan minta pada peranti ini
+ask_never_body	Sesiapa yang boleh menggunakan peranti ini semasa tidak berkunci boleh membuka sembang anda.
+ask_password_note	"Kunci", "Log keluar" dan "Tunjukkan sembang ini sahaja" sentiasa meminta. Kata laluan dan kunci peribadi anda terus berfungsi.
+ask_no_place	Peranti ini tiada tempat selamat untuk menyimpan kunci anda, jadi GhalBol terus meminta. Pada Linux, GNOME Keyring atau KWallet ialah tempat sebegitu.
 enable	Dayakan
 changing_password	Menukar kata laluan…
 notify_new_message	Mesej baharu

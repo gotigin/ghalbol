@@ -177,6 +177,14 @@ status_away	Maqan
 status_in_call	Wicitaan ku jira
 clear	Tirtir
 biometric_body	Ku fur GhalBol farahaaga ama wejigaaga halkii aad ka qori lahayd erayga sirta. Erayga sirtaaduna mar walba wuu shaqeeyaa.
+ask_password_title	Goorma la weydiiyo erayga sirta
+ask_away	5 daqiiqo oo maqnaansho ah ka dib
+ask_start	Marka GhalBol bilaabmo
+ask_start_body	Sidoo kale cusboonaysiin ka dib, ama marka qalabkani dib u bilaabmo.
+ask_never	Ha ku weydiin qalabkan
+ask_never_body	Qof kasta oo isticmaali kara qalabkan isagoo furan wuxuu furi karaa wada sheekaysigaaga.
+ask_password_note	"Xidh", "Ka bax" iyo "Muuji sheekadan oo keliya" mar walba way weydiiyaan. Erayga sirtaada iyo furahaaga gaarka ah way sii shaqeeyaan.
+ask_no_place	Qalabkani ma laha meel ammaan ah oo furahaaga lagu kaydiyo, sidaa darteed GhalBol way sii weydiin doontaa. Linux, GNOME Keyring ama KWallet waa meel noocaas ah.
 enable	Daar
 changing_password	Waa la beddelayaa erayga sirta…
 

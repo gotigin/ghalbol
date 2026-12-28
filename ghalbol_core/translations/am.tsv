@@ -177,6 +177,14 @@ status_away	የለሁም
 status_in_call	ጥሪ ላይ ነኝ
 clear	አጽዳ
 biometric_body	የይለፍ ቃልዎን ከመጻፍ ይልቅ GhalBolን በጣት አሻራዎ ወይም በፊትዎ ይክፈቱ። የይለፍ ቃልዎም ሁልጊዜ ይሠራል።
+ask_password_title	የይለፍ ቃሉ መቼ ይጠየቅ
+ask_away	ከ5 ደቂቃ ርቀት በኋላ
+ask_start	GhalBol ሲጀምር
+ask_start_body	ከዝማኔ በኋላ ወይም ይህ መሣሪያ እንደገና ሲጀምርም።
+ask_never	በዚህ መሣሪያ ላይ አትጠይቅ
+ask_never_body	ይህ መሣሪያ ተከፍቶ እያለ ሊጠቀምበት የሚችል ማንኛውም ሰው ውይይቶችዎን መክፈት ይችላል።
+ask_password_note	"ቆልፍ"፣ "ውጣ" እና "ይህን ውይይት ብቻ አሳይ" ሁልጊዜ ይጠይቃሉ። የይለፍ ቃልዎ እና የግል ቁልፍዎ መሥራታቸውን ይቀጥላሉ።
+ask_no_place	ይህ መሣሪያ ቁልፍዎን የሚያስቀምጥበት ደህንነቱ የተጠበቀ ቦታ የለውም፤ ስለዚህ GhalBol መጠየቁን ይቀጥላል። በLinux ላይ GNOME Keyring ወይም KWallet እንዲህ ያለ ቦታ ነው።
 enable	አንቃ
 changing_password	የይለፍ ቃል በመቀየር ላይ…
 

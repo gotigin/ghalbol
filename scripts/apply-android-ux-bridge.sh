@@ -49,10 +49,13 @@ SDK_RS=$ANDROID/sdk.rs
 # up to 16 points per pixel), as on Linux. Android never uses it, and an old tablet compiled it for 45 s.
 # android_window_made_anew: when Android closes the window and opens the next at once in the same process,
 # the next one waits until the drawing thread of the last has ended, which swallowed its first messages.
+# android_display_size: a new display size counts as soon as the app is in front again.
+# arm32_no_gap_in_draw_vars: on 32-bit ARM the numbers of every letter were read one place too early: no text.
 # aab_resource_numbers: the app in a Play bundle finds its resources (docs/PUBLISH_PLAY_STORE.md).
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
-  keyboard_room_without_field aab_resource_numbers android_window_made_anew)
+  keyboard_room_without_field aab_resource_numbers android_window_made_anew android_display_size
+  arm32_no_gap_in_draw_vars)
 # Also patches of every platform, in a file that is made anew here.
 OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole)
 # apply-makepad-web-patches.sh patches the files of these as well.
@@ -175,10 +178,11 @@ grep -B1 -xF -- "$COVER_JOINS" "$WORK/$ACTIVITY" | grep -qxF '        mSurfaceCo
   die "the start picture could not be put over the first frame"
 
 # Whole files (first start, fingerprint, restart notice, call page, background service, power saving,
-# wake-up signal, link of the installation, newer version, backup agent, answer to a notice),
+# wake-up signal, link of the installation, newer version, backup agent, answer to a notice, key store,
+# start without a window),
 # and their names in cargo-makepad's fixed list of Java sources.
 registered=""
-for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply; do
+for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolDeviceKey GhalbolStart; do
   cp "$PATCHES/$j.java" "$WORK/$JAVA_DIR/$j.java"
   registered+="\\n        makepad_java_classes_dir.join(\"$j.java\"),"
 done
@@ -218,6 +222,22 @@ edit "$COMPILE_RS" "signing passwords" '("SIGN_KEYPASS", &opts.keypass)' sed -E 
 for text in '"-storepass:env",' '"SIGN_STOREPASS",' '"-keypass:env",' '"SIGN_KEYPASS",'; do
   grep -qF -- "$text" "$WORK/$COMPILE_RS" || die "signing passwords do not fit compile.rs of $REV"
 done
+
+# The NDK keeps the C++ library of 32-bit ARM in "arm-linux-androideabi", not under the compiler's
+# name. Without this the package lacks libc++_shared.so for armeabi-v7a, and the app ends at start.
+edit "$COMPILE_RS" "C++ library of 32-bit ARM" 'let clang_triple = android_target._sys_dir();' \
+  sed 's|^    let clang_triple = android_target\.clang();$|    let clang_triple = android_target._sys_dir();|'
+! grep -qF 'let clang_triple = android_target.clang();' "$WORK/$COMPILE_RS" ||
+  die "the C++ library of 32-bit ARM does not fit compile.rs of $REV"
+
+# A release package carries the library without the names of its functions, which makes it smaller. The
+# whole one stays in target/, for native-debug-symbols.zip (build_android_app.sh).
+edit "$COMPILE_RS" "the smaller library" 'fn strip_library(' perl -0pe '
+  s{(        cp\(&src_lib, &dst_lib, false\)\?;\n)(?=\n        (?:shell_env_cap|stage_ndk_shared_deps_for_so)\()}{$1        if profile == "release" {\n            strip_library(sdk_dir, host_os, urls, &dst_lib)?;\n        }\n}g;
+  s{(?=fn add_rust_library\()}{fn strip_library(\n    sdk_dir: &Path,\n    host_os: HostOs,\n    urls: &AndroidSDKUrls,\n    library: &Path,\n) -> Result<(), String> {\n    let (_, ndk_prebuilt_root) =\n        resolve_ndk_prebuilt_root(sdk_dir, host_os, urls.ndk_version_full)?;\n    let strip = ndk_prebuilt_root.join("bin").join("llvm-strip");\n    shell_env_cap(\n        &[],\n        library.parent().unwrap(),\n        strip.to_str().unwrap(),\n        &["--strip-unneeded", library.to_str().unwrap()],\n    )\n    .map(|_| ())\n}\n\n};
+'
+[[ "$(grep -cF 'strip_library(sdk_dir, host_os, urls, &dst_lib)?;' "$WORK/$COMPILE_RS")" == 2 ]] ||
+  die "the smaller library does not fit compile.rs of $REV"
 
 # --- 2. Patches in files that the web build changes too ------------------------------------------
 # Tried out in order on copies of the files, because a patch may build on those before it.

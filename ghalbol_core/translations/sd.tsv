@@ -165,6 +165,14 @@ status_away	پري
 status_in_call	ڪال تي
 clear	صاف ڪريو
 biometric_body	پاسورڊ لکڻ بدران پنهنجي آڱر جي نشان يا چهري سان GhalBol کوليو. اوهان جو پاسورڊ به هميشه ڪم ڪندو.
+ask_password_title	پاسورڊ ڪڏهن پڇيو وڃي
+ask_away	5 منٽ پري رهڻ کان پوءِ
+ask_start	جڏهن GhalBol شروع ٿئي
+ask_start_body	اپڊيٽ کان پوءِ يا هي ڊوائيس ٻيهر شروع ٿيڻ کان پوءِ به.
+ask_never	هن ڊوائيس تي نه پڇو
+ask_never_body	جيڪو به هن ڊوائيس کي کليل حالت ۾ استعمال ڪري سگهي ٿو، اهو اوهان جون چيٽون کولي سگهي ٿو.
+ask_password_note	"لاڪ"، "لاگ آئوٽ" ۽ "رڳو هيءَ چيٽ ڏيکاريو" هميشه پڇن ٿا. اوهان جو پاسورڊ ۽ نجي چاٻي ڪم ڪندا رهندا.
+ask_no_place	هن ڊوائيس ۾ اوهان جي چاٻي رکڻ لاءِ محفوظ جاءِ ناهي، تنهن ڪري GhalBol پڇندو رهندو. Linux تي GNOME Keyring يا KWallet اهڙي جاءِ آهي.
 enable	آن ڪريو
 changing_password	پاسورڊ بدلايو پيو وڃي…
 notify_new_message	نئون پيغام
