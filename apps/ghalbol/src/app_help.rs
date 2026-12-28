@@ -7,6 +7,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, MissingPermissions};
 use ghalbol_core::links::{self, Page, SUPPORT_EMAIL};
 use ghalbol_core::problem_note;
+use ghalbol_core::update_check::{self, Newer};
 use crate::App;
 use crate::i18n;
 use crate::menu_row::MenuRowWidgetRefExt;
@@ -41,12 +42,39 @@ impl App {
         self.ui
             .text_input(cx, ids!(version_lbl))
             .set_text(cx, &format!("GhalBol {VERSION}"));
+        self.show_update(cx);
         self.sync_problem_row(cx);
         // Only phones stop apps that are not on the screen.
         self.ui
             .widget(cx, ids!(background_button))
             .set_visible(cx, cfg!(target_os = "android"));
         self.sync_allow_row(cx);
+    }
+
+    /// The app is back in front. Not before the first unlock.
+    pub(crate) fn look_for_update(&self) {
+        if self.session.is_some() {
+            crate::bg_jobs::look_for_update();
+        }
+    }
+
+    /// The newer version: above the chats until the person puts it aside, and in Settings always.
+    pub(crate) fn show_update(&self, cx: &mut Cx) {
+        let text = match &self.newer {
+            Some(Newer { version: Some(version), .. }) => {
+                i18n::trf("update_ready", &[("version", version)])
+            }
+            Some(_) => i18n::tr("update_there"),
+            None => String::new(),
+        };
+        self.ui.button(cx, ids!(update_button)).set_text(cx, &text);
+        self.ui.button(cx, ids!(settings_update_button)).set_text(cx, &text);
+        self.ui.widget(cx, ids!(settings_update_button)).set_visible(cx, self.newer.is_some());
+        let offered = self
+            .newer
+            .as_ref()
+            .is_some_and(|newer| !update_check::is_aside(&self.namespace, newer));
+        self.ui.widget(cx, ids!(update_row)).set_visible(cx, offered);
     }
 
     /// In Settings only while something is missing.
@@ -70,7 +98,6 @@ impl App {
             (ids!(terms_button), Page::Terms),
             (ids!(privacy_button), Page::Privacy),
             (ids!(licences_button), Page::Licences),
-            (ids!(update_button), Page::LinuxDownload),
         ];
         for (id, page) in pages {
             if self.ui.button(cx, id).clicked(actions)
@@ -78,6 +105,19 @@ impl App {
             {
                 host::log_warning("links", &e);
             }
+        }
+        let update = self.ui.button(cx, ids!(update_button)).clicked(actions)
+            || self.ui.button(cx, ids!(settings_update_button)).clicked(actions);
+        if update && let Err(e) = update_check::open_update() {
+            host::log_warning("update", &e);
+        }
+        if self.ui.button(cx, ids!(update_aside_button)).clicked(actions)
+            && let Some(newer) = &self.newer
+        {
+            if let Err(e) = update_check::put_aside(&self.namespace, newer) {
+                host::log_warning("update", &e);
+            }
+            self.ui.widget(cx, ids!(update_row)).set_visible(cx, false);
         }
         if self.ui.button(cx, ids!(problem_button)).clicked(actions) {
             self.open_page(cx, "problem");

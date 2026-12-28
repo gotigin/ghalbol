@@ -442,6 +442,7 @@ first_start_note	Aplikacioni po përgatitet. Kjo nevojitet vetëm pas instalimit
 
 # ——— A newer version of the Linux package ———
 update_ready	Një version i ri është gati: {version}
+update_there	Një version i ri është gati
 
 # ——— Call without a microphone ———
 call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin.

@@ -446,7 +446,24 @@ script_mod! {
                                     padding: Inset{left: 16. right: 16. top: 12. bottom: 12.}
                                     flow: Down
                                     spacing: 10
-                                    update_button := HubDestBtn{ text: "" visible: false }
+                                    // A newer version can be had (`App::show_update`).
+                                    update_row := View{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 4
+                                        align: Align{y: 0.5}
+                                        // Coloured, or it looks like one more field over the search.
+                                        update_button := HubDestBtn{
+                                            text: ""
+                                            draw_bg.color: look.mine
+                                            draw_bg.color_hover: look.mine_hover
+                                            draw_bg.color_down: look.mine_down
+                                            draw_bg.color_focus: look.mine
+                                        }
+                                        update_aside_button := ClearBtn{}
+                                    }
                                     View{
                                         width: Fill
                                         height: Fit
@@ -1842,6 +1859,7 @@ script_mod! {
                                 }
                                 delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
                                 log_button := HubDestBtn{ text: "App log — session diagnostics" }
+                                settings_update_button := HubDestBtn{ text: "" visible: false }
                                 version_lbl := Selectable{
                                     text: ""
                                     draw_text.color: look.faint

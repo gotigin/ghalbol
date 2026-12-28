@@ -1512,10 +1512,9 @@ impl App {
 
     fn take_job_results(&mut self, cx: &mut Cx) {
         self.take_found_messages(cx);
-        if let Some(version) = crate::bg_jobs::take_update() {
-            let button = self.ui.button(cx, ids!(update_button));
-            button.set_text(cx, &i18n::trf("update_ready", &[("version", &version)]));
-            button.set_visible(cx, true);
+        if let Some(newer) = crate::bg_jobs::take_update() {
+            self.newer = newer;
+            self.show_update(cx);
         }
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));

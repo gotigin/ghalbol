@@ -420,6 +420,7 @@ first_start_note	Приложението се подготвя. Това е н�
 
 # ——— A newer version of the Linux package ———
 update_ready	Готова е нова версия: {version}
+update_there	Готова е нова версия
 
 # ——— Call without a microphone ———
 call_not_heard	Другият човек не ви чува. Докоснете, за да разрешите микрофона.

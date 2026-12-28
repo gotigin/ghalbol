@@ -127,6 +127,8 @@ mod desktop_notice;
 #[cfg(target_os = "windows")]
 mod windows_notice;
 #[cfg(target_os = "windows")]
+mod windows_store;
+#[cfg(target_os = "windows")]
 mod windows_window;
 #[cfg(not(target_arch = "wasm32"))]
 mod offline_seal_v1;
