@@ -421,6 +421,16 @@ old_delete	Padam akaun lama
 old_delete_body	Akaun lama anda akan dipadam daripada peranti ini dan daripada sandaran Google anda. Tiada sesiapa boleh membatalkannya, kami juga tidak. Fail akaun yang anda simpan masih boleh membukanya.
 copy_delete_waits	Telefon anda memadam salinan lama di Google bersama sandaran seterusnya, biasanya dalam beberapa jam. Simpan aplikasi sehingga itu, atau akaun lama boleh kembali.
 copy_delete_done	Salinan lama di Google sudah dipadam.
+contacts_export	Eksport kenalan
+contacts_import	Import kenalan
+contacts_export_body	Bawa kenalan anda ke akaun baharu. Fail ini mengandungi nama mereka, cara menghubungi mereka dan siapa yang anda sekat. Ia tidak mengandungi mesej atau apa-apa yang membuka akaun anda.\n\nPilih kata laluan untuk fail ini. Kod pemulihan akaun ini juga membukanya.
+contacts_saved	Kenalan dalam fail: {n}. Dalam akaun baharu anda, buka Tetapan dan pilih “{import}”.
+contacts_import_body	Pilih fail yang dibuat dengan “{export}”. Nama yang sudah ada di sini kekal seperti sedia ada.
+contacts_open_body	Masukkan kata laluan fail ini, atau kod pemulihan akaun asalnya.
+contacts_done	Kenalan ditambah: {n}. Sudah ada di sini: {m}.
+contacts_new_person	Kenalan anda hanya mengenali akaun lama anda. Tulis kepada mereka dan beritahu siapa anda: mereka melihat orang baharu, yang boleh mereka tambah.
+contacts_first	Untuk membawa kenalan anda, kembali dahulu, buka akaun lama anda dan pilih “{export}” dalam Tetapan. Ini memerlukan kata laluan atau kod pemulihannya.
+msg_not_contacts_file	Fail itu tidak mengandungi kenalan GhalBol.
 msg_code_wrong	Kod belum betul. Bandingkan baris {line} dengan apa yang anda tulis.
 msg_code_other	Kod ini milik akaun lain.
 old_ask	Dapatkan semula mesej lama

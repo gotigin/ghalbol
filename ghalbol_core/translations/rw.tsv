@@ -443,6 +443,16 @@ old_delete	Siba konti ya kera
 old_delete_body	Konti yawe ya kera izasibwa kuri iki gikoresho no mu bubiko bwawe bwa Google. Nta muntu ushobora kubisubiza inyuma, natwe ntitwabishobora. Dosiye ya konti wabitse iracyayifungura.
 copy_delete_waits	Telefoni yawe isiba kopi ya kera iri kuri Google igihe yongeye kubika, akenshi mu masaha make. Gumana porogaramu kugeza icyo gihe, bitabaye ibyo konti ya kera ishobora kugaruka.
 copy_delete_done	Kopi ya kera yari kuri Google yasibwe.
+contacts_export	Ohereza abo tuvugana muri dosiye
+contacts_import	Zana abo tuvugana muri dosiye
+contacts_export_body	Jyana abo muvugana kuri konti nshya. Dosiye irimo amazina yabo, uko wabageraho n'abo wahagaritse. Nta butumwa burimo, kandi nta kintu gifungura konti yawe kirimo.\n\nHitamo ijambobanga rya dosiye. Kode yo kugarura iyi konti na yo irayifungura.
+contacts_saved	Abo muvugana bari muri dosiye: {n}. Kuri konti yawe nshya, fungura Igenamiterere maze uhitemo “{import}”.
+contacts_import_body	Hitamo dosiye yakozwe na “{export}”. Amazina usanzwe ufite hano aguma uko ari.
+contacts_open_body	Andika ijambobanga ry'iyi dosiye, cyangwa kode yo kugarura konti yavuyemo.
+contacts_done	Abongeweho: {n}. Basanzwe hano: {m}.
+contacts_new_person	Abo muvugana bazi konti yawe ya kera gusa. Bandikire ubabwire uwo uri we: babona umuntu mushya, bashobora kongeramo.
+contacts_first	Kugira ngo ujyane abo muvugana, banza usubire inyuma, fungura konti yawe ya kera maze uhitemo “{export}” mu Igenamiterere. Bisaba ijambobanga ryayo cyangwa kode yo kuyigarura.
+msg_not_contacts_file	Iyo dosiye nta bo muvugana ba GhalBol irimo.
 msg_code_wrong	Kode ntiraba yo. Gereranya umurongo {line} n'ibyo wanditse.
 msg_code_other	Iyi kode ni iy'indi konti.
 old_ask	Garura ubutumwa bwa kera

@@ -421,6 +421,16 @@ old_delete	Dzēst veco kontu
 old_delete_body	Jūsu vecais konts tiks dzēsts no šīs ierīces un no jūsu Google dublējuma. Neviens to nevar atsaukt, pat mēs ne. Jūsu saglabāts konta fails to joprojām atver.
 copy_delete_waits	Tālrunis izdzēš veco kopiju Google ar nākamo dublējumu, parasti dažu stundu laikā. Līdz tam nenoņemiet lietotni, citādi vecais konts var atgriezties.
 copy_delete_done	Vecā kopija Google ir izdzēsta.
+contacts_export	Eksportēt kontaktus
+contacts_import	Importēt kontaktus
+contacts_export_body	Paņemiet savus kontaktus līdzi uz jaunu kontu. Failā ir viņu vārdi, kā ar viņiem sazināties un ko esat bloķējis. Tajā nav ziņu un nav nekā, kas atver jūsu kontu.\n\nIzvēlieties faila paroli. To atver arī šī konta atkopšanas kods.
+contacts_saved	Kontakti failā: {n}. Jaunajā kontā atveriet iestatījumus un izvēlieties “{import}”.
+contacts_import_body	Izvēlieties failu, kas izveidots ar “{export}”. Vārdi, kas jums te jau ir, paliek, kādi ir.
+contacts_open_body	Ievadiet šī faila paroli vai tā konta atkopšanas kodu, no kura tas nāk.
+contacts_done	Pievienoti kontakti: {n}. Jau šeit: {m}.
+contacts_new_person	Jūsu kontakti pazīst tikai jūsu veco kontu. Uzrakstiet viņiem un pasakiet, kas esat: viņi redz jaunu cilvēku, ko var pievienot.
+contacts_first	Lai paņemtu kontaktus līdzi, vispirms ejiet atpakaļ, atveriet veco kontu un iestatījumos izvēlieties “{export}”. Tam vajadzīga tā parole vai atkopšanas kods.
+msg_not_contacts_file	Tajā failā nav GhalBol kontaktu.
 msg_code_wrong	Kods vēl nav pareizs. Salīdziniet {line}. rindu ar to, ko pierakstījāt.
 msg_code_other	Šis kods pieder citam kontam.
 old_ask	Atgūt vecās ziņas

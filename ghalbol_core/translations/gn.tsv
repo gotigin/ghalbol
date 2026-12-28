@@ -443,6 +443,16 @@ old_delete	Emboguete mba'ete tuja
 old_delete_body	Ne mba'ete tuja oñemboguéta ko mba'e'okágui ha ne Google ñongatujeýgui. Avave ndaikatúi ombojevy, ni ore. Mba'ete marandurenda reñongatuva'ekue oipe'a gueteri.
 copy_delete_waits	Ne pumbyry omboguete kópia tuja Google-pe ñongatujey oútavape, jepivegua mbovymi aravo ryepýpe. Ani remboguete aplicación upe peve, ani ramo mba'ete tuja ikatu ou jey.
 copy_delete_done	Kópia tuja Google-pegua oñemboguéma.
+contacts_export	Emoĩ kontaktokuéra marandurendápe
+contacts_import	Egueru kontaktokuéra marandurendágui
+contacts_export_body	Egueraha ne kontaktokuéra mba'ete pyahúpe. Pe marandurendápe oĩ hérakuéra, mba'éichapa reñe'ẽkuaa hendivekuéra ha mávapa rejoko. Ndaipóri pype marandu ha ni mba'eve oipe'áva ne mba'ete.\n\nEiporavo peteĩ ñe'ẽñemi pe marandurendápe g̃uarã. Ko mba'ete kódigo jeguerujey oipe'a avei.
+contacts_saved	Kontakto oĩva marandurendápe: {n}. Ne mba'ete pyahúpe, eipe'a Ñembohekópe ha eiporavo “{import}”.
+contacts_import_body	Eiporavo peteĩ marandurenda ojejapóva “{export}” rupive. Téra reguerekóma ko'ápe opyta oĩháicha.
+contacts_open_body	Emoĩ ko marandurenda ñe'ẽñemi, térã pe mba'ete oúva guive ikódigo jeguerujey.
+contacts_done	Kontakto oñemoĩva: {n}. Oĩma ko'ápe: {m}.
+contacts_new_person	Ne kontaktokuéra oikuaa ne mba'ete tujánte. Ehai chupekuéra ha ere mávapa nde: ohecháta peteĩ tapicha pyahu, ikatúva omoĩ.
+contacts_first	Eraha hag̃ua ne kontaktokuéra, raẽ ejevy, eipe'a ne mba'ete tuja ha eiporavo “{export}” Ñembohekópe. Oñeikotevẽ iñe'ẽñemi térã ikódigo jeguerujey.
+msg_not_contacts_file	Upe marandurendápe ndaipóri GhalBol kontakto.
 msg_code_wrong	Pe kódigo noĩporãi gueteri. Embojoja línea {line} pe rehaiva'ekuére.
 msg_code_other	Ko kódigo ambue mba'ete mba'e.
 old_ask	Egueru jey marandu tuja

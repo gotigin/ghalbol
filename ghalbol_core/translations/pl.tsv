@@ -443,6 +443,16 @@ old_delete	Usuń stare konto
 old_delete_body	Twoje stare konto zostanie usunięte z tego urządzenia i z Twojej kopii zapasowej Google. Nikt nie może tego cofnąć, nawet my. Zapisany przez Ciebie plik konta nadal je otworzy.
 copy_delete_waits	Telefon usunie starą kopię w Google przy następnej kopii zapasowej, zwykle w ciągu kilku godzin. Do tego czasu nie usuwaj aplikacji, bo stare konto może wrócić.
 copy_delete_done	Stara kopia w Google została usunięta.
+contacts_export	Eksportuj kontakty
+contacts_import	Importuj kontakty
+contacts_export_body	Zabierz kontakty na nowe konto. Plik zawiera ich imiona, sposób kontaktu z nimi i to, kogo blokujesz. Nie zawiera wiadomości ani niczego, co otwiera twoje konto.\n\nWybierz hasło do pliku. Otwiera go też kod odzyskiwania tego konta.
+contacts_saved	Kontakty w pliku: {n}. Na nowym koncie otwórz Ustawienia i wybierz „{import}”.
+contacts_import_body	Wybierz plik utworzony za pomocą „{export}”. Nazwy, które już tu masz, zostają bez zmian.
+contacts_open_body	Wpisz hasło tego pliku albo kod odzyskiwania konta, z którego pochodzi.
+contacts_done	Dodane kontakty: {n}. Już tutaj: {m}.
+contacts_new_person	Twoje kontakty znają tylko twoje stare konto. Napisz do nich i powiedz, kim jesteś: widzą nową osobę, którą mogą dodać.
+contacts_first	Aby zabrać kontakty, najpierw wróć, otwórz stare konto i wybierz „{export}” w Ustawieniach. Potrzebne jest do tego jego hasło lub kod odzyskiwania.
+msg_not_contacts_file	Ten plik nie zawiera kontaktów GhalBol.
 msg_code_wrong	Kod nie jest jeszcze poprawny. Porównaj wiersz {line} z tym, co masz zapisane.
 msg_code_other	Ten kod należy do innego konta.
 old_ask	Odzyskaj stare wiadomości

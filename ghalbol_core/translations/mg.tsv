@@ -443,6 +443,16 @@ old_delete	Hamafa ny kaonty taloha
 old_delete_body	Hofafana amin'ity fitaovana ity sy ao amin'ny tahirin'ny Google anao ny kaontinao taloha. Tsy misy afaka manafoana izany, na izahay aza. Mbola manokatra azy ihany ny rakitra kaonty notehirizinao.
 copy_delete_waits	Fafan'ny findainao miaraka amin'ny tahiry manaraka ny dika mitovy taloha ao amin'ny Google, matetika ao anatin'ny ora vitsivitsy. Aza esorina ny fampiharana mandra-pahatongan'izany, fa mety hiverina ny kaonty taloha.
 copy_delete_done	Voafafa ny dika mitovy taloha tao amin'ny Google.
+contacts_export	Avoahy ny mpifandray
+contacts_import	Ampidiro ny mpifandray
+contacts_export_body	Ento miaraka aminao any amin'ny kaonty vaovao ny mpifandray aminao. Ao anatin'ny rakitra ny anarany, ny fomba hahatratrarana azy ary izay nosakananao. Tsy misy hafatra ao, ary tsy misy zavatra manokatra ny kaontinao.\n\nMifidiana teny miafina ho an'ny rakitra. Ny kaody famerenan'ity kaonty ity koa dia manokatra azy.
+contacts_saved	Mpifandray ao anatin'ny rakitra: {n}. Ao amin'ny kaontinao vaovao, sokafy ny Fikirana ary fidio ny “{import}”.
+contacts_import_body	Fidio ny rakitra natao tamin'ny “{export}”. Tsy miova ny anarana efa anananao eto.
+contacts_open_body	Ampidiro ny teny miafin'ity rakitra ity, na ny kaody famerenan'ny kaonty nihaviany.
+contacts_done	Mpifandray nampiana: {n}. Efa teto: {m}.
+contacts_new_person	Ny kaontinao taloha ihany no fantatry ny mpifandray aminao. Manorata amin'izy ireo ary lazao hoe iza ianao: olona vaovao no hitan'izy ireo, ary azony ampiana.
+contacts_first	Raha hitondra ny mpifandray aminao ianao, dia miverena aloha, sokafy ny kaontinao taloha ary fidio ny “{export}” ao amin'ny Fikirana. Ilaina amin'izany ny teny miafiny na ny kaody famerenany.
+msg_not_contacts_file	Tsy misy mpifandray GhalBol ao anatin'io rakitra io.
 msg_code_wrong	Mbola tsy marina ny kaody. Ampitahao amin'izay nosoratanao ny andalana {line}.
 msg_code_other	An'ny kaonty hafa ity kaody ity.
 old_ask	Averina ny hafatra taloha

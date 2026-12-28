@@ -443,6 +443,16 @@ old_delete	Áhrop account phyung
 old_delete_body	Ho-sá áhrop account áre device nun sá ho-sá Google backup nun phyung-sho. Áre to-la lyáng-ká mathup, kayu-la mathup. Ho-nun save zuk-bo account file-nun khul-shang khu.
 copy_delete_waits	Ho-sá phone-nun Google-ká bam-bo áhrop copy áhryum backup-sá phyung, gyáp-ná ghanta kátsám-ká. Áre-tet app bam-kón, má-gó áhrop account lyáng-ká thi khu.
 copy_delete_done	Google-ká bam-bo áhrop copy phyung-á.
+contacts_export	Contact-rem file-ká rak
+contacts_import	File-nun contact-rem lyo-ó
+contacts_export_body	Ho-sá contact-rem account ál-ká bú-ó. File-ká óre-rem-sá bryáng, óre-rem-ká sáre thí-shang sá ho-nun chót-bo gun nyí. Message ma-nyin sá ho-sá account khul-bo shú-lá ma-nyin.\n\nFile-ká password kát lyo-ó. Áre account-sá recovery code-nun-lá khul-shang.
+contacts_saved	File-ká nyí-bo contact-rem: {n}. Ho-sá account ál-ká Setting-rem khul-ó sá “{import}” lyo-ó.
+contacts_import_body	“{export}”-nun zuk-bo file lyo-ó. Áre-ká ahán-nun nyí-bo bryáng-rem óre-zón bam-shang.
+contacts_open_body	Áre file-sá password, ma-gó óre thí-bo account-sá recovery code zuk.
+contacts_done	Thóm-bo contact-rem: {n}. Ahán-nun áre-ká: {m}.
+contacts_new_person	Ho-sá contact-rem-nun ho-sá áhrop account kát yá. Óre-rem-ká pí-ó sá ho to gó lí-ó: óre-rem-nun maró ál shí-shang, óre nyot-khin.
+contacts_first	Contact-rem bú-shang-ká, ahán lyáng-ká nóng-ó, áhrop account khul-ó sá Setting-rem-ká “{export}” lyo-ó. Áre-ká óre-sá password ma-gó recovery code gát.
+msg_not_contacts_file	Óre file-ká GhalBol contact ma-nyin.
 msg_code_wrong	Code áring ma-tyol. Line {line} ho pí-bá-sá zóng ngák-ó.
 msg_code_other	Áre code account kát-sá go.
 old_ask	Áyáng message lát-khin

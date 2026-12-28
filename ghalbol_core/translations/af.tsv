@@ -443,6 +443,16 @@ old_delete	Skrap die ou rekening
 old_delete_body	Jou ou rekening sal van hierdie toestel en uit jou Google-rugsteun geskrap word. Niemand kan dit ongedaan maak nie, nie eens ons nie. 'n Rekeninglêer wat jy gestoor het, maak dit steeds oop.
 copy_delete_waits	Jou foon skrap die ou kopie by Google met sy volgende rugsteun, gewoonlik binne 'n paar uur. Hou die app tot dan, anders kan die ou rekening terugkom.
 copy_delete_done	Die ou kopie by Google is geskrap.
+contacts_export	Voer kontakte uit
+contacts_import	Voer kontakte in
+contacts_export_body	Neem jou kontakte saam na ’n nuwe rekening. Die lêer bevat hulle name, hoe om hulle te bereik en wie jy geblokkeer het. Dit bevat geen boodskappe nie en niks wat jou rekening oopmaak nie.\n\nKies ’n wagwoord vir die lêer. Die herstelkode van hierdie rekening maak dit ook oop.
+contacts_saved	Kontakte in die lêer: {n}. Maak in jou nuwe rekening Instellings oop en kies “{import}”.
+contacts_import_body	Kies ’n lêer wat met “{export}” gemaak is. Name wat jy reeds hier het, bly soos hulle is.
+contacts_open_body	Voer die wagwoord van hierdie lêer in, of die herstelkode van die rekening waaruit dit kom.
+contacts_done	Kontakte bygevoeg: {n}. Reeds hier: {m}.
+contacts_new_person	Jou kontakte ken net jou ou rekening. Skryf vir hulle en sê wie jy is: hulle sien ’n nuwe persoon, wat hulle kan byvoeg.
+contacts_first	Om jou kontakte saam te neem, gaan eers terug, maak jou ou rekening oop en kies “{export}” in Instellings. Daarvoor is sy wagwoord of sy herstelkode nodig.
+msg_not_contacts_file	Daardie lêer bevat geen GhalBol-kontakte nie.
 msg_code_wrong	Die kode is nog nie reg nie. Vergelyk reël {line} met wat jy neergeskryf het.
 msg_code_other	Hierdie kode hoort by ’n ander rekening.
 old_ask	Kry ou boodskappe terug

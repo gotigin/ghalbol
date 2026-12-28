@@ -415,6 +415,42 @@ pub fn take_copies() -> Option<CopiesResult> {
     lock_slot(&COPIES).result.take()
 }
 
+/// A finished [`start_contacts_export`] or [`start_contacts_import`].
+pub enum ContactsJob {
+    /// The file, and how many people are in it.
+    Export(Result<(Vec<u8>, usize), String>),
+    Import(Result<host::ImportedContacts, String>),
+}
+
+/// Whether one runs, and the last result. The password of the file takes a moment to check.
+static CONTACTS: Mutex<(bool, Option<ContactsJob>)> = Mutex::new((false, None));
+
+fn start_contacts_job(job: impl FnOnce() -> ContactsJob + Send + 'static) {
+    if std::mem::replace(&mut lock_slot(&CONTACTS).0, true) {
+        return;
+    }
+    let run = || {
+        let done = job();
+        *lock_slot(&CONTACTS) = (false, Some(done));
+        wake_ui();
+    };
+    if std::thread::Builder::new().name("ghalbol-contacts".into()).spawn(run).is_err() {
+        lock_slot(&CONTACTS).0 = false;
+    }
+}
+
+pub fn start_contacts_export(namespace: String, password: String) {
+    start_contacts_job(move || ContactsJob::Export(host::export_contacts(&namespace, &password)));
+}
+
+pub fn start_contacts_import(namespace: String, file: Vec<u8>, typed: String) {
+    start_contacts_job(move || ContactsJob::Import(host::import_contacts(&namespace, &file, &typed)));
+}
+
+pub fn take_contacts_job() -> Option<ContactsJob> {
+    lock_slot(&CONTACTS).1.take()
+}
+
 // --- Password change ------------------------------------------------------
 
 struct PasswordSlot {

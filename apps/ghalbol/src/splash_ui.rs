@@ -240,6 +240,7 @@ script_mod! {
                             biometric_button := StackSecondaryBtn{ text: "Unlock with fingerprint" visible: false }
                             use_file_button := StackSecondaryBtn{ text: "Use my account file" }
                             code_button := StackSecondaryBtn{ text: "" visible: false }
+                            delete_export_button := StackSecondaryBtn{ text: "" visible: false }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             own_key_button := StackSecondaryBtn{ text: "" visible: false }
@@ -1845,6 +1846,8 @@ script_mod! {
                                 call_voice_switch := Switch{ text: "" }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
                                 code_page_button := HubDestBtn{ text: "Recovery code" }
+                                export_button := HubDestBtn{ text: "" }
+                                import_button := HubDestBtn{ text: "" }
                                 password_button := HubDestBtn{ text: "Change password" }
                                 biometric_enable_button := HubDestBtn{ text: "Unlock with fingerprint" visible: false }
                                 biometric_disable_button := StackSecondaryBtn{ text: "Turn off fingerprint" visible: false }

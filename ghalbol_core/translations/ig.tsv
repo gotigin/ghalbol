@@ -443,6 +443,16 @@ old_delete	Hichapụ akaụntụ ochie
 old_delete_body	A ga-ehichapụ akaụntụ ochie gị na ngwaọrụ a nakwa na ndabere Google gị. O nweghị onye nwere ike ịmegharị nke a, ọbụna anyị. Faịlụ akaụntụ ị chekwara ka ga-emeghe ya.
 copy_delete_waits	Ekwentị gị na-ehichapụ nnomi ochie dị na Google mgbe ọ na-eme ndabere na-esote, ọ na-abụkarị n'ime awa ole na ole. Debe ngwa a ruo mgbe ahụ, ma ọ bụghị ya, akaụntụ ochie nwere ike ịlọghachi.
 copy_delete_done	Ehichapụla nnomi ochie dị na Google.
+contacts_export	Bupụ kọntaktị
+contacts_import	Bubata kọntaktị
+contacts_export_body	Were kọntaktị gị gaa na akaụntụ ọhụrụ. Faịlụ ahụ nwere aha ha, otu esi akpọtụrụ ha na onye ị gbochiri. O nweghị ozi ma ọ bụ ihe ọ bụla na-emeghe akaụntụ gị.\n\nHọrọ okwuntughe maka faịlụ ahụ. Koodu mgbake nke akaụntụ a na-emeghekwa ya.
+contacts_saved	Kọntaktị dị na faịlụ: {n}. N'akaụntụ ọhụrụ gị, mepee Ntọala wee họrọ “{import}”.
+contacts_import_body	Họrọ faịlụ e ji “{export}” mee. Aha ndị i nwere ebe a na-anọgide otú ha dị.
+contacts_open_body	Tinye okwuntughe nke faịlụ a, ma ọ bụ koodu mgbake nke akaụntụ o si na ya.
+contacts_done	Kọntaktị e tinyere: {n}. Ndị dịbu ebe a: {m}.
+contacts_new_person	Kọntaktị gị maara naanị akaụntụ ochie gị. Degara ha ozi wee kwuo onye ị bụ: ha na-ahụ onye ọhụrụ, nke ha nwere ike itinye.
+contacts_first	Iji were kọntaktị gị, buru ụzọ laghachi azụ, mepee akaụntụ ochie gị wee họrọ “{export}” na Ntọala. Nke a chọrọ okwuntughe ya ma ọ bụ koodu mgbake ya.
+msg_not_contacts_file	Faịlụ ahụ enweghị kọntaktị GhalBol.
 msg_code_wrong	Koodu ahụ ezighị ezi ugbu a. Jiri ahịrị {line} tụnyere ihe i dere.
 msg_code_other	Koodu a bụ nke akaụntụ ọzọ.
 old_ask	Weghachi ozi ochie

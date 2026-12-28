@@ -443,6 +443,16 @@ old_delete	刪除舊帳號
 old_delete_body	你的舊帳號將從這部裝置和你的 Google 備份中刪除。沒有人能復原，我們也不能。你儲存過的帳號檔案仍然可以開啟它。
 copy_delete_waits	你的手機會在下次備份時刪除 Google 上的舊副本，通常在幾小時內。在那之前請保留這個應用程式，否則舊帳號可能會再出現。
 copy_delete_done	Google 上的舊副本已刪除。
+contacts_export	匯出聯絡人
+contacts_import	匯入聯絡人
+contacts_export_body	把聯絡人帶到新帳號。檔案包含他們的名稱、聯絡他們的方式，以及你封鎖了誰。檔案不含訊息，也不含任何能開啟你帳號的內容。\n\n請為檔案選擇密碼。這個帳號的復原碼也能開啟它。
+contacts_saved	檔案中的聯絡人：{n}。在新帳號中開啟設定，然後選擇「{import}」。
+contacts_import_body	選擇用「{export}」建立的檔案。這裡已有的名稱會保持不變。
+contacts_open_body	輸入這個檔案的密碼，或建立它的帳號的復原碼。
+contacts_done	已新增聯絡人：{n}。原本就在這裡：{m}。
+contacts_new_person	你的聯絡人只認識你的舊帳號。請傳訊息給他們並說明你是誰：他們看到的是一個新的人，可以把你加入。
+contacts_first	要帶走聯絡人，請先返回，開啟舊帳號，然後在設定中選擇「{export}」。這需要它的密碼或復原碼。
+msg_not_contacts_file	那個檔案沒有 GhalBol 聯絡人。
 msg_code_wrong	代碼還不正確。請把第 {line} 行和你抄下的內容比對。
 msg_code_other	這組代碼屬於另一個帳號。
 old_ask	取回舊訊息

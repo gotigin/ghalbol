@@ -53,6 +53,36 @@ Putting a copy back adds to what is there and overwrites nothing. Whoever is blo
 
 Code: `account_copy.rs` (format), `host/account_copy.rs` (what the app calls), `app_copies.rs` (screens).
 
+## Contacts for a new account
+
+Whoever starts with a new account can take the contacts of the old one with them: **Export contacts** and **Import contacts** in Settings, on every platform. **Export contacts** also stands on the page that deletes the account from the device, and it asks for the app password there first. When the old account is not open, **Start with a new account** says how to get at them; Back leads there, and going on takes one tap.
+
+The file holds the people who were added or blocked: public key, name, known, blocked, and "Hide my address". People who only wrote are not in it, nor messages, settings, or any key of the account. The person chooses a password for the file; any password will do.
+
+It opens with
+
+- its password,
+- the recovery code of the account that made it, or
+- nothing more, in the account that made it.
+
+So a file with a forgotten password still opens for whoever has the old account or its recovery code, and for nobody else.
+
+Importing adds and never takes away. A name that somebody has here stays. Whoever is blocked here or in the file is blocked afterwards. The own key is skipped. Importing the same file again changes nothing.
+
+The new account is a new person for everybody else, because nothing proves that it belongs to the old one. The app says so after the import: old contacts see the first message as one from an unknown person, whom they can add. Whoever blocked the old account has not blocked the new one.
+
+`GBCONT1\0`, then parts as in the account file:
+
+| Kind | Content |
+| --- | --- |
+| 1 | A keystore ([IDENTITY.md](IDENTITY.md)) with a key pair made for this file only, locked with its password, without the public key |
+| 2 | The secret of that key pair, sealed with the storage key of the account that made the file, label `contacts-file-key` |
+| 3 | JSON `{ contacts }`, sealed with the storage key of that key pair, label `contacts-file` |
+
+At most 1 MB, about 20,000 people. The file doesn't say whose it is.
+
+Code: `contacts_file.rs` (format), `host/contacts_file.rs` (what the app calls), `app_contacts_file.rs` (screens).
+
 ## Android's backup
 
 `GhalbolBackupAgent.java` hands over what the app wrote to `copy/` in its data folder, and puts what Google gives back into `copy/found-*`. It opens nothing.

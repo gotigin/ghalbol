@@ -443,6 +443,16 @@ old_delete	Pyndam ia ka account barim
 old_delete_body	Yn pyndam ia ka account barim jong phi na kane ka device bad na ka Google backup jong phi. Ym don ba lah ban wanphai ia kane, wat ngi ruh em. Ka file account ba phi la buh ka dang lah ban plie ia ka.
 copy_delete_waits	Ka phone jong phi ka pyndam ia ka copy barim ha Google bad ka backup kaba bud, katba ju long hapoh katto katne ki kynta. Buh ia ka app haduh kata ka por, lymne ka account barim ka lah ban wanphai.
 copy_delete_done	La pyndam ia ka copy barim ha Google.
+contacts_export	Buh ia ki kontak ha ka file
+contacts_import	Wanrah ki kontak na ka file
+contacts_export_body	Shim lem ia ki kontak jong phi sha ka account thymmai. Ka file ka don ki kyrteng jong ki, kumno ban ïakren bad ki bad uei ba phi la block. Kam don khubor bad kam don ei ei kaba plie ia ka account jong phi.\n\nJied ka ktien rieh na ka bynta ka file. Ka code ban ioh pat jong kane ka account ka plie ruh ia ka.
+contacts_saved	Ki kontak ha ka file: {n}. Ha ka account thymmai jong phi, plie ia Ki jingpynbeit bad jied “{import}”.
+contacts_import_body	Jied ka file ba la shna da “{export}”. Ki kyrteng ba phi la don hangne kin sah kumjuh.
+contacts_open_body	Thep ia ka ktien rieh jong kane ka file, lane ka code ban ioh pat jong ka account na kaba ka wan.
+contacts_done	Ki kontak ba la bsut: {n}. La don hangne: {m}.
+contacts_new_person	Ki kontak jong phi ki tip tang ia ka account barim jong phi. Thoh sha ki bad ong uei phi long: ki iohi ia u briew thymmai, uba ki lah ban bsut.
+contacts_first	Ban shim lem ia ki kontak, nyngkong leit pat shadien, plie ia ka account barim bad jied “{export}” ha Ki jingpynbeit. Ka donkam ka ktien rieh lane ka code ban ioh pat jong ka.
+msg_not_contacts_file	Kata ka file kam don kontak GhalBol.
 msg_code_wrong	Ka code kam pat dei. Ianujor ia ka lain {line} bad kaei kaba phi la thoh.
 msg_code_other	Kane ka code ka dei jong kawei pat ka account.
 old_ask	Ioh pat ia ki message barim
