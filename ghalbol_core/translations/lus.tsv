@@ -74,7 +74,7 @@ saved_prefix	Dah tha a ni
 
 # ——— Identity screen ———
 hint_unlock	He device hawng turin i password ziak rawh.
-hint_unlock_long	He device hawng turin i password ziak rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
+hint_unlock_long	He device hawng turin i password ziak rawh. App password hian he device-ah i account a encrypt a, server-ah thawn a ni ngai lo.
 hint_create	Password thlang rawh.
 no_reset	Tuman i password an reset thei lo, keini pawh kan thei lo.
 log_out_body	I password i chhut leh hma chuan he device-ah hian thuchah leh call a lo lut lo ang. Engmah paih a ni lo.
@@ -85,8 +85,8 @@ password_hint	Password
 private_key_hex	Private key (hex)
 unlock_with_biometrics	Kutzungpui hniak hmangin hawng
 forgot_password	Password i theihnghilh em?
-delete_identity	He device-a nihna paih
-delete_identity_warning	Hei hian i nihna chu he device atang hian a paih ang. I private key leh a algorithm tel lo chuan i message leh contact-te chu hawn theih a ni tawh ngai lo ang. Key leh algorithm chu dahtha hmasa rawh.
+delete_identity	He device-a account paih
+delete_identity_warning	Hei hian i account chu he device atang hian a paih ang. I private key leh a algorithm tel lo chuan i message leh contact-te chu hawn theih a ni tawh ngai lo ang. Key leh algorithm chu dahtha hmasa rawh.
 still_unlocking	Hawng mek zel…
 unlocking	Hawng mek…
 locked_hint	Chat-te en turin i password ziak rawh. Network chu a inzawm reng ang.
@@ -155,6 +155,16 @@ nav_language	Ṭawng — he app ṭawng lantir
 nav_log	App log — session chhinchhiahna
 nav_about	Awmna leh chungchang
 language_body	He app ṭawng tur thlang rawh.
+region_world	Khawvel
+region_india	India
+region_south_asia	Chhim Asia
+region_east_asia	Khawchhak Asia
+region_southeast_asia	Chhim-khawchhak Asia
+region_central_asia	Asia Laili
+region_middle_east	Khawchhak Laili
+region_europe	Europe
+region_africa	Africa
+region_americas	America ram hrang hrang
 current_password	Password tuna
 new_password	Password thar
 confirm_new_password	Password thar nemnghet
@@ -196,7 +206,7 @@ err_call	Call a inzawm thei lo emaw a kal zel thei lo.
 err_file	File thawn, dawn emaw dah tha theih a ni lo.
 err_picture	Thlalak chhiar theih a ni lo.
 err_invite	He sawmna hi chhiar theih a ni lo.
-err_identity	I nihna hawn emaw dah tha theih a ni lo.
+err_identity	I account hawn emaw dah tha theih a ni lo.
 err_security	Himna endikna a hlawhchham.
 err_network	GhalBol network a thleng thei lo.
 err_message	He thuchah hi siamrem theih a ni lo.
@@ -211,10 +221,10 @@ msg_app_namespace_required	App namespace a ngai.
 msg_invalid_app_namespace	App namespace a dik lo.
 msg_too_many_unlock_attempts	Hawn tumna a tam lutuk. Rei lo te-ah ti leh rawh.
 msg_wrong_password	Password a dik lo, emaw dah tha data a chhe.
-msg_key_other_identity	He private key hi nihna dang ta a ni.
-msg_identity_deleted	He device aṭangin nihna paih a ni
+msg_key_other_identity	He private key hi account dang ta a ni.
+msg_identity_deleted	He device aṭangin account paih a ni
 msg_not_a_copy	Chu file chu GhalBol account a ni lo.
-msg_reveal_key_warning	He key nei apiangin he nihna hi an thunun thei.
+msg_reveal_key_warning	He key nei apiangin he account hi an thunun thei.
 msg_password_changed	Password thlak a ni. Backup thar chhuah rawh. Backup hlui chuan password hlui an la hmang.
 msg_enter_current_and_new	Password tuna leh password thar ziak rawh.
 msg_passwords_do_not_match	Password thar leh nemnghetna a inmil lo.
@@ -322,6 +332,9 @@ msg_banner_connecting	Inzawm mek · {name}
 msg_banner_voice	Aw call · {name} · End-to-end encrypt
 msg_banner_video	Video call · {name} · End-to-end encrypt
 msg_calling	Call mek…
+call_ringing	A ri mek…
+call_in_other	Call dangah a awm
+call_unreachable	Tunah hian biak pawh theih a ni lo
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Aw thuchah {time}
@@ -438,6 +451,7 @@ first_start_note	App buatsaih mek a ni. Hei hi install emaw update zawh chauhin 
 
 # ——— A newer version of the Linux package ———
 update_ready	Version thar a inpeih: {version}
+update_there	Version thar a inpeih
 
 # ——— Call without a microphone ———
 call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet rawh.

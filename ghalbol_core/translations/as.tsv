@@ -68,7 +68,7 @@ press_back_again_exit	ওলাই যাবলৈ আকৌ «উভতি য�
 added	যোগাযোগ যোগ কৰা হ'ল
 saved_prefix	সংৰক্ষিত
 hint_unlock	এই ডিভাইচ আনলক কৰিবলৈ পাছৱৰ্ড দিয়ক।
-hint_unlock_long	এই ডিভাইচ আনলক কৰিবলৈ পাছৱৰ্ড দিয়ক। এপ পাছৱৰ্ডে এই ডিভাইচত আপোনাৰ পৰিচয় এনক্ৰিপ্ট কৰি ৰাখে আৰু কেতিয়াও কোনো ছাৰ্ভাৰলৈ পঠিওৱা নহয়।
+hint_unlock_long	এই ডিভাইচ আনলক কৰিবলৈ পাছৱৰ্ড দিয়ক। এপ পাছৱৰ্ডে এই ডিভাইচত আপোনাৰ একাউণ্ট এনক্ৰিপ্ট কৰি ৰাখে আৰু কেতিয়াও কোনো ছাৰ্ভাৰলৈ পঠিওৱা নহয়।
 hint_create	এটা পাছৱৰ্ড বাছক।
 no_reset	আপোনাৰ পাছৱৰ্ড কোনেও ৰিছেট কৰিব নোৱাৰে, আমিও নোৱাৰোঁ।
 log_out_body	আপুনি পুনৰ পাছৱৰ্ড নিদিয়ালৈকে এই ডিভাইচত বাৰ্তা আৰু কল নাহে। একো মচা নহয়।
@@ -79,8 +79,8 @@ password_hint	পাছৱৰ্ড
 private_key_hex	প্ৰাইভেট কী (হেক্স)
 unlock_with_biometrics	আঙুলিৰ ছাপেৰে খোলক
 forgot_password	পাছৱৰ্ড পাহৰিলে?
-delete_identity	এই ডিভাইচৰ পৰা পৰিচয় মচক
-delete_identity_warning	ইয়াৰ ফলত এই ডিভাইচৰ পৰা আপোনাৰ পৰিচয় মচ খাব। আপোনাৰ প্ৰাইভেট কী আৰু ইয়াৰ এলগৰিদম নহ'লে বাৰ্তা আৰু যোগাযোগবোৰ আৰু কেতিয়াও খুলিব নোৱাৰি। প্ৰথমে কী আৰু এলগৰিদম সাঁচি থওক।
+delete_identity	এই ডিভাইচৰ পৰা একাউণ্ট মচক
+delete_identity_warning	ইয়াৰ ফলত এই ডিভাইচৰ পৰা আপোনাৰ একাউণ্ট মচ খাব। আপোনাৰ প্ৰাইভেট কী আৰু ইয়াৰ এলগৰিদম নহ'লে বাৰ্তা আৰু যোগাযোগবোৰ আৰু কেতিয়াও খুলিব নোৱাৰি। প্ৰথমে কী আৰু এলগৰিদম সাঁচি থওক।
 still_unlocking	এতিয়াও আনলক হৈ আছে…
 unlocking	আনলক হৈ আছে…
 locked_hint	চেট চাবলৈ পাছৱৰ্ড দিয়ক। নেটৱৰ্ক সংযুক্ত হৈ থাকে।
@@ -143,6 +143,16 @@ nav_language	ভাষা — এই এপৰ প্ৰদৰ্শনৰ ভ�
 nav_log	এপ লগ — এই ছেছনৰ ডায়গনষ্টিক্স
 nav_about	উপলব্ধতা আৰু বিষয়ে
 language_body	এই এপৰ ভাষা বাছক।
+region_world	বিশ্ব
+region_india	ভাৰত
+region_south_asia	দক্ষিণ এছিয়া
+region_east_asia	পূব এছিয়া
+region_southeast_asia	দক্ষিণ-পূব এছিয়া
+region_central_asia	মধ্য এছিয়া
+region_middle_east	মধ্যপ্ৰাচ্য
+region_europe	ইউৰোপ
+region_africa	আফ্ৰিকা
+region_americas	আমেৰিকা মহাদেশ
 current_password	বৰ্তমানৰ পাছৱৰ্ড
 new_password	নতুন পাছৱৰ্ড
 confirm_new_password	নতুন পাছৱৰ্ড আকৌ দিয়ক
@@ -180,7 +190,7 @@ err_call	কল সংযোগ হ'ব বা চলি থাকিব নো�
 err_file	ফাইল পঠিয়াব, পাব বা সংৰক্ষণ কৰিব পৰা নগ'ল।
 err_picture	ছবিখন পঢ়িব পৰা নগ'ল।
 err_invite	এই আমন্ত্ৰণটো পঢ়িব পৰা নগ'ল।
-err_identity	আপোনাৰ পৰিচয় খুলিব বা সংৰক্ষণ কৰিব পৰা নগ'ল।
+err_identity	আপোনাৰ একাউণ্ট খুলিব বা সংৰক্ষণ কৰিব পৰা নগ'ল।
 err_security	এটা সুৰক্ষা পৰীক্ষা বিফল হ'ল।
 err_network	GhalBol নেটৱৰ্কলৈ যাব পৰা নগ'ল।
 err_message	বাৰ্তাটো প্ৰক্ৰিয়া কৰিব পৰা নগ'ল।
@@ -193,10 +203,10 @@ msg_app_namespace_required	এপ নেমস্পেচ দিব লাগ�
 msg_invalid_app_namespace	এপ নেমস্পেচ শুদ্ধ নহয়।
 msg_too_many_unlock_attempts	বহুবাৰ আনলকৰ চেষ্টা কৰা হ'ল। অলপ পিছত আকৌ চেষ্টা কৰক।
 msg_wrong_password	পাছৱৰ্ড ভুল, নহলে সংৰক্ষিত ডেটা নষ্ট হৈছে।
-msg_key_other_identity	এই প্ৰাইভেট কী অন্য এটা পৰিচয়ৰ।
-msg_identity_deleted	এই ডিভাইচৰ পৰা পৰিচয় মচা হ'ল
+msg_key_other_identity	এই প্ৰাইভেট কী অন্য এটা একাউণ্টৰ।
+msg_identity_deleted	এই ডিভাইচৰ পৰা একাউণ্ট মচা হ'ল
 msg_not_a_copy	সেই ফাইলটো GhalBol একাউণ্ট নহয়।
-msg_reveal_key_warning	এই কী যাৰ হাতত থাকিব, তেওঁ এই পৰিচয় নিয়ন্ত্ৰণ কৰিব পাৰিব।
+msg_reveal_key_warning	এই কী যাৰ হাতত থাকিব, তেওঁ এই একাউণ্ট নিয়ন্ত্ৰণ কৰিব পাৰিব।
 msg_password_changed	পাছৱৰ্ড সলনি হ'ল। নতুন বেকআপ এক্সপ'ৰ্ট কৰক। পুৰণি বেকআপত পুৰণি পাছৱৰ্ডেই থাকিব।
 msg_enter_current_and_new	বৰ্তমানৰ পাছৱৰ্ড আৰু এটা নতুন পাছৱৰ্ড দিয়ক।
 msg_passwords_do_not_match	নতুন পাছৱৰ্ড আৰু নিশ্চিতকৰণ মিলা নাই।
@@ -304,6 +314,9 @@ msg_banner_connecting	সংযোগ হৈ আছে · {name}
 msg_banner_voice	ভইচ কল · {name} · এণ্ড-টু-এণ্ড এনক্ৰিপ্টেড
 msg_banner_video	ভিডিঅ' কল · {name} · এণ্ড-টু-এণ্ড এনক্ৰিপ্টেড
 msg_calling	কল কৰা হৈছে…
+call_ringing	ৰিং হৈ আছে…
+call_in_other	আন এটা কলত আছে
+call_unreachable	এতিয়া সংযোগ কৰিব পৰা নগ’ল
 msg_preview_voice	ভইচ বাৰ্তা {time}
 msg_preview_available	উপলব্ধ
 msg_preview_busy	ব্যস্ত
@@ -416,6 +429,7 @@ first_start_note	এপটো সাজু কৰা হৈছে। ইনষ�
 
 # ——— A newer version of the Linux package ———
 update_ready	নতুন সংস্কৰণ সাজু: {version}
+update_there	নতুন সংস্কৰণ সাজু
 
 # ——— Call without a microphone ———
 call_not_heard	আনজন ব্যক্তিয়ে আপোনাক শুনা নাই। মাইক্ৰ'ফোনৰ অনুমতি দিবলৈ টিপক।

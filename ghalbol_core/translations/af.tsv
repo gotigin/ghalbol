@@ -74,7 +74,7 @@ saved_prefix	Gestoor
 
 # ——— Identity screen ———
 hint_unlock	Voer jou wagwoord in om hierdie toestel te ontsluit.
-hint_unlock_long	Voer jou wagwoord in om hierdie toestel te ontsluit. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
+hint_unlock_long	Voer jou wagwoord in om hierdie toestel te ontsluit. ’n Toepassingswagwoord enkripteer jou rekening op hierdie toestel en word nooit na ’n bediener gestuur nie.
 hint_create	Kies ’n wagwoord.
 no_reset	Niemand kan jou wagwoord terugstel nie, nie eens ons nie.
 log_out_body	Boodskappe en oproepe bereik nie hierdie toestel voordat jy weer jou wagwoord invoer nie. Niks word uitgevee nie.
@@ -85,8 +85,8 @@ password_hint	Wagwoord
 private_key_hex	Privaat sleutel (heks)
 unlock_with_biometrics	Ontsluit met vingerafdruk
 forgot_password	Wagwoord vergeet?
-delete_identity	Skrap identiteit op hierdie toestel
-delete_identity_warning	Dit skrap jou identiteit van hierdie toestel. Sonder jou privaat sleutel en sy algoritme kan jou boodskappe en kontakte nooit weer oopgemaak word nie. Stoor eers die sleutel en die algoritme.
+delete_identity	Skrap rekening op hierdie toestel
+delete_identity_warning	Dit skrap jou rekening van hierdie toestel. Sonder jou privaat sleutel en sy algoritme kan jou boodskappe en kontakte nooit weer oopgemaak word nie. Stoor eers die sleutel en die algoritme.
 still_unlocking	Ontsluit nog…
 unlocking	Ontsluit tans…
 locked_hint	Voer jou wagwoord in om kletse te wys. Die netwerk bly gekoppel.
@@ -155,6 +155,16 @@ nav_language	Taal — vertoontaal vir hierdie toepassing
 nav_log	Toepassingslog — sessiediagnostiek
 nav_about	Beskikbaarheid en Oor
 language_body	Kies die taal vir hierdie toepassing.
+region_world	Wêreld
+region_india	Indië
+region_south_asia	Suid-Asië
+region_east_asia	Oos-Asië
+region_southeast_asia	Suidoos-Asië
+region_central_asia	Sentraal-Asië
+region_middle_east	Midde-Ooste
+region_europe	Europa
+region_africa	Afrika
+region_americas	Amerikas
 current_password	Huidige wagwoord
 new_password	Nuwe wagwoord
 confirm_new_password	Bevestig nuwe wagwoord
@@ -196,7 +206,7 @@ err_call	Die oproep kon nie koppel of voortgaan nie.
 err_file	Die lêer kon nie gestuur, ontvang of gestoor word nie.
 err_picture	Die prent kon nie gelees word nie.
 err_invite	Hierdie uitnodiging kon nie gelees word nie.
-err_identity	Jou identiteit kon nie oopgemaak of gestoor word nie.
+err_identity	Jou rekening kon nie oopgemaak of gestoor word nie.
 err_security	’n Sekuriteitstoets het misluk.
 err_network	Kon nie die GhalBol-netwerk bereik nie.
 err_message	Die boodskap kon nie verwerk word nie.
@@ -211,10 +221,10 @@ msg_app_namespace_required	’n Toepassingsnaamruimte is nodig.
 msg_invalid_app_namespace	Ongeldige toepassingsnaamruimte.
 msg_too_many_unlock_attempts	Te veel ontsluitpogings. Probeer binnekort weer.
 msg_wrong_password	Verkeerde wagwoord, of die gestoorde data is beskadig.
-msg_key_other_identity	Hierdie privaat sleutel behoort aan ’n ander identiteit.
-msg_identity_deleted	Identiteit van hierdie toestel geskrap
+msg_key_other_identity	Hierdie privaat sleutel behoort aan ’n ander rekening.
+msg_identity_deleted	Rekening van hierdie toestel geskrap
 msg_not_a_copy	Daardie lêer is nie 'n GhalBol-rekening nie.
-msg_reveal_key_warning	Enigiemand met hierdie sleutel kan hierdie identiteit beheer.
+msg_reveal_key_warning	Enigiemand met hierdie sleutel kan hierdie rekening beheer.
 msg_password_changed	Wagwoord verander. Voer ’n nuwe rugsteun uit. Ouer rugsteune gebruik steeds die ou wagwoord.
 msg_enter_current_and_new	Voer die huidige wagwoord en ’n nuwe wagwoord in.
 msg_passwords_do_not_match	Die nuwe wagwoord en bevestiging stem nie ooreen nie.
@@ -322,6 +332,9 @@ msg_banner_connecting	Koppel · {name}
 msg_banner_voice	Stemoproep · {name} · End-tot-end-geënkripteer
 msg_banner_video	Video-oproep · {name} · End-tot-end-geënkripteer
 msg_calling	Bel tans…
+call_ringing	Lui…
+call_in_other	In ’n ander oproep
+call_unreachable	Kan nie nou bereik word nie
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Stemboodskap {time}
@@ -438,6 +451,7 @@ first_start_note	Die app word gereed gemaak. Dit is net nodig ná installering o
 
 # ——— A newer version of the Linux package ———
 update_ready	'n Nuwe weergawe is gereed: {version}
+update_there	'n Nuwe weergawe is gereed
 
 # ——— Call without a microphone ———
 call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe te laat.

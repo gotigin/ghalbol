@@ -38,6 +38,8 @@ mod chat_about;
 mod chat_resync;
 mod call_addr;
 #[cfg(not(target_arch = "wasm32"))]
+mod call_dial;
+#[cfg(not(target_arch = "wasm32"))]
 mod call_direct;
 mod call_relay;
 #[cfg(not(target_arch = "wasm32"))]
@@ -125,6 +127,8 @@ mod call_tones;
 mod desktop_notice;
 #[cfg(target_os = "windows")]
 mod windows_notice;
+#[cfg(target_os = "windows")]
+mod windows_store;
 #[cfg(target_os = "windows")]
 mod windows_window;
 #[cfg(not(target_arch = "wasm32"))]

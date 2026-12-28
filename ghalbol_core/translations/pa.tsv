@@ -68,7 +68,7 @@ press_back_again_exit	ਬਾਹਰ ਜਾਣ ਲਈ ਦੁਬਾਰਾ ਪਿੱ
 added	ਸੰਪਰਕ ਜੁੜ ਗਿਆ
 saved_prefix	ਸੇਵ ਹੋਇਆ
 hint_unlock	ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਅਨਲਾਕ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ।
-hint_unlock_long	ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਅਨਲਾਕ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ। ਐਪ ਪਾਸਵਰਡ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਤੁਹਾਡੀ ਪਛਾਣ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕਰਦਾ ਹੈ ਅਤੇ ਕਦੇ ਵੀ ਸਰਵਰ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।
+hint_unlock_long	ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਅਨਲਾਕ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ। ਐਪ ਪਾਸਵਰਡ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਤੁਹਾਡੇ ਖਾਤੇ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕਰਦਾ ਹੈ ਅਤੇ ਕਦੇ ਵੀ ਸਰਵਰ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।
 hint_create	ਇੱਕ ਪਾਸਵਰਡ ਚੁਣੋ।
 no_reset	ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਕੋਈ ਰੀਸੈੱਟ ਨਹੀਂ ਕਰ ਸਕਦਾ, ਅਸੀਂ ਵੀ ਨਹੀਂ।
 log_out_body	ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਦੁਬਾਰਾ ਪਾਸਵਰਡ ਨਹੀਂ ਪਾਉਂਦੇ, ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਨਹੀਂ ਆਉਣਗੀਆਂ। ਕੁਝ ਵੀ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾਂਦਾ।
@@ -79,8 +79,8 @@ password_hint	ਪਾਸਵਰਡ
 private_key_hex	ਨਿੱਜੀ ਕੁੰਜੀ (ਹੈਕਸ)
 unlock_with_biometrics	ਫਿੰਗਰਪ੍ਰਿੰਟ ਨਾਲ ਖੋਲ੍ਹੋ
 forgot_password	ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?
-delete_identity	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਛਾਣ ਮਿਟਾਓ
-delete_identity_warning	ਇਸ ਨਾਲ ਤੁਹਾਡੀ ਪਛਾਣ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਮਿਟ ਜਾਵੇਗੀ। ਨਿੱਜੀ ਕੁੰਜੀ ਅਤੇ ਉਸ ਦੇ ਐਲਗੋਰਿਦਮ ਤੋਂ ਬਿਨਾਂ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਅਤੇ ਸੰਪਰਕ ਮੁੜ ਕਦੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਣਗੇ। ਪਹਿਲਾਂ ਕੁੰਜੀ ਅਤੇ ਐਲਗੋਰਿਦਮ ਸੰਭਾਲ ਲਓ।
+delete_identity	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਖਾਤਾ ਮਿਟਾਓ
+delete_identity_warning	ਇਸ ਨਾਲ ਤੁਹਾਡਾ ਖਾਤਾ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਮਿਟ ਜਾਵੇਗਾ। ਨਿੱਜੀ ਕੁੰਜੀ ਅਤੇ ਉਸ ਦੇ ਐਲਗੋਰਿਦਮ ਤੋਂ ਬਿਨਾਂ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਅਤੇ ਸੰਪਰਕ ਮੁੜ ਕਦੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਣਗੇ। ਪਹਿਲਾਂ ਕੁੰਜੀ ਅਤੇ ਐਲਗੋਰਿਦਮ ਸੰਭਾਲ ਲਓ।
 still_unlocking	ਅਜੇ ਅਨਲਾਕ ਹੋ ਰਿਹਾ ਹੈ…
 unlocking	ਅਨਲਾਕ ਹੋ ਰਿਹਾ ਹੈ…
 locked_hint	ਚੈਟਾਂ ਦੇਖਣ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ। ਨੈੱਟਵਰਕ ਜੁੜਿਆ ਰਹਿੰਦਾ ਹੈ।
@@ -143,6 +143,16 @@ nav_language	ਭਾਸ਼ਾ — ਇਸ ਐਪ ਦੀ ਡਿਸਪਲੇ ਭਾ�
 nav_log	ਐਪ ਲੌਗ — ਸੈਸ਼ਨ ਜਾਂਚ ਜਾਣਕਾਰੀ
 nav_about	ਉਪਲਬਧਤਾ ਅਤੇ ਬਾਰੇ
 language_body	ਇਸ ਐਪ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ।
+region_world	ਦੁਨੀਆ
+region_india	ਭਾਰਤ
+region_south_asia	ਦੱਖਣੀ ਏਸ਼ੀਆ
+region_east_asia	ਪੂਰਬੀ ਏਸ਼ੀਆ
+region_southeast_asia	ਦੱਖਣ-ਪੂਰਬੀ ਏਸ਼ੀਆ
+region_central_asia	ਮੱਧ ਏਸ਼ੀਆ
+region_middle_east	ਮੱਧ ਪੂਰਬ
+region_europe	ਯੂਰਪ
+region_africa	ਅਫ਼ਰੀਕਾ
+region_americas	ਅਮਰੀਕਾ ਮਹਾਂਦੀਪ
 current_password	ਮੌਜੂਦਾ ਪਾਸਵਰਡ
 new_password	ਨਵਾਂ ਪਾਸਵਰਡ
 confirm_new_password	ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਲਿਖੋ
@@ -180,7 +190,7 @@ err_call	ਕਾਲ ਜੁੜ ਜਾਂ ਜਾਰੀ ਨਹੀਂ ਰਹਿ ਸ�
 err_file	ਫ਼ਾਈਲ ਭੇਜੀ, ਪ੍ਰਾਪਤ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।
 err_picture	ਤਸਵੀਰ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।
 err_invite	ਇਹ ਸੱਦਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
-err_identity	ਤੁਹਾਡੀ ਪਛਾਣ ਖੋਲ੍ਹੀ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।
+err_identity	ਤੁਹਾਡਾ ਖਾਤਾ ਖੋਲ੍ਹਿਆ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।
 err_security	ਸੁਰੱਖਿਆ ਜਾਂਚ ਅਸਫਲ ਰਹੀ।
 err_network	GhalBol ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ।
 err_message	ਸੁਨੇਹੇ 'ਤੇ ਕਾਰਵਾਈ ਨਹੀਂ ਹੋ ਸਕੀ।
@@ -193,10 +203,10 @@ msg_app_namespace_required	ਐਪ ਨੇਮਸਪੇਸ ਲਾਜ਼ਮੀ ਹ�
 msg_invalid_app_namespace	ਐਪ ਨੇਮਸਪੇਸ ਗਲਤ ਹੈ।
 msg_too_many_unlock_attempts	ਅਨਲਾਕ ਦੀਆਂ ਬਹੁਤ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋ ਗਈਆਂ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
 msg_wrong_password	ਪਾਸਵਰਡ ਗਲਤ ਹੈ, ਜਾਂ ਸੇਵ ਕੀਤਾ ਡਾਟਾ ਖਰਾਬ ਹੋ ਗਿਆ ਹੈ।
-msg_key_other_identity	ਇਹ ਨਿੱਜੀ ਕੁੰਜੀ ਕਿਸੇ ਹੋਰ ਪਛਾਣ ਦੀ ਹੈ।
-msg_identity_deleted	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਛਾਣ ਮਿਟਾ ਦਿੱਤੀ ਗਈ
+msg_key_other_identity	ਇਹ ਨਿੱਜੀ ਕੁੰਜੀ ਕਿਸੇ ਹੋਰ ਖਾਤੇ ਦੀ ਹੈ।
+msg_identity_deleted	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ
 msg_not_a_copy	ਉਹ ਫ਼ਾਈਲ GhalBol ਦਾ ਖਾਤਾ ਨਹੀਂ ਹੈ।
-msg_reveal_key_warning	ਜਿਸ ਕੋਲ ਵੀ ਇਹ ਕੁੰਜੀ ਹੋਵੇ, ਉਹ ਇਸ ਪਛਾਣ ਨੂੰ ਵਰਤ ਸਕਦਾ ਹੈ।
+msg_reveal_key_warning	ਜਿਸ ਕੋਲ ਵੀ ਇਹ ਕੁੰਜੀ ਹੋਵੇ, ਉਹ ਇਸ ਖਾਤੇ ਨੂੰ ਵਰਤ ਸਕਦਾ ਹੈ।
 msg_password_changed	ਪਾਸਵਰਡ ਬਦਲ ਗਿਆ। ਨਵਾਂ ਬੈਕਅੱਪ ਨਿਰਯਾਤ ਕਰੋ। ਪੁਰਾਣੇ ਬੈਕਅੱਪ ਅਜੇ ਵੀ ਪੁਰਾਣਾ ਪਾਸਵਰਡ ਵਰਤਦੇ ਹਨ।
 msg_enter_current_and_new	ਮੌਜੂਦਾ ਪਾਸਵਰਡ ਅਤੇ ਨਵਾਂ ਪਾਸਵਰਡ ਲਿਖੋ।
 msg_passwords_do_not_match	ਨਵਾਂ ਪਾਸਵਰਡ ਅਤੇ ਪੁਸ਼ਟੀ ਵਾਲਾ ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।
@@ -304,6 +314,9 @@ msg_banner_connecting	ਜੁੜ ਰਿਹਾ ਹੈ · {name}
 msg_banner_voice	ਵੌਇਸ ਕਾਲ · {name} · ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ
 msg_banner_video	ਵੀਡੀਓ ਕਾਲ · {name} · ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ
 msg_calling	ਕਾਲ ਕਰ ਰਹੇ ਹਾਂ…
+call_ringing	ਘੰਟੀ ਵੱਜ ਰਹੀ ਹੈ…
+call_in_other	ਕਿਸੇ ਹੋਰ ਕਾਲ 'ਤੇ
+call_unreachable	ਹੁਣੇ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਰਿਹਾ
 msg_preview_voice	ਵੌਇਸ ਸੁਨੇਹਾ {time}
 msg_preview_available	ਉਪਲਬਧ
 msg_preview_busy	ਰੁੱਝਿਆ
@@ -416,6 +429,7 @@ first_start_note	ਐਪ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ। ਇਹ ਸਿਰ
 
 # ——— A newer version of the Linux package ———
 update_ready	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ: {version}
+update_there	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ
 
 # ——— Call without a microphone ———
 call_not_heard	ਦੂਜਾ ਵਿਅਕਤੀ ਤੁਹਾਨੂੰ ਨਹੀਂ ਸੁਣ ਸਕਦਾ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ।

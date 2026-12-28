@@ -223,6 +223,14 @@ impl NavBarRef {
         }
     }
 
+    /// How wide `text` is on one line, for words that stand elsewhere (`rail.rs`).
+    pub fn word_width(&self, cx: &mut Cx, text: &str, size: f32) -> f64 {
+        self.borrow_mut().map_or(0.0, |mut inner| {
+            inner.draw_word.text_style.font_size = size;
+            f64::from(inner.draw_word.layout(cx, 0.0, 0.0, None, false, Align::default(), text).size_in_lpxs.width)
+        })
+    }
+
     pub fn set_words(&self, cx: &mut Cx, words: [String; PEERS]) {
         if let Some(mut inner) = self.borrow_mut() {
             inner.words = words;

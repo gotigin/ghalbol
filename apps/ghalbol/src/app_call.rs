@@ -3,7 +3,7 @@
 //! The pictures themselves live in `call_stage.rs`.
 use std::time::{Duration, Instant};
 
-use ghalbol_core::host::{self, CallPhase, CallView, MissingPermissions};
+use ghalbol_core::host::{self, CallPhase, CallView, DialEnd, DialStage, MissingPermissions};
 use makepad_widgets::*;
 
 use crate::App;
@@ -40,8 +40,12 @@ pub(crate) enum AfterQuestion {
 #[derive(Default)]
 pub(crate) struct CallScreen {
     pub(crate) view: CallView,
+    /// Nobody answered our call. The screen says why for a moment, then it closes.
+    over: Option<DialEnd>,
     /// Shrunk to a small window: the rest of the app is in use.
     pub(crate) small: bool,
+    /// When our own call began.
+    began: Option<Instant>,
     /// When the other side answered, as far as this window knows.
     answered: Option<Instant>,
     /// When Accept was pressed.
@@ -69,12 +73,36 @@ fn call_clock(secs: u64) -> String {
     }
 }
 
+/// Why nobody answered.
+fn call_over_text(end: DialEnd, video: bool) -> String {
+    let kind = i18n::tr(if video { "msg_call_video" } else { "msg_call_voice" });
+    match end {
+        DialEnd::Declined => i18n::trf("msg_call_declined", &[("kind", &kind)]),
+        DialEnd::NoAnswer => i18n::trf("msg_call_no_answer", &[("kind", &kind)]),
+        DialEnd::Unreachable => i18n::tr("call_unreachable"),
+    }
+}
+
+/// One to three dots that take turns, so that a call that takes its time never looks dead.
+fn moving_dots(line: &str, at: Duration) -> String {
+    let dots = ".".repeat(1 + (at.as_millis() / 500 % 3) as usize);
+    format!("{}{dots}", line.trim_end_matches(['…', '.', ' ']))
+}
+
 /// What the call screen says under the name.
 fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> String {
     match view.phase {
         CallPhase::None => String::new(),
         CallPhase::Incoming => host::incoming_call_title(view.video),
-        CallPhase::Outgoing => i18n::tr("msg_calling"),
+        CallPhase::Outgoing => match view.dial {
+            // The name stands right above.
+            DialStage::Connecting => {
+                i18n::trf("msg_banner_connecting", &[("name", "")]).trim_end_matches([' ', '·']).to_string()
+            }
+            DialStage::Sent => i18n::tr("msg_calling"),
+            DialStage::Ringing => i18n::tr("call_ringing"),
+            DialStage::InOtherCall => i18n::tr("call_in_other"),
+        },
         CallPhase::Connected => {
             if let Some(line) = connecting {
                 return i18n::shown(line);
@@ -274,15 +302,24 @@ impl App {
         let banner = host::call_banner();
         let secs = self.call.answered.map_or(0, |t| t.elapsed().as_secs());
         let connecting = banner.starts_with("Connecting").then_some(banner.as_str());
-        let line = call_state_text(&view, connecting, secs);
+        let over = self.call.over;
+        let (name, line) = if let Some(end) = over {
+            (self.ui.label(cx, ids!(call_peer_name)).text(), call_over_text(end, view.video))
+        } else {
+            let name = host::call_peer_label();
+            let mut line = call_state_text(&view, connecting, secs);
+            if view.phase == CallPhase::Outgoing {
+                line = moving_dots(&line, self.call.began.get_or_insert_with(Instant::now).elapsed());
+            }
+            (name, line)
+        };
         let note = if connected && connecting.is_none() { call_clock(secs) } else { "\u{f095}".into() };
         let error = self.call.error.as_ref().map(|(words, _)| words.clone());
-        let name = host::call_peer_label();
         let initial = call_avatar_initial(&name);
 
         // While it rings, our own picture is the only one there can be.
         let own = self.stage(cx, |stage, _| stage.has_picture(Side::Me)) == Some(true);
-        let video = view.video && (connected || own);
+        let video = view.video && (connected || own) && over.is_none();
         let camera = [view.remote_video_on && connected, view.camera_on];
         let (equal, filled) = self.stage(cx, |stage, cx| {
             stage.set_call(cx, video, !connected, camera, &initial);
@@ -311,16 +348,16 @@ impl App {
             (ids!(call_error_line), error.is_some()),
             (ids!(call_state_line), error.is_none()),
             (ids!(call_peer_block), !video),
-            (ids!(call_shrink_button), !incoming),
-            (ids!(call_line_inset), !incoming),
+            (ids!(call_shrink_button), !incoming && over.is_none()),
+            (ids!(call_line_inset), !incoming && over.is_none()),
             (ids!(call_layout_button), video && connected),
             (ids!(call_full_button), video && (desktop || filled.is_some())),
-            (ids!(flip_camera_button), video && !desktop && view.camera_on),
+            (ids!(flip_camera_button), video && !desktop && view.camera_on && over.is_none()),
             (ids!(accept_call_button), incoming),
-            (ids!(call_not_heard_button), !incoming && self.call.mic_refused),
-            (ids!(mute_button), !incoming),
-            (ids!(call_camera_button), !incoming),
-            (ids!(speaker_button), !incoming),
+            (ids!(call_not_heard_button), !incoming && self.call.mic_refused && over.is_none()),
+            (ids!(mute_button), !incoming && over.is_none()),
+            (ids!(call_camera_button), !incoming && over.is_none()),
+            (ids!(speaker_button), !incoming && over.is_none()),
         ] {
             let widget = self.ui.widget(cx, id);
             if widget.visible() != shown {
@@ -348,7 +385,7 @@ impl App {
             (ids!(mute_button), if self.mic_muted || refused { ("\u{f131}", "unmute") } else { ("\u{f130}", "mute") }, self.mic_muted || refused),
             (ids!(call_camera_button), camera_face(&view), view.video && !view.camera_on),
             (ids!(speaker_button), if self.speaker_on { ("\u{f028}", "speaker") } else { ("\u{f6a9}", "speaker_off") }, !self.speaker_on),
-            (ids!(end_call_button), ("\u{f3dd}", if incoming { "decline" } else { "end_call" }), false),
+            (ids!(end_call_button), if over.is_some() { ("\u{f060}", "back") } else { ("\u{f3dd}", if incoming { "decline" } else { "end_call" }) }, false),
             (ids!(accept_call_button), (if view.video { "\u{f03d}" } else { "\u{f095}" }, "accept"), false),
         ];
         for (id, (sign, word), on) in buttons {
@@ -362,7 +399,13 @@ impl App {
         if !self.call_open {
             return;
         }
+        let said_why = self.call.over.is_some();
         self.read_call();
+        if said_why && self.call.over.is_none() && self.call.view.phase == CallPhase::None {
+            // It has been on the screen long enough.
+            self.close_call(cx);
+            return;
+        }
         let now = Instant::now();
         if self.call.error.as_ref().is_some_and(|(_, until)| now >= *until) {
             self.call.error = None;
@@ -380,7 +423,15 @@ impl App {
     }
 
     fn read_call(&mut self) {
-        self.call.view = host::call_view();
+        let view = host::call_view();
+        self.call.over = match view.phase {
+            CallPhase::None => host::unanswered(&self.call.view.call_id),
+            _ => None,
+        };
+        if self.call.over.is_some() {
+            return;
+        }
+        self.call.view = view;
         if self.call.view.phase == CallPhase::Connected && self.call.answered.is_none() {
             // The same moment the chat's line counts from, also when the app was reopened.
             let now = std::time::SystemTime::now()
@@ -428,6 +479,18 @@ impl App {
         if !self.call_open && !needs_call_shell_reconcile(calling, self.call_view_visible) {
             return;
         }
+        if self.call_open && !self.call.small {
+            self.read_call();
+            if self.call.over.is_some() {
+                self.show_call_buttons(cx);
+                self.paint_call(cx);
+                return;
+            }
+        }
+        self.close_call(cx);
+    }
+
+    fn close_call(&mut self, cx: &mut Cx) {
         let covered = !self.call.small;
         self.set_whole_screen(cx, false);
         self.call_open = false;
@@ -439,6 +502,15 @@ impl App {
             // The app below stays as it is; only the small window goes.
             self.show_call_layer(cx, false);
         }
+    }
+
+    /// Back, while the screen only says why nobody answered.
+    pub(crate) fn leave_call_that_is_over(&mut self, cx: &mut Cx) -> bool {
+        let over = self.call_open && self.call.over.is_some();
+        if over {
+            self.close_call(cx);
+        }
+        over
     }
 
     /// Show the call over whichever screen is set, whole or small.
@@ -565,6 +637,9 @@ impl App {
         }
         let settled = self.call.accepted.is_none_or(|at| at.elapsed() >= ACCEPT_SETTLES);
         if settled && self.ui.call_button(cx, ids!(end_call_button)).clicked(actions) {
+            if self.leave_call_that_is_over(cx) {
+                return;
+            }
             if let Err(e) = host::end_call() {
                 self.show_chat_error(cx, e);
             }
@@ -692,6 +767,32 @@ mod tests {
         assert!(line.trim_start_matches('\u{f023}').trim_start().starts_with(&direct), "{line}");
         let view = CallView { direct: false, ..view };
         assert!(!call_state_text(&view, None, 5).contains(&direct));
+    }
+
+    #[test]
+    fn a_dial_keeps_moving() {
+        let at = |ms| moving_dots("Ringing…", Duration::from_millis(ms));
+        assert_eq!([at(0), at(600), at(1200), at(1700)], ["Ringing.", "Ringing..", "Ringing...", "Ringing."]);
+        assert_eq!(moving_dots("In a call", Duration::ZERO), "In a call.");
+    }
+
+    #[test]
+    fn a_dial_says_how_far_it_has_come() {
+        let line = |dial| {
+            let view = CallView { phase: CallPhase::Outgoing, dial, ..CallView::default() };
+            call_state_text(&view, None, 0)
+        };
+        let stages =
+            [DialStage::Connecting, DialStage::Sent, DialStage::Ringing, DialStage::InOtherCall];
+        let mut lines: Vec<String> = stages.into_iter().map(line).collect();
+        lines.extend(
+            [DialEnd::Declined, DialEnd::NoAnswer, DialEnd::Unreachable].map(|e| call_over_text(e, true)),
+        );
+        assert!(lines.iter().all(|l| !l.contains('{') && !l.is_empty()), "{lines:?}");
+        lines.sort();
+        lines.dedup();
+        assert_eq!(lines.len(), 7);
+        assert!(!line(DialStage::Connecting).ends_with(['·', ' ']));
     }
 
     #[test]

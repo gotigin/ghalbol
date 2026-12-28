@@ -70,6 +70,8 @@ pub struct CallOpenTransportCtx<'a> {
 #[serde(rename_all = "snake_case")]
 pub enum CallSigKind {
     Invite,
+    /// The invited device rings. Versions up to 1.1.1 neither send nor know it.
+    Ringing,
     Accept,
     Reject,
     Hangup,
@@ -86,6 +88,7 @@ impl CallSigKind {
     pub fn parse_wire(s: &str) -> Result<Self, String> {
         match s.trim() {
             "invite" => Ok(Self::Invite),
+            "ringing" => Ok(Self::Ringing),
             "accept" => Ok(Self::Accept),
             "reject" => Ok(Self::Reject),
             "hangup" => Ok(Self::Hangup),
@@ -102,6 +105,7 @@ impl CallSigKind {
     pub fn wire_name(self) -> &'static str {
         match self {
             Self::Invite => "invite",
+            Self::Ringing => "ringing",
             Self::Accept => "accept",
             Self::Reject => "reject",
             Self::Hangup => "hangup",

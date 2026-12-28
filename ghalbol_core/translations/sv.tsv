@@ -74,7 +74,7 @@ saved_prefix	Sparad
 
 # ——— Identity screen ———
 hint_unlock	Ange ditt lösenord för att låsa upp den här enheten.
-hint_unlock_long	Ange ditt lösenord för att låsa upp den här enheten. Applösenordet krypterar din identitet på den här enheten och skickas aldrig till någon server.
+hint_unlock_long	Ange ditt lösenord för att låsa upp den här enheten. Applösenordet krypterar ditt konto på den här enheten och skickas aldrig till någon server.
 hint_create	Välj ett lösenord.
 no_reset	Ingen kan återställa ditt lösenord, inte ens vi.
 log_out_body	Meddelanden och samtal når inte den här enheten förrän du anger ditt lösenord igen. Inget raderas.
@@ -85,8 +85,8 @@ password_hint	Lösenord
 private_key_hex	Privat nyckel (hex)
 unlock_with_biometrics	Lås upp med fingeravtryck
 forgot_password	Glömt lösenordet?
-delete_identity	Radera identiteten på den här enheten
-delete_identity_warning	Detta raderar din identitet från den här enheten. Utan din privata nyckel och dess algoritm kan dina meddelanden och kontakter aldrig öppnas igen. Spara först nyckeln och algoritmen.
+delete_identity	Radera kontot på den här enheten
+delete_identity_warning	Detta raderar ditt konto från den här enheten. Utan din privata nyckel och dess algoritm kan dina meddelanden och kontakter aldrig öppnas igen. Spara först nyckeln och algoritmen.
 still_unlocking	Låser fortfarande upp…
 unlocking	Låser upp…
 locked_hint	Ange ditt lösenord för att visa chattar. Nätverket förblir anslutet.
@@ -155,6 +155,16 @@ nav_language	Språk — visningsspråk för appen
 nav_log	Applogg — diagnostik för sessionen
 nav_about	Tillgänglighet och Om
 language_body	Välj språk för appen.
+region_world	Världen
+region_india	Indien
+region_south_asia	Sydasien
+region_east_asia	Östasien
+region_southeast_asia	Sydostasien
+region_central_asia	Centralasien
+region_middle_east	Mellanöstern
+region_europe	Europa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Nuvarande lösenord
 new_password	Nytt lösenord
 confirm_new_password	Bekräfta nytt lösenord
@@ -196,7 +206,7 @@ err_call	Samtalet kunde inte kopplas upp eller fortsätta.
 err_file	Filen kunde inte skickas, tas emot eller sparas.
 err_picture	Bilden kunde inte läsas.
 err_invite	Inbjudan kunde inte läsas.
-err_identity	Din identitet kunde inte öppnas eller sparas.
+err_identity	Ditt konto kunde inte öppnas eller sparas.
 err_security	En säkerhetskontroll misslyckades.
 err_network	Kunde inte nå GhalBol-nätverket.
 err_message	Meddelandet kunde inte behandlas.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Appens namnrymd krävs.
 msg_invalid_app_namespace	Ogiltig namnrymd för appen.
 msg_too_many_unlock_attempts	För många upplåsningsförsök. Försök igen om en stund.
 msg_wrong_password	Fel lösenord, eller så är den sparade datan skadad.
-msg_key_other_identity	Den här privata nyckeln tillhör en annan identitet.
-msg_identity_deleted	Identiteten har raderats från den här enheten
+msg_key_other_identity	Den här privata nyckeln tillhör ett annat konto.
+msg_identity_deleted	Kontot har raderats från den här enheten
 msg_not_a_copy	Filen är inte ett GhalBol-konto.
-msg_reveal_key_warning	Den som har den här nyckeln kan styra den här identiteten.
+msg_reveal_key_warning	Den som har den här nyckeln kan styra det här kontot.
 msg_password_changed	Lösenordet har bytts. Exportera en ny säkerhetskopia. Äldre säkerhetskopior använder fortfarande det gamla lösenordet.
 msg_enter_current_and_new	Ange nuvarande lösenord och ett nytt lösenord.
 msg_passwords_do_not_match	Det nya lösenordet och bekräftelsen stämmer inte överens.
@@ -322,6 +332,9 @@ msg_banner_connecting	Ansluter · {name}
 msg_banner_voice	Röstsamtal · {name} · Totalsträckskrypterat
 msg_banner_video	Videosamtal · {name} · Totalsträckskrypterat
 msg_calling	Ringer…
+call_ringing	Det ringer…
+call_in_other	I ett annat samtal
+call_unreachable	Går inte att nå just nu
 
 # ——— Chat lines ———
 msg_preview_voice	Röstmeddelande {time}
@@ -438,6 +451,7 @@ first_start_note	Appen görs i ordning. Det behövs bara efter installation elle
 
 # ——— A newer version of the Linux package ———
 update_ready	En ny version är klar: {version}
+update_there	En ny version är klar
 
 # ——— Call without a microphone ———
 call_not_heard	Den andra personen hör dig inte. Tryck för att tillåta mikrofonen.

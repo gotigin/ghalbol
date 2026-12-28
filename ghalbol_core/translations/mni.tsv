@@ -74,7 +74,7 @@ saved_prefix	ꯊꯃꯂꯦ
 
 # ——— Identity screen ———
 hint_unlock	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
-hint_unlock_long	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯏ ꯑꯃꯁꯨꯡ ꯁꯥꯔꯚꯔ ꯑꯃꯠꯇꯗ ꯊꯥꯗꯦ꯫
+hint_unlock_long	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯏ ꯑꯃꯁꯨꯡ ꯁꯥꯔꯚꯔ ꯑꯃꯠꯇꯗ ꯊꯥꯗꯦ꯫
 hint_create	ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯥ ꯈꯅꯕꯤꯌꯨ꯫
 no_reset	ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯀꯅꯥꯅꯁꯨ ꯔꯤꯁꯦꯠ ꯇꯧꯕ ꯉꯃꯗꯦ, ꯑꯩꯈꯣꯌꯁꯨ ꯉꯃꯗꯦ꯫
 log_out_body	ꯅꯍꯥꯛꯅ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯨꯛ ꯍꯥꯞꯇ꯭ꯔꯤꯕ ꯐꯥꯎꯕ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯄꯥꯎꯖꯦꯜ ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯂꯥꯛꯂꯣꯏ꯫ ꯀꯔꯤꯁꯨ ꯃꯨꯠꯊꯠꯂꯣꯏ꯫
@@ -85,8 +85,8 @@ password_hint	ꯄꯥꯁꯋꯥꯔꯗ
 private_key_hex	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ (ꯍꯦꯛꯁ)
 unlock_with_biometrics	ꯈꯨꯠꯌꯦꯛꯅ ꯍꯥꯡꯗꯣꯛꯎ
 forgot_password	ꯄꯥꯁꯋꯥꯔꯗ ꯀꯥꯎꯈ꯭ꯔꯕꯔꯥ?
-delete_identity	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯎ
-delete_identity_warning	ꯃꯁꯤꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯀꯅꯤ꯫ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯌꯥꯎꯗꯅ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯎꯖꯦꯜ ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯁꯤꯡ ꯑꯃꯨꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯔꯣꯏ꯫ ꯍꯥꯟꯅ ꯀꯤ ꯑꯃꯁꯨꯡ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯊꯝꯕꯤꯌꯨ꯫
+delete_identity	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯂꯧꯊꯣꯛꯎ
+delete_identity_warning	ꯃꯁꯤꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯂꯧꯊꯣꯛꯀꯅꯤ꯫ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯌꯥꯎꯗꯅ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯎꯖꯦꯜ ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯁꯤꯡ ꯑꯃꯨꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯔꯣꯏ꯫ ꯍꯥꯟꯅ ꯀꯤ ꯑꯃꯁꯨꯡ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯊꯝꯕꯤꯌꯨ꯫
 still_unlocking	ꯍꯧꯖꯤꯛꯁꯨ ꯍꯥꯡꯗꯣꯛꯂꯤ…
 unlocking	ꯍꯥꯡꯗꯣꯛꯂꯤ…
 locked_hint	ꯆꯦꯠꯁꯤꯡ ꯎꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫ ꯅꯦꯠꯋꯥꯔꯛ ꯃꯈꯥ ꯆꯠꯂꯤ꯫
@@ -155,6 +155,16 @@ nav_language	ꯂꯣꯟ — ꯑꯦꯞ ꯑꯁꯤꯒꯤ ꯎꯠꯄ ꯂꯣꯟ
 nav_log	ꯑꯦꯞ ꯂꯣꯒ — ꯁꯦꯁꯟꯒꯤ ꯌꯦꯡꯁꯤꯟꯕ
 nav_about	ꯐꯪꯕ ꯑꯃꯁꯨꯡ ꯃꯔꯃꯗ
 language_body	ꯑꯦꯞ ꯑꯁꯤꯒꯤꯗꯃꯛ ꯂꯣꯟ ꯈꯅꯕꯤꯌꯨ꯫
+region_world	ꯃꯥꯂꯦꯝ
+region_india	ꯏꯟꯗꯤꯌꯥ
+region_south_asia	ꯈꯥ ꯑꯦꯁꯤꯌꯥ
+region_east_asia	ꯅꯣꯡꯄꯣꯛ ꯑꯦꯁꯤꯌꯥ
+region_southeast_asia	ꯈꯥ-ꯅꯣꯡꯄꯣꯛ ꯑꯦꯁꯤꯌꯥ
+region_central_asia	ꯃꯌꯥꯏ ꯑꯦꯁꯤꯌꯥ
+region_middle_east	ꯃꯌꯥꯏ ꯅꯣꯡꯄꯣꯛ
+region_europe	ꯌꯨꯔꯣꯞ
+region_africa	ꯑꯐ꯭ꯔꯤꯀꯥ
+region_americas	ꯑꯃꯦꯔꯤꯀꯥ
 current_password	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ
 new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ
 confirm_new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯁꯣꯏꯗꯅ ꯇꯧ
@@ -196,7 +206,7 @@ err_call	ꯀꯣꯜ ꯀꯅꯦꯛꯇ ꯇꯧꯕ ꯅꯠꯇ꯭ꯔꯒ ꯃꯈꯥ ꯆꯠ
 err_file	ꯐꯥꯏꯜ ꯊꯥꯕ, ꯐꯪꯕ ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_picture	ꯃꯃꯤ ꯄꯥꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_invite	ꯏꯅꯚꯥꯏꯠ ꯑꯁꯤ ꯄꯥꯕ ꯉꯃꯈꯤꯗꯦ꯫
-err_identity	ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_identity	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯍꯥꯡꯗꯣꯛꯄ ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_security	ꯉꯥꯀꯁꯦꯟꯕꯒꯤ ꯆꯦꯛ ꯑꯃ ꯃꯥꯌ ꯄꯥꯛꯈꯤꯗꯦ꯫
 err_network	GhalBol ꯅꯦꯠꯋꯥꯔꯛꯇ ꯌꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_message	ꯃꯦꯁꯦꯖ ꯑꯁꯤ ꯄ꯭ꯔꯣꯁꯦꯁ ꯇꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
@@ -211,10 +221,10 @@ msg_app_namespace_required	ꯑꯦꯞ ꯅꯦꯃꯁ꯭ꯄꯦꯁ ꯃꯊꯧ ꯇꯥ�
 msg_invalid_app_namespace	ꯑꯦꯞ ꯅꯦꯃꯁ꯭ꯄꯦꯁ ꯆꯨꯃꯗꯦ꯫
 msg_too_many_unlock_attempts	ꯍꯥꯡꯗꯣꯛꯅꯕ ꯌꯥꯝꯅ ꯍꯣꯠꯅꯔꯦ꯫ ꯈꯔ ꯉꯥꯏꯔꯒ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫
 msg_wrong_password	ꯄꯥꯁꯋꯥꯔꯗ ꯑꯔꯥꯟꯕ, ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯂꯕ ꯗꯦꯇꯥ ꯃꯥꯡꯈ꯭ꯔꯦ꯫
-msg_key_other_identity	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯁꯤ ꯑꯇꯣꯞꯄ ꯃꯁꯛ ꯑꯃꯒꯤꯅꯤ꯫
-msg_identity_deleted	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯂꯦ
+msg_key_other_identity	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯁꯤ ꯑꯇꯣꯞꯄ ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃꯒꯤꯅꯤ꯫
+msg_identity_deleted	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯂꯧꯊꯣꯛꯂꯦ
 msg_not_a_copy	ꯐꯥꯏꯜ ꯑꯗꯨ GhalBol ꯑꯦꯀꯥꯎꯟꯠ ꯅꯠꯇꯦ꯫
-msg_reveal_key_warning	ꯀꯤ ꯑꯁꯤ ꯂꯩꯕ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯃꯁꯛ ꯑꯁꯤ ꯀꯟꯠꯔꯣꯜ ꯇꯧꯕ ꯌꯥꯏ꯫
+msg_reveal_key_warning	ꯀꯤ ꯑꯁꯤ ꯂꯩꯕ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯑꯦꯀꯥꯎꯟꯠ ꯑꯁꯤ ꯀꯟꯠꯔꯣꯜ ꯇꯧꯕ ꯌꯥꯏ꯫
 msg_password_changed	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯦ꯫ ꯑꯅꯧꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯑꯔꯤꯕ ꯄꯥꯁꯋꯥꯔꯗꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
 msg_enter_current_and_new	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
 msg_passwords_do_not_match	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯁꯣꯏꯗꯅ ꯇꯧꯕ ꯃꯥꯟꯅꯗꯦ꯫
@@ -322,6 +332,9 @@ msg_banner_connecting	ꯀꯅꯦꯛꯇ ꯇꯧꯔꯤ · {name}
 msg_banner_voice	ꯚꯣꯏꯁ ꯀꯣꯜ · {name} · ꯑꯦꯟꯗ-ꯇꯨ-ꯑꯦꯟꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ
 msg_banner_video	ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ · {name} · ꯑꯦꯟꯗ-ꯇꯨ-ꯑꯦꯟꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ
 msg_calling	ꯀꯣꯜ ꯇꯧꯔꯤ…
+call_ringing	ꯔꯤꯡ ꯇꯧꯔꯤ…
+call_in_other	ꯑꯇꯣꯞꯄ ꯀꯣꯜꯗ ꯂꯩꯔꯤ
+call_unreachable	ꯍꯧꯖꯤꯛ ꯐꯪꯗꯦ
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	ꯚꯣꯏꯁ ꯃꯦꯁꯦꯖ {time}
@@ -438,6 +451,7 @@ first_start_note	ꯑꯦꯞ ꯁꯦꯝ ꯁꯥꯔꯤ꯫ ꯃꯁꯤ ꯏꯟꯁꯇꯣ�
 
 # ——— A newer version of the Linux package ———
 update_ready	ꯑꯅꯧꯕ ꯚꯔꯖꯟ ꯁꯦꯝ ꯁꯥꯔꯦ: {version}
+update_there	ꯑꯅꯧꯕ ꯚꯔꯖꯟ ꯁꯦꯝ ꯁꯥꯔꯦ
 
 # ——— Call without a microphone ———
 call_not_heard	ꯑꯇꯣꯞꯄ ꯃꯤꯑꯣꯏ ꯑꯗꯨꯅ ꯅꯍꯥꯛꯄꯨ ꯇꯥꯕ ꯉꯃꯗꯦ꯫ ꯃꯥꯏꯛ ꯌꯥꯍꯟꯅꯕ ꯅꯝꯃꯨ꯫

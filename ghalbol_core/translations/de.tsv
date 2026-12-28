@@ -68,7 +68,7 @@ press_back_again_exit	Zum Beenden erneut „Zurück“ drücken
 added	Kontakt hinzugefügt
 saved_prefix	Gespeichert
 hint_unlock	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren.
-hint_unlock_long	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
+hint_unlock_long	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren. Das App-Passwort verschlüsselt Ihr Konto auf diesem Gerät und wird nie an einen Server gesendet.
 hint_create	Wählen Sie ein Passwort.
 no_reset	Niemand kann Ihr Passwort zurücksetzen, auch wir nicht.
 log_out_body	Nachrichten und Anrufe erreichen dieses Gerät erst wieder, wenn Sie Ihr Passwort eingeben. Nichts wird gelöscht.
@@ -79,8 +79,8 @@ password_hint	Passwort
 private_key_hex	Privater Schlüssel (Hex)
 unlock_with_biometrics	Mit Fingerabdruck entsperren
 forgot_password	Passwort vergessen?
-delete_identity	Identität auf diesem Gerät löschen
-delete_identity_warning	Damit wird Ihre Identität von diesem Gerät gelöscht. Ohne Ihren privaten Schlüssel und seinen Algorithmus lassen sich Ihre Nachrichten und Kontakte nie wieder öffnen. Sichern Sie zuerst Schlüssel und Algorithmus.
+delete_identity	Konto auf diesem Gerät löschen
+delete_identity_warning	Damit wird Ihr Konto von diesem Gerät gelöscht. Ohne Ihren privaten Schlüssel und seinen Algorithmus lassen sich Ihre Nachrichten und Kontakte nie wieder öffnen. Sichern Sie zuerst Schlüssel und Algorithmus.
 still_unlocking	Wird noch entsperrt…
 unlocking	Wird entsperrt…
 locked_hint	Geben Sie Ihr Passwort ein, um die Chats anzuzeigen. Die Netzwerkverbindung bleibt bestehen.
@@ -143,6 +143,16 @@ nav_language	Sprache — Anzeigesprache dieser App
 nav_log	App-Protokoll — Diagnose dieser Sitzung
 nav_about	Erreichbarkeit und Info
 language_body	Wählen Sie die Sprache dieser App.
+region_world	Welt
+region_india	Indien
+region_south_asia	Südasien
+region_east_asia	Ostasien
+region_southeast_asia	Südostasien
+region_central_asia	Zentralasien
+region_middle_east	Naher Osten
+region_europe	Europa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Aktuelles Passwort
 new_password	Neues Passwort
 confirm_new_password	Neues Passwort bestätigen
@@ -180,7 +190,7 @@ err_call	Der Anruf konnte nicht verbunden oder fortgesetzt werden.
 err_file	Die Datei konnte nicht gesendet, empfangen oder gespeichert werden.
 err_picture	Das Bild konnte nicht gelesen werden.
 err_invite	Diese Einladung konnte nicht gelesen werden.
-err_identity	Ihre Identität konnte nicht geöffnet oder gespeichert werden.
+err_identity	Ihr Konto konnte nicht geöffnet oder gespeichert werden.
 err_security	Eine Sicherheitsprüfung ist fehlgeschlagen.
 err_network	Das GhalBol-Netzwerk ist nicht erreichbar.
 err_message	Die Nachricht konnte nicht verarbeitet werden.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Der App-Namensraum ist erforderlich.
 msg_invalid_app_namespace	Ungültiger App-Namensraum.
 msg_too_many_unlock_attempts	Zu viele Entsperrversuche. Versuchen Sie es gleich noch einmal.
 msg_wrong_password	Falsches Passwort oder die gespeicherten Daten sind beschädigt.
-msg_key_other_identity	Dieser private Schlüssel gehört zu einer anderen Identität.
-msg_identity_deleted	Identität von diesem Gerät gelöscht
+msg_key_other_identity	Dieser private Schlüssel gehört zu einem anderen Konto.
+msg_identity_deleted	Konto von diesem Gerät gelöscht
 msg_not_a_copy	Diese Datei ist kein GhalBol-Konto.
-msg_reveal_key_warning	Wer diesen Schlüssel hat, kann diese Identität kontrollieren.
+msg_reveal_key_warning	Wer diesen Schlüssel hat, kann dieses Konto kontrollieren.
 msg_password_changed	Passwort geändert. Exportieren Sie eine neue Sicherung. Ältere Sicherungen nutzen weiterhin das alte Passwort.
 msg_enter_current_and_new	Geben Sie das aktuelle und ein neues Passwort ein.
 msg_passwords_do_not_match	Neues Passwort und Bestätigung stimmen nicht überein.
@@ -304,6 +314,9 @@ msg_banner_connecting	Verbindung wird hergestellt · {name}
 msg_banner_voice	Sprachanruf · {name} · Ende-zu-Ende-verschlüsselt
 msg_banner_video	Videoanruf · {name} · Ende-zu-Ende-verschlüsselt
 msg_calling	Anruf wird aufgebaut…
+call_ringing	Es klingelt…
+call_in_other	In einem anderen Gespräch
+call_unreachable	Gerade nicht erreichbar
 msg_preview_voice	Sprachnachricht {time}
 msg_preview_available	Verfügbar
 msg_preview_busy	Beschäftigt
@@ -416,6 +429,7 @@ first_start_note	Die App wird vorbereitet. Das ist nur nach dem Installieren ode
 
 # ——— A newer version of the Linux package ———
 update_ready	Eine neue Version ist bereit: {version}
+update_there	Eine neue Version ist bereit
 
 # ——— Call without a microphone ———
 call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erlauben.

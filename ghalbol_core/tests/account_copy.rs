@@ -129,8 +129,8 @@ fn an_account_comes_back_on_a_new_device() {
     let by_key = |secret: &str, algorithm: &str| {
         host::open_copy_with_private_key(NS, CopySource::File(small_file.clone()), secret, algorithm, "a new lamp sofa")
     };
-    assert!(by_key(&other, "ed25519").unwrap_err().contains("different identity"));
-    assert!(by_key(&secret, "secp256k1").unwrap_err().contains("different identity"));
+    assert!(by_key(&other, "ed25519").unwrap_err().contains("different account"));
+    assert!(by_key(&secret, "secp256k1").unwrap_err().contains("different account"));
     assert!(!host::keystore_exists(NS));
     assert_eq!(by_key(&secret, "ed25519").unwrap().identity_wire, session.identity_wire);
     assert_eq!(friend().title, "Amina");

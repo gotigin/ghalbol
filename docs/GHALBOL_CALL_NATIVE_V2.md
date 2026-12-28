@@ -72,6 +72,9 @@ RX:  transport.recv ─▶ unseal ─▶ NetEq (reorder, Opus decode, conceal ga
                        delay follows the network) ─▶ playback queue ─▶ speaker
 ```
 
+While nobody has answered, the caller's playback carries the dialing tones (`call_dial.rs`) and TX
+sends silence instead of the microphone, see [GHALBOL_VOICE_V1.md](GHALBOL_VOICE_V1.md).
+
 Defaults to validate, then tune: 48 kHz mono; 20 ms frames; Opus 16–40 kbps VBR
 with **in-band FEC** + **DTX**; receive delay adapts (`neteq` crate, a Rust port of WebRTC NetEq); AEC3
 analysis fed the render (playback) stream as the echo reference.

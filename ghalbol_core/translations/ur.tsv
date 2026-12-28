@@ -68,7 +68,7 @@ press_back_again_exit	باہر نکلنے کے لیے دوبارہ واپس دب
 added	رابطہ شامل ہو گیا
 saved_prefix	محفوظ ہو گیا
 hint_unlock	اس ڈیوائس کو ان لاک کرنے کے لیے اپنا پاس ورڈ لکھیں۔
-hint_unlock_long	اس ڈیوائس کو ان لاک کرنے کے لیے اپنا پاس ورڈ لکھیں۔ ایپ پاس ورڈ اس ڈیوائس پر آپ کی شناخت کو انکرپٹ کرتا ہے اور کبھی کسی سرور کو نہیں بھیجا جاتا۔
+hint_unlock_long	اس ڈیوائس کو ان لاک کرنے کے لیے اپنا پاس ورڈ لکھیں۔ ایپ پاس ورڈ اس ڈیوائس پر آپ کے اکاؤنٹ کو انکرپٹ کرتا ہے اور کبھی کسی سرور کو نہیں بھیجا جاتا۔
 hint_create	پاس ورڈ منتخب کریں۔
 no_reset	آپ کا پاس ورڈ کوئی ری سیٹ نہیں کر سکتا، ہم بھی نہیں۔
 log_out_body	جب تک آپ دوبارہ پاس ورڈ نہیں ڈالتے، اس ڈیوائس پر پیغامات اور کالیں نہیں آئیں گی۔ کچھ بھی حذف نہیں ہوتا۔
@@ -79,8 +79,8 @@ password_hint	پاس ورڈ
 private_key_hex	نجی کلید (ہیکس)
 unlock_with_biometrics	فنگر پرنٹ سے کھولیں
 forgot_password	پاس ورڈ بھول گئے؟
-delete_identity	اس ڈیوائس سے شناخت حذف کریں
-delete_identity_warning	اس سے آپ کی شناخت اس ڈیوائس سے حذف ہو جائے گی۔ نجی کلید اور اس کے الگورتھم کے بغیر آپ کے پیغامات اور رابطے پھر کبھی نہیں کھل سکیں گے۔ پہلے کلید اور الگورتھم محفوظ کر لیں۔
+delete_identity	اس ڈیوائس سے اکاؤنٹ حذف کریں
+delete_identity_warning	اس سے آپ کا اکاؤنٹ اس ڈیوائس سے حذف ہو جائے گا۔ نجی کلید اور اس کے الگورتھم کے بغیر آپ کے پیغامات اور رابطے پھر کبھی نہیں کھل سکیں گے۔ پہلے کلید اور الگورتھم محفوظ کر لیں۔
 still_unlocking	ابھی ان لاک ہو رہا ہے…
 unlocking	ان لاک ہو رہا ہے…
 locked_hint	چیٹس دیکھنے کے لیے اپنا پاس ورڈ لکھیں۔ نیٹ ورک جڑا رہتا ہے۔
@@ -143,6 +143,16 @@ nav_language	زبان — اس ایپ کی ڈسپلے زبان
 nav_log	ایپ لاگ — سیشن کی جانچ کی معلومات
 nav_about	دستیابی اور تعارف
 language_body	اس ایپ کی زبان منتخب کریں۔
+region_world	دنیا
+region_india	بھارت
+region_south_asia	جنوبی ایشیا
+region_east_asia	مشرقی ایشیا
+region_southeast_asia	جنوب مشرقی ایشیا
+region_central_asia	وسطی ایشیا
+region_middle_east	مشرق وسطیٰ
+region_europe	یورپ
+region_africa	افریقہ
+region_americas	امریکہ
 current_password	موجودہ پاس ورڈ
 new_password	نیا پاس ورڈ
 confirm_new_password	نیا پاس ورڈ دوبارہ لکھیں
@@ -180,7 +190,7 @@ err_call	کال جڑ نہیں سکی یا جاری نہیں رہ سکی۔
 err_file	فائل بھیجی، وصول یا محفوظ نہیں کی جا سکی۔
 err_picture	تصویر پڑھی نہیں جا سکی۔
 err_invite	یہ دعوت نامہ پڑھا نہیں جا سکا۔
-err_identity	آپ کی شناخت کھولی یا محفوظ نہیں کی جا سکی۔
+err_identity	آپ کا اکاؤنٹ کھولا یا محفوظ نہیں کیا جا سکا۔
 err_security	سیکیورٹی جانچ ناکام ہو گئی۔
 err_network	GhalBol نیٹ ورک تک رسائی نہیں ہو سکی۔
 err_message	پیغام پر کارروائی نہیں ہو سکی۔
@@ -193,10 +203,10 @@ msg_app_namespace_required	ایپ نیم اسپیس ضروری ہے۔
 msg_invalid_app_namespace	ایپ نیم اسپیس درست نہیں۔
 msg_too_many_unlock_attempts	ان لاک کی بہت زیادہ کوششیں ہو گئیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔
 msg_wrong_password	پاس ورڈ غلط ہے، یا محفوظ ڈیٹا خراب ہو گیا ہے۔
-msg_key_other_identity	یہ نجی کلید کسی اور شناخت کی ہے۔
-msg_identity_deleted	اس ڈیوائس سے شناخت حذف کر دی گئی
+msg_key_other_identity	یہ نجی کلید کسی اور اکاؤنٹ کی ہے۔
+msg_identity_deleted	اس ڈیوائس سے اکاؤنٹ حذف کر دیا گیا
 msg_not_a_copy	وہ فائل GhalBol کا اکاؤنٹ نہیں ہے۔
-msg_reveal_key_warning	جس کے پاس یہ کلید ہو، وہ اس شناخت کو استعمال کر سکتا ہے۔
+msg_reveal_key_warning	جس کے پاس یہ کلید ہو، وہ اس اکاؤنٹ کو استعمال کر سکتا ہے۔
 msg_password_changed	پاس ورڈ بدل گیا۔ نیا بیک اپ برآمد کریں۔ پرانے بیک اپ اب بھی پرانا پاس ورڈ استعمال کرتے ہیں۔
 msg_enter_current_and_new	موجودہ پاس ورڈ اور نیا پاس ورڈ لکھیں۔
 msg_passwords_do_not_match	نیا پاس ورڈ اور تصدیقی پاس ورڈ ایک جیسے نہیں ہیں۔
@@ -304,6 +314,9 @@ msg_banner_connecting	جڑ رہا ہے · {name}
 msg_banner_voice	وائس کال · {name} · اینڈ ٹو اینڈ انکرپٹڈ
 msg_banner_video	ویڈیو کال · {name} · اینڈ ٹو اینڈ انکرپٹڈ
 msg_calling	کال کی جا رہی ہے…
+call_ringing	گھنٹی بج رہی ہے…
+call_in_other	دوسری کال پر
+call_unreachable	ابھی رابطہ نہیں ہو پا رہا
 msg_preview_voice	صوتی پیغام {time}
 msg_preview_available	دستیاب
 msg_preview_busy	مصروف
@@ -416,6 +429,7 @@ first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال ی�
 
 # ——— A newer version of the Linux package ———
 update_ready	نیا ورژن تیار ہے: {version}
+update_there	نیا ورژن تیار ہے
 
 # ——— Call without a microphone ———
 call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکروفون کی اجازت دینے کے لیے دبائیں۔

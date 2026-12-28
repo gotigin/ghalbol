@@ -24,6 +24,7 @@ Read [DESIGN.md](DESIGN.md) and [AGENTS.md](../AGENTS.md): **Rust owns signaling
 | Wire name | When |
 |-----------|------|
 | `invite` | Outbound ring; payload `{ "media": "audio" }` (or `"audio_video"`). May include `voice_engine` / `video_engine` capability tags. |
+| `ringing` | Callee → caller, once the callee has taken the invite in and rings; again for a repeated invite. Payload `{ "in_call": true }` when the callee is in a call with somebody else. 1.1.0 and 1.1.1 neither send nor know it: they ignore it, and a call to them stays at "Calling…". |
 | `accept` | Callee accepts; may echo engine tags. |
 | `reject` | Decline. |
 | `hangup` | End call. |
@@ -52,6 +53,27 @@ The chat's line about a call counts from the answer to the end (`call_state::cal
 the clock on the call screen; ringing is not counted. A call nobody answered has no length: the
 caller reads "no answer", "declined" or "cancelled", the person called reads "Missed" or "declined".
 The line stands on the caller's side of the chat: on the right when we called, on the left when they did.
+
+### What the caller hears and reads (`call_dial.rs`)
+
+The caller is never left with silence between **Call** and the answer.
+
+| Stage | Reached when | Call screen | Sound |
+|-------|--------------|-------------|-------|
+| `Connecting` | The invite is made | "Connecting" and moving dots | Two soft, short notes every 1.5 s |
+| `Sent` | The invite has left this device | "Calling" and moving dots | The same soft notes |
+| `Ringing` | The other device sent `ringing` | "Ringing" and moving dots | A double ring every 3 s |
+| `InOtherCall` | `ringing` with `in_call` | Says that the other person is in another call | One long and one short note every 3.5 s |
+
+"Ringing" is never claimed on a guess: only the other device's own signal leads to it. When the connection that carried
+the invite is lost before `ringing` came back, the dial is `Connecting` again. A call nobody
+took ends with a short sound of its own (`DialEnd`: declined, no answer, not reachable; at most
+1.4 s), and the call screen says why for about three seconds with **Back** as its only button.
+
+The sounds are made in code, no files. They are mixed into the call's own playback
+(`call_media/session.rs`), so they come from where the voice will come from, and stop with the answer
+or the first received voice packet. Until then the caller sends silence instead of the microphone, so
+the tones cannot reach the other side.
 
 `video_on` / `video_off` / `key_request` are only valid when a call exists for that `call_id`.
 

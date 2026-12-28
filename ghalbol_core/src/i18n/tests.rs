@@ -319,3 +319,10 @@ fn a_computer_without_a_camera_is_not_a_missing_file() {
     let said = "Could not open device 0: V4L2 Error: No such file or directory (os error 2)";
     assert_eq!(error_kind(said).key(), "err_camera");
 }
+
+#[test]
+fn every_region_of_the_language_page_has_a_name() {
+    for lang in LANGUAGES {
+        assert!(english().contains_key(lang.region), "{}: {}", lang.code, lang.region);
+    }
+}

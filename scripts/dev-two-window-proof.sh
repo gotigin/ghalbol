@@ -4,9 +4,10 @@
 # ws://127.0.0.1:18870) exchange a text message through the LOCAL dev delivery server only —
 # and with --call, then hold a voice or video call with each other through the local servers, or
 # (switch) a voice call in which each side turns its camera on, off and on with the call screen's
-# camera button.
+# camera button, or (unanswered) three calls that nobody takes: declined, not answered, and to an
+# app that is not running. With PROOF_APP_B_BIN=<path>, B runs that (older) build.
 #
-#   scripts/dev-two-window-proof.sh [--no-netns] [--call voice|video|switch] [OUT_DIR]
+#   scripts/dev-two-window-proof.sh [--no-netns] [--call voice|video|switch|unanswered] [OUT_DIR]
 #
 # OUT_DIR must be new or empty (default: .dev/proof-<timestamp>/) and is never the owner's HOME,
 # anything under ~/.local/share or ~/.config, or production data. What it does, the way a person
@@ -18,7 +19,7 @@
 #      B, each with its own throwaway HOME / XDG_* directories under OUT_DIR, and reads their
 #      startup env lines: both must run profile=development with only the local coord and
 #      delivery URLs, or they are stopped before any identity exists;
-#   3. creates both identities: password, Create identity, past the recovery code and the copies;
+#   3. creates both identities: a password, Start with a new account, past the recovery code and the copies;
 #   4. B: Invite → Copy invitation link (read back from B's clipboard with xclip);
 #      A: Join → paste the link → Join — A now has B as a contact;
 #   5. A sends a text to B and waits until B's chat pane shows it; B replies and A's chat pane
@@ -29,8 +30,8 @@
 #      ss -uanp, polled 4x a second from before the apps start until they stop), the dev
 #      delivery log lines and mailbox rows of both messages, and the production units' state
 #      and journal before / after;
-#   7. --call voice|video (namespace mode only): A opens its chat menu (⋮, found by its three
-#      dots) and picks "Voice call" / "Video call", B clicks Accept, both call screens must name
+#   7. --call voice|video (namespace mode only): A clicks the voice or video button at the top
+#      of the chat, B clicks Accept, both call screens must name
 #      the connected call, it runs CALL_SECS seconds (a video call: B also turns its camera on
 #      with the call screen's camera button, as the callee of a video call starts with it off),
 #      then A clicks End call. Media comes from VIRTUAL devices only — each app has its own
@@ -127,13 +128,15 @@ MAILBOX_DB="$ROOT/.dev/delivery/mailbox.db"
 # chat list's preview line.
 APP_WIN_SIZE=1180x760
 CHAT_AREA=612x566+568+146
+# The call buttons at the top of the open chat, which are signs that cannot be read.
+declare -A CALL_BUTTON=([voice]="1034 26" [video]="1088 26")
 # --call: seconds the connected call runs before A hangs up, and each side's microphone tone
-# (Hz). The app rings at 880 Hz and plays a 440 Hz ringback (linux_desktop_launch.rs), so the
-# tones avoid both.
+# (Hz). The app rings at 880 Hz (call_tones.rs) and a caller hears notes from 380 to 620 Hz
+# (call_dial.rs), before and after the call only.
 CALL_SECS=12
 declare -A TONE_HZ=([A]=600 [B]=1000)
 
-usage() { sed -n '2,7p' "$SELF" | sed 's/^# \{0,1\}//'; echo '(details, safety rules and exit codes: the header of this script)'; }
+usage() { sed -n '2,8p' "$SELF" | sed 's/^# \{0,1\}//'; echo '(details, safety rules and exit codes: the header of this script)'; }
 
 OUT=""
 NETNS=auto
@@ -149,8 +152,8 @@ while (($#)); do
       else
         CALL="${1#--call=}"
       fi
-      [[ "$CALL" == voice || "$CALL" == video || "$CALL" == switch ]] || {
-        echo "dev-two-window-proof: --call needs voice, video or switch" >&2
+      [[ "$CALL" == voice || "$CALL" == video || "$CALL" == switch || "$CALL" == unanswered ]] || {
+        echo "dev-two-window-proof: --call needs voice, video, switch or unanswered" >&2
         exit 1
       }
       ;;
@@ -963,7 +966,7 @@ start_poller() {
 }
 
 start_app() {
-  local side="$1" home="$OUT/home-$1" pid audio=()
+  local side="$1" home="$OUT/home-$1" pid conf audio=()
   refuse_dir "$home" "app HOME" || die "refusing app HOME $home"
   mkdir -p "$home/.local/share" "$home/.config" "$home/.cache" "$home/run" "$home/tmp"
   chmod 700 "$home" "$home/run"
@@ -972,11 +975,16 @@ start_app() {
     # cpal opens ALSA "default": route it to this side's private PipeWire (audio_up). Without a
     # session manager, client streams must configure their own ports to be linkable.
     printf 'pcm.!default { type pipewire }\nctl.!default { type pipewire }\n' >"$home/.asoundrc"
-    mkdir -p "$home/.config/pipewire/client.conf.d"
-    printf 'stream.properties = {\n    adapter.auto-port-config = { mode = dsp monitor = false control = false position = preserve }\n}\n' \
-      >"$home/.config/pipewire/client.conf.d/ghalbol-proof.conf"
+    # PipeWire before 1.2 reads client-rt.conf for ALSA programs, newer ones client.conf.
+    for conf in client client-rt; do
+      mkdir -p "$home/.config/pipewire/$conf.conf.d"
+      printf 'stream.properties = {\n    adapter.auto-port-config = { mode = dsp monitor = false control = false position = preserve }\n}\n' \
+        >"$home/.config/pipewire/$conf.conf.d/ghalbol-proof.conf"
+    done
     audio=(PIPEWIRE_RUNTIME_DIR="${PWRT[$side]}")
   fi
+  local bin="$APP_BIN"
+  [[ "$side" != B || -z "${PROOF_APP_B_BIN:-}" ]] || bin="$PROOF_APP_B_BIN"
   (
     cd "$home"
     # setsid (no fork here: this subshell is no process group leader, so the PID stays): the
@@ -984,7 +992,7 @@ start_app() {
     exec setsid env -i HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" \
       XDG_CACHE_HOME="$home/.cache" XDG_RUNTIME_DIR="$home/run" TMPDIR="$home/tmp" DISPLAY=":${DISP[$side]}" \
       XMODIFIERS=@im=none PATH=/usr/bin:/bin LANG=en_US.UTF-8 NO_AT_BRIDGE=1 "${GL_ENV[@]}" "${audio[@]}" \
-      GHALBOL_SKIP_DESKTOP_INSTALL=1 GHALBOL_PROOF_RUN="$RUN_MARK-$side" "$APP_BIN"
+      GHALBOL_SKIP_DESKTOP_INSTALL=1 GHALBOL_PROOF_RUN="$RUN_MARK-$side" "$bin"
   ) >"$OUT/app-$side.log" 2>&1 </dev/null &
   pid=$!
   echo "$pid" >>"$OUT/run/poll-pids"
@@ -1123,21 +1131,29 @@ wait_received() { # <receiver> <sender> <seconds> <text>
   return 1
 }
 
-# create_identity <side>: identity screen → password → Create identity → recovery code → no copy of the
-# account → hub.
+# create_identity <side>: first screen → password, twice → Start with a new account → recovery code →
+# no copy of the account → hub.
 create_identity() {
-  local side="$1"
-  wait_text "$side" 90 line "Create identity" >/dev/null || fail "$side: identity screen not shown"
+  local side="$1" xy
+  wait_text "$side" 90 line "Start with a new account" >/dev/null || fail "$side: first screen not shown"
   shot "$side" 01-identity-screen
-  fill_field "$side" Password "${PASS[$side]}" "the app password"
-  click_text "$side" 20 line "Create identity"
-  wait_text "$side" 60 line "Recovery code" >/dev/null || fail "$side: recovery code not shown after Create identity"
-  shot "$side" 02-code
-  click_text "$side" 20 line "Next"
+  fill_field "$side" "New password" "${PASS[$side]}" "the app password"
+  fill_field "$side" "Confirm new password" "${PASS[$side]}" "the app password again"
+  click_text "$side" 20 line "Start with a new account"
+  if [[ "$side" == A || -z "${PROOF_APP_B_BIN:-}" ]]; then
+    # 1.1.1 has no recovery code yet.
+    wait_text "$side" 60 line "Recovery code" >/dev/null || fail "$side: recovery code not shown after the password"
+    shot "$side" 02-code
+    click_text "$side" 20 line "Next"
+  fi
   wait_text "$side" 60 line "Continue without a copy" >/dev/null \
-    || fail "$side: copies of the account not offered after the recovery code"
+    || fail "$side: copies of the account not offered after the password"
   shot "$side" 03-copies
   click_text "$side" 20 line "Continue without a copy"
+  if [[ "$side" == B && -n "${PROOF_APP_B_BIN:-}" ]] && xy="$(wait_text B 5 any "Go back and choose a copy")"; then
+    # 1.1.1 asks again, with the way on below the way back.
+    click B "${xy% *}" "$((${xy#* } + 62))"
+  fi
   wait_text "$side" 60 any "No chats yet" >/dev/null || fail "$side: hub not shown after the choice"
   shot "$side" 04-hub
 }
@@ -1186,12 +1202,13 @@ drive() {
   log "A: B is a contact, chat open"
   # B back to its chat list (the QR page has a Back button instead of the rail).
   if ! xy="$(wait_text B 5 line Chats)"; then
+    # Back leads to the list; the tab that is chosen is white on blue, which is not read.
     click_text B 10 line Back
-    xy="$(wait_text B 10 line Chats)" || fail "B: chat list not reachable"
+    xy=""
   fi
   # shellcheck disable=SC2086 # "x y"
-  click B $xy
-  wait_text B 20 any "No chats yet" >/dev/null || true
+  [[ -z "$xy" ]] || click B $xy
+  wait_text B 20 any "No chats yet" >/dev/null || fail "B: chat list not reachable"
   shot A 06-before-send
   shot B 06-before-send
 
@@ -1575,33 +1592,6 @@ audio_up() {
 
 speaker_bytes() { stat -c %s "$OUT/audio/$1/speaker.raw" 2>/dev/null || echo 0; }
 
-# find_menu_dots <png> → "x y": the chat header's ⋮ (chat_menu_button — an icon, which OCR cannot
-# read): three small dark dots in one column, right of the chat list and above the messages.
-find_menu_dots() {
-  local x0 y1 ww
-  [[ "$CHAT_AREA" =~ ^([0-9]+)x([0-9]+)\+([0-9]+)\+([0-9]+)$ ]] || return 1
-  x0="${BASH_REMATCH[3]}" y1="${BASH_REMATCH[4]}" ww="${APP_WIN_SIZE%x*}"
-  "$IM" "$1" -crop "$((ww - x0))x${y1}+${x0}+0" +repage -colorspace Gray -threshold 30% -negate \
-    -define connected-components:verbose=true -define connected-components:area-threshold=8 \
-    -connected-components 8 null: 2>/dev/null |
-    awk -v x0="$x0" '
-      /gray\(255\)/ {
-        split($2, g, /[x+]/); if (g[1] > 8 || g[2] > 8) next
-        split($3, c, ","); n++; cx[n] = c[1]; cy[n] = c[2]
-      }
-      END {
-        for (i = 1; i <= n; i++) {
-          m = 0; sy = 0
-          for (j = 1; j <= n; j++) {
-            dx = cx[i] - cx[j]; dy = cy[i] - cy[j]
-            if (dx < 0) dx = -dx; if (dy < 0) dy = -dy
-            if (dx <= 2 && dy <= 20) { m++; sy += cy[j] }
-          }
-          if (m == 3) { print int(cx[i] + x0 + 0.5), int(sy / 3 + 0.5); exit }
-        }
-      }' | grep .
-}
-
 # wait_gone <side> <seconds> <phrase…>: until the phrase is no longer on screen.
 wait_gone() {
   local side="$1" t="$2" end png="$OUT/run/ocr-$1.png"
@@ -1796,22 +1786,83 @@ camera_switches() {
 
 # call_drive: A calls B from the chat menu, B accepts, both call screens name the call, it runs
 # CALL_SECS seconds (speaker byte offsets mark the connected span), A hangs up.
+# dial_a <name>: A calls B with a voice call. Notes the speaker's position.
+dial_a() {
+  speaker_bytes A >"$OUT/call/$1.start"
+  date +%s.%N >"$OUT/call/$1.at"
+  # shellcheck disable=SC2086 # "x y"
+  click A ${CALL_BUTTON[voice]}
+  log "A: dialed ($1)"
+}
+
+# ends_with <name> <seconds> <phrase…>: a picture of A twice a second until its call screen has
+# closed; the phrase must be on one of the last ones, which show why nobody answered.
+ends_with() {
+  local name="$1" end=$((SECONDS + $2)) dir="$OUT/call/$1" i=0 f
+  shift 2
+  mkdir -p "$dir"
+  while ((SECONDS < end)); do
+    snap A "$dir/$(printf %04d "$i").png" 2>/dev/null || true
+    i=$((i + 1))
+    if ((i % 6 == 0)) && wait_gone A 1 "End call"; then break; fi
+    sleep 0.4
+  done
+  for _ in 1 2; do
+    snap A "$dir/$(printf %04d "$i").png" 2>/dev/null || true
+    i=$((i + 1))
+    sleep 0.5
+  done
+  speaker_bytes A >"$OUT/call/$name.end"
+  # The reason leaves by itself, and the chat is back.
+  if wait_gone A 8 Back && wait_gone A 2 "End call"; then result "CLOSED_$name" yes; else result "CLOSED_$name" no; fi
+  for f in $(printf '%s\n' "$dir"/*.png | tail -n 24); do
+    if ocr_find "$f" any "$@" >/dev/null; then
+      cp "$f" "$OUT/shots/A-21-$name.png"
+      result "ENDED_$name" yes
+      log "A: the call screen said \"$*\" ($name)"
+      return 0
+    fi
+  done
+  result "ENDED_$name" no
+  log "A: \"$*\" not read ($name) — see call/$name/"
+}
+
+unanswered_drive() {
+  local xy
+  dial_a declined
+  xy="$(wait_text B 40 any Decline)" || fail "B: no incoming call"
+  if wait_text A 10 any Ringing >/dev/null; then result SAID_RINGING yes; else result SAID_RINGING no; fi
+  shot A 20-rings
+  sleep 6
+  # shellcheck disable=SC2086 # "x y"
+  click B $xy
+  log "B: clicked Decline"
+  ends_with declined 12 declined
+  sleep 2
+  dial_a no_answer
+  ends_with no_answer 75 "no answer"
+  sleep 2
+  stop_pid app-B
+  sleep 3
+  dial_a unreachable
+  if wait_text A 10 any Connecting >/dev/null; then result SAID_CONNECTING yes; else result SAID_CONNECTING no; fi
+  shot A 20-connecting
+  ends_with unreachable 75 "reached right now"
+}
+
 call_drive() {
   local item xy png side other t0 left shown
+  if [[ "$CALL" == unanswered ]]; then
+    unanswered_drive
+    return
+  fi
   if [[ "$CALL" == video ]]; then item="Video call"; else item="Voice call"; fi
-  png="$OUT/run/ocr-A.png"
-  snap A "$png"
-  xy="$(find_menu_dots "$png")" || fail "A: the chat menu button (⋮) was not found in the chat header"
+  shot A 11-before-call
   # shellcheck disable=SC2086 # "x y"
-  click A $xy
-  log "A: clicked the chat menu (⋮) at $xy"
-  xy="$(wait_text A 10 line "$item")" || { shot A 11-chat-menu; fail "A: the chat menu does not offer \"$item\""; }
-  shot A 11-chat-menu
-  # shellcheck disable=SC2086 # "x y"
-  click A $xy
-  log "A: clicked \"$item\" at $xy"
+  if [[ "$CALL" == video ]]; then click A ${CALL_BUTTON[video]}; else click A ${CALL_BUTTON[voice]}; fi
+  log "A: clicked the button for a \"$item\""
   result CALL_DIALED "$(date +%T)"
-  wait_text A 15 any Calling >/dev/null || log "A: no \"Calling\" read on A's call screen"
+  wait_text A 15 any Ringing >/dev/null || log "A: no \"Ringing\" read on A's call screen"
   shot A 12-calling
   # B rings once the call's path is up (a bridge: B polls the coord's pending list every 3 s).
   # Its screen is kept every 5 s until Accept is read.
@@ -2013,6 +2064,17 @@ bridge_bytes() {
 # call_evidence <pid A> <pid B> (the apps have stopped: their pid files are gone).
 call_evidence() {
   [[ -n "$CALL" ]] || return 0
+  if [[ "$CALL" == unanswered ]]; then
+    local one ok=yes
+    for one in ENDED_declined ENDED_no_answer ENDED_unreachable CLOSED_declined CLOSED_no_answer CLOSED_unreachable SAID_RINGING SAID_CONNECTING; do
+      log "$one: $(result_get "$one")"
+      # An older app at B never says that it rings.
+      [[ "$one" == SAID_RINGING && -n "${PROOF_APP_B_BIN:-}" ]] && continue
+      [[ "$(result_get "$one")" == yes ]] || ok=no
+    done
+    result CALL_OK "$ok"
+    return 0
+  fi
   path_evidence
   audio_evidence
   bridge_bytes "$1" "$2"

@@ -74,7 +74,7 @@ saved_prefix	Zapisano
 
 # ——— Identity screen ———
 hint_unlock	Wpisz hasło, aby odblokować to urządzenie.
-hint_unlock_long	Wpisz hasło, aby odblokować to urządzenie. Hasło aplikacji szyfruje Twoją tożsamość na tym urządzeniu i nigdy nie jest wysyłane na serwer.
+hint_unlock_long	Wpisz hasło, aby odblokować to urządzenie. Hasło aplikacji szyfruje Twoje konto na tym urządzeniu i nigdy nie jest wysyłane na serwer.
 hint_create	Wybierz hasło.
 no_reset	Nikt nie może zresetować Twojego hasła, nawet my.
 log_out_body	Wiadomości i połączenia nie dotrą na to urządzenie, dopóki nie wpiszesz ponownie hasła. Nic nie jest usuwane.
@@ -85,8 +85,8 @@ password_hint	Hasło
 private_key_hex	Klucz prywatny (hex)
 unlock_with_biometrics	Odblokuj odciskiem palca
 forgot_password	Nie pamiętasz hasła?
-delete_identity	Usuń tożsamość z tego urządzenia
-delete_identity_warning	To usunie Twoją tożsamość z tego urządzenia. Bez klucza prywatnego i jego algorytmu Twoich wiadomości i kontaktów nigdy więcej nie da się otworzyć. Najpierw zapisz klucz i algorytm.
+delete_identity	Usuń konto z tego urządzenia
+delete_identity_warning	To usunie Twoje konto z tego urządzenia. Bez klucza prywatnego i jego algorytmu Twoich wiadomości i kontaktów nigdy więcej nie da się otworzyć. Najpierw zapisz klucz i algorytm.
 still_unlocking	Nadal odblokowywanie…
 unlocking	Odblokowywanie…
 locked_hint	Wpisz hasło, aby zobaczyć czaty. Sieć pozostaje połączona.
@@ -155,6 +155,16 @@ nav_language	Język — język wyświetlania aplikacji
 nav_log	Dziennik aplikacji — diagnostyka sesji
 nav_about	Dostępność i informacje
 language_body	Wybierz język aplikacji.
+region_world	Świat
+region_india	Indie
+region_south_asia	Azja Południowa
+region_east_asia	Azja Wschodnia
+region_southeast_asia	Azja Południowo-Wschodnia
+region_central_asia	Azja Środkowa
+region_middle_east	Bliski Wschód
+region_europe	Europa
+region_africa	Afryka
+region_americas	Ameryki
 current_password	Obecne hasło
 new_password	Nowe hasło
 confirm_new_password	Potwierdź nowe hasło
@@ -196,7 +206,7 @@ err_call	Nie udało się nawiązać ani kontynuować połączenia.
 err_file	Nie udało się wysłać, odebrać ani zapisać pliku.
 err_picture	Nie udało się odczytać obrazu.
 err_invite	Nie udało się odczytać tego zaproszenia.
-err_identity	Nie udało się otworzyć ani zapisać Twojej tożsamości.
+err_identity	Nie udało się otworzyć ani zapisać Twojego konta.
 err_security	Kontrola bezpieczeństwa nie powiodła się.
 err_network	Nie udało się połączyć z siecią GhalBol.
 err_message	Nie udało się przetworzyć wiadomości.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Przestrzeń nazw aplikacji jest wymagana.
 msg_invalid_app_namespace	Nieprawidłowa przestrzeń nazw aplikacji.
 msg_too_many_unlock_attempts	Zbyt wiele prób odblokowania. Spróbuj ponownie za chwilę.
 msg_wrong_password	Błędne hasło albo zapisane dane są uszkodzone.
-msg_key_other_identity	Ten klucz prywatny należy do innej tożsamości.
-msg_identity_deleted	Tożsamość usunięta z tego urządzenia
+msg_key_other_identity	Ten klucz prywatny należy do innego konta.
+msg_identity_deleted	Konto usunięte z tego urządzenia
 msg_not_a_copy	Ten plik nie jest kontem GhalBol.
-msg_reveal_key_warning	Każdy, kto ma ten klucz, może przejąć tę tożsamość.
+msg_reveal_key_warning	Każdy, kto ma ten klucz, może przejąć to konto.
 msg_password_changed	Hasło zmienione. Wyeksportuj nową kopię zapasową. Starsze kopie nadal używają starego hasła.
 msg_enter_current_and_new	Wpisz obecne hasło i nowe hasło.
 msg_passwords_do_not_match	Nowe hasło i potwierdzenie nie są takie same.
@@ -322,6 +332,9 @@ msg_banner_connecting	Łączenie · {name}
 msg_banner_voice	Połączenie głosowe · {name} · Szyfrowanie end-to-end
 msg_banner_video	Połączenie wideo · {name} · Szyfrowanie end-to-end
 msg_calling	Dzwonienie…
+call_ringing	Dzwoni…
+call_in_other	Prowadzi inną rozmowę
+call_unreachable	Teraz nie można się połączyć
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Wiadomość głosowa {time}
@@ -438,6 +451,7 @@ first_start_note	Przygotowywanie aplikacji. Jest to potrzebne tylko po instalacj
 
 # ——— A newer version of the Linux package ———
 update_ready	Nowa wersja jest gotowa: {version}
+update_there	Nowa wersja jest gotowa
 
 # ——— Call without a microphone ———
 call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.

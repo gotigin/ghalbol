@@ -74,7 +74,7 @@ saved_prefix	Uložené
 
 # ——— Identity screen ———
 hint_unlock	Zadajte heslo a odomknite toto zariadenie.
-hint_unlock_long	Zadajte heslo a odomknite toto zariadenie. Heslo aplikácie šifruje vašu identitu na tomto zariadení a nikdy sa neposiela na server.
+hint_unlock_long	Zadajte heslo a odomknite toto zariadenie. Heslo aplikácie šifruje váš účet na tomto zariadení a nikdy sa neposiela na server.
 hint_create	Zvoľte heslo.
 no_reset	Nikto nemôže obnoviť vaše heslo, ani my.
 log_out_body	Kým znova nezadáte heslo, správy a hovory na toto zariadenie neprídu. Nič sa nemaže.
@@ -85,8 +85,8 @@ password_hint	Heslo
 private_key_hex	Súkromný kľúč (hex)
 unlock_with_biometrics	Odomknúť odtlačkom prsta
 forgot_password	Zabudli ste heslo?
-delete_identity	Odstrániť identitu z tohto zariadenia
-delete_identity_warning	Týmto odstránite svoju identitu z tohto zariadenia. Bez súkromného kľúča a jeho algoritmu sa vaše správy a kontakty už nikdy nebudú dať otvoriť. Najprv si uložte kľúč a algoritmus.
+delete_identity	Odstrániť účet z tohto zariadenia
+delete_identity_warning	Týmto odstránite svoj účet z tohto zariadenia. Bez súkromného kľúča a jeho algoritmu sa vaše správy a kontakty už nikdy nebudú dať otvoriť. Najprv si uložte kľúč a algoritmus.
 still_unlocking	Stále sa odomyká…
 unlocking	Odomykanie…
 locked_hint	Zadajte heslo a zobrazte chaty. Sieť zostáva pripojená.
@@ -155,6 +155,16 @@ nav_language	Jazyk — jazyk zobrazenia tejto aplikácie
 nav_log	Denník aplikácie — diagnostika relácie
 nav_about	Dostupnosť a o aplikácii
 language_body	Vyberte jazyk tejto aplikácie.
+region_world	Svet
+region_india	India
+region_south_asia	Južná Ázia
+region_east_asia	Východná Ázia
+region_southeast_asia	Juhovýchodná Ázia
+region_central_asia	Stredná Ázia
+region_middle_east	Blízky východ
+region_europe	Európa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Súčasné heslo
 new_password	Nové heslo
 confirm_new_password	Potvrďte nové heslo
@@ -196,7 +206,7 @@ err_call	Hovor sa nepodarilo spojiť ani udržať.
 err_file	Súbor sa nepodarilo odoslať, prijať ani uložiť.
 err_picture	Obrázok sa nepodarilo prečítať.
 err_invite	Túto pozvánku sa nepodarilo prečítať.
-err_identity	Vašu identitu sa nepodarilo otvoriť ani uložiť.
+err_identity	Váš účet sa nepodarilo otvoriť ani uložiť.
 err_security	Bezpečnostná kontrola zlyhala.
 err_network	Nepodarilo sa spojiť so sieťou GhalBol.
 err_message	Správu sa nepodarilo spracovať.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Menný priestor aplikácie je povinný.
 msg_invalid_app_namespace	Neplatný menný priestor aplikácie.
 msg_too_many_unlock_attempts	Príliš veľa pokusov o odomknutie. Skúste to znova o chvíľu.
 msg_wrong_password	Nesprávne heslo, alebo sú uložené údaje poškodené.
-msg_key_other_identity	Tento súkromný kľúč patrí k inej identite.
-msg_identity_deleted	Identita bola z tohto zariadenia odstránená
+msg_key_other_identity	Tento súkromný kľúč patrí k inému účtu.
+msg_identity_deleted	Účet bol z tohto zariadenia odstránený
 msg_not_a_copy	Tento súbor nie je účet GhalBol.
-msg_reveal_key_warning	Ktokoľvek s týmto kľúčom môže túto identitu ovládať.
+msg_reveal_key_warning	Ktokoľvek s týmto kľúčom môže tento účet ovládať.
 msg_password_changed	Heslo zmenené. Exportujte novú zálohu. Staršie zálohy naďalej používajú staré heslo.
 msg_enter_current_and_new	Zadajte súčasné heslo a nové heslo.
 msg_passwords_do_not_match	Nové heslo a potvrdenie sa nezhodujú.
@@ -322,6 +332,9 @@ msg_banner_connecting	Spájanie · {name}
 msg_banner_voice	Hlasový hovor · {name} · Koncovo šifrované
 msg_banner_video	Videohovor · {name} · Koncovo šifrované
 msg_calling	Volanie…
+call_ringing	Zvoní…
+call_in_other	V inom hovore
+call_unreachable	Teraz sa nedá spojiť
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hlasová správa {time}
@@ -438,6 +451,7 @@ first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii a
 
 # ——— A newer version of the Linux package ———
 update_ready	Je pripravená nová verzia: {version}
+update_there	Je pripravená nová verzia
 
 # ——— Call without a microphone ———
 call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.
