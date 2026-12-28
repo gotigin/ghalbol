@@ -34,6 +34,10 @@ linker = "${ANDROID_NDK_TOOLCHAIN_BIN}/x86_64-linux-android21-clang"
 ar = "${ANDROID_NDK_TOOLCHAIN_BIN}/llvm-ar"
 
 [env]
+# TLS library (aws-lc): take random numbers from the system only. Its own source, the timing of the
+# processor, calls abort() when a self-test fails, which ended the app on a slow, dark Android
+# device before the first connection.
+AWS_LC_SYS_NO_JITTER_ENTROPY = "1"
 MAKEPAD_APP_ICON_32 = { value = "apps/ghalbol/resources/icon_32.png", relative = true }
 MAKEPAD_APP_ICON_64 = { value = "apps/ghalbol/resources/icon_64.png", relative = true }
 MAKEPAD_APP_ICON_128 = { value = "apps/ghalbol/resources/icon_128.png", relative = true }
