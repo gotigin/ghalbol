@@ -138,7 +138,6 @@ save_display_name	Anzeigenamen speichern
 nav_show_key	Privaten Schlüssel anzeigen
 nav_change_password	Passwort ändern
 disable_biometric_unlock	Fingerabdruck ausschalten
-secret_help	Zum Anzeigen des Geheimnisses ist das App-Passwort nötig. Bewahren Sie Sicherungen zusammen mit Ihrem Passwort auf.
 nav_language	Sprache — Anzeigesprache dieser App
 nav_log	App-Protokoll — Diagnose dieser Sitzung
 nav_about	Erreichbarkeit und Info
@@ -383,15 +382,13 @@ copy_who	Wer herankommen könnte
 copy_google_who	Google speichert die Kopie, kann sie aber nicht öffnen. Google kann sehen, dass Sie GhalBol nutzen.
 copy_know	Gut zu wissen
 copy_google_know	Das Telefon macht die Kopie von selbst, höchstens alle paar Stunden.
-copy_file	Eine Datei, die Sie aufbewahren
-copy_file_body	Sie speichern sie, wo Sie möchten, zum Beispiel auf einem Computer oder USB-Stick.
+copy_file	Eine Datei mit Passwort
 copy_file_need	Die Datei und Ihr GhalBol-Passwort. Das geht auch auf einem anderen Telefon oder Computer.
 copy_file_who	Nur wer die Datei und Ihr Passwort hat.
 copy_file_know	Personen, die Sie später hinzufügen, sind nicht darin. Speichern Sie ab und zu eine neue Datei.
 copy_messages	Ihre Nachrichten mitnehmen
 copy_messages_body	Wenn nicht alle hineinpassen, bleiben die neuesten. Fotos und Sprachnachrichten sind nicht in der Kopie. Eine für alle gelöschte Nachricht bleibt bis zur nächsten Kopie darin.
-copy_advice	Nicht sicher? Nehmen Sie beides. Geht eines verloren, haben Sie noch das andere.
-copy_password	Merken Sie sich Ihr Passwort. Sie brauchen es, um eine Kopie zu öffnen.
+copy_advice	Nicht sicher? Nehmen Sie mehr als eine. Geht eine verloren, haben Sie noch eine andere.
 copy_later	Sie können das jederzeit in den Einstellungen ändern.
 copy_keep	Meine Kopie behalten
 copy_none	Ohne Kopie weitermachen
@@ -400,22 +397,23 @@ copy_never	Noch nichts gespeichert
 copy_no_lock	Richten Sie eine Displaysperre auf diesem Telefon ein. Ohne sie geht keine Kopie an Google.
 copy_new_contacts	Seitdem hinzugefügte Kontakte: {n}. Sie sind nicht in dieser Datei.
 copy_save_file	Neue Datei speichern
-copy_settings_note	Jede Kopie öffnet sich mit dem Passwort, das Sie hatten, als sie gemacht wurde.
-copy_explain	Lesen, was die beiden tun
+copy_settings_note	Jede Kopie mit Passwort öffnet sich mit dem Passwort, das Sie hatten, als sie gemacht wurde.
+copy_explain	Lesen, was jede davon tut
 copy_welcome	Willkommen zurück
 copy_found	Wir haben Ihr Konto in Ihrem Google-Backup gefunden. Geben Sie Ihr GhalBol-Passwort ein, um es zu öffnen.
 copy_file_found	Das ist Ihre Kontodatei. Geben Sie das Passwort ein, das Sie beim Speichern hatten.
 copy_open	Mein Konto öffnen
 copy_use_file	Meine Kontodatei verwenden
 copy_new_account	Mit einem neuen Konto beginnen
-code_title	Wiederherstellungscode
-code_body	Wenn Sie Ihr Passwort vergessen, öffnet dieser Code Ihr Konto und Sie wählen ein neues Passwort. Schreiben Sie ihn auf, oder speichern und drucken Sie ihn.\n\nWer den Code hat, kann Ihr Konto öffnen. Wir haben ihn nicht: Ohne das Passwort und ohne den Code kann niemand helfen.
-code_save	Zum Drucken speichern
-code_use	Wiederherstellungscode verwenden
-code_opens	Ihr Wiederherstellungscode öffnet Ihr Konto und jede Kopie davon ohne das Passwort.
-code_enter	Geben Sie Ihren Wiederherstellungscode ein und wählen Sie ein neues Passwort.
-code_no_copy	Der Code allein bringt Kontakte und Nachrichten nicht zurück. Wenn Sie eine Kontodatei haben, wählen Sie zuerst die Datei.
-fresh_body	Ihr altes Konto bleibt auf diesem Gerät. Sein Passwort oder sein Wiederherstellungscode öffnet es wieder.
+key_file	Eine Datei ohne Passwort
+key_file_body	Sie enthält Ihren privaten Schlüssel und seinen Algorithmus als lesbaren Text. Beides zusammen öffnet Ihr Konto, auch wenn Sie Ihr Passwort vergessen.
+key_file_who	Jeder, der diese Datei hat, kann Ihr Konto öffnen.
+key_file_know	Ihre Kontakte und Nachrichten sind nicht darin.
+key_save	In einer Datei speichern
+key_file_found	Diese Datei enthält Ihren privaten Schlüssel. Wählen Sie ein neues Passwort.
+key_opens	Ihr privater Schlüssel mit seinem Algorithmus öffnet Ihr Konto und jede Kopie davon ohne das Passwort.
+key_no_copy	Der Schlüssel allein bringt Kontakte und Nachrichten nicht zurück. Wenn Sie auch eine Datei mit Passwort haben, wählen Sie zuerst diese Datei.
+fresh_body	Ihr altes Konto bleibt auf diesem Gerät. Sein Passwort oder sein privater Schlüssel öffnet es wieder.
 copy_or_new	Sie können Ihr altes Konto wieder öffnen oder mit einem neuen beginnen.
 old_delete	Altes Konto löschen
 old_delete_body	Ihr altes Konto wird von diesem Gerät und aus Ihrem Google-Backup gelöscht. Niemand kann das rückgängig machen, auch wir nicht. Eine Kontodatei, die Sie gespeichert haben, öffnet es weiterhin.
@@ -431,8 +429,6 @@ contacts_done	Hinzugefügte Kontakte: {n}. Schon hier: {m}.
 contacts_new_person	Ihre Kontakte kennen nur Ihr altes Konto. Schreiben Sie ihnen und sagen Sie, wer Sie sind: Sie erscheinen dort als neue Person, die man hinzufügen kann.
 contacts_first	Um Ihre Kontakte mitzunehmen, gehen Sie zuerst zurück, öffnen Sie Ihr altes Konto und wählen Sie „{export}“ in den Einstellungen. Dafür brauchen Sie sein Passwort oder seinen Wiederherstellungscode.
 msg_not_contacts_file	Diese Datei enthält keine GhalBol-Kontakte.
-msg_code_wrong	Der Code stimmt noch nicht. Vergleichen Sie Zeile {line} mit dem, was Sie aufgeschrieben haben.
-msg_code_other	Dieser Code gehört zu einem anderen Konto.
 old_ask	Alte Nachrichten zurückholen
 old_ask_body	Sind die Nachrichten dieses Chats weg, zum Beispiel weil du die App neu installiert hast? Die andere Person kann sie dir schicken, wenn sie zustimmt. Fotos und Sprachnachrichten kommen nicht zurück. Nachrichten, die du nur bei dir gelöscht hast, kommen nur nach einer Neuinstallation der App zurück.
 old_ask_text	Meine alten Nachrichten sind weg. Kannst du mir unseren Chat noch einmal schicken?

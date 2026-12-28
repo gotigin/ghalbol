@@ -138,7 +138,6 @@ save_display_name	Vista birtingarnafn
 nav_show_key	Sýna einkalykil
 nav_change_password	Breyta lykilorði
 disable_biometric_unlock	Slökkva á fingrafari
-secret_help	Lykilorð forritsins þarf til að skoða leynilykilinn. Geymdu öryggisafrit með lykilorðinu þínu.
 nav_language	Tungumál — birtingarmál forritsins
 nav_log	Atvikaskrá — greining á lotu
 nav_about	Staða og Um
@@ -383,15 +382,13 @@ copy_who	Hver gæti komist í það
 copy_google_who	Google geymir afritið en getur ekki opnað það. Google sér að þú notar GhalBol.
 copy_know	Gott að vita
 copy_google_know	Síminn gerir afritið sjálfur, í mesta lagi á nokkurra klukkustunda fresti.
-copy_file	Skrá sem þú geymir
-copy_file_body	Þú vistar hana þar sem þú vilt, til dæmis á tölvu eða USB-lykli.
+copy_file	Skrá með lykilorði
 copy_file_need	Skrána og GhalBol-lykilorðið þitt. Virkar líka á öðrum síma eða tölvu.
 copy_file_who	Aðeins sá sem hefur bæði skrána og lykilorðið þitt.
 copy_file_know	Fólk sem þú bætir við síðar er ekki í henni. Vistaðu nýja skrá af og til.
 copy_messages	Taka skilaboðin með
 copy_messages_body	Ef allt kemst ekki fyrir haldast þau nýjustu. Myndir og talskilaboð eru ekki í afritinu. Skilaboð sem var eytt fyrir alla eru þar fram að næsta afriti.
-copy_advice	Ertu ekki viss? Veldu bæði. Ef annað týnist áttu enn hitt.
-copy_password	Mundu lykilorðið þitt. Þú þarft það til að opna afrit.
+copy_advice	Ertu ekki viss? Veldu fleiri en eitt. Ef eitt týnist áttu enn annað.
 copy_later	Þú getur breytt þessu hvenær sem er í Stillingum.
 copy_keep	Geyma afritið mitt
 copy_none	Halda áfram án afrits
@@ -400,22 +397,23 @@ copy_never	Ekkert vistað enn
 copy_no_lock	Settu skjálás á þennan síma. Án hans fer ekkert afrit til Google.
 copy_new_contacts	Tengiliðir sem bæst hafa við síðan: {n}. Þeir eru ekki í þeirri skrá.
 copy_save_file	Vista nýja skrá
-copy_settings_note	Hvert afrit opnast með lykilorðinu sem þú hafðir þegar það var gert.
-copy_explain	Lesa hvað hvort um sig gerir
+copy_settings_note	Hvert afrit með lykilorði opnast með lykilorðinu sem þú hafðir þegar það var gert.
+copy_explain	Lesa hvað hvert þeirra gerir
 copy_welcome	Velkomin aftur
 copy_found	Við fundum reikninginn þinn í Google-öryggisafritinu. Sláðu inn GhalBol-lykilorðið þitt til að opna hann.
 copy_file_found	Þetta er reikningsskráin þín. Sláðu inn lykilorðið sem þú hafðir þegar þú vistaðir hana.
 copy_open	Opna reikninginn minn
 copy_use_file	Nota reikningsskrána mína
 copy_new_account	Byrja með nýjan reikning
-code_title	Endurheimtarkóði
-code_body	Ef þú gleymir lykilorðinu opnar þessi kóði reikninginn þinn og þú velur nýtt lykilorð. Skrifaðu hann niður, eða vistaðu hann og prentaðu.\n\nHver sem hefur kóðann getur opnað reikninginn þinn. Við höfum hann ekki: án lykilorðsins og án kóðans getur enginn hjálpað.
-code_save	Vista til prentunar
-code_use	Nota endurheimtarkóðann minn
-code_opens	Endurheimtarkóðinn opnar reikninginn þinn og öll afrit af honum án lykilorðsins.
-code_enter	Sláðu inn endurheimtarkóðann og veldu nýtt lykilorð.
-code_no_copy	Kóðinn einn og sér skilar ekki tengiliðum og skilaboðum. Ef þú átt reikningsskrá skaltu velja skrána fyrst.
-fresh_body	Gamli reikningurinn þinn verður áfram í þessu tæki. Lykilorð hans eða endurheimtarkóði opnar hann aftur.
+key_file	Skrá án lykilorðs
+key_file_body	Í henni eru einkalykillinn þinn og reiknirit hans sem venjulegur texti. Þetta tvennt opnar reikninginn þinn, líka ef þú gleymir lykilorðinu.
+key_file_who	Hver sem hefur þessa skrá getur opnað reikninginn þinn.
+key_file_know	Tengiliðir þínir og skilaboð eru ekki í henni.
+key_save	Vista í skrá
+key_file_found	Í þessari skrá er einkalykillinn þinn. Veldu nýtt lykilorð.
+key_opens	Einkalykillinn þinn ásamt reikniriti hans opnar reikninginn þinn og öll afrit af honum án lykilorðsins.
+key_no_copy	Lykillinn einn og sér skilar ekki tengiliðum og skilaboðum. Ef þú átt líka skrá með lykilorði skaltu velja hana fyrst.
+fresh_body	Gamli reikningurinn þinn verður áfram í þessu tæki. Lykilorð hans eða einkalykill opnar hann aftur.
 copy_or_new	Þú getur opnað gamla reikninginn þinn aftur eða byrjað með nýjan.
 old_delete	Eyða gamla reikningnum
 old_delete_body	Gamla reikningnum þínum verður eytt af þessu tæki og úr Google-öryggisafritinu. Enginn getur afturkallað það, ekki einu sinni við. Reikningsskrá sem þú vistaðir opnar hann áfram.
@@ -431,8 +429,6 @@ contacts_done	Tengiliðum bætt við: {n}. Þegar hér: {m}.
 contacts_new_person	Tengiliðirnir þínir þekkja aðeins gamla reikninginn þinn. Skrifaðu þeim og segðu hver þú ert: þeir sjá nýja manneskju sem þeir geta bætt við.
 contacts_first	Til að taka tengiliðina með skaltu fyrst fara til baka, opna gamla reikninginn og velja „{export}“ í Stillingum. Til þess þarf lykilorð hans eða endurheimtarkóða.
 msg_not_contacts_file	Þessi skrá geymir enga GhalBol-tengiliði.
-msg_code_wrong	Kóðinn er ekki réttur ennþá. Berðu línu {line} saman við það sem þú skrifaðir niður.
-msg_code_other	Þessi kóði tilheyrir öðrum reikningi.
 old_ask	Fá gömul skilaboð aftur
 old_ask_body	Týndust skilaboðin í þessu spjalli, til dæmis af því að þú settir forritið upp aftur? Hinn aðilinn getur sent þér þau ef hann samþykkir. Myndir og raddskilaboð koma ekki aftur. Skilaboð sem þú eyddir aðeins hjá þér koma aðeins aftur eftir að forritið hefur verið sett upp á ný.
 old_ask_text	Gömlu skilaboðin mín eru horfin. Geturðu sent mér spjallið okkar aftur?

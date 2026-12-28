@@ -138,7 +138,6 @@ save_display_name	Sábháil an t-ainm taispeána
 nav_show_key	Taispeáin an eochair phríobháideach
 nav_change_password	Athraigh an pasfhocal
 disable_biometric_unlock	Múch an méarlorg
-secret_help	Tá pasfhocal na haipe ag teastáil chun an rún a fheiceáil. Coinnigh cúltacaí le do phasfhocal.
 nav_language	Teanga — teanga taispeána na haipe seo
 nav_log	Logchomhad na haipe — diagnóisic an tseisiúin
 nav_about	Infhaighteacht agus Faoin aip
@@ -383,15 +382,13 @@ copy_who	Cé a d'fhéadfadh teacht uirthi
 copy_google_who	Coinníonn Google an chóip ach ní féidir leis í a oscailt. Feiceann Google go n-úsáideann tú GhalBol.
 copy_know	Is fiú a fhios a bheith agat
 copy_google_know	Déanann an fón an chóip uaidh féin, gach cúpla uair an chloig ar a mhéad.
-copy_file	Comhad a choinníonn tú féin
-copy_file_body	Sábhálann tú é cibé áit is mian leat, mar shampla ar ríomhaire nó ar mhéaróg USB.
+copy_file	Comhad le pasfhocal
 copy_file_need	An comhad agus do phasfhocal GhalBol. Oibríonn sé ar fhón eile nó ar ríomhaire freisin.
 copy_file_who	Duine a bhfuil an comhad agus do phasfhocal araon aige, agus é sin amháin.
 copy_file_know	Níl daoine a chuireann tú leis níos déanaí ann. Sábháil comhad nua anois is arís.
 copy_messages	Cuir do theachtaireachtaí san áireamh
 copy_messages_body	Mura bhfuil spás do chuile cheann, coinnítear na cinn is nuaí. Níl grianghraif ná glórtheachtaireachtaí sa chóip. Fanann teachtaireacht a scriosadh do chách inti go dtí an chéad chóip eile.
-copy_advice	Nach bhfuil tú cinnte? Tóg an dá cheann. Má chailltear ceann amháin, tá an ceann eile fós agat.
-copy_password	Cuimhnigh ar do phasfhocal. Tá sé uait chun cóip a oscailt.
+copy_advice	Nach bhfuil tú cinnte? Tóg níos mó ná ceann amháin. Má chailltear ceann, tá ceann eile fós agat.
 copy_later	Is féidir leat é seo a athrú am ar bith sna Socruithe.
 copy_keep	Coinnigh mo chóip
 copy_none	Lean ar aghaidh gan chóip
@@ -400,7 +397,7 @@ copy_never	Níl aon rud sábháilte fós
 copy_no_lock	Socraigh glas scáileáin ar an bhfón seo. Gan é, ní théann aon chóip chuig Google.
 copy_new_contacts	Teagmhálaithe a cuireadh leis ó shin: {n}. Níl siad sa chomhad sin.
 copy_save_file	Sábháil comhad nua
-copy_settings_note	Osclaíonn gach cóip leis an bpasfhocal a bhí agat nuair a rinneadh í.
+copy_settings_note	Osclaíonn gach cóip a bhfuil pasfhocal uirthi leis an bpasfhocal a bhí agat nuair a rinneadh í.
 copy_explain	Léigh cad a dhéanann gach ceann
 copy_welcome	Fáilte ar ais
 copy_found	Fuaireamar do chuntas i do chúltaca Google. Cuir isteach do phasfhocal GhalBol chun é a oscailt.
@@ -408,14 +405,15 @@ copy_file_found	Seo é comhad do chuntais. Cuir isteach an pasfhocal a bhí agat
 copy_open	Oscail mo chuntas
 copy_use_file	Úsáid comhad mo chuntais
 copy_new_account	Tosaigh le cuntas nua
-code_title	Cód athshlánaithe
-code_body	Má dhéanann tú dearmad ar do phasfhocal, osclaíonn an cód seo do chuntas agus roghnaíonn tú pasfhocal nua. Scríobh síos é, nó sábháil agus priontáil é.\n\nIs féidir le duine ar bith a bhfuil an cód aige do chuntas a oscailt. Níl sé againne: gan an pasfhocal agus gan an cód, ní féidir le duine ar bith cabhrú.
-code_save	Sábháil lena phriontáil
-code_use	Úsáid mo chód athshlánaithe
-code_opens	Osclaíonn do chód athshlánaithe do chuntas agus gach cóip de gan an pasfhocal.
-code_enter	Clóscríobh do chód athshlánaithe agus roghnaigh pasfhocal nua.
-code_no_copy	Ní thugann an cód leis féin teagmhálacha ná teachtaireachtaí ar ais. Má tá comhad cuntais agat, roghnaigh an comhad ar dtús.
-fresh_body	Fanann do sheanchuntas ar an ngléas seo. Osclaíonn a phasfhocal nó a chód athshlánaithe arís é.
+key_file	Comhad gan phasfhocal
+key_file_body	Tá d'eochair phríobháideach agus a halgartam ann mar ghnáth-théacs. Osclaíonn an dá rud sin do chuntas, fiú má dhéanann tú dearmad ar do phasfhocal.
+key_file_who	Is féidir le haon duine a bhfuil an comhad seo aige do chuntas a oscailt.
+key_file_know	Níl do theagmhálacha ná do theachtaireachtaí ann.
+key_save	Sábháil i gcomhad
+key_file_found	Tá d'eochair phríobháideach sa chomhad seo. Roghnaigh pasfhocal nua.
+key_opens	Osclaíonn d'eochair phríobháideach lena halgartam do chuntas agus gach cóip de gan an pasfhocal.
+key_no_copy	Ní thugann an eochair léi féin teagmhálacha ná teachtaireachtaí ar ais. Má tá comhad le pasfhocal agat freisin, roghnaigh an comhad sin ar dtús.
+fresh_body	Fanann do sheanchuntas ar an ngléas seo. Osclaíonn a phasfhocal nó a eochair phríobháideach arís é.
 copy_or_new	Is féidir leat do sheanchuntas a oscailt arís nó tosú le ceann nua.
 old_delete	Scrios an seanchuntas
 old_delete_body	Scriosfar do sheanchuntas ón ngléas seo agus ó do chúltaca Google. Ní féidir le duine ar bith é seo a chealú, ní féidir linne fiú. Osclaíonn comhad cuntais a shábháil tú é fós.
@@ -431,8 +429,6 @@ contacts_done	Teagmhálaithe curtha leis: {n}. Anseo cheana: {m}.
 contacts_new_person	Níl aithne ag do theagmhálaithe ach ar do sheanchuntas. Scríobh chucu agus abair cé tú féin: feiceann siad duine nua, ar féidir leo a chur leis.
 contacts_first	Chun do theagmhálaithe a thabhairt leat, téigh siar ar dtús, oscail do sheanchuntas agus roghnaigh “{export}” sna Socruithe. Tá a phasfhocal nó a chód athshlánaithe ag teastáil chuige sin.
 msg_not_contacts_file	Níl aon teagmhálaithe GhalBol sa chomhad sin.
-msg_code_wrong	Níl an cód ceart fós. Cuir líne {line} i gcomparáid leis an méid a scríobh tú síos.
-msg_code_other	Baineann an cód seo le cuntas eile.
 old_ask	Faigh seanteachtaireachtaí ar ais
 old_ask_body	Ar chaill tú teachtaireachtaí an chomhrá seo, mar shampla toisc gur shuiteáil tú an aip arís? Is féidir leis an duine eile iad a sheoladh chugat má aontaíonn sé. Ní thagann grianghraif ná teachtaireachtaí gutha ar ais. Ní thagann teachtaireachtaí a scrios tú duit féin amháin ar ais ach amháin tar éis an aip a shuiteáil arís.
 old_ask_text	Tá mo sheanteachtaireachtaí imithe. An féidir leat ár gcomhrá a sheoladh chugam arís?

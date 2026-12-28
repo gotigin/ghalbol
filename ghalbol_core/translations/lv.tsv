@@ -138,7 +138,6 @@ save_display_name	Saglabāt parādāmo vārdu
 nav_show_key	Rādīt privāto atslēgu
 nav_change_password	Mainīt paroli
 disable_biometric_unlock	Izslēgt pirksta nospiedumu
-secret_help	Lai skatītu noslēpumu, vajadzīga lietotnes parole. Glabājiet rezerves kopijas kopā ar paroli.
 nav_language	Valoda — šīs lietotnes saskarnes valoda
 nav_log	Lietotnes žurnāls — sesijas diagnostika
 nav_about	Pieejamība un par lietotni
@@ -383,15 +382,13 @@ copy_who	Kas varētu tai piekļūt
 copy_google_who	Google glabā kopiju, bet nevar to atvērt. Google redz, ka lietojat GhalBol.
 copy_know	Noderīgi zināt
 copy_google_know	Tālrunis veido kopiju pats, ne biežāk kā ik pēc dažām stundām.
-copy_file	Fails, ko glabājat jūs
-copy_file_body	Saglabājat to, kur vēlaties, piemēram, datorā vai USB zibatmiņā.
+copy_file	Fails ar paroli
 copy_file_need	Fails un jūsu GhalBol parole. Der arī cits tālrunis vai dators.
 copy_file_who	Tikai kāds, kam ir gan fails, gan jūsu parole.
 copy_file_know	Vēlāk pievienoto cilvēku tajā nav. Laiku pa laikam saglabājiet jaunu failu.
 copy_messages	Iekļaut jūsu ziņas
 copy_messages_body	Ja viss neietilpst, paliek jaunākās. Fotoattēlu un balss ziņu kopijā nav. Visiem izdzēsta ziņa paliek tajā līdz nākamajai kopijai.
-copy_advice	Neesat pārliecināti? Izvēlieties abas. Ja viena pazūd, jums vēl ir otra.
-copy_password	Atcerieties savu paroli. Tā vajadzīga, lai atvērtu kopiju.
+copy_advice	Neesat pārliecināti? Izvēlieties vairāk nekā vienu. Ja viena pazūd, jums vēl ir cita.
 copy_later	To jebkurā laikā varat mainīt iestatījumos.
 copy_keep	Glabāt manu kopiju
 copy_none	Turpināt bez kopijas
@@ -400,7 +397,7 @@ copy_never	Vēl nekas nav saglabāts
 copy_no_lock	Iestatiet ekrāna bloķēšanu šajā tālrunī. Bez tās kopija netiek sūtīta uz Google.
 copy_new_contacts	Kopš tā laika pievienoti kontakti: {n}. Tajā failā to nav.
 copy_save_file	Saglabāt jaunu failu
-copy_settings_note	Katra kopija atveras ar paroli, kas jums bija, kad to izveidoja.
+copy_settings_note	Katra kopija ar paroli atveras ar paroli, kas jums bija, kad to izveidoja.
 copy_explain	Lasīt, ko dara katra
 copy_welcome	Laipni lūdzam atpakaļ
 copy_found	Atradām jūsu kontu jūsu Google dublējumā. Ievadiet savu GhalBol paroli, lai to atvērtu.
@@ -408,14 +405,15 @@ copy_file_found	Šis ir jūsu konta fails. Ievadiet paroli, kas jums bija, kad t
 copy_open	Atvērt manu kontu
 copy_use_file	Izmantot mana konta failu
 copy_new_account	Sākt ar jaunu kontu
-code_title	Atkopšanas kods
-code_body	Ja aizmirsīsiet paroli, šis kods atvērs jūsu kontu un jūs izvēlēsieties jaunu paroli. Pierakstiet to vai saglabājiet un izdrukājiet.\n\nIkviens, kam ir kods, var atvērt jūsu kontu. Mums tā nav: bez paroles un bez koda neviens nevar palīdzēt.
-code_save	Saglabāt drukāšanai
-code_use	Izmantot manu atkopšanas kodu
-code_opens	Atkopšanas kods atver jūsu kontu un katru tā kopiju bez paroles.
-code_enter	Ievadiet atkopšanas kodu un izvēlieties jaunu paroli.
-code_no_copy	Kods viens pats neatgriež kontaktus un ziņas. Ja jums ir konta fails, vispirms izvēlieties failu.
-fresh_body	Jūsu vecais konts paliek šajā ierīcē. Tā parole vai atkopšanas kods to atkal atver.
+key_file	Fails bez paroles
+key_file_body	Tajā ir jūsu privātā atslēga un tās algoritms kā parasts teksts. Abi kopā atver jūsu kontu arī tad, ja aizmirstat paroli.
+key_file_who	Ikviens, kam ir šis fails, var atvērt jūsu kontu.
+key_file_know	Jūsu kontaktu un ziņu tajā nav.
+key_save	Saglabāt failā
+key_file_found	Šajā failā ir jūsu privātā atslēga. Izvēlieties jaunu paroli.
+key_opens	Jūsu privātā atslēga ar tās algoritmu atver jūsu kontu un katru tā kopiju bez paroles.
+key_no_copy	Atslēga viena pati neatgriež kontaktus un ziņas. Ja jums ir arī fails ar paroli, vispirms izvēlieties to.
+fresh_body	Jūsu vecais konts paliek šajā ierīcē. Tā parole vai privātā atslēga to atkal atver.
 copy_or_new	Varat atkal atvērt savu veco kontu vai sākt ar jaunu.
 old_delete	Dzēst veco kontu
 old_delete_body	Jūsu vecais konts tiks dzēsts no šīs ierīces un no jūsu Google dublējuma. Neviens to nevar atsaukt, pat mēs ne. Jūsu saglabāts konta fails to joprojām atver.
@@ -431,8 +429,6 @@ contacts_done	Pievienoti kontakti: {n}. Jau šeit: {m}.
 contacts_new_person	Jūsu kontakti pazīst tikai jūsu veco kontu. Uzrakstiet viņiem un pasakiet, kas esat: viņi redz jaunu cilvēku, ko var pievienot.
 contacts_first	Lai paņemtu kontaktus līdzi, vispirms ejiet atpakaļ, atveriet veco kontu un iestatījumos izvēlieties “{export}”. Tam vajadzīga tā parole vai atkopšanas kods.
 msg_not_contacts_file	Tajā failā nav GhalBol kontaktu.
-msg_code_wrong	Kods vēl nav pareizs. Salīdziniet {line}. rindu ar to, ko pierakstījāt.
-msg_code_other	Šis kods pieder citam kontam.
 old_ask	Atgūt vecās ziņas
 old_ask_body	Vai šīs tērzēšanas ziņas ir pazudušas, piemēram, tāpēc, ka lietotni instalējāt no jauna? Otrs cilvēks var tās jums nosūtīt, ja piekritīs. Fotoattēli un balss ziņas neatgriežas. Ziņas, kuras izdzēsāt tikai sev, atgriežas tikai pēc lietotnes atkārtotas instalēšanas.
 old_ask_text	Manas vecās ziņas ir pazudušas. Vai vari man vēlreiz nosūtīt mūsu saraksti?

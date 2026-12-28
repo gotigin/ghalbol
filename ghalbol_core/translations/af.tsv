@@ -150,7 +150,6 @@ save_display_name	Stoor vertoonnaam
 nav_show_key	Wys privaat sleutel
 nav_change_password	Verander wagwoord
 disable_biometric_unlock	Skakel vingerafdruk af
-secret_help	Die toepassingswagwoord is nodig om die geheim te sien. Hou rugsteune saam met jou wagwoord.
 nav_language	Taal — vertoontaal vir hierdie toepassing
 nav_log	Toepassingslog — sessiediagnostiek
 nav_about	Beskikbaarheid en Oor
@@ -405,15 +404,13 @@ copy_who	Wie daarby kan uitkom
 copy_google_who	Google bewaar die kopie, maar kan dit nie oopmaak nie. Google kan sien dat jy GhalBol gebruik.
 copy_know	Goed om te weet
 copy_google_know	Die foon maak die kopie vanself, hoogstens elke paar uur.
-copy_file	'n Lêer wat jy hou
-copy_file_body	Jy stoor dit waar jy wil, byvoorbeeld op 'n rekenaar of 'n USB-stokkie.
+copy_file	’n Lêer met ’n wagwoord
 copy_file_need	Die lêer en jou GhalBol-wagwoord. Dit werk ook op 'n ander foon of 'n rekenaar.
 copy_file_who	Net iemand wat die lêer én jou wagwoord het.
 copy_file_know	Mense wat jy later byvoeg, is nie daarin nie. Stoor nou en dan 'n nuwe lêer.
 copy_messages	Sluit jou boodskappe in
 copy_messages_body	As alles nie pas nie, bly die nuutstes. Foto's en stemboodskappe is nie in die kopie nie. 'n Boodskap wat vir almal geskrap is, bly daarin tot die volgende kopie.
-copy_advice	Nie seker nie? Neem albei. As een verlore raak, het jy nog die ander.
-copy_password	Onthou jou wagwoord. Jy het dit nodig om 'n kopie oop te maak.
+copy_advice	Nie seker nie? Neem meer as een. As een verlore raak, het jy nog ’n ander.
 copy_later	Jy kan dit enige tyd in Instellings verander.
 copy_keep	Hou my kopie
 copy_none	Gaan voort sonder 'n kopie
@@ -422,7 +419,7 @@ copy_never	Nog niks gestoor nie
 copy_no_lock	Stel 'n skermslot op hierdie foon. Daarsonder gaan geen kopie na Google nie.
 copy_new_contacts	Kontakte sedertdien bygevoeg: {n}. Hulle is nie in daardie lêer nie.
 copy_save_file	Stoor 'n nuwe lêer
-copy_settings_note	Elke kopie maak oop met die wagwoord wat jy gehad het toe dit gemaak is.
+copy_settings_note	Elke kopie met ’n wagwoord maak oop met die wagwoord wat jy gehad het toe dit gemaak is.
 copy_explain	Lees wat elkeen doen
 copy_welcome	Welkom terug
 copy_found	Ons het jou rekening in jou Google-rugsteun gevind. Voer jou GhalBol-wagwoord in om dit oop te maak.
@@ -430,14 +427,15 @@ copy_file_found	Dit is jou rekeninglêer. Voer die wagwoord in wat jy gehad het 
 copy_open	Maak my rekening oop
 copy_use_file	Gebruik my rekeninglêer
 copy_new_account	Begin met 'n nuwe rekening
-code_title	Herstelkode
-code_body	As jy jou wagwoord vergeet, maak hierdie kode jou rekening oop en kies jy ’n nuwe wagwoord. Skryf dit neer, of stoor dit en druk dit.\n\nEnigeen wat die kode het, kan jou rekening oopmaak. Ons het dit nie: sonder die wagwoord en sonder die kode kan niemand help nie.
-code_save	Stoor om te druk
-code_use	Gebruik my herstelkode
-code_opens	Jou herstelkode maak jou rekening en elke kopie daarvan oop sonder die wagwoord.
-code_enter	Tik jou herstelkode in en kies ’n nuwe wagwoord.
-code_no_copy	Die kode alleen bring nie kontakte en boodskappe terug nie. As jy ’n rekeninglêer het, kies eers die lêer.
-fresh_body	Jou ou rekening bly op hierdie toestel. Sy wagwoord of sy herstelkode maak dit weer oop.
+key_file	’n Lêer sonder ’n wagwoord
+key_file_body	Dit bevat jou privaat sleutel en sy algoritme as gewone teks. Die twee maak jou rekening oop, ook wanneer jy jou wagwoord vergeet.
+key_file_who	Enigiemand wat hierdie lêer het, kan jou rekening oopmaak.
+key_file_know	Jou kontakte en boodskappe is nie daarin nie.
+key_save	Stoor in ’n lêer
+key_file_found	Hierdie lêer bevat jou privaat sleutel. Kies ’n nuwe wagwoord.
+key_opens	Jou privaat sleutel met sy algoritme maak jou rekening en elke kopie daarvan oop sonder die wagwoord.
+key_no_copy	Die sleutel alleen bring nie kontakte en boodskappe terug nie. As jy ook ’n lêer met ’n wagwoord het, kies eers daardie lêer.
+fresh_body	Jou ou rekening bly op hierdie toestel. Sy wagwoord of sy privaat sleutel maak dit weer oop.
 copy_or_new	Jy kan jou ou rekening weer oopmaak of met 'n nuwe een begin.
 old_delete	Skrap die ou rekening
 old_delete_body	Jou ou rekening sal van hierdie toestel en uit jou Google-rugsteun geskrap word. Niemand kan dit ongedaan maak nie, nie eens ons nie. 'n Rekeninglêer wat jy gestoor het, maak dit steeds oop.
@@ -453,8 +451,6 @@ contacts_done	Kontakte bygevoeg: {n}. Reeds hier: {m}.
 contacts_new_person	Jou kontakte ken net jou ou rekening. Skryf vir hulle en sê wie jy is: hulle sien ’n nuwe persoon, wat hulle kan byvoeg.
 contacts_first	Om jou kontakte saam te neem, gaan eers terug, maak jou ou rekening oop en kies “{export}” in Instellings. Daarvoor is sy wagwoord of sy herstelkode nodig.
 msg_not_contacts_file	Daardie lêer bevat geen GhalBol-kontakte nie.
-msg_code_wrong	Die kode is nog nie reg nie. Vergelyk reël {line} met wat jy neergeskryf het.
-msg_code_other	Hierdie kode hoort by ’n ander rekening.
 old_ask	Kry ou boodskappe terug
 old_ask_body	Het jy die boodskappe van hierdie klets verloor, byvoorbeeld omdat jy die app weer geïnstalleer het? Die ander persoon kan dit vir jou stuur as hulle instem. Foto's en stemboodskappe kom nie terug nie. Boodskappe wat jy net vir jouself geskrap het, kom slegs terug nadat die app weer geïnstalleer is.
 old_ask_text	My ou boodskappe is weg. Kan jy ons klets weer vir my stuur?

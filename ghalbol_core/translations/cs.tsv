@@ -150,7 +150,6 @@ save_display_name	Uložit zobrazované jméno
 nav_show_key	Zobrazit soukromý klíč
 nav_change_password	Změnit heslo
 disable_biometric_unlock	Vypnout otisk prstu
-secret_help	K zobrazení tajného klíče je potřeba heslo aplikace. Zálohy uchovávejte spolu s heslem.
 nav_language	Jazyk — jazyk zobrazení této aplikace
 nav_log	Protokol aplikace — diagnostika relace
 nav_about	Dostupnost a o aplikaci
@@ -405,15 +404,13 @@ copy_who	Kdo by se k ní mohl dostat
 copy_google_who	Google kopii uchovává, ale nemůže ji otevřít. Google vidí, že používáte GhalBol.
 copy_know	Dobré vědět
 copy_google_know	Telefon dělá kopii sám, nejvýše každých pár hodin.
-copy_file	Soubor, který si uchováte
-copy_file_body	Uložíte ho, kam chcete, třeba do počítače nebo na USB flash disk.
+copy_file	Soubor s heslem
 copy_file_need	Soubor a své heslo ke GhalBol. Funguje i na jiném telefonu nebo počítači.
 copy_file_who	Jen někdo, kdo má soubor i vaše heslo.
 copy_file_know	Lidé, které přidáte později, v něm nejsou. Občas uložte nový soubor.
 copy_messages	Zahrnout vaše zprávy
 copy_messages_body	Když se nevejde vše, zůstanou nejnovější. Fotky a hlasové zprávy v kopii nejsou. Zpráva smazaná pro všechny v ní zůstane do další kopie.
-copy_advice	Nejste si jisti? Zvolte obojí. Když o jedno přijdete, máte ještě druhé.
-copy_password	Zapamatujte si heslo. Potřebujete ho k otevření kopie.
+copy_advice	Nejste si jisti? Zvolte víc než jednu. Když o jednu přijdete, máte ještě další.
 copy_later	Kdykoli to můžete změnit v Nastavení.
 copy_keep	Uchovat mou kopii
 copy_none	Pokračovat bez kopie
@@ -422,7 +419,7 @@ copy_never	Zatím nic uloženo
 copy_no_lock	Nastavte na tomto telefonu zámek obrazovky. Bez něj se do Googlu žádná kopie neposílá.
 copy_new_contacts	Kontakty přidané od té doby: {n}. V tom souboru nejsou.
 copy_save_file	Uložit nový soubor
-copy_settings_note	Každá kopie se otevře heslem, které jste měli, když vznikla.
+copy_settings_note	Každá kopie s heslem se otevře heslem, které jste měli, když vznikla.
 copy_explain	Přečíst, co která dělá
 copy_welcome	Vítejte zpět
 copy_found	Našli jsme váš účet ve vaší záloze Google. Zadejte heslo ke GhalBol a otevřete ho.
@@ -430,14 +427,15 @@ copy_file_found	Toto je soubor vašeho účtu. Zadejte heslo, které jste měli,
 copy_open	Otevřít můj účet
 copy_use_file	Použít soubor mého účtu
 copy_new_account	Začít s novým účtem
-code_title	Kód pro obnovení
-code_body	Když zapomenete heslo, tento kód otevře váš účet a vy si zvolíte nové heslo. Opište si ho, nebo ho uložte a vytiskněte.\n\nKdo má kód, může otevřít váš účet. My ho nemáme: bez hesla a bez kódu nikdo nepomůže.
-code_save	Uložit k tisku
-code_use	Použít můj kód pro obnovení
-code_opens	Kód pro obnovení otevře váš účet i každou jeho kopii bez hesla.
-code_enter	Zadejte kód pro obnovení a zvolte nové heslo.
-code_no_copy	Samotný kód nevrátí kontakty a zprávy. Máte-li soubor účtu, vyberte nejdřív soubor.
-fresh_body	Váš starý účet zůstane v tomto zařízení. Jeho heslo nebo kód pro obnovení ho znovu otevře.
+key_file	Soubor bez hesla
+key_file_body	Obsahuje váš soukromý klíč a jeho algoritmus jako prostý text. Ty dva otevřou váš účet, i když zapomenete heslo.
+key_file_who	Kdokoli má tento soubor, může otevřít váš účet.
+key_file_know	Vaše kontakty a zprávy v něm nejsou.
+key_save	Uložit do souboru
+key_file_found	Tento soubor obsahuje váš soukromý klíč. Zvolte nové heslo.
+key_opens	Váš soukromý klíč se svým algoritmem otevře váš účet i každou jeho kopii bez hesla.
+key_no_copy	Samotný klíč nevrátí kontakty a zprávy. Máte-li i soubor s heslem, vyberte nejdřív ten.
+fresh_body	Váš starý účet zůstane v tomto zařízení. Jeho heslo nebo soukromý klíč ho znovu otevře.
 copy_or_new	Můžete znovu otevřít svůj starý účet, nebo začít s novým.
 old_delete	Smazat starý účet
 old_delete_body	Váš starý účet bude smazán z tohoto zařízení i z vaší zálohy Google. Nikdo to nemůže vrátit, ani my. Soubor účtu, který jste si uložili, ho otevře i potom.
@@ -453,8 +451,6 @@ contacts_done	Přidané kontakty: {n}. Už tu byly: {m}.
 contacts_new_person	Vaše kontakty znají jen váš starý účet. Napište jim a řekněte, kdo jste: uvidí nového člověka, kterého si mohou přidat.
 contacts_first	Chcete-li si kontakty vzít s sebou, nejdřív se vraťte, otevřete starý účet a v Nastavení zvolte „{export}“. Je k tomu potřeba jeho heslo nebo kód pro obnovení.
 msg_not_contacts_file	Tento soubor neobsahuje kontakty GhalBol.
-msg_code_wrong	Kód ještě není správně. Porovnejte řádek {line} s tím, co jste si zapsali.
-msg_code_other	Tento kód patří k jinému účtu.
 old_ask	Získat zpět staré zprávy
 old_ask_body	Ztratili jste zprávy z tohoto chatu, třeba protože jste aplikaci znovu nainstalovali? Druhá osoba vám je může poslat, pokud bude souhlasit. Fotky a hlasové zprávy se nevrátí. Zprávy, které jste smazali jen u sebe, se vrátí jen po nové instalaci aplikace.
 old_ask_text	Moje staré zprávy jsou pryč. Můžeš mi náš chat poslat znovu?

@@ -150,7 +150,6 @@ save_display_name	Salva l-isem muri
 nav_show_key	Uri ċ-ċavetta privata
 nav_change_password	Ibdel il-password
 disable_biometric_unlock	Itfi l-marka tas-saba'
-secret_help	Il-password tal-app hija meħtieġa biex tara s-sigriet. Żomm il-backups flimkien mal-password tiegħek.
 nav_language	Lingwa — il-lingwa tal-app
 nav_log	Reġistru tal-app — dijanjostika tas-sessjoni
 nav_about	Disponibbiltà u Dwar
@@ -405,15 +404,13 @@ copy_who	Min jista' jasal għaliha
 copy_google_who	Google iżomm il-kopja imma ma jistax jiftaħha. Google jista' jara li tuża GhalBol.
 copy_know	Tajjeb tkun taf
 copy_google_know	It-telefon jagħmel il-kopja waħdu, l-aktar kull ftit sigħat.
-copy_file	Fajl li żżomm int
-copy_file_body	Issalvah fejn trid, pereżempju fuq kompjuter jew USB stick.
+copy_file	Fajl bil-password
 copy_file_need	Il-fajl u l-password tiegħek ta' GhalBol. Jaħdem ukoll fuq telefon ieħor jew kompjuter.
 copy_file_who	Biss xi ħadd li għandu kemm il-fajl kif ukoll il-password tiegħek.
 copy_file_know	In-nies li żżid wara mhumiex fih. Salva fajl ġdid minn żmien għal żmien.
 copy_messages	Inkludi l-messaġġi tiegħek
 copy_messages_body	Jekk ma joqogħdux kollha, jinżammu l-aktar ġodda. Ir-ritratti u l-messaġġi bil-vuċi mhumiex fil-kopja. Messaġġ imħassar għal kulħadd jibqa' fiha sal-kopja li jmiss.
-copy_advice	M'intix ċert? Ħu t-tnejn. Jekk tintilef waħda, għad għandek l-oħra.
-copy_password	Ftakar il-password tiegħek. Għandek bżonnha biex tiftaħ kopja.
+copy_advice	M'intix ċert? Ħu aktar minn waħda. Jekk tintilef waħda, għad għandek oħra.
 copy_later	Tista' tibdel dan meta trid fl-Għażliet.
 copy_keep	Żomm il-kopja tiegħi
 copy_none	Kompli mingħajr kopja
@@ -422,7 +419,7 @@ copy_never	Għadu ma ġie salvat xejn
 copy_no_lock	Issettja lock tal-iskrin fuq dan it-telefon. Mingħajru, l-ebda kopja ma tmur għand Google.
 copy_new_contacts	Kuntatti miżjuda minn dakinhar: {n}. Mhumiex f'dak il-fajl.
 copy_save_file	Salva fajl ġdid
-copy_settings_note	Kull kopja tinfetaħ bil-password li kellek meta saret.
+copy_settings_note	Kull kopja bil-password tinfetaħ bil-password li kellek meta saret.
 copy_explain	Aqra x'tagħmel kull waħda
 copy_welcome	Merħba lura
 copy_found	Sibna l-kont tiegħek fil-backup tiegħek ta' Google. Daħħal il-password ta' GhalBol biex tiftħu.
@@ -430,14 +427,15 @@ copy_file_found	Dan huwa l-fajl tal-kont tiegħek. Daħħal il-password li kelle
 copy_open	Iftaħ il-kont tiegħi
 copy_use_file	Uża l-fajl tal-kont tiegħi
 copy_new_account	Ibda b'kont ġdid
-code_title	Kodiċi tal-irkupru
-code_body	Jekk tinsa l-password, dan il-kodiċi jiftaħ il-kont tiegħek u tagħżel password ġdida. Iktbu, jew issejvjah u stampah.\n\nKull min għandu l-kodiċi jista' jiftaħ il-kont tiegħek. Aħna m'għandniex: mingħajr il-password u mingħajr il-kodiċi ħadd ma jista' jgħin.
-code_save	Issejvja biex tistampa
-code_use	Uża l-kodiċi tal-irkupru tiegħi
-code_opens	Il-kodiċi tal-irkupru jiftaħ il-kont tiegħek u kull kopja tiegħu mingħajr il-password.
-code_enter	Ikteb il-kodiċi tal-irkupru u agħżel password ġdida.
-code_no_copy	Il-kodiċi waħdu ma jġibx lura l-kuntatti u l-messaġġi. Jekk għandek fajl tal-kont, l-ewwel agħżel il-fajl.
-fresh_body	Il-kont il-qadim tiegħek jibqa' fuq dan l-apparat. Il-password jew il-kodiċi tal-irkupru tiegħu jerġa' jiftħu.
+key_file	Fajl mingħajr password
+key_file_body	Fih iċ-ċavetta privata tiegħek u l-algoritmu tagħha bħala test sempliċi. It-tnejn flimkien jiftħu l-kont tiegħek, anke jekk tinsa l-password.
+key_file_who	Kull min għandu dan il-fajl jista' jiftaħ il-kont tiegħek.
+key_file_know	Il-kuntatti u l-messaġġi tiegħek mhumiex fih.
+key_save	Issejvja f'fajl
+key_file_found	Dan il-fajl fih iċ-ċavetta privata tiegħek. Agħżel password ġdida.
+key_opens	Iċ-ċavetta privata tiegħek bl-algoritmu tagħha tiftaħ il-kont tiegħek u kull kopja tiegħu mingħajr il-password.
+key_no_copy	Iċ-ċavetta waħedha ma ġġibx lura l-kuntatti u l-messaġġi. Jekk għandek ukoll fajl bil-password, l-ewwel agħżel dak il-fajl.
+fresh_body	Il-kont il-qadim tiegħek jibqa' fuq dan l-apparat. Il-password jew iċ-ċavetta privata tiegħu terġa' tiftħu.
 copy_or_new	Tista' terġa' tiftaħ il-kont il-qadim tiegħek jew tibda b'wieħed ġdid.
 old_delete	Ħassar il-kont il-qadim
 old_delete_body	Il-kont il-qadim tiegħek se jitħassar minn dan l-apparat u mill-backup tiegħek ta' Google. Ħadd ma jista' jreġġa' dan lura, lanqas aħna. Fajl tal-kont li ssejvjajt xorta jiftħu.
@@ -453,8 +451,6 @@ contacts_done	Kuntatti miżjuda: {n}. Diġà hawn: {m}.
 contacts_new_person	Il-kuntatti tiegħek jafu biss il-kont il-qadim tiegħek. Iktbilhom u għidilhom min int: huma jaraw persuna ġdida, li jistgħu jżidu.
 contacts_first	Biex tieħu l-kuntatti miegħek, l-ewwel mur lura, iftaħ il-kont il-qadim u agħżel “{export}” fl-Għażliet. Għal dan trid il-password jew il-kodiċi tal-irkupru tiegħu.
 msg_not_contacts_file	Dak il-fajl ma fihx kuntatti ta' GhalBol.
-msg_code_wrong	Il-kodiċi għadu mhux tajjeb. Qabbel il-linja {line} ma' dak li ktibt.
-msg_code_other	Dan il-kodiċi huwa ta' kont ieħor.
 old_ask	Ġib lura l-messaġġi l-qodma
 old_ask_body	Tlift il-messaġġi ta' din iċ-chat, pereżempju għax erġajt installajt l-app? Il-persuna l-oħra tista' tibgħathomlok jekk taqbel. Ir-ritratti u l-messaġġi bil-vuċi ma jiġux lura. Il-messaġġi li ħassart għalik biss jiġu lura biss wara li l-app terġa' tiġi installata.
 old_ask_text	Il-messaġġi l-qodma tiegħi ntilfu. Tista' terġa' tibgħatli ċ-chat tagħna?

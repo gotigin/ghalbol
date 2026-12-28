@@ -150,7 +150,6 @@ save_display_name	Ruaj emrin e shfaqur
 nav_show_key	Shfaq çelësin privat
 nav_change_password	Ndrysho fjalëkalimin
 disable_biometric_unlock	Çaktivizo gjurmën e gishtit
-secret_help	Për të parë sekretin duhet fjalëkalimi i aplikacionit. Mbaji kopjet rezervë bashkë me fjalëkalimin.
 nav_language	Gjuha — gjuha e shfaqjes së aplikacionit
 nav_log	Regjistri i aplikacionit — diagnostikimi i seancës
 nav_about	Disponueshmëria dhe Rreth
@@ -405,15 +404,13 @@ copy_who	Kush mund ta marrë
 copy_google_who	Google e ruan kopjen, por nuk e hap dot. Google sheh që përdorni GhalBol.
 copy_know	Mirë ta dini
 copy_google_know	Telefoni e bën kopjen vetë, e shumta çdo pak orë.
-copy_file	Një skedar që e mbani ju
-copy_file_body	E ruani ku të doni, për shembull në një kompjuter ose në një USB.
+copy_file	Skedar me fjalëkalim
 copy_file_need	Skedari dhe fjalëkalimi juaj i GhalBol. Funksionon edhe në një telefon tjetër ose kompjuter.
 copy_file_who	Vetëm dikush që ka edhe skedarin, edhe fjalëkalimin tuaj.
 copy_file_know	Njerëzit që shtoni më vonë nuk janë në të. Ruani herë pas here një skedar të ri.
 copy_messages	Përfshi mesazhet tuaja
 copy_messages_body	Nëse nuk nxënë të gjitha, mbeten më të rejat. Fotot dhe mesazhet zanore nuk janë në kopje. Një mesazh i fshirë për të gjithë mbetet në të deri te kopja tjetër.
-copy_advice	Nuk jeni i sigurt? Merrini të dyja. Nëse humbet njëra, keni ende tjetrën.
-copy_password	Mbani mend fjalëkalimin. Ju duhet për të hapur një kopje.
+copy_advice	Nuk jeni i sigurt? Merrni më shumë se një. Nëse humbet njëra, keni ende një tjetër.
 copy_later	Mund ta ndryshoni këtë në çdo kohë te Cilësimet.
 copy_keep	Mbaje kopjen time
 copy_none	Vazhdo pa kopje
@@ -422,7 +419,7 @@ copy_never	Ende asgjë e ruajtur
 copy_no_lock	Vendosni kyçje ekrani në këtë telefon. Pa të, asnjë kopje nuk shkon te Google.
 copy_new_contacts	Kontakte të shtuara që atëherë: {n}. Nuk janë në atë skedar.
 copy_save_file	Ruaj një skedar të ri
-copy_settings_note	Çdo kopje hapet me fjalëkalimin që kishit kur u bë.
+copy_settings_note	Çdo kopje me fjalëkalim hapet me fjalëkalimin që kishit kur u bë.
 copy_explain	Lexo çfarë bën secila
 copy_welcome	Mirë se u kthyet
 copy_found	E gjetëm llogarinë tuaj në kopjen tuaj rezervë të Google. Shkruani fjalëkalimin e GhalBol për ta hapur.
@@ -430,14 +427,15 @@ copy_file_found	Ky është skedari i llogarisë suaj. Shkruani fjalëkalimin që
 copy_open	Hap llogarinë time
 copy_use_file	Përdor skedarin e llogarisë sime
 copy_new_account	Fillo me një llogari të re
-code_title	Kodi i rikuperimit
-code_body	Nëse harroni fjalëkalimin, ky kod e hap llogarinë tuaj dhe ju zgjidhni një fjalëkalim të ri. Shkruajeni, ose ruajeni dhe printojeni.\n\nKushdo që e ka kodin mund ta hapë llogarinë tuaj. Ne nuk e kemi: pa fjalëkalimin dhe pa kodin, askush nuk mund të ndihmojë.
-code_save	Ruaj për printim
-code_use	Përdor kodin tim të rikuperimit
-code_opens	Kodi i rikuperimit e hap llogarinë tuaj dhe çdo kopje të saj pa fjalëkalimin.
-code_enter	Shkruani kodin e rikuperimit dhe zgjidhni një fjalëkalim të ri.
-code_no_copy	Vetëm kodi nuk i kthen kontaktet dhe mesazhet. Nëse keni një skedar të llogarisë, zgjidhni më parë skedarin.
-fresh_body	Llogaria juaj e vjetër mbetet në këtë pajisje. Fjalëkalimi ose kodi i saj i rikuperimit e hap përsëri.
+key_file	Skedar pa fjalëkalim
+key_file_body	Përmban çelësin tuaj privat dhe algoritmin e tij si tekst të thjeshtë. Të dy bashkë e hapin llogarinë tuaj, edhe nëse e harroni fjalëkalimin.
+key_file_who	Kushdo që e ka këtë skedar mund ta hapë llogarinë tuaj.
+key_file_know	Kontaktet dhe mesazhet tuaja nuk janë në të.
+key_save	Ruaj në një skedar
+key_file_found	Ky skedar përmban çelësin tuaj privat. Zgjidhni një fjalëkalim të ri.
+key_opens	Çelësi juaj privat me algoritmin e tij e hap llogarinë tuaj dhe çdo kopje të saj pa fjalëkalimin.
+key_no_copy	Vetëm çelësi nuk i kthen kontaktet dhe mesazhet. Nëse keni edhe një skedar me fjalëkalim, zgjidhni më parë atë skedar.
+fresh_body	Llogaria juaj e vjetër mbetet në këtë pajisje. Fjalëkalimi ose çelësi i saj privat e hap përsëri.
 copy_or_new	Mund ta hapni përsëri llogarinë tuaj të vjetër ose të filloni me një të re.
 old_delete	Fshi llogarinë e vjetër
 old_delete_body	Llogaria juaj e vjetër do të fshihet nga kjo pajisje dhe nga kopja juaj rezervë e Google. Askush nuk mund ta zhbëjë këtë, as ne. Një skedar i llogarisë që keni ruajtur e hap ende.
@@ -453,8 +451,6 @@ contacts_done	Kontakte të shtuara: {n}. Tashmë këtu: {m}.
 contacts_new_person	Kontaktet tuaja njohin vetëm llogarinë tuaj të vjetër. Shkruajuni dhe thuajuni kush jeni: ata shohin një person të ri, të cilin mund ta shtojnë.
 contacts_first	Për t'i marrë kontaktet me vete, së pari kthehuni prapa, hapni llogarinë e vjetër dhe zgjidhni “{export}” te Cilësimet. Për këtë duhet fjalëkalimi ose kodi i saj i rikuperimit.
 msg_not_contacts_file	Ai skedar nuk përmban kontakte GhalBol.
-msg_code_wrong	Kodi nuk është ende i saktë. Krahasoni rreshtin {line} me atë që keni shkruar.
-msg_code_other	Ky kod i përket një llogarie tjetër.
 old_ask	Kthe mesazhet e vjetra
 old_ask_body	I humbët mesazhet e kësaj bisede, për shembull sepse e instaluat sërish aplikacionin? Personi tjetër mund t'jua dërgojë, nëse pranon. Fotot dhe mesazhet zanore nuk kthehen. Mesazhet që i fshitë vetëm për vete kthehen vetëm pasi aplikacioni të instalohet sërish.
 old_ask_text	Mesazhet e mia të vjetra humbën. A mund të ma dërgosh sërish bisedën tonë?

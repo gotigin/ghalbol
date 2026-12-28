@@ -150,7 +150,6 @@ save_display_name	Gcina igama eliboniswayo
 nav_show_key	Bonisa isitshixo sabucala
 nav_change_password	Tshintsha iphasiwedi
 disable_biometric_unlock	Cima umnwe
-secret_help	Iphasiwedi yosetyenziso iyafuneka ukuze ubone imfihlo. Gcina iikopi zogcino kunye nephasiwedi yakho.
 nav_language	Ulwimi — ulwimi lokubonisa losetyenziso
 nav_log	Ilog yosetyenziso — uhlolo lweseshoni
 nav_about	Ukufumaneka kunye Malunga
@@ -405,15 +404,13 @@ copy_who	Ngubani onokufikelela kuyo
 copy_google_who	IGoogle igcina ikopi kodwa ayikwazi ukuyivula. IGoogle iyabona ukuba usebenzisa i-GhalBol.
 copy_know	Kulungile ukwazi
 copy_google_know	Ifowuni yenza ikopi ngokwayo, ubuninzi kanye kwiiyure ezimbalwa.
-copy_file	Ifayile oyigcinayo
-copy_file_body	Uyigcina apho uthanda khona, umzekelo kwikhompyutha okanye kwi-USB.
+copy_file	Ifayile enephasiwedi
 copy_file_need	Ifayile nephasiwedi yakho ye-GhalBol. Isebenza nakwenye ifowuni okanye kwikhompyutha.
 copy_file_who	Ngumntu onazo zombini ifayile nephasiwedi yakho kuphela.
 copy_file_know	Abantu obongeza kamva abekho kuyo. Gcina ifayile entsha maxa wambi.
 copy_messages	Quka imiyalezo yakho
 copy_messages_body	Ukuba ayingeni yonke, kugcinwa eyona mitsha. Iifoto nemiyalezo yelizwi ayikho kwikopi. Umyalezo ocinywe kuye wonke umntu uhlala kuyo kude kube yikopi elandelayo.
-copy_advice	Awuqinisekanga? Thatha zombini. Ukuba enye ilahlekile, usenayo enye.
-copy_password	Khumbula iphasiwedi yakho. Uyayidinga ukuvula ikopi.
+copy_advice	Awuqinisekanga? Thatha engaphezu kwenye. Ukuba enye ilahlekile, usenayo enye.
 copy_later	Ungakutshintsha oku nanini na kwiisetingi.
 copy_keep	Gcina ikopi yam
 copy_none	Qhubeka ngaphandle kwekopi
@@ -422,7 +419,7 @@ copy_never	Akukagcinwa nto
 copy_no_lock	Seta ukutshixa isikrini kule fowuni. Ngaphandle kwako, akukho kopi iya kwiGoogle.
 copy_new_contacts	Abaqhagamshelwano abongezwe ukususela ngoko: {n}. Abekho kuloo fayile.
 copy_save_file	Gcina ifayile entsha
-copy_settings_note	Ikopi nganye ivuleka ngephasiwedi obunayo xa yayisenziwa.
+copy_settings_note	Ikopi nganye enephasiwedi ivuleka ngephasiwedi obunayo xa yayisenziwa.
 copy_explain	Funda ukuba nganye yenza ntoni
 copy_welcome	Wamkelekile kwakhona
 copy_found	Siyifumene i-akhawunti yakho kugcino lwakho lweGoogle. Faka iphasiwedi yakho ye-GhalBol ukuyivula.
@@ -430,14 +427,15 @@ copy_file_found	Le yifayile ye-akhawunti yakho. Faka iphasiwedi obunayo xa wawuy
 copy_open	Vula i-akhawunti yam
 copy_use_file	Sebenzisa ifayile ye-akhawunti yam
 copy_new_account	Qala nge-akhawunti entsha
-code_title	Ikhowudi yokubuyisela
-code_body	Ukuba uyayilibala iphasiwedi yakho, le khowudi ivula i-akhawunti yakho uze ukhethe iphasiwedi entsha. Yibhale phantsi, okanye uyigcine uze uyiprinte.\n\nNabani na onale khowudi angayivula i-akhawunti yakho. Thina asinayo: ngaphandle kwephasiwedi nangaphandle kwekhowudi, akukho mntu unokunceda.
-code_save	Gcina ukuze uprinte
-code_use	Sebenzisa ikhowudi yam yokubuyisela
-code_opens	Ikhowudi yakho yokubuyisela ivula i-akhawunti yakho nayo yonke ikopi yayo ngaphandle kwephasiwedi.
-code_enter	Bhala ikhowudi yakho yokubuyisela uze ukhethe iphasiwedi entsha.
-code_no_copy	Ikhowudi iyodwa ayibuyisi abantu onxibelelana nabo nemiyalezo. Ukuba unefayile ye-akhawunti, khetha ifayile kuqala.
-fresh_body	I-akhawunti yakho endala ihlala kwesi sixhobo. Iphasiwedi yayo okanye ikhowudi yayo yokubuyisela iyayivula kwakhona.
+key_file	Ifayile engenayo iphasiwedi
+key_file_body	Iqulethe isitshixo sakho sabucala ne-algorithm yaso njengombhalo oqhelekileyo. Ezi zimbini zivula i-akhawunti yakho, naxa ulibele iphasiwedi.
+key_file_who	Nabani na onale fayile angavula i-akhawunti yakho.
+key_file_know	Abantu onxibelelana nabo nemiyalezo yakho abekho kuyo.
+key_save	Gcina kwifayile
+key_file_found	Le fayile iqulethe isitshixo sakho sabucala. Khetha iphasiwedi entsha.
+key_opens	Isitshixo sakho sabucala kunye ne-algorithm yaso sivula i-akhawunti yakho nayo yonke ikopi yayo ngaphandle kwephasiwedi.
+key_no_copy	Isitshixo sisodwa asibuyisi abantu onxibelelana nabo nemiyalezo. Ukuba unayo nefayile enephasiwedi, khetha loo fayile kuqala.
+fresh_body	I-akhawunti yakho endala ihlala kwesi sixhobo. Iphasiwedi yayo okanye isitshixo sayo sabucala siyayivula kwakhona.
 copy_or_new	Ungayivula kwakhona i-akhawunti yakho endala okanye uqale ngentsha.
 old_delete	Cima i-akhawunti endala
 old_delete_body	I-akhawunti yakho endala iza kucinywa kwesi sixhobo nakugcino lwakho lweGoogle. Akukho mntu unokukubuyisela oku, nathi asikwazi. Ifayile ye-akhawunti oyigcinileyo isayivula.
@@ -453,8 +451,6 @@ contacts_done	Abaqhagamshelwano abongeziweyo: {n}. Sele belapha: {m}.
 contacts_new_person	Abaqhagamshelwano bakho bazi kuphela i-akhawunti yakho endala. Babhalele uze utsho ukuba ungubani: babona umntu omtsha, abanokumongeza.
 contacts_first	Ukuze uhambe nabaqhagamshelwano bakho, qala ubuyele umva, vula i-akhawunti yakho endala uze ukhethe “{export}” kwiisetingi. Oku kufuna iphasiwedi yayo okanye ikhowudi yayo yokubuyisela.
 msg_not_contacts_file	Loo fayile ayinabaqhagamshelwano be-GhalBol.
-msg_code_wrong	Ikhowudi ayikachaneki. Thelekisa umgca {line} nento oyibhalileyo.
-msg_code_other	Le khowudi yeyenye i-akhawunti.
 old_ask	Buyisa imiyalezo emidala
 old_ask_body	Ingaba ulahlekelwe yimiyalezo yale ncoko, umzekelo kuba uphinde wafaka usetyenziso? Omnye umntu angakuthumelela yona ukuba uyavuma. Iifoto nemiyalezo yelizwi ayibuyi. Imiyalezo oyicime kuwe kuphela ibuya kuphela emva kokuba usetyenziso lufakwe kwakhona.
 old_ask_text	Imiyalezo yam emidala ilahlekile. Ungandithumelela incoko yethu kwakhona?

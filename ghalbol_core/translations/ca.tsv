@@ -138,7 +138,6 @@ save_display_name	Desa el nom visible
 nav_show_key	Mostra la clau privada
 nav_change_password	Canvia la contrasenya
 disable_biometric_unlock	Desactiva l'empremta
-secret_help	Cal la contrasenya de l'aplicació per veure el secret. Guarda les còpies amb la contrasenya.
 nav_language	Idioma — idioma de l'aplicació
 nav_log	Registre de l'aplicació — diagnòstic de la sessió
 nav_about	Disponibilitat i Quant a
@@ -383,15 +382,13 @@ copy_who	Qui hi podria accedir
 copy_google_who	Google guarda la còpia però no la pot obrir. Google pot veure que fas servir GhalBol.
 copy_know	Bo de saber
 copy_google_know	El telèfon fa la còpia sol, com a molt cada poques hores.
-copy_file	Un fitxer que guardes tu
-copy_file_body	El deses on vulguis, per exemple en un ordinador o una memòria USB.
+copy_file	Un fitxer amb contrasenya
 copy_file_need	El fitxer i la teva contrasenya de GhalBol. També funciona en un altre telèfon o en un ordinador.
 copy_file_who	Només algú que tingui el fitxer i la teva contrasenya.
 copy_file_know	Les persones que afegeixis després no hi són. Desa un fitxer nou de tant en tant.
 copy_messages	Inclou els teus missatges
 copy_messages_body	Si no hi caben tots, es guarden els més nous. Les fotos i els missatges de veu no són a la còpia. Un missatge suprimit per a tothom hi queda fins a la còpia següent.
-copy_advice	No ho tens clar? Tria-les totes dues. Si en perds una, encara tens l'altra.
-copy_password	Recorda la teva contrasenya. La necessites per obrir una còpia.
+copy_advice	No ho tens clar? Tria'n més d'una. Si en perds una, encara en tens una altra.
 copy_later	Ho pots canviar quan vulguis a Configuració.
 copy_keep	Guarda la meva còpia
 copy_none	Continua sense còpia
@@ -400,7 +397,7 @@ copy_never	Encara no hi ha res desat
 copy_no_lock	Posa un bloqueig de pantalla en aquest telèfon. Sense això, cap còpia va a Google.
 copy_new_contacts	Contactes afegits des de llavors: {n}. No són en aquell fitxer.
 copy_save_file	Desa un fitxer nou
-copy_settings_note	Cada còpia s'obre amb la contrasenya que tenies quan es va fer.
+copy_settings_note	Cada còpia amb contrasenya s'obre amb la contrasenya que tenies quan es va fer.
 copy_explain	Llegeix què fa cadascuna
 copy_welcome	Hola de nou
 copy_found	Hem trobat el teu compte a la teva còpia de seguretat de Google. Introdueix la contrasenya de GhalBol per obrir-lo.
@@ -408,14 +405,15 @@ copy_file_found	Aquest és el fitxer del teu compte. Introdueix la contrasenya q
 copy_open	Obre el meu compte
 copy_use_file	Fes servir el fitxer del meu compte
 copy_new_account	Comença amb un compte nou
-code_title	Codi de recuperació
-code_body	Si oblides la contrasenya, aquest codi obre el teu compte i en tries una de nova. Apunta'l, o desa'l i imprimeix-lo.\n\nQui tingui el codi pot obrir el teu compte. Nosaltres no el tenim: sense la contrasenya i sense el codi, ningú no pot ajudar.
-code_save	Desa per imprimir
-code_use	Fes servir el meu codi de recuperació
-code_opens	El teu codi de recuperació obre el teu compte i totes les seves còpies sense la contrasenya.
-code_enter	Escriu el teu codi de recuperació i tria una contrasenya nova.
-code_no_copy	El codi sol no recupera els contactes ni els missatges. Si tens un fitxer del compte, tria primer el fitxer.
-fresh_body	El teu compte antic es queda en aquest dispositiu. La seva contrasenya o el seu codi de recuperació el torna a obrir.
+key_file	Un fitxer sense contrasenya
+key_file_body	Conté la teva clau privada i el seu algorisme com a text normal. Juntes, les dues coses obren el teu compte, també si oblides la contrasenya.
+key_file_who	Qualsevol persona que tingui aquest fitxer pot obrir el teu compte.
+key_file_know	Els teus contactes i missatges no hi són.
+key_save	Desa en un fitxer
+key_file_found	Aquest fitxer conté la teva clau privada. Tria una contrasenya nova.
+key_opens	La teva clau privada amb el seu algorisme obre el teu compte i totes les seves còpies sense la contrasenya.
+key_no_copy	La clau sola no recupera els contactes ni els missatges. Si també tens un fitxer amb contrasenya, tria primer aquell fitxer.
+fresh_body	El teu compte antic es queda en aquest dispositiu. La seva contrasenya o la seva clau privada el torna a obrir.
 copy_or_new	Pots tornar a obrir el teu compte antic o començar amb un de nou.
 old_delete	Suprimeix el compte antic
 old_delete_body	El teu compte antic se suprimirà d'aquest dispositiu i de la teva còpia de seguretat de Google. Ningú no ho pot desfer, ni tan sols nosaltres. Un fitxer del compte que hagis desat encara l'obre.
@@ -431,8 +429,6 @@ contacts_done	Contactes afegits: {n}. Ja hi eren: {m}.
 contacts_new_person	Els teus contactes només coneixen el teu compte antic. Escriu-los i digues qui ets: veuen una persona nova, que poden afegir.
 contacts_first	Per emportar-te els contactes, primer torna enrere, obre el compte antic i tria «{export}» a Configuració. Cal la seva contrasenya o el seu codi de recuperació.
 msg_not_contacts_file	Aquest fitxer no conté contactes de GhalBol.
-msg_code_wrong	El codi encara no és correcte. Compara la línia {line} amb el que vas apuntar.
-msg_code_other	Aquest codi és d'un altre compte.
 old_ask	Recupera els missatges antics
 old_ask_body	Has perdut els missatges d'aquest xat, per exemple perquè has tornat a instal·lar l'aplicació? L'altra persona te'ls pot enviar si hi està d'acord. Les fotos i els missatges de veu no tornen. Els missatges que vas suprimir només per a tu tornen només després de tornar a instal·lar l'aplicació.
 old_ask_text	He perdut els missatges antics. Em pots tornar a enviar el nostre xat?

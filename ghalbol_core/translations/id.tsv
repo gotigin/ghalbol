@@ -138,7 +138,6 @@ save_display_name	Simpan nama tampilan
 nav_show_key	Tampilkan kunci pribadi
 nav_change_password	Ubah kata sandi
 disable_biometric_unlock	Matikan sidik jari
-secret_help	Kata sandi aplikasi diperlukan untuk melihat rahasia ini. Simpan cadangan bersama kata sandi Anda.
 nav_language	Bahasa — bahasa tampilan aplikasi ini
 nav_log	Log aplikasi — diagnostik sesi
 nav_about	Ketersediaan dan Tentang
@@ -383,15 +382,13 @@ copy_who	Siapa yang bisa mendapatkannya
 copy_google_who	Google menyimpan salinannya tetapi tidak bisa membukanya. Google bisa melihat bahwa Anda memakai GhalBol.
 copy_know	Perlu diketahui
 copy_google_know	Ponsel membuat salinannya sendiri, paling sering setiap beberapa jam.
-copy_file	File yang Anda simpan
-copy_file_body	Simpan di mana saja, misalnya di komputer atau USB.
+copy_file	File dengan kata sandi
 copy_file_need	File itu dan kata sandi GhalBol Anda. Bisa juga di ponsel lain atau komputer.
 copy_file_who	Hanya orang yang memiliki file itu dan kata sandi Anda.
 copy_file_know	Orang yang Anda tambahkan kemudian tidak ada di dalamnya. Simpan file baru sesekali.
 copy_messages	Sertakan pesan Anda
 copy_messages_body	Jika tidak semua muat, yang terbaru disimpan. Foto dan pesan suara tidak ada di salinan. Pesan yang dihapus untuk semua tetap ada di dalamnya sampai salinan berikutnya.
-copy_advice	Ragu? Ambil keduanya. Jika satu hilang, Anda masih punya yang lain.
-copy_password	Ingat kata sandi Anda. Anda memerlukannya untuk membuka salinan.
+copy_advice	Ragu? Ambil lebih dari satu. Jika satu hilang, Anda masih punya yang lain.
 copy_later	Anda bisa mengubahnya kapan saja di Pengaturan.
 copy_keep	Simpan salinan saya
 copy_none	Lanjut tanpa salinan
@@ -400,7 +397,7 @@ copy_never	Belum ada yang disimpan
 copy_no_lock	Pasang kunci layar di ponsel ini. Tanpa itu, tidak ada salinan yang dikirim ke Google.
 copy_new_contacts	Kontak yang ditambahkan sejak itu: {n}. Mereka tidak ada di file itu.
 copy_save_file	Simpan file baru
-copy_settings_note	Setiap salinan terbuka dengan kata sandi yang Anda pakai saat salinan dibuat.
+copy_settings_note	Setiap salinan dengan kata sandi terbuka dengan kata sandi yang Anda pakai saat salinan dibuat.
 copy_explain	Baca apa fungsi masing-masing
 copy_welcome	Selamat datang kembali
 copy_found	Kami menemukan akun Anda di cadangan Google Anda. Masukkan kata sandi GhalBol untuk membukanya.
@@ -408,14 +405,15 @@ copy_file_found	Ini file akun Anda. Masukkan kata sandi yang Anda pakai saat men
 copy_open	Buka akun saya
 copy_use_file	Pakai file akun saya
 copy_new_account	Mulai dengan akun baru
-code_title	Kode pemulihan
-code_body	Jika Anda lupa kata sandi, kode ini membuka akun Anda dan Anda memilih kata sandi baru. Tulis kode ini, atau simpan dan cetak.\n\nSiapa pun yang punya kode ini bisa membuka akun Anda. Kami tidak punya kodenya: tanpa kata sandi dan tanpa kode, tidak ada yang bisa membantu.
-code_save	Simpan untuk dicetak
-code_use	Pakai kode pemulihan saya
-code_opens	Kode pemulihan membuka akun Anda dan setiap salinannya tanpa kata sandi.
-code_enter	Ketik kode pemulihan Anda dan pilih kata sandi baru.
-code_no_copy	Kode saja tidak mengembalikan kontak dan pesan. Jika Anda punya file akun, pilih filenya dulu.
-fresh_body	Akun lama Anda tetap ada di perangkat ini. Kata sandi atau kode pemulihannya akan membukanya lagi.
+key_file	File tanpa kata sandi
+key_file_body	Isinya kunci pribadi Anda dan algoritmanya sebagai teks biasa. Keduanya membuka akun Anda, juga saat Anda lupa kata sandi.
+key_file_who	Siapa pun yang memiliki file ini dapat membuka akun Anda.
+key_file_know	Kontak dan pesan Anda tidak ada di dalamnya.
+key_save	Simpan ke file
+key_file_found	File ini berisi kunci pribadi Anda. Pilih kata sandi baru.
+key_opens	Kunci pribadi Anda dengan algoritmanya membuka akun Anda dan setiap salinannya tanpa kata sandi.
+key_no_copy	Kunci saja tidak mengembalikan kontak dan pesan. Jika Anda juga punya file dengan kata sandi, pilih file itu dulu.
+fresh_body	Akun lama Anda tetap ada di perangkat ini. Kata sandi atau kunci pribadinya akan membukanya lagi.
 copy_or_new	Anda bisa membuka lagi akun lama Anda atau mulai dengan yang baru.
 old_delete	Hapus akun lama
 old_delete_body	Akun lama Anda akan dihapus dari perangkat ini dan dari cadangan Google Anda. Tidak ada yang bisa membatalkannya, bahkan kami. File akun yang Anda simpan tetap bisa membukanya.
@@ -431,8 +429,6 @@ contacts_done	Kontak ditambahkan: {n}. Sudah ada di sini: {m}.
 contacts_new_person	Kontak Anda hanya mengenal akun lama Anda. Tulis kepada mereka dan katakan siapa Anda: mereka melihat orang baru, yang bisa mereka tambahkan.
 contacts_first	Untuk membawa kontak Anda, kembali dulu, buka akun lama Anda dan pilih “{export}” di Pengaturan. Untuk itu perlu kata sandi atau kode pemulihannya.
 msg_not_contacts_file	File itu tidak berisi kontak GhalBol.
-msg_code_wrong	Kodenya belum benar. Bandingkan baris {line} dengan yang Anda tulis.
-msg_code_other	Kode ini milik akun lain.
 old_ask	Dapatkan kembali pesan lama
 old_ask_body	Apakah pesan di obrolan ini hilang, misalnya karena Anda memasang aplikasi lagi? Orang itu bisa mengirimkannya kepada Anda jika ia setuju. Foto dan pesan suara tidak kembali. Pesan yang hanya Anda hapus untuk diri sendiri baru kembali setelah aplikasi dipasang lagi.
 old_ask_text	Pesan lama saya hilang. Bisakah kamu mengirim obrolan kita lagi?
