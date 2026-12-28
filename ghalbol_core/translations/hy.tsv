@@ -84,13 +84,12 @@ hint_import_key	Տեղադրեք գաղտնի բանալի և ընտրեք դր�
 import_existing_key	Ներմուծել առկա բանալի
 password_hint	Գաղտնաբառ
 private_key_hex	Գաղտնի բանալի (hex)
-unlock_with_biometrics	Ապակողպել կենսաչափությամբ
+unlock_with_biometrics	Բացել մատնահետքով
 forgot_password	Մոռացե՞լ եք գաղտնաբառը
 delete_identity	Ջնջել ինքնությունն այս սարքից
 delete_identity_warning	Սա ջնջում է ձեր ինքնությունն այս սարքից։ Առանց գաղտնի բանալու և դրա ալգորիթմի ձեր հաղորդագրություններն ու կոնտակտներն այլևս երբեք հնարավոր չի լինի բացել։ Նախ պահեք բանալին և ալգորիթմը։
 still_unlocking	Դեռ ապակողպվում է…
 unlocking	Ապակողպվում է…
-waiting_for_biometrics	Սպասում ենք կենսաչափությանը…
 locked_hint	Մուտքագրեք գաղտնաբառը՝ զրույցները տեսնելու համար։ Ցանցը մնում է միացված։
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Ձեր անունը (ոչ պարտադիր)
 save_display_name	Պահել ցուցադրվող անունը
 nav_show_key	Ցույց տալ գաղտնի բանալին
 nav_change_password	Փոխել գաղտնաբառը
-enable_biometric_unlock	Միացնել կենսաչափական ապակողպումը
-disable_biometric_unlock	Անջատել կենսաչափական ապակողպումը
+disable_biometric_unlock	Անջատել մատնահետքը
 secret_help	Գաղտնիքը տեսնելու համար պահանջվում է հավելվածի գաղտնաբառը։ Պահուստային պատճենները պահեք գաղտնաբառի հետ միասին։
 nav_language	Լեզու — հավելվածի ցուցադրման լեզուն
 nav_log	Հավելվածի մատյան — նստաշրջանի ախտորոշում
@@ -169,8 +167,7 @@ status_busy	Զբաղված է
 status_away	Բացակա է
 status_in_call	Զանգի մեջ է
 clear	Մաքրել
-biometric_unlock	Կենսաչափական ապակողպում
-biometric_body	Մուտքագրեք հավելվածի գաղտնաբառը, ապա հաստատեք մատնահետքով կամ դեմքով։ Ձեր գաղտնաբառը գաղտնագրված պահվում է Android Keystore-ում․ ցանկացած պահի կարող եք ապակողպել նաև գաղտնաբառով։
+biometric_body	Գաղտնաբառը գրելու փոխարեն բացեք GhalBol-ը մատնահետքով կամ դեմքով։ Ձեր գաղտնաբառը նույնպես միշտ աշխատում է։
 enable	Միացնել
 changing_password	Գաղտնաբառը փոխվում է…
 
@@ -188,7 +185,6 @@ notify_boot_body	Ձեր հեռախոսը վերագործարկվեց, և GhalBo
 notify_update_title	GhalBol-ը թարմացվել է — բացեք այն՝ հաղորդագրություններ ստանալը շարունակելու համար
 notify_update_body	Թարմացումը փակեց GhalBol-ը։ Հպեք այստեղ՝ այն բացելու և ապակողպելու համար։ Մինչ այդ նոր հաղորդագրություններն ու զանգերը ձեզ չեն հասնի։
 biometric_prompt_title	Ապակողպել GhalBol-ը
-biometric_prompt_subtitle	Հաստատեք կենսաչափությամբ
 biometric_use_password	Օգտագործել գաղտնաբառը
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Հավելվածի անվանատարածքն անվա
 msg_too_many_unlock_attempts	Ապակողպման չափազանց շատ փորձեր։ Կրկին փորձեք քիչ անց։
 msg_wrong_password	Սխալ գաղտնաբառ, կամ պահված տվյալները վնասված են։
 msg_key_other_identity	Այս գաղտնի բանալին այլ ինքնության է պատկանում։
-msg_biometric_not_available	Կենսաչափական ապակողպումը հասանելի չէ։
-msg_biometric_enabled	Կենսաչափական ապակողպումը միացված է։ Կարող եք ապակողպել ինքնության էկրանից։
 msg_identity_deleted	Ինքնությունը ջնջվեց այս սարքից
 msg_not_a_copy	Այդ ֆայլը GhalBol-ի հաշիվ չէ։
 msg_reveal_key_warning	Ով ունի այս բանալին, կարող է կառավարել այս ինքնությունը։

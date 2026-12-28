@@ -78,13 +78,12 @@ hint_import_key	ખાનગી કી પેસ્ટ કરો અને ત�
 import_existing_key	હાલની કી આયાત કરો
 password_hint	પાસવર્ડ
 private_key_hex	ખાનગી કી (હેક્સ)
-unlock_with_biometrics	બાયોમેટ્રિક્સથી અનલૉક કરો
+unlock_with_biometrics	ફિંગરપ્રિન્ટથી ખોલો
 forgot_password	પાસવર્ડ ભૂલી ગયા?
 delete_identity	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખો
 delete_identity_warning	આનાથી આ ડિવાઇસ પરથી તમારી ઓળખ કાઢી નખાશે. તમારી ખાનગી કી અને તેના અલ્ગોરિધમ વગર તમારા સંદેશા અને સંપર્કો ફરી ક્યારેય ખોલી શકાશે નહીં. પહેલાં કી અને અલ્ગોરિધમ સાચવી લો.
 still_unlocking	હજી અનલૉક થાય છે…
 unlocking	અનલૉક થાય છે…
-waiting_for_biometrics	બાયોમેટ્રિક્સની રાહ જોવાય છે…
 locked_hint	ચેટ જોવા તમારો પાસવર્ડ લખો. નેટવર્ક જોડાયેલું રહે છે.
 no_chats_yet	હજી કોઈ ચેટ નથી
 no_chats_body	1:1 ચેટ શરૂ કરવા QR સ્કૅન કરો અથવા આમંત્રણ પેસ્ટ કરો.
@@ -139,8 +138,7 @@ your_name_optional	તમારું નામ (વૈકલ્પિક)
 save_display_name	દેખાતું નામ સાચવો
 nav_show_key	ખાનગી કી બતાવો
 nav_change_password	પાસવર્ડ બદલો
-enable_biometric_unlock	બાયોમેટ્રિક અનલૉક ચાલુ કરો
-disable_biometric_unlock	બાયોમેટ્રિક અનલૉક બંધ કરો
+disable_biometric_unlock	ફિંગરપ્રિન્ટ બંધ કરો
 secret_help	ગુપ્ત કી જોવા ઍપ પાસવર્ડ જરૂરી છે. બૅકઅપ તમારા પાસવર્ડ સાથે રાખો.
 nav_language	ભાષા — આ ઍપની દેખાવની ભાષા
 nav_log	ઍપ લૉગ — સત્રની તપાસ માહિતી
@@ -157,8 +155,7 @@ status_busy	વ્યસ્ત
 status_away	દૂર
 status_in_call	કૉલ પર
 clear	સાફ કરો
-biometric_unlock	બાયોમેટ્રિક અનલૉક
-biometric_body	તમારો ઍપ પાસવર્ડ લખો, પછી ફિંગરપ્રિન્ટ અથવા ચહેરાથી ખાતરી કરો. તમારો પાસવર્ડ Android Keystore માં એન્ક્રિપ્ટેડ રહે છે; તમે ગમે ત્યારે પાસવર્ડથી પણ અનલૉક કરી શકો છો.
+biometric_body	પાસવર્ડ લખવાને બદલે તમારી ફિંગરપ્રિન્ટ અથવા ચહેરાથી GhalBol ખોલો. તમારો પાસવર્ડ પણ હંમેશાં કામ કરશે.
 enable	ચાલુ કરો
 changing_password	પાસવર્ડ બદલાય છે…
 notify_new_message	નવો સંદેશ
@@ -174,7 +171,6 @@ notify_boot_body	તમારો ફોન ફરી શરૂ થયો, તે
 notify_update_title	GhalBol અપડેટ થયું — સંદેશા મળતા રહે તે માટે તેને ખોલો
 notify_update_body	અપડેટને કારણે GhalBol બંધ થયું. તેને ખોલીને અનલૉક કરવા અહીં ટૅપ કરો. ત્યાં સુધી નવા સંદેશા અને કૉલ તમારા સુધી નહીં પહોંચે.
 biometric_prompt_title	GhalBol અનલૉક કરો
-biometric_prompt_subtitle	બાયોમેટ્રિક્સથી ખાતરી કરો
 biometric_use_password	પાસવર્ડ વાપરો
 err_camera	કૅમેરા વાપરી શકાયો નહીં.
 msg_camera_in_call	કૅમેરા અત્યારે કૉલમાં વપરાય છે.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ઍપ નેમસ્પેસ અમાન્ય છ
 msg_too_many_unlock_attempts	અનલૉકના ઘણા પ્રયાસ થયા. થોડી વાર પછી ફરી પ્રયાસ કરો.
 msg_wrong_password	પાસવર્ડ ખોટો છે, અથવા સાચવેલો ડેટા બગડી ગયો છે.
 msg_key_other_identity	આ ખાનગી કી બીજી ઓળખની છે.
-msg_biometric_not_available	બાયોમેટ્રિક અનલૉક ઉપલબ્ધ નથી.
-msg_biometric_enabled	બાયોમેટ્રિક અનલૉક ચાલુ થયું. તમે ઓળખ સ્ક્રીન પરથી અનલૉક કરી શકો છો.
 msg_identity_deleted	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખી
 msg_not_a_copy	તે ફાઇલ GhalBol ખાતું નથી.
 msg_reveal_key_warning	આ કી જેની પાસે હોય તે આ ઓળખ ચલાવી શકે છે.

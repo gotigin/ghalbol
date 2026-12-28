@@ -84,13 +84,12 @@ hint_import_key	Klistra in en privat nyckel och välj dess algoritm (secp256k1, 
 import_existing_key	Importera en befintlig nyckel
 password_hint	Lösenord
 private_key_hex	Privat nyckel (hex)
-unlock_with_biometrics	Lås upp med biometri
+unlock_with_biometrics	Lås upp med fingeravtryck
 forgot_password	Glömt lösenordet?
 delete_identity	Radera identiteten på den här enheten
 delete_identity_warning	Detta raderar din identitet från den här enheten. Utan din privata nyckel och dess algoritm kan dina meddelanden och kontakter aldrig öppnas igen. Spara först nyckeln och algoritmen.
 still_unlocking	Låser fortfarande upp…
 unlocking	Låser upp…
-waiting_for_biometrics	Väntar på biometri…
 locked_hint	Ange ditt lösenord för att visa chattar. Nätverket förblir anslutet.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Ditt namn (valfritt)
 save_display_name	Spara visningsnamn
 nav_show_key	Visa privat nyckel
 nav_change_password	Byt lösenord
-enable_biometric_unlock	Aktivera biometrisk upplåsning
-disable_biometric_unlock	Inaktivera biometrisk upplåsning
+disable_biometric_unlock	Stäng av fingeravtryck
 secret_help	Applösenordet krävs för att visa hemligheten. Förvara säkerhetskopior tillsammans med ditt lösenord.
 nav_language	Språk — visningsspråk för appen
 nav_log	Applogg — diagnostik för sessionen
@@ -169,8 +167,7 @@ status_busy	Upptagen
 status_away	Borta
 status_in_call	I ett samtal
 clear	Rensa
-biometric_unlock	Biometrisk upplåsning
-biometric_body	Ange ditt applösenord och bekräfta sedan med fingeravtryck eller ansikte. Lösenordet förvaras krypterat i Android Keystore; du kan alltid låsa upp med lösenordet.
+biometric_body	Öppna GhalBol med fingeravtryck eller ansikte i stället för att skriva lösenordet. Lösenordet fungerar också alltid.
 enable	Aktivera
 changing_password	Byter lösenord…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefonen startades om, så GhalBol stoppades. Tryck här för 
 notify_update_title	GhalBol har uppdaterats — öppna appen för att fortsätta få meddelanden
 notify_update_body	Uppdateringen stängde GhalBol. Tryck här för att öppna och låsa upp appen. Tills du gör det når nya meddelanden och samtal inte fram till dig.
 biometric_prompt_title	Lås upp GhalBol
-biometric_prompt_subtitle	Bekräfta med biometri
 biometric_use_password	Använd lösenord
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Ogiltig namnrymd för appen.
 msg_too_many_unlock_attempts	För många upplåsningsförsök. Försök igen om en stund.
 msg_wrong_password	Fel lösenord, eller så är den sparade datan skadad.
 msg_key_other_identity	Den här privata nyckeln tillhör en annan identitet.
-msg_biometric_not_available	Biometrisk upplåsning är inte tillgänglig.
-msg_biometric_enabled	Biometrisk upplåsning är aktiverad. Du kan låsa upp från identitetsskärmen.
 msg_identity_deleted	Identiteten har raderats från den här enheten
 msg_not_a_copy	Filen är inte ett GhalBol-konto.
 msg_reveal_key_warning	Den som har den här nyckeln kan styra den här identiteten.

@@ -78,13 +78,12 @@ hint_import_key	Enganxa una clau privada i tria'n l'algorisme (secp256k1, ed2551
 import_existing_key	Importa una clau existent
 password_hint	Contrasenya
 private_key_hex	Clau privada (hex)
-unlock_with_biometrics	Desbloqueja amb biometria
+unlock_with_biometrics	Desbloqueja amb l'empremta
 forgot_password	Has oblidat la contrasenya?
 delete_identity	Suprimeix la identitat d'aquest dispositiu
 delete_identity_warning	Això suprimeix la teva identitat d'aquest dispositiu. Sense la clau privada i el seu algorisme, els teus missatges i contactes no es podran tornar a obrir mai més. Desa primer la clau i l'algorisme.
 still_unlocking	Encara s'està desbloquejant…
 unlocking	S'està desbloquejant…
-waiting_for_biometrics	S'està esperant la biometria…
 locked_hint	Introdueix la contrasenya per mostrar els xats. La xarxa continua connectada.
 no_chats_yet	Encara no hi ha xats
 no_chats_body	Escaneja un QR o enganxa una invitació per començar un xat 1:1.
@@ -139,8 +138,7 @@ your_name_optional	El teu nom (opcional)
 save_display_name	Desa el nom visible
 nav_show_key	Mostra la clau privada
 nav_change_password	Canvia la contrasenya
-enable_biometric_unlock	Activa el desbloqueig biomètric
-disable_biometric_unlock	Desactiva el desbloqueig biomètric
+disable_biometric_unlock	Desactiva l'empremta
 secret_help	Cal la contrasenya de l'aplicació per veure el secret. Guarda les còpies amb la contrasenya.
 nav_language	Idioma — idioma de l'aplicació
 nav_log	Registre de l'aplicació — diagnòstic de la sessió
@@ -157,8 +155,7 @@ status_busy	Ocupat
 status_away	Absent
 status_in_call	En una trucada
 clear	Esborra
-biometric_unlock	Desbloqueig biomètric
-biometric_body	Introdueix la contrasenya de l'aplicació i confirma amb l'empremta o la cara. La contrasenya es manté xifrada a Android Keystore; sempre pots desbloquejar amb la contrasenya.
+biometric_body	Obre GhalBol amb l'empremta o la cara en lloc d'escriure la contrasenya. La contrasenya també funciona sempre.
 enable	Activa
 changing_password	S'està canviant la contrasenya…
 notify_new_message	Missatge nou
@@ -174,7 +171,6 @@ notify_boot_body	El telèfon s'ha reiniciat i GhalBol s'ha aturat. Toca aquí pe
 notify_update_title	GhalBol s'ha actualitzat — obre'l per continuar rebent missatges
 notify_update_body	L'actualització ha tancat GhalBol. Toca aquí per obrir-lo i desbloquejar-lo. Fins que no ho facis, no t'arribaran missatges ni trucades nous.
 biometric_prompt_title	Desbloqueja GhalBol
-biometric_prompt_subtitle	Confirma amb biometria
 biometric_use_password	Fes servir la contrasenya
 err_camera	No s'ha pogut fer servir la càmera.
 msg_camera_in_call	La trucada està fent servir la càmera.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	L'espai de noms de l'aplicació no és vàlid.
 msg_too_many_unlock_attempts	Massa intents de desbloqueig. Torna-ho a provar d'aquí a una estona.
 msg_wrong_password	Contrasenya incorrecta, o les dades desades estan malmeses.
 msg_key_other_identity	Aquesta clau privada pertany a una altra identitat.
-msg_biometric_not_available	El desbloqueig biomètric no està disponible.
-msg_biometric_enabled	S'ha activat el desbloqueig biomètric. Pots desbloquejar des de la pantalla d'identitat.
 msg_identity_deleted	S'ha suprimit la identitat d'aquest dispositiu
 msg_not_a_copy	Aquest fitxer no és un compte de GhalBol.
 msg_reveal_key_warning	Qualsevol persona amb aquesta clau pot controlar aquesta identitat.

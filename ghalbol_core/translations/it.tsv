@@ -78,13 +78,12 @@ hint_import_key	Incolla una chiave privata e scegli il suo algoritmo (secp256k1,
 import_existing_key	Importa una chiave esistente
 password_hint	Password
 private_key_hex	Chiave privata (esadecimale)
-unlock_with_biometrics	Sblocca con biometria
+unlock_with_biometrics	Sblocca con l'impronta
 forgot_password	Password dimenticata?
 delete_identity	Elimina l'identità da questo dispositivo
 delete_identity_warning	Questo elimina la tua identità da questo dispositivo. Senza la chiave privata e il suo algoritmo, i tuoi messaggi e contatti non potranno mai più essere aperti. Salva prima la chiave e l'algoritmo.
 still_unlocking	Sblocco ancora in corso…
 unlocking	Sblocco in corso…
-waiting_for_biometrics	In attesa della biometria…
 locked_hint	Inserisci la password per vedere le chat. La connessione di rete resta attiva.
 no_chats_yet	Ancora nessuna chat
 no_chats_body	Scansiona un QR o incolla un invito per iniziare una chat 1:1.
@@ -139,8 +138,7 @@ your_name_optional	Il tuo nome (facoltativo)
 save_display_name	Salva nome visualizzato
 nav_show_key	Mostra chiave privata
 nav_change_password	Cambia password
-enable_biometric_unlock	Attiva sblocco biometrico
-disable_biometric_unlock	Disattiva sblocco biometrico
+disable_biometric_unlock	Disattiva l'impronta
 secret_help	Per vedere il segreto serve la password dell'app. Conserva i backup insieme alla password.
 nav_language	Lingua — lingua di visualizzazione dell'app
 nav_log	Log dell'app — diagnostica della sessione
@@ -157,8 +155,7 @@ status_busy	Occupato
 status_away	Assente
 status_in_call	In chiamata
 clear	Cancella
-biometric_unlock	Sblocco biometrico
-biometric_body	Inserisci la password dell'app, poi conferma con impronta digitale o volto. La password resta cifrata nell'Android Keystore; puoi sempre sbloccare anche con la password.
+biometric_body	Apri GhalBol con l'impronta o il volto invece di scrivere la password. Anche la password funziona sempre.
 enable	Attiva
 changing_password	Cambio password in corso…
 notify_new_message	Nuovo messaggio
@@ -174,7 +171,6 @@ notify_boot_body	Il telefono si è riavviato e GhalBol si è chiuso. Tocca qui p
 notify_update_title	GhalBol è stato aggiornato — aprilo per continuare a ricevere messaggi
 notify_update_body	L'aggiornamento ha chiuso GhalBol. Tocca qui per aprirlo e sbloccarlo. Fino ad allora non riceverai nuovi messaggi e chiamate.
 biometric_prompt_title	Sblocca GhalBol
-biometric_prompt_subtitle	Conferma con la biometria
 biometric_use_password	Usa la password
 err_camera	Impossibile usare la fotocamera.
 msg_camera_in_call	La fotocamera è in uso dalla chiamata.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Spazio dei nomi dell'app non valido.
 msg_too_many_unlock_attempts	Troppi tentativi di sblocco. Riprova tra poco.
 msg_wrong_password	Password errata, oppure i dati salvati sono danneggiati.
 msg_key_other_identity	Questa chiave privata appartiene a un'altra identità.
-msg_biometric_not_available	Lo sblocco biometrico non è disponibile.
-msg_biometric_enabled	Sblocco biometrico attivato. Puoi sbloccare dalla schermata dell'identità.
 msg_identity_deleted	Identità eliminata da questo dispositivo
 msg_not_a_copy	Quel file non è un account GhalBol.
 msg_reveal_key_warning	Chiunque abbia questa chiave può controllare questa identità.

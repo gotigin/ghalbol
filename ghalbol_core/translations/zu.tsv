@@ -84,13 +84,12 @@ hint_import_key	Namathisela ukhiye oyimfihlo bese ukhetha i-algorithm yawo (secp
 import_existing_key	Ngenisa ukhiye osuvele ukhona
 password_hint	Iphasiwedi
 private_key_hex	Ukhiye oyimfihlo (hex)
-unlock_with_biometrics	Vula nge-biometric
+unlock_with_biometrics	Vula ngesigxivizo somunwe
 forgot_password	Ukhohlwe iphasiwedi?
 delete_identity	Susa umazisi kule divayisi
 delete_identity_warning	Lokhu kususa umazisi wakho kule divayisi. Ngaphandle kukakhiye wakho oyimfihlo ne-algorithm yawo, imilayezo noxhumana nabo ngeke kuphinde kuvuleke. Londoloza ukhiye ne-algorithm kuqala.
 still_unlocking	Kusavulwa…
 unlocking	Kuyavulwa…
-waiting_for_biometrics	Kulindwe i-biometric…
 locked_hint	Faka iphasiwedi yakho ukuze ubone izingxoxo. Inethiwekhi ihlala ixhunyiwe.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Igama lakho (uyazikhethela)
 save_display_name	Londoloza igama lokubonisa
 nav_show_key	Bonisa ukhiye oyimfihlo
 nav_change_password	Shintsha iphasiwedi
-enable_biometric_unlock	Vumela ukuvula nge-biometric
-disable_biometric_unlock	Vala ukuvula nge-biometric
+disable_biometric_unlock	Vala isigxivizo somunwe
 secret_help	Iphasiwedi yohlelo iyadingeka ukuze ubone imfihlo. Gcina izipele kanye nephasiwedi yakho.
 nav_language	Ulimi — ulimi lokubonisa lwalolu hlelo
 nav_log	Ilogi yohlelo — ukuxilonga kweseshini
@@ -169,8 +167,7 @@ status_busy	Umatasa
 status_away	Akekho
 status_in_call	Usocingweni
 clear	Sula
-biometric_unlock	Ukuvula nge-biometric
-biometric_body	Faka iphasiwedi yohlelo, bese uqinisekisa ngesigxivizo somunwe noma ngobuso. Iphasiwedi yakho ihlala ibethelwe ku-Android Keystore; usengavula ngephasiwedi yakho noma nini.
+biometric_body	Vula i-GhalBol ngesigxivizo somunwe noma ngobuso bakho esikhundleni sokuthayipha iphasiwedi. Iphasiwedi yakho nayo isebenza njalo.
 enable	Vumela
 changing_password	Ishintsha iphasiwedi…
 
@@ -188,7 +185,6 @@ notify_boot_body	Ifoni yakho iqale kabusha, ngakho i-GhalBol imile. Thepha lapha
 notify_update_title	I-GhalBol ibuyekeziwe — yivule ukuze uqhubeke uthola imilayezo
 notify_update_body	Ukubuyekeza kuvale i-GhalBol. Thepha lapha ukuze uyivule futhi uyivule ngephasiwedi. Uze ukwenze lokho, imilayezo emisha namakholi ngeke kufike kuwe.
 biometric_prompt_title	Vula i-GhalBol
-biometric_prompt_subtitle	Qinisekisa nge-biometric
 biometric_use_password	Sebenzisa iphasiwedi
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Indawo yamagama yohlelo engalungile.
 msg_too_many_unlock_attempts	Imizamo yokuvula miningi kakhulu. Zama futhi maduze.
 msg_wrong_password	Iphasiwedi engalungile, noma idatha egciniwe yonakele.
 msg_key_other_identity	Lo khiye oyimfihlo ungowomunye umazisi.
-msg_biometric_not_available	Ukuvula nge-biometric akutholakali.
-msg_biometric_enabled	Ukuvula nge-biometric kuvunyelwe. Ungavula esikrinini somazisi.
 msg_identity_deleted	Umazisi ususiwe kule divayisi
 msg_not_a_copy	Lelo fayela aliyona i-akhawunti ye-GhalBol.
 msg_reveal_key_warning	Noma ubani onalo khiye angalawula lo mazisi.

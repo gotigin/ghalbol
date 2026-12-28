@@ -84,13 +84,12 @@ hint_import_key	Ku dheji furaha gaarka ah oo dooro algorithm-kiisa (secp256k1, e
 import_existing_key	Soo deji fure jira
 password_hint	Erayga sirta
 private_key_hex	Furaha gaarka ah (hex)
-unlock_with_biometrics	Ku fur far ama weji
+unlock_with_biometrics	Ku fur faraha
 forgot_password	Ma ilowday erayga sirta?
 delete_identity	Tirtir aqoonsiga qalabkan
 delete_identity_warning	Tani waxay ka tirtiraysaa aqoonsigaaga qalabkan. La'aanta furahaaga gaarka ah iyo algorithm-kiisa, farriimahaaga iyo xiriiradaada mar dambe lama furi karo. Marka hore kaydi furaha iyo algorithm-ka.
 still_unlocking	Weli waa la furayaa…
 unlocking	Waa la furayaa…
-waiting_for_biometrics	Waxaa la sugayaa farta ama wejiga…
 locked_hint	Qor erayga sirta si aad u aragto sheekooyinka. Shabakaddu way sii xidhnaanaysaa.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Magacaaga (ikhtiyaari)
 save_display_name	Kaydi magaca muuqda
 nav_show_key	Muuji furaha gaarka ah
 nav_change_password	Beddel erayga sirta
-enable_biometric_unlock	Daar furitaanka far ama weji
-disable_biometric_unlock	Dami furitaanka far ama weji
+disable_biometric_unlock	Dami faraha
 secret_help	Erayga sirta ee app-ka ayaa loo baahan yahay si sirta loo arko. Kaydadka la hay erayga sirta.
 nav_language	Luqadda — luqadda lagu muujiyo app-kan
 nav_log	Diiwaanka app-ka — baaritaanka fadhiga
@@ -169,8 +167,7 @@ status_busy	Mashquul
 status_away	Maqan
 status_in_call	Wicitaan ku jira
 clear	Tirtir
-biometric_unlock	Furitaanka far ama weji
-biometric_body	Qor erayga sirta ee app-ka, kadibna ku xaqiiji far ama weji. Erayga sirtaadu wuxuu ku jiraa Android Keystore isagoo sirsan; weli waxaad ku furi kartaa erayga sirta waqti kasta.
+biometric_body	Ku fur GhalBol farahaaga ama wejigaaga halkii aad ka qori lahayd erayga sirta. Erayga sirtaaduna mar walba wuu shaqeeyaa.
 enable	Daar
 changing_password	Waa la beddelayaa erayga sirta…
 
@@ -188,7 +185,6 @@ notify_boot_body	Taleefankaagu dib ayuu u bilaabmay, sidaa darteed GhalBol wuu i
 notify_update_title	GhalBol waa la cusbooneysiiyay — fur si aad u sii hesho fariimaha
 notify_update_body	Cusbooneysiintu waxay xidhay GhalBol. Halkan taabo si aad u furto. Ilaa aad sidaas samayso, fariimaha iyo wicitaannada cusubi kuu ma soo gaari doonaan.
 biometric_prompt_title	Fur GhalBol
-biometric_prompt_subtitle	Ku xaqiiji far ama weji
 biometric_use_password	Isticmaal erayga sirta
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Magac-meeleedka app-ka ma saxna.
 msg_too_many_unlock_attempts	Isku day furid oo aad u badan. Wax yar kadib isku day.
 msg_wrong_password	Erayga sirta waa khalad, ama xogta la kaydiyay waa dhaawacan tahay.
 msg_key_other_identity	Furahan gaarka ah wuxuu leeyahay aqoonsi kale.
-msg_biometric_not_available	Furitaanka far ama weji lama heli karo.
-msg_biometric_enabled	Furitaanka far ama weji waa la daray. Waxaad ka furi kartaa shaashadda aqoonsiga.
 msg_identity_deleted	Aqoonsiga waa laga tirtiray qalabkan
 msg_not_a_copy	Faylkaasi maaha akoon GhalBol.
 msg_reveal_key_warning	Qof kasta oo haysta furahan wuu maamuli karaa aqoonsigan.

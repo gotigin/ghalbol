@@ -84,13 +84,12 @@ hint_import_key	Apetaho ny lakile manokana ary safidio ny algorithm-ny (secp256k
 import_existing_key	Hampiditra lakile efa misy
 password_hint	Teny miafina
 private_key_hex	Lakile manokana (hex)
-unlock_with_biometrics	Sokafy amin'ny dian-tanana na tarehy
+unlock_with_biometrics	Sokafy amin'ny dian-tanana
 forgot_password	Hadino ny teny miafina?
 delete_identity	Fafao ny famantarana amin'ity fitaovana ity
 delete_identity_warning	Mamafa ny famantaranao amin'ity fitaovana ity izany. Raha tsy misy ny lakile manokana sy ny algorithm-ny dia tsy ho azo sokafana intsony mandrakizay ny hafatrao sy ny mpifandray aminao. Tehirizo aloha ny lakile sy ny algorithm.
 still_unlocking	Mbola sokafana…
 unlocking	Sokafana…
-waiting_for_biometrics	Miandry ny dian-tanana na tarehy…
 locked_hint	Ampidiro ny teny miafinao hahitana ny resaka. Mijanona mifandray ihany ny tambajotra.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Ny anaranao (tsy voatery)
 save_display_name	Tehirizo ny anarana aseho
 nav_show_key	Asehoy ny lakile manokana
 nav_change_password	Ovay ny teny miafina
-enable_biometric_unlock	Alefaso ny fanokafana amin'ny dian-tanana na tarehy
-disable_biometric_unlock	Ajanony ny fanokafana amin'ny dian-tanana na tarehy
+disable_biometric_unlock	Vonoy ny dian-tanana
 secret_help	Ilaina ny teny miafin'ny app hijerena ny tsiambaratelo. Tazomy miaraka amin'ny teny miafinao ny tahiry.
 nav_language	Fiteny — ny fiteny asehon'ity app ity
 nav_log	Diarin'ny app — fitiliana ny fotoana ankehitriny
@@ -169,8 +167,7 @@ status_busy	Sahirana
 status_away	Tsy eo
 status_in_call	Am-piantsoana
 clear	Fafao
-biometric_unlock	Fanokafana amin'ny dian-tanana na tarehy
-biometric_body	Ampidiro ny teny miafin'ny app, dia hamafiso amin'ny dian-tanana na tarehy. Voaaro ao amin'ny Android Keystore ny teny miafinao; mbola afaka manokatra amin'ny teny miafinao foana ianao.
+biometric_body	Sokafy amin'ny dian-tananao na ny tarehinao ny GhalBol fa tsy mila manoratra teny miafina. Mandeha foana koa ny teny miafinao.
 enable	Alefaso
 changing_password	Manova ny teny miafina…
 
@@ -188,7 +185,6 @@ notify_boot_body	Nisokatra indray ny findainao, ka nijanona ny GhalBol. Tsindrio
 notify_update_title	Nohavaozina ny GhalBol — sokafy mba hahazoanao hafatra foana
 notify_update_body	Nakaton'ny fanavaozana ny GhalBol. Tsindrio eto hanokafana azy. Raha tsy manao izany ianao, tsy ho tonga aminao ny hafatra sy antso vaovao.
 biometric_prompt_title	Sokafy ny GhalBol
-biometric_prompt_subtitle	Hamafiso amin'ny dian-tanana na tarehy
 biometric_use_password	Ampiasao ny teny miafina
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Tsy mety ny sehatry ny anaran'ny app.
 msg_too_many_unlock_attempts	Be loatra ny andrana nanokafana. Andramo indray afaka kelikely.
 msg_wrong_password	Diso ny teny miafina, na simba ny angona voatahiry.
 msg_key_other_identity	An'ny famantarana hafa ity lakile manokana ity.
-msg_biometric_not_available	Tsy misy ny fanokafana amin'ny dian-tanana na tarehy.
-msg_biometric_enabled	Nalefa ny fanokafana amin'ny dian-tanana na tarehy. Afaka manokatra eo amin'ny efijery famantarana ianao.
 msg_identity_deleted	Voafafa tamin'ity fitaovana ity ny famantarana
 msg_not_a_copy	Tsy kaonty GhalBol io rakitra io.
 msg_reveal_key_warning	Izay manana ity lakile ity dia afaka mifehy ity famantarana ity.

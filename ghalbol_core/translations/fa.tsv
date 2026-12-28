@@ -84,13 +84,12 @@ hint_import_key	یک کلید خصوصی بچسبانید و الگوریتم آ
 import_existing_key	وارد کردن کلید موجود
 password_hint	گذرواژه
 private_key_hex	کلید خصوصی (هگزادسیمال)
-unlock_with_biometrics	باز کردن با اثر انگشت یا چهره
+unlock_with_biometrics	باز کردن با اثر انگشت
 forgot_password	گذرواژه را فراموش کرده‌اید؟
 delete_identity	حذف هویت از این دستگاه
 delete_identity_warning	این کار هویت شما را از این دستگاه حذف می‌کند. بدون کلید خصوصی و الگوریتم آن، پیام‌ها و مخاطبان شما دیگر هرگز باز نمی‌شوند. ابتدا کلید و الگوریتم را ذخیره کنید.
 still_unlocking	هنوز در حال باز کردن قفل…
 unlocking	در حال باز کردن قفل…
-waiting_for_biometrics	در انتظار اثر انگشت یا چهره…
 locked_hint	برای نمایش گفتگوها گذرواژه خود را وارد کنید. اتصال شبکه برقرار می‌ماند.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	نام شما (اختیاری)
 save_display_name	ذخیره نام نمایشی
 nav_show_key	نمایش کلید خصوصی
 nav_change_password	تغییر گذرواژه
-enable_biometric_unlock	فعال کردن باز کردن با اثر انگشت
-disable_biometric_unlock	غیرفعال کردن باز کردن با اثر انگشت
+disable_biometric_unlock	خاموش کردن اثر انگشت
 secret_help	برای دیدن کلید محرمانه، گذرواژه برنامه لازم است. پشتیبان‌ها را همراه گذرواژه نگه دارید.
 nav_language	زبان — زبان نمایش این برنامه
 nav_log	گزارش برنامه — عیب‌یابی این نشست
@@ -169,8 +167,7 @@ status_busy	مشغول
 status_away	دور از دستگاه
 status_in_call	در حال تماس
 clear	پاک کردن
-biometric_unlock	باز کردن با اثر انگشت
-biometric_body	گذرواژه برنامه را وارد کنید، سپس با اثر انگشت یا چهره تأیید کنید. گذرواژه شما رمزگذاری‌شده در Android Keystore می‌ماند؛ همیشه می‌توانید با گذرواژه هم قفل را باز کنید.
+biometric_body	به‌جای نوشتن گذرواژه، GhalBol را با اثر انگشت یا چهره باز کنید. گذرواژه شما هم همیشه کار می‌کند.
 enable	فعال کردن
 changing_password	در حال تغییر گذرواژه…
 
@@ -188,7 +185,6 @@ notify_boot_body	گوشی شما دوباره راه‌اندازی شد و Ghal
 notify_update_title	GhalBol به‌روز شد — بازش کنید تا پیام‌ها را دریافت کنید
 notify_update_body	به‌روزرسانی GhalBol را بست. اینجا را بزنید تا باز شود و قفلش را باز کنید. تا این کار را نکنید، پیام‌ها و تماس‌های تازه به شما نمی‌رسند.
 biometric_prompt_title	باز کردن قفل GhalBol
-biometric_prompt_subtitle	با اثر انگشت یا چهره تأیید کنید
 biometric_use_password	استفاده از گذرواژه
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	فضای نام برنامه نامعتبر است.
 msg_too_many_unlock_attempts	تلاش‌های زیادی برای باز کردن قفل شده است. کمی بعد دوباره امتحان کنید.
 msg_wrong_password	گذرواژه نادرست است، یا داده‌های ذخیره‌شده آسیب دیده‌اند.
 msg_key_other_identity	این کلید خصوصی متعلق به هویت دیگری است.
-msg_biometric_not_available	باز کردن با اثر انگشت در دسترس نیست.
-msg_biometric_enabled	باز کردن با اثر انگشت فعال شد. می‌توانید از صفحه هویت قفل را باز کنید.
 msg_identity_deleted	هویت از این دستگاه حذف شد
 msg_not_a_copy	آن فایل حساب GhalBol نیست.
 msg_reveal_key_warning	هر کسی که این کلید را داشته باشد می‌تواند این هویت را در اختیار بگیرد.

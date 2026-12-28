@@ -84,13 +84,12 @@ hint_import_key	སྒེར་གྱི་ལྡེ་མིག་ཅིག་�
 import_existing_key	ཡོད་བཞིན་པའི་ལྡེ་མིག་ནང་འདྲེན
 password_hint	གསང་གྲངས
 private_key_hex	སྒེར་གྱི་ལྡེ་མིག (ཧེག་ས)
-unlock_with_biometrics	སྐྱེ་དངོས་ངོས་འཛིན་གྱིས་ཟྭ་འབྱེད
+unlock_with_biometrics	མཛུབ་རིས་ཀྱིས་ཁ་འབྱེད
 forgot_password	གསང་གྲངས་བརྗེད་སོང་ངམ།
 delete_identity	སྒྲིག་ཆས་འདིའི་ངོ་རྟགས་སུབ
 delete_identity_warning	འདིས་ཁྱེད་ཀྱི་ངོ་རྟགས་སྒྲིག་ཆས་འདི་ནས་སུབ་ཀྱི་རེད། ཁྱེད་ཀྱི་སྒེར་གྱི་ལྡེ་མིག་དང་དེའི་རྩིས་ཐབས་མེད་ན། ཁྱེད་ཀྱི་འཕྲིན་དང་འབྲེལ་མི་ནམ་ཡང་ཁ་ཕྱེ་མི་ཐུབ། སྔོན་ལ་ལྡེ་མིག་དང་རྩིས་ཐབས་ཉར་རོགས།
 still_unlocking	ད་དུང་ཟྭ་འབྱེད་བཞིན་པ…
 unlocking	ཟྭ་འབྱེད་བཞིན་པ…
-waiting_for_biometrics	སྐྱེ་དངོས་ངོས་འཛིན་ལ་སྒུག་བཞིན་པ…
 locked_hint	གླེང་མོལ་སྟོན་པར་ཁྱེད་ཀྱི་གསང་གྲངས་འཇུག་རོགས། དྲ་རྒྱ་མཐུད་ནས་སྡོད།
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	ཁྱེད་ཀྱི་མིང (རང་མོས)
 save_display_name	མངོན་རྒྱུའི་མིང་ཉར
 nav_show_key	སྒེར་གྱི་ལྡེ་མིག་སྟོན
 nav_change_password	གསང་གྲངས་བརྗེ
-enable_biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད་ཁ་ཕྱེ
-disable_biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད་བཀག
+disable_biometric_unlock	མཛུབ་རིས་སྒོ་རྒྱག
 secret_help	གསང་བ་ལྟ་བར་མཉེན་ཆས་གསང་གྲངས་དགོས། རྗེས་གྲབས་ཁྱེད་ཀྱི་གསང་གྲངས་དང་མཉམ་དུ་ཉར་རོགས།
 nav_language	སྐད་ཡིག — མཉེན་ཆས་འདིའི་མངོན་རྒྱུའི་སྐད་ཡིག
 nav_log	མཉེན་ཆས་ཉིན་ཐོ — སྐབས་འདིའི་དཔྱད་ཞིབ
@@ -169,8 +167,7 @@ status_busy	བྲེལ་བ
 status_away	མེད
 status_in_call	ཁ་པར་ནང
 clear	གཙང་སེལ
-biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད
-biometric_body	ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་འཇུག་ནས་མཛུབ་རིས་སམ་གདོང་གིས་གཏན་འཁེལ་བྱེད་རོགས། ཁྱེད་ཀྱི་གསང་གྲངས་ Android Keystore ནང་གསང་སྣོན་ངང་ཉར། ནམ་ཡིན་ཡང་གསང་གྲངས་ཀྱིས་ཟྭ་འབྱེད་ཆོག
+biometric_body	གསང་གྲངས་མ་བྲིས་པར་མཛུབ་རིས་སམ་གདོང་གིས་ GhalBol ཁ་འབྱེད་རོགས། ཁྱེད་ཀྱི་གསང་གྲངས་ཀྱང་དུས་རྟག་ཏུ་བེད་སྤྱོད་ཆོག
 enable	ཁ་ཕྱེ
 changing_password	གསང་གྲངས་བརྗེ་བཞིན་པ…
 
@@ -188,7 +185,6 @@ notify_boot_body	ཁྱེད་ཀྱི་ཁ་པར་བསྐྱར་འ
 notify_update_title	GhalBol གསར་སྒྱུར་བྱས་ཟིན — འཕྲིན་ཡིག་མུ་མཐུད་ལེན་པར་དེ་ཁ་ཕྱེ་རོགས
 notify_update_body	གསར་སྒྱུར་གྱིས་ GhalBol ཁ་བརྒྱབ། དེ་ཁ་ཕྱེ་ནས་ཟྭ་འབྱེད་པར་འདིར་མནན་རོགས། དེ་མ་བྱས་བར་དུ་འཕྲིན་ཡིག་དང་ཁ་པར་གསར་པ་ཁྱེད་ལ་མི་འབྱོར།
 biometric_prompt_title	GhalBol ཟྭ་འབྱེད
-biometric_prompt_subtitle	སྐྱེ་དངོས་ངོས་འཛིན་གྱིས་གཏན་འཁེལ
 biometric_use_password	གསང་གྲངས་བེད་སྤྱོད
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	མཉེན་ཆས་ཀྱི་མིང་གི
 msg_too_many_unlock_attempts	ཟྭ་འབྱེད་ཚོད་ལྟ་མང་དྲགས་སོང་། ཅུང་ཙམ་རྗེས་སུ་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་རོགས།
 msg_wrong_password	གསང་གྲངས་ནོར་འདུག ཡང་ན་ཉར་བའི་གཞི་གྲངས་ལ་གནོད་སྐྱོན་ཕོག་འདུག
 msg_key_other_identity	སྒེར་གྱི་ལྡེ་མིག་འདི་ངོ་རྟགས་གཞན་ཞིག་གི་ཡིན།
-msg_biometric_not_available	སྐྱེ་དངོས་ཟྭ་འབྱེད་མེད།
-msg_biometric_enabled	སྐྱེ་དངོས་ཟྭ་འབྱེད་ཁ་ཕྱེ་ཟིན། ངོ་རྟགས་ངོས་ནས་ཟྭ་འབྱེད་ཆོག
 msg_identity_deleted	ངོ་རྟགས་སྒྲིག་ཆས་འདི་ནས་སུབ་ཟིན
 msg_not_a_copy	ཡིག་ཆ་དེ་ GhalBol གི་རྩིས་ཁྲ་མ་རེད།
 msg_reveal_key_warning	ལྡེ་མིག་འདི་ཡོད་པའི་མི་སུ་ཡིན་ཡང་ངོ་རྟགས་འདི་ཚོད་འཛིན་བྱེད་ཐུབ།

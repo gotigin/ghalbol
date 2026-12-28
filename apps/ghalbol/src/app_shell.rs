@@ -162,16 +162,7 @@ impl App {
         let show_algo = (setup && !show_advanced) || by_key;
         let show_secret = by_key || (setup && !self.create_new);
         let password_hint = i18n::tr(if chosen { "new_password" } else { "password_hint" });
-        // Somebody who was handed the phone with one chat open needs the password.
-        #[cfg(target_os = "android")]
-        let show_biometric = exists
-            && !by_key
-            && !deleting
-            && !forgot
-            && !host::names_only_one()
-            && host::biometric_unlock_available(&self.namespace);
-        #[cfg(not(target_os = "android"))]
-        let show_biometric = false;
+        let show_biometric = self.fingerprint_opens();
         let algo_line = if show_algo {
             i18n::trf("msg_algorithm_line", &[("name", &self.algorithm)])
         } else {
@@ -1032,18 +1023,6 @@ impl App {
         self.mark_algorithm(cx);
     }
 
-    pub(crate) fn submit_biometric_unlock(&mut self, cx: &mut Cx) {
-        if crate::bg_jobs::unlock_busy() {
-            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
-            return;
-        }
-        if !crate::bg_jobs::start_biometric_unlock(self.namespace.clone(), self.ui_locked) {
-            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
-            return;
-        }
-        self.show_identity_status(cx, &i18n::tr("waiting_for_biometrics"));
-    }
-
     pub(crate) fn submit_unlock(&mut self, cx: &mut Cx) {
         load_env_once();
         self.pull_password(cx);
@@ -1165,6 +1144,7 @@ impl App {
                 .unwrap_or_default();
             crate::bg_jobs::patch_relock_pk(&mut outcome, pk);
         }
+        self.keep_password_for_offer(&outcome);
         match outcome {
             // Back to the one open chat was pressed before the password was checked.
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
@@ -1206,6 +1186,7 @@ impl App {
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
                 self.show_identity_error(cx, &e);
             }
+            crate::bg_jobs::UnlockOutcome::NoFingerprint(no) => self.show_no_fingerprint(cx, no),
         }
     }
 
@@ -1390,6 +1371,8 @@ impl App {
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.end_live();
         self.ui_locked = true;
+        self.offer_password.clear();
+        self.ask_fingerprint = true;
         self.forget_messages(cx);
         self.use_key = false;
         self.forgot = false;
@@ -1486,6 +1469,7 @@ impl App {
         host::lock();
         self.forget_messages(cx);
         self.session = None;
+        self.offer_password.clear();
         self.ui_locked = false;
         self.set_only_chat(false);
         self.forget_voice_notes(cx);
@@ -1595,6 +1579,9 @@ impl App {
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
         self.show_copies_box(cx, page);
+        self.ui
+            .widget(cx, ids!(keep_password_button))
+            .set_visible(cx, page == crate::app_fingerprint::PAGE);
         self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_box)).set_visible(cx, show_invite);
@@ -1777,10 +1764,11 @@ impl App {
             "biometric" => self.show_sheet(
                 cx,
                 page,
-                &i18n::tr("biometric_unlock"),
+                &i18n::tr("unlock_with_biometrics"),
                 i18n::tr("biometric_body"),
                 &i18n::tr("enable"),
             ),
+            crate::app_fingerprint::PAGE => self.show_fingerprint_offer(cx),
             "about" => {
                 let status = host::availability_status();
                 let status_line = if status.is_empty() {

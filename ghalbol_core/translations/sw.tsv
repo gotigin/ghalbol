@@ -84,13 +84,12 @@ hint_import_key	Bandika ufunguo binafsi na uchague algoriti yake (secp256k1, ed2
 import_existing_key	Leta ufunguo uliopo
 password_hint	Nenosiri
 private_key_hex	Ufunguo binafsi (hex)
-unlock_with_biometrics	Fungua kwa bayometriki
+unlock_with_biometrics	Fungua kwa alama ya kidole
 forgot_password	Umesahau nenosiri?
 delete_identity	Futa utambulisho kwenye kifaa hiki
 delete_identity_warning	Hii inafuta utambulisho wako kwenye kifaa hiki. Bila ufunguo wako binafsi na algoriti yake, ujumbe na anwani zako haziwezi kufunguliwa tena kamwe. Hifadhi kwanza ufunguo na algoriti.
 still_unlocking	Bado inafungua…
 unlocking	Inafungua…
-waiting_for_biometrics	Inasubiri bayometriki…
 locked_hint	Weka nenosiri lako ili kuonyesha gumzo. Mtandao unabaki umeunganishwa.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Jina lako (hiari)
 save_display_name	Hifadhi jina la kuonyesha
 nav_show_key	Onyesha ufunguo binafsi
 nav_change_password	Badilisha nenosiri
-enable_biometric_unlock	Washa kufungua kwa bayometriki
-disable_biometric_unlock	Zima kufungua kwa bayometriki
+disable_biometric_unlock	Zima alama ya kidole
 secret_help	Nenosiri la programu linahitajika ili kuona siri. Weka nakala rudufu pamoja na nenosiri lako.
 nav_language	Lugha — lugha ya kuonyesha ya programu hii
 nav_log	Kumbukumbu za programu — uchunguzi wa kipindi
@@ -169,8 +167,7 @@ status_busy	Nina shughuli
 status_away	Sipo
 status_in_call	Nipo kwenye simu
 clear	Futa
-biometric_unlock	Kufungua kwa bayometriki
-biometric_body	Weka nenosiri la programu, kisha thibitisha kwa alama ya kidole au uso. Nenosiri lako linabaki limesimbwa kwenye Android Keystore; bado unaweza kufungua kwa nenosiri lako wakati wowote.
+biometric_body	Fungua GhalBol kwa alama ya kidole au uso wako badala ya kuandika nenosiri. Nenosiri lako pia hufanya kazi kila wakati.
 enable	Washa
 changing_password	Inabadilisha nenosiri…
 
@@ -188,7 +185,6 @@ notify_boot_body	Simu yako iliwashwa upya, kwa hivyo GhalBol ilisimama. Gusa hap
 notify_update_title	GhalBol imesasishwa — ifungue ili uendelee kupokea ujumbe
 notify_update_body	Sasisho lilifunga GhalBol. Gusa hapa ili kuifungua. Hadi ufanye hivyo, ujumbe na simu mpya hazitakufikia.
 biometric_prompt_title	Fungua GhalBol
-biometric_prompt_subtitle	Thibitisha kwa bayometriki
 biometric_use_password	Tumia nenosiri
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Nafasi ya majina ya programu si sahihi.
 msg_too_many_unlock_attempts	Majaribio mengi mno ya kufungua. Jaribu tena baada ya muda mfupi.
 msg_wrong_password	Nenosiri si sahihi, au data iliyohifadhiwa imeharibika.
 msg_key_other_identity	Ufunguo huu binafsi ni wa utambulisho mwingine.
-msg_biometric_not_available	Kufungua kwa bayometriki hakupatikani.
-msg_biometric_enabled	Kufungua kwa bayometriki kumewashwa. Unaweza kufungua kutoka skrini ya utambulisho.
 msg_identity_deleted	Utambulisho umefutwa kwenye kifaa hiki
 msg_not_a_copy	Faili hiyo si akaunti ya GhalBol.
 msg_reveal_key_warning	Yeyote mwenye ufunguo huu anaweza kudhibiti utambulisho huu.

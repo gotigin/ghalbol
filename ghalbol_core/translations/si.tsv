@@ -84,13 +84,12 @@ hint_import_key	පෞද්ගලික යතුරක් අලවා එහ�
 import_existing_key	පවතින යතුරක් ආයාත කරන්න
 password_hint	මුරපදය
 private_key_hex	පෞද්ගලික යතුර (හෙක්ස්)
-unlock_with_biometrics	ජෛවමිතික ලෙස අගුළු හරින්න
+unlock_with_biometrics	ඇඟිලි සලකුණෙන් අරින්න
 forgot_password	මුරපදය අමතකද?
 delete_identity	මෙම උපාංගයේ අනන්‍යතාව මකන්න
 delete_identity_warning	මෙය ඔබේ අනන්‍යතාව මෙම උපාංගයෙන් මකා දමයි. ඔබේ පෞද්ගලික යතුර සහ එහි ඇල්ගොරිතමය නොමැතිව ඔබේ පණිවිඩ සහ සම්බන්ධතා නැවත කිසිදා විවෘත කළ නොහැක. පළමුව යතුර සහ ඇල්ගොරිතමය සුරකින්න.
 still_unlocking	තවමත් අගුළු හරිමින්…
 unlocking	අගුළු හරිමින්…
-waiting_for_biometrics	ජෛවමිතික තහවුරුව සඳහා රැඳී සිටිමින්…
 locked_hint	කතාබහ පෙන්වීමට ඔබේ මුරපදය ඇතුළත් කරන්න. ජාලය සම්බන්ධව පවතී.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	ඔබේ නම (අත්‍යවශ්‍ය නැත)
 save_display_name	පෙන්වන නම සුරකින්න
 nav_show_key	පෞද්ගලික යතුර පෙන්වන්න
 nav_change_password	මුරපදය වෙනස් කරන්න
-enable_biometric_unlock	ජෛවමිතික අගුළු හැරීම සක්‍රිය කරන්න
-disable_biometric_unlock	ජෛවමිතික අගුළු හැරීම අක්‍රිය කරන්න
+disable_biometric_unlock	ඇඟිලි සලකුණ අක්‍රිය කරන්න
 secret_help	රහස බැලීමට යෙදුම් මුරපදය අවශ්‍යයි. උපස්ථ ඔබේ මුරපදය සමඟ තබා ගන්න.
 nav_language	භාෂාව — මෙම යෙදුමේ පෙන්වන භාෂාව
 nav_log	යෙදුම් ලොගය — සැසි දෝෂ නිර්ණය
@@ -169,8 +167,7 @@ status_busy	කාර්යබහුලයි
 status_away	ළඟ නැත
 status_in_call	ඇමතුමක
 clear	හිස් කරන්න
-biometric_unlock	ජෛවමිතික අගුළු හැරීම
-biometric_body	ඔබේ යෙදුම් මුරපදය ඇතුළත් කර, ඇඟිලි සලකුණ හෝ මුහුණ මගින් තහවුරු කරන්න. ඔබේ මුරපදය Android Keystore තුළ සංකේතනය වී පවතී; ඕනෑම වේලාවක මුරපදයෙන්ද අගුළු හැරිය හැක.
+biometric_body	මුරපදය ටයිප් කරනු වෙනුවට ඔබේ ඇඟිලි සලකුණෙන් හෝ මුහුණෙන් GhalBol අරින්න. ඔබේ මුරපදයත් සැමවිටම ක්‍රියා කරයි.
 enable	සක්‍රිය කරන්න
 changing_password	මුරපදය වෙනස් කරමින්…
 
@@ -188,7 +185,6 @@ notify_boot_body	ඔබේ දුරකථනය නැවත ආරම්භ �
 notify_update_title	GhalBol යාවත්කාලීන විය — පණිවිඩ දිගටම ලැබීමට එය විවෘත කරන්න
 notify_update_body	යාවත්කාලීනය GhalBol වසා දැමීය. එය විවෘත කර අගුළු හැරීමට මෙහි තට්ටු කරන්න. ඔබ එසේ කරන තුරු නව පණිවිඩ සහ ඇමතුම් ඔබට නොලැබේ.
 biometric_prompt_title	GhalBol අගුළු හරින්න
-biometric_prompt_subtitle	ජෛවමිතික ලෙස තහවුරු කරන්න
 biometric_use_password	මුරපදය භාවිත කරන්න
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	යෙදුම් නාම අවකාශය වල
 msg_too_many_unlock_attempts	අගුළු හැරීමේ උත්සාහ වැඩියි. මොහොතකින් නැවත උත්සාහ කරන්න.
 msg_wrong_password	මුරපදය වැරදියි, නැතහොත් සුරැකූ දත්ත හානි වී ඇත.
 msg_key_other_identity	මෙම පෞද්ගලික යතුර වෙනත් අනන්‍යතාවකට අයත් වේ.
-msg_biometric_not_available	ජෛවමිතික අගුළු හැරීම ලබාගත නොහැක.
-msg_biometric_enabled	ජෛවමිතික අගුළු හැරීම සක්‍රියයි. අනන්‍යතා තිරයෙන් අගුළු හැරිය හැක.
 msg_identity_deleted	අනන්‍යතාව මෙම උපාංගයෙන් මකා දමන ලදී
 msg_not_a_copy	එම ගොනුව GhalBol ගිණුමක් නොවේ.
 msg_reveal_key_warning	මෙම යතුර ඇති ඕනෑම අයෙකුට මෙම අනන්‍යතාව පාලනය කළ හැක.

@@ -78,13 +78,12 @@ hint_import_key	Tempel kunci pribadi dan pilih algoritmanya (secp256k1, ed25519,
 import_existing_key	Impor kunci yang sudah ada
 password_hint	Kata sandi
 private_key_hex	Kunci pribadi (hex)
-unlock_with_biometrics	Buka dengan biometrik
+unlock_with_biometrics	Buka dengan sidik jari
 forgot_password	Lupa kata sandi?
 delete_identity	Hapus identitas di perangkat ini
 delete_identity_warning	Ini menghapus identitas Anda dari perangkat ini. Tanpa kunci pribadi dan algoritmanya, pesan dan kontak Anda tidak akan pernah bisa dibuka lagi. Simpan dulu kunci dan algoritmanya.
 still_unlocking	Masih membuka kunci…
 unlocking	Membuka kunci…
-waiting_for_biometrics	Menunggu biometrik…
 locked_hint	Masukkan kata sandi untuk menampilkan obrolan. Jaringan tetap terhubung.
 no_chats_yet	Belum ada obrolan
 no_chats_body	Pindai QR atau tempel undangan untuk memulai obrolan 1:1.
@@ -139,8 +138,7 @@ your_name_optional	Nama Anda (opsional)
 save_display_name	Simpan nama tampilan
 nav_show_key	Tampilkan kunci pribadi
 nav_change_password	Ubah kata sandi
-enable_biometric_unlock	Aktifkan buka kunci biometrik
-disable_biometric_unlock	Nonaktifkan buka kunci biometrik
+disable_biometric_unlock	Matikan sidik jari
 secret_help	Kata sandi aplikasi diperlukan untuk melihat rahasia ini. Simpan cadangan bersama kata sandi Anda.
 nav_language	Bahasa — bahasa tampilan aplikasi ini
 nav_log	Log aplikasi — diagnostik sesi
@@ -157,8 +155,7 @@ status_busy	Sibuk
 status_away	Tidak di tempat
 status_in_call	Sedang menelepon
 clear	Hapus
-biometric_unlock	Buka kunci biometrik
-biometric_body	Masukkan kata sandi aplikasi, lalu konfirmasi dengan sidik jari atau wajah. Kata sandi Anda tetap terenkripsi di Android Keystore; Anda tetap bisa membuka kunci dengan kata sandi kapan saja.
+biometric_body	Buka GhalBol dengan sidik jari atau wajah, tanpa mengetik kata sandi. Kata sandi Anda juga selalu berfungsi.
 enable	Aktifkan
 changing_password	Mengubah kata sandi…
 notify_new_message	Pesan baru
@@ -174,7 +171,6 @@ notify_boot_body	Ponsel Anda dimulai ulang, jadi GhalBol berhenti. Ketuk di sini
 notify_update_title	GhalBol diperbarui — buka agar tetap menerima pesan
 notify_update_body	Pembaruan menutup GhalBol. Ketuk di sini untuk membuka dan membuka kuncinya. Sampai Anda melakukannya, pesan dan panggilan baru tidak akan sampai ke Anda.
 biometric_prompt_title	Buka kunci GhalBol
-biometric_prompt_subtitle	Konfirmasi dengan biometrik
 biometric_use_password	Pakai kata sandi
 err_camera	Kamera tidak dapat digunakan.
 msg_camera_in_call	Kamera sedang digunakan oleh panggilan.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Namespace aplikasi tidak valid.
 msg_too_many_unlock_attempts	Terlalu banyak percobaan membuka kunci. Coba lagi sebentar lagi.
 msg_wrong_password	Kata sandi salah, atau data yang tersimpan rusak.
 msg_key_other_identity	Kunci pribadi ini milik identitas lain.
-msg_biometric_not_available	Buka kunci biometrik tidak tersedia.
-msg_biometric_enabled	Buka kunci biometrik diaktifkan. Anda dapat membuka kunci dari layar identitas.
 msg_identity_deleted	Identitas dihapus dari perangkat ini
 msg_not_a_copy	File itu bukan akun GhalBol.
 msg_reveal_key_warning	Siapa pun yang memiliki kunci ini dapat mengendalikan identitas ini.

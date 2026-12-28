@@ -78,13 +78,12 @@ hint_import_key	نجی کلید پیسٹ کریں اور اس کا الگورت�
 import_existing_key	موجودہ کلید درآمد کریں
 password_hint	پاس ورڈ
 private_key_hex	نجی کلید (ہیکس)
-unlock_with_biometrics	بایومیٹرکس سے ان لاک کریں
+unlock_with_biometrics	فنگر پرنٹ سے کھولیں
 forgot_password	پاس ورڈ بھول گئے؟
 delete_identity	اس ڈیوائس سے شناخت حذف کریں
 delete_identity_warning	اس سے آپ کی شناخت اس ڈیوائس سے حذف ہو جائے گی۔ نجی کلید اور اس کے الگورتھم کے بغیر آپ کے پیغامات اور رابطے پھر کبھی نہیں کھل سکیں گے۔ پہلے کلید اور الگورتھم محفوظ کر لیں۔
 still_unlocking	ابھی ان لاک ہو رہا ہے…
 unlocking	ان لاک ہو رہا ہے…
-waiting_for_biometrics	بایومیٹرکس کا انتظار…
 locked_hint	چیٹس دیکھنے کے لیے اپنا پاس ورڈ لکھیں۔ نیٹ ورک جڑا رہتا ہے۔
 no_chats_yet	ابھی کوئی چیٹ نہیں
 no_chats_body	1:1 چیٹ شروع کرنے کے لیے QR اسکین کریں یا دعوت نامہ پیسٹ کریں۔
@@ -139,8 +138,7 @@ your_name_optional	آپ کا نام (اختیاری)
 save_display_name	ڈسپلے نام محفوظ کریں
 nav_show_key	نجی کلید دکھائیں
 nav_change_password	پاس ورڈ بدلیں
-enable_biometric_unlock	بایومیٹرک ان لاک آن کریں
-disable_biometric_unlock	بایومیٹرک ان لاک بند کریں
+disable_biometric_unlock	فنگر پرنٹ بند کریں
 secret_help	خفیہ کلید دیکھنے کے لیے ایپ پاس ورڈ ضروری ہے۔ بیک اپ اپنے پاس ورڈ کے ساتھ رکھیں۔
 nav_language	زبان — اس ایپ کی ڈسپلے زبان
 nav_log	ایپ لاگ — سیشن کی جانچ کی معلومات
@@ -157,8 +155,7 @@ status_busy	مصروف
 status_away	غیر حاضر
 status_in_call	کال پر
 clear	صاف کریں
-biometric_unlock	بایومیٹرک ان لاک
-biometric_body	اپنا ایپ پاس ورڈ لکھیں، پھر فنگر پرنٹ یا چہرے سے تصدیق کریں۔ آپ کا پاس ورڈ Android Keystore میں انکرپٹڈ رہتا ہے؛ آپ کسی بھی وقت پاس ورڈ سے بھی ان لاک کر سکتے ہیں۔
+biometric_body	پاس ورڈ لکھنے کے بجائے اپنے فنگر پرنٹ یا چہرے سے GhalBol کھولیں۔ آپ کا پاس ورڈ بھی ہمیشہ کام کرے گا۔
 enable	آن کریں
 changing_password	پاس ورڈ بدلا جا رہا ہے…
 notify_new_message	نیا پیغام
@@ -174,7 +171,6 @@ notify_boot_body	آپ کا فون دوبارہ شروع ہوا، اس لیے Gha
 notify_update_title	GhalBol اپ ڈیٹ ہو گیا — پیغامات ملتے رہنے کے لیے اسے کھولیں
 notify_update_body	اپ ڈیٹ نے GhalBol بند کر دیا۔ اسے کھول کر ان لاک کرنے کے لیے یہاں ٹیپ کریں۔ جب تک آپ ایسا نہیں کرتے، نئے پیغامات اور کالیں آپ تک نہیں پہنچیں گی۔
 biometric_prompt_title	GhalBol ان لاک کریں
-biometric_prompt_subtitle	بایومیٹرکس سے تصدیق کریں
 biometric_use_password	پاس ورڈ استعمال کریں
 err_camera	کیمرا استعمال نہیں ہو سکا۔
 msg_camera_in_call	کیمرہ اس وقت کال میں استعمال ہو رہا ہے۔
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ایپ نیم اسپیس درست نہیں۔
 msg_too_many_unlock_attempts	ان لاک کی بہت زیادہ کوششیں ہو گئیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔
 msg_wrong_password	پاس ورڈ غلط ہے، یا محفوظ ڈیٹا خراب ہو گیا ہے۔
 msg_key_other_identity	یہ نجی کلید کسی اور شناخت کی ہے۔
-msg_biometric_not_available	بایومیٹرک ان لاک دستیاب نہیں ہے۔
-msg_biometric_enabled	بایومیٹرک ان لاک آن ہو گیا۔ آپ شناخت کی اسکرین سے ان لاک کر سکتے ہیں۔
 msg_identity_deleted	اس ڈیوائس سے شناخت حذف کر دی گئی
 msg_not_a_copy	وہ فائل GhalBol کا اکاؤنٹ نہیں ہے۔
 msg_reveal_key_warning	جس کے پاس یہ کلید ہو، وہ اس شناخت کو استعمال کر سکتا ہے۔

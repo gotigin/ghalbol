@@ -84,13 +84,12 @@ hint_import_key	วาง​คีย์​ส่วนตัว​แล้ว�
 import_existing_key	นำ​เข้า​คีย์​ที่​มี​อยู่
 password_hint	รหัสผ่าน
 private_key_hex	คีย์​ส่วนตัว (ฐานสิบหก)
-unlock_with_biometrics	ปลด​ล็อก​ด้วย​ไบโอเมตริก
+unlock_with_biometrics	ปลด​ล็อก​ด้วย​ลายนิ้วมือ
 forgot_password	ลืม​รหัสผ่าน?
 delete_identity	ลบ​ตัวตน​บน​อุปกรณ์​นี้
 delete_identity_warning	การดำเนินการ​นี้​จะ​ลบ​ตัวตน​ของ​คุณ​ออก​จาก​อุปกรณ์​นี้ หาก​ไม่​มี​คีย์​ส่วนตัว​และ​อัลกอริทึม​ของ​คีย์ จะ​เปิด​ข้อความ​และ​รายชื่อ​ติดต่อ​ของ​คุณ​ไม่​ได้​อีก​เลย โปรด​บันทึก​คีย์​และ​อัลกอริทึม​ก่อน
 still_unlocking	ยัง​ปลด​ล็อก​อยู่…
 unlocking	กำลัง​ปลด​ล็อก…
-waiting_for_biometrics	กำลัง​รอ​ไบโอเมตริก…
 locked_hint	ใส่​รหัสผ่าน​เพื่อ​แสดง​แชท เครือข่าย​ยัง​เชื่อมต่อ​อยู่
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	ชื่อ​ของ​คุณ (ไม่​บัง�
 save_display_name	บันทึก​ชื่อ​ที่​แสดง
 nav_show_key	แสดง​คีย์​ส่วนตัว
 nav_change_password	เปลี่ยน​รหัสผ่าน
-enable_biometric_unlock	เปิด​ใช้​การ​ปลด​ล็อก​ด้วย​ไบโอเมตริก
-disable_biometric_unlock	ปิด​การ​ปลด​ล็อก​ด้วย​ไบโอเมตริก
+disable_biometric_unlock	ปิด​ลายนิ้วมือ
 secret_help	ต้อง​ใช้​รหัสผ่าน​แอป​เพื่อ​ดู​คีย์​ลับ เก็บ​ข้อมูลสำรอง​ไว้​คู่​กับ​รหัสผ่าน
 nav_language	ภาษา — ภาษา​ที่​แสดง​ใน​แอป​นี้
 nav_log	บันทึก​แอป — ข้อมูล​วินิจฉัย​ของ​เซสชัน
@@ -169,8 +167,7 @@ status_busy	ไม่​ว่าง
 status_away	ไม่​อยู่
 status_in_call	กำลัง​โทร
 clear	ล้าง
-biometric_unlock	ปลด​ล็อก​ด้วย​ไบโอเมตริก
-biometric_body	ใส่​รหัสผ่าน​แอป แล้ว​ยืนยัน​ด้วย​ลายนิ้วมือ​หรือ​ใบหน้า รหัสผ่าน​ของ​คุณ​ถูก​เข้ารหัส​ไว้​ใน Android Keystore คุณ​ยัง​ปลด​ล็อก​ด้วย​รหัสผ่าน​ได้​ทุก​เมื่อ
+biometric_body	เปิด GhalBol ด้วย​ลายนิ้วมือ​หรือ​ใบหน้า​แทน​การ​พิมพ์​รหัสผ่าน รหัสผ่าน​ของ​คุณ​ก็​ใช้​ได้​เสมอ
 enable	เปิด​ใช้
 changing_password	กำลัง​เปลี่ยน​รหัสผ่าน…
 
@@ -188,7 +185,6 @@ notify_boot_body	โทรศัพท์​รีสตาร์ต GhalBol จ
 notify_update_title	GhalBol อัปเดต​แล้ว — เปิด​แอป​เพื่อ​รับ​ข้อความ​ต่อ
 notify_update_body	การ​อัปเดต​ปิด GhalBol แตะ​ที่​นี่​เพื่อ​เปิด​และ​ปลด​ล็อก ระหว่าง​นี้​ข้อความ​และ​สาย​ใหม่​จะ​ไม่​ถึง​คุณ
 biometric_prompt_title	ปลด​ล็อก GhalBol
-biometric_prompt_subtitle	ยืนยัน​ด้วย​ไบโอเมตริก
 biometric_use_password	ใช้​รหัสผ่าน
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	เนมสเปซ​ของ​แอป​ไม
 msg_too_many_unlock_attempts	ลอง​ปลด​ล็อก​หลาย​ครั้ง​เกินไป โปรด​ลอง​ใหม่​ใน​อีก​สัก​ครู่
 msg_wrong_password	รหัสผ่าน​ไม่​ถูก​ต้อง หรือ​ข้อมูล​ที่​บันทึก​ไว้​เสีย​หาย
 msg_key_other_identity	คีย์​ส่วนตัว​นี้​เป็น​ของ​ตัวตน​อื่น
-msg_biometric_not_available	ไม่​สามารถ​ปลด​ล็อก​ด้วย​ไบโอเมตริก​ได้
-msg_biometric_enabled	เปิด​ใช้​การ​ปลด​ล็อก​ด้วย​ไบโอเมตริก​แล้ว คุณ​ปลด​ล็อก​ได้​จาก​หน้า​ตัวตน
 msg_identity_deleted	ลบ​ตัวตน​ออก​จาก​อุปกรณ์​นี้​แล้ว
 msg_not_a_copy	ไฟล์​นั้น​ไม่ใช่​บัญชี GhalBol
 msg_reveal_key_warning	ใครก็ตาม​ที่​มี​คีย์​นี้​จะ​ควบคุม​ตัวตน​นี้​ได้

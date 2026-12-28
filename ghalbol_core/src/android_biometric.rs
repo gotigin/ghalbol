@@ -5,6 +5,39 @@
 
 use zeroize::Zeroizing;
 
+/// Why the phone gave no fingerprint or face.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum NoFingerprint {
+    /// The person closed the phone's question, or a call did.
+    Closed,
+    /// It does not open the app any more, because the fingerprints of the phone changed. Only the
+    /// password does; after that the app offers the fingerprint again.
+    NeedsPassword,
+    /// What the phone says, in the phone's language ("Too many attempts. Try again later.").
+    Phone(String),
+    /// An error of ours.
+    Error(String),
+}
+
+impl From<String> for NoFingerprint {
+    fn from(error: String) -> Self {
+        Self::Error(error)
+    }
+}
+
+/// `GhalbolBiometricHelper.lastProblem`.
+#[cfg(any(target_os = "android", test))]
+fn no_fingerprint(problem: &str) -> NoFingerprint {
+    match problem.trim() {
+        "" => NoFingerprint::Closed,
+        "key gone" => NoFingerprint::NeedsPassword,
+        error if error == "ask again" || error.starts_with("error: ") => {
+            NoFingerprint::Error(format!("biometric {error}"))
+        }
+        said => NoFingerprint::Phone(said.to_string()),
+    }
+}
+
 #[cfg(target_os = "android")]
 use serde::{Deserialize, Serialize};
 
@@ -12,6 +45,10 @@ use serde::{Deserialize, Serialize};
 const VAULT_FILE: &str = "biometric_unlock.v1";
 #[cfg(target_os = "android")]
 const WRAP_VERSION: u32 = 1;
+/// There once the app has offered the fingerprint. It belongs to this device, so it is not among
+/// the settings that go into a copy of the account.
+#[cfg(target_os = "android")]
+const OFFERED_FILE: &str = "biometric_offered.v1";
 
 #[cfg(target_os = "android")]
 #[derive(Serialize, Deserialize)]
@@ -26,7 +63,7 @@ struct VaultV1 {
 mod imp {
     use super::*;
     use crate::incoming_call_android::app_class;
-    use jni::objects::{JByteArray, JObject, JValue};
+    use jni::objects::{JByteArray, JObject, JString, JValue};
     use jni::{JavaVM, jni_sig, jni_str};
 
     fn with_activity<F, T>(f: F) -> Result<T, String>
@@ -131,10 +168,70 @@ mod imp {
         })
     }
 
-    /// Cancelled, not recognised, or a finger was added since: the words say what to do now.
-    fn not_confirmed(detail: &str, words: &str) -> String {
+    /// Why the last question to the phone gave nothing.
+    fn last_problem(detail: &str) -> NoFingerprint {
         crate::flow_log::warn("biometric", detail);
-        words.into()
+        let said = with_activity(|env, activity| {
+            env.exception_clear();
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
+            let said = env
+                .call_static_method(
+                    &helper,
+                    jni_str!("lastProblem"),
+                    jni_sig!("()Ljava/lang/String;"),
+                    &[],
+                )?
+                .l()?;
+            let said = JString::cast_local(env, said)?;
+            said.try_to_string(env)
+        });
+        no_fingerprint(&said.unwrap_or_default())
+    }
+
+    /// Close the phone's question, if it is open.
+    pub fn stop_asking() {
+        let _ = with_activity(|env, activity| {
+            let helper = app_class(env, activity, "GhalbolBiometricHelper")?;
+            env.call_static_method(&helper, jni_str!("stopAsking"), jni_sig!("()V"), &[])?;
+            Ok(())
+        });
+    }
+
+    fn offered_path() -> Result<std::path::PathBuf, String> {
+        Ok(vault_path()?.with_file_name(OFFERED_FILE))
+    }
+
+    /// Worth offering: the phone has a fingerprint set up, it does not open the app yet, and the
+    /// app has not offered it before.
+    pub fn to_offer(namespace: &str) -> bool {
+        let (Ok(vault), Ok(offered)) = (vault_path(), offered_path()) else {
+            return false;
+        };
+        // Its key went with the phone's screen lock: like never switched on.
+        if vault.exists() && !keystore_key_present(namespace).unwrap_or(true) {
+            switched_off_by_itself(namespace);
+        }
+        !vault.exists() && !offered.exists() && biometric_hardware_available().unwrap_or(false)
+    }
+
+    pub fn note_offered() {
+        if let Err(e) = offered_path().and_then(|p| std::fs::write(p, b"").map_err(|e| e.to_string())) {
+            crate::flow_log::warn("biometric", format!("not noted as offered: {e}"));
+        }
+    }
+
+    /// The person had chosen the fingerprint and did not switch it off: it is offered again.
+    pub fn switched_off_by_itself(namespace: &str) {
+        if vault_path().is_ok_and(|vault| vault.exists()) {
+            forget_offered();
+        }
+        disable_biometric(namespace);
+    }
+
+    pub fn forget_offered() {
+        if let Ok(path) = offered_path() {
+            let _ = std::fs::remove_file(path);
+        }
     }
 
     fn wrap_password(namespace: &str, password: &[u8]) -> Result<(Vec<u8>, Vec<u8>), String> {
@@ -256,9 +353,9 @@ mod imp {
         biometric_hardware_available().unwrap_or(false)
     }
 
-    pub fn enable_biometric_after_unlock(namespace: &str, password: &str) -> Result<(), String> {
+    pub fn enable_biometric_after_unlock(namespace: &str, password: &str) -> Result<(), NoFingerprint> {
         let pwd = Zeroizing::new(password.as_bytes().to_vec());
-        let (iv, ct) = wrap_password(namespace, &pwd).map_err(|e| not_confirmed(&e, "Confirm with biometrics"))?;
+        let (iv, ct) = wrap_password(namespace, &pwd).map_err(|e| last_problem(&e))?;
         write_vault(namespace, &iv, &ct)?;
         Ok(())
     }
@@ -268,7 +365,7 @@ mod imp {
         let _ = delete_keystore_key(namespace);
     }
 
-    pub fn biometric_unlock_password(namespace: &str) -> Result<Zeroizing<String>, String> {
+    pub fn biometric_unlock_password(namespace: &str) -> Result<Zeroizing<String>, NoFingerprint> {
         let vault = read_vault(namespace)?;
         let iv = base64::Engine::decode(
             &base64::engine::general_purpose::STANDARD,
@@ -281,7 +378,12 @@ mod imp {
         )
         .map_err(|e| format!("vault ct: {e}"))?;
         let pwd_bytes = unwrap_password(namespace, &iv, &ct)
-            .map_err(|e| not_confirmed(&e, "App password is required."))?;
+            .map_err(|e| last_problem(&e))
+            .inspect_err(|no| {
+                if *no == NoFingerprint::NeedsPassword {
+                    switched_off_by_itself(namespace);
+                }
+            })?;
         let password = String::from_utf8(pwd_bytes).map_err(|_| "bad password utf8".to_string())?;
         Ok(Zeroizing::new(password))
     }
@@ -290,7 +392,8 @@ mod imp {
 #[cfg(target_os = "android")]
 pub use imp::{
     biometric_unlock_available, biometric_unlock_password, disable_biometric,
-    enable_biometric_after_unlock,
+    enable_biometric_after_unlock, forget_offered, note_offered, stop_asking,
+    switched_off_by_itself, to_offer,
 };
 
 #[cfg(not(target_os = "android"))]
@@ -309,16 +412,33 @@ pub fn biometric_unlock_available(_namespace: &str) -> bool {
 }
 
 #[cfg(not(target_os = "android"))]
-pub fn enable_biometric_after_unlock(_namespace: &str, _password: &str) -> Result<(), String> {
-    Err("not available".into())
+pub fn enable_biometric_after_unlock(_namespace: &str, _password: &str) -> Result<(), NoFingerprint> {
+    Err("not available".to_string().into())
 }
+
+#[cfg(not(target_os = "android"))]
+pub fn to_offer(_namespace: &str) -> bool {
+    false
+}
+
+#[cfg(not(target_os = "android"))]
+pub fn note_offered() {}
+
+#[cfg(not(target_os = "android"))]
+pub fn stop_asking() {}
+
+#[cfg(not(target_os = "android"))]
+fn forget_offered() {}
+
+#[cfg(not(target_os = "android"))]
+fn switched_off_by_itself(_namespace: &str) {}
 
 #[cfg(not(target_os = "android"))]
 pub fn disable_biometric(_namespace: &str) {}
 
 #[cfg(not(target_os = "android"))]
-pub fn biometric_unlock_password(_namespace: &str) -> Result<Zeroizing<String>, String> {
-    Err("not available".into())
+pub fn biometric_unlock_password(_namespace: &str) -> Result<Zeroizing<String>, NoFingerprint> {
+    Err("not available".to_string().into())
 }
 
 #[cfg(target_os = "android")]
@@ -326,8 +446,28 @@ pub(crate) use imp::{leave_secret_fields, touches_lost};
 
 pub(crate) fn on_identity_removed(namespace: &str) {
     disable_biometric(namespace);
+    // The next account is a new question.
+    forget_offered();
 }
 
+/// The fingerprint keeps the old password. Android asks for the finger to keep the new one too, so
+/// the app offers it again after the next unlock with the password.
 pub(crate) fn on_password_changed(namespace: &str) {
-    disable_biometric(namespace);
+    switched_off_by_itself(namespace);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_closed_question_is_not_an_error() {
+        assert_eq!(no_fingerprint(""), NoFingerprint::Closed);
+        assert_eq!(no_fingerprint("key gone"), NoFingerprint::NeedsPassword);
+        for ours in ["ask again", "error: java.security.ProviderException"] {
+            assert!(matches!(no_fingerprint(ours), NoFingerprint::Error(_)), "{ours}");
+        }
+        let said = "Zu viele Versuche. Später noch einmal versuchen.";
+        assert_eq!(no_fingerprint(said), NoFingerprint::Phone(said.into()));
+    }
 }

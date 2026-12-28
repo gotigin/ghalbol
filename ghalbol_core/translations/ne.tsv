@@ -84,13 +84,12 @@ hint_import_key	निजी साँचो टाँस्नुहोस् �
 import_existing_key	भइरहेको साँचो आयात गर्नुहोस्
 password_hint	पासवर्ड
 private_key_hex	निजी साँचो (हेक्स)
-unlock_with_biometrics	बायोमेट्रिकले खोल्नुहोस्
+unlock_with_biometrics	औंठाछापले खोल्नुहोस्
 forgot_password	पासवर्ड बिर्सनुभयो?
 delete_identity	यस उपकरणबाट पहिचान मेटाउनुहोस्
 delete_identity_warning	यसले यो उपकरणबाट तपाईंको पहिचान मेटाउँछ। निजी साँचो र त्यसको एल्गोरिदमविना तपाईंका सन्देश र सम्पर्क फेरि कहिल्यै खोल्न सकिँदैन। पहिले साँचो र एल्गोरिदम सुरक्षित गर्नुहोस्।
 still_unlocking	अझै खुल्दैछ…
 unlocking	खुल्दैछ…
-waiting_for_biometrics	बायोमेट्रिक पर्खँदै…
 locked_hint	च्याट हेर्न आफ्नो पासवर्ड हाल्नुहोस्। नेटवर्क जोडिएकै रहन्छ।
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	तपाईंको नाम (ऐच्छिक)
 save_display_name	नाम सेभ गर्नुहोस्
 nav_show_key	निजी साँचो देखाउनुहोस्
 nav_change_password	पासवर्ड बदल्नुहोस्
-enable_biometric_unlock	बायोमेट्रिकले खोल्ने सुविधा चालु गर्नुहोस्
-disable_biometric_unlock	बायोमेट्रिकले खोल्ने सुविधा बन्द गर्नुहोस्
+disable_biometric_unlock	औंठाछाप बन्द गर्नुहोस्
 secret_help	गोप्य साँचो हेर्न एप पासवर्ड चाहिन्छ। ब्याकअप आफ्नो पासवर्डसँगै राख्नुहोस्।
 nav_language	भाषा — यो एपको देखाउने भाषा
 nav_log	एप लग — यस सत्रको जाँच विवरण
@@ -169,8 +167,7 @@ status_busy	व्यस्त
 status_away	टाढा
 status_in_call	कलमा
 clear	खाली गर्नुहोस्
-biometric_unlock	बायोमेट्रिकले खोल्ने
-biometric_body	आफ्नो एप पासवर्ड हाल्नुहोस्, अनि औंठाछाप वा अनुहारले पुष्टि गर्नुहोस्। तपाईंको पासवर्ड Android Keystore मा इन्क्रिप्ट भएर रहन्छ; तपाईं जुनसुकै बेला पासवर्डले खोल्न सक्नुहुन्छ।
+biometric_body	पासवर्ड लेख्नुको सट्टा आफ्नो औंठाछाप वा अनुहारले GhalBol खोल्नुहोस्। तपाईंको पासवर्ड पनि सधैं काम गर्छ।
 enable	चालु गर्नुहोस्
 changing_password	पासवर्ड बदल्दै…
 
@@ -188,7 +185,6 @@ notify_boot_body	तपाईंको फोन फेरि सुरु भ�
 notify_update_title	GhalBol अपडेट भयो — सन्देश पाइरहन यसलाई खोल्नुहोस्
 notify_update_body	अपडेटले GhalBol बन्द गर्‍यो। यसलाई खोलेर पासवर्ड हाल्न यहाँ ट्याप गर्नुहोस्। त्यतिन्जेल नयाँ सन्देश र कल तपाईंसम्म पुग्ने छैनन्।
 biometric_prompt_title	GhalBol खोल्नुहोस्
-biometric_prompt_subtitle	बायोमेट्रिकले पुष्टि गर्नुहोस्
 biometric_use_password	पासवर्ड प्रयोग गर्नुहोस्
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	एप नेमस्पेस मान्य छै
 msg_too_many_unlock_attempts	खोल्ने प्रयास धेरै भए। केही बेरपछि फेरि प्रयास गर्नुहोस्।
 msg_wrong_password	पासवर्ड गलत छ, वा सेभ गरिएको डेटा बिग्रिएको छ।
 msg_key_other_identity	यो निजी साँचो अर्कै पहिचानको हो।
-msg_biometric_not_available	बायोमेट्रिकले खोल्ने सुविधा उपलब्ध छैन।
-msg_biometric_enabled	बायोमेट्रिकले खोल्ने सुविधा चालु भयो। तपाईं पहिचान स्क्रिनबाट खोल्न सक्नुहुन्छ।
 msg_identity_deleted	पहिचान यस उपकरणबाट मेटाइयो
 msg_not_a_copy	त्यो फाइल GhalBol खाता होइन।
 msg_reveal_key_warning	यो साँचो भएको जोकोहीले यो पहिचान नियन्त्रण गर्न सक्छ।

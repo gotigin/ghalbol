@@ -12,7 +12,7 @@ The name means communication. The product is for two people who want to talk wit
 - See delivery and read receipts when the other device actually sends them. A voice note also gets a played receipt when the other person hears it through
 - Place a voice or video call. The call prefers a direct path and can use the coordination bridge when NAT requires it. The bridge does not decrypt media
 - Keep the transcript on this device. The other person’s device has its own copy
-- Unlock with the app password. On Android, optionally unlock with biometrics after the first password unlock
+- Unlock with the app password. On Android the app offers the fingerprint or face instead, once, and asks for it on the password screen
 - Reach GhalBol’s own coord and delivery servers. The app always tries those servers directly first. If the network looks like it is blocking GhalBol (and not merely offline), it can use Tor, including WebTunnel when that client is available
 
 GhalBol is free and runs on GhalBol-operated coordination and delivery. There is no paid plan, and none is planned ([why](PREMIUM_SERVICES.md)).

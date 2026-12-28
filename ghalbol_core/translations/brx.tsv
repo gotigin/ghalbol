@@ -84,13 +84,12 @@ hint_import_key	मोनसे प्राइभेट कि फजं आर
 import_existing_key	दङा कि लाबो
 password_hint	पासवार्ड
 private_key_hex	प्राइभेट कि (हेक्स)
-unlock_with_biometrics	बायअमेट्रिकजों खुलि हो
+unlock_with_biometrics	आसिनि दागजों खेव
 forgot_password	पासवार्ड बावगारबाय?
 delete_identity	बे डिभाइसनि सिनायथि बोखार
 delete_identity_warning	बेयो बे डिभाइसनिफ्राय नोंनि सिनायथिखौ बोखारगोन। नोंनि प्राइभेट कि आरो बेनि एलगरिदम गैयाब्ला नोंनि खौरां आरो कन्टेक्टफोरखौ माब्लाबाबो खुलिनो हानाय नङा। सिगां कि आरो एलगरिदमखौ थिना दोन।
 still_unlocking	दानो खुलि होगासिनो दं…
 unlocking	खुलि होगासिनो दं…
-waiting_for_biometrics	बायअमेट्रिकनि थाखाय नेथ' दं…
 locked_hint	चेटफोर नुनो नोंनि पासवार्ड लिर। नेटवार्कआ फोनांजाबनानै थागोन।
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	नोंनि मुं (नोंनि गोसो)
 save_display_name	दिन्थिनाय मुं थिना दोन
 nav_show_key	प्राइभेट कि दिन्थि
 nav_change_password	पासवार्ड सोलाय
-enable_biometric_unlock	बायअमेट्रिक खुलि होनाय अन खालाम
-disable_biometric_unlock	बायअमेट्रिक खुलि होनाय अफ खालाम
+disable_biometric_unlock	आसिनि दाग बन्द खालाम
 secret_help	गुप्त कि नुनो एप पासवार्ड नांगौ। ब्याकआपफोरखौ नोंनि पासवार्डजों लोगोसे दोन।
 nav_language	राव — बे एपनि दिन्थिनाय राव
 nav_log	एप लग — सेसननि जांखान्थि
@@ -169,8 +167,7 @@ status_busy	बिजि
 status_away	गोजानाव
 status_in_call	कलआव दं
 clear	बोखार
-biometric_unlock	बायअमेट्रिक खुलि होनाय
-biometric_body	नोंनि एप पासवार्ड लिर, उनाव आसिनि दाग एबा मोखांजों थार खालाम। नोंनि पासवार्डआ Android Keystore आव एनक्रिप्ट जानानै थायो; नों जेसिमबो नोंनि पासवार्डजों खुलि होनो हागोन।
+biometric_body	पासवार्ड लिरनायनि सोलायै आसिनि दाग एबा मोखांजों GhalBol खेव। नोंनि पासवार्डआ बियो जेब्लाबो खामानि मावगोन।
 enable	अन खालाम
 changing_password	पासवार्ड सोलायगासिनो दं…
 
@@ -188,7 +185,6 @@ notify_boot_body	नोंनि फोनआ फिन जागायनाय
 notify_update_title	GhalBol आपडेट जाबाय — खौरां मोनथानो बेखौ खेव
 notify_update_body	आपडेटआ GhalBol खौ बन्द खालामबाय। बेखौ खेवनो आरो खुलि होनो बेयाव सुदुं। नों खुलि होनायनि सिम गोदान खौरां आरो कलफोरा नोंनाव सौहाया।
 biometric_prompt_title	GhalBol खुलि हो
-biometric_prompt_subtitle	बायअमेट्रिकजों थार खालाम
 biometric_use_password	पासवार्ड बाहाय
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	एप नेमस्पेस थार नङा।
 msg_too_many_unlock_attempts	खुलि होनो जोबोद बांसिन नाजाबाय। खारसे उनाव फिन नाजा।
 msg_wrong_password	पासवार्ड भुल, एबा थिना दोननाय डाटा गाज्रि जाबाय।
 msg_key_other_identity	बे प्राइभेट कि गुबुन सिनायथिनि।
-msg_biometric_not_available	बायअमेट्रिक खुलि होनाया गैया।
-msg_biometric_enabled	बायअमेट्रिक खुलि होनाय अन जाबाय। नों सिनायथि स्क्रिननिफ्राय खुलि होनो हागोन।
 msg_identity_deleted	बे डिभाइसनिफ्राय सिनायथि बोखारबाय
 msg_not_a_copy	बै फाइला GhalBol एकाउन्ट नङा।
 msg_reveal_key_warning	बे कि जाय गिबियाव दं, बियो बे सिनायथिखौ सिमांनो हागोन।

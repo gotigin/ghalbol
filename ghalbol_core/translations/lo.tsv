@@ -84,13 +84,12 @@ hint_import_key	ວາງ​ກະແຈ​ສ່ວນຕົວ ແລ້ວ​
 import_existing_key	ນຳເຂົ້າ​ກະແຈ​ທີ່​ມີ​ຢູ່​ແລ້ວ
 password_hint	ລະຫັດຜ່ານ
 private_key_hex	ກະແຈ​ສ່ວນຕົວ (ເລກ​ຖານ​ສິບຫົກ)
-unlock_with_biometrics	ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
+unlock_with_biometrics	ເປີດ​ດ້ວຍ​ລາຍນິ້ວມື
 forgot_password	ລືມ​ລະຫັດຜ່ານ?
 delete_identity	ລຶບ​ຕົວຕົນ​ໃນ​ອຸປະກອນ​ນີ້
 delete_identity_warning	ນີ້​ຈະ​ລຶບ​ຕົວຕົນ​ຂອງ​ທ່ານ​ອອກ​ຈາກ​ອຸປະກອນ​ນີ້. ຖ້າ​ບໍ່​ມີ​ກະແຈ​ສ່ວນຕົວ ແລະ ອັລກໍຣິທຶມ​ຂອງ​ມັນ ຂໍ້ຄວາມ ແລະ ລາຍຊື່​ຕິດຕໍ່​ຂອງ​ທ່ານ​ຈະ​ເປີດ​ບໍ່​ໄດ້​ອີກ​ເລີຍ. ບັນທຶກ​ກະແຈ ແລະ ອັລກໍຣິທຶມ​ໄວ້​ກ່ອນ.
 still_unlocking	ຍັງ​ກຳລັງ​ປົດ​ລັອກ…
 unlocking	ກຳລັງ​ປົດ​ລັອກ…
-waiting_for_biometrics	ກຳລັງ​ລໍ​ຊີວະມິຕິ…
 locked_hint	ໃສ່​ລະຫັດຜ່ານ​ເພື່ອ​ສະແດງ​ແຊັດ ເຄືອຂ່າຍ​ຍັງ​ເຊື່ອມຕໍ່​ຢູ່
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	ຊື່​ຂອງ​ທ່ານ (ບໍ່​ບັງ�
 save_display_name	ບັນທຶກ​ຊື່​ທີ່​ສະແດງ
 nav_show_key	ສະແດງ​ກະແຈ​ສ່ວນຕົວ
 nav_change_password	ປ່ຽນ​ລະຫັດຜ່ານ
-enable_biometric_unlock	ເປີດ​ໃຊ້​ການ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
-disable_biometric_unlock	ປິດ​ການ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
+disable_biometric_unlock	ປິດ​ລາຍນິ້ວມື
 secret_help	ຕ້ອງ​ໃຊ້​ລະຫັດຜ່ານ​ແອັບ​ເພື່ອ​ເບິ່ງ​ກະແຈ​ລັບ ເກັບ​ຂໍ້ມູນ​ສຳຮອງ​ໄວ້​ຄູ່​ກັບ​ລະຫັດຜ່ານ
 nav_language	ພາສາ — ພາສາ​ທີ່​ສະແດງ​ໃນ​ແອັບ​ນີ້
 nav_log	ບັນທຶກ​ແອັບ — ຂໍ້ມູນ​ວິເຄາະ​ບັນຫາ​ຂອງ​ການ​ໃຊ້​ງານ
@@ -169,8 +167,7 @@ status_busy	ບໍ່​ຫວ່າງ
 status_away	ບໍ່​ຢູ່
 status_in_call	ກຳລັງ​ໂທ
 clear	ລ້າງ
-biometric_unlock	ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
-biometric_body	ໃສ່​ລະຫັດຜ່ານ​ແອັບ ແລ້ວ​ຢືນຢັນ​ດ້ວຍ​ລາຍນິ້ວມື​ຫຼື​ໃບໜ້າ ລະຫັດຜ່ານ​ຂອງ​ທ່ານ​ຖືກ​ເຂົ້າລະຫັດ​ໄວ້​ໃນ Android Keystore ທ່ານ​ຍັງ​ປົດ​ລັອກ​ດ້ວຍ​ລະຫັດຜ່ານ​ໄດ້​ທຸກ​ເວລາ
+biometric_body	ເປີດ GhalBol ດ້ວຍ​ລາຍນິ້ວມື​ຫຼື​ໃບໜ້າ​ຂອງ​ທ່ານ ແທນ​ການ​ພິມ​ລະຫັດຜ່ານ ລະຫັດຜ່ານ​ຂອງ​ທ່ານ​ກໍ​ໃຊ້​ໄດ້​ສະເໝີ
 enable	ເປີດ​ໃຊ້
 changing_password	ກຳລັງ​ປ່ຽນ​ລະຫັດຜ່ານ…
 
@@ -188,7 +185,6 @@ notify_boot_body	ໂທລະສັບ​ເປີດ​ຄືນ​ໃໝ່ Gh
 notify_update_title	GhalBol ອັບເດດ​ແລ້ວ — ເປີດ​ແອັບ​ເພື່ອ​ຮັບ​ຂໍ້ຄວາມ​ຕໍ່
 notify_update_body	ການ​ອັບເດດ​ໄດ້​ປິດ GhalBol ແຕະ​ບ່ອນ​ນີ້​ເພື່ອ​ເປີດ​ແລະ​ປົດ​ລັອກ ລະຫວ່າງ​ນີ້​ຂໍ້ຄວາມ​ແລະ​ສາຍ​ໃໝ່​ຈະ​ບໍ່​ເຖິງ​ທ່ານ
 biometric_prompt_title	ປົດ​ລັອກ GhalBol
-biometric_prompt_subtitle	ຢືນຢັນ​ດ້ວຍ​ຊີວະມິຕິ
 biometric_use_password	ໃຊ້​ລະຫັດຜ່ານ
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	ເນມສະເປສ​ຂອງ​ແອັບ​
 msg_too_many_unlock_attempts	ລອງ​ປົດ​ລັອກ​ຫຼາຍ​ເທື່ອ​ເກີນ​ໄປ ກະລຸນາ​ລອງ​ໃໝ່​ໃນ​ອີກ​ບໍ່​ດົນ
 msg_wrong_password	ລະຫັດຜ່ານ​ບໍ່​ຖືກຕ້ອງ ຫຼື​ຂໍ້ມູນ​ທີ່​ບັນທຶກ​ໄວ້​ເສຍຫາຍ
 msg_key_other_identity	ກະແຈ​ສ່ວນຕົວ​ນີ້​ເປັນ​ຂອງ​ຕົວຕົນ​ອື່ນ
-msg_biometric_not_available	ບໍ່​ສາມາດ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ​ໄດ້
-msg_biometric_enabled	ເປີດ​ໃຊ້​ການ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ​ແລ້ວ ທ່ານ​ປົດ​ລັອກ​ໄດ້​ຈາກ​ໜ້າ​ຕົວຕົນ
 msg_identity_deleted	ລຶບ​ຕົວຕົນ​ອອກ​ຈາກ​ອຸປະກອນ​ນີ້​ແລ້ວ
 msg_not_a_copy	ໄຟລ໌​ນັ້ນ​ບໍ່ແມ່ນ​ບັນຊີ GhalBol
 msg_reveal_key_warning	ໃຜ​ກໍ​ຕາມ​ທີ່​ມີ​ກະແຈ​ນີ້​ຈະ​ຄວບຄຸມ​ຕົວຕົນ​ນີ້​ໄດ້

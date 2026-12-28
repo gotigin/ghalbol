@@ -28,6 +28,7 @@ mod app_chat;
 mod app_chat_list;
 mod app_copies;
 mod app_contact;
+mod app_fingerprint;
 mod app_forward;
 mod app_help;
 mod app_invite;
@@ -292,6 +293,16 @@ pub struct App {
     /// "Start with a new account" was tapped although the Google backup gave a copy back.
     #[rust]
     start_new: bool,
+    /// The password that has just opened the app, until the fingerprint is offered in its place.
+    #[rust]
+    offer_password: String,
+    /// The page that offers it was shown.
+    #[rust]
+    offer_shown: bool,
+    /// The password screen has just appeared, or the app is back in front of it: ask the phone for
+    /// the fingerprint, once.
+    #[rust]
+    ask_fingerprint: bool,
     /// The first screen, as last drawn, asks for a new password, not for the one of a copy.
     #[rust]
     asks_new_password: bool,
@@ -647,6 +658,7 @@ impl App {
                 // A fresh start brings no `Resume`.
                 #[cfg(target_os = "android")]
                 self.look_at_background_again(cx);
+                self.ask_fingerprint = true;
             }
             Event::WindowGeomChange(change) => {
                 self.apply_shell_widths(cx, change.new_geom.inner_size.x);
@@ -762,7 +774,10 @@ impl App {
         }
         #[cfg(target_os = "android")]
         match event {
-            Event::Background => host::set_app_visible(false),
+            Event::Background => {
+                host::set_app_visible(false);
+                self.ask_fingerprint = false;
+            }
             Event::Foreground | Event::Resume => {
                 host::set_app_visible(true);
                 // A photo or file that came while the system's file picker was in front was counted
@@ -774,6 +789,8 @@ impl App {
                 self.look_at_background_again(cx);
                 self.look_at_permissions_again(cx);
                 self.open_new_link(cx);
+                // Not on `Resume` alone: the phone's own question may have been the pause before it.
+                self.ask_fingerprint |= matches!(event, Event::Foreground);
             }
             _ => {}
         }

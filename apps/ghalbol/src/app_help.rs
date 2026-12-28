@@ -166,7 +166,7 @@ impl App {
     }
 
     /// A page that comes by itself would interrupt something.
-    fn is_busy(&self) -> bool {
+    pub(crate) fn is_busy(&self) -> bool {
         let reads_a_chat = !self.open_peer.is_empty() && (self.shell_split || self.narrow_show_room);
         // Before the first unlock there is no session, and what was told cannot be read yet.
         self.session.is_none()

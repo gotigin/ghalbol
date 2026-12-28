@@ -78,13 +78,12 @@ hint_import_key	Поставете частен ключ и изберете а�
 import_existing_key	Импортирай съществуващ ключ
 password_hint	Парола
 private_key_hex	Частен ключ (шестнадесетичен)
-unlock_with_biometrics	Отключи с биометрия
+unlock_with_biometrics	Отключи с пръстов отпечатък
 forgot_password	Забравена парола?
 delete_identity	Изтрий профила от това устройство
 delete_identity_warning	Това изтрива профила ви от това устройство. Без частния ключ и неговия алгоритъм съобщенията и контактите ви никога повече няма да могат да се отворят. Първо запазете ключа и алгоритъма.
 still_unlocking	Все още се отключва…
 unlocking	Отключване…
-waiting_for_biometrics	Изчакване на биометрия…
 locked_hint	Въведете паролата си, за да видите чатовете. Мрежата остава свързана.
 no_chats_yet	Още няма чатове
 no_chats_body	Сканирайте QR или поставете покана, за да започнете чат 1:1.
@@ -139,8 +138,7 @@ your_name_optional	Вашето име (по желание)
 save_display_name	Запази името
 nav_show_key	Покажи частния ключ
 nav_change_password	Смени паролата
-enable_biometric_unlock	Включи отключване с биометрия
-disable_biometric_unlock	Изключи отключване с биометрия
+disable_biometric_unlock	Изключи пръстовия отпечатък
 secret_help	За да видите тайния ключ, е нужна паролата на приложението. Пазете резервните копия заедно с паролата.
 nav_language	Език — език на интерфейса на приложението
 nav_log	Дневник на приложението — диагностика на сесията
@@ -157,8 +155,7 @@ status_busy	Зает
 status_away	Отсъства
 status_in_call	В разговор
 clear	Изчисти
-biometric_unlock	Отключване с биометрия
-biometric_body	Въведете паролата на приложението, после потвърдете с пръстов отпечатък или лице. Паролата се пази шифрована в Android Keystore; винаги можете да отключите и с паролата.
+biometric_body	Отваряйте GhalBol с пръстов отпечатък или лице, вместо да пишете паролата. Паролата също работи винаги.
 enable	Включи
 changing_password	Смяна на паролата…
 notify_new_message	Ново съобщение
@@ -174,7 +171,6 @@ notify_boot_body	Телефонът се рестартира, затова Ghal
 notify_update_title	GhalBol е обновен — отворете го, за да получавате съобщения
 notify_update_body	Обновяването затвори GhalBol. Докоснете тук, за да го отворите и отключите. Дотогава новите съобщения и обаждания няма да стигат до вас.
 biometric_prompt_title	Отключи GhalBol
-biometric_prompt_subtitle	Потвърдете с биометрия
 biometric_use_password	Използвай парола
 err_camera	Камерата не можа да бъде използвана.
 msg_camera_in_call	Камерата се използва от обаждането.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Невалидно пространство от им�
 msg_too_many_unlock_attempts	Твърде много опити за отключване. Опитайте отново след малко.
 msg_wrong_password	Грешна парола или запазените данни са повредени.
 msg_key_other_identity	Този частен ключ принадлежи на друг профил.
-msg_biometric_not_available	Отключването с биометрия не е налично.
-msg_biometric_enabled	Отключването с биометрия е включено. Можете да отключвате от екрана на профила.
 msg_identity_deleted	Профилът е изтрит от това устройство
 msg_not_a_copy	Този файл не е акаунт в GhalBol.
 msg_reveal_key_warning	Всеки, който има този ключ, може да управлява този профил.

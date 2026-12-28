@@ -78,13 +78,12 @@ hint_import_key	ಖಾಸಗಿ ಕೀನ್ ಪೇಸ್ಟ್ ಮಲ್ತ್ 
 import_existing_key	ಉಪ್ಪುನ ಕೀನ್ ಆಮದು ಮಲ್ಪುಲೆ
 password_hint	ಪಾಸ್‌ವರ್ಡ್
 private_key_hex	ಖಾಸಗಿ ಕೀ (ಹೆಕ್ಸ್)
-unlock_with_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಡ್ದ್ ಅನ್‌ಲಾಕ್
+unlock_with_biometrics	ಬೆರಳಚ್ಚುಡ್ದ್ ತೆರ್ಪುಲೆ
 forgot_password	ಪಾಸ್‌ವರ್ಡ್ ಮರತ್ತರೆ?
 delete_identity	ಈ ಸಾಧನೊಡ್ದ್ ಗುರುತುನ್ ಡಿಲೀಟ್ ಮಲ್ಪುಲೆ
 delete_identity_warning	ಉಂದು ಈ ಸಾಧನೊಡ್ದ್ ಈರೆನ ಗುರುತುನ್ ಡಿಲೀಟ್ ಮಲ್ಪುಂಡು. ಖಾಸಗಿ ಕೀ ಬೊಕ್ಕ ಅಯಿತ ಅಲ್ಗಾರಿದಮ್ ಇಜ್ಜಾಂಡ ಈರೆನ ಸಂದೇಶೊಲು ಬೊಕ್ಕ ಸಂಪರ್ಕೊಲೆನ್ ನನ ಏಪಲಾ ತೆರಿಯರೆ ಆಪುಜಿ. ಸುರುಕು ಕೀ ಬೊಕ್ಕ ಅಲ್ಗಾರಿದಮ್ ಒರಿಪಾಲೆ.
 still_unlocking	ನನಲಾ ಅನ್‌ಲಾಕ್ ಆವೊಂದುಂಡು…
 unlocking	ಅನ್‌ಲಾಕ್ ಆವೊಂದುಂಡು…
-waiting_for_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಗಾದ್ ಕಾತೊಂದುಂಡು…
 locked_hint	ಚಾಟ್‌ಲೆನ್ ತೂಯೆರೆ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ. ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕೊಡೇ ಉಪ್ಪುಂಡು.
 no_chats_yet	ನನಲಾ ಚಾಟ್‌ಲು ಇಜ್ಜಿ
 no_chats_body	1:1 ಚಾಟ್ ಸುರು ಮಲ್ಪೆರೆ QR ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ ಅತ್ತ್ಂಡ ಆಹ್ವಾನೊನು ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
@@ -139,8 +138,7 @@ your_name_optional	ನಿಕ್ಲೆನ ಪುದರ್ (ಐಚ್ಛಿಕ)
 save_display_name	ತೋಜುನ ಪುದರ್ ಸೇವ್
 nav_show_key	ಖಾಸಗಿ ಕೀ ತೋಜಾಲೆ
 nav_change_password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್ ಮಲ್ಪುಲೆ
-enable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆನ್ ಮಲ್ಪುಲೆ
-disable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆಫ್ ಮಲ್ಪುಲೆ
+disable_biometric_unlock	ಬೆರಳಚ್ಚು ಆಫ್ ಮಲ್ಪುಲೆ
 secret_help	ರಹಸ್ಯ ಕೀನ್ ತೂಯೆರೆ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಬೋಡು. ಬ್ಯಾಕಪ್‌ಲೆನ್ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್‌ದೊಟ್ಟುಗು ಒರಿಪಾಲೆ.
 nav_language	ಬಾಸೆ — ಈ ಆ್ಯಪ್‌ದ ಬಾಸೆ
 nav_log	ಆ್ಯಪ್ ಲಾಗ್ — ಸೆಷನ್ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್
@@ -157,8 +155,7 @@ status_busy	ಬ್ಯುಸಿ
 status_away	ದೂರ ಉಲ್ಲೆರ್
 status_in_call	ಕಾಲ್‌ಡ್ ಉಲ್ಲೆರ್
 clear	ತೆರಿಪಾಲೆ
-biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್
-biometric_body	ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಬೆರಳಚ್ಚು ಅತ್ತ್ಂಡ ಮೋನೆಡ್ದ್ ಖಚಿತ ಮಲ್ಪುಲೆ. ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ Android Keystore ಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆದ್ ಉಪ್ಪುಂಡು; ಏಪಲಾ ಪಾಸ್‌ವರ್ಡ್‌ಡ್ದ್‌ಲಾ ಅನ್‌ಲಾಕ್ ಮಲ್ಪೊಲಿ.
+biometric_body	ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುನ ಬದಲ್ ನಿಕ್ಲೆನ ಬೆರಳಚ್ಚು ಅತ್ತ್ಂಡ ಮೋನೆಡ್ದ್ GhalBol ತೆರ್ಪುಲೆ. ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಲಾ ಏಪಲಾ ಬೇಲೆ ಮಲ್ಪುಂಡು.
 enable	ಆನ್ ಮಲ್ಪುಲೆ
 changing_password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್ ಆವೊಂದುಂಡು…
 notify_new_message	ಪೊಸ ಸಂದೇಶ
@@ -174,7 +171,6 @@ notify_boot_body	ನಿಕ್ಲೆನ ಫೋನ್ ರೀಸ್ಟಾರ್ಟ�
 notify_update_title	GhalBol ಅಪ್‌ಡೇಟ್ ಆಂಡ್ — ಸಂದೇಶೊಲು ಬರೊಂದೇ ಉಪ್ಪೆರೆ ತೆರೆಲೆ
 notify_update_body	ಅಪ್‌ಡೇಟ್‌ಡ್ದ್ GhalBol ಬಂದ್ ಆಂಡ್. ತೆರೆದ್ ಅನ್‌ಲಾಕ್ ಮಲ್ಪೆರೆ ಮುಲ್ಪ ಒತ್ತುಲೆ. ಅಂಚ ಮಲ್ಪುನ ಮುಟ್ಟ ಪೊಸ ಸಂದೇಶೊಲು ಬೊಕ್ಕ ಕಾಲ್‌ಲು ನಿಕ್ಲೆಗ್ ಎತ್ತುಜಿ.
 biometric_prompt_title	GhalBol ಅನ್‌ಲಾಕ್ ಮಲ್ಪುಲೆ
-biometric_prompt_subtitle	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಡ್ದ್ ಖಚಿತ ಮಲ್ಪುಲೆ
 biometric_use_password	ಪಾಸ್‌ವರ್ಡ್ ಉಪಯೋಗ ಮಲ್ಪುಲೆ
 err_camera	ಕ್ಯಾಮೆರಾನ್ ಉಪಯೋಗ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
 msg_camera_in_call	ಕ್ಯಾಮೆರಾ ಇತ್ತೆ ಕರೆಟ್ ಉಪಯೋಗೊಡು ಉಂಡು.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ಆ್ಯಪ್ ನೇಮ್‌ಸ್ಪೇಸ್ ಸ�
 msg_too_many_unlock_attempts	ಮಸ್ತ್ ಸರ್ತಿ ಅನ್‌ಲಾಕ್ ಪ್ರಯತ್ನ ಆಂಡ್. ಒಂತೆ ಪೊರ್ತು ಬೊಕ್ಕ ಕುಡ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.
 msg_wrong_password	ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪು, ಅತ್ತ್ಂಡ ಸೇವ್ ಆಯಿನ ಡೇಟಾ ಪಾಳ್ ಆತ್ಂಡ್.
 msg_key_other_identity	ಈ ಖಾಸಗಿ ಕೀ ಬೇತೆ ಗುರುತುದ.
-msg_biometric_not_available	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಲಭ್ಯ ಇಜ್ಜಿ.
-msg_biometric_enabled	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆನ್ ಆಂಡ್. ಗುರುತು ಸ್ಕ್ರೀನ್‌ಡ್ದ್ ಅನ್‌ಲಾಕ್ ಮಲ್ಪೊಲಿ.
 msg_identity_deleted	ಈ ಸಾಧನೊಡ್ದ್ ಗುರುತು ಡಿಲೀಟ್ ಆಂಡ್
 msg_not_a_copy	ಆ ಫೈಲ್ GhalBol ಖಾತೆ ಅತ್ತ್.
 msg_reveal_key_warning	ಈ ಕೀ ಉಪ್ಪುನ ಏರ್ ಬೇಲೆ ಈ ಗುರುತುನ್ ನಿಯಂತ್ರಣ ಮಲ್ಪೊಲಿ.

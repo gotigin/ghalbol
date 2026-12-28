@@ -225,7 +225,7 @@ script_mod! {
                                 }
                             }
                             only_back_button := StackSecondaryBtn{ text: "" visible: false }
-                            biometric_button := StackSecondaryBtn{ text: "Unlock with biometrics" visible: false }
+                            biometric_button := StackSecondaryBtn{ text: "Unlock with fingerprint" visible: false }
                             new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
                             use_file_button := StackSecondaryBtn{ text: "Use my account file" }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
@@ -1814,8 +1814,8 @@ script_mod! {
                                 }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
                                 password_button := HubDestBtn{ text: "Change password" }
-                                biometric_enable_button := HubDestBtn{ text: "Enable biometric unlock" visible: false }
-                                biometric_disable_button := StackSecondaryBtn{ text: "Disable biometric unlock" visible: false }
+                                biometric_enable_button := HubDestBtn{ text: "Unlock with fingerprint" visible: false }
+                                biometric_disable_button := StackSecondaryBtn{ text: "Turn off fingerprint" visible: false }
                                 language_button := HubDestBtn{ text: "Language — display language for this app" }
                                 background_button := HubDestBtn{ text: "" visible: false }
                                 allow_button := HubDestBtn{ text: "" visible: false }
@@ -2168,6 +2168,7 @@ script_mod! {
                         // In its place where the button takes something away (`takes_away`).
                         sheet_stop := StackStopBtn{ text: "" visible: false }
                         no_copy_button := StackSecondaryBtn{ text: "" visible: false }
+                        keep_password_button := StackSecondaryBtn{ text: "" visible: false }
                         }
                     }
                     // One photo of the chat, full screen, without leaving the app.

@@ -84,13 +84,12 @@ hint_import_key	یوه خصوصي کیلي پېست کړئ او د هغې الګ
 import_existing_key	موجوده کیلي راوړئ
 password_hint	پټنوم
 private_key_hex	خصوصي کیلي (هېګز)
-unlock_with_biometrics	د ګوتې نښې یا مخ په واسطه خلاصول
+unlock_with_biometrics	د ګوتې په نښه خلاصول
 forgot_password	پټنوم مو هېر دی؟
 delete_identity	له دې وسیلې هویت ړنګ کړئ
 delete_identity_warning	دا به ستاسو هویت له دې وسیلې ړنګ کړي. د خصوصي کیلي او د هغې له الګوریتم پرته به ستاسو پیغامونه او اړیکې بیا هېڅکله خلاص نه شي. لومړی کیلي او الګوریتم خوندي کړئ.
 still_unlocking	لا خلاصېږي…
 unlocking	خلاصېږي…
-waiting_for_biometrics	د ګوتې نښې یا مخ په تمه…
 locked_hint	د چیټونو د لیدو لپاره خپل پټنوم ولیکئ. شبکه نښلول شوې پاتې کېږي.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	ستاسو نوم (اختیاري)
 save_display_name	ښکاره نوم خوندي کړئ
 nav_show_key	خصوصي کیلي وښایئ
 nav_change_password	پټنوم بدل کړئ
-enable_biometric_unlock	د ګوتې نښې خلاصول فعال کړئ
-disable_biometric_unlock	د ګوتې نښې خلاصول غیرفعال کړئ
+disable_biometric_unlock	د ګوتې نښه بندول
 secret_help	د پټې کیلي د لیدو لپاره د اپ پټنوم اړین دی. بیک اپونه له پټنوم سره یوځای وساتئ.
 nav_language	ژبه — د دې اپ د ښودنې ژبه
 nav_log	د اپ لاګ — د دې ناستې تشخیص
@@ -169,8 +167,7 @@ status_busy	بوخت
 status_away	لرې
 status_in_call	په زنګ کې
 clear	پاکول
-biometric_unlock	د ګوتې نښې خلاصول
-biometric_body	د اپ پټنوم ولیکئ، بیا یې د ګوتې نښې یا مخ په واسطه تایید کړئ. ستاسو پټنوم په Android Keystore کې کوډ شوی پاتې کېږي؛ هر وخت کولی شئ په پټنوم هم خلاص یې کړئ.
+biometric_body	د پټنوم لیکلو پر ځای GhalBol د خپلې ګوتې په نښه یا مخ خلاص کړئ. ستاسو پټنوم هم تل کار کوي.
 enable	فعالول
 changing_password	پټنوم بدلېږي…
 
@@ -188,7 +185,6 @@ notify_boot_body	ستاسو تلیفون بیا چالان شو، نو GhalBol �
 notify_update_title	GhalBol تازه شو — خلاص یې کړئ ترڅو پیغامونه ترلاسه کړئ
 notify_update_body	تازه کولو GhalBol بند کړ. دلته ټک کړئ ترڅو یې خلاص او قلف یې پرانیزئ. تر هغه چې دا ونه کړئ، نوي پیغامونه او زنګونه تاسو ته نه رسېږي.
 biometric_prompt_title	GhalBol خلاص کړئ
-biometric_prompt_subtitle	د ګوتې نښې یا مخ په واسطه تایید کړئ
 biometric_use_password	پټنوم وکاروئ
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	د اپ نوم‌ځای سم نه دی.
 msg_too_many_unlock_attempts	د خلاصولو ډېرې هڅې وشوې. لږ وروسته بیا هڅه وکړئ.
 msg_wrong_password	پټنوم غلط دی، یا خوندي شوي معلومات خراب شوي دي.
 msg_key_other_identity	دا خصوصي کیلي د بل هویت ده.
-msg_biometric_not_available	د ګوتې نښې خلاصول شتون نه لري.
-msg_biometric_enabled	د ګوتې نښې خلاصول فعال شو. د هویت له پاڼې یې خلاصولی شئ.
 msg_identity_deleted	هویت له دې وسیلې ړنګ شو
 msg_not_a_copy	هغه فایل د GhalBol حساب نه دی.
 msg_reveal_key_warning	هر څوک چې دا کیلي ولري، کولی شي دا هویت کنټرول کړي.

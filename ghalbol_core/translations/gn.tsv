@@ -84,13 +84,12 @@ hint_import_key	Emboja peteĩ yave ñemi ha eiporavo ialgoritmo (secp256k1, ed25
 import_existing_key	Gueru peteĩ yave oĩmava
 password_hint	Ñe'ẽñemi
 private_key_hex	Yave ñemi (hex)
-unlock_with_biometrics	Pe'a biometría rupive
+unlock_with_biometrics	Eipe'a nde kuã rechaukaha rupive
 forgot_password	Nderesarái ñe'ẽñemígui?
 delete_identity	Mboguete ñeikuaaukaha ko mba'e'okágui
 delete_identity_warning	Kóva omboguéta ne ñeikuaaukaha ko mba'e'okágui. Ndereguerekóiramo ne yave ñemi ha i'algoritmo, ne marandukuéra ha ne kontaktokuéra ndojepe'amo'ãvéima araka'eve. Eñongatu raẽ yave ha algoritmo.
 still_unlocking	Ojepe'a gueteri…
 unlocking	Ojepe'ahína…
-waiting_for_biometrics	Oha'arõ biometría…
 locked_hint	Ehai ne ñe'ẽñemi rehechauka hag̃ua ñomongetakuéra. Ñanduti opyta oñembojoajúvo.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Nde réra (ndaha'éi tekotevẽ)
 save_display_name	Ñongatu téra ojehechaukáva
 nav_show_key	Hechauka yave ñemi
 nav_change_password	Moambue ñe'ẽñemi
-enable_biometric_unlock	Myandy jepe'a biometría rupive
-disable_biometric_unlock	Mbogue jepe'a biometría rupive
+disable_biometric_unlock	Embogue kuã rechaukaha
 secret_help	Tekotevẽ app ñe'ẽñemi rehecha hag̃ua mba'e ñemi. Eñongatu ñongatujey ne ñe'ẽñemi ndive.
 nav_language	Ñe'ẽ — ko app ñe'ẽ ojehechaukáva
 nav_log	App rembiasakue — ko jeike rembiapo
@@ -169,8 +167,7 @@ status_busy	Ambaapo
 status_away	Ndaipóri
 status_in_call	Ñehenóipe
 clear	Mopotĩ
-biometric_unlock	Jepe'a biometría rupive
-biometric_body	Ehai app ñe'ẽñemi, upéi emoneĩ nde kuã rechaukaha térã nde rova rupive. Ne ñe'ẽñemi opyta oñemoñemi Android Keystore-pe; ikatu reipe'a ne ñe'ẽñemi rupive araka'eve.
+biometric_body	Eipe'a GhalBol nde kuã rechaukaha térã nde rova rupive, ehai rangue ne ñe'ẽñemi. Ne ñe'ẽñemi avei oiko akóinte.
 enable	Myandy
 changing_password	Omoambuehína ñe'ẽñemi…
 
@@ -188,7 +185,6 @@ notify_boot_body	Ne pumbyry oñepyrũ jey, upévare GhalBol opyta. Eikutu ko'áp
 notify_update_title	GhalBol oñembopyahu — embojuruja rehupyty jey hag̃ua marandu
 notify_update_body	Ñembopyahu omboty GhalBol. Eikutu ko'ápe rembojuruja ha reipe'a hag̃ua. Rejapo peve, marandu ha ñehenói pyahu ndoumo'ãi nendive.
 biometric_prompt_title	Pe'a GhalBol
-biometric_prompt_subtitle	Moneĩ biometría rupive
 biometric_use_password	Eipuru ñe'ẽñemi
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	App téra rendaguéra ndoikói.
 msg_too_many_unlock_attempts	Heta jey eñeha'ã reipe'a. Eñeha'ã jey sapy'aite rire.
 msg_wrong_password	Ñe'ẽñemi ndoikói, térã mba'ekuaarã oñeñongatúva oñembyai.
 msg_key_other_identity	Ko yave ñemi ambue ñeikuaaukaha mba'e.
-msg_biometric_not_available	Jepe'a biometría rupive ndaipóri.
-msg_biometric_enabled	Jepe'a biometría rupive oñemyandýma. Ikatu reipe'a ñeikuaaukaha mba'erechaukahágui.
 msg_identity_deleted	Ñeikuaaukaha oñemboguéma ko mba'e'okágui
 msg_not_a_copy	Upe marandurenda ndaha'éi GhalBol mba'ete.
 msg_reveal_key_warning	Oimeraẽ oguerekóva ko yave ikatu oisãmbyhy ko ñeikuaaukaha.

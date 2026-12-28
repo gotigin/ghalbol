@@ -84,13 +84,12 @@ hint_import_key	ᱢᱤᱫᱴᱟᱹᱝ ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ ᱯᱮᱥᱴ 
 import_existing_key	ᱢᱮᱱᱟᱜ ᱠᱤ ᱟᱹᱜᱩ ᱢᱮ
 password_hint	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ
 private_key_hex	ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ (ᱦᱮᱠᱥ)
-unlock_with_biometrics	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱛᱮ ᱡᱷᱤᱡᱽ ᱢᱮ
+unlock_with_biometrics	ᱠᱟᱹᱴᱩᱵ ᱪᱤᱱᱦᱟᱹ ᱛᱮ ᱡᱷᱤᱡᱽ ᱢᱮ
 forgot_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱦᱤᱲᱤᱧ ᱠᱮᱫᱼᱟᱢ?
 delete_identity	ᱱᱚᱶᱟ ᱰᱤᱵᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱪᱤᱱᱦᱟᱹ ᱚᱪᱚᱜ ᱢᱮ
 delete_identity_warning	ᱱᱚᱶᱟ ᱫᱚ ᱱᱚᱶᱟ ᱰᱤᱵᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱟᱢᱟᱜ ᱪᱤᱱᱦᱟᱹ ᱚᱪᱚᱜᱼᱟᱭ᱾ ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ ᱟᱨ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱮᱞᱜᱚᱨᱤᱫᱢ ᱵᱟᱝ ᱛᱟᱦᱮᱱ ᱠᱷᱟᱱ ᱟᱢᱟᱜ ᱢᱮᱥᱮᱡᱽ ᱟᱨ ᱡᱚᱜᱟᱡᱚᱜ ᱠᱚ ᱟᱨ ᱛᱤᱥ ᱦᱚᱸ ᱵᱟᱝ ᱡᱷᱤᱡᱚᱜᱼᱟ᱾ ᱯᱟᱹᱦᱤᱞ ᱠᱤ ᱟᱨ ᱮᱞᱜᱚᱨᱤᱫᱢ ᱫᱚᱦᱚᱭ ᱢᱮ᱾
 still_unlocking	ᱱᱤᱛ ᱦᱚᱸ ᱡᱷᱤᱡᱚᱜ ᱠᱟᱱᱟ…
 unlocking	ᱡᱷᱤᱡᱚᱜ ᱠᱟᱱᱟ…
-waiting_for_biometrics	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱹᱝᱜᱤ ᱠᱟᱱᱟ…
 locked_hint	ᱪᱮᱴ ᱠᱚ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱢᱮ᱾ ᱱᱮᱴᱣᱟᱨᱠ ᱫᱚ ᱡᱚᱲᱟᱣ ᱜᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ (ᱢᱚᱱ ᱞᱮᱠᱟ)
 save_display_name	ᱧᱮᱞᱚᱜ ᱧᱩᱛᱩᱢ ᱥᱟᱸᱪᱟᱣ ᱢᱮ
 nav_show_key	ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ ᱩᱫᱩᱜ ᱢᱮ
 nav_change_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ
-enable_biometric_unlock	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ ᱪᱟᱹᱞᱩ ᱢᱮ
-disable_biometric_unlock	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ ᱵᱚᱸᱫᱚ ᱢᱮ
+disable_biometric_unlock	ᱠᱟᱹᱴᱩᱵ ᱪᱤᱱᱦᱟᱹ ᱵᱚᱸᱫᱚ ᱢᱮ
 secret_help	ᱫᱟᱱᱟᱝ ᱠᱤ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱞᱟᱹᱠᱛᱤᱜ ᱠᱟᱱᱟ᱾ ᱵᱮᱠᱟᱯ ᱠᱚ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱥᱟᱶ ᱫᱚᱦᱚ ᱢᱮ᱾
 nav_language	ᱯᱟᱹᱨᱥᱤ — ᱱᱚᱶᱟ ᱮᱯ ᱨᱮᱭᱟᱜ ᱧᱮᱞᱚᱜ ᱯᱟᱹᱨᱥᱤ
 nav_log	ᱮᱯ ᱞᱚᱜ — ᱥᱮᱥᱚᱱ ᱨᱮᱭᱟᱜ ᱡᱟᱹᱸᱪ
@@ -169,8 +167,7 @@ status_busy	ᱵᱮᱥᱛ
 status_away	ᱵᱟᱦᱨᱮ
 status_in_call	ᱠᱚᱞ ᱨᱮ
 clear	ᱢᱮᱴᱟᱣ ᱢᱮ
-biometric_unlock	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ
-biometric_body	ᱟᱢᱟᱜ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱢᱮ, ᱛᱟᱭᱚᱢ ᱯᱷᱤᱝᱜᱟᱨᱯᱨᱤᱱᱴ ᱟᱨᱵᱟᱝ ᱢᱩᱸᱦ ᱛᱮ ᱥᱟᱹᱨᱤ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱫᱚ Android Keystore ᱨᱮ ᱮᱱᱠᱨᱤᱯᱴ ᱦᱩᱭ ᱠᱟᱛᱮ ᱛᱟᱦᱮᱸᱱᱟ; ᱡᱟᱦᱟᱸ ᱚᱠᱛᱚ ᱦᱚᱸ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱛᱮ ᱡᱷᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾
+biometric_body	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱵᱚᱫᱚᱞ ᱛᱮ ᱟᱢᱟᱜ ᱠᱟᱹᱴᱩᱵ ᱪᱤᱱᱦᱟᱹ ᱟᱨᱵᱟᱝ ᱢᱩᱸᱦ ᱛᱮ GhalBol ᱡᱷᱤᱡᱽ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱦᱚᱸ ᱡᱟᱣᱜᱮ ᱠᱟᱹᱢᱤᱭᱟ᱾
 enable	ᱪᱟᱹᱞᱩ ᱢᱮ
 changing_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ ᱠᱟᱱᱟ…
 
@@ -188,7 +185,6 @@ notify_boot_body	ᱟᱢᱟᱜ ᱯᱷᱚᱱ ᱫᱚᱦᱲᱟ ᱮᱦᱚᱵ ᱮᱱ�
 notify_update_title	GhalBol ᱟᱯᱰᱮᱴ ᱮᱱᱟ — ᱠᱷᱚᱵᱚᱨ ᱧᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱡᱷᱤᱡᱽ ᱢᱮ
 notify_update_body	ᱟᱯᱰᱮᱴ ᱫᱚ GhalBol ᱵᱚᱸᱫᱚ ᱠᱮᱫᱟᱭ᱾ ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱸᱰᱮ ᱴᱮᱯ ᱢᱮ᱾ ᱡᱷᱤᱡᱽ ᱦᱟᱹᱵᱤᱡ ᱱᱟᱶᱟ ᱠᱷᱚᱵᱚᱨ ᱟᱨ ᱠᱚᱞ ᱠᱚ ᱟᱢ ᱴᱷᱮᱱ ᱵᱟᱝ ᱥᱮᱴᱮᱨᱚᱜᱼᱟ᱾
 biometric_prompt_title	GhalBol ᱡᱷᱤᱡᱽ ᱢᱮ
-biometric_prompt_subtitle	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱛᱮ ᱥᱟᱹᱨᱤ ᱢᱮ
 biometric_use_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱮᱵᱷᱟᱨ ᱢᱮ
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	ᱮᱯ ᱱᱮᱢᱥᱯᱮᱥ ᱵᱟᱝ ᱴᱷᱤᱠ �
 msg_too_many_unlock_attempts	ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱟᱹᱰᱤ ᱟᱭᱢᱟ ᱫᱷᱟᱣ ᱪᱮᱥᱴᱟᱭ ᱮᱱᱟ᱾ ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱛᱟᱭᱚᱢ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ᱾
 msg_wrong_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱷᱩᱞ ᱜᱮᱭᱟ, ᱟᱨᱵᱟᱝ ᱥᱟᱸᱪᱟᱣ ᱟᱠᱟᱱ ᱰᱟᱴᱟ ᱱᱟᱥᱴᱚ ᱮᱱᱟ᱾
 msg_key_other_identity	ᱱᱚᱶᱟ ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ ᱮᱴᱟᱜ ᱪᱤᱱᱦᱟᱹ ᱨᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾
-msg_biometric_not_available	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ ᱵᱟᱱᱩᱜᱼᱟ᱾
-msg_biometric_enabled	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ ᱪᱟᱹᱞᱩ ᱮᱱᱟ᱾ ᱪᱤᱱᱦᱟᱹ ᱥᱠᱨᱤᱱ ᱠᱷᱚᱱ ᱡᱷᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾
 msg_identity_deleted	ᱱᱚᱶᱟ ᱰᱤᱵᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱪᱤᱱᱦᱟᱹ ᱚᱪᱚᱜ ᱮᱱᱟ
 msg_not_a_copy	ᱚᱱᱟ ᱯᱷᱟᱭᱤᱞ ᱫᱚ GhalBol ᱮᱠᱟᱣᱩᱱᱴ ᱵᱟᱝ ᱠᱟᱱᱟ᱾
 msg_reveal_key_warning	ᱱᱚᱶᱟ ᱠᱤ ᱡᱟᱦᱟᱸᱭ ᱴᱷᱮᱱ ᱢᱮᱱᱟᱜᱼᱟ, ᱩᱱᱤ ᱱᱚᱶᱟ ᱪᱤᱱᱦᱟᱹ ᱪᱟᱞᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱭ᱾

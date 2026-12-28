@@ -84,13 +84,12 @@ hint_import_key	Vložte súkromný kľúč a vyberte jeho algoritmus (secp256k1,
 import_existing_key	Importovať existujúci kľúč
 password_hint	Heslo
 private_key_hex	Súkromný kľúč (hex)
-unlock_with_biometrics	Odomknúť biometrikou
+unlock_with_biometrics	Odomknúť odtlačkom prsta
 forgot_password	Zabudli ste heslo?
 delete_identity	Odstrániť identitu z tohto zariadenia
 delete_identity_warning	Týmto odstránite svoju identitu z tohto zariadenia. Bez súkromného kľúča a jeho algoritmu sa vaše správy a kontakty už nikdy nebudú dať otvoriť. Najprv si uložte kľúč a algoritmus.
 still_unlocking	Stále sa odomyká…
 unlocking	Odomykanie…
-waiting_for_biometrics	Čaká sa na biometriku…
 locked_hint	Zadajte heslo a zobrazte chaty. Sieť zostáva pripojená.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Vaše meno (voliteľné)
 save_display_name	Uložiť zobrazované meno
 nav_show_key	Zobraziť súkromný kľúč
 nav_change_password	Zmeniť heslo
-enable_biometric_unlock	Zapnúť biometrické odomykanie
-disable_biometric_unlock	Vypnúť biometrické odomykanie
+disable_biometric_unlock	Vypnúť odtlačok prsta
 secret_help	Na zobrazenie tajného kľúča je potrebné heslo aplikácie. Zálohy uchovávajte spolu s heslom.
 nav_language	Jazyk — jazyk zobrazenia tejto aplikácie
 nav_log	Denník aplikácie — diagnostika relácie
@@ -169,8 +167,7 @@ status_busy	Zaneprázdnený
 status_away	Preč
 status_in_call	Počas hovoru
 clear	Vymazať
-biometric_unlock	Biometrické odomykanie
-biometric_body	Zadajte heslo aplikácie a potvrďte odtlačkom prsta alebo tvárou. Heslo zostáva zašifrované v Android Keystore; heslom môžete odomknúť kedykoľvek.
+biometric_body	Otvárajte GhalBol odtlačkom prsta alebo tvárou namiesto písania hesla. Heslo tiež vždy funguje.
 enable	Zapnúť
 changing_password	Mení sa heslo…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefón sa reštartoval, takže sa GhalBol zastavil. Ťuknutí
 notify_update_title	GhalBol bol aktualizovaný — otvorte ho, aby ste naďalej dostávali správy
 notify_update_body	Aktualizácia GhalBol zatvorila. Ťuknutím sem ho otvorte a odomknite. Dovtedy k vám nové správy ani hovory nedorazia.
 biometric_prompt_title	Odomknúť GhalBol
-biometric_prompt_subtitle	Potvrďte biometrikou
 biometric_use_password	Použiť heslo
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Neplatný menný priestor aplikácie.
 msg_too_many_unlock_attempts	Príliš veľa pokusov o odomknutie. Skúste to znova o chvíľu.
 msg_wrong_password	Nesprávne heslo, alebo sú uložené údaje poškodené.
 msg_key_other_identity	Tento súkromný kľúč patrí k inej identite.
-msg_biometric_not_available	Biometrické odomykanie nie je k dispozícii.
-msg_biometric_enabled	Biometrické odomykanie je zapnuté. Môžete odomykať na obrazovke identity.
 msg_identity_deleted	Identita bola z tohto zariadenia odstránená
 msg_not_a_copy	Tento súbor nie je účet GhalBol.
 msg_reveal_key_warning	Ktokoľvek s týmto kľúčom môže túto identitu ovládať.

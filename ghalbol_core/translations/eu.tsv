@@ -84,13 +84,12 @@ hint_import_key	Itsatsi gako pribatu bat eta aukeratu haren algoritmoa (secp256k
 import_existing_key	Inportatu lehendik dagoen gako bat
 password_hint	Pasahitza
 private_key_hex	Gako pribatua (hex)
-unlock_with_biometrics	Desblokeatu biometriaz
+unlock_with_biometrics	Desblokeatu hatz-markarekin
 forgot_password	Pasahitza ahaztu duzu?
 delete_identity	Ezabatu identitatea gailu honetatik
 delete_identity_warning	Honek zure identitatea gailu honetatik ezabatzen du. Gako pribaturik eta haren algoritmorik gabe, zure mezuak eta kontaktuak ezingo dira inoiz berriro ireki. Gorde lehenik gakoa eta algoritmoa.
 still_unlocking	Oraindik desblokeatzen…
 unlocking	Desblokeatzen…
-waiting_for_biometrics	Biometriaren zain…
 locked_hint	Idatzi pasahitza txatak erakusteko. Sarea konektatuta geratzen da.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Zure izena (aukerakoa)
 save_display_name	Gorde bistaratzeko izena
 nav_show_key	Erakutsi gako pribatua
 nav_change_password	Aldatu pasahitza
-enable_biometric_unlock	Gaitu desblokeo biometrikoa
-disable_biometric_unlock	Desgaitu desblokeo biometrikoa
+disable_biometric_unlock	Desaktibatu hatz-marka
 secret_help	Aplikazioaren pasahitza behar da sekretua ikusteko. Gorde babeskopiak pasahitzarekin batera.
 nav_language	Hizkuntza — aplikazio honen bistaratze-hizkuntza
 nav_log	Aplikazioaren erregistroa — saioaren diagnostikoa
@@ -169,8 +167,7 @@ status_busy	Lanpetuta
 status_away	Kanpoan
 status_in_call	Dei batean
 clear	Garbitu
-biometric_unlock	Desblokeo biometrikoa
-biometric_body	Idatzi aplikazioaren pasahitza, eta berretsi hatz-markarekin edo aurpegiarekin. Zure pasahitza zifratuta geratzen da Android Keystore-n; edonoiz desblokeatu dezakezu pasahitzarekin.
+biometric_body	Ireki GhalBol hatz-markarekin edo aurpegiarekin, pasahitza idatzi beharrean. Pasahitzak ere beti balio du.
 enable	Gaitu
 changing_password	Pasahitza aldatzen…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefonoa berrabiarazi da, eta GhalBol gelditu egin da. Sakatu 
 notify_update_title	GhalBol eguneratu da — ireki mezuak jasotzen jarraitzeko
 notify_update_body	Eguneratzeak GhalBol itxi du. Sakatu hemen ireki eta desblokeatzeko. Hori egin arte, mezu eta dei berriak ez zaizkizu iritsiko.
 biometric_prompt_title	Desblokeatu GhalBol
-biometric_prompt_subtitle	Berretsi biometriaz
 biometric_use_password	Erabili pasahitza
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Aplikazioaren izen-eremua ez da baliozkoa.
 msg_too_many_unlock_attempts	Desblokeatzeko saiakera gehiegi. Saiatu berriro laster.
 msg_wrong_password	Pasahitz okerra, edo gordetako datuak hondatuta daude.
 msg_key_other_identity	Gako pribatu hau beste identitate batena da.
-msg_biometric_not_available	Desblokeo biometrikoa ez dago erabilgarri.
-msg_biometric_enabled	Desblokeo biometrikoa gaituta. Identitate-pantailatik desblokeatu dezakezu.
 msg_identity_deleted	Identitatea gailu honetatik ezabatu da
 msg_not_a_copy	Fitxategi hori ez da GhalBol kontu bat.
 msg_reveal_key_warning	Gako hau duen edonork kontrola dezake identitate hau.

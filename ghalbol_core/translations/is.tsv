@@ -78,13 +78,12 @@ hint_import_key	Límdu einkalykil og veldu reiknirit hans (secp256k1, ed25519 e�
 import_existing_key	Flytja inn fyrirliggjandi lykil
 password_hint	Lykilorð
 private_key_hex	Einkalykill (sextándakerfi)
-unlock_with_biometrics	Opna með lífkennum
+unlock_with_biometrics	Opna með fingrafari
 forgot_password	Gleymdirðu lykilorðinu?
 delete_identity	Eyða auðkenni af þessu tæki
 delete_identity_warning	Þetta eyðir auðkenninu þínu af þessu tæki. Án einkalykilsins og reikniritsins er aldrei aftur hægt að opna skilaboðin þín og tengiliði. Vistaðu fyrst lykilinn og reikniritið.
 still_unlocking	Enn að opna…
 unlocking	Opnar…
-waiting_for_biometrics	Bíður eftir lífkennum…
 locked_hint	Sláðu inn lykilorðið til að sýna spjallið. Nettengingin helst virk.
 no_chats_yet	Ekkert spjall enn
 no_chats_body	Skannaðu QR eða límdu boð til að hefja 1:1 spjall.
@@ -139,8 +138,7 @@ your_name_optional	Nafnið þitt (valfrjálst)
 save_display_name	Vista birtingarnafn
 nav_show_key	Sýna einkalykil
 nav_change_password	Breyta lykilorði
-enable_biometric_unlock	Kveikja á opnun með lífkennum
-disable_biometric_unlock	Slökkva á opnun með lífkennum
+disable_biometric_unlock	Slökkva á fingrafari
 secret_help	Lykilorð forritsins þarf til að skoða leynilykilinn. Geymdu öryggisafrit með lykilorðinu þínu.
 nav_language	Tungumál — birtingarmál forritsins
 nav_log	Atvikaskrá — greining á lotu
@@ -157,8 +155,7 @@ status_busy	Upptekin(n)
 status_away	Fjarverandi
 status_in_call	Í símtali
 clear	Hreinsa
-biometric_unlock	Opnun með lífkennum
-biometric_body	Sláðu inn lykilorð forritsins og staðfestu svo með fingrafari eða andliti. Lykilorðið þitt helst dulkóðað í Android Keystore; þú getur alltaf opnað með lykilorðinu.
+biometric_body	Opnaðu GhalBol með fingrafari eða andliti í stað þess að slá inn lykilorðið. Lykilorðið virkar líka alltaf.
 enable	Kveikja
 changing_password	Breytir lykilorði…
 notify_new_message	Ný skilaboð
@@ -174,7 +171,6 @@ notify_boot_body	Síminn þinn endurræstist og því stöðvaðist GhalBol. Ýt
 notify_update_title	GhalBol var uppfært — opnaðu það til að fá áfram skilaboð
 notify_update_body	Uppfærslan lokaði GhalBol. Ýttu hér til að opna forritið og aflæsa því. Þangað til berast ný skilaboð og símtöl ekki til þín.
 biometric_prompt_title	Opna GhalBol
-biometric_prompt_subtitle	Staðfestu með lífkennum
 biometric_use_password	Nota lykilorð
 err_camera	Ekki var hægt að nota myndavélina.
 msg_camera_in_call	Símtalið er að nota myndavélina.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Ógilt nafnrými forritsins.
 msg_too_many_unlock_attempts	Of margar tilraunir til að opna. Reyndu aftur eftir smástund.
 msg_wrong_password	Rangt lykilorð, eða vistuðu gögnin eru skemmd.
 msg_key_other_identity	Þessi einkalykill tilheyrir öðru auðkenni.
-msg_biometric_not_available	Opnun með lífkennum er ekki í boði.
-msg_biometric_enabled	Kveikt á opnun með lífkennum. Þú getur opnað af auðkennisskjánum.
 msg_identity_deleted	Auðkenni eytt af þessu tæki
 msg_not_a_copy	Þessi skrá er ekki GhalBol-reikningur.
 msg_reveal_key_warning	Hver sem hefur þennan lykil getur stjórnað þessu auðkenni.

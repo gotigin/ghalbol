@@ -78,13 +78,12 @@ hint_import_key	Mag-paste ng pribadong key at piliin ang algorithm nito (secp256
 import_existing_key	Mag-import ng dati nang key
 password_hint	Password
 private_key_hex	Pribadong key (hex)
-unlock_with_biometrics	I-unlock gamit ang biometrics
+unlock_with_biometrics	I-unlock gamit ang fingerprint
 forgot_password	Nakalimutan ang password?
 delete_identity	Burahin ang identity sa device na ito
 delete_identity_warning	Buburahin nito ang iyong identity sa device na ito. Kung wala ang iyong pribadong key at ang algoritmo nito, hindi na mabubuksan kailanman ang iyong mga mensahe at contact. I-save muna ang key at ang algoritmo.
 still_unlocking	Nag-a-unlock pa…
 unlocking	Nag-a-unlock…
-waiting_for_biometrics	Hinihintay ang biometrics…
 locked_hint	Ilagay ang password mo para ipakita ang mga chat. Nananatiling nakakonekta ang network.
 no_chats_yet	Wala pang chat
 no_chats_body	Mag-scan ng QR o mag-paste ng imbitasyon para magsimula ng 1:1 na chat.
@@ -139,8 +138,7 @@ your_name_optional	Pangalan mo (opsyonal)
 save_display_name	I-save ang pangalang ipinapakita
 nav_show_key	Ipakita ang pribadong key
 nav_change_password	Palitan ang password
-enable_biometric_unlock	I-on ang biometric unlock
-disable_biometric_unlock	I-off ang biometric unlock
+disable_biometric_unlock	I-off ang fingerprint
 secret_help	Kailangan ang password ng app para makita ang lihim na ito. Itabi ang mga backup kasama ng iyong password.
 nav_language	Wika — wikang ipinapakita ng app na ito
 nav_log	Log ng app — diagnostics ng session
@@ -157,8 +155,7 @@ status_busy	Abala
 status_away	Wala
 status_in_call	Nasa tawag
 clear	I-clear
-biometric_unlock	Pag-unlock gamit ang biometrics
-biometric_body	Ilagay ang password ng app, saka kumpirmahin gamit ang fingerprint o mukha. Nananatiling naka-encrypt ang password mo sa Android Keystore; puwede ka pa ring mag-unlock gamit ang password anumang oras.
+biometric_body	Buksan ang GhalBol gamit ang fingerprint o mukha mo sa halip na i-type ang password. Gumagana pa rin palagi ang password mo.
 enable	I-on
 changing_password	Pinapalitan ang password…
 notify_new_message	Bagong mensahe
@@ -174,7 +171,6 @@ notify_boot_body	Nag-restart ang phone mo, kaya huminto ang GhalBol. I-tap dito 
 notify_update_title	Na-update ang GhalBol — buksan ito para patuloy na makatanggap ng mensahe
 notify_update_body	Isinara ng update ang GhalBol. I-tap dito para buksan at i-unlock ito. Hangga't hindi mo ito ginagawa, hindi makakarating sa iyo ang mga bagong mensahe at tawag.
 biometric_prompt_title	I-unlock ang GhalBol
-biometric_prompt_subtitle	Kumpirmahin gamit ang biometrics
 biometric_use_password	Gamitin ang password
 err_camera	Hindi magamit ang camera.
 msg_camera_in_call	Ginagamit ng tawag ang camera.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Hindi valid ang namespace ng app.
 msg_too_many_unlock_attempts	Masyadong maraming pagsubok na mag-unlock. Subukan ulit mamaya.
 msg_wrong_password	Mali ang password, o sira ang naka-save na data.
 msg_key_other_identity	Ang pribadong key na ito ay sa ibang identity.
-msg_biometric_not_available	Hindi available ang biometric unlock.
-msg_biometric_enabled	Naka-on na ang biometric unlock. Puwede kang mag-unlock mula sa screen ng identity.
 msg_identity_deleted	Nabura ang identity sa device na ito
 msg_not_a_copy	Hindi GhalBol account ang file na iyon.
 msg_reveal_key_warning	Sinumang may key na ito ay makokontrol ang identity na ito.

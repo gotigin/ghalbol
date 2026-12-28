@@ -84,13 +84,12 @@ hint_import_key	Dán khóa riêng tư và chọn thuật toán của nó (secp25
 import_existing_key	Nhập khóa có sẵn
 password_hint	Mật khẩu
 private_key_hex	Khóa riêng tư (hex)
-unlock_with_biometrics	Mở khóa bằng sinh trắc học
+unlock_with_biometrics	Mở khóa bằng vân tay
 forgot_password	Quên mật khẩu?
 delete_identity	Xóa danh tính trên thiết bị này
 delete_identity_warning	Thao tác này xóa danh tính của bạn khỏi thiết bị này. Nếu không có khóa riêng tư và thuật toán của khóa, tin nhắn và danh bạ của bạn sẽ không bao giờ mở lại được. Hãy lưu khóa và thuật toán trước.
 still_unlocking	Vẫn đang mở khóa…
 unlocking	Đang mở khóa…
-waiting_for_biometrics	Đang chờ sinh trắc học…
 locked_hint	Nhập mật khẩu để xem các cuộc trò chuyện. Mạng vẫn được kết nối.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Tên của bạn (tùy chọn)
 save_display_name	Lưu tên hiển thị
 nav_show_key	Hiện khóa riêng tư
 nav_change_password	Đổi mật khẩu
-enable_biometric_unlock	Bật mở khóa sinh trắc học
-disable_biometric_unlock	Tắt mở khóa sinh trắc học
+disable_biometric_unlock	Tắt vân tay
 secret_help	Cần mật khẩu ứng dụng để xem khóa bí mật. Hãy giữ bản sao lưu cùng mật khẩu.
 nav_language	Ngôn ngữ — ngôn ngữ hiển thị của ứng dụng
 nav_log	Nhật ký ứng dụng — chẩn đoán phiên làm việc
@@ -169,8 +167,7 @@ status_busy	Bận
 status_away	Vắng mặt
 status_in_call	Đang trong cuộc gọi
 clear	Xóa
-biometric_unlock	Mở khóa sinh trắc học
-biometric_body	Nhập mật khẩu ứng dụng, rồi xác nhận bằng vân tay hoặc khuôn mặt. Mật khẩu của bạn được mã hóa trong Android Keystore; bạn vẫn có thể mở khóa bằng mật khẩu bất cứ lúc nào.
+biometric_body	Mở GhalBol bằng vân tay hoặc khuôn mặt thay vì nhập mật khẩu. Mật khẩu của bạn cũng luôn dùng được.
 enable	Bật
 changing_password	Đang đổi mật khẩu…
 
@@ -188,7 +185,6 @@ notify_boot_body	Điện thoại đã khởi động lại nên GhalBol đã d�
 notify_update_title	GhalBol đã được cập nhật — hãy mở để tiếp tục nhận tin nhắn
 notify_update_body	Bản cập nhật đã đóng GhalBol. Nhấn vào đây để mở và mở khóa. Cho đến lúc đó, tin nhắn và cuộc gọi mới sẽ không đến được bạn.
 biometric_prompt_title	Mở khóa GhalBol
-biometric_prompt_subtitle	Xác nhận bằng sinh trắc học
 biometric_use_password	Dùng mật khẩu
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Không gian tên ứng dụng không hợp lệ.
 msg_too_many_unlock_attempts	Quá nhiều lần thử mở khóa. Vui lòng thử lại sau ít phút.
 msg_wrong_password	Sai mật khẩu, hoặc dữ liệu đã lưu bị hỏng.
 msg_key_other_identity	Khóa riêng tư này thuộc về một danh tính khác.
-msg_biometric_not_available	Không có mở khóa sinh trắc học.
-msg_biometric_enabled	Đã bật mở khóa sinh trắc học. Bạn có thể mở khóa từ màn hình danh tính.
 msg_identity_deleted	Đã xóa danh tính khỏi thiết bị này
 msg_not_a_copy	Tệp đó không phải là tài khoản GhalBol.
 msg_reveal_key_warning	Bất kỳ ai có khóa này đều có thể điều khiển danh tính này.

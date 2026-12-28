@@ -78,13 +78,12 @@ hint_import_key	اکھ پرائیویٹ کی پیسٹ کٔرِو تہٕ امیُ
 import_existing_key	موجودٕ کی امپورٹ کٔرِو
 password_hint	پاس ورڈ
 private_key_hex	پرائیویٹ کی (ہیکس)
-unlock_with_biometrics	بایومیٹرکس سٟتؠ ان لاک کٔرِو
+unlock_with_biometrics	اوٚنٛگجِ نِشانہٕ سٟتؠ کھولِو
 forgot_password	پاس ورڈ مٔشِتھ گوو؟
 delete_identity	یتھ ڈیوائسس پیٹھ شناخت ڈیلیٹ کٔرِو
 delete_identity_warning	یمہِ سٟتؠ گژھہِ تُہٕنٛز شناخت یتھ ڈیوائسس پیٹھٕ ڈیلیٹ۔ پرائیویٹ کی تہٕ تمِکہِ الگورتھمہٕ ورٲے ہیٚکن نہٕ تُہٕنٛدؠ پیغام تہٕ رابطہٕ بیٚیہِ زانٛہہ کھُلِتھ۔ گۄڈٕ کٔرِو کی تہٕ الگورتھم محفوٗظ۔
 still_unlocking	وُنی چھُ ان لاک گژھان…
 unlocking	ان لاک گژھان…
-waiting_for_biometrics	بایومیٹرکس پرٛاران…
 locked_hint	چیٹ وُچھنہٕ خٲطرٕ لیٚکھِو پنُن پاس ورڈ۔ نیٹ ورک روزِ جُڑِتھ۔
 no_chats_yet	وُنی چھُ نہٕ کانٛہہ چیٹ
 no_chats_body	1:1 چیٹ شروٗع کرنہٕ خٲطرٕ QR سکین کٔرِو یا دعوت پیسٹ کٔرِو۔
@@ -139,8 +138,7 @@ your_name_optional	تُہُنٛد ناو (اختیٲری)
 save_display_name	ڈسپلے ناو محفوظ کٔرِو
 nav_show_key	پرائیویٹ کی ہٲوِو
 nav_change_password	پاس ورڈ بدلٲوِو
-enable_biometric_unlock	بایومیٹرک ان لاک آن کٔرِو
-disable_biometric_unlock	بایومیٹرک ان لاک آف کٔرِو
+disable_biometric_unlock	اوٚنٛگجِ نِشان بند کٔرِو
 secret_help	راز وُچھنہٕ خٲطرٕ چھُ ایپ پاس ورڈ ضروٗری۔ بیک اپ تھٲوِو پنٕنِس پاس ورڈس سٟتؠ۔
 nav_language	زبان — یتھ ایپ ہٕنٛز ڈسپلے زبان
 nav_log	ایپ لاگ — سیشن تشخیص
@@ -157,8 +155,7 @@ status_busy	مصروف
 status_away	دوٗر
 status_in_call	کالہِ منٛز
 clear	صاف کٔرِو
-biometric_unlock	بایومیٹرک ان لاک
-biometric_body	پنُن ایپ پاس ورڈ لیٚکھِو، پتہٕ اوٚنٛگجِ نِشانہٕ یا بُتھِ سٟتؠ تصدیق کٔرِو۔ تُہُنٛد پاس ورڈ روزِ Android Keystore منٛز انکرپٹڈ؛ تُہۍ ہیٚکِو ہر وِزِ پاس ورڈ سٟتؠ تہِ ان لاک کٔرِتھ۔
+biometric_body	پاس ورڈ لیٚکھنہٕ بجایہِ پنٕنہِ اوٚنٛگجِ نِشانہٕ یا بُتھِ سٟتؠ GhalBol کھولِو۔ تُہُنٛد پاس ورڈ تہِ کَرِ ہمیشہٕ کٲم۔
 enable	آن کٔرِو
 changing_password	پاس ورڈ بدلاونہٕ یِوان…
 notify_new_message	نوٚو پیغام
@@ -174,7 +171,6 @@ notify_boot_body	تُہُنٛد فون گوو دوبارٕ شروٗع، امہِ
 notify_update_title	GhalBol گوو اپ ڈیٹ — پیغام حٲصِل کرنہٕ خٲطرٕ کھولِو
 notify_update_body	اپ ڈیٹن کوٚر GhalBol بند۔ کھولنہٕ تہٕ ان لاک کرنہٕ خٲطرٕ دبٲوِو یتھ۔ یوٚت تام نہٕ تُہۍ یہ کٔرِو، نوٚو پیغام تہٕ کال واتن نہٕ تۄہہِ تام۔
 biometric_prompt_title	GhalBol ان لاک کٔرِو
-biometric_prompt_subtitle	بایومیٹرکس سٟتؠ تصدیق کٔرِو
 biometric_use_password	پاس ورڈ ورتٲوِو
 err_camera	کیمرہ ہیوٚک نہٕ ورتاونہٕ یِتھ۔
 msg_camera_in_call	کیمرہ چھُ وُنۍ کالہِ مَنٛز اِستعمال گژھان۔
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ایپ نیم سپیس چھُ غلط۔
 msg_too_many_unlock_attempts	ان لاک کرنٕچ واریاہ کوششہٕ۔ کینٛہہ کالہٕ پتہٕ کٔرِو بیٚیہِ کوشش۔
 msg_wrong_password	غلط پاس ورڈ، یا محفوظ ڈیٹا چھُ خراب۔
 msg_key_other_identity	یہ پرائیویٹ کی چھِ بیٚیہِ شناختٕچ۔
-msg_biometric_not_available	بایومیٹرک ان لاک چھُ نہٕ دستیاب۔
-msg_biometric_enabled	بایومیٹرک ان لاک گوو آن۔ تُہۍ ہیٚکِو شناختٕچ سکرینہِ پیٹھٕ ان لاک کٔرِتھ۔
 msg_identity_deleted	شناخت آیہ یتھ ڈیوائسہِ پیٹھٕ ڈیلیٹ کرنہٕ
 msg_not_a_copy	سۄ فایل چھَ نہٕ GhalBol اَکاوُنٹ۔
 msg_reveal_key_warning	یٕمِس نِش یہ کی آسہِ، سُہ ہیٚکہِ یہ شناخت قابوٗ کٔرِتھ۔

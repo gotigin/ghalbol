@@ -357,7 +357,12 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(biometric_enable_button)).clicked(actions) {
             self.open_page(cx, "biometric");
         }
+        if self.ui.button(cx, ids!(keep_password_button)).clicked(actions) {
+            self.close_sheet(cx);
+        }
         if self.ui.button(cx, ids!(biometric_disable_button)).clicked(actions) {
+            // Whoever switches it off is not asked again.
+            host::note_fingerprint_offered();
             host::disable_biometric_unlock(&self.namespace);
             self.push_settings_pane(cx);
         }

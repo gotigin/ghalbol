@@ -78,13 +78,12 @@ hint_import_key	निजी चाबी चिपकाईं आ ओकर �
 import_existing_key	पहिले से बनल चाबी इंपोर्ट करीं
 password_hint	पासवर्ड
 private_key_hex	निजी चाबी (हेक्स)
-unlock_with_biometrics	बायोमेट्रिक से अनलॉक करीं
+unlock_with_biometrics	फिंगरप्रिंट से खोलीं
 forgot_password	पासवर्ड भुला गइल?
 delete_identity	एह डिवाइस से पहचान मिटाईं
 delete_identity_warning	एह से रउरा पहचान एह डिवाइस से मिट जाई। निजी चाबी आ ओकर एल्गोरिदम के बिना रउरा संदेश आ संपर्क फेर कबो ना खुली। पहिले चाबी आ एल्गोरिदम सहेज लीं।
 still_unlocking	अबहीं अनलॉक हो रहल बा…
 unlocking	अनलॉक हो रहल बा…
-waiting_for_biometrics	बायोमेट्रिक के इंतजार बा…
 locked_hint	चैट देखे खातिर आपन पासवर्ड लिखीं। नेटवर्क जुड़ल रहेला।
 no_chats_yet	अबहीं कवनो चैट नइखे
 no_chats_body	1:1 चैट शुरू करे खातिर QR स्कैन करीं भा न्योता चिपकाईं।
@@ -139,8 +138,7 @@ your_name_optional	राउर नाम (मरजी से)
 save_display_name	देखावे वाला नाम सहेजीं
 nav_show_key	निजी चाबी देखाईं
 nav_change_password	पासवर्ड बदलीं
-enable_biometric_unlock	बायोमेट्रिक अनलॉक चालू करीं
-disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करीं
+disable_biometric_unlock	फिंगरप्रिंट बंद करीं
 secret_help	गुप्त चाबी देखे खातिर ऐप पासवर्ड चाहीं। बैकअप आपन पासवर्ड के साथे राखीं।
 nav_language	भाषा — एह ऐप के देखावे के भाषा
 nav_log	ऐप लॉग — एह सत्र के जाँच
@@ -157,8 +155,7 @@ status_busy	व्यस्त
 status_away	दूर
 status_in_call	कॉल पर
 clear	मिटाईं
-biometric_unlock	बायोमेट्रिक अनलॉक
-biometric_body	आपन ऐप पासवर्ड लिखीं, फेर फिंगरप्रिंट भा चेहरा से पक्का करीं। राउर पासवर्ड Android Keystore में एन्क्रिप्ट होके रहेला; रउरा कबो भी पासवर्ड से अनलॉक कर सकीले।
+biometric_body	पासवर्ड लिखे के जगह अपना फिंगरप्रिंट भा चेहरा से GhalBol खोलीं। राउर पासवर्ड भी हमेशा काम करी।
 enable	चालू करीं
 changing_password	पासवर्ड बदल रहल बा…
 notify_new_message	नया संदेश
@@ -174,7 +171,6 @@ notify_boot_body	राउर फोन फेर से चालू भइल,
 notify_update_title	GhalBol अपडेट भइल — संदेश मिलत रहे, एह खातिर एकरा के खोलीं
 notify_update_body	अपडेट GhalBol के बंद कर दिहलस। खोल के अनलॉक करे खातिर इहाँ दबाईं। तबले नया संदेश आ कॉल रउरा तक ना पहुँची।
 biometric_prompt_title	GhalBol अनलॉक करीं
-biometric_prompt_subtitle	बायोमेट्रिक से पक्का करीं
 biometric_use_password	पासवर्ड इस्तेमाल करीं
 err_camera	कैमरा इस्तेमाल ना हो सकल।
 msg_camera_in_call	कैमरा अभी कॉल में चलत बा।
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ऐप नेमस्पेस सही नइखे
 msg_too_many_unlock_attempts	अनलॉक करे के बहुत कोसिस हो गइल। तनी देर बाद फेर आजमाईं।
 msg_wrong_password	पासवर्ड गलत बा, भा सहेजल डेटा खराब हो गइल बा।
 msg_key_other_identity	ई निजी चाबी कवनो दोसर पहचान के ह।
-msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नइखे।
-msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू हो गइल। रउरा पहचान वाला स्क्रीन से अनलॉक कर सकीले।
 msg_identity_deleted	पहचान एह डिवाइस से मिटा दिहल गइल
 msg_not_a_copy	ऊ फाइल GhalBol के खाता ना ह।
 msg_reveal_key_warning	जेकरा लगे ई चाबी होई, ऊ एह पहचान के चला सकेला।

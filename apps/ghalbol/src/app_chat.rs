@@ -133,14 +133,14 @@ impl App {
             }
             "key" => host::reveal_secret(&ns, self.paste.trim()),
             "biometric" => {
-                let msg = host::enable_biometric_unlock(&ns, self.paste.trim()).map(|()| {
-                    "Biometric unlock enabled. You can unlock from the identity screen.".into()
-                });
-                if msg.is_ok() {
-                    self.push_settings_pane(cx);
-                    self.push_identity_copy(cx);
-                }
-                msg
+                let password = self.paste.trim().to_string();
+                crate::bg_jobs::start_fingerprint_on(ns, password);
+                return;
+            }
+            crate::app_fingerprint::PAGE => {
+                let password = self.offer_password.clone();
+                crate::bg_jobs::start_fingerprint_on(ns, password);
+                return;
             }
             "copies" | "no_copy" => {
                 self.answer_copies_page(cx, &page);
@@ -183,7 +183,6 @@ impl App {
                 } else if page == "key"
                     || page == "password"
                     || page == "scan"
-                    || page == "biometric"
                 {
                     let msg = i18n::shown(&msg);
                     script_eval!(cx, {
@@ -677,7 +676,7 @@ impl App {
             tx("nav_change_password"),
         );
         let (bio_on, bio_off, secret_help) = (
-            tx("enable_biometric_unlock"),
+            tx("unlock_with_biometrics"),
             tx("disable_biometric_unlock"),
             tx("secret_help"),
         );
@@ -699,6 +698,7 @@ impl App {
         );
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
+        self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
         self.push_invite_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
@@ -1426,6 +1426,8 @@ impl App {
         // Background jobs (Argon2 unlock, delivery RPC, password) finish here.
         self.apply_unlock_outcome(cx);
         self.apply_copies_result(cx);
+        self.take_fingerprint_on(cx);
+        self.ask_fingerprint_when_due(cx);
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {
                 self.show_chat_error(cx, format!("Network: {e}"));
@@ -1506,6 +1508,7 @@ impl App {
         self.paint_chat_notice(cx);
         self.refresh_qr_preview(cx);
         self.take_qr(cx);
+        self.offer_fingerprint(cx);
         self.tell_about_permissions(cx);
         self.tell_about_background(cx);
     }

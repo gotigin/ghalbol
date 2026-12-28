@@ -177,7 +177,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - zu: long encryption banner wording; Downloads "ku-Okulandiwe".
 - xh: least sure; Bhloka/iphasiwedi loans.
 - ig: no tone marks; ọkpụkpọ (invitation) / Kpọọ (Invite tab) to avoid clash with oku (call).
-- all Bantu: i-biometric kept.
+- all Bantu: i-biometric replaced by the word for a fingerprint on 2026-12-28.
 ### sw, am, ha, yo
 - sw: Anwani, Gumzo, nakala rudufu; statuses Nipo/Nina shughuli/Sipo.
 - am: masculine "{name} እየደወለ ነው".
@@ -249,3 +249,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - `search_chats`, `mute_messages`, `unmute_messages`, `mute_hours`, `mute_week`, `mute_always` were added together on 2026-12-27 and have had no native review. Check first that "mute" is about the sound of notices, not the microphone (`mute` is the microphone in a call), and that `mute_always` reads as "until I change it". lep keeps English words for the times; brx, grt, kha, sat, trp and mni need review most.
 ### Sharing the QR picture — all packs
 - `copy_qr_picture`, `save_qr_picture` and `msg_qr_picture_copied` were added together on 2026-12-27, built from the words the packs already had for the QR picture, for copying and for saving. No native review. `share` ("Share invitation") is now shown, as a button and as the title of Android's share menu. Least sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus.
+### Fingerprint — all packs
+- `unlock_with_biometrics`, `disable_biometric_unlock` and `biometric_body` were written anew on 2026-12-28, with the everyday word for a fingerprint instead of "biometrics". No native review. Check first that `unlock_with_biometrics` works as a title and as a button, and that the last sentence of `biometric_body` says that the password keeps working too. Least sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus.

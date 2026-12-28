@@ -78,13 +78,12 @@ hint_import_key	Kleebi privaatvõti ja vali selle algoritm (secp256k1, ed25519 v
 import_existing_key	Impordi olemasolev võti
 password_hint	Parool
 private_key_hex	Privaatvõti (hex)
-unlock_with_biometrics	Ava biomeetriaga
+unlock_with_biometrics	Ava sõrmejäljega
 forgot_password	Unustasid parooli?
 delete_identity	Kustuta identiteet sellest seadmest
 delete_identity_warning	See kustutab sinu identiteedi sellest seadmest. Ilma privaatvõtme ja selle algoritmita ei saa sinu sõnumeid ega kontakte enam kunagi avada. Salvesta enne võti ja algoritm.
 still_unlocking	Avamine kestab…
 unlocking	Avamine…
-waiting_for_biometrics	Biomeetria ootel…
 locked_hint	Vestluste nägemiseks sisesta parool. Võrguühendus jääb alles.
 no_chats_yet	Vestlusi veel pole
 no_chats_body	1:1 vestluse alustamiseks skanni QR või kleebi kutse.
@@ -139,8 +138,7 @@ your_name_optional	Sinu nimi (valikuline)
 save_display_name	Salvesta kuvatav nimi
 nav_show_key	Kuva privaatvõti
 nav_change_password	Muuda parooli
-enable_biometric_unlock	Luba biomeetriline avamine
-disable_biometric_unlock	Keela biomeetriline avamine
+disable_biometric_unlock	Lülita sõrmejälg välja
 secret_help	Salajase võtme vaatamiseks on vaja rakenduse parooli. Hoia varukoopiaid koos parooliga.
 nav_language	Keel — selle rakenduse kuvakeel
 nav_log	Rakenduse logi — seansi diagnostika
@@ -157,8 +155,7 @@ status_busy	Hõivatud
 status_away	Eemal
 status_in_call	Kõnes
 clear	Tühjenda
-biometric_unlock	Biomeetriline avamine
-biometric_body	Sisesta rakenduse parool ja kinnita sõrmejälje või näoga. Sinu parool jääb Android Keystore’is krüpteerituks; parooliga saad avada igal ajal.
+biometric_body	Ava GhalBol parooli tippimise asemel sõrmejälje või näoga. Ka parool töötab alati.
 enable	Luba
 changing_password	Parooli muutmine…
 notify_new_message	Uus sõnum
@@ -174,7 +171,6 @@ notify_boot_body	Telefon taaskäivitus, seega GhalBol peatus. Puuduta siin, et r
 notify_update_title	GhalBol uuendati — ava see, et sõnumeid edasi saada
 notify_update_body	Uuendus sulges rakenduse GhalBol. Puuduta siin, et rakendus avada ja lukust lahti teha. Seni ei jõua uued sõnumid ja kõned sinuni.
 biometric_prompt_title	Ava GhalBol
-biometric_prompt_subtitle	Kinnita biomeetriaga
 biometric_use_password	Kasuta parooli
 err_camera	Kaamerat ei saanud kasutada.
 msg_camera_in_call	Kaamerat kasutab praegu kõne.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Vigane rakenduse nimeruum.
 msg_too_many_unlock_attempts	Liiga palju avamiskatseid. Proovi varsti uuesti.
 msg_wrong_password	Vale parool või salvestatud andmed on rikutud.
 msg_key_other_identity	See privaatvõti kuulub teisele identiteedile.
-msg_biometric_not_available	Biomeetriline avamine pole saadaval.
-msg_biometric_enabled	Biomeetriline avamine on lubatud. Saad avada identiteedikuvalt.
 msg_identity_deleted	Identiteet kustutati sellest seadmest
 msg_not_a_copy	See fail ei ole GhalBoli konto.
 msg_reveal_key_warning	Igaüks, kellel on see võti, saab seda identiteeti kontrollida.

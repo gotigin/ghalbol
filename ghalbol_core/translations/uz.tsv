@@ -84,13 +84,12 @@ hint_import_key	Shaxsiy kalitni qoʻying va uning algoritmini tanlang (secp256k1
 import_existing_key	Mavjud kalitni import qilish
 password_hint	Parol
 private_key_hex	Shaxsiy kalit (hex)
-unlock_with_biometrics	Biometriya bilan ochish
+unlock_with_biometrics	Barmoq izi bilan ochish
 forgot_password	Parolni unutdingizmi?
 delete_identity	Bu qurilmadagi identifikatorni oʻchirish
 delete_identity_warning	Bu identifikatoringizni ushbu qurilmadan oʻchiradi. Shaxsiy kalit va uning algoritmisiz xabarlaringiz va kontaktlaringizni boshqa hech qachon ochib boʻlmaydi. Avval kalit va algoritmni saqlab oling.
 still_unlocking	Qulf hali ochilmoqda…
 unlocking	Qulf ochilmoqda…
-waiting_for_biometrics	Biometriya kutilmoqda…
 locked_hint	Chatlarni koʻrsatish uchun parolingizni kiriting. Tarmoq ulangan holda qoladi.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Ismingiz (ixtiyoriy)
 save_display_name	Koʻrsatiladigan ismni saqlash
 nav_show_key	Shaxsiy kalitni koʻrsatish
 nav_change_password	Parolni oʻzgartirish
-enable_biometric_unlock	Biometrik ochishni yoqish
-disable_biometric_unlock	Biometrik ochishni oʻchirish
+disable_biometric_unlock	Barmoq izini oʻchirish
 secret_help	Maxfiy kalitni koʻrish uchun ilova paroli talab qilinadi. Zaxira nusxalarni parolingiz bilan birga saqlang.
 nav_language	Til — bu ilovaning interfeys tili
 nav_log	Ilova jurnali — seans diagnostikasi
@@ -169,8 +167,7 @@ status_busy	Band
 status_away	Joyida yoʻq
 status_in_call	Qoʻngʻiroqda
 clear	Tozalash
-biometric_unlock	Biometrik ochish
-biometric_body	Ilova parolini kiriting, soʻng barmoq izi yoki yuz orqali tasdiqlang. Parolingiz Android Keystore ichida shifrlangan holda qoladi; istalgan vaqtda parol bilan ham ochishingiz mumkin.
+biometric_body	Parol yozish oʻrniga GhalBolni barmoq izi yoki yuzingiz bilan oching. Parolingiz ham doim ishlaydi.
 enable	Yoqish
 changing_password	Parol oʻzgartirilmoqda…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefoningiz qayta yongani uchun GhalBol toʻxtadi. Uni ochib, 
 notify_update_title	GhalBol yangilandi — xabarlarni olishda davom etish uchun uni oching
 notify_update_body	Yangilanish GhalBol’ni yopib qoʻydi. Uni ochib, qulfini ochish uchun shu yerni bosing. Shunday qilmaguningizcha yangi xabarlar va qoʻngʻiroqlar sizga yetib kelmaydi.
 biometric_prompt_title	GhalBol qulfini ochish
-biometric_prompt_subtitle	Biometriya bilan tasdiqlang
 biometric_use_password	Paroldan foydalanish
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Ilova nomlar fazosi notoʻgʻri.
 msg_too_many_unlock_attempts	Qulfni ochishga urinishlar juda koʻp. Birozdan soʻng qayta urining.
 msg_wrong_password	Parol notoʻgʻri yoki saqlangan maʼlumotlar shikastlangan.
 msg_key_other_identity	Bu maxfiy kalit boshqa identifikatorga tegishli.
-msg_biometric_not_available	Biometrik ochish mavjud emas.
-msg_biometric_enabled	Biometrik ochish yoqildi. Qulfni identifikator ekranidan ochishingiz mumkin.
 msg_identity_deleted	Identifikator bu qurilmadan oʻchirildi
 msg_not_a_copy	Bu fayl GhalBol hisobi emas.
 msg_reveal_key_warning	Bu kalitga ega boʻlgan har kim bu identifikatorni boshqara oladi.

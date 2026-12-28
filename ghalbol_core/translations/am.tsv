@@ -84,13 +84,12 @@ hint_import_key	የግል ቁልፍ ይለጥፉና ስልተ ቀመሩን ይ�
 import_existing_key	ያለ ቁልፍ አስገባ
 password_hint	የይለፍ ቃል
 private_key_hex	የግል ቁልፍ (ሄክስ)
-unlock_with_biometrics	በባዮሜትሪክ ክፈት
+unlock_with_biometrics	በጣት አሻራ ክፈት
 forgot_password	የይለፍ ቃል ረሱ?
 delete_identity	በዚህ መሣሪያ ላይ ያለውን ማንነት ሰርዝ
 delete_identity_warning	ይህ ማንነትዎን ከዚህ መሣሪያ ይሰርዛል። ያለ የግል ቁልፍዎና ስልተ ቀመሩ መልእክቶችዎና እውቂያዎችዎ ዳግም ሊከፈቱ አይችሉም። መጀመሪያ ቁልፉንና ስልተ ቀመሩን ያስቀምጡ።
 still_unlocking	አሁንም በመክፈት ላይ…
 unlocking	በመክፈት ላይ…
-waiting_for_biometrics	ባዮሜትሪክን በመጠበቅ ላይ…
 locked_hint	ውይይቶችን ለማሳየት የይለፍ ቃልዎን ያስገቡ። አውታረ መረቡ እንደተገናኘ ይቆያል።
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	ስምዎ (አማራጭ)
 save_display_name	የማሳያ ስም አስቀምጥ
 nav_show_key	የግል ቁልፍ አሳይ
 nav_change_password	የይለፍ ቃል ቀይር
-enable_biometric_unlock	በባዮሜትሪክ መክፈትን አንቃ
-disable_biometric_unlock	በባዮሜትሪክ መክፈትን አሰናክል
+disable_biometric_unlock	የጣት አሻራን አጥፋ
 secret_help	ሚስጥሩን ለማየት የመተግበሪያ የይለፍ ቃል ያስፈልጋል። ምትኬዎችን ከይለፍ ቃልዎ ጋር ያስቀምጡ።
 nav_language	ቋንቋ — የዚህ መተግበሪያ ማሳያ ቋንቋ
 nav_log	የመተግበሪያ ምዝግብ — የዚህ ክፍለ ጊዜ ምርመራ
@@ -169,8 +167,7 @@ status_busy	ሥራ ላይ ነኝ
 status_away	የለሁም
 status_in_call	ጥሪ ላይ ነኝ
 clear	አጽዳ
-biometric_unlock	በባዮሜትሪክ መክፈት
-biometric_body	የመተግበሪያ የይለፍ ቃልዎን ያስገቡ፣ ከዚያ በጣት አሻራ ወይም በፊት ያረጋግጡ። የይለፍ ቃልዎ በAndroid Keystore ውስጥ እንደተመሰጠረ ይቆያል፤ በማንኛውም ጊዜ በይለፍ ቃልዎ መክፈት ይችላሉ።
+biometric_body	የይለፍ ቃልዎን ከመጻፍ ይልቅ GhalBolን በጣት አሻራዎ ወይም በፊትዎ ይክፈቱ። የይለፍ ቃልዎም ሁልጊዜ ይሠራል።
 enable	አንቃ
 changing_password	የይለፍ ቃል በመቀየር ላይ…
 
@@ -188,7 +185,6 @@ notify_boot_body	ስልክዎ እንደገና ስለጀመረ GhalBol ቆሟል�
 notify_update_title	GhalBol ተዘምኗል — መልዕክቶችን መቀበል ለመቀጠል ይክፈቱት
 notify_update_body	ዝማኔው GhalBolን ዘግቶታል። ለመክፈት እዚህ ይንኩ። ይህን እስኪያደርጉ ድረስ አዲስ መልዕክቶችና ጥሪዎች አይደርሱዎትም።
 biometric_prompt_title	GhalBolን ክፈት
-biometric_prompt_subtitle	በባዮሜትሪክ ያረጋግጡ
 biometric_use_password	የይለፍ ቃል ተጠቀም
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	የመተግበሪያ የስም ቦታው ትክክል
 msg_too_many_unlock_attempts	በጣም ብዙ የመክፈት ሙከራዎች። ትንሽ ቆይተው እንደገና ይሞክሩ።
 msg_wrong_password	የይለፍ ቃሉ የተሳሳተ ነው፣ ወይም የተቀመጠው ውሂብ ተበላሽቷል።
 msg_key_other_identity	ይህ የግል ቁልፍ የሌላ ማንነት ነው።
-msg_biometric_not_available	በባዮሜትሪክ መክፈት አይገኝም።
-msg_biometric_enabled	በባዮሜትሪክ መክፈት ነቅቷል። ከማንነት ገጹ መክፈት ይችላሉ።
 msg_identity_deleted	ማንነቱ ከዚህ መሣሪያ ተሰርዟል
 msg_not_a_copy	ያ ፋይል የGhalBol መለያ አይደለም።
 msg_reveal_key_warning	ይህ ቁልፍ ያለው ማንኛውም ሰው ይህን ማንነት መቆጣጠር ይችላል።

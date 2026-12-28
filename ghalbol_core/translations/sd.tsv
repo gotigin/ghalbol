@@ -78,13 +78,12 @@ hint_import_key	نجي چاٻي پيسٽ ڪريو ۽ ان جو الگورتهم 
 import_existing_key	موجوده چاٻي درآمد ڪريو
 password_hint	پاسورڊ
 private_key_hex	نجي چاٻي (هيڪس)
-unlock_with_biometrics	بائيوميٽرڪس سان ان لاڪ ڪريو
+unlock_with_biometrics	آڱر جي نشان سان کوليو
 forgot_password	پاسورڊ وساري ڇڏيو؟
 delete_identity	هن ڊوائيس تان سڃاڻپ ختم ڪريو
 delete_identity_warning	هي هن ڊوائيس تان اوهان جي سڃاڻپ ختم ڪندو. نجي چاٻي ۽ ان جي الگورتهم کان سواءِ اوهان جا پيغام ۽ رابطا وري ڪڏهن به نه کلندا. پهرين چاٻي ۽ الگورتهم محفوظ ڪريو.
 still_unlocking	اڃا ان لاڪ ٿي رهيو آهي…
 unlocking	ان لاڪ ٿي رهيو آهي…
-waiting_for_biometrics	بائيوميٽرڪس جو انتظار…
 locked_hint	چيٽون ڏسڻ لاءِ پنهنجو پاسورڊ لکو. نيٽ ورڪ ڳنڍيل رهي ٿو.
 no_chats_yet	اڃا ڪا چيٽ ناهي
 no_chats_body	1:1 چيٽ شروع ڪرڻ لاءِ QR اسڪين ڪريو يا دعوت پيسٽ ڪريو.
@@ -139,8 +138,7 @@ your_name_optional	اوهان جو نالو (اختياري)
 save_display_name	ڏيکاريل نالو محفوظ ڪريو
 nav_show_key	نجي چاٻي ڏيکاريو
 nav_change_password	پاسورڊ بدلايو
-enable_biometric_unlock	بائيوميٽرڪ ان لاڪ آن ڪريو
-disable_biometric_unlock	بائيوميٽرڪ ان لاڪ بند ڪريو
+disable_biometric_unlock	آڱر جو نشان بند ڪريو
 secret_help	ڳجهي چاٻي ڏسڻ لاءِ ايپ پاسورڊ ضروري آهي. بيڪ اپ پنهنجي پاسورڊ سان گڏ رکو.
 nav_language	ٻولي — هن ايپ جي ڏيکاءَ واري ٻولي
 nav_log	ايپ لاگ — سيشن جي جاچ جي معلومات
@@ -157,8 +155,7 @@ status_busy	مصروف
 status_away	پري
 status_in_call	ڪال تي
 clear	صاف ڪريو
-biometric_unlock	بائيوميٽرڪ ان لاڪ
-biometric_body	پنهنجو ايپ پاسورڊ لکو، پوءِ آڱر جي نشان يا چهري سان تصديق ڪريو. اوهان جو پاسورڊ Android Keystore ۾ انڪرپٽ ٿيل رهي ٿو؛ اوهان ڪنهن به وقت پاسورڊ سان به ان لاڪ ڪري سگهو ٿا.
+biometric_body	پاسورڊ لکڻ بدران پنهنجي آڱر جي نشان يا چهري سان GhalBol کوليو. اوهان جو پاسورڊ به هميشه ڪم ڪندو.
 enable	آن ڪريو
 changing_password	پاسورڊ بدلايو پيو وڃي…
 notify_new_message	نئون پيغام
@@ -174,7 +171,6 @@ notify_boot_body	اوهان جو فون ٻيهر شروع ٿيو، تنهن ڪر
 notify_update_title	GhalBol اپڊيٽ ٿيو — پيغام ملندا رهن، ان لاءِ ان کي کوليو
 notify_update_body	اپڊيٽ GhalBol کي بند ڪري ڇڏيو. ان کي کولڻ ۽ ان لاڪ ڪرڻ لاءِ هتي ٽيپ ڪريو. جيستائين اوهان ائين نٿا ڪريو، نوان پيغام ۽ ڪالون اوهان تائين نه پهچنديون.
 biometric_prompt_title	GhalBol ان لاڪ ڪريو
-biometric_prompt_subtitle	بائيوميٽرڪس سان تصديق ڪريو
 biometric_use_password	پاسورڊ استعمال ڪريو
 err_camera	ڪئميرا استعمال نه ٿي سگهيو.
 msg_camera_in_call	ڪئميرا هن وقت ڪال ۾ استعمال ٿي رهي آهي.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ايپ نيم اسپيس صحيح ناهي.
 msg_too_many_unlock_attempts	ان لاڪ جون تمام گهڻيون ڪوششون ٿي ويون. ٿوري دير کان پوءِ ٻيهر ڪوشش ڪريو.
 msg_wrong_password	پاسورڊ غلط آهي، يا محفوظ ٿيل ڊيٽا خراب ٿي وئي آهي.
 msg_key_other_identity	هيءَ نجي چاٻي ڪنهن ٻي سڃاڻپ جي آهي.
-msg_biometric_not_available	بائيوميٽرڪ ان لاڪ دستياب ناهي.
-msg_biometric_enabled	بائيوميٽرڪ ان لاڪ آن ٿي ويو. اوهان سڃاڻپ واري اسڪرين تان ان لاڪ ڪري سگهو ٿا.
 msg_identity_deleted	هن ڊوائيس تان سڃاڻپ ختم ڪئي وئي
 msg_not_a_copy	اها فائل GhalBol جو اڪائونٽ ناهي.
 msg_reveal_key_warning	جنهن وٽ به هي چاٻي هجي، اهو هن سڃاڻپ کي استعمال ڪري سگهي ٿو.

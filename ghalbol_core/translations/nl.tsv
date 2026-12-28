@@ -78,13 +78,12 @@ hint_import_key	Plak een privésleutel en kies het algoritme ervan (secp256k1, e
 import_existing_key	Bestaande sleutel importeren
 password_hint	Wachtwoord
 private_key_hex	Privésleutel (hex)
-unlock_with_biometrics	Ontgrendelen met biometrie
+unlock_with_biometrics	Ontgrendelen met vingerafdruk
 forgot_password	Wachtwoord vergeten?
 delete_identity	Identiteit op dit apparaat verwijderen
 delete_identity_warning	Hiermee wordt je identiteit van dit apparaat verwijderd. Zonder je privésleutel en het bijbehorende algoritme kunnen je berichten en contacten nooit meer worden geopend. Bewaar eerst de sleutel en het algoritme.
 still_unlocking	Nog bezig met ontgrendelen…
 unlocking	Ontgrendelen…
-waiting_for_biometrics	Wachten op biometrie…
 locked_hint	Voer je wachtwoord in om je chats te zien. De netwerkverbinding blijft actief.
 no_chats_yet	Nog geen chats
 no_chats_body	Scan een QR-code of plak een uitnodiging om een 1:1-chat te starten.
@@ -139,8 +138,7 @@ your_name_optional	Je naam (optioneel)
 save_display_name	Weergavenaam opslaan
 nav_show_key	Privésleutel tonen
 nav_change_password	Wachtwoord wijzigen
-enable_biometric_unlock	Biometrisch ontgrendelen inschakelen
-disable_biometric_unlock	Biometrisch ontgrendelen uitschakelen
+disable_biometric_unlock	Vingerafdruk uitschakelen
 secret_help	Het app-wachtwoord is nodig om het geheim te bekijken. Bewaar back-ups samen met je wachtwoord.
 nav_language	Taal — weergavetaal van deze app
 nav_log	App-logboek — diagnose van deze sessie
@@ -157,8 +155,7 @@ status_busy	Bezet
 status_away	Afwezig
 status_in_call	In gesprek
 clear	Wissen
-biometric_unlock	Biometrisch ontgrendelen
-biometric_body	Voer je app-wachtwoord in en bevestig daarna met vingerafdruk of gezicht. Je wachtwoord blijft versleuteld in de Android Keystore; je kunt altijd nog met je wachtwoord ontgrendelen.
+biometric_body	Open GhalBol met je vingerafdruk of gezicht in plaats van je wachtwoord te typen. Je wachtwoord werkt ook altijd.
 enable	Inschakelen
 changing_password	Wachtwoord wijzigen…
 notify_new_message	Nieuw bericht
@@ -174,7 +171,6 @@ notify_boot_body	Je telefoon is opnieuw opgestart, daardoor is GhalBol gestopt. 
 notify_update_title	GhalBol is bijgewerkt — open de app om berichten te blijven ontvangen
 notify_update_body	De update heeft GhalBol gesloten. Tik hier om de app te openen en te ontgrendelen. Tot die tijd komen nieuwe berichten en oproepen niet bij je aan.
 biometric_prompt_title	GhalBol ontgrendelen
-biometric_prompt_subtitle	Bevestig met biometrie
 biometric_use_password	Wachtwoord gebruiken
 err_camera	De camera kon niet worden gebruikt.
 msg_camera_in_call	De camera wordt gebruikt door de oproep.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Ongeldige app-naamruimte.
 msg_too_many_unlock_attempts	Te veel ontgrendelpogingen. Probeer het zo opnieuw.
 msg_wrong_password	Verkeerd wachtwoord, of de opgeslagen gegevens zijn beschadigd.
 msg_key_other_identity	Deze privésleutel hoort bij een andere identiteit.
-msg_biometric_not_available	Biometrisch ontgrendelen is niet beschikbaar.
-msg_biometric_enabled	Biometrisch ontgrendelen is ingeschakeld. Je kunt ontgrendelen vanaf het identiteitsscherm.
 msg_identity_deleted	Identiteit van dit apparaat verwijderd
 msg_not_a_copy	Dat bestand is geen GhalBol-account.
 msg_reveal_key_warning	Iedereen met deze sleutel kan deze identiteit overnemen.
