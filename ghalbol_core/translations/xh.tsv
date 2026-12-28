@@ -438,6 +438,8 @@ key_opens	Isitshixo sakho sabucala kunye ne-algorithm yaso sivula i-akhawunti ya
 key_no_copy	Isitshixo sisodwa asibuyisi abantu onxibelelana nabo nemiyalezo. Ukuba unayo nefayile enephasiwedi, khetha loo fayile kuqala.
 fresh_body	I-akhawunti yakho endala ihlala kwesi sixhobo. Iphasiwedi yayo okanye isitshixo sayo sabucala siyayivula kwakhona.
 copy_or_new	Ungayivula kwakhona i-akhawunti yakho endala okanye uqale ngentsha.
+accounts_choose	Le phasiwedi ivula ii-akhawunti ezingaphezu kwenye. Khetha enye.
+account_used	Igqityelwe ukusetyenziswa: {when}
 old_delete	Cima i-akhawunti endala
 old_delete_body	I-akhawunti yakho endala iza kucinywa kwesi sixhobo nakugcino lwakho lweGoogle. Akukho mntu unokukubuyisela oku, nathi asikwazi. Ifayile ye-akhawunti oyigcinileyo isayivula.
 copy_delete_waits	Ifowuni yakho icima ikopi endala ekuGoogle xa isenza ugcino olulandelayo, ngesiqhelo kwiiyure ezimbalwa. Yigcine i-app kude kube ngelo xesha, kungenjalo i-akhawunti endala ingabuya.

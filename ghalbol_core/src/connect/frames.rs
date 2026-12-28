@@ -790,11 +790,12 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
                 );
             } else {
                 // Outgoing ring declined / hung up before media started.
-                crate::call_history::record_ring_outcome(
+                crate::call_history::record_ring_told(
                     &cid,
                     &parsed.sender_public_key_hex,
                     prior_video,
                     history_reason,
+                    Some(parsed.created_at_ms),
                 );
                 crate::call_state::clear_peer(&parsed.sender_public_key_hex);
                 emit_call_media(

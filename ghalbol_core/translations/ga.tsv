@@ -416,6 +416,8 @@ key_opens	Osclaíonn d'eochair phríobháideach lena halgartam do chuntas agus g
 key_no_copy	Ní thugann an eochair léi féin teagmhálacha ná teachtaireachtaí ar ais. Má tá comhad le pasfhocal agat freisin, roghnaigh an comhad sin ar dtús.
 fresh_body	Fanann do sheanchuntas ar an ngléas seo. Osclaíonn a phasfhocal nó a eochair phríobháideach arís é.
 copy_or_new	Is féidir leat do sheanchuntas a oscailt arís nó tosú le ceann nua.
+accounts_choose	Osclaíonn an pasfhocal seo níos mó ná cuntas amháin. Roghnaigh ceann.
+account_used	Úsáidte go deireanach: {when}
 old_delete	Scrios an seanchuntas
 old_delete_body	Scriosfar do sheanchuntas ón ngléas seo agus ó do chúltaca Google. Ní féidir le duine ar bith é seo a chealú, ní féidir linne fiú. Osclaíonn comhad cuntais a shábháil tú é fós.
 copy_delete_waits	Scriosann d'fhón an tseanchóip ag Google leis an gcéad chúltaca eile, laistigh de chúpla uair an chloig de ghnáth. Coinnigh an aip go dtí sin, nó d'fhéadfadh an seanchuntas teacht ar ais.

@@ -78,6 +78,7 @@ pub fn add_contact(
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        imported: false,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     if saved.last_message_at_ms.is_none() {
@@ -117,6 +118,7 @@ pub fn rename_contact(
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        imported: false,
     };
     let _ = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     Ok(())
@@ -158,6 +160,7 @@ pub fn remove_contact(app_namespace: &str, public_key_hex: &str) -> Result<(), S
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        imported: false,
     };
     contacts_v1::remove_contact(app_namespace, &contact).map_err(|e| e.to_string())
 }

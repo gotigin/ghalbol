@@ -438,6 +438,8 @@ key_opens	A privát kulcsod az algoritmusával együtt jelszó nélkül megnyitj
 key_no_copy	A kulcs egymagában nem hozza vissza a névjegyeket és az üzeneteket. Ha jelszavas fájlod is van, először azt válaszd ki.
 fresh_body	A régi fiókod ezen az eszközön marad. A jelszava vagy a privát kulcsa újra megnyitja.
 copy_or_new	Újra megnyithatod a régi fiókodat, vagy kezdhetsz egy újjal.
+accounts_choose	Ez a jelszó több fiókot is megnyit. Válassz egyet.
+account_used	Utolsó használat: {when}
 old_delete	A régi fiók törlése
 old_delete_body	A régi fiókod törlődik erről az eszközről és a Google biztonsági mentésedből. Ezt senki sem tudja visszavonni, még mi sem. Az általad mentett fiókfájl továbbra is megnyitja.
 copy_delete_waits	A telefonod a következő biztonsági mentéskor törli a régi másolatot a Google-nál, általában néhány órán belül. Addig tartsd meg az alkalmazást, különben a régi fiók visszajöhet.

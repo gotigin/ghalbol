@@ -416,6 +416,8 @@ key_opens	La teva clau privada amb el seu algorisme obre el teu compte i totes l
 key_no_copy	La clau sola no recupera els contactes ni els missatges. Si també tens un fitxer amb contrasenya, tria primer aquell fitxer.
 fresh_body	El teu compte antic es queda en aquest dispositiu. La seva contrasenya o la seva clau privada el torna a obrir.
 copy_or_new	Pots tornar a obrir el teu compte antic o començar amb un de nou.
+accounts_choose	Aquesta contrasenya obre més d'un compte. Tria'n un.
+account_used	Fet servir per última vegada: {when}
 old_delete	Suprimeix el compte antic
 old_delete_body	El teu compte antic se suprimirà d'aquest dispositiu i de la teva còpia de seguretat de Google. Ningú no ho pot desfer, ni tan sols nosaltres. Un fitxer del compte que hagis desat encara l'obre.
 copy_delete_waits	El telèfon suprimeix la còpia antiga a Google amb la pròxima còpia de seguretat, normalment en poques hores. Conserva l'aplicació fins llavors, o el compte antic pot tornar.

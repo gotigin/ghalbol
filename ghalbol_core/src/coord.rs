@@ -929,6 +929,8 @@ mod tests {
 
     #[test]
     fn a_refusing_server_is_told_from_a_silent_one() {
+        // Else the port just closed may become that of a counting server, which counts the visit.
+        let _no_counting_server = crate::coord_runtime::lookup_backoff_test_lock();
         let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap();
         let http = build_http_client("localhost", false, None, true).unwrap();
         let err = http.get(format!("https://{closed}/health")).send().unwrap_err();
@@ -1020,7 +1022,9 @@ mod tests {
         let client = CoordHttpClient::new(&base, false).unwrap();
         let url = format!("{base}/health");
         // Not as in a call: on a busy machine that could already make a second connection.
-        assert!(client.ask(&|http| http.get(&url), true).is_ok());
+        let first = client.ask(&|http| http.get(&url), true).ok().unwrap();
+        // As the app does: only a connection whose answer was read to its end is used again.
+        first.text().unwrap();
         old_are_silent.store(true, Ordering::SeqCst);
         let began = Instant::now();
         assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());

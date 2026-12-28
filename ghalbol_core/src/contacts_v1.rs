@@ -96,6 +96,8 @@ pub struct SavedContact {
     pub your_turn: bool,
     /// No notices of new messages before this time ([`set_contact_muted`]); `i64::MAX` is for good.
     pub muted_until_ms: Option<i64>,
+    /// Came with a contacts file, so without a message they stand below everybody else.
+    pub imported: bool,
 }
 
 impl SavedContact {
@@ -116,6 +118,7 @@ impl SavedContact {
             hide_address: false,
             your_turn: false,
             muted_until_ms: None,
+            imported: false,
         }
     }
 
@@ -178,6 +181,9 @@ impl SavedContact {
         }
         if let Some(t) = self.chat_room_exit_at_ms {
             m["chat_room_exit_at_ms"] = Value::Number(t.into());
+        }
+        if self.imported {
+            m["imported"] = Value::Bool(true);
         }
         m
     }
@@ -244,6 +250,7 @@ impl SavedContact {
                 obj.get("unread_count").and_then(|v| v.as_u64()).is_some_and(|n| n > 0)
             }),
             muted_until_ms: obj.get("muted_until_ms").and_then(|v| v.as_i64()),
+            imported: obj.get("imported").and_then(|v| v.as_bool()).unwrap_or(false),
         })
     }
 }
@@ -396,6 +403,7 @@ fn merge_loaded_contacts(a: &SavedContact, b: &SavedContact) -> SavedContact {
         hide_address: a.hide_address || b.hide_address,
         your_turn: newer.your_turn,
         muted_until_ms: a.muted_until_ms.max(b.muted_until_ms),
+        imported: a.imported && b.imported,
     }
 }
 
@@ -629,7 +637,12 @@ pub(crate) fn add_people(app_namespace: &str, people: Vec<SavedContact>) -> Resu
             let id = identity_of(&person);
             let Some(at) = id.as_ref().and_then(|id| places.get(id).copied()) else {
                 places.extend(id.map(|id| (id, list.len())));
-                list.push(SavedContact { created_at_ms: Some(now), updated_at_ms: Some(now), ..person });
+                list.push(SavedContact {
+                    created_at_ms: Some(now),
+                    updated_at_ms: Some(now),
+                    imported: true,
+                    ..person
+                });
                 added.extend(list.last().cloned());
                 continue;
             };
@@ -643,6 +656,7 @@ pub(crate) fn add_people(app_namespace: &str, people: Vec<SavedContact>) -> Resu
                 // Until now a stranger who wrote, or a removed contact.
                 here.created_at_ms = Some(now);
                 here.updated_at_ms = Some(now);
+                here.imported = true;
                 added.push(here.clone());
             }
         }
@@ -696,8 +710,11 @@ pub(crate) fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, 
         })?;
     }
     // By the last message or call, or since when somebody is here. Not by the last change: opening a
-    // chat, a new name or a new status moves nobody.
-    list.sort_by_key(|c| std::cmp::Reverse(c.last_message_at_ms.or(c.created_at_ms).unwrap_or(0)));
+    // chat, a new name or a new status moves nobody. A whole file of people must not bury the chats.
+    list.sort_by_key(|c| {
+        let at = c.last_message_at_ms.or(c.created_at_ms).unwrap_or(0);
+        (c.imported && c.last_message_at_ms.is_none(), std::cmp::Reverse(at))
+    });
     Ok(list)
 }
 
@@ -856,6 +873,7 @@ pub fn upsert_contact(
             hide_address: base.hide_address,
             your_turn: base.your_turn,
             muted_until_ms: base.muted_until_ms,
+            imported: base.imported,
         };
         if let Some(i) = idx {
             list[i] = next.clone();
@@ -921,6 +939,7 @@ pub fn merge_discovered_peer_id(
             hide_address: false,
             your_turn: false,
             muted_until_ms: None,
+            imported: false,
         },
     )?;
     Ok(())
@@ -1223,6 +1242,7 @@ fn record_preview(
             hide_address: c.hide_address,
             your_turn,
             muted_until_ms: c.muted_until_ms,
+            imported: c.imported,
         };
         Ok(((), all))
     })
@@ -1347,6 +1367,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1368,6 +1389,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1391,6 +1413,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1422,6 +1445,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1459,6 +1483,27 @@ mod tests {
     }
 
     #[test]
+    fn imported_people_stand_below_the_others_until_they_write() {
+        let iso = Isolate::new();
+        let ns = "test.contacts.imported";
+        create_or_unlock_identity_v1(&iso.cfg(ns), "river lamp").unwrap();
+        let key = || crate::create_keystore_v1("pw", None).unwrap().1.identity_wire();
+        let [chat, by_hand, ada, bo] = [key(), key(), key(), key()];
+        for key in [&chat, &by_hand] {
+            upsert_contact(ns, SavedContact { created_at_ms: Some(2), ..contact("x", key) }).unwrap();
+        }
+        record_inbound_preview(ns, &chat, "hi", true, Some(1)).unwrap();
+        add_people(ns, vec![contact("Ada", &ada), contact("Bo", &bo)]).unwrap();
+        let order = || -> Vec<String> { list_contacts(ns).unwrap().into_iter().map(|c| c.public_key_hex).collect() };
+        assert_eq!(order(), [&by_hand, &chat, &ada, &bo].map(String::clone));
+        // A new name moves nobody up, a message does.
+        upsert_contact(ns, contact("Bo B", &bo)).unwrap();
+        assert_eq!(order(), [&by_hand, &chat, &ada, &bo].map(String::clone));
+        record_inbound_preview(ns, &bo, "hi", true, Some(now_ms())).unwrap();
+        assert_eq!(order(), [&bo, &by_hand, &chat, &ada].map(String::clone));
+    }
+
+    #[test]
     fn set_contact_trust_updates_flags() {
         let iso = Isolate::new();
         let ns = "dev.contacts.trust";
@@ -1482,6 +1527,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1518,6 +1564,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1541,6 +1588,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1566,6 +1614,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1654,6 +1703,7 @@ mod tests {
                             hide_address: false,
                             your_turn: false,
                             muted_until_ms: None,
+                            imported: false,
                         },
                     )
                 })
@@ -1692,6 +1742,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1715,6 +1766,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1839,6 +1891,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
@@ -1890,6 +1943,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();

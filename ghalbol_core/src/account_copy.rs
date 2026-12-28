@@ -354,6 +354,16 @@ pub(crate) fn has_password(file: &[u8], password: &str) -> bool {
     parts.add(file).and_then(|()| parts.lock()).is_ok_and(|l| l.keystore.unlock_and_name(password).is_ok())
 }
 
+/// The account in the copy, if this app password opens it, with the name its owner chose.
+pub(crate) fn whose(file: &[u8], password: &str) -> Option<(DecryptedIdentity, Option<String>)> {
+    let mut parts = Parts::default();
+    parts.add(file).ok()?;
+    let (_, ident) = parts.lock().ok()?.keystore.unlock_and_name(password).ok()?;
+    let account = open_json(&StoreKey::from_identity(&ident), ACCOUNT_LABEL, parts.account.as_deref()?).ok();
+    let name = account.and_then(|a| preferences_v1::display_name_in_copy(&a["settings"]));
+    Some((ident, name))
+}
+
 /// Whether the copy is of this account.
 pub(crate) fn belongs_to(file: &[u8], ident: &DecryptedIdentity) -> bool {
     let mut parts = Parts::default();

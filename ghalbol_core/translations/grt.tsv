@@ -438,6 +438,8 @@ key_opens	Nang·ni chabi mesokgijagipa uni algorithm baksa password gri nang·ni
 key_no_copy	Chabi-san contact aro message-rangko ra·bapilja. Password donggipa file-ba dongode, skang ua file-ko seokbo.
 fresh_body	Nang·ni gitcham account ia device-ona dongskagen. Uni password ba chabi mesokgijagipa uko khulitaigen.
 copy_or_new	Nang·ni gitcham account-ko khulitaina ba gital-chi a·bachengna man·gen.
+accounts_choose	Ia password account sana bate khulia. Sako seokbo.
+account_used	Bon·kamgipa jakkalani: {when}
 old_delete	Gitcham account-ko galbo
 old_delete_body	Nang·ni gitcham account-ko ia device-oni aro nang·ni Google backup-oni galgen. Iako sawaba pitaina man·ja, chingaba man·ja. Na·a rakkigipa account file uko da·oba khuligen.
 copy_delete_waits	Nang·ni phone Google-o donggipa gitcham copy-ko ja·manni backup baksa gala, bang·bata kan·dikkisa ghontarangni gisepo. Uanona app-ko rakkibo, ong·jaode gitcham account re·bataina man·a.

@@ -416,6 +416,8 @@ key_opens	Jūsų privatusis raktas su savo algoritmu atidaro jūsų paskyrą ir 
 key_no_copy	Vien raktas negrąžina kontaktų ir žinučių. Jei turite ir failą su slaptažodžiu, pirmiausia pasirinkite tą failą.
 fresh_body	Jūsų senoji paskyra lieka šiame įrenginyje. Jos slaptažodis arba privatusis raktas vėl ją atidaro.
 copy_or_new	Galite vėl atidaryti senąją paskyrą arba pradėti su nauja.
+accounts_choose	Šis slaptažodis atidaro kelias paskyras. Pasirinkite vieną.
+account_used	Paskutinį kartą naudota: {when}
 old_delete	Ištrinti senąją paskyrą
 old_delete_body	Jūsų senoji paskyra bus ištrinta iš šio įrenginio ir iš jūsų Google atsarginės kopijos. Niekas negali to atšaukti, net ir mes. Jūsų išsaugotas paskyros failas ją vis tiek atidarys.
 copy_delete_waits	Telefonas ištrina senąją kopiją iš Google darydamas kitą atsarginę kopiją, paprastai per kelias valandas. Iki tol nepašalinkite programos, kitaip senoji paskyra gali sugrįžti.

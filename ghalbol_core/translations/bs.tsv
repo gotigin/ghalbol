@@ -438,6 +438,8 @@ key_opens	Vaš privatni ključ sa svojim algoritmom otvara vaš račun i svaku n
 key_no_copy	Sam ključ ne vraća kontakte i poruke. Ako imate i datoteku s lozinkom, prvo izaberite nju.
 fresh_body	Vaš stari račun ostaje na ovom uređaju. Njegova lozinka ili privatni ključ ga ponovo otvara.
 copy_or_new	Možete ponovo otvoriti stari račun ili početi s novim.
+accounts_choose	Ova lozinka otvara više računa. Izaberite jedan.
+account_used	Zadnji put korišteno: {when}
 old_delete	Izbriši stari račun
 old_delete_body	Vaš stari račun će biti izbrisan s ovog uređaja i iz vaše Google sigurnosne kopije. Niko to ne može poništiti, čak ni mi. Datoteka računa koju ste sačuvali i dalje ga otvara.
 copy_delete_waits	Telefon briše staru kopiju kod Googlea pri sljedećem sigurnosnom kopiranju, obično za nekoliko sati. Zadržite aplikaciju do tada, inače se stari račun može vratiti.

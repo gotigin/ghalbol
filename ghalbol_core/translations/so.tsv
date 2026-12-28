@@ -438,6 +438,8 @@ key_opens	Furahaaga gaarka ah iyo algorithm-kiisu waxay furaan akoonkaaga iyo ko
 key_no_copy	Furaha keligiis ma soo celiyo xiriirrada iyo fariimaha. Haddii aad sidoo kale hayso fayl leh erayga sirta, marka hore dooro faylkaas.
 fresh_body	Akoonkaagii hore wuxuu ku hadhayaa qalabkan. Eraygiisa sirta ah ama furihiisa gaarka ah ayaa mar kale furaya.
 copy_or_new	Waad furi kartaa akoonkaagii hore mar kale ama mid cusub ku bilaabi kartaa.
+accounts_choose	Eraygan sirta ah wuxuu furaa wax ka badan hal akoon. Mid dooro.
+account_used	Markii ugu dambaysay ee la isticmaalay: {when}
 old_delete	Tirtir akoonkii hore
 old_delete_body	Akoonkaagii hore waa laga tirtiri doonaa qalabkan iyo kaydkaaga Google. Cidna dib uma celin karto, xitaa annagu. Faylka akoonka ee aad kaydsatay weli wuu furayaa.
 copy_delete_waits	Telefoonkaagu wuxuu tirtiraa koobigii hore ee Google marka uu kaydka xiga sameeyo, badanaa saacado yar gudahood. Ilaa markaas hay app-ka, haddii kale akoonkii hore wuu soo noqon karaa.

@@ -624,6 +624,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -825,6 +826,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -1000,6 +1002,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -1604,6 +1607,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(
@@ -1678,6 +1682,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         let line = StoredChatLine {
@@ -1749,6 +1754,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(
@@ -1903,6 +1909,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(
@@ -2032,6 +2039,26 @@ pub(crate) mod tests {
         record_ring_outcome("blocked", PK_A, false, "missed");
         assert_eq!(shown(), 2);
         crate::message_notify::test_reset_inbound_notify_counts();
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn missed_calls_of_a_closed_account_stand_at_their_own_time() {
+        use crate::call_history::{record_ring_outcome, record_ring_told};
+        const NS: &str = "test.missed.call.late";
+        let _store = isolated_store(NS);
+        crate::host::add_contact(NS, PK_A, None).unwrap();
+        let now = crate::call_state::now_ms();
+        record_ring_outcome("mine", PK_A, false, "no_answer");
+        for (id, minutes) in [("second", 10), ("first", 70)] {
+            record_ring_told(id, PK_A, false, "remote_hangup", Some(now - minutes * 60_000));
+        }
+        let rows = crate::dm_transcript_store::load_merged(NS, &[PK_A.to_string()], None).unwrap();
+        let rows: Vec<_> = rows.iter().map(|r| (r.message_id.as_deref().unwrap(), r.created_at_ms.unwrap())).collect();
+        assert_eq!(rows[..2], [("call-first", now - 70 * 60_000), ("call-second", now - 10 * 60_000)]);
+        assert_eq!(rows[2].0, "call-mine");
+        let row = crate::host::list_roster(NS).unwrap().remove(0);
+        assert_eq!((row.unread, crate::host::is_missed_call(&row.preview)), (2, false), "the newest stays on top");
         clear_p2p_handler_context();
     }
 
