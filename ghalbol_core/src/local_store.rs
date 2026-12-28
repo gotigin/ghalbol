@@ -8,7 +8,7 @@
 //! the file's purpose are authenticated, so one sealed file cannot stand in for another.
 
 use std::fs;
-use std::io::{self, Write};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 
 use chacha20poly1305::aead::{AeadInPlace, KeyInit};
@@ -190,6 +190,13 @@ pub(crate) struct Document<'a> {
     pub max_bytes: u64,
 }
 
+/// One save of a [`Document`].
+#[derive(Clone, PartialEq, Eq)]
+pub(crate) struct Stamp {
+    path: PathBuf,
+    header: [u8; HEADER_LEN],
+}
+
 /// An unencrypted file we could not parse. It is kept, sealed, in case it can be repaired.
 pub(crate) struct Unreadable {
     name: String,
@@ -244,6 +251,18 @@ impl Document<'_> {
             return None;
         }
         key.open(self.label, fs::read(&path).ok()?).ok().map(Zeroizing::new)
+    }
+
+    /// Tells one save from every other: the nonce of the sealed file. `None` when there is no such
+    /// file, or the store has to be looked at under its lock.
+    pub(crate) fn stamp(&self, key: &StoreKey) -> Option<Stamp> {
+        if self.has_plain() {
+            return None;
+        }
+        let path = self.sealed_path(key);
+        let mut header = [0u8; HEADER_LEN];
+        fs::File::open(&path).ok()?.read_exact(&mut header).ok()?;
+        Some(Stamp { path, header })
     }
 
     pub(crate) fn write(&self, key: &StoreKey, plain: &[u8]) -> io::Result<()> {

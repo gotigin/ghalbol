@@ -71,6 +71,10 @@ Only contacts who are announced now are dialed, never cached addresses:
 
 - `ServiceResolved` for the name of a contact → open one LAN TCP connection (in-flight
   guard per identity; no parallel dial storm).
+- Contacts count from the moment they change (`follow_contacts`, checked every second). Every
+  announcement heard is remembered (at most 1,024), because whose it is can only be told once its
+  owner is a contact: whoever is added, imported or unblocked is dialed at once, whoever is removed
+  or blocked is forgotten. "Hide my address" is still asked before every dial.
 - `ServiceRemoved` → close the LAN socket for that peer. **Delivery WS and WAN bridge are not
   touched** (see invariant below).
 

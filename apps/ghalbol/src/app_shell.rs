@@ -1515,6 +1515,7 @@ impl App {
         self.add_pk.clear();
         self.add_alias.clear();
         self.contact_rows = None;
+        self.lists = Default::default();
         self.contacts_file = Default::default();
         self.search.clear();
         self.forget_search();
@@ -1642,6 +1643,7 @@ impl App {
     pub(crate) fn start_sheet_page(&mut self, cx: &mut Cx, page: &str) {
         if self.page != page {
             self.ui.view(cx, ids!(sheet_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+            self.lists.people = Default::default();
             // They share their fields too: "Paste invitation link" must not open with the own link
             // that "Show QR invitation" left there.
             self.empty_sheet_fields(cx);

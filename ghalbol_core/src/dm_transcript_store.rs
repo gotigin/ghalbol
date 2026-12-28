@@ -159,6 +159,7 @@ const MAX_PAGE: usize = 500;
 /// The UI grows `limit` on scroll-up rather than fetching the entire transcript at
 /// once; the full merged set is still read from disk, but only a bounded window is
 /// serialized to the UI, which is the dominant rendering cost.
+#[cfg(test)]
 pub fn thread_view_limited(
     app_namespace: &str,
     conversation_keys: &[String],

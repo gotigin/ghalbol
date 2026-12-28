@@ -1050,39 +1050,53 @@ pub fn blocking_upload_history(
     })
 }
 
-pub fn blocking_upload_availability(
+/// Tell the people of `to` a status, one after another over one connection, while `current` holds.
+/// Returns how many it did not reach the mailbox for. An error when there is no connection.
+pub(crate) fn blocking_upload_availability(
     url: &str,
-    recipient_wire: &str,
+    to: &[String],
     status: &str,
     updated_at_ms: i64,
-    message_id: &str,
-    ttl_secs: Option<u64>,
-) -> Result<Value, String> {
-    let url = url.to_string();
-    let recipient_wire = recipient_wire.to_string();
-    let status = status.to_string();
-    let message_id = message_id.to_string();
-    on_delivery_io_thread(move || {
-        crate::rustls_init::ensure_rustls_crypto_provider();
-        let ws_url = ws_url_from_base(&url);
-        let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
-        let rt = tokio::runtime::Builder::new_multi_thread()
-            .enable_all()
-            .build()
-            .map_err(|e| format!("tokio: {e}"))?;
-        rt.block_on(async {
-            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-            session
-                .upload_availability(
-                    &ident,
-                    &message_id,
-                    &recipient_wire,
-                    &status,
-                    updated_at_ms,
-                    ttl_secs,
-                )
-                .await
-        })
+    ttl_secs: u64,
+    current: impl Fn() -> bool,
+) -> Result<usize, String> {
+    crate::rustls_init::ensure_rustls_crypto_provider();
+    let ws_url = ws_url_from_base(url);
+    let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .map_err(|e| format!("tokio: {e}"))?;
+    rt.block_on(async {
+        /// Then the mailbox takes none, and each try costs a new connection.
+        const MOST_IN_A_ROW: usize = 5;
+        let (mut failed, mut in_a_row) = (0, 0);
+        let mut session = None;
+        for (n, recipient) in to.iter().enumerate() {
+            if !current() {
+                break;
+            }
+            if in_a_row == MOST_IN_A_ROW {
+                return Ok(failed + to.len() - n);
+            }
+            let open = match session.take() {
+                Some(open) => open,
+                None => connect_and_auth(&ws_url, &ident, None).await?,
+            };
+            let open = session.insert(open);
+            let id = format!("avail-{updated_at_ms}-{}", &recipient[recipient.len().saturating_sub(24)..]);
+            let sent = open
+                .upload_availability(&ident, &id, recipient, status, updated_at_ms, Some(ttl_secs))
+                .await;
+            in_a_row = if sent.is_err() { in_a_row + 1 } else { 0 };
+            if let Err(e) = sent {
+                native_log::debug("delivery", format!("availability to {}: {e}", crate::flow_log::short_hex(recipient)));
+                failed += 1;
+                // The connection may be gone, or out of step.
+                session = None;
+            }
+        }
+        Ok(failed)
     })
 }
 

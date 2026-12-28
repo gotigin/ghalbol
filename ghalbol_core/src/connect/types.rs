@@ -55,7 +55,7 @@ pub type GossipChatConfig = ConnectConfig;
 /// Gossip topic hard cap (matches invite topic ceiling).
 const MAX_CONNECT_TOPIC_CHARS: usize = 128;
 /// Bound roster size handed to a single connect worker.
-const MAX_CONNECT_DM_PEERS: usize = 4_096;
+const MAX_CONNECT_DM_PEERS: usize = 20_000;
 
 impl ConnectConfig {
     pub fn new(topic: impl Into<String>) -> Self {
@@ -188,7 +188,7 @@ pub enum OutboundCmd {
         done: Option<std::sync::mpsc::Sender<Result<(), String>>>,
     },
     SendAvailabilityStatus {
-        recipient_public_key_hex: String,
+        recipients: Vec<String>,
         status: Option<String>,
         updated_at_ms: i64,
     },
@@ -206,11 +206,13 @@ pub enum OutboundCmd {
         ref_id: String,
         ack_kind: MsgKind,
     },
-    RegisterDmPeer {
-        public_key_hex: String,
+    RegisterDmPeers {
+        public_keys_hex: Vec<String>,
     },
     SetForegroundPeer {
         identity_wire: Option<String>,
+        /// The room open until now, and its clock.
+        left: Option<(String, i64)>,
         generation: u64,
     },
     RunReadAckCatchup {

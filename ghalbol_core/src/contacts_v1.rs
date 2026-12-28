@@ -1,11 +1,12 @@
 //! Persisted 1:1 contacts, encrypted on disk by [`crate::local_store`]. The unencrypted
 //! `contacts_v1.json` of earlier versions is taken in on first read.
 
-use std::collections::HashMap;
+use std::collections::hash_map::Entry;
+use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Mutex, MutexGuard, OnceLock};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 
 use fs4::fs_std::FileExt;
 
@@ -13,10 +14,9 @@ use serde_json::Value;
 use thiserror::Error;
 
 use crate::app_paths::{contacts_v1_path, storage_config_for_namespace};
-use crate::dm_transport::normalize_contact_pk;
 use crate::flow_log::{self, short_hex};
 use crate::identity::Identity;
-use crate::local_store::{self, Document};
+use crate::local_store::{self, Document, Stamp};
 use crate::public_key_util::{legacy_public_key_from_peer_id_str, normalize_contact_identity_wire};
 use crate::storage::KeystoreStorageError;
 
@@ -201,7 +201,6 @@ impl SavedContact {
         if !is_valid_public_key_hex(&pk) {
             return None;
         }
-        let _ = normalize_contact_pk(&pk);
         let is_known = obj
             .get("is_known")
             .and_then(|v| v.as_bool())
@@ -329,13 +328,35 @@ fn adopt_contacts_tmp(main: &Path, tmp: &Path) {
     let _ = fs::rename(tmp, main);
 }
 
-fn contacts_share_identity(a: &SavedContact, b: &SavedContact) -> bool {
-    match (
-        Identity::parse(a.public_key_hex.trim()),
-        Identity::parse(b.public_key_hex.trim()),
-    ) {
-        (Ok(x), Ok(y)) => x == y,
-        _ => false,
+fn identity_of(contact: &SavedContact) -> Option<Identity> {
+    Identity::parse(contact.public_key_hex.trim()).ok()
+}
+
+/// Where each person stands in `list`.
+fn places(list: &[SavedContact]) -> HashMap<Identity, usize> {
+    let mut places = HashMap::with_capacity(list.len());
+    for (i, c) in list.iter().enumerate() {
+        if let Some(id) = identity_of(c) {
+            places.entry(id).or_insert(i);
+        }
+    }
+    places
+}
+
+/// Add `more` to `list`; whoever is there already is merged.
+fn join(list: &mut Vec<SavedContact>, more: impl IntoIterator<Item = SavedContact>) {
+    let mut places = places(list);
+    for c in more {
+        match identity_of(&c).map(|id| places.entry(id)) {
+            Some(Entry::Occupied(at)) => {
+                let here = &mut list[*at.get()];
+                *here = merge_loaded_contacts(here, &c);
+                continue;
+            }
+            Some(Entry::Vacant(free)) => drop(free.insert(list.len())),
+            None => {}
+        }
+        list.push(c);
     }
 }
 
@@ -378,7 +399,7 @@ fn merge_loaded_contacts(a: &SavedContact, b: &SavedContact) -> SavedContact {
     }
 }
 
-fn parse_contacts_map(raw: &str) -> Option<HashMap<String, Vec<SavedContact>>> {
+fn parse_contacts_map(raw: &str) -> Option<Rosters> {
     let root = decode_root_lenient(raw)?;
     let obj = root.as_object()?;
     let mut out = HashMap::new();
@@ -387,23 +408,14 @@ fn parse_contacts_map(raw: &str) -> Option<HashMap<String, Vec<SavedContact>>> {
             continue;
         };
         let mut list = Vec::new();
-        for item in arr {
-            let Some(c) = SavedContact::from_json(item) else {
-                continue;
-            };
-            if let Some(i) = list.iter().position(|x| contacts_share_identity(x, &c)) {
-                list[i] = merge_loaded_contacts(&list[i], &c);
-            } else {
-                list.push(c);
-            }
-        }
+        join(&mut list, arr.iter().filter_map(SavedContact::from_json));
         out.insert(ns.clone(), list);
     }
     Some(out)
 }
 
 /// The unencrypted file earlier versions wrote, including what an interrupted save left in its tmp.
-fn read_plain(path: &Path) -> Result<HashMap<String, Vec<SavedContact>>, ContactsError> {
+fn read_plain(path: &Path) -> Result<Rosters, ContactsError> {
     let tmp_path = path.with_extension("json.tmp");
     let main_raw = read_raw_capped(path)?;
     let tmp_raw = read_raw_capped(&tmp_path)?;
@@ -450,9 +462,47 @@ fn contacts_document(path: &Path) -> Document<'_> {
     }
 }
 
+/// The contacts as last read, so that asking for one of them doesn't open the whole file again.
+struct Loaded {
+    stamp: Stamp,
+    all: Rosters,
+    /// Where each person stands in `all`.
+    places: HashMap<String, HashMap<Identity, usize>>,
+    /// Somebody's key is not in its usual spelling yet.
+    respell: bool,
+}
+
+type Rosters = HashMap<String, Vec<SavedContact>>;
+
+static LOADED: Mutex<Option<Arc<Loaded>>> = Mutex::new(None);
+
+/// What was saved last. `None` when the store has to be looked at under its lock.
+fn loaded(path: &Path) -> Option<Arc<Loaded>> {
+    let doc = contacts_document(path);
+    let key = local_store::current_key().ok()?;
+    // Taken before reading: a save in between only means reading once more.
+    let stamp = doc.stamp(&key)?;
+    let last = || LOADED.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(l) = last().as_ref().filter(|l| l.stamp == stamp) {
+        return Some(l.clone());
+    }
+    let all = parse_contacts_map(std::str::from_utf8(&doc.read_at_once(&key)?).ok()?)?;
+    let now = Arc::new(Loaded {
+        stamp,
+        places: all.iter().map(|(ns, list)| (ns.clone(), places(list))).collect(),
+        respell: all.values().flatten().any(|c| usual_wire(c).is_some()),
+        all,
+    });
+    *last() = Some(now.clone());
+    Some(now)
+}
+
 /// `path` names the store by its unencrypted file; the data itself is in the sealed document.
 /// An unencrypted file found next to it is merged in and removed here, before anything is returned.
-fn read_all(path: &Path) -> Result<HashMap<String, Vec<SavedContact>>, ContactsError> {
+fn read_all(path: &Path) -> Result<Rosters, ContactsError> {
+    if let Some(l) = loaded(path) {
+        return Ok(l.all.clone());
+    }
     let doc = contacts_document(path);
     let key = local_store::current_key()?;
     let sealed = doc
@@ -476,22 +526,16 @@ fn plain_is_readable(path: &Path) -> Result<bool, ContactsError> {
 }
 
 fn merge_rosters(
-    mut into: HashMap<String, Vec<SavedContact>>,
-    from: HashMap<String, Vec<SavedContact>>,
-) -> HashMap<String, Vec<SavedContact>> {
+    mut into: Rosters,
+    from: Rosters,
+) -> Rosters {
     for (ns, contacts) in from {
-        let list = into.entry(ns).or_default();
-        for c in contacts {
-            match list.iter().position(|x| contacts_share_identity(x, &c)) {
-                Some(i) => list[i] = merge_loaded_contacts(&list[i], &c),
-                None => list.push(c),
-            }
-        }
+        join(into.entry(ns).or_default(), contacts);
     }
     into
 }
 
-fn encode_rosters(all: &HashMap<String, Vec<SavedContact>>) -> Result<Vec<u8>, ContactsError> {
+fn encode_rosters(all: &Rosters) -> Result<Vec<u8>, ContactsError> {
     let encodable: HashMap<&String, Vec<Value>> = all
         .iter()
         .map(|(k, v)| (k, v.iter().map(|c| c.to_json()).collect()))
@@ -499,7 +543,7 @@ fn encode_rosters(all: &HashMap<String, Vec<SavedContact>>) -> Result<Vec<u8>, C
     Ok(serde_json::to_vec(&encodable)?)
 }
 
-fn write_all(path: &Path, all: &HashMap<String, Vec<SavedContact>>) -> Result<(), ContactsError> {
+fn write_all(path: &Path, all: &Rosters) -> Result<(), ContactsError> {
     contacts_document(path).write(&local_store::current_key()?, &encode_rosters(all)?)?;
     Ok(())
 }
@@ -524,27 +568,38 @@ pub(crate) fn has_all_of(app_namespace: &str, old: &Path) -> Result<bool, Contac
     if !plain_is_readable(old)? {
         return Ok(false);
     }
-    let now = stored_contacts(app_namespace)?;
+    let now = places(&stored_contacts(app_namespace)?);
     let old = read_plain(old)?;
-    Ok(old.get(app_namespace).is_none_or(|list| {
-        list.iter()
-            .all(|c| !c.has_public_key() || index_of(&now, c).is_some())
-    }))
+    Ok(old
+        .get(app_namespace)
+        .is_none_or(|list| list.iter().filter_map(identity_of).all(|id| now.contains_key(&id))))
 }
 
 fn with_store<T>(
     app_namespace: &str,
     f: impl FnOnce(
         &Path,
-        HashMap<String, Vec<SavedContact>>,
-    ) -> Result<(T, HashMap<String, Vec<SavedContact>>), ContactsError>,
+        Rosters,
+    ) -> Result<(T, Rosters), ContactsError>,
+) -> Result<T, ContactsError> {
+    let out = with_store_unannounced(app_namespace, f)?;
+    bump_change();
+    Ok(out)
+}
+
+/// For what nobody waits for: the lists, the copies and the read receipts stay as they are.
+fn with_store_unannounced<T>(
+    app_namespace: &str,
+    f: impl FnOnce(
+        &Path,
+        Rosters,
+    ) -> Result<(T, Rosters), ContactsError>,
 ) -> Result<T, ContactsError> {
     let (_guard, path) = ContactsIoGuard::for_namespace(app_namespace)?;
     let mut all = read_all(&path)?;
     let (out, next) = f(&path, all)?;
     all = next;
     write_all(&path, &all)?;
-    bump_change();
     Ok(out)
 }
 
@@ -552,13 +607,11 @@ fn with_store<T>(
 /// blocked here or in the copy stays blocked: a copy must never let somebody back in.
 pub(crate) fn merge_contacts(app_namespace: &str, mut contacts: Vec<SavedContact>) -> Result<(), ContactsError> {
     with_store(app_namespace, |_, mut all| {
-        for here in all.entry(app_namespace.to_string()).or_default() {
-            for copied in &mut contacts {
-                if contacts_share_identity(here, copied) {
-                    let blocked = here.is_blocked || copied.is_blocked;
-                    (here.is_blocked, copied.is_blocked) = (blocked, blocked);
-                }
-            }
+        let here = all.entry(app_namespace.to_string()).or_default();
+        let blocked: HashSet<_> =
+            here.iter().chain(&contacts).filter(|c| c.is_blocked).filter_map(identity_of).collect();
+        for c in here.iter_mut().chain(&mut contacts) {
+            c.is_blocked |= identity_of(c).is_some_and(|id| blocked.contains(&id));
         }
         Ok(((), merge_rosters(all, HashMap::from([(app_namespace.to_string(), contacts)]))))
     })
@@ -570,9 +623,12 @@ pub(crate) fn add_people(app_namespace: &str, people: Vec<SavedContact>) -> Resu
     let now = now_ms();
     with_store(app_namespace, |_, mut all| {
         let list = all.entry(app_namespace.to_string()).or_default();
+        let mut places = places(list);
         let mut added = Vec::new();
         for person in people {
-            let Some(at) = index_of(list, &person) else {
+            let id = identity_of(&person);
+            let Some(at) = id.as_ref().and_then(|id| places.get(id).copied()) else {
+                places.extend(id.map(|id| (id, list.len())));
                 list.push(SavedContact { created_at_ms: Some(now), updated_at_ms: Some(now), ..person });
                 added.extend(list.last().cloned());
                 continue;
@@ -603,11 +659,7 @@ fn index_of(list: &[SavedContact], contact: &SavedContact) -> Option<usize> {
 }
 
 fn index_of_identity(list: &[SavedContact], target: &Identity) -> Option<usize> {
-    list.iter().position(|c| {
-        Identity::parse(c.public_key_hex.trim())
-            .ok()
-            .is_some_and(|id| id == *target)
-    })
+    list.iter().position(|c| identity_of(c).as_ref() == Some(target))
 }
 
 fn index_of_public_key_hex(list: &[SavedContact], public_key_hex: &str) -> Option<usize> {
@@ -624,15 +676,15 @@ pub fn list_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsE
 /// Every entry in the store, removed contacts too.
 pub(crate) fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsError> {
     let path = contacts_v1_path(&storage_config_for_namespace(app_namespace))?;
-    let mut all = match read_at_once(&path) {
-        Some(all) => all,
+    let last = loaded(&path);
+    let (mut list, respell) = match &last {
+        Some(l) => (l.all.get(app_namespace).cloned().unwrap_or_default(), l.respell),
         None => {
             let _guard = ContactsIoGuard::acquire(&path)?;
-            read_all(&path)?
+            (read_all(&path)?.remove(app_namespace).unwrap_or_default(), true)
         }
     };
-    let mut list = all.remove(app_namespace).unwrap_or_default();
-    if list.iter().any(|c| usual_wire(c).is_some()) {
+    if respell && list.iter().any(|c| usual_wire(c).is_some()) {
         list = with_store(app_namespace, |_, mut all| {
             let list = all.entry(app_namespace.to_string()).or_default();
             for c in list.iter_mut() {
@@ -669,23 +721,18 @@ fn usual_wire(c: &SavedContact) -> Option<String> {
         .filter(|wire| *wire != c.public_key_hex)
 }
 
-fn read_at_once(path: &Path) -> Option<HashMap<String, Vec<SavedContact>>> {
-    let json = contacts_document(path).read_at_once(&local_store::current_key().ok()?)?;
-    parse_contacts_map(std::str::from_utf8(&json).ok()?)
-}
-
 /// The blocked contacts as last read. Kept for every message, file piece and connection that asks.
 struct BlockList {
     path: PathBuf,
     version: u64,
-    blocked: Vec<Identity>,
+    blocked: HashSet<Identity>,
 }
 
 static BLOCK_LIST: Mutex<Option<BlockList>> = Mutex::new(None);
 
 /// Run `f` on the blocked contacts. `None` if the contacts can't be read and never could be since
 /// the app started; after that, the last known list counts.
-fn with_block_list<T>(app_namespace: &str, f: impl FnOnce(&[Identity]) -> T) -> Option<T> {
+fn with_block_list<T>(app_namespace: &str, f: impl FnOnce(&HashSet<Identity>) -> T) -> Option<T> {
     let path = contacts_v1_path(&storage_config_for_namespace(app_namespace)).ok()?;
     let mut last = BLOCK_LIST.lock().unwrap_or_else(|e| e.into_inner());
     let version = contacts_change_version();
@@ -695,7 +742,7 @@ fn with_block_list<T>(app_namespace: &str, f: impl FnOnce(&[Identity]) -> T) -> 
                 let blocked = list
                     .iter()
                     .filter(|c| c.is_blocked)
-                    .filter_map(|c| Identity::parse(c.public_key_hex.trim()).ok())
+                    .filter_map(identity_of)
                     .collect();
                 *last = Some(BlockList { path: path.clone(), version, blocked });
             }
@@ -724,8 +771,9 @@ pub(crate) fn knows_who_is_blocked(app_namespace: &str) -> bool {
     with_block_list(app_namespace, |_| ()).is_some()
 }
 
-/// The blocked contacts are read again: another identity may be open now.
-pub(crate) fn forget_block_list() {
+/// The contacts are read again: another identity may be open now.
+pub(crate) fn forget_read_contacts() {
+    *LOADED.lock().unwrap_or_else(|e| e.into_inner()) = None;
     *BLOCK_LIST.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
@@ -737,11 +785,12 @@ pub fn find_by_public_key(
         Ok(id) => id,
         Err(_) => return Ok(None),
     };
-    Ok(list_contacts(app_namespace)?.into_iter().find(|c| {
-        Identity::parse(c.public_key_hex.trim())
-            .ok()
-            .is_some_and(|id| id == target)
-    }))
+    let path = contacts_v1_path(&storage_config_for_namespace(app_namespace))?;
+    if let Some(l) = loaded(&path).filter(|l| !l.respell) {
+        let at = l.places.get(app_namespace).and_then(|places| places.get(&target));
+        return Ok(at.map(|at| &l.all[app_namespace][*at]).filter(|c| !c.is_removed()).cloned());
+    }
+    Ok(list_contacts(app_namespace)?.into_iter().find(|c| identity_of(c).as_ref() == Some(&target)))
 }
 
 /// Lookup by public key hex, or legacy libp2p PeerId string on disk (migrated to pk).
@@ -1015,6 +1064,17 @@ pub fn sync_chat_room_exit_at_ms(
     public_key_hex: &str,
     at_ms: i64,
 ) -> Result<(), ContactsError> {
+    keep_chat_room_exit_at_ms(app_namespace, public_key_hex, at_ms)?;
+    bump_change();
+    Ok(())
+}
+
+/// The same while the room stays open, in case the app ends without leaving it.
+pub(crate) fn keep_chat_room_exit_at_ms(
+    app_namespace: &str,
+    public_key_hex: &str,
+    at_ms: i64,
+) -> Result<(), ContactsError> {
     if at_ms <= 0 {
         return Ok(());
     }
@@ -1022,7 +1082,7 @@ pub fn sync_chat_room_exit_at_ms(
     if !is_valid_public_key_hex(&pk) {
         return Ok(());
     }
-    with_store(app_namespace, |_path, mut all| {
+    with_store_unannounced(app_namespace, |_path, mut all| {
         let list = all.entry(app_namespace.to_string()).or_default();
         let Some(i) = index_of_public_key_hex(list, &pk) else {
             return Ok(((), all));
@@ -1070,6 +1130,26 @@ pub fn record_thread_message_preview(
     message_at_ms: Option<i64>,
 ) -> Result<(), ContactsError> {
     record_preview(app_namespace, contact_public_key_hex, preview, mark_unread, message_at_ms, false)
+}
+
+/// Key, text and time of the newest message of people whose chat shows none yet.
+pub(crate) fn restore_previews(app_namespace: &str, previews: &[(&str, String, i64)]) -> Result<(), ContactsError> {
+    if previews.is_empty() {
+        return Ok(());
+    }
+    with_store(app_namespace, |_path, mut all| {
+        let list = all.entry(app_namespace.to_string()).or_default();
+        let places = places(list);
+        for (key, text, at) in previews {
+            let place = Identity::parse(key).ok().and_then(|id| places.get(&id).copied());
+            // A message may have come in meanwhile.
+            if let Some(c) = place.map(|i| &mut list[i]).filter(|c| c.last_message_at_ms.is_none()) {
+                c.last_message_preview = Some(truncate_preview(text));
+                c.last_message_at_ms = Some(*at);
+            }
+        }
+        Ok(((), all))
+    })
 }
 
 /// Change only the words of the preview, not its time or the unread count.
@@ -1497,7 +1577,7 @@ mod tests {
         bump_change();
         assert!(list_contacts(ns).is_err());
         assert!(is_shut_out(ns, REMOTE_PK) && !is_shut_out(ns, OTHER), "last known list");
-        forget_block_list();
+        forget_read_contacts();
         assert!(!knows_who_is_blocked(ns));
         assert!(is_shut_out(ns, OTHER) && !is_blocked(ns, OTHER), "nobody can tell");
         fs::remove_dir(&sealed).unwrap();

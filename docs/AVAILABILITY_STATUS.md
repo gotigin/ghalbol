@@ -39,7 +39,7 @@ Inner JSON:
 
 ## Sync policy
 
-1. User sets status → save prefs → enqueue sealed status DM (`MsgKind::AvailabilityStatus`) to each registered DM peer over **native-connect**, **and** upload a short-TTL availability control envelope on the **delivery mailbox** for each contact with a public key (all identity algorithms).
+1. User sets status → save prefs → enqueue sealed status DM (`MsgKind::AvailabilityStatus`) to each registered DM peer over **native-connect**, **and** upload a short-TTL availability control envelope on the **delivery mailbox** for each contact with a public key (all identity algorithms). They go out one after another over one connection; it stops after five failures in a row, and a newer status replaces one that is still going out.
 2. When a peer session becomes ready → send current local status once on native-connect (so late contacts learn it).
 3. Empty status clears the peer’s stored field when received.
 

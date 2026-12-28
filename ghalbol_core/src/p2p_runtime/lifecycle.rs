@@ -151,12 +151,20 @@ fn register_dm_peers_throttled(dm_peers: &[crate::p2p::DmPeer], app_namespace: O
         );
         return;
     }
-    for dm in dm_peers {
-        let pk = dm.identity_wire.trim();
-        if !crate::contacts_v1::is_valid_public_key_hex(pk) {
-            continue;
-        }
-        let _ = p2p_register_dm_peer(pk);
+    p2p_register_dm_peers(dm_peers.iter().map(|p| p.identity_wire.trim().to_string()).collect());
+}
+
+/// Tell the node about many contacts at once.
+pub(crate) fn p2p_register_dm_peers(mut public_keys_hex: Vec<String>) {
+    public_keys_hex.retain(|pk| crate::contacts_v1::is_valid_public_key_hex(pk));
+    let n = public_keys_hex.len();
+    let out_tx = p2p_mx().lock().ok().and_then(|g| g.as_ref().map(|h| h.out_tx.clone()));
+    let Some(out_tx) = out_tx.filter(|_| n > 0) else {
+        return;
+    };
+    native_log::info("session", format!("register_dm_peers n={n}"));
+    if out_tx.send(OutboundCmd::RegisterDmPeers { public_keys_hex }).is_err() {
+        native_log::warn("session", "register_dm_peers failed: node stopped?");
     }
 }
 
@@ -461,8 +469,8 @@ pub fn p2p_register_dm_peer(public_key_hex: &str) -> Value {
     let pk_short = crate::flow_log::short_hex(pk_trim);
     native_log::info("session", format!("register_dm_peer pk={pk_short}"));
     if out_tx
-        .send(OutboundCmd::RegisterDmPeer {
-            public_key_hex: public_key_hex.to_string(),
+        .send(OutboundCmd::RegisterDmPeers {
+            public_keys_hex: vec![public_key_hex.to_string()],
         })
         .is_err()
     {

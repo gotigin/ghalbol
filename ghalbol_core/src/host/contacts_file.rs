@@ -69,6 +69,7 @@ pub fn import_contacts(app_namespace: &str, bytes: &[u8], typed: &str) -> Result
     }?;
     let my_key = me.identity_wire();
     people.retain(|c| !same_contact_pk(&my_key, &c.public_key_hex));
+    // What is under way with them ends.
     let blocked: Vec<String> = people
         .iter()
         .filter(|c| c.is_blocked && !contacts_v1::is_blocked(app_namespace, &c.public_key_hex))
@@ -77,17 +78,14 @@ pub fn import_contacts(app_namespace: &str, bytes: &[u8], typed: &str) -> Result
     let all = people.len();
     let added = contacts_v1::add_people(app_namespace, people).map_err(|e| e.to_string())?;
     for key in &blocked {
-        // Also ends what is under way with them.
-        super::set_blocked(app_namespace, key, true)?;
+        super::contacts::end_with_blocked(key);
     }
-    for contact in &added {
-        if contact.last_message_at_ms.is_none() {
-            crate::dm_event_handler::restore_preview(app_namespace, &contact.public_key_hex, false);
-        }
-        if !contact.is_blocked {
-            let _ = p2p_runtime::p2p_register_dm_peer(&contact.public_key_hex);
-        }
-    }
+    let without_preview: Vec<&str> =
+        added.iter().filter(|c| c.last_message_at_ms.is_none()).map(|c| c.public_key_hex.as_str()).collect();
+    crate::dm_event_handler::restore_previews(app_namespace, &without_preview);
+    p2p_runtime::p2p_register_dm_peers(
+        added.iter().filter(|c| !c.is_blocked).map(|c| c.public_key_hex.clone()).collect(),
+    );
     let new_to_them = from_other_account || (!locked && !added.is_empty());
     Ok(ImportedContacts { added: added.len(), already_here: all - added.len(), new_to_them })
 }

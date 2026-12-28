@@ -45,6 +45,7 @@ mod app_shell;
 mod app_voice_note;
 mod page_drag;
 mod link_text;
+mod list_parts;
 mod menu_row;
 mod nav_bar;
 mod pane_divider;
@@ -61,6 +62,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, MissingPermissions, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
+use list_parts::Lists;
 use app_contacts_file::ContactsFile;
 use app_voice_note::VoiceNotes;
 use app_live::LiveChat;
@@ -406,6 +408,8 @@ pub struct App {
     /// `(public_key_hex, title)` of everybody with a chat, also those the list leaves out now.
     #[rust]
     roster_rows: Vec<(String, String)>,
+    #[rust]
+    lists: Lists,
     /// Set while `chat_log` goes to its end and its height still changes.
     #[rust]
     pin: Option<crate::chat_scroll::Settle>,
