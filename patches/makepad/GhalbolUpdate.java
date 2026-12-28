@@ -28,8 +28,9 @@ public final class GhalbolUpdate {
             "com.google.android.play.core.appupdate.protocol.IAppUpdateService";
     private static final String CALLBACK =
             "com.google.android.play.core.appupdate.protocol.IAppUpdateServiceCallback";
-    private static final int REQUEST_UPDATE_INFO = IBinder.FIRST_CALL_TRANSACTION;
-    private static final int ON_UPDATE_RESULT = IBinder.FIRST_CALL_TRANSACTION;
+    // Both have the number 1 in Google's interface files, and those count from the first call.
+    private static final int REQUEST_UPDATE_INFO = IBinder.FIRST_CALL_TRANSACTION + 1;
+    private static final int ON_UPDATE_RESULT = IBinder.FIRST_CALL_TRANSACTION + 1;
     /** The version of Google's library whose way of asking this is. */
     private static final int LIBRARY_VERSION = 11004;
     private static final int UPDATE_AVAILABLE = 2;
