@@ -117,6 +117,9 @@ pub enum KeystoreStorageError {
     #[error("This private key belongs to a different identity.")]
     OtherIdentity,
 
+    #[error("The account could not be saved safely. Nothing was changed. Try again.")]
+    SavedWrong,
+
     #[error("io: {0}")]
     Io(#[from] io::Error),
 
@@ -358,6 +361,10 @@ fn save_keystore_v1_unlocked(
         f.sync_all()?;
         restrict_private_file(&tmp_path)?;
     }
+    if fs::read(&tmp_path)? != json.as_bytes() {
+        let _ = fs::remove_file(&tmp_path);
+        return Err(KeystoreStorageError::SavedWrong);
+    }
     fs::rename(&tmp_path, &path)?;
     restrict_private_file(&path)?;
     if let Some(parent) = path.parent() {
@@ -366,6 +373,16 @@ fn save_keystore_v1_unlocked(
         }
     }
     Ok(path)
+}
+
+/// Save a lock that was just made for `password`, but only if that password opens it. Otherwise the
+/// owner would find out at the next start. Checked before anything is written: a new file beside the
+/// old one would be taken over if the app stopped in the meantime.
+fn save_new_lock(cfg: &StorageConfig, ks: &KeystoreV1, password: &str) -> Result<(), KeystoreStorageError> {
+    let read_back = KeystoreV1::from_json_str(&ks.to_json_string()?)?;
+    unlock_keystore_v1(password, &read_back).map_err(|_| KeystoreStorageError::SavedWrong)?;
+    save_keystore_v1_unlocked(cfg, ks)?;
+    Ok(())
 }
 
 fn with_keystore_io<T>(
@@ -418,7 +435,7 @@ pub fn create_or_unlock_identity_v1_with_algorithm(
 
         let algo = create_algorithm.unwrap_or(IdentityAlgorithm::Secp256k1);
         let (ks, id) = create_keystore_v1_with_algorithm(password, algo, None)?;
-        let _ = save_keystore_v1_unlocked(cfg, &ks)?;
+        save_new_lock(cfg, &ks, password)?;
         Ok(id)
     })
 }
@@ -454,7 +471,7 @@ pub fn import_identity_from_secret_hex_v1_with_algorithm(
         let secret = parse_secret_bytes_for_algorithm(algorithm, secret_key_hex)?;
         let (ks, id) =
             create_keystore_v1_from_secret_with_algorithm(password, algorithm, &secret, None)?;
-        let _ = save_keystore_v1_unlocked(cfg, &ks)?;
+        save_new_lock(cfg, &ks, password)?;
         Ok(id)
     })
 }
@@ -544,7 +561,7 @@ pub fn change_password_v1(
         let secret = parse_secret_bytes_for_algorithm(algorithm, &secret_hex)?;
         let (ks, new_id) =
             create_keystore_v1_from_secret_with_algorithm(new_password, algorithm, &secret, None)?;
-        let _ = save_keystore_v1_unlocked(cfg, &ks)?;
+        save_new_lock(cfg, &ks, new_password)?;
         Ok(new_id)
     })
 }
@@ -583,7 +600,7 @@ pub fn reset_password_with_secret_hex_v1(
                 }
             }
         }
-        let _ = save_keystore_v1_unlocked(cfg, &ks)?;
+        save_new_lock(cfg, &ks, new_password)?;
         Ok(id)
     })
 }
@@ -662,6 +679,20 @@ mod tests {
         let id2 = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
         assert_eq!(id1.public_key_hex(), id2.public_key_hex());
         assert_eq!(id1.public_key_hex(), id2.public_key_hex());
+    }
+
+    #[test]
+    fn a_lock_that_does_not_open_is_never_saved() {
+        let td = TempDir::new().unwrap();
+        let cfg = StorageConfig::new("dev.wronglock").with_override_data_dir(td.path());
+        let (other, _) = create_keystore_v1("another", None).unwrap();
+        assert!(matches!(save_new_lock(&cfg, &other, "pw"), Err(KeystoreStorageError::SavedWrong)));
+        assert!(!keystore_v1_file_exists(&cfg).unwrap());
+
+        // An account that is there stays as it is.
+        create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        assert!(save_new_lock(&cfg, &other, "pw").is_err());
+        create_or_unlock_identity_v1(&cfg, "pw").unwrap();
     }
 
     #[test]
