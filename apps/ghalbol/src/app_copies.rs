@@ -290,7 +290,9 @@ impl App {
         let found = if self.account_file.is_some() {
             i18n::tr("copy_file_found")
         } else {
-            format!("{}\n{}", i18n::tr("copy_found"), saved_line(host::found_copy(&self.namespace)))
+            let saved = saved_line(host::found_copy(&self.namespace));
+            // It can be of an account from long ago, and then today's password is not the one.
+            format!("{}\n{saved}\n\n{}", i18n::tr("copy_found"), i18n::tr("copy_settings_note"))
         };
         format!("{}\n\n{found}", i18n::tr("copy_welcome"))
     }
@@ -302,6 +304,8 @@ impl App {
         match read {
             Ok(bytes) => {
                 self.account_file = Some(bytes);
+                // The file can be chosen on "Forgot password?": what comes next is its password.
+                self.forgot = false;
                 self.reset_unlock_screen(cx);
             }
             Err(e) => {
