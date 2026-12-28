@@ -40,6 +40,9 @@ pub fn other_way(host: &str, port: u16) -> Result<Way, String> {
     if let Some(addr) = unnamed::find(host, port) {
         return Ok(Way::Unnamed(addr));
     }
+    if mode::may_be_down(host) {
+        return Err("the server refuses to connect, it may be restarting".into());
+    }
     if let Some(socks) = other_tor::door(host, port) {
         return Ok(Way::Tor(socks));
     }

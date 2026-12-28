@@ -5,6 +5,7 @@
 use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::sync::Mutex;
+use std::time::{Duration, Instant};
 
 use super::classify::FailureClass;
 
@@ -36,12 +37,16 @@ struct Host {
     reason: String,
     /// Failures in a row while the rest of the internet worked.
     failures: u32,
+    /// The first of them.
+    since: Option<Instant>,
 }
 
 static HOSTS: Mutex<Option<HashMap<String, Host>>> = Mutex::new(None);
 
 /// Ambiguous failures with working internet before another way is tried.
 pub const AMBIGUOUS_ESCALATE_THRESHOLD: u32 = 2;
+/// Longer than a restart of our server takes.
+const SERVER_RESTART: Duration = Duration::from_secs(3 * 60);
 
 fn with_hosts<R>(f: impl FnOnce(&mut HashMap<String, Host>) -> R) -> R {
     f(HOSTS.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_default())
@@ -90,6 +95,7 @@ pub(super) fn note_failure(host: &str, class: FailureClass, reason: &str) {
         entry.reason = reason.to_string();
         if matches!(class, FailureClass::Ambiguous | FailureClass::LikelyCensorship) {
             entry.failures = entry.failures.saturating_add(1);
+            entry.since.get_or_insert_with(Instant::now);
         }
     });
 }
@@ -105,6 +111,16 @@ pub(super) fn should_escalate(host: &str, class: FailureClass, internet_probe: O
             failures >= AMBIGUOUS_ESCALATE_THRESHOLD && internet_probe == Some(true)
         }
     }
+}
+
+/// Our server may just be restarting: it refuses, instead of being silent. Not worth Tor yet, which
+/// would load some megabytes on every device.
+pub(super) fn may_be_down(host: &str) -> bool {
+    with_hosts(|h| {
+        h.get(host).is_some_and(|h| {
+            h.class == Some(FailureClass::Ambiguous) && h.since.is_some_and(|at| at.elapsed() < SERVER_RESTART)
+        })
+    })
 }
 
 pub(super) fn last_failure(host: &str) -> (Option<FailureClass>, String) {
@@ -132,6 +148,9 @@ mod tests {
         note_failure(host, FailureClass::Ambiguous, "two");
         assert!(should_escalate(host, FailureClass::Ambiguous, Some(true)));
         assert!(!should_escalate(host, FailureClass::Ambiguous, Some(false)));
+        assert!(may_be_down(host), "no Tor in the first minutes");
+        note_failure(host, FailureClass::LikelyCensorship, "silent");
+        assert!(!may_be_down(host));
         direct_works(host);
         assert!(!should_escalate(host, FailureClass::Ambiguous, Some(true)));
     }

@@ -231,6 +231,18 @@ pub(crate) fn webpki_client_config() -> rustls::ClientConfig {
         .with_no_client_auth()
 }
 
+/// `reqwest` hides that the server refused, which tells a restart from a block.
+fn why_unreachable(err: &reqwest::Error) -> String {
+    let mut cause = std::error::Error::source(err);
+    while let Some(e) = cause {
+        if e.downcast_ref::<std::io::Error>().is_some_and(|e| e.kind() == std::io::ErrorKind::ConnectionRefused) {
+            return format!("{err}: connection refused");
+        }
+        cause = e.source();
+    }
+    err.to_string()
+}
+
 fn build_http_client(
     host: &str,
     insecure_tls: bool,
@@ -435,7 +447,7 @@ impl CoordHttpClient {
                             crate::reachability::direct_works(&self.host);
                             return Ok(resp);
                         }
-                        Err(e2) => last = e2.to_string(),
+                        Err(e2) => last = why_unreachable(&e2),
                     }
                 }
                 Err(e) => return Err(Unanswered::Final(e.to_string())),
@@ -863,7 +875,7 @@ fn truncate_body(body: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::{
-        bound_coord_peer_record, coord_effective_insecure_tls, parse_coord_nonce32,
+        build_http_client, why_unreachable, bound_coord_peer_record, coord_effective_insecure_tls, parse_coord_nonce32,
         truncate_body, validate_ip_hint, validate_register_endpoints, CoordEndpoint,
         CoordHttpClient, CoordPeerRecord, MAX_COORD_HTTP_BODY_BYTES, MAX_COORD_PEER_ENDPOINTS,
         CALL_ASK_AGAIN, WARM_ANSWER_WAIT, ws_refusal_status,
@@ -898,6 +910,14 @@ mod tests {
             }
         });
         (base, connections, old_are_silent)
+    }
+
+    #[test]
+    fn a_refusing_server_is_told_from_a_silent_one() {
+        let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap();
+        let http = build_http_client("localhost", false, None, true).unwrap();
+        let err = http.get(format!("https://{closed}/health")).send().unwrap_err();
+        assert!(why_unreachable(&err).contains("connection refused"), "{err:?}");
     }
 
     #[test]

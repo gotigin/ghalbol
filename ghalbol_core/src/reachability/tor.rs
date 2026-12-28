@@ -89,7 +89,12 @@ pub(super) fn door(host: &str, port: u16) -> Result<SocketAddr, String> {
         .name("ghalbol_tor".into())
         .spawn({
             let goal = (host.to_string(), port);
-            move || run(&dir, goal)
+            move || {
+                let ran = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(&dir, goal)));
+                if ran.is_err() {
+                    *self::state() = State::Failed(Instant::now(), "stopped by a fault".into());
+                }
+            }
         })
         .map_err(|e| format!("Tor: {e}"))?;
     *state = State::Starting;
