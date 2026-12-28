@@ -194,7 +194,8 @@ pub async fn run_connect_node_with_std_io(
     let mut blocked = Vec::new();
     let discovery = Arc::new(std::sync::Mutex::new(discovery));
     let (mdns_tx, mut mdns_rx) = tokio::sync::mpsc::unbounded_channel::<LanDiscoveryEvent>();
-    spawn_event_forwarder(Arc::downgrade(&discovery), mdns_tx);
+    spawn_event_forwarder(Arc::downgrade(&discovery), mdns_tx.clone());
+    let mut contacts_seen = None;
 
     let _ = events_tx.send(GossipChatEvent::NodeReady);
 
@@ -279,6 +280,9 @@ pub async fn run_connect_node_with_std_io(
                 )
                 .await;
                 close_blocked_sessions(&session, &registry, &mut blocked);
+                for ev in follow_contacts(&session, &discovery, &mut contacts_seen) {
+                    let _ = mdns_tx.send(ev);
+                }
                 dial_lan_contacts(&worker, &discovery, &mut lan_dials);
                 // Here and not only when the app asks for the call's state: with the screen off
                 // nothing asks, and the microphone must still stop.
@@ -393,6 +397,38 @@ pub(crate) fn close_blocked_sessions(
         registry.remove_session(peer);
     }
     *blocked = now;
+}
+
+/// Search the local network for whoever is a contact now, also if they were added, imported,
+/// unblocked or removed while the app runs. `seen`: the state of the contacts at the last look.
+fn follow_contacts(
+    session: &SessionState,
+    discovery: &std::sync::Mutex<LanDiscovery>,
+    seen: &mut Option<u64>,
+) -> Vec<LanDiscoveryEvent> {
+    let Some(ns) = session.app_namespace.as_deref() else {
+        return Vec::new();
+    };
+    // Taken before reading: a change in between only means reading once more.
+    let now = crate::contacts_v1::contacts_change_version();
+    if *seen == Some(now) {
+        return Vec::new();
+    }
+    let Ok(contacts) = crate::contacts_v1::list_contacts(ns) else {
+        return Vec::new();
+    };
+    let contacts = contacts
+        .iter()
+        .filter(|c| c.is_known && !c.is_blocked)
+        .filter_map(|c| {
+            crate::public_key_util::normalize_contact_identity_wire(&c.public_key_hex).ok()
+        })
+        .collect();
+    let Ok(mut discovery) = discovery.lock() else {
+        return Vec::new();
+    };
+    *seen = Some(now);
+    discovery.set_contacts(contacts)
 }
 
 /// Follow changes of the "Hide my address" switches, of the contacts and of the local network
