@@ -34,6 +34,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -497,9 +498,7 @@ public final class GhalbolCallActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER_HORIZONTAL);
-        page.setBackgroundColor(0xFF0B1220);
         page.setPadding(dp(24), dp(72), dp(24), dp(48));
-        page.setFitsSystemWindows(true);
         mTitle = label(18, 0xFFC5D0DE);
         mName = label(32, Color.WHITE);
         page.addView(mTitle, wide());
@@ -518,7 +517,12 @@ public final class GhalbolCallActivity extends Activity {
         calls.addView(mDecline, half());
         calls.addView(mAccept, half());
         page.addView(calls, wide());
-        setContentView(page);
+        // The room for the system bars takes the place of a view's own margins, so they need two.
+        FrameLayout screen = new FrameLayout(this);
+        screen.setBackgroundColor(0xFF0B1220);
+        screen.setFitsSystemWindows(true);
+        screen.addView(page);
+        setContentView(screen);
 
         mAccept.setOnClickListener(
                 new View.OnClickListener() {
@@ -536,7 +540,7 @@ public final class GhalbolCallActivity extends Activity {
                     @Override
                     public void onClick(View v) {
                         if (mClosed) {
-                            GhalbolClosedCall.seen(GhalbolCallActivity.this);
+                            GhalbolClosedCall.decline(GhalbolCallActivity.this);
                             finishAndRemoveTask();
                             return;
                         }

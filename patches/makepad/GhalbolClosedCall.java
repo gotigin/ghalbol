@@ -72,6 +72,8 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         if (left <= 0) {
             return;
         }
+        // The call stands alone: next to it, "GhalBol is off" came first on Android 16.
+        manager(context).cancel(GhalbolBootReceiver.UNLOCK_NOTIFICATION_ID);
         manager(context).notify(NOTICE_ID, notice(context, left));
         AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         alarms.setAndAllowWhileIdle(
@@ -104,8 +106,7 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
     }
 
     /**
-     * The person took notice of this call: silenced it, or opened the app, which is also called from
-     * Rust, each time that the app comes to the front.
+     * The person opened the app. Also called from Rust, each time that the app comes to the front.
      */
     static synchronized void seen(Context context) {
         if (left(context) <= 0) {
@@ -117,13 +118,22 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         manager(context).cancel(NOTICE_ID);
     }
 
+    /** The person doesn't want this call. The account is still closed, and the notice says so again. */
+    static synchronized void decline(Context context) {
+        if (left(context) > 0) {
+            seen(context);
+            GhalbolBootReceiver.postStoppedNotice(context);
+        }
+    }
+
     @Override
     public void onReceive(Context context, Intent intent) {
         if (SILENCE.equals(intent.getAction())) {
-            seen(context);
+            decline(context);
         } else if (OVER.equals(intent.getAction())
                 && !prefs(context).getBoolean("quiet", false)
                 && !GhalbolOnlineService.isWanted()) {
+            prefs(context).edit().putBoolean("quiet", true).commit();
             manager(context).cancel(NOTICE_ID);
             GhalbolBootReceiver.postMissedCallNotice(context);
         }
