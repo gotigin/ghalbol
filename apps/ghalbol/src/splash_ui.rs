@@ -2056,6 +2056,22 @@ script_mod! {
                                 key_text_copy_button := StackSecondaryBtn{ text: "" }
                                 key_save_button := StackSecondaryBtn{ text: "" }
                             }
+                            // Contacts for a new account: the two kinds of file.
+                            contacts_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 14
+                                CopyCard{
+                                    contacts_plain_lbl := Selectable{ text: "" }
+                                    contacts_plain_button := StackSecondaryBtn{ text: "" }
+                                }
+                                CopyCard{
+                                    contacts_locked_lbl := Selectable{ text: "" }
+                                    contacts_locked_button := StackSecondaryBtn{ text: "" }
+                                }
+                            }
                             // Copies of the account: to choose from, and later in Settings.
                             copies_box := View{
                                 visible: false

@@ -444,13 +444,15 @@ copy_delete_waits	Simu yako hufuta nakala ya zamani iliyo Google wakati wa kuhif
 copy_delete_done	Nakala ya zamani iliyokuwa Google imefutwa.
 contacts_export	Hamisha anwani kwenda faili
 contacts_import	Leta anwani kutoka faili
-contacts_export_body	Chukua anwani zako uende nazo kwenye akaunti mpya. Faili ina majina yao, jinsi ya kuwafikia na uliowazuia. Haina ujumbe wala chochote kinachofungua akaunti yako.\n\nChagua nenosiri la faili. Msimbo wa kurejesha wa akaunti hii pia huifungua.
+contacts_export_body	Chukua anwani zako uende nazo kwenye akaunti mpya. Faili ina majina yao, jinsi ya kuwafikia na uliowazuia. Haina ujumbe wala chochote kinachofungua akaunti yako.
+contacts_plain_body	Yeyote aliye na faili hii anaweza kuona anwani zako.
+contacts_locked_body	Chagua nenosiri la faili. Ufunguo binafsi wa akaunti hii pia huifungua.
 contacts_saved	Anwani kwenye faili: {n}. Katika akaunti yako mpya, fungua Mipangilio na uchague “{import}”.
 contacts_import_body	Chagua faili iliyotengenezwa kwa “{export}”. Majina uliyo nayo hapa tayari yanabaki yalivyo.
-contacts_open_body	Weka nenosiri la faili hii, au msimbo wa kurejesha wa akaunti ilikotoka.
+contacts_open_body	Weka nenosiri la faili hii, au ufunguo binafsi wa akaunti ilikotoka.
 contacts_done	Anwani zilizoongezwa: {n}. Tayari hapa: {m}.
 contacts_new_person	Watu unaowasiliana nao wanajua akaunti yako ya zamani tu. Waandikie na useme wewe ni nani: wanaona mtu mpya, ambaye wanaweza kumwongeza.
-contacts_first	Ili uchukue anwani zako, kwanza rudi nyuma, fungua akaunti yako ya zamani na uchague “{export}” kwenye Mipangilio. Hii inahitaji nenosiri lake au msimbo wake wa kurejesha.
+contacts_first	Ili uchukue anwani zako, kwanza rudi nyuma, fungua akaunti yako ya zamani na uchague “{export}” kwenye Mipangilio. Hii inahitaji nenosiri lake au ufunguo wake binafsi.
 msg_not_contacts_file	Faili hiyo haina anwani za GhalBol.
 old_ask	Rudisha ujumbe wa zamani
 old_ask_body	Je, umepoteza ujumbe wa gumzo hili, kwa mfano kwa sababu umesakinisha programu tena? Mtu mwingine anaweza kukutumia akikubali. Picha na ujumbe wa sauti haurudi. Ujumbe uliofuta kwako tu unarudi tu baada ya programu kusakinishwa tena.

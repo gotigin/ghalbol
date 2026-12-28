@@ -439,8 +439,8 @@ fn start_contacts_job(job: impl FnOnce() -> ContactsJob + Send + 'static) {
     }
 }
 
-pub fn start_contacts_export(namespace: String, password: String) {
-    start_contacts_job(move || ContactsJob::Export(host::export_contacts(&namespace, &password)));
+pub fn start_contacts_export(namespace: String, password: Option<String>) {
+    start_contacts_job(move || ContactsJob::Export(host::export_contacts(&namespace, password.as_deref())));
 }
 
 pub fn start_contacts_import(namespace: String, file: Vec<u8>, typed: String) {

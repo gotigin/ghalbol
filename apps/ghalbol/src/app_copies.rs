@@ -101,6 +101,7 @@ impl App {
             (ids!(key_facts), choice),
             (ids!(key_show_button), kept),
             (ids!(copies_explain_button), kept),
+            (ids!(contacts_box), page == crate::app_contacts_file::EXPORT),
         ] {
             self.ui.widget(cx, id).set_visible(cx, show);
         }

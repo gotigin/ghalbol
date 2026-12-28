@@ -444,13 +444,15 @@ copy_delete_waits	Ifowuni yakho icima ikopi endala ekuGoogle xa isenza ugcino ol
 copy_delete_done	Ikopi endala ebikuGoogle icinyiwe.
 contacts_export	Thumela abaqhagamshelwano kwifayile
 contacts_import	Ngenisa abaqhagamshelwano kwifayile
-contacts_export_body	Hamba nabaqhagamshelwano bakho uye kwi-akhawunti entsha. Ifayile inamagama abo, indlela yokubafumana nabo ubavalileyo. Ayinamiyalezo kwaye ayinanto ivula i-akhawunti yakho.\n\nKhetha iphasiwedi yefayile. Ikhowudi yokubuyisela yale akhawunti nayo iyayivula.
+contacts_export_body	Hamba nabaqhagamshelwano bakho uye kwi-akhawunti entsha. Ifayile inamagama abo, indlela yokubafumana nabo ubavalileyo. Ayinamiyalezo kwaye ayinanto ivula i-akhawunti yakho.
+contacts_plain_body	Nabani na onale fayile angababona abaqhagamshelwano bakho.
+contacts_locked_body	Khetha iphasiwedi yefayile. Isitshixo sabucala sale akhawunti naso siyayivula.
 contacts_saved	Abaqhagamshelwano abakwifayile: {n}. Kwi-akhawunti yakho entsha, vula iisetingi uze ukhethe “{import}”.
 contacts_import_body	Khetha ifayile eyenziwe nge-“{export}”. Amagama osele unawo apha ahlala enjalo.
-contacts_open_body	Faka iphasiwedi yale fayile, okanye ikhowudi yokubuyisela ye-akhawunti evela kuyo.
+contacts_open_body	Faka iphasiwedi yale fayile, okanye isitshixo sabucala se-akhawunti evela kuyo.
 contacts_done	Abaqhagamshelwano abongeziweyo: {n}. Sele belapha: {m}.
 contacts_new_person	Abaqhagamshelwano bakho bazi kuphela i-akhawunti yakho endala. Babhalele uze utsho ukuba ungubani: babona umntu omtsha, abanokumongeza.
-contacts_first	Ukuze uhambe nabaqhagamshelwano bakho, qala ubuyele umva, vula i-akhawunti yakho endala uze ukhethe “{export}” kwiisetingi. Oku kufuna iphasiwedi yayo okanye ikhowudi yayo yokubuyisela.
+contacts_first	Ukuze uhambe nabaqhagamshelwano bakho, qala ubuyele umva, vula i-akhawunti yakho endala uze ukhethe “{export}” kwiisetingi. Oku kufuna iphasiwedi yayo okanye isitshixo sayo sabucala.
 msg_not_contacts_file	Loo fayile ayinabaqhagamshelwano be-GhalBol.
 old_ask	Buyisa imiyalezo emidala
 old_ask_body	Ingaba ulahlekelwe yimiyalezo yale ncoko, umzekelo kuba uphinde wafaka usetyenziso? Omnye umntu angakuthumelela yona ukuba uyavuma. Iifoto nemiyalezo yelizwi ayibuyi. Imiyalezo oyicime kuwe kuphela ibuya kuphela emva kokuba usetyenziso lufakwe kwakhona.

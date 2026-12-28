@@ -444,13 +444,15 @@ copy_delete_waits	It-telefon tiegħek iħassar il-kopja l-qadima għand Google m
 copy_delete_done	Il-kopja l-qadima għand Google tħassret.
 contacts_export	Esporta l-kuntatti
 contacts_import	Importa l-kuntatti
-contacts_export_body	Ħu l-kuntatti tiegħek miegħek f'kont ġdid. Il-fajl fih isimhom, kif tilħaqhom u lil min imblukkajt. Ma fihx messaġġi u lanqas xi ħaġa li tiftaħ il-kont tiegħek.\n\nAgħżel password għall-fajl. Jiftħu wkoll il-kodiċi tal-irkupru ta' dan il-kont.
+contacts_export_body	Ħu l-kuntatti tiegħek miegħek f'kont ġdid. Il-fajl fih isimhom, kif tilħaqhom u lil min imblukkajt. Ma fihx messaġġi u lanqas xi ħaġa li tiftaħ il-kont tiegħek.
+contacts_plain_body	Kull min għandu dan il-fajl jista' jara l-kuntatti tiegħek.
+contacts_locked_body	Agħżel password għall-fajl. Tiftħu wkoll iċ-ċavetta privata ta' dan il-kont.
 contacts_saved	Kuntatti fil-fajl: {n}. Fil-kont il-ġdid tiegħek, iftaħ l-Għażliet u agħżel “{import}”.
 contacts_import_body	Agħżel fajl li sar b'“{export}”. L-ismijiet li diġà għandek hawn jibqgħu kif inhuma.
-contacts_open_body	Daħħal il-password ta' dan il-fajl, jew il-kodiċi tal-irkupru tal-kont li ġie minnu.
+contacts_open_body	Daħħal il-password ta' dan il-fajl, jew iċ-ċavetta privata tal-kont li ġie minnu.
 contacts_done	Kuntatti miżjuda: {n}. Diġà hawn: {m}.
 contacts_new_person	Il-kuntatti tiegħek jafu biss il-kont il-qadim tiegħek. Iktbilhom u għidilhom min int: huma jaraw persuna ġdida, li jistgħu jżidu.
-contacts_first	Biex tieħu l-kuntatti miegħek, l-ewwel mur lura, iftaħ il-kont il-qadim u agħżel “{export}” fl-Għażliet. Għal dan trid il-password jew il-kodiċi tal-irkupru tiegħu.
+contacts_first	Biex tieħu l-kuntatti miegħek, l-ewwel mur lura, iftaħ il-kont il-qadim u agħżel “{export}” fl-Għażliet. Għal dan trid il-password jew iċ-ċavetta privata tiegħu.
 msg_not_contacts_file	Dak il-fajl ma fihx kuntatti ta' GhalBol.
 old_ask	Ġib lura l-messaġġi l-qodma
 old_ask_body	Tlift il-messaġġi ta' din iċ-chat, pereżempju għax erġajt installajt l-app? Il-persuna l-oħra tista' tibgħathomlok jekk taqbel. Ir-ritratti u l-messaġġi bil-vuċi ma jiġux lura. Il-messaġġi li ħassart għalik biss jiġu lura biss wara li l-app terġa' tiġi installata.

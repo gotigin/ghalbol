@@ -353,7 +353,7 @@ impl MatchEvent for App {
             if peer.is_empty() {
                 self.show_chat_error(cx, "Select a chat first".into());
             } else {
-                self.pick_files_to_send(cx, &peer);
+                self.pick_files_to_send(cx, vec![peer]);
             }
         }
         if self.ui.button(cx, ids!(key_button)).clicked(actions) {

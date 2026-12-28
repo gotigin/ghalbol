@@ -444,13 +444,15 @@ copy_delete_waits	Telefon usunie starą kopię w Google przy następnej kopii za
 copy_delete_done	Stara kopia w Google została usunięta.
 contacts_export	Eksportuj kontakty
 contacts_import	Importuj kontakty
-contacts_export_body	Zabierz kontakty na nowe konto. Plik zawiera ich imiona, sposób kontaktu z nimi i to, kogo blokujesz. Nie zawiera wiadomości ani niczego, co otwiera twoje konto.\n\nWybierz hasło do pliku. Otwiera go też kod odzyskiwania tego konta.
+contacts_export_body	Zabierz kontakty na nowe konto. Plik zawiera ich imiona, sposób kontaktu z nimi i to, kogo blokujesz. Nie zawiera wiadomości ani niczego, co otwiera twoje konto.
+contacts_plain_body	Każdy, kto ma ten plik, może zobaczyć twoje kontakty.
+contacts_locked_body	Wybierz hasło do pliku. Otwiera go też klucz prywatny tego konta.
 contacts_saved	Kontakty w pliku: {n}. Na nowym koncie otwórz Ustawienia i wybierz „{import}”.
 contacts_import_body	Wybierz plik utworzony za pomocą „{export}”. Nazwy, które już tu masz, zostają bez zmian.
-contacts_open_body	Wpisz hasło tego pliku albo kod odzyskiwania konta, z którego pochodzi.
+contacts_open_body	Wpisz hasło tego pliku albo klucz prywatny konta, z którego pochodzi.
 contacts_done	Dodane kontakty: {n}. Już tutaj: {m}.
 contacts_new_person	Twoje kontakty znają tylko twoje stare konto. Napisz do nich i powiedz, kim jesteś: widzą nową osobę, którą mogą dodać.
-contacts_first	Aby zabrać kontakty, najpierw wróć, otwórz stare konto i wybierz „{export}” w Ustawieniach. Potrzebne jest do tego jego hasło lub kod odzyskiwania.
+contacts_first	Aby zabrać kontakty, najpierw wróć, otwórz stare konto i wybierz „{export}” w Ustawieniach. Potrzebne jest do tego jego hasło lub klucz prywatny.
 msg_not_contacts_file	Ten plik nie zawiera kontaktów GhalBol.
 old_ask	Odzyskaj stare wiadomości
 old_ask_body	Wiadomości z tego czatu zniknęły, na przykład po ponownym zainstalowaniu aplikacji? Druga osoba może ci je wysłać, jeśli się zgodzi. Zdjęcia i wiadomości głosowe nie wracają. Wiadomości usunięte tylko u ciebie wracają dopiero po ponownym zainstalowaniu aplikacji.

@@ -444,13 +444,15 @@ copy_delete_waits	I phone hian Google-a copy hlui chu backup leh huna a paih ang
 copy_delete_done	Google-a copy hlui chu paih a ni tawh.
 contacts_export	Contact-te file-ah dah rawh
 contacts_import	File aṭangin contact-te la lut rawh
-contacts_export_body	I contact-te chu account tharah hruai rawh. File-ah chuan an hming, an biak dan leh i block-te a awm. Message a awm lo va, i account hawng thei engmah a awm lo.\n\nFile atan password thlang rawh. He account recovery code hian a hawng thei bawk.
+contacts_export_body	I contact-te chu account tharah hruai rawh. File-ah chuan an hming, an biak dan leh i block-te a awm. Message a awm lo va, i account hawng thei engmah a awm lo.
+contacts_plain_body	He file nei apiang chuan i contact-te an hmu thei.
+contacts_locked_body	File atan password thlang rawh. He account private key hian a hawng thei bawk.
 contacts_saved	File-a contact awm zat: {n}. I account tharah Remkhawh hawng la, “{import}” thlang rawh.
 contacts_import_body	“{export}” hmanga siam file thlang rawh. Hetah hming awm tawhte chu an ngaiin an awm ang.
-contacts_open_body	He file password emaw, a lo chhuahna account recovery code emaw chhut lut rawh.
+contacts_open_body	He file password emaw, a lo chhuahna account private key emaw chhut lut rawh.
 contacts_done	Contact dah belh: {n}. Hetah awm tawh: {m}.
 contacts_new_person	I contact-te hian i account hlui chauh an hria. Hnenah ziak la, tu nge i nih hrilh rawh: mi thar an hmu ang a, an dah belh thei ang.
-contacts_first	I contact-te hruai tur chuan kir leh hmasa la, i account hlui hawng la, Remkhawh-ah “{export}” thlang rawh. Hemi atan hian a password emaw a recovery code emaw a ngai.
+contacts_first	I contact-te hruai tur chuan kir leh hmasa la, i account hlui hawng la, Remkhawh-ah “{export}” thlang rawh. Hemi atan hian a password emaw a private key emaw a ngai.
 msg_not_contacts_file	Chu file-ah chuan GhalBol contact a awm lo.
 old_ask	Message hlui te lak lehna
 old_ask_body	He chat-a message te hi i hloh em, entirnan app i install leh avangin? Mi dang chuan a remtih chuan a rawn thawn thei che. Thlalak leh aw message te an kir leh lo. Nangmah tan chauha i paih message te chu app install leh hnuah chauh an kir leh ang.

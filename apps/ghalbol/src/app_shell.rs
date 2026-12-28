@@ -1452,11 +1452,15 @@ impl App {
     /// The first screen of a window that joined an open account.
     pub(crate) fn show_joined_session(&mut self, cx: &mut Cx) {
         if self.ui_locked {
+            #[cfg(target_os = "android")]
+            self.forget_page_of_window_before();
             return;
         }
         if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
             if !self.offer_for_new_account(cx, false) {
                 self.show_hub(cx, &key, "");
+                #[cfg(target_os = "android")]
+                self.show_page_of_window_before(cx);
             }
         }
     }
@@ -1675,8 +1679,8 @@ impl App {
             page,
             "join" | "key" | "password" | "invite" | "biometric" | crate::app_contacts_file::OPEN
         );
-        let show_pk = matches!(page, "password" | crate::app_contacts_file::EXPORT);
-        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::EXPORT);
+        let show_pk = matches!(page, "password" | crate::app_contacts_file::LOCK);
+        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::LOCK);
         let [paste_secret, pk_secret, _] = secret_fields(page);
         let title_sync = title.clone();
         let body_sync = body.clone();
@@ -2139,17 +2143,26 @@ impl App {
                 return;
             }
         }
-        if let Answer::Cancelled(_) = &answer {
-            drop(android_pick::take_to_save());
+        match &answer {
+            Answer::Cancelled(id) if *id == android_pick::ATTACHMENT => *android_pick::files_for() = None,
+            Answer::Cancelled(_) => drop(android_pick::take_to_save()),
+            Answer::Several(uris) => {
+                if let Some(files) = android_pick::files_for().as_mut() {
+                    files.picked = uris.clone();
+                }
+                if !asks_for_password(self.session.is_some(), self.ui_locked) {
+                    self.take_picked_files(cx);
+                }
+                return;
+            }
+            _ => {}
         }
-        if self.ui_locked {
+        // "Forgot password?" on the locked screen asks for the account file.
+        let opens_account = matches!(&answer, Answer::Picked(id, _) if *id == android_pick::ACCOUNT_FILE);
+        if self.ui_locked && (self.only_chat || !opens_account) {
             return;
         }
         match answer {
-            Answer::Several(id, uris) if id == android_pick::ATTACHMENT => {
-                let peer = android_pick::take_attach_peer();
-                self.keep_picked_files(cx, &peer, uris);
-            }
             Answer::Picked(id, uri) if id == android_pick::ACCOUNT_FILE => {
                 self.use_account_file(cx, &uri);
             }
@@ -2157,9 +2170,6 @@ impl App {
             Answer::Picked(id, uri) if id == android_pick::CONTACTS_FILE => self.use_contacts_file(cx, &uri),
             Answer::Picked(id, uri) if id == android_pick::QR_PICTURE => {
                 self.join_from_qr_picture(cx, &uri);
-            }
-            Answer::Cancelled(id) if id == android_pick::ATTACHMENT => {
-                let _ = android_pick::take_attach_peer();
             }
             _ => {}
         }
@@ -2199,7 +2209,7 @@ fn notice_time(words: &str) -> std::time::Duration {
 /// Which fields of a page hold a password: `paste_input`, `pk_input`, `alias_input`.
 fn secret_fields(page: &str) -> [bool; 3] {
     let changes_it = page == "password";
-    let chosen = changes_it || page == crate::app_contacts_file::EXPORT;
+    let chosen = changes_it || page == crate::app_contacts_file::LOCK;
     [changes_it || matches!(page, "key" | "biometric" | crate::app_contacts_file::OPEN), chosen, chosen]
 }
 

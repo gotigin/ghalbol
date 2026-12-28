@@ -444,13 +444,15 @@ copy_delete_waits	Telefón odstráni starú kópiu v Google pri ďalšej zálohe
 copy_delete_done	Stará kópia v Google je odstránená.
 contacts_export	Exportovať kontakty
 contacts_import	Importovať kontakty
-contacts_export_body	Vezmite si kontakty so sebou do nového účtu. Súbor obsahuje ich mená, ako ich zastihnúť a koho ste zablokovali. Neobsahuje správy ani nič, čo otvára váš účet.\n\nZvoľte heslo k súboru. Otvorí ho aj kód na obnovenie tohto účtu.
+contacts_export_body	Vezmite si kontakty so sebou do nového účtu. Súbor obsahuje ich mená, ako ich zastihnúť a koho ste zablokovali. Neobsahuje správy ani nič, čo otvára váš účet.
+contacts_plain_body	Ktokoľvek má tento súbor, môže vidieť vaše kontakty.
+contacts_locked_body	Zvoľte heslo k súboru. Otvorí ho aj súkromný kľúč tohto účtu.
 contacts_saved	Kontakty v súbore: {n}. V novom účte otvorte Nastavenia a zvoľte „{import}“.
 contacts_import_body	Vyberte súbor vytvorený cez „{export}“. Mená, ktoré tu už máte, zostanú, ako sú.
-contacts_open_body	Zadajte heslo tohto súboru alebo kód na obnovenie účtu, z ktorého pochádza.
+contacts_open_body	Zadajte heslo tohto súboru alebo súkromný kľúč účtu, z ktorého pochádza.
 contacts_done	Pridané kontakty: {n}. Už tu boli: {m}.
 contacts_new_person	Vaše kontakty poznajú len váš starý účet. Napíšte im a povedzte, kto ste: uvidia nového človeka, ktorého si môžu pridať.
-contacts_first	Ak si chcete kontakty vziať so sebou, najprv sa vráťte, otvorte starý účet a v Nastaveniach zvoľte „{export}“. Je na to potrebné jeho heslo alebo kód na obnovenie.
+contacts_first	Ak si chcete kontakty vziať so sebou, najprv sa vráťte, otvorte starý účet a v Nastaveniach zvoľte „{export}“. Je na to potrebné jeho heslo alebo súkromný kľúč.
 msg_not_contacts_file	Tento súbor neobsahuje kontakty GhalBol.
 old_ask	Získať späť staré správy
 old_ask_body	Stratili ste správy z tohto četu, napríklad preto, že ste aplikáciu znova nainštalovali? Druhá osoba vám ich môže poslať, ak bude súhlasiť. Fotky a hlasové správy sa nevrátia. Správy, ktoré ste vymazali len u seba, sa vrátia až po novej inštalácii aplikácie.

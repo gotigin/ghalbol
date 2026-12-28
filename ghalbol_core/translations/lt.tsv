@@ -422,13 +422,15 @@ copy_delete_waits	Telefonas ištrina senąją kopiją iš Google darydamas kitą
 copy_delete_done	Senoji kopija iš Google ištrinta.
 contacts_export	Eksportuoti kontaktus
 contacts_import	Importuoti kontaktus
-contacts_export_body	Pasiimkite kontaktus į naują paskyrą. Faile yra jų vardai, kaip su jais susisiekti ir ką užblokavote. Jame nėra žinučių ir nieko, kas atidaro jūsų paskyrą.\n\nPasirinkite failo slaptažodį. Jį atidaro ir šios paskyros atkūrimo kodas.
+contacts_export_body	Pasiimkite kontaktus į naują paskyrą. Faile yra jų vardai, kaip su jais susisiekti ir ką užblokavote. Jame nėra žinučių ir nieko, kas atidaro jūsų paskyrą.
+contacts_plain_body	Kiekvienas, kas turi šį failą, gali matyti jūsų kontaktus.
+contacts_locked_body	Pasirinkite failo slaptažodį. Jį atidaro ir šios paskyros privatusis raktas.
 contacts_saved	Kontaktų faile: {n}. Naujoje paskyroje atidarykite nustatymus ir pasirinkite „{import}“.
 contacts_import_body	Pasirinkite failą, sukurtą naudojant „{export}“. Vardai, kuriuos čia jau turite, lieka tokie, kokie yra.
-contacts_open_body	Įveskite šio failo slaptažodį arba paskyros, iš kurios jis yra, atkūrimo kodą.
+contacts_open_body	Įveskite šio failo slaptažodį arba paskyros, iš kurios jis yra, privatųjį raktą.
 contacts_done	Pridėta kontaktų: {n}. Jau čia: {m}.
 contacts_new_person	Jūsų kontaktai pažįsta tik jūsų senąją paskyrą. Parašykite jiems ir pasakykite, kas esate: jie mato naują žmogų, kurį gali pridėti.
-contacts_first	Norėdami pasiimti kontaktus, pirmiausia grįžkite, atidarykite senąją paskyrą ir nustatymuose pasirinkite „{export}“. Tam reikia jos slaptažodžio arba atkūrimo kodo.
+contacts_first	Norėdami pasiimti kontaktus, pirmiausia grįžkite, atidarykite senąją paskyrą ir nustatymuose pasirinkite „{export}“. Tam reikia jos slaptažodžio arba privačiojo rakto.
 msg_not_contacts_file	Tame faile nėra GhalBol kontaktų.
 old_ask	Susigrąžinti senas žinutes
 old_ask_body	Praradote šio pokalbio žinutes, pavyzdžiui, nes iš naujo įdiegėte programėlę? Kitas asmuo gali jas jums atsiųsti, jei sutiks. Nuotraukos ir balso žinutės negrįžta. Žinutės, kurias ištrynėte tik sau, grįžta tik iš naujo įdiegus programėlę.

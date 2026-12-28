@@ -444,13 +444,15 @@ copy_delete_waits	Telefonoykiqa Googlepi ñawpa kopiata qatiq waqaychaywan picha
 copy_delete_done	Googlepi ñawpa kopiaqa pichasqañam.
 contacts_export	Kontaktokunata willañiqiman hurquy
 contacts_import	Kontaktokunata willañiqimanta apamuy
-contacts_export_body	Kontaktoykikunata musuq cuentaman apakuy. Willañiqipi kachkan sutinkuna, imayna paykunawan rimanaykipaq, pitachus hark'arqanki chaypas. Manan willakuykuna kanchu, nitaq cuentaykita kichaq imapas.\n\nWillañiqipaq pakasqa simita akllay. Kay cuentapa kutichiq codigonpas kichanmi.
+contacts_export_body	Kontaktoykikunata musuq cuentaman apakuy. Willañiqipi kachkan sutinkuna, imayna paykunawan rimanaykipaq, pitachus hark'arqanki chaypas. Manan willakuykuna kanchu, nitaq cuentaykita kichaq imapas.
+contacts_plain_body	Pipas kay willañiqiyuq kaqqa kontaktoykikunata qawayta atin.
+contacts_locked_body	Willañiqipaq pakasqa simita akllay. Kay cuentapa pakasqa kichananpas kichanmi.
 contacts_saved	Willañiqipi kontaktokuna: {n}. Musuq cuentaykipi Allichanakunata kichay, hinaspa “{import}” akllay.
 contacts_import_body	“{export}” nisqawan ruwasqa willañiqita akllay. Kaypi ñam kaq sutikunaqa hinallam qhipanku.
-contacts_open_body	Kay willañiqipa pakasqa siminta qillqay, utaq maymantam hamurqan chay cuentapa kutichiq codigonta.
+contacts_open_body	Kay willañiqipa pakasqa siminta qillqay, utaq maymantam hamurqan chay cuentapa pakasqa kichananta.
 contacts_done	Yapasqa kontaktokuna: {n}. Kaypi ñam karqan: {m}.
 contacts_new_person	Kontaktoykikunaqa ñawpa cuentallaykitam riqsinku. Paykunaman qillqay, pim kanki chayta niy: musuq runatam rikunku, yapayta atinku.
-contacts_first	Kontaktoykikunata apakunaykipaqqa, ñawpaqta kutiy, ñawpa cuentaykita kichay, hinaspa Allichanakunapi “{export}” akllay. Chaypaqqa pakasqa simin utaq kutichiq codigon necesitakun.
+contacts_first	Kontaktoykikunata apakunaykipaqqa, ñawpaqta kutiy, ñawpa cuentaykita kichay, hinaspa Allichanakunapi “{export}” akllay. Chaypaqqa pakasqa simin utaq pakasqa kichanan necesitakun.
 msg_not_contacts_file	Chay willañiqipi manan GhalBol kontaktokuna kanchu.
 old_ask	Ñawpa willaykunata kutichimuy
 old_ask_body	¿Kay rimanakuypa willayninkuna chinkarqanchu, appta musuqmanta churasqaykirayku? Huk runaqa apachimusunkiman munaspanqa. Fotokuna, kunka willaykunapas manan kutimunchu. Qanllapaq pichasqayki willaykunaqa appta musuqmanta churasqa qhepallatan kutimun.
