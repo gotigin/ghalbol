@@ -71,6 +71,20 @@ pub fn took(host: &str, port: u16, way: Way) {
     usual_way::watch();
 }
 
+/// Calls through the server go through Tor at the moment.
+pub fn calls_take_tor() -> bool {
+    crate::coord_runtime::coord_base_urls()
+        .first()
+        .and_then(|base| crate::coord_dial::parse_coord_authority(base).ok())
+        .is_some_and(|(host, _)| way(&host).socks().is_some())
+}
+
+/// How long a call waits for something that takes `usual` without Tor. Tor pauses for seconds, and
+/// a new connection through it takes longer than the pause.
+pub(crate) fn patience(usual: std::time::Duration) -> std::time::Duration {
+    if calls_take_tor() { usual * 3 } else { usual }
+}
+
 /// The device is in another network, which may block other things or nothing.
 pub fn network_changed() {
     mode::forget();

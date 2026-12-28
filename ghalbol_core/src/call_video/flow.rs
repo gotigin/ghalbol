@@ -13,6 +13,8 @@ use std::time::{Duration, Instant};
 pub const ACK_INTERVAL: Duration = Duration::from_millis(100);
 /// Queue at which new frames wait: more than this is visible lag.
 const MAX_QUEUE: Duration = Duration::from_millis(400);
+/// The same where the voice waits in the same queue.
+const MAX_QUEUE_WITH_VOICE: Duration = Duration::from_millis(150);
 /// Silence after which frames on the way count as lost (a reconnect drops them): send again
 /// instead of waiting for an acknowledgement that will never come.
 const LOST_AFTER: Duration = Duration::from_secs(3);
@@ -50,6 +52,7 @@ pub struct SendFlow {
     newest_arrived: Option<u32>,
     /// Frames were given up, but what the network holds of them is still ahead of the next one.
     draining: bool,
+    voice_first: bool,
 }
 
 impl SendFlow {
@@ -101,6 +104,10 @@ impl SendFlow {
     pub fn abandon(&mut self) {
         self.restart();
         self.draining = true;
+    }
+
+    pub fn set_voice_first(&mut self, yes: bool) {
+        self.voice_first = yes;
     }
 
     pub fn set_path(&mut self, path: Option<(Duration, Duration)>) {
@@ -162,7 +169,7 @@ impl SendFlow {
         if self.in_flight.back().is_some_and(|f| quiet(f.at)) && self.last_ack.is_none_or(quiet) {
             self.in_flight.clear();
         }
-        self.queue_delay(now) < MAX_QUEUE
+        self.queue_delay(now) < if self.voice_first { MAX_QUEUE_WITH_VOICE } else { MAX_QUEUE }
     }
 }
 
@@ -184,6 +191,20 @@ mod tests {
         assert_eq!(f.in_flight.len(), MAX_TRACKED);
         assert!(f.can_send(t + ms(2_000)));
         assert!(f.can_send(t + ms(10_000)));
+    }
+
+    #[test]
+    fn pictures_leave_the_queue_to_the_voice() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        f.on_sent(0, 1_000, t);
+        f.on_ack(0, t + ms(100));
+        f.on_sent(1, 1_000, t + ms(100));
+        // 200 ms more than the path takes.
+        let now = t + ms(400) + ACK_INTERVAL;
+        assert!(f.can_send(now));
+        f.set_voice_first(true);
+        assert!(!f.can_send(now));
     }
 
     #[test]

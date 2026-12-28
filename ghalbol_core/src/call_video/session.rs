@@ -49,6 +49,8 @@ pub struct VideoControls {
     pub unanswered: Arc<AtomicBool>,
     /// Negotiated encode max edge from peer `video_on` caps (0 = use local default).
     pub remote_max_edge: Arc<AtomicU32>,
+    /// The peer reaches our server through Tor.
+    pub(crate) peer_slow: Arc<AtomicBool>,
     /// The peer has a new connect session.
     pub(crate) new_session: Arc<AtomicBool>,
     /// Packets that wait here for the connect session's socket.
@@ -192,6 +194,16 @@ fn waiting_in_session(controls: &VideoControls, link: Option<usize>) -> Duration
     if link.is_some() { Duration::ZERO } else { controls.backlog.oldest() }
 }
 
+/// The most that pictures may take where they share one connection through Tor with the voice.
+const SLOW_WAY_BPS: u32 = 150_000;
+/// There the voice gets this long to settle before the first picture.
+const SLOW_WAY_START: Duration = Duration::from_secs(3);
+
+/// The pictures go through Tor, on our side or the peer's.
+fn is_slow_way(controls: &VideoControls, link: Option<usize>) -> bool {
+    link.is_none() && (controls.peer_slow.load(Ordering::Relaxed) || crate::reachability::calls_take_tor())
+}
+
 /// Run one call's video until `controls.stop` is set or a channel closes. `new_codecs` replaces a
 /// codec whose thread is lost.
 pub async fn run_video_session(
@@ -212,6 +224,8 @@ pub async fn run_video_session(
     let mut link: Option<usize> = None;
     let mut abandoned_at: Option<std::time::Instant> = None;
     let mut voice_only = false;
+    let mut was_slow = false;
+    let mut not_before: Option<std::time::Instant> = None;
     // A picture was skipped because the encoder had not finished the one before.
     let mut encoder_busy = false;
     let stats = Arc::new(std::sync::Mutex::new(PictureStats::new()));
@@ -248,6 +262,11 @@ pub async fn run_video_session(
             return;
         }
     };
+    if is_slow_way(&controls, crate::call_direct::link_id(&call_id)) {
+        adaptive.start_low();
+        not_before = Some(std::time::Instant::now() + SLOW_WAY_START);
+        was_slow = true;
+    }
     encode.set_rate(adaptive.tier().bitrate_bps, adaptive.tier().fps);
     let mut new_threads = 0;
     // Since when the encoder owes a keyframe: it may leave a picture out.
@@ -272,8 +291,15 @@ pub async fn run_video_session(
                             &call_id,
                             i420_downscale_max_edge(&frame, PREVIEW_MAX_EDGE),
                         );
+                        if controls.unanswered.load(Ordering::Relaxed) {
+                            // The time counts from the answer.
+                            if not_before.is_some() {
+                                not_before = Some(std::time::Instant::now() + SLOW_WAY_START);
+                            }
+                            continue;
+                        }
                         if voice_only
-                            || controls.unanswered.load(Ordering::Relaxed)
+                            || not_before.is_some_and(|at| std::time::Instant::now() < at)
                             || !engine.can_send()
                             || waiting_in_session(&controls, link) > MAX_BACKLOG
                             || !adaptive.should_encode_frame(std::time::Instant::now())
@@ -414,6 +440,7 @@ pub async fn run_video_session(
                 if moved || (!udp && new_session) {
                     crate::call_direct::abandon_video(&call_id);
                     engine.restart_flow();
+                    controls.backlog.forget_path();
                     controls.force_keyframe.store(true, Ordering::Relaxed);
                 }
                 let asked = engine.take_peer_needs_keyframe()
@@ -456,7 +483,20 @@ pub async fn run_video_session(
                 );
                 adaptive.note_twice(crate::call_direct::sends_twice(&call_id));
                 let limit = crate::call_servers::video_limit_bps(&call_id);
-                adaptive.note_server_limit(limit);
+                let slow = is_slow_way(&controls, link);
+                engine.set_voice_first(slow);
+                if slow && !std::mem::replace(&mut was_slow, slow) {
+                    adaptive.start_low();
+                    not_before = Some(std::time::Instant::now() + SLOW_WAY_START);
+                    encode.set_rate(adaptive.tier().bitrate_bps, adaptive.tier().fps);
+                    controls.force_keyframe.store(true, Ordering::Relaxed);
+                }
+                was_slow = slow;
+                if !slow {
+                    not_before = None;
+                }
+                let most = slow.then_some(SLOW_WAY_BPS);
+                adaptive.note_server_limit(limit.map_or(most, |l| Some(l.min(most.unwrap_or(l)))));
                 let only_voice = limit == Some(0);
                 if std::mem::replace(&mut voice_only, only_voice) && !only_voice {
                     controls.force_keyframe.store(true, Ordering::Relaxed);

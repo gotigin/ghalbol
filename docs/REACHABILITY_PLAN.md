@@ -53,7 +53,9 @@ The app knows our address (IPv4 and IPv6) from the start and keeps the last one 
 | Direct or unnamed | As always |
 | Tor | Setting up takes longer. Sound and picture go straight between the devices if they find each other. If they can't, they pass through the bridge over Tor. How good that is depends on Tor's servers at that moment: from fluent (one test) to a poor picture |
 
-Sound and picture never take Tor while a direct path exists. The chat says when a hidden route is in use (`host::delivery_offline_hint`).
+Sound and picture never take Tor while a direct path exists. The chat says so while the app looks for a hidden route (`host::delivery_offline_hint`), and nothing once it is connected.
+
+A call through Tor shares one connection between voice and picture, and Tor pauses for seconds. The voice comes first: the first picture leaves 3 s after the voice, pictures take 150 kbit/s at most and wait while anything queues. A device tells the peer in `video_on` that its way is slow, so that the peer sends no more either. A silent connection is given up after three times the usual time.
 
 ## Limits
 

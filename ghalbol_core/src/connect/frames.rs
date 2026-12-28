@@ -1787,6 +1787,8 @@ fn video_on_caps_payload() -> serde_json::Value {
         "h": crate::call_video::CAP_HEIGHT,
         "fps": 30,
         "codec": "h264",
+        // Older apps don't know it.
+        "slow": crate::reachability::calls_take_tor(),
     })
 }
 
@@ -1811,6 +1813,7 @@ fn apply_remote_video_caps(session: &SessionState, call_id: &str, payload: &serd
     }
     let edge = w.max(h).min(crate::call_video::CAP_WIDTH);
     let _ = session.call_video_set_remote_max_edge(call_id, edge.max(160));
+    session.call_video_set_peer_slow(call_id, payload.get("slow").and_then(|v| v.as_bool()) == Some(true));
 }
 
 /// The key for a call's sound or picture. When we call, it is set once the peer has answered: only

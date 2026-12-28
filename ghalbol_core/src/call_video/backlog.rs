@@ -97,6 +97,11 @@ impl Backlog {
         self.with(|s| s.since.front().map_or(Duration::ZERO, Instant::elapsed))
     }
 
+    /// The next packets go to another session.
+    pub fn forget_path(&self) {
+        self.with(|s| s.path = None);
+    }
+
     /// The session's best time to the peer and back, and how much longer it takes now.
     pub fn path(&self) -> Option<(Duration, Duration)> {
         self.with(|s| s.path.clone())?.best_and_queue(Instant::now())
@@ -151,5 +156,18 @@ mod tests {
         assert_eq!(path.best_and_queue(t + ms(1_500)), Some((ms(250), ms(750))));
         path.answered(t + ms(1_600));
         assert_eq!(path.best_and_queue(t + ms(1_600)), Some((ms(250), ms(850))));
+    }
+
+    #[test]
+    fn a_question_to_the_session_before_does_not_count() {
+        let backlog = Backlog::default();
+        let path = Arc::new(PathTime::default());
+        path.asked(Instant::now());
+        path.answered(Instant::now());
+        path.asked(Instant::now());
+        backlog.add().on_path(&path);
+        assert!(backlog.path().is_some());
+        backlog.forget_path();
+        assert!(backlog.path().is_none());
     }
 }

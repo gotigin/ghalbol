@@ -20,6 +20,7 @@ use super::session::{SessionState, chrono_now_ms};
 use super::types::{GossipChatEvent, SessionPeer};
 use super::worker::{mark_peer_connected, mark_peer_disconnected};
 use crate::call_video::{Backlog, PathTime, Waiting};
+use crate::reachability::patience;
 use crate::p2p::native_log;
 
 /// Wall-clock guard for half-open TCP before transport mode (peer may stall mid-handshake).
@@ -140,7 +141,7 @@ fn call_answer_limit(slowest: Option<Duration>) -> Duration {
 /// Whether a running call gives this connection up. `waits`: since when it waits for an answer;
 /// `stuck`: how long the question is unanswered, or a small packet could not be written.
 fn call_gives_up(path: &PathTime, waits: Option<Instant>, stuck: Duration, now: Instant) -> bool {
-    let limit = call_answer_limit(path.slowest_recent());
+    let limit = patience(call_answer_limit(path.slowest_recent()));
     waits.is_some_and(|since| stuck >= limit && path.silence(since, now) >= limit)
 }
 
@@ -237,7 +238,7 @@ impl PeerSessionRegistry {
             !we_are_larger
         } else {
             let both_bridges = !direct && !old.direct;
-            both_bridges && old.is_outbound && we_are_larger && old.since.elapsed() < BRIDGES_CROSS
+            both_bridges && old.is_outbound && we_are_larger && old.since.elapsed() < patience(BRIDGES_CROSS)
         }
     }
 
@@ -745,7 +746,7 @@ where
             }
             let now = Instant::now();
             let unanswered = path_w.unanswered(now);
-            if (still_there && unanswered >= NO_ANSWER_LIMIT)
+            if (still_there && unanswered >= patience(NO_ANSWER_LIMIT))
                 || call_gives_up(&path_w, outbox.call_waits, unanswered, now)
             {
                 native_log::info("connect", "the peer does not answer".to_string());
@@ -774,6 +775,10 @@ where
                         biased;
                         written = &mut writing => break written,
                         _ = tokio::time::sleep(CALL_ANSWER_CHECK) => {}
+                    }
+                    // Another session has the peer's place. What waits here must not hold up its pictures.
+                    if abort_w.load(Ordering::SeqCst) {
+                        break Err("no answer".to_string());
                     }
                     while let Ok(item) = wire_rx.try_recv() {
                         outbox.push(item);
