@@ -991,7 +991,8 @@ mod tests {
         let (base, connections, old_are_silent) = counting_server();
         let client = CoordHttpClient::new(&base, false).unwrap();
         let url = format!("{base}/health");
-        assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());
+        // Not as in a call: on a busy machine that could already make a second connection.
+        assert!(client.ask(&|http| http.get(&url), true).is_ok());
         old_are_silent.store(true, Ordering::SeqCst);
         let began = Instant::now();
         assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());
