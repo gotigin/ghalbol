@@ -7,7 +7,7 @@ Checklist for shipping GhalBol. The UI is `ghalbol_app` (Makepad 2). It links `g
 
 The production app talks to those GhalBol servers. It does **not** need a self-hosted coord. Paid services and storage on our servers were dropped ([PREMIUM_SERVICES.md](PREMIUM_SERVICES.md)).
 
-Reachability: always direct first; Tor/WebTunnel only after a classified block — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md). Desktop packages copy `tor` / WebTunnel sidecars when they exist on the build host. Without sidecars the app is still a complete production client on clearnet.
+Reachability: always direct first; another way to the same servers only after a classified block — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md). Tor is part of the app on every platform, so packages need nothing beside it.
 
 ---
 
@@ -21,7 +21,7 @@ On x86_64 Linux, with the Makepad system libraries installed (X11, Wayland, EGL/
 ./scripts/package_linux_release.sh
 ```
 
-That builds with the production env and `MAKEPAD_PACKAGE_DIR=.`, and writes `sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz` (gitignored): the binary, `ghalbol_app/resources/`, `makepad_widgets/resources/` (icon, CJK and emoji fonts), `install.sh`, `uninstall.sh` and `run.sh`. If the pack machine has `tor` (and optionally `webtunnel-client`), those files are copied beside the binary so a later classified block can start a local Tor. Extract it, then `./install.sh` (per-user, into `~/.local/lib/ghalbol/` with a menu entry) or `./run.sh` to try it in place.
+That builds with the production env and `MAKEPAD_PACKAGE_DIR=.`, and writes `sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz` (gitignored): the binary, `ghalbol_app/resources/`, `makepad_widgets/resources/` (icon, CJK and emoji fonts), `install.sh`, `uninstall.sh` and `run.sh`. Extract it, then `./install.sh` (per-user, into `~/.local/lib/ghalbol/` with a menu entry) or `./run.sh` to try it in place.
 
 The Linux and Windows packages need the Makepad patches for text (right-to-left languages, line breaks, letters cut off, long hints). `scripts/makepad-text-patches.sh` lists them, applies them before the build and stops the packaging when one does not fit. A plain `cargo run` does not: run `./apps/ghalbol/scripts/dev.sh` once first. `scripts/check_makepad_checkout.sh` puts everything into a fresh Makepad checkout the way the Android, desktop and web builds do; run it after a change to a patch (GitHub does too).
 

@@ -42,9 +42,9 @@ enum Step {
 
 impl Step {
     fn now() -> Self {
-        match crate::reachability::current_mode() {
-            crate::reachability::ReachabilityMode::Direct => Step::Server,
-            crate::reachability::ReachabilityMode::Alternate => Step::HiddenRoute,
+        match crate::coord_runtime::way_to_coord().socks() {
+            None => Step::Server,
+            Some(_) => Step::HiddenRoute,
         }
     }
 

@@ -56,7 +56,7 @@ Outputs:
 | MSIX | `dist/GhalBol-<ver>.msix` |
 | Layout (MakeAppx fallback) | `dist/GhalBol-<ver>-msix-layout/` |
 
-The package is a classic Win32 app (`uap10:RuntimeBehavior="packagedClassicApp"`, `mediumIL`) with `runFullTrust`, network, webcam and microphone, the `ghalbol://` protocol, and a start at sign-in that Windows Settings > Apps > Startup turns off. Payload is `ghalbol-app.exe`, `ghalbol_app/resources`, `makepad_widgets/resources`, and optional Tor / WebTunnel sidecars when they were on the pack host.
+The package is a classic Win32 app (`uap10:RuntimeBehavior="packagedClassicApp"`, `mediumIL`) with `runFullTrust`, network, webcam and microphone, the `ghalbol://` protocol, and a start at sign-in that Windows Settings > Apps > Startup turns off. Payload is `ghalbol-app.exe`, `ghalbol_app/resources` and `makepad_widgets/resources`.
 
 The `.msix` may be **unsigned** for Partner Center — the Store re-signs after certification. Optional local sideload signing (Windows `signtool` + your own `.pfx`):
 

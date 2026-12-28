@@ -14,7 +14,7 @@ The philosophy is:
 - Device owns the private keys.
 - Messages remain end-to-end encrypted.
 - Server assists only with availability and reliable delivery.
-- Domain/IP blocking is solved by **client reachability** to this same mailbox (e.g. Tor + WebTunnel), not by replacing the mailbox — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
+- Domain/IP blocking is solved by **client reachability** to this same mailbox (without the name, then through Tor inside the app), not by replacing the mailbox — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
 
 ## Delivery Server
 

@@ -14,6 +14,7 @@ use crate::coord_register_auth::{
 };
 use crate::keystore_v1::DecryptedIdentity;
 use crate::public_key_util::normalize_contact_identity_wire;
+use crate::reachability::Way;
 
 /// Hard cap on coord HTTP response bodies (register/lookup/bridge/pending).
 const MAX_COORD_HTTP_BODY_BYTES: usize = 1024 * 1024;
@@ -110,7 +111,7 @@ const WARM_KEPT: Duration = Duration::from_secs(30);
 /// A kept connection may be dead without anyone telling us (another network, a router that forgot
 /// it), so it gets this long to answer before a new one is made.
 const WARM_ANSWER_WAIT: Duration = Duration::from_secs(4);
-/// The same on the alternate path, which is slower.
+/// The same through Tor, which is slower.
 const WARM_ANSWER_WAIT_SOCKS: Duration = Duration::from_secs(10);
 
 /// During a call, a request without an answer after this long goes out again on a new connection,
@@ -179,7 +180,7 @@ pub(crate) fn ws_refusal_status(err: &str) -> Option<u16> {
 
 /// Why there is no answer from coord.
 enum Unanswered {
-    /// No connection: the alternate path may still work.
+    /// No connection: another way may still work.
     Unreachable(String),
     Final(String),
 }
@@ -188,8 +189,7 @@ struct WarmClient {
     host: String,
     port: u16,
     insecure_tls: bool,
-    /// The alternate path it goes over.
-    socks: Option<SocketAddr>,
+    way: Way,
     http: reqwest::blocking::Client,
     /// Tells it from one that took its place while a request was under way.
     number: u64,
@@ -226,7 +226,7 @@ pub struct CoordHttpClient {
 pub(crate) fn webpki_client_config() -> rustls::ClientConfig {
     let mut roots = rustls::RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-    rustls::ClientConfig::builder()
+    crate::rustls_init::client_config()
         .with_root_certificates(roots)
         .with_no_client_auth()
 }
@@ -235,6 +235,7 @@ fn build_http_client(
     host: &str,
     insecure_tls: bool,
     override_addr: Option<SocketAddr>,
+    named: bool,
 ) -> Result<reqwest::blocking::Client, String> {
     crate::rustls_init::ensure_rustls_crypto_provider();
     let mut b = reqwest::blocking::Client::builder()
@@ -253,7 +254,7 @@ fn build_http_client(
         // Android with ClassNotFoundException.
         // HTTP/2 where the server has it: an open question for calls and the requests of a call then
         // share the connection.
-        let mut tls = webpki_client_config();
+        let mut tls = if named { webpki_client_config() } else { crate::reachability::tls_without_name() };
         tls.alpn_protocols = vec![b"h2".to_vec(), b"http/1.1".to_vec()];
         b = b
             .use_preconfigured_tls(tls)
@@ -292,9 +293,9 @@ impl CoordHttpClient {
     fn client_for(&self, choice: DialChoice) -> Result<reqwest::blocking::Client, String> {
         match choice {
             DialChoice::Override(addr) => {
-                build_http_client(&self.host, self.insecure_tls, Some(addr))
+                build_http_client(&self.host, self.insecure_tls, Some(addr), true)
             }
-            DialChoice::SystemDns => build_http_client(&self.host, self.insecure_tls, None),
+            DialChoice::SystemDns => build_http_client(&self.host, self.insecure_tls, None, true),
         }
     }
 
@@ -305,17 +306,17 @@ impl CoordHttpClient {
     /// Ask over the connection that is probably still open, if there is one.
     fn ask_warm(
         &self,
-        socks: Option<SocketAddr>,
+        way: Way,
         open_for: Duration,
         build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
     ) -> Option<reqwest::blocking::Response> {
         let (http, number) = {
             let warm = WARM.lock().ok()?;
-            let w = warm.iter().find(|w| self.is_warm(w) && w.socks == socks)?;
+            let w = warm.iter().find(|w| self.is_warm(w) && w.way == way)?;
             let usable = w.answered.elapsed() < WARM_KEPT && (w.shared || open_for.is_zero());
             usable.then(|| (w.http.clone(), w.number))?
         };
-        let wait = if socks.is_some() { WARM_ANSWER_WAIT_SOCKS } else { WARM_ANSWER_WAIT };
+        let wait = if way.socks().is_some() { WARM_ANSWER_WAIT_SOCKS } else { WARM_ANSWER_WAIT };
         let answer = build(&http).timeout(open_for + wait).send();
         let mut warm = WARM.lock().ok()?;
         match answer {
@@ -335,10 +336,13 @@ impl CoordHttpClient {
     /// Keep the client that has just made a connection.
     fn keep_warm(
         &self,
-        socks: Option<SocketAddr>,
+        way: Way,
         http: reqwest::blocking::Client,
         resp: &reqwest::blocking::Response,
     ) {
+        if let (Way::Direct, Some(address)) = (way, resp.remote_addr()) {
+            crate::reachability::remember(&self.host, address.ip());
+        }
         let Ok(mut warm) = WARM.lock() else {
             return;
         };
@@ -347,12 +351,33 @@ impl CoordHttpClient {
             host: self.host.clone(),
             port: self.port,
             insecure_tls: self.insecure_tls,
-            socks,
+            way,
             http,
             number: WARM_NUMBER.fetch_add(1, Ordering::Relaxed),
             shared: resp.version() == reqwest::Version::HTTP_2,
             answered: Instant::now(),
         });
+    }
+
+    /// A new connection on another way than the usual one.
+    fn ask_on(
+        &self,
+        way: Way,
+        build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+    ) -> Result<reqwest::blocking::Response, String> {
+        let http = match way {
+            Way::Direct => self.client_for(DialChoice::SystemDns)?,
+            Way::Unnamed(addr) => build_http_client(&self.host, self.insecure_tls, Some(addr), false)?,
+            Way::Tor(socks) => crate::reachability::build_reqwest_blocking_client(
+                crate::reachability::HttpDial::Socks(socks),
+                &self.host,
+                self.insecure_tls,
+                None,
+            )?,
+        };
+        let resp = build(&http).send().map_err(|e| e.to_string())?;
+        self.keep_warm(way, http, &resp);
+        Ok(resp)
     }
 
     /// Try the address that answers before plain system DNS, so that one that stays silent cannot
@@ -363,32 +388,22 @@ impl CoordHttpClient {
         use_warm: bool,
     ) -> Result<reqwest::blocking::Response, Unanswered> {
         let mut last = "coord: no dial candidates".to_string();
-        // Already on the alternate path (delivery or bridge found the hosts blocked): use it
-        // first, like the WSS clients do, instead of paying direct timeouts on every request.
-        if let Some(socks) = crate::reachability::active_socks() {
+        // The usual way was found blocked: don't wait for it again with every request.
+        let way = crate::reachability::way(&self.host);
+        if way != Way::Direct {
             if use_warm {
-                if let Some(resp) = self.ask_warm(Some(socks), Duration::ZERO, build) {
+                if let Some(resp) = self.ask_warm(way, Duration::ZERO, build) {
                     return Ok(resp);
                 }
             }
-            if let Ok(http) = crate::reachability::build_reqwest_blocking_client(
-                crate::reachability::HttpDial::Socks(socks),
-                &self.host,
-                self.insecure_tls,
-                None,
-            ) {
-                match build(&http).send() {
-                    Ok(resp) => {
-                        self.keep_warm(Some(socks), http, &resp);
-                        return Ok(resp);
-                    }
-                    Err(e) => last = e.to_string(),
-                }
+            match self.ask_on(way, build) {
+                Ok(resp) => return Ok(resp),
+                Err(e) => last = e,
             }
         }
         if use_warm {
-            if let Some(resp) = self.ask_warm(None, Duration::ZERO, build) {
-                crate::reachability::reset_to_direct_on_success();
+            if let Some(resp) = self.ask_warm(Way::Direct, Duration::ZERO, build) {
+                crate::reachability::direct_works(&self.host);
                 return Ok(resp);
             }
         }
@@ -402,8 +417,8 @@ impl CoordHttpClient {
             };
             match build(&http).send() {
                 Ok(resp) => {
-                    self.keep_warm(None, http, &resp);
-                    crate::reachability::reset_to_direct_on_success();
+                    self.keep_warm(Way::Direct, http, &resp);
+                    crate::reachability::direct_works(&self.host);
                     return Ok(resp);
                 }
                 // Silent for seconds: asking the same address again would only cost them twice.
@@ -416,8 +431,8 @@ impl CoordHttpClient {
                     std::thread::sleep(std::time::Duration::from_millis(80));
                     match build(&http).send() {
                         Ok(resp) => {
-                            self.keep_warm(None, http, &resp);
-                            crate::reachability::reset_to_direct_on_success();
+                            self.keep_warm(Way::Direct, http, &resp);
+                            crate::reachability::direct_works(&self.host);
                             return Ok(resp);
                         }
                         Err(e2) => last = e2.to_string(),
@@ -437,7 +452,7 @@ impl CoordHttpClient {
     ) -> Result<reqwest::blocking::Response, Unanswered> {
         // Only puts requests together, and sends none.
         static WRITER: LazyLock<Option<reqwest::blocking::Client>> =
-            LazyLock::new(|| build_http_client("localhost", false, None).ok());
+            LazyLock::new(|| build_http_client("localhost", false, None, true).ok());
         let Some(writer) = WRITER.as_ref() else {
             return self.ask(build, true);
         };
@@ -480,9 +495,9 @@ impl CoordHttpClient {
         &self,
         build: impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
     ) -> Result<reqwest::blocking::Response, String> {
-        // The alternate path takes seconds for every answer.
-        let direct = crate::reachability::active_socks().is_none();
-        let answer = if direct && crate::p2p::call_active::snapshot().is_some() {
+        // Tor takes seconds for every answer.
+        let quick = crate::reachability::way(&self.host).socks().is_none();
+        let answer = if quick && crate::p2p::call_active::snapshot().is_some() {
             self.ask_in_call(&build)
         } else {
             self.ask(&build, true)
@@ -493,35 +508,13 @@ impl CoordHttpClient {
             Err(Unanswered::Unreachable(e)) => e,
         };
         if crate::reachability::on_direct_transport_failed(&last, Some(&self.host)) {
-            match crate::reachability::ensure_alternate_socks() {
-                Ok(socks) => {
-                    match crate::reachability::build_reqwest_blocking_client(
-                        crate::reachability::HttpDial::Socks(socks),
-                        &self.host,
-                        self.insecure_tls,
-                        None,
-                    ) {
-                        Ok(http) => match build(&http).send() {
-                            Ok(resp) => {
-                                crate::reachability::enter_alternate(socks);
-                                self.keep_warm(Some(socks), http, &resp);
-                                crate::p2p::native_log::info(
-                                    "reachability",
-                                    format!("coord HTTPS via alternate SOCKS {socks}"),
-                                );
-                                return Ok(resp);
-                            }
-                            Err(e) => last = e.to_string(),
-                        },
-                        Err(e) => last = e,
-                    }
+            let other = crate::reachability::other_way(&self.host, self.port);
+            match other.and_then(|way| Ok((way, self.ask_on(way, &build)?))) {
+                Ok((way, resp)) => {
+                    crate::reachability::took(&self.host, self.port, way);
+                    return Ok(resp);
                 }
-                Err(e) => {
-                    crate::p2p::native_log::warn(
-                        "reachability",
-                        format!("alternate SOCKS unavailable: {e}"),
-                    );
-                }
+                Err(e) => last = e,
             }
         }
         Err(last)
@@ -694,7 +687,7 @@ impl CoordHttpClient {
             return None;
         };
         let url = format!("{}/v1/bridge/pending?wait={}", self.base, OFFER_WAIT.as_secs());
-        let resp = self.ask_warm(crate::reachability::active_socks(), OFFER_WAIT, &|http| {
+        let resp = self.ask_warm(crate::reachability::way(&self.host), OFFER_WAIT, &|http| {
             self.with_headers(http.get(&url)).bearer_auth(&token)
         })?;
         if !resp.status().is_success() {

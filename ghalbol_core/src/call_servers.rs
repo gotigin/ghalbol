@@ -100,8 +100,8 @@ pub fn network_changed() {
 
 /// How far away the servers are, as coord reads it. `None` when there is no choice.
 pub fn near() -> Option<String> {
-    // While the way to coord hides our address, nothing goes to another server.
-    if crate::reachability::active_socks().is_some() {
+    // Where our server is blocked, the others are too, and through Tor nothing goes to them.
+    if crate::coord_runtime::way_to_coord() != crate::reachability::Way::Direct {
         return None;
     }
     let mut g = state();
@@ -139,7 +139,7 @@ pub fn tick(identity: &DecryptedIdentity) {
     let network = {
         let mut g = state();
         if g.measured.as_ref().is_some_and(|(_, at)| at.elapsed() < MEASURED_FOR)
-            || crate::reachability::active_socks().is_some()
+            || crate::coord_runtime::way_to_coord() != crate::reachability::Way::Direct
         {
             return;
         }

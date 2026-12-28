@@ -100,7 +100,7 @@ When you place a **voice or video call**:
 
 **NAT traversal (calls):** If a direct connection is not possible, the app may use the **coord byte bridge** on **GhalBol coordination servers** (for example `coord.ghalbol.com`). Traffic remains encrypted at the transport/protocol layers. Chat text uses the **delivery mailbox**, not the bridge.
 
-**Reachability:** The app always tries GhalBol servers **directly** first. If the device is online, general internet works, and our hosts still look blocked, the app may open the same servers through **Tor** (and **WebTunnel** when that client is configured). Tor relays then see that a circuit exists, not your chat plaintext. Offline or local Wi‑Fi login failures do not start Tor. Call media stays on the direct/peer path when that path works.
+**Reachability:** The app always tries GhalBol servers **directly** first. If the device is online, general internet works, and our hosts still look blocked, the app looks for another way to the same servers: first without showing their name, if need be after asking **Cloudflare** or **Google** (public name services) for the address of our servers, then through **Tor**, which is part of the app in versions that have it. For that it may ask the **Tor Project** for entrances and use one of them. These services see your internet address and that you use Tor or ask for our servers, never your messages or who you write to. Offline or local Wi‑Fi login failures do not start Tor. Call media stays on the direct/peer path when that path works.
 
 ---
 
@@ -185,7 +185,8 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a GhalBol host failed | Whether general HTTPS works; not used for ads |
 | **Google Play** or the **Microsoft Store** (if the app came from there) | About once a day: is there a newer version for you? | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
 | **ghalbol.com** (Linux package only) | Once a day: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
-| **Tor network** (only after a classified block, when Tor is available) | Alternate path to the **same** coord/delivery | Relays see encrypted Tor traffic, not chat plaintext |
+| **Tor network** and the **Tor Project's** list of entrances (only while a network blocks our servers) | Another way to the **same** coord/delivery | The entrance sees your internet address and encrypted Tor traffic, not chat plaintext or where it goes |
+| **Cloudflare** or **Google** name service (only while a network blocks our servers) | The address of our servers | Your internet address and that our servers' address was asked for |
 
 We do **not** integrate advertising networks or third-party analytics SDKs in the core application code paths described in our open-source tree. The **public website** may load Firebase Analytics for aggregate page metrics; that does not apply to chat or call content in the app.
 

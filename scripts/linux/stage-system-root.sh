@@ -19,7 +19,6 @@ stage_linux_system_root() {
 
   install -Dm755 "$built" "$out/usr/lib/ghalbol/$bin"
   makepad_copy_desktop_resources "$out/usr/lib/ghalbol"
-  # Tor is a package of its own everywhere; the app finds it on PATH. The build host's is not copied.
   mkdir -p "$out/usr/bin" "$out/usr/share/applications"
   ln -s "/usr/lib/ghalbol/$bin" "$out/usr/bin/$bin"
 

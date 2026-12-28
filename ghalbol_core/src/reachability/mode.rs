@@ -1,118 +1,114 @@
-//! Process-wide reachability mode and escalation counters.
+//! Which way leads to each of our servers at the moment.
+//!
+//! Kept for each host name apart: a network may let the call server through and not the mailbox.
 
+use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::sync::Mutex;
 
 use super::classify::FailureClass;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum ReachabilityMode {
+pub enum Way {
+    /// The usual one: the name is looked up and stands in the open part of the connection.
     #[default]
     Direct,
-    Alternate,
+    /// The same server at the same speed, at an address the app knows, without saying the name.
+    Unnamed(SocketAddr),
+    /// Through Tor, by a SOCKS door on this device.
+    Tor(SocketAddr),
 }
 
-#[derive(Debug, Default)]
-struct ReachabilityState {
-    mode: ReachabilityMode,
-    last_class: Option<FailureClass>,
-    last_reason: String,
-    ambiguous_failures: u32,
-    socks: Option<SocketAddr>,
+impl Way {
+    pub fn socks(self) -> Option<SocketAddr> {
+        match self {
+            Self::Tor(socks) => Some(socks),
+            _ => None,
+        }
+    }
 }
 
-static STATE: Mutex<ReachabilityState> = Mutex::new(ReachabilityState {
-    mode: ReachabilityMode::Direct,
-    last_class: None,
-    last_reason: String::new(),
-    ambiguous_failures: 0,
-    socks: None,
-});
+#[derive(Clone, Debug, Default)]
+struct Host {
+    port: u16,
+    way: Way,
+    class: Option<FailureClass>,
+    reason: String,
+    /// Failures in a row while the rest of the internet worked.
+    failures: u32,
+}
 
-/// Ambiguous failures with working internet before escalating to alternate path.
+static HOSTS: Mutex<Option<HashMap<String, Host>>> = Mutex::new(None);
+
+/// Ambiguous failures with working internet before another way is tried.
 pub const AMBIGUOUS_ESCALATE_THRESHOLD: u32 = 2;
 
-fn with_state<F, R>(f: F) -> R
-where
-    F: FnOnce(&mut ReachabilityState) -> R,
-{
-    f(&mut STATE.lock().unwrap_or_else(|e| e.into_inner()))
+fn with_hosts<R>(f: impl FnOnce(&mut HashMap<String, Host>) -> R) -> R {
+    f(HOSTS.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_default())
 }
 
-pub fn current_mode() -> ReachabilityMode {
-    with_state(|s| s.mode)
+pub fn way(host: &str) -> Way {
+    with_hosts(|h| h.get(host).map(|h| h.way).unwrap_or_default())
 }
 
-pub fn status_snapshot() -> (
-    ReachabilityMode,
-    Option<FailureClass>,
-    String,
-    Option<SocketAddr>,
-) {
-    with_state(|s| (s.mode, s.last_class, s.last_reason.clone(), s.socks))
+/// The way to `host` has just worked.
+pub(super) fn take(host: &str, port: u16, way: Way) {
+    with_hosts(|h| {
+        let entry = h.entry(host.to_string()).or_default();
+        *entry = Host { port, way, ..Host::default() };
+    });
 }
 
-pub fn ws_connect_prefer_socks_first() -> bool {
-    matches!(current_mode(), ReachabilityMode::Alternate)
+pub fn direct_works(host: &str) {
+    with_hosts(|h| h.remove(host));
 }
 
-pub fn note_direct_failure(class: FailureClass, reason: &str) {
-    with_state(|s| {
-        s.last_class = Some(class);
-        s.last_reason = reason.to_string();
-        if class == FailureClass::Ambiguous {
-            s.ambiguous_failures = s.ambiguous_failures.saturating_add(1);
-        } else if class == FailureClass::LikelyCensorship {
-            s.ambiguous_failures = s.ambiguous_failures.saturating_add(1);
+/// Another network may block nothing: begin with the usual way again.
+pub(super) fn forget() {
+    with_hosts(HashMap::clear);
+}
+
+/// Hosts that are reached in another way than the usual one.
+pub(super) fn off_the_usual_way() -> Vec<(String, u16, Way)> {
+    with_hosts(|h| {
+        h.iter()
+            .filter(|(_, h)| h.way != Way::Direct)
+            .map(|(name, h)| (name.clone(), h.port, h.way))
+            .collect()
+    })
+}
+
+/// Tor's door, if one of our servers is reached through it.
+pub fn tor_in_use() -> Option<SocketAddr> {
+    with_hosts(|h| h.values().find_map(|h| h.way.socks()))
+}
+
+pub(super) fn note_failure(host: &str, class: FailureClass, reason: &str) {
+    with_hosts(|h| {
+        let entry = h.entry(host.to_string()).or_default();
+        entry.class = Some(class);
+        entry.reason = reason.to_string();
+        if matches!(class, FailureClass::Ambiguous | FailureClass::LikelyCensorship) {
+            entry.failures = entry.failures.saturating_add(1);
         }
     });
 }
 
-pub fn should_escalate(class: FailureClass, internet_probe: Option<bool>) -> bool {
+pub(super) fn should_escalate(host: &str, class: FailureClass, internet_probe: Option<bool>) -> bool {
     match class {
         FailureClass::Offline
         | FailureClass::LocalCaptiveOrDnsBroken
         | FailureClass::AuthOrConfig => false,
         FailureClass::LikelyCensorship => true,
         FailureClass::Ambiguous => {
-            let count = with_state(|s| s.ambiguous_failures);
-            count >= AMBIGUOUS_ESCALATE_THRESHOLD && internet_probe == Some(true)
+            let failures = with_hosts(|h| h.get(host).map_or(0, |h| h.failures));
+            failures >= AMBIGUOUS_ESCALATE_THRESHOLD && internet_probe == Some(true)
         }
     }
 }
 
-pub fn enter_alternate(socks: SocketAddr) {
-    with_state(|s| {
-        s.mode = ReachabilityMode::Alternate;
-        s.socks = Some(socks);
-    });
-}
-
-pub fn reset_to_direct_on_success() {
-    with_state(|s| {
-        s.mode = ReachabilityMode::Direct;
-        s.ambiguous_failures = 0;
-        s.last_class = None;
-        s.last_reason.clear();
-    });
-}
-
-pub fn reachability_force_direct() {
-    with_state(|s| {
-        s.mode = ReachabilityMode::Direct;
-        s.ambiguous_failures = 0;
-        s.socks = None;
-    });
-}
-
-pub fn active_socks() -> Option<SocketAddr> {
-    with_state(|s| {
-        if s.mode == ReachabilityMode::Alternate {
-            s.socks
-        } else {
-            None
-        }
-    })
+pub(super) fn last_failure(host: &str) -> (Option<FailureClass>, String) {
+    with_hosts(|h| h.get(host).map(|h| (h.class, h.reason.clone())).unwrap_or_default())
 }
 
 #[cfg(test)]
@@ -121,19 +117,32 @@ mod tests {
 
     #[test]
     fn should_escalate_policy_table() {
-        assert!(!should_escalate(FailureClass::Offline, Some(true)));
-        assert!(!should_escalate(
+        let host = "policy.example.org";
+        for class in [
+            FailureClass::Offline,
             FailureClass::LocalCaptiveOrDnsBroken,
-            Some(true)
-        ));
-        assert!(!should_escalate(FailureClass::AuthOrConfig, Some(true)));
-        assert!(should_escalate(FailureClass::LikelyCensorship, None));
-        assert!(!should_escalate(FailureClass::Ambiguous, Some(true)));
-        note_direct_failure(FailureClass::Ambiguous, "one");
-        assert!(!should_escalate(FailureClass::Ambiguous, Some(true)));
-        note_direct_failure(FailureClass::Ambiguous, "two");
-        assert!(should_escalate(FailureClass::Ambiguous, Some(true)));
-        assert!(!should_escalate(FailureClass::Ambiguous, Some(false)));
-        reachability_force_direct();
+            FailureClass::AuthOrConfig,
+        ] {
+            assert!(!should_escalate(host, class, Some(true)));
+        }
+        assert!(should_escalate(host, FailureClass::LikelyCensorship, None));
+        assert!(!should_escalate(host, FailureClass::Ambiguous, Some(true)));
+        note_failure(host, FailureClass::Ambiguous, "one");
+        assert!(!should_escalate(host, FailureClass::Ambiguous, Some(true)));
+        note_failure(host, FailureClass::Ambiguous, "two");
+        assert!(should_escalate(host, FailureClass::Ambiguous, Some(true)));
+        assert!(!should_escalate(host, FailureClass::Ambiguous, Some(false)));
+        direct_works(host);
+        assert!(!should_escalate(host, FailureClass::Ambiguous, Some(true)));
+    }
+
+    #[test]
+    fn a_blocked_mailbox_says_nothing_about_the_call_server() {
+        let addr: SocketAddr = "127.0.0.1:1".parse().unwrap();
+        take("mail.example.org", 55003, Way::Tor(addr));
+        assert_eq!(way("mail.example.org").socks(), Some(addr));
+        assert_eq!(way("calls.example.org"), Way::Direct);
+        direct_works("mail.example.org");
+        assert_eq!(way("mail.example.org"), Way::Direct);
     }
 }

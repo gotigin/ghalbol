@@ -225,7 +225,7 @@ printf '            <Directory Id="D%s" Name="makepad_widgets">\n' "$DIR_COUNTER
 emit_tree "              " "$PKG/makepad_widgets"
 printf '            </Directory>\n' >>"$WXS_OPEN"
 
-# Optional Tor / WebTunnel sidecars and any other payload files.
+# Any other payload files.
 while IFS= read -r -d '' sub; do
   name="$(basename "$sub")"
   skip_top "$name" && continue

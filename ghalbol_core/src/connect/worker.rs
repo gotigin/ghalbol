@@ -467,6 +467,7 @@ fn look_at_network() {
             ),
         );
         NETWORK_CHANGED_MS.store(chrono_now_ms(), Ordering::Relaxed);
+        crate::reachability::network_changed();
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
         crate::background::doubt_connections();
         BridgeQuestion::with(BridgeQuestion::give_up);
