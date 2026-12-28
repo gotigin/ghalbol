@@ -150,7 +150,6 @@ save_display_name	Guardar nombre visible
 nav_show_key	Mostrar clave privada
 nav_change_password	Cambiar contraseña
 disable_biometric_unlock	Desactivar la huella
-secret_help	Necesitas la contraseña de la app para ver el secreto. Guarda las copias junto con tu contraseña.
 nav_language	Idioma — idioma de esta app
 nav_log	Registro de la app — diagnóstico de la sesión
 nav_about	Disponibilidad y Acerca de
@@ -406,15 +405,13 @@ copy_who	Quién podría acceder
 copy_google_who	Google guarda la copia, pero no puede abrirla. Google puede ver que usas GhalBol.
 copy_know	Conviene saber
 copy_google_know	El teléfono hace la copia solo, como mucho cada pocas horas.
-copy_file	Un archivo que guardas tú
-copy_file_body	Lo guardas donde quieras, por ejemplo en un ordenador o una memoria USB.
+copy_file	Un archivo con contraseña
 copy_file_need	El archivo y tu contraseña de GhalBol. También sirve en otro teléfono o en un ordenador.
 copy_file_who	Solo alguien que tenga el archivo y tu contraseña.
 copy_file_know	Las personas que añadas después no están en él. Guarda un archivo nuevo de vez en cuando.
 copy_messages	Incluir tus mensajes
 copy_messages_body	Si no caben todos, se guardan los más nuevos. Las fotos y los mensajes de voz no están en la copia. Un mensaje eliminado para todos sigue en ella hasta la próxima copia.
-copy_advice	¿No lo tienes claro? Elige las dos. Si pierdes una, aún tienes la otra.
-copy_password	Recuerda tu contraseña. La necesitas para abrir una copia.
+copy_advice	¿No lo tienes claro? Elige más de una. Si pierdes una, aún tienes otra.
 copy_later	Puedes cambiar esto cuando quieras en Ajustes.
 copy_keep	Guardar mi copia
 copy_none	Continuar sin copia
@@ -423,7 +420,7 @@ copy_never	Aún no hay nada guardado
 copy_no_lock	Pon un bloqueo de pantalla en este teléfono. Sin él, no se envía ninguna copia a Google.
 copy_new_contacts	Contactos añadidos desde entonces: {n}. No están en ese archivo.
 copy_save_file	Guardar un archivo nuevo
-copy_settings_note	Cada copia se abre con la contraseña que tenías cuando se hizo.
+copy_settings_note	Cada copia con contraseña se abre con la contraseña que tenías cuando se hizo.
 copy_explain	Leer qué hace cada una
 copy_welcome	Hola de nuevo
 copy_found	Encontramos tu cuenta en tu copia de seguridad de Google. Escribe tu contraseña de GhalBol para abrirla.
@@ -431,14 +428,15 @@ copy_file_found	Este es el archivo de tu cuenta. Escribe la contraseña que ten�
 copy_open	Abrir mi cuenta
 copy_use_file	Usar el archivo de mi cuenta
 copy_new_account	Empezar con una cuenta nueva
-code_title	Código de recuperación
-code_body	Si olvidas tu contraseña, este código abre tu cuenta y eliges una contraseña nueva. Apúntalo, o guárdalo e imprímelo.\n\nQuien tenga el código puede abrir tu cuenta. Nosotros no lo tenemos: sin la contraseña y sin el código, nadie puede ayudar.
-code_save	Guardar para imprimir
-code_use	Usar mi código de recuperación
-code_opens	Tu código de recuperación abre tu cuenta y todas sus copias sin la contraseña.
-code_enter	Escribe tu código de recuperación y elige una contraseña nueva.
-code_no_copy	El código por sí solo no recupera contactos ni mensajes. Si tienes un archivo de la cuenta, elige primero el archivo.
-fresh_body	Tu cuenta antigua se queda en este dispositivo. Su contraseña o su código de recuperación la vuelve a abrir.
+key_file	Un archivo sin contraseña
+key_file_body	Contiene tu clave privada y su algoritmo como texto sin cifrar. Las dos cosas juntas abren tu cuenta, también si olvidas la contraseña.
+key_file_who	Cualquiera que tenga este archivo puede abrir tu cuenta.
+key_file_know	Tus contactos y mensajes no están en él.
+key_save	Guardar en un archivo
+key_file_found	Este archivo contiene tu clave privada. Elige una contraseña nueva.
+key_opens	Tu clave privada con su algoritmo abre tu cuenta y todas sus copias sin la contraseña.
+key_no_copy	La clave por sí sola no recupera contactos ni mensajes. Si también tienes un archivo con contraseña, elige primero ese archivo.
+fresh_body	Tu cuenta antigua se queda en este dispositivo. Su contraseña o su clave privada la vuelve a abrir.
 copy_or_new	Puedes volver a abrir tu cuenta antigua o empezar con una nueva.
 old_delete	Eliminar la cuenta antigua
 old_delete_body	Tu cuenta antigua se eliminará de este dispositivo y de tu copia de seguridad de Google. Nadie puede deshacerlo, ni siquiera nosotros. Un archivo de cuenta que hayas guardado la sigue abriendo.
@@ -454,8 +452,6 @@ contacts_done	Contactos añadidos: {n}. Ya estaban aquí: {m}.
 contacts_new_person	Tus contactos solo conocen tu cuenta antigua. Escríbeles y di quién eres: ven a una persona nueva, a la que pueden añadir.
 contacts_first	Para llevarte tus contactos, primero vuelve atrás, abre tu cuenta antigua y elige «{export}» en Ajustes. Hace falta su contraseña o su código de recuperación.
 msg_not_contacts_file	Ese archivo no contiene contactos de GhalBol.
-msg_code_wrong	El código aún no es correcto. Compara la línea {line} con lo que apuntaste.
-msg_code_other	Este código es de otra cuenta.
 old_ask	Recuperar mensajes antiguos
 old_ask_body	¿Perdiste los mensajes de este chat, por ejemplo porque volviste a instalar la aplicación? La otra persona puede enviártelos si acepta. Las fotos y los mensajes de voz no vuelven. Los mensajes que borraste solo para ti vuelven únicamente después de instalar de nuevo la aplicación.
 old_ask_text	Perdí mis mensajes antiguos. ¿Puedes enviarme nuestro chat otra vez?

@@ -138,7 +138,6 @@ save_display_name	Cadw enw dangos
 nav_show_key	Dangos allwedd breifat
 nav_change_password	Newid cyfrinair
 disable_biometric_unlock	Diffodd ôl bys
-secret_help	Mae angen cyfrinair yr ap i weld y gyfrinach. Cadwch gopïau wrth gefn gyda'ch cyfrinair.
 nav_language	Iaith — iaith dangos yr ap hwn
 nav_log	Log yr ap — diagnosteg y sesiwn
 nav_about	Argaeledd ac Ynghylch
@@ -384,15 +383,13 @@ copy_who	Pwy allai gael gafael arno
 copy_google_who	Mae Google yn cadw'r copi ond ni all ei agor. Gall Google weld eich bod yn defnyddio GhalBol.
 copy_know	Da gwybod
 copy_google_know	Mae'r ffôn yn gwneud y copi ei hun, bob ychydig oriau ar y mwyaf.
-copy_file	Ffeil rydych chi'n ei chadw
-copy_file_body	Rydych yn ei chadw lle mynnoch, er enghraifft ar gyfrifiadur neu gof bach USB.
+copy_file	Ffeil â chyfrinair
 copy_file_need	Y ffeil a'ch cyfrinair GhalBol. Mae'n gweithio ar ffôn arall neu gyfrifiadur hefyd.
 copy_file_who	Dim ond rhywun sydd â'r ffeil a'ch cyfrinair.
 copy_file_know	Nid yw pobl a ychwanegwch wedyn ynddi. Cadwch ffeil newydd bob hyn a hyn.
 copy_messages	Cynnwys eich negeseuon
 copy_messages_body	Os nad oes lle i bopeth, cedwir y rhai diweddaraf. Nid yw lluniau a negeseuon llais yn y copi. Mae neges a ddilëwyd i bawb yn aros ynddo tan y copi nesaf.
-copy_advice	Ddim yn siŵr? Cymerwch y ddau. Os collir un, mae'r llall gennych o hyd.
-copy_password	Cofiwch eich cyfrinair. Mae ei angen i agor copi.
+copy_advice	Ddim yn siŵr? Cymerwch fwy nag un. Os collir un, mae un arall gennych o hyd.
 copy_later	Gallwch newid hyn unrhyw bryd yn y Gosodiadau.
 copy_keep	Cadw fy nghopi
 copy_none	Parhau heb gopi
@@ -401,22 +398,23 @@ copy_never	Dim wedi'i gadw eto
 copy_no_lock	Gosodwch glo sgrin ar y ffôn hwn. Hebddo, nid oes copi'n mynd at Google.
 copy_new_contacts	Cysylltiadau a ychwanegwyd ers hynny: {n}. Nid ydynt yn y ffeil honno.
 copy_save_file	Cadw ffeil newydd
-copy_settings_note	Mae pob copi'n agor â'r cyfrinair oedd gennych pan wnaed ef.
-copy_explain	Darllen beth mae'r ddau'n ei wneud
+copy_settings_note	Mae pob copi â chyfrinair yn agor â'r cyfrinair oedd gennych pan wnaed ef.
+copy_explain	Darllen beth mae pob un yn ei wneud
 copy_welcome	Croeso'n ôl
 copy_found	Cawsom hyd i'ch cyfrif yn eich copi wrth gefn Google. Rhowch eich cyfrinair GhalBol i'w agor.
 copy_file_found	Dyma ffeil eich cyfrif. Rhowch y cyfrinair oedd gennych pan gadwoch chi hi.
 copy_open	Agor fy nghyfrif
 copy_use_file	Defnyddio ffeil fy nghyfrif
 copy_new_account	Dechrau gyda chyfrif newydd
-code_title	Cod adfer
-code_body	Os byddwch yn anghofio'ch cyfrinair, mae'r cod hwn yn agor eich cyfrif a byddwch yn dewis cyfrinair newydd. Ysgrifennwch ef, neu ei gadw a'i argraffu.\n\nGall unrhyw un sydd â'r cod agor eich cyfrif. Nid yw gennym ni: heb y cyfrinair a heb y cod, ni all neb helpu.
-code_save	Cadw i'w argraffu
-code_use	Defnyddio fy nghod adfer
-code_opens	Mae eich cod adfer yn agor eich cyfrif a phob copi ohono heb y cyfrinair.
-code_enter	Teipiwch eich cod adfer a dewiswch gyfrinair newydd.
-code_no_copy	Nid yw'r cod ar ei ben ei hun yn dod â chysylltiadau a negeseuon yn ôl. Os oes gennych ffeil cyfrif, dewiswch y ffeil yn gyntaf.
-fresh_body	Bydd eich hen gyfrif yn aros ar y ddyfais hon. Bydd ei gyfrinair neu ei god adfer yn ei agor eto.
+key_file	Ffeil heb gyfrinair
+key_file_body	Mae'n dal eich allwedd breifat a'i halgorithm fel testun plaen. Mae'r ddau'n agor eich cyfrif, hyd yn oed os anghofiwch eich cyfrinair.
+key_file_who	Gall unrhyw un sydd â'r ffeil hon agor eich cyfrif.
+key_file_know	Nid yw eich cysylltiadau a'ch negeseuon ynddi.
+key_save	Cadw i ffeil
+key_file_found	Mae'r ffeil hon yn dal eich allwedd breifat. Dewiswch gyfrinair newydd.
+key_opens	Mae eich allwedd breifat gyda'i halgorithm yn agor eich cyfrif a phob copi ohono heb y cyfrinair.
+key_no_copy	Nid yw'r allwedd ar ei phen ei hun yn dod â chysylltiadau a negeseuon yn ôl. Os oes gennych ffeil â chyfrinair hefyd, dewiswch y ffeil honno'n gyntaf.
+fresh_body	Bydd eich hen gyfrif yn aros ar y ddyfais hon. Bydd ei gyfrinair neu ei allwedd breifat yn ei agor eto.
 copy_or_new	Gallwch agor eich hen gyfrif eto neu ddechrau gydag un newydd.
 old_delete	Dileu'r hen gyfrif
 old_delete_body	Bydd eich hen gyfrif yn cael ei ddileu o'r ddyfais hon ac o'ch copi wrth gefn Google. Ni all neb ddadwneud hyn, ddim hyd yn oed ni. Bydd ffeil gyfrif a gadwoch yn dal i'w agor.
@@ -432,8 +430,6 @@ contacts_done	Cysylltiadau a ychwanegwyd: {n}. Yma eisoes: {m}.
 contacts_new_person	Dim ond eich hen gyfrif y mae eich cysylltiadau'n ei adnabod. Ysgrifennwch atynt a dweud pwy ydych chi: maent yn gweld person newydd y gallant ei ychwanegu.
 contacts_first	I fynd â'ch cysylltiadau gyda chi, ewch yn ôl yn gyntaf, agorwch eich hen gyfrif a dewis “{export}” yn y Gosodiadau. Mae angen ei gyfrinair neu ei god adfer.
 msg_not_contacts_file	Nid yw'r ffeil honno'n cynnwys cysylltiadau GhalBol.
-msg_code_wrong	Nid yw'r cod yn iawn eto. Cymharwch linell {line} â'r hyn a ysgrifennoch.
-msg_code_other	Mae'r cod hwn yn perthyn i gyfrif arall.
 old_ask	Cael hen negeseuon yn ôl
 old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Dim ond ar ôl gosod yr ap eto y mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.
 old_ask_text	Mae fy hen negeseuon wedi mynd. Alli di anfon ein sgwrs ata i eto?

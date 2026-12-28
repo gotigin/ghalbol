@@ -172,6 +172,11 @@ impl App {
 
     fn ask_where_contacts_go(&mut self, cx: &mut Cx) {
         #[cfg(target_os = "android")]
+        {
+            self.asked_where = true;
+            android_pick::keep_to_save(self.contacts_file.to_save.0.clone());
+        }
+        #[cfg(target_os = "android")]
         android_pick::ask_where_to_save(cx, android_pick::CONTACTS_FILE, host::contacts_file_name());
         #[cfg(not(target_os = "android"))]
         if let Some(path) = rfd::FileDialog::new().set_file_name(host::contacts_file_name()).save_file() {

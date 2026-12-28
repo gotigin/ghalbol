@@ -138,7 +138,6 @@ save_display_name	Weergavenaam opslaan
 nav_show_key	Privésleutel tonen
 nav_change_password	Wachtwoord wijzigen
 disable_biometric_unlock	Vingerafdruk uitschakelen
-secret_help	Het app-wachtwoord is nodig om het geheim te bekijken. Bewaar back-ups samen met je wachtwoord.
 nav_language	Taal — weergavetaal van deze app
 nav_log	App-logboek — diagnose van deze sessie
 nav_about	Beschikbaarheid en Over
@@ -384,15 +383,13 @@ copy_who	Wie erbij zou kunnen
 copy_google_who	Google bewaart de kopie, maar kan die niet openen. Google kan zien dat je GhalBol gebruikt.
 copy_know	Goed om te weten
 copy_google_know	De telefoon maakt de kopie vanzelf, hoogstens om de paar uur.
-copy_file	Een bestand dat je bewaart
-copy_file_body	Je slaat het op waar je wilt, bijvoorbeeld op een computer of USB-stick.
+copy_file	Een bestand met wachtwoord
 copy_file_need	Het bestand en je GhalBol-wachtwoord. Het werkt ook op een andere telefoon of een computer.
 copy_file_who	Alleen iemand die zowel het bestand als je wachtwoord heeft.
 copy_file_know	Mensen die je later toevoegt, staan er niet in. Sla af en toe een nieuw bestand op.
 copy_messages	Je berichten meenemen
 copy_messages_body	Als niet alles past, blijven de nieuwste. Foto's en spraakberichten zitten niet in de kopie. Een bericht dat voor iedereen is verwijderd, blijft erin tot de volgende kopie.
-copy_advice	Twijfel je? Neem ze allebei. Raakt er een kwijt, dan heb je de andere nog.
-copy_password	Onthoud je wachtwoord. Je hebt het nodig om een kopie te openen.
+copy_advice	Twijfel je? Neem er meer dan één. Raakt er een kwijt, dan heb je nog een andere.
 copy_later	Je kunt dit altijd wijzigen in Instellingen.
 copy_keep	Mijn kopie bewaren
 copy_none	Doorgaan zonder kopie
@@ -401,22 +398,23 @@ copy_never	Nog niets opgeslagen
 copy_no_lock	Stel een schermvergrendeling in op deze telefoon. Zonder gaat er geen kopie naar Google.
 copy_new_contacts	Sindsdien toegevoegde contacten: {n}. Ze staan niet in dat bestand.
 copy_save_file	Nieuw bestand opslaan
-copy_settings_note	Elke kopie opent met het wachtwoord dat je had toen die werd gemaakt.
-copy_explain	Lees wat ze allebei doen
+copy_settings_note	Elke kopie met wachtwoord opent met het wachtwoord dat je had toen die werd gemaakt.
+copy_explain	Lees wat ze elk doen
 copy_welcome	Welkom terug
 copy_found	We hebben je account gevonden in je Google-back-up. Voer je GhalBol-wachtwoord in om het te openen.
 copy_file_found	Dit is je accountbestand. Voer het wachtwoord in dat je had toen je het opsloeg.
 copy_open	Mijn account openen
 copy_use_file	Mijn accountbestand gebruiken
 copy_new_account	Beginnen met een nieuw account
-code_title	Herstelcode
-code_body	Als je je wachtwoord vergeet, opent deze code je account en kies je een nieuw wachtwoord. Schrijf hem op, of sla hem op en print hem.\n\nWie de code heeft, kan je account openen. Wij hebben hem niet: zonder het wachtwoord en zonder de code kan niemand helpen.
-code_save	Opslaan om te printen
-code_use	Mijn herstelcode gebruiken
-code_opens	Je herstelcode opent je account en elke kopie ervan zonder het wachtwoord.
-code_enter	Typ je herstelcode en kies een nieuw wachtwoord.
-code_no_copy	De code alleen brengt contacten en berichten niet terug. Heb je een accountbestand, kies dan eerst het bestand.
-fresh_body	Je oude account blijft op dit apparaat. Met het wachtwoord of de herstelcode ervan gaat het weer open.
+key_file	Een bestand zonder wachtwoord
+key_file_body	Het bevat je privésleutel en het algoritme ervan als gewone tekst. Samen openen ze je account, ook als je je wachtwoord vergeet.
+key_file_who	Iedereen die dit bestand heeft, kan je account openen.
+key_file_know	Je contacten en berichten staan er niet in.
+key_save	Opslaan in een bestand
+key_file_found	Dit bestand bevat je privésleutel. Kies een nieuw wachtwoord.
+key_opens	Je privésleutel met het algoritme ervan opent je account en elke kopie ervan zonder het wachtwoord.
+key_no_copy	De sleutel alleen brengt contacten en berichten niet terug. Heb je ook een bestand met wachtwoord, kies dan eerst dat bestand.
+fresh_body	Je oude account blijft op dit apparaat. Met het wachtwoord of de privésleutel ervan gaat het weer open.
 copy_or_new	Je kunt je oude account weer openen of met een nieuw account beginnen.
 old_delete	Oude account verwijderen
 old_delete_body	Je oude account wordt van dit apparaat en uit je Google-back-up verwijderd. Niemand kan dit ongedaan maken, ook wij niet. Een accountbestand dat je hebt bewaard, opent het nog steeds.
@@ -432,8 +430,6 @@ contacts_done	Contacten toegevoegd: {n}. Al hier: {m}.
 contacts_new_person	Je contacten kennen alleen je oude account. Schrijf ze en zeg wie je bent: zij zien een nieuwe persoon, die ze kunnen toevoegen.
 contacts_first	Wil je je contacten meenemen, ga dan eerst terug, open je oude account en kies ‘{export}’ in Instellingen. Daarvoor is het wachtwoord of de herstelcode ervan nodig.
 msg_not_contacts_file	Dat bestand bevat geen GhalBol-contacten.
-msg_code_wrong	De code klopt nog niet. Vergelijk regel {line} met wat je hebt opgeschreven.
-msg_code_other	Deze code hoort bij een ander account.
 old_ask	Oude berichten terughalen
 old_ask_body	Ben je de berichten van deze chat kwijt, bijvoorbeeld omdat je de app opnieuw hebt geïnstalleerd? De ander kan ze je sturen als die ermee instemt. Foto's en spraakberichten komen niet terug. Berichten die je alleen voor jezelf had verwijderd, komen alleen terug nadat de app opnieuw is geïnstalleerd.
 old_ask_text	Mijn oude berichten zijn weg. Kun je me onze chat nog eens sturen?

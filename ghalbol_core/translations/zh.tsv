@@ -150,7 +150,6 @@ save_display_name	保存显示名称
 nav_show_key	显示私钥
 nav_change_password	更改密码
 disable_biometric_unlock	关闭指纹
-secret_help	查看私钥需要应用密码。请将备份和密码一起保管好。
 nav_language	语言 — 此应用的显示语言
 nav_log	应用日志 — 本次会话的诊断信息
 nav_about	在线状态与关于
@@ -406,15 +405,13 @@ copy_who	谁可能拿到它
 copy_google_who	Google 保存副本，但无法打开。Google 能看到你在使用 GhalBol。
 copy_know	值得了解
 copy_google_know	手机会自动制作副本，最多每几小时一次。
-copy_file	由你保管的文件
-copy_file_body	你可以保存到任意位置，例如电脑或 U 盘。
+copy_file	有密码的文件
 copy_file_need	该文件和你的 GhalBol 密码。在另一部手机或电脑上也能用。
 copy_file_who	只有同时拥有该文件和你的密码的人。
 copy_file_know	之后添加的人不在其中。请不时保存一个新文件。
 copy_messages	包含你的消息
 copy_messages_body	如果放不下全部，会保留最新的。照片和语音消息不在副本中。为所有人删除的消息会留在其中，直到下一次制作副本。
-copy_advice	拿不准？两个都选。丢了一个，还有另一个。
-copy_password	请记住你的密码。打开副本时需要它。
+copy_advice	拿不准？多选几种。丢了一个，还有别的。
 copy_later	你可以随时在设置中更改。
 copy_keep	保留我的副本
 copy_none	不留副本，继续
@@ -423,22 +420,23 @@ copy_never	尚未保存
 copy_no_lock	请在此手机上设置锁屏。没有锁屏，就不会向 Google 发送副本。
 copy_new_contacts	此后添加的联系人：{n}。他们不在那个文件中。
 copy_save_file	保存新文件
-copy_settings_note	每份副本都用制作它时的密码打开。
-copy_explain	了解两者各有什么作用
+copy_settings_note	每份有密码的副本都用制作它时的密码打开。
+copy_explain	了解每种方式的作用
 copy_welcome	欢迎回来
 copy_found	我们在你的 Google 备份中找到了你的账号。请输入 GhalBol 密码将其打开。
 copy_file_found	这是你的账号文件。请输入保存它时使用的密码。
 copy_open	打开我的账号
 copy_use_file	使用我的账号文件
 copy_new_account	使用新账号开始
-code_title	恢复码
-code_body	如果你忘记密码，这个代码可以打开你的账号，并让你设置新密码。请把它抄下来，或保存后打印。\n\n任何有这个代码的人都能打开你的账号。我们没有这个代码：没有密码也没有代码，谁都帮不了忙。
-code_save	保存以便打印
-code_use	使用我的恢复码
-code_opens	恢复码不需要密码，就能打开你的账号和它的每份副本。
-code_enter	输入你的恢复码，并设置新密码。
-code_no_copy	只有代码无法找回联系人和消息。如果你有账号文件，请先选择文件。
-fresh_body	你的旧账号会保留在这台设备上。用它的密码或恢复码可以再次打开。
+key_file	没有密码的文件
+key_file_body	里面以普通文字保存你的私钥和它的算法。即使忘了密码，有这两样也能打开你的账号。
+key_file_who	任何拿到这个文件的人都能打开你的账号。
+key_file_know	里面没有你的联系人和消息。
+key_save	保存到文件
+key_file_found	这个文件里有你的私钥。请设置一个新密码。
+key_opens	你的私钥加上它的算法，不需要密码就能打开你的账号和它的每份副本。
+key_no_copy	只有私钥无法找回联系人和消息。如果你还有带密码的文件，请先选择那个文件。
+fresh_body	你的旧账号会保留在这台设备上。用它的密码或私钥可以再次打开。
 copy_or_new	你可以再次打开旧账号，也可以从新账号开始。
 old_delete	删除旧账号
 old_delete_body	你的旧账号将从这台设备和你的 Google 备份中删除。没有人能恢复，我们也不能。你保存过的账号文件仍然可以打开它。
@@ -454,8 +452,6 @@ contacts_done	已添加联系人：{n}。原本就在这里：{m}。
 contacts_new_person	你的联系人只认识你的旧账号。请给他们发消息并说明你是谁：他们看到的是一个新的人，可以把你添加进来。
 contacts_first	要带走联系人，请先返回，打开旧账号，然后在设置中选择“{export}”。这需要它的密码或恢复码。
 msg_not_contacts_file	那个文件没有 GhalBol 联系人。
-msg_code_wrong	代码还不正确。请把第 {line} 行和你抄下的内容对比。
-msg_code_other	这个代码属于另一个账号。
 old_ask	找回旧消息
 old_ask_body	这个聊天的消息丢失了吗，例如因为您重新安装了应用？对方同意的话，可以把它们发给您。照片和语音消息不会回来。您只为自己删除的消息，只有在重新安装应用之后才会回来。
 old_ask_text	我的旧消息不见了。可以把我们的聊天再发给我一次吗？

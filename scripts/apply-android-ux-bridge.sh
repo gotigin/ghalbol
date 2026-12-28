@@ -49,13 +49,15 @@ SDK_RS=$ANDROID/sdk.rs
 # up to 16 points per pixel), as on Linux. Android never uses it, and an old tablet compiled it for 45 s.
 # android_window_made_anew: when Android closes the window and opens the next at once in the same process,
 # the next one waits until the drawing thread of the last has ended, which swallowed its first messages.
+# android_file_answer_kept: the answer of a file dialog waits for the new window when Android has closed
+# the one that asked. A new document gets its exact type.
 # android_display_size: a new display size counts as soon as the app is in front again.
 # arm32_no_gap_in_draw_vars: on 32-bit ARM the numbers of every letter were read one place too early: no text.
 # aab_resource_numbers: the app in a Play bundle finds its resources (docs/PUBLISH_PLAY_STORE.md).
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
   keyboard_room_without_field aab_resource_numbers android_window_made_anew android_display_size
-  arm32_no_gap_in_draw_vars)
+  android_file_answer_kept arm32_no_gap_in_draw_vars)
 # Also patches of every platform, in a file that is made anew here.
 OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole)
 # apply-makepad-web-patches.sh patches the files of these as well.
@@ -123,6 +125,20 @@ after_back MakepadActivity-leave-secret-field.java 'public void leaveSecretField
 edit "$ACTIVITY" "lost touches" 'sTouchesLost++;' perl -0pe \
   's{(    \@Override\n    public boolean onTouch\(View view, MotionEvent event\) \{\n)}{    static volatile int sTouchesLost;\n\n$1        if (event.getActionMasked() == MotionEvent.ACTION_CANCEL) {\n            sTouchesLost++;\n        }\n}'
 after_back MakepadActivity-touches-lost.java 'public int touchesLost()'
+after_back MakepadActivity-secret-shown.java 'public void secretShown(final boolean shown)'
+edit "$ACTIVITY" "leaving the front" '        coverSecret();' \
+  sed 's|^        prepareSurfaceSnapshotOverlayForPause();$|        coverSecret();\n&|'
+edit "$ACTIVITY" "coming to the front" '        if (hasWindowFocus()) uncoverSecret();' \
+  sed 's|^        MakepadNative\.activityOnResume();$|        if (hasWindowFocus()) uncoverSecret();\n&|'
+# shellcheck disable=SC2016
+edit "$ACTIVITY" "window focus" '            uncoverSecret();' perl -0pe \
+  's{(        super\.onWindowFocusChanged\(hasFocus\);\n)}{$1        if (hasFocus) {\n            uncoverSecret();\n        } else {\n            coverSecret();\n        }\n}'
+# The answer of a file dialog can come to a new activity (see android_file_answer_kept).
+edit "$ACTIVITY" "file dialog requests" 'private static final HashSet<Integer> mFileDialogRequests' \
+  sed 's|private final HashSet<Integer> mFileDialogRequests|private static final HashSet<Integer> mFileDialogRequests|'
+after_back MakepadActivity-remove-document.java 'private void removeEmptyDocument('
+edit "$ACTIVITY" "document without content" '        removeEmptyDocument(requestCode, resultCode, data);' \
+  sed 's|^        //% MAIN_ACTIVITY_ON_ACTIVITY_RESULT$|        removeEmptyDocument(requestCode, resultCode, data);\n&|'
 # With its content provider, which AndroidManifest.xml.template names.
 after_back MakepadActivity-open-file.java 'class OpenFileProvider'
 

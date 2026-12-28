@@ -150,7 +150,6 @@ save_display_name	Rikuchisqa sutita waqaychay
 nav_show_key	Pakasqa kichanata rikuchiy
 nav_change_password	Pakasqa simita tikray
 disable_biometric_unlock	Ruk'ana unanchata wañuchiy
-secret_help	Pakasqa kaqta rikunaykipaqqa app pakasqa simim munakun. Waqaychasqakunata pakasqa simiykiwan kuska waqaychay.
 nav_language	Simi — kay app rikuchinanpa simin
 nav_log	App qillqasqa — kay sesionpa qhawarinan
 nav_about	Kachkay, Imamanta ima
@@ -406,15 +405,13 @@ copy_who	Pitaq chayman chayanman
 copy_google_who	Googleqa kopiata waqaychan, ichaqa manan kichayta atinchu. Google rikuyta atin GhalBol-ta llamk'achisqaykita.
 copy_know	Allinmi yachay
 copy_google_know	Telefonoqa kikinmi kopiata ruwan, aswan sapa iskay kimsa horakunallapi.
-copy_file	Qam waqaychasqayki willañiqi
-copy_file_body	Maypi munasqaykipi waqaychanki, ahinataq computadorapi utaq USB-pi.
+copy_file	Pakasqa simiyuq willañiqi
 copy_file_need	Willañiqi, GhalBol pakasqa simiykipas. Huk telefonopipas computadorapipas llamk'anmi.
 copy_file_who	Willañiqiyuq pakasqa simiykiyuqpas kaq runalla.
 copy_file_know	Qhipaman yapasqayki runakunaqa manan chaypichu. Mayninpi musuq willañiqita waqaychay.
 copy_messages	Willayniykikunatapas churay
 copy_messages_body	Mana llapan yaykuptinqa, aswan musuqkuna qhipan. Fotokuna, kunka willaykunapas manan kopiapichu. Llapanpaq pichasqa willayqa qatiqnin kopiakama chaypi qhipan.
-copy_advice	Manachu segurochu kanki? Iskayninta akllay. Huk chinkaptinqa, hukninmi kanqaraq.
-copy_password	Pakasqa simiykita yuyariy. Kopiata kichanaykipaq munanki.
+copy_advice	Manachu segurochu kanki? Hukmanta aswan achkata akllay. Huk chinkaptinqa, hukninmi kanqaraq.
 copy_later	Kayta hayk'aqpas Allichanakunapi t'ikrayta atinki.
 copy_keep	Kopiayta waqaychay
 copy_none	Mana kopiayuq qatiy
@@ -423,7 +420,7 @@ copy_never	Manaraq imapas waqaychasqachu
 copy_no_lock	Kay telefonopi qhawana wichq'anata churay. Mana chaywanqa manan ima kopiapas Googleman rinchu.
 copy_new_contacts	Chaymanta yapasqa kontaktokuna: {n}. Manan chay willañiqipichu kanku.
 copy_save_file	Musuq willañiqita waqaychay
-copy_settings_note	Sapa kopiaqa ruwasqa kaptin pakasqa simiykiwan kichakun.
+copy_settings_note	Pakasqa simiyuq sapa kopiaqa ruwasqa kaptin pakasqa simiykiwan kichakun.
 copy_explain	Sapanka imata ruwasqanta ñawinchay
 copy_welcome	Allin kutimuy
 copy_found	Cuentaykita Google waqaychasqaykipi tarirqayku. Kichanaykipaq GhalBol pakasqa simiykita qillqay.
@@ -431,14 +428,15 @@ copy_file_found	Kayqa cuentaykipa willañiqinmi. Waqaychasqayki pacha pakasqa si
 copy_open	Cuentayta kichay
 copy_use_file	Cuentaypa willañiqinta llamk'achiy
 copy_new_account	Musuq cuentawan qallariy
-code_title	Kutichiq codigo
-code_body	Pakasqa simiykita qunqaptiykiqa, kay codigo cuentaykita kichan, hinaspa musuq pakasqa simita akllanki. Papelpi qillqay, utaq waqaychaspa imprimiy.\n\nPipas kay codigoyuqqa cuentaykita kichayta atinmi. Ñuqaykuqa manam kapuwankuchu: mana pakasqa simiwan mana codigowanqa manam pipas yanapayta atinchu.
-code_save	Impriminapaq waqaychay
-code_use	Kutichiq codigoyta llamk'achiy
-code_opens	Kutichiq codigoykiqa cuentaykita, llapan kopiankunatapas mana pakasqa simiwan kichan.
-code_enter	Kutichiq codigoykita qillqay, musuq pakasqa simita akllay.
-code_no_copy	Codigollaqa manam contactokunata willakuykunatapas kutichimunchu. Cuentaypa willañiqin kaptinqa, ñawpaqta chayta akllay.
-fresh_body	Ñawpa cuentaykiqa kay aparatopim qhipan. Pakasqa simiyninmi utaq kutichiq codigonmi musuqmanta kichan.
+key_file	Mana pakasqa simiyuq willañiqi
+key_file_body	Chaypim pakasqa kichanayki algoritmonpas kachkan, ñawinchana qillqasqa hina. Iskayninmi cuentaykita kichan, pakasqa simiykita qunqaptiykipas.
+key_file_who	Pipas kay willañiqiyuq kaqqa cuentaykita kichayta atin.
+key_file_know	Contactoykikuna willakuyniykikunapas manam chaypichu kachkan.
+key_save	Willañiqipi waqaychay
+key_file_found	Kay willañiqipim pakasqa kichanayki kachkan. Musuq pakasqa simita akllay.
+key_opens	Pakasqa kichanaykiqa algoritmonwan cuentaykita, llapan kopiankunatapas mana pakasqa simiwan kichan.
+key_no_copy	Kichanallaqa manam contactokunata willakuykunatapas kutichimunchu. Pakasqa simiyuq willañiqiykipas kaptinqa, ñawpaqta chayta akllay.
+fresh_body	Ñawpa cuentaykiqa kay aparatopim qhipan. Pakasqa simiyninmi utaq pakasqa kichananmi musuqmanta kichan.
 copy_or_new	Ñawpa cuentaykita musuqmanta kichayta atinki utaq musuqwan qallariyta.
 old_delete	Ñawpa cuentata pichay
 old_delete_body	Ñawpa cuentaykiqa kay antachamanta Google waqaychasqaykimantapas pichasqam kanqa. Manam pipas kutichiyta atinchu, ñuqaykupas manam. Waqaychasqayki cuenta willañiqiqa kichanraqmi.
@@ -454,8 +452,6 @@ contacts_done	Yapasqa kontaktokuna: {n}. Kaypi ñam karqan: {m}.
 contacts_new_person	Kontaktoykikunaqa ñawpa cuentallaykitam riqsinku. Paykunaman qillqay, pim kanki chayta niy: musuq runatam rikunku, yapayta atinku.
 contacts_first	Kontaktoykikunata apakunaykipaqqa, ñawpaqta kutiy, ñawpa cuentaykita kichay, hinaspa Allichanakunapi “{export}” akllay. Chaypaqqa pakasqa simin utaq kutichiq codigon necesitakun.
 msg_not_contacts_file	Chay willañiqipi manan GhalBol kontaktokuna kanchu.
-msg_code_wrong	Codigoqa manaraqmi allinchu. {line} siq'ita qillqasqaykiwan tupachiy.
-msg_code_other	Kay codigoqa huk cuentapam.
 old_ask	Ñawpa willaykunata kutichimuy
 old_ask_body	¿Kay rimanakuypa willayninkuna chinkarqanchu, appta musuqmanta churasqaykirayku? Huk runaqa apachimusunkiman munaspanqa. Fotokuna, kunka willaykunapas manan kutimunchu. Qanllapaq pichasqayki willaykunaqa appta musuqmanta churasqa qhepallatan kutimun.
 old_ask_text	Ñawpa willayniykuna chinkarqun. ¿Rimanakuyninchikta yapamanta apachimuwankimanchu?

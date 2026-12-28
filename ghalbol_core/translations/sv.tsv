@@ -150,7 +150,6 @@ save_display_name	Spara visningsnamn
 nav_show_key	Visa privat nyckel
 nav_change_password	Byt lösenord
 disable_biometric_unlock	Stäng av fingeravtryck
-secret_help	Applösenordet krävs för att visa hemligheten. Förvara säkerhetskopior tillsammans med ditt lösenord.
 nav_language	Språk — visningsspråk för appen
 nav_log	Applogg — diagnostik för sessionen
 nav_about	Tillgänglighet och Om
@@ -406,15 +405,13 @@ copy_who	Vem kan komma åt den
 copy_google_who	Google lagrar kopian men kan inte öppna den. Google kan se att du använder GhalBol.
 copy_know	Bra att veta
 copy_google_know	Telefonen gör kopian själv, som mest med några timmars mellanrum.
-copy_file	En fil som du behåller
-copy_file_body	Du sparar den var du vill, till exempel på en dator eller ett USB-minne.
+copy_file	En fil med lösenord
 copy_file_need	Filen och ditt GhalBol-lösenord. Det fungerar också på en annan telefon eller en dator.
 copy_file_who	Bara någon som har både filen och ditt lösenord.
 copy_file_know	Personer du lägger till senare är inte med. Spara en ny fil då och då.
 copy_messages	Ta med dina meddelanden
 copy_messages_body	Om allt inte får plats behålls de nyaste. Foton och röstmeddelanden finns inte i kopian. Ett meddelande som raderats för alla finns kvar i den tills nästa kopia.
-copy_advice	Osäker? Ta båda. Försvinner den ena har du kvar den andra.
-copy_password	Kom ihåg ditt lösenord. Du behöver det för att öppna en kopia.
+copy_advice	Osäker? Ta fler än en. Försvinner den ena har du kvar en annan.
 copy_later	Du kan ändra det här när som helst i Inställningar.
 copy_keep	Behåll min kopia
 copy_none	Fortsätt utan kopia
@@ -423,22 +420,23 @@ copy_never	Inget sparat ännu
 copy_no_lock	Ställ in skärmlås på telefonen. Utan det går ingen kopia till Google.
 copy_new_contacts	Kontakter tillagda sedan dess: {n}. De finns inte i den filen.
 copy_save_file	Spara en ny fil
-copy_settings_note	Varje kopia öppnas med lösenordet du hade när den gjordes.
-copy_explain	Läs vad de två gör
+copy_settings_note	Varje kopia med lösenord öppnas med lösenordet du hade när den gjordes.
+copy_explain	Läs vad var och en gör
 copy_welcome	Välkommen tillbaka
 copy_found	Vi hittade ditt konto i din Google-säkerhetskopia. Ange ditt GhalBol-lösenord för att öppna det.
 copy_file_found	Det här är din kontofil. Ange lösenordet du hade när du sparade den.
 copy_open	Öppna mitt konto
 copy_use_file	Använd min kontofil
 copy_new_account	Börja med ett nytt konto
-code_title	Återställningskod
-code_body	Om du glömmer lösenordet öppnar den här koden ditt konto och du väljer ett nytt lösenord. Skriv ner den, eller spara den och skriv ut den.\n\nAlla som har koden kan öppna ditt konto. Vi har den inte: utan lösenordet och utan koden kan ingen hjälpa till.
-code_save	Spara för utskrift
-code_use	Använd min återställningskod
-code_opens	Återställningskoden öppnar ditt konto och varje kopia av det utan lösenordet.
-code_enter	Skriv in återställningskoden och välj ett nytt lösenord.
-code_no_copy	Koden ensam ger inte tillbaka kontakter och meddelanden. Om du har en kontofil väljer du filen först.
-fresh_body	Ditt gamla konto finns kvar på den här enheten. Dess lösenord eller återställningskod öppnar det igen.
+key_file	En fil utan lösenord
+key_file_body	Den innehåller din privata nyckel och dess algoritm som vanlig text. De två öppnar ditt konto, även om du glömmer lösenordet.
+key_file_who	Alla som har den här filen kan öppna ditt konto.
+key_file_know	Dina kontakter och meddelanden finns inte i den.
+key_save	Spara i en fil
+key_file_found	Den här filen innehåller din privata nyckel. Välj ett nytt lösenord.
+key_opens	Din privata nyckel med dess algoritm öppnar ditt konto och varje kopia av det utan lösenordet.
+key_no_copy	Nyckeln ensam ger inte tillbaka kontakter och meddelanden. Om du också har en fil med lösenord väljer du den filen först.
+fresh_body	Ditt gamla konto finns kvar på den här enheten. Dess lösenord eller privata nyckel öppnar det igen.
 copy_or_new	Du kan öppna ditt gamla konto igen eller börja med ett nytt.
 old_delete	Radera det gamla kontot
 old_delete_body	Ditt gamla konto raderas från den här enheten och från din Google-säkerhetskopia. Ingen kan ångra det, inte ens vi. En kontofil som du har sparat öppnar det fortfarande.
@@ -454,8 +452,6 @@ contacts_done	Tillagda kontakter: {n}. Redan här: {m}.
 contacts_new_person	Dina kontakter känner bara till ditt gamla konto. Skriv till dem och säg vem du är: de ser en ny person, som de kan lägga till.
 contacts_first	Om du vill ta med dina kontakter går du först tillbaka, öppnar ditt gamla konto och väljer ”{export}” i Inställningar. Det kräver dess lösenord eller återställningskod.
 msg_not_contacts_file	Den filen innehåller inga GhalBol-kontakter.
-msg_code_wrong	Koden är inte rätt än. Jämför rad {line} med det du skrev ner.
-msg_code_other	Den här koden hör till ett annat konto.
 old_ask	Få tillbaka gamla meddelanden
 old_ask_body	Har du förlorat meddelandena i den här chatten, till exempel för att du installerade appen igen? Den andra personen kan skicka dem till dig om hen går med på det. Foton och röstmeddelanden kommer inte tillbaka. Meddelanden som du bara har raderat för dig själv kommer bara tillbaka efter att appen har installerats igen.
 old_ask_text	Mina gamla meddelanden är borta. Kan du skicka vår chatt till mig igen?

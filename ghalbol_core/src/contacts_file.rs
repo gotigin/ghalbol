@@ -86,21 +86,15 @@ pub(crate) fn open_as_owner(file: &[u8], owner: &DecryptedIdentity) -> Option<Re
     Some(read_people(file, &file_key))
 }
 
-/// Open it with its password, or with the recovery code of the account that made it.
+/// Open it with its password, or with the private key of the account that made it.
 pub(crate) fn open(file: &[u8], typed: &str) -> Result<Vec<SavedContact>, String> {
     check(file)?;
     let lock: KeystoreV1 = serde_json::from_slice(part(file, LOCK)?).map_err(|_| NOT_CONTACTS)?;
     if let Ok((_, file_key)) = lock.unlock_and_name(typed) {
         return read_people(file, &file_key);
     }
-    if let Ok((secret, algorithm)) = crate::recovery_code::read(typed) {
-        let secret = keystore_v1::parse_secret_bytes_for_algorithm(algorithm, &secret).map_err(|e| e.to_string())?;
-        let owner = keystore_v1::identity_from_secret(algorithm, &secret).map_err(|e| e.to_string())?;
-        if let Some(people) = open_as_owner(file, &owner) {
-            return people;
-        }
-    }
-    Err(WRONG_PASSWORD.into())
+    let owners = crate::key_text::owners(typed);
+    owners.iter().find_map(|owner| open_as_owner(file, owner)).unwrap_or_else(|| Err(WRONG_PASSWORD.into()))
 }
 
 #[cfg(test)]
@@ -133,11 +127,12 @@ mod tests {
     }
 
     #[test]
-    fn password_recovery_code_and_the_account_itself_open_the_file() {
+    fn password_private_key_and_the_account_itself_open_the_file() {
         let owner = account(IdentityAlgorithm::Ed25519);
         let file = write(&owner, &people(contacts()), "x").unwrap();
-        let code = crate::recovery_code::write(&owner).unwrap();
-        for back in [open(&file, "x"), open(&file, &code), open_as_owner(&file, &owner).unwrap()] {
+        let key = |of: &DecryptedIdentity| keystore_v1::secret_key_hex_from_identity(of);
+        let text = crate::key_text::write(&key(&owner), owner.algorithm());
+        for back in [open(&file, "x"), open(&file, &text), open(&file, &key(&owner)), open_as_owner(&file, &owner).unwrap()] {
             let back = back.unwrap();
             assert_eq!(back.len(), 2, "whoever only wrote stays out");
             let amina = back.iter().find(|c| c.public_key_hex == AMINA).unwrap();
@@ -149,7 +144,7 @@ mod tests {
         }
         let other = account(IdentityAlgorithm::Secp256k1);
         assert!(open_as_owner(&file, &other).is_none());
-        for wrong in ["", "app", "xy", &crate::recovery_code::write(&other).unwrap()] {
+        for wrong in ["", "app", "xy", &key(&other), &text.replace("ed25519", "secp256k1")] {
             assert_eq!(open(&file, wrong).unwrap_err(), WRONG_PASSWORD);
         }
     }

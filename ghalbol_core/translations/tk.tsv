@@ -138,7 +138,6 @@ save_display_name	Ady sakla
 nav_show_key	Gizlin açary görkez
 nav_change_password	Paroly üýtget
 disable_biometric_unlock	Barmak yzyny öçür
-secret_help	Gizlin açary görmek üçin programmanyň paroly gerek. Ätiýaçlyk nusgalary parolyňyz bilen bile saklaň.
 nav_language	Dil — programmanyň görkeziş dili
 nav_log	Programmanyň žurnaly — sessiýa diagnostikasy
 nav_about	Ýagdaý we programma barada
@@ -384,15 +383,13 @@ copy_who	Oňa kim ýetip biler
 copy_google_who	Google nusgany saklaýar, ýöne açyp bilmeýär. Google siziň GhalBol ulanýandygyňyzy görýär.
 copy_know	Bilmek peýdaly
 copy_google_know	Telefon nusgany özi ýasaýar, iň köp birnäçe sagatda bir gezek.
-copy_file	Özüňiziň saklaýan faýlyňyz
-copy_file_body	Isleýän ýeriňizde saklaýarsyňyz, meselem, kompýuterde ýa-da USB-de.
+copy_file	Parolly faýl
 copy_file_need	Faýl we GhalBol parolyňyz. Başga telefonda ýa-da kompýuterde-de işleýär.
 copy_file_who	Diňe faýly-da, parolyňyzy-da bilýän adam.
 copy_file_know	Soň goşan adamlaryňyz onda ýok. Wagtal-wagtal täze faýl saklaň.
 copy_messages	Habarlaryňyzy goşuň
 copy_messages_body	Hemmesi sygmasa, iň täzeleri galýar. Suratlar we ses habarlary nusgada ýok. Hemmelerde pozlan habar indiki nusga çenli onda galýar.
-copy_advice	Anyk bilmeýärsiňizmi? Ikisini-de saýlaň. Biri ýitse, beýlekisi galýar.
-copy_password	Parolyňyzy ýadyňyzda saklaň. Ol nusgany açmak üçin gerek.
+copy_advice	Anyk bilmeýärsiňizmi? Birden köpüsini saýlaň. Biri ýitse, beýlekisi galýar.
 copy_later	Muny islän wagtyňyz Sazlamalarda üýtgedip bilersiňiz.
 copy_keep	Nusgamy sakla
 copy_none	Nusgasyz dowam et
@@ -401,7 +398,7 @@ copy_never	Entek hiç zat saklanmady
 copy_no_lock	Bu telefonda ekran gulpuny goýuň. Onsuz Google-a nusga gitmeýär.
 copy_new_contacts	Şondan bäri goşulan kontaktlar: {n}. Olar ol faýlda ýok.
 copy_save_file	Täze faýl sakla
-copy_settings_note	Her nusga ýasalan wagtyndaky parolyňyz bilen açylýar.
+copy_settings_note	Parolly her nusga ýasalan wagtyndaky parolyňyz bilen açylýar.
 copy_explain	Her biriniň näme edýändigini oka
 copy_welcome	Hoş geldiňiz, gaýdyp geleniňize
 copy_found	Hasabyňyzy Google ätiýaçlyk nusgaňyzda tapdyk. Ony açmak üçin GhalBol parolyňyzy giriziň.
@@ -409,14 +406,15 @@ copy_file_found	Bu siziň hasap faýlyňyz. Ony saklan wagtyňyzdaky parolyňyzy
 copy_open	Hasabymy aç
 copy_use_file	Hasap faýlymy ulan
 copy_new_account	Täze hasap bilen başla
-code_title	Dikeltmek kody
-code_body	Parolyňyzy ýatdan çykarsaňyz, bu kod hasabyňyzy açýar we siz täze parol saýlaýarsyňyz. Ony ýazyp alyň ýa-da ýatda saklap, çap ediň.\n\nKody bolan islendik adam hasabyňyzy açyp biler. Bizde ol ýok: parolsyz we kodsuz hiç kim kömek edip bilmez.
-code_save	Çap etmek üçin ýatda sakla
-code_use	Dikeltmek kodumy ulan
-code_opens	Dikeltmek kody hasabyňyzy we onuň her nusgasyny parolsyz açýar.
-code_enter	Dikeltmek koduňyzy ýazyň we täze parol saýlaň.
-code_no_copy	Diňe kod kontaktlary we habarlary yzyna getirmeýär. Hasap faýlyňyz bar bolsa, ilki faýly saýlaň.
-fresh_body	Köne hasabyňyz şu enjamda galýar. Onuň paroly ýa-da dikeltmek kody ony täzeden açýar.
+key_file	Parolsyz faýl
+key_file_body	Onda gizlin açaryňyz we onuň algoritmi ýönekeý tekst hökmünde bar. Ikisi bilelikde hasabyňyzy açýar, paroly unutsaňyz hem.
+key_file_who	Bu faýly bolan her kim hasabyňyzy açyp biler.
+key_file_know	Kontaktlaryňyz we habarlaryňyz onda ýok.
+key_save	Faýla ýazdyr
+key_file_found	Bu faýlda gizlin açaryňyz bar. Täze parol saýlaň.
+key_opens	Gizlin açaryňyz algoritmi bilen bilelikde hasabyňyzy we onuň her nusgasyny parolsyz açýar.
+key_no_copy	Diňe açar kontaktlary we habarlary yzyna getirmeýär. Parolly faýlyňyz hem bar bolsa, ilki şol faýly saýlaň.
+fresh_body	Köne hasabyňyz şu enjamda galýar. Onuň paroly ýa-da gizlin açary ony täzeden açýar.
 copy_or_new	Köne hasabyňyzy täzeden açyp ýa-da täzesi bilen başlap bilersiňiz.
 old_delete	Köne hasaby poz
 old_delete_body	Köne hasabyňyz bu enjamdan we Google ätiýaçlyk nusgaňyzdan pozular. Muny hiç kim yzyna gaýtaryp bilmez, hatda biz hem. Saklan hasap faýlyňyz ony şonda-da açar.
@@ -432,8 +430,6 @@ contacts_done	Goşulan kontaktlar: {n}. Eýýäm şu ýerde: {m}.
 contacts_new_person	Kontaktlaryňyz diňe köne hasabyňyzy tanaýar. Olara ýazyň we kimdigiňizi aýdyň: olar goşup biljek täze adamy görýärler.
 contacts_first	Kontaktlary alyp gitmek üçin ilki yza gaýdyň, köne hasabyňyzy açyň we Sazlamalarda “{export}” saýlaň. Munuň üçin onuň paroly ýa-da dikeltmek kody gerek.
 msg_not_contacts_file	Ol faýlda GhalBol kontaktlary ýok.
-msg_code_wrong	Kod entek dogry däl. {line}-nji setiri ýazyp alanyňyz bilen deňeşdiriň.
-msg_code_other	Bu kod başga hasaba degişli.
 old_ask	Köne habarlary yzyna al
 old_ask_body	Bu söhbetdäki habarlar ýitdimi, mysal üçin, programmany täzeden gurnanyňyz üçin? Beýleki adam razy bolsa, olary size iberip biler. Suratlar we sesli habarlar yzyna gelmeýär. Diňe özüňiz üçin pozan habarlaryňyz diňe programma täzeden gurnalandan soň yzyna gelýär.
 old_ask_text	Köne habarlarym ýitdi. Söhbetimizi maňa ýene iberip bilersiňmi?

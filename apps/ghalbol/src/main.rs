@@ -27,7 +27,7 @@ mod app_call;
 mod app_camera;
 mod app_chat;
 mod app_chat_list;
-mod app_code;
+mod app_key_file;
 mod app_contacts_file;
 mod app_copies;
 mod app_contact;
@@ -174,21 +174,21 @@ pub struct App {
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
-    /// Unlock screen: opening the account with the recovery code.
+    /// Unlock screen: a file with this private key and its algorithm was chosen.
     #[rust]
-    by_code: bool,
+    key_file: Option<(String, String)>,
     /// "Start with a new account" was tapped, or a file chosen, while an account is on this device.
     #[rust]
     left_account: bool,
     /// The account being opened was not on this device, nor in its Google backup.
     #[rust]
     arrives: bool,
-    /// The recovery code is on the screen, after the password or for a new account.
+    /// The private key is to be saved as a file once the other copies are.
     #[rust]
-    code_open: bool,
-    /// The page that asks for the password before the code came by itself.
+    key_file_due: bool,
+    /// The password was typed just before the choice of copies came, so it may save the key.
     #[rust]
-    code_offered: bool,
+    owner_here: bool,
     /// Unlock screen: "Forgot password?" was tapped, and what is possible is shown.
     #[rust]
     forgot: bool,
@@ -198,6 +198,9 @@ pub struct App {
     /// The private key is on the screen (delete question or Settings).
     #[rust]
     key_shown: bool,
+    /// Its text, for "Copy" and "Save".
+    #[rust]
+    key_text: String,
     /// Sheet whose fields take app passwords; its fields are emptied when it closes.
     #[rust]
     password_page: String,
@@ -335,10 +338,13 @@ pub struct App {
     /// The first screen, as last drawn, asks for a new password, not for the one of a copy.
     #[rust]
     asks_new_password: bool,
-    /// Account file that waits for the place chosen in Android's save dialog.
+    /// This window asked where a file goes. After Android has made a new window it is false.
     #[cfg(target_os = "android")]
     #[rust]
-    file_to_save: Vec<u8>,
+    asked_where: bool,
+    /// The chosen key file is of another account than the one on this device, which was left for it.
+    #[rust]
+    other_key: bool,
     /// Attachment that waits for the place chosen in Android's save dialog.
     #[cfg(target_os = "android")]
     #[rust]

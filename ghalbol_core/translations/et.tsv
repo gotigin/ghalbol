@@ -138,7 +138,6 @@ save_display_name	Salvesta kuvatav nimi
 nav_show_key	Kuva privaatvõti
 nav_change_password	Muuda parooli
 disable_biometric_unlock	Lülita sõrmejälg välja
-secret_help	Salajase võtme vaatamiseks on vaja rakenduse parooli. Hoia varukoopiaid koos parooliga.
 nav_language	Keel — selle rakenduse kuvakeel
 nav_log	Rakenduse logi — seansi diagnostika
 nav_about	Saadavus ja teave
@@ -384,15 +383,13 @@ copy_who	Kes võiks sellele ligi pääseda
 copy_google_who	Google hoiab koopiat, kuid ei saa seda avada. Google näeb, et kasutate GhalBoli.
 copy_know	Hea teada
 copy_google_know	Telefon teeb koopia ise, kõige rohkem iga paari tunni järel.
-copy_file	Fail, mida ise hoiate
-copy_file_body	Salvestate selle, kuhu soovite, näiteks arvutisse või mälupulgale.
+copy_file	Parooliga fail
 copy_file_need	Faili ja oma GhalBoli parooli. Töötab ka teises telefonis või arvutis.
 copy_file_who	Ainult keegi, kellel on nii fail kui ka teie parool.
 copy_file_know	Hiljem lisatud inimesi selles pole. Salvestage aeg-ajalt uus fail.
 copy_messages	Kaasa oma sõnumid
 copy_messages_body	Kui kõik ei mahu, jäävad alles uusimad. Fotosid ja häälsõnumeid koopias pole. Kõigi jaoks kustutatud sõnum jääb sinna järgmise koopiani.
-copy_advice	Pole kindel? Võtke mõlemad. Kui üks kaob, on teine alles.
-copy_password	Jätke oma parool meelde. Vajate seda koopia avamiseks.
+copy_advice	Pole kindel? Võtke rohkem kui üks. Kui üks kaob, on teine alles.
 copy_later	Saate seda igal ajal seadetes muuta.
 copy_keep	Hoia minu koopiat
 copy_none	Jätka ilma koopiata
@@ -401,22 +398,23 @@ copy_never	Midagi pole veel salvestatud
 copy_no_lock	Määrake selles telefonis ekraanilukk. Ilma selleta ei lähe koopiat Google’isse.
 copy_new_contacts	Pärast seda lisatud kontakte: {n}. Neid selles failis pole.
 copy_save_file	Salvesta uus fail
-copy_settings_note	Iga koopia avaneb parooliga, mis teil selle tegemise ajal oli.
-copy_explain	Loe, mida kumbki teeb
+copy_settings_note	Iga parooliga koopia avaneb parooliga, mis teil selle tegemise ajal oli.
+copy_explain	Loe, mida igaüks teeb
 copy_welcome	Tere tulemast tagasi
 copy_found	Leidsime teie konto teie Google’i varukoopiast. Selle avamiseks sisestage oma GhalBoli parool.
 copy_file_found	See on teie kontofail. Sisestage parool, mis teil salvestamise ajal oli.
 copy_open	Ava minu konto
 copy_use_file	Kasuta minu kontofaili
 copy_new_account	Alusta uue kontoga
-code_title	Taastekood
-code_body	Kui unustate parooli, avab see kood teie konto ja te valite uue parooli. Kirjutage see üles või salvestage ja printige.\n\nIgaüks, kellel on kood, saab teie konto avada. Meil seda ei ole: ilma paroolita ja ilma koodita ei saa keegi aidata.
-code_save	Salvesta printimiseks
-code_use	Kasuta minu taastekoodi
-code_opens	Teie taastekood avab teie konto ja kõik selle koopiad ilma paroolita.
-code_enter	Sisestage oma taastekood ja valige uus parool.
-code_no_copy	Kood üksi ei too kontakte ja sõnumeid tagasi. Kui teil on kontofail, valige kõigepealt fail.
-fresh_body	Teie vana konto jääb sellesse seadmesse. Selle parool või taastekood avab selle uuesti.
+key_file	Paroolita fail
+key_file_body	Selles on teie privaatvõti ja selle algoritm tavalise tekstina. Need kaks avavad teie konto ka siis, kui parooli unustate.
+key_file_who	Igaüks, kellel on see fail, saab teie konto avada.
+key_file_know	Teie kontakte ja sõnumeid selles ei ole.
+key_save	Salvesta faili
+key_file_found	Selles failis on teie privaatvõti. Valige uus parool.
+key_opens	Teie privaatvõti koos algoritmiga avab teie konto ja kõik selle koopiad ilma paroolita.
+key_no_copy	Võti üksi ei too kontakte ja sõnumeid tagasi. Kui teil on ka parooliga fail, valige kõigepealt see.
+fresh_body	Teie vana konto jääb sellesse seadmesse. Selle parool või privaatvõti avab selle uuesti.
 copy_or_new	Võite avada oma vana konto uuesti või alustada uuega.
 old_delete	Kustuta vana konto
 old_delete_body	Teie vana konto kustutatakse sellest seadmest ja teie Google’i varukoopiast. Keegi ei saa seda tagasi võtta, isegi mitte meie. Teie salvestatud kontofail avab selle ikka.
@@ -432,8 +430,6 @@ contacts_done	Lisatud kontakte: {n}. Juba siin: {m}.
 contacts_new_person	Teie kontaktid tunnevad ainult teie vana kontot. Kirjutage neile ja öelge, kes te olete: nad näevad uut inimest, kelle nad saavad lisada.
 contacts_first	Kontaktide kaasavõtmiseks minge esmalt tagasi, avage vana konto ja valige seadetes „{export}“. Selleks on vaja selle parooli või taastekoodi.
 msg_not_contacts_file	Selles failis pole GhalBoli kontakte.
-msg_code_wrong	Kood pole veel õige. Võrrelge rida {line} sellega, mille üles kirjutasite.
-msg_code_other	See kood kuulub teisele kontole.
 old_ask	Too vanad sõnumid tagasi
 old_ask_body	Kas selle vestluse sõnumid läksid kaduma, näiteks kuna paigaldasid rakenduse uuesti? Teine inimene saab need sulle saata, kui ta nõustub. Fotod ja häälsõnumid tagasi ei tule. Sõnumid, mille kustutasid ainult enda jaoks, tulevad tagasi ainult pärast rakenduse uuesti paigaldamist.
 old_ask_text	Mu vanad sõnumid on kadunud. Kas saad mulle meie vestluse uuesti saata?

@@ -150,7 +150,6 @@ save_display_name	Gardar nome visible
 nav_show_key	Mostrar chave privada
 nav_change_password	Cambiar contrasinal
 disable_biometric_unlock	Desactivar a pegada
-secret_help	Precísase o contrasinal da app para ver o segredo. Garda as copias xunto co contrasinal.
 nav_language	Idioma — idioma de visualización desta app
 nav_log	Rexistro da app — diagnóstico da sesión
 nav_about	Dispoñibilidade e Acerca de
@@ -406,15 +405,13 @@ copy_who	Quen podería acceder
 copy_google_who	Google garda a copia, pero non pode abrila. Google pode ver que usas GhalBol.
 copy_know	Convén saber
 copy_google_know	O teléfono fai a copia só, como moito cada poucas horas.
-copy_file	Un ficheiro que gardas ti
-copy_file_body	Gárdalo onde queiras, por exemplo nun ordenador ou nunha memoria USB.
+copy_file	Un ficheiro con contrasinal
 copy_file_need	O ficheiro e o teu contrasinal de GhalBol. Tamén funciona noutro teléfono ou nun ordenador.
 copy_file_who	Só alguén que teña o ficheiro e o teu contrasinal.
 copy_file_know	As persoas que engadas despois non están nel. Garda un ficheiro novo de cando en vez.
 copy_messages	Incluír as túas mensaxes
 copy_messages_body	Se non caben todas, quedan as máis novas. As fotos e as mensaxes de voz non están na copia. Unha mensaxe eliminada para todos segue nela ata a próxima copia.
-copy_advice	Non o tes claro? Colle as dúas. Se perdes unha, aínda tes a outra.
-copy_password	Lembra o teu contrasinal. Necesítalo para abrir unha copia.
+copy_advice	Non o tes claro? Colle máis dunha. Se perdes unha, aínda tes outra.
 copy_later	Podes cambiar isto cando queiras en Axustes.
 copy_keep	Gardar a miña copia
 copy_none	Continuar sen copia
@@ -423,7 +420,7 @@ copy_never	Aínda non hai nada gardado
 copy_no_lock	Pon un bloqueo de pantalla neste teléfono. Sen el, ningunha copia vai a Google.
 copy_new_contacts	Contactos engadidos desde entón: {n}. Non están nese ficheiro.
 copy_save_file	Gardar un ficheiro novo
-copy_settings_note	Cada copia ábrese co contrasinal que tiñas cando se fixo.
+copy_settings_note	Cada copia con contrasinal ábrese co contrasinal que tiñas cando se fixo.
 copy_explain	Ler que fai cada unha
 copy_welcome	Ola de novo
 copy_found	Atopamos a túa conta na túa copia de seguranza de Google. Escribe o teu contrasinal de GhalBol para abrila.
@@ -431,14 +428,15 @@ copy_file_found	Este é o ficheiro da túa conta. Escribe o contrasinal que tiñ
 copy_open	Abrir a miña conta
 copy_use_file	Usar o ficheiro da miña conta
 copy_new_account	Empezar cunha conta nova
-code_title	Código de recuperación
-code_body	Se esqueces o contrasinal, este código abre a túa conta e escolles un contrasinal novo. Apúntao, ou gárdao e imprímeo.\n\nQuen teña o código pode abrir a túa conta. Nós non o temos: sen o contrasinal e sen o código, ninguén pode axudar.
-code_save	Gardar para imprimir
-code_use	Usar o meu código de recuperación
-code_opens	O teu código de recuperación abre a túa conta e todas as súas copias sen o contrasinal.
-code_enter	Escribe o teu código de recuperación e escolle un contrasinal novo.
-code_no_copy	O código só non recupera contactos nin mensaxes. Se tes un ficheiro da conta, escolle primeiro o ficheiro.
-fresh_body	A túa conta antiga queda neste dispositivo. O seu contrasinal ou o seu código de recuperación vólvea abrir.
+key_file	Un ficheiro sen contrasinal
+key_file_body	Contén a túa chave privada e o seu algoritmo como texto normal. As dúas cousas xuntas abren a túa conta, tamén se esqueces o contrasinal.
+key_file_who	Calquera que teña este ficheiro pode abrir a túa conta.
+key_file_know	Os teus contactos e mensaxes non están nel.
+key_save	Gardar nun ficheiro
+key_file_found	Este ficheiro contén a túa chave privada. Escolle un contrasinal novo.
+key_opens	A túa chave privada co seu algoritmo abre a túa conta e todas as súas copias sen o contrasinal.
+key_no_copy	A chave soa non recupera contactos nin mensaxes. Se tamén tes un ficheiro con contrasinal, escolle primeiro ese ficheiro.
+fresh_body	A túa conta antiga queda neste dispositivo. O seu contrasinal ou a súa chave privada vólvea abrir.
 copy_or_new	Podes volver abrir a túa conta antiga ou empezar cunha nova.
 old_delete	Eliminar a conta antiga
 old_delete_body	A túa conta antiga eliminarase deste dispositivo e da túa copia de seguranza de Google. Ninguén pode desfacelo, nin sequera nós. Un ficheiro de conta que gardases aínda a abre.
@@ -454,8 +452,6 @@ contacts_done	Contactos engadidos: {n}. Xa estaban aquí: {m}.
 contacts_new_person	Os teus contactos só coñecen a túa conta antiga. Escríbelles e di quen es: ven unha persoa nova, á que poden engadir.
 contacts_first	Para levar os teus contactos, primeiro volve atrás, abre a túa conta antiga e escolle «{export}» en Axustes. Cómpre o seu contrasinal ou o seu código de recuperación.
 msg_not_contacts_file	Ese ficheiro non contén contactos de GhalBol.
-msg_code_wrong	O código aínda non é correcto. Compara a liña {line} co que apuntaches.
-msg_code_other	Este código é doutra conta.
 old_ask	Recuperar mensaxes antigas
 old_ask_body	Perdiches as mensaxes desta conversa, por exemplo porque instalaches a aplicación de novo? A outra persoa pode enviarchas se acepta. As fotos e as mensaxes de voz non volven. As mensaxes que borraches só para ti volven unicamente despois de instalar de novo a aplicación.
 old_ask_text	Perdín as miñas mensaxes antigas. Podes enviarme a nosa conversa outra vez?

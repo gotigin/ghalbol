@@ -150,7 +150,6 @@ save_display_name	Megjelenített név mentése
 nav_show_key	Privát kulcs megjelenítése
 nav_change_password	Jelszó módosítása
 disable_biometric_unlock	Ujjlenyomat kikapcsolása
-secret_help	A titkos kulcs megtekintéséhez az alkalmazásjelszó szükséges. A mentéseket a jelszóval együtt őrizze.
 nav_language	Nyelv — az alkalmazás megjelenítési nyelve
 nav_log	Alkalmazásnapló — munkamenet-diagnosztika
 nav_about	Elérhetőség és névjegy
@@ -406,15 +405,13 @@ copy_who	Ki férhetne hozzá
 copy_google_who	A Google tárolja a másolatot, de nem tudja megnyitni. A Google látja, hogy a GhalBolt használod.
 copy_know	Jó tudni
 copy_google_know	A telefon magától készíti a másolatot, legfeljebb néhány óránként.
-copy_file	Egy fájl, amelyet te őrzöl
-copy_file_body	Oda mented, ahová szeretnéd, például számítógépre vagy pendrive-ra.
+copy_file	Fájl jelszóval
 copy_file_need	A fájlra és a GhalBol-jelszavadra. Másik telefonon vagy számítógépen is működik.
 copy_file_who	Csak az, akinél a fájl és a jelszavad is megvan.
 copy_file_know	A később hozzáadott emberek nincsenek benne. Időnként ments új fájlt.
 copy_messages	Az üzeneteiddel együtt
 copy_messages_body	Ha nem fér bele minden, a legújabbak maradnak. A fotók és a hangüzenetek nincsenek a másolatban. A mindenkinél törölt üzenet a következő másolatig benne marad.
-copy_advice	Nem vagy biztos benne? Válaszd mindkettőt. Ha az egyik elvész, még megvan a másik.
-copy_password	Jegyezd meg a jelszavadat. Szükséged van rá a másolat megnyitásához.
+copy_advice	Nem vagy biztos benne? Válassz egynél többet. Ha az egyik elvész, még van másik.
 copy_later	Ezt bármikor módosíthatod a Beállításokban.
 copy_keep	Másolatom megőrzése
 copy_none	Folytatás másolat nélkül
@@ -423,7 +420,7 @@ copy_never	Még nincs mentés
 copy_no_lock	Állíts be képernyőzárat ezen a telefonon. Anélkül nem kerül másolat a Google-hoz.
 copy_new_contacts	Azóta hozzáadott névjegyek: {n}. Nincsenek abban a fájlban.
 copy_save_file	Új fájl mentése
-copy_settings_note	Minden másolat azzal a jelszóval nyílik, amely a készítésekor volt érvényes.
+copy_settings_note	Minden jelszavas másolat azzal a jelszóval nyílik, amely a készítésekor volt érvényes.
 copy_explain	Olvasd el, melyik mit tud
 copy_welcome	Üdv újra
 copy_found	Megtaláltuk a fiókodat a Google biztonsági mentésedben. Írd be a GhalBol-jelszavadat a megnyitásához.
@@ -431,14 +428,15 @@ copy_file_found	Ez a fiókfájlod. Írd be azt a jelszót, amely a mentésekor v
 copy_open	Fiókom megnyitása
 copy_use_file	Fiókfájlom használata
 copy_new_account	Kezdés új fiókkal
-code_title	Helyreállítási kód
-code_body	Ha elfelejti a jelszavát, ez a kód megnyitja a fiókját, és új jelszót választ. Írja le, vagy mentse el és nyomtassa ki.\n\nAkinél ott a kód, megnyithatja a fiókját. Nálunk nincs meg: a jelszó és a kód nélkül senki sem tud segíteni.
-code_save	Mentés nyomtatáshoz
-code_use	Helyreállítási kódom használata
-code_opens	A helyreállítási kód jelszó nélkül megnyitja a fiókját és annak minden másolatát.
-code_enter	Írja be a helyreállítási kódját, és válasszon új jelszót.
-code_no_copy	A kód egymagában nem hozza vissza a névjegyeket és az üzeneteket. Ha van fiókfájlja, először azt válassza ki.
-fresh_body	A régi fiókod ezen az eszközön marad. A jelszava vagy a helyreállítási kódja újra megnyitja.
+key_file	Fájl jelszó nélkül
+key_file_body	A privát kulcsodat és annak algoritmusát tartalmazza egyszerű szövegként. A kettő együtt megnyitja a fiókodat, akkor is, ha elfelejted a jelszavadat.
+key_file_who	Bárki, akinél ez a fájl megvan, megnyithatja a fiókodat.
+key_file_know	A névjegyeid és az üzeneteid nincsenek benne.
+key_save	Mentés fájlba
+key_file_found	Ez a fájl a privát kulcsodat tartalmazza. Válassz új jelszót.
+key_opens	A privát kulcsod az algoritmusával együtt jelszó nélkül megnyitja a fiókodat és annak minden másolatát.
+key_no_copy	A kulcs egymagában nem hozza vissza a névjegyeket és az üzeneteket. Ha jelszavas fájlod is van, először azt válaszd ki.
+fresh_body	A régi fiókod ezen az eszközön marad. A jelszava vagy a privát kulcsa újra megnyitja.
 copy_or_new	Újra megnyithatod a régi fiókodat, vagy kezdhetsz egy újjal.
 old_delete	A régi fiók törlése
 old_delete_body	A régi fiókod törlődik erről az eszközről és a Google biztonsági mentésedből. Ezt senki sem tudja visszavonni, még mi sem. Az általad mentett fiókfájl továbbra is megnyitja.
@@ -454,8 +452,6 @@ contacts_done	Hozzáadott névjegyek: {n}. Már itt voltak: {m}.
 contacts_new_person	Az ismerőseid csak a régi fiókodat ismerik. Írj nekik, és mondd meg, ki vagy: egy új embert látnak, akit hozzáadhatnak.
 contacts_first	Ha magaddal akarod vinni a névjegyeidet, először menj vissza, nyisd meg a régi fiókodat, és válaszd a Beállításokban ezt: „{export}”. Ehhez a jelszava vagy a helyreállítási kódja kell.
 msg_not_contacts_file	Abban a fájlban nincsenek GhalBol-névjegyek.
-msg_code_wrong	A kód még nem jó. Hasonlítsa össze a(z) {line}. sort azzal, amit leírt.
-msg_code_other	Ez a kód egy másik fiókhoz tartozik.
 old_ask	Régi üzenetek visszaszerzése
 old_ask_body	Elvesztek ennek a csevegésnek az üzenetei, például mert újra telepítetted az alkalmazást? A másik személy elküldheti őket neked, ha beleegyezik. A fotók és a hangüzenetek nem jönnek vissza. Azok az üzenetek, amelyeket csak magadnál töröltél, csak az alkalmazás újratelepítése után jönnek vissza.
 old_ask_text	Elvesztek a régi üzeneteim. El tudod küldeni újra a csevegésünket?

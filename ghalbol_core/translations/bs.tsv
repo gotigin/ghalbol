@@ -150,7 +150,6 @@ save_display_name	Sačuvaj ime za prikaz
 nav_show_key	Prikaži privatni ključ
 nav_change_password	Promijeni lozinku
 disable_biometric_unlock	Isključi otisak prsta
-secret_help	Za prikaz tajne potrebna je lozinka aplikacije. Rezervne kopije čuvajte zajedno s lozinkom.
 nav_language	Jezik — jezik prikaza ove aplikacije
 nav_log	Zapisnik aplikacije — dijagnostika sesije
 nav_about	Dostupnost i O aplikaciji
@@ -406,15 +405,13 @@ copy_who	Ko bi mogao doći do nje
 copy_google_who	Google čuva kopiju, ali je ne može otvoriti. Google vidi da koristite GhalBol.
 copy_know	Dobro je znati
 copy_google_know	Telefon sam pravi kopiju, najviše svakih nekoliko sati.
-copy_file	Datoteka koju vi čuvate
-copy_file_body	Sačuvate je gdje želite, na primjer na računaru ili USB stiku.
+copy_file	Datoteka s lozinkom
 copy_file_need	Datoteka i vaša GhalBol lozinka. Radi i na drugom telefonu ili računaru.
 copy_file_who	Samo neko ko ima i datoteku i vašu lozinku.
 copy_file_know	Osobe koje dodate kasnije nisu u njoj. Povremeno sačuvajte novu datoteku.
 copy_messages	Uključi vaše poruke
 copy_messages_body	Ako ne stanu sve, ostaju najnovije. Fotografije i glasovne poruke nisu u kopiji. Poruka izbrisana za sve ostaje u njoj do sljedeće kopije.
-copy_advice	Niste sigurni? Uzmite obje. Ako se jedna izgubi, imate drugu.
-copy_password	Zapamtite svoju lozinku. Treba vam da otvorite kopiju.
+copy_advice	Niste sigurni? Uzmite više od jedne. Ako se jedna izgubi, imate drugu.
 copy_later	Ovo možete promijeniti u svakom trenutku u Postavkama.
 copy_keep	Čuvaj moju kopiju
 copy_none	Nastavi bez kopije
@@ -423,7 +420,7 @@ copy_never	Još ništa nije sačuvano
 copy_no_lock	Postavite zaključavanje ekrana na ovom telefonu. Bez njega kopija ne ide Googleu.
 copy_new_contacts	Kontakti dodani od tada: {n}. Nisu u toj datoteci.
 copy_save_file	Sačuvaj novu datoteku
-copy_settings_note	Svaka se kopija otvara lozinkom koju ste imali kada je napravljena.
+copy_settings_note	Svaka kopija s lozinkom otvara se lozinkom koju ste imali kada je napravljena.
 copy_explain	Pročitajte šta radi svaka
 copy_welcome	Dobro došli nazad
 copy_found	Pronašli smo vaš račun u vašoj Google sigurnosnoj kopiji. Unesite svoju GhalBol lozinku da ga otvorite.
@@ -431,14 +428,15 @@ copy_file_found	Ovo je datoteka vašeg računa. Unesite lozinku koju ste imali k
 copy_open	Otvori moj račun
 copy_use_file	Koristi datoteku mog računa
 copy_new_account	Počni s novim računom
-code_title	Kod za oporavak
-code_body	Ako zaboravite lozinku, ovaj kod otvara vaš račun i birate novu lozinku. Zapišite ga ili ga sačuvajte i odštampajte.\n\nKo god ima kod, može otvoriti vaš račun. Mi ga nemamo: bez lozinke i bez koda niko ne može pomoći.
-code_save	Sačuvaj za štampanje
-code_use	Koristi moj kod za oporavak
-code_opens	Vaš kod za oporavak otvara vaš račun i svaku njegovu kopiju bez lozinke.
-code_enter	Upišite svoj kod za oporavak i izaberite novu lozinku.
-code_no_copy	Sam kod ne vraća kontakte i poruke. Ako imate datoteku računa, prvo izaberite datoteku.
-fresh_body	Vaš stari račun ostaje na ovom uređaju. Njegova lozinka ili kod za oporavak ga ponovo otvara.
+key_file	Datoteka bez lozinke
+key_file_body	Sadrži vaš privatni ključ i njegov algoritam kao običan tekst. To dvoje otvara vaš račun, i kad zaboravite lozinku.
+key_file_who	Svako ko ima ovu datoteku može otvoriti vaš račun.
+key_file_know	Vaši kontakti i poruke nisu u njoj.
+key_save	Sačuvaj u datoteku
+key_file_found	Ova datoteka sadrži vaš privatni ključ. Izaberite novu lozinku.
+key_opens	Vaš privatni ključ sa svojim algoritmom otvara vaš račun i svaku njegovu kopiju bez lozinke.
+key_no_copy	Sam ključ ne vraća kontakte i poruke. Ako imate i datoteku s lozinkom, prvo izaberite nju.
+fresh_body	Vaš stari račun ostaje na ovom uređaju. Njegova lozinka ili privatni ključ ga ponovo otvara.
 copy_or_new	Možete ponovo otvoriti stari račun ili početi s novim.
 old_delete	Izbriši stari račun
 old_delete_body	Vaš stari račun će biti izbrisan s ovog uređaja i iz vaše Google sigurnosne kopije. Niko to ne može poništiti, čak ni mi. Datoteka računa koju ste sačuvali i dalje ga otvara.
@@ -454,8 +452,6 @@ contacts_done	Dodani kontakti: {n}. Već ovdje: {m}.
 contacts_new_person	Vaši kontakti poznaju samo vaš stari račun. Pišite im i recite ko ste: oni vide novu osobu koju mogu dodati.
 contacts_first	Da ponesete kontakte, prvo se vratite, otvorite stari račun i izaberite „{export}“ u Postavkama. Za to je potrebna njegova lozinka ili kod za oporavak.
 msg_not_contacts_file	Ta datoteka ne sadrži GhalBol kontakte.
-msg_code_wrong	Kod još nije tačan. Uporedite red {line} s onim što ste zapisali.
-msg_code_other	Ovaj kod pripada drugom računu.
 old_ask	Vrati stare poruke
 old_ask_body	Jeste li izgubili poruke ovog razgovora, na primjer zato što ste ponovo instalirali aplikaciju? Druga osoba vam ih može poslati ako pristane. Fotografije i glasovne poruke se ne vraćaju. Poruke koje ste izbrisali samo za sebe vraćaju se tek nakon ponovne instalacije aplikacije.
 old_ask_text	Moje stare poruke su nestale. Možeš li mi ponovo poslati naš razgovor?

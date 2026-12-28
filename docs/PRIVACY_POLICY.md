@@ -25,7 +25,7 @@ This Privacy Policy explains how the GhalBol mobile and desktop applications (â€
 | Messages | End-to-end encrypted on your device; the delivery server holds only **ciphertext it cannot read**, until the recipient acknowledges it |
 | Identity | **Local** cryptographic key on your device; public key used for invites and discovery |
 | Coordination server | Tells your app that a call is coming and helps the two devices connect. It stores **no** messages and no call content (see below) |
-| Copies of your account | **Only if you choose one:** in your own Google backup or in a file you keep. Encrypted before it leaves the app; we never receive it |
+| Copies of your account | **Only if you choose one:** in your own Google backup or in a file you keep. Encrypted before it leaves the app, except a file with only your private key, if you save one. We never receive it |
 | Ads / analytics | **No** advertising SDKs; **no** third-party analytics in the core app. The public website ([ghalbol.com](https://ghalbol.com)) may use Firebase Analytics for page metrics only |
 | Sale of data | **We do not sell** your personal information |
 
@@ -67,7 +67,8 @@ So that you can get your account back after losing a device or removing the app,
 A copy holds your identity, your contacts and your settings. It also holds your **messages**, unless you switch that off. A photo, voice recording or other file is only named in it; the file itself is left out. Your app password locks the identity in the copy. Your private key, together with its algorithm, encrypts the rest, so nobody without your password or your private key can read it.
 
 - **Copy in your Google backup** (Android 9 or later). The app hands the encrypted copy to Android, which stores it with the other backups in **your own Google account**. Android encrypts it once more with your screen lock; without a screen lock the app hands over nothing, except when Android copies your apps straight to a new phone. Google can see that you use GhalBol, and the time and size of the copy, but not what is in it. Google handles the backup under [its own privacy policy](https://policies.google.com/privacy). If you turn the copy off or delete your identity in the app, the app asks Android to delete it with the next backup. After you uninstall the app, the copy stays in your Google account, so that you can get it back. Google says that it erases the backup of a phone that was not used for 57 days, or when you turn off backup on the phone.
-- **A file that you keep.** You choose where to save it. Whoever has the file can see when it was made, but not whose it is or what is in it. It stays wherever you put it until you delete it.
+- **A file with a password.** You choose where to save it. Whoever has the file can see when it was made, but not whose it is or what is in it. It stays wherever you put it until you delete it.
+- **A file without a password**, or a copy of your private key on the clipboard. It holds only your private key and its algorithm, as plain text, and no contacts or messages. The app makes it only when you ask for it, after your password or fingerprint. **Anyone who has this file can open your account.** We never receive it.
 
 **Delete for everyone** does not reach into copies: a message stays in the copy in the Google backup until the next one is made, and in a file for good.
 

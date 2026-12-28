@@ -150,7 +150,6 @@ save_display_name	Bika izina rigaragara
 nav_show_key	Erekana urufunguzo bwite
 nav_change_password	Hindura ijambobanga
 disable_biometric_unlock	Zimya igikumwe
-secret_help	Ijambobanga rya porogaramu rirakenewe kugira ngo urebe ibanga. Bika kopi hamwe n'ijambobanga ryawe.
 nav_language	Ururimi — ururimi rw'iyi porogaramu
 nav_log	Inyandiko za porogaramu — isuzuma ry'iki gihe
 nav_about	Kuboneka n'Ibyerekeye
@@ -406,15 +405,13 @@ copy_who	Uwashobora kuyigeraho
 copy_google_who	Google ibika kopi ariko ntishobora kuyifungura. Google ishobora kubona ko ukoresha GhalBol.
 copy_know	Ni byiza kumenya
 copy_google_know	Telefoni ikora kopi ubwayo, kenshi cyane rimwe mu masaha make.
-copy_file	Dosiye wibikira
-copy_file_body	Uyibika aho ushaka, urugero kuri mudasobwa cyangwa USB.
+copy_file	Dosiye ifite ijambobanga
 copy_file_need	Dosiye n'ijambobanga ryawe rya GhalBol. Ikora no ku yindi telefoni cyangwa mudasobwa.
 copy_file_who	Ufite dosiye n'ijambobanga ryawe byombi gusa.
 copy_file_know	Abantu wongeraho nyuma ntibarimo. Ujye ubika dosiye nshya rimwe na rimwe.
 copy_messages	Shyiramo ubutumwa bwawe
 copy_messages_body	Niba bwose budakwiriyemo, hagumamo ubushya kurusha ubundi. Amafoto n'ubutumwa bw'ijwi ntibiri muri kopi. Ubutumwa bwasibwe kuri bose buguma muri yo kugeza kuri kopi ikurikira.
-copy_advice	Ntubizi neza? Fata byombi. Kimwe kibuze, uba ugifite ikindi.
-copy_password	Ibuka ijambobanga ryawe. Urikeneye kugira ngo ufungure kopi.
+copy_advice	Ntubizi neza? Fata irenze imwe. Imwe ibuze, uba ugifite indi.
 copy_later	Ushobora guhindura ibi igihe cyose mu Igenamiterere.
 copy_keep	Bika kopi yanjye
 copy_none	Komeza nta kopi
@@ -423,7 +420,7 @@ copy_never	Nta kirabikwa
 copy_no_lock	Shyira urufunguzo rwa ecran kuri iyi telefoni. Rutariho, nta kopi ijya kuri Google.
 copy_new_contacts	Abongeweho kuva icyo gihe: {n}. Ntibari muri iyo dosiye.
 copy_save_file	Bika dosiye nshya
-copy_settings_note	Buri kopi ifungurwa n'ijambobanga wari ufite igihe yakorwaga.
+copy_settings_note	Buri kopi ifite ijambobanga ifungurwa n'ijambobanga wari ufite igihe yakorwaga.
 copy_explain	Soma icyo buri imwe ikora
 copy_welcome	Murakaza neza nanone
 copy_found	Twabonye konti yawe mu bubiko bwawe bwa Google. Andika ijambobanga rya GhalBol kugira ngo uyifungure.
@@ -431,14 +428,15 @@ copy_file_found	Iyi ni dosiye ya konti yawe. Andika ijambobanga wari ufite igihe
 copy_open	Fungura konti yanjye
 copy_use_file	Koresha dosiye ya konti yanjye
 copy_new_account	Tangirira kuri konti nshya
-code_title	Kode yo kugarura konti
-code_body	Niwibagirwa ijambobanga, iyi kode ifungura konti yawe ugahitamo ijambobanga rishya. Yandike, cyangwa uyibike uyicapishe.\n\nUmuntu wese ufite iyi kode ashobora gufungura konti yawe. Twe ntayo dufite: nta jambobanga nta na kode, nta muntu ushobora gufasha.
-code_save	Bika kugira ngo ucapishe
-code_use	Koresha kode yanjye yo kugarura konti
-code_opens	Kode yawe yo kugarura konti ifungura konti yawe na buri kopi yayo nta jambobanga.
-code_enter	Andika kode yawe yo kugarura konti uhitemo ijambobanga rishya.
-code_no_copy	Kode yonyine ntigarura abo muvugana n'ubutumwa. Niba ufite dosiye ya konti, banza uhitemo iyo dosiye.
-fresh_body	Konti yawe ya kera iguma kuri iki gikoresho. Ijambobanga ryayo cyangwa kode yayo yongera kuyifungura.
+key_file	Dosiye idafite ijambobanga
+key_file_body	Irimo urufunguzo rwawe bwite n'uburyo bwarwo mu nyandiko isanzwe. Byombi bifungura konti yawe, n'iyo wibagiwe ijambobanga.
+key_file_who	Umuntu wese ufite iyi dosiye ashobora gufungura konti yawe.
+key_file_know	Abo muvugana n'ubutumwa bwawe ntibirimo.
+key_save	Bika muri dosiye
+key_file_found	Iyi dosiye irimo urufunguzo rwawe bwite. Hitamo ijambobanga rishya.
+key_opens	Urufunguzo rwawe bwite hamwe n'uburyo bwarwo bifungura konti yawe na buri kopi yayo nta jambobanga.
+key_no_copy	Urufunguzo rwonyine ntirugarura abo muvugana n'ubutumwa. Niba ufite na dosiye ifite ijambobanga, banza uhitemo iyo dosiye.
+fresh_body	Konti yawe ya kera iguma kuri iki gikoresho. Ijambobanga ryayo cyangwa urufunguzo rwayo bwite byongera kuyifungura.
 copy_or_new	Ushobora kongera gufungura konti yawe ya kera cyangwa ugatangira indi nshya.
 old_delete	Siba konti ya kera
 old_delete_body	Konti yawe ya kera izasibwa kuri iki gikoresho no mu bubiko bwawe bwa Google. Nta muntu ushobora kubisubiza inyuma, natwe ntitwabishobora. Dosiye ya konti wabitse iracyayifungura.
@@ -454,8 +452,6 @@ contacts_done	Abongeweho: {n}. Basanzwe hano: {m}.
 contacts_new_person	Abo muvugana bazi konti yawe ya kera gusa. Bandikire ubabwire uwo uri we: babona umuntu mushya, bashobora kongeramo.
 contacts_first	Kugira ngo ujyane abo muvugana, banza usubire inyuma, fungura konti yawe ya kera maze uhitemo “{export}” mu Igenamiterere. Bisaba ijambobanga ryayo cyangwa kode yo kuyigarura.
 msg_not_contacts_file	Iyo dosiye nta bo muvugana ba GhalBol irimo.
-msg_code_wrong	Kode ntiraba yo. Gereranya umurongo {line} n'ibyo wanditse.
-msg_code_other	Iyi kode ni iy'indi konti.
 old_ask	Garura ubutumwa bwa kera
 old_ask_body	Ese wabuze ubutumwa bw'iki kiganiro, urugero kuko wongeye gushyiramo porogaramu? Undi muntu ashobora kubukoherereza abyemeye. Amafoto n'ubutumwa bw'ijwi ntibigaruka. Ubutumwa wasibye kuri wowe gusa bugaruka ari uko porogaramu yongeye gushyirwamo.
 old_ask_text	Ubutumwa bwanjye bwa kera bwabuze. Ushobora kongera kunyoherereza ikiganiro cyacu?

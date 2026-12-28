@@ -43,7 +43,7 @@ pub struct ImportedContacts {
     pub from_other_account: bool,
 }
 
-/// Add the people of a contacts file. `typed` is its password, or the recovery code of the account
+/// Add the people of a contacts file. `typed` is its password, or the private key of the account
 /// that made it. Who is here already keeps name and chat; a block here or in the file counts.
 pub fn import_contacts(app_namespace: &str, bytes: &[u8], typed: &str) -> Result<ImportedContacts, String> {
     let me = unlocked_identity_clone()?;

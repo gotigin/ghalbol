@@ -70,7 +70,7 @@ impl App {
         };
         self.ui_locked = false;
         self.use_key = false;
-        self.by_code = false;
+        self.key_file = None;
         self.forgot = false;
         self.confirm_delete = false;
         self.clear_unlock_fields(cx);

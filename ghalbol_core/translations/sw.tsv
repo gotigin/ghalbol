@@ -150,7 +150,6 @@ save_display_name	Hifadhi jina la kuonyesha
 nav_show_key	Onyesha ufunguo binafsi
 nav_change_password	Badilisha nenosiri
 disable_biometric_unlock	Zima alama ya kidole
-secret_help	Nenosiri la programu linahitajika ili kuona siri. Weka nakala rudufu pamoja na nenosiri lako.
 nav_language	Lugha — lugha ya kuonyesha ya programu hii
 nav_log	Kumbukumbu za programu — uchunguzi wa kipindi
 nav_about	Upatikanaji na Kuhusu
@@ -406,15 +405,13 @@ copy_who	Nani anaweza kuipata
 copy_google_who	Google huhifadhi nakala lakini haiwezi kuifungua. Google inaweza kuona kwamba unatumia GhalBol.
 copy_know	Vizuri kujua
 copy_google_know	Simu hutengeneza nakala yenyewe, mara moja kila baada ya saa chache kwa wingi.
-copy_file	Faili unayoitunza
-copy_file_body	Unaihifadhi popote upendapo, kwa mfano kwenye kompyuta au USB.
+copy_file	Faili yenye nenosiri
 copy_file_need	Faili na nenosiri lako la GhalBol. Inafanya kazi pia kwenye simu nyingine au kompyuta.
 copy_file_who	Mtu mwenye faili pamoja na nenosiri lako tu.
 copy_file_know	Watu unaoongeza baadaye hawamo. Hifadhi faili mpya mara kwa mara.
 copy_messages	Jumuisha ujumbe wako
 copy_messages_body	Zote zisipotosha, mpya zaidi ndizo huwekwa. Picha na ujumbe wa sauti hazimo kwenye nakala. Ujumbe uliofutwa kwa wote hubaki humo hadi nakala inayofuata.
-copy_advice	Huna uhakika? Chukua zote mbili. Ukipoteza moja, bado una nyingine.
-copy_password	Kumbuka nenosiri lako. Unalihitaji kufungua nakala.
+copy_advice	Huna uhakika? Chukua zaidi ya moja. Ukipoteza moja, bado una nyingine.
 copy_later	Unaweza kubadilisha hii wakati wowote kwenye Mipangilio.
 copy_keep	Weka nakala yangu
 copy_none	Endelea bila nakala
@@ -423,7 +420,7 @@ copy_never	Hakuna kilichohifadhiwa bado
 copy_no_lock	Weka kifunga skrini kwenye simu hii. Bila hicho, hakuna nakala inayoenda Google.
 copy_new_contacts	Anwani zilizoongezwa tangu hapo: {n}. Hazimo kwenye faili hiyo.
 copy_save_file	Hifadhi faili mpya
-copy_settings_note	Kila nakala hufunguka kwa nenosiri ulilokuwa nalo ilipotengenezwa.
+copy_settings_note	Kila nakala yenye nenosiri hufunguka kwa nenosiri ulilokuwa nalo ilipotengenezwa.
 copy_explain	Soma kila moja inafanya nini
 copy_welcome	Karibu tena
 copy_found	Tumepata akaunti yako katika hifadhi yako ya Google. Weka nenosiri lako la GhalBol ili kuifungua.
@@ -431,14 +428,15 @@ copy_file_found	Hii ni faili ya akaunti yako. Weka nenosiri ulilokuwa nalo ulipo
 copy_open	Fungua akaunti yangu
 copy_use_file	Tumia faili ya akaunti yangu
 copy_new_account	Anza na akaunti mpya
-code_title	Msimbo wa kurejesha
-code_body	Ukisahau nenosiri, msimbo huu hufungua akaunti yako nawe unachagua nenosiri jipya. Uandike, au uuhifadhi na uuchapishe.\n\nYeyote aliye na msimbo anaweza kufungua akaunti yako. Sisi hatuna: bila nenosiri na bila msimbo, hakuna anayeweza kusaidia.
-code_save	Hifadhi ili kuchapisha
-code_use	Tumia msimbo wangu wa kurejesha
-code_opens	Msimbo wako wa kurejesha hufungua akaunti yako na kila nakala yake bila nenosiri.
-code_enter	Andika msimbo wako wa kurejesha na uchague nenosiri jipya.
-code_no_copy	Msimbo pekee haurudishi anwani na ujumbe. Ukiwa na faili ya akaunti, chagua faili kwanza.
-fresh_body	Akaunti yako ya zamani inabaki kwenye kifaa hiki. Nenosiri lake au msimbo wake wa kurejesha huifungua tena.
+key_file	Faili isiyo na nenosiri
+key_file_body	Ina ufunguo wako binafsi na algoriti yake kama maandishi ya kawaida. Viwili hivi hufungua akaunti yako, hata ukisahau nenosiri.
+key_file_who	Yeyote aliye na faili hii anaweza kufungua akaunti yako.
+key_file_know	Anwani na ujumbe wako hazimo ndani yake.
+key_save	Hifadhi kwenye faili
+key_file_found	Faili hii ina ufunguo wako binafsi. Chagua nenosiri jipya.
+key_opens	Ufunguo wako binafsi pamoja na algoriti yake hufungua akaunti yako na kila nakala yake bila nenosiri.
+key_no_copy	Ufunguo pekee haurudishi anwani na ujumbe. Ukiwa pia na faili yenye nenosiri, chagua faili hiyo kwanza.
+fresh_body	Akaunti yako ya zamani inabaki kwenye kifaa hiki. Nenosiri lake au ufunguo wake binafsi huifungua tena.
 copy_or_new	Unaweza kufungua tena akaunti yako ya zamani au kuanza na mpya.
 old_delete	Futa akaunti ya zamani
 old_delete_body	Akaunti yako ya zamani itafutwa kwenye kifaa hiki na kwenye hifadhi yako ya Google. Hakuna anayeweza kutengua hili, hata sisi. Faili ya akaunti uliyohifadhi bado inaifungua.
@@ -454,8 +452,6 @@ contacts_done	Anwani zilizoongezwa: {n}. Tayari hapa: {m}.
 contacts_new_person	Watu unaowasiliana nao wanajua akaunti yako ya zamani tu. Waandikie na useme wewe ni nani: wanaona mtu mpya, ambaye wanaweza kumwongeza.
 contacts_first	Ili uchukue anwani zako, kwanza rudi nyuma, fungua akaunti yako ya zamani na uchague “{export}” kwenye Mipangilio. Hii inahitaji nenosiri lake au msimbo wake wa kurejesha.
 msg_not_contacts_file	Faili hiyo haina anwani za GhalBol.
-msg_code_wrong	Msimbo bado si sahihi. Linganisha mstari {line} na ulichoandika.
-msg_code_other	Msimbo huu ni wa akaunti nyingine.
 old_ask	Rudisha ujumbe wa zamani
 old_ask_body	Je, umepoteza ujumbe wa gumzo hili, kwa mfano kwa sababu umesakinisha programu tena? Mtu mwingine anaweza kukutumia akikubali. Picha na ujumbe wa sauti haurudi. Ujumbe uliofuta kwako tu unarudi tu baada ya programu kusakinishwa tena.
 old_ask_text	Ujumbe wangu wa zamani umepotea. Unaweza kunitumia gumzo letu tena?

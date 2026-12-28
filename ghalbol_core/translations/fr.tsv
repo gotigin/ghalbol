@@ -150,7 +150,6 @@ save_display_name	Enregistrer le nom affiché
 nav_show_key	Afficher la clé privée
 nav_change_password	Changer le mot de passe
 disable_biometric_unlock	Désactiver l’empreinte
-secret_help	Le mot de passe de l’app est nécessaire pour voir le secret. Gardez vos sauvegardes avec votre mot de passe.
 nav_language	Langue — langue d’affichage de l’app
 nav_log	Journal de l’app — diagnostic de la session
 nav_about	Disponibilité et À propos
@@ -406,15 +405,13 @@ copy_who	Qui pourrait y accéder
 copy_google_who	Google conserve la copie mais ne peut pas l’ouvrir. Google peut voir que vous utilisez GhalBol.
 copy_know	Bon à savoir
 copy_google_know	Le téléphone fait la copie tout seul, au plus toutes les quelques heures.
-copy_file	Un fichier que vous gardez
-copy_file_body	Vous l’enregistrez où vous voulez, par exemple sur un ordinateur ou une clé USB.
+copy_file	Un fichier avec mot de passe
 copy_file_need	Le fichier et votre mot de passe GhalBol. Cela marche aussi sur un autre téléphone ou un ordinateur.
 copy_file_who	Seulement quelqu’un qui a à la fois le fichier et votre mot de passe.
 copy_file_know	Les personnes ajoutées plus tard n’y sont pas. Enregistrez un nouveau fichier de temps en temps.
 copy_messages	Inclure vos messages
 copy_messages_body	Si tout ne tient pas, les plus récents sont gardés. Les photos et les messages vocaux ne sont pas dans la copie. Un message supprimé pour tous y reste jusqu’à la copie suivante.
-copy_advice	Vous hésitez ? Prenez les deux. Si vous en perdez une, il vous reste l’autre.
-copy_password	Retenez votre mot de passe. Il vous le faut pour ouvrir une copie.
+copy_advice	Vous hésitez ? Prenez-en plus d’une. Si vous en perdez une, il vous en reste une autre.
 copy_later	Vous pouvez changer cela à tout moment dans les Réglages.
 copy_keep	Garder ma copie
 copy_none	Continuer sans copie
@@ -423,7 +420,7 @@ copy_never	Rien d’enregistré pour l’instant
 copy_no_lock	Activez un verrouillage d’écran sur ce téléphone. Sans lui, aucune copie ne part chez Google.
 copy_new_contacts	Contacts ajoutés depuis : {n}. Ils ne sont pas dans ce fichier.
 copy_save_file	Enregistrer un nouveau fichier
-copy_settings_note	Chaque copie s’ouvre avec le mot de passe que vous aviez quand elle a été faite.
+copy_settings_note	Chaque copie avec mot de passe s’ouvre avec le mot de passe que vous aviez quand elle a été faite.
 copy_explain	Lire ce que fait chacune
 copy_welcome	Bon retour
 copy_found	Nous avons trouvé votre compte dans votre sauvegarde Google. Saisissez votre mot de passe GhalBol pour l’ouvrir.
@@ -431,14 +428,15 @@ copy_file_found	Voici votre fichier de compte. Saisissez le mot de passe que vou
 copy_open	Ouvrir mon compte
 copy_use_file	Utiliser mon fichier de compte
 copy_new_account	Commencer avec un nouveau compte
-code_title	Code de récupération
-code_body	Si vous oubliez votre mot de passe, ce code ouvre votre compte et vous choisissez un nouveau mot de passe. Notez-le, ou enregistrez-le et imprimez-le.\n\nToute personne qui a le code peut ouvrir votre compte. Nous ne l’avons pas : sans le mot de passe et sans le code, personne ne peut aider.
-code_save	Enregistrer pour imprimer
-code_use	Utiliser mon code de récupération
-code_opens	Votre code de récupération ouvre votre compte et chacune de ses copies sans le mot de passe.
-code_enter	Saisissez votre code de récupération et choisissez un nouveau mot de passe.
-code_no_copy	Le code seul ne ramène pas les contacts et les messages. Si vous avez un fichier de compte, choisissez d’abord le fichier.
-fresh_body	Votre ancien compte reste sur cet appareil. Son mot de passe ou son code de récupération l’ouvre à nouveau.
+key_file	Un fichier sans mot de passe
+key_file_body	Il contient votre clé privée et son algorithme en texte lisible. Les deux ensemble ouvrent votre compte, même si vous oubliez votre mot de passe.
+key_file_who	Toute personne qui a ce fichier peut ouvrir votre compte.
+key_file_know	Vos contacts et vos messages n’y sont pas.
+key_save	Enregistrer dans un fichier
+key_file_found	Ce fichier contient votre clé privée. Choisissez un nouveau mot de passe.
+key_opens	Votre clé privée avec son algorithme ouvre votre compte et chacune de ses copies sans le mot de passe.
+key_no_copy	La clé seule ne ramène pas les contacts et les messages. Si vous avez aussi un fichier avec mot de passe, choisissez d’abord ce fichier.
+fresh_body	Votre ancien compte reste sur cet appareil. Son mot de passe ou sa clé privée l’ouvre à nouveau.
 copy_or_new	Vous pouvez rouvrir votre ancien compte ou commencer avec un nouveau.
 old_delete	Supprimer l’ancien compte
 old_delete_body	Votre ancien compte sera supprimé de cet appareil et de votre sauvegarde Google. Personne ne peut l’annuler, pas même nous. Un fichier de compte que vous avez enregistré l’ouvre toujours.
@@ -454,8 +452,6 @@ contacts_done	Contacts ajoutés : {n}. Déjà présents : {m}.
 contacts_new_person	Vos contacts ne connaissent que votre ancien compte. Écrivez-leur et dites qui vous êtes : ils voient une nouvelle personne, qu’ils peuvent ajouter.
 contacts_first	Pour emporter vos contacts, revenez d’abord en arrière, ouvrez votre ancien compte et choisissez « {export} » dans les Réglages. Il faut son mot de passe ou son code de récupération.
 msg_not_contacts_file	Ce fichier ne contient aucun contact GhalBol.
-msg_code_wrong	Le code n’est pas encore correct. Comparez la ligne {line} avec ce que vous avez noté.
-msg_code_other	Ce code appartient à un autre compte.
 old_ask	Récupérer les anciens messages
 old_ask_body	Avez-vous perdu les messages de cette discussion, par exemple en réinstallant l'application ? L'autre personne peut vous les envoyer si elle est d'accord. Les photos et les messages vocaux ne reviennent pas. Les messages que vous aviez supprimés seulement pour vous ne reviennent qu'après une réinstallation de l'application.
 old_ask_text	Mes anciens messages ont disparu. Peux-tu me renvoyer notre discussion ?

@@ -138,7 +138,6 @@ save_display_name	I-save ang pangalang ipinapakita
 nav_show_key	Ipakita ang pribadong key
 nav_change_password	Palitan ang password
 disable_biometric_unlock	I-off ang fingerprint
-secret_help	Kailangan ang password ng app para makita ang lihim na ito. Itabi ang mga backup kasama ng iyong password.
 nav_language	Wika — wikang ipinapakita ng app na ito
 nav_log	Log ng app — diagnostics ng session
 nav_about	Availability at Tungkol
@@ -384,15 +383,13 @@ copy_who	Sino ang maaaring makakuha nito
 copy_google_who	Itinatago ng Google ang kopya pero hindi ito mabubuksan. Nakikita ng Google na gumagamit ka ng GhalBol.
 copy_know	Mabuting malaman
 copy_google_know	Kusang ginagawa ng telepono ang kopya, pinakamadalas na tuwing ilang oras.
-copy_file	Isang file na ikaw ang nagtatago
-copy_file_body	I-save mo ito kung saan mo gusto, halimbawa sa computer o USB stick.
+copy_file	File na may password
 copy_file_need	Ang file at ang iyong GhalBol password. Gumagana rin ito sa ibang telepono o sa computer.
 copy_file_who	Tanging ang may hawak ng file at ng iyong password.
 copy_file_know	Wala rito ang mga taong idaragdag mo sa ibang pagkakataon. Mag-save ng bagong file paminsan-minsan.
 copy_messages	Isama ang iyong mga mensahe
 copy_messages_body	Kung hindi magkasya ang lahat, ang mga pinakabago ang itatago. Wala sa kopya ang mga larawan at voice message. Ang mensaheng binura para sa lahat ay nananatili rito hanggang sa susunod na kopya.
-copy_advice	Hindi sigurado? Kunin ang dalawa. Kung mawala ang isa, nasa iyo pa ang isa.
-copy_password	Tandaan ang iyong password. Kailangan mo ito para mabuksan ang kopya.
+copy_advice	Hindi sigurado? Kumuha ng higit sa isa. Kung mawala ang isa, may iba ka pa.
 copy_later	Puwede mo itong baguhin anumang oras sa Mga setting.
 copy_keep	Itago ang kopya ko
 copy_none	Magpatuloy nang walang kopya
@@ -401,7 +398,7 @@ copy_never	Wala pang na-save
 copy_no_lock	Maglagay ng screen lock sa teleponong ito. Kung wala ito, walang kopyang mapupunta sa Google.
 copy_new_contacts	Mga contact na idinagdag mula noon: {n}. Wala sila sa file na iyon.
 copy_save_file	Mag-save ng bagong file
-copy_settings_note	Bawat kopya ay nabubuksan sa password na gamit mo noong ginawa ito.
+copy_settings_note	Bawat kopyang may password ay nabubuksan sa password na gamit mo noong ginawa ito.
 copy_explain	Basahin ang nagagawa ng bawat isa
 copy_welcome	Maligayang pagbabalik
 copy_found	Nakita namin ang iyong account sa iyong Google backup. Ilagay ang iyong GhalBol password para buksan ito.
@@ -409,14 +406,15 @@ copy_file_found	Ito ang file ng iyong account. Ilagay ang password na gamit mo n
 copy_open	Buksan ang account ko
 copy_use_file	Gamitin ang file ng account ko
 copy_new_account	Magsimula sa bagong account
-code_title	Recovery code
-code_body	Kung makalimutan mo ang password mo, bubuksan ng code na ito ang account mo at pipili ka ng bagong password. Isulat ito, o i-save at i-print.\n\nMabubuksan ng sinumang may hawak ng code ang account mo. Wala ito sa amin: kung walang password at walang code, walang makakatulong.
-code_save	I-save para i-print
-code_use	Gamitin ang recovery code ko
-code_opens	Binubuksan ng recovery code mo ang account mo at bawat kopya nito nang walang password.
-code_enter	I-type ang recovery code mo at pumili ng bagong password.
-code_no_copy	Hindi naibabalik ng code lang ang mga contact at mensahe. Kung may file ka ng account, piliin muna ang file.
-fresh_body	Mananatili ang luma mong account sa device na ito. Mabubuksan ito ulit ng password o recovery code nito.
+key_file	File na walang password
+key_file_body	Laman nito ang pribadong key mo at ang algoritmo nito bilang karaniwang teksto. Binubuksan ng dalawang ito ang account mo, kahit makalimutan mo ang password.
+key_file_who	Sinumang may hawak ng file na ito ay makakapagbukas ng account mo.
+key_file_know	Wala rito ang mga contact at mensahe mo.
+key_save	I-save sa file
+key_file_found	Laman ng file na ito ang pribadong key mo. Pumili ng bagong password.
+key_opens	Binubuksan ng pribadong key mo, kasama ang algoritmo nito, ang account mo at bawat kopya nito nang walang password.
+key_no_copy	Hindi naibabalik ng key lang ang mga contact at mensahe. Kung may file ka ring may password, piliin muna ang file na iyon.
+fresh_body	Mananatili ang luma mong account sa device na ito. Mabubuksan ito ulit ng password o pribadong key nito.
 copy_or_new	Puwede mong buksan ulit ang luma mong account o magsimula sa bago.
 old_delete	Burahin ang lumang account
 old_delete_body	Buburahin ang luma mong account sa device na ito at sa iyong Google backup. Walang makakapagbalik nito, kahit kami. Mabubuksan pa rin ito ng file ng account na na-save mo.
@@ -432,8 +430,6 @@ contacts_done	Mga contact na idinagdag: {n}. Nandito na: {m}.
 contacts_new_person	Ang luma mong account lang ang kilala ng mga contact mo. Sulatan sila at sabihin kung sino ka: bagong tao ang makikita nila, na puwede nilang idagdag.
 contacts_first	Para madala ang mga contact mo, bumalik muna, buksan ang luma mong account at piliin ang “{export}” sa Mga setting. Kailangan dito ang password o recovery code nito.
 msg_not_contacts_file	Walang mga contact ng GhalBol ang file na iyon.
-msg_code_wrong	Hindi pa tama ang code. Ikumpara ang linya {line} sa isinulat mo.
-msg_code_other	Sa ibang account ang code na ito.
 old_ask	Ibalik ang mga lumang mensahe
 old_ask_body	Nawala ba ang mga mensahe sa chat na ito, halimbawa dahil in-install mong muli ang app? Maipapadala ito sa iyo ng kabilang tao kung papayag siya. Hindi bumabalik ang mga larawan at voice message. Bumabalik lang ang mga mensaheng binura mo para sa sarili mo pagkatapos i-install muli ang app.
 old_ask_text	Nawala ang mga luma kong mensahe. Maipapadala mo ba ulit sa akin ang chat natin?
