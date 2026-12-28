@@ -407,6 +407,11 @@ copy_open	打开我的账号
 copy_use_file	使用我的账号文件
 copy_new_account	使用新账号开始
 fresh_body	你的旧账号会保留在这台设备上。用它的密码可以再次打开。
+copy_or_new	你可以再次打开旧账号，也可以从新账号开始。
+old_delete	删除旧账号
+old_delete_body	你的旧账号将从这台设备和你的 Google 备份中删除。没有人能恢复，我们也不能。你保存过的账号文件仍然可以打开它。
+copy_delete_waits	你的手机会在下次备份时删除 Google 上的旧副本，通常在几小时内。在那之前请保留这个应用，否则旧账号可能会再次出现。
+copy_delete_done	Google 上的旧副本已删除。
 old_ask	找回旧消息
 old_ask_body	这个聊天的消息丢失了吗，例如因为您重新安装了应用？对方同意的话，可以把它们发给您。照片和语音消息不会回来。您只为自己删除的消息，只有在重新安装应用之后才会回来。
 old_ask_text	我的旧消息不见了。可以把我们的聊天再发给我一次吗？

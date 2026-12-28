@@ -408,6 +408,11 @@ copy_open	Open my account
 copy_use_file	Use my account file
 copy_new_account	Start with a new account
 fresh_body	Your old account stays on this device. Its password opens it again.
+copy_or_new	You can open your old account again or start with a new one.
+old_delete	Delete the old account
+old_delete_body	Your old account will be deleted from this device and from your Google backup. Nobody can undo this, not even us. An account file that you saved still opens it.
+copy_delete_waits	Your phone deletes the old copy at Google with its next backup, usually within a few hours. Keep the app until then, or the old account can come back.
+copy_delete_done	The old copy is deleted at Google.
 old_ask	Get old messages back
 old_ask_body	Did you lose the messages of this chat, for example because you installed the app again? The other person can send them to you, if they agree. Photos and voice messages do not come back. Messages that you deleted only for yourself come back only after the app was installed again.
 old_ask_text	My old messages are gone. Can you send me our chat again?

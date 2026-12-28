@@ -385,6 +385,11 @@ copy_open	Atvērt manu kontu
 copy_use_file	Izmantot mana konta failu
 copy_new_account	Sākt ar jaunu kontu
 fresh_body	Jūsu vecais konts paliek šajā ierīcē. Tā parole to atkal atver.
+copy_or_new	Varat atkal atvērt savu veco kontu vai sākt ar jaunu.
+old_delete	Dzēst veco kontu
+old_delete_body	Jūsu vecais konts tiks dzēsts no šīs ierīces un no jūsu Google dublējuma. Neviens to nevar atsaukt, pat mēs ne. Jūsu saglabāts konta fails to joprojām atver.
+copy_delete_waits	Tālrunis izdzēš veco kopiju Google ar nākamo dublējumu, parasti dažu stundu laikā. Līdz tam nenoņemiet lietotni, citādi vecais konts var atgriezties.
+copy_delete_done	Vecā kopija Google ir izdzēsta.
 old_ask	Atgūt vecās ziņas
 old_ask_body	Vai šīs tērzēšanas ziņas ir pazudušas, piemēram, tāpēc, ka lietotni instalējāt no jauna? Otrs cilvēks var tās jums nosūtīt, ja piekritīs. Fotoattēli un balss ziņas neatgriežas. Ziņas, kuras izdzēsāt tikai sev, atgriežas tikai pēc lietotnes atkārtotas instalēšanas.
 old_ask_text	Manas vecās ziņas ir pazudušas. Vai vari man vēlreiz nosūtīt mūsu saraksti?

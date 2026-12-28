@@ -385,6 +385,11 @@ copy_open	Atidaryti mano paskyrą
 copy_use_file	Naudoti mano paskyros failą
 copy_new_account	Pradėti su nauja paskyra
 fresh_body	Jūsų senoji paskyra lieka šiame įrenginyje. Jos slaptažodis vėl ją atidaro.
+copy_or_new	Galite vėl atidaryti senąją paskyrą arba pradėti su nauja.
+old_delete	Ištrinti senąją paskyrą
+old_delete_body	Jūsų senoji paskyra bus ištrinta iš šio įrenginio ir iš jūsų Google atsarginės kopijos. Niekas negali to atšaukti, net ir mes. Jūsų išsaugotas paskyros failas ją vis tiek atidarys.
+copy_delete_waits	Telefonas ištrina senąją kopiją iš Google darydamas kitą atsarginę kopiją, paprastai per kelias valandas. Iki tol nepašalinkite programos, kitaip senoji paskyra gali sugrįžti.
+copy_delete_done	Senoji kopija iš Google ištrinta.
 old_ask	Susigrąžinti senas žinutes
 old_ask_body	Praradote šio pokalbio žinutes, pavyzdžiui, nes iš naujo įdiegėte programėlę? Kitas asmuo gali jas jums atsiųsti, jei sutiks. Nuotraukos ir balso žinutės negrįžta. Žinutės, kurias ištrynėte tik sau, grįžta tik iš naujo įdiegus programėlę.
 old_ask_text	Mano senos žinutės dingo. Ar gali man vėl atsiųsti mūsų pokalbį?

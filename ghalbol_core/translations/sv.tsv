@@ -407,6 +407,11 @@ copy_open	Öppna mitt konto
 copy_use_file	Använd min kontofil
 copy_new_account	Börja med ett nytt konto
 fresh_body	Ditt gamla konto finns kvar på den här enheten. Dess lösenord öppnar det igen.
+copy_or_new	Du kan öppna ditt gamla konto igen eller börja med ett nytt.
+old_delete	Radera det gamla kontot
+old_delete_body	Ditt gamla konto raderas från den här enheten och från din Google-säkerhetskopia. Ingen kan ångra det, inte ens vi. En kontofil som du har sparat öppnar det fortfarande.
+copy_delete_waits	Telefonen raderar den gamla kopian hos Google vid nästa säkerhetskopiering, oftast inom några timmar. Behåll appen tills dess, annars kan det gamla kontot komma tillbaka.
+copy_delete_done	Den gamla kopian hos Google har raderats.
 old_ask	Få tillbaka gamla meddelanden
 old_ask_body	Har du förlorat meddelandena i den här chatten, till exempel för att du installerade appen igen? Den andra personen kan skicka dem till dig om hen går med på det. Foton och röstmeddelanden kommer inte tillbaka. Meddelanden som du bara har raderat för dig själv kommer bara tillbaka efter att appen har installerats igen.
 old_ask_text	Mina gamla meddelanden är borta. Kan du skicka vår chatt till mig igen?

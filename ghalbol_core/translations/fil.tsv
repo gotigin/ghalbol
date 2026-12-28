@@ -385,6 +385,11 @@ copy_open	Buksan ang account ko
 copy_use_file	Gamitin ang file ng account ko
 copy_new_account	Magsimula sa bagong account
 fresh_body	Mananatili ang luma mong account sa device na ito. Mabubuksan ito ulit ng password nito.
+copy_or_new	Puwede mong buksan ulit ang luma mong account o magsimula sa bago.
+old_delete	Burahin ang lumang account
+old_delete_body	Buburahin ang luma mong account sa device na ito at sa iyong Google backup. Walang makakapagbalik nito, kahit kami. Mabubuksan pa rin ito ng file ng account na na-save mo.
+copy_delete_waits	Binubura ng telepono mo ang lumang kopya sa Google kasabay ng susunod na backup, karaniwang sa loob ng ilang oras. Huwag munang alisin ang app, dahil puwedeng bumalik ang lumang account.
+copy_delete_done	Nabura na ang lumang kopya sa Google.
 old_ask	Ibalik ang mga lumang mensahe
 old_ask_body	Nawala ba ang mga mensahe sa chat na ito, halimbawa dahil in-install mong muli ang app? Maipapadala ito sa iyo ng kabilang tao kung papayag siya. Hindi bumabalik ang mga larawan at voice message. Bumabalik lang ang mga mensaheng binura mo para sa sarili mo pagkatapos i-install muli ang app.
 old_ask_text	Nawala ang mga luma kong mensahe. Maipapadala mo ba ulit sa akin ang chat natin?

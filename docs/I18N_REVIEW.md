@@ -256,3 +256,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   `forgot_reinstall` are gone. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - 2026-12-28: `update_there` (Android: Google Play has a newer version, whose number it does not say) added to
   every pack: the words of `update_ready` without the number, so what holds for that text holds for this one.
+- 2026-12-28: `copy_or_new`, `old_delete`, `old_delete_body`, `copy_delete_waits` and `copy_delete_done` (starting fresh after
+  a reinstall, and deleting the old account with its copy at Google) added to every pack by Claude. Not read by native
+  speakers. Check `old_delete_body` first: it is the only question before the deletion. Then `copy_delete_waits`: it asks
+  to KEEP the app until the phone's next backup. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
