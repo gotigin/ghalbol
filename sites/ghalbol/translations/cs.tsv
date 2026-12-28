@@ -51,6 +51,7 @@ linux_lead	Produkční balíček x86_64. Rozbalte archiv a spusťte ./install.sh
 linux_download	Stáhnout balíček Linux
 invite_kicker	Pozvánka
 invite_h1	Připojte se na GhalBol
+invite_plain	Nainstalovat a neukazovat tuto pozvánku službě Google Play
 invite_come_back	Vraťte se na tuto stránku a otevřete pozvánku.
 invite_again	Vraťte se do chatu a klepněte na pozvánku znovu, nebo zkopírujte odkaz a vložte ho v GhalBol do části “Připojit se”.
 invite_not_here	GhalBol na tomto zařízení zatím nefunguje. Otevřete tuto pozvánku na telefonu s Androidem nebo počítači s Linuxem.

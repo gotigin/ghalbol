@@ -51,6 +51,7 @@ linux_lead	x86_64 framleiðslupakki. Afþjappaðu safninu og keyrðu ./install.s
 linux_download	Sækja Linux pakkann
 invite_kicker	Boð
 invite_h1	Taktu þátt í GhalBol
+invite_plain	Setja upp án þess að sýna Google Play þetta boð
 invite_come_back	Komdu aftur á þessa síðu og opnaðu boðið.
 invite_again	Farðu aftur í spjallið og ýttu aftur á boðið, eða afritaðu tengilinn og límdu hann í GhalBol undir “Tengjast”.
 invite_not_here	GhalBol virkar ekki enn á þessu tæki. Opnaðu þetta boð í Android-síma eða Linux-tölvu.

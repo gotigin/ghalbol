@@ -51,6 +51,7 @@ linux_lead	x86_64 өндүрүш топтому. Архивди ачып, ./inst
 linux_download	Linux топтомун жүктөө
 invite_kicker	Чакыруу
 invite_h1	GhalBolго кошулуу
+invite_plain	Бул чакырууну Google Play'ге көрсөтпөй орнотуу
 invite_come_back	Бул бетке кайтып келип, чакырууну ачыңыз.
 invite_again	Чатка кайтып, чакырууну кайра басыңыз же шилтемени көчүрүп, GhalBol ичиндеги “Кошулуу” бөлүмүнө чаптаңыз.
 invite_not_here	GhalBol бул түзмөктө азырынча иштебейт. Бул чакырууну Android телефондо же Linux компьютерде ачыңыз.

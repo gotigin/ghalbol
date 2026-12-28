@@ -51,6 +51,7 @@ linux_lead	Paketë prodhimi x86_64. Çpaketoni arkivin dhe nisni ./install.sh (p
 linux_download	Shkarkoni paketën Linux
 invite_kicker	Ftesë
 invite_h1	Bashkohuni në GhalBol
+invite_plain	Instalo pa ia treguar këtë ftesë Google Play-t
 invite_come_back	Kthehuni te kjo faqe dhe hapni ftesën.
 invite_again	Kthehuni te biseda dhe prekni sërish ftesën, ose kopjoni lidhjen dhe ngjiteni në GhalBol te “Bashkohu”.
 invite_not_here	GhalBol ende nuk punon në këtë pajisje. Hapeni këtë ftesë në një telefon Android ose kompjuter Linux.

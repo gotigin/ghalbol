@@ -51,6 +51,7 @@ linux_lead	Pacchetto di produzione x86_64. Estrai l'archivio, poi esegui ./insta
 linux_download	Scarica il pacchetto Linux
 invite_kicker	Invito
 invite_h1	Entra su GhalBol
+invite_plain	Installa senza mostrare questo invito a Google Play
 invite_come_back	Torna su questa pagina e apri l'invito.
 invite_again	Torna alla chat e tocca di nuovo l'invito, oppure copia il link e incollalo in GhalBol sotto “Unisciti”.
 invite_not_here	GhalBol non funziona ancora su questo dispositivo. Apri questo invito su un telefono Android o un computer Linux.

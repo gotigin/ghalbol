@@ -51,6 +51,7 @@ linux_lead	x86_64 প্রোডাকশন বান্ডিল। আর্
 linux_download	Linux বান্ডিল ডাউনলোড
 invite_kicker	আমন্ত্রণ
 invite_h1	GhalBol-এ যোগ দিন
+invite_plain	এই আমন্ত্রণ Google Play-কে না দেখিয়ে ইনস্টল করুন
 invite_come_back	এই পাতায় ফিরে এসে আমন্ত্রণটি খুলুন।
 invite_again	চ্যাটে ফিরে গিয়ে আমন্ত্রণে আবার ট্যাপ করুন, অথবা লিঙ্কটি কপি করে GhalBol-এর “যোগ দিন”-এ পেস্ট করুন।
 invite_not_here	GhalBol এখনও এই ডিভাইসে চলে না। এই আমন্ত্রণটি একটি Android ফোন বা Linux কম্পিউটারে খুলুন।

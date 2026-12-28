@@ -51,6 +51,7 @@ linux_lead	حزمة إنتاج x86_64. فك الأرشيف، ثم شغّل ./ins
 linux_download	نزّل حزمة Linux
 invite_kicker	دعوة
 invite_h1	انضم على GhalBol
+invite_plain	التثبيت دون إظهار هذه الدعوة لـ Google Play
 invite_come_back	عد إلى هذه الصفحة وافتح الدعوة.
 invite_again	عد إلى المحادثة والمس الدعوة مرة أخرى، أو انسخ الرابط والصقه في GhalBol ضمن “انضمام”.
 invite_not_here	لا يعمل GhalBol على هذا الجهاز بعد. افتح هذه الدعوة على هاتف Android أو حاسوب Linux.
