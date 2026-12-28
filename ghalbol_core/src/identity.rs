@@ -4,6 +4,9 @@
 //! All other algorithms require a prefix. **Not** libp2p PeerId.
 //! See `docs/MULTI_ALGO.md`.
 
+use std::collections::HashSet;
+use std::sync::Mutex;
+
 use serde::{Deserialize, Serialize};
 
 /// Closed enum of supported identity algorithms (wire ids are kebab-case).
@@ -89,7 +92,7 @@ impl IdentityAlgorithm {
 }
 
 /// Parsed identity: algorithm + validated public key bytes.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Identity {
     pub algorithm: IdentityAlgorithm,
     pub public_key: Vec<u8>,
@@ -147,7 +150,28 @@ impl Identity {
     }
 }
 
+/// Public keys that were found valid, for each algorithm. Checking one is slow, and the same contacts
+/// are parsed over and over.
+static VALID: [Mutex<Option<HashSet<Vec<u8>>>>; 3] = [const { Mutex::new(None) }; 3];
+/// Then it starts anew: strangers' keys come through here too.
+const MAX_VALID: usize = 32_768;
+
 pub fn validate_public_key(algorithm: IdentityAlgorithm, public_key: &[u8]) -> Result<(), String> {
+    let valid = || VALID[algorithm as usize].lock().unwrap_or_else(|e| e.into_inner());
+    if valid().as_ref().is_some_and(|keys| keys.contains(public_key)) {
+        return Ok(());
+    }
+    check_public_key(algorithm, public_key)?;
+    let mut keys = valid();
+    let keys = keys.get_or_insert_default();
+    if keys.len() >= MAX_VALID {
+        keys.clear();
+    }
+    keys.insert(public_key.to_vec());
+    Ok(())
+}
+
+fn check_public_key(algorithm: IdentityAlgorithm, public_key: &[u8]) -> Result<(), String> {
     match algorithm {
         IdentityAlgorithm::Secp256k1 => {
             secp256k1::PublicKey::from_slice(public_key)

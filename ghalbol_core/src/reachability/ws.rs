@@ -1,4 +1,4 @@
-//! Async WSS over direct TCP or SOCKS5 (Tor).
+//! Async WSS on each way to a server.
 
 use std::io;
 use std::net::SocketAddr;
@@ -31,12 +31,18 @@ pub async fn dial_direct(url: &str) -> Result<TcpStream, String> {
     })
 }
 
-pub async fn dial_via_socks(url: &str, socks: SocketAddr) -> Result<TcpStream, String> {
+pub async fn dial_unnamed(addr: SocketAddr) -> Result<TcpStream, String> {
+    TcpStream::connect(addr).await.map_err(|e| format!("tcp {addr}: {e}"))
+}
+
+pub async fn dial_tor(url: &str, socks: SocketAddr) -> Result<TcpStream, String> {
     let (host, port) = authority(url)?;
-    let target = format!("{host}:{port}");
-    let stream = Socks5Stream::connect(socks, target.as_str())
-        .await
-        .map_err(|e| format!("socks5 {socks} -> {target}: {e}"))?;
+    let target = (host.as_str(), port);
+    let stream = match super::key_for(socks) {
+        Some((user, password)) => Socks5Stream::connect_with_password(socks, target, user, password).await,
+        None => Socks5Stream::connect(socks, target).await,
+    }
+    .map_err(|e| format!("Tor to {host}:{port}: {e}"))?;
     Ok(stream.into_inner())
 }
 
@@ -69,12 +75,21 @@ where
     upgraded.map(|(ws, _)| ws).map_err(|e| format!("ws handshake: {e}"))
 }
 
-pub async fn open_wss_via_socks(
+/// [`upgrade`] for a `wss` address, without the server's name in the open part.
+pub async fn upgrade_unnamed<S>(
     url: &str,
-    socks: SocketAddr,
+    stream: S,
     cfg: Option<WebSocketConfig>,
-) -> Result<WebSocketStream<MaybeTlsStream<TcpStream>>, String> {
-    upgrade(url, dial_via_socks(url, socks).await?, cfg).await
+) -> Result<WebSocketStream<MaybeTlsStream<S>>, String>
+where
+    S: AsyncRead + AsyncWrite + Send + Unpin + 'static,
+    MaybeTlsStream<S>: Unpin,
+{
+    let tls = tokio_tungstenite::Connector::Rustls(Arc::new(super::tls_without_name()));
+    client_async_tls_with_config(url, stream, cfg, Some(tls))
+        .await
+        .map(|(ws, _)| ws)
+        .map_err(|e| format!("ws handshake without a name: {e}"))
 }
 
 /// Counts what arrives. A large message is handed over only when it is complete: until then this

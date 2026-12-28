@@ -11,6 +11,7 @@ pub(crate) use calls::end_unanswered_calls;
 pub use calls::{
     p2p_call_media, p2p_call_signal, p2p_call_status, p2p_call_video, p2p_force_end_active_call,
 };
+pub(crate) use lifecycle::p2p_register_dm_peers;
 pub use lifecycle::{p2p_register_dm_peer, p2p_start, p2p_stop};
 pub use poll::{enqueue_delivery_gossip_event, p2p_poll_event, p2p_transcript_load_merged};
 pub use send::{

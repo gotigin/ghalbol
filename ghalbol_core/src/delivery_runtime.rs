@@ -1,7 +1,7 @@
 //! Delivery-server text path (replaces P2P DM when `GHALBOL_DELIVERY_URL` is set).
 
 use std::collections::{HashMap, HashSet, VecDeque};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
@@ -436,6 +436,10 @@ fn delivery_worker_loop(ws_url: String) {
                             Ok(Ok(Some(frame))) => {
                                 crate::background::keep_awake(MAIL_ARRIVES);
                                 handle_push_frame(&ident, &mut session, &frame).await
+                            }
+                            Ok(Ok(None)) | Err(_) if session.has_a_better_way(&ws_url) => {
+                                native_log::info("delivery", "connecting again on a faster way");
+                                break;
                             }
                             // A request on a dead connection would hang for a long time.
                             Ok(Ok(None)) | Err(_) if pulse.asked.is_some() => {}
@@ -1543,6 +1547,10 @@ pub fn delivery_outbox_upkeep() {
         Ok(c) => c,
         Err(_) => return,
     };
+    let read = Instant::now();
+    let Ok(chats) = crate::dm_transcript_store::read_chats(&ns) else {
+        return;
+    };
     let now = now_ms();
     let mut waiting = false;
     let mut text_count = 0usize;
@@ -1552,14 +1560,7 @@ pub fn delivery_outbox_upkeep() {
         if !is_valid_public_key_hex(pk) {
             continue;
         }
-        let read = Instant::now();
-        let rows = match load_merged(&ns, &[pk.to_string()], None) {
-            Ok(r) => r,
-            Err(_) => {
-                waiting = true;
-                continue;
-            }
-        };
+        let rows = crate::dm_transcript_store::merged_lines(&chats, &ns, &[pk.to_string()], None);
         let mut due_text = Vec::new();
         let mut behind = false;
         for row in rows {
@@ -1847,51 +1848,29 @@ pub fn delivery_broadcast_availability(status: &str, updated_at_ms: i64) -> usiz
     let Ok(contacts) = crate::contacts_v1::list_contacts(&ns) else {
         return 0;
     };
+    // The latest chats come first, also here.
+    let to: Vec<String> = contacts
+        .into_iter()
+        .filter(|c| c.has_public_key() && !c.is_blocked)
+        .map(|c| c.public_key_hex)
+        .collect();
+    let sent = to.len();
+    // A newer status takes the place of one that is still on its way to many people.
+    static NEWEST: AtomicU64 = AtomicU64::new(0);
+    let number = NEWEST.fetch_add(1, Ordering::SeqCst) + 1;
     let status = status.to_string();
-    let mut sent = 0usize;
-    for c in contacts {
-        if !c.has_public_key() || c.is_blocked {
-            continue;
-        }
-        let peer = c.public_key_hex.clone();
-        let message_id = format!(
-            "avail-{}-{}",
-            updated_at_ms,
-            &peer.chars().take(12).collect::<String>()
+    let spawned = std::thread::Builder::new().name("delivery_avail".into()).spawn(move || {
+        let current = || NEWEST.load(Ordering::SeqCst) == number;
+        let failed = crate::delivery_client::blocking_upload_availability(
+            &url, &to, &status, updated_at_ms, 24 * 3600, current,
         );
-        let url = url.clone();
-        let status = status.clone();
-        let peer_u = peer.clone();
-        let _ = std::thread::Builder::new()
-            .name("delivery_avail".into())
-            .spawn(move || {
-                match crate::delivery_client::blocking_upload_availability(
-                    &url,
-                    &peer_u,
-                    &status,
-                    updated_at_ms,
-                    &message_id,
-                    Some(24 * 3600),
-                ) {
-                    Ok(_) => native_log::debug(
-                        "delivery",
-                        format!(
-                            "availability uploaded peer={}…",
-                            peer_u.chars().take(8).collect::<String>()
-                        ),
-                    ),
-                    Err(e) => native_log::warn(
-                        "delivery",
-                        format!(
-                            "availability upload failed peer={}…: {e}",
-                            peer_u.chars().take(8).collect::<String>()
-                        ),
-                    ),
-                }
-            });
-        sent += 1;
-    }
-    sent
+        match failed {
+            Ok(0) => native_log::debug("delivery", format!("availability uploaded for {} people", to.len())),
+            Ok(n) => native_log::warn("delivery", format!("availability not uploaded for {n} people")),
+            Err(e) => native_log::warn("delivery", format!("availability upload failed: {e}")),
+        }
+    });
+    if spawned.is_ok() { sent } else { 0 }
 }
 
 /// Take and clear a pending quota-warning banner for the UI (one-shot).
@@ -1975,6 +1954,41 @@ mod tests {
         }
         crate::dm_event_handler::clear_p2p_handler_context();
         crate::app_paths::clear_test_data_directory();
+    }
+
+    #[tokio::test]
+    async fn a_new_status_takes_the_place_of_the_waiting_one() {
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+        let identity = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (us, friends) = (identity(), [identity(), identity()]);
+        let to: Vec<String> = friends.iter().map(|f| f.identity_wire()).collect();
+        let tell = async |status: &'static str, at, current: bool| {
+            crate::delivery_client::upload_availability_to_all(&url, &us, &to, status, at, 86_400, || current).await
+        };
+        assert_eq!(tell("at home", 1, true).await, Ok(0));
+        assert_eq!(tell("on the way", 2, true).await, Ok(0));
+        assert_eq!(tell("outdated", 3, false).await, Ok(0));
+
+        for (n, friend) in friends.iter().enumerate() {
+            let mut theirs = connect_and_auth(&url, friend, None).await.unwrap();
+            let wait = Duration::from_secs(5);
+            let frame = tokio::time::timeout(wait, theirs.recv_push()).await.unwrap().unwrap().unwrap();
+            let opened = crate::delivery_msg_v1::open_message_from_envelope(friend, &frame["envelope"]);
+            let Ok(DeliveryOpenedMessage::AvailabilityStatus { message_id, sender_wire, status, .. }) = opened else {
+                panic!("friend {n}: {frame}");
+            };
+            assert_eq!(status, "on the way");
+            theirs.inbox_ack(friend, &message_id, &sender_wire).await.unwrap();
+            let more = tokio::time::timeout(Duration::from_millis(300), theirs.recv_push()).await;
+            assert!(more.is_err(), "the older one is gone");
+        }
+        // Taken by them, and told again under the same number.
+        assert_eq!(tell("back", 4, true).await, Ok(0));
+        let mut theirs = connect_and_auth(&url, &friends[0], None).await.unwrap();
+        assert!(theirs.recv_push().await.unwrap().is_some());
     }
 
     #[test]

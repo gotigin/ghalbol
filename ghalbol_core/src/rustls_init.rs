@@ -19,6 +19,13 @@ pub fn ensure_rustls_crypto_provider() {
     });
 }
 
+/// The start of a TLS client's settings, with the usual provider and protocol versions.
+pub(crate) fn client_config() -> rustls::ConfigBuilder<rustls::ClientConfig, rustls::WantsVerifier> {
+    rustls::ClientConfig::builder_with_provider(rustls::crypto::aws_lc_rs::default_provider().into())
+        .with_safe_default_protocol_versions()
+        .expect("aws-lc-rs has TLS 1.2 and 1.3")
+}
+
 #[cfg(test)]
 mod tests {
     use super::ensure_rustls_crypto_provider;

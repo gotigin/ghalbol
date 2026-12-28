@@ -9,7 +9,7 @@ Signed peer **presence**, **endpoint lookup**, and a co-located **WAN call byte 
 
 The Makepad app (`ghalbol_app`) calls **`ghalbol_core::host`** in-process. After unlock, **`host::start_network`** starts native connect (calls) and delivery (text); **`coord_runtime`** talks to coord over HTTPS. **Text** always uses the delivery server when configured; **voice/video calls** use native connect (LAN or coord bridge). See [DESIGN.md](DESIGN.md), [AGENTS.md](../AGENTS.md), and [TRANSPORT.md](TRANSPORT.md).
 
-**Blocked domains:** keep this coord role; make it **reachable** (direct first, then Tor + WebTunnel when classification says so) rather than inventing a different discovery product — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
+**Blocked domains:** keep this coord role; make it **reachable** (direct first, then without the name, then through Tor inside the app) rather than inventing a different discovery product — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
 
 ```text
                     ┌─────────────────────────────────────┐

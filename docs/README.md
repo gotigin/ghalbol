@@ -16,7 +16,7 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [DESIGN.md](DESIGN.md) | **Canonical** layers, truthful ticks, room open/close, transcripts, trust, process |
 | [MAKEPAD_UI.md](MAKEPAD_UI.md) | Makepad 2 shell (`ghalbol_app`); palette, intent→face, hub peers, scrolling, `host` |
 | [TRANSPORT.md](TRANSPORT.md) | Calls (native connect) + delivery text policy; network truth; bridge/CGNAT |
-| [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md) | Keep delivery/coord; Tor + WebTunnel when domains are blocked |
+| [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md) | Other ways to the same servers when they are blocked |
 | [GHALBOL_CONNECT_V1.md](GHALBOL_CONNECT_V1.md) | Call transport wire (mDNS + Noise + mux + coord bridge) |
 | [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) | Call-signaling / native mux wire; text product path is delivery |
 | [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md) | Connect invites: `ghalbol.com`, `ghalbol://` |

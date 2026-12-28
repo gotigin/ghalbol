@@ -169,6 +169,8 @@ impl App {
             .and_then(|(_, bytes)| host::check_contacts_file(&bytes).map(|()| bytes));
         match read {
             Ok(bytes) if !host::contacts_file_needs_password(&bytes) => {
+                // Many people take a moment.
+                self.say_over_contacts_body(cx, &format!("{}…", i18n::tr("contacts_import")));
                 bg_jobs::start_contacts_import(self.namespace.clone(), bytes, String::new());
             }
             Ok(bytes) => {

@@ -3,7 +3,7 @@
 use std::sync::Arc;
 
 use super::bridge_ws::{NOT_THERE, bridge_request_for_call, connect_bridge_session, near_for};
-use super::chat_room_session::begin_chat_room_session;
+use super::chat_room_session::{begin_chat_room_session, end_chat_room_session};
 use super::frames::{
     build_pending_outbound_frame, fetch_attachment_for_peer, send_availability_status_to_peer,
     send_frame_to_peer, start_call_media_for_peer, start_call_video_for_peer,
@@ -43,13 +43,19 @@ async fn process_one(
     let session = Arc::clone(&worker.session);
     let writers = Arc::clone(&worker.registry.writers);
     match cmd {
-        OutboundCmd::RegisterDmPeer { public_key_hex } => {
-            session.register_dm_peer_key(&public_key_hex);
+        OutboundCmd::RegisterDmPeers { public_keys_hex } => {
+            for key in &public_keys_hex {
+                session.register_dm_peer_key(key);
+            }
         }
         OutboundCmd::SetForegroundPeer {
             identity_wire,
+            left,
             generation,
         } => {
+            if let Some((peer, at_ms)) = left {
+                end_chat_room_session(session.as_ref(), &peer, at_ms);
+            }
             if !super::ui_session::foreground_peer_cmd_apply(generation) {
                 return;
             }
@@ -216,33 +222,24 @@ async fn process_one(
             }
             let _ = done.map(|tx| tx.send(Err("peer stream not ready".into())));
         }
-        OutboundCmd::SendAvailabilityStatus {
-            recipient_public_key_hex,
-            status,
-            updated_at_ms,
-        } => {
-            let Ok(peer) = session_peer_from_identity_wire(&recipient_public_key_hex) else {
-                native_log::warn("outbound", "availability_status dropped: invalid recipient");
-                return;
-            };
-            session.register_dm_peer_key(&recipient_public_key_hex);
-            if !writer_open_for_peer(&writers, &peer) {
-                native_log::debug(
-                    "outbound",
-                    format!("availability_status deferred: no writer {peer}"),
-                );
-                return;
-            }
-            if let Err(e) = send_availability_status_to_peer(
-                session.as_ref(),
-                &writers,
-                &peer,
-                status.as_deref(),
-                updated_at_ms,
-            )
-            .await
-            {
-                native_log::debug("outbound", format!("availability_status send failed: {e}"));
+        OutboundCmd::SendAvailabilityStatus { recipients, status, updated_at_ms } => {
+            // Whoever has no session gets it through the mailbox.
+            for peer in recipients.iter().filter_map(|pk| session_peer_from_identity_wire(pk).ok()) {
+                session.register_dm_peer_key(&peer);
+                if !writer_open_for_peer(&writers, &peer) {
+                    continue;
+                }
+                if let Err(e) = send_availability_status_to_peer(
+                    session.as_ref(),
+                    &writers,
+                    &peer,
+                    status.as_deref(),
+                    updated_at_ms,
+                )
+                .await
+                {
+                    native_log::debug("outbound", format!("availability_status send failed: {e}"));
+                }
             }
         }
         OutboundCmd::FetchAttachment {

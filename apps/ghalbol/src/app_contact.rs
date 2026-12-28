@@ -140,7 +140,7 @@ impl App {
             mod.state.contacts_none = #(now.0.clone())
             true
         });
-        for (name, pk) in &now.1 {
+        for (name, pk) in now.1.iter().take(self.lists.contacts.of(now.1.len())) {
             script_eval!(cx, {
                 mod.state.contacts.push({ name: #(name.clone()) pk: #(pk.clone()) })
                 true
@@ -155,11 +155,27 @@ impl App {
         let people = people_of(host::list_roster(&self.namespace).unwrap_or_default(), true);
         let body = if people.is_empty() { i18n::tr("blocked_empty") } else { String::new() };
         self.show_sheet(cx, "blocked", &i18n::tr("blocked"), body, "");
+        self.paint_people(cx);
+    }
+
+    /// The people on the page that is open, as far as they are drawn.
+    pub(crate) fn paint_people(&mut self, cx: &mut Cx) {
+        match self.page.as_str() {
+            "blocked" => self.paint_blocked(cx),
+            crate::app_forward::PAGE => self.paint_who_gets(cx),
+            _ => {}
+        }
+    }
+
+    fn paint_blocked(&mut self, cx: &mut Cx) {
+        let people = people_of(host::list_roster(&self.namespace).unwrap_or_default(), true);
         script_eval!(cx, {
+            mod.state.people = []
             mod.state.people_action = #(i18n::tr("unblock"))
             true
         });
-        for person in people {
+        let drawn = self.lists.people.of(people.len());
+        for person in people.into_iter().take(drawn) {
             let (name, pk) = (person.title, person.public_key_hex);
             script_eval!(cx, {
                 mod.state.people.push({ name: #(name) pk: #(pk) })

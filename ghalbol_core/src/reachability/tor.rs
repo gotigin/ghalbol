@@ -1,0 +1,371 @@
+//! Tor inside the app: Arti, the Tor Project's own library in Rust. No other program is needed.
+//!
+//! Starts only when one of our servers can be reached in no other way ([`super::other_way`]), and
+//! ends some minutes after nobody needs it. While it runs, the app reaches it through a SOCKS door on
+//! this device that asks for a password made up at the start, so that no other app can use it.
+//!
+//! Tor sees where a connection goes, never what it carries: inside is the same TLS to our servers as
+//! always, and in it the messages stay encrypted for the recipient.
+
+use std::collections::BTreeMap;
+use std::net::{IpAddr, SocketAddr};
+use std::path::Path;
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Arc, LazyLock, Mutex};
+use std::time::{Duration, Instant};
+
+use arti_client::config::{BridgeConfigBuilder, TorClientConfigBuilder, pt::TransportConfigBuilder};
+use arti_client::{ErrorKind, HasKind, TorClient, TorClientConfig};
+use rand_core::{OsRng, RngCore};
+use tor_rtcompat::tokio::TokioRustlsRuntime;
+
+use super::entrances::{self, Disguise};
+use super::{mode, socks_door};
+use crate::p2p::native_log;
+
+type Client = Arc<TorClient<TokioRustlsRuntime>>;
+
+/// Without any progress for this long, the present entrance counts as blocked.
+const NO_PROGRESS: Duration = Duration::from_secs(25);
+/// The same while nothing at all has answered.
+const NO_ANSWER: Duration = Duration::from_secs(12);
+/// meek carries Tor's list, some megabytes, in small pieces: minutes, the first time.
+const NO_PROGRESS_MEEK: Duration = Duration::from_secs(2 * 60);
+/// One entrance may be slow, but not endless.
+const LONGEST_START: Duration = Duration::from_secs(6 * 60);
+/// After a failed start, blocked networks are asked again at this distance.
+const REST: Duration = Duration::from_secs(5 * 60);
+/// Kept running this long after the last use.
+const KEPT: Duration = Duration::from_secs(5 * 60);
+/// So many failures of Tor itself in a row: its entrance is blocked by now.
+const LOST: u32 = 6;
+
+#[derive(Default)]
+enum State {
+    #[default]
+    Off,
+    Starting,
+    Ready(SocketAddr, Client, tokio::runtime::Handle),
+    Failed(Instant, String),
+}
+
+static STATE: Mutex<State> = Mutex::new(State::Off);
+/// Where a way was asked for, and when last.
+static ASKED: Mutex<BTreeMap<(String, u16), Instant>> = Mutex::new(BTreeMap::new());
+static FAILURES: AtomicU32 = AtomicU32::new(0);
+/// User name and password of the door.
+static KEY: LazyLock<(String, String)> = LazyLock::new(|| {
+    let word = || format!("{:016x}{:016x}", OsRng.next_u64(), OsRng.next_u64());
+    (word(), word())
+});
+
+fn state() -> std::sync::MutexGuard<'static, State> {
+    STATE.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+fn asked() -> std::sync::MutexGuard<'static, BTreeMap<(String, u16), Instant>> {
+    ASKED.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// What the door of `socks` asks for; `None` for another program's.
+pub fn key_for(socks: SocketAddr) -> Option<(&'static str, &'static str)> {
+    let ours = matches!(&*state(), State::Ready(door, ..) if *door == socks);
+    ours.then(|| (KEY.0.as_str(), KEY.1.as_str()))
+}
+
+/// The door, once Tor is ready. Starts Tor if need be and does not wait for it: that can take a
+/// minute. When it is ready, everything that waits for a connection is told to try again.
+pub(super) fn door(host: &str, port: u16) -> Result<SocketAddr, String> {
+    asked().insert((host.to_string(), port), Instant::now());
+    let mut state = state();
+    match &*state {
+        State::Ready(door, ..) => return Ok(*door),
+        State::Starting => return Err("Tor is starting".into()),
+        State::Failed(at, e) if at.elapsed() < REST => return Err(format!("Tor did not start: {e}")),
+        State::Off | State::Failed(..) => {}
+    }
+    let dir = super::data_dir().ok_or("Tor: no folder yet")?.join("tor");
+    std::thread::Builder::new()
+        .name("ghalbol_tor".into())
+        .spawn({
+            let goal = (host.to_string(), port);
+            move || {
+                let ran = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(&dir, goal)));
+                if ran.is_err() {
+                    *self::state() = State::Failed(Instant::now(), "stopped by a fault".into());
+                }
+            }
+        })
+        .map_err(|e| format!("Tor: {e}"))?;
+    *state = State::Starting;
+    Err("Tor is starting".into())
+}
+
+/// Another network: what failed there may work here.
+pub(super) fn network_changed() {
+    let mut state = state();
+    if matches!(*state, State::Failed(..)) {
+        *state = State::Off;
+    }
+}
+
+/// Where the rest of the world finds `host`. Blocking.
+pub(super) fn look_up(host: &str) -> Vec<IpAddr> {
+    let (client, runtime) = match &*state() {
+        State::Ready(_, client, runtime) => (client.clone(), runtime.clone()),
+        _ => return Vec::new(),
+    };
+    let host = host.to_string();
+    let (tell, answer) = std::sync::mpsc::channel();
+    runtime.spawn(async move {
+        let _ = tell.send(client.resolve(&host).await.unwrap_or_default());
+    });
+    answer.recv_timeout(Duration::from_secs(30)).unwrap_or_default()
+}
+
+fn run(dir: &Path, goal: (String, u16)) {
+    crate::rustls_init::ensure_rustls_crypto_provider();
+    let began = Instant::now();
+    let note = dir.join("entrance");
+    let last_time = std::fs::read_to_string(&note).unwrap_or_default();
+    let mut order = [None, Some(Disguise::WebTunnel), Some(Disguise::Meek)];
+    order.sort_by_key(|entrance| name(*entrance) != last_time);
+    let mut last = String::new();
+    for entrance in order {
+        native_log::info("reachability", format!("starting Tor, {}", name(entrance)));
+        // One for each entrance: with its end everything of the attempt is gone, and Tor's files
+        // are free for the next one, which goes on with what this one has learned.
+        let runtime = match runtime() {
+            Ok(runtime) => runtime,
+            Err(e) => {
+                last = e.to_string();
+                break;
+            }
+        };
+        let got = runtime.block_on(start(dir, entrance, &goal));
+        let worked = got.is_ok();
+        match got {
+            Ok((client, door)) => {
+                let secs = began.elapsed().as_secs();
+                native_log::info("reachability", format!("Tor is ready, {}, after {secs} s", name(entrance)));
+                let _ = std::fs::write(&note, name(entrance));
+                FAILURES.store(0, Ordering::Relaxed);
+                *state() = State::Ready(door, client, runtime.handle().clone());
+                // Whoever waited need not find out once more that the other ways are blocked.
+                for ((host, port), _) in std::mem::take(&mut *asked()) {
+                    if mode::last_failure(&host).0.is_some() {
+                        super::took(&host, port, mode::Way::Tor(door));
+                    }
+                }
+                crate::background::doubt_connections();
+                runtime.block_on(until_unused());
+                if FAILURES.load(Ordering::Relaxed) >= LOST {
+                    let _ = std::fs::remove_file(&note);
+                }
+                *state() = State::Starting;
+            }
+            Err(e) => {
+                last = format!("{}: {e}", name(entrance));
+                native_log::info("reachability", format!("Tor, {last}"));
+            }
+        }
+        runtime.shutdown_timeout(Duration::from_secs(3));
+        if worked {
+            *state() = State::Off;
+            return;
+        }
+    }
+    native_log::warn("reachability", format!("Tor did not start: {last}"));
+    *state() = State::Failed(Instant::now(), last);
+}
+
+fn runtime() -> std::io::Result<tokio::runtime::Runtime> {
+    tokio::runtime::Builder::new_multi_thread().worker_threads(2).thread_name("ghalbol_tor").enable_all().build()
+}
+
+fn name(entrance: Option<Disguise>) -> &'static str {
+    entrance.map_or("directly", Disguise::name)
+}
+
+async fn until_unused() {
+    let mut used = Instant::now();
+    while used.elapsed() < KEPT {
+        tokio::time::sleep(Duration::from_secs(20)).await;
+        if FAILURES.load(Ordering::Relaxed) >= LOST {
+            native_log::info("reachability", "Tor's entrance does not work any more");
+            return;
+        }
+        if asked().values().any(|at| at.elapsed() < KEPT) || mode::tor_in_use().is_some() {
+            used = Instant::now();
+        }
+    }
+    native_log::info("reachability", "Tor is not needed any more");
+}
+
+/// Tor, once it has reached `goal` through `entrance`.
+async fn start(
+    dir: &Path,
+    entrance: Option<Disguise>,
+    goal: &(String, u16),
+) -> Result<(Client, SocketAddr), String> {
+    let client = TorClient::with_runtime(TokioRustlsRuntime::current().map_err(|e| e.to_string())?)
+        .config(config(dir, entrance).await?)
+        .create_unbootstrapped()
+        .map_err(|e| e.to_string())?;
+    let patience = if entrance == Some(Disguise::Meek) { NO_PROGRESS_MEEK } else { NO_PROGRESS };
+    bootstrap(&client, patience).await?;
+    // With a list from last time that is no proof yet: nothing may have been asked.
+    let proof = async {
+        loop {
+            match client.connect((goal.0.as_str(), goal.1)).await {
+                Ok(_) => return,
+                Err(e) if beyond_tor(e.kind()) => return,
+                Err(_) => tokio::time::sleep(Duration::from_secs(1)).await,
+            }
+        }
+    };
+    tokio::time::timeout(NO_PROGRESS, proof).await.map_err(|_| "no way through")?;
+    let door = open_door(client.clone()).await.map_err(|e| e.to_string())?;
+    Ok((client, door))
+}
+
+async fn bootstrap(client: &Client, patience: Duration) -> Result<(), String> {
+    let began = Instant::now();
+    let start = client.bootstrap();
+    tokio::pin!(start);
+    let (mut far, mut moved) = (client.bootstrap_status().as_frac(), Instant::now());
+    loop {
+        tokio::select! {
+            done = &mut start => return done.map_err(|e| e.to_string()),
+            _ = tokio::time::sleep(Duration::from_millis(250)) => {}
+        }
+        let status = client.bootstrap_status();
+        if status.as_frac() > far {
+            (far, moved) = (status.as_frac(), Instant::now());
+        }
+        let patience = if far == 0.0 { NO_ANSWER } else { patience };
+        if moved.elapsed() > patience || began.elapsed() > LONGEST_START {
+            return Err(format!("connect stuck at {:.0} %: {status}", far * 100.0));
+        }
+    }
+}
+
+/// Tor did its part, the other end did not answer as hoped.
+fn beyond_tor(kind: ErrorKind) -> bool {
+    matches!(
+        kind,
+        ErrorKind::RemoteConnectionRefused
+            | ErrorKind::RemoteNetworkFailed
+            | ErrorKind::RemoteNetworkTimeout
+            | ErrorKind::RemoteHostNotFound
+            | ErrorKind::RemoteHostResolutionFailed
+            | ErrorKind::RemoteStreamError
+            | ErrorKind::RemoteStreamClosed
+            | ErrorKind::RemoteStreamReset
+            | ErrorKind::ExitPolicyRejected
+            | ErrorKind::ExitTimeout
+    )
+}
+
+async fn config(dir: &Path, disguise: Option<Disguise>) -> Result<TorClientConfig, String> {
+    let mut config = TorClientConfigBuilder::from_directories(dir.join("state"), dir.join("cache"));
+    // Android keeps the folder of an app from all others, by means this check does not know.
+    #[cfg(target_os = "android")]
+    config.storage().permissions().dangerously_trust_everyone();
+    if let Some(disguise) = disguise {
+        let lines = tokio::task::spawn_blocking(move || disguise.lines()).await.map_err(|e| e.to_string())?;
+        for line in &lines {
+            match line.parse::<BridgeConfigBuilder>() {
+                Ok(bridge) => config.bridges().bridges().push(bridge),
+                Err(e) => native_log::info("reachability", format!("{} entrance: {e}", disguise.name())),
+            }
+        }
+        if lines.is_empty() {
+            return Err(format!("{}: no entrance known", disguise.name()));
+        }
+        let mut transport = TransportConfigBuilder::default();
+        transport
+            .protocols(vec![disguise.name().parse().map_err(|_| "transport name")?])
+            .proxy_addr(entrances::serve(disguise).await.map_err(|e| e.to_string())?);
+        config.bridges().transports().push(transport);
+    }
+    config.build().map_err(|e| e.to_string())
+}
+
+async fn open_door(client: Client) -> std::io::Result<SocketAddr> {
+    let (listener, addr) = socks_door::open().await?;
+    tokio::spawn(async move {
+        while let Ok((tcp, _)) = listener.accept().await {
+            let client = client.clone();
+            tokio::spawn(async move {
+                let Ok(asked) = socks_door::hear(tcp).await else { return };
+                if asked.user != KEY.0.as_bytes() || asked.password != KEY.1.as_bytes() {
+                    return asked.reject().await;
+                }
+                match client.connect((asked.host.as_str(), asked.port)).await {
+                    Ok(mut there) => {
+                        FAILURES.store(0, Ordering::Relaxed);
+                        if let Ok(mut here) = asked.accept().await {
+                            let _ = tokio::io::copy_bidirectional(&mut here, &mut there).await;
+                        }
+                    }
+                    Err(e) => {
+                        if !beyond_tor(e.kind()) {
+                            FAILURES.fetch_add(1, Ordering::Relaxed);
+                        }
+                        native_log::info("reachability", format!("Tor to {}:{}: {e}", asked.host, asked.port));
+                        asked.reject().await;
+                    }
+                }
+            });
+        }
+    });
+    Ok(addr)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Not for every run: it uses the real Tor network and our live servers, like one visitor.
+    /// `cargo test -p ghalbol_core --lib real_tor -- --ignored --nocapture`
+    #[test]
+    #[ignore = "needs the internet"]
+    fn real_tor_through_every_entrance() {
+        crate::rustls_init::ensure_rustls_crypto_provider();
+        // What Tor itself says, with RUST_LOG=tor_proto=debug,tor_chanmgr=debug for example.
+        let _ = tracing_subscriber::fmt()
+            .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
+            .with_writer(std::io::stderr)
+            .try_init();
+        let goal = ("delivery.ghalbol.com".to_string(), 55003);
+        let mut stuck = Vec::new();
+        for entrance in [None, Some(Disguise::WebTunnel), Some(Disguise::Meek)] {
+            let dir = tempfile::tempdir().unwrap();
+            let began = Instant::now();
+            let runtime = runtime().unwrap();
+            let got = runtime.block_on(start(dir.path(), entrance, &goal));
+            println!("{}: {:?} after {:.1} s", name(entrance), got.as_ref().map(|_| ()), began.elapsed().as_secs_f32());
+            let Ok((client, _)) = got else {
+                stuck.push(name(entrance));
+                continue;
+            };
+            for (host, port) in [("delivery.ghalbol.com", 55003), ("coord.ghalbol.com", 443)] {
+                let asked = Instant::now();
+                let proven = runtime.block_on(async {
+                    let there = client.connect((host, port)).await.map_err(|e| e.to_string())?;
+                    let tls = Arc::new(crate::coord::webpki_client_config());
+                    let server = rustls::pki_types::ServerName::try_from(host).map_err(|e| e.to_string())?;
+                    let tls = tokio_rustls::TlsConnector::from(tls).connect(server, there).await;
+                    tls.map(|_| ()).map_err(|e| e.to_string())
+                });
+                println!("  {host}:{port} {proven:?} in {:.1} s", asked.elapsed().as_secs_f32());
+                if proven.is_err() {
+                    stuck.push(host);
+                }
+            }
+            runtime.shutdown_timeout(Duration::from_secs(3));
+        }
+        assert!(stuck.is_empty(), "{stuck:?}");
+    }
+}

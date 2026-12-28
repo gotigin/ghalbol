@@ -1245,6 +1245,9 @@ impl App {
             // Transient native error — keep the painted roster and retry on the next bump.
             return;
         };
+        if self.roster_query != self.search || (self.roster_ver != u64::MAX && self.chats_at_top(cx)) {
+            self.lists.chats = Default::default();
+        }
         self.roster_ver = ver;
         self.roster_query = self.search.clone();
         let self_line = i18n::trf("you_key", &[("key", &short_key(&session.public_key_hex))]);
@@ -1266,6 +1269,7 @@ impl App {
         self.roster_rows.clear();
         let searching = !self.search.trim().is_empty();
         let mut shown = 0usize;
+        let most = self.lists.chats.drawn;
         self.show_filters(cx, roster.iter().filter(|r| r.your_turn && !r.is_blocked).count());
         let filter = self.list_filter();
         let ask = if filter == ListFilter::YourTurn { "1" } else { "0" };
@@ -1279,6 +1283,10 @@ impl App {
             self.roster_rows.push((row.public_key_hex.clone(), row.title.clone()));
             let open = self.shell_split && peer_public_key_eq(&row.public_key_hex, &self.open_peer);
             if row.is_blocked || !roster_matches(row, &self.search) || !filter.shows(row, open) {
+                continue;
+            }
+            shown += 1;
+            if shown > most {
                 continue;
             }
             let title = row.title.clone();
@@ -1296,7 +1304,6 @@ impl App {
             let unknown = if row.is_known { "0" } else { "1" };
             let unread = row.unread.to_string();
             let muted = if row.muted { "1" } else { "0" };
-            shown += 1;
             script_eval!(cx, {
                 mod.state.roster.push({
                     title: #(title)
@@ -1313,7 +1320,9 @@ impl App {
                 true
             });
         }
-        let found = self.push_found_messages(cx, &roster);
+        self.lists.chats.of(shown);
+        // They stand below the last chat.
+        let found = if shown > most { Some(0) } else { self.push_found_messages(cx, &roster) };
         shown += found.unwrap_or(0);
         // Flutter empty-search copy — distinguish "no chats" from "no match".
         // Stable roster_empty_* widgets (not on_render) so title/body swap when the
@@ -1522,6 +1531,7 @@ impl App {
             self.take_picked_files(cx);
             self.ask_for_shared(cx);
         }
+        self.draw_more_rows(cx);
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
             self.refresh_roster(cx);

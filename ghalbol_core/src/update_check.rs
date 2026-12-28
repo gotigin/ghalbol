@@ -87,8 +87,8 @@ mod imp {
     }
 
     fn ask() -> Result<String, String> {
-        use crate::reachability::{HttpDial, active_socks, build_reqwest_blocking_client};
-        let dial = active_socks().map_or(HttpDial::Direct, HttpDial::Socks);
+        use crate::reachability::{HttpDial, build_reqwest_blocking_client, tor_in_use};
+        let dial = tor_in_use().map_or(HttpDial::Direct, HttpDial::Socks);
         let answer = build_reqwest_blocking_client(dial, HOST, false, None)?
             .get(VERSION_URL)
             .send()

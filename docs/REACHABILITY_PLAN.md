@@ -1,91 +1,69 @@
-# Censorship-resistant reachability
+# When a network blocks our servers
 
-**Status:** Shipping in `ghalbol_core::reachability`. Direct HTTPS/WSS is always first. The client classifies failures and escalates to Tor SOCKS (optional WebTunnel PT) only when the failure looks like blocking. The app talks to GhalBol coord and delivery.
+Two people who have the app must be able to go on talking when somebody blocks `ghalbol.com`, without installing or setting anything. The app looks for another way to the **same** two servers by itself, and goes back to the usual one when it works again. This is very hard to block, not impossible. Code: `ghalbol_core::reachability`.
 
-**Canonical product split:** unchanged — see [DESIGN.md](DESIGN.md) § Goals and [TRANSPORT.md](TRANSPORT.md).
+What stays as it is: text, voice notes and files go to the mailbox (`ghalbol_delivery`), calls go device to device with coord's help ([DESIGN.md](DESIGN.md), [TRANSPORT.md](TRANSPORT.md)). A block is no reason for a different design: no mail over a DHT, no text sent only while both are online.
 
-## Settled product rules
+## The three ways
 
-| Traffic | Design | Why |
-|---------|--------|-----|
-| **Text / voice notes / files** | `ghalbol_delivery` mailbox (store-and-forward) | Either peer may be offline; sender-held-only outbox cannot deliver if the sender goes offline before the recipient appears |
-| **Voice / video calls** | Native connect P2P when both are live; coord **byte bridge** only when NAT needs a live pipe | Both sides are online; media should not ride a mailbox |
+| | Way | What it gets around |
+|---|---|---|
+| 1 | **Direct**: always first, and all there is on a normal network | – |
+| 2 | **Unnamed**: the same server by its known address, without its name in the open part of the connection | A name server that lies about `ghalbol.com`; a filter that looks for the name |
+| 3 | **Tor**, built into the app (Arti, the Tor Project's library) | Also a block of the server's address |
 
-Do **not** redesign delivery or coord (no DHT-for-mail, no “text becomes P2P”, no introducer federations) to fight blocking.
+On way 2 the certificate is checked in full, for the right name, as on way 1. An address is only used after such a check has passed. Without a name in the connection the server has to show the certificate of our server by default (`default_server` in the nginx files).
 
-## The problem
+Way 3 enters Tor directly if that works. Otherwise it goes in through a disguised entrance: **WebTunnel** (looks like a visit to an ordinary website; the Tor Project's service for apps gives out the current ones) and then **meek** (requests to a large content network). Both are written in Rust in `entrances.rs`; no other program is started. If another Tor already runs on the device (system Tor, Tor Browser, Orbot on port 9050 or 9150) and really leads to our server, it is used and ours isn't started.
 
-Production clients use company endpoints (`coord.ghalbol.com`, `delivery.ghalbol.com`). If a network **blocks those names/IPs/SNI**, the app may install but **cannot reach** the same services. The servers and protocols stay the same; the issue is **reachability**.
+Tor sees where a connection goes, not what it carries. Inside is the usual TLS to our server, and in that the messages are encrypted for the recipient.
 
-Normal production use on an unblocked network does **not** need Tor. The mailbox and coord remain GhalBol-operated services.
+## When another way is tried
 
-## Dial order (non-negotiable)
+Never because of any error, only when the failure looks like a block:
 
-1. **Always attempt direct** HTTPS / WSS to the baked coord / delivery URLs first.
-2. **Classify** why direct failed.
-3. **Only then** — and only for failure classes that mean “path is filtered / censored” — try **Tor**, preferably entered via **WebTunnel**, toward the **same** services.
-4. Never start Tor/WebTunnel because the device is simply offline, or because of unrelated local/ISP misconfig that an alternate pipe cannot fix.
+| Failure | Examples | Another way? |
+|---|---|---|
+| No network | Airplane mode, no route | No |
+| Local network | Wi-Fi with a login page; the neutral question fails too | No |
+| Refused by our server | HTTP 401 | No |
+| **Likely a block** | Timeout, reset or missing name for our server while a neutral place answers (`connectivitycheck.gstatic.com`, else `cp.cloudflare.com`) | **Yes** |
+| Unclear | "Connection refused" | After two failures and a good answer to the neutral question |
 
-Blind “any error → Tor” is forbidden. Loopback, LAN, `.local` and IP-literal endpoints (dev servers, home hairpin dials) never escalate and never run the probe. “Connection refused” is **Ambiguous** (the host answered; usually it is down), not censorship.
+Local addresses and plain IP addresses (development servers) never leave way 1.
 
-The probe and any Tor spawn are blocking work: async callers (delivery WSS, bridge WSS) run them on the tokio blocking pool. In alternate mode coord HTTPS, delivery WSS and bridge WSS all try SOCKS first. A spawned Tor gets its own `DataDirectory`, `UseBridges 1` with WebTunnel, exits with the app (`__OwningControllerProcess`), and its log is drained continuously.
+- The way is kept **per server name**: a blocked mailbox does not send calls through Tor.
+- Way 3 starts only when way 2 has failed, and while our server refuses instead of being silent only after 3 minutes: it may just be restarting.
+- While another way is looked for, the usual one is tried again: on a weak line it often works first. Starting it does not hold anything up: whoever waits for a connection is told when Tor is ready.
+- An entrance that makes no progress for 25 seconds (12 if nothing answers at all) is given up for the next one; meek gets 2 minutes, because it is slow: its first start takes some minutes, later ones seconds. The entrance that worked is tried first the next time. After a failed start Tor rests for 5 minutes, or until the network changes.
+- Tor ends 5 minutes after its last use.
 
-| Term | Meaning |
-|------|---------|
-| **Tor** | SOCKS5 path so the app can still reach coord/delivery when clearnet to our hosts is filtered |
-| **WebTunnel** | Pluggable transport: Tor entry that looks like ordinary HTTPS to a front site |
+## Back to the usual way
 
-### Failure classification
+While a server is on way 2 or 3, `usual_way.rs` looks again after 2 minutes, then at growing distances up to 30 minutes, never during a call. If way 1 works, everything goes back to it. On Tor it also looks for a faster way 2. A change of network starts from way 1.
 
-| Class | Examples | Try Tor + WebTunnel? |
-|-------|----------|----------------------|
-| **No network / offline** | No default route, ENETUNREACH, airplane mode | **No** |
-| **Local / captive / DNS** | Captive portal, general internet probe fails | **No** |
-| **Auth / app config** | HTTP 401, wrong credentials after TCP+TLS | **No** |
-| **Likely censorship** | Our hosts fail (timeout, reset, SNI) while a neutral HTTPS probe (`connectivitycheck.gstatic.com/generate_204`) works | **Yes** |
-| **Ambiguous** | Timeout without a host name in the error | Retry; escalate only after **two** failures **and** a positive internet probe |
+## New server addresses
 
-A timeout to `*.ghalbol.com` is **not** treated as censorship until that probe has been run.
+The app knows our address (IPv4 and IPv6) from the start and keeps the last one that worked on way 1 (`server_addresses` in the app's own folder). If no known address works, it asks two name services by HTTPS (Cloudflare `1.1.1.1`, Google `8.8.8.8`), and while on Tor it asks through Tor. A wrong answer does no harm: the certificate decides.
 
-### What uses the fallback
+## Calls
 
-| Path | Tor + WebTunnel fallback |
-|------|---------------------------|
-| Delivery (messages) | **Yes** |
-| Coord (presence, call setup, bridge signaling) | **Yes** |
-| Call **media** when direct P2P works | **Prefer no** |
-| Call media only via coord bridge | Tor only if the bridge is otherwise unreachable **and** classification allowed the fallback |
+| Way to the servers | Call |
+|---|---|
+| Direct or unnamed | As always |
+| Tor | Setting up takes longer. Sound and picture go straight between the devices if they find each other. If they can't, they pass through the bridge over Tor. How good that is depends on Tor's servers at that moment: from fluent (one test) to a poor picture |
 
-## How a device gets a Tor path
+Sound and picture never take Tor while a direct path exists. The chat says when a hidden route is in use (`host::delivery_offline_hint`).
 
-The app looks, in order:
+## Limits
 
-1. `GHALBOL_TOR_SOCKS` (`host:port`)
-2. SOCKS already listening on `127.0.0.1:9050` or `9150` (system Tor, Tor Browser, Orbot)
-3. A `tor` / `tor.exe` binary **next to the app** (or in `tor/` beside it), then `GHALBOL_TOR_BINARY`, then `tor` on `PATH` — the app spawns a local client-only Tor
+A network that blocks our name, our address, all of Tor and its lists of entrances still stops the app. So does one that lets only chosen addresses through.
 
-WebTunnel (when spawning Tor): `GHALBOL_WEBTUNNEL_CLIENT` or `webtunnel-client` beside the app, plus `GHALBOL_WEBTUNNEL_BRIDGE` or a `webtunnel.bridge` file beside the app.
+## Looking at it
 
-Desktop packaging (`scripts/pack-reachability-sidecars.sh`, run from `stage_desktop_package`) copies those sidecars when they are present on the build host. A package without them is still a complete production app: it uses company coord/delivery over clearnet. Android production builds use the same client: Orbot or another local SOCKS on 9050/9150 is enough; a stock phone without Tor still uses direct.
-
-If classification wants the alternate path and no SOCKS or Tor binary is available, the chat chrome says GhalBol hosts look blocked and messages stay queued until a path exists.
-
-Chat chrome (`host::delivery_offline_hint`) distinguishes offline, local/captive, likely blocking, and “using an alternate path.”
-
-Host API: `reachability_status()` / `reachability_force_direct()`.
-
-## Non-goals
-
-- Changing invite/mailbox/call wire formats for censorship
-- Requiring every user to self-host coord/delivery
-- Putting call media on Tor whenever a direct path exists
-- Claiming Tor alone defeats every censor
-- Using Tor/WebTunnel as the **first** attempt
+`host::reachability_status()` gives the way and the last failure. The app log says every change under `reachability`.
 
 ## Related
 
-- [TRANSPORT.md](TRANSPORT.md) § **Censorship-resistant reachability**
-- [DESIGN.md](DESIGN.md) § Goals
-- [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)
-- [COORDINATION_SERVER.md](COORDINATION_SERVER.md)
-- [env/README.md](../env/README.md) § Tor / WebTunnel
+- [TRANSPORT.md](TRANSPORT.md) § "When our servers are blocked"
+- [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md), [COORDINATION_SERVER.md](COORDINATION_SERVER.md)

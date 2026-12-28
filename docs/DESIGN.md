@@ -9,7 +9,7 @@ How the **GhalBol** messenger works today. **GhalBol** is the brand; **Gotigin**
 - No server-side chat history. Each device keeps its own transcript. The delivery server stores ciphertext only until the recipient acknowledges it.
 - The recipient decides delivery and read. The sender does not invent ticks.
 - One process. `ghalbol_app` calls `ghalbol_core::host`. Debug data is `~/.local/share/com.ghalbol.debug/`. Release data is `~/.local/share/com.ghalbol/`.
-- **Censorship:** do **not** replace delivery/coord with a different product model. Always try **direct** reachability first; escalate to Tor/WebTunnel only when failure looks like blocking (not offline / unrelated local network faults) — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
+- **Censorship:** do **not** replace delivery/coord with a different product model. Always try **direct** reachability first; go another way to the same servers (without the name, then Tor inside the app) only when failure looks like blocking (not offline / unrelated local network faults) — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
 
 ## Layers
 
@@ -77,7 +77,7 @@ Product text acks travel on the **delivery** path ([GHALBOL_DELIVERY.md](GHALBOL
 
 - Delivery ack is always sent for accepted inbound text.
 - Read ack is sent for new inbound text only while that room is open and the app is showing it.
-- On leave, `host::set_open_room(None)` freezes `chat_room_exit_at_ms` and drains pending read acks for messages received while the room was open. New mail after leave gets delivery ack only. If the app stopped before that drain, the next pass looks at every contact that was left, and reads the chats once for the whole pass.
+- On leave, `host::set_open_room(None)` freezes `chat_room_exit_at_ms` and drains pending read acks for messages received while the room was open. New mail after leave gets delivery ack only. If the app stopped before that drain, the next pass looks at every contact that was left, and reads the chats once for the whole pass. While the room stays open its time is saved every ten seconds, for an app that ends without leaving it.
 - Receipts go out one at a time on the session that also brings the mail. When something new comes in between two of them, the rest waits until it is taken, so opening a chat with hundreds of unread messages does not hold up new ones.
 - Linux: do not treat a brief focus loss as leaving the room. Android: when the app is not visible, do not send new read acks for the open room.
 
@@ -162,6 +162,7 @@ Everything a person wrote, received or named is encrypted on the device. Code: `
 - **Large files** are sealed in pieces of 32 KB (`piece_file.rs`, magic `GBPIECE1`), so no file has to fit in memory. Each piece is bound to its file, its place and whether it is the last one. Until a file is complete its name ends in `.part`. Picked files on Android and everything read through `local_media::source` use this; `local_media::read` opens both formats.
 - **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity opens them again; a new identity starts empty.
 - **The window does not wait for the disk.** A save returns once the disk has it, which takes seconds on a busy one, and only one runs at a time. Files are replaced as a whole, so whoever only reads does so without waiting (`Document::read_at_once`) and gets the state before or after the save. Unsent text is saved in the background (`host::save_drafts_soon`), and directly when the app closes, pauses or logs out.
+- **Contacts are read once.** The roster stays in memory with the mark of the file it came from (`contacts_v1::loaded`), and people are found through a map. Every save writes the whole file, so save many people in one step and nothing by the second. `tests/many_contacts.rs` holds this with 5,000 people.
 - **Logged out** (`host::lock`) nothing can be read or written. Hiding the hub does not log out, so messages keep arriving.
 - **Media paths.** Transcript rows hold the path a file would have without encryption (`…/voice/{id}.opus`, `…/attach/downloads/{id}-{name}`). Never open such a path directly: use `local_media::read`, `write` and `len`. The name on disk is derived from the key, so it does not give the file name away. A path from the device the data was moved from still finds its file.
 - **Photos** are shown by the app itself, decoded in memory (`ghalbol_core::photo`), with no unencrypted copy.

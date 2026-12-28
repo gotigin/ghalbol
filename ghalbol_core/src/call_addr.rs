@@ -159,6 +159,11 @@ pub fn sendable(socket: &UdpSocket, to: SocketAddr) -> SocketAddr {
 pub async fn servers() -> Option<[SocketAddr; 2]> {
     let base = crate::coord_runtime::coord_base_urls().into_iter().next()?;
     let host = reqwest::Url::parse(&base).ok()?.host_str()?.to_string();
+    if let crate::reachability::Way::Unnamed(server) = crate::reachability::way(&host) {
+        // The name lookup may be what is blocked.
+        let IpAddr::V4(v4) = server.ip() else { return None };
+        return Some(PORTS.map(|p| SocketAddr::new(IpAddr::V6(v4.to_ipv6_mapped()), p)));
+    }
     let found = tokio::time::timeout(Duration::from_secs(2), tokio::net::lookup_host((host, PORTS[0])))
         .await
         .ok()?
