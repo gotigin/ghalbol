@@ -142,6 +142,10 @@ impl App {
                 crate::bg_jobs::start_fingerprint_on(ns, password);
                 return;
             }
+            "code" | "code_new" | "code_shown" => {
+                self.answer_code_page(cx);
+                return;
+            }
             "copies" => {
                 self.answer_copies_page(cx);
                 return;
@@ -694,6 +698,7 @@ impl App {
         );
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
+        self.push_code_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
         self.push_invite_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
@@ -734,6 +739,7 @@ impl App {
         });
         let field_hints = [
             (ids!(secret_input), tx("private_key_hex")),
+            (ids!(code_input), tx("code_title")),
             (ids!(again_input), tx("confirm_new_password")),
             (ids!(search_input), tx("search_chats")),
             (ids!(people_search), tx("search_chats")),

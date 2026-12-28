@@ -398,7 +398,7 @@ copy_never	Oraindik ez dago ezer gordeta
 copy_no_lock	Jarri pantaila-blokeoa telefono honetan. Hori gabe ez doa kopiarik Googlera.
 copy_new_contacts	Harrezkero gehitutako kontaktuak: {n}. Ez daude fitxategi horretan.
 copy_save_file	Gorde fitxategi berri bat
-copy_settings_note	Kopia bakoitza egin zenean zenuen pasahitzarekin bakarrik irekitzen da.
+copy_settings_note	Kopia bakoitza egin zenean zenuen pasahitzarekin irekitzen da.
 copy_explain	Irakurri bakoitzak zer egiten duen
 copy_welcome	Ongi etorri berriro
 copy_found	Zure kontua aurkitu dugu zure Google babeskopian. Idatzi zure GhalBol pasahitza irekitzeko.
@@ -406,12 +406,21 @@ copy_file_found	Hau zure kontuaren fitxategia da. Idatzi gorde zenuenean zenuen 
 copy_open	Ireki nire kontua
 copy_use_file	Erabili nire kontuaren fitxategia
 copy_new_account	Hasi kontu berri batekin
-fresh_body	Zure kontu zaharra gailu honetan geratzen da. Bere pasahitzak berriro irekitzen du.
+code_title	Berreskuratze-kodea
+code_body	Pasahitza ahazten baduzu, kode honek zure kontua irekitzen du eta pasahitz berria aukeratzen duzu. Idatzi paperean, edo gorde eta inprimatu.\n\nKodea duen edonork ireki dezake zure kontua. Guk ez daukagu: pasahitzik eta koderik gabe, inork ezin du lagundu.
+code_save	Gorde inprimatzeko
+code_use	Erabili nire berreskuratze-kodea
+code_opens	Zure berreskuratze-kodeak zure kontua eta haren kopia guztiak irekitzen ditu pasahitzik gabe.
+code_enter	Idatzi zure berreskuratze-kodea eta aukeratu pasahitz berria.
+code_no_copy	Kodeak bakarrik ez ditu kontaktuak eta mezuak itzultzen. Kontuaren fitxategia baduzu, aukeratu lehenik fitxategia.
+fresh_body	Zure kontu zaharra gailu honetan geratzen da. Bere pasahitzak edo berreskuratze-kodeak berriro irekitzen du.
 copy_or_new	Zure kontu zaharra berriro ireki dezakezu, edo berri batekin hasi.
 old_delete	Ezabatu kontu zaharra
 old_delete_body	Zure kontu zaharra gailu honetatik eta zure Google babeskopiatik ezabatuko da. Inork ezin du hori desegin, ezta guk ere. Gorde duzun kontu-fitxategi batek oraindik irekitzen du.
 copy_delete_waits	Zure telefonoak Googleko kopia zaharra hurrengo babeskopiarekin ezabatzen du, normalean ordu gutxiren buruan. Eduki aplikazioa ordura arte, bestela kontu zaharra itzul daiteke.
 copy_delete_done	Googleko kopia zaharra ezabatu da.
+msg_code_wrong	Kodea ez dago oraindik ondo. Alderatu {line}. lerroa idatzi zenuenarekin.
+msg_code_other	Kode hau beste kontu batena da.
 old_ask	Berreskuratu mezu zaharrak
 old_ask_body	Txat honetako mezuak galdu dituzu, adibidez aplikazioa berriro instalatu duzulako? Beste pertsonak bidal diezazkizuke, ados badago. Argazkiak eta ahots-mezuak ez dira itzultzen. Zuretzat bakarrik ezabatu zenituen mezuak aplikazioa berriro instalatu ondoren bakarrik itzultzen dira.
 old_ask_text	Nire mezu zaharrak galdu dira. Gure txata berriro bidal diezadakezu?

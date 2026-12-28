@@ -398,7 +398,7 @@ copy_never	Još ništa nije sačuvano
 copy_no_lock	Postavite zaključavanje ekrana na ovom telefonu. Bez njega kopija ne ide Googleu.
 copy_new_contacts	Kontakti dodani od tada: {n}. Nisu u toj datoteci.
 copy_save_file	Sačuvaj novu datoteku
-copy_settings_note	Svaka se kopija otvara samo lozinkom koju ste imali kada je napravljena.
+copy_settings_note	Svaka se kopija otvara lozinkom koju ste imali kada je napravljena.
 copy_explain	Pročitajte šta radi svaka
 copy_welcome	Dobro došli nazad
 copy_found	Pronašli smo vaš račun u vašoj Google sigurnosnoj kopiji. Unesite svoju GhalBol lozinku da ga otvorite.
@@ -406,12 +406,21 @@ copy_file_found	Ovo je datoteka vašeg računa. Unesite lozinku koju ste imali k
 copy_open	Otvori moj račun
 copy_use_file	Koristi datoteku mog računa
 copy_new_account	Počni s novim računom
-fresh_body	Vaš stari račun ostaje na ovom uređaju. Njegova lozinka ga ponovo otvara.
+code_title	Kod za oporavak
+code_body	Ako zaboravite lozinku, ovaj kod otvara vaš račun i birate novu lozinku. Zapišite ga ili ga sačuvajte i odštampajte.\n\nKo god ima kod, može otvoriti vaš račun. Mi ga nemamo: bez lozinke i bez koda niko ne može pomoći.
+code_save	Sačuvaj za štampanje
+code_use	Koristi moj kod za oporavak
+code_opens	Vaš kod za oporavak otvara vaš račun i svaku njegovu kopiju bez lozinke.
+code_enter	Upišite svoj kod za oporavak i izaberite novu lozinku.
+code_no_copy	Sam kod ne vraća kontakte i poruke. Ako imate datoteku računa, prvo izaberite datoteku.
+fresh_body	Vaš stari račun ostaje na ovom uređaju. Njegova lozinka ili kod za oporavak ga ponovo otvara.
 copy_or_new	Možete ponovo otvoriti stari račun ili početi s novim.
 old_delete	Izbriši stari račun
 old_delete_body	Vaš stari račun će biti izbrisan s ovog uređaja i iz vaše Google sigurnosne kopije. Niko to ne može poništiti, čak ni mi. Datoteka računa koju ste sačuvali i dalje ga otvara.
 copy_delete_waits	Telefon briše staru kopiju kod Googlea pri sljedećem sigurnosnom kopiranju, obično za nekoliko sati. Zadržite aplikaciju do tada, inače se stari račun može vratiti.
 copy_delete_done	Stara kopija kod Googlea je izbrisana.
+msg_code_wrong	Kod još nije tačan. Uporedite red {line} s onim što ste zapisali.
+msg_code_other	Ovaj kod pripada drugom računu.
 old_ask	Vrati stare poruke
 old_ask_body	Jeste li izgubili poruke ovog razgovora, na primjer zato što ste ponovo instalirali aplikaciju? Druga osoba vam ih može poslati ako pristane. Fotografije i glasovne poruke se ne vraćaju. Poruke koje ste izbrisali samo za sebe vraćaju se tek nakon ponovne instalacije aplikacije.
 old_ask_text	Moje stare poruke su nestale. Možeš li mi ponovo poslati naš razgovor?

@@ -376,7 +376,7 @@ copy_never	Dim wedi'i gadw eto
 copy_no_lock	Gosodwch glo sgrin ar y ffôn hwn. Hebddo, nid oes copi'n mynd at Google.
 copy_new_contacts	Cysylltiadau a ychwanegwyd ers hynny: {n}. Nid ydynt yn y ffeil honno.
 copy_save_file	Cadw ffeil newydd
-copy_settings_note	Dim ond â'r cyfrinair oedd gennych pan wnaed ef y mae pob copi'n agor.
+copy_settings_note	Mae pob copi'n agor â'r cyfrinair oedd gennych pan wnaed ef.
 copy_explain	Darllen beth mae'r ddau'n ei wneud
 copy_welcome	Croeso'n ôl
 copy_found	Cawsom hyd i'ch cyfrif yn eich copi wrth gefn Google. Rhowch eich cyfrinair GhalBol i'w agor.
@@ -384,12 +384,21 @@ copy_file_found	Dyma ffeil eich cyfrif. Rhowch y cyfrinair oedd gennych pan gadw
 copy_open	Agor fy nghyfrif
 copy_use_file	Defnyddio ffeil fy nghyfrif
 copy_new_account	Dechrau gyda chyfrif newydd
-fresh_body	Bydd eich hen gyfrif yn aros ar y ddyfais hon. Bydd ei gyfrinair yn ei agor eto.
+code_title	Cod adfer
+code_body	Os byddwch yn anghofio'ch cyfrinair, mae'r cod hwn yn agor eich cyfrif a byddwch yn dewis cyfrinair newydd. Ysgrifennwch ef, neu ei gadw a'i argraffu.\n\nGall unrhyw un sydd â'r cod agor eich cyfrif. Nid yw gennym ni: heb y cyfrinair a heb y cod, ni all neb helpu.
+code_save	Cadw i'w argraffu
+code_use	Defnyddio fy nghod adfer
+code_opens	Mae eich cod adfer yn agor eich cyfrif a phob copi ohono heb y cyfrinair.
+code_enter	Teipiwch eich cod adfer a dewiswch gyfrinair newydd.
+code_no_copy	Nid yw'r cod ar ei ben ei hun yn dod â chysylltiadau a negeseuon yn ôl. Os oes gennych ffeil cyfrif, dewiswch y ffeil yn gyntaf.
+fresh_body	Bydd eich hen gyfrif yn aros ar y ddyfais hon. Bydd ei gyfrinair neu ei god adfer yn ei agor eto.
 copy_or_new	Gallwch agor eich hen gyfrif eto neu ddechrau gydag un newydd.
 old_delete	Dileu'r hen gyfrif
 old_delete_body	Bydd eich hen gyfrif yn cael ei ddileu o'r ddyfais hon ac o'ch copi wrth gefn Google. Ni all neb ddadwneud hyn, ddim hyd yn oed ni. Bydd ffeil gyfrif a gadwoch yn dal i'w agor.
 copy_delete_waits	Mae eich ffôn yn dileu'r hen gopi yn Google gyda'i gopi wrth gefn nesaf, fel arfer o fewn ychydig oriau. Cadwch yr ap tan hynny, neu gall yr hen gyfrif ddod yn ôl.
 copy_delete_done	Mae'r hen gopi yn Google wedi'i ddileu.
+msg_code_wrong	Nid yw'r cod yn iawn eto. Cymharwch linell {line} â'r hyn a ysgrifennoch.
+msg_code_other	Mae'r cod hwn yn perthyn i gyfrif arall.
 old_ask	Cael hen negeseuon yn ôl
 old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Dim ond ar ôl gosod yr ap eto y mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.
 old_ask_text	Mae fy hen negeseuon wedi mynd. Alli di anfon ein sgwrs ata i eto?

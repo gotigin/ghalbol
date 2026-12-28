@@ -398,7 +398,7 @@ copy_never	Shú-lá dop ma-nyin
 copy_no_lock	Áre phone-ká screen lock dyep. Óre ma-nyin-ná copy Google-ká ma-nóng.
 copy_new_contacts	Óre-nun thóm-bo contact-rem: {n}. Óre-rem óre file-ká ma-nyin.
 copy_save_file	Áre lyáng file dop
-copy_settings_note	Copy gun óre zuk-bá nyí-bo password-nun tet khul.
+copy_settings_note	Copy gun óre zuk-bá nyí-bo password-nun khul.
 copy_explain	Kát-kát-nun shú zuk-bo brí lyo
 copy_welcome	Lóng-lá lát-bo khámri
 copy_found	Ho-sá account ho-sá Google backup-ká thóp. Khul-shang ho-sá GhalBol password brí.
@@ -406,12 +406,21 @@ copy_file_found	Áre ho-sá account file gó. Dop-bá nyí-bo password brí.
 copy_open	Kasu account khul
 copy_use_file	Kasu account file zuk
 copy_new_account	Áre lyáng account-nun zuk
-fresh_body	Ho-sá áhrop account áre device-ló bam. Account-sá password-nun lyáng-ká khul-shang.
+code_title	Recovery code
+code_body	Ho password malin gang, áre code-nun ho-sá account khul, ho password ál zuk. Áre pí-ó, save zuk-lung print zuk-ó.\n\nCode nyí-bo to-la ho-sá account khul-khu. Kayu-ká áre ma-nyin: password sá code ma-nyin gang to-la rónggóp mathup.
+code_save	Print-ká save zuk
+code_use	Kasu recovery code zuk
+code_opens	Ho-sá recovery code-nun password ma-nyin-la ho-sá account sá áre copy gun khul.
+code_enter	Ho-sá recovery code pí-lung password ál zuk-ó.
+code_no_copy	Code kát-nun contact sá message lyáng-ká ma-thí. Account file nyí gang, ahán file lyo-ó.
+fresh_body	Ho-sá áhrop account áre device-ló bam. Account-sá password ma-gó recovery code-nun lyáng-ká khul-shang.
 copy_or_new	Ho áhrop account lyáng-ká khul-shang khu, áre lyáng account-nun zuk khu.
 old_delete	Áhrop account phyung
 old_delete_body	Ho-sá áhrop account áre device nun sá ho-sá Google backup nun phyung-sho. Áre to-la lyáng-ká mathup, kayu-la mathup. Ho-nun save zuk-bo account file-nun khul-shang khu.
 copy_delete_waits	Ho-sá phone-nun Google-ká bam-bo áhrop copy áhryum backup-sá phyung, gyáp-ná ghanta kátsám-ká. Áre-tet app bam-kón, má-gó áhrop account lyáng-ká thi khu.
 copy_delete_done	Google-ká bam-bo áhrop copy phyung-á.
+msg_code_wrong	Code áring ma-tyol. Line {line} ho pí-bá-sá zóng ngák-ó.
+msg_code_other	Áre code account kát-sá go.
 old_ask	Áyáng message lát-khin
 old_ask_body	Áre chat-sá message-rem mát-bo á, app lyáng install zuk-bo-nun? Kát-bo maró gát-gang ho-ká lyo-khin. Photo sá áming message-rem ma-lát. Ho-do re gun phyung-bo message-rem app lyáng install zuk-lung gun lát.
 old_ask_text	Kasu áyáng message-rem mát-bo. Ká-yú chat kasu-ká lóng-lá lyo-khin á?

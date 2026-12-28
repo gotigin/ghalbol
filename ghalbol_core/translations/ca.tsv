@@ -376,7 +376,7 @@ copy_never	Encara no hi ha res desat
 copy_no_lock	Posa un bloqueig de pantalla en aquest telèfon. Sense això, cap còpia va a Google.
 copy_new_contacts	Contactes afegits des de llavors: {n}. No són en aquell fitxer.
 copy_save_file	Desa un fitxer nou
-copy_settings_note	Cada còpia només s'obre amb la contrasenya que tenies quan es va fer.
+copy_settings_note	Cada còpia s'obre amb la contrasenya que tenies quan es va fer.
 copy_explain	Llegeix què fa cadascuna
 copy_welcome	Hola de nou
 copy_found	Hem trobat el teu compte a la teva còpia de seguretat de Google. Introdueix la contrasenya de GhalBol per obrir-lo.
@@ -384,12 +384,21 @@ copy_file_found	Aquest és el fitxer del teu compte. Introdueix la contrasenya q
 copy_open	Obre el meu compte
 copy_use_file	Fes servir el fitxer del meu compte
 copy_new_account	Comença amb un compte nou
-fresh_body	El teu compte antic es queda en aquest dispositiu. La seva contrasenya el torna a obrir.
+code_title	Codi de recuperació
+code_body	Si oblides la contrasenya, aquest codi obre el teu compte i en tries una de nova. Apunta'l, o desa'l i imprimeix-lo.\n\nQui tingui el codi pot obrir el teu compte. Nosaltres no el tenim: sense la contrasenya i sense el codi, ningú no pot ajudar.
+code_save	Desa per imprimir
+code_use	Fes servir el meu codi de recuperació
+code_opens	El teu codi de recuperació obre el teu compte i totes les seves còpies sense la contrasenya.
+code_enter	Escriu el teu codi de recuperació i tria una contrasenya nova.
+code_no_copy	El codi sol no recupera els contactes ni els missatges. Si tens un fitxer del compte, tria primer el fitxer.
+fresh_body	El teu compte antic es queda en aquest dispositiu. La seva contrasenya o el seu codi de recuperació el torna a obrir.
 copy_or_new	Pots tornar a obrir el teu compte antic o començar amb un de nou.
 old_delete	Suprimeix el compte antic
 old_delete_body	El teu compte antic se suprimirà d'aquest dispositiu i de la teva còpia de seguretat de Google. Ningú no ho pot desfer, ni tan sols nosaltres. Un fitxer del compte que hagis desat encara l'obre.
 copy_delete_waits	El telèfon suprimeix la còpia antiga a Google amb la pròxima còpia de seguretat, normalment en poques hores. Conserva l'aplicació fins llavors, o el compte antic pot tornar.
 copy_delete_done	La còpia antiga a Google s'ha suprimit.
+msg_code_wrong	El codi encara no és correcte. Compara la línia {line} amb el que vas apuntar.
+msg_code_other	Aquest codi és d'un altre compte.
 old_ask	Recupera els missatges antics
 old_ask_body	Has perdut els missatges d'aquest xat, per exemple perquè has tornat a instal·lar l'aplicació? L'altra persona te'ls pot enviar si hi està d'acord. Les fotos i els missatges de veu no tornen. Els missatges que vas suprimir només per a tu tornen només després de tornar a instal·lar l'aplicació.
 old_ask_text	He perdut els missatges antics. Em pots tornar a enviar el nostre xat?

@@ -398,7 +398,7 @@ copy_never	Hali hech narsa saqlanmagan
 copy_no_lock	Shu telefonda ekran qulfini oʻrnating. Usiz Googlega nusxa yuborilmaydi.
 copy_new_contacts	Shundan beri qoʻshilgan kontaktlar: {n}. Ular oʻsha faylda yoʻq.
 copy_save_file	Yangi fayl saqlash
-copy_settings_note	Har bir nusxa faqat yaratilgan paytdagi parolingiz bilan ochiladi.
+copy_settings_note	Har bir nusxa yaratilgan paytdagi parolingiz bilan ochiladi.
 copy_explain	Har biri nima qilishini oʻqish
 copy_welcome	Xush kelibsiz, qaytganingiz bilan
 copy_found	Hisobingizni Google zaxirangizdan topdik. Uni ochish uchun GhalBol parolingizni kiriting.
@@ -406,12 +406,21 @@ copy_file_found	Bu hisob faylingiz. Uni saqlagan paytdagi parolingizni kiriting.
 copy_open	Hisobimni ochish
 copy_use_file	Hisob faylimdan foydalanish
 copy_new_account	Yangi hisob bilan boshlash
-fresh_body	Eski hisobingiz shu qurilmada qoladi. Uning paroli uni yana ochadi.
+code_title	Tiklash kodi
+code_body	Parolni unutsangiz, bu kod hisobingizni ochadi va siz yangi parol tanlaysiz. Uni yozib oling yoki saqlab, chop eting.\n\nKodi bor har kim hisobingizni ocha oladi. Bizda u yoʻq: parolsiz va kodsiz hech kim yordam bera olmaydi.
+code_save	Chop etish uchun saqlash
+code_use	Tiklash kodimdan foydalanish
+code_opens	Tiklash kodi hisobingizni va uning har bir nusxasini parolsiz ochadi.
+code_enter	Tiklash kodingizni yozing va yangi parol tanlang.
+code_no_copy	Kodning oʻzi kontaktlar va xabarlarni qaytarmaydi. Hisob faylingiz boʻlsa, avval faylni tanlang.
+fresh_body	Eski hisobingiz shu qurilmada qoladi. Uning paroli yoki tiklash kodi uni yana ochadi.
 copy_or_new	Eski hisobingizni yana ochishingiz yoki yangisi bilan boshlashingiz mumkin.
 old_delete	Eski hisobni oʻchirish
 old_delete_body	Eski hisobingiz bu qurilmadan va Google zaxirangizdan oʻchiriladi. Buni hech kim qaytara olmaydi, hatto biz ham. Oʻzingiz saqlagan hisob fayli uni baribir ochadi.
 copy_delete_waits	Telefoningiz Google’dagi eski nusxani keyingi zaxiralashda oʻchiradi, odatda bir necha soat ichida. Ungacha ilovani oʻchirmang, aks holda eski hisob qaytib kelishi mumkin.
 copy_delete_done	Google’dagi eski nusxa oʻchirildi.
+msg_code_wrong	Kod hali toʻgʻri emas. {line}-qatorni yozib olganingiz bilan solishtiring.
+msg_code_other	Bu kod boshqa hisobga tegishli.
 old_ask	Eski xabarlarni qaytarish
 old_ask_body	Bu suhbatdagi xabarlar yo‘qoldimi, masalan, ilovani qayta o‘rnatganingiz uchun? Boshqa odam rozi bo‘lsa, ularni sizga yuborishi mumkin. Suratlar va ovozli xabarlar qaytmaydi. Faqat o‘zingiz uchun o‘chirgan xabarlaringiz ilova qayta o‘rnatilgandan keyingina qaytadi.
 old_ask_text	Eski xabarlarim yo‘qoldi. Suhbatimizni menga yana yubora olasanmi?

@@ -26,6 +26,7 @@ mod app_call;
 mod app_camera;
 mod app_chat;
 mod app_chat_list;
+mod app_code;
 mod app_copies;
 mod app_contact;
 mod app_fingerprint;
@@ -169,12 +170,18 @@ pub struct App {
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
+    /// Unlock screen: opening the account with the recovery code.
+    #[rust]
+    by_code: bool,
     /// "Start with a new account" was tapped, or a file chosen, while an account is on this device.
     #[rust]
     left_account: bool,
     /// The account being opened was not on this device, nor in its Google backup.
     #[rust]
     arrives: bool,
+    /// The recovery code is on the screen, after the password or for a new account.
+    #[rust]
+    code_open: bool,
     /// Unlock screen: "Forgot password?" was tapped, and what is possible is shown.
     #[rust]
     forgot: bool,

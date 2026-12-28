@@ -376,7 +376,7 @@ copy_never	Dar nieko neišsaugota
 copy_no_lock	Nustatykite ekrano užraktą šiame telefone. Be jo kopija į Google nesiunčiama.
 copy_new_contacts	Nuo tada pridėta kontaktų: {n}. Jų tame faile nėra.
 copy_save_file	Išsaugoti naują failą
-copy_settings_note	Kiekviena kopija atsidaro tik su slaptažodžiu, kurį turėjote ją darant.
+copy_settings_note	Kiekviena kopija atsidaro su slaptažodžiu, kurį turėjote ją darant.
 copy_explain	Skaityti, ką daro kiekviena
 copy_welcome	Sveiki sugrįžę
 copy_found	Radome jūsų paskyrą jūsų Google atsarginėje kopijoje. Įveskite GhalBol slaptažodį, kad ją atidarytumėte.
@@ -384,12 +384,21 @@ copy_file_found	Tai jūsų paskyros failas. Įveskite slaptažodį, kurį turėj
 copy_open	Atidaryti mano paskyrą
 copy_use_file	Naudoti mano paskyros failą
 copy_new_account	Pradėti su nauja paskyra
-fresh_body	Jūsų senoji paskyra lieka šiame įrenginyje. Jos slaptažodis vėl ją atidaro.
+code_title	Atkūrimo kodas
+code_body	Jei pamiršite slaptažodį, šis kodas atidarys jūsų paskyrą ir pasirinksite naują slaptažodį. Užsirašykite jį arba išsaugokite ir atsispausdinkite.\n\nKas turi kodą, gali atidaryti jūsų paskyrą. Mes jo neturime: be slaptažodžio ir be kodo niekas negali padėti.
+code_save	Išsaugoti spausdinimui
+code_use	Naudoti mano atkūrimo kodą
+code_opens	Atkūrimo kodas atidaro jūsų paskyrą ir kiekvieną jos kopiją be slaptažodžio.
+code_enter	Įveskite atkūrimo kodą ir pasirinkite naują slaptažodį.
+code_no_copy	Vien kodas negrąžina kontaktų ir žinučių. Jei turite paskyros failą, pirmiausia pasirinkite failą.
+fresh_body	Jūsų senoji paskyra lieka šiame įrenginyje. Jos slaptažodis arba atkūrimo kodas vėl ją atidaro.
 copy_or_new	Galite vėl atidaryti senąją paskyrą arba pradėti su nauja.
 old_delete	Ištrinti senąją paskyrą
 old_delete_body	Jūsų senoji paskyra bus ištrinta iš šio įrenginio ir iš jūsų Google atsarginės kopijos. Niekas negali to atšaukti, net ir mes. Jūsų išsaugotas paskyros failas ją vis tiek atidarys.
 copy_delete_waits	Telefonas ištrina senąją kopiją iš Google darydamas kitą atsarginę kopiją, paprastai per kelias valandas. Iki tol nepašalinkite programos, kitaip senoji paskyra gali sugrįžti.
 copy_delete_done	Senoji kopija iš Google ištrinta.
+msg_code_wrong	Kodas dar neteisingas. Palyginkite {line} eilutę su tuo, ką užsirašėte.
+msg_code_other	Šis kodas priklauso kitai paskyrai.
 old_ask	Susigrąžinti senas žinutes
 old_ask_body	Praradote šio pokalbio žinutes, pavyzdžiui, nes iš naujo įdiegėte programėlę? Kitas asmuo gali jas jums atsiųsti, jei sutiks. Nuotraukos ir balso žinutės negrįžta. Žinutės, kurias ištrynėte tik sau, grįžta tik iš naujo įdiegus programėlę.
 old_ask_text	Mano senos žinutės dingo. Ar gali man vėl atsiųsti mūsų pokalbį?

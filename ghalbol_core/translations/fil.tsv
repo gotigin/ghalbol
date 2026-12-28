@@ -376,7 +376,7 @@ copy_never	Wala pang na-save
 copy_no_lock	Maglagay ng screen lock sa teleponong ito. Kung wala ito, walang kopyang mapupunta sa Google.
 copy_new_contacts	Mga contact na idinagdag mula noon: {n}. Wala sila sa file na iyon.
 copy_save_file	Mag-save ng bagong file
-copy_settings_note	Bawat kopya ay nabubuksan lang sa password na gamit mo noong ginawa ito.
+copy_settings_note	Bawat kopya ay nabubuksan sa password na gamit mo noong ginawa ito.
 copy_explain	Basahin ang nagagawa ng bawat isa
 copy_welcome	Maligayang pagbabalik
 copy_found	Nakita namin ang iyong account sa iyong Google backup. Ilagay ang iyong GhalBol password para buksan ito.
@@ -384,12 +384,21 @@ copy_file_found	Ito ang file ng iyong account. Ilagay ang password na gamit mo n
 copy_open	Buksan ang account ko
 copy_use_file	Gamitin ang file ng account ko
 copy_new_account	Magsimula sa bagong account
-fresh_body	Mananatili ang luma mong account sa device na ito. Mabubuksan ito ulit ng password nito.
+code_title	Recovery code
+code_body	Kung makalimutan mo ang password mo, bubuksan ng code na ito ang account mo at pipili ka ng bagong password. Isulat ito, o i-save at i-print.\n\nMabubuksan ng sinumang may hawak ng code ang account mo. Wala ito sa amin: kung walang password at walang code, walang makakatulong.
+code_save	I-save para i-print
+code_use	Gamitin ang recovery code ko
+code_opens	Binubuksan ng recovery code mo ang account mo at bawat kopya nito nang walang password.
+code_enter	I-type ang recovery code mo at pumili ng bagong password.
+code_no_copy	Hindi naibabalik ng code lang ang mga contact at mensahe. Kung may file ka ng account, piliin muna ang file.
+fresh_body	Mananatili ang luma mong account sa device na ito. Mabubuksan ito ulit ng password o recovery code nito.
 copy_or_new	Puwede mong buksan ulit ang luma mong account o magsimula sa bago.
 old_delete	Burahin ang lumang account
 old_delete_body	Buburahin ang luma mong account sa device na ito at sa iyong Google backup. Walang makakapagbalik nito, kahit kami. Mabubuksan pa rin ito ng file ng account na na-save mo.
 copy_delete_waits	Binubura ng telepono mo ang lumang kopya sa Google kasabay ng susunod na backup, karaniwang sa loob ng ilang oras. Huwag munang alisin ang app, dahil puwedeng bumalik ang lumang account.
 copy_delete_done	Nabura na ang lumang kopya sa Google.
+msg_code_wrong	Hindi pa tama ang code. Ikumpara ang linya {line} sa isinulat mo.
+msg_code_other	Sa ibang account ang code na ito.
 old_ask	Ibalik ang mga lumang mensahe
 old_ask_body	Nawala ba ang mga mensahe sa chat na ito, halimbawa dahil in-install mong muli ang app? Maipapadala ito sa iyo ng kabilang tao kung papayag siya. Hindi bumabalik ang mga larawan at voice message. Bumabalik lang ang mga mensaheng binura mo para sa sarili mo pagkatapos i-install muli ang app.
 old_ask_text	Nawala ang mga luma kong mensahe. Maipapadala mo ba ulit sa akin ang chat natin?

@@ -398,7 +398,7 @@ copy_never	Még nincs mentés
 copy_no_lock	Állíts be képernyőzárat ezen a telefonon. Anélkül nem kerül másolat a Google-hoz.
 copy_new_contacts	Azóta hozzáadott névjegyek: {n}. Nincsenek abban a fájlban.
 copy_save_file	Új fájl mentése
-copy_settings_note	Minden másolat csak azzal a jelszóval nyílik, amely a készítésekor volt érvényes.
+copy_settings_note	Minden másolat azzal a jelszóval nyílik, amely a készítésekor volt érvényes.
 copy_explain	Olvasd el, melyik mit tud
 copy_welcome	Üdv újra
 copy_found	Megtaláltuk a fiókodat a Google biztonsági mentésedben. Írd be a GhalBol-jelszavadat a megnyitásához.
@@ -406,12 +406,21 @@ copy_file_found	Ez a fiókfájlod. Írd be azt a jelszót, amely a mentésekor v
 copy_open	Fiókom megnyitása
 copy_use_file	Fiókfájlom használata
 copy_new_account	Kezdés új fiókkal
-fresh_body	A régi fiókod ezen az eszközön marad. A jelszava újra megnyitja.
+code_title	Helyreállítási kód
+code_body	Ha elfelejti a jelszavát, ez a kód megnyitja a fiókját, és új jelszót választ. Írja le, vagy mentse el és nyomtassa ki.\n\nAkinél ott a kód, megnyithatja a fiókját. Nálunk nincs meg: a jelszó és a kód nélkül senki sem tud segíteni.
+code_save	Mentés nyomtatáshoz
+code_use	Helyreállítási kódom használata
+code_opens	A helyreállítási kód jelszó nélkül megnyitja a fiókját és annak minden másolatát.
+code_enter	Írja be a helyreállítási kódját, és válasszon új jelszót.
+code_no_copy	A kód egymagában nem hozza vissza a névjegyeket és az üzeneteket. Ha van fiókfájlja, először azt válassza ki.
+fresh_body	A régi fiókod ezen az eszközön marad. A jelszava vagy a helyreállítási kódja újra megnyitja.
 copy_or_new	Újra megnyithatod a régi fiókodat, vagy kezdhetsz egy újjal.
 old_delete	A régi fiók törlése
 old_delete_body	A régi fiókod törlődik erről az eszközről és a Google biztonsági mentésedből. Ezt senki sem tudja visszavonni, még mi sem. Az általad mentett fiókfájl továbbra is megnyitja.
 copy_delete_waits	A telefonod a következő biztonsági mentéskor törli a régi másolatot a Google-nál, általában néhány órán belül. Addig tartsd meg az alkalmazást, különben a régi fiók visszajöhet.
 copy_delete_done	A régi másolat a Google-nál törölve.
+msg_code_wrong	A kód még nem jó. Hasonlítsa össze a(z) {line}. sort azzal, amit leírt.
+msg_code_other	Ez a kód egy másik fiókhoz tartozik.
 old_ask	Régi üzenetek visszaszerzése
 old_ask_body	Elvesztek ennek a csevegésnek az üzenetei, például mert újra telepítetted az alkalmazást? A másik személy elküldheti őket neked, ha beleegyezik. A fotók és a hangüzenetek nem jönnek vissza. Azok az üzenetek, amelyeket csak magadnál töröltél, csak az alkalmazás újratelepítése után jönnek vissza.
 old_ask_text	Elvesztek a régi üzeneteim. El tudod küldeni újra a csevegésünket?

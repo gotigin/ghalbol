@@ -398,7 +398,7 @@ copy_never	Ym pat buh ei ei
 copy_no_lock	Buh ka screen lock ha kane ka phone. Khlem kata, ym don copy ba leit sha Google.
 copy_new_contacts	Ki kontak ba la bsut naduh kata ka por: {n}. Kim don ha kata ka file.
 copy_save_file	Buh ka file thymmai
-copy_settings_note	Man ka copy ka plie tang da ka ktien rieh kaba phi don haba la shna ia ka.
+copy_settings_note	Man ka copy ka plie da ka ktien rieh kaba phi don haba la shna ia ka.
 copy_explain	Pule kaei kaba kawei pa kawei ka leh
 copy_welcome	Khublei ba phi wan phai
 copy_found	Ngi la shem ia ka account jong phi ha ka Google backup jong phi. Thoh ka ktien rieh GhalBol ban plie ia ka.
@@ -406,12 +406,21 @@ copy_file_found	Kane ka dei ka file account jong phi. Thoh ka ktien rieh kaba ph
 copy_open	Plie ia ka account jong nga
 copy_use_file	Pyndonkam ia ka file account jong nga
 copy_new_account	Sdang da ka account thymmai
-fresh_body	Ka account barim jong phi ka sah ha kane ka device. Ka ktien rieh jong ka kan plie biang ia ka.
+code_title	Ka code ban ioh pat
+code_body	Lada phi klet ia ka ktien rieh, kane ka code ka plie ia ka account jong phi bad phi jied ia ka ktien rieh thymmai. Thoh ia ka, lane buh bad print ia ka.\n\nUno uno uba don ia ka code u lah ban plie ia ka account jong phi. Ngi ngim don ia ka: khlem ka ktien rieh bad khlem ka code, ym don ba lah ban iarap.
+code_save	Buh ban print
+code_use	Pyndonkam ia ka code ban ioh pat jong nga
+code_opens	Ka code ban ioh pat jong phi ka plie ia ka account bad ia man ka copy jong ka khlem ka ktien rieh.
+code_enter	Thoh ia ka code ban ioh pat jong phi bad jied ia ka ktien rieh thymmai.
+code_no_copy	Ka code marwei kam wanrah pat ia ki contact bad ki khubor. Lada phi don ka file account, jied nyngkong ia ka file.
+fresh_body	Ka account barim jong phi ka sah ha kane ka device. Ka ktien rieh lane ka code ban ioh pat jong ka kan plie biang ia ka.
 copy_or_new	Phi lah ban plie biang ia ka account barim ne sdang da kaba thymmai.
 old_delete	Pyndam ia ka account barim
 old_delete_body	Yn pyndam ia ka account barim jong phi na kane ka device bad na ka Google backup jong phi. Ym don ba lah ban wanphai ia kane, wat ngi ruh em. Ka file account ba phi la buh ka dang lah ban plie ia ka.
 copy_delete_waits	Ka phone jong phi ka pyndam ia ka copy barim ha Google bad ka backup kaba bud, katba ju long hapoh katto katne ki kynta. Buh ia ka app haduh kata ka por, lymne ka account barim ka lah ban wanphai.
 copy_delete_done	La pyndam ia ka copy barim ha Google.
+msg_code_wrong	Ka code kam pat dei. Ianujor ia ka lain {line} bad kaei kaba phi la thoh.
+msg_code_other	Kane ka code ka dei jong kawei pat ka account.
 old_ask	Ioh pat ia ki message barim
 old_ask_body	Hato phi la duh ia ki message jong kane ka chat, kum ba phi la install biang ia ka app? Uta uwei pat u briew u lah ban phah ia ki sha phi lada u mynjur. Ki dur bad ki message ktien kim wan phai. Ki message ba phi la pyndam tang na ka bynta lade ki wan phai tang hadien ba la install biang ia ka app.
 old_ask_text	Ki message barim jong nga ki la jah. Phi lah ban phah biang ia ka chat jong ngi?

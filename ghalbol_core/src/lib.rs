@@ -106,6 +106,7 @@ mod incoming_call_android;
 #[cfg(not(target_arch = "wasm32"))]
 mod incoming_call_notify;
 mod keystore_v1;
+mod recovery_code;
 mod local_media;
 mod local_store;
 mod flutter_upgrade;

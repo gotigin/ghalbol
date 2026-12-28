@@ -398,7 +398,7 @@ copy_never	Intet gemt endnu
 copy_no_lock	Slå en skærmlås til på denne telefon. Uden den sendes ingen kopi til Google.
 copy_new_contacts	Kontakter tilføjet siden: {n}. De er ikke i den fil.
 copy_save_file	Gem en ny fil
-copy_settings_note	Hver kopi åbnes kun med den adgangskode, du havde, da den blev lavet.
+copy_settings_note	Hver kopi åbnes med den adgangskode, du havde, da den blev lavet.
 copy_explain	Læs, hvad de to gør
 copy_welcome	Velkommen tilbage
 copy_found	Vi fandt din konto i din Google-sikkerhedskopi. Indtast din GhalBol-adgangskode for at åbne den.
@@ -406,12 +406,21 @@ copy_file_found	Dette er din kontofil. Indtast den adgangskode, du havde, da du 
 copy_open	Åbn min konto
 copy_use_file	Brug min kontofil
 copy_new_account	Start med en ny konto
-fresh_body	Din gamle konto bliver på denne enhed. Dens adgangskode åbner den igen.
+code_title	Gendannelseskode
+code_body	Hvis du glemmer din adgangskode, åbner denne kode din konto, og du vælger en ny adgangskode. Skriv den ned, eller gem den og print den.\n\nAlle, der har koden, kan åbne din konto. Vi har den ikke: Uden adgangskoden og uden koden kan ingen hjælpe.
+code_save	Gem til print
+code_use	Brug min gendannelseskode
+code_opens	Din gendannelseskode åbner din konto og hver kopi af den uden adgangskoden.
+code_enter	Skriv din gendannelseskode, og vælg en ny adgangskode.
+code_no_copy	Koden alene bringer ikke kontakter og beskeder tilbage. Hvis du har en kontofil, så vælg filen først.
+fresh_body	Din gamle konto bliver på denne enhed. Dens adgangskode eller gendannelseskode åbner den igen.
 copy_or_new	Du kan åbne din gamle konto igen eller starte med en ny.
 old_delete	Slet den gamle konto
 old_delete_body	Din gamle konto bliver slettet fra denne enhed og fra din Google-sikkerhedskopi. Ingen kan fortryde det, heller ikke os. En kontofil, som du har gemt, åbner den stadig.
 copy_delete_waits	Din telefon sletter den gamle kopi hos Google ved næste sikkerhedskopiering, som regel inden for få timer. Behold appen indtil da, ellers kan den gamle konto komme tilbage.
 copy_delete_done	Den gamle kopi hos Google er slettet.
+msg_code_wrong	Koden er ikke rigtig endnu. Sammenlign linje {line} med det, du skrev ned.
+msg_code_other	Denne kode hører til en anden konto.
 old_ask	Få gamle beskeder tilbage
 old_ask_body	Har du mistet beskederne i denne chat, for eksempel fordi du har installeret appen igen? Den anden person kan sende dem til dig, hvis vedkommende siger ja. Fotos og talebeskeder kommer ikke tilbage. Beskeder, som du kun har slettet for dig selv, kommer kun tilbage, når appen er blevet installeret igen.
 old_ask_text	Mine gamle beskeder er væk. Kan du sende mig vores chat igen?

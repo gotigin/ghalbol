@@ -30,6 +30,7 @@ impl MatchEvent for App {
         self.on_only_chat_actions(cx, actions);
         self.on_live_actions(cx, actions);
         self.on_copies_actions(cx, actions);
+        self.on_code_actions(cx, actions);
         self.on_invite_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.on_forward_actions(cx, actions);
@@ -108,10 +109,10 @@ impl MatchEvent for App {
             self.add_alias = text;
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
-            if self.create_new && (self.bring_back_account(cx) || self.bring_back_copy(cx)) {
+            if !self.by_code && self.create_new && (self.bring_back_account(cx) || self.bring_back_copy(cx)) {
                 // It asks for its password again.
-            } else if self.account_here() || self.has_copy_to_open() {
-                if self.use_key || self.confirm_delete || self.forgot {
+            } else if self.by_code || self.account_here() || self.has_copy_to_open() {
+                if self.use_key || self.by_code || self.confirm_delete || self.forgot {
                     self.close_unlock_question(cx);
                 } else {
                     self.forgot = true;

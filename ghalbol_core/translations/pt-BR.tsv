@@ -398,7 +398,7 @@ copy_never	Nada salvo ainda
 copy_no_lock	Defina um bloqueio de tela neste celular. Sem ele, nenhuma cópia vai para o Google.
 copy_new_contacts	Contatos adicionados desde então: {n}. Eles não estão nesse arquivo.
 copy_save_file	Salvar um arquivo novo
-copy_settings_note	Cada cópia só abre com a senha que você tinha quando ela foi feita.
+copy_settings_note	Cada cópia abre com a senha que você tinha quando ela foi feita.
 copy_explain	Ler o que cada uma faz
 copy_welcome	Que bom ter você de volta
 copy_found	Encontramos sua conta no seu backup do Google. Digite sua senha do GhalBol para abri-la.
@@ -406,12 +406,21 @@ copy_file_found	Este é o arquivo da sua conta. Digite a senha que você tinha q
 copy_open	Abrir minha conta
 copy_use_file	Usar o arquivo da minha conta
 copy_new_account	Começar com uma conta nova
-fresh_body	Sua conta antiga fica neste aparelho. A senha dela abre a conta de novo.
+code_title	Código de recuperação
+code_body	Se você esquecer a senha, este código abre sua conta e você escolhe uma senha nova. Anote-o, ou salve e imprima.\n\nQuem tiver o código pode abrir sua conta. Nós não o temos: sem a senha e sem o código, ninguém pode ajudar.
+code_save	Salvar para imprimir
+code_use	Usar meu código de recuperação
+code_opens	Seu código de recuperação abre sua conta e todas as cópias dela sem a senha.
+code_enter	Digite seu código de recuperação e escolha uma senha nova.
+code_no_copy	O código sozinho não traz de volta contatos e mensagens. Se você tem um arquivo da conta, escolha primeiro o arquivo.
+fresh_body	Sua conta antiga fica neste aparelho. A senha ou o código de recuperação dela abre a conta de novo.
 copy_or_new	Você pode abrir sua conta antiga de novo ou começar com uma nova.
 old_delete	Excluir a conta antiga
 old_delete_body	Sua conta antiga será excluída deste aparelho e do seu backup do Google. Ninguém pode desfazer isso, nem mesmo nós. Um arquivo da conta que você salvou ainda a abre.
 copy_delete_waits	Seu celular exclui a cópia antiga no Google no próximo backup, geralmente em poucas horas. Mantenha o app até lá, ou a conta antiga pode voltar.
 copy_delete_done	A cópia antiga no Google foi excluída.
+msg_code_wrong	O código ainda não está certo. Compare a linha {line} com o que você anotou.
+msg_code_other	Este código é de outra conta.
 old_ask	Recuperar mensagens antigas
 old_ask_body	Você perdeu as mensagens desta conversa, por exemplo porque instalou o aplicativo de novo? A outra pessoa pode enviá-las a você, se concordar. Fotos e mensagens de voz não voltam. As mensagens que você apagou só para você voltam somente depois de instalar o aplicativo de novo.
 old_ask_text	Minhas mensagens antigas sumiram. Você pode me enviar nossa conversa de novo?

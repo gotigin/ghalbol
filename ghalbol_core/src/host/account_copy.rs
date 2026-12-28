@@ -15,6 +15,8 @@ use crate::preferences_v1::{copies_get, copies_update};
 use crate::session_runtime::unlocked_identity_clone;
 
 pub use crate::account_copy::MAX_FILE_BYTES as MAX_ACCOUNT_FILE_BYTES;
+pub use crate::account_copy::OTHER_KEY;
+pub use crate::recovery_code::{as_on_paper as code_as_on_paper, read as read_recovery_code};
 
 /// Why the phone could not put the copy in the Google backup.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -238,6 +240,19 @@ fn open(app_namespace: &str, source: CopySource, opener: &Opener<'_>) -> Result<
         Err(e) => crate::flow_log::warn("Copy", format!("not everything was put back: {e}")),
     }
     Ok(session)
+}
+
+/// The recovery code of the account that is open. Show it only to somebody who has just typed the
+/// password, made the account, or otherwise proved to be its owner.
+pub fn recovery_code() -> Result<zeroize::Zeroizing<String>, String> {
+    crate::recovery_code::write(&unlocked_identity_clone()?)
+}
+
+/// Whether to show the recovery code now, unasked. True once for an account.
+pub fn take_code_offer(app_namespace: &str) -> bool {
+    let cfg = cfg(app_namespace);
+    let offered = copies_get(&cfg).map_or(true, |c| c.code_offered);
+    !offered && copies_update(&cfg, |c| c.code_offered = true).is_ok()
 }
 
 /// The password changed: the copy in the Google backup opens with the new one from now on.

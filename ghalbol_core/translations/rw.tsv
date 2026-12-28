@@ -398,7 +398,7 @@ copy_never	Nta kirabikwa
 copy_no_lock	Shyira urufunguzo rwa ecran kuri iyi telefoni. Rutariho, nta kopi ijya kuri Google.
 copy_new_contacts	Abongeweho kuva icyo gihe: {n}. Ntibari muri iyo dosiye.
 copy_save_file	Bika dosiye nshya
-copy_settings_note	Buri kopi ifungurwa gusa n'ijambobanga wari ufite igihe yakorwaga.
+copy_settings_note	Buri kopi ifungurwa n'ijambobanga wari ufite igihe yakorwaga.
 copy_explain	Soma icyo buri imwe ikora
 copy_welcome	Murakaza neza nanone
 copy_found	Twabonye konti yawe mu bubiko bwawe bwa Google. Andika ijambobanga rya GhalBol kugira ngo uyifungure.
@@ -406,12 +406,21 @@ copy_file_found	Iyi ni dosiye ya konti yawe. Andika ijambobanga wari ufite igihe
 copy_open	Fungura konti yanjye
 copy_use_file	Koresha dosiye ya konti yanjye
 copy_new_account	Tangirira kuri konti nshya
-fresh_body	Konti yawe ya kera iguma kuri iki gikoresho. Ijambobanga ryayo ryongera kuyifungura.
+code_title	Kode yo kugarura konti
+code_body	Niwibagirwa ijambobanga, iyi kode ifungura konti yawe ugahitamo ijambobanga rishya. Yandike, cyangwa uyibike uyicapishe.\n\nUmuntu wese ufite iyi kode ashobora gufungura konti yawe. Twe ntayo dufite: nta jambobanga nta na kode, nta muntu ushobora gufasha.
+code_save	Bika kugira ngo ucapishe
+code_use	Koresha kode yanjye yo kugarura konti
+code_opens	Kode yawe yo kugarura konti ifungura konti yawe na buri kopi yayo nta jambobanga.
+code_enter	Andika kode yawe yo kugarura konti uhitemo ijambobanga rishya.
+code_no_copy	Kode yonyine ntigarura abo muvugana n'ubutumwa. Niba ufite dosiye ya konti, banza uhitemo iyo dosiye.
+fresh_body	Konti yawe ya kera iguma kuri iki gikoresho. Ijambobanga ryayo cyangwa kode yayo yongera kuyifungura.
 copy_or_new	Ushobora kongera gufungura konti yawe ya kera cyangwa ugatangira indi nshya.
 old_delete	Siba konti ya kera
 old_delete_body	Konti yawe ya kera izasibwa kuri iki gikoresho no mu bubiko bwawe bwa Google. Nta muntu ushobora kubisubiza inyuma, natwe ntitwabishobora. Dosiye ya konti wabitse iracyayifungura.
 copy_delete_waits	Telefoni yawe isiba kopi ya kera iri kuri Google igihe yongeye kubika, akenshi mu masaha make. Gumana porogaramu kugeza icyo gihe, bitabaye ibyo konti ya kera ishobora kugaruka.
 copy_delete_done	Kopi ya kera yari kuri Google yasibwe.
+msg_code_wrong	Kode ntiraba yo. Gereranya umurongo {line} n'ibyo wanditse.
+msg_code_other	Iyi kode ni iy'indi konti.
 old_ask	Garura ubutumwa bwa kera
 old_ask_body	Ese wabuze ubutumwa bw'iki kiganiro, urugero kuko wongeye gushyiramo porogaramu? Undi muntu ashobora kubukoherereza abyemeye. Amafoto n'ubutumwa bw'ijwi ntibigaruka. Ubutumwa wasibye kuri wowe gusa bugaruka ari uko porogaramu yongeye gushyirwamo.
 old_ask_text	Ubutumwa bwanjye bwa kera bwabuze. Ushobora kongera kunyoherereza ikiganiro cyacu?

@@ -398,7 +398,7 @@ copy_never	Hakuna kilichohifadhiwa bado
 copy_no_lock	Weka kifunga skrini kwenye simu hii. Bila hicho, hakuna nakala inayoenda Google.
 copy_new_contacts	Anwani zilizoongezwa tangu hapo: {n}. Hazimo kwenye faili hiyo.
 copy_save_file	Hifadhi faili mpya
-copy_settings_note	Kila nakala hufunguka tu kwa nenosiri ulilokuwa nalo ilipotengenezwa.
+copy_settings_note	Kila nakala hufunguka kwa nenosiri ulilokuwa nalo ilipotengenezwa.
 copy_explain	Soma kila moja inafanya nini
 copy_welcome	Karibu tena
 copy_found	Tumepata akaunti yako katika hifadhi yako ya Google. Weka nenosiri lako la GhalBol ili kuifungua.
@@ -406,12 +406,21 @@ copy_file_found	Hii ni faili ya akaunti yako. Weka nenosiri ulilokuwa nalo ulipo
 copy_open	Fungua akaunti yangu
 copy_use_file	Tumia faili ya akaunti yangu
 copy_new_account	Anza na akaunti mpya
-fresh_body	Akaunti yako ya zamani inabaki kwenye kifaa hiki. Nenosiri lake huifungua tena.
+code_title	Msimbo wa kurejesha
+code_body	Ukisahau nenosiri, msimbo huu hufungua akaunti yako nawe unachagua nenosiri jipya. Uandike, au uuhifadhi na uuchapishe.\n\nYeyote aliye na msimbo anaweza kufungua akaunti yako. Sisi hatuna: bila nenosiri na bila msimbo, hakuna anayeweza kusaidia.
+code_save	Hifadhi ili kuchapisha
+code_use	Tumia msimbo wangu wa kurejesha
+code_opens	Msimbo wako wa kurejesha hufungua akaunti yako na kila nakala yake bila nenosiri.
+code_enter	Andika msimbo wako wa kurejesha na uchague nenosiri jipya.
+code_no_copy	Msimbo pekee haurudishi anwani na ujumbe. Ukiwa na faili ya akaunti, chagua faili kwanza.
+fresh_body	Akaunti yako ya zamani inabaki kwenye kifaa hiki. Nenosiri lake au msimbo wake wa kurejesha huifungua tena.
 copy_or_new	Unaweza kufungua tena akaunti yako ya zamani au kuanza na mpya.
 old_delete	Futa akaunti ya zamani
 old_delete_body	Akaunti yako ya zamani itafutwa kwenye kifaa hiki na kwenye hifadhi yako ya Google. Hakuna anayeweza kutengua hili, hata sisi. Faili ya akaunti uliyohifadhi bado inaifungua.
 copy_delete_waits	Simu yako hufuta nakala ya zamani iliyo Google wakati wa kuhifadhi kunakofuata, kwa kawaida ndani ya saa chache. Usiondoe programu hadi wakati huo, la sivyo akaunti ya zamani inaweza kurudi.
 copy_delete_done	Nakala ya zamani iliyokuwa Google imefutwa.
+msg_code_wrong	Msimbo bado si sahihi. Linganisha mstari {line} na ulichoandika.
+msg_code_other	Msimbo huu ni wa akaunti nyingine.
 old_ask	Rudisha ujumbe wa zamani
 old_ask_body	Je, umepoteza ujumbe wa gumzo hili, kwa mfano kwa sababu umesakinisha programu tena? Mtu mwingine anaweza kukutumia akikubali. Picha na ujumbe wa sauti haurudi. Ujumbe uliofuta kwako tu unarudi tu baada ya programu kusakinishwa tena.
 old_ask_text	Ujumbe wangu wa zamani umepotea. Unaweza kunitumia gumzo letu tena?

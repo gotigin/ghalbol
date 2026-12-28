@@ -398,7 +398,7 @@ copy_never	Ende asgjë e ruajtur
 copy_no_lock	Vendosni kyçje ekrani në këtë telefon. Pa të, asnjë kopje nuk shkon te Google.
 copy_new_contacts	Kontakte të shtuara që atëherë: {n}. Nuk janë në atë skedar.
 copy_save_file	Ruaj një skedar të ri
-copy_settings_note	Çdo kopje hapet vetëm me fjalëkalimin që kishit kur u bë.
+copy_settings_note	Çdo kopje hapet me fjalëkalimin që kishit kur u bë.
 copy_explain	Lexo çfarë bën secila
 copy_welcome	Mirë se u kthyet
 copy_found	E gjetëm llogarinë tuaj në kopjen tuaj rezervë të Google. Shkruani fjalëkalimin e GhalBol për ta hapur.
@@ -406,12 +406,21 @@ copy_file_found	Ky është skedari i llogarisë suaj. Shkruani fjalëkalimin që
 copy_open	Hap llogarinë time
 copy_use_file	Përdor skedarin e llogarisë sime
 copy_new_account	Fillo me një llogari të re
-fresh_body	Llogaria juaj e vjetër mbetet në këtë pajisje. Fjalëkalimi i saj e hap përsëri.
+code_title	Kodi i rikuperimit
+code_body	Nëse harroni fjalëkalimin, ky kod e hap llogarinë tuaj dhe ju zgjidhni një fjalëkalim të ri. Shkruajeni, ose ruajeni dhe printojeni.\n\nKushdo që e ka kodin mund ta hapë llogarinë tuaj. Ne nuk e kemi: pa fjalëkalimin dhe pa kodin, askush nuk mund të ndihmojë.
+code_save	Ruaj për printim
+code_use	Përdor kodin tim të rikuperimit
+code_opens	Kodi i rikuperimit e hap llogarinë tuaj dhe çdo kopje të saj pa fjalëkalimin.
+code_enter	Shkruani kodin e rikuperimit dhe zgjidhni një fjalëkalim të ri.
+code_no_copy	Vetëm kodi nuk i kthen kontaktet dhe mesazhet. Nëse keni një skedar të llogarisë, zgjidhni më parë skedarin.
+fresh_body	Llogaria juaj e vjetër mbetet në këtë pajisje. Fjalëkalimi ose kodi i saj i rikuperimit e hap përsëri.
 copy_or_new	Mund ta hapni përsëri llogarinë tuaj të vjetër ose të filloni me një të re.
 old_delete	Fshi llogarinë e vjetër
 old_delete_body	Llogaria juaj e vjetër do të fshihet nga kjo pajisje dhe nga kopja juaj rezervë e Google. Askush nuk mund ta zhbëjë këtë, as ne. Një skedar i llogarisë që keni ruajtur e hap ende.
 copy_delete_waits	Telefoni juaj e fshin kopjen e vjetër te Google me kopjen rezervë të radhës, zakonisht brenda pak orësh. Mbajeni aplikacionin deri atëherë, përndryshe llogaria e vjetër mund të kthehet.
 copy_delete_done	Kopja e vjetër te Google u fshi.
+msg_code_wrong	Kodi nuk është ende i saktë. Krahasoni rreshtin {line} me atë që keni shkruar.
+msg_code_other	Ky kod i përket një llogarie tjetër.
 old_ask	Kthe mesazhet e vjetra
 old_ask_body	I humbët mesazhet e kësaj bisede, për shembull sepse e instaluat sërish aplikacionin? Personi tjetër mund t'jua dërgojë, nëse pranon. Fotot dhe mesazhet zanore nuk kthehen. Mesazhet që i fshitë vetëm për vete kthehen vetëm pasi aplikacioni të instalohet sërish.
 old_ask_text	Mesazhet e mia të vjetra humbën. A mund të ma dërgosh sërish bisedën tonë?

@@ -398,7 +398,7 @@ copy_never	E chekwabeghị ihe ọ bụla
 copy_no_lock	Tinye mkpọchi ihuenyo na ekwentị a. Na-enweghị ya, ọ dịghị nnomi na-aga Google.
 copy_new_contacts	Kọntaktị e tinyere kemgbe ahụ: {n}. Ha anọghị na faịlụ ahụ.
 copy_save_file	Chekwaa faịlụ ọhụrụ
-copy_settings_note	Nnomi ọ bụla na-emepe naanị site na okwuntughe i nwere mgbe e mere ya.
+copy_settings_note	Nnomi ọ bụla na-eji okwuntughe i nwere mgbe e mere ya emepe.
 copy_explain	Gụọ ihe nke ọ bụla na-eme
 copy_welcome	Nnọọ ọzọ
 copy_found	Anyị hụrụ akaụntụ gị na ndabere Google gị. Tinye okwuntughe GhalBol gị iji mepee ya.
@@ -406,12 +406,21 @@ copy_file_found	Nke a bụ faịlụ akaụntụ gị. Tinye okwuntughe i nwere 
 copy_open	Mepee akaụntụ m
 copy_use_file	Jiri faịlụ akaụntụ m
 copy_new_account	Jiri akaụntụ ọhụrụ malite
-fresh_body	Akaụntụ ochie gị ga-anọgide na ngwaọrụ a. Okwuntughe ya ga-emeghe ya ọzọ.
+code_title	Koodu mgbake
+code_body	Ọ bụrụ na i chefuo okwuntughe gị, koodu a na-emeghe akaụntụ gị, ị họrọzie okwuntughe ọhụrụ. Dee ya n'akwụkwọ, ma ọ bụ chekwaa ya bipụta ya.\n\nOnye ọ bụla nwere koodu ahụ nwere ike imeghe akaụntụ gị. Anyị enweghị ya: na-enweghị okwuntughe na koodu ahụ, ọ dịghị onye nwere ike inye aka.
+code_save	Chekwaa iji bipụta
+code_use	Jiri koodu mgbake m
+code_opens	Koodu mgbake gị na-emeghe akaụntụ gị na nnomi ya ọ bụla na-enweghị okwuntughe.
+code_enter	Dee koodu mgbake gị ma họrọ okwuntughe ọhụrụ.
+code_no_copy	Naanị koodu ahụ anaghị eweghachi kọntaktị na ozi. Ọ bụrụ na i nwere faịlụ akaụntụ, buru ụzọ họrọ faịlụ ahụ.
+fresh_body	Akaụntụ ochie gị ga-anọgide na ngwaọrụ a. Okwuntughe ya ma ọ bụ koodu mgbake ya ga-emeghe ya ọzọ.
 copy_or_new	Ị nwere ike imeghe akaụntụ ochie gị ọzọ ma ọ bụ jiri nke ọhụrụ malite.
 old_delete	Hichapụ akaụntụ ochie
 old_delete_body	A ga-ehichapụ akaụntụ ochie gị na ngwaọrụ a nakwa na ndabere Google gị. O nweghị onye nwere ike ịmegharị nke a, ọbụna anyị. Faịlụ akaụntụ ị chekwara ka ga-emeghe ya.
 copy_delete_waits	Ekwentị gị na-ehichapụ nnomi ochie dị na Google mgbe ọ na-eme ndabere na-esote, ọ na-abụkarị n'ime awa ole na ole. Debe ngwa a ruo mgbe ahụ, ma ọ bụghị ya, akaụntụ ochie nwere ike ịlọghachi.
 copy_delete_done	Ehichapụla nnomi ochie dị na Google.
+msg_code_wrong	Koodu ahụ ezighị ezi ugbu a. Jiri ahịrị {line} tụnyere ihe i dere.
+msg_code_other	Koodu a bụ nke akaụntụ ọzọ.
 old_ask	Weghachi ozi ochie
 old_ask_body	Ozi nke mkparịta ụka a furu gị, dịka n'ihi na ị wụnyere ngwa ahụ ọzọ? Onye nke ọzọ nwere ike izitere gị ha ma o kwere. Foto na ozi olu anaghị alọta. Ozi ị hichapụrụ naanị maka onwe gị na-alọta naanị mgbe a wụnyechara ngwa ahụ ọzọ.
 old_ask_text	Ozi ochie m efuola. Ị nwere ike izitere m mkparịta ụka anyị ọzọ?

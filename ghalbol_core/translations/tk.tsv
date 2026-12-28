@@ -376,7 +376,7 @@ copy_never	Entek hiç zat saklanmady
 copy_no_lock	Bu telefonda ekran gulpuny goýuň. Onsuz Google-a nusga gitmeýär.
 copy_new_contacts	Şondan bäri goşulan kontaktlar: {n}. Olar ol faýlda ýok.
 copy_save_file	Täze faýl sakla
-copy_settings_note	Her nusga diňe ýasalan wagtyndaky parolyňyz bilen açylýar.
+copy_settings_note	Her nusga ýasalan wagtyndaky parolyňyz bilen açylýar.
 copy_explain	Her biriniň näme edýändigini oka
 copy_welcome	Hoş geldiňiz, gaýdyp geleniňize
 copy_found	Hasabyňyzy Google ätiýaçlyk nusgaňyzda tapdyk. Ony açmak üçin GhalBol parolyňyzy giriziň.
@@ -384,12 +384,21 @@ copy_file_found	Bu siziň hasap faýlyňyz. Ony saklan wagtyňyzdaky parolyňyzy
 copy_open	Hasabymy aç
 copy_use_file	Hasap faýlymy ulan
 copy_new_account	Täze hasap bilen başla
-fresh_body	Köne hasabyňyz şu enjamda galýar. Onuň paroly ony täzeden açýar.
+code_title	Dikeltmek kody
+code_body	Parolyňyzy ýatdan çykarsaňyz, bu kod hasabyňyzy açýar we siz täze parol saýlaýarsyňyz. Ony ýazyp alyň ýa-da ýatda saklap, çap ediň.\n\nKody bolan islendik adam hasabyňyzy açyp biler. Bizde ol ýok: parolsyz we kodsuz hiç kim kömek edip bilmez.
+code_save	Çap etmek üçin ýatda sakla
+code_use	Dikeltmek kodumy ulan
+code_opens	Dikeltmek kody hasabyňyzy we onuň her nusgasyny parolsyz açýar.
+code_enter	Dikeltmek koduňyzy ýazyň we täze parol saýlaň.
+code_no_copy	Diňe kod kontaktlary we habarlary yzyna getirmeýär. Hasap faýlyňyz bar bolsa, ilki faýly saýlaň.
+fresh_body	Köne hasabyňyz şu enjamda galýar. Onuň paroly ýa-da dikeltmek kody ony täzeden açýar.
 copy_or_new	Köne hasabyňyzy täzeden açyp ýa-da täzesi bilen başlap bilersiňiz.
 old_delete	Köne hasaby poz
 old_delete_body	Köne hasabyňyz bu enjamdan we Google ätiýaçlyk nusgaňyzdan pozular. Muny hiç kim yzyna gaýtaryp bilmez, hatda biz hem. Saklan hasap faýlyňyz ony şonda-da açar.
 copy_delete_waits	Telefonyňyz Google-daky köne nusgany indiki ätiýaçlyk nusga bilen pozýar, adatça birnäçe sagadyň içinde. Şoňa çenli programmany saklaň, ýogsam köne hasap gaýdyp gelip biler.
 copy_delete_done	Google-daky köne nusga pozuldy.
+msg_code_wrong	Kod entek dogry däl. {line}-nji setiri ýazyp alanyňyz bilen deňeşdiriň.
+msg_code_other	Bu kod başga hasaba degişli.
 old_ask	Köne habarlary yzyna al
 old_ask_body	Bu söhbetdäki habarlar ýitdimi, mysal üçin, programmany täzeden gurnanyňyz üçin? Beýleki adam razy bolsa, olary size iberip biler. Suratlar we sesli habarlar yzyna gelmeýär. Diňe özüňiz üçin pozan habarlaryňyz diňe programma täzeden gurnalandan soň yzyna gelýär.
 old_ask_text	Köne habarlarym ýitdi. Söhbetimizi maňa ýene iberip bilersiňmi?

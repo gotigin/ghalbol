@@ -398,7 +398,7 @@ copy_never	Ba a ajiye komai ba tukuna
 copy_no_lock	Saita makullin allo a wannan wayar. Idan babu shi, babu kwafin da ke zuwa Google.
 copy_new_contacts	Lambobin da aka ƙara tun daga lokacin: {n}. Ba sa cikin wannan fayil.
 copy_save_file	Ajiye sabon fayil
-copy_settings_note	Kowane kwafi yana buɗewa ne kawai da kalmar wucewar da kake da ita lokacin da aka yi shi.
+copy_settings_note	Kowane kwafi yana buɗewa da kalmar wucewar da kake da ita lokacin da aka yi shi.
 copy_explain	Karanta abin da kowanne yake yi
 copy_welcome	Barka da dawowa
 copy_found	Mun sami asusunka a madadin Google naka. Shigar da kalmar wucewarka ta GhalBol don buɗe shi.
@@ -406,12 +406,21 @@ copy_file_found	Wannan shi ne fayil ɗin asusunka. Shigar da kalmar wucewar da k
 copy_open	Buɗe asusuna
 copy_use_file	Yi amfani da fayil ɗin asusuna
 copy_new_account	Fara da sabon asusu
-fresh_body	Tsohon asusunka yana nan a wannan na'urar. Kalmar wucewarsa za ta sake buɗe shi.
+code_title	Lambar dawo da asusu
+code_body	Idan ka manta kalmar wucewarka, wannan lambar tana buɗe asusunka, sai ka zaɓi sabuwar kalmar wucewa. Rubuta ta, ko ka adana ta ka buga ta.\n\nDuk wanda yake da lambar zai iya buɗe asusunka. Mu ba mu da ita: ba tare da kalmar wucewa ba kuma ba tare da lambar ba, ba wanda zai iya taimako.
+code_save	Adana don bugawa
+code_use	Yi amfani da lambar dawo da asusuna
+code_opens	Lambar dawo da asusunka tana buɗe asusunka da kowane kwafinsa ba tare da kalmar wucewa ba.
+code_enter	Rubuta lambar dawo da asusunka ka zaɓi sabuwar kalmar wucewa.
+code_no_copy	Lambar kaɗai ba ta dawo da lambobin mutane da saƙonni. Idan kana da fayil ɗin asusu, fara zaɓar fayil ɗin.
+fresh_body	Tsohon asusunka yana nan a wannan na'urar. Kalmar wucewarsa ko lambar dawo da shi za ta sake buɗe shi.
 copy_or_new	Za ka iya sake buɗe tsohon asusunka ko ka fara da sabo.
 old_delete	Share tsohon asusu
 old_delete_body	Za a share tsohon asusunka daga wannan na'urar da kuma madadin Google naka. Ba wanda zai iya mayar da wannan, ko mu ma. Fayil ɗin asusu da ka ajiye zai iya buɗe shi har yanzu.
 copy_delete_waits	Wayarka tana share tsohon kwafin a Google tare da madadi na gaba, yawanci cikin 'yan sa'o'i. Ka bar manhajar har zuwa lokacin, in ba haka ba tsohon asusun zai iya dawowa.
 copy_delete_done	An share tsohon kwafin a Google.
+msg_code_wrong	Lambar ba ta yi daidai ba tukuna. Kwatanta layi {line} da abin da ka rubuta.
+msg_code_other	Wannan lambar ta wani asusu ce.
 old_ask	Dawo da tsofaffin saƙonni
 old_ask_body	Ka rasa saƙonnin wannan hira, misali saboda ka sake shigar da manhajar? Ɗayan mutumin zai iya aika maka su idan ya yarda. Hotuna da saƙonnin murya ba sa dawowa. Saƙonnin da ka goge wa kanka kawai suna dawowa ne kawai bayan an sake shigar da manhajar.
 old_ask_text	Tsofaffin saƙonnina sun ɓace. Za ka iya sake aiko mini hirarmu?

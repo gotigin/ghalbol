@@ -398,7 +398,7 @@ copy_never	Manaraq imapas waqaychasqachu
 copy_no_lock	Kay telefonopi qhawana wichq'anata churay. Mana chaywanqa manan ima kopiapas Googleman rinchu.
 copy_new_contacts	Chaymanta yapasqa kontaktokuna: {n}. Manan chay willañiqipichu kanku.
 copy_save_file	Musuq willañiqita waqaychay
-copy_settings_note	Sapa kopiaqa ruwasqa kaptin pakasqa simiykillawanmi kichakun.
+copy_settings_note	Sapa kopiaqa ruwasqa kaptin pakasqa simiykiwan kichakun.
 copy_explain	Sapanka imata ruwasqanta ñawinchay
 copy_welcome	Allin kutimuy
 copy_found	Cuentaykita Google waqaychasqaykipi tarirqayku. Kichanaykipaq GhalBol pakasqa simiykita qillqay.
@@ -406,12 +406,21 @@ copy_file_found	Kayqa cuentaykipa willañiqinmi. Waqaychasqayki pacha pakasqa si
 copy_open	Cuentayta kichay
 copy_use_file	Cuentaypa willañiqinta llamk'achiy
 copy_new_account	Musuq cuentawan qallariy
-fresh_body	Ñawpa cuentaykiqa kay aparatopim qhipan. Pakasqa simiyninmi musuqmanta kichan.
+code_title	Kutichiq codigo
+code_body	Pakasqa simiykita qunqaptiykiqa, kay codigo cuentaykita kichan, hinaspa musuq pakasqa simita akllanki. Papelpi qillqay, utaq waqaychaspa imprimiy.\n\nPipas kay codigoyuqqa cuentaykita kichayta atinmi. Ñuqaykuqa manam kapuwankuchu: mana pakasqa simiwan mana codigowanqa manam pipas yanapayta atinchu.
+code_save	Impriminapaq waqaychay
+code_use	Kutichiq codigoyta llamk'achiy
+code_opens	Kutichiq codigoykiqa cuentaykita, llapan kopiankunatapas mana pakasqa simiwan kichan.
+code_enter	Kutichiq codigoykita qillqay, musuq pakasqa simita akllay.
+code_no_copy	Codigollaqa manam contactokunata willakuykunatapas kutichimunchu. Cuentaypa willañiqin kaptinqa, ñawpaqta chayta akllay.
+fresh_body	Ñawpa cuentaykiqa kay aparatopim qhipan. Pakasqa simiyninmi utaq kutichiq codigonmi musuqmanta kichan.
 copy_or_new	Ñawpa cuentaykita musuqmanta kichayta atinki utaq musuqwan qallariyta.
 old_delete	Ñawpa cuentata pichay
 old_delete_body	Ñawpa cuentaykiqa kay antachamanta Google waqaychasqaykimantapas pichasqam kanqa. Manam pipas kutichiyta atinchu, ñuqaykupas manam. Waqaychasqayki cuenta willañiqiqa kichanraqmi.
 copy_delete_waits	Telefonoykiqa Googlepi ñawpa kopiata qatiq waqaychaywan pichan, yaqa sapa kutim iskay kimsa horakunallapi. Chaykama ama aplicacionta qichuychu, mana chayqa ñawpa cuentaqa kutimunmanmi.
 copy_delete_done	Googlepi ñawpa kopiaqa pichasqañam.
+msg_code_wrong	Codigoqa manaraqmi allinchu. {line} siq'ita qillqasqaykiwan tupachiy.
+msg_code_other	Kay codigoqa huk cuentapam.
 old_ask	Ñawpa willaykunata kutichimuy
 old_ask_body	¿Kay rimanakuypa willayninkuna chinkarqanchu, appta musuqmanta churasqaykirayku? Huk runaqa apachimusunkiman munaspanqa. Fotokuna, kunka willaykunapas manan kutimunchu. Qanllapaq pichasqayki willaykunaqa appta musuqmanta churasqa qhepallatan kutimun.
 old_ask_text	Ñawpa willayniykuna chinkarqun. ¿Rimanakuyninchikta yapamanta apachimuwankimanchu?

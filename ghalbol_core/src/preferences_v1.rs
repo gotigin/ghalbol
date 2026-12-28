@@ -112,12 +112,14 @@ pub(crate) struct CopySettings {
     pub messages: bool,
     /// When an account file was saved last.
     pub file_at_ms: Option<i64>,
+    /// The recovery code was shown, unasked, once. Nobody is reminded of it again.
+    pub code_offered: bool,
 }
 
 impl Default for CopySettings {
     /// No copy until the person chooses one; messages are in it unless they take them out.
     fn default() -> Self {
-        Self { google: false, messages: true, file_at_ms: None }
+        Self { google: false, messages: true, file_at_ms: None, code_offered: false }
     }
 }
 

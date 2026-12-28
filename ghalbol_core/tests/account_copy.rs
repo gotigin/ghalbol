@@ -151,14 +151,17 @@ fn an_account_comes_back_on_a_new_device() {
     new_device(&home);
     assert!(host::open_copy(NS, CopySource::File(b"a picture".to_vec()), PASSWORD).is_err());
 
-    // The private key opens everything: the file, the Google copy, the backup of an
+    // The recovery code opens what the private key opens: the file, the Google copy, the backup of an
     // earlier version, and the data already on a device whose password is forgotten.
     let data = new_device(&home);
     host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
+    let paper = host::recovery_code().unwrap().to_lowercase().replace('0', "o");
+    let (hex, algorithm) = host::read_recovery_code(&paper).unwrap();
+    assert_eq!((hex.as_str(), algorithm.wire_id()), (secret.as_str(), "ed25519"));
     // Whoever starts anew meanwhile doesn't see the old account's people, and loses nothing.
     host::start_over(NS, || host::unlock(NS, "1")).unwrap();
     assert!(host::list_roster(NS).unwrap().is_empty());
-    host::unlock_with_private_key(NS, &secret, "ed25519", "2").unwrap();
+    host::unlock_with_private_key(NS, &hex, algorithm.wire_id(), "2").unwrap();
     assert_eq!(friend().title, "Amina");
     // A file with a password that is still known, instead of the account here.
     let by_file = |password: &str| {
@@ -172,7 +175,7 @@ fn an_account_comes_back_on_a_new_device() {
     for source in [CopySource::File(small_file.clone()), CopySource::File(old_backup.into_bytes()), CopySource::Google] {
         let data = new_device(&home);
         google_gives_back(&data, &google);
-        let back = host::open_copy_with_private_key(NS, source, &secret, "ed25519", "3").unwrap();
+        let back = host::open_copy_with_private_key(NS, source, &hex, algorithm.wire_id(), "3").unwrap();
         assert_eq!(back.identity_wire, session.identity_wire);
         host::lock();
         host::unlock(NS, "3").unwrap();

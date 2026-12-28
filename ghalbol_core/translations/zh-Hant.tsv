@@ -398,7 +398,7 @@ copy_never	尚未儲存
 copy_no_lock	請在這支手機上設定螢幕鎖定。沒有它，就不會向 Google 傳送副本。
 copy_new_contacts	此後新增的聯絡人：{n}。他們不在那個檔案中。
 copy_save_file	儲存新檔案
-copy_settings_note	每份副本只能用製作它時的密碼開啟。
+copy_settings_note	每份副本都用製作它時的密碼開啟。
 copy_explain	了解兩者各有什麼作用
 copy_welcome	歡迎回來
 copy_found	我們在你的 Google 備份中找到了你的帳號。請輸入 GhalBol 密碼來開啟。
@@ -406,12 +406,21 @@ copy_file_found	這是你的帳號檔案。請輸入儲存它時使用的密碼�
 copy_open	開啟我的帳號
 copy_use_file	使用我的帳號檔案
 copy_new_account	使用新帳號開始
-fresh_body	你的舊帳號會保留在這部裝置上。用它的密碼可以再次開啟。
+code_title	復原碼
+code_body	如果你忘記密碼，這組代碼可以開啟你的帳號，並讓你設定新密碼。請把它抄下來，或儲存後列印。\n\n任何擁有這組代碼的人都能開啟你的帳號。我們沒有這組代碼：沒有密碼也沒有代碼，誰都無法幫忙。
+code_save	儲存以便列印
+code_use	使用我的復原碼
+code_opens	復原碼不需要密碼，就能開啟你的帳號和它的每份副本。
+code_enter	輸入你的復原碼，並設定新密碼。
+code_no_copy	只有代碼無法找回聯絡人和訊息。如果你有帳號檔案，請先選擇檔案。
+fresh_body	你的舊帳號會保留在這部裝置上。用它的密碼或復原碼可以再次開啟。
 copy_or_new	你可以再次開啟舊帳號，也可以從新帳號開始。
 old_delete	刪除舊帳號
 old_delete_body	你的舊帳號將從這部裝置和你的 Google 備份中刪除。沒有人能復原，我們也不能。你儲存過的帳號檔案仍然可以開啟它。
 copy_delete_waits	你的手機會在下次備份時刪除 Google 上的舊副本，通常在幾小時內。在那之前請保留這個應用程式，否則舊帳號可能會再出現。
 copy_delete_done	Google 上的舊副本已刪除。
+msg_code_wrong	代碼還不正確。請把第 {line} 行和你抄下的內容比對。
+msg_code_other	這組代碼屬於另一個帳號。
 old_ask	取回舊訊息
 old_ask_body	這個聊天的訊息不見了嗎，例如因為您重新安裝了應用程式？對方同意的話，可以把它們傳給您。照片和語音訊息不會回來。您只為自己刪除的訊息，只有在重新安裝應用程式之後才會回來。
 old_ask_text	我的舊訊息不見了。可以把我們的聊天再傳給我一次嗎？

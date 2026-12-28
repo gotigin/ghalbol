@@ -103,7 +103,9 @@ impl App {
         let exists = self.account_here();
         // The private key opens the identity on this device when the password is forgotten.
         let copy = !exists && self.has_copy_to_open();
-        let by_key = (exists || copy) && self.use_key;
+        // So does the recovery code, on any device: it is the same key in another form.
+        let by_code = self.by_code;
+        let by_key = by_code || ((exists || copy) && self.use_key);
         // "Forgot password?" first says what is possible.
         let forgot = (exists || copy) && self.forgot && !by_key;
         // Deleting asks first: the private key must be saved, or nothing opens again.
@@ -112,8 +114,8 @@ impl App {
         let from_google = matches!(self.copy_to_open(), Some(host::CopySource::Google));
         let deleting_copy = from_google && self.confirm_delete;
         let setup = !exists && !copy && !self.ui_locked;
-        self.asks_new_password = setup;
-        let creating = setup && self.create_new;
+        self.asks_new_password = setup && !by_code;
+        let creating = setup && self.create_new && !by_code;
         let primary = i18n::tr(if deleting {
             "nav_show_key"
         } else if exists {
@@ -130,13 +132,19 @@ impl App {
         } else if deleting_copy {
             i18n::tr("old_delete_body")
         } else if forgot {
-            let lines = [i18n::tr("no_reset"), i18n::tr("copy_settings_note")];
+            let lines = [i18n::tr("no_reset"), i18n::tr("copy_settings_note"), i18n::tr("code_opens")];
             lines.join("\n\n")
         } else if creating {
             let new = format!("{} {}", i18n::tr("hint_create"), i18n::tr("no_reset"));
             let deletion = host::google_deletion(&self.namespace);
             let old = if self.left_an_old_one() { Some(i18n::tr("fresh_body")) } else { deletion.map(crate::app_copies::deletion_line) };
             old.map_or(new.clone(), |old| format!("{old}\n\n{new}"))
+        } else if by_code {
+            let mut lines = vec![i18n::tr("code_enter")];
+            if setup {
+                lines.push(i18n::tr("code_no_copy"));
+            }
+            lines.join("\n\n")
         } else if chosen {
             i18n::tr("hint_import_key")
         } else if copy {
@@ -167,8 +175,8 @@ impl App {
         // Most people never need to know that there is a key, or an algorithm.
         let show_advanced = creating && !self.choose_algorithm;
         let show_mode = (setup && !show_advanced) || exists || copy || undo;
-        let show_algo = (setup && !show_advanced) || by_key;
-        let show_secret = by_key || (setup && !self.create_new);
+        let show_algo = ((setup && !show_advanced) || by_key) && !by_code;
+        let show_secret = (by_key || (setup && !self.create_new)) && !by_code;
         let password_hint = i18n::tr(if chosen { "new_password" } else { "password_hint" });
         let show_biometric = self.fingerprint_opens();
         let algo_line = if show_algo {
@@ -200,8 +208,13 @@ impl App {
             (ids!(again_row), chosen),
             (ids!(unlock_button), !forgot && !deleting_copy),
             (ids!(own_key_button), forgot),
+            (ids!(code_button), (forgot || setup) && !by_code),
+            (ids!(code_row), by_code),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);
+        }
+        if by_code {
+            self.guard_code_field(cx);
         }
         self.ui.button(cx, ids!(own_key_button)).set_text(cx, &i18n::tr("import_existing_key"));
         // A read-only Selectable bound to state can skip relayout; push the words.
@@ -284,6 +297,9 @@ impl App {
         let screen = screen_allowed(self.ui_locked, self.only_chat, screen);
         self.hide_shown_key(cx);
         self.forget_typed_passwords(cx);
+        if !self.page.starts_with("code_") {
+            self.forget_code(cx);
+        }
         self.close_photo(cx);
         self.close_camera_page(cx);
         self.close_message_menu(cx);
@@ -486,7 +502,7 @@ impl App {
             self.skip_offer(cx);
             return true;
         }
-        if self.use_key || self.confirm_delete || self.forgot {
+        if self.use_key || self.by_code || self.confirm_delete || self.forgot {
             clear_exit_back_arm();
             self.close_unlock_question(cx);
             return true;
@@ -768,6 +784,7 @@ impl App {
     /// Leave "Forgot password?" or the delete question for the plain password screen.
     pub(crate) fn close_unlock_question(&mut self, cx: &mut Cx) {
         self.use_key = false;
+        self.by_code = false;
         self.forgot = false;
         self.confirm_delete = false;
         self.reset_unlock_screen(cx);
@@ -1016,6 +1033,7 @@ impl App {
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
         self.ui.text_input(cx, ids!(again_input)).set_text(cx, "");
         self.ui.text_input(cx, ids!(secret_input)).set_text(cx, "");
+        self.ui.text_input(cx, ids!(code_input)).set_text(cx, "");
     }
 
     pub(crate) fn sync_algorithm(&mut self, cx: &mut Cx) {
@@ -1058,9 +1076,20 @@ impl App {
             return;
         }
         let relock_only = self.ui_locked && self.session.is_some();
-        let key = self.use_key.then(|| (self.secret.clone(), self.algorithm.clone()));
+        let code_field = self.ui.text_input(cx, ids!(code_input));
+        let code = self.by_code.then(|| host::read_recovery_code(&code_field.text()));
+        let key = match code {
+            Some(Ok((secret, algorithm))) => Some((secret.to_string(), algorithm.wire_id().to_string())),
+            Some(Err(e)) => {
+                // The error names lines, so the field gets the lines of the paper.
+                code_field.set_text(cx, &host::code_as_on_paper(&code_field.text()));
+                self.show_identity_error(cx, &i18n::shown_error(&e));
+                return;
+            }
+            None => self.use_key.then(|| (self.secret.clone(), self.algorithm.clone())),
+        };
         self.show_identity_status(cx, &i18n::tr("unlocking"));
-        // From a file or a key: nothing on this device keeps a copy of it yet.
+        // From a file, a code or a key: nothing on this device keeps a copy of it yet.
         self.arrives = !self.account_here() && !matches!(self.copy_to_open(), Some(host::CopySource::Google));
         if !relock_only && let Some(copy) = self.copy_to_open() {
             crate::bg_jobs::start_open_copy(self.namespace.clone(), copy, password, key, self.left_account);
@@ -1071,7 +1100,7 @@ impl App {
         if !crate::bg_jobs::start_unlock(
             self.namespace.clone(),
             password,
-            self.create_new,
+            self.create_new && !self.by_code,
             algorithm,
             secret,
             relock_only,
@@ -1169,6 +1198,7 @@ impl App {
                 host::hold_lock(false);
                 self.set_only_chat(false);
                 self.use_key = false;
+                self.by_code = false;
                 self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
                 self.show_hub(cx, &public_key_hex, "");
@@ -1179,6 +1209,7 @@ impl App {
                 net_status,
             } => {
                 self.use_key = false;
+                self.by_code = false;
                 self.confirm_delete = false;
                 self.account_file = None;
                 self.start_new = false;
@@ -1194,17 +1225,31 @@ impl App {
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
+                // One offer at a time: the fingerprint now, the code the next time.
                 let arrives = std::mem::take(&mut self.arrives);
+                let offer = creating || arrives || self.offer_password.is_empty();
+                let offer = offer && host::take_code_offer(&self.namespace);
                 if creating || arrives {
-                    // One offer at a time: the copies now, the fingerprint the next time.
                     self.offer_password.clear();
+                }
+                if creating {
+                    self.must_choose_copies = true;
+                    self.offer_code(cx);
+                    return;
+                }
+                if arrives {
                     self.must_choose_copies = true;
                     self.open_page(cx, "copies");
                     return;
                 }
                 self.show_hub(cx, &pk, &net_status);
+                // An invitation or a chat that was tapped goes first.
+                if offer && !self.only_chat && self.page.is_empty() && self.open_peer.is_empty() {
+                    self.offer_code(cx);
+                }
             }
             crate::bg_jobs::UnlockOutcome::Err(e) => {
+                let e = if self.by_code && e == host::OTHER_KEY { i18n::tr("msg_code_other") } else { e };
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
                 self.show_identity_error(cx, &e);
             }
@@ -1409,6 +1454,7 @@ impl App {
         self.ask_fingerprint = true;
         self.forget_messages(cx);
         self.use_key = false;
+        self.by_code = false;
         self.forgot = false;
         self.confirm_delete = false;
         host::remove_opened_copies();
@@ -1593,7 +1639,7 @@ impl App {
         let show_scan = page == "scan";
         let show_paste = matches!(
             page,
-            "join" | "key" | "password" | "invite" | "biometric"
+            "join" | "key" | "password" | "invite" | "biometric" | "code"
         );
         let show_pk = page == "password";
         let show_alias = matches!(page, "about" | "password" | "rename");
@@ -1618,6 +1664,7 @@ impl App {
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
         self.show_copies_box(cx, page);
+        self.show_code_box(cx, page);
         self.show_forgot_here(cx, page);
         self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
@@ -1785,6 +1832,7 @@ impl App {
                 &i18n::phrase(&lang, "show_key"),
             ),
             "copies" | "copies_kept" => self.open_copies_page(cx, page),
+            "code" | "code_new" | "code_shown" => self.open_code_page(cx, page),
             "background" => self.show_background_sheet(cx),
             "allow" => self.show_allow_sheet(cx),
             "password" => self.show_sheet(
@@ -1995,6 +2043,7 @@ impl App {
             Answer::SaveTo(id, uri) if id == android_pick::SAVED_FILE => {
                 self.save_file_to(cx, &uri);
             }
+            Answer::SaveTo(id, uri) if id == android_pick::CODE_PAGE => self.save_code_page(cx, &uri),
             Answer::SaveTo(_, uri) => {
                 let bytes = std::mem::take(&mut self.file_to_save);
                 self.write_account_file(cx, &uri, &bytes);
@@ -2043,7 +2092,7 @@ fn notice_time(words: &str) -> std::time::Duration {
 /// Which fields of a page hold a password: `paste_input`, `pk_input`, `alias_input`.
 fn secret_fields(page: &str) -> [bool; 3] {
     let changes_it = page == "password";
-    [changes_it || matches!(page, "key" | "biometric"), changes_it, changes_it]
+    [changes_it || matches!(page, "key" | "biometric" | "code"), changes_it, changes_it]
 }
 
 #[cfg(test)]

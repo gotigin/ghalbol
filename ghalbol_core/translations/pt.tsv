@@ -398,7 +398,7 @@ copy_never	Ainda nada guardado
 copy_no_lock	Defina um bloqueio de ecrã neste telemóvel. Sem ele, nenhuma cópia vai para o Google.
 copy_new_contacts	Contactos adicionados desde então: {n}. Não estão nesse ficheiro.
 copy_save_file	Guardar um ficheiro novo
-copy_settings_note	Cada cópia só abre com a palavra-passe que tinha quando foi feita.
+copy_settings_note	Cada cópia abre com a palavra-passe que tinha quando foi feita.
 copy_explain	Ler o que cada uma faz
 copy_welcome	Bem-vindo de volta
 copy_found	Encontrámos a sua conta na sua cópia de segurança do Google. Introduza a sua palavra-passe do GhalBol para a abrir.
@@ -406,12 +406,21 @@ copy_file_found	Este é o ficheiro da sua conta. Introduza a palavra-passe que t
 copy_open	Abrir a minha conta
 copy_use_file	Usar o ficheiro da minha conta
 copy_new_account	Começar com uma conta nova
-fresh_body	A sua conta antiga fica neste dispositivo. A palavra-passe dela volta a abri-la.
+code_title	Código de recuperação
+code_body	Se se esquecer da palavra-passe, este código abre a sua conta e escolhe uma palavra-passe nova. Anote-o, ou guarde-o e imprima-o.\n\nQuem tiver o código pode abrir a sua conta. Nós não o temos: sem a palavra-passe e sem o código, ninguém pode ajudar.
+code_save	Guardar para imprimir
+code_use	Usar o meu código de recuperação
+code_opens	O código de recuperação abre a sua conta e todas as cópias dela sem a palavra-passe.
+code_enter	Escreva o seu código de recuperação e escolha uma palavra-passe nova.
+code_no_copy	O código sozinho não traz de volta contactos e mensagens. Se tiver um ficheiro da conta, escolha primeiro o ficheiro.
+fresh_body	A sua conta antiga fica neste dispositivo. A palavra-passe ou o código de recuperação dela volta a abri-la.
 copy_or_new	Pode voltar a abrir a sua conta antiga ou começar com uma nova.
 old_delete	Eliminar a conta antiga
 old_delete_body	A sua conta antiga será eliminada deste dispositivo e da sua cópia de segurança do Google. Ninguém pode anular isto, nem mesmo nós. Um ficheiro da conta que tenha guardado continua a abri-la.
 copy_delete_waits	O seu telemóvel elimina a cópia antiga no Google com a próxima cópia de segurança, normalmente em poucas horas. Mantenha a aplicação até lá, ou a conta antiga pode voltar.
 copy_delete_done	A cópia antiga no Google foi eliminada.
+msg_code_wrong	O código ainda não está certo. Compare a linha {line} com o que anotou.
+msg_code_other	Este código pertence a outra conta.
 old_ask	Recuperar mensagens antigas
 old_ask_body	Perdeu as mensagens desta conversa, por exemplo porque voltou a instalar a aplicação? A outra pessoa pode enviar-lhas, se concordar. As fotografias e as mensagens de voz não voltam. As mensagens que apagou só para si voltam apenas depois de instalar de novo a aplicação.
 old_ask_text	As minhas mensagens antigas desapareceram. Podes enviar-me a nossa conversa outra vez?
