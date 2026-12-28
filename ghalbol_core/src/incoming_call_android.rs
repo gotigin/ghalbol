@@ -164,7 +164,8 @@ mod imp {
         Reminder,
         /// Shows its time, and a tap opens the chat with this key.
         Message(String),
-        MissedCall(String),
+        /// Whose call, and when it was.
+        MissedCall(String, i64),
     }
 
     pub fn post(id: i32, title: &str, body: &str, look: Look) -> Result<(), String> {
@@ -187,7 +188,7 @@ mod imp {
                 jni_sig!("(I)Landroid/content/Intent;"),
                 &[JValue::Int(flags)],
             )?;
-            if let Look::Message(chat) | Look::MissedCall(chat) = &look {
+            if let Look::Message(chat) | Look::MissedCall(chat, _) = &look {
                 let key = env.new_string(CHAT_EXTRA)?;
                 let chat = env.new_string(chat)?;
                 env.call_method(
@@ -234,7 +235,7 @@ mod imp {
             let icon = match look {
                 Look::Reminder => jni_str!("stat_sys_warning"),
                 Look::Message(_) => jni_str!("stat_notify_chat"),
-                Look::MissedCall(_) => jni_str!("stat_notify_missed_call"),
+                Look::MissedCall(..) => jni_str!("stat_notify_missed_call"),
             };
             let icon = env.get_static_field(&drawable, icon, jni_sig!(int))?.i()?;
             env.call_method(
@@ -243,6 +244,14 @@ mod imp {
                 jni_sig!("(Z)Landroid/app/Notification$Builder;"),
                 &[JValue::Bool(!matches!(look, Look::Reminder))],
             )?;
+            if let Look::MissedCall(_, at_ms) = &look {
+                env.call_method(
+                    &builder,
+                    jni_str!("setWhen"),
+                    jni_sig!("(J)Landroid/app/Notification$Builder;"),
+                    &[JValue::Long(*at_ms)],
+                )?;
+            }
             env.call_method(
                 &builder,
                 jni_str!("setSmallIcon"),
@@ -1819,9 +1828,9 @@ pub fn post_message(peer_public_key_hex: &str, title: &str, body: &str) -> Resul
 }
 
 #[cfg(target_os = "android")]
-pub fn post_missed_call(peer_public_key_hex: &str, title: &str, body: &str) -> Result<(), String> {
+pub fn post_missed_call(peer_public_key_hex: &str, title: &str, body: &str, at_ms: i64) -> Result<(), String> {
     let id = crate::message_notify::android_missed_call_notification_id(peer_public_key_hex);
-    imp::post(id, title, body, imp::Look::MissedCall(peer_public_key_hex.to_string()))
+    imp::post(id, title, body, imp::Look::MissedCall(peer_public_key_hex.to_string(), at_ms))
 }
 
 /// Call when the app comes to the front; [`crate::message_notify::take_tapped_chat`] hands it on.
