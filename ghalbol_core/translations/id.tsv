@@ -71,7 +71,6 @@ hint_unlock	Masukkan kata sandi untuk membuka kunci perangkat ini.
 hint_unlock_long	Masukkan kata sandi untuk membuka kunci perangkat ini. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
 hint_create	Pilih kata sandi.
 no_reset	Tidak ada yang bisa mengatur ulang kata sandi Anda, bahkan kami.
-forgot_reinstall	Jika Anda tidak ingat, hapus aplikasi lalu instal lagi. Kemudian buka salinan akun Anda atau mulai dengan yang baru. Pesan yang tidak ada di salinan mana pun akan hilang.
 log_out_body	Pesan dan panggilan tidak sampai ke perangkat ini sampai Anda memasukkan kata sandi lagi. Tidak ada yang dihapus.
 advanced	Lanjutan
 hint_import_key	Tempel kunci pribadi dan pilih algoritmanya (secp256k1, ed25519, atau ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Ingat kata sandi Anda. Anda memerlukannya untuk membuka salinan.
 copy_later	Anda bisa mengubahnya kapan saja di Pengaturan.
 copy_keep	Simpan salinan saya
 copy_none	Lanjut tanpa salinan
-copy_none_title	Lanjut tanpa salinan?
-copy_none_body	Jika perangkat ini hilang atau rusak, atau aplikasi dihapus, akun dan kontak Anda hilang. Anda mulai dengan akun baru, dan kontak harus menambahkan Anda lagi. Tidak ada yang bisa mengembalikannya, kami pun tidak.
-copy_go_back	Kembali dan pilih salinan
 copy_saved	Terakhir disimpan: {when}
 copy_never	Belum ada yang disimpan
 copy_no_lock	Pasang kunci layar di ponsel ini. Tanpa itu, tidak ada salinan yang dikirim ke Google.
@@ -388,6 +384,7 @@ copy_file_found	Ini file akun Anda. Masukkan kata sandi yang Anda pakai saat men
 copy_open	Buka akun saya
 copy_use_file	Pakai file akun saya
 copy_new_account	Mulai dengan akun baru
+fresh_body	Akun lama Anda tetap ada di perangkat ini. Kata sandinya akan membukanya lagi.
 old_ask	Dapatkan kembali pesan lama
 old_ask_body	Apakah pesan di obrolan ini hilang, misalnya karena Anda memasang aplikasi lagi? Orang itu bisa mengirimkannya kepada Anda jika ia setuju. Foto dan pesan suara tidak kembali. Pesan yang hanya Anda hapus untuk diri sendiri baru kembali setelah aplikasi dipasang lagi.
 old_ask_text	Pesan lama saya hilang. Bisakah kamu mengirim obrolan kita lagi?

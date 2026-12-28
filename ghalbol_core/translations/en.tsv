@@ -78,7 +78,6 @@ hint_unlock	Enter your password to unlock this device.
 hint_unlock_long	Enter your password to unlock this device. An app password encrypts your identity on this device and is never sent to a server.
 hint_create	Choose a password.
 no_reset	Nobody can reset your password, not even us.
-forgot_reinstall	If you can't remember it, remove the app and install it again. Then open a copy of your account or start with a new one. Messages that are in no copy are lost.
 log_out_body	Messages and calls don't reach this device until you enter your password again. Nothing is deleted.
 advanced	Advanced
 hint_import_key	Paste a private key and choose its algorithm (secp256k1, ed25519, or ecdsa-p256).
@@ -395,9 +394,6 @@ copy_password	Remember your password. You need it to open a copy.
 copy_later	You can change this any time in Settings.
 copy_keep	Keep my copy
 copy_none	Continue without a copy
-copy_none_title	Continue without a copy?
-copy_none_body	If this device is lost or broken, or if the app is removed, your account and contacts are gone. You start with a new account, and your contacts have to add you again. Nobody can bring them back for you, not even us.
-copy_go_back	Go back and choose a copy
 copy_saved	Last saved: {when}
 copy_never	Nothing saved yet
 copy_no_lock	Set a screen lock on this phone. Without it, no copy goes to Google.
@@ -411,6 +407,7 @@ copy_file_found	This is your account file. Enter the password you had when you s
 copy_open	Open my account
 copy_use_file	Use my account file
 copy_new_account	Start with a new account
+fresh_body	Your old account stays on this device. Its password opens it again.
 old_ask	Get old messages back
 old_ask_body	Did you lose the messages of this chat, for example because you installed the app again? The other person can send them to you, if they agree. Photos and voice messages do not come back. Messages that you deleted only for yourself come back only after the app was installed again.
 old_ask_text	My old messages are gone. Can you send me our chat again?

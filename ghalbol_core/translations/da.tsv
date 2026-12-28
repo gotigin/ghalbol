@@ -77,7 +77,6 @@ hint_unlock	Indtast din adgangskode for at låse denne enhed op.
 hint_unlock_long	Indtast din adgangskode for at låse denne enhed op. App-adgangskoden krypterer din identitet på denne enhed og sendes aldrig til en server.
 hint_create	Vælg en adgangskode.
 no_reset	Ingen kan nulstille din adgangskode, heller ikke os.
-forgot_reinstall	Hvis du ikke kan huske den, så fjern appen og installer den igen. Åbn derefter en kopi af din konto, eller start med en ny. Beskeder, der ikke er i en kopi, går tabt.
 log_out_body	Beskeder og opkald når ikke denne enhed, før du indtaster din adgangskode igen. Intet slettes.
 advanced	Avanceret
 hint_import_key	Indsæt en privat nøgle, og vælg dens algoritme (secp256k1, ed25519 eller ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Husk din adgangskode. Du skal bruge den for at åbne en kopi.
 copy_later	Du kan altid ændre det i Indstillinger.
 copy_keep	Behold min kopi
 copy_none	Fortsæt uden kopi
-copy_none_title	Fortsæt uden kopi?
-copy_none_body	Hvis enheden bliver væk eller går i stykker, eller hvis appen fjernes, er din konto og dine kontakter væk. Du starter med en ny konto, og dine kontakter skal tilføje dig igen. Ingen kan hente dem tilbage til dig, heller ikke os.
-copy_go_back	Gå tilbage og vælg en kopi
 copy_saved	Sidst gemt: {when}
 copy_never	Intet gemt endnu
 copy_no_lock	Slå en skærmlås til på denne telefon. Uden den sendes ingen kopi til Google.
@@ -410,6 +406,7 @@ copy_file_found	Dette er din kontofil. Indtast den adgangskode, du havde, da du 
 copy_open	Åbn min konto
 copy_use_file	Brug min kontofil
 copy_new_account	Start med en ny konto
+fresh_body	Din gamle konto bliver på denne enhed. Dens adgangskode åbner den igen.
 old_ask	Få gamle beskeder tilbage
 old_ask_body	Har du mistet beskederne i denne chat, for eksempel fordi du har installeret appen igen? Den anden person kan sende dem til dig, hvis vedkommende siger ja. Fotos og talebeskeder kommer ikke tilbage. Beskeder, som du kun har slettet for dig selv, kommer kun tilbage, når appen er blevet installeret igen.
 old_ask_text	Mine gamle beskeder er væk. Kan du sende mig vores chat igen?

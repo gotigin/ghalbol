@@ -71,7 +71,6 @@ hint_unlock	Ilagay ang password mo para i-unlock ang device na ito.
 hint_unlock_long	Ilagay ang password mo para i-unlock ang device na ito. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
 hint_create	Pumili ng password.
 no_reset	Walang makakapag-reset ng password mo, kahit kami.
-forgot_reinstall	Kung hindi mo ito maalala, alisin ang app at i-install ulit. Pagkatapos, buksan ang kopya ng account mo o magsimula sa bago. Mawawala ang mga mensaheng wala sa anumang kopya.
 log_out_body	Hindi darating sa device na ito ang mga mensahe at tawag hangga't hindi mo muling inilalagay ang password mo. Walang mabubura.
 advanced	Higit pang opsyon
 hint_import_key	Mag-paste ng pribadong key at piliin ang algorithm nito (secp256k1, ed25519, o ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Tandaan ang iyong password. Kailangan mo ito para mabuksan ang kop
 copy_later	Puwede mo itong baguhin anumang oras sa Mga setting.
 copy_keep	Itago ang kopya ko
 copy_none	Magpatuloy nang walang kopya
-copy_none_title	Magpatuloy nang walang kopya?
-copy_none_body	Kung mawala o masira ang device na ito, o kung alisin ang app, mawawala ang iyong account at mga contact. Magsisimula ka sa bagong account, at kailangan kang idagdag muli ng mga contact mo. Walang makapagbabalik ng mga ito, kahit kami.
-copy_go_back	Bumalik at pumili ng kopya
 copy_saved	Huling na-save: {when}
 copy_never	Wala pang na-save
 copy_no_lock	Maglagay ng screen lock sa teleponong ito. Kung wala ito, walang kopyang mapupunta sa Google.
@@ -388,6 +384,7 @@ copy_file_found	Ito ang file ng iyong account. Ilagay ang password na gamit mo n
 copy_open	Buksan ang account ko
 copy_use_file	Gamitin ang file ng account ko
 copy_new_account	Magsimula sa bagong account
+fresh_body	Mananatili ang luma mong account sa device na ito. Mabubuksan ito ulit ng password nito.
 old_ask	Ibalik ang mga lumang mensahe
 old_ask_body	Nawala ba ang mga mensahe sa chat na ito, halimbawa dahil in-install mong muli ang app? Maipapadala ito sa iyo ng kabilang tao kung papayag siya. Hindi bumabalik ang mga larawan at voice message. Bumabalik lang ang mga mensaheng binura mo para sa sarili mo pagkatapos i-install muli ang app.
 old_ask_text	Nawala ang mga luma kong mensahe. Maipapadala mo ba ulit sa akin ang chat natin?

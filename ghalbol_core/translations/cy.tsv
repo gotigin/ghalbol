@@ -71,7 +71,6 @@ hint_unlock	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon.
 hint_unlock_long	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
 hint_create	Dewiswch gyfrinair.
 no_reset	Ni all neb ailosod eich cyfrinair, ddim hyd yn oed ni.
-forgot_reinstall	Os na allwch ei gofio, tynnwch yr ap a'i osod eto. Yna agorwch gopi o'ch cyfrif neu dechreuwch gydag un newydd. Collir negeseuon nad ydynt mewn unrhyw gopi.
 log_out_body	Nid yw negeseuon a galwadau'n cyrraedd y ddyfais hon nes i chi roi eich cyfrinair eto. Does dim yn cael ei ddileu.
 advanced	Uwch
 hint_import_key	Gludwch allwedd breifat a dewiswch ei halgorithm (secp256k1, ed25519 neu ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Cofiwch eich cyfrinair. Mae ei angen i agor copi.
 copy_later	Gallwch newid hyn unrhyw bryd yn y Gosodiadau.
 copy_keep	Cadw fy nghopi
 copy_none	Parhau heb gopi
-copy_none_title	Parhau heb gopi?
-copy_none_body	Os collir neu y torrir y ddyfais hon, neu os tynnir yr ap, bydd eich cyfrif a'ch cysylltiadau wedi mynd. Byddwch yn dechrau gyda chyfrif newydd, a rhaid i'ch cysylltiadau eich ychwanegu eto. Ni all neb ddod â nhw'n ôl i chi, ddim hyd yn oed ni.
-copy_go_back	Mynd yn ôl a dewis copi
 copy_saved	Cadwyd ddiwethaf: {when}
 copy_never	Dim wedi'i gadw eto
 copy_no_lock	Gosodwch glo sgrin ar y ffôn hwn. Hebddo, nid oes copi'n mynd at Google.
@@ -388,6 +384,7 @@ copy_file_found	Dyma ffeil eich cyfrif. Rhowch y cyfrinair oedd gennych pan gadw
 copy_open	Agor fy nghyfrif
 copy_use_file	Defnyddio ffeil fy nghyfrif
 copy_new_account	Dechrau gyda chyfrif newydd
+fresh_body	Bydd eich hen gyfrif yn aros ar y ddyfais hon. Bydd ei gyfrinair yn ei agor eto.
 old_ask	Cael hen negeseuon yn ôl
 old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Dim ond ar ôl gosod yr ap eto y mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.
 old_ask_text	Mae fy hen negeseuon wedi mynd. Alli di anfon ein sgwrs ata i eto?

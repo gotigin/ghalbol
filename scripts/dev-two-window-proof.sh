@@ -1123,10 +1123,10 @@ wait_received() { # <receiver> <sender> <seconds> <text>
   return 1
 }
 
-# create_identity <side>: identity screen → password → Create identity → no copy of the account,
-# asked twice → hub.
+# create_identity <side>: identity screen → password → Create identity → no copy of the account
+# → hub.
 create_identity() {
-  local side="$1" xy
+  local side="$1"
   wait_text "$side" 90 line "Create identity" >/dev/null || fail "$side: identity screen not shown"
   shot "$side" 01-identity-screen
   fill_field "$side" Password "${PASS[$side]}" "the app password"
@@ -1135,11 +1135,6 @@ create_identity() {
     || fail "$side: copies of the account not offered after Create identity"
   shot "$side" 02-copies
   click_text "$side" 20 line "Continue without a copy"
-  # The same words are title and button now, so the button is clicked by its place under the other.
-  xy="$(wait_text "$side" 20 line "Go back and choose a copy")" \
-    || fail "$side: \"Continue without a copy?\" not asked"
-  shot "$side" 03-no-copy
-  click "$side" "${xy% *}" "$((${xy#* } + 62))"
   wait_text "$side" 60 any "No chats yet" >/dev/null || fail "$side: hub not shown after the choice"
   shot "$side" 04-hub
 }

@@ -77,7 +77,6 @@ hint_unlock	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar.
 hint_unlock_long	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
 hint_create	Jied ka ktien rieh.
 no_reset	Ym don ba lah ban pynkylla biang ia ka ktien rieh jong phi, wat ngi ruh em.
-forgot_reinstall	Lada phim lah kynmaw, weng ia ka app bad install biang. Nangta plie ia ka copy jong ka account jong phi lane sdang da kaba thymmai. Ki khubor kiba ym don ha kano kano ka copy kin jah.
 log_out_body	Ki khubor bad ki call kim poi ha kane ka tiar haduh ba phin thep biang ia ka ktien rieh. Ym don ba la weng.
 advanced	Kiwei ki jingjied
 hint_import_key	Pynshong ka kunji shimet bad jied ia ka algorithm jong ka (secp256k1, ed25519 ne ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Kynmaw ia ka ktien rieh jong phi. Phi donkam ia ka ban plie ia ka 
 copy_later	Phi lah ban pynkylla ia kane man ka por ha Ki jingpynbeit.
 copy_keep	Buh ia ka copy jong nga
 copy_none	Bteng khlem copy
-copy_none_title	Bteng khlem copy?
-copy_none_body	Lada kane ka tiar ka duh ne jot, ne lada la weng ia ka app, ka account bad ki kontak jong phi kin sa jah. Phin sdang da ka account thymmai, bad ki kontak jong phi ki dei ban bsut biang ia phi. Ym don ba lah ban pynphai ia ki, wat ma ngi ruh.
-copy_go_back	Leit phai bad jied ia ka copy
 copy_saved	Ba la buh khatduh: {when}
 copy_never	Ym pat buh ei ei
 copy_no_lock	Buh ka screen lock ha kane ka phone. Khlem kata, ym don copy ba leit sha Google.
@@ -410,6 +406,7 @@ copy_file_found	Kane ka dei ka file account jong phi. Thoh ka ktien rieh kaba ph
 copy_open	Plie ia ka account jong nga
 copy_use_file	Pyndonkam ia ka file account jong nga
 copy_new_account	Sdang da ka account thymmai
+fresh_body	Ka account barim jong phi ka sah ha kane ka device. Ka ktien rieh jong ka kan plie biang ia ka.
 old_ask	Ioh pat ia ki message barim
 old_ask_body	Hato phi la duh ia ki message jong kane ka chat, kum ba phi la install biang ia ka app? Uta uwei pat u briew u lah ban phah ia ki sha phi lada u mynjur. Ki dur bad ki message ktien kim wan phai. Ki message ba phi la pyndam tang na ka bynta lade ki wan phai tang hadien ba la install biang ia ka app.
 old_ask_text	Ki message barim jong nga ki la jah. Phi lah ban phah biang ia ka chat jong ngi?

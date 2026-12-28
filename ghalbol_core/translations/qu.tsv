@@ -77,7 +77,6 @@ hint_unlock	Kay antachata kichanaykipaq pakasqa simiykita qillqay.
 hint_unlock_long	Kay antachata kichanaykipaq pakasqa simiykita qillqay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
 hint_create	Pakasqa simita akllay.
 no_reset	Manam pipas pakasqa simiykita musuqmanta churayta atinchu, ñuqaykupas manam.
-forgot_reinstall	Mana yuyaspaykiqa, appta qichuy hinaspa musuqmanta churay. Chaymanta cuentaykipa copianta kichay utaq musuqwan qallariy. Mana ima copiapipas kaq willakuykunaqa chinkanqa.
 log_out_body	Willakuykunapas waqyakuykunapas manam kay antaman chayamunqachu pakasqa simiykita yapamanta qillqanaykikama. Manam imapas pichakunchu.
 advanced	Astawan akllanakuna
 hint_import_key	Pakasqa kichanata k'askachiy, hinaspa algoritmonta akllay (secp256k1, ed25519 utaq ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Pakasqa simiykita yuyariy. Kopiata kichanaykipaq munanki.
 copy_later	Kayta hayk'aqpas Allichanakunapi t'ikrayta atinki.
 copy_keep	Kopiayta waqaychay
 copy_none	Mana kopiayuq qatiy
-copy_none_title	Mana kopiayuq qatiy?
-copy_none_body	Kay antacha chinkaptin utaq p'akikuptin, utaq app qichusqa kaptin, cuentayki kontaktoykikunapas chinkanqa. Musuq cuentawan qallarinki, kontaktoykikunataq yapamanta yapasunkiku. Manan pipas kutichipuyta atisunkichu, ñuqaykupas manan.
-copy_go_back	Kutiy, kopiata akllay
 copy_saved	Qhipa waqaychasqa: {when}
 copy_never	Manaraq imapas waqaychasqachu
 copy_no_lock	Kay telefonopi qhawana wichq'anata churay. Mana chaywanqa manan ima kopiapas Googleman rinchu.
@@ -410,6 +406,7 @@ copy_file_found	Kayqa cuentaykipa willañiqinmi. Waqaychasqayki pacha pakasqa si
 copy_open	Cuentayta kichay
 copy_use_file	Cuentaypa willañiqinta llamk'achiy
 copy_new_account	Musuq cuentawan qallariy
+fresh_body	Ñawpa cuentaykiqa kay aparatopim qhipan. Pakasqa simiyninmi musuqmanta kichan.
 old_ask	Ñawpa willaykunata kutichimuy
 old_ask_body	¿Kay rimanakuypa willayninkuna chinkarqanchu, appta musuqmanta churasqaykirayku? Huk runaqa apachimusunkiman munaspanqa. Fotokuna, kunka willaykunapas manan kutimunchu. Qanllapaq pichasqayki willaykunaqa appta musuqmanta churasqa qhepallatan kutimun.
 old_ask_text	Ñawpa willayniykuna chinkarqun. ¿Rimanakuyninchikta yapamanta apachimuwankimanchu?

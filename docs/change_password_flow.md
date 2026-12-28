@@ -24,6 +24,9 @@ Settings → **Change password**
 6. The copy in the Google backup is made again with the new password. The user is reminded that
    **older account files still need the OLD password** ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)).
 
+A password that was forgotten while the fingerprint still opens the app comes back with **Forgot password?**
+on the same page ([IDENTITY.md](IDENTITY.md#forgotten-password)).
+
 ## Ownership
 
 - Rust owns the crypto: unlock old → rewrap → save (`host::change_password`).

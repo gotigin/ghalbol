@@ -100,7 +100,7 @@ fn note_exit_back_press(cx: &mut Cx) -> Result<bool, ()> {
 
 impl App {
     pub(crate) fn push_identity_copy(&mut self, cx: &mut Cx) {
-        let exists = host::keystore_exists(&self.namespace);
+        let exists = self.account_here();
         // The private key opens the identity on this device when the password is forgotten.
         let copy = !exists && self.has_copy_to_open();
         let by_key = (exists || copy) && self.use_key;
@@ -125,14 +125,11 @@ impl App {
         let mut hint = if deleting {
             i18n::tr("delete_identity_warning")
         } else if forgot {
-            let mut lines = vec![i18n::tr("no_reset"), i18n::tr("copy_settings_note")];
-            // Elsewhere the data can outlive the app.
-            if exists && cfg!(target_os = "android") {
-                lines.push(i18n::tr("forgot_reinstall"));
-            }
+            let lines = [i18n::tr("no_reset"), i18n::tr("copy_settings_note")];
             lines.join("\n\n")
         } else if creating {
-            format!("{} {}", i18n::tr("hint_create"), i18n::tr("no_reset"))
+            let new = format!("{} {}", i18n::tr("hint_create"), i18n::tr("no_reset"));
+            if self.left_account { format!("{}\n\n{new}", i18n::tr("fresh_body")) } else { new }
         } else if chosen {
             i18n::tr("hint_import_key")
         } else if copy {
@@ -143,7 +140,7 @@ impl App {
         if chosen {
             hint = format!("{hint}\n\n{}", i18n::tr("msg_password_advice"));
         }
-        let mode = i18n::tr(if by_key || deleting || forgot {
+        let mode = i18n::tr(if by_key || deleting || forgot || (creating && self.left_account) {
             "back"
         } else if exists || copy {
             "forgot_password"
@@ -152,13 +149,16 @@ impl App {
         } else {
             "copy_new_account"
         });
-        let show_file = !exists && !by_key && !self.ui_locked;
-        let show_new = copy && !by_key;
+        let show_file = if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked };
+        // Not for somebody who was handed the phone with one chat open.
+        let show_new = (copy && !by_key) || (exists && forgot && !self.only_chat);
         // Somebody who was handed the phone with one chat open gets here with **Unlock**.
         let show_delete = exists && !by_key && !forgot && !self.only_chat;
         // Most people never need to know that there is a key, or an algorithm.
         let show_advanced = creating && !self.choose_algorithm;
-        let show_mode = (setup && !show_advanced) || exists || copy;
+        // The account that was put aside just now comes back with "Back".
+        let undo = creating && self.left_account;
+        let show_mode = (setup && !show_advanced) || exists || copy || undo;
         let show_algo = (setup && !show_advanced) || by_key;
         let show_secret = by_key || (setup && !self.create_new);
         let password_hint = i18n::tr(if chosen { "new_password" } else { "password_hint" });
@@ -199,7 +199,7 @@ impl App {
         self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &hint);
         self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
         // One "Back" at a time: here it leads back to the password.
-        self.ui.widget(cx, ids!(only_back_button)).set_visible(cx, self.only_chat && !by_key && !deleting);
+        self.ui.widget(cx, ids!(only_back_button)).set_visible(cx, self.only_chat && !by_key && !deleting && !forgot);
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
         self.ui.widget(cx, ids!(advanced_button)).set_visible(cx, show_advanced);
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
@@ -472,16 +472,18 @@ impl App {
             clear_exit_back_arm();
             return true;
         }
-        // The first choice of copies must be answered: Back only leaves the question after it.
+        // Back at an offer for a new account means "no, thanks".
         if self.must_choose_copies {
-            if self.page == "no_copy" {
-                self.open_page(cx, "copies");
-            }
+            self.skip_offer(cx);
             return true;
         }
         if self.use_key || self.confirm_delete || self.forgot {
             clear_exit_back_arm();
             self.close_unlock_question(cx);
+            return true;
+        }
+        if self.bring_back_account(cx) {
+            clear_exit_back_arm();
             return true;
         }
         if self.session.is_none() && (self.account_file.take().is_some() || std::mem::take(&mut self.start_new)) {
@@ -1047,20 +1049,25 @@ impl App {
             return;
         }
         let relock_only = self.ui_locked && self.session.is_some();
+        let key = self.use_key.then(|| (self.secret.clone(), self.algorithm.clone()));
         self.show_identity_status(cx, &i18n::tr("unlocking"));
+        // From a file or a key: nothing on this device keeps a copy of it yet.
+        self.arrives = !self.account_here() && !matches!(self.copy_to_open(), Some(host::CopySource::Google));
         if !relock_only && let Some(copy) = self.copy_to_open() {
-            let by_key = self.use_key.then(|| (self.secret.clone(), self.algorithm.clone()));
-            crate::bg_jobs::start_open_copy(self.namespace.clone(), copy, password, by_key);
+            crate::bg_jobs::start_open_copy(self.namespace.clone(), copy, password, key, self.left_account);
             return;
         }
+        let opens_what_is_here = key.is_some() && self.account_here();
+        let (secret, algorithm) = key.unwrap_or_else(|| (self.secret.clone(), self.algorithm.clone()));
         if !crate::bg_jobs::start_unlock(
             self.namespace.clone(),
             password,
             self.create_new,
-            self.algorithm.clone(),
-            self.secret.clone(),
+            algorithm,
+            secret,
             relock_only,
-            self.use_key,
+            opens_what_is_here,
+            self.left_account,
         ) {
             self.show_identity_status(cx, &i18n::tr("still_unlocking"));
         }
@@ -1165,6 +1172,7 @@ impl App {
                 self.confirm_delete = false;
                 self.account_file = None;
                 self.start_new = false;
+                self.left_account = false;
                 self.clear_unlock_fields(cx);
                 self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
                 self.configure_secret_field(cx, ids!(again_input), ids!(again_eye), true);
@@ -1175,7 +1183,10 @@ impl App {
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
-                if creating {
+                let arrives = std::mem::take(&mut self.arrives);
+                if creating || arrives {
+                    // One offer at a time: the copies now, the fingerprint the next time.
+                    self.offer_password.clear();
                     self.must_choose_copies = true;
                     self.open_page(cx, "copies");
                     return;
@@ -1584,6 +1595,7 @@ impl App {
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
         self.show_copies_box(cx, page);
+        self.show_forgot_here(cx, page);
         self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_box)).set_visible(cx, show_invite);
@@ -1749,7 +1761,7 @@ impl App {
                 i18n::phrase(&lang, "key_body"),
                 &i18n::phrase(&lang, "show_key"),
             ),
-            "copies" | "copies_kept" | "no_copy" => self.open_copies_page(cx, page),
+            "copies" | "copies_kept" => self.open_copies_page(cx, page),
             "background" => self.show_background_sheet(cx),
             "allow" => self.show_allow_sheet(cx),
             "password" => self.show_sheet(

@@ -77,7 +77,6 @@ hint_unlock	Vnesite geslo, da odklenete to napravo.
 hint_unlock_long	Vnesite geslo, da odklenete to napravo. Geslo aplikacije šifrira vašo identiteto v tej napravi in se nikoli ne pošlje na strežnik.
 hint_create	Izberite geslo.
 no_reset	Nihče ne more ponastaviti vašega gesla, niti mi.
-forgot_reinstall	Če se ga ne spomnite, odstranite aplikacijo in jo znova namestite. Nato odprite kopijo svojega računa ali začnite z novim. Sporočila, ki niso v nobeni kopiji, so izgubljena.
 log_out_body	Sporočila in klici ne prispejo v to napravo, dokler znova ne vnesete gesla. Nič se ne izbriše.
 advanced	Napredno
 hint_import_key	Prilepite zasebni ključ in izberite njegov algoritem (secp256k1, ed25519 ali ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Zapomnite si geslo. Potrebujete ga, da odprete kopijo.
 copy_later	To lahko kadar koli spremenite v nastavitvah.
 copy_keep	Ohrani mojo kopijo
 copy_none	Nadaljuj brez kopije
-copy_none_title	Nadaljuj brez kopije?
-copy_none_body	Če se ta naprava izgubi ali pokvari ali če se aplikacija odstrani, vašega računa in stikov ni več. Začnete z novim računom in stiki vas morajo znova dodati. Nihče vam jih ne more vrniti, niti mi ne.
-copy_go_back	Nazaj na izbiro kopije
 copy_saved	Nazadnje shranjeno: {when}
 copy_never	Nič še ni shranjeno
 copy_no_lock	Nastavite zaklepanje zaslona na tem telefonu. Brez njega kopija ne gre v Google.
@@ -410,6 +406,7 @@ copy_file_found	To je datoteka vašega računa. Vnesite geslo, ki ste ga imeli, 
 copy_open	Odpri moj račun
 copy_use_file	Uporabi datoteko mojega računa
 copy_new_account	Začni z novim računom
+fresh_body	Vaš stari račun ostane v tej napravi. Njegovo geslo ga znova odpre.
 old_ask	Vrni stara sporočila
 old_ask_body	Ste izgubili sporočila tega klepeta, na primer ker ste aplikacijo znova namestili? Druga oseba vam jih lahko pošlje, če se strinja. Fotografije in glasovna sporočila se ne vrnejo. Sporočila, ki ste jih izbrisali samo zase, se vrnejo šele po ponovni namestitvi aplikacije.
 old_ask_text	Moja stara sporočila so izginila. Mi lahko znova pošlješ najin klepet?

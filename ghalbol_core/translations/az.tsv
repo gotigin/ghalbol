@@ -77,7 +77,6 @@ hint_unlock	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin.
 hint_unlock_long	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
 hint_create	Parol seçin.
 no_reset	Parolunuzu heç kim sıfırlaya bilməz, hətta biz də.
-forgot_reinstall	Xatırlaya bilmirsinizsə, tətbiqi silin və yenidən quraşdırın. Sonra hesabınızın nüsxəsini açın və ya yenisi ilə başlayın. Heç bir nüsxədə olmayan mesajlar itir.
 log_out_body	Parolunuzu yenidən daxil edənə qədər mesajlar və zənglər bu cihaza gəlmir. Heç nə silinmir.
 advanced	Əlavə seçimlər
 hint_import_key	Şəxsi açarı yapışdırın və onun alqoritmini seçin (secp256k1, ed25519 və ya ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Parolunuzu yadda saxlayın. Nüsxəni açmaq üçün lazımdır.
 copy_later	Bunu istənilən vaxt Ayarlarda dəyişə bilərsiniz.
 copy_keep	Nüsxəmi saxla
 copy_none	Nüsxəsiz davam et
-copy_none_title	Nüsxəsiz davam edilsin?
-copy_none_body	Bu cihaz itsə və ya xarab olsa, yaxud tətbiq silinsə, hesabınız və kontaktlarınız itir. Yeni hesabla başlayırsınız və kontaktlarınız sizi yenidən əlavə etməlidir. Onları heç kim qaytara bilməz, biz də.
-copy_go_back	Geri qayıt və nüsxə seç
 copy_saved	Son saxlanma: {when}
 copy_never	Hələ heç nə saxlanmayıb
 copy_no_lock	Bu telefonda ekran kilidi qurun. Onsuz Google-a nüsxə getmir.
@@ -410,6 +406,7 @@ copy_file_found	Bu, hesab faylınızdır. Onu saxlayanda olan parolunuzu daxil e
 copy_open	Hesabımı aç
 copy_use_file	Hesab faylımı istifadə et
 copy_new_account	Yeni hesabla başla
+fresh_body	Köhnə hesabınız bu cihazda qalır. Onun parolu onu yenidən açır.
 old_ask	Köhnə mesajları geri al
 old_ask_body	Bu söhbətin mesajlarını itirmisiniz, məsələn, tətbiqi yenidən quraşdırdığınız üçün? Qarşı tərəf razı olsa, onları sizə göndərə bilər. Şəkillər və səsli mesajlar qayıtmır. Yalnız özünüz üçün sildiyiniz mesajlar isə ancaq tətbiq yenidən quraşdırıldıqdan sonra qayıdır.
 old_ask_text	Köhnə mesajlarım itib. Söhbətimizi mənə yenidən göndərə bilərsən?

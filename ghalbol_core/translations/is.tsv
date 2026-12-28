@@ -71,7 +71,6 @@ hint_unlock	Sláðu inn lykilorðið til að opna þetta tæki.
 hint_unlock_long	Sláðu inn lykilorðið til að opna þetta tæki. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
 hint_create	Veldu lykilorð.
 no_reset	Enginn getur endurstillt lykilorðið þitt, ekki einu sinni við.
-forgot_reinstall	Ef þú manst það ekki skaltu fjarlægja forritið og setja það upp aftur. Opnaðu síðan afrit af reikningnum þínum eða byrjaðu með nýjan. Skilaboð sem eru ekki í neinu afriti glatast.
 log_out_body	Skilaboð og símtöl berast ekki í þetta tæki fyrr en þú slærð lykilorðið aftur inn. Engu er eytt.
 advanced	Ítarlegt
 hint_import_key	Límdu einkalykil og veldu reiknirit hans (secp256k1, ed25519 eða ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Mundu lykilorðið þitt. Þú þarft það til að opna afrit.
 copy_later	Þú getur breytt þessu hvenær sem er í Stillingum.
 copy_keep	Geyma afritið mitt
 copy_none	Halda áfram án afrits
-copy_none_title	Halda áfram án afrits?
-copy_none_body	Ef tækið týnist eða bilar, eða ef forritið er fjarlægt, eru reikningurinn og tengiliðirnir horfnir. Þú byrjar með nýjan reikning og tengiliðirnir þurfa að bæta þér við aftur. Enginn getur sótt þá fyrir þig, ekki einu sinni við.
-copy_go_back	Fara til baka og velja afrit
 copy_saved	Síðast vistað: {when}
 copy_never	Ekkert vistað enn
 copy_no_lock	Settu skjálás á þennan síma. Án hans fer ekkert afrit til Google.
@@ -388,6 +384,7 @@ copy_file_found	Þetta er reikningsskráin þín. Sláðu inn lykilorðið sem �
 copy_open	Opna reikninginn minn
 copy_use_file	Nota reikningsskrána mína
 copy_new_account	Byrja með nýjan reikning
+fresh_body	Gamli reikningurinn þinn verður áfram í þessu tæki. Lykilorð hans opnar hann aftur.
 old_ask	Fá gömul skilaboð aftur
 old_ask_body	Týndust skilaboðin í þessu spjalli, til dæmis af því að þú settir forritið upp aftur? Hinn aðilinn getur sent þér þau ef hann samþykkir. Myndir og raddskilaboð koma ekki aftur. Skilaboð sem þú eyddir aðeins hjá þér koma aðeins aftur eftir að forritið hefur verið sett upp á ný.
 old_ask_text	Gömlu skilaboðin mín eru horfin. Geturðu sent mér spjallið okkar aftur?

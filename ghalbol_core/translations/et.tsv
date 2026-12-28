@@ -71,7 +71,6 @@ hint_unlock	Selle seadme avamiseks sisesta parool.
 hint_unlock_long	Selle seadme avamiseks sisesta parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
 hint_create	Vali parool.
 no_reset	Keegi ei saa sinu parooli lähtestada, isegi mitte meie.
-forgot_reinstall	Kui see ei meenu, eemalda rakendus ja paigalda see uuesti. Seejärel ava oma konto koopia või alusta uuega. Sõnumid, mida üheski koopias pole, lähevad kaotsi.
 log_out_body	Sõnumid ja kõned ei jõua sellesse seadmesse enne, kui sisestad parooli uuesti. Midagi ei kustutata.
 advanced	Täpsemalt
 hint_import_key	Kleebi privaatvõti ja vali selle algoritm (secp256k1, ed25519 või ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Jätke oma parool meelde. Vajate seda koopia avamiseks.
 copy_later	Saate seda igal ajal seadetes muuta.
 copy_keep	Hoia minu koopiat
 copy_none	Jätka ilma koopiata
-copy_none_title	Jätka ilma koopiata?
-copy_none_body	Kui see seade kaob või läheb katki või rakendus eemaldatakse, on teie konto ja kontaktid kadunud. Alustate uue kontoga ja kontaktid peavad teid uuesti lisama. Keegi ei saa neid tagasi tuua, isegi mitte meie.
-copy_go_back	Tagasi koopiat valima
 copy_saved	Viimati salvestatud: {when}
 copy_never	Midagi pole veel salvestatud
 copy_no_lock	Määrake selles telefonis ekraanilukk. Ilma selleta ei lähe koopiat Google’isse.
@@ -388,6 +384,7 @@ copy_file_found	See on teie kontofail. Sisestage parool, mis teil salvestamise a
 copy_open	Ava minu konto
 copy_use_file	Kasuta minu kontofaili
 copy_new_account	Alusta uue kontoga
+fresh_body	Teie vana konto jääb sellesse seadmesse. Selle parool avab selle uuesti.
 old_ask	Too vanad sõnumid tagasi
 old_ask_body	Kas selle vestluse sõnumid läksid kaduma, näiteks kuna paigaldasid rakenduse uuesti? Teine inimene saab need sulle saata, kui ta nõustub. Fotod ja häälsõnumid tagasi ei tule. Sõnumid, mille kustutasid ainult enda jaoks, tulevad tagasi ainult pärast rakenduse uuesti paigaldamist.
 old_ask_text	Mu vanad sõnumid on kadunud. Kas saad mulle meie vestluse uuesti saata?

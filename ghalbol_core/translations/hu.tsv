@@ -77,7 +77,6 @@ hint_unlock	Az eszköz feloldásához adja meg a jelszavát.
 hint_unlock_long	Az eszköz feloldásához adja meg a jelszavát. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
 hint_create	Válasszon jelszót.
 no_reset	Senki sem tudja visszaállítani a jelszavát, még mi sem.
-forgot_reinstall	Ha nem jut eszébe, távolítsa el az alkalmazást, és telepítse újra. Ezután nyissa meg fiókja másolatát, vagy kezdjen újat. A másolatban nem szereplő üzenetek elvesznek.
 log_out_body	Az üzenetek és hívások nem érkeznek meg erre az eszközre, amíg újra meg nem adja a jelszavát. Semmi sem törlődik.
 advanced	Speciális
 hint_import_key	Illesszen be egy privát kulcsot, és válassza ki az algoritmusát (secp256k1, ed25519 vagy ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Jegyezd meg a jelszavadat. Szükséged van rá a másolat megnyit�
 copy_later	Ezt bármikor módosíthatod a Beállításokban.
 copy_keep	Másolatom megőrzése
 copy_none	Folytatás másolat nélkül
-copy_none_title	Folytatás másolat nélkül?
-copy_none_body	Ha ez az eszköz elvész vagy elromlik, vagy az alkalmazást eltávolítják, a fiókod és a névjegyeid elvesznek. Új fiókkal kezdesz, és a névjegyeidnek újra fel kell venniük téged. Senki sem tudja visszahozni őket, még mi sem.
-copy_go_back	Vissza, másolatot választok
 copy_saved	Utolsó mentés: {when}
 copy_never	Még nincs mentés
 copy_no_lock	Állíts be képernyőzárat ezen a telefonon. Anélkül nem kerül másolat a Google-hoz.
@@ -410,6 +406,7 @@ copy_file_found	Ez a fiókfájlod. Írd be azt a jelszót, amely a mentésekor v
 copy_open	Fiókom megnyitása
 copy_use_file	Fiókfájlom használata
 copy_new_account	Kezdés új fiókkal
+fresh_body	A régi fiókod ezen az eszközön marad. A jelszava újra megnyitja.
 old_ask	Régi üzenetek visszaszerzése
 old_ask_body	Elvesztek ennek a csevegésnek az üzenetei, például mert újra telepítetted az alkalmazást? A másik személy elküldheti őket neked, ha beleegyezik. A fotók és a hangüzenetek nem jönnek vissza. Azok az üzenetek, amelyeket csak magadnál töröltél, csak az alkalmazás újratelepítése után jönnek vissza.
 old_ask_text	Elvesztek a régi üzeneteim. El tudod küldeni újra a csevegésünket?

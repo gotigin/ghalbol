@@ -77,7 +77,6 @@ hint_unlock	Faka iphasiwedi yakho ukuze uvule le divayisi.
 hint_unlock_long	Faka iphasiwedi yakho ukuze uvule le divayisi. Iphasiwedi yohlelo ibethela umazisi wakho kule divayisi futhi ayilokothi ithunyelwe kuseva.
 hint_create	Khetha iphasiwedi.
 no_reset	Akekho ongasetha kabusha iphasiwedi yakho, ngisho nathi.
-forgot_reinstall	Uma ungayikhumbuli, susa i-app bese uyifaka futhi. Bese uvula ikhophi ye-akhawunti yakho noma uqale ngentsha. Imilayezo engekho kunoma iyiphi ikhophi iyalahleka.
 log_out_body	Imilayezo nezingcingo azifiki kule divayisi uze ufake iphasiwedi yakho futhi. Akukho okususwayo.
 advanced	Okuthuthukile
 hint_import_key	Namathisela ukhiye oyimfihlo bese ukhetha i-algorithm yawo (secp256k1, ed25519, noma ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Khumbula iphasiwedi yakho. Uyayidinga ukuze uvule ikhophi.
 copy_later	Ungakushintsha lokhu noma nini Ezilungiselelweni.
 copy_keep	Gcina ikhophi yami
 copy_none	Qhubeka ngaphandle kwekhophi
-copy_none_title	Qhubeka ngaphandle kwekhophi?
-copy_none_body	Uma le divayisi ilahleka noma iphuka, noma uhlelo lokusebenza lususwa, i-akhawunti yakho noxhumana nabo kuhambile. Uqala nge-akhawunti entsha, futhi oxhumana nabo kufanele bakwengeze futhi. Akekho ongakubuyisela kona, ngisho nathi.
-copy_go_back	Buyela emuva ukhethe ikhophi
 copy_saved	Kugcinwe okokugcina: {when}
 copy_never	Akukagcinwa lutho
 copy_no_lock	Setha ukukhiya isikrini kule foni. Ngaphandle kwakho, akukho khophi eya ku-Google.
@@ -410,6 +406,7 @@ copy_file_found	Leli yifayela le-akhawunti yakho. Faka iphasiwedi obunayo ngenka
 copy_open	Vula i-akhawunti yami
 copy_use_file	Sebenzisa ifayela le-akhawunti yami
 copy_new_account	Qala nge-akhawunti entsha
+fresh_body	I-akhawunti yakho endala ihlala kule divayisi. Iphasiwedi yayo iyayivula futhi.
 old_ask	Buyisa imilayezo emidala
 old_ask_body	Ingabe ulahlekelwe imilayezo yale ngxoxo, isibonelo ngoba uphinde wafaka uhlelo lokusebenza? Omunye umuntu angakuthumelela yona uma evuma. Izithombe nemilayezo yezwi akubuyi. Imilayezo oyisulele wena kuphela ibuya kuphela ngemva kokuba uhlelo lokusebenza selufakwe futhi.
 old_ask_text	Imilayezo yami emidala ilahlekile. Ungangithumelela ingxoxo yethu futhi?

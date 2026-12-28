@@ -18,7 +18,7 @@ impl App {
 
     pub(crate) fn close_sheet(&mut self, cx: &mut Cx) {
         if self.must_choose_copies {
-            self.open_page(cx, "copies");
+            self.skip_offer(cx);
             return;
         }
         if self.page == "scan" {
@@ -142,8 +142,8 @@ impl App {
                 crate::bg_jobs::start_fingerprint_on(ns, password);
                 return;
             }
-            "copies" | "no_copy" => {
-                self.answer_copies_page(cx, &page);
+            "copies" => {
+                self.answer_copies_page(cx);
                 return;
             }
             "password" => {
@@ -1427,6 +1427,7 @@ impl App {
         self.apply_unlock_outcome(cx);
         self.apply_copies_result(cx);
         self.take_fingerprint_on(cx);
+        self.take_found_password(cx);
         self.ask_fingerprint_when_due(cx);
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {

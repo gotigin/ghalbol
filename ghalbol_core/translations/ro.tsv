@@ -71,7 +71,6 @@ hint_unlock	Introdu parola pentru a debloca acest dispozitiv.
 hint_unlock_long	Introdu parola pentru a debloca acest dispozitiv. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
 hint_create	Alege o parolă.
 no_reset	Nimeni nu îți poate reseta parola, nici măcar noi.
-forgot_reinstall	Dacă nu ți-o amintești, elimină aplicația și instaleaz-o din nou. Apoi deschide o copie a contului tău sau începe cu unul nou. Mesajele care nu sunt în nicio copie se pierd.
 log_out_body	Mesajele și apelurile nu ajung pe acest dispozitiv până nu introduci din nou parola. Nu se șterge nimic.
 advanced	Opțiuni avansate
 hint_import_key	Lipește o cheie privată și alege algoritmul ei (secp256k1, ed25519 sau ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Ține minte parola. Ai nevoie de ea ca să deschizi o copie.
 copy_later	Poți schimba asta oricând în Setări.
 copy_keep	Păstrează copia mea
 copy_none	Continuă fără copie
-copy_none_title	Continuă fără copie?
-copy_none_body	Dacă acest dispozitiv se pierde sau se strică, ori dacă aplicația este ștearsă, contul și contactele tale dispar. Începi cu un cont nou, iar contactele trebuie să te adauge din nou. Nimeni nu ți le poate aduce înapoi, nici măcar noi.
-copy_go_back	Înapoi, să aleg o copie
 copy_saved	Salvat ultima dată: {when}
 copy_never	Încă nimic salvat
 copy_no_lock	Setează blocarea ecranului pe acest telefon. Fără ea, nicio copie nu ajunge la Google.
@@ -388,6 +384,7 @@ copy_file_found	Acesta este fișierul contului tău. Introdu parola pe care o av
 copy_open	Deschide contul meu
 copy_use_file	Folosește fișierul contului meu
 copy_new_account	Începe cu un cont nou
+fresh_body	Contul tău vechi rămâne pe acest dispozitiv. Parola lui îl deschide din nou.
 old_ask	Recuperează mesajele vechi
 old_ask_body	Ai pierdut mesajele acestei conversații, de exemplu pentru că ai instalat din nou aplicația? Cealaltă persoană ți le poate trimite, dacă este de acord. Fotografiile și mesajele vocale nu revin. Mesajele pe care le-ai șters doar pentru tine revin numai după ce aplicația este instalată din nou.
 old_ask_text	Mesajele mele vechi au dispărut. Îmi poți trimite din nou conversația noastră?

@@ -1,0 +1,13 @@
+--- a/widgets/src/text_input.rs
++++ b/widgets/src/text_input.rs
+@@ -1272,7 +1272,9 @@
+         // so that scrolling kicks in even when the TextInput's own walk height
+         // is unbounded Fit (relying on ancestors for the constraint).
+         cx.compute_final_size();
+-        if self.is_multiline {
++        // Text that is only read is as high as it needs, and the page around it scrolls: nobody
++        // looks for the rest of it inside a field.
++        if self.is_multiline && !self.is_read_only {
+             let ancestor_max = cx.compute_max_height_from_ancestors();
+             if ancestor_max < f64::MAX {
+                 let turtle = cx.turtle_mut();

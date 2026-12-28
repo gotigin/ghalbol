@@ -77,7 +77,6 @@ hint_unlock	输入密码以解锁此设备。
 hint_unlock_long	输入密码以解锁此设备。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
 hint_create	请设置密码。
 no_reset	没有人能重置您的密码，我们也不能。
-forgot_reinstall	如果想不起来，请卸载应用并重新安装。然后打开您账号的副本，或以新账号开始。不在任何副本中的消息将会丢失。
 log_out_body	在您再次输入密码之前，这台设备收不到消息和通话。不会删除任何内容。
 advanced	高级
 hint_import_key	粘贴私钥并选择其算法（secp256k1、ed25519 或 ecdsa-p256）。
@@ -394,9 +393,6 @@ copy_password	请记住你的密码。打开副本时需要它。
 copy_later	你可以随时在设置中更改。
 copy_keep	保留我的副本
 copy_none	不留副本，继续
-copy_none_title	不留副本就继续吗？
-copy_none_body	如果此设备丢失或损坏，或者应用被卸载，你的账号和联系人就没有了。你要用新账号重新开始，联系人也必须重新添加你。没有人能帮你找回，我们也不能。
-copy_go_back	返回并选择副本
 copy_saved	上次保存：{when}
 copy_never	尚未保存
 copy_no_lock	请在此手机上设置锁屏。没有锁屏，就不会向 Google 发送副本。
@@ -410,6 +406,7 @@ copy_file_found	这是你的账号文件。请输入保存它时使用的密码�
 copy_open	打开我的账号
 copy_use_file	使用我的账号文件
 copy_new_account	使用新账号开始
+fresh_body	你的旧账号会保留在这台设备上。用它的密码可以再次打开。
 old_ask	找回旧消息
 old_ask_body	这个聊天的消息丢失了吗，例如因为您重新安装了应用？对方同意的话，可以把它们发给您。照片和语音消息不会回来。您只为自己删除的消息，只有在重新安装应用之后才会回来。
 old_ask_text	我的旧消息不见了。可以把我们的聊天再发给我一次吗？

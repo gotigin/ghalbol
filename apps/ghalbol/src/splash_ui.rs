@@ -226,11 +226,11 @@ script_mod! {
                             }
                             only_back_button := StackSecondaryBtn{ text: "" visible: false }
                             biometric_button := StackSecondaryBtn{ text: "Unlock with fingerprint" visible: false }
-                            new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
                             use_file_button := StackSecondaryBtn{ text: "Use my account file" }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             own_key_button := StackSecondaryBtn{ text: "" visible: false }
+                            new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
                             // Full-width HScroll — never stack these as Fill-width Down rows
                             // (that removes horizontal pan on Android).
                             algo_row := HScroll{
@@ -2125,6 +2125,8 @@ script_mod! {
                                 }
                                 paste_eye := IconBtn{ text: "\u{f06e}" visible: false }
                             }
+                            // The fingerprint fills in the password that was forgotten.
+                            forgot_here_button := StackSecondaryBtn{ text: "" visible: false }
                             pk_row := View{
                                 width: Fill
                                 height: Fit
@@ -2167,7 +2169,6 @@ script_mod! {
                         sheet_action := StackPrimaryBtn{ text: "Save" }
                         // In its place where the button takes something away (`takes_away`).
                         sheet_stop := StackStopBtn{ text: "" visible: false }
-                        no_copy_button := StackSecondaryBtn{ text: "" visible: false }
                         keep_password_button := StackSecondaryBtn{ text: "" visible: false }
                         }
                     }

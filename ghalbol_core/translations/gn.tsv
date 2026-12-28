@@ -77,7 +77,6 @@ hint_unlock	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka.
 hint_unlock_long	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
 hint_create	Eiporavo peteĩ ñe'ẽñemi.
 no_reset	Avave ndaikatúi omoĩ jey ne ñe'ẽñemi, ni ore.
-forgot_reinstall	Nemandu'áiramo hese, embogue pe app ha emohenda jey. Upéi eipe'a ne mba'ete kópia térã eñepyrũ ipyahúva ndive. Umi ñe'ẽmondo ndaipórivape mba'eveichagua kópiape okañy.
 log_out_body	Ñe'ẽmondo ha ñehenói ndoguahẽi ko mba'e'okápe emoinge jey peve ne ñe'ẽñemi. Ndojembogúei mba'eve.
 advanced	Hetave jeporavorã
 hint_import_key	Emboja peteĩ yave ñemi ha eiporavo ialgoritmo (secp256k1, ed25519 térã ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Nemandu'áke ne ñe'ẽñemíre. Reikotevẽ reipe'a hag̃ua kópi
 copy_later	Ikatu remoambue kóva araka'eve Ñembohekópe.
 copy_keep	Eñongatu che kópia
 copy_none	Eku'e kópia'ỹre
-copy_none_title	Eku'e kópia'ỹre?
-copy_none_body	Okañy térã oñembyai ramo ko mba'e'oka, térã ojeipe'a ramo app, ne mba'ete ha ne kontaktokuéra okañy. Reñepyrũ mba'ete pyahúpe, ha ne kontaktokuéra nemoĩ jeyva'erã. Avave ndaikatúi ogueru jey ndéve, ore jepe.
-copy_go_back	Tapykue ha eiporavo kópia
 copy_saved	Oñeñongatu ipahaite: {when}
 copy_never	Noñeñongatúi gueteri mba'eve
 copy_no_lock	Emoĩ mba'erechaha jokoha ko pumbyrýpe. Upe'ỹre, ndohói kópia Google-pe.
@@ -410,6 +406,7 @@ copy_file_found	Kóva ne mba'ete marandurenda. Ehai ñe'ẽñemi reguereko vaeku
 copy_open	Eipe'a che mba'ete
 copy_use_file	Eipuru che mba'ete marandurenda
 copy_new_account	Eñepyrũ mba'ete pyahúpe
+fresh_body	Ne mba'ete tuja opyta ko mba'e'okápe. Iñe'ẽñemi oipe'a jey chupe.
 old_ask	Egueru jey marandu tuja
 old_ask_body	Okañýpa ndehegui ko ñomongeta marandukuéra, techapyrã remohenda jey rupi app? Pe ambue tapicha ikatu omondo ndéve oĩramo de acuerdo. Ta'ãnga ha ñe'ẽ marandu ndoujeýi. Marandu rembogue vaekue ndejupe g̃uarãnte ou jey oñemohenda jey rire añoite app.
 old_ask_text	Che marandu tuja okañy. Ikatúpa remondo jey chéve ñane ñomongeta?

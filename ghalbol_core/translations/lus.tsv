@@ -77,7 +77,6 @@ hint_unlock	He device hawng turin i password ziak rawh.
 hint_unlock_long	He device hawng turin i password ziak rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
 hint_create	Password thlang rawh.
 no_reset	Tuman i password an reset thei lo, keini pawh kan thei lo.
-forgot_reinstall	I hriatchhuah theih loh chuan app hi paih la, install leh rawh. Tichuan i account copy hawng la, a nih loh leh a thar nen ṭan rawh. Copy-a awm lo thuchah chu a bo ang.
 log_out_body	I password i chhut leh hma chuan he device-ah hian thuchah leh call a lo lut lo ang. Engmah paih a ni lo.
 advanced	Thlan tur dangte
 hint_import_key	Private key dah la, a algorithm (secp256k1, ed25519, emaw ecdsa-p256) thlang rawh.
@@ -394,9 +393,6 @@ copy_password	I password hre reng rawh. Copy hawng turin i mamawh.
 copy_later	Hei hi engtik lai pawhin Remkhawh-ah i thlak thei.
 copy_keep	Ka copy vawng rawh
 copy_none	Copy tel lovin chhunzawm rawh
-copy_none_title	Copy tel lovin chhunzawm rawh?
-copy_none_body	He device hi a bo emaw a chhiat emaw, app paih a nih emaw chuan i account leh contact-te an bo ang. Account thar nen i ṭan ang a, i contact-ten an dah belh leh che a ngai ang. Tumahin an pe let leh thei lo che, keini pawhin kan thei lo.
-copy_go_back	Kir leh la copy thlang rawh
 copy_saved	A hnuhnung bera dah: {when}
 copy_never	Engmah dah a la ni lo
 copy_no_lock	He phone-ah hian screen lock dah rawh. A awm loh chuan copy pakhat mah Google-ah a kal lo.
@@ -410,6 +406,7 @@ copy_file_found	Hei hi i account file a ni. I dah laia i password neih kha ziak 
 copy_open	Ka account hawng rawh
 copy_use_file	Ka account file hmang rawh
 copy_new_account	Account thar nen ṭan rawh
+fresh_body	I account hlui chu he device-ah hian a awm reng ang. A password-in a hawng leh thei ang.
 old_ask	Message hlui te lak lehna
 old_ask_body	He chat-a message te hi i hloh em, entirnan app i install leh avangin? Mi dang chuan a remtih chuan a rawn thawn thei che. Thlalak leh aw message te an kir leh lo. Nangmah tan chauha i paih message te chu app install leh hnuah chauh an kir leh ang.
 old_ask_text	Ka message hlui te a bo vek. Kan chat kha min rawn thawn leh thei em?

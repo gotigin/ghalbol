@@ -77,7 +77,6 @@ hint_unlock	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a.
 hint_unlock_long	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
 hint_create	Họrọ okwuntughe.
 no_reset	O nweghị onye nwere ike ịtọgharị okwuntughe gị, ọbụna anyị.
-forgot_reinstall	Ọ bụrụ na ị naghị echeta ya, wepụ ngwa ahụ ma wụnye ya ọzọ. Mgbe ahụ mepee otu nnomi akaụntụ gị ma ọ bụ jiri nke ọhụrụ malite. Ozi na-adịghị na nnomi ọ bụla ga-efu.
 log_out_body	Ozi na oku agaghị eru ngwaọrụ a ruo mgbe ị tinyere okwuntughe gị ọzọ. Ọ dịghị ihe a na-ehichapụ.
 advanced	Nhọrọ ndị ọzọ
 hint_import_key	Mado igodo nzuzo wee họrọ algọridim ya (secp256k1, ed25519, ma ọ bụ ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Cheta okwuntughe gị. Ị chọrọ ya iji mepee nnomi.
 copy_later	Ị nwere ike ịgbanwe nke a mgbe ọ bụla na Ntọala.
 copy_keep	Debe nnomi m
 copy_none	Gaa n'ihu na-enweghị nnomi
-copy_none_title	Gaa n'ihu na-enweghị nnomi?
-copy_none_body	Ọ bụrụ na ngwaọrụ a efuo ma ọ bụ mebie, ma ọ bụ e wepụ ngwa a, akaụntụ gị na kọntaktị gị agaala. Ị ga-eji akaụntụ ọhụrụ malite, kọntaktị gị ga-atinyekwa gị ọzọ. Ọ dịghị onye ga-eweghachiri gị ha, anyị onwe anyị agaghị.
-copy_go_back	Laghachi họrọ nnomi
 copy_saved	Nchekwa ikpeazụ: {when}
 copy_never	E chekwabeghị ihe ọ bụla
 copy_no_lock	Tinye mkpọchi ihuenyo na ekwentị a. Na-enweghị ya, ọ dịghị nnomi na-aga Google.
@@ -410,6 +406,7 @@ copy_file_found	Nke a bụ faịlụ akaụntụ gị. Tinye okwuntughe i nwere 
 copy_open	Mepee akaụntụ m
 copy_use_file	Jiri faịlụ akaụntụ m
 copy_new_account	Jiri akaụntụ ọhụrụ malite
+fresh_body	Akaụntụ ochie gị ga-anọgide na ngwaọrụ a. Okwuntughe ya ga-emeghe ya ọzọ.
 old_ask	Weghachi ozi ochie
 old_ask_body	Ozi nke mkparịta ụka a furu gị, dịka n'ihi na ị wụnyere ngwa ahụ ọzọ? Onye nke ọzọ nwere ike izitere gị ha ma o kwere. Foto na ozi olu anaghị alọta. Ozi ị hichapụrụ naanị maka onwe gị na-alọta naanị mgbe a wụnyechara ngwa ahụ ọzọ.
 old_ask_text	Ozi ochie m efuola. Ị nwere ike izitere m mkparịta ụka anyị ọzọ?

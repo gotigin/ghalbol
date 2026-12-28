@@ -77,7 +77,6 @@ hint_unlock	Andika ijambobanga kugira ngo ufungure iki gikoresho.
 hint_unlock_long	Andika ijambobanga kugira ngo ufungure iki gikoresho. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
 hint_create	Hitamo ijambobanga.
 no_reset	Nta muntu ushobora guhindura ijambobanga ryawe, natwe ntitwabishobora.
-forgot_reinstall	Niba utaryibuka, kura porogaramu wongere uyishyiremo. Hanyuma ufungure kopi ya konti yawe cyangwa utangirire ku nshya. Ubutumwa butari muri kopi n'imwe buratakara.
 log_out_body	Ubutumwa n'ihamagara ntibigera kuri iki gikoresho kugeza wongeye kwinjiza ijambobanga ryawe. Nta kintu gisibwa.
 advanced	Andi mahitamo
 hint_import_key	Shyiramo urufunguzo bwite hanyuma uhitemo uburyo bwarwo (secp256k1, ed25519, cyangwa ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Ibuka ijambobanga ryawe. Urikeneye kugira ngo ufungure kopi.
 copy_later	Ushobora guhindura ibi igihe cyose mu Igenamiterere.
 copy_keep	Bika kopi yanjye
 copy_none	Komeza nta kopi
-copy_none_title	Komeza nta kopi?
-copy_none_body	Iki gikoresho nikibura cyangwa kikangirika, cyangwa porogaramu igakurwaho, konti yawe n'abo muvugana biragenda. Utangirira kuri konti nshya, kandi abo muvugana bagomba kongera kukongeramo. Nta wushobora kubikugarurira, natwe ntitwabishobora.
-copy_go_back	Subira inyuma uhitemo kopi
 copy_saved	Biheruka kubikwa: {when}
 copy_never	Nta kirabikwa
 copy_no_lock	Shyira urufunguzo rwa ecran kuri iyi telefoni. Rutariho, nta kopi ijya kuri Google.
@@ -410,6 +406,7 @@ copy_file_found	Iyi ni dosiye ya konti yawe. Andika ijambobanga wari ufite igihe
 copy_open	Fungura konti yanjye
 copy_use_file	Koresha dosiye ya konti yanjye
 copy_new_account	Tangirira kuri konti nshya
+fresh_body	Konti yawe ya kera iguma kuri iki gikoresho. Ijambobanga ryayo ryongera kuyifungura.
 old_ask	Garura ubutumwa bwa kera
 old_ask_body	Ese wabuze ubutumwa bw'iki kiganiro, urugero kuko wongeye gushyiramo porogaramu? Undi muntu ashobora kubukoherereza abyemeye. Amafoto n'ubutumwa bw'ijwi ntibigaruka. Ubutumwa wasibye kuri wowe gusa bugaruka ari uko porogaramu yongeye gushyirwamo.
 old_ask_text	Ubutumwa bwanjye bwa kera bwabuze. Ushobora kongera kunyoherereza ikiganiro cyacu?

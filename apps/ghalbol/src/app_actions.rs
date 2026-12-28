@@ -108,7 +108,9 @@ impl MatchEvent for App {
             self.add_alias = text;
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
-            if host::keystore_exists(&self.namespace) || self.has_copy_to_open() {
+            if self.create_new && self.bring_back_account(cx) {
+                // It asks for its password again.
+            } else if self.account_here() || self.has_copy_to_open() {
                 if self.use_key || self.confirm_delete || self.forgot {
                     self.close_unlock_question(cx);
                 } else {
@@ -356,6 +358,9 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(biometric_enable_button)).clicked(actions) {
             self.open_page(cx, "biometric");
+        }
+        if self.ui.button(cx, ids!(forgot_here_button)).clicked(actions) {
+            crate::bg_jobs::start_password_by_fingerprint(self.namespace.clone());
         }
         if self.ui.button(cx, ids!(keep_password_button)).clicked(actions) {
             self.close_sheet(cx);

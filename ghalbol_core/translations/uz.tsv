@@ -77,7 +77,6 @@ hint_unlock	Bu qurilma qulfini ochish uchun parolingizni kiriting.
 hint_unlock_long	Bu qurilma qulfini ochish uchun parolingizni kiriting. Ilova paroli identifikatoringizni shu qurilmada shifrlaydi va hech qachon serverga yuborilmaydi.
 hint_create	Parol tanlang.
 no_reset	Parolingizni hech kim tiklay olmaydi, hatto biz ham.
-forgot_reinstall	Eslay olmasangiz, ilovani o‘chirib, qayta o‘rnating. So‘ng hisobingiz nusxasini oching yoki yangisidan boshlang. Hech bir nusxada yo‘q xabarlar yo‘qoladi.
 log_out_body	Parolni qayta kiritmaguningizcha xabarlar va qo‘ng‘iroqlar bu qurilmaga kelmaydi. Hech narsa o‘chirilmaydi.
 advanced	Qo‘shimcha
 hint_import_key	Shaxsiy kalitni qoʻying va uning algoritmini tanlang (secp256k1, ed25519 yoki ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Parolingizni eslab qoling. Nusxani ochish uchun kerak boʻladi.
 copy_later	Buni istalgan vaqtda Sozlamalarda oʻzgartirishingiz mumkin.
 copy_keep	Nusxamni saqlash
 copy_none	Nusxasiz davom etish
-copy_none_title	Nusxasiz davom etilsinmi?
-copy_none_body	Bu qurilma yoʻqolsa yoki buzilsa yoxud ilova oʻchirilsa, hisobingiz va kontaktlaringiz yoʻqoladi. Yangi hisob bilan boshlaysiz va kontaktlaringiz sizni qayta qoʻshishi kerak boʻladi. Ularni hech kim qaytarib bera olmaydi, biz ham.
-copy_go_back	Orqaga qaytib, nusxa tanlash
 copy_saved	Oxirgi saqlangan: {when}
 copy_never	Hali hech narsa saqlanmagan
 copy_no_lock	Shu telefonda ekran qulfini oʻrnating. Usiz Googlega nusxa yuborilmaydi.
@@ -410,6 +406,7 @@ copy_file_found	Bu hisob faylingiz. Uni saqlagan paytdagi parolingizni kiriting.
 copy_open	Hisobimni ochish
 copy_use_file	Hisob faylimdan foydalanish
 copy_new_account	Yangi hisob bilan boshlash
+fresh_body	Eski hisobingiz shu qurilmada qoladi. Uning paroli uni yana ochadi.
 old_ask	Eski xabarlarni qaytarish
 old_ask_body	Bu suhbatdagi xabarlar yo‘qoldimi, masalan, ilovani qayta o‘rnatganingiz uchun? Boshqa odam rozi bo‘lsa, ularni sizga yuborishi mumkin. Suratlar va ovozli xabarlar qaytmaydi. Faqat o‘zingiz uchun o‘chirgan xabarlaringiz ilova qayta o‘rnatilgandan keyingina qaytadi.
 old_ask_text	Eski xabarlarim yo‘qoldi. Suhbatimizni menga yana yubora olasanmi?
