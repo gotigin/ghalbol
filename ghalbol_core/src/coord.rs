@@ -1020,7 +1020,9 @@ mod tests {
         let client = CoordHttpClient::new(&base, false).unwrap();
         let url = format!("{base}/health");
         // Not as in a call: on a busy machine that could already make a second connection.
-        assert!(client.ask(&|http| http.get(&url), true).is_ok());
+        let first = client.ask(&|http| http.get(&url), true).ok().unwrap();
+        // As the app does: only a connection whose answer was read to its end is used again.
+        first.text().unwrap();
         old_are_silent.store(true, Ordering::SeqCst);
         let began = Instant::now();
         assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());
