@@ -285,7 +285,8 @@ tests.
   counts as a failure too. A codec call that never returns gets a new thread.
 - **The camera rests while the app is not on the screen** (`rest_call_camera`, Android): Android
   takes it away then. The other side sees that it is off, and it comes back with the app unless the
-  app is locked.
+  app is locked. That holds for a new window too (bold text): it says that it is open before it says
+  that it is on the screen.
 
 ---
 
