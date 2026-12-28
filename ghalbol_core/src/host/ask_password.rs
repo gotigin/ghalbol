@@ -184,6 +184,22 @@ mod tests {
     }
 
     #[test]
+    fn the_same_account_from_its_file_keeps_the_choice() {
+        let _iso = Isolate::new();
+        let ns = "test.host.same";
+        unlock_with_options(ns, "one", None, None).unwrap();
+        let file = std::fs::read_to_string(crate::storage::keystore_v1_path(&cfg(ns)).unwrap()).unwrap();
+        for ask in [AskPassword::Away, AskPassword::Never] {
+            set_ask_password(ns, ask).unwrap();
+            start_over(ns, || import_keystore(ns, "one", &file)).unwrap();
+            assert_eq!(ask_password(ns), ask);
+        }
+        assert!(restart(ns).is_some());
+        start_over(ns, || unlock_with_options(ns, "two", None, None)).unwrap();
+        assert_eq!(ask_password(ns), AskPassword::Start);
+    }
+
+    #[test]
     fn a_kept_key_opens_only_its_own_account_and_is_kept_anew_when_lost() {
         let _iso = Isolate::new();
         let ns = "test.host.kept";

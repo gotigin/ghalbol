@@ -470,6 +470,8 @@ pub fn start_over(
 ) -> Result<UnlockedSession, String> {
     let cfg = cfg(app_namespace);
     let language = ui_locale(app_namespace);
+    let owner = crate::load_keystore_v1(&cfg).ok().flatten().map(|k| k.keystore.identity_public_key);
+    let ask = super::ask_password(app_namespace);
     lock();
     crate::storage::put_identity_aside_v1(&cfg).map_err(|e| e.to_string())?;
     let session = match open() {
@@ -483,6 +485,13 @@ pub fn start_over(
     // Else the next start could bring the old identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg).map_err(|e| e.to_string())?;
     forget_on_device(app_namespace);
+    // The same account, from its file: how often this device asks was the person's choice.
+    let same = crate::session_runtime::unlocked_identity_clone().is_ok_and(|id| owner.as_deref() == Some(id.public_key_bytes()));
+    if same && ask != super::AskPassword::Start
+        && let Err(e) = super::set_ask_password(app_namespace, ask)
+    {
+        crate::flow_log::warn("Storage", format!("how often to ask is not kept: {e}"));
+    }
     Ok(session)
 }
 
