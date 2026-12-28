@@ -24,7 +24,7 @@ Read [DESIGN.md](DESIGN.md) and [AGENTS.md](../AGENTS.md): **Rust owns signaling
 | Wire name | When |
 |-----------|------|
 | `invite` | Outbound ring; payload `{ "media": "audio" }` (or `"audio_video"`). May include `voice_engine` / `video_engine` capability tags. |
-| `ringing` | Callee → caller, once the callee has taken the invite in and rings; again for a repeated invite. Payload `{ "in_call": true }` when the callee is in a call with somebody else. 1.1.0 and 1.1.1 neither send nor know it: they ignore it, and a call to them stays at "Calling…". |
+| `ringing` | Callee → caller, once the callee has taken the invite in and rings; again for a repeated invite while it rings (once answered, a repeated invite gets `accept` again: the first one may have been lost). Payload `{ "in_call": true }` when the callee is in a call with somebody else. 1.1.0 and 1.1.1 neither send nor know it: they ignore it, and a call to them stays at "Calling…". |
 | `accept` | Callee accepts; may echo engine tags. |
 | `reject` | Decline. |
 | `hangup` | End call. |

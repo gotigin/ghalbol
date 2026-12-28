@@ -6,6 +6,7 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, SyncSender, TrySendError, sync_channel};
+use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc;
@@ -19,6 +20,37 @@ const DECODE_QUEUE: usize = 3;
 /// How often to look for a picture the decoder is still working on, and for how long.
 const POLL_EVERY: Duration = Duration::from_millis(3);
 const POLL_FOR: Duration = Duration::from_millis(200);
+
+/// A codec call that takes this long never returns. The thread is given up, and another one starts
+/// with a new codec.
+const HUNG_AFTER: Duration = Duration::from_secs(4);
+
+/// Watches one codec thread from outside.
+struct Watch {
+    /// Milliseconds after `start` when the present codec call began, plus 1. 0: none.
+    began: AtomicU64,
+    start: Instant,
+}
+
+impl Watch {
+    fn new() -> Arc<Self> {
+        Arc::new(Self { began: AtomicU64::new(0), start: Instant::now() })
+    }
+
+    fn during<T>(&self, call: impl FnOnce() -> T) -> T {
+        self.began.store(self.start.elapsed().as_millis() as u64 + 1, Ordering::Release);
+        let done = call();
+        self.began.store(0, Ordering::Release);
+        done
+    }
+
+    fn hangs_for(&self) -> Duration {
+        match self.began.load(Ordering::Acquire) {
+            0 => Duration::ZERO,
+            began => self.start.elapsed().saturating_sub(Duration::from_millis(began)),
+        }
+    }
+}
 
 struct EncodeJob {
     frame: RawVideoFrame,
@@ -36,6 +68,8 @@ pub struct EncodeWorker {
     jobs: SyncSender<EncodeJob>,
     /// New bitrate (upper half) and pictures per second for the encoder, 0 = unchanged.
     rate: Arc<AtomicU64>,
+    watch: Arc<Watch>,
+    thread: JoinHandle<()>,
 }
 
 impl EncodeWorker {
@@ -47,15 +81,20 @@ impl EncodeWorker {
         let (tx, out) = mpsc::channel(8);
         let rate = Arc::new(AtomicU64::new(0));
         let new_rate = Arc::clone(&rate);
-        std::thread::Builder::new()
+        let watch = Watch::new();
+        let watched = Arc::clone(&watch);
+        let thread = std::thread::Builder::new()
             .name("call-video-enc".into())
             .spawn(move || {
                 while let Ok(job) = rx.recv() {
-                    let rate = new_rate.swap(0, Ordering::AcqRel);
-                    if rate > 0 {
-                        let _ = encoder.set_rate((rate >> 32) as u32, rate as u32);
-                    }
-                    match encoder.encode(&job.frame, job.force_keyframe, job.captured) {
+                    let coded = watched.during(|| {
+                        let rate = new_rate.swap(0, Ordering::AcqRel);
+                        if rate > 0 {
+                            let _ = encoder.set_rate((rate >> 32) as u32, rate as u32);
+                        }
+                        encoder.encode(&job.frame, job.force_keyframe, job.captured)
+                    });
+                    match coded {
                         Ok(frames) => {
                             for (captured, frame) in frames {
                                 if tx.blocking_send(Ok(Encoded { frame, captured })).is_err() {
@@ -72,7 +111,12 @@ impl EncodeWorker {
                 }
             })
             .map_err(|e| format!("video encoder thread: {e}"))?;
-        Ok((Self { jobs, rate }, out))
+        Ok((Self { jobs, rate, watch, thread }, out))
+    }
+
+    /// The thread will not take another picture.
+    pub fn is_lost(&self) -> bool {
+        self.thread.is_finished() || self.watch.hangs_for() >= HUNG_AFTER
     }
 
     /// False when the encoder is still busy with earlier pictures: this one is skipped.
@@ -94,6 +138,8 @@ pub struct DecodeWorker {
     jobs: SyncSender<EncodedVideoFrame>,
     waiting: Arc<AtomicUsize>,
     failed: Arc<AtomicBool>,
+    watch: Arc<Watch>,
+    thread: JoinHandle<()>,
 }
 
 impl DecodeWorker {
@@ -107,7 +153,9 @@ impl DecodeWorker {
         let waiting = Arc::new(AtomicUsize::new(0));
         let failed = Arc::new(AtomicBool::new(false));
         let (left, error) = (Arc::clone(&waiting), Arc::clone(&failed));
-        std::thread::Builder::new()
+        let watch = Watch::new();
+        let watched = Arc::clone(&watch);
+        let thread = std::thread::Builder::new()
             .name("call-video-dec".into())
             .spawn(move || {
                 let mut busy = Duration::ZERO;
@@ -122,11 +170,11 @@ impl DecodeWorker {
                     let picture = match next {
                         Ok(frame) => {
                             poll_until = began + POLL_FOR;
-                            let picture = decoder.decode(&frame);
+                            let picture = watched.during(|| decoder.decode(&frame));
                             left.fetch_sub(1, Ordering::AcqRel);
                             picture
                         }
-                        Err(RecvTimeoutError::Timeout) => decoder.poll(),
+                        Err(RecvTimeoutError::Timeout) => watched.during(|| decoder.poll()),
                         Err(RecvTimeoutError::Disconnected) => return,
                     };
                     busy += began.elapsed();
@@ -145,7 +193,14 @@ impl DecodeWorker {
             jobs,
             waiting,
             failed,
+            watch,
+            thread,
         })
+    }
+
+    /// The thread will not take another frame.
+    pub fn is_lost(&self) -> bool {
+        self.thread.is_finished() || self.watch.hangs_for() >= HUNG_AFTER
     }
 
     pub fn has_room(&self) -> bool {

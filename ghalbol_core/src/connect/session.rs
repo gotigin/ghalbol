@@ -82,6 +82,10 @@ pub(crate) struct SessionState {
     peer_transport_pks: RwLock<HashMap<SessionPeer, Option<[u8; 32]>>>,
     dm_transport_hello_sent: RwLock<HashSet<String>>,
     call_media: Mutex<HashMap<String, CallMediaEntry>>,
+    /// Held while a video session starts, or its camera is switched. The answer to a call and the
+    /// peer's first pictures come on two tasks at the same moment: two sessions for one call would
+    /// take the camera from each other.
+    pub(crate) call_video_switch: Mutex<()>,
     call_video: Mutex<HashMap<String, CallVideoEntry>>,
     peers_on_local_lan: RwLock<HashSet<SessionPeer>>,
     /// Large files. Set once the connect worker runs.
@@ -160,6 +164,7 @@ impl SessionState {
             peer_transport_pks: RwLock::new(HashMap::new()),
             dm_transport_hello_sent: RwLock::new(HashSet::new()),
             call_media: Mutex::new(HashMap::new()),
+            call_video_switch: Mutex::default(),
             call_video: Mutex::new(HashMap::new()),
             peers_on_local_lan: RwLock::new(HashSet::new()),
             files: std::sync::OnceLock::new(),
@@ -447,7 +452,7 @@ impl SessionState {
             .ok()
             .and_then(|g| {
                 g.get(call_id).map(|e| {
-                    e.controls.force_keyframe.store(true, Ordering::Relaxed);
+                    e.controls.peer_key_request.store(true, Ordering::Relaxed);
                     true
                 })
             })
@@ -1093,7 +1098,7 @@ impl SessionState {
         self.call_video
             .lock()
             .ok()
-            .is_some_and(|g| g.contains_key(call_id))
+            .is_some_and(|g| g.get(call_id).is_some_and(|e| !e.controls.is_stopped()))
     }
 
     pub(crate) fn call_video_wire_in_any(

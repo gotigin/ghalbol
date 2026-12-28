@@ -180,6 +180,17 @@ The quality is measured during each call. Nothing is chosen by device model.
 - **Keyframe on recovery:** after a back-off or detected unrecovered loss, the RX side
   emits a `key_request` signal; the TX encoder forces an IDR so the picture recovers
   fast instead of staying frozen.
+- **The keyframe has to arrive.** The `key_request` signal travels over the connect session, which
+  may be gone; so the acknowledgements repeat the wish (`FLAG_NEEDS_KEYFRAME`) until a keyframe
+  is there. While one is still on its way, no second one is sent.
+- **Pictures that are stuck are given up** (`session.rs`, over UDP). When a quarter of a second of
+  pictures has been on the way for 0.7 s longer than the path takes, although other packets
+  arrive, the path has become much slower. The sender stops sending the old pictures, goes down to
+  what arrives at that moment and starts anew with a small keyframe. During an outage nothing is
+  given up: only when packets have arrived steadily for a second does the rule apply.
+- **A change of the way** (direct, relay, connect session, in any direction) starts the measurement
+  anew with a keyframe. What still waits in the socket of the connect session counts only while
+  the pictures go that way.
 - **Audio priority:** under contention, **audio wins** — video bitrate/fps drop first;
   audio (its own stream + jitter buffer) is never starved.
 
@@ -256,6 +267,25 @@ orientation, HW codec quirks, zero-copy texture paths, thermals). Mirror the voi
 engine's split: a small `VideoBackend` trait (`start`/`stop`/`on_frame(cb)` for capture,
 `present(frame)` for render) with platform impls and a `NullVideoBackend` for headless
 tests.
+
+### Starting again without the person
+
+- **Starting and stopping the video of a call happens one after the other** (`call_video_switch`).
+  Answering a call and the other side's first picture come at the same moment and both start video;
+  without the order they replaced each other, and a camera stayed dark until it was switched off
+  and on.
+- **A camera that is on but gives no pictures is opened again**, after half a second, then less
+  often, up to every 16 s (`capture.rs`). It may still be in use, not be allowed yet, or have been
+  taken away. Only the video session that opened a camera closes it. After two seconds without
+  pictures the other side gets `video_off`, and `video_on` when they are back. A camera that is off
+  stays off.
+- **A switch between the cameras that fails** goes back to the one before.
+- **A codec that fails is replaced** (`recover.rs`, Android): from `MediaCodec` to the software
+  codec, and back to the hardware after 5, 20 and 60 s. No picture for ten pictures and two seconds
+  counts as a failure too. A codec call that never returns gets a new thread.
+- **The camera rests while the app is not on the screen** (`rest_call_camera`, Android): Android
+  takes it away then. The other side sees that it is off, and it comes back with the app unless the
+  app is locked.
 
 ---
 

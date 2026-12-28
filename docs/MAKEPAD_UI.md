@@ -79,6 +79,7 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 - When nothing arrives from the other side the line says **Connecting** and the buttons stay in sight.
 - A side whose camera is off, or that has sent no picture yet, shows its avatar. Never draw the empty planes: zeroes in YUV are green.
 - A voice call shows the avatar, and its buttons never hide. The camera button there says **Video call** and turns it into one; once either camera is on it says **Camera on** or **Camera off** for the own camera (`camera_face`).
+- Android keeps the screen on while the line says **Video call** (`host::keep_screen_on`, through `GhalbolCallActivity`), and lets it go dark again after the call.
 - End call ignores presses for 0.8 s after Accept, so a double tap on Accept cannot hang up.
 - QR scanning is refused during a video call (one camera), and voice notes during any call (one microphone).
 - Test: `scripts/dev-two-window-proof.sh --call video <dir>`, and `--call switch` for the camera button: from voice to video, off and on, from both sides. `--call unanswered`: what the caller reads when the call is declined, not answered, or the other device is off.

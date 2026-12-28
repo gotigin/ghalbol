@@ -468,8 +468,10 @@ async fn process_one(
                     );
                 }
             } else {
+                let switch = session.call_video_switch.lock().unwrap_or_else(|e| e.into_inner());
                 session.call_video_set_camera_off(&call_id, true);
                 crate::p2p::call_active::set_camera_on(&call_id, false);
+                drop(switch);
                 if let Some(pk) = peer_pk {
                     let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
                         "recipient_public_key_hex": pk,
@@ -679,5 +681,36 @@ mod camera_tests {
         let active = crate::p2p::call_active::take_if_call("next-call");
         assert!(!session.call_video_active("ended-call"));
         assert!(active.is_some_and(|c| !c.camera_on), "the next call keeps its camera off");
+    }
+
+    /// Answering a video call turns our camera on, while the caller's first pictures open the same
+    /// video session with the camera off. Both come at the same moment, in either order.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn the_camera_starts_whoever_comes_first() {
+        let _lock = crate::call_state::lock_call_state_tests();
+        let (_ks, identity) = crate::create_keystore_v1("pw", None).unwrap();
+        let session = Arc::new(SessionState::new(identity, &[], None).unwrap());
+        session.register_dm_peer_key(PK);
+        for round in 0..40 {
+            let call_id = format!("call-{round}");
+            crate::p2p::call_active::on_voice_start(&call_id, PK);
+            let ready = Arc::new(tokio::sync::Barrier::new(2));
+            let start = |camera| {
+                let (session, call_id) = (Arc::clone(&session), call_id.clone());
+                let ready = Arc::clone(&ready);
+                tokio::spawn(async move {
+                    ready.wait().await;
+                    let writers = Default::default();
+                    start_call_video_for_peer(session, writers, call_id, PK.into(), camera, None).await
+                })
+            };
+            let (answer, pictures) = (start(true), start(false));
+            answer.await.unwrap().unwrap();
+            pictures.await.unwrap().unwrap();
+            let shown = crate::p2p::call_active::take_if_call(&call_id).is_some_and(|c| c.camera_on);
+            let runs = !session.call_video_camera_is_off(&call_id);
+            session.call_video_stop(&call_id);
+            assert!(shown && runs, "round {round}: shown as on: {shown}, runs: {runs}");
+        }
     }
 }

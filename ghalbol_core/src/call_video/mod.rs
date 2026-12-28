@@ -32,6 +32,8 @@ mod jitter;
 mod packet;
 mod playout;
 mod quality;
+#[cfg(any(target_os = "android", test))]
+mod recover;
 mod session;
 mod workers;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
@@ -44,7 +46,7 @@ pub(crate) use capture::spawn_camera_capture;
 pub use codec::NullVideoCodec;
 pub use codec::{RawVideoFrame, VideoDecoder, VideoEncoder};
 #[cfg(target_os = "android")]
-use codec_mediacodec::{AndroidDecoder, AndroidEncoder};
+use codec_mediacodec::{MediaCodecH264Decoder, MediaCodecH264Encoder};
 pub use quality::{CAP_HEIGHT, CAP_WIDTH};
 pub(crate) use backlog::{Backlog, PathTime, Waiting};
 pub use session::{VideoControls, VideoStreams, run_video_session};
@@ -283,11 +285,20 @@ const MAX_LAG_MS: i64 = 900;
 /// How long one "decoder is behind" counts. It is repeated every [`flow::ACK_INTERVAL`], so a lost
 /// "not behind any more" cannot stop the picture.
 const BEHIND_FOR: std::time::Duration = std::time::Duration::from_millis(350);
+/// How long a keyframe may take to arrive, and how soon after one that has arrived the next
+/// request is a new one.
+const KEYFRAME_TAKES: std::time::Duration = std::time::Duration::from_millis(1_500);
+const ANSWER_AGAIN: std::time::Duration = std::time::Duration::from_millis(500);
 /// `MediaFrame.flags` for an acknowledgement; its payload is the newest complete frame sequence.
 /// Too short to be a video chunk, so versions that do not know it drop it.
 const FLAG_ACK: u8 = 0x01;
 /// With [`FLAG_ACK`]: the decoder cannot keep up. Versions that do not know it ignore it.
 const FLAG_BEHIND: u8 = 0x04;
+/// With [`FLAG_ACK`]: a keyframe is needed. The same request also goes over the connect session,
+/// which older versions listen to, but which can be slow or gone while the media path works.
+const FLAG_NEEDS_KEYFRAME: u8 = 0x08;
+/// How often it is repeated.
+const ASK_KEYFRAME_EVERY: std::time::Duration = std::time::Duration::from_millis(400);
 /// `MediaFrame.ts` is the capture time in milliseconds of the sender's clock.
 const FLAG_CAPTURE_TIME: u8 = 0x02;
 
@@ -349,6 +360,13 @@ pub struct VideoEngine {
     peer_ack_seq: Option<u64>,
     /// How late the newest decoded frame was.
     rx_lag_ms: i64,
+    /// We need a keyframe, and when that was last said.
+    rx_needs_keyframe: bool,
+    rx_asked_keyframe: Option<std::time::Instant>,
+    /// The peer needs a keyframe.
+    peer_needs_keyframe: bool,
+    /// The last keyframe sent, and when.
+    last_keyframe: Option<(u32, std::time::Instant)>,
     #[cfg(test)]
     rx_open_failures: u64,
 }
@@ -386,6 +404,10 @@ impl VideoEngine {
             peer_behind_at: None,
             peer_ack_seq: None,
             rx_lag_ms: 0,
+            rx_needs_keyframe: false,
+            rx_asked_keyframe: None,
+            peer_needs_keyframe: false,
+            last_keyframe: None,
             #[cfg(test)]
             rx_open_failures: 0,
         }
@@ -423,7 +445,11 @@ impl VideoEngine {
             wires.push(self.crypto.seal(&media)?);
         }
         let bytes = wires.iter().map(Vec::len).sum();
-        self.flow.on_sent(frame_seq, bytes, std::time::Instant::now());
+        let now = std::time::Instant::now();
+        if encoded.keyframe {
+            self.last_keyframe = Some((frame_seq, now));
+        }
+        self.flow.on_sent(frame_seq, bytes, now);
         Ok(wires)
     }
 
@@ -433,17 +459,26 @@ impl VideoEngine {
     pub fn take_ack(&mut self) -> Option<Vec<u8>> {
         let (full, ticks) = std::mem::take(&mut self.decoder_full);
         let behind = full * 2 > ticks;
-        let newest = self.rx_newest?;
+        let asks = self.rx_needs_keyframe
+            && self.rx_asked_keyframe.is_none_or(|at| at.elapsed() >= ASK_KEYFRAME_EVERY);
+        // Nothing has the number 0 behind it: a request can come before the first frame.
+        let newest = self.rx_newest.or(asks.then_some(0))?;
         // Repeated while behind: the sender stops believing it when it is not renewed.
-        let news = self.rx_acked != Some(newest) || self.rx_told_behind != behind || behind;
+        let news = self.rx_acked != Some(newest) || self.rx_told_behind != behind || behind || asks;
         if !news || self.tx_chunk_seq == u64::MAX {
             return None;
         }
         self.rx_told_behind = behind;
+        let mut flags = if behind { FLAG_ACK | FLAG_BEHIND } else { FLAG_ACK };
+        if asks {
+            flags |= FLAG_NEEDS_KEYFRAME;
+            self.rx_needs_keyframe = false;
+            self.rx_asked_keyframe = Some(std::time::Instant::now());
+        }
         let media = MediaFrame {
             seq: self.tx_chunk_seq,
             ts: newest,
-            flags: if behind { FLAG_ACK | FLAG_BEHIND } else { FLAG_ACK },
+            flags,
             payload: newest.to_le_bytes().to_vec(),
         };
         self.tx_chunk_seq += 1;
@@ -465,6 +500,35 @@ impl VideoEngine {
     /// The frames on the way are lost with their path.
     pub fn restart_flow(&mut self) {
         self.flow.restart();
+    }
+
+    /// The path's time without a queue, as far as known.
+    pub fn best_rtt(&self) -> std::time::Duration {
+        self.flow.best_rtt()
+    }
+
+    /// Bits per second that arrive right now.
+    pub fn present_bps(&self) -> u32 {
+        self.flow.present_bps(std::time::Instant::now())
+    }
+
+    /// The peer asked for a keyframe with an acknowledgement.
+    pub fn take_peer_needs_keyframe(&mut self) -> bool {
+        std::mem::take(&mut self.peer_needs_keyframe)
+    }
+
+    /// The last keyframe may still arrive, or came too late for the request that is here now. A
+    /// second one would only make a slow path slower. `rtt`: what the path takes now.
+    pub fn keyframe_under_way(&self, rtt: std::time::Duration) -> bool {
+        let takes = KEYFRAME_TAKES.max(rtt * 3);
+        self.last_keyframe.is_some_and(|(seq, at)| {
+            at.elapsed() < if self.flow.has_arrived(seq) { ANSWER_AGAIN } else { takes }
+        })
+    }
+
+    /// The pictures on the way are given up; the path stays.
+    pub fn abandon_flow(&mut self) {
+        self.flow.abandon();
     }
 
     pub fn queue_delay(&self) -> std::time::Duration {
@@ -507,6 +571,7 @@ impl VideoEngine {
                 self.peer_behind_at =
                     (media.flags & FLAG_BEHIND != 0).then(std::time::Instant::now);
             }
+            self.peer_needs_keyframe |= media.flags & FLAG_NEEDS_KEYFRAME != 0;
             let seq = media.payload.as_slice().try_into().map_err(|_| "bad video ack")?;
             self.flow
                 .on_ack(u32::from_le_bytes(seq), std::time::Instant::now());
@@ -538,6 +603,17 @@ impl VideoEngine {
         self.jitter.pop()
     }
 
+    /// A new decoder starts empty: go on from a keyframe.
+    pub fn restart_decoder(&mut self) {
+        self.jitter.skip_to_newest_keyframe();
+        self.rx_needs_keyframe = true;
+    }
+
+    /// The decoder failed: only a keyframe helps.
+    pub fn note_decoder_failed(&mut self) {
+        self.rx_needs_keyframe = true;
+    }
+
     /// How late the newest decoded frame was, compared with the best path so far.
     pub fn lag_ms(&self) -> i64 {
         self.rx_lag_ms
@@ -562,7 +638,9 @@ impl VideoEngine {
 
     /// True when the jitter buffer needs a peer keyframe (loss / late join).
     pub fn take_keyframe_request(&mut self) -> bool {
-        self.jitter.take_keyframe_request()
+        let needed = self.jitter.take_keyframe_request();
+        self.rx_needs_keyframe |= needed;
+        needed
     }
 
     #[cfg(test)]
@@ -576,14 +654,22 @@ impl VideoEngine {
     }
 }
 
+pub type Codecs = (Box<dyn VideoEncoder>, Box<dyn VideoDecoder>);
+
 /// H.264 encoder/decoder pair for calls: the phone's video hardware on Android (with OpenH264
 /// behind it), OpenH264 elsewhere.
 #[cfg(not(target_arch = "wasm32"))]
-pub fn create_h264_codecs() -> Result<(Box<dyn VideoEncoder>, Box<dyn VideoDecoder>), String> {
+pub fn create_h264_codecs() -> Result<Codecs, String> {
     #[cfg(target_os = "android")]
     return Ok((
-        Box::new(AndroidEncoder::new()?),
-        Box::new(AndroidDecoder::new()?),
+        Box::new(recover::RecoveringEncoder::new(
+            Box::new(|| Box::new(MediaCodecH264Encoder::new())),
+            Box::new(codec_h264::H264Encoder::new()?),
+        )),
+        Box::new(recover::RecoveringDecoder::new(
+            Box::new(|| Box::new(MediaCodecH264Decoder::new())),
+            Box::new(codec_h264::H264Decoder::new()?),
+        )),
     ));
     #[cfg(not(target_os = "android"))]
     Ok((
@@ -764,6 +850,31 @@ mod tests {
         assert_eq!(one, offsets("one"));
         assert!(one.0 != other.0 && one.1 != other.1 && one.0 != one.1);
         assert!([one.0, one.1, other.0, other.1].iter().all(|&o| o < 1 << 31));
+    }
+
+    #[test]
+    fn a_keyframe_is_asked_for_and_sent_once() {
+        let (mut a, mut b) = (engine_a(), engine_b());
+        let rtt = std::time::Duration::ZERO;
+        let mut wires = Vec::new();
+        for i in 0..3u8 {
+            wires = a.on_capture(&frame(16, 16, i, 20), i == 0).unwrap();
+        }
+        assert!(b.take_ack().is_none());
+        // The decoder starts with nothing: it never saw the first frames.
+        b.note_decoder_failed();
+        let ask = b.take_ack().expect("a request goes out before any picture has come");
+        assert!(b.take_ack().is_none(), "not again at once");
+        a.on_wire(&ask).unwrap();
+        assert!(a.take_peer_needs_keyframe());
+        assert!(!a.take_peer_needs_keyframe());
+        // What is on the way answers the request already.
+        assert!(a.keyframe_under_way(rtt));
+        wires.iter().for_each(|w| b.on_wire(w).unwrap());
+        a.on_wire(&b.take_ack().unwrap()).unwrap();
+        assert!(!a.take_peer_needs_keyframe());
+        std::thread::sleep(ANSWER_AGAIN);
+        assert!(!a.keyframe_under_way(rtt), "it has arrived and did not help");
     }
 
     #[test]
