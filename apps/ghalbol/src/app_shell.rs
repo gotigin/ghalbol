@@ -1238,21 +1238,18 @@ impl App {
                 self.use_saved_language(cx);
                 // One offer at a time: the fingerprint now, the code the next time.
                 let arrives = std::mem::take(&mut self.arrives);
-                let offer = creating || arrives || self.offer_password.is_empty();
-                let offer = offer && host::take_code_offer(&self.namespace);
                 if creating || arrives {
+                    host::copies_offer(&self.namespace, true);
+                }
+                if arrives && !creating {
+                    // From a file, a code or a key: the copies are what is missing here.
+                    host::code_offer_answered(&self.namespace);
+                }
+                if self.offer_for_new_account(cx) {
                     self.offer_password.clear();
-                }
-                if creating {
-                    self.must_choose_copies = true;
-                    self.offer_code(cx);
                     return;
                 }
-                if arrives {
-                    self.must_choose_copies = true;
-                    self.open_page(cx, "copies");
-                    return;
-                }
+                let offer = self.offer_password.is_empty() && host::offers_due(&self.namespace).0;
                 self.show_hub(cx, &pk, &net_status);
                 // An invitation or a chat that was tapped goes first.
                 if offer && !self.only_chat && self.page.is_empty() && self.open_peer.is_empty() {
@@ -1444,13 +1441,30 @@ impl App {
         }
     }
 
+    /// The pages after an account is made or arrives: its code, then its copies. They come again
+    /// when the app was closed on one of them.
+    fn offer_for_new_account(&mut self, cx: &mut Cx) -> bool {
+        let (code, copies) = host::offers_due(&self.namespace);
+        if copies {
+            self.must_choose_copies = true;
+            if code {
+                self.offer_code(cx);
+            } else {
+                self.open_page(cx, "copies");
+            }
+        }
+        copies
+    }
+
     /// The first screen of a window that joined an open account.
     pub(crate) fn show_joined_session(&mut self, cx: &mut Cx) {
         if self.ui_locked {
             return;
         }
         if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
-            self.show_hub(cx, &key, "");
+            if !self.offer_for_new_account(cx) {
+                self.show_hub(cx, &key, "");
+            }
         }
     }
 

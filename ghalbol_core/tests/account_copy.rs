@@ -157,6 +157,15 @@ fn an_account_comes_back_on_a_new_device() {
     host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
     let paper = host::recovery_code().unwrap().to_lowercase().replace('0', "o");
     let (hex, algorithm) = host::read_recovery_code(&paper).unwrap();
+    // Its page and the choice of copies are due until the person has gone on from each.
+    assert_eq!(host::offers_due(NS), (true, false));
+    host::copies_offer(NS, true);
+    host::lock();
+    host::unlock(NS, PASSWORD).unwrap();
+    assert_eq!(host::offers_due(NS), (true, true));
+    host::code_offer_answered(NS);
+    host::copies_offer(NS, false);
+    assert_eq!(host::offers_due(NS), (false, false));
     assert_eq!((hex.as_str(), algorithm.wire_id()), (secret.as_str(), "ed25519"));
     // Whoever starts anew meanwhile doesn't see the old account's people, and loses nothing.
     host::start_over(NS, || host::unlock(NS, "1")).unwrap();

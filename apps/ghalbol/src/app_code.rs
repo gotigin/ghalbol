@@ -61,9 +61,10 @@ impl App {
         }
     }
 
-    /// The code leaves the screen's memory with its page.
+    /// The code leaves the screen's memory with its page. Whoever has seen it is not asked again.
     pub(crate) fn forget_code(&mut self, cx: &mut Cx) {
         if std::mem::take(&mut self.code_open) {
+            host::code_offer_answered(&self.namespace);
             self.ui.text_input(cx, ids!(code_lbl)).set_text(cx, "");
         }
     }

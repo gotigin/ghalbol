@@ -126,7 +126,7 @@ This limits exposure from casual device access or shoulder surfing.
 
 ## Offers after Create new
 
-The app explains and the person decides. After a new identity is made, two pages come once each: the [recovery code](#recovery-code), and how to get the account back after losing the device: a copy in their Google backup, a file they keep, both, or none. One tap (or Back) passes each of them, without a second question. Passing the copies changes nothing that Google may still hold. Later both are in Settings: **Recovery code** and **Getting your account back**. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md).
+The app explains and the person decides. After a new identity is made, two pages come once each: the [recovery code](#recovery-code), and how to get the account back after losing the device: a copy in their Google backup, a file they keep, both, or none. One tap (or Back) passes each of them, without a second question. Whoever closes the app on one of them gets it again at the next unlock, until they have gone on from it (`host::offers_due`). Passing the copies changes nothing that Google may still hold. Later both are in Settings: **Recovery code** and **Getting your account back**. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md).
 
 An account that is opened from a file, a code or a key gets the page about copies once, because nothing on this device keeps a copy of it yet. An account from before there was a code is offered the code once, after an unlock that has nothing else to show.
 

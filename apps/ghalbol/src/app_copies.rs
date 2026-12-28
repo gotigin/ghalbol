@@ -316,6 +316,7 @@ impl App {
     /// Everything asked for is done: on to the chats for a new account, else show how things are.
     fn copies_are_kept(&mut self, cx: &mut Cx) {
         if std::mem::take(&mut self.must_choose_copies) {
+            host::copies_offer(&self.namespace, false);
             let pk = self.session.as_ref().map(|s| s.public_key_hex.clone()).unwrap_or_default();
             self.page.clear();
             self.show_hub(cx, &pk, "");
