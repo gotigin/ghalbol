@@ -1166,6 +1166,7 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
+                host::hold_lock(false);
                 self.set_only_chat(false);
                 self.use_key = false;
                 self.confirm_delete = false;
@@ -1189,6 +1190,7 @@ impl App {
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
                 self.ui_locked = false;
+                host::hold_lock(false);
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
@@ -1372,16 +1374,27 @@ impl App {
         self.look_at_permissions = !self.asking_notices;
     }
 
-    /// A window that opens while the account is open (Android closed the last one and kept the app)
-    /// is a locked one: it asks for the password, and a call that is on shows over it.
+    /// A window that opens while the account is open: Android closed the last one, or the person
+    /// swiped it away, and the app went on. It is as open or as locked as the last one was; a call
+    /// that is on shows over its password screen.
     pub(crate) fn join_running_session(&mut self) {
         self.session = host::running_session(&self.namespace);
-        self.ui_locked = self.session.is_some();
+        self.ui_locked = self.session.is_some() && host::new_window_is_locked();
         // The last window may have left with a chat open; nobody reads it now.
         host::set_open_room(None);
-        if self.ui_locked {
+        if self.session.is_some() {
             self.drafts = host::drafts(&self.namespace);
             self.drafts_saved = self.drafts.clone();
+        }
+    }
+
+    /// The first screen of a window that joined an open account.
+    pub(crate) fn show_joined_session(&mut self, cx: &mut Cx) {
+        if self.ui_locked {
+            return;
+        }
+        if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
+            self.show_hub(cx, &key, "");
         }
     }
 
@@ -1391,6 +1404,7 @@ impl App {
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.end_live();
         self.ui_locked = true;
+        host::hold_lock(true);
         self.offer_password.clear();
         self.ask_fingerprint = true;
         self.forget_messages(cx);
