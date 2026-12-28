@@ -65,7 +65,7 @@ pub fn voice_note_toggle() -> Result<Option<(u32, Vec<u8>)>, String> {
     if let Some(active) = slot.take() {
         let _ = active.stop.send(());
         let _ = active.thread.join();
-        let pcm = active
+        let mut pcm = active
             .pcm
             .lock()
             .map_err(|_| "pcm lock".to_string())?
@@ -75,6 +75,7 @@ pub fn voice_note_toggle() -> Result<Option<(u32, Vec<u8>)>, String> {
         if duration_ms == 0 || pcm.is_empty() {
             return Err("recording is empty".into());
         }
+        crate::voice_level::raise(&mut pcm);
         let opus = encode_pcm_to_opus_blob(&pcm)?;
         return Ok(Some((duration_ms.max(1), opus)));
     }
@@ -262,7 +263,9 @@ fn play_opus(
         return Ok(false);
     }
     let stop = Arc::new(AtomicBool::new(false));
-    let pcm = decode_opus_blob_to_pcm(bytes)?;
+    let mut pcm = decode_opus_blob_to_pcm(bytes)?;
+    // Also notes from versions that sent them as quiet as the microphone gave them.
+    crate::voice_level::raise(&mut pcm);
     let samples = pcm.len();
     // One that was heard to the end begins again.
     let from = if from < 0.99 { from } else { 0.0 };
