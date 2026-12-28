@@ -50,7 +50,8 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         long now = System.currentTimeMillis();
         SharedPreferences prefs = prefs(context);
         long since = prefs.getLong("since", 0);
-        if (GhalbolClosedCallTimes.another(now, since, prefs.getLong("last", 0))) {
+        if (GhalbolClosedCallTimes.another(
+                now, since, prefs.getLong("last", 0), prefs.getBoolean("quiet", false))) {
             since = now;
             prefs.edit()
                     .putLong("since", now)
@@ -67,14 +68,18 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
             // The notice stays untouched: posted again, it loses its ringtone.
             prefs.edit().putLong("last", now).commit();
         }
-        if (left(context) <= 0) {
-            return;
+        if (left(context) > 0) {
+            lookAgain(context, now, GhalbolClosedCallTimes.end(since, now));
         }
-        AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        alarms.setAndAllowWhileIdle(
-                AlarmManager.ELAPSED_REALTIME_WAKEUP,
-                SystemClock.elapsedRealtime() + GhalbolClosedCallTimes.end(since, now) - now,
-                broadcast(context, OVER));
+    }
+
+    /** Come back when the ringing may be over. Replaces the alarm set before. */
+    private static void lookAgain(Context context, long now, long end) {
+        ((AlarmManager) context.getSystemService(Context.ALARM_SERVICE))
+                .setAndAllowWhileIdle(
+                        AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                        SystemClock.elapsedRealtime() + GhalbolClosedCallTimes.look(now, end),
+                        broadcast(context, OVER));
     }
 
     /**
@@ -120,12 +125,23 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         }
     }
 
-    /** It rang long enough, and nobody opened the app. */
+    /** If it rang long enough, and nobody opened the app, the call is missed. */
     private static synchronized void over(Context context) {
-        if (prefs(context).getBoolean("quiet", false) || GhalbolOnlineService.isWanted()) {
+        SharedPreferences prefs = prefs(context);
+        long since = prefs.getLong("since", 0);
+        if (since == 0 || prefs.getBoolean("quiet", false) || GhalbolOnlineService.isWanted()) {
             return;
         }
-        prefs(context).edit().putBoolean("quiet", true).commit();
+        long now = System.currentTimeMillis();
+        long last = prefs.getLong("last", 0);
+        long end = GhalbolClosedCallTimes.end(since, last);
+        // `now < last`: the phone's clock was set back.
+        if (last <= now && now < end) {
+            lookAgain(context, now, end);
+            return;
+        }
+        // Whatever comes now is a new call.
+        prefs.edit().putLong("since", 0).commit();
         manager(context).cancel(NOTICE_ID);
         GhalbolBootReceiver.postMissedCallNotice(context);
     }

@@ -160,7 +160,7 @@ An account that is opened from a file or a key gets the page once as well, becau
 
 The app can be stopped between saving a changed password and saying so. The salt of the new lock is noted first (`untold_lock` in the preferences); if the next start finds that lock and nobody was told, the unlock screen says that the password is changed.
 
-The chosen language belongs to the device: it stays after the account is deleted or put aside.
+The chosen language belongs to the device: it stays after the account is deleted or put aside. How often the device asks for the password starts anew with another account, and stays when the same account is opened from its file.
 
 Whoever forgot the password but opens the app with the fingerprint finds **Forgot password?** on **Change password** and **Private key** in Settings: the phone asks for the fingerprint, and the password comes back into its field.
 
