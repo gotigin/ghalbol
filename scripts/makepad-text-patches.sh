@@ -27,6 +27,8 @@ MAKEPAD_TEXT_PATCHES=(
   field_hint_fits
   # The keyboard changes nothing in a password while the eye shows it: no capitals or corrections, no full stop.
   shown_password_as_typed
+  # A long text is not cut off where the page is low, such as on a phone held sideways.
+  read_only_text_whole
   # No thin coloured lines around an emoji once many different ones have been shown.
   color_glyph_clean_edge
   # Not text: a click on a notice brings the window to the front (Linux, Wayland and X11).

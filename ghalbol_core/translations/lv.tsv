@@ -71,7 +71,6 @@ hint_unlock	Ievadiet paroli, lai atbloķētu šo ierīci.
 hint_unlock_long	Ievadiet paroli, lai atbloķētu šo ierīci. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
 hint_create	Izvēlieties paroli.
 no_reset	Neviens nevar atiestatīt jūsu paroli, pat mēs ne.
-forgot_reinstall	Ja nevarat to atcerēties, noņemiet lietotni un instalējiet to vēlreiz. Tad atveriet sava konta kopiju vai sāciet ar jaunu. Ziņas, kuru nav nevienā kopijā, tiek zaudētas.
 log_out_body	Ziņas un zvani nenonāk šajā ierīcē, līdz atkal ievadāt paroli. Nekas netiek dzēsts.
 advanced	Papildu iespējas
 hint_import_key	Ielīmējiet privāto atslēgu un izvēlieties tās algoritmu (secp256k1, ed25519 vai ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Atcerieties savu paroli. Tā vajadzīga, lai atvērtu kopiju.
 copy_later	To jebkurā laikā varat mainīt iestatījumos.
 copy_keep	Glabāt manu kopiju
 copy_none	Turpināt bez kopijas
-copy_none_title	Turpināt bez kopijas?
-copy_none_body	Ja šī ierīce pazūd vai sabojājas vai lietotne tiek noņemta, jūsu konts un kontakti ir zuduši. Jūs sākat ar jaunu kontu, un kontaktiem jūs jāpievieno no jauna. Neviens nevar tos atgūt jūsu vietā, pat ne mēs.
-copy_go_back	Atpakaļ izvēlēties kopiju
 copy_saved	Pēdējoreiz saglabāts: {when}
 copy_never	Vēl nekas nav saglabāts
 copy_no_lock	Iestatiet ekrāna bloķēšanu šajā tālrunī. Bez tās kopija netiek sūtīta uz Google.
@@ -388,6 +384,7 @@ copy_file_found	Šis ir jūsu konta fails. Ievadiet paroli, kas jums bija, kad t
 copy_open	Atvērt manu kontu
 copy_use_file	Izmantot mana konta failu
 copy_new_account	Sākt ar jaunu kontu
+fresh_body	Jūsu vecais konts paliek šajā ierīcē. Tā parole to atkal atver.
 old_ask	Atgūt vecās ziņas
 old_ask_body	Vai šīs tērzēšanas ziņas ir pazudušas, piemēram, tāpēc, ka lietotni instalējāt no jauna? Otrs cilvēks var tās jums nosūtīt, ja piekritīs. Fotoattēli un balss ziņas neatgriežas. Ziņas, kuras izdzēsāt tikai sev, atgriežas tikai pēc lietotnes atkārtotas instalēšanas.
 old_ask_text	Manas vecās ziņas ir pazudušas. Vai vari man vēlreiz nosūtīt mūsu saraksti?

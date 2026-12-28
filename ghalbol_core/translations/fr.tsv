@@ -77,7 +77,6 @@ hint_unlock	Saisissez votre mot de passe pour déverrouiller cet appareil.
 hint_unlock_long	Saisissez votre mot de passe pour déverrouiller cet appareil. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
 hint_create	Choisissez un mot de passe.
 no_reset	Personne ne peut réinitialiser votre mot de passe, pas même nous.
-forgot_reinstall	Si vous ne le retrouvez pas, supprimez l’app et réinstallez-la. Ouvrez ensuite une copie de votre compte ou commencez avec un nouveau. Les messages absents de toute copie sont perdus.
 log_out_body	Les messages et les appels n’arrivent plus sur cet appareil tant que vous n’avez pas saisi à nouveau votre mot de passe. Rien n’est supprimé.
 advanced	Options avancées
 hint_import_key	Collez une clé privée et choisissez son algorithme (secp256k1, ed25519 ou ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Retenez votre mot de passe. Il vous le faut pour ouvrir une copie.
 copy_later	Vous pouvez changer cela à tout moment dans les Réglages.
 copy_keep	Garder ma copie
 copy_none	Continuer sans copie
-copy_none_title	Continuer sans copie ?
-copy_none_body	Si cet appareil est perdu ou cassé, ou si l’appli est supprimée, votre compte et vos contacts disparaissent. Vous repartez avec un nouveau compte et vos contacts doivent vous ajouter de nouveau. Personne ne peut vous les rendre, pas même nous.
-copy_go_back	Revenir et choisir une copie
 copy_saved	Dernier enregistrement : {when}
 copy_never	Rien d’enregistré pour l’instant
 copy_no_lock	Activez un verrouillage d’écran sur ce téléphone. Sans lui, aucune copie ne part chez Google.
@@ -410,6 +406,7 @@ copy_file_found	Voici votre fichier de compte. Saisissez le mot de passe que vou
 copy_open	Ouvrir mon compte
 copy_use_file	Utiliser mon fichier de compte
 copy_new_account	Commencer avec un nouveau compte
+fresh_body	Votre ancien compte reste sur cet appareil. Son mot de passe l’ouvre à nouveau.
 old_ask	Récupérer les anciens messages
 old_ask_body	Avez-vous perdu les messages de cette discussion, par exemple en réinstallant l'application ? L'autre personne peut vous les envoyer si elle est d'accord. Les photos et les messages vocaux ne reviennent pas. Les messages que vous aviez supprimés seulement pour vous ne reviennent qu'après une réinstallation de l'application.
 old_ask_text	Mes anciens messages ont disparu. Peux-tu me renvoyer notre discussion ?

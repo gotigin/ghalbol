@@ -71,7 +71,6 @@ hint_unlock	Introdueix la contrasenya per desbloquejar aquest dispositiu.
 hint_unlock_long	Introdueix la contrasenya per desbloquejar aquest dispositiu. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
 hint_create	Tria una contrasenya.
 no_reset	Ningú no pot restablir la teva contrasenya, ni tan sols nosaltres.
-forgot_reinstall	Si no la recordes, elimina l'aplicació i torna-la a instal​lar. Després obre una còpia del teu compte o comença amb un de nou. Els missatges que no són a cap còpia es perden.
 log_out_body	Els missatges i les trucades no arriben a aquest dispositiu fins que tornis a introduir la contrasenya. No s'esborra res.
 advanced	Avançat
 hint_import_key	Enganxa una clau privada i tria'n l'algorisme (secp256k1, ed25519 o ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Recorda la teva contrasenya. La necessites per obrir una còpia.
 copy_later	Ho pots canviar quan vulguis a Configuració.
 copy_keep	Guarda la meva còpia
 copy_none	Continua sense còpia
-copy_none_title	Continua sense còpia?
-copy_none_body	Si aquest dispositiu es perd o es trenca, o si es treu l'aplicació, el teu compte i els teus contactes desapareixen. Comences amb un compte nou i els teus contactes t'han d'afegir de nou. Ningú te'ls pot tornar, ni tan sols nosaltres.
-copy_go_back	Torna i tria una còpia
 copy_saved	Desat per última vegada: {when}
 copy_never	Encara no hi ha res desat
 copy_no_lock	Posa un bloqueig de pantalla en aquest telèfon. Sense això, cap còpia va a Google.
@@ -388,6 +384,7 @@ copy_file_found	Aquest és el fitxer del teu compte. Introdueix la contrasenya q
 copy_open	Obre el meu compte
 copy_use_file	Fes servir el fitxer del meu compte
 copy_new_account	Comença amb un compte nou
+fresh_body	El teu compte antic es queda en aquest dispositiu. La seva contrasenya el torna a obrir.
 old_ask	Recupera els missatges antics
 old_ask_body	Has perdut els missatges d'aquest xat, per exemple perquè has tornat a instal·lar l'aplicació? L'altra persona te'ls pot enviar si hi està d'acord. Les fotos i els missatges de veu no tornen. Els missatges que vas suprimir només per a tu tornen només després de tornar a instal·lar l'aplicació.
 old_ask_text	He perdut els missatges antics. Em pots tornar a enviar el nostre xat?

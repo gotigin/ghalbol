@@ -77,7 +77,6 @@ hint_unlock	Voer jou wagwoord in om hierdie toestel te ontsluit.
 hint_unlock_long	Voer jou wagwoord in om hierdie toestel te ontsluit. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
 hint_create	Kies ’n wagwoord.
 no_reset	Niemand kan jou wagwoord terugstel nie, nie eens ons nie.
-forgot_reinstall	As jy dit nie kan onthou nie, verwyder die toepassing en installeer dit weer. Maak dan 'n kopie van jou rekening oop of begin met 'n nuwe een. Boodskappe wat in geen kopie is nie, is verlore.
 log_out_body	Boodskappe en oproepe bereik nie hierdie toestel voordat jy weer jou wagwoord invoer nie. Niks word uitgevee nie.
 advanced	Gevorderd
 hint_import_key	Plak ’n privaat sleutel en kies sy algoritme (secp256k1, ed25519 of ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Onthou jou wagwoord. Jy het dit nodig om 'n kopie oop te maak.
 copy_later	Jy kan dit enige tyd in Instellings verander.
 copy_keep	Hou my kopie
 copy_none	Gaan voort sonder 'n kopie
-copy_none_title	Gaan voort sonder 'n kopie?
-copy_none_body	As hierdie toestel verlore raak of breek, of as die app verwyder word, is jou rekening en kontakte weg. Jy begin met 'n nuwe rekening, en jou kontakte moet jou weer byvoeg. Niemand kan dit vir jou terugbring nie, ook nie ons nie.
-copy_go_back	Gaan terug en kies 'n kopie
 copy_saved	Laas gestoor: {when}
 copy_never	Nog niks gestoor nie
 copy_no_lock	Stel 'n skermslot op hierdie foon. Daarsonder gaan geen kopie na Google nie.
@@ -410,6 +406,7 @@ copy_file_found	Dit is jou rekeninglêer. Voer die wagwoord in wat jy gehad het 
 copy_open	Maak my rekening oop
 copy_use_file	Gebruik my rekeninglêer
 copy_new_account	Begin met 'n nuwe rekening
+fresh_body	Jou ou rekening bly op hierdie toestel. Sy wagwoord maak dit weer oop.
 old_ask	Kry ou boodskappe terug
 old_ask_body	Het jy die boodskappe van hierdie klets verloor, byvoorbeeld omdat jy die app weer geïnstalleer het? Die ander persoon kan dit vir jou stuur as hulle instem. Foto's en stemboodskappe kom nie terug nie. Boodskappe wat jy net vir jouself geskrap het, kom slegs terug nadat die app weer geïnstalleer is.
 old_ask_text	My ou boodskappe is weg. Kan jy ons klets weer vir my stuur?

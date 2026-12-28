@@ -77,7 +77,6 @@ hint_unlock	Idatzi pasahitza gailu hau desblokeatzeko.
 hint_unlock_long	Idatzi pasahitza gailu hau desblokeatzeko. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
 hint_create	Aukeratu pasahitz bat.
 no_reset	Inork ezin du zure pasahitza berrezarri, ezta guk ere.
-forgot_reinstall	Gogoratzen ez baduzu, kendu aplikazioa eta instalatu berriro. Gero ireki zure kontuaren kopia bat edo hasi berri batekin. Inongo kopiatan ez dauden mezuak galdu egiten dira.
 log_out_body	Mezuak eta deiak ez dira gailu honetara iristen pasahitza berriro sartu arte. Ez da ezer ezabatzen.
 advanced	Aurreratua
 hint_import_key	Itsatsi gako pribatu bat eta aukeratu haren algoritmoa (secp256k1, ed25519 edo ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Gogoratu zure pasahitza. Kopia bat irekitzeko behar duzu.
 copy_later	Edozein unetan alda dezakezu Ezarpenetan.
 copy_keep	Gorde nire kopia
 copy_none	Jarraitu kopiarik gabe
-copy_none_title	Jarraitu kopiarik gabe?
-copy_none_body	Gailu hau galtzen edo hausten bada, edo aplikazioa kentzen bada, zure kontua eta kontaktuak galduko dira. Kontu berri batekin hasiko zara, eta kontaktuek berriro gehitu beharko zaituzte. Inork ezin dizkizu itzuli, guk ere ez.
-copy_go_back	Itzuli eta aukeratu kopia bat
 copy_saved	Azken gordetzea: {when}
 copy_never	Oraindik ez dago ezer gordeta
 copy_no_lock	Jarri pantaila-blokeoa telefono honetan. Hori gabe ez doa kopiarik Googlera.
@@ -410,6 +406,7 @@ copy_file_found	Hau zure kontuaren fitxategia da. Idatzi gorde zenuenean zenuen 
 copy_open	Ireki nire kontua
 copy_use_file	Erabili nire kontuaren fitxategia
 copy_new_account	Hasi kontu berri batekin
+fresh_body	Zure kontu zaharra gailu honetan geratzen da. Bere pasahitzak berriro irekitzen du.
 old_ask	Berreskuratu mezu zaharrak
 old_ask_body	Txat honetako mezuak galdu dituzu, adibidez aplikazioa berriro instalatu duzulako? Beste pertsonak bidal diezazkizuke, ados badago. Argazkiak eta ahots-mezuak ez dira itzultzen. Zuretzat bakarrik ezabatu zenituen mezuak aplikazioa berriro instalatu ondoren bakarrik itzultzen dira.
 old_ask_text	Nire mezu zaharrak galdu dira. Gure txata berriro bidal diezadakezu?

@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
+use crate::keystore_v1::KeystoreV1;
 use crate::p2p_runtime::p2p_stop;
 use crate::preferences_v1;
 use crate::session_runtime::{self, lock_identity, unlock_identity};
@@ -222,6 +223,7 @@ pub struct UnlockedSession {
 const MAX_APP_PASSWORD_BYTES: usize = 1024;
 /// Argon2 unlock is expensive; bound guess storms per namespace.
 const UNLOCK_MAX_ATTEMPTS: u32 = 8;
+const TOO_MANY: &str = "Too many unlock attempts. Try again shortly.";
 const UNLOCK_WINDOW: Duration = Duration::from_secs(60);
 const UNLOCK_TRACKED_NAMESPACES: usize = 64;
 
@@ -259,12 +261,12 @@ pub(super) fn allow_unlock_attempt(app_namespace: &str) -> Result<(), String> {
         g.retain(|_, w| now.duration_since(w.start) < UNLOCK_WINDOW);
     }
     if g.len() >= UNLOCK_TRACKED_NAMESPACES && !g.contains_key(&key) {
-        return Err("Too many unlock attempts. Try again shortly.".into());
+        return Err(TOO_MANY.into());
     }
     match g.get_mut(&key) {
         Some(w) if now.duration_since(w.start) < UNLOCK_WINDOW => {
             if w.hits >= UNLOCK_MAX_ATTEMPTS {
-                return Err("Too many unlock attempts. Try again shortly.".into());
+                return Err(TOO_MANY.into());
             }
             w.hits = w.hits.saturating_add(1);
         }
@@ -314,6 +316,7 @@ pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, St
         return Err(err.to_string());
     }
     super::keep_google_copy_current(app_namespace);
+    forget_aside(app_namespace);
     let public_key_hex = v
         .get("public_key_hex")
         .and_then(|x| x.as_str())
@@ -359,7 +362,8 @@ pub fn unlock_with_options(
 ) -> Result<UnlockedSession, String> {
     require_app_password(password)?;
     if keystore_exists(app_namespace) {
-        return unlock(app_namespace, password);
+        // The password of an account that was put aside brings that one back.
+        return unlock(app_namespace, password).or_else(|e| unlock_put_aside(app_namespace, password, e));
     }
     allow_unlock_attempt(app_namespace)?;
     let algorithm = match create_algorithm {
@@ -367,6 +371,10 @@ pub fn unlock_with_options(
         None => crate::IdentityAlgorithm::Secp256k1,
     };
     let ident = if let Some(secret) = import_secret_hex.map(str::trim).filter(|s| !s.is_empty()) {
+        // Put aside on this device: it comes back with its settings.
+        if change_account(app_namespace, has_key(secret, algorithm)?)? {
+            return unlock_with_private_key(app_namespace, secret, algorithm.wire_id(), password);
+        }
         crate::import_identity_from_secret_hex_v1_with_algorithm(
             &cfg(app_namespace),
             password,
@@ -404,6 +412,7 @@ pub fn import_keystore(
 pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String> {
     require_app_password(password)?;
     unlock(app_namespace, password)?;
+    forget_aside(app_namespace);
     crate::delete_stored_identity_v1(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     super::drop_google_copy(app_namespace);
     // Else the next start would bring the deleted identity back.
@@ -411,6 +420,66 @@ pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String
     crate::android_biometric::on_identity_removed(app_namespace);
     lock();
     Ok(())
+}
+
+/// Start anew without the password: `open` makes or opens another account. The one of this device
+/// stays in the data folder, locked as it was, under another name; if `open` fails, it keeps its place.
+/// Its chats and contacts have names of their own, so a new account leaves them be.
+pub fn start_over(
+    app_namespace: &str,
+    open: impl FnOnce() -> Result<UnlockedSession, String>,
+) -> Result<UnlockedSession, String> {
+    let cfg = cfg(app_namespace);
+    lock();
+    crate::storage::put_identity_aside_v1(&cfg).map_err(|e| e.to_string())?;
+    let session = match open() {
+        Ok(session) => session,
+        Err(e) => {
+            crate::storage::bring_identity_back_v1(&cfg).map_err(|e| e.to_string())?;
+            return Err(e);
+        }
+    };
+    // Else the next start could bring the old identity back.
+    crate::flutter_upgrade::delete_old_identity(&cfg).map_err(|e| e.to_string())?;
+    crate::android_biometric::on_identity_removed(app_namespace);
+    Ok(session)
+}
+
+/// Whether a keystore belongs to this private key.
+fn has_key(secret_hex: &str, algorithm: crate::IdentityAlgorithm) -> Result<impl Fn(&KeystoreV1) -> bool, String> {
+    let secret = crate::keystore_v1::parse_secret_bytes_for_algorithm(algorithm, secret_hex).map_err(|e| e.to_string())?;
+    let id = crate::keystore_v1::identity_from_secret(algorithm, &secret).map_err(|e| e.to_string())?;
+    Ok(move |k: &KeystoreV1| k.identity_public_key == id.public_key_bytes())
+}
+
+/// Put the account of this device aside for one that was put aside earlier and that `opens` accepts.
+fn change_account(app_namespace: &str, opens: impl Fn(&KeystoreV1) -> bool) -> Result<bool, String> {
+    let changed = crate::storage::change_to_identity_aside_v1(&cfg(app_namespace), opens).map_err(|e| e.to_string())?;
+    if changed {
+        lock();
+        crate::android_biometric::on_identity_removed(app_namespace);
+    }
+    Ok(changed)
+}
+
+/// After `password` failed with `error`: open the account that was put aside and has this password.
+/// `error` comes back if there is none.
+pub fn unlock_put_aside(app_namespace: &str, password: &str, error: String) -> Result<UnlockedSession, String> {
+    let opens = |k: &KeystoreV1| crate::keystore_v1::unlock_keystore_v1(password, k).is_ok();
+    if error == TOO_MANY || !change_account(app_namespace, opens)? {
+        return Err(error);
+    }
+    unlock(app_namespace, password)
+}
+
+/// The open account is in use: what was put aside of it has done its work.
+fn forget_aside(app_namespace: &str) {
+    let done = session_runtime::unlocked_identity_clone().map_err(str::to_string).and_then(|id| {
+        crate::storage::forget_identity_aside_v1(&cfg(app_namespace), id.public_key_bytes()).map_err(|e| e.to_string())
+    });
+    if let Err(e) = done {
+        crate::flow_log::warn("Storage", format!("account put aside not removed: {e}"));
+    }
 }
 
 /// Display name embedded in invitations (`global_alias`). Empty clears.
@@ -621,6 +690,12 @@ pub fn unlock_with_biometric(app_namespace: &str) -> Result<UnlockedSession, NoF
     Ok(unlock(app_namespace, &password)?)
 }
 
+/// For somebody who forgot the password and still opens the app with the fingerprint or face: the
+/// phone asks for that again, and the password comes back.
+pub fn password_by_fingerprint(app_namespace: &str) -> Result<zeroize::Zeroizing<String>, NoFingerprint> {
+    crate::android_biometric::biometric_unlock_password(app_namespace)
+}
+
 /// The fingerprint or face in place of the password, for a locked app whose account is still open.
 pub fn relock_with_biometric(app_namespace: &str) -> Result<(), NoFingerprint> {
     if !biometric_unlock_available(app_namespace) {
@@ -705,6 +780,11 @@ pub fn unlock_with_private_key(
 ) -> Result<UnlockedSession, String> {
     require_app_password(new_password)?;
     let algorithm = crate::IdentityAlgorithm::from_wire_id(algorithm)?;
+    let belongs = has_key(secret_key_hex, algorithm)?;
+    let here = crate::storage::load_keystore_v1(&cfg(app_namespace)).ok().flatten();
+    if here.is_some_and(|stored| !belongs(&stored.keystore)) {
+        change_account(app_namespace, belongs)?;
+    }
     let ident = crate::reset_password_with_secret_hex_v1(
         &cfg(app_namespace),
         secret_key_hex,
@@ -728,6 +808,7 @@ pub(super) fn install_unlocked(
     crate::local_upgrade::after_unlock(app_namespace);
     crate::delivery_runtime::delivery_start();
     super::keep_google_copy_current(app_namespace);
+    forget_aside(app_namespace);
     Ok(UnlockedSession {
         app_namespace: app_namespace.to_string(),
         public_key_hex,

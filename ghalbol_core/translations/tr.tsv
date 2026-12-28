@@ -77,7 +77,6 @@ hint_unlock	Bu cihazın kilidini açmak için parolanızı girin.
 hint_unlock_long	Bu cihazın kilidini açmak için parolanızı girin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
 hint_create	Bir parola seçin.
 no_reset	Parolanızı kimse sıfırlayamaz, biz bile.
-forgot_reinstall	Hatırlayamıyorsanız uygulamayı kaldırıp yeniden yükleyin. Sonra hesabınızın bir kopyasını açın veya yenisiyle başlayın. Hiçbir kopyada olmayan mesajlar kaybolur.
 log_out_body	Parolanızı yeniden girene kadar mesajlar ve aramalar bu cihaza ulaşmaz. Hiçbir şey silinmez.
 advanced	Gelişmiş
 hint_import_key	Bir özel anahtar yapıştırın ve algoritmasını seçin (secp256k1, ed25519 veya ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Parolanızı unutmayın. Bir kopyayı açmak için gerekir.
 copy_later	Bunu Ayarlar'dan istediğiniz zaman değiştirebilirsiniz.
 copy_keep	Kopyamı sakla
 copy_none	Kopya olmadan devam et
-copy_none_title	Kopya olmadan devam edilsin mi?
-copy_none_body	Bu cihaz kaybolur veya bozulursa ya da uygulama kaldırılırsa hesabınız ve kişileriniz gider. Yeni bir hesapla başlarsınız ve kişilerinizin sizi yeniden eklemesi gerekir. Onları kimse geri getiremez, biz bile.
-copy_go_back	Geri dön ve bir kopya seç
 copy_saved	Son kayıt: {when}
 copy_never	Henüz kaydedilmedi
 copy_no_lock	Bu telefonda ekran kilidi ayarlayın. O olmadan Google'a kopya gitmez.
@@ -410,6 +406,7 @@ copy_file_found	Bu sizin hesap dosyanız. Kaydettiğiniz sıradaki parolanızı 
 copy_open	Hesabımı aç
 copy_use_file	Hesap dosyamı kullan
 copy_new_account	Yeni bir hesapla başla
+fresh_body	Eski hesabınız bu cihazda kalır. Onun parolası onu yeniden açar.
 old_ask	Eski mesajları geri al
 old_ask_body	Bu sohbetin mesajlarını kaybettiniz mi, örneğin uygulamayı yeniden yüklediğiniz için? Karşıdaki kişi kabul ederse size gönderebilir. Fotoğraflar ve sesli mesajlar geri gelmez. Yalnızca kendiniz için sildiğiniz mesajlar ancak uygulama yeniden yüklendikten sonra geri gelir.
 old_ask_text	Eski mesajlarım gitti. Sohbetimizi bana tekrar gönderebilir misin?

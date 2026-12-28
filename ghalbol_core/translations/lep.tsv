@@ -77,7 +77,6 @@ hint_unlock	Áre device unlock zuk-ná ho sá password brí.
 hint_unlock_long	Áre device unlock zuk-ná ho sá password brí. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
 hint_create	Password select zuk.
 no_reset	Ho sá password to-la reset mathup, kayu-la mathup.
-forgot_reinstall	Password masák-gang, app-re lyót un install lót zuk. Un ho sá account copy bók zuk, áre lyáng account-nun zuk. Copy-ká magom message bát-ngok.
 log_out_body	Ho password lót mathop tet, message un call áre device-ká mathi. Tasáp la delete mazuk.
 advanced	Tó-lá select
 hint_import_key	Go sá chabi paste zuk, ká a-sá algorithm select zuk (secp256k1, ed25519 wá ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Ho-sá password sak-ká dop. Copy khul-shang gát.
 copy_later	Ho áre sarong-lá Setting-rem-ká thóm-khin.
 copy_keep	Kasu copy dop
 copy_none	Copy ma-nyin-ná nóng
-copy_none_title	Copy ma-nyin-ná nóng?
-copy_none_body	Áre device mát wá jót, wá app phyung-gang, ho-sá account sá contact-rem mát. Ho áre lyáng account-nun zuk, contact-rem-nun ho lóng-lá thóm gát. Tó-nun-lá lát-khin ma-nyin, ká-yú yáng ma-khin.
-copy_go_back	Lát-ná copy lyo
 copy_saved	Lóng-ká dop-bo: {when}
 copy_never	Shú-lá dop ma-nyin
 copy_no_lock	Áre phone-ká screen lock dyep. Óre ma-nyin-ná copy Google-ká ma-nóng.
@@ -410,6 +406,7 @@ copy_file_found	Áre ho-sá account file gó. Dop-bá nyí-bo password brí.
 copy_open	Kasu account khul
 copy_use_file	Kasu account file zuk
 copy_new_account	Áre lyáng account-nun zuk
+fresh_body	Ho-sá áhrop account áre device-ló bam. Account-sá password-nun lyáng-ká khul-shang.
 old_ask	Áyáng message lát-khin
 old_ask_body	Áre chat-sá message-rem mát-bo á, app lyáng install zuk-bo-nun? Kát-bo maró gát-gang ho-ká lyo-khin. Photo sá áming message-rem ma-lát. Ho-do re gun phyung-bo message-rem app lyáng install zuk-lung gun lát.
 old_ask_text	Kasu áyáng message-rem mát-bo. Ká-yú chat kasu-ká lóng-lá lyo-khin á?

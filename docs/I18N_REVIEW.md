@@ -73,7 +73,6 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   `not_signed_why` and `msg_not_a_copy` (41 texts, unread by native speakers). They must stay easy to
   read and never say "private key" or "algorithm". The older texts about a keystore backup are gone.
   Least sure: `lep`, `trp`, `sat`, `mni`, `grt`, `kha`, `gn`, `qu`, `tcy`, `brx`, `ks`, `dv`, `bo`.
-  Those who can read one of them should check `copy_none_body` first, because it warns of a loss.
 - 2026-12-24: `advanced` was added, and the first sentence of `hint_create` no longer names the algorithm
   (unread by native speakers).
 - 2026-12-24: the texts for asking somebody for the old messages of a chat (`old_*`, `msg_old_waiting`) were
@@ -251,3 +250,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - `copy_qr_picture`, `save_qr_picture` and `msg_qr_picture_copied` were added together on 2026-12-27, built from the words the packs already had for the QR picture, for copying and for saving. No native review. `share` ("Share invitation") is now shown, as a button and as the title of Android's share menu. Least sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus.
 ### Fingerprint — all packs
 - `unlock_with_biometrics`, `disable_biometric_unlock` and `biometric_body` were written anew on 2026-12-28, with the everyday word for a fingerprint instead of "biometrics". No native review. Check first that `unlock_with_biometrics` works as a title and as a button, and that the last sentence of `biometric_body` says that the password keeps working too. Least sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus.
+- 2026-12-28: `fresh_body` (on **Forgot password?**, before a new account is started: the old one stays on this
+  device, and its password opens it again) added to every pack by Claude. Not read by native speakers. The second
+  sentence means the password of the OLD account. `copy_none_title`, `copy_none_body`, `copy_go_back` and
+  `forgot_reinstall` are gone. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.

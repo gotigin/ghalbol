@@ -134,6 +134,23 @@ pub fn take_fingerprint_on() -> Option<FingerprintResult> {
     lock_slot(&FINGERPRINT).result.take()
 }
 
+type PasswordResult = Result<String, host::NoFingerprint>;
+
+static FOUND_PASSWORD: Mutex<Option<PasswordResult>> = Mutex::new(None);
+
+/// The phone asks for the fingerprint, and the password comes back.
+pub fn start_password_by_fingerprint(namespace: String) {
+    let _ = std::thread::Builder::new().name("ghalbol-find-password".into()).spawn(move || {
+        let found = host::password_by_fingerprint(&namespace).map(|password| password.to_string());
+        *lock_slot(&FOUND_PASSWORD) = Some(found);
+        wake_ui();
+    });
+}
+
+pub fn take_found_password() -> Option<PasswordResult> {
+    lock_slot(&FOUND_PASSWORD).take()
+}
+
 /// Start the network; a failure is a line for the hub, not a failed unlock.
 fn network_status(namespace: &str) -> String {
     match host::start_network(namespace) {
@@ -152,6 +169,8 @@ pub fn start_unlock(
     secret: String,
     relock_only: bool,
     by_key: bool,
+    // Instead of the account of this device, which is put aside.
+    start_over: bool,
 ) -> bool {
     {
         let mut s = lock_slot(unlock_slot());
@@ -165,8 +184,10 @@ pub fn start_unlock(
         .name("ghalbol-unlock".into())
         .spawn(move || {
             let outcome = if by_key {
+                let before = host::running_session(&namespace).map(|s| s.public_key_hex);
                 match host::unlock_with_private_key(&namespace, &secret, &algorithm, &password) {
-                    Ok(_) if relock_only => UnlockOutcome::RelockOk {
+                    // The key of an account that was put aside opens that one instead.
+                    Ok(s) if relock_only && before == Some(s.public_key_hex.clone()) => UnlockOutcome::RelockOk {
                         public_key_hex: String::new(),
                     },
                     Ok(session) => UnlockOutcome::Session {
@@ -181,10 +202,18 @@ pub fn start_unlock(
                     Ok(_) => UnlockOutcome::RelockOk {
                         public_key_hex: String::new(),
                     },
-                    Err(e) => UnlockOutcome::Err(e),
+                    Err(e) => match host::unlock_put_aside(&namespace, &password, e) {
+                        Ok(session) => UnlockOutcome::Session {
+                            net_status: network_status(&session.app_namespace),
+                            session,
+                            creating: false,
+                        },
+                        Err(e) => UnlockOutcome::Err(e),
+                    },
                 }
             } else {
-                let creating = !host::keystore_exists(&namespace) && create_new;
+                let here = !start_over && host::keystore_exists(&namespace);
+                let creating = !here && create_new;
                 let secret_opt = if create_new {
                     None
                 } else if secret.trim().is_empty() {
@@ -192,12 +221,13 @@ pub fn start_unlock(
                 } else {
                     Some(secret.as_str())
                 };
-                let algo = if host::keystore_exists(&namespace) {
+                let algo = if here {
                     None
                 } else {
                     Some(algorithm.as_str())
                 };
-                match host::unlock_with_options(&namespace, &password, algo, secret_opt) {
+                let open = || host::unlock_with_options(&namespace, &password, algo, secret_opt);
+                match if start_over { host::start_over(&namespace, open) } else { open() } {
                     Ok(session) => {
                         let net_status = if creating {
                             String::new()
@@ -230,6 +260,7 @@ pub fn start_open_copy(
     source: host::CopySource,
     password: String,
     by_key: Option<(String, String)>,
+    start_over: bool,
 ) {
     {
         let mut s = lock_slot(unlock_slot());
@@ -237,13 +268,13 @@ pub fn start_open_copy(
         s.result = None;
     }
     let _ = std::thread::Builder::new().name("ghalbol-open-copy".into()).spawn(move || {
-        let opened = match by_key {
+        let open = || match by_key {
             Some((secret, algorithm)) => {
                 host::open_copy_with_private_key(&namespace, source, &secret, &algorithm, &password)
             }
             None => host::open_copy(&namespace, source, &password),
         };
-        let outcome = match opened {
+        let outcome = match if start_over { host::start_over(&namespace, open) } else { open() } {
             Ok(session) => UnlockOutcome::Session {
                 net_status: network_status(&session.app_namespace),
                 session,

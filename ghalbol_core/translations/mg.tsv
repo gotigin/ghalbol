@@ -77,7 +77,6 @@ hint_unlock	Ampidiro ny teny miafinao hanokafana ity fitaovana ity.
 hint_unlock_long	Ampidiro ny teny miafinao hanokafana ity fitaovana ity. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
 hint_create	Misafidiana teny miafina.
 no_reset	Tsy misy afaka mamerina ny teny miafinao, na izahay aza.
-forgot_reinstall	Raha tsy tadidinao izany, esory ny app dia apetraho indray. Avy eo sokafy ny kopian'ny kaontinao na manomboha amin'ny vaovao. Very ny hafatra tsy ao anaty kopia.
 log_out_body	Tsy tonga amin'ity fitaovana ity ny hafatra sy ny antso mandra-pampidiranao indray ny teny miafinao. Tsy misy voafafa.
 advanced	Safidy mandroso
 hint_import_key	Apetaho ny lakile manokana ary safidio ny algorithm-ny (secp256k1, ed25519, na ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Tadidio ny teny miafinao. Ilainao izany hanokafana dika mitovy.
 copy_later	Azonao ovaina amin'ny fotoana rehetra ao amin'ny Fikirana izany.
 copy_keep	Tehirizo ny dikako
 copy_none	Hanohy tsy misy dika mitovy
-copy_none_title	Hanohy tsy misy dika mitovy?
-copy_none_body	Raha very na simba ity fitaovana ity, na esorina ny fampiharana, dia very ny kaontinao sy ny mpifandray aminao. Manomboka amin'ny kaonty vaovao ianao, ary tsy maintsy manampy anao indray ny mpifandray aminao. Tsy misy afaka mamerina azy ho anao, na izahay aza.
-copy_go_back	Hiverina hisafidy dika mitovy
 copy_saved	Notehirizina farany: {when}
 copy_never	Mbola tsy misy voatahiry
 copy_no_lock	Asio hidin'ny efijery ity finday ity. Raha tsy misy izany dia tsy misy dika mitovy mankany amin'ny Google.
@@ -410,6 +406,7 @@ copy_file_found	Ity ny rakitry ny kaontinao. Ampidiro ny teny miafina nanananao 
 copy_open	Sokafy ny kaontiko
 copy_use_file	Ampiasao ny rakitry ny kaontiko
 copy_new_account	Manomboka amin'ny kaonty vaovao
+fresh_body	Mijanona ato amin'ity fitaovana ity ny kaontinao taloha. Ny teny miafiny no manokatra azy indray.
 old_ask	Averina ny hafatra taloha
 old_ask_body	Very ve ny hafatra tamin'ity resaka ity, ohatra noho ianao nametraka indray ny app? Afaka mandefa azy aminao ilay olona raha manaiky. Tsy miverina ny sary sy ny hafatra feo. Tsy miverina raha tsy rehefa nametrahana indray ny app ny hafatra nofafanao ho anao irery.
 old_ask_text	Very ny hafatro taloha. Azonao alefa amiko indray ve ny resatsika?

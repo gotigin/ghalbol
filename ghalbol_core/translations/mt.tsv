@@ -77,7 +77,6 @@ hint_unlock	Daħħal il-password biex tiftaħ dan l-apparat.
 hint_unlock_long	Daħħal il-password biex tiftaħ dan l-apparat. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
 hint_create	Agħżel password.
 no_reset	Ħadd ma jista' jerġa' jissettja l-password tiegħek, lanqas aħna.
-forgot_reinstall	Jekk ma tiftakarhiex, neħħi l-app u erġa' installaha. Imbagħad iftaħ kopja tal-kont tiegħek jew ibda b'wieħed ġdid. Il-messaġġi li mhuma f'ebda kopja jintilfu.
 log_out_body	Il-messaġġi u t-telefonati ma jaslux fuq dan l-apparat sakemm terġa' ddaħħal il-password. Ma jitħassar xejn.
 advanced	Avvanzat
 hint_import_key	Waħħal ċavetta privata u agħżel l-algoritmu tagħha (secp256k1, ed25519 jew ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Ftakar il-password tiegħek. Għandek bżonnha biex tiftaħ kopja.
 copy_later	Tista' tibdel dan meta trid fl-Għażliet.
 copy_keep	Żomm il-kopja tiegħi
 copy_none	Kompli mingħajr kopja
-copy_none_title	Kompli mingħajr kopja?
-copy_none_body	Jekk dan l-apparat jintilef jew jinkiser, jew jekk l-app titneħħa, il-kont u l-kuntatti tiegħek jintilfu. Tibda b'kont ġdid, u l-kuntatti tiegħek iridu jerġgħu jżiduk. Ħadd ma jista' jġibhom lura għalik, lanqas aħna.
-copy_go_back	Mur lura u agħżel kopja
 copy_saved	L-aħħar li ġie salvat: {when}
 copy_never	Għadu ma ġie salvat xejn
 copy_no_lock	Issettja lock tal-iskrin fuq dan it-telefon. Mingħajru, l-ebda kopja ma tmur għand Google.
@@ -410,6 +406,7 @@ copy_file_found	Dan huwa l-fajl tal-kont tiegħek. Daħħal il-password li kelle
 copy_open	Iftaħ il-kont tiegħi
 copy_use_file	Uża l-fajl tal-kont tiegħi
 copy_new_account	Ibda b'kont ġdid
+fresh_body	Il-kont il-qadim tiegħek jibqa' fuq dan l-apparat. Il-password tiegħu terġa' tiftħu.
 old_ask	Ġib lura l-messaġġi l-qodma
 old_ask_body	Tlift il-messaġġi ta' din iċ-chat, pereżempju għax erġajt installajt l-app? Il-persuna l-oħra tista' tibgħathomlok jekk taqbel. Ir-ritratti u l-messaġġi bil-vuċi ma jiġux lura. Il-messaġġi li ħassart għalik biss jiġu lura biss wara li l-app terġa' tiġi installata.
 old_ask_text	Il-messaġġi l-qodma tiegħi ntilfu. Tista' terġa' tibgħatli ċ-chat tagħna?

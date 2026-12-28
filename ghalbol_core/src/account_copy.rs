@@ -45,6 +45,8 @@ const MAX_PLAIN_BYTES: u64 = 128 * 1024 * 1024;
 /// Fields of a message that only mean something on the device that has the file.
 const LOCAL_FIELDS: [&str; 2] = ["audio_path", "local_path"];
 
+/// The key opens a different account than the one that is here, or in the copy.
+pub const OTHER_KEY: &str = "This private key belongs to a different identity.";
 pub(crate) const NOT_A_COPY: &str = "That file is not a GhalBol account.";
 
 #[derive(Serialize, Deserialize)]
@@ -280,7 +282,7 @@ pub(crate) fn open_and_keep_identity(
             let ident = crate::keystore_v1::identity_from_secret(*algorithm, &secret).map_err(|e| e.to_string())?;
             let account = parts.account.as_deref().ok_or(NOT_A_COPY)?;
             open_json(&StoreKey::from_identity(&ident), ACCOUNT_LABEL, account)
-                .map_err(|_| "This private key belongs to a different identity.")?;
+                .map_err(|_| OTHER_KEY)?;
             crate::import_identity_from_secret_hex_v1_with_algorithm(cfg, new_password, secret_hex, *algorithm)
                 .map_err(|e| e.to_string())?
         }

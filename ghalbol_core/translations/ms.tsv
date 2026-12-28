@@ -71,7 +71,6 @@ hint_unlock	Masukkan kata laluan anda untuk membuka kunci peranti ini.
 hint_unlock_long	Masukkan kata laluan anda untuk membuka kunci peranti ini. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
 hint_create	Pilih kata laluan.
 no_reset	Tiada sesiapa boleh menetapkan semula kata laluan anda, kami juga tidak.
-forgot_reinstall	Jika anda tidak ingat, buang apl dan pasang semula. Kemudian buka salinan akaun anda atau mula dengan yang baharu. Mesej yang tiada dalam mana-mana salinan akan hilang.
 log_out_body	Mesej dan panggilan tidak sampai ke peranti ini sehingga anda memasukkan kata laluan semula. Tiada apa-apa dipadam.
 advanced	Lanjutan
 hint_import_key	Tampal kunci peribadi dan pilih algoritmanya (secp256k1, ed25519 atau ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Ingat kata laluan anda. Anda memerlukannya untuk membuka salinan.
 copy_later	Anda boleh menukarnya pada bila-bila masa dalam Tetapan.
 copy_keep	Simpan salinan saya
 copy_none	Teruskan tanpa salinan
-copy_none_title	Teruskan tanpa salinan?
-copy_none_body	Jika peranti ini hilang atau rosak, atau aplikasi dibuang, akaun dan kenalan anda hilang. Anda bermula dengan akaun baharu, dan kenalan perlu menambah anda semula. Tiada siapa dapat mengembalikannya, kami pun tidak.
-copy_go_back	Kembali dan pilih salinan
 copy_saved	Kali terakhir disimpan: {when}
 copy_never	Belum ada yang disimpan
 copy_no_lock	Tetapkan kunci skrin pada telefon ini. Tanpanya, tiada salinan dihantar ke Google.
@@ -388,6 +384,7 @@ copy_file_found	Ini fail akaun anda. Masukkan kata laluan yang anda ada semasa m
 copy_open	Buka akaun saya
 copy_use_file	Gunakan fail akaun saya
 copy_new_account	Mula dengan akaun baharu
+fresh_body	Akaun lama anda kekal pada peranti ini. Kata laluannya akan membukanya semula.
 old_ask	Dapatkan semula mesej lama
 old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja hanya kembali selepas aplikasi dipasang semula.
 old_ask_text	Mesej lama saya hilang. Boleh hantar sembang kita sekali lagi?

@@ -71,7 +71,6 @@ hint_unlock	Voer je wachtwoord in om dit apparaat te ontgrendelen.
 hint_unlock_long	Voer je wachtwoord in om dit apparaat te ontgrendelen. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
 hint_create	Kies een wachtwoord.
 no_reset	Niemand kan je wachtwoord opnieuw instellen, ook wij niet.
-forgot_reinstall	Als je het niet meer weet, verwijder dan de app en installeer die opnieuw. Open daarna een kopie van je account of begin met een nieuw. Berichten die in geen enkele kopie staan, gaan verloren.
 log_out_body	Berichten en oproepen bereiken dit apparaat pas weer als je je wachtwoord invoert. Er wordt niets verwijderd.
 advanced	Geavanceerd
 hint_import_key	Plak een privésleutel en kies het algoritme ervan (secp256k1, ed25519 of ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Onthoud je wachtwoord. Je hebt het nodig om een kopie te openen.
 copy_later	Je kunt dit altijd wijzigen in Instellingen.
 copy_keep	Mijn kopie bewaren
 copy_none	Doorgaan zonder kopie
-copy_none_title	Doorgaan zonder kopie?
-copy_none_body	Als dit apparaat kwijt of kapot raakt, of als de app wordt verwijderd, zijn je account en contacten weg. Je begint met een nieuw account en je contacten moeten je opnieuw toevoegen. Niemand kan ze voor je terughalen, ook wij niet.
-copy_go_back	Terug en een kopie kiezen
 copy_saved	Laatst opgeslagen: {when}
 copy_never	Nog niets opgeslagen
 copy_no_lock	Stel een schermvergrendeling in op deze telefoon. Zonder gaat er geen kopie naar Google.
@@ -388,6 +384,7 @@ copy_file_found	Dit is je accountbestand. Voer het wachtwoord in dat je had toen
 copy_open	Mijn account openen
 copy_use_file	Mijn accountbestand gebruiken
 copy_new_account	Beginnen met een nieuw account
+fresh_body	Je oude account blijft op dit apparaat. Met het wachtwoord ervan gaat het weer open.
 old_ask	Oude berichten terughalen
 old_ask_body	Ben je de berichten van deze chat kwijt, bijvoorbeeld omdat je de app opnieuw hebt geïnstalleerd? De ander kan ze je sturen als die ermee instemt. Foto's en spraakberichten komen niet terug. Berichten die je alleen voor jezelf had verwijderd, komen alleen terug nadat de app opnieuw is geïnstalleerd.
 old_ask_text	Mijn oude berichten zijn weg. Kun je me onze chat nog eens sturen?

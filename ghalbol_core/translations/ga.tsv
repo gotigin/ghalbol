@@ -71,7 +71,6 @@ hint_unlock	Cuir isteach do phasfhocal chun an gléas seo a dhíghlasáil.
 hint_unlock_long	Cuir isteach do phasfhocal chun an gléas seo a dhíghlasáil. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
 hint_create	Roghnaigh pasfhocal.
 no_reset	Ní féidir le duine ar bith do phasfhocal a athshocrú, ní féidir linne fiú.
-forgot_reinstall	Mura cuimhin leat é, bain an aip agus suiteáil arís í. Ansin oscail cóip de do chuntas nó tosaigh le ceann nua. Cailltear teachtaireachtaí nach bhfuil in aon chóip.
 log_out_body	Ní shroicheann teachtaireachtaí ná glaonna an gléas seo go dtí go gcuireann tú do phasfhocal isteach arís. Ní scriostar aon rud.
 advanced	Ardroghanna
 hint_import_key	Greamaigh eochair phríobháideach agus roghnaigh a halgartam (secp256k1, ed25519 nó ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Cuimhnigh ar do phasfhocal. Tá sé uait chun cóip a oscailt.
 copy_later	Is féidir leat é seo a athrú am ar bith sna Socruithe.
 copy_keep	Coinnigh mo chóip
 copy_none	Lean ar aghaidh gan chóip
-copy_none_title	Lean ar aghaidh gan chóip?
-copy_none_body	Má chailltear nó má bhristear an gléas seo, nó má bhaintear an aip, beidh do chuntas agus do theagmhálaithe imithe. Tosaíonn tú le cuntas nua, agus caithfidh do theagmhálaithe tú a chur leis arís. Ní féidir le haon duine iad a thabhairt ar ais duit, ná linne.
-copy_go_back	Téigh siar agus roghnaigh cóip
 copy_saved	Sábháilte go deireanach: {when}
 copy_never	Níl aon rud sábháilte fós
 copy_no_lock	Socraigh glas scáileáin ar an bhfón seo. Gan é, ní théann aon chóip chuig Google.
@@ -388,6 +384,7 @@ copy_file_found	Seo é comhad do chuntais. Cuir isteach an pasfhocal a bhí agat
 copy_open	Oscail mo chuntas
 copy_use_file	Úsáid comhad mo chuntais
 copy_new_account	Tosaigh le cuntas nua
+fresh_body	Fanann do sheanchuntas ar an ngléas seo. Osclaíonn a phasfhocal arís é.
 old_ask	Faigh seanteachtaireachtaí ar ais
 old_ask_body	Ar chaill tú teachtaireachtaí an chomhrá seo, mar shampla toisc gur shuiteáil tú an aip arís? Is féidir leis an duine eile iad a sheoladh chugat má aontaíonn sé. Ní thagann grianghraif ná teachtaireachtaí gutha ar ais. Ní thagann teachtaireachtaí a scrios tú duit féin amháin ar ais ach amháin tar éis an aip a shuiteáil arís.
 old_ask_text	Tá mo sheanteachtaireachtaí imithe. An féidir leat ár gcomhrá a sheoladh chugam arís?

@@ -77,7 +77,6 @@ hint_unlock	Escribe tu contraseña para desbloquear este dispositivo.
 hint_unlock_long	Escribe tu contraseña para desbloquear este dispositivo. La contraseña de la app cifra tu identidad en este dispositivo y nunca se envía a ningún servidor.
 hint_create	Elige una contraseña.
 no_reset	Nadie puede restablecer tu contraseña, ni siquiera nosotros.
-forgot_reinstall	Si no la recuerdas, elimina la app y vuelve a instalarla. Después abre una copia de tu cuenta o empieza con una nueva. Los mensajes que no estén en ninguna copia se pierden.
 log_out_body	Los mensajes y las llamadas no llegan a este dispositivo hasta que vuelvas a introducir tu contraseña. No se borra nada.
 advanced	Opciones avanzadas
 hint_import_key	Pega una clave privada y elige su algoritmo (secp256k1, ed25519 o ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Recuerda tu contraseña. La necesitas para abrir una copia.
 copy_later	Puedes cambiar esto cuando quieras en Ajustes.
 copy_keep	Guardar mi copia
 copy_none	Continuar sin copia
-copy_none_title	¿Continuar sin copia?
-copy_none_body	Si este dispositivo se pierde o se rompe, o si se quita la app, tu cuenta y tus contactos desaparecen. Empiezas con una cuenta nueva y tus contactos tienen que añadirte otra vez. Nadie puede devolvértelos, ni siquiera nosotros.
-copy_go_back	Volver y elegir una copia
 copy_saved	Guardado por última vez: {when}
 copy_never	Aún no hay nada guardado
 copy_no_lock	Pon un bloqueo de pantalla en este teléfono. Sin él, no se envía ninguna copia a Google.
@@ -410,6 +406,7 @@ copy_file_found	Este es el archivo de tu cuenta. Escribe la contraseña que ten�
 copy_open	Abrir mi cuenta
 copy_use_file	Usar el archivo de mi cuenta
 copy_new_account	Empezar con una cuenta nueva
+fresh_body	Tu cuenta antigua se queda en este dispositivo. Su contraseña la vuelve a abrir.
 old_ask	Recuperar mensajes antiguos
 old_ask_body	¿Perdiste los mensajes de este chat, por ejemplo porque volviste a instalar la aplicación? La otra persona puede enviártelos si acepta. Las fotos y los mensajes de voz no vuelven. Los mensajes que borraste solo para ti vuelven únicamente después de instalar de nuevo la aplicación.
 old_ask_text	Perdí mis mensajes antiguos. ¿Puedes enviarme nuestro chat otra vez?

@@ -77,7 +77,6 @@ hint_unlock	Skriv inn passordet for å låse opp denne enheten.
 hint_unlock_long	Skriv inn passordet for å låse opp denne enheten. App-passordet krypterer identiteten din på denne enheten og sendes aldri til en server.
 hint_create	Velg et passord.
 no_reset	Ingen kan tilbakestille passordet ditt, ikke engang vi.
-forgot_reinstall	Hvis du ikke husker det, fjerner du appen og installerer den på nytt. Åpne deretter en kopi av kontoen din, eller start med en ny. Meldinger som ikke er i noen kopi, går tapt.
 log_out_body	Meldinger og anrop når ikke denne enheten før du skriver inn passordet igjen. Ingenting slettes.
 advanced	Avansert
 hint_import_key	Lim inn en privat nøkkel og velg algoritmen (secp256k1, ed25519 eller ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Husk passordet ditt. Du trenger det for å åpne en kopi.
 copy_later	Du kan endre dette når som helst i Innstillinger.
 copy_keep	Behold kopien min
 copy_none	Fortsett uten kopi
-copy_none_title	Fortsett uten kopi?
-copy_none_body	Hvis enheten blir borte eller ødelagt, eller hvis appen fjernes, er kontoen og kontaktene dine borte. Du starter med en ny konto, og kontaktene må legge deg til på nytt. Ingen kan hente dem tilbake for deg, ikke vi heller.
-copy_go_back	Gå tilbake og velg en kopi
 copy_saved	Sist lagret: {when}
 copy_never	Ingenting lagret ennå
 copy_no_lock	Slå på skjermlås på denne telefonen. Uten den går ingen kopi til Google.
@@ -410,6 +406,7 @@ copy_file_found	Dette er kontofilen din. Skriv inn passordet du hadde da du lagr
 copy_open	Åpne kontoen min
 copy_use_file	Bruk kontofilen min
 copy_new_account	Start med en ny konto
+fresh_body	Den gamle kontoen din blir på denne enheten. Passordet til den åpner den igjen.
 old_ask	Få tilbake gamle meldinger
 old_ask_body	Har du mistet meldingene i denne chatten, for eksempel fordi du installerte appen på nytt? Den andre personen kan sende dem til deg hvis vedkommende sier ja. Bilder og talemeldinger kommer ikke tilbake. Meldinger du bare har slettet for deg selv, kommer bare tilbake etter at appen er installert på nytt.
 old_ask_text	De gamle meldingene mine er borte. Kan du sende meg chatten vår på nytt?

@@ -77,7 +77,6 @@ hint_unlock	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje.
 hint_unlock_long	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje. Fjalëkalimi i aplikacionit e kodon identitetin tënd në këtë pajisje dhe nuk dërgohet kurrë në server.
 hint_create	Zgjidh një fjalëkalim.
 no_reset	Askush nuk mund ta rivendosë fjalëkalimin tënd, as ne.
-forgot_reinstall	Nëse nuk e kujton, hiqe aplikacionin dhe instaloje përsëri. Pastaj hap një kopje të llogarisë sate ose fillo me një të re. Mesazhet që nuk janë në asnjë kopje humbasin.
 log_out_body	Mesazhet dhe thirrjet nuk arrijnë në këtë pajisje derisa ta shkruash përsëri fjalëkalimin. Asgjë nuk fshihet.
 advanced	Të përparuara
 hint_import_key	Ngjit një çelës privat dhe zgjidh algoritmin e tij (secp256k1, ed25519 ose ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Mbani mend fjalëkalimin. Ju duhet për të hapur një kopje.
 copy_later	Mund ta ndryshoni këtë në çdo kohë te Cilësimet.
 copy_keep	Mbaje kopjen time
 copy_none	Vazhdo pa kopje
-copy_none_title	Vazhdo pa kopje?
-copy_none_body	Nëse kjo pajisje humbet ose prishet, ose nëse aplikacioni hiqet, llogaria dhe kontaktet tuaja humbasin. Filloni me një llogari të re dhe kontaktet duhet t'ju shtojnë përsëri. Askush nuk jua kthen dot, as ne.
-copy_go_back	Kthehu dhe zgjidh një kopje
 copy_saved	Ruajtur së fundi: {when}
 copy_never	Ende asgjë e ruajtur
 copy_no_lock	Vendosni kyçje ekrani në këtë telefon. Pa të, asnjë kopje nuk shkon te Google.
@@ -410,6 +406,7 @@ copy_file_found	Ky është skedari i llogarisë suaj. Shkruani fjalëkalimin që
 copy_open	Hap llogarinë time
 copy_use_file	Përdor skedarin e llogarisë sime
 copy_new_account	Fillo me një llogari të re
+fresh_body	Llogaria juaj e vjetër mbetet në këtë pajisje. Fjalëkalimi i saj e hap përsëri.
 old_ask	Kthe mesazhet e vjetra
 old_ask_body	I humbët mesazhet e kësaj bisede, për shembull sepse e instaluat sërish aplikacionin? Personi tjetër mund t'jua dërgojë, nëse pranon. Fotot dhe mesazhet zanore nuk kthehen. Mesazhet që i fshitë vetëm për vete kthehen vetëm pasi aplikacioni të instalohet sërish.
 old_ask_text	Mesazhet e mia të vjetra humbën. A mund të ma dërgosh sërish bisedën tonë?

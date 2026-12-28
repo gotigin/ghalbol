@@ -77,7 +77,6 @@ hint_unlock	輸入密碼以解鎖此裝置。
 hint_unlock_long	輸入密碼以解鎖此裝置。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
 hint_create	請設定密碼。
 no_reset	沒有人能重設您的密碼，我們也不能。
-forgot_reinstall	如果想不起來，請移除應用程式並重新安裝。然後開啟您帳號的副本，或以新帳號開始。不在任何副本中的訊息將會遺失。
 log_out_body	在您再次輸入密碼之前，這部裝置收不到訊息和通話。不會刪除任何內容。
 advanced	進階
 hint_import_key	貼上私鑰並選擇其演算法（secp256k1、ed25519 或 ecdsa-p256）。
@@ -394,9 +393,6 @@ copy_password	請記住你的密碼。開啟副本時需要它。
 copy_later	你可以隨時在設定中變更。
 copy_keep	保留我的副本
 copy_none	不留副本，繼續
-copy_none_title	不留副本就繼續嗎？
-copy_none_body	如果此裝置遺失或損壞，或應用程式被移除，你的帳號和聯絡人就沒有了。你要用新帳號重新開始，聯絡人也必須重新加入你。沒有人能幫你找回，我們也不能。
-copy_go_back	返回並選擇副本
 copy_saved	上次儲存：{when}
 copy_never	尚未儲存
 copy_no_lock	請在這支手機上設定螢幕鎖定。沒有它，就不會向 Google 傳送副本。
@@ -410,6 +406,7 @@ copy_file_found	這是你的帳號檔案。請輸入儲存它時使用的密碼�
 copy_open	開啟我的帳號
 copy_use_file	使用我的帳號檔案
 copy_new_account	使用新帳號開始
+fresh_body	你的舊帳號會保留在這部裝置上。用它的密碼可以再次開啟。
 old_ask	取回舊訊息
 old_ask_body	這個聊天的訊息不見了嗎，例如因為您重新安裝了應用程式？對方同意的話，可以把它們傳給您。照片和語音訊息不會回來。您只為自己刪除的訊息，只有在重新安裝應用程式之後才會回來。
 old_ask_text	我的舊訊息不見了。可以把我們的聊天再傳給我一次嗎？

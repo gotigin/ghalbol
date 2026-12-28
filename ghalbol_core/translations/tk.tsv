@@ -71,7 +71,6 @@ hint_unlock	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň.
 hint_unlock_long	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
 hint_create	Parol saýlaň.
 no_reset	Parolyňyzy hiç kim täzeden dikeldip bilmez, hatda biz hem.
-forgot_reinstall	Ýadyňyza düşmese, programmany aýryň we täzeden gurnaň. Soňra hasabyňyzyň nusgasyny açyň ýa-da täzesi bilen başlaň. Hiç bir nusgada ýok habarlar ýitýär.
 log_out_body	Parolyňyzy täzeden girizýänçäňiz habarlar we jaňlar bu enjama gelmeýär. Hiç zat pozulmaýar.
 advanced	Goşmaça
 hint_import_key	Gizlin açary goýuň we onuň algoritmini saýlaň (secp256k1, ed25519 ýa-da ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Parolyňyzy ýadyňyzda saklaň. Ol nusgany açmak üçin gerek.
 copy_later	Muny islän wagtyňyz Sazlamalarda üýtgedip bilersiňiz.
 copy_keep	Nusgamy sakla
 copy_none	Nusgasyz dowam et
-copy_none_title	Nusgasyz dowam etmelimi?
-copy_none_body	Bu enjam ýitse ýa-da döwülse, ýa-da programma aýrylsa, hasabyňyz we kontaktlaryňyz ýitýär. Täze hasap bilen başlaýarsyňyz we kontaktlaryňyz sizi täzeden goşmaly. Olary hiç kim yzyna getirip bilmez, biz-de.
-copy_go_back	Yza gaýdyp nusga saýla
 copy_saved	Soňky saklanan: {when}
 copy_never	Entek hiç zat saklanmady
 copy_no_lock	Bu telefonda ekran gulpuny goýuň. Onsuz Google-a nusga gitmeýär.
@@ -388,6 +384,7 @@ copy_file_found	Bu siziň hasap faýlyňyz. Ony saklan wagtyňyzdaky parolyňyzy
 copy_open	Hasabymy aç
 copy_use_file	Hasap faýlymy ulan
 copy_new_account	Täze hasap bilen başla
+fresh_body	Köne hasabyňyz şu enjamda galýar. Onuň paroly ony täzeden açýar.
 old_ask	Köne habarlary yzyna al
 old_ask_body	Bu söhbetdäki habarlar ýitdimi, mysal üçin, programmany täzeden gurnanyňyz üçin? Beýleki adam razy bolsa, olary size iberip biler. Suratlar we sesli habarlar yzyna gelmeýär. Diňe özüňiz üçin pozan habarlaryňyz diňe programma täzeden gurnalandan soň yzyna gelýär.
 old_ask_text	Köne habarlarym ýitdi. Söhbetimizi maňa ýene iberip bilersiňmi?

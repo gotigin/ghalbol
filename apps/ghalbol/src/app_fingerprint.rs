@@ -18,7 +18,7 @@ impl App {
             && !self.confirm_delete
             && !self.forgot
             && !host::names_only_one()
-            && host::keystore_exists(&self.namespace)
+            && self.account_here()
             && host::biometric_unlock_available(&self.namespace)
     }
 
@@ -89,6 +89,32 @@ impl App {
         self.show_sheet(cx, PAGE, &title, body, &title);
     }
 
+    /// Pages that ask for the password of the open account.
+    pub(crate) fn show_forgot_here(&mut self, cx: &mut Cx, page: &str) {
+        let button = self.ui.button(cx, ids!(forgot_here_button));
+        button.set_text(cx, &i18n::tr("forgot_password"));
+        let shown = asks_password(page) && host::biometric_unlock_available(&self.namespace);
+        button.set_visible(cx, shown);
+    }
+
+    /// The forgotten password goes into its field; the eye beside it shows it.
+    pub(crate) fn take_found_password(&mut self, cx: &mut Cx) {
+        let Some(found) = bg_jobs::take_found_password() else {
+            return;
+        };
+        if !asks_password(&self.page) {
+            return;
+        }
+        match found.map_err(words) {
+            Ok(password) => {
+                self.ui.text_input(cx, ids!(paste_input)).set_text(cx, &password);
+                self.paste = password;
+            }
+            Err(Some(text)) => self.sync_sheet_body_text(cx, &text),
+            Err(None) => {}
+        }
+    }
+
     /// The phone has answered whether the fingerprint opens the app from now on.
     pub(crate) fn take_fingerprint_on(&mut self, cx: &mut Cx) {
         let Some(result) = bg_jobs::take_fingerprint_on() else {
@@ -109,6 +135,10 @@ impl App {
             Err(None) => {}
         }
     }
+}
+
+fn asks_password(page: &str) -> bool {
+    matches!(page, "password" | "key")
 }
 
 /// What to tell the person; nothing when they closed the question themselves.

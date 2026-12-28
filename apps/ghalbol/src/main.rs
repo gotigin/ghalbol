@@ -169,6 +169,12 @@ pub struct App {
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
+    /// "Start with a new account" was tapped, or a file chosen, while an account is on this device.
+    #[rust]
+    left_account: bool,
+    /// The account being opened was not on this device, nor in its Google backup.
+    #[rust]
+    arrives: bool,
     /// Unlock screen: "Forgot password?" was tapped, and what is possible is shown.
     #[rust]
     forgot: bool,

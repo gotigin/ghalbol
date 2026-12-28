@@ -71,7 +71,6 @@ hint_unlock	Įveskite slaptažodį, kad atrakintumėte šį įrenginį.
 hint_unlock_long	Įveskite slaptažodį, kad atrakintumėte šį įrenginį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
 hint_create	Pasirinkite slaptažodį.
 no_reset	Niekas negali atkurti jūsų slaptažodžio, net ir mes.
-forgot_reinstall	Jei jo neprisimenate, pašalinkite programą ir įdiekite ją iš naujo. Tada atidarykite savo paskyros kopiją arba pradėkite nuo naujos. Žinutės, kurių nėra jokioje kopijoje, prarandamos.
 log_out_body	Žinutės ir skambučiai nepasieks šio įrenginio, kol vėl neįvesite slaptažodžio. Niekas neištrinama.
 advanced	Išplėstinės parinktys
 hint_import_key	Įklijuokite privatųjį raktą ir pasirinkite jo algoritmą (secp256k1, ed25519 arba ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Įsiminkite savo slaptažodį. Jo reikia kopijai atidaryti.
 copy_later	Tai galite bet kada pakeisti nustatymuose.
 copy_keep	Saugoti mano kopiją
 copy_none	Tęsti be kopijos
-copy_none_title	Tęsti be kopijos?
-copy_none_body	Jei šis įrenginys dingsta ar sugenda arba programėlė pašalinama, jūsų paskyros ir kontaktų nebelieka. Pradedate su nauja paskyra, o kontaktai turi jus pridėti iš naujo. Niekas negali jų grąžinti, net mes.
-copy_go_back	Grįžti ir pasirinkti kopiją
 copy_saved	Paskutinį kartą išsaugota: {when}
 copy_never	Dar nieko neišsaugota
 copy_no_lock	Nustatykite ekrano užraktą šiame telefone. Be jo kopija į Google nesiunčiama.
@@ -388,6 +384,7 @@ copy_file_found	Tai jūsų paskyros failas. Įveskite slaptažodį, kurį turėj
 copy_open	Atidaryti mano paskyrą
 copy_use_file	Naudoti mano paskyros failą
 copy_new_account	Pradėti su nauja paskyra
+fresh_body	Jūsų senoji paskyra lieka šiame įrenginyje. Jos slaptažodis vėl ją atidaro.
 old_ask	Susigrąžinti senas žinutes
 old_ask_body	Praradote šio pokalbio žinutes, pavyzdžiui, nes iš naujo įdiegėte programėlę? Kitas asmuo gali jas jums atsiųsti, jei sutiks. Nuotraukos ir balso žinutės negrįžta. Žinutės, kurias ištrynėte tik sau, grįžta tik iš naujo įdiegus programėlę.
 old_ask_text	Mano senos žinutės dingo. Ar gali man vėl atsiųsti mūsų pokalbį?

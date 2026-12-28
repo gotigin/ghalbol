@@ -77,7 +77,6 @@ hint_unlock	Shigar da kalmar wucewarka don buɗe wannan na'ura.
 hint_unlock_long	Shigar da kalmar wucewarka don buɗe wannan na'ura. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
 hint_create	Zaɓi kalmar wucewa.
 no_reset	Ba wanda zai iya sake saita kalmar wucewarka, ko mu ma.
-forgot_reinstall	Idan ba ka iya tunawa ba, cire manhajar ka sake shigar da ita. Sannan ka buɗe kwafin asusunka ko ka fara da sabo. Saƙonnin da ba su cikin kowane kwafi za su ɓace.
 log_out_body	Saƙonni da kira ba za su iso wannan na'urar ba sai ka sake shigar da kalmar wucewa. Ba a goge komai.
 advanced	Na ci gaba
 hint_import_key	Liƙa maɓallin sirri ka zaɓi algoridim ɗinsa (secp256k1, ed25519, ko ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Ka tuna kalmar wucewarka. Kana buƙatarta don buɗe kwafi.
 copy_later	Kana iya canza wannan a kowane lokaci a Saituna.
 copy_keep	Ajiye kwafina
 copy_none	Ci gaba ba tare da kwafi ba
-copy_none_title	Ci gaba ba tare da kwafi ba?
-copy_none_body	Idan wannan na'ura ta ɓace ko ta lalace, ko aka cire manhajar, asusunka da lambobin sadarwarka sun tafi. Za ka fara da sabon asusu, kuma sai mutanenka sun sake ƙara ka. Babu wanda zai iya dawo maka da su, ko mu ma.
-copy_go_back	Koma ka zaɓi kwafi
 copy_saved	Ajiyewa ta ƙarshe: {when}
 copy_never	Ba a ajiye komai ba tukuna
 copy_no_lock	Saita makullin allo a wannan wayar. Idan babu shi, babu kwafin da ke zuwa Google.
@@ -410,6 +406,7 @@ copy_file_found	Wannan shi ne fayil ɗin asusunka. Shigar da kalmar wucewar da k
 copy_open	Buɗe asusuna
 copy_use_file	Yi amfani da fayil ɗin asusuna
 copy_new_account	Fara da sabon asusu
+fresh_body	Tsohon asusunka yana nan a wannan na'urar. Kalmar wucewarsa za ta sake buɗe shi.
 old_ask	Dawo da tsofaffin saƙonni
 old_ask_body	Ka rasa saƙonnin wannan hira, misali saboda ka sake shigar da manhajar? Ɗayan mutumin zai iya aika maka su idan ya yarda. Hotuna da saƙonnin murya ba sa dawowa. Saƙonnin da ka goge wa kanka kawai suna dawowa ne kawai bayan an sake shigar da manhajar.
 old_ask_text	Tsofaffin saƙonnina sun ɓace. Za ka iya sake aiko mini hirarmu?

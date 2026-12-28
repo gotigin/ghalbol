@@ -73,9 +73,9 @@ Two modes on first launch when **no keystore** exists on the device.
 
 **Import** offers the same three algorithms (`secp256k1`, `ed25519`, `ecdsa-p256`). Calls and mailbox text work for all three. See [MULTI_ALGO.md](MULTI_ALGO.md).
 
-**App password is always required** for create, unlock, import, view private key, and delete identity. If it is forgotten, **Forgot password?** → **Import an existing key** on the unlock screen takes the private key, its algorithm and a new password, and everything saved opens again. It encrypts the keystore at rest, and through it every chat, contact and file on the device. It is never sent to servers.
+**App password is always required** for create, unlock, import, view private key, and delete identity. If it is forgotten, see [Forgotten password](#forgotten-password). It encrypts the keystore at rest, and through it every chat, contact and file on the device. It is never sent to servers.
 
-**Fingerprint or face unlock (Android 9 and newer):** After the app was opened with the password (a new account, the first unlock after an update, or a forgotten password replaced with the private key), a phone with a fingerprint set up gets one page that offers it: **Unlock with fingerprint** or **Use password**. The page comes when nothing else is on the screen, after the page about copies, and only once per account on a device (`biometric_offered.v1` in the app files dir). Later it is switched on and off in **Settings**.
+**Fingerprint or face unlock (Android 9 and newer):** After the app was opened with the password (the first unlock after a new account or an update, or a forgotten password replaced with the private key), a phone with a fingerprint set up gets one page that offers it: **Unlock with fingerprint** or **Use password**. The page comes when nothing else is on the screen, never in the same unlock as another offer, and only once per account on a device (`biometric_offered.v1` in the app files dir). Later it is switched on and off in **Settings**.
 
 When it is on, the password screen asks for it by itself: at the start, after **Lock**, and when the app comes back to the front. Whoever closes the phone's question types the password or taps **Unlock with fingerprint** to be asked again. A call that needs the screen closes the question. It is not offered while “Show only this chat” is on: there only the password opens the app.
 
@@ -91,7 +91,7 @@ The app wraps the app password with an AES-GCM key in **Android Keystore** (`set
 
 Use cases: device migration, multi-device setup, recovery from a **GhalBol** backup.
 
-If a keystore already exists, import fails until the user **deletes identity** on that device.
+If a keystore already exists, importing another key fails, unless the person starts anew ([Forgotten password](#forgotten-password)).
 
 **Failed first-time setup:** If create or import fails after the user chose an app password, the app removes any partial `keystore_v1.json` so they can pick a **new password** and try again.
 
@@ -126,7 +126,19 @@ This limits exposure from casual device access or shoulder surfing.
 
 ## Choosing a copy after Create new
 
-After a new identity is made, the app asks once how the person wants to get it back: a copy in their Google backup, a file they keep, both, or none. None needs a second yes. Later it is under Settings → **Getting your account back**. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md).
+The app explains and the person decides. After a new identity is made, one page asks once how to get the account back after losing the device: a copy in their Google backup, a file they keep, both, or none. One tap (or Back) passes it, without a second question. Passing the copies changes nothing that Google may still hold. Later it is under Settings → **Getting your account back**. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md).
+
+An account that is opened from a file or a key gets that page once too, because nothing on this device keeps a copy of it yet.
+
+## Forgotten password
+
+**Forgot password?** on the unlock screen says that nobody can reset it, and offers what opens the account:
+
+- **Use my account file**, with the password that the file was saved with.
+- **Import an existing key**, with its algorithm and a new password.
+- **Start with a new account.** The account here is put aside, not deleted: `keystore_v1.aside-<time>.json` and its preferences, locked as they were; chats and contacts keep their own sealed files. This happens only when the new account is made, so Back or closing the app changes nothing (`host::start_over`). When somebody later types the old password on the unlock screen, or uses the old account's key, the two change places. What was put aside of an account goes when that account is open again or deleted.
+
+Whoever forgot the password but opens the app with the fingerprint finds **Forgot password?** on **Change password** and **Private key** in Settings: the phone asks for the fingerprint, and the password comes back into its field.
 
 ## Export and import
 

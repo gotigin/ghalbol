@@ -77,7 +77,6 @@ hint_unlock	Escribe o contrasinal para desbloquear este dispositivo.
 hint_unlock_long	Escribe o contrasinal para desbloquear este dispositivo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
 hint_create	Escolle un contrasinal.
 no_reset	Ninguén pode restablecer o teu contrasinal, nin sequera nós.
-forgot_reinstall	Se non o lembras, elimina a app e instálaa de novo. Despois abre unha copia da túa conta ou empeza cunha nova. As mensaxes que non estean en ningunha copia pérdense.
 log_out_body	As mensaxes e as chamadas non chegan a este dispositivo ata que volvas introducir o contrasinal. Non se borra nada.
 advanced	Opcións avanzadas
 hint_import_key	Pega unha chave privada e escolle o seu algoritmo (secp256k1, ed25519 ou ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Lembra o teu contrasinal. Necesítalo para abrir unha copia.
 copy_later	Podes cambiar isto cando queiras en Axustes.
 copy_keep	Gardar a miña copia
 copy_none	Continuar sen copia
-copy_none_title	Continuar sen copia?
-copy_none_body	Se este dispositivo se perde ou rompe, ou se se quita a aplicación, a túa conta e os teus contactos desaparecen. Empezas cunha conta nova e os teus contactos teñen que engadirte outra vez. Ninguén chos pode devolver, nin sequera nós.
-copy_go_back	Volver e escoller unha copia
 copy_saved	Gardado por última vez: {when}
 copy_never	Aínda non hai nada gardado
 copy_no_lock	Pon un bloqueo de pantalla neste teléfono. Sen el, ningunha copia vai a Google.
@@ -410,6 +406,7 @@ copy_file_found	Este é o ficheiro da túa conta. Escribe o contrasinal que tiñ
 copy_open	Abrir a miña conta
 copy_use_file	Usar o ficheiro da miña conta
 copy_new_account	Empezar cunha conta nova
+fresh_body	A túa conta antiga queda neste dispositivo. O seu contrasinal vólvea abrir.
 old_ask	Recuperar mensaxes antigas
 old_ask_body	Perdiches as mensaxes desta conversa, por exemplo porque instalaches a aplicación de novo? A outra persoa pode enviarchas se acepta. As fotos e as mensaxes de voz non volven. As mensaxes que borraches só para ti volven unicamente despois de instalar de novo a aplicación.
 old_ask_text	Perdín as miñas mensaxes antigas. Podes enviarme a nosa conversa outra vez?

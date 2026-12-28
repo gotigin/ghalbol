@@ -77,7 +77,6 @@ hint_unlock	Unesite lozinku da biste otključali ovaj uređaj.
 hint_unlock_long	Unesite lozinku da biste otključali ovaj uređaj. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na poslužitelj.
 hint_create	Odaberite lozinku.
 no_reset	Nitko ne može ponovno postaviti vašu lozinku, čak ni mi.
-forgot_reinstall	Ako je se ne možete sjetiti, uklonite aplikaciju i ponovno je instalirajte. Zatim otvorite kopiju svog računa ili počnite s novim. Poruke kojih nema u kopiji su izgubljene.
 log_out_body	Poruke i pozivi ne stižu na ovaj uređaj dok ponovno ne unesete lozinku. Ništa se ne briše.
 advanced	Napredno
 hint_import_key	Zalijepite privatni ključ i odaberite njegov algoritam (secp256k1, ed25519 ili ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Zapamtite svoju lozinku. Treba vam da otvorite kopiju.
 copy_later	Ovo možete promijeniti u bilo kojem trenutku u Postavkama.
 copy_keep	Čuvaj moju kopiju
 copy_none	Nastavi bez kopije
-copy_none_title	Nastavi bez kopije?
-copy_none_body	Ako se ovaj uređaj izgubi ili pokvari, ili ako se aplikacija ukloni, vaš račun i kontakti nestaju. Počinjete s novim računom, a kontakti vas moraju ponovno dodati. Nitko vam ih ne može vratiti, čak ni mi.
-copy_go_back	Vrati se i odaberi kopiju
 copy_saved	Zadnje spremanje: {when}
 copy_never	Još ništa nije spremljeno
 copy_no_lock	Postavite zaključavanje zaslona na ovom telefonu. Bez njega kopija ne ide Googleu.
@@ -410,6 +406,7 @@ copy_file_found	Ovo je datoteka vašeg računa. Unesite lozinku koju ste imali k
 copy_open	Otvori moj račun
 copy_use_file	Koristi datoteku mog računa
 copy_new_account	Počni s novim računom
+fresh_body	Vaš stari račun ostaje na ovom uređaju. Njegova lozinka ponovno ga otvara.
 old_ask	Vrati stare poruke
 old_ask_body	Jeste li izgubili poruke ovog razgovora, na primjer jer ste ponovno instalirali aplikaciju? Druga osoba vam ih može poslati ako pristane. Fotografije i glasovne poruke ne vraćaju se. Poruke koje ste izbrisali samo za sebe vraćaju se tek nakon ponovne instalacije aplikacije.
 old_ask_text	Moje stare poruke su nestale. Možeš li mi ponovno poslati naš razgovor?

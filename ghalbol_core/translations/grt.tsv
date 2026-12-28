@@ -77,7 +77,6 @@ hint_unlock	Ia device-ko tala ka·na nang·ni password-ko seokbo.
 hint_unlock_long	Ia device-ko tala ka·na nang·ni password-ko seokbo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
 hint_create	Password-ko sebo.
 no_reset	Na​ni password-ko sawaba reset ka​na man​ja, chingaba man​ja.
-forgot_reinstall	Gisik ra​na man​jaode, app-ko galbo aro install ka​taibo. Uni ja​mano account-ni copy-ko o​bo ba gitalchi a​bachengbo. Copy-o dongja message-rang gimagen.
 log_out_body	Password-ko gaptaijana kingking ia device-ona message aro call sokbaja. Mamingba gimaatja.
 advanced	Gipin seokanirang
 hint_import_key	An·tangni chabi-ko paste ka·bo aro uni algorithm-ko sebo (secp256k1, ed25519 ba ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Nang·ni password-ko gisik ra·bo. Copy-ko khulina uko nanga.
 copy_later	Na·a iako basakoba Settingrang-o dingtangatna man·a.
 copy_keep	Angni copy-ko rakkibo
 copy_none	Copy gri re·angkubo
-copy_none_title	Copy gri re·angkubo?
-copy_none_body	Ia device gimaode ba be·ode, ba app-ko galode, nang·ni account aro contactrang gimagen. Na·a gital account-chi a·bachenggen, aro contactrang nang·ko donchaptaina nanggen. Darangba uarangko re·batatna man·ja, chingaba man·ja.
-copy_go_back	Re·bapile copy-ko seokbo
 copy_saved	Bon·kamgipa rakkiani: {when}
 copy_never	Da·ona kingking maikoba rakkijaenga
 copy_no_lock	Ia phone-o screen lock donbo. Uko donjaode, copy Google-ona re·angja.
@@ -410,6 +406,7 @@ copy_file_found	Ia nang·ni account file ong·a. Uko rakkiengon dongipa password
 copy_open	Angni account-ko khulibo
 copy_use_file	Angni account file-ko jakkalbo
 copy_new_account	Gital account-chi a·bachengbo
+fresh_body	Nang·ni gitcham account ia device-ona dongskagen. Uni password uko khulitaigen.
 old_ask	Gitcham messagerangko man·taibo
 old_ask_body	Ia chat-ni messagerang gimaama, jekai app-ko install dakpilani gimin? Gipin manderang ku·rachakode nang·na watatna man·gen. Photorang aro ku·rang messagerang re·bapiljawa. Nang·tangnasan galgipa messagerang app-ko install dakpilani ja·manosan re·bapilgen.
 old_ask_text	Angni gitcham messagerang gimaaha. Chingni chat-ko angna watataina man·genma?

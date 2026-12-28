@@ -77,7 +77,6 @@ hint_unlock	Antre modpas ou pou debloke aparèy sa a.
 hint_unlock_long	Antre modpas ou pou debloke aparèy sa a. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
 hint_create	Chwazi yon modpas.
 no_reset	Pèsonn pa ka reyinisyalize modpas ou, menm nou menm.
-forgot_reinstall	Si ou pa ka sonje l, retire aplikasyon an epi enstale l ankò. Apre sa, louvri yon kopi kont ou oswa kòmanse ak yon nouvo. Mesaj ki pa nan okenn kopi pèdi.
 log_out_body	Mesaj ak apèl p ap rive sou aparèy sa a jiskaske ou antre modpas ou ankò. Anyen pa efase.
 advanced	Opsyon avanse
 hint_import_key	Kole yon kle prive epi chwazi algoritm li (secp256k1, ed25519 oswa ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Sonje modpas ou. Ou bezwen l pou louvri yon kopi.
 copy_later	Ou ka chanje sa nenpòt lè nan Paramèt.
 copy_keep	Kenbe kopi mwen
 copy_none	Kontinye san kopi
-copy_none_title	Kontinye san kopi?
-copy_none_body	Si aparèy sa a pèdi oswa kraze, oswa si yo retire aplikasyon an, kont ou ak kontak ou yo ale. Ou kòmanse ak yon nouvo kont, epi kontak ou yo dwe ajoute w ankò. Pèsonn pa ka remèt ou yo, menm nou menm.
-copy_go_back	Tounen chwazi yon kopi
 copy_saved	Dènye fwa li sove: {when}
 copy_never	Anyen poko sove
 copy_no_lock	Mete yon vewouyaj ekran sou telefòn sa a. San li, okenn kopi pa ale kay Google.
@@ -410,6 +406,7 @@ copy_file_found	Sa a se fichye kont ou. Antre modpas ou te genyen lè ou te sove
 copy_open	Louvri kont mwen
 copy_use_file	Itilize fichye kont mwen
 copy_new_account	Kòmanse ak yon nouvo kont
+fresh_body	Ansyen kont ou a rete sou aparèy sa a. Modpas li louvri l ankò.
 old_ask	Jwenn ansyen mesaj yo ankò
 old_ask_body	Èske ou pèdi mesaj chat sa a, pa egzanp paske ou enstale aplikasyon an ankò? Lòt moun nan ka voye yo ba ou si li dakò. Foto ak mesaj vwa pa tounen. Mesaj ou te efase pou tèt ou sèlman yo tounen sèlman apre yo fin enstale aplikasyon an ankò.
 old_ask_text	Ansyen mesaj mwen yo pèdi. Èske ou ka voye chat nou an ban mwen ankò?

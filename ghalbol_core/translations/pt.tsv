@@ -77,7 +77,6 @@ hint_unlock	Introduza a palavra-passe para desbloquear este dispositivo.
 hint_unlock_long	Introduza a palavra-passe para desbloquear este dispositivo. A palavra-passe da app cifra a sua identidade neste dispositivo e nunca é enviada para um servidor.
 hint_create	Escolha uma palavra-passe.
 no_reset	Ninguém pode repor a sua palavra-passe, nem mesmo nós.
-forgot_reinstall	Se não se lembrar dela, remova a app e instale-a de novo. Depois abra uma cópia da sua conta ou comece com uma nova. As mensagens que não estão em nenhuma cópia perdem-se.
 log_out_body	As mensagens e chamadas não chegam a este dispositivo até introduzir de novo a palavra-passe. Nada é apagado.
 advanced	Opções avançadas
 hint_import_key	Cole uma chave privada e escolha o algoritmo (secp256k1, ed25519 ou ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Lembre-se da sua palavra-passe. Precisa dela para abrir uma cópia
 copy_later	Pode mudar isto a qualquer momento nas Definições.
 copy_keep	Guardar a minha cópia
 copy_none	Continuar sem cópia
-copy_none_title	Continuar sem cópia?
-copy_none_body	Se este dispositivo se perder ou avariar, ou se a aplicação for removida, a sua conta e os seus contactos desaparecem. Começa com uma conta nova e os seus contactos têm de o adicionar outra vez. Ninguém lhos pode devolver, nem mesmo nós.
-copy_go_back	Voltar e escolher uma cópia
 copy_saved	Guardado pela última vez: {when}
 copy_never	Ainda nada guardado
 copy_no_lock	Defina um bloqueio de ecrã neste telemóvel. Sem ele, nenhuma cópia vai para o Google.
@@ -410,6 +406,7 @@ copy_file_found	Este é o ficheiro da sua conta. Introduza a palavra-passe que t
 copy_open	Abrir a minha conta
 copy_use_file	Usar o ficheiro da minha conta
 copy_new_account	Começar com uma conta nova
+fresh_body	A sua conta antiga fica neste dispositivo. A palavra-passe dela volta a abri-la.
 old_ask	Recuperar mensagens antigas
 old_ask_body	Perdeu as mensagens desta conversa, por exemplo porque voltou a instalar a aplicação? A outra pessoa pode enviar-lhas, se concordar. As fotografias e as mensagens de voz não voltam. As mensagens que apagou só para si voltam apenas depois de instalar de novo a aplicação.
 old_ask_text	As minhas mensagens antigas desapareceram. Podes enviar-me a nossa conversa outra vez?

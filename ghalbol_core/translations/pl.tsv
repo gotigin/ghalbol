@@ -77,7 +77,6 @@ hint_unlock	Wpisz hasło, aby odblokować to urządzenie.
 hint_unlock_long	Wpisz hasło, aby odblokować to urządzenie. Hasło aplikacji szyfruje Twoją tożsamość na tym urządzeniu i nigdy nie jest wysyłane na serwer.
 hint_create	Wybierz hasło.
 no_reset	Nikt nie może zresetować Twojego hasła, nawet my.
-forgot_reinstall	Jeśli go nie pamiętasz, usuń aplikację i zainstaluj ją ponownie. Następnie otwórz kopię swojego konta albo zacznij z nowym. Wiadomości, których nie ma w żadnej kopii, przepadają.
 log_out_body	Wiadomości i połączenia nie dotrą na to urządzenie, dopóki nie wpiszesz ponownie hasła. Nic nie jest usuwane.
 advanced	Zaawansowane
 hint_import_key	Wklej klucz prywatny i wybierz jego algorytm (secp256k1, ed25519 lub ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Zapamiętaj swoje hasło. Potrzebujesz go, aby otworzyć kopię.
 copy_later	Możesz to zmienić w każdej chwili w Ustawieniach.
 copy_keep	Zachowaj moją kopię
 copy_none	Kontynuuj bez kopii
-copy_none_title	Kontynuuj bez kopii?
-copy_none_body	Jeśli to urządzenie zginie lub się zepsuje albo aplikacja zostanie usunięta, Twoje konto i kontakty przepadną. Zaczniesz z nowym kontem, a kontakty muszą dodać Cię ponownie. Nikt Ci ich nie przywróci, nawet my.
-copy_go_back	Wróć i wybierz kopię
 copy_saved	Ostatnio zapisano: {when}
 copy_never	Nic jeszcze nie zapisano
 copy_no_lock	Ustaw blokadę ekranu na tym telefonie. Bez niej kopia nie trafi do Google.
@@ -410,6 +406,7 @@ copy_file_found	To jest plik Twojego konta. Wpisz hasło, które było ustawione
 copy_open	Otwórz moje konto
 copy_use_file	Użyj pliku mojego konta
 copy_new_account	Zacznij z nowym kontem
+fresh_body	Twoje stare konto zostanie na tym urządzeniu. Jego hasło otworzy je ponownie.
 old_ask	Odzyskaj stare wiadomości
 old_ask_body	Wiadomości z tego czatu zniknęły, na przykład po ponownym zainstalowaniu aplikacji? Druga osoba może ci je wysłać, jeśli się zgodzi. Zdjęcia i wiadomości głosowe nie wracają. Wiadomości usunięte tylko u ciebie wracają dopiero po ponownym zainstalowaniu aplikacji.
 old_ask_text	Moje stare wiadomości zniknęły. Czy możesz wysłać mi nasz czat jeszcze raz?

@@ -77,7 +77,6 @@ hint_unlock	Faka iphasiwedi yakho ukuze uvule esi sixhobo.
 hint_unlock_long	Faka iphasiwedi yakho ukuze uvule esi sixhobo. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
 hint_create	Khetha iphasiwedi.
 no_reset	Akukho mntu unokuyiseta ngokutsha iphasiwedi yakho, nathi asikwazi.
-forgot_reinstall	Ukuba awuyikhumbuli, susa i-app uze uyifakele kwakhona. Emva koko vula ikopi yeakhawunti yakho okanye uqale ngentsha. Imiyalezo engekho kuyo nayiphi na ikopi iyalahleka.
 log_out_body	Imiyalezo neefowuni azifiki kwesi sixhobo de ufake iphasiwedi yakho kwakhona. Akukho nto icinywayo.
 advanced	Okuphambili
 hint_import_key	Ncamathisela isitshixo sabucala uze ukhethe i-algorithm yaso (secp256k1, ed25519, okanye ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Khumbula iphasiwedi yakho. Uyayidinga ukuvula ikopi.
 copy_later	Ungakutshintsha oku nanini na kwiisetingi.
 copy_keep	Gcina ikopi yam
 copy_none	Qhubeka ngaphandle kwekopi
-copy_none_title	Qhubeka ngaphandle kwekopi?
-copy_none_body	Ukuba esi sixhobo siyalahleka okanye siyaphuka, okanye usetyenziso luyasuswa, i-akhawunti yakho nabaqhagamshelwano bakho bemkile. Uqala nge-akhawunti entsha, kwaye abaqhagamshelwano bakho kufuneka bakongeze kwakhona. Akukho mntu unokukubuyisela bona, nathi asinako.
-copy_go_back	Buyela umva ukhethe ikopi
 copy_saved	Igcinwe okokugqibela: {when}
 copy_never	Akukagcinwa nto
 copy_no_lock	Seta ukutshixa isikrini kule fowuni. Ngaphandle kwako, akukho kopi iya kwiGoogle.
@@ -410,6 +406,7 @@ copy_file_found	Le yifayile ye-akhawunti yakho. Faka iphasiwedi obunayo xa wawuy
 copy_open	Vula i-akhawunti yam
 copy_use_file	Sebenzisa ifayile ye-akhawunti yam
 copy_new_account	Qala nge-akhawunti entsha
+fresh_body	I-akhawunti yakho endala ihlala kwesi sixhobo. Iphasiwedi yayo iyayivula kwakhona.
 old_ask	Buyisa imiyalezo emidala
 old_ask_body	Ingaba ulahlekelwe yimiyalezo yale ncoko, umzekelo kuba uphinde wafaka usetyenziso? Omnye umntu angakuthumelela yona ukuba uyavuma. Iifoto nemiyalezo yelizwi ayibuyi. Imiyalezo oyicime kuwe kuphela ibuya kuphela emva kokuba usetyenziso lufakwe kwakhona.
 old_ask_text	Imiyalezo yam emidala ilahlekile. Ungandithumelela incoko yethu kwakhona?

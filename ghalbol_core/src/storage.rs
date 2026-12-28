@@ -114,7 +114,7 @@ pub enum KeystoreStorageError {
     #[error("{}", keystore_error_text(.0))]
     Crypto(#[from] KeystoreError),
 
-    #[error("This private key belongs to a different identity.")]
+    #[error("{}", crate::account_copy::OTHER_KEY)]
     OtherIdentity,
 
     #[error("The account could not be saved safely. Nothing was changed. Try again.")]
@@ -622,6 +622,99 @@ pub fn delete_stored_identity_v1(cfg: &StorageConfig) -> Result<(), KeystoreStor
     Ok(())
 }
 
+/// Give the keystore and preferences of [cfg] another name, with the time in it. Nothing is deleted.
+pub fn put_identity_aside_v1(cfg: &StorageConfig) -> Result<(), KeystoreStorageError> {
+    with_keystore_io(cfg, || {
+        // Never the name of one that is there already.
+        let last = times_put_aside(cfg)?.first().map_or(0, |last| last + 1);
+        let at_ms = (crate::attach_v1::now_ms() as i64).max(last);
+        for path in [crate::preferences_v1::preferences_v1_path(cfg)?, keystore_v1_path(cfg)?] {
+            if path.exists() {
+                fs::rename(&path, name_aside(&path, at_ms))?;
+            }
+        }
+        Ok(())
+    })
+}
+
+/// Undo the last [`put_identity_aside_v1`], unless another identity has been made since.
+pub fn bring_identity_back_v1(cfg: &StorageConfig) -> Result<(), KeystoreStorageError> {
+    with_keystore_io(cfg, || {
+        if !keystore_v1_path(cfg)?.exists()
+            && let Some(at_ms) = times_put_aside(cfg)?.first()
+        {
+            rename_back(cfg, *at_ms)?;
+        }
+        Ok(())
+    })
+}
+
+/// Change places with an identity that was put aside and that `opens` accepts, the newest first.
+/// False, and nothing is changed, if there is none.
+pub(crate) fn change_to_identity_aside_v1(
+    cfg: &StorageConfig,
+    opens: impl Fn(&KeystoreV1) -> bool,
+) -> Result<bool, KeystoreStorageError> {
+    let found = times_put_aside(cfg)?.into_iter().find(|at_ms| keystore_aside(cfg, *at_ms).is_some_and(|k| opens(&k)));
+    let Some(at_ms) = found else {
+        return Ok(false);
+    };
+    put_identity_aside_v1(cfg)?;
+    with_keystore_io(cfg, || rename_back(cfg, at_ms))?;
+    Ok(true)
+}
+
+/// Delete what was put aside of the identity `public_key`: it is in use again, perhaps with another
+/// password, or its owner deletes it.
+pub(crate) fn forget_identity_aside_v1(cfg: &StorageConfig, public_key: &[u8]) -> Result<(), KeystoreStorageError> {
+    for at_ms in times_put_aside(cfg)? {
+        if keystore_aside(cfg, at_ms).is_some_and(|k| k.identity_public_key == public_key) {
+            for path in [crate::preferences_v1::preferences_v1_path(cfg)?, keystore_v1_path(cfg)?] {
+                let aside = name_aside(&path, at_ms);
+                if aside.exists() {
+                    fs::remove_file(aside)?;
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+fn name_aside(path: &Path, at_ms: i64) -> PathBuf {
+    path.with_extension(format!("aside-{at_ms}.json"))
+}
+
+/// The newest first.
+fn times_put_aside(cfg: &StorageConfig) -> Result<Vec<i64>, KeystoreStorageError> {
+    let dir = namespace_data_dir(cfg)?;
+    if !dir.exists() {
+        return Ok(Vec::new());
+    }
+    let mut times: Vec<i64> = fs::read_dir(dir)?
+        .filter_map(|entry| {
+            entry.ok()?.file_name().to_str()?.strip_prefix("keystore_v1.aside-")?.strip_suffix(".json")?.parse().ok()
+        })
+        .collect();
+    times.sort_unstable_by(|a, b| b.cmp(a));
+    Ok(times)
+}
+
+fn keystore_aside(cfg: &StorageConfig, at_ms: i64) -> Option<KeystoreV1> {
+    let text = fs::read_to_string(name_aside(&keystore_v1_path(cfg).ok()?, at_ms)).ok()?;
+    KeystoreV1::from_json_str(&text).ok()
+}
+
+/// The keystore last: with it the account is back.
+fn rename_back(cfg: &StorageConfig, at_ms: i64) -> Result<(), KeystoreStorageError> {
+    for path in [crate::preferences_v1::preferences_v1_path(cfg)?, keystore_v1_path(cfg)?] {
+        let aside = name_aside(&path, at_ms);
+        if aside.exists() {
+            fs::rename(aside, &path)?;
+        }
+    }
+    Ok(())
+}
+
 /// Drop a partial or failed first-time setup so the user can retry with a new app password.
 ///
 /// Safe to call when create/import did not complete successfully; removes keystore if present.
@@ -648,6 +741,24 @@ mod tests {
         fs::set_permissions(&dir, fs::Permissions::from_mode(0o755)).unwrap();
         create_or_unlock_identity_v1(&cfg, "pw").unwrap();
         assert_eq!(fs::metadata(&dir).unwrap().permissions().mode() & 0o777, 0o700);
+    }
+
+    #[test]
+    fn an_account_put_aside_can_come_back() {
+        let td = TempDir::new().unwrap();
+        let cfg = StorageConfig::new("dev.aside").with_override_data_dir(td.path());
+        let first = create_or_unlock_identity_v1(&cfg, "one").unwrap();
+        put_identity_aside_v1(&cfg).unwrap();
+        assert!(!keystore_v1_file_exists(&cfg).unwrap());
+        bring_identity_back_v1(&cfg).unwrap();
+        let back = create_or_unlock_identity_v1(&cfg, "one").unwrap();
+        assert_eq!(back.public_key_hex(), first.public_key_hex());
+
+        put_identity_aside_v1(&cfg).unwrap();
+        let second = create_or_unlock_identity_v1(&cfg, "two").unwrap();
+        assert_ne!(second.public_key_hex(), first.public_key_hex());
+        bring_identity_back_v1(&cfg).unwrap();
+        create_or_unlock_identity_v1(&cfg, "two").expect("a new account is not replaced");
     }
 
     #[test]

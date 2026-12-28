@@ -43,6 +43,46 @@
     }
 
     #[test]
+    fn an_account_put_aside_is_found_again_by_its_password_or_key() {
+        let iso = Isolate::new();
+        let ns = "test.host.aside";
+        let first = unlock_with_options(ns, "one", Some("ed25519"), None).unwrap().identity_wire;
+        set_local_display_name(ns, "Zara").unwrap();
+        let key = reveal_secret(ns, "one").unwrap().lines().last().unwrap().to_string();
+        // What fails leaves everything as it was.
+        assert!(start_over(ns, || unlock_with_options(ns, "", None, None)).is_err());
+        assert_eq!(unlock(ns, "one").unwrap().identity_wire, first);
+        let second = start_over(ns, || unlock_with_options(ns, "two", Some("secp256k1"), None)).unwrap().identity_wire;
+        assert_ne!(first, second);
+        lock();
+        // Nobody's password changes nothing. Deleting takes only the password of what is here.
+        assert!(unlock_with_options(ns, "three", None, None).unwrap_err().contains("Wrong password"));
+        assert!(delete_identity(ns, "one").is_err());
+        for (password, who, name) in [("two", &second, ""), ("one", &first, "Zara"), ("two", &second, "")] {
+            lock();
+            assert_eq!(&unlock_with_options(ns, password, None, None).unwrap().identity_wire, who);
+            assert_eq!(local_display_name(ns), name);
+        }
+        assert_eq!(unlock_with_private_key(ns, &key, "ed25519", "four").unwrap().identity_wire, first);
+        // On a screen for a new account the key brings back the settings too, and the old password
+        // is gone for good.
+        let back = start_over(ns, || unlock_with_options(ns, "five", Some("ed25519"), Some(&key))).unwrap();
+        assert_eq!(back.identity_wire, first);
+        assert_eq!(local_display_name(ns), "Zara");
+        lock();
+        assert!(unlock_with_options(ns, "four", None, None).is_err());
+        unlock_with_options(ns, "five", None, None).unwrap();
+        // A deleted account is gone; the other one is still there.
+        let left = || {
+            let names = std::fs::read_dir(iso._dir.path().join(ns)).unwrap().map(|f| f.unwrap().file_name().into_string().unwrap());
+            names.filter(|n| n.starts_with("keystore_v1.") && n.ends_with(".json")).count()
+        };
+        assert_eq!(left(), 2);
+        delete_identity(ns, "five").unwrap();
+        assert_eq!(left(), 1);
+    }
+
+    #[test]
     fn unsent_text_is_kept_encrypted() {
         let iso = Isolate::new();
         let ns = "test.host.drafts";

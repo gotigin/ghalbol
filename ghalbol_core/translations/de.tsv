@@ -71,7 +71,6 @@ hint_unlock	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren.
 hint_unlock_long	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
 hint_create	Wählen Sie ein Passwort.
 no_reset	Niemand kann Ihr Passwort zurücksetzen, auch wir nicht.
-forgot_reinstall	Wenn es Ihnen nicht mehr einfällt, entfernen Sie die App und installieren Sie sie neu. Öffnen Sie dann eine Kopie Ihres Kontos oder beginnen Sie mit einem neuen. Nachrichten, die in keiner Kopie sind, gehen verloren.
 log_out_body	Nachrichten und Anrufe erreichen dieses Gerät erst wieder, wenn Sie Ihr Passwort eingeben. Nichts wird gelöscht.
 advanced	Erweitert
 hint_import_key	Fügen Sie einen privaten Schlüssel ein und wählen Sie seinen Algorithmus (secp256k1, ed25519 oder ecdsa-p256).
@@ -372,9 +371,6 @@ copy_password	Merken Sie sich Ihr Passwort. Sie brauchen es, um eine Kopie zu ö
 copy_later	Sie können das jederzeit in den Einstellungen ändern.
 copy_keep	Meine Kopie behalten
 copy_none	Ohne Kopie weitermachen
-copy_none_title	Ohne Kopie weitermachen?
-copy_none_body	Wenn dieses Gerät verloren oder kaputt geht oder die App entfernt wird, sind Ihr Konto und Ihre Kontakte weg. Sie beginnen mit einem neuen Konto, und Ihre Kontakte müssen Sie neu hinzufügen. Niemand kann sie Ihnen zurückholen, auch wir nicht.
-copy_go_back	Zurück und eine Kopie wählen
 copy_saved	Zuletzt gespeichert: {when}
 copy_never	Noch nichts gespeichert
 copy_no_lock	Richten Sie eine Displaysperre auf diesem Telefon ein. Ohne sie geht keine Kopie an Google.
@@ -388,6 +384,7 @@ copy_file_found	Das ist Ihre Kontodatei. Geben Sie das Passwort ein, das Sie bei
 copy_open	Mein Konto öffnen
 copy_use_file	Meine Kontodatei verwenden
 copy_new_account	Mit einem neuen Konto beginnen
+fresh_body	Ihr altes Konto bleibt auf diesem Gerät. Sein Passwort öffnet es wieder.
 old_ask	Alte Nachrichten zurückholen
 old_ask_body	Sind die Nachrichten dieses Chats weg, zum Beispiel weil du die App neu installiert hast? Die andere Person kann sie dir schicken, wenn sie zustimmt. Fotos und Sprachnachrichten kommen nicht zurück. Nachrichten, die du nur bei dir gelöscht hast, kommen nur nach einer Neuinstallation der App zurück.
 old_ask_text	Meine alten Nachrichten sind weg. Kannst du mir unseren Chat noch einmal schicken?

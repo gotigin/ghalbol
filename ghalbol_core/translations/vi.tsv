@@ -77,7 +77,6 @@ hint_unlock	Nhập mật khẩu để mở khóa thiết bị này.
 hint_unlock_long	Nhập mật khẩu để mở khóa thiết bị này. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
 hint_create	Chọn mật khẩu.
 no_reset	Không ai có thể đặt lại mật khẩu của bạn, kể cả chúng tôi.
-forgot_reinstall	Nếu không nhớ ra, hãy gỡ ứng dụng rồi cài lại. Sau đó mở một bản sao tài khoản của bạn hoặc bắt đầu với tài khoản mới. Những tin nhắn không có trong bản sao nào sẽ mất.
 log_out_body	Tin nhắn và cuộc gọi sẽ không đến thiết bị này cho đến khi bạn nhập lại mật khẩu. Không có gì bị xóa.
 advanced	Nâng cao
 hint_import_key	Dán khóa riêng tư và chọn thuật toán của nó (secp256k1, ed25519 hoặc ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Hãy nhớ mật khẩu của bạn. Bạn cần nó để mở b�
 copy_later	Bạn có thể đổi điều này bất cứ lúc nào trong Cài đặt.
 copy_keep	Giữ bản sao của tôi
 copy_none	Tiếp tục không có bản sao
-copy_none_title	Tiếp tục không có bản sao?
-copy_none_body	Nếu thiết bị này bị mất hoặc hỏng, hoặc ứng dụng bị gỡ, tài khoản và danh bạ của bạn sẽ mất. Bạn bắt đầu với tài khoản mới, và các liên hệ phải thêm bạn lại. Không ai lấy lại được cho bạn, kể cả chúng tôi.
-copy_go_back	Quay lại và chọn bản sao
 copy_saved	Lưu lần cuối: {when}
 copy_never	Chưa lưu gì
 copy_no_lock	Hãy đặt khóa màn hình trên điện thoại này. Không có nó, không bản sao nào được gửi tới Google.
@@ -410,6 +406,7 @@ copy_file_found	Đây là tệp tài khoản của bạn. Nhập mật khẩu b�
 copy_open	Mở tài khoản của tôi
 copy_use_file	Dùng tệp tài khoản của tôi
 copy_new_account	Bắt đầu với tài khoản mới
+fresh_body	Tài khoản cũ của bạn vẫn ở trên thiết bị này. Mật khẩu của tài khoản đó sẽ mở lại nó.
 old_ask	Lấy lại tin nhắn cũ
 old_ask_body	Bạn bị mất tin nhắn của cuộc trò chuyện này, chẳng hạn vì đã cài lại ứng dụng? Người kia có thể gửi lại cho bạn nếu họ đồng ý. Ảnh và tin nhắn thoại không trở lại. Tin nhắn bạn chỉ xóa ở phía mình chỉ trở lại sau khi ứng dụng được cài lại.
 old_ask_text	Tin nhắn cũ của tôi mất rồi. Bạn gửi lại cuộc trò chuyện của chúng ta cho tôi được không?

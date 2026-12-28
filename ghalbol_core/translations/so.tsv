@@ -77,7 +77,6 @@ hint_unlock	Qor erayga sirta si aad u furto qalabkan.
 hint_unlock_long	Qor erayga sirta si aad u furto qalabkan. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
 hint_create	Dooro eray sir ah.
 no_reset	Cidna ma dejin karto eraygaaga sirta ah, xitaa annagu.
-forgot_reinstall	Haddii aad xasuusan weydo, ka saar app-ka oo mar kale ku rakib. Kadib fur koobi akoonkaaga ah ama ku bilow mid cusub. Farriimaha aan ku jirin koobi way lumayaan.
 log_out_body	Farriimaha iyo wicitaannadu ma soo gaaraan qalabkan ilaa aad mar kale geliso eraygaaga sirta ah. Waxba lama tirtiro.
 advanced	Ikhtiyaarro dheeraad ah
 hint_import_key	Ku dheji furaha gaarka ah oo dooro algorithm-kiisa (secp256k1, ed25519, ama ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Xusuusnow eraygaaga sirta. Waad u baahan tahay si aad koobi u furt
 copy_later	Waqti kasta waad ka beddeli kartaa Dejinta.
 copy_keep	Hay koobigayga
 copy_none	Ku sii wad koobi la'aan
-copy_none_title	Ku sii wad koobi la'aan?
-copy_none_body	Haddii aaladdani lunto ama jabto, ama abka la saaro, akoonkaaga iyo xiriirradaadu way baxaan. Waxaad ku bilaabaysaa akoon cusub, xiriirradaaduna waa inay mar kale ku daraan. Qofna kuuma soo celin karo, xataa annagu ma awoodno.
-copy_go_back	Dib u noqo oo dooro koobi
 copy_saved	Markii ugu dambaysay ee la kaydiyey: {when}
 copy_never	Weli waxba lama kaydin
 copy_no_lock	Telefoonkan ku samee qufulka shaashadda. La'aantiis, koobi uma tago Google.
@@ -410,6 +406,7 @@ copy_file_found	Kani waa faylka akoonkaaga. Geli erayga sirta ee aad lahayd mark
 copy_open	Fur akoonkayga
 copy_use_file	Isticmaal faylka akoonkayga
 copy_new_account	Ku bilow akoon cusub
+fresh_body	Akoonkaagii hore wuxuu ku hadhayaa qalabkan. Eraygiisa sirta ah ayaa mar kale furaya.
 old_ask	Soo celi fariimihii hore
 old_ask_body	Ma lumisay fariimaha sheekadan, tusaale ahaan maxaa yeelay app-ka ayaad mar kale rakibtay? Qofka kale ayaa kuu soo diri kara haddii uu oggolaado. Sawirrada iyo fariimaha codka ma soo noqdaan. Fariimaha aad adiga oo keliya iska tirtirtay waxay soo noqdaan oo keliya marka app-ka mar kale la rakibo.
 old_ask_text	Fariimihii hore way iga lumeen. Ma ii soo diri kartaa sheekadeennii mar kale?

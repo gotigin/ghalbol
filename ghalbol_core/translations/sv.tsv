@@ -77,7 +77,6 @@ hint_unlock	Ange ditt lösenord för att låsa upp den här enheten.
 hint_unlock_long	Ange ditt lösenord för att låsa upp den här enheten. Applösenordet krypterar din identitet på den här enheten och skickas aldrig till någon server.
 hint_create	Välj ett lösenord.
 no_reset	Ingen kan återställa ditt lösenord, inte ens vi.
-forgot_reinstall	Om du inte minns det tar du bort appen och installerar den igen. Öppna sedan en kopia av ditt konto eller börja med ett nytt. Meddelanden som inte finns i någon kopia går förlorade.
 log_out_body	Meddelanden och samtal når inte den här enheten förrän du anger ditt lösenord igen. Inget raderas.
 advanced	Avancerat
 hint_import_key	Klistra in en privat nyckel och välj dess algoritm (secp256k1, ed25519 eller ecdsa-p256).
@@ -394,9 +393,6 @@ copy_password	Kom ihåg ditt lösenord. Du behöver det för att öppna en kopia
 copy_later	Du kan ändra det här när som helst i Inställningar.
 copy_keep	Behåll min kopia
 copy_none	Fortsätt utan kopia
-copy_none_title	Fortsätt utan kopia?
-copy_none_body	Om enheten försvinner eller går sönder, eller om appen tas bort, är ditt konto och dina kontakter borta. Du börjar om med ett nytt konto och dina kontakter måste lägga till dig igen. Ingen kan få tillbaka dem åt dig, inte ens vi.
-copy_go_back	Gå tillbaka och välj en kopia
 copy_saved	Senast sparad: {when}
 copy_never	Inget sparat ännu
 copy_no_lock	Ställ in skärmlås på telefonen. Utan det går ingen kopia till Google.
@@ -410,6 +406,7 @@ copy_file_found	Det här är din kontofil. Ange lösenordet du hade när du spar
 copy_open	Öppna mitt konto
 copy_use_file	Använd min kontofil
 copy_new_account	Börja med ett nytt konto
+fresh_body	Ditt gamla konto finns kvar på den här enheten. Dess lösenord öppnar det igen.
 old_ask	Få tillbaka gamla meddelanden
 old_ask_body	Har du förlorat meddelandena i den här chatten, till exempel för att du installerade appen igen? Den andra personen kan skicka dem till dig om hen går med på det. Foton och röstmeddelanden kommer inte tillbaka. Meddelanden som du bara har raderat för dig själv kommer bara tillbaka efter att appen har installerats igen.
 old_ask_text	Mina gamla meddelanden är borta. Kan du skicka vår chatt till mig igen?
