@@ -180,6 +180,7 @@ notify_voice_message	Sprachnachricht
 notify_file	Datei
 notify_open_app	GhalBol öffnen
 notify_incoming_call	Eingehender Anruf
+notify_missed_call	Verpasster Anruf
 notify_calling	{name} ruft an
 notify_calling_tap_desktop	{name} ruft an — tippen, um in GhalBol anzunehmen
 notify_unlock_to_receive	Geben Sie Ihr Passwort ein, um Nachrichten zu empfangen

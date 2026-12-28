@@ -194,6 +194,7 @@ notify_voice_message	پیام صوتی
 notify_file	پرونده
 notify_open_app	باز کردن GhalBol
 notify_incoming_call	تماس ورودی
+notify_missed_call	تماس بی‌پاسخ
 notify_calling	{name} در حال تماس است
 notify_calling_tap_desktop	{name} در حال تماس است — برای پاسخ در GhalBol بزنید
 notify_unlock_to_receive	برای دریافت پیام‌ها گذرواژه خود را وارد کنید

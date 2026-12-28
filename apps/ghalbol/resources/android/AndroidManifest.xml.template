@@ -113,6 +113,14 @@
         <receiver
             android:name="dev.makepad.android.GhalbolReply"
             android:exported="false" />
+        <!-- "Decline" on the notice of a call. -->
+        <receiver
+            android:name="dev.makepad.android.GhalbolCallActivity$Declined"
+            android:exported="false" />
+        <!-- A call that rings while only the password can open the account. -->
+        <receiver
+            android:name="dev.makepad.android.GhalbolClosedCall"
+            android:exported="false" />
         <!-- Only Google Play services hold the permission SEND. In the app's own process: the signal
              ends its pause. -->
         <receiver

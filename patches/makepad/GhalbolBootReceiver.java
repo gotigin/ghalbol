@@ -99,6 +99,17 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
         }
     }
 
+    /** It rang and nobody opened the app: see {@link GhalbolClosedCall}. */
+    static void postMissedCallNotice(Context context) {
+        postUnlockNotice(
+                context,
+                text(context, "notify_missed_call", "Missed call"),
+                text(
+                        context,
+                        "notify_unlock_to_receive",
+                        "Enter your password to receive messages"));
+    }
+
     /**
      * A notice word in the language the person chose in GhalBol. The app writes them to
      * {@code files/ghalbol_notice_texts.tsv} (one {@code key<TAB>text} line each) whenever the

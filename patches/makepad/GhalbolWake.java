@@ -95,13 +95,16 @@ public final class GhalbolWake extends BroadcastReceiver {
         } else {
             // The process is new, and the identity locked: something waits for the password, unless
             // this device doesn't ask. Then opening the account fetches it.
+            final boolean call = GhalbolClosedCall.isCall(intent);
             final PendingResult result = goAsync();
             GhalbolStart.open(
                     context,
                     new GhalbolStart.Done() {
                         @Override
                         public void done(boolean open) {
-                            if (!open) {
+                            if (!open && call) {
+                                GhalbolClosedCall.ring(context);
+                            } else if (!open) {
                                 GhalbolBootReceiver.postStoppedNotice(context);
                             }
                             result.finish();

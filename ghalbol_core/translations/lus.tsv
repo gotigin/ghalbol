@@ -194,6 +194,7 @@ notify_voice_message	Aw thuchah
 notify_file	File
 notify_open_app	GhalBol hawng
 notify_incoming_call	Call lo lut
+notify_missed_call	Call chhan loh
 notify_calling	{name} in a call che
 notify_calling_tap_desktop	{name} in a call che — GhalBol-ah chhang turin hmet rawh
 notify_unlock_to_receive	Thuchah dawng turin i password ziak rawh

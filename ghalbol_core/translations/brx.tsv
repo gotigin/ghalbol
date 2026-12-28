@@ -194,6 +194,7 @@ notify_voice_message	भइस खौरां
 notify_file	फाइल
 notify_open_app	GhalBol खेव
 notify_incoming_call	फैगासिनो थानाय कल
+notify_missed_call	मोनाखै कल
 notify_calling	{name} आ कल खालामगासिनो दं
 notify_calling_tap_desktop	{name} आ कल खालामगासिनो दं — GhalBol आव फिन होनो सुदुं
 notify_unlock_to_receive	खौरां मोननो नोंनि पासवार्ड लिर

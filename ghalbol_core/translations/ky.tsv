@@ -180,6 +180,7 @@ notify_voice_message	Үн билдирүү
 notify_file	Файл
 notify_open_app	GhalBol ачуу
 notify_incoming_call	Кирүүчү чалуу
+notify_missed_call	Кабыл алынбаган чалуу
 notify_calling	{name} чалып жатат
 notify_calling_tap_desktop	{name} чалып жатат — GhalBol ичинде жооп берүү үчүн басыңыз
 notify_unlock_to_receive	Билдирүүлөрдү алуу үчүн сырсөздү жазыңыз

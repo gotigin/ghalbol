@@ -180,6 +180,7 @@ notify_voice_message	Паёми овозӣ
 notify_file	Файл
 notify_open_app	Кушодани GhalBol
 notify_incoming_call	Занги воридотӣ
+notify_missed_call	Занги ҷавобнадода
 notify_calling	{name} занг мезанад
 notify_calling_tap_desktop	{name} занг мезанад — барои ҷавоб дар GhalBol пахш кунед
 notify_unlock_to_receive	Барои гирифтани паёмҳо паролро ворид кунед

@@ -194,6 +194,7 @@ notify_voice_message	ވޮއިސް މެސެޖް
 notify_file	ފައިލް
 notify_open_app	GhalBol ހުޅުވާ
 notify_incoming_call	ލިބޭ ކޯލް
+notify_missed_call	ނުނެގުނު ކޯލް
 notify_calling	{name} ގުޅަނީ
 notify_calling_tap_desktop	{name} ގުޅަނީ — GhalBol ގައި ޖަވާބުދިނުމަށް ފިއްތަވާ
 notify_unlock_to_receive	މެސެޖުތައް ލިބުމަށް ތިބާގެ ޕާސްވަރޑް ޖައްސަވާ

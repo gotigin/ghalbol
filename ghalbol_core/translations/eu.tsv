@@ -194,6 +194,7 @@ notify_voice_message	Ahots-mezua
 notify_file	Fitxategia
 notify_open_app	Ireki GhalBol
 notify_incoming_call	Sarrerako deia
+notify_missed_call	Galdutako deia
 notify_calling	{name} deitzen ari da
 notify_calling_tap_desktop	{name} deitzen ari da — sakatu GhalBol-en erantzuteko
 notify_unlock_to_receive	Idatzi pasahitza mezuak jasotzeko

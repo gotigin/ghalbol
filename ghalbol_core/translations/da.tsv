@@ -194,6 +194,7 @@ notify_voice_message	Talebesked
 notify_file	Fil
 notify_open_app	Åbn GhalBol
 notify_incoming_call	Indgående opkald
+notify_missed_call	Ubesvaret opkald
 notify_calling	{name} ringer
 notify_calling_tap_desktop	{name} ringer — tryk for at besvare i GhalBol
 notify_unlock_to_receive	Indtast din adgangskode for at modtage beskeder

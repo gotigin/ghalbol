@@ -7,6 +7,8 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.Person;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -44,11 +46,14 @@ import java.util.ArrayList;
  * activity with the chats never shows there. A voice call can be answered and held without
  * unlocking. A video call asks for the phone's own unlock first, because its pictures are drawn by
  * the app. With the phone unlocked the page makes room for the app's own call screen.
+ *
+ * <p>For a call to a closed account ({@link GhalbolClosedCall}) the page has two other buttons: one
+ * opens the app, one ends the ringing.
  */
 public final class GhalbolCallActivity extends Activity {
     private static final String CHANNEL_ID = "ghalbol_calls";
-    private static final int NOTICE_ID = 71001;
-    private static final long[] VIBRATION = {0, 800, 1200};
+    static final int NOTICE_ID = 71001;
+    static final long[] VIBRATION = {0, 800, 1200};
     private static final int PERMISSION_REQUEST = 7100;
     private static final int NONE = 0;
     private static final int RINGING = 1;
@@ -190,13 +195,12 @@ public final class GhalbolCallActivity extends Activity {
     public static void postNotice(Context context, String title, String name, String[] words) {
         NotificationManager manager =
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        Intent app = new Intent(context, appActivity(context));
-        app.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         Intent page = new Intent(context, GhalbolCallActivity.class);
         page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_USER_ACTION);
         page.putExtra("title", title);
         page.putExtra("name", name);
         page.putExtra("words", words);
+        Intent answered = new Intent(page).putExtra("answer", true);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         Notification.Builder notice;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -216,10 +220,59 @@ public final class GhalbolCallActivity extends Activity {
                 .setContentText(name)
                 .setCategory(Notification.CATEGORY_CALL)
                 .setOngoing(true)
-                .setContentIntent(PendingIntent.getActivity(context, NOTICE_ID, app, flags))
+                .setContentIntent(
+                        PendingIntent.getActivity(context, NOTICE_ID, toApp(context), flags))
                 .setFullScreenIntent(
                         PendingIntent.getActivity(context, NOTICE_ID + 1, page, flags), true);
+        PendingIntent accept = PendingIntent.getActivity(context, NOTICE_ID + 2, answered, flags);
+        PendingIntent decline =
+                PendingIntent.getBroadcast(
+                        context, NOTICE_ID, new Intent(context, Declined.class), flags);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // The look of a phone call, above all other notices, with the system's own buttons.
+            Person caller = new Person.Builder().setName(name).setImportant(true).build();
+            notice.setContentText(title)
+                    .setStyle(
+                            Notification.CallStyle.forIncomingCall(caller, decline, accept)
+                                    .setIsVideo("1".equals(words[7])));
+        } else {
+            notice.addAction(new Notification.Action.Builder(null, words[1], decline).build())
+                    .addAction(new Notification.Action.Builder(null, words[0], accept).build());
+        }
         manager.notify(NOTICE_ID, notice.build());
+    }
+
+    /** "Decline" on the notice. */
+    public static final class Declined extends BroadcastReceiver {
+        @Override
+        public void onReceive(final Context context, Intent intent) {
+            stopRinging();
+            final PendingResult result = goAsync();
+            inBackground(
+                    new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                hangUp();
+                            } catch (UnsatisfiedLinkError e) {
+                                // Android has ended the app since, and the call with it.
+                                ((NotificationManager)
+                                                context.getSystemService(NOTIFICATION_SERVICE))
+                                        .cancel(NOTICE_ID);
+                            } finally {
+                                result.finish();
+                            }
+                        }
+                    });
+        }
+    }
+
+    static Intent toApp(Context context) {
+        return new Intent(context, appActivity(context))
+                .addFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK
+                                | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                                | Intent.FLAG_ACTIVITY_CLEAR_TOP);
     }
 
     private static Class<?> appActivity(Context context) {
@@ -407,6 +460,9 @@ public final class GhalbolCallActivity extends Activity {
     private boolean mMuted;
     private boolean mSpeakerOn;
     private boolean mAnswering;
+    /** The account is closed: nothing is known of the call but that there is one. */
+    private boolean mClosed;
+
     private long mConnectedAt;
 
     private final Runnable mLook =
@@ -461,13 +517,22 @@ public final class GhalbolCallActivity extends Activity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        accept();
+                        if (mClosed) {
+                            unlockThenOpenApp();
+                        } else {
+                            accept();
+                        }
                     }
                 });
         mDecline.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
+                        if (mClosed) {
+                            GhalbolClosedCall.seen(GhalbolCallActivity.this);
+                            finishAndRemoveTask();
+                            return;
+                        }
                         stopRinging();
                         inBackground(
                                 new Runnable() {
@@ -521,6 +586,17 @@ public final class GhalbolCallActivity extends Activity {
                     }
                 });
         read(getIntent());
+        // Made anew by Android, the page has answered already.
+        if (state == null) {
+            answerIfAsked(getIntent());
+        }
+    }
+
+    /** "Accept" on the notice. */
+    private void answerIfAsked(Intent intent) {
+        if (!isFinishing() && !mClosed && intent.getBooleanExtra("answer", false)) {
+            accept();
+        }
     }
 
     /** Another call while this page is still up. */
@@ -529,11 +605,17 @@ public final class GhalbolCallActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         read(intent);
+        answerIfAsked(intent);
     }
 
     /** {@code words}: accept, decline, end, mute, unmute, speaker, speaker off, "1" for video, not heard. */
     private void read(Intent intent) {
         String[] words = intent.getStringArrayExtra("words");
+        String[] closed = intent.getStringArrayExtra("closed");
+        mClosed = closed != null;
+        if (mClosed) {
+            words = new String[] {closed[0], closed[1], "", "", "", "", "", "", ""};
+        }
         if (words == null || words.length < 9) {
             finishAndRemoveTask();
             return;
@@ -563,6 +645,14 @@ public final class GhalbolCallActivity extends Activity {
 
     /** Follow the call: it may be answered, ended or missed without this page. */
     private void look() {
+        if (mClosed) {
+            if (GhalbolClosedCall.left(this) <= 0) {
+                finishAndRemoveTask();
+            } else {
+                MAIN.postDelayed(mLook, 500);
+            }
+            return;
+        }
         int state;
         try {
             state = callState();
@@ -630,6 +720,35 @@ public final class GhalbolCallActivity extends Activity {
                 });
     }
 
+    /** The person types the password there, and then the call arrives. */
+    private void unlockThenOpenApp() {
+        GhalbolClosedCall.seen(this);
+        MAIN.removeCallbacks(mLook);
+        if (!locked()) {
+            openApp();
+            return;
+        }
+        ((KeyguardManager) getSystemService(KEYGUARD_SERVICE))
+                .requestDismissKeyguard(
+                        this,
+                        new KeyguardManager.KeyguardDismissCallback() {
+                            @Override
+                            public void onDismissSucceeded() {
+                                openApp();
+                            }
+
+                            @Override
+                            public void onDismissCancelled() {
+                                finishAndRemoveTask();
+                            }
+
+                            @Override
+                            public void onDismissError() {
+                                openApp();
+                            }
+                        });
+    }
+
     private boolean video() {
         return "1".equals(mWords[7]);
     }
@@ -691,6 +810,11 @@ public final class GhalbolCallActivity extends Activity {
     @Override
     public boolean onKeyDown(int code, KeyEvent event) {
         boolean volume = code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_UP;
+        if (volume && mClosed) {
+            GhalbolClosedCall.seen(this);
+            finishAndRemoveTask();
+            return true;
+        }
         if (volume && sRinging) {
             silence();
             return true;

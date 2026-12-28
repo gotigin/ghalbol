@@ -194,6 +194,7 @@ notify_voice_message	Glasovno sporočilo
 notify_file	Datoteka
 notify_open_app	Odpri GhalBol
 notify_incoming_call	Dohodni klic
+notify_missed_call	Zgrešen klic
 notify_calling	{name} vas kliče
 notify_calling_tap_desktop	{name} vas kliče — tapnite za odgovor v aplikaciji GhalBol
 notify_unlock_to_receive	Vnesite geslo za prejemanje sporočil

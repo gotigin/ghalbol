@@ -194,6 +194,7 @@ notify_voice_message	Ձայնային հաղորդագրություն
 notify_file	Ֆայլ
 notify_open_app	Բացել GhalBol-ը
 notify_incoming_call	Մուտքային զանգ
+notify_missed_call	Բաց թողնված զանգ
 notify_calling	{name}-ը զանգում է
 notify_calling_tap_desktop	{name}-ը զանգում է — հպեք՝ GhalBol-ում պատասխանելու համար
 notify_unlock_to_receive	Մուտքագրեք գաղտնաբառը՝ հաղորդագրություններ ստանալու համար

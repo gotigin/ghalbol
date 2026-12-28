@@ -180,6 +180,7 @@ notify_voice_message	वॉइस संदेश
 notify_file	फाइल
 notify_open_app	GhalBol खोलऽ
 notify_incoming_call	आवइत कॉल
+notify_missed_call	छूटल कॉल
 notify_calling	{name} कॉल कर रहलन हे
 notify_calling_tap_desktop	{name} कॉल कर रहलन हे — GhalBol में उठावे ला दबावऽ
 notify_unlock_to_receive	संदेश पावे ला अपन पासवर्ड लिखऽ

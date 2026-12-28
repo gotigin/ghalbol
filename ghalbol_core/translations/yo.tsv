@@ -194,6 +194,7 @@ notify_voice_message	Àtẹ̀jíṣẹ́ ohùn
 notify_file	Fáìlì
 notify_open_app	Ṣí GhalBol
 notify_incoming_call	Ìpè tó ń wọlé
+notify_missed_call	Ìpè tí ó fò
 notify_calling	{name} ń pè ọ́
 notify_calling_tap_desktop	{name} ń pè ọ́ — tẹ̀ láti dáhùn nínú GhalBol
 notify_unlock_to_receive	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti gba àtẹ̀jíṣẹ́

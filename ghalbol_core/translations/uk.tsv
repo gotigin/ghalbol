@@ -180,6 +180,7 @@ notify_voice_message	Голосове повідомлення
 notify_file	Файл
 notify_open_app	Відкрити GhalBol
 notify_incoming_call	Вхідний дзвінок
+notify_missed_call	Пропущений дзвінок
 notify_calling	{name} телефонує
 notify_calling_tap_desktop	{name} телефонує — натисніть, щоб відповісти в GhalBol
 notify_unlock_to_receive	Введіть пароль, щоб отримувати повідомлення

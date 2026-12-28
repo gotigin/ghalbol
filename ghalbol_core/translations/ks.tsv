@@ -180,6 +180,7 @@ notify_voice_message	وائس پیغام
 notify_file	فائل
 notify_open_app	GhalBol کھولِو
 notify_incoming_call	اِنکمنگ کال
+notify_missed_call	مِس گٔمٕژ کال
 notify_calling	{name} چھُ کال کران
 notify_calling_tap_desktop	{name} چھُ کال کران — GhalBol منٛز جواب دِنہٕ خٲطرٕ دبٲوِو
 notify_unlock_to_receive	پیغام حٲصِل کرنہٕ خٲطرٕ لیٚکھِو پنُن پاس ورڈ

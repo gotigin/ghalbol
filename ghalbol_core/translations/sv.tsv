@@ -194,6 +194,7 @@ notify_voice_message	Röstmeddelande
 notify_file	Fil
 notify_open_app	Öppna GhalBol
 notify_incoming_call	Inkommande samtal
+notify_missed_call	Missat samtal
 notify_calling	{name} ringer
 notify_calling_tap_desktop	{name} ringer — tryck för att svara i GhalBol
 notify_unlock_to_receive	Ange ditt lösenord för att ta emot meddelanden

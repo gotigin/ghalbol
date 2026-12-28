@@ -194,6 +194,7 @@ notify_voice_message	Ovozli xabar
 notify_file	Fayl
 notify_open_app	GhalBol’ni ochish
 notify_incoming_call	Kiruvchi qoʻngʻiroq
+notify_missed_call	Javobsiz qoʻngʻiroq
 notify_calling	{name} qoʻngʻiroq qilmoqda
 notify_calling_tap_desktop	{name} qoʻngʻiroq qilmoqda — GhalBol’da javob berish uchun bosing
 notify_unlock_to_receive	Xabarlarni olish uchun parolingizni kiriting
