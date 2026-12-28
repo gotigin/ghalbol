@@ -423,13 +423,15 @@ copy_delete_waits	Síminn eyðir gamla afritinu hjá Google við næstu öryggis
 copy_delete_done	Gamla afritinu hjá Google hefur verið eytt.
 contacts_export	Flytja út tengiliði
 contacts_import	Flytja inn tengiliði
-contacts_export_body	Taktu tengiliðina þína með á nýjan reikning. Skráin geymir nöfn þeirra, hvernig á að ná í þá og hverja þú hefur lokað á. Hún geymir engin skilaboð og ekkert sem opnar reikninginn þinn.\n\nVeldu lykilorð fyrir skrána. Endurheimtarkóði þessa reiknings opnar hana líka.
+contacts_export_body	Taktu tengiliðina þína með á nýjan reikning. Skráin geymir nöfn þeirra, hvernig á að ná í þá og hverja þú hefur lokað á. Hún geymir engin skilaboð og ekkert sem opnar reikninginn þinn.
+contacts_plain_body	Hver sem hefur þessa skrá getur séð tengiliðina þína.
+contacts_locked_body	Veldu lykilorð fyrir skrána. Einkalykill þessa reiknings opnar hana líka.
 contacts_saved	Tengiliðir í skránni: {n}. Opnaðu Stillingar á nýja reikningnum og veldu „{import}“.
 contacts_import_body	Veldu skrá sem var gerð með „{export}“. Nöfn sem þú ert þegar með hér haldast eins og þau eru.
-contacts_open_body	Sláðu inn lykilorð þessarar skráar eða endurheimtarkóða reikningsins sem hún kemur frá.
+contacts_open_body	Sláðu inn lykilorð þessarar skráar eða einkalykil reikningsins sem hún kemur frá.
 contacts_done	Tengiliðum bætt við: {n}. Þegar hér: {m}.
 contacts_new_person	Tengiliðirnir þínir þekkja aðeins gamla reikninginn þinn. Skrifaðu þeim og segðu hver þú ert: þeir sjá nýja manneskju sem þeir geta bætt við.
-contacts_first	Til að taka tengiliðina með skaltu fyrst fara til baka, opna gamla reikninginn og velja „{export}“ í Stillingum. Til þess þarf lykilorð hans eða endurheimtarkóða.
+contacts_first	Til að taka tengiliðina með skaltu fyrst fara til baka, opna gamla reikninginn og velja „{export}“ í Stillingum. Til þess þarf lykilorð hans eða einkalykil.
 msg_not_contacts_file	Þessi skrá geymir enga GhalBol-tengiliði.
 msg_code_wrong	Kóðinn er ekki réttur ennþá. Berðu línu {line} saman við það sem þú skrifaðir niður.
 msg_code_other	Þessi kóði tilheyrir öðrum reikningi.

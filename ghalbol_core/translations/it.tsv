@@ -423,13 +423,15 @@ copy_delete_waits	Il tuo telefono elimina la vecchia copia su Google con il pros
 copy_delete_done	La vecchia copia su Google è stata eliminata.
 contacts_export	Esporta contatti
 contacts_import	Importa contatti
-contacts_export_body	Porta i tuoi contatti in un nuovo account. Il file contiene i loro nomi, come raggiungerli e chi hai bloccato. Non contiene messaggi né nulla che apra il tuo account.\n\nScegli una password per il file. Lo apre anche il codice di recupero di questo account.
+contacts_export_body	Porta i tuoi contatti in un nuovo account. Il file contiene i loro nomi, come raggiungerli e chi hai bloccato. Non contiene messaggi né nulla che apra il tuo account.
+contacts_plain_body	Chiunque abbia questo file può vedere i tuoi contatti.
+contacts_locked_body	Scegli una password per il file. Lo apre anche la chiave privata di questo account.
 contacts_saved	Contatti nel file: {n}. Nel nuovo account apri le Impostazioni e scegli “{import}”.
 contacts_import_body	Scegli un file creato con “{export}”. I nomi che hai già qui restano come sono.
-contacts_open_body	Inserisci la password di questo file, o il codice di recupero dell'account da cui proviene.
+contacts_open_body	Inserisci la password di questo file, o la chiave privata dell'account da cui proviene.
 contacts_done	Contatti aggiunti: {n}. Già qui: {m}.
 contacts_new_person	I tuoi contatti conoscono solo il tuo vecchio account. Scrivi loro e di' chi sei: vedono una persona nuova, che possono aggiungere.
-contacts_first	Per portare con te i contatti, prima torna indietro, apri il vecchio account e scegli “{export}” nelle Impostazioni. Serve la sua password o il suo codice di recupero.
+contacts_first	Per portare con te i contatti, prima torna indietro, apri il vecchio account e scegli “{export}” nelle Impostazioni. Serve la sua password o la sua chiave privata.
 msg_not_contacts_file	Quel file non contiene contatti GhalBol.
 msg_code_wrong	Il codice non è ancora giusto. Confronta la riga {line} con quello che hai scritto.
 msg_code_other	Questo codice appartiene a un altro account.

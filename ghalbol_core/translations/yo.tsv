@@ -445,13 +445,15 @@ copy_delete_waits	Fóònù rẹ máa ń pa ẹ̀dà àtijọ́ tó wà ní Googl
 copy_delete_done	A ti pa ẹ̀dà àtijọ́ tó wà ní Google rẹ́.
 contacts_export	Kó àwọn olùbásọ̀rọ̀ sínú fáìlì
 contacts_import	Kó àwọn olùbásọ̀rọ̀ wọlé láti fáìlì
-contacts_export_body	Mú àwọn olùbásọ̀rọ̀ rẹ lọ sí àkáǹtì tuntun. Fáìlì náà ní orúkọ wọn, bí o ṣe lè kàn sí wọn àti ẹni tí o dínà. Kò ní ìfiránṣẹ́, kò sì ní ohunkóhun tó ń ṣí àkáǹtì rẹ.\n\nYan ọ̀rọ̀ ìgbaniwọlé fún fáìlì náà. Kóòdù ìmúpadàbọ̀ àkáǹtì yìí náà ń ṣí i.
+contacts_export_body	Mú àwọn olùbásọ̀rọ̀ rẹ lọ sí àkáǹtì tuntun. Fáìlì náà ní orúkọ wọn, bí o ṣe lè kàn sí wọn àti ẹni tí o dínà. Kò ní ìfiránṣẹ́, kò sì ní ohunkóhun tó ń ṣí àkáǹtì rẹ.
+contacts_plain_body	Ẹnikẹ́ni tí ó ní fáìlì yìí lè rí àwọn olùbásọ̀rọ̀ rẹ.
+contacts_locked_body	Yan ọ̀rọ̀ ìgbaniwọlé fún fáìlì náà. Kọ́kọ́rọ́ àdáni àkáǹtì yìí náà ń ṣí i.
 contacts_saved	Olùbásọ̀rọ̀ inú fáìlì: {n}. Nínú àkáǹtì tuntun rẹ, ṣí Ètò kí o sì yan “{import}”.
 contacts_import_body	Yan fáìlì tí a fi “{export}” ṣe. Àwọn orúkọ tí o ti ní níbí yóò wà bí wọ́n ṣe wà.
-contacts_open_body	Tẹ ọ̀rọ̀ ìgbaniwọlé fáìlì yìí, tàbí kóòdù ìmúpadàbọ̀ àkáǹtì tí ó ti wá.
+contacts_open_body	Tẹ ọ̀rọ̀ ìgbaniwọlé fáìlì yìí, tàbí kọ́kọ́rọ́ àdáni àkáǹtì tí ó ti wá.
 contacts_done	Olùbásọ̀rọ̀ tí a fi kún un: {n}. Tó ti wà níbí tẹ́lẹ̀: {m}.
 contacts_new_person	Àkáǹtì àtijọ́ rẹ nìkan ni àwọn olùbásọ̀rọ̀ rẹ mọ̀. Kọ̀wé sí wọn kí o sì sọ ẹni tí o jẹ́: wọ́n á rí ẹni tuntun, tí wọ́n lè fi kún un.
-contacts_first	Láti mú àwọn olùbásọ̀rọ̀ rẹ lọ, kọ́kọ́ padà sẹ́yìn, ṣí àkáǹtì àtijọ́ rẹ kí o sì yan “{export}” nínú Ètò. Èyí nílò ọ̀rọ̀ ìgbaniwọlé rẹ̀ tàbí kóòdù ìmúpadàbọ̀ rẹ̀.
+contacts_first	Láti mú àwọn olùbásọ̀rọ̀ rẹ lọ, kọ́kọ́ padà sẹ́yìn, ṣí àkáǹtì àtijọ́ rẹ kí o sì yan “{export}” nínú Ètò. Èyí nílò ọ̀rọ̀ ìgbaniwọlé rẹ̀ tàbí kọ́kọ́rọ́ àdáni rẹ̀.
 msg_not_contacts_file	Fáìlì yẹn kò ní olùbásọ̀rọ̀ GhalBol.
 msg_code_wrong	Kóòdù náà kò tíì tọ̀nà. Fi ìlà {line} wé ohun tí o kọ sílẹ̀.
 msg_code_other	Kóòdù yìí jẹ́ ti àkáǹtì mìíràn.

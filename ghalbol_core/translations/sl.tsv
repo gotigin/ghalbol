@@ -445,13 +445,15 @@ copy_delete_waits	Telefon izbriše staro kopijo pri Googlu z naslednjim varnostn
 copy_delete_done	Stara kopija pri Googlu je izbrisana.
 contacts_export	Izvozi stike
 contacts_import	Uvozi stike
-contacts_export_body	Vzemite stike s seboj v nov račun. Datoteka vsebuje njihova imena, kako jih doseči in koga ste blokirali. Ne vsebuje sporočil in ničesar, kar odpre vaš račun.\n\nIzberite geslo za datoteko. Odpre jo tudi obnovitvena koda tega računa.
+contacts_export_body	Vzemite stike s seboj v nov račun. Datoteka vsebuje njihova imena, kako jih doseči in koga ste blokirali. Ne vsebuje sporočil in ničesar, kar odpre vaš račun.
+contacts_plain_body	Kdor ima to datoteko, lahko vidi vaše stike.
+contacts_locked_body	Izberite geslo za datoteko. Odpre jo tudi zasebni ključ tega računa.
 contacts_saved	Stiki v datoteki: {n}. V novem računu odprite nastavitve in izberite »{import}«.
 contacts_import_body	Izberite datoteko, narejeno z »{export}«. Imena, ki jih tu že imate, ostanejo, kakršna so.
-contacts_open_body	Vnesite geslo te datoteke ali obnovitveno kodo računa, iz katerega izvira.
+contacts_open_body	Vnesite geslo te datoteke ali zasebni ključ računa, iz katerega izvira.
 contacts_done	Dodani stiki: {n}. Že tukaj: {m}.
 contacts_new_person	Vaši stiki poznajo samo vaš stari račun. Pišite jim in povejte, kdo ste: vidijo novo osebo, ki jo lahko dodajo.
-contacts_first	Če želite stike vzeti s seboj, se najprej vrnite, odprite stari račun in v nastavitvah izberite »{export}«. Za to potrebujete njegovo geslo ali obnovitveno kodo.
+contacts_first	Če želite stike vzeti s seboj, se najprej vrnite, odprite stari račun in v nastavitvah izberite »{export}«. Za to potrebujete njegovo geslo ali zasebni ključ.
 msg_not_contacts_file	Ta datoteka ne vsebuje stikov GhalBol.
 msg_code_wrong	Koda še ni pravilna. Primerjajte vrstico {line} s tem, kar ste zapisali.
 msg_code_other	Ta koda pripada drugemu računu.

@@ -423,13 +423,15 @@ copy_delete_waits	Puhelimesi poistaa vanhan kopion Googlesta seuraavan varmuusko
 copy_delete_done	Vanha kopio Googlessa on poistettu.
 contacts_export	Vie yhteystiedot
 contacts_import	Tuo yhteystiedot
-contacts_export_body	Ota yhteystietosi mukaan uuteen tiliin. Tiedostossa ovat heidän nimensä, miten heidät tavoittaa ja kenet olet estänyt. Siinä ei ole viestejä eikä mitään, mikä avaa tilisi.\n\nValitse tiedostolle salasana. Myös tämän tilin palautuskoodi avaa sen.
+contacts_export_body	Ota yhteystietosi mukaan uuteen tiliin. Tiedostossa ovat heidän nimensä, miten heidät tavoittaa ja kenet olet estänyt. Siinä ei ole viestejä eikä mitään, mikä avaa tilisi.
+contacts_plain_body	Kuka tahansa, jolla on tämä tiedosto, näkee yhteystietosi.
+contacts_locked_body	Valitse tiedostolle salasana. Myös tämän tilin yksityinen avain avaa sen.
 contacts_saved	Yhteystietoja tiedostossa: {n}. Avaa uudessa tilissäsi asetukset ja valitse ”{import}”.
 contacts_import_body	Valitse tiedosto, joka on tehty valinnalla ”{export}”. Nimet, jotka sinulla on jo täällä, pysyvät ennallaan.
-contacts_open_body	Anna tämän tiedoston salasana tai sen tilin palautuskoodi, josta tiedosto on peräisin.
+contacts_open_body	Anna tämän tiedoston salasana tai sen tilin yksityinen avain, josta tiedosto on peräisin.
 contacts_done	Lisättyjä yhteystietoja: {n}. Jo täällä: {m}.
 contacts_new_person	Yhteyshenkilösi tuntevat vain vanhan tilisi. Kirjoita heille ja kerro, kuka olet: he näkevät uuden henkilön, jonka he voivat lisätä.
-contacts_first	Jos haluat yhteystietosi mukaan, palaa ensin takaisin, avaa vanha tilisi ja valitse asetuksista ”{export}”. Siihen tarvitaan sen salasana tai palautuskoodi.
+contacts_first	Jos haluat yhteystietosi mukaan, palaa ensin takaisin, avaa vanha tilisi ja valitse asetuksista ”{export}”. Siihen tarvitaan sen salasana tai yksityinen avain.
 msg_not_contacts_file	Siinä tiedostossa ei ole GhalBol-yhteystietoja.
 msg_code_wrong	Koodi ei ole vielä oikein. Vertaa riviä {line} siihen, mitä kirjoitit muistiin.
 msg_code_other	Tämä koodi kuuluu toiseen tiliin.

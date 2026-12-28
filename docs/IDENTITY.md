@@ -185,7 +185,7 @@ Nothing leaves the device unless the person chose it, and we never receive it.
 | Export type | Password to view/use | Contents |
 |-------------|----------------------|----------|
 | **Copy of the account** (Google backup or file) | The app password it was made with, or the private key and its algorithm | Identity, contacts, settings, and messages if included |
-| **Contacts** (file) | A password chosen for the file, or the recovery code of the account that made it | Names, public keys, blocked people; no key of the account |
+| **Contacts** (file) | Nothing, or a password chosen for the file (the private key of the account that made it opens that one too) | Names, public keys, blocked people; no key of the account |
 | **Private key (hex)** | Required to reveal | 64-hex secret via **Show private key** |
 
 **Warning (show in UI and docs):**

@@ -445,13 +445,15 @@ copy_delete_waits	Ka phone jong phi ka pyndam ia ka copy barim ha Google bad ka 
 copy_delete_done	La pyndam ia ka copy barim ha Google.
 contacts_export	Buh ia ki kontak ha ka file
 contacts_import	Wanrah ki kontak na ka file
-contacts_export_body	Shim lem ia ki kontak jong phi sha ka account thymmai. Ka file ka don ki kyrteng jong ki, kumno ban ïakren bad ki bad uei ba phi la block. Kam don khubor bad kam don ei ei kaba plie ia ka account jong phi.\n\nJied ka ktien rieh na ka bynta ka file. Ka code ban ioh pat jong kane ka account ka plie ruh ia ka.
+contacts_export_body	Shim lem ia ki kontak jong phi sha ka account thymmai. Ka file ka don ki kyrteng jong ki, kumno ban ïakren bad ki bad uei ba phi la block. Kam don khubor bad kam don ei ei kaba plie ia ka account jong phi.
+contacts_plain_body	Uno-uno uba don ia kane ka file u lah ban iohi ia ki kontak jong phi.
+contacts_locked_body	Jied ka ktien rieh na ka bynta ka file. Ka kunji shimet jong kane ka account ka plie ruh ia ka.
 contacts_saved	Ki kontak ha ka file: {n}. Ha ka account thymmai jong phi, plie ia Ki jingpynbeit bad jied “{import}”.
 contacts_import_body	Jied ka file ba la shna da “{export}”. Ki kyrteng ba phi la don hangne kin sah kumjuh.
-contacts_open_body	Thep ia ka ktien rieh jong kane ka file, lane ka code ban ioh pat jong ka account na kaba ka wan.
+contacts_open_body	Thep ia ka ktien rieh jong kane ka file, lane ka kunji shimet jong ka account na kaba ka wan.
 contacts_done	Ki kontak ba la bsut: {n}. La don hangne: {m}.
 contacts_new_person	Ki kontak jong phi ki tip tang ia ka account barim jong phi. Thoh sha ki bad ong uei phi long: ki iohi ia u briew thymmai, uba ki lah ban bsut.
-contacts_first	Ban shim lem ia ki kontak, nyngkong leit pat shadien, plie ia ka account barim bad jied “{export}” ha Ki jingpynbeit. Ka donkam ka ktien rieh lane ka code ban ioh pat jong ka.
+contacts_first	Ban shim lem ia ki kontak, nyngkong leit pat shadien, plie ia ka account barim bad jied “{export}” ha Ki jingpynbeit. Ka donkam ka ktien rieh lane ka kunji shimet jong ka.
 msg_not_contacts_file	Kata ka file kam don kontak GhalBol.
 msg_code_wrong	Ka code kam pat dei. Ianujor ia ka lain {line} bad kaei kaba phi la thoh.
 msg_code_other	Kane ka code ka dei jong kawei pat ka account.

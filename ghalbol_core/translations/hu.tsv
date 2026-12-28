@@ -445,13 +445,15 @@ copy_delete_waits	A telefonod a következő biztonsági mentéskor törli a rég
 copy_delete_done	A régi másolat a Google-nál törölve.
 contacts_export	Névjegyek exportálása
 contacts_import	Névjegyek importálása
-contacts_export_body	Vidd magaddal a névjegyeidet egy új fiókba. A fájl a nevüket, az elérésüket és azt tartalmazza, hogy kit tiltottál le. Nincsenek benne üzenetek, sem semmi, ami megnyitja a fiókodat.\n\nVálassz jelszót a fájlhoz. Ennek a fióknak a helyreállítási kódja is megnyitja.
+contacts_export_body	Vidd magaddal a névjegyeidet egy új fiókba. A fájl a nevüket, az elérésüket és azt tartalmazza, hogy kit tiltottál le. Nincsenek benne üzenetek, sem semmi, ami megnyitja a fiókodat.
+contacts_plain_body	Bárki, akinél ez a fájl megvan, láthatja a névjegyeidet.
+contacts_locked_body	Válassz jelszót a fájlhoz. Ennek a fióknak a privát kulcsa is megnyitja.
 contacts_saved	Névjegyek a fájlban: {n}. Az új fiókodban nyisd meg a Beállításokat, és válaszd ezt: „{import}”.
 contacts_import_body	Válassz egy fájlt, amely ezzel készült: „{export}”. A nevek, amelyek már itt vannak, változatlanok maradnak.
-contacts_open_body	Írd be ennek a fájlnak a jelszavát, vagy annak a fióknak a helyreállítási kódját, amelyből származik.
+contacts_open_body	Írd be ennek a fájlnak a jelszavát, vagy annak a fióknak a privát kulcsát, amelyből származik.
 contacts_done	Hozzáadott névjegyek: {n}. Már itt voltak: {m}.
 contacts_new_person	Az ismerőseid csak a régi fiókodat ismerik. Írj nekik, és mondd meg, ki vagy: egy új embert látnak, akit hozzáadhatnak.
-contacts_first	Ha magaddal akarod vinni a névjegyeidet, először menj vissza, nyisd meg a régi fiókodat, és válaszd a Beállításokban ezt: „{export}”. Ehhez a jelszava vagy a helyreállítási kódja kell.
+contacts_first	Ha magaddal akarod vinni a névjegyeidet, először menj vissza, nyisd meg a régi fiókodat, és válaszd a Beállításokban ezt: „{export}”. Ehhez a jelszava vagy a privát kulcsa kell.
 msg_not_contacts_file	Abban a fájlban nincsenek GhalBol-névjegyek.
 msg_code_wrong	A kód még nem jó. Hasonlítsa össze a(z) {line}. sort azzal, amit leírt.
 msg_code_other	Ez a kód egy másik fiókhoz tartozik.

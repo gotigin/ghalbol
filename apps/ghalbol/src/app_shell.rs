@@ -103,9 +103,8 @@ impl App {
         let exists = self.account_here();
         // The private key opens the identity on this device when the password is forgotten.
         let copy = !exists && self.has_copy_to_open();
-        // So does the recovery code, on any device: it is the same key in another form.
-        let by_code = self.by_code;
-        let by_key = by_code || ((exists || copy) && self.use_key);
+        let key_file = self.key_file.is_some();
+        let by_key = key_file || ((exists || copy) && self.use_key);
         // "Forgot password?" first says what is possible.
         let forgot = (exists || copy) && self.forgot && !by_key;
         // Deleting asks first: the private key must be saved, or nothing opens again.
@@ -114,8 +113,8 @@ impl App {
         let from_google = matches!(self.copy_to_open(), Some(host::CopySource::Google));
         let deleting_copy = from_google && self.confirm_delete;
         let setup = !exists && !copy && !self.ui_locked;
-        self.asks_new_password = setup && !by_code;
-        let creating = setup && self.create_new && !by_code;
+        self.asks_new_password = setup && !key_file;
+        let creating = setup && self.create_new && !key_file;
         let primary = i18n::tr(if deleting {
             "nav_show_key"
         } else if exists {
@@ -132,17 +131,17 @@ impl App {
         } else if deleting_copy {
             format!("{}\n\n{}", i18n::tr("old_delete_body"), crate::app_contacts_file::take_contacts_along())
         } else if forgot {
-            let lines = [i18n::tr("no_reset"), i18n::tr("copy_settings_note"), i18n::tr("code_opens")];
+            let lines = [i18n::tr("no_reset"), i18n::tr("copy_settings_note"), i18n::tr("key_opens")];
             lines.join("\n\n")
         } else if creating {
             let new = format!("{} {}", i18n::tr("hint_create"), i18n::tr("no_reset"));
             let deletion = host::google_deletion(&self.namespace);
             let old = if self.left_an_old_one() { Some(format!("{}\n\n{}", i18n::tr("fresh_body"), crate::app_contacts_file::take_contacts_along())) } else { deletion.map(crate::app_copies::deletion_line) };
             old.map_or(new.clone(), |old| format!("{old}\n\n{new}"))
-        } else if by_code {
-            let mut lines = vec![i18n::tr("code_enter")];
+        } else if key_file {
+            let mut lines = vec![i18n::tr("key_file_found")];
             if setup {
-                lines.push(i18n::tr("code_no_copy"));
+                lines.push(i18n::tr("key_no_copy"));
             }
             lines.join("\n\n")
         } else if chosen {
@@ -177,8 +176,8 @@ impl App {
         // Most people never need to know that there is a key, or an algorithm.
         let show_advanced = creating && !self.choose_algorithm;
         let show_mode = (setup && !show_advanced) || exists || copy || undo;
-        let show_algo = ((setup && !show_advanced) || by_key) && !by_code;
-        let show_secret = (by_key || (setup && !self.create_new)) && !by_code;
+        let show_algo = ((setup && !show_advanced) || by_key) && !key_file;
+        let show_secret = (by_key || (setup && !self.create_new)) && !key_file;
         let password_hint = i18n::tr(if chosen { "new_password" } else { "password_hint" });
         let show_biometric = self.fingerprint_opens();
         let algo_line = if show_algo {
@@ -211,13 +210,8 @@ impl App {
             (ids!(unlock_button), !forgot && !deleting_copy),
             (ids!(own_key_button), forgot),
             (ids!(delete_export_button), deleting && !self.only_chat),
-            (ids!(code_button), (forgot || setup) && !by_code),
-            (ids!(code_row), by_code),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);
-        }
-        if by_code {
-            self.guard_code_field(cx);
         }
         self.ui.button(cx, ids!(own_key_button)).set_text(cx, &i18n::tr("import_existing_key"));
         // A read-only Selectable bound to state can skip relayout; push the words.
@@ -300,9 +294,6 @@ impl App {
         let screen = screen_allowed(self.ui_locked, self.only_chat, screen);
         self.hide_shown_key(cx);
         self.forget_typed_passwords(cx);
-        if !self.page.starts_with("code_") {
-            self.forget_code(cx);
-        }
         self.close_photo(cx);
         self.close_camera_page(cx);
         self.close_message_menu(cx);
@@ -512,7 +503,7 @@ impl App {
             self.skip_offer(cx);
             return true;
         }
-        if self.use_key || self.by_code || self.confirm_delete || self.forgot {
+        if self.use_key || self.key_file.is_some() || self.confirm_delete || self.forgot {
             clear_exit_back_arm();
             self.close_unlock_question(cx);
             return true;
@@ -794,7 +785,7 @@ impl App {
     /// Leave "Forgot password?" or the delete question for the plain password screen.
     pub(crate) fn close_unlock_question(&mut self, cx: &mut Cx) {
         self.use_key = false;
-        self.by_code = false;
+        self.key_file = None;
         self.forgot = false;
         self.confirm_delete = false;
         self.reset_unlock_screen(cx);
@@ -1046,7 +1037,6 @@ impl App {
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
         self.ui.text_input(cx, ids!(again_input)).set_text(cx, "");
         self.ui.text_input(cx, ids!(secret_input)).set_text(cx, "");
-        self.ui.text_input(cx, ids!(code_input)).set_text(cx, "");
     }
 
     pub(crate) fn sync_algorithm(&mut self, cx: &mut Cx) {
@@ -1089,20 +1079,13 @@ impl App {
             return;
         }
         let relock_only = self.ui_locked && self.session.is_some();
-        let code_field = self.ui.text_input(cx, ids!(code_input));
-        let code = self.by_code.then(|| host::read_recovery_code(&code_field.text()));
-        let key = match code {
-            Some(Ok((secret, algorithm))) => Some((secret.to_string(), algorithm.wire_id().to_string())),
-            Some(Err(e)) => {
-                // The error names lines, so the field gets the lines of the paper.
-                code_field.set_text(cx, &host::code_as_on_paper(&code_field.text()));
-                self.show_identity_error(cx, &i18n::shown_error(&e));
-                return;
-            }
-            None => self.use_key.then(|| (self.secret.clone(), self.algorithm.clone())),
-        };
+        // What the app copies names the algorithm too, whatever is chosen here.
+        if let Some((secret, algorithm)) = host::read_key_text(&self.secret) {
+            (self.secret, self.algorithm) = (secret.to_string(), algorithm.wire_id().to_string());
+        }
+        let key = self.key_file.clone().or_else(|| self.use_key.then(|| (self.secret.clone(), self.algorithm.clone())));
         self.show_identity_status(cx, &i18n::tr("unlocking"));
-        // From a file, a code or a key: nothing on this device keeps a copy of it yet.
+        // From a file or a key: nothing on this device keeps a copy of it yet.
         self.arrives = !self.account_here() && !matches!(self.copy_to_open(), Some(host::CopySource::Google));
         if !relock_only && let Some(copy) = self.copy_to_open() {
             crate::bg_jobs::start_open_copy(self.namespace.clone(), copy, password, key, self.left_account);
@@ -1113,7 +1096,7 @@ impl App {
         if !crate::bg_jobs::start_unlock(
             self.namespace.clone(),
             password,
-            self.create_new && !self.by_code,
+            self.create_new && self.key_file.is_none(),
             algorithm,
             secret,
             relock_only,
@@ -1130,6 +1113,7 @@ impl App {
         if !std::mem::take(&mut self.key_shown) {
             return;
         }
+        self.key_text.clear();
         if self.confirm_delete {
             self.reset_unlock_screen(cx);
             return;
@@ -1146,6 +1130,9 @@ impl App {
             ui.sheet_copy.render()
         });
         self.sync_sheet_body_text(cx, &body);
+        self.show_key_box(cx);
+        self.ui.widget(cx, ids!(paste_row)).set_visible(cx, self.page == "key");
+        self.show_sheet_button(cx, self.keyboard_free);
     }
 
     /// Empty the sheet fields when a page that takes passwords gives way to another one: the
@@ -1181,6 +1168,8 @@ impl App {
                 });
                 self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &text);
                 self.key_shown = true;
+                self.key_text = text;
+                self.ui.button(cx, ids!(unlock_button)).set_text(cx, &i18n::tr("key_save"));
             }
             Err(e) => {
                 let e = clamp_ui_display_line(&i18n::shown_error(&e));
@@ -1214,10 +1203,10 @@ impl App {
                 host::opened_by_person(&self.namespace);
                 self.set_only_chat(false);
                 self.use_key = false;
-                self.by_code = false;
+                self.key_file = None;
                 self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
-                if !self.offer_for_new_account(cx) {
+                if !self.offer_for_new_account(cx, true) {
                     self.show_hub(cx, &public_key_hex, "");
                     self.export_after_unlock(cx);
                 }
@@ -1228,7 +1217,7 @@ impl App {
                 net_status,
             } => {
                 self.use_key = false;
-                self.by_code = false;
+                self.key_file = None;
                 self.confirm_delete = false;
                 self.account_file = None;
                 self.start_new = false;
@@ -1244,29 +1233,17 @@ impl App {
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
-                // One offer at a time: the fingerprint now, the code the next time.
-                let arrives = std::mem::take(&mut self.arrives);
-                if creating || arrives {
+                if std::mem::take(&mut self.arrives) || creating {
                     host::copies_offer(&self.namespace, true);
                 }
-                if arrives && !creating {
-                    // From a file, a code or a key: the copies are what is missing here.
-                    host::code_offer_answered(&self.namespace);
-                }
-                if self.offer_for_new_account(cx) {
+                if self.offer_for_new_account(cx, true) {
                     self.offer_password.clear();
                     return;
                 }
-                let offer = self.offer_password.is_empty() && host::offers_due(&self.namespace).0;
                 self.show_hub(cx, &pk, &net_status);
                 self.export_after_unlock(cx);
-                // An invitation or a chat that was tapped goes first.
-                if offer && !self.only_chat && self.page.is_empty() && self.open_peer.is_empty() {
-                    self.offer_code(cx);
-                }
             }
             crate::bg_jobs::UnlockOutcome::Err(e) => {
-                let e = if self.by_code && e == host::OTHER_KEY { i18n::tr("msg_code_other") } else { e };
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
                 self.show_identity_error(cx, &e);
             }
@@ -1451,19 +1428,16 @@ impl App {
         }
     }
 
-    /// The pages after an account is made or arrives: its code, then its copies. They come again
-    /// when the app was closed on one of them.
-    fn offer_for_new_account(&mut self, cx: &mut Cx) -> bool {
-        let (code, copies) = host::offers_due(&self.namespace);
-        if copies {
+    /// The page after an account is made or arrives: how to get it back. It comes again when the app
+    /// was closed on it. `owner`: somebody has just opened the app with the password or the like.
+    fn offer_for_new_account(&mut self, cx: &mut Cx, owner: bool) -> bool {
+        let due = host::copies_offer_due(&self.namespace);
+        if due {
             self.must_choose_copies = true;
-            if code {
-                self.offer_code(cx);
-            } else {
-                self.open_page(cx, "copies");
-            }
+            self.owner_here = owner;
+            self.open_page(cx, "copies");
         }
-        copies
+        due
     }
 
     /// The first screen of a window that joined an open account.
@@ -1472,9 +1446,8 @@ impl App {
             return;
         }
         if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
-            if !self.offer_for_new_account(cx) {
+            if !self.offer_for_new_account(cx, false) {
                 self.show_hub(cx, &key, "");
-                self.offer_code_unopened(cx);
             }
         }
     }
@@ -1489,10 +1462,13 @@ impl App {
         self.offer_password.clear();
         // An offer that was open comes again after the password.
         self.must_choose_copies = false;
+        self.owner_here = false;
+        self.key_file_due = false;
+        self.file_to_save.clear();
         self.ask_fingerprint = true;
         self.forget_messages(cx);
         self.use_key = false;
-        self.by_code = false;
+        self.key_file = None;
         self.forgot = false;
         self.confirm_delete = false;
         host::remove_opened_copies();
@@ -1678,10 +1654,10 @@ impl App {
         let show_scan = page == "scan";
         let show_paste = matches!(
             page,
-            "join" | "key" | "password" | "invite" | "biometric" | "code" | crate::app_contacts_file::OPEN
+            "join" | "key" | "password" | "invite" | "biometric" | crate::app_contacts_file::OPEN
         );
-        let show_pk = matches!(page, "password" | crate::app_contacts_file::EXPORT);
-        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::EXPORT);
+        let show_pk = matches!(page, "password" | crate::app_contacts_file::LOCK);
+        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::LOCK);
         let [paste_secret, pk_secret, _] = secret_fields(page);
         let title_sync = title.clone();
         let body_sync = body.clone();
@@ -1704,7 +1680,7 @@ impl App {
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
         self.show_copies_box(cx, page);
-        self.show_code_box(cx, page);
+        self.show_key_box(cx);
         self.show_forgot_here(cx, page);
         self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
@@ -1874,7 +1850,6 @@ impl App {
             ),
             "copies" | "copies_kept" => self.open_copies_page(cx, page),
             page if page.starts_with("contacts_") => self.open_contacts_file_page(cx, page),
-            "code" | "code_new" | "code_shown" => self.open_code_page(cx, page),
             "background" => self.show_background_sheet(cx),
             "allow" => self.show_allow_sheet(cx),
             "password" => self.show_sheet(
@@ -2115,7 +2090,7 @@ impl App {
             }
             Answer::Picked(id, uri) if id == android_pick::CONTACTS_FILE => self.use_contacts_file(cx, &uri),
             Answer::SaveTo(id, uri) if id == android_pick::CONTACTS_FILE => self.write_contacts_file(cx, &uri),
-            Answer::SaveTo(id, uri) if id == android_pick::CODE_PAGE => self.save_code_page(cx, &uri),
+            Answer::SaveTo(id, uri) if id == android_pick::KEY_FILE => self.write_key_file(cx, &uri),
             Answer::SaveTo(_, uri) => {
                 let bytes = std::mem::take(&mut self.file_to_save);
                 self.write_account_file(cx, &uri, &bytes);
@@ -2123,6 +2098,7 @@ impl App {
             Answer::Picked(id, uri) if id == android_pick::QR_PICTURE => {
                 self.join_from_qr_picture(cx, &uri);
             }
+            Answer::Cancelled(id) if id == android_pick::KEY_FILE => self.file_to_save.clear(),
             Answer::Cancelled(id) if id == android_pick::ATTACHMENT => {
                 let _ = android_pick::take_attach_peer();
             }
@@ -2164,8 +2140,8 @@ fn notice_time(words: &str) -> std::time::Duration {
 /// Which fields of a page hold a password: `paste_input`, `pk_input`, `alias_input`.
 fn secret_fields(page: &str) -> [bool; 3] {
     let changes_it = page == "password";
-    let chosen = changes_it || page == crate::app_contacts_file::EXPORT;
-    [changes_it || matches!(page, "key" | "biometric" | "code" | crate::app_contacts_file::OPEN), chosen, chosen]
+    let chosen = changes_it || page == crate::app_contacts_file::LOCK;
+    [changes_it || matches!(page, "key" | "biometric" | crate::app_contacts_file::OPEN), chosen, chosen]
 }
 
 #[cfg(test)]

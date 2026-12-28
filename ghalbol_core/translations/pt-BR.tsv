@@ -445,13 +445,15 @@ copy_delete_waits	Seu celular exclui a cópia antiga no Google no próximo backu
 copy_delete_done	A cópia antiga no Google foi excluída.
 contacts_export	Exportar contatos
 contacts_import	Importar contatos
-contacts_export_body	Leve seus contatos para uma conta nova. O arquivo contém os nomes deles, como falar com eles e quem você bloqueou. Não contém mensagens nem nada que abra sua conta.\n\nEscolha uma senha para o arquivo. O código de recuperação desta conta também o abre.
+contacts_export_body	Leve seus contatos para uma conta nova. O arquivo contém os nomes deles, como falar com eles e quem você bloqueou. Não contém mensagens nem nada que abra sua conta.
+contacts_plain_body	Qualquer pessoa que tenha este arquivo pode ver seus contatos.
+contacts_locked_body	Escolha uma senha para o arquivo. A chave privada desta conta também o abre.
 contacts_saved	Contatos no arquivo: {n}. Na sua conta nova, abra Configurações e escolha “{import}”.
 contacts_import_body	Escolha um arquivo feito com “{export}”. Os nomes que você já tem aqui ficam como estão.
-contacts_open_body	Digite a senha deste arquivo ou o código de recuperação da conta de onde ele veio.
+contacts_open_body	Digite a senha deste arquivo ou a chave privada da conta de onde ele veio.
 contacts_done	Contatos adicionados: {n}. Já estavam aqui: {m}.
 contacts_new_person	Seus contatos só conhecem sua conta antiga. Escreva para eles e diga quem você é: eles veem uma pessoa nova, que podem adicionar.
-contacts_first	Para levar seus contatos, primeiro volte, abra sua conta antiga e escolha “{export}” em Configurações. Para isso é preciso a senha ou o código de recuperação dela.
+contacts_first	Para levar seus contatos, primeiro volte, abra sua conta antiga e escolha “{export}” em Configurações. Para isso é preciso a senha ou a chave privada dela.
 msg_not_contacts_file	Esse arquivo não contém contatos do GhalBol.
 msg_code_wrong	O código ainda não está certo. Compare a linha {line} com o que você anotou.
 msg_code_other	Este código é de outra conta.

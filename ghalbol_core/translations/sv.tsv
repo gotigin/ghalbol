@@ -445,13 +445,15 @@ copy_delete_waits	Telefonen raderar den gamla kopian hos Google vid nästa säke
 copy_delete_done	Den gamla kopian hos Google har raderats.
 contacts_export	Exportera kontakter
 contacts_import	Importera kontakter
-contacts_export_body	Ta med dina kontakter till ett nytt konto. Filen innehåller deras namn, hur man når dem och vilka du har blockerat. Den innehåller inga meddelanden och inget som öppnar ditt konto.\n\nVälj ett lösenord för filen. Återställningskoden för det här kontot öppnar den också.
+contacts_export_body	Ta med dina kontakter till ett nytt konto. Filen innehåller deras namn, hur man når dem och vilka du har blockerat. Den innehåller inga meddelanden och inget som öppnar ditt konto.
+contacts_plain_body	Alla som har den här filen kan se dina kontakter.
+contacts_locked_body	Välj ett lösenord för filen. Den privata nyckeln för det här kontot öppnar den också.
 contacts_saved	Kontakter i filen: {n}. Öppna Inställningar i ditt nya konto och välj ”{import}”.
 contacts_import_body	Välj en fil som gjorts med ”{export}”. Namn som du redan har här förblir som de är.
-contacts_open_body	Ange filens lösenord eller återställningskoden för kontot som den kommer från.
+contacts_open_body	Ange filens lösenord eller den privata nyckeln för kontot som den kommer från.
 contacts_done	Tillagda kontakter: {n}. Redan här: {m}.
 contacts_new_person	Dina kontakter känner bara till ditt gamla konto. Skriv till dem och säg vem du är: de ser en ny person, som de kan lägga till.
-contacts_first	Om du vill ta med dina kontakter går du först tillbaka, öppnar ditt gamla konto och väljer ”{export}” i Inställningar. Det kräver dess lösenord eller återställningskod.
+contacts_first	Om du vill ta med dina kontakter går du först tillbaka, öppnar ditt gamla konto och väljer ”{export}” i Inställningar. Det kräver dess lösenord eller privata nyckel.
 msg_not_contacts_file	Den filen innehåller inga GhalBol-kontakter.
 msg_code_wrong	Koden är inte rätt än. Jämför rad {line} med det du skrev ner.
 msg_code_other	Den här koden hör till ett annat konto.

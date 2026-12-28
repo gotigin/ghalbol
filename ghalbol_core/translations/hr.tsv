@@ -445,13 +445,15 @@ copy_delete_waits	Telefon briše staru kopiju kod Googlea pri sljedećem sigurno
 copy_delete_done	Stara kopija kod Googlea je izbrisana.
 contacts_export	Izvezi kontakte
 contacts_import	Uvezi kontakte
-contacts_export_body	Ponesite kontakte na novi račun. Datoteka sadrži njihova imena, kako ih dobiti i koga ste blokirali. Ne sadrži poruke ni išta što otvara vaš račun.\n\nOdaberite lozinku za datoteku. Otvara je i kod za oporavak ovog računa.
+contacts_export_body	Ponesite kontakte na novi račun. Datoteka sadrži njihova imena, kako ih dobiti i koga ste blokirali. Ne sadrži poruke ni išta što otvara vaš račun.
+contacts_plain_body	Svatko tko ima ovu datoteku može vidjeti vaše kontakte.
+contacts_locked_body	Odaberite lozinku za datoteku. Otvara je i privatni ključ ovog računa.
 contacts_saved	Kontakti u datoteci: {n}. Na novom računu otvorite Postavke i odaberite „{import}”.
 contacts_import_body	Odaberite datoteku napravljenu pomoću „{export}”. Imena koja ovdje već imate ostaju kakva jesu.
-contacts_open_body	Unesite lozinku ove datoteke ili kod za oporavak računa s kojeg dolazi.
+contacts_open_body	Unesite lozinku ove datoteke ili privatni ključ računa s kojeg dolazi.
 contacts_done	Dodani kontakti: {n}. Već ovdje: {m}.
 contacts_new_person	Vaši kontakti poznaju samo vaš stari račun. Pišite im i recite tko ste: oni vide novu osobu koju mogu dodati.
-contacts_first	Da biste ponijeli kontakte, prvo se vratite, otvorite stari račun i odaberite „{export}” u Postavkama. Za to je potrebna njegova lozinka ili kod za oporavak.
+contacts_first	Da biste ponijeli kontakte, prvo se vratite, otvorite stari račun i odaberite „{export}” u Postavkama. Za to je potrebna njegova lozinka ili privatni ključ.
 msg_not_contacts_file	Ta datoteka ne sadrži GhalBol kontakte.
 msg_code_wrong	Kod još nije točan. Usporedite redak {line} s onim što ste zapisali.
 msg_code_other	Ovaj kod pripada drugom računu.

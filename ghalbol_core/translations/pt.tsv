@@ -445,13 +445,15 @@ copy_delete_waits	O seu telemóvel elimina a cópia antiga no Google com a próx
 copy_delete_done	A cópia antiga no Google foi eliminada.
 contacts_export	Exportar contactos
 contacts_import	Importar contactos
-contacts_export_body	Leve os seus contactos para uma conta nova. O ficheiro contém os nomes deles, como os contactar e quem bloqueou. Não contém mensagens nem nada que abra a sua conta.\n\nEscolha uma palavra-passe para o ficheiro. O código de recuperação desta conta também o abre.
+contacts_export_body	Leve os seus contactos para uma conta nova. O ficheiro contém os nomes deles, como os contactar e quem bloqueou. Não contém mensagens nem nada que abra a sua conta.
+contacts_plain_body	Qualquer pessoa que tenha este ficheiro pode ver os seus contactos.
+contacts_locked_body	Escolha uma palavra-passe para o ficheiro. A chave privada desta conta também o abre.
 contacts_saved	Contactos no ficheiro: {n}. Na sua conta nova, abra as Definições e escolha «{import}».
 contacts_import_body	Escolha um ficheiro criado com «{export}». Os nomes que já tem aqui ficam como estão.
-contacts_open_body	Introduza a palavra-passe deste ficheiro ou o código de recuperação da conta de onde vem.
+contacts_open_body	Introduza a palavra-passe deste ficheiro ou a chave privada da conta de onde vem.
 contacts_done	Contactos adicionados: {n}. Já estavam aqui: {m}.
 contacts_new_person	Os seus contactos só conhecem a sua conta antiga. Escreva-lhes e diga quem é: eles veem uma pessoa nova, que podem adicionar.
-contacts_first	Para levar os seus contactos, primeiro volte atrás, abra a sua conta antiga e escolha «{export}» nas Definições. Para isso é precisa a palavra-passe ou o código de recuperação dela.
+contacts_first	Para levar os seus contactos, primeiro volte atrás, abra a sua conta antiga e escolha «{export}» nas Definições. Para isso é precisa a palavra-passe ou a chave privada dela.
 msg_not_contacts_file	Esse ficheiro não contém contactos do GhalBol.
 msg_code_wrong	O código ainda não está certo. Compare a linha {line} com o que anotou.
 msg_code_other	Este código pertence a outra conta.

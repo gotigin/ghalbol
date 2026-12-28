@@ -146,26 +146,30 @@ fn an_account_comes_back_on_a_new_device() {
     host::open_copy(NS, CopySource::File(full_file), PASSWORD).unwrap();
     assert_eq!(texts(), ["see you at noon", "yes"]);
     new_device(&home);
-    let old = host::open_copy(NS, CopySource::File(old_backup.into_bytes()), "a new lamp sofa").unwrap();
+    let old = host::open_copy(NS, CopySource::File(old_backup.clone().into_bytes()), "a new lamp sofa").unwrap();
     assert_eq!(old.identity_wire, session.identity_wire);
     new_device(&home);
     assert!(host::open_copy(NS, CopySource::File(b"a picture".to_vec()), PASSWORD).is_err());
 
-    // The recovery code opens what the private key opens: the file, the Google copy, the backup of an
+    // The private key, as the app saves it, opens everything: the file, the Google copy, the backup of an
     // earlier version, and the data already on a device whose password is forgotten.
     let data = new_device(&home);
     host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
-    let paper = host::recovery_code().unwrap().to_lowercase().replace('0', "o");
-    let (hex, algorithm) = host::read_recovery_code(&paper).unwrap();
-    // Its page and the choice of copies are due until the person has gone on from each.
-    assert_eq!(host::offers_due(NS), (true, false));
+    let text = host::open_key_text().unwrap();
+    assert_eq!(text, host::reveal_secret(NS, PASSWORD).unwrap());
+    let (hex, algorithm) = host::read_key_file(text.as_bytes()).unwrap();
+    for source in [None, Some(CopySource::File(small_file.clone())), Some(CopySource::File(old_backup.clone().into_bytes()))] {
+        assert!(host::key_fits(NS, source.as_ref(), &hex, algorithm));
+        assert!(!host::key_fits(NS, source.as_ref(), &hex.replace('a', "b"), algorithm));
+    }
+    // The choice of copies is due until the person has gone on from it.
+    assert!(!host::copies_offer_due(NS));
     host::copies_offer(NS, true);
     host::lock();
     host::unlock(NS, PASSWORD).unwrap();
-    assert_eq!(host::offers_due(NS), (true, true));
-    host::code_offer_answered(NS);
+    assert!(host::copies_offer_due(NS));
     host::copies_offer(NS, false);
-    assert_eq!(host::offers_due(NS), (false, false));
+    assert!(!host::copies_offer_due(NS));
     assert_eq!((hex.as_str(), algorithm.wire_id()), (secret.as_str(), "ed25519"));
     // Whoever starts anew meanwhile doesn't see the old account's people, and loses nothing.
     host::start_over(NS, || host::unlock(NS, "1")).unwrap();

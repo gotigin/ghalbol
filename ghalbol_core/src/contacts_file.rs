@@ -172,24 +172,14 @@ pub(crate) fn open_as_owner(file: &[u8], owner: &DecryptedIdentity) -> Option<Re
     Some(read_people(file, &file_key))
 }
 
-/// Open a locked file with its password, or with the private key of the account that made it. The
-/// algorithm need not be named: only the right one fits.
+/// Open a locked file with its password, or with the private key of the account that made it.
 pub(crate) fn open(file: &[u8], typed: &str) -> Result<Vec<SavedContact>, String> {
     let lock: KeystoreV1 = serde_json::from_slice(part(file, LOCK)?).map_err(|_| NOT_CONTACTS)?;
     if let Ok((_, file_key)) = lock.unlock_and_name(typed) {
         return read_people(file, &file_key);
     }
-    for algorithm in [IdentityAlgorithm::Secp256k1, IdentityAlgorithm::Ed25519, IdentityAlgorithm::EcdsaP256] {
-        let Ok(secret) = keystore_v1::parse_secret_bytes_for_algorithm(algorithm, typed).map(Zeroizing::new) else {
-            continue;
-        };
-        if let Ok(owner) = keystore_v1::identity_from_secret(algorithm, &secret)
-            && let Some(people) = open_as_owner(file, &owner)
-        {
-            return people;
-        }
-    }
-    Err(WRONG_PASSWORD.into())
+    let owners = crate::key_text::owners(typed);
+    owners.iter().find_map(|owner| open_as_owner(file, owner)).unwrap_or_else(|| Err(WRONG_PASSWORD.into()))
 }
 
 #[cfg(test)]
@@ -230,6 +220,7 @@ mod tests {
             let key = keystore_v1::secret_key_hex_from_identity(&owner);
             assert_back(open(&file, "x").unwrap());
             assert_back(open(&file, &key).unwrap());
+            assert_back(open(&file, &crate::key_text::write(&key, algorithm)).unwrap());
             assert_back(open_as_owner(&file, &owner).unwrap().unwrap());
             let other = account(algorithm);
             assert!(open_as_owner(&file, &other).is_none());

@@ -423,13 +423,15 @@ copy_delete_waits	Telefon kustutab vana koopia Google’is järgmise varundamise
 copy_delete_done	Vana koopia Google’is on kustutatud.
 contacts_export	Ekspordi kontaktid
 contacts_import	Impordi kontaktid
-contacts_export_body	Võtke oma kontaktid uuele kontole kaasa. Failis on nende nimed, kuidas neid kätte saada ja kelle olete blokeerinud. Selles pole sõnumeid ega midagi, mis avab teie konto.\n\nValige failile parool. Selle avab ka selle konto taastekood.
+contacts_export_body	Võtke oma kontaktid uuele kontole kaasa. Failis on nende nimed, kuidas neid kätte saada ja kelle olete blokeerinud. Selles pole sõnumeid ega midagi, mis avab teie konto.
+contacts_plain_body	Igaüks, kellel see fail on, näeb teie kontakte.
+contacts_locked_body	Valige failile parool. Selle avab ka selle konto privaatvõti.
 contacts_saved	Kontakte failis: {n}. Avage uuel kontol seaded ja valige „{import}“.
 contacts_import_body	Valige fail, mis on tehtud valikuga „{export}“. Nimed, mis teil siin juba on, jäävad nii, nagu on.
-contacts_open_body	Sisestage selle faili parool või selle konto taastekood, millelt see pärineb.
+contacts_open_body	Sisestage selle faili parool või selle konto privaatvõti, millelt see pärineb.
 contacts_done	Lisatud kontakte: {n}. Juba siin: {m}.
 contacts_new_person	Teie kontaktid tunnevad ainult teie vana kontot. Kirjutage neile ja öelge, kes te olete: nad näevad uut inimest, kelle nad saavad lisada.
-contacts_first	Kontaktide kaasavõtmiseks minge esmalt tagasi, avage vana konto ja valige seadetes „{export}“. Selleks on vaja selle parooli või taastekoodi.
+contacts_first	Kontaktide kaasavõtmiseks minge esmalt tagasi, avage vana konto ja valige seadetes „{export}“. Selleks on vaja selle parooli või privaatvõtit.
 msg_not_contacts_file	Selles failis pole GhalBoli kontakte.
 msg_code_wrong	Kood pole veel õige. Võrrelge rida {line} sellega, mille üles kirjutasite.
 msg_code_other	See kood kuulub teisele kontole.

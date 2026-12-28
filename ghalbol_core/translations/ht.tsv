@@ -445,13 +445,15 @@ copy_delete_waits	Telefòn ou efase ansyen kopi a kay Google ak pwochen sovgad l
 copy_delete_done	Ansyen kopi a kay Google efase.
 contacts_export	Ekspòte kontak yo
 contacts_import	Enpòte kontak yo
-contacts_export_body	Pote kontak ou yo ale nan yon nouvo kont. Fichye a gen non yo, kijan pou jwenn yo ak ki moun ou bloke. Li pa gen mesaj ladan l, ni anyen ki louvri kont ou.\n\nChwazi yon modpas pou fichye a. Kòd rekiperasyon kont sa a louvri l tou.
+contacts_export_body	Pote kontak ou yo ale nan yon nouvo kont. Fichye a gen non yo, kijan pou jwenn yo ak ki moun ou bloke. Li pa gen mesaj ladan l, ni anyen ki louvri kont ou.
+contacts_plain_body	Nenpòt moun ki gen fichye sa a ka wè kontak ou yo.
+contacts_locked_body	Chwazi yon modpas pou fichye a. Kle prive kont sa a louvri l tou.
 contacts_saved	Kontak nan fichye a: {n}. Nan nouvo kont ou, louvri Paramèt epi chwazi “{import}”.
 contacts_import_body	Chwazi yon fichye ki te fèt ak “{export}”. Non ou genyen isit la deja ap rete jan yo ye.
-contacts_open_body	Antre modpas fichye sa a, oswa kòd rekiperasyon kont kote li soti a.
+contacts_open_body	Antre modpas fichye sa a, oswa kle prive kont kote li soti a.
 contacts_done	Kontak ou ajoute: {n}. Te la deja: {m}.
 contacts_new_person	Kontak ou yo konnen sèlman ansyen kont ou a. Ekri yo epi di kiyès ou ye: yo wè yon nouvo moun, yo ka ajoute l.
-contacts_first	Pou pote kontak ou yo, tounen dabò, louvri ansyen kont ou a epi chwazi “{export}” nan Paramèt. Pou sa ou bezwen modpas li oswa kòd rekiperasyon li.
+contacts_first	Pou pote kontak ou yo, tounen dabò, louvri ansyen kont ou a epi chwazi “{export}” nan Paramèt. Pou sa ou bezwen modpas li oswa kle prive li.
 msg_not_contacts_file	Fichye sa a pa gen kontak GhalBol.
 msg_code_wrong	Kòd la poko bon. Konpare liy {line} ak sa ou te ekri a.
 msg_code_other	Kòd sa a se pou yon lòt kont.

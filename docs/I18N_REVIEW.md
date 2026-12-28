@@ -280,6 +280,10 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   a new account) added to every pack by Claude. Not read by native speakers. Check first `contacts_export_body`: the file
   holds NO messages and nothing that opens the account. Then `contacts_new_person`: old contacts see a NEW person.
   Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
+- 2026-12-28: `contacts_plain_body` and `contacts_locked_body` added to every pack by Claude for the choice between two
+  files, and "private key" put in place of "recovery code" in `contacts_locked_body`, `contacts_open_body` and
+  `contacts_first`. Not read by native speakers. Check first `contacts_plain_body`: ANYONE who has the file can see the
+  contacts. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
 ### When to ask for the password — all packs
 - `ask_password_title`, `ask_away`, `ask_start`, `ask_start_body`, `ask_never`, `ask_never_body`, `ask_password_note` and `ask_no_place` were added together on 2026-12-28. No native review. Check first `ask_never_body`: it must say plainly that whoever can use the unlocked device can open the chats. `ask_password_note` names the buttons `lock`, `log_out` and `only_chat` exactly as the pack has them; change both together. Least sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus.
 ### Spoken steps of a call — all packs

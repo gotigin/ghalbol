@@ -445,13 +445,15 @@ copy_delete_waits	Fafan'ny findainao miaraka amin'ny tahiry manaraka ny dika mit
 copy_delete_done	Voafafa ny dika mitovy taloha tao amin'ny Google.
 contacts_export	Avoahy ny mpifandray
 contacts_import	Ampidiro ny mpifandray
-contacts_export_body	Ento miaraka aminao any amin'ny kaonty vaovao ny mpifandray aminao. Ao anatin'ny rakitra ny anarany, ny fomba hahatratrarana azy ary izay nosakananao. Tsy misy hafatra ao, ary tsy misy zavatra manokatra ny kaontinao.\n\nMifidiana teny miafina ho an'ny rakitra. Ny kaody famerenan'ity kaonty ity koa dia manokatra azy.
+contacts_export_body	Ento miaraka aminao any amin'ny kaonty vaovao ny mpifandray aminao. Ao anatin'ny rakitra ny anarany, ny fomba hahatratrarana azy ary izay nosakananao. Tsy misy hafatra ao, ary tsy misy zavatra manokatra ny kaontinao.
+contacts_plain_body	Izay rehetra manana ity rakitra ity dia afaka mahita ny mpifandray aminao.
+contacts_locked_body	Mifidiana teny miafina ho an'ny rakitra. Ny lakile manokan'ity kaonty ity koa dia manokatra azy.
 contacts_saved	Mpifandray ao anatin'ny rakitra: {n}. Ao amin'ny kaontinao vaovao, sokafy ny Fikirana ary fidio ny “{import}”.
 contacts_import_body	Fidio ny rakitra natao tamin'ny “{export}”. Tsy miova ny anarana efa anananao eto.
-contacts_open_body	Ampidiro ny teny miafin'ity rakitra ity, na ny kaody famerenan'ny kaonty nihaviany.
+contacts_open_body	Ampidiro ny teny miafin'ity rakitra ity, na ny lakile manokan'ny kaonty nihaviany.
 contacts_done	Mpifandray nampiana: {n}. Efa teto: {m}.
 contacts_new_person	Ny kaontinao taloha ihany no fantatry ny mpifandray aminao. Manorata amin'izy ireo ary lazao hoe iza ianao: olona vaovao no hitan'izy ireo, ary azony ampiana.
-contacts_first	Raha hitondra ny mpifandray aminao ianao, dia miverena aloha, sokafy ny kaontinao taloha ary fidio ny “{export}” ao amin'ny Fikirana. Ilaina amin'izany ny teny miafiny na ny kaody famerenany.
+contacts_first	Raha hitondra ny mpifandray aminao ianao, dia miverena aloha, sokafy ny kaontinao taloha ary fidio ny “{export}” ao amin'ny Fikirana. Ilaina amin'izany ny teny miafiny na ny lakileny manokana.
 msg_not_contacts_file	Tsy misy mpifandray GhalBol ao anatin'io rakitra io.
 msg_code_wrong	Mbola tsy marina ny kaody. Ampitahao amin'izay nosoratanao ny andalana {line}.
 msg_code_other	An'ny kaonty hafa ity kaody ity.

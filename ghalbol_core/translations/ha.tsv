@@ -445,13 +445,15 @@ copy_delete_waits	Wayarka tana share tsohon kwafin a Google tare da madadi na ga
 copy_delete_done	An share tsohon kwafin a Google.
 contacts_export	Fitar da lambobin sadarwa
 contacts_import	Shigo da lambobin sadarwa
-contacts_export_body	Ka tafi da lambobin sadarwarka zuwa sabon asusu. Fayil ɗin yana ɗauke da sunayensu, yadda za a same su da waɗanda ka toshe. Babu saƙonni a ciki, kuma babu abin da zai buɗe asusunka.\n\nZaɓi kalmar wucewa don fayil ɗin. Lambar dawo da wannan asusun ma tana buɗe shi.
+contacts_export_body	Ka tafi da lambobin sadarwarka zuwa sabon asusu. Fayil ɗin yana ɗauke da sunayensu, yadda za a same su da waɗanda ka toshe. Babu saƙonni a ciki, kuma babu abin da zai buɗe asusunka.
+contacts_plain_body	Duk wanda yake da wannan fayil zai iya ganin lambobin sadarwarka.
+contacts_locked_body	Zaɓi kalmar wucewa don fayil ɗin. Maɓallin sirri na wannan asusun ma yana buɗe shi.
 contacts_saved	Lambobin da ke cikin fayil: {n}. A sabon asusunka, buɗe Saituna ka zaɓi “{import}”.
 contacts_import_body	Zaɓi fayil da aka yi da “{export}”. Sunayen da kake da su a nan suna nan yadda suke.
-contacts_open_body	Shigar da kalmar wucewar wannan fayil, ko lambar dawo da asusun da ya fito daga gare shi.
+contacts_open_body	Shigar da kalmar wucewar wannan fayil, ko maɓallin sirri na asusun da ya fito daga gare shi.
 contacts_done	Lambobin da aka ƙara: {n}. Suna nan tun da: {m}.
 contacts_new_person	Abokan hulɗarka sun san tsohon asusunka ne kawai. Ka rubuta musu ka faɗi ko kai wane ne: za su ga sabon mutum, wanda za su iya ƙarawa.
-contacts_first	Don tafiya da lambobin sadarwarka, da farko ka koma baya, buɗe tsohon asusunka ka zaɓi “{export}” a Saituna. Ana buƙatar kalmar wucewarsa ko lambar dawo da shi.
+contacts_first	Don tafiya da lambobin sadarwarka, da farko ka koma baya, buɗe tsohon asusunka ka zaɓi “{export}” a Saituna. Ana buƙatar kalmar wucewarsa ko maɓallin sirrinsa.
 msg_not_contacts_file	Wannan fayil ba shi da lambobin sadarwa na GhalBol.
 msg_code_wrong	Lambar ba ta yi daidai ba tukuna. Kwatanta layi {line} da abin da ka rubuta.
 msg_code_other	Wannan lambar ta wani asusu ce.
