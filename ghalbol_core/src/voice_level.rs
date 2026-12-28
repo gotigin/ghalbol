@@ -44,7 +44,7 @@ fn speech_db(pcm: &[i16]) -> Option<f32> {
 pub(crate) fn raise(pcm: &mut [i16]) {
     let Some(db) = speech_db(pcm) else { return };
     let gain_db = (TARGET_DB - db).min(MOST_GAIN_DB);
-    // Nobody hears 1 dB, and a note that was raised before is not changed again.
+    // Nobody hears 1 dB.
     if gain_db < 1.0 {
         return;
     }
@@ -97,9 +97,6 @@ mod tests {
             raise(&mut pcm);
             let db = speech_db(&pcm).unwrap();
             assert!((db - TARGET_DB).abs() < 1.0, "{quiet}: {db}");
-            let once = pcm.clone();
-            raise(&mut pcm);
-            assert_eq!(pcm, once, "raised only once");
         }
     }
 

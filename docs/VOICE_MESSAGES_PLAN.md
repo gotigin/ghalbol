@@ -140,7 +140,7 @@ Hub preview: e.g. `"Voice message"` or `"🎤 0:45"` via `contacts_v1` preview h
 - **Timer** visible (`mm:ss · release to send` while holding); hard stop at **2:00**.
 - Outbound bubble: duration + sending spinner → ticks when native says so.
 - Both bubbles: play/pause, a bar to drag along, and the speed (`voice_bar.rs`, `host::voice_play_place`, `voice_play_seek`, `voice_speed_next`). 1.5× and 2× keep the pitch of the voice: `voice_player.rs` puts overlapping pieces closer together (WSOLA) instead of playing the samples faster.
-- **Loudness:** Android gives a recording app the bare microphone, without the gain of calls. `voice_level.rs` raises a note that is too quiet to about -18 dBFS (24 dB at most, peaks held below -1 dBFS), before it is encoded and again when it is played, so that notes from older versions are loud enough too. Notes play as media: on the loudspeaker, or on connected headphones.
+- **Loudness:** Android gives a recording app the bare microphone, without the gain of calls. `voice_level.rs` raises a note that is too quiet to about -18 dBFS (24 dB at most, peaks held below -1 dBFS) when it is played, never when it is recorded: old notes become loud enough too, and none is raised twice. Notes play as media: on the loudspeaker, or on connected headphones.
 - **Read receipts:** same as text — room open + read gate.
 - **Played receipts:** `ack_played` / `inbox.played` when inbound voice **finishes playing** (natural end only); no room gate; sender tick upgrades to `played` (blue double-check).
 
