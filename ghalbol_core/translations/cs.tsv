@@ -322,6 +322,9 @@ msg_banner_connecting	Spojování · {name}
 msg_banner_voice	Hlasový hovor · {name} · Koncově šifrováno
 msg_banner_video	Videohovor · {name} · Koncově šifrováno
 msg_calling	Volání…
+call_ringing	Vyzvání…
+call_in_other	Má jiný hovor
+call_unreachable	Teď se nelze spojit
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hlasová zpráva {time}

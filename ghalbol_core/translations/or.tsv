@@ -304,6 +304,9 @@ msg_banner_connecting	ସଂଯୋଗ ହେଉଛି · {name}
 msg_banner_voice	ଭଏସ୍ କଲ୍ · {name} · ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପ୍ଟେଡ୍
 msg_banner_video	ଭିଡିଓ କଲ୍ · {name} · ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପ୍ଟେଡ୍
 msg_calling	କଲ୍ କରାଯାଉଛି…
+call_ringing	ରିଂ ହେଉଛି…
+call_in_other	ଅନ୍ୟ କଲ୍‌ରେ ଅଛନ୍ତି
+call_unreachable	ଏବେ ଯୋଗାଯୋଗ ହୋଇପାରୁନାହିଁ
 msg_preview_voice	ଭଏସ୍ ମେସେଜ୍ {time}
 msg_preview_available	ଉପଲବ୍ଧ
 msg_preview_busy	ବ୍ୟସ୍ତ

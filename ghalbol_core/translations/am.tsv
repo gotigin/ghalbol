@@ -322,6 +322,9 @@ msg_banner_connecting	በመገናኘት ላይ · {name}
 msg_banner_voice	የድምፅ ጥሪ · {name} · ከጫፍ እስከ ጫፍ የተመሰጠረ
 msg_banner_video	የቪዲዮ ጥሪ · {name} · ከጫፍ እስከ ጫፍ የተመሰጠረ
 msg_calling	በመደወል ላይ…
+call_ringing	እየጠራ ነው…
+call_in_other	በሌላ ጥሪ ላይ ነው
+call_unreachable	አሁን ማግኘት አልተቻለም
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	የድምፅ መልዕክት {time}

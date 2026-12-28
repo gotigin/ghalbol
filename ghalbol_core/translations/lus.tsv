@@ -322,6 +322,9 @@ msg_banner_connecting	Inzawm mek · {name}
 msg_banner_voice	Aw call · {name} · End-to-end encrypt
 msg_banner_video	Video call · {name} · End-to-end encrypt
 msg_calling	Call mek…
+call_ringing	A ri mek…
+call_in_other	Call dangah a awm
+call_unreachable	Tunah hian biak pawh theih a ni lo
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Aw thuchah {time}

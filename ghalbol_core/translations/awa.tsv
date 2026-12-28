@@ -304,6 +304,9 @@ msg_banner_connecting	जुड़त है · {name}
 msg_banner_voice	वॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_banner_video	वीडियो कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_calling	कॉल लागत है…
+call_ringing	घंटी बजत है…
+call_in_other	दूसर कॉल पै
+call_unreachable	अबहीं संपर्क नाहीं होइ पावत
 msg_preview_voice	वॉइस संदेस {time}
 msg_preview_available	उपलब्ध
 msg_preview_busy	व्यस्त

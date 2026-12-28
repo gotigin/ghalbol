@@ -322,6 +322,9 @@ msg_banner_connecting	Ulanmoqda · {name}
 msg_banner_voice	Ovozli qoʻngʻiroq · {name} · Boshdan-oxir shifrlangan
 msg_banner_video	Video qoʻngʻiroq · {name} · Boshdan-oxir shifrlangan
 msg_calling	Qoʻngʻiroq qilinmoqda…
+call_ringing	Jiringlamoqda…
+call_in_other	Boshqa qoʻngʻiroqda
+call_unreachable	Hozir bogʻlanib boʻlmaydi
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ovozli xabar {time}

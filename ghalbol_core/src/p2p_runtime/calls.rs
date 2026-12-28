@@ -249,11 +249,7 @@ pub(crate) fn end_unanswered_calls(now_ms: i64) {
             ))]
             crate::call_pictures::clear_call_pictures();
         }
-        if let Some(out_tx) = &out_tx {
-            for cmd in unanswered_call_cmds(&ring, had_media) {
-                let _ = out_tx.send(cmd);
-            }
-        }
+        // First: the sound plays the tone that belongs to this end.
         let reason = if ring.incoming { "missed" } else { "no_answer" };
         crate::call_history::record_ring_outcome(
             &ring.call_id,
@@ -261,6 +257,11 @@ pub(crate) fn end_unanswered_calls(now_ms: i64) {
             ring.video_enabled,
             reason,
         );
+        if let Some(out_tx) = &out_tx {
+            for cmd in unanswered_call_cmds(&ring, had_media) {
+                let _ = out_tx.send(cmd);
+            }
+        }
     }
 }
 

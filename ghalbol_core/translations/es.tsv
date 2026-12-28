@@ -322,6 +322,9 @@ msg_banner_connecting	Conectando · {name}
 msg_banner_voice	Llamada de voz · {name} · Cifrada de extremo a extremo
 msg_banner_video	Videollamada · {name} · Cifrada de extremo a extremo
 msg_calling	Llamando…
+call_ringing	Está sonando…
+call_in_other	En otra llamada
+call_unreachable	No se puede contactar ahora
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Mensaje de voz {time}

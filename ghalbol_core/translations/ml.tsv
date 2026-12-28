@@ -304,6 +304,9 @@ msg_banner_connecting	കണക്റ്റ് ചെയ്യുന്നു ·
 msg_banner_voice	വോയ്‌സ് കോൾ · {name} · എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റഡ്
 msg_banner_video	വീഡിയോ കോൾ · {name} · എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റഡ്
 msg_calling	വിളിക്കുന്നു…
+call_ringing	റിംഗ് ചെയ്യുന്നു…
+call_in_other	മറ്റൊരു കോളിലാണ്
+call_unreachable	ഇപ്പോൾ ബന്ധപ്പെടാനാവുന്നില്ല
 msg_preview_voice	വോയ്‌സ് സന്ദേശം {time}
 msg_preview_available	ലഭ്യമാണ്
 msg_preview_busy	തിരക്കിലാണ്

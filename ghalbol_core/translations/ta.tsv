@@ -322,6 +322,9 @@ msg_banner_connecting	இணைக்கிறது · {name}
 msg_banner_voice	குரல் அழைப்பு · {name} · முனையிலிருந்து முனை வரை மறையாக்கப்பட்டது
 msg_banner_video	வீடியோ அழைப்பு · {name} · முனையிலிருந்து முனை வரை மறையாக்கப்பட்டது
 msg_calling	அழைக்கிறது…
+call_ringing	மணி அடிக்கிறது…
+call_in_other	வேறு அழைப்பில்
+call_unreachable	இப்போது தொடர்புகொள்ள முடியவில்லை
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	குரல் செய்தி {time}

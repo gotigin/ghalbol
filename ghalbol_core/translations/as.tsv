@@ -304,6 +304,9 @@ msg_banner_connecting	সংযোগ হৈ আছে · {name}
 msg_banner_voice	ভইচ কল · {name} · এণ্ড-টু-এণ্ড এনক্ৰিপ্টেড
 msg_banner_video	ভিডিঅ' কল · {name} · এণ্ড-টু-এণ্ড এনক্ৰিপ্টেড
 msg_calling	কল কৰা হৈছে…
+call_ringing	ৰিং হৈ আছে…
+call_in_other	আন এটা কলত আছে
+call_unreachable	এতিয়া সংযোগ কৰিব পৰা নগ’ল
 msg_preview_voice	ভইচ বাৰ্তা {time}
 msg_preview_available	উপলব্ধ
 msg_preview_busy	ব্যস্ত

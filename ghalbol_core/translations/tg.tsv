@@ -304,6 +304,9 @@ msg_banner_connecting	Пайваст мешавад · {name}
 msg_banner_voice	Занги овозӣ · {name} · Пурра рамзгузоришуда
 msg_banner_video	Занги видеоӣ · {name} · Пурра рамзгузоришуда
 msg_calling	Занг зада мешавад…
+call_ringing	Занг зада истодааст…
+call_in_other	Дар занги дигар
+call_unreachable	Ҳоло дастнорас аст
 msg_preview_voice	Паёми овозӣ {time}
 msg_preview_available	Дастрас
 msg_preview_busy	Банд

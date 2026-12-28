@@ -304,6 +304,9 @@ msg_banner_connecting	Savieno · {name}
 msg_banner_voice	Balss zvans · {name} · Pilnībā šifrēts
 msg_banner_video	Videozvans · {name} · Pilnībā šifrēts
 msg_calling	Zvana…
+call_ringing	Atskan zvans…
+call_in_other	Citā zvanā
+call_unreachable	Pašlaik nav sasniedzams
 msg_preview_voice	Balss ziņa {time}
 msg_preview_available	Pieejams
 msg_preview_busy	Aizņemts

@@ -322,6 +322,9 @@ msg_banner_connecting	जोडत आहे · {name}
 msg_banner_voice	व्हॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_banner_video	व्हिडिओ कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_calling	कॉल करत आहे…
+call_ringing	रिंग होत आहे…
+call_in_other	दुसऱ्या कॉलवर
+call_unreachable	सध्या संपर्क होऊ शकत नाही
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	व्हॉइस संदेश {time}

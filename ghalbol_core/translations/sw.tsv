@@ -322,6 +322,9 @@ msg_banner_connecting	Inaunganisha · {name}
 msg_banner_voice	Simu ya sauti · {name} · Imesimbwa mwanzo hadi mwisho
 msg_banner_video	Simu ya video · {name} · Imesimbwa mwanzo hadi mwisho
 msg_calling	Inapiga…
+call_ringing	Inaita…
+call_in_other	Yuko kwenye simu nyingine
+call_unreachable	Hapatikani kwa sasa
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Ujumbe wa sauti {time}

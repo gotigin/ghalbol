@@ -322,6 +322,9 @@ msg_banner_connecting	Connexion · {name}
 msg_banner_voice	Appel vocal · {name} · Chiffré de bout en bout
 msg_banner_video	Appel vidéo · {name} · Chiffré de bout en bout
 msg_calling	Appel en cours…
+call_ringing	Ça sonne…
+call_in_other	Dans un autre appel
+call_unreachable	Injoignable pour le moment
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Message vocal {time}

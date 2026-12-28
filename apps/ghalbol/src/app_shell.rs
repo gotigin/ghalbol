@@ -471,7 +471,11 @@ impl App {
                     self.refresh_call_line(cx);
                     return true;
                 }
-                host::CallBackNav::None => {}
+                host::CallBackNav::None => {
+                    if self.leave_call_that_is_over(cx) {
+                        return true;
+                    }
+                }
             }
         }
         // The menu covers the chat it belongs to, so it goes first.

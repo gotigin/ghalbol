@@ -304,6 +304,9 @@ msg_banner_connecting	ಕನೆಕ್ಟ್ ಆವೊಂದುಂಡು · {name
 msg_banner_voice	ವಾಯ್ಸ್ ಕಾಲ್ · {name} · ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆತ್ಂಡ್
 msg_banner_video	ವೀಡಿಯೊ ಕಾಲ್ · {name} · ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆತ್ಂಡ್
 msg_calling	ಕಾಲ್ ಮಲ್ತೊಂದುಂಡು…
+call_ringing	ರಿಂಗ್ ಆವೊಂದುಂಡು…
+call_in_other	ಬೇತೆ ಕಾಲ್‌ಡ್ ಉಲ್ಲೆರ್
+call_unreachable	ಇತ್ತೆ ಸಂಪರ್ಕ ಆವೊಂದಿಜ್ಜಿ
 msg_preview_voice	ವಾಯ್ಸ್ ಸಂದೇಶ {time}
 msg_preview_available	ಲಭ್ಯ ಉಲ್ಲೆರ್
 msg_preview_busy	ಬ್ಯುಸಿ

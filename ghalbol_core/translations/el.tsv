@@ -322,6 +322,9 @@ msg_banner_connecting	Σύνδεση · {name}
 msg_banner_voice	Φωνητική κλήση · {name} · Κρυπτογράφηση από άκρο σε άκρο
 msg_banner_video	Βιντεοκλήση · {name} · Κρυπτογράφηση από άκρο σε άκρο
 msg_calling	Κλήση…
+call_ringing	Καλεί…
+call_in_other	Σε άλλη κλήση
+call_unreachable	Δεν είναι δυνατή η σύνδεση τώρα
 
 # ——— Chat lines ———
 msg_preview_voice	Φωνητικό μήνυμα {time}

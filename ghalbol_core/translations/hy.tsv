@@ -322,6 +322,9 @@ msg_banner_connecting	Միանում ենք · {name}
 msg_banner_voice	Ձայնային զանգ · {name} · Ծայրից ծայր գաղտնագրված
 msg_banner_video	Տեսազանգ · {name} · Ծայրից ծայր գաղտնագրված
 msg_calling	Զանգում ենք…
+call_ringing	Զանգը գնում է…
+call_in_other	Այլ զանգի մեջ է
+call_unreachable	Այժմ հասանելի չէ
 
 # ——— Chat lines ———
 msg_preview_voice	Ձայնային հաղորդագրություն {time}

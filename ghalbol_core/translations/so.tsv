@@ -322,6 +322,9 @@ msg_banner_connecting	Waa la xidhayaa · {name}
 msg_banner_voice	Wicitaan cod · {name} · Laga sirgeeyay dhinac ilaa dhinac
 msg_banner_video	Wicitaan muuqaal · {name} · Laga sirgeeyay dhinac ilaa dhinac
 msg_calling	Waa la wacayaa…
+call_ringing	Wuu dhacayaa…
+call_in_other	Wicitaan kale ku jira
+call_unreachable	Hadda lama heli karo
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Fariin cod {time}

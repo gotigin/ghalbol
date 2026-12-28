@@ -322,6 +322,9 @@ msg_banner_connecting	Iyaqhagamshela · {name}
 msg_banner_voice	Umnxeba welizwi · {name} · Ufihliwe ukusuka esiphelweni ukuya esiphelweni
 msg_banner_video	Umnxeba wevidiyo · {name} · Ufihliwe ukusuka esiphelweni ukuya esiphelweni
 msg_calling	Iyafowuna…
+call_ringing	Iyakhala…
+call_in_other	Usemnxebeni omnye
+call_unreachable	Akafumaneki ngoku
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Umyalezo welizwi {time}

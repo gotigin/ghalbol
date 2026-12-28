@@ -304,6 +304,9 @@ msg_banner_connecting	Se conectează · {name}
 msg_banner_voice	Apel vocal · {name} · Criptat end-to-end
 msg_banner_video	Apel video · {name} · Criptat end-to-end
 msg_calling	Se apelează…
+call_ringing	Sună…
+call_in_other	În alt apel
+call_unreachable	Nu poate fi contactat acum
 msg_preview_voice	Mesaj vocal {time}
 msg_preview_available	Disponibil
 msg_preview_busy	Ocupat

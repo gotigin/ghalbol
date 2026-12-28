@@ -304,6 +304,9 @@ msg_banner_connecting	जोडटा · {name}
 msg_banner_voice	व्हॉयस कॉल · {name} · एंड-टू-एंड एनक्रिप्ट केल्लो
 msg_banner_video	व्हिडिओ कॉल · {name} · एंड-टू-एंड एनक्रिप्ट केल्लो
 msg_calling	कॉल करता…
+call_ringing	घांट वाजता…
+call_in_other	दुसऱ्या कॉलार
+call_unreachable	आतां संपर्क जायना
 msg_preview_voice	व्हॉयस संदेश {time}
 msg_preview_available	उपलब्ध
 msg_preview_busy	वावरांत

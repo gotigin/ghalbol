@@ -79,6 +79,12 @@ pub fn is_missed_call(preview: &str) -> bool {
 
 /// Append a local-only call summary to the peer transcript (no wire send).
 pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
+    let now = now_ms();
+    let Outcome { outgoing, end } = outcome(call_facts(&snap.call_id), reason, now);
+    // Our own sound that broke says nothing about the other side.
+    if outgoing && matches!(end, End::Declined | End::NoAnswer) && reason != "media_failed" {
+        crate::call_dial::ended(&snap.call_id, end == End::Declined);
+    }
     let Some(ns) = crate::dm_event_handler::active_app_namespace() else {
         return;
     };
@@ -86,9 +92,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
     if peer.is_empty() {
         return;
     }
-    let now = now_ms();
     let kind = call_kind(snap);
-    let Outcome { outgoing, end } = outcome(call_facts(&snap.call_id), reason, now);
     let text = summary_text(kind, end);
     let talked = if let End::Answered(ms) = end { ms } else { 0 };
     let line = StoredChatLine {

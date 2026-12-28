@@ -322,6 +322,9 @@ msg_banner_connecting	Konektatzen · {name}
 msg_banner_voice	Ahots-deia · {name} · Muturretik muturrera zifratua
 msg_banner_video	Bideo-deia · {name} · Muturretik muturrera zifratua
 msg_calling	Deitzen…
+call_ringing	Jotzen ari da…
+call_in_other	Beste dei batean
+call_unreachable	Orain ezin da kontaktatu
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ahots-mezua {time}

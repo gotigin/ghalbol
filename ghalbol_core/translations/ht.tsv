@@ -322,6 +322,9 @@ msg_banner_connecting	N ap konekte · {name}
 msg_banner_voice	Apèl vwa · {name} · Chifre de bout an bout
 msg_banner_video	Apèl videyo · {name} · Chifre de bout an bout
 msg_calling	N ap rele…
+call_ringing	L ap sonnen…
+call_in_other	Nan yon lòt apèl
+call_unreachable	Pa ka jwenn moun nan kounye a
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Mesaj vokal {time}

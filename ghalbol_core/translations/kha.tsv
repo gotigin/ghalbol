@@ -322,6 +322,9 @@ msg_banner_connecting	Dang iasoh · {name}
 msg_banner_voice	Khot da sur · {name} · Pynrieh na u nongphah haduh u nongioh
 msg_banner_video	Khot da video · {name} · Pynrieh na u nongphah haduh u nongioh
 msg_calling	Dang khot…
+call_ringing	Dang sawa ka phone…
+call_in_other	Dang khot bad uwei
+call_unreachable	Ym lah ban ïakren mynta
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Jingthoh sur {time}

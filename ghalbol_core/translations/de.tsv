@@ -304,6 +304,9 @@ msg_banner_connecting	Verbindung wird hergestellt · {name}
 msg_banner_voice	Sprachanruf · {name} · Ende-zu-Ende-verschlüsselt
 msg_banner_video	Videoanruf · {name} · Ende-zu-Ende-verschlüsselt
 msg_calling	Anruf wird aufgebaut…
+call_ringing	Es klingelt…
+call_in_other	In einem anderen Gespräch
+call_unreachable	Gerade nicht erreichbar
 msg_preview_voice	Sprachnachricht {time}
 msg_preview_available	Verfügbar
 msg_preview_busy	Beschäftigt

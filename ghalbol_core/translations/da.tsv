@@ -322,6 +322,9 @@ msg_banner_connecting	Forbinder · {name}
 msg_banner_voice	Taleopkald · {name} · End-to-end-krypteret
 msg_banner_video	Videoopkald · {name} · End-to-end-krypteret
 msg_calling	Ringer op…
+call_ringing	Det ringer…
+call_in_other	I et andet opkald
+call_unreachable	Kan ikke nås lige nu
 
 # ——— Chat lines ———
 msg_preview_voice	Talebesked {time}

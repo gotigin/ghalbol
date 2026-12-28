@@ -304,6 +304,9 @@ msg_banner_connecting	ਜੁੜ ਰਿਹਾ ਹੈ · {name}
 msg_banner_voice	ਵੌਇਸ ਕਾਲ · {name} · ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ
 msg_banner_video	ਵੀਡੀਓ ਕਾਲ · {name} · ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ
 msg_calling	ਕਾਲ ਕਰ ਰਹੇ ਹਾਂ…
+call_ringing	ਘੰਟੀ ਵੱਜ ਰਹੀ ਹੈ…
+call_in_other	ਕਿਸੇ ਹੋਰ ਕਾਲ 'ਤੇ
+call_unreachable	ਹੁਣੇ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਰਿਹਾ
 msg_preview_voice	ਵੌਇਸ ਸੁਨੇਹਾ {time}
 msg_preview_available	ਉਪਲਬਧ
 msg_preview_busy	ਰੁੱਝਿਆ

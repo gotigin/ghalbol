@@ -322,6 +322,9 @@ msg_banner_connecting	Kobler til · {name}
 msg_banner_voice	Taleanrop · {name} · Ende-til-ende-kryptert
 msg_banner_video	Videoanrop · {name} · Ende-til-ende-kryptert
 msg_calling	Ringer…
+call_ringing	Det ringer…
+call_in_other	I en annen samtale
+call_unreachable	Kan ikke nås akkurat nå
 
 # ——— Chat lines ———
 msg_preview_voice	Talemelding {time}

@@ -322,6 +322,9 @@ msg_banner_connecting	កំពុង​ភ្ជាប់ · {name}
 msg_banner_voice	ហៅ​ជា​សំឡេង · {name} · អ៊ិនគ្រីប​ពី​ចុង​ម្ខាង​ទៅ​ចុង​ម្ខាង
 msg_banner_video	ហៅ​ជា​វីដេអូ · {name} · អ៊ិនគ្រីប​ពី​ចុង​ម្ខាង​ទៅ​ចុង​ម្ខាង
 msg_calling	កំពុង​ហៅ…
+call_ringing	កំពុង​រោទ៍…
+call_in_other	កំពុង​ហៅ​ផ្សេង
+call_unreachable	មិន​អាច​ទាក់ទង​បាន​ឥឡូវ​នេះ
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	សារ​សំឡេង {time}

@@ -304,6 +304,9 @@ msg_banner_connecting	সংযোগ হচ্ছে · {name}
 msg_banner_voice	ভয়েস কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
 msg_banner_video	ভিডিও কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
 msg_calling	কল করা হচ্ছে…
+call_ringing	রিং হচ্ছে…
+call_in_other	অন্য কলে আছেন
+call_unreachable	এখন যোগাযোগ করা যাচ্ছে না
 msg_preview_voice	ভয়েস মেসেজ {time}
 msg_preview_available	উপলভ্য
 msg_preview_busy	ব্যস্ত

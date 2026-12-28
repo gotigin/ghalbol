@@ -322,6 +322,9 @@ msg_banner_connecting	در حال اتصال · {name}
 msg_banner_voice	تماس صوتی · {name} · رمزگذاری سرتاسری
 msg_banner_video	تماس تصویری · {name} · رمزگذاری سرتاسری
 msg_calling	در حال تماس…
+call_ringing	در حال زنگ خوردن…
+call_in_other	در تماس دیگری
+call_unreachable	اکنون در دسترس نیست
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	پیام صوتی {time}

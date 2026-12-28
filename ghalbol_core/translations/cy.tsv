@@ -304,6 +304,9 @@ msg_banner_connecting	Yn cysylltu · {name}
 msg_banner_voice	Galwad llais · {name} · Wedi'i hamgryptio o ben i ben
 msg_banner_video	Galwad fideo · {name} · Wedi'i hamgryptio o ben i ben
 msg_calling	Yn galw…
+call_ringing	Yn canu…
+call_in_other	Ar alwad arall
+call_unreachable	Does dim modd cysylltu nawr
 msg_preview_voice	Neges llais {time}
 msg_preview_available	Ar gael
 msg_preview_busy	Prysur

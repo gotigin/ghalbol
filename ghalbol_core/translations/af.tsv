@@ -322,6 +322,9 @@ msg_banner_connecting	Koppel · {name}
 msg_banner_voice	Stemoproep · {name} · End-tot-end-geënkripteer
 msg_banner_video	Video-oproep · {name} · End-tot-end-geënkripteer
 msg_calling	Bel tans…
+call_ringing	Lui…
+call_in_other	In ’n ander oproep
+call_unreachable	Kan nie nou bereik word nie
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Stemboodskap {time}

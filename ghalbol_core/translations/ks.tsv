@@ -304,6 +304,9 @@ msg_banner_connecting	جُڑان · {name}
 msg_banner_voice	وائس کال · {name} · اینڈ ٹو اینڈ انکرپٹڈ
 msg_banner_video	ویڈیو کال · {name} · اینڈ ٹو اینڈ انکرپٹڈ
 msg_calling	کال لگاونہٕ یِوان…
+call_ringing	گھنٹی چھِ وَزان…
+call_in_other	بیٚیہِ کالہِ منٛز
+call_unreachable	وۄنۍ چھُنہٕ رٲبطہٕ گژھان
 msg_preview_voice	وائس پیغام {time}
 msg_preview_available	دستیاب
 msg_preview_busy	مصروف

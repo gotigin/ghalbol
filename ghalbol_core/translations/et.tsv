@@ -304,6 +304,9 @@ msg_banner_connecting	Ühendamine · {name}
 msg_banner_voice	Häälkõne · {name} · Otsast lõpuni krüpteeritud
 msg_banner_video	Videokõne · {name} · Otsast lõpuni krüpteeritud
 msg_calling	Helistamine…
+call_ringing	Heliseb…
+call_in_other	Teises kõnes
+call_unreachable	Praegu pole kättesaadav
 msg_preview_voice	Häälsõnum {time}
 msg_preview_available	Saadaval
 msg_preview_busy	Hõivatud

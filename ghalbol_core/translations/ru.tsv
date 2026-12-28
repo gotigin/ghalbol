@@ -304,6 +304,9 @@ msg_banner_connecting	Соединение · {name}
 msg_banner_voice	Голосовой звонок · {name} · Сквозное шифрование
 msg_banner_video	Видеозвонок · {name} · Сквозное шифрование
 msg_calling	Вызов…
+call_ringing	Идут гудки…
+call_in_other	В другом разговоре
+call_unreachable	Сейчас недоступен
 msg_preview_voice	Голосовое сообщение {time}
 msg_preview_available	Доступен
 msg_preview_busy	Занят

@@ -304,6 +304,9 @@ msg_banner_connecting	Birikdirilýär · {name}
 msg_banner_voice	Sesli jaň · {name} · Başdan-aýak şifrlenen
 msg_banner_video	Wideo jaň · {name} · Başdan-aýak şifrlenen
 msg_calling	Jaň edilýär…
+call_ringing	Jaň kakylýar…
+call_in_other	Başga jaňda
+call_unreachable	Häzir habarlaşyp bolmaýar
 msg_preview_voice	Sesli habar {time}
 msg_preview_available	Elýeterli
 msg_preview_busy	Meşgul

@@ -322,6 +322,9 @@ msg_banner_connecting	Ana haɗawa · {name}
 msg_banner_voice	Kiran murya · {name} · An ɓoye daga farko zuwa ƙarshe
 msg_banner_video	Kiran bidiyo · {name} · An ɓoye daga farko zuwa ƙarshe
 msg_calling	Ana kira…
+call_ringing	Yana ƙara…
+call_in_other	Yana cikin wani kira
+call_unreachable	Ba a iya samunsa yanzu
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Saƙon murya {time}

@@ -322,6 +322,9 @@ msg_banner_connecting	Қосылуда · {name}
 msg_banner_voice	Дауыстық қоңырау · {name} · Ұштан-ұшқа шифрланған
 msg_banner_video	Бейнеқоңырау · {name} · Ұштан-ұшқа шифрланған
 msg_calling	Қоңырау шалынуда…
+call_ringing	Шырылдап жатыр…
+call_in_other	Басқа қоңырауда
+call_unreachable	Қазір байланысу мүмкін емес
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Дауыстық хабар {time}

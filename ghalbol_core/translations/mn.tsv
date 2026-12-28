@@ -304,6 +304,9 @@ msg_banner_connecting	Холбогдож байна · {name}
 msg_banner_voice	Дуут дуудлага · {name} · Төгсгөл хүртэл шифрлэгдсэн
 msg_banner_video	Видео дуудлага · {name} · Төгсгөл хүртэл шифрлэгдсэн
 msg_calling	Залгаж байна…
+call_ringing	Дуудаж байна…
+call_in_other	Өөр дуудлагатай
+call_unreachable	Одоогоор холбогдох боломжгүй
 msg_preview_voice	Дуут мессеж {time}
 msg_preview_available	Боломжтой
 msg_preview_busy	Завгүй

@@ -304,6 +304,9 @@ msg_banner_connecting	संयुज्यते · {name}
 msg_banner_voice	ध्वनि-आह्वानम् · {name} · आद्यन्त-गूढलिखितम्
 msg_banner_video	चलचित्र-आह्वानम् · {name} · आद्यन्त-गूढलिखितम्
 msg_calling	आह्वयति…
+call_ringing	घण्टा नदति…
+call_in_other	अन्यस्मिन् आह्वाने
+call_unreachable	इदानीं सम्पर्कः न शक्यते
 msg_preview_voice	ध्वनि-सन्देशः {time}
 msg_preview_available	उपलब्धः
 msg_preview_busy	व्यस्तः

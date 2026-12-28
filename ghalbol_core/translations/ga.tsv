@@ -304,6 +304,9 @@ msg_banner_connecting	Ag ceangal · {name}
 msg_banner_voice	Glao gutha · {name} · Criptithe ó cheann ceann
 msg_banner_video	Glao físe · {name} · Criptithe ó cheann ceann
 msg_calling	Ag glaoch…
+call_ringing	Ag bualadh…
+call_in_other	Ar ghlao eile
+call_unreachable	Ní féidir teagmháil a dhéanamh anois
 msg_preview_voice	Teachtaireacht ghutha {time}
 msg_preview_available	Ar fáil
 msg_preview_busy	Gnóthach

@@ -322,6 +322,9 @@ msg_banner_connecting	Turimo guhuza · {name}
 msg_banner_voice	Guhamagara mu ijwi · {name} · Bihishe kuva ku mpande zombi
 msg_banner_video	Guhamagara kuri videwo · {name} · Bihishe kuva ku mpande zombi
 msg_calling	Turimo guhamagara…
+call_ringing	Irimo gusona…
+call_in_other	Ari ku yindi telefoni
+call_unreachable	Ntabwo ashobora kuboneka ubu
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ubutumwa bw'ijwi {time}

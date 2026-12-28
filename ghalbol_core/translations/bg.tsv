@@ -304,6 +304,9 @@ msg_banner_connecting	Свързване · {name}
 msg_banner_voice	Гласово обаждане · {name} · Шифроване от край до край
 msg_banner_video	Видеообаждане · {name} · Шифроване от край до край
 msg_calling	Набиране…
+call_ringing	Звъни…
+call_in_other	В друг разговор
+call_unreachable	В момента няма връзка
 msg_preview_voice	Гласово съобщение {time}
 msg_preview_available	На линия
 msg_preview_busy	Зает

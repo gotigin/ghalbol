@@ -322,6 +322,9 @@ msg_banner_connecting	A estabelecer ligação · {name}
 msg_banner_voice	Chamada de voz · {name} · Cifrada ponto a ponto
 msg_banner_video	Videochamada · {name} · Cifrada ponto a ponto
 msg_calling	A ligar…
+call_ringing	A tocar…
+call_in_other	Noutra chamada
+call_unreachable	Não é possível contactar agora
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Mensagem de voz {time}

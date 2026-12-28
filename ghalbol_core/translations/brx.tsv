@@ -322,6 +322,9 @@ msg_banner_connecting	फोनांजाबगासिनो दं · {name
 msg_banner_voice	भइस कल · {name} · एन्ड-टु-एन्ड एनक्रिप्ट खालामनाय
 msg_banner_video	भिडिअ कल · {name} · एन्ड-टु-एन्ड एनक्रिप्ट खालामनाय
 msg_calling	कल खालामगासिनो दं…
+call_ringing	रिं जागासिनो दं…
+call_in_other	गुबुन कलआव दं
+call_unreachable	दा सोमोन्दो खालामनो हायाखै
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	भइस खौरां {time}

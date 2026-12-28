@@ -322,6 +322,9 @@ msg_banner_connecting	กำลัง​เชื่อมต่อ · {name}
 msg_banner_voice	โทร​ด้วย​เสียง · {name} · เข้ารหัส​ต้นทาง​ถึง​ปลายทาง
 msg_banner_video	วิดีโอ​คอล · {name} · เข้ารหัส​ต้นทาง​ถึง​ปลายทาง
 msg_calling	กำลัง​โทร…
+call_ringing	กำลัง​ดัง…
+call_in_other	กำลัง​คุย​สาย​อื่น
+call_unreachable	ติดต่อ​ไม่​ได้​ใน​ขณะ​นี้
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	ข้อความ​เสียง {time}

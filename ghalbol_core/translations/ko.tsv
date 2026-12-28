@@ -322,6 +322,9 @@ msg_banner_connecting	연결 중 · {name}
 msg_banner_voice	음성 통화 · {name} · 종단 간 암호화
 msg_banner_video	영상 통화 · {name} · 종단 간 암호화
 msg_calling	거는 중…
+call_ringing	벨이 울리는 중…
+call_in_other	다른 통화 중
+call_unreachable	지금은 연결할 수 없음
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	음성 메시지 {time}

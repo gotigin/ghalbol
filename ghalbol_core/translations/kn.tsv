@@ -304,6 +304,9 @@ msg_banner_connecting	ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ · 
 msg_banner_voice	ಧ್ವನಿ ಕರೆ · {name} · ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ
 msg_banner_video	ವೀಡಿಯೊ ಕರೆ · {name} · ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ
 msg_calling	ಕರೆ ಮಾಡಲಾಗುತ್ತಿದೆ…
+call_ringing	ರಿಂಗ್ ಆಗುತ್ತಿದೆ…
+call_in_other	ಬೇರೆ ಕರೆಯಲ್ಲಿದ್ದಾರೆ
+call_unreachable	ಈಗ ಸಂಪರ್ಕಿಸಲು ಆಗುತ್ತಿಲ್ಲ
 msg_preview_voice	ಧ್ವನಿ ಸಂದೇಶ {time}
 msg_preview_available	ಲಭ್ಯ
 msg_preview_busy	ಬ್ಯುಸಿ

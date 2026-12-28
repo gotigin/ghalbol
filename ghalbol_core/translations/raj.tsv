@@ -322,6 +322,9 @@ msg_banner_connecting	जुड़ रिया हां · {name}
 msg_banner_voice	वॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_banner_video	वीडियो कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_calling	कॉल कर रिया हां…
+call_ringing	घंटी बाजै है…
+call_in_other	दूजै कॉल माथै
+call_unreachable	अबार संपर्क कोनी हुय रैयो
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	वॉइस संदेसो {time}

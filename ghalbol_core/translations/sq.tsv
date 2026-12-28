@@ -322,6 +322,9 @@ msg_banner_connecting	Po lidhet · {name}
 msg_banner_voice	Thirrje zanore · {name} · E enkriptuar nga skaji në skaj
 msg_banner_video	Thirrje video · {name} · E enkriptuar nga skaji në skaj
 msg_calling	Po telefonohet…
+call_ringing	Po bie zilja…
+call_in_other	Në një thirrje tjetër
+call_unreachable	Nuk mund të kontaktohet tani
 
 # ——— Chat lines ———
 msg_preview_voice	Mesazh zanor {time}

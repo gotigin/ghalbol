@@ -304,6 +304,9 @@ msg_banner_connecting	जुड़ा करदा ऐ · {name}
 msg_banner_voice	वॉइस कॉल · {name} · एंड-टू-एंड इनक्रिप्टेड
 msg_banner_video	वीडियो कॉल · {name} · एंड-टू-एंड इनक्रिप्टेड
 msg_calling	कॉल करा करदे…
+call_ringing	घैंटी बज्जा करदी…
+call_in_other	दूई कॉल पर
+call_unreachable	हून संपर्क नेईं होई सकदा
 msg_preview_voice	वॉइस संदेश {time}
 msg_preview_available	उपलब्ध
 msg_preview_busy	रुझे दा

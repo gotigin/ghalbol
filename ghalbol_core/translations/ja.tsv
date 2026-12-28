@@ -322,6 +322,9 @@ msg_banner_connecting	接続中 · {name}
 msg_banner_voice	音声通話 · {name} · エンドツーエンド暗号化
 msg_banner_video	ビデオ通話 · {name} · エンドツーエンド暗号化
 msg_calling	発信中…
+call_ringing	呼び出し中…
+call_in_other	別の通話中
+call_unreachable	現在つながりません
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	ボイスメッセージ {time}
