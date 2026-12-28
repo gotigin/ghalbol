@@ -53,6 +53,8 @@ import java.util.ArrayList;
 public final class GhalbolCallActivity extends Activity {
     private static final String CHANNEL_ID = "ghalbol_calls";
     static final int NOTICE_ID = 71001;
+    /** A group of its own: otherwise Android bundles the call with the other GhalBol notices. */
+    static final String NOTICE_GROUP = "ghalbol_call";
     static final long[] VIBRATION = {0, 800, 1200};
     private static final int PERMISSION_REQUEST = 7100;
     private static final int NONE = 0;
@@ -212,6 +214,7 @@ public final class GhalbolCallActivity extends Activity {
                 .setContentTitle(title)
                 .setContentText(name)
                 .setCategory(Notification.CATEGORY_CALL)
+                .setGroup(NOTICE_GROUP)
                 .setOngoing(true)
                 .setContentIntent(
                         PendingIntent.getActivity(context, NOTICE_ID, toApp(context), flags))

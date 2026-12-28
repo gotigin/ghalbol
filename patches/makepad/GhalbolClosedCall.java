@@ -164,6 +164,7 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
                         .setContentTitle(title)
                         .setContentText(open)
                         .setCategory(Notification.CATEGORY_CALL)
+                        .setGroup(GhalbolCallActivity.NOTICE_GROUP)
                         .setVisibility(Notification.VISIBILITY_PUBLIC)
                         // The next signal for the same call must not start the ringtone anew.
                         .setOnlyAlertOnce(true)
