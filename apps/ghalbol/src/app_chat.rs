@@ -1518,6 +1518,8 @@ impl App {
         // A reopened app asks for the password before it is marked as locked.
         if self.session.is_some() {
             self.open_tapped_chat(cx);
+            #[cfg(target_os = "android")]
+            self.take_picked_files(cx);
             self.ask_for_shared(cx);
         }
         if self.page.is_empty() {

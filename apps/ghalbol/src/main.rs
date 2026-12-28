@@ -708,6 +708,10 @@ impl App {
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
                     host::leave_to_next_copy();
+                    #[cfg(target_os = "android")]
+                    if !host::window_ends_call() {
+                        self.leave_page_to_next_window();
+                    }
                     // The app can go on without a window.
                     self.session = None;
                     host::close_notices();

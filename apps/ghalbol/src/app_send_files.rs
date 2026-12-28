@@ -95,20 +95,27 @@ fn caption_that_fits(text: &str) -> &str {
     &text[..text.floor_char_boundary(host::MAX_CAPTION_BYTES)]
 }
 
+/// The page of a window that Android closed, and the account it belongs to.
+#[cfg(target_os = "android")]
+fn left_page() -> std::sync::MutexGuard<'static, Option<(String, FilesToSend)>> {
+    static LEFT: std::sync::Mutex<Option<(String, FilesToSend)>> = std::sync::Mutex::new(None);
+    LEFT.lock().unwrap_or_else(|p| p.into_inner())
+}
+
 impl App {
     /// A photo, the camera or the page before sending lies over the chat.
     pub(crate) fn chat_is_covered(&self) -> bool {
         !self.open_photo.is_empty() || self.files_to_send.is_some() || self.camera_page.is_some()
     }
 
-    /// Ask for photos and files for the chat with `peer`.
-    pub(crate) fn pick_files_to_send(&mut self, cx: &mut Cx, peer: &str) {
+    /// Ask for photos and files for `to`: the open chat, or everybody the page before sending is for.
+    pub(crate) fn pick_files_to_send(&mut self, cx: &mut Cx, to: Vec<String>) {
         #[cfg(target_os = "android")]
-        android_pick::pick_attachment(cx, peer);
+        android_pick::pick_attachment(cx, self.account_key(), to);
         #[cfg(not(target_os = "android"))]
         if let Some(paths) = rfd::FileDialog::new().pick_files() {
             let paths = paths.iter().map(|p| p.display().to_string()).collect();
-            self.open_files_to_send(cx, vec![peer.to_string()]);
+            self.open_files_to_send(cx, to);
             self.add_files_to_send(cx, paths);
         }
     }
@@ -196,16 +203,81 @@ impl App {
         }
     }
 
-    /// Android: keep what the system's dialog gave access to, then show it.
     #[cfg(target_os = "android")]
-    pub(crate) fn keep_picked_files(&mut self, cx: &mut Cx, peer: &str, picked: Vec<String>) {
-        // More for the page that is open, or the first ones for the open chat.
-        let more = self.files_to_send.is_some();
-        if picked.is_empty() || !more && (peer.is_empty() || !peer_public_key_eq(peer, &self.open_peer)) {
+    fn account_key(&self) -> String {
+        self.session.as_ref().map(|s| s.public_key_hex.clone()).unwrap_or_default()
+    }
+
+    /// Android: keep what the system's dialog gave access to, and show it in the chat it was chosen
+    /// for. It waits while something else has to be done first, such as the password. Nothing is sent.
+    #[cfg(target_os = "android")]
+    pub(crate) fn take_picked_files(&mut self, cx: &mut Cx) {
+        let mut waiting = android_pick::files_for();
+        if waiting.as_ref().is_none_or(|f| f.picked.is_empty()) || self.must_choose_copies || self.call_open {
             return;
         }
-        self.open_files_to_send(cx, vec![peer.to_string()]);
-        self.add_files_to_send(cx, picked);
+        let Some(files) = waiting.take_if(|f| {
+            let chat_is_open = matches!(f.to.as_slice(), [peer] if peer_public_key_eq(peer, &self.open_peer));
+            self.files_to_send.as_ref().map_or(!self.only_chat || chat_is_open, |page| page.to == f.to)
+        }) else {
+            return;
+        };
+        drop(waiting);
+        // Another account was opened instead.
+        if files.account != self.account_key() {
+            return;
+        }
+        if self.files_to_send.is_none() {
+            self.go_to_chat_of(cx, &files.to);
+            self.open_files_to_send(cx, files.to);
+        }
+        self.add_files_to_send(cx, files.picked);
+    }
+
+    /// The page before sending stands in front of its chat.
+    #[cfg(target_os = "android")]
+    fn go_to_chat_of(&mut self, cx: &mut Cx, to: &[String]) {
+        if !self.page.is_empty() {
+            self.close_sheet(cx);
+        }
+        if let [peer] = to
+            && !peer_public_key_eq(peer, &self.open_peer)
+        {
+            self.open_joined_peer_chat(cx, peer);
+        }
+    }
+
+    /// Android closes this window and makes a new one: the page goes on there, with its captions.
+    #[cfg(target_os = "android")]
+    pub(crate) fn leave_page_to_next_window(&mut self) {
+        if let Some(files) = self.files_to_send.take() {
+            *left_page() = Some((self.account_key(), files));
+        }
+    }
+
+    #[cfg(target_os = "android")]
+    pub(crate) fn show_page_of_window_before(&mut self, cx: &mut Cx) {
+        let Some((account, files)) = left_page().take() else {
+            return;
+        };
+        if account != self.account_key() {
+            return;
+        }
+        self.go_to_chat_of(cx, &files.to);
+        self.open_files_to_send(cx, files.to.clone());
+        self.files_to_send = Some(files);
+        self.paint_files_to_send(cx);
+    }
+
+    /// The page does not outlive a lock.
+    #[cfg(target_os = "android")]
+    pub(crate) fn forget_page_of_window_before(&mut self) {
+        let Some((_, files)) = left_page().take() else {
+            return;
+        };
+        for item in files.items {
+            drop_kept(&self.namespace, &item);
+        }
     }
 
     #[cfg(target_os = "android")]
@@ -363,8 +435,8 @@ impl App {
             }
             self.paint_files_to_send(cx);
         } else if self.ui.button(cx, ids!(send_files_add)).clicked(actions) {
-            let peer = files.to.first().cloned().unwrap_or_default();
-            self.pick_files_to_send(cx, &peer);
+            let to = files.to.clone();
+            self.pick_files_to_send(cx, to);
         } else if self.ui.button(cx, ids!(send_files_go)).pressed(actions) || field.returned(actions).is_some() {
             self.send_files(cx);
         }
