@@ -1714,6 +1714,8 @@ script_mod! {
                                     draw_text.text_style.font_size: 24
                                 }
                                 add_contact_button := HubDestBtn{ text: "Add contact" }
+                                // Above the names: that list can be long.
+                                blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
                                 contacts_list := View{
                                     width: Fill
                                     height: Fit
@@ -1739,7 +1741,6 @@ script_mod! {
                                         }
                                     }
                                 }
-                                blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
                             }
                             }
                         }

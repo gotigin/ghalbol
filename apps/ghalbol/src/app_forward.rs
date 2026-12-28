@@ -100,7 +100,7 @@ impl App {
         self.paint_who_gets(cx);
     }
 
-    fn paint_who_gets(&mut self, cx: &mut Cx) {
+    pub(crate) fn paint_who_gets(&mut self, cx: &mut Cx) {
         let Some(forward) = &self.forward else {
             return;
         };
@@ -116,7 +116,11 @@ impl App {
             mod.state.sheet_body = #(body)
             true
         });
-        for (person, on) in people {
+        let drawn = self.lists.people.of(people.len());
+        for (n, (person, on)) in people.into_iter().enumerate() {
+            if n >= drawn && !on {
+                continue;
+            }
             let sign = if on { menu_row::CHOSEN } else { menu_row::NOT_CHOSEN };
             let (name, pk) = (person.title, person.public_key_hex);
             script_eval!(cx, {
@@ -137,6 +141,7 @@ impl App {
             && let Some(forward) = &mut self.forward
         {
             forward.search = text;
+            self.lists.people = Default::default();
             self.paint_who_gets(cx);
         }
     }

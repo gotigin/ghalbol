@@ -13,7 +13,7 @@ const URGENT_WINDOW_MS: i64 = 60_000;
 /// Bound urgent map under adversarial disconnect floods.
 const MAX_URGENT_ENTRIES: usize = 4_096;
 /// Background rotation queue — same order of magnitude as contact roster caps.
-const MAX_BACKGROUND_LOOKUP_QUEUE: usize = 4_096;
+const MAX_BACKGROUND_LOOKUP_QUEUE: usize = 20_000;
 
 fn trim_urgent_map(g: &mut HashMap<String, i64>, now: i64) {
     g.retain(|_, at| now.saturating_sub(*at) <= URGENT_WINDOW_MS);
@@ -121,22 +121,10 @@ pub fn peers_for_lookup_tick(
     candidates.sort();
     if let Ok(mut q) = background_cursor().lock() {
         // Rotate: prefer those not recently swept.
-        if q.is_empty() {
-            for c in &candidates {
-                q.push_back(c.clone());
-            }
-        } else {
-            for c in &candidates {
-                if !q.iter().any(|x| x.eq_ignore_ascii_case(c)) {
-                    q.push_back(c.clone());
-                }
-            }
-            q.retain(|x| {
-                candidates
-                    .iter()
-                    .any(|c| c.eq_ignore_ascii_case(x))
-            });
-        }
+        let mut missing: std::collections::HashSet<String> =
+            candidates.iter().map(|c| c.to_ascii_lowercase()).collect();
+        q.retain(|x| missing.remove(&x.to_ascii_lowercase()));
+        q.extend(candidates.into_iter().filter(|c| missing.remove(&c.to_ascii_lowercase())));
         while q.len() > MAX_BACKGROUND_LOOKUP_QUEUE {
             q.pop_front();
         }
@@ -227,7 +215,7 @@ mod tests {
     #[test]
     fn background_queue_bounded_under_huge_roster() {
         reset_lookup_schedule_globals();
-        let all: Vec<String> = (0..5000).map(|i| format!("{:064x}", i + 100)).collect();
+        let all: Vec<String> = (0..MAX_BACKGROUND_LOOKUP_QUEUE + 100).map(|i| format!("{:064x}", i + 100)).collect();
         let _ = peers_for_lookup_tick(&[], &[], &all, &[]);
         let q_len = background_cursor()
             .lock()

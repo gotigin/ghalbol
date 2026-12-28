@@ -1,6 +1,6 @@
 //! Main connect worker loop — mDNS + TCP + Noise + mux.
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex};
 
@@ -837,12 +837,13 @@ fn spawn_scheduled_coord_dials(
     let mut all = session.list_dm_peer_wires();
     if let Some(ns) = session.app_namespace.as_deref() {
         if let Ok(contacts) = crate::contacts_v1::list_contacts(ns) {
-            for c in contacts {
-                if c.has_public_key() && !all.iter().any(|p| p.eq_ignore_ascii_case(&c.public_key_hex))
-                {
-                    all.push(c.public_key_hex);
-                }
-            }
+            let known: HashSet<String> = all.iter().map(|p| p.to_ascii_lowercase()).collect();
+            all.extend(
+                contacts
+                    .into_iter()
+                    .filter(|c| c.has_public_key() && !known.contains(&c.public_key_hex.to_ascii_lowercase()))
+                    .map(|c| c.public_key_hex),
+            );
         }
     }
     let connected: Vec<String> = all

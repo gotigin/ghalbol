@@ -9,6 +9,11 @@ use crate::p2p::native_log;
 
 static CHAT_ROOM_SESSION_AT_MS: AtomicI64 = AtomicI64::new(0);
 
+/// How often the clock of an open room is saved. Leaving it saves the exact time; this one counts
+/// only when the app ends without leaving.
+const SAVE_EVERY_MS: i64 = 10_000;
+static SAVED_AT_MS: AtomicI64 = AtomicI64::new(0);
+
 pub fn chat_room_session_at_ms() -> i64 {
     CHAT_ROOM_SESSION_AT_MS.load(Ordering::Relaxed)
 }
@@ -35,6 +40,7 @@ pub(crate) fn begin_chat_room_session(session: &SessionState, peer: &SessionPeer
     let Some(ns) = app_namespace(session) else {
         return;
     };
+    SAVED_AT_MS.store(now, Ordering::Relaxed);
     if let Err(e) = crate::contacts_v1::sync_chat_room_exit_at_ms(ns, peer, now) {
         native_log::debug("read_ack", format!("chat room session begin {peer}: {e}"));
     }
@@ -77,7 +83,26 @@ pub(crate) fn tick_chat_room_session_if_active(session: &SessionState) {
     let Some(ns) = app_namespace(session) else {
         return;
     };
-    let _ = crate::contacts_v1::sync_chat_room_exit_at_ms(ns, &fg_pk, now);
+    if !save_is_due(now, SAVED_AT_MS.load(Ordering::Relaxed)) {
+        return;
+    }
+    SAVED_AT_MS.store(now, Ordering::Relaxed);
+    let _ = crate::contacts_v1::keep_chat_room_exit_at_ms(ns, &fg_pk, now);
+}
+
+fn save_is_due(now_ms: i64, saved_at_ms: i64) -> bool {
+    // A clock that was set back must not stop the saving.
+    !(0..SAVE_EVERY_MS).contains(&(now_ms - saved_at_ms))
+}
+
+/// The room of `peer` was left when its clock stood at `at_ms`.
+pub(crate) fn end_chat_room_session(session: &SessionState, peer: &str, at_ms: i64) {
+    let Some(ns) = app_namespace(session) else {
+        return;
+    };
+    if let Err(e) = crate::contacts_v1::sync_chat_room_exit_at_ms(ns, peer, at_ms) {
+        native_log::debug("read_ack", format!("chat room session end {peer}: {e}"));
+    }
 }
 
 pub(crate) fn read_ack_cutoff_ms(session: &SessionState, peer: &SessionPeer) -> i64 {
@@ -121,6 +146,33 @@ mod tests {
         assert!(chat_room_session_at_ms() > 0);
         clear_chat_room_session();
         assert_eq!(chat_room_session_at_ms(), 0);
+    }
+
+    #[test]
+    fn an_open_room_is_saved_now_and_then_and_leaving_it_to_the_moment() {
+        let saves = (0..60_000).step_by(1_000).scan(0, |saved, now| {
+            let due = save_is_due(now, *saved);
+            if due {
+                *saved = now;
+            }
+            Some(due)
+        });
+        assert_eq!(saves.filter(|due| *due).count(), 5);
+        assert!(save_is_due(1_000, 900_000), "clock set back");
+
+        let _alone = crate::app_paths::test_storage_isolation_lock().lock().unwrap();
+        let dir = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
+        let ns = "com.ghalbol.test";
+        let cfg = crate::storage::StorageConfig::new(ns).with_override_data_dir(dir.path());
+        let me = crate::storage::create_or_unlock_identity_v1(&cfg, "river lamp").unwrap();
+        let peer = create_keystore_v1("pw", None).unwrap().1.identity_wire();
+        crate::contacts_v1::merge_discovered_peer_id(ns, &peer, "").unwrap();
+        let session = SessionState::new(me, &[], Some(ns.into())).unwrap();
+        end_chat_room_session(&session, &peer, 1_700_000_123_456);
+        let exit = crate::contacts_v1::chat_room_exit_at_ms(ns, &peer).unwrap();
+        crate::app_paths::clear_test_data_directory();
+        assert_eq!(exit, Some(1_700_000_123_456));
     }
 
     #[test]
