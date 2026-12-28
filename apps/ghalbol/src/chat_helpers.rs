@@ -479,20 +479,27 @@ pub(crate) mod android_pick {
     pub const QR_PICTURE: LiveId = live_id!(pick_qr_picture);
     pub const SAVED_FILE: LiveId = live_id!(pick_saved_file);
 
-    /// Chat that was open when Attach was tapped; the answer may arrive after a room switch.
-    static ATTACH_PEER: Mutex<String> = Mutex::new(String::new());
+    /// Files that were chosen to be sent, and for whom. Not in [`crate::App`]: Android can close the
+    /// window behind the dialog, and the new one may ask for the password first.
+    #[derive(Default)]
+    pub struct FilesFor {
+        /// The public key of the account that asked.
+        pub account: String,
+        pub to: Vec<String>,
+        /// Empty until the person has chosen.
+        pub picked: Vec<String>,
+    }
 
-    fn lock_attach_peer(m: &Mutex<String>) -> std::sync::MutexGuard<'_, String> {
-        match m.lock() {
-            Ok(g) => g,
-            Err(p) => p.into_inner(),
-        }
+    static FILES_FOR: Mutex<Option<FilesFor>> = Mutex::new(None);
+
+    pub fn files_for() -> std::sync::MutexGuard<'static, Option<FilesFor>> {
+        FILES_FOR.lock().unwrap_or_else(|p| p.into_inner())
     }
 
     pub enum Answer {
         Picked(LiveId, String),
         /// The dialog of [`pick_attachment`] lets the person choose more than one.
-        Several(LiveId, Vec<String>),
+        Several(Vec<String>),
         Cancelled(LiveId),
         /// The document that the save dialog made.
         SaveTo(LiveId, String),
@@ -535,20 +542,15 @@ pub(crate) mod android_pick {
         std::mem::take(&mut *TO_SAVE.lock().unwrap_or_else(|p| p.into_inner()))
     }
 
-    pub fn pick_attachment(cx: &mut Cx, peer: &str) {
-        *lock_attach_peer(&ATTACH_PEER) = peer.to_string();
+    pub fn pick_attachment(cx: &mut Cx, account: String, to: Vec<String>) {
+        *files_for() = Some(FilesFor { account, to, picked: Vec::new() });
         let dialog = FileDialog::new().set_id(ATTACHMENT).set_title(crate::i18n::tr("send_a_file"));
         cx.open_select_file_dialog(dialog.set_multiple(true));
-    }
-
-    pub fn take_attach_peer() -> String {
-        std::mem::take(&mut *lock_attach_peer(&ATTACH_PEER))
     }
 
     pub fn answer(action: &Action) -> Option<Answer> {
         match action.downcast_ref::<FileDialogAction>()? {
             FileDialogAction::FileSelected { id, paths } if *id == ATTACHMENT => Some(Answer::Several(
-                *id,
                 paths.iter().map(|p| p.to_string_lossy().into_owned()).collect(),
             )),
             FileDialogAction::FileSelected { id, paths } => Some(Answer::Picked(
