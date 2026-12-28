@@ -502,6 +502,11 @@ impl VideoEngine {
         self.flow.restart();
     }
 
+    /// The pictures share their path with the voice, and what queues there holds it up.
+    pub fn set_voice_first(&mut self, yes: bool) {
+        self.flow.set_voice_first(yes);
+    }
+
     /// The path's time without a queue, as far as known.
     pub fn best_rtt(&self) -> std::time::Duration {
         self.flow.best_rtt()

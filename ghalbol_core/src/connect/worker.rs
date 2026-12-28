@@ -19,6 +19,7 @@ use super::types::{
     SessionPeer,
 };
 use crate::p2p::native_log;
+use crate::reachability::patience;
 
 /// A question without an answer after this long is not coming back.
 const BRIDGE_QUESTION_LOST_MS: i64 = 60_000;
@@ -94,7 +95,7 @@ static NETWORK_CHANGED_MS: AtomicI64 = AtomicI64::new(0);
 /// noticed yet.
 const OWN_CHANGE_MS: i64 = 10_000;
 /// Otherwise the device with the larger key leaves the peer this long to ask.
-const REOPEN_BY_OTHER_MS: i64 = 2_000;
+const REOPEN_BY_OTHER: std::time::Duration = std::time::Duration::from_secs(2);
 /// Bridges for the running call that were offered while another one came up, see
 /// [`replaces_session`].
 static CROSSED_BRIDGES: Mutex<VecDeque<String>> = Mutex::new(VecDeque::new());
@@ -611,7 +612,7 @@ fn run_connect_upkeep(
                 // They ask because they have none: ours may be dead without our knowing.
                 let age = reg.session_age(&caller);
                 if !(for_this_call && replaces_session(has_crossed(&item.bridge_id), age)) {
-                    if ours_stays && age.is_some_and(|a| a < JUST_OPENED) {
+                    if ours_stays && age.is_some_and(|a| a < patience(JUST_OPENED)) {
                         // Older apps look for the relay on the bridge that they asked for last,
                         // for as long as it waits for us.
                         native_log::info("bridge", "declining the peer's bridge".to_string());
@@ -684,7 +685,7 @@ fn run_connect_upkeep(
 /// The peer of a running call asks only when it has lost its own end. But when both have asked at
 /// the same moment (`crossed`, or the session is only just there), the offer may be the other one.
 fn replaces_session(crossed: bool, age: Option<std::time::Duration>) -> bool {
-    !crossed && age.is_none_or(|a| a >= super::peer_session::BRIDGES_CROSS)
+    !crossed && age.is_none_or(|a| a >= patience(super::peer_session::BRIDGES_CROSS))
 }
 
 fn note_crossed(bridge_id: &str) {
@@ -706,7 +707,7 @@ fn has_crossed(bridge_id: &str) -> bool {
 /// `lost_ms`: how long the session has been missing; `changed_ms`: how long ago this device
 /// changed networks.
 fn asks_for_bridge(local_is_a: bool, lost_ms: i64, changed_ms: i64) -> bool {
-    local_is_a || changed_ms < OWN_CHANGE_MS || lost_ms >= REOPEN_BY_OTHER_MS
+    local_is_a || changed_ms < OWN_CHANGE_MS || lost_ms >= patience(REOPEN_BY_OTHER).as_millis() as i64
 }
 
 /// The connected call and its peer, if there is one.
@@ -774,7 +775,7 @@ fn reopen_call_session(
             call.call_id,
         );
         tokio::spawn(async move {
-            let _ = tokio::time::timeout(CALL_SESSION_REOPEN_LIMIT, open).await;
+            let _ = tokio::time::timeout(patience(CALL_SESSION_REOPEN_LIMIT), open).await;
             CALL_SESSION_REOPENING.store(false, Ordering::SeqCst);
         });
     }
@@ -855,8 +856,8 @@ fn call_session_is_dead(
     silence: Option<std::time::Duration>,
     age: Option<std::time::Duration>,
 ) -> bool {
-    silence.is_some_and(|s| s >= CALL_SESSION_SILENT_LIMIT)
-        && age.is_none_or(|a| a >= CALL_SESSION_START_LIMIT)
+    silence.is_some_and(|s| s >= patience(CALL_SESSION_SILENT_LIMIT))
+        && age.is_none_or(|a| a >= patience(CALL_SESSION_START_LIMIT))
 }
 
 fn spawn_scheduled_coord_dials(
@@ -1058,7 +1059,7 @@ mod call_session_tests {
         const LONG_AGO: i64 = 3_600_000;
         assert!(asks_for_bridge(true, 0, LONG_AGO));
         assert!(!asks_for_bridge(false, 0, LONG_AGO), "the peer asks");
-        assert!(asks_for_bridge(false, REOPEN_BY_OTHER_MS, LONG_AGO), "the peer has not noticed");
+        assert!(asks_for_bridge(false, REOPEN_BY_OTHER.as_millis() as i64, LONG_AGO), "the peer has not noticed");
         assert!(asks_for_bridge(false, 0, 1_000), "our own network changed");
     }
 

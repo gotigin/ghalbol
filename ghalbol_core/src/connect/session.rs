@@ -342,7 +342,8 @@ impl SessionState {
 
     pub(crate) fn note_bridge_join(&self, peer: &SessionPeer) {
         if let Ok(mut joins) = self.bridge_joins.lock() {
-            joins.retain(|_, at| at.elapsed() < BRIDGE_JOIN_TIME);
+            let time = crate::reachability::patience(BRIDGE_JOIN_TIME);
+            joins.retain(|_, at| at.elapsed() < time);
             joins.insert(peer.clone(), Instant::now());
         }
     }
@@ -351,7 +352,7 @@ impl SessionState {
     pub(crate) fn is_joining_bridge(&self, peer: &SessionPeer) -> bool {
         self.bridge_joins
             .lock()
-            .is_ok_and(|g| g.get(peer).is_some_and(|at| at.elapsed() < BRIDGE_JOIN_TIME))
+            .is_ok_and(|g| g.get(peer).is_some_and(|at| at.elapsed() < crate::reachability::patience(BRIDGE_JOIN_TIME)))
     }
 
     /// The call signals that still matter to the other side and have no connection to go out on,
@@ -437,6 +438,13 @@ impl SessionState {
                 })
             })
             .unwrap_or(false)
+    }
+
+    /// The peer said on `video_on` whether its way to our server is a slow one.
+    pub fn call_video_set_peer_slow(&self, call_id: &str, slow: bool) {
+        if let Some(e) = self.call_video.lock().ok().as_ref().and_then(|g| g.get(call_id)) {
+            e.controls.peer_slow.store(slow, Ordering::Relaxed);
+        }
     }
 
     /// True when this call's camera is currently off (receive-only or muted).
