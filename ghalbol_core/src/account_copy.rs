@@ -133,7 +133,13 @@ fn account_json(cfg: &StorageConfig, messages: bool) -> Result<Value, String> {
         })
         .collect();
     let settings = preferences_v1::export_for_copy(cfg).map_err(|e| e.to_string())?;
-    Ok(json!({ "contacts": contacts, "settings": settings }))
+    Ok(json!({ "contacts": contacts, "settings": settings, "messages": messages }))
+}
+
+/// Whether the copy was to take messages along, also when there were none yet. Copies of 1.1.0 do
+/// not say.
+pub(crate) fn wants_messages(account: &Value) -> bool {
+    account["messages"] == true
 }
 
 /// Chats as `{conversation: [message, …]}`, sealed, at most `max_bytes` long. When not all fit,

@@ -171,10 +171,18 @@ fn open(app_namespace: &str, source: CopySource, opener: &Opener<'_>) -> Result<
     };
     let Opened { identity, account, messages } = copies::open_and_keep_identity(&cfg, &files, opener)?;
     let session = install_unlocked(app_namespace, identity)?;
+    let with_messages = messages.is_some() || account.as_ref().is_some_and(copies::wants_messages);
     // The account is open now. Trouble with the rest must not look like a failure to get in, and
     // what Google gave back is kept until everything of it is here.
     match copies::put_back(&cfg, account, messages) {
-        Ok(()) if from_google => google.forget_found()?,
+        Ok(()) if from_google => {
+            google.forget_found()?;
+            // Else this copy stays at Google as it is, with today's password after the next one was
+            // chosen, or goes with the next backup.
+            if let Err(e) = set_copies(app_namespace, true, with_messages) {
+                crate::flow_log::warn("Copy", format!("copy not kept current: {e}"));
+            }
+        }
         Ok(()) => {}
         Err(e) => crate::flow_log::warn("Copy", format!("not everything was put back: {e}")),
     }
@@ -408,5 +416,32 @@ mod tests {
             // The agent deletes what Google holds only with this sign.
             assert_eq!(status.with_file_name("unwanted").is_file(), !on, "on: {on}");
         }
+    }
+
+    #[test]
+    fn an_account_that_google_gave_back_goes_on_being_copied() {
+        let _store = crate::dm_event_handler::tests::isolated_store(NS);
+        let me = crate::create_or_unlock_identity_v1(&cfg(NS), "pw").unwrap();
+        crate::session_runtime::install_unlocked_identity(me).unwrap();
+        let account = GoogleFiles::new(&cfg(NS)).unwrap().account();
+        // As after the app was removed and installed again.
+        let reinstall = || {
+            host::lock();
+            std::fs::rename(&account, account.with_file_name("found-account")).unwrap();
+            crate::delete_stored_identity_v1(&cfg(NS)).unwrap();
+        };
+        for messages in [true, false] {
+            host::set_copies(NS, true, messages).unwrap();
+            reinstall();
+            host::open_copy(NS, CopySource::Google, "pw").unwrap();
+            let kept = copies_get(&cfg(NS)).unwrap();
+            assert_eq!((kept.google, kept.messages), (true, messages));
+            assert!(account.is_file() && found_copy(NS).is_none());
+        }
+        crate::change_password_v1(&cfg(NS), "pw", "river lamp sofa").unwrap();
+        host::set_copies(NS, true, false).unwrap();
+        reinstall();
+        assert!(host::open_copy(NS, CopySource::Google, "pw").is_err());
+        host::open_copy(NS, CopySource::Google, "river lamp sofa").unwrap();
     }
 }
