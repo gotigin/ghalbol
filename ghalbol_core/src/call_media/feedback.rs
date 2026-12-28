@@ -11,12 +11,15 @@
 //!    and the sound is left alone.
 //! 3. **Lower.** The speaker gets quieter until the whistle fades. The volume comes back by itself.
 //!
-//! Until there is a suspect, the sound is not changed at all.
+//! All this only while the two devices can hear each other ([`NearnessCheck`]), or while nobody
+//! knows that yet and both are in the same network. The sound of any other call is never changed.
 
 use std::collections::VecDeque;
 use std::f32::consts::PI;
 use std::ops::RangeInclusive;
 
+use super::fourier::Fourier;
+use super::nearness::{Nearness, NearnessCheck};
 use super::{FRAME_MS, FRAME_SAMPLES, SAMPLE_RATE_HZ, log_audio_info};
 
 const FRAMES_PER_S: usize = 1000 / FRAME_MS as usize;
@@ -97,6 +100,9 @@ struct Heard {
 }
 
 pub struct FeedbackGuard {
+    nearness: NearnessCheck,
+    /// Both devices are in one local network.
+    same_network: bool,
     spectrum: Spectrum,
     state: State,
     /// The one clear tone of each of the last frames, if it had one.
@@ -129,6 +135,8 @@ pub struct FeedbackGuard {
 impl FeedbackGuard {
     pub fn new() -> Self {
         Self {
+            nearness: NearnessCheck::new(),
+            same_network: false,
             spectrum: Spectrum::new(),
             state: State::Listening,
             recent: VecDeque::with_capacity(RECENT + 1),
@@ -148,6 +156,27 @@ impl FeedbackGuard {
             shifting: false,
             last: Vec::new(),
             now: 0,
+        }
+    }
+
+    /// `pcm` is the next 20 ms of the microphone.
+    pub fn on_mic(&mut self, pcm: &[i16]) {
+        if pcm.len() == FRAME_SAMPLES {
+            self.nearness.on_mic(pcm);
+        }
+    }
+
+    pub fn set_same_network(&mut self, same: bool) {
+        self.same_network = same;
+    }
+
+    /// Whether a whistle is possible at all. Otherwise no sound is ever touched.
+    fn may_whistle(&self) -> bool {
+        match self.nearness.get() {
+            Nearness::Near => true,
+            Nearness::Apart => false,
+            // A whistle can begin before anybody has spoken.
+            Nearness::Unknown => self.same_network,
         }
     }
 
@@ -173,7 +202,9 @@ impl FeedbackGuard {
         if self.recent.len() == RECENT {
             self.recent.pop_front();
         }
-        self.recent.push_back(self.spectrum.clear_tone());
+        let clear = self.spectrum.clear_tone();
+        self.recent.push_back(clear);
+        self.nearness.on_received(pcm, clear.is_some());
         if self.shifting {
             self.shifted += 1;
         }
@@ -237,6 +268,9 @@ impl FeedbackGuard {
         let Some(Some(hz)) = self.recent.back().copied() else {
             return State::Listening;
         };
+        if !self.may_whistle() {
+            return State::Listening;
+        }
         let known = |f: &&mut (f32, usize)| (f.0 - hz).abs() < 2.0 * SAME_HZ;
         if let Some(foreign) = self.foreign.iter_mut().find(known) {
             if self.near.is_none() {
@@ -271,6 +305,9 @@ impl FeedbackGuard {
     }
 
     fn test(&mut self, mut suspect: Suspect) -> State {
+        if !self.may_whistle() {
+            return State::Listening;
+        }
         let hz = suspect.hz;
         for lap in LAPS {
             let (frames, share) = self.returned(lap, PROOF);
@@ -496,7 +533,7 @@ struct Spectrum {
     input: Vec<f32>,
     ring: Vec<f32>,
     window: Vec<f32>,
-    turns: Vec<(f32, f32)>,
+    fourier: Fourier,
     re: Vec<f32>,
     im: Vec<f32>,
     power: Vec<f32>,
@@ -520,7 +557,7 @@ impl Spectrum {
             input: vec![0.0; FILTER - 1],
             ring: vec![0.0; WINDOW],
             window: (0..WINDOW).map(|i| 0.5 - 0.5 * turn(i).cos()).collect(),
-            turns: (0..WINDOW / 2).map(|i| (-turn(i)).sin_cos()).collect(),
+            fourier: Fourier::new(WINDOW),
             re: vec![0.0; WINDOW],
             im: vec![0.0; WINDOW],
             power: vec![0.0; WINDOW / 2],
@@ -540,36 +577,9 @@ impl Spectrum {
             *re = x * w;
         }
         self.im.fill(0.0);
-        self.transform();
+        self.fourier.run(&mut self.re, &mut self.im);
         for (p, (re, im)) in self.power.iter_mut().zip(self.re.iter().zip(&self.im)) {
             *p = re * re + im * im;
-        }
-    }
-
-    /// Fourier transform of `re` and `im`, in place.
-    fn transform(&mut self) {
-        let (re, im) = (&mut self.re, &mut self.im);
-        let bits = WINDOW.trailing_zeros();
-        for i in 0..WINDOW {
-            let j = i.reverse_bits() >> (usize::BITS - bits);
-            if j > i {
-                re.swap(i, j);
-                im.swap(i, j);
-            }
-        }
-        let mut half = 1;
-        while half < WINDOW {
-            for start in (0..WINDOW).step_by(2 * half) {
-                for k in 0..half {
-                    let (sin, cos) = self.turns[k * (WINDOW / 2 / half)];
-                    let (i, j) = (start + k, start + k + half);
-                    let (a, b) = (re[j] * cos - im[j] * sin, re[j] * sin + im[j] * cos);
-                    (re[j], im[j]) = (re[i] - a, im[i] - b);
-                    re[i] += a;
-                    im[i] += b;
-                }
-            }
-            half *= 2;
         }
     }
 
@@ -727,6 +737,7 @@ mod tests {
     /// one's microphone, clean-up and codec. Returns the loudness of each played frame.
     fn call_side_by_side(gain: f32, frames: usize, apart_at: usize, guarded: bool) -> Vec<f32> {
         let mut guard = FeedbackGuard::new();
+        guard.set_same_network(true);
         let mut peer = CallAec::new();
         let mut encoder = OpusEncoderCodec::new().unwrap();
         let mut decoder = OpusDecoderCodec::new().unwrap();
@@ -802,7 +813,12 @@ mod tests {
     /// Play `sound` (sample number to value from -1 to 1) without a loop. Returns the largest
     /// lowering, and the number of changed frames.
     fn play_foreign(seconds: usize, sound: impl Fn(usize) -> f32) -> (f32, usize) {
+        play_in_network(true, seconds, sound)
+    }
+
+    fn play_in_network(same: bool, seconds: usize, sound: impl Fn(usize) -> f32) -> (f32, usize) {
         let mut guard = FeedbackGuard::new();
+        guard.set_same_network(same);
         let (mut cut, mut changed) = (0f32, 0);
         for frame in 0..seconds * FRAMES_PER_S {
             let pcm: Vec<i16> = (0..FRAME_SAMPLES)
@@ -832,6 +848,13 @@ mod tests {
                 }
             };
             assert_eq!(play_foreign(20, beeps).0, 0.0, "beeps at {hz} Hz");
+        }
+    }
+
+    #[test]
+    fn nothing_from_another_network_is_changed() {
+        for hz in [440.0, 1_000.0, 2_730.0] {
+            assert_eq!(play_in_network(false, 20, |n| sine(n, hz)), (0.0, 0));
         }
     }
 

@@ -129,6 +129,7 @@ pub async fn run_media_session(
     let mut small = false;
     let mut aec = super::aec::CallAec::new();
     let mut feedback = super::feedback::FeedbackGuard::new();
+    let mut link = None;
     let frame_time = Duration::from_millis(super::FRAME_MS as u64);
     // When the next frame of each is due, and when we stop waiting for it.
     let mut mic_due = Instant::now();
@@ -173,6 +174,7 @@ pub async fn run_media_session(
                             &frame
                         };
                         if src.len() == FRAME_SAMPLES {
+                            feedback.on_mic(src);
                             let cleaned = aec.clean_capture(src);
                             send(&mut engine, if waiting() { &silence } else { &cleaned });
                             mic_due = Instant::now() + frame_time;
@@ -258,6 +260,10 @@ pub async fn run_media_session(
                 let only_voice = crate::call_servers::video_limit_bps(&controls.call_id) == Some(0);
                 if std::mem::replace(&mut small, only_voice) != only_voice {
                     engine.set_small(only_voice);
+                }
+                let link_now = crate::call_direct::link_id(&controls.call_id);
+                if std::mem::replace(&mut link, link_now) != link_now {
+                    feedback.set_same_network(crate::call_direct::is_same_network(&controls.call_id));
                 }
             }
         }

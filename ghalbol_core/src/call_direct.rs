@@ -353,6 +353,25 @@ pub fn link_id(call_id: &str) -> Option<usize> {
     link_in_use(call_id).map(|link| link.conn.stable_id())
 }
 
+/// The media goes directly to a device in our own network, such as the same Wi-Fi.
+pub fn is_same_network(call_id: &str) -> bool {
+    link_for(call_id, Way::Direct).is_some_and(|link| {
+        let own: Vec<IpAddr> = local_addrs(0).iter().map(SocketAddr::ip).collect();
+        shares_network(link.conn.remote_address().ip(), &own)
+    })
+}
+
+fn shares_network(peer: IpAddr, own: &[IpAddr]) -> bool {
+    match peer.to_canonical() {
+        // Such an address can be reached only from inside.
+        IpAddr::V4(v4) => v4.is_private(),
+        IpAddr::V6(v6) => own.iter().any(|ip| match ip {
+            IpAddr::V6(mine) => mine.octets()[..8] == v6.octets()[..8],
+            IpAddr::V4(_) => false,
+        }),
+    }
+}
+
 /// What the way over UDP takes there and back at the moment, with its queue.
 pub fn rtt(call_id: &str) -> Duration {
     link_in_use(call_id).map_or(Duration::ZERO, |link| link.conn.rtt())
@@ -1569,6 +1588,22 @@ mod tests {
         tokio::time::timeout(Duration::from_secs(5), task).await.expect("stops").unwrap();
         allowed.store(true, Ordering::Relaxed);
         assert!(slots().lock().unwrap().get(&("hidden-2".into(), Way::Direct)).is_none());
+    }
+
+    #[test]
+    fn a_device_in_the_same_network_is_recognized() {
+        let ip = |s: &str| s.parse::<IpAddr>().unwrap();
+        let own = [ip("192.168.1.5"), ip("2001:db8:1:2::5")];
+        for (peer, same) in [
+            ("192.168.1.9", true),
+            ("::ffff:192.168.1.9", true),
+            ("2001:db8:1:2:aaaa::9", true),
+            ("2001:db8:1:3::9", false),
+            ("203.0.113.9", false),
+            ("::ffff:203.0.113.9", false),
+        ] {
+            assert_eq!(shares_network(ip(peer), &own), same, "{peer}");
+        }
     }
 
     fn loopback(port: u16) -> Vec<SocketAddr> {

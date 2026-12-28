@@ -85,8 +85,19 @@ When two devices in one call are near each other, each microphone hears the othe
 sound goes round (speaker, air, the other microphone, network, speaker) and grows into a whistle as
 soon as a lap makes it louder. AEC3 cannot remove it, because its reference is only the device's own
 speaker. WebRTC has nothing against it either; meeting apps find out that devices share a room and
-mute one of them. `call_media/feedback.rs` works on each device by itself, on the sound that is about
-to be played:
+mute one of them. Each device works by itself, in two parts.
+
+**Can the devices hear each other?** `call_media/nearness.rs` only listens. A voice between two near
+devices reaches this microphone directly and arrives from the other device one network delay later.
+Once a second it looks for the last 1.4 s of received sound in what the microphone heard 40 to 680 ms
+earlier (cross-correlation with equal weight for each pitch). Three matching delays among six looks
+mean *near*, five looks in a row without a match mean *apart*. The echo of the own speaker does not
+count, because it comes after the received sound. A muted microphone tells nothing.
+
+**Stop the whistle:** `call_media/feedback.rs` works on the sound that is about to be played, and only
+while the devices are *near*, or while that is not known yet and the call goes directly inside one
+local network. After about 4 s of nothing but a steady tone, *apart* is no longer trusted, because the
+devices may have been brought together. **All other calls are played exactly as they arrive.**
 
 1. **Suspect:** a clear tone holds its pitch, or the last second repeats itself after one lap.
 2. **Prove:** playback moves up by 12 Hz. A whistle moves up again with every lap, because it is our
@@ -96,21 +107,28 @@ to be played:
    the volume comes back by 1 dB per second. If the whistle returns, the wait doubles, up to a minute,
    and the volume waits once more just before the point where it returned.
 
-Until there is a suspect the samples are not changed. The dialing tones do not pass the guard. The App
-log says `whistle between two devices: … Hz, … ms a lap, speaker lowered by … dB`. There is no setting.
+The dialing tones do not pass the guard. The App log says `the two devices hear each other, … ms
+apart` or `the two devices do not hear each other`, and `whistle between two devices: … Hz, … ms a lap,
+speaker lowered by … dB`. There is no setting.
 
 Each device protects its own loudspeaker, so with an older version on one side the whistle can go on
 there.
 
 Measured in a simulation (both canceller chains, Opus, rooms with random resonances, changing network
-delay), with recorded speech, music and noises through the whole chain:
+delay), with recorded sound through the whole chain:
 
-- Three hours of speech in 12 languages and 15 minutes of music: never lowered. About 1% of the speech
-  and 3% of the music were moved by 12 Hz for a test.
-- Two hours of single noises (alarms, sirens, engines, animals): lowered by mistake in four recordings,
-  among them an alarm clock, a siren and a vacuum cleaner. The volume came back by itself.
-- A whistle, once proven, fades within about half a second. From the first loud moment it takes about
-  2 to 3 s, sometimes longer, instead of going on.
+- Distant devices, one minute per call and 8 hours of played sound (speech in 12 languages, music,
+  alarms and other noises, single notes): never lowered. Five tests by 12 Hz of about a second, four of
+  them in single notes, after a chance match had looked like *near*.
+- Devices in one network but in different rooms: in 96 minutes of noises 18 such tests, and lowered by
+  mistake once. The volume came back by itself.
+- Near devices with speech were recognized after 3 to 6 s, distant ones usually after 5 to 20 s.
+- Near devices, speaker turned up during the talk: 3 to 7 s of whistle in the middle case instead of
+  14 to 20 s of 24. In one network, also when it begins in silence or while the devices are brought
+  together: about 2 to 6 s.
+- **Limit:** near devices that are not in one network (one on mobile data, or a call through the
+  server) are protected only once they were recognized as near. A whistle that begins before that goes
+  on as it did without the guard.
 
 **Crates (proven 1:1-P2P-over-QUIC references, June 2026): `voicemcu`, `proscenium`, `aura`, `occupyashanti/echo`.** All four run **Opus over a direct QUIC connection** (datagrams or length-prefixed streams) with a small jitter buffer + Opus PLC — i.e. exactly this engine's shape. The GhalBol voice engine was built from this pattern (`audiopus` + `cpal` + `ringbuf` + in-house jitter + per-frame AES-GCM).
 
@@ -287,7 +305,8 @@ See [DESIGN.md](DESIGN.md) § Calls and § Process. Summary:
 3. In the App log, look for `call_media` `start … / inbound media stream / sent=N recv=M`.
 4. If the peer hears nothing, grant the microphone permission and place the call again.
 5. Put both devices next to each other on loudspeaker at full volume. A whistle must fade within a few
-   seconds, and the volume must come back after the devices are apart.
+   seconds, and the volume must come back after the devices are apart. With the devices in different
+   rooms, the log must say that they do not hear each other, and nothing may be lowered.
 
 **Engine ↔ platform contract (for P2/P4):** the engine is driven by three calls —
 `on_capture(pcm)->wire` (from the audio capture callback), `on_wire(bytes)` (from
