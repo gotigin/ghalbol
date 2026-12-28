@@ -140,6 +140,9 @@ impl App {
             old.map_or(new.clone(), |old| format!("{old}\n\n{new}"))
         } else if key_file {
             let mut lines = vec![i18n::tr("key_file_found")];
+            if self.other_key {
+                lines = vec![i18n::tr("msg_key_other_identity"), i18n::tr("fresh_body")];
+            }
             if setup {
                 lines.push(i18n::tr("key_no_copy"));
             }
@@ -788,6 +791,10 @@ impl App {
         self.key_file = None;
         self.forgot = false;
         self.confirm_delete = false;
+        // Back to the account that was left for this key.
+        if std::mem::take(&mut self.other_key) && self.bring_back_account(cx) {
+            return;
+        }
         self.reset_unlock_screen(cx);
     }
 
@@ -1113,6 +1120,7 @@ impl App {
         if !std::mem::take(&mut self.key_shown) {
             return;
         }
+        host::secret_shown(false);
         self.key_text.clear();
         if self.confirm_delete {
             self.reset_unlock_screen(cx);
@@ -1168,6 +1176,7 @@ impl App {
                 });
                 self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &text);
                 self.key_shown = true;
+                host::secret_shown(true);
                 self.key_text = text;
                 self.ui.button(cx, ids!(unlock_button)).set_text(cx, &i18n::tr("key_save"));
             }
@@ -1464,7 +1473,8 @@ impl App {
         self.must_choose_copies = false;
         self.owner_here = false;
         self.key_file_due = false;
-        self.file_to_save.clear();
+        #[cfg(target_os = "android")]
+        drop(android_pick::take_to_save());
         self.ask_fingerprint = true;
         self.forget_messages(cx);
         self.use_key = false;
@@ -2063,16 +2073,58 @@ impl App {
         }
     }
 
+    /// Android closed the window that asked where the file goes. This one, which may ask for the
+    /// password first, saves it all the same, and goes on where it is.
+    #[cfg(target_os = "android")]
+    fn save_for_window_before(&mut self, cx: &mut Cx, id: LiveId, uri: &str, bytes: &[u8]) {
+        let account = id == android_pick::ACCOUNT_FILE;
+        let saved = host::write_picked_file(uri, bytes).and_then(|()| {
+            if account { host::note_account_file_saved(&self.namespace) } else { Ok(()) }
+        });
+        let text = saved.as_ref().map_or_else(|e| i18n::shown_error(e), |()| i18n::tr("saved_prefix"));
+        if asks_for_password(self.session.is_some(), self.ui_locked) {
+            self.show_identity_status(cx, &text);
+        } else if self.page == "copies" {
+            match saved {
+                Ok(()) => self.sync_sheet_body_text(cx, &text),
+                Err(e) => self.show_copies_error(cx, &e),
+            }
+        } else {
+            self.show_call_line(cx, text);
+        }
+    }
+
     #[cfg(target_os = "android")]
     pub(crate) fn on_android_pick(&mut self, cx: &mut Cx, answer: android_pick::Answer) {
         use android_pick::Answer;
-        if let Answer::SaveTo(_, uri) = &answer {
+        if let Answer::SaveTo(id, uri) = &answer {
             // The dialog's own name field leaves its keyboard over the app.
             Self::close_keyboard(cx);
-            if self.ui_locked {
-                // Nothing may be read now, so this only removes the empty document again.
-                let _ = host::save_attachment_to("", uri);
+            // Whoever was away too long can't take a file along.
+            self.lock_after_long_away(cx);
+            let asked = std::mem::take(&mut self.asked_where);
+            if *id != android_pick::SAVED_FILE {
+                let bytes = android_pick::take_to_save();
+                if bytes.is_empty() {
+                    host::remove_document(uri);
+                } else if asked && !self.ui_locked {
+                    match *id {
+                        android_pick::CONTACTS_FILE => self.write_contacts_file(cx, uri),
+                        android_pick::KEY_FILE => self.write_key_file(cx, uri, &bytes),
+                        _ => self.write_account_file(cx, uri, &bytes),
+                    }
+                } else {
+                    self.save_for_window_before(cx, *id, uri, &bytes);
+                }
+                return;
             }
+            if self.ui_locked || self.attachment_to_save.is_empty() {
+                host::remove_document(uri);
+                return;
+            }
+        }
+        if let Answer::Cancelled(_) = &answer {
+            drop(android_pick::take_to_save());
         }
         if self.ui_locked {
             return;
@@ -2085,20 +2137,11 @@ impl App {
             Answer::Picked(id, uri) if id == android_pick::ACCOUNT_FILE => {
                 self.use_account_file(cx, &uri);
             }
-            Answer::SaveTo(id, uri) if id == android_pick::SAVED_FILE => {
-                self.save_file_to(cx, &uri);
-            }
+            Answer::SaveTo(_, uri) => self.save_file_to(cx, &uri),
             Answer::Picked(id, uri) if id == android_pick::CONTACTS_FILE => self.use_contacts_file(cx, &uri),
-            Answer::SaveTo(id, uri) if id == android_pick::CONTACTS_FILE => self.write_contacts_file(cx, &uri),
-            Answer::SaveTo(id, uri) if id == android_pick::KEY_FILE => self.write_key_file(cx, &uri),
-            Answer::SaveTo(_, uri) => {
-                let bytes = std::mem::take(&mut self.file_to_save);
-                self.write_account_file(cx, &uri, &bytes);
-            }
             Answer::Picked(id, uri) if id == android_pick::QR_PICTURE => {
                 self.join_from_qr_picture(cx, &uri);
             }
-            Answer::Cancelled(id) if id == android_pick::KEY_FILE => self.file_to_save.clear(),
             Answer::Cancelled(id) if id == android_pick::ATTACHMENT => {
                 let _ = android_pick::take_attach_peer();
             }

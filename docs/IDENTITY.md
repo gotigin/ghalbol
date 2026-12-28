@@ -136,7 +136,7 @@ The key leaves the screen, and the app's memory of what is shown, with its page.
 
 `GhalBol private key <date>.txt` holds what the page shows: that anyone with the key can control the account, the algorithm, and the key in 64 hex signs. It is plain text and can be printed or written down. Anyone who has the file can open the account, and the app says so in one sentence where it is chosen; there is no second question. The app never writes this file by itself, and the key goes into no Google copy in this form.
 
-The file opens the account like the typed key does: with **Use my account file** on the first screen, under **Forgot password?** and on **Welcome back**. It works for every kind of copy, also from earlier versions. The person then chooses a new password. If an account on the device or a chosen account file belongs to another key, the app says so and changes nothing.
+The file opens the account like the typed key does: with **Use my account file** on the first screen, under **Forgot password?** and on **Welcome back**. It works for every kind of copy, also from earlier versions. The person then chooses a new password. If a chosen account file belongs to another key, the app says so and changes nothing. If the account on the device does, the app says so and that this account stays on the device; the key then opens its own account, and **Back** returns to the one that was there.
 
 Reading does not depend on the language it was written in: the text must hold exactly one run of 64 hex signs and name exactly one algorithm (UTF-8 or UTF-16, up to 16 KB).
 

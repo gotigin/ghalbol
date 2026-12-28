@@ -93,7 +93,11 @@ impl App {
     }
 
     fn show_contacts_file_error(&mut self, cx: &mut Cx, error: &str) {
-        let body = format!("{}\n\n{}", i18n::shown_error(error), self.contacts_file_body(&self.page));
+        self.say_over_contacts_body(cx, &i18n::shown_error(error));
+    }
+
+    fn say_over_contacts_body(&mut self, cx: &mut Cx, line: &str) {
+        let body = format!("{line}\n\n{}", self.contacts_file_body(&self.page));
         self.sync_sheet_body_text(cx, &body);
     }
 
@@ -131,7 +135,8 @@ impl App {
                 if typed.is_empty() {
                     self.ui.text_input(cx, ids!(paste_input)).set_key_focus(cx);
                 } else if let Some(file) = self.contacts_file.chosen.clone() {
-                    self.clear_contacts_file_error(cx);
+                    // Takes a moment on a slow phone.
+                    self.say_over_contacts_body(cx, &i18n::tr("unlocking"));
                     bg_jobs::start_contacts_import(self.namespace.clone(), file, typed);
                 }
             }
@@ -194,7 +199,11 @@ impl App {
     fn ask_where_contacts_go(&mut self, cx: &mut Cx) {
         let name = host::contacts_file_name(self.page == LOCK);
         #[cfg(target_os = "android")]
-        android_pick::ask_where_to_save(cx, android_pick::CONTACTS_FILE, name);
+        {
+            self.asked_where = true;
+            android_pick::keep_to_save(self.contacts_file.to_save.0.clone());
+            android_pick::ask_where_to_save(cx, android_pick::CONTACTS_FILE, name);
+        }
         #[cfg(not(target_os = "android"))]
         if let Some(path) = rfd::FileDialog::new().set_file_name(name).save_file() {
             self.write_contacts_file(cx, &path.display().to_string());

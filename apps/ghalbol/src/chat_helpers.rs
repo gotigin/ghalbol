@@ -508,9 +508,27 @@ pub(crate) mod android_pick {
         cx.open_select_file_dialog(dialog);
     }
 
-    /// Ask where a file goes.
+    /// Ask where a file goes. What it will hold is kept with [`keep_to_save`].
     pub fn ask_where_to_save(cx: &mut Cx, id: LiveId, name: String) {
-        cx.open_save_file_dialog(FileDialog::new().set_id(id).set_filename(name));
+        let text = name.ends_with(".txt");
+        let mut dialog = FileDialog::new().set_id(id).set_filename(name);
+        if text {
+            dialog = dialog.add_filter(String::new(), vec!["txt".into()]);
+        }
+        cx.open_save_file_dialog(dialog);
+    }
+
+    /// Content for the place that the save dialog asks for. Not in [`crate::App`]: Android can close the
+    /// window behind the dialog, and the answer comes to a new one.
+    static TO_SAVE: Mutex<Vec<u8>> = Mutex::new(Vec::new());
+
+    pub fn keep_to_save(bytes: Vec<u8>) {
+        *TO_SAVE.lock().unwrap_or_else(|p| p.into_inner()) = bytes;
+    }
+
+    /// Empty after **Lock** or when the dialog was cancelled.
+    pub fn take_to_save() -> Vec<u8> {
+        std::mem::take(&mut *TO_SAVE.lock().unwrap_or_else(|p| p.into_inner()))
     }
 
     pub fn pick_attachment(cx: &mut Cx, peer: &str) {
@@ -533,7 +551,9 @@ pub(crate) mod android_pick {
                 *id,
                 paths.first()?.to_string_lossy().into_owned(),
             )),
-            FileDialogAction::FileCancelled { id } => Some(Answer::Cancelled(*id)),
+            FileDialogAction::FileCancelled { id } | FileDialogAction::SaveFileCancelled { id } => {
+                Some(Answer::Cancelled(*id))
+            }
             FileDialogAction::SaveFileSelected { id, path } => {
                 Some(Answer::SaveTo(*id, path.to_string_lossy().into_owned()))
             }
