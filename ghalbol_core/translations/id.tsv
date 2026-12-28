@@ -416,6 +416,8 @@ key_opens	Kunci pribadi Anda dengan algoritmanya membuka akun Anda dan setiap sa
 key_no_copy	Kunci saja tidak mengembalikan kontak dan pesan. Jika Anda juga punya file dengan kata sandi, pilih file itu dulu.
 fresh_body	Akun lama Anda tetap ada di perangkat ini. Kata sandi atau kunci pribadinya akan membukanya lagi.
 copy_or_new	Anda bisa membuka lagi akun lama Anda atau mulai dengan yang baru.
+accounts_choose	Kata sandi ini membuka lebih dari satu akun. Pilih salah satu.
+account_used	Terakhir dipakai: {when}
 old_delete	Hapus akun lama
 old_delete_body	Akun lama Anda akan dihapus dari perangkat ini dan dari cadangan Google Anda. Tidak ada yang bisa membatalkannya, bahkan kami. File akun yang Anda simpan tetap bisa membukanya.
 copy_delete_waits	Ponsel Anda menghapus salinan lama di Google bersama pencadangan berikutnya, biasanya dalam beberapa jam. Simpan aplikasi ini sampai saat itu, atau akun lama bisa muncul lagi.

@@ -21,6 +21,7 @@ mod field_room;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
+mod app_accounts;
 mod app_actions;
 mod app_ask_password;
 mod app_call;
@@ -344,6 +345,11 @@ pub struct App {
     #[cfg(target_os = "android")]
     #[rust]
     asked_where: bool,
+    /// The typed password opens all of these, and one is to be chosen.
+    #[rust]
+    accounts: Vec<host::AccountHere>,
+    #[rust]
+    seen_account: f64,
     /// The chosen key file is of another account than the one on this device, which was left for it.
     #[rust]
     other_key: bool,
@@ -563,6 +569,10 @@ impl AppMain for App {
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
                     languages: []
+                    // Several accounts with the typed password.
+                    accounts: []
+                    account: ""
+                    account_gen: 0
                     asks: []
                     ask: ""
                     ask_gen: 0
@@ -833,6 +843,9 @@ impl App {
         if matches!(event, Event::Background) {
             self.close_camera_page(cx);
             self.end_live();
+            if !asks_for_password(self.session.is_some(), self.ui_locked) {
+                host::note_used(&self.namespace);
+            }
         }
         if self.divider_pointer(cx, event) {
             return;
@@ -900,6 +913,7 @@ impl App {
             self.fit_composer(cx);
             self.show_last_words(cx);
             self.sync_camera_button(cx);
+            self.sync_copies_action(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
@@ -913,6 +927,7 @@ impl App {
         self.sync_play(cx);
         self.sync_language(cx);
         self.sync_ask_password(cx);
+        self.open_tapped_account(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
             let due = take_signal();

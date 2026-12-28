@@ -80,6 +80,7 @@ impl App {
         #[cfg(target_os = "android")]
         {
             self.asked_where = true;
+            self.leave_offer_to_next_window(cx);
             android_pick::keep_to_save(bytes);
             android_pick::ask_where_to_save(cx, android_pick::KEY_FILE, host::key_file_name());
         }

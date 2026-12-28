@@ -438,6 +438,8 @@ key_opens	Twój klucz prywatny wraz z algorytmem otwiera Twoje konto i każdą j
 key_no_copy	Sam klucz nie przywraca kontaktów i wiadomości. Jeśli masz też plik z hasłem, najpierw wybierz ten plik.
 fresh_body	Twoje stare konto zostanie na tym urządzeniu. Jego hasło lub klucz prywatny otworzy je ponownie.
 copy_or_new	Możesz ponownie otworzyć stare konto albo zacząć z nowym.
+accounts_choose	To hasło otwiera więcej niż jedno konto. Wybierz jedno.
+account_used	Ostatnio używane: {when}
 old_delete	Usuń stare konto
 old_delete_body	Twoje stare konto zostanie usunięte z tego urządzenia i z Twojej kopii zapasowej Google. Nikt nie może tego cofnąć, nawet my. Zapisany przez Ciebie plik konta nadal je otworzy.
 copy_delete_waits	Telefon usunie starą kopię w Google przy następnej kopii zapasowej, zwykle w ciągu kilku godzin. Do tego czasu nie usuwaj aplikacji, bo stare konto może wrócić.

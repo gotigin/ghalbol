@@ -438,6 +438,8 @@ key_opens	Özel anahtarınız, algoritmasıyla birlikte hesabınızı ve onun he
 key_no_copy	Anahtar tek başına kişileri ve mesajları geri getirmez. Parolalı bir dosyanız da varsa önce o dosyayı seçin.
 fresh_body	Eski hesabınız bu cihazda kalır. Onun parolası veya özel anahtarı onu yeniden açar.
 copy_or_new	Eski hesabınızı yeniden açabilir veya yeni bir hesapla başlayabilirsiniz.
+accounts_choose	Bu parola birden fazla hesabı açıyor. Birini seçin.
+account_used	Son kullanım: {when}
 old_delete	Eski hesabı sil
 old_delete_body	Eski hesabınız bu cihazdan ve Google yedeğinizden silinecek. Bunu kimse geri alamaz, biz bile. Kaydettiğiniz bir hesap dosyası onu yine de açar.
 copy_delete_waits	Telefonunuz Google'daki eski kopyayı bir sonraki yedeklemede siler, genellikle birkaç saat içinde. O zamana kadar uygulamayı kaldırmayın, yoksa eski hesap geri gelebilir.

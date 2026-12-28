@@ -416,6 +416,8 @@ key_opens	Yksityinen avaimesi ja sen algoritmi avaavat tilisi ja sen jokaisen ko
 key_no_copy	Pelkkä avain ei palauta yhteystietoja eikä viestejä. Jos sinulla on myös salasanallinen tiedosto, valitse ensin se.
 fresh_body	Vanha tilisi jää tälle laitteelle. Sen salasana tai yksityinen avain avaa sen uudelleen.
 copy_or_new	Voit avata vanhan tilisi uudelleen tai aloittaa uudella.
+accounts_choose	Tämä salasana avaa useamman kuin yhden tilin. Valitse yksi.
+account_used	Viimeksi käytetty: {when}
 old_delete	Poista vanha tili
 old_delete_body	Vanha tilisi poistetaan tältä laitteelta ja Google-varmuuskopiostasi. Kukaan ei voi perua tätä, emme edes me. Tallentamasi tilitiedosto avaa sen edelleen.
 copy_delete_waits	Puhelimesi poistaa vanhan kopion Googlesta seuraavan varmuuskopioinnin yhteydessä, yleensä muutamassa tunnissa. Pidä sovellus siihen asti, muuten vanha tili voi palata.

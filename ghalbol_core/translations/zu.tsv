@@ -438,6 +438,8 @@ key_opens	Ukhiye wakho oyimfihlo kanye ne-algorithm yawo uvula i-akhawunti yakho
 key_no_copy	Ukhiye uwodwa awubuyisi oxhumana nabo nemilayezo. Uma unefayela elinephasiwedi futhi, khetha lelo fayela kuqala.
 fresh_body	I-akhawunti yakho endala ihlala kule divayisi. Iphasiwedi yayo noma ukhiye wayo oyimfihlo uyayivula futhi.
 copy_or_new	Ungavula futhi i-akhawunti yakho endala noma uqale ngentsha.
+accounts_choose	Le phasiwedi ivula ama-akhawunti angaphezu kweyodwa. Khetha eyodwa.
+account_used	Igcine ukusetshenziswa: {when}
 old_delete	Susa i-akhawunti endala
 old_delete_body	I-akhawunti yakho endala izosuswa kule divayisi nasesipeleni sakho se-Google. Akekho ongakuhlehlisa lokhu, ngisho nathi. Ifayela le-akhawunti olilondolozile lisayivula.
 copy_delete_waits	Ifoni yakho isusa ikhophi endala eku-Google ngesipele esilandelayo, ngokuvamile emahoreni ambalwa. Gcina uhlelo lokusebenza kuze kube yileso sikhathi, kungenjalo i-akhawunti endala ingabuya.

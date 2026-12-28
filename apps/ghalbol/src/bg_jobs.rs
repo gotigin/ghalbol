@@ -36,6 +36,8 @@ pub enum UnlockOutcome {
     /// The app started, and this device doesn't ask for the password. Without an account it does now.
     Kept(String),
     Err(String),
+    /// The password opens each of these accounts. Nothing is opened yet.
+    Choose(Vec<host::AccountHere>),
     /// The phone's question for the fingerprint did not open the app.
     NoFingerprint(host::NoFingerprint),
 }
@@ -223,7 +225,10 @@ pub fn start_unlock(
     let _ = std::thread::Builder::new()
         .name("ghalbol-unlock".into())
         .spawn(move || {
-            let outcome = if by_key {
+            let several = if by_key || start_over { Vec::new() } else { host::accounts_to_choose(&namespace, &password) };
+            let outcome = if !several.is_empty() {
+                UnlockOutcome::Choose(several)
+            } else if by_key {
                 let before = host::running_session(&namespace).map(|s| s.public_key_hex);
                 match host::unlock_with_private_key(&namespace, &secret, &algorithm, &password) {
                     // The key of an account that was put aside opens that one instead.
@@ -291,6 +296,30 @@ pub fn start_unlock(
             wake_ui();
         });
     true
+}
+
+/// Open the account that was chosen from [`UnlockOutcome::Choose`]. If it is the open one, only this
+/// window was locked.
+pub fn start_chosen_account(namespace: String, password: String, public_key_hex: String) {
+    lock_slot(unlock_slot()).busy = true;
+    let started = std::thread::Builder::new().name("ghalbol-chosen-account".into()).spawn(move || {
+        let is_open = host::running_session(&namespace).is_some_and(|s| s.public_key_hex == public_key_hex);
+        let outcome = if is_open {
+            host::reveal_secret(&namespace, &password).map(|_| UnlockOutcome::RelockOk { public_key_hex })
+        } else {
+            host::unlock_chosen(&namespace, &password, &public_key_hex).map(|session| UnlockOutcome::Session {
+                net_status: network_status(&session.app_namespace),
+                session,
+                creating: false,
+            })
+        };
+        let result = Some(outcome.unwrap_or_else(UnlockOutcome::Err));
+        *lock_slot(unlock_slot()) = UnlockSlot { busy: false, result };
+        wake_ui();
+    });
+    if started.is_err() {
+        lock_slot(unlock_slot()).busy = false;
+    }
 }
 
 /// Open a copy of the account in the unlock slot: with its password, or with the private key and

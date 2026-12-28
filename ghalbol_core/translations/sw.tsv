@@ -438,6 +438,8 @@ key_opens	Ufunguo wako binafsi pamoja na algoriti yake hufungua akaunti yako na 
 key_no_copy	Ufunguo pekee haurudishi anwani na ujumbe. Ukiwa pia na faili yenye nenosiri, chagua faili hiyo kwanza.
 fresh_body	Akaunti yako ya zamani inabaki kwenye kifaa hiki. Nenosiri lake au ufunguo wake binafsi huifungua tena.
 copy_or_new	Unaweza kufungua tena akaunti yako ya zamani au kuanza na mpya.
+accounts_choose	Nenosiri hili hufungua zaidi ya akaunti moja. Chagua moja.
+account_used	Ilitumika mwisho: {when}
 old_delete	Futa akaunti ya zamani
 old_delete_body	Akaunti yako ya zamani itafutwa kwenye kifaa hiki na kwenye hifadhi yako ya Google. Hakuna anayeweza kutengua hili, hata sisi. Faili ya akaunti uliyohifadhi bado inaifungua.
 copy_delete_waits	Simu yako hufuta nakala ya zamani iliyo Google wakati wa kuhifadhi kunakofuata, kwa kawaida ndani ya saa chache. Usiondoe programu hadi wakati huo, la sivyo akaunti ya zamani inaweza kurudi.

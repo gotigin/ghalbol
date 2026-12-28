@@ -438,6 +438,8 @@ key_opens	Maɓallin sirrinka tare da algoridim ɗinsa yana buɗe asusunka da kow
 key_no_copy	Maɓallin kaɗai ba ya dawo da lambobin mutane da saƙonni. Idan kana da fayil mai kalmar wucewa ma, fara zaɓar wannan fayil ɗin.
 fresh_body	Tsohon asusunka yana nan a wannan na'urar. Kalmar wucewarsa ko maɓallin sirrinsa zai sake buɗe shi.
 copy_or_new	Za ka iya sake buɗe tsohon asusunka ko ka fara da sabo.
+accounts_choose	Wannan kalmar wucewa tana buɗe asusu fiye da ɗaya. Zaɓi ɗaya.
+account_used	Amfani na ƙarshe: {when}
 old_delete	Share tsohon asusu
 old_delete_body	Za a share tsohon asusunka daga wannan na'urar da kuma madadin Google naka. Ba wanda zai iya mayar da wannan, ko mu ma. Fayil ɗin asusu da ka ajiye zai iya buɗe shi har yanzu.
 copy_delete_waits	Wayarka tana share tsohon kwafin a Google tare da madadi na gaba, yawanci cikin 'yan sa'o'i. Ka bar manhajar har zuwa lokacin, in ba haka ba tsohon asusun zai iya dawowa.

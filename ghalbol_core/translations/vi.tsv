@@ -438,6 +438,8 @@ key_opens	Khóa riêng tư cùng với thuật toán của nó mở tài khoản
 key_no_copy	Chỉ riêng khóa thì không đưa danh bạ và tin nhắn trở lại. Nếu bạn cũng có tệp có mật khẩu, hãy chọn tệp đó trước.
 fresh_body	Tài khoản cũ của bạn vẫn ở trên thiết bị này. Mật khẩu hoặc khóa riêng tư của tài khoản đó sẽ mở lại nó.
 copy_or_new	Bạn có thể mở lại tài khoản cũ hoặc bắt đầu với tài khoản mới.
+accounts_choose	Mật khẩu này mở được nhiều tài khoản. Hãy chọn một tài khoản.
+account_used	Dùng lần cuối: {when}
 old_delete	Xóa tài khoản cũ
 old_delete_body	Tài khoản cũ của bạn sẽ bị xóa khỏi thiết bị này và khỏi bản sao lưu Google của bạn. Không ai có thể hoàn tác việc này, kể cả chúng tôi. Tệp tài khoản mà bạn đã lưu vẫn mở được tài khoản đó.
 copy_delete_waits	Điện thoại của bạn xóa bản sao cũ ở Google trong lần sao lưu tiếp theo, thường là trong vài giờ. Hãy giữ ứng dụng cho đến lúc đó, nếu không tài khoản cũ có thể quay lại.

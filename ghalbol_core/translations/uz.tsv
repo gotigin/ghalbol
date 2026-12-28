@@ -438,6 +438,8 @@ key_opens	Shaxsiy kalitingiz algoritmi bilan birga hisobingizni va uning har bir
 key_no_copy	Kalitning oʻzi kontaktlar va xabarlarni qaytarmaydi. Parolli faylingiz ham boʻlsa, avval oʻsha faylni tanlang.
 fresh_body	Eski hisobingiz shu qurilmada qoladi. Uning paroli yoki shaxsiy kaliti uni yana ochadi.
 copy_or_new	Eski hisobingizni yana ochishingiz yoki yangisi bilan boshlashingiz mumkin.
+accounts_choose	Bu parol bittadan ortiq hisobni ochadi. Birini tanlang.
+account_used	Oxirgi ishlatilgan: {when}
 old_delete	Eski hisobni oʻchirish
 old_delete_body	Eski hisobingiz bu qurilmadan va Google zaxirangizdan oʻchiriladi. Buni hech kim qaytara olmaydi, hatto biz ham. Oʻzingiz saqlagan hisob fayli uni baribir ochadi.
 copy_delete_waits	Telefoningiz Google’dagi eski nusxani keyingi zaxiralashda oʻchiradi, odatda bir necha soat ichida. Ungacha ilovani oʻchirmang, aks holda eski hisob qaytib kelishi mumkin.

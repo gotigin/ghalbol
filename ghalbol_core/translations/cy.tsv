@@ -416,6 +416,8 @@ key_opens	Mae eich allwedd breifat gyda'i halgorithm yn agor eich cyfrif a phob 
 key_no_copy	Nid yw'r allwedd ar ei phen ei hun yn dod â chysylltiadau a negeseuon yn ôl. Os oes gennych ffeil â chyfrinair hefyd, dewiswch y ffeil honno'n gyntaf.
 fresh_body	Bydd eich hen gyfrif yn aros ar y ddyfais hon. Bydd ei gyfrinair neu ei allwedd breifat yn ei agor eto.
 copy_or_new	Gallwch agor eich hen gyfrif eto neu ddechrau gydag un newydd.
+accounts_choose	Mae'r cyfrinair hwn yn agor mwy nag un cyfrif. Dewiswch un.
+account_used	Defnyddiwyd ddiwethaf: {when}
 old_delete	Dileu'r hen gyfrif
 old_delete_body	Bydd eich hen gyfrif yn cael ei ddileu o'r ddyfais hon ac o'ch copi wrth gefn Google. Ni all neb ddadwneud hyn, ddim hyd yn oed ni. Bydd ffeil gyfrif a gadwoch yn dal i'w agor.
 copy_delete_waits	Mae eich ffôn yn dileu'r hen gopi yn Google gyda'i gopi wrth gefn nesaf, fel arfer o fewn ychydig oriau. Cadwch yr ap tan hynny, neu gall yr hen gyfrif ddod yn ôl.

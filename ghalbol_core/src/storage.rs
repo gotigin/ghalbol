@@ -717,6 +717,39 @@ fn keystore_aside(cfg: &StorageConfig, at_ms: i64) -> Option<KeystoreV1> {
     KeystoreV1::from_json_str(&text).ok()
 }
 
+/// An identity that was put aside, opened with its password.
+pub(crate) struct OpenedAside {
+    pub at_ms: i64,
+    pub identity: DecryptedIdentity,
+    pub preferences: PathBuf,
+}
+
+/// All that were put aside and have this password, the newest first.
+pub(crate) fn identities_aside_with_password_v1(
+    cfg: &StorageConfig,
+    password: &str,
+) -> Result<Vec<OpenedAside>, KeystoreStorageError> {
+    let preferences = crate::preferences_v1::preferences_v1_path(cfg)?;
+    let open = |at_ms| {
+        let identity = unlock_keystore_v1(password, &keystore_aside(cfg, at_ms)?).ok()?;
+        Some(OpenedAside { at_ms, identity, preferences: name_aside(&preferences, at_ms) })
+    };
+    Ok(times_put_aside(cfg)?.into_iter().filter_map(open).collect())
+}
+
+/// The time of the keystore file says when its account was used last.
+pub(crate) fn note_identity_used_v1(cfg: &StorageConfig) -> Result<(), KeystoreStorageError> {
+    let keystore = fs::OpenOptions::new().append(true).open(keystore_v1_path(cfg)?)?;
+    Ok(keystore.set_modified(std::time::SystemTime::now())?)
+}
+
+/// When the identity of this device was used last: never before another one was put aside for it.
+pub(crate) fn identity_used_at_v1(cfg: &StorageConfig) -> Result<i64, KeystoreStorageError> {
+    let opened = fs::metadata(keystore_v1_path(cfg)?)?.modified()?;
+    let opened = opened.duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64);
+    Ok(times_put_aside(cfg)?.first().map_or(opened, |aside| opened.max(*aside)))
+}
+
 /// The keystore last: with it the account is back.
 fn rename_back(cfg: &StorageConfig, at_ms: i64) -> Result<(), KeystoreStorageError> {
     for path in [crate::preferences_v1::preferences_v1_path(cfg)?, keystore_v1_path(cfg)?] {

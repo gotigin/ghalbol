@@ -438,6 +438,8 @@ key_opens	Tu clave privada con su algoritmo abre tu cuenta y todas sus copias si
 key_no_copy	La clave por sí sola no recupera contactos ni mensajes. Si también tienes un archivo con contraseña, elige primero ese archivo.
 fresh_body	Tu cuenta antigua se queda en este dispositivo. Su contraseña o su clave privada la vuelve a abrir.
 copy_or_new	Puedes volver a abrir tu cuenta antigua o empezar con una nueva.
+accounts_choose	Esta contraseña abre más de una cuenta. Elige una.
+account_used	Usada por última vez: {when}
 old_delete	Eliminar la cuenta antigua
 old_delete_body	Tu cuenta antigua se eliminará de este dispositivo y de tu copia de seguridad de Google. Nadie puede deshacerlo, ni siquiera nosotros. Un archivo de cuenta que hayas guardado la sigue abriendo.
 copy_delete_waits	Tu teléfono elimina la copia antigua en Google con la próxima copia de seguridad, normalmente en unas horas. Conserva la app hasta entonces, o la cuenta antigua puede volver.

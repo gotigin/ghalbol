@@ -929,6 +929,8 @@ mod tests {
 
     #[test]
     fn a_refusing_server_is_told_from_a_silent_one() {
+        // Else the port just closed may become that of a counting server, which counts the visit.
+        let _no_counting_server = crate::coord_runtime::lookup_backoff_test_lock();
         let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap();
         let http = build_http_client("localhost", false, None, true).unwrap();
         let err = http.get(format!("https://{closed}/health")).send().unwrap_err();

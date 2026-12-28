@@ -438,6 +438,8 @@ key_opens	I private key leh a algorithm hian password tel lovin i account leh a 
 key_no_copy	Key chauh hian contact leh message a rawn kir leh tir lo. Password nei file i neih bawk chuan, chu file chu thlang hmasa rawh.
 fresh_body	I account hlui chu he device-ah hian a awm reng ang. A password emaw a private key emaw-in a hawng leh thei ang.
 copy_or_new	I account hlui i hawng leh thei a, a thar nen pawh i ṭan thei.
+accounts_choose	He password hian account pakhat aia tam a hawng. Pakhat thlang rawh.
+account_used	A hnuhnung bera hman: {when}
 old_delete	Account hlui paih rawh
 old_delete_body	I account hlui chu he device leh i Google backup aṭangin paih a ni ang. Tuman an let leh thei lo, keini pawh kan thei lo. I account file dahṭhat chuan a hawng thei tho ang.
 copy_delete_waits	I phone hian Google-a copy hlui chu backup leh huna a paih ang, darkar engemaw zat chhungin a ni tlangpui. Chumi hma chu app hi paih suh, chutilochuan account hlui chu a lo kir leh thei.

@@ -438,6 +438,8 @@ key_opens	Zure gako pribatuak, bere algoritmoarekin, zure kontua eta haren kopia
 key_no_copy	Gakoak bakarrik ez ditu kontaktuak eta mezuak itzultzen. Pasahitza duen fitxategirik ere baduzu, aukeratu lehenik fitxategi hori.
 fresh_body	Zure kontu zaharra gailu honetan geratzen da. Bere pasahitzak edo gako pribatuak berriro irekitzen du.
 copy_or_new	Zure kontu zaharra berriro ireki dezakezu, edo berri batekin hasi.
+accounts_choose	Pasahitz honek kontu bat baino gehiago irekitzen ditu. Aukeratu bat.
+account_used	Azken erabilera: {when}
 old_delete	Ezabatu kontu zaharra
 old_delete_body	Zure kontu zaharra gailu honetatik eta zure Google babeskopiatik ezabatuko da. Inork ezin du hori desegin, ezta guk ere. Gorde duzun kontu-fitxategi batek oraindik irekitzen du.
 copy_delete_waits	Zure telefonoak Googleko kopia zaharra hurrengo babeskopiarekin ezabatzen du, normalean ordu gutxiren buruan. Eduki aplikazioa ordura arte, bestela kontu zaharra itzul daiteke.

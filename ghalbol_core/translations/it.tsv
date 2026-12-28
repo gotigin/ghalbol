@@ -416,6 +416,8 @@ key_opens	La tua chiave privata con il suo algoritmo apre il tuo account e ogni 
 key_no_copy	La chiave da sola non riporta contatti e messaggi. Se hai anche un file con password, scegli prima quel file.
 fresh_body	Il tuo vecchio account resta su questo dispositivo. La sua password o la sua chiave privata lo riapre.
 copy_or_new	Puoi riaprire il tuo vecchio account o iniziare con uno nuovo.
+accounts_choose	Questa password apre più di un account. Scegline uno.
+account_used	Ultimo utilizzo: {when}
 old_delete	Elimina il vecchio account
 old_delete_body	Il tuo vecchio account verrà eliminato da questo dispositivo e dal tuo backup di Google. Nessuno può annullarlo, nemmeno noi. Un file dell'account che hai salvato lo apre ancora.
 copy_delete_waits	Il tuo telefono elimina la vecchia copia su Google con il prossimo backup, di solito entro poche ore. Tieni l'app fino ad allora, altrimenti il vecchio account può tornare.

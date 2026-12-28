@@ -533,6 +533,21 @@ pub(crate) mod android_pick {
     /// The private key's file comes after the account file that is being saved.
     pub static KEY_FILE_NEXT: AtomicBool = AtomicBool::new(false);
 
+    /// What was still chosen on the page after a new account when the save dialog opened.
+    #[derive(Clone, Copy)]
+    pub struct OfferLeft {
+        pub file: bool,
+        pub key: bool,
+        /// The password was typed just before the page came.
+        pub owner: bool,
+    }
+
+    /// For the window that Android makes when it has closed this one meanwhile. Gone after **Lock**.
+    pub fn offer_left() -> std::sync::MutexGuard<'static, Option<OfferLeft>> {
+        static LEFT: Mutex<Option<OfferLeft>> = Mutex::new(None);
+        LEFT.lock().unwrap_or_else(|p| p.into_inner())
+    }
+
     pub fn keep_to_save(bytes: Vec<u8>) {
         *TO_SAVE.lock().unwrap_or_else(|p| p.into_inner()) = bytes;
     }
