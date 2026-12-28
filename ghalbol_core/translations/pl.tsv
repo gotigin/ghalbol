@@ -407,6 +407,11 @@ copy_open	Otwórz moje konto
 copy_use_file	Użyj pliku mojego konta
 copy_new_account	Zacznij z nowym kontem
 fresh_body	Twoje stare konto zostanie na tym urządzeniu. Jego hasło otworzy je ponownie.
+copy_or_new	Możesz ponownie otworzyć stare konto albo zacząć z nowym.
+old_delete	Usuń stare konto
+old_delete_body	Twoje stare konto zostanie usunięte z tego urządzenia i z Twojej kopii zapasowej Google. Nikt nie może tego cofnąć, nawet my. Zapisany przez Ciebie plik konta nadal je otworzy.
+copy_delete_waits	Telefon usunie starą kopię w Google przy następnej kopii zapasowej, zwykle w ciągu kilku godzin. Do tego czasu nie usuwaj aplikacji, bo stare konto może wrócić.
+copy_delete_done	Stara kopia w Google została usunięta.
 old_ask	Odzyskaj stare wiadomości
 old_ask_body	Wiadomości z tego czatu zniknęły, na przykład po ponownym zainstalowaniu aplikacji? Druga osoba może ci je wysłać, jeśli się zgodzi. Zdjęcia i wiadomości głosowe nie wracają. Wiadomości usunięte tylko u ciebie wracają dopiero po ponownym zainstalowaniu aplikacji.
 old_ask_text	Moje stare wiadomości zniknęły. Czy możesz wysłać mi nasz czat jeszcze raz?

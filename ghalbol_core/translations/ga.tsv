@@ -385,6 +385,11 @@ copy_open	Oscail mo chuntas
 copy_use_file	Úsáid comhad mo chuntais
 copy_new_account	Tosaigh le cuntas nua
 fresh_body	Fanann do sheanchuntas ar an ngléas seo. Osclaíonn a phasfhocal arís é.
+copy_or_new	Is féidir leat do sheanchuntas a oscailt arís nó tosú le ceann nua.
+old_delete	Scrios an seanchuntas
+old_delete_body	Scriosfar do sheanchuntas ón ngléas seo agus ó do chúltaca Google. Ní féidir le duine ar bith é seo a chealú, ní féidir linne fiú. Osclaíonn comhad cuntais a shábháil tú é fós.
+copy_delete_waits	Scriosann d'fhón an tseanchóip ag Google leis an gcéad chúltaca eile, laistigh de chúpla uair an chloig de ghnáth. Coinnigh an aip go dtí sin, nó d'fhéadfadh an seanchuntas teacht ar ais.
+copy_delete_done	Tá an tseanchóip ag Google scriosta.
 old_ask	Faigh seanteachtaireachtaí ar ais
 old_ask_body	Ar chaill tú teachtaireachtaí an chomhrá seo, mar shampla toisc gur shuiteáil tú an aip arís? Is féidir leis an duine eile iad a sheoladh chugat má aontaíonn sé. Ní thagann grianghraif ná teachtaireachtaí gutha ar ais. Ní thagann teachtaireachtaí a scrios tú duit féin amháin ar ais ach amháin tar éis an aip a shuiteáil arís.
 old_ask_text	Tá mo sheanteachtaireachtaí imithe. An féidir leat ár gcomhrá a sheoladh chugam arís?

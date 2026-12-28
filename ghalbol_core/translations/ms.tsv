@@ -385,6 +385,11 @@ copy_open	Buka akaun saya
 copy_use_file	Gunakan fail akaun saya
 copy_new_account	Mula dengan akaun baharu
 fresh_body	Akaun lama anda kekal pada peranti ini. Kata laluannya akan membukanya semula.
+copy_or_new	Anda boleh membuka semula akaun lama anda atau mula dengan yang baharu.
+old_delete	Padam akaun lama
+old_delete_body	Akaun lama anda akan dipadam daripada peranti ini dan daripada sandaran Google anda. Tiada sesiapa boleh membatalkannya, kami juga tidak. Fail akaun yang anda simpan masih boleh membukanya.
+copy_delete_waits	Telefon anda memadam salinan lama di Google bersama sandaran seterusnya, biasanya dalam beberapa jam. Simpan aplikasi sehingga itu, atau akaun lama boleh kembali.
+copy_delete_done	Salinan lama di Google sudah dipadam.
 old_ask	Dapatkan semula mesej lama
 old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja hanya kembali selepas aplikasi dipasang semula.
 old_ask_text	Mesej lama saya hilang. Boleh hantar sembang kita sekali lagi?

@@ -119,7 +119,7 @@ script_mod! {
                                         label_align: Center
                                         text: state.hint
                                         draw_text.color: look.soft
-                                        draw_text.max_lines: 14
+                                        draw_text.max_lines: 1000000
                                     }
                                     if state.problem != ""
                                         problem_label := Selectable{

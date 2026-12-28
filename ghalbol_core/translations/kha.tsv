@@ -407,6 +407,11 @@ copy_open	Plie ia ka account jong nga
 copy_use_file	Pyndonkam ia ka file account jong nga
 copy_new_account	Sdang da ka account thymmai
 fresh_body	Ka account barim jong phi ka sah ha kane ka device. Ka ktien rieh jong ka kan plie biang ia ka.
+copy_or_new	Phi lah ban plie biang ia ka account barim ne sdang da kaba thymmai.
+old_delete	Pyndam ia ka account barim
+old_delete_body	Yn pyndam ia ka account barim jong phi na kane ka device bad na ka Google backup jong phi. Ym don ba lah ban wanphai ia kane, wat ngi ruh em. Ka file account ba phi la buh ka dang lah ban plie ia ka.
+copy_delete_waits	Ka phone jong phi ka pyndam ia ka copy barim ha Google bad ka backup kaba bud, katba ju long hapoh katto katne ki kynta. Buh ia ka app haduh kata ka por, lymne ka account barim ka lah ban wanphai.
+copy_delete_done	La pyndam ia ka copy barim ha Google.
 old_ask	Ioh pat ia ki message barim
 old_ask_body	Hato phi la duh ia ki message jong kane ka chat, kum ba phi la install biang ia ka app? Uta uwei pat u briew u lah ban phah ia ki sha phi lada u mynjur. Ki dur bad ki message ktien kim wan phai. Ki message ba phi la pyndam tang na ka bynta lade ki wan phai tang hadien ba la install biang ia ka app.
 old_ask_text	Ki message barim jong nga ki la jah. Phi lah ban phah biang ia ka chat jong ngi?

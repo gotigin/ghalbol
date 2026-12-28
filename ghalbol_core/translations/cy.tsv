@@ -385,6 +385,11 @@ copy_open	Agor fy nghyfrif
 copy_use_file	Defnyddio ffeil fy nghyfrif
 copy_new_account	Dechrau gyda chyfrif newydd
 fresh_body	Bydd eich hen gyfrif yn aros ar y ddyfais hon. Bydd ei gyfrinair yn ei agor eto.
+copy_or_new	Gallwch agor eich hen gyfrif eto neu ddechrau gydag un newydd.
+old_delete	Dileu'r hen gyfrif
+old_delete_body	Bydd eich hen gyfrif yn cael ei ddileu o'r ddyfais hon ac o'ch copi wrth gefn Google. Ni all neb ddadwneud hyn, ddim hyd yn oed ni. Bydd ffeil gyfrif a gadwoch yn dal i'w agor.
+copy_delete_waits	Mae eich ffôn yn dileu'r hen gopi yn Google gyda'i gopi wrth gefn nesaf, fel arfer o fewn ychydig oriau. Cadwch yr ap tan hynny, neu gall yr hen gyfrif ddod yn ôl.
+copy_delete_done	Mae'r hen gopi yn Google wedi'i ddileu.
 old_ask	Cael hen negeseuon yn ôl
 old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Dim ond ar ôl gosod yr ap eto y mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.
 old_ask_text	Mae fy hen negeseuon wedi mynd. Alli di anfon ein sgwrs ata i eto?

@@ -385,6 +385,11 @@ copy_open	Mijn account openen
 copy_use_file	Mijn accountbestand gebruiken
 copy_new_account	Beginnen met een nieuw account
 fresh_body	Je oude account blijft op dit apparaat. Met het wachtwoord ervan gaat het weer open.
+copy_or_new	Je kunt je oude account weer openen of met een nieuw account beginnen.
+old_delete	Oude account verwijderen
+old_delete_body	Je oude account wordt van dit apparaat en uit je Google-back-up verwijderd. Niemand kan dit ongedaan maken, ook wij niet. Een accountbestand dat je hebt bewaard, opent het nog steeds.
+copy_delete_waits	Je telefoon verwijdert de oude kopie bij Google met de volgende back-up, meestal binnen een paar uur. Houd de app tot die tijd, anders kan het oude account terugkomen.
+copy_delete_done	De oude kopie bij Google is verwijderd.
 old_ask	Oude berichten terughalen
 old_ask_body	Ben je de berichten van deze chat kwijt, bijvoorbeeld omdat je de app opnieuw hebt geïnstalleerd? De ander kan ze je sturen als die ermee instemt. Foto's en spraakberichten komen niet terug. Berichten die je alleen voor jezelf had verwijderd, komen alleen terug nadat de app opnieuw is geïnstalleerd.
 old_ask_text	Mijn oude berichten zijn weg. Kun je me onze chat nog eens sturen?

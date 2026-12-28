@@ -385,6 +385,11 @@ copy_open	Mein Konto öffnen
 copy_use_file	Meine Kontodatei verwenden
 copy_new_account	Mit einem neuen Konto beginnen
 fresh_body	Ihr altes Konto bleibt auf diesem Gerät. Sein Passwort öffnet es wieder.
+copy_or_new	Sie können Ihr altes Konto wieder öffnen oder mit einem neuen beginnen.
+old_delete	Altes Konto löschen
+old_delete_body	Ihr altes Konto wird von diesem Gerät und aus Ihrem Google-Backup gelöscht. Niemand kann das rückgängig machen, auch wir nicht. Eine Kontodatei, die Sie gespeichert haben, öffnet es weiterhin.
+copy_delete_waits	Ihr Telefon löscht die alte Kopie bei Google mit dem nächsten Backup, meist innerhalb weniger Stunden. Behalten Sie die App bis dahin, sonst kann das alte Konto zurückkommen.
+copy_delete_done	Die alte Kopie bei Google ist gelöscht.
 old_ask	Alte Nachrichten zurückholen
 old_ask_body	Sind die Nachrichten dieses Chats weg, zum Beispiel weil du die App neu installiert hast? Die andere Person kann sie dir schicken, wenn sie zustimmt. Fotos und Sprachnachrichten kommen nicht zurück. Nachrichten, die du nur bei dir gelöscht hast, kommen nur nach einer Neuinstallation der App zurück.
 old_ask_text	Meine alten Nachrichten sind weg. Kannst du mir unseren Chat noch einmal schicken?

@@ -407,6 +407,11 @@ copy_open	Fiókom megnyitása
 copy_use_file	Fiókfájlom használata
 copy_new_account	Kezdés új fiókkal
 fresh_body	A régi fiókod ezen az eszközön marad. A jelszava újra megnyitja.
+copy_or_new	Újra megnyithatod a régi fiókodat, vagy kezdhetsz egy újjal.
+old_delete	A régi fiók törlése
+old_delete_body	A régi fiókod törlődik erről az eszközről és a Google biztonsági mentésedből. Ezt senki sem tudja visszavonni, még mi sem. Az általad mentett fiókfájl továbbra is megnyitja.
+copy_delete_waits	A telefonod a következő biztonsági mentéskor törli a régi másolatot a Google-nál, általában néhány órán belül. Addig tartsd meg az alkalmazást, különben a régi fiók visszajöhet.
+copy_delete_done	A régi másolat a Google-nál törölve.
 old_ask	Régi üzenetek visszaszerzése
 old_ask_body	Elvesztek ennek a csevegésnek az üzenetei, például mert újra telepítetted az alkalmazást? A másik személy elküldheti őket neked, ha beleegyezik. A fotók és a hangüzenetek nem jönnek vissza. Azok az üzenetek, amelyeket csak magadnál töröltél, csak az alkalmazás újratelepítése után jönnek vissza.
 old_ask_text	Elvesztek a régi üzeneteim. El tudod küldeni újra a csevegésünket?

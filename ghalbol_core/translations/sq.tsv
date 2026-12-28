@@ -407,6 +407,11 @@ copy_open	Hap llogarinë time
 copy_use_file	Përdor skedarin e llogarisë sime
 copy_new_account	Fillo me një llogari të re
 fresh_body	Llogaria juaj e vjetër mbetet në këtë pajisje. Fjalëkalimi i saj e hap përsëri.
+copy_or_new	Mund ta hapni përsëri llogarinë tuaj të vjetër ose të filloni me një të re.
+old_delete	Fshi llogarinë e vjetër
+old_delete_body	Llogaria juaj e vjetër do të fshihet nga kjo pajisje dhe nga kopja juaj rezervë e Google. Askush nuk mund ta zhbëjë këtë, as ne. Një skedar i llogarisë që keni ruajtur e hap ende.
+copy_delete_waits	Telefoni juaj e fshin kopjen e vjetër te Google me kopjen rezervë të radhës, zakonisht brenda pak orësh. Mbajeni aplikacionin deri atëherë, përndryshe llogaria e vjetër mund të kthehet.
+copy_delete_done	Kopja e vjetër te Google u fshi.
 old_ask	Kthe mesazhet e vjetra
 old_ask_body	I humbët mesazhet e kësaj bisede, për shembull sepse e instaluat sërish aplikacionin? Personi tjetër mund t'jua dërgojë, nëse pranon. Fotot dhe mesazhet zanore nuk kthehen. Mesazhet që i fshitë vetëm për vete kthehen vetëm pasi aplikacioni të instalohet sërish.
 old_ask_text	Mesazhet e mia të vjetra humbën. A mund të ma dërgosh sërish bisedën tonë?
