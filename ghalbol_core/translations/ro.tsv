@@ -138,7 +138,6 @@ save_display_name	Salvează numele afișat
 nav_show_key	Afișează cheia privată
 nav_change_password	Schimbă parola
 disable_biometric_unlock	Dezactivează amprenta
-secret_help	Pentru a vedea secretul e nevoie de parola aplicației. Păstrează copiile de rezervă împreună cu parola.
 nav_language	Limbă — limba de afișare a aplicației
 nav_log	Jurnal aplicație — diagnostic pentru această sesiune
 nav_about	Disponibilitate și Despre
@@ -384,15 +383,13 @@ copy_who	Cine ar putea ajunge la ea
 copy_google_who	Google păstrează copia, dar nu o poate deschide. Google poate vedea că folosești GhalBol.
 copy_know	Bine de știut
 copy_google_know	Telefonul face copia singur, cel mult la câteva ore.
-copy_file	Un fișier pe care îl păstrezi
-copy_file_body	Îl salvezi unde vrei, de exemplu pe un calculator sau pe un stick USB.
+copy_file	Un fișier cu parolă
 copy_file_need	Fișierul și parola ta GhalBol. Merge și pe alt telefon sau pe un calculator.
 copy_file_who	Doar cineva care are și fișierul, și parola ta.
 copy_file_know	Persoanele adăugate mai târziu nu sunt în el. Salvează din când în când un fișier nou.
 copy_messages	Include mesajele tale
 copy_messages_body	Dacă nu încap toate, rămân cele mai noi. Fotografiile și mesajele vocale nu sunt în copie. Un mesaj șters pentru toți rămâne în ea până la următoarea copie.
-copy_advice	Nu ești sigur? Ia-le pe amândouă. Dacă pierzi una, o ai încă pe cealaltă.
-copy_password	Ține minte parola. Ai nevoie de ea ca să deschizi o copie.
+copy_advice	Nu ești sigur? Ia mai mult de una. Dacă pierzi una, ai încă alta.
 copy_later	Poți schimba asta oricând în Setări.
 copy_keep	Păstrează copia mea
 copy_none	Continuă fără copie
@@ -401,7 +398,7 @@ copy_never	Încă nimic salvat
 copy_no_lock	Setează blocarea ecranului pe acest telefon. Fără ea, nicio copie nu ajunge la Google.
 copy_new_contacts	Contacte adăugate de atunci: {n}. Nu sunt în acel fișier.
 copy_save_file	Salvează un fișier nou
-copy_settings_note	Fiecare copie se deschide cu parola pe care o aveai când a fost făcută.
+copy_settings_note	Fiecare copie cu parolă se deschide cu parola pe care o aveai când a fost făcută.
 copy_explain	Citește ce face fiecare
 copy_welcome	Bine ai revenit
 copy_found	Am găsit contul tău în backupul tău Google. Introdu parola GhalBol ca să îl deschizi.
@@ -409,14 +406,15 @@ copy_file_found	Acesta este fișierul contului tău. Introdu parola pe care o av
 copy_open	Deschide contul meu
 copy_use_file	Folosește fișierul contului meu
 copy_new_account	Începe cu un cont nou
-code_title	Cod de recuperare
-code_body	Dacă îți uiți parola, acest cod îți deschide contul și alegi o parolă nouă. Notează-l sau salvează-l și tipărește-l.\n\nOricine are codul îți poate deschide contul. Noi nu îl avem: fără parolă și fără cod, nimeni nu te poate ajuta.
-code_save	Salvează pentru tipărire
-code_use	Folosește codul meu de recuperare
-code_opens	Codul de recuperare îți deschide contul și fiecare copie a lui fără parolă.
-code_enter	Scrie codul de recuperare și alege o parolă nouă.
-code_no_copy	Codul singur nu aduce înapoi contactele și mesajele. Dacă ai un fișier al contului, alege mai întâi fișierul.
-fresh_body	Contul tău vechi rămâne pe acest dispozitiv. Parola sau codul lui de recuperare îl deschide din nou.
+key_file	Un fișier fără parolă
+key_file_body	Conține cheia ta privată și algoritmul ei ca text simplu. Cele două îți deschid contul, chiar dacă uiți parola.
+key_file_who	Oricine are acest fișier îți poate deschide contul.
+key_file_know	Contactele și mesajele tale nu sunt în el.
+key_save	Salvează într-un fișier
+key_file_found	Acest fișier conține cheia ta privată. Alege o parolă nouă.
+key_opens	Cheia ta privată, împreună cu algoritmul ei, îți deschide contul și fiecare copie a lui fără parolă.
+key_no_copy	Cheia singură nu aduce înapoi contactele și mesajele. Dacă ai și un fișier cu parolă, alege mai întâi acel fișier.
+fresh_body	Contul tău vechi rămâne pe acest dispozitiv. Parola sau cheia lui privată îl deschide din nou.
 copy_or_new	Poți deschide din nou contul tău vechi sau poți începe cu unul nou.
 old_delete	Șterge contul vechi
 old_delete_body	Contul tău vechi va fi șters de pe acest dispozitiv și din backupul tău Google. Nimeni nu poate anula acest lucru, nici măcar noi. Un fișier al contului pe care l-ai salvat îl deschide în continuare.
@@ -424,16 +422,16 @@ copy_delete_waits	Telefonul tău șterge copia veche de la Google la următorul 
 copy_delete_done	Copia veche de la Google a fost ștearsă.
 contacts_export	Exportă contactele
 contacts_import	Importă contacte
-contacts_export_body	Ia-ți contactele cu tine într-un cont nou. Fișierul conține numele lor, cum să iei legătura cu ele și pe cine ai blocat. Nu conține mesaje și nimic care să îți deschidă contul.\n\nAlege o parolă pentru fișier. Îl deschide și codul de recuperare al acestui cont.
+contacts_export_body	Ia-ți contactele cu tine într-un cont nou. Fișierul conține numele lor, cum să iei legătura cu ele și pe cine ai blocat. Nu conține mesaje și nimic care să îți deschidă contul.
+contacts_plain_body	Oricine are acest fișier îți poate vedea contactele.
+contacts_locked_body	Alege o parolă pentru fișier. Îl deschide și cheia privată a acestui cont.
 contacts_saved	Contacte în fișier: {n}. În contul nou, deschide Setări și alege „{import}”.
 contacts_import_body	Alege un fișier făcut cu „{export}”. Numele pe care le ai deja aici rămân cum sunt.
-contacts_open_body	Introdu parola acestui fișier sau codul de recuperare al contului din care provine.
+contacts_open_body	Introdu parola acestui fișier sau cheia privată a contului din care provine.
 contacts_done	Contacte adăugate: {n}. Erau deja aici: {m}.
 contacts_new_person	Contactele tale cunosc doar contul tău vechi. Scrie-le și spune cine ești: ele văd o persoană nouă, pe care o pot adăuga.
-contacts_first	Ca să îți iei contactele cu tine, mai întâi întoarce-te, deschide contul vechi și alege „{export}” în Setări. Pentru asta e nevoie de parola sau de codul lui de recuperare.
+contacts_first	Ca să îți iei contactele cu tine, mai întâi întoarce-te, deschide contul vechi și alege „{export}” în Setări. Pentru asta e nevoie de parola sau de cheia lui privată.
 msg_not_contacts_file	Acel fișier nu conține contacte GhalBol.
-msg_code_wrong	Codul nu este încă corect. Compară rândul {line} cu ce ai notat.
-msg_code_other	Acest cod aparține altui cont.
 old_ask	Recuperează mesajele vechi
 old_ask_body	Ai pierdut mesajele acestei conversații, de exemplu pentru că ai instalat din nou aplicația? Cealaltă persoană ți le poate trimite, dacă este de acord. Fotografiile și mesajele vocale nu revin. Mesajele pe care le-ai șters doar pentru tine revin numai după ce aplicația este instalată din nou.
 old_ask_text	Mesajele mele vechi au dispărut. Îmi poți trimite din nou conversația noastră?

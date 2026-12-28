@@ -150,7 +150,6 @@ save_display_name	儲存顯示名稱
 nav_show_key	顯示私鑰
 nav_change_password	變更密碼
 disable_biometric_unlock	關閉指紋
-secret_help	查看私鑰需要應用程式密碼。請將備份和密碼一起保管好。
 nav_language	語言 — 此應用程式的顯示語言
 nav_log	應用程式記錄 — 本次工作階段的診斷資訊
 nav_about	上線狀態與關於
@@ -406,15 +405,13 @@ copy_who	誰可能拿到它
 copy_google_who	Google 保存副本，但無法開啟。Google 能看到你在使用 GhalBol。
 copy_know	值得了解
 copy_google_know	手機會自動製作副本，最多每幾小時一次。
-copy_file	由你保管的檔案
-copy_file_body	你可以儲存到任何位置，例如電腦或隨身碟。
+copy_file	有密碼的檔案
 copy_file_need	該檔案和你的 GhalBol 密碼。在另一支手機或電腦上也能用。
 copy_file_who	只有同時擁有該檔案和你的密碼的人。
 copy_file_know	之後新增的人不在其中。請不時儲存一個新檔案。
 copy_messages	包含你的訊息
 copy_messages_body	如果放不下全部，會保留最新的。照片和語音訊息不在副本中。為所有人刪除的訊息會留在其中，直到下一次製作副本。
-copy_advice	不確定嗎？兩個都選。遺失一個，還有另一個。
-copy_password	請記住你的密碼。開啟副本時需要它。
+copy_advice	不確定嗎？多選幾種。遺失一個，還有別的。
 copy_later	你可以隨時在設定中變更。
 copy_keep	保留我的副本
 copy_none	不留副本，繼續
@@ -423,22 +420,23 @@ copy_never	尚未儲存
 copy_no_lock	請在這支手機上設定螢幕鎖定。沒有它，就不會向 Google 傳送副本。
 copy_new_contacts	此後新增的聯絡人：{n}。他們不在那個檔案中。
 copy_save_file	儲存新檔案
-copy_settings_note	每份副本都用製作它時的密碼開啟。
-copy_explain	了解兩者各有什麼作用
+copy_settings_note	每份有密碼的副本都用製作它時的密碼開啟。
+copy_explain	了解每種方式的作用
 copy_welcome	歡迎回來
 copy_found	我們在你的 Google 備份中找到了你的帳號。請輸入 GhalBol 密碼來開啟。
 copy_file_found	這是你的帳號檔案。請輸入儲存它時使用的密碼。
 copy_open	開啟我的帳號
 copy_use_file	使用我的帳號檔案
 copy_new_account	使用新帳號開始
-code_title	復原碼
-code_body	如果你忘記密碼，這組代碼可以開啟你的帳號，並讓你設定新密碼。請把它抄下來，或儲存後列印。\n\n任何擁有這組代碼的人都能開啟你的帳號。我們沒有這組代碼：沒有密碼也沒有代碼，誰都無法幫忙。
-code_save	儲存以便列印
-code_use	使用我的復原碼
-code_opens	復原碼不需要密碼，就能開啟你的帳號和它的每份副本。
-code_enter	輸入你的復原碼，並設定新密碼。
-code_no_copy	只有代碼無法找回聯絡人和訊息。如果你有帳號檔案，請先選擇檔案。
-fresh_body	你的舊帳號會保留在這部裝置上。用它的密碼或復原碼可以再次開啟。
+key_file	沒有密碼的檔案
+key_file_body	裡面以一般文字儲存你的私鑰和它的演算法。即使忘了密碼，有這兩樣也能開啟你的帳號。
+key_file_who	任何拿到這個檔案的人都能開啟你的帳號。
+key_file_know	裡面沒有你的聯絡人和訊息。
+key_save	儲存到檔案
+key_file_found	這個檔案裡有你的私鑰。請設定一個新密碼。
+key_opens	你的私鑰加上它的演算法，不需要密碼就能開啟你的帳號和它的每份副本。
+key_no_copy	只有私鑰無法找回聯絡人和訊息。如果你還有帶密碼的檔案，請先選擇那個檔案。
+fresh_body	你的舊帳號會保留在這部裝置上。用它的密碼或私鑰可以再次開啟。
 copy_or_new	你可以再次開啟舊帳號，也可以從新帳號開始。
 old_delete	刪除舊帳號
 old_delete_body	你的舊帳號將從這部裝置和你的 Google 備份中刪除。沒有人能復原，我們也不能。你儲存過的帳號檔案仍然可以開啟它。
@@ -446,16 +444,16 @@ copy_delete_waits	你的手機會在下次備份時刪除 Google 上的舊副本
 copy_delete_done	Google 上的舊副本已刪除。
 contacts_export	匯出聯絡人
 contacts_import	匯入聯絡人
-contacts_export_body	把聯絡人帶到新帳號。檔案包含他們的名稱、聯絡他們的方式，以及你封鎖了誰。檔案不含訊息，也不含任何能開啟你帳號的內容。\n\n請為檔案選擇密碼。這個帳號的復原碼也能開啟它。
+contacts_export_body	把聯絡人帶到新帳號。檔案包含他們的名稱、聯絡他們的方式，以及你封鎖了誰。檔案不含訊息，也不含任何能開啟你帳號的內容。
+contacts_plain_body	擁有這個檔案的任何人都能看到你的聯絡人。
+contacts_locked_body	請為檔案選擇密碼。這個帳號的私鑰也能開啟它。
 contacts_saved	檔案中的聯絡人：{n}。在新帳號中開啟設定，然後選擇「{import}」。
 contacts_import_body	選擇用「{export}」建立的檔案。這裡已有的名稱會保持不變。
-contacts_open_body	輸入這個檔案的密碼，或建立它的帳號的復原碼。
+contacts_open_body	輸入這個檔案的密碼，或建立它的帳號的私鑰。
 contacts_done	已新增聯絡人：{n}。原本就在這裡：{m}。
 contacts_new_person	你的聯絡人只認識你的舊帳號。請傳訊息給他們並說明你是誰：他們看到的是一個新的人，可以把你加入。
-contacts_first	要帶走聯絡人，請先返回，開啟舊帳號，然後在設定中選擇「{export}」。這需要它的密碼或復原碼。
+contacts_first	要帶走聯絡人，請先返回，開啟舊帳號，然後在設定中選擇「{export}」。這需要它的密碼或私鑰。
 msg_not_contacts_file	那個檔案沒有 GhalBol 聯絡人。
-msg_code_wrong	代碼還不正確。請把第 {line} 行和你抄下的內容比對。
-msg_code_other	這組代碼屬於另一個帳號。
 old_ask	取回舊訊息
 old_ask_body	這個聊天的訊息不見了嗎，例如因為您重新安裝了應用程式？對方同意的話，可以把它們傳給您。照片和語音訊息不會回來。您只為自己刪除的訊息，只有在重新安裝應用程式之後才會回來。
 old_ask_text	我的舊訊息不見了。可以把我們的聊天再傳給我一次嗎？

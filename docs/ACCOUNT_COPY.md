@@ -1,13 +1,16 @@
 # Copies of the account
 
-Whoever loses a phone or removes the app gets the account and contacts back, and the messages if they want, without having to know what a private key is. The person chooses; both ways can be on.
+Whoever loses a phone or removes the app gets the account and contacts back, and the messages if they want, without having to know what a private key is. The person chooses; every way can be taken together with the others.
 
 | Way | Where the copy is | How it comes back |
 | --- | --- | --- |
 | **Copy in your Google backup** (Android 9 and later) | Android's backup in the person's own Google account | By itself, when the app is installed again |
-| **A file that you keep** (every platform) | Where the person saves it | **Use my account file** on the first screen, on any device |
+| **A file with a password** (every platform) | Where the person saves it | **Use my account file** on the first screen, on any device, with the password |
+| **A file without a password** (every platform) | Where the person saves it | The same button, with a new password. It holds only the private key and its algorithm, readable by anyone who has it ([IDENTITY.md](IDENTITY.md#a-file-without-a-password)) |
 
 We never get a copy. Our servers have no part in it.
+
+The rest of this page is about the first two.
 
 ## What is in it
 
@@ -15,7 +18,7 @@ We never get a copy. Our servers have no part in it.
 - Contacts, and the settings that belong to a person rather than a device.
 - Messages, when **Include your messages** is on (it is unless switched off). Texts, edits, reactions, and the entries of voice notes and files, but not the sound or the file itself. A large file that was still on its way does not go on after the copy is put back: its sender sees that it is no longer available and can send it again.
 
-Contacts, settings and messages are sealed with the key that also seals the files on the device ([DESIGN.md](DESIGN.md)). It comes from the private key and its algorithm, so those two alone open a copy, without its password: **Forgot password?** on the same screen asks for them, or for the [recovery code](IDENTITY.md#recovery-code), which is both in one, and for a new password.
+Contacts, settings and messages are sealed with the key that also seals the files on the device ([DESIGN.md](DESIGN.md)). It comes from the private key and its algorithm, so those two alone open a copy, without its password: **Forgot password?** on the same screen asks for them, typed, pasted or as the file without a password, and for a new password. The key alone brings back no contacts and no messages, so on a new device the file with a password or the Google copy is opened first; the page says so.
 
 A file can also be chosen on **Forgot password?** while the account is still on the device, when the older password of the file is known. The person can pass the choice of copies with one tap; that switches nothing off.
 
@@ -57,21 +60,34 @@ Code: `account_copy.rs` (format), `host/account_copy.rs` (what the app calls), `
 
 Whoever starts with a new account can take the contacts of the old one with them: **Export contacts** and **Import contacts** in Settings, on every platform. **Export contacts** also stands on the page that deletes the account from the device, and it asks for the app password there first. When the old account is not open, **Start with a new account** says how to get at them; Back leads there, and going on takes one tap.
 
-The file holds the people who were added or blocked: public key, name, known, blocked, and "Hide my address". People who only wrote are not in it, nor messages, settings, or any key of the account. The person chooses a password for the file; any password will do.
+The file holds the people who were added or blocked: public key, name, known, blocked, and "Hide my address". People who only wrote are not in it, nor messages, settings, or any key of the account. The app itself is open then, so the export asks for no app password.
 
-It opens with
+The person chooses between two files, and neither is suggested as the right one:
 
-- its password,
-- the recovery code of the account that made it, or
-- nothing more, in the account that made it.
+- **A file without a password.** Readable by anyone who has it, and the page says so in one sentence. Importing it asks for nothing.
+- **A file with a password.** Any password will do. It also opens with the private key of the account that made it, and without anything in that account itself. So a forgotten password locks nobody out who still has the old account or its private key.
 
-So a file with a forgotten password still opens for whoever has the old account or its recovery code, and for nobody else.
+**Import contacts** sees by itself which kind was chosen. An account file is refused there, and a contacts file where an account is asked for.
 
 Importing adds and never takes away. A name that somebody has here stays. Whoever is blocked here or in the file is blocked afterwards. The own key is skipped. Importing the same file again changes nothing.
 
-The new account is a new person for everybody else, because nothing proves that it belongs to the old one. The app says so after the import: old contacts see the first message as one from an unknown person, whom they can add. Whoever blocked the old account has not blocked the new one.
+The new account is a new person for everybody else, because nothing proves that it belongs to the old one. The app says so after the import (a plain file doesn't tell where it comes from, so there it says so when somebody was added): old contacts see the first message as one from an unknown person, whom they can add. Whoever blocked the old account has not blocked the new one.
 
-`GBCONT1\0`, then parts as in the account file:
+The plain file is JSON:
+
+```json
+{
+  "ghalbol_contacts": 1,
+  "contacts": [
+    { "name": "Amina", "public_key": "0305…", "hide_address": true },
+    { "public_key": "ed25519:9f1c…", "added": false, "blocked": true }
+  ]
+}
+```
+
+`ghalbol_contacts` is the version. `name` may be missing; `added` is true and `blocked` and `hide_address` are false when they are. It comes from outside, so it is read strictly: another version, a key that is none, a value of the wrong kind or anything after the end refuses the whole file, and nothing is imported. Names are cut like typed ones. Unknown fields are ignored.
+
+The locked file is `GBCONT1\0`, then parts as in the account file:
 
 | Kind | Content |
 | --- | --- |
@@ -79,7 +95,7 @@ The new account is a new person for everybody else, because nothing proves that 
 | 2 | The secret of that key pair, sealed with the storage key of the account that made the file, label `contacts-file-key` |
 | 3 | JSON `{ contacts }`, sealed with the storage key of that key pair, label `contacts-file` |
 
-At most 1 MB, about 20,000 people. The file doesn't say whose it is.
+Both hold at most 1 MB, thousands of people. Neither says whose it is.
 
 Code: `contacts_file.rs` (format), `host/contacts_file.rs` (what the app calls), `app_contacts_file.rs` (screens).
 

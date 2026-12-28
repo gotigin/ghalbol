@@ -150,7 +150,6 @@ save_display_name	Ñongatu téra ojehechaukáva
 nav_show_key	Hechauka yave ñemi
 nav_change_password	Moambue ñe'ẽñemi
 disable_biometric_unlock	Embogue kuã rechaukaha
-secret_help	Tekotevẽ app ñe'ẽñemi rehecha hag̃ua mba'e ñemi. Eñongatu ñongatujey ne ñe'ẽñemi ndive.
 nav_language	Ñe'ẽ — ko app ñe'ẽ ojehechaukáva
 nav_log	App rembiasakue — ko jeike rembiapo
 nav_about	Jeguereko ha Rehegua
@@ -406,15 +405,13 @@ copy_who	Mávapa ikatu ohupyty
 copy_google_who	Google oñongatu kópia ha katu ndaikatúi oipe'a. Google ikatu ohecha reipuruha GhalBol.
 copy_know	Iporã jaikuaa
 copy_google_know	Pumbyry ojapo kópia ijehegui, hetavéramo mbovymi aravo javeve.
-copy_file	Marandurenda reñongatúva nde
-copy_file_body	Eñongatu moõpa reipotáhape, techapyrã peteĩ mohendahápe térã USB-pe.
+copy_file	Marandurenda iñe'ẽñemíva
 copy_file_need	Upe marandurenda ha ne ñe'ẽñemi GhalBol pegua. Omba'apo avei ambue pumbyrýpe térã mohendahápe.
 copy_file_who	Oguerekóva añoite marandurenda ha ne ñe'ẽñemi.
 copy_file_know	Umi remoĩva upe rire ndaipóri ipype. Eñongatu sapy'ánte marandurenda pyahu.
 copy_messages	Emoinge ne marandukuéra
 copy_messages_body	Ndoikepái ramo, opyta ipyahuvéva. Ta'ãnga ha ñe'ẽ marandu ndaipóri kópiape. Marandu oñembogue vaekue opavavépe g̃uarã opyta ipype kópia oúva peve.
-copy_advice	Nde'réi hekopete? Eiporavo mokõivéva. Peteĩ okañy ramo, reguereko gueteri ambue.
-copy_password	Nemandu'áke ne ñe'ẽñemíre. Reikotevẽ reipe'a hag̃ua kópia.
+copy_advice	Nde'réi hekopete? Eiporavo hetave peteĩgui. Peteĩ okañy ramo, reguereko gueteri ambue.
 copy_later	Ikatu remoambue kóva araka'eve Ñembohekópe.
 copy_keep	Eñongatu che kópia
 copy_none	Eku'e kópia'ỹre
@@ -423,7 +420,7 @@ copy_never	Noñeñongatúi gueteri mba'eve
 copy_no_lock	Emoĩ mba'erechaha jokoha ko pumbyrýpe. Upe'ỹre, ndohói kópia Google-pe.
 copy_new_contacts	Kontakto oñemoĩva upe guive: {n}. Ndaipóri upe marandurendápe.
 copy_save_file	Eñongatu marandurenda pyahu
-copy_settings_note	Káda kópia ojepe'a ñe'ẽñemi reguereko vaekuépe ojejapo jave.
+copy_settings_note	Káda kópia iñe'ẽñemíva ojepe'a ñe'ẽñemi reguereko vaekuépe ojejapo jave.
 copy_explain	Emoñe'ẽ mba'épa ojapo peteĩteĩ
 copy_welcome	Eg̃uahẽporãite jey
 copy_found	Rotopa ne mba'ete ne Google ñongatujeýpe. Ehai ne ñe'ẽñemi GhalBol pegua reipe'a hag̃ua.
@@ -431,14 +428,15 @@ copy_file_found	Kóva ne mba'ete marandurenda. Ehai ñe'ẽñemi reguereko vaeku
 copy_open	Eipe'a che mba'ete
 copy_use_file	Eipuru che mba'ete marandurenda
 copy_new_account	Eñepyrũ mba'ete pyahúpe
-code_title	Kódigo jeguerujey
-code_body	Nderesarái ramo ne ñe'ẽñemígui, ko kódigo oipe'a ne mba'ete ha reiporavo ñe'ẽñemi pyahu. Ehai kuatiápe, térã eñongatu ha eimprimi.\n\nOimeraẽ oguerekóva ko kódigo ikatu oipe'a ne mba'ete. Ore ndorogueréi: ñe'ẽñemi ha kódigo'ỹre avave ndaikatúi oipytyvõ.
-code_save	Eñongatu eimprimi hag̃ua
-code_use	Eipuru che kódigo jeguerujey
-code_opens	Ne kódigo jeguerujey oipe'a ne mba'ete ha opaite ikópia ñe'ẽñemi'ỹre.
-code_enter	Ehai ne kódigo jeguerujey ha eiporavo ñe'ẽñemi pyahu.
-code_no_copy	Kódigo añoite ndoguerujevýi umi ne contacto ha marandu. Reguereko ramo mba'ete marandurenda, eiporavo raẽ upéva.
-fresh_body	Ne mba'ete tuja opyta ko mba'e'okápe. Iñe'ẽñemi térã ikódigo jeguerujey oipe'a jey chupe.
+key_file	Marandurenda iñe'ẽñemi'ỹva
+key_file_body	Oguereko ne yave ñemi ha ijalgoritmo ojelee kuaaháicha. Umi mokõi oipe'a ne mba'ete, nderesarái ramo jepe ne ñe'ẽñemígui.
+key_file_who	Oimeraẽ oguerekóva ko marandurenda ikatu oipe'a ne mba'ete.
+key_file_know	Umi ne contacto ha marandu ndaipóri ipype.
+key_save	Eñongatu peteĩ marandurendápe
+key_file_found	Ko marandurenda oguereko ne yave ñemi. Eiporavo ñe'ẽñemi pyahu.
+key_opens	Ne yave ñemi ijalgoritmo ndive oipe'a ne mba'ete ha opaite ikópia ñe'ẽñemi'ỹre.
+key_no_copy	Yave añoite ndoguerujevýi umi ne contacto ha marandu. Reguereko ramo avei marandurenda iñe'ẽñemíva, eiporavo raẽ upéva.
+fresh_body	Ne mba'ete tuja opyta ko mba'e'okápe. Iñe'ẽñemi térã iyave ñemi oipe'a jey chupe.
 copy_or_new	Ikatu reipe'a jey ne mba'ete tuja térã reñepyrũ peteĩ pyahúpe.
 old_delete	Emboguete mba'ete tuja
 old_delete_body	Ne mba'ete tuja oñemboguéta ko mba'e'okágui ha ne Google ñongatujeýgui. Avave ndaikatúi ombojevy, ni ore. Mba'ete marandurenda reñongatuva'ekue oipe'a gueteri.
@@ -446,16 +444,16 @@ copy_delete_waits	Ne pumbyry omboguete kópia tuja Google-pe ñongatujey oútava
 copy_delete_done	Kópia tuja Google-pegua oñemboguéma.
 contacts_export	Emoĩ kontaktokuéra marandurendápe
 contacts_import	Egueru kontaktokuéra marandurendágui
-contacts_export_body	Egueraha ne kontaktokuéra mba'ete pyahúpe. Pe marandurendápe oĩ hérakuéra, mba'éichapa reñe'ẽkuaa hendivekuéra ha mávapa rejoko. Ndaipóri pype marandu ha ni mba'eve oipe'áva ne mba'ete.\n\nEiporavo peteĩ ñe'ẽñemi pe marandurendápe g̃uarã. Ko mba'ete kódigo jeguerujey oipe'a avei.
+contacts_export_body	Egueraha ne kontaktokuéra mba'ete pyahúpe. Pe marandurendápe oĩ hérakuéra, mba'éichapa reñe'ẽkuaa hendivekuéra ha mávapa rejoko. Ndaipóri pype marandu ha ni mba'eve oipe'áva ne mba'ete.
+contacts_plain_body	Oimeraẽ oguerekóva ko marandurenda ikatu ohecha ne kontaktokuéra.
+contacts_locked_body	Eiporavo peteĩ ñe'ẽñemi pe marandurendápe g̃uarã. Ko mba'ete yave ñemi oipe'a avei.
 contacts_saved	Kontakto oĩva marandurendápe: {n}. Ne mba'ete pyahúpe, eipe'a Ñembohekópe ha eiporavo “{import}”.
 contacts_import_body	Eiporavo peteĩ marandurenda ojejapóva “{export}” rupive. Téra reguerekóma ko'ápe opyta oĩháicha.
-contacts_open_body	Emoĩ ko marandurenda ñe'ẽñemi, térã pe mba'ete oúva guive ikódigo jeguerujey.
+contacts_open_body	Emoĩ ko marandurenda ñe'ẽñemi, térã pe mba'ete oúva guive iyave ñemi.
 contacts_done	Kontakto oñemoĩva: {n}. Oĩma ko'ápe: {m}.
 contacts_new_person	Ne kontaktokuéra oikuaa ne mba'ete tujánte. Ehai chupekuéra ha ere mávapa nde: ohecháta peteĩ tapicha pyahu, ikatúva omoĩ.
-contacts_first	Eraha hag̃ua ne kontaktokuéra, raẽ ejevy, eipe'a ne mba'ete tuja ha eiporavo “{export}” Ñembohekópe. Oñeikotevẽ iñe'ẽñemi térã ikódigo jeguerujey.
+contacts_first	Eraha hag̃ua ne kontaktokuéra, raẽ ejevy, eipe'a ne mba'ete tuja ha eiporavo “{export}” Ñembohekópe. Oñeikotevẽ iñe'ẽñemi térã iyave ñemi.
 msg_not_contacts_file	Upe marandurendápe ndaipóri GhalBol kontakto.
-msg_code_wrong	Pe kódigo noĩporãi gueteri. Embojoja línea {line} pe rehaiva'ekuére.
-msg_code_other	Ko kódigo ambue mba'ete mba'e.
 old_ask	Egueru jey marandu tuja
 old_ask_body	Okañýpa ndehegui ko ñomongeta marandukuéra, techapyrã remohenda jey rupi app? Pe ambue tapicha ikatu omondo ndéve oĩramo de acuerdo. Ta'ãnga ha ñe'ẽ marandu ndoujeýi. Marandu rembogue vaekue ndejupe g̃uarãnte ou jey oñemohenda jey rire añoite app.
 old_ask_text	Che marandu tuja okañy. Ikatúpa remondo jey chéve ñane ñomongeta?

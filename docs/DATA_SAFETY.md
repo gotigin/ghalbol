@@ -15,7 +15,7 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 | Ads / analytics in the app | No advertising SDK and no third-party analytics in the app. ghalbol.com may use Firebase Analytics for page views only |
 | Crash logs / diagnostics | Not collected. After a failure the app keeps a short note on the device (version, system, place in the program); the person can send it by email |
 | Deletion | Uninstall or clear app storage. Presence expires; records on the delivery server are deleted 30 days after delivery or expiry. A copy in the Google backup goes when it is switched off or the identity is deleted in the app. See https://ghalbol.com/data-deletion |
-| Backups | Off until the person chooses it. The app then hands Android's backup one copy of the account, contacts and (can be switched off) messages with the names of files, stored in the person's own Google account. It is encrypted so that neither Google nor we can read it. Nothing else of the app is backed up. An account file is the person's own file; we never receive it. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md) |
+| Backups | Off until the person chooses it. The app then hands Android's backup one copy of the account, contacts and (can be switched off) messages with the names of files, stored in the person's own Google account. It is encrypted so that neither Google nor we can read it. Nothing else of the app is backed up. An account file is the person's own file; we never receive it. One kind of it is locked with their password; the other holds their private key as plain text and is written only when they ask for it. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md) |
 | Children | Not directed at children under 13 |
 
 ## What to choose in the form

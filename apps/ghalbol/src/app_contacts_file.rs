@@ -7,8 +7,10 @@ use crate::bg_jobs::{self, ContactsJob};
 use crate::chat_helpers::android_pick;
 use crate::i18n;
 
-/// Choose a password for the file.
+/// Choose between a plain file and a locked one.
 pub(crate) const EXPORT: &str = "contacts_export";
+/// Choose a password for the locked one.
+pub(crate) const LOCK: &str = "contacts_lock";
 pub(crate) const SAVED: &str = "contacts_saved";
 /// Choose the file.
 pub(crate) const IMPORT: &str = "contacts_import";
@@ -34,8 +36,16 @@ impl App {
             (ids!(export_button), "contacts_export"),
             (ids!(delete_export_button), "contacts_export"),
             (ids!(import_button), "contacts_import"),
+            (ids!(contacts_plain_button), "key_file"),
+            (ids!(contacts_locked_button), "copy_file"),
         ] {
             self.ui.button(cx, id).set_text(cx, &i18n::tr(key));
+        }
+        for (id, key) in [
+            (ids!(contacts_plain_lbl), "contacts_plain_body"),
+            (ids!(contacts_locked_lbl), "contacts_locked_body"),
+        ] {
+            self.ui.text_input(cx, id).set_text(cx, &i18n::tr(key));
         }
     }
 
@@ -47,9 +57,9 @@ impl App {
             SAVED if self.contacts_file.result.is_empty() => EXPORT,
             other => other,
         };
-        let title = if matches!(page, EXPORT | SAVED) { "contacts_export" } else { "contacts_import" };
+        let title = if matches!(page, EXPORT | LOCK | SAVED) { "contacts_export" } else { "contacts_import" };
         let action = match page {
-            EXPORT => "contacts_export",
+            LOCK => "contacts_export",
             IMPORT => "choose_file_short",
             OPEN => "contacts_import",
             _ => "",
@@ -57,7 +67,7 @@ impl App {
         let action = if action.is_empty() { String::new() } else { i18n::tr(action) };
         let body = self.contacts_file_body(page);
         self.show_sheet(cx, page, &i18n::tr(title), body, &action);
-        if page == EXPORT {
+        if page == LOCK {
             self.ui.text_input(cx, ids!(pk_input)).set_empty_text(cx, i18n::tr("password_hint"));
         } else if page == OPEN {
             self.ui.text_input(cx, ids!(paste_input)).set_empty_text(cx, i18n::tr("password_hint"));
@@ -67,6 +77,7 @@ impl App {
     fn contacts_file_body(&self, page: &str) -> String {
         match page {
             EXPORT => i18n::tr("contacts_export_body"),
+            LOCK => i18n::tr("contacts_locked_body"),
             IMPORT => i18n::trf("contacts_import_body", &[("export", &i18n::tr("contacts_export"))]),
             OPEN => i18n::tr("contacts_open_body"),
             _ => self.contacts_file.result.clone(),
@@ -82,7 +93,11 @@ impl App {
     }
 
     fn show_contacts_file_error(&mut self, cx: &mut Cx, error: &str) {
-        let body = format!("{}\n\n{}", i18n::shown_error(error), self.contacts_file_body(&self.page));
+        self.say_over_contacts_body(cx, &i18n::shown_error(error));
+    }
+
+    fn say_over_contacts_body(&mut self, cx: &mut Cx, line: &str) {
+        let body = format!("{line}\n\n{}", self.contacts_file_body(&self.page));
         self.sync_sheet_body_text(cx, &body);
     }
 
@@ -95,18 +110,16 @@ impl App {
     /// The button at the bottom.
     pub(crate) fn answer_contacts_file_page(&mut self, cx: &mut Cx) {
         match self.page.as_str() {
-            EXPORT => {
+            LOCK => {
                 let password = self.ui.text_input(cx, ids!(pk_input)).text().trim().to_string();
                 let again = self.ui.text_input(cx, ids!(alias_input)).text();
-                if host::contacts_to_export(&self.namespace) == 0 {
-                    self.show_contacts_file_error(cx, &i18n::tr("none"));
-                } else if password.is_empty() {
+                if password.is_empty() {
                     self.ui.text_input(cx, ids!(pk_input)).set_key_focus(cx);
                 } else if again.trim() != password {
                     self.show_contacts_file_error(cx, &i18n::tr("msg_passwords_do_not_match"));
                 } else {
                     self.clear_contacts_file_error(cx);
-                    bg_jobs::start_contacts_export(self.namespace.clone(), password);
+                    bg_jobs::start_contacts_export(self.namespace.clone(), Some(password));
                 }
             }
             IMPORT => {
@@ -122,7 +135,8 @@ impl App {
                 if typed.is_empty() {
                     self.ui.text_input(cx, ids!(paste_input)).set_key_focus(cx);
                 } else if let Some(file) = self.contacts_file.chosen.clone() {
-                    self.clear_contacts_file_error(cx);
+                    // Takes a moment on a slow phone.
+                    self.say_over_contacts_body(cx, &i18n::tr("unlocking"));
                     bg_jobs::start_contacts_import(self.namespace.clone(), file, typed);
                 }
             }
@@ -130,15 +144,31 @@ impl App {
         }
     }
 
-    /// A file was chosen. The account that made it needs no password.
+    /// One of the two choices on [`EXPORT`].
+    fn choose_contacts_file(&mut self, cx: &mut Cx, locked: bool) {
+        if host::contacts_to_export(&self.namespace) == 0 {
+            self.show_contacts_file_error(cx, &i18n::tr("none"));
+        } else if locked {
+            self.open_page(cx, LOCK);
+        } else {
+            self.clear_contacts_file_error(cx);
+            bg_jobs::start_contacts_export(self.namespace.clone(), None);
+        }
+    }
+
+    /// A file was chosen, plain or locked: the file itself says which.
     pub(crate) fn use_contacts_file(&mut self, cx: &mut Cx, picked: &str) {
+        if self.page != IMPORT {
+            // Android closed the window behind the dialog: this is a new one, without the page.
+            self.open_page(cx, IMPORT);
+        }
         if self.page != IMPORT {
             return;
         }
         let read = host::read_picked_file(picked, host::MAX_CONTACTS_FILE_BYTES)
             .and_then(|(_, bytes)| host::check_contacts_file(&bytes).map(|()| bytes));
         match read {
-            Ok(bytes) if host::is_own_contacts_file(&bytes) => {
+            Ok(bytes) if !host::contacts_file_needs_password(&bytes) => {
                 bg_jobs::start_contacts_import(self.namespace.clone(), bytes, String::new());
             }
             Ok(bytes) => {
@@ -151,7 +181,7 @@ impl App {
 
     pub(crate) fn apply_contacts_job(&mut self, cx: &mut Cx) {
         match bg_jobs::take_contacts_job() {
-            Some(ContactsJob::Export(made)) if self.page == EXPORT => match made {
+            Some(ContactsJob::Export(made)) if matches!(self.page.as_str(), EXPORT | LOCK) => match made {
                 Ok(made) => {
                     self.contacts_file.to_save = made;
                     self.ask_where_contacts_go(cx);
@@ -171,10 +201,15 @@ impl App {
     }
 
     fn ask_where_contacts_go(&mut self, cx: &mut Cx) {
+        let name = host::contacts_file_name(self.page == LOCK);
         #[cfg(target_os = "android")]
-        android_pick::ask_where_to_save(cx, android_pick::CONTACTS_FILE, host::contacts_file_name());
+        {
+            self.asked_where = true;
+            android_pick::keep_to_save(self.contacts_file.to_save.0.clone());
+            android_pick::ask_where_to_save(cx, android_pick::CONTACTS_FILE, name);
+        }
         #[cfg(not(target_os = "android"))]
-        if let Some(path) = rfd::FileDialog::new().set_file_name(host::contacts_file_name()).save_file() {
+        if let Some(path) = rfd::FileDialog::new().set_file_name(name).save_file() {
             self.write_contacts_file(cx, &path.display().to_string());
         }
     }
@@ -182,7 +217,7 @@ impl App {
     pub(crate) fn write_contacts_file(&mut self, cx: &mut Cx, place: &str) {
         let (bytes, n) = std::mem::take(&mut self.contacts_file.to_save);
         match host::write_picked_file(place, &bytes) {
-            Ok(()) if self.page == EXPORT => {
+            Ok(()) if matches!(self.page.as_str(), EXPORT | LOCK) => {
                 let import = i18n::tr("contacts_import");
                 self.contacts_file.result = i18n::trf("contacts_saved", &[("n", &n.to_string()), ("import", &import)]);
                 self.next_contacts_page(cx, SAVED);
@@ -206,8 +241,13 @@ impl App {
         if self.ui.button(cx, ids!(import_button)).clicked(actions) {
             self.open_page(cx, IMPORT);
         }
+        for (id, locked) in [(ids!(contacts_plain_button), false), (ids!(contacts_locked_button), true)] {
+            if self.ui.button(cx, id).clicked(actions) {
+                self.choose_contacts_file(cx, locked);
+            }
+        }
         let enter = match self.page.as_str() {
-            EXPORT => self.ui.text_input(cx, ids!(alias_input)).returned(actions).is_some(),
+            LOCK => self.ui.text_input(cx, ids!(alias_input)).returned(actions).is_some(),
             OPEN => self.ui.text_input(cx, ids!(paste_input)).returned(actions).is_some(),
             _ => false,
         };
@@ -230,7 +270,7 @@ fn import_result(done: ImportedContacts) -> String {
     let counts = [("n", done.added.to_string()), ("m", done.already_here.to_string())];
     let counts: Vec<(&str, &str)> = counts.iter().map(|(name, n)| (*name, n.as_str())).collect();
     let mut lines = vec![i18n::trf("contacts_done", &counts)];
-    if done.from_other_account {
+    if done.new_to_them {
         lines.push(i18n::tr("contacts_new_person"));
     }
     lines.join("\n\n")
@@ -242,7 +282,7 @@ mod tests {
 
     #[test]
     fn only_people_of_another_account_have_to_be_told() {
-        let text = |from_other_account| import_result(ImportedContacts { added: 12, already_here: 3, from_other_account });
+        let text = |new_to_them| import_result(ImportedContacts { added: 12, already_here: 3, new_to_them });
         assert!(text(true).contains("12") && text(true).contains('3'));
         assert!(text(true).contains(&i18n::tr("contacts_new_person")));
         assert!(!text(false).contains(&i18n::tr("contacts_new_person")));

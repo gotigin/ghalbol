@@ -265,12 +265,12 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   a reinstall, and deleting the old account with its copy at Google) added to every pack by Claude. Not read by native
   speakers. Check `old_delete_body` first: it is the only question before the deletion. Then `copy_delete_waits`: it asks
   to KEEP the app until the phone's next backup. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
-- 2026-12-28: the recovery code (`code_title`, `code_body`, `code_save`, `code_use`, `code_opens`, `code_enter`,
-  `code_no_copy`, `msg_code_wrong`, `msg_code_other`, and the second half of `fresh_body`) added to every pack by Claude.
-  `copy_settings_note` no longer says "only", because the code opens a copy too. Not read by native speakers. Check
-  `code_body` first: it must say that whoever has the code can open the account, and that we don't have it. `{line}` can
-  be one number or several ("2, 4"). In el "password" and "code" are the same word, so both are named in full. Least
-  sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-28: the file without a password (`key_file`, `key_file_body`, `key_file_who`, `key_file_know`, `key_save`,
+  `key_file_found`, `key_opens`, `key_no_copy`, and the second half of `fresh_body`) added to every pack by Claude;
+  `copy_file` is now "A file with a password", and `copy_advice` and `copy_settings_note` changed with it. The texts of
+  the recovery code, which no released version had, are gone. Not read by native speakers. Check `key_file_who` first: it
+  must say that anyone who has the file can open the account. Then `key_file` and `copy_file`, which must read as a pair:
+  without and with a password. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - 2026-12-28: `call_ringing`, `call_in_other` and `call_unreachable` (the call screen while dialing and after a call
   nobody took) added to every pack by Claude. Not read by native speakers. Check first that `call_ringing` says that
   the OTHER device rings, not that a call comes in. Least sure: lep, grt, trp, brx, sat, mni, gn, kha, qu, tcy, dv,
@@ -280,6 +280,10 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   a new account) added to every pack by Claude. Not read by native speakers. Check first `contacts_export_body`: the file
   holds NO messages and nothing that opens the account. Then `contacts_new_person`: old contacts see a NEW person.
   Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
+- 2026-12-28: `contacts_plain_body` and `contacts_locked_body` added to every pack by Claude for the choice between two
+  files, and "private key" put in place of "recovery code" in `contacts_locked_body`, `contacts_open_body` and
+  `contacts_first`. Not read by native speakers. Check first `contacts_plain_body`: ANYONE who has the file can see the
+  contacts. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
 ### When to ask for the password — all packs
 - `ask_password_title`, `ask_away`, `ask_start`, `ask_start_body`, `ask_never`, `ask_never_body`, `ask_password_note` and `ask_no_place` were added together on 2026-12-28. No native review. Check first `ask_never_body`: it must say plainly that whoever can use the unlocked device can open the chats. `ask_password_note` names the buttons `lock`, `log_out` and `only_chat` exactly as the pack has them; change both together. Least sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus.
 ### Spoken steps of a call — all packs

@@ -19,7 +19,7 @@
 #      B, each with its own throwaway HOME / XDG_* directories under OUT_DIR, and reads their
 #      startup env lines: both must run profile=development with only the local coord and
 #      delivery URLs, or they are stopped before any identity exists;
-#   3. creates both identities: a password, Start with a new account, past the recovery code and the copies;
+#   3. creates both identities: a password, Start with a new account, past the copies;
 #   4. B: Invite → Copy invitation link (read back from B's clipboard with xclip);
 #      A: Join → paste the link → Join — A now has B as a contact;
 #   5. A sends a text to B and waits until B's chat pane shows it; B replies and A's chat pane
@@ -1131,7 +1131,7 @@ wait_received() { # <receiver> <sender> <seconds> <text>
   return 1
 }
 
-# create_identity <side>: first screen → password, twice → Start with a new account → recovery code →
+# create_identity <side>: first screen → password, twice → Start with a new account →
 # no copy of the account → hub.
 create_identity() {
   local side="$1" xy
@@ -1140,22 +1140,16 @@ create_identity() {
   fill_field "$side" "New password" "${PASS[$side]}" "the app password"
   fill_field "$side" "Confirm new password" "${PASS[$side]}" "the app password again"
   click_text "$side" 20 line "Start with a new account"
-  if [[ "$side" == A || -z "${PROOF_APP_B_BIN:-}" ]]; then
-    # 1.1.1 has no recovery code yet.
-    wait_text "$side" 60 line "Recovery code" >/dev/null || fail "$side: recovery code not shown after the password"
-    shot "$side" 02-code
-    click_text "$side" 20 line "Next"
-  fi
   wait_text "$side" 60 line "Continue without a copy" >/dev/null \
     || fail "$side: copies of the account not offered after the password"
-  shot "$side" 03-copies
+  shot "$side" 02-copies
   click_text "$side" 20 line "Continue without a copy"
   if [[ "$side" == B && -n "${PROOF_APP_B_BIN:-}" ]] && xy="$(wait_text B 5 any "Go back and choose a copy")"; then
     # 1.1.1 asks again, with the way on below the way back.
     click B "${xy% *}" "$((${xy#* } + 62))"
   fi
   wait_text "$side" 60 any "No chats yet" >/dev/null || fail "$side: hub not shown after the choice"
-  shot "$side" 04-hub
+  shot "$side" 03-hub
 }
 
 drive() {

@@ -151,7 +151,6 @@ save_display_name	Save display name
 nav_show_key	Show private key
 nav_change_password	Change password
 disable_biometric_unlock	Turn off fingerprint
-secret_help	App password is required to view the secret. Keep backups with your password.
 nav_language	Language — display language for this app
 nav_log	App log — session diagnostics
 nav_about	Availability and About
@@ -407,15 +406,13 @@ copy_who	Who could get at it
 copy_google_who	Google stores the copy but can't open it. Google can see that you use GhalBol.
 copy_know	Good to know
 copy_google_know	The phone makes the copy by itself, every few hours at most.
-copy_file	A file that you keep
-copy_file_body	You save it where you like, for example on a computer or a USB stick.
+copy_file	A file with a password
 copy_file_need	The file and your GhalBol password. It also works on another phone or a computer.
 copy_file_who	Only someone who has both the file and your password.
 copy_file_know	People you add later are not in it. Save a new file now and then.
 copy_messages	Include your messages
 copy_messages_body	If not all fit, the newest are kept. Photos and voice messages are not in the copy. A message deleted for everyone stays in it until the next copy.
-copy_advice	Not sure? Take both. If one is lost, you still have the other.
-copy_password	Remember your password. You need it to open a copy.
+copy_advice	Not sure? Take more than one. If one is lost, you still have another.
 copy_later	You can change this any time in Settings.
 copy_keep	Keep my copy
 copy_none	Continue without a copy
@@ -424,7 +421,7 @@ copy_never	Nothing saved yet
 copy_no_lock	Set a screen lock on this phone. Without it, no copy goes to Google.
 copy_new_contacts	Contacts added since then: {n}. They are not in that file.
 copy_save_file	Save a new file
-copy_settings_note	Every copy opens with the password you had when it was made.
+copy_settings_note	Every copy with a password opens with the password you had when it was made.
 copy_explain	Read what each one does
 copy_welcome	Welcome back
 copy_found	We found your account in your Google backup. Enter your GhalBol password to open it.
@@ -432,14 +429,15 @@ copy_file_found	This is your account file. Enter the password you had when you s
 copy_open	Open my account
 copy_use_file	Use my account file
 copy_new_account	Start with a new account
-code_title	Recovery code
-code_body	If you forget your password, this code opens your account and you choose a new password. Write it down, or save it and print it.\n\nWhoever has the code can open your account. We don't have it: without the password and without the code, nobody can help.
-code_save	Save to print
-code_use	Use my recovery code
-code_opens	Your recovery code opens your account and every copy of it without the password.
-code_enter	Type your recovery code and choose a new password.
-code_no_copy	The code alone does not bring back contacts and messages. If you have an account file, choose the file first.
-fresh_body	Your old account stays on this device. Its password or its recovery code opens it again.
+key_file	A file without a password
+key_file_body	It holds your private key and its algorithm as plain text. The two open your account, also when you forget your password.
+key_file_who	Anyone who has this file can open your account.
+key_file_know	Your contacts and messages are not in it.
+key_save	Save to a file
+key_file_found	This file holds your private key. Choose a new password.
+key_opens	Your private key with its algorithm opens your account and every copy of it without the password.
+key_no_copy	The key alone does not bring back contacts and messages. If you also have a file with a password, choose that file first.
+fresh_body	Your old account stays on this device. Its password or its private key opens it again.
 copy_or_new	You can open your old account again or start with a new one.
 old_delete	Delete the old account
 old_delete_body	Your old account will be deleted from this device and from your Google backup. Nobody can undo this, not even us. An account file that you saved still opens it.
@@ -447,16 +445,16 @@ copy_delete_waits	Your phone deletes the old copy at Google with its next backup
 copy_delete_done	The old copy is deleted at Google.
 contacts_export	Export contacts
 contacts_import	Import contacts
-contacts_export_body	Take your contacts with you to a new account. The file holds their names, how to reach them and whom you blocked. It holds no messages and nothing that opens your account.\n\nChoose a password for the file. The recovery code of this account opens it too.
+contacts_export_body	Take your contacts with you to a new account. The file holds their names, how to reach them and whom you blocked. It holds no messages and nothing that opens your account.
+contacts_plain_body	Anyone who has this file can see your contacts.
+contacts_locked_body	Choose a password for the file. The private key of this account opens it too.
 contacts_saved	Contacts in the file: {n}. In your new account, open Settings and choose “{import}”.
 contacts_import_body	Choose a file that was made with “{export}”. Names that you have here already stay as they are.
-contacts_open_body	Enter the password of this file, or the recovery code of the account that it comes from.
+contacts_open_body	Enter the password of this file, or the private key of the account that it comes from.
 contacts_done	Contacts added: {n}. Already here: {m}.
 contacts_new_person	Your contacts know only your old account. Write to them and say who you are: they see a new person, whom they can add.
-contacts_first	To take your contacts with you, first go back, open your old account and choose “{export}” in Settings. This needs its password or its recovery code.
+contacts_first	To take your contacts with you, first go back, open your old account and choose “{export}” in Settings. This needs its password or its private key.
 msg_not_contacts_file	That file holds no GhalBol contacts.
-msg_code_wrong	The code is not right yet. Compare line {line} with what you wrote down.
-msg_code_other	This code belongs to a different account.
 old_ask	Get old messages back
 old_ask_body	Did you lose the messages of this chat, for example because you installed the app again? The other person can send them to you, if they agree. Photos and voice messages do not come back. Messages that you deleted only for yourself come back only after the app was installed again.
 old_ask_text	My old messages are gone. Can you send me our chat again?

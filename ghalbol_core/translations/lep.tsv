@@ -150,7 +150,6 @@ save_display_name	Tón-sá ming zóm
 nav_show_key	Go sá chabi tón
 nav_change_password	Password phyó
 disable_biometric_unlock	Fingerprint chót
-secret_help	Sung-sá chabi tón-ná app password nyen. Backup-rem ho sá password ká zóm.
 nav_language	Ring — áre app sá ring
 nav_log	App sá log — áre session sá tham
 nav_about	Nyí-sá ká Tham
@@ -406,15 +405,13 @@ copy_who	Tó thóp-khin
 copy_google_who	Google copy dop, gang-lá khul ma-khin. Ho GhalBol zuk-bo Google-nun shí-khin.
 copy_know	Yá-gát
 copy_google_know	Phone ádo-nun copy zuk, gyáp-ná ghanta kátsám-ká kát.
-copy_file	Ho dop-bo file
-copy_file_body	Ho gát-bá dop, computer wá USB-ká.
+copy_file	Password nyí-bo file
 copy_file_need	File sá ho-sá GhalBol password. Tó-lá phone wá computer-ká yáng zuk.
 copy_file_who	File sá ho-sá password nyet nyí-bo tet.
 copy_file_know	Lóng thóm-bo maró-rem áre-ká ma-nyin. Gó-gó áre lyáng file dop.
 copy_messages	Ho-sá message-rem thóm
 copy_messages_body	Gun ma-tyáp-gang, áre-tet message dop. Photo sá áming message-rem copy-ká ma-nyin. Gun re phyung-bo message lóng-ká copy tet nyí.
-copy_advice	Ma-yá-ne? Nyet-lá lyo. Kát mát-gang, kát nyí-tet.
-copy_password	Ho-sá password sak-ká dop. Copy khul-shang gát.
+copy_advice	Ma-yá-ne? Kát-len gyáp lyo. Kát mát-gang, kát nyí-tet.
 copy_later	Ho áre sarong-lá Setting-rem-ká thóm-khin.
 copy_keep	Kasu copy dop
 copy_none	Copy ma-nyin-ná nóng
@@ -423,7 +420,7 @@ copy_never	Shú-lá dop ma-nyin
 copy_no_lock	Áre phone-ká screen lock dyep. Óre ma-nyin-ná copy Google-ká ma-nóng.
 copy_new_contacts	Óre-nun thóm-bo contact-rem: {n}. Óre-rem óre file-ká ma-nyin.
 copy_save_file	Áre lyáng file dop
-copy_settings_note	Copy gun óre zuk-bá nyí-bo password-nun khul.
+copy_settings_note	Password nyí-bo copy gun óre zuk-bá nyí-bo password-nun khul.
 copy_explain	Kát-kát-nun shú zuk-bo brí lyo
 copy_welcome	Lóng-lá lát-bo khámri
 copy_found	Ho-sá account ho-sá Google backup-ká thóp. Khul-shang ho-sá GhalBol password brí.
@@ -431,14 +428,15 @@ copy_file_found	Áre ho-sá account file gó. Dop-bá nyí-bo password brí.
 copy_open	Kasu account khul
 copy_use_file	Kasu account file zuk
 copy_new_account	Áre lyáng account-nun zuk
-code_title	Recovery code
-code_body	Ho password malin gang, áre code-nun ho-sá account khul, ho password ál zuk. Áre pí-ó, save zuk-lung print zuk-ó.\n\nCode nyí-bo to-la ho-sá account khul-khu. Kayu-ká áre ma-nyin: password sá code ma-nyin gang to-la rónggóp mathup.
-code_save	Print-ká save zuk
-code_use	Kasu recovery code zuk
-code_opens	Ho-sá recovery code-nun password ma-nyin-la ho-sá account sá áre copy gun khul.
-code_enter	Ho-sá recovery code pí-lung password ál zuk-ó.
-code_no_copy	Code kát-nun contact sá message lyáng-ká ma-thí. Account file nyí gang, ahán file lyo-ó.
-fresh_body	Ho-sá áhrop account áre device-ló bam. Account-sá password ma-gó recovery code-nun lyáng-ká khul-shang.
+key_file	Password ma-nyin-bo file
+key_file_body	Áre-ló ho-sá chabi tón sá óre algorithm bri kát zóng nyí. Áre nyet-nun ho-sá account khul, password món-gang lá.
+key_file_who	Áre file nyí-bo to-lá ho-sá account khul khu.
+key_file_know	Ho-sá contact sá message áre-ló ma-nyin.
+key_save	File-ló tho
+key_file_found	Áre file-ló ho-sá chabi tón nyí. Password ál lyo-ó.
+key_opens	Ho-sá chabi tón óre algorithm sá password ma-nyin-la ho-sá account sá áre copy gun khul.
+key_no_copy	Chabi kát-nun contact sá message lyáng-ká ma-thí. Password nyí-bo file lá nyí gang, ahán óre file lyo-ó.
+fresh_body	Ho-sá áhrop account áre device-ló bam. Account-sá password ma-gó chabi tón-nun lyáng-ká khul-shang.
 copy_or_new	Ho áhrop account lyáng-ká khul-shang khu, áre lyáng account-nun zuk khu.
 old_delete	Áhrop account phyung
 old_delete_body	Ho-sá áhrop account áre device nun sá ho-sá Google backup nun phyung-sho. Áre to-la lyáng-ká mathup, kayu-la mathup. Ho-nun save zuk-bo account file-nun khul-shang khu.
@@ -446,16 +444,16 @@ copy_delete_waits	Ho-sá phone-nun Google-ká bam-bo áhrop copy áhryum backup-
 copy_delete_done	Google-ká bam-bo áhrop copy phyung-á.
 contacts_export	Contact-rem file-ká rak
 contacts_import	File-nun contact-rem lyo-ó
-contacts_export_body	Ho-sá contact-rem account ál-ká bú-ó. File-ká óre-rem-sá bryáng, óre-rem-ká sáre thí-shang sá ho-nun chót-bo gun nyí. Message ma-nyin sá ho-sá account khul-bo shú-lá ma-nyin.\n\nFile-ká password kát lyo-ó. Áre account-sá recovery code-nun-lá khul-shang.
+contacts_export_body	Ho-sá contact-rem account ál-ká bú-ó. File-ká óre-rem-sá bryáng, óre-rem-ká sáre thí-shang sá ho-nun chót-bo gun nyí. Message ma-nyin sá ho-sá account khul-bo shú-lá ma-nyin.
+contacts_plain_body	Áre file nyí-bo tare-lá hó-sá contact-rem shí-khu.
+contacts_locked_body	File-ká password kát lyo-ó. Áre account-sá sá chabi-nun-lá khul-shang.
 contacts_saved	File-ká nyí-bo contact-rem: {n}. Ho-sá account ál-ká Setting-rem khul-ó sá “{import}” lyo-ó.
 contacts_import_body	“{export}”-nun zuk-bo file lyo-ó. Áre-ká ahán-nun nyí-bo bryáng-rem óre-zón bam-shang.
-contacts_open_body	Áre file-sá password, ma-gó óre thí-bo account-sá recovery code zuk.
+contacts_open_body	Áre file-sá password, ma-gó óre thí-bo account-sá sá chabi zuk.
 contacts_done	Thóm-bo contact-rem: {n}. Ahán-nun áre-ká: {m}.
 contacts_new_person	Ho-sá contact-rem-nun ho-sá áhrop account kát yá. Óre-rem-ká pí-ó sá ho to gó lí-ó: óre-rem-nun maró ál shí-shang, óre nyot-khin.
-contacts_first	Contact-rem bú-shang-ká, ahán lyáng-ká nóng-ó, áhrop account khul-ó sá Setting-rem-ká “{export}” lyo-ó. Áre-ká óre-sá password ma-gó recovery code gát.
+contacts_first	Contact-rem bú-shang-ká, ahán lyáng-ká nóng-ó, áhrop account khul-ó sá Setting-rem-ká “{export}” lyo-ó. Áre-ká óre-sá password ma-gó sá chabi gát.
 msg_not_contacts_file	Óre file-ká GhalBol contact ma-nyin.
-msg_code_wrong	Code áring ma-tyol. Line {line} ho pí-bá-sá zóng ngák-ó.
-msg_code_other	Áre code account kát-sá go.
 old_ask	Áyáng message lát-khin
 old_ask_body	Áre chat-sá message-rem mát-bo á, app lyáng install zuk-bo-nun? Kát-bo maró gát-gang ho-ká lyo-khin. Photo sá áming message-rem ma-lát. Ho-do re gun phyung-bo message-rem app lyáng install zuk-lung gun lát.
 old_ask_text	Kasu áyáng message-rem mát-bo. Ká-yú chat kasu-ká lóng-lá lyo-khin á?

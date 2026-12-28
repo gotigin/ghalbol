@@ -75,11 +75,11 @@ Two modes on first launch when **no keystore** exists on the device.
 
 **App password is always required** for create, unlock, import, view private key, and delete identity. If it is forgotten, see [Forgotten password](#forgotten-password). It encrypts the keystore at rest, and through it every chat, contact and file on the device. It is never sent to servers.
 
-**Fingerprint or face unlock (Android 9 and newer):** After the app was opened with the password (the first unlock after a new account or an update, or a forgotten password replaced with the private key or the recovery code), a phone with a fingerprint set up gets one page that offers it: **Unlock with fingerprint** or **Use password**. The page comes when nothing else is on the screen, never in the same unlock as another offer, and only once per account on a device (`biometric_offered.v1` in the app files dir). Later it is switched on and off in **Settings**.
+**Fingerprint or face unlock (Android 9 and newer):** After the app was opened with the password (the first unlock after a new account or an update, or a forgotten password replaced with the private key), a phone with a fingerprint set up gets one page that offers it: **Unlock with fingerprint** or **Use password**. The page comes when nothing else is on the screen, never in the same unlock as another offer, and only once per account on a device (`biometric_offered.v1` in the app files dir). Later it is switched on and off in **Settings**.
 
 When it is on, the password screen asks for it by itself: at the start, after **Lock**, and when the app comes back to the front. Whoever closes the phone's question types the password or taps **Unlock with fingerprint** to be asked again. A call that needs the screen closes the question. It is not offered while “Show only this chat” is on: there only the password opens the app.
 
-The app wraps the app password with an AES-GCM key in **Android Keystore** (`setUserAuthenticationRequired`, only sensors of class `BIOMETRIC_STRONG`) and stores the ciphertext in the app files dir (`biometric_unlock.v1`). `BiometricPrompt` releases it, and the normal Argon2 unlock path runs. The password always keeps working. A changed password (also with the private key or the recovery code), or fingerprints added to or removed from the phone, end the wrapping; then the app offers the fingerprint again: after a change in Settings at once, otherwise after the next unlock with the password. Deleting the identity clears it too. Code: `apps/ghalbol/src/app_fingerprint.rs`, `ghalbol_core/src/android_biometric.rs`, `patches/makepad/GhalbolBiometricHelper.java`.
+The app wraps the app password with an AES-GCM key in **Android Keystore** (`setUserAuthenticationRequired`, only sensors of class `BIOMETRIC_STRONG`) and stores the ciphertext in the app files dir (`biometric_unlock.v1`). `BiometricPrompt` releases it, and the normal Argon2 unlock path runs. The password always keeps working. A changed password (also with the private key), or fingerprints added to or removed from the phone, end the wrapping; then the app offers the fingerprint again: after a change in Settings at once, otherwise after the next unlock with the password. Deleting the identity clears it too. Code: `apps/ghalbol/src/app_fingerprint.rs`, `ghalbol_core/src/android_biometric.rs`, `patches/makepad/GhalbolBiometricHelper.java`.
 
 **How often the password is asked** is the choice of the person, for each device: **Settings → When to ask for the password** (and a button on the page that offers the fingerprint).
 
@@ -115,7 +115,7 @@ Users may import **any valid 64-hex secp256k1 private key**; the app does not fo
 
 **Recommended sources:**
 
-- a **64-hex secret exported from GhalBol** (Settings → Show private key, after app password), or  
+- the **private key as GhalBol shows, copies or saves it** (Settings → Show private key, after app password), or  
 - an **encrypted GhalBol keystore backup** from this app.
 
 The first-time UI shows an advisory notice when **Import key** is selected.
@@ -124,59 +124,45 @@ The first-time UI shows an advisory notice when **Import key** is selected.
 
 ## Private key visibility
 
-The private key is never shown by default. **View private key** (Settings peer) requires entering the **app password** again, even when the session is already unlocked.
+The private key belongs to the person, so they can see it, copy it and save it. It is never shown by default: **Show private key** in Settings asks for the **app password** (or the fingerprint, where it is on), even when the app is already open.
 
-This limits exposure from casual device access or shoulder surfing.
+1. Settings → **Show private key**, or the button of that name on **Getting your account back**
+2. App password, or fingerprint
+3. The key with its algorithm, and **Copy** and **Save to a file**
 
-**Flow (implemented):**
+The key leaves the screen, and the app's memory of what is shown, with its page. Deleting the account from the device shows the key first and offers the same file.
 
-1. Settings → **Show private key**
-2. App password prompt
-3. On success: display 64-hex secret + copy (with warning)
+### A file without a password
 
-**UI contract:** **Private key** asks for the app password again and shows the secret on that sheet. The password and the revealed secret stay in the Makepad app until the sheet closes. Implementation: `ghalbol_app` and `host::reveal_secret`.
+`GhalBol private key <date>.txt` holds what the page shows: that anyone with the key can control the account, the algorithm, and the key in 64 hex signs. It is plain text and can be printed or written down. Anyone who has the file can open the account, and the app says so in one sentence where it is chosen; there is no second question. The app never writes this file by itself, and the key goes into no Google copy in this form.
+
+The file opens the account like the typed key does: with **Use my account file** on the first screen, under **Forgot password?** and on **Welcome back**. It works for every kind of copy, also from earlier versions. The person then chooses a new password. If a chosen account file belongs to another key, the app says so and changes nothing. If the account on the device does, the app says so and that this account stays on the device; the key then opens its own account, and **Back** returns to the one that was there.
+
+Reading does not depend on the language it was written in: the text must hold exactly one run of 64 hex signs and name exactly one algorithm (UTF-8 or UTF-16, up to 16 KB).
+
+Code: `ghalbol_core/src/key_text.rs` (the text), `host/account_copy.rs` (`open_key_text`, `key_fits`), `apps/ghalbol/src/app_key_file.rs`, `host::reveal_secret`.
 
 ---
 
 ## Offers after Create new
 
-The app explains and the person decides. After a new identity is made, two pages come once each: the [recovery code](#recovery-code), and how to get the account back after losing the device: a copy in their Google backup, a file they keep, both, or none. One tap (or Back) passes each of them, without a second question. Whoever closes the app on one of them gets it again at the next unlock, until they have gone on from it (`host::offers_due`). Passing the copies changes nothing that Google may still hold. Later both are in Settings: **Recovery code** and **Getting your account back**. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md).
+The app explains and the person decides. After a new identity is made, one page comes once: how to get the account back after losing the device. It offers a file with a password, a file without a password, and on Android a copy in their Google backup; any of them, or none. One tap (or Back) passes it, without a second question. Whoever closes the app on it gets it again at the next unlock, until they have gone on from it (`host::copies_offer_due`). Passing it changes nothing that Google may still hold. Later it is in Settings under **Getting your account back**. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md).
 
-An account that is opened from a file, a code or a key gets the page about copies once, because nothing on this device keeps a copy of it yet. An account from before there was a code is offered the code once, after an unlock that has nothing else to show. On a device that never asks for the password, that page asks for it before it shows the code.
-
-## Recovery code
-
-The private key and its algorithm in a form that can be written down. It opens the account on the device, the Google copy, an account file and a backup of any earlier version, and the person chooses a new password. We never have it, and nothing is stored for it. Because it is the key, it can't be changed or cancelled: whoever has it can open the account, and the page says so.
-
-60 signs in four lines, each of three groups of five. The signs are Crockford's Base32 (no I, L, O, U; typed, they count as 1, 1, 0 and V). Small letters, spaces and dashes don't matter, and digits and look-alike letters of other keyboards count too.
-
-| Bits | Content |
-| --- | --- |
-| 4 | Algorithm: 0 secp256k1, 1 ed25519, 2 ecdsa-p256 |
-| 256 | Private key |
-| 20 | Start of SHA-256 over `ghalbol.recovery.v1`, the algorithm and the key |
-
-The last sign of a line checks the 14 before it and that the line stands in its place: a sum over GF(32) (modulo x⁵ + x² + 1) that starts with the number of the line, 1 to 4, and for each sign adds its value and multiplies by x.
-
-Common slips are put right by themselves when only one account fits: one wrong sign in up to two lines, one pair of look-alikes (such as 5 and S, 8 and B, 2 and Z) in every line, one sign missing, something too much in one place or around the code (a group typed twice, the whole printed page pasted), signs, groups or lines that changed places. For anything else, such as a missing group, the error names the lines to compare. Codes are on paper, so this format never changes (test `a_code_stays_the_same_for_ever`).
-
-The code is shown after creating an account, and in Settings after the password. **Save to print** writes a page that any browser prints. The code leaves the screen's memory with its page.
-
-Code: `ghalbol_core/src/recovery_code.rs`, `apps/ghalbol/src/app_code.rs`, `by_code` in `app_shell.rs`.
+An account that is opened from a file or a key gets the page once as well, because nothing on this device keeps a copy of it yet. When the app was opened without the password, the file without a password asks for it before it is saved.
 
 ## Forgotten password
 
 **Forgot password?** on the unlock screen says that nobody can reset it, and offers what opens the account:
 
-- **Use my account file**, with the password that the file was saved with.
-- **Use my recovery code**, or **Import an existing key** with its algorithm, and a new password.
-- **Start with a new account.** The account here is put aside, not deleted: `keystore_v1.aside-<time>.json` and its preferences, locked as they were; chats and contacts keep their own sealed files. This happens only when the new account is made, so Back or closing the app changes nothing (`host::start_over`). When somebody later types the old password on the unlock screen, or uses the old account's code or key, the two change places. What was put aside of an account goes when that account is open again or deleted. A file with the old account's contacts can be imported into the new one ([ACCOUNT_COPY.md](ACCOUNT_COPY.md#contacts-for-a-new-account)).
+- **Use my account file**: a file with a password asks for the one it was saved with; a file without one asks for a new password.
+- **Import an existing key** with its algorithm, and a new password. The whole text that **Copy** puts on the clipboard can be pasted; it brings its algorithm along.
+- **Start with a new account.** The account here is put aside, not deleted: `keystore_v1.aside-<time>.json` and its preferences, locked as they were; chats and contacts keep their own sealed files. This happens only when the new account is made, so Back or closing the app changes nothing (`host::start_over`). When somebody later types the old password on the unlock screen, or uses the old account's key, the two change places. What was put aside of an account goes when that account is open again or deleted. A file with the old account's contacts can be imported into the new one ([ACCOUNT_COPY.md](ACCOUNT_COPY.md#contacts-for-a-new-account)).
 
 The app can be stopped between saving a changed password and saying so. The salt of the new lock is noted first (`untold_lock` in the preferences); if the next start finds that lock and nobody was told, the unlock screen says that the password is changed.
 
 The chosen language belongs to the device: it stays after the account is deleted or put aside.
 
-Whoever forgot the password but opens the app with the fingerprint finds **Forgot password?** on **Change password**, **Recovery code** and **Private key** in Settings: the phone asks for the fingerprint, and the password comes back into its field.
+Whoever forgot the password but opens the app with the fingerprint finds **Forgot password?** on **Change password** and **Private key** in Settings: the phone asks for the fingerprint, and the password comes back into its field.
 
 ## Export and import
 
@@ -184,9 +170,9 @@ Nothing leaves the device unless the person chose it, and we never receive it.
 
 | Export type | Password to view/use | Contents |
 |-------------|----------------------|----------|
-| **Copy of the account** (Google backup or file) | The app password it was made with, or the private key and its algorithm | Identity, contacts, settings, and messages if included |
-| **Contacts** (file) | A password chosen for the file, or the recovery code of the account that made it | Names, public keys, blocked people; no key of the account |
-| **Private key (hex)** | Required to reveal | 64-hex secret via **Show private key** |
+| **Copy of the account** (Google backup or file with a password) | The app password it was made with, or the private key and its algorithm | Identity, contacts, settings, and messages if included |
+| **Contacts** (file) | Nothing, or a password chosen for the file (the private key of the account that made it opens that one too) | Names, public keys, blocked people; no key of the account |
+| **Private key** (text file or clipboard) | Required to reveal or save; none to use | The private key and its algorithm as plain text. No contacts, no messages |
 
 **Warning (show in UI and docs):**
 

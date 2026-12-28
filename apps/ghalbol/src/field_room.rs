@@ -19,11 +19,10 @@ const COMPOSER_MOST: f64 = 100.0;
 
 /// Every field that lies on a scrolling page, with the page. A field outside a scroller (search,
 /// the message box) stays in view because the rows around it make room.
-const FIELDS: [(&[LiveId], &[LiveId]); 8] = [
+const FIELDS: [(&[LiveId], &[LiveId]); 7] = [
     (ids!(password_input), ids!(unlock_scroll)),
     (ids!(again_input), ids!(unlock_scroll)),
     (ids!(secret_input), ids!(unlock_scroll)),
-    (ids!(code_input), ids!(unlock_scroll)),
     (ids!(display_name_input), ids!(settings_scroll)),
     (ids!(paste_input), ids!(sheet_scroll)),
     (ids!(pk_input), ids!(sheet_scroll)),
@@ -78,11 +77,12 @@ impl App {
     pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
         let is_list = matches!(
             self.page.as_str(),
-            "blocked" | "lang" | "copies_kept" | crate::app_code::SHOWN | crate::app_contacts_file::SAVED | crate::app_contacts_file::DONE | crate::app_ask_password::PAGE
+            "blocked" | "lang" | "copies_kept" | crate::app_contacts_file::EXPORT | crate::app_contacts_file::SAVED | crate::app_contacts_file::DONE | crate::app_ask_password::PAGE
         );
         let nobody = self.page == crate::app_forward::PAGE && !self.forward.as_ref().is_some_and(|f| f.has_people());
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
-        let shown = room && !is_list && !nobody;
+        let key_is_there = self.page == "key" && self.key_shown;
+        let shown = room && !is_list && !nobody && !key_is_there;
         let stop = takes_away(&self.page);
         self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, shown && !stop);
         self.ui.widget(cx, ids!(sheet_stop)).set_visible(cx, shown && stop);

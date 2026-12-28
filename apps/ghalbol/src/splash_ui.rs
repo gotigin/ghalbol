@@ -154,18 +154,6 @@ script_mod! {
                                 flow: Down
                                 spacing: 14
                                 align: Center
-                            code_row := View{
-                                visible: false
-                                width: Fill
-                                height: Fit
-                                // All four lines show, to compare them with the paper.
-                                code_input := Field{
-                                    empty_text: "Recovery code"
-                                    is_multiline: true
-                                    width: Fill
-                                    height: Fit
-                                }
-                            }
                             password_row := View{
                                 width: Fill
                                 height: Fit
@@ -239,7 +227,6 @@ script_mod! {
                             only_back_button := StackSecondaryBtn{ text: "" visible: false }
                             biometric_button := StackSecondaryBtn{ text: "Unlock with fingerprint" visible: false }
                             use_file_button := StackSecondaryBtn{ text: "Use my account file" }
-                            code_button := StackSecondaryBtn{ text: "" visible: false }
                             delete_export_button := StackSecondaryBtn{ text: "" visible: false }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
@@ -1845,7 +1832,7 @@ script_mod! {
                                 }
                                 call_voice_switch := Switch{ text: "" }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
-                                code_page_button := HubDestBtn{ text: "Recovery code" }
+                                key_button := HubDestBtn{ text: "Show private key" }
                                 export_button := HubDestBtn{ text: "" }
                                 import_button := HubDestBtn{ text: "" }
                                 password_button := HubDestBtn{ text: "Change password" }
@@ -1867,13 +1854,7 @@ script_mod! {
                                     draw_text.color: look.ink
                                     draw_text.text_style.font_size: 16
                                 }
-                                secret_help_lbl := Selectable{
-                                    width: Fill
-                                    text: "App password is required to view the secret. Keep backups with your password."
-                                    draw_text.color: look.faint
-                                }
                                 ActionStack{
-                                    key_button := StackSecondaryBtn{ text: "Show private key" }
                                     key_copy_button := StackSecondaryBtn{ text: "Copy public key" }
                                 }
                                 delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
@@ -2065,23 +2046,31 @@ script_mod! {
                                     }
                                 }
                             }
-                            // The recovery code, as it goes on paper.
-                            code_box := View{
+                            // Under the private key, once it is shown.
+                            key_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 12
+                                key_text_copy_button := StackSecondaryBtn{ text: "" }
+                                key_save_button := StackSecondaryBtn{ text: "" }
+                            }
+                            // Contacts for a new account: the two kinds of file.
+                            contacts_box := View{
                                 visible: false
                                 width: Fill
                                 height: Fit
                                 flow: Down
                                 spacing: 14
                                 CopyCard{
-                                    align: Center
-                                    code_lbl := Selectable{
-                                        width: Fit
-                                        text: ""
-                                        draw_text.text_style.font_size: 19
-                                        draw_text.text_style.line_spacing: 1.6
-                                    }
+                                    contacts_plain_lbl := Selectable{ text: "" }
+                                    contacts_plain_button := StackSecondaryBtn{ text: "" }
                                 }
-                                code_save_button := StackSecondaryBtn{ text: "" }
+                                CopyCard{
+                                    contacts_locked_lbl := Selectable{ text: "" }
+                                    contacts_locked_button := StackSecondaryBtn{ text: "" }
+                                }
                             }
                             // Copies of the account: to choose from, and later in Settings.
                             copies_box := View{
@@ -2127,12 +2116,29 @@ script_mod! {
                                         height: Fit
                                         flow: Down
                                         spacing: 12
-                                        file_body_lbl := Selectable{ text: "" }
                                         file_need := CopyFact{}
                                         file_who := CopyFact{}
                                         file_know := CopyFact{}
                                     }
                                     file_save_button := StackSecondaryBtn{ text: "" }
+                                }
+                                key_card := CopyCard{
+                                    key_switch := Switch{ text: "" }
+                                    key_kept := View{
+                                        width: Fill
+                                        height: Fit
+                                        key_title_lbl := Selectable{ text: "" }
+                                    }
+                                    key_facts := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 12
+                                        key_body_lbl := Selectable{ text: "" }
+                                        key_who := CopyFact{}
+                                        key_know := CopyFact{}
+                                    }
+                                    key_show_button := StackSecondaryBtn{ text: "" }
                                 }
                                 messages_card := CopyCard{
                                     messages_switch := Switch{ text: "" }

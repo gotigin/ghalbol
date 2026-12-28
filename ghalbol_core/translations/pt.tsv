@@ -150,7 +150,6 @@ save_display_name	Guardar nome visível
 nav_show_key	Mostrar chave privada
 nav_change_password	Alterar palavra-passe
 disable_biometric_unlock	Desativar impressão digital
-secret_help	É necessária a palavra-passe da app para ver o segredo. Guarde as cópias junto com a palavra-passe.
 nav_language	Idioma — idioma de apresentação da app
 nav_log	Registo da app — diagnóstico da sessão
 nav_about	Disponibilidade e Acerca de
@@ -406,15 +405,13 @@ copy_who	Quem poderia aceder
 copy_google_who	O Google guarda a cópia, mas não a consegue abrir. O Google pode ver que usa o GhalBol.
 copy_know	Convém saber
 copy_google_know	O telemóvel faz a cópia sozinho, no máximo de poucas em poucas horas.
-copy_file	Um ficheiro que guarda
-copy_file_body	Guarda-o onde quiser, por exemplo num computador ou numa pen USB.
+copy_file	Um ficheiro com palavra-passe
 copy_file_need	O ficheiro e a sua palavra-passe do GhalBol. Também funciona noutro telemóvel ou num computador.
 copy_file_who	Só quem tiver o ficheiro e a sua palavra-passe.
 copy_file_know	As pessoas que adicionar depois não estão nele. Guarde um ficheiro novo de vez em quando.
 copy_messages	Incluir as suas mensagens
 copy_messages_body	Se não couberem todas, ficam as mais recentes. Fotos e mensagens de voz não estão na cópia. Uma mensagem eliminada para todos fica nela até à próxima cópia.
-copy_advice	Tem dúvidas? Escolha as duas. Se perder uma, ainda tem a outra.
-copy_password	Lembre-se da sua palavra-passe. Precisa dela para abrir uma cópia.
+copy_advice	Tem dúvidas? Escolha mais do que uma. Se perder uma, ainda tem outra.
 copy_later	Pode mudar isto a qualquer momento nas Definições.
 copy_keep	Guardar a minha cópia
 copy_none	Continuar sem cópia
@@ -423,7 +420,7 @@ copy_never	Ainda nada guardado
 copy_no_lock	Defina um bloqueio de ecrã neste telemóvel. Sem ele, nenhuma cópia vai para o Google.
 copy_new_contacts	Contactos adicionados desde então: {n}. Não estão nesse ficheiro.
 copy_save_file	Guardar um ficheiro novo
-copy_settings_note	Cada cópia abre com a palavra-passe que tinha quando foi feita.
+copy_settings_note	Cada cópia com palavra-passe abre com a palavra-passe que tinha quando foi feita.
 copy_explain	Ler o que cada uma faz
 copy_welcome	Bem-vindo de volta
 copy_found	Encontrámos a sua conta na sua cópia de segurança do Google. Introduza a sua palavra-passe do GhalBol para a abrir.
@@ -431,14 +428,15 @@ copy_file_found	Este é o ficheiro da sua conta. Introduza a palavra-passe que t
 copy_open	Abrir a minha conta
 copy_use_file	Usar o ficheiro da minha conta
 copy_new_account	Começar com uma conta nova
-code_title	Código de recuperação
-code_body	Se se esquecer da palavra-passe, este código abre a sua conta e escolhe uma palavra-passe nova. Anote-o, ou guarde-o e imprima-o.\n\nQuem tiver o código pode abrir a sua conta. Nós não o temos: sem a palavra-passe e sem o código, ninguém pode ajudar.
-code_save	Guardar para imprimir
-code_use	Usar o meu código de recuperação
-code_opens	O código de recuperação abre a sua conta e todas as cópias dela sem a palavra-passe.
-code_enter	Escreva o seu código de recuperação e escolha uma palavra-passe nova.
-code_no_copy	O código sozinho não traz de volta contactos e mensagens. Se tiver um ficheiro da conta, escolha primeiro o ficheiro.
-fresh_body	A sua conta antiga fica neste dispositivo. A palavra-passe ou o código de recuperação dela volta a abri-la.
+key_file	Um ficheiro sem palavra-passe
+key_file_body	Contém a sua chave privada e o algoritmo dela como texto simples. Os dois juntos abrem a sua conta, mesmo que se esqueça da palavra-passe.
+key_file_who	Qualquer pessoa que tenha este ficheiro pode abrir a sua conta.
+key_file_know	Os seus contactos e mensagens não estão nele.
+key_save	Guardar num ficheiro
+key_file_found	Este ficheiro contém a sua chave privada. Escolha uma nova palavra-passe.
+key_opens	A sua chave privada com o algoritmo dela abre a sua conta e todas as cópias dela sem a palavra-passe.
+key_no_copy	A chave sozinha não traz de volta contactos e mensagens. Se também tiver um ficheiro com palavra-passe, escolha primeiro esse ficheiro.
+fresh_body	A sua conta antiga fica neste dispositivo. A palavra-passe ou a chave privada dela volta a abri-la.
 copy_or_new	Pode voltar a abrir a sua conta antiga ou começar com uma nova.
 old_delete	Eliminar a conta antiga
 old_delete_body	A sua conta antiga será eliminada deste dispositivo e da sua cópia de segurança do Google. Ninguém pode anular isto, nem mesmo nós. Um ficheiro da conta que tenha guardado continua a abri-la.
@@ -446,16 +444,16 @@ copy_delete_waits	O seu telemóvel elimina a cópia antiga no Google com a próx
 copy_delete_done	A cópia antiga no Google foi eliminada.
 contacts_export	Exportar contactos
 contacts_import	Importar contactos
-contacts_export_body	Leve os seus contactos para uma conta nova. O ficheiro contém os nomes deles, como os contactar e quem bloqueou. Não contém mensagens nem nada que abra a sua conta.\n\nEscolha uma palavra-passe para o ficheiro. O código de recuperação desta conta também o abre.
+contacts_export_body	Leve os seus contactos para uma conta nova. O ficheiro contém os nomes deles, como os contactar e quem bloqueou. Não contém mensagens nem nada que abra a sua conta.
+contacts_plain_body	Qualquer pessoa que tenha este ficheiro pode ver os seus contactos.
+contacts_locked_body	Escolha uma palavra-passe para o ficheiro. A chave privada desta conta também o abre.
 contacts_saved	Contactos no ficheiro: {n}. Na sua conta nova, abra as Definições e escolha «{import}».
 contacts_import_body	Escolha um ficheiro criado com «{export}». Os nomes que já tem aqui ficam como estão.
-contacts_open_body	Introduza a palavra-passe deste ficheiro ou o código de recuperação da conta de onde vem.
+contacts_open_body	Introduza a palavra-passe deste ficheiro ou a chave privada da conta de onde vem.
 contacts_done	Contactos adicionados: {n}. Já estavam aqui: {m}.
 contacts_new_person	Os seus contactos só conhecem a sua conta antiga. Escreva-lhes e diga quem é: eles veem uma pessoa nova, que podem adicionar.
-contacts_first	Para levar os seus contactos, primeiro volte atrás, abra a sua conta antiga e escolha «{export}» nas Definições. Para isso é precisa a palavra-passe ou o código de recuperação dela.
+contacts_first	Para levar os seus contactos, primeiro volte atrás, abra a sua conta antiga e escolha «{export}» nas Definições. Para isso é precisa a palavra-passe ou a chave privada dela.
 msg_not_contacts_file	Esse ficheiro não contém contactos do GhalBol.
-msg_code_wrong	O código ainda não está certo. Compare a linha {line} com o que anotou.
-msg_code_other	Este código pertence a outra conta.
 old_ask	Recuperar mensagens antigas
 old_ask_body	Perdeu as mensagens desta conversa, por exemplo porque voltou a instalar a aplicação? A outra pessoa pode enviar-lhas, se concordar. As fotografias e as mensagens de voz não voltam. As mensagens que apagou só para si voltam apenas depois de instalar de novo a aplicação.
 old_ask_text	As minhas mensagens antigas desapareceram. Podes enviar-me a nossa conversa outra vez?

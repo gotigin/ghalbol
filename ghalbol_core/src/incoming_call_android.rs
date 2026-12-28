@@ -1215,6 +1215,48 @@ mod imp {
         Ok(set)
     }
 
+    fn delete_document(env: &mut jni::Env<'_>, resolver: &JObject<'_>, uri: &JObject<'_>) -> jni::errors::Result<()> {
+        let documents = env.find_class(jni_str!("android/provider/DocumentsContract"))?;
+        env.call_static_method(
+            &documents,
+            jni_str!("deleteDocument"),
+            jni_sig!("(Landroid/content/ContentResolver;Landroid/net/Uri;)Z"),
+            &[JValue::Object(resolver), JValue::Object(uri)],
+        )?;
+        Ok(())
+    }
+
+    /// Remove a document without opening it: Android's media process can crash when a document goes
+    /// while it still closes it.
+    pub fn remove_document(uri: &str) -> Result<(), String> {
+        with_context(|env, context| {
+            let resolver = env
+                .call_method(
+                    context,
+                    jni_str!("getContentResolver"),
+                    jni_sig!(() -> android.content.ContentResolver),
+                    &[],
+                )?
+                .l()?;
+            let uri_class = env.find_class(jni_str!("android/net/Uri"))?;
+            let uri_text = env.new_string(uri)?;
+            let juri = env
+                .call_static_method(
+                    &uri_class,
+                    jni_str!("parse"),
+                    jni_sig!("(Ljava/lang/String;)Landroid/net/Uri;"),
+                    &[JValue::Object(&uri_text)],
+                )?
+                .l()?;
+            let deleted = delete_document(env, &resolver, &juri);
+            if env.exception_check() {
+                env.exception_clear();
+            }
+            deleted
+        })
+        .map_err(|e| e.to_string())
+    }
+
     /// Fill the document that the system's save dialog made at `uri`.
     pub fn write_content_uri(uri: &str, bytes: &[u8]) -> Result<(), String> {
         with_context(|env, context| {
@@ -1304,13 +1346,7 @@ mod imp {
             written = content(&mut file);
             drop(file);
             if written.is_err() {
-                let documents = env.find_class(jni_str!("android/provider/DocumentsContract"))?;
-                env.call_static_method(
-                    &documents,
-                    jni_str!("deleteDocument"),
-                    jni_sig!("(Landroid/content/ContentResolver;Landroid/net/Uri;)Z"),
-                    &[JValue::Object(&resolver), JValue::Object(&juri)],
-                )?;
+                delete_document(env, &resolver, &juri)?;
             }
             Ok(())
         });
@@ -1964,6 +2000,11 @@ pub(crate) fn write_content_uri(uri: &str, bytes: &[u8]) -> Result<(), String> {
 #[cfg(target_os = "android")]
 pub fn open_content_uri(uri: &str) -> Result<(String, Option<u64>, std::fs::File), String> {
     imp::open_content_uri(uri)
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn remove_document(uri: &str) -> Result<(), String> {
+    imp::remove_document(uri)
 }
 
 /// Write a file to the document that the system's save dialog made.

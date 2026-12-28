@@ -150,7 +150,6 @@ save_display_name	Shrani prikazno ime
 nav_show_key	Prikaži zasebni ključ
 nav_change_password	Spremeni geslo
 disable_biometric_unlock	Izklopi prstni odtis
-secret_help	Za ogled skrivnosti je potrebno geslo aplikacije. Varnostne kopije hranite skupaj z geslom.
 nav_language	Jezik — jezik prikaza te aplikacije
 nav_log	Dnevnik aplikacije — diagnostika seje
 nav_about	Razpoložljivost in O aplikaciji
@@ -406,15 +405,13 @@ copy_who	Kdo bi lahko prišel do nje
 copy_google_who	Google hrani kopijo, a je ne more odpreti. Google vidi, da uporabljate GhalBol.
 copy_know	Dobro je vedeti
 copy_google_know	Telefon naredi kopijo sam, največ vsakih nekaj ur.
-copy_file	Datoteka, ki jo hranite vi
-copy_file_body	Shranite jo, kamor želite, na primer na računalnik ali ključek USB.
+copy_file	Datoteka z geslom
 copy_file_need	Datoteko in svoje geslo za GhalBol. Deluje tudi na drugem telefonu ali računalniku.
 copy_file_who	Samo nekdo, ki ima datoteko in vaše geslo.
 copy_file_know	Oseb, ki jih dodate pozneje, ni v njej. Občasno shranite novo datoteko.
 copy_messages	Vključi vaša sporočila
 copy_messages_body	Če ne gre vse vanjo, ostanejo najnovejša. Fotografij in glasovnih sporočil ni v kopiji. Sporočilo, izbrisano za vse, ostane v njej do naslednje kopije.
-copy_advice	Niste prepričani? Vzemite obe. Če eno izgubite, imate še drugo.
-copy_password	Zapomnite si geslo. Potrebujete ga, da odprete kopijo.
+copy_advice	Niste prepričani? Vzemite več kot eno. Če eno izgubite, imate še drugo.
 copy_later	To lahko kadar koli spremenite v nastavitvah.
 copy_keep	Ohrani mojo kopijo
 copy_none	Nadaljuj brez kopije
@@ -423,7 +420,7 @@ copy_never	Nič še ni shranjeno
 copy_no_lock	Nastavite zaklepanje zaslona na tem telefonu. Brez njega kopija ne gre v Google.
 copy_new_contacts	Stiki, dodani od takrat: {n}. V tej datoteki jih ni.
 copy_save_file	Shrani novo datoteko
-copy_settings_note	Vsaka kopija se odpre z geslom, ki ste ga imeli, ko je nastala.
+copy_settings_note	Vsaka kopija z geslom se odpre z geslom, ki ste ga imeli, ko je nastala.
 copy_explain	Preberite, kaj naredi vsaka
 copy_welcome	Dobrodošli nazaj
 copy_found	Vaš račun smo našli v vaši varnostni kopiji Google. Vnesite geslo za GhalBol, da ga odprete.
@@ -431,14 +428,15 @@ copy_file_found	To je datoteka vašega računa. Vnesite geslo, ki ste ga imeli, 
 copy_open	Odpri moj račun
 copy_use_file	Uporabi datoteko mojega računa
 copy_new_account	Začni z novim računom
-code_title	Obnovitvena koda
-code_body	Če pozabite geslo, ta koda odpre vaš račun in izberete novo geslo. Zapišite si jo ali pa jo shranite in natisnite.\n\nKdor ima kodo, lahko odpre vaš račun. Mi je nimamo: brez gesla in brez kode vam nihče ne more pomagati.
-code_save	Shrani za tiskanje
-code_use	Uporabi mojo obnovitveno kodo
-code_opens	Obnovitvena koda odpre vaš račun in vsako njegovo kopijo brez gesla.
-code_enter	Vnesite obnovitveno kodo in izberite novo geslo.
-code_no_copy	Samo koda ne vrne stikov in sporočil. Če imate datoteko računa, najprej izberite datoteko.
-fresh_body	Vaš stari račun ostane v tej napravi. Njegovo geslo ali obnovitvena koda ga znova odpre.
+key_file	Datoteka brez gesla
+key_file_body	Vsebuje vaš zasebni ključ in njegov algoritem kot navadno besedilo. Skupaj odpreta vaš račun, tudi če pozabite geslo.
+key_file_who	Vsak, ki ima to datoteko, lahko odpre vaš račun.
+key_file_know	Vaših stikov in sporočil v njej ni.
+key_save	Shrani v datoteko
+key_file_found	Ta datoteka vsebuje vaš zasebni ključ. Izberite novo geslo.
+key_opens	Vaš zasebni ključ s svojim algoritmom odpre vaš račun in vsako njegovo kopijo brez gesla.
+key_no_copy	Samo ključ ne vrne stikov in sporočil. Če imate tudi datoteko z geslom, najprej izberite njo.
+fresh_body	Vaš stari račun ostane v tej napravi. Njegovo geslo ali zasebni ključ ga znova odpre.
 copy_or_new	Lahko znova odprete stari račun ali začnete z novim.
 old_delete	Izbriši stari račun
 old_delete_body	Vaš stari račun bo izbrisan iz te naprave in iz vaše varnostne kopije Google. Nihče tega ne more razveljaviti, niti mi. Datoteka računa, ki ste jo shranili, ga še vedno odpre.
@@ -446,16 +444,16 @@ copy_delete_waits	Telefon izbriše staro kopijo pri Googlu z naslednjim varnostn
 copy_delete_done	Stara kopija pri Googlu je izbrisana.
 contacts_export	Izvozi stike
 contacts_import	Uvozi stike
-contacts_export_body	Vzemite stike s seboj v nov račun. Datoteka vsebuje njihova imena, kako jih doseči in koga ste blokirali. Ne vsebuje sporočil in ničesar, kar odpre vaš račun.\n\nIzberite geslo za datoteko. Odpre jo tudi obnovitvena koda tega računa.
+contacts_export_body	Vzemite stike s seboj v nov račun. Datoteka vsebuje njihova imena, kako jih doseči in koga ste blokirali. Ne vsebuje sporočil in ničesar, kar odpre vaš račun.
+contacts_plain_body	Kdor ima to datoteko, lahko vidi vaše stike.
+contacts_locked_body	Izberite geslo za datoteko. Odpre jo tudi zasebni ključ tega računa.
 contacts_saved	Stiki v datoteki: {n}. V novem računu odprite nastavitve in izberite »{import}«.
 contacts_import_body	Izberite datoteko, narejeno z »{export}«. Imena, ki jih tu že imate, ostanejo, kakršna so.
-contacts_open_body	Vnesite geslo te datoteke ali obnovitveno kodo računa, iz katerega izvira.
+contacts_open_body	Vnesite geslo te datoteke ali zasebni ključ računa, iz katerega izvira.
 contacts_done	Dodani stiki: {n}. Že tukaj: {m}.
 contacts_new_person	Vaši stiki poznajo samo vaš stari račun. Pišite jim in povejte, kdo ste: vidijo novo osebo, ki jo lahko dodajo.
-contacts_first	Če želite stike vzeti s seboj, se najprej vrnite, odprite stari račun in v nastavitvah izberite »{export}«. Za to potrebujete njegovo geslo ali obnovitveno kodo.
+contacts_first	Če želite stike vzeti s seboj, se najprej vrnite, odprite stari račun in v nastavitvah izberite »{export}«. Za to potrebujete njegovo geslo ali zasebni ključ.
 msg_not_contacts_file	Ta datoteka ne vsebuje stikov GhalBol.
-msg_code_wrong	Koda še ni pravilna. Primerjajte vrstico {line} s tem, kar ste zapisali.
-msg_code_other	Ta koda pripada drugemu računu.
 old_ask	Vrni stara sporočila
 old_ask_body	Ste izgubili sporočila tega klepeta, na primer ker ste aplikacijo znova namestili? Druga oseba vam jih lahko pošlje, če se strinja. Fotografije in glasovna sporočila se ne vrnejo. Sporočila, ki ste jih izbrisali samo zase, se vrnejo šele po ponovni namestitvi aplikacije.
 old_ask_text	Moja stara sporočila so izginila. Mi lahko znova pošlješ najin klepet?
