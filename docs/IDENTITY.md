@@ -87,7 +87,7 @@ The app wraps the app password with an AES-GCM key in **Android Keystore** (`set
 |--------|--------------|
 | After 5 minutes away (Android) | when it starts, and when it comes back after that time. Not if a call went on all the time |
 | When GhalBol starts (default) | after a restart of the device, an update, or when the system ended the app. Not because a window was closed |
-| Don't ask on this device | not at all. The page says what that means: whoever can use the unlocked device can open the chats |
+| Don't ask on this device | not at all; on Android the account also opens by itself after a restart, so messages and calls arrive. The page says what that means: whoever can use the unlocked device can open the chats |
 
 **Lock**, **Log out** and **Show only this chat** ask with every choice, also when the app ended in between. After **Lock** the account opens at the next start and messages arrive, but the window asks; after **Log out** nothing opens without the password. Showing the private key, changing the password and deleting the identity need the password as before.
 

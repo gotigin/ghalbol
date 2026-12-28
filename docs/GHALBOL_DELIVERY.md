@@ -349,7 +349,7 @@ Phones pause apps to save battery, vivo one second after the screen goes dark. T
 - **The address** of a phone is given by Google to the app and by the app to the server, which keeps it with the identity: at most four phones, until Google says it is no longer valid or 60 days after the app was last connected. At log out the app has Google cancel it.
 - **No Google library and no Firebase project.** The app asks Google Play services directly (`GhalbolWake.java`), as open-source push clients do, and the server uses Google's web push address with a signing key of its own (RFC 8030, RFC 8292). The key is made at the first start, `wake.key` in the data folder. If it is lost, the apps ask for new addresses by themselves.
 - **Phones without Google Play services** get no address and work as before: the app tells the person which battery setting to change ([PRODUCTION_RELEASE.md](PRODUCTION_RELEASE.md)).
-- **If the process has ended**, the signal starts a new one. The identity is locked then, so it can only show the notice that asks for the password.
+- **If the process has ended**, the signal starts a new one. The identity is locked then, so it can only show the notice that asks for the password. Where the person chose not to be asked on the device ([IDENTITY.md](IDENTITY.md)), it opens the account and fetches what waits.
 
 The server sends signals only if `GHALBOL_DELIVERY_WAKE_URL` is set. Wire: [GHALBOL_DELIVERY_WIRE_V1.md](GHALBOL_DELIVERY_WIRE_V1.md).
 

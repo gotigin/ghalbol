@@ -183,6 +183,30 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
     set_android_data_folder();
 }
 
+/// The same from Java, in a process that has no window. `context`: the application's.
+///
+/// # Safety
+/// Both must be the arguments of a native method that Java is calling now.
+#[cfg(target_os = "android")]
+pub unsafe fn install_android_context_from_java(env: *mut std::ffi::c_void, context: *mut std::ffi::c_void) {
+    if crate::call_media::android_p2p_context_ready() {
+        // A window has been here, or is.
+        return;
+    }
+    super::messaging::note_no_window();
+    let mut env = unsafe { jni::EnvUnowned::from_raw(env.cast()) };
+    let outcome = env.with_env(|env| -> jni::errors::Result<_> {
+        let vm = env.get_java_vm()?.get_raw();
+        let context = unsafe { jni::objects::JObject::from_raw(env, context.cast()) };
+        // Never deleted, like the activities in `android_app`.
+        Ok((vm, env.new_global_ref(&context)?.into_raw()))
+    });
+    match outcome.into_outcome() {
+        jni::Outcome::Ok((vm, context)) => install_android_context(vm.cast(), context.cast()),
+        _ => crate::flow_log::warn("app", "no context without a window"),
+    }
+}
+
 /// Until this has worked there is no data folder, and nothing is read, made or offered.
 #[cfg(target_os = "android")]
 fn set_android_data_folder() {

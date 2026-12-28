@@ -144,3 +144,23 @@ impl App {
         }
     }
 }
+
+/// `GhalbolStart.java`: the phone was restarted, the app updated or ended by Android, and there is no
+/// window. True once the account is open, so that messages and calls arrive.
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_makepad_android_GhalbolStart_openAccount(
+    env: *mut std::ffi::c_void,
+    _class: *mut std::ffi::c_void,
+    context: *mut std::ffi::c_void,
+) -> bool {
+    std::panic::catch_unwind(|| {
+        crate::env_load::load_env_once();
+        // SAFETY: Java is calling with them now.
+        unsafe { host::install_android_context_from_java(env, context) };
+        let namespace = host::default_app_namespace();
+        i18n::set_lang(&host::ui_locale(&namespace).unwrap_or_else(i18n::system_code));
+        bg_jobs::open_kept_account(&namespace).is_some()
+    })
+    .unwrap_or(false)
+}

@@ -102,15 +102,21 @@ pub fn start_biometric_unlock(namespace: String, relock_only: bool) -> bool {
     true
 }
 
+/// Open the account with the key kept on this device, and its network. On Android a start without a
+/// window and the window can come together: the second one waits and finds it open.
+pub(crate) fn open_kept_account(namespace: &str) -> Option<String> {
+    static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+    let _one = lock_slot(&ONE_AT_A_TIME);
+    host::open_without_password(namespace)?;
+    Some(network_status(namespace))
+}
+
 /// Open the account with the key kept on this device, in the unlock slot: the system's key store can
 /// take a moment.
 pub fn start_kept_account(namespace: String) {
     lock_slot(unlock_slot()).busy = true;
     let started = std::thread::Builder::new().name("ghalbol-kept-account".into()).spawn(move || {
-        let net_status = match host::open_without_password(&namespace) {
-            Some(_) => network_status(&namespace),
-            None => String::new(),
-        };
+        let net_status = open_kept_account(&namespace).unwrap_or_default();
         *lock_slot(unlock_slot()) = UnlockSlot { busy: false, result: Some(UnlockOutcome::Kept(net_status)) };
         wake_ui();
     });

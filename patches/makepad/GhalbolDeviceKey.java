@@ -68,6 +68,20 @@ public final class GhalbolDeviceKey {
         return nothing;
     }
 
+    /** Whether this device may not ask: without a key there is nothing to open. */
+    static boolean isKept() {
+        try {
+            for (String name : java.util.Collections.list(store().aliases())) {
+                if (name.startsWith(alias(""))) {
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+            android.util.Log.w("ghalbol", "device key: " + e);
+        }
+        return false;
+    }
+
     private static KeyStore store() throws Exception {
         KeyStore store = KeyStore.getInstance(PROVIDER);
         store.load(null);
