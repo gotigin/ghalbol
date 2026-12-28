@@ -695,19 +695,9 @@ pub(crate) fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, 
             Ok((list.clone(), all))
         })?;
     }
-    list.sort_by(|a, b| {
-        let ta = a
-            .last_message_at_ms
-            .or(a.updated_at_ms)
-            .or(a.created_at_ms)
-            .unwrap_or(0);
-        let tb = b
-            .last_message_at_ms
-            .or(b.updated_at_ms)
-            .or(b.created_at_ms)
-            .unwrap_or(0);
-        tb.cmp(&ta)
-    });
+    // By the last message or call, or since when somebody is here. Not by the last change: opening a
+    // chat, a new name or a new status moves nobody.
+    list.sort_by_key(|c| std::cmp::Reverse(c.last_message_at_ms.or(c.created_at_ms).unwrap_or(0)));
     Ok(list)
 }
 
@@ -1437,6 +1427,35 @@ mod tests {
         .unwrap();
         let c = set_contact_trust(ns, &upper, Some(true), None).unwrap();
         assert!(c.is_known);
+    }
+
+    #[test]
+    fn only_a_message_moves_somebody_up() {
+        let iso = Isolate::new();
+        let ns = "test.contacts.order";
+        create_or_unlock_identity_v1(&iso.cfg(ns), "river lamp").unwrap();
+        let key = || crate::create_keystore_v1("pw", None).unwrap().1.identity_wire();
+        let keys = [key(), key(), key()];
+        for (n, key) in keys.iter().enumerate() {
+            upsert_contact(
+                ns,
+                SavedContact { created_at_ms: Some(100 - n as i64), ..contact("x", key) },
+            )
+            .unwrap();
+        }
+        let order = || -> Vec<usize> {
+            let list = list_contacts(ns).unwrap();
+            list.iter().map(|c| keys.iter().position(|k| *k == c.public_key_hex).unwrap()).collect()
+        };
+        let first = order();
+        let last = &keys[first[2]];
+        clear_unread(ns, last).unwrap();
+        sync_chat_room_exit_at_ms(ns, last, now_ms()).unwrap();
+        set_contact_availability_status(ns, last, Some("at home")).unwrap();
+        set_contact_muted(ns, last, Some(i64::MAX)).unwrap();
+        assert_eq!(order(), first);
+        record_inbound_preview(ns, last, "hi", true, Some(now_ms() + 1)).unwrap();
+        assert_eq!(order(), [first[2], first[0], first[1]]);
     }
 
     #[test]

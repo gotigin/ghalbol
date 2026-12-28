@@ -889,6 +889,10 @@ impl App {
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
+        // A flick can pass a hundred rows between two polls.
+        if matches!(event, Event::NextFrame(_)) && self.session.is_some() && !self.ui_locked {
+            self.draw_more_rows(cx);
+        }
         if let Event::Draw(_) = event {
             self.stay_at_end(cx);
             self.keep_field_in_view(cx);

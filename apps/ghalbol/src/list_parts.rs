@@ -7,6 +7,10 @@ use crate::App;
 /// Rows drawn at first, and added each time.
 pub(crate) const PART: usize = 100;
 
+/// How many heights of the list have to be ready below the one in sight. A flick that reaches the
+/// end springs back from it.
+const AHEAD: f64 = 4.0;
+
 /// How many rows of a list are drawn, and how many there are.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Part {
@@ -29,7 +33,7 @@ impl Part {
 
     /// Whether another part is due. `seen`: the height in sight; `below`: how far under it the last row ends.
     fn more(&mut self, seen: f64, below: f64) -> bool {
-        let due = self.drawn < self.all && seen > 0.0 && below < 2.0 * seen;
+        let due = self.drawn < self.all && seen > 0.0 && below < AHEAD * seen;
         if due {
             self.drawn += PART;
         }
@@ -99,8 +103,8 @@ mod tests {
     fn rows_are_added_until_all_are_drawn() {
         let mut part = Part::default();
         assert_eq!(part.of(250), PART);
-        assert!(!part.more(800.0, 5000.0), "the end is far away");
-        assert!(part.more(800.0, 900.0));
+        assert!(!part.more(800.0, 3300.0), "the end is far away");
+        assert!(part.more(800.0, 3100.0));
         assert_eq!(part.of(250), 2 * PART);
         assert!(part.more(800.0, 0.0));
         assert!(!part.more(800.0, 0.0), "nobody is left");
