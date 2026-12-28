@@ -128,6 +128,7 @@ pub async fn run_media_session(
     let silence = vec![0i16; FRAME_SAMPLES];
     let mut small = false;
     let mut aec = super::aec::CallAec::new();
+    let mut feedback = super::feedback::FeedbackGuard::new();
     let frame_time = Duration::from_millis(super::FRAME_MS as u64);
     // When the next frame of each is due, and when we stop waiting for it.
     let mut mic_due = Instant::now();
@@ -223,6 +224,8 @@ pub async fn run_media_session(
                     let stage = call_dial::stage(&controls.call_id);
                     tone.waiting(stage, &mut out, FRAME_SAMPLES);
                     voice.mix(stage, &mut out);
+                } else {
+                    feedback.on_playout(&mut out);
                 }
                 #[cfg(not(target_os = "android"))]
                 if !crate::call_media::desktop_speaker_on() {

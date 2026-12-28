@@ -7,13 +7,15 @@
 //! ```
 //! This module owns encode/decode, per-frame crypto, and the jitter buffer.
 //! Audio device I/O and echo cancellation live beside this engine. The session
-//! feeds speaker audio into the canceller before it encodes the microphone.
+//! feeds speaker audio into the canceller before it encodes the microphone. `feedback` stops the
+//! whistle of two devices that are close together.
 
 mod aec;
 mod android_audio;
 mod audio_device;
 mod codec;
 mod crypto;
+mod feedback;
 mod jitter;
 mod session;
 

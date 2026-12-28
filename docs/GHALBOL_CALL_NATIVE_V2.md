@@ -69,7 +69,7 @@ TX:  mic frame ─▶ APM (echo-cancel using the speaker/render reference,
                   ─▶ transport.send (unreliable-preferred)
 
 RX:  transport.recv ─▶ unseal ─▶ NetEq (reorder, Opus decode, conceal gaps,
-                       delay follows the network) ─▶ playback queue ─▶ speaker
+                       delay follows the network) ─▶ feedback guard ─▶ playback queue ─▶ speaker
 ```
 
 While nobody has answered, the caller's playback carries the dialing tones (`call_dial.rs`) and TX
@@ -78,6 +78,39 @@ sends silence instead of the microphone, see [GHALBOL_VOICE_V1.md](GHALBOL_VOICE
 Defaults to validate, then tune: 48 kHz mono; 20 ms frames; Opus 16–40 kbps VBR
 with **in-band FEC** + **DTX**; receive delay adapts (`neteq` crate, a Rust port of WebRTC NetEq); AEC3
 analysis fed the render (playback) stream as the echo reference.
+
+### Two devices close together
+
+When two devices in one call are near each other, each microphone hears the other loudspeaker. The
+sound goes round (speaker, air, the other microphone, network, speaker) and grows into a whistle as
+soon as a lap makes it louder. AEC3 cannot remove it, because its reference is only the device's own
+speaker. WebRTC has nothing against it either; meeting apps find out that devices share a room and
+mute one of them. `call_media/feedback.rs` works on each device by itself, on the sound that is about
+to be played:
+
+1. **Suspect:** a clear tone holds its pitch, or the last second repeats itself after one lap.
+2. **Prove:** playback moves up by 12 Hz. A whistle moves up again with every lap, because it is our
+   own sound that comes back. Any other tone stays where it is and is left alone for a while. In music
+   the pauses between tests grow to 40 s.
+3. **Lower:** playback gets 20 dB quieter, and 10 dB more while the whistle does not fade. After 8 s
+   the volume comes back by 1 dB per second. If the whistle returns, the wait doubles, up to a minute,
+   and the volume waits once more just before the point where it returned.
+
+Until there is a suspect the samples are not changed. The dialing tones do not pass the guard. The App
+log says `whistle between two devices: … Hz, … ms a lap, speaker lowered by … dB`. There is no setting.
+
+Each device protects its own loudspeaker, so with an older version on one side the whistle can go on
+there.
+
+Measured in a simulation (both canceller chains, Opus, rooms with random resonances, changing network
+delay), with recorded speech, music and noises through the whole chain:
+
+- Three hours of speech in 12 languages and 15 minutes of music: never lowered. About 1% of the speech
+  and 3% of the music were moved by 12 Hz for a test.
+- Two hours of single noises (alarms, sirens, engines, animals): lowered by mistake in four recordings,
+  among them an alarm clock, a siren and a vacuum cleaner. The volume came back by itself.
+- A whistle, once proven, fades within about half a second. From the first loud moment it takes about
+  2 to 3 s, sometimes longer, instead of going on.
 
 **Crates (proven 1:1-P2P-over-QUIC references, June 2026): `voicemcu`, `proscenium`, `aura`, `occupyashanti/echo`.** All four run **Opus over a direct QUIC connection** (datagrams or length-prefixed streams) with a small jitter buffer + Opus PLC — i.e. exactly this engine's shape. The GhalBol voice engine was built from this pattern (`audiopus` + `cpal` + `ringbuf` + in-house jitter + per-frame AES-GCM).
 
@@ -253,6 +286,8 @@ See [DESIGN.md](DESIGN.md) § Calls and § Process. Summary:
 2. Place a voice call. Sonora reduces speaker echo in the microphone path.
 3. In the App log, look for `call_media` `start … / inbound media stream / sent=N recv=M`.
 4. If the peer hears nothing, grant the microphone permission and place the call again.
+5. Put both devices next to each other on loudspeaker at full volume. A whistle must fade within a few
+   seconds, and the volume must come back after the devices are apart.
 
 **Engine ↔ platform contract (for P2/P4):** the engine is driven by three calls —
 `on_capture(pcm)->wire` (from the audio capture callback), `on_wire(bytes)` (from
