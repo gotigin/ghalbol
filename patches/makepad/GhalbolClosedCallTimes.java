@@ -9,28 +9,50 @@ final class GhalbolClosedCallTimes {
     private GhalbolClosedCallTimes() {}
 
     /**
-     * The caller's app asks for another signal every few seconds as long as it dials, but nobody tells
-     * us when it gives up. So the phone rings this long after the last signal.
+     * The caller's app asks for another signal every 5 seconds as long as it dials, and for the last
+     * one 15 seconds before it gives up. Nobody tells us when it ends sooner. So the phone rings this
+     * long after the last signal: one that gets lost on the way does no harm.
      */
-    static final long AFTER_A_SIGNAL = 30 * 1000;
+    static final long AFTER_A_SIGNAL = 15 * 1000;
 
-    /** A call dials this long, so it rings no longer. */
-    static final long AT_MOST = 45 * 1000;
+    /**
+     * One notice rings no longer. A call dials for 45 seconds, but a second one may follow so soon that
+     * the ringing goes on without a pause, and a new notice would make one.
+     */
+    static final long AT_MOST = 90 * 1000;
 
-    /** The last signal of a call may take this much longer on its way than the first. */
-    static final long LATE = 5 * 1000;
+    /** This long after the first signal of a declined call, a signal belongs to another one. */
+    private static final long DECLINED = 50 * 1000;
+
+    /** The longest that an alarm may be away for Android to be on time with it. */
+    private static final long ON_TIME = 9900;
 
     /**
      * Whether a signal belongs to a new call. {@code since}: the first signal of the call before;
-     * {@code last}: its latest.
+     * {@code last}: its latest; {@code declined}: the person doesn't want that one. Then a pause
+     * proves nothing, because apps up to 1.1.1 leave up to 24 seconds between two signals.
      */
-    static boolean another(long now, long since, long last) {
-        // `now < last`: the phone's clock was set back.
-        return now < last || now - last > AFTER_A_SIGNAL || now - since > AT_MOST + LATE;
+    static boolean another(long now, long since, long last, boolean declined) {
+        if (now < last) {
+            // The phone's clock was set back.
+            return true;
+        }
+        if (declined) {
+            return now - since > DECLINED;
+        }
+        return now - last > AFTER_A_SIGNAL || now - since > AT_MOST - AFTER_A_SIGNAL;
     }
 
     /** When the ringing ends if no other signal comes. */
     static long end(long since, long last) {
         return Math.min(last + AFTER_A_SIGNAL, since + AT_MOST);
+    }
+
+    /**
+     * How long to wait before looking whether the ringing is over. Android lets an alarm that is ten
+     * seconds away or more wait for up to three quarters of that time longer.
+     */
+    static long look(long now, long end) {
+        return Math.max(0, Math.min(end - now, ON_TIME));
     }
 }
