@@ -5,11 +5,13 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.Person;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.AudioAttributes;
+import android.os.Build;
 import android.os.SystemClock;
 import android.provider.Settings;
 
@@ -32,15 +34,6 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
     /** Our mailbox gives a signal for a call half a minute to arrive, and one for a message a day. */
     private static final long CALL_LASTS_S = 60;
 
-    /**
-     * The caller's app asks for another signal as long as it dials, but nobody tells us when it gives
-     * up. So each signal lets the phone ring this long, and all of them together no longer than a
-     * call rings.
-     */
-    private static final long RING_MS = 30 * 1000;
-
-    private static final long RING_AT_MOST_MS = 45 * 1000;
-
     /** Whether the signal is for a call: how long it was good for is all it says. */
     static boolean isCall(Intent signal) {
         Object lasts = signal.getExtras() == null ? null : signal.getExtras().get("google.ttl");
@@ -57,43 +50,44 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         long now = System.currentTimeMillis();
         SharedPreferences prefs = prefs(context);
         long since = prefs.getLong("since", 0);
-        long last = prefs.getLong("last", 0);
-        boolean another = now < last || now - last > RING_MS;
-        if (another) {
+        if (GhalbolClosedCallTimes.another(now, since, prefs.getLong("last", 0))) {
             since = now;
+            prefs.edit()
+                    .putLong("since", now)
+                    .putLong("last", now)
+                    .putBoolean("quiet", false)
+                    .putBoolean("hushed", false)
+                    .commit();
+            // The call stands alone: next to it, "GhalBol is off" came first on Android 16.
+            manager(context).cancel(GhalbolBootReceiver.UNLOCK_NOTIFICATION_ID);
+            // The notice of the call before may still be there, and a changed notice doesn't ring.
+            manager(context).cancel(NOTICE_ID);
+            manager(context).notify(NOTICE_ID, notice(context, left(context)));
+        } else {
+            // The notice stays untouched: posted again, it loses its ringtone.
+            prefs.edit().putLong("last", now).commit();
         }
-        prefs.edit()
-                .putLong("since", since)
-                .putLong("last", now)
-                .putBoolean("quiet", !another && prefs.getBoolean("quiet", false))
-                .putBoolean("hushed", !another && prefs.getBoolean("hushed", false))
-                .commit();
-        long left = left(context);
-        if (left <= 0) {
+        if (left(context) <= 0) {
             return;
         }
-        // The call stands alone: next to it, "GhalBol is off" came first on Android 16.
-        manager(context).cancel(GhalbolBootReceiver.UNLOCK_NOTIFICATION_ID);
-        manager(context).notify(NOTICE_ID, notice(context, left));
         AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         alarms.setAndAllowWhileIdle(
                 AlarmManager.ELAPSED_REALTIME_WAKEUP,
-                SystemClock.elapsedRealtime() + left,
+                SystemClock.elapsedRealtime() + GhalbolClosedCallTimes.end(since, now) - now,
                 broadcast(context, OVER));
     }
 
-    /** For how many more milliseconds it rings. */
+    /**
+     * For how many more milliseconds it rings at most. The alarm {@link #OVER} may end it earlier, but
+     * Android may let that one wait; the notice goes by itself after this time.
+     */
     static long left(Context context) {
         SharedPreferences prefs = prefs(context);
-        if (prefs.getBoolean("quiet", false)) {
+        long passed = System.currentTimeMillis() - prefs.getLong("since", 0);
+        if (passed < 0 || prefs.getBoolean("quiet", false)) {
             return 0;
         }
-        long now = System.currentTimeMillis();
-        long last = prefs.getLong("last", 0);
-        if (now < last) {
-            return 0;
-        }
-        return Math.min(last + RING_MS, prefs.getLong("since", 0) + RING_AT_MOST_MS) - now;
+        return GhalbolClosedCallTimes.AT_MOST - passed;
     }
 
     /** A volume key: the call goes on without a sound. */
@@ -122,20 +116,26 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
     static synchronized void decline(Context context) {
         if (left(context) > 0) {
             seen(context);
-            GhalbolBootReceiver.postStoppedNotice(context);
+            GhalbolBootReceiver.postStoppedNotice(context, true);
         }
+    }
+
+    /** It rang long enough, and nobody opened the app. */
+    private static synchronized void over(Context context) {
+        if (prefs(context).getBoolean("quiet", false) || GhalbolOnlineService.isWanted()) {
+            return;
+        }
+        prefs(context).edit().putBoolean("quiet", true).commit();
+        manager(context).cancel(NOTICE_ID);
+        GhalbolBootReceiver.postMissedCallNotice(context);
     }
 
     @Override
     public void onReceive(Context context, Intent intent) {
         if (SILENCE.equals(intent.getAction())) {
             decline(context);
-        } else if (OVER.equals(intent.getAction())
-                && !prefs(context).getBoolean("quiet", false)
-                && !GhalbolOnlineService.isWanted()) {
-            prefs(context).edit().putBoolean("quiet", true).commit();
-            manager(context).cancel(NOTICE_ID);
-            GhalbolBootReceiver.postMissedCallNotice(context);
+        } else if (OVER.equals(intent.getAction())) {
+            over(context);
         }
     }
 
@@ -168,7 +168,8 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         page.putExtra("title", "GhalBol");
         page.putExtra("name", title);
         page.putExtra("closed", new String[] {open, decline});
-        Notification notice =
+        PendingIntent silence = broadcast(context, SILENCE);
+        Notification.Builder builder =
                 new Notification.Builder(context, channelId)
                         .setSmallIcon(android.R.drawable.sym_call_incoming)
                         .setContentTitle(title)
@@ -176,19 +177,22 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
                         .setCategory(Notification.CATEGORY_CALL)
                         .setGroup(GhalbolCallActivity.NOTICE_GROUP)
                         .setVisibility(Notification.VISIBILITY_PUBLIC)
-                        // The next signal for the same call must not start the ringtone anew.
+                        // Moved to the silent channel, it doesn't come up again.
                         .setOnlyAlertOnce(true)
                         .setOngoing(true)
                         .setTimeoutAfter(left)
                         .setContentIntent(app)
-                        .addAction(
-                                new Notification.Action.Builder(
-                                                null, decline, broadcast(context, SILENCE))
-                                        .build())
-                        .addAction(new Notification.Action.Builder(null, open, app).build())
                         .setFullScreenIntent(
-                                PendingIntent.getActivity(context, NOTICE_ID + 1, page, flags), true)
-                        .build();
+                                PendingIntent.getActivity(context, NOTICE_ID + 1, page, flags), true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // Without this look, Android 16 rings at the volume of ordinary notices. Its "Answer" opens the app, as the text says.
+            Person caller = new Person.Builder().setName(title).setImportant(true).build();
+            builder.setStyle(Notification.CallStyle.forIncomingCall(caller, silence, app));
+        } else {
+            builder.addAction(new Notification.Action.Builder(null, decline, silence).build())
+                    .addAction(new Notification.Action.Builder(null, open, app).build());
+        }
+        Notification notice = builder.build();
         // Again and again, until the notice goes.
         notice.flags |= Notification.FLAG_INSISTENT;
         return notice;
