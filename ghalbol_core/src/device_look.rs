@@ -1,4 +1,4 @@
-//! Whether the device shows its apps in dark or in light colours.
+//! Whether the device shows its apps in dark or in light colours, and on Android its languages.
 //!
 //! Asked when the app starts and kept up to date afterwards: the desktops tell us of a change, on
 //! Android the app asks again while it is in front. A device that does not say is light.
@@ -52,6 +52,16 @@ pub fn dark_look() -> bool {
         }
     }
     DARK.load(Ordering::Acquire)
+}
+
+/// The languages of the device, the preferred one first: `hi-IN,en-IN`, or `hi_IN.UTF-8` on a desktop.
+pub(crate) fn languages() -> String {
+    // Android sets no `LANG`.
+    #[cfg(target_os = "android")]
+    if let Some(tags) = android::languages() {
+        return tags;
+    }
+    std::env::var("LANG").unwrap_or_default()
 }
 
 /// The desktop portal's settings, which GNOME, KDE and others fill in.
@@ -173,20 +183,39 @@ mod desktop {
 
 #[cfg(target_os = "android")]
 mod android {
-    use jni::objects::JObject;
-    use jni::{JavaVM, jni_sig, jni_str};
+    use jni::objects::{JObject, JString};
+    use jni::{Env, JavaVM, jni_sig, jni_str};
 
     /// `Configuration.UI_MODE_NIGHT_MASK` and `UI_MODE_NIGHT_YES`.
     const NIGHT_MASK: i32 = 0x30;
     const NIGHT_YES: i32 = 0x20;
 
     pub(super) fn dark() -> Option<bool> {
+        read(|env, configuration| env.get_field(configuration, jni_str!("uiMode"), jni_sig!("I"))?.i())
+            .map(|mode| mode & NIGHT_MASK == NIGHT_YES)
+    }
+
+    pub(super) fn languages() -> Option<String> {
+        read(|env, configuration| {
+            let list = env
+                .call_method(configuration, jni_str!("getLocales"), jni_sig!("()Landroid/os/LocaleList;"), &[])?
+                .l()?;
+            let tags =
+                env.call_method(&list, jni_str!("toLanguageTags"), jni_sig!("()Ljava/lang/String;"), &[])?.l()?;
+            JString::cast_local(env, tags)?.try_to_string(env)
+        })
+    }
+
+    /// What the activity on the screen has as its `Configuration` now.
+    fn read<T>(
+        get: impl for<'local> FnOnce(&mut Env<'local>, &JObject<'local>) -> jni::errors::Result<T>,
+    ) -> Option<T> {
         if !crate::call_media::android_p2p_context_ready() {
             return None;
         }
         let app = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(app.vm().cast()) };
-        let mode = vm.attach_current_thread(|env| {
+        let answer = vm.attach_current_thread(|env| {
             let activity = unsafe { JObject::from_raw(env, app.context() as jni::sys::jobject) };
             let local = env.new_local_ref(&activity)?;
             // Makepad's global reference: dropping it would delete it.
@@ -208,14 +237,14 @@ mod android {
                         &[],
                     )?
                     .l()?;
-                env.get_field(&configuration, jni_str!("uiMode"), jni_sig!("I"))?.i()
+                get(env, &configuration)
             })();
             if read.is_err() && env.exception_check() {
                 env.exception_clear();
             }
             read
         });
-        mode.ok().map(|mode: i32| mode & NIGHT_MASK == NIGHT_YES)
+        answer.ok()
     }
 }
 

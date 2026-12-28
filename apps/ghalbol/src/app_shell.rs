@@ -289,6 +289,9 @@ impl App {
         self.close_photo(cx);
         self.close_camera_page(cx);
         self.close_message_menu(cx);
+        if screen != "identity" && self.ui.widget(cx, ids!(identity_view)).visible() {
+            self.send_keyboard_away(cx);
+        }
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
@@ -1917,6 +1920,33 @@ impl App {
         // A field on a screen that is hidden in the same step never hears that it lost the
         // focus, and would leave the keyboard up.
         cx.hide_text_ime();
+    }
+
+    /// The page behind the password page gets the whole screen at once: while the keyboard slides
+    /// down, the title and the bottom bar would otherwise be missing.
+    fn send_keyboard_away(&mut self, cx: &mut Cx) {
+        if !self.keyboard_up {
+            return;
+        }
+        Self::close_keyboard(cx);
+        let time = cx.seconds_since_app_start();
+        self.on_event(cx, &Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { time }));
+        self.keyboard_leaving = true;
+    }
+
+    /// What Android still reports about a keyboard that `send_keyboard_away` sent away. As soon as
+    /// a field has the cursor, the reports count again.
+    pub(crate) fn keyboard_already_left(&mut self, cx: &Cx, event: &Event) -> bool {
+        let Event::VirtualKeyboard(change) = event else {
+            return false;
+        };
+        let ignore = self.keyboard_leaving && cx.has_key_focus(Area::Empty);
+        let still_sliding = matches!(
+            change,
+            VirtualKeyboardEvent::DidShow { .. } | VirtualKeyboardEvent::WillShow { .. }
+        );
+        self.keyboard_leaving = ignore && still_sliding;
+        ignore
     }
 
     /// Status line above the transcript / call chrome.

@@ -254,6 +254,9 @@ pub struct App {
     /// The soft keyboard is on the screen: Back closes it first.
     #[rust]
     keyboard_up: bool,
+    /// The app sent the keyboard away with the password page; it is still sliding down.
+    #[rust]
+    keyboard_leaving: bool,
     /// When a key of a hardware keyboard was pressed last.
     #[rust]
     key_pressed: Option<std::time::Instant>,
@@ -575,6 +578,9 @@ fn link_argument() -> Option<String> {
 
 impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
+        if self.keyboard_already_left(cx, event) {
+            return;
+        }
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.mask_fields_again(cx);
             self.show_switches_again(cx);
@@ -609,7 +615,7 @@ impl App {
             self.begin_new_account();
             #[cfg(not(target_os = "android"))]
             ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
-            self.speaker_on = true;
+            self.speaker_on = host::speaker_on();
             self.roster_ver = u64::MAX;
             #[cfg(target_os = "android")]
             if look::install_android_context() {
@@ -651,7 +657,9 @@ impl App {
         match event {
             Event::Shutdown | Event::QuitRequested(_) => {
                 self.save_drafts(cx);
-                let _ = host::end_call();
+                if !matches!(event, Event::Shutdown) || host::window_ends_call() {
+                    let _ = host::end_call();
+                }
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
                     host::leave_to_next_copy();
@@ -805,6 +813,11 @@ impl App {
                 self.open_new_link(cx);
                 // Not on `Resume` alone: the phone's own question may have been the pause before it.
                 self.ask_fingerprint |= matches!(event, Event::Foreground);
+                self.follow_device_language(cx);
+                if self.session.is_none() || self.ui_locked {
+                    // The person may have removed their fingers from the phone meanwhile.
+                    self.push_identity_copy(cx);
+                }
             }
             _ => {}
         }

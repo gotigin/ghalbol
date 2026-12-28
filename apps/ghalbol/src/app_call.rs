@@ -408,7 +408,7 @@ impl App {
         if calling && (!self.call_open || next) {
             self.set_whole_screen(cx, false);
             self.call = CallScreen { bars_shown: 1.0, ..CallScreen::default() };
-            self.mic_muted = false;
+            self.mic_muted = host::mic_muted();
             self.stage(cx, |stage, cx| stage.reset(cx));
             self.call_open = true;
             // The microphone and the speaker are the call's now.

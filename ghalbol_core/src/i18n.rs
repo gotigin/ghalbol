@@ -166,40 +166,40 @@ pub fn find_languages(search: &str) -> Vec<&'static LanguageInfo> {
         .collect()
 }
 
-/// The OS language (`LANG`, e.g. `hi_IN.UTF-8`) as a catalogue code.
+/// The language of the device as a catalogue code.
 pub fn system_code() -> String {
-    let raw = std::env::var("LANG").unwrap_or_default();
-    resolve_code(raw.split(['.', '@']).next().unwrap_or("en")).into()
+    first_known(&crate::device_look::languages()).into()
+}
+
+/// People name several languages on their phone, the preferred one first. English if there is none we have.
+fn first_known(tags: &str) -> &'static str {
+    tags.split(',').find_map(known_code).unwrap_or("en")
 }
 
 /// Map OS / preference tags onto a catalogue code (`zh_TW` → `zh-Hant`, etc.).
 pub fn resolve_code(raw: &str) -> &'static str {
-    let tag = raw
-        .split(['.', '@'])
-        .next()
-        .unwrap_or("en")
-        .trim()
-        .replace('_', "-");
-    if tag.is_empty() {
-        return "en";
-    }
-    let lower = tag.to_ascii_lowercase();
+    known_code(raw).unwrap_or("en")
+}
+
+fn known_code(raw: &str) -> Option<&'static str> {
+    let lower = raw.split(['.', '@']).next()?.trim().replace('_', "-").to_ascii_lowercase();
     if let Some(info) = language_by_code(&lower) {
-        return info.code;
+        return Some(info.code);
     }
-    match lower.as_str() {
-        "zh-tw" | "zh-hk" | "zh-mo" | "zh-hant" => return "zh-Hant",
-        "zh-cn" | "zh-sg" | "zh-hans" => return "zh",
-        "pt-br" => return "pt-BR",
-        "es-mx" | "es-419" => return "es-MX",
-        "nb" | "nn" | "nb-no" | "nn-no" => return "no",
-        "tl" | "tl-ph" => return "fil",
-        "iw" | "iw-il" => return "he",
-        "in" | "in-id" => return "id",
-        _ => {}
-    }
-    let primary = lower.split('-').next().unwrap_or("en");
-    language_by_code(primary).map(|l| l.code).unwrap_or("en")
+    let primary = lower.split('-').next()?;
+    // With the script and the country, as Android says it: `zh-Hant-TW`, `pt-Latn-BR`.
+    let has = |wanted: &[&str]| lower.split('-').skip(1).any(|part| wanted.contains(&part));
+    let code = match primary {
+        "zh" if has(&["hant"]) || (has(&["tw", "hk", "mo"]) && !has(&["hans"])) => "zh-Hant",
+        "pt" if has(&["br"]) => "pt-BR",
+        "es" if has(&["mx", "419"]) => "es-MX",
+        "nb" | "nn" => "no",
+        "tl" => "fil",
+        "iw" => "he",
+        "in" => "id",
+        other => other,
+    };
+    language_by_code(code).map(|info| info.code)
 }
 
 pub fn language_by_code(code: &str) -> Option<&'static LanguageInfo> {

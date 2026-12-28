@@ -46,6 +46,10 @@ Play App Signing uses the **app signing** certificate in `sites/ghalbol/static/.
 
 `--release` / `--apk` are device or sideload builds (production env). `--aab` is the Play bundle. Artifacts land under `target/makepad-android-apk/`.
 
+**Function names.** The library in a release package has no names of functions, which makes it smaller. `--aab` also writes `target/native-debug-symbols.zip` with the whole library: upload it with the bundle, and Play shows readable crash reports. Both carry the same build ID, by which Play matches them, so the zip must come from the same build.
+
+**Processors.** The bundle holds arm64 only. `GHALBOL_ANDROID_ABIS=aarch64,armv7,x86_64` builds one for 32-bit phones and x86 devices too. Not for the store yet: messages and calls are untested on 32-bit. The patch `arm32_no_gap_in_draw_vars` is what lets text appear there.
+
 The bundle is not the same app as the APK: other tools put it together. Before an upload, install what Play would make of it and open it (`bundletool build-apks --mode=universal` with a throwaway key, then `adb install` on an emulator).
 
 `minSdkVersion` is **26** (Cargo). `targetSdkVersion` is **36**: Play has refused anything lower since 2026-08-31. The pinned cargo-makepad says 35; `scripts/apply-android-ux-bridge.sh` raises it, and moves the compile SDK to Android 14, which `build_android_app.sh` downloads once. The same script tells D8, which converts the Java part, both the lowest version and Android's own classes; without that a long press ended the app on Android 14 and newer. And it takes the resource numbers in the code from aapt2, which writes the bundle (`aab_resource_numbers`); aapt counts differently, and the app from the bundle ended at its start. The manifest turns off `enableOnBackInvokedCallback`, because Back goes through `onBackPressed`.
