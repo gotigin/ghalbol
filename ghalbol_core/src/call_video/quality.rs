@@ -221,6 +221,22 @@ impl AdaptiveQuality {
         self.server_tier = TIERS.iter().position(fits).unwrap_or(TIERS.len() - 1);
     }
 
+    /// Pictures got stuck on a path that delivers only this much now. Returns the new step when it
+    /// changes.
+    pub fn note_stuck(&mut self, bps: u32) -> Option<Tier> {
+        if self.tier_idx + 1 >= TIERS.len() {
+            return None;
+        }
+        self.delivered_bps = Some(bps);
+        self.probing = false;
+        self.proven_tier = None;
+        self.tier_idx = self.step_down();
+        self.settle_ticks = SETTLE_TICKS;
+        self.queue_ticks = 0;
+        self.path_clear_ticks = 0;
+        Some(self.log_tier_change())
+    }
+
     /// The best step that the path and the server allow.
     fn path_tier(&self) -> usize {
         self.server_tier.max(if self.twice { TWICE_TIER } else { 0 })
@@ -344,6 +360,14 @@ impl Default for AdaptiveQuality {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stuck_pictures_step_down_to_what_arrives() {
+        let mut q = AdaptiveQuality::new();
+        assert_eq!(q.note_stuck(400_000).unwrap().bitrate_bps, 250_000);
+        assert_eq!(q.note_stuck(0).unwrap().bitrate_bps, 100_000);
+        assert!(q.note_stuck(0).is_none());
+    }
 
     #[test]
     fn pictures_sent_twice_stay_below_the_servers_limit() {

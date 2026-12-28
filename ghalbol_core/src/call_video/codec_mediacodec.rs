@@ -1,24 +1,21 @@
 //! Android NDK `AMediaCodec` H.264 encode/decode (I420 in, Annex-B bitstream like OpenH264).
 //!
-//! `create_h264_codecs()` uses these on Android; [`AndroidEncoder`] and [`AndroidDecoder`] switch
-//! to OpenH264 on any failure. MediaCodec speaks Annex-B in both directions, like OpenH264.
+//! `create_h264_codecs()` uses these on Android; [`super::recover`] switches to OpenH264 on any
+//! failure. MediaCodec speaks Annex-B in both directions, like OpenH264.
 
 use std::ffi::CString;
 use std::os::raw::{c_char, c_void};
 use std::ptr::null_mut;
 
 use super::codec::{EncodedVideoFrame, RawVideoFrame, VideoDecoder, VideoEncoder};
-use super::codec_h264::{DEFAULT_BITRATE_BPS, H264Decoder, H264Encoder, annexb_has_keyframe};
+use super::codec_h264::{DEFAULT_BITRATE_BPS, annexb_has_keyframe};
 use super::h264_nal::{find_nal, sps_picture_size};
-use super::i420_downscale_max_edge;
 
 const MIME_AVC: &str = "video/avc";
 /// How long to wait for a free input buffer, and for the picture that was just put in.
 const TIMEOUT_US: i64 = 20_000;
 const MIN_BITRATE_BPS: u32 = 100_000;
 const BITRATE_MODE_CBR: i32 = 2;
-/// Largest side the software encoder can keep up with on a phone.
-const SOFTWARE_MAX_EDGE: u32 = 640;
 const DEFAULT_FPS: i32 = 30;
 /// The receiver asks for a keyframe when it needs one; regular ones only cost picture quality.
 const IFRAME_INTERVAL_SEC: i32 = 10;
@@ -239,7 +236,7 @@ fn planar_to_i420(
     Some(out)
 }
 
-struct MediaCodecH264Encoder {
+pub struct MediaCodecH264Encoder {
     codec: *mut AMediaCodec,
     width: u32,
     height: u32,
@@ -260,7 +257,7 @@ unsafe impl Send for MediaCodecH264Encoder {}
 
 impl MediaCodecH264Encoder {
     /// Opened by the first frame, which gives the picture size.
-    fn new() -> Self {
+    pub fn new() -> Self {
         Self {
             codec: null_mut(),
             width: 0,
@@ -499,7 +496,7 @@ impl VideoEncoder for MediaCodecH264Encoder {
     }
 }
 
-struct MediaCodecH264Decoder {
+pub struct MediaCodecH264Decoder {
     codec: *mut AMediaCodec,
     /// Parameter set and picture size the codec was opened for.
     sps: Vec<u8>,
@@ -513,7 +510,7 @@ unsafe impl Send for MediaCodecH264Decoder {}
 
 impl MediaCodecH264Decoder {
     /// Opened by the first keyframe, which carries the picture size.
-    fn new() -> Self {
+    pub fn new() -> Self {
         Self {
             codec: null_mut(),
             sps: Vec::new(),
@@ -714,89 +711,5 @@ impl VideoDecoder for MediaCodecH264Decoder {
             return Ok(None);
         }
         self.drain_picture()
-    }
-}
-
-/// Hardware encoder; OpenH264 with a smaller picture when the hardware refuses.
-pub struct AndroidEncoder {
-    hardware: Option<MediaCodecH264Encoder>,
-    software: H264Encoder,
-}
-
-impl AndroidEncoder {
-    pub fn new() -> Result<Self, String> {
-        Ok(Self {
-            hardware: Some(MediaCodecH264Encoder::new()),
-            software: H264Encoder::new()?,
-        })
-    }
-}
-
-impl VideoEncoder for AndroidEncoder {
-    fn encode(
-        &mut self,
-        frame: &RawVideoFrame,
-        force_keyframe: bool,
-        captured: u32,
-    ) -> Result<Vec<(u32, EncodedVideoFrame)>, String> {
-        if let Some(hardware) = &mut self.hardware {
-            match hardware.encode(frame, force_keyframe, captured) {
-                Ok(pictures) => return Ok(pictures),
-                Err(e) => {
-                    crate::p2p::native_log::warn("call_video", format!("{e}; using OpenH264"));
-                    self.hardware = None;
-                }
-            }
-        }
-        self.software
-            .encode(&i420_downscale_max_edge(frame, SOFTWARE_MAX_EDGE), force_keyframe, captured)
-    }
-
-    fn set_rate(&mut self, bps: u32, fps: u32) -> Result<(), String> {
-        match &mut self.hardware {
-            Some(hardware) => hardware.set_rate(bps, fps),
-            None => self.software.set_rate(bps, fps),
-        }
-    }
-}
-
-/// Hardware decoder; OpenH264 from the next keyframe on when the hardware fails.
-pub struct AndroidDecoder {
-    hardware: Option<MediaCodecH264Decoder>,
-    software: H264Decoder,
-}
-
-impl AndroidDecoder {
-    pub fn new() -> Result<Self, String> {
-        Ok(Self {
-            hardware: Some(MediaCodecH264Decoder::new()),
-            software: H264Decoder::new()?,
-        })
-    }
-}
-
-impl VideoDecoder for AndroidDecoder {
-    fn decode(&mut self, frame: &EncodedVideoFrame) -> Result<Option<RawVideoFrame>, String> {
-        if let Some(hardware) = &mut self.hardware {
-            match hardware.decode(frame) {
-                Ok(picture) => return Ok(picture),
-                Err(e) => {
-                    crate::p2p::native_log::warn("call_video", format!("{e}; using OpenH264"));
-                    self.hardware = None;
-                }
-            }
-        }
-        self.software.decode(frame)
-    }
-
-    fn poll(&mut self) -> Result<Option<RawVideoFrame>, String> {
-        let Some(hardware) = &mut self.hardware else {
-            return Ok(None);
-        };
-        let picture = hardware.poll();
-        if picture.is_err() {
-            self.hardware = None;
-        }
-        picture
     }
 }

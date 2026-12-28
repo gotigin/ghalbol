@@ -381,6 +381,8 @@ impl App {
 
     fn read_call(&mut self) {
         self.call.view = host::call_view();
+        #[cfg(target_os = "android")]
+        host::keep_screen_on(self.call.view.video);
         if self.call.view.phase == CallPhase::Connected && self.call.answered.is_none() {
             // The same moment the chat's line counts from, also when the app was reopened.
             let now = std::time::SystemTime::now()
@@ -430,6 +432,8 @@ impl App {
         }
         let covered = !self.call.small;
         self.set_whole_screen(cx, false);
+        #[cfg(target_os = "android")]
+        host::keep_screen_on(false);
         self.call_open = false;
         self.call = CallScreen::default();
         if covered {

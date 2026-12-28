@@ -93,6 +93,25 @@ public final class GhalbolCallActivity extends Activity {
                 });
     }
 
+    /** The app's own window does not go dark while it shows a video call. */
+    public static void keepScreenOn(final Context context, final boolean on) {
+        if (!(context instanceof Activity)) {
+            return;
+        }
+        MAIN.post(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        int flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
+                        if (on) {
+                            ((Activity) context).getWindow().addFlags(flag);
+                        } else {
+                            ((Activity) context).getWindow().clearFlags(flag);
+                        }
+                    }
+                });
+    }
+
     private static void ring(final Context context) {
         if (sRinging) {
             return;

@@ -381,6 +381,7 @@ pub fn set_app_visible(visible: bool) {
         #[cfg(target_os = "android")]
         crate::incoming_call_android::dismiss_unlock_prompt();
     }
+    super::calls::rest_call_camera(!visible);
     let _ = p2p_sync_ui_session(visible, room.as_deref());
 }
 

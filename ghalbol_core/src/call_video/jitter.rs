@@ -85,7 +85,8 @@ impl VideoJitter {
     pub fn skip_to_newest_keyframe(&mut self) {
         self.gap_since = None;
         match self.map.iter().rev().find(|(_, f)| f.keyframe).map(|(&s, _)| s) {
-            Some(s) if self.next_seq != Some(s) => {
+            // When it is already the next one, show it: another would take a while to come.
+            Some(s) if self.next_seq != Some(s) || self.map.len() <= self.max_depth => {
                 self.map = self.map.split_off(&s);
                 self.next_seq = Some(s);
                 self.started = true;
@@ -195,6 +196,18 @@ mod tests {
         j.push(10 + j.forward_window() + 1, enc(false));
         assert_eq!(j.buffered_len(), 1);
         assert!(j.take_keyframe_request());
+    }
+
+    #[test]
+    fn a_keyframe_that_is_next_is_not_dropped() {
+        let mut j = VideoJitter::new(4);
+        j.push(1, enc(true));
+        assert!(j.pop().is_some());
+        j.push(2, enc(true));
+        j.push(3, enc(false));
+        j.skip_to_newest_keyframe();
+        assert!(j.pop().is_some_and(|f| f.keyframe));
+        assert!(!j.take_keyframe_request());
     }
 
     #[test]

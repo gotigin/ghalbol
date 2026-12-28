@@ -20,7 +20,7 @@ use tokio::sync::mpsc;
 
 use super::quality::AdaptiveQuality;
 use super::workers::{DecodeWorker, EncodeWorker};
-use super::{RawVideoFrame, VideoDecoder, VideoEncoder, VideoEngine, i420_downscale_max_edge};
+use super::{Codecs, RawVideoFrame, VideoEngine, i420_downscale_max_edge};
 
 /// Channels between capture, engine, and render for one video session.
 pub struct VideoStreams {
@@ -37,8 +37,12 @@ pub struct VideoControls {
     /// receives no new frames and holds the last one.
     pub camera_off: Arc<AtomicBool>,
     pub stop: Arc<AtomicBool>,
+    /// The camera is on but gives no pictures: another app has it, or it failed.
+    pub(crate) camera_missing: Arc<AtomicBool>,
     /// Forces the next captured frame to be encoded as a keyframe.
     pub force_keyframe: Arc<AtomicBool>,
+    /// The peer asked for a keyframe over the connect session.
+    pub(crate) peer_key_request: Arc<AtomicBool>,
     /// Set by the RX jitter when a peer keyframe is needed; drained to send `key_request`.
     pub outbound_key_request: Arc<AtomicBool>,
     /// Our dial has not been answered: show our own preview, but send no picture yet.
@@ -107,6 +111,17 @@ const CHUNK_BYTES_UDP: usize = 16 * 1024;
 const CHUNK_BYTES_SESSION: usize = 4 * 1024;
 /// Largest side of our own preview: it is a small tile.
 const PREVIEW_MAX_EDGE: u32 = 640;
+/// A picture that takes this much longer than the path needs is not worth waiting for.
+const STUCK_AFTER: Duration = Duration::from_millis(700);
+/// After an outage, what waited gets this long to arrive.
+const STEADY: Duration = Duration::from_secs(1);
+/// Not again so soon: the new keyframe has to get through.
+const STUCK_AGAIN: Duration = Duration::from_secs(2);
+
+/// A codec that hangs again and again would leave one lost thread behind each time.
+const MAX_NEW_THREADS: u32 = 3;
+/// Ask the encoder again when the keyframe it was asked for has not come out.
+const KEY_OWED: Duration = Duration::from_millis(500);
 
 /// What the user actually sees: frames shown per period and the longest freeze between them.
 struct PictureStats {
@@ -171,11 +186,18 @@ impl PictureStats {
     }
 }
 
-/// Run one call's video until `controls.stop` is set or a channel closes.
+/// How long pictures have waited for the connect session's socket. Over UDP that says nothing: after
+/// an outage the socket holds its pictures for a while longer.
+fn waiting_in_session(controls: &VideoControls, link: Option<usize>) -> Duration {
+    if link.is_some() { Duration::ZERO } else { controls.backlog.oldest() }
+}
+
+/// Run one call's video until `controls.stop` is set or a channel closes. `new_codecs` replaces a
+/// codec whose thread is lost.
 pub async fn run_video_session(
     mut engine: VideoEngine,
-    encoder: Box<dyn VideoEncoder>,
-    decoder: Box<dyn VideoDecoder>,
+    (encoder, decoder): Codecs,
+    new_codecs: fn() -> Result<Codecs, String>,
     mut video: VideoStreams,
     call_id: String,
     wire_out: mpsc::Sender<Vec<u8>>,
@@ -187,7 +209,8 @@ pub async fn run_video_session(
     let mut stop_poll = tokio::time::interval(Duration::from_millis(100));
     let mut adaptive = AdaptiveQuality::new();
     let mut logged_first = false;
-    let mut was_udp = false;
+    let mut link: Option<usize> = None;
+    let mut abandoned_at: Option<std::time::Instant> = None;
     let mut voice_only = false;
     // A picture was skipped because the encoder had not finished the one before.
     let mut encoder_busy = false;
@@ -216,8 +239,8 @@ pub async fn run_video_session(
         }
     };
     let workers = EncodeWorker::spawn(encoder)
-        .and_then(|encode| Ok((encode, DecodeWorker::spawn(decoder, show)?)));
-    let ((encode, mut encoded_rx), decode) = match workers {
+        .and_then(|encode| Ok((encode, DecodeWorker::spawn(decoder, show.clone())?)));
+    let ((mut encode, mut encoded_rx), mut decode) = match workers {
         Ok(w) => w,
         Err(e) => {
             crate::p2p::native_log::warn("call_video", e);
@@ -226,6 +249,9 @@ pub async fn run_video_session(
         }
     };
     encode.set_rate(adaptive.tier().bitrate_bps, adaptive.tier().fps);
+    let mut new_threads = 0;
+    // Since when the encoder owes a keyframe: it may leave a picture out.
+    let mut key_owed: Option<std::time::Instant> = None;
     let mut ack = tokio::time::interval(super::flow::ACK_INTERVAL);
     ack.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
 
@@ -249,7 +275,7 @@ pub async fn run_video_session(
                         if voice_only
                             || controls.unanswered.load(Ordering::Relaxed)
                             || !engine.can_send()
-                            || controls.backlog.oldest() > MAX_BACKLOG
+                            || waiting_in_session(&controls, link) > MAX_BACKLOG
                             || !adaptive.should_encode_frame(std::time::Instant::now())
                         {
                             continue;
@@ -273,23 +299,26 @@ pub async fn run_video_session(
                             if force {
                                 controls.force_keyframe.store(true, Ordering::Relaxed);
                             }
+                        } else if force {
+                            key_owed.get_or_insert_with(std::time::Instant::now);
                         }
                     }
                     None => break, // capture ended
                 }
             }
             // Encoder → fragment/seal → transport (each frame may be several chunks).
-            coded = encoded_rx.recv() => {
+            Some(coded) = encoded_rx.recv() => {
                 engine.set_chunk_bytes(if crate::call_direct::has_link(&call_id) {
                     CHUNK_BYTES_UDP
                 } else {
                     CHUNK_BYTES_SESSION
                 });
-                let sealed = match coded {
-                    Some(Ok(coded)) => engine.seal_frame(&coded.frame, coded.captured),
-                    Some(Err(e)) => Err(e),
-                    None => break, // encoder thread ended
-                };
+                let sealed = coded.and_then(|coded| {
+                    if coded.frame.keyframe {
+                        key_owed = None;
+                    }
+                    engine.seal_frame(&coded.frame, coded.captured)
+                });
                 match sealed {
                     Ok(wires) => {
                         let mut drops = 0u32;
@@ -301,6 +330,10 @@ pub async fn run_video_session(
                             }
                         }
                         adaptive.note_wire_send(drops, total);
+                        if drops > 0 {
+                            // The peer cannot decode what follows an incomplete picture.
+                            controls.force_keyframe.store(true, Ordering::Relaxed);
+                        }
                         controls.frames_sent.fetch_add(1, Ordering::Relaxed);
                         note(&|s| s.sent += 1);
                     }
@@ -329,7 +362,11 @@ pub async fn run_video_session(
                 }
                 engine.note_decoder(decode.has_room());
                 // Ask the peer for a keyframe when the picture cannot recover without one.
-                if engine.take_keyframe_request() | decode.take_failure() {
+                let failed = decode.take_failure();
+                if failed {
+                    engine.note_decoder_failed();
+                }
+                if engine.take_keyframe_request() | failed {
                     controls.note_outbound_key_request();
                 }
             }
@@ -339,16 +376,82 @@ pub async fn run_video_session(
                 }
             }
             _ = stop_poll.tick() => {
-                let udp = crate::call_direct::has_link(&call_id);
+                if new_threads < MAX_NEW_THREADS && (encode.is_lost() || decode.is_lost()) {
+                    new_threads += 1;
+                    crate::p2p::native_log::warn(
+                        "call_video",
+                        format!(
+                            "codec thread lost call_id={call_id} encoder={} decoder={}",
+                            encode.is_lost(),
+                            decode.is_lost()
+                        ),
+                    );
+                    let started = new_codecs().and_then(|(encoder, decoder)| {
+                        if encode.is_lost() {
+                            (encode, encoded_rx) = EncodeWorker::spawn(encoder)?;
+                            encode.set_rate(adaptive.tier().bitrate_bps, adaptive.tier().fps);
+                            controls.force_keyframe.store(true, Ordering::Relaxed);
+                        }
+                        if decode.is_lost() {
+                            decode = DecodeWorker::spawn(decoder, show.clone())?;
+                            engine.restart_decoder();
+                        }
+                        Ok(())
+                    });
+                    if let Err(e) = started {
+                        crate::p2p::native_log::warn("call_video", e);
+                    }
+                }
+                if key_owed.is_some_and(|since| since.elapsed() >= KEY_OWED) {
+                    key_owed = None;
+                    controls.force_keyframe.store(true, Ordering::Relaxed);
+                }
+                let now_link = crate::call_direct::link_id(&call_id);
+                let udp = now_link.is_some();
                 let new_session = controls.new_session.swap(false, Ordering::Relaxed);
-                if !udp && (was_udp || new_session) {
+                // Also back from the connect session: what it still holds must not keep the picture waiting.
+                let moved = std::mem::replace(&mut link, now_link) != now_link;
+                if moved || (!udp && new_session) {
+                    crate::call_direct::abandon_video(&call_id);
                     engine.restart_flow();
                     controls.force_keyframe.store(true, Ordering::Relaxed);
                 }
-                was_udp = udp;
+                let asked = engine.take_peer_needs_keyframe()
+                    | controls.peer_key_request.swap(false, Ordering::Relaxed);
+                let rtt = crate::call_direct::rtt(&call_id);
+                let asked = asked && !engine.keyframe_under_way(rtt);
+                if asked {
+                    controls.force_keyframe.store(true, Ordering::Relaxed);
+                }
+                // The peer waits already: do not give the old pictures much longer.
+                let late = if asked { STUCK_AFTER / 2 } else { STUCK_AFTER } + 2 * engine.best_rtt();
+                // One packet can get lost again and again. A quarter of a second of pictures is late
+                // only when the path is full.
+                let much = adaptive.tier().bitrate_bps as usize / 8 / 4;
+                if udp
+                    && crate::call_direct::steady_for(&call_id) >= STEADY
+                    && abandoned_at.is_none_or(|at| at.elapsed() >= STUCK_AGAIN.max(rtt * 3))
+                    && crate::call_direct::late_video(&call_id, late) >= much
+                {
+                    // The path carries much less than before. Drop what is still on the way: a
+                    // keyframe must not wait behind it.
+                    abandoned_at = Some(std::time::Instant::now());
+                    let bytes = crate::call_direct::abandon_video(&call_id);
+                    engine.abandon_flow();
+                    controls.force_keyframe.store(true, Ordering::Relaxed);
+                    // Nothing of a full path's queue may have arrived in this time.
+                    let bps = engine.present_bps().max(adaptive.tier().bitrate_bps / 6);
+                    crate::p2p::native_log::info(
+                        "call_video",
+                        format!("pictures stuck call_id={call_id} dropped_bytes={bytes} path_bps={bps}"),
+                    );
+                    if let Some(tier) = adaptive.note_stuck(bps) {
+                        encode.set_rate(tier.bitrate_bps, tier.fps);
+                    }
+                }
                 engine.set_session_path(if udp { None } else { controls.backlog.path() });
                 adaptive.note_queue(
-                    engine.queue_delay().max(controls.backlog.oldest()),
+                    engine.queue_delay().max(waiting_in_session(&controls, link)),
                     engine.delivered_bps(),
                 );
                 adaptive.note_twice(crate::call_direct::sends_twice(&call_id));
@@ -367,8 +470,8 @@ pub async fn run_video_session(
             }
         }
     }
-    #[cfg(target_os = "android")]
-    crate::call_video::android_video::stop_capture();
+    // The camera closes with this: only its own gate may do it, a newer call may use it already.
+    controls.request_stop();
     #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     crate::call_video::capture::reset_desktop_capture_backend();
 }
@@ -447,6 +550,10 @@ mod tests {
         k
     }
 
+    fn null_codecs() -> Result<Codecs, String> {
+        Ok((Box::new(NullVideoCodec), Box::new(NullVideoCodec)))
+    }
+
     fn frame(tag: u8) -> RawVideoFrame {
         RawVideoFrame {
             width: 32,
@@ -482,8 +589,8 @@ mod tests {
         let b_ctl = VideoControls::new();
         let a = tokio::spawn(run_video_session(
             engine(true),
-            Box::new(NullVideoCodec),
-            Box::new(NullVideoCodec),
+            null_codecs().unwrap(),
+            null_codecs,
             a_video,
             "test-a".to_string(),
             a2b_tx,
@@ -492,8 +599,8 @@ mod tests {
         ));
         let b = tokio::spawn(run_video_session(
             engine(false),
-            Box::new(NullVideoCodec),
-            Box::new(NullVideoCodec),
+            null_codecs().unwrap(),
+            null_codecs,
             b_video,
             "test-b".to_string(),
             b2a_tx,

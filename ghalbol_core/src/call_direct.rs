@@ -98,6 +98,8 @@ const MAX_CANDIDATES: usize = 32;
 /// Without any packet for this long, media tries the way through the server. Voice packets and
 /// keep-alives normally arrive all the time.
 const SILENT_AFTER: Duration = Duration::from_millis(1_500);
+/// Voice packets come every 20 ms: without any packet for this long, there is an outage.
+const PAUSE: Duration = Duration::from_millis(500);
 const STATS_PERIOD: Duration = Duration::from_secs(10);
 /// After a network change QUIC moves the connecting side's path by itself. It cannot when the new
 /// network has no address of the kind in use (IPv6 or IPv4): then a new attempt is needed.
@@ -114,6 +116,8 @@ const COPIES_FROM_RTT: Duration = Duration::from_millis(150);
 const COPIES_FROM_LOST_PERMILLE: u32 = 5;
 /// How many earlier video packets a copy is compared with.
 const COPY_MEMORY: usize = 1_024;
+/// Video packets remembered while they are on the way: several seconds of the best picture.
+const MAX_VIDEO_UNDER_WAY: usize = 1_024;
 /// How long a loss counts for sending copies.
 const LOSS_WINDOW: Duration = Duration::from_secs(10);
 /// How long a group of lost packets counts.
@@ -173,12 +177,80 @@ struct Link {
     copy_back: AtomicUsize,
     /// Nothing arrives at the moment, not even keep-alives.
     silent: AtomicBool,
+    /// Since when packets have been arriving without an outage.
+    steady_since: Mutex<Option<Instant>>,
     /// Packets lost per thousand, over the last [`LOSS_WINDOW`] or so.
     lost_permille: AtomicU32,
     peer_takes_copies: bool,
+    /// Video packets that may still be on the way, oldest first.
+    video: Mutex<VecDeque<SentVideo>>,
+    /// Counts [`Link::abandon_video`].
+    abandoned: AtomicU32,
+}
+
+struct SentVideo {
+    at: Instant,
+    bytes: usize,
+    stream: quinn::SendStream,
+}
+
+impl SentVideo {
+    /// The peer has not confirmed all of it.
+    fn is_under_way(&self) -> bool {
+        self.stream.priority().is_ok()
+    }
 }
 
 impl Link {
+    fn new(conn: Connection, peer_takes_copies: bool) -> Self {
+        Self {
+            conn,
+            recent_voice: Mutex::default(),
+            copy_back: AtomicUsize::new(0),
+            silent: AtomicBool::new(false),
+            steady_since: Mutex::new(Some(Instant::now())),
+            lost_permille: AtomicU32::new(0),
+            peer_takes_copies,
+            video: Mutex::default(),
+            abandoned: AtomicU32::new(0),
+        }
+    }
+
+    async fn send_video(&self, wire: &[u8]) -> Result<(), String> {
+        let at = Instant::now();
+        let stream = send_video(&self.conn, wire).await?;
+        let mut video = self.video.lock().unwrap_or_else(|e| e.into_inner());
+        while video.len() >= MAX_VIDEO_UNDER_WAY || video.front().is_some_and(|v| !v.is_under_way()) {
+            video.pop_front();
+        }
+        video.push_back(SentVideo { at, bytes: wire.len(), stream });
+        Ok(())
+    }
+
+    /// Bytes of video that have been on the way for at least `long`.
+    fn late_video(&self, long: Duration) -> usize {
+        let mut video = self.video.lock().unwrap_or_else(|e| e.into_inner());
+        while video.front().is_some_and(|v| !v.is_under_way()) {
+            video.pop_front();
+        }
+        video
+            .iter()
+            .take_while(|v| v.at.elapsed() >= long)
+            .filter(|v| v.is_under_way())
+            .map(|v| v.bytes)
+            .sum()
+    }
+
+    /// Stop sending the video that has not arrived. Returns how many bytes that were.
+    fn abandon_video(&self) -> usize {
+        self.abandoned.fetch_add(1, Ordering::Relaxed);
+        let mut video = self.video.lock().unwrap_or_else(|e| e.into_inner());
+        video
+            .drain(..)
+            .filter_map(|mut v| v.stream.reset(VarInt::from_u32(0)).is_ok().then_some(v.bytes))
+            .sum()
+    }
+
     fn wants_copies(&self) -> bool {
         self.peer_takes_copies
             && self.lost_permille.load(Ordering::Relaxed) >= COPIES_FROM_LOST_PERMILLE
@@ -269,25 +341,60 @@ pub fn has_link(call_id: &str) -> bool {
 
 /// Each picture is sent a second time at the moment ([`SECOND_COPY_AFTER`]).
 pub fn sends_twice(call_id: &str) -> bool {
-    link_for(call_id, Way::Direct)
-        .or_else(|| link_for(call_id, Way::Relay))
-        .is_some_and(|link| link.wants_copies())
+    link_in_use(call_id).is_some_and(|link| link.wants_copies())
+}
+
+fn link_in_use(call_id: &str) -> Option<Arc<Link>> {
+    link_for(call_id, Way::Direct).or_else(|| link_for(call_id, Way::Relay))
+}
+
+/// Which connection carries the media right now. `None`: the connect session.
+pub fn link_id(call_id: &str) -> Option<usize> {
+    link_in_use(call_id).map(|link| link.conn.stable_id())
+}
+
+/// What the way over UDP takes there and back at the moment, with its queue.
+pub fn rtt(call_id: &str) -> Duration {
+    link_in_use(call_id).map_or(Duration::ZERO, |link| link.conn.rtt())
+}
+
+/// How long packets have been arriving over UDP without an outage. Zero during one.
+pub fn steady_for(call_id: &str) -> Duration {
+    link_in_use(call_id)
+        .and_then(|link| *link.steady_since.lock().unwrap_or_else(|e| e.into_inner()))
+        .map_or(Duration::ZERO, |since| since.elapsed())
+}
+
+/// Bytes of video that have been on their way over UDP for at least `long` without arriving.
+pub fn late_video(call_id: &str, long: Duration) -> usize {
+    link_in_use(call_id).map_or(0, |link| link.late_video(long))
+}
+
+/// Give up all video that is on its way over UDP: it is too old to be shown, and newer pictures
+/// would wait behind it. Returns how many bytes had not arrived.
+pub fn abandon_video(call_id: &str) -> usize {
+    [Way::Direct, Way::Relay]
+        .into_iter()
+        .filter_map(|way| slots().lock().ok()?.get(&(call_id.to_string(), way))?.link.clone())
+        .map(|link| link.abandon_video())
+        .sum()
 }
 
 /// Send one sealed media packet over UDP. Gives it back when there is no such way.
 pub async fn send(call_id: &str, video: bool, wire: Vec<u8>) -> Result<(), Vec<u8>> {
-    let Some(link) =
-        link_for(call_id, Way::Direct).or_else(|| link_for(call_id, Way::Relay))
-    else {
+    let Some(link) = link_in_use(call_id) else {
         return Err(wire);
     };
     let sent = if video {
-        let sent = send_video(&link.conn, &wire).await;
+        let abandoned = link.abandoned.load(Ordering::Relaxed);
+        let sent = link.send_video(&wire).await;
         if sent.is_ok() && link.wants_copies() {
             let link = Arc::clone(&link);
             tokio::spawn(async move {
                 tokio::time::sleep(SECOND_COPY_AFTER).await;
-                let _ = send_video(&link.conn, &wire).await;
+                if link.abandoned.load(Ordering::Relaxed) == abandoned {
+                    let _ = link.send_video(&wire).await;
+                }
             });
             return Ok(());
         }
@@ -309,7 +416,7 @@ pub async fn send(call_id: &str, video: bool, wire: Vec<u8>) -> Result<(), Vec<u
     sent.map_err(|_| wire)
 }
 
-async fn send_video(conn: &Connection, wire: &[u8]) -> Result<(), String> {
+async fn send_video(conn: &Connection, wire: &[u8]) -> Result<quinn::SendStream, String> {
     let mut s = conn.open_uni().await.map_err(|e| e.to_string())?;
     // The decoder needs frames in order: let older streams finish first.
     let _ = s.set_priority((s.id().index() as i32).wrapping_neg());
@@ -317,7 +424,8 @@ async fn send_video(conn: &Connection, wire: &[u8]) -> Result<(), String> {
         .await
         .map_err(|e| e.to_string())?;
     s.write_all(wire).await.map_err(|e| e.to_string())?;
-    s.finish().map_err(|e| e.to_string())
+    s.finish().map_err(|e| e.to_string())?;
+    Ok(s)
 }
 
 /// `(len(2 LE) || packet)*`, newest first. Copies that would not fit in `room` are left out.
@@ -587,14 +695,7 @@ async fn run_attempt(
             conn.rtt().as_millis()
         ),
     );
-    let link = Arc::new(Link {
-        conn: conn.clone(),
-        recent_voice: Mutex::new(VecDeque::new()),
-        copy_back: AtomicUsize::new(0),
-        silent: AtomicBool::new(false),
-        lost_permille: AtomicU32::new(0),
-        peer_takes_copies: peer.takes_copies,
-    });
+    let link = Arc::new(Link::new(conn.clone(), peer.takes_copies));
     set_link(&hooks.call_id, way, Some(Arc::clone(&link)));
     let end = receive(hooks, relay.as_deref(), &link, attempt, offers, port).await;
     if matches!(end, Ok(End::Call)) {
@@ -773,6 +874,11 @@ async fn receive(
                 let lost = if recent.0 < 100.0 { 0.0 } else { recent.1 / recent.0 };
                 link.lost_permille.store((lost * 1_000.0) as u32, Ordering::Relaxed);
                 let now_heard = stats.udp_rx.datagrams;
+                let pause = heard_at.elapsed() > PAUSE;
+                if pause || now_heard != heard {
+                    let mut since = link.steady_since.lock().unwrap_or_else(|e| e.into_inner());
+                    *since = if pause { None } else { since.or(Some(Instant::now())) };
+                }
                 if now_heard != heard {
                     heard = now_heard;
                     heard_at = Instant::now();
@@ -1503,6 +1609,28 @@ mod tests {
             accept(wrap(s), cb, kb, &pin_a, Purpose::Call, Way::Direct).await
         };
         tokio::join!(client, server)
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn old_video_is_given_up_and_new_video_arrives() {
+        let (a, b) = pair(None, None).await;
+        let ((_ea, a), (_eb, b)) = (a.unwrap(), b.unwrap());
+        let link = Link::new(a, false);
+        link.send_video(b"first").await.unwrap();
+        let read = || async {
+            b.accept_uni().await.unwrap().read_to_end(2_000_000).await.map_err(|e| e.to_string())
+        };
+        assert_eq!(read().await.unwrap(), b"\x02first");
+        within(5, "the first one is confirmed", || link.late_video(Duration::ZERO) == 0).await;
+        assert_eq!(link.abandon_video(), 0);
+        // Far more than goes out at once.
+        link.send_video(&vec![7; 1_000_000]).await.unwrap();
+        assert_eq!(link.late_video(Duration::from_secs(5)), 0);
+        assert_eq!(link.late_video(Duration::ZERO), 1_000_000);
+        assert_eq!(link.abandon_video(), 1_000_000);
+        link.send_video(b"next").await.unwrap();
+        assert!(read().await.is_err());
+        assert_eq!(read().await.unwrap(), b"\x02next");
     }
 
     #[tokio::test(flavor = "multi_thread")]

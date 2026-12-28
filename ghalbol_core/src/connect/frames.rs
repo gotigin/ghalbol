@@ -725,6 +725,7 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
             crate::p2p::call_active::set_remote_video_on(&parsed.call_id, false);
             // Doc: video_off tears down the video substream when we are not sending.
             // Keep the session if our camera is still on (receive path still useful).
+            let _switch = ctx.session.call_video_switch.lock().unwrap_or_else(|e| e.into_inner());
             if ctx.session.call_video_camera_is_off(&parsed.call_id) {
                 ctx.session.call_video_stop(&parsed.call_id);
                 crate::p2p::call_active::on_video_stop(&parsed.call_id);
@@ -1571,6 +1572,7 @@ pub(crate) async fn start_call_video_for_peer(
     let peer = session
         .resolve_send_peer(&pk)
         .ok_or_else(|| "call video: unknown contact".to_string())?;
+    let _switch = session.call_video_switch.lock().unwrap_or_else(|e| e.into_inner());
     if session.call_video_active(&call_id) {
         if camera_enabled {
             session.call_video_set_camera_off(&call_id, false);
@@ -1589,7 +1591,7 @@ pub(crate) async fn start_call_video_for_peer(
     }
     let key = call_key(&session, &pk, &call_id, format!("{call_id}:video"));
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
-    let (enc, dec) = crate::call_video::create_h264_codecs()?;
+    let codecs = crate::call_video::create_h264_codecs()?;
     let engine = VideoEngine::with_params(
         key,
         local_is_a,
@@ -1667,8 +1669,8 @@ pub(crate) async fn start_call_video_for_peer(
     tokio::spawn(async move {
         run_video_session(
             engine,
-            enc,
-            dec,
+            codecs,
+            crate::call_video::create_h264_codecs,
             streams,
             session_call_id,
             wire_out_tx,
@@ -1685,13 +1687,35 @@ pub(crate) async fn start_call_video_for_peer(
         let mut last = std::time::Instant::now()
             .checked_sub(Duration::from_secs(2))
             .unwrap_or_else(std::time::Instant::now);
+        let mut missing_since: Option<std::time::Instant> = None;
+        let mut told_missing = false;
         while !key_ctl.is_stopped() {
             tokio::time::sleep(Duration::from_millis(200)).await;
-            key_ctl.set_unanswered(call_state::is_dialing(&key_cid));
-            if !key_ctl.take_outbound_key_request() {
-                continue;
+            let dialing = call_state::is_dialing(&key_cid);
+            key_ctl.set_unanswered(dialing);
+            // Without this the peer would look at our last picture for as long as it takes.
+            let missing = key_ctl.camera_missing.load(std::sync::atomic::Ordering::Relaxed);
+            let since = missing_since.take().filter(|_| missing).or(missing.then(std::time::Instant::now));
+            missing_since = since;
+            let long = since.is_some_and(|at| at.elapsed() >= CAMERA_MISSING);
+            if key_ctl.is_camera_off() {
+                told_missing = false;
+            } else if !dialing && told_missing != long && (long || !missing) {
+                told_missing = long;
+                let (signal, payload) = if long {
+                    ("video_off", serde_json::json!({}))
+                } else {
+                    ("video_on", video_on_caps_payload())
+                };
+                let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
+                    "recipient_public_key_hex": key_peer,
+                    "call_id": key_cid,
+                    "signal": signal,
+                    "payload": payload,
+                }));
             }
-            if last.elapsed() < Duration::from_secs(1) {
+            // A request that comes too soon stays for later.
+            if last.elapsed() < Duration::from_secs(1) || !key_ctl.take_outbound_key_request() {
                 continue;
             }
             last = std::time::Instant::now();
@@ -1715,6 +1739,9 @@ pub(crate) async fn start_call_video_for_peer(
     emit_call_media(&events_tx, &call_id, &pk, "video_started", None);
     Ok(())
 }
+
+/// A camera that gives no pictures for this long counts as off for the peer.
+const CAMERA_MISSING: Duration = Duration::from_secs(2);
 
 /// Local capture/encode caps advertised on `video_on` (peer takes the min).
 fn video_on_caps_payload() -> serde_json::Value {
