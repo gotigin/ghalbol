@@ -684,7 +684,12 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
             && call_state::peer_in_call(&parsed.sender_public_key_hex, &parsed.call_id)
         {
             // Sent again after a lost connection, on which our answer may have been lost too.
-            say_it_rings(&parsed.sender_public_key_hex, &parsed.call_id);
+            let peer = &parsed.sender_public_key_hex;
+            if call_state::peer_call_phase(peer) == call_state::CallPhase::Connected {
+                let _ = crate::host::send_answer(peer, &parsed.call_id);
+            } else {
+                say_it_rings(peer, &parsed.call_id);
+            }
         }
         native_log::warn(
             "call",

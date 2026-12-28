@@ -39,6 +39,20 @@ pub fn start_voice_call(peer_public_key_hex: &str) -> Result<String, String> {
     Ok(call_id)
 }
 
+/// Tell the caller that the call is answered.
+pub(crate) fn send_answer(peer: &str, call_id: &str) -> serde_json::Value {
+    p2p_runtime::p2p_call_signal(&json!({
+        "recipient_public_key_hex": peer,
+        "call_id": call_id,
+        "signal": "accept",
+        "payload": {
+            "media": "audio",
+            "voice_engine": "native_v2",
+            "video_engine": "native_v1",
+        },
+    }))
+}
+
 pub fn accept_incoming_call() -> Result<(), String> {
     let _accept_guard = accept_incoming_once()
         .lock()
@@ -63,17 +77,7 @@ pub fn accept_incoming_call() -> Result<(), String> {
     #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
     crate::incoming_call_notify::dismiss_incoming_call();
     let video = call_state::peer_call_video_enabled(&peer);
-    let cfg = json!({
-        "recipient_public_key_hex": peer,
-        "call_id": call_id,
-        "signal": "accept",
-        "payload": {
-            "media": "audio",
-            "voice_engine": "native_v2",
-            "video_engine": "native_v1",
-        },
-    });
-    json_error(&p2p_runtime::p2p_call_signal(&cfg), "could not accept call")?;
+    json_error(&send_answer(&peer, &call_id), "could not accept call")?;
     if let Ok(mut g) = active_call().lock() {
         *g = Some((call_id.clone(), peer.clone()));
     }
