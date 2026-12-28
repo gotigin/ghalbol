@@ -335,6 +335,7 @@ pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, St
 }
 
 pub fn lock() {
+    super::hold_lock(false);
     p2p_stop();
     #[cfg(target_os = "android")]
     crate::android_network::hold_multicast_lock(false);

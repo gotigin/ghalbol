@@ -1578,6 +1578,12 @@ impl App {
         if let Some(result) = crate::bg_jobs::take_password_change() {
             if result.is_ok() && self.page == "password" {
                 host::password_change_told(&self.namespace);
+                self.keep_new_password_for_offer();
+            }
+            // The switch in Settings, and "Forgot password?" here: a new password ended the fingerprint.
+            self.push_settings_pane(cx);
+            if self.page == "password" {
+                self.show_forgot_here(cx, "password");
             }
             let msg = match result {
                 Ok(m) => i18n::shown(&m),
