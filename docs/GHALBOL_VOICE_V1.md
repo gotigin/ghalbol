@@ -95,7 +95,9 @@ under it, softer. The device's own speech makes the sound in the background, and
 Without a voice for the app's language there are only the tones and the words on the screen. The switch
 **Voice announcements while calling** in Settings turns the voice off (`host::set_call_voice`).
 
-`video_on` / `video_off` / `key_request` are only valid when a call exists for that `call_id`.
+`video_on` / `video_off` / `key_request` are only valid when a call exists for that `call_id`. Until the
+call is connected, its invitation says whether it is a video call (`invited_video`): the `video_on` of
+a new contact can come before the call exists here.
 
 ---
 

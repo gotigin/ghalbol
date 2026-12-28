@@ -479,7 +479,9 @@ fn call_shows_video_from(status: &Value) -> bool {
     // In a call the cameras decide, which both sides know. After both are off, one device may
     // still hold its video session open, and the two would show different screens.
     let connected = status.get("phase").and_then(|v| v.as_str()) == Some("connected");
-    on("camera_on") || on("remote_video_on") || (!connected && on("video_active"))
+    // A call that rings is what its invitation says: news of the caller's camera can come later or
+    // get lost, and whoever answers a "voice call" must not find their own camera on.
+    on("camera_on") || on("remote_video_on") || (!connected && (on("video_active") || on("invited_video")))
 }
 
 #[cfg(test)]
@@ -497,6 +499,20 @@ mod shows_video_tests {
         assert!(shows("connected", false, true));
         assert!(!shows("connected", false, false));
         assert!(shows("incoming_ringing", false, false));
+    }
+
+    #[test]
+    fn a_ringing_call_is_what_its_invitation_says() {
+        const PK: &str = "0325b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        let _lock = call_state::lock_call_state_tests();
+        call_state::clear_all_calls();
+        for video in [true, false] {
+            call_state::clear_peer(PK);
+            call_state::apply_inbound_ex(PK, "ring-v", crate::call_sig_v1::CallSigKind::Invite, video).unwrap();
+            // Nothing has been heard of the caller's camera yet.
+            assert_eq!(call_view().video, video);
+        }
+        call_state::clear_peer(PK);
     }
 }
 
