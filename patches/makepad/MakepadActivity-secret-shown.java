@@ -8,6 +8,7 @@
                 mRootLayout.removeView(mSecretCover);
                 mSecretCover = null;
             }
+            allowRecentsPicture(!mSecretShown);
         }
     };
 
@@ -17,6 +18,10 @@
             @Override
             public void run() {
                 mSecretShown = shown;
+                // Allowed again only in front: on the way out Android may not have taken it yet.
+                if (shown || hasWindowFocus()) {
+                    allowRecentsPicture(!shown);
+                }
                 if (shown && !hasWindowFocus()) {
                     coverSecret();
                 }
@@ -24,9 +29,22 @@
         });
     }
 
+    /** Home takes the picture for that list before the cover is drawn. */
+    private void allowRecentsPicture(boolean allowed) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            setRecentsScreenshotEnabled(allowed);
+        } else if (allowed) {
+            getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        } else {
+            // Older versions know only this, which also forbids a screenshot of the key. On the way out it
+            // would come too late.
+            getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+        }
+    }
+
     /**
-     * That list shows the living window at first and a picture of it later, so the key is covered as
-     * soon as something else is in front. The person's own screenshots stay possible.
+     * Opened directly, that list shows the living window at first, so the key is covered as soon as
+     * something else is in front. From Android 13 on the person's own screenshots stay possible.
      */
     private void coverSecret() {
         mRootLayout.removeCallbacks(mUncoverSecret);

@@ -1625,6 +1625,15 @@ impl App {
         self.ui.widget(cx, ids!(sheet_view)).redraw(cx);
     }
 
+    /// For a page that has just opened: it still draws its own words, from the state.
+    pub(crate) fn say_on_new_page(&mut self, cx: &mut Cx, text: &str) {
+        script_eval!(cx, {
+            mod.state.sheet_body = #(text.to_string())
+            ui.sheet_copy.render()
+        });
+        self.sync_sheet_body_text(cx, text);
+    }
+
     /// Pages share one scroller: a short page after a long, scrolled one would look empty.
     pub(crate) fn start_sheet_page(&mut self, cx: &mut Cx, page: &str) {
         if self.page != page {
@@ -2097,7 +2106,7 @@ impl App {
             self.ui.check_box(cx, ids!(key_switch)).set_active(cx, true, Animate::No);
             self.name_copies_action(cx);
         }
-        self.sync_sheet_body_text(cx, &text);
+        self.say_on_new_page(cx, &text);
     }
 
     #[cfg(target_os = "android")]
