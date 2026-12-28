@@ -25,7 +25,7 @@ MAKEPAD_TEXT_PATCHES=(
   rows_align_without_end_space
   # A hint that is too long for its field gets smaller instead of running out of it.
   field_hint_fits
-  # The keyboard changes nothing in a password while the eye shows it: no capitals, no corrections.
+  # The keyboard changes nothing in a password while the eye shows it: no capitals or corrections, no full stop.
   shown_password_as_typed
   # No thin coloured lines around an emoji once many different ones have been shown.
   color_glyph_clean_edge
