@@ -155,6 +155,14 @@ status_away	Poissa
 status_in_call	Puhelussa
 clear	Tyhjennä
 biometric_body	Avaa GhalBol sormenjäljellä tai kasvoilla salasanan kirjoittamisen sijaan. Myös salasana toimii aina.
+ask_password_title	Milloin salasanaa kysytään
+ask_away	Kun olet ollut poissa 5 minuuttia
+ask_start	Kun GhalBol käynnistyy
+ask_start_body	Myös päivityksen tai tämän laitteen uudelleenkäynnistyksen jälkeen.
+ask_never	Älä kysy tällä laitteella
+ask_never_body	Kuka tahansa, joka voi käyttää tätä laitetta sen ollessa auki, voi avata keskustelusi.
+ask_password_note	”Lukitse”, ”Kirjaudu ulos” ja ”Näytä vain tämä keskustelu” kysyvät aina. Salasanasi ja yksityinen avaimesi toimivat edelleen.
+ask_no_place	Tässä laitteessa ei ole turvallista paikkaa avaimellesi, joten GhalBol kysyy edelleen. Linuxissa sellainen paikka on GNOME Keyring tai KWallet.
 enable	Ota käyttöön
 changing_password	Vaihdetaan salasanaa…
 notify_new_message	Uusi viesti

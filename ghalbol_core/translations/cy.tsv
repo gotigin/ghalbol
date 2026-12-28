@@ -155,6 +155,14 @@ status_away	I ffwrdd
 status_in_call	Mewn galwad
 clear	Clirio
 biometric_body	Agorwch GhalBol â'ch ôl bys neu'ch wyneb yn lle teipio'ch cyfrinair. Mae'ch cyfrinair yn gweithio bob amser hefyd.
+ask_password_title	Pryd i ofyn am y cyfrinair
+ask_away	Ar ôl 5 munud i ffwrdd
+ask_start	Pan fydd GhalBol yn cychwyn
+ask_start_body	Hefyd ar ôl diweddariad, neu ar ôl ailgychwyn y ddyfais hon.
+ask_never	Peidio â gofyn ar y ddyfais hon
+ask_never_body	Gall pwy bynnag sy'n gallu defnyddio'r ddyfais hon tra bydd wedi'i datgloi agor eich sgyrsiau.
+ask_password_note	Mae "Cloi", "Allgofnodi" a "Dangos y sgwrs hon yn unig" yn gofyn bob tro. Mae'ch cyfrinair a'ch allwedd breifat yn dal i weithio.
+ask_no_place	Does gan y ddyfais hon ddim lle diogel i gadw'ch allwedd, felly mae GhalBol yn dal i ofyn. Ar Linux, mae GNOME Keyring neu KWallet yn lle o'r fath.
 enable	Galluogi
 changing_password	Yn newid y cyfrinair…
 notify_new_message	Neges newydd

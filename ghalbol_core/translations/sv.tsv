@@ -167,6 +167,14 @@ status_away	Borta
 status_in_call	I ett samtal
 clear	Rensa
 biometric_body	Öppna GhalBol med fingeravtryck eller ansikte i stället för att skriva lösenordet. Lösenordet fungerar också alltid.
+ask_password_title	När lösenordet ska efterfrågas
+ask_away	Efter 5 minuters frånvaro
+ask_start	När GhalBol startar
+ask_start_body	Även efter en uppdatering, eller när den här enheten har startats om.
+ask_never	Fråga inte på den här enheten
+ask_never_body	Den som kan använda den här enheten när den är upplåst kan öppna dina chattar.
+ask_password_note	”Lås”, ”Logga ut” och ”Visa bara den här chatten” frågar alltid. Ditt lösenord och din privata nyckel fortsätter att fungera.
+ask_no_place	Den här enheten har ingen säker plats för din nyckel, så GhalBol fortsätter att fråga. På Linux är GNOME Keyring eller KWallet en sådan plats.
 enable	Aktivera
 changing_password	Byter lösenord…
 

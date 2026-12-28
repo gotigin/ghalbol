@@ -155,6 +155,14 @@ status_away	Abwesend
 status_in_call	Im Gespräch
 clear	Löschen
 biometric_body	Öffnen Sie GhalBol mit Fingerabdruck oder Gesicht, statt Ihr Passwort einzutippen. Ihr Passwort funktioniert weiterhin immer.
+ask_password_title	Wann nach dem Passwort gefragt wird
+ask_away	Nach 5 Minuten Abwesenheit
+ask_start	Wenn GhalBol startet
+ask_start_body	Auch nach einem Update oder einem Neustart dieses Geräts.
+ask_never	Auf diesem Gerät nicht fragen
+ask_never_body	Wer dieses Gerät im entsperrten Zustand benutzen kann, kann Ihre Chats öffnen.
+ask_password_note	„Sperren“, „Abmelden“ und „Nur diesen Chat zeigen“ fragen immer. Ihr Passwort und Ihr privater Schlüssel funktionieren weiterhin.
+ask_no_place	Dieses Gerät hat keinen sicheren Ort für Ihren Schlüssel, deshalb fragt GhalBol weiter. Unter Linux ist GNOME Keyring oder KWallet ein solcher Ort.
 enable	Aktivieren
 changing_password	Passwort wird geändert…
 notify_new_message	Neue Nachricht

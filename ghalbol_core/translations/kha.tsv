@@ -167,6 +167,14 @@ status_away	Ym don hangne
 status_in_call	Dang khot
 clear	Pynkhuid
 biometric_body	Plie ia ka GhalBol da ka shaphlang ne ka khmat jong phi ha ka jaka ban thoh ia ka ktien rieh. Ka ktien rieh jong phi ruh ka treikam barabor.
+ask_password_title	Lano ban kylli ia ka ktien rieh
+ask_away	Hadien 5 minit ba phi leit noh
+ask_start	Haba GhalBol ka sdang
+ask_start_body	Ruh hadien ka update, lane hadien ba ka device kane ka sdang biang.
+ask_never	Wat kylli ha kane ka device
+ask_never_body	Uno uno uba lah ban pyndonkam ia kane ka device katba ka plie, u lah ban plie ia ki chat jong phi.
+ask_password_note	"Khang", "Mih noh" bad "Pyni tang ia kane ka jingiakren" ki kylli barabor. Ka ktien rieh bad ka kunji shimet jong phi ki dang treikam.
+ask_no_place	Kane ka device kam don jaka kaba shngain ban buh ia ka kunji jong phi, te GhalBol kan kylli biang. Ha Linux, GNOME Keyring lane KWallet ka long ka jaka kum kata.
 enable	Pynlong
 changing_password	Dang kylla ia ka ktien rieh…
 

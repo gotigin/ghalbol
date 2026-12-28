@@ -167,6 +167,14 @@ status_away	Nincs a gépnél
 status_in_call	Hívásban
 clear	Törlés
 biometric_body	Nyissa meg a GhalBolt ujjlenyomattal vagy arccal, a jelszó beírása helyett. A jelszó is mindig működik.
+ask_password_title	Mikor kérje a jelszót
+ask_away	5 perc távollét után
+ask_start	Amikor a GhalBol elindul
+ask_start_body	Frissítés vagy az eszköz újraindítása után is.
+ask_never	Ne kérje ezen az eszközön
+ask_never_body	Aki feloldott állapotban használhatja ezt az eszközt, megnyithatja a csevegéseit.
+ask_password_note	A(z) „Zárolás”, a(z) „Kijelentkezés” és a(z) „Csak ezt a csevegést mutassa” mindig kéri. A jelszava és a privát kulcsa továbbra is működik.
+ask_no_place	Ezen az eszközön nincs biztonságos hely a kulcsának, ezért a GhalBol továbbra is kéri a jelszót. Linuxon a GNOME Keyring vagy a KWallet ilyen hely.
 enable	Bekapcsolás
 changing_password	Jelszó módosítása…
 

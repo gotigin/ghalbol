@@ -1816,6 +1816,7 @@ script_mod! {
                                 password_button := HubDestBtn{ text: "Change password" }
                                 biometric_enable_button := HubDestBtn{ text: "Unlock with fingerprint" visible: false }
                                 biometric_disable_button := StackSecondaryBtn{ text: "Turn off fingerprint" visible: false }
+                                ask_button := HubDestBtn{ text: "" }
                                 language_button := HubDestBtn{ text: "Language — display language for this app" }
                                 background_button := HubDestBtn{ text: "" visible: false }
                                 allow_button := HubDestBtn{ text: "" visible: false }
@@ -2002,6 +2003,30 @@ script_mod! {
                                                     }
                                                 }
                                         }
+                                    // How often the password is asked: each choice with what it means.
+                                    for i, row in state.asks {
+                                        MenuRow{
+                                            sign: row.sign
+                                            margin: 0
+                                            draw_bg.color: if row.on { look.mine } else { look.card }
+                                            draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
+                                            text: row.name
+                                            on_click: ||{
+                                                mod.state.ask = row.id
+                                                mod.state.ask_gen = mod.state.ask_gen + 1
+                                            }
+                                        }
+                                        if row.about != ""
+                                            Label{
+                                                width: Fill
+                                                flow: Right{wrap: true}
+                                                max_lines: 1000000
+                                                padding: Inset{left: 4. right: 4. top: 0. bottom: 8.}
+                                                text: row.about
+                                                draw_text.color: look.soft
+                                                draw_text.text_style.font_size: 13
+                                            }
+                                    }
                                 }
                             }
                             // Copies of the account: to choose from, and later in Settings.
@@ -2170,6 +2195,7 @@ script_mod! {
                         // In its place where the button takes something away (`takes_away`).
                         sheet_stop := StackStopBtn{ text: "" visible: false }
                         keep_password_button := StackSecondaryBtn{ text: "" visible: false }
+                        ask_here_button := StackSecondaryBtn{ text: "" visible: false }
                         }
                     }
                     // One photo of the chat, full screen, without leaving the app.

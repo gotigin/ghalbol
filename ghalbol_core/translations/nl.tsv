@@ -155,6 +155,14 @@ status_away	Afwezig
 status_in_call	In gesprek
 clear	Wissen
 biometric_body	Open GhalBol met je vingerafdruk of gezicht in plaats van je wachtwoord te typen. Je wachtwoord werkt ook altijd.
+ask_password_title	Wanneer het wachtwoord vragen
+ask_away	Na 5 minuten afwezigheid
+ask_start	Wanneer GhalBol start
+ask_start_body	Ook na een update of nadat dit apparaat opnieuw is opgestart.
+ask_never	Niet vragen op dit apparaat
+ask_never_body	Wie dit apparaat kan gebruiken terwijl het ontgrendeld is, kan je chats openen.
+ask_password_note	'Vergrendelen', 'Afmelden' en 'Alleen deze chat tonen' vragen er altijd om. Je wachtwoord en je privésleutel blijven werken.
+ask_no_place	Dit apparaat heeft geen veilige plek voor je sleutel, dus GhalBol blijft erom vragen. Op Linux is GNOME Keyring of KWallet zo'n plek.
 enable	Inschakelen
 changing_password	Wachtwoord wijzigen…
 notify_new_message	Nieuw bericht

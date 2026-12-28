@@ -167,6 +167,14 @@ status_away	Odsutan
 status_in_call	U pozivu
 clear	Očisti
 biometric_body	Otvorite GhalBol otiskom prsta ili licem umjesto upisivanja lozinke. Lozinka također uvijek radi.
+ask_password_title	Kada tražiti lozinku
+ask_away	Nakon 5 minuta odsutnosti
+ask_start	Kada se GhalBol pokrene
+ask_start_body	Također nakon ažuriranja ili ponovnog pokretanja ovog uređaja.
+ask_never	Ne pitaj na ovom uređaju
+ask_never_body	Tko god može koristiti ovaj uređaj dok je otključan, može otvoriti vaše razgovore.
+ask_password_note	„Zaključaj”, „Odjava” i „Prikaži samo ovaj razgovor” uvijek traže lozinku. Vaša lozinka i privatni ključ i dalje rade.
+ask_no_place	Ovaj uređaj nema sigurno mjesto za vaš ključ, pa GhalBol i dalje traži lozinku. Na Linuxu je takvo mjesto GNOME Keyring ili KWallet.
 enable	Uključi
 changing_password	Mijenjanje lozinke…
 

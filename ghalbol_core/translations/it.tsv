@@ -155,6 +155,14 @@ status_away	Assente
 status_in_call	In chiamata
 clear	Cancella
 biometric_body	Apri GhalBol con l'impronta o il volto invece di scrivere la password. Anche la password funziona sempre.
+ask_password_title	Quando chiedere la password
+ask_away	Dopo 5 minuti di assenza
+ask_start	All'avvio di GhalBol
+ask_start_body	Anche dopo un aggiornamento o un riavvio di questo dispositivo.
+ask_never	Non chiedere su questo dispositivo
+ask_never_body	Chiunque possa usare questo dispositivo mentre è sbloccato può aprire le tue chat.
+ask_password_note	«Blocca», «Esci» e «Mostra solo questa chat» la chiedono sempre. La tua password e la tua chiave privata continuano a funzionare.
+ask_no_place	Questo dispositivo non ha un posto sicuro per la tua chiave, quindi GhalBol continua a chiedere. Su Linux, GNOME Keyring o KWallet è un posto del genere.
 enable	Attiva
 changing_password	Cambio password in corso…
 notify_new_message	Nuovo messaggio

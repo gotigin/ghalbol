@@ -167,6 +167,14 @@ status_away	Mana kaypichu
 status_in_call	Waqyaypi
 clear	Pichay
 biometric_body	Pakasqa simiykita qillqanaykimanta GhalBolta ruk'ana unanchaykiwan utaq uyaykiwan kichay. Pakasqa simiykipas sapa kuti llamk'allanqa.
+ask_password_title	Hayk'aq pakasqa simita mañana
+ask_away	5 minuto karupi kasqanmanta
+ask_start	GhalBol qallariptin
+ask_start_body	Musuqyachisqa kaptinpas, utaq kay aparato wakmanta qallariptinpas.
+ask_never	Kay aparatopi ama mañaychu
+ask_never_body	Pipas kay aparatota kichasqa kachkaptin llamk'achiyta atiqqa, rimanakuyniykikunata kichayta atin.
+ask_password_note	"Wichqay", "Lluqsiy", "Kay rimanakuyllata rikuchiy" ima sapa kuti mañanku. Pakasqa simiykiwan pakasqa kichanaykiwan llamk'achkallanku.
+ask_no_place	Kay aparatopi manam kanchu kichanayki waqaychanapaq allin waqaychasqa k'iti, chayrayku GhalBol mañachkallanqa. Linuxpi GNOME Keyring utaq KWallet chay hina k'iti.
 enable	Hap'ichiy
 changing_password	Pakasqa simita tikrachkan…
 

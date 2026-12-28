@@ -155,6 +155,14 @@ status_away	Plecat
 status_in_call	Într-un apel
 clear	Șterge
 biometric_body	Deschide GhalBol cu amprenta sau fața în loc să scrii parola. Și parola funcționează mereu.
+ask_password_title	Când să ceară parola
+ask_away	După 5 minute de absență
+ask_start	Când pornește GhalBol
+ask_start_body	Și după o actualizare sau după repornirea acestui dispozitiv.
+ask_never	Nu cere pe acest dispozitiv
+ask_never_body	Oricine poate folosi acest dispozitiv cât timp e deblocat îți poate deschide conversațiile.
+ask_password_note	„Blochează”, „Deconectează-te” și „Arată doar acest chat” o cer mereu. Parola și cheia ta privată funcționează în continuare.
+ask_no_place	Acest dispozitiv nu are un loc sigur pentru cheia ta, așa că GhalBol continuă să ceară parola. Pe Linux, GNOME Keyring sau KWallet este un astfel de loc.
 enable	Activează
 changing_password	Se schimbă parola…
 notify_new_message	Mesaj nou

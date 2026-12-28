@@ -167,6 +167,14 @@ status_away	Ausente
 status_in_call	Nunha chamada
 clear	Borrar
 biometric_body	Abre GhalBol coa túa pegada ou coa cara en lugar de escribir o contrasinal. O contrasinal tamén funciona sempre.
+ask_password_title	Cando pedir o contrasinal
+ask_away	Despois de 5 minutos fóra
+ask_start	Cando se inicia GhalBol
+ask_start_body	Tamén despois dunha actualización ou de reiniciar este dispositivo.
+ask_never	Non pedilo neste dispositivo
+ask_never_body	Quen poida usar este dispositivo mentres está desbloqueado pode abrir as túas conversas.
+ask_password_note	«Bloquear», «Pechar sesión» e «Mostrar só esta conversa» pídeno sempre. O teu contrasinal e a túa chave privada seguen funcionando.
+ask_no_place	Este dispositivo non ten un lugar seguro para gardar a túa chave, así que GhalBol segue pedindo o contrasinal. En Linux, GNOME Keyring ou KWallet é un lugar así.
 enable	Activar
 changing_password	Cambiando o contrasinal…
 

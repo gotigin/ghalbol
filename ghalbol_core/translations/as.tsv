@@ -155,6 +155,14 @@ status_away	দূৰত
 status_in_call	কলত আছে
 clear	মচক
 biometric_body	পাছৱৰ্ড লিখাৰ সলনি আঙুলিৰ ছাপ বা মুখেৰে GhalBol খোলক। আপোনাৰ পাছৱৰ্ডেও সদায় কাম কৰিব।
+ask_password_title	পাছৱৰ্ড কেতিয়া সোধিব
+ask_away	৫ মিনিট আঁতৰত থকাৰ পিছত
+ask_start	GhalBol আৰম্ভ হ'লে
+ask_start_body	আপডেটৰ পিছত বা এই ডিভাইচ ৰিষ্টাৰ্ট হোৱাৰ পিছতো।
+ask_never	এই ডিভাইচত নুসুধিব
+ask_never_body	এই ডিভাইচ আনলক থাকোঁতে যিয়ে ব্যৱহাৰ কৰিব পাৰে, তেওঁ আপোনাৰ চেট খুলিব পাৰিব।
+ask_password_note	"লক", "লগ আউট" আৰু "কেৱল এই চেটটো দেখুৱাওক"য়ে সদায় সোধে। আপোনাৰ পাছৱৰ্ড আৰু প্ৰাইভেট কীয়ে কাম কৰি থাকিব।
+ask_no_place	এই ডিভাইচত আপোনাৰ কী ৰাখিবলৈ সুৰক্ষিত ঠাই নাই, সেয়ে GhalBol-এ সুধি থাকিব। Linux-ত GNOME Keyring বা KWallet তেনে ঠাই।
 enable	অন কৰক
 changing_password	পাছৱৰ্ড সলনি কৰা হৈছে…
 notify_new_message	নতুন বাৰ্তা

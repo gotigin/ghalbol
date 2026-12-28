@@ -155,6 +155,14 @@ status_away	Wala
 status_in_call	Nasa tawag
 clear	I-clear
 biometric_body	Buksan ang GhalBol gamit ang fingerprint o mukha mo sa halip na i-type ang password. Gumagana pa rin palagi ang password mo.
+ask_password_title	Kailan hihingin ang password
+ask_away	Pagkatapos ng 5 minutong wala
+ask_start	Kapag nagsimula ang GhalBol
+ask_start_body	Pati pagkatapos ng update, o pagkatapos mag-restart ng device na ito.
+ask_never	Huwag humingi sa device na ito
+ask_never_body	Sinumang makakagamit ng device na ito habang naka-unlock ay makakapagbukas ng mga chat mo.
+ask_password_note	Laging humihingi ang "I-lock", "Mag-log out" at "Ipakita lang ang chat na ito". Gumagana pa rin ang password at pribadong key mo.
+ask_no_place	Walang ligtas na lugar ang device na ito para sa key mo, kaya patuloy na hihingi ang GhalBol. Sa Linux, ganoong lugar ang GNOME Keyring o KWallet.
 enable	I-on
 changing_password	Pinapalitan ang password…
 notify_new_message	Bagong mensahe

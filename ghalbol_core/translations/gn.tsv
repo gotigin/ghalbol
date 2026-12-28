@@ -167,6 +167,14 @@ status_away	Ndaipóri
 status_in_call	Ñehenóipe
 clear	Mopotĩ
 biometric_body	Eipe'a GhalBol nde kuã rechaukaha térã nde rova rupive, ehai rangue ne ñe'ẽñemi. Ne ñe'ẽñemi avei oiko akóinte.
+ask_password_title	Araka'épa ojejeruréta ñe'ẽñemi
+ask_away	5 aravo'i mombyry rire
+ask_start	GhalBol oñepyrũvo
+ask_start_body	Avei oñembopyahu rire, térã ko mba'e'oka oñepyrũ jey rire.
+ask_never	Ani ejerure ko mba'e'okápe
+ask_never_body	Oimeraẽva oiporukuaáva ko mba'e'oka ojepe'a jave, ikatu oipe'a ne ñemongeta.
+ask_password_note	"Mboty", "Ñesẽ" ha "Ehechauka ko ñomongeta añoite" ojerure akóinte. Ne ñe'ẽñemi ha nde yave ñemi oiko gueteri.
+ask_no_place	Ko mba'e'oka ndorekói tenda ñangarekopyre nde yavépe g̃uarã, upévare GhalBol ojerure meme. Linux-pe, GNOME Keyring térã KWallet ha'e peichagua tenda.
 enable	Myandy
 changing_password	Omoambuehína ñe'ẽñemi…
 

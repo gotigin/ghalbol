@@ -167,6 +167,14 @@ status_away	Væk
 status_in_call	I et opkald
 clear	Ryd
 biometric_body	Åbn GhalBol med dit fingeraftryk eller ansigt i stedet for at skrive din adgangskode. Din adgangskode virker også altid.
+ask_password_title	Hvornår adgangskoden skal kræves
+ask_away	Efter 5 minutter væk
+ask_start	Når GhalBol starter
+ask_start_body	Også efter en opdatering, eller når denne enhed er genstartet.
+ask_never	Spørg ikke på denne enhed
+ask_never_body	Alle, der kan bruge denne enhed, mens den er låst op, kan åbne dine chats.
+ask_password_note	"Lås", "Log ud" og "Vis kun denne chat" spørger altid. Din adgangskode og din private nøgle virker stadig.
+ask_no_place	Denne enhed har intet sikkert sted til din nøgle, så GhalBol bliver ved med at spørge. På Linux er GNOME Keyring eller KWallet et sådant sted.
 enable	Slå til
 changing_password	Skifter adgangskode…
 

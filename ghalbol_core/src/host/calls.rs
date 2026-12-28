@@ -102,21 +102,6 @@ pub fn set_app_locked(locked: bool) {
     }
 }
 
-/// The person tapped **Lock** and has not opened the app since.
-static LOCKED_BY_PERSON: AtomicBool = AtomicBool::new(false);
-
-/// **Lock** holds until the password, the key or the fingerprint opens the app, also when its window
-/// is closed meanwhile.
-pub fn hold_lock(hold: bool) {
-    LOCKED_BY_PERSON.store(hold, Ordering::SeqCst);
-}
-
-/// Whether a new window of the running app asks for the password. Not because Android closed the
-/// last one: only after **Lock**, or while somebody else may hold the device.
-pub fn new_window_is_locked() -> bool {
-    LOCKED_BY_PERSON.load(Ordering::SeqCst) || super::names_only_one()
-}
-
 #[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
 pub(crate) fn app_locked() -> bool {
     APP_LOCKED.load(Ordering::SeqCst)

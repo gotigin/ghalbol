@@ -167,6 +167,14 @@ status_away	Absent
 status_in_call	En appel
 clear	Effacer
 biometric_body	Ouvrez GhalBol avec votre empreinte ou votre visage au lieu de saisir votre mot de passe. Votre mot de passe fonctionne aussi toujours.
+ask_password_title	Quand demander le mot de passe
+ask_away	Après 5 minutes d’absence
+ask_start	Au démarrage de GhalBol
+ask_start_body	Aussi après une mise à jour ou un redémarrage de cet appareil.
+ask_never	Ne pas demander sur cet appareil
+ask_never_body	Toute personne qui peut utiliser cet appareil déverrouillé peut ouvrir vos discussions.
+ask_password_note	« Verrouiller », « Se déconnecter » et « Afficher seulement cette discussion » le demandent toujours. Votre mot de passe et votre clé privée continuent de fonctionner.
+ask_no_place	Cet appareil n’a pas d’endroit sûr pour garder votre clé, GhalBol continue donc de demander. Sous Linux, GNOME Keyring ou KWallet est un tel endroit.
 enable	Activer
 changing_password	Changement du mot de passe…
 

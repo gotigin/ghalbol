@@ -167,6 +167,14 @@ status_away	Sindi hafi
 status_in_call	Ndi kuri telefoni
 clear	Siba
 biometric_body	Fungura GhalBol ukoresheje igikumwe cyangwa isura yawe aho kwandika ijambobanga. Ijambobanga ryawe na ryo rihora rikora.
+ask_password_title	Igihe ijambobanga risabwa
+ask_away	Nyuma y'iminota 5 udahari
+ask_start	Iyo GhalBol itangiye
+ask_start_body	No nyuma yo kuvugurura, cyangwa iki gikoresho cyongeye gutangira.
+ask_never	Ntugasabe kuri iki gikoresho
+ask_never_body	Umuntu wese ushobora gukoresha iki gikoresho gifunguye ashobora gufungura ibiganiro byawe.
+ask_password_note	"Funga", "Sohoka" na "Erekana iki kiganiro gusa" buri gihe birarisaba. Ijambobanga ryawe n'urufunguzo rwawe bwite bikomeza gukora.
+ask_no_place	Iki gikoresho nta hantu hatekanye gifite ho kubika urufunguzo rwawe, bityo GhalBol izakomeza gusaba. Kuri Linux, GNOME Keyring cyangwa KWallet ni ahantu nk'aho.
 enable	Emerera
 changing_password	Turimo guhindura ijambobanga…
 

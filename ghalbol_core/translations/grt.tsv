@@ -167,6 +167,14 @@ status_away	Cha·ri re·angaha
 status_in_call	Call-o dong·a
 clear	Kangkalbo
 biometric_body	Password seani palo nang·ni jakskil ba mikkang-chi GhalBol-ko kulibo. Nang·ni password-ba pangnan kam ka·a.
+ask_password_title	Password-ko basako sing·gen
+ask_away	5 minute dongjaani ja·mano
+ask_start	GhalBol a·bachengon
+ask_start_body	Update ka·ani ja·mano, ba ia device gimik a·bachengani ja·manoba.
+ask_never	Ia device-o da·sing·abe
+ask_never_body	Ia device kulienga somoio jakkalna man·gipa sawaba nang·ni chat-ko kulina man·gen.
+ask_password_note	"Tala sikbo", "Ong·katbo" aro "Ia golporangkosan mesokbo" pangnan sing·a. Nang·ni password aro an·tangni chabi kam ka·kuenga.
+ask_no_place	Ia device-o nang·ni chabi-ko donna rakkigipa biap dongja, uni gimin GhalBol sing·kuenggen. Linux-o GNOME Keyring ba KWallet uandakgipa biap ong·a.
 enable	A·bachengbo
 changing_password	Password dakgrikenga…
 

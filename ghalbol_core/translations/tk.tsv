@@ -155,6 +155,14 @@ status_away	Ýerinde ýok
 status_in_call	Jaňda
 clear	Arassala
 biometric_body	Parol ýazmagyň ýerine GhalBol-y barmak yzyňyz ýa-da ýüzüňiz bilen açyň. Parolyňyz hem elmydama işleýär.
+ask_password_title	Parol haçan soralmaly
+ask_away	5 minut ýok bolandan soň
+ask_start	GhalBol başlanda
+ask_start_body	Täzelenenden ýa-da bu enjam täzeden açylandan soň hem.
+ask_never	Bu enjamda sorama
+ask_never_body	Bu enjamy gulpy açykka ulanyp bilýän her kim siziň söhbetleriňizi açyp biler.
+ask_password_note	"Gulpla", "Çykmak" we "Diňe şu söhbeti görkez" elmydama soraýar. Parolyňyz we gizlin açaryňyz işlemegini dowam etdirýär.
+ask_no_place	Bu enjamda açaryňyzy saklamak üçin ygtybarly ýer ýok, şonuň üçin GhalBol soramagyny dowam etdirýär. Linux-da GNOME Keyring ýa-da KWallet şeýle ýerdir.
 enable	Işjeňleşdir
 changing_password	Parol üýtgedilýär…
 notify_new_message	Täze habar

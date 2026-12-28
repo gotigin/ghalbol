@@ -167,6 +167,14 @@ status_away	Absan
 status_in_call	Nan yon apèl
 clear	Efase
 biometric_body	Louvri GhalBol ak anprent dwèt ou oswa figi ou olye ou tape modpas ou. Modpas ou toujou mache tou.
+ask_password_title	Kilè pou mande modpas la
+ask_away	Apre 5 minit ou pa la
+ask_start	Lè GhalBol kòmanse
+ask_start_body	Epi tou apre yon mizajou, oswa apre aparèy sa a rekòmanse.
+ask_never	Pa mande sou aparèy sa a
+ask_never_body	Nenpòt moun ki ka sèvi ak aparèy sa a pandan li debloke ka louvri chat ou yo.
+ask_password_note	"Bloke", "Dekonekte" ak "Montre chat sa a sèlman" toujou mande. Modpas ou ak kle prive ou kontinye mache.
+ask_no_place	Aparèy sa a pa gen yon kote ki an sekirite pou kenbe kle ou, kidonk GhalBol ap kontinye mande. Sou Linux, GNOME Keyring oswa KWallet se yon kote konsa.
 enable	Aktive
 changing_password	Ap chanje modpas…
 

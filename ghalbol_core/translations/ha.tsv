@@ -167,6 +167,14 @@ status_away	Ba na nan
 status_in_call	Ina cikin kira
 clear	Goge
 biometric_body	Buɗe GhalBol da sawun yatsanka ko fuskarka maimakon rubuta kalmar wucewa. Kalmar wucewarka ma tana aiki koyaushe.
+ask_password_title	Yaushe za a tambayi kalmar wucewa
+ask_away	Bayan minti 5 ba ka nan
+ask_start	Lokacin da GhalBol ta fara
+ask_start_body	Har ma bayan sabuntawa, ko bayan sake kunna wannan na'ura.
+ask_never	Kada a tambaya a wannan na'ura
+ask_never_body	Duk wanda zai iya amfani da wannan na'ura yayin da take buɗe zai iya buɗe hirarrakinka.
+ask_password_note	"Kulle", "Fita" da "Nuna wannan hira kaɗai" koyaushe suna tambaya. Kalmar wucewarka da maɓallin sirrinka suna ci gaba da aiki.
+ask_no_place	Wannan na'ura ba ta da wuri mai tsaro don ajiye maɓallinka, don haka GhalBol za ta ci gaba da tambaya. A Linux, GNOME Keyring ko KWallet irin wannan wuri ne.
 enable	Kunna
 changing_password	Ana canza kalmar wucewa…
 

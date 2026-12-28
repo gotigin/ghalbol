@@ -168,6 +168,14 @@ status_away	Away
 status_in_call	In a call
 clear	Clear
 biometric_body	Open GhalBol with your fingerprint or face instead of typing your password. Your password always works too.
+ask_password_title	When to ask for the password
+ask_away	After 5 minutes away
+ask_start	When GhalBol starts
+ask_start_body	Also after an update, or after a restart of this device.
+ask_never	Don't ask on this device
+ask_never_body	Whoever can use this device while it is unlocked can open your chats.
+ask_password_note	Lock, Log out and "Show only this chat" always ask. Your password and your private key keep working.
+ask_no_place	This device has no safe place to keep your key, so GhalBol keeps asking. On Linux, GNOME Keyring or KWallet is such a place.
 enable	Enable
 changing_password	Changing password…
 

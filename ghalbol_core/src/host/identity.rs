@@ -335,7 +335,7 @@ pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, St
 }
 
 pub fn lock() {
-    super::hold_lock(false);
+    super::forget_lock();
     p2p_stop();
     #[cfg(target_os = "android")]
     crate::android_network::hold_multicast_lock(false);
@@ -419,7 +419,7 @@ pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String
     crate::delete_stored_identity_v1(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     // Else the next start would bring the deleted identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg(app_namespace)).map_err(|e| e.to_string())?;
-    crate::android_biometric::on_identity_removed(app_namespace);
+    forget_on_device(app_namespace);
     lock();
     Ok(())
 }
@@ -443,8 +443,14 @@ pub fn start_over(
     };
     // Else the next start could bring the old identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg).map_err(|e| e.to_string())?;
-    crate::android_biometric::on_identity_removed(app_namespace);
+    forget_on_device(app_namespace);
     Ok(session)
+}
+
+/// The account of this device is deleted or put aside: neither the fingerprint nor a kept key opens it.
+fn forget_on_device(app_namespace: &str) {
+    crate::android_biometric::on_identity_removed(app_namespace);
+    crate::kept_open::forget(&cfg(app_namespace), app_namespace);
 }
 
 /// Whether a keystore belongs to this private key.
@@ -459,7 +465,7 @@ fn change_account(app_namespace: &str, opens: impl Fn(&KeystoreV1) -> bool) -> R
     let changed = crate::storage::change_to_identity_aside_v1(&cfg(app_namespace), opens).map_err(|e| e.to_string())?;
     if changed {
         lock();
-        crate::android_biometric::on_identity_removed(app_namespace);
+        forget_on_device(app_namespace);
     }
     Ok(changed)
 }

@@ -167,6 +167,14 @@ status_away	Uzaqdadır
 status_in_call	Zəngdədir
 clear	Təmizlə
 biometric_body	Parol yazmaq əvəzinə GhalBol-u barmaq izi və ya üzünüzlə açın. Parolunuz da həmişə işləyir.
+ask_password_title	Parol nə vaxt soruşulsun
+ask_away	5 dəqiqə kənarda qaldıqdan sonra
+ask_start	GhalBol başlayanda
+ask_start_body	Yeniləmədən və ya bu cihaz yenidən başladıqdan sonra da.
+ask_never	Bu cihazda soruşma
+ask_never_body	Bu cihazı kilidi açıq ikən istifadə edə bilən hər kəs söhbətlərinizi aça bilər.
+ask_password_note	"Kilidlə", "Çıxış" və "Yalnız bu söhbəti göstər" həmişə soruşur. Parolunuz və şəxsi açarınız işləməyə davam edir.
+ask_no_place	Bu cihazda açarınızı saxlamaq üçün təhlükəsiz yer yoxdur, ona görə GhalBol soruşmağa davam edir. Linux-da GNOME Keyring və ya KWallet belə yerdir.
 enable	Aktiv et
 changing_password	Parol dəyişdirilir…
 

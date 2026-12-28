@@ -155,6 +155,14 @@ status_away	दूर
 status_in_call	कॉल पर
 clear	मिटावऽ
 biometric_body	पासवर्ड लिखे के बदले अपन फिंगरप्रिंट भा चेहरा से GhalBol खोलऽ। अपने के पासवर्ड भी हमेशा काम करतइ।
+ask_password_title	पासवर्ड कब पूछल जाय
+ask_away	5 मिनट दूर रहला के बाद
+ask_start	जब GhalBol चालू होवे
+ask_start_body	अपडेट के बाद या ई डिवाइस फेनु से चालू होला के बाद भी।
+ask_never	ई डिवाइस पर मत पूछऽ
+ask_never_body	जे ई डिवाइस के अनलॉक रहते इस्तेमाल कर सकऽ हइ, ऊ अपने के चैट खोल सकऽ हइ।
+ask_password_note	"लॉक", "लॉग आउट" आउ "खाली ई चैट देखावऽ" हमेशा पूछऽ हइ। अपने के पासवर्ड आउ निजी चाबी काम करते रहतइ।
+ask_no_place	ई डिवाइस पर अपने के चाबी रखे के सुरक्षित जगह न हइ, एही से GhalBol पूछते रहतइ। Linux पर GNOME Keyring या KWallet अइसन जगह हइ।
 enable	चालू करऽ
 changing_password	पासवर्ड बदल रहल हे…
 notify_new_message	नया संदेश

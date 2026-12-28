@@ -167,6 +167,14 @@ status_away	Kanpoan
 status_in_call	Dei batean
 clear	Garbitu
 biometric_body	Ireki GhalBol hatz-markarekin edo aurpegiarekin, pasahitza idatzi beharrean. Pasahitzak ere beti balio du.
+ask_password_title	Noiz eskatu pasahitza
+ask_away	5 minutu kanpoan egon ondoren
+ask_start	GhalBol abiaraztean
+ask_start_body	Baita eguneratze baten ondoren edo gailu hau berrabiarazi ondoren ere.
+ask_never	Ez eskatu gailu honetan
+ask_never_body	Gailu hau desblokeatuta dagoela erabil dezakeen edonork zure txatak ireki ditzake.
+ask_password_note	"Blokeatu", "Saioa itxi" eta "Erakutsi txat hau bakarrik" aukerek beti eskatzen dute. Zure pasahitzak eta gako pribatuak balio izaten jarraitzen dute.
+ask_no_place	Gailu honek ez du leku segururik zure gakoa gordetzeko, beraz GhalBolek eskatzen jarraituko du. Linuxen, GNOME Keyring edo KWallet horrelako lekua da.
 enable	Gaitu
 changing_password	Pasahitza aldatzen…
 

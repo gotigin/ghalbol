@@ -155,6 +155,14 @@ status_away	दूर
 status_in_call	कॉल पर
 clear	मिटाईं
 biometric_body	पासवर्ड लिखे के जगह अपना फिंगरप्रिंट भा चेहरा से GhalBol खोलीं। राउर पासवर्ड भी हमेशा काम करी।
+ask_password_title	पासवर्ड कब पूछल जाव
+ask_away	5 मिनट दूर रहला के बाद
+ask_start	जब GhalBol चालू होखे
+ask_start_body	अपडेट के बाद भा ई डिवाइस फेर से चालू भइला के बाद भी।
+ask_never	एह डिवाइस पर मत पूछीं
+ask_never_body	जे एह डिवाइस के अनलॉक रहला पर इस्तेमाल कर सकेला, ऊ राउर चैट खोल सकेला।
+ask_password_note	"लॉक", "लॉग आउट" आ "खाली ई चैट देखाईं" हमेशा पूछेला। राउर पासवर्ड आ निजी चाबी काम करत रही।
+ask_no_place	एह डिवाइस पर राउर चाबी रखे के सुरक्षित जगह नइखे, एह से GhalBol पूछत रही। Linux पर GNOME Keyring भा KWallet अइसन जगह ह।
 enable	चालू करीं
 changing_password	पासवर्ड बदल रहल बा…
 notify_new_message	नया संदेश

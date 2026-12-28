@@ -155,6 +155,14 @@ status_away	As láthair
 status_in_call	I nglao
 clear	Glan
 biometric_body	Oscail GhalBol le do mhéarlorg nó le d'aghaidh in áit do phasfhocal a chlóscríobh. Oibríonn do phasfhocal i gcónaí freisin.
+ask_password_title	Cathain a iarrfar an pasfhocal
+ask_away	Tar éis 5 nóiméad as láthair
+ask_start	Nuair a thosaíonn GhalBol
+ask_start_body	Freisin tar éis nuashonraithe, nó tar éis an gléas seo a atosú.
+ask_never	Ná hiarr ar an ngléas seo
+ask_never_body	Is féidir le duine ar bith atá in ann an gléas seo a úsáid agus é díghlasáilte do chomhráite a oscailt.
+ask_password_note	Iarrann "Glasáil", "Logáil amach" agus "Taispeáin an comhrá seo amháin" i gcónaí é. Oibríonn do phasfhocal agus d'eochair phríobháideach fós.
+ask_no_place	Níl áit shábháilte ar an ngléas seo do d'eochair, mar sin leanann GhalBol ag iarraidh. Ar Linux, is áit mar sin é GNOME Keyring nó KWallet.
 enable	Cumasaigh
 changing_password	Pasfhocal á athrú…
 notify_new_message	Teachtaireacht nua

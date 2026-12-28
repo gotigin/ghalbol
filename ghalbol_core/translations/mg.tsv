@@ -167,6 +167,14 @@ status_away	Tsy eo
 status_in_call	Am-piantsoana
 clear	Fafao
 biometric_body	Sokafy amin'ny dian-tananao na ny tarehinao ny GhalBol fa tsy mila manoratra teny miafina. Mandeha foana koa ny teny miafinao.
+ask_password_title	Rahoviana no hangatahana ny teny miafina
+ask_away	Rehefa lasa 5 minitra
+ask_start	Rehefa manomboka ny GhalBol
+ask_start_body	Aorian'ny fanavaozana koa, na rehefa velona indray ity fitaovana ity.
+ask_never	Aza mangataka amin'ity fitaovana ity
+ask_never_body	Izay afaka mampiasa ity fitaovana ity rehefa tsy mihidy dia afaka manokatra ny resakao.
+ask_password_note	Mangataka foana ny "Hidio", "Hivoaka" ary "Ity resaka ity ihany no aseho". Mbola mandeha ny teny miafinao sy ny lakile manokanao.
+ask_no_place	Tsy manana toerana azo antoka hitehirizana ny lakilenao ity fitaovana ity, ka mbola mangataka foana ny GhalBol. Ao amin'ny Linux, toerana toy izany ny GNOME Keyring na KWallet.
 enable	Alefaso
 changing_password	Manova ny teny miafina…
 

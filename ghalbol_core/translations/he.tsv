@@ -167,6 +167,14 @@ status_away	לא ליד המכשיר
 status_in_call	בשיחה
 clear	נקה
 biometric_body	פתחו את GhalBol בטביעת אצבע או בזיהוי פנים במקום להקליד סיסמה. גם הסיסמה תמיד עובדת.
+ask_password_title	מתי לבקש את הסיסמה
+ask_away	אחרי 5 דקות של היעדרות
+ask_start	כש־GhalBol מופעל
+ask_start_body	גם אחרי עדכון, או אחרי הפעלה מחדש של המכשיר הזה.
+ask_never	לא לבקש במכשיר הזה
+ask_never_body	כל מי שיכול להשתמש במכשיר הזה כשהוא לא נעול יכול לפתוח את הצ'אטים שלכם.
+ask_password_note	"נעל", "התנתקות" ו"הצג רק את הצ׳אט הזה" תמיד מבקשים אותה. הסיסמה והמפתח הפרטי שלכם ממשיכים לעבוד.
+ask_no_place	אין במכשיר הזה מקום בטוח לשמור את המפתח שלכם, ולכן GhalBol ימשיך לבקש. ב־Linux,‏ GNOME Keyring או KWallet הם מקום כזה.
 enable	הפעל
 changing_password	משנה סיסמה…
 

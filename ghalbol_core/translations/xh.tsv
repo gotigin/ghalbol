@@ -167,6 +167,14 @@ status_away	Akakho
 status_in_call	Usemnxebeni
 clear	Cima
 biometric_body	Vula iGhalBol ngomnwe okanye ngobuso bakho endaweni yokuchwetheza iphasiwedi. Iphasiwedi yakho nayo isebenza ngalo lonke ixesha.
+ask_password_title	Icelwa nini iphasiwedi
+ask_away	Emva kwemizuzu emi-5 ungekho
+ask_start	Xa iGhalBol iqala
+ask_start_body	Nasemva kohlaziyo, okanye emva kokuba esi sixhobo siqalise kwakhona.
+ask_never	Musa ukucela kwesi sixhobo
+ask_never_body	Nabani na onokusebenzisa esi sixhobo xa sivuliwe angazivula iincoko zakho.
+ask_password_note	I-"Tshixa", "Phuma" ne-"Bonisa le ncoko kuphela" zihlala zicela. Iphasiwedi yakho nesitshixo sakho sabucala ziyaqhubeka zisebenza.
+ask_no_place	Esi sixhobo asinayo indawo ekhuselekileyo yokugcina isitshixo sakho, ngoko iGhalBol iya kuqhubeka icela. KwiLinux, iGNOME Keyring okanye iKWallet yindawo enjalo.
 enable	Vula
 changing_password	Itshintsha iphasiwedi…
 

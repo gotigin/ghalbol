@@ -167,6 +167,14 @@ status_away	Joyida yoʻq
 status_in_call	Qoʻngʻiroqda
 clear	Tozalash
 biometric_body	Parol yozish oʻrniga GhalBolni barmoq izi yoki yuzingiz bilan oching. Parolingiz ham doim ishlaydi.
+ask_password_title	Parol qachon soʻralsin
+ask_away	5 daqiqa yoʻq boʻlgandan keyin
+ask_start	GhalBol ishga tushganda
+ask_start_body	Yangilanishdan yoki bu qurilma qayta yongandan keyin ham.
+ask_never	Bu qurilmada soʻralmasin
+ask_never_body	Bu qurilmadan qulfi ochiq paytda foydalana oladigan har kim suhbatlaringizni ocha oladi.
+ask_password_note	"Qulflash", "Chiqish" va "Faqat shu chatni koʻrsatish" doim soʻraydi. Parolingiz va shaxsiy kalitingiz ishlashda davom etadi.
+ask_no_place	Bu qurilmada kalitingizni saqlash uchun xavfsiz joy yoʻq, shuning uchun GhalBol soʻrashda davom etadi. Linuxʼda GNOME Keyring yoki KWallet shunday joydir.
 enable	Yoqish
 changing_password	Parol oʻzgartirilmoqda…
 

@@ -258,3 +258,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   a reinstall, and deleting the old account with its copy at Google) added to every pack by Claude. Not read by native
   speakers. Check `old_delete_body` first: it is the only question before the deletion. Then `copy_delete_waits`: it asks
   to KEEP the app until the phone's next backup. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+### When to ask for the password — all packs
+- `ask_password_title`, `ask_away`, `ask_start`, `ask_start_body`, `ask_never`, `ask_never_body`, `ask_password_note` and `ask_no_place` were added together on 2026-12-28. No native review. Check first `ask_never_body`: it must say plainly that whoever can use the unlocked device can open the chats. `ask_password_note` names the buttons `lock`, `log_out` and `only_chat` exactly as the pack has them; change both together. Least sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus.

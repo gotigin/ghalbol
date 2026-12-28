@@ -289,6 +289,9 @@ pub fn name_only(peer: Option<&str>) {
     *NAME_ONLY.lock().unwrap_or_else(|e| e.into_inner()) = peer.map(str::to_string);
     if peer.is_some() {
         crate::message_notify::take_replies();
+        if let Some(ns) = crate::dm_event_handler::active_app_namespace() {
+            super::hold_next_window(&ns);
+        }
     }
     let (Some(peer), Some(ns)) = (peer, crate::dm_event_handler::active_app_namespace()) else {
         return;
