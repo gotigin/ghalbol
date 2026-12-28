@@ -405,6 +405,8 @@ mod tests {
         for on in [false, true] {
             host::set_copies(NS, on, true).unwrap();
             assert_eq!(copy_status(NS).google_at_ms, None, "on: {on}");
+            // The agent deletes what Google holds only with this sign.
+            assert_eq!(status.with_file_name("unwanted").is_file(), !on, "on: {on}");
         }
     }
 }
