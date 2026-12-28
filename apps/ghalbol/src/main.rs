@@ -636,6 +636,9 @@ impl App {
             host::on_call_picture(signal_picture);
             host::on_live_change(signal_live);
             self.join_running_session();
+            // Its `Resume` came before this window listened, and the last one left as hidden.
+            #[cfg(target_os = "android")]
+            host::set_app_visible(true);
             self.push_identity_copy(cx);
             self.apply_language(cx);
             self.show_joined_session(cx);
