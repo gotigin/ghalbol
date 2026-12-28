@@ -194,6 +194,7 @@ notify_voice_message	Stemboodskap
 notify_file	Lêer
 notify_open_app	Maak GhalBol oop
 notify_incoming_call	Inkomende oproep
+notify_missed_call	Gemiste oproep
 notify_calling	{name} bel
 notify_calling_tap_desktop	{name} bel — tik om in GhalBol te antwoord
 notify_unlock_to_receive	Voer jou wagwoord in om boodskappe te ontvang

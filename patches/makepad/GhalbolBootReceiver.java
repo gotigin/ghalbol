@@ -23,7 +23,7 @@ import android.os.Build;
 public final class GhalbolBootReceiver extends BroadcastReceiver {
     private static final String CHANNEL_ID = "ghalbol";
     private static final String CHANNEL_NAME = "GhalBol";
-    private static final int UNLOCK_NOTIFICATION_ID = 71002;
+    static final int UNLOCK_NOTIFICATION_ID = 71002;
 
     @Override
     public void onReceive(final Context context, Intent intent) {
@@ -99,6 +99,17 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
         }
     }
 
+    /** It rang and nobody opened the app: see {@link GhalbolClosedCall}. */
+    static void postMissedCallNotice(Context context) {
+        postUnlockNotice(
+                context,
+                text(context, "notify_missed_call", "Missed call"),
+                text(
+                        context,
+                        "notify_unlock_to_receive",
+                        "Enter your password to receive messages"));
+    }
+
     /**
      * A notice word in the language the person chose in GhalBol. The app writes them to
      * {@code files/ghalbol_notice_texts.tsv} (one {@code key<TAB>text} line each) whenever the
@@ -133,6 +144,10 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
     }
 
     private static void postUnlockNotice(Context context, String title, String body) {
+        if (GhalbolClosedCall.left(context) > 0) {
+            // It rings. When that ends, a notice says so.
+            return;
+        }
         NotificationManager nm =
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) {

@@ -194,6 +194,7 @@ notify_voice_message	Aw message
 notify_file	File thóm
 notify_open_app	GhalBol open zuk
 notify_incoming_call	Di-sá call
+notify_missed_call	Thop mányó-sá call
 notify_calling	{name} call zuk ka-nyí
 notify_calling_tap_desktop	{name} call zuk ka-nyí — GhalBol-ló nyen-ná tap zuk
 notify_unlock_to_receive	Message thop-ná ho sá password brí

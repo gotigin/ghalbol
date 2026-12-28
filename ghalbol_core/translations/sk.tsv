@@ -194,6 +194,7 @@ notify_voice_message	Hlasová správa
 notify_file	Súbor
 notify_open_app	Otvoriť GhalBol
 notify_incoming_call	Prichádzajúci hovor
+notify_missed_call	Zmeškaný hovor
 notify_calling	Volá {name}
 notify_calling_tap_desktop	Volá {name} — ťuknutím prijmete v GhalBol
 notify_unlock_to_receive	Zadajte heslo, aby ste mohli prijímať správy

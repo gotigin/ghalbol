@@ -194,6 +194,7 @@ notify_voice_message	व्हॉइस संदेश
 notify_file	फाइल
 notify_open_app	GhalBol उघडा
 notify_incoming_call	येणारा कॉल
+notify_missed_call	मिस्ड कॉल
 notify_calling	{name} कॉल करत आहेत
 notify_calling_tap_desktop	{name} कॉल करत आहेत — GhalBol मध्ये उत्तर देण्यासाठी टॅप करा
 notify_unlock_to_receive	संदेश मिळवण्यासाठी तुमचा पासवर्ड टाका

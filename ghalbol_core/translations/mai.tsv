@@ -194,6 +194,7 @@ notify_voice_message	वॉइस संदेश
 notify_file	फाइल
 notify_open_app	GhalBol खोलू
 notify_incoming_call	आबि रहल कॉल
+notify_missed_call	छूटल कॉल
 notify_calling	{name} कॉल कऽ रहल छथि
 notify_calling_tap_desktop	{name} कॉल कऽ रहल छथि — GhalBol मे उत्तर देबाक लेल टैप करू
 notify_unlock_to_receive	संदेश पेबाक लेल अपन पासवर्ड लिखू

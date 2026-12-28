@@ -194,6 +194,7 @@ notify_voice_message	Mesaj vokal
 notify_file	Fichye
 notify_open_app	Louvri GhalBol
 notify_incoming_call	Apèl k ap antre
+notify_missed_call	Apèl rate
 notify_calling	{name} ap rele w
 notify_calling_tap_desktop	{name} ap rele w — tape pou reponn nan GhalBol
 notify_unlock_to_receive	Antre modpas ou pou resevwa mesaj

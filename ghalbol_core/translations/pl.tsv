@@ -194,6 +194,7 @@ notify_voice_message	Wiadomość głosowa
 notify_file	Plik
 notify_open_app	Otwórz GhalBol
 notify_incoming_call	Połączenie przychodzące
+notify_missed_call	Nieodebrane połączenie
 notify_calling	{name} dzwoni
 notify_calling_tap_desktop	{name} dzwoni — dotknij, aby odebrać w GhalBol
 notify_unlock_to_receive	Wpisz hasło, aby odbierać wiadomości

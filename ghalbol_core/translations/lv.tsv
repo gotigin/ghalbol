@@ -180,6 +180,7 @@ notify_voice_message	Balss ziņa
 notify_file	Fails
 notify_open_app	Atvērt GhalBol
 notify_incoming_call	Ienākošais zvans
+notify_missed_call	Neatbildēts zvans
 notify_calling	{name} zvana
 notify_calling_tap_desktop	{name} zvana — pieskarieties, lai atbildētu GhalBol
 notify_unlock_to_receive	Ievadiet paroli, lai saņemtu ziņas

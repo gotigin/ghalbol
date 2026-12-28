@@ -180,6 +180,7 @@ notify_voice_message	ਵੌਇਸ ਸੁਨੇਹਾ
 notify_file	ਫ਼ਾਈਲ
 notify_open_app	GhalBol ਖੋਲ੍ਹੋ
 notify_incoming_call	ਆ ਰਹੀ ਕਾਲ
+notify_missed_call	ਮਿਸ ਹੋਈ ਕਾਲ
 notify_calling	{name} ਕਾਲ ਕਰ ਰਿਹਾ ਹੈ
 notify_calling_tap_desktop	{name} ਕਾਲ ਕਰ ਰਿਹਾ ਹੈ — GhalBol ਵਿੱਚ ਜਵਾਬ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ
 notify_unlock_to_receive	ਸੁਨੇਹੇ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ

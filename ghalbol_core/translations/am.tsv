@@ -194,6 +194,7 @@ notify_voice_message	የድምፅ መልዕክት
 notify_file	ፋይል
 notify_open_app	GhalBolን ክፈት
 notify_incoming_call	ገቢ ጥሪ
+notify_missed_call	ያመለጠ ጥሪ
 notify_calling	{name} እየደወለ ነው
 notify_calling_tap_desktop	{name} እየደወለ ነው — በGhalBol ለመመለስ ይንኩ
 notify_unlock_to_receive	መልዕክቶችን ለመቀበል የይለፍ ቃልዎን ያስገቡ

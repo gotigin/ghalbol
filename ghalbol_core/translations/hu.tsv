@@ -194,6 +194,7 @@ notify_voice_message	Hangüzenet
 notify_file	Fájl
 notify_open_app	GhalBol megnyitása
 notify_incoming_call	Bejövő hívás
+notify_missed_call	Nem fogadott hívás
 notify_calling	{name} hívja
 notify_calling_tap_desktop	{name} hívja — koppintson a fogadáshoz a GhalBolban
 notify_unlock_to_receive	Az üzenetek fogadásához adja meg a jelszavát

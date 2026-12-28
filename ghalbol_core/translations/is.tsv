@@ -180,6 +180,7 @@ notify_voice_message	Talskilaboð
 notify_file	Skrá
 notify_open_app	Opna GhalBol
 notify_incoming_call	Símtal berst
+notify_missed_call	Ósvarað símtal
 notify_calling	{name} hringir
 notify_calling_tap_desktop	{name} hringir — ýttu til að svara í GhalBol
 notify_unlock_to_receive	Sláðu inn lykilorðið til að taka á móti skilaboðum

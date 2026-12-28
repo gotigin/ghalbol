@@ -194,6 +194,7 @@ notify_voice_message	Sesli mesaj
 notify_file	Dosya
 notify_open_app	GhalBol'u aç
 notify_incoming_call	Gelen arama
+notify_missed_call	Cevapsız arama
 notify_calling	{name} arıyor
 notify_calling_tap_desktop	{name} arıyor — GhalBol'da yanıtlamak için dokunun
 notify_unlock_to_receive	Mesaj almak için parolanızı girin

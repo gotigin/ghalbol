@@ -194,6 +194,7 @@ notify_voice_message	හඬ පණිවිඩය
 notify_file	ගොනුව
 notify_open_app	GhalBol විවෘත කරන්න
 notify_incoming_call	ලැබෙන ඇමතුම
+notify_missed_call	මඟ හැරුණු ඇමතුම
 notify_calling	{name} අමතමින්
 notify_calling_tap_desktop	{name} අමතමින් — GhalBol තුළ පිළිතුරු දීමට තට්ටු කරන්න
 notify_unlock_to_receive	පණිවිඩ ලැබීමට ඔබේ මුරපදය ඇතුළත් කරන්න

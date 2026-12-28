@@ -195,6 +195,7 @@ notify_voice_message	Voice message
 notify_file	File
 notify_open_app	Open GhalBol
 notify_incoming_call	Incoming call
+notify_missed_call	Missed call
 notify_calling	{name} is calling
 notify_calling_tap_desktop	{name} is calling — tap to answer in GhalBol
 notify_unlock_to_receive	Enter your password to receive messages

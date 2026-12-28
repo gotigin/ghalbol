@@ -194,6 +194,7 @@ notify_voice_message	Ku·rang katta
 notify_file	File
 notify_open_app	GhalBol ka·bo
 notify_incoming_call	Re·bagipa call
+notify_missed_call	Ra·jagipa call
 notify_calling	{name}-a call ka·enga
 notify_calling_tap_desktop	{name}-a call ka·enga — GhalBol-o call ra·na tipbo
 notify_unlock_to_receive	Katta ra·na nang·ni password-ko seokbo

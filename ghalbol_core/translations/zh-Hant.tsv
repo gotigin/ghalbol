@@ -194,6 +194,7 @@ notify_voice_message	語音訊息
 notify_file	檔案
 notify_open_app	開啟 GhalBol
 notify_incoming_call	來電
+notify_missed_call	未接來電
 notify_calling	{name} 來電
 notify_calling_tap_desktop	{name} 來電 — 輕觸即可在 GhalBol 中接聽
 notify_unlock_to_receive	輸入密碼以接收訊息

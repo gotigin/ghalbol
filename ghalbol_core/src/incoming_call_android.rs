@@ -23,6 +23,7 @@ mod imp {
     const BATTERY: &str = "GhalbolBattery";
     const REPLY: &str = "GhalbolReply";
     const WAKE: &str = "GhalbolWake";
+    const CLOSED_CALL: &str = "GhalbolClosedCall";
     const INSTALL_LINK: &str = "GhalbolInstallLink";
     const UPDATE: &str = "GhalbolUpdate";
     const ONLINE_SERVICE: &str = "GhalbolOnlineService";
@@ -343,6 +344,19 @@ mod imp {
             env.call_static_method(
                 &page,
                 jni_str!("startRinging"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn closed_call_seen() -> Result<(), String> {
+        with_context(|env, context| {
+            let call = app_class(env, context, CLOSED_CALL)?;
+            env.call_static_method(
+                &call,
+                jni_str!("seen"),
                 jni_sig!("(Landroid/content/Context;)V"),
                 &[JValue::Object(context)],
             )?;
@@ -1850,6 +1864,10 @@ pub fn write_notice_texts() {
         "notify_on",
         "first_start_note",
         "notify_unlock_to_receive",
+        "notify_incoming_call",
+        "notify_missed_call",
+        "notify_open_app",
+        "decline",
         "biometric_prompt_title",
         "unlock_with_biometrics",
         "biometric_use_password",
@@ -1873,6 +1891,10 @@ pub fn write_notice_texts() {
 
 #[cfg(target_os = "android")]
 pub fn dismiss_unlock_prompt() {
+    // The app is open, or in front to be opened: `GhalbolClosedCall` has done its part.
+    if let Err(e) = imp::closed_call_seen() {
+        crate::flow_log::warn("call", format!("ringing of a closed account: {e}"));
+    }
     UNLOCK_PROMPT_POSTED.store(false, Ordering::Release);
     let _ = imp::cancel(imp::UNLOCK_ID);
 }

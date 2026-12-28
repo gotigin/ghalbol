@@ -194,6 +194,7 @@ notify_voice_message	Tin nhắn thoại
 notify_file	Tệp
 notify_open_app	Mở GhalBol
 notify_incoming_call	Cuộc gọi đến
+notify_missed_call	Cuộc gọi nhỡ
 notify_calling	{name} đang gọi
 notify_calling_tap_desktop	{name} đang gọi — nhấn để trả lời trong GhalBol
 notify_unlock_to_receive	Nhập mật khẩu để nhận tin nhắn

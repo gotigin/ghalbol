@@ -194,6 +194,7 @@ notify_voice_message	Φωνητικό μήνυμα
 notify_file	Αρχείο
 notify_open_app	Άνοιγμα GhalBol
 notify_incoming_call	Εισερχόμενη κλήση
+notify_missed_call	Αναπάντητη κλήση
 notify_calling	Ο/Η {name} σας καλεί
 notify_calling_tap_desktop	Ο/Η {name} σας καλεί — πατήστε για απάντηση στο GhalBol
 notify_unlock_to_receive	Εισαγάγετε τον κωδικό σας για να λαμβάνετε μηνύματα

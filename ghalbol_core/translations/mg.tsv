@@ -194,6 +194,7 @@ notify_voice_message	Hafatra am-peo
 notify_file	Rakitra
 notify_open_app	Sokafy ny GhalBol
 notify_incoming_call	Antso miditra
+notify_missed_call	Antso tsy voaray
 notify_calling	Miantso anao i {name}
 notify_calling_tap_desktop	Miantso anao i {name} — tsindrio hamaliana ao amin'ny GhalBol
 notify_unlock_to_receive	Ampidiro ny teny miafinao handraisana hafatra
