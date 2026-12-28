@@ -179,6 +179,7 @@ notify_voice_message	वॉइस संदेस
 notify_file	फाइल
 notify_open_app	GhalBol खोलौ
 notify_incoming_call	आवत कॉल
+notify_missed_call	छूटी कॉल
 notify_calling	{name} कॉल करत हैं
 notify_calling_tap_desktop	{name} कॉल करत हैं — GhalBol मा उठावै खातिर दबावौ
 notify_unlock_to_receive	संदेस पावै खातिर आपन पासवर्ड लिखौ

@@ -179,6 +179,7 @@ notify_voice_message	Ääniviesti
 notify_file	Tiedosto
 notify_open_app	Avaa GhalBol
 notify_incoming_call	Saapuva puhelu
+notify_missed_call	Vastaamaton puhelu
 notify_calling	{name} soittaa
 notify_calling_tap_desktop	{name} soittaa — vastaa GhalBol -sovelluksessa napauttamalla
 notify_unlock_to_receive	Anna salasana, jotta voit vastaanottaa viestejä

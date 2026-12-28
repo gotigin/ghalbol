@@ -193,6 +193,7 @@ notify_voice_message	ボイスメッセージ
 notify_file	ファイル
 notify_open_app	GhalBol を開く
 notify_incoming_call	着信
+notify_missed_call	不在着信
 notify_calling	{name} さんから着信
 notify_calling_tap_desktop	{name} さんから着信 — タップして GhalBol で応答
 notify_unlock_to_receive	メッセージを受信するにはパスワードを入力してください

@@ -193,6 +193,7 @@ notify_voice_message	Saƙon murya
 notify_file	Fayil
 notify_open_app	Buɗe GhalBol
 notify_incoming_call	Kira mai shigowa
+notify_missed_call	Kiran da aka rasa
 notify_calling	{name} yana kira
 notify_calling_tap_desktop	{name} yana kira — taɓa don amsawa a GhalBol
 notify_unlock_to_receive	Shigar da kalmar wucewarka don karɓar saƙonni

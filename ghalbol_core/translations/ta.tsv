@@ -193,6 +193,7 @@ notify_voice_message	குரல் செய்தி
 notify_file	கோப்பு
 notify_open_app	GhalBol-ஐத் திற
 notify_incoming_call	உள்வரும் அழைப்பு
+notify_missed_call	தவறிய அழைப்பு
 notify_calling	{name} அழைக்கிறார்
 notify_calling_tap_desktop	{name} அழைக்கிறார் — GhalBol-இல் பதிலளிக்கத் தட்டவும்
 notify_unlock_to_receive	செய்திகளைப் பெற உங்கள் கடவுச்சொல்லை உள்ளிடவும்

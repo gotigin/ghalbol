@@ -193,6 +193,7 @@ notify_voice_message	Səsli mesaj
 notify_file	Fayl
 notify_open_app	GhalBol-u aç
 notify_incoming_call	Gələn zəng
+notify_missed_call	Buraxılmış zəng
 notify_calling	{name} zəng edir
 notify_calling_tap_desktop	{name} zəng edir — GhalBol-da cavab vermək üçün toxunun
 notify_unlock_to_receive	Mesaj almaq üçün parolunuzu daxil edin

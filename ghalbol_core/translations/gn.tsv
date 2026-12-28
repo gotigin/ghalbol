@@ -193,6 +193,7 @@ notify_voice_message	Ñe'ẽ marandu
 notify_file	Marandurenda
 notify_open_app	Mbojuruja GhalBol
 notify_incoming_call	Ñehenói oúva
+notify_missed_call	Ñehenói ojehupyty'ỹva
 notify_calling	{name} nehenóihína
 notify_calling_tap_desktop	{name} nehenóihína — eikutu rembohovái hag̃ua GhalBol-pe
 notify_unlock_to_receive	Ehai ne ñe'ẽñemi rehupyty hag̃ua marandu

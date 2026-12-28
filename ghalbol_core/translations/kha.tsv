@@ -193,6 +193,7 @@ notify_voice_message	Jingthoh sur
 notify_file	File
 notify_open_app	Plie GhalBol
 notify_incoming_call	Khot ba wan
+notify_missed_call	Khot ba la duh
 notify_calling	{name} u dang khot
 notify_calling_tap_desktop	{name} u dang khot — nion ban jubab ha GhalBol
 notify_unlock_to_receive	Thoh ka ktien rieh jong phi ban ioh ia ki jingthoh

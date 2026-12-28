@@ -179,6 +179,7 @@ notify_voice_message	آواز پيغام
 notify_file	فائل
 notify_open_app	GhalBol کوليو
 notify_incoming_call	ايندڙ ڪال
+notify_missed_call	مس ٿيل ڪال
 notify_calling	{name} ڪال ڪري رهيو آهي
 notify_calling_tap_desktop	{name} ڪال ڪري رهيو آهي — GhalBol ۾ جواب ڏيڻ لاءِ ٽيپ ڪريو
 notify_unlock_to_receive	پيغام وصول ڪرڻ لاءِ پنهنجو پاسورڊ لکو

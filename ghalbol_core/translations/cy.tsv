@@ -179,6 +179,7 @@ notify_voice_message	Neges llais
 notify_file	Ffeil
 notify_open_app	Agor GhalBol
 notify_incoming_call	Galwad i mewn
+notify_missed_call	Galwad a gollwyd
 notify_calling	Mae {name} yn galw
 notify_calling_tap_desktop	Mae {name} yn galw — tapiwch i ateb yn GhalBol
 notify_unlock_to_receive	Rhowch eich cyfrinair i dderbyn negeseuon

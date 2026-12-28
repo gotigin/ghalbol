@@ -193,6 +193,7 @@ notify_voice_message	Ujumbe wa sauti
 notify_file	Faili
 notify_open_app	Fungua GhalBol
 notify_incoming_call	Simu inayoingia
+notify_missed_call	Simu ambayo haikupokelewa
 notify_calling	{name} anapiga simu
 notify_calling_tap_desktop	{name} anapiga simu — gusa ili kujibu kwenye GhalBol
 notify_unlock_to_receive	Weka nenosiri lako ili kupokea ujumbe

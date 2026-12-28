@@ -179,6 +179,7 @@ notify_voice_message	Teachtaireacht ghutha
 notify_file	Comhad
 notify_open_app	Oscail GhalBol
 notify_incoming_call	Glao isteach
+notify_missed_call	Glao caillte
 notify_calling	{name} ag glaoch
 notify_calling_tap_desktop	{name} ag glaoch — tapáil chun freagairt in GhalBol
 notify_unlock_to_receive	Cuir isteach do phasfhocal chun teachtaireachtaí a fháil

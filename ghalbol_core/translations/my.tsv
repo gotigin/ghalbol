@@ -179,6 +179,7 @@ notify_voice_message	အသံ​မက်ဆေ့ချ်
 notify_file	ဖိုင်
 notify_open_app	GhalBol​ကို​ဖွင့်​ရန်
 notify_incoming_call	အဝင်​ခေါ်ဆို​မှု
+notify_missed_call	လွတ်​သွား​သော​ခေါ်ဆို​မှု
 notify_calling	{name}​ခေါ်​နေ​သည်
 notify_calling_tap_desktop	{name}​ခေါ်​နေ​သည် — GhalBol​တွင်​ဖြေ​ရန်​တို့​ပါ
 notify_unlock_to_receive	မက်ဆေ့ချ်​များ​လက်ခံ​ရန်​စကားဝှက်​ထည့်​ပါ

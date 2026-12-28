@@ -179,6 +179,7 @@ notify_voice_message	વૉઇસ સંદેશ
 notify_file	ફાઇલ
 notify_open_app	GhalBol ખોલો
 notify_incoming_call	આવતો કૉલ
+notify_missed_call	ચૂકી ગયેલો કૉલ
 notify_calling	{name} કૉલ કરે છે
 notify_calling_tap_desktop	{name} કૉલ કરે છે — GhalBol માં જવાબ આપવા ટૅપ કરો
 notify_unlock_to_receive	સંદેશા મેળવવા તમારો પાસવર્ડ લખો

@@ -193,6 +193,7 @@ notify_voice_message	Umyalezo welizwi
 notify_file	Ifayile
 notify_open_app	Vula i-GhalBol
 notify_incoming_call	Umnxeba ongenayo
+notify_missed_call	Umnxeba ongaphendulwanga
 notify_calling	U-{name} uyakufowunela
 notify_calling_tap_desktop	U-{name} uyakufowunela — cofa ukuze uphendule kwi-GhalBol
 notify_unlock_to_receive	Faka iphasiwedi yakho ukuze ufumane imiyalezo

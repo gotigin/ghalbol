@@ -179,6 +179,7 @@ notify_voice_message	Pesan suara
 notify_file	File
 notify_open_app	Buka GhalBol
 notify_incoming_call	Panggilan masuk
+notify_missed_call	Panggilan tak terjawab
 notify_calling	{name} menelepon
 notify_calling_tap_desktop	{name} menelepon — ketuk untuk menjawab di GhalBol
 notify_unlock_to_receive	Masukkan kata sandi untuk menerima pesan

@@ -193,6 +193,7 @@ notify_voice_message	ข้อความ​เสียง
 notify_file	ไฟล์
 notify_open_app	เปิด GhalBol
 notify_incoming_call	สาย​เรียก​เข้า
+notify_missed_call	สาย​ที่​ไม่​ได้​รับ
 notify_calling	{name} กำลัง​โทร​มา
 notify_calling_tap_desktop	{name} กำลัง​โทร​มา — แตะ​เพื่อ​รับสาย​ใน GhalBol
 notify_unlock_to_receive	ใส่​รหัสผ่าน​เพื่อ​รับ​ข้อความ

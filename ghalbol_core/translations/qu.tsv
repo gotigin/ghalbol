@@ -193,6 +193,7 @@ notify_voice_message	Kunka willakuy
 notify_file	Archivo
 notify_open_app	GhalBol kichay
 notify_incoming_call	Chayamuq waqyay
+notify_missed_call	Chinkachisqa waqyay
 notify_calling	{name} waqyamusunki
 notify_calling_tap_desktop	{name} waqyamusunki — GhalBolpi kutichinaykipaq ñit'iy
 notify_unlock_to_receive	Willakuykunata chaskinaykipaq pakasqa simiykita qillqay

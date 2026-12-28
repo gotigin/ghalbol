@@ -179,6 +179,7 @@ notify_voice_message	Missatge de veu
 notify_file	Fitxer
 notify_open_app	Obre GhalBol
 notify_incoming_call	Trucada entrant
+notify_missed_call	Trucada perduda
 notify_calling	{name} et truca
 notify_calling_tap_desktop	{name} et truca — toca per respondre a GhalBol
 notify_unlock_to_receive	Introdueix la contrasenya per rebre missatges

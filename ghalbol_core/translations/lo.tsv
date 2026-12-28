@@ -193,6 +193,7 @@ notify_voice_message	ຂໍ້ຄວາມ​ສຽງ
 notify_file	ໄຟລ໌
 notify_open_app	ເປີດ GhalBol
 notify_incoming_call	ສາຍ​ເຂົ້າ
+notify_missed_call	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ
 notify_calling	{name} ກຳລັງ​ໂທ​ມາ
 notify_calling_tap_desktop	{name} ກຳລັງ​ໂທ​ມາ — ແຕະ​ເພື່ອ​ຮັບ​ສາຍ​ໃນ GhalBol
 notify_unlock_to_receive	ໃສ່​ລະຫັດຜ່ານ​ເພື່ອ​ຮັບ​ຂໍ້ຄວາມ

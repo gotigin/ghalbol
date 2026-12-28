@@ -179,6 +179,7 @@ notify_voice_message	ভয়েস খবর
 notify_file	ফাইল
 notify_open_app	GhalBol খুলকদি
 notify_incoming_call	ফাইগৗ তংমানি কল
+notify_missed_call	ধরয়াজাক কল
 notify_calling	{name} কল খালাইগৗ তং
 notify_calling_tap_desktop	{name} কল খালাইগৗ তং — GhalBol-ও কল ধরনা বাগই তিপদি
 notify_unlock_to_receive	খবর মাননা বাগই পাসওয়ার্ড সৗইদি

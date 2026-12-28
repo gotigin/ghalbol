@@ -179,6 +179,7 @@ notify_voice_message	ವಾಯ್ಸ್ ಸಂದೇಶ
 notify_file	ಫೈಲ್
 notify_open_app	GhalBol ತೆರೆಲೆ
 notify_incoming_call	ಬರ್ಪಿನ ಕಾಲ್
+notify_missed_call	ತಪ್ಪಿನ ಕಾಲ್
 notify_calling	{name} ಕಾಲ್ ಮಲ್ತೊಂದುಲ್ಲೆರ್
 notify_calling_tap_desktop	{name} ಕಾಲ್ ಮಲ್ತೊಂದುಲ್ಲೆರ್ — GhalBol ಡ್ ಉತ್ತರ ಕೊರಿಯೆರೆ ಒತ್ತುಲೆ
 notify_unlock_to_receive	ಸಂದೇಶೊಲೆನ್ ಪಡೆಯೆರೆ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ

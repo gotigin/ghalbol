@@ -193,6 +193,7 @@ notify_voice_message	הודעה קולית
 notify_file	קובץ
 notify_open_app	פתיחת GhalBol
 notify_incoming_call	שיחה נכנסת
+notify_missed_call	שיחה שלא נענתה
 notify_calling	{name} מתקשר/ת
 notify_calling_tap_desktop	{name} מתקשר/ת — הקישו כדי לענות ב‑GhalBol
 notify_unlock_to_receive	הזינו את הסיסמה כדי לקבל הודעות

@@ -179,6 +179,7 @@ notify_voice_message	Галасавое паведамленне
 notify_file	Файл
 notify_open_app	Адкрыць GhalBol
 notify_incoming_call	Уваходны званок
+notify_missed_call	Прапушчаны званок
 notify_calling	{name} тэлефануе
 notify_calling_tap_desktop	{name} тэлефануе — націсніце, каб адказаць у GhalBol
 notify_unlock_to_receive	Увядзіце пароль, каб атрымліваць паведамленні

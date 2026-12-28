@@ -193,6 +193,7 @@ notify_voice_message	Ubutumwa bw'ijwi
 notify_file	Dosiye
 notify_open_app	Fungura GhalBol
 notify_incoming_call	Uguhamagaye
+notify_missed_call	Uguhamagara kutitabwe
 notify_calling	{name} arakuhamagara
 notify_calling_tap_desktop	{name} arakuhamagara — kanda witabe muri GhalBol
 notify_unlock_to_receive	Andika ijambobanga kugira ngo wakire ubutumwa

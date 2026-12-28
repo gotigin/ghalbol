@@ -179,6 +179,7 @@ notify_voice_message	Mesaj vocal
 notify_file	Fișier
 notify_open_app	Deschide GhalBol
 notify_incoming_call	Apel primit
+notify_missed_call	Apel ratat
 notify_calling	{name} te sună
 notify_calling_tap_desktop	{name} te sună — atinge pentru a răspunde în GhalBol
 notify_unlock_to_receive	Introdu parola pentru a primi mesaje

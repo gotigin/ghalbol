@@ -193,6 +193,7 @@ notify_voice_message	ხმოვანი შეტყობინება
 notify_file	ფაილი
 notify_open_app	GhalBol-ის გახსნა
 notify_incoming_call	შემომავალი ზარი
+notify_missed_call	გამოტოვებული ზარი
 notify_calling	{name} გირეკავთ
 notify_calling_tap_desktop	{name} გირეკავთ — შეეხეთ GhalBol-ში საპასუხოდ
 notify_unlock_to_receive	შეტყობინებების მისაღებად შეიყვანეთ პაროლი

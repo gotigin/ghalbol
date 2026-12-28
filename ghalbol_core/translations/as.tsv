@@ -179,6 +179,7 @@ notify_voice_message	ভইচ বাৰ্তা
 notify_file	ফাইল
 notify_open_app	GhalBol খোলক
 notify_incoming_call	অহা কল
+notify_missed_call	মিছড কল
 notify_calling	{name}-এ কল কৰিছে
 notify_calling_tap_desktop	{name}-এ কল কৰিছে — GhalBol-ত ধৰিবলৈ টিপক
 notify_unlock_to_receive	বাৰ্তা পাবলৈ পাছৱৰ্ড দিয়ক

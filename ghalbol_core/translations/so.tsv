@@ -193,6 +193,7 @@ notify_voice_message	Fariin cod
 notify_file	Fayl
 notify_open_app	Fur GhalBol
 notify_incoming_call	Wicitaan soo galaya
+notify_missed_call	Wicitaan laga dhaafay
 notify_calling	{name} ayaa ku soo wacaya
 notify_calling_tap_desktop	{name} ayaa ku soo wacaya — taabo si aad uga jawaabto GhalBol
 notify_unlock_to_receive	Qor erayga sirta si aad u hesho fariimaha

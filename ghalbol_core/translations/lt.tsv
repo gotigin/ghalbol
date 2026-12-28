@@ -179,6 +179,7 @@ notify_voice_message	Balso žinutė
 notify_file	Failas
 notify_open_app	Atidaryti GhalBol
 notify_incoming_call	Gaunamas skambutis
+notify_missed_call	Praleistas skambutis
 notify_calling	{name} skambina
 notify_calling_tap_desktop	{name} skambina — palieskite, kad atsilieptumėte GhalBol programoje
 notify_unlock_to_receive	Įveskite slaptažodį, kad gautumėte žinutes

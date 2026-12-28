@@ -193,6 +193,7 @@ notify_voice_message	语音消息
 notify_file	文件
 notify_open_app	打开 GhalBol
 notify_incoming_call	来电
+notify_missed_call	未接来电
 notify_calling	{name} 来电
 notify_calling_tap_desktop	{name} 来电 — 点按在 GhalBol 中接听
 notify_unlock_to_receive	输入密码以接收消息

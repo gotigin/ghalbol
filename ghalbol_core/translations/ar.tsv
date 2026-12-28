@@ -193,6 +193,7 @@ notify_voice_message	رسالة صوتية
 notify_file	ملف
 notify_open_app	افتح GhalBol
 notify_incoming_call	مكالمة واردة
+notify_missed_call	مكالمة فائتة
 notify_calling	{name} يتصل بك
 notify_calling_tap_desktop	{name} يتصل بك — اضغط للرد في GhalBol
 notify_unlock_to_receive	أدخل كلمة المرور لاستلام الرسائل

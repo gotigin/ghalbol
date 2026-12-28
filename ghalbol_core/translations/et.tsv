@@ -179,6 +179,7 @@ notify_voice_message	Häälsõnum
 notify_file	Fail
 notify_open_app	Ava GhalBol
 notify_incoming_call	Sissetulev kõne
+notify_missed_call	Vastamata kõne
 notify_calling	{name} helistab
 notify_calling_tap_desktop	{name} helistab — puuduta, et vastata rakenduses GhalBol
 notify_unlock_to_receive	Sõnumite saamiseks sisesta parool

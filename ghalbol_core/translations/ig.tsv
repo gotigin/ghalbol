@@ -193,6 +193,7 @@ notify_voice_message	Ozi olu
 notify_file	Faịlụ
 notify_open_app	Mepee GhalBol
 notify_incoming_call	Oku na-abata
+notify_missed_call	Oku a zaghị
 notify_calling	{name} na-akpọ gị
 notify_calling_tap_desktop	{name} na-akpọ gị — pịa ka ị zaa na GhalBol
 notify_unlock_to_receive	Tinye okwuntughe gị ka ị nata ozi

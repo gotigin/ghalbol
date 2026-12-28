@@ -179,6 +179,7 @@ notify_voice_message	ध्वनि-सन्देशः
 notify_file	सञ्चिका
 notify_open_app	GhalBol उद्घाटयतु
 notify_incoming_call	आगच्छत् आह्वानम्
+notify_missed_call	अप्राप्तम् आह्वानम्
 notify_calling	{name} आह्वयति
 notify_calling_tap_desktop	{name} आह्वयति — GhalBol मध्ये उत्तरं दातुं स्पृशतु
 notify_unlock_to_receive	सन्देशान् प्राप्तुं स्वगुप्तशब्दं लिखतु

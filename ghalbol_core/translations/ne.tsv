@@ -193,6 +193,7 @@ notify_voice_message	भ्वाइस सन्देश
 notify_file	फाइल
 notify_open_app	GhalBol खोल्नुहोस्
 notify_incoming_call	आउँदै गरेको कल
+notify_missed_call	छुटेको कल
 notify_calling	{name} ले कल गर्दै हुनुहुन्छ
 notify_calling_tap_desktop	{name} ले कल गर्दै हुनुहुन्छ — GhalBol मा जवाफ दिन ट्याप गर्नुहोस्
 notify_unlock_to_receive	सन्देश पाउन आफ्नो पासवर्ड हाल्नुहोस्

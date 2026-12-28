@@ -179,6 +179,7 @@ notify_voice_message	Spraakbericht
 notify_file	Bestand
 notify_open_app	GhalBol openen
 notify_incoming_call	Inkomende oproep
+notify_missed_call	Gemiste oproep
 notify_calling	{name} belt
 notify_calling_tap_desktop	{name} belt — tik om op te nemen in GhalBol
 notify_unlock_to_receive	Voer je wachtwoord in om berichten te ontvangen

@@ -179,6 +179,7 @@ notify_voice_message	Mensaheng boses
 notify_file	File
 notify_open_app	Buksan ang GhalBol
 notify_incoming_call	Papasok na tawag
+notify_missed_call	Hindi nasagot na tawag
 notify_calling	Tumatawag si {name}
 notify_calling_tap_desktop	Tumatawag si {name} — i-tap para sagutin sa GhalBol
 notify_unlock_to_receive	Ilagay ang password mo para makatanggap ng mga mensahe

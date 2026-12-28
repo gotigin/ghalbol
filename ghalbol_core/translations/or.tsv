@@ -179,6 +179,7 @@ notify_voice_message	ଭଏସ୍ ମେସେଜ୍
 notify_file	ଫାଇଲ୍
 notify_open_app	GhalBol ଖୋଲନ୍ତୁ
 notify_incoming_call	ଆସୁଥିବା କଲ୍
+notify_missed_call	ମିସ୍‌ଡ କଲ୍
 notify_calling	{name} କଲ୍ କରୁଛନ୍ତି
 notify_calling_tap_desktop	{name} କଲ୍ କରୁଛନ୍ତି — GhalBolରେ ଉଠାଇବାକୁ ଟାପ୍ କରନ୍ତୁ
 notify_unlock_to_receive	ମେସେଜ୍ ପାଇବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ

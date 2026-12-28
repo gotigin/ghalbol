@@ -193,6 +193,7 @@ notify_voice_message	Гласовна порука
 notify_file	Датотека
 notify_open_app	Отвори GhalBol
 notify_incoming_call	Долазни позив
+notify_missed_call	Пропуштени позив
 notify_calling	{name} вас зове
 notify_calling_tap_desktop	{name} вас зове — додирните за одговор у апликацији GhalBol
 notify_unlock_to_receive	Унесите лозинку за примање порука

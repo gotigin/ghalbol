@@ -179,6 +179,7 @@ notify_voice_message	Sesli habar
 notify_file	Faýl
 notify_open_app	GhalBol aç
 notify_incoming_call	Gelýän jaň
+notify_missed_call	Jogapsyz jaň
 notify_calling	{name} jaň edýär
 notify_calling_tap_desktop	{name} jaň edýär — GhalBol-da jogap bermek üçin basyň
 notify_unlock_to_receive	Habarlary almak üçin parolyňyzy giriziň

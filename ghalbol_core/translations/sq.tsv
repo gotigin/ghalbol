@@ -193,6 +193,7 @@ notify_voice_message	Mesazh zanor
 notify_file	Skedar
 notify_open_app	Hap GhalBol
 notify_incoming_call	Thirrje hyrëse
+notify_missed_call	Thirrje e humbur
 notify_calling	{name} po të telefonon
 notify_calling_tap_desktop	{name} po të telefonon — prek për t'u përgjigjur në GhalBol
 notify_unlock_to_receive	Shkruaj fjalëkalimin për të marrë mesazhe

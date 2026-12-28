@@ -179,6 +179,7 @@ notify_voice_message	Гласово съобщение
 notify_file	Файл
 notify_open_app	Отвори GhalBol
 notify_incoming_call	Входящо обаждане
+notify_missed_call	Пропуснато обаждане
 notify_calling	{name} ви търси
 notify_calling_tap_desktop	{name} ви търси — докоснете, за да отговорите в GhalBol
 notify_unlock_to_receive	Въведете паролата си, за да получавате съобщения

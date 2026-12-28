@@ -179,6 +179,7 @@ notify_voice_message	Дуут мессеж
 notify_file	Файл
 notify_open_app	GhalBol нээх
 notify_incoming_call	Ирж буй дуудлага
+notify_missed_call	Аваагүй дуудлага
 notify_calling	{name} залгаж байна
 notify_calling_tap_desktop	{name} залгаж байна — GhalBol-д хариулахын тулд дарна уу
 notify_unlock_to_receive	Мессеж хүлээн авахын тулд нууц үгээ оруулна уу

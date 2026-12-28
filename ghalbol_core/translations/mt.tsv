@@ -193,6 +193,7 @@ notify_voice_message	Messaġġ bil-vuċi
 notify_file	Fajl
 notify_open_app	Iftaħ GhalBol
 notify_incoming_call	Sejħa dieħla
+notify_missed_call	Sejħa mitlufa
 notify_calling	{name} qed iċemplek
 notify_calling_tap_desktop	{name} qed iċemplek — agħfas biex twieġeb f'GhalBol
 notify_unlock_to_receive	Daħħal il-password biex tirċievi l-messaġġi

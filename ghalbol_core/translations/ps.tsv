@@ -193,6 +193,7 @@ notify_voice_message	غږیز پیغام
 notify_file	فایل
 notify_open_app	GhalBol خلاص کړئ
 notify_incoming_call	راتلونکی زنګ
+notify_missed_call	له لاسه وتلی زنګ
 notify_calling	{name} زنګ وهي
 notify_calling_tap_desktop	{name} زنګ وهي — په GhalBol کې د ځواب لپاره ټک کړئ
 notify_unlock_to_receive	د پیغامونو د ترلاسه کولو لپاره خپل پټنوم ولیکئ

@@ -193,6 +193,7 @@ notify_voice_message	សារ​សំឡេង
 notify_file	ឯកសារ
 notify_open_app	បើក GhalBol
 notify_incoming_call	ការ​ហៅ​ចូល
+notify_missed_call	ការ​ហៅ​ដែល​ខកខាន
 notify_calling	{name} កំពុង​ហៅ​មក
 notify_calling_tap_desktop	{name} កំពុង​ហៅ​មក — ចុច​ដើម្បី​ឆ្លើយ​ក្នុង GhalBol
 notify_unlock_to_receive	បញ្ចូល​ពាក្យ​សម្ងាត់​ដើម្បី​ទទួល​សារ

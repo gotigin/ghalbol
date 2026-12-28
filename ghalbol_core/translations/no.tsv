@@ -193,6 +193,7 @@ notify_voice_message	Talemelding
 notify_file	Fil
 notify_open_app	Åpne GhalBol
 notify_incoming_call	Innkommende anrop
+notify_missed_call	Tapt anrop
 notify_calling	{name} ringer
 notify_calling_tap_desktop	{name} ringer — trykk for å svare i GhalBol
 notify_unlock_to_receive	Skriv inn passordet for å motta meldinger

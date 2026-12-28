@@ -193,6 +193,7 @@ notify_voice_message	음성 메시지
 notify_file	파일
 notify_open_app	GhalBol 열기
 notify_incoming_call	수신 전화
+notify_missed_call	부재중 전화
 notify_calling	{name} 님의 전화
 notify_calling_tap_desktop	{name} 님의 전화 — 탭하여 GhalBol에서 받기
 notify_unlock_to_receive	메시지를 받으려면 비밀번호를 입력하세요

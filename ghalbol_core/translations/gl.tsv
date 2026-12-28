@@ -193,6 +193,7 @@ notify_voice_message	Mensaxe de voz
 notify_file	Ficheiro
 notify_open_app	Abrir GhalBol
 notify_incoming_call	Chamada entrante
+notify_missed_call	Chamada perdida
 notify_calling	{name} está chamando
 notify_calling_tap_desktop	{name} está chamando — toca para responder en GhalBol
 notify_unlock_to_receive	Escribe o contrasinal para recibir mensaxes
