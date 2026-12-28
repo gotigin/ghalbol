@@ -665,10 +665,7 @@ pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, Stri
     let (hex, algo) = crate::reveal_secret_key_hex_v1(&cfg(app_namespace), password)
         .map_err(|e| e.to_string())?;
     forget_unlock_attempts(app_namespace);
-    Ok(format!(
-        "Anyone with this key can control this account.\n\nAlgorithm: {}\n\n{hex}",
-        algo.wire_id()
-    ))
+    Ok(crate::key_text::write(&hex, algo))
 }
 
 pub fn export_keystore(app_namespace: &str) -> Result<String, String> {

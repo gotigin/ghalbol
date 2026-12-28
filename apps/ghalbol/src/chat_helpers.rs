@@ -474,7 +474,7 @@ pub(crate) mod android_pick {
     pub const ATTACHMENT: LiveId = live_id!(pick_attachment);
     pub const ACCOUNT_FILE: LiveId = live_id!(pick_account_file);
     pub const CONTACTS_FILE: LiveId = live_id!(pick_contacts_file);
-    pub const CODE_PAGE: LiveId = live_id!(save_code_page);
+    pub const KEY_FILE: LiveId = live_id!(save_key_file);
     pub const QR_PICTURE: LiveId = live_id!(pick_qr_picture);
     pub const SAVED_FILE: LiveId = live_id!(pick_saved_file);
 

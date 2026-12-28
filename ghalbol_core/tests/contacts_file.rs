@@ -40,7 +40,7 @@ fn a_new_account_gets_the_contacts_of_the_old_one() {
     host::check_contacts_file(&file).unwrap();
     assert!(host::check_account_file(&file).is_err(), "it is no account");
     assert!(host::check_contacts_file(&host::account_file(NS).unwrap()).is_err());
-    let code = host::recovery_code().unwrap();
+    let key = host::open_key_text().unwrap();
 
     // Where it comes from: no password, nothing to add. Somebody who was removed comes back.
     assert!(host::is_own_contacts_file(&file));
@@ -57,7 +57,7 @@ fn a_new_account_gets_the_contacts_of_the_old_one() {
     assert!(!host::is_own_contacts_file(&file));
     assert!(host::import_contacts(NS, &file, "new").unwrap_err().contains("Wrong password"));
     assert_eq!(host::list_roster(NS).unwrap().len(), 2);
-    assert_eq!(host::import_contacts(NS, &file, &code).unwrap(), counts(1, 1, true));
+    assert_eq!(host::import_contacts(NS, &file, &key).unwrap(), counts(1, 1, true));
     assert_eq!(host::import_contacts(NS, &file, "f").unwrap(), counts(0, 2, true), "a second time");
     assert_eq!(host::list_roster(NS).unwrap().len(), 3);
     assert_eq!((person(AMINA).title.as_str(), person(AMINA).hide_address), ("My sister", true));

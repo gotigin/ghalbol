@@ -131,7 +131,10 @@ impl App {
                     Err(e) => Err(e),
                 }
             }
-            "key" => host::reveal_secret(&ns, self.paste.trim()),
+            "key" => {
+                self.show_key_here(cx);
+                return;
+            }
             "biometric" => {
                 let password = self.paste.trim().to_string();
                 crate::bg_jobs::start_fingerprint_on(ns, password);
@@ -140,10 +143,6 @@ impl App {
             crate::app_fingerprint::PAGE => {
                 let password = self.offer_password.clone();
                 crate::bg_jobs::start_fingerprint_on(ns, password);
-                return;
-            }
-            "code" | "code_new" | "code_shown" => {
-                self.answer_code_page(cx);
                 return;
             }
             "copies" => {
@@ -188,8 +187,7 @@ impl App {
             Ok(msg) => {
                 if page == "delivery" || page == "log" {
                     self.open_page(cx, &page);
-                } else if page == "key"
-                    || page == "password"
+                } else if page == "password"
                     || page == "scan"
                 {
                     let msg = i18n::shown(&msg);
@@ -198,7 +196,6 @@ impl App {
                         ui.sheet_copy.render()
                     });
                     self.sync_sheet_body_text(cx, &msg);
-                    self.key_shown = page == "key";
                 } else {
                     self.close_sheet(cx);
                     if page.starts_with("old_") {
@@ -703,10 +700,9 @@ impl App {
             tx("nav_show_key"),
             tx("nav_change_password"),
         );
-        let (bio_on, bio_off, secret_help) = (
+        let (bio_on, bio_off) = (
             tx("unlock_with_biometrics"),
             tx("disable_biometric_unlock"),
-            tx("secret_help"),
         );
         let (nav_language, nav_delivery, nav_log, nav_about) =
             (tx("nav_language"), tx("delivery_short"), tx("nav_log"), tx("nav_about"));
@@ -722,7 +718,7 @@ impl App {
         );
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
-        self.push_code_texts(cx);
+        self.push_key_file_texts(cx);
         self.push_contacts_file_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
         for id in [ids!(ask_button), ids!(ask_here_button)] {
@@ -761,13 +757,11 @@ impl App {
             ui.expert_title_lbl.set_text(#(expert_title))
             ui.biometric_enable_button.set_text(#(bio_on))
             ui.biometric_disable_button.set_text(#(bio_off))
-            ui.secret_help_lbl.set_text(#(secret_help))
             ui.roster_list.render()
             ui.chat_log.render()
         });
         let field_hints = [
             (ids!(secret_input), tx("private_key_hex")),
-            (ids!(code_input), tx("code_title")),
             (ids!(again_input), tx("confirm_new_password")),
             (ids!(search_input), tx("search_chats")),
             (ids!(people_search), tx("search_chats")),

@@ -15,7 +15,7 @@ impl App {
     /// phone with one chat open needs the password.
     pub(crate) fn fingerprint_opens(&self) -> bool {
         !self.use_key
-            && !self.by_code
+            && self.key_file.is_none()
             && !self.confirm_delete
             && !self.forgot
             && !host::names_only_one()
@@ -150,7 +150,7 @@ impl App {
 }
 
 fn asks_password(page: &str) -> bool {
-    matches!(page, "password" | "key" | crate::app_code::ASK)
+    matches!(page, "password" | "key")
 }
 
 /// What to tell the person; nothing when they closed the question themselves.
