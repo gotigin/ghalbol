@@ -50,7 +50,7 @@ The app knows our address (IPv4 and IPv6) from the start and keeps the last one 
 | Way to the servers | Call |
 |---|---|
 | Direct or unnamed | As always |
-| Tor | Setting up takes longer. Sound and picture go straight between the devices if they find each other. If they can't, they pass through the bridge over Tor: a poor connection, the picture hardly usable |
+| Tor | Setting up takes longer. Sound and picture go straight between the devices if they find each other. If they can't, they pass through the bridge over Tor. How good that is depends on Tor's servers at that moment: from fluent (one test) to a poor picture |
 
 Sound and picture never take Tor while a direct path exists. The chat says when a hidden route is in use (`host::delivery_offline_hint`).
 
