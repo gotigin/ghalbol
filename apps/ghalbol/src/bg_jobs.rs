@@ -201,6 +201,20 @@ fn network_status(namespace: &str) -> String {
     }
 }
 
+fn opened(session: host::UnlockedSession) -> UnlockOutcome {
+    UnlockOutcome::Session { net_status: network_status(&session.app_namespace), session, creating: false }
+}
+
+/// The password doesn't fit the account used last (`error`): open the other one that it fits, or let
+/// the person choose if there are several.
+fn open_another(namespace: &str, password: &str, error: String) -> UnlockOutcome {
+    let several = host::accounts_to_choose(namespace, password);
+    if !several.is_empty() {
+        return UnlockOutcome::Choose(several);
+    }
+    host::unlock_put_aside(namespace, password, error).map_or_else(UnlockOutcome::Err, opened)
+}
+
 /// Start Argon2 unlock (+ optional `start_network`) off the UI thread.
 /// Returns false if a job is already running.
 pub fn start_unlock(
@@ -213,6 +227,8 @@ pub fn start_unlock(
     by_key: bool,
     // Instead of the account of this device, which is put aside.
     start_over: bool,
+    // "Other account on this device": which of them does the password open?
+    other: bool,
 ) -> bool {
     {
         let mut s = lock_slot(unlock_slot());
@@ -225,7 +241,7 @@ pub fn start_unlock(
     let _ = std::thread::Builder::new()
         .name("ghalbol-unlock".into())
         .spawn(move || {
-            let several = if by_key || start_over { Vec::new() } else { host::accounts_to_choose(&namespace, &password) };
+            let several = if other { host::accounts_to_choose(&namespace, &password) } else { Vec::new() };
             let outcome = if !several.is_empty() {
                 UnlockOutcome::Choose(several)
             } else if by_key {
@@ -235,11 +251,7 @@ pub fn start_unlock(
                     Ok(s) if relock_only && before == Some(s.public_key_hex.clone()) => UnlockOutcome::RelockOk {
                         public_key_hex: String::new(),
                     },
-                    Ok(session) => UnlockOutcome::Session {
-                        net_status: network_status(&session.app_namespace),
-                        session,
-                        creating: false,
-                    },
+                    Ok(session) => opened(session),
                     Err(e) => UnlockOutcome::Err(e),
                 }
             } else if relock_only {
@@ -247,18 +259,14 @@ pub fn start_unlock(
                     Ok(_) => UnlockOutcome::RelockOk {
                         public_key_hex: String::new(),
                     },
-                    Err(e) => match host::unlock_put_aside(&namespace, &password, e) {
-                        Ok(session) => UnlockOutcome::Session {
-                            net_status: network_status(&session.app_namespace),
-                            session,
-                            creating: false,
-                        },
-                        Err(e) => UnlockOutcome::Err(e),
-                    },
+                    Err(e) => open_another(&namespace, &password, e),
+                }
+            } else if !start_over && host::keystore_exists(&namespace) {
+                match host::unlock(&namespace, &password) {
+                    Ok(session) => opened(session),
+                    Err(e) => open_another(&namespace, &password, e),
                 }
             } else {
-                let here = !start_over && host::keystore_exists(&namespace);
-                let creating = !here && create_new;
                 let secret_opt = if create_new {
                     None
                 } else if secret.trim().is_empty() {
@@ -266,22 +274,17 @@ pub fn start_unlock(
                 } else {
                     Some(secret.as_str())
                 };
-                let algo = if here {
-                    None
-                } else {
-                    Some(algorithm.as_str())
-                };
-                let open = || host::unlock_with_options(&namespace, &password, algo, secret_opt);
+                let open = || host::unlock_with_options(&namespace, &password, Some(&algorithm), secret_opt);
                 match if start_over { host::start_over(&namespace, open) } else { open() } {
                     Ok(session) => {
-                        let net_status = if creating {
+                        let net_status = if create_new {
                             String::new()
                         } else {
                             network_status(&session.app_namespace)
                         };
                         UnlockOutcome::Session {
                             session,
-                            creating,
+                            creating: create_new,
                             net_status,
                         }
                     }
@@ -307,11 +310,7 @@ pub fn start_chosen_account(namespace: String, password: String, public_key_hex:
         let outcome = if is_open {
             host::reveal_secret(&namespace, &password).map(|_| UnlockOutcome::RelockOk { public_key_hex })
         } else {
-            host::unlock_chosen(&namespace, &password, &public_key_hex).map(|session| UnlockOutcome::Session {
-                net_status: network_status(&session.app_namespace),
-                session,
-                creating: false,
-            })
+            host::unlock_chosen(&namespace, &password, &public_key_hex).map(opened)
         };
         let result = Some(outcome.unwrap_or_else(UnlockOutcome::Err));
         *lock_slot(unlock_slot()) = UnlockSlot { busy: false, result };

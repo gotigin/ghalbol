@@ -416,6 +416,7 @@ key_opens	Je privésleutel met het algoritme ervan opent je account en elke kopi
 key_no_copy	De sleutel alleen brengt contacten en berichten niet terug. Heb je ook een bestand met wachtwoord, kies dan eerst dat bestand.
 fresh_body	Je oude account blijft op dit apparaat. Met het wachtwoord of de privésleutel ervan gaat het weer open.
 copy_or_new	Je kunt je oude account weer openen of met een nieuw account beginnen.
+other_account	Ander account op dit apparaat
 accounts_choose	Dit wachtwoord opent meer dan één account. Kies er een.
 account_used	Laatst gebruikt: {when}
 old_delete	Oude account verwijderen

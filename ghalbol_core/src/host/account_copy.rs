@@ -154,6 +154,11 @@ pub(super) fn open_found_instead(app_namespace: &str, password: &str) -> Option<
     })
 }
 
+/// Whether the account of [`open_found_instead`] is still there, whatever its password.
+pub(super) fn found_is_left(app_namespace: &str) -> bool {
+    GoogleFiles::new(&cfg(app_namespace)).is_ok_and(|files| files.found().is_some())
+}
+
 /// The account of [`open_found_instead`], if `password` opens it.
 pub(super) fn found_with_password(app_namespace: &str, password: &str) -> Option<super::AccountHere> {
     let found = GoogleFiles::new(&cfg(app_namespace)).ok()?.found()?;

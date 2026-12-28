@@ -416,6 +416,7 @@ key_opens	Jūsų privatusis raktas su savo algoritmu atidaro jūsų paskyrą ir 
 key_no_copy	Vien raktas negrąžina kontaktų ir žinučių. Jei turite ir failą su slaptažodžiu, pirmiausia pasirinkite tą failą.
 fresh_body	Jūsų senoji paskyra lieka šiame įrenginyje. Jos slaptažodis arba privatusis raktas vėl ją atidaro.
 copy_or_new	Galite vėl atidaryti senąją paskyrą arba pradėti su nauja.
+other_account	Kita paskyra šiame įrenginyje
 accounts_choose	Šis slaptažodis atidaro kelias paskyras. Pasirinkite vieną.
 account_used	Paskutinį kartą naudota: {when}
 old_delete	Ištrinti senąją paskyrą

@@ -438,6 +438,7 @@ key_opens	Vaš zasebni ključ s svojim algoritmom odpre vaš račun in vsako nje
 key_no_copy	Samo ključ ne vrne stikov in sporočil. Če imate tudi datoteko z geslom, najprej izberite njo.
 fresh_body	Vaš stari račun ostane v tej napravi. Njegovo geslo ali zasebni ključ ga znova odpre.
 copy_or_new	Lahko znova odprete stari račun ali začnete z novim.
+other_account	Drug račun v tej napravi
 accounts_choose	To geslo odpre več računov. Izberite enega.
 account_used	Nazadnje uporabljeno: {when}
 old_delete	Izbriši stari račun

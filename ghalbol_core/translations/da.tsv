@@ -438,6 +438,7 @@ key_opens	Din private nøgle med dens algoritme åbner din konto og hver kopi af
 key_no_copy	Nøglen alene bringer ikke kontakter og beskeder tilbage. Hvis du også har en fil med adgangskode, så vælg den fil først.
 fresh_body	Din gamle konto bliver på denne enhed. Dens adgangskode eller private nøgle åbner den igen.
 copy_or_new	Du kan åbne din gamle konto igen eller starte med en ny.
+other_account	Anden konto på denne enhed
 accounts_choose	Denne adgangskode åbner mere end én konto. Vælg en.
 account_used	Sidst brugt: {when}
 old_delete	Slet den gamle konto

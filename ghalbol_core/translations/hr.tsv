@@ -438,6 +438,7 @@ key_opens	Vaš privatni ključ sa svojim algoritmom otvara vaš račun i svaku n
 key_no_copy	Sam ključ ne vraća kontakte i poruke. Ako imate i datoteku s lozinkom, prvo odaberite nju.
 fresh_body	Vaš stari račun ostaje na ovom uređaju. Njegova lozinka ili privatni ključ ponovno ga otvara.
 copy_or_new	Možete ponovno otvoriti stari račun ili početi s novim.
+other_account	Drugi račun na ovom uređaju
 accounts_choose	Ova lozinka otvara više računa. Odaberite jedan.
 account_used	Zadnje korištenje: {when}
 old_delete	Izbriši stari račun

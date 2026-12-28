@@ -549,6 +549,12 @@ pub struct AccountHere {
     pub used_at_ms: i64,
 }
 
+/// Whether there is another account on this device than the usual one, whatever its password.
+pub fn other_account_here(app_namespace: &str) -> bool {
+    keystore_exists(app_namespace)
+        && (crate::storage::has_identity_aside_v1(&cfg(app_namespace)) || super::found_is_left(app_namespace))
+}
+
 /// The accounts that `password` opens, the usual one first, if there is a choice. Otherwise empty:
 /// [`unlock`] and [`unlock_put_aside`] then know what to do.
 pub fn accounts_to_choose(app_namespace: &str, password: &str) -> Vec<AccountHere> {

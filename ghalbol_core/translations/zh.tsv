@@ -438,6 +438,7 @@ key_opens	你的私钥加上它的算法，不需要密码就能打开你的账�
 key_no_copy	只有私钥无法找回联系人和消息。如果你还有带密码的文件，请先选择那个文件。
 fresh_body	你的旧账号会保留在这台设备上。用它的密码或私钥可以再次打开。
 copy_or_new	你可以再次打开旧账号，也可以从新账号开始。
+other_account	此设备上的其他账号
 accounts_choose	这个密码可以打开多个账号。请选择一个。
 account_used	上次使用：{when}
 old_delete	删除旧账号

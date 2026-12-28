@@ -438,6 +438,7 @@ key_opens	Twój klucz prywatny wraz z algorytmem otwiera Twoje konto i każdą j
 key_no_copy	Sam klucz nie przywraca kontaktów i wiadomości. Jeśli masz też plik z hasłem, najpierw wybierz ten plik.
 fresh_body	Twoje stare konto zostanie na tym urządzeniu. Jego hasło lub klucz prywatny otworzy je ponownie.
 copy_or_new	Możesz ponownie otworzyć stare konto albo zacząć z nowym.
+other_account	Inne konto na tym urządzeniu
 accounts_choose	To hasło otwiera więcej niż jedno konto. Wybierz jedno.
 account_used	Ostatnio używane: {when}
 old_delete	Usuń stare konto

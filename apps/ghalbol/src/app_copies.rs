@@ -14,6 +14,7 @@ impl App {
             (ids!(copies_button), "copy_settings"),
             (ids!(use_file_button), "copy_use_file"),
             (ids!(new_account_button), "copy_new_account"),
+            (ids!(other_account_button), "other_account"),
             (ids!(file_save_button), "copy_save_file"),
             (ids!(copies_explain_button), "copy_explain"),
         ];

@@ -30,9 +30,11 @@ fn a_password_of_several_accounts_leaves_the_choice() {
     }
     let zara = new_account("one", "Zara");
     assert!(choice("one").is_empty(), "there is only one");
+    assert!(!other_account_here(NS));
     let at_work = new_account("one", "Zara at work");
     let third = new_account("three", "");
     lock();
+    assert!(other_account_here(NS));
     for password in ["three", "wrong", ""] {
         assert!(choice(password).is_empty());
     }
@@ -44,6 +46,8 @@ fn a_password_of_several_accounts_leaves_the_choice() {
         lock();
         assert_eq!(choice("one"), [chosen.clone(), other.clone()]);
     }
+    assert_eq!(unlock(NS, "one").unwrap().public_key_hex, zara.0, "the one used last opens at once");
+    lock();
     assert!(unlock_chosen(NS, "wrong", &at_work.0).is_err());
     assert_eq!(unlock_with_options(NS, "three", None, None).unwrap().public_key_hex, third.0);
     // Guessing is limited here too.

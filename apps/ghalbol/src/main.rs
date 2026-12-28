@@ -345,6 +345,9 @@ pub struct App {
     #[cfg(target_os = "android")]
     #[rust]
     asked_where: bool,
+    /// Unlock screen: "Other account on this device" was tapped.
+    #[rust]
+    other_account: bool,
     /// The typed password opens all of these, and one is to be chosen.
     #[rust]
     accounts: Vec<host::AccountHere>,

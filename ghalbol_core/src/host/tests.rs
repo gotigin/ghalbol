@@ -96,6 +96,7 @@
         assert!(found_copy(ns).is_some());
         let second = unlock_with_options(ns, "one", Some("secp256k1"), None).unwrap().public_key_hex;
         lock();
+        assert!(other_account_here(ns));
         let all = accounts_to_choose(ns, "one");
         assert_eq!(all.iter().map(|a| a.public_key_hex.as_str()).collect::<Vec<_>>(), [&second, &first]);
         assert_eq!(all[1].name, "Zara");

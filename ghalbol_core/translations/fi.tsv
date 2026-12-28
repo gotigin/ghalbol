@@ -416,6 +416,7 @@ key_opens	Yksityinen avaimesi ja sen algoritmi avaavat tilisi ja sen jokaisen ko
 key_no_copy	Pelkkä avain ei palauta yhteystietoja eikä viestejä. Jos sinulla on myös salasanallinen tiedosto, valitse ensin se.
 fresh_body	Vanha tilisi jää tälle laitteelle. Sen salasana tai yksityinen avain avaa sen uudelleen.
 copy_or_new	Voit avata vanhan tilisi uudelleen tai aloittaa uudella.
+other_account	Toinen tili tällä laitteella
 accounts_choose	Tämä salasana avaa useamman kuin yhden tilin. Valitse yksi.
 account_used	Viimeksi käytetty: {when}
 old_delete	Poista vanha tili

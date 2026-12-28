@@ -416,6 +416,7 @@ key_opens	Binubuksan ng pribadong key mo, kasama ang algoritmo nito, ang account
 key_no_copy	Hindi naibabalik ng key lang ang mga contact at mensahe. Kung may file ka ring may password, piliin muna ang file na iyon.
 fresh_body	Mananatili ang luma mong account sa device na ito. Mabubuksan ito ulit ng password o pribadong key nito.
 copy_or_new	Puwede mong buksan ulit ang luma mong account o magsimula sa bago.
+other_account	Ibang account sa device na ito
 accounts_choose	Higit sa isang account ang nabubuksan ng password na ito. Pumili ng isa.
 account_used	Huling ginamit: {when}
 old_delete	Burahin ang lumang account

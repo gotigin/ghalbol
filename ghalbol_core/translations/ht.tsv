@@ -438,6 +438,7 @@ key_opens	Kle prive ou ak algoritm li louvri kont ou ak chak kopi li san modpas 
 key_no_copy	Kle a sèl pa fè kontak ak mesaj yo tounen. Si ou gen yon fichye ak modpas tou, chwazi fichye sa a an premye.
 fresh_body	Ansyen kont ou a rete sou aparèy sa a. Modpas li oswa kle prive li louvri l ankò.
 copy_or_new	Ou ka louvri ansyen kont ou a ankò oswa kòmanse ak yon nouvo.
+other_account	Lòt kont sou aparèy sa a
 accounts_choose	Modpas sa a louvri plis pase yon kont. Chwazi youn.
 account_used	Dènye fwa li sèvi: {when}
 old_delete	Efase ansyen kont lan

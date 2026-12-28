@@ -438,6 +438,7 @@ key_opens	Ufunguo wako binafsi pamoja na algoriti yake hufungua akaunti yako na 
 key_no_copy	Ufunguo pekee haurudishi anwani na ujumbe. Ukiwa pia na faili yenye nenosiri, chagua faili hiyo kwanza.
 fresh_body	Akaunti yako ya zamani inabaki kwenye kifaa hiki. Nenosiri lake au ufunguo wake binafsi huifungua tena.
 copy_or_new	Unaweza kufungua tena akaunti yako ya zamani au kuanza na mpya.
+other_account	Akaunti nyingine kwenye kifaa hiki
 accounts_choose	Nenosiri hili hufungua zaidi ya akaunti moja. Chagua moja.
 account_used	Ilitumika mwisho: {when}
 old_delete	Futa akaunti ya zamani

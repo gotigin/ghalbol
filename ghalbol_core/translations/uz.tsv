@@ -438,6 +438,7 @@ key_opens	Shaxsiy kalitingiz algoritmi bilan birga hisobingizni va uning har bir
 key_no_copy	Kalitning oʻzi kontaktlar va xabarlarni qaytarmaydi. Parolli faylingiz ham boʻlsa, avval oʻsha faylni tanlang.
 fresh_body	Eski hisobingiz shu qurilmada qoladi. Uning paroli yoki shaxsiy kaliti uni yana ochadi.
 copy_or_new	Eski hisobingizni yana ochishingiz yoki yangisi bilan boshlashingiz mumkin.
+other_account	Bu qurilmadagi boshqa hisob
 accounts_choose	Bu parol bittadan ortiq hisobni ochadi. Birini tanlang.
 account_used	Oxirgi ishlatilgan: {when}
 old_delete	Eski hisobni oʻchirish

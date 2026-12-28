@@ -438,6 +438,7 @@ key_opens	Ho-sá chabi tón óre algorithm sá password ma-nyin-la ho-sá accoun
 key_no_copy	Chabi kát-nun contact sá message lyáng-ká ma-thí. Password nyí-bo file lá nyí gang, ahán óre file lyo-ó.
 fresh_body	Ho-sá áhrop account áre device-ló bam. Account-sá password ma-gó chabi tón-nun lyáng-ká khul-shang.
 copy_or_new	Ho áhrop account lyáng-ká khul-shang khu, áre lyáng account-nun zuk khu.
+other_account	Áre device nun account kát-lyok
 accounts_choose	Áre password-nun account kát len gyáp khul-shang khu. Kát lyo-ó.
 account_used	Lóng-ká zuk-bo: {when}
 old_delete	Áhrop account phyung

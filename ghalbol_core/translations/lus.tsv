@@ -438,6 +438,7 @@ key_opens	I private key leh a algorithm hian password tel lovin i account leh a 
 key_no_copy	Key chauh hian contact leh message a rawn kir leh tir lo. Password nei file i neih bawk chuan, chu file chu thlang hmasa rawh.
 fresh_body	I account hlui chu he device-ah hian a awm reng ang. A password emaw a private key emaw-in a hawng leh thei ang.
 copy_or_new	I account hlui i hawng leh thei a, a thar nen pawh i ṭan thei.
+other_account	He device-a account dang
 accounts_choose	He password hian account pakhat aia tam a hawng. Pakhat thlang rawh.
 account_used	A hnuhnung bera hman: {when}
 old_delete	Account hlui paih rawh

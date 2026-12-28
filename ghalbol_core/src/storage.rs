@@ -717,6 +717,13 @@ fn keystore_aside(cfg: &StorageConfig, at_ms: i64) -> Option<KeystoreV1> {
     KeystoreV1::from_json_str(&text).ok()
 }
 
+/// Whether another identity than the one in use was put aside.
+pub(crate) fn has_identity_aside_v1(cfg: &StorageConfig) -> bool {
+    let here = load_keystore_v1(cfg).ok().flatten().map(|stored| stored.keystore.identity_public_key);
+    let other = |at_ms| keystore_aside(cfg, at_ms).is_some_and(|k| Some(k.identity_public_key) != here);
+    times_put_aside(cfg).is_ok_and(|times| times.into_iter().any(other))
+}
+
 /// An identity that was put aside, opened with its password.
 pub(crate) struct OpenedAside {
     pub at_ms: i64,
