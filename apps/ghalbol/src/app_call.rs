@@ -90,12 +90,15 @@ fn moving_dots(line: &str, at: Duration) -> String {
 }
 
 /// What the call screen says under the name.
-fn call_state_text(view: &CallView, name: &str, connecting: Option<&str>, secs: u64) -> String {
+fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> String {
     match view.phase {
         CallPhase::None => String::new(),
         CallPhase::Incoming => host::incoming_call_title(view.video),
         CallPhase::Outgoing => match view.dial {
-            DialStage::Connecting => i18n::trf("msg_banner_connecting", &[("name", name)]),
+            // The name stands right above.
+            DialStage::Connecting => {
+                i18n::trf("msg_banner_connecting", &[("name", "")]).trim_end_matches([' ', '·']).to_string()
+            }
             DialStage::Sent => i18n::tr("msg_calling"),
             DialStage::Ringing => i18n::tr("call_ringing"),
             DialStage::InOtherCall => i18n::tr("call_in_other"),
@@ -304,7 +307,7 @@ impl App {
             (self.ui.label(cx, ids!(call_peer_name)).text(), call_over_text(end, view.video))
         } else {
             let name = host::call_peer_label();
-            let mut line = call_state_text(&view, &name, connecting, secs);
+            let mut line = call_state_text(&view, connecting, secs);
             if view.phase == CallPhase::Outgoing {
                 line = moving_dots(&line, self.call.began.get_or_insert_with(Instant::now).elapsed());
             }
@@ -760,10 +763,10 @@ mod tests {
             ..CallView::default()
         };
         let direct = i18n::tr("call_direct");
-        let line = call_state_text(&view, "Asha", None, 5);
+        let line = call_state_text(&view, None, 5);
         assert!(line.trim_start_matches('\u{f023}').trim_start().starts_with(&direct), "{line}");
         let view = CallView { direct: false, ..view };
-        assert!(!call_state_text(&view, "Asha", None, 5).contains(&direct));
+        assert!(!call_state_text(&view, None, 5).contains(&direct));
     }
 
     #[test]
@@ -777,7 +780,7 @@ mod tests {
     fn a_dial_says_how_far_it_has_come() {
         let line = |dial| {
             let view = CallView { phase: CallPhase::Outgoing, dial, ..CallView::default() };
-            call_state_text(&view, "Asha", None, 0)
+            call_state_text(&view, None, 0)
         };
         let stages =
             [DialStage::Connecting, DialStage::Sent, DialStage::Ringing, DialStage::InOtherCall];
@@ -789,6 +792,7 @@ mod tests {
         lines.sort();
         lines.dedup();
         assert_eq!(lines.len(), 7);
+        assert!(!line(DialStage::Connecting).ends_with(['·', ' ']));
     }
 
     #[test]
