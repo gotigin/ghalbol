@@ -2043,6 +2043,26 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn missed_calls_of_a_closed_account_stand_at_their_own_time() {
+        use crate::call_history::{record_ring_outcome, record_ring_told};
+        const NS: &str = "test.missed.call.late";
+        let _store = isolated_store(NS);
+        crate::host::add_contact(NS, PK_A, None).unwrap();
+        let now = crate::call_state::now_ms();
+        record_ring_outcome("mine", PK_A, false, "no_answer");
+        for (id, minutes) in [("second", 10), ("first", 70)] {
+            record_ring_told(id, PK_A, false, "remote_hangup", Some(now - minutes * 60_000));
+        }
+        let rows = crate::dm_transcript_store::load_merged(NS, &[PK_A.to_string()], None).unwrap();
+        let rows: Vec<_> = rows.iter().map(|r| (r.message_id.as_deref().unwrap(), r.created_at_ms.unwrap())).collect();
+        assert_eq!(rows[..2], [("call-first", now - 70 * 60_000), ("call-second", now - 10 * 60_000)]);
+        assert_eq!(rows[2].0, "call-mine");
+        let row = crate::host::list_roster(NS).unwrap().remove(0);
+        assert_eq!((row.unread, crate::host::is_missed_call(&row.preview)), (2, false), "the newest stays on top");
+        clear_p2p_handler_context();
+    }
+
+    #[test]
     fn only_a_missed_call_counts_as_unread_and_not_in_the_open_chat() {
         use crate::call_history::{is_missed_call, record_ring_outcome};
         const NS: &str = "test.missed.call.unread";

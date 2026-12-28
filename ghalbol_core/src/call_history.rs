@@ -77,10 +77,29 @@ pub fn is_missed_call(preview: &str) -> bool {
     })
 }
 
+/// Nobody hears of a missed call later than this. Something older is a wrong clock.
+const LATEST_NEWS_MS: i64 = 30 * 24 * 3600 * 1000;
+
+/// When a call ended. This device may learn of a missed one only afterwards, for example when the
+/// password is typed, so there it is the time that the caller signed (`told_ms`), as with a message.
+fn ended_at(end: End, told_ms: Option<i64>, now_ms: i64) -> i64 {
+    match told_ms {
+        Some(told) if end == End::Missed && now_ms.saturating_sub(told) <= LATEST_NEWS_MS => {
+            told.min(now_ms)
+        }
+        _ => now_ms,
+    }
+}
+
 /// Append a local-only call summary to the peer transcript (no wire send).
 pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
+    record_end(snap, reason, None);
+}
+
+fn record_end(snap: &ActiveCallSnapshot, reason: &str, told_ms: Option<i64>) {
     let now = now_ms();
     let Outcome { outgoing, end } = outcome(call_facts(&snap.call_id), reason, now);
+    let ended = ended_at(end, told_ms, now);
     // Our own sound that broke says nothing about the other side.
     if outgoing && matches!(end, End::Declined | End::NoAnswer) && reason != "media_failed" {
         crate::call_dial::ended(&snap.call_id, end == End::Declined);
@@ -106,7 +125,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         },
         message_id: Some(format!("call-{}", snap.call_id)),
         delivery: "read".into(),
-        created_at_ms: Some(now),
+        created_at_ms: Some(ended),
         received_at_ms: if outgoing { None } else { Some(now) },
         read_ack_sent: true,
         played_ack_sent: false,
@@ -131,7 +150,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
             && !crate::connect::ui_session::inbound_suppresses_hub_unread(peer, peer);
         crate::dm_event_handler::restore_preview(&ns, peer, unread);
         if end == End::Missed {
-            crate::message_notify::notify_missed_call(peer, kind == VIDEO_CALL);
+            crate::message_notify::notify_missed_call(peer, kind == VIDEO_CALL, ended);
         }
     }
 }
@@ -145,6 +164,17 @@ pub fn record_from_active(reason: &str) {
 
 /// Record a ring that never reached active media (Decline, miss, or remote reject).
 pub fn record_ring_outcome(call_id: &str, peer_public_key_hex: &str, video: bool, reason: &str) {
+    record_ring_told(call_id, peer_public_key_hex, video, reason, None);
+}
+
+/// [`record_ring_outcome`] for an end that the peer signed at `told_ms`, by their clock.
+pub(crate) fn record_ring_told(
+    call_id: &str,
+    peer_public_key_hex: &str,
+    video: bool,
+    reason: &str,
+    told_ms: Option<i64>,
+) {
     let call_id = call_id.trim();
     let peer = peer_public_key_hex.trim();
     // Match call_state / media ceilings — refuse pathological ids before transcript write.
@@ -161,7 +191,7 @@ pub fn record_ring_outcome(call_id: &str, peer_public_key_hex: &str, video: bool
         had_video: video,
         quiet_since: None,
     };
-    record_call_ended(&snap, reason);
+    record_end(&snap, reason, told_ms);
 }
 
 #[cfg(test)]
@@ -203,6 +233,19 @@ mod tests {
         assert_eq!(line(called, "rejected"), (false, "Voice call · declined".into()));
         // Nothing known of the call, for example after a restart.
         assert_eq!(line(None, "remote_hangup"), (false, "Missed voice call".into()));
+    }
+
+    #[test]
+    fn a_missed_call_has_the_time_of_the_caller() {
+        let (now, told) = (10_000_000_000, Some(9_999_000_000));
+        assert_eq!(ended_at(End::Missed, told, now), 9_999_000_000);
+        assert_eq!(ended_at(End::Declined, told, now), now);
+        assert_eq!(ended_at(End::Missed, None, now), now);
+        // Clocks that are wrong, or messages of long ago.
+        assert_eq!(ended_at(End::Missed, Some(now + 60_000), now), now);
+        for wrong in [0, i64::MIN, now - LATEST_NEWS_MS - 1] {
+            assert_eq!(ended_at(End::Missed, Some(wrong), now), now);
+        }
     }
 
     #[test]
