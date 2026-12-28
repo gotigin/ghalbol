@@ -74,7 +74,7 @@ saved_prefix	Gardado
 
 # ——— Identity screen ———
 hint_unlock	Escribe o contrasinal para desbloquear este dispositivo.
-hint_unlock_long	Escribe o contrasinal para desbloquear este dispositivo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
+hint_unlock_long	Escribe o contrasinal para desbloquear este dispositivo. O contrasinal da app cifra a túa conta neste dispositivo e nunca se envía a ningún servidor.
 hint_create	Escolle un contrasinal.
 no_reset	Ninguén pode restablecer o teu contrasinal, nin sequera nós.
 log_out_body	As mensaxes e as chamadas non chegan a este dispositivo ata que volvas introducir o contrasinal. Non se borra nada.
@@ -85,8 +85,8 @@ password_hint	Contrasinal
 private_key_hex	Chave privada (hex)
 unlock_with_biometrics	Desbloquear coa pegada
 forgot_password	Esqueciches o contrasinal?
-delete_identity	Eliminar a identidade deste dispositivo
-delete_identity_warning	Isto elimina a túa identidade deste dispositivo. Sen a túa chave privada e o seu algoritmo, as túas mensaxes e contactos non se poderán abrir nunca máis. Garda primeiro a chave e o algoritmo.
+delete_identity	Eliminar a conta deste dispositivo
+delete_identity_warning	Isto elimina a túa conta deste dispositivo. Sen a túa chave privada e o seu algoritmo, as túas mensaxes e contactos non se poderán abrir nunca máis. Garda primeiro a chave e o algoritmo.
 still_unlocking	Aínda desbloqueando…
 unlocking	Desbloqueando…
 locked_hint	Escribe o contrasinal para mostrar as conversas. A rede segue conectada.
@@ -155,6 +155,16 @@ nav_language	Idioma — idioma de visualización desta app
 nav_log	Rexistro da app — diagnóstico da sesión
 nav_about	Dispoñibilidade e Acerca de
 language_body	Escolle o idioma desta app.
+region_world	Mundo
+region_india	India
+region_south_asia	Asia Meridional
+region_east_asia	Asia Oriental
+region_southeast_asia	Sueste Asiático
+region_central_asia	Asia Central
+region_middle_east	Oriente Medio
+region_europe	Europa
+region_africa	África
+region_americas	América
 current_password	Contrasinal actual
 new_password	Novo contrasinal
 confirm_new_password	Confirmar novo contrasinal
@@ -196,7 +206,7 @@ err_call	A chamada non puido conectar nin continuar.
 err_file	Non se puido enviar, recibir nin gardar o ficheiro.
 err_picture	Non se puido ler a imaxe.
 err_invite	Non se puido ler este convite.
-err_identity	Non se puido abrir nin gardar a túa identidade.
+err_identity	Non se puido abrir nin gardar a túa conta.
 err_security	Fallou unha comprobación de seguridade.
 err_network	Non se puido acceder á rede de GhalBol.
 err_message	Non se puido procesar a mensaxe.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Precísase o espazo de nomes da app.
 msg_invalid_app_namespace	O espazo de nomes da app non é válido.
 msg_too_many_unlock_attempts	Demasiados intentos de desbloqueo. Téntao de novo nun momento.
 msg_wrong_password	Contrasinal incorrecto, ou os datos gardados están danados.
-msg_key_other_identity	Esta chave privada pertence a outra identidade.
-msg_identity_deleted	Identidade eliminada deste dispositivo
+msg_key_other_identity	Esta chave privada pertence a outra conta.
+msg_identity_deleted	Conta eliminada deste dispositivo
 msg_not_a_copy	Ese ficheiro non é unha conta de GhalBol.
-msg_reveal_key_warning	Calquera persoa con esta chave pode controlar esta identidade.
+msg_reveal_key_warning	Calquera persoa con esta chave pode controlar esta conta.
 msg_password_changed	Contrasinal cambiado. Exporta unha copia nova. As copias antigas seguen usando o contrasinal antigo.
 msg_enter_current_and_new	Escribe o contrasinal actual e un novo.
 msg_passwords_do_not_match	O novo contrasinal e a confirmación non coinciden.

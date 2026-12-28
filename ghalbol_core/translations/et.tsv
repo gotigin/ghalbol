@@ -68,7 +68,7 @@ press_back_again_exit	Väljumiseks vajuta uuesti Tagasi
 added	Kontakt lisatud
 saved_prefix	Salvestatud
 hint_unlock	Selle seadme avamiseks sisesta parool.
-hint_unlock_long	Selle seadme avamiseks sisesta parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
+hint_unlock_long	Selle seadme avamiseks sisesta parool. Rakenduse parool krüpteerib sinu konto selles seadmes ja seda ei saadeta kunagi serverisse.
 hint_create	Vali parool.
 no_reset	Keegi ei saa sinu parooli lähtestada, isegi mitte meie.
 log_out_body	Sõnumid ja kõned ei jõua sellesse seadmesse enne, kui sisestad parooli uuesti. Midagi ei kustutata.
@@ -79,8 +79,8 @@ password_hint	Parool
 private_key_hex	Privaatvõti (hex)
 unlock_with_biometrics	Ava sõrmejäljega
 forgot_password	Unustasid parooli?
-delete_identity	Kustuta identiteet sellest seadmest
-delete_identity_warning	See kustutab sinu identiteedi sellest seadmest. Ilma privaatvõtme ja selle algoritmita ei saa sinu sõnumeid ega kontakte enam kunagi avada. Salvesta enne võti ja algoritm.
+delete_identity	Kustuta konto sellest seadmest
+delete_identity_warning	See kustutab sinu konto sellest seadmest. Ilma privaatvõtme ja selle algoritmita ei saa sinu sõnumeid ega kontakte enam kunagi avada. Salvesta enne võti ja algoritm.
 still_unlocking	Avamine kestab…
 unlocking	Avamine…
 locked_hint	Vestluste nägemiseks sisesta parool. Võrguühendus jääb alles.
@@ -143,6 +143,16 @@ nav_language	Keel — selle rakenduse kuvakeel
 nav_log	Rakenduse logi — seansi diagnostika
 nav_about	Saadavus ja teave
 language_body	Vali selle rakenduse keel.
+region_world	Maailm
+region_india	India
+region_south_asia	Lõuna-Aasia
+region_east_asia	Ida-Aasia
+region_southeast_asia	Kagu-Aasia
+region_central_asia	Kesk-Aasia
+region_middle_east	Lähis-Ida
+region_europe	Euroopa
+region_africa	Aafrika
+region_americas	Ameerika
 current_password	Praegune parool
 new_password	Uus parool
 confirm_new_password	Kinnita uus parool
@@ -180,7 +190,7 @@ err_call	Kõnet ei saanud ühendada ega jätkata.
 err_file	Faili ei saanud saata, vastu võtta ega salvestada.
 err_picture	Pilti ei saanud lugeda.
 err_invite	Seda kutset ei saanud lugeda.
-err_identity	Sinu identiteeti ei saanud avada ega salvestada.
+err_identity	Sinu kontot ei saanud avada ega salvestada.
 err_security	Turvakontroll ebaõnnestus.
 err_network	GhalBol võrguga ei saanud ühendust.
 err_message	Sõnumit ei saanud töödelda.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Rakenduse nimeruum on nõutav.
 msg_invalid_app_namespace	Vigane rakenduse nimeruum.
 msg_too_many_unlock_attempts	Liiga palju avamiskatseid. Proovi varsti uuesti.
 msg_wrong_password	Vale parool või salvestatud andmed on rikutud.
-msg_key_other_identity	See privaatvõti kuulub teisele identiteedile.
-msg_identity_deleted	Identiteet kustutati sellest seadmest
+msg_key_other_identity	See privaatvõti kuulub teisele kontole.
+msg_identity_deleted	Konto kustutati sellest seadmest
 msg_not_a_copy	See fail ei ole GhalBoli konto.
-msg_reveal_key_warning	Igaüks, kellel on see võti, saab seda identiteeti kontrollida.
+msg_reveal_key_warning	Igaüks, kellel on see võti, saab seda kontot kontrollida.
 msg_password_changed	Parool muudetud. Ekspordi uus varukoopia. Vanemad varukoopiad kasutavad endiselt vana parooli.
 msg_enter_current_and_new	Sisesta praegune parool ja uus parool.
 msg_passwords_do_not_match	Uus parool ja kinnitus ei ühti.

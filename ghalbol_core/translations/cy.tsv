@@ -68,7 +68,7 @@ press_back_again_exit	Pwyswch Nôl eto i adael
 added	Cyswllt wedi'i ychwanegu
 saved_prefix	Wedi'i gadw
 hint_unlock	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon.
-hint_unlock_long	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
+hint_unlock_long	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon. Mae cyfrinair yr ap yn amgryptio eich cyfrif ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
 hint_create	Dewiswch gyfrinair.
 no_reset	Ni all neb ailosod eich cyfrinair, ddim hyd yn oed ni.
 log_out_body	Nid yw negeseuon a galwadau'n cyrraedd y ddyfais hon nes i chi roi eich cyfrinair eto. Does dim yn cael ei ddileu.
@@ -79,8 +79,8 @@ password_hint	Cyfrinair
 private_key_hex	Allwedd breifat (hex)
 unlock_with_biometrics	Datgloi ag ôl bys
 forgot_password	Wedi anghofio'ch cyfrinair?
-delete_identity	Dileu'r hunaniaeth ar y ddyfais hon
-delete_identity_warning	Mae hyn yn dileu eich hunaniaeth o'r ddyfais hon. Heb eich allwedd breifat a'i halgorithm, ni ellir byth agor eich negeseuon na'ch cysylltiadau eto. Cadwch yr allwedd a'r algorithm yn gyntaf.
+delete_identity	Dileu'r cyfrif ar y ddyfais hon
+delete_identity_warning	Mae hyn yn dileu eich cyfrif o'r ddyfais hon. Heb eich allwedd breifat a'i halgorithm, ni ellir byth agor eich negeseuon na'ch cysylltiadau eto. Cadwch yr allwedd a'r algorithm yn gyntaf.
 still_unlocking	Yn dal i ddatgloi…
 unlocking	Yn datgloi…
 locked_hint	Rhowch eich cyfrinair i ddangos sgyrsiau. Mae'r rhwydwaith yn aros wedi'i gysylltu.
@@ -143,6 +143,16 @@ nav_language	Iaith — iaith dangos yr ap hwn
 nav_log	Log yr ap — diagnosteg y sesiwn
 nav_about	Argaeledd ac Ynghylch
 language_body	Dewiswch iaith yr ap hwn.
+region_world	Y Byd
+region_india	India
+region_south_asia	De Asia
+region_east_asia	Dwyrain Asia
+region_southeast_asia	De-ddwyrain Asia
+region_central_asia	Canolbarth Asia
+region_middle_east	Y Dwyrain Canol
+region_europe	Ewrop
+region_africa	Affrica
+region_americas	Yr Amerig
 current_password	Cyfrinair presennol
 new_password	Cyfrinair newydd
 confirm_new_password	Cadarnhau'r cyfrinair newydd
@@ -180,7 +190,7 @@ err_call	Doedd dim modd cysylltu na pharhau'r alwad.
 err_file	Doedd dim modd anfon, derbyn na chadw'r ffeil.
 err_picture	Doedd dim modd darllen y llun.
 err_invite	Doedd dim modd darllen y gwahoddiad hwn.
-err_identity	Doedd dim modd agor na chadw eich hunaniaeth.
+err_identity	Doedd dim modd agor na chadw eich cyfrif.
 err_security	Methodd gwiriad diogelwch.
 err_network	Doedd dim modd cyrraedd rhwydwaith GhalBol.
 err_message	Doedd dim modd prosesu'r neges.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Mae angen gofod enwau'r ap.
 msg_invalid_app_namespace	Mae gofod enwau'r ap yn annilys.
 msg_too_many_unlock_attempts	Gormod o ymdrechion i ddatgloi. Rhowch gynnig arall cyn bo hir.
 msg_wrong_password	Cyfrinair anghywir, neu mae'r data a gadwyd wedi'i ddifrodi.
-msg_key_other_identity	Mae'r allwedd breifat hon yn perthyn i hunaniaeth arall.
-msg_identity_deleted	Hunaniaeth wedi'i dileu o'r ddyfais hon
+msg_key_other_identity	Mae'r allwedd breifat hon yn perthyn i gyfrif arall.
+msg_identity_deleted	Cyfrif wedi'i ddileu o'r ddyfais hon
 msg_not_a_copy	Nid cyfrif GhalBol yw'r ffeil honno.
-msg_reveal_key_warning	Gall unrhyw un sydd â'r allwedd hon reoli'r hunaniaeth hon.
+msg_reveal_key_warning	Gall unrhyw un sydd â'r allwedd hon reoli'r cyfrif hwn.
 msg_password_changed	Cyfrinair wedi'i newid. Allforiwch gopi wrth gefn newydd. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r hen gyfrinair.
 msg_enter_current_and_new	Rhowch y cyfrinair presennol a chyfrinair newydd.
 msg_passwords_do_not_match	Dydy'r cyfrinair newydd a'r cadarnhad ddim yn cyfateb.

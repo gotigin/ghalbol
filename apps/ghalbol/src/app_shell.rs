@@ -141,6 +141,8 @@ impl App {
             i18n::tr("hint_import_key")
         } else if copy {
             self.copy_found_text()
+        } else if exists && host::password_change_untold(&self.namespace) {
+            format!("{}\n\n{}", i18n::tr("msg_password_changed"), i18n::tr("hint_unlock"))
         } else {
             i18n::tr("hint_unlock_long")
         };
@@ -830,13 +832,14 @@ impl App {
         let show_roster = chats && !only && (split || !self.narrow_show_room);
         let show_chat = chats && room_open;
         let form_w = (window_w - 48.0).clamp(240.0, 360.0);
-        let rail = if window_w >= 1100.0 { 220.0 } else { 176.0 };
+        let rail = crate::rail::width(window_w);
         let roster_w = if split && show_chat && show_roster {
             crate::pane_divider::list_width(window_w, rail, self.chosen_list_w)
         } else {
             0.0
         };
         self.list_w = roster_w;
+        self.rail_w = rail;
         // Cheap fingerprint — geom spam / no-op tab presses must not repaint hub+identity.
         let sig = (window_w as u64)
             ^ ((self.hub_tab as u64) << 40)
@@ -921,6 +924,7 @@ impl App {
                     ..Default::default()
                 },
             );
+            self.fit_rail_words(cx);
         }
         if show_roster {
             let width = if roster_w > 0.0 {
@@ -1161,11 +1165,15 @@ impl App {
             crate::bg_jobs::patch_relock_pk(&mut outcome, pk);
         }
         self.keep_password_for_offer(&outcome);
+        if matches!(outcome, crate::bg_jobs::UnlockOutcome::RelockOk { .. } | crate::bg_jobs::UnlockOutcome::Session { .. }) {
+            host::password_change_told(&self.namespace);
+        }
         match outcome {
             // Back to the one open chat was pressed before the password was checked.
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
+                host::hold_lock(false);
                 self.set_only_chat(false);
                 self.use_key = false;
                 self.confirm_delete = false;
@@ -1189,6 +1197,7 @@ impl App {
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
                 self.ui_locked = false;
+                host::hold_lock(false);
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
@@ -1372,16 +1381,27 @@ impl App {
         self.look_at_permissions = !self.asking_notices;
     }
 
-    /// A window that opens while the account is open (Android closed the last one and kept the app)
-    /// is a locked one: it asks for the password, and a call that is on shows over it.
+    /// A window that opens while the account is open: Android closed the last one, or the person
+    /// swiped it away, and the app went on. It is as open or as locked as the last one was; a call
+    /// that is on shows over its password screen.
     pub(crate) fn join_running_session(&mut self) {
         self.session = host::running_session(&self.namespace);
-        self.ui_locked = self.session.is_some();
+        self.ui_locked = self.session.is_some() && host::new_window_is_locked();
         // The last window may have left with a chat open; nobody reads it now.
         host::set_open_room(None);
-        if self.ui_locked {
+        if self.session.is_some() {
             self.drafts = host::drafts(&self.namespace);
             self.drafts_saved = self.drafts.clone();
+        }
+    }
+
+    /// The first screen of a window that joined an open account.
+    pub(crate) fn show_joined_session(&mut self, cx: &mut Cx) {
+        if self.ui_locked {
+            return;
+        }
+        if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
+            self.show_hub(cx, &key, "");
         }
     }
 
@@ -1391,6 +1411,7 @@ impl App {
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.end_live();
         self.ui_locked = true;
+        host::hold_lock(true);
         self.offer_password.clear();
         self.ask_fingerprint = true;
         self.forget_messages(cx);

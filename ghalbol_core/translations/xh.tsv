@@ -74,7 +74,7 @@ saved_prefix	Kugciniwe
 
 # ——— Identity screen ———
 hint_unlock	Faka iphasiwedi yakho ukuze uvule esi sixhobo.
-hint_unlock_long	Faka iphasiwedi yakho ukuze uvule esi sixhobo. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
+hint_unlock_long	Faka iphasiwedi yakho ukuze uvule esi sixhobo. Iphasiwedi yosetyenziso ifihla i-akhawunti yakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
 hint_create	Khetha iphasiwedi.
 no_reset	Akukho mntu unokuyiseta ngokutsha iphasiwedi yakho, nathi asikwazi.
 log_out_body	Imiyalezo neefowuni azifiki kwesi sixhobo de ufake iphasiwedi yakho kwakhona. Akukho nto icinywayo.
@@ -85,8 +85,8 @@ password_hint	Iphasiwedi
 private_key_hex	Isitshixo sabucala (hex)
 unlock_with_biometrics	Vula ngomnwe
 forgot_password	Ulibele iphasiwedi?
-delete_identity	Cima isazisi kwesi sixhobo
-delete_identity_warning	Oku kucima isazisi sakho kwesi sixhobo. Ngaphandle kwesitshixo sakho sabucala ne-algorithm yaso, imiyalezo nabaqhagamshelwano bakho abasayi kuphinda bavuleke. Gcina kuqala isitshixo ne-algorithm.
+delete_identity	Cima i-akhawunti kwesi sixhobo
+delete_identity_warning	Oku kucima i-akhawunti yakho kwesi sixhobo. Ngaphandle kwesitshixo sakho sabucala ne-algorithm yaso, imiyalezo nabaqhagamshelwano bakho abasayi kuphinda bavuleke. Gcina kuqala isitshixo ne-algorithm.
 still_unlocking	Kusavulwa…
 unlocking	Kuyavulwa…
 locked_hint	Faka iphasiwedi yakho ukuze ubone iincoko. Inethiwekhi ihlala iqhagamshelwe.
@@ -155,6 +155,16 @@ nav_language	Ulwimi — ulwimi lokubonisa losetyenziso
 nav_log	Ilog yosetyenziso — uhlolo lweseshoni
 nav_about	Ukufumaneka kunye Malunga
 language_body	Khetha ulwimi losetyenziso.
+region_world	Ihlabathi
+region_india	EIndiya
+region_south_asia	UMzantsi weAsia
+region_east_asia	IMpuma yeAsia
+region_southeast_asia	UMzantsi-mpuma weAsia
+region_central_asia	UMbindi weAsia
+region_middle_east	UMbindi Mpuma
+region_europe	IYurophu
+region_africa	IAfrika
+region_americas	IiMelika
 current_password	Iphasiwedi yangoku
 new_password	Iphasiwedi entsha
 confirm_new_password	Qinisekisa iphasiwedi entsha
@@ -196,7 +206,7 @@ err_call	Umnxeba awukwazanga ukuqhagamshela okanye ukuqhubeka.
 err_file	Ifayile ayikwazanga ukuthunyelwa, ukufunyanwa okanye ukugcinwa.
 err_picture	Umfanekiso awukwazanga ukufundwa.
 err_invite	Esi simemo asikwazanga ukufundwa.
-err_identity	Isazisi sakho asikwazanga ukuvulwa okanye ukugcinwa.
+err_identity	I-akhawunti yakho ayikwazanga ukuvulwa okanye ukugcinwa.
 err_security	Uhlolo lokhuseleko aluphumelelanga.
 err_network	Ayikwazanga ukufikelela kwinethiwekhi ye-GhalBol.
 err_message	Umyalezo awukwazanga ukuqhutyelwa.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Indawo yegama yosetyenziso iyafuneka.
 msg_invalid_app_namespace	Indawo yegama yosetyenziso engasebenziyo.
 msg_too_many_unlock_attempts	Imizamo yokuvula mininzi kakhulu. Zama kwakhona kungekudala.
 msg_wrong_password	Iphasiwedi engalunganga, okanye idatha egciniweyo yonakele.
-msg_key_other_identity	Esi sitshixo sabucala sesesinye isazisi.
-msg_identity_deleted	Isazisi sicinyiwe kwesi sixhobo
+msg_key_other_identity	Esi sitshixo sabucala sesenye i-akhawunti.
+msg_identity_deleted	I-akhawunti icinyiwe kwesi sixhobo
 msg_not_a_copy	Loo fayile ayiyo-akhawunti ye-GhalBol.
-msg_reveal_key_warning	Nabani na onesi sitshixo angalawula esi sazisi.
+msg_reveal_key_warning	Nabani na onesi sitshixo angalawula le akhawunti.
 msg_password_changed	Iphasiwedi itshintshiwe. Thumela ngaphandle ikopi yogcino entsha. Iikopi zogcino ezindala zisasebenzisa iphasiwedi endala.
 msg_enter_current_and_new	Faka iphasiwedi yangoku kunye nephasiwedi entsha.
 msg_passwords_do_not_match	Iphasiwedi entsha kunye nesiqinisekiso azifani.

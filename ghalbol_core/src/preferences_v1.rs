@@ -56,6 +56,9 @@ pub struct PreferencesV1 {
     pub coord_insecure_tls: bool,
     #[serde(default)]
     pub ui_locale: Option<String>,
+    /// The salt of a lock with a changed password, until the person was told that it is changed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) untold_lock: Option<String>,
     /// Optional name embedded in invitations (`global_alias`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub local_display_name: Option<String>,
@@ -205,6 +208,7 @@ impl PreferencesV1 {
             coord_base_url: self.coord_base_url.clone(),
             coord_insecure_tls: self.coord_insecure_tls,
             ui_locale: self.ui_locale.clone(),
+            untold_lock: self.untold_lock.clone(),
             ..Self::default()
         })
     }
@@ -239,6 +243,7 @@ impl Default for PreferencesV1 {
             coord_base_url: None,
             coord_insecure_tls: false,
             ui_locale: None,
+            untold_lock: None,
             local_display_name: None,
             hide_address: false,
             chat_list_width: None,
@@ -636,6 +641,21 @@ pub fn ui_locale_set(cfg: &StorageConfig, locale: &str) -> Result<(), KeystoreSt
     with_prefs_io(|| {
         let mut prefs = load_preferences_v1(cfg)?;
         prefs.ui_locale = Some(locale);
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
+pub(crate) fn untold_lock_get(cfg: &StorageConfig) -> Result<Option<String>, KeystoreStorageError> {
+    with_prefs_io(|| Ok(load_preferences_v1(cfg)?.untold_lock))
+}
+
+pub(crate) fn untold_lock_set(cfg: &StorageConfig, lock: Option<String>) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        if prefs.untold_lock == lock {
+            return Ok(());
+        }
+        prefs.untold_lock = lock;
         save_preferences_v1(cfg, &prefs)
     })
 }

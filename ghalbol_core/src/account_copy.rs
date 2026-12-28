@@ -58,7 +58,7 @@ pub enum Deletion {
 }
 
 /// The key opens a different account than the one that is here, or in the copy.
-pub const OTHER_KEY: &str = "This private key belongs to a different identity.";
+pub const OTHER_KEY: &str = "This private key belongs to a different account.";
 pub(crate) const NOT_A_COPY: &str = "That file is not a GhalBol account.";
 
 #[derive(Serialize, Deserialize)]

@@ -256,6 +256,11 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   `forgot_reinstall` are gone. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - 2026-12-28: `update_there` (Android: Google Play has a newer version, whose number it does not say) added to
   every pack: the words of `update_ready` without the number, so what holds for that text holds for this one.
+- 2026-12-28: "identity" became each language's own word for "account" in `hint_unlock_long`, `delete_identity`,
+  `delete_identity_warning`, `err_identity`, `msg_key_other_identity`, `msg_identity_deleted` and
+  `msg_reveal_key_warning`, and the names of the regions on the language page (`region_world` to
+  `region_americas`) were added, by Claude in all packs. Not reviewed. Least sure: `lep`, `grt`, `trp`, `kha`,
+  `sat`, `mni`, `brx`, `tcy`, `gn`, `qu`, `ks`, `dv`, `lus`.
 - 2026-12-28: `copy_or_new`, `old_delete`, `old_delete_body`, `copy_delete_waits` and `copy_delete_done` (starting fresh after
   a reinstall, and deleting the old account with its copy at Google) added to every pack by Claude. Not read by native
   speakers. Check `old_delete_body` first: it is the only question before the deletion. Then `copy_delete_waits`: it asks

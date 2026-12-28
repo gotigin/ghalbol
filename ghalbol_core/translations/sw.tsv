@@ -74,7 +74,7 @@ saved_prefix	Imehifadhiwa
 
 # ——— Identity screen ———
 hint_unlock	Weka nenosiri lako ili kufungua kifaa hiki.
-hint_unlock_long	Weka nenosiri lako ili kufungua kifaa hiki. Nenosiri la programu husimba utambulisho wako kwenye kifaa hiki na halitumwi kamwe kwa seva.
+hint_unlock_long	Weka nenosiri lako ili kufungua kifaa hiki. Nenosiri la programu husimba akaunti yako kwenye kifaa hiki na halitumwi kamwe kwa seva.
 hint_create	Chagua nenosiri.
 no_reset	Hakuna anayeweza kuweka upya nenosiri lako, hata sisi.
 log_out_body	Ujumbe na simu hazifiki kwenye kifaa hiki hadi uweke nenosiri lako tena. Hakuna kinachofutwa.
@@ -85,8 +85,8 @@ password_hint	Nenosiri
 private_key_hex	Ufunguo binafsi (hex)
 unlock_with_biometrics	Fungua kwa alama ya kidole
 forgot_password	Umesahau nenosiri?
-delete_identity	Futa utambulisho kwenye kifaa hiki
-delete_identity_warning	Hii inafuta utambulisho wako kwenye kifaa hiki. Bila ufunguo wako binafsi na algoriti yake, ujumbe na anwani zako haziwezi kufunguliwa tena kamwe. Hifadhi kwanza ufunguo na algoriti.
+delete_identity	Futa akaunti kwenye kifaa hiki
+delete_identity_warning	Hii inafuta akaunti yako kwenye kifaa hiki. Bila ufunguo wako binafsi na algoriti yake, ujumbe na anwani zako haziwezi kufunguliwa tena kamwe. Hifadhi kwanza ufunguo na algoriti.
 still_unlocking	Bado inafungua…
 unlocking	Inafungua…
 locked_hint	Weka nenosiri lako ili kuonyesha gumzo. Mtandao unabaki umeunganishwa.
@@ -155,6 +155,16 @@ nav_language	Lugha — lugha ya kuonyesha ya programu hii
 nav_log	Kumbukumbu za programu — uchunguzi wa kipindi
 nav_about	Upatikanaji na Kuhusu
 language_body	Chagua lugha ya programu hii.
+region_world	Dunia
+region_india	India
+region_south_asia	Asia Kusini
+region_east_asia	Asia Mashariki
+region_southeast_asia	Asia ya Kusini-Mashariki
+region_central_asia	Asia ya Kati
+region_middle_east	Mashariki ya Kati
+region_europe	Ulaya
+region_africa	Afrika
+region_americas	Amerika
 current_password	Nenosiri la sasa
 new_password	Nenosiri jipya
 confirm_new_password	Thibitisha nenosiri jipya
@@ -196,7 +206,7 @@ err_call	Simu haikuweza kuunganishwa au kuendelea.
 err_file	Faili haikuweza kutumwa, kupokelewa au kuhifadhiwa.
 err_picture	Picha haikuweza kusomwa.
 err_invite	Mwaliko huu haukuweza kusomwa.
-err_identity	Utambulisho wako haukuweza kufunguliwa au kuhifadhiwa.
+err_identity	Akaunti yako haikuweza kufunguliwa au kuhifadhiwa.
 err_security	Ukaguzi wa usalama umeshindwa.
 err_network	Imeshindwa kufikia mtandao wa GhalBol.
 err_message	Ujumbe haukuweza kuchakatwa.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Nafasi ya majina ya programu inahitajika.
 msg_invalid_app_namespace	Nafasi ya majina ya programu si sahihi.
 msg_too_many_unlock_attempts	Majaribio mengi mno ya kufungua. Jaribu tena baada ya muda mfupi.
 msg_wrong_password	Nenosiri si sahihi, au data iliyohifadhiwa imeharibika.
-msg_key_other_identity	Ufunguo huu binafsi ni wa utambulisho mwingine.
-msg_identity_deleted	Utambulisho umefutwa kwenye kifaa hiki
+msg_key_other_identity	Ufunguo huu binafsi ni wa akaunti nyingine.
+msg_identity_deleted	Akaunti imefutwa kwenye kifaa hiki
 msg_not_a_copy	Faili hiyo si akaunti ya GhalBol.
-msg_reveal_key_warning	Yeyote mwenye ufunguo huu anaweza kudhibiti utambulisho huu.
+msg_reveal_key_warning	Yeyote mwenye ufunguo huu anaweza kudhibiti akaunti hii.
 msg_password_changed	Nenosiri limebadilishwa. Hamisha nakala rudufu mpya. Nakala za zamani bado zinatumia nenosiri la zamani.
 msg_enter_current_and_new	Weka nenosiri la sasa na nenosiri jipya.
 msg_passwords_do_not_match	Nenosiri jipya na uthibitisho havilingani.

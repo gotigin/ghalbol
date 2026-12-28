@@ -68,7 +68,7 @@ press_back_again_exit	बाहिर निकले बर फेर पाछ
 added	संपर्क जुड़गे
 saved_prefix	सहेजा गे
 hint_unlock	ए डिवाइस ला अनलॉक करे बर अपन पासवर्ड लिखव।
-hint_unlock_long	ए डिवाइस ला अनलॉक करे बर अपन पासवर्ड लिखव। ऐप पासवर्ड ए डिवाइस म तुंहर पहचान ला एन्क्रिप्ट करथे अउ कभू सर्वर म नइ भेजे जाय।
+hint_unlock_long	ए डिवाइस ला अनलॉक करे बर अपन पासवर्ड लिखव। ऐप पासवर्ड ए डिवाइस म तुंहर खाता ला एन्क्रिप्ट करथे अउ कभू सर्वर म नइ भेजे जाय।
 hint_create	एक पासवर्ड चुनव।
 no_reset	तुंहर पासवर्ड ला कोनो रीसेट नइ कर सकय, हमन घलो नइ।
 log_out_body	जब तक तुमन फेर पासवर्ड नइ डारहू, ए डिवाइस म संदेस अउ कॉल नइ आवय। कुछु नइ मिटय।
@@ -79,8 +79,8 @@ password_hint	पासवर्ड
 private_key_hex	निजी चाबी (हेक्स)
 unlock_with_biometrics	फिंगरप्रिंट ले खोलव
 forgot_password	पासवर्ड भुला गे?
-delete_identity	ए डिवाइस ले पहचान मिटावव
-delete_identity_warning	एकर ले तुंहर पहचान ए डिवाइस ले मिट जाही। निजी चाबी अउ ओकर एल्गोरिदम के बिना तुंहर संदेश अउ संपर्क फेर कभू नइ खुलय। पहिली चाबी अउ एल्गोरिदम ला सहेज लव।
+delete_identity	ए डिवाइस ले खाता मिटावव
+delete_identity_warning	एकर ले तुंहर खाता ए डिवाइस ले मिट जाही। निजी चाबी अउ ओकर एल्गोरिदम के बिना तुंहर संदेश अउ संपर्क फेर कभू नइ खुलय। पहिली चाबी अउ एल्गोरिदम ला सहेज लव।
 still_unlocking	अभी घलो अनलॉक होवत हे…
 unlocking	अनलॉक होवत हे…
 locked_hint	चैट देखे बर अपन पासवर्ड लिखव। नेटवर्क जुड़े रहिथे।
@@ -143,6 +143,16 @@ nav_language	भाषा — ए ऐप के देखाए के भाष
 nav_log	ऐप लॉग — ए सत्र के जाँच
 nav_about	उपलब्धता अउ जानकारी
 language_body	ए ऐप बर भाषा चुनव।
+region_world	दुनिया
+region_india	भारत
+region_south_asia	दक्छिन एसिया
+region_east_asia	पूरब एसिया
+region_southeast_asia	दक्छिन-पूरब एसिया
+region_central_asia	मध्य एसिया
+region_middle_east	मध्य पूर्व
+region_europe	यूरोप
+region_africa	अफ्रीका
+region_americas	अमेरिका महाद्वीप
 current_password	अभी के पासवर्ड
 new_password	नवा पासवर्ड
 confirm_new_password	नवा पासवर्ड पक्का करव
@@ -180,7 +190,7 @@ err_call	कॉल नइ जुड़ सकिस या चालू नइ �
 err_file	फाइल भेजे, पाए या सहेजे नइ जा सकिस।
 err_picture	फोटू पढ़े नइ जा सकिस।
 err_invite	ए नेवता पढ़े नइ जा सकिस।
-err_identity	तुंहर पहचान खोले या सहेजे नइ जा सकिस।
+err_identity	तुंहर खाता खोले या सहेजे नइ जा सकिस।
 err_security	सुरक्षा जाँच म गड़बड़ी मिलिस।
 err_network	GhalBol नेटवर्क तक नइ पहुँच सकिस।
 err_message	संदेस म काम नइ हो सकिस।
@@ -193,10 +203,10 @@ msg_app_namespace_required	ऐप नेमस्पेस जरूरी ह�
 msg_invalid_app_namespace	ऐप नेमस्पेस सही नइ हे।
 msg_too_many_unlock_attempts	अनलॉक करे के बहुत कोसिस होगे। थोरिक बेरा बाद फेर आजमावव।
 msg_wrong_password	पासवर्ड गलत हे, या सहेजे डेटा खराब होगे हे।
-msg_key_other_identity	ए निजी चाबी कोनो दूसर पहचान के हे।
-msg_identity_deleted	पहचान ए डिवाइस ले मिटा दे गिस
+msg_key_other_identity	ए निजी चाबी कोनो दूसर खाता के हे।
+msg_identity_deleted	खाता ए डिवाइस ले मिटा दे गिस
 msg_not_a_copy	वो फाइल GhalBol के खाता नोहय।
-msg_reveal_key_warning	जेकर तीर ए चाबी होही, ओ ह ए पहचान ला चला सकथे।
+msg_reveal_key_warning	जेकर तीर ए चाबी होही, ओ ह ए खाता ला चला सकथे।
 msg_password_changed	पासवर्ड बदलगे। नवा बैकअप एक्सपोर्ट करव। जुन्ना बैकअप म अभी घलो जुन्ना पासवर्डे चलही।
 msg_enter_current_and_new	अभी के पासवर्ड अउ नवा पासवर्ड लिखव।
 msg_passwords_do_not_match	नवा पासवर्ड अउ पक्का करे पासवर्ड मेल नइ खावत हे।

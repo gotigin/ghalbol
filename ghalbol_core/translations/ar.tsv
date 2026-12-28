@@ -74,7 +74,7 @@ saved_prefix	تم الحفظ
 
 # ——— Identity screen ———
 hint_unlock	أدخل كلمة المرور لفتح قفل هذا الجهاز.
-hint_unlock_long	أدخل كلمة المرور لفتح قفل هذا الجهاز. كلمة مرور التطبيق تشفّر هويتك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
+hint_unlock_long	أدخل كلمة المرور لفتح قفل هذا الجهاز. كلمة مرور التطبيق تشفّر حسابك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
 hint_create	اختر كلمة مرور.
 no_reset	لا يمكن لأحد إعادة تعيين كلمة مرورك، ولا حتى نحن.
 log_out_body	لن تصل الرسائل والمكالمات إلى هذا الجهاز حتى تُدخل كلمة مرورك من جديد. لن يُحذف شيء.
@@ -85,8 +85,8 @@ password_hint	كلمة المرور
 private_key_hex	المفتاح الخاص (ست عشري)
 unlock_with_biometrics	الفتح ببصمة الإصبع
 forgot_password	هل نسيت كلمة المرور؟
-delete_identity	حذف الهوية من هذا الجهاز
-delete_identity_warning	سيؤدي هذا إلى حذف هويتك من هذا الجهاز. بدون مفتاحك الخاص وخوارزميته لن يمكن فتح رسائلك وجهات اتصالك مرة أخرى أبدًا. احفظ المفتاح والخوارزمية أولًا.
+delete_identity	حذف الحساب من هذا الجهاز
+delete_identity_warning	سيؤدي هذا إلى حذف حسابك من هذا الجهاز. بدون مفتاحك الخاص وخوارزميته لن يمكن فتح رسائلك وجهات اتصالك مرة أخرى أبدًا. احفظ المفتاح والخوارزمية أولًا.
 still_unlocking	ما زال فتح القفل جاريًا…
 unlocking	جارٍ فتح القفل…
 locked_hint	أدخل كلمة المرور لعرض المحادثات. يبقى الاتصال بالشبكة قائمًا.
@@ -155,6 +155,16 @@ nav_language	اللغة — لغة عرض هذا التطبيق
 nav_log	سجل التطبيق — تشخيص الجلسة
 nav_about	التوفر وحول التطبيق
 language_body	اختر لغة هذا التطبيق.
+region_world	العالم
+region_india	الهند
+region_south_asia	جنوب آسيا
+region_east_asia	شرق آسيا
+region_southeast_asia	جنوب شرق آسيا
+region_central_asia	آسيا الوسطى
+region_middle_east	الشرق الأوسط
+region_europe	أوروبا
+region_africa	أفريقيا
+region_americas	الأمريكتان
 current_password	كلمة المرور الحالية
 new_password	كلمة المرور الجديدة
 confirm_new_password	تأكيد كلمة المرور الجديدة
@@ -196,7 +206,7 @@ err_call	تعذّر اتصال المكالمة أو استمرارها.
 err_file	تعذّر إرسال الملف أو استلامه أو حفظه.
 err_picture	تعذّرت قراءة الصورة.
 err_invite	تعذّرت قراءة هذه الدعوة.
-err_identity	تعذّر فتح هويتك أو حفظها.
+err_identity	تعذّر فتح حسابك أو حفظه.
 err_security	فشل فحص أمني.
 err_network	تعذّر الوصول إلى شبكة GhalBol.
 err_message	تعذّرت معالجة الرسالة.
@@ -211,10 +221,10 @@ msg_app_namespace_required	مساحة اسم التطبيق مطلوبة.
 msg_invalid_app_namespace	مساحة اسم التطبيق غير صالحة.
 msg_too_many_unlock_attempts	محاولات فتح كثيرة جدًا. حاول مرة أخرى بعد قليل.
 msg_wrong_password	كلمة المرور خاطئة، أو البيانات المحفوظة تالفة.
-msg_key_other_identity	هذا المفتاح الخاص يخص هوية أخرى.
-msg_identity_deleted	حُذفت الهوية من هذا الجهاز
+msg_key_other_identity	هذا المفتاح الخاص يخص حساب آخر.
+msg_identity_deleted	حُذف الحساب من هذا الجهاز
 msg_not_a_copy	هذا الملف ليس حساب GhalBol.
-msg_reveal_key_warning	أي شخص يملك هذا المفتاح يمكنه التحكم بهذه الهوية.
+msg_reveal_key_warning	أي شخص يملك هذا المفتاح يمكنه التحكم بهذا الحساب.
 msg_password_changed	تم تغيير كلمة المرور. صدّر نسخة احتياطية جديدة. النسخ الاحتياطية القديمة تبقى بكلمة المرور القديمة.
 msg_enter_current_and_new	أدخل كلمة المرور الحالية وكلمة مرور جديدة.
 msg_passwords_do_not_match	كلمة المرور الجديدة وتأكيدها غير متطابقين.
