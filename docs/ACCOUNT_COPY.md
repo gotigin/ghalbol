@@ -47,7 +47,8 @@ Code: `account_copy.rs` (format), `host/account_copy.rs` (what the app calls), `
 - The app writes a new copy within a minute after every sign-in and after somebody was added, renamed, removed, blocked or unblocked, or a setting changed, and for new messages at most once an hour. Then it tells Android, which decides when to send it: about every four hours, over any network, and as a rule while the phone is charging. No app can make it earlier. Someone who removes the app before that has only the account file, or gets an older account back from Google. So a new account whose only copy is the Google one goes on to **Getting your account back**, which says that nothing is saved yet and offers a file. "Last saved" there is when Android took the copy; whether it has arrived at Google, Android does not say.
 - Nothing is handed over unless Android encrypts the backup with the screen lock (`FLAG_CLIENT_SIDE_ENCRYPTION_ENABLED`, Android 9) or copies straight to a new phone. Without a screen lock, the choice and Settings say so, and once there is one the app tells Android again.
 - `onFullBackup` is empty, so `adb backup` and phone movers get no files.
-- Switching the copy off, or deleting the identity, removes it from Google with the next backup.
+- An account that is opened from the Google copy goes on being copied, with messages if they were in it. So people added later and a changed password reach Google too.
+- Switching the copy off, or deleting the identity, removes it from Google with the next backup (`copy/unwanted` tells the agent). Without that sign a missing copy removes nothing: Android also makes backups while a copy that came back still waits for its password.
 
 To try it on a device:
 

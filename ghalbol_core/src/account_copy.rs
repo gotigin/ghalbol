@@ -133,7 +133,13 @@ fn account_json(cfg: &StorageConfig, messages: bool) -> Result<Value, String> {
         })
         .collect();
     let settings = preferences_v1::export_for_copy(cfg).map_err(|e| e.to_string())?;
-    Ok(json!({ "contacts": contacts, "settings": settings }))
+    Ok(json!({ "contacts": contacts, "settings": settings, "messages": messages }))
+}
+
+/// Whether the copy was to take messages along, also when there were none yet. Copies of 1.1.0 do
+/// not say.
+pub(crate) fn wants_messages(account: &Value) -> bool {
+    account["messages"] == true
 }
 
 /// Chats as `{conversation: [message, …]}`, sealed, at most `max_bytes` long. When not all fit,
@@ -345,6 +351,7 @@ impl GoogleFiles {
         now_ms: i64,
     ) -> Result<(), String> {
         let copy = copy_now(cfg, ident, messages, GOOGLE_MAX_BYTES, now_ms)?;
+        remove(&self.unwanted())?;
         write_atomic(&self.account(), &copy.account).map_err(|e| e.to_string())?;
         match copy.messages {
             Some(m) => write_atomic(&self.messages(), &write_parts(&[(MESSAGES, &m)])).map_err(|e| e.to_string()),
@@ -352,8 +359,15 @@ impl GoogleFiles {
         }
     }
 
+    /// There while no copy is wanted. Only then does the agent delete what the backup holds: a missing
+    /// copy alone can also mean that the one Google gave back has not been opened yet.
+    fn unwanted(&self) -> PathBuf {
+        self.dir.join("unwanted")
+    }
+
     /// The agent then deletes what the backup holds.
     pub(crate) fn clear(&self) -> Result<(), String> {
+        write_atomic(&self.unwanted(), b"1").map_err(|e| e.to_string())?;
         remove(&self.account())?;
         remove(&self.messages())?;
         // It spoke of the copy that is gone now.

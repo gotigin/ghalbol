@@ -201,8 +201,7 @@ msg_reveal_key_warning	Wer diesen Schlüssel hat, kann diese Identität kontroll
 msg_password_changed	Passwort geändert. Exportieren Sie eine neue Sicherung. Ältere Sicherungen nutzen weiterhin das alte Passwort.
 msg_enter_current_and_new	Geben Sie das aktuelle und ein neues Passwort ein.
 msg_passwords_do_not_match	Neues Passwort und Bestätigung stimmen nicht überein.
-msg_choose_different_password	Wählen Sie ein anderes Passwort.
-msg_password_advice	Mindestens 8 Zeichen verwenden. Einige Wörter ohne Zusammenhang sind leicht zu merken und schwer zu erraten.
+msg_password_advice	Einige Wörter ohne Zusammenhang sind leicht zu merken und schwer zu erraten.
 msg_still_changing_password	Passwort wird noch geändert…
 msg_unlock_to_send	Entsperren Sie, um Nachrichten zu senden.
 msg_unlock_app_to_send	Entsperren Sie die App, um Nachrichten zu senden.

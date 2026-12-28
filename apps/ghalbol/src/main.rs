@@ -172,9 +172,6 @@ pub struct App {
     /// Unlock screen: "Forgot password?" was tapped, and what is possible is shown.
     #[rust]
     forgot: bool,
-    /// Unlock screen: the error in red, in the chosen language.
-    #[rust]
-    identity_problem: String,
     /// Unlock screen: "Delete identity" was tapped. Asks first, and offers to show the private key.
     #[rust]
     confirm_delete: bool,

@@ -16,7 +16,7 @@ Settings → **Change password**
 1. User taps **Change password**.
 2. The password sheet (`host::change_password`)
    prompts for **current password**, **new password**, and **confirm new password**.
-3. Client-side checks: current + new non-empty, new == confirm, new != current.
+3. Client-side checks: current + new non-empty, new == confirm. Any new password will do.
 4. Native [`change_password_v1`](../ghalbol_core/src/storage.rs) verifies the current
    password unlocks the keystore, rewraps the same secret under the new password
    (`create_keystore_v1_from_secret_with_algorithm`), and atomically saves it.

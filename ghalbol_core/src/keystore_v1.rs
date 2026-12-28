@@ -488,15 +488,16 @@ pub fn unlock_keystore_v1(
     Ok(id)
 }
 
-/// Until 1.1.0 a phone's keyboard began each sentence of a password with a capital while the
-/// password was shown, but not while it was hidden. Both are the same to the person who typed it.
+/// Until 1.1.0 a phone's keyboard changed a password while it was shown, but not while it was hidden:
+/// each sentence began with a capital, and two spaces became a full stop and a space. Both are the
+/// same to the person who typed them.
 fn decrypt_identity(
     password: &str,
     keystore: &KeystoreV1,
     algorithm: IdentityAlgorithm,
 ) -> Result<DecryptedIdentity, KeystoreError> {
     let mut opened = decrypt_identity_exactly(password, keystore, algorithm);
-    for other in other_keyboard_capitals(password) {
+    for other in as_a_keyboard_changes_it(password) {
         if !matches!(opened, Err(KeystoreError::Decrypt)) {
             break;
         }
@@ -505,9 +506,26 @@ fn decrypt_identity(
     opened
 }
 
+/// `password` with and without what such a keyboard does. Leaves out `password` itself: nothing else
+/// is tried for one that has nothing of the kind.
+fn as_a_keyboard_changes_it(password: &str) -> Vec<Zeroizing<String>> {
+    let mut others: Vec<Zeroizing<String>> = Vec::new();
+    for text in [password.to_string(), password.replace("  ", ". ")].map(Zeroizing::new) {
+        let capitals = other_capitals(&text);
+        for with_stop in [text].into_iter().chain(capitals) {
+            let with_spaces = Zeroizing::new(with_stop.replace(". ", "  "));
+            for other in [with_stop, with_spaces] {
+                if other.as_str() != password && !others.contains(&other) {
+                    others.push(other);
+                }
+            }
+        }
+    }
+    others
+}
+
 /// `password` with and without a capital at the beginning, and at the beginning of each sentence.
-/// Leaves out `password` itself: nothing else is tried for one that has no such letter.
-fn other_keyboard_capitals(password: &str) -> Vec<Zeroizing<String>> {
+fn other_capitals(password: &str) -> Vec<Zeroizing<String>> {
     let with = |capital: bool, only_first: bool| {
         let mut out = Zeroizing::new(String::with_capacity(password.len() + 8));
         let (mut begins, mut sentence_over, mut first) = (true, false, true);
@@ -526,14 +544,7 @@ fn other_keyboard_capitals(password: &str) -> Vec<Zeroizing<String>> {
         }
         out
     };
-    let mut others: Vec<Zeroizing<String>> = Vec::new();
-    for (capital, only_first) in [(true, false), (false, false), (true, true), (false, true)] {
-        let other = with(capital, only_first);
-        if other.as_str() != password && !others.contains(&other) {
-            others.push(other);
-        }
-    }
-    others
+    [(true, false), (false, false), (true, true), (false, true)].map(|(c, f)| with(c, f)).into()
 }
 
 fn decrypt_identity_exactly(
@@ -630,7 +641,7 @@ mod tests {
     }
 
     #[test]
-    fn capitals_that_a_keyboard_adds_do_not_lock_the_owner_out() {
+    fn what_a_keyboard_changes_does_not_lock_the_owner_out() {
         let kdf = || Some(KeystoreV1KdfParams { salt: vec![7; 16], m_cost_kib: 8 * 1024, t_cost: 1, p_cost: 1 });
         for (chosen, typed) in [
             ("Mango. Tree lamp", "mango. tree lamp"),
@@ -638,6 +649,9 @@ mod tests {
             ("mango. tree lamp", "Mango. tree lamp"),
             ("Mango. tree lamp", "mango. tree lamp"),
             ("Émile? Oui", "émile? oui"),
+            ("River. Lamp", "river  lamp"),
+            ("river  lamp", "River. Lamp"),
+            ("River  lamp", "river. lamp"),
         ] {
             let (ks, id) = create_keystore_v1(chosen, kdf()).unwrap();
             let opened = unlock_keystore_v1(typed, &ks).unwrap();
@@ -647,8 +661,10 @@ mod tests {
         for wrong in ["mango. tree lamp", "MANGO. TREE LAMP", "mango. tree Lamp!", "mango tree Lamp"] {
             assert!(matches!(unlock_keystore_v1(wrong, &ks), Err(KeystoreError::Decrypt)), "{wrong}");
         }
-        assert!(other_keyboard_capitals("7 नदी दीपक").is_empty());
-        assert_eq!(other_keyboard_capitals("river lamp").len(), 1);
+        assert_eq!(as_a_keyboard_changes_it("river  lamp").len(), 5);
+        assert!(as_a_keyboard_changes_it("7 नदी दीपक").is_empty());
+        assert_eq!(as_a_keyboard_changes_it("river lamp").len(), 1);
+        assert!(as_a_keyboard_changes_it("a. b  c. d  e").len() < 20);
     }
 
     #[test]
