@@ -443,6 +443,16 @@ old_delete	Tirtir akoonkii hore
 old_delete_body	Akoonkaagii hore waa laga tirtiri doonaa qalabkan iyo kaydkaaga Google. Cidna dib uma celin karto, xitaa annagu. Faylka akoonka ee aad kaydsatay weli wuu furayaa.
 copy_delete_waits	Telefoonkaagu wuxuu tirtiraa koobigii hore ee Google marka uu kaydka xiga sameeyo, badanaa saacado yar gudahood. Ilaa markaas hay app-ka, haddii kale akoonkii hore wuu soo noqon karaa.
 copy_delete_done	Koobigii hore ee Google waa la tirtiray.
+contacts_export	Dhoofi xiriirada
+contacts_import	Soo geli xiriirada
+contacts_export_body	Xiriiradaada u qaado akoon cusub. Faylku wuxuu hayaa magacyadooda, sida loola xiriiro iyo cidda aad xannibtay. Ma hayo fariimo iyo wax furaya akoonkaaga toona.\n\nU dooro faylka eray sir ah. Koodhka soo celinta ee akoonkan ayaa sidoo kale furaya.
+contacts_saved	Xiriirada faylka ku jira: {n}. Akoonkaaga cusub, fur Dejinta oo dooro “{import}”.
+contacts_import_body	Dooro fayl lagu sameeyay “{export}”. Magacyada aad horeba halkan ugu haysato sidooda ayay ahaanayaan.
+contacts_open_body	Geli erayga sirta ah ee faylkan, ama koodhka soo celinta ee akoonka uu ka yimid.
+contacts_done	Xiriirada la daray: {n}. Horeba halkan u joogay: {m}.
+contacts_new_person	Xiriiradaadu waxay garanayaan oo keliya akoonkaagii hore. U qor oo u sheeg cidda aad tahay: waxay arkayaan qof cusub, oo ay ku dari karaan.
+contacts_first	Si aad xiriiradaada u qaadato, marka hore dib u noqo, fur akoonkaagii hore oo Dejinta ka dooro “{export}”. Tani waxay u baahan tahay eraygiisa sirta ah ama koodhkiisa soo celinta.
+msg_not_contacts_file	Faylkaas ma hayo xiriiro GhalBol ah.
 msg_code_wrong	Koodhku weli sax ma aha. Isbarbar dhig sadarka {line} iyo waxaad qortay.
 msg_code_other	Koodhkani wuxuu leeyahay akoon kale.
 old_ask	Soo celi fariimihii hore

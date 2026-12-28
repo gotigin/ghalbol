@@ -443,6 +443,16 @@ old_delete	Ħassar il-kont il-qadim
 old_delete_body	Il-kont il-qadim tiegħek se jitħassar minn dan l-apparat u mill-backup tiegħek ta' Google. Ħadd ma jista' jreġġa' dan lura, lanqas aħna. Fajl tal-kont li ssejvjajt xorta jiftħu.
 copy_delete_waits	It-telefon tiegħek iħassar il-kopja l-qadima għand Google mal-backup li jmiss, normalment fi ftit sigħat. Żomm l-app sa dak iż-żmien, inkella l-kont il-qadim jista' jerġa' lura.
 copy_delete_done	Il-kopja l-qadima għand Google tħassret.
+contacts_export	Esporta l-kuntatti
+contacts_import	Importa l-kuntatti
+contacts_export_body	Ħu l-kuntatti tiegħek miegħek f'kont ġdid. Il-fajl fih isimhom, kif tilħaqhom u lil min imblukkajt. Ma fihx messaġġi u lanqas xi ħaġa li tiftaħ il-kont tiegħek.\n\nAgħżel password għall-fajl. Jiftħu wkoll il-kodiċi tal-irkupru ta' dan il-kont.
+contacts_saved	Kuntatti fil-fajl: {n}. Fil-kont il-ġdid tiegħek, iftaħ l-Għażliet u agħżel “{import}”.
+contacts_import_body	Agħżel fajl li sar b'“{export}”. L-ismijiet li diġà għandek hawn jibqgħu kif inhuma.
+contacts_open_body	Daħħal il-password ta' dan il-fajl, jew il-kodiċi tal-irkupru tal-kont li ġie minnu.
+contacts_done	Kuntatti miżjuda: {n}. Diġà hawn: {m}.
+contacts_new_person	Il-kuntatti tiegħek jafu biss il-kont il-qadim tiegħek. Iktbilhom u għidilhom min int: huma jaraw persuna ġdida, li jistgħu jżidu.
+contacts_first	Biex tieħu l-kuntatti miegħek, l-ewwel mur lura, iftaħ il-kont il-qadim u agħżel “{export}” fl-Għażliet. Għal dan trid il-password jew il-kodiċi tal-irkupru tiegħu.
+msg_not_contacts_file	Dak il-fajl ma fihx kuntatti ta' GhalBol.
 msg_code_wrong	Il-kodiċi għadu mhux tajjeb. Qabbel il-linja {line} ma' dak li ktibt.
 msg_code_other	Dan il-kodiċi huwa ta' kont ieħor.
 old_ask	Ġib lura l-messaġġi l-qodma

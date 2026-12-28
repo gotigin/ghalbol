@@ -443,6 +443,16 @@ old_delete	Fshi llogarinë e vjetër
 old_delete_body	Llogaria juaj e vjetër do të fshihet nga kjo pajisje dhe nga kopja juaj rezervë e Google. Askush nuk mund ta zhbëjë këtë, as ne. Një skedar i llogarisë që keni ruajtur e hap ende.
 copy_delete_waits	Telefoni juaj e fshin kopjen e vjetër te Google me kopjen rezervë të radhës, zakonisht brenda pak orësh. Mbajeni aplikacionin deri atëherë, përndryshe llogaria e vjetër mund të kthehet.
 copy_delete_done	Kopja e vjetër te Google u fshi.
+contacts_export	Eksporto kontaktet
+contacts_import	Importo kontakte
+contacts_export_body	Merrini kontaktet me vete në një llogari të re. Skedari përmban emrat e tyre, si t'i kontaktoni dhe kë keni bllokuar. Nuk përmban mesazhe dhe asgjë që hap llogarinë tuaj.\n\nZgjidhni një fjalëkalim për skedarin. E hap edhe kodi i rikuperimit i kësaj llogarie.
+contacts_saved	Kontakte në skedar: {n}. Në llogarinë e re, hapni Cilësimet dhe zgjidhni “{import}”.
+contacts_import_body	Zgjidhni një skedar të krijuar me “{export}”. Emrat që keni tashmë këtu mbeten siç janë.
+contacts_open_body	Shkruani fjalëkalimin e këtij skedari, ose kodin e rikuperimit të llogarisë nga vjen.
+contacts_done	Kontakte të shtuara: {n}. Tashmë këtu: {m}.
+contacts_new_person	Kontaktet tuaja njohin vetëm llogarinë tuaj të vjetër. Shkruajuni dhe thuajuni kush jeni: ata shohin një person të ri, të cilin mund ta shtojnë.
+contacts_first	Për t'i marrë kontaktet me vete, së pari kthehuni prapa, hapni llogarinë e vjetër dhe zgjidhni “{export}” te Cilësimet. Për këtë duhet fjalëkalimi ose kodi i saj i rikuperimit.
+msg_not_contacts_file	Ai skedar nuk përmban kontakte GhalBol.
 msg_code_wrong	Kodi nuk është ende i saktë. Krahasoni rreshtin {line} me atë që keni shkruar.
 msg_code_other	Ky kod i përket një llogarie tjetër.
 old_ask	Kthe mesazhet e vjetra

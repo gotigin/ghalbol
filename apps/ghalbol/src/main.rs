@@ -28,6 +28,7 @@ mod app_camera;
 mod app_chat;
 mod app_chat_list;
 mod app_code;
+mod app_contacts_file;
 mod app_copies;
 mod app_contact;
 mod app_fingerprint;
@@ -60,6 +61,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, MissingPermissions, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
+use app_contacts_file::ContactsFile;
 use app_voice_note::VoiceNotes;
 use app_live::LiveChat;
 use app_search::MessageSearch;
@@ -388,6 +390,8 @@ pub struct App {
     seen_answered: f64,
     #[rust]
     hub_history: HubHistoryStack,
+    #[rust]
+    contacts_file: ContactsFile,
     #[rust]
     history_suppress: bool,
     /// Skip `apply_shell_layout` redraw when chrome flags/walks are unchanged.

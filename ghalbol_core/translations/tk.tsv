@@ -421,6 +421,16 @@ old_delete	Köne hasaby poz
 old_delete_body	Köne hasabyňyz bu enjamdan we Google ätiýaçlyk nusgaňyzdan pozular. Muny hiç kim yzyna gaýtaryp bilmez, hatda biz hem. Saklan hasap faýlyňyz ony şonda-da açar.
 copy_delete_waits	Telefonyňyz Google-daky köne nusgany indiki ätiýaçlyk nusga bilen pozýar, adatça birnäçe sagadyň içinde. Şoňa çenli programmany saklaň, ýogsam köne hasap gaýdyp gelip biler.
 copy_delete_done	Google-daky köne nusga pozuldy.
+contacts_export	Kontaktlary eksport et
+contacts_import	Kontaktlary import et
+contacts_export_body	Kontaktlaryňyzy täze hasaba özüňiz bilen alyp gidiň. Faýlda olaryň atlary, olar bilen nädip habarlaşmaly we kimi blokländigiňiz bar. Onda habarlar we hasabyňyzy açýan hiç zat ýok.\n\nFaýl üçin parol saýlaň. Şu hasabyň dikeltmek kody hem ony açýar.
+contacts_saved	Faýldaky kontaktlar: {n}. Täze hasabyňyzda Sazlamalary açyň we “{import}” saýlaň.
+contacts_import_body	“{export}” bilen edilen faýly saýlaň. Bu ýerde eýýäm bar bolan atlar bolşy ýaly galýar.
+contacts_open_body	Bu faýlyň parolyny ýa-da onuň gelen hasabynyň dikeltmek koduny giriziň.
+contacts_done	Goşulan kontaktlar: {n}. Eýýäm şu ýerde: {m}.
+contacts_new_person	Kontaktlaryňyz diňe köne hasabyňyzy tanaýar. Olara ýazyň we kimdigiňizi aýdyň: olar goşup biljek täze adamy görýärler.
+contacts_first	Kontaktlary alyp gitmek üçin ilki yza gaýdyň, köne hasabyňyzy açyň we Sazlamalarda “{export}” saýlaň. Munuň üçin onuň paroly ýa-da dikeltmek kody gerek.
+msg_not_contacts_file	Ol faýlda GhalBol kontaktlary ýok.
 msg_code_wrong	Kod entek dogry däl. {line}-nji setiri ýazyp alanyňyz bilen deňeşdiriň.
 msg_code_other	Bu kod başga hasaba degişli.
 old_ask	Köne habarlary yzyna al

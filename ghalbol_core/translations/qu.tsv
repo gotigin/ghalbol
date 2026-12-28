@@ -443,6 +443,16 @@ old_delete	Ñawpa cuentata pichay
 old_delete_body	Ñawpa cuentaykiqa kay antachamanta Google waqaychasqaykimantapas pichasqam kanqa. Manam pipas kutichiyta atinchu, ñuqaykupas manam. Waqaychasqayki cuenta willañiqiqa kichanraqmi.
 copy_delete_waits	Telefonoykiqa Googlepi ñawpa kopiata qatiq waqaychaywan pichan, yaqa sapa kutim iskay kimsa horakunallapi. Chaykama ama aplicacionta qichuychu, mana chayqa ñawpa cuentaqa kutimunmanmi.
 copy_delete_done	Googlepi ñawpa kopiaqa pichasqañam.
+contacts_export	Kontaktokunata willañiqiman hurquy
+contacts_import	Kontaktokunata willañiqimanta apamuy
+contacts_export_body	Kontaktoykikunata musuq cuentaman apakuy. Willañiqipi kachkan sutinkuna, imayna paykunawan rimanaykipaq, pitachus hark'arqanki chaypas. Manan willakuykuna kanchu, nitaq cuentaykita kichaq imapas.\n\nWillañiqipaq pakasqa simita akllay. Kay cuentapa kutichiq codigonpas kichanmi.
+contacts_saved	Willañiqipi kontaktokuna: {n}. Musuq cuentaykipi Allichanakunata kichay, hinaspa “{import}” akllay.
+contacts_import_body	“{export}” nisqawan ruwasqa willañiqita akllay. Kaypi ñam kaq sutikunaqa hinallam qhipanku.
+contacts_open_body	Kay willañiqipa pakasqa siminta qillqay, utaq maymantam hamurqan chay cuentapa kutichiq codigonta.
+contacts_done	Yapasqa kontaktokuna: {n}. Kaypi ñam karqan: {m}.
+contacts_new_person	Kontaktoykikunaqa ñawpa cuentallaykitam riqsinku. Paykunaman qillqay, pim kanki chayta niy: musuq runatam rikunku, yapayta atinku.
+contacts_first	Kontaktoykikunata apakunaykipaqqa, ñawpaqta kutiy, ñawpa cuentaykita kichay, hinaspa Allichanakunapi “{export}” akllay. Chaypaqqa pakasqa simin utaq kutichiq codigon necesitakun.
+msg_not_contacts_file	Chay willañiqipi manan GhalBol kontaktokuna kanchu.
 msg_code_wrong	Codigoqa manaraqmi allinchu. {line} siq'ita qillqasqaykiwan tupachiy.
 msg_code_other	Kay codigoqa huk cuentapam.
 old_ask	Ñawpa willaykunata kutichimuy

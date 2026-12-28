@@ -130,14 +130,14 @@ impl App {
         let mut hint = if deleting {
             i18n::tr("delete_identity_warning")
         } else if deleting_copy {
-            i18n::tr("old_delete_body")
+            format!("{}\n\n{}", i18n::tr("old_delete_body"), crate::app_contacts_file::take_contacts_along())
         } else if forgot {
             let lines = [i18n::tr("no_reset"), i18n::tr("copy_settings_note"), i18n::tr("code_opens")];
             lines.join("\n\n")
         } else if creating {
             let new = format!("{} {}", i18n::tr("hint_create"), i18n::tr("no_reset"));
             let deletion = host::google_deletion(&self.namespace);
-            let old = if self.left_an_old_one() { Some(i18n::tr("fresh_body")) } else { deletion.map(crate::app_copies::deletion_line) };
+            let old = if self.left_an_old_one() { Some(format!("{}\n\n{}", i18n::tr("fresh_body"), crate::app_contacts_file::take_contacts_along())) } else { deletion.map(crate::app_copies::deletion_line) };
             old.map_or(new.clone(), |old| format!("{old}\n\n{new}"))
         } else if by_code {
             let mut lines = vec![i18n::tr("code_enter")];
@@ -210,6 +210,7 @@ impl App {
             (ids!(again_row), chosen),
             (ids!(unlock_button), !forgot && !deleting_copy),
             (ids!(own_key_button), forgot),
+            (ids!(delete_export_button), deleting && !self.only_chat),
             (ids!(code_button), (forgot || setup) && !by_code),
             (ids!(code_row), by_code),
         ] {
@@ -801,6 +802,7 @@ impl App {
 
     /// Show the password screen again for the current question, with nothing typed.
     pub(crate) fn reset_unlock_screen(&mut self, cx: &mut Cx) {
+        self.contacts_file.after_unlock = false;
         self.clear_unlock_fields(cx);
         self.show_identity_status(cx, "");
         if let Some(algorithm) = host::stored_algorithm(&self.namespace) {
@@ -1217,6 +1219,7 @@ impl App {
                 self.clear_unlock_fields(cx);
                 if !self.offer_for_new_account(cx) {
                     self.show_hub(cx, &public_key_hex, "");
+                    self.export_after_unlock(cx);
                 }
             }
             crate::bg_jobs::UnlockOutcome::Session {
@@ -1256,6 +1259,7 @@ impl App {
                 }
                 let offer = self.offer_password.is_empty() && host::offers_due(&self.namespace).0;
                 self.show_hub(cx, &pk, &net_status);
+                self.export_after_unlock(cx);
                 // An invitation or a chat that was tapped goes first.
                 if offer && !self.only_chat && self.page.is_empty() && self.open_peer.is_empty() {
                     self.offer_code(cx);
@@ -1521,6 +1525,7 @@ impl App {
         self.add_pk.clear();
         self.add_alias.clear();
         self.contact_rows = None;
+        self.contacts_file = Default::default();
         self.search.clear();
         self.forget_search();
         script_eval!(cx, {
@@ -1673,10 +1678,10 @@ impl App {
         let show_scan = page == "scan";
         let show_paste = matches!(
             page,
-            "join" | "key" | "password" | "invite" | "biometric" | "code"
+            "join" | "key" | "password" | "invite" | "biometric" | "code" | crate::app_contacts_file::OPEN
         );
-        let show_pk = page == "password";
-        let show_alias = matches!(page, "about" | "password" | "rename");
+        let show_pk = matches!(page, "password" | crate::app_contacts_file::EXPORT);
+        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::EXPORT);
         let [paste_secret, pk_secret, _] = secret_fields(page);
         let title_sync = title.clone();
         let body_sync = body.clone();
@@ -1745,7 +1750,7 @@ impl App {
             }
         }
         self.set_screen(cx, "sheet");
-        if paste_secret {
+        if paste_secret || pk_secret {
             self.password_page = page.to_string();
         }
         self.record_hub_nav();
@@ -1868,6 +1873,7 @@ impl App {
                 &i18n::phrase(&lang, "show_key"),
             ),
             "copies" | "copies_kept" => self.open_copies_page(cx, page),
+            page if page.starts_with("contacts_") => self.open_contacts_file_page(cx, page),
             "code" | "code_new" | "code_shown" => self.open_code_page(cx, page),
             "background" => self.show_background_sheet(cx),
             "allow" => self.show_allow_sheet(cx),
@@ -2107,6 +2113,8 @@ impl App {
             Answer::SaveTo(id, uri) if id == android_pick::SAVED_FILE => {
                 self.save_file_to(cx, &uri);
             }
+            Answer::Picked(id, uri) if id == android_pick::CONTACTS_FILE => self.use_contacts_file(cx, &uri),
+            Answer::SaveTo(id, uri) if id == android_pick::CONTACTS_FILE => self.write_contacts_file(cx, &uri),
             Answer::SaveTo(id, uri) if id == android_pick::CODE_PAGE => self.save_code_page(cx, &uri),
             Answer::SaveTo(_, uri) => {
                 let bytes = std::mem::take(&mut self.file_to_save);
@@ -2156,7 +2164,8 @@ fn notice_time(words: &str) -> std::time::Duration {
 /// Which fields of a page hold a password: `paste_input`, `pk_input`, `alias_input`.
 fn secret_fields(page: &str) -> [bool; 3] {
     let changes_it = page == "password";
-    [changes_it || matches!(page, "key" | "biometric" | "code"), changes_it, changes_it]
+    let chosen = changes_it || page == crate::app_contacts_file::EXPORT;
+    [changes_it || matches!(page, "key" | "biometric" | "code" | crate::app_contacts_file::OPEN), chosen, chosen]
 }
 
 #[cfg(test)]

@@ -443,6 +443,16 @@ old_delete	Xóa tài khoản cũ
 old_delete_body	Tài khoản cũ của bạn sẽ bị xóa khỏi thiết bị này và khỏi bản sao lưu Google của bạn. Không ai có thể hoàn tác việc này, kể cả chúng tôi. Tệp tài khoản mà bạn đã lưu vẫn mở được tài khoản đó.
 copy_delete_waits	Điện thoại của bạn xóa bản sao cũ ở Google trong lần sao lưu tiếp theo, thường là trong vài giờ. Hãy giữ ứng dụng cho đến lúc đó, nếu không tài khoản cũ có thể quay lại.
 copy_delete_done	Bản sao cũ ở Google đã bị xóa.
+contacts_export	Xuất danh bạ
+contacts_import	Nhập danh bạ
+contacts_export_body	Mang danh bạ của bạn sang tài khoản mới. Tệp có tên của họ, cách liên lạc với họ và những người bạn đã chặn. Tệp không có tin nhắn và không có gì mở được tài khoản của bạn.\n\nChọn mật khẩu cho tệp. Mã khôi phục của tài khoản này cũng mở được tệp.
+contacts_saved	Liên hệ trong tệp: {n}. Trong tài khoản mới, hãy mở Cài đặt và chọn “{import}”.
+contacts_import_body	Chọn một tệp được tạo bằng “{export}”. Những tên bạn đã có ở đây vẫn giữ nguyên.
+contacts_open_body	Nhập mật khẩu của tệp này, hoặc mã khôi phục của tài khoản đã tạo ra nó.
+contacts_done	Liên hệ đã thêm: {n}. Đã có sẵn ở đây: {m}.
+contacts_new_person	Những người trong danh bạ chỉ biết tài khoản cũ của bạn. Hãy viết cho họ và nói bạn là ai: họ thấy một người mới, mà họ có thể thêm.
+contacts_first	Để mang danh bạ theo, trước tiên hãy quay lại, mở tài khoản cũ và chọn “{export}” trong Cài đặt. Việc này cần mật khẩu hoặc mã khôi phục của tài khoản đó.
+msg_not_contacts_file	Tệp đó không có liên hệ GhalBol.
 msg_code_wrong	Mã chưa đúng. Hãy so dòng {line} với những gì bạn đã chép.
 msg_code_other	Mã này thuộc về một tài khoản khác.
 old_ask	Lấy lại tin nhắn cũ

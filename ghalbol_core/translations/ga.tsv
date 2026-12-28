@@ -421,6 +421,16 @@ old_delete	Scrios an seanchuntas
 old_delete_body	Scriosfar do sheanchuntas ón ngléas seo agus ó do chúltaca Google. Ní féidir le duine ar bith é seo a chealú, ní féidir linne fiú. Osclaíonn comhad cuntais a shábháil tú é fós.
 copy_delete_waits	Scriosann d'fhón an tseanchóip ag Google leis an gcéad chúltaca eile, laistigh de chúpla uair an chloig de ghnáth. Coinnigh an aip go dtí sin, nó d'fhéadfadh an seanchuntas teacht ar ais.
 copy_delete_done	Tá an tseanchóip ag Google scriosta.
+contacts_export	Easpórtáil teagmhálaithe
+contacts_import	Iompórtáil teagmhálaithe
+contacts_export_body	Tabhair do theagmhálaithe leat chuig cuntas nua. Tá a n-ainmneacha, conas teagmháil a dhéanamh leo agus cé a bhac tú sa chomhad. Níl aon teachtaireacht ann ná aon rud a osclaíonn do chuntas.\n\nRoghnaigh pasfhocal don chomhad. Osclaíonn cód athshlánaithe an chuntais seo é freisin.
+contacts_saved	Teagmhálaithe sa chomhad: {n}. I do chuntas nua, oscail na Socruithe agus roghnaigh “{import}”.
+contacts_import_body	Roghnaigh comhad a rinneadh le “{export}”. Fanann na hainmneacha atá agat anseo cheana mar atá siad.
+contacts_open_body	Iontráil pasfhocal an chomhaid seo, nó cód athshlánaithe an chuntais ónar tháinig sé.
+contacts_done	Teagmhálaithe curtha leis: {n}. Anseo cheana: {m}.
+contacts_new_person	Níl aithne ag do theagmhálaithe ach ar do sheanchuntas. Scríobh chucu agus abair cé tú féin: feiceann siad duine nua, ar féidir leo a chur leis.
+contacts_first	Chun do theagmhálaithe a thabhairt leat, téigh siar ar dtús, oscail do sheanchuntas agus roghnaigh “{export}” sna Socruithe. Tá a phasfhocal nó a chód athshlánaithe ag teastáil chuige sin.
+msg_not_contacts_file	Níl aon teagmhálaithe GhalBol sa chomhad sin.
 msg_code_wrong	Níl an cód ceart fós. Cuir líne {line} i gcomparáid leis an méid a scríobh tú síos.
 msg_code_other	Baineann an cód seo le cuntas eile.
 old_ask	Faigh seanteachtaireachtaí ar ais

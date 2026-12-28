@@ -421,6 +421,16 @@ old_delete	Șterge contul vechi
 old_delete_body	Contul tău vechi va fi șters de pe acest dispozitiv și din backupul tău Google. Nimeni nu poate anula acest lucru, nici măcar noi. Un fișier al contului pe care l-ai salvat îl deschide în continuare.
 copy_delete_waits	Telefonul tău șterge copia veche de la Google la următorul backup, de obicei în câteva ore. Păstrează aplicația până atunci, altfel contul vechi poate reveni.
 copy_delete_done	Copia veche de la Google a fost ștearsă.
+contacts_export	Exportă contactele
+contacts_import	Importă contacte
+contacts_export_body	Ia-ți contactele cu tine într-un cont nou. Fișierul conține numele lor, cum să iei legătura cu ele și pe cine ai blocat. Nu conține mesaje și nimic care să îți deschidă contul.\n\nAlege o parolă pentru fișier. Îl deschide și codul de recuperare al acestui cont.
+contacts_saved	Contacte în fișier: {n}. În contul nou, deschide Setări și alege „{import}”.
+contacts_import_body	Alege un fișier făcut cu „{export}”. Numele pe care le ai deja aici rămân cum sunt.
+contacts_open_body	Introdu parola acestui fișier sau codul de recuperare al contului din care provine.
+contacts_done	Contacte adăugate: {n}. Erau deja aici: {m}.
+contacts_new_person	Contactele tale cunosc doar contul tău vechi. Scrie-le și spune cine ești: ele văd o persoană nouă, pe care o pot adăuga.
+contacts_first	Ca să îți iei contactele cu tine, mai întâi întoarce-te, deschide contul vechi și alege „{export}” în Setări. Pentru asta e nevoie de parola sau de codul lui de recuperare.
+msg_not_contacts_file	Acel fișier nu conține contacte GhalBol.
 msg_code_wrong	Codul nu este încă corect. Compară rândul {line} cu ce ai notat.
 msg_code_other	Acest cod aparține altui cont.
 old_ask	Recuperează mesajele vechi

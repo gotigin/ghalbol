@@ -421,6 +421,16 @@ old_delete	Ištrinti senąją paskyrą
 old_delete_body	Jūsų senoji paskyra bus ištrinta iš šio įrenginio ir iš jūsų Google atsarginės kopijos. Niekas negali to atšaukti, net ir mes. Jūsų išsaugotas paskyros failas ją vis tiek atidarys.
 copy_delete_waits	Telefonas ištrina senąją kopiją iš Google darydamas kitą atsarginę kopiją, paprastai per kelias valandas. Iki tol nepašalinkite programos, kitaip senoji paskyra gali sugrįžti.
 copy_delete_done	Senoji kopija iš Google ištrinta.
+contacts_export	Eksportuoti kontaktus
+contacts_import	Importuoti kontaktus
+contacts_export_body	Pasiimkite kontaktus į naują paskyrą. Faile yra jų vardai, kaip su jais susisiekti ir ką užblokavote. Jame nėra žinučių ir nieko, kas atidaro jūsų paskyrą.\n\nPasirinkite failo slaptažodį. Jį atidaro ir šios paskyros atkūrimo kodas.
+contacts_saved	Kontaktų faile: {n}. Naujoje paskyroje atidarykite nustatymus ir pasirinkite „{import}“.
+contacts_import_body	Pasirinkite failą, sukurtą naudojant „{export}“. Vardai, kuriuos čia jau turite, lieka tokie, kokie yra.
+contacts_open_body	Įveskite šio failo slaptažodį arba paskyros, iš kurios jis yra, atkūrimo kodą.
+contacts_done	Pridėta kontaktų: {n}. Jau čia: {m}.
+contacts_new_person	Jūsų kontaktai pažįsta tik jūsų senąją paskyrą. Parašykite jiems ir pasakykite, kas esate: jie mato naują žmogų, kurį gali pridėti.
+contacts_first	Norėdami pasiimti kontaktus, pirmiausia grįžkite, atidarykite senąją paskyrą ir nustatymuose pasirinkite „{export}“. Tam reikia jos slaptažodžio arba atkūrimo kodo.
+msg_not_contacts_file	Tame faile nėra GhalBol kontaktų.
 msg_code_wrong	Kodas dar neteisingas. Palyginkite {line} eilutę su tuo, ką užsirašėte.
 msg_code_other	Šis kodas priklauso kitai paskyrai.
 old_ask	Susigrąžinti senas žinutes

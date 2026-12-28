@@ -443,6 +443,16 @@ old_delete	Susa i-akhawunti endala
 old_delete_body	I-akhawunti yakho endala izosuswa kule divayisi nasesipeleni sakho se-Google. Akekho ongakuhlehlisa lokhu, ngisho nathi. Ifayela le-akhawunti olilondolozile lisayivula.
 copy_delete_waits	Ifoni yakho isusa ikhophi endala eku-Google ngesipele esilandelayo, ngokuvamile emahoreni ambalwa. Gcina uhlelo lokusebenza kuze kube yileso sikhathi, kungenjalo i-akhawunti endala ingabuya.
 copy_delete_done	Ikhophi endala ebiku-Google isusiwe.
+contacts_export	Thumela oxhumana nabo efayeleni
+contacts_import	Ngenisa oxhumana nabo efayeleni
+contacts_export_body	Hamba noxhumana nabo uye ku-akhawunti entsha. Ifayela linamagama abo, indlela yokubathola nalabo obavimbile. Alinayo imilayezo futhi alinalutho oluvula i-akhawunti yakho.\n\nKhetha iphasiwedi yefayela. Ikhodi yokubuyisela yale akhawunti nayo iyalivula.
+contacts_saved	Oxhumana nabo abasefayeleni: {n}. Ku-akhawunti yakho entsha, vula Izilungiselelo bese ukhetha okuthi “{import}”.
+contacts_import_body	Khetha ifayela elenziwe ngokuthi “{export}”. Amagama osunawo lapha ahlala enjalo.
+contacts_open_body	Faka iphasiwedi yaleli fayela, noma ikhodi yokubuyisela ye-akhawunti elivela kuyo.
+contacts_done	Oxhumana nabo abengeziwe: {n}. Asebelapha: {m}.
+contacts_new_person	Oxhumana nabo bazi i-akhawunti yakho endala kuphela. Babhalele futhi usho ukuthi ungubani: babona umuntu omusha, abangamengeza.
+contacts_first	Ukuze uhambe noxhumana nabo, qala ubuyele emuva, vula i-akhawunti yakho endala bese ukhetha okuthi “{export}” Ezilungiselelweni. Lokhu kudinga iphasiwedi yayo noma ikhodi yayo yokubuyisela.
+msg_not_contacts_file	Lelo fayela alinabo oxhumana nabo be-GhalBol.
 msg_code_wrong	Ikhodi ayikalungi. Qhathanisa umugqa {line} nalokho okubhalile.
 msg_code_other	Le khodi ingeyenye i-akhawunti.
 old_ask	Buyisa imilayezo emidala

@@ -170,7 +170,7 @@ Code: `ghalbol_core/src/recovery_code.rs`, `apps/ghalbol/src/app_code.rs`, `by_c
 
 - **Use my account file**, with the password that the file was saved with.
 - **Use my recovery code**, or **Import an existing key** with its algorithm, and a new password.
-- **Start with a new account.** The account here is put aside, not deleted: `keystore_v1.aside-<time>.json` and its preferences, locked as they were; chats and contacts keep their own sealed files. This happens only when the new account is made, so Back or closing the app changes nothing (`host::start_over`). When somebody later types the old password on the unlock screen, or uses the old account's code or key, the two change places. What was put aside of an account goes when that account is open again or deleted.
+- **Start with a new account.** The account here is put aside, not deleted: `keystore_v1.aside-<time>.json` and its preferences, locked as they were; chats and contacts keep their own sealed files. This happens only when the new account is made, so Back or closing the app changes nothing (`host::start_over`). When somebody later types the old password on the unlock screen, or uses the old account's code or key, the two change places. What was put aside of an account goes when that account is open again or deleted. A file with the old account's contacts can be imported into the new one ([ACCOUNT_COPY.md](ACCOUNT_COPY.md#contacts-for-a-new-account)).
 
 The app can be stopped between saving a changed password and saying so. The salt of the new lock is noted first (`untold_lock` in the preferences); if the next start finds that lock and nobody was told, the unlock screen says that the password is changed.
 
@@ -185,6 +185,7 @@ Nothing leaves the device unless the person chose it, and we never receive it.
 | Export type | Password to view/use | Contents |
 |-------------|----------------------|----------|
 | **Copy of the account** (Google backup or file) | The app password it was made with, or the private key and its algorithm | Identity, contacts, settings, and messages if included |
+| **Contacts** (file) | A password chosen for the file, or the recovery code of the account that made it | Names, public keys, blocked people; no key of the account |
 | **Private key (hex)** | Required to reveal | 64-hex secret via **Show private key** |
 
 **Warning (show in UI and docs):**
@@ -198,6 +199,7 @@ Anyone with this identity backup or private key can fully control your communica
 - 64-hex secret + new app password (first-time setup only)
 - A copy of the account + its password, or the private key, its algorithm and a new password (first-time setup only)
 - A keystore backup of earlier versions + its password (first-time setup only)
+- A contacts file, into the open account (Settings)
 
 Restores the same public key, peer identity, and sync authority on the new device.
 

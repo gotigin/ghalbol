@@ -421,6 +421,16 @@ old_delete	Burahin ang lumang account
 old_delete_body	Buburahin ang luma mong account sa device na ito at sa iyong Google backup. Walang makakapagbalik nito, kahit kami. Mabubuksan pa rin ito ng file ng account na na-save mo.
 copy_delete_waits	Binubura ng telepono mo ang lumang kopya sa Google kasabay ng susunod na backup, karaniwang sa loob ng ilang oras. Huwag munang alisin ang app, dahil puwedeng bumalik ang lumang account.
 copy_delete_done	Nabura na ang lumang kopya sa Google.
+contacts_export	I-export ang mga contact
+contacts_import	Mag-import ng mga contact
+contacts_export_body	Dalhin ang mga contact mo sa bagong account. Nasa file ang mga pangalan nila, kung paano sila maaabot, at kung sino ang na-block mo. Wala itong mga mensahe at wala ring anumang magbubukas sa account mo.\n\nPumili ng password para sa file. Mabubuksan din ito ng recovery code ng account na ito.
+contacts_saved	Mga contact sa file: {n}. Sa bago mong account, buksan ang Mga setting at piliin ang “{import}”.
+contacts_import_body	Pumili ng file na ginawa gamit ang “{export}”. Hindi magbabago ang mga pangalang nandito na.
+contacts_open_body	Ilagay ang password ng file na ito, o ang recovery code ng account na pinanggalingan nito.
+contacts_done	Mga contact na idinagdag: {n}. Nandito na: {m}.
+contacts_new_person	Ang luma mong account lang ang kilala ng mga contact mo. Sulatan sila at sabihin kung sino ka: bagong tao ang makikita nila, na puwede nilang idagdag.
+contacts_first	Para madala ang mga contact mo, bumalik muna, buksan ang luma mong account at piliin ang “{export}” sa Mga setting. Kailangan dito ang password o recovery code nito.
+msg_not_contacts_file	Walang mga contact ng GhalBol ang file na iyon.
 msg_code_wrong	Hindi pa tama ang code. Ikumpara ang linya {line} sa isinulat mo.
 msg_code_other	Sa ibang account ang code na ito.
 old_ask	Ibalik ang mga lumang mensahe

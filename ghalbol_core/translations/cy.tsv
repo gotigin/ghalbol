@@ -421,6 +421,16 @@ old_delete	Dileu'r hen gyfrif
 old_delete_body	Bydd eich hen gyfrif yn cael ei ddileu o'r ddyfais hon ac o'ch copi wrth gefn Google. Ni all neb ddadwneud hyn, ddim hyd yn oed ni. Bydd ffeil gyfrif a gadwoch yn dal i'w agor.
 copy_delete_waits	Mae eich ffôn yn dileu'r hen gopi yn Google gyda'i gopi wrth gefn nesaf, fel arfer o fewn ychydig oriau. Cadwch yr ap tan hynny, neu gall yr hen gyfrif ddod yn ôl.
 copy_delete_done	Mae'r hen gopi yn Google wedi'i ddileu.
+contacts_export	Allforio cysylltiadau
+contacts_import	Mewnforio cysylltiadau
+contacts_export_body	Ewch â'ch cysylltiadau gyda chi i gyfrif newydd. Mae'r ffeil yn cynnwys eu henwau, sut i'w cyrraedd a phwy rydych wedi'u rhwystro. Nid yw'n cynnwys negeseuon na dim sy'n agor eich cyfrif.\n\nDewiswch gyfrinair i'r ffeil. Mae cod adfer y cyfrif hwn yn ei hagor hefyd.
+contacts_saved	Cysylltiadau yn y ffeil: {n}. Yn eich cyfrif newydd, agorwch y Gosodiadau a dewis “{import}”.
+contacts_import_body	Dewiswch ffeil a wnaed gyda “{export}”. Bydd yr enwau sydd gennych yma eisoes yn aros fel y maent.
+contacts_open_body	Rhowch gyfrinair y ffeil hon, neu god adfer y cyfrif y daw ohono.
+contacts_done	Cysylltiadau a ychwanegwyd: {n}. Yma eisoes: {m}.
+contacts_new_person	Dim ond eich hen gyfrif y mae eich cysylltiadau'n ei adnabod. Ysgrifennwch atynt a dweud pwy ydych chi: maent yn gweld person newydd y gallant ei ychwanegu.
+contacts_first	I fynd â'ch cysylltiadau gyda chi, ewch yn ôl yn gyntaf, agorwch eich hen gyfrif a dewis “{export}” yn y Gosodiadau. Mae angen ei gyfrinair neu ei god adfer.
+msg_not_contacts_file	Nid yw'r ffeil honno'n cynnwys cysylltiadau GhalBol.
 msg_code_wrong	Nid yw'r cod yn iawn eto. Cymharwch linell {line} â'r hyn a ysgrifennoch.
 msg_code_other	Mae'r cod hwn yn perthyn i gyfrif arall.
 old_ask	Cael hen negeseuon yn ôl

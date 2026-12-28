@@ -443,6 +443,16 @@ old_delete	Slett den gamle kontoen
 old_delete_body	Den gamle kontoen din blir slettet fra denne enheten og fra Google-sikkerhetskopien din. Ingen kan angre dette, ikke engang vi. En kontofil som du har lagret, åpner den fortsatt.
 copy_delete_waits	Telefonen sletter den gamle kopien hos Google ved neste sikkerhetskopiering, vanligvis innen noen timer. Behold appen til da, ellers kan den gamle kontoen komme tilbake.
 copy_delete_done	Den gamle kopien hos Google er slettet.
+contacts_export	Eksporter kontakter
+contacts_import	Importer kontakter
+contacts_export_body	Ta med deg kontaktene dine til en ny konto. Filen inneholder navnene deres, hvordan du når dem og hvem du har blokkert. Den inneholder ingen meldinger og ingenting som åpner kontoen din.\n\nVelg et passord for filen. Gjenopprettingskoden til denne kontoen åpner den også.
+contacts_saved	Kontakter i filen: {n}. Åpne Innstillinger i den nye kontoen din, og velg «{import}».
+contacts_import_body	Velg en fil som er laget med «{export}». Navn du allerede har her, blir som de er.
+contacts_open_body	Skriv inn passordet til denne filen, eller gjenopprettingskoden til kontoen den kommer fra.
+contacts_done	Kontakter lagt til: {n}. Allerede her: {m}.
+contacts_new_person	Kontaktene dine kjenner bare den gamle kontoen din. Skriv til dem og si hvem du er: de ser en ny person, som de kan legge til.
+contacts_first	For å ta med deg kontaktene går du først tilbake, åpner den gamle kontoen og velger «{export}» i Innstillinger. Det krever passordet eller gjenopprettingskoden til den.
+msg_not_contacts_file	Den filen inneholder ingen GhalBol-kontakter.
 msg_code_wrong	Koden er ikke riktig ennå. Sammenlign linje {line} med det du skrev ned.
 msg_code_other	Denne koden hører til en annen konto.
 old_ask	Få tilbake gamle meldinger

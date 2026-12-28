@@ -444,6 +444,16 @@ old_delete	Delete the old account
 old_delete_body	Your old account will be deleted from this device and from your Google backup. Nobody can undo this, not even us. An account file that you saved still opens it.
 copy_delete_waits	Your phone deletes the old copy at Google with its next backup, usually within a few hours. Keep the app until then, or the old account can come back.
 copy_delete_done	The old copy is deleted at Google.
+contacts_export	Export contacts
+contacts_import	Import contacts
+contacts_export_body	Take your contacts with you to a new account. The file holds their names, how to reach them and whom you blocked. It holds no messages and nothing that opens your account.\n\nChoose a password for the file. The recovery code of this account opens it too.
+contacts_saved	Contacts in the file: {n}. In your new account, open Settings and choose “{import}”.
+contacts_import_body	Choose a file that was made with “{export}”. Names that you have here already stay as they are.
+contacts_open_body	Enter the password of this file, or the recovery code of the account that it comes from.
+contacts_done	Contacts added: {n}. Already here: {m}.
+contacts_new_person	Your contacts know only your old account. Write to them and say who you are: they see a new person, whom they can add.
+contacts_first	To take your contacts with you, first go back, open your old account and choose “{export}” in Settings. This needs its password or its recovery code.
+msg_not_contacts_file	That file holds no GhalBol contacts.
 msg_code_wrong	The code is not right yet. Compare line {line} with what you wrote down.
 msg_code_other	This code belongs to a different account.
 old_ask	Get old messages back

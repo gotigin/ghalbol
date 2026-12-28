@@ -421,6 +421,16 @@ old_delete	Hapus akun lama
 old_delete_body	Akun lama Anda akan dihapus dari perangkat ini dan dari cadangan Google Anda. Tidak ada yang bisa membatalkannya, bahkan kami. File akun yang Anda simpan tetap bisa membukanya.
 copy_delete_waits	Ponsel Anda menghapus salinan lama di Google bersama pencadangan berikutnya, biasanya dalam beberapa jam. Simpan aplikasi ini sampai saat itu, atau akun lama bisa muncul lagi.
 copy_delete_done	Salinan lama di Google sudah dihapus.
+contacts_export	Ekspor kontak
+contacts_import	Impor kontak
+contacts_export_body	Bawa kontak Anda ke akun baru. File ini berisi nama mereka, cara menghubungi mereka, dan siapa yang Anda blokir. Tidak ada pesan di dalamnya dan tidak ada apa pun yang membuka akun Anda.\n\nPilih kata sandi untuk file ini. Kode pemulihan akun ini juga membukanya.
+contacts_saved	Kontak dalam file: {n}. Di akun baru Anda, buka Pengaturan dan pilih “{import}”.
+contacts_import_body	Pilih file yang dibuat dengan “{export}”. Nama yang sudah ada di sini tetap seperti adanya.
+contacts_open_body	Masukkan kata sandi file ini, atau kode pemulihan akun asalnya.
+contacts_done	Kontak ditambahkan: {n}. Sudah ada di sini: {m}.
+contacts_new_person	Kontak Anda hanya mengenal akun lama Anda. Tulis kepada mereka dan katakan siapa Anda: mereka melihat orang baru, yang bisa mereka tambahkan.
+contacts_first	Untuk membawa kontak Anda, kembali dulu, buka akun lama Anda dan pilih “{export}” di Pengaturan. Untuk itu perlu kata sandi atau kode pemulihannya.
+msg_not_contacts_file	File itu tidak berisi kontak GhalBol.
 msg_code_wrong	Kodenya belum benar. Bandingkan baris {line} dengan yang Anda tulis.
 msg_code_other	Kode ini milik akun lain.
 old_ask	Dapatkan kembali pesan lama

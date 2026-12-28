@@ -443,6 +443,16 @@ old_delete	Gitcham account-ko galbo
 old_delete_body	Nang·ni gitcham account-ko ia device-oni aro nang·ni Google backup-oni galgen. Iako sawaba pitaina man·ja, chingaba man·ja. Na·a rakkigipa account file uko da·oba khuligen.
 copy_delete_waits	Nang·ni phone Google-o donggipa gitcham copy-ko ja·manni backup baksa gala, bang·bata kan·dikkisa ghontarangni gisepo. Uanona app-ko rakkibo, ong·jaode gitcham account re·bataina man·a.
 copy_delete_done	Google-o donggipa gitcham copy-ko galaha.
+contacts_export	Contactrangko file-o rakkibo
+contacts_import	File-oni contactrangko ra·babo
+contacts_export_body	Nang·ni contactrangko gital account-ona ra·angbo. File-o uamangni bimung, uamangko maidake man·gen, aro nang· saoko block ka·aha uarang donga. Iano message dongja aro nang·ni account-ko khulina man·gipa mamung dongja.\n\nFile-na password-ko seokbo. Ia account-ni recovery code-ba uko khulia.
+contacts_saved	File-o donggipa contactrang: {n}. Nang·ni gital account-o Settingrang-ko khulibo aro “{import}”-ko seokbo.
+contacts_import_body	“{export}”-chi tarigipa file-ko seokbo. Iano dongsogimin bimungrang uandakesan dongskagen.
+contacts_open_body	Ia file-ni password, ba ian jeoni reba·aha ua account-ni recovery code-ko se·bo.
+contacts_done	Dongipa contactrang: {n}. Skangoni iano: {m}.
+contacts_new_person	Nang·ni contactrang nang·ni gitcham account-kosan u·ia. Uamangna sebo aro na·a sawa ong·a aganbo: uamang gital mande-ko nikgen, jeko uamang donna man·gen.
+contacts_first	Contactrangko ra·angna, skang re·pilbo, gitcham account-ko khulibo aro Settingrang-o “{export}”-ko seokbo. Iana uni password ba recovery code nanga.
+msg_not_contacts_file	Ua file-o GhalBol-ni contact dongja.
 msg_code_wrong	Code da·oba kakketja. Line {line}-ko nang·ni segatgipa baksa tosusabo.
 msg_code_other	Ia code gipin account-ni.
 old_ask	Gitcham messagerangko man·taibo

@@ -443,6 +443,16 @@ old_delete	Izbriši stari račun
 old_delete_body	Vaš stari račun će biti izbrisan s ovog uređaja i iz vaše Google sigurnosne kopije. Niko to ne može poništiti, čak ni mi. Datoteka računa koju ste sačuvali i dalje ga otvara.
 copy_delete_waits	Telefon briše staru kopiju kod Googlea pri sljedećem sigurnosnom kopiranju, obično za nekoliko sati. Zadržite aplikaciju do tada, inače se stari račun može vratiti.
 copy_delete_done	Stara kopija kod Googlea je izbrisana.
+contacts_export	Izvezi kontakte
+contacts_import	Uvezi kontakte
+contacts_export_body	Ponesite kontakte na novi račun. Datoteka sadrži njihova imena, kako da ih dobijete i koga ste blokirali. Ne sadrži poruke niti išta što otvara vaš račun.\n\nIzaberite lozinku za datoteku. Otvara je i kod za oporavak ovog računa.
+contacts_saved	Kontakti u datoteci: {n}. Na novom računu otvorite Postavke i izaberite „{import}“.
+contacts_import_body	Izaberite datoteku napravljenu pomoću „{export}“. Imena koja ovdje već imate ostaju kakva jesu.
+contacts_open_body	Unesite lozinku ove datoteke ili kod za oporavak računa s kojeg dolazi.
+contacts_done	Dodani kontakti: {n}. Već ovdje: {m}.
+contacts_new_person	Vaši kontakti poznaju samo vaš stari račun. Pišite im i recite ko ste: oni vide novu osobu koju mogu dodati.
+contacts_first	Da ponesete kontakte, prvo se vratite, otvorite stari račun i izaberite „{export}“ u Postavkama. Za to je potrebna njegova lozinka ili kod za oporavak.
+msg_not_contacts_file	Ta datoteka ne sadrži GhalBol kontakte.
 msg_code_wrong	Kod još nije tačan. Uporedite red {line} s onim što ste zapisali.
 msg_code_other	Ovaj kod pripada drugom računu.
 old_ask	Vrati stare poruke

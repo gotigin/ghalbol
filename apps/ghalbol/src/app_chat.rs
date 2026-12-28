@@ -150,6 +150,10 @@ impl App {
                 self.answer_copies_page(cx);
                 return;
             }
+            page if page.starts_with("contacts_") => {
+                self.answer_contacts_file_page(cx);
+                return;
+            }
             "password" => {
                 let current = self.paste.trim();
                 let new_password = self.add_pk.trim();
@@ -719,6 +723,7 @@ impl App {
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
         self.push_code_texts(cx);
+        self.push_contacts_file_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
         for id in [ids!(ask_button), ids!(ask_here_button)] {
             self.ui.button(cx, id).set_text(cx, &tx("ask_password_title"));
@@ -1454,6 +1459,7 @@ impl App {
         // Background jobs (Argon2 unlock, delivery RPC, password) finish here.
         self.apply_unlock_outcome(cx);
         self.apply_copies_result(cx);
+        self.apply_contacts_job(cx);
         self.take_fingerprint_on(cx);
         self.take_found_password(cx);
         self.take_ask_password(cx);

@@ -443,6 +443,16 @@ old_delete	Ezabatu kontu zaharra
 old_delete_body	Zure kontu zaharra gailu honetatik eta zure Google babeskopiatik ezabatuko da. Inork ezin du hori desegin, ezta guk ere. Gorde duzun kontu-fitxategi batek oraindik irekitzen du.
 copy_delete_waits	Zure telefonoak Googleko kopia zaharra hurrengo babeskopiarekin ezabatzen du, normalean ordu gutxiren buruan. Eduki aplikazioa ordura arte, bestela kontu zaharra itzul daiteke.
 copy_delete_done	Googleko kopia zaharra ezabatu da.
+contacts_export	Esportatu kontaktuak
+contacts_import	Inportatu kontaktuak
+contacts_export_body	Eraman zure kontaktuak kontu berri batera. Fitxategiak haien izenak, haiekin nola harremanetan jarri eta nor blokeatu duzun dauka. Ez dauka mezurik, ezta zure kontua irekitzen duen ezer ere.\n\nAukeratu pasahitz bat fitxategiarentzat. Kontu honen berreskuratze-kodeak ere irekitzen du.
+contacts_saved	Kontaktuak fitxategian: {n}. Zure kontu berrian, ireki Ezarpenak eta aukeratu “{import}”.
+contacts_import_body	Aukeratu “{export}” erabiliz egindako fitxategi bat. Hemen dagoeneko dituzun izenak dauden bezala geratzen dira.
+contacts_open_body	Sartu fitxategi honen pasahitza, edo jatorrizko kontuaren berreskuratze-kodea.
+contacts_done	Gehitutako kontaktuak: {n}. Lehendik hemen: {m}.
+contacts_new_person	Zure kontaktuek kontu zaharra baino ez dute ezagutzen. Idatzi haiei eta esan nor zaren: pertsona berri bat ikusten dute, gehi dezaketena.
+contacts_first	Kontaktuak eramateko, lehenik itzuli atzera, ireki kontu zaharra eta aukeratu “{export}” Ezarpenetan. Haren pasahitza edo berreskuratze-kodea behar da.
+msg_not_contacts_file	Fitxategi horrek ez dauka GhalBol kontakturik.
 msg_code_wrong	Kodea ez dago oraindik ondo. Alderatu {line}. lerroa idatzi zenuenarekin.
 msg_code_other	Kode hau beste kontu batena da.
 old_ask	Berreskuratu mezu zaharrak

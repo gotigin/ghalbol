@@ -421,6 +421,16 @@ old_delete	Oude account verwijderen
 old_delete_body	Je oude account wordt van dit apparaat en uit je Google-back-up verwijderd. Niemand kan dit ongedaan maken, ook wij niet. Een accountbestand dat je hebt bewaard, opent het nog steeds.
 copy_delete_waits	Je telefoon verwijdert de oude kopie bij Google met de volgende back-up, meestal binnen een paar uur. Houd de app tot die tijd, anders kan het oude account terugkomen.
 copy_delete_done	De oude kopie bij Google is verwijderd.
+contacts_export	Contacten exporteren
+contacts_import	Contacten importeren
+contacts_export_body	Neem je contacten mee naar een nieuw account. Het bestand bevat hun namen, hoe je ze bereikt en wie je hebt geblokkeerd. Er staan geen berichten in en niets waarmee je account opengaat.\n\nKies een wachtwoord voor het bestand. De herstelcode van dit account opent het ook.
+contacts_saved	Contacten in het bestand: {n}. Open in je nieuwe account Instellingen en kies ‘{import}’.
+contacts_import_body	Kies een bestand dat met ‘{export}’ is gemaakt. Namen die je hier al hebt, blijven zoals ze zijn.
+contacts_open_body	Voer het wachtwoord van dit bestand in, of de herstelcode van het account waar het vandaan komt.
+contacts_done	Contacten toegevoegd: {n}. Al hier: {m}.
+contacts_new_person	Je contacten kennen alleen je oude account. Schrijf ze en zeg wie je bent: zij zien een nieuwe persoon, die ze kunnen toevoegen.
+contacts_first	Wil je je contacten meenemen, ga dan eerst terug, open je oude account en kies ‘{export}’ in Instellingen. Daarvoor is het wachtwoord of de herstelcode ervan nodig.
+msg_not_contacts_file	Dat bestand bevat geen GhalBol-contacten.
 msg_code_wrong	De code klopt nog niet. Vergelijk regel {line} met wat je hebt opgeschreven.
 msg_code_other	Deze code hoort bij een ander account.
 old_ask	Oude berichten terughalen

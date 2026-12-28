@@ -76,19 +76,14 @@ struct Parts {
 
 impl Parts {
     fn add(&mut self, bytes: &[u8]) -> Result<(), String> {
-        let mut rest = bytes.strip_prefix(MAGIC.as_slice()).ok_or(NOT_A_COPY)?;
-        while !rest.is_empty() {
-            let (head, tail) = rest.split_at_checked(5).ok_or(NOT_A_COPY)?;
-            let len = u32::from_be_bytes([head[1], head[2], head[3], head[4]]) as usize;
-            let (part, tail) = tail.split_at_checked(len).ok_or(NOT_A_COPY)?;
-            match head[0] {
+        for (kind, part) in read_parts(MAGIC, bytes).ok_or(NOT_A_COPY)? {
+            match kind {
                 LOCK => self.lock = Some(part.to_vec()),
                 ACCOUNT => self.account = Some(part.to_vec()),
                 MESSAGES => self.messages = Some(part.to_vec()),
                 // From a later version.
                 _ => {}
             }
-            rest = tail;
         }
         Ok(())
     }
@@ -99,8 +94,22 @@ impl Parts {
     }
 }
 
-fn write_parts(parts: &[(u8, &[u8])]) -> Vec<u8> {
-    let mut out = MAGIC.to_vec();
+/// The parts of a file that starts with `magic`. `None` if it is another file or cut off.
+pub(crate) fn read_parts<'a>(magic: &[u8; 8], file: &'a [u8]) -> Option<Vec<(u8, &'a [u8])>> {
+    let mut rest = file.strip_prefix(magic.as_slice())?;
+    let mut parts = Vec::new();
+    while !rest.is_empty() {
+        let (head, tail) = rest.split_at_checked(5)?;
+        let len = u32::from_be_bytes([head[1], head[2], head[3], head[4]]) as usize;
+        let (part, tail) = tail.split_at_checked(len)?;
+        parts.push((head[0], part));
+        rest = tail;
+    }
+    Some(parts)
+}
+
+pub(crate) fn write_parts(magic: &[u8; 8], parts: &[(u8, &[u8])]) -> Vec<u8> {
+    let mut out = magic.to_vec();
     for (kind, bytes) in parts {
         out.push(*kind);
         out.extend((bytes.len() as u32).to_be_bytes());
@@ -123,12 +132,12 @@ fn inflate(packed: &[u8]) -> Result<Vec<u8>, String> {
     Ok(out)
 }
 
-fn open_json(key: &StoreKey, label: &str, sealed: &[u8]) -> Result<Value, String> {
+pub(crate) fn open_json(key: &StoreKey, label: &str, sealed: &[u8]) -> Result<Value, String> {
     let packed = key.open(label, sealed.to_vec()).map_err(|e| e.to_string())?;
     serde_json::from_slice(&inflate(&packed)?).map_err(|e| e.to_string())
 }
 
-fn seal_json(key: &StoreKey, label: &str, value: &Value) -> Result<Vec<u8>, String> {
+pub(crate) fn seal_json(key: &StoreKey, label: &str, value: &Value) -> Result<Vec<u8>, String> {
     key.seal(label, &deflate(&serde_json::to_vec(value).map_err(|e| e.to_string())?)?)
         .map_err(|e| e.to_string())
 }
@@ -223,7 +232,7 @@ fn copy_now(
     keystore.identity_public_key.clear();
     let lock = serde_json::to_vec(&Lock { saved_at_ms: now_ms, keystore }).map_err(|e| e.to_string())?;
     let sealed = seal_json(&key, ACCOUNT_LABEL, &account_json(cfg, messages)?)?;
-    let account = write_parts(&[(LOCK, &lock), (ACCOUNT, &sealed)]);
+    let account = write_parts(MAGIC, &[(LOCK, &lock), (ACCOUNT, &sealed)]);
     let messages = if messages {
         let chats = dm_transcript_store::export_chats(&cfg.app_namespace).map_err(|e| e.to_string())?;
         sealed_messages(&key, chats, max_bytes.saturating_sub(account.len() + MAGIC.len() + 5))?
@@ -243,7 +252,7 @@ pub(crate) fn account_file(
     let copy = copy_now(cfg, ident, messages, MAX_FILE_BYTES, now_ms)?;
     let mut out = copy.account;
     if let Some(messages) = copy.messages {
-        out.extend_from_slice(&write_parts(&[(MESSAGES, &messages)])[MAGIC.len()..]);
+        out.extend_from_slice(&write_parts(MAGIC, &[(MESSAGES, &messages)])[MAGIC.len()..]);
     }
     Ok(out)
 }
@@ -381,7 +390,7 @@ impl GoogleFiles {
         remove(&self.unwanted())?;
         write_atomic(&self.account(), &copy.account).map_err(|e| e.to_string())?;
         match copy.messages {
-            Some(m) => write_atomic(&self.messages(), &write_parts(&[(MESSAGES, &m)])).map_err(|e| e.to_string()),
+            Some(m) => write_atomic(&self.messages(), &write_parts(MAGIC, &[(MESSAGES, &m)])).map_err(|e| e.to_string()),
             None => remove(&self.messages()),
         }
     }
@@ -482,7 +491,7 @@ mod tests {
 
     #[test]
     fn parts_are_read_back_and_damaged_ones_are_refused() {
-        let bytes = write_parts(&[(LOCK, b"one"), (99, b"later"), (MESSAGES, b"three")]);
+        let bytes = write_parts(MAGIC, &[(LOCK, b"one"), (99, b"later"), (MESSAGES, b"three")]);
         let mut parts = Parts::default();
         parts.add(&bytes).unwrap();
         assert_eq!(parts.lock.as_deref(), Some(b"one".as_slice()));

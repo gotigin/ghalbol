@@ -443,6 +443,16 @@ old_delete	Smazat starý účet
 old_delete_body	Váš starý účet bude smazán z tohoto zařízení i z vaší zálohy Google. Nikdo to nemůže vrátit, ani my. Soubor účtu, který jste si uložili, ho otevře i potom.
 copy_delete_waits	Telefon smaže starou kopii u Googlu při příští záloze, obvykle během několika hodin. Do té doby aplikaci neodstraňujte, jinak se starý účet může vrátit.
 copy_delete_done	Stará kopie u Googlu je smazaná.
+contacts_export	Exportovat kontakty
+contacts_import	Importovat kontakty
+contacts_export_body	Vezměte si kontakty s sebou do nového účtu. Soubor obsahuje jejich jména, jak je zastihnout a koho jste zablokovali. Neobsahuje zprávy ani nic, co otevírá váš účet.\n\nZvolte heslo k souboru. Otevře ho i kód pro obnovení tohoto účtu.
+contacts_saved	Kontakty v souboru: {n}. V novém účtu otevřete Nastavení a zvolte „{import}“.
+contacts_import_body	Vyberte soubor vytvořený přes „{export}“. Jména, která tu už máte, zůstanou, jak jsou.
+contacts_open_body	Zadejte heslo tohoto souboru nebo kód pro obnovení účtu, ze kterého pochází.
+contacts_done	Přidané kontakty: {n}. Už tu byly: {m}.
+contacts_new_person	Vaše kontakty znají jen váš starý účet. Napište jim a řekněte, kdo jste: uvidí nového člověka, kterého si mohou přidat.
+contacts_first	Chcete-li si kontakty vzít s sebou, nejdřív se vraťte, otevřete starý účet a v Nastavení zvolte „{export}“. Je k tomu potřeba jeho heslo nebo kód pro obnovení.
+msg_not_contacts_file	Tento soubor neobsahuje kontakty GhalBol.
 msg_code_wrong	Kód ještě není správně. Porovnejte řádek {line} s tím, co jste si zapsali.
 msg_code_other	Tento kód patří k jinému účtu.
 old_ask	Získat zpět staré zprávy

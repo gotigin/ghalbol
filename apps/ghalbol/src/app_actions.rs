@@ -31,6 +31,7 @@ impl MatchEvent for App {
         self.on_live_actions(cx, actions);
         self.on_copies_actions(cx, actions);
         self.on_code_actions(cx, actions);
+        self.on_contacts_file_actions(cx, actions);
         self.on_invite_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.on_forward_actions(cx, actions);

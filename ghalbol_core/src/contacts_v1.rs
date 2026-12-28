@@ -564,6 +564,36 @@ pub(crate) fn merge_contacts(app_namespace: &str, mut contacts: Vec<SavedContact
     })
 }
 
+/// Add people from a contacts file. Names, chats and settings here stay as they are; a block here or
+/// in the file counts, as in [`merge_contacts`]. Returns those who were not in the lists before.
+pub(crate) fn add_people(app_namespace: &str, people: Vec<SavedContact>) -> Result<Vec<SavedContact>, ContactsError> {
+    let now = now_ms();
+    with_store(app_namespace, |_, mut all| {
+        let list = all.entry(app_namespace.to_string()).or_default();
+        let mut added = Vec::new();
+        for person in people {
+            let Some(at) = index_of(list, &person) else {
+                list.push(SavedContact { created_at_ms: Some(now), updated_at_ms: Some(now), ..person });
+                added.extend(list.last().cloned());
+                continue;
+            };
+            let here = &mut list[at];
+            let was_here = here.is_known || here.is_blocked;
+            here.is_known |= person.is_known;
+            here.is_blocked |= person.is_blocked;
+            here.hide_address |= person.hide_address;
+            here.display_alias = here.display_alias.take().or(person.display_alias);
+            if !was_here {
+                // Until now a stranger who wrote, or a removed contact.
+                here.created_at_ms = Some(now);
+                here.updated_at_ms = Some(now);
+                added.push(here.clone());
+            }
+        }
+        Ok((added, all))
+    })
+}
+
 fn index_of(list: &[SavedContact], contact: &SavedContact) -> Option<usize> {
     if !contact.has_public_key() {
         return None;
