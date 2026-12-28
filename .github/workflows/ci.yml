@@ -126,6 +126,9 @@ jobs:
       - name: Makepad text patch regression
         run: ./scripts/check_makepad_text_patches.sh
 
+      - name: Ringing of a closed account
+        run: ./scripts/check_closed_call_times.sh
+
       - name: Arch PKGBUILD regression
         run: ./scripts/check_arch_pkgbuild.sh
 
