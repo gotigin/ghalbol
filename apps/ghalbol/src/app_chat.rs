@@ -1580,6 +1580,11 @@ impl App {
             self.sync_sheet_body_text(cx, &body);
         }
         if let Some(result) = crate::bg_jobs::take_password_change() {
+            if result.is_ok() && self.page == "password" {
+                self.keep_new_password_for_offer();
+            }
+            // The switch in Settings: a new password ended the fingerprint.
+            self.push_settings_pane(cx);
             let msg = match result {
                 Ok(m) => i18n::shown(&m),
                 Err(e) => crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e)),

@@ -638,6 +638,7 @@ impl App {
             self.join_running_session();
             self.push_identity_copy(cx);
             self.apply_language(cx);
+            self.show_joined_session(cx);
             self.refresh_call_line(cx);
         }
         match event {

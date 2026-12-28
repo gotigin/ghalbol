@@ -365,6 +365,19 @@
     }
 
     #[test]
+    fn a_new_window_asks_only_after_a_lock() {
+        let _iso = Isolate::new();
+        assert!(!new_window_is_locked());
+        hold_lock(true);
+        assert!(new_window_is_locked());
+        hold_lock(false);
+        name_only(Some(PEER));
+        assert!(new_window_is_locked(), "somebody else may hold the device");
+        name_only(None);
+        assert!(!new_window_is_locked());
+    }
+
+    #[test]
     fn a_search_finds_words_of_every_chat() {
         let _iso = Isolate::new();
         let ns = "test.host.search";
