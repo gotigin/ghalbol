@@ -3,6 +3,7 @@
 //! The desktop shell links this crate and calls these functions directly.
 
 mod account_copy;
+mod ask_password;
 mod calls;
 mod contacts;
 mod forward;
@@ -18,6 +19,7 @@ mod tests;
 
 pub use account_copy::*;
 pub use crate::background::{Background, background, open_background_settings, take_background_notice};
+pub use ask_password::*;
 pub use calls::*;
 pub use crate::device_look::dark_look;
 pub use contacts::*;

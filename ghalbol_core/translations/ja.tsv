@@ -177,6 +177,14 @@ status_away	離席中
 status_in_call	通話中
 clear	クリア
 biometric_body	パスワードを入力する代わりに、指紋または顔で GhalBol を開けます。パスワードもいつでも使えます。
+ask_password_title	パスワードを確認するタイミング
+ask_away	5 分間離れたあと
+ask_start	GhalBol の起動時
+ask_start_body	アップデート後や、この端末の再起動後にも確認します。
+ask_never	この端末では確認しない
+ask_never_body	ロックが解除されたこの端末を使える人は、だれでもあなたのチャットを開けます。
+ask_password_note	「ロック」「ログアウト」「このチャットだけを表示」では必ず確認します。パスワードと秘密鍵は引き続き使えます。
+ask_no_place	この端末には鍵を安全に保管する場所がないため、GhalBol は引き続き確認します。Linux では GNOME Keyring や KWallet がその場所になります。
 enable	オンにする
 changing_password	パスワードを変更しています…
 

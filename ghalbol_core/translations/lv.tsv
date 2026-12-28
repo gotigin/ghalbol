@@ -165,6 +165,14 @@ status_away	Prom
 status_in_call	Zvanā
 clear	Notīrīt
 biometric_body	Atveriet GhalBol ar pirksta nospiedumu vai seju, nevis rakstot paroli. Arī parole vienmēr darbojas.
+ask_password_title	Kad prasīt paroli
+ask_away	Pēc 5 minūšu prombūtnes
+ask_start	Kad GhalBol tiek palaists
+ask_start_body	Arī pēc atjauninājuma vai šīs ierīces restartēšanas.
+ask_never	Šajā ierīcē neprasīt
+ask_never_body	Ikviens, kas var lietot šo ierīci, kamēr tā ir atbloķēta, var atvērt jūsu tērzēšanas.
+ask_password_note	“Bloķēt”, “Izrakstīties” un “Rādīt tikai šo tērzēšanu” prasa vienmēr. Jūsu parole un privātā atslēga turpina darboties.
+ask_no_place	Šajā ierīcē nav drošas vietas jūsu atslēgai, tāpēc GhalBol turpina prasīt. Linux sistēmā šāda vieta ir GNOME Keyring vai KWallet.
 enable	Ieslēgt
 changing_password	Maina paroli…
 notify_new_message	Jauna ziņa

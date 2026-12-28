@@ -165,6 +165,14 @@ status_away	Tidak di tempat
 status_in_call	Sedang menelepon
 clear	Hapus
 biometric_body	Buka GhalBol dengan sidik jari atau wajah, tanpa mengetik kata sandi. Kata sandi Anda juga selalu berfungsi.
+ask_password_title	Kapan meminta kata sandi
+ask_away	Setelah 5 menit ditinggalkan
+ask_start	Saat GhalBol dimulai
+ask_start_body	Juga setelah pembaruan, atau setelah perangkat ini dimulai ulang.
+ask_never	Jangan minta di perangkat ini
+ask_never_body	Siapa pun yang bisa memakai perangkat ini saat tidak terkunci bisa membuka obrolan Anda.
+ask_password_note	"Kunci", "Keluar", dan "Tampilkan obrolan ini saja" selalu meminta. Kata sandi dan kunci pribadi Anda tetap berfungsi.
+ask_no_place	Perangkat ini tidak punya tempat aman untuk menyimpan kunci Anda, jadi GhalBol tetap meminta. Di Linux, GNOME Keyring atau KWallet adalah tempat seperti itu.
 enable	Aktifkan
 changing_password	Mengubah kata sandi…
 notify_new_message	Pesan baru

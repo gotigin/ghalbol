@@ -189,6 +189,7 @@ Linux debug data: `~/.local/share/com.ghalbol.debug/` (release: `~/.local/share/
 | Host no contact after scan | `peer_identified` / inbound text → roster bump |
 | Call still active after window close | `host::end_call`; node shares the process |
 | Wrong `profile=` / missing `os=` | Rebuild; `os=wifi\|cell/…` must flip ~1s — TRANSPORT.md § Network truth |
+| Password asked although **Don't ask on this device** is on | app log: `device key: …` — the system's key store is closed, empty or missing; after Lock or Log out it is meant |
 | Coord lookup 404 | Peer not on coord yet |
 | "Wrong password" for a keystore that used to unlock | Pre-rename keystore — `keystore_v1.rs` must still try `LEGACY_KEYSTORE_V1_AAD_PREFIX` |
 | Empty roster after an upgrade | Pre-rename `ghal_bol/` store folder — `app_paths::ui_data_dir` adopts it |

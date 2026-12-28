@@ -276,6 +276,7 @@ impl App {
             mod.state.sheet_title = #(lang_title)
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
+            mod.state.asks = []
             mod.state.people = []
             true
         });
@@ -714,6 +715,9 @@ impl App {
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
+        for id in [ids!(ask_button), ids!(ask_here_button)] {
+            self.ui.button(cx, id).set_text(cx, &tx("ask_password_title"));
+        }
         self.push_invite_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
@@ -1442,6 +1446,8 @@ impl App {
         self.apply_copies_result(cx);
         self.take_fingerprint_on(cx);
         self.take_found_password(cx);
+        self.take_ask_password(cx);
+        self.stop_hiding_password_page(cx);
         self.ask_fingerprint_when_due(cx);
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {

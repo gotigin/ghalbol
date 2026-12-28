@@ -1180,7 +1180,7 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
-                host::hold_lock(false);
+                host::opened_by_person(&self.namespace);
                 self.set_only_chat(false);
                 self.use_key = false;
                 self.confirm_delete = false;
@@ -1204,7 +1204,7 @@ impl App {
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
                 self.ui_locked = false;
-                host::hold_lock(false);
+                host::opened_by_person(&self.namespace);
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
@@ -1222,6 +1222,7 @@ impl App {
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
                 self.show_identity_error(cx, &e);
             }
+            crate::bg_jobs::UnlockOutcome::Kept(net_status) => self.show_kept_account(cx, net_status),
             crate::bg_jobs::UnlockOutcome::NoFingerprint(no) => self.show_no_fingerprint(cx, no),
         }
     }
@@ -1393,7 +1394,7 @@ impl App {
     /// that is on shows over its password screen.
     pub(crate) fn join_running_session(&mut self) {
         self.session = host::running_session(&self.namespace);
-        self.ui_locked = self.session.is_some() && host::new_window_is_locked();
+        self.ui_locked = self.session.is_some() && host::new_window_is_locked(&self.namespace);
         // The last window may have left with a chat open; nobody reads it now.
         host::set_open_room(None);
         if self.session.is_some() {
@@ -1418,7 +1419,7 @@ impl App {
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.end_live();
         self.ui_locked = true;
-        host::hold_lock(true);
+        host::hold_lock(&self.namespace);
         self.offer_password.clear();
         self.ask_fingerprint = true;
         self.forget_messages(cx);
@@ -1514,7 +1515,7 @@ impl App {
         self.page.clear();
         self.end_live();
         self.save_drafts(cx);
-        host::lock();
+        host::log_out(&self.namespace);
         self.forget_messages(cx);
         self.session = None;
         self.offer_password.clear();
@@ -1578,10 +1579,10 @@ impl App {
         }
         self.page = page.to_string();
         // Here and not in show_sheet: the language page opens without that, and must not keep the
-        // button of the fingerprint offer.
-        self.ui
-            .widget(cx, ids!(keep_password_button))
-            .set_visible(cx, page == crate::app_fingerprint::PAGE);
+        // buttons of the fingerprint offer.
+        for id in [ids!(keep_password_button), ids!(ask_here_button)] {
+            self.ui.widget(cx, id).set_visible(cx, page == crate::app_fingerprint::PAGE);
+        }
     }
 
     pub(crate) fn show_sheet(&mut self, cx: &mut Cx, page: &str, title: &str, body: String, action: &str) {
@@ -1618,6 +1619,7 @@ impl App {
             mod.state.sheet_title = #(title)
             mod.state.sheet_body = #(body)
             mod.state.languages = []
+            mod.state.asks = []
             mod.state.people = []
             mod.state.people_action = ""
             ui.sheet_action.set_text(#(action))
@@ -1820,6 +1822,7 @@ impl App {
                 &i18n::tr("enable"),
             ),
             crate::app_fingerprint::PAGE => self.show_fingerprint_offer(cx),
+            crate::app_ask_password::PAGE => self.show_ask_password(cx),
             "about" => {
                 let status = host::availability_status();
                 let status_line = if status.is_empty() {

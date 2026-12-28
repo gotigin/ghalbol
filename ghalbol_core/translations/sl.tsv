@@ -177,6 +177,14 @@ status_away	Odsoten
 status_in_call	V klicu
 clear	Počisti
 biometric_body	Odprite GhalBol s prstnim odtisom ali obrazom, namesto da tipkate geslo. Tudi geslo vedno deluje.
+ask_password_title	Kdaj vprašati za geslo
+ask_away	Po 5 minutah odsotnosti
+ask_start	Ko se GhalBol zažene
+ask_start_body	Tudi po posodobitvi ali ponovnem zagonu te naprave.
+ask_never	Na tej napravi ne sprašuj
+ask_never_body	Kdor lahko uporablja to napravo, ko je odklenjena, lahko odpre vaše klepete.
+ask_password_note	»Zakleni«, »Odjava« in »Pokaži samo ta klepet« vedno vprašajo. Vaše geslo in zasebni ključ še naprej delujeta.
+ask_no_place	Ta naprava nima varnega mesta za vaš ključ, zato GhalBol še naprej sprašuje. V Linuxu je tako mesto GNOME Keyring ali KWallet.
 enable	Vklopi
 changing_password	Spreminjanje gesla…
 

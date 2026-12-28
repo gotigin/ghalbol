@@ -54,7 +54,7 @@ The app keeps data **locally** under your control, including:
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
 - **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.
 
-Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to GhalBol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers.
+Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to GhalBol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers. If you choose that the app does not ask for the password on a device, your private key is also kept there, encrypted with a key held by the system’s own key store (Android Keystore, the Linux desktop’s key store, or Windows data protection); it never leaves the device that way.
 
 You may keep a **copy of your account** (next section) or (after re-entering your password) view/copy your private key. You may **delete** the local identity from the app or remove all app data by **uninstalling**.
 

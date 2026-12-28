@@ -177,6 +177,14 @@ status_away	Larg
 status_in_call	Në thirrje
 clear	Pastro
 biometric_body	Hape GhalBol me gjurmën e gishtit ose fytyrën në vend që të shkruash fjalëkalimin. Edhe fjalëkalimi yt funksionon gjithmonë.
+ask_password_title	Kur të kërkohet fjalëkalimi
+ask_away	Pas 5 minutash larg
+ask_start	Kur niset GhalBol
+ask_start_body	Edhe pas një përditësimi ose rinisjeje të kësaj pajisjeje.
+ask_never	Mos kërko në këtë pajisje
+ask_never_body	Kushdo që mund ta përdorë këtë pajisje kur është e zhbllokuar, mund t'i hapë bisedat e tua.
+ask_password_note	"Kyç", "Dil" dhe "Shfaq vetëm këtë bisedë" e kërkojnë gjithmonë. Fjalëkalimi dhe çelësi yt privat vazhdojnë të funksionojnë.
+ask_no_place	Kjo pajisje nuk ka një vend të sigurt për çelësin tënd, ndaj GhalBol vazhdon ta kërkojë. Në Linux, GNOME Keyring ose KWallet është një vend i tillë.
 enable	Aktivizo
 changing_password	Po ndryshohet fjalëkalimi…
 

@@ -177,6 +177,14 @@ status_away	離開
 status_in_call	通話中
 clear	清除
 biometric_body	用指紋或臉部開啟 GhalBol，不必輸入密碼。你的密碼也隨時可用。
+ask_password_title	何時詢問密碼
+ask_away	離開 5 分鐘後
+ask_start	GhalBol 啟動時
+ask_start_body	更新後或這部裝置重新開機後也會詢問。
+ask_never	在這部裝置上不詢問
+ask_never_body	任何人只要能在解鎖狀態下使用這部裝置，就能開啟你的聊天。
+ask_password_note	「鎖定」、「登出」和「只顯示這個聊天」一律會詢問。你的密碼和私鑰仍可使用。
+ask_no_place	這部裝置沒有安全的地方存放你的金鑰，因此 GhalBol 會繼續詢問。在 Linux 上，GNOME Keyring 或 KWallet 就是這樣的地方。
 enable	啟用
 changing_password	正在變更密碼…
 

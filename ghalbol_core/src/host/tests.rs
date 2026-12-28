@@ -2,13 +2,13 @@
     use crate::contacts_v1::{self, SavedContact};
     use crate::p2p_runtime::p2p_sync_ui_session;
 
-    struct Isolate {
+    pub(super) struct Isolate {
         _lock: std::sync::MutexGuard<'static, ()>,
         _dir: tempfile::TempDir,
     }
 
     impl Isolate {
-        fn new() -> Self {
+        pub(in crate::host) fn new() -> Self {
             let lock = crate::app_paths::test_storage_isolation_lock()
                 .lock()
                 .unwrap_or_else(|e| e.into_inner());
@@ -374,19 +374,6 @@
         name_only(None);
         set_app_locked(true);
         crate::dm_event_handler::clear_p2p_handler_context();
-    }
-
-    #[test]
-    fn a_new_window_asks_only_after_a_lock() {
-        let _iso = Isolate::new();
-        assert!(!new_window_is_locked());
-        hold_lock(true);
-        assert!(new_window_is_locked());
-        hold_lock(false);
-        name_only(Some(PEER));
-        assert!(new_window_is_locked(), "somebody else may hold the device");
-        name_only(None);
-        assert!(!new_window_is_locked());
     }
 
     #[test]

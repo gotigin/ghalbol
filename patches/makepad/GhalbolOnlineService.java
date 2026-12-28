@@ -33,7 +33,10 @@ public final class GhalbolOnlineService extends Service {
 
     // ---- Called from Rust on any thread ----
 
-    /** Android allows the start only while the app is on the screen, as it is at unlock. */
+    /**
+     * Android allows the start only while the app is on the screen, as it is at unlock, and shortly
+     * after a restart of the phone, an update or a wake-up signal.
+     */
     public static void start(Context context) {
         final Context app = context.getApplicationContext();
         MAIN.post(
@@ -41,8 +44,14 @@ public final class GhalbolOnlineService extends Service {
                     @Override
                     public void run() {
                         sWanted = true;
-                        if (sRunning != null) {
-                            sRunning.show();
+                        try {
+                            if (sRunning != null) {
+                                sRunning.show();
+                                return;
+                            }
+                        } catch (RuntimeException e) {
+                            // Started anew by Android without a window, it may not show itself.
+                            android.util.Log.w("ghalbol", "background service: " + e);
                             return;
                         }
                         Intent service = new Intent(app, GhalbolOnlineService.class);
@@ -100,10 +109,21 @@ public final class GhalbolOnlineService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent == null || !intent.getBooleanExtra("online", false)) {
             // Android ended the process for memory and has started a new one for us. The identity
-            // is locked now, so nothing arrives: say so instead of claiming to be on.
-            GhalbolBootReceiver.postStoppedNotice(this);
-            stopSelf();
-            return START_NOT_STICKY;
+            // is locked now, so nothing arrives: say so instead of claiming to be on. On a device
+            // that doesn't ask for the password it opens again, and `start` finds this service.
+            sRunning = this;
+            GhalbolStart.open(
+                    this,
+                    new GhalbolStart.Done() {
+                        @Override
+                        public void done(boolean open) {
+                            if (!open && !sWanted) {
+                                GhalbolBootReceiver.postStoppedNotice(GhalbolOnlineService.this);
+                                end();
+                            }
+                        }
+                    });
+            return START_STICKY;
         }
         sRunning = this;
         // Android asks for the notice after every start, also when a log out came in between.

@@ -177,6 +177,14 @@ status_away	Vắng mặt
 status_in_call	Đang trong cuộc gọi
 clear	Xóa
 biometric_body	Mở GhalBol bằng vân tay hoặc khuôn mặt thay vì nhập mật khẩu. Mật khẩu của bạn cũng luôn dùng được.
+ask_password_title	Khi nào hỏi mật khẩu
+ask_away	Sau 5 phút rời đi
+ask_start	Khi GhalBol khởi động
+ask_start_body	Cả sau khi cập nhật, hoặc sau khi thiết bị này khởi động lại.
+ask_never	Không hỏi trên thiết bị này
+ask_never_body	Bất kỳ ai dùng được thiết bị này khi đang mở khóa đều có thể mở các cuộc trò chuyện của bạn.
+ask_password_note	"Khóa", "Đăng xuất" và "Chỉ hiện cuộc trò chuyện này" luôn hỏi. Mật khẩu và khóa riêng tư của bạn vẫn dùng được.
+ask_no_place	Thiết bị này không có nơi an toàn để giữ khóa của bạn, nên GhalBol vẫn tiếp tục hỏi. Trên Linux, GNOME Keyring hoặc KWallet là nơi như vậy.
 enable	Bật
 changing_password	Đang đổi mật khẩu…
 

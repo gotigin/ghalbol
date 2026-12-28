@@ -1,5 +1,7 @@
 //! Text/voice/files, transcript, delivery, and network session.
 
+use std::sync::atomic::{AtomicBool, Ordering};
+
 use serde_json::{json, Value};
 
 pub use crate::attach_v1::MAX_CAPTION_BYTES;
@@ -283,6 +285,15 @@ pub fn app_log_text() -> String {
     }
 }
 
+/// Android started the process without a window, and none has come since: nobody reads, and new
+/// messages need their notice.
+static NO_WINDOW: AtomicBool = AtomicBool::new(false);
+
+#[cfg(target_os = "android")]
+pub(super) fn note_no_window() {
+    NO_WINDOW.store(true, Ordering::SeqCst);
+}
+
 /// Start native connect in this process and register saved contacts.
 pub fn start_network(app_namespace: &str) -> Result<Value, String> {
     let app_namespace = require_app_namespace(app_namespace)?;
@@ -311,7 +322,7 @@ pub fn start_network(app_namespace: &str) -> Result<Value, String> {
             .unwrap_or("p2p_start failed");
         return Err(err.to_string());
     }
-    let _ = p2p_sync_ui_session(true, None);
+    let _ = p2p_sync_ui_session(!NO_WINDOW.load(Ordering::SeqCst), None);
     crate::background::start();
     #[cfg(target_os = "linux")]
     crate::linux_desktop_launch::install_user_autostart();
@@ -375,6 +386,7 @@ pub fn set_open_room(public_key_hex: Option<&str>) {
 pub fn set_app_visible(visible: bool) {
     let room = crate::p2p::live_foreground_peer_pk();
     if visible {
+        NO_WINDOW.store(false, Ordering::SeqCst);
         if let Some(peer) = room.as_deref() {
             crate::message_notify::clear_for_peer(peer);
         }

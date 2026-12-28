@@ -177,6 +177,14 @@ status_away	Akekho
 status_in_call	Usocingweni
 clear	Sula
 biometric_body	Vula i-GhalBol ngesigxivizo somunwe noma ngobuso bakho esikhundleni sokuthayipha iphasiwedi. Iphasiwedi yakho nayo isebenza njalo.
+ask_password_title	Nini lapho kucelwa khona iphasiwedi
+ask_away	Ngemva kwemizuzu engu-5 ungekho
+ask_start	Lapho i-GhalBol iqala
+ask_start_body	Nangemva kwesibuyekezo, noma ngemva kokuba le divayisi iqale kabusha.
+ask_never	Ungaceli kule divayisi
+ask_never_body	Noma ubani ongasebenzisa le divayisi ngenkathi ivuliwe angavula izingxoxo zakho.
+ask_password_note	U-"Khiya", u-"Phuma" no-"Bonisa le ngxoxo kuphela" bacela njalo. Iphasiwedi yakho nokhiye wakho oyimfihlo kuyaqhubeka kusebenza.
+ask_no_place	Le divayisi ayinayo indawo ephephile yokugcina ukhiye wakho, ngakho i-GhalBol izoqhubeka icele. Ku-Linux, i-GNOME Keyring noma i-KWallet yindawo enjalo.
 enable	Vumela
 changing_password	Ishintsha iphasiwedi…
 

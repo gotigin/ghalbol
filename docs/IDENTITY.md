@@ -81,6 +81,20 @@ When it is on, the password screen asks for it by itself: at the start, after **
 
 The app wraps the app password with an AES-GCM key in **Android Keystore** (`setUserAuthenticationRequired`, only sensors of class `BIOMETRIC_STRONG`) and stores the ciphertext in the app files dir (`biometric_unlock.v1`). `BiometricPrompt` releases it, and the normal Argon2 unlock path runs. The password always keeps working. A changed password (also with the private key), or fingerprints added to or removed from the phone, end the wrapping; then the app offers the fingerprint again: after a change in Settings at once, otherwise after the next unlock with the password. Deleting the identity clears it too. Code: `apps/ghalbol/src/app_fingerprint.rs`, `ghalbol_core/src/android_biometric.rs`, `patches/makepad/GhalbolBiometricHelper.java`.
 
+**How often the password is asked** is the choice of the person, for each device: **Settings → When to ask for the password** (and a button on the page that offers the fingerprint).
+
+| Choice | GhalBol asks |
+|--------|--------------|
+| After 5 minutes away (Android) | when it starts, and when it comes back after that time. Not if a call went on all the time |
+| When GhalBol starts (default) | after a restart of the device, an update, or when the system ended the app. Not because a window was closed |
+| Don't ask on this device | not at all; on Android the account also opens by itself after a restart, so messages and calls arrive. The page says what that means: whoever can use the unlocked device can open the chats |
+
+**Lock**, **Log out** and **Show only this chat** ask with every choice, also when the app ended in between. After **Lock** the account opens at the next start and messages arrive, but the window asks; after **Log out** nothing opens without the password. Showing the private key, changing the password and deleting the identity need the password as before.
+
+For **Don't ask**, `device_lock_v1.json` beside the keystore holds the private key and its algorithm, never the password, encrypted with a key that the system keeps: Android Keystore, on Linux the desktop's key store (Secret Service: GNOME Keyring, KWallet), on Windows its data protection (DPAPI) for this person's sign-in. It is one more way in, and takes none away: the password and the private key always open the account, and a changed password changes nothing here. The file goes into no copy of the account and to no server. It opens only the account whose keystore is on the device, and is removed when another choice is made or the account is deleted or put aside. If the system has lost its key, GhalBol asks for the password once and keeps the key anew; a computer without a key store can't choose this, and the page says why.
+
+Code: `apps/ghalbol/src/app_ask_password.rs`, `ghalbol_core/src/host/ask_password.rs`, `kept_open.rs` (the file), `device_key.rs` (the key stores), `patches/makepad/GhalbolDeviceKey.java`.
+
 **Product goal:** instant onboarding with no platform signup — one local password the user chooses once (or on each new device after import).
 
 ### Option 2 — Import existing identity (advanced)
@@ -188,6 +202,7 @@ Servers assist presence and endpoint discovery; they do not issue or own messagi
 |--------|-----|--------|
 | Create / unlock | Unlock screen | `unlock` / `unlock_with_options` |
 | Open a copy | First screen → **Welcome back** or **Use my account file** | `open_copy`, `open_copy_with_private_key` |
+| Choose how often the password is asked | Settings → **When to ask for the password** | `set_ask_password`, `open_without_password` |
 | Reveal private key | Private key sheet | `reveal_secret` |
 | Choose copies, save a file | Settings → **Getting your account back** | `set_copies`, `account_file` |
 | Delete identity | Unlock | `delete_identity` |

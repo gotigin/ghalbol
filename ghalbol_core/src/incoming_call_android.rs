@@ -59,6 +59,30 @@ mod imp {
         .map_err(|e| e.to_string())
     }
 
+    /// A method of `GhalbolDeviceKey`: bytes in, bytes out.
+    pub fn device_key(method: &str, namespace: &str, bytes: &[u8]) -> Result<Vec<u8>, String> {
+        let mut out = Vec::new();
+        with_context(|env, context| {
+            let class = app_class(env, context, "GhalbolDeviceKey")?;
+            let namespace = env.new_string(namespace)?;
+            let bytes = env.byte_array_from_slice(bytes)?;
+            let method = jni::strings::JNIString::from(method);
+            let answer = env.call_static_method(
+                &class,
+                &method,
+                jni_sig!("(Ljava/lang/String;[B)[B"),
+                &[JValue::Object(&namespace), JValue::Object(&bytes)],
+            );
+            if answer.is_err() {
+                env.exception_clear();
+            }
+            let answer = jni::objects::JByteArray::cast_local(env, answer?.l()?)?;
+            out = env.convert_byte_array(&answer)?;
+            Ok(())
+        })?;
+        Ok(out)
+    }
+
     fn notification_manager<'a>(
         env: &mut jni::Env<'a>,
         context: &JObject<'a>,
@@ -1428,6 +1452,9 @@ pub fn stay_online(on: bool) {
         crate::flow_log::warn("app", format!("background service: {e}"));
     }
 }
+
+#[cfg(target_os = "android")]
+pub(crate) use imp::device_key;
 
 /// See `GhalbolBattery.java`.
 #[cfg(target_os = "android")]

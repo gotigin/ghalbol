@@ -22,6 +22,7 @@ mod hub_history;
 mod env_load;
 mod bg_jobs;
 mod app_actions;
+mod app_ask_password;
 mod app_call;
 mod app_camera;
 mod app_chat;
@@ -347,6 +348,19 @@ pub struct App {
     seen_lang: f64,
     #[rust]
     seen_person: f64,
+    #[rust]
+    seen_ask: f64,
+    /// A tap on "When to ask for the password" is being carried out.
+    #[rust]
+    ask_changing: bool,
+    /// Since when the password page is hidden, because this device doesn't ask and the account is
+    /// being opened.
+    #[rust]
+    password_page_hidden: Option<std::time::Instant>,
+    /// The call that was on when the app left the screen.
+    #[cfg(target_os = "android")]
+    #[rust]
+    call_when_left: Option<String>,
     /// The Contacts tab as drawn: what it says without contacts, then names and keys.
     #[rust]
     contact_rows: Option<(String, Vec<(String, String)>)>,
@@ -525,6 +539,9 @@ impl AppMain for App {
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
                     languages: []
+                    asks: []
+                    ask: ""
+                    ask_gen: 0
                     people: []
                     people_action: ""
                     // The Contacts tab, and what it says while there are none.
@@ -655,6 +672,7 @@ impl App {
             self.push_identity_copy(cx);
             self.apply_language(cx);
             self.show_joined_session(cx);
+            self.open_without_password(cx);
             self.refresh_call_line(cx);
         }
         match event {
@@ -805,8 +823,11 @@ impl App {
             Event::Background => {
                 host::set_app_visible(false);
                 self.ask_fingerprint = false;
+                self.note_away();
             }
             Event::Foreground | Event::Resume => {
+                // First, so that no chat counts as read.
+                self.lock_after_long_away(cx);
                 host::set_app_visible(true);
                 // A photo or file that came while the system's file picker was in front was counted
                 // as unread. The open chat is being read again.
@@ -855,6 +876,7 @@ impl App {
         self.sync_no_reply(cx);
         self.sync_play(cx);
         self.sync_language(cx);
+        self.sync_ask_password(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
             let due = take_signal();

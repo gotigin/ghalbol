@@ -165,6 +165,14 @@ status_away	Eemal
 status_in_call	Kõnes
 clear	Tühjenda
 biometric_body	Ava GhalBol parooli tippimise asemel sõrmejälje või näoga. Ka parool töötab alati.
+ask_password_title	Millal parooli küsida
+ask_away	Pärast 5 minutit eemalolekut
+ask_start	Kui GhalBol käivitub
+ask_start_body	Ka pärast uuendust või selle seadme taaskäivitamist.
+ask_never	Ära selles seadmes küsi
+ask_never_body	Igaüks, kes saab seda lukustamata seadet kasutada, saab avada sinu vestlused.
+ask_password_note	„Lukusta“, „Logi välja“ ja „Näita ainult seda vestlust“ küsivad alati. Sinu parool ja privaatvõti töötavad edasi.
+ask_no_place	Selles seadmes pole sinu võtmele turvalist kohta, seega küsib GhalBol edasi. Linuxis on selline koht GNOME Keyring või KWallet.
 enable	Luba
 changing_password	Parooli muutmine…
 notify_new_message	Uus sõnum

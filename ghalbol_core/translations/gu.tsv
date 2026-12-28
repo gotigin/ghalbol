@@ -165,6 +165,14 @@ status_away	દૂર
 status_in_call	કૉલ પર
 clear	સાફ કરો
 biometric_body	પાસવર્ડ લખવાને બદલે તમારી ફિંગરપ્રિન્ટ અથવા ચહેરાથી GhalBol ખોલો. તમારો પાસવર્ડ પણ હંમેશાં કામ કરશે.
+ask_password_title	પાસવર્ડ ક્યારે પૂછવો
+ask_away	5 મિનિટ દૂર રહ્યા પછી
+ask_start	GhalBol શરૂ થાય ત્યારે
+ask_start_body	અપડેટ પછી અથવા આ ડિવાઇસ ફરી શરૂ થયા પછી પણ.
+ask_never	આ ડિવાઇસ પર પૂછશો નહીં
+ask_never_body	આ ડિવાઇસ અનલૉક હોય ત્યારે જે કોઈ તેનો ઉપયોગ કરી શકે, તે તમારી ચેટ ખોલી શકે છે.
+ask_password_note	"લૉક", "લૉગ આઉટ" અને "ફક્ત આ ચેટ બતાવો" હંમેશાં પૂછે છે. તમારો પાસવર્ડ અને ખાનગી કી કામ કરતાં રહેશે.
+ask_no_place	આ ડિવાઇસમાં તમારી કી રાખવાની સુરક્ષિત જગ્યા નથી, તેથી GhalBol પૂછતું રહેશે. Linux પર GNOME Keyring અથવા KWallet એવી જગ્યા છે.
 enable	ચાલુ કરો
 changing_password	પાસવર્ડ બદલાય છે…
 notify_new_message	નવો સંદેશ

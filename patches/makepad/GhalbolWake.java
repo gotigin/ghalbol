@@ -84,7 +84,7 @@ public final class GhalbolWake extends BroadcastReceiver {
     // ---- The signal ----
 
     @Override
-    public void onReceive(Context context, Intent intent) {
+    public void onReceive(final Context context, Intent intent) {
         String id = prefs(context).getString("id", null);
         // Without an id the person logged out, and Google was not reached to tell it.
         if (id == null || !subtype(id).equals(intent.getStringExtra("subtype"))) {
@@ -93,8 +93,20 @@ public final class GhalbolWake extends BroadcastReceiver {
         if (GhalbolOnlineService.isWanted()) {
             woken();
         } else {
-            // The process is new, and the identity locked: something waits for the password.
-            GhalbolBootReceiver.postStoppedNotice(context);
+            // The process is new, and the identity locked: something waits for the password, unless
+            // this device doesn't ask. Then opening the account fetches it.
+            final PendingResult result = goAsync();
+            GhalbolStart.open(
+                    context,
+                    new GhalbolStart.Done() {
+                        @Override
+                        public void done(boolean open) {
+                            if (!open) {
+                                GhalbolBootReceiver.postStoppedNotice(context);
+                            }
+                            result.finish();
+                        }
+                    });
         }
     }
 

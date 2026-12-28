@@ -178,10 +178,11 @@ grep -B1 -xF -- "$COVER_JOINS" "$WORK/$ACTIVITY" | grep -qxF '        mSurfaceCo
   die "the start picture could not be put over the first frame"
 
 # Whole files (first start, fingerprint, restart notice, call page, background service, power saving,
-# wake-up signal, link of the installation, newer version, backup agent, answer to a notice),
+# wake-up signal, link of the installation, newer version, backup agent, answer to a notice, key store,
+# start without a window),
 # and their names in cargo-makepad's fixed list of Java sources.
 registered=""
-for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply; do
+for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolDeviceKey GhalbolStart; do
   cp "$PATCHES/$j.java" "$WORK/$JAVA_DIR/$j.java"
   registered+="\\n        makepad_java_classes_dir.join(\"$j.java\"),"
 done

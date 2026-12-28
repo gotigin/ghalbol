@@ -177,6 +177,14 @@ status_away	Ausente
 status_in_call	Em uma chamada
 clear	Limpar
 biometric_body	Abra o GhalBol com sua digital ou seu rosto em vez de digitar a senha. A senha também sempre funciona.
+ask_password_title	Quando pedir a senha
+ask_away	Após 5 minutos fora
+ask_start	Quando o GhalBol inicia
+ask_start_body	Também depois de uma atualização ou de reiniciar este dispositivo.
+ask_never	Não pedir neste dispositivo
+ask_never_body	Quem puder usar este dispositivo desbloqueado pode abrir suas conversas.
+ask_password_note	"Bloquear", "Sair" e "Mostrar só esta conversa" sempre pedem. Sua senha e sua chave privada continuam funcionando.
+ask_no_place	Este dispositivo não tem um lugar seguro para guardar sua chave, então o GhalBol continua pedindo. No Linux, o GNOME Keyring ou o KWallet é um lugar assim.
 enable	Ativar
 changing_password	Alterando a senha…
 

@@ -177,6 +177,14 @@ status_away	Ká nóng-á
 status_in_call	Call-ló nyí
 clear	Phyung
 biometric_body	Password bri-múng-sá, ho sá fingerprint ká mlem ká GhalBol unlock zuk. Ho sá password ká kúm-kúm zuk thup.
+ask_password_title	Password sáthá vyet
+ask_away	5 minute má-nyí-ná
+ask_start	GhalBol kasu lat
+ask_start_body	Update lóng-sá, yáng ná ho sá device kasu lat lóng-sá.
+ask_never	Do device-ká má-vyet
+ask_never_body	Do device unlock nyí-lung sá-re use zuk khu, ho sá chat open zuk khu.
+ask_password_note	"Lock zuk", "Logout zuk" sá "Aré chat zóng tón" kúm-kúm vyet. Ho sá password sá chabi zuk thup.
+ask_no_place	Do device-ká ho sá chabi tho-shang safe lyáng má-nyí-ne, GhalBol vyet thup. Linux-ká GNOME Keyring yáng ná KWallet lyáng gó.
 enable	Nyí zuk
 changing_password	Password phyó ka-nyí…
 

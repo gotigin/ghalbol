@@ -165,6 +165,14 @@ status_away	Fjarverandi
 status_in_call	Í símtali
 clear	Hreinsa
 biometric_body	Opnaðu GhalBol með fingrafari eða andliti í stað þess að slá inn lykilorðið. Lykilorðið virkar líka alltaf.
+ask_password_title	Hvenær á að biðja um lykilorðið
+ask_away	Eftir 5 mínútna fjarveru
+ask_start	Þegar GhalBol ræsist
+ask_start_body	Líka eftir uppfærslu eða endurræsingu þessa tækis.
+ask_never	Ekki spyrja á þessu tæki
+ask_never_body	Hver sem getur notað þetta tæki ólæst getur opnað spjöllin þín.
+ask_password_note	„Læsa“, „Skrá út“ og „Sýna aðeins þetta spjall“ spyrja alltaf. Lykilorðið þitt og einkalykillinn virka áfram.
+ask_no_place	Þetta tæki hefur engan öruggan stað fyrir lykilinn þinn, svo GhalBol heldur áfram að spyrja. Á Linux er GNOME Keyring eða KWallet slíkur staður.
 enable	Kveikja
 changing_password	Breytir lykilorði…
 notify_new_message	Ný skilaboð
