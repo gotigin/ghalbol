@@ -119,6 +119,8 @@ const WARM_ANSWER_WAIT_SOCKS: Duration = Duration::from_secs(10);
 /// only just made, and every second without an answer is a second of silence. The first request
 /// goes on waiting, so a slow network costs nothing but the second one.
 const CALL_ASK_AGAIN: Duration = Duration::from_millis(1200);
+/// Pause between direct tries while another way is looked for.
+const DIRECT_AGAIN: Duration = Duration::from_secs(2);
 const CALL_ASKS: usize = 3;
 /// The longest that one request takes.
 const ASK_LIMIT: Duration = Duration::from_secs(25);
@@ -520,7 +522,20 @@ impl CoordHttpClient {
             Err(Unanswered::Unreachable(e)) => e,
         };
         if crate::reachability::on_direct_transport_failed(&last, Some(&self.host)) {
-            let other = crate::reachability::other_way(&self.host, self.port);
+            // On a weak line the next direct try often works. It must not wait for the search.
+            let (tell, found) = mpsc::channel();
+            let (host, port) = (self.host.clone(), self.port);
+            std::thread::spawn(move || tell.send(crate::reachability::other_way(&host, port)));
+            let other = loop {
+                match found.recv_timeout(DIRECT_AGAIN) {
+                    Ok(other) => break other,
+                    Err(mpsc::RecvTimeoutError::Disconnected) => break Err(last.clone()),
+                    Err(mpsc::RecvTimeoutError::Timeout) => {}
+                }
+                if let Ok(resp) = self.ask(&build, false) {
+                    return Ok(resp);
+                }
+            };
             match other.and_then(|way| Ok((way, self.ask_on(way, &build)?))) {
                 Ok((way, resp)) => {
                     crate::reachability::took(&self.host, self.port, way);

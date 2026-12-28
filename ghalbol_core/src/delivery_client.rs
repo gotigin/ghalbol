@@ -111,12 +111,37 @@ async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<(DeliveryWs, Way
         }
         Err(e) => e,
     };
-    if !reachability::on_direct_transport_failed_async(err.clone(), Some(host.clone())).await {
+    // On a weak line the next direct try often works. It must not wait for the search.
+    let other = open_ws_on_other_way(&host, port, url, arrived, err);
+    let direct = open_ws_on(Way::Direct, url, arrived);
+    tokio::pin!(other, direct);
+    let ws = tokio::select! {
+        found = &mut other => match found {
+            Ok(found) => return Ok(found),
+            Err(e) => direct.await.map_err(|_| e)?,
+        },
+        ws = &mut direct => match ws {
+            Ok(ws) => ws,
+            Err(_) => return other.await,
+        },
+    };
+    reachability::direct_works(&host);
+    Ok((ws, Way::Direct))
+}
+
+async fn open_ws_on_other_way(
+    host: &str,
+    port: u16,
+    url: &str,
+    arrived: &Arc<AtomicU64>,
+    err: String,
+) -> Result<(DeliveryWs, Way), String> {
+    if !reachability::on_direct_transport_failed_async(err.clone(), Some(host.to_string())).await {
         return Err(err);
     }
-    let way = reachability::other_way_async(host.clone(), port).await?;
+    let way = reachability::other_way_async(host.to_string(), port).await?;
     let ws = open_ws_on(way, url, arrived).await?;
-    reachability::took(&host, port, way);
+    reachability::took(host, port, way);
     Ok((ws, way))
 }
 

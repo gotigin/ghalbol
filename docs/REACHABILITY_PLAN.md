@@ -33,7 +33,8 @@ Never because of any error, only when the failure looks like a block:
 Local addresses and plain IP addresses (development servers) never leave way 1.
 
 - The way is kept **per server name**: a blocked mailbox does not send calls through Tor.
-- Way 3 starts only when way 2 has failed, and while our server refuses instead of being silent only after 3 minutes: it may just be restarting. Starting it does not hold anything up: whoever waits for a connection is told when Tor is ready.
+- Way 3 starts only when way 2 has failed, and while our server refuses instead of being silent only after 3 minutes: it may just be restarting.
+- While another way is looked for, the usual one is tried again: on a weak line it often works first. Starting it does not hold anything up: whoever waits for a connection is told when Tor is ready.
 - An entrance that makes no progress for 25 seconds (12 if nothing answers at all) is given up for the next one; meek gets 2 minutes, because it is slow: its first start takes some minutes, later ones seconds. The entrance that worked is tried first the next time. After a failed start Tor rests for 5 minutes, or until the network changes.
 - Tor ends 5 minutes after its last use.
 
