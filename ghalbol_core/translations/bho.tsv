@@ -68,7 +68,7 @@ press_back_again_exit	बाहर निकले खातिर फेर स
 added	संपर्क जुड़ गइल
 saved_prefix	सहेजल गइल
 hint_unlock	एह डिवाइस के अनलॉक करे खातिर आपन पासवर्ड लिखीं।
-hint_unlock_long	एह डिवाइस के अनलॉक करे खातिर आपन पासवर्ड लिखीं। ऐप पासवर्ड एह डिवाइस पर रउरा पहचान के एन्क्रिप्ट करेला आ कबो सर्वर पर ना भेजल जाला।
+hint_unlock_long	एह डिवाइस के अनलॉक करे खातिर आपन पासवर्ड लिखीं। ऐप पासवर्ड एह डिवाइस पर रउरा खाता के एन्क्रिप्ट करेला आ कबो सर्वर पर ना भेजल जाला।
 hint_create	एगो पासवर्ड चुनीं।
 no_reset	राउर पासवर्ड केहू रीसेट ना कर सके, हमनियो ना।
 log_out_body	जबले रउरा फेर से पासवर्ड ना डालब, एह डिवाइस पर संदेश आ कॉल ना आई। कुछुओ ना मेटी।
@@ -79,8 +79,8 @@ password_hint	पासवर्ड
 private_key_hex	निजी चाबी (हेक्स)
 unlock_with_biometrics	फिंगरप्रिंट से खोलीं
 forgot_password	पासवर्ड भुला गइल?
-delete_identity	एह डिवाइस से पहचान मिटाईं
-delete_identity_warning	एह से रउरा पहचान एह डिवाइस से मिट जाई। निजी चाबी आ ओकर एल्गोरिदम के बिना रउरा संदेश आ संपर्क फेर कबो ना खुली। पहिले चाबी आ एल्गोरिदम सहेज लीं।
+delete_identity	एह डिवाइस से खाता मिटाईं
+delete_identity_warning	एह से रउरा खाता एह डिवाइस से मिट जाई। निजी चाबी आ ओकर एल्गोरिदम के बिना रउरा संदेश आ संपर्क फेर कबो ना खुली। पहिले चाबी आ एल्गोरिदम सहेज लीं।
 still_unlocking	अबहीं अनलॉक हो रहल बा…
 unlocking	अनलॉक हो रहल बा…
 locked_hint	चैट देखे खातिर आपन पासवर्ड लिखीं। नेटवर्क जुड़ल रहेला।
@@ -143,6 +143,16 @@ nav_language	भाषा — एह ऐप के देखावे के भ
 nav_log	ऐप लॉग — एह सत्र के जाँच
 nav_about	उपलब्धता आ जानकारी
 language_body	एह ऐप खातिर भाषा चुनीं।
+region_world	दुनिया
+region_india	भारत
+region_south_asia	दक्खिन एशिया
+region_east_asia	पूरब एशिया
+region_southeast_asia	दक्खिन-पूरब एशिया
+region_central_asia	मध्य एशिया
+region_middle_east	मध्य पूर्व
+region_europe	यूरोप
+region_africa	अफ्रीका
+region_americas	अमेरिका महाद्वीप
 current_password	अभी के पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नया पासवर्ड पक्का करीं
@@ -180,7 +190,7 @@ err_call	कॉल ना जुड़ सकल भा चालू ना र�
 err_file	फाइल भेजल, पावल भा सहेजल ना जा सकल।
 err_picture	फोटो पढ़ल ना जा सकल।
 err_invite	ई न्योता पढ़ल ना जा सकल।
-err_identity	राउर पहचान खोलल भा सहेजल ना जा सकल।
+err_identity	राउर खाता खोलल भा सहेजल ना जा सकल।
 err_security	सुरक्षा जाँच में गड़बड़ी मिलल।
 err_network	GhalBol नेटवर्क तक ना पहुँच सकल।
 err_message	संदेश पर काम ना हो सकल।
@@ -193,10 +203,10 @@ msg_app_namespace_required	ऐप नेमस्पेस जरूरी ब�
 msg_invalid_app_namespace	ऐप नेमस्पेस सही नइखे।
 msg_too_many_unlock_attempts	अनलॉक करे के बहुत कोसिस हो गइल। तनी देर बाद फेर आजमाईं।
 msg_wrong_password	पासवर्ड गलत बा, भा सहेजल डेटा खराब हो गइल बा।
-msg_key_other_identity	ई निजी चाबी कवनो दोसर पहचान के ह।
-msg_identity_deleted	पहचान एह डिवाइस से मिटा दिहल गइल
+msg_key_other_identity	ई निजी चाबी कवनो दोसर खाता के ह।
+msg_identity_deleted	खाता एह डिवाइस से मिटा दिहल गइल
 msg_not_a_copy	ऊ फाइल GhalBol के खाता ना ह।
-msg_reveal_key_warning	जेकरा लगे ई चाबी होई, ऊ एह पहचान के चला सकेला।
+msg_reveal_key_warning	जेकरा लगे ई चाबी होई, ऊ एह खाता के चला सकेला।
 msg_password_changed	पासवर्ड बदल गइल। नया बैकअप एक्सपोर्ट करीं। पुरान बैकअप में अबहियों पुराने पासवर्ड चली।
 msg_enter_current_and_new	अभी के पासवर्ड आ नया पासवर्ड लिखीं।
 msg_passwords_do_not_match	नया पासवर्ड आ पक्का कइल पासवर्ड मेल नइखे खात।
@@ -304,6 +314,9 @@ msg_banner_connecting	जुड़ रहल बा · {name}
 msg_banner_voice	वॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_banner_video	वीडियो कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_calling	कॉल लाग रहल बा…
+call_ringing	घंटी बाजत बा…
+call_in_other	दोसर कॉल पर
+call_unreachable	अभी संपर्क नइखे हो पावत
 msg_preview_voice	वॉइस संदेश {time}
 msg_preview_available	उपलब्ध
 msg_preview_busy	व्यस्त
@@ -385,6 +398,11 @@ copy_open	हमार खाता खोलीं
 copy_use_file	हमार खाता फाइल इस्तेमाल करीं
 copy_new_account	नया खाता से शुरू करीं
 fresh_body	रउरा पुरान खाता एह डिवाइस पर बनल रही। ओकरा पासवर्ड से ऊ फेर खुल जाई।
+copy_or_new	रउरा आपन पुरान खाता फेर से खोल सकीले भा नया से शुरू कर सकीले।
+old_delete	पुरान खाता मिटाईं
+old_delete_body	रउरा पुरान खाता एह डिवाइस से आ रउरा Google बैकअप से मिटा दिहल जाई। एकरा के केहू वापस ना कर सके, हमनियो ना। रउरा सहेजल खाता फाइल ओकरा के तबो खोली।
+copy_delete_waits	रउरा फोन Google पर के पुरान कॉपी अगिला बैकअप के साथे मिटावेला, आमतौर पर कुछ घंटा में। तब ले ऐप राखीं, ना त पुरान खाता वापस आ सकेला।
+copy_delete_done	Google पर के पुरान कॉपी मिटा दिहल गइल।
 old_ask	पुरान संदेश वापस लीं
 old_ask_body	का एह चैट के संदेश हेरा गइल, जइसे ऐप फेर से इंस्टॉल कइला से? दोसर आदमी राजी होखे त रउरा के भेज सकेला। फोटो आ आवाज वाला संदेश वापस ना आवे। जवन संदेश रउरा खाली अपना खातिर मिटवले रहीं, ऊ ऐप फेर से इंस्टॉल कइला के बादे वापस आवेला।
 old_ask_text	हमार पुरान संदेश हेरा गइल। का तू हमनी के बातचीत फेर से भेज सकेलऽ?
@@ -402,6 +420,7 @@ first_start_note	ऐप तैयार हो रहल बा। ई खाल
 
 # ——— A newer version of the Linux package ———
 update_ready	नया संस्करण तैयार बा: {version}
+update_there	नया संस्करण तैयार बा
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर आदमी रउआ के नइखे सुन पावत। माइक के अनुमति देवे खातिर दबाईं।

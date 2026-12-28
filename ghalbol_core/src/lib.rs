@@ -38,6 +38,8 @@ mod chat_about;
 mod chat_resync;
 mod call_addr;
 #[cfg(not(target_arch = "wasm32"))]
+mod call_dial;
+#[cfg(not(target_arch = "wasm32"))]
 mod call_direct;
 mod call_relay;
 #[cfg(not(target_arch = "wasm32"))]
@@ -125,6 +127,8 @@ mod desktop_notice;
 #[cfg(target_os = "windows")]
 mod windows_notice;
 #[cfg(target_os = "windows")]
+mod windows_store;
+#[cfg(target_os = "windows")]
 mod windows_window;
 #[cfg(not(target_arch = "wasm32"))]
 mod offline_seal_v1;
@@ -176,6 +180,8 @@ mod android_qr;
 mod desktop_media;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 mod voice_note;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+mod voice_level;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 mod voice_player;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]

@@ -74,7 +74,7 @@ saved_prefix	Ñongatupyre
 
 # ——— Identity screen ———
 hint_unlock	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka.
-hint_unlock_long	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
+hint_unlock_long	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka. App ñe'ẽñemi omoñemi ne mba'ete ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
 hint_create	Eiporavo peteĩ ñe'ẽñemi.
 no_reset	Avave ndaikatúi omoĩ jey ne ñe'ẽñemi, ni ore.
 log_out_body	Ñe'ẽmondo ha ñehenói ndoguahẽi ko mba'e'okápe emoinge jey peve ne ñe'ẽñemi. Ndojembogúei mba'eve.
@@ -85,8 +85,8 @@ password_hint	Ñe'ẽñemi
 private_key_hex	Yave ñemi (hex)
 unlock_with_biometrics	Eipe'a nde kuã rechaukaha rupive
 forgot_password	Nderesarái ñe'ẽñemígui?
-delete_identity	Mboguete ñeikuaaukaha ko mba'e'okágui
-delete_identity_warning	Kóva omboguéta ne ñeikuaaukaha ko mba'e'okágui. Ndereguerekóiramo ne yave ñemi ha i'algoritmo, ne marandukuéra ha ne kontaktokuéra ndojepe'amo'ãvéima araka'eve. Eñongatu raẽ yave ha algoritmo.
+delete_identity	Mboguete mba'ete ko mba'e'okágui
+delete_identity_warning	Kóva omboguéta ne mba'ete ko mba'e'okágui. Ndereguerekóiramo ne yave ñemi ha i'algoritmo, ne marandukuéra ha ne kontaktokuéra ndojepe'amo'ãvéima araka'eve. Eñongatu raẽ yave ha algoritmo.
 still_unlocking	Ojepe'a gueteri…
 unlocking	Ojepe'ahína…
 locked_hint	Ehai ne ñe'ẽñemi rehechauka hag̃ua ñomongetakuéra. Ñanduti opyta oñembojoajúvo.
@@ -155,6 +155,16 @@ nav_language	Ñe'ẽ — ko app ñe'ẽ ojehechaukáva
 nav_log	App rembiasakue — ko jeike rembiapo
 nav_about	Jeguereko ha Rehegua
 language_body	Eiporavo ko app ñe'ẽ.
+region_world	Arapy
+region_india	Índia
+region_south_asia	Ásia Ñemby
+region_east_asia	Ásia Kuarahyresẽ
+region_southeast_asia	Ásia Ñemby Kuarahyresẽ
+region_central_asia	Ásia Mbyte
+region_middle_east	Kuarahyresẽ Mbyte
+region_europe	Európa
+region_africa	Áfrika
+region_americas	Amérika
 current_password	Ñe'ẽñemi ko'ag̃agua
 new_password	Ñe'ẽñemi pyahu
 confirm_new_password	Moneĩ ñe'ẽñemi pyahu
@@ -196,7 +206,7 @@ err_call	Ñehenói ndaikatúi ojoaju térã osegi.
 err_file	Ndaikatúi oñemondo, ojehupyty térã oñeñongatu marandurenda.
 err_picture	Ndaikatúi oñemoñe'ẽ ta'ãnga.
 err_invite	Ndaikatúi oñemoñe'ẽ ko invitasiõ.
-err_identity	Ndaikatúi ojepe'a térã oñeñongatu ne ñeikuaaukaha.
+err_identity	Ndaikatúi ojepe'a térã oñeñongatu ne mba'ete.
 err_security	Peteĩ jehechajey tekorosã rehegua ndoikoporãi.
 err_network	Ndaikatúi ojehupyty GhalBol ñanduti.
 err_message	Ndaikatúi ojejapo marandu ndive.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Tekotevẽ app téra rendaguéra.
 msg_invalid_app_namespace	App téra rendaguéra ndoikói.
 msg_too_many_unlock_attempts	Heta jey eñeha'ã reipe'a. Eñeha'ã jey sapy'aite rire.
 msg_wrong_password	Ñe'ẽñemi ndoikói, térã mba'ekuaarã oñeñongatúva oñembyai.
-msg_key_other_identity	Ko yave ñemi ambue ñeikuaaukaha mba'e.
-msg_identity_deleted	Ñeikuaaukaha oñemboguéma ko mba'e'okágui
+msg_key_other_identity	Ko yave ñemi ambue mba'ete mba'e.
+msg_identity_deleted	Mba'ete oñemboguéma ko mba'e'okágui
 msg_not_a_copy	Upe marandurenda ndaha'éi GhalBol mba'ete.
-msg_reveal_key_warning	Oimeraẽ oguerekóva ko yave ikatu oisãmbyhy ko ñeikuaaukaha.
+msg_reveal_key_warning	Oimeraẽ oguerekóva ko yave ikatu oisãmbyhy ko mba'ete.
 msg_password_changed	Ñe'ẽñemi oñemoambuéma. Emondo okápe ñongatujey pyahu. Ñongatujey ymaguare oipuru gueteri ñe'ẽñemi tuja.
 msg_enter_current_and_new	Ehai ñe'ẽñemi ko'ag̃agua ha peteĩ ñe'ẽñemi pyahu.
 msg_passwords_do_not_match	Ñe'ẽñemi pyahu ha jemoneĩ ndojojoguái.
@@ -322,6 +332,9 @@ msg_banner_connecting	Ojoajuhína · {name}
 msg_banner_voice	Ñe'ẽ ñehenói · {name} · Ñemigua ñepyrũha guive opaha peve
 msg_banner_video	Ta'ãngamýi ñehenói · {name} · Ñemigua ñepyrũha guive opaha peve
 msg_calling	Ohenóihína…
+call_ringing	Ombota hína…
+call_in_other	Oñemongeta ambue ndive
+call_unreachable	Ndaikatúi oñeñemongeta hendive ko'ág̃a
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ñe'ẽ marandu {time}
@@ -407,6 +420,11 @@ copy_open	Eipe'a che mba'ete
 copy_use_file	Eipuru che mba'ete marandurenda
 copy_new_account	Eñepyrũ mba'ete pyahúpe
 fresh_body	Ne mba'ete tuja opyta ko mba'e'okápe. Iñe'ẽñemi oipe'a jey chupe.
+copy_or_new	Ikatu reipe'a jey ne mba'ete tuja térã reñepyrũ peteĩ pyahúpe.
+old_delete	Emboguete mba'ete tuja
+old_delete_body	Ne mba'ete tuja oñemboguéta ko mba'e'okágui ha ne Google ñongatujeýgui. Avave ndaikatúi ombojevy, ni ore. Mba'ete marandurenda reñongatuva'ekue oipe'a gueteri.
+copy_delete_waits	Ne pumbyry omboguete kópia tuja Google-pe ñongatujey oútavape, jepivegua mbovymi aravo ryepýpe. Ani remboguete aplicación upe peve, ani ramo mba'ete tuja ikatu ou jey.
+copy_delete_done	Kópia tuja Google-pegua oñemboguéma.
 old_ask	Egueru jey marandu tuja
 old_ask_body	Okañýpa ndehegui ko ñomongeta marandukuéra, techapyrã remohenda jey rupi app? Pe ambue tapicha ikatu omondo ndéve oĩramo de acuerdo. Ta'ãnga ha ñe'ẽ marandu ndoujeýi. Marandu rembogue vaekue ndejupe g̃uarãnte ou jey oñemohenda jey rire añoite app.
 old_ask_text	Che marandu tuja okañy. Ikatúpa remondo jey chéve ñane ñomongeta?
@@ -424,6 +442,7 @@ first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemoh
 
 # ——— A newer version of the Linux package ———
 update_ready	Oĩma versión pyahu: {version}
+update_there	Oĩma versión pyahu
 
 # ——— Call without a microphone ———
 call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.

@@ -92,7 +92,7 @@ impl Desktop {
     }
 }
 
-fn is_packaged() -> bool {
+pub(crate) fn is_packaged() -> bool {
     let mut length = 0;
     // SAFETY: with no buffer it only says how long the name is, or that there is no package.
     unsafe { GetCurrentPackageFullName(&mut length, None) != APPMODEL_ERROR_NO_PACKAGE }

@@ -108,6 +108,9 @@ impl App {
         let forgot = (exists || copy) && self.forgot && !by_key;
         // Deleting asks first: the private key must be saved, or nothing opens again.
         let deleting = exists && self.confirm_delete;
+        // The account that Google gave back can be deleted as well, without its password.
+        let from_google = matches!(self.copy_to_open(), Some(host::CopySource::Google));
+        let deleting_copy = from_google && self.confirm_delete;
         let setup = !exists && !copy && !self.ui_locked;
         self.asks_new_password = setup;
         let creating = setup && self.create_new;
@@ -124,23 +127,31 @@ impl App {
         let chosen = setup || by_key;
         let mut hint = if deleting {
             i18n::tr("delete_identity_warning")
+        } else if deleting_copy {
+            i18n::tr("old_delete_body")
         } else if forgot {
             let lines = [i18n::tr("no_reset"), i18n::tr("copy_settings_note")];
             lines.join("\n\n")
         } else if creating {
             let new = format!("{} {}", i18n::tr("hint_create"), i18n::tr("no_reset"));
-            if self.left_account { format!("{}\n\n{new}", i18n::tr("fresh_body")) } else { new }
+            let deletion = host::google_deletion(&self.namespace);
+            let old = if self.left_an_old_one() { Some(i18n::tr("fresh_body")) } else { deletion.map(crate::app_copies::deletion_line) };
+            old.map_or(new.clone(), |old| format!("{old}\n\n{new}"))
         } else if chosen {
             i18n::tr("hint_import_key")
         } else if copy {
             self.copy_found_text()
+        } else if exists && host::password_change_untold(&self.namespace) {
+            format!("{}\n\n{}", i18n::tr("msg_password_changed"), i18n::tr("hint_unlock"))
         } else {
             i18n::tr("hint_unlock_long")
         };
         if chosen {
             hint = format!("{hint}\n\n{}", i18n::tr("msg_password_advice"));
         }
-        let mode = i18n::tr(if by_key || deleting || forgot || (creating && self.left_account) {
+        // The account that was left just now comes back with "Back".
+        let undo = creating && self.left_an_old_one();
+        let mode = i18n::tr(if by_key || deleting || deleting_copy || forgot || undo {
             "back"
         } else if exists || copy {
             "forgot_password"
@@ -149,15 +160,14 @@ impl App {
         } else {
             "copy_new_account"
         });
-        let show_file = if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked };
+        let show_file = if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked && !deleting_copy };
         // Not for somebody who was handed the phone with one chat open.
-        let show_new = (copy && !by_key) || (exists && forgot && !self.only_chat);
+        let show_new = (copy && !by_key && !deleting_copy) || (exists && forgot && !self.only_chat);
         // Somebody who was handed the phone with one chat open gets here with **Unlock**.
-        let show_delete = exists && !by_key && !forgot && !self.only_chat;
+        let show_delete = (exists || from_google) && !by_key && !forgot && !self.only_chat;
+        let delete = i18n::tr(if from_google { "old_delete" } else { "delete_identity" });
         // Most people never need to know that there is a key, or an algorithm.
         let show_advanced = creating && !self.choose_algorithm;
-        // The account that was put aside just now comes back with "Back".
-        let undo = creating && self.left_account;
         let show_mode = (setup && !show_advanced) || exists || copy || undo;
         let show_algo = (setup && !show_advanced) || by_key;
         let show_secret = by_key || (setup && !self.create_new);
@@ -179,6 +189,7 @@ impl App {
             ui.advanced_button.set_text(#(i18n::tr("advanced")))
             ui.advanced_button.set_visible(#(show_advanced))
             ui.algo_row.set_visible(#(show_algo))
+            ui.delete_button.set_text(#(delete))
             ui.delete_button.set_visible(#(show_delete))
             ui.use_file_button.set_visible(#(show_file))
             ui.new_account_button.set_visible(#(show_new))
@@ -187,9 +198,9 @@ impl App {
             ui.identity_copy.render()
         });
         for (id, shown) in [
-            (ids!(password_row), !forgot),
+            (ids!(password_row), !forgot && !deleting_copy),
             (ids!(again_row), chosen),
-            (ids!(unlock_button), !forgot),
+            (ids!(unlock_button), !forgot && !deleting_copy),
             (ids!(own_key_button), forgot),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);
@@ -462,7 +473,11 @@ impl App {
                     self.refresh_call_line(cx);
                     return true;
                 }
-                host::CallBackNav::None => {}
+                host::CallBackNav::None => {
+                    if self.leave_call_that_is_over(cx) {
+                        return true;
+                    }
+                }
             }
         }
         // The menu covers the chat it belongs to, so it goes first.
@@ -821,13 +836,14 @@ impl App {
         let show_roster = chats && !only && (split || !self.narrow_show_room);
         let show_chat = chats && room_open;
         let form_w = (window_w - 48.0).clamp(240.0, 360.0);
-        let rail = if window_w >= 1100.0 { 220.0 } else { 176.0 };
+        let rail = crate::rail::width(window_w);
         let roster_w = if split && show_chat && show_roster {
             crate::pane_divider::list_width(window_w, rail, self.chosen_list_w)
         } else {
             0.0
         };
         self.list_w = roster_w;
+        self.rail_w = rail;
         // Cheap fingerprint — geom spam / no-op tab presses must not repaint hub+identity.
         let sig = (window_w as u64)
             ^ ((self.hub_tab as u64) << 40)
@@ -912,6 +928,7 @@ impl App {
                     ..Default::default()
                 },
             );
+            self.fit_rail_words(cx);
         }
         if show_roster {
             let width = if roster_w > 0.0 {
@@ -1152,11 +1169,15 @@ impl App {
             crate::bg_jobs::patch_relock_pk(&mut outcome, pk);
         }
         self.keep_password_for_offer(&outcome);
+        if matches!(outcome, crate::bg_jobs::UnlockOutcome::RelockOk { .. } | crate::bg_jobs::UnlockOutcome::Session { .. }) {
+            host::password_change_told(&self.namespace);
+        }
         match outcome {
             // Back to the one open chat was pressed before the password was checked.
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
+                host::hold_lock(false);
                 self.set_only_chat(false);
                 self.use_key = false;
                 self.confirm_delete = false;
@@ -1180,6 +1201,7 @@ impl App {
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
                 self.ui_locked = false;
+                host::hold_lock(false);
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
@@ -1363,16 +1385,27 @@ impl App {
         self.look_at_permissions = !self.asking_notices;
     }
 
-    /// A window that opens while the account is open (Android closed the last one and kept the app)
-    /// is a locked one: it asks for the password, and a call that is on shows over it.
+    /// A window that opens while the account is open: Android closed the last one, or the person
+    /// swiped it away, and the app went on. It is as open or as locked as the last one was; a call
+    /// that is on shows over its password screen.
     pub(crate) fn join_running_session(&mut self) {
         self.session = host::running_session(&self.namespace);
-        self.ui_locked = self.session.is_some();
+        self.ui_locked = self.session.is_some() && host::new_window_is_locked();
         // The last window may have left with a chat open; nobody reads it now.
         host::set_open_room(None);
-        if self.ui_locked {
+        if self.session.is_some() {
             self.drafts = host::drafts(&self.namespace);
             self.drafts_saved = self.drafts.clone();
+        }
+    }
+
+    /// The first screen of a window that joined an open account.
+    pub(crate) fn show_joined_session(&mut self, cx: &mut Cx) {
+        if self.ui_locked {
+            return;
+        }
+        if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
+            self.show_hub(cx, &key, "");
         }
     }
 
@@ -1382,6 +1415,7 @@ impl App {
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.end_live();
         self.ui_locked = true;
+        host::hold_lock(true);
         self.offer_password.clear();
         self.ask_fingerprint = true;
         self.forget_messages(cx);

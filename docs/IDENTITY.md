@@ -79,7 +79,7 @@ Two modes on first launch when **no keystore** exists on the device.
 
 When it is on, the password screen asks for it by itself: at the start, after **Lock**, and when the app comes back to the front. Whoever closes the phone's question types the password or taps **Unlock with fingerprint** to be asked again. A call that needs the screen closes the question. It is not offered while “Show only this chat” is on: there only the password opens the app.
 
-The app wraps the app password with an AES-GCM key in **Android Keystore** (`setUserAuthenticationRequired`, only sensors of class `BIOMETRIC_STRONG`) and stores the ciphertext in the app files dir (`biometric_unlock.v1`). `BiometricPrompt` releases it, and the normal Argon2 unlock path runs. The password always keeps working. A changed password (also with the private key), or fingerprints added to or removed from the phone, end the wrapping; then the app offers the fingerprint again after the next unlock with the password. Deleting the identity clears it too. Code: `apps/ghalbol/src/app_fingerprint.rs`, `ghalbol_core/src/android_biometric.rs`, `patches/makepad/GhalbolBiometricHelper.java`.
+The app wraps the app password with an AES-GCM key in **Android Keystore** (`setUserAuthenticationRequired`, only sensors of class `BIOMETRIC_STRONG`) and stores the ciphertext in the app files dir (`biometric_unlock.v1`). `BiometricPrompt` releases it, and the normal Argon2 unlock path runs. The password always keeps working. A changed password (also with the private key), or fingerprints added to or removed from the phone, end the wrapping; then the app offers the fingerprint again: after a change in Settings at once, otherwise after the next unlock with the password. Deleting the identity clears it too. Code: `apps/ghalbol/src/app_fingerprint.rs`, `ghalbol_core/src/android_biometric.rs`, `patches/makepad/GhalbolBiometricHelper.java`.
 
 **Product goal:** instant onboarding with no platform signup — one local password the user chooses once (or on each new device after import).
 
@@ -137,6 +137,10 @@ An account that is opened from a file or a key gets that page once too, because 
 - **Use my account file**, with the password that the file was saved with.
 - **Import an existing key**, with its algorithm and a new password.
 - **Start with a new account.** The account here is put aside, not deleted: `keystore_v1.aside-<time>.json` and its preferences, locked as they were; chats and contacts keep their own sealed files. This happens only when the new account is made, so Back or closing the app changes nothing (`host::start_over`). When somebody later types the old password on the unlock screen, or uses the old account's key, the two change places. What was put aside of an account goes when that account is open again or deleted.
+
+The app can be stopped between saving a changed password and saying so. The salt of the new lock is noted first (`untold_lock` in the preferences); if the next start finds that lock and nobody was told, the unlock screen says that the password is changed.
+
+The chosen language belongs to the device: it stays after the account is deleted or put aside.
 
 Whoever forgot the password but opens the app with the fingerprint finds **Forgot password?** on **Change password** and **Private key** in Settings: the phone asks for the fingerprint, and the password comes back into its field.
 

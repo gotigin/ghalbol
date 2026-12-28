@@ -329,6 +329,7 @@ pub fn apply_outbound_ex(
                         ),
                     );
                     note_ringing(call_id, true);
+                    crate::call_dial::begin(call_id);
                 }
                 // Idempotent: host applies before enqueue; the outbound worker applies again.
                 Some(c)
@@ -347,6 +348,11 @@ pub fn apply_outbound_ex(
                 Some(_) => {
                     return Err("call already active with this contact".to_string());
                 }
+            }
+        }
+        CallSigKind::Ringing => {
+            if !cur.is_some_and(|c| c.call_id == call_id && c.phase == CallPhase::IncomingRinging) {
+                return Err("does not ring here".to_string());
             }
         }
         CallSigKind::Accept => {
@@ -472,6 +478,11 @@ pub fn apply_inbound_ex(
                     }
                 }
                 Some(_) => return Err("busy".to_string()),
+            }
+        }
+        CallSigKind::Ringing => {
+            if !cur.is_some_and(|c| c.call_id == call_id && c.phase == CallPhase::OutgoingRinging) {
+                return Err("not dialing".to_string());
             }
         }
         CallSigKind::Accept => {

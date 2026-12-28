@@ -57,9 +57,20 @@ impl App {
 
     /// Called with the password still in its field.
     pub(crate) fn keep_password_for_offer(&mut self, outcome: &UnlockOutcome) {
-        let opened = matches!(outcome, UnlockOutcome::Session { .. } | UnlockOutcome::RelockOk { .. });
-        if opened && !self.password.is_empty() && host::fingerprint_to_offer(&self.namespace) {
-            self.offer_password = self.password.clone();
+        if matches!(outcome, UnlockOutcome::Session { .. } | UnlockOutcome::RelockOk { .. }) {
+            self.offer_for(self.password.clone());
+        }
+    }
+
+    /// A new password ends the fingerprint. Offer it with the one just typed, not only after the next
+    /// time somebody types it.
+    pub(crate) fn keep_new_password_for_offer(&mut self) {
+        self.offer_for(self.add_pk.trim().to_string());
+    }
+
+    fn offer_for(&mut self, password: String) {
+        if !password.is_empty() && host::fingerprint_to_offer(&self.namespace) {
+            self.offer_password = password;
             self.offer_shown = false;
         }
     }

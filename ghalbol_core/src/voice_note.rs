@@ -262,7 +262,9 @@ fn play_opus(
         return Ok(false);
     }
     let stop = Arc::new(AtomicBool::new(false));
-    let pcm = decode_opus_blob_to_pcm(bytes)?;
+    let mut pcm = decode_opus_blob_to_pcm(bytes)?;
+    // Only here, so that old notes are raised too and none is raised twice.
+    crate::voice_level::raise(&mut pcm);
     let samples = pcm.len();
     // One that was heard to the end begins again.
     let from = if from < 0.99 { from } else { 0.0 };

@@ -74,7 +74,7 @@ saved_prefix	Salvat
 
 # ——— Identity screen ———
 hint_unlock	Daħħal il-password biex tiftaħ dan l-apparat.
-hint_unlock_long	Daħħal il-password biex tiftaħ dan l-apparat. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
+hint_unlock_long	Daħħal il-password biex tiftaħ dan l-apparat. Il-password tal-app tikkripta l-kont tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
 hint_create	Agħżel password.
 no_reset	Ħadd ma jista' jerġa' jissettja l-password tiegħek, lanqas aħna.
 log_out_body	Il-messaġġi u t-telefonati ma jaslux fuq dan l-apparat sakemm terġa' ddaħħal il-password. Ma jitħassar xejn.
@@ -85,8 +85,8 @@ password_hint	Password
 private_key_hex	Ċavetta privata (eżadeċimali)
 unlock_with_biometrics	Iftaħ bil-marka tas-saba'
 forgot_password	Insejt il-password?
-delete_identity	Ħassar l-identità minn dan l-apparat
-delete_identity_warning	Dan iħassar l-identità tiegħek minn dan l-apparat. Mingħajr iċ-ċavetta privata u l-algoritmu tagħha, il-messaġġi u l-kuntatti tiegħek qatt ma jkunu jistgħu jerġgħu jinfetħu. L-ewwel issejvja ċ-ċavetta u l-algoritmu.
+delete_identity	Ħassar il-kont minn dan l-apparat
+delete_identity_warning	Dan iħassar il-kont tiegħek minn dan l-apparat. Mingħajr iċ-ċavetta privata u l-algoritmu tagħha, il-messaġġi u l-kuntatti tiegħek qatt ma jkunu jistgħu jerġgħu jinfetħu. L-ewwel issejvja ċ-ċavetta u l-algoritmu.
 still_unlocking	Għadu qed jinfetaħ…
 unlocking	Qed jinfetaħ…
 locked_hint	Daħħal il-password biex tara ċ-chats. In-netwerk jibqa' konness.
@@ -155,6 +155,16 @@ nav_language	Lingwa — il-lingwa tal-app
 nav_log	Reġistru tal-app — dijanjostika tas-sessjoni
 nav_about	Disponibbiltà u Dwar
 language_body	Agħżel il-lingwa ta' din l-app.
+region_world	Dinja
+region_india	Indja
+region_south_asia	Asja t'Isfel
+region_east_asia	Asja tal-Lvant
+region_southeast_asia	Xlokk tal-Asja
+region_central_asia	Asja Ċentrali
+region_middle_east	Lvant Nofsani
+region_europe	Ewropa
+region_africa	Afrika
+region_americas	Ameriki
 current_password	Password attwali
 new_password	Password ġdida
 confirm_new_password	Ikkonferma l-password il-ġdida
@@ -196,7 +206,7 @@ err_call	Is-sejħa ma setgħetx tikkonnettja jew tkompli.
 err_file	Il-fajl ma setax jintbagħat, jasal jew jiġi salvat.
 err_picture	L-istampa ma setgħetx tinqara.
 err_invite	Din l-istedina ma setgħetx tinqara.
-err_identity	L-identità tiegħek ma setgħetx tinfetaħ jew tiġi salvata.
+err_identity	Il-kont tiegħek ma setax jinfetaħ jew jiġi salvat.
 err_security	Kontroll tas-sigurtà falla.
 err_network	Ma setax jintlaħaq in-netwerk ta' GhalBol.
 err_message	Il-messaġġ ma setax jiġi pproċessat.
@@ -211,10 +221,10 @@ msg_app_namespace_required	L-ispazju tal-ismijiet tal-app huwa meħtieġ.
 msg_invalid_app_namespace	Spazju tal-ismijiet tal-app mhux validu.
 msg_too_many_unlock_attempts	Wisq tentattivi biex tiftaħ. Erġa' pprova ftit wara.
 msg_wrong_password	Password ħażina, jew id-dejta salvata ġiet imħassra.
-msg_key_other_identity	Din iċ-ċavetta privata hija ta' identità oħra.
-msg_identity_deleted	L-identità tħassret minn dan l-apparat
+msg_key_other_identity	Din iċ-ċavetta privata hija ta' kont ieħor.
+msg_identity_deleted	Il-kont tħassar minn dan l-apparat
 msg_not_a_copy	Dak il-fajl mhuwiex kont ta' GhalBol.
-msg_reveal_key_warning	Kull min għandu din iċ-ċavetta jista' jikkontrolla din l-identità.
+msg_reveal_key_warning	Kull min għandu din iċ-ċavetta jista' jikkontrolla dan il-kont.
 msg_password_changed	Il-password inbidlet. Esporta backup ġdid. Il-backups qodma jibqgħu bil-password l-antika.
 msg_enter_current_and_new	Daħħal il-password attwali u password ġdida.
 msg_passwords_do_not_match	Il-password il-ġdida u l-konferma ma jaqblux.
@@ -322,6 +332,9 @@ msg_banner_connecting	Qed jikkonnettja · {name}
 msg_banner_voice	Sejħa bil-vuċi · {name} · Ikkriptata minn tarf għal tarf
 msg_banner_video	Sejħa bil-vidjo · {name} · Ikkriptata minn tarf għal tarf
 msg_calling	Qed iċċempel…
+call_ringing	Qed idoqq…
+call_in_other	F'sejħa oħra
+call_unreachable	Ma jistax jintlaħaq bħalissa
 
 # ——— Chat lines ———
 msg_preview_voice	Messaġġ bil-vuċi {time}
@@ -407,6 +420,11 @@ copy_open	Iftaħ il-kont tiegħi
 copy_use_file	Uża l-fajl tal-kont tiegħi
 copy_new_account	Ibda b'kont ġdid
 fresh_body	Il-kont il-qadim tiegħek jibqa' fuq dan l-apparat. Il-password tiegħu terġa' tiftħu.
+copy_or_new	Tista' terġa' tiftaħ il-kont il-qadim tiegħek jew tibda b'wieħed ġdid.
+old_delete	Ħassar il-kont il-qadim
+old_delete_body	Il-kont il-qadim tiegħek se jitħassar minn dan l-apparat u mill-backup tiegħek ta' Google. Ħadd ma jista' jreġġa' dan lura, lanqas aħna. Fajl tal-kont li ssejvjajt xorta jiftħu.
+copy_delete_waits	It-telefon tiegħek iħassar il-kopja l-qadima għand Google mal-backup li jmiss, normalment fi ftit sigħat. Żomm l-app sa dak iż-żmien, inkella l-kont il-qadim jista' jerġa' lura.
+copy_delete_done	Il-kopja l-qadima għand Google tħassret.
 old_ask	Ġib lura l-messaġġi l-qodma
 old_ask_body	Tlift il-messaġġi ta' din iċ-chat, pereżempju għax erġajt installajt l-app? Il-persuna l-oħra tista' tibgħathomlok jekk taqbel. Ir-ritratti u l-messaġġi bil-vuċi ma jiġux lura. Il-messaġġi li ħassart għalik biss jiġu lura biss wara li l-app terġa' tiġi installata.
 old_ask_text	Il-messaġġi l-qodma tiegħi ntilfu. Tista' terġa' tibgħatli ċ-chat tagħna?
@@ -424,6 +442,7 @@ first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjon
 
 # ——— A newer version of the Linux package ———
 update_ready	Hemm verżjoni ġdida lesta: {version}
+update_there	Hemm verżjoni ġdida lesta
 
 # ——— Call without a microphone ———
 call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.

@@ -102,6 +102,21 @@ pub fn set_app_locked(locked: bool) {
     }
 }
 
+/// The person tapped **Lock** and has not opened the app since.
+static LOCKED_BY_PERSON: AtomicBool = AtomicBool::new(false);
+
+/// **Lock** holds until the password, the key or the fingerprint opens the app, also when its window
+/// is closed meanwhile.
+pub fn hold_lock(hold: bool) {
+    LOCKED_BY_PERSON.store(hold, Ordering::SeqCst);
+}
+
+/// Whether a new window of the running app asks for the password. Not because Android closed the
+/// last one: only after **Lock**, or while somebody else may hold the device.
+pub fn new_window_is_locked() -> bool {
+    LOCKED_BY_PERSON.load(Ordering::SeqCst) || super::names_only_one()
+}
+
 #[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
 pub(crate) fn app_locked() -> bool {
     APP_LOCKED.load(Ordering::SeqCst)
@@ -375,6 +390,7 @@ pub(crate) fn end_call_with(peer_public_key_hex: &str) {
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 pub use crate::call_state::incoming_title as incoming_call_title;
+pub use crate::call_dial::{DialEnd, DialStage};
 pub use crate::call_history::is_missed_call;
 pub use crate::call_pictures::{CallPictureFrame, on_call_picture};
 
@@ -527,8 +543,15 @@ pub struct CallView {
     pub quiet: bool,
     /// Our own picture is from the camera that faces us: it is shown as in a mirror.
     pub mirror_own: bool,
+    /// How far our own unanswered call has come.
+    pub dial: DialStage,
     /// Wall-clock ms when the call was answered.
     pub answered_at_ms: Option<i64>,
+}
+
+/// Why our own call ended without an answer, for as long as the call screen says so.
+pub fn unanswered(call_id: &str) -> Option<DialEnd> {
+    crate::call_dial::end_of(call_id, std::time::Duration::from_secs(3))
 }
 
 pub fn call_view() -> CallView {
@@ -553,6 +576,7 @@ pub fn call_view() -> CallView {
         mirror_own: crate::call_video::front_camera(),
         #[cfg(not(target_os = "android"))]
         mirror_own: true,
+        dial: crate::call_dial::stage(&call_id),
         answered_at_ms: call_state::call_facts(&call_id).and_then(|f| f.answered_at_ms),
         call_id,
     }
@@ -745,23 +769,16 @@ mod call_end_tests {
     }
 }
 
-/// The call line as it is on screen: a computer plays the tone that belongs to it, and drops the
-/// notice of a call that is over. A phone rings by itself.
+/// The call line as it is on screen: a computer rings for an incoming call, and drops the notice of
+/// one that is over. A phone rings by itself, and what a caller hears is part of the call's sound.
 pub fn note_call_banner(line: &str) {
     #[cfg(any(target_os = "linux", target_os = "windows"))]
     {
-        use crate::call_tones::{Tone, play};
         use std::sync::atomic::{AtomicBool, Ordering};
-        static WAITING: AtomicBool = AtomicBool::new(false);
-        let tone = if line.starts_with("Incoming") {
-            Some(Tone::Ring)
-        } else if line.starts_with("Calling") {
-            Some(Tone::Ringback)
-        } else {
-            None
-        };
-        play(tone);
-        if WAITING.swap(tone.is_some(), Ordering::Relaxed) && tone.is_none() {
+        static RANG: AtomicBool = AtomicBool::new(false);
+        let rings = line.starts_with("Incoming");
+        crate::call_tones::ring(rings);
+        if RANG.swap(rings, Ordering::Relaxed) && !rings {
             crate::incoming_call_notify::dismiss_incoming_call();
         }
     }

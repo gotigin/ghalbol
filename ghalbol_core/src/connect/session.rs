@@ -321,8 +321,12 @@ impl SessionState {
             CallSigKind::Invite => !crate::call_state::is_dialing(&signal.call_id),
             _ => at.elapsed() >= CALL_END_WATCH,
         });
-        sent.take_if(|(signal, at)| age(&signal.peer).is_none_or(|age| age < at.elapsed()))
-            .map(|(signal, _)| signal)
+        let (signal, _) =
+            sent.take_if(|(signal, at)| age(&signal.peer).is_none_or(|age| age < at.elapsed()))?;
+        if signal.signal_kind == CallSigKind::Invite {
+            crate::call_dial::lost(&signal.call_id);
+        }
+        Some(signal)
     }
 
     /// `None` while another task opens a connection to this contact over the internet. Two at the

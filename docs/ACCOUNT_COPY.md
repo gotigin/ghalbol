@@ -37,6 +37,18 @@ The account always goes in. Messages fill what is left, the newest first, up to 
 
 A keystore backup of earlier versions (`ghalbol-keystore.json`) still opens. It holds only the identity.
 
+## Welcome back, or a new account
+
+When Google gave a copy back, **Welcome back** offers both ways, and a third one below them:
+
+- **Open my account**, with its password, or its private key under **Forgot password?**.
+- **Start with a new account.** The copy stays on the device (`copy/found-*`) and at Google. Its password or key opens the old account later, and the new one is put aside ([IDENTITY.md](IDENTITY.md#forgotten-password)). Choosing no Google copy for the new account deletes nothing of the old one; choosing one replaces the old copy at Google.
+- **Delete the old account**, after one question and without the password, for whoever forgot it: whoever holds the unlocked phone could clear the app's storage as well. Clearing the storage alone deletes nothing at Google, so the copy would come back.
+
+The app says that the copy is on its way out until Google really has none any more, on the first screen and under **Getting your account back** (`host::google_deletion`). Android tells an app only one thing about this: what the agent noted during a backup is handed to it again only if that backup arrived. So the agent notes the deletion, asks for one more backup, and writes `deleted` into `copy/status` when it sees its note. Copies that another phone made are not touched.
+
+## Putting back
+
 Putting a copy back adds to what is there and overwrites nothing. Whoever is blocked on the device or in the copy stays blocked. A file knows only the people who were blocked when it was saved.
 
 Code: `account_copy.rs` (format), `host/account_copy.rs` (what the app calls), `app_copies.rs` (screens).
@@ -50,7 +62,7 @@ Code: `account_copy.rs` (format), `host/account_copy.rs` (what the app calls), `
 - Nothing is handed over unless Android encrypts the backup with the screen lock (`FLAG_CLIENT_SIDE_ENCRYPTION_ENABLED`, Android 9) or copies straight to a new phone. Without a screen lock, the choice and Settings say so, and once there is one the app tells Android again.
 - `onFullBackup` is empty, so `adb backup` and phone movers get no files.
 - An account that is opened from the Google copy goes on being copied, with messages if they were in it. So people added later and a changed password reach Google too.
-- Switching the copy off, or deleting the identity, removes it from Google with the next backup (`copy/unwanted` tells the agent). Without that sign a missing copy removes nothing: Android also makes backups while a copy that came back still waits for its password.
+- Switching the copy off, or deleting the account, removes it from Google with the next backup (`copy/unwanted` tells the agent). Without that sign a missing copy removes nothing: Android also makes backups while a copy that came back still waits for its password.
 
 To try it on a device:
 

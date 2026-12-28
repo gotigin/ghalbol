@@ -219,7 +219,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/` | Home (Makepad) — Play Store + **Download for Linux** |
 | `/download/linux` | .deb, .rpm and Arch package (links to the newest GitHub release, so publish that first), and the archive |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
-| `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed copies compare it with their own once a day |
+| `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed Linux copies compare it with their own once a day; the others ask their store (`update_check.rs`) |
 | `/connect/<public-key-hex>` | Invite handoff: get the app, then open the invitation ([behaviour](#invite-link-behaviour)) |
 | `/licences` | Open-source licences |
 | `/privacy` | Privacy policy (keep in sync with [PRIVACY_POLICY.md](PRIVACY_POLICY.md)) |

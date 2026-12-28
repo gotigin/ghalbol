@@ -68,7 +68,7 @@ press_back_again_exit	Çykmak üçin «Yzyna» ýene bir gezek basyň
 added	Kontakt goşuldy
 saved_prefix	Saklandy
 hint_unlock	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň.
-hint_unlock_long	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
+hint_unlock_long	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň. Programmanyň paroly hasabyňyzy şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
 hint_create	Parol saýlaň.
 no_reset	Parolyňyzy hiç kim täzeden dikeldip bilmez, hatda biz hem.
 log_out_body	Parolyňyzy täzeden girizýänçäňiz habarlar we jaňlar bu enjama gelmeýär. Hiç zat pozulmaýar.
@@ -79,8 +79,8 @@ password_hint	Parol
 private_key_hex	Gizlin açar (on altylyk)
 unlock_with_biometrics	Barmak yzy bilen aç
 forgot_password	Paroly unutdyňyzmy?
-delete_identity	Bu enjamdaky şahsyýeti poz
-delete_identity_warning	Bu şahsyýetiňizi şu enjamdan pozýar. Gizlin açaryňyz we onuň algoritmi bolmasa, habarlaryňyz we kontaktlaryňyz mundan beýläk hiç haçan açylmaz. Ilki açary we algoritmi saklaň.
+delete_identity	Bu enjamdaky hasaby poz
+delete_identity_warning	Bu hasabyňyzy şu enjamdan pozýar. Gizlin açaryňyz we onuň algoritmi bolmasa, habarlaryňyz we kontaktlaryňyz mundan beýläk hiç haçan açylmaz. Ilki açary we algoritmi saklaň.
 still_unlocking	Heniz açylýar…
 unlocking	Açylýar…
 locked_hint	Söhbetleri görkezmek üçin parolyňyzy giriziň. Ulgam birikdirilen ýagdaýda galýar.
@@ -143,6 +143,16 @@ nav_language	Dil — programmanyň görkeziş dili
 nav_log	Programmanyň žurnaly — sessiýa diagnostikasy
 nav_about	Ýagdaý we programma barada
 language_body	Bu programmanyň dilini saýlaň.
+region_world	Dünýä
+region_india	Hindistan
+region_south_asia	Günorta Aziýa
+region_east_asia	Gündogar Aziýa
+region_southeast_asia	Günorta-Gündogar Aziýa
+region_central_asia	Merkezi Aziýa
+region_middle_east	Ýakyn Gündogar
+region_europe	Ýewropa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Häzirki parol
 new_password	Täze parol
 confirm_new_password	Täze paroly tassyklaň
@@ -180,7 +190,7 @@ err_call	Jaň birikmedi ýa-da kesildi.
 err_file	Faýly iberip, alyp ýa-da saklap bolmady.
 err_picture	Suraty okap bolmady.
 err_invite	Bu çakylygy okap bolmady.
-err_identity	Şahsyýetiňizi açyp ýa-da saklap bolmady.
+err_identity	Hasabyňyzy açyp ýa-da saklap bolmady.
 err_security	Howpsuzlyk barlagyndan geçmedi.
 err_network	GhalBol ulgamyna birigip bolmady.
 err_message	Habary işläp bolmady.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Programmanyň at giňişligi gerek.
 msg_invalid_app_namespace	Programmanyň at giňişligi nädogry.
 msg_too_many_unlock_attempts	Açmak synanyşyklary gaty köp boldy. Biraz wagtdan soň gaýtadan synanyşyň.
 msg_wrong_password	Parol nädogry ýa-da saklanan maglumat zaýalanypdyr.
-msg_key_other_identity	Bu gizlin açar başga şahsyýete degişli.
-msg_identity_deleted	Şahsyýet bu enjamdan pozuldy
+msg_key_other_identity	Bu gizlin açar başga hasaba degişli.
+msg_identity_deleted	Hasap bu enjamdan pozuldy
 msg_not_a_copy	Ol faýl GhalBol hasaby däl.
-msg_reveal_key_warning	Bu açar kimde bolsa, şol bu şahsyýeti dolandyryp biler.
+msg_reveal_key_warning	Bu açar kimde bolsa, şol bu hasaby dolandyryp biler.
 msg_password_changed	Parol üýtgedildi. Täze ätiýaçlyk nusga eksport ediň. Köne nusgalar köne paroly ulanmagyny dowam edýär.
 msg_enter_current_and_new	Häzirki we täze paroly giriziň.
 msg_passwords_do_not_match	Täze parol bilen tassyklama gabat gelmeýär.
@@ -304,6 +314,9 @@ msg_banner_connecting	Birikdirilýär · {name}
 msg_banner_voice	Sesli jaň · {name} · Başdan-aýak şifrlenen
 msg_banner_video	Wideo jaň · {name} · Başdan-aýak şifrlenen
 msg_calling	Jaň edilýär…
+call_ringing	Jaň kakylýar…
+call_in_other	Başga jaňda
+call_unreachable	Häzir habarlaşyp bolmaýar
 msg_preview_voice	Sesli habar {time}
 msg_preview_available	Elýeterli
 msg_preview_busy	Meşgul
@@ -385,6 +398,11 @@ copy_open	Hasabymy aç
 copy_use_file	Hasap faýlymy ulan
 copy_new_account	Täze hasap bilen başla
 fresh_body	Köne hasabyňyz şu enjamda galýar. Onuň paroly ony täzeden açýar.
+copy_or_new	Köne hasabyňyzy täzeden açyp ýa-da täzesi bilen başlap bilersiňiz.
+old_delete	Köne hasaby poz
+old_delete_body	Köne hasabyňyz bu enjamdan we Google ätiýaçlyk nusgaňyzdan pozular. Muny hiç kim yzyna gaýtaryp bilmez, hatda biz hem. Saklan hasap faýlyňyz ony şonda-da açar.
+copy_delete_waits	Telefonyňyz Google-daky köne nusgany indiki ätiýaçlyk nusga bilen pozýar, adatça birnäçe sagadyň içinde. Şoňa çenli programmany saklaň, ýogsam köne hasap gaýdyp gelip biler.
+copy_delete_done	Google-daky köne nusga pozuldy.
 old_ask	Köne habarlary yzyna al
 old_ask_body	Bu söhbetdäki habarlar ýitdimi, mysal üçin, programmany täzeden gurnanyňyz üçin? Beýleki adam razy bolsa, olary size iberip biler. Suratlar we sesli habarlar yzyna gelmeýär. Diňe özüňiz üçin pozan habarlaryňyz diňe programma täzeden gurnalandan soň yzyna gelýär.
 old_ask_text	Köne habarlarym ýitdi. Söhbetimizi maňa ýene iberip bilersiňmi?
@@ -402,6 +420,7 @@ first_start_note	Programma taýýarlanýar. Bu diňe gurnalandan ýa-da täzelen
 
 # ——— A newer version of the Linux package ———
 update_ready	Täze wersiýa taýýar: {version}
+update_there	Täze wersiýa taýýar
 
 # ——— Call without a microphone ———
 call_not_heard	Beýleki adam sizi eşitmeýär. Mikrofona rugsat bermek üçin basyň.

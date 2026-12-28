@@ -74,7 +74,7 @@ saved_prefix	Gemt
 
 # ——— Identity screen ———
 hint_unlock	Indtast din adgangskode for at låse denne enhed op.
-hint_unlock_long	Indtast din adgangskode for at låse denne enhed op. App-adgangskoden krypterer din identitet på denne enhed og sendes aldrig til en server.
+hint_unlock_long	Indtast din adgangskode for at låse denne enhed op. App-adgangskoden krypterer din konto på denne enhed og sendes aldrig til en server.
 hint_create	Vælg en adgangskode.
 no_reset	Ingen kan nulstille din adgangskode, heller ikke os.
 log_out_body	Beskeder og opkald når ikke denne enhed, før du indtaster din adgangskode igen. Intet slettes.
@@ -85,8 +85,8 @@ password_hint	Adgangskode
 private_key_hex	Privat nøgle (hex)
 unlock_with_biometrics	Lås op med fingeraftryk
 forgot_password	Glemt adgangskoden?
-delete_identity	Slet identiteten på denne enhed
-delete_identity_warning	Dette sletter din identitet fra denne enhed. Uden din private nøgle og dens algoritme kan dine beskeder og kontakter aldrig åbnes igen. Gem først nøglen og algoritmen.
+delete_identity	Slet kontoen på denne enhed
+delete_identity_warning	Dette sletter din konto fra denne enhed. Uden din private nøgle og dens algoritme kan dine beskeder og kontakter aldrig åbnes igen. Gem først nøglen og algoritmen.
 still_unlocking	Låser stadig op…
 unlocking	Låser op…
 locked_hint	Indtast din adgangskode for at se chats. Netværket forbliver forbundet.
@@ -155,6 +155,16 @@ nav_language	Sprog — visningssprog for appen
 nav_log	App-log — diagnostik for sessionen
 nav_about	Tilgængelighed og Om
 language_body	Vælg sproget for appen.
+region_world	Verden
+region_india	Indien
+region_south_asia	Sydasien
+region_east_asia	Østasien
+region_southeast_asia	Sydøstasien
+region_central_asia	Centralasien
+region_middle_east	Mellemøsten
+region_europe	Europa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Nuværende adgangskode
 new_password	Ny adgangskode
 confirm_new_password	Bekræft ny adgangskode
@@ -196,7 +206,7 @@ err_call	Opkaldet kunne ikke forbindes eller fortsætte.
 err_file	Filen kunne ikke sendes, modtages eller gemmes.
 err_picture	Billedet kunne ikke læses.
 err_invite	Invitationen kunne ikke læses.
-err_identity	Din identitet kunne ikke åbnes eller gemmes.
+err_identity	Din konto kunne ikke åbnes eller gemmes.
 err_security	Et sikkerhedstjek mislykkedes.
 err_network	Kunne ikke nå GhalBol-netværket.
 err_message	Beskeden kunne ikke behandles.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Appens navneområde er påkrævet.
 msg_invalid_app_namespace	Ugyldigt navneområde for appen.
 msg_too_many_unlock_attempts	For mange oplåsningsforsøg. Prøv igen om lidt.
 msg_wrong_password	Forkert adgangskode, eller de gemte data er beskadigede.
-msg_key_other_identity	Denne private nøgle hører til en anden identitet.
-msg_identity_deleted	Identiteten er slettet fra denne enhed
+msg_key_other_identity	Denne private nøgle hører til en anden konto.
+msg_identity_deleted	Kontoen er slettet fra denne enhed
 msg_not_a_copy	Filen er ikke en GhalBol-konto.
-msg_reveal_key_warning	Alle, der har denne nøgle, kan styre denne identitet.
+msg_reveal_key_warning	Alle, der har denne nøgle, kan styre denne konto.
 msg_password_changed	Adgangskoden er skiftet. Eksportér en ny sikkerhedskopi. Ældre sikkerhedskopier bruger stadig den gamle adgangskode.
 msg_enter_current_and_new	Indtast den nuværende adgangskode og en ny adgangskode.
 msg_passwords_do_not_match	Den nye adgangskode og bekræftelsen er ikke ens.
@@ -322,6 +332,9 @@ msg_banner_connecting	Forbinder · {name}
 msg_banner_voice	Taleopkald · {name} · End-to-end-krypteret
 msg_banner_video	Videoopkald · {name} · End-to-end-krypteret
 msg_calling	Ringer op…
+call_ringing	Det ringer…
+call_in_other	I et andet opkald
+call_unreachable	Kan ikke nås lige nu
 
 # ——— Chat lines ———
 msg_preview_voice	Talebesked {time}
@@ -407,6 +420,11 @@ copy_open	Åbn min konto
 copy_use_file	Brug min kontofil
 copy_new_account	Start med en ny konto
 fresh_body	Din gamle konto bliver på denne enhed. Dens adgangskode åbner den igen.
+copy_or_new	Du kan åbne din gamle konto igen eller starte med en ny.
+old_delete	Slet den gamle konto
+old_delete_body	Din gamle konto bliver slettet fra denne enhed og fra din Google-sikkerhedskopi. Ingen kan fortryde det, heller ikke os. En kontofil, som du har gemt, åbner den stadig.
+copy_delete_waits	Din telefon sletter den gamle kopi hos Google ved næste sikkerhedskopiering, som regel inden for få timer. Behold appen indtil da, ellers kan den gamle konto komme tilbage.
+copy_delete_done	Den gamle kopi hos Google er slettet.
 old_ask	Få gamle beskeder tilbage
 old_ask_body	Har du mistet beskederne i denne chat, for eksempel fordi du har installeret appen igen? Den anden person kan sende dem til dig, hvis vedkommende siger ja. Fotos og talebeskeder kommer ikke tilbage. Beskeder, som du kun har slettet for dig selv, kommer kun tilbage, når appen er blevet installeret igen.
 old_ask_text	Mine gamle beskeder er væk. Kan du sende mig vores chat igen?
@@ -424,6 +442,7 @@ first_start_note	Appen gøres klar. Det er kun nødvendigt efter installation el
 
 # ——— A newer version of the Linux package ———
 update_ready	En ny version er klar: {version}
+update_there	En ny version er klar
 
 # ——— Call without a microphone ———
 call_not_heard	Den anden person kan ikke høre dig. Tryk for at tillade mikrofonen.

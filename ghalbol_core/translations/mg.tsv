@@ -74,7 +74,7 @@ saved_prefix	Voatahiry
 
 # ——— Identity screen ———
 hint_unlock	Ampidiro ny teny miafinao hanokafana ity fitaovana ity.
-hint_unlock_long	Ampidiro ny teny miafinao hanokafana ity fitaovana ity. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
+hint_unlock_long	Ampidiro ny teny miafinao hanokafana ity fitaovana ity. Ny teny miafin'ny app no miaro ny kaontinao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
 hint_create	Misafidiana teny miafina.
 no_reset	Tsy misy afaka mamerina ny teny miafinao, na izahay aza.
 log_out_body	Tsy tonga amin'ity fitaovana ity ny hafatra sy ny antso mandra-pampidiranao indray ny teny miafinao. Tsy misy voafafa.
@@ -85,8 +85,8 @@ password_hint	Teny miafina
 private_key_hex	Lakile manokana (hex)
 unlock_with_biometrics	Sokafy amin'ny dian-tanana
 forgot_password	Hadino ny teny miafina?
-delete_identity	Fafao ny famantarana amin'ity fitaovana ity
-delete_identity_warning	Mamafa ny famantaranao amin'ity fitaovana ity izany. Raha tsy misy ny lakile manokana sy ny algorithm-ny dia tsy ho azo sokafana intsony mandrakizay ny hafatrao sy ny mpifandray aminao. Tehirizo aloha ny lakile sy ny algorithm.
+delete_identity	Fafao ny kaonty amin'ity fitaovana ity
+delete_identity_warning	Mamafa ny kaontinao amin'ity fitaovana ity izany. Raha tsy misy ny lakile manokana sy ny algorithm-ny dia tsy ho azo sokafana intsony mandrakizay ny hafatrao sy ny mpifandray aminao. Tehirizo aloha ny lakile sy ny algorithm.
 still_unlocking	Mbola sokafana…
 unlocking	Sokafana…
 locked_hint	Ampidiro ny teny miafinao hahitana ny resaka. Mijanona mifandray ihany ny tambajotra.
@@ -155,6 +155,16 @@ nav_language	Fiteny — ny fiteny asehon'ity app ity
 nav_log	Diarin'ny app — fitiliana ny fotoana ankehitriny
 nav_about	Fahafahana sy Momba
 language_body	Safidio ny fitenin'ity app ity.
+region_world	Izao tontolo izao
+region_india	India
+region_south_asia	Azia Atsimo
+region_east_asia	Azia Atsinanana
+region_southeast_asia	Azia Atsimo Atsinanana
+region_central_asia	Azia Afovoany
+region_middle_east	Afovoany Atsinanana
+region_europe	Eoropa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Teny miafina ankehitriny
 new_password	Teny miafina vaovao
 confirm_new_password	Hamafiso ny teny miafina vaovao
@@ -196,7 +206,7 @@ err_call	Tsy nety nifandray na nitohy ny antso.
 err_file	Tsy azo nalefa, noraisina na notehirizina ny rakitra.
 err_picture	Tsy azo novakiana ny sary.
 err_invite	Tsy azo novakiana ity fanasana ity.
-err_identity	Tsy azo nosokafana na notehirizina ny famantaranao.
+err_identity	Tsy azo nosokafana na notehirizina ny kaontinao.
 err_security	Tsy nahomby ny fanamarinana fiarovana.
 err_network	Tsy tratra ny tambajotra GhalBol.
 err_message	Tsy azo nokarakaraina ny hafatra.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Ilaina ny sehatry ny anaran'ny app.
 msg_invalid_app_namespace	Tsy mety ny sehatry ny anaran'ny app.
 msg_too_many_unlock_attempts	Be loatra ny andrana nanokafana. Andramo indray afaka kelikely.
 msg_wrong_password	Diso ny teny miafina, na simba ny angona voatahiry.
-msg_key_other_identity	An'ny famantarana hafa ity lakile manokana ity.
-msg_identity_deleted	Voafafa tamin'ity fitaovana ity ny famantarana
+msg_key_other_identity	An'ny kaonty hafa ity lakile manokana ity.
+msg_identity_deleted	Voafafa tamin'ity fitaovana ity ny kaonty
 msg_not_a_copy	Tsy kaonty GhalBol io rakitra io.
-msg_reveal_key_warning	Izay manana ity lakile ity dia afaka mifehy ity famantarana ity.
+msg_reveal_key_warning	Izay manana ity lakile ity dia afaka mifehy ity kaonty ity.
 msg_password_changed	Voaova ny teny miafina. Avoahy tahiry vaovao. Mbola mampiasa ny teny miafina taloha ny tahiry taloha.
 msg_enter_current_and_new	Ampidiro ny teny miafina ankehitriny sy teny miafina vaovao.
 msg_passwords_do_not_match	Tsy mitovy ny teny miafina vaovao sy ny fanamafisana.
@@ -322,6 +332,9 @@ msg_banner_connecting	Mampifandray · {name}
 msg_banner_voice	Antso am-peo · {name} · Voaaro hatramin'ny farany
 msg_banner_video	Antso an-tsary · {name} · Voaaro hatramin'ny farany
 msg_calling	Miantso…
+call_ringing	Maneno…
+call_in_other	Am-piantsoana hafa
+call_unreachable	Tsy azo antsoina izao
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hafatra am-peo {time}
@@ -407,6 +420,11 @@ copy_open	Sokafy ny kaontiko
 copy_use_file	Ampiasao ny rakitry ny kaontiko
 copy_new_account	Manomboka amin'ny kaonty vaovao
 fresh_body	Mijanona ato amin'ity fitaovana ity ny kaontinao taloha. Ny teny miafiny no manokatra azy indray.
+copy_or_new	Azonao atao ny manokatra indray ny kaontinao taloha na manomboka amin'ny vaovao.
+old_delete	Hamafa ny kaonty taloha
+old_delete_body	Hofafana amin'ity fitaovana ity sy ao amin'ny tahirin'ny Google anao ny kaontinao taloha. Tsy misy afaka manafoana izany, na izahay aza. Mbola manokatra azy ihany ny rakitra kaonty notehirizinao.
+copy_delete_waits	Fafan'ny findainao miaraka amin'ny tahiry manaraka ny dika mitovy taloha ao amin'ny Google, matetika ao anatin'ny ora vitsivitsy. Aza esorina ny fampiharana mandra-pahatongan'izany, fa mety hiverina ny kaonty taloha.
+copy_delete_done	Voafafa ny dika mitovy taloha tao amin'ny Google.
 old_ask	Averina ny hafatra taloha
 old_ask_body	Very ve ny hafatra tamin'ity resaka ity, ohatra noho ianao nametraka indray ny app? Afaka mandefa azy aminao ilay olona raha manaiky. Tsy miverina ny sary sy ny hafatra feo. Tsy miverina raha tsy rehefa nametrahana indray ny app ny hafatra nofafanao ho anao irery.
 old_ask_text	Very ny hafatro taloha. Azonao alefa amiko indray ve ny resatsika?
@@ -424,6 +442,7 @@ first_start_note	Omanina ny fampiharana. Ilaina izany rehefa avy nametraka na na
 
 # ——— A newer version of the Linux package ———
 update_ready	Vonona ny kinova vaovao: {version}
+update_there	Vonona ny kinova vaovao
 
 # ——— Call without a microphone ———
 call_not_heard	Tsy mandre anao ilay olona iray. Tsindrio raha hamela ny mikrô.

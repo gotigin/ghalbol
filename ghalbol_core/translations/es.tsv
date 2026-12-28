@@ -74,7 +74,7 @@ saved_prefix	Guardado
 
 # ——— Identity screen ———
 hint_unlock	Escribe tu contraseña para desbloquear este dispositivo.
-hint_unlock_long	Escribe tu contraseña para desbloquear este dispositivo. La contraseña de la app cifra tu identidad en este dispositivo y nunca se envía a ningún servidor.
+hint_unlock_long	Escribe tu contraseña para desbloquear este dispositivo. La contraseña de la app cifra tu cuenta en este dispositivo y nunca se envía a ningún servidor.
 hint_create	Elige una contraseña.
 no_reset	Nadie puede restablecer tu contraseña, ni siquiera nosotros.
 log_out_body	Los mensajes y las llamadas no llegan a este dispositivo hasta que vuelvas a introducir tu contraseña. No se borra nada.
@@ -85,8 +85,8 @@ password_hint	Contraseña
 private_key_hex	Clave privada (hex)
 unlock_with_biometrics	Desbloquear con huella
 forgot_password	¿Olvidaste la contraseña?
-delete_identity	Eliminar la identidad de este dispositivo
-delete_identity_warning	Esto elimina tu identidad de este dispositivo. Sin tu clave privada y su algoritmo, tus mensajes y contactos no podrán volver a abrirse nunca. Guarda primero la clave y el algoritmo.
+delete_identity	Eliminar la cuenta de este dispositivo
+delete_identity_warning	Esto elimina tu cuenta de este dispositivo. Sin tu clave privada y su algoritmo, tus mensajes y contactos no podrán volver a abrirse nunca. Guarda primero la clave y el algoritmo.
 still_unlocking	Todavía desbloqueando…
 unlocking	Desbloqueando…
 locked_hint	Escribe tu contraseña para ver los chats. La red sigue conectada.
@@ -155,6 +155,16 @@ nav_language	Idioma — idioma de esta app
 nav_log	Registro de la app — diagnóstico de la sesión
 nav_about	Disponibilidad y Acerca de
 language_body	Elige el idioma de esta app.
+region_world	Mundo
+region_india	India
+region_south_asia	Asia Meridional
+region_east_asia	Asia Oriental
+region_southeast_asia	Sudeste Asiático
+region_central_asia	Asia Central
+region_middle_east	Oriente Medio
+region_europe	Europa
+region_africa	África
+region_americas	América
 current_password	Contraseña actual
 new_password	Contraseña nueva
 confirm_new_password	Confirmar contraseña nueva
@@ -196,7 +206,7 @@ err_call	La llamada no pudo conectarse o continuar.
 err_file	No se pudo enviar, recibir ni guardar el archivo.
 err_picture	No se pudo leer la imagen.
 err_invite	No se pudo leer esta invitación.
-err_identity	No se pudo abrir ni guardar tu identidad.
+err_identity	No se pudo abrir ni guardar tu cuenta.
 err_security	Falló una comprobación de seguridad.
 err_network	No se pudo conectar con la red de GhalBol.
 err_message	No se pudo procesar el mensaje.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Se necesita el espacio de nombres de la app.
 msg_invalid_app_namespace	El espacio de nombres de la app no es válido.
 msg_too_many_unlock_attempts	Demasiados intentos de desbloqueo. Inténtalo de nuevo en un momento.
 msg_wrong_password	Contraseña incorrecta, o los datos guardados están dañados.
-msg_key_other_identity	Esta clave privada pertenece a otra identidad.
-msg_identity_deleted	Identidad eliminada de este dispositivo
+msg_key_other_identity	Esta clave privada pertenece a otra cuenta.
+msg_identity_deleted	Cuenta eliminada de este dispositivo
 msg_not_a_copy	Ese archivo no es una cuenta de GhalBol.
-msg_reveal_key_warning	Cualquiera que tenga esta clave puede controlar esta identidad.
+msg_reveal_key_warning	Cualquiera que tenga esta clave puede controlar esta cuenta.
 msg_password_changed	Contraseña cambiada. Exporta una copia nueva. Las copias anteriores siguen usando la contraseña antigua.
 msg_enter_current_and_new	Escribe la contraseña actual y una nueva.
 msg_passwords_do_not_match	La contraseña nueva y la confirmación no coinciden.
@@ -322,6 +332,9 @@ msg_banner_connecting	Conectando · {name}
 msg_banner_voice	Llamada de voz · {name} · Cifrada de extremo a extremo
 msg_banner_video	Videollamada · {name} · Cifrada de extremo a extremo
 msg_calling	Llamando…
+call_ringing	Está sonando…
+call_in_other	En otra llamada
+call_unreachable	No se puede contactar ahora
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Mensaje de voz {time}
@@ -407,6 +420,11 @@ copy_open	Abrir mi cuenta
 copy_use_file	Usar el archivo de mi cuenta
 copy_new_account	Empezar con una cuenta nueva
 fresh_body	Tu cuenta antigua se queda en este dispositivo. Su contraseña la vuelve a abrir.
+copy_or_new	Puedes volver a abrir tu cuenta antigua o empezar con una nueva.
+old_delete	Eliminar la cuenta antigua
+old_delete_body	Tu cuenta antigua se eliminará de este dispositivo y de tu copia de seguridad de Google. Nadie puede deshacerlo, ni siquiera nosotros. Un archivo de cuenta que hayas guardado la sigue abriendo.
+copy_delete_waits	Tu teléfono elimina la copia antigua en Google con la próxima copia de seguridad, normalmente en unas horas. Conserva la app hasta entonces, o la cuenta antigua puede volver.
+copy_delete_done	La copia antigua en Google se ha eliminado.
 old_ask	Recuperar mensajes antiguos
 old_ask_body	¿Perdiste los mensajes de este chat, por ejemplo porque volviste a instalar la aplicación? La otra persona puede enviártelos si acepta. Las fotos y los mensajes de voz no vuelven. Los mensajes que borraste solo para ti vuelven únicamente después de instalar de nuevo la aplicación.
 old_ask_text	Perdí mis mensajes antiguos. ¿Puedes enviarme nuestro chat otra vez?
@@ -424,6 +442,7 @@ first_start_note	Preparando la aplicación. Esto solo hace falta después de ins
 
 # ——— A newer version of the Linux package ———
 update_ready	Hay una versión nueva lista: {version}
+update_there	Hay una versión nueva lista
 
 # ——— Call without a microphone ———
 call_not_heard	La otra persona no te oye. Toca para permitir el micrófono.

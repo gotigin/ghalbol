@@ -68,7 +68,7 @@ press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
 added	Kenalan ditambah
 saved_prefix	Disimpan
 hint_unlock	Masukkan kata laluan anda untuk membuka kunci peranti ini.
-hint_unlock_long	Masukkan kata laluan anda untuk membuka kunci peranti ini. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
+hint_unlock_long	Masukkan kata laluan anda untuk membuka kunci peranti ini. Kata laluan apl menyulitkan akaun anda pada peranti ini dan tidak pernah dihantar ke pelayan.
 hint_create	Pilih kata laluan.
 no_reset	Tiada sesiapa boleh menetapkan semula kata laluan anda, kami juga tidak.
 log_out_body	Mesej dan panggilan tidak sampai ke peranti ini sehingga anda memasukkan kata laluan semula. Tiada apa-apa dipadam.
@@ -79,8 +79,8 @@ password_hint	Kata laluan
 private_key_hex	Kunci peribadi (hex)
 unlock_with_biometrics	Buka dengan cap jari
 forgot_password	Lupa kata laluan?
-delete_identity	Padam identiti pada peranti ini
-delete_identity_warning	Ini memadam identiti anda daripada peranti ini. Tanpa kunci peribadi dan algoritmanya, mesej dan kenalan anda tidak akan dapat dibuka lagi buat selama-lamanya. Simpan kunci dan algoritmanya dahulu.
+delete_identity	Padam akaun pada peranti ini
+delete_identity_warning	Ini memadam akaun anda daripada peranti ini. Tanpa kunci peribadi dan algoritmanya, mesej dan kenalan anda tidak akan dapat dibuka lagi buat selama-lamanya. Simpan kunci dan algoritmanya dahulu.
 still_unlocking	Masih membuka kunci…
 unlocking	Membuka kunci…
 locked_hint	Masukkan kata laluan anda untuk menunjukkan sembang. Rangkaian kekal bersambung.
@@ -143,6 +143,16 @@ nav_language	Bahasa — bahasa paparan apl ini
 nav_log	Log apl — diagnostik sesi
 nav_about	Ketersediaan dan Perihal
 language_body	Pilih bahasa untuk apl ini.
+region_world	Dunia
+region_india	India
+region_south_asia	Asia Selatan
+region_east_asia	Asia Timur
+region_southeast_asia	Asia Tenggara
+region_central_asia	Asia Tengah
+region_middle_east	Timur Tengah
+region_europe	Eropah
+region_africa	Afrika
+region_americas	Benua Amerika
 current_password	Kata laluan semasa
 new_password	Kata laluan baharu
 confirm_new_password	Sahkan kata laluan baharu
@@ -180,7 +190,7 @@ err_call	Panggilan tidak dapat disambungkan atau diteruskan.
 err_file	Fail tidak dapat dihantar, diterima atau disimpan.
 err_picture	Gambar tidak dapat dibaca.
 err_invite	Jemputan ini tidak dapat dibaca.
-err_identity	Identiti anda tidak dapat dibuka atau disimpan.
+err_identity	Akaun anda tidak dapat dibuka atau disimpan.
 err_security	Semakan keselamatan gagal.
 err_network	Tidak dapat mencapai rangkaian GhalBol.
 err_message	Mesej tidak dapat diproses.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Ruang nama apl diperlukan.
 msg_invalid_app_namespace	Ruang nama apl tidak sah.
 msg_too_many_unlock_attempts	Terlalu banyak percubaan membuka kunci. Cuba lagi sebentar nanti.
 msg_wrong_password	Kata laluan salah, atau data yang disimpan telah rosak.
-msg_key_other_identity	Kunci peribadi ini milik identiti lain.
-msg_identity_deleted	Identiti dipadam daripada peranti ini
+msg_key_other_identity	Kunci peribadi ini milik akaun lain.
+msg_identity_deleted	Akaun dipadam daripada peranti ini
 msg_not_a_copy	Fail itu bukan akaun GhalBol.
-msg_reveal_key_warning	Sesiapa yang memiliki kunci ini boleh mengawal identiti ini.
+msg_reveal_key_warning	Sesiapa yang memiliki kunci ini boleh mengawal akaun ini.
 msg_password_changed	Kata laluan ditukar. Eksport sandaran baharu. Sandaran lama masih menggunakan kata laluan lama.
 msg_enter_current_and_new	Masukkan kata laluan semasa dan kata laluan baharu.
 msg_passwords_do_not_match	Kata laluan baharu dan pengesahan tidak sepadan.
@@ -304,6 +314,9 @@ msg_banner_connecting	Menyambung · {name}
 msg_banner_voice	Panggilan suara · {name} · Disulitkan hujung ke hujung
 msg_banner_video	Panggilan video · {name} · Disulitkan hujung ke hujung
 msg_calling	Memanggil…
+call_ringing	Berdering…
+call_in_other	Dalam panggilan lain
+call_unreachable	Tidak dapat dihubungi sekarang
 msg_preview_voice	Mesej suara {time}
 msg_preview_available	Ada
 msg_preview_busy	Sibuk
@@ -385,6 +398,11 @@ copy_open	Buka akaun saya
 copy_use_file	Gunakan fail akaun saya
 copy_new_account	Mula dengan akaun baharu
 fresh_body	Akaun lama anda kekal pada peranti ini. Kata laluannya akan membukanya semula.
+copy_or_new	Anda boleh membuka semula akaun lama anda atau mula dengan yang baharu.
+old_delete	Padam akaun lama
+old_delete_body	Akaun lama anda akan dipadam daripada peranti ini dan daripada sandaran Google anda. Tiada sesiapa boleh membatalkannya, kami juga tidak. Fail akaun yang anda simpan masih boleh membukanya.
+copy_delete_waits	Telefon anda memadam salinan lama di Google bersama sandaran seterusnya, biasanya dalam beberapa jam. Simpan aplikasi sehingga itu, atau akaun lama boleh kembali.
+copy_delete_done	Salinan lama di Google sudah dipadam.
 old_ask	Dapatkan semula mesej lama
 old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja hanya kembali selepas aplikasi dipasang semula.
 old_ask_text	Mesej lama saya hilang. Boleh hantar sembang kita sekali lagi?
@@ -402,6 +420,7 @@ first_start_note	Apl sedang disediakan. Ini hanya perlu selepas pemasangan atau 
 
 # ——— A newer version of the Linux package ———
 update_ready	Versi baharu sudah sedia: {version}
+update_there	Versi baharu sudah sedia
 
 # ——— Call without a microphone ———
 call_not_heard	Orang di sana tidak dapat mendengar anda. Ketik untuk membenarkan mikrofon.

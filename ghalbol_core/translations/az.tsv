@@ -74,7 +74,7 @@ saved_prefix	Saxlanıldı
 
 # ——— Identity screen ———
 hint_unlock	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin.
-hint_unlock_long	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
+hint_unlock_long	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin. Tətbiq parolu hesabınızı bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
 hint_create	Parol seçin.
 no_reset	Parolunuzu heç kim sıfırlaya bilməz, hətta biz də.
 log_out_body	Parolunuzu yenidən daxil edənə qədər mesajlar və zənglər bu cihaza gəlmir. Heç nə silinmir.
@@ -85,8 +85,8 @@ password_hint	Parol
 private_key_hex	Şəxsi açar (hex)
 unlock_with_biometrics	Barmaq izi ilə aç
 forgot_password	Parolu unutmusunuz?
-delete_identity	Bu cihazdakı şəxsiyyəti sil
-delete_identity_warning	Bu, şəxsiyyətinizi bu cihazdan silir. Şəxsi açarınız və onun alqoritmi olmadan mesajlarınız və kontaktlarınız bir daha heç vaxt açılmaz. Əvvəlcə açarı və alqoritmi saxlayın.
+delete_identity	Bu cihazdakı hesabı sil
+delete_identity_warning	Bu, hesabınızı bu cihazdan silir. Şəxsi açarınız və onun alqoritmi olmadan mesajlarınız və kontaktlarınız bir daha heç vaxt açılmaz. Əvvəlcə açarı və alqoritmi saxlayın.
 still_unlocking	Kilid hələ açılır…
 unlocking	Kilid açılır…
 locked_hint	Söhbətləri göstərmək üçün parolunuzu daxil edin. Şəbəkə bağlantısı qalır.
@@ -155,6 +155,16 @@ nav_language	Dil — bu tətbiqin interfeys dili
 nav_log	Tətbiq jurnalı — sessiya diaqnostikası
 nav_about	Status və Haqqında
 language_body	Bu tətbiqin dilini seçin.
+region_world	Dünya
+region_india	Hindistan
+region_south_asia	Cənubi Asiya
+region_east_asia	Şərqi Asiya
+region_southeast_asia	Cənub-Şərqi Asiya
+region_central_asia	Mərkəzi Asiya
+region_middle_east	Yaxın Şərq
+region_europe	Avropa
+region_africa	Afrika
+region_americas	Amerika qitəsi
 current_password	Cari parol
 new_password	Yeni parol
 confirm_new_password	Yeni parolu təsdiqləyin
@@ -196,7 +206,7 @@ err_call	Zəng qoşula və ya davam edə bilmədi.
 err_file	Fayl göndərilə, qəbul edilə və ya saxlanıla bilmədi.
 err_picture	Şəkil oxuna bilmədi.
 err_invite	Bu dəvət oxuna bilmədi.
-err_identity	Şəxsiyyətiniz açıla və ya saxlanıla bilmədi.
+err_identity	Hesabınız açıla və ya saxlanıla bilmədi.
 err_security	Təhlükəsizlik yoxlaması uğursuz oldu.
 err_network	GhalBol şəbəkəsinə qoşulmaq mümkün olmadı.
 err_message	Mesaj emal edilə bilmədi.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Tətbiqin ad sahəsi tələb olunur.
 msg_invalid_app_namespace	Tətbiqin ad sahəsi yanlışdır.
 msg_too_many_unlock_attempts	Kilidi açmaq üçün çox cəhd edildi. Bir az sonra yenidən cəhd edin.
 msg_wrong_password	Parol yanlışdır və ya saxlanılmış məlumat zədələnib.
-msg_key_other_identity	Bu şəxsi açar başqa şəxsiyyətə aiddir.
-msg_identity_deleted	Şəxsiyyət bu cihazdan silindi
+msg_key_other_identity	Bu şəxsi açar başqa hesaba aiddir.
+msg_identity_deleted	Hesab bu cihazdan silindi
 msg_not_a_copy	Bu fayl GhalBol hesabı deyil.
-msg_reveal_key_warning	Bu açar kimdə olsa, bu şəxsiyyəti idarə edə bilər.
+msg_reveal_key_warning	Bu açar kimdə olsa, bu hesabı idarə edə bilər.
 msg_password_changed	Parol dəyişdirildi. Yeni ehtiyat nüsxə ixrac edin. Köhnə ehtiyat nüsxələr köhnə parolla qalır.
 msg_enter_current_and_new	Cari parolu və yeni parolu daxil edin.
 msg_passwords_do_not_match	Yeni parol və təsdiq uyğun gəlmir.
@@ -322,6 +332,9 @@ msg_banner_connecting	Qoşulur · {name}
 msg_banner_voice	Səsli zəng · {name} · Başdan-başa şifrələnib
 msg_banner_video	Video zəng · {name} · Başdan-başa şifrələnib
 msg_calling	Zəng edilir…
+call_ringing	Zəng çalır…
+call_in_other	Başqa zəngdədir
+call_unreachable	Hazırda əlaqə saxlamaq mümkün deyil
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Səsli mesaj {time}
@@ -407,6 +420,11 @@ copy_open	Hesabımı aç
 copy_use_file	Hesab faylımı istifadə et
 copy_new_account	Yeni hesabla başla
 fresh_body	Köhnə hesabınız bu cihazda qalır. Onun parolu onu yenidən açır.
+copy_or_new	Köhnə hesabınızı yenidən aça və ya yenisi ilə başlaya bilərsiniz.
+old_delete	Köhnə hesabı sil
+old_delete_body	Köhnə hesabınız bu cihazdan və Google ehtiyat nüsxənizdən silinəcək. Bunu heç kim geri qaytara bilməz, hətta biz də. Saxladığınız hesab faylı onu yenə açır.
+copy_delete_waits	Telefonunuz Google-dakı köhnə nüsxəni növbəti ehtiyat nüsxə ilə silir, adətən bir neçə saat ərzində. O vaxta qədər tətbiqi saxlayın, yoxsa köhnə hesab geri qayıda bilər.
+copy_delete_done	Google-dakı köhnə nüsxə silindi.
 old_ask	Köhnə mesajları geri al
 old_ask_body	Bu söhbətin mesajlarını itirmisiniz, məsələn, tətbiqi yenidən quraşdırdığınız üçün? Qarşı tərəf razı olsa, onları sizə göndərə bilər. Şəkillər və səsli mesajlar qayıtmır. Yalnız özünüz üçün sildiyiniz mesajlar isə ancaq tətbiq yenidən quraşdırıldıqdan sonra qayıdır.
 old_ask_text	Köhnə mesajlarım itib. Söhbətimizi mənə yenidən göndərə bilərsən?
@@ -424,6 +442,7 @@ first_start_note	Tətbiq hazırlanır. Bu, yalnız quraşdırmadan və ya yenil�
 
 # ——— A newer version of the Linux package ———
 update_ready	Yeni versiya hazırdır: {version}
+update_there	Yeni versiya hazırdır
 
 # ——— Call without a microphone ———
 call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün toxunun.

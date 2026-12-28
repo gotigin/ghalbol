@@ -74,7 +74,7 @@ saved_prefix	Kulondoloziwe
 
 # ——— Identity screen ———
 hint_unlock	Faka iphasiwedi yakho ukuze uvule le divayisi.
-hint_unlock_long	Faka iphasiwedi yakho ukuze uvule le divayisi. Iphasiwedi yohlelo ibethela umazisi wakho kule divayisi futhi ayilokothi ithunyelwe kuseva.
+hint_unlock_long	Faka iphasiwedi yakho ukuze uvule le divayisi. Iphasiwedi yohlelo ibethela i-akhawunti yakho kule divayisi futhi ayilokothi ithunyelwe kuseva.
 hint_create	Khetha iphasiwedi.
 no_reset	Akekho ongasetha kabusha iphasiwedi yakho, ngisho nathi.
 log_out_body	Imilayezo nezingcingo azifiki kule divayisi uze ufake iphasiwedi yakho futhi. Akukho okususwayo.
@@ -85,8 +85,8 @@ password_hint	Iphasiwedi
 private_key_hex	Ukhiye oyimfihlo (hex)
 unlock_with_biometrics	Vula ngesigxivizo somunwe
 forgot_password	Ukhohlwe iphasiwedi?
-delete_identity	Susa umazisi kule divayisi
-delete_identity_warning	Lokhu kususa umazisi wakho kule divayisi. Ngaphandle kukakhiye wakho oyimfihlo ne-algorithm yawo, imilayezo noxhumana nabo ngeke kuphinde kuvuleke. Londoloza ukhiye ne-algorithm kuqala.
+delete_identity	Susa i-akhawunti kule divayisi
+delete_identity_warning	Lokhu kususa i-akhawunti yakho kule divayisi. Ngaphandle kukakhiye wakho oyimfihlo ne-algorithm yawo, imilayezo noxhumana nabo ngeke kuphinde kuvuleke. Londoloza ukhiye ne-algorithm kuqala.
 still_unlocking	Kusavulwa…
 unlocking	Kuyavulwa…
 locked_hint	Faka iphasiwedi yakho ukuze ubone izingxoxo. Inethiwekhi ihlala ixhunyiwe.
@@ -155,6 +155,16 @@ nav_language	Ulimi — ulimi lokubonisa lwalolu hlelo
 nav_log	Ilogi yohlelo — ukuxilonga kweseshini
 nav_about	Ukutholakala futhi Mayelana
 language_body	Khetha ulimi lwalolu hlelo.
+region_world	Umhlaba
+region_india	India
+region_south_asia	Iningizimu ye-Asia
+region_east_asia	IMpumalanga ye-Asia
+region_southeast_asia	Iningizimu-mpumalanga ye-Asia
+region_central_asia	I-Asia Emaphakathi
+region_middle_east	IMpumalanga Ephakathi
+region_europe	IYurophu
+region_africa	I-Afrika
+region_americas	AmaMelika
 current_password	Iphasiwedi yamanje
 new_password	Iphasiwedi entsha
 confirm_new_password	Qinisekisa iphasiwedi entsha
@@ -196,7 +206,7 @@ err_call	Ikholi ayikwazanga ukuxhuma noma ukuqhubeka.
 err_file	Ifayela alikwazanga ukuthunyelwa, ukwamukelwa noma ukulondolozwa.
 err_picture	Isithombe asikwazanga ukufundwa.
 err_invite	Lesi simemo asikwazanga ukufundwa.
-err_identity	Umazisi wakho awukwazanga ukuvulwa noma ukulondolozwa.
+err_identity	I-akhawunti yakho ayikwazanga ukuvulwa noma ukulondolozwa.
 err_security	Ukuhlola kokuphepha kuhlulekile.
 err_network	Ayikwazanga ukufinyelela inethiwekhi ye-GhalBol.
 err_message	Umlayezo awukwazanga ukucutshungulwa.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Indawo yamagama yohlelo iyadingeka.
 msg_invalid_app_namespace	Indawo yamagama yohlelo engalungile.
 msg_too_many_unlock_attempts	Imizamo yokuvula miningi kakhulu. Zama futhi maduze.
 msg_wrong_password	Iphasiwedi engalungile, noma idatha egciniwe yonakele.
-msg_key_other_identity	Lo khiye oyimfihlo ungowomunye umazisi.
-msg_identity_deleted	Umazisi ususiwe kule divayisi
+msg_key_other_identity	Lo khiye oyimfihlo ungowenye i-akhawunti.
+msg_identity_deleted	I-akhawunti isusiwe kule divayisi
 msg_not_a_copy	Lelo fayela aliyona i-akhawunti ye-GhalBol.
-msg_reveal_key_warning	Noma ubani onalo khiye angalawula lo mazisi.
+msg_reveal_key_warning	Noma ubani onalo khiye angalawula le akhawunti.
 msg_password_changed	Iphasiwedi ishintshiwe. Khipha isipele esisha. Izipele ezindala zisasebenzisa iphasiwedi endala.
 msg_enter_current_and_new	Faka iphasiwedi yamanje nephasiwedi entsha.
 msg_passwords_do_not_match	Iphasiwedi entsha nokuqinisekisa akufani.
@@ -322,6 +332,9 @@ msg_banner_connecting	Iyaxhuma · {name}
 msg_banner_voice	Ikholi yezwi · {name} · Ibethelwe ukusuka ekugcineni kuya ekugcineni
 msg_banner_video	Ikholi yevidiyo · {name} · Ibethelwe ukusuka ekugcineni kuya ekugcineni
 msg_calling	Iyashaya…
+call_ringing	Iyakhala…
+call_in_other	Usolunye ucingo
+call_unreachable	Akatholakali okwamanje
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Umlayezo wezwi {time}
@@ -407,6 +420,11 @@ copy_open	Vula i-akhawunti yami
 copy_use_file	Sebenzisa ifayela le-akhawunti yami
 copy_new_account	Qala nge-akhawunti entsha
 fresh_body	I-akhawunti yakho endala ihlala kule divayisi. Iphasiwedi yayo iyayivula futhi.
+copy_or_new	Ungavula futhi i-akhawunti yakho endala noma uqale ngentsha.
+old_delete	Susa i-akhawunti endala
+old_delete_body	I-akhawunti yakho endala izosuswa kule divayisi nasesipeleni sakho se-Google. Akekho ongakuhlehlisa lokhu, ngisho nathi. Ifayela le-akhawunti olilondolozile lisayivula.
+copy_delete_waits	Ifoni yakho isusa ikhophi endala eku-Google ngesipele esilandelayo, ngokuvamile emahoreni ambalwa. Gcina uhlelo lokusebenza kuze kube yileso sikhathi, kungenjalo i-akhawunti endala ingabuya.
+copy_delete_done	Ikhophi endala ebiku-Google isusiwe.
 old_ask	Buyisa imilayezo emidala
 old_ask_body	Ingabe ulahlekelwe imilayezo yale ngxoxo, isibonelo ngoba uphinde wafaka uhlelo lokusebenza? Omunye umuntu angakuthumelela yona uma evuma. Izithombe nemilayezo yezwi akubuyi. Imilayezo oyisulele wena kuphela ibuya kuphela ngemva kokuba uhlelo lokusebenza selufakwe futhi.
 old_ask_text	Imilayezo yami emidala ilahlekile. Ungangithumelela ingxoxo yethu futhi?
@@ -424,6 +442,7 @@ first_start_note	Uhlelo lokusebenza luyalungiswa. Lokhu kudingeka kuphela ngemva
 
 # ——— A newer version of the Linux package ———
 update_ready	Inguqulo entsha isilungile: {version}
+update_there	Inguqulo entsha isilungile
 
 # ——— Call without a microphone ———
 call_not_heard	Omunye umuntu akakuzwa. Thepha ukuze uvumele imakrofoni.

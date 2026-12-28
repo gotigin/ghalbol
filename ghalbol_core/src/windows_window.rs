@@ -21,7 +21,7 @@ pub(crate) fn raise() {
     }
 }
 
-fn main_window() -> Option<HWND> {
+pub(crate) fn main_window() -> Option<HWND> {
     unsafe extern "system" fn look(window: HWND, found: LPARAM) -> BOOL {
         let mut process = 0;
         // SAFETY: `found` is the `HWND` below, alive during the enumeration.

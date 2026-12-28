@@ -68,7 +68,7 @@ press_back_again_exit	Paspauskite Atgal dar kartą, kad išeitumėte
 added	Kontaktas pridėtas
 saved_prefix	Išsaugota
 hint_unlock	Įveskite slaptažodį, kad atrakintumėte šį įrenginį.
-hint_unlock_long	Įveskite slaptažodį, kad atrakintumėte šį įrenginį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
+hint_unlock_long	Įveskite slaptažodį, kad atrakintumėte šį įrenginį. Programos slaptažodis užšifruoja jūsų paskyrą šiame įrenginyje ir niekada nesiunčiamas į serverį.
 hint_create	Pasirinkite slaptažodį.
 no_reset	Niekas negali atkurti jūsų slaptažodžio, net ir mes.
 log_out_body	Žinutės ir skambučiai nepasieks šio įrenginio, kol vėl neįvesite slaptažodžio. Niekas neištrinama.
@@ -79,8 +79,8 @@ password_hint	Slaptažodis
 private_key_hex	Privatusis raktas (šešioliktainis)
 unlock_with_biometrics	Atrakinti piršto atspaudu
 forgot_password	Pamiršote slaptažodį?
-delete_identity	Ištrinti tapatybę iš šio įrenginio
-delete_identity_warning	Tai ištrina jūsų tapatybę iš šio įrenginio. Be privačiojo rakto ir jo algoritmo jūsų žinučių ir kontaktų daugiau niekada nebus galima atidaryti. Pirmiausia išsaugokite raktą ir algoritmą.
+delete_identity	Ištrinti paskyrą iš šio įrenginio
+delete_identity_warning	Tai ištrina jūsų paskyrą iš šio įrenginio. Be privačiojo rakto ir jo algoritmo jūsų žinučių ir kontaktų daugiau niekada nebus galima atidaryti. Pirmiausia išsaugokite raktą ir algoritmą.
 still_unlocking	Vis dar atrakinama…
 unlocking	Atrakinama…
 locked_hint	Įveskite slaptažodį, kad būtų rodomi pokalbiai. Ryšys su tinklu išlieka.
@@ -143,6 +143,16 @@ nav_language	Kalba — šios programos rodymo kalba
 nav_log	Programos žurnalas — seanso diagnostika
 nav_about	Pasiekiamumas ir Apie
 language_body	Pasirinkite šios programos kalbą.
+region_world	Pasaulis
+region_india	Indija
+region_south_asia	Pietų Azija
+region_east_asia	Rytų Azija
+region_southeast_asia	Pietryčių Azija
+region_central_asia	Vidurinė Azija
+region_middle_east	Artimieji Rytai
+region_europe	Europa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Dabartinis slaptažodis
 new_password	Naujas slaptažodis
 confirm_new_password	Patvirtinkite naują slaptažodį
@@ -180,7 +190,7 @@ err_call	Nepavyko sujungti ar tęsti skambučio.
 err_file	Nepavyko išsiųsti, gauti ar išsaugoti failo.
 err_picture	Nepavyko nuskaityti paveikslėlio.
 err_invite	Nepavyko perskaityti šio pakvietimo.
-err_identity	Nepavyko atidaryti ar išsaugoti jūsų tapatybės.
+err_identity	Nepavyko atidaryti ar išsaugoti jūsų paskyros.
 err_security	Saugumo patikra nepavyko.
 err_network	Nepavyko pasiekti GhalBol tinklo.
 err_message	Nepavyko apdoroti žinutės.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Būtina programos vardų sritis.
 msg_invalid_app_namespace	Netinkama programos vardų sritis.
 msg_too_many_unlock_attempts	Per daug bandymų atrakinti. Netrukus bandykite dar kartą.
 msg_wrong_password	Neteisingas slaptažodis arba išsaugoti duomenys sugadinti.
-msg_key_other_identity	Šis privatusis raktas priklauso kitai tapatybei.
-msg_identity_deleted	Tapatybė ištrinta iš šio įrenginio
+msg_key_other_identity	Šis privatusis raktas priklauso kitai paskyrai.
+msg_identity_deleted	Paskyra ištrinta iš šio įrenginio
 msg_not_a_copy	Šis failas nėra GhalBol paskyra.
-msg_reveal_key_warning	Bet kas, turintis šį raktą, gali valdyti šią tapatybę.
+msg_reveal_key_warning	Bet kas, turintis šį raktą, gali valdyti šią paskyrą.
 msg_password_changed	Slaptažodis pakeistas. Eksportuokite naują atsarginę kopiją. Senesnės atsarginės kopijos vis dar naudoja seną slaptažodį.
 msg_enter_current_and_new	Įveskite dabartinį ir naują slaptažodį.
 msg_passwords_do_not_match	Naujas slaptažodis ir patvirtinimas nesutampa.
@@ -304,6 +314,9 @@ msg_banner_connecting	Jungiamasi · {name}
 msg_banner_voice	Balso skambutis · {name} · Visapusiškai užšifruota
 msg_banner_video	Vaizdo skambutis · {name} · Visapusiškai užšifruota
 msg_calling	Skambinama…
+call_ringing	Skamba…
+call_in_other	Kalba kitu skambučiu
+call_unreachable	Šiuo metu nepasiekiama
 msg_preview_voice	Balso žinutė {time}
 msg_preview_available	Pasiekiamas
 msg_preview_busy	Užimtas
@@ -385,6 +398,11 @@ copy_open	Atidaryti mano paskyrą
 copy_use_file	Naudoti mano paskyros failą
 copy_new_account	Pradėti su nauja paskyra
 fresh_body	Jūsų senoji paskyra lieka šiame įrenginyje. Jos slaptažodis vėl ją atidaro.
+copy_or_new	Galite vėl atidaryti senąją paskyrą arba pradėti su nauja.
+old_delete	Ištrinti senąją paskyrą
+old_delete_body	Jūsų senoji paskyra bus ištrinta iš šio įrenginio ir iš jūsų Google atsarginės kopijos. Niekas negali to atšaukti, net ir mes. Jūsų išsaugotas paskyros failas ją vis tiek atidarys.
+copy_delete_waits	Telefonas ištrina senąją kopiją iš Google darydamas kitą atsarginę kopiją, paprastai per kelias valandas. Iki tol nepašalinkite programos, kitaip senoji paskyra gali sugrįžti.
+copy_delete_done	Senoji kopija iš Google ištrinta.
 old_ask	Susigrąžinti senas žinutes
 old_ask_body	Praradote šio pokalbio žinutes, pavyzdžiui, nes iš naujo įdiegėte programėlę? Kitas asmuo gali jas jums atsiųsti, jei sutiks. Nuotraukos ir balso žinutės negrįžta. Žinutės, kurias ištrynėte tik sau, grįžta tik iš naujo įdiegus programėlę.
 old_ask_text	Mano senos žinutės dingo. Ar gali man vėl atsiųsti mūsų pokalbį?
@@ -402,6 +420,7 @@ first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo
 
 # ——— A newer version of the Linux package ———
 update_ready	Paruošta nauja versija: {version}
+update_there	Paruošta nauja versija
 
 # ——— Call without a microphone ———
 call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.

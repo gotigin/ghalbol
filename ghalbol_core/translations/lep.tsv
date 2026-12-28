@@ -74,7 +74,7 @@ saved_prefix	Zóm-á
 
 # ——— Identity screen ———
 hint_unlock	Áre device unlock zuk-ná ho sá password brí.
-hint_unlock_long	Áre device unlock zuk-ná ho sá password brí. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
+hint_unlock_long	Áre device unlock zuk-ná ho sá password brí. App password áre device-ló ho sá account encrypt zuk, server-ló mályo.
 hint_create	Password select zuk.
 no_reset	Ho sá password to-la reset mathup, kayu-la mathup.
 log_out_body	Ho password lót mathop tet, message un call áre device-ká mathi. Tasáp la delete mazuk.
@@ -85,8 +85,8 @@ password_hint	Password brí
 private_key_hex	Go sá chabi (hex)
 unlock_with_biometrics	Fingerprint ká unlock zuk
 forgot_password	Password mak-á?
-delete_identity	Áre device nun identity phyung
-delete_identity_warning	Áre ho sá identity áre device nun phyung. Ho sá go sá chabi sá algorithm mányin-ná, ho sá message sá contact-rem lóng-lá khulmá-khin. Chabi sá algorithm ótbú dop.
+delete_identity	Áre device nun account phyung
+delete_identity_warning	Áre ho sá account áre device nun phyung. Ho sá go sá chabi sá algorithm mányin-ná, ho sá message sá contact-rem lóng-lá khulmá-khin. Chabi sá algorithm ótbú dop.
 still_unlocking	Unlock zuk ka-nyí…
 unlocking	Unlock zuk ka-nyí…
 locked_hint	Chat tón-ná ho sá password brí. Network nyot-á nyí.
@@ -155,6 +155,16 @@ nav_language	Ring — áre app sá ring
 nav_log	App sá log — áre session sá tham
 nav_about	Nyí-sá ká Tham
 language_body	Áre app sá ring select zuk.
+region_world	Lyang
+region_india	India
+region_south_asia	Lho Asia
+region_east_asia	Shar Asia
+region_southeast_asia	Lho-Shar Asia
+region_central_asia	Bar Asia
+region_middle_east	Bar Shar
+region_europe	Yurop
+region_africa	Aphrika
+region_americas	Amerika
 current_password	Áre-sá password
 new_password	Password thóm
 confirm_new_password	Password thóm kasu brí
@@ -196,7 +206,7 @@ err_call	Call nyot wá nyí mathup.
 err_file	File lyo, thop wá zóm mathup.
 err_picture	Photo lóm mathup.
 err_invite	Áre invitation lóm mathup.
-err_identity	Ho sá identity open wá zóm mathup.
+err_identity	Ho sá account open wá zóm mathup.
 err_security	Security tham ryú mányó.
 err_network	GhalBol network-ló thí mathup.
 err_message	Message zuk mathup.
@@ -211,10 +221,10 @@ msg_app_namespace_required	App namespace nyen.
 msg_invalid_app_namespace	App namespace ryú mányó.
 msg_too_many_unlock_attempts	Unlock lók kasu-kasu zuk-á. Ahí lyáng kasu zuk.
 msg_wrong_password	Password ryú mányó, wá zóm-á data ryú mányó.
-msg_key_other_identity	Áre go sá chabi identity kát-sá gum.
-msg_identity_deleted	Áre device nun identity phyung-á
+msg_key_other_identity	Áre go sá chabi account kát-sá gum.
+msg_identity_deleted	Áre device nun account phyung-á
 msg_not_a_copy	Óre file GhalBol account ma-gó.
-msg_reveal_key_warning	Áre chabi nyí-sá mí áre identity zuk thup.
+msg_reveal_key_warning	Áre chabi nyí-sá mí áre account zuk thup.
 msg_password_changed	Password phyó-á. Backup thóm thón. Backup nyim-rem password nyim ká ót unlock.
 msg_enter_current_and_new	Áre-sá password ká password thóm brí.
 msg_passwords_do_not_match	Password thóm ká kasu brí-sá password kát mányó.
@@ -322,6 +332,9 @@ msg_banner_connecting	Nyot ka-nyí · {name}
 msg_banner_voice	Aw call · {name} · Lyo-mí nun nyen-mí tet encrypt
 msg_banner_video	Video sá call · {name} · Lyo-mí nun nyen-mí tet encrypt
 msg_calling	Call zuk ka-nyí…
+call_ringing	Ring zuk ka-nyí…
+call_in_other	Call kát-ló nyí
+call_unreachable	Álóng call ma-khan-ne
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Aw message {time}
@@ -407,6 +420,11 @@ copy_open	Kasu account khul
 copy_use_file	Kasu account file zuk
 copy_new_account	Áre lyáng account-nun zuk
 fresh_body	Ho-sá áhrop account áre device-ló bam. Account-sá password-nun lyáng-ká khul-shang.
+copy_or_new	Ho áhrop account lyáng-ká khul-shang khu, áre lyáng account-nun zuk khu.
+old_delete	Áhrop account phyung
+old_delete_body	Ho-sá áhrop account áre device nun sá ho-sá Google backup nun phyung-sho. Áre to-la lyáng-ká mathup, kayu-la mathup. Ho-nun save zuk-bo account file-nun khul-shang khu.
+copy_delete_waits	Ho-sá phone-nun Google-ká bam-bo áhrop copy áhryum backup-sá phyung, gyáp-ná ghanta kátsám-ká. Áre-tet app bam-kón, má-gó áhrop account lyáng-ká thi khu.
+copy_delete_done	Google-ká bam-bo áhrop copy phyung-á.
 old_ask	Áyáng message lát-khin
 old_ask_body	Áre chat-sá message-rem mát-bo á, app lyáng install zuk-bo-nun? Kát-bo maró gát-gang ho-ká lyo-khin. Photo sá áming message-rem ma-lát. Ho-do re gun phyung-bo message-rem app lyáng install zuk-lung gun lát.
 old_ask_text	Kasu áyáng message-rem mát-bo. Ká-yú chat kasu-ká lóng-lá lyo-khin á?
@@ -424,6 +442,7 @@ first_start_note	App ká ready zuk bám. Áre install lyok update zuk-nun-re gó
 
 # ——— A newer version of the Linux package ———
 update_ready	Version ál-bo tyár: {version}
+update_there	Version ál-bo tyár
 
 # ——— Call without a microphone ———
 call_not_heard	Maro kát-sang adom-nun thyo ma-khan. Mic byi-shang tap zuk.

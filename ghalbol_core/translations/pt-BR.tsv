@@ -74,7 +74,7 @@ saved_prefix	Salvo
 
 # ——— Identity screen ———
 hint_unlock	Digite sua senha para desbloquear este dispositivo.
-hint_unlock_long	Digite sua senha para desbloquear este dispositivo. A senha do app criptografa sua identidade neste dispositivo e nunca é enviada a um servidor.
+hint_unlock_long	Digite sua senha para desbloquear este dispositivo. A senha do app criptografa sua conta neste dispositivo e nunca é enviada a um servidor.
 hint_create	Escolha uma senha.
 no_reset	Ninguém pode redefinir sua senha, nem mesmo nós.
 log_out_body	Mensagens e chamadas não chegam a este dispositivo até você digitar a senha de novo. Nada é apagado.
@@ -85,8 +85,8 @@ password_hint	Senha
 private_key_hex	Chave privada (hex)
 unlock_with_biometrics	Desbloquear com a digital
 forgot_password	Esqueceu a senha?
-delete_identity	Excluir a identidade deste dispositivo
-delete_identity_warning	Isso exclui sua identidade deste dispositivo. Sem a chave privada e o algoritmo dela, suas mensagens e contatos nunca mais poderão ser abertos. Salve primeiro a chave e o algoritmo.
+delete_identity	Excluir a conta deste dispositivo
+delete_identity_warning	Isso exclui sua conta deste dispositivo. Sem a chave privada e o algoritmo dela, suas mensagens e contatos nunca mais poderão ser abertos. Salve primeiro a chave e o algoritmo.
 still_unlocking	Ainda desbloqueando…
 unlocking	Desbloqueando…
 locked_hint	Digite sua senha para ver as conversas. A rede continua conectada.
@@ -155,6 +155,16 @@ nav_language	Idioma — idioma de exibição do app
 nav_log	Log do app — diagnóstico da sessão
 nav_about	Disponibilidade e Sobre
 language_body	Escolha o idioma do app.
+region_world	Mundo
+region_india	Índia
+region_south_asia	Sul da Ásia
+region_east_asia	Leste Asiático
+region_southeast_asia	Sudeste Asiático
+region_central_asia	Ásia Central
+region_middle_east	Oriente Médio
+region_europe	Europa
+region_africa	África
+region_americas	Américas
 current_password	Senha atual
 new_password	Nova senha
 confirm_new_password	Confirmar nova senha
@@ -196,7 +206,7 @@ err_call	Não foi possível conectar ou continuar a chamada.
 err_file	Não foi possível enviar, receber ou salvar o arquivo.
 err_picture	Não foi possível ler a imagem.
 err_invite	Não foi possível ler este convite.
-err_identity	Não foi possível abrir ou salvar sua identidade.
+err_identity	Não foi possível abrir ou salvar sua conta.
 err_security	Uma verificação de segurança falhou.
 err_network	Não foi possível acessar a rede do GhalBol.
 err_message	Não foi possível processar a mensagem.
@@ -211,10 +221,10 @@ msg_app_namespace_required	O namespace do app é obrigatório.
 msg_invalid_app_namespace	Namespace do app inválido.
 msg_too_many_unlock_attempts	Muitas tentativas de desbloqueio. Tente de novo daqui a pouco.
 msg_wrong_password	Senha incorreta, ou os dados salvos estão danificados.
-msg_key_other_identity	Esta chave privada pertence a outra identidade.
-msg_identity_deleted	Identidade excluída deste dispositivo
+msg_key_other_identity	Esta chave privada pertence a outra conta.
+msg_identity_deleted	Conta excluída deste dispositivo
 msg_not_a_copy	Esse arquivo não é uma conta do GhalBol.
-msg_reveal_key_warning	Quem tiver esta chave pode controlar esta identidade.
+msg_reveal_key_warning	Quem tiver esta chave pode controlar esta conta.
 msg_password_changed	Senha alterada. Exporte um novo backup. Os backups antigos continuam com a senha antiga.
 msg_enter_current_and_new	Digite a senha atual e uma nova senha.
 msg_passwords_do_not_match	A nova senha e a confirmação não coincidem.
@@ -322,6 +332,9 @@ msg_banner_connecting	Conectando · {name}
 msg_banner_voice	Chamada de voz · {name} · Criptografia de ponta a ponta
 msg_banner_video	Chamada de vídeo · {name} · Criptografia de ponta a ponta
 msg_calling	Ligando…
+call_ringing	Chamando…
+call_in_other	Em outra chamada
+call_unreachable	Não é possível contatar agora
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Mensagem de voz {time}
@@ -407,6 +420,11 @@ copy_open	Abrir minha conta
 copy_use_file	Usar o arquivo da minha conta
 copy_new_account	Começar com uma conta nova
 fresh_body	Sua conta antiga fica neste aparelho. A senha dela abre a conta de novo.
+copy_or_new	Você pode abrir sua conta antiga de novo ou começar com uma nova.
+old_delete	Excluir a conta antiga
+old_delete_body	Sua conta antiga será excluída deste aparelho e do seu backup do Google. Ninguém pode desfazer isso, nem mesmo nós. Um arquivo da conta que você salvou ainda a abre.
+copy_delete_waits	Seu celular exclui a cópia antiga no Google no próximo backup, geralmente em poucas horas. Mantenha o app até lá, ou a conta antiga pode voltar.
+copy_delete_done	A cópia antiga no Google foi excluída.
 old_ask	Recuperar mensagens antigas
 old_ask_body	Você perdeu as mensagens desta conversa, por exemplo porque instalou o aplicativo de novo? A outra pessoa pode enviá-las a você, se concordar. Fotos e mensagens de voz não voltam. As mensagens que você apagou só para você voltam somente depois de instalar o aplicativo de novo.
 old_ask_text	Minhas mensagens antigas sumiram. Você pode me enviar nossa conversa de novo?
@@ -424,6 +442,7 @@ first_start_note	Preparando o aplicativo. Isso só é necessário depois de inst
 
 # ——— A newer version of the Linux package ———
 update_ready	Uma nova versão está pronta: {version}
+update_there	Uma nova versão está pronta
 
 # ——— Call without a microphone ———
 call_not_heard	A outra pessoa não ouve você. Toque para permitir o microfone.

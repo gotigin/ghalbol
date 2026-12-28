@@ -591,17 +591,19 @@ script_mod! {
     }
     // Side-rail peer — idle face. Selection is Overlay idle+active (Makepad Button
     // has no selected bit). Idle must NOT reuse active fill on hover/focus.
+    // `App::fit_rail_words` sets the size of the words; it knows the room these paddings leave.
     let RailTab = Button{
         width: Fill
-        height: Fit
+        // As high as with the usual size of the words, where the mark stands.
+        height: Fit{min: FitBound.Abs(44.)}
         // Explicit, so `NavMarkSlot` can line its mark up with the label.
         margin: Inset{left: 0. right: 0. top: 4. bottom: 4.}
-        padding: Inset{left: 40. right: 12. top: 12. bottom: 12.}
+        padding: Inset{left: 40. right: 6. top: 12. bottom: 12.}
         align: Align{x: 0.0 y: 0.5}
         flow: Right{wrap: true}
         grab_key_focus: false
         reset_hover_on_click: true
-        label_walk: Walk{width: Fill, height: Fit, margin: Inset{left: 0. right: 4.}}
+        label_walk: Walk{width: Fill, height: Fit, margin: 0.}
         label_align: Align{x: 0.0 y: 0.5}
         icon_walk: Walk{width: 0. height: 0.}
         draw_bg.border_size: 0.0
@@ -621,15 +623,16 @@ script_mod! {
     }
     let RailTabOn = Button{
         width: Fill
-        height: Fit
+        // As high as with the usual size of the words, where the mark stands.
+        height: Fit{min: FitBound.Abs(44.)}
         // Explicit, so `NavMarkSlot` can line its mark up with the label.
         margin: Inset{left: 0. right: 0. top: 4. bottom: 4.}
-        padding: Inset{left: 40. right: 12. top: 12. bottom: 12.}
+        padding: Inset{left: 40. right: 6. top: 12. bottom: 12.}
         align: Align{x: 0.0 y: 0.5}
         flow: Right{wrap: true}
         grab_key_focus: false
         reset_hover_on_click: true
-        label_walk: Walk{width: Fill, height: Fit, margin: Inset{left: 0. right: 4.}}
+        label_walk: Walk{width: Fill, height: Fit, margin: 0.}
         label_align: Align{x: 0.0 y: 0.5}
         icon_walk: Walk{width: 0. height: 0.}
         draw_bg.border_size: 0.0

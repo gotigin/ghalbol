@@ -1,7 +1,7 @@
 //! Copies of the account: choosing them, looking after them in Settings, and opening one after the
 //! app was installed again. See docs/ACCOUNT_COPY.md.
 use makepad_widgets::*;
-use ghalbol_core::host::{self, CopySource, CopyStatus, GoogleProblem};
+use ghalbol_core::host::{self, CopySource, CopyStatus, Deletion, GoogleProblem};
 use crate::App;
 use crate::bg_jobs;
 use crate::chat_helpers::*;
@@ -115,6 +115,9 @@ impl App {
         if matches!(self.page.as_str(), "copies" | "copies_kept") {
             let page = self.page.clone();
             self.show_copies_box(cx, &page);
+        } else if self.session.is_none() && host::google_deletion(&self.namespace).is_some() {
+            // The page for a new account says whether the old copy at Google is gone.
+            self.push_identity_copy(cx);
         }
     }
 
@@ -129,10 +132,14 @@ impl App {
             let n = status.contacts_since_file.to_string();
             file = format!("{file}\n\n{}", i18n::trf("copy_new_contacts", &[("n", &n)]));
         }
+        let mut note = i18n::tr("copy_settings_note");
+        if let Some(deletion) = host::google_deletion(&self.namespace) {
+            note = format!("{}\n\n{note}", deletion_line(deletion));
+        }
         for (id, text) in [
             (ids!(google_state_lbl), google),
             (ids!(file_state_lbl), file),
-            (ids!(copies_note_lbl), i18n::tr("copy_settings_note")),
+            (ids!(copies_note_lbl), note),
         ] {
             self.ui.text_input(cx, id).set_text(cx, &text);
         }
@@ -215,6 +222,35 @@ impl App {
         self.start_new = false;
         self.reset_unlock_screen(cx);
         true
+    }
+
+    /// A new account is being made although an old one is on this device or came back from Google.
+    pub(crate) fn left_an_old_one(&self) -> bool {
+        self.left_account || (self.start_new && host::found_copy(&self.namespace).is_some())
+    }
+
+    /// Back to "Welcome back" after "Start with a new account". False if nothing had come back.
+    pub(crate) fn bring_back_copy(&mut self, cx: &mut Cx) -> bool {
+        if self.session.is_some() || !self.left_an_old_one() {
+            return false;
+        }
+        self.start_new = false;
+        self.reset_unlock_screen(cx);
+        true
+    }
+
+    /// The question was answered: the account that Google gave back goes for good.
+    pub(crate) fn delete_old_account(&mut self, cx: &mut Cx) {
+        let deleted = host::delete_found_copy(&self.namespace);
+        self.confirm_delete = false;
+        if deleted.is_ok() {
+            self.begin_new_account();
+        }
+        self.reset_unlock_screen(cx);
+        if let Err(e) = deleted {
+            let e = clamp_ui_display_line(&i18n::shown_error(&e));
+            self.show_identity_error(cx, &e);
+        }
     }
 
     /// The button at the bottom of the choice.
@@ -316,14 +352,16 @@ impl App {
 
     /// The lines above the password when a copy is there.
     pub(crate) fn copy_found_text(&self) -> String {
-        let found = if self.account_file.is_some() {
-            i18n::tr("copy_file_found")
+        let mut lines = vec![i18n::tr("copy_welcome")];
+        if self.account_file.is_some() {
+            lines.extend([i18n::tr("copy_file_found"), i18n::tr("copy_or_new")]);
         } else {
             let saved = saved_line(host::found_copy(&self.namespace));
+            lines.push(format!("{}\n{saved}", i18n::tr("copy_found")));
             // It can be of an account from long ago, and then today's password is not the one.
-            format!("{}\n{saved}\n\n{}", i18n::tr("copy_found"), i18n::tr("copy_settings_note"))
-        };
-        format!("{}\n\n{found}", i18n::tr("copy_welcome"))
+            lines.extend([i18n::tr("copy_or_new"), i18n::tr("copy_settings_note")]);
+        }
+        lines.join("\n\n")
     }
 
     /// An account file was chosen: next its password is asked.
@@ -351,6 +389,14 @@ impl App {
 /// The Google backup is the only copy that was chosen, and Android has not taken one yet.
 fn only_waits_for_google(status: &CopyStatus) -> bool {
     status.google && status.google_at_ms.is_none() && status.file_at_ms.is_none()
+}
+
+/// Whether Google still has the copy that is to go.
+pub(crate) fn deletion_line(deletion: Deletion) -> String {
+    i18n::tr(match deletion {
+        Deletion::Waits => "copy_delete_waits",
+        Deletion::Done => "copy_delete_done",
+    })
 }
 
 /// Nothing is there yet, when it comes, and without a file the advice to save one as well.

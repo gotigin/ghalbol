@@ -1,47 +1,128 @@
-//! Is there a newer version to download? For the Linux package only: the stores update the others.
+//! Is there a newer version? Asked of the place the app comes from: Google Play, the Microsoft Store,
+//! or, for the Linux packages, one small file on ghalbol.com written with the package beside it.
 //!
-//! The question is one small file on ghalbol.com, written with the package it stands beside. It
-//! carries nothing about the person or the app, and takes the way through Tor when the network
-//! blocks GhalBol. The app never downloads or installs anything by itself.
+//! The stores answer for this person, so nobody is told of a version that they cannot get yet. The
+//! question to the website carries nothing about the person or the app, and takes the way through Tor
+//! when the network blocks GhalBol. The app never downloads or installs anything by itself.
 
-use std::io::Read;
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Newer {
+    /// To show. Google Play does not say it.
+    pub version: Option<String>,
+    /// Tells this version from others.
+    pub mark: String,
+}
 
-const HOST: &str = "ghalbol.com";
-const VERSION_URL: &str = "https://ghalbol.com/downloads/linux-version.txt";
-
-/// The version on the website when it is newer than `mine`. Blocks for seconds without a network.
-pub fn newer_version(mine: &str) -> Option<String> {
-    if !cfg!(target_os = "linux") || !crate::endpoint_guard::is_production() {
-        return None;
+/// The newer version that can be had now. `Err`: no answer, so ask again soon. Blocks for seconds
+/// without a network. `mine` is the version of this copy.
+pub fn newer_version(mine: &str) -> Result<Option<Newer>, String> {
+    // A development build is not in any store.
+    if !crate::endpoint_guard::is_production() {
+        return Ok(None);
     }
-    match ask() {
-        Ok(theirs) => newer(mine, &theirs),
-        Err(e) => {
-            crate::flow_log::debug("app", format!("no answer about a new version: {e}"));
-            None
+    imp::newer(mine)
+}
+
+/// Where the newer version is to be had.
+pub fn open_update() -> Result<(), String> {
+    imp::open()
+}
+
+/// The person does not want to see this version offered in the list of chats.
+pub fn put_aside(app_namespace: &str, newer: &Newer) -> Result<(), String> {
+    let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
+    crate::preferences_v1::update_aside_set(&cfg, &newer.mark).map_err(|e| e.to_string())
+}
+
+pub fn is_aside(app_namespace: &str, newer: &Newer) -> bool {
+    let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
+    crate::preferences_v1::update_aside_get(&cfg).is_ok_and(|aside| aside == newer.mark)
+}
+
+#[cfg(target_os = "android")]
+mod imp {
+    use super::Newer;
+    use crate::incoming_call_android::{newer_code, open_store};
+
+    pub fn newer(_mine: &str) -> Result<Option<Newer>, String> {
+        match newer_code()? {
+            0 => Ok(None),
+            code @ 1.. => Ok(Some(Newer { version: None, mark: code.to_string() })),
+            error => Err(format!("Google Play: {error}")),
         }
     }
+
+    pub fn open() -> Result<(), String> {
+        open_store()
+    }
 }
 
-fn ask() -> Result<String, String> {
-    use crate::reachability::{HttpDial, active_socks, build_reqwest_blocking_client};
-    let dial = active_socks().map_or(HttpDial::Direct, HttpDial::Socks);
-    let answer = build_reqwest_blocking_client(dial, HOST, false, None)?
-        .get(VERSION_URL)
-        .send()
-        .and_then(|r| r.error_for_status())
-        .map_err(|e| e.to_string())?;
-    let mut text = String::new();
-    answer.take(64).read_to_string(&mut text).map_err(|e| e.to_string())?;
-    Ok(text)
+#[cfg(target_os = "windows")]
+mod imp {
+    use super::Newer;
+
+    /// The app's page in the Microsoft Store (docs/PUBLISH_WINDOWS_STORE.md).
+    const STORE_PAGE: &str = "ms-windows-store://pdp/?ProductId=9NQPZD5HTJP9";
+
+    pub fn newer(_mine: &str) -> Result<Option<Newer>, String> {
+        let version = crate::windows_store::newer().map_err(|e| format!("Microsoft Store: {e}"))?;
+        Ok(version.map(|v| Newer { mark: v.clone(), version: Some(v) }))
+    }
+
+    pub fn open() -> Result<(), String> {
+        crate::links::open(STORE_PAGE)
+    }
 }
 
-fn newer(mine: &str, theirs: &str) -> Option<String> {
+#[cfg(target_os = "linux")]
+mod imp {
+    use super::{Newer, newer_of};
+    use std::io::Read;
+
+    const HOST: &str = "ghalbol.com";
+    const VERSION_URL: &str = "https://ghalbol.com/downloads/linux-version.txt";
+
+    pub fn newer(mine: &str) -> Result<Option<Newer>, String> {
+        Ok(newer_of(mine, &ask()?).map(|v| Newer { mark: v.clone(), version: Some(v) }))
+    }
+
+    fn ask() -> Result<String, String> {
+        use crate::reachability::{HttpDial, active_socks, build_reqwest_blocking_client};
+        let dial = active_socks().map_or(HttpDial::Direct, HttpDial::Socks);
+        let answer = build_reqwest_blocking_client(dial, HOST, false, None)?
+            .get(VERSION_URL)
+            .send()
+            .and_then(|r| r.error_for_status())
+            .map_err(|e| e.to_string())?;
+        let mut text = String::new();
+        answer.take(64).read_to_string(&mut text).map_err(|e| e.to_string())?;
+        Ok(text)
+    }
+
+    pub fn open() -> Result<(), String> {
+        crate::links::open_page(crate::links::Page::LinuxDownload)
+    }
+}
+
+#[cfg(not(any(target_os = "android", target_os = "windows", target_os = "linux")))]
+mod imp {
+    pub fn newer(_mine: &str) -> Result<Option<super::Newer>, String> {
+        Ok(None)
+    }
+
+    pub fn open() -> Result<(), String> {
+        Err("this system has no place for updates".into())
+    }
+}
+
+#[cfg(any(test, target_os = "linux"))]
+fn newer_of(mine: &str, theirs: &str) -> Option<String> {
     let theirs = theirs.trim();
     (parts(theirs)? > parts(mine)?).then(|| theirs.to_owned())
 }
 
 /// `1.10.0` as numbers. Anything else, such as a "page not found" page, is no version.
+#[cfg(any(test, target_os = "linux"))]
 fn parts(version: &str) -> Option<[u32; 3]> {
     let numbers: Vec<u32> = version.split('.').map(|n| n.parse().ok()).collect::<Option<_>>()?;
     numbers.try_into().ok()
@@ -53,10 +134,10 @@ mod tests {
 
     #[test]
     fn only_a_higher_version_is_news() {
-        assert_eq!(newer("1.9.0", "1.10.0\n").as_deref(), Some("1.10.0"));
-        assert_eq!(newer("1.1.0", "1.1.0"), None);
-        assert_eq!(newer("1.1.0", "1.0.9"), None);
-        assert_eq!(newer("1.1.0", "<!doctype html>"), None);
-        assert_eq!(newer("1.1.0", ""), None);
+        assert_eq!(newer_of("1.9.0", "1.10.0\n").as_deref(), Some("1.10.0"));
+        assert_eq!(newer_of("1.1.0", "1.1.0"), None);
+        assert_eq!(newer_of("1.1.0", "1.0.9"), None);
+        assert_eq!(newer_of("1.1.0", "<!doctype html>"), None);
+        assert_eq!(newer_of("1.1.0", ""), None);
     }
 }
