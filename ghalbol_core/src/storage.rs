@@ -737,14 +737,14 @@ pub(crate) fn identities_aside_with_password_v1(
     Ok(times_put_aside(cfg)?.into_iter().filter_map(open).collect())
 }
 
-/// The time of the keystore file says when its account was opened last.
-pub(crate) fn note_identity_opened_v1(cfg: &StorageConfig) -> Result<(), KeystoreStorageError> {
+/// The time of the keystore file says when its account was used last.
+pub(crate) fn note_identity_used_v1(cfg: &StorageConfig) -> Result<(), KeystoreStorageError> {
     let keystore = fs::OpenOptions::new().append(true).open(keystore_v1_path(cfg)?)?;
     Ok(keystore.set_modified(std::time::SystemTime::now())?)
 }
 
-/// When the identity of this device was opened last: never before another one was put aside for it.
-pub(crate) fn identity_opened_at_v1(cfg: &StorageConfig) -> Result<i64, KeystoreStorageError> {
+/// When the identity of this device was used last: never before another one was put aside for it.
+pub(crate) fn identity_used_at_v1(cfg: &StorageConfig) -> Result<i64, KeystoreStorageError> {
     let opened = fs::metadata(keystore_v1_path(cfg)?)?.modified()?;
     let opened = opened.duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64);
     Ok(times_put_aside(cfg)?.first().map_or(opened, |aside| opened.max(*aside)))

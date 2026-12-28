@@ -839,6 +839,9 @@ impl App {
         if matches!(event, Event::Background) {
             self.close_camera_page(cx);
             self.end_live();
+            if !asks_for_password(self.session.is_some(), self.ui_locked) {
+                host::note_used(&self.namespace);
+            }
         }
         if self.divider_pointer(cx, event) {
             return;
@@ -902,6 +905,7 @@ impl App {
             self.fit_composer(cx);
             self.show_last_words(cx);
             self.sync_camera_button(cx);
+            self.sync_copies_action(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here

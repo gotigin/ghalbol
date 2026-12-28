@@ -171,6 +171,14 @@ impl App {
         self.ui.button(cx, ids!(sheet_action)).set_text(cx, &i18n::tr(key));
     }
 
+    /// Makepad gives the button its first words back when it sets the screens anew, as in a new window.
+    pub(crate) fn sync_copies_action(&self, cx: &mut Cx) {
+        let key = if self.any_copy_ticked(cx) { "copy_keep" } else { "copy_none" };
+        if self.page == "copies" && self.ui.button(cx, ids!(sheet_action)).text() != i18n::tr(key) {
+            self.name_copies_action(cx);
+        }
+    }
+
     pub(crate) fn on_copies_actions(&mut self, cx: &mut Cx, actions: &Actions) {
         if self.ui.button(cx, ids!(copies_button)).clicked(actions) {
             self.open_page(cx, "copies_kept");

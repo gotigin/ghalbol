@@ -348,7 +348,7 @@ pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, St
     }
     super::keep_google_copy_current(app_namespace);
     forget_aside(app_namespace);
-    note_opened(app_namespace);
+    note_used(app_namespace);
     let public_key_hex = v
         .get("public_key_hex")
         .and_then(|x| x.as_str())
@@ -572,7 +572,7 @@ pub fn accounts_to_choose(app_namespace: &str, password: &str) -> Vec<AccountHer
         .flatten()
         .and_then(|stored| crate::keystore_v1::unlock_keystore_v1(password, &stored.keystore).ok())
         .zip(preferences_v1::preferences_v1_path(&cfg).ok())
-        .map(|(ident, prefs)| account(&ident, &prefs, crate::storage::identity_opened_at_v1(&cfg).unwrap_or(0)));
+        .map(|(ident, prefs)| account(&ident, &prefs, crate::storage::identity_used_at_v1(&cfg).unwrap_or(0)));
     let mut all: Vec<AccountHere> = Vec::new();
     for one in here.into_iter().chain(others) {
         if all.iter().all(|a| a.public_key_hex != one.public_key_hex) {
@@ -585,19 +585,19 @@ pub fn accounts_to_choose(app_namespace: &str, password: &str) -> Vec<AccountHer
 /// Open the one that was chosen from [`accounts_to_choose`].
 pub fn unlock_chosen(app_namespace: &str, password: &str, public_key_hex: &str) -> Result<UnlockedSession, String> {
     require_app_password(password)?;
-    let chosen = |k: &KeystoreV1| {
-        crate::keystore_v1::unlock_keystore_v1(password, k).is_ok_and(|id| id.public_key_hex() == public_key_hex)
-    };
+    let chosen = |k: &KeystoreV1| hex::encode(&k.identity_public_key) == public_key_hex;
+    let opens = |k: &KeystoreV1| chosen(k) && crate::keystore_v1::unlock_keystore_v1(password, k).is_ok();
     let here = crate::load_keystore_v1(&cfg(app_namespace)).ok().flatten();
-    if here.is_some_and(|stored| chosen(&stored.keystore)) || change_account(app_namespace, chosen)? {
+    if here.is_some_and(|stored| chosen(&stored.keystore)) || change_account(app_namespace, opens)? {
         return unlock(app_namespace, password);
     }
     super::open_found_instead(app_namespace, password).unwrap_or_else(|| unlock(app_namespace, password))
 }
 
-fn note_opened(app_namespace: &str) {
-    if let Err(e) = crate::storage::note_identity_opened_v1(&cfg(app_namespace)) {
-        crate::flow_log::warn("Storage", format!("when the account was opened is not noted: {e}"));
+/// The account of this device is in use now: [`AccountHere::used_at_ms`].
+pub fn note_used(app_namespace: &str) {
+    if let Err(e) = crate::storage::note_identity_used_v1(&cfg(app_namespace)) {
+        crate::flow_log::warn("Storage", format!("when the account was used is not noted: {e}"));
     }
 }
 
@@ -950,7 +950,7 @@ pub(super) fn install_unlocked(
     crate::delivery_runtime::delivery_start();
     super::keep_google_copy_current(app_namespace);
     forget_aside(app_namespace);
-    note_opened(app_namespace);
+    note_used(app_namespace);
     Ok(UnlockedSession {
         app_namespace: app_namespace.to_string(),
         public_key_hex,

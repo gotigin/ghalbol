@@ -147,14 +147,20 @@ script_mod! {
                                             draw_text.color: look.accent
                                         }
                                     for i, row in state.accounts {
-                                        MenuRow{
-                                            sign: row.sign
-                                            margin: 0
-                                            draw_bg.color: look.card
-                                            text: row.name
-                                            on_click: ||{
-                                                mod.state.account = row.id
-                                                mod.state.account_gen = mod.state.account_gen + 1
+                                        // The page is centred, and would move the row's sign too.
+                                        View{
+                                            width: Fill
+                                            height: Fit
+                                            flow: Down
+                                            MenuRow{
+                                                sign: row.sign
+                                                margin: 0
+                                                draw_bg.color: look.card
+                                                text: row.name
+                                                on_click: ||{
+                                                    mod.state.account = row.id
+                                                    mod.state.account_gen = mod.state.account_gen + 1
+                                                }
                                             }
                                         }
                                     }
