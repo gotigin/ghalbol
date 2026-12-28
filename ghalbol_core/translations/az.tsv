@@ -417,6 +417,11 @@ copy_open	Hesabımı aç
 copy_use_file	Hesab faylımı istifadə et
 copy_new_account	Yeni hesabla başla
 fresh_body	Köhnə hesabınız bu cihazda qalır. Onun parolu onu yenidən açır.
+copy_or_new	Köhnə hesabınızı yenidən aça və ya yenisi ilə başlaya bilərsiniz.
+old_delete	Köhnə hesabı sil
+old_delete_body	Köhnə hesabınız bu cihazdan və Google ehtiyat nüsxənizdən silinəcək. Bunu heç kim geri qaytara bilməz, hətta biz də. Saxladığınız hesab faylı onu yenə açır.
+copy_delete_waits	Telefonunuz Google-dakı köhnə nüsxəni növbəti ehtiyat nüsxə ilə silir, adətən bir neçə saat ərzində. O vaxta qədər tətbiqi saxlayın, yoxsa köhnə hesab geri qayıda bilər.
+copy_delete_done	Google-dakı köhnə nüsxə silindi.
 old_ask	Köhnə mesajları geri al
 old_ask_body	Bu söhbətin mesajlarını itirmisiniz, məsələn, tətbiqi yenidən quraşdırdığınız üçün? Qarşı tərəf razı olsa, onları sizə göndərə bilər. Şəkillər və səsli mesajlar qayıtmır. Yalnız özünüz üçün sildiyiniz mesajlar isə ancaq tətbiq yenidən quraşdırıldıqdan sonra qayıdır.
 old_ask_text	Köhnə mesajlarım itib. Söhbətimizi mənə yenidən göndərə bilərsən?

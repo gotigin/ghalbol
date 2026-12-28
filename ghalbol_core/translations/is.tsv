@@ -395,6 +395,11 @@ copy_open	Opna reikninginn minn
 copy_use_file	Nota reikningsskrána mína
 copy_new_account	Byrja með nýjan reikning
 fresh_body	Gamli reikningurinn þinn verður áfram í þessu tæki. Lykilorð hans opnar hann aftur.
+copy_or_new	Þú getur opnað gamla reikninginn þinn aftur eða byrjað með nýjan.
+old_delete	Eyða gamla reikningnum
+old_delete_body	Gamla reikningnum þínum verður eytt af þessu tæki og úr Google-öryggisafritinu. Enginn getur afturkallað það, ekki einu sinni við. Reikningsskrá sem þú vistaðir opnar hann áfram.
+copy_delete_waits	Síminn eyðir gamla afritinu hjá Google við næstu öryggisafritun, yfirleitt innan nokkurra klukkustunda. Haltu forritinu þangað til, annars getur gamli reikningurinn komið aftur.
+copy_delete_done	Gamla afritinu hjá Google hefur verið eytt.
 old_ask	Fá gömul skilaboð aftur
 old_ask_body	Týndust skilaboðin í þessu spjalli, til dæmis af því að þú settir forritið upp aftur? Hinn aðilinn getur sent þér þau ef hann samþykkir. Myndir og raddskilaboð koma ekki aftur. Skilaboð sem þú eyddir aðeins hjá þér koma aðeins aftur eftir að forritið hefur verið sett upp á ný.
 old_ask_text	Gömlu skilaboðin mín eru horfin. Geturðu sent mér spjallið okkar aftur?

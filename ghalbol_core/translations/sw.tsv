@@ -417,6 +417,11 @@ copy_open	Fungua akaunti yangu
 copy_use_file	Tumia faili ya akaunti yangu
 copy_new_account	Anza na akaunti mpya
 fresh_body	Akaunti yako ya zamani inabaki kwenye kifaa hiki. Nenosiri lake huifungua tena.
+copy_or_new	Unaweza kufungua tena akaunti yako ya zamani au kuanza na mpya.
+old_delete	Futa akaunti ya zamani
+old_delete_body	Akaunti yako ya zamani itafutwa kwenye kifaa hiki na kwenye hifadhi yako ya Google. Hakuna anayeweza kutengua hili, hata sisi. Faili ya akaunti uliyohifadhi bado inaifungua.
+copy_delete_waits	Simu yako hufuta nakala ya zamani iliyo Google wakati wa kuhifadhi kunakofuata, kwa kawaida ndani ya saa chache. Usiondoe programu hadi wakati huo, la sivyo akaunti ya zamani inaweza kurudi.
+copy_delete_done	Nakala ya zamani iliyokuwa Google imefutwa.
 old_ask	Rudisha ujumbe wa zamani
 old_ask_body	Je, umepoteza ujumbe wa gumzo hili, kwa mfano kwa sababu umesakinisha programu tena? Mtu mwingine anaweza kukutumia akikubali. Picha na ujumbe wa sauti haurudi. Ujumbe uliofuta kwako tu unarudi tu baada ya programu kusakinishwa tena.
 old_ask_text	Ujumbe wangu wa zamani umepotea. Unaweza kunitumia gumzo letu tena?

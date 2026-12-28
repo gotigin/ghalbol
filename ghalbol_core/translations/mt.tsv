@@ -417,6 +417,11 @@ copy_open	Iftaħ il-kont tiegħi
 copy_use_file	Uża l-fajl tal-kont tiegħi
 copy_new_account	Ibda b'kont ġdid
 fresh_body	Il-kont il-qadim tiegħek jibqa' fuq dan l-apparat. Il-password tiegħu terġa' tiftħu.
+copy_or_new	Tista' terġa' tiftaħ il-kont il-qadim tiegħek jew tibda b'wieħed ġdid.
+old_delete	Ħassar il-kont il-qadim
+old_delete_body	Il-kont il-qadim tiegħek se jitħassar minn dan l-apparat u mill-backup tiegħek ta' Google. Ħadd ma jista' jreġġa' dan lura, lanqas aħna. Fajl tal-kont li ssejvjajt xorta jiftħu.
+copy_delete_waits	It-telefon tiegħek iħassar il-kopja l-qadima għand Google mal-backup li jmiss, normalment fi ftit sigħat. Żomm l-app sa dak iż-żmien, inkella l-kont il-qadim jista' jerġa' lura.
+copy_delete_done	Il-kopja l-qadima għand Google tħassret.
 old_ask	Ġib lura l-messaġġi l-qodma
 old_ask_body	Tlift il-messaġġi ta' din iċ-chat, pereżempju għax erġajt installajt l-app? Il-persuna l-oħra tista' tibgħathomlok jekk taqbel. Ir-ritratti u l-messaġġi bil-vuċi ma jiġux lura. Il-messaġġi li ħassart għalik biss jiġu lura biss wara li l-app terġa' tiġi installata.
 old_ask_text	Il-messaġġi l-qodma tiegħi ntilfu. Tista' terġa' tibgħatli ċ-chat tagħna?

@@ -417,6 +417,11 @@ copy_open	Maak my rekening oop
 copy_use_file	Gebruik my rekeninglêer
 copy_new_account	Begin met 'n nuwe rekening
 fresh_body	Jou ou rekening bly op hierdie toestel. Sy wagwoord maak dit weer oop.
+copy_or_new	Jy kan jou ou rekening weer oopmaak of met 'n nuwe een begin.
+old_delete	Skrap die ou rekening
+old_delete_body	Jou ou rekening sal van hierdie toestel en uit jou Google-rugsteun geskrap word. Niemand kan dit ongedaan maak nie, nie eens ons nie. 'n Rekeninglêer wat jy gestoor het, maak dit steeds oop.
+copy_delete_waits	Jou foon skrap die ou kopie by Google met sy volgende rugsteun, gewoonlik binne 'n paar uur. Hou die app tot dan, anders kan die ou rekening terugkom.
+copy_delete_done	Die ou kopie by Google is geskrap.
 old_ask	Kry ou boodskappe terug
 old_ask_body	Het jy die boodskappe van hierdie klets verloor, byvoorbeeld omdat jy die app weer geïnstalleer het? Die ander persoon kan dit vir jou stuur as hulle instem. Foto's en stemboodskappe kom nie terug nie. Boodskappe wat jy net vir jouself geskrap het, kom slegs terug nadat die app weer geïnstalleer is.
 old_ask_text	My ou boodskappe is weg. Kan jy ons klets weer vir my stuur?

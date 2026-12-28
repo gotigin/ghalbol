@@ -417,6 +417,11 @@ copy_open	Cuentayta kichay
 copy_use_file	Cuentaypa willañiqinta llamk'achiy
 copy_new_account	Musuq cuentawan qallariy
 fresh_body	Ñawpa cuentaykiqa kay aparatopim qhipan. Pakasqa simiyninmi musuqmanta kichan.
+copy_or_new	Ñawpa cuentaykita musuqmanta kichayta atinki utaq musuqwan qallariyta.
+old_delete	Ñawpa cuentata pichay
+old_delete_body	Ñawpa cuentaykiqa kay antachamanta Google waqaychasqaykimantapas pichasqam kanqa. Manam pipas kutichiyta atinchu, ñuqaykupas manam. Waqaychasqayki cuenta willañiqiqa kichanraqmi.
+copy_delete_waits	Telefonoykiqa Googlepi ñawpa kopiata qatiq waqaychaywan pichan, yaqa sapa kutim iskay kimsa horakunallapi. Chaykama ama aplicacionta qichuychu, mana chayqa ñawpa cuentaqa kutimunmanmi.
+copy_delete_done	Googlepi ñawpa kopiaqa pichasqañam.
 old_ask	Ñawpa willaykunata kutichimuy
 old_ask_body	¿Kay rimanakuypa willayninkuna chinkarqanchu, appta musuqmanta churasqaykirayku? Huk runaqa apachimusunkiman munaspanqa. Fotokuna, kunka willaykunapas manan kutimunchu. Qanllapaq pichasqayki willaykunaqa appta musuqmanta churasqa qhepallatan kutimun.
 old_ask_text	Ñawpa willayniykuna chinkarqun. ¿Rimanakuyninchikta yapamanta apachimuwankimanchu?

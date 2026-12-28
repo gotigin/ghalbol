@@ -259,3 +259,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   `msg_reveal_key_warning`, and the names of the regions on the language page (`region_world` to
   `region_americas`) were added, by Claude in all packs. Not reviewed. Least sure: `lep`, `grt`, `trp`, `kha`,
   `sat`, `mni`, `brx`, `tcy`, `gn`, `qu`, `ks`, `dv`, `lus`.
+- 2026-12-28: `copy_or_new`, `old_delete`, `old_delete_body`, `copy_delete_waits` and `copy_delete_done` (starting fresh after
+  a reinstall, and deleting the old account with its copy at Google) added to every pack by Claude. Not read by native
+  speakers. Check `old_delete_body` first: it is the only question before the deletion. Then `copy_delete_waits`: it asks
+  to KEEP the app until the phone's next backup. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.

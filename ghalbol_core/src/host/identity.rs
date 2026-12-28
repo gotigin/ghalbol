@@ -414,9 +414,10 @@ pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String
     unlock(app_namespace, password)?;
     forget_aside(app_namespace);
     let language = ui_locale(app_namespace);
+    // While its key and settings can still be read. If the next step fails, the copy can be chosen again.
+    super::drop_google_copy(app_namespace);
     crate::delete_stored_identity_v1(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     keep_language(app_namespace, language);
-    super::drop_google_copy(app_namespace);
     // Else the next start would bring the deleted identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     crate::android_biometric::on_identity_removed(app_namespace);
@@ -477,14 +478,18 @@ fn change_account(app_namespace: &str, opens: impl Fn(&KeystoreV1) -> bool) -> R
     Ok(changed)
 }
 
-/// After `password` failed with `error`: open the account that was put aside and has this password.
+/// After `password` failed with `error`: open the account that was put aside, or came back from the
+/// Google backup and was left there, and has this password.
 /// `error` comes back if there is none.
 pub fn unlock_put_aside(app_namespace: &str, password: &str, error: String) -> Result<UnlockedSession, String> {
     let opens = |k: &KeystoreV1| crate::keystore_v1::unlock_keystore_v1(password, k).is_ok();
-    if error == TOO_MANY || !change_account(app_namespace, opens)? {
+    if error == TOO_MANY {
         return Err(error);
     }
-    unlock(app_namespace, password)
+    if change_account(app_namespace, opens)? {
+        return unlock(app_namespace, password);
+    }
+    super::open_found_instead(app_namespace, password).unwrap_or(Err(error))
 }
 
 /// The open account is in use: what was put aside of it has done its work.
@@ -809,8 +814,11 @@ pub fn unlock_with_private_key(
     let algorithm = crate::IdentityAlgorithm::from_wire_id(algorithm)?;
     let belongs = has_key(secret_key_hex, algorithm)?;
     let here = crate::storage::load_keystore_v1(&cfg(app_namespace)).ok().flatten();
-    if here.is_some_and(|stored| !belongs(&stored.keystore)) {
-        change_account(app_namespace, belongs)?;
+    if here.is_some_and(|stored| !belongs(&stored.keystore))
+        && !change_account(app_namespace, belongs)?
+        && let Some(opened) = super::open_found_with_key(app_namespace, secret_key_hex, algorithm, new_password)
+    {
+        return opened;
     }
     let ident = crate::reset_password_with_secret_hex_v1(
         &cfg(app_namespace),

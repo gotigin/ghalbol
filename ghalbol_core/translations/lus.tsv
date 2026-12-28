@@ -417,6 +417,11 @@ copy_open	Ka account hawng rawh
 copy_use_file	Ka account file hmang rawh
 copy_new_account	Account thar nen ṭan rawh
 fresh_body	I account hlui chu he device-ah hian a awm reng ang. A password-in a hawng leh thei ang.
+copy_or_new	I account hlui i hawng leh thei a, a thar nen pawh i ṭan thei.
+old_delete	Account hlui paih rawh
+old_delete_body	I account hlui chu he device leh i Google backup aṭangin paih a ni ang. Tuman an let leh thei lo, keini pawh kan thei lo. I account file dahṭhat chuan a hawng thei tho ang.
+copy_delete_waits	I phone hian Google-a copy hlui chu backup leh huna a paih ang, darkar engemaw zat chhungin a ni tlangpui. Chumi hma chu app hi paih suh, chutilochuan account hlui chu a lo kir leh thei.
+copy_delete_done	Google-a copy hlui chu paih a ni tawh.
 old_ask	Message hlui te lak lehna
 old_ask_body	He chat-a message te hi i hloh em, entirnan app i install leh avangin? Mi dang chuan a remtih chuan a rawn thawn thei che. Thlalak leh aw message te an kir leh lo. Nangmah tan chauha i paih message te chu app install leh hnuah chauh an kir leh ang.
 old_ask_text	Ka message hlui te a bo vek. Kan chat kha min rawn thawn leh thei em?

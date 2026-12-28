@@ -417,6 +417,11 @@ copy_open	Abrir a miña conta
 copy_use_file	Usar o ficheiro da miña conta
 copy_new_account	Empezar cunha conta nova
 fresh_body	A túa conta antiga queda neste dispositivo. O seu contrasinal vólvea abrir.
+copy_or_new	Podes volver abrir a túa conta antiga ou empezar cunha nova.
+old_delete	Eliminar a conta antiga
+old_delete_body	A túa conta antiga eliminarase deste dispositivo e da túa copia de seguranza de Google. Ninguén pode desfacelo, nin sequera nós. Un ficheiro de conta que gardases aínda a abre.
+copy_delete_waits	O teu teléfono elimina a copia antiga en Google coa próxima copia de seguranza, normalmente en poucas horas. Conserva a aplicación ata entón, ou a conta antiga pode volver.
+copy_delete_done	A copia antiga en Google eliminouse.
 old_ask	Recuperar mensaxes antigas
 old_ask_body	Perdiches as mensaxes desta conversa, por exemplo porque instalaches a aplicación de novo? A outra persoa pode enviarchas se acepta. As fotos e as mensaxes de voz non volven. As mensaxes que borraches só para ti volven unicamente despois de instalar de novo a aplicación.
 old_ask_text	Perdín as miñas mensaxes antigas. Podes enviarme a nosa conversa outra vez?

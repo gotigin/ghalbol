@@ -395,6 +395,11 @@ copy_open	Hasabymy aç
 copy_use_file	Hasap faýlymy ulan
 copy_new_account	Täze hasap bilen başla
 fresh_body	Köne hasabyňyz şu enjamda galýar. Onuň paroly ony täzeden açýar.
+copy_or_new	Köne hasabyňyzy täzeden açyp ýa-da täzesi bilen başlap bilersiňiz.
+old_delete	Köne hasaby poz
+old_delete_body	Köne hasabyňyz bu enjamdan we Google ätiýaçlyk nusgaňyzdan pozular. Muny hiç kim yzyna gaýtaryp bilmez, hatda biz hem. Saklan hasap faýlyňyz ony şonda-da açar.
+copy_delete_waits	Telefonyňyz Google-daky köne nusgany indiki ätiýaçlyk nusga bilen pozýar, adatça birnäçe sagadyň içinde. Şoňa çenli programmany saklaň, ýogsam köne hasap gaýdyp gelip biler.
+copy_delete_done	Google-daky köne nusga pozuldy.
 old_ask	Köne habarlary yzyna al
 old_ask_body	Bu söhbetdäki habarlar ýitdimi, mysal üçin, programmany täzeden gurnanyňyz üçin? Beýleki adam razy bolsa, olary size iberip biler. Suratlar we sesli habarlar yzyna gelmeýär. Diňe özüňiz üçin pozan habarlaryňyz diňe programma täzeden gurnalandan soň yzyna gelýär.
 old_ask_text	Köne habarlarym ýitdi. Söhbetimizi maňa ýene iberip bilersiňmi?

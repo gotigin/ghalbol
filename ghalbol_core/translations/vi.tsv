@@ -417,6 +417,11 @@ copy_open	Mở tài khoản của tôi
 copy_use_file	Dùng tệp tài khoản của tôi
 copy_new_account	Bắt đầu với tài khoản mới
 fresh_body	Tài khoản cũ của bạn vẫn ở trên thiết bị này. Mật khẩu của tài khoản đó sẽ mở lại nó.
+copy_or_new	Bạn có thể mở lại tài khoản cũ hoặc bắt đầu với tài khoản mới.
+old_delete	Xóa tài khoản cũ
+old_delete_body	Tài khoản cũ của bạn sẽ bị xóa khỏi thiết bị này và khỏi bản sao lưu Google của bạn. Không ai có thể hoàn tác việc này, kể cả chúng tôi. Tệp tài khoản mà bạn đã lưu vẫn mở được tài khoản đó.
+copy_delete_waits	Điện thoại của bạn xóa bản sao cũ ở Google trong lần sao lưu tiếp theo, thường là trong vài giờ. Hãy giữ ứng dụng cho đến lúc đó, nếu không tài khoản cũ có thể quay lại.
+copy_delete_done	Bản sao cũ ở Google đã bị xóa.
 old_ask	Lấy lại tin nhắn cũ
 old_ask_body	Bạn bị mất tin nhắn của cuộc trò chuyện này, chẳng hạn vì đã cài lại ứng dụng? Người kia có thể gửi lại cho bạn nếu họ đồng ý. Ảnh và tin nhắn thoại không trở lại. Tin nhắn bạn chỉ xóa ở phía mình chỉ trở lại sau khi ứng dụng được cài lại.
 old_ask_text	Tin nhắn cũ của tôi mất rồi. Bạn gửi lại cuộc trò chuyện của chúng ta cho tôi được không?

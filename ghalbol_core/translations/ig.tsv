@@ -417,6 +417,11 @@ copy_open	Mepee akaụntụ m
 copy_use_file	Jiri faịlụ akaụntụ m
 copy_new_account	Jiri akaụntụ ọhụrụ malite
 fresh_body	Akaụntụ ochie gị ga-anọgide na ngwaọrụ a. Okwuntughe ya ga-emeghe ya ọzọ.
+copy_or_new	Ị nwere ike imeghe akaụntụ ochie gị ọzọ ma ọ bụ jiri nke ọhụrụ malite.
+old_delete	Hichapụ akaụntụ ochie
+old_delete_body	A ga-ehichapụ akaụntụ ochie gị na ngwaọrụ a nakwa na ndabere Google gị. O nweghị onye nwere ike ịmegharị nke a, ọbụna anyị. Faịlụ akaụntụ ị chekwara ka ga-emeghe ya.
+copy_delete_waits	Ekwentị gị na-ehichapụ nnomi ochie dị na Google mgbe ọ na-eme ndabere na-esote, ọ na-abụkarị n'ime awa ole na ole. Debe ngwa a ruo mgbe ahụ, ma ọ bụghị ya, akaụntụ ochie nwere ike ịlọghachi.
+copy_delete_done	Ehichapụla nnomi ochie dị na Google.
 old_ask	Weghachi ozi ochie
 old_ask_body	Ozi nke mkparịta ụka a furu gị, dịka n'ihi na ị wụnyere ngwa ahụ ọzọ? Onye nke ọzọ nwere ike izitere gị ha ma o kwere. Foto na ozi olu anaghị alọta. Ozi ị hichapụrụ naanị maka onwe gị na-alọta naanị mgbe a wụnyechara ngwa ahụ ọzọ.
 old_ask_text	Ozi ochie m efuola. Ị nwere ike izitere m mkparịta ụka anyị ọzọ?

@@ -417,6 +417,11 @@ copy_open	Åpne kontoen min
 copy_use_file	Bruk kontofilen min
 copy_new_account	Start med en ny konto
 fresh_body	Den gamle kontoen din blir på denne enheten. Passordet til den åpner den igjen.
+copy_or_new	Du kan åpne den gamle kontoen din igjen eller starte med en ny.
+old_delete	Slett den gamle kontoen
+old_delete_body	Den gamle kontoen din blir slettet fra denne enheten og fra Google-sikkerhetskopien din. Ingen kan angre dette, ikke engang vi. En kontofil som du har lagret, åpner den fortsatt.
+copy_delete_waits	Telefonen sletter den gamle kopien hos Google ved neste sikkerhetskopiering, vanligvis innen noen timer. Behold appen til da, ellers kan den gamle kontoen komme tilbake.
+copy_delete_done	Den gamle kopien hos Google er slettet.
 old_ask	Få tilbake gamle meldinger
 old_ask_body	Har du mistet meldingene i denne chatten, for eksempel fordi du installerte appen på nytt? Den andre personen kan sende dem til deg hvis vedkommende sier ja. Bilder og talemeldinger kommer ikke tilbake. Meldinger du bare har slettet for deg selv, kommer bare tilbake etter at appen er installert på nytt.
 old_ask_text	De gamle meldingene mine er borte. Kan du sende meg chatten vår på nytt?

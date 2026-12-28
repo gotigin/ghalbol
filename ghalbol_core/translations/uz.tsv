@@ -417,6 +417,11 @@ copy_open	Hisobimni ochish
 copy_use_file	Hisob faylimdan foydalanish
 copy_new_account	Yangi hisob bilan boshlash
 fresh_body	Eski hisobingiz shu qurilmada qoladi. Uning paroli uni yana ochadi.
+copy_or_new	Eski hisobingizni yana ochishingiz yoki yangisi bilan boshlashingiz mumkin.
+old_delete	Eski hisobni oʻchirish
+old_delete_body	Eski hisobingiz bu qurilmadan va Google zaxirangizdan oʻchiriladi. Buni hech kim qaytara olmaydi, hatto biz ham. Oʻzingiz saqlagan hisob fayli uni baribir ochadi.
+copy_delete_waits	Telefoningiz Google’dagi eski nusxani keyingi zaxiralashda oʻchiradi, odatda bir necha soat ichida. Ungacha ilovani oʻchirmang, aks holda eski hisob qaytib kelishi mumkin.
+copy_delete_done	Google’dagi eski nusxa oʻchirildi.
 old_ask	Eski xabarlarni qaytarish
 old_ask_body	Bu suhbatdagi xabarlar yo‘qoldimi, masalan, ilovani qayta o‘rnatganingiz uchun? Boshqa odam rozi bo‘lsa, ularni sizga yuborishi mumkin. Suratlar va ovozli xabarlar qaytmaydi. Faqat o‘zingiz uchun o‘chirgan xabarlaringiz ilova qayta o‘rnatilgandan keyingina qaytadi.
 old_ask_text	Eski xabarlarim yo‘qoldi. Suhbatimizni menga yana yubora olasanmi?

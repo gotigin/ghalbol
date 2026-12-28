@@ -108,6 +108,9 @@ impl App {
         let forgot = (exists || copy) && self.forgot && !by_key;
         // Deleting asks first: the private key must be saved, or nothing opens again.
         let deleting = exists && self.confirm_delete;
+        // The account that Google gave back can be deleted as well, without its password.
+        let from_google = matches!(self.copy_to_open(), Some(host::CopySource::Google));
+        let deleting_copy = from_google && self.confirm_delete;
         let setup = !exists && !copy && !self.ui_locked;
         self.asks_new_password = setup;
         let creating = setup && self.create_new;
@@ -124,12 +127,16 @@ impl App {
         let chosen = setup || by_key;
         let mut hint = if deleting {
             i18n::tr("delete_identity_warning")
+        } else if deleting_copy {
+            i18n::tr("old_delete_body")
         } else if forgot {
             let lines = [i18n::tr("no_reset"), i18n::tr("copy_settings_note")];
             lines.join("\n\n")
         } else if creating {
             let new = format!("{} {}", i18n::tr("hint_create"), i18n::tr("no_reset"));
-            if self.left_account { format!("{}\n\n{new}", i18n::tr("fresh_body")) } else { new }
+            let deletion = host::google_deletion(&self.namespace);
+            let old = if self.left_an_old_one() { Some(i18n::tr("fresh_body")) } else { deletion.map(crate::app_copies::deletion_line) };
+            old.map_or(new.clone(), |old| format!("{old}\n\n{new}"))
         } else if chosen {
             i18n::tr("hint_import_key")
         } else if copy {
@@ -142,7 +149,9 @@ impl App {
         if chosen {
             hint = format!("{hint}\n\n{}", i18n::tr("msg_password_advice"));
         }
-        let mode = i18n::tr(if by_key || deleting || forgot || (creating && self.left_account) {
+        // The account that was left just now comes back with "Back".
+        let undo = creating && self.left_an_old_one();
+        let mode = i18n::tr(if by_key || deleting || deleting_copy || forgot || undo {
             "back"
         } else if exists || copy {
             "forgot_password"
@@ -151,15 +160,14 @@ impl App {
         } else {
             "copy_new_account"
         });
-        let show_file = if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked };
+        let show_file = if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked && !deleting_copy };
         // Not for somebody who was handed the phone with one chat open.
-        let show_new = (copy && !by_key) || (exists && forgot && !self.only_chat);
+        let show_new = (copy && !by_key && !deleting_copy) || (exists && forgot && !self.only_chat);
         // Somebody who was handed the phone with one chat open gets here with **Unlock**.
-        let show_delete = exists && !by_key && !forgot && !self.only_chat;
+        let show_delete = (exists || from_google) && !by_key && !forgot && !self.only_chat;
+        let delete = i18n::tr(if from_google { "old_delete" } else { "delete_identity" });
         // Most people never need to know that there is a key, or an algorithm.
         let show_advanced = creating && !self.choose_algorithm;
-        // The account that was put aside just now comes back with "Back".
-        let undo = creating && self.left_account;
         let show_mode = (setup && !show_advanced) || exists || copy || undo;
         let show_algo = (setup && !show_advanced) || by_key;
         let show_secret = by_key || (setup && !self.create_new);
@@ -181,6 +189,7 @@ impl App {
             ui.advanced_button.set_text(#(i18n::tr("advanced")))
             ui.advanced_button.set_visible(#(show_advanced))
             ui.algo_row.set_visible(#(show_algo))
+            ui.delete_button.set_text(#(delete))
             ui.delete_button.set_visible(#(show_delete))
             ui.use_file_button.set_visible(#(show_file))
             ui.new_account_button.set_visible(#(show_new))
@@ -189,9 +198,9 @@ impl App {
             ui.identity_copy.render()
         });
         for (id, shown) in [
-            (ids!(password_row), !forgot),
+            (ids!(password_row), !forgot && !deleting_copy),
             (ids!(again_row), chosen),
-            (ids!(unlock_button), !forgot),
+            (ids!(unlock_button), !forgot && !deleting_copy),
             (ids!(own_key_button), forgot),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);

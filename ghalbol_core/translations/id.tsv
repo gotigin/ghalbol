@@ -395,6 +395,11 @@ copy_open	Buka akun saya
 copy_use_file	Pakai file akun saya
 copy_new_account	Mulai dengan akun baru
 fresh_body	Akun lama Anda tetap ada di perangkat ini. Kata sandinya akan membukanya lagi.
+copy_or_new	Anda bisa membuka lagi akun lama Anda atau mulai dengan yang baru.
+old_delete	Hapus akun lama
+old_delete_body	Akun lama Anda akan dihapus dari perangkat ini dan dari cadangan Google Anda. Tidak ada yang bisa membatalkannya, bahkan kami. File akun yang Anda simpan tetap bisa membukanya.
+copy_delete_waits	Ponsel Anda menghapus salinan lama di Google bersama pencadangan berikutnya, biasanya dalam beberapa jam. Simpan aplikasi ini sampai saat itu, atau akun lama bisa muncul lagi.
+copy_delete_done	Salinan lama di Google sudah dihapus.
 old_ask	Dapatkan kembali pesan lama
 old_ask_body	Apakah pesan di obrolan ini hilang, misalnya karena Anda memasang aplikasi lagi? Orang itu bisa mengirimkannya kepada Anda jika ia setuju. Foto dan pesan suara tidak kembali. Pesan yang hanya Anda hapus untuk diri sendiri baru kembali setelah aplikasi dipasang lagi.
 old_ask_text	Pesan lama saya hilang. Bisakah kamu mengirim obrolan kita lagi?

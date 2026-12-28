@@ -45,6 +45,18 @@ const MAX_PLAIN_BYTES: u64 = 128 * 1024 * 1024;
 /// Fields of a message that only mean something on the device that has the file.
 const LOCAL_FIELDS: [&str; 2] = ["audio_path", "local_path"];
 
+/// In `unwanted`: the backup held a copy when it was no longer wanted.
+const HELD: &[u8] = b"held";
+
+/// A copy in the Google backup that is to go.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Deletion {
+    /// Android passes it on with its next backup.
+    Waits,
+    /// Google has taken it.
+    Done,
+}
+
 /// The key opens a different account than the one that is here, or in the copy.
 pub const OTHER_KEY: &str = "This private key belongs to a different account.";
 pub(crate) const NOT_A_COPY: &str = "That file is not a GhalBol account.";
@@ -327,6 +339,19 @@ pub(crate) fn saved_at_ms(file: &[u8]) -> Option<i64> {
     Some(parts.lock().ok()?.saved_at_ms)
 }
 
+/// Whether this app password opens the copy.
+pub(crate) fn has_password(file: &[u8], password: &str) -> bool {
+    let mut parts = Parts::default();
+    parts.add(file).and_then(|()| parts.lock()).is_ok_and(|l| l.keystore.unlock_and_name(password).is_ok())
+}
+
+/// Whether the copy is of this account.
+pub(crate) fn belongs_to(file: &[u8], ident: &DecryptedIdentity) -> bool {
+    let mut parts = Parts::default();
+    let sealed = parts.add(file).ok().and(parts.account.as_deref());
+    sealed.is_some_and(|s| open_json(&StoreKey::from_identity(ident), ACCOUNT_LABEL, s).is_ok())
+}
+
 /// The files the backup agent of the app reads and writes (`GhalbolBackupAgent.java`).
 pub(crate) struct GoogleFiles {
     dir: PathBuf,
@@ -367,9 +392,10 @@ impl GoogleFiles {
         self.dir.join("unwanted")
     }
 
-    /// The agent then deletes what the backup holds.
-    pub(crate) fn clear(&self) -> Result<(), String> {
-        write_atomic(&self.unwanted(), b"1").map_err(|e| e.to_string())?;
+    /// The agent then deletes what the backup holds. `held`: a copy is there, as far as we know.
+    pub(crate) fn clear(&self, held: bool) -> Result<(), String> {
+        let held = held || self.deletion() == Some(Deletion::Waits);
+        write_atomic(&self.unwanted(), if held { HELD } else { b"1" }).map_err(|e| e.to_string())?;
         remove(&self.account())?;
         remove(&self.messages())?;
         // It spoke of the copy that is gone now.
@@ -387,7 +413,14 @@ impl GoogleFiles {
         remove(&self.dir.join("found-messages"))
     }
 
-    /// What the agent did last: when, and `ok`, `no_lock` or `too_big`.
+    /// How far the deletion of a copy at Google is. `None` if there was nothing to delete.
+    pub(crate) fn deletion(&self) -> Option<Deletion> {
+        fs::read(self.unwanted()).ok().filter(|what| what == HELD)?;
+        let gone = self.status().is_some_and(|(_, what)| what == "deleted");
+        Some(if gone { Deletion::Done } else { Deletion::Waits })
+    }
+
+    /// What the agent did last: when, and `ok`, `no_lock`, `too_big` or `deleted`.
     pub(crate) fn status(&self) -> Option<(i64, String)> {
         let raw = fs::read_to_string(self.dir.join("status")).ok()?;
         let (at, what) = raw.trim().split_once(' ')?;

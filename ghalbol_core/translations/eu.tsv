@@ -417,6 +417,11 @@ copy_open	Ireki nire kontua
 copy_use_file	Erabili nire kontuaren fitxategia
 copy_new_account	Hasi kontu berri batekin
 fresh_body	Zure kontu zaharra gailu honetan geratzen da. Bere pasahitzak berriro irekitzen du.
+copy_or_new	Zure kontu zaharra berriro ireki dezakezu, edo berri batekin hasi.
+old_delete	Ezabatu kontu zaharra
+old_delete_body	Zure kontu zaharra gailu honetatik eta zure Google babeskopiatik ezabatuko da. Inork ezin du hori desegin, ezta guk ere. Gorde duzun kontu-fitxategi batek oraindik irekitzen du.
+copy_delete_waits	Zure telefonoak Googleko kopia zaharra hurrengo babeskopiarekin ezabatzen du, normalean ordu gutxiren buruan. Eduki aplikazioa ordura arte, bestela kontu zaharra itzul daiteke.
+copy_delete_done	Googleko kopia zaharra ezabatu da.
 old_ask	Berreskuratu mezu zaharrak
 old_ask_body	Txat honetako mezuak galdu dituzu, adibidez aplikazioa berriro instalatu duzulako? Beste pertsonak bidal diezazkizuke, ados badago. Argazkiak eta ahots-mezuak ez dira itzultzen. Zuretzat bakarrik ezabatu zenituen mezuak aplikazioa berriro instalatu ondoren bakarrik itzultzen dira.
 old_ask_text	Nire mezu zaharrak galdu dira. Gure txata berriro bidal diezadakezu?

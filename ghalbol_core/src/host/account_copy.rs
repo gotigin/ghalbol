@@ -7,6 +7,7 @@ use super::cfg;
 use super::identity::{
     UnlockedSession, allow_unlock_attempt, install_unlocked, require_app_password,
 };
+pub use crate::account_copy::Deletion;
 use crate::account_copy::{self as copies, GoogleFiles, Opened, Opener};
 use crate::attach_v1::now_ms;
 use crate::contacts_v1;
@@ -81,10 +82,15 @@ pub fn screen_lock_set() -> bool {
 pub fn set_copies(app_namespace: &str, google: bool, messages: bool) -> Result<(), String> {
     let cfg = cfg(app_namespace);
     let files = GoogleFiles::new(&cfg)?;
+    let ident = unlocked_identity_clone()?;
     if google {
-        files.write(&cfg, &unlocked_identity_clone()?, messages, now_ms())?;
+        files.write(&cfg, &ident, messages, now_ms())?;
     } else {
-        files.clear()?;
+        let was_on = copies_get(&cfg).map_err(|e| e.to_string())?.google;
+        // What is there can be of the account before this one, which still waits for its password.
+        if was_on || !holds_another(&files, &ident) {
+            files.clear(was_on)?;
+        }
     }
     copies_update(&cfg, |c| (c.google, c.messages) = (google, messages)).map_err(|e| e.to_string())?;
     tell_backup_service();
@@ -115,6 +121,51 @@ pub fn found_copy(app_namespace: &str) -> Option<i64> {
         return None;
     }
     copies::saved_at_ms(GoogleFiles::new(&cfg(app_namespace)).ok()?.found()?.first()?)
+}
+
+/// Whether the copy that came back from the Google backup is of another account than this one.
+fn holds_another(files: &GoogleFiles, ident: &crate::DecryptedIdentity) -> bool {
+    files.found().is_some_and(|found| !copies::belongs_to(&found[0], ident))
+}
+
+/// Delete the account that came back from the Google backup, here and there, without its password:
+/// whoever starts anew may have forgotten it. [`google_deletion`] says when Google has none any more.
+pub fn delete_found_copy(app_namespace: &str) -> Result<(), String> {
+    let files = GoogleFiles::new(&cfg(app_namespace))?;
+    files.clear(true)?;
+    files.forget_found()?;
+    tell_backup_service();
+    Ok(())
+}
+
+/// How far the deletion of a copy in the Google backup is.
+pub fn google_deletion(app_namespace: &str) -> Option<Deletion> {
+    GoogleFiles::new(&cfg(app_namespace)).ok()?.deletion()
+}
+
+/// After another account was made here, `password` opens the one that came back from the Google
+/// backup and was left there. `None` if it doesn't, and then nothing changes.
+pub(super) fn open_found_instead(app_namespace: &str, password: &str) -> Option<Result<UnlockedSession, String>> {
+    let found = GoogleFiles::new(&cfg(app_namespace)).ok()?.found()?;
+    copies::has_password(&found[0], password).then(|| {
+        super::start_over(app_namespace, || open(app_namespace, CopySource::Google, &Opener::Password(password)))
+    })
+}
+
+/// As [`open_found_instead`], with the private key and a new password.
+pub(super) fn open_found_with_key(
+    app_namespace: &str,
+    secret_hex: &str,
+    algorithm: crate::IdentityAlgorithm,
+    new_password: &str,
+) -> Option<Result<UnlockedSession, String>> {
+    let found = GoogleFiles::new(&cfg(app_namespace)).ok()?.found()?;
+    let secret = crate::keystore_v1::parse_secret_bytes_for_algorithm(algorithm, secret_hex).ok()?;
+    let ident = crate::keystore_v1::identity_from_secret(algorithm, &secret).ok()?;
+    copies::belongs_to(&found[0], &ident).then(|| {
+        let opener = Opener::PrivateKey { secret_hex, algorithm, new_password };
+        super::start_over(app_namespace, || open(app_namespace, CopySource::Google, &opener))
+    })
 }
 
 /// An error for a chosen file that no password could open.
@@ -200,10 +251,19 @@ pub(super) fn relock_google_copy(app_namespace: &str) {
     }
 }
 
-/// The account is deleted from this device: its copy in the Google backup goes too.
+/// The open account is about to be deleted from this device: its copy in the Google backup goes too.
+/// A copy of another account that came back and still waits for its password stays.
 pub(super) fn drop_google_copy(app_namespace: &str) {
-    let files = GoogleFiles::new(&cfg(app_namespace));
-    if let Err(e) = files.and_then(|f| f.clear().and_then(|()| f.forget_found())) {
+    let cfg = cfg(app_namespace);
+    let was_on = copies_get(&cfg).unwrap_or_default().google;
+    let dropped = GoogleFiles::new(&cfg).and_then(|files| {
+        let another = unlocked_identity_clone().is_ok_and(|ident| holds_another(&files, &ident));
+        if was_on || !another {
+            files.clear(was_on || files.found().is_some())?;
+        }
+        if another { Ok(()) } else { files.forget_found() }
+    });
+    if let Err(e) = dropped {
         crate::flow_log::warn("Copy", format!("copy not removed: {e}"));
     }
     tell_backup_service();
@@ -443,5 +503,65 @@ mod tests {
         reinstall();
         assert!(host::open_copy(NS, CopySource::Google, "pw").is_err());
         host::open_copy(NS, CopySource::Google, "river lamp sofa").unwrap();
+    }
+
+    /// Google gave an account back, and the person starts with a new one instead of opening it.
+    #[test]
+    fn an_account_that_google_gave_back_waits_beside_a_new_one_or_goes_for_good() {
+        let _store = crate::dm_event_handler::tests::isolated_store(NS);
+        let files = GoogleFiles::new(&cfg(NS)).unwrap();
+        let fresh = |password: &str| host::unlock_with_options(NS, password, Some("ed25519"), None).unwrap().identity_wire;
+        crate::delete_stored_identity_v1(&cfg(NS)).unwrap();
+        let old = fresh("old");
+        let key = host::reveal_secret(NS, "old").unwrap().lines().last().unwrap().to_string();
+        host::set_copies(NS, true, true).unwrap();
+        let copy = std::fs::read(files.account()).unwrap();
+        let reinstall = || {
+            host::lock();
+            std::fs::remove_dir_all(files.account().parent().unwrap()).unwrap();
+            crate::delete_stored_identity_v1(&cfg(NS)).unwrap();
+            std::fs::create_dir_all(files.account().parent().unwrap()).unwrap();
+            std::fs::write(files.account().with_file_name("found-account"), &copy).unwrap();
+        };
+        let unwanted = files.account().with_file_name("unwanted");
+
+        reinstall();
+        let new = fresh("new");
+        // No Google copy for the new account: the old one's stays there.
+        host::set_copies(NS, false, false).unwrap();
+        assert!(!unwanted.exists() && google_deletion(NS).is_none());
+        host::lock();
+        assert!(host::unlock_with_options(NS, "neither", None, None).is_err());
+        for (password, who) in [("new", &new), ("old", &old), ("new", &new), ("old", &old)] {
+            assert_eq!(&host::unlock_with_options(NS, password, None, None).unwrap_or_else(|e| panic!("{password}: {e}")).identity_wire, who);
+            host::lock();
+        }
+        assert!(files.found().is_none(), "opened, so it is an account of this device again");
+
+        reinstall();
+        fresh("new");
+        assert_eq!(host::unlock_with_private_key(NS, &key, "ed25519", "newer").unwrap().identity_wire, old);
+
+        // The new one is deleted, the old one is offered again.
+        reinstall();
+        fresh("new");
+        host::delete_identity(NS, "new").unwrap();
+        assert!(found_copy(NS).is_some() && google_deletion(NS).is_none());
+
+        delete_found_copy(NS).unwrap();
+        assert!(found_copy(NS).is_none());
+        assert_eq!(google_deletion(NS), Some(Deletion::Waits));
+        fresh("new");
+        assert!(host::unlock_with_options(NS, "old", None, None).is_err());
+        host::unlock_with_options(NS, "new", None, None).unwrap();
+        // Another word against a copy doesn't make it forget that one is still there.
+        host::set_copies(NS, false, true).unwrap();
+        assert_eq!(google_deletion(NS), Some(Deletion::Waits));
+        std::fs::write(unwanted.with_file_name("status"), "5000 deleted").unwrap();
+        assert_eq!(google_deletion(NS), Some(Deletion::Done));
+        host::set_copies(NS, true, true).unwrap();
+        assert_eq!(google_deletion(NS), None, "a copy of the new account takes its place");
+        host::delete_identity(NS, "new").unwrap();
+        assert_eq!(google_deletion(NS), Some(Deletion::Waits));
     }
 }

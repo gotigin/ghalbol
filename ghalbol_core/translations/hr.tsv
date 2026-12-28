@@ -417,6 +417,11 @@ copy_open	Otvori moj račun
 copy_use_file	Koristi datoteku mog računa
 copy_new_account	Počni s novim računom
 fresh_body	Vaš stari račun ostaje na ovom uređaju. Njegova lozinka ponovno ga otvara.
+copy_or_new	Možete ponovno otvoriti stari račun ili početi s novim.
+old_delete	Izbriši stari račun
+old_delete_body	Vaš stari račun bit će izbrisan s ovog uređaja i iz vaše Google sigurnosne kopije. Nitko to ne može poništiti, čak ni mi. Datoteka računa koju ste spremili i dalje ga otvara.
+copy_delete_waits	Telefon briše staru kopiju kod Googlea pri sljedećem sigurnosnom kopiranju, obično za nekoliko sati. Zadržite aplikaciju do tada, inače se stari račun može vratiti.
+copy_delete_done	Stara kopija kod Googlea je izbrisana.
 old_ask	Vrati stare poruke
 old_ask_body	Jeste li izgubili poruke ovog razgovora, na primjer jer ste ponovno instalirali aplikaciju? Druga osoba vam ih može poslati ako pristane. Fotografije i glasovne poruke ne vraćaju se. Poruke koje ste izbrisali samo za sebe vraćaju se tek nakon ponovne instalacije aplikacije.
 old_ask_text	Moje stare poruke su nestale. Možeš li mi ponovno poslati naš razgovor?

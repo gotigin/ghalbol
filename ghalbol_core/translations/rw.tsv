@@ -417,6 +417,11 @@ copy_open	Fungura konti yanjye
 copy_use_file	Koresha dosiye ya konti yanjye
 copy_new_account	Tangirira kuri konti nshya
 fresh_body	Konti yawe ya kera iguma kuri iki gikoresho. Ijambobanga ryayo ryongera kuyifungura.
+copy_or_new	Ushobora kongera gufungura konti yawe ya kera cyangwa ugatangira indi nshya.
+old_delete	Siba konti ya kera
+old_delete_body	Konti yawe ya kera izasibwa kuri iki gikoresho no mu bubiko bwawe bwa Google. Nta muntu ushobora kubisubiza inyuma, natwe ntitwabishobora. Dosiye ya konti wabitse iracyayifungura.
+copy_delete_waits	Telefoni yawe isiba kopi ya kera iri kuri Google igihe yongeye kubika, akenshi mu masaha make. Gumana porogaramu kugeza icyo gihe, bitabaye ibyo konti ya kera ishobora kugaruka.
+copy_delete_done	Kopi ya kera yari kuri Google yasibwe.
 old_ask	Garura ubutumwa bwa kera
 old_ask_body	Ese wabuze ubutumwa bw'iki kiganiro, urugero kuko wongeye gushyiramo porogaramu? Undi muntu ashobora kubukoherereza abyemeye. Amafoto n'ubutumwa bw'ijwi ntibigaruka. Ubutumwa wasibye kuri wowe gusa bugaruka ari uko porogaramu yongeye gushyirwamo.
 old_ask_text	Ubutumwa bwanjye bwa kera bwabuze. Ushobora kongera kunyoherereza ikiganiro cyacu?

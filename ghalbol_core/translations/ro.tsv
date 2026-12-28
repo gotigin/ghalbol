@@ -395,6 +395,11 @@ copy_open	Deschide contul meu
 copy_use_file	Folosește fișierul contului meu
 copy_new_account	Începe cu un cont nou
 fresh_body	Contul tău vechi rămâne pe acest dispozitiv. Parola lui îl deschide din nou.
+copy_or_new	Poți deschide din nou contul tău vechi sau poți începe cu unul nou.
+old_delete	Șterge contul vechi
+old_delete_body	Contul tău vechi va fi șters de pe acest dispozitiv și din backupul tău Google. Nimeni nu poate anula acest lucru, nici măcar noi. Un fișier al contului pe care l-ai salvat îl deschide în continuare.
+copy_delete_waits	Telefonul tău șterge copia veche de la Google la următorul backup, de obicei în câteva ore. Păstrează aplicația până atunci, altfel contul vechi poate reveni.
+copy_delete_done	Copia veche de la Google a fost ștearsă.
 old_ask	Recuperează mesajele vechi
 old_ask_body	Ai pierdut mesajele acestei conversații, de exemplu pentru că ai instalat din nou aplicația? Cealaltă persoană ți le poate trimite, dacă este de acord. Fotografiile și mesajele vocale nu revin. Mesajele pe care le-ai șters doar pentru tine revin numai după ce aplicația este instalată din nou.
 old_ask_text	Mesajele mele vechi au dispărut. Îmi poți trimite din nou conversația noastră?

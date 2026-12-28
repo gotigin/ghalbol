@@ -685,11 +685,7 @@ impl App {
             (tx("nav_language"), tx("delivery_short"), tx("nav_log"), tx("nav_about"));
         let (trust_text, trust_add, trust_block) =
             (tx("trust_unknown_text"), tx("add_short"), tx("block"));
-        let (back_label, bio_button, delete_label) = (
-            tx("back"),
-            tx("unlock_with_biometrics"),
-            tx("delete_identity"),
-        );
+        let (back_label, bio_button) = (tx("back"), tx("unlock_with_biometrics"));
         let (st_available, st_busy, st_away, st_call, st_clear) = (
             tx("status_available"),
             tx("status_busy"),
@@ -712,7 +708,6 @@ impl App {
             mod.state.t_save = #(t_save)
             mod.state.t_unknown = #(t_unknown)
             ui.biometric_button.set_text(#(bio_button))
-            ui.delete_button.set_text(#(delete_label))
             ui.back_button.set_text(#(back_label))
             ui.status_available.set_text(#(st_available))
             ui.status_busy.set_text(#(st_busy))
