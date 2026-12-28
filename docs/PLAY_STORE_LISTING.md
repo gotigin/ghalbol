@@ -71,9 +71,19 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Website: `https://ghalbol.com`
 - Email: support@gotigin.com
 
-## Release notes (v1.1.0 build 11)
+## Release notes (v1.1.1 build 12)
 
 At most 500 characters.
+
+GhalBol 1.1.1:
+- Fixed: a correct password could be refused
+- Choose any password you like
+- The app offers to unlock with your fingerprint
+- After you get your account back, its copy in your Google backup stays up to date
+- Share your invitation as a picture with its QR code
+- Install GhalBol from a friend's invitation, and the app shows it to you by itself
+
+## Release notes (v1.1.0 build 11)
 
 GhalBol is new from the ground up:
 - Clearer voice and video calls
