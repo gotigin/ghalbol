@@ -139,10 +139,8 @@ impl App {
         } else {
             i18n::tr("hint_unlock_long")
         };
-        let advice = i18n::tr("msg_password_advice");
-        // Once, not again as the error under it.
-        if chosen && self.identity_problem != advice {
-            hint = format!("{hint}\n\n{advice}");
+        if chosen {
+            hint = format!("{hint}\n\n{}", i18n::tr("msg_password_advice"));
         }
         let mode = i18n::tr(if by_key || deleting || forgot {
             "back"
@@ -985,7 +983,6 @@ impl App {
 
     /// The line under the title of the unlock screen.
     pub(crate) fn show_identity_status(&mut self, cx: &mut Cx, text: &str) {
-        self.identity_problem.clear();
         script_eval!(cx, {
             mod.state.problem = ""
             mod.state.status = #(text.to_string())
@@ -998,7 +995,6 @@ impl App {
     /// Something is wrong with what was typed: in red, unlike [`Self::show_identity_status`].
     pub(crate) fn show_identity_error(&mut self, cx: &mut Cx, text: &str) {
         self.show_identity_status(cx, "");
-        self.identity_problem = text.to_string();
         script_eval!(cx, {
             mod.state.problem = #(text.to_string())
             ui.identity_copy.render()

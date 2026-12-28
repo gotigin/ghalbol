@@ -176,7 +176,7 @@ Do not cache live endpoints (coord presence, mDNS port, bridge tokens) on disk.
 
 ### App password
 
-A password chosen now (new identity, imported private key, forgotten or changed password) needs 8 characters and must not be one of the first anyone would try (`require_good_new_password` in `host/identity.rs`). The advice next to the field suggests a few unrelated words. Unlocking and restoring a backup accept any password, so nobody with a shorter one from before is locked out.
+Everybody chooses their own password: any will do, as long as it is not empty (`require_app_password` in `host/identity.rs`). The line next to the field (`msg_password_advice`) only suggests a few unrelated words; it never refuses anything and needs no answer.
 
 ## Process
 

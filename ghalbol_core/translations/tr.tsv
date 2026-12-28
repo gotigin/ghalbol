@@ -225,8 +225,7 @@ msg_reveal_key_warning	Bu anahtara sahip olan herkes bu kimliği kontrol edebili
 msg_password_changed	Parola değiştirildi. Yeni bir yedek dışa aktarın. Eski yedekler eski parolayı kullanmaya devam eder.
 msg_enter_current_and_new	Mevcut parolayı ve yeni bir parola girin.
 msg_passwords_do_not_match	Yeni parola ile onayı eşleşmiyor.
-msg_choose_different_password	Farklı bir parola seçin.
-msg_password_advice	En az 8 karakter kullanın. Birbiriyle ilgisiz birkaç kelimeyi hatırlamak kolay, tahmin etmek zordur.
+msg_password_advice	Birbiriyle ilgisiz birkaç kelimeyi hatırlamak kolay, tahmin etmek zordur.
 msg_still_changing_password	Parola hâlâ değiştiriliyor…
 msg_unlock_to_send	Mesaj göndermek için kilidi açın.
 msg_unlock_app_to_send	Mesaj göndermek için uygulamanın kilidini açın.

@@ -154,8 +154,6 @@ impl App {
                     Err("Enter the current password and a new password.".into())
                 } else if new_password != confirm {
                     Err("New password and confirmation do not match.".into())
-                } else if new_password == current {
-                    Err("Choose a different password.".into())
                 } else if crate::bg_jobs::password_busy() {
                     Err("Still changing password…".into())
                 } else {
