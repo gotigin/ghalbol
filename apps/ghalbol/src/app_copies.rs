@@ -378,7 +378,7 @@ impl App {
         self.key_file_due = false;
         // The switches show what is kept, not what failed.
         self.open_page(cx, &page);
-        self.sync_sheet_body_text(cx, &i18n::shown_error(error));
+        self.say_on_new_page(cx, &i18n::shown_error(error));
     }
 
     /// Nothing is on this device, but there is a copy whose password can be asked for.
