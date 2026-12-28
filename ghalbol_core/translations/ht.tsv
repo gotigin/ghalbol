@@ -225,8 +225,7 @@ msg_reveal_key_warning	Nenpòt moun ki gen kle sa a ka kontwole idantite sa a.
 msg_password_changed	Modpas la chanje. Ekspòte yon nouvo sovgad. Ansyen sovgad yo toujou sèvi ak ansyen modpas la.
 msg_enter_current_and_new	Antre modpas kounye a ak yon nouvo modpas.
 msg_passwords_do_not_match	Nouvo modpas la ak konfimasyon an pa menm.
-msg_choose_different_password	Chwazi yon lòt modpas.
-msg_password_advice	Sèvi ak omwen 8 karaktè. Kèk mo ki pa gen rapò youn ak lòt fasil pou sonje epi difisil pou devine.
+msg_password_advice	Kèk mo ki pa gen rapò youn ak lòt fasil pou sonje epi difisil pou devine.
 msg_still_changing_password	Toujou ap chanje modpas…
 msg_unlock_to_send	Debloke pou voye mesaj.
 msg_unlock_app_to_send	Debloke aplikasyon an pou voye mesaj.

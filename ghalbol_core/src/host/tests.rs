@@ -547,23 +547,27 @@
     }
 
     #[test]
-    fn short_password_from_before_keeps_working() {
+    fn a_password_is_the_choice_of_its_owner() {
         let _iso = Isolate::new();
-        let ns = "test.host.shortpw";
-        assert!(unlock_with_options(ns, "pw", Some("secp256k1"), None).is_err());
-        assert!(!keystore_exists(ns));
-        // What an earlier version stored.
-        crate::create_or_unlock_identity_v1_with_algorithm(
-            &crate::app_paths::storage_config_for_namespace(ns),
-            "pw",
-            Some(crate::IdentityAlgorithm::Secp256k1),
-        )
-        .unwrap();
-        unlock(ns, "pw").unwrap();
+        let ns = "test.host.anypw";
+        unlock_with_options(ns, "1", None, None).unwrap();
+        let mut current = "1";
+        for new in ["a", "password", "1234", "अ", "अ"] {
+            change_password(ns, current, new).unwrap();
+            unlock(ns, new).unwrap();
+            current = new;
+        }
+        assert!(change_password(ns, current, " ").is_err());
         let backup = export_keystore(ns).unwrap();
-        import_keystore("test.host.shortpw.restored", "pw", &backup).unwrap();
-        assert!(change_password(ns, "pw", "pw2").is_err());
-        change_password(ns, "pw", "river lamp").unwrap();
+        import_keystore("test.host.anypw.restored", current, &backup).unwrap();
+        let secret = crate::reveal_secret_key_hex_v1(
+            &crate::app_paths::storage_config_for_namespace(ns),
+            current,
+        )
+        .unwrap()
+        .0;
+        unlock_with_private_key(ns, &secret, "secp256k1", "0").unwrap();
+        unlock(ns, "0").unwrap();
         lock();
     }
 
