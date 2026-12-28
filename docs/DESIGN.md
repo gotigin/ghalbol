@@ -9,7 +9,7 @@ How the **GhalBol** messenger works today. **GhalBol** is the brand; **Gotigin**
 - No server-side chat history. Each device keeps its own transcript. The delivery server stores ciphertext only until the recipient acknowledges it.
 - The recipient decides delivery and read. The sender does not invent ticks.
 - One process. `ghalbol_app` calls `ghalbol_core::host`. Debug data is `~/.local/share/com.ghalbol.debug/`. Release data is `~/.local/share/com.ghalbol/`.
-- **Censorship:** do **not** replace delivery/coord with a different product model. Always try **direct** reachability first; escalate to Tor/WebTunnel only when failure looks like blocking (not offline / unrelated local network faults) — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
+- **Censorship:** do **not** replace delivery/coord with a different product model. Always try **direct** reachability first; go another way to the same servers (without the name, then Tor inside the app) only when failure looks like blocking (not offline / unrelated local network faults) — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
 
 ## Layers
 

@@ -437,6 +437,10 @@ fn delivery_worker_loop(ws_url: String) {
                                 crate::background::keep_awake(MAIL_ARRIVES);
                                 handle_push_frame(&ident, &mut session, &frame).await
                             }
+                            Ok(Ok(None)) | Err(_) if session.has_a_better_way(&ws_url) => {
+                                native_log::info("delivery", "connecting again on a faster way");
+                                break;
+                            }
                             // A request on a dead connection would hang for a long time.
                             Ok(Ok(None)) | Err(_) if pulse.asked.is_some() => {}
                             Ok(Ok(None)) | Err(_) => {

@@ -119,22 +119,15 @@ Identity: **secp256k1** device key ([IDENTITY.md](IDENTITY.md)). Product WAN dis
 
 ---
 
-## Censorship-resistant reachability
+## When our servers are blocked
 
-**Product roles stay fixed:** text → `ghalbol_delivery`; calls → native connect (+ coord bridge when needed). Blocking of `*.ghalbol.com` (DNS / SNI / IP) is a **reachability** problem, not a reason to redesign mailbox or call paths.
+**The roles stay:** text → `ghalbol_delivery`; calls → native connect (+ coord bridge when needed). A block of `*.ghalbol.com` by name server, name or address needs another way to the same servers, not another design.
 
-**Status (shipping):** `ghalbol_core::reachability` — direct HTTPS/WSS first; on failure, classify (`offline` / `local_captive_or_dns` / `auth_or_config` / `likely_censorship` / `ambiguous`); escalate to **Tor SOCKS** only for censorship-shaped failures (or ambiguous after two failures + neutral HTTPS probe). A timeout alone is not censorship. Coord HTTP, delivery WSS, and bridge WSS signaling may use the alternate path; **call media** stays off Tor when direct P2P works.
+`ghalbol_core::reachability`, everything in the app itself: **direct** first; only after a failure that looks like a block (a timeout alone is not one: a neutral HTTPS question must have been answered) the **same server without its name** in the open part of the connection, certificate checked in full; then **Tor** (Arti), directly or through a disguised entrance (WebTunnel, meek). Kept per server name, and back to direct by itself. Coord HTTP, delivery WSS and bridge WSS go that way; sound and picture of a call only if no direct path is found.
 
-**Enable alternate path:**
-- `GHALBOL_TOR_SOCKS=host:port` — use an existing Tor SOCKS proxy, or
-- System / Orbot / Tor Browser SOCKS on `127.0.0.1:9050` / `9150`, or
-- `tor` / `tor.exe` next to the app binary (packaging copies it when present on the build host), or `GHALBOL_TOR_BINARY` / `tor` on `PATH`; optional WebTunnel via client beside the app plus `GHALBOL_WEBTUNNEL_BRIDGE` or `webtunnel.bridge`.
+Host: `ghalbol_core::host::reachability_status()` JSON; the chat uses `delivery_offline_hint`.
 
-Stock production installs work on company coord/delivery over clearnet.
-
-Host UI: `ghalbol_core::host::reachability_status()` JSON (`mode`, `class`, `reason`, `socks`). Chat chrome uses `delivery_offline_hint`.
-
-Full write-up: [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
+Everything else: [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
 
 **Forbidden “fixes”:** turning offline text into pure P2P / sender-held-only outbox; inventing a second WAN discovery mesh to replace coord; requiring every user to self-host just to chat; **any-error → Tor**.
 
@@ -412,6 +405,8 @@ Each URL is **HTTP(S) presence + bridge WSS on the same host**. Coord may name a
 
 **No disk cache** for coord dial addrs or bridge tokens.
 
+**Two exceptions**, both only for the time when our servers are blocked: `server_addresses`, the last address of our server that worked (used only after a full certificate check, never before the usual lookup; a stale one costs one failed attempt), and `tor/`, Tor's public list of its servers with its own expiry dates.
+
 **Forbidden:** upkeep LAN re-dial from frozen port lists; UI routing caches.
 
 ---
@@ -503,4 +498,4 @@ Never infer chat delivery from connect alone when delivery mode is on — confir
 | [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) | text mailbox |
 | [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md) | Invites / QR |
 | [COORDINATION_SERVER.md](COORDINATION_SERVER.md) | Coord API, bridge, deploy |
-| [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md) | Tor + WebTunnel fallback to the same coord/delivery |
+| [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md) | Other ways to the same coord/delivery when they are blocked |

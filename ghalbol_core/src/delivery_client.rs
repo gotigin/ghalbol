@@ -22,11 +22,12 @@ use crate::delivery_msg_v1::{
 };
 use crate::receipt::Receipt;
 use crate::p2p::native_log;
-use crate::reachability::Counted;
+use crate::reachability::{self, Counted, Way};
 use crate::session_runtime::unlocked_identity_clone;
 
 /// Matches coord HTTP `connect_timeout` in [`crate::coord::CoordHttpClient::new`].
 const WS_CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
+const WS_CONNECT_TIMEOUT_TOR: Duration = Duration::from_secs(40);
 /// Per-frame wait while expecting a typed JSON response (upload / inbox / auth).
 const WS_RESPONSE_FRAME_TIMEOUT: Duration = Duration::from_secs(90);
 /// Bound push frames buffered while waiting for a typed reply (DoS / backlog).
@@ -48,7 +49,7 @@ pub fn delivery_ws_reconnect_backoff_step(secs: u64) -> (u64, u64) {
 }
 
 type DeliveryWs = tokio_tungstenite::WebSocketStream<
-    tokio_tungstenite::MaybeTlsStream<crate::reachability::Counted>,
+    tokio_tungstenite::MaybeTlsStream<Counted>,
 >;
 type WsWrite = futures_util::stream::SplitSink<DeliveryWs, Message>;
 type WsRead = futures_util::stream::SplitStream<DeliveryWs>;
@@ -60,69 +61,88 @@ fn ws_config() -> tokio_tungstenite::tungstenite::protocol::WebSocketConfig {
         .max_frame_size(Some(MAX_WS_TEXT_FRAME_BYTES))
 }
 
-fn delivery_host_from_ws_url(url: &str) -> Option<String> {
+fn authority_of_ws_url(url: &str) -> Option<(String, u16)> {
     let http = url
         .trim()
         .replacen("wss://", "https://", 1)
         .replacen("ws://", "http://", 1);
-    crate::coord_dial::parse_coord_authority(&http)
-        .ok()
-        .map(|(h, _)| h)
+    crate::coord_dial::parse_coord_authority(&http).ok()
 }
 
-async fn open_ws_direct(url: &str, arrived: &Arc<AtomicU64>) -> Result<DeliveryWs, String> {
-    let tcp = crate::reachability::dial_direct(url).await?;
-    crate::reachability::upgrade(url, Counted::new(tcp, arrived.clone()), Some(ws_config())).await
-}
-
-async fn open_ws_via_socks(
-    url: &str,
-    socks: std::net::SocketAddr,
-    arrived: &Arc<AtomicU64>,
-) -> Result<DeliveryWs, String> {
-    let tcp = crate::reachability::dial_via_socks(url, socks).await?;
-    crate::reachability::upgrade(url, Counted::new(tcp, arrived.clone()), Some(ws_config()))
+async fn open_ws_on(way: Way, url: &str, arrived: &Arc<AtomicU64>) -> Result<DeliveryWs, String> {
+    let opening = async {
+        let tcp = match way {
+            Way::Direct => reachability::dial_direct(url).await?,
+            Way::Unnamed(addr) => reachability::dial_unnamed(addr).await?,
+            Way::Tor(socks) => reachability::dial_tor(url, socks).await?,
+        };
+        let address = tcp.peer_addr().ok();
+        let tcp = Counted::new(tcp, arrived.clone());
+        if let Way::Unnamed(_) = way {
+            return reachability::upgrade_unnamed(url, tcp, Some(ws_config())).await;
+        }
+        let ws = reachability::upgrade(url, tcp, Some(ws_config())).await?;
+        if let (Way::Direct, Some(address), Some((host, _))) = (way, address, authority_of_ws_url(url)) {
+            reachability::remember(&host, address.ip());
+        }
+        Ok(ws)
+    };
+    let longest = if way.socks().is_some() { WS_CONNECT_TIMEOUT_TOR } else { WS_CONNECT_TIMEOUT };
+    tokio::time::timeout(longest, opening)
         .await
-        .map_err(|e| format!("via socks: {e}"))
+        .unwrap_or_else(|_| Err(format!("timed out after {}s (url={url})", longest.as_secs())))
 }
 
-async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<DeliveryWs, String> {
-    let socks_first = crate::reachability::ws_connect_prefer_socks_first();
-    if socks_first {
-        if let Some(socks) = crate::reachability::alternate_socks_for_dial().await {
-            match open_ws_via_socks(url, socks, arrived).await {
-                Ok(ws) => return Ok(ws),
-                Err(e) => {
-                    native_log::warn(
-                        "delivery",
-                        format!("alternate ws failed ({e}); trying direct"),
-                    );
-                }
-            }
+async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<(DeliveryWs, Way), String> {
+    let Some((host, port)) = authority_of_ws_url(url) else {
+        return Ok((open_ws_on(Way::Direct, url, arrived).await?, Way::Direct));
+    };
+    let way = reachability::way(&host);
+    if way != Way::Direct {
+        match open_ws_on(way, url, arrived).await {
+            Ok(ws) => return Ok((ws, way)),
+            Err(e) => native_log::warn("delivery", format!("{way:?} failed ({e}); trying direct")),
         }
     }
-    match open_ws_direct(url, arrived).await {
+    let err = match open_ws_on(Way::Direct, url, arrived).await {
         Ok(ws) => {
-            crate::reachability::reset_to_direct_on_success();
-            Ok(ws)
+            reachability::direct_works(&host);
+            return Ok((ws, Way::Direct));
         }
-        Err(direct_err) => {
-            let host = delivery_host_from_ws_url(url);
-            if crate::reachability::on_direct_transport_failed_async(direct_err.clone(), host).await
-            {
-                let socks = crate::reachability::ensure_alternate_socks_async().await?;
-                let ws = open_ws_via_socks(url, socks, arrived).await?;
-                crate::reachability::enter_alternate(socks);
-                native_log::info(
-                    "delivery",
-                    format!("ws connected via alternate SOCKS {socks}"),
-                );
-                Ok(ws)
-            } else {
-                Err(direct_err)
-            }
-        }
+        Err(e) => e,
+    };
+    // On a weak line the next direct try often works. It must not wait for the search.
+    let other = open_ws_on_other_way(&host, port, url, arrived, err);
+    let direct = open_ws_on(Way::Direct, url, arrived);
+    tokio::pin!(other, direct);
+    let ws = tokio::select! {
+        found = &mut other => match found {
+            Ok(found) => return Ok(found),
+            Err(e) => direct.await.map_err(|_| e)?,
+        },
+        ws = &mut direct => match ws {
+            Ok(ws) => ws,
+            Err(_) => return other.await,
+        },
+    };
+    reachability::direct_works(&host);
+    Ok((ws, Way::Direct))
+}
+
+async fn open_ws_on_other_way(
+    host: &str,
+    port: u16,
+    url: &str,
+    arrived: &Arc<AtomicU64>,
+    err: String,
+) -> Result<(DeliveryWs, Way), String> {
+    if !reachability::on_direct_transport_failed_async(err.clone(), Some(host.to_string())).await {
+        return Err(err);
     }
+    let way = reachability::other_way_async(host.to_string(), port).await?;
+    let ws = open_ws_on(way, url, arrived).await?;
+    reachability::took(host, port, way);
+    Ok((ws, way))
 }
 
 pub fn ws_url_from_base(base: &str) -> String {
@@ -152,15 +172,7 @@ pub async fn connect_and_auth(
     let wire = ident.identity_wire();
     native_log::info("delivery", format!("ws connecting url={url}"));
     let arrived = Arc::default();
-    let ws = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_ws(url, &arrived))
-        .await
-        .map_err(|_| {
-            format!(
-                "ws connect: timed out after {}s (url={url})",
-                WS_CONNECT_TIMEOUT.as_secs()
-            )
-        })?
-        .map_err(|e| format!("ws connect: {e}"))?;
+    let (ws, way) = open_ws(url, &arrived).await.map_err(|e| format!("ws connect: {e}"))?;
     if delivery_canceled(cancel) {
         return Err("delivery stopped".into());
     }
@@ -240,6 +252,7 @@ pub async fn connect_and_auth(
             .and_then(Value::as_array)
             .is_some_and(|f| f.iter().any(|name| name == "inbox.drop")),
         wake_key: ready.get("wake_key").and_then(Value::as_str).map(String::from),
+        way,
         cancel,
     })
 }
@@ -273,10 +286,17 @@ pub struct DeliverySession {
     pub can_drop: bool,
     /// The server can wake a paused phone, with this key ([`crate::wake`]).
     pub(crate) wake_key: Option<String>,
+    way: Way,
     cancel: Option<&'static AtomicBool>,
 }
 
 impl DeliverySession {
+    /// The connection goes through Tor, and a faster way has been found since.
+    pub(crate) fn has_a_better_way(&self, url: &str) -> bool {
+        self.way.socks().is_some()
+            && authority_of_ws_url(url).is_some_and(|(host, _)| reachability::way(&host).socks().is_none())
+    }
+
     pub async fn upload_text(
         &mut self,
         ident: &crate::DecryptedIdentity,

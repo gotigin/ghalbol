@@ -24,6 +24,7 @@ use super::types::{GossipChatEvent, SessionPeer};
 use crate::coord::CoordHttpClient;
 use crate::coord_dial::{coord_dial_tcp_targets, forget_answers, parse_coord_authority};
 use crate::p2p::native_log;
+use crate::reachability::{self, Way};
 
 /// Coord client for bridge HTTP: the live coord list (already policy-filtered), else the
 /// development-only `GHALBOL_COORD_URL` / `GHALBOL_COORD_BASE` overrides (ignored in production).
@@ -69,6 +70,8 @@ pub struct BridgePendingItem {
 
 const WS_CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
 /// To another server than coord. After that the bridge is asked for again and stays on coord.
+/// Tor needs a few seconds for every connection.
+const WS_CONNECT_TIMEOUT_TOR: Duration = Duration::from_secs(30);
 const WS_CONNECT_TIMEOUT_ELSEWHERE: Duration = Duration::from_secs(5);
 const WS_DIAL_ATTEMPT_TIMEOUT: Duration = Duration::from_secs(4);
 /// Match coord `MAX_WS_MESSAGE_BYTES` — drop hostile frames before duplex fill.
@@ -111,15 +114,31 @@ async fn try_open_bridge_ws_dial(url: &str, dial: &str) -> Result<BridgeWs, Stri
     }
 }
 
-async fn open_bridge_ws_via_socks(url: &str, socks: std::net::SocketAddr) -> Result<BridgeWs, String> {
-    let ws = crate::reachability::open_wss_via_socks(url, socks, Some(bridge_ws_config()))
-        .await
-        .map_err(|e| format!("bridge wss via socks: {e}"))?;
+async fn open_bridge_ws_on(way: Way, url: &str) -> Result<BridgeWs, String> {
+    let cfg = Some(bridge_ws_config());
+    let ws = match way {
+        Way::Unnamed(addr) => {
+            reachability::upgrade_unnamed(url, reachability::dial_unnamed(addr).await?, cfg).await?
+        }
+        Way::Tor(socks) => {
+            let tcp = reachability::dial_tor(url, socks).await?;
+            reachability::upgrade(url, tcp, cfg).await?
+        }
+        Way::Direct => return Err("no other way".into()),
+    };
     if let Some(tcp) = tcp_of(&ws) {
         super::peer_session::tune_for_calls(tcp);
     }
-    native_log::info("bridge", format!("wss connected via alternate SOCKS {socks}"));
+    native_log::info("bridge", format!("wss connected, {way:?}"));
     Ok(ws)
+}
+
+/// The server's address on this way, if it may be told: see [`open_bridge_ws`].
+fn server_on(way: Way) -> Option<SocketAddr> {
+    match way {
+        Way::Unnamed(addr) => Some(addr),
+        _ => None,
+    }
 }
 
 fn tcp_of(ws: &BridgeWs) -> Option<&TcpStream> {
@@ -137,6 +156,7 @@ fn tcp_of(ws: &BridgeWs) -> Option<&TcpStream> {
 async fn open_bridge_ws(url: &str, meeting: &Meeting) -> Result<(BridgeWs, Option<SocketAddr>), String> {
     let (longest, elsewhere) = match meeting.elsewhere {
         true => (WS_CONNECT_TIMEOUT_ELSEWHERE, true),
+        false if reachability::tor_in_use().is_some() => (WS_CONNECT_TIMEOUT_TOR, false),
         false => (WS_CONNECT_TIMEOUT, false),
     };
     let opened = tokio::time::timeout(longest, dial_bridge_ws(url, elsewhere))
@@ -152,20 +172,19 @@ async fn dial_bridge_ws(
     url: &str,
     elsewhere: bool,
 ) -> Result<(BridgeWs, Option<SocketAddr>), String> {
-    if crate::reachability::ws_connect_prefer_socks_first() {
-        if let Some(socks) = crate::reachability::alternate_socks_for_dial().await {
-            if let Ok(ws) = open_bridge_ws_via_socks(url, socks).await {
-                return Ok((ws, None));
-            }
-            native_log::debug("bridge", "alternate wss failed; falling back to direct dials");
-        }
-    }
     let (host, port) = parse_coord_authority(
         &url
             .trim()
             .replacen("wss://", "https://", 1)
             .replacen("ws://", "http://", 1),
     )?;
+    let way = reachability::way(&host);
+    if way != Way::Direct {
+        match open_bridge_ws_on(way, url).await {
+            Ok(ws) => return Ok((ws, server_on(way))),
+            Err(e) => native_log::info("bridge", format!("{way:?} failed ({e}); trying direct")),
+        }
+    }
     let mut last = "bridge: no dial candidates".to_string();
     let name = host.clone();
     let targets = tokio::task::spawn_blocking(move || coord_dial_tcp_targets(&name, port))
@@ -176,7 +195,7 @@ async fn dial_bridge_ws(
         {
             Ok(Ok(ws)) => {
                 native_log::info("bridge", format!("wss connected dial={dial}"));
-                crate::reachability::reset_to_direct_on_success();
+                reachability::direct_works(&host);
                 let server = tcp_of(&ws).and_then(|tcp| tcp.peer_addr().ok());
                 return Ok((ws, server));
             }
@@ -199,17 +218,16 @@ async fn dial_bridge_ws(
     if elsewhere {
         return Err(last);
     }
-    if crate::reachability::on_direct_transport_failed_async(last.clone(), Some(host.clone())).await
-    {
-        match crate::reachability::ensure_alternate_socks_async().await {
-            Ok(socks) => match open_bridge_ws_via_socks(url, socks).await {
+    if reachability::on_direct_transport_failed_async(last.clone(), Some(host.clone())).await {
+        match reachability::other_way_async(host.clone(), port).await {
+            Ok(way) => match open_bridge_ws_on(way, url).await {
                 Ok(ws) => {
-                    crate::reachability::enter_alternate(socks);
-                    return Ok((ws, None));
+                    reachability::took(&host, port, way);
+                    return Ok((ws, server_on(way)));
                 }
                 Err(e) => last = e,
             },
-            Err(e) => native_log::warn("reachability", format!("bridge alternate SOCKS: {e}")),
+            Err(e) => native_log::warn("reachability", format!("bridge: {e}")),
         }
     }
     Err(last)

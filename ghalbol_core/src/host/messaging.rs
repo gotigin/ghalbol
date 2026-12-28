@@ -227,48 +227,18 @@ pub fn take_delivery_quota_warning() -> Option<String> {
     crate::delivery_runtime::take_quota_warning()
 }
 
-/// Short line for chat chrome: mailbox down, offline, or alternate reachability path.
-/// `None` when delivery is unused and the client is on a normal direct path.
+/// Short line for chat chrome while the mailbox cannot be reached, with the likely reason.
 pub fn delivery_offline_hint() -> Option<String> {
-    let reach = crate::reachability::reachability_status_json();
-    let mode = reach
-        .get("mode")
-        .and_then(|v| v.as_str())
-        .unwrap_or("direct");
-    let class = reach.get("class").and_then(|v| v.as_str()).unwrap_or("");
-
     let status = crate::delivery_runtime::delivery_connection_status();
-    let url = status
-        .get("delivery_url")
-        .and_then(|v| v.as_str())
-        .unwrap_or("")
-        .trim();
-    let connected = status.get("connected").and_then(|v| v.as_bool()) == Some(true);
-
-    if url.is_empty() {
+    let url = status.get("delivery_url").and_then(|v| v.as_str()).unwrap_or("").trim();
+    if url.is_empty() || status.get("connected").and_then(|v| v.as_bool()) == Some(true) {
         return None;
     }
-    if connected && mode != "alternate" {
-        return None;
+    let reach = reachability_status();
+    match reach.get("class").and_then(|v| v.as_str()) {
+        Some("likely_censorship") => Some(crate::i18n::t("en", "call_say_hidden_route")),
+        _ => Some(crate::i18n::t("en", "err_network")),
     }
-    if connected && mode == "alternate" {
-        return Some("Using an alternate path to reach GhalBol.".into());
-    }
-    if class == "offline" {
-        return Some("No network — messages stay queued until the device is online.".into());
-    }
-    if class == "local_captive_or_dns" {
-        return Some(
-            "This network looks blocked locally (Wi‑Fi login or DNS). Messages stay queued.".into(),
-        );
-    }
-    if class == "likely_censorship" {
-        return Some(
-            "GhalBol hosts look blocked on this network. Trying an alternate path if Tor is available."
-                .into(),
-        );
-    }
-    Some(crate::i18n::t("en", "err_network"))
 }
 
 /// A line of the app itself for the in-app log.
@@ -1104,12 +1074,9 @@ fn coord_for_namespace(app_namespace: &str) -> (Vec<String>, bool) {
     (Vec::new(), insecure_env)
 }
 
-/// Reachability mode for coord/delivery/bridge (direct vs Tor SOCKS alternate).
+/// How the mailbox is reached (`direct`, `unnamed`, `tor`) and why it last failed.
 pub fn reachability_status() -> Value {
-    crate::reachability::reachability_status_json()
-}
-
-/// Reset to direct-only dials (e.g. tests or a future settings toggle).
-pub fn reachability_force_direct() {
-    crate::reachability::reachability_force_direct();
+    let url = crate::delivery_runtime::delivery_url().unwrap_or_default();
+    let host = crate::endpoint_policy::url_scheme_host(&url).map(|(_, host)| host).unwrap_or_default();
+    crate::reachability::status_json(&host)
 }

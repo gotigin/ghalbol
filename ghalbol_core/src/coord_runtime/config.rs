@@ -82,6 +82,15 @@ pub fn coord_base_urls() -> Vec<String> {
         .unwrap_or_default()
 }
 
+/// How the call server is reached at the moment.
+pub(crate) fn way_to_coord() -> crate::reachability::Way {
+    let host = coord_base_urls()
+        .first()
+        .and_then(|base| crate::coord_dial::parse_coord_authority(base).ok())
+        .map(|(host, _)| host);
+    host.map(|host| crate::reachability::way(&host)).unwrap_or_default()
+}
+
 /// Legacy no-op — relay reservations removed with libp2p.
 pub fn coord_note_relay_reservation(_relay_peer_id: String) {}
 
