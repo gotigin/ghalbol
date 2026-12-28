@@ -51,6 +51,7 @@ linux_lead	x86_64 の製品版一式。書庫を展開し、./install.sh（ユ�
 linux_download	Linux 一式をダウンロード
 invite_kicker	招待
 invite_h1	GhalBol に参加
+invite_plain	この招待を Google Play に見せずにインストール
 invite_come_back	このページに戻って招待を開いてください。
 invite_again	チャットに戻って招待をもう一度タップするか、リンクをコピーして GhalBol の「参加」に貼り付けてください。
 invite_not_here	GhalBol はまだこの端末では使えません。この招待を Android スマートフォンか Linux パソコンで開いてください。

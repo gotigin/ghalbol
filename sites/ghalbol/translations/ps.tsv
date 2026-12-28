@@ -51,6 +51,7 @@ linux_lead	د x86_64 تولید بنډل. آرشیف وباسئ، بیا ./insta
 linux_download	د Linux بنډل ښکته کړئ
 invite_kicker	بلنه
 invite_h1	پر GhalBol یوځای شئ
+invite_plain	دا بلنه Google Play ته له ښودلو پرته نصب کړئ
 invite_come_back	دې پاڼې ته بېرته راشئ او بلنه پرانیزئ.
 invite_again	چټ ته بېرته لاړ شئ او پر بلنه بیا کېکاږئ، یا لینک کاپي کړئ او په GhalBol کې یې په “ګډون وکړئ” کې پیسټ کړئ.
 invite_not_here	GhalBol لا په دې وسیله کار نه کوي. دا بلنه په Android ټلیفون یا Linux کمپیوټر کې پرانیزئ.

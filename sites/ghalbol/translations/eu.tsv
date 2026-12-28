@@ -51,6 +51,7 @@ linux_lead	x86_64 ekoizpen-paketea. Atera artxiboa eta exekutatu ./install.sh (e
 linux_download	Deskargatu Linux paketea
 invite_kicker	Gonbidapena
 invite_h1	Bat egin GhalBolen
+invite_plain	Instalatu gonbidapen hau Google Play-ri erakutsi gabe
 invite_come_back	Itzuli orri honetara eta ireki gonbidapena.
 invite_again	Itzuli txatera eta ukitu berriro gonbidapena, edo kopiatu esteka eta itsatsi GhalBol-en, “Batu” atalean.
 invite_not_here	GhalBol oraindik ez dabil gailu honetan. Ireki gonbidapen hau Android telefono batean edo Linux ordenagailu batean.

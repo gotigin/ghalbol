@@ -51,6 +51,7 @@ linux_lead	Gói sản xuất x86_64. Giải nén kho, rồi chạy ./install.sh 
 linux_download	Tải gói Linux
 invite_kicker	Lời mời
 invite_h1	Tham gia trên GhalBol
+invite_plain	Cài đặt mà không cho Google Play thấy lời mời này
 invite_come_back	Quay lại trang này và mở lời mời.
 invite_again	Quay lại cuộc trò chuyện và chạm vào lời mời lần nữa, hoặc sao chép liên kết rồi dán vào GhalBol ở mục “Tham gia”.
 invite_not_here	GhalBol chưa chạy được trên thiết bị này. Hãy mở lời mời này trên điện thoại Android hoặc máy tính Linux.

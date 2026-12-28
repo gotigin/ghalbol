@@ -51,6 +51,7 @@ linux_lead	x86_64 üretim paketi. Arşivi açın, sonra ./install.sh çalıştı
 linux_download	Linux paketini indir
 invite_kicker	Davet
 invite_h1	GhalBol’da katılın
+invite_plain	Bu daveti Google Play'e göstermeden yükle
 invite_come_back	Bu sayfaya geri dönün ve daveti açın.
 invite_again	Sohbete geri dönüp davete yeniden dokunun ya da bağlantıyı kopyalayıp GhalBol'da “Katıl” altına yapıştırın.
 invite_not_here	GhalBol bu cihazda henüz çalışmıyor. Bu daveti bir Android telefonda veya Linux bilgisayarda açın.

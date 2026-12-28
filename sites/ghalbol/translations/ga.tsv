@@ -51,6 +51,7 @@ linux_lead	Pacáiste táirgeachta x86_64. Bain an chartlann agus rith ./install.
 linux_download	Íoslódáil pacáiste Linux
 invite_kicker	Cuireadh
 invite_h1	Bí páirteach ar GhalBol
+invite_plain	Suiteáil gan an cuireadh seo a thaispeáint do Google Play
 invite_come_back	Tar ar ais go dtí an leathanach seo agus oscail an cuireadh.
 invite_again	Téigh ar ais go dtí an comhrá agus tapáil an cuireadh arís, nó cóipeáil an nasc agus greamaigh é in GhalBol faoi “Glac páirt”.
 invite_not_here	Ní oibríonn GhalBol ar an ngléas seo fós. Oscail an cuireadh seo ar fhón Android nó ar ríomhaire Linux.

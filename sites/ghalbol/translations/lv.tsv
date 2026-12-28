@@ -51,6 +51,7 @@ linux_lead	x86_64 ražošanas pakotne. Atpakojiet arhīvu un palaidiet ./install
 linux_download	Lejupielādēt Linux pakotni
 invite_kicker	Uzaicinājums
 invite_h1	Pievienojieties GhalBol
+invite_plain	Instalēt, nerādot šo uzaicinājumu pakalpojumam Google Play
 invite_come_back	Atgriezieties šajā lapā un atveriet uzaicinājumu.
 invite_again	Atgriezieties tērzēšanā un vēlreiz pieskarieties uzaicinājumam vai nokopējiet saiti un ielīmējiet to GhalBol sadaļā “Pievienoties”.
 invite_not_here	GhalBol šajā ierīcē vēl nedarbojas. Atveriet šo uzaicinājumu Android tālrunī vai Linux datorā.

@@ -51,6 +51,7 @@ linux_lead	Pecyn cynhyrchu x86_64. Echdynnwch yr archif ac yna rhedwch ./install
 linux_download	Lawrlwytho pecyn Linux
 invite_kicker	Gwahoddiad
 invite_h1	Ymunwch â GhalBol
+invite_plain	Gosod heb ddangos y gwahoddiad hwn i Google Play
 invite_come_back	Dewch yn ôl i'r dudalen hon ac agorwch y gwahoddiad.
 invite_again	Ewch yn ôl i'r sgwrs a thapiwch y gwahoddiad eto, neu copïwch y ddolen a'i gludo yn GhalBol o dan “Ymuno”.
 invite_not_here	Nid yw GhalBol yn gweithio ar y ddyfais hon eto. Agorwch y gwahoddiad hwn ar ffôn Android neu gyfrifiadur Linux.
