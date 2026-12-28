@@ -444,13 +444,15 @@ copy_delete_waits	O teu teléfono elimina a copia antiga en Google coa próxima 
 copy_delete_done	A copia antiga en Google eliminouse.
 contacts_export	Exportar contactos
 contacts_import	Importar contactos
-contacts_export_body	Leva os teus contactos a unha conta nova. O ficheiro contén os seus nomes, como contactar con eles e a quen bloqueaches. Non contén mensaxes nin nada que abra a túa conta.\n\nEscolle un contrasinal para o ficheiro. O código de recuperación desta conta tamén o abre.
+contacts_export_body	Leva os teus contactos a unha conta nova. O ficheiro contén os seus nomes, como contactar con eles e a quen bloqueaches. Non contén mensaxes nin nada que abra a túa conta.
+contacts_plain_body	Calquera que teña este ficheiro pode ver os teus contactos.
+contacts_locked_body	Escolle un contrasinal para o ficheiro. A chave privada desta conta tamén o abre.
 contacts_saved	Contactos no ficheiro: {n}. Na túa conta nova, abre Axustes e escolle «{import}».
 contacts_import_body	Escolle un ficheiro creado con «{export}». Os nomes que xa tes aquí quedan como están.
-contacts_open_body	Introduce o contrasinal deste ficheiro ou o código de recuperación da conta da que vén.
+contacts_open_body	Introduce o contrasinal deste ficheiro ou a chave privada da conta da que vén.
 contacts_done	Contactos engadidos: {n}. Xa estaban aquí: {m}.
 contacts_new_person	Os teus contactos só coñecen a túa conta antiga. Escríbelles e di quen es: ven unha persoa nova, á que poden engadir.
-contacts_first	Para levar os teus contactos, primeiro volve atrás, abre a túa conta antiga e escolle «{export}» en Axustes. Cómpre o seu contrasinal ou o seu código de recuperación.
+contacts_first	Para levar os teus contactos, primeiro volve atrás, abre a túa conta antiga e escolle «{export}» en Axustes. Cómpre o seu contrasinal ou a súa chave privada.
 msg_not_contacts_file	Ese ficheiro non contén contactos de GhalBol.
 old_ask	Recuperar mensaxes antigas
 old_ask_body	Perdiches as mensaxes desta conversa, por exemplo porque instalaches a aplicación de novo? A outra persoa pode enviarchas se acepta. As fotos e as mensaxes de voz non volven. As mensaxes que borraches só para ti volven unicamente despois de instalar de novo a aplicación.

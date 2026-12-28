@@ -422,13 +422,15 @@ copy_delete_waits	Telefonul tău șterge copia veche de la Google la următorul 
 copy_delete_done	Copia veche de la Google a fost ștearsă.
 contacts_export	Exportă contactele
 contacts_import	Importă contacte
-contacts_export_body	Ia-ți contactele cu tine într-un cont nou. Fișierul conține numele lor, cum să iei legătura cu ele și pe cine ai blocat. Nu conține mesaje și nimic care să îți deschidă contul.\n\nAlege o parolă pentru fișier. Îl deschide și codul de recuperare al acestui cont.
+contacts_export_body	Ia-ți contactele cu tine într-un cont nou. Fișierul conține numele lor, cum să iei legătura cu ele și pe cine ai blocat. Nu conține mesaje și nimic care să îți deschidă contul.
+contacts_plain_body	Oricine are acest fișier îți poate vedea contactele.
+contacts_locked_body	Alege o parolă pentru fișier. Îl deschide și cheia privată a acestui cont.
 contacts_saved	Contacte în fișier: {n}. În contul nou, deschide Setări și alege „{import}”.
 contacts_import_body	Alege un fișier făcut cu „{export}”. Numele pe care le ai deja aici rămân cum sunt.
-contacts_open_body	Introdu parola acestui fișier sau codul de recuperare al contului din care provine.
+contacts_open_body	Introdu parola acestui fișier sau cheia privată a contului din care provine.
 contacts_done	Contacte adăugate: {n}. Erau deja aici: {m}.
 contacts_new_person	Contactele tale cunosc doar contul tău vechi. Scrie-le și spune cine ești: ele văd o persoană nouă, pe care o pot adăuga.
-contacts_first	Ca să îți iei contactele cu tine, mai întâi întoarce-te, deschide contul vechi și alege „{export}” în Setări. Pentru asta e nevoie de parola sau de codul lui de recuperare.
+contacts_first	Ca să îți iei contactele cu tine, mai întâi întoarce-te, deschide contul vechi și alege „{export}” în Setări. Pentru asta e nevoie de parola sau de cheia lui privată.
 msg_not_contacts_file	Acel fișier nu conține contacte GhalBol.
 old_ask	Recuperează mesajele vechi
 old_ask_body	Ai pierdut mesajele acestei conversații, de exemplu pentru că ai instalat din nou aplicația? Cealaltă persoană ți le poate trimite, dacă este de acord. Fotografiile și mesajele vocale nu revin. Mesajele pe care le-ai șters doar pentru tine revin numai după ce aplicația este instalată din nou.

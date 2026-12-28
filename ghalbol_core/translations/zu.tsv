@@ -444,13 +444,15 @@ copy_delete_waits	Ifoni yakho isusa ikhophi endala eku-Google ngesipele esilande
 copy_delete_done	Ikhophi endala ebiku-Google isusiwe.
 contacts_export	Thumela oxhumana nabo efayeleni
 contacts_import	Ngenisa oxhumana nabo efayeleni
-contacts_export_body	Hamba noxhumana nabo uye ku-akhawunti entsha. Ifayela linamagama abo, indlela yokubathola nalabo obavimbile. Alinayo imilayezo futhi alinalutho oluvula i-akhawunti yakho.\n\nKhetha iphasiwedi yefayela. Ikhodi yokubuyisela yale akhawunti nayo iyalivula.
+contacts_export_body	Hamba noxhumana nabo uye ku-akhawunti entsha. Ifayela linamagama abo, indlela yokubathola nalabo obavimbile. Alinayo imilayezo futhi alinalutho oluvula i-akhawunti yakho.
+contacts_plain_body	Noma ubani onaleli fayela angabona oxhumana nabo.
+contacts_locked_body	Khetha iphasiwedi yefayela. Ukhiye oyimfihlo wale akhawunti nawo uyalivula.
 contacts_saved	Oxhumana nabo abasefayeleni: {n}. Ku-akhawunti yakho entsha, vula Izilungiselelo bese ukhetha okuthi “{import}”.
 contacts_import_body	Khetha ifayela elenziwe ngokuthi “{export}”. Amagama osunawo lapha ahlala enjalo.
-contacts_open_body	Faka iphasiwedi yaleli fayela, noma ikhodi yokubuyisela ye-akhawunti elivela kuyo.
+contacts_open_body	Faka iphasiwedi yaleli fayela, noma ukhiye oyimfihlo we-akhawunti elivela kuyo.
 contacts_done	Oxhumana nabo abengeziwe: {n}. Asebelapha: {m}.
 contacts_new_person	Oxhumana nabo bazi i-akhawunti yakho endala kuphela. Babhalele futhi usho ukuthi ungubani: babona umuntu omusha, abangamengeza.
-contacts_first	Ukuze uhambe noxhumana nabo, qala ubuyele emuva, vula i-akhawunti yakho endala bese ukhetha okuthi “{export}” Ezilungiselelweni. Lokhu kudinga iphasiwedi yayo noma ikhodi yayo yokubuyisela.
+contacts_first	Ukuze uhambe noxhumana nabo, qala ubuyele emuva, vula i-akhawunti yakho endala bese ukhetha okuthi “{export}” Ezilungiselelweni. Lokhu kudinga iphasiwedi yayo noma ukhiye wayo oyimfihlo.
 msg_not_contacts_file	Lelo fayela alinabo oxhumana nabo be-GhalBol.
 old_ask	Buyisa imilayezo emidala
 old_ask_body	Ingabe ulahlekelwe imilayezo yale ngxoxo, isibonelo ngoba uphinde wafaka uhlelo lokusebenza? Omunye umuntu angakuthumelela yona uma evuma. Izithombe nemilayezo yezwi akubuyi. Imilayezo oyisulele wena kuphela ibuya kuphela ngemva kokuba uhlelo lokusebenza selufakwe futhi.

@@ -444,13 +444,15 @@ copy_delete_waits	Telefoni yawe isiba kopi ya kera iri kuri Google igihe yongeye
 copy_delete_done	Kopi ya kera yari kuri Google yasibwe.
 contacts_export	Ohereza abo tuvugana muri dosiye
 contacts_import	Zana abo tuvugana muri dosiye
-contacts_export_body	Jyana abo muvugana kuri konti nshya. Dosiye irimo amazina yabo, uko wabageraho n'abo wahagaritse. Nta butumwa burimo, kandi nta kintu gifungura konti yawe kirimo.\n\nHitamo ijambobanga rya dosiye. Kode yo kugarura iyi konti na yo irayifungura.
+contacts_export_body	Jyana abo muvugana kuri konti nshya. Dosiye irimo amazina yabo, uko wabageraho n'abo wahagaritse. Nta butumwa burimo, kandi nta kintu gifungura konti yawe kirimo.
+contacts_plain_body	Umuntu wese ufite iyi dosiye ashobora kubona abo muvugana.
+contacts_locked_body	Hitamo ijambobanga rya dosiye. Urufunguzo bwite rw'iyi konti na rwo rurayifungura.
 contacts_saved	Abo muvugana bari muri dosiye: {n}. Kuri konti yawe nshya, fungura Igenamiterere maze uhitemo “{import}”.
 contacts_import_body	Hitamo dosiye yakozwe na “{export}”. Amazina usanzwe ufite hano aguma uko ari.
-contacts_open_body	Andika ijambobanga ry'iyi dosiye, cyangwa kode yo kugarura konti yavuyemo.
+contacts_open_body	Andika ijambobanga ry'iyi dosiye, cyangwa urufunguzo bwite rwa konti yavuyemo.
 contacts_done	Abongeweho: {n}. Basanzwe hano: {m}.
 contacts_new_person	Abo muvugana bazi konti yawe ya kera gusa. Bandikire ubabwire uwo uri we: babona umuntu mushya, bashobora kongeramo.
-contacts_first	Kugira ngo ujyane abo muvugana, banza usubire inyuma, fungura konti yawe ya kera maze uhitemo “{export}” mu Igenamiterere. Bisaba ijambobanga ryayo cyangwa kode yo kuyigarura.
+contacts_first	Kugira ngo ujyane abo muvugana, banza usubire inyuma, fungura konti yawe ya kera maze uhitemo “{export}” mu Igenamiterere. Bisaba ijambobanga ryayo cyangwa urufunguzo bwite rwayo.
 msg_not_contacts_file	Iyo dosiye nta bo muvugana ba GhalBol irimo.
 old_ask	Garura ubutumwa bwa kera
 old_ask_body	Ese wabuze ubutumwa bw'iki kiganiro, urugero kuko wongeye gushyiramo porogaramu? Undi muntu ashobora kubukoherereza abyemeye. Amafoto n'ubutumwa bw'ijwi ntibigaruka. Ubutumwa wasibye kuri wowe gusa bugaruka ari uko porogaramu yongeye gushyirwamo.

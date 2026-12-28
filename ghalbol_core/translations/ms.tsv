@@ -422,13 +422,15 @@ copy_delete_waits	Telefon anda memadam salinan lama di Google bersama sandaran s
 copy_delete_done	Salinan lama di Google sudah dipadam.
 contacts_export	Eksport kenalan
 contacts_import	Import kenalan
-contacts_export_body	Bawa kenalan anda ke akaun baharu. Fail ini mengandungi nama mereka, cara menghubungi mereka dan siapa yang anda sekat. Ia tidak mengandungi mesej atau apa-apa yang membuka akaun anda.\n\nPilih kata laluan untuk fail ini. Kod pemulihan akaun ini juga membukanya.
+contacts_export_body	Bawa kenalan anda ke akaun baharu. Fail ini mengandungi nama mereka, cara menghubungi mereka dan siapa yang anda sekat. Ia tidak mengandungi mesej atau apa-apa yang membuka akaun anda.
+contacts_plain_body	Sesiapa yang mempunyai fail ini boleh melihat kenalan anda.
+contacts_locked_body	Pilih kata laluan untuk fail ini. Kunci peribadi akaun ini juga membukanya.
 contacts_saved	Kenalan dalam fail: {n}. Dalam akaun baharu anda, buka Tetapan dan pilih “{import}”.
 contacts_import_body	Pilih fail yang dibuat dengan “{export}”. Nama yang sudah ada di sini kekal seperti sedia ada.
-contacts_open_body	Masukkan kata laluan fail ini, atau kod pemulihan akaun asalnya.
+contacts_open_body	Masukkan kata laluan fail ini, atau kunci peribadi akaun asalnya.
 contacts_done	Kenalan ditambah: {n}. Sudah ada di sini: {m}.
 contacts_new_person	Kenalan anda hanya mengenali akaun lama anda. Tulis kepada mereka dan beritahu siapa anda: mereka melihat orang baharu, yang boleh mereka tambah.
-contacts_first	Untuk membawa kenalan anda, kembali dahulu, buka akaun lama anda dan pilih “{export}” dalam Tetapan. Ini memerlukan kata laluan atau kod pemulihannya.
+contacts_first	Untuk membawa kenalan anda, kembali dahulu, buka akaun lama anda dan pilih “{export}” dalam Tetapan. Ini memerlukan kata laluan atau kunci peribadinya.
 msg_not_contacts_file	Fail itu tidak mengandungi kenalan GhalBol.
 old_ask	Dapatkan semula mesej lama
 old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja hanya kembali selepas aplikasi dipasang semula.

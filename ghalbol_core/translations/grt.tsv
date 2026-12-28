@@ -444,13 +444,15 @@ copy_delete_waits	Nang·ni phone Google-o donggipa gitcham copy-ko ja·manni bac
 copy_delete_done	Google-o donggipa gitcham copy-ko galaha.
 contacts_export	Contactrangko file-o rakkibo
 contacts_import	File-oni contactrangko ra·babo
-contacts_export_body	Nang·ni contactrangko gital account-ona ra·angbo. File-o uamangni bimung, uamangko maidake man·gen, aro nang· saoko block ka·aha uarang donga. Iano message dongja aro nang·ni account-ko khulina man·gipa mamung dongja.\n\nFile-na password-ko seokbo. Ia account-ni recovery code-ba uko khulia.
+contacts_export_body	Nang·ni contactrangko gital account-ona ra·angbo. File-o uamangni bimung, uamangko maidake man·gen, aro nang· saoko block ka·aha uarang donga. Iano message dongja aro nang·ni account-ko khulina man·gipa mamung dongja.
+contacts_plain_body	Je mande ia file-ko donga, ua na·ni contactrangko nikna man·a.
+contacts_locked_body	File-na password-ko seokbo. Ia account-ni an·tangni chabi-ba uko khulia.
 contacts_saved	File-o donggipa contactrang: {n}. Nang·ni gital account-o Settingrang-ko khulibo aro “{import}”-ko seokbo.
 contacts_import_body	“{export}”-chi tarigipa file-ko seokbo. Iano dongsogimin bimungrang uandakesan dongskagen.
-contacts_open_body	Ia file-ni password, ba ian jeoni reba·aha ua account-ni recovery code-ko se·bo.
+contacts_open_body	Ia file-ni password, ba ian jeoni reba·aha ua account-ni an·tangni chabi-ko se·bo.
 contacts_done	Dongipa contactrang: {n}. Skangoni iano: {m}.
 contacts_new_person	Nang·ni contactrang nang·ni gitcham account-kosan u·ia. Uamangna sebo aro na·a sawa ong·a aganbo: uamang gital mande-ko nikgen, jeko uamang donna man·gen.
-contacts_first	Contactrangko ra·angna, skang re·pilbo, gitcham account-ko khulibo aro Settingrang-o “{export}”-ko seokbo. Iana uni password ba recovery code nanga.
+contacts_first	Contactrangko ra·angna, skang re·pilbo, gitcham account-ko khulibo aro Settingrang-o “{export}”-ko seokbo. Iana uni password ba an·tangni chabi nanga.
 msg_not_contacts_file	Ua file-o GhalBol-ni contact dongja.
 old_ask	Gitcham messagerangko man·taibo
 old_ask_body	Ia chat-ni messagerang gimaama, jekai app-ko install dakpilani gimin? Gipin manderang ku·rachakode nang·na watatna man·gen. Photorang aro ku·rang messagerang re·bapiljawa. Nang·tangnasan galgipa messagerang app-ko install dakpilani ja·manosan re·bapilgen.

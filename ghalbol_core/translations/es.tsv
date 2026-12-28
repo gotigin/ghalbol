@@ -444,13 +444,15 @@ copy_delete_waits	Tu teléfono elimina la copia antigua en Google con la próxim
 copy_delete_done	La copia antigua en Google se ha eliminado.
 contacts_export	Exportar contactos
 contacts_import	Importar contactos
-contacts_export_body	Llévate tus contactos a una cuenta nueva. El archivo contiene sus nombres, cómo contactar con ellos y a quién has bloqueado. No contiene mensajes ni nada que abra tu cuenta.\n\nElige una contraseña para el archivo. El código de recuperación de esta cuenta también lo abre.
+contacts_export_body	Llévate tus contactos a una cuenta nueva. El archivo contiene sus nombres, cómo contactar con ellos y a quién has bloqueado. No contiene mensajes ni nada que abra tu cuenta.
+contacts_plain_body	Cualquiera que tenga este archivo puede ver tus contactos.
+contacts_locked_body	Elige una contraseña para el archivo. La clave privada de esta cuenta también lo abre.
 contacts_saved	Contactos en el archivo: {n}. En tu cuenta nueva, abre Ajustes y elige «{import}».
 contacts_import_body	Elige un archivo creado con «{export}». Los nombres que ya tienes aquí se quedan como están.
-contacts_open_body	Introduce la contraseña de este archivo o el código de recuperación de la cuenta de la que viene.
+contacts_open_body	Introduce la contraseña de este archivo o la clave privada de la cuenta de la que viene.
 contacts_done	Contactos añadidos: {n}. Ya estaban aquí: {m}.
 contacts_new_person	Tus contactos solo conocen tu cuenta antigua. Escríbeles y di quién eres: ven a una persona nueva, a la que pueden añadir.
-contacts_first	Para llevarte tus contactos, primero vuelve atrás, abre tu cuenta antigua y elige «{export}» en Ajustes. Hace falta su contraseña o su código de recuperación.
+contacts_first	Para llevarte tus contactos, primero vuelve atrás, abre tu cuenta antigua y elige «{export}» en Ajustes. Hace falta su contraseña o su clave privada.
 msg_not_contacts_file	Ese archivo no contiene contactos de GhalBol.
 old_ask	Recuperar mensajes antiguos
 old_ask_body	¿Perdiste los mensajes de este chat, por ejemplo porque volviste a instalar la aplicación? La otra persona puede enviártelos si acepta. Las fotos y los mensajes de voz no vuelven. Los mensajes que borraste solo para ti vuelven únicamente después de instalar de nuevo la aplicación.

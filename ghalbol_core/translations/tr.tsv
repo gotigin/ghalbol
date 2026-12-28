@@ -444,13 +444,15 @@ copy_delete_waits	Telefonunuz Google'daki eski kopyayı bir sonraki yedeklemede 
 copy_delete_done	Google'daki eski kopya silindi.
 contacts_export	Kişileri dışa aktar
 contacts_import	Kişileri içe aktar
-contacts_export_body	Kişilerinizi yeni bir hesaba taşıyın. Dosyada adları, onlara nasıl ulaşılacağı ve kimi engellediğiniz bulunur. İçinde mesaj ya da hesabınızı açan bir şey yoktur.\n\nDosya için bir parola seçin. Bu hesabın kurtarma kodu da onu açar.
+contacts_export_body	Kişilerinizi yeni bir hesaba taşıyın. Dosyada adları, onlara nasıl ulaşılacağı ve kimi engellediğiniz bulunur. İçinde mesaj ya da hesabınızı açan bir şey yoktur.
+contacts_plain_body	Bu dosyaya sahip olan herkes kişilerinizi görebilir.
+contacts_locked_body	Dosya için bir parola seçin. Bu hesabın özel anahtarı da onu açar.
 contacts_saved	Dosyadaki kişiler: {n}. Yeni hesabınızda Ayarlar'ı açıp “{import}” seçeneğini seçin.
 contacts_import_body	“{export}” ile oluşturulmuş bir dosya seçin. Burada zaten olan adlar olduğu gibi kalır.
-contacts_open_body	Bu dosyanın parolasını ya da geldiği hesabın kurtarma kodunu girin.
+contacts_open_body	Bu dosyanın parolasını ya da geldiği hesabın özel anahtarını girin.
 contacts_done	Eklenen kişi: {n}. Zaten burada: {m}.
 contacts_new_person	Kişileriniz yalnızca eski hesabınızı tanıyor. Onlara yazın ve kim olduğunuzu söyleyin: ekleyebilecekleri yeni bir kişi görürler.
-contacts_first	Kişilerinizi yanınızda götürmek için önce geri dönün, eski hesabınızı açın ve Ayarlar'da “{export}” seçeneğini seçin. Bunun için onun parolası ya da kurtarma kodu gerekir.
+contacts_first	Kişilerinizi yanınızda götürmek için önce geri dönün, eski hesabınızı açın ve Ayarlar'da “{export}” seçeneğini seçin. Bunun için onun parolası ya da özel anahtarı gerekir.
 msg_not_contacts_file	O dosyada GhalBol kişileri yok.
 old_ask	Eski mesajları geri al
 old_ask_body	Bu sohbetin mesajlarını kaybettiniz mi, örneğin uygulamayı yeniden yüklediğiniz için? Karşıdaki kişi kabul ederse size gönderebilir. Fotoğraflar ve sesli mesajlar geri gelmez. Yalnızca kendiniz için sildiğiniz mesajlar ancak uygulama yeniden yüklendikten sonra geri gelir.

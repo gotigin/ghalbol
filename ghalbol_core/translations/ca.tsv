@@ -422,13 +422,15 @@ copy_delete_waits	El telèfon suprimeix la còpia antiga a Google amb la pròxim
 copy_delete_done	La còpia antiga a Google s'ha suprimit.
 contacts_export	Exporta els contactes
 contacts_import	Importa contactes
-contacts_export_body	Emporta't els contactes a un compte nou. El fitxer conté els seus noms, com contactar-hi i a qui has blocat. No conté missatges ni res que obri el teu compte.\n\nTria una contrasenya per al fitxer. El codi de recuperació d'aquest compte també l'obre.
+contacts_export_body	Emporta't els contactes a un compte nou. El fitxer conté els seus noms, com contactar-hi i a qui has blocat. No conté missatges ni res que obri el teu compte.
+contacts_plain_body	Qualsevol que tingui aquest fitxer pot veure els teus contactes.
+contacts_locked_body	Tria una contrasenya per al fitxer. La clau privada d'aquest compte també l'obre.
 contacts_saved	Contactes al fitxer: {n}. Al compte nou, obre Configuració i tria «{import}».
 contacts_import_body	Tria un fitxer creat amb «{export}». Els noms que ja tens aquí es queden com estan.
-contacts_open_body	Introdueix la contrasenya d'aquest fitxer o el codi de recuperació del compte d'on ve.
+contacts_open_body	Introdueix la contrasenya d'aquest fitxer o la clau privada del compte d'on ve.
 contacts_done	Contactes afegits: {n}. Ja hi eren: {m}.
 contacts_new_person	Els teus contactes només coneixen el teu compte antic. Escriu-los i digues qui ets: veuen una persona nova, que poden afegir.
-contacts_first	Per emportar-te els contactes, primer torna enrere, obre el compte antic i tria «{export}» a Configuració. Cal la seva contrasenya o el seu codi de recuperació.
+contacts_first	Per emportar-te els contactes, primer torna enrere, obre el compte antic i tria «{export}» a Configuració. Cal la seva contrasenya o la seva clau privada.
 msg_not_contacts_file	Aquest fitxer no conté contactes de GhalBol.
 old_ask	Recupera els missatges antics
 old_ask_body	Has perdut els missatges d'aquest xat, per exemple perquè has tornat a instal·lar l'aplicació? L'altra persona te'ls pot enviar si hi està d'acord. Les fotos i els missatges de veu no tornen. Els missatges que vas suprimir només per a tu tornen només després de tornar a instal·lar l'aplicació.

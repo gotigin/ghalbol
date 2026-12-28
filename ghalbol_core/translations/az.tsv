@@ -444,13 +444,15 @@ copy_delete_waits	Telefonunuz Google-dakı köhnə nüsxəni növbəti ehtiyat n
 copy_delete_done	Google-dakı köhnə nüsxə silindi.
 contacts_export	Kontaktları ixrac et
 contacts_import	Kontaktları idxal et
-contacts_export_body	Kontaktlarınızı yeni hesaba aparın. Faylda onların adları, onlarla necə əlaqə saxlamaq və kimi blokladığınız var. Orada mesajlar və hesabınızı açan heç nə yoxdur.\n\nFayl üçün parol seçin. Bu hesabın bərpa kodu da onu açır.
+contacts_export_body	Kontaktlarınızı yeni hesaba aparın. Faylda onların adları, onlarla necə əlaqə saxlamaq və kimi blokladığınız var. Orada mesajlar və hesabınızı açan heç nə yoxdur.
+contacts_plain_body	Bu faylı olan hər kəs kontaktlarınızı görə bilər.
+contacts_locked_body	Fayl üçün parol seçin. Bu hesabın şəxsi açarı da onu açır.
 contacts_saved	Fayldakı kontaktlar: {n}. Yeni hesabınızda Ayarları açın və “{import}” seçin.
 contacts_import_body	“{export}” ilə yaradılmış faylı seçin. Burada artıq olan adlar olduğu kimi qalır.
-contacts_open_body	Bu faylın parolunu və ya onun gəldiyi hesabın bərpa kodunu daxil edin.
+contacts_open_body	Bu faylın parolunu və ya onun gəldiyi hesabın şəxsi açarını daxil edin.
 contacts_done	Əlavə olunan kontaktlar: {n}. Artıq burada: {m}.
 contacts_new_person	Kontaktlarınız yalnız köhnə hesabınızı tanıyır. Onlara yazın və kim olduğunuzu deyin: onlar əlavə edə biləcəkləri yeni bir adam görürlər.
-contacts_first	Kontaktlarınızı özünüzlə aparmaq üçün əvvəlcə geri qayıdın, köhnə hesabınızı açın və Ayarlarda “{export}” seçin. Bunun üçün onun parolu və ya bərpa kodu lazımdır.
+contacts_first	Kontaktlarınızı özünüzlə aparmaq üçün əvvəlcə geri qayıdın, köhnə hesabınızı açın və Ayarlarda “{export}” seçin. Bunun üçün onun parolu və ya şəxsi açarı lazımdır.
 msg_not_contacts_file	O faylda GhalBol kontaktları yoxdur.
 old_ask	Köhnə mesajları geri al
 old_ask_body	Bu söhbətin mesajlarını itirmisiniz, məsələn, tətbiqi yenidən quraşdırdığınız üçün? Qarşı tərəf razı olsa, onları sizə göndərə bilər. Şəkillər və səsli mesajlar qayıtmır. Yalnız özünüz üçün sildiyiniz mesajlar isə ancaq tətbiq yenidən quraşdırıldıqdan sonra qayıdır.

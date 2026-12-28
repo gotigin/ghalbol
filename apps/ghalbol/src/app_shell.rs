@@ -1675,8 +1675,8 @@ impl App {
             page,
             "join" | "key" | "password" | "invite" | "biometric" | crate::app_contacts_file::OPEN
         );
-        let show_pk = matches!(page, "password" | crate::app_contacts_file::EXPORT);
-        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::EXPORT);
+        let show_pk = matches!(page, "password" | crate::app_contacts_file::LOCK);
+        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::LOCK);
         let [paste_secret, pk_secret, _] = secret_fields(page);
         let title_sync = title.clone();
         let body_sync = body.clone();
@@ -2199,7 +2199,7 @@ fn notice_time(words: &str) -> std::time::Duration {
 /// Which fields of a page hold a password: `paste_input`, `pk_input`, `alias_input`.
 fn secret_fields(page: &str) -> [bool; 3] {
     let changes_it = page == "password";
-    let chosen = changes_it || page == crate::app_contacts_file::EXPORT;
+    let chosen = changes_it || page == crate::app_contacts_file::LOCK;
     [changes_it || matches!(page, "key" | "biometric" | crate::app_contacts_file::OPEN), chosen, chosen]
 }
 
