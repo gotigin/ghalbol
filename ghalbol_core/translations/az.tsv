@@ -150,7 +150,6 @@ save_display_name	Görünən adı saxla
 nav_show_key	Şəxsi açarı göstər
 nav_change_password	Parolu dəyiş
 disable_biometric_unlock	Barmaq izini söndür
-secret_help	Gizli açarı görmək üçün tətbiq parolu tələb olunur. Ehtiyat nüsxələri parolunuzla birlikdə saxlayın.
 nav_language	Dil — bu tətbiqin interfeys dili
 nav_log	Tətbiq jurnalı — sessiya diaqnostikası
 nav_about	Status və Haqqında
@@ -194,6 +193,7 @@ notify_voice_message	Səsli mesaj
 notify_file	Fayl
 notify_open_app	GhalBol-u aç
 notify_incoming_call	Gələn zəng
+notify_missed_call	Buraxılmış zəng
 notify_calling	{name} zəng edir
 notify_calling_tap_desktop	{name} zəng edir — GhalBol-da cavab vermək üçün toxunun
 notify_unlock_to_receive	Mesaj almaq üçün parolunuzu daxil edin
@@ -405,15 +405,13 @@ copy_who	Kim əldə edə bilər
 copy_google_who	Google nüsxəni saxlayır, amma aça bilmir. Google GhalBol istifadə etdiyinizi görür.
 copy_know	Bilmək yaxşıdır
 copy_google_know	Telefon nüsxəni özü yaradır, ən çoxu bir neçə saatdan bir.
-copy_file	Özünüz saxladığınız fayl
-copy_file_body	İstədiyiniz yerdə saxlayırsınız, məsələn, kompüterdə və ya USB yaddaşda.
+copy_file	Parollu fayl
 copy_file_need	Fayl və GhalBol parolunuz. Başqa telefonda və ya kompüterdə də işləyir.
 copy_file_who	Yalnız həm faylı, həm parolunuzu bilən biri.
 copy_file_know	Sonra əlavə etdiyiniz adamlar onda yoxdur. Hərdən yeni fayl saxlayın.
 copy_messages	Mesajlarınızı da daxil et
 copy_messages_body	Hamısı sığmasa, ən yeniləri qalır. Şəkillər və səsli mesajlar nüsxədə yoxdur. Hamı üçün silinmiş mesaj növbəti nüsxəyə qədər onda qalır.
-copy_advice	Əmin deyilsiniz? Hər ikisini seçin. Biri itsə, o biri qalır.
-copy_password	Parolunuzu yadda saxlayın. Nüsxəni açmaq üçün lazımdır.
+copy_advice	Əmin deyilsiniz? Birdən çoxunu seçin. Biri itsə, başqası qalır.
 copy_later	Bunu istənilən vaxt Ayarlarda dəyişə bilərsiniz.
 copy_keep	Nüsxəmi saxla
 copy_none	Nüsxəsiz davam et
@@ -422,7 +420,7 @@ copy_never	Hələ heç nə saxlanmayıb
 copy_no_lock	Bu telefonda ekran kilidi qurun. Onsuz Google-a nüsxə getmir.
 copy_new_contacts	O vaxtdan əlavə olunan kontaktlar: {n}. Onlar o faylda yoxdur.
 copy_save_file	Yeni fayl saxla
-copy_settings_note	Hər nüsxə yaradıldığı vaxtkı parolunuzla açılır.
+copy_settings_note	Parollu hər nüsxə yaradıldığı vaxtkı parolunuzla açılır.
 copy_explain	Hər birinin nə etdiyini oxu
 copy_welcome	Yenidən xoş gəldiniz
 copy_found	Hesabınızı Google ehtiyat nüsxənizdə tapdıq. Açmaq üçün GhalBol parolunuzu daxil edin.
@@ -430,14 +428,15 @@ copy_file_found	Bu, hesab faylınızdır. Onu saxlayanda olan parolunuzu daxil e
 copy_open	Hesabımı aç
 copy_use_file	Hesab faylımı istifadə et
 copy_new_account	Yeni hesabla başla
-code_title	Bərpa kodu
-code_body	Parolunuzu unutsanız, bu kod hesabınızı açır və siz yeni parol seçirsiniz. Onu yazın, ya da saxlayıb çap edin.\n\nKod kimdədirsə, hesabınızı aça bilər. Kod bizdə yoxdur: parol və kod olmadan heç kim kömək edə bilməz.
-code_save	Çap üçün saxla
-code_use	Bərpa kodumu istifadə et
-code_opens	Bərpa kodunuz hesabınızı və onun hər nüsxəsini parolsuz açır.
-code_enter	Bərpa kodunuzu yazın və yeni parol seçin.
-code_no_copy	Kod təkbaşına kontaktları və mesajları qaytarmır. Hesab faylınız varsa, əvvəlcə faylı seçin.
-fresh_body	Köhnə hesabınız bu cihazda qalır. Onun parolu və ya bərpa kodu onu yenidən açır.
+key_file	Parolsuz fayl
+key_file_body	Orada şəxsi açarınız və onun alqoritmi adi mətn kimi yazılıb. İkisi birlikdə hesabınızı açır, parolu unutsanız belə.
+key_file_who	Bu faylı olan hər kəs hesabınızı aça bilər.
+key_file_know	Kontaktlarınız və mesajlarınız onda yoxdur.
+key_save	Faylda saxla
+key_file_found	Bu faylda şəxsi açarınız var. Yeni parol seçin.
+key_opens	Şəxsi açarınız alqoritmi ilə birlikdə hesabınızı və onun hər nüsxəsini parolsuz açır.
+key_no_copy	Açar təkbaşına kontaktları və mesajları qaytarmır. Parollu faylınız da varsa, əvvəlcə o faylı seçin.
+fresh_body	Köhnə hesabınız bu cihazda qalır. Onun parolu və ya şəxsi açarı onu yenidən açır.
 copy_or_new	Köhnə hesabınızı yenidən aça və ya yenisi ilə başlaya bilərsiniz.
 old_delete	Köhnə hesabı sil
 old_delete_body	Köhnə hesabınız bu cihazdan və Google ehtiyat nüsxənizdən silinəcək. Bunu heç kim geri qaytara bilməz, hətta biz də. Saxladığınız hesab faylı onu yenə açır.
@@ -455,8 +454,6 @@ contacts_done	Əlavə olunan kontaktlar: {n}. Artıq burada: {m}.
 contacts_new_person	Kontaktlarınız yalnız köhnə hesabınızı tanıyır. Onlara yazın və kim olduğunuzu deyin: onlar əlavə edə biləcəkləri yeni bir adam görürlər.
 contacts_first	Kontaktlarınızı özünüzlə aparmaq üçün əvvəlcə geri qayıdın, köhnə hesabınızı açın və Ayarlarda “{export}” seçin. Bunun üçün onun parolu və ya şəxsi açarı lazımdır.
 msg_not_contacts_file	O faylda GhalBol kontaktları yoxdur.
-msg_code_wrong	Kod hələ düzgün deyil. {line} nömrəli sətri yazdığınızla müqayisə edin.
-msg_code_other	Bu kod başqa hesaba aiddir.
 old_ask	Köhnə mesajları geri al
 old_ask_body	Bu söhbətin mesajlarını itirmisiniz, məsələn, tətbiqi yenidən quraşdırdığınız üçün? Qarşı tərəf razı olsa, onları sizə göndərə bilər. Şəkillər və səsli mesajlar qayıtmır. Yalnız özünüz üçün sildiyiniz mesajlar isə ancaq tətbiq yenidən quraşdırıldıqdan sonra qayıdır.
 old_ask_text	Köhnə mesajlarım itib. Söhbətimizi mənə yenidən göndərə bilərsən?

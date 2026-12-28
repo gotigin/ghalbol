@@ -150,7 +150,6 @@ save_display_name	Londoloza igama lokubonisa
 nav_show_key	Bonisa ukhiye oyimfihlo
 nav_change_password	Shintsha iphasiwedi
 disable_biometric_unlock	Vala isigxivizo somunwe
-secret_help	Iphasiwedi yohlelo iyadingeka ukuze ubone imfihlo. Gcina izipele kanye nephasiwedi yakho.
 nav_language	Ulimi — ulimi lokubonisa lwalolu hlelo
 nav_log	Ilogi yohlelo — ukuxilonga kweseshini
 nav_about	Ukutholakala futhi Mayelana
@@ -194,6 +193,7 @@ notify_voice_message	Umlayezo wezwi
 notify_file	Ifayela
 notify_open_app	Vula i-GhalBol
 notify_incoming_call	Ikholi engenayo
+notify_missed_call	Ikholi ephuthiwe
 notify_calling	U-{name} uyashaya
 notify_calling_tap_desktop	U-{name} uyashaya — thepha ukuze uphendule ku-GhalBol
 notify_unlock_to_receive	Faka iphasiwedi yakho ukuze uthole imilayezo
@@ -405,15 +405,13 @@ copy_who	Ubani ongafinyelela kuyo
 copy_google_who	I-Google igcina ikhophi kodwa ayikwazi ukuyivula. I-Google iyabona ukuthi usebenzisa i-GhalBol.
 copy_know	Kuhle ukwazi
 copy_google_know	Ifoni yenza ikhophi yona ngokwayo, kaningi kakhulu kanye emahoreni ambalwa.
-copy_file	Ifayela ozigcinela lona
-copy_file_body	Uligcina lapho uthanda khona, isibonelo ekhompyutheni noma ku-USB.
+copy_file	Ifayela elinephasiwedi
 copy_file_need	Ifayela nephasiwedi yakho ye-GhalBol. Lisebenza nakwenye ifoni noma ekhompyutheni.
 copy_file_who	Umuntu onalo kokubili ifayela nephasiwedi yakho kuphela.
 copy_file_know	Abantu obengeza kamuva abekho kulo. Gcina ifayela elisha ngezikhathi ezithile.
 copy_messages	Faka nemilayezo yakho
 copy_messages_body	Uma kungangeni konke, kugcinwa emisha kakhulu. Izithombe nemilayezo yezwi akukho ekhophini. Umlayezo osulwe kuwo wonke umuntu uhlala kuyo kuze kube yikhophi elandelayo.
-copy_advice	Awuqiniseki? Thatha kokubili. Uma okunye kulahleka, usenakho okunye.
-copy_password	Khumbula iphasiwedi yakho. Uyayidinga ukuze uvule ikhophi.
+copy_advice	Awuqiniseki? Thatha okungaphezu kokukodwa. Uma okunye kulahleka, usenakho okunye.
 copy_later	Ungakushintsha lokhu noma nini Ezilungiselelweni.
 copy_keep	Gcina ikhophi yami
 copy_none	Qhubeka ngaphandle kwekhophi
@@ -422,7 +420,7 @@ copy_never	Akukagcinwa lutho
 copy_no_lock	Setha ukukhiya isikrini kule foni. Ngaphandle kwakho, akukho khophi eya ku-Google.
 copy_new_contacts	Oxhumana nabo abengezwe kusukela lapho: {n}. Abekho kulelo fayela.
 copy_save_file	Gcina ifayela elisha
-copy_settings_note	Ikhophi ngayinye ivuleka ngephasiwedi obunayo ngenkathi yenziwa.
+copy_settings_note	Ikhophi ngayinye enephasiwedi ivuleka ngephasiwedi obunayo ngenkathi yenziwa.
 copy_explain	Funda ukuthi ngayinye yenzani
 copy_welcome	Siyakwamukela futhi
 copy_found	Sithole i-akhawunti yakho esipeleni sakho se-Google. Faka iphasiwedi yakho ye-GhalBol ukuze uyivule.
@@ -430,14 +428,15 @@ copy_file_found	Leli yifayela le-akhawunti yakho. Faka iphasiwedi obunayo ngenka
 copy_open	Vula i-akhawunti yami
 copy_use_file	Sebenzisa ifayela le-akhawunti yami
 copy_new_account	Qala nge-akhawunti entsha
-code_title	Ikhodi yokubuyisela
-code_body	Uma ukhohlwa iphasiwedi yakho, le khodi ivula i-akhawunti yakho bese ukhetha iphasiwedi entsha. Yibhale phansi, noma uyilondoloze uyiphrinte.\n\nNoma ubani onale khodi angavula i-akhawunti yakho. Thina asinayo: ngaphandle kwephasiwedi nangaphandle kwekhodi, akekho ongasiza.
-code_save	Londoloza ukuze uphrinte
-code_use	Sebenzisa ikhodi yami yokubuyisela
-code_opens	Ikhodi yakho yokubuyisela ivula i-akhawunti yakho nayo yonke ikhophi yayo ngaphandle kwephasiwedi.
-code_enter	Bhala ikhodi yakho yokubuyisela bese ukhetha iphasiwedi entsha.
-code_no_copy	Ikhodi iyodwa ayibuyisi oxhumana nabo nemilayezo. Uma unefayela le-akhawunti, khetha ifayela kuqala.
-fresh_body	I-akhawunti yakho endala ihlala kule divayisi. Iphasiwedi yayo noma ikhodi yayo yokubuyisela iyayivula futhi.
+key_file	Ifayela elingenayo iphasiwedi
+key_file_body	Liqukethe ukhiye wakho oyimfihlo ne-algorithm yawo njengombhalo ojwayelekile. Lokhu kokubili kuvula i-akhawunti yakho, nanoma ukhohlwe iphasiwedi.
+key_file_who	Noma ubani onaleli fayela angavula i-akhawunti yakho.
+key_file_know	Oxhumana nabo nemilayezo yakho akukho kulo.
+key_save	Londoloza efayeleni
+key_file_found	Leli fayela liqukethe ukhiye wakho oyimfihlo. Khetha iphasiwedi entsha.
+key_opens	Ukhiye wakho oyimfihlo kanye ne-algorithm yawo uvula i-akhawunti yakho nayo yonke ikhophi yayo ngaphandle kwephasiwedi.
+key_no_copy	Ukhiye uwodwa awubuyisi oxhumana nabo nemilayezo. Uma unefayela elinephasiwedi futhi, khetha lelo fayela kuqala.
+fresh_body	I-akhawunti yakho endala ihlala kule divayisi. Iphasiwedi yayo noma ukhiye wayo oyimfihlo uyayivula futhi.
 copy_or_new	Ungavula futhi i-akhawunti yakho endala noma uqale ngentsha.
 old_delete	Susa i-akhawunti endala
 old_delete_body	I-akhawunti yakho endala izosuswa kule divayisi nasesipeleni sakho se-Google. Akekho ongakuhlehlisa lokhu, ngisho nathi. Ifayela le-akhawunti olilondolozile lisayivula.
@@ -455,8 +454,6 @@ contacts_done	Oxhumana nabo abengeziwe: {n}. Asebelapha: {m}.
 contacts_new_person	Oxhumana nabo bazi i-akhawunti yakho endala kuphela. Babhalele futhi usho ukuthi ungubani: babona umuntu omusha, abangamengeza.
 contacts_first	Ukuze uhambe noxhumana nabo, qala ubuyele emuva, vula i-akhawunti yakho endala bese ukhetha okuthi “{export}” Ezilungiselelweni. Lokhu kudinga iphasiwedi yayo noma ukhiye wayo oyimfihlo.
 msg_not_contacts_file	Lelo fayela alinabo oxhumana nabo be-GhalBol.
-msg_code_wrong	Ikhodi ayikalungi. Qhathanisa umugqa {line} nalokho okubhalile.
-msg_code_other	Le khodi ingeyenye i-akhawunti.
 old_ask	Buyisa imilayezo emidala
 old_ask_body	Ingabe ulahlekelwe imilayezo yale ngxoxo, isibonelo ngoba uphinde wafaka uhlelo lokusebenza? Omunye umuntu angakuthumelela yona uma evuma. Izithombe nemilayezo yezwi akubuyi. Imilayezo oyisulele wena kuphela ibuya kuphela ngemva kokuba uhlelo lokusebenza selufakwe futhi.
 old_ask_text	Imilayezo yami emidala ilahlekile. Ungangithumelela ingxoxo yethu futhi?

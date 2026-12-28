@@ -1,13 +1,16 @@
 # Copies of the account
 
-Whoever loses a phone or removes the app gets the account and contacts back, and the messages if they want, without having to know what a private key is. The person chooses; both ways can be on.
+Whoever loses a phone or removes the app gets the account and contacts back, and the messages if they want, without having to know what a private key is. The person chooses; every way can be taken together with the others.
 
 | Way | Where the copy is | How it comes back |
 | --- | --- | --- |
 | **Copy in your Google backup** (Android 9 and later) | Android's backup in the person's own Google account | By itself, when the app is installed again |
-| **A file that you keep** (every platform) | Where the person saves it | **Use my account file** on the first screen, on any device |
+| **A file with a password** (every platform) | Where the person saves it | **Use my account file** on the first screen, on any device, with the password |
+| **A file without a password** (every platform) | Where the person saves it | The same button, with a new password. It holds only the private key and its algorithm, readable by anyone who has it ([IDENTITY.md](IDENTITY.md#a-file-without-a-password)) |
 
 We never get a copy. Our servers have no part in it.
+
+The rest of this page is about the first two.
 
 ## What is in it
 
@@ -15,7 +18,7 @@ We never get a copy. Our servers have no part in it.
 - Contacts, and the settings that belong to a person rather than a device.
 - Messages, when **Include your messages** is on (it is unless switched off). Texts, edits, reactions, and the entries of voice notes and files, but not the sound or the file itself. A large file that was still on its way does not go on after the copy is put back: its sender sees that it is no longer available and can send it again.
 
-Contacts, settings and messages are sealed with the key that also seals the files on the device ([DESIGN.md](DESIGN.md)). It comes from the private key and its algorithm, so those two alone open a copy, without its password: **Forgot password?** on the same screen asks for them, or for the [recovery code](IDENTITY.md#recovery-code), which is both in one, and for a new password.
+Contacts, settings and messages are sealed with the key that also seals the files on the device ([DESIGN.md](DESIGN.md)). It comes from the private key and its algorithm, so those two alone open a copy, without its password: **Forgot password?** on the same screen asks for them, typed, pasted or as the file without a password, and for a new password. The key alone brings back no contacts and no messages, so on a new device the file with a password or the Google copy is opened first; the page says so.
 
 A file can also be chosen on **Forgot password?** while the account is still on the device, when the older password of the file is known. The person can pass the choice of copies with one tap; that switches nothing off.
 

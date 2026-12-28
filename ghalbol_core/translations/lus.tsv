@@ -150,7 +150,6 @@ save_display_name	Hming lantir dah tha
 nav_show_key	Private key entir
 nav_change_password	Password thlak
 disable_biometric_unlock	Kutzungpui hniak tih thi
-secret_help	Thuruk en turin app password a ngai. Backup chu i password nen dah dun rawh.
 nav_language	Ṭawng — he app ṭawng lantir
 nav_log	App log — session chhinchhiahna
 nav_about	Awmna leh chungchang
@@ -194,6 +193,7 @@ notify_voice_message	Aw thuchah
 notify_file	File
 notify_open_app	GhalBol hawng
 notify_incoming_call	Call lo lut
+notify_missed_call	Call chhan loh
 notify_calling	{name} in a call che
 notify_calling_tap_desktop	{name} in a call che — GhalBol-ah chhang turin hmet rawh
 notify_unlock_to_receive	Thuchah dawng turin i password ziak rawh
@@ -405,15 +405,13 @@ copy_who	Tuin nge hmu thei ang
 copy_google_who	Google hian copy a vawng a, mahse a hawng thei lo. GhalBol i hmang tih Google-in a hmu thei.
 copy_know	Hriat a tha
 copy_google_know	Phone hian copy chu amahin a siam a, darkar engemaw zat danah vawi khat a ni ber.
-copy_file	I vawn tur file
-copy_file_body	I duhna hmunah i dah thei, entirnan computer emaw USB-ah.
+copy_file	Password nei file
 copy_file_need	File leh i GhalBol password. Phone dang emaw computer-ah pawh a thawk.
 copy_file_who	File leh i password nei kawp chauh.
 copy_file_know	A hnua i dah belhte chu a chhungah an awm lo. A chang changin file thar dah rawh.
 copy_messages	I message-te telh rawh
 copy_messages_body	A leng vek lo a nih chuan a thar ber berte vawn a ni. Thlalak leh aw message-te chu copy-ah an awm lo. Mi zawng tana paih message chu copy dawt leh thlengin a awm reng ang.
-copy_advice	I chiang lo em? Pahnihin la rawh. Pakhat a bo pawhin a dang i nei cheu ang.
-copy_password	I password hre reng rawh. Copy hawng turin i mamawh.
+copy_advice	I chiang lo em? Pakhat aia tam la rawh. Pakhat a bo pawhin a dang i nei cheu ang.
 copy_later	Hei hi engtik lai pawhin Remkhawh-ah i thlak thei.
 copy_keep	Ka copy vawng rawh
 copy_none	Copy tel lovin chhunzawm rawh
@@ -422,7 +420,7 @@ copy_never	Engmah dah a la ni lo
 copy_no_lock	He phone-ah hian screen lock dah rawh. A awm loh chuan copy pakhat mah Google-ah a kal lo.
 copy_new_contacts	Chuta ṭanga dah belh contact-te: {n}. Chu file-ah chuan an awm lo.
 copy_save_file	File thar dah rawh
-copy_settings_note	Copy tin chu siam laia i password neihin a hawng thei.
+copy_settings_note	Password nei copy tin chu siam laia i password neihin a hawng thei.
 copy_explain	A tin tinin an thil tih chhiar rawh
 copy_welcome	Lo kir leh rawh, kan lo lawm che
 copy_found	I account chu i Google backup-ah kan hmu. Hawng turin i GhalBol password ziak rawh.
@@ -430,14 +428,15 @@ copy_file_found	Hei hi i account file a ni. I dah laia i password neih kha ziak 
 copy_open	Ka account hawng rawh
 copy_use_file	Ka account file hmang rawh
 copy_new_account	Account thar nen ṭan rawh
-code_title	Recovery code
-code_body	I password i theihnghilh chuan, he code hian i account a hawng a, password thar i thlang ang. Ziak rawh, a nih loh leh save la print rawh.\n\nTupawh code nei chuan i account an hawng thei. Keini chuan kan nei lo: password leh code tel lo chuan tuman an ṭanpui thei lo.
-code_save	Print turin save rawh
-code_use	Ka recovery code hmang rawh
-code_opens	I recovery code hian password tel lovin i account leh a copy zawng zawng a hawng.
-code_enter	I recovery code ziak la, password thar thlang rawh.
-code_no_copy	Code chauh hian contact leh message a rawn kir leh tir lo. Account file i neih chuan, file kha thlang hmasa rawh.
-fresh_body	I account hlui chu he device-ah hian a awm reng ang. A password emaw a recovery code emaw-in a hawng leh thei ang.
+key_file	Password nei lo file
+key_file_body	I private key leh a algorithm chu thu pangngaiin a awm. Chu pahnih chuan i account a hawng, i password i theihnghilh pawhin.
+key_file_who	He file nei apiang hian i account an hawng thei.
+key_file_know	I contact leh message-te chu a chhungah an awm lo.
+key_save	File-ah dah tha rawh
+key_file_found	He file hian i private key a keng. Password thar thlang rawh.
+key_opens	I private key leh a algorithm hian password tel lovin i account leh a copy zawng zawng a hawng.
+key_no_copy	Key chauh hian contact leh message a rawn kir leh tir lo. Password nei file i neih bawk chuan, chu file chu thlang hmasa rawh.
+fresh_body	I account hlui chu he device-ah hian a awm reng ang. A password emaw a private key emaw-in a hawng leh thei ang.
 copy_or_new	I account hlui i hawng leh thei a, a thar nen pawh i ṭan thei.
 old_delete	Account hlui paih rawh
 old_delete_body	I account hlui chu he device leh i Google backup aṭangin paih a ni ang. Tuman an let leh thei lo, keini pawh kan thei lo. I account file dahṭhat chuan a hawng thei tho ang.
@@ -455,8 +454,6 @@ contacts_done	Contact dah belh: {n}. Hetah awm tawh: {m}.
 contacts_new_person	I contact-te hian i account hlui chauh an hria. Hnenah ziak la, tu nge i nih hrilh rawh: mi thar an hmu ang a, an dah belh thei ang.
 contacts_first	I contact-te hruai tur chuan kir leh hmasa la, i account hlui hawng la, Remkhawh-ah “{export}” thlang rawh. Hemi atan hian a password emaw a private key emaw a ngai.
 msg_not_contacts_file	Chu file-ah chuan GhalBol contact a awm lo.
-msg_code_wrong	Code a la dik lo. Line {line} hi i ziah nen khaikhin rawh.
-msg_code_other	He code hi account dang ta a ni.
 old_ask	Message hlui te lak lehna
 old_ask_body	He chat-a message te hi i hloh em, entirnan app i install leh avangin? Mi dang chuan a remtih chuan a rawn thawn thei che. Thlalak leh aw message te an kir leh lo. Nangmah tan chauha i paih message te chu app install leh hnuah chauh an kir leh ang.
 old_ask_text	Ka message hlui te a bo vek. Kan chat kha min rawn thawn leh thei em?

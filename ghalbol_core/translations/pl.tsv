@@ -150,7 +150,6 @@ save_display_name	Zapisz nazwę wyświetlaną
 nav_show_key	Pokaż klucz prywatny
 nav_change_password	Zmień hasło
 disable_biometric_unlock	Wyłącz odcisk palca
-secret_help	Aby zobaczyć sekret, potrzebne jest hasło aplikacji. Przechowuj kopie zapasowe razem z hasłem.
 nav_language	Język — język wyświetlania aplikacji
 nav_log	Dziennik aplikacji — diagnostyka sesji
 nav_about	Dostępność i informacje
@@ -194,6 +193,7 @@ notify_voice_message	Wiadomość głosowa
 notify_file	Plik
 notify_open_app	Otwórz GhalBol
 notify_incoming_call	Połączenie przychodzące
+notify_missed_call	Nieodebrane połączenie
 notify_calling	{name} dzwoni
 notify_calling_tap_desktop	{name} dzwoni — dotknij, aby odebrać w GhalBol
 notify_unlock_to_receive	Wpisz hasło, aby odbierać wiadomości
@@ -405,15 +405,13 @@ copy_who	Kto mógłby się do niej dostać
 copy_google_who	Google przechowuje kopię, ale nie może jej otworzyć. Google widzi, że używasz GhalBol.
 copy_know	Warto wiedzieć
 copy_google_know	Telefon robi kopię sam, najwyżej co kilka godzin.
-copy_file	Plik, który przechowujesz
-copy_file_body	Zapisujesz go, gdzie chcesz, na przykład na komputerze lub pendrivie.
+copy_file	Plik z hasłem
 copy_file_need	Pliku i hasła do GhalBol. Działa też na innym telefonie lub komputerze.
 copy_file_who	Tylko ktoś, kto ma i plik, i Twoje hasło.
 copy_file_know	Osób dodanych później w nim nie ma. Od czasu do czasu zapisz nowy plik.
 copy_messages	Dołącz swoje wiadomości
 copy_messages_body	Jeśli wszystko się nie zmieści, zostaną najnowsze. Zdjęć i wiadomości głosowych nie ma w kopii. Wiadomość usunięta dla wszystkich zostaje w niej do następnej kopii.
-copy_advice	Nie masz pewności? Wybierz obie. Gdy jedna zginie, masz jeszcze drugą.
-copy_password	Zapamiętaj swoje hasło. Potrzebujesz go, aby otworzyć kopię.
+copy_advice	Nie masz pewności? Wybierz więcej niż jedną. Gdy jedna zginie, masz jeszcze inną.
 copy_later	Możesz to zmienić w każdej chwili w Ustawieniach.
 copy_keep	Zachowaj moją kopię
 copy_none	Kontynuuj bez kopii
@@ -422,7 +420,7 @@ copy_never	Nic jeszcze nie zapisano
 copy_no_lock	Ustaw blokadę ekranu na tym telefonie. Bez niej kopia nie trafi do Google.
 copy_new_contacts	Kontakty dodane od tego czasu: {n}. Nie ma ich w tym pliku.
 copy_save_file	Zapisz nowy plik
-copy_settings_note	Każda kopia otwiera się hasłem, które było ustawione, gdy powstała.
+copy_settings_note	Każda kopia z hasłem otwiera się hasłem, które było ustawione, gdy powstała.
 copy_explain	Przeczytaj, co robi każda z nich
 copy_welcome	Witaj ponownie
 copy_found	Znaleźliśmy Twoje konto w Twojej kopii zapasowej Google. Wpisz hasło do GhalBol, aby je otworzyć.
@@ -430,14 +428,15 @@ copy_file_found	To jest plik Twojego konta. Wpisz hasło, które było ustawione
 copy_open	Otwórz moje konto
 copy_use_file	Użyj pliku mojego konta
 copy_new_account	Zacznij z nowym kontem
-code_title	Kod odzyskiwania
-code_body	Jeśli zapomnisz hasła, ten kod otworzy Twoje konto i wybierzesz nowe hasło. Zapisz go na kartce albo zapisz w pliku i wydrukuj.\n\nKażdy, kto ma kod, może otworzyć Twoje konto. My go nie mamy: bez hasła i bez kodu nikt nie pomoże.
-code_save	Zapisz do druku
-code_use	Użyj mojego kodu odzyskiwania
-code_opens	Kod odzyskiwania otwiera Twoje konto i każdą jego kopię bez hasła.
-code_enter	Wpisz kod odzyskiwania i wybierz nowe hasło.
-code_no_copy	Sam kod nie przywraca kontaktów i wiadomości. Jeśli masz plik konta, najpierw wybierz plik.
-fresh_body	Twoje stare konto zostanie na tym urządzeniu. Jego hasło lub kod odzyskiwania otworzy je ponownie.
+key_file	Plik bez hasła
+key_file_body	Zawiera Twój klucz prywatny i jego algorytm jako zwykły tekst. Razem otwierają Twoje konto, także gdy zapomnisz hasła.
+key_file_who	Każdy, kto ma ten plik, może otworzyć Twoje konto.
+key_file_know	Twoich kontaktów i wiadomości w nim nie ma.
+key_save	Zapisz w pliku
+key_file_found	Ten plik zawiera Twój klucz prywatny. Wybierz nowe hasło.
+key_opens	Twój klucz prywatny wraz z algorytmem otwiera Twoje konto i każdą jego kopię bez hasła.
+key_no_copy	Sam klucz nie przywraca kontaktów i wiadomości. Jeśli masz też plik z hasłem, najpierw wybierz ten plik.
+fresh_body	Twoje stare konto zostanie na tym urządzeniu. Jego hasło lub klucz prywatny otworzy je ponownie.
 copy_or_new	Możesz ponownie otworzyć stare konto albo zacząć z nowym.
 old_delete	Usuń stare konto
 old_delete_body	Twoje stare konto zostanie usunięte z tego urządzenia i z Twojej kopii zapasowej Google. Nikt nie może tego cofnąć, nawet my. Zapisany przez Ciebie plik konta nadal je otworzy.
@@ -455,8 +454,6 @@ contacts_done	Dodane kontakty: {n}. Już tutaj: {m}.
 contacts_new_person	Twoje kontakty znają tylko twoje stare konto. Napisz do nich i powiedz, kim jesteś: widzą nową osobę, którą mogą dodać.
 contacts_first	Aby zabrać kontakty, najpierw wróć, otwórz stare konto i wybierz „{export}” w Ustawieniach. Potrzebne jest do tego jego hasło lub klucz prywatny.
 msg_not_contacts_file	Ten plik nie zawiera kontaktów GhalBol.
-msg_code_wrong	Kod nie jest jeszcze poprawny. Porównaj wiersz {line} z tym, co masz zapisane.
-msg_code_other	Ten kod należy do innego konta.
 old_ask	Odzyskaj stare wiadomości
 old_ask_body	Wiadomości z tego czatu zniknęły, na przykład po ponownym zainstalowaniu aplikacji? Druga osoba może ci je wysłać, jeśli się zgodzi. Zdjęcia i wiadomości głosowe nie wracają. Wiadomości usunięte tylko u ciebie wracają dopiero po ponownym zainstalowaniu aplikacji.
 old_ask_text	Moje stare wiadomości zniknęły. Czy możesz wysłać mi nasz czat jeszcze raz?

@@ -150,7 +150,6 @@ save_display_name	Pynsah ia ka kyrteng
 nav_show_key	Pyni ka kunji shimet
 nav_change_password	Kylla ktien rieh
 disable_biometric_unlock	Pynlip ia ka shaphlang
-secret_help	Donkam ka ktien rieh app ban peit ia kaei kaba rieh. Buh ia ki jingpynneh lang bad ka ktien rieh jong phi.
 nav_language	Ka ktien — ka ktien ba pyni ha kane ka app
 nav_log	Ka log app — ka jingpeit bniah jong kane ka por
 nav_about	Ka jingdon bad Shaphang
@@ -194,6 +193,7 @@ notify_voice_message	Jingthoh sur
 notify_file	File
 notify_open_app	Plie GhalBol
 notify_incoming_call	Khot ba wan
+notify_missed_call	Khot ba la duh
 notify_calling	{name} u dang khot
 notify_calling_tap_desktop	{name} u dang khot — nion ban jubab ha GhalBol
 notify_unlock_to_receive	Thoh ka ktien rieh jong phi ban ioh ia ki jingthoh
@@ -405,15 +405,13 @@ copy_who	Mano ba lah ban ioh ia ka
 copy_google_who	Google ka buh ia ka copy hynrei kam lah ban plie. Google ka lah ban iohi ba phi pyndonkam ia ka GhalBol.
 copy_know	Ka bha ban tip
 copy_google_know	Ka phone ka shna ia ka copy hi, haduh shisien ha katto katne ki kynta.
-copy_file	Ka file kaba phi buh
-copy_file_body	Buh ha kano kano ka jaka kaba phi mon, kum ha ka computer ne USB.
+copy_file	Ka file kaba don ktien rieh
 copy_file_need	Ka file bad ka ktien rieh GhalBol jong phi. Ka treikam ruh ha kawei pat ka phone ne computer.
 copy_file_who	Tang uba don baroh ar ka file bad ka ktien rieh jong phi.
 copy_file_know	Ki briew kiba phi bsut hadien kim don hapoh. Buh ka file thymmai teng teng.
 copy_messages	Kynthup ia ki message jong phi
 copy_messages_body	Lada kim biang baroh, la buh ia kiba thymmai tam. Ki dur bad ki message ktien kim don ha ka copy. Ka message ba la pyndam na ka bynta baroh ka don hapoh haduh ka copy kaba bud.
-copy_advice	Phim thikna? Shim baroh ar. Lada duh kawei, phi dang don kawei pat.
-copy_password	Kynmaw ia ka ktien rieh jong phi. Phi donkam ia ka ban plie ia ka copy.
+copy_advice	Phim thikna? Shim palat ïa kawei. Lada duh kawei, phi dang don kawei pat.
 copy_later	Phi lah ban pynkylla ia kane man ka por ha Ki jingpynbeit.
 copy_keep	Buh ia ka copy jong nga
 copy_none	Bteng khlem copy
@@ -422,7 +420,7 @@ copy_never	Ym pat buh ei ei
 copy_no_lock	Buh ka screen lock ha kane ka phone. Khlem kata, ym don copy ba leit sha Google.
 copy_new_contacts	Ki kontak ba la bsut naduh kata ka por: {n}. Kim don ha kata ka file.
 copy_save_file	Buh ka file thymmai
-copy_settings_note	Man ka copy ka plie da ka ktien rieh kaba phi don haba la shna ia ka.
+copy_settings_note	Man ka copy kaba don ktien rieh ka plie da ka ktien rieh kaba phi don haba la shna ia ka.
 copy_explain	Pule kaei kaba kawei pa kawei ka leh
 copy_welcome	Khublei ba phi wan phai
 copy_found	Ngi la shem ia ka account jong phi ha ka Google backup jong phi. Thoh ka ktien rieh GhalBol ban plie ia ka.
@@ -430,14 +428,15 @@ copy_file_found	Kane ka dei ka file account jong phi. Thoh ka ktien rieh kaba ph
 copy_open	Plie ia ka account jong nga
 copy_use_file	Pyndonkam ia ka file account jong nga
 copy_new_account	Sdang da ka account thymmai
-code_title	Ka code ban ioh pat
-code_body	Lada phi klet ia ka ktien rieh, kane ka code ka plie ia ka account jong phi bad phi jied ia ka ktien rieh thymmai. Thoh ia ka, lane buh bad print ia ka.\n\nUno uno uba don ia ka code u lah ban plie ia ka account jong phi. Ngi ngim don ia ka: khlem ka ktien rieh bad khlem ka code, ym don ba lah ban iarap.
-code_save	Buh ban print
-code_use	Pyndonkam ia ka code ban ioh pat jong nga
-code_opens	Ka code ban ioh pat jong phi ka plie ia ka account bad ia man ka copy jong ka khlem ka ktien rieh.
-code_enter	Thoh ia ka code ban ioh pat jong phi bad jied ia ka ktien rieh thymmai.
-code_no_copy	Ka code marwei kam wanrah pat ia ki contact bad ki khubor. Lada phi don ka file account, jied nyngkong ia ka file.
-fresh_body	Ka account barim jong phi ka sah ha kane ka device. Ka ktien rieh lane ka code ban ioh pat jong ka kan plie biang ia ka.
+key_file	Ka file kaba khlem ktien rieh
+key_file_body	Ka don ïa ka kunji shimet jong phi bad ka algorithm jong ka kum ka jingthoh kaba lah ban pule. Ki ar ki plie ïa ka account jong phi, wat lada phi klet ïa ka ktien rieh.
+key_file_who	Uno uno uba don ïa kane ka file u lah ban plie ïa ka account jong phi.
+key_file_know	Ki contact bad ki khubor jong phi kim don hapoh ka.
+key_save	Buh ha ka file
+key_file_found	Kane ka file ka don ïa ka kunji shimet jong phi. Jied ïa ka ktien rieh kaba thymmai.
+key_opens	Ka kunji shimet jong phi bad ka algorithm jong ka ka plie ia ka account bad ia man ka copy jong ka khlem ka ktien rieh.
+key_no_copy	Ka kunji marwei kam wanrah pat ia ki contact bad ki khubor. Lada phi don ruh ka file kaba don ktien rieh, jied nyngkong ia kata ka file.
+fresh_body	Ka account barim jong phi ka sah ha kane ka device. Ka ktien rieh lane ka kunji shimet jong ka kan plie biang ia ka.
 copy_or_new	Phi lah ban plie biang ia ka account barim ne sdang da kaba thymmai.
 old_delete	Pyndam ia ka account barim
 old_delete_body	Yn pyndam ia ka account barim jong phi na kane ka device bad na ka Google backup jong phi. Ym don ba lah ban wanphai ia kane, wat ngi ruh em. Ka file account ba phi la buh ka dang lah ban plie ia ka.
@@ -455,8 +454,6 @@ contacts_done	Ki kontak ba la bsut: {n}. La don hangne: {m}.
 contacts_new_person	Ki kontak jong phi ki tip tang ia ka account barim jong phi. Thoh sha ki bad ong uei phi long: ki iohi ia u briew thymmai, uba ki lah ban bsut.
 contacts_first	Ban shim lem ia ki kontak, nyngkong leit pat shadien, plie ia ka account barim bad jied “{export}” ha Ki jingpynbeit. Ka donkam ka ktien rieh lane ka kunji shimet jong ka.
 msg_not_contacts_file	Kata ka file kam don kontak GhalBol.
-msg_code_wrong	Ka code kam pat dei. Ianujor ia ka lain {line} bad kaei kaba phi la thoh.
-msg_code_other	Kane ka code ka dei jong kawei pat ka account.
 old_ask	Ioh pat ia ki message barim
 old_ask_body	Hato phi la duh ia ki message jong kane ka chat, kum ba phi la install biang ia ka app? Uta uwei pat u briew u lah ban phah ia ki sha phi lada u mynjur. Ki dur bad ki message ktien kim wan phai. Ki message ba phi la pyndam tang na ka bynta lade ki wan phai tang hadien ba la install biang ia ka app.
 old_ask_text	Ki message barim jong nga ki la jah. Phi lah ban phah biang ia ka chat jong ngi?

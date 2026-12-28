@@ -150,7 +150,6 @@ save_display_name	Gem visningsnavn
 nav_show_key	Vis privat nøgle
 nav_change_password	Skift adgangskode
 disable_biometric_unlock	Slå fingeraftryk fra
-secret_help	App-adgangskoden kræves for at se hemmeligheden. Opbevar sikkerhedskopier sammen med din adgangskode.
 nav_language	Sprog — visningssprog for appen
 nav_log	App-log — diagnostik for sessionen
 nav_about	Tilgængelighed og Om
@@ -194,6 +193,7 @@ notify_voice_message	Talebesked
 notify_file	Fil
 notify_open_app	Åbn GhalBol
 notify_incoming_call	Indgående opkald
+notify_missed_call	Ubesvaret opkald
 notify_calling	{name} ringer
 notify_calling_tap_desktop	{name} ringer — tryk for at besvare i GhalBol
 notify_unlock_to_receive	Indtast din adgangskode for at modtage beskeder
@@ -405,15 +405,13 @@ copy_who	Hvem kan få fat i den
 copy_google_who	Google gemmer kopien, men kan ikke åbne den. Google kan se, at du bruger GhalBol.
 copy_know	Godt at vide
 copy_google_know	Telefonen laver selv kopien, højst med få timers mellemrum.
-copy_file	En fil, du selv gemmer
-copy_file_body	Du gemmer den, hvor du vil, for eksempel på en computer eller et USB-stik.
+copy_file	En fil med adgangskode
 copy_file_need	Filen og din GhalBol-adgangskode. Den virker også på en anden telefon eller en computer.
 copy_file_who	Kun en, der har både filen og din adgangskode.
 copy_file_know	Personer, du tilføjer senere, er ikke med. Gem en ny fil en gang imellem.
 copy_messages	Tag dine beskeder med
 copy_messages_body	Hvis der ikke er plads til alt, beholdes de nyeste. Fotos og talebeskeder er ikke med i kopien. En besked, der er slettet for alle, bliver i den indtil næste kopi.
-copy_advice	I tvivl? Vælg begge. Mister du den ene, har du stadig den anden.
-copy_password	Husk din adgangskode. Du skal bruge den for at åbne en kopi.
+copy_advice	I tvivl? Vælg mere end én. Mister du den ene, har du stadig en anden.
 copy_later	Du kan altid ændre det i Indstillinger.
 copy_keep	Behold min kopi
 copy_none	Fortsæt uden kopi
@@ -422,22 +420,23 @@ copy_never	Intet gemt endnu
 copy_no_lock	Slå en skærmlås til på denne telefon. Uden den sendes ingen kopi til Google.
 copy_new_contacts	Kontakter tilføjet siden: {n}. De er ikke i den fil.
 copy_save_file	Gem en ny fil
-copy_settings_note	Hver kopi åbnes med den adgangskode, du havde, da den blev lavet.
-copy_explain	Læs, hvad de to gør
+copy_settings_note	Hver kopi med adgangskode åbnes med den adgangskode, du havde, da den blev lavet.
+copy_explain	Læs, hvad hver af dem gør
 copy_welcome	Velkommen tilbage
 copy_found	Vi fandt din konto i din Google-sikkerhedskopi. Indtast din GhalBol-adgangskode for at åbne den.
 copy_file_found	Dette er din kontofil. Indtast den adgangskode, du havde, da du gemte den.
 copy_open	Åbn min konto
 copy_use_file	Brug min kontofil
 copy_new_account	Start med en ny konto
-code_title	Gendannelseskode
-code_body	Hvis du glemmer din adgangskode, åbner denne kode din konto, og du vælger en ny adgangskode. Skriv den ned, eller gem den og print den.\n\nAlle, der har koden, kan åbne din konto. Vi har den ikke: Uden adgangskoden og uden koden kan ingen hjælpe.
-code_save	Gem til print
-code_use	Brug min gendannelseskode
-code_opens	Din gendannelseskode åbner din konto og hver kopi af den uden adgangskoden.
-code_enter	Skriv din gendannelseskode, og vælg en ny adgangskode.
-code_no_copy	Koden alene bringer ikke kontakter og beskeder tilbage. Hvis du har en kontofil, så vælg filen først.
-fresh_body	Din gamle konto bliver på denne enhed. Dens adgangskode eller gendannelseskode åbner den igen.
+key_file	En fil uden adgangskode
+key_file_body	Den indeholder din private nøgle og dens algoritme som almindelig tekst. De to åbner din konto, også hvis du glemmer din adgangskode.
+key_file_who	Alle, der har denne fil, kan åbne din konto.
+key_file_know	Dine kontakter og beskeder er ikke i den.
+key_save	Gem i en fil
+key_file_found	Denne fil indeholder din private nøgle. Vælg en ny adgangskode.
+key_opens	Din private nøgle med dens algoritme åbner din konto og hver kopi af den uden adgangskoden.
+key_no_copy	Nøglen alene bringer ikke kontakter og beskeder tilbage. Hvis du også har en fil med adgangskode, så vælg den fil først.
+fresh_body	Din gamle konto bliver på denne enhed. Dens adgangskode eller private nøgle åbner den igen.
 copy_or_new	Du kan åbne din gamle konto igen eller starte med en ny.
 old_delete	Slet den gamle konto
 old_delete_body	Din gamle konto bliver slettet fra denne enhed og fra din Google-sikkerhedskopi. Ingen kan fortryde det, heller ikke os. En kontofil, som du har gemt, åbner den stadig.
@@ -455,8 +454,6 @@ contacts_done	Kontakter tilføjet: {n}. Allerede her: {m}.
 contacts_new_person	Dine kontakter kender kun din gamle konto. Skriv til dem, og sig, hvem du er: de ser en ny person, som de kan tilføje.
 contacts_first	Hvis du vil have dine kontakter med, så gå først tilbage, åbn din gamle konto, og vælg “{export}” i Indstillinger. Det kræver dens adgangskode eller private nøgle.
 msg_not_contacts_file	Den fil indeholder ingen GhalBol-kontakter.
-msg_code_wrong	Koden er ikke rigtig endnu. Sammenlign linje {line} med det, du skrev ned.
-msg_code_other	Denne kode hører til en anden konto.
 old_ask	Få gamle beskeder tilbage
 old_ask_body	Har du mistet beskederne i denne chat, for eksempel fordi du har installeret appen igen? Den anden person kan sende dem til dig, hvis vedkommende siger ja. Fotos og talebeskeder kommer ikke tilbage. Beskeder, som du kun har slettet for dig selv, kommer kun tilbage, når appen er blevet installeret igen.
 old_ask_text	Mine gamle beskeder er væk. Kan du sende mig vores chat igen?

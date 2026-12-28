@@ -150,7 +150,6 @@ save_display_name	Kaydi magaca muuqda
 nav_show_key	Muuji furaha gaarka ah
 nav_change_password	Beddel erayga sirta
 disable_biometric_unlock	Dami faraha
-secret_help	Erayga sirta ee app-ka ayaa loo baahan yahay si sirta loo arko. Kaydadka la hay erayga sirta.
 nav_language	Luqadda — luqadda lagu muujiyo app-kan
 nav_log	Diiwaanka app-ka — baaritaanka fadhiga
 nav_about	Helitaanka iyo Ku saabsan
@@ -194,6 +193,7 @@ notify_voice_message	Fariin cod
 notify_file	Fayl
 notify_open_app	Fur GhalBol
 notify_incoming_call	Wicitaan soo galaya
+notify_missed_call	Wicitaan laga dhaafay
 notify_calling	{name} ayaa ku soo wacaya
 notify_calling_tap_desktop	{name} ayaa ku soo wacaya — taabo si aad uga jawaabto GhalBol
 notify_unlock_to_receive	Qor erayga sirta si aad u hesho fariimaha
@@ -405,15 +405,13 @@ copy_who	Yaa heli kara
 copy_google_who	Google way haysaa koobiga laakiin ma furi karto. Google way arki kartaa inaad isticmaasho GhalBol.
 copy_know	Way fiican tahay inaad ogaato
 copy_google_know	Telefoonku iskiis ayuu koobiga u sameeyaa, ugu badnaan dhowrkii saacadoodba mar.
-copy_file	Fayl aad adigu haysato
-copy_file_body	Waxaad ku kaydisaa meeshaad rabto, tusaale ahaan kombiyuutar ama USB.
+copy_file	Fayl leh erayga sirta
 copy_file_need	Faylka iyo erayga sirta ee GhalBol. Wuxuu sidoo kale ka shaqeeyaa telefoon kale ama kombiyuutar.
 copy_file_who	Kaliya qof haysta faylka iyo eraygaaga sirta labadaba.
 copy_file_know	Dadka aad hadhow ku darto kuma jiraan. Mararka qaarkood kaydi fayl cusub.
 copy_messages	Ku dar fariimahaaga
 copy_messages_body	Haddii aanay wada geli karin, kuwa ugu cusub ayaa la hayaa. Sawirrada iyo fariimaha codku kuma jiraan koobiga. Fariin qof walba laga tirtiray way ku sii jirtaa ilaa koobiga xiga.
-copy_advice	Ma hubtid? Labadaba qaado. Haddii mid lumo, kan kale wali waad haysataa.
-copy_password	Xusuusnow eraygaaga sirta. Waad u baahan tahay si aad koobi u furto.
+copy_advice	Ma hubtid? Qaado wax ka badan mid. Haddii mid lumo, mid kale wali waad haysataa.
 copy_later	Waqti kasta waad ka beddeli kartaa Dejinta.
 copy_keep	Hay koobigayga
 copy_none	Ku sii wad koobi la'aan
@@ -422,7 +420,7 @@ copy_never	Weli waxba lama kaydin
 copy_no_lock	Telefoonkan ku samee qufulka shaashadda. La'aantiis, koobi uma tago Google.
 copy_new_contacts	Xiriirrada la daray tan iyo markaas: {n}. Kuma jiraan faylkaas.
 copy_save_file	Kaydi fayl cusub
-copy_settings_note	Koobi kasta wuxuu ku furmaa erayga sirta ee aad lahayd markii la sameeyey.
+copy_settings_note	Koobi kasta oo leh erayga sirta wuxuu ku furmaa erayga sirta ee aad lahayd markii la sameeyey.
 copy_explain	Akhri waxa mid walba qabto
 copy_welcome	Ku soo dhawoow mar kale
 copy_found	Waxaan akoonkaaga ka helnay kaydkaaga Google. Geli erayga sirta ee GhalBol si aad u furto.
@@ -430,14 +428,15 @@ copy_file_found	Kani waa faylka akoonkaaga. Geli erayga sirta ee aad lahayd mark
 copy_open	Fur akoonkayga
 copy_use_file	Isticmaal faylka akoonkayga
 copy_new_account	Ku bilow akoon cusub
-code_title	Koodhka soo celinta
-code_body	Haddii aad ilowdo eraygaaga sirta ah, koodhkani wuxuu furaa akoonkaaga, waxaadna dooranaysaa eray sir ah oo cusub. Qor, ama kaydi oo daabac.\n\nQof kasta oo haysta koodhka wuu furi karaa akoonkaaga. Annagu ma hayno: la'aanta erayga sirta iyo koodhka, cidna ma caawin karto.
-code_save	U kaydi daabacaad
-code_use	Isticmaal koodhkayga soo celinta
-code_opens	Koodhkaaga soo celintu wuxuu furaa akoonkaaga iyo koobi kasta oo ka mid ah la'aanta erayga sirta.
-code_enter	Qor koodhkaaga soo celinta oo dooro eray sir ah oo cusub.
-code_no_copy	Koodhka keligiis ma soo celiyo xiriirrada iyo fariimaha. Haddii aad hayso faylka akoonka, marka hore dooro faylka.
-fresh_body	Akoonkaagii hore wuxuu ku hadhayaa qalabkan. Eraygiisa sirta ah ama koodhkiisa soo celinta ayaa mar kale furaya.
+key_file	Fayl aan lahayn erayga sirta
+key_file_body	Waxaa ku jira furahaaga gaarka ah iyo algorithm-kiisa oo qoraal caadi ah. Labaduba waxay furaan akoonkaaga, xitaa haddaad ilowdo erayga sirta.
+key_file_who	Qof kasta oo haysta faylkan wuu furi karaa akoonkaaga.
+key_file_know	Xiriirradaada iyo fariimahaagu kuma jiraan.
+key_save	Ku kaydi fayl
+key_file_found	Faylkan waxaa ku jira furahaaga gaarka ah. Dooro eray sir oo cusub.
+key_opens	Furahaaga gaarka ah iyo algorithm-kiisu waxay furaan akoonkaaga iyo koobi kasta oo ka mid ah la'aanta erayga sirta.
+key_no_copy	Furaha keligiis ma soo celiyo xiriirrada iyo fariimaha. Haddii aad sidoo kale hayso fayl leh erayga sirta, marka hore dooro faylkaas.
+fresh_body	Akoonkaagii hore wuxuu ku hadhayaa qalabkan. Eraygiisa sirta ah ama furihiisa gaarka ah ayaa mar kale furaya.
 copy_or_new	Waad furi kartaa akoonkaagii hore mar kale ama mid cusub ku bilaabi kartaa.
 old_delete	Tirtir akoonkii hore
 old_delete_body	Akoonkaagii hore waa laga tirtiri doonaa qalabkan iyo kaydkaaga Google. Cidna dib uma celin karto, xitaa annagu. Faylka akoonka ee aad kaydsatay weli wuu furayaa.
@@ -455,8 +454,6 @@ contacts_done	Xiriirada la daray: {n}. Horeba halkan u joogay: {m}.
 contacts_new_person	Xiriiradaadu waxay garanayaan oo keliya akoonkaagii hore. U qor oo u sheeg cidda aad tahay: waxay arkayaan qof cusub, oo ay ku dari karaan.
 contacts_first	Si aad xiriiradaada u qaadato, marka hore dib u noqo, fur akoonkaagii hore oo Dejinta ka dooro “{export}”. Tani waxay u baahan tahay eraygiisa sirta ah ama furihiisa gaarka ah.
 msg_not_contacts_file	Faylkaas ma hayo xiriiro GhalBol ah.
-msg_code_wrong	Koodhku weli sax ma aha. Isbarbar dhig sadarka {line} iyo waxaad qortay.
-msg_code_other	Koodhkani wuxuu leeyahay akoon kale.
 old_ask	Soo celi fariimihii hore
 old_ask_body	Ma lumisay fariimaha sheekadan, tusaale ahaan maxaa yeelay app-ka ayaad mar kale rakibtay? Qofka kale ayaa kuu soo diri kara haddii uu oggolaado. Sawirrada iyo fariimaha codka ma soo noqdaan. Fariimaha aad adiga oo keliya iska tirtirtay waxay soo noqdaan oo keliya marka app-ka mar kale la rakibo.
 old_ask_text	Fariimihii hore way iga lumeen. Ma ii soo diri kartaa sheekadeennii mar kale?

@@ -150,7 +150,6 @@ save_display_name	Ajiye sunan nuni
 nav_show_key	Nuna maɓallin sirri
 nav_change_password	Canza kalmar wucewa
 disable_biometric_unlock	Kashe sawun yatsa
-secret_help	Ana buƙatar kalmar wucewar manhaja don ganin sirrin. Ajiye madadi tare da kalmar wucewarka.
 nav_language	Harshe — harshen nuni na wannan manhaja
 nav_log	Bayanan manhaja — binciken wannan zama
 nav_about	Samuwa da Game da
@@ -194,6 +193,7 @@ notify_voice_message	Saƙon murya
 notify_file	Fayil
 notify_open_app	Buɗe GhalBol
 notify_incoming_call	Kira mai shigowa
+notify_missed_call	Kiran da aka rasa
 notify_calling	{name} yana kira
 notify_calling_tap_desktop	{name} yana kira — taɓa don amsawa a GhalBol
 notify_unlock_to_receive	Shigar da kalmar wucewarka don karɓar saƙonni
@@ -405,15 +405,13 @@ copy_who	Wa zai iya samunsa
 copy_google_who	Google na adana kwafin amma ba ya iya buɗe shi. Google na iya ganin kana amfani da GhalBol.
 copy_know	Yana da kyau ka sani
 copy_google_know	Wayar tana yin kwafin da kanta, a mafi yawa sau ɗaya cikin 'yan sa'o'i.
-copy_file	Fayil da kake ajiyewa
-copy_file_body	Kana ajiye shi inda kake so, misali a kwamfuta ko USB.
+copy_file	Fayil mai kalmar wucewa
 copy_file_need	Fayil ɗin da kalmar wucewarka ta GhalBol. Yana aiki a wata waya ko kwamfuta ma.
 copy_file_who	Sai wanda yake da fayil ɗin da kuma kalmar wucewarka.
 copy_file_know	Mutanen da ka ƙara daga baya ba sa ciki. Riƙa ajiye sabon fayil lokaci zuwa lokaci.
 copy_messages	Haɗa da saƙonninka
 copy_messages_body	Idan ba duka suka shiga ba, ana riƙe sababbi. Hotuna da saƙonnin murya ba sa cikin kwafin. Saƙon da aka share wa kowa yana nan a ciki har zuwa kwafi na gaba.
-copy_advice	Ba ka da tabbas? Ɗauki duka biyun. Idan ɗaya ya ɓace, kana da ɗayan.
-copy_password	Ka tuna kalmar wucewarka. Kana buƙatarta don buɗe kwafi.
+copy_advice	Ba ka da tabbas? Ɗauki fiye da ɗaya. Idan ɗaya ya ɓace, kana da wani.
 copy_later	Kana iya canza wannan a kowane lokaci a Saituna.
 copy_keep	Ajiye kwafina
 copy_none	Ci gaba ba tare da kwafi ba
@@ -422,7 +420,7 @@ copy_never	Ba a ajiye komai ba tukuna
 copy_no_lock	Saita makullin allo a wannan wayar. Idan babu shi, babu kwafin da ke zuwa Google.
 copy_new_contacts	Lambobin da aka ƙara tun daga lokacin: {n}. Ba sa cikin wannan fayil.
 copy_save_file	Ajiye sabon fayil
-copy_settings_note	Kowane kwafi yana buɗewa da kalmar wucewar da kake da ita lokacin da aka yi shi.
+copy_settings_note	Kowane kwafi mai kalmar wucewa yana buɗewa da kalmar wucewar da kake da ita lokacin da aka yi shi.
 copy_explain	Karanta abin da kowanne yake yi
 copy_welcome	Barka da dawowa
 copy_found	Mun sami asusunka a madadin Google naka. Shigar da kalmar wucewarka ta GhalBol don buɗe shi.
@@ -430,14 +428,15 @@ copy_file_found	Wannan shi ne fayil ɗin asusunka. Shigar da kalmar wucewar da k
 copy_open	Buɗe asusuna
 copy_use_file	Yi amfani da fayil ɗin asusuna
 copy_new_account	Fara da sabon asusu
-code_title	Lambar dawo da asusu
-code_body	Idan ka manta kalmar wucewarka, wannan lambar tana buɗe asusunka, sai ka zaɓi sabuwar kalmar wucewa. Rubuta ta, ko ka adana ta ka buga ta.\n\nDuk wanda yake da lambar zai iya buɗe asusunka. Mu ba mu da ita: ba tare da kalmar wucewa ba kuma ba tare da lambar ba, ba wanda zai iya taimako.
-code_save	Adana don bugawa
-code_use	Yi amfani da lambar dawo da asusuna
-code_opens	Lambar dawo da asusunka tana buɗe asusunka da kowane kwafinsa ba tare da kalmar wucewa ba.
-code_enter	Rubuta lambar dawo da asusunka ka zaɓi sabuwar kalmar wucewa.
-code_no_copy	Lambar kaɗai ba ta dawo da lambobin mutane da saƙonni. Idan kana da fayil ɗin asusu, fara zaɓar fayil ɗin.
-fresh_body	Tsohon asusunka yana nan a wannan na'urar. Kalmar wucewarsa ko lambar dawo da shi za ta sake buɗe shi.
+key_file	Fayil marar kalmar wucewa
+key_file_body	Yana ɗauke da maɓallin sirrinka da algoridim ɗinsa a rubutu na fili. Su biyun suna buɗe asusunka, ko da ka manta kalmar wucewarka.
+key_file_who	Duk wanda yake da wannan fayil zai iya buɗe asusunka.
+key_file_know	Lambobin mutanenka da saƙonninka ba sa cikinsa.
+key_save	Ajiye a fayil
+key_file_found	Wannan fayil yana ɗauke da maɓallin sirrinka. Zaɓi sabuwar kalmar wucewa.
+key_opens	Maɓallin sirrinka tare da algoridim ɗinsa yana buɗe asusunka da kowane kwafinsa ba tare da kalmar wucewa ba.
+key_no_copy	Maɓallin kaɗai ba ya dawo da lambobin mutane da saƙonni. Idan kana da fayil mai kalmar wucewa ma, fara zaɓar wannan fayil ɗin.
+fresh_body	Tsohon asusunka yana nan a wannan na'urar. Kalmar wucewarsa ko maɓallin sirrinsa zai sake buɗe shi.
 copy_or_new	Za ka iya sake buɗe tsohon asusunka ko ka fara da sabo.
 old_delete	Share tsohon asusu
 old_delete_body	Za a share tsohon asusunka daga wannan na'urar da kuma madadin Google naka. Ba wanda zai iya mayar da wannan, ko mu ma. Fayil ɗin asusu da ka ajiye zai iya buɗe shi har yanzu.
@@ -455,8 +454,6 @@ contacts_done	Lambobin da aka ƙara: {n}. Suna nan tun da: {m}.
 contacts_new_person	Abokan hulɗarka sun san tsohon asusunka ne kawai. Ka rubuta musu ka faɗi ko kai wane ne: za su ga sabon mutum, wanda za su iya ƙarawa.
 contacts_first	Don tafiya da lambobin sadarwarka, da farko ka koma baya, buɗe tsohon asusunka ka zaɓi “{export}” a Saituna. Ana buƙatar kalmar wucewarsa ko maɓallin sirrinsa.
 msg_not_contacts_file	Wannan fayil ba shi da lambobin sadarwa na GhalBol.
-msg_code_wrong	Lambar ba ta yi daidai ba tukuna. Kwatanta layi {line} da abin da ka rubuta.
-msg_code_other	Wannan lambar ta wani asusu ce.
 old_ask	Dawo da tsofaffin saƙonni
 old_ask_body	Ka rasa saƙonnin wannan hira, misali saboda ka sake shigar da manhajar? Ɗayan mutumin zai iya aika maka su idan ya yarda. Hotuna da saƙonnin murya ba sa dawowa. Saƙonnin da ka goge wa kanka kawai suna dawowa ne kawai bayan an sake shigar da manhajar.
 old_ask_text	Tsofaffin saƙonnina sun ɓace. Za ka iya sake aiko mini hirarmu?
