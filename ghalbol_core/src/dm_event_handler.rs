@@ -624,6 +624,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -825,6 +826,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -1000,6 +1002,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -1604,6 +1607,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(
@@ -1678,6 +1682,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         let line = StoredChatLine {
@@ -1749,6 +1754,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(
@@ -1903,6 +1909,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(

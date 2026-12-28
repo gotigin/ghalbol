@@ -350,6 +350,7 @@
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();
