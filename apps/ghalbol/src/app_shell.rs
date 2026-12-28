@@ -109,6 +109,10 @@ impl App {
         let by_key = key_file || ((exists || copy) && self.use_key);
         // "Forgot password?" first says what is possible.
         let forgot = (exists || copy) && self.forgot && !by_key;
+        let asks_same = exists && !by_key && !forgot && !choosing && !self.confirm_delete;
+        let other = asks_same && self.other_account;
+        // Not for somebody who was handed the phone with one chat open.
+        let show_other = asks_same && !other && !self.only_chat && host::other_account_here(&self.namespace);
         // Deleting asks first: the private key must be saved, or nothing opens again.
         let deleting = exists && self.confirm_delete;
         // The account that Google gave back can be deleted as well, without its password.
@@ -130,6 +134,8 @@ impl App {
         let chosen = setup || by_key;
         let mut hint = if choosing {
             i18n::tr("accounts_choose")
+        } else if other {
+            i18n::tr("other_account")
         } else if deleting {
             i18n::tr("delete_identity_warning")
         } else if deleting_copy {
@@ -165,7 +171,7 @@ impl App {
         }
         // The account that was left just now comes back with "Back".
         let undo = creating && self.left_an_old_one();
-        let mode = i18n::tr(if choosing || by_key || deleting || deleting_copy || forgot || undo {
+        let mode = i18n::tr(if choosing || other || by_key || deleting || deleting_copy || forgot || undo {
             "back"
         } else if exists || copy {
             "forgot_password"
@@ -178,7 +184,7 @@ impl App {
         // Not for somebody who was handed the phone with one chat open.
         let show_new = (copy && !by_key && !deleting_copy) || (exists && forgot && !self.only_chat);
         // Somebody who was handed the phone with one chat open gets here with **Unlock**.
-        let show_delete = !choosing && (exists || from_google) && !by_key && !forgot && !self.only_chat;
+        let show_delete = !choosing && !other && (exists || from_google) && !by_key && !forgot && !self.only_chat;
         let delete = i18n::tr(if from_google { "old_delete" } else { "delete_identity" });
         // Most people never need to know that there is a key, or an algorithm.
         let show_advanced = creating && !self.choose_algorithm;
@@ -217,6 +223,7 @@ impl App {
             (ids!(again_row), chosen),
             (ids!(unlock_button), !forgot && !deleting_copy && !choosing),
             (ids!(own_key_button), forgot),
+            (ids!(other_account_button), show_other),
             (ids!(delete_export_button), deleting && !self.only_chat),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);
@@ -227,7 +234,7 @@ impl App {
         self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
         // One "Back" at a time: here it leads back to the password.
         let can_leave = self.only_chat || self.account_file.is_some();
-        self.ui.widget(cx, ids!(only_back_button)).set_visible(cx, can_leave && !by_key && !deleting && !forgot && !choosing);
+        self.ui.widget(cx, ids!(only_back_button)).set_visible(cx, can_leave && !by_key && !deleting && !forgot && !choosing && !other);
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
         self.ui.widget(cx, ids!(advanced_button)).set_visible(cx, show_advanced);
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
@@ -517,7 +524,7 @@ impl App {
             self.close_unlock_question(cx);
             return true;
         }
-        if !self.accounts.is_empty() {
+        if self.other_account || !self.accounts.is_empty() {
             clear_exit_back_arm();
             self.reset_unlock_screen(cx);
             return true;
@@ -1051,6 +1058,7 @@ impl App {
     /// Forget the typed password and private key, on screen and in memory.
     pub(crate) fn clear_unlock_fields(&mut self, cx: &mut Cx) {
         self.accounts.clear();
+        self.other_account = false;
         self.password.clear();
         self.secret.clear();
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
@@ -1121,6 +1129,7 @@ impl App {
             relock_only,
             opens_what_is_here,
             self.left_account,
+            self.other_account,
         ) {
             self.show_identity_status(cx, &i18n::tr("still_unlocking"));
         }

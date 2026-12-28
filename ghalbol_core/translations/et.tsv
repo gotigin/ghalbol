@@ -416,6 +416,7 @@ key_opens	Teie privaatvõti koos algoritmiga avab teie konto ja kõik selle koop
 key_no_copy	Võti üksi ei too kontakte ja sõnumeid tagasi. Kui teil on ka parooliga fail, valige kõigepealt see.
 fresh_body	Teie vana konto jääb sellesse seadmesse. Selle parool või privaatvõti avab selle uuesti.
 copy_or_new	Võite avada oma vana konto uuesti või alustada uuega.
+other_account	Teine konto selles seadmes
 accounts_choose	See parool avab mitu kontot. Valige üks.
 account_used	Viimati kasutatud: {when}
 old_delete	Kustuta vana konto

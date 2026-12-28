@@ -416,6 +416,7 @@ key_opens	Kunci peribadi anda dengan algoritmanya membuka akaun anda dan setiap 
 key_no_copy	Kunci sahaja tidak mengembalikan kenalan dan mesej. Jika anda juga ada fail dengan kata laluan, pilih fail itu dahulu.
 fresh_body	Akaun lama anda kekal pada peranti ini. Kata laluan atau kunci peribadinya akan membukanya semula.
 copy_or_new	Anda boleh membuka semula akaun lama anda atau mula dengan yang baharu.
+other_account	Akaun lain pada peranti ini
 accounts_choose	Kata laluan ini membuka lebih daripada satu akaun. Pilih satu.
 account_used	Kali terakhir digunakan: {when}
 old_delete	Padam akaun lama

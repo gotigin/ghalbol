@@ -416,6 +416,7 @@ key_opens	Ihr privater Schlüssel mit seinem Algorithmus öffnet Ihr Konto und j
 key_no_copy	Der Schlüssel allein bringt Kontakte und Nachrichten nicht zurück. Wenn Sie auch eine Datei mit Passwort haben, wählen Sie zuerst diese Datei.
 fresh_body	Ihr altes Konto bleibt auf diesem Gerät. Sein Passwort oder sein privater Schlüssel öffnet es wieder.
 copy_or_new	Sie können Ihr altes Konto wieder öffnen oder mit einem neuen beginnen.
+other_account	Anderes Konto auf diesem Gerät
 accounts_choose	Dieses Passwort öffnet mehrere Konten. Wählen Sie eines aus.
 account_used	Zuletzt benutzt: {when}
 old_delete	Altes Konto löschen

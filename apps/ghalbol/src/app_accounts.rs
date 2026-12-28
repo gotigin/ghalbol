@@ -11,6 +11,20 @@ use crate::i18n;
 use crate::menu_row;
 
 impl App {
+    /// "Other account on this device": its password is asked for, unless one is typed already.
+    pub(crate) fn ask_for_other_account(&mut self, cx: &mut Cx) {
+        if bg_jobs::unlock_busy() {
+            return;
+        }
+        self.pull_password(cx);
+        self.other_account = true;
+        self.show_identity_status(cx, "");
+        self.push_identity_copy(cx);
+        if !self.password.is_empty() {
+            self.submit_unlock(cx);
+        }
+    }
+
     /// One row for each account to choose from. Without any the password screen is as usual.
     pub(crate) fn list_accounts(&mut self, cx: &mut Cx) {
         script_eval!(cx, {

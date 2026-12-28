@@ -438,6 +438,7 @@ key_opens	Tu clave privada con su algoritmo abre tu cuenta y todas sus copias si
 key_no_copy	La clave por sí sola no recupera contactos ni mensajes. Si también tienes un archivo con contraseña, elige primero ese archivo.
 fresh_body	Tu cuenta antigua se queda en este dispositivo. Su contraseña o su clave privada la vuelve a abrir.
 copy_or_new	Puedes volver a abrir tu cuenta antigua o empezar con una nueva.
+other_account	Otra cuenta en este dispositivo
 accounts_choose	Esta contraseña abre más de una cuenta. Elige una.
 account_used	Usada por última vez: {when}
 old_delete	Eliminar la cuenta antigua

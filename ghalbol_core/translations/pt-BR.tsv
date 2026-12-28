@@ -438,6 +438,7 @@ key_opens	Sua chave privada com o algoritmo dela abre sua conta e todas as cópi
 key_no_copy	A chave sozinha não traz de volta contatos e mensagens. Se você também tem um arquivo com senha, escolha primeiro esse arquivo.
 fresh_body	Sua conta antiga fica neste aparelho. A senha ou a chave privada dela abre a conta de novo.
 copy_or_new	Você pode abrir sua conta antiga de novo ou começar com uma nova.
+other_account	Outra conta neste dispositivo
 accounts_choose	Esta senha abre mais de uma conta. Escolha uma.
 account_used	Usada pela última vez: {when}
 old_delete	Excluir a conta antiga

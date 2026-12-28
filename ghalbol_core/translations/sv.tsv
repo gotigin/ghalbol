@@ -438,6 +438,7 @@ key_opens	Din privata nyckel med dess algoritm öppnar ditt konto och varje kopi
 key_no_copy	Nyckeln ensam ger inte tillbaka kontakter och meddelanden. Om du också har en fil med lösenord väljer du den filen först.
 fresh_body	Ditt gamla konto finns kvar på den här enheten. Dess lösenord eller privata nyckel öppnar det igen.
 copy_or_new	Du kan öppna ditt gamla konto igen eller börja med ett nytt.
+other_account	Annat konto på den här enheten
 accounts_choose	Det här lösenordet öppnar mer än ett konto. Välj ett.
 account_used	Senast använt: {when}
 old_delete	Radera det gamla kontot

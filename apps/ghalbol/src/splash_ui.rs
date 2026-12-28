@@ -247,6 +247,7 @@ script_mod! {
                             use_file_button := StackSecondaryBtn{ text: "Use my account file" }
                             delete_export_button := StackSecondaryBtn{ text: "" visible: false }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
+                            other_account_button := StackSecondaryBtn{ text: "" visible: false }
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             own_key_button := StackSecondaryBtn{ text: "" visible: false }
                             new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }

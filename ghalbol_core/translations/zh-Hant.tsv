@@ -438,6 +438,7 @@ key_opens	你的私鑰加上它的演算法，不需要密碼就能開啟你的�
 key_no_copy	只有私鑰無法找回聯絡人和訊息。如果你還有帶密碼的檔案，請先選擇那個檔案。
 fresh_body	你的舊帳號會保留在這部裝置上。用它的密碼或私鑰可以再次開啟。
 copy_or_new	你可以再次開啟舊帳號，也可以從新帳號開始。
+other_account	此裝置上的其他帳號
 accounts_choose	這個密碼可以開啟多個帳號。請選擇一個。
 account_used	上次使用：{when}
 old_delete	刪除舊帳號

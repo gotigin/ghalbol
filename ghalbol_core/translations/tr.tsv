@@ -438,6 +438,7 @@ key_opens	Özel anahtarınız, algoritmasıyla birlikte hesabınızı ve onun he
 key_no_copy	Anahtar tek başına kişileri ve mesajları geri getirmez. Parolalı bir dosyanız da varsa önce o dosyayı seçin.
 fresh_body	Eski hesabınız bu cihazda kalır. Onun parolası veya özel anahtarı onu yeniden açar.
 copy_or_new	Eski hesabınızı yeniden açabilir veya yeni bir hesapla başlayabilirsiniz.
+other_account	Bu cihazdaki başka hesap
 accounts_choose	Bu parola birden fazla hesabı açıyor. Birini seçin.
 account_used	Son kullanım: {when}
 old_delete	Eski hesabı sil

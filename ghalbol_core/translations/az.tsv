@@ -438,6 +438,7 @@ key_opens	Şəxsi açarınız alqoritmi ilə birlikdə hesabınızı və onun h�
 key_no_copy	Açar təkbaşına kontaktları və mesajları qaytarmır. Parollu faylınız da varsa, əvvəlcə o faylı seçin.
 fresh_body	Köhnə hesabınız bu cihazda qalır. Onun parolu və ya şəxsi açarı onu yenidən açır.
 copy_or_new	Köhnə hesabınızı yenidən aça və ya yenisi ilə başlaya bilərsiniz.
+other_account	Bu cihazdakı başqa hesab
 accounts_choose	Bu parol birdən çox hesabı açır. Birini seçin.
 account_used	Son istifadə: {when}
 old_delete	Köhnə hesabı sil

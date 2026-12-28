@@ -438,6 +438,7 @@ key_opens	Ny lakilenao manokana miaraka amin'ny algorithm-ny dia manokatra ny ka
 key_no_copy	Ny lakile irery dia tsy mamerina ny fifandraisana sy ny hafatra. Raha manana rakitra misy teny miafina koa ianao, dia fidio aloha io rakitra io.
 fresh_body	Mijanona ato amin'ity fitaovana ity ny kaontinao taloha. Ny teny miafiny na ny lakileny manokana no manokatra azy indray.
 copy_or_new	Azonao atao ny manokatra indray ny kaontinao taloha na manomboka amin'ny vaovao.
+other_account	Kaonty hafa amin'ity fitaovana ity
 accounts_choose	Manokatra kaonty mihoatra ny iray ity teny miafina ity. Misafidiana iray.
 account_used	Nampiasaina farany: {when}
 old_delete	Hamafa ny kaonty taloha

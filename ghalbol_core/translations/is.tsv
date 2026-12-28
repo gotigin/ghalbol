@@ -416,6 +416,7 @@ key_opens	Einkalykillinn þinn ásamt reikniriti hans opnar reikninginn þinn og
 key_no_copy	Lykillinn einn og sér skilar ekki tengiliðum og skilaboðum. Ef þú átt líka skrá með lykilorði skaltu velja hana fyrst.
 fresh_body	Gamli reikningurinn þinn verður áfram í þessu tæki. Lykilorð hans eða einkalykill opnar hann aftur.
 copy_or_new	Þú getur opnað gamla reikninginn þinn aftur eða byrjað með nýjan.
+other_account	Annar reikningur á þessu tæki
 accounts_choose	Þetta lykilorð opnar fleiri en einn reikning. Veldu einn.
 account_used	Síðast notað: {when}
 old_delete	Eyða gamla reikningnum

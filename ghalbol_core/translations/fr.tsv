@@ -438,6 +438,7 @@ key_opens	Votre clé privée avec son algorithme ouvre votre compte et chacune d
 key_no_copy	La clé seule ne ramène pas les contacts et les messages. Si vous avez aussi un fichier avec mot de passe, choisissez d’abord ce fichier.
 fresh_body	Votre ancien compte reste sur cet appareil. Son mot de passe ou sa clé privée l’ouvre à nouveau.
 copy_or_new	Vous pouvez rouvrir votre ancien compte ou commencer avec un nouveau.
+other_account	Autre compte sur cet appareil
 accounts_choose	Ce mot de passe ouvre plusieurs comptes. Choisissez-en un.
 account_used	Dernière utilisation : {when}
 old_delete	Supprimer l’ancien compte

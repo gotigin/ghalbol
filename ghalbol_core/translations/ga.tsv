@@ -416,6 +416,7 @@ key_opens	Osclaíonn d'eochair phríobháideach lena halgartam do chuntas agus g
 key_no_copy	Ní thugann an eochair léi féin teagmhálacha ná teachtaireachtaí ar ais. Má tá comhad le pasfhocal agat freisin, roghnaigh an comhad sin ar dtús.
 fresh_body	Fanann do sheanchuntas ar an ngléas seo. Osclaíonn a phasfhocal nó a eochair phríobháideach arís é.
 copy_or_new	Is féidir leat do sheanchuntas a oscailt arís nó tosú le ceann nua.
+other_account	Cuntas eile ar an ngléas seo
 accounts_choose	Osclaíonn an pasfhocal seo níos mó ná cuntas amháin. Roghnaigh ceann.
 account_used	Úsáidte go deireanach: {when}
 old_delete	Scrios an seanchuntas

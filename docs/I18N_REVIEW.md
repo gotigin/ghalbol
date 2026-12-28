@@ -291,4 +291,4 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 ### Missed call — all packs
 - `notify_missed_call` was added on 2026-12-28, made from `msg_call_missed_voice` without the word for voice. No native review.
 ### Several accounts with one password — all packs
-- `accounts_choose` and `account_used` were added on 2026-12-28. No native review. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
+- `accounts_choose`, `account_used` and `other_account` were added on 2026-12-28. No native review. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.

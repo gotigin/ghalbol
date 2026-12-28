@@ -416,6 +416,7 @@ key_opens	La teva clau privada amb el seu algorisme obre el teu compte i totes l
 key_no_copy	La clau sola no recupera els contactes ni els missatges. Si també tens un fitxer amb contrasenya, tria primer aquell fitxer.
 fresh_body	El teu compte antic es queda en aquest dispositiu. La seva contrasenya o la seva clau privada el torna a obrir.
 copy_or_new	Pots tornar a obrir el teu compte antic o començar amb un de nou.
+other_account	Un altre compte d'aquest dispositiu
 accounts_choose	Aquesta contrasenya obre més d'un compte. Tria'n un.
 account_used	Fet servir per última vegada: {when}
 old_delete	Suprimeix el compte antic

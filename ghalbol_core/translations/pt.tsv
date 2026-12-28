@@ -438,6 +438,7 @@ key_opens	A sua chave privada com o algoritmo dela abre a sua conta e todas as c
 key_no_copy	A chave sozinha não traz de volta contactos e mensagens. Se também tiver um ficheiro com palavra-passe, escolha primeiro esse ficheiro.
 fresh_body	A sua conta antiga fica neste dispositivo. A palavra-passe ou a chave privada dela volta a abri-la.
 copy_or_new	Pode voltar a abrir a sua conta antiga ou começar com uma nova.
+other_account	Outra conta neste dispositivo
 accounts_choose	Esta palavra-passe abre mais do que uma conta. Escolha uma.
 account_used	Usada pela última vez: {when}
 old_delete	Eliminar a conta antiga

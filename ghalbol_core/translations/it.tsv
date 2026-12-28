@@ -416,6 +416,7 @@ key_opens	La tua chiave privata con il suo algoritmo apre il tuo account e ogni 
 key_no_copy	La chiave da sola non riporta contatti e messaggi. Se hai anche un file con password, scegli prima quel file.
 fresh_body	Il tuo vecchio account resta su questo dispositivo. La sua password o la sua chiave privata lo riapre.
 copy_or_new	Puoi riaprire il tuo vecchio account o iniziare con uno nuovo.
+other_account	Altro account su questo dispositivo
 accounts_choose	Questa password apre più di un account. Scegline uno.
 account_used	Ultimo utilizzo: {when}
 old_delete	Elimina il vecchio account
