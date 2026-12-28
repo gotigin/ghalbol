@@ -109,6 +109,20 @@ mod imp {
         })
     }
 
+    /// The person closed the window, or swiped it away. Otherwise Android closed it, and makes the next
+    /// one at once or when the person comes back.
+    pub fn activity_finishing() -> Result<bool, String> {
+        with_activity(|env, activity| {
+            let finishing = env
+                .call_method(activity, jni_str!("isFinishing"), jni_sig!("()Z"), &[])
+                .and_then(|finishing| finishing.z());
+            if finishing.is_err() {
+                env.exception_clear();
+            }
+            finishing
+        })
+    }
+
     pub fn leave_secret_fields() -> Result<(), String> {
         with_activity(|env, activity| {
             let left =
@@ -442,7 +456,7 @@ pub fn biometric_unlock_password(_namespace: &str) -> Result<Zeroizing<String>, 
 }
 
 #[cfg(target_os = "android")]
-pub(crate) use imp::{leave_secret_fields, touches_lost};
+pub(crate) use imp::{activity_finishing, leave_secret_fields, touches_lost};
 
 pub(crate) fn on_identity_removed(namespace: &str) {
     disable_biometric(namespace);
