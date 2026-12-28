@@ -454,7 +454,14 @@ script_mod! {
                                         flow: Right
                                         spacing: 4
                                         align: Align{y: 0.5}
-                                        update_button := HubDestBtn{ text: "" }
+                                        // Coloured, or it looks like one more field over the search.
+                                        update_button := HubDestBtn{
+                                            text: ""
+                                            draw_bg.color: look.mine
+                                            draw_bg.color_hover: look.mine_hover
+                                            draw_bg.color_down: look.mine_down
+                                            draw_bg.color_focus: look.mine
+                                        }
                                         update_aside_button := ClearBtn{}
                                     }
                                     View{
