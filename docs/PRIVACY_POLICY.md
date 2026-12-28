@@ -183,6 +183,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a GhalBol host failed | Whether general HTTPS works; not used for ads |
+| **Google Play** or the **Microsoft Store** (if the app came from there) | About once a day: is there a newer version for you? | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
 | **ghalbol.com** (Linux package only) | Once a day: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
 | **Tor network** (only after a classified block, when Tor is available) | Alternate path to the **same** coord/delivery | Relays see encrypted Tor traffic, not chat plaintext |
 

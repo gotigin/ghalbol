@@ -74,7 +74,7 @@ saved_prefix	සුරැකිණි
 
 # ——— Identity screen ———
 hint_unlock	මෙම උපාංගයේ අගුළු හැරීමට ඔබේ මුරපදය ඇතුළත් කරන්න.
-hint_unlock_long	මෙම උපාංගයේ අගුළු හැරීමට ඔබේ මුරපදය ඇතුළත් කරන්න. යෙදුම් මුරපදය ඔබේ අනන්‍යතාව මෙම උපාංගයේ සංකේතනය කරන අතර එය කිසිදා සේවාදායකයකට යවනු නොලැබේ.
+hint_unlock_long	මෙම උපාංගයේ අගුළු හැරීමට ඔබේ මුරපදය ඇතුළත් කරන්න. යෙදුම් මුරපදය ඔබේ ගිණුම මෙම උපාංගයේ සංකේතනය කරන අතර එය කිසිදා සේවාදායකයකට යවනු නොලැබේ.
 hint_create	මුරපදයක් තෝරන්න.
 no_reset	ඔබේ මුරපදය කිසිවෙකුට යළි සැකසිය නොහැක, අපටවත් නොහැක.
 log_out_body	ඔබ නැවත මුරපදය ඇතුළත් කරන තුරු පණිවිඩ සහ ඇමතුම් මෙම උපාංගයට නොලැබේ. කිසිවක් මකා නොදැමේ.
@@ -85,8 +85,8 @@ password_hint	මුරපදය
 private_key_hex	පෞද්ගලික යතුර (හෙක්ස්)
 unlock_with_biometrics	ඇඟිලි සලකුණෙන් අරින්න
 forgot_password	මුරපදය අමතකද?
-delete_identity	මෙම උපාංගයේ අනන්‍යතාව මකන්න
-delete_identity_warning	මෙය ඔබේ අනන්‍යතාව මෙම උපාංගයෙන් මකා දමයි. ඔබේ පෞද්ගලික යතුර සහ එහි ඇල්ගොරිතමය නොමැතිව ඔබේ පණිවිඩ සහ සම්බන්ධතා නැවත කිසිදා විවෘත කළ නොහැක. පළමුව යතුර සහ ඇල්ගොරිතමය සුරකින්න.
+delete_identity	මෙම උපාංගයේ ගිණුම මකන්න
+delete_identity_warning	මෙය ඔබේ ගිණුම මෙම උපාංගයෙන් මකා දමයි. ඔබේ පෞද්ගලික යතුර සහ එහි ඇල්ගොරිතමය නොමැතිව ඔබේ පණිවිඩ සහ සම්බන්ධතා නැවත කිසිදා විවෘත කළ නොහැක. පළමුව යතුර සහ ඇල්ගොරිතමය සුරකින්න.
 still_unlocking	තවමත් අගුළු හරිමින්…
 unlocking	අගුළු හරිමින්…
 locked_hint	කතාබහ පෙන්වීමට ඔබේ මුරපදය ඇතුළත් කරන්න. ජාලය සම්බන්ධව පවතී.
@@ -155,6 +155,16 @@ nav_language	භාෂාව — මෙම යෙදුමේ පෙන්වන
 nav_log	යෙදුම් ලොගය — සැසි දෝෂ නිර්ණය
 nav_about	ලබාගත හැකි බව සහ පිළිබඳව
 language_body	මෙම යෙදුම සඳහා භාෂාව තෝරන්න.
+region_world	ලෝකය
+region_india	ඉන්දියාව
+region_south_asia	දකුණු ආසියාව
+region_east_asia	නැගෙනහිර ආසියාව
+region_southeast_asia	අග්නිදිග ආසියාව
+region_central_asia	මධ්‍යම ආසියාව
+region_middle_east	මැද පෙරදිග
+region_europe	යුරෝපය
+region_africa	අප්‍රිකාව
+region_americas	ඇමරිකා
 current_password	වත්මන් මුරපදය
 new_password	නව මුරපදය
 confirm_new_password	නව මුරපදය තහවුරු කරන්න
@@ -204,7 +214,7 @@ err_call	ඇමතුම සම්බන්ධ කිරීමට හෝ දි�
 err_file	ගොනුව යැවීමට, ලැබීමට හෝ සුරැකීමට නොහැකි විය.
 err_picture	පින්තූරය කියවිය නොහැකි විය.
 err_invite	මෙම ආරාධනාව කියවිය නොහැකි විය.
-err_identity	ඔබේ අනන්‍යතාව විවෘත කිරීමට හෝ සුරැකීමට නොහැකි විය.
+err_identity	ඔබේ ගිණුම විවෘත කිරීමට හෝ සුරැකීමට නොහැකි විය.
 err_security	ආරක්ෂක පරීක්ෂාවක් අසාර්ථක විය.
 err_network	GhalBol ජාලයට ළඟා විය නොහැකි විය.
 err_message	පණිවිඩය සැකසීමට නොහැකි විය.
@@ -219,10 +229,10 @@ msg_app_namespace_required	යෙදුම් නාම අවකාශය අ�
 msg_invalid_app_namespace	යෙදුම් නාම අවකාශය වලංගු නැත.
 msg_too_many_unlock_attempts	අගුළු හැරීමේ උත්සාහ වැඩියි. මොහොතකින් නැවත උත්සාහ කරන්න.
 msg_wrong_password	මුරපදය වැරදියි, නැතහොත් සුරැකූ දත්ත හානි වී ඇත.
-msg_key_other_identity	මෙම පෞද්ගලික යතුර වෙනත් අනන්‍යතාවකට අයත් වේ.
-msg_identity_deleted	අනන්‍යතාව මෙම උපාංගයෙන් මකා දමන ලදී
+msg_key_other_identity	මෙම පෞද්ගලික යතුර වෙනත් ගිණුමකට අයත් වේ.
+msg_identity_deleted	ගිණුම මෙම උපාංගයෙන් මකා දමන ලදී
 msg_not_a_copy	එම ගොනුව GhalBol ගිණුමක් නොවේ.
-msg_reveal_key_warning	මෙම යතුර ඇති ඕනෑම අයෙකුට මෙම අනන්‍යතාව පාලනය කළ හැක.
+msg_reveal_key_warning	මෙම යතුර ඇති ඕනෑම අයෙකුට මෙම ගිණුම පාලනය කළ හැක.
 msg_password_changed	මුරපදය වෙනස් කළා. නව උපස්ථයක් අපනයනය කරන්න. පැරණි උපස්ථ තවමත් පැරණි මුරපදය භාවිත කරයි.
 msg_enter_current_and_new	වත්මන් මුරපදය සහ නව මුරපදයක් ඇතුළත් කරන්න.
 msg_passwords_do_not_match	නව මුරපදය සහ තහවුරු කිරීම නොගැළපේ.
@@ -330,6 +340,9 @@ msg_banner_connecting	සම්බන්ධ කරමින් · {name}
 msg_banner_voice	හඬ ඇමතුම · {name} · අන්ත සිට අන්තය දක්වා සංකේතනය කර ඇත
 msg_banner_video	වීඩියෝ ඇමතුම · {name} · අන්ත සිට අන්තය දක්වා සංකේතනය කර ඇත
 msg_calling	අමතමින්…
+call_ringing	නාද වේ…
+call_in_other	වෙනත් ඇමතුමක
+call_unreachable	දැන් සම්බන්ධ විය නොහැක
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	හඬ පණිවිඩය {time}
@@ -437,6 +450,7 @@ first_start_note	යෙදුම සූදානම් වෙමින් පව
 
 # ——— A newer version of the Linux package ———
 update_ready	නව අනුවාදයක් සූදානම්: {version}
+update_there	නව අනුවාදයක් සූදානම්
 
 # ——— Call without a microphone ———
 call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙන්නේ නැත. මයික්‍රොෆෝනයට ඉඩ දීමට තට්ටු කරන්න.

@@ -74,7 +74,7 @@ saved_prefix	La pynsah
 
 # ——— Identity screen ———
 hint_unlock	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar.
-hint_unlock_long	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
+hint_unlock_long	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar. Ka ktien rieh app ka pynrieh ia ka account jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
 hint_create	Jied ka ktien rieh.
 no_reset	Ym don ba lah ban pynkylla biang ia ka ktien rieh jong phi, wat ngi ruh em.
 log_out_body	Ki khubor bad ki call kim poi ha kane ka tiar haduh ba phin thep biang ia ka ktien rieh. Ym don ba la weng.
@@ -85,8 +85,8 @@ password_hint	Ktien rieh
 private_key_hex	Kunji shimet (hex)
 unlock_with_biometrics	Plie da ka shaphlang
 forgot_password	Phi klet ia ka ktien rieh?
-delete_identity	Pyndam ia ka jingithuh na kane ka tiar
-delete_identity_warning	Kane kan pyndam ia ka jingithuh jong phi na kane ka tiar. Khlem ka kunji shimet bad ka algorithm jong ka, ki message bad ki kontak jong phi kin ym lah shuh ban plie. Buh shwa ia ka kunji bad ka algorithm.
+delete_identity	Pyndam ia ka account na kane ka tiar
+delete_identity_warning	Kane kan pyndam ia ka account jong phi na kane ka tiar. Khlem ka kunji shimet bad ka algorithm jong ka, ki message bad ki kontak jong phi kin ym lah shuh ban plie. Buh shwa ia ka kunji bad ka algorithm.
 still_unlocking	Dang plie…
 unlocking	Dang plie…
 locked_hint	Thoh ka ktien rieh jong phi ban pyni ia ki jingiakren. Ka network ka dang iasoh.
@@ -155,6 +155,16 @@ nav_language	Ka ktien — ka ktien ba pyni ha kane ka app
 nav_log	Ka log app — ka jingpeit bniah jong kane ka por
 nav_about	Ka jingdon bad Shaphang
 language_body	Jied ia ka ktien na ka bynta kane ka app.
+region_world	Pyrthei
+region_india	India
+region_south_asia	Asia Shathie
+region_east_asia	Asia Mihngi
+region_southeast_asia	Asia Shathie-Mihngi
+region_central_asia	Asia Pdeng
+region_middle_east	Mihngi Pdeng
+region_europe	Europe
+region_africa	Africa
+region_americas	America
 current_password	Ktien rieh kaba mynta
 new_password	Ktien rieh thymmai
 confirm_new_password	Pynshisha ia ka ktien rieh thymmai
@@ -204,7 +214,7 @@ err_call	Ka khot kam lah ban iasoh ne ban bteng.
 err_file	Ym lah ban phah, ioh ne pynsah ia ka file.
 err_picture	Ym lah ban pule ia ka dur.
 err_invite	Ym lah ban pule ia kane ka jingkhot.
-err_identity	Ym lah ban plie ne pynsah ia ka jingithuh jong phi.
+err_identity	Ym lah ban plie ne pynsah ia ka account jong phi.
 err_security	Ka jingpeit shaphang ka jingshngain ka la kyllon.
 err_network	Ym lah ban poi sha ka network GhalBol.
 err_message	Ym lah ban pyntreikam ia ka jingthoh.
@@ -219,10 +229,10 @@ msg_app_namespace_required	Donkam ka namespace app.
 msg_invalid_app_namespace	Ka namespace app kam biang.
 msg_too_many_unlock_attempts	Phi la pruh plie palat ki sien. Pruh biang shiphang.
 msg_wrong_password	Ka ktien rieh kam biang, ne ki data ba la pynsah ki la jot.
-msg_key_other_identity	Kane ka kunji shimet ka long jong kawei pat ka jingithuh.
-msg_identity_deleted	La pyndam ia ka jingithuh na kane ka tiar
+msg_key_other_identity	Kane ka kunji shimet ka long jong kawei pat ka account.
+msg_identity_deleted	La pyndam ia ka account na kane ka tiar
 msg_not_a_copy	Kata ka file ka dei wat ka account GhalBol.
-msg_reveal_key_warning	Uno uno uba don ia kane ka kunji u lah ban synshar ia kane ka jingithuh.
+msg_reveal_key_warning	Uno uno uba don ia kane ka kunji u lah ban synshar ia kane ka account.
 msg_password_changed	La kylla ia ka ktien rieh. Pynmih ia ka jingpynneh thymmai. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh barim.
 msg_enter_current_and_new	Thoh ka ktien rieh kaba mynta bad ka ktien rieh thymmai.
 msg_passwords_do_not_match	Ka ktien rieh thymmai bad ka jingpynshisha kim iadei.
@@ -330,6 +340,9 @@ msg_banner_connecting	Dang iasoh · {name}
 msg_banner_voice	Khot da sur · {name} · Pynrieh na u nongphah haduh u nongioh
 msg_banner_video	Khot da video · {name} · Pynrieh na u nongphah haduh u nongioh
 msg_calling	Dang khot…
+call_ringing	Dang sawa ka phone…
+call_in_other	Dang khot bad uwei
+call_unreachable	Ym lah ban ïakren mynta
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Jingthoh sur {time}
@@ -437,6 +450,7 @@ first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la insta
 
 # ——— A newer version of the Linux package ———
 update_ready	Ka version thymmai ka la biang: {version}
+update_there	Ka version thymmai ka la biang
 
 # ——— Call without a microphone ———
 call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.

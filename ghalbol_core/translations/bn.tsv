@@ -68,7 +68,7 @@ press_back_again_exit	বেরোতে আবার «ফিরে যান»
 added	পরিচিতি যোগ হয়েছে
 saved_prefix	সেভ হয়েছে
 hint_unlock	এই ডিভাইস আনলক করতে পাসওয়ার্ড দিন।
-hint_unlock_long	এই ডিভাইস আনলক করতে পাসওয়ার্ড দিন। অ্যাপ পাসওয়ার্ড এই ডিভাইসে আপনার পরিচয় এনক্রিপ্ট করে রাখে এবং কখনও কোনো সার্ভারে পাঠানো হয় না।
+hint_unlock_long	এই ডিভাইস আনলক করতে পাসওয়ার্ড দিন। অ্যাপ পাসওয়ার্ড এই ডিভাইসে আপনার অ্যাকাউন্ট এনক্রিপ্ট করে রাখে এবং কখনও কোনো সার্ভারে পাঠানো হয় না।
 hint_create	একটি পাসওয়ার্ড বাছুন।
 no_reset	আপনার পাসওয়ার্ড কেউ রিসেট করতে পারে না, আমরাও না।
 log_out_body	আবার পাসওয়ার্ড না দেওয়া পর্যন্ত এই ডিভাইসে বার্তা ও কল আসবে না। কিছুই মুছে যায় না।
@@ -79,8 +79,8 @@ password_hint	পাসওয়ার্ড
 private_key_hex	প্রাইভেট কী (হেক্স)
 unlock_with_biometrics	আঙুলের ছাপ দিয়ে খুলুন
 forgot_password	পাসওয়ার্ড ভুলে গেছেন?
-delete_identity	এই ডিভাইস থেকে পরিচয় মুছুন
-delete_identity_warning	এতে এই ডিভাইস থেকে আপনার পরিচয় মুছে যাবে। আপনার প্রাইভেট কী ও তার অ্যালগরিদম ছাড়া বার্তা ও পরিচিতি আর কখনও খোলা যাবে না। আগে কী ও অ্যালগরিদম সংরক্ষণ করুন।
+delete_identity	এই ডিভাইস থেকে অ্যাকাউন্ট মুছুন
+delete_identity_warning	এতে এই ডিভাইস থেকে আপনার অ্যাকাউন্ট মুছে যাবে। আপনার প্রাইভেট কী ও তার অ্যালগরিদম ছাড়া বার্তা ও পরিচিতি আর কখনও খোলা যাবে না। আগে কী ও অ্যালগরিদম সংরক্ষণ করুন।
 still_unlocking	এখনও আনলক হচ্ছে…
 unlocking	আনলক হচ্ছে…
 locked_hint	চ্যাট দেখতে পাসওয়ার্ড দিন। নেটওয়ার্ক সংযুক্ত থাকে।
@@ -143,6 +143,16 @@ nav_language	ভাষা — এই অ্যাপের প্রদর্শ
 nav_log	অ্যাপ লগ — এই সেশনের ডায়াগনস্টিক্স
 nav_about	উপলভ্যতা ও সম্পর্কে
 language_body	এই অ্যাপের ভাষা বাছুন।
+region_world	বিশ্ব
+region_india	ভারত
+region_south_asia	দক্ষিণ এশিয়া
+region_east_asia	পূর্ব এশিয়া
+region_southeast_asia	দক্ষিণ-পূর্ব এশিয়া
+region_central_asia	মধ্য এশিয়া
+region_middle_east	মধ্যপ্রাচ্য
+region_europe	ইউরোপ
+region_africa	আফ্রিকা
+region_americas	আমেরিকা মহাদেশ
 current_password	বর্তমান পাসওয়ার্ড
 new_password	নতুন পাসওয়ার্ড
 confirm_new_password	নতুন পাসওয়ার্ড আবার দিন
@@ -188,7 +198,7 @@ err_call	কল সংযুক্ত হয়নি বা চালু রা
 err_file	ফাইল পাঠানো, পাওয়া বা সেভ করা যায়নি।
 err_picture	ছবিটি পড়া যায়নি।
 err_invite	এই আমন্ত্রণটি পড়া যায়নি।
-err_identity	আপনার পরিচয় খোলা বা সেভ করা যায়নি।
+err_identity	আপনার অ্যাকাউন্ট খোলা বা সেভ করা যায়নি।
 err_security	একটি নিরাপত্তা যাচাই ব্যর্থ হয়েছে।
 err_network	GhalBol নেটওয়ার্কে পৌঁছানো যায়নি।
 err_message	মেসেজটি প্রক্রিয়া করা যায়নি।
@@ -201,10 +211,10 @@ msg_app_namespace_required	অ্যাপ নেমস্পেস দিতে
 msg_invalid_app_namespace	অ্যাপ নেমস্পেস সঠিক নয়।
 msg_too_many_unlock_attempts	অনেকবার আনলকের চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।
 msg_wrong_password	পাসওয়ার্ড ভুল, অথবা সেভ করা ডেটা নষ্ট হয়ে গেছে।
-msg_key_other_identity	এই প্রাইভেট কী অন্য একটি পরিচয়ের।
-msg_identity_deleted	এই ডিভাইস থেকে পরিচয় মুছে ফেলা হয়েছে
+msg_key_other_identity	এই প্রাইভেট কী অন্য একটি অ্যাকাউন্টের।
+msg_identity_deleted	এই ডিভাইস থেকে অ্যাকাউন্ট মুছে ফেলা হয়েছে
 msg_not_a_copy	ওই ফাইলটি GhalBol অ্যাকাউন্ট নয়।
-msg_reveal_key_warning	এই কী যার কাছে থাকবে, সে এই পরিচয় নিয়ন্ত্রণ করতে পারবে।
+msg_reveal_key_warning	এই কী যার কাছে থাকবে, সে এই অ্যাকাউন্ট নিয়ন্ত্রণ করতে পারবে।
 msg_password_changed	পাসওয়ার্ড বদলানো হয়েছে। নতুন ব্যাকআপ এক্সপোর্ট করুন। পুরোনো ব্যাকআপে পুরোনো পাসওয়ার্ডই থাকবে।
 msg_enter_current_and_new	বর্তমান পাসওয়ার্ড আর একটি নতুন পাসওয়ার্ড দিন।
 msg_passwords_do_not_match	নতুন পাসওয়ার্ড আর নিশ্চিতকরণ মিলছে না।
@@ -312,6 +322,9 @@ msg_banner_connecting	সংযোগ হচ্ছে · {name}
 msg_banner_voice	ভয়েস কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
 msg_banner_video	ভিডিও কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
 msg_calling	কল করা হচ্ছে…
+call_ringing	রিং হচ্ছে…
+call_in_other	অন্য কলে আছেন
+call_unreachable	এখন যোগাযোগ করা যাচ্ছে না
 msg_preview_voice	ভয়েস মেসেজ {time}
 msg_preview_available	উপলভ্য
 msg_preview_busy	ব্যস্ত
@@ -415,6 +428,7 @@ first_start_note	অ্যাপটি প্রস্তুত হচ্ছে�
 
 # ——— A newer version of the Linux package ———
 update_ready	নতুন সংস্করণ তৈরি: {version}
+update_there	নতুন সংস্করণ তৈরি
 
 # ——— Call without a microphone ———
 call_not_heard	অন্য ব্যক্তি আপনাকে শুনতে পাচ্ছেন না। মাইক্রোফোনের অনুমতি দিতে ট্যাপ করুন।

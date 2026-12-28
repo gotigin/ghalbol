@@ -74,7 +74,7 @@ saved_prefix	Kaydedildi
 
 # ——— Identity screen ———
 hint_unlock	Bu cihazın kilidini açmak için parolanızı girin.
-hint_unlock_long	Bu cihazın kilidini açmak için parolanızı girin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
+hint_unlock_long	Bu cihazın kilidini açmak için parolanızı girin. Uygulama parolası hesabınızı bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
 hint_create	Bir parola seçin.
 no_reset	Parolanızı kimse sıfırlayamaz, biz bile.
 log_out_body	Parolanızı yeniden girene kadar mesajlar ve aramalar bu cihaza ulaşmaz. Hiçbir şey silinmez.
@@ -85,8 +85,8 @@ password_hint	Parola
 private_key_hex	Özel anahtar (hex)
 unlock_with_biometrics	Parmak iziyle aç
 forgot_password	Parolanızı mı unuttunuz?
-delete_identity	Bu cihazdaki kimliği sil
-delete_identity_warning	Bu işlem kimliğinizi bu cihazdan siler. Özel anahtarınız ve algoritması olmadan mesajlarınız ve kişileriniz bir daha asla açılamaz. Önce anahtarı ve algoritmayı kaydedin.
+delete_identity	Bu cihazdaki hesabı sil
+delete_identity_warning	Bu işlem hesabınızı bu cihazdan siler. Özel anahtarınız ve algoritması olmadan mesajlarınız ve kişileriniz bir daha asla açılamaz. Önce anahtarı ve algoritmayı kaydedin.
 still_unlocking	Kilit hâlâ açılıyor…
 unlocking	Kilit açılıyor…
 locked_hint	Sohbetleri göstermek için parolanızı girin. Ağ bağlantısı açık kalır.
@@ -155,6 +155,16 @@ nav_language	Dil — bu uygulamanın görüntülenme dili
 nav_log	Uygulama günlüğü — oturum tanılaması
 nav_about	Durum ve Hakkında
 language_body	Bu uygulamanın dilini seçin.
+region_world	Dünya
+region_india	Hindistan
+region_south_asia	Güney Asya
+region_east_asia	Doğu Asya
+region_southeast_asia	Güneydoğu Asya
+region_central_asia	Orta Asya
+region_middle_east	Orta Doğu
+region_europe	Avrupa
+region_africa	Afrika
+region_americas	Amerika kıtası
 current_password	Mevcut parola
 new_password	Yeni parola
 confirm_new_password	Yeni parolayı onaylayın
@@ -204,7 +214,7 @@ err_call	Arama bağlanamadı veya sürdürülemedi.
 err_file	Dosya gönderilemedi, alınamadı veya kaydedilemedi.
 err_picture	Resim okunamadı.
 err_invite	Bu davet okunamadı.
-err_identity	Kimliğiniz açılamadı veya kaydedilemedi.
+err_identity	Hesabınız açılamadı veya kaydedilemedi.
 err_security	Bir güvenlik denetimi başarısız oldu.
 err_network	GhalBol ağına ulaşılamadı.
 err_message	Mesaj işlenemedi.
@@ -219,10 +229,10 @@ msg_app_namespace_required	Uygulama ad alanı gerekli.
 msg_invalid_app_namespace	Uygulama ad alanı geçersiz.
 msg_too_many_unlock_attempts	Çok fazla kilit açma denemesi. Biraz sonra tekrar deneyin.
 msg_wrong_password	Parola yanlış ya da kayıtlı veriler bozulmuş.
-msg_key_other_identity	Bu özel anahtar başka bir kimliğe ait.
-msg_identity_deleted	Kimlik bu cihazdan silindi
+msg_key_other_identity	Bu özel anahtar başka bir hesaba ait.
+msg_identity_deleted	Hesap bu cihazdan silindi
 msg_not_a_copy	Bu dosya bir GhalBol hesabı değil.
-msg_reveal_key_warning	Bu anahtara sahip olan herkes bu kimliği kontrol edebilir.
+msg_reveal_key_warning	Bu anahtara sahip olan herkes bu hesabı kontrol edebilir.
 msg_password_changed	Parola değiştirildi. Yeni bir yedek dışa aktarın. Eski yedekler eski parolayı kullanmaya devam eder.
 msg_enter_current_and_new	Mevcut parolayı ve yeni bir parola girin.
 msg_passwords_do_not_match	Yeni parola ile onayı eşleşmiyor.
@@ -330,6 +340,9 @@ msg_banner_connecting	Bağlanıyor · {name}
 msg_banner_voice	Sesli arama · {name} · Uçtan uca şifreli
 msg_banner_video	Görüntülü arama · {name} · Uçtan uca şifreli
 msg_calling	Aranıyor…
+call_ringing	Çalıyor…
+call_in_other	Başka bir görüşmede
+call_unreachable	Şu anda ulaşılamıyor
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Sesli mesaj {time}
@@ -437,6 +450,7 @@ first_start_note	Uygulama hazırlanıyor. Bu yalnızca yükleme veya güncelleme
 
 # ——— A newer version of the Linux package ———
 update_ready	Yeni bir sürüm hazır: {version}
+update_there	Yeni bir sürüm hazır
 
 # ——— Call without a microphone ———
 call_not_heard	Karşıdaki kişi sizi duyamıyor. Mikrofona izin vermek için dokunun.

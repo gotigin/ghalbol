@@ -74,7 +74,7 @@ saved_prefix	सहेजल गेल
 
 # ——— Identity screen ———
 hint_unlock	एहि डिवाइसकेँ खोलबाक लेल अपन पासवर्ड लिखू।
-hint_unlock_long	एहि डिवाइसकेँ खोलबाक लेल अपन पासवर्ड लिखू। ऐप पासवर्ड एहि डिवाइसपर अहाँक पहिचानकेँ एन्क्रिप्ट करैत अछि आ कहियो कोनो सर्वरपर नहि पठाओल जाइत अछि।
+hint_unlock_long	एहि डिवाइसकेँ खोलबाक लेल अपन पासवर्ड लिखू। ऐप पासवर्ड एहि डिवाइसपर अहाँक खाताकेँ एन्क्रिप्ट करैत अछि आ कहियो कोनो सर्वरपर नहि पठाओल जाइत अछि।
 hint_create	एकटा पासवर्ड चुनू।
 no_reset	अहाँक पासवर्ड कियो रीसेट नहि कऽ सकैत अछि, हमहूँ सभ नहि।
 log_out_body	जाधरि अहाँ फेरसँ पासवर्ड नहि देब, एहि डिवाइसपर संदेश आ कॉल नहि आओत। किछु नहि मेटाइत अछि।
@@ -85,8 +85,8 @@ password_hint	पासवर्ड
 private_key_hex	निजी कुंजी (हेक्स)
 unlock_with_biometrics	फिंगरप्रिंट सँ खोलू
 forgot_password	पासवर्ड बिसरि गेलहुँ?
-delete_identity	एहि डिवाइससँ पहिचान मेटाउ
-delete_identity_warning	एहिसँ अहाँक पहिचान एहि डिवाइससँ मेटा जाएत। निजी कुंजी आ ओकर एल्गोरिदम बिना अहाँक संदेश आ संपर्क फेर कहियो नहि खुजत। पहिने कुंजी आ एल्गोरिदम सहेजि लिअ।
+delete_identity	एहि डिवाइससँ खाता मेटाउ
+delete_identity_warning	एहिसँ अहाँक खाता एहि डिवाइससँ मेटा जाएत। निजी कुंजी आ ओकर एल्गोरिदम बिना अहाँक संदेश आ संपर्क फेर कहियो नहि खुजत। पहिने कुंजी आ एल्गोरिदम सहेजि लिअ।
 still_unlocking	एखनो खुजि रहल अछि…
 unlocking	खुजि रहल अछि…
 locked_hint	चैट देखबाक लेल अपन पासवर्ड लिखू। नेटवर्क जुड़ल रहैत अछि।
@@ -155,6 +155,16 @@ nav_language	भाषा — एहि ऐपक प्रदर्शन भ�
 nav_log	ऐप लॉग — एहि सत्रक जाँच जानकारी
 nav_about	उपलब्धता आ परिचय
 language_body	एहि ऐपक भाषा चुनू।
+region_world	विश्व
+region_india	भारत
+region_south_asia	दक्षिण एशिया
+region_east_asia	पूर्वी एशिया
+region_southeast_asia	दक्षिण-पूर्व एशिया
+region_central_asia	मध्य एशिया
+region_middle_east	मध्य पूर्व
+region_europe	यूरोप
+region_africa	अफ्रीका
+region_americas	अमेरिका महाद्वीप
 current_password	वर्तमान पासवर्ड
 new_password	नव पासवर्ड
 confirm_new_password	नव पासवर्डक पुष्टि करू
@@ -204,7 +214,7 @@ err_call	कॉल जुड़ि वा चालू नहि रहि स�
 err_file	फाइल पठाओल, पाओल वा सहेजल नहि जा सकल।
 err_picture	फोटो पढ़ल नहि जा सकल।
 err_invite	ई निमंत्रण पढ़ल नहि जा सकल।
-err_identity	अहाँक पहिचान खोलल वा सहेजल नहि जा सकल।
+err_identity	अहाँक खाता खोलल वा सहेजल नहि जा सकल।
 err_security	एकटा सुरक्षा जाँच विफल भेल।
 err_network	GhalBol नेटवर्क धरि नहि पहुँचि सकल।
 err_message	संदेश प्रोसेस नहि भऽ सकल।
@@ -219,10 +229,10 @@ msg_app_namespace_required	ऐप नेमस्पेस आवश्यक �
 msg_invalid_app_namespace	ऐप नेमस्पेस मान्य नहि अछि।
 msg_too_many_unlock_attempts	खोलबाक बहुत बेसी प्रयास भेल। किछु काल बाद फेर प्रयास करू।
 msg_wrong_password	पासवर्ड गलत अछि, वा सहेजल डेटा खराब भऽ गेल अछि।
-msg_key_other_identity	ई निजी कुंजी कोनो दोसर पहिचानक अछि।
-msg_identity_deleted	पहिचान एहि डिवाइससँ मेटाओल गेल
+msg_key_other_identity	ई निजी कुंजी कोनो दोसर खाताक अछि।
+msg_identity_deleted	खाता एहि डिवाइससँ मेटाओल गेल
 msg_not_a_copy	ओ फाइल GhalBol खाता नहि अछि।
-msg_reveal_key_warning	जकरा लग ई कुंजी अछि, ओ एहि पहिचानकेँ नियंत्रित कऽ सकैत अछि।
+msg_reveal_key_warning	जकरा लग ई कुंजी अछि, ओ एहि खाताकेँ नियंत्रित कऽ सकैत अछि।
 msg_password_changed	पासवर्ड बदलि गेल। नव बैकअप निर्यात करू। पुरान बैकअप एखनो पुराने पासवर्ड सँ खुजैत अछि।
 msg_enter_current_and_new	वर्तमान पासवर्ड आ नव पासवर्ड लिखू।
 msg_passwords_do_not_match	नव पासवर्ड आ पुष्टि मेल नहि खाइत अछि।
@@ -330,6 +340,9 @@ msg_banner_connecting	जुड़ि रहल अछि · {name}
 msg_banner_voice	वॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_banner_video	वीडियो कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_calling	कॉल भऽ रहल अछि…
+call_ringing	घंटी बाजि रहल अछि…
+call_in_other	दोसर कॉलपर
+call_unreachable	एखन संपर्क नहि भऽ रहल अछि
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	वॉइस संदेश {time}
@@ -437,6 +450,7 @@ first_start_note	ऐप तैयार भऽ रहल अछि। ई के
 
 # ——— A newer version of the Linux package ———
 update_ready	नव संस्करण तैयार अछि: {version}
+update_there	नव संस्करण तैयार अछि
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर व्यक्ति अहाँकेँ नहि सुनि सकैत छथि। माइक्रोफोनक अनुमति देबाक लेल दबाउ।

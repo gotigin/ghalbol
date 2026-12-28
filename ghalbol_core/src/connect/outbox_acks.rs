@@ -494,6 +494,9 @@ pub(crate) async fn flush_pending_call_signals(
                         recipient_public_key_hex: call.recipient_public_key_hex.clone(),
                     });
                 }
+                if call.signal_kind == CallSigKind::Invite {
+                    crate::call_dial::reached(&call.call_id, crate::call_dial::DialStage::Sent);
+                }
                 if matches!(
                     call.signal_kind,
                     CallSigKind::Invite | CallSigKind::Hangup | CallSigKind::Reject

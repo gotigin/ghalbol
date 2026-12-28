@@ -46,6 +46,7 @@ mod link_text;
 mod menu_row;
 mod nav_bar;
 mod pane_divider;
+mod rail;
 mod voice_bar;
 mod emoji_grid;
 #[cfg(test)]
@@ -217,6 +218,9 @@ pub struct App {
     window_w: f64,
     #[rust]
     shell_split: bool,
+    /// Width of the side rail, as laid out.
+    #[rust(176.0)]
+    rail_w: f64,
     /// Width of the chat list beside an open room, as laid out.
     #[rust]
     list_w: f64,
@@ -285,6 +289,9 @@ pub struct App {
     /// When the app came back: a pause is noticed up to two seconds later.
     #[rust]
     look_at_background_at: Option<std::time::Instant>,
+    /// A newer version of the app that can be had now.
+    #[rust]
+    newer: Option<ghalbol_core::update_check::Newer>,
     /// Android's question about notices is open.
     #[rust]
     asking_notices: bool,
@@ -492,12 +499,12 @@ impl AppMain for App {
             let primary = if exists {
                 "Unlock"
             } else {
-                "Create identity"
+                "Start with a new account"
             };
             let hint = if exists {
                 "Enter your password to unlock this device."
             } else {
-                "Choose a password. This creates a device identity on this computer."
+                "Choose a password."
             };
             script_eval!(vm, {
                 mod.state = {
@@ -675,7 +682,10 @@ impl App {
                 }
             }
             #[cfg(any(target_os = "linux", target_os = "windows"))]
-            Event::WindowGotFocus(_) => host::set_window_focused(true),
+            Event::WindowGotFocus(_) => {
+                host::set_window_focused(true);
+                self.look_for_update();
+            }
             #[cfg(any(target_os = "linux", target_os = "windows"))]
             Event::WindowLostFocus(_) => host::set_window_focused(false),
             // What the first two frames show can be the bare background: a new device draws a third
@@ -819,6 +829,7 @@ impl App {
                 self.look_at_copies_again(cx);
                 self.look_at_background_again(cx);
                 self.look_at_permissions_again(cx);
+                self.look_for_update();
                 self.open_new_link(cx);
                 // Not on `Resume` alone: the phone's own question may have been the pause before it.
                 self.ask_fingerprint |= matches!(event, Event::Foreground);

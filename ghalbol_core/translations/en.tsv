@@ -75,7 +75,7 @@ saved_prefix	Saved
 
 # ——— Identity screen ———
 hint_unlock	Enter your password to unlock this device.
-hint_unlock_long	Enter your password to unlock this device. An app password encrypts your identity on this device and is never sent to a server.
+hint_unlock_long	Enter your password to unlock this device. An app password encrypts your account on this device and is never sent to a server.
 hint_create	Choose a password.
 no_reset	Nobody can reset your password, not even us.
 log_out_body	Messages and calls don't reach this device until you enter your password again. Nothing is deleted.
@@ -86,8 +86,8 @@ password_hint	Password
 private_key_hex	Private key hex
 unlock_with_biometrics	Unlock with fingerprint
 forgot_password	Forgot password?
-delete_identity	Delete identity on this device
-delete_identity_warning	This deletes your identity from this device. Without your private key and its algorithm, your messages and contacts can never be opened again. Save the key and the algorithm first.
+delete_identity	Delete account on this device
+delete_identity_warning	This deletes your account from this device. Without your private key and its algorithm, your messages and contacts can never be opened again. Save the key and the algorithm first.
 still_unlocking	Still unlocking…
 unlocking	Unlocking…
 locked_hint	Enter your password to show chats. The network stays connected.
@@ -156,6 +156,16 @@ nav_language	Language — display language for this app
 nav_log	App log — session diagnostics
 nav_about	Availability and About
 language_body	Choose the language for this app.
+region_world	World
+region_india	India
+region_south_asia	South Asia
+region_east_asia	East Asia
+region_southeast_asia	Southeast Asia
+region_central_asia	Central Asia
+region_middle_east	Middle East
+region_europe	Europe
+region_africa	Africa
+region_americas	Americas
 current_password	Current password
 new_password	New password
 confirm_new_password	Confirm new password
@@ -205,7 +215,7 @@ err_call	The call could not connect or continue.
 err_file	The file could not be sent, received or saved.
 err_picture	The picture could not be read.
 err_invite	This invitation could not be read.
-err_identity	Your identity could not be opened or saved.
+err_identity	Your account could not be opened or saved.
 err_security	A security check failed.
 err_network	Could not reach the GhalBol network.
 err_message	The message could not be processed.
@@ -220,10 +230,10 @@ msg_app_namespace_required	App namespace is required.
 msg_invalid_app_namespace	Invalid app namespace.
 msg_too_many_unlock_attempts	Too many unlock attempts. Try again shortly.
 msg_wrong_password	Wrong password, or the saved data is damaged.
-msg_key_other_identity	This private key belongs to a different identity.
-msg_identity_deleted	Identity deleted from this device
+msg_key_other_identity	This private key belongs to a different account.
+msg_identity_deleted	Account deleted from this device
 msg_not_a_copy	That file is not a GhalBol account.
-msg_reveal_key_warning	Anyone with this key can control this identity.
+msg_reveal_key_warning	Anyone with this key can control this account.
 msg_password_changed	Password changed. Export a new backup. Older backups still use the old password.
 msg_enter_current_and_new	Enter the current password and a new password.
 msg_passwords_do_not_match	New password and confirmation do not match.
@@ -331,6 +341,9 @@ msg_banner_connecting	Connecting · {name}
 msg_banner_voice	Voice call · {name} · End-to-end encrypted
 msg_banner_video	Video call · {name} · End-to-end encrypted
 msg_calling	Calling…
+call_ringing	Ringing…
+call_in_other	On another call
+call_unreachable	Can't be reached right now
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Voice message {time}
@@ -438,6 +451,7 @@ first_start_note	Getting the app ready. This is only needed after installing or 
 
 # ——— A newer version of the Linux package ———
 update_ready	A new version is ready: {version}
+update_there	A new version is ready
 
 # ——— Call without a microphone ———
 call_not_heard	The other person can't hear you. Tap to allow the microphone.

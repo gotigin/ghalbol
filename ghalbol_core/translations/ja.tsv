@@ -74,7 +74,7 @@ saved_prefix	保存しました
 
 # ——— Identity screen ———
 hint_unlock	この端末のロックを解除するにはパスワードを入力してください。
-hint_unlock_long	この端末のロックを解除するにはパスワードを入力してください。アプリのパスワードはこの端末上であなたのアイデンティティを暗号化し、サーバーに送信されることはありません。
+hint_unlock_long	この端末のロックを解除するにはパスワードを入力してください。アプリのパスワードはこの端末上であなたのアカウントを暗号化し、サーバーに送信されることはありません。
 hint_create	パスワードを選んでください。
 no_reset	パスワードは誰にもリセットできません。私たちにもできません。
 log_out_body	もう一度パスワードを入力するまで、この端末にはメッセージも通話も届きません。何も削除されません。
@@ -85,8 +85,8 @@ password_hint	パスワード
 private_key_hex	秘密鍵（16進数）
 unlock_with_biometrics	指紋でロック解除
 forgot_password	パスワードを忘れた場合
-delete_identity	この端末のアイデンティティを削除
-delete_identity_warning	この端末からあなたのアイデンティティを削除します。秘密鍵とそのアルゴリズムがなければ、メッセージと連絡先は二度と開けません。先に鍵とアルゴリズムを保存してください。
+delete_identity	この端末のアカウントを削除
+delete_identity_warning	この端末からあなたのアカウントを削除します。秘密鍵とそのアルゴリズムがなければ、メッセージと連絡先は二度と開けません。先に鍵とアルゴリズムを保存してください。
 still_unlocking	ロック解除を続けています…
 unlocking	ロックを解除しています…
 locked_hint	チャットを表示するにはパスワードを入力してください。ネットワークは接続されたままです。
@@ -155,6 +155,16 @@ nav_language	言語 — このアプリの表示言語
 nav_log	アプリログ — このセッションの診断情報
 nav_about	オンライン状態と情報
 language_body	このアプリの言語を選んでください。
+region_world	世界
+region_india	インド
+region_south_asia	南アジア
+region_east_asia	東アジア
+region_southeast_asia	東南アジア
+region_central_asia	中央アジア
+region_middle_east	中東
+region_europe	ヨーロッパ
+region_africa	アフリカ
+region_americas	南北アメリカ
 current_password	現在のパスワード
 new_password	新しいパスワード
 confirm_new_password	新しいパスワード（確認）
@@ -204,7 +214,7 @@ err_call	通話を接続または継続できませんでした。
 err_file	ファイルを送信、受信、または保存できませんでした。
 err_picture	画像を読み取れませんでした。
 err_invite	この招待を読み取れませんでした。
-err_identity	アイデンティティを開くか保存できませんでした。
+err_identity	アカウントを開くか保存できませんでした。
 err_security	セキュリティチェックに失敗しました。
 err_network	GhalBol ネットワークに接続できませんでした。
 err_message	メッセージを処理できませんでした。
@@ -219,10 +229,10 @@ msg_app_namespace_required	アプリの名前空間が必要です。
 msg_invalid_app_namespace	アプリの名前空間が無効です。
 msg_too_many_unlock_attempts	ロック解除の試行回数が多すぎます。しばらくしてからもう一度お試しください。
 msg_wrong_password	パスワードが違うか、保存されたデータが壊れています。
-msg_key_other_identity	この秘密鍵は別のアイデンティティのものです。
-msg_identity_deleted	この端末からアイデンティティを削除しました
+msg_key_other_identity	この秘密鍵は別のアカウントのものです。
+msg_identity_deleted	この端末からアカウントを削除しました
 msg_not_a_copy	このファイルは GhalBol のアカウントではありません。
-msg_reveal_key_warning	この鍵を持つ人は誰でも、このアイデンティティを操作できます。
+msg_reveal_key_warning	この鍵を持つ人は誰でも、このアカウントを操作できます。
 msg_password_changed	パスワードを変更しました。新しいバックアップを書き出してください。以前のバックアップは古いパスワードのままです。
 msg_enter_current_and_new	現在のパスワードと新しいパスワードを入力してください。
 msg_passwords_do_not_match	新しいパスワードと確認用のパスワードが一致しません。
@@ -330,6 +340,9 @@ msg_banner_connecting	接続中 · {name}
 msg_banner_voice	音声通話 · {name} · エンドツーエンド暗号化
 msg_banner_video	ビデオ通話 · {name} · エンドツーエンド暗号化
 msg_calling	発信中…
+call_ringing	呼び出し中…
+call_in_other	別の通話中
+call_unreachable	現在つながりません
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	ボイスメッセージ {time}
@@ -437,6 +450,7 @@ first_start_note	アプリを準備しています。これが必要なのは、
 
 # ——— A newer version of the Linux package ———
 update_ready	新しいバージョンがあります: {version}
+update_there	新しいバージョンがあります
 
 # ——— Call without a microphone ———
 call_not_heard	相手にあなたの声が聞こえていません。タップしてマイクを許可してください。

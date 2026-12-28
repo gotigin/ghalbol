@@ -74,7 +74,7 @@ saved_prefix	Đã lưu
 
 # ——— Identity screen ———
 hint_unlock	Nhập mật khẩu để mở khóa thiết bị này.
-hint_unlock_long	Nhập mật khẩu để mở khóa thiết bị này. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
+hint_unlock_long	Nhập mật khẩu để mở khóa thiết bị này. Mật khẩu ứng dụng mã hóa tài khoản của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
 hint_create	Chọn mật khẩu.
 no_reset	Không ai có thể đặt lại mật khẩu của bạn, kể cả chúng tôi.
 log_out_body	Tin nhắn và cuộc gọi sẽ không đến thiết bị này cho đến khi bạn nhập lại mật khẩu. Không có gì bị xóa.
@@ -85,8 +85,8 @@ password_hint	Mật khẩu
 private_key_hex	Khóa riêng tư (hex)
 unlock_with_biometrics	Mở khóa bằng vân tay
 forgot_password	Quên mật khẩu?
-delete_identity	Xóa danh tính trên thiết bị này
-delete_identity_warning	Thao tác này xóa danh tính của bạn khỏi thiết bị này. Nếu không có khóa riêng tư và thuật toán của khóa, tin nhắn và danh bạ của bạn sẽ không bao giờ mở lại được. Hãy lưu khóa và thuật toán trước.
+delete_identity	Xóa tài khoản trên thiết bị này
+delete_identity_warning	Thao tác này xóa tài khoản của bạn khỏi thiết bị này. Nếu không có khóa riêng tư và thuật toán của khóa, tin nhắn và danh bạ của bạn sẽ không bao giờ mở lại được. Hãy lưu khóa và thuật toán trước.
 still_unlocking	Vẫn đang mở khóa…
 unlocking	Đang mở khóa…
 locked_hint	Nhập mật khẩu để xem các cuộc trò chuyện. Mạng vẫn được kết nối.
@@ -155,6 +155,16 @@ nav_language	Ngôn ngữ — ngôn ngữ hiển thị của ứng dụng
 nav_log	Nhật ký ứng dụng — chẩn đoán phiên làm việc
 nav_about	Trạng thái và Giới thiệu
 language_body	Chọn ngôn ngữ cho ứng dụng này.
+region_world	Thế giới
+region_india	Ấn Độ
+region_south_asia	Nam Á
+region_east_asia	Đông Á
+region_southeast_asia	Đông Nam Á
+region_central_asia	Trung Á
+region_middle_east	Trung Đông
+region_europe	Châu Âu
+region_africa	Châu Phi
+region_americas	Châu Mỹ
 current_password	Mật khẩu hiện tại
 new_password	Mật khẩu mới
 confirm_new_password	Xác nhận mật khẩu mới
@@ -204,7 +214,7 @@ err_call	Cuộc gọi không thể kết nối hoặc tiếp tục.
 err_file	Không thể gửi, nhận hoặc lưu tệp.
 err_picture	Không thể đọc ảnh.
 err_invite	Không thể đọc lời mời này.
-err_identity	Không thể mở hoặc lưu danh tính của bạn.
+err_identity	Không thể mở hoặc lưu tài khoản của bạn.
 err_security	Kiểm tra bảo mật không thành công.
 err_network	Không thể kết nối tới mạng GhalBol.
 err_message	Không thể xử lý tin nhắn.
@@ -219,10 +229,10 @@ msg_app_namespace_required	Cần có không gian tên ứng dụng.
 msg_invalid_app_namespace	Không gian tên ứng dụng không hợp lệ.
 msg_too_many_unlock_attempts	Quá nhiều lần thử mở khóa. Vui lòng thử lại sau ít phút.
 msg_wrong_password	Sai mật khẩu, hoặc dữ liệu đã lưu bị hỏng.
-msg_key_other_identity	Khóa riêng tư này thuộc về một danh tính khác.
-msg_identity_deleted	Đã xóa danh tính khỏi thiết bị này
+msg_key_other_identity	Khóa riêng tư này thuộc về một tài khoản khác.
+msg_identity_deleted	Đã xóa tài khoản khỏi thiết bị này
 msg_not_a_copy	Tệp đó không phải là tài khoản GhalBol.
-msg_reveal_key_warning	Bất kỳ ai có khóa này đều có thể điều khiển danh tính này.
+msg_reveal_key_warning	Bất kỳ ai có khóa này đều có thể điều khiển tài khoản này.
 msg_password_changed	Đã đổi mật khẩu. Hãy xuất bản sao lưu mới. Các bản sao lưu cũ vẫn dùng mật khẩu cũ.
 msg_enter_current_and_new	Nhập mật khẩu hiện tại và mật khẩu mới.
 msg_passwords_do_not_match	Mật khẩu mới và mật khẩu xác nhận không khớp.
@@ -330,6 +340,9 @@ msg_banner_connecting	Đang kết nối · {name}
 msg_banner_voice	Gọi thoại · {name} · Mã hóa đầu cuối
 msg_banner_video	Gọi video · {name} · Mã hóa đầu cuối
 msg_calling	Đang gọi…
+call_ringing	Đang đổ chuông…
+call_in_other	Đang trong cuộc gọi khác
+call_unreachable	Hiện không liên lạc được
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Tin nhắn thoại {time}
@@ -437,6 +450,7 @@ first_start_note	Đang chuẩn bị ứng dụng. Việc này chỉ cần sau kh
 
 # ——— A newer version of the Linux package ———
 update_ready	Đã có phiên bản mới: {version}
+update_there	Đã có phiên bản mới
 
 # ——— Call without a microphone ———
 call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép micrô.

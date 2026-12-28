@@ -74,7 +74,7 @@ saved_prefix	נשמר
 
 # ——— Identity screen ———
 hint_unlock	הזינו את הסיסמה כדי לפתוח את המכשיר הזה.
-hint_unlock_long	הזינו את הסיסמה כדי לפתוח את המכשיר הזה. סיסמת האפליקציה מצפינה את הזהות שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
+hint_unlock_long	הזינו את הסיסמה כדי לפתוח את המכשיר הזה. סיסמת האפליקציה מצפינה את החשבון שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
 hint_create	בחרו סיסמה.
 no_reset	אף אחד לא יכול לאפס את הסיסמה שלכם, גם לא אנחנו.
 log_out_body	הודעות ושיחות לא יגיעו למכשיר הזה עד שתזינו שוב את הסיסמה. שום דבר לא נמחק.
@@ -85,8 +85,8 @@ password_hint	סיסמה
 private_key_hex	מפתח פרטי (הקסדצימלי)
 unlock_with_biometrics	פתיחה בטביעת אצבע
 forgot_password	שכחתם את הסיסמה?
-delete_identity	מחיקת הזהות מהמכשיר הזה
-delete_identity_warning	הפעולה הזו מוחקת את הזהות שלכם מהמכשיר הזה. בלי המפתח הפרטי והאלגוריתם שלו לא ניתן יהיה לפתוח שוב לעולם את ההודעות ואנשי הקשר שלכם. שמרו קודם את המפתח ואת האלגוריתם.
+delete_identity	מחיקת החשבון מהמכשיר הזה
+delete_identity_warning	הפעולה הזו מוחקת את החשבון שלכם מהמכשיר הזה. בלי המפתח הפרטי והאלגוריתם שלו לא ניתן יהיה לפתוח שוב לעולם את ההודעות ואנשי הקשר שלכם. שמרו קודם את המפתח ואת האלגוריתם.
 still_unlocking	עדיין פותח…
 unlocking	פותח…
 locked_hint	הזינו את הסיסמה כדי להציג את הצ׳אטים. החיבור לרשת נשאר פעיל.
@@ -155,6 +155,16 @@ nav_language	שפה — שפת התצוגה של האפליקציה
 nav_log	יומן האפליקציה — אבחון ההפעלה הנוכחית
 nav_about	זמינות ואודות
 language_body	בחרו את השפה של האפליקציה.
+region_world	עולם
+region_india	הודו
+region_south_asia	דרום אסיה
+region_east_asia	מזרח אסיה
+region_southeast_asia	דרום־מזרח אסיה
+region_central_asia	מרכז אסיה
+region_middle_east	המזרח התיכון
+region_europe	אירופה
+region_africa	אפריקה
+region_americas	אמריקה
 current_password	סיסמה נוכחית
 new_password	סיסמה חדשה
 confirm_new_password	אימות הסיסמה החדשה
@@ -204,7 +214,7 @@ err_call	לא ניתן היה לחבר את השיחה או להמשיך אות�
 err_file	לא ניתן היה לשלוח, לקבל או לשמור את הקובץ.
 err_picture	לא ניתן היה לקרוא את התמונה.
 err_invite	לא ניתן היה לקרוא את ההזמנה הזו.
-err_identity	לא ניתן היה לפתוח או לשמור את הזהות שלכם.
+err_identity	לא ניתן היה לפתוח או לשמור את החשבון שלכם.
 err_security	בדיקת אבטחה נכשלה.
 err_network	לא ניתן היה להתחבר לרשת של GhalBol.
 err_message	לא ניתן היה לעבד את ההודעה.
@@ -219,10 +229,10 @@ msg_app_namespace_required	נדרש מרחב שמות לאפליקציה.
 msg_invalid_app_namespace	מרחב השמות של האפליקציה לא תקין.
 msg_too_many_unlock_attempts	יותר מדי ניסיונות פתיחה. נסו שוב בעוד רגע.
 msg_wrong_password	הסיסמה שגויה, או שהנתונים השמורים פגומים.
-msg_key_other_identity	המפתח הפרטי הזה שייך לזהות אחרת.
-msg_identity_deleted	הזהות נמחקה מהמכשיר הזה
+msg_key_other_identity	המפתח הפרטי הזה שייך לחשבון אחר.
+msg_identity_deleted	החשבון נמחק מהמכשיר הזה
 msg_not_a_copy	הקובץ הזה אינו חשבון של GhalBol.
-msg_reveal_key_warning	כל מי שיש לו את המפתח הזה יכול לשלוט בזהות הזו.
+msg_reveal_key_warning	כל מי שיש לו את המפתח הזה יכול לשלוט בחשבון הזה.
 msg_password_changed	הסיסמה שונתה. ייצאו גיבוי חדש. גיבויים ישנים נשארים עם הסיסמה הישנה.
 msg_enter_current_and_new	הזינו את הסיסמה הנוכחית וסיסמה חדשה.
 msg_passwords_do_not_match	הסיסמה החדשה והאימות שלה אינם תואמים.
@@ -330,6 +340,9 @@ msg_banner_connecting	מתחבר · {name}
 msg_banner_voice	שיחה קולית · {name} · מוצפנת מקצה לקצה
 msg_banner_video	שיחת וידאו · {name} · מוצפנת מקצה לקצה
 msg_calling	מתקשר…
+call_ringing	מצלצל…
+call_in_other	בשיחה אחרת
+call_unreachable	לא ניתן להשיג כרגע
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	הודעה קולית {time}
@@ -437,6 +450,7 @@ first_start_note	האפליקציה מתכוננת. זה נדרש רק אחרי 
 
 # ——— A newer version of the Linux package ———
 update_ready	גרסה חדשה מוכנה: {version}
+update_there	גרסה חדשה מוכנה
 
 # ——— Call without a microphone ———
 call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי לאפשר את המיקרופון.

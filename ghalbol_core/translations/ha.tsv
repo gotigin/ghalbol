@@ -74,7 +74,7 @@ saved_prefix	An ajiye
 
 # ——— Identity screen ———
 hint_unlock	Shigar da kalmar wucewarka don buɗe wannan na'ura.
-hint_unlock_long	Shigar da kalmar wucewarka don buɗe wannan na'ura. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
+hint_unlock_long	Shigar da kalmar wucewarka don buɗe wannan na'ura. Kalmar wucewar manhaja tana ɓoye asusunka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
 hint_create	Zaɓi kalmar wucewa.
 no_reset	Ba wanda zai iya sake saita kalmar wucewarka, ko mu ma.
 log_out_body	Saƙonni da kira ba za su iso wannan na'urar ba sai ka sake shigar da kalmar wucewa. Ba a goge komai.
@@ -85,8 +85,8 @@ password_hint	Kalmar wucewa
 private_key_hex	Maɓallin sirri (hex)
 unlock_with_biometrics	Buɗe da sawun yatsa
 forgot_password	Ka manta kalmar wucewa?
-delete_identity	Share shaida a wannan na'ura
-delete_identity_warning	Wannan zai share shaidarka daga wannan na'ura. Ba tare da maɓallin sirrinka da algoridim ɗinsa ba, ba za a sake iya buɗe saƙonninka da lambobin sadarwarka ba har abada. Ka fara adana maɓallin da algoridim ɗin.
+delete_identity	Share asusu a wannan na'ura
+delete_identity_warning	Wannan zai share asusunka daga wannan na'ura. Ba tare da maɓallin sirrinka da algoridim ɗinsa ba, ba za a sake iya buɗe saƙonninka da lambobin sadarwarka ba har abada. Ka fara adana maɓallin da algoridim ɗin.
 still_unlocking	Har yanzu ana buɗewa…
 unlocking	Ana buɗewa…
 locked_hint	Shigar da kalmar wucewarka don nuna hirarraki. Hanyar sadarwa tana nan a haɗe.
@@ -155,6 +155,16 @@ nav_language	Harshe — harshen nuni na wannan manhaja
 nav_log	Bayanan manhaja — binciken wannan zama
 nav_about	Samuwa da Game da
 language_body	Zaɓi harshen wannan manhaja.
+region_world	Duniya
+region_india	Indiya
+region_south_asia	Kudancin Asiya
+region_east_asia	Gabashin Asiya
+region_southeast_asia	Kudu maso gabashin Asiya
+region_central_asia	Tsakiyar Asiya
+region_middle_east	Gabas ta Tsakiya
+region_europe	Turai
+region_africa	Afirka
+region_americas	Amurka
 current_password	Kalmar wucewa ta yanzu
 new_password	Sabuwar kalmar wucewa
 confirm_new_password	Tabbatar da sabuwar kalmar wucewa
@@ -204,7 +214,7 @@ err_call	Kiran bai iya haɗuwa ko ci gaba ba.
 err_file	Ba a iya aika, karɓa ko ajiye fayil ɗin ba.
 err_picture	Ba a iya karanta hoton ba.
 err_invite	Ba a iya karanta wannan gayyata ba.
-err_identity	Ba a iya buɗe ko ajiye shaidarka ba.
+err_identity	Ba a iya buɗe ko ajiye asusunka ba.
 err_security	Binciken tsaro ya kasa.
 err_network	Ba a iya isa ga hanyar sadarwar GhalBol ba.
 err_message	Ba a iya sarrafa saƙon ba.
@@ -219,10 +229,10 @@ msg_app_namespace_required	Ana buƙatar sararin sunan manhaja.
 msg_invalid_app_namespace	Sararin sunan manhaja bai dace ba.
 msg_too_many_unlock_attempts	Ƙoƙarin buɗewa ya yi yawa. Sake gwadawa nan ba da daɗewa ba.
 msg_wrong_password	Kalmar wucewa ba daidai ba ce, ko bayanan da aka ajiye sun lalace.
-msg_key_other_identity	Wannan maɓallin sirri na wata shaida ne daban.
-msg_identity_deleted	An share shaida daga wannan na'ura
+msg_key_other_identity	Wannan maɓallin sirri na wani asusu ne daban.
+msg_identity_deleted	An share asusu daga wannan na'ura
 msg_not_a_copy	Wannan fayil ba asusun GhalBol ba ne.
-msg_reveal_key_warning	Duk wanda ke da wannan maɓalli zai iya sarrafa wannan shaida.
+msg_reveal_key_warning	Duk wanda ke da wannan maɓalli zai iya sarrafa wannan asusu.
 msg_password_changed	An canza kalmar wucewa. Fitar da sabon madadi. Tsofaffin madadi suna amfani da tsohuwar kalmar wucewa.
 msg_enter_current_and_new	Shigar da kalmar wucewa ta yanzu da sabuwa.
 msg_passwords_do_not_match	Sabuwar kalmar wucewa da tabbatarwa ba su yi daidai ba.
@@ -330,6 +340,9 @@ msg_banner_connecting	Ana haɗawa · {name}
 msg_banner_voice	Kiran murya · {name} · An ɓoye daga farko zuwa ƙarshe
 msg_banner_video	Kiran bidiyo · {name} · An ɓoye daga farko zuwa ƙarshe
 msg_calling	Ana kira…
+call_ringing	Yana ƙara…
+call_in_other	Yana cikin wani kira
+call_unreachable	Ba a iya samunsa yanzu
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Saƙon murya {time}
@@ -437,6 +450,7 @@ first_start_note	Ana shirya manhajar. Ana bukatar wannan ne kawai bayan shigarwa
 
 # ——— A newer version of the Linux package ———
 update_ready	Sabon siga ya shirya: {version}
+update_there	Sabon siga ya shirya
 
 # ——— Call without a microphone ———
 call_not_heard	Ɗayan mutumin ba ya jin ka. Taɓa don ba da izinin makirufo.

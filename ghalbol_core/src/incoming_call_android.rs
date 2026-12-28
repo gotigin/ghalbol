@@ -24,6 +24,7 @@ mod imp {
     const REPLY: &str = "GhalbolReply";
     const WAKE: &str = "GhalbolWake";
     const INSTALL_LINK: &str = "GhalbolInstallLink";
+    const UPDATE: &str = "GhalbolUpdate";
     const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
@@ -440,6 +441,36 @@ mod imp {
             Ok(())
         })?;
         Ok(referrer)
+    }
+
+    pub fn newer_code() -> Result<i32, String> {
+        let mut code = 0;
+        with_context(|env, context| {
+            let update = app_class(env, context, UPDATE)?;
+            code = env
+                .call_static_method(
+                    &update,
+                    jni_str!("newerCode"),
+                    jni_sig!("(Landroid/content/Context;)I"),
+                    &[JValue::Object(context)],
+                )?
+                .i()?;
+            Ok(())
+        })?;
+        Ok(code)
+    }
+
+    pub fn open_store() -> Result<(), String> {
+        with_context(|env, context| {
+            let update = app_class(env, context, UPDATE)?;
+            env.call_static_method(
+                &update,
+                jni_str!("openStore"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
     }
 
     pub fn open_battery_settings(maker: bool) -> Result<(), String> {
@@ -1493,6 +1524,17 @@ pub(crate) fn install_referrer() -> String {
         crate::flow_log::warn("app", format!("install link: {e}"));
         String::new()
     })
+}
+
+/// Waits for Google Play. See `GhalbolUpdate.java`.
+#[cfg(target_os = "android")]
+pub(crate) fn newer_code() -> Result<i32, String> {
+    imp::newer_code()
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn open_store() -> Result<(), String> {
+    imp::open_store()
 }
 
 /// A call's sound is up: the microphone must go on when another app comes in front.

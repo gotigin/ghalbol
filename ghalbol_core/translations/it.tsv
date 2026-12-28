@@ -68,7 +68,7 @@ press_back_again_exit	Premi di nuovo Indietro per uscire
 added	Contatto aggiunto
 saved_prefix	Salvato
 hint_unlock	Inserisci la password per sbloccare questo dispositivo.
-hint_unlock_long	Inserisci la password per sbloccare questo dispositivo. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
+hint_unlock_long	Inserisci la password per sbloccare questo dispositivo. La password dell'app cifra il tuo account su questo dispositivo e non viene mai inviata a un server.
 hint_create	Scegli una password.
 no_reset	Nessuno può reimpostare la tua password, nemmeno noi.
 log_out_body	Messaggi e chiamate non arrivano su questo dispositivo finché non inserisci di nuovo la password. Non viene eliminato nulla.
@@ -79,8 +79,8 @@ password_hint	Password
 private_key_hex	Chiave privata (esadecimale)
 unlock_with_biometrics	Sblocca con l'impronta
 forgot_password	Password dimenticata?
-delete_identity	Elimina l'identità da questo dispositivo
-delete_identity_warning	Questo elimina la tua identità da questo dispositivo. Senza la chiave privata e il suo algoritmo, i tuoi messaggi e contatti non potranno mai più essere aperti. Salva prima la chiave e l'algoritmo.
+delete_identity	Elimina l'account da questo dispositivo
+delete_identity_warning	Questo elimina il tuo account da questo dispositivo. Senza la chiave privata e il suo algoritmo, i tuoi messaggi e contatti non potranno mai più essere aperti. Salva prima la chiave e l'algoritmo.
 still_unlocking	Sblocco ancora in corso…
 unlocking	Sblocco in corso…
 locked_hint	Inserisci la password per vedere le chat. La connessione di rete resta attiva.
@@ -143,6 +143,16 @@ nav_language	Lingua — lingua di visualizzazione dell'app
 nav_log	Log dell'app — diagnostica della sessione
 nav_about	Disponibilità e informazioni
 language_body	Scegli la lingua dell'app.
+region_world	Mondo
+region_india	India
+region_south_asia	Asia meridionale
+region_east_asia	Asia orientale
+region_southeast_asia	Sud-est asiatico
+region_central_asia	Asia centrale
+region_middle_east	Medio Oriente
+region_europe	Europa
+region_africa	Africa
+region_americas	Americhe
 current_password	Password attuale
 new_password	Nuova password
 confirm_new_password	Conferma nuova password
@@ -188,7 +198,7 @@ err_call	Impossibile collegare o proseguire la chiamata.
 err_file	Impossibile inviare, ricevere o salvare il file.
 err_picture	Impossibile leggere l'immagine.
 err_invite	Impossibile leggere questo invito.
-err_identity	Impossibile aprire o salvare la tua identità.
+err_identity	Impossibile aprire o salvare il tuo account.
 err_security	Un controllo di sicurezza non è riuscito.
 err_network	Impossibile raggiungere la rete GhalBol.
 err_message	Impossibile elaborare il messaggio.
@@ -201,10 +211,10 @@ msg_app_namespace_required	Lo spazio dei nomi dell'app è obbligatorio.
 msg_invalid_app_namespace	Spazio dei nomi dell'app non valido.
 msg_too_many_unlock_attempts	Troppi tentativi di sblocco. Riprova tra poco.
 msg_wrong_password	Password errata, oppure i dati salvati sono danneggiati.
-msg_key_other_identity	Questa chiave privata appartiene a un'altra identità.
-msg_identity_deleted	Identità eliminata da questo dispositivo
+msg_key_other_identity	Questa chiave privata appartiene a un altro account.
+msg_identity_deleted	Account eliminato da questo dispositivo
 msg_not_a_copy	Quel file non è un account GhalBol.
-msg_reveal_key_warning	Chiunque abbia questa chiave può controllare questa identità.
+msg_reveal_key_warning	Chiunque abbia questa chiave può controllare questo account.
 msg_password_changed	Password cambiata. Esporta un nuovo backup. I backup precedenti usano ancora la vecchia password.
 msg_enter_current_and_new	Inserisci la password attuale e una nuova password.
 msg_passwords_do_not_match	La nuova password e la conferma non coincidono.
@@ -312,6 +322,9 @@ msg_banner_connecting	Connessione · {name}
 msg_banner_voice	Chiamata vocale · {name} · Crittografia end-to-end
 msg_banner_video	Videochiamata · {name} · Crittografia end-to-end
 msg_calling	Chiamata in corso…
+call_ringing	Sta squillando…
+call_in_other	In un'altra chiamata
+call_unreachable	Non raggiungibile al momento
 msg_preview_voice	Messaggio vocale {time}
 msg_preview_available	Disponibile
 msg_preview_busy	Occupato
@@ -415,6 +428,7 @@ first_start_note	Preparazione dell'app in corso. Serve solo dopo l'installazione
 
 # ——— A newer version of the Linux package ———
 update_ready	È pronta una nuova versione: {version}
+update_there	È pronta una nuova versione
 
 # ——— Call without a microphone ———
 call_not_heard	L'altra persona non ti sente. Tocca per consentire il microfono.

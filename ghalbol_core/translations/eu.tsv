@@ -74,7 +74,7 @@ saved_prefix	Gordeta
 
 # ——— Identity screen ———
 hint_unlock	Idatzi pasahitza gailu hau desblokeatzeko.
-hint_unlock_long	Idatzi pasahitza gailu hau desblokeatzeko. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
+hint_unlock_long	Idatzi pasahitza gailu hau desblokeatzeko. Aplikazioaren pasahitzak zure kontua zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
 hint_create	Aukeratu pasahitz bat.
 no_reset	Inork ezin du zure pasahitza berrezarri, ezta guk ere.
 log_out_body	Mezuak eta deiak ez dira gailu honetara iristen pasahitza berriro sartu arte. Ez da ezer ezabatzen.
@@ -85,8 +85,8 @@ password_hint	Pasahitza
 private_key_hex	Gako pribatua (hex)
 unlock_with_biometrics	Desblokeatu hatz-markarekin
 forgot_password	Pasahitza ahaztu duzu?
-delete_identity	Ezabatu identitatea gailu honetatik
-delete_identity_warning	Honek zure identitatea gailu honetatik ezabatzen du. Gako pribaturik eta haren algoritmorik gabe, zure mezuak eta kontaktuak ezingo dira inoiz berriro ireki. Gorde lehenik gakoa eta algoritmoa.
+delete_identity	Ezabatu kontua gailu honetatik
+delete_identity_warning	Honek zure kontua gailu honetatik ezabatzen du. Gako pribaturik eta haren algoritmorik gabe, zure mezuak eta kontaktuak ezingo dira inoiz berriro ireki. Gorde lehenik gakoa eta algoritmoa.
 still_unlocking	Oraindik desblokeatzen…
 unlocking	Desblokeatzen…
 locked_hint	Idatzi pasahitza txatak erakusteko. Sarea konektatuta geratzen da.
@@ -155,6 +155,16 @@ nav_language	Hizkuntza — aplikazio honen bistaratze-hizkuntza
 nav_log	Aplikazioaren erregistroa — saioaren diagnostikoa
 nav_about	Erabilgarritasuna eta Honi buruz
 language_body	Aukeratu aplikazio honen hizkuntza.
+region_world	Mundua
+region_india	India
+region_south_asia	Hego Asia
+region_east_asia	Ekialdeko Asia
+region_southeast_asia	Asiako hego-ekialdea
+region_central_asia	Erdialdeko Asia
+region_middle_east	Ekialde Hurbila
+region_europe	Europa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Uneko pasahitza
 new_password	Pasahitz berria
 confirm_new_password	Berretsi pasahitz berria
@@ -204,7 +214,7 @@ err_call	Deiak ezin izan du konektatu edo jarraitu.
 err_file	Ezin izan da fitxategia bidali, jaso edo gorde.
 err_picture	Ezin izan da irudia irakurri.
 err_invite	Ezin izan da gonbidapen hau irakurri.
-err_identity	Ezin izan da zure identitatea ireki edo gorde.
+err_identity	Ezin izan da zure kontua ireki edo gorde.
 err_security	Segurtasun-egiaztapen batek huts egin du.
 err_network	Ezin izan da GhalBol sarera iritsi.
 err_message	Ezin izan da mezua prozesatu.
@@ -219,10 +229,10 @@ msg_app_namespace_required	Aplikazioaren izen-eremua behar da.
 msg_invalid_app_namespace	Aplikazioaren izen-eremua ez da baliozkoa.
 msg_too_many_unlock_attempts	Desblokeatzeko saiakera gehiegi. Saiatu berriro laster.
 msg_wrong_password	Pasahitz okerra, edo gordetako datuak hondatuta daude.
-msg_key_other_identity	Gako pribatu hau beste identitate batena da.
-msg_identity_deleted	Identitatea gailu honetatik ezabatu da
+msg_key_other_identity	Gako pribatu hau beste kontu batena da.
+msg_identity_deleted	Kontua gailu honetatik ezabatu da
 msg_not_a_copy	Fitxategi hori ez da GhalBol kontu bat.
-msg_reveal_key_warning	Gako hau duen edonork kontrola dezake identitate hau.
+msg_reveal_key_warning	Gako hau duen edonork kontrola dezake kontu hau.
 msg_password_changed	Pasahitza aldatu da. Esportatu babeskopia berri bat. Babeskopia zaharrek pasahitz zaharra erabiltzen dute oraindik.
 msg_enter_current_and_new	Idatzi uneko pasahitza eta pasahitz berri bat.
 msg_passwords_do_not_match	Pasahitz berria eta berrespena ez datoz bat.
@@ -330,6 +340,9 @@ msg_banner_connecting	Konektatzen · {name}
 msg_banner_voice	Ahots-deia · {name} · Muturretik muturrera zifratua
 msg_banner_video	Bideo-deia · {name} · Muturretik muturrera zifratua
 msg_calling	Deitzen…
+call_ringing	Jotzen ari da…
+call_in_other	Beste dei batean
+call_unreachable	Orain ezin da kontaktatu
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ahots-mezua {time}
@@ -437,6 +450,7 @@ first_start_note	Aplikazioa prestatzen ari da. Instalatu edo eguneratu ondoren b
 
 # ——— A newer version of the Linux package ———
 update_ready	Bertsio berri bat prest dago: {version}
+update_there	Bertsio berri bat prest dago
 
 # ——— Call without a microphone ———
 call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.

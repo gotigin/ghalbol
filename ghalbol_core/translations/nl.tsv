@@ -68,7 +68,7 @@ press_back_again_exit	Druk nogmaals op Terug om af te sluiten
 added	Contact toegevoegd
 saved_prefix	Opgeslagen
 hint_unlock	Voer je wachtwoord in om dit apparaat te ontgrendelen.
-hint_unlock_long	Voer je wachtwoord in om dit apparaat te ontgrendelen. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
+hint_unlock_long	Voer je wachtwoord in om dit apparaat te ontgrendelen. Het app-wachtwoord versleutelt je account op dit apparaat en wordt nooit naar een server gestuurd.
 hint_create	Kies een wachtwoord.
 no_reset	Niemand kan je wachtwoord opnieuw instellen, ook wij niet.
 log_out_body	Berichten en oproepen bereiken dit apparaat pas weer als je je wachtwoord invoert. Er wordt niets verwijderd.
@@ -79,8 +79,8 @@ password_hint	Wachtwoord
 private_key_hex	Privésleutel (hex)
 unlock_with_biometrics	Ontgrendelen met vingerafdruk
 forgot_password	Wachtwoord vergeten?
-delete_identity	Identiteit op dit apparaat verwijderen
-delete_identity_warning	Hiermee wordt je identiteit van dit apparaat verwijderd. Zonder je privésleutel en het bijbehorende algoritme kunnen je berichten en contacten nooit meer worden geopend. Bewaar eerst de sleutel en het algoritme.
+delete_identity	Account op dit apparaat verwijderen
+delete_identity_warning	Hiermee wordt je account van dit apparaat verwijderd. Zonder je privésleutel en het bijbehorende algoritme kunnen je berichten en contacten nooit meer worden geopend. Bewaar eerst de sleutel en het algoritme.
 still_unlocking	Nog bezig met ontgrendelen…
 unlocking	Ontgrendelen…
 locked_hint	Voer je wachtwoord in om je chats te zien. De netwerkverbinding blijft actief.
@@ -143,6 +143,16 @@ nav_language	Taal — weergavetaal van deze app
 nav_log	App-logboek — diagnose van deze sessie
 nav_about	Beschikbaarheid en Over
 language_body	Kies de taal van deze app.
+region_world	Wereld
+region_india	India
+region_south_asia	Zuid-Azië
+region_east_asia	Oost-Azië
+region_southeast_asia	Zuidoost-Azië
+region_central_asia	Centraal-Azië
+region_middle_east	Midden-Oosten
+region_europe	Europa
+region_africa	Afrika
+region_americas	Noord- en Zuid-Amerika
 current_password	Huidig wachtwoord
 new_password	Nieuw wachtwoord
 confirm_new_password	Nieuw wachtwoord bevestigen
@@ -188,7 +198,7 @@ err_call	De oproep kon niet worden verbonden of voortgezet.
 err_file	Het bestand kon niet worden verstuurd, ontvangen of opgeslagen.
 err_picture	De afbeelding kon niet worden gelezen.
 err_invite	Deze uitnodiging kon niet worden gelezen.
-err_identity	Je identiteit kon niet worden geopend of opgeslagen.
+err_identity	Je account kon niet worden geopend of opgeslagen.
 err_security	Een beveiligingscontrole is mislukt.
 err_network	Het GhalBol-netwerk is niet bereikbaar.
 err_message	Het bericht kon niet worden verwerkt.
@@ -201,10 +211,10 @@ msg_app_namespace_required	App-naamruimte is verplicht.
 msg_invalid_app_namespace	Ongeldige app-naamruimte.
 msg_too_many_unlock_attempts	Te veel ontgrendelpogingen. Probeer het zo opnieuw.
 msg_wrong_password	Verkeerd wachtwoord, of de opgeslagen gegevens zijn beschadigd.
-msg_key_other_identity	Deze privésleutel hoort bij een andere identiteit.
-msg_identity_deleted	Identiteit van dit apparaat verwijderd
+msg_key_other_identity	Deze privésleutel hoort bij een ander account.
+msg_identity_deleted	Account van dit apparaat verwijderd
 msg_not_a_copy	Dat bestand is geen GhalBol-account.
-msg_reveal_key_warning	Iedereen met deze sleutel kan deze identiteit overnemen.
+msg_reveal_key_warning	Iedereen met deze sleutel kan dit account overnemen.
 msg_password_changed	Wachtwoord gewijzigd. Exporteer een nieuwe back-up. Oudere back-ups gebruiken nog het oude wachtwoord.
 msg_enter_current_and_new	Voer het huidige wachtwoord en een nieuw wachtwoord in.
 msg_passwords_do_not_match	Nieuw wachtwoord en bevestiging komen niet overeen.
@@ -312,6 +322,9 @@ msg_banner_connecting	Verbinden · {name}
 msg_banner_voice	Spraakoproep · {name} · End-to-end versleuteld
 msg_banner_video	Video-oproep · {name} · End-to-end versleuteld
 msg_calling	Bellen…
+call_ringing	Gaat over…
+call_in_other	In een ander gesprek
+call_unreachable	Nu niet bereikbaar
 msg_preview_voice	Spraakbericht {time}
 msg_preview_available	Beschikbaar
 msg_preview_busy	Bezet
@@ -415,6 +428,7 @@ first_start_note	De app wordt klaargemaakt. Dit is alleen nodig na het installer
 
 # ——— A newer version of the Linux package ———
 update_ready	Er is een nieuwe versie klaar: {version}
+update_there	Er is een nieuwe versie klaar
 
 # ——— Call without a microphone ———
 call_not_heard	De ander hoort je niet. Tik om de microfoon toe te staan.

@@ -74,7 +74,7 @@ saved_prefix	जतन केले
 
 # ——— Identity screen ———
 hint_unlock	हे डिव्हाइस अनलॉक करण्यासाठी तुमचा पासवर्ड टाका.
-hint_unlock_long	हे डिव्हाइस अनलॉक करण्यासाठी तुमचा पासवर्ड टाका. ॲप पासवर्ड या डिव्हाइसवर तुमची ओळख एन्क्रिप्ट करतो आणि कधीही सर्व्हरला पाठवला जात नाही.
+hint_unlock_long	हे डिव्हाइस अनलॉक करण्यासाठी तुमचा पासवर्ड टाका. ॲप पासवर्ड या डिव्हाइसवर तुमचे खाते एन्क्रिप्ट करतो आणि कधीही सर्व्हरला पाठवला जात नाही.
 hint_create	एक पासवर्ड निवडा.
 no_reset	तुमचा पासवर्ड कोणीही रीसेट करू शकत नाही, आम्हीही नाही.
 log_out_body	तुम्ही पुन्हा पासवर्ड टाकेपर्यंत या डिव्हाइसवर संदेश आणि कॉल येणार नाहीत. काहीही हटवले जात नाही.
@@ -85,8 +85,8 @@ password_hint	पासवर्ड
 private_key_hex	खाजगी की (हेक्स)
 unlock_with_biometrics	फिंगरप्रिंटने उघडा
 forgot_password	पासवर्ड विसरलात?
-delete_identity	या डिव्हाइसवरील ओळख हटवा
-delete_identity_warning	यामुळे तुमची ओळख या डिव्हाइसवरून हटवली जाईल. खाजगी की आणि तिच्या अल्गोरिदमशिवाय तुमचे संदेश आणि संपर्क पुन्हा कधीही उघडता येणार नाहीत. आधी की आणि अल्गोरिदम जतन करा.
+delete_identity	या डिव्हाइसवरील खाते हटवा
+delete_identity_warning	यामुळे तुमचे खाते या डिव्हाइसवरून हटवले जाईल. खाजगी की आणि तिच्या अल्गोरिदमशिवाय तुमचे संदेश आणि संपर्क पुन्हा कधीही उघडता येणार नाहीत. आधी की आणि अल्गोरिदम जतन करा.
 still_unlocking	अजून अनलॉक होत आहे…
 unlocking	अनलॉक होत आहे…
 locked_hint	चॅट्स पाहण्यासाठी तुमचा पासवर्ड टाका. नेटवर्क जोडलेले राहते.
@@ -155,6 +155,16 @@ nav_language	भाषा — या ॲपची प्रदर्शन भ�
 nav_log	ॲप लॉग — या सत्राची तपासणी माहिती
 nav_about	उपलब्धता आणि माहिती
 language_body	या ॲपची भाषा निवडा.
+region_world	जग
+region_india	भारत
+region_south_asia	दक्षिण आशिया
+region_east_asia	पूर्व आशिया
+region_southeast_asia	आग्नेय आशिया
+region_central_asia	मध्य आशिया
+region_middle_east	मध्य पूर्व
+region_europe	युरोप
+region_africa	आफ्रिका
+region_americas	अमेरिका खंड
 current_password	सध्याचा पासवर्ड
 new_password	नवीन पासवर्ड
 confirm_new_password	नवीन पासवर्डची पुष्टी करा
@@ -204,7 +214,7 @@ err_call	कॉल जोडता किंवा सुरू ठेवता 
 err_file	फाइल पाठवता, मिळवता किंवा जतन करता आली नाही.
 err_picture	चित्र वाचता आले नाही.
 err_invite	हे निमंत्रण वाचता आले नाही.
-err_identity	तुमची ओळख उघडता किंवा जतन करता आली नाही.
+err_identity	तुमचे खाते उघडता किंवा जतन करता आले नाही.
 err_security	एक सुरक्षा तपासणी अयशस्वी झाली.
 err_network	GhalBol नेटवर्कपर्यंत पोहोचता आले नाही.
 err_message	संदेशावर प्रक्रिया करता आली नाही.
@@ -219,10 +229,10 @@ msg_app_namespace_required	ॲप नेमस्पेस आवश्यक �
 msg_invalid_app_namespace	ॲप नेमस्पेस अवैध आहे.
 msg_too_many_unlock_attempts	अनलॉकचे खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा.
 msg_wrong_password	पासवर्ड चुकीचा आहे, किंवा जतन केलेला डेटा खराब झाला आहे.
-msg_key_other_identity	ही खाजगी की दुसऱ्या ओळखीची आहे.
-msg_identity_deleted	ओळख या डिव्हाइसवरून हटवली
+msg_key_other_identity	ही खाजगी की दुसऱ्या खात्याची आहे.
+msg_identity_deleted	खाते या डिव्हाइसवरून हटवले
 msg_not_a_copy	ती फाइल GhalBol खाते नाही.
-msg_reveal_key_warning	ज्याच्याकडे ही की आहे तो ही ओळख नियंत्रित करू शकतो.
+msg_reveal_key_warning	ज्याच्याकडे ही की आहे तो हे खाते नियंत्रित करू शकतो.
 msg_password_changed	पासवर्ड बदलला. नवीन बॅकअप एक्सपोर्ट करा. जुने बॅकअप अजूनही जुन्या पासवर्डनेच उघडतात.
 msg_enter_current_and_new	सध्याचा पासवर्ड आणि नवीन पासवर्ड टाका.
 msg_passwords_do_not_match	नवीन पासवर्ड आणि पुष्टी जुळत नाहीत.
@@ -330,6 +340,9 @@ msg_banner_connecting	जोडत आहे · {name}
 msg_banner_voice	व्हॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_banner_video	व्हिडिओ कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_calling	कॉल करत आहे…
+call_ringing	रिंग होत आहे…
+call_in_other	दुसऱ्या कॉलवर
+call_unreachable	सध्या संपर्क होऊ शकत नाही
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	व्हॉइस संदेश {time}
@@ -437,6 +450,7 @@ first_start_note	ॲप तयार होत आहे. हे फक्त �
 
 # ——— A newer version of the Linux package ———
 update_ready	नवीन आवृत्ती तयार आहे: {version}
+update_there	नवीन आवृत्ती तयार आहे
 
 # ——— Call without a microphone ———
 call_not_heard	समोरच्या व्यक्तीला तुमचा आवाज ऐकू येत नाही. मायक्रोफोनला परवानगी देण्यासाठी टॅप करा.

@@ -20,6 +20,7 @@ use tokio::sync::mpsc;
 use tokio::time::Instant;
 
 use super::{FRAME_SAMPLES, MediaEngine, log_audio_info};
+use crate::call_dial::{self, DialTone};
 
 const REPORT_PERIOD: Duration = Duration::from_secs(10);
 /// How late the microphone may be before silence is sent in its place. Longer than the bursts in
@@ -137,6 +138,13 @@ pub async fn run_media_session(
     let mut ahead: VecDeque<Vec<i16>> = VecDeque::with_capacity(MAX_AHEAD);
     let (mut mic_gap, mut speaker_gap, mut wire_gap) =
         (LongestGap::new(), LongestGap::new(), LongestGap::new());
+    // Until the other side answers, the caller hears the dial's tones, and nothing of the
+    // microphone goes out. The first sound from there is an answer too: it can overtake the signal.
+    let mut tone = DialTone::default();
+    let waiting = || {
+        controls.frames_received.load(Ordering::Relaxed) == 0
+            && crate::call_state::is_dialing(&controls.call_id)
+    };
     let send = |engine: &mut MediaEngine, pcm: &[i16]| {
         if let Ok(wire) = engine.on_capture(pcm) {
             // If the transport is backed up, skip rather than block the audio path.
@@ -163,7 +171,7 @@ pub async fn run_media_session(
                         };
                         if src.len() == FRAME_SAMPLES {
                             let cleaned = aec.clean_capture(src);
-                            send(&mut engine, &cleaned);
+                            send(&mut engine, if waiting() { &silence } else { &cleaned });
                             mic_due = Instant::now() + frame_time;
                             mic_limit = mic_due + MIC_LATE;
                         }
@@ -209,6 +217,9 @@ pub async fn run_media_session(
                     Some(frame) => out = frame,
                     None => engine.on_playout(&mut out),
                 }
+                if waiting() {
+                    tone.waiting(call_dial::stage(&controls.call_id), &mut out, FRAME_SAMPLES);
+                }
                 #[cfg(not(target_os = "android"))]
                 if !crate::call_media::desktop_speaker_on() {
                     out.fill(0);
@@ -246,9 +257,39 @@ pub async fn run_media_session(
     }
     log_audio_info(engine.receive_report());
     engine.reset_receive_state();
+    drop(wire_out);
+    play_end_tone(&mut tone, &mut audio, &controls.call_id).await;
     // Drop our sender so we never block teardown waiting on `closed()` while we
     // still hold this `Sender` handle.
     drop(audio.playout_tx);
+}
+
+/// When nobody answered, say so where the call's sound was. Another dial does not wait for it.
+async fn play_end_tone(tone: &mut DialTone, audio: &mut AudioStreams, call_id: &str) {
+    let Some(end) = call_dial::end_of(call_id, call_dial::END_TONE_LIMIT) else {
+        return;
+    };
+    let mut out = Vec::with_capacity(FRAME_SAMPLES);
+    let _ = tokio::time::timeout(call_dial::END_TONE_LIMIT, async {
+        while !call_dial::replaced(call_id) {
+            match audio.playout_want.recv().await {
+                Some(PlayoutWant::Frame) => {}
+                Some(PlayoutWant::CatchUp) => continue,
+                None => return,
+            }
+            if !tone.ending(end, &mut out, FRAME_SAMPLES) {
+                // What the speaker still holds.
+                tokio::time::sleep(Duration::from_millis(100)).await;
+                return;
+            }
+            #[cfg(not(target_os = "android"))]
+            if !crate::call_media::desktop_speaker_on() {
+                out.fill(0);
+            }
+            let _ = audio.playout_tx.try_send(out.clone());
+        }
+    })
+    .await;
 }
 
 /// Asks for a frame every 20 ms, for backends without a real speaker.
@@ -537,6 +578,80 @@ mod tests {
         let late = (now - last[0]) / 100;
         assert!((0..=7).contains(&late), "{late} frames late");
         ctl.request_stop();
+    }
+
+    fn loud(frame: &[i16]) -> bool {
+        frame.iter().any(|s| s.unsigned_abs() > 200)
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_dial_is_heard_until_the_other_side_is() {
+        use crate::call_sig_v1::CallSigKind;
+        const PK: &str = "03e5b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        let _lock = crate::call_state::lock_call_state_tests();
+        crate::call_state::clear_all_calls();
+        crate::call_state::apply_outbound_ex(PK, "tone-1", CallSigKind::Invite, false).unwrap();
+        let (audio, cap_tx, want_tx, mut playout_rx) = idle_audio();
+        let (out_tx, mut out_rx) = mpsc::channel(1024);
+        let (in_tx, in_rx) = mpsc::channel(8);
+        let mut ctl = MediaControls::new();
+        ctl.call_id = "tone-1".into();
+        let run = tokio::spawn(run_media_session(engine(true), audio, out_tx, in_rx, ctl.clone()));
+        let mut peer = engine(false);
+        let mut heard = Vec::new();
+        let mut spoken = Vec::new();
+        for frame in 0..60 {
+            if frame == 30 {
+                // Their first sound comes before the signal that they answered.
+                in_tx.send(peer.on_capture(&[0; FRAME_SAMPLES]).unwrap()).await.unwrap();
+                tokio::time::sleep(Duration::from_millis(1)).await;
+            }
+            cap_tx.send(tone(5000)).await.unwrap();
+            want_tx.send(PlayoutWant::Frame).await.unwrap();
+            tokio::time::sleep(Duration::from_millis(20)).await;
+            heard.push(loud(&playout_rx.try_recv().unwrap()));
+            while let Ok(wire) = out_rx.try_recv() {
+                peer.on_wire(&wire).unwrap();
+            }
+            let mut out = Vec::new();
+            peer.on_playout(&mut out);
+            spoken.push(loud(&out));
+        }
+        assert!(heard[0] && heard[10], "two soft notes: {heard:?}");
+        assert!(heard[30..].iter().all(|on| !on), "no tone after the answer");
+        assert!(spoken[..30].iter().all(|on| !on), "nothing of the microphone before the answer");
+        assert!(spoken[45..].iter().any(|on| *on), "the microphone after it");
+        ctl.request_stop();
+        run.await.unwrap();
+        assert!(playout_rx.try_recv().is_err(), "an answered call ends without a tone");
+        crate::call_state::clear_all_calls();
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_declined_dial_says_so_and_then_closes_the_sound() {
+        let _lock = crate::call_state::lock_call_state_tests();
+        call_dial::begin("tone-2");
+        let (audio, _cap_tx, want_tx, mut playout_rx) = idle_audio();
+        let (out_tx, _out_rx) = mpsc::channel(1024);
+        let (_in_tx, in_rx) = mpsc::channel(8);
+        let mut ctl = MediaControls::new();
+        ctl.call_id = "tone-2".into();
+        let run = tokio::spawn(run_media_session(engine(true), audio, out_tx, in_rx, ctl.clone()));
+        tokio::time::sleep(Duration::from_millis(150)).await;
+        call_dial::ended("tone-2", true);
+        ctl.request_stop();
+        tokio::time::sleep(Duration::from_millis(110)).await;
+        let from = Instant::now();
+        let mut heard = 0;
+        while !run.is_finished() && from.elapsed() < Duration::from_secs(5) {
+            let _ = want_tx.try_send(PlayoutWant::Frame);
+            tokio::time::sleep(Duration::from_millis(20)).await;
+            while let Ok(frame) = playout_rx.try_recv() {
+                heard += usize::from(loud(&frame));
+            }
+        }
+        assert!((30..=36).contains(&heard), "three beeps of 220 ms, {heard} frames");
+        assert!(from.elapsed() < Duration::from_millis(1500));
     }
 
     #[tokio::test]

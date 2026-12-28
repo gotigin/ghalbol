@@ -151,6 +151,7 @@ Needs Xvfb, xdotool, ImageMagick, tesseract (English), xclip, jq, ss, setsid, bw
 scripts/dev-two-window-proof.sh --call voice     # then a voice call; evidence in .dev/proof-<timestamp>/
 scripts/dev-two-window-proof.sh --call video     # voice plus each window's remote picture
 scripts/dev-two-window-proof.sh --call switch    # a voice call; each side turns its camera on, off and on
+scripts/dev-two-window-proof.sh --call unanswered # declined, no answer, other app closed: what A says
 ```
 
 `--call` runs only in the network namespace (it refuses host mode, and it refuses when the dev
@@ -158,7 +159,8 @@ servers are already up on the host — they have to start inside the namespace).
 private PipeWire: a filter-chain sine microphone (A 600 Hz, B 1000 Hz, not the app's 440/880 Hz
 ring tones) and a recorded speaker. A video call needs no camera; a development build with none
 sends a moving test pattern. Production builds do not. Exit status 0 also requires the call to
-connect both ways and the media checks in `call/` to pass.
+connect both ways and the media checks in `call/` to pass. `PROOF_APP_B_BIN=<path>` runs another
+build as B, to check calls with an older version.
 
 ## Adding a New Product
 

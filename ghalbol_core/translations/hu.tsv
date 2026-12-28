@@ -74,7 +74,7 @@ saved_prefix	Mentve
 
 # ——— Identity screen ———
 hint_unlock	Az eszköz feloldásához adja meg a jelszavát.
-hint_unlock_long	Az eszköz feloldásához adja meg a jelszavát. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
+hint_unlock_long	Az eszköz feloldásához adja meg a jelszavát. Az alkalmazásjelszó titkosítja a fiókját ezen az eszközön, és soha nem kerül szerverre.
 hint_create	Válasszon jelszót.
 no_reset	Senki sem tudja visszaállítani a jelszavát, még mi sem.
 log_out_body	Az üzenetek és hívások nem érkeznek meg erre az eszközre, amíg újra meg nem adja a jelszavát. Semmi sem törlődik.
@@ -85,8 +85,8 @@ password_hint	Jelszó
 private_key_hex	Privát kulcs (hex)
 unlock_with_biometrics	Feloldás ujjlenyomattal
 forgot_password	Elfelejtette a jelszavát?
-delete_identity	Identitás törlése erről az eszközről
-delete_identity_warning	Ez törli az identitását erről az eszközről. A privát kulcs és annak algoritmusa nélkül az üzenetei és névjegyei soha többé nem nyithatók meg. Előbb mentse el a kulcsot és az algoritmust.
+delete_identity	Fiók törlése erről az eszközről
+delete_identity_warning	Ez törli a fiókját erről az eszközről. A privát kulcs és annak algoritmusa nélkül az üzenetei és névjegyei soha többé nem nyithatók meg. Előbb mentse el a kulcsot és az algoritmust.
 still_unlocking	Feloldás folyamatban…
 unlocking	Feloldás…
 locked_hint	A csevegések megjelenítéséhez adja meg a jelszavát. A hálózati kapcsolat megmarad.
@@ -155,6 +155,16 @@ nav_language	Nyelv — az alkalmazás megjelenítési nyelve
 nav_log	Alkalmazásnapló — munkamenet-diagnosztika
 nav_about	Elérhetőség és névjegy
 language_body	Válassza ki az alkalmazás nyelvét.
+region_world	Világ
+region_india	India
+region_south_asia	Dél-Ázsia
+region_east_asia	Kelet-Ázsia
+region_southeast_asia	Délkelet-Ázsia
+region_central_asia	Közép-Ázsia
+region_middle_east	Közel-Kelet
+region_europe	Európa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Jelenlegi jelszó
 new_password	Új jelszó
 confirm_new_password	Új jelszó megerősítése
@@ -204,7 +214,7 @@ err_call	A hívást nem sikerült létrehozni vagy fenntartani.
 err_file	A fájlt nem sikerült elküldeni, fogadni vagy menteni.
 err_picture	A képet nem sikerült beolvasni.
 err_invite	Ezt a meghívót nem sikerült beolvasni.
-err_identity	Az identitását nem sikerült megnyitni vagy menteni.
+err_identity	A fiókját nem sikerült megnyitni vagy menteni.
 err_security	Egy biztonsági ellenőrzés sikertelen volt.
 err_network	Nem sikerült elérni a GhalBol hálózatot.
 err_message	Az üzenetet nem sikerült feldolgozni.
@@ -219,10 +229,10 @@ msg_app_namespace_required	Az alkalmazás névterének megadása kötelező.
 msg_invalid_app_namespace	Érvénytelen alkalmazásnévtér.
 msg_too_many_unlock_attempts	Túl sok feloldási kísérlet. Próbálja újra kicsit később.
 msg_wrong_password	Hibás jelszó, vagy a mentett adatok sérültek.
-msg_key_other_identity	Ez a privát kulcs egy másik identitáshoz tartozik.
-msg_identity_deleted	Identitás törölve erről az eszközről
+msg_key_other_identity	Ez a privát kulcs egy másik fiókhoz tartozik.
+msg_identity_deleted	Fiók törölve erről az eszközről
 msg_not_a_copy	Ez a fájl nem GhalBol-fiók.
-msg_reveal_key_warning	Aki ismeri ezt a kulcsot, átveheti az irányítást ezen identitás felett.
+msg_reveal_key_warning	Aki ismeri ezt a kulcsot, átveheti az irányítást a fiók felett.
 msg_password_changed	Jelszó módosítva. Exportáljon új biztonsági mentést. A korábbi mentések továbbra is a régi jelszót használják.
 msg_enter_current_and_new	Adja meg a jelenlegi és az új jelszót.
 msg_passwords_do_not_match	Az új jelszó és a megerősítés nem egyezik.
@@ -330,6 +340,9 @@ msg_banner_connecting	Kapcsolódás · {name}
 msg_banner_voice	Hanghívás · {name} · Végpontok között titkosítva
 msg_banner_video	Videohívás · {name} · Végpontok között titkosítva
 msg_calling	Hívás…
+call_ringing	Kicsöng…
+call_in_other	Másik hívásban
+call_unreachable	Most nem érhető el
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hangüzenet {time}
@@ -437,6 +450,7 @@ first_start_note	Az alkalmazás előkészítése folyik. Erre csak telepítés v
 
 # ——— A newer version of the Linux package ———
 update_ready	Elkészült egy új verzió: {version}
+update_there	Elkészült egy új verzió
 
 # ——— Call without a microphone ———
 call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.

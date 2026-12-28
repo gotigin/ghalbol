@@ -68,7 +68,7 @@ press_back_again_exit	Apasă din nou Înapoi pentru a ieși
 added	Contact adăugat
 saved_prefix	Salvat
 hint_unlock	Introdu parola pentru a debloca acest dispozitiv.
-hint_unlock_long	Introdu parola pentru a debloca acest dispozitiv. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
+hint_unlock_long	Introdu parola pentru a debloca acest dispozitiv. Parola aplicației îți criptează contul pe acest dispozitiv și nu este trimisă niciodată unui server.
 hint_create	Alege o parolă.
 no_reset	Nimeni nu îți poate reseta parola, nici măcar noi.
 log_out_body	Mesajele și apelurile nu ajung pe acest dispozitiv până nu introduci din nou parola. Nu se șterge nimic.
@@ -79,8 +79,8 @@ password_hint	Parolă
 private_key_hex	Cheie privată (hex)
 unlock_with_biometrics	Deblochează cu amprenta
 forgot_password	Ai uitat parola?
-delete_identity	Șterge identitatea de pe acest dispozitiv
-delete_identity_warning	Aceasta șterge identitatea ta de pe acest dispozitiv. Fără cheia privată și algoritmul ei, mesajele și contactele tale nu vor mai putea fi deschise niciodată. Salvează mai întâi cheia și algoritmul.
+delete_identity	Șterge contul de pe acest dispozitiv
+delete_identity_warning	Aceasta șterge contul tău de pe acest dispozitiv. Fără cheia privată și algoritmul ei, mesajele și contactele tale nu vor mai putea fi deschise niciodată. Salvează mai întâi cheia și algoritmul.
 still_unlocking	Încă se deblochează…
 unlocking	Se deblochează…
 locked_hint	Introdu parola pentru a vedea chaturile. Conexiunea la rețea rămâne activă.
@@ -143,6 +143,16 @@ nav_language	Limbă — limba de afișare a aplicației
 nav_log	Jurnal aplicație — diagnostic pentru această sesiune
 nav_about	Disponibilitate și Despre
 language_body	Alege limba aplicației.
+region_world	Lume
+region_india	India
+region_south_asia	Asia de Sud
+region_east_asia	Asia de Est
+region_southeast_asia	Asia de Sud-Est
+region_central_asia	Asia Centrală
+region_middle_east	Orientul Mijlociu
+region_europe	Europa
+region_africa	Africa
+region_americas	Americi
 current_password	Parola actuală
 new_password	Parola nouă
 confirm_new_password	Confirmă parola nouă
@@ -188,7 +198,7 @@ err_call	Apelul nu a putut fi conectat sau continuat.
 err_file	Fișierul nu a putut fi trimis, primit sau salvat.
 err_picture	Imaginea nu a putut fi citită.
 err_invite	Această invitație nu a putut fi citită.
-err_identity	Identitatea ta nu a putut fi deschisă sau salvată.
+err_identity	Contul tău nu a putut fi deschis sau salvat.
 err_security	O verificare de securitate a eșuat.
 err_network	Rețeaua GhalBol nu poate fi accesată.
 err_message	Mesajul nu a putut fi procesat.
@@ -201,10 +211,10 @@ msg_app_namespace_required	Spațiul de nume al aplicației este obligatoriu.
 msg_invalid_app_namespace	Spațiu de nume al aplicației nevalid.
 msg_too_many_unlock_attempts	Prea multe încercări de deblocare. Încearcă din nou în curând.
 msg_wrong_password	Parolă greșită sau datele salvate sunt deteriorate.
-msg_key_other_identity	Această cheie privată aparține altei identități.
-msg_identity_deleted	Identitatea a fost ștearsă de pe acest dispozitiv
+msg_key_other_identity	Această cheie privată aparține altui cont.
+msg_identity_deleted	Contul a fost șters de pe acest dispozitiv
 msg_not_a_copy	Acel fișier nu este un cont GhalBol.
-msg_reveal_key_warning	Oricine are această cheie poate controla această identitate.
+msg_reveal_key_warning	Oricine are această cheie poate controla acest cont.
 msg_password_changed	Parola a fost schimbată. Exportă o copie de rezervă nouă. Copiile mai vechi folosesc tot parola veche.
 msg_enter_current_and_new	Introdu parola actuală și o parolă nouă.
 msg_passwords_do_not_match	Parola nouă și confirmarea nu se potrivesc.
@@ -312,6 +322,9 @@ msg_banner_connecting	Se conectează · {name}
 msg_banner_voice	Apel vocal · {name} · Criptat end-to-end
 msg_banner_video	Apel video · {name} · Criptat end-to-end
 msg_calling	Se apelează…
+call_ringing	Sună…
+call_in_other	În alt apel
+call_unreachable	Nu poate fi contactat acum
 msg_preview_voice	Mesaj vocal {time}
 msg_preview_available	Disponibil
 msg_preview_busy	Ocupat
@@ -415,6 +428,7 @@ first_start_note	Aplicația se pregătește. Acest lucru este necesar doar după
 
 # ——— A newer version of the Linux package ———
 update_ready	O versiune nouă este gata: {version}
+update_there	O versiune nouă este gata
 
 # ——— Call without a microphone ———
 call_not_heard	Cealaltă persoană nu te aude. Atinge pentru a permite microfonul.

@@ -74,7 +74,7 @@ saved_prefix	Ra·kingaha
 
 # ——— Identity screen ———
 hint_unlock	Ia device-ko tala ka·na nang·ni password-ko seokbo.
-hint_unlock_long	Ia device-ko tala ka·na nang·ni password-ko seokbo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
+hint_unlock_long	Ia device-ko tala ka·na nang·ni password-ko seokbo. App password-a ia device-o nang·ni account-ko encrypt ka·a, aro server-chi watatja.
 hint_create	Password-ko sebo.
 no_reset	Na​ni password-ko sawaba reset ka​na man​ja, chingaba man​ja.
 log_out_body	Password-ko gaptaijana kingking ia device-ona message aro call sokbaja. Mamingba gimaatja.
@@ -85,8 +85,8 @@ password_hint	Password
 private_key_hex	An·tangni chabi (hex)
 unlock_with_biometrics	Jakskil-chi kulibo
 forgot_password	Password-ko gualma?
-delete_identity	Ia device-oni identity-ko galbo
-delete_identity_warning	Ia nang·ni identity-ko ia device-oni galgen. Nang·ni an·tangni chabi aro uni algorithm gri, nang·ni message aro contactrang-ko dakgipin khuliba man·jawa. Skang chabi aro algorithm-ko rakkibo.
+delete_identity	Ia device-oni account-ko galbo
+delete_identity_warning	Ia nang·ni account-ko ia device-oni galgen. Nang·ni an·tangni chabi aro uni algorithm gri, nang·ni message aro contactrang-ko dakgipin khuliba man·jawa. Skang chabi aro algorithm-ko rakkibo.
 still_unlocking	Da·o ba·sa tala ka·enga…
 unlocking	Tala ka·enga…
 locked_hint	Golporang-ko nikna nang·ni password-ko seokbo. Network-a bakrimenga.
@@ -155,6 +155,16 @@ nav_language	Ku·sik — ia app-ni ku·sik
 nav_log	App-ni log — ia session-ni nik·ani
 nav_about	Dongani aro Gimin
 language_body	Ia app-na ku·sik-ko sebo.
+region_world	A·gilsak
+region_india	India
+region_south_asia	Salgro Asia
+region_east_asia	Salaram Asia
+region_southeast_asia	Salgro-Salaram Asia
+region_central_asia	Majolni Asia
+region_middle_east	Middle East
+region_europe	Europe
+region_africa	Africa
+region_americas	America
 current_password	Da·oni password
 new_password	Gital password
 confirm_new_password	Gital password-ko gimik seokbo
@@ -204,7 +214,7 @@ err_call	Call-a bakrimna ba ka·ra·na man·jaha.
 err_file	File-ko watatna, ra·na ba ra·kingna man·jaha.
 err_picture	Sawi-ko porina man·jaha.
 err_invite	Ia invitation-ko porina man·jaha.
-err_identity	Nang·ni identity-ko ka·na ba ra·kingna man·jaha.
+err_identity	Nang·ni account-ko ka·na ba ra·kingna man·jaha.
 err_security	Security nik·ani-o bebe ong·jaha.
 err_network	GhalBol network-chi re·bana man·jaha.
 err_message	Katta-ko process ka·na man·jaha.
@@ -219,10 +229,10 @@ msg_app_namespace_required	App namespace nanga.
 msg_invalid_app_namespace	App namespace-a namja.
 msg_too_many_unlock_attempts	Tala ka·na bang·bata nisiaha. Ia-ni ja·mano gimik nisibo.
 msg_wrong_password	Password-a namja, ba ra·kinggipa data-a nambeaha.
-msg_key_other_identity	Ia an·tangni chabi gipin identity-ni ong·a.
-msg_identity_deleted	Ia device-oni identity-ko galaha
+msg_key_other_identity	Ia an·tangni chabi gipin account-ni ong·a.
+msg_identity_deleted	Ia device-oni account-ko galaha
 msg_not_a_copy	Ua file GhalBol account ong·ja.
-msg_reveal_key_warning	Ia chabi-ko ra·gipa sawiba ia identity-ko dilna man·a.
+msg_reveal_key_warning	Ia chabi-ko ra·gipa sawiba ia account-ko dilna man·a.
 msg_password_changed	Password dakgrikaha. Gital backup ong·katbo. Gimin backuprang-a gimin password-ko ba·ra·kenggen.
 msg_enter_current_and_new	Da·oni password aro gital password-ko seokbo.
 msg_passwords_do_not_match	Gital password aro gimik seokgipa password-a mingsaja.
@@ -330,6 +340,9 @@ msg_banner_connecting	Bakrimenga · {name}
 msg_banner_voice	Ku·rang call · {name} · Watatgipa-oni ra·gipa-chi encrypt ka·gipa
 msg_banner_video	Video-chi call · {name} · Watatgipa-oni ra·gipa-chi encrypt ka·gipa
 msg_calling	Call ka·enga…
+call_ringing	Ring ong·enga…
+call_in_other	Gipin call-o dong·a
+call_unreachable	Da·o man·na man·jaenga
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ku·rang katta {time}
@@ -437,6 +450,7 @@ first_start_note	App-ko tariaienga. Iako install ba update dakani ja·mano-san n
 
 # ——— A newer version of the Linux package ———
 update_ready	Gital version tariaha: {version}
+update_there	Gital version tariaha
 
 # ——— Call without a microphone ———
 call_not_heard	Gipin mande nang·ko knana man·ja. Mic-ko on·na gita tipbo.

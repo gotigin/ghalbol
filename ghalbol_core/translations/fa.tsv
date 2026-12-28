@@ -74,7 +74,7 @@ saved_prefix	ذخیره شد
 
 # ——— Identity screen ———
 hint_unlock	برای باز کردن قفل این دستگاه گذرواژه خود را وارد کنید.
-hint_unlock_long	برای باز کردن قفل این دستگاه گذرواژه خود را وارد کنید. گذرواژه برنامه هویت شما را روی این دستگاه رمزگذاری می‌کند و هرگز به هیچ سروری فرستاده نمی‌شود.
+hint_unlock_long	برای باز کردن قفل این دستگاه گذرواژه خود را وارد کنید. گذرواژه برنامه حساب شما را روی این دستگاه رمزگذاری می‌کند و هرگز به هیچ سروری فرستاده نمی‌شود.
 hint_create	یک گذرواژه انتخاب کنید.
 no_reset	هیچ‌کس نمی‌تواند گذرواژهٔ شما را بازنشانی کند، حتی ما.
 log_out_body	تا وقتی گذرواژه را دوباره وارد نکنید، پیام‌ها و تماس‌ها به این دستگاه نمی‌رسند. چیزی پاک نمی‌شود.
@@ -85,8 +85,8 @@ password_hint	گذرواژه
 private_key_hex	کلید خصوصی (هگزادسیمال)
 unlock_with_biometrics	باز کردن با اثر انگشت
 forgot_password	گذرواژه را فراموش کرده‌اید؟
-delete_identity	حذف هویت از این دستگاه
-delete_identity_warning	این کار هویت شما را از این دستگاه حذف می‌کند. بدون کلید خصوصی و الگوریتم آن، پیام‌ها و مخاطبان شما دیگر هرگز باز نمی‌شوند. ابتدا کلید و الگوریتم را ذخیره کنید.
+delete_identity	حذف حساب از این دستگاه
+delete_identity_warning	این کار حساب شما را از این دستگاه حذف می‌کند. بدون کلید خصوصی و الگوریتم آن، پیام‌ها و مخاطبان شما دیگر هرگز باز نمی‌شوند. ابتدا کلید و الگوریتم را ذخیره کنید.
 still_unlocking	هنوز در حال باز کردن قفل…
 unlocking	در حال باز کردن قفل…
 locked_hint	برای نمایش گفتگوها گذرواژه خود را وارد کنید. اتصال شبکه برقرار می‌ماند.
@@ -155,6 +155,16 @@ nav_language	زبان — زبان نمایش این برنامه
 nav_log	گزارش برنامه — عیب‌یابی این نشست
 nav_about	در دسترس بودن و درباره
 language_body	زبان این برنامه را انتخاب کنید.
+region_world	جهان
+region_india	هند
+region_south_asia	جنوب آسیا
+region_east_asia	شرق آسیا
+region_southeast_asia	جنوب شرق آسیا
+region_central_asia	آسیای مرکزی
+region_middle_east	خاورمیانه
+region_europe	اروپا
+region_africa	آفریقا
+region_americas	قارهٔ آمریکا
 current_password	گذرواژه فعلی
 new_password	گذرواژه جدید
 confirm_new_password	تکرار گذرواژه جدید
@@ -204,7 +214,7 @@ err_call	تماس برقرار نشد یا ادامه پیدا نکرد.
 err_file	پرونده فرستاده، دریافت یا ذخیره نشد.
 err_picture	تصویر خوانده نشد.
 err_invite	این دعوت خوانده نشد.
-err_identity	هویت شما باز یا ذخیره نشد.
+err_identity	حساب شما باز یا ذخیره نشد.
 err_security	یک بررسی امنیتی ناموفق بود.
 err_network	دسترسی به شبکه GhalBol ممکن نشد.
 err_message	پیام پردازش نشد.
@@ -219,10 +229,10 @@ msg_app_namespace_required	فضای نام برنامه لازم است.
 msg_invalid_app_namespace	فضای نام برنامه نامعتبر است.
 msg_too_many_unlock_attempts	تلاش‌های زیادی برای باز کردن قفل شده است. کمی بعد دوباره امتحان کنید.
 msg_wrong_password	گذرواژه نادرست است، یا داده‌های ذخیره‌شده آسیب دیده‌اند.
-msg_key_other_identity	این کلید خصوصی متعلق به هویت دیگری است.
-msg_identity_deleted	هویت از این دستگاه حذف شد
+msg_key_other_identity	این کلید خصوصی متعلق به حساب دیگری است.
+msg_identity_deleted	حساب از این دستگاه حذف شد
 msg_not_a_copy	آن فایل حساب GhalBol نیست.
-msg_reveal_key_warning	هر کسی که این کلید را داشته باشد می‌تواند این هویت را در اختیار بگیرد.
+msg_reveal_key_warning	هر کسی که این کلید را داشته باشد می‌تواند این حساب را در اختیار بگیرد.
 msg_password_changed	گذرواژه تغییر کرد. یک پشتیبان تازه صادر کنید. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه قبلی کار می‌کنند.
 msg_enter_current_and_new	گذرواژه فعلی و یک گذرواژه تازه وارد کنید.
 msg_passwords_do_not_match	گذرواژه جدید و تکرار آن یکسان نیستند.
@@ -330,6 +340,9 @@ msg_banner_connecting	در حال اتصال · {name}
 msg_banner_voice	تماس صوتی · {name} · رمزگذاری سرتاسری
 msg_banner_video	تماس تصویری · {name} · رمزگذاری سرتاسری
 msg_calling	در حال تماس…
+call_ringing	در حال زنگ خوردن…
+call_in_other	در تماس دیگری
+call_unreachable	اکنون در دسترس نیست
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	پیام صوتی {time}
@@ -437,6 +450,7 @@ first_start_note	برنامه در حال آماده شدن است. این کا�
 
 # ——— A newer version of the Linux package ———
 update_ready	نسخهٔ تازه آماده است: {version}
+update_there	نسخهٔ تازه آماده است
 
 # ——— Call without a microphone ———
 call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برای اجازه دادن به میکروفون بزنید.

@@ -315,7 +315,7 @@ impl App {
         for lang in found {
             if lang.region != last_region {
                 last_region = lang.region;
-                let region = lang.region.to_string();
+                let region = i18n::tr(lang.region);
                 script_eval!(cx, {
                     mod.state.languages.push({ code: "" name: #(region) sign: "" on: false })
                     true
@@ -653,6 +653,7 @@ impl App {
             tab_settings_on_l,
         ] = nav;
         self.ui.nav_bar(cx, ids!(bottom_nav_bar)).set_words(cx, bottom);
+        self.fit_rail_words(cx);
         let _ = unlock; // push_identity_copy owns the identity button's words.
         let tx = |k: &str| i18n::phrase(lang, k);
         let (t_download, t_open, t_save, t_unknown) =
@@ -1517,10 +1518,9 @@ impl App {
 
     fn take_job_results(&mut self, cx: &mut Cx) {
         self.take_found_messages(cx);
-        if let Some(version) = crate::bg_jobs::take_update() {
-            let button = self.ui.button(cx, ids!(update_button));
-            button.set_text(cx, &i18n::trf("update_ready", &[("version", &version)]));
-            button.set_visible(cx, true);
+        if let Some(newer) = crate::bg_jobs::take_update() {
+            self.newer = newer;
+            self.show_update(cx);
         }
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));
@@ -1582,6 +1582,7 @@ impl App {
         }
         if let Some(result) = crate::bg_jobs::take_password_change() {
             if result.is_ok() && self.page == "password" {
+                host::password_change_told(&self.namespace);
                 self.keep_new_password_for_offer();
             }
             // The switch in Settings, and "Forgot password?" here: a new password ended the fingerprint.

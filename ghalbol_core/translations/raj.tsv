@@ -74,7 +74,7 @@ saved_prefix	सेव होग्यो
 
 # ——— Identity screen ———
 hint_unlock	इण डिवाइस रो ताळो खोलबा सारू थारो पासवर्ड भरो।
-hint_unlock_long	इण डिवाइस रो ताळो खोलबा सारू थारो पासवर्ड भरो। ऐप पासवर्ड इण डिवाइस माथै थारी पहचाण नै एन्क्रिप्ट करै है अर कदैई किणी सर्वर माथै कोनी भेज्यो जावै।
+hint_unlock_long	इण डिवाइस रो ताळो खोलबा सारू थारो पासवर्ड भरो। ऐप पासवर्ड इण डिवाइस माथै थारा खाता नै एन्क्रिप्ट करै है अर कदैई किणी सर्वर माथै कोनी भेज्यो जावै।
 hint_create	एक पासवर्ड चुणो।
 no_reset	थारो पासवर्ड कोई रीसेट कोनी कर सकै, म्हे भी कोनी।
 log_out_body	जद तांई थे पाछो पासवर्ड नीं घालो, इण डिवाइस माथै संदेस अर कॉल कोनी आवै। कीं भी कोनी मिटै।
@@ -85,8 +85,8 @@ password_hint	पासवर्ड
 private_key_hex	प्राइवेट की (हेक्स)
 unlock_with_biometrics	अंगूठै री छाप सूं खोलो
 forgot_password	पासवर्ड भूलग्या?
-delete_identity	इण डिवाइस सूं पहचाण मिटाओ
-delete_identity_warning	इण सूं थारी पहचाण इण डिवाइस सूं मिट जावैला। प्राइवेट की अर उणरै एल्गोरिदम बिना थारा संदेस अर संपर्क फेर कदैई कोनी खुलैला। पैली की अर एल्गोरिदम सांभ लो।
+delete_identity	इण डिवाइस सूं खातो मिटाओ
+delete_identity_warning	इण सूं थारो खातो इण डिवाइस सूं मिट जावैला। प्राइवेट की अर उणरै एल्गोरिदम बिना थारा संदेस अर संपर्क फेर कदैई कोनी खुलैला। पैली की अर एल्गोरिदम सांभ लो।
 still_unlocking	हाल ताळो खुल रियो है…
 unlocking	ताळो खुल रियो है…
 locked_hint	चैट देखबा सारू थारो पासवर्ड भरो। नेटवर्क जुड़ियोड़ो रैवै है।
@@ -155,6 +155,16 @@ nav_language	भाषा — इण ऐप री दिखाबा री भ
 nav_log	ऐप लॉग — सेसन री जांच
 nav_about	उपलब्धता अर जाणकारी
 language_body	इण ऐप री भाषा चुणो।
+region_world	दुनिया
+region_india	भारत
+region_south_asia	दिखणादो एशिया
+region_east_asia	उगूणो एशिया
+region_southeast_asia	दिखणादो-उगूणो एशिया
+region_central_asia	मध्य एशिया
+region_middle_east	मध्य पूर्व
+region_europe	यूरोप
+region_africa	अफ्रीका
+region_americas	अमेरिका महाद्वीप
 current_password	अबार रो पासवर्ड
 new_password	नयो पासवर्ड
 confirm_new_password	नयो पासवर्ड पक्को करो
@@ -204,7 +214,7 @@ err_call	कॉल जुड़ी कोनी या चालू कोनी
 err_file	फाइल भेजी, मिली या सेव कोनी हो सकी।
 err_picture	फोटू पढ़ी कोनी जा सकी।
 err_invite	ओ न्यूतो पढ़्यो कोनी जा सक्यो।
-err_identity	थारी पहचाण खुली या सेव कोनी हो सकी।
+err_identity	थारो खातो खुल्यो या सेव कोनी हो सक्यो।
 err_security	सुरक्षा जांच फेल होगी।
 err_network	GhalBol नेटवर्क तांई कोनी पूग सक्या।
 err_message	संदेसो प्रोसेस कोनी हो सक्यो।
@@ -219,10 +229,10 @@ msg_app_namespace_required	ऐप नेमस्पेस जरूरी ह�
 msg_invalid_app_namespace	ऐप नेमस्पेस गलत है।
 msg_too_many_unlock_attempts	ताळो खोलबा री घणी कोसिसां होगी। थोड़ी देर पछै फेरूं करो।
 msg_wrong_password	पासवर्ड गलत है, या सेव करियोड़ो डेटा खराब होग्यो है।
-msg_key_other_identity	आ प्राइवेट की किणी दूजी पहचाण री है।
-msg_identity_deleted	पहचाण इण डिवाइस सूं मिटगी
+msg_key_other_identity	आ प्राइवेट की किणी दूजा खाता री है।
+msg_identity_deleted	खातो इण डिवाइस सूं मिटग्यो
 msg_not_a_copy	वा फाइल GhalBol रो खातो कोनी।
-msg_reveal_key_warning	जिण कनै आ की है, वो इण पहचाण नै चला सकै है।
+msg_reveal_key_warning	जिण कनै आ की है, वो इण खाता नै चला सकै है।
 msg_password_changed	पासवर्ड बदलग्यो। नयो बैकअप निकाळो। जूना बैकअप जूना पासवर्ड सूं ई खुलै।
 msg_enter_current_and_new	अबार रो पासवर्ड अर नयो पासवर्ड भरो।
 msg_passwords_do_not_match	नयो पासवर्ड अर पक्को करियोड़ो पासवर्ड मेळ कोनी खावै।
@@ -330,6 +340,9 @@ msg_banner_connecting	जुड़ रिया हां · {name}
 msg_banner_voice	वॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_banner_video	वीडियो कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_calling	कॉल कर रिया हां…
+call_ringing	घंटी बाजै है…
+call_in_other	दूजै कॉल माथै
+call_unreachable	अबार संपर्क कोनी हुय रैयो
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	वॉइस संदेसो {time}
@@ -437,6 +450,7 @@ first_start_note	ऐप त्यार हुय रैयो है। ओ स
 
 # ——— A newer version of the Linux package ———
 update_ready	नुवो वर्जन त्यार है: {version}
+update_there	नुवो वर्जन त्यार है
 
 # ——— Call without a microphone ———
 call_not_heard	दूजो मिनख थांनै कोनी सुण सकै। माइक री इजाजत देवण सारू दबाओ।

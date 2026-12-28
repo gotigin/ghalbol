@@ -74,7 +74,7 @@ saved_prefix	U ruajt
 
 # ——— Identity screen ———
 hint_unlock	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje.
-hint_unlock_long	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje. Fjalëkalimi i aplikacionit e kodon identitetin tënd në këtë pajisje dhe nuk dërgohet kurrë në server.
+hint_unlock_long	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje. Fjalëkalimi i aplikacionit e kodon llogarinë tënde në këtë pajisje dhe nuk dërgohet kurrë në server.
 hint_create	Zgjidh një fjalëkalim.
 no_reset	Askush nuk mund ta rivendosë fjalëkalimin tënd, as ne.
 log_out_body	Mesazhet dhe thirrjet nuk arrijnë në këtë pajisje derisa ta shkruash përsëri fjalëkalimin. Asgjë nuk fshihet.
@@ -85,8 +85,8 @@ password_hint	Fjalëkalimi
 private_key_hex	Çelësi privat (heksadecimal)
 unlock_with_biometrics	Zhblloko me gjurmë gishti
 forgot_password	Ke harruar fjalëkalimin?
-delete_identity	Fshi identitetin në këtë pajisje
-delete_identity_warning	Kjo fshin identitetin tënd nga kjo pajisje. Pa çelësin privat dhe algoritmin e tij, mesazhet dhe kontaktet e tua nuk mund të hapen më kurrë. Ruaj më parë çelësin dhe algoritmin.
+delete_identity	Fshi llogarinë në këtë pajisje
+delete_identity_warning	Kjo fshin llogarinë tënde nga kjo pajisje. Pa çelësin privat dhe algoritmin e tij, mesazhet dhe kontaktet e tua nuk mund të hapen më kurrë. Ruaj më parë çelësin dhe algoritmin.
 still_unlocking	Ende po zhbllokohet…
 unlocking	Po zhbllokohet…
 locked_hint	Shkruaj fjalëkalimin për të parë bisedat. Rrjeti mbetet i lidhur.
@@ -155,6 +155,16 @@ nav_language	Gjuha — gjuha e shfaqjes së aplikacionit
 nav_log	Regjistri i aplikacionit — diagnostikimi i seancës
 nav_about	Disponueshmëria dhe Rreth
 language_body	Zgjidh gjuhën e aplikacionit.
+region_world	Bota
+region_india	India
+region_south_asia	Azia Jugore
+region_east_asia	Azia Lindore
+region_southeast_asia	Azia Juglindore
+region_central_asia	Azia Qendrore
+region_middle_east	Lindja e Mesme
+region_europe	Evropa
+region_africa	Afrika
+region_americas	Amerikat
 current_password	Fjalëkalimi aktual
 new_password	Fjalëkalimi i ri
 confirm_new_password	Konfirmo fjalëkalimin e ri
@@ -204,7 +214,7 @@ err_call	Thirrja nuk mund të lidhej ose të vazhdonte.
 err_file	Skedari nuk mund të dërgohej, merrej ose ruhej.
 err_picture	Fotoja nuk mund të lexohej.
 err_invite	Kjo ftesë nuk mund të lexohej.
-err_identity	Identiteti yt nuk mund të hapej ose ruhej.
+err_identity	Llogaria jote nuk mund të hapej ose ruhej.
 err_security	Një kontroll sigurie dështoi.
 err_network	Nuk u arrit rrjeti i GhalBol.
 err_message	Mesazhi nuk mund të përpunohej.
@@ -219,10 +229,10 @@ msg_app_namespace_required	Kërkohet hapësira e emrave e aplikacionit.
 msg_invalid_app_namespace	Hapësirë emrash e pavlefshme.
 msg_too_many_unlock_attempts	Shumë përpjekje për zhbllokim. Provo përsëri pas pak.
 msg_wrong_password	Fjalëkalim i gabuar, ose të dhënat e ruajtura janë dëmtuar.
-msg_key_other_identity	Ky çelës privat i përket një identiteti tjetër.
-msg_identity_deleted	Identiteti u fshi nga kjo pajisje
+msg_key_other_identity	Ky çelës privat i përket një llogarie tjetër.
+msg_identity_deleted	Llogaria u fshi nga kjo pajisje
 msg_not_a_copy	Ai skedar nuk është llogari GhalBol.
-msg_reveal_key_warning	Kushdo që ka këtë çelës mund ta kontrollojë këtë identitet.
+msg_reveal_key_warning	Kushdo që ka këtë çelës mund ta kontrollojë këtë llogari.
 msg_password_changed	Fjalëkalimi u ndryshua. Eksporto një kopje rezervë të re. Kopjet më të vjetra mbajnë fjalëkalimin e vjetër.
 msg_enter_current_and_new	Shkruaj fjalëkalimin aktual dhe një fjalëkalim të ri.
 msg_passwords_do_not_match	Fjalëkalimi i ri dhe konfirmimi nuk përputhen.
@@ -330,6 +340,9 @@ msg_banner_connecting	Po lidhet · {name}
 msg_banner_voice	Thirrje zanore · {name} · E enkriptuar nga skaji në skaj
 msg_banner_video	Thirrje video · {name} · E enkriptuar nga skaji në skaj
 msg_calling	Po telefonohet…
+call_ringing	Po bie zilja…
+call_in_other	Në një thirrje tjetër
+call_unreachable	Nuk mund të kontaktohet tani
 
 # ——— Chat lines ———
 msg_preview_voice	Mesazh zanor {time}
@@ -437,6 +450,7 @@ first_start_note	Aplikacioni po përgatitet. Kjo nevojitet vetëm pas instalimit
 
 # ——— A newer version of the Linux package ———
 update_ready	Një version i ri është gati: {version}
+update_there	Një version i ri është gati
 
 # ——— Call without a microphone ———
 call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin.

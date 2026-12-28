@@ -74,7 +74,7 @@ saved_prefix	Saqlandi
 
 # ——— Identity screen ———
 hint_unlock	Bu qurilma qulfini ochish uchun parolingizni kiriting.
-hint_unlock_long	Bu qurilma qulfini ochish uchun parolingizni kiriting. Ilova paroli identifikatoringizni shu qurilmada shifrlaydi va hech qachon serverga yuborilmaydi.
+hint_unlock_long	Bu qurilma qulfini ochish uchun parolingizni kiriting. Ilova paroli hisobingizni shu qurilmada shifrlaydi va hech qachon serverga yuborilmaydi.
 hint_create	Parol tanlang.
 no_reset	Parolingizni hech kim tiklay olmaydi, hatto biz ham.
 log_out_body	Parolni qayta kiritmaguningizcha xabarlar va qo‘ng‘iroqlar bu qurilmaga kelmaydi. Hech narsa o‘chirilmaydi.
@@ -85,8 +85,8 @@ password_hint	Parol
 private_key_hex	Shaxsiy kalit (hex)
 unlock_with_biometrics	Barmoq izi bilan ochish
 forgot_password	Parolni unutdingizmi?
-delete_identity	Bu qurilmadagi identifikatorni oʻchirish
-delete_identity_warning	Bu identifikatoringizni ushbu qurilmadan oʻchiradi. Shaxsiy kalit va uning algoritmisiz xabarlaringiz va kontaktlaringizni boshqa hech qachon ochib boʻlmaydi. Avval kalit va algoritmni saqlab oling.
+delete_identity	Bu qurilmadagi hisobni oʻchirish
+delete_identity_warning	Bu hisobingizni ushbu qurilmadan oʻchiradi. Shaxsiy kalit va uning algoritmisiz xabarlaringiz va kontaktlaringizni boshqa hech qachon ochib boʻlmaydi. Avval kalit va algoritmni saqlab oling.
 still_unlocking	Qulf hali ochilmoqda…
 unlocking	Qulf ochilmoqda…
 locked_hint	Chatlarni koʻrsatish uchun parolingizni kiriting. Tarmoq ulangan holda qoladi.
@@ -155,6 +155,16 @@ nav_language	Til — bu ilovaning interfeys tili
 nav_log	Ilova jurnali — seans diagnostikasi
 nav_about	Holat va ilova haqida
 language_body	Bu ilova tilini tanlang.
+region_world	Dunyo
+region_india	Hindiston
+region_south_asia	Janubiy Osiyo
+region_east_asia	Sharqiy Osiyo
+region_southeast_asia	Janubi-Sharqiy Osiyo
+region_central_asia	Markaziy Osiyo
+region_middle_east	Yaqin Sharq
+region_europe	Yevropa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Joriy parol
 new_password	Yangi parol
 confirm_new_password	Yangi parolni tasdiqlang
@@ -204,7 +214,7 @@ err_call	Qoʻngʻiroq ulanmadi yoki uzilib qoldi.
 err_file	Faylni yuborib, qabul qilib yoki saqlab boʻlmadi.
 err_picture	Rasmni oʻqib boʻlmadi.
 err_invite	Bu taklifni oʻqib boʻlmadi.
-err_identity	Identifikatoringizni ochib yoki saqlab boʻlmadi.
+err_identity	Hisobingizni ochib yoki saqlab boʻlmadi.
 err_security	Xavfsizlik tekshiruvidan oʻtmadi.
 err_network	GhalBol tarmogʻiga ulanib boʻlmadi.
 err_message	Xabarni qayta ishlab boʻlmadi.
@@ -219,10 +229,10 @@ msg_app_namespace_required	Ilova nomlar fazosi talab qilinadi.
 msg_invalid_app_namespace	Ilova nomlar fazosi notoʻgʻri.
 msg_too_many_unlock_attempts	Qulfni ochishga urinishlar juda koʻp. Birozdan soʻng qayta urining.
 msg_wrong_password	Parol notoʻgʻri yoki saqlangan maʼlumotlar shikastlangan.
-msg_key_other_identity	Bu maxfiy kalit boshqa identifikatorga tegishli.
-msg_identity_deleted	Identifikator bu qurilmadan oʻchirildi
+msg_key_other_identity	Bu maxfiy kalit boshqa hisobga tegishli.
+msg_identity_deleted	Hisob bu qurilmadan oʻchirildi
 msg_not_a_copy	Bu fayl GhalBol hisobi emas.
-msg_reveal_key_warning	Bu kalitga ega boʻlgan har kim bu identifikatorni boshqara oladi.
+msg_reveal_key_warning	Bu kalitga ega boʻlgan har kim bu hisobni boshqara oladi.
 msg_password_changed	Parol oʻzgartirildi. Yangi zaxira nusxani eksport qiling. Eski zaxira nusxalar eski parol bilan qoladi.
 msg_enter_current_and_new	Joriy parolni va yangi parolni kiriting.
 msg_passwords_do_not_match	Yangi parol va tasdiq mos kelmadi.
@@ -330,6 +340,9 @@ msg_banner_connecting	Ulanmoqda · {name}
 msg_banner_voice	Ovozli qoʻngʻiroq · {name} · Boshdan-oxir shifrlangan
 msg_banner_video	Video qoʻngʻiroq · {name} · Boshdan-oxir shifrlangan
 msg_calling	Qoʻngʻiroq qilinmoqda…
+call_ringing	Jiringlamoqda…
+call_in_other	Boshqa qoʻngʻiroqda
+call_unreachable	Hozir bogʻlanib boʻlmaydi
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ovozli xabar {time}
@@ -437,6 +450,7 @@ first_start_note	Ilova tayyorlanmoqda. Bu faqat oʻrnatilgandan yoki yangilangan
 
 # ——— A newer version of the Linux package ———
 update_ready	Yangi versiya tayyor: {version}
+update_there	Yangi versiya tayyor
 
 # ——— Call without a microphone ———
 call_not_heard	Suhbatdosh sizni eshitmayapti. Mikrofonga ruxsat berish uchun bosing.

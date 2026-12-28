@@ -74,7 +74,7 @@ saved_prefix	已儲存
 
 # ——— Identity screen ———
 hint_unlock	輸入密碼以解鎖此裝置。
-hint_unlock_long	輸入密碼以解鎖此裝置。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
+hint_unlock_long	輸入密碼以解鎖此裝置。應用程式密碼會在此裝置上加密你的帳號，絕不會傳送到伺服器。
 hint_create	請設定密碼。
 no_reset	沒有人能重設您的密碼，我們也不能。
 log_out_body	在您再次輸入密碼之前，這部裝置收不到訊息和通話。不會刪除任何內容。
@@ -85,8 +85,8 @@ password_hint	密碼
 private_key_hex	私鑰（十六進位）
 unlock_with_biometrics	使用指紋解鎖
 forgot_password	忘記密碼？
-delete_identity	刪除此裝置上的身分
-delete_identity_warning	這會從此裝置刪除你的身分。沒有私鑰及其演算法，你的訊息和聯絡人將永遠無法再開啟。請先儲存私鑰和演算法。
+delete_identity	刪除此裝置上的帳號
+delete_identity_warning	這會從此裝置刪除你的帳號。沒有私鑰及其演算法，你的訊息和聯絡人將永遠無法再開啟。請先儲存私鑰和演算法。
 still_unlocking	仍在解鎖…
 unlocking	正在解鎖…
 locked_hint	輸入密碼以顯示聊天。網路會保持連線。
@@ -155,6 +155,16 @@ nav_language	語言 — 此應用程式的顯示語言
 nav_log	應用程式記錄 — 本次工作階段的診斷資訊
 nav_about	上線狀態與關於
 language_body	選擇此應用程式的語言。
+region_world	全球
+region_india	印度
+region_south_asia	南亞
+region_east_asia	東亞
+region_southeast_asia	東南亞
+region_central_asia	中亞
+region_middle_east	中東
+region_europe	歐洲
+region_africa	非洲
+region_americas	美洲
 current_password	目前的密碼
 new_password	新密碼
 confirm_new_password	確認新密碼
@@ -204,7 +214,7 @@ err_call	通話無法接通或繼續。
 err_file	無法傳送、接收或儲存檔案。
 err_picture	無法讀取圖片。
 err_invite	無法讀取此邀請。
-err_identity	無法開啟或儲存你的身分。
+err_identity	無法開啟或儲存你的帳號。
 err_security	安全性檢查未通過。
 err_network	無法連上 GhalBol 網路。
 err_message	無法處理此訊息。
@@ -219,10 +229,10 @@ msg_app_namespace_required	需要應用程式命名空間。
 msg_invalid_app_namespace	應用程式命名空間無效。
 msg_too_many_unlock_attempts	解鎖嘗試次數過多，請稍後再試。
 msg_wrong_password	密碼錯誤，或儲存的資料已損毀。
-msg_key_other_identity	此私鑰屬於另一個身分。
-msg_identity_deleted	已從此裝置刪除身分
+msg_key_other_identity	此私鑰屬於另一個帳號。
+msg_identity_deleted	已從此裝置刪除帳號
 msg_not_a_copy	該檔案不是 GhalBol 帳號。
-msg_reveal_key_warning	任何人只要擁有此私鑰，就能控制這個身分。
+msg_reveal_key_warning	任何人只要擁有此私鑰，就能控制這個帳號。
 msg_password_changed	密碼已變更。請匯出新的備份。舊的備份仍使用舊密碼。
 msg_enter_current_and_new	請輸入目前的密碼和新密碼。
 msg_passwords_do_not_match	新密碼與確認密碼不一致。
@@ -330,6 +340,9 @@ msg_banner_connecting	正在連線 · {name}
 msg_banner_voice	語音通話 · {name} · 端對端加密
 msg_banner_video	視訊通話 · {name} · 端對端加密
 msg_calling	正在撥號…
+call_ringing	正在響鈴…
+call_in_other	正在進行其他通話
+call_unreachable	目前無法聯絡
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	語音訊息 {time}
@@ -437,6 +450,7 @@ first_start_note	正在準備應用程式。只有在安裝或更新後才需要
 
 # ——— A newer version of the Linux package ———
 update_ready	新版本已就緒：{version}
+update_there	新版本已就緒
 
 # ——— Call without a microphone ———
 call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。

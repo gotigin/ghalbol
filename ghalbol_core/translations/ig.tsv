@@ -74,7 +74,7 @@ saved_prefix	Echekwara
 
 # ——— Identity screen ———
 hint_unlock	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a.
-hint_unlock_long	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
+hint_unlock_long	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a. Okwuntughe ngwa na-ezo akaụntụ gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
 hint_create	Họrọ okwuntughe.
 no_reset	O nweghị onye nwere ike ịtọgharị okwuntughe gị, ọbụna anyị.
 log_out_body	Ozi na oku agaghị eru ngwaọrụ a ruo mgbe ị tinyere okwuntughe gị ọzọ. Ọ dịghị ihe a na-ehichapụ.
@@ -85,8 +85,8 @@ password_hint	Okwuntughe
 private_key_hex	Igodo nzuzo (hex)
 unlock_with_biometrics	Jiri akara mkpịsị aka mepee
 forgot_password	Ichefuru okwuntughe?
-delete_identity	Hichapụ njirimara na ngwaọrụ a
-delete_identity_warning	Nke a na-ehichapụ njirimara gị na ngwaọrụ a. Na-enweghị igodo nzuzo gị na algọridim ya, a gaghị emepenwu ozi gị na kọntaktị gị ọzọ ma ọlị. Buru ụzọ chekwaa igodo ahụ na algọridim ya.
+delete_identity	Hichapụ akaụntụ na ngwaọrụ a
+delete_identity_warning	Nke a na-ehichapụ akaụntụ gị na ngwaọrụ a. Na-enweghị igodo nzuzo gị na algọridim ya, a gaghị emepenwu ozi gị na kọntaktị gị ọzọ ma ọlị. Buru ụzọ chekwaa igodo ahụ na algọridim ya.
 still_unlocking	Ọ ka na-akpọghe…
 unlocking	Na-akpọghe…
 locked_hint	Tinye okwuntughe gị ka ị hụ nkata. Netwọk ka jikọrọ.
@@ -155,6 +155,16 @@ nav_language	Asụsụ — asụsụ ngosi maka ngwa a
 nav_log	Ndekọ ngwa — nchọpụta nsogbu nke oge a
 nav_about	Ọnọdụ na Maka
 language_body	Họrọ asụsụ maka ngwa a.
+region_world	Ụwa
+region_india	India
+region_south_asia	Ndịda Eshia
+region_east_asia	Ọwụwa Anyanwụ Eshia
+region_southeast_asia	Ndịda Ọwụwa Anyanwụ Eshia
+region_central_asia	Etiti Eshia
+region_middle_east	Etiti Ọwụwa Anyanwụ
+region_europe	Yurop
+region_africa	Afrịka
+region_americas	Amerịka
 current_password	Okwuntughe ugbu a
 new_password	Okwuntughe ọhụrụ
 confirm_new_password	Kwado okwuntughe ọhụrụ
@@ -204,7 +214,7 @@ err_call	Oku ahụ enweghị ike ijikọ ma ọ bụ ịga n'ihu.
 err_file	Enweghị ike iziga, ịnata ma ọ bụ ichekwa faịlụ ahụ.
 err_picture	Enweghị ike ịgụ foto ahụ.
 err_invite	Enweghị ike ịgụ ọkpụkpọ a.
-err_identity	Enweghị ike imepe ma ọ bụ ichekwa njirimara gị.
+err_identity	Enweghị ike imepe ma ọ bụ ichekwa akaụntụ gị.
 err_security	Nlele nchekwa dara.
 err_network	Enweghị ike iru netwọk GhalBol.
 err_message	Enweghị ike ịhazi ozi ahụ.
@@ -219,10 +229,10 @@ msg_app_namespace_required	A chọrọ oghere aha ngwa.
 msg_invalid_app_namespace	Oghere aha ngwa ezighị ezi.
 msg_too_many_unlock_attempts	Mgbalị mkpọghe adịla ọtụtụ. Nwaa ọzọ n'oge na-adịghị anya.
 msg_wrong_password	Okwuntughe ezighị ezi, ma ọ bụ data echekwara emebiela.
-msg_key_other_identity	Igodo nzuzo a bụ nke njirimara ọzọ.
-msg_identity_deleted	Ehichapụla njirimara na ngwaọrụ a
+msg_key_other_identity	Igodo nzuzo a bụ nke akaụntụ ọzọ.
+msg_identity_deleted	Ehichapụla akaụntụ na ngwaọrụ a
 msg_not_a_copy	Faịlụ ahụ abụghị akaụntụ GhalBol.
-msg_reveal_key_warning	Onye ọ bụla nwere igodo a nwere ike ịchịkwa njirimara a.
+msg_reveal_key_warning	Onye ọ bụla nwere igodo a nwere ike ịchịkwa akaụntụ a.
 msg_password_changed	Agbanweela okwuntughe. Bupụ ndabere ọhụrụ. Ndabere ochie ka na-eji okwuntughe ochie.
 msg_enter_current_and_new	Tinye okwuntughe ugbu a na okwuntughe ọhụrụ.
 msg_passwords_do_not_match	Okwuntughe ọhụrụ na nkwado ya adabaghị.
@@ -330,6 +340,9 @@ msg_banner_connecting	Na-ejikọ · {name}
 msg_banner_voice	Oku olu · {name} · Ezoro ezo site na njedebe ruo njedebe
 msg_banner_video	Oku vidiyo · {name} · Ezoro ezo site na njedebe ruo njedebe
 msg_calling	Na-akpọ…
+call_ringing	Ọ na-ada…
+call_in_other	Ọ nọ n'oku ọzọ
+call_unreachable	Enweghị ike iru ya ugbu a
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ozi olu {time}
@@ -437,6 +450,7 @@ first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinye
 
 # ——— A newer version of the Linux package ———
 update_ready	Ụdị ọhụrụ adịla njikere: {version}
+update_there	Ụdị ọhụrụ adịla njikere
 
 # ——— Call without a microphone ———
 call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.

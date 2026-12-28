@@ -68,7 +68,7 @@ press_back_again_exit	ବାହାରିବାକୁ ପୁଣି «ପଛକୁ
 added	ଯୋଗାଯୋଗ ଯୋଡ଼ାଗଲା
 saved_prefix	ସେଭ ହେଲା
 hint_unlock	ଏହି ଡିଭାଇସ ଅନଲକ୍ କରିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।
-hint_unlock_long	ଏହି ଡିଭାଇସ ଅନଲକ୍ କରିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ। ଆପ୍ ପାସୱାର୍ଡ ଏହି ଡିଭାଇସରେ ଆପଣଙ୍କ ପରିଚୟକୁ ଏନକ୍ରିପ୍ଟ କରି ରଖେ ଏବଂ କେବେ ବି କୌଣସି ସର୍ଭରକୁ ପଠାଯାଏ ନାହିଁ।
+hint_unlock_long	ଏହି ଡିଭାଇସ ଅନଲକ୍ କରିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ। ଆପ୍ ପାସୱାର୍ଡ ଏହି ଡିଭାଇସରେ ଆପଣଙ୍କ ଆକାଉଣ୍ଟକୁ ଏନକ୍ରିପ୍ଟ କରି ରଖେ ଏବଂ କେବେ ବି କୌଣସି ସର୍ଭରକୁ ପଠାଯାଏ ନାହିଁ।
 hint_create	ଗୋଟିଏ ପାସୱାର୍ଡ ବାଛନ୍ତୁ।
 no_reset	ଆପଣଙ୍କ ପାସୱାର୍ଡ କେହି ରିସେଟ୍ କରିପାରିବେ ନାହିଁ, ଆମେ ମଧ୍ୟ ନୁହେଁ।
 log_out_body	ଆପଣ ପୁଣି ପାସୱାର୍ଡ ନଦେବା ପର୍ଯ୍ୟନ୍ତ ଏହି ଡିଭାଇସକୁ ବାର୍ତ୍ତା ଓ କଲ୍ ଆସିବ ନାହିଁ। କିଛି ଡିଲିଟ୍ ହୁଏ ନାହିଁ।
@@ -79,8 +79,8 @@ password_hint	ପାସୱାର୍ଡ
 private_key_hex	ପ୍ରାଇଭେଟ୍ କି (ହେକ୍ସ)
 unlock_with_biometrics	ଆଙ୍ଗୁଠି ଛାପରେ ଖୋଲନ୍ତୁ
 forgot_password	ପାସୱାର୍ଡ ଭୁଲିଗଲେ?
-delete_identity	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ କରନ୍ତୁ
-delete_identity_warning	ଏହା ଏହି ଡିଭାଇସରୁ ଆପଣଙ୍କ ପରିଚୟ ଡିଲିଟ୍ କରିବ। ପ୍ରାଇଭେଟ୍ କି ଏବଂ ତାହାର ଆଲଗୋରିଦମ୍ ବିନା ଆପଣଙ୍କ ମେସେଜ୍ ଓ ଯୋଗାଯୋଗ ଆଉ କେବେ ଖୋଲିହେବ ନାହିଁ। ପ୍ରଥମେ କି ଓ ଆଲଗୋରିଦମ୍ ସେଭ୍ କରନ୍ତୁ।
+delete_identity	ଏହି ଡିଭାଇସରୁ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ କରନ୍ତୁ
+delete_identity_warning	ଏହା ଏହି ଡିଭାଇସରୁ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ କରିବ। ପ୍ରାଇଭେଟ୍ କି ଏବଂ ତାହାର ଆଲଗୋରିଦମ୍ ବିନା ଆପଣଙ୍କ ମେସେଜ୍ ଓ ଯୋଗାଯୋଗ ଆଉ କେବେ ଖୋଲିହେବ ନାହିଁ। ପ୍ରଥମେ କି ଓ ଆଲଗୋରିଦମ୍ ସେଭ୍ କରନ୍ତୁ।
 still_unlocking	ଏବେ ବି ଅନଲକ୍ ହେଉଛି…
 unlocking	ଅନଲକ୍ ହେଉଛି…
 locked_hint	ଚାଟ୍ ଦେଖିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ। ନେଟୱାର୍କ ସଂଯୁକ୍ତ ରହେ।
@@ -143,6 +143,16 @@ nav_language	ଭାଷା — ଏହି ଆପ୍‌ର ପ୍ରଦର୍ଶନ
 nav_log	ଆପ୍ ଲଗ୍ — ଏହି ସେସନର ଡାଇଗ୍ନୋଷ୍ଟିକ୍ସ
 nav_about	ଉପଲବ୍ଧତା ଓ ବିଷୟରେ
 language_body	ଏହି ଆପ୍‌ର ଭାଷା ବାଛନ୍ତୁ।
+region_world	ବିଶ୍ୱ
+region_india	ଭାରତ
+region_south_asia	ଦକ୍ଷିଣ ଏସିଆ
+region_east_asia	ପୂର୍ବ ଏସିଆ
+region_southeast_asia	ଦକ୍ଷିଣ-ପୂର୍ବ ଏସିଆ
+region_central_asia	ମଧ୍ୟ ଏସିଆ
+region_middle_east	ମଧ୍ୟପ୍ରାଚ୍ୟ
+region_europe	ୟୁରୋପ
+region_africa	ଆଫ୍ରିକା
+region_americas	ଆମେରିକା ମହାଦେଶ
 current_password	ବର୍ତ୍ତମାନର ପାସୱାର୍ଡ
 new_password	ନୂଆ ପାସୱାର୍ଡ
 confirm_new_password	ନୂଆ ପାସୱାର୍ଡ ପୁଣି ଦିଅନ୍ତୁ
@@ -188,7 +198,7 @@ err_call	କଲ୍ ସଂଯୋଗ ହେଲା ନାହିଁ କିମ୍ବ�
 err_file	ଫାଇଲ୍ ପଠାଇବା, ପାଇବା କିମ୍ବା ସେଭ କରିବା ସମ୍ଭବ ହେଲା ନାହିଁ।
 err_picture	ଛବିଟି ପଢ଼ିହେଲା ନାହିଁ।
 err_invite	ଏହି ନିମନ୍ତ୍ରଣ ପଢ଼ିହେଲା ନାହିଁ।
-err_identity	ଆପଣଙ୍କ ପରିଚୟ ଖୋଲିବା କିମ୍ବା ସେଭ କରିବା ସମ୍ଭବ ହେଲା ନାହିଁ।
+err_identity	ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଖୋଲିବା କିମ୍ବା ସେଭ କରିବା ସମ୍ଭବ ହେଲା ନାହିଁ।
 err_security	ଏକ ସୁରକ୍ଷା ଯାଞ୍ଚ ବିଫଳ ହେଲା।
 err_network	GhalBol ନେଟୱାର୍କରେ ପହଞ୍ଚିହେଲା ନାହିଁ।
 err_message	ମେସେଜ୍‌ଟି ପ୍ରକ୍ରିୟା କରିହେଲା ନାହିଁ।
@@ -201,10 +211,10 @@ msg_app_namespace_required	ଆପ୍ ନେମସ୍ପେସ୍ ଦେବା �
 msg_invalid_app_namespace	ଆପ୍ ନେମସ୍ପେସ୍ ଠିକ୍ ନୁହେଁ।
 msg_too_many_unlock_attempts	ବହୁତ ଥର ଅନଲକ୍ ଚେଷ୍ଟା ହେଲା। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
 msg_wrong_password	ପାସୱାର୍ଡ ଭୁଲ, କିମ୍ବା ସେଭ ହୋଇଥିବା ଡାଟା ନଷ୍ଟ ହୋଇଯାଇଛି।
-msg_key_other_identity	ଏହି ପ୍ରାଇଭେଟ୍ କି ଅନ୍ୟ ଏକ ପରିଚୟର।
-msg_identity_deleted	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ ହେଲା
+msg_key_other_identity	ଏହି ପ୍ରାଇଭେଟ୍ କି ଅନ୍ୟ ଏକ ଆକାଉଣ୍ଟର।
+msg_identity_deleted	ଏହି ଡିଭାଇସରୁ ଆକାଉଣ୍ଟ ଡିଲିଟ୍ ହେଲା
 msg_not_a_copy	ସେହି ଫାଇଲ୍ GhalBol ଆକାଉଣ୍ଟ ନୁହେଁ।
-msg_reveal_key_warning	ଏହି କି ଯାହା ପାଖରେ ଥିବ, ସେ ଏହି ପରିଚୟକୁ ନିୟନ୍ତ୍ରଣ କରିପାରିବେ।
+msg_reveal_key_warning	ଏହି କି ଯାହା ପାଖରେ ଥିବ, ସେ ଏହି ଆକାଉଣ୍ଟକୁ ନିୟନ୍ତ୍ରଣ କରିପାରିବେ।
 msg_password_changed	ପାସୱାର୍ଡ ବଦଳିଲା। ନୂଆ ବ୍ୟାକଅପ୍ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ। ପୁରୁଣା ବ୍ୟାକଅପ୍‌ରେ ପୁରୁଣା ପାସୱାର୍ଡ ହିଁ ରହିବ।
 msg_enter_current_and_new	ବର୍ତ୍ତମାନର ପାସୱାର୍ଡ ଓ ଏକ ନୂଆ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।
 msg_passwords_do_not_match	ନୂଆ ପାସୱାର୍ଡ ଓ ନିଶ୍ଚିତକରଣ ମେଳ ଖାଉନାହିଁ।
@@ -312,6 +322,9 @@ msg_banner_connecting	ସଂଯୋଗ ହେଉଛି · {name}
 msg_banner_voice	ଭଏସ୍ କଲ୍ · {name} · ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପ୍ଟେଡ୍
 msg_banner_video	ଭିଡିଓ କଲ୍ · {name} · ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପ୍ଟେଡ୍
 msg_calling	କଲ୍ କରାଯାଉଛି…
+call_ringing	ରିଂ ହେଉଛି…
+call_in_other	ଅନ୍ୟ କଲ୍‌ରେ ଅଛନ୍ତି
+call_unreachable	ଏବେ ଯୋଗାଯୋଗ ହୋଇପାରୁନାହିଁ
 msg_preview_voice	ଭଏସ୍ ମେସେଜ୍ {time}
 msg_preview_available	ଉପଲବ୍ଧ
 msg_preview_busy	ବ୍ୟସ୍ତ
@@ -415,6 +428,7 @@ first_start_note	ଆପ୍ ପ୍ରସ୍ତୁତ ହେଉଛି। ଏହା
 
 # ——— A newer version of the Linux package ———
 update_ready	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ: {version}
+update_there	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ
 
 # ——— Call without a microphone ———
 call_not_heard	ଅନ୍ୟ ବ୍ୟକ୍ତି ଆପଣଙ୍କୁ ଶୁଣିପାରୁନାହାଁନ୍ତି। ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦେବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।

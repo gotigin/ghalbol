@@ -74,7 +74,7 @@ saved_prefix	Waqaychasqa
 
 # ——— Identity screen ———
 hint_unlock	Kay antachata kichanaykipaq pakasqa simiykita qillqay.
-hint_unlock_long	Kay antachata kichanaykipaq pakasqa simiykita qillqay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
+hint_unlock_long	Kay antachata kichanaykipaq pakasqa simiykita qillqay. App pakasqa simiqa cuentaykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
 hint_create	Pakasqa simita akllay.
 no_reset	Manam pipas pakasqa simiykita musuqmanta churayta atinchu, ñuqaykupas manam.
 log_out_body	Willakuykunapas waqyakuykunapas manam kay antaman chayamunqachu pakasqa simiykita yapamanta qillqanaykikama. Manam imapas pichakunchu.
@@ -85,8 +85,8 @@ password_hint	Pakasqa simi
 private_key_hex	Pakasqa kichana (hex)
 unlock_with_biometrics	Ruk'ana unanchaykiwan kichay
 forgot_password	Pakasqa simita qunqarqankichu?
-delete_identity	Kay antachapi runa kayta pichay
-delete_identity_warning	Kayqa runa kayniykita kay antachamanta pichanqa. Pakasqa kichanayki, algoritmonpas mana kaptinqa, willayniykikuna kontaktoykikunapas manaña hayk'appas kichakunqachu. Ñawpaqta kichanata algoritmotapas waqaychay.
+delete_identity	Kay antachapi cuentata pichay
+delete_identity_warning	Kayqa cuentaykita kay antachamanta pichanqa. Pakasqa kichanayki, algoritmonpas mana kaptinqa, willayniykikuna kontaktoykikunapas manaña hayk'appas kichakunqachu. Ñawpaqta kichanata algoritmotapas waqaychay.
 still_unlocking	Kichakuchkanraq…
 unlocking	Kichakuchkan…
 locked_hint	Rimanakuykunata rikunaykipaq pakasqa simiykita qillqay. Llika t'inkisqallam qhepan.
@@ -155,6 +155,16 @@ nav_language	Simi — kay app rikuchinanpa simin
 nav_log	App qillqasqa — kay sesionpa qhawarinan
 nav_about	Kachkay, Imamanta ima
 language_body	Kay apppa siminta akllay.
+region_world	Tiqsimuyu
+region_india	Indya
+region_south_asia	Urin Asya
+region_east_asia	Anti Asya
+region_southeast_asia	Urin Anti Asya
+region_central_asia	Chawpi Asya
+region_middle_east	Chawpi Anti
+region_europe	Iwrupa
+region_africa	Afrika
+region_americas	Amirika
 current_password	Kunan pakasqa simi
 new_password	Musuq pakasqa simi
 confirm_new_password	Musuq pakasqa simita takyachiy
@@ -204,7 +214,7 @@ err_call	Waqyayqa mana t'inkikuyta nitaq puririyta atirqanchu.
 err_file	Archivota mana apachiy, chaskiy nitaq waqaychay atikurqanchu.
 err_picture	Siq'ita mana ñawinchay atikurqanchu.
 err_invite	Kay minkakuyta mana ñawinchay atikurqanchu.
-err_identity	Runa kayniykita mana kichay nitaq waqaychay atikurqanchu.
+err_identity	Cuentaykita mana kichay nitaq waqaychay atikurqanchu.
 err_security	Huk waqaychakuy qhawarisqa mana allinchu karqan.
 err_network	GhalBol llikaman mana chayay atikurqanchu.
 err_message	Willakuyta mana ruwakuy atikurqanchu.
@@ -219,10 +229,10 @@ msg_app_namespace_required	App suti suyum munakun.
 msg_invalid_app_namespace	App suti suyuqa manam allinchu.
 msg_too_many_unlock_attempts	Ancha achka kutitam kichayta munarqanki. Pisi qhipallata wakmanta ruway.
 msg_wrong_password	Pakasqa simiqa manam allinchu, utaq waqaychasqa willakunakuna waqllisqam.
-msg_key_other_identity	Kay pakasqa kichanaqa huk runa kaypaqmi.
-msg_identity_deleted	Runa kay kay antachamanta pichasqa
+msg_key_other_identity	Kay pakasqa kichanaqa huk cuentapaqmi.
+msg_identity_deleted	Cuenta kay antachamanta pichasqa
 msg_not_a_copy	Chay willañiqiqa manan GhalBol cuentachu.
-msg_reveal_key_warning	Pipas kay kichanayuq kaspaqa kay runa kayta kamachinmanmi.
+msg_reveal_key_warning	Pipas kay kichanayuq kaspaqa kay cuentata kamachinmanmi.
 msg_password_changed	Pakasqa simi tikrasqa. Musuq waqaychasqata hurquy. Ñawpaq waqaychasqakunaqa mawk'a pakasqa simiwanraqmi llamk'anku.
 msg_enter_current_and_new	Kunan pakasqa simita musuq pakasqa simitawan qillqay.
 msg_passwords_do_not_match	Musuq pakasqa simi takyachiywan manam kaqllachu.
@@ -330,6 +340,9 @@ msg_banner_connecting	T'inkichkan · {name}
 msg_banner_voice	Kunka waqyay · {name} · Puntanmanta puntankama pakasqa
 msg_banner_video	Video waqyay · {name} · Puntanmanta puntankama pakasqa
 msg_calling	Waqyachkan…
+call_ringing	Waqyachkanña…
+call_in_other	Huk waqyaypi
+call_unreachable	Kunanqa manam tariyta atikunchu
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Kunka willakuy {time}
@@ -437,6 +450,7 @@ first_start_note	Ruwana wakichikuchkan. Kayqa churasqa utaq musuqchasqa qhepalla
 
 # ——— A newer version of the Linux package ———
 update_ready	Musuq versionmi listo: {version}
+update_there	Musuq versionmi listo
 
 # ——— Call without a microphone ———
 call_not_heard	Huk runaqa manam uyarisunkichu. Micrófonota saqinaykipaq ñitiy.

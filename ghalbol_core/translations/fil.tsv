@@ -68,7 +68,7 @@ press_back_again_exit	Pindutin ulit ang Bumalik para lumabas
 added	Naidagdag ang contact
 saved_prefix	Na-save
 hint_unlock	Ilagay ang password mo para i-unlock ang device na ito.
-hint_unlock_long	Ilagay ang password mo para i-unlock ang device na ito. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
+hint_unlock_long	Ilagay ang password mo para i-unlock ang device na ito. Ini-encrypt ng password ng app ang iyong account sa device na ito at hindi ito kailanman ipinapadala sa server.
 hint_create	Pumili ng password.
 no_reset	Walang makakapag-reset ng password mo, kahit kami.
 log_out_body	Hindi darating sa device na ito ang mga mensahe at tawag hangga't hindi mo muling inilalagay ang password mo. Walang mabubura.
@@ -79,8 +79,8 @@ password_hint	Password
 private_key_hex	Pribadong key (hex)
 unlock_with_biometrics	I-unlock gamit ang fingerprint
 forgot_password	Nakalimutan ang password?
-delete_identity	Burahin ang identity sa device na ito
-delete_identity_warning	Buburahin nito ang iyong identity sa device na ito. Kung wala ang iyong pribadong key at ang algoritmo nito, hindi na mabubuksan kailanman ang iyong mga mensahe at contact. I-save muna ang key at ang algoritmo.
+delete_identity	Burahin ang account sa device na ito
+delete_identity_warning	Buburahin nito ang iyong account sa device na ito. Kung wala ang iyong pribadong key at ang algoritmo nito, hindi na mabubuksan kailanman ang iyong mga mensahe at contact. I-save muna ang key at ang algoritmo.
 still_unlocking	Nag-a-unlock pa…
 unlocking	Nag-a-unlock…
 locked_hint	Ilagay ang password mo para ipakita ang mga chat. Nananatiling nakakonekta ang network.
@@ -143,6 +143,16 @@ nav_language	Wika — wikang ipinapakita ng app na ito
 nav_log	Log ng app — diagnostics ng session
 nav_about	Availability at Tungkol
 language_body	Piliin ang wika ng app na ito.
+region_world	Mundo
+region_india	India
+region_south_asia	Timog Asya
+region_east_asia	Silangang Asya
+region_southeast_asia	Timog-silangang Asya
+region_central_asia	Gitnang Asya
+region_middle_east	Gitnang Silangan
+region_europe	Europa
+region_africa	Aprika
+region_americas	Kaamerikahan
 current_password	Kasalukuyang password
 new_password	Bagong password
 confirm_new_password	Kumpirmahin ang bagong password
@@ -188,7 +198,7 @@ err_call	Hindi makakonekta o maituloy ang tawag.
 err_file	Hindi maipadala, matanggap, o ma-save ang file.
 err_picture	Hindi mabasa ang larawan.
 err_invite	Hindi mabasa ang imbitasyong ito.
-err_identity	Hindi mabuksan o ma-save ang iyong identity.
+err_identity	Hindi mabuksan o ma-save ang iyong account.
 err_security	Pumalya ang isang security check.
 err_network	Hindi maabot ang network ng GhalBol.
 err_message	Hindi maproseso ang mensahe.
@@ -201,10 +211,10 @@ msg_app_namespace_required	Kailangan ang namespace ng app.
 msg_invalid_app_namespace	Hindi valid ang namespace ng app.
 msg_too_many_unlock_attempts	Masyadong maraming pagsubok na mag-unlock. Subukan ulit mamaya.
 msg_wrong_password	Mali ang password, o sira ang naka-save na data.
-msg_key_other_identity	Ang pribadong key na ito ay sa ibang identity.
-msg_identity_deleted	Nabura ang identity sa device na ito
+msg_key_other_identity	Ang pribadong key na ito ay sa ibang account.
+msg_identity_deleted	Nabura ang account sa device na ito
 msg_not_a_copy	Hindi GhalBol account ang file na iyon.
-msg_reveal_key_warning	Sinumang may key na ito ay makokontrol ang identity na ito.
+msg_reveal_key_warning	Sinumang may key na ito ay makokontrol ang account na ito.
 msg_password_changed	Napalitan ang password. Mag-export ng bagong backup. Ginagamit pa rin ng mga lumang backup ang lumang password.
 msg_enter_current_and_new	Ilagay ang kasalukuyang password at ang bagong password.
 msg_passwords_do_not_match	Hindi magkatugma ang bagong password at ang kumpirmasyon.
@@ -312,6 +322,9 @@ msg_banner_connecting	Kumokonekta · {name}
 msg_banner_voice	Tawag · {name} · Naka-encrypt mula dulo hanggang dulo
 msg_banner_video	Video call · {name} · Naka-encrypt mula dulo hanggang dulo
 msg_calling	Tumatawag…
+call_ringing	Tumutunog…
+call_in_other	Nasa ibang tawag
+call_unreachable	Hindi maabot sa ngayon
 msg_preview_voice	Mensaheng boses {time}
 msg_preview_available	Available
 msg_preview_busy	Abala
@@ -415,6 +428,7 @@ first_start_note	Inihahanda ang app. Kailangan lang ito pagkatapos mag-install o
 
 # ——— A newer version of the Linux package ———
 update_ready	May bagong bersyon na: {version}
+update_there	May bagong bersyon na
 
 # ——— Call without a microphone ———
 call_not_heard	Hindi ka naririnig ng kausap mo. I-tap para payagan ang mikropono.

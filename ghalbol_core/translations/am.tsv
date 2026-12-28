@@ -74,7 +74,7 @@ saved_prefix	ተቀምጧል
 
 # ——— Identity screen ———
 hint_unlock	ይህን መሣሪያ ለመክፈት የይለፍ ቃልዎን ያስገቡ።
-hint_unlock_long	ይህን መሣሪያ ለመክፈት የይለፍ ቃልዎን ያስገቡ። የመተግበሪያ የይለፍ ቃል ማንነትዎን በዚህ መሣሪያ ላይ ያመሰጥራል፤ ወደ አገልጋይ በፍጹም አይላክም።
+hint_unlock_long	ይህን መሣሪያ ለመክፈት የይለፍ ቃልዎን ያስገቡ። የመተግበሪያ የይለፍ ቃል መለያዎን በዚህ መሣሪያ ላይ ያመሰጥራል፤ ወደ አገልጋይ በፍጹም አይላክም።
 hint_create	የይለፍ ቃል ይምረጡ።
 no_reset	የይለፍ ቃልዎን ማንም ዳግም ማስጀመር አይችልም፣ እኛም እንኳ።
 log_out_body	የይለፍ ቃልዎን እንደገና እስኪያስገቡ ድረስ መልእክቶችና ጥሪዎች ወደዚህ መሣሪያ አይደርሱም። ምንም አይሰረዝም።
@@ -85,8 +85,8 @@ password_hint	የይለፍ ቃል
 private_key_hex	የግል ቁልፍ (ሄክስ)
 unlock_with_biometrics	በጣት አሻራ ክፈት
 forgot_password	የይለፍ ቃል ረሱ?
-delete_identity	በዚህ መሣሪያ ላይ ያለውን ማንነት ሰርዝ
-delete_identity_warning	ይህ ማንነትዎን ከዚህ መሣሪያ ይሰርዛል። ያለ የግል ቁልፍዎና ስልተ ቀመሩ መልእክቶችዎና እውቂያዎችዎ ዳግም ሊከፈቱ አይችሉም። መጀመሪያ ቁልፉንና ስልተ ቀመሩን ያስቀምጡ።
+delete_identity	በዚህ መሣሪያ ላይ ያለውን መለያ ሰርዝ
+delete_identity_warning	ይህ መለያዎን ከዚህ መሣሪያ ይሰርዛል። ያለ የግል ቁልፍዎና ስልተ ቀመሩ መልእክቶችዎና እውቂያዎችዎ ዳግም ሊከፈቱ አይችሉም። መጀመሪያ ቁልፉንና ስልተ ቀመሩን ያስቀምጡ።
 still_unlocking	አሁንም በመክፈት ላይ…
 unlocking	በመክፈት ላይ…
 locked_hint	ውይይቶችን ለማሳየት የይለፍ ቃልዎን ያስገቡ። አውታረ መረቡ እንደተገናኘ ይቆያል።
@@ -155,6 +155,16 @@ nav_language	ቋንቋ — የዚህ መተግበሪያ ማሳያ ቋንቋ
 nav_log	የመተግበሪያ ምዝግብ — የዚህ ክፍለ ጊዜ ምርመራ
 nav_about	ተገኝነት እና ስለ
 language_body	የዚህን መተግበሪያ ቋንቋ ይምረጡ።
+region_world	ዓለም
+region_india	ህንድ
+region_south_asia	ደቡብ እስያ
+region_east_asia	ምሥራቅ እስያ
+region_southeast_asia	ደቡብ ምሥራቅ እስያ
+region_central_asia	መካከለኛው እስያ
+region_middle_east	መካከለኛው ምሥራቅ
+region_europe	አውሮፓ
+region_africa	አፍሪካ
+region_americas	አሜሪካዎች
 current_password	የአሁኑ የይለፍ ቃል
 new_password	አዲስ የይለፍ ቃል
 confirm_new_password	አዲሱን የይለፍ ቃል ያረጋግጡ
@@ -204,7 +214,7 @@ err_call	ጥሪው መገናኘት ወይም መቀጠል አልቻለም።
 err_file	ፋይሉን መላክ፣ መቀበል ወይም ማስቀመጥ አልተቻለም።
 err_picture	ምስሉን ማንበብ አልተቻለም።
 err_invite	ይህን ግብዣ ማንበብ አልተቻለም።
-err_identity	ማንነትዎን መክፈት ወይም ማስቀመጥ አልተቻለም።
+err_identity	መለያዎን መክፈት ወይም ማስቀመጥ አልተቻለም።
 err_security	የደህንነት ፍተሻ አልተሳካም።
 err_network	ወደ GhalBol አውታረ መረብ መድረስ አልተቻለም።
 err_message	መልዕክቱን ማስኬድ አልተቻለም።
@@ -219,10 +229,10 @@ msg_app_namespace_required	የመተግበሪያ የስም ቦታ ያስፈል�
 msg_invalid_app_namespace	የመተግበሪያ የስም ቦታው ትክክል አይደለም።
 msg_too_many_unlock_attempts	በጣም ብዙ የመክፈት ሙከራዎች። ትንሽ ቆይተው እንደገና ይሞክሩ።
 msg_wrong_password	የይለፍ ቃሉ የተሳሳተ ነው፣ ወይም የተቀመጠው ውሂብ ተበላሽቷል።
-msg_key_other_identity	ይህ የግል ቁልፍ የሌላ ማንነት ነው።
-msg_identity_deleted	ማንነቱ ከዚህ መሣሪያ ተሰርዟል
+msg_key_other_identity	ይህ የግል ቁልፍ የሌላ መለያ ነው።
+msg_identity_deleted	መለያው ከዚህ መሣሪያ ተሰርዟል
 msg_not_a_copy	ያ ፋይል የGhalBol መለያ አይደለም።
-msg_reveal_key_warning	ይህ ቁልፍ ያለው ማንኛውም ሰው ይህን ማንነት መቆጣጠር ይችላል።
+msg_reveal_key_warning	ይህ ቁልፍ ያለው ማንኛውም ሰው ይህን መለያ መቆጣጠር ይችላል።
 msg_password_changed	የይለፍ ቃሉ ተቀይሯል። አዲስ ምትኬ ይላኩ። የቆዩ ምትኬዎች አሁንም አሮጌውን የይለፍ ቃል ይጠቀማሉ።
 msg_enter_current_and_new	የአሁኑንና አዲስ የይለፍ ቃል ያስገቡ።
 msg_passwords_do_not_match	አዲሱ የይለፍ ቃልና ማረጋገጫው አይዛመዱም።
@@ -330,6 +340,9 @@ msg_banner_connecting	በመገናኘት ላይ · {name}
 msg_banner_voice	የድምፅ ጥሪ · {name} · ከጫፍ እስከ ጫፍ የተመሰጠረ
 msg_banner_video	የቪዲዮ ጥሪ · {name} · ከጫፍ እስከ ጫፍ የተመሰጠረ
 msg_calling	በመደወል ላይ…
+call_ringing	እየጠራ ነው…
+call_in_other	በሌላ ጥሪ ላይ ነው
+call_unreachable	አሁን ማግኘት አልተቻለም
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	የድምፅ መልዕክት {time}
@@ -437,6 +450,7 @@ first_start_note	መተግበሪያው እየተዘጋጀ ነው። ይህ የ�
 
 # ——— A newer version of the Linux package ———
 update_ready	አዲስ ስሪት ዝግጁ ነው፦ {version}
+update_there	አዲስ ስሪት ዝግጁ ነው
 
 # ——— Call without a microphone ———
 call_not_heard	ሌላው ሰው አይሰማዎትም። ማይክሮፎኑን ለመፍቀድ ይንኩ።
