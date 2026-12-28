@@ -5,16 +5,19 @@ import android.app.KeyguardManager;
 import android.content.Context;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.fingerprint.FingerprintManager;
 import android.os.Build;
 import android.os.CancellationSignal;
 
 import java.nio.ByteBuffer;
 import java.security.KeyStore;
+import java.security.UnrecoverableKeyException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyPermanentlyInvalidatedException;
 import android.security.keystore.KeyProperties;
 
 import javax.crypto.Cipher;
@@ -31,6 +34,28 @@ public final class GhalbolBiometricHelper {
     private static final long AUTH_TIMEOUT_MS = 120_000;
     private static final String PROVIDER = "AndroidKeyStore";
     private static final String TRANSFORMATION = "AES/GCM/NoPadding";
+
+    /** Why the last question gave no answer: empty when the person closed it, {@link #KEY_GONE}, or
+     *  what the phone says, in its own language. */
+    private static volatile String problem = "";
+
+    /** The fingerprints of the phone changed, so the key opens nothing any more. */
+    private static final String KEY_GONE = "key gone";
+
+    /** The question that is on the screen. */
+    private static volatile CancellationSignal asking;
+
+    public static String lastProblem() {
+        return problem;
+    }
+
+    /** Close the phone's question, if it is open: something more urgent needs the screen. */
+    public static void stopAsking() {
+        CancellationSignal open = asking;
+        if (open != null) {
+            open.cancel();
+        }
+    }
 
     private static String keyAlias(String namespace) {
         return "ghalbol.biometric.v1." + namespace;
@@ -55,8 +80,14 @@ public final class GhalbolBiometricHelper {
             BiometricManager bm = context.getSystemService(BiometricManager.class);
             return bm != null && bm.canAuthenticate() == BiometricManager.BIOMETRIC_SUCCESS;
         }
+        // Android 9 has no BiometricManager; its BiometricPrompt knows only fingerprints.
         KeyguardManager km = (KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
-        return km != null && km.isDeviceSecure();
+        FingerprintManager fm = context.getSystemService(FingerprintManager.class);
+        return km != null
+                && km.isDeviceSecure()
+                && fm != null
+                && fm.isHardwareDetected()
+                && fm.hasEnrolledFingerprints();
     }
 
     public static boolean hasKey(Context context, String namespace) {
@@ -83,10 +114,12 @@ public final class GhalbolBiometricHelper {
         if (password == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             return null;
         }
+        problem = "";
         deleteKey(activity, namespace);
         try {
             generateKey(namespace);
         } catch (Exception e) {
+            problem = String.valueOf(e.getMessage());
             return null;
         }
         try {
@@ -105,14 +138,12 @@ public final class GhalbolBiometricHelper {
                                     cipher,
                                     latch,
                                     err,
+                                    "unlock_with_biometrics",
                                     c -> {
                                         byte[] ct = c.doFinal(pwd);
                                         out.set(ct);
                                     }));
-            if (!latch.await(AUTH_TIMEOUT_MS, TimeUnit.MILLISECONDS)) {
-                return null;
-            }
-            if (err.get() != null || out.get() == null) {
+            if (!answered(latch, err) || out.get() == null) {
                 return null;
             }
             byte[] ct = out.get();
@@ -122,6 +153,7 @@ public final class GhalbolBiometricHelper {
             buf.put(ct);
             return buf.array();
         } catch (Exception e) {
+            problem = String.valueOf(e.getMessage());
             return null;
         }
     }
@@ -133,8 +165,13 @@ public final class GhalbolBiometricHelper {
                 || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             return null;
         }
+        problem = "";
         try {
             SecretKey key = loadKey(namespace);
+            if (key == null) {
+                problem = KEY_GONE;
+                return null;
+            }
             Cipher cipher = Cipher.getInstance(TRANSFORMATION);
             GCMParameterSpec spec = new GCMParameterSpec(128, iv);
             cipher.init(Cipher.DECRYPT_MODE, key, spec);
@@ -148,17 +185,35 @@ public final class GhalbolBiometricHelper {
                                     cipher,
                                     latch,
                                     err,
+                                    "biometric_prompt_title",
                                     c -> out.set(c.doFinal(ciphertext))));
-            if (!latch.await(AUTH_TIMEOUT_MS, TimeUnit.MILLISECONDS)) {
-                return null;
-            }
-            if (err.get() != null) {
-                return null;
-            }
-            return out.get();
+            return answered(latch, err) ? out.get() : null;
+        } catch (KeyPermanentlyInvalidatedException | UnrecoverableKeyException e) {
+            problem = KEY_GONE;
+            return null;
         } catch (Exception e) {
+            problem = String.valueOf(e.getMessage());
             return null;
         }
+    }
+
+    /** Wait for the person. False when there is no fingerprint; {@link #problem} says why. */
+    private static boolean answered(CountDownLatch latch, AtomicReference<String> err)
+            throws InterruptedException {
+        try {
+            if (!latch.await(AUTH_TIMEOUT_MS, TimeUnit.MILLISECONDS)) {
+                // Left open, it would take a finger and do nothing.
+                stopAsking();
+                return false;
+            }
+        } finally {
+            asking = null;
+        }
+        if (err.get() != null) {
+            problem = err.get();
+            return false;
+        }
+        return true;
     }
 
     private interface CipherOp {
@@ -170,18 +225,18 @@ public final class GhalbolBiometricHelper {
             Cipher cipher,
             CountDownLatch latch,
             AtomicReference<String> err,
+            String title,
             CipherOp onSuccess) {
         BiometricPrompt.CryptoObject crypto = new BiometricPrompt.CryptoObject(cipher);
         BiometricPrompt.Builder builder =
                 new BiometricPrompt.Builder(activity)
                         .setTitle(
                                 GhalbolBootReceiver.text(
-                                        activity, "biometric_prompt_title", "Unlock GhalBol"))
-                        .setSubtitle(
-                                GhalbolBootReceiver.text(
-                                        activity,
-                                        "biometric_prompt_subtitle",
-                                        "Confirm with biometrics"));
+                                        activity, title, "Unlock GhalBol"));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            // A recognised face is enough, without one more tap.
+            builder.setConfirmationRequired(false);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             builder.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG);
         }
@@ -192,11 +247,12 @@ public final class GhalbolBiometricHelper {
                                         activity, "biometric_use_password", "Use password"),
                                 activity.getMainExecutor(),
                                 (dialog, which) -> {
-                                    err.set("cancelled");
+                                    err.set("");
                                     latch.countDown();
                                 })
                         .build();
         CancellationSignal cancel = new CancellationSignal();
+        asking = cancel;
         prompt.authenticate(
                 crypto,
                 cancel,
@@ -208,14 +264,18 @@ public final class GhalbolBiometricHelper {
                         try {
                             onSuccess.run(result.getCryptoObject().getCipher());
                         } catch (Exception e) {
-                            err.set(e.getMessage());
+                            err.set(String.valueOf(e.getMessage()));
                         }
                         latch.countDown();
                     }
 
                     @Override
                     public void onAuthenticationError(int errorCode, CharSequence errString) {
-                        err.set(errString.toString());
+                        boolean closed =
+                                errorCode == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED
+                                        || errorCode == BiometricPrompt.BIOMETRIC_ERROR_CANCELED
+                                        || errorCode == BiometricPrompt.BIOMETRIC_ERROR_TIMEOUT;
+                        err.set(closed ? "" : String.valueOf(errString));
                         latch.countDown();
                     }
 

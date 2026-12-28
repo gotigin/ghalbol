@@ -84,13 +84,12 @@ hint_import_key	ჩასვით პირადი გასაღები �
 import_existing_key	არსებული გასაღების იმპორტი
 password_hint	პაროლი
 private_key_hex	პირადი გასაღები (თექვსმეტობითი)
-unlock_with_biometrics	ბიომეტრიით განბლოკვა
+unlock_with_biometrics	გახსნა თითის ანაბეჭდით
 forgot_password	დაგავიწყდათ პაროლი?
 delete_identity	იდენტობის წაშლა ამ მოწყობილობიდან
 delete_identity_warning	ეს წაშლის თქვენს იდენტობას ამ მოწყობილობიდან. პირადი გასაღებისა და მისი ალგორითმის გარეშე თქვენი შეტყობინებები და კონტაქტები ვეღარასოდეს გაიხსნება. ჯერ შეინახეთ გასაღები და ალგორითმი.
 still_unlocking	განბლოკვა ჯერ კიდევ მიმდინარეობს…
 unlocking	განბლოკვა…
-waiting_for_biometrics	ბიომეტრიის მოლოდინი…
 locked_hint	ჩატების სანახავად შეიყვანეთ პაროლი. ქსელი კავშირზე რჩება.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	თქვენი სახელი (არასავა�
 save_display_name	სახელის შენახვა
 nav_show_key	პირადი გასაღების ჩვენება
 nav_change_password	პაროლის შეცვლა
-enable_biometric_unlock	ბიომეტრიული განბლოკვის ჩართვა
-disable_biometric_unlock	ბიომეტრიული განბლოკვის გამორთვა
+disable_biometric_unlock	თითის ანაბეჭდის გამორთვა
 secret_help	საიდუმლოს სანახავად საჭიროა აპის პაროლი. სარეზერვო ასლები პაროლთან ერთად შეინახეთ.
 nav_language	ენა — აპის ჩვენების ენა
 nav_log	აპის ჟურნალი — სესიის დიაგნოსტიკა
@@ -169,8 +167,7 @@ status_busy	დაკავებული
 status_away	არ ვარ ადგილზე
 status_in_call	ზარშია
 clear	გასუფთავება
-biometric_unlock	ბიომეტრიული განბლოკვა
-biometric_body	შეიყვანეთ აპის პაროლი, შემდეგ დაადასტურეთ თითის ანაბეჭდით ან სახით. თქვენი პაროლი დაშიფრული რჩება Android Keystore-ში; პაროლით განბლოკვა ყოველთვის შეგიძლიათ.
+biometric_body	გახსენით GhalBol თითის ანაბეჭდით ან სახით, პაროლის აკრეფის ნაცვლად. თქვენი პაროლიც ყოველთვის მუშაობს.
 enable	ჩართვა
 changing_password	პაროლი იცვლება…
 
@@ -188,7 +185,6 @@ notify_boot_body	ტელეფონი გადაიტვირთა, ა
 notify_update_title	GhalBol განახლდა — გახსენით, რომ შეტყობინებები მიიღოთ
 notify_update_body	განახლებამ GhalBol დახურა. შეეხეთ აქ მის გასახსნელად და განსაბლოკად. მანამდე ახალი შეტყობინებები და ზარები ვერ მოგაღწევთ.
 biometric_prompt_title	GhalBol-ის განბლოკვა
-biometric_prompt_subtitle	დაადასტურეთ ბიომეტრიით
 biometric_use_password	პაროლის გამოყენება
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	აპის სახელთა სივრცე 
 msg_too_many_unlock_attempts	განბლოკვის ძალიან ბევრი მცდელობა. ცოტა ხანში სცადეთ.
 msg_wrong_password	პაროლი არასწორია, ან შენახული მონაცემები დაზიანებულია.
 msg_key_other_identity	ეს პირადი გასაღები სხვა იდენტობას ეკუთვნის.
-msg_biometric_not_available	ბიომეტრიული განბლოკვა მიუწვდომელია.
-msg_biometric_enabled	ბიომეტრიული განბლოკვა ჩართულია. განბლოკვა იდენტობის ეკრანიდან შეგიძლიათ.
 msg_identity_deleted	იდენტობა წაიშალა ამ მოწყობილობიდან
 msg_not_a_copy	ეს ფაილი GhalBol-ის ანგარიში არ არის.
 msg_reveal_key_warning	ვისაც ეს გასაღები აქვს, შეუძლია ამ იდენტობის მართვა.

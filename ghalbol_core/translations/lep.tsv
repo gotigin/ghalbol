@@ -84,13 +84,12 @@ hint_import_key	Go sá chabi paste zuk, ká a-sá algorithm select zuk (secp256k
 import_existing_key	Nyí-á chabi nyot-di
 password_hint	Password brí
 private_key_hex	Go sá chabi (hex)
-unlock_with_biometrics	Biometric ká unlock zuk
+unlock_with_biometrics	Fingerprint ká unlock zuk
 forgot_password	Password mak-á?
 delete_identity	Áre device nun identity phyung
 delete_identity_warning	Áre ho sá identity áre device nun phyung. Ho sá go sá chabi sá algorithm mányin-ná, ho sá message sá contact-rem lóng-lá khulmá-khin. Chabi sá algorithm ótbú dop.
 still_unlocking	Unlock zuk ka-nyí…
 unlocking	Unlock zuk ka-nyí…
-waiting_for_biometrics	Biometric nyí-ka…
 locked_hint	Chat tón-ná ho sá password brí. Network nyot-á nyí.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Ho sá ming (gum-re)
 save_display_name	Tón-sá ming zóm
 nav_show_key	Go sá chabi tón
 nav_change_password	Password phyó
-enable_biometric_unlock	Biometric unlock nyí zuk
-disable_biometric_unlock	Biometric unlock chót
+disable_biometric_unlock	Fingerprint chót
 secret_help	Sung-sá chabi tón-ná app password nyen. Backup-rem ho sá password ká zóm.
 nav_language	Ring — áre app sá ring
 nav_log	App sá log — áre session sá tham
@@ -169,8 +167,7 @@ status_busy	Kam nyí
 status_away	Ká nóng-á
 status_in_call	Call-ló nyí
 clear	Phyung
-biometric_unlock	Biometric unlock
-biometric_body	Ho sá app password brí, ká biometric ká thyó. Ho sá password Android Keystore-ló encrypt zuk-á nyí; ho password ká unlock kúm-kúm zuk thup.
+biometric_body	Password bri-múng-sá, ho sá fingerprint ká mlem ká GhalBol unlock zuk. Ho sá password ká kúm-kúm zuk thup.
 enable	Nyí zuk
 changing_password	Password phyó ka-nyí…
 
@@ -188,7 +185,6 @@ notify_boot_body	Ho sá phone kasu nyí-á, GhalBol chót-á. Open zuk ká unloc
 notify_update_title	GhalBol update zuk-á — message thop-ná open zuk
 notify_update_body	Update GhalBol chót-á. Open zuk ká unlock zuk-ná áre-ló tap zuk. Ho zuk tet, message thóm ká call ho-ló mathí.
 biometric_prompt_title	GhalBol unlock zuk
-biometric_prompt_subtitle	Biometric ká thyó
 biometric_use_password	Password ká unlock
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	App namespace ryú mányó.
 msg_too_many_unlock_attempts	Unlock lók kasu-kasu zuk-á. Ahí lyáng kasu zuk.
 msg_wrong_password	Password ryú mányó, wá zóm-á data ryú mányó.
 msg_key_other_identity	Áre go sá chabi identity kát-sá gum.
-msg_biometric_not_available	Biometric unlock mányó.
-msg_biometric_enabled	Biometric unlock nyí zuk-á. Identity screen nun unlock zuk thup.
 msg_identity_deleted	Áre device nun identity phyung-á
 msg_not_a_copy	Óre file GhalBol account ma-gó.
 msg_reveal_key_warning	Áre chabi nyí-sá mí áre identity zuk thup.

@@ -84,13 +84,12 @@ hint_import_key	Жеке кілтті қойып, оның алгоритмін 
 import_existing_key	Бар кілтті импорттау
 password_hint	Құпиясөз
 private_key_hex	Жеке кілт (он алтылық)
-unlock_with_biometrics	Биометрия арқылы ашу
+unlock_with_biometrics	Саусақ ізімен ашу
 forgot_password	Құпиясөзді ұмыттыңыз ба?
 delete_identity	Осы құрылғыдағы идентификаторды жою
 delete_identity_warning	Бұл идентификаторыңызды осы құрылғыдан жояды. Жеке кілт пен оның алгоритмінсіз хабарларыңыз бен контактілеріңіз енді ешқашан ашылмайды. Алдымен кілт пен алгоритмді сақтап алыңыз.
 still_unlocking	Құлып әлі ашылуда…
 unlocking	Құлып ашылуда…
-waiting_for_biometrics	Биометрия күтілуде…
 locked_hint	Чаттарды көрсету үшін құпиясөзіңізді енгізіңіз. Желі қосылған күйде қалады.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Атыңыз (міндетті емес)
 save_display_name	Көрсетілетін атты сақтау
 nav_show_key	Жеке кілтті көрсету
 nav_change_password	Құпиясөзді өзгерту
-enable_biometric_unlock	Биометриялық ашуды қосу
-disable_biometric_unlock	Биометриялық ашуды өшіру
+disable_biometric_unlock	Саусақ ізін өшіру
 secret_help	Құпия кілтті көру үшін қолданба құпиясөзі қажет. Сақтық көшірмелерді құпиясөзіңізбен бірге сақтаңыз.
 nav_language	Тіл — осы қолданбаның интерфейс тілі
 nav_log	Қолданба журналы — сеанс диагностикасы
@@ -169,8 +167,7 @@ status_busy	Бос емес
 status_away	Уақытша жоқ
 status_in_call	Қоңырауда
 clear	Тазарту
-biometric_unlock	Биометриялық ашу
-biometric_body	Қолданба құпиясөзін енгізіп, саусақ ізі немесе бет арқылы растаңыз. Құпиясөзіңіз Android Keystore ішінде шифрланған күйде қалады; кез келген уақытта құпиясөзбен де аша аласыз.
+biometric_body	Құпиясөзді терудің орнына GhalBol қолданбасын саусақ ізімен немесе бетпен ашыңыз. Құпиясөзіңіз де әрқашан жұмыс істейді.
 enable	Қосу
 changing_password	Құпиясөз өзгертілуде…
 
@@ -188,7 +185,6 @@ notify_boot_body	Телефоныңыз қайта қосылғандықтан,
 notify_update_title	GhalBol жаңартылды — хабар ала беру үшін оны ашыңыз
 notify_update_body	Жаңарту GhalBol қолданбасын жауып тастады. Ашып, құлпын ашу үшін осы жерді түртіңіз. Мұны істегенше жаңа хабарлар мен қоңыраулар сізге жетпейді.
 biometric_prompt_title	GhalBol құлпын ашу
-biometric_prompt_subtitle	Биометрия арқылы растаңыз
 biometric_use_password	Құпиясөзді пайдалану
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Қолданбаның аттар кеңістігі �
 msg_too_many_unlock_attempts	Құлыпты ашу әрекеттері тым көп. Сәлден соң қайталаңыз.
 msg_wrong_password	Құпиясөз қате немесе сақталған деректер бүлінген.
 msg_key_other_identity	Бұл жеке кілт басқа идентификаторға тиесілі.
-msg_biometric_not_available	Биометриялық ашу қолжетімсіз.
-msg_biometric_enabled	Биометриялық ашу қосылды. Құлыпты идентификатор экранынан ашуға болады.
 msg_identity_deleted	Идентификатор осы құрылғыдан жойылды
 msg_not_a_copy	Бұл файл GhalBol аккаунты емес.
 msg_reveal_key_warning	Осы кілті бар кез келген адам бұл идентификаторды басқара алады.

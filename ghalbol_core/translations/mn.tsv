@@ -78,13 +78,12 @@ hint_import_key	Хувийн түлхүүрээ буулгаад алгорит�
 import_existing_key	Байгаа түлхүүр импортлох
 password_hint	Нууц үг
 private_key_hex	Хувийн түлхүүр (арван зургаатын)
-unlock_with_biometrics	Биометрээр тайлах
+unlock_with_biometrics	Хурууны хээгээр нээх
 forgot_password	Нууц үгээ мартсан уу?
 delete_identity	Энэ төхөөрөмж дээрх таних тэмдгийг устгах
 delete_identity_warning	Энэ нь таны таних тэмдгийг энэ төхөөрөмжөөс устгана. Хувийн түлхүүр болон түүний алгоритмгүйгээр таны мессеж, харилцагчдыг дахин хэзээ ч нээх боломжгүй. Эхлээд түлхүүр болон алгоритмаа хадгална уу.
 still_unlocking	Түгжээ тайлсаар байна…
 unlocking	Түгжээ тайлж байна…
-waiting_for_biometrics	Биометрийг хүлээж байна…
 locked_hint	Чатуудыг харахын тулд нууц үгээ оруулна уу. Сүлжээ холбогдсон хэвээр байна.
 no_chats_yet	Одоогоор чат алга
 no_chats_body	1:1 чат эхлүүлэхийн тулд QR уншуулах эсвэл урилга буулгана уу.
@@ -139,8 +138,7 @@ your_name_optional	Таны нэр (заавал биш)
 save_display_name	Нэр хадгалах
 nav_show_key	Хувийн түлхүүр харуулах
 nav_change_password	Нууц үг солих
-enable_biometric_unlock	Биометр тайлалт асаах
-disable_biometric_unlock	Биометр тайлалт унтраах
+disable_biometric_unlock	Хурууны хээг унтраах
 secret_help	Нууц түлхүүрийг харахад аппын нууц үг шаардлагатай. Нөөц хуулбараа нууц үгтэйгээ хамт хадгална уу.
 nav_language	Хэл — аппын дэлгэцийн хэл
 nav_log	Аппын лог — сессийн оношлогоо
@@ -157,8 +155,7 @@ status_busy	Завгүй
 status_away	Холдсон
 status_in_call	Дуудлагатай
 clear	Арилгах
-biometric_unlock	Биометр тайлалт
-biometric_body	Аппын нууц үгээ оруулаад хурууны хээ эсвэл царайгаар баталгаажуулна уу. Таны нууц үг Android Keystore-д шифрлэгдсэн хэвээр байна; хүссэн үедээ нууц үгээрээ ч тайлж болно.
+biometric_body	Нууц үг бичихийн оронд GhalBol-ыг хурууны хээ эсвэл царайгаараа нээгээрэй. Таны нууц үг ч үргэлж ажиллана.
 enable	Асаах
 changing_password	Нууц үг сольж байна…
 notify_new_message	Шинэ мессеж
@@ -174,7 +171,6 @@ notify_boot_body	Утас тань дахин асч, GhalBol зогссон. Н
 notify_update_title	GhalBol шинэчлэгдлээ — мессеж авсаар байхын тулд нээнэ үү
 notify_update_body	Шинэчлэлт GhalBol-г хаасан. Нээж, түгжээг нь тайлахын тулд энд дарна уу. Тэр хүртэл шинэ мессеж, дуудлага танд ирэхгүй.
 biometric_prompt_title	GhalBol-ын түгжээ тайлах
-biometric_prompt_subtitle	Биометрээр баталгаажуулна уу
 biometric_use_password	Нууц үг ашиглах
 err_camera	Камер ашиглаж чадсангүй.
 msg_camera_in_call	Камерыг одоо дуудлага ашиглаж байна.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Аппын нэрийн орон зай буруу б�
 msg_too_many_unlock_attempts	Түгжээ тайлах оролдлого хэт олон боллоо. Түр хүлээгээд дахин оролдоно уу.
 msg_wrong_password	Нууц үг буруу, эсвэл хадгалсан өгөгдөл гэмтсэн байна.
 msg_key_other_identity	Энэ хувийн түлхүүр өөр таних тэмдгийнх байна.
-msg_biometric_not_available	Биометр тайлалт боломжгүй.
-msg_biometric_enabled	Биометр тайлалт асаалаа. Таних тэмдгийн дэлгэцээс тайлж болно.
 msg_identity_deleted	Таних тэмдгийг энэ төхөөрөмжөөс устгалаа
 msg_not_a_copy	Энэ файл GhalBol бүртгэл биш байна.
 msg_reveal_key_warning	Энэ түлхүүрийг мэдэх хэн ч энэ таних тэмдгийг удирдаж чадна.

@@ -78,13 +78,12 @@ hint_import_key	ప్రైవేట్ కీని పేస్ట్ చే�
 import_existing_key	ఉన్న కీని దిగుమతి చేయండి
 password_hint	పాస్‌వర్డ్
 private_key_hex	ప్రైవేట్ కీ (హెక్స్)
-unlock_with_biometrics	బయోమెట్రిక్స్‌తో అన్‌లాక్
+unlock_with_biometrics	వేలిముద్రతో తెరవండి
 forgot_password	పాస్‌వర్డ్ మర్చిపోయారా?
 delete_identity	ఈ పరికరంలో గుర్తింపు తొలగించు
 delete_identity_warning	ఇది ఈ పరికరం నుండి మీ గుర్తింపును తొలగిస్తుంది. మీ ప్రైవేట్ కీ, దాని అల్గారిథమ్ లేకుండా మీ సందేశాలు, కాంటాక్ట్‌లు మళ్లీ ఎప్పటికీ తెరవబడవు. ముందుగా కీని, అల్గారిథమ్‌ను భద్రపరచుకోండి.
 still_unlocking	ఇంకా అన్‌లాక్ అవుతోంది…
 unlocking	అన్‌లాక్ అవుతోంది…
-waiting_for_biometrics	బయోమెట్రిక్స్ కోసం వేచి ఉంది…
 locked_hint	చాట్‌లు చూడడానికి మీ పాస్‌వర్డ్ ఇవ్వండి. నెట్‌వర్క్ కనెక్ట్ అయ్యే ఉంటుంది.
 no_chats_yet	ఇంకా చాట్‌లు లేవు
 no_chats_body	1:1 చాట్ మొదలుపెట్టడానికి QR స్కాన్ చేయండి లేదా ఆహ్వానాన్ని పేస్ట్ చేయండి.
@@ -139,8 +138,7 @@ your_name_optional	మీ పేరు (ఐచ్ఛికం)
 save_display_name	ప్రదర్శన పేరు సేవ్
 nav_show_key	ప్రైవేట్ కీ చూపు
 nav_change_password	పాస్‌వర్డ్ మార్చు
-enable_biometric_unlock	బయోమెట్రిక్ అన్‌లాక్ ఆన్ చేయి
-disable_biometric_unlock	బయోమెట్రిక్ అన్‌లాక్ ఆఫ్ చేయి
+disable_biometric_unlock	వేలిముద్రను ఆఫ్ చేయండి
 secret_help	రహస్య కీని చూడడానికి యాప్ పాస్‌వర్డ్ అవసరం. బ్యాకప్‌లను మీ పాస్‌వర్డ్‌తో కలిపి ఉంచండి.
 nav_language	భాష — ఈ యాప్ ప్రదర్శన భాష
 nav_log	యాప్ లాగ్ — సెషన్ డయాగ్నస్టిక్స్
@@ -157,8 +155,7 @@ status_busy	బిజీ
 status_away	దూరంగా ఉన్నారు
 status_in_call	కాల్‌లో ఉన్నారు
 clear	తుడిచివేయి
-biometric_unlock	బయోమెట్రిక్ అన్‌లాక్
-biometric_body	మీ యాప్ పాస్‌వర్డ్ ఇచ్చి, వేలిముద్ర లేదా ముఖంతో నిర్ధారించండి. మీ పాస్‌వర్డ్ Android Keystore లో ఎన్‌క్రిప్ట్ అయి ఉంటుంది; ఎప్పుడైనా పాస్‌వర్డ్‌తో కూడా అన్‌లాక్ చేయవచ్చు.
+biometric_body	పాస్‌వర్డ్ టైప్ చేసే బదులు మీ వేలిముద్ర లేదా ముఖంతో GhalBol తెరవండి. మీ పాస్‌వర్డ్ కూడా ఎప్పుడూ పనిచేస్తుంది.
 enable	ఆన్ చేయి
 changing_password	పాస్‌వర్డ్ మారుస్తోంది…
 notify_new_message	కొత్త సందేశం
@@ -174,7 +171,6 @@ notify_boot_body	మీ ఫోన్ రీస్టార్ట్ అయిన
 notify_update_title	GhalBol అప్‌డేట్ అయింది — సందేశాలు అందుతూ ఉండాలంటే తెరవండి
 notify_update_body	అప్‌డేట్ వల్ల GhalBol మూసుకుపోయింది. తెరిచి అన్‌లాక్ చేయడానికి ఇక్కడ నొక్కండి. అప్పటి వరకు కొత్త సందేశాలు, కాల్స్ మీకు అందవు.
 biometric_prompt_title	GhalBol అన్‌లాక్
-biometric_prompt_subtitle	బయోమెట్రిక్స్‌తో నిర్ధారించండి
 biometric_use_password	పాస్‌వర్డ్ వాడండి
 err_camera	కెమెరాను ఉపయోగించడం సాధ్యం కాలేదు.
 msg_camera_in_call	కెమెరా ఇప్పుడు కాల్‌లో వాడుకలో ఉంది.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	యాప్ నేమ్‌స్పేస్ చె�
 msg_too_many_unlock_attempts	చాలాసార్లు అన్‌లాక్ ప్రయత్నించారు. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.
 msg_wrong_password	పాస్‌వర్డ్ తప్పు, లేదా సేవ్ చేసిన డేటా పాడైంది.
 msg_key_other_identity	ఈ ప్రైవేట్ కీ వేరే గుర్తింపుకు చెందినది.
-msg_biometric_not_available	బయోమెట్రిక్ అన్‌లాక్ అందుబాటులో లేదు.
-msg_biometric_enabled	బయోమెట్రిక్ అన్‌లాక్ ఆన్ అయింది. గుర్తింపు స్క్రీన్ నుంచి అన్‌లాక్ చేయవచ్చు.
 msg_identity_deleted	ఈ పరికరం నుంచి గుర్తింపు తొలగించబడింది
 msg_not_a_copy	ఆ ఫైల్ GhalBol ఖాతా కాదు.
 msg_reveal_key_warning	ఈ కీ ఉన్న ఎవరైనా ఈ గుర్తింపును నియంత్రించగలరు.

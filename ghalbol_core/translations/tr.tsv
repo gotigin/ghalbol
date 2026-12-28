@@ -84,13 +84,12 @@ hint_import_key	Bir özel anahtar yapıştırın ve algoritmasını seçin (secp
 import_existing_key	Mevcut bir anahtarı içe aktar
 password_hint	Parola
 private_key_hex	Özel anahtar (hex)
-unlock_with_biometrics	Biyometriyle kilidi aç
+unlock_with_biometrics	Parmak iziyle aç
 forgot_password	Parolanızı mı unuttunuz?
 delete_identity	Bu cihazdaki kimliği sil
 delete_identity_warning	Bu işlem kimliğinizi bu cihazdan siler. Özel anahtarınız ve algoritması olmadan mesajlarınız ve kişileriniz bir daha asla açılamaz. Önce anahtarı ve algoritmayı kaydedin.
 still_unlocking	Kilit hâlâ açılıyor…
 unlocking	Kilit açılıyor…
-waiting_for_biometrics	Biyometri bekleniyor…
 locked_hint	Sohbetleri göstermek için parolanızı girin. Ağ bağlantısı açık kalır.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Adınız (isteğe bağlı)
 save_display_name	Görünen adı kaydet
 nav_show_key	Özel anahtarı göster
 nav_change_password	Parolayı değiştir
-enable_biometric_unlock	Biyometrik kilit açmayı etkinleştir
-disable_biometric_unlock	Biyometrik kilit açmayı kapat
+disable_biometric_unlock	Parmak izini kapat
 secret_help	Gizli anahtarı görmek için uygulama parolası gerekir. Yedekleri parolanızla birlikte saklayın.
 nav_language	Dil — bu uygulamanın görüntülenme dili
 nav_log	Uygulama günlüğü — oturum tanılaması
@@ -169,8 +167,7 @@ status_busy	Meşgul
 status_away	Uzakta
 status_in_call	Görüşmede
 clear	Temizle
-biometric_unlock	Biyometrik kilit açma
-biometric_body	Uygulama parolanızı girin, ardından parmak izi veya yüzünüzle onaylayın. Parolanız Android Keystore'da şifreli kalır; dilediğiniz zaman parolanızla da kilidi açabilirsiniz.
+biometric_body	Parolanızı yazmak yerine GhalBol'u parmak iziniz veya yüzünüzle açın. Parolanız da her zaman çalışır.
 enable	Etkinleştir
 changing_password	Parola değiştiriliyor…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefonunuz yeniden başladığı için GhalBol durdu. Açıp k
 notify_update_title	GhalBol güncellendi — mesaj almaya devam etmek için açın
 notify_update_body	Güncelleme GhalBol'u kapattı. Açıp kilidini açmak için buraya dokunun. Bunu yapana kadar yeni mesajlar ve aramalar size ulaşmaz.
 biometric_prompt_title	GhalBol kilidini aç
-biometric_prompt_subtitle	Biyometriyle onaylayın
 biometric_use_password	Parola kullan
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Uygulama ad alanı geçersiz.
 msg_too_many_unlock_attempts	Çok fazla kilit açma denemesi. Biraz sonra tekrar deneyin.
 msg_wrong_password	Parola yanlış ya da kayıtlı veriler bozulmuş.
 msg_key_other_identity	Bu özel anahtar başka bir kimliğe ait.
-msg_biometric_not_available	Biyometrik kilit açma kullanılamıyor.
-msg_biometric_enabled	Biyometrik kilit açma etkinleştirildi. Kimlik ekranından kilidi açabilirsiniz.
 msg_identity_deleted	Kimlik bu cihazdan silindi
 msg_not_a_copy	Bu dosya bir GhalBol hesabı değil.
 msg_reveal_key_warning	Bu anahtara sahip olan herkes bu kimliği kontrol edebilir.

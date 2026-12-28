@@ -84,13 +84,12 @@ hint_import_key	Collez une clé privée et choisissez son algorithme (secp256k1,
 import_existing_key	Importer une clé existante
 password_hint	Mot de passe
 private_key_hex	Clé privée (hex)
-unlock_with_biometrics	Déverrouiller par biométrie
+unlock_with_biometrics	Déverrouiller par empreinte
 forgot_password	Mot de passe oublié ?
 delete_identity	Supprimer l’identité de cet appareil
 delete_identity_warning	Cela supprime votre identité de cet appareil. Sans votre clé privée et son algorithme, vos messages et contacts ne pourront plus jamais être ouverts. Enregistrez d’abord la clé et l’algorithme.
 still_unlocking	Déverrouillage en cours…
 unlocking	Déverrouillage…
-waiting_for_biometrics	En attente de la biométrie…
 locked_hint	Saisissez votre mot de passe pour afficher les discussions. Le réseau reste connecté.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Votre nom (facultatif)
 save_display_name	Enregistrer le nom affiché
 nav_show_key	Afficher la clé privée
 nav_change_password	Changer le mot de passe
-enable_biometric_unlock	Activer le déverrouillage biométrique
-disable_biometric_unlock	Désactiver le déverrouillage biométrique
+disable_biometric_unlock	Désactiver l’empreinte
 secret_help	Le mot de passe de l’app est nécessaire pour voir le secret. Gardez vos sauvegardes avec votre mot de passe.
 nav_language	Langue — langue d’affichage de l’app
 nav_log	Journal de l’app — diagnostic de la session
@@ -169,8 +167,7 @@ status_busy	Occupé
 status_away	Absent
 status_in_call	En appel
 clear	Effacer
-biometric_unlock	Déverrouillage biométrique
-biometric_body	Saisissez le mot de passe de l’app, puis confirmez par empreinte ou visage. Votre mot de passe reste chiffré dans Android Keystore ; vous pouvez toujours déverrouiller avec votre mot de passe.
+biometric_body	Ouvrez GhalBol avec votre empreinte ou votre visage au lieu de saisir votre mot de passe. Votre mot de passe fonctionne aussi toujours.
 enable	Activer
 changing_password	Changement du mot de passe…
 
@@ -188,7 +185,6 @@ notify_boot_body	Votre téléphone a redémarré, GhalBol s’est donc arrêté.
 notify_update_title	GhalBol a été mis à jour — ouvrez-le pour continuer à recevoir les messages
 notify_update_body	La mise à jour a fermé GhalBol. Touchez ici pour l’ouvrir et le déverrouiller. D’ici là, les nouveaux messages et appels ne vous parviendront pas.
 biometric_prompt_title	Déverrouiller GhalBol
-biometric_prompt_subtitle	Confirmez par biométrie
 biometric_use_password	Utiliser le mot de passe
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Espace de noms de l’app non valide.
 msg_too_many_unlock_attempts	Trop de tentatives de déverrouillage. Réessayez dans un instant.
 msg_wrong_password	Mot de passe incorrect, ou les données enregistrées sont endommagées.
 msg_key_other_identity	Cette clé privée appartient à une autre identité.
-msg_biometric_not_available	Le déverrouillage biométrique n’est pas disponible.
-msg_biometric_enabled	Déverrouillage biométrique activé. Vous pouvez déverrouiller depuis l’écran d’identité.
 msg_identity_deleted	Identité supprimée de cet appareil
 msg_not_a_copy	Ce fichier n’est pas un compte GhalBol.
 msg_reveal_key_warning	Toute personne disposant de cette clé peut contrôler cette identité.

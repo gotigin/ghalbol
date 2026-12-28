@@ -84,13 +84,12 @@ hint_import_key	Prilepite zasebni ključ in izberite njegov algoritem (secp256k1
 import_existing_key	Uvozi obstoječi ključ
 password_hint	Geslo
 private_key_hex	Zasebni ključ (hex)
-unlock_with_biometrics	Odkleni z biometrijo
+unlock_with_biometrics	Odkleni s prstnim odtisom
 forgot_password	Ste pozabili geslo?
 delete_identity	Izbriši identiteto iz te naprave
 delete_identity_warning	S tem izbrišete svojo identiteto iz te naprave. Brez zasebnega ključa in njegovega algoritma vaših sporočil in stikov ne bo nikoli več mogoče odpreti. Najprej shranite ključ in algoritem.
 still_unlocking	Še odklepam…
 unlocking	Odklepanje…
-waiting_for_biometrics	Čakanje na biometrijo…
 locked_hint	Vnesite geslo za prikaz klepetov. Omrežje ostane povezano.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Vaše ime (neobvezno)
 save_display_name	Shrani prikazno ime
 nav_show_key	Prikaži zasebni ključ
 nav_change_password	Spremeni geslo
-enable_biometric_unlock	Vklopi biometrično odklepanje
-disable_biometric_unlock	Izklopi biometrično odklepanje
+disable_biometric_unlock	Izklopi prstni odtis
 secret_help	Za ogled skrivnosti je potrebno geslo aplikacije. Varnostne kopije hranite skupaj z geslom.
 nav_language	Jezik — jezik prikaza te aplikacije
 nav_log	Dnevnik aplikacije — diagnostika seje
@@ -169,8 +167,7 @@ status_busy	Zaseden
 status_away	Odsoten
 status_in_call	V klicu
 clear	Počisti
-biometric_unlock	Biometrično odklepanje
-biometric_body	Vnesite geslo aplikacije, nato potrdite s prstnim odtisom ali obrazom. Geslo ostane šifrirano v Android Keystore; z geslom lahko še vedno odklenete kadar koli.
+biometric_body	Odprite GhalBol s prstnim odtisom ali obrazom, namesto da tipkate geslo. Tudi geslo vedno deluje.
 enable	Vklopi
 changing_password	Spreminjanje gesla…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefon se je znova zagnal, zato se je GhalBol ustavil. Tapnite
 notify_update_title	GhalBol je posodobljen — odprite ga, da boste še naprej prejemali sporočila
 notify_update_body	Posodobitev je zaprla GhalBol. Tapnite tukaj, da ga odprete in odklenete. Dokler tega ne storite, vas nova sporočila in klici ne bodo dosegli.
 biometric_prompt_title	Odkleni GhalBol
-biometric_prompt_subtitle	Potrdite z biometrijo
 biometric_use_password	Uporabi geslo
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Imenski prostor aplikacije ni veljaven.
 msg_too_many_unlock_attempts	Preveč poskusov odklepanja. Poskusite znova čez nekaj trenutkov.
 msg_wrong_password	Napačno geslo ali pa so shranjeni podatki poškodovani.
 msg_key_other_identity	Ta zasebni ključ pripada drugi identiteti.
-msg_biometric_not_available	Biometrično odklepanje ni na voljo.
-msg_biometric_enabled	Biometrično odklepanje je vklopljeno. Odklenete lahko z zaslona identitete.
 msg_identity_deleted	Identiteta je izbrisana iz te naprave
 msg_not_a_copy	Ta datoteka ni račun GhalBol.
 msg_reveal_key_warning	Kdor ima ta ključ, lahko upravlja to identiteto.

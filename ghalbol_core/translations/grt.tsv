@@ -84,13 +84,12 @@ hint_import_key	An·tangni chabi-ko paste ka·bo aro uni algorithm-ko sebo (secp
 import_existing_key	Dongenggipa chabi-ko ra·bao
 password_hint	Password
 private_key_hex	An·tangni chabi (hex)
-unlock_with_biometrics	Jakskil ba mikkang-chi tala ka·bo
+unlock_with_biometrics	Jakskil-chi kulibo
 forgot_password	Password-ko gualma?
 delete_identity	Ia device-oni identity-ko galbo
 delete_identity_warning	Ia nang·ni identity-ko ia device-oni galgen. Nang·ni an·tangni chabi aro uni algorithm gri, nang·ni message aro contactrang-ko dakgipin khuliba man·jawa. Skang chabi aro algorithm-ko rakkibo.
 still_unlocking	Da·o ba·sa tala ka·enga…
 unlocking	Tala ka·enga…
-waiting_for_biometrics	Jakskil ba mikkang-ko sanenga…
 locked_hint	Golporang-ko nikna nang·ni password-ko seokbo. Network-a bakrimenga.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Nang·ni bimung (ske·ode)
 save_display_name	Mesokna bimung ra·kingbo
 nav_show_key	An·tangni chabi mesokbo
 nav_change_password	Password dakgrikbo
-enable_biometric_unlock	Jakskil-chi tala ka·ako a·bachengbo
-disable_biometric_unlock	Jakskil-chi tala ka·ako bon·bo
+disable_biometric_unlock	Jakskilko bon·bo
 secret_help	Gopgipa chabi-ko nikna app password nanga. Backuprang-ko nang·ni password-ming ra·kingbo.
 nav_language	Ku·sik — ia app-ni ku·sik
 nav_log	App-ni log — ia session-ni nik·ani
@@ -169,8 +167,7 @@ status_busy	Kam dong·a
 status_away	Cha·ri re·angaha
 status_in_call	Call-o dong·a
 clear	Kangkalbo
-biometric_unlock	Jakskil-chi tala ka·ani
-biometric_body	Nang·ni app password-ko seokbo, uni ja·mano jakskil ba mikkang-chi bebe ka·bo. Nang·ni password-a Android Keystore-o encrypt ka·e dong·a; nang·a maikai somoio password-chi tala ka·na man·a.
+biometric_body	Password seani palo nang·ni jakskil ba mikkang-chi GhalBol-ko kulibo. Nang·ni password-ba pangnan kam ka·a.
 enable	A·bachengbo
 changing_password	Password dakgrikenga…
 
@@ -188,7 +185,6 @@ notify_boot_body	Nang·ni phone-a gimik a·bachengaha, uni gimin GhalBol-a chaks
 notify_update_title	GhalBol update ka·aha — katta ra·ra·na ia-ko ka·bo
 notify_update_body	Update-a GhalBol-ko bon·aha. Ia-ko ka·na aro tala ka·na ia-o tipbo. Nang·a ka·na skang, gital katta aro callrang-a nang·chi re·bajawa.
 biometric_prompt_title	GhalBol-ni tala ka·bo
-biometric_prompt_subtitle	Jakskil ba mikkang-chi bebe ka·bo
 biometric_use_password	Password ba·ra·bo
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	App namespace-a namja.
 msg_too_many_unlock_attempts	Tala ka·na bang·bata nisiaha. Ia-ni ja·mano gimik nisibo.
 msg_wrong_password	Password-a namja, ba ra·kinggipa data-a nambeaha.
 msg_key_other_identity	Ia an·tangni chabi gipin identity-ni ong·a.
-msg_biometric_not_available	Jakskil-chi tala ka·ani ia-o dongja.
-msg_biometric_enabled	Jakskil-chi tala ka·ani a·bachengaha. Identity screen-oni tala ka·na man·a.
 msg_identity_deleted	Ia device-oni identity-ko galaha
 msg_not_a_copy	Ua file GhalBol account ong·ja.
 msg_reveal_key_warning	Ia chabi-ko ra·gipa sawiba ia identity-ko dilna man·a.

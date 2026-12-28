@@ -84,13 +84,12 @@ hint_import_key	Private key dah la, a algorithm (secp256k1, ed25519, emaw ecdsa-
 import_existing_key	Key awm sa import rawh
 password_hint	Password
 private_key_hex	Private key (hex)
-unlock_with_biometrics	Biometrics hmangin hawng
+unlock_with_biometrics	Kutzungpui hniak hmangin hawng
 forgot_password	Password i theihnghilh em?
 delete_identity	He device-a nihna paih
 delete_identity_warning	Hei hian i nihna chu he device atang hian a paih ang. I private key leh a algorithm tel lo chuan i message leh contact-te chu hawn theih a ni tawh ngai lo ang. Key leh algorithm chu dahtha hmasa rawh.
 still_unlocking	Hawng mek zel…
 unlocking	Hawng mek…
-waiting_for_biometrics	Biometrics nghak mek…
 locked_hint	Chat-te en turin i password ziak rawh. Network chu a inzawm reng ang.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	I hming (duh thlan)
 save_display_name	Hming lantir dah tha
 nav_show_key	Private key entir
 nav_change_password	Password thlak
-enable_biometric_unlock	Biometric hawnna tih nung
-disable_biometric_unlock	Biometric hawnna tih thi
+disable_biometric_unlock	Kutzungpui hniak tih thi
 secret_help	Thuruk en turin app password a ngai. Backup chu i password nen dah dun rawh.
 nav_language	Ṭawng — he app ṭawng lantir
 nav_log	App log — session chhinchhiahna
@@ -169,8 +167,7 @@ status_busy	Buai
 status_away	Awm lo
 status_in_call	Call-ah
 clear	Thai fai
-biometric_unlock	Biometric hawnna
-biometric_body	I app password ziak la, kut zungchhuk emaw hmai hmangin nemnghet rawh. I password chu Android Keystore-ah encrypt in a awm; engtik lai pawhin i password hmangin i hawng thei tho.
+biometric_body	Password ziah ai chuan i kutzungpui hniak emaw hmai hmangin GhalBol hawng rawh. I password pawh a hman theih reng.
 enable	Tih nung
 changing_password	Password thlak mek…
 
@@ -188,7 +185,6 @@ notify_boot_body	I phone a restart avangin GhalBol a tawp. Hawng leh turin heta 
 notify_update_title	GhalBol update a ni — thuchah dawng zel turin hawng rawh
 notify_update_body	Update hian GhalBol a khar. Hawng leh turin heta hmet la, hawng rawh. I hawn hma chuan thuchah thar leh call an thleng thei lo ang che.
 biometric_prompt_title	GhalBol hawng
-biometric_prompt_subtitle	Biometrics hmangin nemnghet rawh
 biometric_use_password	Password hmang
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	App namespace a dik lo.
 msg_too_many_unlock_attempts	Hawn tumna a tam lutuk. Rei lo te-ah ti leh rawh.
 msg_wrong_password	Password a dik lo, emaw dah tha data a chhe.
 msg_key_other_identity	He private key hi nihna dang ta a ni.
-msg_biometric_not_available	Biometric hawnna a awm lo.
-msg_biometric_enabled	Biometric hawnna tih nung a ni. Nihna screen aṭangin i hawng thei.
 msg_identity_deleted	He device aṭangin nihna paih a ni
 msg_not_a_copy	Chu file chu GhalBol account a ni lo.
 msg_reveal_key_warning	He key nei apiangin he nihna hi an thunun thei.

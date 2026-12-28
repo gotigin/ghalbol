@@ -84,13 +84,12 @@ hint_import_key	Ngjit një çelës privat dhe zgjidh algoritmin e tij (secp256k1
 import_existing_key	Importo një çelës ekzistues
 password_hint	Fjalëkalimi
 private_key_hex	Çelësi privat (heksadecimal)
-unlock_with_biometrics	Zhblloko me biometrikë
+unlock_with_biometrics	Zhblloko me gjurmë gishti
 forgot_password	Ke harruar fjalëkalimin?
 delete_identity	Fshi identitetin në këtë pajisje
 delete_identity_warning	Kjo fshin identitetin tënd nga kjo pajisje. Pa çelësin privat dhe algoritmin e tij, mesazhet dhe kontaktet e tua nuk mund të hapen më kurrë. Ruaj më parë çelësin dhe algoritmin.
 still_unlocking	Ende po zhbllokohet…
 unlocking	Po zhbllokohet…
-waiting_for_biometrics	Në pritje të biometrikës…
 locked_hint	Shkruaj fjalëkalimin për të parë bisedat. Rrjeti mbetet i lidhur.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Emri yt (opsional)
 save_display_name	Ruaj emrin e shfaqur
 nav_show_key	Shfaq çelësin privat
 nav_change_password	Ndrysho fjalëkalimin
-enable_biometric_unlock	Aktivizo zhbllokimin biometrik
-disable_biometric_unlock	Çaktivizo zhbllokimin biometrik
+disable_biometric_unlock	Çaktivizo gjurmën e gishtit
 secret_help	Për të parë sekretin duhet fjalëkalimi i aplikacionit. Mbaji kopjet rezervë bashkë me fjalëkalimin.
 nav_language	Gjuha — gjuha e shfaqjes së aplikacionit
 nav_log	Regjistri i aplikacionit — diagnostikimi i seancës
@@ -169,8 +167,7 @@ status_busy	I zënë
 status_away	Larg
 status_in_call	Në thirrje
 clear	Pastro
-biometric_unlock	Zhbllokimi biometrik
-biometric_body	Shkruaj fjalëkalimin e aplikacionit, pastaj konfirmo me gjurmë gishti ose fytyrë. Fjalëkalimi yt mbetet i koduar në Android Keystore; mund të zhbllokosh me fjalëkalim në çdo kohë.
+biometric_body	Hape GhalBol me gjurmën e gishtit ose fytyrën në vend që të shkruash fjalëkalimin. Edhe fjalëkalimi yt funksionon gjithmonë.
 enable	Aktivizo
 changing_password	Po ndryshohet fjalëkalimi…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefoni u rinis, ndaj GhalBol u ndal. Prek këtu për ta hapur
 notify_update_title	GhalBol u përditësua — hape për të vazhduar të marrësh mesazhe
 notify_update_body	Përditësimi e mbylli GhalBol. Prek këtu për ta hapur dhe zhbllokuar. Derisa ta bësh, mesazhet dhe thirrjet e reja nuk do të të arrijnë.
 biometric_prompt_title	Zhblloko GhalBol
-biometric_prompt_subtitle	Konfirmo me biometrikë
 biometric_use_password	Përdor fjalëkalimin
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Hapësirë emrash e pavlefshme.
 msg_too_many_unlock_attempts	Shumë përpjekje për zhbllokim. Provo përsëri pas pak.
 msg_wrong_password	Fjalëkalim i gabuar, ose të dhënat e ruajtura janë dëmtuar.
 msg_key_other_identity	Ky çelës privat i përket një identiteti tjetër.
-msg_biometric_not_available	Zhbllokimi biometrik nuk është i disponueshëm.
-msg_biometric_enabled	Zhbllokimi biometrik u aktivizua. Mund të zhbllokosh nga ekrani i identitetit.
 msg_identity_deleted	Identiteti u fshi nga kjo pajisje
 msg_not_a_copy	Ai skedar nuk është llogari GhalBol.
 msg_reveal_key_warning	Kushdo që ka këtë çelës mund ta kontrollojë këtë identitet.

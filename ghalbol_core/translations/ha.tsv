@@ -84,13 +84,12 @@ hint_import_key	Liƙa maɓallin sirri ka zaɓi algoridim ɗinsa (secp256k1, ed25
 import_existing_key	Shigo da maɓallin da ke akwai
 password_hint	Kalmar wucewa
 private_key_hex	Maɓallin sirri (hex)
-unlock_with_biometrics	Buɗe da yatsa ko fuska
+unlock_with_biometrics	Buɗe da sawun yatsa
 forgot_password	Ka manta kalmar wucewa?
 delete_identity	Share shaida a wannan na'ura
 delete_identity_warning	Wannan zai share shaidarka daga wannan na'ura. Ba tare da maɓallin sirrinka da algoridim ɗinsa ba, ba za a sake iya buɗe saƙonninka da lambobin sadarwarka ba har abada. Ka fara adana maɓallin da algoridim ɗin.
 still_unlocking	Har yanzu ana buɗewa…
 unlocking	Ana buɗewa…
-waiting_for_biometrics	Ana jiran yatsa ko fuska…
 locked_hint	Shigar da kalmar wucewarka don nuna hirarraki. Hanyar sadarwa tana nan a haɗe.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Sunanka (na zaɓi)
 save_display_name	Ajiye sunan nuni
 nav_show_key	Nuna maɓallin sirri
 nav_change_password	Canza kalmar wucewa
-enable_biometric_unlock	Kunna buɗewa da yatsa ko fuska
-disable_biometric_unlock	Kashe buɗewa da yatsa ko fuska
+disable_biometric_unlock	Kashe sawun yatsa
 secret_help	Ana buƙatar kalmar wucewar manhaja don ganin sirrin. Ajiye madadi tare da kalmar wucewarka.
 nav_language	Harshe — harshen nuni na wannan manhaja
 nav_log	Bayanan manhaja — binciken wannan zama
@@ -169,8 +167,7 @@ status_busy	Ina aiki
 status_away	Ba na nan
 status_in_call	Ina cikin kira
 clear	Goge
-biometric_unlock	Buɗewa da yatsa ko fuska
-biometric_body	Shigar da kalmar wucewar manhaja, sannan ka tabbatar da sawun yatsa ko fuska. Kalmar wucewarka tana nan a ɓoye a Android Keystore; har yanzu kana iya buɗewa da kalmar wucewarka a kowane lokaci.
+biometric_body	Buɗe GhalBol da sawun yatsanka ko fuskarka maimakon rubuta kalmar wucewa. Kalmar wucewarka ma tana aiki koyaushe.
 enable	Kunna
 changing_password	Ana canza kalmar wucewa…
 
@@ -188,7 +185,6 @@ notify_boot_body	Wayarka ta sake kunnawa, don haka GhalBol ta tsaya. Taɓa nan d
 notify_update_title	An sabunta GhalBol — buɗe ta don ci gaba da karɓar saƙonni
 notify_update_body	Sabuntawar ta rufe GhalBol. Taɓa nan don buɗe ta. Har sai ka yi haka, sababbin saƙonni da kira ba za su iso gare ka ba.
 biometric_prompt_title	Buɗe GhalBol
-biometric_prompt_subtitle	Tabbatar da yatsa ko fuska
 biometric_use_password	Yi amfani da kalmar wucewa
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Sararin sunan manhaja bai dace ba.
 msg_too_many_unlock_attempts	Ƙoƙarin buɗewa ya yi yawa. Sake gwadawa nan ba da daɗewa ba.
 msg_wrong_password	Kalmar wucewa ba daidai ba ce, ko bayanan da aka ajiye sun lalace.
 msg_key_other_identity	Wannan maɓallin sirri na wata shaida ne daban.
-msg_biometric_not_available	Buɗewa da yatsa ko fuska ba ya samuwa.
-msg_biometric_enabled	An kunna buɗewa da yatsa ko fuska. Kana iya buɗewa daga allon shaida.
 msg_identity_deleted	An share shaida daga wannan na'ura
 msg_not_a_copy	Wannan fayil ba asusun GhalBol ba ne.
 msg_reveal_key_warning	Duk wanda ke da wannan maɓalli zai iya sarrafa wannan shaida.

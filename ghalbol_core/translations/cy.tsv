@@ -78,13 +78,12 @@ hint_import_key	Gludwch allwedd breifat a dewiswch ei halgorithm (secp256k1, ed2
 import_existing_key	Mewnforio allwedd sy'n bodoli
 password_hint	Cyfrinair
 private_key_hex	Allwedd breifat (hex)
-unlock_with_biometrics	Datgloi â biometreg
+unlock_with_biometrics	Datgloi ag ôl bys
 forgot_password	Wedi anghofio'ch cyfrinair?
 delete_identity	Dileu'r hunaniaeth ar y ddyfais hon
 delete_identity_warning	Mae hyn yn dileu eich hunaniaeth o'r ddyfais hon. Heb eich allwedd breifat a'i halgorithm, ni ellir byth agor eich negeseuon na'ch cysylltiadau eto. Cadwch yr allwedd a'r algorithm yn gyntaf.
 still_unlocking	Yn dal i ddatgloi…
 unlocking	Yn datgloi…
-waiting_for_biometrics	Yn aros am fiometreg…
 locked_hint	Rhowch eich cyfrinair i ddangos sgyrsiau. Mae'r rhwydwaith yn aros wedi'i gysylltu.
 no_chats_yet	Dim sgyrsiau eto
 no_chats_body	Sganiwch QR neu gludwch wahoddiad i ddechrau sgwrs 1:1.
@@ -139,8 +138,7 @@ your_name_optional	Eich enw (dewisol)
 save_display_name	Cadw enw dangos
 nav_show_key	Dangos allwedd breifat
 nav_change_password	Newid cyfrinair
-enable_biometric_unlock	Galluogi datgloi biometrig
-disable_biometric_unlock	Analluogi datgloi biometrig
+disable_biometric_unlock	Diffodd ôl bys
 secret_help	Mae angen cyfrinair yr ap i weld y gyfrinach. Cadwch gopïau wrth gefn gyda'ch cyfrinair.
 nav_language	Iaith — iaith dangos yr ap hwn
 nav_log	Log yr ap — diagnosteg y sesiwn
@@ -157,8 +155,7 @@ status_busy	Prysur
 status_away	I ffwrdd
 status_in_call	Mewn galwad
 clear	Clirio
-biometric_unlock	Datgloi biometrig
-biometric_body	Rhowch gyfrinair yr ap, yna cadarnhewch ag olion bysedd neu wyneb. Mae eich cyfrinair yn aros wedi'i amgryptio yn Android Keystore; gallwch ddatgloi â'ch cyfrinair unrhyw bryd o hyd.
+biometric_body	Agorwch GhalBol â'ch ôl bys neu'ch wyneb yn lle teipio'ch cyfrinair. Mae'ch cyfrinair yn gweithio bob amser hefyd.
 enable	Galluogi
 changing_password	Yn newid y cyfrinair…
 notify_new_message	Neges newydd
@@ -174,7 +171,6 @@ notify_boot_body	Ailgychwynnodd eich ffôn, felly stopiodd GhalBol. Tapiwch yma 
 notify_update_title	Cafodd GhalBol ei ddiweddaru — agorwch ef i barhau i gael negeseuon
 notify_update_body	Caeodd y diweddariad GhalBol. Tapiwch yma i'w agor a'i ddatgloi. Nes i chi wneud hynny, fydd negeseuon a galwadau newydd ddim yn eich cyrraedd.
 biometric_prompt_title	Datgloi GhalBol
-biometric_prompt_subtitle	Cadarnhewch â biometreg
 biometric_use_password	Defnyddio cyfrinair
 err_camera	Doedd dim modd defnyddio'r camera.
 msg_camera_in_call	Mae'r alwad yn defnyddio'r camera.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Mae gofod enwau'r ap yn annilys.
 msg_too_many_unlock_attempts	Gormod o ymdrechion i ddatgloi. Rhowch gynnig arall cyn bo hir.
 msg_wrong_password	Cyfrinair anghywir, neu mae'r data a gadwyd wedi'i ddifrodi.
 msg_key_other_identity	Mae'r allwedd breifat hon yn perthyn i hunaniaeth arall.
-msg_biometric_not_available	Dydy datgloi biometrig ddim ar gael.
-msg_biometric_enabled	Datgloi biometrig wedi'i alluogi. Gallwch ddatgloi o'r sgrin hunaniaeth.
 msg_identity_deleted	Hunaniaeth wedi'i dileu o'r ddyfais hon
 msg_not_a_copy	Nid cyfrif GhalBol yw'r ffeil honno.
 msg_reveal_key_warning	Gall unrhyw un sydd â'r allwedd hon reoli'r hunaniaeth hon.

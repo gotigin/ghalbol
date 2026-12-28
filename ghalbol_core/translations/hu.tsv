@@ -84,13 +84,12 @@ hint_import_key	Illesszen be egy privát kulcsot, és válassza ki az algoritmus
 import_existing_key	Meglévő kulcs importálása
 password_hint	Jelszó
 private_key_hex	Privát kulcs (hex)
-unlock_with_biometrics	Feloldás biometrikus azonosítással
+unlock_with_biometrics	Feloldás ujjlenyomattal
 forgot_password	Elfelejtette a jelszavát?
 delete_identity	Identitás törlése erről az eszközről
 delete_identity_warning	Ez törli az identitását erről az eszközről. A privát kulcs és annak algoritmusa nélkül az üzenetei és névjegyei soha többé nem nyithatók meg. Előbb mentse el a kulcsot és az algoritmust.
 still_unlocking	Feloldás folyamatban…
 unlocking	Feloldás…
-waiting_for_biometrics	Várakozás a biometrikus azonosításra…
 locked_hint	A csevegések megjelenítéséhez adja meg a jelszavát. A hálózati kapcsolat megmarad.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Az Ön neve (nem kötelező)
 save_display_name	Megjelenített név mentése
 nav_show_key	Privát kulcs megjelenítése
 nav_change_password	Jelszó módosítása
-enable_biometric_unlock	Biometrikus feloldás bekapcsolása
-disable_biometric_unlock	Biometrikus feloldás kikapcsolása
+disable_biometric_unlock	Ujjlenyomat kikapcsolása
 secret_help	A titkos kulcs megtekintéséhez az alkalmazásjelszó szükséges. A mentéseket a jelszóval együtt őrizze.
 nav_language	Nyelv — az alkalmazás megjelenítési nyelve
 nav_log	Alkalmazásnapló — munkamenet-diagnosztika
@@ -169,8 +167,7 @@ status_busy	Elfoglalt
 status_away	Nincs a gépnél
 status_in_call	Hívásban
 clear	Törlés
-biometric_unlock	Biometrikus feloldás
-biometric_body	Adja meg az alkalmazásjelszót, majd erősítse meg ujjlenyomattal vagy arcfelismeréssel. A jelszó titkosítva marad az Android Keystore-ban; jelszóval bármikor feloldhat.
+biometric_body	Nyissa meg a GhalBolt ujjlenyomattal vagy arccal, a jelszó beírása helyett. A jelszó is mindig működik.
 enable	Bekapcsolás
 changing_password	Jelszó módosítása…
 
@@ -188,7 +185,6 @@ notify_boot_body	A telefon újraindult, ezért a GhalBol leállt. Koppintson ide
 notify_update_title	A GhalBol frissült — nyissa meg, hogy továbbra is kapjon üzeneteket
 notify_update_body	A frissítés bezárta a GhalBolt. Koppintson ide a megnyitáshoz és feloldáshoz. Addig az új üzenetek és hívások nem érik el.
 biometric_prompt_title	GhalBol feloldása
-biometric_prompt_subtitle	Erősítse meg biometrikus azonosítással
 biometric_use_password	Jelszó használata
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Érvénytelen alkalmazásnévtér.
 msg_too_many_unlock_attempts	Túl sok feloldási kísérlet. Próbálja újra kicsit később.
 msg_wrong_password	Hibás jelszó, vagy a mentett adatok sérültek.
 msg_key_other_identity	Ez a privát kulcs egy másik identitáshoz tartozik.
-msg_biometric_not_available	A biometrikus feloldás nem érhető el.
-msg_biometric_enabled	Biometrikus feloldás bekapcsolva. Az identitásképernyőn oldhat fel vele.
 msg_identity_deleted	Identitás törölve erről az eszközről
 msg_not_a_copy	Ez a fájl nem GhalBol-fiók.
 msg_reveal_key_warning	Aki ismeri ezt a kulcsot, átveheti az irányítást ezen identitás felett.

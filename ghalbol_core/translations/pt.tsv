@@ -84,13 +84,12 @@ hint_import_key	Cole uma chave privada e escolha o algoritmo (secp256k1, ed25519
 import_existing_key	Importar uma chave existente
 password_hint	Palavra-passe
 private_key_hex	Chave privada (hex)
-unlock_with_biometrics	Desbloquear com biometria
+unlock_with_biometrics	Desbloquear com impressão digital
 forgot_password	Esqueceu-se da palavra-passe?
 delete_identity	Eliminar a identidade deste dispositivo
 delete_identity_warning	Isto elimina a sua identidade deste dispositivo. Sem a chave privada e o respetivo algoritmo, as suas mensagens e contactos nunca mais poderão ser abertos. Guarde primeiro a chave e o algoritmo.
 still_unlocking	Ainda a desbloquear…
 unlocking	A desbloquear…
-waiting_for_biometrics	A aguardar a biometria…
 locked_hint	Introduza a palavra-passe para ver as conversas. A rede continua ligada.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	O seu nome (opcional)
 save_display_name	Guardar nome visível
 nav_show_key	Mostrar chave privada
 nav_change_password	Alterar palavra-passe
-enable_biometric_unlock	Ativar desbloqueio biométrico
-disable_biometric_unlock	Desativar desbloqueio biométrico
+disable_biometric_unlock	Desativar impressão digital
 secret_help	É necessária a palavra-passe da app para ver o segredo. Guarde as cópias junto com a palavra-passe.
 nav_language	Idioma — idioma de apresentação da app
 nav_log	Registo da app — diagnóstico da sessão
@@ -169,8 +167,7 @@ status_busy	Ocupado
 status_away	Ausente
 status_in_call	Numa chamada
 clear	Limpar
-biometric_unlock	Desbloqueio biométrico
-biometric_body	Introduza a palavra-passe da app e confirme com impressão digital ou rosto. A palavra-passe fica cifrada no Android Keystore; pode sempre desbloquear com a palavra-passe.
+biometric_body	Abra o GhalBol com a impressão digital ou o rosto em vez de escrever a palavra-passe. A palavra-passe também funciona sempre.
 enable	Ativar
 changing_password	A alterar a palavra-passe…
 
@@ -188,7 +185,6 @@ notify_boot_body	O telemóvel reiniciou e o GhalBol parou. Toque aqui para o abr
 notify_update_title	O GhalBol foi atualizado — abra-o para continuar a receber mensagens
 notify_update_body	A atualização fechou o GhalBol. Toque aqui para o abrir e desbloquear. Até lá, as novas mensagens e chamadas não lhe chegam.
 biometric_prompt_title	Desbloquear GhalBol
-biometric_prompt_subtitle	Confirme com biometria
 biometric_use_password	Usar palavra-passe
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Espaço de nomes da app inválido.
 msg_too_many_unlock_attempts	Demasiadas tentativas de desbloqueio. Tente novamente daqui a pouco.
 msg_wrong_password	Palavra-passe errada, ou os dados guardados estão danificados.
 msg_key_other_identity	Esta chave privada pertence a outra identidade.
-msg_biometric_not_available	O desbloqueio biométrico não está disponível.
-msg_biometric_enabled	Desbloqueio biométrico ativado. Pode desbloquear a partir do ecrã de identidade.
 msg_identity_deleted	Identidade eliminada deste dispositivo
 msg_not_a_copy	Esse ficheiro não é uma conta do GhalBol.
 msg_reveal_key_warning	Quem tiver esta chave pode controlar esta identidade.

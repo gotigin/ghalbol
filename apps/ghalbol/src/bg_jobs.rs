@@ -34,6 +34,8 @@ pub enum UnlockOutcome {
         public_key_hex: String,
     },
     Err(String),
+    /// The phone's question for the fingerprint did not open the app.
+    NoFingerprint(host::NoFingerprint),
 }
 
 struct UnlockSlot {
@@ -73,7 +75,7 @@ pub fn start_biometric_unlock(namespace: String, relock_only: bool) -> bool {
             let outcome = if relock_only {
                 match host::relock_with_biometric(&namespace) {
                     Ok(()) => UnlockOutcome::RelockOk { public_key_hex: String::new() },
-                    Err(e) => UnlockOutcome::Err(e),
+                    Err(no) => UnlockOutcome::NoFingerprint(no),
                 }
             } else {
                 match host::unlock_with_biometric(&namespace) {
@@ -85,7 +87,7 @@ pub fn start_biometric_unlock(namespace: String, relock_only: bool) -> bool {
                             net_status,
                         }
                     }
-                    Err(e) => UnlockOutcome::Err(e),
+                    Err(no) => UnlockOutcome::NoFingerprint(no),
                 }
             };
             {
@@ -96,6 +98,40 @@ pub fn start_biometric_unlock(namespace: String, relock_only: bool) -> bool {
             wake_ui();
         });
     true
+}
+
+type FingerprintResult = Result<(), host::NoFingerprint>;
+
+struct FingerprintSlot {
+    busy: bool,
+    result: Option<FingerprintResult>,
+}
+
+static FINGERPRINT: Mutex<FingerprintSlot> = Mutex::new(FingerprintSlot { busy: false, result: None });
+
+/// Let the fingerprint open the app from now on. The phone asks for it, and calls go on meanwhile.
+/// False while it is asking already.
+pub fn start_fingerprint_on(namespace: String, password: String) -> bool {
+    {
+        let mut s = lock_slot(&FINGERPRINT);
+        if s.busy {
+            return false;
+        }
+        *s = FingerprintSlot { busy: true, result: None };
+    }
+    let started = std::thread::Builder::new().name("ghalbol-fingerprint-on".into()).spawn(move || {
+        let result = host::enable_biometric_unlock(&namespace, &password);
+        *lock_slot(&FINGERPRINT) = FingerprintSlot { busy: false, result: Some(result) };
+        wake_ui();
+    });
+    if started.is_err() {
+        lock_slot(&FINGERPRINT).busy = false;
+    }
+    started.is_ok()
+}
+
+pub fn take_fingerprint_on() -> Option<FingerprintResult> {
+    lock_slot(&FINGERPRINT).result.take()
 }
 
 /// Start the network; a failure is a line for the hub, not a failed unlock.

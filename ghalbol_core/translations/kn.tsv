@@ -78,13 +78,12 @@ hint_import_key	ಖಾಸಗಿ ಕೀ ಅಂಟಿಸಿ ಅದರ ಅಲ್ಗ
 import_existing_key	ಇರುವ ಕೀ ಆಮದು ಮಾಡಿ
 password_hint	ಪಾಸ್‌ವರ್ಡ್
 private_key_hex	ಖಾಸಗಿ ಕೀ (ಹೆಕ್ಸ್)
-unlock_with_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ನಿಂದ ಅನ್‌ಲಾಕ್
+unlock_with_biometrics	ಬೆರಳಚ್ಚಿನಿಂದ ತೆರೆಯಿರಿ
 forgot_password	ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?
 delete_identity	ಈ ಸಾಧನದಲ್ಲಿ ಗುರುತು ಅಳಿಸಿ
 delete_identity_warning	ಇದು ಈ ಸಾಧನದಿಂದ ನಿಮ್ಮ ಗುರುತನ್ನು ಅಳಿಸುತ್ತದೆ. ನಿಮ್ಮ ಖಾಸಗಿ ಕೀ ಮತ್ತು ಅದರ ಅಲ್ಗಾರಿದಮ್ ಇಲ್ಲದೆ ನಿಮ್ಮ ಸಂದೇಶಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳನ್ನು ಮತ್ತೆಂದೂ ತೆರೆಯಲಾಗುವುದಿಲ್ಲ. ಮೊದಲು ಕೀ ಮತ್ತು ಅಲ್ಗಾರಿದಮ್ ಉಳಿಸಿ.
 still_unlocking	ಇನ್ನೂ ಅನ್‌ಲಾಕ್ ಆಗುತ್ತಿದೆ…
 unlocking	ಅನ್‌ಲಾಕ್ ಆಗುತ್ತಿದೆ…
-waiting_for_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ…
 locked_hint	ಚಾಟ್‌ಗಳನ್ನು ನೋಡಲು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ. ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕದಲ್ಲೇ ಇರುತ್ತದೆ.
 no_chats_yet	ಇನ್ನೂ ಚಾಟ್‌ಗಳಿಲ್ಲ
 no_chats_body	1:1 ಚಾಟ್ ಆರಂಭಿಸಲು QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಆಹ್ವಾನ ಅಂಟಿಸಿ.
@@ -139,8 +138,7 @@ your_name_optional	ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)
 save_display_name	ಪ್ರದರ್ಶನ ಹೆಸರು ಉಳಿಸಿ
 nav_show_key	ಖಾಸಗಿ ಕೀ ತೋರಿಸಿ
 nav_change_password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ
-enable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆನ್ ಮಾಡಿ
-disable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆಫ್ ಮಾಡಿ
+disable_biometric_unlock	ಬೆರಳಚ್ಚು ಆಫ್ ಮಾಡಿ
 secret_help	ರಹಸ್ಯ ಕೀ ನೋಡಲು ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು. ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಜೊತೆ ಇಟ್ಟುಕೊಳ್ಳಿ.
 nav_language	ಭಾಷೆ — ಈ ಆ್ಯಪ್‌ನ ಪ್ರದರ್ಶನ ಭಾಷೆ
 nav_log	ಆ್ಯಪ್ ಲಾಗ್ — ಸೆಷನ್ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್
@@ -157,8 +155,7 @@ status_busy	ಬ್ಯುಸಿ
 status_away	ದೂರದಲ್ಲಿದ್ದಾರೆ
 status_in_call	ಕರೆಯಲ್ಲಿದ್ದಾರೆ
 clear	ಅಳಿಸಿ
-biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್
-biometric_body	ನಿಮ್ಮ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ, ನಂತರ ಬೆರಳಚ್ಚು ಅಥವಾ ಮುಖದಿಂದ ದೃಢೀಕರಿಸಿ. ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ Android Keystore ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿ ಇರುತ್ತದೆ; ಯಾವಾಗ ಬೇಕಾದರೂ ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದಲೂ ಅನ್‌ಲಾಕ್ ಮಾಡಬಹುದು.
+biometric_body	ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಾಡುವ ಬದಲು ನಿಮ್ಮ ಬೆರಳಚ್ಚು ಅಥವಾ ಮುಖದಿಂದ GhalBol ತೆರೆಯಿರಿ. ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಸಹ ಯಾವಾಗಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.
 enable	ಆನ್ ಮಾಡಿ
 changing_password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗುತ್ತಿದೆ…
 notify_new_message	ಹೊಸ ಸಂದೇಶ
@@ -174,7 +171,6 @@ notify_boot_body	ನಿಮ್ಮ ಫೋನ್ ಮರುಪ್ರಾರಂಭವ�
 notify_update_title	GhalBol ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ — ಸಂದೇಶಗಳು ಬರುತ್ತಿರಲು ತೆರೆಯಿರಿ
 notify_update_body	ಅಪ್‌ಡೇಟ್‌ನಿಂದ GhalBol ಮುಚ್ಚಿದೆ. ತೆರೆದು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ. ಅಲ್ಲಿಯವರೆಗೆ ಹೊಸ ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ನಿಮಗೆ ತಲುಪುವುದಿಲ್ಲ.
 biometric_prompt_title	GhalBol ಅನ್‌ಲಾಕ್ ಮಾಡಿ
-biometric_prompt_subtitle	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ನಿಂದ ದೃಢೀಕರಿಸಿ
 biometric_use_password	ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ
 err_camera	ಕ್ಯಾಮೆರಾ ಬಳಸಲು ಆಗಲಿಲ್ಲ.
 msg_camera_in_call	ಕರೆಯು ಈಗ ಕ್ಯಾಮೆರಾವನ್ನು ಬಳಸುತ್ತಿದೆ.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ಆ್ಯಪ್ ನೇಮ್‌ಸ್ಪೇಸ್ ಅ�
 msg_too_many_unlock_attempts	ಹಲವು ಬಾರಿ ಅನ್‌ಲಾಕ್ ಪ್ರಯತ್ನಿಸಲಾಗಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
 msg_wrong_password	ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ, ಅಥವಾ ಉಳಿಸಿದ ಡೇಟಾ ಹಾಳಾಗಿದೆ.
 msg_key_other_identity	ಈ ಖಾಸಗಿ ಕೀ ಬೇರೆ ಗುರುತಿಗೆ ಸೇರಿದೆ.
-msg_biometric_not_available	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಲಭ್ಯವಿಲ್ಲ.
-msg_biometric_enabled	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆನ್ ಆಗಿದೆ. ಗುರುತು ಪರದೆಯಿಂದ ಅನ್‌ಲಾಕ್ ಮಾಡಬಹುದು.
 msg_identity_deleted	ಈ ಸಾಧನದಿಂದ ಗುರುತು ಅಳಿಸಲಾಗಿದೆ
 msg_not_a_copy	ಆ ಫೈಲ್ GhalBol ಖಾತೆ ಅಲ್ಲ.
 msg_reveal_key_warning	ಈ ಕೀ ಇರುವ ಯಾರಾದರೂ ಈ ಗುರುತನ್ನು ನಿಯಂತ್ರಿಸಬಹುದು.

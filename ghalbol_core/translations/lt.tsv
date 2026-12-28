@@ -78,13 +78,12 @@ hint_import_key	Įklijuokite privatųjį raktą ir pasirinkite jo algoritmą (se
 import_existing_key	Importuoti esamą raktą
 password_hint	Slaptažodis
 private_key_hex	Privatusis raktas (šešioliktainis)
-unlock_with_biometrics	Atrakinti biometrija
+unlock_with_biometrics	Atrakinti piršto atspaudu
 forgot_password	Pamiršote slaptažodį?
 delete_identity	Ištrinti tapatybę iš šio įrenginio
 delete_identity_warning	Tai ištrina jūsų tapatybę iš šio įrenginio. Be privačiojo rakto ir jo algoritmo jūsų žinučių ir kontaktų daugiau niekada nebus galima atidaryti. Pirmiausia išsaugokite raktą ir algoritmą.
 still_unlocking	Vis dar atrakinama…
 unlocking	Atrakinama…
-waiting_for_biometrics	Laukiama biometrijos…
 locked_hint	Įveskite slaptažodį, kad būtų rodomi pokalbiai. Ryšys su tinklu išlieka.
 no_chats_yet	Pokalbių dar nėra
 no_chats_body	Nuskaitykite QR arba įklijuokite pakvietimą, kad pradėtumėte 1:1 pokalbį.
@@ -139,8 +138,7 @@ your_name_optional	Jūsų vardas (neprivaloma)
 save_display_name	Išsaugoti rodomą vardą
 nav_show_key	Rodyti privatųjį raktą
 nav_change_password	Keisti slaptažodį
-enable_biometric_unlock	Įjungti biometrinį atrakinimą
-disable_biometric_unlock	Išjungti biometrinį atrakinimą
+disable_biometric_unlock	Išjungti piršto atspaudą
 secret_help	Norint peržiūrėti slaptą raktą, reikia programos slaptažodžio. Atsargines kopijas laikykite kartu su slaptažodžiu.
 nav_language	Kalba — šios programos rodymo kalba
 nav_log	Programos žurnalas — seanso diagnostika
@@ -157,8 +155,7 @@ status_busy	Užimtas
 status_away	Nėra vietoje
 status_in_call	Skambučio metu
 clear	Išvalyti
-biometric_unlock	Biometrinis atrakinimas
-biometric_body	Įveskite programos slaptažodį, tada patvirtinkite piršto atspaudu arba veidu. Jūsų slaptažodis lieka užšifruotas Android Keystore; atrakinti slaptažodžiu galite bet kada.
+biometric_body	Atidarykite „GhalBol“ piršto atspaudu arba veidu, užuot rašę slaptažodį. Slaptažodis taip pat visada veikia.
 enable	Įjungti
 changing_password	Keičiamas slaptažodis…
 notify_new_message	Nauja žinutė
@@ -174,7 +171,6 @@ notify_boot_body	Telefonas buvo paleistas iš naujo, todėl GhalBol sustojo. Pal
 notify_update_title	GhalBol atnaujinta — atidarykite, kad toliau gautumėte žinutes
 notify_update_body	Atnaujinimas uždarė GhalBol. Palieskite čia, kad atidarytumėte ir atrakintumėte programą. Kol to nepadarysite, naujos žinutės ir skambučiai jūsų nepasieks.
 biometric_prompt_title	Atrakinti GhalBol
-biometric_prompt_subtitle	Patvirtinkite biometrija
 biometric_use_password	Naudoti slaptažodį
 err_camera	Nepavyko naudoti kameros.
 msg_camera_in_call	Kamerą dabar naudoja skambutis.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Netinkama programos vardų sritis.
 msg_too_many_unlock_attempts	Per daug bandymų atrakinti. Netrukus bandykite dar kartą.
 msg_wrong_password	Neteisingas slaptažodis arba išsaugoti duomenys sugadinti.
 msg_key_other_identity	Šis privatusis raktas priklauso kitai tapatybei.
-msg_biometric_not_available	Biometrinis atrakinimas negalimas.
-msg_biometric_enabled	Biometrinis atrakinimas įjungtas. Galite atrakinti tapatybės ekrane.
 msg_identity_deleted	Tapatybė ištrinta iš šio įrenginio
 msg_not_a_copy	Šis failas nėra GhalBol paskyra.
 msg_reveal_key_warning	Bet kas, turintis šį raktą, gali valdyti šią tapatybę.

@@ -84,13 +84,12 @@ hint_import_key	Wklej klucz prywatny i wybierz jego algorytm (secp256k1, ed25519
 import_existing_key	Importuj istniejący klucz
 password_hint	Hasło
 private_key_hex	Klucz prywatny (hex)
-unlock_with_biometrics	Odblokuj biometrią
+unlock_with_biometrics	Odblokuj odciskiem palca
 forgot_password	Nie pamiętasz hasła?
 delete_identity	Usuń tożsamość z tego urządzenia
 delete_identity_warning	To usunie Twoją tożsamość z tego urządzenia. Bez klucza prywatnego i jego algorytmu Twoich wiadomości i kontaktów nigdy więcej nie da się otworzyć. Najpierw zapisz klucz i algorytm.
 still_unlocking	Nadal odblokowywanie…
 unlocking	Odblokowywanie…
-waiting_for_biometrics	Oczekiwanie na biometrię…
 locked_hint	Wpisz hasło, aby zobaczyć czaty. Sieć pozostaje połączona.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Twoja nazwa (opcjonalnie)
 save_display_name	Zapisz nazwę wyświetlaną
 nav_show_key	Pokaż klucz prywatny
 nav_change_password	Zmień hasło
-enable_biometric_unlock	Włącz odblokowanie biometryczne
-disable_biometric_unlock	Wyłącz odblokowanie biometryczne
+disable_biometric_unlock	Wyłącz odcisk palca
 secret_help	Aby zobaczyć sekret, potrzebne jest hasło aplikacji. Przechowuj kopie zapasowe razem z hasłem.
 nav_language	Język — język wyświetlania aplikacji
 nav_log	Dziennik aplikacji — diagnostyka sesji
@@ -169,8 +167,7 @@ status_busy	Zajęty
 status_away	Zaraz wracam
 status_in_call	W trakcie rozmowy
 clear	Wyczyść
-biometric_unlock	Odblokowanie biometryczne
-biometric_body	Wpisz hasło aplikacji, a potem potwierdź odciskiem palca lub twarzą. Hasło pozostaje zaszyfrowane w Android Keystore; zawsze możesz też odblokować hasłem.
+biometric_body	Otwieraj GhalBol odciskiem palca lub twarzą zamiast wpisywać hasło. Hasło też zawsze działa.
 enable	Włącz
 changing_password	Zmienianie hasła…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefon uruchomił się ponownie, więc GhalBol się zatrzymał
 notify_update_title	GhalBol został zaktualizowany — otwórz go, aby dalej odbierać wiadomości
 notify_update_body	Aktualizacja zamknęła GhalBol. Dotknij tutaj, aby go otworzyć i odblokować. Do tego czasu nowe wiadomości i połączenia do Ciebie nie dotrą.
 biometric_prompt_title	Odblokuj GhalBol
-biometric_prompt_subtitle	Potwierdź biometrią
 biometric_use_password	Użyj hasła
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Nieprawidłowa przestrzeń nazw aplikacji.
 msg_too_many_unlock_attempts	Zbyt wiele prób odblokowania. Spróbuj ponownie za chwilę.
 msg_wrong_password	Błędne hasło albo zapisane dane są uszkodzone.
 msg_key_other_identity	Ten klucz prywatny należy do innej tożsamości.
-msg_biometric_not_available	Odblokowanie biometryczne jest niedostępne.
-msg_biometric_enabled	Włączono odblokowanie biometryczne. Możesz odblokować na ekranie tożsamości.
 msg_identity_deleted	Tożsamość usunięta z tego urządzenia
 msg_not_a_copy	Ten plik nie jest kontem GhalBol.
 msg_reveal_key_warning	Każdy, kto ma ten klucz, może przejąć tę tożsamość.

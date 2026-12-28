@@ -84,13 +84,12 @@ hint_import_key	निजी कुंजी चिपकाउ आ ओकर �
 import_existing_key	पहिनेसँ रहल कुंजी आयात करू
 password_hint	पासवर्ड
 private_key_hex	निजी कुंजी (हेक्स)
-unlock_with_biometrics	बायोमेट्रिक सँ खोलू
+unlock_with_biometrics	फिंगरप्रिंट सँ खोलू
 forgot_password	पासवर्ड बिसरि गेलहुँ?
 delete_identity	एहि डिवाइससँ पहिचान मेटाउ
 delete_identity_warning	एहिसँ अहाँक पहिचान एहि डिवाइससँ मेटा जाएत। निजी कुंजी आ ओकर एल्गोरिदम बिना अहाँक संदेश आ संपर्क फेर कहियो नहि खुजत। पहिने कुंजी आ एल्गोरिदम सहेजि लिअ।
 still_unlocking	एखनो खुजि रहल अछि…
 unlocking	खुजि रहल अछि…
-waiting_for_biometrics	बायोमेट्रिकक प्रतीक्षा…
 locked_hint	चैट देखबाक लेल अपन पासवर्ड लिखू। नेटवर्क जुड़ल रहैत अछि।
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	अहाँक नाम (वैकल्पिक)
 save_display_name	नाम सहेजू
 nav_show_key	निजी कुंजी देखाउ
 nav_change_password	पासवर्ड बदलू
-enable_biometric_unlock	बायोमेट्रिक सँ खोलब चालू करू
-disable_biometric_unlock	बायोमेट्रिक सँ खोलब बंद करू
+disable_biometric_unlock	फिंगरप्रिंट बंद करू
 secret_help	गुप्त कुंजी देखबाक लेल ऐप पासवर्ड आवश्यक अछि। बैकअप अपन पासवर्डक संग राखू।
 nav_language	भाषा — एहि ऐपक प्रदर्शन भाषा
 nav_log	ऐप लॉग — एहि सत्रक जाँच जानकारी
@@ -169,8 +167,7 @@ status_busy	व्यस्त
 status_away	दूर
 status_in_call	कॉलपर
 clear	साफ करू
-biometric_unlock	बायोमेट्रिक सँ खोलब
-biometric_body	अपन ऐप पासवर्ड लिखू, तखन फिंगरप्रिंट वा चेहरा सँ पुष्टि करू। अहाँक पासवर्ड Android Keystore मे एन्क्रिप्ट भऽ कऽ रहैत अछि; अहाँ कखनो पासवर्ड सँ खोलि सकैत छी।
+biometric_body	पासवर्ड लिखबाक बदला अपन फिंगरप्रिंट वा चेहरा सँ GhalBol खोलू। अहाँक पासवर्ड सेहो सदिखन काज करत।
 enable	चालू करू
 changing_password	पासवर्ड बदलल जा रहल अछि…
 
@@ -188,7 +185,6 @@ notify_boot_body	अहाँक फोन फेरसँ चालू भे�
 notify_update_title	GhalBol अपडेट भेल — संदेश भेटैत रहए, तेँ एकरा खोलू
 notify_update_body	अपडेट GhalBol केँ बंद कऽ देलक। एकरा खोलि कऽ पासवर्ड लिखबाक लेल एतय टैप करू। ताधरि नव संदेश आ कॉल अहाँ धरि नहि पहुँचत।
 biometric_prompt_title	GhalBol खोलू
-biometric_prompt_subtitle	बायोमेट्रिक सँ पुष्टि करू
 biometric_use_password	पासवर्ड उपयोग करू
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	ऐप नेमस्पेस मान्य नह
 msg_too_many_unlock_attempts	खोलबाक बहुत बेसी प्रयास भेल। किछु काल बाद फेर प्रयास करू।
 msg_wrong_password	पासवर्ड गलत अछि, वा सहेजल डेटा खराब भऽ गेल अछि।
 msg_key_other_identity	ई निजी कुंजी कोनो दोसर पहिचानक अछि।
-msg_biometric_not_available	बायोमेट्रिक सँ खोलब उपलब्ध नहि अछि।
-msg_biometric_enabled	बायोमेट्रिक सँ खोलब चालू भेल। अहाँ पहिचान स्क्रीन सँ खोलि सकैत छी।
 msg_identity_deleted	पहिचान एहि डिवाइससँ मेटाओल गेल
 msg_not_a_copy	ओ फाइल GhalBol खाता नहि अछि।
 msg_reveal_key_warning	जकरा लग ई कुंजी अछि, ओ एहि पहिचानकेँ नियंत्रित कऽ सकैत अछि।

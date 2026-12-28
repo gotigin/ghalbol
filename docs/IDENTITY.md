@@ -75,7 +75,11 @@ Two modes on first launch when **no keystore** exists on the device.
 
 **App password is always required** for create, unlock, import, view private key, and delete identity. If it is forgotten, **Forgot password?** → **Import an existing key** on the unlock screen takes the private key, its algorithm and a new password, and everything saved opens again. It encrypts the keystore at rest, and through it every chat, contact and file on the device. It is never sent to servers.
 
-**Android optional biometric unlock (shipped on native Android builds):** After at least one successful password unlock, the user may enable **Settings → Enable biometric unlock**. The app wraps the app password with an AES-GCM key in **Android Keystore** (`setUserAuthenticationRequired`) and stores ciphertext in the app files dir (`biometric_unlock.v1`). The unlock screen then offers **Unlock with biometrics**, which runs `BiometricPrompt` and reuses the normal Argon2 unlock path. It is offered after **Lock** too, but not while “Show only this chat” is on: there only the password opens the app. Password unlock always remains available; changing the password (also with the private key) or deleting identity clears biometric wrapping. Requires API 28+ and enrolled biometrics (`USE_BIOMETRIC` / `USE_FINGERPRINT` in the app manifest).
+**Fingerprint or face unlock (Android 9 and newer):** After the app was opened with the password (a new account, the first unlock after an update, or a forgotten password replaced with the private key), a phone with a fingerprint set up gets one page that offers it: **Unlock with fingerprint** or **Use password**. The page comes when nothing else is on the screen, after the page about copies, and only once per account on a device (`biometric_offered.v1` in the app files dir). Later it is switched on and off in **Settings**.
+
+When it is on, the password screen asks for it by itself: at the start, after **Lock**, and when the app comes back to the front. Whoever closes the phone's question types the password or taps **Unlock with fingerprint** to be asked again. A call that needs the screen closes the question. It is not offered while “Show only this chat” is on: there only the password opens the app.
+
+The app wraps the app password with an AES-GCM key in **Android Keystore** (`setUserAuthenticationRequired`, only sensors of class `BIOMETRIC_STRONG`) and stores the ciphertext in the app files dir (`biometric_unlock.v1`). `BiometricPrompt` releases it, and the normal Argon2 unlock path runs. The password always keeps working. A changed password (also with the private key), or fingerprints added to or removed from the phone, end the wrapping; then the app offers the fingerprint again after the next unlock with the password. Deleting the identity clears it too. Code: `apps/ghalbol/src/app_fingerprint.rs`, `ghalbol_core/src/android_biometric.rs`, `patches/makepad/GhalbolBiometricHelper.java`.
 
 **Product goal:** instant onboarding with no platform signup — one local password the user chooses once (or on each new device after import).
 
@@ -182,7 +186,7 @@ See `ghalbol_core/src/host.rs` and `apps/ghalbol/src/main.rs`.
 
 **Explicit export** — No silent cloud upload of keys. A copy goes out only after the person chose it, and locked.
 
-**Secure local storage (today)** — Password-derived key encrypts the identity blob on disk. On Android, optional biometric unlock wraps the app password with an AES-GCM key in Android Keystore (`setUserAuthenticationRequired`); password unlock remains available. Desktop keeps the password-encrypted keystore. iOS is not a shipping surface.
+**Secure local storage (today)** — Password-derived key encrypts the identity blob on disk. On Android, optional fingerprint or face unlock wraps the app password with an AES-GCM key in Android Keystore (`setUserAuthenticationRequired`); password unlock remains available. Desktop keeps the password-encrypted keystore. iOS is not a shipping surface.
 
 **Minimal trust** — `ghalbol_coord` sees registration metadata (public key, endpoints, heartbeats), not private keys or transcript bodies.
 

@@ -84,13 +84,12 @@ hint_import_key	Lẹ kọ́kọ́rọ́ àdáni kan, kí o sì yan àlùgóríd�
 import_existing_key	Mú kọ́kọ́rọ́ tí ó wà tẹ́lẹ̀ wọlé
 password_hint	Ọ̀rọ̀ ìgbaniwọlé
 private_key_hex	Kọ́kọ́rọ́ àdáni (hex)
-unlock_with_biometrics	Ṣí pẹ̀lú ìka tàbí ojú
+unlock_with_biometrics	Ṣí pẹ̀lú ìtẹ̀ka
 forgot_password	Ṣé o gbàgbé ọ̀rọ̀ ìgbaniwọlé?
 delete_identity	Pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
 delete_identity_warning	Èyí yóò pa ìdánimọ̀ rẹ rẹ́ kúrò lórí ẹ̀rọ yìí. Láìsí kọ́kọ́rọ́ àdáni rẹ àti àlùgórídìmù rẹ̀, a kò ní lè ṣí àwọn ìfiránṣẹ́ àti olùbásọ̀rọ̀ rẹ mọ́ láéláé. Kọ́kọ́ fi kọ́kọ́rọ́ náà àti àlùgórídìmù pamọ́.
 still_unlocking	Ó ṣì ń ṣí sílẹ̀…
 unlocking	Ó ń ṣí sílẹ̀…
-waiting_for_biometrics	Ó ń dúró de ìka tàbí ojú…
 locked_hint	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti fi àwọn ìjíròrò hàn. Nẹ́tíwọ́ọ̀kì ṣì wà ní ìsopọ̀.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Orúkọ rẹ (àṣàyàn)
 save_display_name	Fi orúkọ ìfihàn pamọ́
 nav_show_key	Fi kọ́kọ́rọ́ àdáni hàn
 nav_change_password	Yí ọ̀rọ̀ ìgbaniwọlé padà
-enable_biometric_unlock	Tan ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú
-disable_biometric_unlock	Pa ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú
+disable_biometric_unlock	Pa ìtẹ̀ka
 secret_help	A nílò ọ̀rọ̀ ìgbaniwọlé áàpù láti rí àṣírí náà. Tọ́jú àwọn àfẹ̀yìntì pẹ̀lú ọ̀rọ̀ ìgbaniwọlé rẹ.
 nav_language	Èdè — èdè ìfihàn fún áàpù yìí
 nav_log	Àkọsílẹ̀ áàpù — àyẹ̀wò ìgbà yìí
@@ -169,8 +167,7 @@ status_busy	Ọwọ́ mi dí
 status_away	Mi ò sí nítòsí
 status_in_call	Mo wà lórí ìpè
 clear	Pa rẹ́
-biometric_unlock	Ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú
-biometric_body	Tẹ ọ̀rọ̀ ìgbaniwọlé áàpù rẹ, lẹ́yìn náà jẹ́rìí pẹ̀lú ìtẹ̀ka tàbí ojú. Ọ̀rọ̀ ìgbaniwọlé rẹ ṣì wà ní àṣírí nínú Android Keystore; o ṣì lè ṣí sílẹ̀ pẹ̀lú ọ̀rọ̀ ìgbaniwọlé rẹ nígbàkígbà.
+biometric_body	Ṣí GhalBol pẹ̀lú ìtẹ̀ka tàbí ojú rẹ dípò títẹ ọ̀rọ̀ ìgbaniwọlé. Ọ̀rọ̀ ìgbaniwọlé rẹ náà máa ń ṣiṣẹ́ nígbà gbogbo.
 enable	Tan
 changing_password	Ó ń yí ọ̀rọ̀ ìgbaniwọlé padà…
 
@@ -188,7 +185,6 @@ notify_boot_body	Fóònù rẹ tún bẹ̀rẹ̀, nítorí náà GhalBol dúró.
 notify_update_title	A ti ṣe àtúnṣe GhalBol — ṣí i láti máa gba àtẹ̀jíṣẹ́
 notify_update_body	Àtúnṣe náà ti GhalBol pa. Tẹ ibí láti ṣí i. Títí tí o fi ṣe bẹ́ẹ̀, àtẹ̀jíṣẹ́ àti ìpè tuntun kò ní dé ọ̀dọ̀ rẹ.
 biometric_prompt_title	Ṣí GhalBol sílẹ̀
-biometric_prompt_subtitle	Jẹ́rìí pẹ̀lú ìka tàbí ojú
 biometric_use_password	Lo ọ̀rọ̀ ìgbaniwọlé
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Ààyè orúkọ áàpù kò tọ́.
 msg_too_many_unlock_attempts	Ìgbìyànjú ìṣísílẹ̀ ti pọ̀ jù. Gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́.
 msg_wrong_password	Ọ̀rọ̀ ìgbaniwọlé kò tọ́, tàbí dátà tí a fi pamọ́ ti bàjẹ́.
 msg_key_other_identity	Ti ìdánimọ̀ mìíràn ni kọ́kọ́rọ́ àdáni yìí.
-msg_biometric_not_available	Ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú kò sí.
-msg_biometric_enabled	A ti tan ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú. O lè ṣí sílẹ̀ láti ojú ìdánimọ̀.
 msg_identity_deleted	A ti pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
 msg_not_a_copy	Fáìlì yẹn kì í ṣe àkáǹtì GhalBol.
 msg_reveal_key_warning	Ẹnikẹ́ni tí ó bá ní kọ́kọ́rọ́ yìí lè ṣàkóso ìdánimọ̀ yìí.

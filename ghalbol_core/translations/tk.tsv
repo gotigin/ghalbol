@@ -78,13 +78,12 @@ hint_import_key	Gizlin açary goýuň we onuň algoritmini saýlaň (secp256k1, 
 import_existing_key	Bar bolan açary import et
 password_hint	Parol
 private_key_hex	Gizlin açar (on altylyk)
-unlock_with_biometrics	Biometriýa bilen aç
+unlock_with_biometrics	Barmak yzy bilen aç
 forgot_password	Paroly unutdyňyzmy?
 delete_identity	Bu enjamdaky şahsyýeti poz
 delete_identity_warning	Bu şahsyýetiňizi şu enjamdan pozýar. Gizlin açaryňyz we onuň algoritmi bolmasa, habarlaryňyz we kontaktlaryňyz mundan beýläk hiç haçan açylmaz. Ilki açary we algoritmi saklaň.
 still_unlocking	Heniz açylýar…
 unlocking	Açylýar…
-waiting_for_biometrics	Biometriýa garaşylýar…
 locked_hint	Söhbetleri görkezmek üçin parolyňyzy giriziň. Ulgam birikdirilen ýagdaýda galýar.
 no_chats_yet	Entek söhbet ýok
 no_chats_body	1:1 söhbet başlamak üçin QR skanirläň ýa-da çakylygy goýuň.
@@ -139,8 +138,7 @@ your_name_optional	Adyňyz (islege görä)
 save_display_name	Ady sakla
 nav_show_key	Gizlin açary görkez
 nav_change_password	Paroly üýtget
-enable_biometric_unlock	Biometrik açmagy işjeňleşdir
-disable_biometric_unlock	Biometrik açmagy öçür
+disable_biometric_unlock	Barmak yzyny öçür
 secret_help	Gizlin açary görmek üçin programmanyň paroly gerek. Ätiýaçlyk nusgalary parolyňyz bilen bile saklaň.
 nav_language	Dil — programmanyň görkeziş dili
 nav_log	Programmanyň žurnaly — sessiýa diagnostikasy
@@ -157,8 +155,7 @@ status_busy	Meşgul
 status_away	Ýerinde ýok
 status_in_call	Jaňda
 clear	Arassala
-biometric_unlock	Biometrik açmak
-biometric_body	Programmanyň parolyny giriziň, soňra barmak yzy ýa-da ýüz bilen tassyklaň. Parolyňyz Android Keystore içinde şifrlenen ýagdaýda galýar; islän wagtyňyz parol bilen hem açyp bilersiňiz.
+biometric_body	Parol ýazmagyň ýerine GhalBol-y barmak yzyňyz ýa-da ýüzüňiz bilen açyň. Parolyňyz hem elmydama işleýär.
 enable	Işjeňleşdir
 changing_password	Parol üýtgedilýär…
 notify_new_message	Täze habar
@@ -174,7 +171,6 @@ notify_boot_body	Telefonyňyz täzeden açyldy, şonuň üçin GhalBol togtady. 
 notify_update_title	GhalBol täzelendi — habarlary almagy dowam etmek üçin ony açyň
 notify_update_body	Täzelenme GhalBol-y ýapdy. Ony açmak we gulpuny açmak üçin şu ýere basyň. Şoňa çenli täze habarlar we jaňlar size gelmez.
 biometric_prompt_title	GhalBol gulpuny aç
-biometric_prompt_subtitle	Biometriýa bilen tassyklaň
 biometric_use_password	Paroly ulan
 err_camera	Kamerany ulanyp bolmady.
 msg_camera_in_call	Kamerany häzir jaň ulanýar.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Programmanyň at giňişligi nädogry.
 msg_too_many_unlock_attempts	Açmak synanyşyklary gaty köp boldy. Biraz wagtdan soň gaýtadan synanyşyň.
 msg_wrong_password	Parol nädogry ýa-da saklanan maglumat zaýalanypdyr.
 msg_key_other_identity	Bu gizlin açar başga şahsyýete degişli.
-msg_biometric_not_available	Biometrik açmak elýeterli däl.
-msg_biometric_enabled	Biometrik açmak işjeňleşdirildi. Şahsyýet ekranyndan açyp bilersiňiz.
 msg_identity_deleted	Şahsyýet bu enjamdan pozuldy
 msg_not_a_copy	Ol faýl GhalBol hasaby däl.
 msg_reveal_key_warning	Bu açar kimde bolsa, şol bu şahsyýeti dolandyryp biler.

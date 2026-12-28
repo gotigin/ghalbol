@@ -78,13 +78,12 @@ hint_import_key	इक प्राइवेट की पेस्ट करो
 import_existing_key	मौजूदा की इंपोर्ट करो
 password_hint	पासवर्ड
 private_key_hex	प्राइवेट की (हेक्स)
-unlock_with_biometrics	बायोमेट्रिक कन्नै अनलॉक करो
+unlock_with_biometrics	उंगली दे निशान कन्नै खोह्लो
 forgot_password	पासवर्ड भुल्ली गे?
 delete_identity	इस डिवाइस परा पन्छान मटाओ
 delete_identity_warning	इसदे कन्नै तुंदी पन्छान इस डिवाइस परा मिटी जाग। प्राइवेट की ते उसदे एल्गोरिदम दे बगैर तुंदे सनेहे ते संपर्क फ्ही कदें नेईं खुल्लङन। पैह्लें की ते एल्गोरिदम सांभी लैओ।
 still_unlocking	अजें बी अनलॉक होआ करदा ऐ…
 unlocking	अनलॉक होआ करदा ऐ…
-waiting_for_biometrics	बायोमेट्रिक दी उडीक…
 locked_hint	चैट दिक्खने आस्तै अपना पासवर्ड लिखो। नेटवर्क जुड़े दा रौह्ग।
 no_chats_yet	अजें कोई चैट नेईं
 no_chats_body	1:1 चैट शुरू करने आस्तै QR स्कैन करो जां न्योता पेस्ट करो।
@@ -139,8 +138,7 @@ your_name_optional	तुंदा नां (मर्ज़ी कन्नै
 save_display_name	डिस्प्ले नां सेव करो
 nav_show_key	प्राइवेट की दस्सो
 nav_change_password	पासवर्ड बदलो
-enable_biometric_unlock	बायोमेट्रिक अनलॉक चालू करो
-disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करो
+disable_biometric_unlock	उंगली दा निशान बंद करो
 secret_help	गुप्त की दिक्खने आस्तै ऐप पासवर्ड ज़रूरी ऐ। बैकअप अपने पासवर्ड कन्नै सांभियै रक्खो।
 nav_language	भाशा — इस ऐप दी डिस्प्ले भाशा
 nav_log	ऐप लॉग — सेशन दी जांच
@@ -157,8 +155,7 @@ status_busy	रुझे दा
 status_away	दूर
 status_in_call	कॉल पर
 clear	साफ करो
-biometric_unlock	बायोमेट्रिक अनलॉक
-biometric_body	अपना ऐप पासवर्ड लिखो, फ्ही उंगली दे निशान जां चेह्रे कन्नै पक्का करो। तुंदा पासवर्ड Android Keystore च इनक्रिप्ट होइयै रौंह्दा ऐ; तुस कदें बी पासवर्ड कन्नै अनलॉक करी सकदे ओ।
+biometric_body	पासवर्ड लिखने दी बजाऽ अपनी उंगली दे निशान जां चेह्रे कन्नै GhalBol खोह्लो। तुंदा पासवर्ड बी हमेशा कम्म करग।
 enable	चालू करो
 changing_password	पासवर्ड बदलोआ करदा ऐ…
 notify_new_message	नमां संदेश
@@ -174,7 +171,6 @@ notify_boot_body	तुंदा फोन दबारा चालू हो�
 notify_update_title	GhalBol अपडेट होई गेआ — संदेश लैंदे रौह्ने आस्तै इसगी खोह्लो
 notify_update_body	अपडेट ने GhalBol बंद करी दित्ता। इसगी खोह्लने ते अनलॉक करने आस्तै इत्थें दबाओ। जिच्चर तुस एह् नेईं करदे, नमें संदेश ते कॉल तुंदे तगर नेईं पुज्जङन।
 biometric_prompt_title	GhalBol अनलॉक करो
-biometric_prompt_subtitle	बायोमेट्रिक कन्नै पक्का करो
 biometric_use_password	पासवर्ड बरतो
 err_camera	कैमरा बरतेआ नेईं जाई सकेआ।
 msg_camera_in_call	कैमरा इसलै कॉल च बरतेआ जा करदा ऐ।
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ऐप नेमस्पेस गलत ऐ।
 msg_too_many_unlock_attempts	अनलॉक करने दियां मतियां कोशशां। थोह्ड़ी देर बाद फ्ही कोशश करो।
 msg_wrong_password	गलत पासवर्ड, जां सेव कीता गेदा डेटा खराब ऐ।
 msg_key_other_identity	एह् प्राइवेट की कुसै होर पन्छान दी ऐ।
-msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नेईं।
-msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू होई गेआ। तुस पन्छान आह्ली स्क्रीन परा अनलॉक करी सकदे ओ।
 msg_identity_deleted	इस डिवाइस परा पन्छान मटाई दित्ती गेई
 msg_not_a_copy	ओह् फाइल GhalBol दा खाता नेईं ऐ।
 msg_reveal_key_warning	जिस कोल एह् की होग, ओह् इस पन्छान गी चलाई सकदा ऐ।

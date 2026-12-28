@@ -78,13 +78,12 @@ hint_import_key	Калиди махфиро гузоред ва алгоритм
 import_existing_key	Воридоти калиди мавҷуда
 password_hint	Парол
 private_key_hex	Калиди махфӣ (шонздаҳӣ)
-unlock_with_biometrics	Кушодан бо биометрия
+unlock_with_biometrics	Бо изи ангушт кушодан
 forgot_password	Паролро фаромӯш кардед?
 delete_identity	Нест кардани ҳувият дар ин дастгоҳ
 delete_identity_warning	Ин ҳувияти шуморо аз ин дастгоҳ нест мекунад. Бе калиди махфӣ ва алгоритми он паёмҳо ва тамосҳои шумо дигар ҳеҷ гоҳ кушода намешаванд. Аввал калид ва алгоритмро нигоҳ доред.
 still_unlocking	Ҳанӯз кушода мешавад…
 unlocking	Кушода мешавад…
-waiting_for_biometrics	Интизори биометрия…
 locked_hint	Барои дидани сӯҳбатҳо паролро ворид кунед. Шабака пайваст мемонад.
 no_chats_yet	Ҳоло сӯҳбатҳо нестанд
 no_chats_body	Барои оғози сӯҳбати 1:1 QR-ро скан кунед ё даъватномаро гузоред.
@@ -139,8 +138,7 @@ your_name_optional	Номи шумо (ихтиёрӣ)
 save_display_name	Нигоҳ доштани ном
 nav_show_key	Нишон додани калиди махфӣ
 nav_change_password	Иваз кардани парол
-enable_biometric_unlock	Фаъол кардани кушодани биометрӣ
-disable_biometric_unlock	Хомӯш кардани кушодани биометрӣ
+disable_biometric_unlock	Хомӯш кардани изи ангушт
 secret_help	Барои дидани калиди махфӣ пароли барнома лозим аст. Нусхаҳои эҳтиётиро бо пароли худ нигоҳ доред.
 nav_language	Забон — забони намоиши барнома
 nav_log	Сабти барнома — ташхиси ҷаласа
@@ -157,8 +155,7 @@ status_busy	Банд
 status_away	Дар ҷой нест
 status_in_call	Дар занг
 clear	Тоза кардан
-biometric_unlock	Кушодани биометрӣ
-biometric_body	Пароли барномаро ворид кунед, сипас бо изи ангушт ё рӯй тасдиқ кунед. Пароли шумо дар Android Keystore рамзгузоришуда мемонад; ҳар вақт метавонед бо парол низ кушоед.
+biometric_body	Ба ҷои навиштани парол GhalBol-ро бо изи ангушт ё рӯи худ кушоед. Пароли шумо низ ҳамеша кор мекунад.
 enable	Фаъол кардан
 changing_password	Парол иваз мешавад…
 notify_new_message	Паёми нав
@@ -174,7 +171,6 @@ notify_boot_body	Телефони шумо аз нав оғоз шуд, бино
 notify_update_title	GhalBol навсозӣ шуд — барои гирифтани паёмҳо онро кушоед
 notify_update_body	Навсозӣ GhalBol-ро баст. Барои кушодан ва аз қулф баровардани он ин ҷоро пахш кунед. То он вақт паёмҳо ва зангҳои нав ба шумо намерасанд.
 biometric_prompt_title	Кушодани GhalBol
-biometric_prompt_subtitle	Бо биометрия тасдиқ кунед
 biometric_use_password	Истифодаи парол
 err_camera	Камераро истифода бурдан нашуд.
 msg_camera_in_call	Камераро ҳоло занг истифода мебарад.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Фазои номи барнома нодуруст а
 msg_too_many_unlock_attempts	Кӯшишҳои кушодан хеле зиёд шуданд. Каме баъд боз кӯшиш кунед.
 msg_wrong_password	Парол нодуруст аст ё маълумоти нигоҳдошташуда вайрон шудааст.
 msg_key_other_identity	Ин калиди махфӣ ба ҳувияти дигар тааллуқ дорад.
-msg_biometric_not_available	Кушодани биометрӣ дастрас нест.
-msg_biometric_enabled	Кушодани биометрӣ фаъол шуд. Шумо метавонед аз экрани ҳувият кушоед.
 msg_identity_deleted	Ҳувият аз ин дастгоҳ нест карда шуд
 msg_not_a_copy	Он файл ҳисоби GhalBol нест.
 msg_reveal_key_warning	Ҳар кас, ки ин калидро дорад, метавонад ин ҳувиятро идора кунад.

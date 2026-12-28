@@ -78,13 +78,12 @@ hint_import_key	Купуя ачкычты коюп, анын алгоритми�
 import_existing_key	Бар ачкычты импорттоо
 password_hint	Сырсөз
 private_key_hex	Купуя ачкыч (он алтылык)
-unlock_with_biometrics	Биометрия менен ачуу
+unlock_with_biometrics	Манжа изи менен ачуу
 forgot_password	Сырсөздү унуттуңузбу?
 delete_identity	Бул түзмөктөгү инсандыкты өчүрүү
 delete_identity_warning	Бул инсандыгыңызды ушул түзмөктөн өчүрөт. Купуя ачкыч жана анын алгоритми жок болсо, билдирүүлөрүңүз менен байланыштарыңыз эми эч качан ачылбайт. Адегенде ачкычты жана алгоритмди сактап алыңыз.
 still_unlocking	Дагы эле ачылууда…
 unlocking	Ачылууда…
-waiting_for_biometrics	Биометрия күтүлүүдө…
 locked_hint	Маектерди көрүү үчүн сырсөздү жазыңыз. Тармак туташкан бойдон калат.
 no_chats_yet	Азырынча маектер жок
 no_chats_body	1:1 маек баштоо үчүн QR скандаңыз же чакырууну коюңуз.
@@ -139,8 +138,7 @@ your_name_optional	Атыңыз (милдеттүү эмес)
 save_display_name	Атты сактоо
 nav_show_key	Купуя ачкычты көрсөтүү
 nav_change_password	Сырсөздү өзгөртүү
-enable_biometric_unlock	Биометриялык ачууну күйгүзүү
-disable_biometric_unlock	Биометриялык ачууну өчүрүү
+disable_biometric_unlock	Манжа изин өчүрүү
 secret_help	Жашыруун ачкычты көрүү үчүн колдонмо сырсөзү керек. Камдык көчүрмөлөрдү сырсөзүңүз менен бирге сактаңыз.
 nav_language	Тил — колдонмонун интерфейс тили
 nav_log	Колдонмо журналы — сеанс диагностикасы
@@ -157,8 +155,7 @@ status_busy	Бош эмес
 status_away	Ордунда жок
 status_in_call	Чалууда
 clear	Тазалоо
-biometric_unlock	Биометриялык ачуу
-biometric_body	Колдонмо сырсөзүн жазып, анан манжа изи же жүз менен ырастаңыз. Сырсөзүңүз Android Keystore ичинде шифрленген бойдон калат; каалаган убакта сырсөз менен да ача аласыз.
+biometric_body	Сырсөз жазуунун ордуна GhalBol колдонмосун манжа изи же жүзүңүз менен ачыңыз. Сырсөзүңүз да дайыма иштейт.
 enable	Күйгүзүү
 changing_password	Сырсөз өзгөртүлүүдө…
 notify_new_message	Жаңы билдирүү
@@ -174,7 +171,6 @@ notify_boot_body	Телефонуңуз өчүп күйдү, ошондукта�
 notify_update_title	GhalBol жаңыртылды — билдирүүлөрдү ала берүү үчүн аны ачыңыз
 notify_update_body	Жаңыртуу GhalBol колдонмосун жапты. Аны ачып, кулпусун ачуу үчүн бул жерди басыңыз. Ага чейин жаңы билдирүүлөр жана чалуулар сизге жетпейт.
 biometric_prompt_title	GhalBol кулпусун ачуу
-biometric_prompt_subtitle	Биометрия менен ырастаңыз
 biometric_use_password	Сырсөздү колдонуу
 err_camera	Камераны колдонуу мүмкүн болгон жок.
 msg_camera_in_call	Камераны азыр чалуу колдонуп жатат.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Колдонмонун аталыш мейкиндиг
 msg_too_many_unlock_attempts	Ачууга өтө көп аракет болду. Бир аздан кийин кайра аракет кылыңыз.
 msg_wrong_password	Сырсөз туура эмес же сакталган маалымат бузулган.
 msg_key_other_identity	Бул купуя ачкыч башка инсандыкка таандык.
-msg_biometric_not_available	Биометриялык ачуу жеткиликсиз.
-msg_biometric_enabled	Биометриялык ачуу күйгүзүлдү. Инсандык экранынан ача аласыз.
 msg_identity_deleted	Инсандык бул түзмөктөн өчүрүлдү
 msg_not_a_copy	Бул файл GhalBol аккаунту эмес.
 msg_reveal_key_warning	Бул ачкыч колунда болгон ар ким бул инсандыкты башкара алат.

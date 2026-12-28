@@ -84,13 +84,12 @@ hint_import_key	الصق مفتاحًا خاصًا واختر خوارزميته
 import_existing_key	استيراد مفتاح موجود
 password_hint	كلمة المرور
 private_key_hex	المفتاح الخاص (ست عشري)
-unlock_with_biometrics	الفتح بالبصمة
+unlock_with_biometrics	الفتح ببصمة الإصبع
 forgot_password	هل نسيت كلمة المرور؟
 delete_identity	حذف الهوية من هذا الجهاز
 delete_identity_warning	سيؤدي هذا إلى حذف هويتك من هذا الجهاز. بدون مفتاحك الخاص وخوارزميته لن يمكن فتح رسائلك وجهات اتصالك مرة أخرى أبدًا. احفظ المفتاح والخوارزمية أولًا.
 still_unlocking	ما زال فتح القفل جاريًا…
 unlocking	جارٍ فتح القفل…
-waiting_for_biometrics	في انتظار البصمة…
 locked_hint	أدخل كلمة المرور لعرض المحادثات. يبقى الاتصال بالشبكة قائمًا.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	اسمك (اختياري)
 save_display_name	حفظ الاسم المعروض
 nav_show_key	عرض المفتاح الخاص
 nav_change_password	تغيير كلمة المرور
-enable_biometric_unlock	تفعيل الفتح بالبصمة
-disable_biometric_unlock	تعطيل الفتح بالبصمة
+disable_biometric_unlock	إيقاف بصمة الإصبع
 secret_help	كلمة مرور التطبيق مطلوبة لعرض المفتاح السري. احتفظ بالنسخ الاحتياطية مع كلمة المرور.
 nav_language	اللغة — لغة عرض هذا التطبيق
 nav_log	سجل التطبيق — تشخيص الجلسة
@@ -169,8 +167,7 @@ status_busy	مشغول
 status_away	غير موجود
 status_in_call	في مكالمة
 clear	مسح
-biometric_unlock	الفتح بالبصمة
-biometric_body	أدخل كلمة مرور التطبيق، ثم أكّد ببصمة الإصبع أو الوجه. تبقى كلمة المرور مشفّرة في Android Keystore؛ ويمكنك دائمًا الفتح بكلمة المرور.
+biometric_body	افتح GhalBol ببصمة إصبعك أو وجهك بدلًا من كتابة كلمة المرور. وتبقى كلمة المرور صالحة دائمًا.
 enable	تفعيل
 changing_password	جارٍ تغيير كلمة المرور…
 
@@ -188,7 +185,6 @@ notify_boot_body	أُعيد تشغيل هاتفك، فتوقف GhalBol. اضغط
 notify_update_title	تم تحديث GhalBol — افتحه لتستمر في تلقي الرسائل
 notify_update_body	أغلق التحديث GhalBol. اضغط هنا لفتحه وفتح قفله. إلى أن تفعل ذلك، لن تصلك الرسائل والمكالمات الجديدة.
 biometric_prompt_title	فتح قفل GhalBol
-biometric_prompt_subtitle	أكّد بالبصمة
 biometric_use_password	استخدام كلمة المرور
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	مساحة اسم التطبيق غير صالحة.
 msg_too_many_unlock_attempts	محاولات فتح كثيرة جدًا. حاول مرة أخرى بعد قليل.
 msg_wrong_password	كلمة المرور خاطئة، أو البيانات المحفوظة تالفة.
 msg_key_other_identity	هذا المفتاح الخاص يخص هوية أخرى.
-msg_biometric_not_available	الفتح بالبصمة غير متاح.
-msg_biometric_enabled	تم تفعيل الفتح بالبصمة. يمكنك فتح القفل من شاشة الهوية.
 msg_identity_deleted	حُذفت الهوية من هذا الجهاز
 msg_not_a_copy	هذا الملف ليس حساب GhalBol.
 msg_reveal_key_warning	أي شخص يملك هذا المفتاح يمكنه التحكم بهذه الهوية.

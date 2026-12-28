@@ -84,13 +84,12 @@ hint_import_key	Waħħal ċavetta privata u agħżel l-algoritmu tagħha (secp25
 import_existing_key	Importa ċavetta eżistenti
 password_hint	Password
 private_key_hex	Ċavetta privata (eżadeċimali)
-unlock_with_biometrics	Iftaħ bil-bijometrika
+unlock_with_biometrics	Iftaħ bil-marka tas-saba'
 forgot_password	Insejt il-password?
 delete_identity	Ħassar l-identità minn dan l-apparat
 delete_identity_warning	Dan iħassar l-identità tiegħek minn dan l-apparat. Mingħajr iċ-ċavetta privata u l-algoritmu tagħha, il-messaġġi u l-kuntatti tiegħek qatt ma jkunu jistgħu jerġgħu jinfetħu. L-ewwel issejvja ċ-ċavetta u l-algoritmu.
 still_unlocking	Għadu qed jinfetaħ…
 unlocking	Qed jinfetaħ…
-waiting_for_biometrics	Qed nistennew il-bijometrika…
 locked_hint	Daħħal il-password biex tara ċ-chats. In-netwerk jibqa' konness.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Ismek (mhux obbligatorju)
 save_display_name	Salva l-isem muri
 nav_show_key	Uri ċ-ċavetta privata
 nav_change_password	Ibdel il-password
-enable_biometric_unlock	Attiva l-ftuħ bil-bijometrika
-disable_biometric_unlock	Itfi l-ftuħ bil-bijometrika
+disable_biometric_unlock	Itfi l-marka tas-saba'
 secret_help	Il-password tal-app hija meħtieġa biex tara s-sigriet. Żomm il-backups flimkien mal-password tiegħek.
 nav_language	Lingwa — il-lingwa tal-app
 nav_log	Reġistru tal-app — dijanjostika tas-sessjoni
@@ -169,8 +167,7 @@ status_busy	Okkupat
 status_away	Barra
 status_in_call	F'sejħa
 clear	Ħassar
-biometric_unlock	Ftuħ bil-bijometrika
-biometric_body	Daħħal il-password tal-app, imbagħad ikkonferma bil-marka tas-saba' jew bil-wiċċ. Il-password tiegħek tibqa' kkriptata f'Android Keystore; xorta tista' tiftaħ bil-password meta trid.
+biometric_body	Iftaħ GhalBol bil-marka ta' sebgħek jew b'wiċċek minflok tikteb il-password. Il-password tiegħek ukoll taħdem dejjem.
 enable	Attiva
 changing_password	Qed tinbidel il-password…
 
@@ -188,7 +185,6 @@ notify_boot_body	It-telefon reġa' beda, u għalhekk GhalBol waqaf. Agħfas hawn
 notify_update_title	GhalBol ġie aġġornat — iftħu biex tibqa' tirċievi l-messaġġi
 notify_update_body	L-aġġornament għalaq GhalBol. Agħfas hawn biex tiftħu u tħollu. Sakemm tagħmel dan, messaġġi u sejħiet ġodda mhux se jaslulek.
 biometric_prompt_title	Iftaħ GhalBol
-biometric_prompt_subtitle	Ikkonferma bil-bijometrika
 biometric_use_password	Uża l-password
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Spazju tal-ismijiet tal-app mhux validu.
 msg_too_many_unlock_attempts	Wisq tentattivi biex tiftaħ. Erġa' pprova ftit wara.
 msg_wrong_password	Password ħażina, jew id-dejta salvata ġiet imħassra.
 msg_key_other_identity	Din iċ-ċavetta privata hija ta' identità oħra.
-msg_biometric_not_available	Il-ftuħ bil-bijometrika mhux disponibbli.
-msg_biometric_enabled	Il-ftuħ bil-bijometrika ġie attivat. Tista' tiftaħ mill-iskrin tal-identità.
 msg_identity_deleted	L-identità tħassret minn dan l-apparat
 msg_not_a_copy	Dak il-fajl mhuwiex kont ta' GhalBol.
 msg_reveal_key_warning	Kull min għandu din iċ-ċavetta jista' jikkontrolla din l-identità.

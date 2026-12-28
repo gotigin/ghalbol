@@ -84,13 +84,12 @@ hint_import_key	Pakasqa kichanata k'askachiy, hinaspa algoritmonta akllay (secp2
 import_existing_key	Kachkaq kichanata apamuy
 password_hint	Pakasqa simi
 private_key_hex	Pakasqa kichana (hex)
-unlock_with_biometrics	Biometríawan kichay
+unlock_with_biometrics	Ruk'ana unanchaykiwan kichay
 forgot_password	Pakasqa simita qunqarqankichu?
 delete_identity	Kay antachapi runa kayta pichay
 delete_identity_warning	Kayqa runa kayniykita kay antachamanta pichanqa. Pakasqa kichanayki, algoritmonpas mana kaptinqa, willayniykikuna kontaktoykikunapas manaña hayk'appas kichakunqachu. Ñawpaqta kichanata algoritmotapas waqaychay.
 still_unlocking	Kichakuchkanraq…
 unlocking	Kichakuchkan…
-waiting_for_biometrics	Biometríata suyachkan…
 locked_hint	Rimanakuykunata rikunaykipaq pakasqa simiykita qillqay. Llika t'inkisqallam qhepan.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Sutiyki (munaspaqa)
 save_display_name	Rikuchisqa sutita waqaychay
 nav_show_key	Pakasqa kichanata rikuchiy
 nav_change_password	Pakasqa simita tikray
-enable_biometric_unlock	Biometría kichayta hap'ichiy
-disable_biometric_unlock	Biometría kichayta wañuchiy
+disable_biometric_unlock	Ruk'ana unanchata wañuchiy
 secret_help	Pakasqa kaqta rikunaykipaqqa app pakasqa simim munakun. Waqaychasqakunata pakasqa simiykiwan kuska waqaychay.
 nav_language	Simi — kay app rikuchinanpa simin
 nav_log	App qillqasqa — kay sesionpa qhawarinan
@@ -169,8 +167,7 @@ status_busy	Llamk'achkani
 status_away	Mana kaypichu
 status_in_call	Waqyaypi
 clear	Pichay
-biometric_unlock	Biometría kichay
-biometric_body	App pakasqa simiykita qillqay, hinaspa ruk'ana unanchaykiwan utaq uyaykiwan takyachiy. Pakasqa simiykiqa Android Keystore nisqapi pakasqa qhepan; hayk'appas pakasqa simiykiwan kichawaqraqmi.
+biometric_body	Pakasqa simiykita qillqanaykimanta GhalBolta ruk'ana unanchaykiwan utaq uyaykiwan kichay. Pakasqa simiykipas sapa kuti llamk'allanqa.
 enable	Hap'ichiy
 changing_password	Pakasqa simita tikrachkan…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefonoyki wakmanta qallarirqan, chayrayku GhalBol sayarirqan.
 notify_update_title	GhalBol musuqchasqa — willakuykunata chaskinaykipaq kichay
 notify_update_body	Musuqchayqa GhalBolta wichqarqan. Kichanaykipaq, kichaykunaykipaqwan kaypi ñit'iy. Chayta ruwanaykikama, musuq willakuykunapas waqyaykunapas manam chayamusunkichu.
 biometric_prompt_title	GhalBol kichay
-biometric_prompt_subtitle	Biometríawan takyachiy
 biometric_use_password	Pakasqa simita llamk'achiy
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	App suti suyuqa manam allinchu.
 msg_too_many_unlock_attempts	Ancha achka kutitam kichayta munarqanki. Pisi qhipallata wakmanta ruway.
 msg_wrong_password	Pakasqa simiqa manam allinchu, utaq waqaychasqa willakunakuna waqllisqam.
 msg_key_other_identity	Kay pakasqa kichanaqa huk runa kaypaqmi.
-msg_biometric_not_available	Biometría kichayqa manam kanchu.
-msg_biometric_enabled	Biometría kichay hap'ichisqa. Runa kay pantallamanta kichawaqmi.
 msg_identity_deleted	Runa kay kay antachamanta pichasqa
 msg_not_a_copy	Chay willañiqiqa manan GhalBol cuentachu.
 msg_reveal_key_warning	Pipas kay kichanayuq kaspaqa kay runa kayta kamachinmanmi.

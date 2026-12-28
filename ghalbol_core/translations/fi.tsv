@@ -78,13 +78,12 @@ hint_import_key	Liitä yksityinen avain ja valitse sen algoritmi (secp256k1, ed2
 import_existing_key	Tuo olemassa oleva avain
 password_hint	Salasana
 private_key_hex	Yksityinen avain (heksa)
-unlock_with_biometrics	Avaa biometriikalla
+unlock_with_biometrics	Avaa sormenjäljellä
 forgot_password	Unohditko salasanan?
 delete_identity	Poista identiteetti tältä laitteelta
 delete_identity_warning	Tämä poistaa identiteettisi tältä laitteelta. Ilman yksityistä avaintasi ja sen algoritmia viestejäsi ja yhteystietojasi ei voi enää koskaan avata. Tallenna ensin avain ja algoritmi.
 still_unlocking	Avataan yhä…
 unlocking	Avataan…
-waiting_for_biometrics	Odotetaan biometriikkaa…
 locked_hint	Näytä keskustelut antamalla salasana. Verkkoyhteys pysyy päällä.
 no_chats_yet	Ei vielä keskusteluja
 no_chats_body	Aloita 1:1-keskustelu skannaamalla QR tai liittämällä kutsu.
@@ -139,8 +138,7 @@ your_name_optional	Nimesi (valinnainen)
 save_display_name	Tallenna näyttönimi
 nav_show_key	Näytä yksityinen avain
 nav_change_password	Vaihda salasana
-enable_biometric_unlock	Ota biometrinen avaus käyttöön
-disable_biometric_unlock	Poista biometrinen avaus käytöstä
+disable_biometric_unlock	Poista sormenjälki käytöstä
 secret_help	Salaisen avaimen näyttämiseen tarvitaan sovelluksen salasana. Säilytä varmuuskopiot salasanasi kanssa.
 nav_language	Kieli — tämän sovelluksen näyttökieli
 nav_log	Sovellusloki — istunnon diagnostiikka
@@ -157,8 +155,7 @@ status_busy	Varattu
 status_away	Poissa
 status_in_call	Puhelussa
 clear	Tyhjennä
-biometric_unlock	Biometrinen avaus
-biometric_body	Anna sovelluksen salasana ja vahvista sormenjäljellä tai kasvoilla. Salasanasi pysyy salattuna Android Keystoressa; voit aina avata lukituksen myös salasanalla.
+biometric_body	Avaa GhalBol sormenjäljellä tai kasvoilla salasanan kirjoittamisen sijaan. Myös salasana toimii aina.
 enable	Ota käyttöön
 changing_password	Vaihdetaan salasanaa…
 notify_new_message	Uusi viesti
@@ -174,7 +171,6 @@ notify_boot_body	Puhelimesi käynnistyi uudelleen, joten GhalBol pysähtyi. Avaa
 notify_update_title	GhalBol päivitettiin — avaa se, jotta saat edelleen viestejä
 notify_update_body	Päivitys sulki GhalBol -sovelluksen. Avaa sovellus ja sen lukitus napauttamalla tätä. Siihen asti uudet viestit ja puhelut eivät tavoita sinua.
 biometric_prompt_title	Avaa GhalBol
-biometric_prompt_subtitle	Vahvista biometriikalla
 biometric_use_password	Käytä salasanaa
 err_camera	Kameraa ei voitu käyttää.
 msg_camera_in_call	Puhelu käyttää kameraa.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Sovelluksen nimiavaruus ei kelpaa.
 msg_too_many_unlock_attempts	Liian monta avausyritystä. Yritä hetken päästä uudelleen.
 msg_wrong_password	Väärä salasana, tai tallennetut tiedot ovat vioittuneet.
 msg_key_other_identity	Tämä yksityinen avain kuuluu toiselle identiteetille.
-msg_biometric_not_available	Biometrinen avaus ei ole käytettävissä.
-msg_biometric_enabled	Biometrinen avaus on otettu käyttöön. Voit avata lukituksen identiteettinäytöltä.
 msg_identity_deleted	Identiteetti poistettu tältä laitteelta
 msg_not_a_copy	Tiedosto ei ole GhalBol -tili.
 msg_reveal_key_warning	Kuka tahansa, jolla on tämä avain, voi hallita tätä identiteettiä.

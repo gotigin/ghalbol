@@ -84,13 +84,12 @@ hint_import_key	秘密鍵を貼り付けて、そのアルゴリズム（secp256
 import_existing_key	既存の鍵を読み込む
 password_hint	パスワード
 private_key_hex	秘密鍵（16進数）
-unlock_with_biometrics	生体認証でロック解除
+unlock_with_biometrics	指紋でロック解除
 forgot_password	パスワードを忘れた場合
 delete_identity	この端末のアイデンティティを削除
 delete_identity_warning	この端末からあなたのアイデンティティを削除します。秘密鍵とそのアルゴリズムがなければ、メッセージと連絡先は二度と開けません。先に鍵とアルゴリズムを保存してください。
 still_unlocking	ロック解除を続けています…
 unlocking	ロックを解除しています…
-waiting_for_biometrics	生体認証を待っています…
 locked_hint	チャットを表示するにはパスワードを入力してください。ネットワークは接続されたままです。
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	名前（任意）
 save_display_name	表示名を保存
 nav_show_key	秘密鍵を表示
 nav_change_password	パスワードを変更
-enable_biometric_unlock	生体認証でのロック解除をオン
-disable_biometric_unlock	生体認証でのロック解除をオフ
+disable_biometric_unlock	指紋をオフにする
 secret_help	秘密鍵を表示するにはアプリのパスワードが必要です。バックアップはパスワードと一緒に保管してください。
 nav_language	言語 — このアプリの表示言語
 nav_log	アプリログ — このセッションの診断情報
@@ -169,8 +167,7 @@ status_busy	取り込み中
 status_away	離席中
 status_in_call	通話中
 clear	クリア
-biometric_unlock	生体認証でロック解除
-biometric_body	アプリのパスワードを入力し、指紋または顔で確認してください。パスワードは Android Keystore に暗号化して保存されます。パスワードでのロック解除もいつでも使えます。
+biometric_body	パスワードを入力する代わりに、指紋または顔で GhalBol を開けます。パスワードもいつでも使えます。
 enable	オンにする
 changing_password	パスワードを変更しています…
 
@@ -188,7 +185,6 @@ notify_boot_body	スマートフォンが再起動したため、GhalBol が停�
 notify_update_title	GhalBol が更新されました — メッセージを受信し続けるには開いてください
 notify_update_body	アップデートにより GhalBol が終了しました。ここをタップして開き、ロックを解除してください。それまでは新しいメッセージや通話が届きません。
 biometric_prompt_title	GhalBol のロックを解除
-biometric_prompt_subtitle	生体認証で確認
 biometric_use_password	パスワードを使用
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	アプリの名前空間が無効です。
 msg_too_many_unlock_attempts	ロック解除の試行回数が多すぎます。しばらくしてからもう一度お試しください。
 msg_wrong_password	パスワードが違うか、保存されたデータが壊れています。
 msg_key_other_identity	この秘密鍵は別のアイデンティティのものです。
-msg_biometric_not_available	生体認証でのロック解除は利用できません。
-msg_biometric_enabled	生体認証でのロック解除をオンにしました。アイデンティティ画面からロックを解除できます。
 msg_identity_deleted	この端末からアイデンティティを削除しました
 msg_not_a_copy	このファイルは GhalBol のアカウントではありません。
 msg_reveal_key_warning	この鍵を持つ人は誰でも、このアイデンティティを操作できます。

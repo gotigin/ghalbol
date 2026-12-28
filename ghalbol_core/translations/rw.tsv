@@ -84,13 +84,12 @@ hint_import_key	Shyiramo urufunguzo bwite hanyuma uhitemo uburyo bwarwo (secp256
 import_existing_key	Injiza urufunguzo rusanzwe
 password_hint	Ijambobanga
 private_key_hex	Urufunguzo bwite (hex)
-unlock_with_biometrics	Fungura ukoresheje igikumwe cyangwa isura
+unlock_with_biometrics	Fungura ukoresheje igikumwe
 forgot_password	Wibagiwe ijambobanga?
 delete_identity	Siba umwirondoro kuri iki gikoresho
 delete_identity_warning	Ibi bisiba umwirondoro wawe kuri iki gikoresho. Udafite urufunguzo rwawe bwite n'uburyo bwarwo, ubutumwa bwawe n'abo muvugana ntibizongera gufunguka na rimwe. Banza ubike urufunguzo n'uburyo bwarwo.
 still_unlocking	Biracyafungurwa…
 unlocking	Birafungurwa…
-waiting_for_biometrics	Dutegereje igikumwe cyangwa isura…
 locked_hint	Andika ijambobanga kugira ngo ubone ibiganiro. Umuyoboro ukomeza gukora.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Izina ryawe (si ngombwa)
 save_display_name	Bika izina rigaragara
 nav_show_key	Erekana urufunguzo bwite
 nav_change_password	Hindura ijambobanga
-enable_biometric_unlock	Emerera gufungura n'igikumwe cyangwa isura
-disable_biometric_unlock	Hagarika gufungura n'igikumwe cyangwa isura
+disable_biometric_unlock	Zimya igikumwe
 secret_help	Ijambobanga rya porogaramu rirakenewe kugira ngo urebe ibanga. Bika kopi hamwe n'ijambobanga ryawe.
 nav_language	Ururimi — ururimi rw'iyi porogaramu
 nav_log	Inyandiko za porogaramu — isuzuma ry'iki gihe
@@ -169,8 +167,7 @@ status_busy	Mfite akazi
 status_away	Sindi hafi
 status_in_call	Ndi kuri telefoni
 clear	Siba
-biometric_unlock	Gufungura n'igikumwe cyangwa isura
-biometric_body	Andika ijambobanga rya porogaramu, hanyuma wemeze ukoresheje igikumwe cyangwa isura. Ijambobanga ryawe riguma rihishe muri Android Keystore; ushobora gukomeza gufungura ukoresheje ijambobanga igihe cyose.
+biometric_body	Fungura GhalBol ukoresheje igikumwe cyangwa isura yawe aho kwandika ijambobanga. Ijambobanga ryawe na ryo rihora rikora.
 enable	Emerera
 changing_password	Turimo guhindura ijambobanga…
 
@@ -188,7 +185,6 @@ notify_boot_body	Telefoni yawe yongeye gutangira, bityo GhalBol irahagarara. Kan
 notify_update_title	GhalBol yavuguruwe — yifungure kugira ngo ukomeze kwakira ubutumwa
 notify_update_body	Ivugurura ryafunze GhalBol. Kanda hano kugira ngo uyifungure. Kugeza ubikoze, ubutumwa bushya n'abaguhamagara ntibizakugeraho.
 biometric_prompt_title	Fungura GhalBol
-biometric_prompt_subtitle	Emeza ukoresheje igikumwe cyangwa isura
 biometric_use_password	Koresha ijambobanga
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Umwanya w'izina wa porogaramu ntukwiye.
 msg_too_many_unlock_attempts	Wagerageje gufungura inshuro nyinshi cyane. Ongera ugerageze mu kanya.
 msg_wrong_password	Ijambobanga si ryo, cyangwa amakuru yabitswe yangiritse.
 msg_key_other_identity	Uru rufunguzo bwite ni urw'undi mwirondoro.
-msg_biometric_not_available	Gufungura n'igikumwe cyangwa isura ntibiboneka.
-msg_biometric_enabled	Gufungura n'igikumwe cyangwa isura byemerewe. Ushobora gufungura uhereye kuri ecran y'umwirondoro.
 msg_identity_deleted	Umwirondoro wasibwe kuri iki gikoresho
 msg_not_a_copy	Iyo dosiye si konti ya GhalBol.
 msg_reveal_key_warning	Umuntu wese ufite uru rufunguzo ashobora kugenzura uyu mwirondoro.

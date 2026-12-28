@@ -78,13 +78,12 @@ hint_import_key	ଗୋଟିଏ ପ୍ରାଇଭେଟ୍ କି ପେଷ୍�
 import_existing_key	ପୂର୍ବର କି ଇମ୍ପୋର୍ଟ କରନ୍ତୁ
 password_hint	ପାସୱାର୍ଡ
 private_key_hex	ପ୍ରାଇଭେଟ୍ କି (ହେକ୍ସ)
-unlock_with_biometrics	ବାୟୋମେଟ୍ରିକ୍ ଦ୍ୱାରା ଅନଲକ୍
+unlock_with_biometrics	ଆଙ୍ଗୁଠି ଛାପରେ ଖୋଲନ୍ତୁ
 forgot_password	ପାସୱାର୍ଡ ଭୁଲିଗଲେ?
 delete_identity	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ କରନ୍ତୁ
 delete_identity_warning	ଏହା ଏହି ଡିଭାଇସରୁ ଆପଣଙ୍କ ପରିଚୟ ଡିଲିଟ୍ କରିବ। ପ୍ରାଇଭେଟ୍ କି ଏବଂ ତାହାର ଆଲଗୋରିଦମ୍ ବିନା ଆପଣଙ୍କ ମେସେଜ୍ ଓ ଯୋଗାଯୋଗ ଆଉ କେବେ ଖୋଲିହେବ ନାହିଁ। ପ୍ରଥମେ କି ଓ ଆଲଗୋରିଦମ୍ ସେଭ୍ କରନ୍ତୁ।
 still_unlocking	ଏବେ ବି ଅନଲକ୍ ହେଉଛି…
 unlocking	ଅନଲକ୍ ହେଉଛି…
-waiting_for_biometrics	ବାୟୋମେଟ୍ରିକ୍ ପାଇଁ ଅପେକ୍ଷା…
 locked_hint	ଚାଟ୍ ଦେଖିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ। ନେଟୱାର୍କ ସଂଯୁକ୍ତ ରହେ।
 no_chats_yet	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଚାଟ୍ ନାହିଁ
 no_chats_body	1:1 ଚାଟ୍ ଆରମ୍ଭ କରିବାକୁ QR ସ୍କାନ୍ କରନ୍ତୁ କିମ୍ବା ନିମନ୍ତ୍ରଣ ପେଷ୍ଟ କରନ୍ତୁ।
@@ -139,8 +138,7 @@ your_name_optional	ଆପଣଙ୍କ ନାମ (ଇଚ୍ଛାଧୀନ)
 save_display_name	ଡିସପ୍ଲେ ନାମ ସେଭ କରନ୍ତୁ
 nav_show_key	ପ୍ରାଇଭେଟ୍ କି ଦେଖାନ୍ତୁ
 nav_change_password	ପାସୱାର୍ଡ ବଦଳାନ୍ତୁ
-enable_biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଚାଲୁ କରନ୍ତୁ
-disable_biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ବନ୍ଦ କରନ୍ତୁ
+disable_biometric_unlock	ଆଙ୍ଗୁଠି ଛାପ ବନ୍ଦ କରନ୍ତୁ
 secret_help	ଗୋପନ କି ଦେଖିବାକୁ ଆପ୍ ପାସୱାର୍ଡ ଦରକାର। ବ୍ୟାକଅପ୍ ଓ ପାସୱାର୍ଡ ଏକାଠି ରଖନ୍ତୁ।
 nav_language	ଭାଷା — ଏହି ଆପ୍‌ର ପ୍ରଦର୍ଶନ ଭାଷା
 nav_log	ଆପ୍ ଲଗ୍ — ଏହି ସେସନର ଡାଇଗ୍ନୋଷ୍ଟିକ୍ସ
@@ -157,8 +155,7 @@ status_busy	ବ୍ୟସ୍ତ
 status_away	ଦୂରରେ
 status_in_call	କଲ୍‌ରେ ଅଛନ୍ତି
 clear	ଲିଭାନ୍ତୁ
-biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍
-biometric_body	ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ, ତା'ପରେ ଆଙ୍ଗୁଠି ଛାପ କିମ୍ବା ମୁହଁ ଦ୍ୱାରା ନିଶ୍ଚିତ କରନ୍ତୁ। ପାସୱାର୍ଡ ଆଣ୍ଡ୍ରଏଡ୍ କି-ଷ୍ଟୋରରେ ଏନକ୍ରିପ୍ଟ ହୋଇ ରହେ; ଯେକୌଣସି ସମୟରେ ପାସୱାର୍ଡ ଦ୍ୱାରା ବି ଅନଲକ୍ କରିପାରିବେ।
+biometric_body	ପାସୱାର୍ଡ ଲେଖିବା ବଦଳରେ ଆପଣଙ୍କ ଆଙ୍ଗୁଠି ଛାପ କିମ୍ବା ମୁହଁରେ GhalBol ଖୋଲନ୍ତୁ। ଆପଣଙ୍କ ପାସୱାର୍ଡ ମଧ୍ୟ ସବୁବେଳେ କାମ କରିବ।
 enable	ଚାଲୁ କରନ୍ତୁ
 changing_password	ପାସୱାର୍ଡ ବଦଳାଯାଉଛି…
 notify_new_message	ନୂଆ ମେସେଜ୍
@@ -174,7 +171,6 @@ notify_boot_body	ଫୋନ୍ ରିଷ୍ଟାର୍ଟ ହେବାରୁ Gha
 notify_update_title	GhalBol ଅପଡେଟ୍ ହେଲା — ମେସେଜ୍ ପାଉଥିବାକୁ ଖୋଲନ୍ତୁ
 notify_update_body	ଅପଡେଟ୍ ଯୋଗୁଁ GhalBol ବନ୍ଦ ହୋଇଗଲା। ଖୋଲି ଅନଲକ୍ କରିବାକୁ ଏଠାରେ ଟାପ୍ କରନ୍ତୁ। ତାହା ନକରିବା ପର୍ଯ୍ୟନ୍ତ ନୂଆ ମେସେଜ୍ ଓ କଲ୍ ଆପଣଙ୍କ ପାଖରେ ପହଞ୍ଚିବ ନାହିଁ।
 biometric_prompt_title	GhalBol ଅନଲକ୍ କରନ୍ତୁ
-biometric_prompt_subtitle	ବାୟୋମେଟ୍ରିକ୍ ଦ୍ୱାରା ନିଶ୍ଚିତ କରନ୍ତୁ
 biometric_use_password	ପାସୱାର୍ଡ ବ୍ୟବହାର କରନ୍ତୁ
 err_camera	କ୍ୟାମେରା ବ୍ୟବହାର କରିହେଲା ନାହିଁ।
 msg_camera_in_call	କ୍ୟାମେରା ଏବେ କଲ୍‌ରେ ବ୍ୟବହୃତ ହେଉଛି।
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	ଆପ୍ ନେମସ୍ପେସ୍ ଠିକ୍ ନ
 msg_too_many_unlock_attempts	ବହୁତ ଥର ଅନଲକ୍ ଚେଷ୍ଟା ହେଲା। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
 msg_wrong_password	ପାସୱାର୍ଡ ଭୁଲ, କିମ୍ବା ସେଭ ହୋଇଥିବା ଡାଟା ନଷ୍ଟ ହୋଇଯାଇଛି।
 msg_key_other_identity	ଏହି ପ୍ରାଇଭେଟ୍ କି ଅନ୍ୟ ଏକ ପରିଚୟର।
-msg_biometric_not_available	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଉପଲବ୍ଧ ନାହିଁ।
-msg_biometric_enabled	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଚାଲୁ ହେଲା। ପରିଚୟ ସ୍କ୍ରିନରୁ ଅନଲକ୍ କରିପାରିବେ।
 msg_identity_deleted	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ ହେଲା
 msg_not_a_copy	ସେହି ଫାଇଲ୍ GhalBol ଆକାଉଣ୍ଟ ନୁହେଁ।
 msg_reveal_key_warning	ଏହି କି ଯାହା ପାଖରେ ଥିବ, ସେ ଏହି ପରିଚୟକୁ ନିୟନ୍ତ୍ରଣ କରିପାରିବେ।

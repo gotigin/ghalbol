@@ -78,13 +78,12 @@ hint_import_key	Fügen Sie einen privaten Schlüssel ein und wählen Sie seinen 
 import_existing_key	Vorhandenen Schlüssel importieren
 password_hint	Passwort
 private_key_hex	Privater Schlüssel (Hex)
-unlock_with_biometrics	Mit Biometrie entsperren
+unlock_with_biometrics	Mit Fingerabdruck entsperren
 forgot_password	Passwort vergessen?
 delete_identity	Identität auf diesem Gerät löschen
 delete_identity_warning	Damit wird Ihre Identität von diesem Gerät gelöscht. Ohne Ihren privaten Schlüssel und seinen Algorithmus lassen sich Ihre Nachrichten und Kontakte nie wieder öffnen. Sichern Sie zuerst Schlüssel und Algorithmus.
 still_unlocking	Wird noch entsperrt…
 unlocking	Wird entsperrt…
-waiting_for_biometrics	Warte auf Biometrie…
 locked_hint	Geben Sie Ihr Passwort ein, um die Chats anzuzeigen. Die Netzwerkverbindung bleibt bestehen.
 no_chats_yet	Noch keine Chats
 no_chats_body	Scannen Sie einen QR-Code oder fügen Sie eine Einladung ein, um einen 1:1-Chat zu beginnen.
@@ -139,8 +138,7 @@ your_name_optional	Ihr Name (optional)
 save_display_name	Anzeigenamen speichern
 nav_show_key	Privaten Schlüssel anzeigen
 nav_change_password	Passwort ändern
-enable_biometric_unlock	Biometrisches Entsperren aktivieren
-disable_biometric_unlock	Biometrisches Entsperren deaktivieren
+disable_biometric_unlock	Fingerabdruck ausschalten
 secret_help	Zum Anzeigen des Geheimnisses ist das App-Passwort nötig. Bewahren Sie Sicherungen zusammen mit Ihrem Passwort auf.
 nav_language	Sprache — Anzeigesprache dieser App
 nav_log	App-Protokoll — Diagnose dieser Sitzung
@@ -157,8 +155,7 @@ status_busy	Beschäftigt
 status_away	Abwesend
 status_in_call	Im Gespräch
 clear	Löschen
-biometric_unlock	Biometrisches Entsperren
-biometric_body	Geben Sie Ihr App-Passwort ein und bestätigen Sie dann mit Fingerabdruck oder Gesicht. Ihr Passwort bleibt verschlüsselt im Android Keystore; Sie können jederzeit auch mit Ihrem Passwort entsperren.
+biometric_body	Öffnen Sie GhalBol mit Fingerabdruck oder Gesicht, statt Ihr Passwort einzutippen. Ihr Passwort funktioniert weiterhin immer.
 enable	Aktivieren
 changing_password	Passwort wird geändert…
 notify_new_message	Neue Nachricht
@@ -174,7 +171,6 @@ notify_boot_body	Ihr Telefon wurde neu gestartet, daher wurde GhalBol beendet. T
 notify_update_title	GhalBol wurde aktualisiert — öffnen Sie es, um weiter Nachrichten zu erhalten
 notify_update_body	Das Update hat GhalBol geschlossen. Tippen Sie hier, um es zu öffnen und zu entsperren. Bis dahin erreichen Sie keine neuen Nachrichten und Anrufe.
 biometric_prompt_title	GhalBol entsperren
-biometric_prompt_subtitle	Mit Biometrie bestätigen
 biometric_use_password	Passwort verwenden
 err_camera	Die Kamera konnte nicht verwendet werden.
 msg_camera_in_call	Die Kamera wird gerade vom Anruf benutzt.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Ungültiger App-Namensraum.
 msg_too_many_unlock_attempts	Zu viele Entsperrversuche. Versuchen Sie es gleich noch einmal.
 msg_wrong_password	Falsches Passwort oder die gespeicherten Daten sind beschädigt.
 msg_key_other_identity	Dieser private Schlüssel gehört zu einer anderen Identität.
-msg_biometric_not_available	Biometrisches Entsperren ist nicht verfügbar.
-msg_biometric_enabled	Biometrisches Entsperren ist aktiviert. Sie können es auf dem Identitätsbildschirm nutzen.
 msg_identity_deleted	Identität von diesem Gerät gelöscht
 msg_not_a_copy	Diese Datei ist kein GhalBol-Konto.
 msg_reveal_key_warning	Wer diesen Schlüssel hat, kann diese Identität kontrollieren.

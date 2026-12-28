@@ -78,13 +78,12 @@ hint_import_key	Вставьте закрытый ключ и выберите �
 import_existing_key	Импортировать существующий ключ
 password_hint	Пароль
 private_key_hex	Закрытый ключ (шестнадцатеричный)
-unlock_with_biometrics	Разблокировать по биометрии
+unlock_with_biometrics	Открывать отпечатком пальца
 forgot_password	Забыли пароль?
 delete_identity	Удалить профиль с этого устройства
 delete_identity_warning	Это удалит ваш профиль с этого устройства. Без закрытого ключа и его алгоритма ваши сообщения и контакты больше никогда не удастся открыть. Сначала сохраните ключ и алгоритм.
 still_unlocking	Всё ещё разблокируется…
 unlocking	Разблокировка…
-waiting_for_biometrics	Ожидание биометрии…
 locked_hint	Введите пароль, чтобы показать чаты. Сеть остаётся подключённой.
 no_chats_yet	Чатов пока нет
 no_chats_body	Отсканируйте QR или вставьте приглашение, чтобы начать чат 1:1.
@@ -139,8 +138,7 @@ your_name_optional	Ваше имя (необязательно)
 save_display_name	Сохранить имя
 nav_show_key	Показать закрытый ключ
 nav_change_password	Сменить пароль
-enable_biometric_unlock	Включить разблокировку по биометрии
-disable_biometric_unlock	Отключить разблокировку по биометрии
+disable_biometric_unlock	Отключить отпечаток пальца
 secret_help	Чтобы увидеть секретный ключ, нужен пароль приложения. Храните резервные копии вместе с паролем.
 nav_language	Язык — язык интерфейса приложения
 nav_log	Журнал приложения — диагностика сеанса
@@ -157,8 +155,7 @@ status_busy	Занят
 status_away	Отошёл
 status_in_call	В разговоре
 clear	Очистить
-biometric_unlock	Разблокировка по биометрии
-biometric_body	Введите пароль приложения, затем подтвердите отпечатком пальца или лицом. Пароль хранится в зашифрованном виде в Android Keystore; разблокировать паролем можно в любой момент.
+biometric_body	Открывайте GhalBol отпечатком пальца или лицом, а не вводом пароля. Пароль тоже всегда работает.
 enable	Включить
 changing_password	Смена пароля…
 notify_new_message	Новое сообщение
@@ -174,7 +171,6 @@ notify_boot_body	Телефон перезагрузился, и GhalBol ост�
 notify_update_title	GhalBol обновлён — откройте его, чтобы получать сообщения
 notify_update_body	Обновление закрыло GhalBol. Нажмите здесь, чтобы открыть и разблокировать его. До этого новые сообщения и звонки до вас не дойдут.
 biometric_prompt_title	Разблокировать GhalBol
-biometric_prompt_subtitle	Подтвердите биометрией
 biometric_use_password	Ввести пароль
 err_camera	Не удалось использовать камеру.
 msg_camera_in_call	Камера занята звонком.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Недопустимое пространство им
 msg_too_many_unlock_attempts	Слишком много попыток разблокировки. Повторите чуть позже.
 msg_wrong_password	Неверный пароль, или сохранённые данные повреждены.
 msg_key_other_identity	Этот закрытый ключ принадлежит другому профилю.
-msg_biometric_not_available	Разблокировка по биометрии недоступна.
-msg_biometric_enabled	Разблокировка по биометрии включена. Разблокировать можно на экране профиля.
 msg_identity_deleted	Профиль удалён с этого устройства
 msg_not_a_copy	Этот файл не является аккаунтом GhalBol.
 msg_reveal_key_warning	Любой, у кого есть этот ключ, может управлять этим профилем.

@@ -84,13 +84,12 @@ hint_import_key	貼上私鑰並選擇其演算法（secp256k1、ed25519 或 ecds
 import_existing_key	匯入現有私鑰
 password_hint	密碼
 private_key_hex	私鑰（十六進位）
-unlock_with_biometrics	使用生物辨識解鎖
+unlock_with_biometrics	使用指紋解鎖
 forgot_password	忘記密碼？
 delete_identity	刪除此裝置上的身分
 delete_identity_warning	這會從此裝置刪除你的身分。沒有私鑰及其演算法，你的訊息和聯絡人將永遠無法再開啟。請先儲存私鑰和演算法。
 still_unlocking	仍在解鎖…
 unlocking	正在解鎖…
-waiting_for_biometrics	正在等待生物辨識…
 locked_hint	輸入密碼以顯示聊天。網路會保持連線。
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	你的名稱（選填）
 save_display_name	儲存顯示名稱
 nav_show_key	顯示私鑰
 nav_change_password	變更密碼
-enable_biometric_unlock	啟用生物辨識解鎖
-disable_biometric_unlock	停用生物辨識解鎖
+disable_biometric_unlock	關閉指紋
 secret_help	查看私鑰需要應用程式密碼。請將備份和密碼一起保管好。
 nav_language	語言 — 此應用程式的顯示語言
 nav_log	應用程式記錄 — 本次工作階段的診斷資訊
@@ -169,8 +167,7 @@ status_busy	忙碌
 status_away	離開
 status_in_call	通話中
 clear	清除
-biometric_unlock	生物辨識解鎖
-biometric_body	輸入應用程式密碼，然後用指紋或臉部確認。你的密碼會加密保存在 Android Keystore 中；你隨時仍可用密碼解鎖。
+biometric_body	用指紋或臉部開啟 GhalBol，不必輸入密碼。你的密碼也隨時可用。
 enable	啟用
 changing_password	正在變更密碼…
 
@@ -188,7 +185,6 @@ notify_boot_body	手機已重新開機，GhalBol 因此停止執行。輕觸這�
 notify_update_title	GhalBol 已更新 — 請開啟以繼續接收訊息
 notify_update_body	更新關閉了 GhalBol。輕觸這裡開啟並解鎖。在此之前，新訊息和來電都無法送達。
 biometric_prompt_title	解鎖 GhalBol
-biometric_prompt_subtitle	使用生物辨識確認
 biometric_use_password	使用密碼
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	應用程式命名空間無效。
 msg_too_many_unlock_attempts	解鎖嘗試次數過多，請稍後再試。
 msg_wrong_password	密碼錯誤，或儲存的資料已損毀。
 msg_key_other_identity	此私鑰屬於另一個身分。
-msg_biometric_not_available	無法使用生物辨識解鎖。
-msg_biometric_enabled	已啟用生物辨識解鎖。你可以在身分畫面解鎖。
 msg_identity_deleted	已從此裝置刪除身分
 msg_not_a_copy	該檔案不是 GhalBol 帳號。
 msg_reveal_key_warning	任何人只要擁有此私鑰，就能控制這個身分。

@@ -84,13 +84,12 @@ hint_import_key	Plak ’n privaat sleutel en kies sy algoritme (secp256k1, ed255
 import_existing_key	Voer ’n bestaande sleutel in
 password_hint	Wagwoord
 private_key_hex	Privaat sleutel (heks)
-unlock_with_biometrics	Ontsluit met biometrie
+unlock_with_biometrics	Ontsluit met vingerafdruk
 forgot_password	Wagwoord vergeet?
 delete_identity	Skrap identiteit op hierdie toestel
 delete_identity_warning	Dit skrap jou identiteit van hierdie toestel. Sonder jou privaat sleutel en sy algoritme kan jou boodskappe en kontakte nooit weer oopgemaak word nie. Stoor eers die sleutel en die algoritme.
 still_unlocking	Ontsluit nog…
 unlocking	Ontsluit tans…
-waiting_for_biometrics	Wag vir biometrie…
 locked_hint	Voer jou wagwoord in om kletse te wys. Die netwerk bly gekoppel.
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	Jou naam (opsioneel)
 save_display_name	Stoor vertoonnaam
 nav_show_key	Wys privaat sleutel
 nav_change_password	Verander wagwoord
-enable_biometric_unlock	Skakel biometriese ontsluiting aan
-disable_biometric_unlock	Skakel biometriese ontsluiting af
+disable_biometric_unlock	Skakel vingerafdruk af
 secret_help	Die toepassingswagwoord is nodig om die geheim te sien. Hou rugsteune saam met jou wagwoord.
 nav_language	Taal — vertoontaal vir hierdie toepassing
 nav_log	Toepassingslog — sessiediagnostiek
@@ -169,8 +167,7 @@ status_busy	Besig
 status_away	Weg
 status_in_call	In ’n oproep
 clear	Maak skoon
-biometric_unlock	Biometriese ontsluiting
-biometric_body	Voer jou toepassingswagwoord in en bevestig dan met vingerafdruk of gesig. Jou wagwoord bly geënkripteer in Android Keystore; jy kan steeds enige tyd met jou wagwoord ontsluit.
+biometric_body	Maak GhalBol met jou vingerafdruk of gesig oop in plaas daarvan om jou wagwoord te tik. Jou wagwoord werk ook altyd.
 enable	Skakel aan
 changing_password	Verander wagwoord…
 
@@ -188,7 +185,6 @@ notify_boot_body	Jou foon het herbegin, so GhalBol het gestop. Tik hier om dit o
 notify_update_title	GhalBol is opgedateer — maak dit oop om boodskappe te bly kry
 notify_update_body	Die opdatering het GhalBol gesluit. Tik hier om dit oop te maak en te ontsluit. Totdat jy dit doen, sal nuwe boodskappe en oproepe jou nie bereik nie.
 biometric_prompt_title	Ontsluit GhalBol
-biometric_prompt_subtitle	Bevestig met biometrie
 biometric_use_password	Gebruik wagwoord
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	Ongeldige toepassingsnaamruimte.
 msg_too_many_unlock_attempts	Te veel ontsluitpogings. Probeer binnekort weer.
 msg_wrong_password	Verkeerde wagwoord, of die gestoorde data is beskadig.
 msg_key_other_identity	Hierdie privaat sleutel behoort aan ’n ander identiteit.
-msg_biometric_not_available	Biometriese ontsluiting is nie beskikbaar nie.
-msg_biometric_enabled	Biometriese ontsluiting is aangeskakel. Jy kan vanaf die identiteitskerm ontsluit.
 msg_identity_deleted	Identiteit van hierdie toestel geskrap
 msg_not_a_copy	Daardie lêer is nie 'n GhalBol-rekening nie.
 msg_reveal_key_warning	Enigiemand met hierdie sleutel kan hierdie identiteit beheer.

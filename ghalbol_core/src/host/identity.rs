@@ -626,6 +626,8 @@ pub fn change_password(
     Ok(())
 }
 
+pub use crate::android_biometric::NoFingerprint;
+
 pub fn biometric_unlock_available(app_namespace: &str) -> bool {
     crate::android_biometric::biometric_unlock_available(app_namespace)
 }
@@ -634,9 +636,27 @@ pub fn biometric_unlock_supported() -> bool {
     crate::android_biometric::biometric_hardware_available()
 }
 
-pub fn enable_biometric_unlock(app_namespace: &str, password: &str) -> Result<(), String> {
+/// The app should offer the fingerprint now: this phone has one, and it was not offered before.
+pub fn fingerprint_to_offer(app_namespace: &str) -> bool {
+    crate::android_biometric::to_offer(app_namespace)
+}
+
+/// It is on the screen, or was chosen in Settings: the app does not come back with it.
+pub fn note_fingerprint_offered() {
+    crate::android_biometric::note_offered();
+}
+
+/// Close the phone's question for the fingerprint, if it is open.
+pub fn stop_asking_fingerprint() {
+    crate::android_biometric::stop_asking();
+}
+
+/// Waits until the person has answered the phone: not on the thread that draws.
+pub fn enable_biometric_unlock(app_namespace: &str, password: &str) -> Result<(), NoFingerprint> {
     require_app_password(password)?;
+    allow_unlock_attempt(app_namespace)?;
     crate::reveal_secret_key_hex_v1(&cfg(app_namespace), password).map_err(|e| e.to_string())?;
+    forget_unlock_attempts(app_namespace);
     crate::android_biometric::enable_biometric_after_unlock(app_namespace, password)
 }
 
@@ -644,21 +664,22 @@ pub fn disable_biometric_unlock(app_namespace: &str) {
     crate::android_biometric::disable_biometric(app_namespace);
 }
 
-pub fn unlock_with_biometric(app_namespace: &str) -> Result<UnlockedSession, String> {
+pub fn unlock_with_biometric(app_namespace: &str) -> Result<UnlockedSession, NoFingerprint> {
     if !biometric_unlock_available(app_namespace) {
-        return Err("Biometric unlock is not available.".into());
+        return Err(NoFingerprint::NeedsPassword);
     }
     let password = crate::android_biometric::biometric_unlock_password(app_namespace)?;
-    unlock(app_namespace, &password)
+    Ok(unlock(app_namespace, &password)?)
 }
 
 /// The fingerprint or face in place of the password, for a locked app whose account is still open.
-pub fn relock_with_biometric(app_namespace: &str) -> Result<(), String> {
+pub fn relock_with_biometric(app_namespace: &str) -> Result<(), NoFingerprint> {
     if !biometric_unlock_available(app_namespace) {
-        return Err("Biometric unlock is not available.".into());
+        return Err(NoFingerprint::NeedsPassword);
     }
     let password = crate::android_biometric::biometric_unlock_password(app_namespace)?;
-    reveal_secret(app_namespace, &password).map(|_| ())
+    reveal_secret(app_namespace, &password)?;
+    Ok(())
 }
 
 #[cfg(test)]

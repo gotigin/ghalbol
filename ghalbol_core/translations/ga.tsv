@@ -78,13 +78,12 @@ hint_import_key	Greamaigh eochair phríobháideach agus roghnaigh a halgartam (s
 import_existing_key	Iompórtáil eochair atá ann cheana
 password_hint	Pasfhocal
 private_key_hex	Eochair phríobháideach (hex)
-unlock_with_biometrics	Díghlasáil le bithmhéadracht
+unlock_with_biometrics	Díghlasáil le méarlorg
 forgot_password	An ndearna tú dearmad ar an bpasfhocal?
 delete_identity	Scrios an t-aitheantas ar an ngléas seo
 delete_identity_warning	Scriosann sé seo d'aitheantas ón ngléas seo. Gan d'eochair phríobháideach agus a halgartam, ní féidir do theachtaireachtaí ná do theagmhálaithe a oscailt arís go deo. Sábháil an eochair agus an t-algartam ar dtús.
 still_unlocking	Fós á dhíghlasáil…
 unlocking	Á dhíghlasáil…
-waiting_for_biometrics	Ag fanacht le bithmhéadracht…
 locked_hint	Cuir isteach do phasfhocal chun na comhráite a thaispeáint. Fanann an líonra ceangailte.
 no_chats_yet	Níl aon chomhráite fós
 no_chats_body	Scan QR nó greamaigh cuireadh chun comhrá 1:1 a thosú.
@@ -139,8 +138,7 @@ your_name_optional	D'ainm (roghnach)
 save_display_name	Sábháil an t-ainm taispeána
 nav_show_key	Taispeáin an eochair phríobháideach
 nav_change_password	Athraigh an pasfhocal
-enable_biometric_unlock	Cumasaigh díghlasáil bhithmhéadrach
-disable_biometric_unlock	Díchumasaigh díghlasáil bhithmhéadrach
+disable_biometric_unlock	Múch an méarlorg
 secret_help	Tá pasfhocal na haipe ag teastáil chun an rún a fheiceáil. Coinnigh cúltacaí le do phasfhocal.
 nav_language	Teanga — teanga taispeána na haipe seo
 nav_log	Logchomhad na haipe — diagnóisic an tseisiúin
@@ -157,8 +155,7 @@ status_busy	Gnóthach
 status_away	As láthair
 status_in_call	I nglao
 clear	Glan
-biometric_unlock	Díghlasáil bhithmhéadrach
-biometric_body	Cuir isteach pasfhocal na haipe, ansin deimhnigh le méarlorg nó le d'aghaidh. Fanann do phasfhocal criptithe in Android Keystore; is féidir leat díghlasáil le do phasfhocal am ar bith fós.
+biometric_body	Oscail GhalBol le do mhéarlorg nó le d'aghaidh in áit do phasfhocal a chlóscríobh. Oibríonn do phasfhocal i gcónaí freisin.
 enable	Cumasaigh
 changing_password	Pasfhocal á athrú…
 notify_new_message	Teachtaireacht nua
@@ -174,7 +171,6 @@ notify_boot_body	Atosaíodh do ghuthán, mar sin stop GhalBol. Tapáil anseo chu
 notify_update_title	Nuashonraíodh GhalBol — oscail é chun teachtaireachtaí a fháil i gcónaí
 notify_update_body	Dhún an nuashonrú GhalBol. Tapáil anseo chun é a oscailt agus a dhíghlasáil. Go dtí sin, ní shroichfidh teachtaireachtaí ná glaonna nua thú.
 biometric_prompt_title	Díghlasáil GhalBol
-biometric_prompt_subtitle	Deimhnigh le bithmhéadracht
 biometric_use_password	Úsáid pasfhocal
 err_camera	Níorbh fhéidir an ceamara a úsáid.
 msg_camera_in_call	Tá an ceamara in úsáid ag an nglao.
@@ -199,8 +195,6 @@ msg_invalid_app_namespace	Ainmspás aipe neamhbhailí.
 msg_too_many_unlock_attempts	An iomarca iarrachtaí díghlasála. Bain triail eile as ar ball.
 msg_wrong_password	Pasfhocal mícheart, nó tá na sonraí sábháilte damáistithe.
 msg_key_other_identity	Baineann an eochair phríobháideach seo le haitheantas eile.
-msg_biometric_not_available	Níl díghlasáil bhithmhéadrach ar fáil.
-msg_biometric_enabled	Díghlasáil bhithmhéadrach cumasaithe. Is féidir leat díghlasáil ón scáileán aitheantais.
 msg_identity_deleted	Aitheantas scriosta ón ngléas seo
 msg_not_a_copy	Ní cuntas GhalBol an comhad sin.
 msg_reveal_key_warning	Is féidir le duine ar bith a bhfuil an eochair seo aige an t-aitheantas seo a rialú.

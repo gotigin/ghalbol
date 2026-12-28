@@ -84,13 +84,12 @@ hint_import_key	निजी कुंजी चिपकाएँ और उस
 import_existing_key	मौजूदा कुंजी आयात करें
 password_hint	पासवर्ड
 private_key_hex	निजी कुंजी (हेक्स)
-unlock_with_biometrics	बायोमेट्रिक से अनलॉक करें
+unlock_with_biometrics	फ़िंगरप्रिंट से खोलें
 forgot_password	पासवर्ड भूल गए?
 delete_identity	इस डिवाइस से पहचान मिटाएँ
 delete_identity_warning	इससे आपकी पहचान इस डिवाइस से मिट जाएगी। निजी कुंजी और उसके एल्गोरिदम के बिना आपके संदेश और संपर्क फिर कभी नहीं खुल सकेंगे। पहले कुंजी और एल्गोरिदम सहेज लें।
 still_unlocking	अभी भी अनलॉक हो रहा है…
 unlocking	अनलॉक हो रहा है…
-waiting_for_biometrics	बायोमेट्रिक का इंतज़ार…
 locked_hint	चैट देखने के लिए पासवर्ड डालें। नेटवर्क जुड़ा रहता है।
 
 # ——— Hub, chats and contacts ———
@@ -151,8 +150,7 @@ your_name_optional	आपका नाम (वैकल्पिक)
 save_display_name	नाम सहेजें
 nav_show_key	निजी कुंजी दिखाएँ
 nav_change_password	पासवर्ड बदलें
-enable_biometric_unlock	बायोमेट्रिक अनलॉक चालू करें
-disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करें
+disable_biometric_unlock	फ़िंगरप्रिंट बंद करें
 secret_help	गुप्त कुंजी देखने के लिए ऐप पासवर्ड ज़रूरी है। बैकअप अपने पासवर्ड के साथ रखें।
 nav_language	भाषा — इस ऐप की प्रदर्शन भाषा
 nav_log	ऐप लॉग — इस सत्र की जाँच जानकारी
@@ -169,8 +167,7 @@ status_busy	व्यस्त
 status_away	दूर
 status_in_call	कॉल पर
 clear	साफ़ करें
-biometric_unlock	बायोमेट्रिक अनलॉक
-biometric_body	अपना ऐप पासवर्ड डालें, फिर फ़िंगरप्रिंट या चेहरे से पुष्टि करें। आपका पासवर्ड Android Keystore में एन्क्रिप्टेड रहता है; आप कभी भी पासवर्ड से अनलॉक कर सकते हैं।
+biometric_body	पासवर्ड लिखने के बजाय अपने फ़िंगरप्रिंट या चेहरे से GhalBol खोलें। आपका पासवर्ड भी हमेशा काम करेगा।
 enable	चालू करें
 changing_password	पासवर्ड बदला जा रहा है…
 
@@ -188,7 +185,6 @@ notify_boot_body	आपका फ़ोन फिर से चालू हु�
 notify_update_title	GhalBol अपडेट हुआ — संदेश मिलते रहें, इसलिए इसे खोलें
 notify_update_body	अपडेट ने GhalBol बंद कर दिया। इसे खोलकर अनलॉक करने के लिए यहाँ टैप करें। तब तक नए संदेश और कॉल आप तक नहीं पहुँचेंगे।
 biometric_prompt_title	GhalBol अनलॉक करें
-biometric_prompt_subtitle	बायोमेट्रिक से पुष्टि करें
 biometric_use_password	पासवर्ड इस्तेमाल करें
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -217,8 +213,6 @@ msg_invalid_app_namespace	ऐप नेमस्पेस मान्य नह
 msg_too_many_unlock_attempts	अनलॉक की बहुत ज़्यादा कोशिशें। थोड़ी देर बाद फिर कोशिश करें।
 msg_wrong_password	पासवर्ड गलत है, या सहेजा गया डेटा खराब हो गया है।
 msg_key_other_identity	यह निजी कुंजी किसी दूसरी पहचान की है।
-msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नहीं है।
-msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू हो गया। आप पहचान स्क्रीन से अनलॉक कर सकते हैं।
 msg_identity_deleted	पहचान इस डिवाइस से मिटा दी गई
 msg_not_a_copy	वह फ़ाइल GhalBol का खाता नहीं है।
 msg_reveal_key_warning	जिसके पास यह कुंजी है, वह इस पहचान को नियंत्रित कर सकता है।

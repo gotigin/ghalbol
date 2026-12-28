@@ -1735,7 +1735,7 @@ pub fn write_notice_texts() {
         "first_start_note",
         "notify_unlock_to_receive",
         "biometric_prompt_title",
-        "biometric_prompt_subtitle",
+        "unlock_with_biometrics",
         "biometric_use_password",
     ];
     let Ok(dir) = android_files_dir() else {

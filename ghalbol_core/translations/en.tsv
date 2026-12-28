@@ -85,13 +85,12 @@ hint_import_key	Paste a private key and choose its algorithm (secp256k1, ed25519
 import_existing_key	Import an existing key
 password_hint	Password
 private_key_hex	Private key hex
-unlock_with_biometrics	Unlock with biometrics
+unlock_with_biometrics	Unlock with fingerprint
 forgot_password	Forgot password?
 delete_identity	Delete identity on this device
 delete_identity_warning	This deletes your identity from this device. Without your private key and its algorithm, your messages and contacts can never be opened again. Save the key and the algorithm first.
 still_unlocking	Still unlocking…
 unlocking	Unlocking…
-waiting_for_biometrics	Waiting for biometrics…
 locked_hint	Enter your password to show chats. The network stays connected.
 
 # ——— Hub, chats and contacts ———
@@ -152,8 +151,7 @@ your_name_optional	Your name (optional)
 save_display_name	Save display name
 nav_show_key	Show private key
 nav_change_password	Change password
-enable_biometric_unlock	Enable biometric unlock
-disable_biometric_unlock	Disable biometric unlock
+disable_biometric_unlock	Turn off fingerprint
 secret_help	App password is required to view the secret. Keep backups with your password.
 nav_language	Language — display language for this app
 nav_log	App log — session diagnostics
@@ -170,8 +168,7 @@ status_busy	Busy
 status_away	Away
 status_in_call	In a call
 clear	Clear
-biometric_unlock	Biometric unlock
-biometric_body	Enter your app password, then confirm with fingerprint or face. Your password stays encrypted in Android Keystore; you can still unlock with your password any time.
+biometric_body	Open GhalBol with your fingerprint or face instead of typing your password. Your password always works too.
 enable	Enable
 changing_password	Changing password…
 
@@ -189,7 +186,6 @@ notify_boot_body	Your phone restarted, so GhalBol stopped. Tap here to open and 
 notify_update_title	GhalBol was updated — open it to keep getting messages
 notify_update_body	The update closed GhalBol. Tap here to open and unlock it. Until you do, new messages and calls will not reach you.
 biometric_prompt_title	Unlock GhalBol
-biometric_prompt_subtitle	Confirm with biometrics
 biometric_use_password	Use password
 
 # ——— Kinds of technical error (the English detail goes to the app log only) ———
@@ -218,8 +214,6 @@ msg_invalid_app_namespace	Invalid app namespace.
 msg_too_many_unlock_attempts	Too many unlock attempts. Try again shortly.
 msg_wrong_password	Wrong password, or the saved data is damaged.
 msg_key_other_identity	This private key belongs to a different identity.
-msg_biometric_not_available	Biometric unlock is not available.
-msg_biometric_enabled	Biometric unlock enabled. You can unlock from the identity screen.
 msg_identity_deleted	Identity deleted from this device
 msg_not_a_copy	That file is not a GhalBol account.
 msg_reveal_key_warning	Anyone with this key can control this identity.
