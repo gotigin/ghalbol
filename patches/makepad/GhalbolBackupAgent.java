@@ -3,11 +3,13 @@ package dev.makepad.android;
 import android.app.backup.BackupAgent;
 import android.app.backup.BackupDataInput;
 import android.app.backup.BackupDataOutput;
+import android.app.backup.BackupManager;
 import android.app.backup.FullBackupDataOutput;
 import android.os.Build;
 import android.os.ParcelFileDescriptor;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -29,6 +31,8 @@ public final class GhalbolBackupAgent extends BackupAgent {
     private static final String[] PARTS = {"account", "messages"};
     /** Read from the backup into memory, so a damaged size must not ask for all of it. */
     private static final int MAX_PART_BYTES = 8 * 1024 * 1024;
+    /** What Android remembers of a backup that deleted everything, once it has arrived. */
+    private static final int DELETED = 1;
 
     @Override
     public void onBackup(
@@ -44,6 +48,11 @@ public final class GhalbolBackupAgent extends BackupAgent {
         if (!wanted && !new File(folder(), "unwanted").isFile()) {
             // No account is open on this phone yet, perhaps because the copy that came back still
             // waits for its password. Writing nothing keeps what the backup holds.
+            return;
+        }
+        if (!wanted && deletedBefore(oldState)) {
+            remember(newState);
+            status("deleted");
             return;
         }
         if (wanted && !encryptedOnTheWay(data)) {
@@ -66,7 +75,23 @@ public final class GhalbolBackupAgent extends BackupAgent {
         }
         if (wanted) {
             status("ok");
+        } else {
+            remember(newState);
+            // Android gives the state back only after a backup that arrived, so ask for one more.
+            new BackupManager(this).dataChanged();
         }
+    }
+
+    private static boolean deletedBefore(ParcelFileDescriptor oldState) throws IOException {
+        if (oldState == null) {
+            return false;
+        }
+        // Not closed: the file belongs to Android.
+        return new FileInputStream(oldState.getFileDescriptor()).read() == DELETED;
+    }
+
+    private static void remember(ParcelFileDescriptor newState) throws IOException {
+        new FileOutputStream(newState.getFileDescriptor()).write(DELETED);
     }
 
     @Override

@@ -407,6 +407,11 @@ copy_open	Eipe'a che mba'ete
 copy_use_file	Eipuru che mba'ete marandurenda
 copy_new_account	Eñepyrũ mba'ete pyahúpe
 fresh_body	Ne mba'ete tuja opyta ko mba'e'okápe. Iñe'ẽñemi oipe'a jey chupe.
+copy_or_new	Ikatu reipe'a jey ne mba'ete tuja térã reñepyrũ peteĩ pyahúpe.
+old_delete	Emboguete mba'ete tuja
+old_delete_body	Ne mba'ete tuja oñemboguéta ko mba'e'okágui ha ne Google ñongatujeýgui. Avave ndaikatúi ombojevy, ni ore. Mba'ete marandurenda reñongatuva'ekue oipe'a gueteri.
+copy_delete_waits	Ne pumbyry omboguete kópia tuja Google-pe ñongatujey oútavape, jepivegua mbovymi aravo ryepýpe. Ani remboguete aplicación upe peve, ani ramo mba'ete tuja ikatu ou jey.
+copy_delete_done	Kópia tuja Google-pegua oñemboguéma.
 old_ask	Egueru jey marandu tuja
 old_ask_body	Okañýpa ndehegui ko ñomongeta marandukuéra, techapyrã remohenda jey rupi app? Pe ambue tapicha ikatu omondo ndéve oĩramo de acuerdo. Ta'ãnga ha ñe'ẽ marandu ndoujeýi. Marandu rembogue vaekue ndejupe g̃uarãnte ou jey oñemohenda jey rire añoite app.
 old_ask_text	Che marandu tuja okañy. Ikatúpa remondo jey chéve ñane ñomongeta?

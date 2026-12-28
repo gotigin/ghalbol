@@ -108,7 +108,7 @@ impl MatchEvent for App {
             self.add_alias = text;
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
-            if self.create_new && self.bring_back_account(cx) {
+            if self.create_new && (self.bring_back_account(cx) || self.bring_back_copy(cx)) {
                 // It asks for its password again.
             } else if self.account_here() || self.has_copy_to_open() {
                 if self.use_key || self.confirm_delete || self.forgot {
@@ -152,6 +152,8 @@ impl MatchEvent for App {
             // The first tap only asks; the same button on that question deletes.
             self.confirm_delete = true;
             self.reset_unlock_screen(cx);
+        } else if delete && !self.account_here() {
+            self.delete_old_account(cx);
         } else if delete {
             self.pull_password(cx);
             let _ = host::end_call();

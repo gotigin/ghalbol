@@ -407,6 +407,11 @@ copy_open	Sokafy ny kaontiko
 copy_use_file	Ampiasao ny rakitry ny kaontiko
 copy_new_account	Manomboka amin'ny kaonty vaovao
 fresh_body	Mijanona ato amin'ity fitaovana ity ny kaontinao taloha. Ny teny miafiny no manokatra azy indray.
+copy_or_new	Azonao atao ny manokatra indray ny kaontinao taloha na manomboka amin'ny vaovao.
+old_delete	Hamafa ny kaonty taloha
+old_delete_body	Hofafana amin'ity fitaovana ity sy ao amin'ny tahirin'ny Google anao ny kaontinao taloha. Tsy misy afaka manafoana izany, na izahay aza. Mbola manokatra azy ihany ny rakitra kaonty notehirizinao.
+copy_delete_waits	Fafan'ny findainao miaraka amin'ny tahiry manaraka ny dika mitovy taloha ao amin'ny Google, matetika ao anatin'ny ora vitsivitsy. Aza esorina ny fampiharana mandra-pahatongan'izany, fa mety hiverina ny kaonty taloha.
+copy_delete_done	Voafafa ny dika mitovy taloha tao amin'ny Google.
 old_ask	Averina ny hafatra taloha
 old_ask_body	Very ve ny hafatra tamin'ity resaka ity, ohatra noho ianao nametraka indray ny app? Afaka mandefa azy aminao ilay olona raha manaiky. Tsy miverina ny sary sy ny hafatra feo. Tsy miverina raha tsy rehefa nametrahana indray ny app ny hafatra nofafanao ho anao irery.
 old_ask_text	Very ny hafatro taloha. Azonao alefa amiko indray ve ny resatsika?

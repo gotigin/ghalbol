@@ -407,6 +407,11 @@ copy_open	Odpri moj račun
 copy_use_file	Uporabi datoteko mojega računa
 copy_new_account	Začni z novim računom
 fresh_body	Vaš stari račun ostane v tej napravi. Njegovo geslo ga znova odpre.
+copy_or_new	Lahko znova odprete stari račun ali začnete z novim.
+old_delete	Izbriši stari račun
+old_delete_body	Vaš stari račun bo izbrisan iz te naprave in iz vaše varnostne kopije Google. Nihče tega ne more razveljaviti, niti mi. Datoteka računa, ki ste jo shranili, ga še vedno odpre.
+copy_delete_waits	Telefon izbriše staro kopijo pri Googlu z naslednjim varnostnim kopiranjem, navadno v nekaj urah. Do takrat ne odstranite aplikacije, sicer se stari račun lahko vrne.
+copy_delete_done	Stara kopija pri Googlu je izbrisana.
 old_ask	Vrni stara sporočila
 old_ask_body	Ste izgubili sporočila tega klepeta, na primer ker ste aplikacijo znova namestili? Druga oseba vam jih lahko pošlje, če se strinja. Fotografije in glasovna sporočila se ne vrnejo. Sporočila, ki ste jih izbrisali samo zase, se vrnejo šele po ponovni namestitvi aplikacije.
 old_ask_text	Moja stara sporočila so izginila. Mi lahko znova pošlješ najin klepet?

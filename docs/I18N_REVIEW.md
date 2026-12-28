@@ -254,3 +254,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   device, and its password opens it again) added to every pack by Claude. Not read by native speakers. The second
   sentence means the password of the OLD account. `copy_none_title`, `copy_none_body`, `copy_go_back` and
   `forgot_reinstall` are gone. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-28: `copy_or_new`, `old_delete`, `old_delete_body`, `copy_delete_waits` and `copy_delete_done` (starting fresh after
+  a reinstall, and deleting the old account with its copy at Google) added to every pack by Claude. Not read by native
+  speakers. Check `old_delete_body` first: it is the only question before the deletion. Then `copy_delete_waits`: it asks
+  to KEEP the app until the phone's next backup. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.

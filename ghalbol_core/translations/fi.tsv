@@ -385,6 +385,11 @@ copy_open	Avaa tilini
 copy_use_file	Käytä tilitiedostoani
 copy_new_account	Aloita uudella tilillä
 fresh_body	Vanha tilisi jää tälle laitteelle. Sen salasana avaa sen uudelleen.
+copy_or_new	Voit avata vanhan tilisi uudelleen tai aloittaa uudella.
+old_delete	Poista vanha tili
+old_delete_body	Vanha tilisi poistetaan tältä laitteelta ja Google-varmuuskopiostasi. Kukaan ei voi perua tätä, emme edes me. Tallentamasi tilitiedosto avaa sen edelleen.
+copy_delete_waits	Puhelimesi poistaa vanhan kopion Googlesta seuraavan varmuuskopioinnin yhteydessä, yleensä muutamassa tunnissa. Pidä sovellus siihen asti, muuten vanha tili voi palata.
+copy_delete_done	Vanha kopio Googlessa on poistettu.
 old_ask	Palauta vanhat viestit
 old_ask_body	Katosivatko tämän keskustelun viestit, esimerkiksi koska asensit sovelluksen uudelleen? Toinen henkilö voi lähettää ne sinulle, jos hän suostuu. Kuvat ja ääniviestit eivät palaa. Viestit, jotka poistit vain itseltäsi, palaavat vain, kun sovellus on asennettu uudelleen.
 old_ask_text	Vanhat viestini ovat kadonneet. Voitko lähettää keskustelumme minulle uudelleen?
