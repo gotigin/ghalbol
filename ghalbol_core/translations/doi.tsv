@@ -207,8 +207,7 @@ msg_reveal_key_warning	जिस कोल एह् की होग, ओह्
 msg_password_changed	पासवर्ड बदली गेआ। नमां बैकअप एक्सपोर्ट करो। पराने बैकअप पराने पासवर्ड कन्नै गै खुलदे न।
 msg_enter_current_and_new	मौजूदा पासवर्ड ते इक नमां पासवर्ड लिखो।
 msg_passwords_do_not_match	नमां पासवर्ड ते पुश्टी आपूं-चें नेईं मिलदे।
-msg_choose_different_password	कोई होर पासवर्ड चुनो।
-msg_password_advice	घट्टो-घट्ट 8 अक्खर बरतो। किश बेमेल शब्द चेता रक्खना सौखा ऐ ते अंदाजा लाना औखा।
+msg_password_advice	किश बेमेल शब्द चेता रक्खना सौखा ऐ ते अंदाजा लाना औखा।
 msg_still_changing_password	पासवर्ड अजें बी बदलोआ करदा ऐ…
 msg_unlock_to_send	संदेश भेजने आस्तै अनलॉक करो।
 msg_unlock_app_to_send	संदेश भेजने आस्तै ऐप अनलॉक करो।

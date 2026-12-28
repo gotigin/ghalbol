@@ -176,7 +176,7 @@ Do not cache live endpoints (coord presence, mDNS port, bridge tokens) on disk.
 
 ### App password
 
-A password chosen now (new identity, imported private key, forgotten or changed password) needs 8 characters and must not be one of the first anyone would try (`require_good_new_password` in `host/identity.rs`). The advice next to the field suggests a few unrelated words. Unlocking and restoring a backup accept any password, so nobody with a shorter one from before is locked out. Up to 1.1.0 a phone's keyboard changed a password while it was shown, but not while it was hidden: each sentence began with a capital, and two spaces became a full stop and a space. So a password that does not open is tried again with and without these changes, and only these (`as_a_keyboard_changes_it` in `keystore_v1.rs`). This holds for every way in that takes a password, copies of the account included.
+Everybody chooses their own password: any will do, as long as it is not empty (`require_app_password` in `host/identity.rs`). The line next to the field (`msg_password_advice`) only suggests a few unrelated words; it never refuses anything and needs no answer. Up to 1.1.0 a phone's keyboard changed a password while it was shown, but not while it was hidden: each sentence began with a capital, and two spaces became a full stop and a space. So a password that does not open is tried again with and without these changes, and only these (`as_a_keyboard_changes_it` in `keystore_v1.rs`). This holds for every way in that takes a password, copies of the account included.
 
 ## Process
 

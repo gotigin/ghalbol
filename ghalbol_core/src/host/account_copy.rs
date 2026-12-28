@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use super::cfg;
 use super::identity::{
-    UnlockedSession, allow_unlock_attempt, install_unlocked, require_app_password, require_good_new_password,
+    UnlockedSession, allow_unlock_attempt, install_unlocked, require_app_password,
 };
 use crate::account_copy::{self as copies, GoogleFiles, Opened, Opener};
 use crate::attach_v1::now_ms;
@@ -153,7 +153,7 @@ pub fn open_copy_with_private_key(
     algorithm: &str,
     new_password: &str,
 ) -> Result<UnlockedSession, String> {
-    require_good_new_password(new_password)?;
+    require_app_password(new_password)?;
     if matches!(&source, CopySource::File(bytes) if !copies::is_copy(bytes)) {
         // A backup of earlier versions holds nothing but the key.
         return super::unlock_with_options(app_namespace, new_password, Some(algorithm), Some(secret_hex));
