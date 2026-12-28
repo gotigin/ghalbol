@@ -6,7 +6,7 @@ Developer: **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**
 Listing copy: [`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md)  
 Data safety: [`DATA_SAFETY.md`](DATA_SAFETY.md)
 
-Play already accepted the earlier Flutter app through **version code 9** (1.0.1). The Makepad app in this repo is **version code 11 / version name 1.1.0** (10 was only in test builds) in `apps/ghalbol/Cargo.toml`. Each later upload increments `version_code` by 1. Never use a timestamp code. Never decrease it. Sign with the **same Play upload key** as those Flutter releases.
+Play has **version code 11** (1.1.0, live since 2026-12-28; the Flutter app before it went up to 9). `apps/ghalbol/Cargo.toml` is at **version code 12 / version name 1.1.1**, the next upload. Each later upload increments `version_code` by 1. Never use a timestamp code. Never decrease it. Sign with the **same Play upload key** as those Flutter releases.
 
 ## Store URLs
 

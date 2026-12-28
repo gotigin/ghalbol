@@ -33,6 +33,8 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 
 "Show only this chat" sends nothing and changes no answer.
 
+Since 1.1.1 an app without an account asks the Play Store app on the same phone for the invitation it was installed from ([ANDROID_APP_LINKS.md](ANDROID_APP_LINKS.md)). That changes no answer either: the app sends it to nobody, so it is not "collected". The invitation page of the website puts it into the link to Play, and the privacy policy says so.
+
 Device or other IDs: the identity is a local key pair. The public key is registered for presence. We do not use the Android advertising ID.
 
 ## Copies of the account in the form
