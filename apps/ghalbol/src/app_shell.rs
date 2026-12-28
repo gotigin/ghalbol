@@ -1470,6 +1470,7 @@ impl App {
         if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
             if !self.offer_for_new_account(cx) {
                 self.show_hub(cx, &key, "");
+                self.offer_code_unopened(cx);
             }
         }
     }

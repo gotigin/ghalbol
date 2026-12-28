@@ -35,6 +35,17 @@ impl App {
         self.open_page(cx, OFFER);
     }
 
+    /// The same on a device that never asks for the password. Nobody has typed it now, so the page
+    /// asks for it before it shows the code.
+    pub(crate) fn offer_code_unopened(&mut self, cx: &mut Cx) {
+        let never = host::ask_password(&self.namespace) == host::AskPassword::Never;
+        let free = !self.only_chat && self.page.is_empty() && self.open_peer.is_empty();
+        if never && free && host::offers_due(&self.namespace).0 {
+            self.code_offered = true;
+            self.open_page(cx, ASK);
+        }
+    }
+
     pub(crate) fn open_code_page(&mut self, cx: &mut Cx, page: &str) {
         // Forward and Back find these pages again, but only the password shows the code again.
         let page = if self.code_open { page } else { ASK };
@@ -63,7 +74,9 @@ impl App {
 
     /// The code leaves the screen's memory with its page. Whoever has seen it is not asked again.
     pub(crate) fn forget_code(&mut self, cx: &mut Cx) {
-        if std::mem::take(&mut self.code_open) {
+        let passed = self.page != ASK && std::mem::take(&mut self.code_offered);
+        let shown = std::mem::take(&mut self.code_open);
+        if shown || passed {
             // The lock takes the page away as well; that is no answer.
             if !self.ui_locked {
                 host::code_offer_answered(&self.namespace);

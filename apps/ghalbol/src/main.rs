@@ -184,6 +184,9 @@ pub struct App {
     /// The recovery code is on the screen, after the password or for a new account.
     #[rust]
     code_open: bool,
+    /// The page that asks for the password before the code came by itself.
+    #[rust]
+    code_offered: bool,
     /// Unlock screen: "Forgot password?" was tapped, and what is possible is shown.
     #[rust]
     forgot: bool,
