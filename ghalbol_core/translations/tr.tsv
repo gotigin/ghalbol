@@ -332,6 +332,9 @@ msg_banner_connecting	Bağlanıyor · {name}
 msg_banner_voice	Sesli arama · {name} · Uçtan uca şifreli
 msg_banner_video	Görüntülü arama · {name} · Uçtan uca şifreli
 msg_calling	Aranıyor…
+call_ringing	Çalıyor…
+call_in_other	Başka bir görüşmede
+call_unreachable	Şu anda ulaşılamıyor
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Sesli mesaj {time}

@@ -332,6 +332,9 @@ msg_banner_connecting	जोडिँदै · {name}
 msg_banner_voice	भ्वाइस कल · {name} · एन्ड-टु-एन्ड इन्क्रिप्टेड
 msg_banner_video	भिडियो कल · {name} · एन्ड-टु-एन्ड इन्क्रिप्टेड
 msg_calling	कल गर्दै…
+call_ringing	घण्टी बज्दैछ…
+call_in_other	अर्को कलमा
+call_unreachable	अहिले सम्पर्क हुन सकेन
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	भ्वाइस सन्देश {time}

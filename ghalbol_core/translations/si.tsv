@@ -332,6 +332,9 @@ msg_banner_connecting	සම්බන්ධ කරමින් · {name}
 msg_banner_voice	හඬ ඇමතුම · {name} · අන්ත සිට අන්තය දක්වා සංකේතනය කර ඇත
 msg_banner_video	වීඩියෝ ඇමතුම · {name} · අන්ත සිට අන්තය දක්වා සංකේතනය කර ඇත
 msg_calling	අමතමින්…
+call_ringing	නාද වේ…
+call_in_other	වෙනත් ඇමතුමක
+call_unreachable	දැන් සම්බන්ධ විය නොහැක
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	හඬ පණිවිඩය {time}

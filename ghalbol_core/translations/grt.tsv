@@ -332,6 +332,9 @@ msg_banner_connecting	Bakrimenga · {name}
 msg_banner_voice	Ku·rang call · {name} · Watatgipa-oni ra·gipa-chi encrypt ka·gipa
 msg_banner_video	Video-chi call · {name} · Watatgipa-oni ra·gipa-chi encrypt ka·gipa
 msg_calling	Call ka·enga…
+call_ringing	Ring ong·enga…
+call_in_other	Gipin call-o dong·a
+call_unreachable	Da·o man·na man·jaenga
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ku·rang katta {time}

@@ -332,6 +332,9 @@ msg_banner_connecting	Na-ejikọ · {name}
 msg_banner_voice	Oku olu · {name} · Ezoro ezo site na njedebe ruo njedebe
 msg_banner_video	Oku vidiyo · {name} · Ezoro ezo site na njedebe ruo njedebe
 msg_calling	Na-akpọ…
+call_ringing	Ọ na-ada…
+call_in_other	Ọ nọ n'oku ọzọ
+call_unreachable	Enweghị ike iru ya ugbu a
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ozi olu {time}

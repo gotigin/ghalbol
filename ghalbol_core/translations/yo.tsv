@@ -332,6 +332,9 @@ msg_banner_connecting	Ó ń sopọ̀ · {name}
 msg_banner_voice	Ìpè ohùn · {name} · A fi àṣírí dì láti òpin dé òpin
 msg_banner_video	Ìpè fídíò · {name} · A fi àṣírí dì láti òpin dé òpin
 msg_calling	Ó ń pè…
+call_ringing	Ó ń dún…
+call_in_other	Ó wà lórí ìpè mìíràn
+call_unreachable	Kò ṣeé kàn sí báyìí
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Àtẹ̀jíṣẹ́ ohùn {time}

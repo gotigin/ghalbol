@@ -332,6 +332,9 @@ msg_banner_connecting	უკავშირდება · {name}
 msg_banner_voice	ხმოვანი ზარი · {name} · ბოლომდე დაშიფრული
 msg_banner_video	ვიდეოზარი · {name} · ბოლომდე დაშიფრული
 msg_calling	ირეკება…
+call_ringing	რეკავს…
+call_in_other	სხვა ზარშია
+call_unreachable	ახლა მიუწვდომელია
 
 # ——— Chat lines ———
 msg_preview_voice	ხმოვანი შეტყობინება {time}

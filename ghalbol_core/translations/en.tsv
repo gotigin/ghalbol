@@ -333,6 +333,9 @@ msg_banner_connecting	Connecting · {name}
 msg_banner_voice	Voice call · {name} · End-to-end encrypted
 msg_banner_video	Video call · {name} · End-to-end encrypted
 msg_calling	Calling…
+call_ringing	Ringing…
+call_in_other	On another call
+call_unreachable	Can't be reached right now
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Voice message {time}

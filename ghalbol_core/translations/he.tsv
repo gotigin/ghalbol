@@ -332,6 +332,9 @@ msg_banner_connecting	מתחבר · {name}
 msg_banner_voice	שיחה קולית · {name} · מוצפנת מקצה לקצה
 msg_banner_video	שיחת וידאו · {name} · מוצפנת מקצה לקצה
 msg_calling	מתקשר…
+call_ringing	מצלצל…
+call_in_other	בשיחה אחרת
+call_unreachable	לא ניתן להשיג כרגע
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	הודעה קולית {time}

@@ -332,6 +332,9 @@ msg_banner_connecting	Qed jikkonnettja · {name}
 msg_banner_voice	Sejħa bil-vuċi · {name} · Ikkriptata minn tarf għal tarf
 msg_banner_video	Sejħa bil-vidjo · {name} · Ikkriptata minn tarf għal tarf
 msg_calling	Qed iċċempel…
+call_ringing	Qed idoqq…
+call_in_other	F'sejħa oħra
+call_unreachable	Ma jistax jintlaħaq bħalissa
 
 # ——— Chat lines ———
 msg_preview_voice	Messaġġ bil-vuċi {time}

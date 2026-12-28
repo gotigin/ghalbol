@@ -314,6 +314,9 @@ msg_banner_connecting	Connessione · {name}
 msg_banner_voice	Chiamata vocale · {name} · Crittografia end-to-end
 msg_banner_video	Videochiamata · {name} · Crittografia end-to-end
 msg_calling	Chiamata in corso…
+call_ringing	Sta squillando…
+call_in_other	In un'altra chiamata
+call_unreachable	Non raggiungibile al momento
 msg_preview_voice	Messaggio vocale {time}
 msg_preview_available	Disponibile
 msg_preview_busy	Occupato

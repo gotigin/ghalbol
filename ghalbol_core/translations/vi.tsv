@@ -332,6 +332,9 @@ msg_banner_connecting	Đang kết nối · {name}
 msg_banner_voice	Gọi thoại · {name} · Mã hóa đầu cuối
 msg_banner_video	Gọi video · {name} · Mã hóa đầu cuối
 msg_calling	Đang gọi…
+call_ringing	Đang đổ chuông…
+call_in_other	Đang trong cuộc gọi khác
+call_unreachable	Hiện không liên lạc được
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Tin nhắn thoại {time}

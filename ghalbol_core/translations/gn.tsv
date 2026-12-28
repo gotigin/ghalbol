@@ -332,6 +332,9 @@ msg_banner_connecting	Ojoajuhína · {name}
 msg_banner_voice	Ñe'ẽ ñehenói · {name} · Ñemigua ñepyrũha guive opaha peve
 msg_banner_video	Ta'ãngamýi ñehenói · {name} · Ñemigua ñepyrũha guive opaha peve
 msg_calling	Ohenóihína…
+call_ringing	Ombota hína…
+call_in_other	Oñemongeta ambue ndive
+call_unreachable	Ndaikatúi oñeñemongeta hendive ko'ág̃a
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ñe'ẽ marandu {time}

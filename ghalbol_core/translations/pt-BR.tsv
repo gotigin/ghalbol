@@ -332,6 +332,9 @@ msg_banner_connecting	Conectando · {name}
 msg_banner_voice	Chamada de voz · {name} · Criptografia de ponta a ponta
 msg_banner_video	Chamada de vídeo · {name} · Criptografia de ponta a ponta
 msg_calling	Ligando…
+call_ringing	Chamando…
+call_in_other	Em outra chamada
+call_unreachable	Não é possível contatar agora
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Mensagem de voz {time}

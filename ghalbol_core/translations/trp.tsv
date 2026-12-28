@@ -314,6 +314,9 @@ msg_banner_connecting	জরা খালাইগৗ তং · {name}
 msg_banner_voice	ভয়েস কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
 msg_banner_video	ভিডিও কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
 msg_calling	কল খালাইগৗ তং…
+call_ringing	রিং খালাইগৗ তং…
+call_in_other	গুবুন কলও তং
+call_unreachable	তাবুক মানজাক গ্লাক
 msg_preview_voice	ভয়েস খবর {time}
 msg_preview_available	তংগো
 msg_preview_busy	ব্যস্ত

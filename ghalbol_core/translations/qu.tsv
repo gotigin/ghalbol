@@ -332,6 +332,9 @@ msg_banner_connecting	T'inkichkan · {name}
 msg_banner_voice	Kunka waqyay · {name} · Puntanmanta puntankama pakasqa
 msg_banner_video	Video waqyay · {name} · Puntanmanta puntankama pakasqa
 msg_calling	Waqyachkan…
+call_ringing	Waqyachkanña…
+call_in_other	Huk waqyaypi
+call_unreachable	Kunanqa manam tariyta atikunchu
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Kunka willakuy {time}

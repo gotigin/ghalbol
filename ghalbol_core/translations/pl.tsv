@@ -332,6 +332,9 @@ msg_banner_connecting	Łączenie · {name}
 msg_banner_voice	Połączenie głosowe · {name} · Szyfrowanie end-to-end
 msg_banner_video	Połączenie wideo · {name} · Szyfrowanie end-to-end
 msg_calling	Dzwonienie…
+call_ringing	Dzwoni…
+call_in_other	Prowadzi inną rozmowę
+call_unreachable	Teraz nie można się połączyć
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Wiadomość głosowa {time}

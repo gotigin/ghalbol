@@ -314,6 +314,9 @@ msg_banner_connecting	Tengist · {name}
 msg_banner_voice	Símtal · {name} · Dulkóðað enda á milli
 msg_banner_video	Myndsímtal · {name} · Dulkóðað enda á milli
 msg_calling	Hringir…
+call_ringing	Það hringir…
+call_in_other	Í öðru símtali
+call_unreachable	Næst ekki í núna
 msg_preview_voice	Talskilaboð {time}
 msg_preview_available	Til taks
 msg_preview_busy	Upptekin(n)

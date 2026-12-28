@@ -332,6 +332,9 @@ msg_banner_connecting	जुड़ि रहल अछि · {name}
 msg_banner_voice	वॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_banner_video	वीडियो कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
 msg_calling	कॉल भऽ रहल अछि…
+call_ringing	घंटी बाजि रहल अछि…
+call_in_other	दोसर कॉलपर
+call_unreachable	एखन संपर्क नहि भऽ रहल अछि
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	वॉइस संदेश {time}

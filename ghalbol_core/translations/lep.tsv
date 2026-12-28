@@ -332,6 +332,9 @@ msg_banner_connecting	Nyot ka-nyí · {name}
 msg_banner_voice	Aw call · {name} · Lyo-mí nun nyen-mí tet encrypt
 msg_banner_video	Video sá call · {name} · Lyo-mí nun nyen-mí tet encrypt
 msg_calling	Call zuk ka-nyí…
+call_ringing	Ring zuk ka-nyí…
+call_in_other	Call kát-ló nyí
+call_unreachable	Álóng call ma-khan-ne
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Aw message {time}

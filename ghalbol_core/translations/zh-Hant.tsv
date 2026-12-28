@@ -332,6 +332,9 @@ msg_banner_connecting	正在連線 · {name}
 msg_banner_voice	語音通話 · {name} · 端對端加密
 msg_banner_video	視訊通話 · {name} · 端對端加密
 msg_calling	正在撥號…
+call_ringing	正在響鈴…
+call_in_other	正在進行其他通話
+call_unreachable	目前無法聯絡
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	語音訊息 {time}

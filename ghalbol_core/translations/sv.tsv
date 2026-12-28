@@ -332,6 +332,9 @@ msg_banner_connecting	Ansluter · {name}
 msg_banner_voice	Röstsamtal · {name} · Totalsträckskrypterat
 msg_banner_video	Videosamtal · {name} · Totalsträckskrypterat
 msg_calling	Ringer…
+call_ringing	Det ringer…
+call_in_other	I ett annat samtal
+call_unreachable	Går inte att nå just nu
 
 # ——— Chat lines ———
 msg_preview_voice	Röstmeddelande {time}

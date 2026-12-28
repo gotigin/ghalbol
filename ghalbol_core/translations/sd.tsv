@@ -314,6 +314,9 @@ msg_banner_connecting	ڳنڍجي رهيو آهي · {name}
 msg_banner_voice	آواز ڪال · {name} · آخر کان آخر تائين انڪرپٽ ٿيل
 msg_banner_video	وڊيو ڪال · {name} · آخر کان آخر تائين انڪرپٽ ٿيل
 msg_calling	ڪال ٿي رهي آهي…
+call_ringing	گھنٽي وڄي رهي آهي…
+call_in_other	ٻي ڪال تي
+call_unreachable	هن وقت رابطو نٿو ٿي سگهي
 msg_preview_voice	آواز پيغام {time}
 msg_preview_available	دستياب
 msg_preview_busy	مصروف

@@ -314,6 +314,9 @@ msg_banner_connecting	Verbinden · {name}
 msg_banner_voice	Spraakoproep · {name} · End-to-end versleuteld
 msg_banner_video	Video-oproep · {name} · End-to-end versleuteld
 msg_calling	Bellen…
+call_ringing	Gaat over…
+call_in_other	In een ander gesprek
+call_unreachable	Nu niet bereikbaar
 msg_preview_voice	Spraakbericht {time}
 msg_preview_available	Beschikbaar
 msg_preview_busy	Bezet

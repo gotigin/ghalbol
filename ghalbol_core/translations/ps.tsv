@@ -332,6 +332,9 @@ msg_banner_connecting	نښلېږي · {name}
 msg_banner_voice	غږیز زنګ · {name} · له سر تر سره کوډ شوی
 msg_banner_video	ویډیو زنګ · {name} · له سر تر سره کوډ شوی
 msg_calling	زنګ وهل کېږي…
+call_ringing	زنګ راځي…
+call_in_other	په بل زنګ کې
+call_unreachable	اوس اړیکه نه شي کېدای
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	غږیز پیغام {time}

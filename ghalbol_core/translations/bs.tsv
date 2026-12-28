@@ -332,6 +332,9 @@ msg_banner_connecting	Povezivanje · {name}
 msg_banner_voice	Glasovni poziv · {name} · Šifrirano s kraja na kraj
 msg_banner_video	Video poziv · {name} · Šifrirano s kraja na kraj
 msg_calling	Pozivanje…
+call_ringing	Zvoni…
+call_in_other	U drugom pozivu
+call_unreachable	Trenutno nije dostupno
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Glasovna poruka {time}

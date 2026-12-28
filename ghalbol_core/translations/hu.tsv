@@ -332,6 +332,9 @@ msg_banner_connecting	Kapcsolódás · {name}
 msg_banner_voice	Hanghívás · {name} · Végpontok között titkosítva
 msg_banner_video	Videohívás · {name} · Végpontok között titkosítva
 msg_calling	Hívás…
+call_ringing	Kicsöng…
+call_in_other	Másik hívásban
+call_unreachable	Most nem érhető el
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hangüzenet {time}

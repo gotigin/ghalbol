@@ -314,6 +314,9 @@ msg_banner_connecting	Menyambungkan · {name}
 msg_banner_voice	Panggilan suara · {name} · Terenkripsi end-to-end
 msg_banner_video	Panggilan video · {name} · Terenkripsi end-to-end
 msg_calling	Menelepon…
+call_ringing	Berdering…
+call_in_other	Sedang di panggilan lain
+call_unreachable	Tidak dapat dihubungi saat ini
 msg_preview_voice	Pesan suara {time}
 msg_preview_available	Tersedia
 msg_preview_busy	Sibuk

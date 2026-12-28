@@ -314,6 +314,9 @@ msg_banner_connecting	Jungiamasi · {name}
 msg_banner_voice	Balso skambutis · {name} · Visapusiškai užšifruota
 msg_banner_video	Vaizdo skambutis · {name} · Visapusiškai užšifruota
 msg_calling	Skambinama…
+call_ringing	Skamba…
+call_in_other	Kalba kitu skambučiu
+call_unreachable	Šiuo metu nepasiekiama
 msg_preview_voice	Balso žinutė {time}
 msg_preview_available	Pasiekiamas
 msg_preview_busy	Užimtas

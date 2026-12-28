@@ -332,6 +332,9 @@ msg_banner_connecting	Mampifandray · {name}
 msg_banner_voice	Antso am-peo · {name} · Voaaro hatramin'ny farany
 msg_banner_video	Antso an-tsary · {name} · Voaaro hatramin'ny farany
 msg_calling	Miantso…
+call_ringing	Maneno…
+call_in_other	Am-piantsoana hafa
+call_unreachable	Tsy azo antsoina izao
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hafatra am-peo {time}

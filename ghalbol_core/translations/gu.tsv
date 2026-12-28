@@ -314,6 +314,9 @@ msg_banner_connecting	જોડાય છે · {name}
 msg_banner_voice	વૉઇસ કૉલ · {name} · એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ
 msg_banner_video	વીડિયો કૉલ · {name} · એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ
 msg_calling	કૉલ કરાય છે…
+call_ringing	રિંગ વાગે છે…
+call_in_other	બીજા કૉલ પર
+call_unreachable	હમણાં સંપર્ક થઈ શકતો નથી
 msg_preview_voice	વૉઇસ સંદેશ {time}
 msg_preview_available	ઉપલબ્ધ
 msg_preview_busy	વ્યસ્ત

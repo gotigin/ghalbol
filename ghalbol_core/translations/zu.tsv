@@ -332,6 +332,9 @@ msg_banner_connecting	Iyaxhuma · {name}
 msg_banner_voice	Ikholi yezwi · {name} · Ibethelwe ukusuka ekugcineni kuya ekugcineni
 msg_banner_video	Ikholi yevidiyo · {name} · Ibethelwe ukusuka ekugcineni kuya ekugcineni
 msg_calling	Iyashaya…
+call_ringing	Iyakhala…
+call_in_other	Usolunye ucingo
+call_unreachable	Akatholakali okwamanje
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Umlayezo wezwi {time}

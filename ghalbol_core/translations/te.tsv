@@ -314,6 +314,9 @@ msg_banner_connecting	కనెక్ట్ అవుతోంది · {name}
 msg_banner_voice	వాయిస్ కాల్ · {name} · ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ అయింది
 msg_banner_video	వీడియో కాల్ · {name} · ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ అయింది
 msg_calling	కాల్ చేస్తోంది…
+call_ringing	రింగ్ అవుతోంది…
+call_in_other	మరో కాల్‌లో ఉన్నారు
+call_unreachable	ఇప్పుడు సంప్రదించడం కుదరడం లేదు
 msg_preview_voice	వాయిస్ సందేశం {time}
 msg_preview_available	అందుబాటులో ఉన్నారు
 msg_preview_busy	బిజీ

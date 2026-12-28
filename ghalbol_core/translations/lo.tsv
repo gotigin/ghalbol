@@ -332,6 +332,9 @@ msg_banner_connecting	ກຳລັງ​ເຊື່ອມຕໍ່ · {name}
 msg_banner_voice	ໂທ​ດ້ວຍ​ສຽງ · {name} · ເຂົ້າລະຫັດ​ຕົ້ນທາງ​ເຖິງ​ປາຍທາງ
 msg_banner_video	ໂທ​ວິດີໂອ · {name} · ເຂົ້າລະຫັດ​ຕົ້ນທາງ​ເຖິງ​ປາຍທາງ
 msg_calling	ກຳລັງ​ໂທ…
+call_ringing	ກຳລັງ​ດັງ…
+call_in_other	ກຳລັງ​ໂທ​ສາຍ​ອື່ນ
+call_unreachable	ຕິດ​ຕໍ່​ບໍ່​ໄດ້​ໃນ​ຕອນ​ນີ້
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	ຂໍ້ຄວາມ​ສຽງ {time}

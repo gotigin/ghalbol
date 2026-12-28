@@ -314,6 +314,9 @@ msg_banner_connecting	Kumokonekta · {name}
 msg_banner_voice	Tawag · {name} · Naka-encrypt mula dulo hanggang dulo
 msg_banner_video	Video call · {name} · Naka-encrypt mula dulo hanggang dulo
 msg_calling	Tumatawag…
+call_ringing	Tumutunog…
+call_in_other	Nasa ibang tawag
+call_unreachable	Hindi maabot sa ngayon
 msg_preview_voice	Mensaheng boses {time}
 msg_preview_available	Available
 msg_preview_busy	Abala

@@ -1,57 +1,38 @@
-//! The tones of a call on a computer: they repeat until the call is answered or over.
+//! The ring of an incoming call on a computer: it repeats until the call is answered or over. What
+//! a caller hears is in `call_dial.rs`.
 
 use std::sync::Mutex;
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
 use std::time::Duration;
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub(crate) enum Tone {
-    /// Somebody calls.
-    Ring,
-    /// We call, and the other side has not answered yet.
-    Ringback,
-}
-
-impl Tone {
-    fn hz(self) -> f32 {
-        match self {
-            Tone::Ring => 880.0,
-            Tone::Ringback => 440.0,
-        }
-    }
-
-    fn pause(self) -> Duration {
-        match self {
-            Tone::Ring => Duration::from_millis(1000),
-            Tone::Ringback => Duration::from_millis(3000),
-        }
-    }
-}
-
+const RING_HZ: f32 = 880.0;
+const PAUSE: Duration = Duration::from_secs(1);
 /// Of a call that nobody ends, for whatever reason. Longer than any call rings.
 const MOST_TIMES: usize = 60;
 
-/// The tone that plays. Dropping the sender stops it.
-static PLAYING: Mutex<Option<(Tone, Sender<()>)>> = Mutex::new(None);
+/// Dropping the sender stops the ring.
+static RINGS: Mutex<Option<Sender<()>>> = Mutex::new(None);
 
-/// From now on this tone, or none. Asking again for the one that plays changes nothing.
-pub(crate) fn play(tone: Option<Tone>) {
-    let mut playing = PLAYING.lock().unwrap_or_else(|e| e.into_inner());
-    if playing.as_ref().map(|(tone, _)| *tone) == tone {
+/// Asking again for what is so already changes nothing.
+pub(crate) fn ring(on: bool) {
+    let mut rings = RINGS.lock().unwrap_or_else(|e| e.into_inner());
+    if rings.is_some() == on {
         return;
     }
-    *playing = None;
-    let Some(tone) = tone else { return };
+    *rings = None;
+    if !on {
+        return;
+    }
     let (stop, stopped) = channel();
-    *playing = Some((tone, stop));
+    *rings = Some(stop);
     if cfg!(test) {
         return;
     }
     std::thread::spawn(move || {
-        let wav = ring_tone(tone.hz());
+        let wav = ring_tone();
         for _ in 0..MOST_TIMES {
             sound(&wav);
-            if stopped.recv_timeout(tone.pause()) != Err(RecvTimeoutError::Timeout) {
+            if stopped.recv_timeout(PAUSE) != Err(RecvTimeoutError::Timeout) {
                 return;
             }
         }
@@ -91,14 +72,14 @@ fn sound(wav: &[u8]) {
     }
 }
 
-fn ring_tone(hz: f32) -> Vec<u8> {
+fn ring_tone() -> Vec<u8> {
     let rate = 16000u32;
     let samples = rate / 2;
     let mut pcm = Vec::with_capacity(samples as usize * 2);
     for i in 0..samples {
         let t = i as f32 / rate as f32;
         let env = if i < 400 { i as f32 / 400.0 } else { 1.0 };
-        let s = (t * hz * std::f32::consts::TAU).sin() * env * 0.25;
+        let s = (t * RING_HZ * std::f32::consts::TAU).sin() * env * 0.25;
         pcm.extend_from_slice(&((s * i16::MAX as f32) as i16).to_le_bytes());
     }
     let data_len = pcm.len() as u32;
@@ -125,21 +106,19 @@ mod tests {
 
     #[test]
     fn ring_wav_is_a_pcm_file() {
-        let wav = ring_tone(880.0);
+        let wav = ring_tone();
         assert!(wav.starts_with(b"RIFF"));
         assert!(wav.windows(4).any(|w| w == b"WAVE"));
         assert!(wav.len() > 44);
     }
 
     #[test]
-    fn a_tone_plays_until_the_call_is_answered() {
-        let now = || PLAYING.lock().unwrap().as_ref().map(|(tone, _)| *tone);
-        play(Some(Tone::Ring));
-        play(Some(Tone::Ring));
-        assert_eq!(now(), Some(Tone::Ring));
-        play(Some(Tone::Ringback));
-        assert_eq!(now(), Some(Tone::Ringback));
-        play(None);
-        assert_eq!(now(), None);
+    fn it_rings_until_the_call_is_answered() {
+        let rings = || RINGS.lock().unwrap().is_some();
+        ring(true);
+        ring(true);
+        assert!(rings());
+        ring(false);
+        assert!(!rings());
     }
 }

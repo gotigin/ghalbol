@@ -263,3 +263,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   a reinstall, and deleting the old account with its copy at Google) added to every pack by Claude. Not read by native
   speakers. Check `old_delete_body` first: it is the only question before the deletion. Then `copy_delete_waits`: it asks
   to KEEP the app until the phone's next backup. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-28: `call_ringing`, `call_in_other` and `call_unreachable` (the call screen while dialing and after a call
+  nobody took) added to every pack by Claude. Not read by native speakers. Check first that `call_ringing` says that
+  the OTHER device rings, not that a call comes in. Least sure: lep, grt, trp, brx, sat, mni, gn, kha, qu, tcy, dv,
+  ks, bo, lus.

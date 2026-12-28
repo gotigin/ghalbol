@@ -332,6 +332,9 @@ msg_banner_connecting	མཐུད་བཞིན་པ · {name}
 msg_banner_voice	སྒྲ་ཁ་པར · {name} · མཐའ་ནས་མཐའ་བར་གསང་སྣོན་བྱས་ཡོད
 msg_banner_video	བརྙན་ཁ་པར · {name} · མཐའ་ནས་མཐའ་བར་གསང་སྣོན་བྱས་ཡོད
 msg_calling	ཁ་པར་གཏོང་བཞིན་པ…
+call_ringing	དྲིལ་བརྡ་གཏོང་བཞིན་པ…
+call_in_other	ཁ་པར་གཞན་ཞིག་ནང
+call_unreachable	ད་ལྟ་འབྲེལ་བ་བྱེད་མི་ཐུབ
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	སྒྲ་འཕྲིན {time}

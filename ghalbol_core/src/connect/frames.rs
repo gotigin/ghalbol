@@ -13,6 +13,7 @@ use super::peer_session::{
     SessionWriters, queue_frame_for_peer, queue_mux_for_peer, queue_video_for_peer, writer_open_for_peer,
 };
 use super::prelude::*;
+use crate::call_dial::DialStage;
 use super::session::{SessionState, chrono_now_ms};
 use super::types::{GossipChatEvent, PendingCallSignal, PendingOutbound, SessionPeer};
 use super::ui_session::{
@@ -679,6 +680,12 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
             platform_incoming_call_dismiss();
             call_state::clear_peer(&parsed.sender_public_key_hex);
         }
+        if parsed.kind == CallSigKind::Invite
+            && call_state::peer_in_call(&parsed.sender_public_key_hex, &parsed.call_id)
+        {
+            // Sent again after a lost connection, on which our answer may have been lost too.
+            say_it_rings(&parsed.sender_public_key_hex, &parsed.call_id);
+        }
         native_log::warn(
             "call",
             format!(
@@ -696,6 +703,14 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
             if !media_up && phase == call_state::CallPhase::IncomingRinging {
                 platform_incoming_call_show(&parsed.sender_public_key_hex, &parsed.call_id);
             }
+            say_it_rings(&parsed.sender_public_key_hex, &parsed.call_id);
+        }
+        CallSigKind::Ringing => {
+            let elsewhere = parsed.payload.get("in_call").and_then(|v| v.as_bool()) == Some(true);
+            crate::call_dial::reached(
+                &parsed.call_id,
+                if elsewhere { DialStage::InOtherCall } else { DialStage::Ringing },
+            );
         }
         CallSigKind::Accept => platform_incoming_call_dismiss(),
         CallSigKind::VideoOn => {
@@ -800,6 +815,21 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
             payload: parsed.payload.clone(),
         });
     }
+}
+
+/// Tell the caller that this device rings, and whether we are in another call. Nothing is sent
+/// when it does not ring (any more).
+fn say_it_rings(peer_public_key_hex: &str, call_id: &str) {
+    // Not the call we were just dialing to the same person: theirs takes its place.
+    let in_call = crate::p2p::call_active::snapshot().is_some_and(|s| {
+        !crate::public_key_util::same_contact_pk(&s.peer_public_key_hex, peer_public_key_hex)
+    });
+    let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
+        "recipient_public_key_hex": peer_public_key_hex,
+        "call_id": call_id,
+        "signal": "ringing",
+        "payload": if in_call { serde_json::json!({ "in_call": true }) } else { serde_json::json!({}) },
+    }));
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -1287,9 +1317,10 @@ fn end_call_without_signal(
     let Some(snap) = crate::p2p::call_active::take_if_call(call_id) else {
         return;
     };
+    // First: the sound plays the tone that belongs to this end.
+    crate::call_history::record_call_ended(&snap, reason);
     session.call_media_stop(call_id);
     session.call_video_stop(call_id);
-    crate::call_history::record_call_ended(&snap, reason);
     crate::call_state::clear_peer(peer_public_key_hex);
     #[cfg(any(
         target_os = "linux",

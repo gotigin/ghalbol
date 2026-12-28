@@ -314,6 +314,9 @@ msg_banner_connecting	ချိတ်ဆက်​နေ​သည် · {name}
 msg_banner_voice	အသံ​ခေါ်ဆို​မှု · {name} · အစ​မှ​အဆုံး​ကုဒ်ဝှက်​ထား​သည်
 msg_banner_video	ဗီဒီယို​ခေါ်ဆို​မှု · {name} · အစ​မှ​အဆုံး​ကုဒ်ဝှက်​ထား​သည်
 msg_calling	ခေါ်​နေ​သည်…
+call_ringing	ဖုန်း​မြည်​နေ​သည်…
+call_in_other	အခြား​ဖုန်း​ပြော​နေ​သည်
+call_unreachable	ယခု​ဆက်သွယ်​၍​မ​ရ​ပါ
 msg_preview_voice	အသံ​မက်ဆေ့ချ် {time}
 msg_preview_available	အားလပ်​သည်
 msg_preview_busy	မ​အား​ပါ

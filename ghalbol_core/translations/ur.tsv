@@ -314,6 +314,9 @@ msg_banner_connecting	جڑ رہا ہے · {name}
 msg_banner_voice	وائس کال · {name} · اینڈ ٹو اینڈ انکرپٹڈ
 msg_banner_video	ویڈیو کال · {name} · اینڈ ٹو اینڈ انکرپٹڈ
 msg_calling	کال کی جا رہی ہے…
+call_ringing	گھنٹی بج رہی ہے…
+call_in_other	دوسری کال پر
+call_unreachable	ابھی رابطہ نہیں ہو پا رہا
 msg_preview_voice	صوتی پیغام {time}
 msg_preview_available	دستیاب
 msg_preview_busy	مصروف

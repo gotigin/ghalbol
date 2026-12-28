@@ -314,6 +314,9 @@ msg_banner_connecting	Злучэнне · {name}
 msg_banner_voice	Галасавы званок · {name} · Скразное шыфраванне
 msg_banner_video	Відэазванок · {name} · Скразное шыфраванне
 msg_calling	Выклік…
+call_ringing	Ідуць гудкі…
+call_in_other	Размаўляе з іншым
+call_unreachable	Зараз немагчыма звязацца
 msg_preview_voice	Галасавое паведамленне {time}
 msg_preview_available	На сувязі
 msg_preview_busy	Заняты

@@ -332,6 +332,9 @@ msg_banner_connecting	Qoşulur · {name}
 msg_banner_voice	Səsli zəng · {name} · Başdan-başa şifrələnib
 msg_banner_video	Video zəng · {name} · Başdan-başa şifrələnib
 msg_calling	Zəng edilir…
+call_ringing	Zəng çalır…
+call_in_other	Başqa zəngdədir
+call_unreachable	Hazırda əlaqə saxlamaq mümkün deyil
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Səsli mesaj {time}
