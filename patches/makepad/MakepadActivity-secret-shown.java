@@ -1,9 +1,12 @@
 
     private boolean mSecretShown;
+    /** Something else is in front, or about to be: a pause comes before the focus is lost. */
+    private boolean mSecretAway;
     private View mSecretCover;
     private final Runnable mUncoverSecret = new Runnable() {
         @Override
         public void run() {
+            mSecretAway = false;
             if (mSecretCover != null) {
                 mRootLayout.removeView(mSecretCover);
                 mSecretCover = null;
@@ -19,7 +22,7 @@
             public void run() {
                 mSecretShown = shown;
                 // Allowed again only in front: on the way out Android may not have taken it yet.
-                if (shown || hasWindowFocus()) {
+                if (shown || !mSecretAway) {
                     allowRecentsPicture(!shown);
                 }
                 if (shown && !hasWindowFocus()) {
@@ -47,6 +50,7 @@
      * something else is in front. From Android 13 on the person's own screenshots stay possible.
      */
     private void coverSecret() {
+        mSecretAway = true;
         mRootLayout.removeCallbacks(mUncoverSecret);
         if (!mSecretShown || mSecretCover != null) {
             return;
