@@ -237,7 +237,7 @@ async fn bootstrap(client: &Client, began: Instant) -> Result<(), String> {
         }
         let patience = if far == 0.0 { NO_ANSWER } else { NO_PROGRESS };
         if moved.elapsed() > patience || began.elapsed() > LONGEST_START {
-            return Err(format!("stuck at {:.0} %: {status}", far * 100.0));
+            return Err(format!("connect stuck at {:.0} %: {status}", far * 100.0));
         }
     }
 }

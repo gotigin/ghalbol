@@ -179,7 +179,7 @@ impl<T: AsyncRead + AsyncWrite + Send + Unpin> Stream for T {}
 
 async fn webtunnel(settings: &HashMap<String, String>) -> Result<Box<dyn Stream>, String> {
     if settings.contains_key("cert") {
-        return Err("entrance with a pinned certificate".into());
+        return Err("relay with a pinned certificate".into());
     }
     let url = settings.get("url").ok_or("no url")?;
     let url = reqwest::Url::parse(url).map_err(|e| e.to_string())?;
@@ -216,7 +216,7 @@ async fn upgrade<S: Stream>(there: &mut S, host: &str, path: &str) -> Result<(),
         head.push(there.read_u8().await.map_err(|e| e.to_string())?);
     }
     let first = String::from_utf8_lossy(&head).lines().next().unwrap_or_default().to_string();
-    if first.split(' ').nth(1) == Some("101") { Ok(()) } else { Err(format!("answered {first}")) }
+    if first.split(' ').nth(1) == Some("101") { Ok(()) } else { Err(format!("http answer: {first}")) }
 }
 
 const MEEK_PAYLOAD: usize = 0x10000;
