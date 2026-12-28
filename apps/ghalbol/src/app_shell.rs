@@ -1529,6 +1529,11 @@ impl App {
             self.empty_sheet_fields(cx);
         }
         self.page = page.to_string();
+        // Here and not in show_sheet: the language page opens without that, and must not keep the
+        // button of the fingerprint offer.
+        self.ui
+            .widget(cx, ids!(keep_password_button))
+            .set_visible(cx, page == crate::app_fingerprint::PAGE);
     }
 
     pub(crate) fn show_sheet(&mut self, cx: &mut Cx, page: &str, title: &str, body: String, action: &str) {
@@ -1579,9 +1584,6 @@ impl App {
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
         self.show_copies_box(cx, page);
-        self.ui
-            .widget(cx, ids!(keep_password_button))
-            .set_visible(cx, page == crate::app_fingerprint::PAGE);
         self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_box)).set_visible(cx, show_invite);
