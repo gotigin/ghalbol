@@ -29,7 +29,7 @@ pub enum DialStage {
 pub enum DialEnd {
     Declined,
     NoAnswer,
-    /// The invitation never went out.
+    /// The invitation never went out, or its connection was lost before anything came back.
     Unreachable,
 }
 
@@ -54,9 +54,18 @@ pub(crate) fn begin(call_id: &str) {
     }
 }
 
-/// It only goes forward: an invitation that is sent again does not stop the ringing.
+/// An invitation that is sent again does not stop the ringing.
 pub(crate) fn reached(call_id: &str, stage: DialStage) {
     with_dial(call_id, |d| d.stage = d.stage.max(stage));
+}
+
+/// The connection on which the invitation went out is gone, and nothing says that it arrived.
+pub(crate) fn lost(call_id: &str) {
+    with_dial(call_id, |d| {
+        if d.stage == DialStage::Sent {
+            d.stage = DialStage::Connecting;
+        }
+    });
 }
 
 pub fn stage(call_id: &str) -> DialStage {
@@ -221,7 +230,7 @@ mod tests {
     }
 
     #[test]
-    fn a_dial_only_goes_forward_and_keeps_its_first_end() {
+    fn a_dial_keeps_the_ringing_and_its_first_end() {
         let _lock = crate::call_state::lock_call_state_tests();
         begin("dial-a");
         assert_eq!(stage("dial-a"), DialStage::Connecting);
@@ -247,6 +256,15 @@ mod tests {
         reached("dial-c", DialStage::Sent);
         ended("dial-c", false);
         assert_eq!(end_of("dial-c", long), Some(DialEnd::NoAnswer));
+        begin("dial-d");
+        reached("dial-d", DialStage::Sent);
+        lost("dial-d");
+        ended("dial-d", false);
+        assert_eq!(end_of("dial-d", long), Some(DialEnd::Unreachable));
+        begin("dial-e");
+        reached("dial-e", DialStage::Ringing);
+        lost("dial-e");
+        assert_eq!(stage("dial-e"), DialStage::Ringing, "it did ring there");
     }
 
     #[test]

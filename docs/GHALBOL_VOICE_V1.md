@@ -65,7 +65,8 @@ The caller is never left with silence between **Call** and the answer.
 | `Ringing` | The other device sent `ringing` | "Ringing" and moving dots | A double ring every 3 s |
 | `InOtherCall` | `ringing` with `in_call` | Says that the other person is in another call | One long and one short note every 3.5 s |
 
-"Ringing" is never claimed on a guess: only the other device's own signal leads to it. A call nobody
+"Ringing" is never claimed on a guess: only the other device's own signal leads to it. When the connection that carried
+the invite is lost before `ringing` came back, the dial is `Connecting` again. A call nobody
 took ends with a short sound of its own (`DialEnd`: declined, no answer, not reachable; at most
 1.4 s), and the call screen says why for about three seconds with **Back** as its only button.
 
