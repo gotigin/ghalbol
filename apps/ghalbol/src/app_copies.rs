@@ -115,6 +115,9 @@ impl App {
         if matches!(self.page.as_str(), "copies" | "copies_kept") {
             let page = self.page.clone();
             self.show_copies_box(cx, &page);
+        } else if self.session.is_none() && host::google_deletion(&self.namespace).is_some() {
+            // The page for a new account says whether the old copy at Google is gone.
+            self.push_identity_copy(cx);
         }
     }
 
