@@ -74,7 +74,7 @@ saved_prefix	सहेजा गया
 
 # ——— Identity screen ———
 hint_unlock	इस डिवाइस को अनलॉक करने के लिए पासवर्ड डालें।
-hint_unlock_long	इस डिवाइस को अनलॉक करने के लिए पासवर्ड डालें। ऐप पासवर्ड इस डिवाइस पर आपकी पहचान को एन्क्रिप्ट करता है और कभी किसी सर्वर पर नहीं भेजा जाता।
+hint_unlock_long	इस डिवाइस को अनलॉक करने के लिए पासवर्ड डालें। ऐप पासवर्ड इस डिवाइस पर आपके खाते को एन्क्रिप्ट करता है और कभी किसी सर्वर पर नहीं भेजा जाता।
 hint_create	एक पासवर्ड चुनें।
 no_reset	आपका पासवर्ड कोई रीसेट नहीं कर सकता, हम भी नहीं।
 log_out_body	जब तक आप फिर से पासवर्ड नहीं डालते, इस डिवाइस पर संदेश और कॉल नहीं आएँगे। कुछ भी मिटाया नहीं जाता।
@@ -85,8 +85,8 @@ password_hint	पासवर्ड
 private_key_hex	निजी कुंजी (हेक्स)
 unlock_with_biometrics	फ़िंगरप्रिंट से खोलें
 forgot_password	पासवर्ड भूल गए?
-delete_identity	इस डिवाइस से पहचान मिटाएँ
-delete_identity_warning	इससे आपकी पहचान इस डिवाइस से मिट जाएगी। निजी कुंजी और उसके एल्गोरिदम के बिना आपके संदेश और संपर्क फिर कभी नहीं खुल सकेंगे। पहले कुंजी और एल्गोरिदम सहेज लें।
+delete_identity	इस डिवाइस से खाता मिटाएँ
+delete_identity_warning	इससे आपका खाता इस डिवाइस से मिट जाएगा। निजी कुंजी और उसके एल्गोरिदम के बिना आपके संदेश और संपर्क फिर कभी नहीं खुल सकेंगे। पहले कुंजी और एल्गोरिदम सहेज लें।
 still_unlocking	अभी भी अनलॉक हो रहा है…
 unlocking	अनलॉक हो रहा है…
 locked_hint	चैट देखने के लिए पासवर्ड डालें। नेटवर्क जुड़ा रहता है।
@@ -155,6 +155,16 @@ nav_language	भाषा — इस ऐप की प्रदर्शन भ�
 nav_log	ऐप लॉग — इस सत्र की जाँच जानकारी
 nav_about	उपलब्धता और परिचय
 language_body	इस ऐप की भाषा चुनें।
+region_world	दुनिया
+region_india	भारत
+region_south_asia	दक्षिण एशिया
+region_east_asia	पूर्वी एशिया
+region_southeast_asia	दक्षिण-पूर्व एशिया
+region_central_asia	मध्य एशिया
+region_middle_east	मध्य पूर्व
+region_europe	यूरोप
+region_africa	अफ़्रीका
+region_americas	अमेरिका महाद्वीप
 current_password	मौजूदा पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नए पासवर्ड की पुष्टि करें
@@ -196,7 +206,7 @@ err_call	कॉल जुड़ या जारी नहीं रह सक�
 err_file	फ़ाइल भेजी, पाई या सहेजी नहीं जा सकी।
 err_picture	तस्वीर पढ़ी नहीं जा सकी।
 err_invite	यह आमंत्रण पढ़ा नहीं जा सका।
-err_identity	आपकी पहचान खोली या सहेजी नहीं जा सकी।
+err_identity	आपका खाता खोला या सहेजा नहीं जा सका।
 err_security	एक सुरक्षा जाँच विफल रही।
 err_network	GhalBol नेटवर्क तक नहीं पहुँच सके।
 err_message	संदेश प्रोसेस नहीं हो सका।
@@ -211,10 +221,10 @@ msg_app_namespace_required	ऐप नेमस्पेस ज़रूरी �
 msg_invalid_app_namespace	ऐप नेमस्पेस मान्य नहीं है।
 msg_too_many_unlock_attempts	अनलॉक की बहुत ज़्यादा कोशिशें। थोड़ी देर बाद फिर कोशिश करें।
 msg_wrong_password	पासवर्ड गलत है, या सहेजा गया डेटा खराब हो गया है।
-msg_key_other_identity	यह निजी कुंजी किसी दूसरी पहचान की है।
-msg_identity_deleted	पहचान इस डिवाइस से मिटा दी गई
+msg_key_other_identity	यह निजी कुंजी किसी दूसरे खाते की है।
+msg_identity_deleted	खाता इस डिवाइस से मिटा दिया गया
 msg_not_a_copy	वह फ़ाइल GhalBol का खाता नहीं है।
-msg_reveal_key_warning	जिसके पास यह कुंजी है, वह इस पहचान को नियंत्रित कर सकता है।
+msg_reveal_key_warning	जिसके पास यह कुंजी है, वह इस खाते को नियंत्रित कर सकता है।
 msg_password_changed	पासवर्ड बदल गया। नया बैकअप निर्यात करें। पुराने बैकअप अब भी पुराने पासवर्ड से खुलते हैं।
 msg_enter_current_and_new	मौजूदा पासवर्ड और नया पासवर्ड डालें।
 msg_passwords_do_not_match	नया पासवर्ड और पुष्टि मेल नहीं खाते।

@@ -74,7 +74,7 @@ saved_prefix	Uloženo
 
 # ——— Identity screen ———
 hint_unlock	Zadejte heslo a odemkněte toto zařízení.
-hint_unlock_long	Zadejte heslo a odemkněte toto zařízení. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
+hint_unlock_long	Zadejte heslo a odemkněte toto zařízení. Heslo aplikace šifruje váš účet na tomto zařízení a nikdy se neodesílá na server.
 hint_create	Zvolte heslo.
 no_reset	Nikdo nemůže obnovit vaše heslo, ani my.
 log_out_body	Dokud znovu nezadáte heslo, zprávy a hovory na toto zařízení nedorazí. Nic se nemaže.
@@ -85,8 +85,8 @@ password_hint	Heslo
 private_key_hex	Soukromý klíč (hex)
 unlock_with_biometrics	Odemknout otiskem prstu
 forgot_password	Zapomněli jste heslo?
-delete_identity	Smazat identitu z tohoto zařízení
-delete_identity_warning	Tím smažete svou identitu z tohoto zařízení. Bez soukromého klíče a jeho algoritmu už vaše zprávy a kontakty nikdy nepůjde otevřít. Nejprve si uložte klíč a algoritmus.
+delete_identity	Smazat účet z tohoto zařízení
+delete_identity_warning	Tím smažete svůj účet z tohoto zařízení. Bez soukromého klíče a jeho algoritmu už vaše zprávy a kontakty nikdy nepůjde otevřít. Nejprve si uložte klíč a algoritmus.
 still_unlocking	Stále se odemyká…
 unlocking	Odemykání…
 locked_hint	Zadejte heslo a zobrazte chaty. Síť zůstává připojená.
@@ -155,6 +155,16 @@ nav_language	Jazyk — jazyk zobrazení této aplikace
 nav_log	Protokol aplikace — diagnostika relace
 nav_about	Dostupnost a o aplikaci
 language_body	Vyberte jazyk této aplikace.
+region_world	Svět
+region_india	Indie
+region_south_asia	Jižní Asie
+region_east_asia	Východní Asie
+region_southeast_asia	Jihovýchodní Asie
+region_central_asia	Střední Asie
+region_middle_east	Blízký východ
+region_europe	Evropa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Současné heslo
 new_password	Nové heslo
 confirm_new_password	Potvrďte nové heslo
@@ -196,7 +206,7 @@ err_call	Hovor se nepodařilo spojit ani udržet.
 err_file	Soubor se nepodařilo odeslat, přijmout ani uložit.
 err_picture	Obrázek se nepodařilo přečíst.
 err_invite	Tuto pozvánku se nepodařilo přečíst.
-err_identity	Vaši identitu se nepodařilo otevřít ani uložit.
+err_identity	Váš účet se nepodařilo otevřít ani uložit.
 err_security	Bezpečnostní kontrola selhala.
 err_network	Nepodařilo se spojit se sítí GhalBol.
 err_message	Zprávu se nepodařilo zpracovat.
@@ -211,10 +221,10 @@ msg_app_namespace_required	Jmenný prostor aplikace je povinný.
 msg_invalid_app_namespace	Neplatný jmenný prostor aplikace.
 msg_too_many_unlock_attempts	Příliš mnoho pokusů o odemknutí. Zkuste to znovu za chvíli.
 msg_wrong_password	Nesprávné heslo, nebo jsou uložená data poškozená.
-msg_key_other_identity	Tento soukromý klíč patří k jiné identitě.
-msg_identity_deleted	Identita byla z tohoto zařízení smazána
+msg_key_other_identity	Tento soukromý klíč patří k jinému účtu.
+msg_identity_deleted	Účet byl z tohoto zařízení smazán
 msg_not_a_copy	Tento soubor není účet GhalBol.
-msg_reveal_key_warning	Kdokoli s tímto klíčem může tuto identitu ovládat.
+msg_reveal_key_warning	Kdokoli s tímto klíčem může tento účet ovládat.
 msg_password_changed	Heslo změněno. Exportujte novou zálohu. Starší zálohy dál používají staré heslo.
 msg_enter_current_and_new	Zadejte současné heslo a nové heslo.
 msg_passwords_do_not_match	Nové heslo a potvrzení se neshodují.

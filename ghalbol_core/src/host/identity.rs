@@ -413,13 +413,26 @@ pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String
     require_app_password(password)?;
     unlock(app_namespace, password)?;
     forget_aside(app_namespace);
+    let language = ui_locale(app_namespace);
     crate::delete_stored_identity_v1(&cfg(app_namespace)).map_err(|e| e.to_string())?;
+    keep_language(app_namespace, language);
     super::drop_google_copy(app_namespace);
     // Else the next start would bring the deleted identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     crate::android_biometric::on_identity_removed(app_namespace);
     lock();
     Ok(())
+}
+
+/// The language was chosen for this device: it outlasts the account whose settings held it. An account
+/// that brought one of its own keeps that.
+fn keep_language(app_namespace: &str, language: Option<String>) {
+    let Some(language) = language.filter(|_| ui_locale(app_namespace).is_none()) else {
+        return;
+    };
+    if let Err(e) = set_ui_locale(app_namespace, &language) {
+        crate::flow_log::warn("Storage", format!("the language is not saved: {e}"));
+    }
 }
 
 /// Start anew without the password: `open` makes or opens another account. The one of this device
@@ -430,6 +443,7 @@ pub fn start_over(
     open: impl FnOnce() -> Result<UnlockedSession, String>,
 ) -> Result<UnlockedSession, String> {
     let cfg = cfg(app_namespace);
+    let language = ui_locale(app_namespace);
     lock();
     crate::storage::put_identity_aside_v1(&cfg).map_err(|e| e.to_string())?;
     let session = match open() {
@@ -439,6 +453,7 @@ pub fn start_over(
             return Err(e);
         }
     };
+    keep_language(app_namespace, language);
     // Else the next start could bring the old identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg).map_err(|e| e.to_string())?;
     crate::android_biometric::on_identity_removed(app_namespace);
@@ -615,7 +630,7 @@ pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, Stri
         .map_err(|e| e.to_string())?;
     forget_unlock_attempts(app_namespace);
     Ok(format!(
-        "Anyone with this key can control this identity.\n\nAlgorithm: {}\n\n{hex}",
+        "Anyone with this key can control this account.\n\nAlgorithm: {}\n\n{hex}",
         algo.wire_id()
     ))
 }
@@ -642,6 +657,18 @@ pub fn change_password(
     install_unlocked(app_namespace, ident)?;
     super::account_copy::relock_google_copy(app_namespace);
     Ok(())
+}
+
+/// The password was changed, but nobody was told: the app was stopped right after it.
+pub fn password_change_untold(app_namespace: &str) -> bool {
+    crate::storage::password_change_untold_v1(&cfg(app_namespace)).unwrap_or(false)
+}
+
+/// The person knows that the password is changed.
+pub fn password_change_told(app_namespace: &str) {
+    if let Err(e) = preferences_v1::untold_lock_set(&cfg(app_namespace), None) {
+        crate::flow_log::warn("Storage", format!("the message about the password stays: {e}"));
+    }
 }
 
 pub use crate::android_biometric::NoFingerprint;

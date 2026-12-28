@@ -68,7 +68,7 @@ press_back_again_exit	Ýttu aftur á Til baka til að hætta
 added	Tengilið bætt við
 saved_prefix	Vistað
 hint_unlock	Sláðu inn lykilorðið til að opna þetta tæki.
-hint_unlock_long	Sláðu inn lykilorðið til að opna þetta tæki. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
+hint_unlock_long	Sláðu inn lykilorðið til að opna þetta tæki. Lykilorð forritsins dulkóðar reikninginn þinn á þessu tæki og er aldrei sent á netþjón.
 hint_create	Veldu lykilorð.
 no_reset	Enginn getur endurstillt lykilorðið þitt, ekki einu sinni við.
 log_out_body	Skilaboð og símtöl berast ekki í þetta tæki fyrr en þú slærð lykilorðið aftur inn. Engu er eytt.
@@ -79,8 +79,8 @@ password_hint	Lykilorð
 private_key_hex	Einkalykill (sextándakerfi)
 unlock_with_biometrics	Opna með fingrafari
 forgot_password	Gleymdirðu lykilorðinu?
-delete_identity	Eyða auðkenni af þessu tæki
-delete_identity_warning	Þetta eyðir auðkenninu þínu af þessu tæki. Án einkalykilsins og reikniritsins er aldrei aftur hægt að opna skilaboðin þín og tengiliði. Vistaðu fyrst lykilinn og reikniritið.
+delete_identity	Eyða reikningi af þessu tæki
+delete_identity_warning	Þetta eyðir reikningnum þínum af þessu tæki. Án einkalykilsins og reikniritsins er aldrei aftur hægt að opna skilaboðin þín og tengiliði. Vistaðu fyrst lykilinn og reikniritið.
 still_unlocking	Enn að opna…
 unlocking	Opnar…
 locked_hint	Sláðu inn lykilorðið til að sýna spjallið. Nettengingin helst virk.
@@ -143,6 +143,16 @@ nav_language	Tungumál — birtingarmál forritsins
 nav_log	Atvikaskrá — greining á lotu
 nav_about	Staða og Um
 language_body	Veldu tungumál forritsins.
+region_world	Heimurinn
+region_india	Indland
+region_south_asia	Suður-Asía
+region_east_asia	Austur-Asía
+region_southeast_asia	Suðaustur-Asía
+region_central_asia	Mið-Asía
+region_middle_east	Mið-Austurlönd
+region_europe	Evrópa
+region_africa	Afríka
+region_americas	Ameríka
 current_password	Núverandi lykilorð
 new_password	Nýtt lykilorð
 confirm_new_password	Staðfesta nýtt lykilorð
@@ -180,7 +190,7 @@ err_call	Ekki tókst að tengja símtalið eða halda því áfram.
 err_file	Ekki var hægt að senda, taka á móti eða vista skrána.
 err_picture	Ekki var hægt að lesa myndina.
 err_invite	Ekki var hægt að lesa þetta boð.
-err_identity	Ekki var hægt að opna eða vista auðkennið þitt.
+err_identity	Ekki var hægt að opna eða vista reikninginn þinn.
 err_security	Öryggisathugun mistókst.
 err_network	Ekki náðist samband við GhalBol-netið.
 err_message	Ekki var hægt að vinna úr skilaboðunum.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Nafnrými forritsins er áskilið.
 msg_invalid_app_namespace	Ógilt nafnrými forritsins.
 msg_too_many_unlock_attempts	Of margar tilraunir til að opna. Reyndu aftur eftir smástund.
 msg_wrong_password	Rangt lykilorð, eða vistuðu gögnin eru skemmd.
-msg_key_other_identity	Þessi einkalykill tilheyrir öðru auðkenni.
-msg_identity_deleted	Auðkenni eytt af þessu tæki
+msg_key_other_identity	Þessi einkalykill tilheyrir öðrum reikningi.
+msg_identity_deleted	Reikningi eytt af þessu tæki
 msg_not_a_copy	Þessi skrá er ekki GhalBol-reikningur.
-msg_reveal_key_warning	Hver sem hefur þennan lykil getur stjórnað þessu auðkenni.
+msg_reveal_key_warning	Hver sem hefur þennan lykil getur stjórnað þessum reikningi.
 msg_password_changed	Lykilorði breytt. Flyttu út nýtt öryggisafrit. Eldri öryggisafrit nota áfram gamla lykilorðið.
 msg_enter_current_and_new	Sláðu inn núverandi lykilorð og nýtt lykilorð.
 msg_passwords_do_not_match	Nýja lykilorðið og staðfestingin passa ekki saman.

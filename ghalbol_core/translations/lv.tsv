@@ -68,7 +68,7 @@ press_back_again_exit	Nospiediet “Atpakaļ” vēlreiz, lai izietu
 added	Kontakts pievienots
 saved_prefix	Saglabāts
 hint_unlock	Ievadiet paroli, lai atbloķētu šo ierīci.
-hint_unlock_long	Ievadiet paroli, lai atbloķētu šo ierīci. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
+hint_unlock_long	Ievadiet paroli, lai atbloķētu šo ierīci. Lietotnes parole šifrē jūsu kontu šajā ierīcē un nekad netiek sūtīta uz serveri.
 hint_create	Izvēlieties paroli.
 no_reset	Neviens nevar atiestatīt jūsu paroli, pat mēs ne.
 log_out_body	Ziņas un zvani nenonāk šajā ierīcē, līdz atkal ievadāt paroli. Nekas netiek dzēsts.
@@ -79,8 +79,8 @@ password_hint	Parole
 private_key_hex	Privātā atslēga (hex)
 unlock_with_biometrics	Atbloķēt ar pirksta nospiedumu
 forgot_password	Aizmirsāt paroli?
-delete_identity	Dzēst identitāti šajā ierīcē
-delete_identity_warning	Tas dzēsīs jūsu identitāti no šīs ierīces. Bez privātās atslēgas un tās algoritma jūsu ziņas un kontaktus vairs nekad nevarēs atvērt. Vispirms saglabājiet atslēgu un algoritmu.
+delete_identity	Dzēst kontu šajā ierīcē
+delete_identity_warning	Tas dzēsīs jūsu kontu no šīs ierīces. Bez privātās atslēgas un tās algoritma jūsu ziņas un kontaktus vairs nekad nevarēs atvērt. Vispirms saglabājiet atslēgu un algoritmu.
 still_unlocking	Joprojām atbloķē…
 unlocking	Atbloķē…
 locked_hint	Ievadiet paroli, lai parādītu tērzēšanas. Tīkla savienojums saglabājas.
@@ -143,6 +143,16 @@ nav_language	Valoda — šīs lietotnes saskarnes valoda
 nav_log	Lietotnes žurnāls — sesijas diagnostika
 nav_about	Pieejamība un par lietotni
 language_body	Izvēlieties šīs lietotnes valodu.
+region_world	Pasaule
+region_india	Indija
+region_south_asia	Dienvidāzija
+region_east_asia	Austrumāzija
+region_southeast_asia	Dienvidaustrumāzija
+region_central_asia	Vidusāzija
+region_middle_east	Tuvie Austrumi
+region_europe	Eiropa
+region_africa	Āfrika
+region_americas	Amerika
 current_password	Pašreizējā parole
 new_password	Jaunā parole
 confirm_new_password	Apstipriniet jauno paroli
@@ -180,7 +190,7 @@ err_call	Zvanu nevarēja savienot vai turpināt.
 err_file	Failu nevarēja nosūtīt, saņemt vai saglabāt.
 err_picture	Attēlu nevarēja nolasīt.
 err_invite	Šo uzaicinājumu nevarēja nolasīt.
-err_identity	Jūsu identitāti nevarēja atvērt vai saglabāt.
+err_identity	Jūsu kontu nevarēja atvērt vai saglabāt.
 err_security	Drošības pārbaude neizdevās.
 err_network	Nevarēja sasniegt GhalBol tīklu.
 err_message	Ziņu nevarēja apstrādāt.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Nepieciešama lietotnes nosaukumvieta.
 msg_invalid_app_namespace	Nederīga lietotnes nosaukumvieta.
 msg_too_many_unlock_attempts	Pārāk daudz atbloķēšanas mēģinājumu. Drīz mēģiniet vēlreiz.
 msg_wrong_password	Nepareiza parole, vai arī saglabātie dati ir bojāti.
-msg_key_other_identity	Šī privātā atslēga pieder citai identitātei.
-msg_identity_deleted	Identitāte izdzēsta no šīs ierīces
+msg_key_other_identity	Šī privātā atslēga pieder citam kontam.
+msg_identity_deleted	Konts izdzēsts no šīs ierīces
 msg_not_a_copy	Šis fails nav GhalBol konts.
-msg_reveal_key_warning	Ikviens, kam ir šī atslēga, var pārvaldīt šo identitāti.
+msg_reveal_key_warning	Ikviens, kam ir šī atslēga, var pārvaldīt šo kontu.
 msg_password_changed	Parole nomainīta. Eksportējiet jaunu rezerves kopiju. Vecākās rezerves kopijas joprojām izmanto veco paroli.
 msg_enter_current_and_new	Ievadiet pašreizējo paroli un jaunu paroli.
 msg_passwords_do_not_match	Jaunā parole un apstiprinājums nesakrīt.

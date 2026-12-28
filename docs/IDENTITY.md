@@ -138,6 +138,10 @@ An account that is opened from a file or a key gets that page once too, because 
 - **Import an existing key**, with its algorithm and a new password.
 - **Start with a new account.** The account here is put aside, not deleted: `keystore_v1.aside-<time>.json` and its preferences, locked as they were; chats and contacts keep their own sealed files. This happens only when the new account is made, so Back or closing the app changes nothing (`host::start_over`). When somebody later types the old password on the unlock screen, or uses the old account's key, the two change places. What was put aside of an account goes when that account is open again or deleted.
 
+The app can be stopped between saving a changed password and saying so. The salt of the new lock is noted first (`untold_lock` in the preferences); if the next start finds that lock and nobody was told, the unlock screen says that the password is changed.
+
+The chosen language belongs to the device: it stays after the account is deleted or put aside.
+
 Whoever forgot the password but opens the app with the fingerprint finds **Forgot password?** on **Change password** and **Private key** in Settings: the phone asks for the fingerprint, and the password comes back into its field.
 
 ## Export and import

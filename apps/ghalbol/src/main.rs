@@ -45,6 +45,7 @@ mod link_text;
 mod menu_row;
 mod nav_bar;
 mod pane_divider;
+mod rail;
 mod voice_bar;
 mod emoji_grid;
 #[cfg(test)]
@@ -216,6 +217,9 @@ pub struct App {
     window_w: f64,
     #[rust]
     shell_split: bool,
+    /// Width of the side rail, as laid out.
+    #[rust(176.0)]
+    rail_w: f64,
     /// Width of the chat list beside an open room, as laid out.
     #[rust]
     list_w: f64,
@@ -478,12 +482,12 @@ impl AppMain for App {
             let primary = if exists {
                 "Unlock"
             } else {
-                "Create identity"
+                "Start with a new account"
             };
             let hint = if exists {
                 "Enter your password to unlock this device."
             } else {
-                "Choose a password. This creates a device identity on this computer."
+                "Choose a password."
             };
             script_eval!(vm, {
                 mod.state = {

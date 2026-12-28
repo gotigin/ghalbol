@@ -314,7 +314,7 @@ impl App {
         for lang in found {
             if lang.region != last_region {
                 last_region = lang.region;
-                let region = lang.region.to_string();
+                let region = i18n::tr(lang.region);
                 script_eval!(cx, {
                     mod.state.languages.push({ code: "" name: #(region) sign: "" on: false })
                     true
@@ -652,6 +652,7 @@ impl App {
             tab_settings_on_l,
         ] = nav;
         self.ui.nav_bar(cx, ids!(bottom_nav_bar)).set_words(cx, bottom);
+        self.fit_rail_words(cx);
         let _ = unlock; // push_identity_copy owns the identity button's words.
         let tx = |k: &str| i18n::phrase(lang, k);
         let (t_download, t_open, t_save, t_unknown) =
@@ -1580,6 +1581,9 @@ impl App {
             self.sync_sheet_body_text(cx, &body);
         }
         if let Some(result) = crate::bg_jobs::take_password_change() {
+            if result.is_ok() && self.page == "password" {
+                host::password_change_told(&self.namespace);
+            }
             let msg = match result {
                 Ok(m) => i18n::shown(&m),
                 Err(e) => crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e)),

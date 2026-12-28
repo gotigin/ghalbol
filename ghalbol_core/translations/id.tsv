@@ -68,7 +68,7 @@ press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
 added	Kontak ditambahkan
 saved_prefix	Disimpan
 hint_unlock	Masukkan kata sandi untuk membuka kunci perangkat ini.
-hint_unlock_long	Masukkan kata sandi untuk membuka kunci perangkat ini. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
+hint_unlock_long	Masukkan kata sandi untuk membuka kunci perangkat ini. Kata sandi aplikasi mengenkripsi akun Anda di perangkat ini dan tidak pernah dikirim ke server.
 hint_create	Pilih kata sandi.
 no_reset	Tidak ada yang bisa mengatur ulang kata sandi Anda, bahkan kami.
 log_out_body	Pesan dan panggilan tidak sampai ke perangkat ini sampai Anda memasukkan kata sandi lagi. Tidak ada yang dihapus.
@@ -79,8 +79,8 @@ password_hint	Kata sandi
 private_key_hex	Kunci pribadi (hex)
 unlock_with_biometrics	Buka dengan sidik jari
 forgot_password	Lupa kata sandi?
-delete_identity	Hapus identitas di perangkat ini
-delete_identity_warning	Ini menghapus identitas Anda dari perangkat ini. Tanpa kunci pribadi dan algoritmanya, pesan dan kontak Anda tidak akan pernah bisa dibuka lagi. Simpan dulu kunci dan algoritmanya.
+delete_identity	Hapus akun di perangkat ini
+delete_identity_warning	Ini menghapus akun Anda dari perangkat ini. Tanpa kunci pribadi dan algoritmanya, pesan dan kontak Anda tidak akan pernah bisa dibuka lagi. Simpan dulu kunci dan algoritmanya.
 still_unlocking	Masih membuka kunci…
 unlocking	Membuka kunci…
 locked_hint	Masukkan kata sandi untuk menampilkan obrolan. Jaringan tetap terhubung.
@@ -143,6 +143,16 @@ nav_language	Bahasa — bahasa tampilan aplikasi ini
 nav_log	Log aplikasi — diagnostik sesi
 nav_about	Ketersediaan dan Tentang
 language_body	Pilih bahasa untuk aplikasi ini.
+region_world	Dunia
+region_india	India
+region_south_asia	Asia Selatan
+region_east_asia	Asia Timur
+region_southeast_asia	Asia Tenggara
+region_central_asia	Asia Tengah
+region_middle_east	Timur Tengah
+region_europe	Eropa
+region_africa	Afrika
+region_americas	Amerika
 current_password	Kata sandi saat ini
 new_password	Kata sandi baru
 confirm_new_password	Konfirmasi kata sandi baru
@@ -180,7 +190,7 @@ err_call	Panggilan tidak dapat tersambung atau berlanjut.
 err_file	File tidak dapat dikirim, diterima, atau disimpan.
 err_picture	Gambar tidak dapat dibaca.
 err_invite	Undangan ini tidak dapat dibaca.
-err_identity	Identitas Anda tidak dapat dibuka atau disimpan.
+err_identity	Akun Anda tidak dapat dibuka atau disimpan.
 err_security	Pemeriksaan keamanan gagal.
 err_network	Tidak dapat menjangkau jaringan GhalBol.
 err_message	Pesan tidak dapat diproses.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Namespace aplikasi wajib diisi.
 msg_invalid_app_namespace	Namespace aplikasi tidak valid.
 msg_too_many_unlock_attempts	Terlalu banyak percobaan membuka kunci. Coba lagi sebentar lagi.
 msg_wrong_password	Kata sandi salah, atau data yang tersimpan rusak.
-msg_key_other_identity	Kunci pribadi ini milik identitas lain.
-msg_identity_deleted	Identitas dihapus dari perangkat ini
+msg_key_other_identity	Kunci pribadi ini milik akun lain.
+msg_identity_deleted	Akun dihapus dari perangkat ini
 msg_not_a_copy	File itu bukan akun GhalBol.
-msg_reveal_key_warning	Siapa pun yang memiliki kunci ini dapat mengendalikan identitas ini.
+msg_reveal_key_warning	Siapa pun yang memiliki kunci ini dapat mengendalikan akun ini.
 msg_password_changed	Kata sandi diubah. Ekspor cadangan baru. Cadangan lama tetap memakai kata sandi lama.
 msg_enter_current_and_new	Masukkan kata sandi saat ini dan kata sandi baru.
 msg_passwords_do_not_match	Kata sandi baru dan konfirmasinya tidak cocok.

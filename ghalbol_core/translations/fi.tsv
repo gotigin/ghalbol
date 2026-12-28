@@ -68,7 +68,7 @@ press_back_again_exit	Poistu painamalla Takaisin uudelleen
 added	Yhteystieto lisätty
 saved_prefix	Tallennettu
 hint_unlock	Avaa tämän laitteen lukitus salasanalla.
-hint_unlock_long	Avaa tämän laitteen lukitus salasanalla. Sovelluksen salasana salaa identiteettisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
+hint_unlock_long	Avaa tämän laitteen lukitus salasanalla. Sovelluksen salasana salaa tilisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
 hint_create	Valitse salasana.
 no_reset	Kukaan ei voi palauttaa salasanaasi, emme edes me.
 log_out_body	Viestit ja puhelut eivät tule tälle laitteelle, ennen kuin annat salasanasi uudelleen. Mitään ei poisteta.
@@ -79,8 +79,8 @@ password_hint	Salasana
 private_key_hex	Yksityinen avain (heksa)
 unlock_with_biometrics	Avaa sormenjäljellä
 forgot_password	Unohditko salasanan?
-delete_identity	Poista identiteetti tältä laitteelta
-delete_identity_warning	Tämä poistaa identiteettisi tältä laitteelta. Ilman yksityistä avaintasi ja sen algoritmia viestejäsi ja yhteystietojasi ei voi enää koskaan avata. Tallenna ensin avain ja algoritmi.
+delete_identity	Poista tili tältä laitteelta
+delete_identity_warning	Tämä poistaa tilisi tältä laitteelta. Ilman yksityistä avaintasi ja sen algoritmia viestejäsi ja yhteystietojasi ei voi enää koskaan avata. Tallenna ensin avain ja algoritmi.
 still_unlocking	Avataan yhä…
 unlocking	Avataan…
 locked_hint	Näytä keskustelut antamalla salasana. Verkkoyhteys pysyy päällä.
@@ -143,6 +143,16 @@ nav_language	Kieli — tämän sovelluksen näyttökieli
 nav_log	Sovellusloki — istunnon diagnostiikka
 nav_about	Tavoitettavuus ja tietoja
 language_body	Valitse tämän sovelluksen kieli.
+region_world	Maailma
+region_india	Intia
+region_south_asia	Etelä-Aasia
+region_east_asia	Itä-Aasia
+region_southeast_asia	Kaakkois-Aasia
+region_central_asia	Keski-Aasia
+region_middle_east	Lähi-itä
+region_europe	Eurooppa
+region_africa	Afrikka
+region_americas	Amerikka
 current_password	Nykyinen salasana
 new_password	Uusi salasana
 confirm_new_password	Vahvista uusi salasana
@@ -180,7 +190,7 @@ err_call	Puhelua ei voitu yhdistää tai jatkaa.
 err_file	Tiedostoa ei voitu lähettää, vastaanottaa tai tallentaa.
 err_picture	Kuvaa ei voitu lukea.
 err_invite	Tätä kutsua ei voitu lukea.
-err_identity	Identiteettiäsi ei voitu avata tai tallentaa.
+err_identity	Tiliäsi ei voitu avata tai tallentaa.
 err_security	Turvatarkistus epäonnistui.
 err_network	GhalBol -verkkoon ei saatu yhteyttä.
 err_message	Viestiä ei voitu käsitellä.
@@ -193,10 +203,10 @@ msg_app_namespace_required	Sovelluksen nimiavaruus vaaditaan.
 msg_invalid_app_namespace	Sovelluksen nimiavaruus ei kelpaa.
 msg_too_many_unlock_attempts	Liian monta avausyritystä. Yritä hetken päästä uudelleen.
 msg_wrong_password	Väärä salasana, tai tallennetut tiedot ovat vioittuneet.
-msg_key_other_identity	Tämä yksityinen avain kuuluu toiselle identiteetille.
-msg_identity_deleted	Identiteetti poistettu tältä laitteelta
+msg_key_other_identity	Tämä yksityinen avain kuuluu toiselle tilille.
+msg_identity_deleted	Tili poistettu tältä laitteelta
 msg_not_a_copy	Tiedosto ei ole GhalBol -tili.
-msg_reveal_key_warning	Kuka tahansa, jolla on tämä avain, voi hallita tätä identiteettiä.
+msg_reveal_key_warning	Kuka tahansa, jolla on tämä avain, voi hallita tätä tiliä.
 msg_password_changed	Salasana vaihdettu. Vie uusi varmuuskopio. Vanhat varmuuskopiot käyttävät yhä vanhaa salasanaa.
 msg_enter_current_and_new	Anna nykyinen salasana ja uusi salasana.
 msg_passwords_do_not_match	Uusi salasana ja vahvistus eivät täsmää.
