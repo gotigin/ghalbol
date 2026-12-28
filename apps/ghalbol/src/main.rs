@@ -676,9 +676,13 @@ impl App {
             host::on_call_picture(signal_picture);
             host::on_live_change(signal_live);
             self.join_running_session();
-            // Its `Resume` came before this window listened, and the last one left as hidden.
+            // Its `Resume` came before this window listened, and the last one left as hidden. First
+            // whether it is open: only then does the camera of a call come back with it.
             #[cfg(target_os = "android")]
-            host::set_app_visible(true);
+            {
+                host::set_app_locked(asks_for_password(self.session.is_some(), self.ui_locked));
+                host::set_app_visible(true);
+            }
             self.push_identity_copy(cx);
             self.apply_language(cx);
             self.show_joined_session(cx);

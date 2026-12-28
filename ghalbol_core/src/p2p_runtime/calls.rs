@@ -317,6 +317,7 @@ pub fn p2p_call_status(_config: &Value) -> Value {
             "incoming": true,
             "phase": "incoming_ringing",
             "call_id": call_id,
+            "invited_video": call_state::peer_call_video_enabled(&pk),
             "peer_public_key_hex": pk,
             "ring_age_ms": ring_age_ms,
             "voice_active": voice_active,
