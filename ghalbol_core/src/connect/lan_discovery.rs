@@ -1,6 +1,6 @@
 //! mDNS LAN discovery via `mdns-sd` (`_ghalbol._tcp.local`).
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::net::{IpAddr, Ipv4Addr};
 use std::sync::Weak;
 use std::time::Duration;
@@ -45,21 +45,19 @@ struct Presence {
 }
 
 pub struct LanDiscovery {
-    contacts: Vec<SessionPeer>,
+    contacts: HashSet<SessionPeer>,
     presence: Option<Presence>,
 }
 
 impl LanDiscovery {
     /// Silent until [`Self::appear`].
     pub fn new() -> Self {
-        Self { contacts: Vec::new(), presence: None }
+        Self { contacts: HashSet::new(), presence: None }
     }
 
     pub fn register_contact(&mut self, identity_wire: &str) -> Result<(), String> {
         let wire = crate::public_key_util::normalize_contact_identity_wire(identity_wire)?;
-        if !self.contacts.contains(&wire) {
-            self.contacts.push(wire);
-        }
+        self.contacts.insert(wire);
         Ok(())
     }
 
@@ -157,7 +155,7 @@ impl LanDiscovery {
 }
 
 fn found(
-    contacts: &[SessionPeer],
+    contacts: &HashSet<SessionPeer>,
     seen: &mut HashMap<SessionPeer, Seen>,
     fullname: &str,
     host: String,
@@ -248,7 +246,7 @@ mod tests {
         };
         let mut seen = HashMap::new();
         let find = |seen: &mut _, name: &str, port| {
-            found(&contacts, seen, name, "10.0.0.8".into(), port)
+            found(&contacts.iter().cloned().collect(), seen, name, "10.0.0.8".into(), port)
         };
         let at = |port| {
             let (peer, host) = (contacts[1].clone(), "10.0.0.8".into());

@@ -49,6 +49,7 @@ impl App {
         ] {
             if self.ui.button(cx, id).clicked(actions) && self.filter != filter {
                 self.filter = filter;
+                self.lists.chats = Default::default();
                 self.ui.view(cx, ids!(roster_list)).set_scroll_pos(cx, dvec2(0.0, 0.0));
                 self.roster_ver = u64::MAX;
                 self.refresh_roster(cx);

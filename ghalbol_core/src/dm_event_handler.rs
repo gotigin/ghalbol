@@ -459,11 +459,39 @@ pub(crate) fn restore_preview(ns: &str, public_key_hex: &str, unread: bool) {
     }
 }
 
+/// [`restore_preview`] for many contacts at once, without unread messages.
+pub(crate) fn restore_previews(ns: &str, public_keys_hex: &[&str]) {
+    if public_keys_hex.is_empty() {
+        return;
+    }
+    let chats = match crate::dm_transcript_store::read_chats(ns) {
+        Ok(chats) => chats,
+        Err(e) => return flow_log::warn("DM/store", format!("previews not restored: {e}")),
+    };
+    if chats.get(ns).and_then(Value::as_object).is_none_or(|chats| chats.is_empty()) {
+        return;
+    }
+    let previews: Vec<_> = public_keys_hex
+        .iter()
+        .filter_map(|key| {
+            let rows = crate::dm_transcript_store::merged_lines(&chats, ns, &[key.to_string()], None);
+            let (text, at) = newest_of(rows)?;
+            Some((*key, text, at.unwrap_or_else(crate::contacts_v1::now_ms)))
+        })
+        .collect();
+    if let Err(e) = crate::contacts_v1::restore_previews(ns, &previews) {
+        flow_log::warn("DM/store", format!("previews not restored: {e}"));
+    }
+}
+
 /// What the chat list shows of a chat's newest message, and its time.
 fn newest_message(ns: &str, conv_key: &str) -> Result<Option<(String, Option<i64>)>, String> {
-    let view = crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1))
-        .map_err(|e| e.to_string())?;
-    Ok(view.lines.into_iter().next().map(|l| {
+    let rows = crate::dm_transcript_store::load_merged(ns, &[conv_key.to_string()], None).map_err(|e| e.to_string())?;
+    Ok(newest_of(rows))
+}
+
+fn newest_of(rows: Vec<crate::dm_transcript_store::StoredChatLine>) -> Option<(String, Option<i64>)> {
+    crate::chat_about::shown(rows).lines.pop().map(|l| {
         let text = match (l.line.msg_kind.as_str(), &l.line.file_name) {
             (crate::chat_about::DELETED, _) => crate::chat_about::DELETED_TEXT.to_string(),
             (_, Some(name)) => {
@@ -472,7 +500,7 @@ fn newest_message(ns: &str, conv_key: &str) -> Result<Option<(String, Option<i64
             _ => l.line.text,
         };
         (text, l.line.created_at_ms)
-    }))
+    })
 }
 
 /// Keep one part of a chat that `sender` sends again because we asked. True if it was one.
