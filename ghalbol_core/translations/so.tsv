@@ -444,13 +444,15 @@ copy_delete_waits	Telefoonkaagu wuxuu tirtiraa koobigii hore ee Google marka uu 
 copy_delete_done	Koobigii hore ee Google waa la tirtiray.
 contacts_export	Dhoofi xiriirada
 contacts_import	Soo geli xiriirada
-contacts_export_body	Xiriiradaada u qaado akoon cusub. Faylku wuxuu hayaa magacyadooda, sida loola xiriiro iyo cidda aad xannibtay. Ma hayo fariimo iyo wax furaya akoonkaaga toona.\n\nU dooro faylka eray sir ah. Koodhka soo celinta ee akoonkan ayaa sidoo kale furaya.
+contacts_export_body	Xiriiradaada u qaado akoon cusub. Faylku wuxuu hayaa magacyadooda, sida loola xiriiro iyo cidda aad xannibtay. Ma hayo fariimo iyo wax furaya akoonkaaga toona.
+contacts_plain_body	Qof kasta oo haysta faylkan wuu arki karaa xiriiradaada.
+contacts_locked_body	U dooro faylka eray sir ah. Furaha gaarka ah ee akoonkan ayaa sidoo kale furaya.
 contacts_saved	Xiriirada faylka ku jira: {n}. Akoonkaaga cusub, fur Dejinta oo dooro “{import}”.
 contacts_import_body	Dooro fayl lagu sameeyay “{export}”. Magacyada aad horeba halkan ugu haysato sidooda ayay ahaanayaan.
-contacts_open_body	Geli erayga sirta ah ee faylkan, ama koodhka soo celinta ee akoonka uu ka yimid.
+contacts_open_body	Geli erayga sirta ah ee faylkan, ama furaha gaarka ah ee akoonka uu ka yimid.
 contacts_done	Xiriirada la daray: {n}. Horeba halkan u joogay: {m}.
 contacts_new_person	Xiriiradaadu waxay garanayaan oo keliya akoonkaagii hore. U qor oo u sheeg cidda aad tahay: waxay arkayaan qof cusub, oo ay ku dari karaan.
-contacts_first	Si aad xiriiradaada u qaadato, marka hore dib u noqo, fur akoonkaagii hore oo Dejinta ka dooro “{export}”. Tani waxay u baahan tahay eraygiisa sirta ah ama koodhkiisa soo celinta.
+contacts_first	Si aad xiriiradaada u qaadato, marka hore dib u noqo, fur akoonkaagii hore oo Dejinta ka dooro “{export}”. Tani waxay u baahan tahay eraygiisa sirta ah ama furihiisa gaarka ah.
 msg_not_contacts_file	Faylkaas ma hayo xiriiro GhalBol ah.
 old_ask	Soo celi fariimihii hore
 old_ask_body	Ma lumisay fariimaha sheekadan, tusaale ahaan maxaa yeelay app-ka ayaad mar kale rakibtay? Qofka kale ayaa kuu soo diri kara haddii uu oggolaado. Sawirrada iyo fariimaha codka ma soo noqdaan. Fariimaha aad adiga oo keliya iska tirtirtay waxay soo noqdaan oo keliya marka app-ka mar kale la rakibo.

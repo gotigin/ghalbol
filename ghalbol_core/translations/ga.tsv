@@ -422,13 +422,15 @@ copy_delete_waits	Scriosann d'fhón an tseanchóip ag Google leis an gcéad chú
 copy_delete_done	Tá an tseanchóip ag Google scriosta.
 contacts_export	Easpórtáil teagmhálaithe
 contacts_import	Iompórtáil teagmhálaithe
-contacts_export_body	Tabhair do theagmhálaithe leat chuig cuntas nua. Tá a n-ainmneacha, conas teagmháil a dhéanamh leo agus cé a bhac tú sa chomhad. Níl aon teachtaireacht ann ná aon rud a osclaíonn do chuntas.\n\nRoghnaigh pasfhocal don chomhad. Osclaíonn cód athshlánaithe an chuntais seo é freisin.
+contacts_export_body	Tabhair do theagmhálaithe leat chuig cuntas nua. Tá a n-ainmneacha, conas teagmháil a dhéanamh leo agus cé a bhac tú sa chomhad. Níl aon teachtaireacht ann ná aon rud a osclaíonn do chuntas.
+contacts_plain_body	Is féidir le haon duine a bhfuil an comhad seo aige do theagmhálaithe a fheiceáil.
+contacts_locked_body	Roghnaigh pasfhocal don chomhad. Osclaíonn eochair phríobháideach an chuntais seo é freisin.
 contacts_saved	Teagmhálaithe sa chomhad: {n}. I do chuntas nua, oscail na Socruithe agus roghnaigh “{import}”.
 contacts_import_body	Roghnaigh comhad a rinneadh le “{export}”. Fanann na hainmneacha atá agat anseo cheana mar atá siad.
-contacts_open_body	Iontráil pasfhocal an chomhaid seo, nó cód athshlánaithe an chuntais ónar tháinig sé.
+contacts_open_body	Iontráil pasfhocal an chomhaid seo, nó eochair phríobháideach an chuntais ónar tháinig sé.
 contacts_done	Teagmhálaithe curtha leis: {n}. Anseo cheana: {m}.
 contacts_new_person	Níl aithne ag do theagmhálaithe ach ar do sheanchuntas. Scríobh chucu agus abair cé tú féin: feiceann siad duine nua, ar féidir leo a chur leis.
-contacts_first	Chun do theagmhálaithe a thabhairt leat, téigh siar ar dtús, oscail do sheanchuntas agus roghnaigh “{export}” sna Socruithe. Tá a phasfhocal nó a chód athshlánaithe ag teastáil chuige sin.
+contacts_first	Chun do theagmhálaithe a thabhairt leat, téigh siar ar dtús, oscail do sheanchuntas agus roghnaigh “{export}” sna Socruithe. Tá a phasfhocal nó a eochair phríobháideach ag teastáil chuige sin.
 msg_not_contacts_file	Níl aon teagmhálaithe GhalBol sa chomhad sin.
 old_ask	Faigh seanteachtaireachtaí ar ais
 old_ask_body	Ar chaill tú teachtaireachtaí an chomhrá seo, mar shampla toisc gur shuiteáil tú an aip arís? Is féidir leis an duine eile iad a sheoladh chugat má aontaíonn sé. Ní thagann grianghraif ná teachtaireachtaí gutha ar ais. Ní thagann teachtaireachtaí a scrios tú duit féin amháin ar ais ach amháin tar éis an aip a shuiteáil arís.

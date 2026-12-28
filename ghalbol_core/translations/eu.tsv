@@ -444,13 +444,15 @@ copy_delete_waits	Zure telefonoak Googleko kopia zaharra hurrengo babeskopiareki
 copy_delete_done	Googleko kopia zaharra ezabatu da.
 contacts_export	Esportatu kontaktuak
 contacts_import	Inportatu kontaktuak
-contacts_export_body	Eraman zure kontaktuak kontu berri batera. Fitxategiak haien izenak, haiekin nola harremanetan jarri eta nor blokeatu duzun dauka. Ez dauka mezurik, ezta zure kontua irekitzen duen ezer ere.\n\nAukeratu pasahitz bat fitxategiarentzat. Kontu honen berreskuratze-kodeak ere irekitzen du.
+contacts_export_body	Eraman zure kontaktuak kontu berri batera. Fitxategiak haien izenak, haiekin nola harremanetan jarri eta nor blokeatu duzun dauka. Ez dauka mezurik, ezta zure kontua irekitzen duen ezer ere.
+contacts_plain_body	Fitxategi hau duen edonork ikus ditzake zure kontaktuak.
+contacts_locked_body	Aukeratu pasahitz bat fitxategiarentzat. Kontu honen gako pribatuak ere irekitzen du.
 contacts_saved	Kontaktuak fitxategian: {n}. Zure kontu berrian, ireki Ezarpenak eta aukeratu “{import}”.
 contacts_import_body	Aukeratu “{export}” erabiliz egindako fitxategi bat. Hemen dagoeneko dituzun izenak dauden bezala geratzen dira.
-contacts_open_body	Sartu fitxategi honen pasahitza, edo jatorrizko kontuaren berreskuratze-kodea.
+contacts_open_body	Sartu fitxategi honen pasahitza, edo jatorrizko kontuaren gako pribatua.
 contacts_done	Gehitutako kontaktuak: {n}. Lehendik hemen: {m}.
 contacts_new_person	Zure kontaktuek kontu zaharra baino ez dute ezagutzen. Idatzi haiei eta esan nor zaren: pertsona berri bat ikusten dute, gehi dezaketena.
-contacts_first	Kontaktuak eramateko, lehenik itzuli atzera, ireki kontu zaharra eta aukeratu “{export}” Ezarpenetan. Haren pasahitza edo berreskuratze-kodea behar da.
+contacts_first	Kontaktuak eramateko, lehenik itzuli atzera, ireki kontu zaharra eta aukeratu “{export}” Ezarpenetan. Haren pasahitza edo gako pribatua behar da.
 msg_not_contacts_file	Fitxategi horrek ez dauka GhalBol kontakturik.
 old_ask	Berreskuratu mezu zaharrak
 old_ask_body	Txat honetako mezuak galdu dituzu, adibidez aplikazioa berriro instalatu duzulako? Beste pertsonak bidal diezazkizuke, ados badago. Argazkiak eta ahots-mezuak ez dira itzultzen. Zuretzat bakarrik ezabatu zenituen mezuak aplikazioa berriro instalatu ondoren bakarrik itzultzen dira.

@@ -444,13 +444,15 @@ copy_delete_waits	你的手机会在下次备份时删除 Google 上的旧副本
 copy_delete_done	Google 上的旧副本已删除。
 contacts_export	导出联系人
 contacts_import	导入联系人
-contacts_export_body	把联系人带到新账号。文件包含他们的名称、联系他们的方式，以及你屏蔽了谁。文件不含消息，也不含任何能打开你账号的内容。\n\n请为文件选择密码。这个账号的恢复码也能打开它。
+contacts_export_body	把联系人带到新账号。文件包含他们的名称、联系他们的方式，以及你屏蔽了谁。文件不含消息，也不含任何能打开你账号的内容。
+contacts_plain_body	拥有这个文件的任何人都能看到你的联系人。
+contacts_locked_body	请为文件选择密码。这个账号的私钥也能打开它。
 contacts_saved	文件中的联系人：{n}。在新账号中打开设置，然后选择“{import}”。
 contacts_import_body	选择用“{export}”创建的文件。这里已有的名称会保持不变。
-contacts_open_body	输入这个文件的密码，或创建它的账号的恢复码。
+contacts_open_body	输入这个文件的密码，或创建它的账号的私钥。
 contacts_done	已添加联系人：{n}。原本就在这里：{m}。
 contacts_new_person	你的联系人只认识你的旧账号。请给他们发消息并说明你是谁：他们看到的是一个新的人，可以把你添加进来。
-contacts_first	要带走联系人，请先返回，打开旧账号，然后在设置中选择“{export}”。这需要它的密码或恢复码。
+contacts_first	要带走联系人，请先返回，打开旧账号，然后在设置中选择“{export}”。这需要它的密码或私钥。
 msg_not_contacts_file	那个文件没有 GhalBol 联系人。
 old_ask	找回旧消息
 old_ask_body	这个聊天的消息丢失了吗，例如因为您重新安装了应用？对方同意的话，可以把它们发给您。照片和语音消息不会回来。您只为自己删除的消息，只有在重新安装应用之后才会回来。

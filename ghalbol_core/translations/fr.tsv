@@ -444,13 +444,15 @@ copy_delete_waits	Votre téléphone supprime l’ancienne copie chez Google lors
 copy_delete_done	L’ancienne copie chez Google est supprimée.
 contacts_export	Exporter les contacts
 contacts_import	Importer des contacts
-contacts_export_body	Emportez vos contacts vers un nouveau compte. Le fichier contient leurs noms, comment les joindre et qui vous avez bloqué. Il ne contient aucun message ni rien qui ouvre votre compte.\n\nChoisissez un mot de passe pour le fichier. Le code de récupération de ce compte l’ouvre aussi.
+contacts_export_body	Emportez vos contacts vers un nouveau compte. Le fichier contient leurs noms, comment les joindre et qui vous avez bloqué. Il ne contient aucun message ni rien qui ouvre votre compte.
+contacts_plain_body	Toute personne qui a ce fichier peut voir vos contacts.
+contacts_locked_body	Choisissez un mot de passe pour le fichier. La clé privée de ce compte l’ouvre aussi.
 contacts_saved	Contacts dans le fichier : {n}. Dans votre nouveau compte, ouvrez les Réglages et choisissez « {import} ».
 contacts_import_body	Choisissez un fichier créé avec « {export} ». Les noms que vous avez déjà ici restent tels quels.
-contacts_open_body	Entrez le mot de passe de ce fichier, ou le code de récupération du compte dont il provient.
+contacts_open_body	Entrez le mot de passe de ce fichier, ou la clé privée du compte dont il provient.
 contacts_done	Contacts ajoutés : {n}. Déjà présents : {m}.
 contacts_new_person	Vos contacts ne connaissent que votre ancien compte. Écrivez-leur et dites qui vous êtes : ils voient une nouvelle personne, qu’ils peuvent ajouter.
-contacts_first	Pour emporter vos contacts, revenez d’abord en arrière, ouvrez votre ancien compte et choisissez « {export} » dans les Réglages. Il faut son mot de passe ou son code de récupération.
+contacts_first	Pour emporter vos contacts, revenez d’abord en arrière, ouvrez votre ancien compte et choisissez « {export} » dans les Réglages. Il faut son mot de passe ou sa clé privée.
 msg_not_contacts_file	Ce fichier ne contient aucun contact GhalBol.
 old_ask	Récupérer les anciens messages
 old_ask_body	Avez-vous perdu les messages de cette discussion, par exemple en réinstallant l'application ? L'autre personne peut vous les envoyer si elle est d'accord. Les photos et les messages vocaux ne reviennent pas. Les messages que vous aviez supprimés seulement pour vous ne reviennent qu'après une réinstallation de l'application.

@@ -422,13 +422,15 @@ copy_delete_waits	Ihr Telefon löscht die alte Kopie bei Google mit dem nächste
 copy_delete_done	Die alte Kopie bei Google ist gelöscht.
 contacts_export	Kontakte exportieren
 contacts_import	Kontakte importieren
-contacts_export_body	Nehmen Sie Ihre Kontakte in ein neues Konto mit. Die Datei enthält ihre Namen, wie sie zu erreichen sind und wen Sie blockiert haben. Sie enthält keine Nachrichten und nichts, was Ihr Konto öffnet.\n\nWählen Sie ein Passwort für die Datei. Der Wiederherstellungscode dieses Kontos öffnet sie auch.
+contacts_export_body	Nehmen Sie Ihre Kontakte in ein neues Konto mit. Die Datei enthält ihre Namen, wie sie zu erreichen sind und wen Sie blockiert haben. Sie enthält keine Nachrichten und nichts, was Ihr Konto öffnet.
+contacts_plain_body	Wer diese Datei hat, kann Ihre Kontakte sehen.
+contacts_locked_body	Wählen Sie ein Passwort für die Datei. Der private Schlüssel dieses Kontos öffnet sie auch.
 contacts_saved	Kontakte in der Datei: {n}. Öffnen Sie im neuen Konto die Einstellungen und wählen Sie „{import}“.
 contacts_import_body	Wählen Sie eine Datei, die mit „{export}“ gemacht wurde. Namen, die Sie hier schon haben, bleiben, wie sie sind.
-contacts_open_body	Geben Sie das Passwort dieser Datei ein oder den Wiederherstellungscode des Kontos, aus dem sie stammt.
+contacts_open_body	Geben Sie das Passwort dieser Datei ein oder den privaten Schlüssel des Kontos, aus dem sie stammt.
 contacts_done	Hinzugefügte Kontakte: {n}. Schon hier: {m}.
 contacts_new_person	Ihre Kontakte kennen nur Ihr altes Konto. Schreiben Sie ihnen und sagen Sie, wer Sie sind: Sie erscheinen dort als neue Person, die man hinzufügen kann.
-contacts_first	Um Ihre Kontakte mitzunehmen, gehen Sie zuerst zurück, öffnen Sie Ihr altes Konto und wählen Sie „{export}“ in den Einstellungen. Dafür brauchen Sie sein Passwort oder seinen Wiederherstellungscode.
+contacts_first	Um Ihre Kontakte mitzunehmen, gehen Sie zuerst zurück, öffnen Sie Ihr altes Konto und wählen Sie „{export}“ in den Einstellungen. Dafür brauchen Sie sein Passwort oder seinen privaten Schlüssel.
 msg_not_contacts_file	Diese Datei enthält keine GhalBol-Kontakte.
 old_ask	Alte Nachrichten zurückholen
 old_ask_body	Sind die Nachrichten dieses Chats weg, zum Beispiel weil du die App neu installiert hast? Die andere Person kann sie dir schicken, wenn sie zustimmt. Fotos und Sprachnachrichten kommen nicht zurück. Nachrichten, die du nur bei dir gelöscht hast, kommen nur nach einer Neuinstallation der App zurück.

@@ -1,11 +1,14 @@
 //! A file with the person's contacts, to take them to another account. `docs/ACCOUNT_COPY.md`.
 //!
-//! `GBCONT1\0` and then parts as in [`crate::account_copy`]. The contacts are sealed with a key made
+//! Plain or locked, as the person chooses. The plain one is JSON that anybody can read.
+//!
+//! The locked one is `GBCONT1\0` and then parts as in [`crate::account_copy`]. The contacts are sealed with a key made
 //! for this one file. The file holds that key twice: [`LOCK`] opens with the password chosen for the
 //! file, and [`OWNER`] with the key of the account that made it, so the private key and its algorithm
-//! open everything that is the person's, here too. No key of the account itself is in the file, and
+//! open everything that is the person's, here too. No key of the account itself is in either file, and
 //! nothing that says whose it is.
 
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
@@ -13,6 +16,7 @@ use crate::account_copy::{open_json, read_parts, seal_json, write_parts};
 use crate::contacts_v1::SavedContact;
 use crate::keystore_v1::{self, KeystoreV1};
 use crate::local_store::StoreKey;
+use crate::public_key_util::normalize_contact_identity_wire;
 use crate::{DecryptedIdentity, IdentityAlgorithm};
 
 const MAGIC: &[u8; 8] = b"GBCONT1\0";
@@ -27,6 +31,41 @@ pub const MAX_BYTES: usize = 1024 * 1024;
 
 pub(crate) const NOT_CONTACTS: &str = "That file holds no GhalBol contacts.";
 const WRONG_PASSWORD: &str = "Wrong password, or the saved data is damaged.";
+
+/// The plain file. Unknown fields are ignored; a file of another version is refused.
+#[derive(Serialize, Deserialize)]
+struct Plain {
+    ghalbol_contacts: u32,
+    contacts: Vec<PlainPerson>,
+}
+
+const PLAIN_VERSION: u32 = 1;
+
+#[derive(Serialize, Deserialize)]
+struct PlainPerson {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    name: Option<String>,
+    public_key: String,
+    /// False for somebody who was blocked without having been added.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    added: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    blocked: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    hide_address: bool,
+}
+
+fn yes() -> bool {
+    true
+}
+
+fn is_true(b: &bool) -> bool {
+    *b
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
+}
 
 /// What goes into the file, and all that is read from one: who it is, their name, whether they are
 /// added or blocked, and "Hide my address".
@@ -61,13 +100,60 @@ pub(crate) fn write(owner: &DecryptedIdentity, people: &[SavedContact], password
     Ok(file)
 }
 
+pub(crate) fn write_plain(people: Vec<SavedContact>) -> Result<Vec<u8>, String> {
+    let contacts = people
+        .into_iter()
+        .map(|c| PlainPerson {
+            name: c.display_alias,
+            public_key: c.public_key_hex,
+            added: c.is_known,
+            blocked: c.is_blocked,
+            hide_address: c.hide_address,
+        })
+        .collect();
+    let file = serde_json::to_vec_pretty(&Plain { ghalbol_contacts: PLAIN_VERSION, contacts }).map_err(|e| e.to_string())?;
+    if file.len() > MAX_BYTES {
+        return Err("contacts file exceeds size limit".into());
+    }
+    Ok(file)
+}
+
+/// All of a plain file, or an error when anything in it is not as it should be: somebody may have
+/// changed it, or made it to deceive.
+pub(crate) fn read_plain(file: &[u8]) -> Result<Vec<SavedContact>, String> {
+    // Some editors put a byte order mark in front.
+    let file = file.strip_prefix(b"\xef\xbb\xbf").unwrap_or(file);
+    let plain: Plain = serde_json::from_slice(file).map_err(|_| NOT_CONTACTS)?;
+    if plain.ghalbol_contacts != PLAIN_VERSION || file.len() > MAX_BYTES {
+        return Err(NOT_CONTACTS.into());
+    }
+    let read = |c: PlainPerson| {
+        Ok(SavedContact {
+            display_alias: c.name.as_deref().and_then(crate::preferences_v1::sanitize_peer_display_alias),
+            is_known: c.added,
+            is_blocked: c.blocked,
+            hide_address: c.hide_address,
+            ..SavedContact::unknown(normalize_contact_identity_wire(&c.public_key).map_err(|_| NOT_CONTACTS)?)
+        })
+    };
+    let all = plain.contacts.into_iter().map(read).collect::<Result<Vec<_>, String>>()?;
+    Ok(people(all))
+}
+
+pub(crate) fn is_locked(file: &[u8]) -> bool {
+    file.starts_with(MAGIC)
+}
+
 fn part(file: &[u8], kind: u8) -> Result<&[u8], String> {
     let parts = read_parts(MAGIC, file).ok_or(NOT_CONTACTS)?;
     Ok(parts.into_iter().find(|(k, _)| *k == kind).ok_or(NOT_CONTACTS)?.1)
 }
 
-/// An error for a file that no password could open.
+/// An error for a file that holds no contacts, whatever password somebody has.
 pub(crate) fn check(file: &[u8]) -> Result<(), String> {
+    if !is_locked(file) {
+        return read_plain(file).map(|_| ());
+    }
     part(file, LOCK).and(part(file, PEOPLE)).map(|_| ())
 }
 
@@ -86,9 +172,8 @@ pub(crate) fn open_as_owner(file: &[u8], owner: &DecryptedIdentity) -> Option<Re
     Some(read_people(file, &file_key))
 }
 
-/// Open it with its password, or with the private key of the account that made it.
+/// Open a locked file with its password, or with the private key of the account that made it.
 pub(crate) fn open(file: &[u8], typed: &str) -> Result<Vec<SavedContact>, String> {
-    check(file)?;
     let lock: KeystoreV1 = serde_json::from_slice(part(file, LOCK)?).map_err(|_| NOT_CONTACTS)?;
     if let Ok((_, file_key)) = lock.unlock_and_name(typed) {
         return read_people(file, &file_key);
@@ -127,30 +212,75 @@ mod tests {
     }
 
     #[test]
-    fn password_private_key_and_the_account_itself_open_the_file() {
-        let owner = account(IdentityAlgorithm::Ed25519);
-        let file = write(&owner, &people(contacts()), "x").unwrap();
-        let key = |of: &DecryptedIdentity| keystore_v1::secret_key_hex_from_identity(of);
-        let text = crate::key_text::write(&key(&owner), owner.algorithm());
-        for back in [open(&file, "x"), open(&file, &text), open(&file, &key(&owner)), open_as_owner(&file, &owner).unwrap()] {
-            let back = back.unwrap();
-            assert_eq!(back.len(), 2, "whoever only wrote stays out");
-            let amina = back.iter().find(|c| c.public_key_hex == AMINA).unwrap();
-            assert_eq!(amina.display_alias.as_deref(), Some("Amina"));
-            assert!(amina.is_known && amina.hide_address && !amina.is_blocked);
-            assert!(amina.last_message_preview.is_none() && amina.last_message_at_ms.is_none() && amina.unread_count == 0);
-            let blocked = back.iter().find(|c| c.public_key_hex == BLOCKED).unwrap();
-            assert!(blocked.is_blocked && !blocked.is_known);
-        }
-        let other = account(IdentityAlgorithm::Secp256k1);
-        assert!(open_as_owner(&file, &other).is_none());
-        for wrong in ["", "app", "xy", &key(&other), &text.replace("ed25519", "secp256k1")] {
-            assert_eq!(open(&file, wrong).unwrap_err(), WRONG_PASSWORD);
+    fn password_private_key_and_the_account_itself_open_a_locked_file() {
+        for algorithm in [IdentityAlgorithm::Secp256k1, IdentityAlgorithm::Ed25519, IdentityAlgorithm::EcdsaP256] {
+            let owner = account(algorithm);
+            let file = write(&owner, &people(contacts()), "x").unwrap();
+            assert!(is_locked(&file) && read_plain(&file).is_err());
+            let key = keystore_v1::secret_key_hex_from_identity(&owner);
+            assert_back(open(&file, "x").unwrap());
+            assert_back(open(&file, &key).unwrap());
+            assert_back(open(&file, &crate::key_text::write(&key, algorithm)).unwrap());
+            assert_back(open_as_owner(&file, &owner).unwrap().unwrap());
+            let other = account(algorithm);
+            assert!(open_as_owner(&file, &other).is_none());
+            for wrong in ["", "app", "xy", &keystore_v1::secret_key_hex_from_identity(&other)] {
+                assert_eq!(open(&file, wrong).unwrap_err(), WRONG_PASSWORD);
+            }
         }
     }
 
+    fn assert_back(back: Vec<SavedContact>) {
+        assert_eq!(back.len(), 2, "whoever only wrote stays out");
+        let amina = back.iter().find(|c| c.public_key_hex == AMINA).unwrap();
+        assert_eq!(amina.display_alias.as_deref(), Some("Amina"));
+        assert!(amina.is_known && amina.hide_address && !amina.is_blocked);
+        assert!(amina.last_message_preview.is_none() && amina.last_message_at_ms.is_none() && amina.unread_count == 0);
+        let blocked = back.iter().find(|c| c.public_key_hex == BLOCKED).unwrap();
+        assert!(blocked.is_blocked && !blocked.is_known);
+    }
+
     #[test]
-    fn the_file_shows_nobody_and_a_damaged_one_is_refused() {
+    fn a_plain_file_is_readable_and_holds_only_people() {
+        let file = write_plain(people(contacts())).unwrap();
+        assert!(!is_locked(&file) && check(&file).is_ok());
+        assert_back(read_plain(&file).unwrap());
+        assert_back(read_plain(&[&b"\xef\xbb\xbf"[..], &file].concat()).unwrap());
+        let expected = json!({ "ghalbol_contacts": 1, "contacts": [
+            { "name": "Amina", "public_key": AMINA, "hide_address": true },
+            { "public_key": BLOCKED, "added": false, "blocked": true },
+        ] });
+        assert_eq!(serde_json::from_slice::<Value>(&file).unwrap(), expected);
+    }
+
+    #[test]
+    fn a_plain_file_that_is_not_in_order_is_refused_whole() {
+        let of = |version: Value, contacts: Value| json!({ "ghalbol_contacts": version, "contacts": contacts }).to_string();
+        let good = json!({ "public_key": AMINA });
+        assert_eq!(read_plain(of(json!(1), json!([good])).as_bytes()).unwrap().len(), 1);
+        for bad in [
+            of(json!(2), json!([good])),
+            of(json!("1"), json!([good])),
+            of(json!(1), json!({})),
+            of(json!(1), json!([good, { "public_key": "02ff" }])),
+            of(json!(1), json!([good, { "name": "Nobody" }])),
+            of(json!(1), json!([{ "public_key": AMINA, "blocked": "yes" }])),
+            of(json!(1), json!([good])) + "x",
+            json!({ "contacts": [good] }).to_string(),
+            "[]".into(),
+            "[".repeat(100_000),
+            String::new(),
+        ] {
+            assert_eq!(read_plain(bad.as_bytes()).unwrap_err(), NOT_CONTACTS, "{}", &bad[..bad.len().min(80)]);
+        }
+        let long = json!([{ "public_key": AMINA, "name": format!("A\n{}", "b".repeat(500)) }]);
+        let name = read_plain(of(json!(1), long).as_bytes()).unwrap().remove(0).display_alias.unwrap();
+        assert!(name.starts_with("A b") && name.len() <= 64, "a name is cut as when it is typed");
+        assert!(read_plain(of(json!(1), json!([{ "public_key": AMINA, "added": false }])).as_bytes()).unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_locked_file_shows_nobody_and_a_damaged_one_is_refused() {
         let owner = account(IdentityAlgorithm::Secp256k1);
         let file = write(&owner, &people(contacts()), "x").unwrap();
         let secret = keystore_v1::secret_key_hex_from_identity(&owner);

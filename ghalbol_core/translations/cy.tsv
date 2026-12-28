@@ -422,13 +422,15 @@ copy_delete_waits	Mae eich ffôn yn dileu'r hen gopi yn Google gyda'i gopi wrth 
 copy_delete_done	Mae'r hen gopi yn Google wedi'i ddileu.
 contacts_export	Allforio cysylltiadau
 contacts_import	Mewnforio cysylltiadau
-contacts_export_body	Ewch â'ch cysylltiadau gyda chi i gyfrif newydd. Mae'r ffeil yn cynnwys eu henwau, sut i'w cyrraedd a phwy rydych wedi'u rhwystro. Nid yw'n cynnwys negeseuon na dim sy'n agor eich cyfrif.\n\nDewiswch gyfrinair i'r ffeil. Mae cod adfer y cyfrif hwn yn ei hagor hefyd.
+contacts_export_body	Ewch â'ch cysylltiadau gyda chi i gyfrif newydd. Mae'r ffeil yn cynnwys eu henwau, sut i'w cyrraedd a phwy rydych wedi'u rhwystro. Nid yw'n cynnwys negeseuon na dim sy'n agor eich cyfrif.
+contacts_plain_body	Gall unrhyw un sydd â'r ffeil hon weld eich cysylltiadau.
+contacts_locked_body	Dewiswch gyfrinair i'r ffeil. Mae allwedd breifat y cyfrif hwn yn ei hagor hefyd.
 contacts_saved	Cysylltiadau yn y ffeil: {n}. Yn eich cyfrif newydd, agorwch y Gosodiadau a dewis “{import}”.
 contacts_import_body	Dewiswch ffeil a wnaed gyda “{export}”. Bydd yr enwau sydd gennych yma eisoes yn aros fel y maent.
-contacts_open_body	Rhowch gyfrinair y ffeil hon, neu god adfer y cyfrif y daw ohono.
+contacts_open_body	Rhowch gyfrinair y ffeil hon, neu allwedd breifat y cyfrif y daw ohono.
 contacts_done	Cysylltiadau a ychwanegwyd: {n}. Yma eisoes: {m}.
 contacts_new_person	Dim ond eich hen gyfrif y mae eich cysylltiadau'n ei adnabod. Ysgrifennwch atynt a dweud pwy ydych chi: maent yn gweld person newydd y gallant ei ychwanegu.
-contacts_first	I fynd â'ch cysylltiadau gyda chi, ewch yn ôl yn gyntaf, agorwch eich hen gyfrif a dewis “{export}” yn y Gosodiadau. Mae angen ei gyfrinair neu ei god adfer.
+contacts_first	I fynd â'ch cysylltiadau gyda chi, ewch yn ôl yn gyntaf, agorwch eich hen gyfrif a dewis “{export}” yn y Gosodiadau. Mae angen ei gyfrinair neu ei allwedd breifat.
 msg_not_contacts_file	Nid yw'r ffeil honno'n cynnwys cysylltiadau GhalBol.
 old_ask	Cael hen negeseuon yn ôl
 old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Dim ond ar ôl gosod yr ap eto y mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.

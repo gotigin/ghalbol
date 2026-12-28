@@ -444,13 +444,15 @@ copy_delete_waits	Telefoningiz Google’dagi eski nusxani keyingi zaxiralashda o
 copy_delete_done	Google’dagi eski nusxa oʻchirildi.
 contacts_export	Kontaktlarni eksport qilish
 contacts_import	Kontaktlarni import qilish
-contacts_export_body	Kontaktlaringizni yangi hisobga oʻzingiz bilan olib keting. Faylda ularning ismlari, ular bilan qanday bogʻlanish va kimni bloklaganingiz bor. Unda xabarlar ham, hisobingizni ochadigan hech narsa ham yoʻq.\n\nFayl uchun parol tanlang. Shu hisobning tiklash kodi ham uni ochadi.
+contacts_export_body	Kontaktlaringizni yangi hisobga oʻzingiz bilan olib keting. Faylda ularning ismlari, ular bilan qanday bogʻlanish va kimni bloklaganingiz bor. Unda xabarlar ham, hisobingizni ochadigan hech narsa ham yoʻq.
+contacts_plain_body	Bu fayl bor har kim kontaktlaringizni koʻra oladi.
+contacts_locked_body	Fayl uchun parol tanlang. Shu hisobning shaxsiy kaliti ham uni ochadi.
 contacts_saved	Fayldagi kontaktlar: {n}. Yangi hisobingizda Sozlamalarni oching va “{import}” ni tanlang.
 contacts_import_body	“{export}” bilan yaratilgan faylni tanlang. Bu yerda allaqachon bor ismlar oʻzgarmaydi.
-contacts_open_body	Shu faylning parolini yoki u kelgan hisobning tiklash kodini kiriting.
+contacts_open_body	Shu faylning parolini yoki u kelgan hisobning shaxsiy kalitini kiriting.
 contacts_done	Qoʻshilgan kontaktlar: {n}. Allaqachon shu yerda: {m}.
 contacts_new_person	Kontaktlaringiz faqat eski hisobingizni biladi. Ularga yozing va kimligingizni ayting: ular qoʻshishi mumkin boʻlgan yangi odamni koʻradi.
-contacts_first	Kontaktlarni olib ketish uchun avval orqaga qayting, eski hisobingizni oching va Sozlamalarda “{export}” ni tanlang. Buning uchun uning paroli yoki tiklash kodi kerak.
+contacts_first	Kontaktlarni olib ketish uchun avval orqaga qayting, eski hisobingizni oching va Sozlamalarda “{export}” ni tanlang. Buning uchun uning paroli yoki shaxsiy kaliti kerak.
 msg_not_contacts_file	U faylda GhalBol kontaktlari yoʻq.
 old_ask	Eski xabarlarni qaytarish
 old_ask_body	Bu suhbatdagi xabarlar yo‘qoldimi, masalan, ilovani qayta o‘rnatganingiz uchun? Boshqa odam rozi bo‘lsa, ularni sizga yuborishi mumkin. Suratlar va ovozli xabarlar qaytmaydi. Faqat o‘zingiz uchun o‘chirgan xabarlaringiz ilova qayta o‘rnatilgandan keyingina qaytadi.
