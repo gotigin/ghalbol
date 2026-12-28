@@ -8,7 +8,7 @@ const NS: &str = "com.ghalbol.debug";
 
 /// The accounts that `password` opens, as `(public key, name)`.
 fn choice(password: &str) -> Vec<(String, String)> {
-    let all = accounts_to_choose(NS, password);
+    let all = accounts_with_password(NS, password);
     assert!(all.is_sorted_by(|a, b| a.used_at_ms >= b.used_at_ms), "the one used last comes first");
     all.into_iter().map(|a| (a.public_key_hex, a.name)).collect()
 }
@@ -38,6 +38,8 @@ fn a_password_of_several_accounts_leaves_the_choice() {
     for password in ["three", "wrong", ""] {
         assert!(choice(password).is_empty());
     }
+    let others = other_accounts_with_password(NS, "one", "");
+    assert_eq!(others.iter().map(|a| &a.public_key_hex).collect::<Vec<_>>(), [&at_work.0, &zara.0]);
     assert_eq!(choice("one"), [at_work.clone(), zara.clone()]);
     // Each brings its own settings, and the other one stays.
     for (chosen, other) in [(&zara, &at_work), (&at_work, &zara), (&zara, &at_work)] {
@@ -50,6 +52,8 @@ fn a_password_of_several_accounts_leaves_the_choice() {
     lock();
     assert!(unlock_chosen(NS, "wrong", &at_work.0).is_err());
     assert_eq!(unlock_with_options(NS, "three", None, None).unwrap().public_key_hex, third.0);
+    lock();
+    assert_eq!(choice("three"), [], "only the usual one");
     // Guessing is limited here too.
     for _ in 0..8 {
         assert!(reveal_secret(NS, "wrong").is_err());

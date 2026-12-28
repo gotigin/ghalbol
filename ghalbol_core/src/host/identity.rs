@@ -555,40 +555,54 @@ pub fn other_account_here(app_namespace: &str) -> bool {
         && (crate::storage::has_identity_aside_v1(&cfg(app_namespace)) || super::found_is_left(app_namespace))
 }
 
-/// The accounts that `password` opens, the usual one first, if there is a choice. Otherwise empty:
-/// [`unlock`] and [`unlock_put_aside`] then know what to do.
-pub fn accounts_to_choose(app_namespace: &str, password: &str) -> Vec<AccountHere> {
+fn account_here(ident: &crate::DecryptedIdentity, preferences: &std::path::Path, used_at_ms: i64) -> AccountHere {
+    AccountHere {
+        public_key_hex: ident.public_key_hex(),
+        name: preferences_v1::display_name_in(preferences, ident).unwrap_or_default(),
+        used_at_ms,
+    }
+}
+
+/// The accounts besides the usual one that `password` opens, the one used last first, after the
+/// usual one failed with `error`.
+pub fn other_accounts_with_password(app_namespace: &str, password: &str, error: &str) -> Vec<AccountHere> {
+    if error == TOO_MANY {
+        return Vec::new();
+    }
+    let aside = crate::storage::identities_aside_with_password_v1(&cfg(app_namespace), password).unwrap_or_default();
+    let mut others: Vec<_> = aside.iter().map(|a| account_here(&a.identity, &a.preferences, a.at_ms)).collect();
+    if let Some(found) = super::found_with_password(app_namespace, password)
+        && others.iter().all(|a| a.public_key_hex != found.public_key_hex)
+    {
+        others.push(found);
+    }
+    others
+}
+
+/// The accounts that `password` opens, the usual one first. Empty if it opens no other than that.
+pub fn accounts_with_password(app_namespace: &str, password: &str) -> Vec<AccountHere> {
     if require_app_password(password).is_err() || !may_try_to_unlock(app_namespace) {
         return Vec::new();
     }
     let cfg = cfg(app_namespace);
-    let account = |ident: &crate::DecryptedIdentity, preferences: &std::path::Path, used_at_ms| AccountHere {
-        public_key_hex: ident.public_key_hex(),
-        name: preferences_v1::display_name_in(preferences, ident).unwrap_or_default(),
-        used_at_ms,
-    };
-    let aside = crate::storage::identities_aside_with_password_v1(&cfg, password).unwrap_or_default();
-    let mut others: Vec<_> = aside.iter().map(|a| account(&a.identity, &a.preferences, a.at_ms)).collect();
-    others.extend(super::found_with_password(app_namespace, password));
-    if others.is_empty() {
-        return others;
+    let mut all = other_accounts_with_password(app_namespace, password, "");
+    if all.is_empty() {
+        return all;
     }
     let here = crate::load_keystore_v1(&cfg)
         .ok()
         .flatten()
         .and_then(|stored| crate::keystore_v1::unlock_keystore_v1(password, &stored.keystore).ok())
         .zip(preferences_v1::preferences_v1_path(&cfg).ok())
-        .map(|(ident, prefs)| account(&ident, &prefs, crate::storage::identity_used_at_v1(&cfg).unwrap_or(0)));
-    let mut all: Vec<AccountHere> = Vec::new();
-    for one in here.into_iter().chain(others) {
-        if all.iter().all(|a| a.public_key_hex != one.public_key_hex) {
-            all.push(one);
-        }
+        .map(|(ident, prefs)| account_here(&ident, &prefs, crate::storage::identity_used_at_v1(&cfg).unwrap_or(0)));
+    if let Some(here) = here {
+        all.retain(|a| a.public_key_hex != here.public_key_hex);
+        all.insert(0, here);
     }
-    if all.len() > 1 { all } else { Vec::new() }
+    all
 }
 
-/// Open the one that was chosen from [`accounts_to_choose`].
+/// Open one of [`accounts_with_password`].
 pub fn unlock_chosen(app_namespace: &str, password: &str, public_key_hex: &str) -> Result<UnlockedSession, String> {
     require_app_password(password)?;
     let chosen = |k: &KeystoreV1| hex::encode(&k.identity_public_key) == public_key_hex;
