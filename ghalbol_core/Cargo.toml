@@ -84,6 +84,7 @@ windows = { version = "0.62", features = [
     "ApplicationModel",
     "Data_Xml_Dom",
     "Foundation_Collections",
+    "Media_Core",
     "Media_SpeechSynthesis",
     "Storage_Streams",
     "Foundation_Collections",
