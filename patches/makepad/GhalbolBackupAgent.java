@@ -23,7 +23,7 @@ import java.nio.file.Files;
  *
  * <p>Files in {@code copy/} of the app's data folder: {@code account} and {@code messages} go out,
  * {@code found-account} and {@code found-messages} came back, {@code status} says how the last
- * backup went.
+ * backup went, {@code unwanted} is there while the person wants no copy.
  */
 public final class GhalbolBackupAgent extends BackupAgent {
     private static final String[] PARTS = {"account", "messages"};
@@ -41,6 +41,11 @@ public final class GhalbolBackupAgent extends BackupAgent {
             total += parts[i] == null ? 0 : parts[i].length;
         }
         boolean wanted = parts[0] != null;
+        if (!wanted && !new File(folder(), "unwanted").isFile()) {
+            // No account is open on this phone yet, perhaps because the copy that came back still
+            // waits for its password. Writing nothing keeps what the backup holds.
+            return;
+        }
         if (wanted && !encryptedOnTheWay(data)) {
             // Nothing goes out, and what an earlier backup holds stays there.
             status("no_lock");

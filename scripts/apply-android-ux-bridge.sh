@@ -53,8 +53,8 @@ SDK_RS=$ANDROID/sdk.rs
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
   keyboard_room_without_field aab_resource_numbers android_window_made_anew)
-# Also a patch of every platform, in a file that is made anew here.
-OWN_PATCHES+=(field_hint_fits)
+# Also patches of every platform, in a file that is made anew here.
+OWN_PATCHES+=(field_hint_fits shown_password_as_typed)
 # apply-makepad-web-patches.sh patches the files of these as well.
 SHARED_PATCHES=(android_slug_msdf_first_paint)
 for name in "${MAKEPAD_TEXT_PATCHES[@]}"; do

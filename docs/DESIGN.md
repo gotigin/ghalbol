@@ -176,7 +176,7 @@ Do not cache live endpoints (coord presence, mDNS port, bridge tokens) on disk.
 
 ### App password
 
-Everybody chooses their own password: any will do, as long as it is not empty (`require_app_password` in `host/identity.rs`). The line next to the field (`msg_password_advice`) only suggests a few unrelated words; it never refuses anything and needs no answer.
+Everybody chooses their own password: any will do, as long as it is not empty (`require_app_password` in `host/identity.rs`). The line next to the field (`msg_password_advice`) only suggests a few unrelated words; it never refuses anything and needs no answer. Up to 1.1.0 a phone's keyboard changed a password while it was shown, but not while it was hidden: each sentence began with a capital, and two spaces became a full stop and a space. So a password that does not open is tried again with and without these changes, and only these (`as_a_keyboard_changes_it` in `keystore_v1.rs`). This holds for every way in that takes a password, copies of the account included.
 
 ## Process
 

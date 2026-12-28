@@ -6,7 +6,7 @@ use secp256k1::SecretKey;
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use thiserror::Error;
-use zeroize::Zeroize;
+use zeroize::{Zeroize, Zeroizing};
 
 use crate::identity::{self, Identity, IdentityAlgorithm};
 
@@ -488,7 +488,66 @@ pub fn unlock_keystore_v1(
     Ok(id)
 }
 
+/// Until 1.1.0 a phone's keyboard changed a password while it was shown, but not while it was hidden:
+/// each sentence began with a capital, and two spaces became a full stop and a space. Both are the
+/// same to the person who typed them.
 fn decrypt_identity(
+    password: &str,
+    keystore: &KeystoreV1,
+    algorithm: IdentityAlgorithm,
+) -> Result<DecryptedIdentity, KeystoreError> {
+    let mut opened = decrypt_identity_exactly(password, keystore, algorithm);
+    for other in as_a_keyboard_changes_it(password) {
+        if !matches!(opened, Err(KeystoreError::Decrypt)) {
+            break;
+        }
+        opened = decrypt_identity_exactly(&other, keystore, algorithm);
+    }
+    opened
+}
+
+/// `password` with and without what such a keyboard does. Leaves out `password` itself: nothing else
+/// is tried for one that has nothing of the kind.
+fn as_a_keyboard_changes_it(password: &str) -> Vec<Zeroizing<String>> {
+    let mut others: Vec<Zeroizing<String>> = Vec::new();
+    for text in [password.to_string(), password.replace("  ", ". ")].map(Zeroizing::new) {
+        let capitals = other_capitals(&text);
+        for with_stop in [text].into_iter().chain(capitals) {
+            let with_spaces = Zeroizing::new(with_stop.replace(". ", "  "));
+            for other in [with_stop, with_spaces] {
+                if other.as_str() != password && !others.contains(&other) {
+                    others.push(other);
+                }
+            }
+        }
+    }
+    others
+}
+
+/// `password` with and without a capital at the beginning, and at the beginning of each sentence.
+fn other_capitals(password: &str) -> Vec<Zeroizing<String>> {
+    let with = |capital: bool, only_first: bool| {
+        let mut out = Zeroizing::new(String::with_capacity(password.len() + 8));
+        let (mut begins, mut sentence_over, mut first) = (true, false, true);
+        for c in password.chars() {
+            if begins && c.is_alphabetic() && (first || !only_first) {
+                if capital { out.extend(c.to_uppercase()) } else { out.extend(c.to_lowercase()) }
+            } else {
+                out.push(c);
+            }
+            if c.is_whitespace() {
+                begins |= sentence_over;
+            } else {
+                (begins, first) = (false, false);
+                sentence_over = matches!(c, '.' | '?' | '!');
+            }
+        }
+        out
+    };
+    [(true, false), (false, false), (true, true), (false, true)].map(|(c, f)| with(c, f)).into()
+}
+
+fn decrypt_identity_exactly(
     password: &str,
     keystore: &KeystoreV1,
     algorithm: IdentityAlgorithm,
@@ -579,6 +638,33 @@ mod tests {
         assert!(ks.identity_algorithm.is_none());
         let id2 = unlock_keystore_v1("pass123", &ks).unwrap();
         assert_eq!(id.public_key_hex(), id2.public_key_hex());
+    }
+
+    #[test]
+    fn what_a_keyboard_changes_does_not_lock_the_owner_out() {
+        let kdf = || Some(KeystoreV1KdfParams { salt: vec![7; 16], m_cost_kib: 8 * 1024, t_cost: 1, p_cost: 1 });
+        for (chosen, typed) in [
+            ("Mango. Tree lamp", "mango. tree lamp"),
+            ("mango. tree lamp", "Mango. Tree lamp"),
+            ("mango. tree lamp", "Mango. tree lamp"),
+            ("Mango. tree lamp", "mango. tree lamp"),
+            ("Émile? Oui", "émile? oui"),
+            ("River. Lamp", "river  lamp"),
+            ("river  lamp", "River. Lamp"),
+            ("River  lamp", "river. lamp"),
+        ] {
+            let (ks, id) = create_keystore_v1(chosen, kdf()).unwrap();
+            let opened = unlock_keystore_v1(typed, &ks).unwrap();
+            assert_eq!(id.public_key_hex(), opened.public_key_hex(), "{chosen} / {typed}");
+        }
+        let (ks, _) = create_keystore_v1("mango. tree Lamp", kdf()).unwrap();
+        for wrong in ["mango. tree lamp", "MANGO. TREE LAMP", "mango. tree Lamp!", "mango tree Lamp"] {
+            assert!(matches!(unlock_keystore_v1(wrong, &ks), Err(KeystoreError::Decrypt)), "{wrong}");
+        }
+        assert_eq!(as_a_keyboard_changes_it("river  lamp").len(), 5);
+        assert!(as_a_keyboard_changes_it("7 नदी दीपक").is_empty());
+        assert_eq!(as_a_keyboard_changes_it("river lamp").len(), 1);
+        assert!(as_a_keyboard_changes_it("a. b  c. d  e").len() < 20);
     }
 
     #[test]

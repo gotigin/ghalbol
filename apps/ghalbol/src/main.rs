@@ -292,6 +292,9 @@ pub struct App {
     /// "Start with a new account" was tapped although the Google backup gave a copy back.
     #[rust]
     start_new: bool,
+    /// The first screen, as last drawn, asks for a new password, not for the one of a copy.
+    #[rust]
+    asks_new_password: bool,
     /// Account file that waits for the place chosen in Android's save dialog.
     #[cfg(target_os = "android")]
     #[rust]

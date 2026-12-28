@@ -109,6 +109,7 @@ impl App {
         // Deleting asks first: the private key must be saved, or nothing opens again.
         let deleting = exists && self.confirm_delete;
         let setup = !exists && !copy && !self.ui_locked;
+        self.asks_new_password = setup;
         let creating = setup && self.create_new;
         let primary = i18n::tr(if deleting {
             "nav_show_key"
@@ -1046,6 +1047,12 @@ impl App {
     pub(crate) fn submit_unlock(&mut self, cx: &mut Cx) {
         load_env_once();
         self.pull_password(cx);
+        // The Google copy can arrive while a new password is typed. That is not the copy's password,
+        // so say what was found instead of trying it.
+        if self.asks_new_password && self.has_copy_to_open() {
+            self.reset_unlock_screen(cx);
+            return;
+        }
         let password = self.password.clone();
         if password.is_empty() {
             self.show_identity_error(cx, &i18n::tr("msg_app_password_required"));

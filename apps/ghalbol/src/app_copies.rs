@@ -129,6 +129,7 @@ impl App {
     fn paint_kept_copies(&self, cx: &mut Cx, status: &CopyStatus) {
         let google = match (status.google_problem, status.google_at_ms) {
             (Some(GoogleProblem::NoScreenLock), _) => i18n::tr("copy_no_lock"),
+            (None, None) => not_in_google_yet(status.file_at_ms.is_some()),
             (None, at) => saved_line(at),
         };
         let mut file = saved_line(status.file_at_ms);
@@ -256,6 +257,11 @@ impl App {
             self.page.clear();
             self.show_hub(cx, &pk, "");
             let _ = bg_jobs::start_network_bg(self.namespace.clone());
+            // Whoever removes the app before the phone has made the first copy gets nothing back, or
+            // an older account. Say so while a file can still be saved.
+            if only_waits_for_google(&host::copy_status(&self.namespace)) {
+                self.open_page(cx, "copies_kept");
+            }
         } else if matches!(self.page.as_str(), "copies" | "no_copy") {
             self.open_page(cx, "copies_kept");
         } else if self.page == "copies_kept" {
@@ -290,7 +296,9 @@ impl App {
         let found = if self.account_file.is_some() {
             i18n::tr("copy_file_found")
         } else {
-            format!("{}\n{}", i18n::tr("copy_found"), saved_line(host::found_copy(&self.namespace)))
+            let saved = saved_line(host::found_copy(&self.namespace));
+            // It can be of an account from long ago, and then today's password is not the one.
+            format!("{}\n{saved}\n\n{}", i18n::tr("copy_found"), i18n::tr("copy_settings_note"))
         };
         format!("{}\n\n{found}", i18n::tr("copy_welcome"))
     }
@@ -302,6 +310,8 @@ impl App {
         match read {
             Ok(bytes) => {
                 self.account_file = Some(bytes);
+                // The file can be chosen on "Forgot password?": what comes next is its password.
+                self.forgot = false;
                 self.reset_unlock_screen(cx);
             }
             Err(e) => {
@@ -310,6 +320,20 @@ impl App {
             }
         }
     }
+}
+
+/// The Google backup is the only copy that was chosen, and Android has not taken one yet.
+fn only_waits_for_google(status: &CopyStatus) -> bool {
+    status.google && status.google_at_ms.is_none() && status.file_at_ms.is_none()
+}
+
+/// Nothing is there yet, when it comes, and without a file the advice to save one as well.
+fn not_in_google_yet(has_file: bool) -> String {
+    let mut lines = vec![i18n::tr("copy_never"), i18n::tr("copy_google_know")];
+    if !has_file {
+        lines.push(i18n::tr("copy_advice"));
+    }
+    lines.join("\n\n")
 }
 
 fn saved_line(at_ms: Option<i64>) -> String {
@@ -325,4 +349,20 @@ fn saved_line(at_ms: Option<i64>) -> String {
 /// `Yesterday 14:05`.
 fn saved_when(at_ms: i64) -> String {
     day_and_clock(&ghalbol_core::i18n::current(), 0, at_ms)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_first_google_copy_that_is_not_made_yet_is_named() {
+        let status = |google, google_at_ms, file_at_ms| CopyStatus { google, google_at_ms, file_at_ms, ..Default::default() };
+        assert!(only_waits_for_google(&status(true, None, None)));
+        assert!(!only_waits_for_google(&status(true, Some(1), None)));
+        assert!(!only_waits_for_google(&status(true, None, Some(1))));
+        assert!(!only_waits_for_google(&status(false, None, None)));
+        assert!(not_in_google_yet(false).contains(&i18n::tr("copy_advice")));
+        assert!(!not_in_google_yet(true).contains(&i18n::tr("copy_advice")));
+    }
 }
