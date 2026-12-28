@@ -325,6 +325,9 @@ msg_calling	Jaň edilýär…
 call_ringing	Jaň kakylýar…
 call_in_other	Başga jaňda
 call_unreachable	Häzir habarlaşyp bolmaýar
+call_say_server	Serwerimiz arkaly synanyşýarys. Garaşmagyňyzy haýyş edýäris.
+call_say_hidden_route	Serwerimize birigip bolmaýar. Gizlin ýoly synap görýäris.
+call_voice	Jaň edilende sesli habarlar
 msg_preview_voice	Sesli habar {time}
 msg_preview_available	Elýeterli
 msg_preview_busy	Meşgul

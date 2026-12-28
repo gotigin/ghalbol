@@ -343,6 +343,9 @@ msg_calling	அழைக்கிறது…
 call_ringing	மணி அடிக்கிறது…
 call_in_other	வேறு அழைப்பில்
 call_unreachable	இப்போது தொடர்புகொள்ள முடியவில்லை
+call_say_server	எங்கள் சேவையகம் வழியாக முயற்சிக்கிறோம். காத்திருக்கவும்.
+call_say_hidden_route	எங்கள் சேவையகத்தைத் தொடர்புகொள்ள முடியவில்லை. மறைவான வழியில் முயற்சிக்கிறோம்.
+call_voice	அழைக்கும்போது குரலில் தெரிவி
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	குரல் செய்தி {time}

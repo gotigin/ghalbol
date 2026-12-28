@@ -343,6 +343,9 @@ msg_calling	Қоңырау шалынуда…
 call_ringing	Шырылдап жатыр…
 call_in_other	Басқа қоңырауда
 call_unreachable	Қазір байланысу мүмкін емес
+call_say_server	Серверіміз арқылы көріп жатырмыз. Күте тұрыңыз.
+call_say_hidden_route	Серверімізге қосылу мүмкін емес. Жасырын жолды көріп жатырмыз.
+call_voice	Қоңырау шалғанда дауыспен хабарлау
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Дауыстық хабар {time}

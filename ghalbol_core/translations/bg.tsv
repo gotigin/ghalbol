@@ -325,6 +325,9 @@ msg_calling	Набиране…
 call_ringing	Звъни…
 call_in_other	В друг разговор
 call_unreachable	В момента няма връзка
+call_say_server	Опитваме през нашия сървър. Моля, изчакайте.
+call_say_hidden_route	Няма връзка с нашия сървър. Опитваме по скрит път.
+call_voice	Гласови съобщения при набиране
 msg_preview_voice	Гласово съобщение {time}
 msg_preview_available	На линия
 msg_preview_busy	Зает

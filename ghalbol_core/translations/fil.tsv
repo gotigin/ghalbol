@@ -325,6 +325,9 @@ msg_calling	Tumatawag…
 call_ringing	Tumutunog…
 call_in_other	Nasa ibang tawag
 call_unreachable	Hindi maabot sa ngayon
+call_say_server	Sinusubukan ang server namin. Pakihintay.
+call_say_hidden_route	Hindi maabot ang server namin. Sinusubukan ang isang nakatagong ruta.
+call_voice	Mga anunsyong may boses habang tumatawag
 msg_preview_voice	Mensaheng boses {time}
 msg_preview_available	Available
 msg_preview_busy	Abala

@@ -325,6 +325,9 @@ msg_calling	ڪال ٿي رهي آهي…
 call_ringing	گھنٽي وڄي رهي آهي…
 call_in_other	ٻي ڪال تي
 call_unreachable	هن وقت رابطو نٿو ٿي سگهي
+call_say_server	اسان جي سرور ذريعي ڪوشش ٿي رهي آهي. مهرباني ڪري انتظار ڪريو.
+call_say_hidden_route	اسان جي سرور سان رابطو نٿو ٿي سگهي. لڪل رستي سان ڪوشش ٿي رهي آهي.
+call_voice	ڪال ڪرڻ وقت آواز سان ٻڌايو
 msg_preview_voice	آواز پيغام {time}
 msg_preview_available	دستياب
 msg_preview_busy	مصروف

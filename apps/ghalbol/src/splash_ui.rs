@@ -1842,6 +1842,7 @@ script_mod! {
                                 hide_address_warning_lbl := WarningText{
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
+                                call_voice_switch := Switch{ text: "" }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
                                 code_page_button := HubDestBtn{ text: "Recovery code" }
                                 password_button := HubDestBtn{ text: "Change password" }

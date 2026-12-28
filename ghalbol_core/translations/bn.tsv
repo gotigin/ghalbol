@@ -325,6 +325,9 @@ msg_calling	কল করা হচ্ছে…
 call_ringing	রিং হচ্ছে…
 call_in_other	অন্য কলে আছেন
 call_unreachable	এখন যোগাযোগ করা যাচ্ছে না
+call_say_server	আমাদের সার্ভার দিয়ে চেষ্টা করা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।
+call_say_hidden_route	আমাদের সার্ভারে সংযোগ করা যাচ্ছে না। গোপন পথে চেষ্টা করা হচ্ছে।
+call_voice	কল করার সময় কণ্ঠে জানান
 msg_preview_voice	ভয়েস মেসেজ {time}
 msg_preview_available	উপলভ্য
 msg_preview_busy	ব্যস্ত

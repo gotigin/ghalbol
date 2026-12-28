@@ -343,6 +343,9 @@ msg_calling	Ringer op…
 call_ringing	Det ringer…
 call_in_other	I et andet opkald
 call_unreachable	Kan ikke nås lige nu
+call_say_server	Prøver vores server. Vent venligst.
+call_say_hidden_route	Vores server kan ikke nås. Prøver en skjult rute.
+call_voice	Talte meddelelser, mens der ringes op
 
 # ——— Chat lines ———
 msg_preview_voice	Talebesked {time}

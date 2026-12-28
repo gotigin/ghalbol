@@ -343,6 +343,9 @@ msg_calling	A ligar…
 call_ringing	A tocar…
 call_in_other	Noutra chamada
 call_unreachable	Não é possível contactar agora
+call_say_server	A tentar pelo nosso servidor. Aguarde, por favor.
+call_say_hidden_route	Não é possível contactar o nosso servidor. A tentar um caminho oculto.
+call_voice	Avisos por voz ao ligar
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Mensagem de voz {time}

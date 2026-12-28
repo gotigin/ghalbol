@@ -325,6 +325,9 @@ msg_calling	Выклік…
 call_ringing	Ідуць гудкі…
 call_in_other	Размаўляе з іншым
 call_unreachable	Зараз немагчыма звязацца
+call_say_server	Спрабуем праз наш сервер. Калі ласка, пачакайце.
+call_say_hidden_route	Наш сервер недаступны. Спрабуем схаваны шлях.
+call_voice	Галасавыя паведамленні падчас выкліку
 msg_preview_voice	Галасавое паведамленне {time}
 msg_preview_available	На сувязі
 msg_preview_busy	Заняты

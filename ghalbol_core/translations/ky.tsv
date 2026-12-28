@@ -325,6 +325,9 @@ msg_calling	Чалынууда…
 call_ringing	Шыңгырап жатат…
 call_in_other	Башка чалууда
 call_unreachable	Азыр байланышуу мүмкүн эмес
+call_say_server	Серверибиз аркылуу аракет кылып жатабыз. Күтө туруңуз.
+call_say_hidden_route	Серверибизге байланышуу мүмкүн эмес. Жашыруун жолду сынап жатабыз.
+call_voice	Чалып жатканда үн менен билдирүү
 msg_preview_voice	Үн билдирүү {time}
 msg_preview_available	Бош
 msg_preview_busy	Бош эмес

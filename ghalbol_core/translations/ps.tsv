@@ -343,6 +343,9 @@ msg_calling	زنګ وهل کېږي…
 call_ringing	زنګ راځي…
 call_in_other	په بل زنګ کې
 call_unreachable	اوس اړیکه نه شي کېدای
+call_say_server	زموږ د سرور له لارې هڅه کېږي. مهرباني وکړئ انتظار وکړئ.
+call_say_hidden_route	زموږ سرور ته لاسرسی نشته. د پټې لارې هڅه کېږي.
+call_voice	د زنګ وهلو پر مهال غږیز خبرتیاوې
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	غږیز پیغام {time}

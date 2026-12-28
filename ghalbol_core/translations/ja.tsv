@@ -343,6 +343,9 @@ msg_calling	発信中…
 call_ringing	呼び出し中…
 call_in_other	別の通話中
 call_unreachable	現在つながりません
+call_say_server	サーバー経由で接続しています。しばらくお待ちください。
+call_say_hidden_route	サーバーに接続できません。隠れた経路を試しています。
+call_voice	発信中の音声案内
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	ボイスメッセージ {time}

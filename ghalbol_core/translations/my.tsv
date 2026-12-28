@@ -325,6 +325,9 @@ msg_calling	ခေါ်​နေ​သည်…
 call_ringing	ဖုန်း​မြည်​နေ​သည်…
 call_in_other	အခြား​ဖုန်း​ပြော​နေ​သည်
 call_unreachable	ယခု​ဆက်သွယ်​၍​မ​ရ​ပါ
+call_say_server	ကျွန်ုပ်တို့၏ဆာဗာမှတစ်ဆင့် ကြိုးစားနေသည်။ ခဏစောင့်ပါ။
+call_say_hidden_route	ကျွန်ုပ်တို့၏ဆာဗာကို ဆက်သွယ်၍မရပါ။ လျှို့ဝှက်လမ်းကြောင်းဖြင့် ကြိုးစားနေသည်။
+call_voice	ခေါ်ဆိုနေစဉ် အသံဖြင့် အသိပေးခြင်း
 msg_preview_voice	အသံ​မက်ဆေ့ချ် {time}
 msg_preview_available	အားလပ်​သည်
 msg_preview_busy	မ​အား​ပါ

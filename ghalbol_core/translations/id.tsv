@@ -325,6 +325,9 @@ msg_calling	Menelepon…
 call_ringing	Berdering…
 call_in_other	Sedang di panggilan lain
 call_unreachable	Tidak dapat dihubungi saat ini
+call_say_server	Mencoba server kami. Mohon tunggu.
+call_say_hidden_route	Server kami tidak dapat dihubungi. Mencoba jalur tersembunyi.
+call_voice	Pemberitahuan suara saat memanggil
 msg_preview_voice	Pesan suara {time}
 msg_preview_available	Tersedia
 msg_preview_busy	Sibuk

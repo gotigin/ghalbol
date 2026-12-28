@@ -325,6 +325,9 @@ msg_calling	Helistamine…
 call_ringing	Heliseb…
 call_in_other	Teises kõnes
 call_unreachable	Praegu pole kättesaadav
+call_say_server	Proovime meie serveri kaudu. Palun oodake.
+call_say_hidden_route	Meie server pole kättesaadav. Proovime varjatud teed.
+call_voice	Hääleteated helistamise ajal
 msg_preview_voice	Häälsõnum {time}
 msg_preview_available	Saadaval
 msg_preview_busy	Hõivatud

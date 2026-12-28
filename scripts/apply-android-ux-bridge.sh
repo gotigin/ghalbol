@@ -182,7 +182,7 @@ grep -B1 -xF -- "$COVER_JOINS" "$WORK/$ACTIVITY" | grep -qxF '        mSurfaceCo
 # start without a window),
 # and their names in cargo-makepad's fixed list of Java sources.
 registered=""
-for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolDeviceKey GhalbolStart; do
+for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolSpeech GhalbolDeviceKey GhalbolStart; do
   cp "$PATCHES/$j.java" "$WORK/$JAVA_DIR/$j.java"
   registered+="\\n        makepad_java_classes_dir.join(\"$j.java\"),"
 done

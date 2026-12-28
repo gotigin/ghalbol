@@ -343,6 +343,9 @@ msg_calling	Deitzen…
 call_ringing	Jotzen ari da…
 call_in_other	Beste dei batean
 call_unreachable	Orain ezin da kontaktatu
+call_say_server	Gure zerbitzaria probatzen. Itxaron, mesedez.
+call_say_hidden_route	Ezin da gure zerbitzaria atzitu. Ezkutuko bide bat probatzen.
+call_voice	Ahozko oharrak deitzean
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ahots-mezua {time}

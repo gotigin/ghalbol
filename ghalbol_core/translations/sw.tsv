@@ -343,6 +343,9 @@ msg_calling	Inapiga…
 call_ringing	Inaita…
 call_in_other	Yuko kwenye simu nyingine
 call_unreachable	Hapatikani kwa sasa
+call_say_server	Tunajaribu seva yetu. Tafadhali subiri.
+call_say_hidden_route	Seva yetu haipatikani. Tunajaribu njia iliyofichwa.
+call_voice	Matangazo ya sauti unapopiga simu
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Ujumbe wa sauti {time}

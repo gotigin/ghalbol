@@ -343,6 +343,9 @@ msg_calling	Po telefonohet…
 call_ringing	Po bie zilja…
 call_in_other	Në një thirrje tjetër
 call_unreachable	Nuk mund të kontaktohet tani
+call_say_server	Po provojmë përmes serverit tonë. Ju lutemi prisni.
+call_say_hidden_route	Serveri ynë nuk mund të kontaktohet. Po provojmë një rrugë të fshehur.
+call_voice	Njoftime me zë gjatë thirrjes
 
 # ——— Chat lines ———
 msg_preview_voice	Mesazh zanor {time}

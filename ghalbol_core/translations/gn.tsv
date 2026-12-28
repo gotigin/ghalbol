@@ -343,6 +343,9 @@ msg_calling	Ohenóihína…
 call_ringing	Ombota hína…
 call_in_other	Oñemongeta ambue ndive
 call_unreachable	Ndaikatúi oñeñemongeta hendive ko'ág̃a
+call_say_server	Roñeha'ã ore servidor rupive. Eha'arõmína.
+call_say_hidden_route	Ndaikatúi rog̃uahẽ ore servidor-pe. Roñeha'ã peteĩ tape kañýme.
+call_voice	Marandu ñe'ẽme ehenói jave
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ñe'ẽ marandu {time}

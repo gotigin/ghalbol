@@ -343,6 +343,9 @@ msg_calling	Zəng edilir…
 call_ringing	Zəng çalır…
 call_in_other	Başqa zəngdədir
 call_unreachable	Hazırda əlaqə saxlamaq mümkün deyil
+call_say_server	Serverimiz yoxlanılır. Zəhmət olmasa gözləyin.
+call_say_hidden_route	Serverimizə çatmaq mümkün deyil. Gizli yol yoxlanılır.
+call_voice	Zəng edərkən səsli bildirişlər
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Səsli mesaj {time}

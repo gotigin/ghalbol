@@ -343,6 +343,9 @@ msg_calling	Се повикува…
 call_ringing	Ѕвони…
 call_in_other	Во друг повик
 call_unreachable	Моментално е недостапно
+call_say_server	Се обидуваме преку нашиот сервер. Ве молиме почекајте.
+call_say_hidden_route	Нашиот сервер е недостапен. Се обидуваме по скриен пат.
+call_voice	Гласовни известувања при повикување
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Гласовна порака {time}

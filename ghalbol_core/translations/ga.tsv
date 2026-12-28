@@ -325,6 +325,9 @@ msg_calling	Ag glaoch…
 call_ringing	Ag bualadh…
 call_in_other	Ar ghlao eile
 call_unreachable	Ní féidir teagmháil a dhéanamh anois
+call_say_server	Ag triail ár bhfreastalaí. Fan, le do thoil.
+call_say_hidden_route	Ní féidir teacht ar ár bhfreastalaí. Ag triail bealach folaithe.
+call_voice	Fógraí gutha agus glao á dhéanamh
 msg_preview_voice	Teachtaireacht ghutha {time}
 msg_preview_available	Ar fáil
 msg_preview_busy	Gnóthach

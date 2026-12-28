@@ -325,6 +325,9 @@ msg_calling	کال لگاونہٕ یِوان…
 call_ringing	گھنٹی چھِ وَزان…
 call_in_other	بیٚیہِ کالہِ منٛز
 call_unreachable	وۄنۍ چھُنہٕ رٲبطہٕ گژھان
+call_say_server	سٲنِس سَروَرَس پؠٹھ چھِ کوٗشِش کران۔ مہربٲنی کٔرِتھ پرٛارِو۔
+call_say_hidden_route	سٲنِس سَروَرَس سٟتۍ چھُنہٕ رٲبطہٕ گژھان۔ کھٔٹِتھ وَتہِ کِنۍ چھِ کوٗشِش کران۔
+call_voice	کال کرنہٕ وِزِ آوازِ سٟتۍ وَنُن
 msg_preview_voice	وائس پیغام {time}
 msg_preview_available	دستیاب
 msg_preview_busy	مصروف

@@ -325,6 +325,9 @@ msg_calling	Hringir…
 call_ringing	Það hringir…
 call_in_other	Í öðru símtali
 call_unreachable	Næst ekki í núna
+call_say_server	Reyni netþjóninn okkar. Vinsamlegast bíddu.
+call_say_hidden_route	Ekki næst í netþjóninn okkar. Reyni falda leið.
+call_voice	Raddtilkynningar þegar hringt er
 msg_preview_voice	Talskilaboð {time}
 msg_preview_available	Til taks
 msg_preview_busy	Upptekin(n)

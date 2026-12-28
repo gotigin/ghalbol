@@ -343,6 +343,9 @@ msg_calling	በመደወል ላይ…
 call_ringing	እየጠራ ነው…
 call_in_other	በሌላ ጥሪ ላይ ነው
 call_unreachable	አሁን ማግኘት አልተቻለም
+call_say_server	አገልጋያችንን በመሞከር ላይ። እባክዎ ይጠብቁ።
+call_say_hidden_route	አገልጋያችንን ማግኘት አልተቻለም። የተደበቀ መንገድ በመሞከር ላይ።
+call_voice	ሲደውሉ በድምፅ ማሳወቅ
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	የድምፅ መልዕክት {time}

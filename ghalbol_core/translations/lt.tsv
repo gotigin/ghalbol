@@ -325,6 +325,9 @@ msg_calling	Skambinama…
 call_ringing	Skamba…
 call_in_other	Kalba kitu skambučiu
 call_unreachable	Šiuo metu nepasiekiama
+call_say_server	Bandome per mūsų serverį. Prašome palaukti.
+call_say_hidden_route	Mūsų serveris nepasiekiamas. Bandome paslėptą kelią.
+call_voice	Balso pranešimai skambinant
 msg_preview_voice	Balso žinutė {time}
 msg_preview_available	Pasiekiamas
 msg_preview_busy	Užimtas

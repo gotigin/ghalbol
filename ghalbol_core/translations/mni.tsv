@@ -343,6 +343,9 @@ msg_calling	ꯀꯣꯜ ꯇꯧꯔꯤ…
 call_ringing	ꯔꯤꯡ ꯇꯧꯔꯤ…
 call_in_other	ꯑꯇꯣꯞꯄ ꯀꯣꯜꯗ ꯂꯩꯔꯤ
 call_unreachable	ꯍꯧꯖꯤꯛ ꯐꯪꯗꯦ
+call_say_server	ꯑꯩꯈꯣꯏꯒꯤ ꯁꯔꯚꯔꯗꯒꯤ ꯍꯣꯠꯅꯔꯤ꯫ ꯆꯥꯅꯕꯤꯗꯨꯅ ꯉꯥꯏꯕꯤꯌꯨ꯫
+call_say_hidden_route	ꯑꯩꯈꯣꯏꯒꯤ ꯁꯔꯚꯔ ꯐꯪꯗꯦ꯫ ꯑꯔꯣꯟꯕ ꯂꯝꯕꯤꯗꯒꯤ ꯍꯣꯠꯅꯔꯤ꯫
+call_voice	ꯀꯣꯜ ꯇꯧꯔꯤꯉꯩꯗ ꯈꯣꯟꯖꯦꯜꯅ ꯈꯪꯍꯟꯕ
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	ꯚꯣꯏꯁ ꯃꯦꯁꯦꯖ {time}

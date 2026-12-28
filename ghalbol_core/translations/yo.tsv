@@ -343,6 +343,9 @@ msg_calling	Ó ń pè…
 call_ringing	Ó ń dún…
 call_in_other	Ó wà lórí ìpè mìíràn
 call_unreachable	Kò ṣeé kàn sí báyìí
+call_say_server	À ń gbìyànjú sáfà wa. Ẹ jọ̀ọ́ ẹ dúró.
+call_say_hidden_route	Kò ṣeé kàn sí sáfà wa. À ń gbìyànjú ọ̀nà tó fara sin.
+call_voice	Ìkéde olóhùn nígbà tí ẹ bá ń pè
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Àtẹ̀jíṣẹ́ ohùn {time}

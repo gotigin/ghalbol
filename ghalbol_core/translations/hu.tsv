@@ -343,6 +343,9 @@ msg_calling	Hívás…
 call_ringing	Kicsöng…
 call_in_other	Másik hívásban
 call_unreachable	Most nem érhető el
+call_say_server	Próbálkozunk a szerverünkön át. Kérjük, várjon.
+call_say_hidden_route	A szerverünk nem érhető el. Rejtett úton próbálkozunk.
+call_voice	Hangos tájékoztatás híváskor
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hangüzenet {time}

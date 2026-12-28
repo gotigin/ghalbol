@@ -325,6 +325,9 @@ msg_calling	Chiamata in corso…
 call_ringing	Sta squillando…
 call_in_other	In un'altra chiamata
 call_unreachable	Non raggiungibile al momento
+call_say_server	Proviamo con il nostro server. Attendere, prego.
+call_say_hidden_route	Il nostro server non è raggiungibile. Proviamo un percorso nascosto.
+call_voice	Annunci vocali durante la chiamata in uscita
 msg_preview_voice	Messaggio vocale {time}
 msg_preview_available	Disponibile
 msg_preview_busy	Occupato

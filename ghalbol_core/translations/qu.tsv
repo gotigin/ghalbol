@@ -343,6 +343,9 @@ msg_calling	Waqyachkan…
 call_ringing	Waqyachkanña…
 call_in_other	Huk waqyaypi
 call_unreachable	Kunanqa manam tariyta atikunchu
+call_say_server	Servidorniykuwan kallpanchakuchkaniku. Ama hina kaspa suyay.
+call_say_hidden_route	Servidorniykuman manam chayayta atikunchu. Pakasqa ñanninta kallpanchakuchkaniku.
+call_voice	Waqyachkaptiyki rimaspa willay
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Kunka willakuy {time}

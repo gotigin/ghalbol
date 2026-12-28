@@ -343,6 +343,9 @@ msg_calling	Volanie…
 call_ringing	Zvoní…
 call_in_other	V inom hovore
 call_unreachable	Teraz sa nedá spojiť
+call_say_server	Skúšame náš server. Čakajte, prosím.
+call_say_hidden_route	Náš server je nedostupný. Skúšame skrytú cestu.
+call_voice	Hlasové oznámenia pri vytáčaní
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hlasová správa {time}

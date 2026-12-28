@@ -325,6 +325,9 @@ msg_calling	কল কৰা হৈছে…
 call_ringing	ৰিং হৈ আছে…
 call_in_other	আন এটা কলত আছে
 call_unreachable	এতিয়া সংযোগ কৰিব পৰা নগ’ল
+call_say_server	আমাৰ চাৰ্ভাৰেৰে চেষ্টা কৰি আছোঁ। অনুগ্ৰহ কৰি অপেক্ষা কৰক।
+call_say_hidden_route	আমাৰ চাৰ্ভাৰৰ লগত সংযোগ হোৱা নাই। লুকাই থকা পথেৰে চেষ্টা কৰি আছোঁ।
+call_voice	কল কৰোঁতে মাতেৰে জনাওক
 msg_preview_voice	ভইচ বাৰ্তা {time}
 msg_preview_available	উপলব্ধ
 msg_preview_busy	ব্যস্ত

@@ -343,6 +343,9 @@ msg_calling	कल खालामगासिनो दं…
 call_ringing	रिं जागासिनो दं…
 call_in_other	गुबुन कलआव दं
 call_unreachable	दा सोमोन्दो खालामनो हायाखै
+call_say_server	जोंनि सार्भारजों नाजाबाय दं। अननानै नेथ'।
+call_say_hidden_route	जोंनि सार्भारजों सोमोन्दो खालामनो हायाखै। एरसोनाय लामाजों नाजाबाय दं।
+call_voice	कल खालामनाय समाव गारांजों मिथिहो
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	भइस खौरां {time}

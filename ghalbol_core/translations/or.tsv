@@ -325,6 +325,9 @@ msg_calling	କଲ୍ କରାଯାଉଛି…
 call_ringing	ରିଂ ହେଉଛି…
 call_in_other	ଅନ୍ୟ କଲ୍‌ରେ ଅଛନ୍ତି
 call_unreachable	ଏବେ ଯୋଗାଯୋଗ ହୋଇପାରୁନାହିଁ
+call_say_server	ଆମ ସର୍ଭର ଦେଇ ଚେଷ୍ଟା ଚାଲିଛି। ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ।
+call_say_hidden_route	ଆମ ସର୍ଭର ସହ ଯୋଗାଯୋଗ ହୋଇପାରୁନାହିଁ। ଲୁଚା ରାସ୍ତାରେ ଚେଷ୍ଟା ଚାଲିଛି।
+call_voice	କଲ୍ କରିବା ବେଳେ କହି ଜଣାନ୍ତୁ
 msg_preview_voice	ଭଏସ୍ ମେସେଜ୍ {time}
 msg_preview_available	ଉପଲବ୍ଧ
 msg_preview_busy	ବ୍ୟସ୍ତ

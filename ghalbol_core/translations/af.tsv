@@ -343,6 +343,9 @@ msg_calling	Bel tans…
 call_ringing	Lui…
 call_in_other	In ’n ander oproep
 call_unreachable	Kan nie nou bereik word nie
+call_say_server	Probeer ons bediener. Wag asseblief.
+call_say_hidden_route	Ons bediener kan nie bereik word nie. Probeer 'n verborge roete.
+call_voice	Stemaankondigings terwyl gebel word
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Stemboodskap {time}

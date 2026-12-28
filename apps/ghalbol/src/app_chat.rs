@@ -776,6 +776,7 @@ impl App {
         for id in [ids!(hide_address_switch), ids!(contact_hide_address_switch)] {
             self.ui.check_box(cx, id).set_text(&tx("hide_address"));
         }
+        self.ui.check_box(cx, ids!(call_voice_switch)).set_text(&tx("call_voice"));
         self.ui
             .text_input(cx, ids!(hide_address_warning_lbl))
             .set_text(cx, &tx("hide_address_warning"));
@@ -1360,6 +1361,9 @@ impl App {
         self.ui
             .check_box(cx, ids!(hide_address_switch))
             .set_active(cx, host::hide_address(&session.app_namespace), Animate::No);
+        self.ui
+            .check_box(cx, ids!(call_voice_switch))
+            .set_active(cx, host::call_voice(&session.app_namespace), Animate::No);
         self.ui
             .widget(cx, ids!(biometric_enable_button))
             .set_visible(cx, !bio_on && bio_can);

@@ -325,6 +325,9 @@ msg_calling	Se apelează…
 call_ringing	Sună…
 call_in_other	În alt apel
 call_unreachable	Nu poate fi contactat acum
+call_say_server	Încercăm prin serverul nostru. Vă rugăm să așteptați.
+call_say_hidden_route	Serverul nostru nu poate fi contactat. Încercăm o cale ascunsă.
+call_voice	Anunțuri vocale în timpul apelării
 msg_preview_voice	Mesaj vocal {time}
 msg_preview_available	Disponibil
 msg_preview_busy	Ocupat

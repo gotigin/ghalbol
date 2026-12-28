@@ -343,6 +343,9 @@ msg_calling	අමතමින්…
 call_ringing	නාද වේ…
 call_in_other	වෙනත් ඇමතුමක
 call_unreachable	දැන් සම්බන්ධ විය නොහැක
+call_say_server	අපගේ සේවාදායකය හරහා උත්සාහ කරමින්. කරුණාකර රැඳී සිටින්න.
+call_say_hidden_route	අපගේ සේවාදායකයට සම්බන්ධ විය නොහැක. සැඟවුණු මාර්ගයකින් උත්සාහ කරමින්.
+call_voice	ඇමතීමේදී හඬින් දැනුම් දෙන්න
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	හඬ පණිවිඩය {time}

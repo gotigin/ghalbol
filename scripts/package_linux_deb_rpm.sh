@@ -61,7 +61,7 @@ Architecture: amd64
 Maintainer: $VENDOR <support@gotigin.com>
 Installed-Size: $(du -sk "$DEB/root/usr" | cut -f1)
 Depends: $LIBS, libegl1, xdg-utils
-Suggests: tor
+Suggests: tor, espeak-ng
 Section: net
 Priority: optional
 Homepage: https://ghalbol.com
@@ -85,6 +85,7 @@ URL: https://ghalbol.com
 Requires: libEGL.so.1()(64bit)
 Requires: xdg-utils
 Suggests: tor
+Suggests: espeak-ng
 %description
 $ABOUT
 %install

@@ -343,6 +343,9 @@ msg_calling	कॉल कर रिया हां…
 call_ringing	घंटी बाजै है…
 call_in_other	दूजै कॉल माथै
 call_unreachable	अबार संपर्क कोनी हुय रैयो
+call_say_server	म्हारै सर्वर सूं कोसिस हुय रैयी है। किरपा कर'र थोड़ो रुको।
+call_say_hidden_route	म्हारै सर्वर सूं संपर्क कोनी हुय रैयो। लुक्योड़ै रस्तै सूं कोसिस हुय रैयी है।
+call_voice	कॉल करती बगत बोल'र बतावो
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	वॉइस संदेसो {time}
