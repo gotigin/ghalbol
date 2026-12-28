@@ -112,7 +112,9 @@ impl MatchEvent for App {
             self.add_alias = text;
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
-            if self.key_file.is_none() && self.create_new && (self.bring_back_account(cx) || self.bring_back_copy(cx)) {
+            if !self.accounts.is_empty() {
+                self.reset_unlock_screen(cx);
+            } else if self.key_file.is_none() && self.create_new && !self.has_copy_to_open() && (self.bring_back_account(cx) || self.bring_back_copy(cx)) {
                 // It asks for its password again.
             } else if self.key_file.is_some() || self.account_here() || self.has_copy_to_open() {
                 if self.use_key || self.key_file.is_some() || self.confirm_delete || self.forgot {

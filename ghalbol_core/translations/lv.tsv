@@ -416,6 +416,8 @@ key_opens	Jūsu privātā atslēga ar tās algoritmu atver jūsu kontu un katru 
 key_no_copy	Atslēga viena pati neatgriež kontaktus un ziņas. Ja jums ir arī fails ar paroli, vispirms izvēlieties to.
 fresh_body	Jūsu vecais konts paliek šajā ierīcē. Tā parole vai privātā atslēga to atkal atver.
 copy_or_new	Varat atkal atvērt savu veco kontu vai sākt ar jaunu.
+accounts_choose	Šī parole atver vairākus kontus. Izvēlieties vienu.
+account_used	Pēdējoreiz lietots: {when}
 old_delete	Dzēst veco kontu
 old_delete_body	Jūsu vecais konts tiks dzēsts no šīs ierīces un no jūsu Google dublējuma. Neviens to nevar atsaukt, pat mēs ne. Jūsu saglabāts konta fails to joprojām atver.
 copy_delete_waits	Tālrunis izdzēš veco kopiju Google ar nākamo dublējumu, parasti dažu stundu laikā. Līdz tam nenoņemiet lietotni, citādi vecais konts var atgriezties.

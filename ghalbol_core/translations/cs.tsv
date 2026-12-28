@@ -438,6 +438,8 @@ key_opens	Váš soukromý klíč se svým algoritmem otevře váš účet i kaž
 key_no_copy	Samotný klíč nevrátí kontakty a zprávy. Máte-li i soubor s heslem, vyberte nejdřív ten.
 fresh_body	Váš starý účet zůstane v tomto zařízení. Jeho heslo nebo soukromý klíč ho znovu otevře.
 copy_or_new	Můžete znovu otevřít svůj starý účet, nebo začít s novým.
+accounts_choose	Toto heslo otevírá více účtů. Vyberte jeden.
+account_used	Naposledy použito: {when}
 old_delete	Smazat starý účet
 old_delete_body	Váš starý účet bude smazán z tohoto zařízení i z vaší zálohy Google. Nikdo to nemůže vrátit, ani my. Soubor účtu, který jste si uložili, ho otevře i potom.
 copy_delete_waits	Telefon smaže starou kopii u Googlu při příští záloze, obvykle během několika hodin. Do té doby aplikaci neodstraňujte, jinak se starý účet může vrátit.

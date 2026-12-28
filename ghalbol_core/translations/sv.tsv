@@ -438,6 +438,8 @@ key_opens	Din privata nyckel med dess algoritm öppnar ditt konto och varje kopi
 key_no_copy	Nyckeln ensam ger inte tillbaka kontakter och meddelanden. Om du också har en fil med lösenord väljer du den filen först.
 fresh_body	Ditt gamla konto finns kvar på den här enheten. Dess lösenord eller privata nyckel öppnar det igen.
 copy_or_new	Du kan öppna ditt gamla konto igen eller börja med ett nytt.
+accounts_choose	Det här lösenordet öppnar mer än ett konto. Välj ett.
+account_used	Senast använt: {when}
 old_delete	Radera det gamla kontot
 old_delete_body	Ditt gamla konto raderas från den här enheten och från din Google-säkerhetskopia. Ingen kan ångra det, inte ens vi. En kontofil som du har sparat öppnar det fortfarande.
 copy_delete_waits	Telefonen raderar den gamla kopian hos Google vid nästa säkerhetskopiering, oftast inom några timmar. Behåll appen tills dess, annars kan det gamla kontot komma tillbaka.

@@ -438,6 +438,8 @@ key_opens	Şəxsi açarınız alqoritmi ilə birlikdə hesabınızı və onun h�
 key_no_copy	Açar təkbaşına kontaktları və mesajları qaytarmır. Parollu faylınız da varsa, əvvəlcə o faylı seçin.
 fresh_body	Köhnə hesabınız bu cihazda qalır. Onun parolu və ya şəxsi açarı onu yenidən açır.
 copy_or_new	Köhnə hesabınızı yenidən aça və ya yenisi ilə başlaya bilərsiniz.
+accounts_choose	Bu parol birdən çox hesabı açır. Birini seçin.
+account_used	Son istifadə: {when}
 old_delete	Köhnə hesabı sil
 old_delete_body	Köhnə hesabınız bu cihazdan və Google ehtiyat nüsxənizdən silinəcək. Bunu heç kim geri qaytara bilməz, hətta biz də. Saxladığınız hesab faylı onu yenə açır.
 copy_delete_waits	Telefonunuz Google-dakı köhnə nüsxəni növbəti ehtiyat nüsxə ilə silir, adətən bir neçə saat ərzində. O vaxta qədər tətbiqi saxlayın, yoxsa köhnə hesab geri qayıda bilər.

@@ -416,6 +416,8 @@ key_opens	Ihr privater Schlüssel mit seinem Algorithmus öffnet Ihr Konto und j
 key_no_copy	Der Schlüssel allein bringt Kontakte und Nachrichten nicht zurück. Wenn Sie auch eine Datei mit Passwort haben, wählen Sie zuerst diese Datei.
 fresh_body	Ihr altes Konto bleibt auf diesem Gerät. Sein Passwort oder sein privater Schlüssel öffnet es wieder.
 copy_or_new	Sie können Ihr altes Konto wieder öffnen oder mit einem neuen beginnen.
+accounts_choose	Dieses Passwort öffnet mehrere Konten. Wählen Sie eines aus.
+account_used	Zuletzt benutzt: {when}
 old_delete	Altes Konto löschen
 old_delete_body	Ihr altes Konto wird von diesem Gerät und aus Ihrem Google-Backup gelöscht. Niemand kann das rückgängig machen, auch wir nicht. Eine Kontodatei, die Sie gespeichert haben, öffnet es weiterhin.
 copy_delete_waits	Ihr Telefon löscht die alte Kopie bei Google mit dem nächsten Backup, meist innerhalb weniger Stunden. Behalten Sie die App bis dahin, sonst kann das alte Konto zurückkommen.

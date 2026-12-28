@@ -416,6 +416,8 @@ key_opens	Cheia ta privată, împreună cu algoritmul ei, îți deschide contul 
 key_no_copy	Cheia singură nu aduce înapoi contactele și mesajele. Dacă ai și un fișier cu parolă, alege mai întâi acel fișier.
 fresh_body	Contul tău vechi rămâne pe acest dispozitiv. Parola sau cheia lui privată îl deschide din nou.
 copy_or_new	Poți deschide din nou contul tău vechi sau poți începe cu unul nou.
+accounts_choose	Această parolă deschide mai multe conturi. Alege unul.
+account_used	Folosit ultima dată: {when}
 old_delete	Șterge contul vechi
 old_delete_body	Contul tău vechi va fi șters de pe acest dispozitiv și din backupul tău Google. Nimeni nu poate anula acest lucru, nici măcar noi. Un fișier al contului pe care l-ai salvat îl deschide în continuare.
 copy_delete_waits	Telefonul tău șterge copia veche de la Google la următorul backup, de obicei în câteva ore. Păstrează aplicația până atunci, altfel contul vechi poate reveni.

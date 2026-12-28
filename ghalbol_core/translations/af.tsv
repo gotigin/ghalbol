@@ -438,6 +438,8 @@ key_opens	Jou privaat sleutel met sy algoritme maak jou rekening en elke kopie d
 key_no_copy	Die sleutel alleen bring nie kontakte en boodskappe terug nie. As jy ook ’n lêer met ’n wagwoord het, kies eers daardie lêer.
 fresh_body	Jou ou rekening bly op hierdie toestel. Sy wagwoord of sy privaat sleutel maak dit weer oop.
 copy_or_new	Jy kan jou ou rekening weer oopmaak of met 'n nuwe een begin.
+accounts_choose	Hierdie wagwoord maak meer as een rekening oop. Kies een.
+account_used	Laas gebruik: {when}
 old_delete	Skrap die ou rekening
 old_delete_body	Jou ou rekening sal van hierdie toestel en uit jou Google-rugsteun geskrap word. Niemand kan dit ongedaan maak nie, nie eens ons nie. 'n Rekeninglêer wat jy gestoor het, maak dit steeds oop.
 copy_delete_waits	Jou foon skrap die ou kopie by Google met sy volgende rugsteun, gewoonlik binne 'n paar uur. Hou die app tot dan, anders kan die ou rekening terugkom.

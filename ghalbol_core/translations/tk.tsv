@@ -416,6 +416,8 @@ key_opens	Gizlin açaryňyz algoritmi bilen bilelikde hasabyňyzy we onuň her n
 key_no_copy	Diňe açar kontaktlary we habarlary yzyna getirmeýär. Parolly faýlyňyz hem bar bolsa, ilki şol faýly saýlaň.
 fresh_body	Köne hasabyňyz şu enjamda galýar. Onuň paroly ýa-da gizlin açary ony täzeden açýar.
 copy_or_new	Köne hasabyňyzy täzeden açyp ýa-da täzesi bilen başlap bilersiňiz.
+accounts_choose	Bu parol birden köp hasaby açýar. Birini saýlaň.
+account_used	Soňky ulanylan: {when}
 old_delete	Köne hasaby poz
 old_delete_body	Köne hasabyňyz bu enjamdan we Google ätiýaçlyk nusgaňyzdan pozular. Muny hiç kim yzyna gaýtaryp bilmez, hatda biz hem. Saklan hasap faýlyňyz ony şonda-da açar.
 copy_delete_waits	Telefonyňyz Google-daky köne nusgany indiki ätiýaçlyk nusga bilen pozýar, adatça birnäçe sagadyň içinde. Şoňa çenli programmany saklaň, ýogsam köne hasap gaýdyp gelip biler.

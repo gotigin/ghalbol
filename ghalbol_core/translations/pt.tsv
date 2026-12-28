@@ -438,6 +438,8 @@ key_opens	A sua chave privada com o algoritmo dela abre a sua conta e todas as c
 key_no_copy	A chave sozinha não traz de volta contactos e mensagens. Se também tiver um ficheiro com palavra-passe, escolha primeiro esse ficheiro.
 fresh_body	A sua conta antiga fica neste dispositivo. A palavra-passe ou a chave privada dela volta a abri-la.
 copy_or_new	Pode voltar a abrir a sua conta antiga ou começar com uma nova.
+accounts_choose	Esta palavra-passe abre mais do que uma conta. Escolha uma.
+account_used	Usada pela última vez: {when}
 old_delete	Eliminar a conta antiga
 old_delete_body	A sua conta antiga será eliminada deste dispositivo e da sua cópia de segurança do Google. Ninguém pode anular isto, nem mesmo nós. Um ficheiro da conta que tenha guardado continua a abri-la.
 copy_delete_waits	O seu telemóvel elimina a cópia antiga no Google com a próxima cópia de segurança, normalmente em poucas horas. Mantenha a aplicação até lá, ou a conta antiga pode voltar.

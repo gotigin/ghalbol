@@ -34,7 +34,9 @@ impl App {
             self.submit_lock(cx);
         }
         if self.ui.button(cx, ids!(only_back_button)).clicked(actions) {
-            self.back_to_only_chat(cx);
+            if !self.leave_account_file(cx) {
+                self.back_to_only_chat(cx);
+            }
         }
     }
 

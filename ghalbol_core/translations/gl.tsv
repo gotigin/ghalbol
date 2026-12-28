@@ -438,6 +438,8 @@ key_opens	A túa chave privada co seu algoritmo abre a túa conta e todas as sú
 key_no_copy	A chave soa non recupera contactos nin mensaxes. Se tamén tes un ficheiro con contrasinal, escolle primeiro ese ficheiro.
 fresh_body	A túa conta antiga queda neste dispositivo. O seu contrasinal ou a súa chave privada vólvea abrir.
 copy_or_new	Podes volver abrir a túa conta antiga ou empezar cunha nova.
+accounts_choose	Este contrasinal abre máis dunha conta. Escolle unha.
+account_used	Usada por última vez: {when}
 old_delete	Eliminar a conta antiga
 old_delete_body	A túa conta antiga eliminarase deste dispositivo e da túa copia de seguranza de Google. Ninguén pode desfacelo, nin sequera nós. Un ficheiro de conta que gardases aínda a abre.
 copy_delete_waits	O teu teléfono elimina a copia antiga en Google coa próxima copia de seguranza, normalmente en poucas horas. Conserva a aplicación ata entón, ou a conta antiga pode volver.

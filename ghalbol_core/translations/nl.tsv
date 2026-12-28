@@ -416,6 +416,8 @@ key_opens	Je privésleutel met het algoritme ervan opent je account en elke kopi
 key_no_copy	De sleutel alleen brengt contacten en berichten niet terug. Heb je ook een bestand met wachtwoord, kies dan eerst dat bestand.
 fresh_body	Je oude account blijft op dit apparaat. Met het wachtwoord of de privésleutel ervan gaat het weer open.
 copy_or_new	Je kunt je oude account weer openen of met een nieuw account beginnen.
+accounts_choose	Dit wachtwoord opent meer dan één account. Kies er een.
+account_used	Laatst gebruikt: {when}
 old_delete	Oude account verwijderen
 old_delete_body	Je oude account wordt van dit apparaat en uit je Google-back-up verwijderd. Niemand kan dit ongedaan maken, ook wij niet. Een accountbestand dat je hebt bewaard, opent het nog steeds.
 copy_delete_waits	Je telefoon verwijdert de oude kopie bij Google met de volgende back-up, meestal binnen een paar uur. Houd de app tot die tijd, anders kan het oude account terugkomen.

@@ -101,6 +101,8 @@ fn note_exit_back_press(cx: &mut Cx) -> Result<bool, ()> {
 impl App {
     pub(crate) fn push_identity_copy(&mut self, cx: &mut Cx) {
         let exists = self.account_here();
+        // Nothing but the accounts and "Back" shows then.
+        let choosing = !self.accounts.is_empty();
         // The private key opens the identity on this device when the password is forgotten.
         let copy = !exists && self.has_copy_to_open();
         let key_file = self.key_file.is_some();
@@ -126,7 +128,9 @@ impl App {
         });
         // A password that is chosen here, not one that must fit.
         let chosen = setup || by_key;
-        let mut hint = if deleting {
+        let mut hint = if choosing {
+            i18n::tr("accounts_choose")
+        } else if deleting {
             i18n::tr("delete_identity_warning")
         } else if deleting_copy {
             format!("{}\n\n{}", i18n::tr("old_delete_body"), crate::app_contacts_file::take_contacts_along())
@@ -161,7 +165,7 @@ impl App {
         }
         // The account that was left just now comes back with "Back".
         let undo = creating && self.left_an_old_one();
-        let mode = i18n::tr(if by_key || deleting || deleting_copy || forgot || undo {
+        let mode = i18n::tr(if choosing || by_key || deleting || deleting_copy || forgot || undo {
             "back"
         } else if exists || copy {
             "forgot_password"
@@ -170,11 +174,11 @@ impl App {
         } else {
             "copy_new_account"
         });
-        let show_file = if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked && !deleting_copy };
+        let show_file = if choosing { false } else if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked && !deleting_copy };
         // Not for somebody who was handed the phone with one chat open.
         let show_new = (copy && !by_key && !deleting_copy) || (exists && forgot && !self.only_chat);
         // Somebody who was handed the phone with one chat open gets here with **Unlock**.
-        let show_delete = (exists || from_google) && !by_key && !forgot && !self.only_chat;
+        let show_delete = !choosing && (exists || from_google) && !by_key && !forgot && !self.only_chat;
         let delete = i18n::tr(if from_google { "old_delete" } else { "delete_identity" });
         // Most people never need to know that there is a key, or an algorithm.
         let show_advanced = creating && !self.choose_algorithm;
@@ -188,6 +192,7 @@ impl App {
         } else {
             String::new()
         };
+        self.list_accounts(cx);
         script_eval!(cx, {
             mod.state.hint = #(hint.clone())
             mod.state.primary = #(primary.clone())
@@ -208,9 +213,9 @@ impl App {
             ui.identity_copy.render()
         });
         for (id, shown) in [
-            (ids!(password_row), !forgot && !deleting_copy),
+            (ids!(password_row), !forgot && !deleting_copy && !choosing),
             (ids!(again_row), chosen),
-            (ids!(unlock_button), !forgot && !deleting_copy),
+            (ids!(unlock_button), !forgot && !deleting_copy && !choosing),
             (ids!(own_key_button), forgot),
             (ids!(delete_export_button), deleting && !self.only_chat),
         ] {
@@ -221,7 +226,8 @@ impl App {
         self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &hint);
         self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
         // One "Back" at a time: here it leads back to the password.
-        self.ui.widget(cx, ids!(only_back_button)).set_visible(cx, self.only_chat && !by_key && !deleting && !forgot);
+        let can_leave = self.only_chat || self.account_file.is_some();
+        self.ui.widget(cx, ids!(only_back_button)).set_visible(cx, can_leave && !by_key && !deleting && !forgot && !choosing);
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
         self.ui.widget(cx, ids!(advanced_button)).set_visible(cx, show_advanced);
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
@@ -511,11 +517,16 @@ impl App {
             self.close_unlock_question(cx);
             return true;
         }
-        if self.bring_back_account(cx) {
+        if !self.accounts.is_empty() {
+            clear_exit_back_arm();
+            self.reset_unlock_screen(cx);
+            return true;
+        }
+        if self.leave_account_file(cx) || self.bring_back_account(cx) {
             clear_exit_back_arm();
             return true;
         }
-        if self.session.is_none() && (self.account_file.take().is_some() || std::mem::take(&mut self.start_new)) {
+        if self.session.is_none() && std::mem::take(&mut self.start_new) {
             clear_exit_back_arm();
             self.reset_unlock_screen(cx);
             return true;
@@ -1039,6 +1050,7 @@ impl App {
 
     /// Forget the typed password and private key, on screen and in memory.
     pub(crate) fn clear_unlock_fields(&mut self, cx: &mut Cx) {
+        self.accounts.clear();
         self.password.clear();
         self.secret.clear();
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
@@ -1238,6 +1250,7 @@ impl App {
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
                 self.ui_locked = false;
+                self.set_only_chat(false);
                 host::opened_by_person(&self.namespace);
                 self.drafts = host::drafts(&self.namespace);
                 self.drafts_saved = self.drafts.clone();
@@ -1255,6 +1268,11 @@ impl App {
             crate::bg_jobs::UnlockOutcome::Err(e) => {
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
                 self.show_identity_error(cx, &e);
+            }
+            crate::bg_jobs::UnlockOutcome::Choose(accounts) => {
+                self.accounts = accounts;
+                self.show_identity_status(cx, "");
+                self.push_identity_copy(cx);
             }
             crate::bg_jobs::UnlockOutcome::Kept(net_status) => self.show_kept_account(cx, net_status),
             crate::bg_jobs::UnlockOutcome::NoFingerprint(no) => self.show_no_fingerprint(cx, no),
@@ -1453,11 +1471,17 @@ impl App {
     pub(crate) fn show_joined_session(&mut self, cx: &mut Cx) {
         if self.ui_locked {
             #[cfg(target_os = "android")]
-            self.forget_page_of_window_before();
+            {
+                self.forget_page_of_window_before();
+                *android_pick::offer_left() = None;
+            }
             return;
         }
         if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
-            if !self.offer_for_new_account(cx, false) {
+            if self.offer_for_new_account(cx, false) {
+                #[cfg(target_os = "android")]
+                self.go_on_with_offer(cx);
+            } else {
                 self.show_hub(cx, &key, "");
                 #[cfg(target_os = "android")]
                 self.show_page_of_window_before(cx);
@@ -1478,7 +1502,10 @@ impl App {
         self.owner_here = false;
         self.key_file_due = false;
         #[cfg(target_os = "android")]
-        drop(android_pick::take_to_save());
+        {
+            drop(android_pick::take_to_save());
+            *android_pick::offer_left() = None;
+        }
         self.ask_fingerprint = true;
         self.forget_messages(cx);
         self.use_key = false;
@@ -1780,6 +1807,7 @@ impl App {
             ids!(contact_hide_address_switch),
             ids!(google_switch),
             ids!(file_switch),
+            ids!(key_switch),
             ids!(messages_switch),
             ids!(invite_name_switch),
         ] {
@@ -2106,9 +2134,6 @@ impl App {
         );
         if self.page != "copies" {
             self.open_page(cx, page);
-        } else if key_next {
-            self.ui.check_box(cx, ids!(key_switch)).set_active(cx, true, Animate::No);
-            self.name_copies_action(cx);
         }
         self.say_on_new_page(cx, &text);
     }
@@ -2119,6 +2144,8 @@ impl App {
         if let Answer::SaveTo(id, uri) = &answer {
             // The dialog's own name field leaves its keyboard over the app.
             Self::close_keyboard(cx);
+            // The window that asked is still there, or has taken this over.
+            *android_pick::offer_left() = None;
             // Whoever was away too long can't take a file along.
             self.lock_after_long_away(cx);
             let asked = std::mem::take(&mut self.asked_where);
@@ -2145,7 +2172,10 @@ impl App {
         }
         match &answer {
             Answer::Cancelled(id) if *id == android_pick::ATTACHMENT => *android_pick::files_for() = None,
-            Answer::Cancelled(_) => drop(android_pick::take_to_save()),
+            Answer::Cancelled(_) => {
+                drop(android_pick::take_to_save());
+                *android_pick::offer_left() = None;
+            }
             Answer::Several(uris) => {
                 if let Some(files) = android_pick::files_for().as_mut() {
                     files.picked = uris.clone();
@@ -2255,6 +2285,16 @@ mod chat_status_tests {
             .map(|(name, _)| name)
             .collect();
         assert!(twice.is_empty(), "give each its own name: {twice:?}");
+    }
+
+    /// One that is missing is drawn as off in a new window, although it is on.
+    #[test]
+    fn every_switch_is_shown_again() {
+        let source = include_str!("app_shell.rs").split("fn show_switches_again").nth(1).unwrap();
+        let shown_again = source.split("] {").next().unwrap();
+        let switches = include_str!("splash_ui.rs").lines().filter_map(|l| l.split_once(" := Switch{"));
+        let missing: Vec<_> = switches.map(|(name, _)| name.trim()).filter(|n| !shown_again.contains(&format!("({n})"))).collect();
+        assert!(missing.is_empty(), "{missing:?}");
     }
 
     #[test]

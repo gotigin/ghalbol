@@ -438,6 +438,8 @@ key_opens	Den private nøkkelen med algoritmen åpner kontoen din og hver kopi a
 key_no_copy	Nøkkelen alene gir ikke tilbake kontakter og meldinger. Hvis du også har en fil med passord, velger du den filen først.
 fresh_body	Den gamle kontoen din blir på denne enheten. Passordet eller den private nøkkelen til den åpner den igjen.
 copy_or_new	Du kan åpne den gamle kontoen din igjen eller starte med en ny.
+accounts_choose	Dette passordet åpner mer enn én konto. Velg en.
+account_used	Sist brukt: {when}
 old_delete	Slett den gamle kontoen
 old_delete_body	Den gamle kontoen din blir slettet fra denne enheten og fra Google-sikkerhetskopien din. Ingen kan angre dette, ikke engang vi. En kontofil som du har lagret, åpner den fortsatt.
 copy_delete_waits	Telefonen sletter den gamle kopien hos Google ved neste sikkerhetskopiering, vanligvis innen noen timer. Behold appen til da, ellers kan den gamle kontoen komme tilbake.

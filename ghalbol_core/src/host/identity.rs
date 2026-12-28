@@ -268,6 +268,13 @@ fn forget_unlock_attempts(app_namespace: &str) {
     }
 }
 
+/// Whether [`allow_unlock_attempt`] would allow one more, without counting it.
+fn may_try_to_unlock(app_namespace: &str) -> bool {
+    let Ok(g) = unlock_rate_mx().lock() else { return true };
+    let used_up = |w: &UnlockWindow| w.hits >= UNLOCK_MAX_ATTEMPTS && w.start.elapsed() < UNLOCK_WINDOW;
+    !g.get(app_namespace.trim()).is_some_and(used_up)
+}
+
 pub(super) fn allow_unlock_attempt(app_namespace: &str) -> Result<(), String> {
     let key = app_namespace.trim().to_string();
     if key.is_empty() {
@@ -341,6 +348,7 @@ pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, St
     }
     super::keep_google_copy_current(app_namespace);
     forget_aside(app_namespace);
+    note_opened(app_namespace);
     let public_key_hex = v
         .get("public_key_hex")
         .and_then(|x| x.as_str())
@@ -530,6 +538,67 @@ pub fn unlock_put_aside(app_namespace: &str, password: &str, error: String) -> R
         return unlock(app_namespace, password);
     }
     super::open_found_instead(app_namespace, password).unwrap_or(Err(error))
+}
+
+/// An account of this device: the usual one, one that was put aside, or one from the Google backup.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct AccountHere {
+    pub public_key_hex: String,
+    /// Empty if its owner chose none.
+    pub name: String,
+    pub used_at_ms: i64,
+}
+
+/// The accounts that `password` opens, the usual one first, if there is a choice. Otherwise empty:
+/// [`unlock`] and [`unlock_put_aside`] then know what to do.
+pub fn accounts_to_choose(app_namespace: &str, password: &str) -> Vec<AccountHere> {
+    if require_app_password(password).is_err() || !may_try_to_unlock(app_namespace) {
+        return Vec::new();
+    }
+    let cfg = cfg(app_namespace);
+    let account = |ident: &crate::DecryptedIdentity, preferences: &std::path::Path, used_at_ms| AccountHere {
+        public_key_hex: ident.public_key_hex(),
+        name: preferences_v1::display_name_in(preferences, ident).unwrap_or_default(),
+        used_at_ms,
+    };
+    let aside = crate::storage::identities_aside_with_password_v1(&cfg, password).unwrap_or_default();
+    let mut others: Vec<_> = aside.iter().map(|a| account(&a.identity, &a.preferences, a.at_ms)).collect();
+    others.extend(super::found_with_password(app_namespace, password));
+    if others.is_empty() {
+        return others;
+    }
+    let here = crate::load_keystore_v1(&cfg)
+        .ok()
+        .flatten()
+        .and_then(|stored| crate::keystore_v1::unlock_keystore_v1(password, &stored.keystore).ok())
+        .zip(preferences_v1::preferences_v1_path(&cfg).ok())
+        .map(|(ident, prefs)| account(&ident, &prefs, crate::storage::identity_opened_at_v1(&cfg).unwrap_or(0)));
+    let mut all: Vec<AccountHere> = Vec::new();
+    for one in here.into_iter().chain(others) {
+        if all.iter().all(|a| a.public_key_hex != one.public_key_hex) {
+            all.push(one);
+        }
+    }
+    if all.len() > 1 { all } else { Vec::new() }
+}
+
+/// Open the one that was chosen from [`accounts_to_choose`].
+pub fn unlock_chosen(app_namespace: &str, password: &str, public_key_hex: &str) -> Result<UnlockedSession, String> {
+    require_app_password(password)?;
+    let chosen = |k: &KeystoreV1| {
+        crate::keystore_v1::unlock_keystore_v1(password, k).is_ok_and(|id| id.public_key_hex() == public_key_hex)
+    };
+    let here = crate::load_keystore_v1(&cfg(app_namespace)).ok().flatten();
+    if here.is_some_and(|stored| chosen(&stored.keystore)) || change_account(app_namespace, chosen)? {
+        return unlock(app_namespace, password);
+    }
+    super::open_found_instead(app_namespace, password).unwrap_or_else(|| unlock(app_namespace, password))
+}
+
+fn note_opened(app_namespace: &str) {
+    if let Err(e) = crate::storage::note_identity_opened_v1(&cfg(app_namespace)) {
+        crate::flow_log::warn("Storage", format!("when the account was opened is not noted: {e}"));
+    }
 }
 
 /// The open account is in use: what was put aside of it has done its work.
@@ -881,6 +950,7 @@ pub(super) fn install_unlocked(
     crate::delivery_runtime::delivery_start();
     super::keep_google_copy_current(app_namespace);
     forget_aside(app_namespace);
+    note_opened(app_namespace);
     Ok(UnlockedSession {
         app_namespace: app_namespace.to_string(),
         public_key_hex,

@@ -438,6 +438,8 @@ key_opens	Iċ-ċavetta privata tiegħek bl-algoritmu tagħha tiftaħ il-kont tie
 key_no_copy	Iċ-ċavetta waħedha ma ġġibx lura l-kuntatti u l-messaġġi. Jekk għandek ukoll fajl bil-password, l-ewwel agħżel dak il-fajl.
 fresh_body	Il-kont il-qadim tiegħek jibqa' fuq dan l-apparat. Il-password jew iċ-ċavetta privata tiegħu terġa' tiftħu.
 copy_or_new	Tista' terġa' tiftaħ il-kont il-qadim tiegħek jew tibda b'wieħed ġdid.
+accounts_choose	Din il-password tiftaħ aktar minn kont wieħed. Agħżel wieħed.
+account_used	L-aħħar li ntuża: {when}
 old_delete	Ħassar il-kont il-qadim
 old_delete_body	Il-kont il-qadim tiegħek se jitħassar minn dan l-apparat u mill-backup tiegħek ta' Google. Ħadd ma jista' jreġġa' dan lura, lanqas aħna. Fajl tal-kont li ssejvjajt xorta jiftħu.
 copy_delete_waits	It-telefon tiegħek iħassar il-kopja l-qadima għand Google mal-backup li jmiss, normalment fi ftit sigħat. Żomm l-app sa dak iż-żmien, inkella l-kont il-qadim jista' jerġa' lura.

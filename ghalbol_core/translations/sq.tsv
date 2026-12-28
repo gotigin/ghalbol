@@ -438,6 +438,8 @@ key_opens	Çelësi juaj privat me algoritmin e tij e hap llogarinë tuaj dhe çd
 key_no_copy	Vetëm çelësi nuk i kthen kontaktet dhe mesazhet. Nëse keni edhe një skedar me fjalëkalim, zgjidhni më parë atë skedar.
 fresh_body	Llogaria juaj e vjetër mbetet në këtë pajisje. Fjalëkalimi ose çelësi i saj privat e hap përsëri.
 copy_or_new	Mund ta hapni përsëri llogarinë tuaj të vjetër ose të filloni me një të re.
+accounts_choose	Ky fjalëkalim hap më shumë se një llogari. Zgjidhni një.
+account_used	Përdorur së fundi: {when}
 old_delete	Fshi llogarinë e vjetër
 old_delete_body	Llogaria juaj e vjetër do të fshihet nga kjo pajisje dhe nga kopja juaj rezervë e Google. Askush nuk mund ta zhbëjë këtë, as ne. Një skedar i llogarisë që keni ruajtur e hap ende.
 copy_delete_waits	Telefoni juaj e fshin kopjen e vjetër te Google me kopjen rezervë të radhës, zakonisht brenda pak orësh. Mbajeni aplikacionin deri atëherë, përndryshe llogaria e vjetër mund të kthehet.

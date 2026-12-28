@@ -290,3 +290,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - `call_say_server` and `call_say_hidden_route` were added together on 2026-12-28 and have had no native review. They are never on the screen: a voice speaks them while a call is being connected. Check first that they sound natural when spoken, and that "hidden route" does not sound like something forbidden. `call_voice` is the switch in Settings that turns the voice off; check that it is not mistaken for voice notes. Least sure: lep, grt, trp, brx, sat, mni, gn, kha, qu, tcy, dv, ks, bo, lus.
 ### Missed call — all packs
 - `notify_missed_call` was added on 2026-12-28, made from `msg_call_missed_voice` without the word for voice. No native review.
+### Several accounts with one password — all packs
+- `accounts_choose` and `account_used` were added on 2026-12-28. No native review. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.

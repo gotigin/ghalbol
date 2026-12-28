@@ -240,6 +240,17 @@ impl App {
         true
     }
 
+    /// Back from the password of an account file to where it was chosen. False if there is none.
+    pub(crate) fn leave_account_file(&mut self, cx: &mut Cx) -> bool {
+        if self.session.is_some() || self.account_file.take().is_none() {
+            return false;
+        }
+        if self.start_new || !self.bring_back_account(cx) {
+            self.reset_unlock_screen(cx);
+        }
+        true
+    }
+
     /// A new account is being made although an old one is on this device or came back from Google.
     pub(crate) fn left_an_old_one(&self) -> bool {
         self.left_account || (self.start_new && host::found_copy(&self.namespace).is_some())
@@ -303,9 +314,37 @@ impl App {
         }
     }
 
+    /// The save dialog opens over the page after a new account: Android may close this window.
+    #[cfg(target_os = "android")]
+    pub(crate) fn leave_offer_to_next_window(&self, cx: &Cx) {
+        *android_pick::offer_left() = self.must_choose_copies.then(|| android_pick::OfferLeft {
+            file: self.ticked(cx, ids!(file_switch)),
+            key: self.ticked(cx, ids!(key_switch)),
+            owner: self.owner_here,
+        });
+    }
+
+    /// The page goes on in this window as it was left in the one before, and the dialog that was open
+    /// there answers here.
+    #[cfg(target_os = "android")]
+    pub(crate) fn go_on_with_offer(&mut self, cx: &mut Cx) {
+        let Some(left) = android_pick::offer_left().take() else {
+            return;
+        };
+        for (id, on) in [(ids!(file_switch), left.file), (ids!(key_switch), left.key)] {
+            self.ui.check_box(cx, id).set_active(cx, on, Animate::No);
+        }
+        self.name_copies_action(cx);
+        self.owner_here = left.owner;
+        // The key is saved after the account file. If its own dialog was open, nothing comes after it.
+        self.key_file_due = left.file && left.key;
+        self.asked_where = true;
+    }
+
     #[cfg(target_os = "android")]
     fn save_account_file(&mut self, cx: &mut Cx, bytes: Vec<u8>) {
         self.asked_where = true;
+        self.leave_offer_to_next_window(cx);
         android_pick::KEY_FILE_NEXT.store(self.key_file_due, std::sync::atomic::Ordering::Relaxed);
         android_pick::keep_to_save(bytes);
         android_pick::ask_where_to_save(cx, android_pick::ACCOUNT_FILE, host::account_file_name());
@@ -398,7 +437,9 @@ impl App {
     pub(crate) fn copy_found_text(&self) -> String {
         let mut lines = vec![i18n::tr("copy_welcome")];
         if self.account_file.is_some() {
-            lines.extend([i18n::tr("copy_file_found"), i18n::tr("copy_or_new")]);
+            lines.push(i18n::tr("copy_file_found"));
+            // Another account may be on this device: it only makes room when the file opens.
+            lines.push(i18n::tr(if self.left_account { "fresh_body" } else { "copy_or_new" }));
         } else {
             let saved = saved_line(host::found_copy(&self.namespace));
             lines.push(format!("{}\n{saved}", i18n::tr("copy_found")));

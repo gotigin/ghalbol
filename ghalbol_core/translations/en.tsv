@@ -439,6 +439,8 @@ key_opens	Your private key with its algorithm opens your account and every copy 
 key_no_copy	The key alone does not bring back contacts and messages. If you also have a file with a password, choose that file first.
 fresh_body	Your old account stays on this device. Its password or its private key opens it again.
 copy_or_new	You can open your old account again or start with a new one.
+accounts_choose	This password opens more than one account. Choose one.
+account_used	Last used: {when}
 old_delete	Delete the old account
 old_delete_body	Your old account will be deleted from this device and from your Google backup. Nobody can undo this, not even us. An account file that you saved still opens it.
 copy_delete_waits	Your phone deletes the old copy at Google with its next backup, usually within a few hours. Keep the app until then, or the old account can come back.

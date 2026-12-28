@@ -18,6 +18,7 @@ impl App {
             && self.key_file.is_none()
             && !self.confirm_delete
             && !self.forgot
+            && self.accounts.is_empty()
             && !host::names_only_one()
             && self.account_here()
             && host::biometric_unlock_available(&self.namespace)
