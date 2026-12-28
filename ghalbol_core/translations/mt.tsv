@@ -424,6 +424,7 @@ first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjon
 
 # ——— A newer version of the Linux package ———
 update_ready	Hemm verżjoni ġdida lesta: {version}
+update_there	Hemm verżjoni ġdida lesta
 
 # ——— Call without a microphone ———
 call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.

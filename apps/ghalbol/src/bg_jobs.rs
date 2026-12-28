@@ -5,9 +5,9 @@
 
 use ghalbol_core::host::{self, UnlockedSession};
 use makepad_widgets::makepad_platform::SignalToUI;
-use ghalbol_core::update_check::newer_version;
+use ghalbol_core::update_check::{Newer, newer_version};
 use std::sync::{Mutex, OnceLock};
-use std::time::{Duration, Instant};
+use std::time::{Duration, SystemTime};
 
 fn wake_ui() {
     crate::env_load::request_poll();
@@ -426,32 +426,52 @@ pub fn take_password_change() -> Option<Result<String, String>> {
 
 // --- Newer version ----------------------------------------------------------
 
-fn update_slot() -> &'static Mutex<Option<String>> {
-    static S: OnceLock<Mutex<Option<String>>> = OnceLock::new();
-    S.get_or_init(|| Mutex::new(None))
+struct UpdateSlot {
+    busy: bool,
+    ask_again: Option<SystemTime>,
+    /// What the last answer said, until it is taken.
+    result: Option<Option<Newer>>,
 }
 
-/// Ask the website for a newer version, at most once a day.
+static UPDATE: Mutex<UpdateSlot> =
+    Mutex::new(UpdateSlot { busy: false, ask_again: None, result: None });
+
+/// Ask for a newer version, once a day; an hour after a question without an answer.
 pub fn look_for_update() {
-    const EVERY: Duration = Duration::from_secs(24 * 60 * 60);
-    static ASKED: Mutex<Option<Instant>> = Mutex::new(None);
-    let mut asked = lock_slot(&ASKED);
-    if asked.is_some_and(|at| at.elapsed() < EVERY) {
-        return;
+    const DAY: Duration = Duration::from_secs(24 * 60 * 60);
+    const HOUR: Duration = Duration::from_secs(60 * 60);
+    {
+        let mut s = lock_slot(&UPDATE);
+        // The time of day, because the other clock stands still while a phone sleeps. More than a day
+        // to go: somebody set the clock back.
+        let now = SystemTime::now();
+        let wait = s.ask_again.and_then(|at| at.duration_since(now).ok());
+        if s.busy || wait.is_some_and(|w| w > Duration::ZERO && w <= DAY) {
+            return;
+        }
+        s.busy = true;
     }
-    *asked = Some(Instant::now());
-    let _ = std::thread::Builder::new()
-        .name("ghalbol-update".into())
-        .spawn(|| {
-            if let Some(version) = newer_version(crate::app_help::VERSION) {
-                *lock_slot(update_slot()) = Some(version);
-                wake_ui();
+    let started = std::thread::Builder::new().name("ghalbol-update".into()).spawn(|| {
+        let answer = newer_version(crate::app_help::VERSION);
+        let pause = if answer.is_ok() { DAY } else { HOUR };
+        {
+            let mut s = lock_slot(&UPDATE);
+            s.busy = false;
+            s.ask_again = Some(SystemTime::now() + pause);
+            match answer {
+                Ok(newer) => s.result = Some(newer),
+                Err(e) => host::log_warning("update", &e),
             }
-        });
+        }
+        wake_ui();
+    });
+    if started.is_err() {
+        lock_slot(&UPDATE).busy = false;
+    }
 }
 
-pub fn take_update() -> Option<String> {
-    lock_slot(update_slot()).take()
+pub fn take_update() -> Option<Option<Newer>> {
+    lock_slot(&UPDATE).result.take()
 }
 
 // --- Accept invite (paste / deep link / QR text) --------------------------------

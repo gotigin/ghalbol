@@ -402,6 +402,7 @@ first_start_note	Барнома омода мешавад. Ин танҳо па�
 
 # ——— A newer version of the Linux package ———
 update_ready	Версияи нав омода аст: {version}
+update_there	Версияи нав омода аст
 
 # ——— Call without a microphone ———
 call_not_heard	Шахси дигар шуморо намешунавад. Барои иҷозат додани микрофон ламс кунед.

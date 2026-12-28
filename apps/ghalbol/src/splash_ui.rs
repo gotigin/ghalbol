@@ -446,7 +446,17 @@ script_mod! {
                                     padding: Inset{left: 16. right: 16. top: 12. bottom: 12.}
                                     flow: Down
                                     spacing: 10
-                                    update_button := HubDestBtn{ text: "" visible: false }
+                                    // A newer version can be had (`App::show_update`).
+                                    update_row := View{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 4
+                                        align: Align{y: 0.5}
+                                        update_button := HubDestBtn{ text: "" }
+                                        update_aside_button := ClearBtn{}
+                                    }
                                     View{
                                         width: Fill
                                         height: Fit
@@ -1842,6 +1852,7 @@ script_mod! {
                                 }
                                 delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
                                 log_button := HubDestBtn{ text: "App log — session diagnostics" }
+                                settings_update_button := HubDestBtn{ text: "" visible: false }
                                 version_lbl := Selectable{
                                     text: ""
                                     draw_text.color: look.faint

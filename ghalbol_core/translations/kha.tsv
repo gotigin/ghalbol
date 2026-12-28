@@ -424,6 +424,7 @@ first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la insta
 
 # ——— A newer version of the Linux package ———
 update_ready	Ka version thymmai ka la biang: {version}
+update_there	Ka version thymmai ka la biang
 
 # ——— Call without a microphone ———
 call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.

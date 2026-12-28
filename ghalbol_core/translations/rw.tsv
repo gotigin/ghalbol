@@ -424,6 +424,7 @@ first_start_note	Porogaramu iri gutegurwa. Ibi bikenerwa gusa nyuma yo kuyishyir
 
 # ——— A newer version of the Linux package ———
 update_ready	Verisiyo nshya iriteguye: {version}
+update_there	Verisiyo nshya iriteguye
 
 # ——— Call without a microphone ———
 call_not_heard	Undi muntu ntakumva. Kanda kugira ngo wemere mikoro.
