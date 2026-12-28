@@ -29,8 +29,10 @@ type Client = Arc<TorClient<TokioRustlsRuntime>>;
 const NO_PROGRESS: Duration = Duration::from_secs(25);
 /// The same while nothing at all has answered.
 const NO_ANSWER: Duration = Duration::from_secs(12);
-/// The rest of the start may be slow, but not endless.
-const LONGEST_START: Duration = Duration::from_secs(4 * 60);
+/// meek carries Tor's list, some megabytes, in small pieces: minutes, the first time.
+const NO_PROGRESS_MEEK: Duration = Duration::from_secs(2 * 60);
+/// One entrance may be slow, but not endless.
+const LONGEST_START: Duration = Duration::from_secs(6 * 60);
 /// After a failed start, blocked networks are asked again at this distance.
 const REST: Duration = Duration::from_secs(5 * 60);
 /// Kept running this long after the last use.
@@ -135,7 +137,7 @@ fn run(dir: &Path, goal: (String, u16)) {
                 break;
             }
         };
-        let got = runtime.block_on(start(dir, entrance, &goal, began));
+        let got = runtime.block_on(start(dir, entrance, &goal));
         let worked = got.is_ok();
         match got {
             Ok((client, door)) => {
@@ -152,6 +154,9 @@ fn run(dir: &Path, goal: (String, u16)) {
                 }
                 crate::background::doubt_connections();
                 runtime.block_on(until_unused());
+                if FAILURES.load(Ordering::Relaxed) >= LOST {
+                    let _ = std::fs::remove_file(&note);
+                }
                 *state() = State::Starting;
             }
             Err(e) => {
@@ -163,9 +168,6 @@ fn run(dir: &Path, goal: (String, u16)) {
         if worked {
             *state() = State::Off;
             return;
-        }
-        if began.elapsed() > LONGEST_START {
-            break;
         }
     }
     native_log::warn("reachability", format!("Tor did not start: {last}"));
@@ -200,13 +202,13 @@ async fn start(
     dir: &Path,
     entrance: Option<Disguise>,
     goal: &(String, u16),
-    began: Instant,
 ) -> Result<(Client, SocketAddr), String> {
     let client = TorClient::with_runtime(TokioRustlsRuntime::current().map_err(|e| e.to_string())?)
         .config(config(dir, entrance).await?)
         .create_unbootstrapped()
         .map_err(|e| e.to_string())?;
-    bootstrap(&client, began).await?;
+    let patience = if entrance == Some(Disguise::Meek) { NO_PROGRESS_MEEK } else { NO_PROGRESS };
+    bootstrap(&client, patience).await?;
     // With a list from last time that is no proof yet: nothing may have been asked.
     let proof = async {
         loop {
@@ -222,7 +224,8 @@ async fn start(
     Ok((client, door))
 }
 
-async fn bootstrap(client: &Client, began: Instant) -> Result<(), String> {
+async fn bootstrap(client: &Client, patience: Duration) -> Result<(), String> {
+    let began = Instant::now();
     let start = client.bootstrap();
     tokio::pin!(start);
     let (mut far, mut moved) = (client.bootstrap_status().as_frac(), Instant::now());
@@ -235,7 +238,7 @@ async fn bootstrap(client: &Client, began: Instant) -> Result<(), String> {
         if status.as_frac() > far {
             (far, moved) = (status.as_frac(), Instant::now());
         }
-        let patience = if far == 0.0 { NO_ANSWER } else { NO_PROGRESS };
+        let patience = if far == 0.0 { NO_ANSWER } else { patience };
         if moved.elapsed() > patience || began.elapsed() > LONGEST_START {
             return Err(format!("connect stuck at {:.0} %: {status}", far * 100.0));
         }
@@ -336,7 +339,7 @@ mod tests {
             let dir = tempfile::tempdir().unwrap();
             let began = Instant::now();
             let runtime = runtime().unwrap();
-            let got = runtime.block_on(start(dir.path(), entrance, &goal, began));
+            let got = runtime.block_on(start(dir.path(), entrance, &goal));
             println!("{}: {:?} after {:.1} s", name(entrance), got.as_ref().map(|_| ()), began.elapsed().as_secs_f32());
             let Ok((client, _)) = got else {
                 stuck.push(name(entrance));

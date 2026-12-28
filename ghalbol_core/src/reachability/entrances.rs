@@ -30,8 +30,9 @@ use crate::p2p::native_log;
 const LIST_HOST: &str = "bridges.torproject.org";
 const LISTS: [&str; 2] = ["settings", "defaults"];
 const MAX_ENTRANCES: usize = 6;
-/// The same as in Tor Browser.
-const MEEK: &str = "meek_lite 192.0.2.20:80 97700DFE9F483596DDA6264C4D7DF7641E1E39CE url=https://1603026938.rsc.cdn77.org front=www.phpmyadmin.net";
+/// The one of Tor Browser. The fingerprint is not in their list; the relay behind it shows this one
+/// (seen 2026-12-28). A change of the relay shows in `real_tor_through_every_entrance`.
+const MEEK: &str = "meek_lite 192.0.2.20:80 255EE68D31F265C768A43907EB00449D674F0FD2 url=https://1603026938.rsc.cdn77.org front=www.phpmyadmin.net";
 const DIAL_WAIT: Duration = Duration::from_secs(10);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
