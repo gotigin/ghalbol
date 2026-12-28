@@ -66,6 +66,7 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
                 .putLong("since", since)
                 .putLong("last", now)
                 .putBoolean("quiet", !another && prefs.getBoolean("quiet", false))
+                .putBoolean("hushed", !another && prefs.getBoolean("hushed", false))
                 .commit();
         long left = left(context);
         if (left <= 0) {
@@ -91,6 +92,15 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
             return 0;
         }
         return Math.min(last + RING_MS, prefs.getLong("since", 0) + RING_AT_MOST_MS) - now;
+    }
+
+    /** A volume key: the call goes on without a sound. */
+    static synchronized void hush(Context context) {
+        long left = left(context);
+        if (left > 0) {
+            prefs(context).edit().putBoolean("hushed", true).commit();
+            manager(context).notify(NOTICE_ID, notice(context, left));
+        }
     }
 
     /**
@@ -123,6 +133,7 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         String title = GhalbolBootReceiver.text(context, "notify_incoming_call", "Incoming call");
         String open = GhalbolBootReceiver.text(context, "notify_open_app", "Open GhalBol");
         String decline = GhalbolBootReceiver.text(context, "decline", "Decline");
+        boolean hushed = prefs(context).getBoolean("hushed", false);
         NotificationChannel channel =
                 new NotificationChannel(CHANNEL_ID, title, NotificationManager.IMPORTANCE_HIGH);
         // This address stands for whatever ringtone the person has chosen, now or later.
@@ -135,6 +146,8 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         channel.enableVibration(true);
         channel.setVibrationPattern(GhalbolCallActivity.VIBRATION);
         manager(context).createNotificationChannel(channel);
+        // Android ends the ringtone when the notice moves to a channel without a sound.
+        String channelId = hushed ? GhalbolCallActivity.silentChannel(context, title) : CHANNEL_ID;
 
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         PendingIntent app =
@@ -146,7 +159,7 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         page.putExtra("name", title);
         page.putExtra("closed", new String[] {open, decline});
         Notification notice =
-                new Notification.Builder(context, CHANNEL_ID)
+                new Notification.Builder(context, channelId)
                         .setSmallIcon(android.R.drawable.sym_call_incoming)
                         .setContentTitle(title)
                         .setContentText(open)

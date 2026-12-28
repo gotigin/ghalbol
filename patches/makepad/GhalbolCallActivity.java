@@ -204,14 +204,7 @@ public final class GhalbolCallActivity extends Activity {
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         Notification.Builder notice;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel =
-                    new NotificationChannel(
-                            CHANNEL_ID, title, NotificationManager.IMPORTANCE_HIGH);
-            // The ringing is ours: a notice would sound only once.
-            channel.setSound(null, null);
-            channel.enableVibration(false);
-            manager.createNotificationChannel(channel);
-            notice = new Notification.Builder(context, CHANNEL_ID);
+            notice = new Notification.Builder(context, silentChannel(context, title));
         } else {
             notice = new Notification.Builder(context).setPriority(Notification.PRIORITY_MAX);
         }
@@ -240,6 +233,17 @@ public final class GhalbolCallActivity extends Activity {
                     .addAction(new Notification.Action.Builder(null, words[0], accept).build());
         }
         manager.notify(NOTICE_ID, notice.build());
+    }
+
+    /** The ringing is ours: a notice would sound only once. */
+    static String silentChannel(Context context, String title) {
+        NotificationChannel channel =
+                new NotificationChannel(CHANNEL_ID, title, NotificationManager.IMPORTANCE_HIGH);
+        channel.setSound(null, null);
+        channel.enableVibration(false);
+        ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE))
+                .createNotificationChannel(channel);
+        return CHANNEL_ID;
     }
 
     /** "Decline" on the notice. */
@@ -811,8 +815,7 @@ public final class GhalbolCallActivity extends Activity {
     public boolean onKeyDown(int code, KeyEvent event) {
         boolean volume = code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_UP;
         if (volume && mClosed) {
-            GhalbolClosedCall.seen(this);
-            finishAndRemoveTask();
+            GhalbolClosedCall.hush(this);
             return true;
         }
         if (volume && sRinging) {
