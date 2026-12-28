@@ -41,6 +41,11 @@ const LAPS: RangeInclusive<usize> = 8..=30;
 const LAP_COUNT: usize = *LAPS.end() + 1;
 /// Frames in which a steady tone is looked for.
 const RECENT: usize = 75;
+/// A tone that comes close to the loudest possible, as whistles do and hardly anything else.
+const LOUD: f32 = FULL_TONE * 0.2;
+/// So many of the [`RECENT`] frames must hold one pitch while it is not known whether the devices are near, unless
+/// the sound is [`LOUD`].
+const UNSURE: usize = 60;
 /// Frames that count for the proof.
 const PROOF: usize = 60;
 /// Frames kept: the proof, the lap before it, and its neighbour.
@@ -285,14 +290,26 @@ impl FeedbackGuard {
             .flatten()
             .filter(|h| same(h))
             .fold((0, 0.0), |(n, sum), h| (n + 1, sum + h));
+        // Otherwise the devices may be in two rooms, and only a long tone is worth a test.
+        let likely = self.near.is_some()
+            || self.nearness.get() == Nearness::Near
+            || self
+                .heard
+                .iter()
+                .rev()
+                .take(RECENT)
+                .filter(|h| h.loudness > LOUD)
+                .count()
+                >= 16;
         let enough = match self.near {
             Some(_) => 12,
             // A tone that fills the sound for so long is worth a test at any time.
             None if now < self.pause_until => 70,
-            None if hz < LOW_HZ => 25,
+            None if hz < LOW_HZ && likely => 25,
+            None if !likely => UNSURE,
             None => 16,
         };
-        let wandering = now >= self.pause_until && hz >= LOW_HZ && self.repeats();
+        let wandering = likely && now >= self.pause_until && hz >= LOW_HZ && self.repeats();
         if count < enough && !wandering {
             return State::Listening;
         }
@@ -526,6 +543,9 @@ const TONE_BINS: std::ops::Range<usize> = 16..480;
 const TONE_WIDTH: usize = 3;
 const FILTER: usize = 48;
 
+/// What a sine at full scale gives in [`Spectrum`].
+const FULL_TONE: f32 = (WINDOW * WINDOW) as f32 * 1.5 / 16.0;
+
 /// Spectrum of the last 64 ms.
 struct Spectrum {
     /// Low-pass for the lower sample rate of the analysis.
@@ -603,9 +623,7 @@ impl Spectrum {
         // Hum and rumble below 60 Hz do not count.
         let all: f32 = self.power[4..].iter().sum();
         let hz = self.pitch(bin);
-        // What a sine at full scale gives with this window.
-        let full = (WINDOW * WINDOW) as f32 * 1.5 / 16.0;
-        let loud = tone > full * 10f32.powf(QUIETEST_DB / 10.0);
+        let loud = tone > FULL_TONE * 10f32.powf(QUIETEST_DB / 10.0);
         let part = if hz < LOW_HZ { 0.7 } else { 0.5 };
         (loud && tone >= part * all).then_some(hz)
     }

@@ -99,7 +99,8 @@ while the devices are *near*, or while that is not known yet and the call goes d
 local network. After about 4 s of nothing but a steady tone, *apart* is no longer trusted, because the
 devices may have been brought together. **All other calls are played exactly as they arrive.**
 
-1. **Suspect:** a clear tone holds its pitch, or the last second repeats itself after one lap.
+1. **Suspect:** a clear tone holds its pitch, or the last second repeats itself after one lap. While
+   the devices are not known to be near, a tone below -10 dB of full scale must last for 1.2 s.
 2. **Prove:** playback moves up by 12 Hz. A whistle moves up again with every lap, because it is our
    own sound that comes back. Any other tone stays where it is and is left alone for a while. In music
    the pauses between tests grow to 40 s.
@@ -120,8 +121,9 @@ delay), with recorded sound through the whole chain:
 - Distant devices, one minute per call and 8 hours of played sound (speech in 12 languages, music,
   alarms and other noises, single notes): never lowered. Five tests by 12 Hz of about a second, four of
   them in single notes, after a chance match had looked like *near*.
-- Devices in one network but in different rooms: in 96 minutes of noises 18 such tests, and lowered by
-  mistake once. The volume came back by itself.
+- Devices in one network but in different rooms: no test in 96 minutes of speech, two in 96 minutes of
+  music, and eight in 3.2 hours of noises, where one sound was lowered by mistake. The volume came back
+  by itself. Single notes that are held for seconds are tested more often (20 in 96 minutes).
 - Near devices with speech were recognized after 3 to 6 s, distant ones usually after 5 to 20 s.
 - Near devices, speaker turned up during the talk: 3 to 7 s of whistle in the middle case instead of
   14 to 20 s of 24. In one network, also when it begins in silence or while the devices are brought
