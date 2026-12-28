@@ -18,6 +18,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyPermanentlyInvalidatedException;
+import android.util.Log;
 import android.security.keystore.KeyProperties;
 
 import javax.crypto.Cipher;
@@ -35,12 +36,19 @@ public final class GhalbolBiometricHelper {
     private static final String PROVIDER = "AndroidKeyStore";
     private static final String TRANSFORMATION = "AES/GCM/NoPadding";
 
-    /** Why the last question gave no answer: empty when the person closed it, {@link #KEY_GONE}, or
-     *  what the phone says, in its own language. */
+    /** Why the last question gave no answer: empty when the person closed it, {@link #KEY_GONE},
+     *  {@link #ERROR} and the details, or what the phone says, in its own language. */
     private static volatile String problem = "";
 
     /** The fingerprints of the phone changed, so the key opens nothing any more. */
     private static final String KEY_GONE = "key gone";
+
+    /** Before an error that is not for the person's eyes. */
+    private static final String ERROR = "error: ";
+
+    /** The finger was right, but Android had given up the key meanwhile, for example while it asked
+     *  for the PIN after too many wrong fingers. Asked anew, it works. */
+    private static final String ASK_AGAIN = "ask again";
 
     /** The question that is on the screen. */
     private static volatile CancellationSignal asking;
@@ -111,6 +119,14 @@ public final class GhalbolBiometricHelper {
 
     /** {@code [iv_len (1)][iv][ciphertext]} or null on failure/cancel. */
     public static byte[] enableWrap(Activity activity, String namespace, byte[] password) {
+        byte[] wrapped = enableWrapOnce(activity, namespace, password);
+        if (wrapped == null && ASK_AGAIN.equals(problem)) {
+            wrapped = enableWrapOnce(activity, namespace, password);
+        }
+        return wrapped;
+    }
+
+    private static byte[] enableWrapOnce(Activity activity, String namespace, byte[] password) {
         if (password == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             return null;
         }
@@ -119,7 +135,7 @@ public final class GhalbolBiometricHelper {
         try {
             generateKey(namespace);
         } catch (Exception e) {
-            problem = String.valueOf(e.getMessage());
+            problem = ERROR + e;
             return null;
         }
         try {
@@ -153,12 +169,21 @@ public final class GhalbolBiometricHelper {
             buf.put(ct);
             return buf.array();
         } catch (Exception e) {
-            problem = String.valueOf(e.getMessage());
+            problem = ERROR + e;
             return null;
         }
     }
 
     public static byte[] unlockUnwrap(
+            Activity activity, String namespace, byte[] iv, byte[] ciphertext) {
+        byte[] password = unlockUnwrapOnce(activity, namespace, iv, ciphertext);
+        if (password == null && ASK_AGAIN.equals(problem)) {
+            password = unlockUnwrapOnce(activity, namespace, iv, ciphertext);
+        }
+        return password;
+    }
+
+    private static byte[] unlockUnwrapOnce(
             Activity activity, String namespace, byte[] iv, byte[] ciphertext) {
         if (iv == null
                 || ciphertext == null
@@ -192,7 +217,7 @@ public final class GhalbolBiometricHelper {
             problem = KEY_GONE;
             return null;
         } catch (Exception e) {
-            problem = String.valueOf(e.getMessage());
+            problem = ERROR + e;
             return null;
         }
     }
@@ -264,7 +289,8 @@ public final class GhalbolBiometricHelper {
                         try {
                             onSuccess.run(result.getCryptoObject().getCipher());
                         } catch (Exception e) {
-                            err.set(String.valueOf(e.getMessage()));
+                            Log.w("GhalBol", "the key did not work after the fingerprint", e);
+                            err.set(ASK_AGAIN);
                         }
                         latch.countDown();
                     }

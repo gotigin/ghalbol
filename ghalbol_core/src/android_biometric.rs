@@ -31,6 +31,9 @@ fn no_fingerprint(problem: &str) -> NoFingerprint {
     match problem.trim() {
         "" => NoFingerprint::Closed,
         "key gone" => NoFingerprint::NeedsPassword,
+        error if error == "ask again" || error.starts_with("error: ") => {
+            NoFingerprint::Error(format!("biometric {error}"))
+        }
         said => NoFingerprint::Phone(said.to_string()),
     }
 }
@@ -461,6 +464,9 @@ mod tests {
     fn a_closed_question_is_not_an_error() {
         assert_eq!(no_fingerprint(""), NoFingerprint::Closed);
         assert_eq!(no_fingerprint("key gone"), NoFingerprint::NeedsPassword);
+        for ours in ["ask again", "error: java.security.ProviderException"] {
+            assert!(matches!(no_fingerprint(ours), NoFingerprint::Error(_)), "{ours}");
+        }
         let said = "Zu viele Versuche. Später noch einmal versuchen.";
         assert_eq!(no_fingerprint(said), NoFingerprint::Phone(said.into()));
     }
