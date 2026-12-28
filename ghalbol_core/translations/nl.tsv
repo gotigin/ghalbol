@@ -325,6 +325,9 @@ msg_calling	Bellen…
 call_ringing	Gaat over…
 call_in_other	In een ander gesprek
 call_unreachable	Nu niet bereikbaar
+call_say_server	We proberen onze server. Een ogenblik geduld.
+call_say_hidden_route	Onze server is niet bereikbaar. We proberen een verborgen route.
+call_voice	Gesproken meldingen tijdens het bellen
 msg_preview_voice	Spraakbericht {time}
 msg_preview_available	Beschikbaar
 msg_preview_busy	Bezet

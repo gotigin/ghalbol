@@ -325,6 +325,9 @@ msg_calling	ಕಾಲ್ ಮಲ್ತೊಂದುಂಡು…
 call_ringing	ರಿಂಗ್ ಆವೊಂದುಂಡು…
 call_in_other	ಬೇತೆ ಕಾಲ್‌ಡ್ ಉಲ್ಲೆರ್
 call_unreachable	ಇತ್ತೆ ಸಂಪರ್ಕ ಆವೊಂದಿಜ್ಜಿ
+call_say_server	ಎಂಕ್ಲೆನ ಸರ್ವರ್‌ದ ಮೂಲಕ ಪ್ರಯತ್ನ ನಡತೊಂದುಂಡು. ದಯಮಲ್ತ್ ಕಾಪುಲೆ.
+call_say_hidden_route	ಎಂಕ್ಲೆನ ಸರ್ವರ್ ಸಂಪರ್ಕ ಆವೊಂದಿಜ್ಜಿ. ಗುಟ್ಟುದ ಸಾದಿಡ್ ಪ್ರಯತ್ನ ನಡತೊಂದುಂಡು.
+call_voice	ಕಾಲ್ ಮಲ್ಪುನಗ ಸ್ವರೊಡು ತೆರಿಪಾಲೆ
 msg_preview_voice	ವಾಯ್ಸ್ ಸಂದೇಶ {time}
 msg_preview_available	ಲಭ್ಯ ಉಲ್ಲೆರ್
 msg_preview_busy	ಬ್ಯುಸಿ

@@ -325,6 +325,9 @@ msg_calling	Soitetaan…
 call_ringing	Hälyttää…
 call_in_other	Toisessa puhelussa
 call_unreachable	Ei tavoitettavissa juuri nyt
+call_say_server	Yritetään palvelimemme kautta. Odota hetki.
+call_say_hidden_route	Palvelimeemme ei saada yhteyttä. Yritetään piilotettua reittiä.
+call_voice	Puhutut ilmoitukset soitettaessa
 msg_preview_voice	Ääniviesti {time}
 msg_preview_available	Tavoitettavissa
 msg_preview_busy	Varattu

@@ -343,6 +343,9 @@ msg_calling	កំពុង​ហៅ…
 call_ringing	កំពុង​រោទ៍…
 call_in_other	កំពុង​ហៅ​ផ្សេង
 call_unreachable	មិន​អាច​ទាក់ទង​បាន​ឥឡូវ​នេះ
+call_say_server	កំពុងសាកល្បង​តាម​ម៉ាស៊ីនមេរបស់យើង។ សូមរង់ចាំ។
+call_say_hidden_route	មិន​អាច​ទាក់ទង​ម៉ាស៊ីនមេរបស់យើង​បាន​ទេ។ កំពុងសាកល្បង​ផ្លូវ​លាក់។
+call_voice	ការជូនដំណឹង​ជា​សំឡេង​ពេល​កំពុងហៅ
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	សារ​សំឡេង {time}

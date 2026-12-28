@@ -343,6 +343,9 @@ msg_calling	ირეკება…
 call_ringing	რეკავს…
 call_in_other	სხვა ზარშია
 call_unreachable	ახლა მიუწვდომელია
+call_say_server	ვცდით ჩვენი სერვერით. გთხოვთ, დაელოდოთ.
+call_say_hidden_route	ჩვენი სერვერი მიუწვდომელია. ვცდით ფარულ გზას.
+call_voice	ხმოვანი შეტყობინებები დარეკვისას
 
 # ——— Chat lines ———
 msg_preview_voice	ხმოვანი შეტყობინება {time}

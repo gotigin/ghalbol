@@ -325,6 +325,9 @@ msg_calling	Anruf wird aufgebaut…
 call_ringing	Es klingelt…
 call_in_other	In einem anderen Gespräch
 call_unreachable	Gerade nicht erreichbar
+call_say_server	Wir versuchen es über unseren Server. Bitte warten.
+call_say_hidden_route	Unser Server ist nicht erreichbar. Wir versuchen einen verborgenen Weg.
+call_voice	Sprachansagen beim Anrufen
 msg_preview_voice	Sprachnachricht {time}
 msg_preview_available	Verfügbar
 msg_preview_busy	Beschäftigt

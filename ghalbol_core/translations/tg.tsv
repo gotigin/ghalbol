@@ -325,6 +325,9 @@ msg_calling	Занг зада мешавад…
 call_ringing	Занг зада истодааст…
 call_in_other	Дар занги дигар
 call_unreachable	Ҳоло дастнорас аст
+call_say_server	Тавассути сервери мо кӯшиш карда истодаем. Лутфан интизор шавед.
+call_say_hidden_route	Сервери мо дастнорас аст. Роҳи пинҳониро меозмоем.
+call_voice	Огоҳиҳои овозӣ ҳангоми занг задан
 msg_preview_voice	Паёми овозӣ {time}
 msg_preview_available	Дастрас
 msg_preview_busy	Банд

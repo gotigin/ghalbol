@@ -14,6 +14,7 @@ license=('MIT' 'Apache-2.0')
 @MAKEDEPENDS@
 optdepends=(
   'tor: local Tor after a classified block of the GhalBol servers'
+  'espeak-ng: spoken steps while a call is being connected'
 )
 install=ghalbol.install
 # makepkg's default lto and --as-needed drop the native static libraries this app links.

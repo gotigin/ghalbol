@@ -343,6 +343,9 @@ msg_calling	Iyashaya…
 call_ringing	Iyakhala…
 call_in_other	Usolunye ucingo
 call_unreachable	Akatholakali okwamanje
+call_say_server	Sizama iseva yethu. Sicela ulinde.
+call_say_hidden_route	Iseva yethu ayitholakali. Sizama indlela efihliwe.
+call_voice	Izimemezelo zezwi lapho ushaya ucingo
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Umlayezo wezwi {time}

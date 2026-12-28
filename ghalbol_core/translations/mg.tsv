@@ -343,6 +343,9 @@ msg_calling	Miantso…
 call_ringing	Maneno…
 call_in_other	Am-piantsoana hafa
 call_unreachable	Tsy azo antsoina izao
+call_say_server	Manandrana ny mpizaranay. Andraso kely azafady.
+call_say_hidden_route	Tsy azo ny mpizaranay. Manandrana làlana miafina.
+call_voice	Filazana am-peo rehefa miantso
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Hafatra am-peo {time}

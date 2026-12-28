@@ -343,6 +343,9 @@ msg_calling	거는 중…
 call_ringing	벨이 울리는 중…
 call_in_other	다른 통화 중
 call_unreachable	지금은 연결할 수 없음
+call_say_server	저희 서버로 연결을 시도하고 있습니다. 잠시만 기다려 주세요.
+call_say_hidden_route	저희 서버에 연결할 수 없습니다. 숨겨진 경로로 시도하고 있습니다.
+call_voice	전화 거는 동안 음성 안내
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	음성 메시지 {time}

@@ -891,6 +891,19 @@ pub fn set_hide_address(app_namespace: &str, hide: bool) -> Result<(), String> {
     preferences_v1::hide_address_set(&cfg(app_namespace), hide).map_err(|e| e.to_string())
 }
 
+/// "Say what is happening" in settings, for calls that we make. Also tells the call engine.
+pub fn call_voice(app_namespace: &str) -> bool {
+    let on = preferences_v1::call_voice_get(&cfg(app_namespace)).unwrap_or(true);
+    crate::call_voice::set_on(on);
+    on
+}
+
+pub fn set_call_voice(app_namespace: &str, on: bool) -> Result<(), String> {
+    preferences_v1::call_voice_set(&cfg(app_namespace), on).map_err(|e| e.to_string())?;
+    crate::call_voice::set_on(on);
+    Ok(())
+}
+
 /// Width of the chat list beside an open room, if the person has set one.
 pub fn chat_list_width(app_namespace: &str) -> Option<f64> {
     preferences_v1::chat_list_width_get(&cfg(app_namespace)).ok().flatten()

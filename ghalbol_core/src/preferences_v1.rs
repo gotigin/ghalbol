@@ -74,6 +74,9 @@ pub struct PreferencesV1 {
     /// The own invitation leaves out `local_display_name`.
     #[serde(skip)]
     invite_without_name: bool,
+    /// The steps of a dial are not spoken ([`crate::call_voice`]).
+    #[serde(skip)]
+    calls_without_voice: bool,
     /// The version that the person put aside ([`crate::update_check`]).
     #[serde(skip)]
     update_aside: String,
@@ -106,6 +109,8 @@ struct PrivatePreferences {
     background_told: u8,
     #[serde(default)]
     invite_without_name: bool,
+    #[serde(default)]
+    calls_without_voice: bool,
     #[serde(default)]
     update_aside: String,
 }
@@ -175,6 +180,7 @@ impl PreferencesV1 {
         self.chat_list_width = self.chat_list_width.or(private.chat_list_width);
         self.background_told = self.background_told.max(private.background_told);
         self.invite_without_name |= private.invite_without_name;
+        self.calls_without_voice |= private.calls_without_voice;
         if self.update_aside.is_empty() {
             self.update_aside = private.update_aside;
         }
@@ -190,6 +196,7 @@ impl PreferencesV1 {
             copies: self.copies,
             background_told: self.background_told,
             invite_without_name: self.invite_without_name,
+            calls_without_voice: self.calls_without_voice,
             update_aside: self.update_aside.clone(),
         }
     }
@@ -249,6 +256,7 @@ impl Default for PreferencesV1 {
             chat_list_width: None,
             background_told: 0,
             invite_without_name: false,
+            calls_without_voice: false,
             update_aside: String::new(),
             copies: CopySettings::default(),
             unreadable: false,
@@ -656,6 +664,18 @@ pub(crate) fn untold_lock_set(cfg: &StorageConfig, lock: Option<String>) -> Resu
             return Ok(());
         }
         prefs.untold_lock = lock;
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
+pub(crate) fn call_voice_get(cfg: &StorageConfig) -> Result<bool, KeystoreStorageError> {
+    with_prefs_io(|| Ok(!load_preferences_v1(cfg)?.calls_without_voice))
+}
+
+pub(crate) fn call_voice_set(cfg: &StorageConfig, on: bool) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        prefs.calls_without_voice = !on;
         save_preferences_v1(cfg, &prefs)
     })
 }

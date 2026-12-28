@@ -325,6 +325,9 @@ msg_calling	വിളിക്കുന്നു…
 call_ringing	റിംഗ് ചെയ്യുന്നു…
 call_in_other	മറ്റൊരു കോളിലാണ്
 call_unreachable	ഇപ്പോൾ ബന്ധപ്പെടാനാവുന്നില്ല
+call_say_server	ഞങ്ങളുടെ സെർവർ വഴി ശ്രമിക്കുന്നു. ദയവായി കാത്തിരിക്കൂ.
+call_say_hidden_route	ഞങ്ങളുടെ സെർവറുമായി ബന്ധപ്പെടാനാവുന്നില്ല. മറഞ്ഞിരിക്കുന്ന വഴിയിലൂടെ ശ്രമിക്കുന്നു.
+call_voice	വിളിക്കുമ്പോൾ ശബ്ദത്തിൽ അറിയിക്കുക
 msg_preview_voice	വോയ്‌സ് സന്ദേശം {time}
 msg_preview_available	ലഭ്യമാണ്
 msg_preview_busy	തിരക്കിലാണ്

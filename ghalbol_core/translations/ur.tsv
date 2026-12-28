@@ -325,6 +325,9 @@ msg_calling	کال کی جا رہی ہے…
 call_ringing	گھنٹی بج رہی ہے…
 call_in_other	دوسری کال پر
 call_unreachable	ابھی رابطہ نہیں ہو پا رہا
+call_say_server	ہمارے سرور سے کوشش ہو رہی ہے۔ براہِ کرم انتظار کریں۔
+call_say_hidden_route	ہمارے سرور سے رابطہ نہیں ہو پا رہا۔ چھپے راستے سے کوشش ہو رہی ہے۔
+call_voice	کال کرتے وقت بول کر بتائیں
 msg_preview_voice	صوتی پیغام {time}
 msg_preview_available	دستیاب
 msg_preview_busy	مصروف

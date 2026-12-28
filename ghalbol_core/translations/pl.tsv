@@ -343,6 +343,9 @@ msg_calling	Dzwonienie…
 call_ringing	Dzwoni…
 call_in_other	Prowadzi inną rozmowę
 call_unreachable	Teraz nie można się połączyć
+call_say_server	Próbujemy przez nasz serwer. Proszę czekać.
+call_say_hidden_route	Nasz serwer jest nieosiągalny. Próbujemy ukrytej drogi.
+call_voice	Komunikaty głosowe podczas dzwonienia
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Wiadomość głosowa {time}

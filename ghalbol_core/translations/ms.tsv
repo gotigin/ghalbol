@@ -325,6 +325,9 @@ msg_calling	Memanggil…
 call_ringing	Berdering…
 call_in_other	Dalam panggilan lain
 call_unreachable	Tidak dapat dihubungi sekarang
+call_say_server	Mencuba pelayan kami. Sila tunggu.
+call_say_hidden_route	Pelayan kami tidak dapat dihubungi. Mencuba laluan tersembunyi.
+call_voice	Makluman suara semasa memanggil
 msg_preview_voice	Mesej suara {time}
 msg_preview_available	Ada
 msg_preview_busy	Sibuk

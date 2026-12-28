@@ -343,6 +343,9 @@ msg_calling	Đang gọi…
 call_ringing	Đang đổ chuông…
 call_in_other	Đang trong cuộc gọi khác
 call_unreachable	Hiện không liên lạc được
+call_say_server	Đang thử qua máy chủ của chúng tôi. Vui lòng chờ.
+call_say_hidden_route	Không liên lạc được với máy chủ của chúng tôi. Đang thử một đường ẩn.
+call_voice	Thông báo bằng giọng nói khi đang gọi
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Tin nhắn thoại {time}

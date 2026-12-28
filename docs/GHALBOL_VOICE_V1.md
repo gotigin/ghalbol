@@ -75,6 +75,26 @@ The sounds are made in code, no files. They are mixed into the call's own playba
 or the first received voice packet. Until then the caller sends silence instead of the microphone, so
 the tones cannot reach the other side.
 
+**Spoken steps** (`call_voice.rs`). While the dial is `Connecting` for more than 1.2 s, a voice says once
+what the app is doing. It describes the call and decides nothing: a call goes the same way with and
+without it.
+
+| Said | True when |
+|------|-----------|
+| "Trying our server. Please wait." | The way to the other device is looked for through the coord bridge |
+| "Our server can't be reached. Trying a hidden route." | `reachability` is on the alternate path (Tor) |
+
+"Trying a direct call" is not among them, because the direct path is tried only after the answer.
+A sentence that is no longer true fades out within 80 ms, and the answer cuts it off. The tones go on
+under it, softer. The device's own speech makes the sound in the background, and nothing is sent out:
+
+- Android: `GhalbolSpeech.java` with `TextToSpeech`, only voices that need no internet.
+- Linux: `espeak-ng` (or `espeak`), if installed; the packages suggest it.
+- Windows: `Windows.Media.SpeechSynthesis`.
+
+Without a voice for the app's language there are only the tones and the words on the screen. The switch
+**Voice announcements while calling** in Settings turns the voice off (`host::set_call_voice`).
+
 `video_on` / `video_off` / `key_request` are only valid when a call exists for that `call_id`.
 
 ---

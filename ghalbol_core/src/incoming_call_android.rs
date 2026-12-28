@@ -83,6 +83,30 @@ mod imp {
         Ok(out)
     }
 
+    /// See `GhalbolSpeech.java`. Takes seconds.
+    pub fn speak(text: &str, lang: &str) -> Result<Vec<u8>, String> {
+        let mut wav = Vec::new();
+        with_context(|env, context| {
+            let class = app_class(env, context, "GhalbolSpeech")?;
+            let text = env.new_string(text)?;
+            let lang = env.new_string(lang)?;
+            let answer = env
+                .call_static_method(
+                    &class,
+                    jni_str!("speak"),
+                    jni_sig!("(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)[B"),
+                    &[JValue::Object(context), JValue::Object(&text), JValue::Object(&lang)],
+                )?
+                .l()?;
+            if !answer.is_null() {
+                let answer = jni::objects::JByteArray::cast_local(env, answer)?;
+                wav = env.convert_byte_array(&answer)?;
+            }
+            Ok(())
+        })?;
+        if wav.is_empty() { Err("no voice for it".into()) } else { Ok(wav) }
+    }
+
     fn notification_manager<'a>(
         env: &mut jni::Env<'a>,
         context: &JObject<'a>,
@@ -1468,6 +1492,9 @@ pub fn stay_online(on: bool) {
 
 #[cfg(target_os = "android")]
 pub(crate) use imp::device_key;
+
+#[cfg(target_os = "android")]
+pub(crate) use imp::speak;
 
 /// See `GhalbolBattery.java`.
 #[cfg(target_os = "android")]

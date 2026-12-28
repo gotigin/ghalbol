@@ -343,6 +343,9 @@ msg_calling	Turimo guhamagara…
 call_ringing	Irimo gusona…
 call_in_other	Ari ku yindi telefoni
 call_unreachable	Ntabwo ashobora kuboneka ubu
+call_say_server	Turimo kugerageza seriveri yacu. Mutegereze gato.
+call_say_hidden_route	Seriveri yacu ntiboneka. Turimo kugerageza inzira ihishe.
+call_voice	Kumenyesha mu ijwi igihe uhamagara
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ubutumwa bw'ijwi {time}

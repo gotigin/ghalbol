@@ -343,6 +343,9 @@ msg_calling	Call ka·enga…
 call_ringing	Ring ong·enga…
 call_in_other	Gipin call-o dong·a
 call_unreachable	Da·o man·na man·jaenga
+call_say_server	Ching·ni server-chi rachake nienga. Da·sia senganbo.
+call_say_hidden_route	Ching·ni server-ko man·na man·jaenga. Donua rama-chi rachake nienga.
+call_voice	Call ka·on ku·rangchi u·iatani
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Ku·rang katta {time}

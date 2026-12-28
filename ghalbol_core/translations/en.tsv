@@ -344,6 +344,9 @@ msg_calling	Calling…
 call_ringing	Ringing…
 call_in_other	On another call
 call_unreachable	Can't be reached right now
+call_say_server	Trying our server. Please wait.
+call_say_hidden_route	Our server can't be reached. Trying a hidden route.
+call_voice	Voice announcements while calling
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Voice message {time}

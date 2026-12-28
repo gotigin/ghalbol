@@ -343,6 +343,9 @@ msg_calling	در حال تماس…
 call_ringing	در حال زنگ خوردن…
 call_in_other	در تماس دیگری
 call_unreachable	اکنون در دسترس نیست
+call_say_server	در حال امتحان سرور ما. لطفاً صبر کنید.
+call_say_hidden_route	سرور ما در دسترس نیست. در حال امتحان یک مسیر پنهان.
+call_voice	اعلام صوتی هنگام تماس گرفتن
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	پیام صوتی {time}

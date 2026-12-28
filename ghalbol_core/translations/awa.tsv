@@ -325,6 +325,9 @@ msg_calling	कॉल लागत है…
 call_ringing	घंटी बजत है…
 call_in_other	दूसर कॉल पै
 call_unreachable	अबहीं संपर्क नाहीं होइ पावत
+call_say_server	हमरे सर्वर से कोसिस होत बा। तनिक रुका।
+call_say_hidden_route	हमरे सर्वर से संपर्क नाहीं होत बा। छिपे रस्ता से कोसिस होत बा।
+call_voice	कॉल करत बेरा बोलिके बतावा
 msg_preview_voice	वॉइस संदेस {time}
 msg_preview_available	उपलब्ध
 msg_preview_busy	व्यस्त

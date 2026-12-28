@@ -343,6 +343,9 @@ msg_calling	正在呼叫…
 call_ringing	正在响铃…
 call_in_other	正在进行其他通话
 call_unreachable	目前无法联系
+call_say_server	正在尝试通过我们的服务器连接，请稍候。
+call_say_hidden_route	无法连接我们的服务器，正在尝试隐藏路径。
+call_voice	拨号时语音播报
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	语音消息 {time}

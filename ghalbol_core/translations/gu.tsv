@@ -325,6 +325,9 @@ msg_calling	કૉલ કરાય છે…
 call_ringing	રિંગ વાગે છે…
 call_in_other	બીજા કૉલ પર
 call_unreachable	હમણાં સંપર્ક થઈ શકતો નથી
+call_say_server	અમારા સર્વર દ્વારા પ્રયાસ થઈ રહ્યો છે. કૃપા કરીને રાહ જુઓ.
+call_say_hidden_route	અમારા સર્વરનો સંપર્ક થઈ શકતો નથી. છુપાયેલા રસ્તે પ્રયાસ થઈ રહ્યો છે.
+call_voice	કૉલ કરતી વખતે બોલીને જણાવો
 msg_preview_voice	વૉઇસ સંદેશ {time}
 msg_preview_available	ઉપલબ્ધ
 msg_preview_busy	વ્યસ્ત

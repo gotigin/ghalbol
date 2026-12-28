@@ -325,6 +325,9 @@ msg_calling	Залгаж байна…
 call_ringing	Дуудаж байна…
 call_in_other	Өөр дуудлагатай
 call_unreachable	Одоогоор холбогдох боломжгүй
+call_say_server	Манай серверээр оролдож байна. Түр хүлээнэ үү.
+call_say_hidden_route	Манай серверт холбогдох боломжгүй байна. Нууц замаар оролдож байна.
+call_voice	Залгах үеийн дуут мэдэгдэл
 msg_preview_voice	Дуут мессеж {time}
 msg_preview_available	Боломжтой
 msg_preview_busy	Завгүй

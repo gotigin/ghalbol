@@ -1706,6 +1706,7 @@ impl App {
     pub(crate) fn show_switches_again(&self, cx: &mut Cx) {
         for id in [
             ids!(hide_address_switch),
+            ids!(call_voice_switch),
             ids!(contact_hide_address_switch),
             ids!(google_switch),
             ids!(file_switch),

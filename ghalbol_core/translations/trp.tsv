@@ -325,6 +325,9 @@ msg_calling	কল খালাইগৗ তং…
 call_ringing	রিং খালাইগৗ তং…
 call_in_other	গুবুন কলও তং
 call_unreachable	তাবুক মানজাক গ্লাক
+call_say_server	চিনি সার্ভার বাই নাইজাক তংগো। খানারৗই নাইসিং দি।
+call_say_hidden_route	চিনি সার্ভার মানজাক গ্লাক। হুইজাক লামা বাই নাইজাক তংগো।
+call_voice	কল খালাইফুরু খরাং বাই সাদি
 msg_preview_voice	ভয়েস খবর {time}
 msg_preview_available	তংগো
 msg_preview_busy	ব্যস্ত

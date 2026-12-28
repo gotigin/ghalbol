@@ -325,6 +325,9 @@ msg_calling	आह्वयति…
 call_ringing	घण्टा नदति…
 call_in_other	अन्यस्मिन् आह्वाने
 call_unreachable	इदानीं सम्पर्कः न शक्यते
+call_say_server	अस्माकं सर्वर-द्वारा प्रयत्नः क्रियते। कृपया प्रतीक्षताम्।
+call_say_hidden_route	अस्माकं सर्वरेण सह सम्पर्कः न शक्यते। गुप्तमार्गेण प्रयत्नः क्रियते।
+call_voice	आह्वानकाले वाचा सूचनाः
 msg_preview_voice	ध्वनि-सन्देशः {time}
 msg_preview_available	उपलब्धः
 msg_preview_busy	व्यस्तः

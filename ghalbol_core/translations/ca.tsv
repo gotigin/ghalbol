@@ -325,6 +325,9 @@ msg_calling	S'està trucant…
 call_ringing	Està sonant…
 call_in_other	En una altra trucada
 call_unreachable	Ara no s'hi pot contactar
+call_say_server	Provant el nostre servidor. Espereu, si us plau.
+call_say_hidden_route	No es pot contactar amb el nostre servidor. Provant una ruta oculta.
+call_voice	Avisos de veu mentre es truca
 msg_preview_voice	Missatge de veu {time}
 msg_preview_available	Disponible
 msg_preview_busy	Ocupat

@@ -21,6 +21,7 @@ use tokio::time::Instant;
 
 use super::{FRAME_SAMPLES, MediaEngine, log_audio_info};
 use crate::call_dial::{self, DialTone};
+use crate::call_voice::StepVoice;
 
 const REPORT_PERIOD: Duration = Duration::from_secs(10);
 /// How late the microphone may be before silence is sent in its place. Longer than the bursts in
@@ -141,6 +142,7 @@ pub async fn run_media_session(
     // Until the other side answers, the caller hears the dial's tones, and nothing of the
     // microphone goes out. The first sound from there is an answer too: it can overtake the signal.
     let mut tone = DialTone::default();
+    let mut voice = StepVoice::default();
     let waiting = || {
         controls.frames_received.load(Ordering::Relaxed) == 0
             && crate::call_state::is_dialing(&controls.call_id)
@@ -218,7 +220,9 @@ pub async fn run_media_session(
                     None => engine.on_playout(&mut out),
                 }
                 if waiting() {
-                    tone.waiting(call_dial::stage(&controls.call_id), &mut out, FRAME_SAMPLES);
+                    let stage = call_dial::stage(&controls.call_id);
+                    tone.waiting(stage, &mut out, FRAME_SAMPLES);
+                    voice.mix(stage, &mut out);
                 }
                 #[cfg(not(target_os = "android"))]
                 if !crate::call_media::desktop_speaker_on() {

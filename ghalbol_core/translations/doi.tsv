@@ -325,6 +325,9 @@ msg_calling	कॉल करा करदे…
 call_ringing	घैंटी बज्जा करदी…
 call_in_other	दूई कॉल पर
 call_unreachable	हून संपर्क नेईं होई सकदा
+call_say_server	साढ़े सर्वर राहें कोशश होआ करदी ऐ। किरपा करियै बलगो।
+call_say_hidden_route	साढ़े सर्वर कन्नै संपर्क नेईं होआ करदा। छप्पे दे रस्ते राहें कोशश होआ करदी ऐ।
+call_voice	काल करदे बेल्लै बोलियै दस्सो
 msg_preview_voice	वॉइस संदेश {time}
 msg_preview_available	उपलब्ध
 msg_preview_busy	रुझे दा

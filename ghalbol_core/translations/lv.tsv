@@ -325,6 +325,9 @@ msg_calling	Zvana…
 call_ringing	Atskan zvans…
 call_in_other	Citā zvanā
 call_unreachable	Pašlaik nav sasniedzams
+call_say_server	Mēģinām caur mūsu serveri. Lūdzu, uzgaidiet.
+call_say_hidden_route	Mūsu serveris nav sasniedzams. Mēģinām slēptu ceļu.
+call_voice	Balss paziņojumi zvanīšanas laikā
 msg_preview_voice	Balss ziņa {time}
 msg_preview_available	Pieejams
 msg_preview_busy	Aizņemts

@@ -343,6 +343,9 @@ msg_calling	جارٍ الاتصال…
 call_ringing	يرنّ…
 call_in_other	في مكالمة أخرى
 call_unreachable	يتعذر الوصول إليه الآن
+call_say_server	جارٍ تجربة خادمنا. يرجى الانتظار.
+call_say_hidden_route	يتعذر الوصول إلى خادمنا. جارٍ تجربة مسار مخفي.
+call_voice	إعلانات صوتية أثناء الاتصال
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	رسالة صوتية {time}

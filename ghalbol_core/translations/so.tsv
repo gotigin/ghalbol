@@ -343,6 +343,9 @@ msg_calling	Waa la wacayaa…
 call_ringing	Wuu dhacayaa…
 call_in_other	Wicitaan kale ku jira
 call_unreachable	Hadda lama heli karo
+call_say_server	Waxaan isku dayeynaa server-keenna. Fadlan sug.
+call_say_hidden_route	Server-keenna lama heli karo. Waxaan isku dayeynaa waddo qarsoon.
+call_voice	Ogeysiisyo cod ah marka la wacayo
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Fariin cod {time}

@@ -343,6 +343,9 @@ msg_calling	Զանգում ենք…
 call_ringing	Զանգը գնում է…
 call_in_other	Այլ զանգի մեջ է
 call_unreachable	Այժմ հասանելի չէ
+call_say_server	Փորձում ենք մեր սերվերով։ Խնդրում ենք սպասել։
+call_say_hidden_route	Մեր սերվերը հասանելի չէ։ Փորձում ենք թաքնված ուղի։
+call_voice	Ձայնային հաղորդումներ զանգելիս
 
 # ——— Chat lines ———
 msg_preview_voice	Ձայնային հաղորդագրություն {time}

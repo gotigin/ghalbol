@@ -343,6 +343,9 @@ msg_calling	Ana kira…
 call_ringing	Yana ƙara…
 call_in_other	Yana cikin wani kira
 call_unreachable	Ba a iya samunsa yanzu
+call_say_server	Ana gwada sabar mu. Da fatan za a jira.
+call_say_hidden_route	Ba a iya samun sabar mu. Ana gwada wata ɓoyayyiyar hanya.
+call_voice	Sanarwar murya yayin kira
 
 # ——— Chat lines the engine writes (previews, call history, availability) ———
 msg_preview_voice	Saƙon murya {time}

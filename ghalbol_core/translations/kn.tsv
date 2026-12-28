@@ -325,6 +325,9 @@ msg_calling	ಕರೆ ಮಾಡಲಾಗುತ್ತಿದೆ…
 call_ringing	ರಿಂಗ್ ಆಗುತ್ತಿದೆ…
 call_in_other	ಬೇರೆ ಕರೆಯಲ್ಲಿದ್ದಾರೆ
 call_unreachable	ಈಗ ಸಂಪರ್ಕಿಸಲು ಆಗುತ್ತಿಲ್ಲ
+call_say_server	ನಮ್ಮ ಸರ್ವರ್ ಮೂಲಕ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಕಾಯಿರಿ.
+call_say_hidden_route	ನಮ್ಮ ಸರ್ವರ್ ಸಂಪರ್ಕಿಸಲು ಆಗುತ್ತಿಲ್ಲ. ಗುಪ್ತ ಮಾರ್ಗದಲ್ಲಿ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ.
+call_voice	ಕರೆ ಮಾಡುವಾಗ ಧ್ವನಿಯಲ್ಲಿ ತಿಳಿಸಿ
 msg_preview_voice	ಧ್ವನಿ ಸಂದೇಶ {time}
 msg_preview_available	ಲಭ್ಯ
 msg_preview_busy	ಬ್ಯುಸಿ

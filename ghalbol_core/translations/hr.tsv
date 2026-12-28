@@ -343,6 +343,9 @@ msg_calling	Pozivanje…
 call_ringing	Zvoni…
 call_in_other	U drugom pozivu
 call_unreachable	Trenutačno nije dostupno
+call_say_server	Pokušavamo preko našeg poslužitelja. Pričekajte.
+call_say_hidden_route	Naš poslužitelj nije dostupan. Pokušavamo skrivenim putem.
+call_voice	Glasovne najave tijekom pozivanja
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Glasovna poruka {time}

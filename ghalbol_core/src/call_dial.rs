@@ -50,6 +50,7 @@ fn with_dial<T>(call_id: &str, f: impl FnOnce(&mut Dial) -> T) -> Option<T> {
 pub(crate) fn begin(call_id: &str) {
     let mut dial = DIAL.lock().unwrap_or_else(|e| e.into_inner());
     if dial.as_ref().is_none_or(|d| d.call_id != call_id) {
+        crate::call_voice::begin();
         *dial = Some(Dial { call_id: call_id.to_string(), stage: DialStage::Connecting, end: None });
     }
 }

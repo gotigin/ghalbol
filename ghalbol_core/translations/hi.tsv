@@ -343,6 +343,9 @@ msg_calling	कॉल कर रहे हैं…
 call_ringing	घंटी बज रही है…
 call_in_other	दूसरी कॉल पर
 call_unreachable	अभी संपर्क नहीं हो पा रहा
+call_say_server	हमारे सर्वर से कोशिश हो रही है। कृपया प्रतीक्षा करें।
+call_say_hidden_route	हमारे सर्वर से संपर्क नहीं हो पा रहा। छिपे रास्ते से कोशिश हो रही है।
+call_voice	कॉल करते समय बोलकर बताएँ
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	वॉइस संदेश {time}

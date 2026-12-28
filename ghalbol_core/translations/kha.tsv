@@ -343,6 +343,9 @@ msg_calling	Dang khot…
 call_ringing	Dang sawa ka phone…
 call_in_other	Dang khot bad uwei
 call_unreachable	Ym lah ban ïakren mynta
+call_say_server	Dang pyrshang lyngba ka server jong ngi. Sngewbha ap.
+call_say_hidden_route	Ym lah ban poi sha ka server jong ngi. Dang pyrshang da ka lynti ba buhrieh.
+call_voice	Pyntip da ka ktien haba dang khot
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Jingthoh sur {time}

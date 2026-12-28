@@ -343,6 +343,9 @@ msg_calling	N ap rele…
 call_ringing	L ap sonnen…
 call_in_other	Nan yon lòt apèl
 call_unreachable	Pa ka jwenn moun nan kounye a
+call_say_server	N ap eseye sèvè nou an. Tanpri tann.
+call_say_hidden_route	Nou pa ka jwenn sèvè nou an. N ap eseye yon wout kache.
+call_voice	Anons ak vwa pandan w ap rele
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	Mesaj vokal {time}

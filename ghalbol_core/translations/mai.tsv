@@ -343,6 +343,9 @@ msg_calling	कॉल भऽ रहल अछि…
 call_ringing	घंटी बाजि रहल अछि…
 call_in_other	दोसर कॉलपर
 call_unreachable	एखन संपर्क नहि भऽ रहल अछि
+call_say_server	हमर सर्वर सँ प्रयास भऽ रहल अछि। कृपया प्रतीक्षा करू।
+call_say_hidden_route	हमर सर्वर सँ संपर्क नहि भऽ रहल अछि। नुकायल बाट सँ प्रयास भऽ रहल अछि।
+call_voice	कॉल करैत काल बाजि कऽ बताउ
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	वॉइस संदेश {time}

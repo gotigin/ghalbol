@@ -343,6 +343,9 @@ msg_calling	מתקשר…
 call_ringing	מצלצל…
 call_in_other	בשיחה אחרת
 call_unreachable	לא ניתן להשיג כרגע
+call_say_server	מנסים דרך השרת שלנו. נא להמתין.
+call_say_hidden_route	לא ניתן להגיע לשרת שלנו. מנסים נתיב נסתר.
+call_voice	הודעות קוליות בזמן החיוג
 
 # ——— Chat lines the engine writes ———
 msg_preview_voice	הודעה קולית {time}
