@@ -21,7 +21,7 @@ use crate::coord::webpki_client_config;
 use crate::p2p::native_log;
 
 /// Our server at the time of this version. Later addresses are learned: see [`remember`].
-const BUILT_IN: &[&str] = &["13.127.189.6"];
+const BUILT_IN: &[&str] = &["13.127.189.6", "2406:da1a:1b65:7c00:f421:890a:14ff:187f"];
 /// Name services that answer over HTTPS, asked by address. Only when all known addresses fail.
 const NAME_SERVICES: [&str; 2] = ["https://1.1.1.1/dns-query", "https://8.8.8.8/resolve"];
 const CONNECT_WAIT: Duration = Duration::from_secs(4);

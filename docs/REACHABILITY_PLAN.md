@@ -27,7 +27,7 @@ Never because of any error, only when the failure looks like a block:
 | No network | Airplane mode, no route | No |
 | Local network | Wi-Fi with a login page; the neutral question fails too | No |
 | Refused by our server | HTTP 401 | No |
-| **Likely a block** | Timeout, reset or missing name for our server while `connectivitycheck.gstatic.com/generate_204` answers | **Yes** |
+| **Likely a block** | Timeout, reset or missing name for our server while a neutral place answers (`connectivitycheck.gstatic.com`, else `cp.cloudflare.com`) | **Yes** |
 | Unclear | "Connection refused" | After two failures and a good answer to the neutral question |
 
 Local addresses and plain IP addresses (development servers) never leave way 1.
@@ -43,7 +43,7 @@ While a server is on way 2 or 3, `usual_way.rs` looks again after 2 minutes, the
 
 ## New server addresses
 
-The app knows one address from the start and keeps the last one that worked on way 1 (`server_addresses` in the account's folder). If no known address works, it asks two name services by HTTPS (Cloudflare `1.1.1.1`, Google `8.8.8.8`), and while on Tor it asks through Tor. A wrong answer does no harm: the certificate decides.
+The app knows our address (IPv4 and IPv6) from the start and keeps the last one that worked on way 1 (`server_addresses` in the app's own folder). If no known address works, it asks two name services by HTTPS (Cloudflare `1.1.1.1`, Google `8.8.8.8`), and while on Tor it asks through Tor. A wrong answer does no harm: the certificate decides.
 
 ## Calls
 

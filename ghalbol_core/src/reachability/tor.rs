@@ -325,6 +325,11 @@ mod tests {
     #[ignore = "needs the internet"]
     fn real_tor_through_every_entrance() {
         crate::rustls_init::ensure_rustls_crypto_provider();
+        // What Tor itself says, with RUST_LOG=tor_proto=debug,tor_chanmgr=debug for example.
+        let _ = tracing_subscriber::fmt()
+            .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
+            .with_writer(std::io::stderr)
+            .try_init();
         let goal = ("delivery.ghalbol.com".to_string(), 55003);
         let mut stuck = Vec::new();
         for entrance in [None, Some(Disguise::WebTunnel), Some(Disguise::Meek)] {
