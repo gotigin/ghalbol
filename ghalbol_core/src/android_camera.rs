@@ -6,6 +6,7 @@
 
 use std::ffi::{CStr, CString};
 use std::os::raw::{c_char, c_int, c_void};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
 const AIMAGE_FORMAT_YUV_420_888: u32 = 35;
@@ -252,8 +253,14 @@ unsafe extern "C" {
     fn ACameraOutputTarget_free(output: *mut ACameraOutputTarget);
 }
 
-unsafe extern "C" fn on_disconnected(_ctx: *mut c_void, _device: *mut ACameraDevice) {}
-unsafe extern "C" fn on_error(_ctx: *mut c_void, _device: *mut ACameraDevice, _err: c_int) {}
+/// Android took the camera away: the app left the screen, or another app needs it.
+unsafe extern "C" fn on_disconnected(gate: *mut c_void, _device: *mut ACameraDevice) {
+    unsafe { &*gate.cast::<Gate>() }.lost.store(true, Ordering::Relaxed);
+}
+unsafe extern "C" fn on_error(gate: *mut c_void, _device: *mut ACameraDevice, err: c_int) {
+    unsafe { &*gate.cast::<Gate>() }.lost.store(true, Ordering::Relaxed);
+    crate::p2p::native_log::warn("call_video", format!("camera error {err}"));
+}
 unsafe extern "C" fn on_session(_ctx: *mut c_void, _session: *mut ACameraCaptureSession) {}
 
 /// Chosen camera id, whether it faces the user, and its sensor orientation in degrees.
@@ -439,6 +446,8 @@ pub(crate) fn display_rotation_degrees() -> Option<i32> {
 /// once neither ends. So the gate is shut first, which waits for the callback on its way.
 struct Gate {
     open: Mutex<bool>,
+    /// No more images will come.
+    lost: AtomicBool,
     on_image: ImageCallback,
 }
 
@@ -492,7 +501,7 @@ impl Camera {
         steady: bool,
         on_image: ImageCallback,
     ) -> Result<Camera, String> {
-        let gate = Arc::new(Gate { open: Mutex::new(true), on_image });
+        let gate = Arc::new(Gate { open: Mutex::new(true), lost: AtomicBool::new(false), on_image });
         let mut cam = Camera {
             front: false,
             sensor_orientation: 0,
@@ -505,7 +514,7 @@ impl Camera {
             output: std::ptr::null_mut(),
             session: std::ptr::null_mut(),
             _device_cb: Box::new(DeviceCallbacks {
-                context: std::ptr::null_mut(),
+                context: Arc::as_ptr(&gate).cast_mut().cast(),
                 on_disconnected: Some(on_disconnected),
                 on_error: Some(on_error),
             }),
@@ -610,6 +619,11 @@ impl Camera {
             }
         }
         Ok(cam)
+    }
+
+    /// Android took the camera away. Only opening it again helps.
+    pub(crate) fn is_lost(&self) -> bool {
+        self.gate.lost.load(Ordering::Relaxed)
     }
 
     /// Stop the repeating request before drop (shared by QR / video stop paths).

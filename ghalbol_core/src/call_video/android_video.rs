@@ -19,11 +19,18 @@ use super::session::VideoControls;
 static FRAME_TX: OnceLock<Mutex<Option<mpsc::Sender<RawVideoFrame>>>> = OnceLock::new();
 #[cfg(target_os = "android")]
 static CAPTURE_ACTIVE: AtomicBool = AtomicBool::new(false);
+/// Counts openings. What watches an earlier one must not close a later one. Locked while the camera
+/// opens or closes.
+#[cfg(target_os = "android")]
+static OPENING: Mutex<u64> = Mutex::new(0);
 #[cfg(target_os = "android")]
 static FRAMES_RX: AtomicU64 = AtomicU64::new(0);
 /// Clockwise degrees that make the current camera's frames upright on this screen.
 #[cfg(target_os = "android")]
 static FRAME_ROTATION: AtomicI32 = AtomicI32::new(0);
+/// A camera that gives no picture for this long has stopped. It may take a second to start.
+#[cfg(target_os = "android")]
+const NO_PICTURE: std::time::Duration = std::time::Duration::from_secs(3);
 /// `false` = front (default), `true` = back.
 #[cfg(target_os = "android")]
 static PREFER_BACK: AtomicBool = AtomicBool::new(false);
@@ -301,6 +308,10 @@ mod ndk_camera {
         }
     }
 
+    pub fn is_lost() -> bool {
+        live().lock().is_ok_and(|g| g.as_ref().is_none_or(Camera::is_lost))
+    }
+
     pub fn stop() {
         // Take under the lock; the camera tears down when dropped outside it.
         let camera = live().lock().ok().and_then(|mut g| g.take());
@@ -320,20 +331,27 @@ pub fn flip_camera() -> Result<(), String> {
     if !CAPTURE_ACTIVE.load(Ordering::Relaxed) {
         return Err("No active video camera to flip".into());
     }
+    let _opening = OPENING.lock().unwrap_or_else(|e| e.into_inner());
     let next = !PREFER_BACK.load(Ordering::Relaxed);
     PREFER_BACK.store(next, Ordering::Relaxed);
     ndk_camera::start().map_err(|e| {
-        // Revert preference if reopen failed.
+        // Go on with the camera that worked. Should that fail too, the watch in `spawn` sees it.
         PREFER_BACK.store(!next, Ordering::Relaxed);
+        if let Err(e) = ndk_camera::start() {
+            crate::p2p::native_log::warn("call_video", format!("camera after a failed flip: {e}"));
+        }
         e
-    })?;
-    Ok(())
+    })
 }
 
 /// Start camera capture. Desktop uses nokhwa; Android uses the NDK camera.
 #[cfg(target_os = "android")]
 pub fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
     let (tx, rx) = mpsc::channel::<RawVideoFrame>(4);
+    let mut opening = OPENING.lock().unwrap_or_else(|e| e.into_inner());
+    *opening += 1;
+    let mine = *opening;
+    FRAMES_RX.store(0, Ordering::Relaxed);
     if let Ok(mut g) = frame_tx().lock() {
         *g = Some(tx);
     }
@@ -342,24 +360,48 @@ pub fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<RawVideoFrame>, S
         CAPTURE_ACTIVE.store(false, Ordering::Relaxed);
         return Err(e);
     }
+    drop(opening);
     tokio::spawn(async move {
+        let (mut seen, mut seen_at) = (0, std::time::Instant::now());
         while !controls.is_stopped() {
             tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+            let frames = FRAMES_RX.load(Ordering::Relaxed);
+            if frames != seen {
+                (seen, seen_at) = (frames, std::time::Instant::now());
+            }
+            // A flip closes one camera before the other opens: look only between flips.
+            let lost = {
+                let _opening = OPENING.lock().unwrap_or_else(|e| e.into_inner());
+                ndk_camera::is_lost()
+            };
+            if lost || seen_at.elapsed() > NO_PICTURE {
+                crate::p2p::native_log::warn("call_video", format!("camera stopped after {frames} pictures"));
+                // The receiver sees the end and opens the camera again, the same one.
+                close_capture(mine);
+                return;
+            }
             ndk_camera::update_rotation();
         }
-        stop_capture();
+        // The next time starts with the front camera again.
+        if close_capture(mine) {
+            PREFER_BACK.store(false, Ordering::Relaxed);
+        }
     });
     Ok(rx)
 }
 
 #[cfg(target_os = "android")]
-pub fn stop_capture() {
+fn close_capture(opened: u64) -> bool {
+    let opening = OPENING.lock().unwrap_or_else(|e| e.into_inner());
+    if *opening != opened {
+        return false;
+    }
     CAPTURE_ACTIVE.store(false, Ordering::Relaxed);
     FRAMES_RX.store(0, Ordering::Relaxed);
-    PREFER_BACK.store(false, Ordering::Relaxed);
     ndk_camera::stop();
     if let Ok(mut g) = frame_tx().lock() {
         g.take();
     }
+    true
 }
 

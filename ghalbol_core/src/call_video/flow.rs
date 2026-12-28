@@ -20,6 +20,8 @@ const LOST_AFTER: Duration = Duration::from_secs(3);
 const MAX_TRACKED: usize = 600;
 /// The path's rate is the best second of the last few: a short stall says nothing about it.
 const RATE_OVER: Duration = Duration::from_secs(1);
+/// Time over which the rate right now is measured.
+const RATE_NOW: Duration = Duration::from_millis(500);
 const RATE_WINDOW: Duration = Duration::from_secs(3);
 
 struct Sent {
@@ -45,6 +47,9 @@ pub struct SendFlow {
     delivered: VecDeque<(Instant, usize)>,
     /// Older versions do not acknowledge: they get no throttling.
     peer_acks: bool,
+    newest_arrived: Option<u32>,
+    /// Frames were given up, but what the network holds of them is still ahead of the next one.
+    draining: bool,
 }
 
 impl SendFlow {
@@ -52,13 +57,14 @@ impl SendFlow {
         if self.in_flight.len() >= MAX_TRACKED {
             self.in_flight.pop_front();
         }
-        let alone = self.in_flight.is_empty();
+        let alone = self.in_flight.is_empty() && !self.draining;
         self.in_flight.push_back(Sent { seq, at: now, bytes, alone });
     }
 
     /// The peer has every frame it can use up to `seq`.
     pub fn on_ack(&mut self, seq: u32, now: Instant) {
         self.peer_acks = true;
+        self.newest_arrived = self.newest_arrived.max(Some(seq));
         let mut newest = None;
         let mut bytes = 0;
         while self.in_flight.front().is_some_and(|f| f.seq <= seq) {
@@ -69,6 +75,7 @@ impl SendFlow {
             return;
         };
         self.last_ack = Some(now);
+        self.draining = false;
         self.last_rtt = now.saturating_duration_since(frame.at);
         if frame.alone || self.best_rtt.is_none_or(|best| self.last_rtt < best) {
             self.best_rtt = Some(self.last_rtt);
@@ -87,6 +94,13 @@ impl SendFlow {
     pub fn restart(&mut self) {
         self.in_flight.clear();
         self.last_rtt = Duration::ZERO;
+        self.draining = false;
+    }
+
+    /// What was on the way is given up, on the same path.
+    pub fn abandon(&mut self) {
+        self.restart();
+        self.draining = true;
     }
 
     pub fn set_path(&mut self, path: Option<(Duration, Duration)>) {
@@ -106,6 +120,26 @@ impl SendFlow {
             best = best.max(second);
         }
         (best > 0).then(|| u32::try_from(best * 8).unwrap_or(u32::MAX))
+    }
+
+    /// What arrives right now: when a path gets slower, a longer time would still hold its better days.
+    pub fn present_bps(&self, now: Instant) -> u32 {
+        let bytes: usize = self
+            .delivered
+            .iter()
+            .filter(|(at, _)| now.saturating_duration_since(*at) < RATE_NOW)
+            .map(|(_, bytes)| bytes)
+            .sum();
+        u32::try_from(bytes as u128 * 8_000 / RATE_NOW.as_millis()).unwrap_or(u32::MAX)
+    }
+
+    /// The path's time without a queue, as far as known.
+    pub fn best_rtt(&self) -> Duration {
+        self.best_rtt.unwrap_or_default()
+    }
+
+    pub fn has_arrived(&self, seq: u32) -> bool {
+        self.newest_arrived.is_some_and(|newest| newest >= seq)
     }
 
     /// Time frames currently spend queued on the way to the peer.
@@ -191,6 +225,22 @@ mod tests {
         assert!(f.can_send(t + ms(2_000)));
         f.on_sent(2, 1_000, t + ms(2_000));
         assert!(f.can_send(t + ms(2_300)));
+    }
+
+    #[test]
+    fn a_full_path_is_not_taken_for_a_longer_one_after_frames_are_given_up() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        f.on_sent(0, 1_000, t);
+        f.on_ack(0, t + ms(100));
+        f.on_sent(1, 60_000, t + ms(100));
+        f.abandon();
+        assert!(f.can_send(t + ms(1_500)));
+        // Behind what the network still holds of the frame before.
+        f.on_sent(2, 1_000, t + ms(1_500));
+        f.on_ack(2, t + ms(3_000));
+        assert_eq!(f.best_rtt(), ms(100));
+        assert!(f.has_arrived(2) && !f.has_arrived(3));
     }
 
     #[test]

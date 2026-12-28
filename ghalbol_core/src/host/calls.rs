@@ -40,6 +40,20 @@ pub fn start_voice_call(peer_public_key_hex: &str) -> Result<String, String> {
     Ok(call_id)
 }
 
+/// Tell the caller that the call is answered.
+pub(crate) fn send_answer(peer: &str, call_id: &str) -> serde_json::Value {
+    p2p_runtime::p2p_call_signal(&json!({
+        "recipient_public_key_hex": peer,
+        "call_id": call_id,
+        "signal": "accept",
+        "payload": {
+            "media": "audio",
+            "voice_engine": "native_v2",
+            "video_engine": "native_v1",
+        },
+    }))
+}
+
 pub fn accept_incoming_call() -> Result<(), String> {
     let _accept_guard = accept_incoming_once()
         .lock()
@@ -64,17 +78,7 @@ pub fn accept_incoming_call() -> Result<(), String> {
     #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
     crate::incoming_call_notify::dismiss_incoming_call();
     let video = call_state::peer_call_video_enabled(&peer);
-    let cfg = json!({
-        "recipient_public_key_hex": peer,
-        "call_id": call_id,
-        "signal": "accept",
-        "payload": {
-            "media": "audio",
-            "voice_engine": "native_v2",
-            "video_engine": "native_v1",
-        },
-    });
-    json_error(&p2p_runtime::p2p_call_signal(&cfg), "could not accept call")?;
+    json_error(&send_answer(&peer, &call_id), "could not accept call")?;
     if let Ok(mut g) = active_call().lock() {
         *g = Some((call_id.clone(), peer.clone()));
     }
@@ -106,6 +110,48 @@ pub fn set_app_locked(locked: bool) {
 #[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
 pub(crate) fn app_locked() -> bool {
     APP_LOCKED.load(Ordering::SeqCst)
+}
+
+/// The call whose camera is off only because the app is not on the screen.
+static CAMERA_RESTS: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+
+/// Android takes the camera away from an app that leaves the screen, or when the screen goes dark.
+/// The other side would keep looking at the last picture: tell it that the camera is off, and turn
+/// it on again with the app. A lock in between leaves it off, see [`set_app_locked`].
+pub(crate) fn rest_call_camera(rest: bool) {
+    // The app may come back with a new window.
+    #[cfg(target_os = "android")]
+    SCREEN_KEPT_ON.store(false, Ordering::SeqCst);
+    let mut resting = CAMERA_RESTS.lock().unwrap_or_else(|e| e.into_inner());
+    if rest {
+        let on = crate::p2p::call_active::snapshot().filter(|s| s.camera_on);
+        if let Some(call) = on {
+            turn_call_camera_off();
+            *resting = Some(call.call_id);
+        }
+        return;
+    }
+    let Some(call_id) = resting.take() else {
+        return;
+    };
+    if camera_comes_back(&call_id) {
+        let _ = set_call_camera_enabled(true);
+    }
+}
+
+fn camera_comes_back(call_id: &str) -> bool {
+    call_is_live(call_id) && !APP_LOCKED.load(Ordering::SeqCst)
+}
+
+#[cfg(target_os = "android")]
+static SCREEN_KEPT_ON: AtomicBool = AtomicBool::new(false);
+
+/// A phone must not go dark while someone looks at a video call. Call it as often as you like.
+#[cfg(target_os = "android")]
+pub fn keep_screen_on(on: bool) {
+    if SCREEN_KEPT_ON.swap(on, Ordering::SeqCst) != on {
+        crate::incoming_call_android::keep_screen_on(on);
+    }
 }
 
 /// Off, whatever the call was doing with it. Nothing happens without a video call.
@@ -638,6 +684,28 @@ mod locked_app_tests {
         call_state::apply_inbound_ex(PK, "v", CallSigKind::Invite, true).unwrap();
         assert!(off(), "the sound has started and the camera has not");
         let_go();
+    }
+
+    #[test]
+    fn a_camera_that_rests_comes_back_only_in_the_same_call_and_an_open_app() {
+        let _lock = call_state::lock_call_state_tests();
+        let resting = || CAMERA_RESTS.lock().unwrap().clone();
+        APP_LOCKED.store(false, Ordering::SeqCst);
+        hold("r");
+        crate::p2p::call_active::on_video_start("r", PK, false);
+        rest_call_camera(true);
+        assert_eq!(resting(), None, "the person had it off");
+        crate::p2p::call_active::set_camera_on("r", true);
+        rest_call_camera(true);
+        assert_eq!(resting().as_deref(), Some("r"));
+        assert!(camera_comes_back("r"));
+        assert!(!camera_comes_back("other"));
+        APP_LOCKED.store(true, Ordering::SeqCst);
+        assert!(!camera_comes_back("r"));
+        rest_call_camera(false);
+        assert_eq!(resting(), None, "the person turns it on after a lock");
+        let_go();
+        assert!(!camera_comes_back("r"));
     }
 
     #[test]

@@ -3,13 +3,16 @@
 //! Android: Camera2 in the app process. Desktop: nokhwa owns the camera; a development build
 //! without a usable camera sends a moving test pattern instead ([`super::test_pattern`]).
 
+use std::time::{Duration, Instant};
+
 use tokio::sync::mpsc;
 
 use super::RawVideoFrame;
 use super::session::VideoControls;
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
-use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::atomic::AtomicU8;
+use std::sync::atomic::Ordering;
 
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 const BACKEND_NONE: u8 = 0;
@@ -89,6 +92,12 @@ pub fn spawn_camera_capture(
 
 /// How often the gate looks at the camera switch.
 const CAMERA_GATE_POLL_MS: u64 = 50;
+/// How soon a camera that failed or stopped by itself is opened again: another app may hold it for
+/// a while. Twice as long after each failure, up to the maximum.
+const REOPEN_FIRST: Duration = Duration::from_millis(500);
+const REOPEN_MAX: Duration = Duration::from_secs(16);
+/// A camera that ran this long worked.
+const RAN_WELL: Duration = Duration::from_secs(5);
 
 /// Capture for one call, with the camera device open only while the user's camera is on.
 ///
@@ -96,7 +105,11 @@ const CAMERA_GATE_POLL_MS: u64 = 50;
 /// open the camera. The receiver stays open across camera off/on and ends with the call.
 pub fn spawn_gated_camera(controls: VideoControls) -> mpsc::Receiver<RawVideoFrame> {
     let (tx, rx) = mpsc::channel::<RawVideoFrame>(4);
+    #[cfg(not(test))]
     tokio::spawn(run_camera_gate(controls, tx, spawn_camera_capture));
+    // Tests never open a real camera.
+    #[cfg(test)]
+    tokio::spawn(run_camera_gate(controls, tx, super::test_pattern::spawn));
     rx
 }
 
@@ -104,20 +117,27 @@ async fn run_camera_gate<F>(controls: VideoControls, tx: mpsc::Sender<RawVideoFr
 where
     F: FnMut(VideoControls) -> Result<mpsc::Receiver<RawVideoFrame>, String>,
 {
-    let poll = || tokio::time::sleep(std::time::Duration::from_millis(CAMERA_GATE_POLL_MS));
+    let poll = || tokio::time::sleep(Duration::from_millis(CAMERA_GATE_POLL_MS));
+    let mut reopen = REOPEN_FIRST;
     while !controls.is_stopped() {
         if controls.is_camera_off() {
+            reopen = REOPEN_FIRST;
+            controls.camera_missing.store(false, Ordering::Relaxed);
             poll().await;
             continue;
         }
         // Each opening gets its own stop switch, so camera off does not end the call's video.
         let capture = VideoControls::new();
+        let opened = Instant::now();
         match open(capture.clone()) {
             Ok(mut frames) => {
                 while !controls.is_stopped() && !controls.is_camera_off() {
                     tokio::select! {
                         frame = frames.recv() => match frame {
-                            Some(frame) => { let _ = tx.try_send(frame); }
+                            Some(frame) => {
+                                controls.camera_missing.store(false, Ordering::Relaxed);
+                                let _ = tx.try_send(frame);
+                            }
                             None => break,
                         },
                         _ = poll() => {}
@@ -125,7 +145,7 @@ where
                 }
                 capture.request_stop();
                 // Wait for the device to close: a late stop would end the next opening.
-                let _ = tokio::time::timeout(std::time::Duration::from_secs(2), async {
+                let _ = tokio::time::timeout(Duration::from_secs(2), async {
                     while frames.recv().await.is_some() {}
                 })
                 .await;
@@ -134,10 +154,16 @@ where
                 crate::p2p::native_log::warn("call_video", format!("camera unavailable: {e}"));
             }
         }
-        // The camera failed or ended by itself: try again only after the user toggles it.
-        while !controls.is_stopped() && !controls.is_camera_off() {
+        // Here with the camera still on: it failed or ended by itself.
+        if opened.elapsed() >= RAN_WELL {
+            reopen = REOPEN_FIRST;
+        }
+        controls.camera_missing.store(!controls.is_camera_off(), Ordering::Relaxed);
+        let failed = Instant::now();
+        while !controls.is_stopped() && !controls.is_camera_off() && failed.elapsed() < reopen {
             poll().await;
         }
+        reopen = (reopen * 2).min(REOPEN_MAX);
     }
 }
 
@@ -146,7 +172,6 @@ mod gate_tests {
     use super::*;
     use std::sync::Arc;
     use std::sync::atomic::{AtomicUsize, Ordering};
-    use std::time::Duration;
 
     /// Fake camera: counts openings, sends frames until its own switch stops it.
     fn fake_camera(
@@ -198,6 +223,43 @@ mod gate_tests {
         controls.request_stop();
         tokio::time::timeout(Duration::from_secs(2), gate).await.unwrap().unwrap();
         assert!(rx.recv().await.is_none());
+    }
+
+    #[tokio::test]
+    async fn a_camera_that_stops_is_opened_again() {
+        let opened = Arc::new(AtomicUsize::new(0));
+        let counter = Arc::clone(&opened);
+        let controls = VideoControls::new();
+        controls.set_camera_off(false);
+        let (tx, mut rx) = mpsc::channel(4);
+        // The first opening fails, the second ends after one picture, the third works.
+        let gate = tokio::spawn(run_camera_gate(controls.clone(), tx, move |capture| {
+            let opening = counter.fetch_add(1, Ordering::SeqCst);
+            if opening == 0 {
+                return Err(String::new());
+            }
+            let (tx, rx) = mpsc::channel(4);
+            tokio::spawn(async move {
+                while !capture.is_stopped() {
+                    let _ = tx.try_send(RawVideoFrame { width: 2, height: 2, data: vec![0; 6] });
+                    if opening == 1 {
+                        return;
+                    }
+                    tokio::time::sleep(Duration::from_millis(5)).await;
+                }
+            });
+            Ok(rx)
+        }));
+        tokio::time::sleep(Duration::from_millis(100)).await;
+        assert!(controls.camera_missing.load(Ordering::Relaxed), "the peer has to know");
+        for _ in 0..3 {
+            let frame = tokio::time::timeout(Duration::from_secs(4), rx.recv()).await;
+            assert!(frame.expect("a picture").is_some());
+        }
+        assert_eq!(opened.load(Ordering::SeqCst), 3);
+        assert!(!controls.camera_missing.load(Ordering::Relaxed));
+        controls.request_stop();
+        tokio::time::timeout(Duration::from_secs(2), gate).await.unwrap().unwrap();
     }
 }
 

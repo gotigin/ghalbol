@@ -334,6 +334,19 @@ mod imp {
         })
     }
 
+    pub fn keep_screen_on(on: bool) -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(
+                &page,
+                jni_str!("keepScreenOn"),
+                jni_sig!("(Landroid/content/Context;Z)V"),
+                &[JValue::Object(context), JValue::Bool(on)],
+            )?;
+            Ok(())
+        })
+    }
+
     pub fn keep_awake(ms: i32) -> Result<(), String> {
         with_context(|env, context| {
             let battery = app_class(env, context, BATTERY)?;
@@ -1461,6 +1474,13 @@ pub(crate) use imp::device_key;
 pub(crate) fn keep_awake(time: std::time::Duration) {
     if let Err(e) = imp::keep_awake(time.as_millis() as i32) {
         crate::flow_log::warn("app", format!("staying awake: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn keep_screen_on(on: bool) {
+    if let Err(e) = imp::keep_screen_on(on) {
+        crate::flow_log::warn("app", format!("screen: {e}"));
     }
 }
 
