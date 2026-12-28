@@ -135,9 +135,24 @@ pub fn read_picked_file(picked: &str, max_bytes: usize) -> Result<(String, Vec<u
 pub fn write_picked_file(picked: &str, bytes: &[u8]) -> Result<(), String> {
     #[cfg(target_os = "android")]
     if picked.starts_with("content://") {
-        return crate::incoming_call_android::write_content_uri(picked, bytes);
+        return crate::incoming_call_android::write_content_uri(picked, bytes).inspect_err(|_| remove_document(picked));
     }
     std::fs::write(picked, bytes).map_err(|e| format!("could not save the file: {e}"))
+}
+
+/// The save dialog made this document, and there is nothing to write to it.
+#[cfg(target_os = "android")]
+pub fn remove_document(document: &str) {
+    // It removes the document when its content can't be had.
+    let _ = crate::incoming_call_android::save_file_to_document(&|_| Err(String::new()), document);
+}
+
+/// While the private key is on the screen, Android's list of recent apps gets no picture of it.
+pub fn secret_shown(shown: bool) {
+    #[cfg(target_os = "android")]
+    let _ = crate::android_biometric::secret_shown(shown);
+    #[cfg(not(target_os = "android"))]
+    let _ = shown;
 }
 
 /// Offer a PNG and the words that go with it in Android's share menu.

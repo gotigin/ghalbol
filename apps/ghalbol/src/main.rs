@@ -338,9 +338,13 @@ pub struct App {
     /// The first screen, as last drawn, asks for a new password, not for the one of a copy.
     #[rust]
     asks_new_password: bool,
-    /// Account file that waits for the place chosen in Android's save dialog.
+    /// This window asked where a file goes. After Android has made a new window it is false.
+    #[cfg(target_os = "android")]
     #[rust]
-    file_to_save: Vec<u8>,
+    asked_where: bool,
+    /// The chosen key file is of another account than the one on this device, which was left for it.
+    #[rust]
+    other_key: bool,
     /// Attachment that waits for the place chosen in Android's save dialog.
     #[cfg(target_os = "android")]
     #[rust]

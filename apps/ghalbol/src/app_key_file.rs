@@ -24,6 +24,7 @@ impl App {
             Ok(text) => {
                 self.key_text = i18n::shown(&text);
                 self.key_shown = true;
+                host::secret_shown(true);
                 let text = self.key_text.clone();
                 script_eval!(cx, {
                     mod.state.sheet_body = #(text.clone())
@@ -75,19 +76,21 @@ impl App {
 
     fn ask_where_key_goes(&mut self, cx: &mut Cx, text: String) {
         // The save dialog takes the key off the screen.
-        self.file_to_save = format!("GhalBol\n\n{text}\n").into_bytes();
+        let bytes = format!("GhalBol\n\n{text}\n").into_bytes();
         #[cfg(target_os = "android")]
-        android_pick::ask_where_to_save(cx, android_pick::KEY_FILE, host::key_file_name());
+        {
+            self.asked_where = true;
+            android_pick::keep_to_save(bytes);
+            android_pick::ask_where_to_save(cx, android_pick::KEY_FILE, host::key_file_name());
+        }
         #[cfg(not(target_os = "android"))]
-        match rfd::FileDialog::new().set_file_name(host::key_file_name()).save_file() {
-            Some(path) => self.write_key_file(cx, &path.display().to_string()),
-            None => self.file_to_save.clear(),
+        if let Some(path) = rfd::FileDialog::new().set_file_name(host::key_file_name()).save_file() {
+            self.write_key_file(cx, &path.display().to_string(), &bytes);
         }
     }
 
-    pub(crate) fn write_key_file(&mut self, cx: &mut Cx, place: &str) {
-        let bytes = std::mem::take(&mut self.file_to_save);
-        let saved = host::write_picked_file(place, &bytes);
+    pub(crate) fn write_key_file(&mut self, cx: &mut Cx, place: &str, bytes: &[u8]) {
+        let saved = host::write_picked_file(place, bytes);
         #[cfg(target_os = "linux")]
         if saved.is_ok() {
             // Other users of this computer can't read it, where the disk knows users.
@@ -124,13 +127,17 @@ impl App {
     pub(crate) fn use_key_file(&mut self, cx: &mut Cx, secret: String, algorithm: IdentityAlgorithm) {
         let copy = self.copy_to_open();
         let fits = host::key_fits(&self.namespace, copy.as_ref(), &secret, algorithm);
+        self.other_key &= !fits && copy.is_none();
         match copy {
             Some(CopySource::File(_)) if !fits => {
                 self.show_identity_error(cx, &i18n::shown_error(host::OTHER_KEY));
                 return;
             }
             Some(CopySource::Google) if !fits => self.start_new = true,
-            None if !fits && self.account_here() => self.leave_account(cx),
+            None if !fits && self.account_here() => {
+                self.leave_account(cx);
+                self.other_key = true;
+            }
             _ => {}
         }
         self.key_file = Some((secret, algorithm.wire_id().to_string()));
