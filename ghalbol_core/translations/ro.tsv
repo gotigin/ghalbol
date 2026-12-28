@@ -397,7 +397,7 @@ copy_never	Încă nimic salvat
 copy_no_lock	Setează blocarea ecranului pe acest telefon. Fără ea, nicio copie nu ajunge la Google.
 copy_new_contacts	Contacte adăugate de atunci: {n}. Nu sunt în acel fișier.
 copy_save_file	Salvează un fișier nou
-copy_settings_note	Fiecare copie se deschide doar cu parola pe care o aveai când a fost făcută.
+copy_settings_note	Fiecare copie se deschide cu parola pe care o aveai când a fost făcută.
 copy_explain	Citește ce face fiecare
 copy_welcome	Bine ai revenit
 copy_found	Am găsit contul tău în backupul tău Google. Introdu parola GhalBol ca să îl deschizi.
@@ -405,12 +405,21 @@ copy_file_found	Acesta este fișierul contului tău. Introdu parola pe care o av
 copy_open	Deschide contul meu
 copy_use_file	Folosește fișierul contului meu
 copy_new_account	Începe cu un cont nou
-fresh_body	Contul tău vechi rămâne pe acest dispozitiv. Parola lui îl deschide din nou.
+code_title	Cod de recuperare
+code_body	Dacă îți uiți parola, acest cod îți deschide contul și alegi o parolă nouă. Notează-l sau salvează-l și tipărește-l.\n\nOricine are codul îți poate deschide contul. Noi nu îl avem: fără parolă și fără cod, nimeni nu te poate ajuta.
+code_save	Salvează pentru tipărire
+code_use	Folosește codul meu de recuperare
+code_opens	Codul de recuperare îți deschide contul și fiecare copie a lui fără parolă.
+code_enter	Scrie codul de recuperare și alege o parolă nouă.
+code_no_copy	Codul singur nu aduce înapoi contactele și mesajele. Dacă ai un fișier al contului, alege mai întâi fișierul.
+fresh_body	Contul tău vechi rămâne pe acest dispozitiv. Parola sau codul lui de recuperare îl deschide din nou.
 copy_or_new	Poți deschide din nou contul tău vechi sau poți începe cu unul nou.
 old_delete	Șterge contul vechi
 old_delete_body	Contul tău vechi va fi șters de pe acest dispozitiv și din backupul tău Google. Nimeni nu poate anula acest lucru, nici măcar noi. Un fișier al contului pe care l-ai salvat îl deschide în continuare.
 copy_delete_waits	Telefonul tău șterge copia veche de la Google la următorul backup, de obicei în câteva ore. Păstrează aplicația până atunci, altfel contul vechi poate reveni.
 copy_delete_done	Copia veche de la Google a fost ștearsă.
+msg_code_wrong	Codul nu este încă corect. Compară rândul {line} cu ce ai notat.
+msg_code_other	Acest cod aparține altui cont.
 old_ask	Recuperează mesajele vechi
 old_ask_body	Ai pierdut mesajele acestei conversații, de exemplu pentru că ai instalat din nou aplicația? Cealaltă persoană ți le poate trimite, dacă este de acord. Fotografiile și mesajele vocale nu revin. Mesajele pe care le-ai șters doar pentru tine revin numai după ce aplicația este instalată din nou.
 old_ask_text	Mesajele mele vechi au dispărut. Îmi poți trimite din nou conversația noastră?

@@ -154,6 +154,18 @@ script_mod! {
                                 flow: Down
                                 spacing: 14
                                 align: Center
+                            code_row := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                // All four lines show, to compare them with the paper.
+                                code_input := Field{
+                                    empty_text: "Recovery code"
+                                    is_multiline: true
+                                    width: Fill
+                                    height: Fit
+                                }
+                            }
                             password_row := View{
                                 width: Fill
                                 height: Fit
@@ -227,6 +239,7 @@ script_mod! {
                             only_back_button := StackSecondaryBtn{ text: "" visible: false }
                             biometric_button := StackSecondaryBtn{ text: "Unlock with fingerprint" visible: false }
                             use_file_button := StackSecondaryBtn{ text: "Use my account file" }
+                            code_button := StackSecondaryBtn{ text: "" visible: false }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             own_key_button := StackSecondaryBtn{ text: "" visible: false }
@@ -1830,6 +1843,7 @@ script_mod! {
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
+                                code_page_button := HubDestBtn{ text: "Recovery code" }
                                 password_button := HubDestBtn{ text: "Change password" }
                                 biometric_enable_button := HubDestBtn{ text: "Unlock with fingerprint" visible: false }
                                 biometric_disable_button := StackSecondaryBtn{ text: "Turn off fingerprint" visible: false }
@@ -2046,6 +2060,24 @@ script_mod! {
                                             }
                                     }
                                 }
+                            }
+                            // The recovery code, as it goes on paper.
+                            code_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 14
+                                CopyCard{
+                                    align: Center
+                                    code_lbl := Selectable{
+                                        width: Fit
+                                        text: ""
+                                        draw_text.text_style.font_size: 19
+                                        draw_text.text_style.line_spacing: 1.6
+                                    }
+                                }
+                                code_save_button := StackSecondaryBtn{ text: "" }
                             }
                             // Copies of the account: to choose from, and later in Settings.
                             copies_box := View{

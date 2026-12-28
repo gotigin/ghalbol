@@ -419,7 +419,7 @@ copy_never	尚未保存
 copy_no_lock	请在此手机上设置锁屏。没有锁屏，就不会向 Google 发送副本。
 copy_new_contacts	此后添加的联系人：{n}。他们不在那个文件中。
 copy_save_file	保存新文件
-copy_settings_note	每份副本只能用制作它时的密码打开。
+copy_settings_note	每份副本都用制作它时的密码打开。
 copy_explain	了解两者各有什么作用
 copy_welcome	欢迎回来
 copy_found	我们在你的 Google 备份中找到了你的账号。请输入 GhalBol 密码将其打开。
@@ -427,12 +427,21 @@ copy_file_found	这是你的账号文件。请输入保存它时使用的密码�
 copy_open	打开我的账号
 copy_use_file	使用我的账号文件
 copy_new_account	使用新账号开始
-fresh_body	你的旧账号会保留在这台设备上。用它的密码可以再次打开。
+code_title	恢复码
+code_body	如果你忘记密码，这个代码可以打开你的账号，并让你设置新密码。请把它抄下来，或保存后打印。\n\n任何有这个代码的人都能打开你的账号。我们没有这个代码：没有密码也没有代码，谁都帮不了忙。
+code_save	保存以便打印
+code_use	使用我的恢复码
+code_opens	恢复码不需要密码，就能打开你的账号和它的每份副本。
+code_enter	输入你的恢复码，并设置新密码。
+code_no_copy	只有代码无法找回联系人和消息。如果你有账号文件，请先选择文件。
+fresh_body	你的旧账号会保留在这台设备上。用它的密码或恢复码可以再次打开。
 copy_or_new	你可以再次打开旧账号，也可以从新账号开始。
 old_delete	删除旧账号
 old_delete_body	你的旧账号将从这台设备和你的 Google 备份中删除。没有人能恢复，我们也不能。你保存过的账号文件仍然可以打开它。
 copy_delete_waits	你的手机会在下次备份时删除 Google 上的旧副本，通常在几小时内。在那之前请保留这个应用，否则旧账号可能会再次出现。
 copy_delete_done	Google 上的旧副本已删除。
+msg_code_wrong	代码还不正确。请把第 {line} 行和你抄下的内容对比。
+msg_code_other	这个代码属于另一个账号。
 old_ask	找回旧消息
 old_ask_body	这个聊天的消息丢失了吗，例如因为您重新安装了应用？对方同意的话，可以把它们发给您。照片和语音消息不会回来。您只为自己删除的消息，只有在重新安装应用之后才会回来。
 old_ask_text	我的旧消息不见了。可以把我们的聊天再发给我一次吗？

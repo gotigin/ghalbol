@@ -419,7 +419,7 @@ copy_never	Akukagcinwa nto
 copy_no_lock	Seta ukutshixa isikrini kule fowuni. Ngaphandle kwako, akukho kopi iya kwiGoogle.
 copy_new_contacts	Abaqhagamshelwano abongezwe ukususela ngoko: {n}. Abekho kuloo fayile.
 copy_save_file	Gcina ifayile entsha
-copy_settings_note	Ikopi nganye ivuleka kuphela ngephasiwedi obunayo xa yayisenziwa.
+copy_settings_note	Ikopi nganye ivuleka ngephasiwedi obunayo xa yayisenziwa.
 copy_explain	Funda ukuba nganye yenza ntoni
 copy_welcome	Wamkelekile kwakhona
 copy_found	Siyifumene i-akhawunti yakho kugcino lwakho lweGoogle. Faka iphasiwedi yakho ye-GhalBol ukuyivula.
@@ -427,12 +427,21 @@ copy_file_found	Le yifayile ye-akhawunti yakho. Faka iphasiwedi obunayo xa wawuy
 copy_open	Vula i-akhawunti yam
 copy_use_file	Sebenzisa ifayile ye-akhawunti yam
 copy_new_account	Qala nge-akhawunti entsha
-fresh_body	I-akhawunti yakho endala ihlala kwesi sixhobo. Iphasiwedi yayo iyayivula kwakhona.
+code_title	Ikhowudi yokubuyisela
+code_body	Ukuba uyayilibala iphasiwedi yakho, le khowudi ivula i-akhawunti yakho uze ukhethe iphasiwedi entsha. Yibhale phantsi, okanye uyigcine uze uyiprinte.\n\nNabani na onale khowudi angayivula i-akhawunti yakho. Thina asinayo: ngaphandle kwephasiwedi nangaphandle kwekhowudi, akukho mntu unokunceda.
+code_save	Gcina ukuze uprinte
+code_use	Sebenzisa ikhowudi yam yokubuyisela
+code_opens	Ikhowudi yakho yokubuyisela ivula i-akhawunti yakho nayo yonke ikopi yayo ngaphandle kwephasiwedi.
+code_enter	Bhala ikhowudi yakho yokubuyisela uze ukhethe iphasiwedi entsha.
+code_no_copy	Ikhowudi iyodwa ayibuyisi abantu onxibelelana nabo nemiyalezo. Ukuba unefayile ye-akhawunti, khetha ifayile kuqala.
+fresh_body	I-akhawunti yakho endala ihlala kwesi sixhobo. Iphasiwedi yayo okanye ikhowudi yayo yokubuyisela iyayivula kwakhona.
 copy_or_new	Ungayivula kwakhona i-akhawunti yakho endala okanye uqale ngentsha.
 old_delete	Cima i-akhawunti endala
 old_delete_body	I-akhawunti yakho endala iza kucinywa kwesi sixhobo nakugcino lwakho lweGoogle. Akukho mntu unokukubuyisela oku, nathi asikwazi. Ifayile ye-akhawunti oyigcinileyo isayivula.
 copy_delete_waits	Ifowuni yakho icima ikopi endala ekuGoogle xa isenza ugcino olulandelayo, ngesiqhelo kwiiyure ezimbalwa. Yigcine i-app kude kube ngelo xesha, kungenjalo i-akhawunti endala ingabuya.
 copy_delete_done	Ikopi endala ebikuGoogle icinyiwe.
+msg_code_wrong	Ikhowudi ayikachaneki. Thelekisa umgca {line} nento oyibhalileyo.
+msg_code_other	Le khowudi yeyenye i-akhawunti.
 old_ask	Buyisa imiyalezo emidala
 old_ask_body	Ingaba ulahlekelwe yimiyalezo yale ncoko, umzekelo kuba uphinde wafaka usetyenziso? Omnye umntu angakuthumelela yona ukuba uyavuma. Iifoto nemiyalezo yelizwi ayibuyi. Imiyalezo oyicime kuwe kuphela ibuya kuphela emva kokuba usetyenziso lufakwe kwakhona.
 old_ask_text	Imiyalezo yam emidala ilahlekile. Ungandithumelela incoko yethu kwakhona?

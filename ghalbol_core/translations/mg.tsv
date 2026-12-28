@@ -419,7 +419,7 @@ copy_never	Mbola tsy misy voatahiry
 copy_no_lock	Asio hidin'ny efijery ity finday ity. Raha tsy misy izany dia tsy misy dika mitovy mankany amin'ny Google.
 copy_new_contacts	Mpifandray nampiana nanomboka tamin'izay: {n}. Tsy ao amin'io rakitra io izy ireo.
 copy_save_file	Hitahiry rakitra vaovao
-copy_settings_note	Ny dika tsirairay dia misokatra amin'ny teny miafina nanananao fony nanaovana azy ihany.
+copy_settings_note	Ny dika tsirairay dia misokatra amin'ny teny miafina nanananao fony nanaovana azy.
 copy_explain	Vakio ny asan'ny tsirairay
 copy_welcome	Tongasoa indray
 copy_found	Hitanay ao amin'ny tahirin'ny Google anao ny kaontinao. Ampidiro ny teny miafinao GhalBol hanokafana azy.
@@ -427,12 +427,21 @@ copy_file_found	Ity ny rakitry ny kaontinao. Ampidiro ny teny miafina nanananao 
 copy_open	Sokafy ny kaontiko
 copy_use_file	Ampiasao ny rakitry ny kaontiko
 copy_new_account	Manomboka amin'ny kaonty vaovao
-fresh_body	Mijanona ato amin'ity fitaovana ity ny kaontinao taloha. Ny teny miafiny no manokatra azy indray.
+code_title	Kaody famerenana
+code_body	Raha hadinonao ny teny miafinao, dia manokatra ny kaontinao ity kaody ity ary mifidy teny miafina vaovao ianao. Soraty izy, na tehirizo dia atontay.\n\nNa iza na iza manana ny kaody dia afaka manokatra ny kaontinao. Izahay tsy manana azy: raha tsy misy teny miafina sy kaody, dia tsy misy afaka manampy.
+code_save	Tehirizo hatonta
+code_use	Ampiasao ny kaody famerenako
+code_opens	Ny kaody famerenanao dia manokatra ny kaontinao sy ny dikany rehetra tsy mila teny miafina.
+code_enter	Soraty ny kaody famerenanao ary mifidiana teny miafina vaovao.
+code_no_copy	Ny kaody irery dia tsy mamerina ny fifandraisana sy ny hafatra. Raha manana rakitry ny kaonty ianao, dia fidio aloha ilay rakitra.
+fresh_body	Mijanona ato amin'ity fitaovana ity ny kaontinao taloha. Ny teny miafiny na ny kaody famerenany no manokatra azy indray.
 copy_or_new	Azonao atao ny manokatra indray ny kaontinao taloha na manomboka amin'ny vaovao.
 old_delete	Hamafa ny kaonty taloha
 old_delete_body	Hofafana amin'ity fitaovana ity sy ao amin'ny tahirin'ny Google anao ny kaontinao taloha. Tsy misy afaka manafoana izany, na izahay aza. Mbola manokatra azy ihany ny rakitra kaonty notehirizinao.
 copy_delete_waits	Fafan'ny findainao miaraka amin'ny tahiry manaraka ny dika mitovy taloha ao amin'ny Google, matetika ao anatin'ny ora vitsivitsy. Aza esorina ny fampiharana mandra-pahatongan'izany, fa mety hiverina ny kaonty taloha.
 copy_delete_done	Voafafa ny dika mitovy taloha tao amin'ny Google.
+msg_code_wrong	Mbola tsy marina ny kaody. Ampitahao amin'izay nosoratanao ny andalana {line}.
+msg_code_other	An'ny kaonty hafa ity kaody ity.
 old_ask	Averina ny hafatra taloha
 old_ask_body	Very ve ny hafatra tamin'ity resaka ity, ohatra noho ianao nametraka indray ny app? Afaka mandefa azy aminao ilay olona raha manaiky. Tsy miverina ny sary sy ny hafatra feo. Tsy miverina raha tsy rehefa nametrahana indray ny app ny hafatra nofafanao ho anao irery.
 old_ask_text	Very ny hafatro taloha. Azonao alefa amiko indray ve ny resatsika?

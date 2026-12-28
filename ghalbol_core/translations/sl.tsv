@@ -419,7 +419,7 @@ copy_never	Nič še ni shranjeno
 copy_no_lock	Nastavite zaklepanje zaslona na tem telefonu. Brez njega kopija ne gre v Google.
 copy_new_contacts	Stiki, dodani od takrat: {n}. V tej datoteki jih ni.
 copy_save_file	Shrani novo datoteko
-copy_settings_note	Vsaka kopija se odpre samo z geslom, ki ste ga imeli, ko je nastala.
+copy_settings_note	Vsaka kopija se odpre z geslom, ki ste ga imeli, ko je nastala.
 copy_explain	Preberite, kaj naredi vsaka
 copy_welcome	Dobrodošli nazaj
 copy_found	Vaš račun smo našli v vaši varnostni kopiji Google. Vnesite geslo za GhalBol, da ga odprete.
@@ -427,12 +427,21 @@ copy_file_found	To je datoteka vašega računa. Vnesite geslo, ki ste ga imeli, 
 copy_open	Odpri moj račun
 copy_use_file	Uporabi datoteko mojega računa
 copy_new_account	Začni z novim računom
-fresh_body	Vaš stari račun ostane v tej napravi. Njegovo geslo ga znova odpre.
+code_title	Obnovitvena koda
+code_body	Če pozabite geslo, ta koda odpre vaš račun in izberete novo geslo. Zapišite si jo ali pa jo shranite in natisnite.\n\nKdor ima kodo, lahko odpre vaš račun. Mi je nimamo: brez gesla in brez kode vam nihče ne more pomagati.
+code_save	Shrani za tiskanje
+code_use	Uporabi mojo obnovitveno kodo
+code_opens	Obnovitvena koda odpre vaš račun in vsako njegovo kopijo brez gesla.
+code_enter	Vnesite obnovitveno kodo in izberite novo geslo.
+code_no_copy	Samo koda ne vrne stikov in sporočil. Če imate datoteko računa, najprej izberite datoteko.
+fresh_body	Vaš stari račun ostane v tej napravi. Njegovo geslo ali obnovitvena koda ga znova odpre.
 copy_or_new	Lahko znova odprete stari račun ali začnete z novim.
 old_delete	Izbriši stari račun
 old_delete_body	Vaš stari račun bo izbrisan iz te naprave in iz vaše varnostne kopije Google. Nihče tega ne more razveljaviti, niti mi. Datoteka računa, ki ste jo shranili, ga še vedno odpre.
 copy_delete_waits	Telefon izbriše staro kopijo pri Googlu z naslednjim varnostnim kopiranjem, navadno v nekaj urah. Do takrat ne odstranite aplikacije, sicer se stari račun lahko vrne.
 copy_delete_done	Stara kopija pri Googlu je izbrisana.
+msg_code_wrong	Koda še ni pravilna. Primerjajte vrstico {line} s tem, kar ste zapisali.
+msg_code_other	Ta koda pripada drugemu računu.
 old_ask	Vrni stara sporočila
 old_ask_body	Ste izgubili sporočila tega klepeta, na primer ker ste aplikacijo znova namestili? Druga oseba vam jih lahko pošlje, če se strinja. Fotografije in glasovna sporočila se ne vrnejo. Sporočila, ki ste jih izbrisali samo zase, se vrnejo šele po ponovni namestitvi aplikacije.
 old_ask_text	Moja stara sporočila so izginila. Mi lahko znova pošlješ najin klepet?

@@ -397,7 +397,7 @@ copy_never	Níl aon rud sábháilte fós
 copy_no_lock	Socraigh glas scáileáin ar an bhfón seo. Gan é, ní théann aon chóip chuig Google.
 copy_new_contacts	Teagmhálaithe a cuireadh leis ó shin: {n}. Níl siad sa chomhad sin.
 copy_save_file	Sábháil comhad nua
-copy_settings_note	Ní osclaíonn gach cóip ach leis an bpasfhocal a bhí agat nuair a rinneadh í.
+copy_settings_note	Osclaíonn gach cóip leis an bpasfhocal a bhí agat nuair a rinneadh í.
 copy_explain	Léigh cad a dhéanann gach ceann
 copy_welcome	Fáilte ar ais
 copy_found	Fuaireamar do chuntas i do chúltaca Google. Cuir isteach do phasfhocal GhalBol chun é a oscailt.
@@ -405,12 +405,21 @@ copy_file_found	Seo é comhad do chuntais. Cuir isteach an pasfhocal a bhí agat
 copy_open	Oscail mo chuntas
 copy_use_file	Úsáid comhad mo chuntais
 copy_new_account	Tosaigh le cuntas nua
-fresh_body	Fanann do sheanchuntas ar an ngléas seo. Osclaíonn a phasfhocal arís é.
+code_title	Cód athshlánaithe
+code_body	Má dhéanann tú dearmad ar do phasfhocal, osclaíonn an cód seo do chuntas agus roghnaíonn tú pasfhocal nua. Scríobh síos é, nó sábháil agus priontáil é.\n\nIs féidir le duine ar bith a bhfuil an cód aige do chuntas a oscailt. Níl sé againne: gan an pasfhocal agus gan an cód, ní féidir le duine ar bith cabhrú.
+code_save	Sábháil lena phriontáil
+code_use	Úsáid mo chód athshlánaithe
+code_opens	Osclaíonn do chód athshlánaithe do chuntas agus gach cóip de gan an pasfhocal.
+code_enter	Clóscríobh do chód athshlánaithe agus roghnaigh pasfhocal nua.
+code_no_copy	Ní thugann an cód leis féin teagmhálacha ná teachtaireachtaí ar ais. Má tá comhad cuntais agat, roghnaigh an comhad ar dtús.
+fresh_body	Fanann do sheanchuntas ar an ngléas seo. Osclaíonn a phasfhocal nó a chód athshlánaithe arís é.
 copy_or_new	Is féidir leat do sheanchuntas a oscailt arís nó tosú le ceann nua.
 old_delete	Scrios an seanchuntas
 old_delete_body	Scriosfar do sheanchuntas ón ngléas seo agus ó do chúltaca Google. Ní féidir le duine ar bith é seo a chealú, ní féidir linne fiú. Osclaíonn comhad cuntais a shábháil tú é fós.
 copy_delete_waits	Scriosann d'fhón an tseanchóip ag Google leis an gcéad chúltaca eile, laistigh de chúpla uair an chloig de ghnáth. Coinnigh an aip go dtí sin, nó d'fhéadfadh an seanchuntas teacht ar ais.
 copy_delete_done	Tá an tseanchóip ag Google scriosta.
+msg_code_wrong	Níl an cód ceart fós. Cuir líne {line} i gcomparáid leis an méid a scríobh tú síos.
+msg_code_other	Baineann an cód seo le cuntas eile.
 old_ask	Faigh seanteachtaireachtaí ar ais
 old_ask_body	Ar chaill tú teachtaireachtaí an chomhrá seo, mar shampla toisc gur shuiteáil tú an aip arís? Is féidir leis an duine eile iad a sheoladh chugat má aontaíonn sé. Ní thagann grianghraif ná teachtaireachtaí gutha ar ais. Ní thagann teachtaireachtaí a scrios tú duit féin amháin ar ais ach amháin tar éis an aip a shuiteáil arís.
 old_ask_text	Tá mo sheanteachtaireachtaí imithe. An féidir leat ár gcomhrá a sheoladh chugam arís?

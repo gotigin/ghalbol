@@ -419,7 +419,7 @@ copy_never	Anyen poko sove
 copy_no_lock	Mete yon vewouyaj ekran sou telefòn sa a. San li, okenn kopi pa ale kay Google.
 copy_new_contacts	Kontak ou ajoute depi lè sa a: {n}. Yo pa nan fichye sa a.
 copy_save_file	Sove yon nouvo fichye
-copy_settings_note	Chak kopi louvri sèlman ak modpas ou te genyen lè yo te fè l.
+copy_settings_note	Chak kopi louvri ak modpas ou te genyen lè yo te fè l.
 copy_explain	Li sa chak fè
 copy_welcome	Byenveni ankò
 copy_found	Nou jwenn kont ou nan sovgad Google ou. Antre modpas GhalBol ou pou louvri l.
@@ -427,12 +427,21 @@ copy_file_found	Sa a se fichye kont ou. Antre modpas ou te genyen lè ou te sove
 copy_open	Louvri kont mwen
 copy_use_file	Itilize fichye kont mwen
 copy_new_account	Kòmanse ak yon nouvo kont
-fresh_body	Ansyen kont ou a rete sou aparèy sa a. Modpas li louvri l ankò.
+code_title	Kòd rekiperasyon
+code_body	Si ou bliye modpas ou, kòd sa a louvri kont ou epi ou chwazi yon nouvo modpas. Ekri l sou papye, oswa anrejistre l epi enprime l.\n\nNenpòt moun ki gen kòd la ka louvri kont ou. Nou menm nou pa genyen l: san modpas la ak san kòd la, pèsonn pa ka ede.
+code_save	Anrejistre pou enprime
+code_use	Itilize kòd rekiperasyon mwen
+code_opens	Kòd rekiperasyon ou louvri kont ou ak chak kopi li san modpas la.
+code_enter	Tape kòd rekiperasyon ou epi chwazi yon nouvo modpas.
+code_no_copy	Kòd la sèl pa fè kontak ak mesaj yo tounen. Si ou gen yon fichye kont, chwazi fichye a an premye.
+fresh_body	Ansyen kont ou a rete sou aparèy sa a. Modpas li oswa kòd rekiperasyon li louvri l ankò.
 copy_or_new	Ou ka louvri ansyen kont ou a ankò oswa kòmanse ak yon nouvo.
 old_delete	Efase ansyen kont lan
 old_delete_body	Ansyen kont ou a pral efase sou aparèy sa a ak nan sovgad Google ou. Pèsonn pa ka defèt sa, menm nou menm. Yon fichye kont ou te anrejistre ap toujou louvri l.
 copy_delete_waits	Telefòn ou efase ansyen kopi a kay Google ak pwochen sovgad la, anjeneral nan kèk èdtan. Kenbe aplikasyon an jiskaske sa fèt, sinon ansyen kont lan ka tounen.
 copy_delete_done	Ansyen kopi a kay Google efase.
+msg_code_wrong	Kòd la poko bon. Konpare liy {line} ak sa ou te ekri a.
+msg_code_other	Kòd sa a se pou yon lòt kont.
 old_ask	Jwenn ansyen mesaj yo ankò
 old_ask_body	Èske ou pèdi mesaj chat sa a, pa egzanp paske ou enstale aplikasyon an ankò? Lòt moun nan ka voye yo ba ou si li dakò. Foto ak mesaj vwa pa tounen. Mesaj ou te efase pou tèt ou sèlman yo tounen sèlman apre yo fin enstale aplikasyon an ankò.
 old_ask_text	Ansyen mesaj mwen yo pèdi. Èske ou ka voye chat nou an ban mwen ankò?

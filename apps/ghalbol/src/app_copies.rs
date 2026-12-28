@@ -202,7 +202,7 @@ impl App {
         !self.left_account && host::keystore_exists(&self.namespace)
     }
 
-    /// The password is forgotten: the screens go on as on a new device. The account here is put aside
+    /// Neither password nor code: the screens go on as on a new device. The account here is put aside
     /// only when another one opens, so Back or closing the app changes nothing.
     fn leave_account(&mut self, cx: &mut Cx) {
         let _ = host::end_call();
@@ -263,10 +263,14 @@ impl App {
         }
     }
 
-    /// Past the offer for a new account, to the chats. Nothing is stored or deleted:
+    /// Past an offer for a new account, to the next one or the chats. Nothing is stored or deleted:
     /// Google may still hold the copy of an older account.
     pub(crate) fn skip_offer(&mut self, cx: &mut Cx) {
-        self.copies_are_kept(cx);
+        if self.page == crate::app_code::OFFER {
+            self.open_page(cx, "copies");
+        } else {
+            self.copies_are_kept(cx);
+        }
     }
 
     /// Do what the switches say, and make a file to save if `file`.
@@ -312,6 +316,7 @@ impl App {
     /// Everything asked for is done: on to the chats for a new account, else show how things are.
     fn copies_are_kept(&mut self, cx: &mut Cx) {
         if std::mem::take(&mut self.must_choose_copies) {
+            host::copies_offer(&self.namespace, false);
             let pk = self.session.as_ref().map(|s| s.public_key_hex.clone()).unwrap_or_default();
             self.page.clear();
             self.show_hub(cx, &pk, "");

@@ -419,7 +419,7 @@ copy_never	Rien d’enregistré pour l’instant
 copy_no_lock	Activez un verrouillage d’écran sur ce téléphone. Sans lui, aucune copie ne part chez Google.
 copy_new_contacts	Contacts ajoutés depuis : {n}. Ils ne sont pas dans ce fichier.
 copy_save_file	Enregistrer un nouveau fichier
-copy_settings_note	Chaque copie s’ouvre seulement avec le mot de passe que vous aviez quand elle a été faite.
+copy_settings_note	Chaque copie s’ouvre avec le mot de passe que vous aviez quand elle a été faite.
 copy_explain	Lire ce que fait chacune
 copy_welcome	Bon retour
 copy_found	Nous avons trouvé votre compte dans votre sauvegarde Google. Saisissez votre mot de passe GhalBol pour l’ouvrir.
@@ -427,12 +427,21 @@ copy_file_found	Voici votre fichier de compte. Saisissez le mot de passe que vou
 copy_open	Ouvrir mon compte
 copy_use_file	Utiliser mon fichier de compte
 copy_new_account	Commencer avec un nouveau compte
-fresh_body	Votre ancien compte reste sur cet appareil. Son mot de passe l’ouvre à nouveau.
+code_title	Code de récupération
+code_body	Si vous oubliez votre mot de passe, ce code ouvre votre compte et vous choisissez un nouveau mot de passe. Notez-le, ou enregistrez-le et imprimez-le.\n\nToute personne qui a le code peut ouvrir votre compte. Nous ne l’avons pas : sans le mot de passe et sans le code, personne ne peut aider.
+code_save	Enregistrer pour imprimer
+code_use	Utiliser mon code de récupération
+code_opens	Votre code de récupération ouvre votre compte et chacune de ses copies sans le mot de passe.
+code_enter	Saisissez votre code de récupération et choisissez un nouveau mot de passe.
+code_no_copy	Le code seul ne ramène pas les contacts et les messages. Si vous avez un fichier de compte, choisissez d’abord le fichier.
+fresh_body	Votre ancien compte reste sur cet appareil. Son mot de passe ou son code de récupération l’ouvre à nouveau.
 copy_or_new	Vous pouvez rouvrir votre ancien compte ou commencer avec un nouveau.
 old_delete	Supprimer l’ancien compte
 old_delete_body	Votre ancien compte sera supprimé de cet appareil et de votre sauvegarde Google. Personne ne peut l’annuler, pas même nous. Un fichier de compte que vous avez enregistré l’ouvre toujours.
 copy_delete_waits	Votre téléphone supprime l’ancienne copie chez Google lors de la prochaine sauvegarde, en général en quelques heures. Gardez l’application jusque-là, sinon l’ancien compte peut revenir.
 copy_delete_done	L’ancienne copie chez Google est supprimée.
+msg_code_wrong	Le code n’est pas encore correct. Comparez la ligne {line} avec ce que vous avez noté.
+msg_code_other	Ce code appartient à un autre compte.
 old_ask	Récupérer les anciens messages
 old_ask_body	Avez-vous perdu les messages de cette discussion, par exemple en réinstallant l'application ? L'autre personne peut vous les envoyer si elle est d'accord. Les photos et les messages vocaux ne reviennent pas. Les messages que vous aviez supprimés seulement pour vous ne reviennent qu'après une réinstallation de l'application.
 old_ask_text	Mes anciens messages ont disparu. Peux-tu me renvoyer notre discussion ?

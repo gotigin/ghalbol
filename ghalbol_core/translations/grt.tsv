@@ -419,7 +419,7 @@ copy_never	Da·ona kingking maikoba rakkijaenga
 copy_no_lock	Ia phone-o screen lock donbo. Uko donjaode, copy Google-ona re·angja.
 copy_new_contacts	Uamangoni dongipa contactrang: {n}. Uamang ua file-o dongja.
 copy_save_file	Gital file-ko rakkibo
-copy_settings_note	Copy pilakan uko dakengon dongipa password-chisan khulia.
+copy_settings_note	Copy pilakan uko dakengon dongipa password-chi khulia.
 copy_explain	Sakantian maiko daka uko porai·bo
 copy_welcome	Namen re·bataiaha
 copy_found	Nang·ni account-ko nang·ni Google backup-o man·aha. Khulina nang·ni GhalBol password-ko seokbo.
@@ -427,12 +427,21 @@ copy_file_found	Ia nang·ni account file ong·a. Uko rakkiengon dongipa password
 copy_open	Angni account-ko khulibo
 copy_use_file	Angni account file-ko jakkalbo
 copy_new_account	Gital account-chi a·bachengbo
-fresh_body	Nang·ni gitcham account ia device-ona dongskagen. Uni password uko khulitaigen.
+code_title	Recovery code
+code_body	Na·a password-ko gualode, ia code nang·ni account-ko khulia aro na·a gital password-ko seoka. Uko segatbo, ba save dake print ka·bo.\n\nJeon code dongoa ua nang·ni account-ko khulna man·a. Chingao dongja: password aro code dongjaode sawaba dakchakna man·ja.
+code_save	Print ka·na save dakbo
+code_use	Angni recovery code-ko jakkalbo
+code_opens	Nang·ni recovery code password gri nang·ni account aro uni copy pilakkon khulia.
+code_enter	Nang·ni recovery code-ko sebo aro gital password-ko seokbo.
+code_no_copy	Code-san contact aro message-rangko ra·bapilja. Account file dongode, skang file-ko seokbo.
+fresh_body	Nang·ni gitcham account ia device-ona dongskagen. Uni password ba recovery code uko khulitaigen.
 copy_or_new	Nang·ni gitcham account-ko khulitaina ba gital-chi a·bachengna man·gen.
 old_delete	Gitcham account-ko galbo
 old_delete_body	Nang·ni gitcham account-ko ia device-oni aro nang·ni Google backup-oni galgen. Iako sawaba pitaina man·ja, chingaba man·ja. Na·a rakkigipa account file uko da·oba khuligen.
 copy_delete_waits	Nang·ni phone Google-o donggipa gitcham copy-ko ja·manni backup baksa gala, bang·bata kan·dikkisa ghontarangni gisepo. Uanona app-ko rakkibo, ong·jaode gitcham account re·bataina man·a.
 copy_delete_done	Google-o donggipa gitcham copy-ko galaha.
+msg_code_wrong	Code da·oba kakketja. Line {line}-ko nang·ni segatgipa baksa tosusabo.
+msg_code_other	Ia code gipin account-ni.
 old_ask	Gitcham messagerangko man·taibo
 old_ask_body	Ia chat-ni messagerang gimaama, jekai app-ko install dakpilani gimin? Gipin manderang ku·rachakode nang·na watatna man·gen. Photorang aro ku·rang messagerang re·bapiljawa. Nang·tangnasan galgipa messagerang app-ko install dakpilani ja·manosan re·bapilgen.
 old_ask_text	Angni gitcham messagerang gimaaha. Chingni chat-ko angna watataina man·genma?

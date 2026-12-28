@@ -397,7 +397,7 @@ copy_never	Nog niets opgeslagen
 copy_no_lock	Stel een schermvergrendeling in op deze telefoon. Zonder gaat er geen kopie naar Google.
 copy_new_contacts	Sindsdien toegevoegde contacten: {n}. Ze staan niet in dat bestand.
 copy_save_file	Nieuw bestand opslaan
-copy_settings_note	Elke kopie opent alleen met het wachtwoord dat je had toen die werd gemaakt.
+copy_settings_note	Elke kopie opent met het wachtwoord dat je had toen die werd gemaakt.
 copy_explain	Lees wat ze allebei doen
 copy_welcome	Welkom terug
 copy_found	We hebben je account gevonden in je Google-back-up. Voer je GhalBol-wachtwoord in om het te openen.
@@ -405,12 +405,21 @@ copy_file_found	Dit is je accountbestand. Voer het wachtwoord in dat je had toen
 copy_open	Mijn account openen
 copy_use_file	Mijn accountbestand gebruiken
 copy_new_account	Beginnen met een nieuw account
-fresh_body	Je oude account blijft op dit apparaat. Met het wachtwoord ervan gaat het weer open.
+code_title	Herstelcode
+code_body	Als je je wachtwoord vergeet, opent deze code je account en kies je een nieuw wachtwoord. Schrijf hem op, of sla hem op en print hem.\n\nWie de code heeft, kan je account openen. Wij hebben hem niet: zonder het wachtwoord en zonder de code kan niemand helpen.
+code_save	Opslaan om te printen
+code_use	Mijn herstelcode gebruiken
+code_opens	Je herstelcode opent je account en elke kopie ervan zonder het wachtwoord.
+code_enter	Typ je herstelcode en kies een nieuw wachtwoord.
+code_no_copy	De code alleen brengt contacten en berichten niet terug. Heb je een accountbestand, kies dan eerst het bestand.
+fresh_body	Je oude account blijft op dit apparaat. Met het wachtwoord of de herstelcode ervan gaat het weer open.
 copy_or_new	Je kunt je oude account weer openen of met een nieuw account beginnen.
 old_delete	Oude account verwijderen
 old_delete_body	Je oude account wordt van dit apparaat en uit je Google-back-up verwijderd. Niemand kan dit ongedaan maken, ook wij niet. Een accountbestand dat je hebt bewaard, opent het nog steeds.
 copy_delete_waits	Je telefoon verwijdert de oude kopie bij Google met de volgende back-up, meestal binnen een paar uur. Houd de app tot die tijd, anders kan het oude account terugkomen.
 copy_delete_done	De oude kopie bij Google is verwijderd.
+msg_code_wrong	De code klopt nog niet. Vergelijk regel {line} met wat je hebt opgeschreven.
+msg_code_other	Deze code hoort bij een ander account.
 old_ask	Oude berichten terughalen
 old_ask_body	Ben je de berichten van deze chat kwijt, bijvoorbeeld omdat je de app opnieuw hebt geïnstalleerd? De ander kan ze je sturen als die ermee instemt. Foto's en spraakberichten komen niet terug. Berichten die je alleen voor jezelf had verwijderd, komen alleen terug nadat de app opnieuw is geïnstalleerd.
 old_ask_text	Mijn oude berichten zijn weg. Kun je me onze chat nog eens sturen?

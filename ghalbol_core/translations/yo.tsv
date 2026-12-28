@@ -419,7 +419,7 @@ copy_never	A kò tíì fi nǹkan kan pamọ́
 copy_no_lock	Ṣètò títì ojú ẹ̀rọ lórí fóònù yìí. Láìsí i, kò sí ẹ̀dà tó ń lọ sí Google.
 copy_new_contacts	Olùbásọ̀rọ̀ tí a fi kún un láti ìgbà náà: {n}. Wọn kò sí nínú fáìlì yẹn.
 copy_save_file	Fi fáìlì tuntun pamọ́
-copy_settings_note	Ọ̀rọ̀ ìgbaniwọlé tí o ní nígbà tí a ṣe ẹ̀dà kan nìkan ló lè ṣí i.
+copy_settings_note	Ọ̀rọ̀ ìgbaniwọlé tí o ní nígbà tí a ṣe ẹ̀dà kan ló ń ṣí i.
 copy_explain	Ka ohun tí ọ̀kọ̀ọ̀kan ń ṣe
 copy_welcome	Káàbọ̀ padà
 copy_found	A rí àkáǹtì rẹ nínú àfẹ̀yìntì Google rẹ. Tẹ ọ̀rọ̀ ìgbaniwọlé GhalBol rẹ láti ṣí i.
@@ -427,12 +427,21 @@ copy_file_found	Fáìlì àkáǹtì rẹ nìyí. Tẹ ọ̀rọ̀ ìgbaniwọlé
 copy_open	Ṣí àkáǹtì mi
 copy_use_file	Lo fáìlì àkáǹtì mi
 copy_new_account	Bẹ̀rẹ̀ pẹ̀lú àkáǹtì tuntun
-fresh_body	Àkáǹtì rẹ àtijọ́ wà lórí ẹ̀rọ yìí. Ọ̀rọ̀ ìgbaniwọlé rẹ̀ yóò tún ṣí i.
+code_title	Kóòdù ìmúpadàbọ̀
+code_body	Bí o bá gbàgbé ọ̀rọ̀ ìgbaniwọlé rẹ, kóòdù yìí yóò ṣí àkáǹtì rẹ, ìwọ yóò sì yan ọ̀rọ̀ ìgbaniwọlé tuntun. Kọ ọ́ sílẹ̀, tàbí fi pamọ́ kí o sì tẹ̀ ẹ́ jáde.\n\nẸnikẹ́ni tó bá ní kóòdù náà lè ṣí àkáǹtì rẹ. Àwa kò ní i: láìsí ọ̀rọ̀ ìgbaniwọlé àti láìsí kóòdù, kò sí ẹni tó lè ṣèrànwọ́.
+code_save	Fi pamọ́ láti tẹ̀ jáde
+code_use	Lo kóòdù ìmúpadàbọ̀ mi
+code_opens	Kóòdù ìmúpadàbọ̀ rẹ ń ṣí àkáǹtì rẹ àti gbogbo ẹ̀dà rẹ̀ láìsí ọ̀rọ̀ ìgbaniwọlé.
+code_enter	Tẹ kóòdù ìmúpadàbọ̀ rẹ kí o sì yan ọ̀rọ̀ ìgbaniwọlé tuntun.
+code_no_copy	Kóòdù nìkan kì í dá àwọn olùbásọ̀rọ̀ àti ìfiránṣẹ́ padà. Bí o bá ní fáìlì àkáǹtì, kọ́kọ́ yan fáìlì náà.
+fresh_body	Àkáǹtì rẹ àtijọ́ wà lórí ẹ̀rọ yìí. Ọ̀rọ̀ ìgbaniwọlé rẹ̀ tàbí kóòdù ìmúpadàbọ̀ rẹ̀ yóò tún ṣí i.
 copy_or_new	O lè tún ṣí àkáǹtì rẹ àtijọ́ tàbí kí o bẹ̀rẹ̀ pẹ̀lú tuntun.
 old_delete	Pa àkáǹtì àtijọ́ rẹ́
 old_delete_body	A máa pa àkáǹtì rẹ àtijọ́ rẹ́ lórí ẹ̀rọ yìí àti nínú àfẹ̀yìntì Google rẹ. Kò sí ẹni tó lè yí èyí padà, àwa pàápàá kò lè ṣe é. Fáìlì àkáǹtì tí o fi pamọ́ ṣì máa ṣí i.
 copy_delete_waits	Fóònù rẹ máa ń pa ẹ̀dà àtijọ́ tó wà ní Google rẹ́ nígbà àfẹ̀yìntì tó kàn, sábà láàárín wákàtí díẹ̀. Fi áàpù náà sílẹ̀ títí di ìgbà náà, bí bẹ́ẹ̀ kọ́ àkáǹtì àtijọ́ lè padà wá.
 copy_delete_done	A ti pa ẹ̀dà àtijọ́ tó wà ní Google rẹ́.
+msg_code_wrong	Kóòdù náà kò tíì tọ̀nà. Fi ìlà {line} wé ohun tí o kọ sílẹ̀.
+msg_code_other	Kóòdù yìí jẹ́ ti àkáǹtì mìíràn.
 old_ask	Gba àwọn ìfiránṣẹ́ àtijọ́ padà
 old_ask_body	Ṣé àwọn ìfiránṣẹ́ ìjíròrò yìí ti sọnù, fún àpẹẹrẹ nítorí pé o tún áàpù náà fi sórí ẹ̀rọ? Ẹnì kejì lè fi wọ́n ránṣẹ́ sí ọ tí ó bá gbà. Àwọn fọ́tò àti ìfiránṣẹ́ ohùn kì í padà. Àwọn ìfiránṣẹ́ tí o pa rẹ́ fún ara rẹ nìkan máa ń padà kìkì lẹ́yìn tí a bá tún áàpù náà fi sórí ẹ̀rọ.
 old_ask_text	Àwọn ìfiránṣẹ́ àtijọ́ mi ti sọnù. Ṣé o lè tún fi ìjíròrò wa ránṣẹ́ sí mi?

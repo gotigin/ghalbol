@@ -397,7 +397,7 @@ copy_never	Ekkert vistað enn
 copy_no_lock	Settu skjálás á þennan síma. Án hans fer ekkert afrit til Google.
 copy_new_contacts	Tengiliðir sem bæst hafa við síðan: {n}. Þeir eru ekki í þeirri skrá.
 copy_save_file	Vista nýja skrá
-copy_settings_note	Hvert afrit opnast aðeins með lykilorðinu sem þú hafðir þegar það var gert.
+copy_settings_note	Hvert afrit opnast með lykilorðinu sem þú hafðir þegar það var gert.
 copy_explain	Lesa hvað hvort um sig gerir
 copy_welcome	Velkomin aftur
 copy_found	Við fundum reikninginn þinn í Google-öryggisafritinu. Sláðu inn GhalBol-lykilorðið þitt til að opna hann.
@@ -405,12 +405,21 @@ copy_file_found	Þetta er reikningsskráin þín. Sláðu inn lykilorðið sem �
 copy_open	Opna reikninginn minn
 copy_use_file	Nota reikningsskrána mína
 copy_new_account	Byrja með nýjan reikning
-fresh_body	Gamli reikningurinn þinn verður áfram í þessu tæki. Lykilorð hans opnar hann aftur.
+code_title	Endurheimtarkóði
+code_body	Ef þú gleymir lykilorðinu opnar þessi kóði reikninginn þinn og þú velur nýtt lykilorð. Skrifaðu hann niður, eða vistaðu hann og prentaðu.\n\nHver sem hefur kóðann getur opnað reikninginn þinn. Við höfum hann ekki: án lykilorðsins og án kóðans getur enginn hjálpað.
+code_save	Vista til prentunar
+code_use	Nota endurheimtarkóðann minn
+code_opens	Endurheimtarkóðinn opnar reikninginn þinn og öll afrit af honum án lykilorðsins.
+code_enter	Sláðu inn endurheimtarkóðann og veldu nýtt lykilorð.
+code_no_copy	Kóðinn einn og sér skilar ekki tengiliðum og skilaboðum. Ef þú átt reikningsskrá skaltu velja skrána fyrst.
+fresh_body	Gamli reikningurinn þinn verður áfram í þessu tæki. Lykilorð hans eða endurheimtarkóði opnar hann aftur.
 copy_or_new	Þú getur opnað gamla reikninginn þinn aftur eða byrjað með nýjan.
 old_delete	Eyða gamla reikningnum
 old_delete_body	Gamla reikningnum þínum verður eytt af þessu tæki og úr Google-öryggisafritinu. Enginn getur afturkallað það, ekki einu sinni við. Reikningsskrá sem þú vistaðir opnar hann áfram.
 copy_delete_waits	Síminn eyðir gamla afritinu hjá Google við næstu öryggisafritun, yfirleitt innan nokkurra klukkustunda. Haltu forritinu þangað til, annars getur gamli reikningurinn komið aftur.
 copy_delete_done	Gamla afritinu hjá Google hefur verið eytt.
+msg_code_wrong	Kóðinn er ekki réttur ennþá. Berðu línu {line} saman við það sem þú skrifaðir niður.
+msg_code_other	Þessi kóði tilheyrir öðrum reikningi.
 old_ask	Fá gömul skilaboð aftur
 old_ask_body	Týndust skilaboðin í þessu spjalli, til dæmis af því að þú settir forritið upp aftur? Hinn aðilinn getur sent þér þau ef hann samþykkir. Myndir og raddskilaboð koma ekki aftur. Skilaboð sem þú eyddir aðeins hjá þér koma aðeins aftur eftir að forritið hefur verið sett upp á ný.
 old_ask_text	Gömlu skilaboðin mín eru horfin. Geturðu sent mér spjallið okkar aftur?

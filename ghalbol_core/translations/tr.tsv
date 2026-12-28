@@ -419,7 +419,7 @@ copy_never	Henüz kaydedilmedi
 copy_no_lock	Bu telefonda ekran kilidi ayarlayın. O olmadan Google'a kopya gitmez.
 copy_new_contacts	O zamandan beri eklenen kişi: {n}. O dosyada yoklar.
 copy_save_file	Yeni bir dosya kaydet
-copy_settings_note	Her kopya yalnızca yapıldığı sıradaki parolanızla açılır.
+copy_settings_note	Her kopya, yapıldığı sıradaki parolanızla açılır.
 copy_explain	Her birinin ne yaptığını oku
 copy_welcome	Tekrar hoş geldiniz
 copy_found	Hesabınızı Google yedeğinizde bulduk. Açmak için GhalBol parolanızı girin.
@@ -427,12 +427,21 @@ copy_file_found	Bu sizin hesap dosyanız. Kaydettiğiniz sıradaki parolanızı 
 copy_open	Hesabımı aç
 copy_use_file	Hesap dosyamı kullan
 copy_new_account	Yeni bir hesapla başla
-fresh_body	Eski hesabınız bu cihazda kalır. Onun parolası onu yeniden açar.
+code_title	Kurtarma kodu
+code_body	Parolanızı unutursanız bu kod hesabınızı açar ve yeni bir parola seçersiniz. Kodu bir yere yazın ya da kaydedip yazdırın.\n\nKod kimdeyse hesabınızı açabilir. Kod bizde yok: Parola ve kod olmadan kimse yardım edemez.
+code_save	Yazdırmak için kaydet
+code_use	Kurtarma kodumu kullan
+code_opens	Kurtarma kodunuz hesabınızı ve onun her kopyasını parola olmadan açar.
+code_enter	Kurtarma kodunuzu yazın ve yeni bir parola seçin.
+code_no_copy	Kod tek başına kişileri ve mesajları geri getirmez. Hesap dosyanız varsa önce dosyayı seçin.
+fresh_body	Eski hesabınız bu cihazda kalır. Onun parolası veya kurtarma kodu onu yeniden açar.
 copy_or_new	Eski hesabınızı yeniden açabilir veya yeni bir hesapla başlayabilirsiniz.
 old_delete	Eski hesabı sil
 old_delete_body	Eski hesabınız bu cihazdan ve Google yedeğinizden silinecek. Bunu kimse geri alamaz, biz bile. Kaydettiğiniz bir hesap dosyası onu yine de açar.
 copy_delete_waits	Telefonunuz Google'daki eski kopyayı bir sonraki yedeklemede siler, genellikle birkaç saat içinde. O zamana kadar uygulamayı kaldırmayın, yoksa eski hesap geri gelebilir.
 copy_delete_done	Google'daki eski kopya silindi.
+msg_code_wrong	Kod henüz doğru değil. {line}. satırı yazdığınızla karşılaştırın.
+msg_code_other	Bu kod başka bir hesaba ait.
 old_ask	Eski mesajları geri al
 old_ask_body	Bu sohbetin mesajlarını kaybettiniz mi, örneğin uygulamayı yeniden yüklediğiniz için? Karşıdaki kişi kabul ederse size gönderebilir. Fotoğraflar ve sesli mesajlar geri gelmez. Yalnızca kendiniz için sildiğiniz mesajlar ancak uygulama yeniden yüklendikten sonra geri gelir.
 old_ask_text	Eski mesajlarım gitti. Sohbetimizi bana tekrar gönderebilir misin?

@@ -419,7 +419,7 @@ copy_never	Chưa lưu gì
 copy_no_lock	Hãy đặt khóa màn hình trên điện thoại này. Không có nó, không bản sao nào được gửi tới Google.
 copy_new_contacts	Liên hệ được thêm từ đó: {n}. Họ không có trong tệp đó.
 copy_save_file	Lưu tệp mới
-copy_settings_note	Mỗi bản sao chỉ mở được bằng mật khẩu bạn dùng khi nó được tạo.
+copy_settings_note	Mỗi bản sao mở được bằng mật khẩu bạn dùng khi nó được tạo.
 copy_explain	Đọc xem mỗi cách làm gì
 copy_welcome	Chào mừng trở lại
 copy_found	Chúng tôi tìm thấy tài khoản của bạn trong bản sao lưu Google của bạn. Nhập mật khẩu GhalBol để mở.
@@ -427,12 +427,21 @@ copy_file_found	Đây là tệp tài khoản của bạn. Nhập mật khẩu b�
 copy_open	Mở tài khoản của tôi
 copy_use_file	Dùng tệp tài khoản của tôi
 copy_new_account	Bắt đầu với tài khoản mới
-fresh_body	Tài khoản cũ của bạn vẫn ở trên thiết bị này. Mật khẩu của tài khoản đó sẽ mở lại nó.
+code_title	Mã khôi phục
+code_body	Nếu bạn quên mật khẩu, mã này mở tài khoản của bạn và bạn chọn mật khẩu mới. Hãy chép lại mã, hoặc lưu rồi in ra.\n\nAi có mã này đều có thể mở tài khoản của bạn. Chúng tôi không có mã: không có mật khẩu và không có mã thì không ai giúp được.
+code_save	Lưu để in
+code_use	Dùng mã khôi phục của tôi
+code_opens	Mã khôi phục mở tài khoản của bạn và mọi bản sao của nó mà không cần mật khẩu.
+code_enter	Nhập mã khôi phục của bạn và chọn mật khẩu mới.
+code_no_copy	Chỉ riêng mã thì không đưa danh bạ và tin nhắn trở lại. Nếu bạn có tệp tài khoản, hãy chọn tệp trước.
+fresh_body	Tài khoản cũ của bạn vẫn ở trên thiết bị này. Mật khẩu hoặc mã khôi phục của tài khoản đó sẽ mở lại nó.
 copy_or_new	Bạn có thể mở lại tài khoản cũ hoặc bắt đầu với tài khoản mới.
 old_delete	Xóa tài khoản cũ
 old_delete_body	Tài khoản cũ của bạn sẽ bị xóa khỏi thiết bị này và khỏi bản sao lưu Google của bạn. Không ai có thể hoàn tác việc này, kể cả chúng tôi. Tệp tài khoản mà bạn đã lưu vẫn mở được tài khoản đó.
 copy_delete_waits	Điện thoại của bạn xóa bản sao cũ ở Google trong lần sao lưu tiếp theo, thường là trong vài giờ. Hãy giữ ứng dụng cho đến lúc đó, nếu không tài khoản cũ có thể quay lại.
 copy_delete_done	Bản sao cũ ở Google đã bị xóa.
+msg_code_wrong	Mã chưa đúng. Hãy so dòng {line} với những gì bạn đã chép.
+msg_code_other	Mã này thuộc về một tài khoản khác.
 old_ask	Lấy lại tin nhắn cũ
 old_ask_body	Bạn bị mất tin nhắn của cuộc trò chuyện này, chẳng hạn vì đã cài lại ứng dụng? Người kia có thể gửi lại cho bạn nếu họ đồng ý. Ảnh và tin nhắn thoại không trở lại. Tin nhắn bạn chỉ xóa ở phía mình chỉ trở lại sau khi ứng dụng được cài lại.
 old_ask_text	Tin nhắn cũ của tôi mất rồi. Bạn gửi lại cuộc trò chuyện của chúng ta cho tôi được không?

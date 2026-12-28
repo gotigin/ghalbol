@@ -419,7 +419,7 @@ copy_never	Weli waxba lama kaydin
 copy_no_lock	Telefoonkan ku samee qufulka shaashadda. La'aantiis, koobi uma tago Google.
 copy_new_contacts	Xiriirrada la daray tan iyo markaas: {n}. Kuma jiraan faylkaas.
 copy_save_file	Kaydi fayl cusub
-copy_settings_note	Koobi kasta wuxuu ku furmaa oo keliya erayga sirta ee aad lahayd markii la sameeyey.
+copy_settings_note	Koobi kasta wuxuu ku furmaa erayga sirta ee aad lahayd markii la sameeyey.
 copy_explain	Akhri waxa mid walba qabto
 copy_welcome	Ku soo dhawoow mar kale
 copy_found	Waxaan akoonkaaga ka helnay kaydkaaga Google. Geli erayga sirta ee GhalBol si aad u furto.
@@ -427,12 +427,21 @@ copy_file_found	Kani waa faylka akoonkaaga. Geli erayga sirta ee aad lahayd mark
 copy_open	Fur akoonkayga
 copy_use_file	Isticmaal faylka akoonkayga
 copy_new_account	Ku bilow akoon cusub
-fresh_body	Akoonkaagii hore wuxuu ku hadhayaa qalabkan. Eraygiisa sirta ah ayaa mar kale furaya.
+code_title	Koodhka soo celinta
+code_body	Haddii aad ilowdo eraygaaga sirta ah, koodhkani wuxuu furaa akoonkaaga, waxaadna dooranaysaa eray sir ah oo cusub. Qor, ama kaydi oo daabac.\n\nQof kasta oo haysta koodhka wuu furi karaa akoonkaaga. Annagu ma hayno: la'aanta erayga sirta iyo koodhka, cidna ma caawin karto.
+code_save	U kaydi daabacaad
+code_use	Isticmaal koodhkayga soo celinta
+code_opens	Koodhkaaga soo celintu wuxuu furaa akoonkaaga iyo koobi kasta oo ka mid ah la'aanta erayga sirta.
+code_enter	Qor koodhkaaga soo celinta oo dooro eray sir ah oo cusub.
+code_no_copy	Koodhka keligiis ma soo celiyo xiriirrada iyo fariimaha. Haddii aad hayso faylka akoonka, marka hore dooro faylka.
+fresh_body	Akoonkaagii hore wuxuu ku hadhayaa qalabkan. Eraygiisa sirta ah ama koodhkiisa soo celinta ayaa mar kale furaya.
 copy_or_new	Waad furi kartaa akoonkaagii hore mar kale ama mid cusub ku bilaabi kartaa.
 old_delete	Tirtir akoonkii hore
 old_delete_body	Akoonkaagii hore waa laga tirtiri doonaa qalabkan iyo kaydkaaga Google. Cidna dib uma celin karto, xitaa annagu. Faylka akoonka ee aad kaydsatay weli wuu furayaa.
 copy_delete_waits	Telefoonkaagu wuxuu tirtiraa koobigii hore ee Google marka uu kaydka xiga sameeyo, badanaa saacado yar gudahood. Ilaa markaas hay app-ka, haddii kale akoonkii hore wuu soo noqon karaa.
 copy_delete_done	Koobigii hore ee Google waa la tirtiray.
+msg_code_wrong	Koodhku weli sax ma aha. Isbarbar dhig sadarka {line} iyo waxaad qortay.
+msg_code_other	Koodhkani wuxuu leeyahay akoon kale.
 old_ask	Soo celi fariimihii hore
 old_ask_body	Ma lumisay fariimaha sheekadan, tusaale ahaan maxaa yeelay app-ka ayaad mar kale rakibtay? Qofka kale ayaa kuu soo diri kara haddii uu oggolaado. Sawirrada iyo fariimaha codka ma soo noqdaan. Fariimaha aad adiga oo keliya iska tirtirtay waxay soo noqdaan oo keliya marka app-ka mar kale la rakibo.
 old_ask_text	Fariimihii hore way iga lumeen. Ma ii soo diri kartaa sheekadeennii mar kale?

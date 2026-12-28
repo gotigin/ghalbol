@@ -419,7 +419,7 @@ copy_never	Zatiaľ nič uložené
 copy_no_lock	Nastavte na tomto telefóne zámku obrazovky. Bez nej sa do Googlu žiadna kópia neposiela.
 copy_new_contacts	Kontakty pridané odvtedy: {n}. V tom súbore nie sú.
 copy_save_file	Uložiť nový súbor
-copy_settings_note	Každá kópia sa otvorí len heslom, ktoré ste mali, keď vznikla.
+copy_settings_note	Každá kópia sa otvorí heslom, ktoré ste mali, keď vznikla.
 copy_explain	Prečítať, čo ktorá robí
 copy_welcome	Vitajte späť
 copy_found	Našli sme váš účet vo vašej zálohe Google. Zadajte heslo ku GhalBol a otvorte ho.
@@ -427,12 +427,21 @@ copy_file_found	Toto je súbor vášho účtu. Zadajte heslo, ktoré ste mali, k
 copy_open	Otvoriť môj účet
 copy_use_file	Použiť súbor môjho účtu
 copy_new_account	Začať s novým účtom
-fresh_body	Váš starý účet zostane v tomto zariadení. Jeho heslo ho znova otvorí.
+code_title	Kód na obnovenie
+code_body	Ak zabudnete heslo, tento kód otvorí váš účet a vy si zvolíte nové heslo. Zapíšte si ho, alebo ho uložte a vytlačte.\n\nKto má kód, môže otvoriť váš účet. My ho nemáme: bez hesla a bez kódu nikto nepomôže.
+code_save	Uložiť na tlač
+code_use	Použiť môj kód na obnovenie
+code_opens	Kód na obnovenie otvorí váš účet a každú jeho kópiu bez hesla.
+code_enter	Zadajte kód na obnovenie a zvoľte si nové heslo.
+code_no_copy	Samotný kód nevráti kontakty a správy. Ak máte súbor účtu, najprv vyberte súbor.
+fresh_body	Váš starý účet zostane v tomto zariadení. Jeho heslo alebo kód na obnovenie ho znova otvorí.
 copy_or_new	Môžete znova otvoriť svoj starý účet alebo začať s novým.
 old_delete	Odstrániť starý účet
 old_delete_body	Váš starý účet bude odstránený z tohto zariadenia a z vašej zálohy Google. Nikto to nemôže vrátiť späť, ani my. Súbor účtu, ktorý ste si uložili, ho otvorí aj potom.
 copy_delete_waits	Telefón odstráni starú kópiu v Google pri ďalšej zálohe, zvyčajne do niekoľkých hodín. Dovtedy aplikáciu neodstraňujte, inak sa starý účet môže vrátiť.
 copy_delete_done	Stará kópia v Google je odstránená.
+msg_code_wrong	Kód ešte nie je správny. Porovnajte riadok {line} s tým, čo ste si zapísali.
+msg_code_other	Tento kód patrí k inému účtu.
 old_ask	Získať späť staré správy
 old_ask_body	Stratili ste správy z tohto četu, napríklad preto, že ste aplikáciu znova nainštalovali? Druhá osoba vám ich môže poslať, ak bude súhlasiť. Fotky a hlasové správy sa nevrátia. Správy, ktoré ste vymazali len u seba, sa vrátia až po novej inštalácii aplikácie.
 old_ask_text	Moje staré správy sú preč. Môžeš mi náš čet poslať ešte raz?

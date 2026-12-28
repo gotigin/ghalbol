@@ -110,6 +110,7 @@ mod incoming_call_notify;
 mod device_key;
 mod kept_open;
 mod keystore_v1;
+mod recovery_code;
 mod local_media;
 mod local_store;
 mod flutter_upgrade;

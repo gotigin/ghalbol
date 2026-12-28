@@ -265,6 +265,12 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   a reinstall, and deleting the old account with its copy at Google) added to every pack by Claude. Not read by native
   speakers. Check `old_delete_body` first: it is the only question before the deletion. Then `copy_delete_waits`: it asks
   to KEEP the app until the phone's next backup. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-28: the recovery code (`code_title`, `code_body`, `code_save`, `code_use`, `code_opens`, `code_enter`,
+  `code_no_copy`, `msg_code_wrong`, `msg_code_other`, and the second half of `fresh_body`) added to every pack by Claude.
+  `copy_settings_note` no longer says "only", because the code opens a copy too. Not read by native speakers. Check
+  `code_body` first: it must say that whoever has the code can open the account, and that we don't have it. `{line}` can
+  be one number or several ("2, 4"). In el "password" and "code" are the same word, so both are named in full. Least
+  sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - 2026-12-28: `call_ringing`, `call_in_other` and `call_unreachable` (the call screen while dialing and after a call
   nobody took) added to every pack by Claude. Not read by native speakers. Check first that `call_ringing` says that
   the OTHER device rings, not that a call comes in. Least sure: lep, grt, trp, brx, sat, mni, gn, kha, qu, tcy, dv,

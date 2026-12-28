@@ -397,7 +397,7 @@ copy_never	Ancora niente di salvato
 copy_no_lock	Imposta un blocco schermo su questo telefono. Senza, nessuna copia va a Google.
 copy_new_contacts	Contatti aggiunti da allora: {n}. Non sono in quel file.
 copy_save_file	Salva un nuovo file
-copy_settings_note	Ogni copia si apre solo con la password che avevi quando è stata fatta.
+copy_settings_note	Ogni copia si apre con la password che avevi quando è stata fatta.
 copy_explain	Leggi che cosa fa ciascuna
 copy_welcome	Bentornato
 copy_found	Abbiamo trovato il tuo account nel tuo backup di Google. Inserisci la tua password di GhalBol per aprirlo.
@@ -405,12 +405,21 @@ copy_file_found	Questo è il file del tuo account. Inserisci la password che ave
 copy_open	Apri il mio account
 copy_use_file	Usa il file del mio account
 copy_new_account	Inizia con un nuovo account
-fresh_body	Il tuo vecchio account resta su questo dispositivo. La sua password lo riapre.
+code_title	Codice di recupero
+code_body	Se dimentichi la password, questo codice apre il tuo account e scegli una nuova password. Scrivilo, oppure salvalo e stampalo.\n\nChi ha il codice può aprire il tuo account. Noi non lo abbiamo: senza la password e senza il codice nessuno può aiutare.
+code_save	Salva per stampare
+code_use	Usa il mio codice di recupero
+code_opens	Il codice di recupero apre il tuo account e ogni sua copia senza la password.
+code_enter	Scrivi il tuo codice di recupero e scegli una nuova password.
+code_no_copy	Il codice da solo non riporta contatti e messaggi. Se hai un file dell'account, scegli prima il file.
+fresh_body	Il tuo vecchio account resta su questo dispositivo. La sua password o il suo codice di recupero lo riapre.
 copy_or_new	Puoi riaprire il tuo vecchio account o iniziare con uno nuovo.
 old_delete	Elimina il vecchio account
 old_delete_body	Il tuo vecchio account verrà eliminato da questo dispositivo e dal tuo backup di Google. Nessuno può annullarlo, nemmeno noi. Un file dell'account che hai salvato lo apre ancora.
 copy_delete_waits	Il tuo telefono elimina la vecchia copia su Google con il prossimo backup, di solito entro poche ore. Tieni l'app fino ad allora, altrimenti il vecchio account può tornare.
 copy_delete_done	La vecchia copia su Google è stata eliminata.
+msg_code_wrong	Il codice non è ancora giusto. Confronta la riga {line} con quello che hai scritto.
+msg_code_other	Questo codice appartiene a un altro account.
 old_ask	Recupera i vecchi messaggi
 old_ask_body	Hai perso i messaggi di questa chat, per esempio perché hai reinstallato l'app? L'altra persona può inviarteli, se accetta. Le foto e i messaggi vocali non tornano. I messaggi che avevi eliminato solo per te tornano solo dopo una nuova installazione dell'app.
 old_ask_text	I miei vecchi messaggi sono spariti. Puoi rimandarmi la nostra chat?

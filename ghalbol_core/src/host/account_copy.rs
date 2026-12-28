@@ -15,6 +15,8 @@ use crate::preferences_v1::{copies_get, copies_update};
 use crate::session_runtime::unlocked_identity_clone;
 
 pub use crate::account_copy::MAX_FILE_BYTES as MAX_ACCOUNT_FILE_BYTES;
+pub use crate::account_copy::OTHER_KEY;
+pub use crate::recovery_code::{as_on_paper as code_as_on_paper, read as read_recovery_code};
 
 /// Why the phone could not put the copy in the Google backup.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -238,6 +240,33 @@ fn open(app_namespace: &str, source: CopySource, opener: &Opener<'_>) -> Result<
         Err(e) => crate::flow_log::warn("Copy", format!("not everything was put back: {e}")),
     }
     Ok(session)
+}
+
+/// The recovery code of the account that is open. Show it only to somebody who has just typed the
+/// password, made the account, or otherwise proved to be its owner.
+pub fn recovery_code() -> Result<zeroize::Zeroizing<String>, String> {
+    crate::recovery_code::write(&unlocked_identity_clone()?)
+}
+
+/// What to show unasked: the recovery code, and the choice of copies. Each stays due until the person
+/// has gone on from its page, also when the app was closed on it.
+pub fn offers_due(app_namespace: &str) -> (bool, bool) {
+    copies_get(&cfg(app_namespace)).map_or((false, false), |c| (!c.code_offered, c.copies_due))
+}
+
+pub fn code_offer_answered(app_namespace: &str) {
+    note(copies_update(&cfg(app_namespace), |c| c.code_offered = true));
+}
+
+/// `due`: the account is new on this device. Otherwise the person has chosen or passed the copies.
+pub fn copies_offer(app_namespace: &str, due: bool) {
+    note(copies_update(&cfg(app_namespace), |c| c.copies_due = due));
+}
+
+fn note(saved: Result<(), crate::storage::KeystoreStorageError>) {
+    if let Err(e) = saved {
+        crate::flow_log::warn("Copy", format!("an offer may come again: {e}"));
+    }
 }
 
 /// The password changed: the copy in the Google backup opens with the new one from now on.

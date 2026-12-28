@@ -397,7 +397,7 @@ copy_never	Midagi pole veel salvestatud
 copy_no_lock	Määrake selles telefonis ekraanilukk. Ilma selleta ei lähe koopiat Google’isse.
 copy_new_contacts	Pärast seda lisatud kontakte: {n}. Neid selles failis pole.
 copy_save_file	Salvesta uus fail
-copy_settings_note	Iga koopia avaneb ainult parooliga, mis teil selle tegemise ajal oli.
+copy_settings_note	Iga koopia avaneb parooliga, mis teil selle tegemise ajal oli.
 copy_explain	Loe, mida kumbki teeb
 copy_welcome	Tere tulemast tagasi
 copy_found	Leidsime teie konto teie Google’i varukoopiast. Selle avamiseks sisestage oma GhalBoli parool.
@@ -405,12 +405,21 @@ copy_file_found	See on teie kontofail. Sisestage parool, mis teil salvestamise a
 copy_open	Ava minu konto
 copy_use_file	Kasuta minu kontofaili
 copy_new_account	Alusta uue kontoga
-fresh_body	Teie vana konto jääb sellesse seadmesse. Selle parool avab selle uuesti.
+code_title	Taastekood
+code_body	Kui unustate parooli, avab see kood teie konto ja te valite uue parooli. Kirjutage see üles või salvestage ja printige.\n\nIgaüks, kellel on kood, saab teie konto avada. Meil seda ei ole: ilma paroolita ja ilma koodita ei saa keegi aidata.
+code_save	Salvesta printimiseks
+code_use	Kasuta minu taastekoodi
+code_opens	Teie taastekood avab teie konto ja kõik selle koopiad ilma paroolita.
+code_enter	Sisestage oma taastekood ja valige uus parool.
+code_no_copy	Kood üksi ei too kontakte ja sõnumeid tagasi. Kui teil on kontofail, valige kõigepealt fail.
+fresh_body	Teie vana konto jääb sellesse seadmesse. Selle parool või taastekood avab selle uuesti.
 copy_or_new	Võite avada oma vana konto uuesti või alustada uuega.
 old_delete	Kustuta vana konto
 old_delete_body	Teie vana konto kustutatakse sellest seadmest ja teie Google’i varukoopiast. Keegi ei saa seda tagasi võtta, isegi mitte meie. Teie salvestatud kontofail avab selle ikka.
 copy_delete_waits	Telefon kustutab vana koopia Google’is järgmise varundamisega, tavaliselt mõne tunni jooksul. Hoidke rakendus seni alles, muidu võib vana konto tagasi tulla.
 copy_delete_done	Vana koopia Google’is on kustutatud.
+msg_code_wrong	Kood pole veel õige. Võrrelge rida {line} sellega, mille üles kirjutasite.
+msg_code_other	See kood kuulub teisele kontole.
 old_ask	Too vanad sõnumid tagasi
 old_ask_body	Kas selle vestluse sõnumid läksid kaduma, näiteks kuna paigaldasid rakenduse uuesti? Teine inimene saab need sulle saata, kui ta nõustub. Fotod ja häälsõnumid tagasi ei tule. Sõnumid, mille kustutasid ainult enda jaoks, tulevad tagasi ainult pärast rakenduse uuesti paigaldamist.
 old_ask_text	Mu vanad sõnumid on kadunud. Kas saad mulle meie vestluse uuesti saata?
