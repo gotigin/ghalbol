@@ -166,7 +166,7 @@ impl App {
         self.ticked(cx, ids!(google_switch)) || self.ticked(cx, ids!(file_switch)) || self.ticked(cx, ids!(key_switch))
     }
 
-    fn name_copies_action(&self, cx: &mut Cx) {
+    pub(crate) fn name_copies_action(&self, cx: &mut Cx) {
         let key = if self.any_copy_ticked(cx) { "copy_keep" } else { "copy_none" };
         self.ui.button(cx, ids!(sheet_action)).set_text(cx, &i18n::tr(key));
     }
@@ -306,6 +306,7 @@ impl App {
     #[cfg(target_os = "android")]
     fn save_account_file(&mut self, cx: &mut Cx, bytes: Vec<u8>) {
         self.asked_where = true;
+        android_pick::KEY_FILE_NEXT.store(self.key_file_due, std::sync::atomic::Ordering::Relaxed);
         android_pick::keep_to_save(bytes);
         android_pick::ask_where_to_save(cx, android_pick::ACCOUNT_FILE, host::account_file_name());
     }

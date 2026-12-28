@@ -126,10 +126,13 @@ edit "$ACTIVITY" "lost touches" 'sTouchesLost++;' perl -0pe \
   's{(    \@Override\n    public boolean onTouch\(View view, MotionEvent event\) \{\n)}{    static volatile int sTouchesLost;\n\n$1        if (event.getActionMasked() == MotionEvent.ACTION_CANCEL) {\n            sTouchesLost++;\n        }\n}'
 after_back MakepadActivity-touches-lost.java 'public int touchesLost()'
 after_back MakepadActivity-secret-shown.java 'public void secretShown(final boolean shown)'
-edit "$ACTIVITY" "leaving the front" '        leavesFront();' \
-  sed 's|^        prepareSurfaceSnapshotOverlayForPause();$|        leavesFront();\n&|'
-edit "$ACTIVITY" "coming to the front" '        comesToFront();' \
-  sed 's|^        MakepadNative\.activityOnResume();$|        comesToFront();\n&|'
+edit "$ACTIVITY" "leaving the front" '        coverSecret();' \
+  sed 's|^        prepareSurfaceSnapshotOverlayForPause();$|        coverSecret();\n&|'
+edit "$ACTIVITY" "coming to the front" '        if (hasWindowFocus()) uncoverSecret();' \
+  sed 's|^        MakepadNative\.activityOnResume();$|        if (hasWindowFocus()) uncoverSecret();\n&|'
+# shellcheck disable=SC2016
+edit "$ACTIVITY" "window focus" '            uncoverSecret();' perl -0pe \
+  's{(        super\.onWindowFocusChanged\(hasFocus\);\n)}{$1        if (hasFocus) {\n            uncoverSecret();\n        } else {\n            coverSecret();\n        }\n}'
 # The answer of a file dialog can come to a new activity (see android_file_answer_kept).
 edit "$ACTIVITY" "file dialog requests" 'private static final HashSet<Integer> mFileDialogRequests' \
   sed 's|private final HashSet<Integer> mFileDialogRequests|private static final HashSet<Integer> mFileDialogRequests|'
