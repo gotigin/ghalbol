@@ -18,12 +18,14 @@ use arti_client::config::{BridgeConfigBuilder, TorClientConfigBuilder, pt::Trans
 use arti_client::{ErrorKind, HasKind, TorClient, TorClientConfig};
 use rand_core::{OsRng, RngCore};
 use tor_rtcompat::tokio::TokioRustlsRuntime;
+use tor_rtcompat::{CompoundRuntime, SleepProvider};
 
 use super::entrances::{self, Disguise};
 use super::{mode, socks_door};
 use crate::p2p::native_log;
 
-type Client = Arc<TorClient<TokioRustlsRuntime>>;
+type Tokio = TokioRustlsRuntime;
+type Client = Arc<TorClient<CompoundRuntime<Tokio, Clock, Tokio, Tokio, Tokio, Tokio, Tokio>>>;
 
 /// Without any progress for this long, the present entrance counts as blocked.
 const NO_PROGRESS: Duration = Duration::from_secs(25);
@@ -35,7 +37,7 @@ const NO_PROGRESS_MEEK: Duration = Duration::from_secs(2 * 60);
 const LONGEST_START: Duration = Duration::from_secs(6 * 60);
 /// To reach our server once Tor has its list.
 const WAY_THROUGH: Duration = Duration::from_secs(25);
-const WAY_THROUGH_MEEK: Duration = Duration::from_secs(75);
+const WAY_THROUGH_MEEK: Duration = Duration::from_secs(2 * 60);
 /// After a failed start, blocked networks are asked again at this distance, which doubles with
 /// every further failure up to [`LONGEST_REST`]: each try costs up to some minutes of work.
 const REST: Duration = Duration::from_secs(30);
@@ -44,6 +46,31 @@ const LONGEST_REST: Duration = Duration::from_secs(8 * 60);
 const KEPT: Duration = Duration::from_secs(5 * 60);
 /// So many failures of Tor itself in a row: its entrance is blocked by now.
 const LOST: u32 = 6;
+
+/// Arti's limits for the first answer of an entrance, 5 and 10 seconds, can't be set. The one of
+/// meek often takes 7 to 11 seconds (measured 2026-12-29), and every try after a limit begins anew.
+const FIXED_LIMITS: [Duration; 2] = [Duration::from_secs(5), Duration::from_secs(10)];
+
+/// The clock for Arti: with `slow`, [`FIXED_LIMITS`] last three times as long.
+#[derive(Clone)]
+struct Clock {
+    of: Tokio,
+    slow: bool,
+}
+
+impl Clock {
+    fn limit(&self, usual: Duration) -> Duration {
+        if self.slow && FIXED_LIMITS.contains(&usual) { usual * 3 } else { usual }
+    }
+}
+
+impl SleepProvider for Clock {
+    type SleepFuture = <Tokio as SleepProvider>::SleepFuture;
+
+    fn sleep(&self, duration: Duration) -> Self::SleepFuture {
+        self.of.sleep(self.limit(duration))
+    }
+}
 
 #[derive(Default)]
 enum State {
@@ -224,7 +251,10 @@ async fn start(
     entrance: Option<Disguise>,
     goal: &(String, u16),
 ) -> Result<(Client, SocketAddr), String> {
-    let client = TorClient::with_runtime(TokioRustlsRuntime::current().map_err(|e| e.to_string())?)
+    let tokio = Tokio::current().map_err(|e| e.to_string())?;
+    let clock = Clock { of: tokio.clone(), slow: entrance == Some(Disguise::Meek) };
+    let parts = || tokio.clone();
+    let client = TorClient::with_runtime(CompoundRuntime::new(parts(), clock, parts(), parts(), parts(), parts(), parts()))
         .config(config(dir, entrance).await?)
         .create_unbootstrapped()
         .map_err(|e| e.to_string())?;
@@ -285,7 +315,10 @@ fn beyond_tor(kind: ErrorKind) -> bool {
 }
 
 async fn config(dir: &Path, disguise: Option<Disguise>) -> Result<TorClientConfig, String> {
-    let mut config = TorClientConfigBuilder::from_directories(dir.join("state"), dir.join("cache"));
+    // Arti keeps there how long Tor needed so far, and allows no more from then on. The time of a
+    // direct start is far too short for meek.
+    let state = disguise.map_or("state".to_string(), |disguise| format!("state-{}", disguise.name()));
+    let mut config = TorClientConfigBuilder::from_directories(dir.join(state), dir.join("cache"));
     // Android keeps the folder of an app from all others, by means this check does not know.
     #[cfg(target_os = "android")]
     config.storage().permissions().dangerously_trust_everyone();
@@ -348,6 +381,14 @@ mod tests {
     fn failed_starts_are_repeated_at_growing_distances() {
         let secs = [1, 2, 3, 4, 5, 6, 40].map(|failed| rest(failed).as_secs());
         assert_eq!(secs, [30, 60, 120, 240, 480, 480, 480]);
+    }
+
+    #[tokio::test]
+    async fn only_meek_gets_more_time_for_the_first_answer() {
+        let clock = |slow| Clock { of: Tokio::current().unwrap(), slow };
+        let secs = |clock: Clock| [1, 5, 10, 60].map(|s| clock.limit(Duration::from_secs(s)).as_secs());
+        assert_eq!(secs(clock(true)), [1, 15, 30, 60]);
+        assert_eq!(secs(clock(false)), [1, 5, 10, 60]);
     }
 
     /// Not for every run: it uses the real Tor network and our live servers, like one visitor.

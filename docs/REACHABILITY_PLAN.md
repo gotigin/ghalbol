@@ -35,7 +35,7 @@ Local addresses and plain IP addresses (development servers) never leave way 1.
 - The way is kept **per server name**: a blocked mailbox does not send calls through Tor.
 - Way 3 starts only when way 2 has failed, and while our server refuses instead of being silent only after 3 minutes: it may just be restarting.
 - While another way is looked for, the usual one is tried again: on a weak line it often works first. Starting it does not hold anything up: whoever waits for a connection is told when Tor is ready.
-- An entrance that makes no progress for 25 seconds (12 if nothing answers at all) is given up for the next one; meek gets 2 minutes, because it is slow: its first start takes some minutes, later ones seconds. The entrance that worked is tried first the next time. The last WebTunnel entrances are kept on the device (`tor/entrances` in the app's own folder) for when the list of them is blocked too.
+- An entrance that makes no progress for 25 seconds (12 if nothing answers at all) is given up for the next one; meek gets 2 minutes, because it is slow: its first start takes some minutes, later ones seconds. Its first answer alone often takes 7 to 11 s, so Arti's fixed limits for it (5 and 10 s) last three times as long there (`tor.rs`, `Clock`). Each entrance also has its own `state` folder: Arti learns how fast circuits usually are, and what it learned on a direct way is too short for meek. The entrance that worked is tried first the next time. The last WebTunnel entrances are kept on the device (`tor/entrances` in the app's own folder) for when the list of them is blocked too.
 - After a failed start Tor rests for 30 s, then twice as long each time up to 8 minutes, or until the network changes.
 - Tor ends 5 minutes after its last use.
 - Texts have a connection of their own (`blocking_upload_texts`). Through Tor it stays open for 40 s after a text, because opening one takes seconds there, by meek more than ten.
@@ -79,6 +79,9 @@ A network that blocks our name, our address, all of Tor and its lists of entranc
 
 | Android 8 tablet, before the last corrections, blocks simulated in the app | Servers blocked: Tor ready after 23 s. Tor's relays too: WebTunnel after 41 s. The list of entrances too: no way through |
 | Linux, private test internet, one side on Tor with pauses of 4 s, 45 s video call | No connection given up, no voice packet lost. Against the version before: a new connection after each long pause, the call goes on |
+| meek from a computer on a home network in India, Tor's list from before | 6 of 6 starts, 16 to 38 s. A tablet there: 4 of 4 with a fresh Tor folder, never after a day of use (before the correction below) |
+| Linux, private test internet, first answer of meek after 11 s, and after 18 s with pauses of 4.6 s every 20 s | Ready after 12 s and 18 to 19 s (8 of 8 starts). Before: never |
+| The same network, meek after long use of the direct way | Before: never, as on the tablet. With a `state` of its own: ready after 9 to 13 s (4 of 4 starts) |
 
 Not tested: a real block in a real country, the Windows app with its window during a block.
 
