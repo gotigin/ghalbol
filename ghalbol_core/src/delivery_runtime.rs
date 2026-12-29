@@ -1290,7 +1290,7 @@ fn queue_texts(recipient: &str, texts: Vec<TextUpload>, behind: bool) {
         let ran = blocking_upload_texts(
             &url,
             &to,
-            move || next_text(&from),
+            move |waits| next_text(&from, waits),
             move |t, sent| text_done(&whose, &t, sent),
         );
         if let Err(e) = ran {
@@ -1305,11 +1305,12 @@ fn queue_texts(recipient: &str, texts: Vec<TextUpload>, behind: bool) {
     }
 }
 
-fn next_text(recipient: &str) -> Option<TextUpload> {
+/// `waits`: without a text, the thread stays for the next one.
+fn next_text(recipient: &str, waits: bool) -> Option<TextUpload> {
     let mut lines = text_lines_mx().lock().ok()?;
     let line = lines.get_mut(recipient)?;
     let next = line.texts.pop_front();
-    line.sending = next.is_some();
+    line.sending = next.is_some() || waits;
     next
 }
 
@@ -2179,6 +2180,48 @@ mod tests {
         crate::session_runtime::lock_identity();
         crate::dm_event_handler::clear_p2p_handler_context();
         crate::app_paths::clear_test_data_directory();
+    }
+
+    /// Against a mailbox server in this process, as through Tor: the second text is written while the
+    /// connection of the first is kept, the third when that time is over.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_kept_connection_takes_the_next_text_and_ends() {
+        let _storage = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let me = crate::create_keystore_v1("pw", None).unwrap().1;
+        crate::session_runtime::install_unlocked_identity(me.clone()).unwrap();
+        let to = crate::create_keystore_v1("pw", None).unwrap().1.identity_wire();
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+
+        let text = |id: &str| TextUpload {
+            message_id: id.into(),
+            text: "hello".into(),
+            about: None,
+            written_at_ms: now_ms(),
+        };
+        let began = Instant::now();
+        let mut waiting = vec![(9000, text("kept-3")), (400, text("kept-2")), (0, text("kept-1"))];
+        let mut told = Vec::new();
+        let session = connect_and_auth(&url, &me, None).await;
+        let kept = Duration::from_millis(900);
+        let next = |waits: bool| {
+            let due = waiting.last().is_some_and(|(at, _)| began.elapsed() >= Duration::from_millis(*at));
+            // At the end, a text that is written in the very last moment.
+            (due || !waits).then(|| waiting.pop().map(|(_, t)| t)).flatten()
+        };
+        let done = |t: TextUpload, sent: Result<Value, String>| {
+            told.push((t.message_id, sent.is_ok()));
+            sent.is_ok()
+        };
+        crate::delivery_client::send_texts(session, &url, &me, &to, kept, next, done).await;
+        assert!(began.elapsed() >= Duration::from_millis(1300), "kept again after the second text");
+        let wanted = [("kept-1", true), ("kept-2", true), ("kept-3", false)];
+        assert_eq!(told, wanted.map(|(id, sent)| (id.to_string(), sent)));
+        crate::session_runtime::lock_identity();
     }
 
     /// Against a mailbox server in this process: a chat with unread messages is opened, and a new

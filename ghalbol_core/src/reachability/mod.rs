@@ -55,6 +55,17 @@ pub async fn other_way_async(host: String, port: u16) -> Result<Way, String> {
         .map_err(|e| format!("other way: {e}"))?
 }
 
+/// Waits until `host` is reached in another way than the usual one and `failed`.
+pub async fn another_way(host: &str, failed: Way) -> Way {
+    loop {
+        let now = way(host);
+        if now != Way::Direct && now != failed {
+            return now;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+    }
+}
+
 /// `way` has just led to `host`.
 pub fn took(host: &str, port: u16, way: Way) {
     if way == Way::Direct {

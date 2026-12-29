@@ -37,6 +37,7 @@ Local addresses and plain IP addresses (development servers) never leave way 1.
 - While another way is looked for, the usual one is tried again: on a weak line it often works first. Starting it does not hold anything up: whoever waits for a connection is told when Tor is ready.
 - An entrance that makes no progress for 25 seconds (12 if nothing answers at all) is given up for the next one; meek gets 2 minutes, because it is slow: its first start takes some minutes, later ones seconds. The entrance that worked is tried first the next time. After a failed start Tor rests for 5 minutes, or until the network changes.
 - Tor ends 5 minutes after its last use.
+- Texts have a connection of their own (`blocking_upload_texts`). Through Tor it stays open for 40 s after a text, because opening one takes seconds there, by meek more than ten.
 
 ## Back to the usual way
 
@@ -57,6 +58,8 @@ Sound and picture never take Tor while a direct path exists. The chat says so wh
 
 A call through Tor shares one connection between voice and picture, and Tor pauses for seconds. The voice comes first: the first picture leaves 3 s after the voice, pictures take 150 kbit/s at most and wait while anything queues. A device tells the peer in `video_on` that its way is slow, so that the peer sends no more either. A silent connection is given up after three times the usual time.
 
+By meek a call connects, but more than half of the voice is missing. Messages work, some seconds each.
+
 ## Limits
 
 A network that blocks our name, our address, all of Tor and its lists of entrances still stops the app. So does one that lets only chosen addresses through.
@@ -64,6 +67,16 @@ A network that blocks our name, our address, all of Tor and its lists of entranc
 ## Looking at it
 
 `host::reachability_status()` gives the way and the last failure. The app log says every change under `reachability`.
+
+## Tested on 2026-12-29
+
+| Where | Result |
+|---|---|
+| Android 12, two emulators, servers and Tor's relays blocked | WebTunnel: Tor ready after 21 s, messages 2 to 4 s, video call without missing voice, message and call arrive in forced idle. meek: ready after 81 to 91 s the first time and 15 to 22 s later, messages 13 to 17 s |
+| Android 12, only the name blocked | Way 2 after 2 to 5 s, no Tor |
+| Windows Server (GitHub), the app's engine without its window, packets to our server dropped | Tor connected 22 s after the start, messages, a video call, back to way 1; all three entrances connect |
+
+Not tested: a real block in a real country, the Windows app with its window during a block.
 
 ## Related
 
