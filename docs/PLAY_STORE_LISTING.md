@@ -21,6 +21,7 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
 - Chats are kept encrypted on your device and open with your password, or your fingerprint if you like
 - "Hide my address": with this switch on, your contacts never see your internet address
+- If a network blocks GhalBol, the app looks for another way by itself, through Tor if need be. That makes it very, very hard to block
 
 **Everything a chat needs**
 - Replies, reactions with any emoji, pinned messages, and delivered and read marks
@@ -28,7 +29,7 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 - Delete a message for both of you
 - Search in all your messages, on your device only
 - Dark look that follows your device
-- Mute a chat, and answer from the notification
+- Calls ring also when GhalBol is closed. Mute a chat, and answer from the notification
 - Links open with a tap, after showing you the full address
 - Voice notes at 1.5 or double speed, and a bar to go back to any place
 - Photos, taken in the chat or picked, with a caption. Share from other apps, and forward to several people
@@ -38,11 +39,12 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 **Easy to begin**
 - Choose a password and send an invitation link, or let the other person scan your code
 - Get your account back after losing your phone: keep an encrypted copy in your own Google backup, or in a file. Photos and voice messages are not in it
+- Save your private key, and take your contacts with you to a new account
 - In more than 100 languages
 
 **Good to know**
 - One-to-one chats only, no groups
-- After restarting your phone, open GhalBol once and unlock it, so that messages and calls reach you
+- After restarting your phone, open GhalBol once and unlock it, so that messages and calls reach you. Or choose in Settings that this phone doesn't ask for the password
 - We can't reset your password, because we don't have it. Keep it safe
 
 GhalBol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Questions: support@gotigin.com or ghalbol.com.
@@ -71,9 +73,22 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Website: `https://ghalbol.com`
 - Email: support@gotigin.com
 
-## Release notes (v1.1.1 build 12)
+## Release notes (v1.2.0 build 13)
 
 At most 500 characters.
+
+GhalBol 1.2.0:
+- If a network blocks GhalBol, it finds another way by itself: very, very hard to block
+- Calls ring also when GhalBol is closed
+- Voice calls start at your ear, and you hear the other phone ringing
+- Video calls start and recover more reliably
+- Louder voice messages
+- Choose when to ask for your password
+- Save your private key, and take your contacts to a new account
+- Starts in your phone's language
+- Fixed: the app could freeze or close
+
+## Release notes (v1.1.1 build 12)
 
 GhalBol 1.1.1:
 - Fixed: a correct password could be refused
