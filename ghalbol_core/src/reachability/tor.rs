@@ -315,7 +315,10 @@ fn beyond_tor(kind: ErrorKind) -> bool {
 }
 
 async fn config(dir: &Path, disguise: Option<Disguise>) -> Result<TorClientConfig, String> {
-    let mut config = TorClientConfigBuilder::from_directories(dir.join("state"), dir.join("cache"));
+    // Arti keeps there how long Tor needed so far, and allows no more from then on. The time of a
+    // direct start is far too short for meek.
+    let state = disguise.map_or("state".to_string(), |disguise| format!("state-{}", disguise.name()));
+    let mut config = TorClientConfigBuilder::from_directories(dir.join(state), dir.join("cache"));
     // Android keeps the folder of an app from all others, by means this check does not know.
     #[cfg(target_os = "android")]
     config.storage().permissions().dangerously_trust_everyone();
