@@ -1,5 +1,6 @@
 //! A round call button: a sign in a circle and its word underneath, pressed as one.
 
+use ghalbol_core::host;
 use makepad_widgets::*;
 
 script_mod! {
@@ -47,6 +48,17 @@ struct DrawCallButton {
     down: f32,
 }
 
+/// A swipe of an incoming call's button counts from here on, in any direction, as on Android's call
+/// page (`GhalbolCallSwipe.java`).
+const SWIPE_FAR: f64 = 64.0;
+/// Below this a finger only trembles, and the button keeps still.
+const SWIPE_STILL: f64 = 8.0;
+
+/// `on_button`: the finger left the glass where the button stands when nobody pulls it.
+fn counts_as_press(pull: DVec2, on_button: bool, swipes: bool) -> bool {
+    on_button || (swipes && pull.length() >= SWIPE_FAR)
+}
+
 #[derive(Clone, Copy, Debug, Default)]
 pub enum CallButtonAction {
     #[default]
@@ -81,6 +93,18 @@ pub struct CallButton {
     /// Sign and word, sign included: the whole of it takes the press.
     #[rust]
     area: Area,
+    /// Accept and Decline of an incoming call can be swiped too.
+    #[rust]
+    swipes: bool,
+    /// How far the button follows the finger.
+    #[rust]
+    pull: DVec2,
+    /// Where it stood when the finger came down.
+    #[rust]
+    home: Rect,
+    /// See [`host::touches_lost`].
+    #[rust]
+    lost: i32,
     #[live(true)]
     #[visible]
     visible: bool,
@@ -104,15 +128,35 @@ impl CallButton {
             self.redraw(cx);
         }
     }
+
+    fn follow(&mut self, cx: &mut Cx, pull: DVec2) {
+        if self.pull != pull {
+            self.pull = pull;
+            self.redraw(cx);
+        }
+    }
 }
 
 impl Widget for CallButton {
     fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
         match event.hits(cx, self.area) {
-            Hit::FingerDown(fe) if fe.is_primary_hit() => self.press(cx, 1.0),
+            Hit::FingerDown(fe) if fe.is_primary_hit() => {
+                self.home = fe.rect;
+                self.lost = host::touches_lost();
+                self.press(cx, 1.0);
+            }
+            Hit::FingerMove(fe) if self.swipes => {
+                let pull = fe.abs - fe.abs_start;
+                if self.pull != DVec2::default() || pull.length() >= SWIPE_STILL {
+                    self.follow(cx, pull);
+                }
+            }
             Hit::FingerUp(fe) => {
                 self.press(cx, 0.0);
-                if fe.is_over && fe.is_primary_hit() {
+                let pull = fe.abs - fe.abs_start;
+                let on_button = if self.swipes { self.home.contains(fe.abs) } else { fe.is_over };
+                self.follow(cx, DVec2::default());
+                if fe.is_primary_hit() && counts_as_press(pull, on_button, self.swipes) {
                     cx.widget_action(self.uid, CallButtonAction::Clicked);
                 }
             }
@@ -125,10 +169,15 @@ impl Widget for CallButton {
         }
     }
 
-    fn draw_walk(&mut self, cx: &mut Cx2d, _scope: &mut Scope, walk: Walk) -> DrawStep {
+    fn draw_walk(&mut self, cx: &mut Cx2d, _scope: &mut Scope, mut walk: Walk) -> DrawStep {
         if !self.visible {
             return DrawStep::done();
         }
+        // Moved without moving the others: what one side gains the other loses.
+        walk.margin.left += self.pull.x;
+        walk.margin.right -= self.pull.x;
+        walk.margin.top += self.pull.y;
+        walk.margin.bottom -= self.pull.y;
         let column = Layout {
             flow: Flow::Down,
             spacing: 6.0,
@@ -165,9 +214,38 @@ impl CallButtonRef {
         )
     }
 
+    /// Called as long as there is a call. Android's own gesture may have taken the finger away,
+    /// and then no `FingerUp` comes.
+    pub fn set_swipes(&self, cx: &mut Cx, swipes: bool) {
+        if let Some(mut inner) = self.borrow_mut() {
+            inner.swipes = swipes;
+            let pulled = inner.pull != DVec2::default();
+            if pulled && (!swipes || inner.lost != host::touches_lost()) {
+                inner.follow(cx, DVec2::default());
+                inner.press(cx, 0.0);
+            }
+        }
+    }
+
     pub fn set(&self, cx: &mut Cx, sign: &str, word: &str, on: bool) {
         if let Some(mut inner) = self.borrow_mut() {
             inner.set(cx, sign, word, on);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_incoming_call_is_answered_by_a_tap_or_a_swipe() {
+        for (x, y) in [(0.0, -64.0), (64.0, 0.0), (-64.0, 0.0), (0.0, 64.0), (-50.0, -50.0)] {
+            assert!(counts_as_press(dvec2(x, y), false, true));
+            assert!(!counts_as_press(dvec2(x, y), false, false), "the other buttons are only tapped");
+        }
+        assert!(counts_as_press(dvec2(0.0, 0.0), true, true));
+        assert!(counts_as_press(dvec2(3.0, 2.0), true, false));
+        assert!(!counts_as_press(dvec2(0.0, -60.0), false, true), "too short");
     }
 }

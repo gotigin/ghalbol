@@ -129,6 +129,9 @@ jobs:
       - name: Ringing of a closed account
         run: ./scripts/check_closed_call_times.sh
 
+      - name: Tap and swipe on the call page
+        run: ./scripts/check_call_swipe.sh
+
       - name: Arch PKGBUILD regression
         run: ./scripts/check_arch_pkgbuild.sh
 

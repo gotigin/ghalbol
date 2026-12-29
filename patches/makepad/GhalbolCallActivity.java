@@ -15,6 +15,10 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.Ringtone;
@@ -30,6 +34,7 @@ import android.provider.Settings;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -46,7 +51,7 @@ import java.util.ArrayList;
  * <p>This page shows over the lock screen. It has only the name and the call's buttons: the
  * activity with the chats never shows there. A voice call can be answered and held without
  * unlocking. A video call asks for the phone's own unlock first, because its pictures are drawn by
- * the app. With the phone unlocked the page makes room for the app's own call screen.
+ * the app; so does "Video call" during a voice call. With the phone unlocked the page makes room for the app's own call screen.
  *
  * <p>For a call to a closed account ({@link GhalbolClosedCall}) the page has two other buttons: one
  * opens the app, one ends the ringing.
@@ -80,6 +85,9 @@ public final class GhalbolCallActivity extends Activity {
     private static native int speakerState();
 
     private static native void setMuted(boolean muted);
+
+    /** The app turns the camera on as soon as its call screen is there. */
+    private static native void wantVideo();
 
     // ---- Ringing, called from Rust on any thread ----
 
@@ -482,6 +490,7 @@ public final class GhalbolCallActivity extends Activity {
     private Button mDecline;
     private Button mMute;
     private Button mSpeaker;
+    private Button mVideo;
     private String[] mWords = {};
     private boolean mMuted;
     private boolean mAnswering;
@@ -491,6 +500,21 @@ public final class GhalbolCallActivity extends Activity {
     private boolean mStopped;
 
     private long mConnectedAt;
+    /** "Video call" was tapped, and the phone is being unlocked. */
+    private boolean mWantsVideo;
+    /** Something is close to the screen, as in a pocket. */
+    private boolean mCovered;
+
+    private final SensorEventListener mNear =
+            new SensorEventListener() {
+                @Override
+                public void onSensorChanged(SensorEvent event) {
+                    mCovered = event.values[0] < Math.min(5, event.sensor.getMaximumRange());
+                }
+
+                @Override
+                public void onAccuracyChanged(Sensor sensor, int accuracy) {}
+            };
 
     private final Runnable mLook =
             new Runnable() {
@@ -533,9 +557,19 @@ public final class GhalbolCallActivity extends Activity {
         LinearLayout calls = row();
         mDecline = button(0xFFC62828);
         mAccept = button(0xFF1B8F4D);
+        mVideo = button(0xFF2A3A52);
         calls.addView(mDecline, half());
         calls.addView(mAccept, half());
+        // Where Accept was: End call must not be under a finger that taps twice.
+        calls.addView(mVideo, half());
         page.addView(calls, wide());
+        // A button that follows the finger leaves its row.
+        calls.setClipChildren(false);
+        calls.setClipToPadding(false);
+        page.setClipChildren(false);
+        page.setClipToPadding(false);
+        mAccept.setOnTouchListener(new Swipe());
+        mDecline.setOnTouchListener(new Swipe());
         // The room for the system bars takes the place of a view's own margins, so they need two.
         FrameLayout screen = new FrameLayout(this);
         screen.setBackgroundColor(0xFF0B1220);
@@ -607,6 +641,13 @@ public final class GhalbolCallActivity extends Activity {
                         paint(CONNECTED);
                     }
                 });
+        mVideo.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        unlockForVideo();
+                    }
+                });
         read(getIntent());
         // Made anew by Android, the page has answered already.
         if (state == null) {
@@ -630,21 +671,22 @@ public final class GhalbolCallActivity extends Activity {
         answerIfAsked(intent);
     }
 
-    /** {@code words}: accept, decline, end, mute, unmute, speaker, speaker off, "1" for video, not heard. */
+    /** {@code words}: accept, decline, end, mute, unmute, speaker, speaker off, "1" for video, not heard, video call. */
     private void read(Intent intent) {
         String[] words = intent.getStringArrayExtra("words");
         String[] closed = intent.getStringArrayExtra("closed");
         mClosed = closed != null;
         if (mClosed) {
-            words = new String[] {closed[0], closed[1], "", "", "", "", "", "", ""};
+            words = new String[] {closed[0], closed[1], "", "", "", "", "", "", "", ""};
         }
-        if (words == null || words.length < 9) {
+        if (words == null || words.length < 10) {
             finishAndRemoveTask();
             return;
         }
         mWords = words;
         mMuted = false;
         mAnswering = false;
+        mWantsVideo = false;
         mConnectedAt = 0;
         // The last call let the screen go dark.
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -658,6 +700,12 @@ public final class GhalbolCallActivity extends Activity {
     protected void onStart() {
         super.onStart();
         mStopped = false;
+        mCovered = false;
+        SensorManager sensors = (SensorManager) getSystemService(SENSOR_SERVICE);
+        Sensor near = sensors == null ? null : sensors.getDefaultSensor(Sensor.TYPE_PROXIMITY);
+        if (near != null) {
+            sensors.registerListener(mNear, near, SensorManager.SENSOR_DELAY_NORMAL);
+        }
         MAIN.removeCallbacks(mLook);
         look();
     }
@@ -670,6 +718,10 @@ public final class GhalbolCallActivity extends Activity {
     protected void onStop() {
         super.onStop();
         mStopped = true;
+        SensorManager sensors = (SensorManager) getSystemService(SENSOR_SERVICE);
+        if (sensors != null) {
+            sensors.unregisterListener(mNear);
+        }
     }
 
     @Override
@@ -728,6 +780,12 @@ public final class GhalbolCallActivity extends Activity {
         mSpeaker.setText(speaker == 1 ? mWords[5] : mWords[6]);
         mMute.setVisibility(connected ? View.VISIBLE : View.GONE);
         mSpeaker.setVisibility(connected && speaker != 2 ? View.VISIBLE : View.GONE);
+        mVideo.setText(mWords[9]);
+        mVideo.setVisibility(connected ? View.VISIBLE : View.GONE);
+        // The second of two quick taps on Accept is not meant for it.
+        mVideo.setEnabled(
+                mConnectedAt > 0
+                        && android.os.SystemClock.elapsedRealtime() - mConnectedAt >= 1000);
         if (connected && mConnectedAt > 0) {
             long s = (android.os.SystemClock.elapsedRealtime() - mConnectedAt) / 1000;
             mTitle.setText(android.text.format.DateUtils.formatElapsedTime(s));
@@ -786,6 +844,37 @@ public final class GhalbolCallActivity extends Activity {
                         });
     }
 
+    /**
+     * The app draws the pictures, and it has the chats: it never shows on a locked phone. Once the
+     * phone is unlocked, {@link #openApp} hands the wish over.
+     */
+    private void unlockForVideo() {
+        mWantsVideo = true;
+        if (!locked() || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            openApp();
+            return;
+        }
+        ((KeyguardManager) getSystemService(KEYGUARD_SERVICE))
+                .requestDismissKeyguard(
+                        this,
+                        new KeyguardManager.KeyguardDismissCallback() {
+                            @Override
+                            public void onDismissSucceeded() {
+                                openApp();
+                            }
+
+                            @Override
+                            public void onDismissCancelled() {
+                                mWantsVideo = false;
+                            }
+
+                            @Override
+                            public void onDismissError() {
+                                mWantsVideo = false;
+                            }
+                        });
+    }
+
     private boolean video() {
         return "1".equals(mWords[7]);
     }
@@ -832,6 +921,14 @@ public final class GhalbolCallActivity extends Activity {
     // `finishAndRemoveTask` everywhere: a plain `finish` leaves an empty second GhalBol among the
     // recent apps.
     private void openApp() {
+        // Once: a second time would wipe away the question that Android asks over the app.
+        if (isFinishing()) {
+            return;
+        }
+        if (mWantsVideo) {
+            mWantsVideo = false;
+            wantVideo();
+        }
         Intent app = new Intent(this, appActivity(this));
         app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(app);
@@ -856,6 +953,80 @@ public final class GhalbolCallActivity extends Activity {
             return true;
         }
         return super.onKeyDown(code, event);
+    }
+
+    /** A tap is the button's own; from a swipe on, the button follows the finger. */
+    private final class Swipe implements View.OnTouchListener {
+        private final GhalbolCallSwipe mSwipe = new GhalbolCallSwipe();
+        private boolean mFollows;
+
+        @Override
+        public boolean onTouch(View button, MotionEvent event) {
+            float dp = getResources().getDisplayMetrics().density;
+            float x = event.getRawX() / dp;
+            float y = event.getRawY() / dp;
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    mFollows = false;
+                    // "End call" takes the place of Decline, and is only tapped.
+                    if (mConnectedAt > 0) {
+                        return false;
+                    }
+                    mSwipe.down(x, y, event.getEventTime());
+                    if (mCovered) {
+                        mSwipe.spoil();
+                    }
+                    return false;
+                case MotionEvent.ACTION_POINTER_DOWN:
+                    mSwipe.spoil();
+                    return mFollows;
+                case MotionEvent.ACTION_MOVE:
+                    if (mConnectedAt > 0) {
+                        return mFollows;
+                    }
+                    if (mSwipe.move(x, y) && !mFollows) {
+                        mFollows = true;
+                        MotionEvent end = MotionEvent.obtain(event);
+                        end.setAction(MotionEvent.ACTION_CANCEL);
+                        button.onTouchEvent(end);
+                        end.recycle();
+                    }
+                    if (mFollows) {
+                        button.setTranslationX(mSwipe.dx * dp);
+                        button.setTranslationY(mSwipe.dy * dp);
+                    }
+                    return mFollows;
+                case MotionEvent.ACTION_UP:
+                    if (!mFollows) {
+                        return false;
+                    }
+                    // Where the finger is, seen from where the button stands without it.
+                    float left = event.getX() + button.getTranslationX();
+                    float top = event.getY() + button.getTranslationY();
+                    boolean on =
+                            left >= 0
+                                    && top >= 0
+                                    && left < button.getWidth()
+                                    && top < button.getHeight();
+                    letGo(button);
+                    if (mSwipe.up(on, event.getEventTime()) != GhalbolCallSwipe.NOTHING
+                            && button.isEnabled()) {
+                        button.performClick();
+                    }
+                    return true;
+                case MotionEvent.ACTION_CANCEL:
+                    letGo(button);
+                    return false;
+                default:
+                    return mFollows;
+            }
+        }
+
+        private void letGo(View button) {
+            mFollows = false;
+            button.setTranslationX(0);
+            button.setTranslationY(0);
+        }
     }
 
     /** Back must not hang up or leave a ringing call behind. */
