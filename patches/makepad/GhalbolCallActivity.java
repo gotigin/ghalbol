@@ -485,6 +485,8 @@ public final class GhalbolCallActivity extends Activity {
     private boolean mAnswering;
     /** The account is closed: nothing is known of the call but that there is one. */
     private boolean mClosed;
+    /** Not on the screen: the screen is dark, or something else is in front. */
+    private boolean mStopped;
 
     private long mConnectedAt;
 
@@ -651,6 +653,9 @@ public final class GhalbolCallActivity extends Activity {
         mSpeakerOn = false;
         mAnswering = false;
         mConnectedAt = 0;
+        // The last call let the screen go dark.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        setVolumeControlStream(AudioManager.STREAM_RING);
         mTitle.setText(intent.getStringExtra("title"));
         mName.setText(intent.getStringExtra("name"));
         paint(RINGING);
@@ -659,13 +664,24 @@ public final class GhalbolCallActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        mStopped = false;
         MAIN.removeCallbacks(mLook);
         look();
     }
 
+    /**
+     * It goes on following the call. A page left from a call that ended while the screen was dark
+     * was used again for the next one, and Android 8 does not light the screen for a used page.
+     */
     @Override
     protected void onStop() {
         super.onStop();
+        mStopped = true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
         MAIN.removeCallbacks(mLook);
     }
 
@@ -690,7 +706,7 @@ public final class GhalbolCallActivity extends Activity {
             finishAndRemoveTask();
             return;
         }
-        if (state == CONNECTED) {
+        if (state == CONNECTED && !mStopped) {
             mAnswering = false;
             if (!locked()) {
                 openApp();
@@ -887,6 +903,8 @@ public final class GhalbolCallActivity extends Activity {
     private LinearLayout row() {
         LinearLayout row = new LinearLayout(this);
         row.setPadding(0, dp(8), 0, dp(8));
+        // Next to a button with two lines of words the other one stood lower, and was cut off.
+        row.setBaselineAligned(false);
         return row;
     }
 
