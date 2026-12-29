@@ -51,6 +51,7 @@ impl App {
             (ids!(roster_title_row), !(self.cramped && searching)),
             (ids!(roster_actions), !(self.cramped && searching)),
             (ids!(sheet_back_row), !self.cramped),
+            (ids!(trust_banner), self.stranger && !self.only_chat && !self.cramped),
             (ids!(send_files_strip), !self.cramped && self.files_to_send.as_ref().is_some_and(|f| f.are_several())),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);

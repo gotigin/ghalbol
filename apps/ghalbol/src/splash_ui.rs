@@ -695,33 +695,38 @@ script_mod! {
                                         draw_bg.color: look.told
                                         width: Fill
                                         height: Fit
-                                        flow: Right
-                                        spacing: 8
-                                        padding: Inset{left: 14. right: 10. top: 8. bottom: 8.}
-                                        align: Align{y: 0.5}
+                                        // Below each other: beside long buttons the words would have no room left.
+                                        flow: Down
+                                        padding: Inset{left: 14. right: 10. top: 8. bottom: 4.}
                                         trust_text_lbl := Label{
                                             width: Fill
+                                            flow: Right{wrap: true}
                                             text: "You have not added this person yet."
                                             draw_text.color: look.ink
                                             draw_text.text_style.font_size: 13
-                                            max_lines: 2
-                                            text_overflow: Ellipsis
                                         }
-                                        trust_add_button := Quiet{
-                                            text: "Add"
-                                            padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
-                                            draw_text.color: look.accent
-                                            draw_text.color_hover: look.accent
-                                            draw_text.color_down: look.accent
-                                            draw_text.color_focus: look.accent
-                                        }
-                                        trust_block_button := Quiet{
-                                            text: "Block"
-                                            padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
-                                            draw_text.color: look.stop
-                                            draw_text.color_hover: look.stop
-                                            draw_text.color_down: look.stop
-                                            draw_text.color_focus: look.stop
+                                        View{
+                                            width: Fill
+                                            height: Fit
+                                            flow: Right
+                                            spacing: 8
+                                            align: Align{x: 1.0 y: 0.5}
+                                            trust_add_button := Quiet{
+                                                text: "Add"
+                                                padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+                                                draw_text.color: look.accent
+                                                draw_text.color_hover: look.accent
+                                                draw_text.color_down: look.accent
+                                                draw_text.color_focus: look.accent
+                                            }
+                                            trust_block_button := Quiet{
+                                                text: "Block"
+                                                padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+                                                draw_text.color: look.stop
+                                                draw_text.color_hover: look.stop
+                                                draw_text.color_down: look.stop
+                                                draw_text.color_focus: look.stop
+                                            }
                                         }
                                     }
                                     // The pinned message; a tap goes to it.

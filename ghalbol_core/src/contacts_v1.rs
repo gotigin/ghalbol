@@ -687,6 +687,17 @@ pub fn list_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsE
     Ok(list)
 }
 
+/// How many contacts an identity has that is not signed in.
+pub(crate) fn count_for(cfg: &crate::StorageConfig, ident: &crate::DecryptedIdentity) -> usize {
+    let read = || {
+        let path = contacts_v1_path(cfg).ok()?;
+        let json = contacts_document(&path).read_at_once(&local_store::StoreKey::from_identity(ident))?;
+        let lists = parse_contacts_map(std::str::from_utf8(&json).ok()?)?;
+        Some(lists.values().flatten().filter(|c| !c.is_removed()).count())
+    };
+    read().unwrap_or(0)
+}
+
 /// Every entry in the store, removed contacts too.
 pub(crate) fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsError> {
     let path = contacts_v1_path(&storage_config_for_namespace(app_namespace))?;

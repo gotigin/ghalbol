@@ -32,6 +32,7 @@ fn a_password_of_several_accounts_leaves_the_choice() {
     assert!(choice("one").is_empty(), "there is only one");
     assert!(!other_account_here(NS));
     let at_work = new_account("one", "Zara at work");
+    add_contact(NS, &zara.0, Some("Zara")).unwrap();
     let third = new_account("three", "");
     lock();
     assert!(other_account_here(NS));
@@ -40,6 +41,8 @@ fn a_password_of_several_accounts_leaves_the_choice() {
     }
     let others = other_accounts_with_password(NS, "one", "");
     assert_eq!(others.iter().map(|a| &a.public_key_hex).collect::<Vec<_>>(), [&at_work.0, &zara.0]);
+    assert_eq!(others.iter().map(|a| a.contacts).collect::<Vec<_>>(), [1, 0]);
+    assert_eq!(accounts_with_password(NS, "one").iter().map(|a| a.contacts).collect::<Vec<_>>(), [1, 0]);
     assert_eq!(choice("one"), [at_work.clone(), zara.clone()]);
     // Each brings its own settings, and the other one stays.
     for (chosen, other) in [(&zara, &at_work), (&at_work, &zara), (&zara, &at_work)] {

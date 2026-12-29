@@ -999,9 +999,12 @@ impl App {
                 .find(|r| peer_public_key_eq(&r.public_key_hex, &self.open_peer))
                 .map(|r| !r.is_known && !r.is_blocked)
                 .unwrap_or(false);
+        self.stranger = unknown;
+        // It would push the message box under the keyboard.
+        let shown = unknown && !self.cramped;
         let banner = self.ui.view(cx, ids!(trust_banner));
-        if banner.visible() != unknown {
-            banner.set_visible(cx, unknown);
+        if banner.visible() != shown {
+            banner.set_visible(cx, shown);
             self.ui.view(cx, ids!(chat_col)).redraw(cx);
         }
     }

@@ -162,10 +162,11 @@ pub(super) fn found_is_left(app_namespace: &str) -> bool {
 /// The account of [`open_found_instead`], if `password` opens it.
 pub(super) fn found_with_password(app_namespace: &str, password: &str) -> Option<super::AccountHere> {
     let found = GoogleFiles::new(&cfg(app_namespace)).ok()?.found()?;
-    let (ident, name) = copies::whose(&found[0], password)?;
+    let (ident, name, contacts) = copies::whose(&found[0], password)?;
     Some(super::AccountHere {
         public_key_hex: ident.public_key_hex(),
         name: name.unwrap_or_default(),
+        contacts,
         used_at_ms: copies::saved_at_ms(&found[0])?,
     })
 }

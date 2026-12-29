@@ -160,7 +160,7 @@ impl App {
     pub(crate) fn use_contacts_file(&mut self, cx: &mut Cx, picked: &str) {
         if self.page != IMPORT {
             // Android closed the window behind the dialog: this is a new one, without the page.
-            self.open_page(cx, IMPORT);
+            self.open_settings_page_again(cx, IMPORT);
         }
         if self.page != IMPORT {
             return;

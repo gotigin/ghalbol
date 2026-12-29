@@ -2125,6 +2125,15 @@ impl App {
         }
     }
 
+    /// Open `page` in a window that Android made in place of the one that showed it. Back leads to
+    /// Settings, as before.
+    pub(crate) fn open_settings_page_again(&mut self, cx: &mut Cx, page: &str) {
+        if self.page.is_empty() {
+            self.set_hub_tab(cx, 3);
+        }
+        self.open_page(cx, page);
+    }
+
     /// Android closed the window that asked where the file goes. This one saves it all the same, says
     /// which file it was, and goes on to the next one if there was another to save.
     #[cfg(target_os = "android")]
@@ -2144,7 +2153,7 @@ impl App {
             |()| format!("{}: {}", i18n::tr(name), i18n::tr("saved_prefix")),
         );
         if self.page != "copies" {
-            self.open_page(cx, page);
+            self.open_settings_page_again(cx, page);
         }
         self.say_on_new_page(cx, &text);
     }
