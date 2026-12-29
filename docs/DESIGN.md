@@ -71,7 +71,7 @@ Product chat uses this delivery tick model only. The line about a call has no ti
 
 ## Room open, leave, and read acks
 
-**Open** means the hub has called `host::set_open_room(Some(peer))` and the chat column is showing. A highlighted roster row is not open.
+**Open** means the hub has called `host::set_open_room(Some(peer))` and its messages are in sight. A highlighted roster row is not open, nor is a chat hidden by another tab (also beside the rail on a wide window), a page, a photo, the camera, the files before sending, the ⋮ menu where it leaves no room for a message, or a call on the whole window; a small call window hides nothing. Only `App::sync_open_room` (`app_open_room.rs`) decides this, after every event: whatever new thing can hide the chat belongs into its `InFront`.
 
 Product text acks travel on the **delivery** path ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)):
 

@@ -858,8 +858,8 @@ impl App {
         self.change_draft(cx, &pk);
         self.set_open_peer(cx, pk.clone());
         if pk.is_empty() {
-            host::set_open_room(None);
             self.narrow_show_room = false;
+            self.sync_open_room(cx);
             self.sync_trust_banner(cx, &[]);
             self.release_composer_key_focus(cx);
             self.apply_shell_layout(cx);
@@ -880,7 +880,7 @@ impl App {
         } else {
             peer_changed
         };
-        self.enter_room(&pk);
+        self.sync_open_room(cx);
         // Force roster repaint so open-room green / unread blue wash update now
         // (not only after the next contacts_version bump).
         self.roster_ver = u64::MAX;
@@ -975,7 +975,7 @@ impl App {
         self.leave_messages(cx);
         self.change_draft(cx, "");
         self.set_open_peer(cx, String::new());
-        host::set_open_room(None);
+        self.sync_open_room(cx);
         self.narrow_show_room = false;
         self.chat_lines_peer.clear();
         self.chat_lines_len = 0;
@@ -1744,7 +1744,7 @@ impl App {
         self.leave_open_chat(cx);
         self.set_hub_tab(cx, 0);
         script_eval!(cx, { mod.state.selected_pk = "" });
-        host::set_open_room(None);
+        self.sync_open_room(cx);
         self.narrow_show_room = false;
         self.roster_ver = u64::MAX;
         self.refresh_roster(cx);

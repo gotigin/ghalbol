@@ -40,6 +40,7 @@ mod app_live;
 mod app_message;
 mod app_old_messages;
 mod app_only_chat;
+mod app_open_room;
 mod app_search;
 mod app_send_files;
 mod app_shell;
@@ -407,6 +408,9 @@ pub struct App {
     filter: ListFilter,
     #[rust]
     seen_answered: f64,
+    /// The chat that the core was told is being read, or nothing (`app_open_room.rs`).
+    #[rust]
+    read_peer: String,
     #[rust]
     hub_history: HubHistoryStack,
     #[rust]
@@ -625,6 +629,7 @@ impl AppMain for App {
         });
         self.on_event(cx, event);
         self.hold_lock(cx);
+        self.sync_open_room(cx);
         host::set_app_locked(asks_for_password(self.session.is_some(), self.ui_locked));
         self.keep_talking(cx);
     }
@@ -888,10 +893,11 @@ impl App {
                     if self.session.is_some() && !self.ui_locked {
                         self.open_tapped_chat(cx);
                     }
+                    self.sync_open_room(cx);
                     host::set_app_visible(true);
                     // A photo or file that came while the system's file picker was in front was
                     // counted as unread. The open chat is being read again.
-                    self.reopen_read_gate_if_needed();
+                    self.read_open_chat_again(cx);
                 }
                 self.look_at_microphone(cx);
                 self.look_at_copies_again(cx);

@@ -371,13 +371,6 @@ impl App {
         if tab != 0 {
             self.leave_search_field(cx);
             self.narrow_show_room = false;
-            if !self.shell_split {
-                host::set_open_room(None);
-            }
-        } else if self.shell_split && !self.open_peer.is_empty() {
-            self.enter_room(&self.open_peer);
-        } else if !self.shell_split && self.narrow_show_room && !self.open_peer.is_empty() {
-            self.enter_room(&self.open_peer);
         }
         // 0 Chats · 1 Contacts · 2 Invite · 3 Settings (no More hub).
         let chats = tab == 0;
@@ -430,10 +423,7 @@ impl App {
             && !pk.is_empty()
             && (entry.narrow_show_room || self.shell_split)
         {
-            self.enter_room(&pk);
             self.refresh_transcript(cx);
-        } else {
-            host::set_open_room(None);
         }
         // Open-room wash + trust banner follow the restored room.
         self.roster_ver = u64::MAX;
@@ -854,12 +844,6 @@ impl App {
         if self.shell_split && !split {
             // A phone turned upright: the chat beside the list takes the whole screen.
             self.narrow_show_room = self.hub_tab == 0 && !self.open_peer.is_empty();
-            if !self.narrow_show_room {
-                host::set_open_room(None);
-            }
-        }
-        if !self.shell_split && split && !self.open_peer.is_empty() {
-            self.enter_room(&self.open_peer);
         }
         self.shell_split = split;
 
@@ -1386,25 +1370,6 @@ impl App {
 
     /// Tell the engine which room is read, for read receipts and the unread count. A locked app
     /// reads none.
-    pub(crate) fn enter_room(&self, peer: &str) {
-        if !self.ui_locked {
-            host::set_open_room(Some(peer));
-            host::clear_unread(&self.namespace, peer);
-        }
-    }
-
-    pub(crate) fn reopen_read_gate_if_needed(&mut self) {
-        if self.ui_locked
-            || self.open_peer.is_empty()
-            || !self.page.is_empty()
-            || self.hub_tab != 0
-            || !(self.shell_split || self.narrow_show_room)
-        {
-            return;
-        }
-        self.enter_room(&self.open_peer);
-    }
-
     pub(crate) fn show_hub(&mut self, cx: &mut Cx, public_key_hex: &str, status: &str) {
         // With only one chat open the invitation waits for the password.
         let pending_invite = if self.only_chat { None } else { self.take_pending_invite_raw() };
@@ -1445,7 +1410,7 @@ impl App {
             self.open_tapped_chat(cx);
             self.ask_to_join(cx, &raw);
         }
-        self.reopen_read_gate_if_needed();
+        self.read_open_chat_again(cx);
         self.asking_notices = host::ask_for_notices();
         self.look_at_permissions = !self.asking_notices;
     }
@@ -1457,7 +1422,7 @@ impl App {
         self.session = host::running_session(&self.namespace);
         self.ui_locked = self.session.is_some() && host::new_window_is_locked(&self.namespace);
         // The last window may have left with a chat open; nobody reads it now.
-        host::set_open_room(None);
+        self.close_room_of_window_before();
         if self.session.is_some() {
             self.drafts = host::drafts(&self.namespace);
             self.drafts_saved = self.drafts.clone();
@@ -1525,7 +1490,7 @@ impl App {
         host::stop_voice_play();
         self.clear_unlock_fields(cx);
         self.release_composer_key_focus(cx);
-        host::set_open_room(None);
+        self.sync_open_room(cx);
         self.forget_voice_notes(cx);
         if self.page == "scan" {
             self.end_qr_scan_ui();
