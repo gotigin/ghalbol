@@ -95,10 +95,10 @@ const NETWORK_CHECK: Duration = Duration::from_secs(1);
 const ALLOWED_CHECK: Duration = Duration::from_secs(1);
 /// Addresses tried for one peer, including those its probes come from.
 const MAX_CANDIDATES: usize = 32;
-/// Without any packet for this long, media tries the way through the server. Voice packets and
-/// keep-alives normally arrive all the time.
+/// Without any confirmation for this long, media tries the way through the server. Voice packets and
+/// keep-alives normally go out, and are confirmed, all the time.
 const SILENT_AFTER: Duration = Duration::from_millis(1_500);
-/// Voice packets come every 20 ms: without any packet for this long, there is an outage.
+/// Voice packets go out every 20 ms: without any confirmation for this long, there is an outage.
 const PAUSE: Duration = Duration::from_millis(500);
 const STATS_PERIOD: Duration = Duration::from_secs(10);
 /// After a network change QUIC moves the connecting side's path by itself. It cannot when the new
@@ -818,7 +818,9 @@ async fn receive(
     let mut joined_on = crate::connect::outbound::network_changes();
     let bridge = relay.map(|r| r.bridge_id().to_string());
     let mut network = WorkingNetwork::new(local_addrs(port));
-    let mut heard = conn.stats().udp_rx.datagrams;
+    // Confirmations of what we send, not just any packet: back in the Wi-Fi of a peer, theirs still
+    // come over the mobile network for a while, and ours get lost at the router.
+    let mut heard = conn.stats().frame_rx.acks;
     let mut heard_at = Instant::now();
     let mut tick = tokio::time::interval(TICK);
     let mut stats_at = Instant::now();
@@ -873,7 +875,7 @@ async fn receive(
                 // Too few packets say nothing yet.
                 let lost = if recent.0 < 100.0 { 0.0 } else { recent.1 / recent.0 };
                 link.lost_permille.store((lost * 1_000.0) as u32, Ordering::Relaxed);
-                let now_heard = stats.udp_rx.datagrams;
+                let now_heard = stats.frame_rx.acks;
                 let pause = heard_at.elapsed() > PAUSE;
                 if pause || now_heard != heard {
                     let mut since = link.steady_since.lock().unwrap_or_else(|e| e.into_inner());
@@ -1903,6 +1905,52 @@ mod tests {
         call.voice_arrives(1, 5).await;
         call.voice_arrives(0, 3).await;
         assert_eq!(call.signals.lock().unwrap().len(), offers, "the same connection goes on");
+        call.finish().await;
+        router.abort();
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_path_that_only_brings_packets_counts_as_silent() {
+        let (port, near) = (free_port(), free_port());
+        let inside = UdpSocket::bind(("127.0.0.1", near)).await.unwrap();
+        let out = UdpSocket::bind("127.0.0.1:0").await.unwrap();
+        let (blocked, came) = (Arc::new(AtomicBool::new(false)), Arc::new(AtomicU32::new(0)));
+        let router = tokio::spawn({
+            let (blocked, came) = (Arc::clone(&blocked), Arc::clone(&came));
+            async move {
+                let mut client = None;
+                let (mut a, mut b) = ([0u8; 2048], [0u8; 2048]);
+                loop {
+                    tokio::select! {
+                        r = inside.recv_from(&mut a) => if let Ok((n, from)) = r {
+                            client = Some(from);
+                            if !blocked.load(Ordering::Relaxed) {
+                                let _ = out.send_to(&a[..n], ("127.0.0.1", port)).await;
+                            }
+                        },
+                        r = out.recv_from(&mut b) => if let (Ok((n, _)), Some(to)) = (r, client) {
+                            came.fetch_add(1, Ordering::Relaxed);
+                            let _ = inside.send_to(&b[..n], to).await;
+                        },
+                    }
+                }
+            }
+        });
+        let call = relayed("relay-3", port, near, Duration::ZERO);
+        within(8, "both linked", || call.calls.iter().all(|c| has_link(c))).await;
+        call.voice_arrives(0, 3).await;
+        blocked.store(true, Ordering::Relaxed);
+        let before = came.load(Ordering::Relaxed);
+        // The second side goes on talking, and the first one hears it.
+        within(3, "the first side notices that nobody hears it", || {
+            let (to, voice) = (call.calls[1].clone(), b"voice".to_vec());
+            tokio::spawn(async move { send(&to, false, voice).await });
+            !has_link(&call.calls[0])
+        })
+        .await;
+        assert!(came.load(Ordering::Relaxed) > before + 20, "the other direction worked all the time");
+        blocked.store(false, Ordering::Relaxed);
+        within(5, "both hear each other again", || call.calls.iter().all(|c| has_link(c))).await;
         call.finish().await;
         router.abort();
     }
