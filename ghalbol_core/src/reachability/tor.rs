@@ -33,8 +33,13 @@ const NO_ANSWER: Duration = Duration::from_secs(12);
 const NO_PROGRESS_MEEK: Duration = Duration::from_secs(2 * 60);
 /// One entrance may be slow, but not endless.
 const LONGEST_START: Duration = Duration::from_secs(6 * 60);
-/// After a failed start, blocked networks are asked again at this distance.
-const REST: Duration = Duration::from_secs(5 * 60);
+/// To reach our server once Tor has its list.
+const WAY_THROUGH: Duration = Duration::from_secs(25);
+const WAY_THROUGH_MEEK: Duration = Duration::from_secs(75);
+/// After a failed start, blocked networks are asked again at this distance, which doubles with
+/// every further failure up to [`LONGEST_REST`]: each try costs up to some minutes of work.
+const REST: Duration = Duration::from_secs(30);
+const LONGEST_REST: Duration = Duration::from_secs(8 * 60);
 /// Kept running this long after the last use.
 const KEPT: Duration = Duration::from_secs(5 * 60);
 /// So many failures of Tor itself in a row: its entrance is blocked by now.
@@ -52,6 +57,8 @@ enum State {
 static STATE: Mutex<State> = Mutex::new(State::Off);
 /// Where a way was asked for, and when last.
 static ASKED: Mutex<BTreeMap<(String, u16), Instant>> = Mutex::new(BTreeMap::new());
+/// Starts in a row that failed on this network.
+static FAILED_STARTS: AtomicU32 = AtomicU32::new(0);
 static FAILURES: AtomicU32 = AtomicU32::new(0);
 /// User name and password of the door.
 static KEY: LazyLock<(String, String)> = LazyLock::new(|| {
@@ -81,7 +88,7 @@ pub(super) fn door(host: &str, port: u16) -> Result<SocketAddr, String> {
     match &*state {
         State::Ready(door, ..) => return Ok(*door),
         State::Starting => return Err("Tor is starting".into()),
-        State::Failed(at, e) if at.elapsed() < REST => return Err(format!("Tor did not start: {e}")),
+        State::Failed(at, e) if at.elapsed() < rest(FAILED_STARTS.load(Ordering::Relaxed)) => return Err(format!("Tor did not start: {e}")),
         State::Off | State::Failed(..) => {}
     }
     let dir = super::data_dir().ok_or("Tor: no folder yet")?.join("tor");
@@ -92,6 +99,7 @@ pub(super) fn door(host: &str, port: u16) -> Result<SocketAddr, String> {
             move || {
                 let ran = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(&dir, goal)));
                 if ran.is_err() {
+                    FAILED_STARTS.fetch_add(1, Ordering::Relaxed);
                     *self::state() = State::Failed(Instant::now(), "stopped by a fault".into());
                 }
             }
@@ -101,8 +109,13 @@ pub(super) fn door(host: &str, port: u16) -> Result<SocketAddr, String> {
     Err("Tor is starting".into())
 }
 
+fn rest(failed_starts: u32) -> Duration {
+    (REST * 2u32.pow(failed_starts.saturating_sub(1).min(10))).min(LONGEST_REST)
+}
+
 /// Another network: what failed there may work here.
 pub(super) fn network_changed() {
+    FAILED_STARTS.store(0, Ordering::Relaxed);
     let mut state = state();
     if matches!(*state, State::Failed(..)) {
         *state = State::Off;
@@ -150,6 +163,7 @@ fn run(dir: &Path, goal: (String, u16)) {
                 native_log::info("reachability", format!("Tor is ready, {}, after {secs} s", name(entrance)));
                 let _ = std::fs::write(&note, name(entrance));
                 FAILURES.store(0, Ordering::Relaxed);
+                FAILED_STARTS.store(0, Ordering::Relaxed);
                 *state() = State::Ready(door, client, runtime.handle().clone());
                 // Whoever waited need not find out once more that the other ways are blocked.
                 for ((host, port), _) in std::mem::take(&mut *asked()) {
@@ -175,7 +189,9 @@ fn run(dir: &Path, goal: (String, u16)) {
             return;
         }
     }
-    native_log::warn("reachability", format!("Tor did not start: {last}"));
+    let failed = FAILED_STARTS.fetch_add(1, Ordering::Relaxed) + 1;
+    let pause = rest(failed).as_secs();
+    native_log::warn("reachability", format!("Tor did not start: {last}; next try after {pause} s"));
     *state() = State::Failed(Instant::now(), last);
 }
 
@@ -224,7 +240,8 @@ async fn start(
             }
         }
     };
-    tokio::time::timeout(NO_PROGRESS, proof).await.map_err(|_| "no way through")?;
+    let longest = if entrance == Some(Disguise::Meek) { WAY_THROUGH_MEEK } else { WAY_THROUGH };
+    tokio::time::timeout(longest, proof).await.map_err(|_| "no way through")?;
     let door = open_door(client.clone()).await.map_err(|e| e.to_string())?;
     Ok((client, door))
 }
@@ -326,6 +343,12 @@ async fn open_door(client: Client) -> std::io::Result<SocketAddr> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn failed_starts_are_repeated_at_growing_distances() {
+        let secs = [1, 2, 3, 4, 5, 6, 40].map(|failed| rest(failed).as_secs());
+        assert_eq!(secs, [30, 60, 120, 240, 480, 480, 480]);
+    }
 
     /// Not for every run: it uses the real Tor network and our live servers, like one visitor.
     /// `cargo test -p ghalbol_core --lib real_tor -- --ignored --nocapture`

@@ -29,6 +29,8 @@ pub struct RemotePeer {
     /// Key for the inner layer of calls; `None` from an app that does not send one. Nobody on the
     /// way can take it out: it is in the encrypted handshake payload of the proven identity.
     pub transport_pk: Option<[u8; 32]>,
+    /// Their calls take Tor, see [`crate::reachability::patience`]. Older apps don't say it.
+    pub slow: bool,
 }
 
 impl ConnectNoiseSession {
@@ -203,6 +205,7 @@ fn build_identity_proof(
         "identity_wire": wire,
         "sig_hex": hex::encode(sig),
         "transport_x25519_hex": hex::encode(transport_pk),
+        "slow": crate::reachability::calls_take_tor(),
     })
     .to_string())
 }
@@ -248,6 +251,7 @@ fn verify_remote_proof(
     Ok(RemotePeer {
         identity_wire: wire.to_string(),
         transport_pk,
+        slow: v.get("slow").and_then(|x| x.as_bool()) == Some(true),
     })
 }
 

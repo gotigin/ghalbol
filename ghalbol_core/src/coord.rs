@@ -119,6 +119,8 @@ const WARM_ANSWER_WAIT_SOCKS: Duration = Duration::from_secs(10);
 /// only just made, and every second without an answer is a second of silence. The first request
 /// goes on waiting, so a slow network costs nothing but the second one.
 const CALL_ASK_AGAIN: Duration = Duration::from_millis(1200);
+/// The same through Tor. A kept connection that died there would hold the call up for ten seconds.
+const CALL_ASK_AGAIN_SOCKS: Duration = Duration::from_secs(4);
 /// Pause between direct tries while another way is looked for.
 const DIRECT_AGAIN: Duration = Duration::from_secs(2);
 const CALL_ASKS: usize = 3;
@@ -463,6 +465,7 @@ impl CoordHttpClient {
     fn ask_in_call(
         &self,
         build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+        again_after: Duration,
     ) -> Result<reqwest::blocking::Response, Unanswered> {
         // Only puts requests together, and sends none.
         static WRITER: LazyLock<Option<reqwest::blocking::Client>> =
@@ -488,7 +491,7 @@ impl CoordHttpClient {
                 });
                 asked += 1;
             }
-            let wait = if asked < CALL_ASKS { CALL_ASK_AGAIN } else { ASK_LIMIT };
+            let wait = if asked < CALL_ASKS { again_after } else { ASK_LIMIT };
             match answers.recv_timeout(wait) {
                 Ok(Err(e)) => {
                     failed += 1;
@@ -509,10 +512,10 @@ impl CoordHttpClient {
         &self,
         build: impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
     ) -> Result<reqwest::blocking::Response, String> {
-        // Tor takes seconds for every answer.
-        let quick = crate::reachability::way(&self.host).socks().is_none();
-        let answer = if quick && crate::p2p::call_active::snapshot().is_some() {
-            self.ask_in_call(&build)
+        let answer = if crate::p2p::call_active::snapshot().is_some() {
+            // Tor takes seconds for every answer.
+            let through_tor = crate::reachability::way(&self.host).socks().is_some();
+            self.ask_in_call(&build, if through_tor { CALL_ASK_AGAIN_SOCKS } else { CALL_ASK_AGAIN })
         } else {
             self.ask(&build, true)
         };
@@ -1003,7 +1006,7 @@ mod tests {
         let url = format!("{base}/health");
         let ask = || {
             let began = Instant::now();
-            let answer = client.ask_in_call(&|http| http.get(&url));
+            let answer = client.ask_in_call(&|http| http.get(&url), super::CALL_ASK_AGAIN);
             assert!(answer.is_ok_and(|a| a.status().is_success()));
             began.elapsed()
         };
@@ -1027,7 +1030,7 @@ mod tests {
         first.text().unwrap();
         old_are_silent.store(true, Ordering::SeqCst);
         let began = Instant::now();
-        assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());
+        assert!(client.ask_in_call(&|http| http.get(&url), super::CALL_ASK_AGAIN).is_ok());
         assert!((CALL_ASK_AGAIN..WARM_ANSWER_WAIT).contains(&began.elapsed()));
         assert_eq!(connections.load(Ordering::SeqCst), 2);
     }

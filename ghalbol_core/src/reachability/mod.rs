@@ -28,6 +28,9 @@ pub use unnamed::remember;
 pub(crate) use unnamed::tls_without_name;
 pub use ws::{Counted, dial_direct, dial_tor, dial_unnamed, upgrade, upgrade_unnamed};
 
+use std::collections::BTreeSet;
+use std::sync::Mutex;
+
 use classify::classify_direct_failure;
 
 use crate::flow_log;
@@ -37,6 +40,12 @@ use crate::p2p::network_transport::os_network_snapshot;
 /// Another way to `host:port`, after the usual one failed in a way that looks like a block. The
 /// caller takes it, and calls [`took`] when it worked. Blocking, for up to half a minute.
 pub fn other_way(host: &str, port: u16) -> Result<Way, String> {
+    // Found while the caller still waited for the usual one.
+    if let now @ Way::Tor(door) = way(host)
+        && key_for(door).is_some()
+    {
+        return Ok(now);
+    }
     if let Some(addr) = unnamed::find(host, port) {
         return Ok(Way::Unnamed(addr));
     }
@@ -53,6 +62,17 @@ pub async fn other_way_async(host: String, port: u16) -> Result<Way, String> {
     tokio::task::spawn_blocking(move || other_way(&host, port))
         .await
         .map_err(|e| format!("other way: {e}"))?
+}
+
+/// Waits until `host` is reached in another way than the usual one and `failed`.
+pub async fn another_way(host: &str, failed: Way) -> Way {
+    loop {
+        let now = way(host);
+        if now != Way::Direct && now != failed {
+            return now;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+    }
 }
 
 /// `way` has just led to `host`.
@@ -81,8 +101,32 @@ pub fn calls_take_tor() -> bool {
 
 /// How long a call waits for something that takes `usual` without Tor. Tor pauses for seconds, and
 /// a new connection through it takes longer than the pause.
+///
+/// Both devices wait longer when one of them takes Tor: the other one would otherwise replace a
+/// connection that only pauses, and could not be told about the new one during the pause.
 pub(crate) fn patience(usual: std::time::Duration) -> std::time::Duration {
-    if calls_take_tor() { usual * 3 } else { usual }
+    if calls_take_tor() || peer_of_call_is_slow() { usual * 3 } else { usual }
+}
+
+/// The people whose present connection to us goes through Tor on their side.
+static SLOW_PEERS: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
+
+/// With every new connection to `peer`.
+pub(crate) fn note_peer(peer: &str, slow: bool) {
+    let mut peers = SLOW_PEERS.lock().unwrap_or_else(|e| e.into_inner());
+    if slow {
+        peers.insert(peer.to_string());
+    } else {
+        peers.remove(peer);
+    }
+}
+
+fn peer_of_call_is_slow() -> bool {
+    let peers = SLOW_PEERS.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    !peers.is_empty()
+        && crate::p2p::call_active::snapshot()
+            .and_then(|call| crate::connect::types::session_peer_from_identity_wire(&call.peer_public_key_hex).ok())
+            .is_some_and(|peer| peers.contains(&peer))
 }
 
 /// The device is in another network, which may block other things or nothing.

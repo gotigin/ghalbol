@@ -104,15 +104,30 @@ async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<(DeliveryWs, Way
             Err(e) => native_log::warn("delivery", format!("{way:?} failed ({e}); trying direct")),
         }
     }
+    // Tor may become ready at any time. A silent try on the usual way is then not worth waiting for.
+    tokio::select! {
+        biased;
+        ws = open_ws_usual(&host, port, url, arrived) => ws,
+        new = reachability::another_way(&host, way) => Ok((open_ws_on(new, url, arrived).await?, new)),
+    }
+}
+
+/// On the usual way, and on another one if it looks blocked.
+async fn open_ws_usual(
+    host: &str,
+    port: u16,
+    url: &str,
+    arrived: &Arc<AtomicU64>,
+) -> Result<(DeliveryWs, Way), String> {
     let err = match open_ws_on(Way::Direct, url, arrived).await {
         Ok(ws) => {
-            reachability::direct_works(&host);
+            reachability::direct_works(host);
             return Ok((ws, Way::Direct));
         }
         Err(e) => e,
     };
     // On a weak line the next direct try often works. It must not wait for the search.
-    let other = open_ws_on_other_way(&host, port, url, arrived, err);
+    let other = open_ws_on_other_way(host, port, url, arrived, err);
     let direct = open_ws_on(Way::Direct, url, arrived);
     tokio::pin!(other, direct);
     let ws = tokio::select! {
@@ -125,7 +140,7 @@ async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<(DeliveryWs, Way
             Err(_) => return other.await,
         },
     };
-    reachability::direct_works(&host);
+    reachability::direct_works(host);
     Ok((ws, Way::Direct))
 }
 
@@ -921,14 +936,23 @@ pub(crate) struct TextUpload {
     pub written_at_ms: i64,
 }
 
+/// A connection through Tor stays open this long for the next text: a new one takes seconds there,
+/// by meek more than ten. Shorter than the minute in which the server expects the next upload.
+const KEPT_FOR_NEXT_TEXT: Duration = Duration::from_secs(40);
+/// What arrives in that time is for the worker's connection, and comes there too. No more than this
+/// may come twice.
+const KEPT_AT_MOST_BYTES: u64 = 64 * 1024;
+/// A kept connection may have died without a sign. Then the text goes again on a new one.
+const KEPT_ANSWER: Duration = Duration::from_secs(30);
+
 /// Upload texts for one person over one short-lived connection, one after another. `next` gives
-/// the text to send; `done` gets its result and says whether to go on. An error when connecting
-/// belongs to the first text.
+/// the text to send, and is told whether it will be asked again if there is none; `done` gets the
+/// result and says whether to go on. An error when connecting belongs to the first text.
 pub(crate) fn blocking_upload_texts(
     url: &str,
     recipient_wire: &str,
-    mut next: impl FnMut() -> Option<TextUpload> + Send + 'static,
-    mut done: impl FnMut(TextUpload, Result<Value, String>) -> bool + Send + 'static,
+    next: impl FnMut(bool) -> Option<TextUpload> + Send + 'static,
+    done: impl FnMut(TextUpload, Result<Value, String>) -> bool + Send + 'static,
 ) -> Result<(), String> {
     let ws_url = ws_url_from_base(url);
     let recipient_wire = recipient_wire.to_string();
@@ -940,22 +964,88 @@ pub(crate) fn blocking_upload_texts(
             .build()
             .map_err(|e| format!("tokio: {e}"))?;
         rt.block_on(async {
-            let mut session = connect_and_auth(&ws_url, &ident, None).await;
-            while let Some(t) = next() {
-                let sent = match &mut session {
-                    Ok(s) => {
-                        s.upload_text(&ident, &t.message_id, &recipient_wire, &t.text, t.about.as_ref(), t.written_at_ms, None)
-                            .await
-                    }
-                    Err(e) => Err(e.clone()),
-                };
-                if !done(t, sent) {
-                    break;
-                }
-            }
+            let session = connect_and_auth(&ws_url, &ident, None).await;
+            let through_tor = session.as_ref().is_ok_and(|s| s.way.socks().is_some());
+            let kept = if through_tor { KEPT_FOR_NEXT_TEXT } else { Duration::ZERO };
+            send_texts(session, &ws_url, &ident, &recipient_wire, kept, next, done).await;
         });
         Ok(())
     })
+}
+
+pub(crate) async fn send_texts(
+    mut session: Result<DeliverySession, String>,
+    ws_url: &str,
+    ident: &crate::DecryptedIdentity,
+    recipient_wire: &str,
+    kept: Duration,
+    mut next: impl FnMut(bool) -> Option<TextUpload>,
+    mut done: impl FnMut(TextUpload, Result<Value, String>) -> bool,
+) {
+    let mut longest = Duration::MAX;
+    loop {
+        let keep = !kept.is_zero() && session.is_ok();
+        let mut text = next(keep);
+        if text.is_none() && keep {
+            longest = KEPT_ANSWER;
+            text = match &mut session {
+                Ok(s) => next_text_on(s, ws_url, ident, kept, &mut next).await,
+                Err(_) => None,
+            };
+            if text.is_none() {
+                // Written in this very moment: not on a connection that was just given up.
+                if let Some(late) = next(false) {
+                    done(late, Err("the connection was no longer kept".into()));
+                }
+                return;
+            }
+        }
+        let Some(t) = text else { return };
+        let sent = match &mut session {
+            Ok(s) => {
+                let upload =
+                    s.upload_text(ident, &t.message_id, recipient_wire, &t.text, t.about.as_ref(), t.written_at_ms, None);
+                tokio::time::timeout(longest, upload)
+                    .await
+                    .unwrap_or_else(|_| Err("no answer on the kept connection".into()))
+            }
+            Err(e) => Err(e.clone()),
+        };
+        if !done(t, sent) {
+            return;
+        }
+    }
+}
+
+/// The next text within `kept`; `None` once `session` is of no use for one any more.
+async fn next_text_on(
+    session: &mut DeliverySession,
+    ws_url: &str,
+    ident: &crate::DecryptedIdentity,
+    kept: Duration,
+    next: &mut impl FnMut(bool) -> Option<TextUpload>,
+) -> Option<TextUpload> {
+    let until = std::time::Instant::now() + kept;
+    let (arrived, doubts) = (session.arrived(), crate::background::doubts());
+    let whose = ident.identity_wire();
+    loop {
+        let same_account = unlocked_identity_clone().is_ok_and(|now| now.identity_wire() == whose);
+        if !same_account
+            || std::time::Instant::now() >= until
+            || session.arrived() - arrived > KEPT_AT_MOST_BYTES
+            || crate::background::doubts() != doubts
+            || session.has_a_better_way(ws_url)
+        {
+            return None;
+        }
+        if let Some(t) = next(true) {
+            return Some(t);
+        }
+        // Not confirmed here, so the worker's connection keeps what comes.
+        if let Ok(Err(_)) = tokio::time::timeout(Duration::from_millis(200), session.recv_push()).await {
+            return None;
+        }
+    }
 }
 
 pub fn blocking_upload_voice(
