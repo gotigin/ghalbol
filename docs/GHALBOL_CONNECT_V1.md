@@ -243,13 +243,21 @@ A call also ends when the other side goes away without a hangup:
   answer (`peer_session_lost`): the peer's app or
   network is gone. Muted peers still send packets, and a lost network has time to come back. The call screen says
   "Connecting" after 2 seconds. A direct path that is silent for 1.5 seconds is set aside: media goes
-  through the server until packets arrive on it again.
+  through the server until it works again. Silent means that the peer confirms nothing of what we send. Packets that
+  arrive prove nothing: back in the peer's Wi-Fi, they still come over the mobile network for a while,
+  and ours already get lost.
 - Our own audio session stopped without being asked to, or the sound device did not start
   (`media_failed`). A hangup is sent and the
   call ends here too, so neither side stays on the call screen.
 
 A network change during a call (`run_connect_upkeep`, `call_direct::receive`):
 
+- When this device has other addresses than while the path last worked, and the path has been silent for 3 seconds on the
+  connecting side (it may move by itself, QUIC migration) or 1.5 seconds on the other, the attempt ends and the next one
+  starts at once. The peer joins it as soon as the new offer arrives.
+- The lookup of our servers' names may hang for 5 seconds and more right after the change, although the new network
+  works. After half a second the addresses that the same run found before are used (`coord_dial::look_up`,
+  TRANSPORT.md "Caching policy").
 - After 3 seconds in which nothing arrived, the call's session is closed although it still looks
   open: nothing reports that its TCP connection went with the old network. A new one is asked for
   at once. It has 6 seconds to bring the voice back before it is replaced as well.

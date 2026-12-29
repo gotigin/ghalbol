@@ -407,6 +407,8 @@ Each URL is **HTTP(S) presence + bridge WSS on the same host**. Coord may name a
 
 **Two exceptions**, both only for the time when our servers are blocked: `server_addresses`, the last address of our server that worked (used only after a full certificate check, never before the usual lookup; a stale one costs one failed attempt), and `tor/`, Tor's public list of its servers with its own expiry dates.
 
+**In memory:** `coord_dial::look_up` keeps the last DNS answer for our servers' names until the app ends. It is used only when a lookup fails or takes more than half a second, as right after a change of the network. DNS is asked every time, and a late answer replaces the kept one. The certificate is checked as always.
+
 **Forbidden:** upkeep LAN re-dial from frozen port lists; UI routing caches.
 
 ---

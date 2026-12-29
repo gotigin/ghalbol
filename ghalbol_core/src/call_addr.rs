@@ -164,10 +164,12 @@ pub async fn servers() -> Option<[SocketAddr; 2]> {
         let IpAddr::V4(v4) = server.ip() else { return None };
         return Some(PORTS.map(|p| SocketAddr::new(IpAddr::V6(v4.to_ipv6_mapped()), p)));
     }
-    let found = tokio::time::timeout(Duration::from_secs(2), tokio::net::lookup_host((host, PORTS[0])))
+    let lookup = tokio::task::spawn_blocking(move || crate::coord_dial::look_up(&host, PORTS[0]));
+    let found = tokio::time::timeout(Duration::from_secs(2), lookup)
         .await
         .ok()?
         .ok()?
+        .into_iter()
         .find_map(|a| match a.ip() {
             IpAddr::V4(v4) => Some(IpAddr::V6(v4.to_ipv6_mapped())),
             IpAddr::V6(_) => None,
