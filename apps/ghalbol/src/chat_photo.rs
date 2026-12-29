@@ -262,6 +262,19 @@ fn chat_size(picture: Option<DVec2>, widest: f64) -> DVec2 {
 }
 
 impl ChatPhoto {
+    /// `words` in the middle of `rect`, row by row: a turtle here would be moved along with what the
+    /// page around it puts in its middle.
+    fn say(&mut self, cx: &mut Cx2d, rect: Rect, words: &str) {
+        let room = (rect.size.x - 2.0 * WORDS_BESIDE).max(1.0) as f32;
+        let text = self.draw_words.layout(cx, 0.0, 0.0, Some(room), true, Align::default(), words);
+        let top = rect.pos.y + (rect.size.y - f64::from(text.size_in_lpxs.height)) * 0.5;
+        for row in &text.rows {
+            let left = rect.pos.x + (rect.size.x - f64::from(row.width_in_lpxs)) * 0.5;
+            let above = f64::from(row.origin_in_lpxs.y - row.ascender_in_lpxs);
+            self.draw_words.draw_abs(cx, dvec2(left, top + above), row.text.trim());
+        }
+    }
+
     pub fn show(&mut self, cx: &mut Cx, path: &str) {
         self.path = path.to_string();
         self.draw_bg.redraw(cx);
@@ -334,14 +347,7 @@ impl Widget for ChatPhoto {
         let rect = if failed && self.full { middle_of(rect, LOADING_SIZE) } else { rect };
         self.draw_bg.draw_abs(cx, rect);
         if failed && !self.tile {
-            let place = Walk { abs_pos: Some(rect.pos), ..Walk::fixed(rect.size.x, rect.size.y) };
-            let beside = Inset { left: WORDS_BESIDE, top: WORDS_BESIDE, right: WORDS_BESIDE, bottom: WORDS_BESIDE };
-            let layout = Layout { padding: beside, align: Align { x: 0.5, y: 0.5 }, ..Layout::flow_down() };
-            cx.begin_turtle(place, layout);
-            cx.begin_turtle(Walk::fill_fit(), Layout::flow_right_wrap());
-            self.draw_words.draw_walk(cx, Walk::fill_fit(), Align { x: 0.5, y: 0.0 }, &crate::i18n::tr("err_picture"));
-            cx.end_turtle();
-            cx.end_turtle();
+            self.say(cx, rect, &crate::i18n::tr("err_picture"));
         }
         DrawStep::done()
     }
