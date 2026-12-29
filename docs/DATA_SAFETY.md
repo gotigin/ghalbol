@@ -43,6 +43,8 @@ Version 1.2.1 changes no answer (1.2.0 was never on Google Play):
 - **Question about a newer version** goes to the Play Store app on the phone. **Spoken steps of a call** use only voices that need no internet.
 - No new Android permission.
 
+Version 1.2.2 changes no answer either: it only changes how notices open the right chat.
+
 Device or other IDs: the identity is a local key pair. The public key is registered for presence. We do not use the Android advertising ID.
 
 ## Copies of the account in the form
