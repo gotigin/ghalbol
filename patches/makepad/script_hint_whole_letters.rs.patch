@@ -1,0 +1,31 @@
+--- a/platform/script/src/suggest.rs
++++ b/platform/script/src/suggest.rs
+@@ -87,7 +87,7 @@ pub fn format_value_brief(heap: &ScriptHeap, value: ScriptValue) -> String {
+     // Handle inline strings
+     if let Some(s) = value.as_inline_string(|s| s.to_string()) {
+         let truncated = if s.len() > 12 {
+-            format!("{}...", &s[..12])
++            format!("{}...", &s[..s.floor_char_boundary(12)])
+         } else {
+             s
+         };
+@@ -99,7 +99,7 @@ pub fn format_value_brief(heap: &ScriptHeap, value: ScriptValue) -> String {
+         if let Some(str_data) = &heap.strings[s] {
+             let s = &str_data.string.0;
+             let truncated = if s.len() > 12 {
+-                format!("{}...", &s[..12])
++                format!("{}...", &s[..s.floor_char_boundary(12)])
+             } else {
+                 s.to_string()
+             };
+--- a/platform/script/src/vm.rs
++++ b/platform/script/src/vm.rs
+@@ -452,7 +452,7 @@ pub fn format_object_for_error(&self, obj: ScriptObject) -> String {
+             .to_debug_string(obj.into(), &mut recur, &mut out, false, 0);
+         // Truncate if too long
+         if out.len() > 200 {
+-            out.truncate(197);
++            out.truncate(out.floor_char_boundary(197));
+             out.push_str("...");
+         }
+         out

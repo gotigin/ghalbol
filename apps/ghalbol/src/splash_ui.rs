@@ -1790,7 +1790,6 @@ script_mod! {
                                 }
                                 invite_note_lbl := Selectable{
                                     width: Fill
-                                    visible: false
                                     text: ""
                                     draw_text.color: look.soft
                                 }
@@ -1842,7 +1841,6 @@ script_mod! {
                                 save_display_name_button := StackSecondaryBtn{ text: "Save display name" }
                                 settings_note_lbl := Selectable{
                                     width: Fill
-                                    visible: false
                                     text: ""
                                     draw_text.color: look.soft
                                 }

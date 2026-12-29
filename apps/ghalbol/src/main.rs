@@ -572,6 +572,10 @@ impl AppMain for App {
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
                     languages: []
+                    lang_code: ""
+                    // The page over the chat list.
+                    sheet_title: ""
+                    sheet_body: ""
                     // Several accounts with the typed password.
                     accounts: []
                     account: ""
@@ -979,3 +983,66 @@ impl App {
     }
 }
 
+#[cfg(test)]
+mod screen_words {
+    use super::*;
+
+    /// The screens as they are drawn from the code, without a window.
+    fn screens() -> (Cx, App) {
+        let mut cx = Cx::new(Box::new(|_, _| {}));
+        cx.init_cx_os();
+        let app = cx.with_vm(|vm| {
+            let value = App::script_mod(vm);
+            App::script_from_value(vm, value)
+        });
+        (cx, app)
+    }
+
+    /// Between light and dark, and when the device is turned or its display size changes. Before this
+    /// was repaired the app stopped here in Urdu, Tamil, Bengali, Russian and others.
+    #[test]
+    fn the_screens_are_read_again_in_every_language() {
+        let (mut cx, mut app) = screens();
+        for code in ghalbol_core::i18n::pack_codes() {
+            app.lang = code.into();
+            app.apply_language(&mut cx);
+            for how in [Apply::ScriptReapply, Apply::Rebake] {
+                cx.with_vm(|vm| {
+                    let value = vm.with_reload(App::script_mod);
+                    app.script_apply(vm, &how, &mut Scope::empty(), value);
+                });
+            }
+        }
+    }
+
+    /// The screens are read again before some pages were ever open: a word they look for must be there.
+    #[test]
+    fn every_word_the_screens_read_is_there_from_the_start() {
+        let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let mut names = std::collections::BTreeSet::new();
+        for path in std::fs::read_dir(folder).unwrap().map(|file| file.unwrap().path()) {
+            let is_screen = path.file_name().unwrap().to_string_lossy().starts_with("splash_");
+            let code = std::fs::read_to_string(&path).unwrap();
+            for (at, found) in code.match_indices(if is_screen { "state." } else { "mod.state." }) {
+                let rest = &code[at + found.len()..];
+                let end = rest.find(|c: char| !c.is_ascii_lowercase() && c != '_').unwrap_or(rest.len());
+                names.insert(rest[..end].to_string());
+            }
+        }
+        names.remove("");
+        assert!(names.contains("sheet_title") && names.contains("t_no_reply") && names.len() > 40, "{names:?}");
+
+        let (mut cx, _app) = screens();
+        cx.with_vm(|vm| {
+            let state = script_eval!(vm, { mod.state }).as_object().unwrap();
+            let missing: Vec<_> = names
+                .into_iter()
+                .filter(|name| {
+                    let word = vm.bx.heap.value(state, LiveId::from_str(name).into(), NoTrap);
+                    word.is_nil() || word.is_err()
+                })
+                .collect();
+            assert!(missing.is_empty(), "not in mod.state at the start: {missing:?}");
+        });
+    }
+}

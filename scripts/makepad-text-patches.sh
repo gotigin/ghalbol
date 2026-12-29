@@ -31,6 +31,8 @@ MAKEPAD_TEXT_PATCHES=(
   read_only_text_whole
   # No thin coloured lines around an emoji once many different ones have been shown.
   color_glyph_clean_edge
+  # Looking for a missing value does not stop the app because its hint cuts a letter in two.
+  script_hint_whole_letters
   # Not text: a click on a notice brings the window to the front (Linux, Wayland and X11).
   linux_raise_window
   # Not text: the app opens on a computer without a graphics card that fits (virtual, remote).
@@ -79,7 +81,7 @@ ensure_makepad_text_patches() {
   stamp="$(cargo_target_dir)/.makepad-text-patches$(IFS=; echo "$*")-$(
     cd "$root/patches/makepad" && cat "${MAKEPAD_TEXT_PATCHES[@]/%/.rs.patch}" | git hash-object --stdin | cut -c1-12)"
   if [[ ! -f "$stamp" ]]; then
-    cargo clean --manifest-path "$root/Cargo.toml" -p makepad-draw -p makepad-platform "$@" || return 1
+    cargo clean --manifest-path "$root/Cargo.toml" -p makepad-draw -p makepad-platform -p makepad-script "$@" || return 1
     mkdir -p "$(dirname "$stamp")"
     touch "$stamp"
   fi
