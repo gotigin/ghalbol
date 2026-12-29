@@ -73,6 +73,21 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Website: `https://ghalbol.com`
 - Email: support@gotigin.com
 
+## Release notes (v1.2.2 build 16)
+
+At most 500 characters. They repeat the main points of 1.2.1, because many people update straight from 1.1.1.
+
+GhalBol 1.2.2:
+- Fixed: tapping a message notification always opens the right chat
+
+Also new since version 1.2:
+- If a network blocks GhalBol, it finds another way by itself: very, very hard to block
+- Calls ring also when GhalBol is closed. Swipe or tap to answer, then add video
+- Voice calls start at your ear, and you hear the other phone ringing
+- Louder voice messages
+- Choose when to ask for your password
+- Starts in your phone's language
+
 ## Release notes (v1.2.1 build 15)
 
 At most 500 characters. They cover everything since 1.1.1, because 1.2.0 was never on Google Play.
