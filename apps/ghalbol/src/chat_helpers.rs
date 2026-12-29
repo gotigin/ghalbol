@@ -108,7 +108,7 @@ pub(crate) fn normalize_availability_status(raw: &str) -> Option<String> {
     }
     const MAX: usize = 64;
     if t.len() > MAX {
-        t.truncate(MAX);
+        t.truncate(t.floor_char_boundary(MAX));
         while !t.is_empty() && t.ends_with(' ') {
             t.pop();
         }
@@ -923,6 +923,8 @@ pub(crate) mod bubble_tests {
         let out = super::normalize_availability_status(&long).unwrap();
         assert!(out.len() <= 64);
         assert_eq!(super::normalize_availability_status("   "), None);
+        // Letters of three bytes: not cut in the middle of one.
+        assert_eq!(super::normalize_availability_status(&"क".repeat(40)), Some("क".repeat(21)));
     }
 
     #[test]
