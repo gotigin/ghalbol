@@ -357,7 +357,7 @@ impl App {
             (ids!(call_not_heard_button), !incoming && self.call.mic_refused && over.is_none()),
             (ids!(mute_button), !incoming && over.is_none()),
             (ids!(call_camera_button), !incoming && over.is_none()),
-            (ids!(speaker_button), !incoming && over.is_none()),
+            (ids!(speaker_button), !incoming && over.is_none() && host::speaker_has_a_choice()),
         ] {
             let widget = self.ui.widget(cx, id);
             if widget.visible() != shown {
@@ -381,10 +381,11 @@ impl App {
         if refused {
             self.ui.button(cx, ids!(call_not_heard_button)).set_text(cx, &i18n::tr("call_not_heard"));
         }
+        let speaker_on = host::speaker_on();
         let buttons = [
             (ids!(mute_button), if self.mic_muted || refused { ("\u{f131}", "unmute") } else { ("\u{f130}", "mute") }, self.mic_muted || refused),
             (ids!(call_camera_button), camera_face(&view), view.video && !view.camera_on),
-            (ids!(speaker_button), if self.speaker_on { ("\u{f028}", "speaker") } else { ("\u{f6a9}", "speaker_off") }, !self.speaker_on),
+            (ids!(speaker_button), if speaker_on { ("\u{f028}", "speaker") } else { ("\u{f6a9}", "speaker_off") }, !speaker_on),
             (ids!(end_call_button), if over.is_some() { ("\u{f060}", "back") } else { ("\u{f3dd}", if incoming { "decline" } else { "end_call" }) }, false),
             (ids!(accept_call_button), (if view.video { "\u{f03d}" } else { "\u{f095}" }, "accept"), false),
         ];
@@ -619,9 +620,8 @@ impl App {
             self.after_call_button(cx, done);
         }
         if self.ui.call_button(cx, ids!(speaker_button)).clicked(actions) {
-            let on = !self.speaker_on;
-            let done = host::set_speaker(on).map(|()| self.speaker_on = on);
-            self.after_call_button(cx, done);
+            host::set_speaker(!host::speaker_on());
+            self.after_call_button(cx, Ok(()));
         }
         if self.ui.call_button(cx, ids!(call_camera_button)).clicked(actions) {
             let view = &self.call.view;

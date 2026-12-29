@@ -253,7 +253,6 @@ pub struct App {
     #[rust]
     mic_muted: bool,
     #[rust]
-    speaker_on: bool,
     #[rust]
     call_open: bool,
     /// What goes on once Android's question about the microphone or camera is answered.
@@ -679,7 +678,6 @@ impl App {
             self.begin_new_account();
             #[cfg(not(target_os = "android"))]
             ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
-            self.speaker_on = host::speaker_on();
             self.roster_ver = u64::MAX;
             #[cfg(target_os = "android")]
             if look::install_android_context() {

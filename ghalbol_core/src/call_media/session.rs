@@ -225,7 +225,7 @@ pub async fn run_media_session(
                     voice.mix(stage, &mut out);
                 }
                 #[cfg(not(target_os = "android"))]
-                if !crate::call_media::desktop_speaker_on() {
+                if !crate::call_media::loudspeaker_on() {
                     out.fill(0);
                 }
                 aec.observe_playout(&out);
@@ -287,7 +287,7 @@ async fn play_end_tone(tone: &mut DialTone, audio: &mut AudioStreams, call_id: &
                 return;
             }
             #[cfg(not(target_os = "android"))]
-            if !crate::call_media::desktop_speaker_on() {
+            if !crate::call_media::loudspeaker_on() {
                 out.fill(0);
             }
             let _ = audio.playout_tx.try_send(out.clone());

@@ -76,6 +76,9 @@ public final class GhalbolCallActivity extends Activity {
 
     private static native void setSpeaker(boolean on);
 
+    /** 0: off, 1: on, 2: there is nothing to choose. */
+    private static native int speakerState();
+
     private static native void setMuted(boolean muted);
 
     // ---- Ringing, called from Rust on any thread ----
@@ -481,7 +484,6 @@ public final class GhalbolCallActivity extends Activity {
     private Button mSpeaker;
     private String[] mWords = {};
     private boolean mMuted;
-    private boolean mSpeakerOn;
     private boolean mAnswering;
     /** The account is closed: nothing is known of the call but that there is one. */
     private boolean mClosed;
@@ -601,15 +603,7 @@ public final class GhalbolCallActivity extends Activity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        mSpeakerOn = !mSpeakerOn;
-                        final boolean on = mSpeakerOn;
-                        inBackground(
-                                new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        setSpeaker(on);
-                                    }
-                                });
+                        setSpeaker(speakerState() == 0);
                         paint(CONNECTED);
                     }
                 });
@@ -650,7 +644,6 @@ public final class GhalbolCallActivity extends Activity {
         }
         mWords = words;
         mMuted = false;
-        mSpeakerOn = false;
         mAnswering = false;
         mConnectedAt = 0;
         // The last call let the screen go dark.
@@ -724,15 +717,17 @@ public final class GhalbolCallActivity extends Activity {
 
     private void paint(int state) {
         boolean connected = state == CONNECTED;
+        // Headsets come and go, and a call can become a video call.
+        int speaker = connected ? speakerState() : 0;
         mAccept.setText(mWords[0]);
         mAccept.setVisibility(connected ? View.GONE : View.VISIBLE);
         mAccept.setEnabled(!mAnswering);
         mDecline.setText(connected ? mWords[2] : mWords[1]);
         mMute.setText(
                 microphoneRefused(this) ? mWords[8] : mMuted ? mWords[4] : mWords[3]);
-        mSpeaker.setText(mSpeakerOn ? mWords[5] : mWords[6]);
+        mSpeaker.setText(speaker == 1 ? mWords[5] : mWords[6]);
         mMute.setVisibility(connected ? View.VISIBLE : View.GONE);
-        mSpeaker.setVisibility(connected ? View.VISIBLE : View.GONE);
+        mSpeaker.setVisibility(connected && speaker != 2 ? View.VISIBLE : View.GONE);
         if (connected && mConnectedAt > 0) {
             long s = (android.os.SystemClock.elapsedRealtime() - mConnectedAt) / 1000;
             mTitle.setText(android.text.format.DateUtils.formatElapsedTime(s));

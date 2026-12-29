@@ -398,16 +398,6 @@ async fn process_one(
         OutboundCmd::CallMediaSetMicMuted { call_id, muted } => {
             session.call_media_set_mic_muted(&call_id, muted);
         }
-        OutboundCmd::CallMediaSetSpeaker {
-            call_id,
-            speaker_on,
-        } => {
-            #[cfg(not(target_os = "android"))]
-            let _ = crate::call_media::set_speakerphone(speaker_on);
-            #[cfg(target_os = "android")]
-            let _ = crate::call_media::set_speakerphone(speaker_on);
-            let _ = call_id;
-        }
         OutboundCmd::CallVideoStart {
             call_id,
             peer_public_key_hex,

@@ -587,10 +587,10 @@
 
     #[test]
     fn speaker_switch_changes_desktop_playback() {
-        set_speaker(false).unwrap();
-        assert!(!crate::call_media::desktop_speaker_on());
-        set_speaker(true).unwrap();
-        assert!(crate::call_media::desktop_speaker_on());
+        set_speaker(false);
+        assert!(!crate::call_media::loudspeaker_on());
+        set_speaker(true);
+        assert!(crate::call_media::loudspeaker_on());
     }
 
     #[test]
