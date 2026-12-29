@@ -78,7 +78,7 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 At most 500 characters. They repeat the main points of 1.2.1, because many people update straight from 1.1.1.
 
 GhalBol 1.2.2:
-- Fixed: tapping a message notification always opens the right chat
+- Fixed: tapping a notification opens the chat it is about
 
 Also new since version 1.2:
 - If a network blocks GhalBol, it finds another way by itself: very, very hard to block
