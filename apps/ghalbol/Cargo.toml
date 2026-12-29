@@ -2,7 +2,7 @@
 # Gotigin is the trademark. Links ghalbol_core in-process (Makepad 2 UI + Rust product logic).
 [package]
 name = "ghalbol_app"
-version = "1.1.1"
+version = "1.2.0"
 edition = "2024"
 description = "GhalBol messenger — E2EE voice/video and text. Brand: GhalBol. Trademark: Gotigin."
 license = "MIT OR Apache-2.0"
@@ -16,10 +16,10 @@ build = "build.rs"
 identifier = "com.ghalbol"
 product_name = "GhalBol"
 
-# Play has version code 11 (1.1.0); each upload must be higher.
+# Play has version code 12 (1.1.1); each upload must be higher.
 [package.metadata.makepad.android]
-version_code = 12
-version_name = "1.1.1"
+version_code = 13
+version_name = "1.2.0"
 min_sdk_version = 26
 
 

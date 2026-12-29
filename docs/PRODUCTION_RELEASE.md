@@ -125,7 +125,7 @@ It also deletes `target/android` whenever the patched Makepad source differs fro
 
 Signing for Play uses cargo-makepad’s `--keystore` on `build-aab` (see `cargo makepad android --help`).
 
-**Version code:** Play has 11 (1.1.0; the Flutter app before it went up to 9). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **12 / 1.1.1**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases. On the first start after that update, `ghalbol_core/src/flutter_upgrade.rs` copies the account, settings, contacts and chats of the Flutter app from its `app_flutter/` folder into `files/` and compares the copies, so people keep them and sign in with the password they had. The old folder is deleted only after that sign-in, once every contact and message is in the encrypted stores. The test uses files that the real 1.0.1 wrote (`ghalbol_core/tests/data/flutter_1.0.1`).
+**Version code:** Play has 12 (1.1.1; the Flutter app went up to 9). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **13 / 1.2.0**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases. On the first start after that update, `ghalbol_core/src/flutter_upgrade.rs` copies the account, settings, contacts and chats of the Flutter app from its `app_flutter/` folder into `files/` and compares the copies, so people keep them and sign in with the password they had. The old folder is deleted only after that sign-in, once every contact and message is in the encrypted stores. The test uses files that the real 1.0.1 wrote (`ghalbol_core/tests/data/flutter_1.0.1`).
 
 After `--release`, install with:
 
