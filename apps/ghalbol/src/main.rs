@@ -282,6 +282,9 @@ pub struct App {
     /// It leaves too little room for every row of a chat.
     #[rust]
     cramped: bool,
+    /// The open chat is with somebody not added yet.
+    #[rust]
+    stranger: bool,
     /// Points of the window above the keyboard.
     #[rust]
     keyboard_free: f64,
