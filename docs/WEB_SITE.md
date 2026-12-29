@@ -346,7 +346,7 @@ page is two steps: install the app, then open the invitation.
 | **Android browser** | Google Play first. **Open in GhalBol** is an `intent:` link: it opens the app, and without the app it goes to Google Play |
 | **Browser inside another app** (WhatsApp, Instagram, any WebView) | Google Play first. Then: tap the invitation in the chat again, or copy the link for **Join**. No link into the app, because these browsers answer it with an error page |
 | **Linux** | Linux download first. **Open in GhalBol** is `ghalbol://connect/…` |
-| **iPhone, iPad, Windows, Mac** | One sentence: GhalBol does not run on this device yet; and **Copy web link** |
+| **iPhone, iPad, Windows, Mac** | One sentence: GhalBol does not run on this device yet; and **Copy web link**. The iPhone version is planned: [IPHONE_PLAN.md](IPHONE_PLAN.md) |
 | **Incomplete link** | The text of the 404 page |
 
 Rules for this page:

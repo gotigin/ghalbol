@@ -157,6 +157,12 @@ The app does not ask for `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`. Play allows tha
 
 ---
 
+## iPhone
+
+Not started. The plan and what is missing: [IPHONE_PLAN.md](IPHONE_PLAN.md).
+
+---
+
 ## P1 — Repo and servers
 
 ### P1.1 CI

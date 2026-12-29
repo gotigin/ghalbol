@@ -218,4 +218,5 @@ Linux debug data: `~/.local/share/com.ghalbol.debug/` (release: `~/.local/share/
 | `docs/COORDINATION_SERVER.md` | Coord server |
 | `docs/TRANSPORT.md` | Native transport policy |
 | `docs/REACHABILITY_PLAN.md` | Other ways to the same coord/delivery when they are blocked: without the name, Tor in the app |
+| `docs/IPHONE_PLAN.md` | iPhone version: plan and gaps, not started |
 | `docs/README.md` | Full doc index |

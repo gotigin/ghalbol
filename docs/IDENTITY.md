@@ -225,7 +225,7 @@ See `ghalbol_core/src/host.rs` and `apps/ghalbol/src/main.rs`.
 
 **Explicit export** — No silent cloud upload of keys. A copy goes out only after the person chose it, and locked.
 
-**Secure local storage (today)** — Password-derived key encrypts the identity blob on disk. On Android, optional fingerprint or face unlock wraps the app password with an AES-GCM key in Android Keystore (`setUserAuthenticationRequired`); password unlock remains available. Desktop keeps the password-encrypted keystore. iOS is not a shipping surface.
+**Secure local storage (today)** — Password-derived key encrypts the identity blob on disk. On Android, optional fingerprint or face unlock wraps the app password with an AES-GCM key in Android Keystore (`setUserAuthenticationRequired`); password unlock remains available. Desktop keeps the password-encrypted keystore. There is no iPhone version yet ([IPHONE_PLAN.md](IPHONE_PLAN.md)).
 
 **Minimal trust** — `ghalbol_coord` sees registration metadata (public key, endpoints, heartbeats), not private keys or transcript bodies.
 

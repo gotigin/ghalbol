@@ -332,7 +332,7 @@ tests.
 | **V2 Android HW codec** | **Done, the default.** `call_video/codec_mediacodec.rs` — NDK `AMediaCodec` H.264: I420 or NV12 in, Annex-B out and in, SPS/PPS with every IDR, low-latency mode where offered. Decoder output size comes from the SPS. When the hardware encoder cannot be configured, OpenH264 encodes at up to 640. Encoder and decoder have their own threads (`call_video/workers.rs`). |
 | **V2 Linux wiring** | **Done.** Native video when both peers advertise `native_v1` (Linux↔Linux, Linux↔Android, Android↔Android). |
 | **V5 QUIC** | **Done.** `call_direct.rs`: a direct `quinn` connection, one stream per frame, voice as datagrams; the same connection runs through the server where no direct path is possible or allowed; `/ghalbol/call-video` on the bridge is the last fallback. |
-| **V4 iOS** | Not started. |
+| **V4 iOS** | Not started: [IPHONE_PLAN.md](IPHONE_PLAN.md). |
 
 ### Makepad video textures and call end (Linux + Android)
 
