@@ -881,11 +881,18 @@ impl App {
             Event::Foreground | Event::Resume => {
                 // First, so that no chat counts as read.
                 self.lock_after_long_away(cx);
-                host::set_app_visible(true);
-                // A photo or file that came while the system's file picker was in front was counted
-                // as unread. The open chat is being read again.
-                self.reopen_read_gate_if_needed();
                 host::note_why_in_front();
+                // Android tells of a tapped notice between the two. The chat that was open before
+                // must not count as read when the tap is for another one.
+                if matches!(event, Event::Resume) {
+                    if self.session.is_some() && !self.ui_locked {
+                        self.open_tapped_chat(cx);
+                    }
+                    host::set_app_visible(true);
+                    // A photo or file that came while the system's file picker was in front was
+                    // counted as unread. The open chat is being read again.
+                    self.reopen_read_gate_if_needed();
+                }
                 self.look_at_microphone(cx);
                 self.look_at_copies_again(cx);
                 self.look_at_background_again(cx);
