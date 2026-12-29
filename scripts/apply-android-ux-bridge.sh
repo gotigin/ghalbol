@@ -270,6 +270,15 @@ edit "$COMPILE_RS" "the smaller library" 'fn strip_library(' perl -0pe '
 [[ "$(grep -cF 'strip_library(sdk_dir, host_os, urls, &dst_lib)?;' "$WORK/$COMPILE_RS")" == 2 ]] ||
   die "the smaller library does not fit compile.rs of $REV"
 
+# Extra files for the Play bundle that no device gets, one "folder/name:file" per line in
+# GHALBOL_BUNDLE_METADATA: the function names (build_android_app.sh).
+edit "$COMPILE_RS" "function names in the bundle" 'GHALBOL_BUNDLE_METADATA' perl -0pe '
+  s{(    let output_arg = format!\("--output=\{\}", aab_path\.display\(\)\);\n)}{$1    let metadata: Vec<String> = std::env::var("GHALBOL_BUNDLE_METADATA")\n        .unwrap_or_default()\n        .lines()\n        .map(|file| format!("--metadata-file={file}"))\n        .collect();\n    let mut bundle_args = vec![\n        "-jar",\n        bundletool.to_str().unwrap(),\n        "build-bundle",\n        &modules_arg,\n        &output_arg,\n    ];\n    bundle_args.extend(metadata.iter().map(String::as_str));\n};
+  s{&\[\n +"-jar",\n +bundletool\.to_str\(\)\.unwrap\(\),\n +"build-bundle",\n +&modules_arg,\n +&output_arg,\n +\],}{&bundle_args,};
+'
+grep -qF '&bundle_args,' "$WORK/$COMPILE_RS" ||
+  die "the function names in the bundle do not fit compile.rs of $REV"
+
 # --- 2. Patches in files that the web build changes too ------------------------------------------
 # Tried out in order on copies of the files, because a patch may build on those before it.
 TRIAL="$(mktemp -d)"

@@ -46,7 +46,7 @@ Play App Signing uses the **app signing** certificate in `sites/ghalbol/static/.
 
 `--release` / `--apk` are device or sideload builds (production env). `--aab` is the Play bundle. Artifacts land under `target/makepad-android-apk/`.
 
-**Function names.** The library in a release package has no names of functions, which makes it smaller. `--aab` also writes `target/native-debug-symbols.zip` with the whole library: upload it with the bundle, and Play shows readable crash reports. Both carry the same build ID, by which Play matches them, so the zip must come from the same build.
+**Function names.** The library in a release package has no names of functions, which makes it smaller. `--aab` puts the whole library into the bundle as well (`BUNDLE-METADATA/com.android.tools.build.debugsymbols`), as Android Studio does. Play takes it from there for readable crash reports and sends it to no device. `target/native-debug-symbols.zip` has the same library, in case Play still asks for it. Both carry the build ID of the library in the package.
 
 **Processors.** The bundle holds arm64 only. `GHALBOL_ANDROID_ABIS=aarch64,armv7,x86_64` builds one for 32-bit phones and x86 devices too. Not for the store yet: messages and calls are untested on 32-bit. The patch `arm32_no_gap_in_draw_vars` is what lets text appear there.
 
@@ -63,7 +63,7 @@ Manifest already sets `GhalbolBackupAgent` for Android's backup ([ACCOUNT_COPY.m
 3. Privacy URL https://ghalbol.com/privacy
 4. Data safety from [`DATA_SAFETY.md`](DATA_SAFETY.md)
 5. Content rating — 1:1 chat, not a public feed; not directed at children
-6. Upload the release-signed AAB at version code **greater than** the highest code already on Play, and `native-debug-symbols.zip` of the same build (App bundle explorer → the version → Downloads)
+6. Upload the release-signed AAB at version code **greater than** the highest code already on Play. The function names are in it; only if App bundle explorer → the version → Downloads shows no native debug symbols, upload `native-debug-symbols.zip` of the same build there
 7. Declarations that Play asks for with this version: foreground services with a video each, and full-screen notices ([texts](PLAY_STORE_LISTING.md#android-process)). Play shows these forms only after the upload, and refuses even an internal test release until the foreground services are answered
 8. In every release, the one for internal testing too: **App bundle enhancements** → the info button beside **Automatic protection** → **Turn off protection for this release** → Save. Google turns it on again with each new upload ([Google's page](https://support.google.com/googleplay/android-developer/answer/10183279)). With it, a copy that did not come from Google Play sends people there, and GhalBol must work from any source. Then download the APK in the App bundle explorer, install it with `adb` and open it: it must start without asking for Google Play
 9. Roll out internal testing before production: a tester installs the version from Google Play on an emulator with the Play Store, opens it, updates from the version before, sends a message and makes a call. Then make the production release with the same bundle (**Add from library**) and look at Automatic protection once more
