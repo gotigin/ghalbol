@@ -99,6 +99,7 @@ The first submission cannot be automated, and only a person may accept the agree
 > - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
 > - Chats are kept encrypted on your computer and open with your password
 > - "Hide my address": your contacts never see your internet address
+> - If a network blocks GhalBol, the app looks for another way by itself, through Tor if need be. That makes it very, very hard to block
 >
 > Everything a chat needs
 > - Replies, reactions with any emoji, pinned messages, and delivered and read marks
@@ -112,12 +113,12 @@ The first submission cannot be automated, and only a person may accept the agree
 >
 > Easy to begin
 > - Choose a password and send an invitation link
-> - Keep an encrypted copy of your account in a file, to get it back later
+> - Keep an encrypted copy of your account in a file, to get it back later. Save your private key, and take your contacts with you to a new account
 > - In more than 100 languages
 >
 > Good to know
 > - One-to-one chats only, no groups
-> - GhalBol starts when you sign in to Windows. Unlock it once, so that messages and calls reach you. You can turn the start off in Windows Settings, Apps, Startup
+> - GhalBol starts when you sign in to Windows. Unlock it once, so that messages and calls reach you, or choose in Settings that this computer doesn't ask for the password. You can turn the start off in Windows Settings, Apps, Startup
 > - We can't reset your password, because we don't have it. Keep it safe
 
 **Restricted capability `runFullTrust`** (Submission options asks why):

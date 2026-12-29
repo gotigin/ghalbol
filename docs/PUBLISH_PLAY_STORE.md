@@ -6,7 +6,7 @@ Developer: **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**
 Listing copy: [`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md)  
 Data safety: [`DATA_SAFETY.md`](DATA_SAFETY.md)
 
-Play has **version code 11** (1.1.0, live since 2026-12-28; the Flutter app before it went up to 9). `apps/ghalbol/Cargo.toml` is at **version code 12 / version name 1.1.1**, the next upload. Each later upload increments `version_code` by 1. Never use a timestamp code. Never decrease it. Sign with the **same Play upload key** as those Flutter releases.
+Play has **version code 12** (1.1.1; the Flutter app went up to 9). `apps/ghalbol/Cargo.toml` is at **version code 13 / version name 1.2.0**, the next upload. Each later upload increments `version_code` by 1. Never use a timestamp code. Never decrease it. Sign with the **same Play upload key** as those Flutter releases.
 
 ## Store URLs
 
@@ -63,9 +63,10 @@ Manifest already sets `GhalbolBackupAgent` for Android's backup ([ACCOUNT_COPY.m
 3. Privacy URL https://ghalbol.com/privacy
 4. Data safety from [`DATA_SAFETY.md`](DATA_SAFETY.md)
 5. Content rating — 1:1 chat, not a public feed; not directed at children
-6. Upload the release-signed AAB at version code **greater than** the highest code already on Play (11 is ready)
+6. Upload the release-signed AAB at version code **greater than** the highest code already on Play, and `native-debug-symbols.zip` of the same build (App bundle explorer → the version → Downloads)
 7. Declarations that Play asks for with this version: foreground services with a video each, and full-screen notices ([texts](PLAY_STORE_LISTING.md#android-process)). Play shows these forms only after the upload, and refuses even an internal test release until the foreground services are answered
-8. Roll out internal testing before production
+8. In every release, the one for internal testing too: **App bundle enhancements** → the info button beside **Automatic protection** → **Turn off protection for this release** → Save. Google turns it on again with each new upload ([Google's page](https://support.google.com/googleplay/android-developer/answer/10183279)). With it, a copy that did not come from Google Play sends people there, and GhalBol must work from any source. Then download the APK in the App bundle explorer, install it with `adb` and open it: it must start without asking for Google Play
+9. Roll out internal testing before production: a tester installs the version from Google Play on an emulator with the Play Store, opens it, updates from the version before, sends a message and makes a call. Then make the production release with the same bundle (**Add from library**) and look at Automatic protection once more
 
 ## Related
 
