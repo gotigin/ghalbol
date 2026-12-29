@@ -1,6 +1,6 @@
 # GhalBol calls — native voice over the P2P link
 
-**Status:** **Shipping** on Linux desktop and Android when both peers negotiate `voice_engine: native_v2`. iOS not started.
+**Status:** **Shipping** on Linux desktop and Android when both peers negotiate `voice_engine: native_v2`. iOS not started: [IPHONE_PLAN.md](IPHONE_PLAN.md).
 
 **Goal:** Voice where the media engine lives in **Rust** and rides the **direct peer connection we already establish** — no separate STUN/TURN/SDP stack, no MoQ. One identity, one crypto story, one transport.
 
@@ -189,7 +189,7 @@ new platform code and the main quality risk (echo on speakerphone, threading).
 | **P0** | Rust voice PoC, desktop, Option A transport | Two desktops clear 2-way call |
 | **P1** | Wire into Makepad via **`host::`** call APIs on Linux | Linux↔Linux production voice |
 | **P2** | Android capture/playback + AEC; speaker/route | Android↔Android and Android↔Linux |
-| **P3** | iOS VPIO path | iOS interop |
+| **P3** | iOS VPIO path ([IPHONE_PLAN.md](IPHONE_PLAN.md)) | iOS interop |
 | **P4** | Option B (QUIC datagrams) if cellular needs it | Lower jitter on lossy links |
 | **P5** | Video — [GHALBOL_VIDEO_NATIVE_V1.md](GHALBOL_VIDEO_NATIVE_V1.md) | Native video substream |
 
