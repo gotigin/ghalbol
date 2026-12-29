@@ -105,8 +105,11 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
         }
     }
 
-    /** It rang and nobody opened the app: see {@link GhalbolClosedCall}. */
-    static void postMissedCallNotice(Context context) {
+    /**
+     * It rang and nobody opened the app: see {@link GhalbolClosedCall}. {@code ringing}: it still rings,
+     * and this phone will not let us say so later.
+     */
+    static void postMissedCallNotice(Context context, boolean ringing) {
         postUnlockNotice(
                 context,
                 text(context, "notify_missed_call", "Missed call"),
@@ -114,7 +117,8 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                         context,
                         "notify_unlock_to_receive",
                         "Enter your password to receive messages"),
-                true);
+                true,
+                ringing);
     }
 
     /**
@@ -152,7 +156,12 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
 
     private static void postUnlockNotice(
             Context context, String title, String body, boolean silent) {
-        if (GhalbolClosedCall.left(context) > 0) {
+        postUnlockNotice(context, title, body, silent, false);
+    }
+
+    private static void postUnlockNotice(
+            Context context, String title, String body, boolean silent, boolean evenIfItRings) {
+        if (!evenIfItRings && GhalbolClosedCall.left(context) > 0) {
             // It rings. When that ends, a notice says so.
             return;
         }
