@@ -459,11 +459,39 @@ pub(crate) fn restore_preview(ns: &str, public_key_hex: &str, unread: bool) {
     }
 }
 
+/// [`restore_preview`] for many contacts at once, without unread messages.
+pub(crate) fn restore_previews(ns: &str, public_keys_hex: &[&str]) {
+    if public_keys_hex.is_empty() {
+        return;
+    }
+    let chats = match crate::dm_transcript_store::read_chats(ns) {
+        Ok(chats) => chats,
+        Err(e) => return flow_log::warn("DM/store", format!("previews not restored: {e}")),
+    };
+    if chats.get(ns).and_then(Value::as_object).is_none_or(|chats| chats.is_empty()) {
+        return;
+    }
+    let previews: Vec<_> = public_keys_hex
+        .iter()
+        .filter_map(|key| {
+            let rows = crate::dm_transcript_store::merged_lines(&chats, ns, &[key.to_string()], None);
+            let (text, at) = newest_of(rows)?;
+            Some((*key, text, at.unwrap_or_else(crate::contacts_v1::now_ms)))
+        })
+        .collect();
+    if let Err(e) = crate::contacts_v1::restore_previews(ns, &previews) {
+        flow_log::warn("DM/store", format!("previews not restored: {e}"));
+    }
+}
+
 /// What the chat list shows of a chat's newest message, and its time.
 fn newest_message(ns: &str, conv_key: &str) -> Result<Option<(String, Option<i64>)>, String> {
-    let view = crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1))
-        .map_err(|e| e.to_string())?;
-    Ok(view.lines.into_iter().next().map(|l| {
+    let rows = crate::dm_transcript_store::load_merged(ns, &[conv_key.to_string()], None).map_err(|e| e.to_string())?;
+    Ok(newest_of(rows))
+}
+
+fn newest_of(rows: Vec<crate::dm_transcript_store::StoredChatLine>) -> Option<(String, Option<i64>)> {
+    crate::chat_about::shown(rows).lines.pop().map(|l| {
         let text = match (l.line.msg_kind.as_str(), &l.line.file_name) {
             (crate::chat_about::DELETED, _) => crate::chat_about::DELETED_TEXT.to_string(),
             (_, Some(name)) => {
@@ -472,7 +500,7 @@ fn newest_message(ns: &str, conv_key: &str) -> Result<Option<(String, Option<i64
             _ => l.line.text,
         };
         (text, l.line.created_at_ms)
-    }))
+    })
 }
 
 /// Keep one part of a chat that `sender` sends again because we asked. True if it was one.
@@ -596,6 +624,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -797,6 +826,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -972,6 +1002,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    imported: false,
                 },
             );
         }
@@ -1576,6 +1607,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(
@@ -1650,6 +1682,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         let line = StoredChatLine {
@@ -1721,6 +1754,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(
@@ -1875,6 +1909,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         );
         append_if_new(
@@ -2004,6 +2039,26 @@ pub(crate) mod tests {
         record_ring_outcome("blocked", PK_A, false, "missed");
         assert_eq!(shown(), 2);
         crate::message_notify::test_reset_inbound_notify_counts();
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn missed_calls_of_a_closed_account_stand_at_their_own_time() {
+        use crate::call_history::{record_ring_outcome, record_ring_told};
+        const NS: &str = "test.missed.call.late";
+        let _store = isolated_store(NS);
+        crate::host::add_contact(NS, PK_A, None).unwrap();
+        let now = crate::call_state::now_ms();
+        record_ring_outcome("mine", PK_A, false, "no_answer");
+        for (id, minutes) in [("second", 10), ("first", 70)] {
+            record_ring_told(id, PK_A, false, "remote_hangup", Some(now - minutes * 60_000));
+        }
+        let rows = crate::dm_transcript_store::load_merged(NS, &[PK_A.to_string()], None).unwrap();
+        let rows: Vec<_> = rows.iter().map(|r| (r.message_id.as_deref().unwrap(), r.created_at_ms.unwrap())).collect();
+        assert_eq!(rows[..2], [("call-first", now - 70 * 60_000), ("call-second", now - 10 * 60_000)]);
+        assert_eq!(rows[2].0, "call-mine");
+        let row = crate::host::list_roster(NS).unwrap().remove(0);
+        assert_eq!((row.unread, crate::host::is_missed_call(&row.preview)), (2, false), "the newest stays on top");
         clear_p2p_handler_context();
     }
 

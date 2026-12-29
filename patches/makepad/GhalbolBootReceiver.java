@@ -69,7 +69,7 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                     public void done(boolean open) {
                         try {
                             if (!open) {
-                                postUnlockNotice(context, title, body);
+                                postUnlockNotice(context, title, body, false);
                             }
                         } catch (RuntimeException ignored) {
                             // Never crash the receiver (e.g. notifications not allowed on
@@ -83,6 +83,11 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
 
     /** The process was ended in the background: the same notice, without a reason to explain. */
     static void postStoppedNotice(Context context) {
+        postStoppedNotice(context, false);
+    }
+
+    /** {@code silent}: the person was just told by the ringing of a call. */
+    static void postStoppedNotice(Context context, boolean silent) {
         try {
             postUnlockNotice(
                     context,
@@ -93,7 +98,8 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                     text(
                             context,
                             "notify_unlock_to_receive",
-                            "Enter your password to receive messages"));
+                            "Enter your password to receive messages"),
+                    silent);
         } catch (RuntimeException ignored) {
             // As above.
         }
@@ -107,7 +113,8 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                 text(
                         context,
                         "notify_unlock_to_receive",
-                        "Enter your password to receive messages"));
+                        "Enter your password to receive messages"),
+                true);
     }
 
     /**
@@ -143,7 +150,8 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
         return fallback;
     }
 
-    private static void postUnlockNotice(Context context, String title, String body) {
+    private static void postUnlockNotice(
+            Context context, String title, String body, boolean silent) {
         if (GhalbolClosedCall.left(context) > 0) {
             // It rings. When that ends, a notice says so.
             return;
@@ -187,6 +195,11 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                 .setOngoing(true)
                 .setAutoCancel(true)
                 .setShowWhen(true);
+        if (silent && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // A sound here is needless, and since Android 15 it mutes a call that rings within 10
+            // seconds after it. A member of a group whose summary sounds, and there is none.
+            b.setGroup("ghalbol_silent").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY);
+        }
         nm.notify(UNLOCK_NOTIFICATION_ID, b.build());
     }
 }

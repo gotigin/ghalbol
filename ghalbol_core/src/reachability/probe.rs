@@ -4,21 +4,21 @@ use std::time::Duration;
 
 use super::http::{build_reqwest_blocking_client, HttpDial};
 
-const PROBE_URL: &str = "https://connectivitycheck.gstatic.com/generate_204";
+/// The second one is for networks that block the first.
+const PROBES: [&str; 2] =
+    ["https://connectivitycheck.gstatic.com/generate_204", "https://cp.cloudflare.com/generate_204"];
 const PROBE_TIMEOUT: Duration = Duration::from_secs(4);
 
-/// Short HTTPS GET to a neutral endpoint; `true` if we get any HTTP response without connect/TLS failure.
+/// Whether a neutral place answers over HTTPS. Any answer without a connect or TLS failure counts.
 pub fn general_internet_works() -> bool {
-    let client = match build_reqwest_blocking_client(
-        HttpDial::Direct,
-        "connectivitycheck.gstatic.com",
-        false,
-        None,
-    ) {
-        Ok(c) => c,
-        Err(_) => return false,
+    PROBES.iter().any(|url| answers(url))
+}
+
+fn answers(url: &str) -> bool {
+    let Ok(client) = build_reqwest_blocking_client(HttpDial::Direct, "", false, None) else {
+        return false;
     };
-    match client.get(PROBE_URL).timeout(PROBE_TIMEOUT).send() {
+    match client.get(url).timeout(PROBE_TIMEOUT).send() {
         Ok(resp) => {
             let code = resp.status().as_u16();
             code == 204 || code == 200 || (300..400).contains(&code)

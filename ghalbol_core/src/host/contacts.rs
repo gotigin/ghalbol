@@ -78,6 +78,7 @@ pub fn add_contact(
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        imported: false,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     if saved.last_message_at_ms.is_none() {
@@ -117,6 +118,7 @@ pub fn rename_contact(
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        imported: false,
     };
     let _ = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     Ok(())
@@ -158,6 +160,7 @@ pub fn remove_contact(app_namespace: &str, public_key_hex: &str) -> Result<(), S
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        imported: false,
     };
     contacts_v1::remove_contact(app_namespace, &contact).map_err(|e| e.to_string())
 }
@@ -168,11 +171,18 @@ pub fn set_blocked(app_namespace: &str, public_key_hex: &str, blocked: bool) -> 
     let pk = super::require_contact_pk(public_key_hex)?;
     contacts_v1::set_contact_trust(app_namespace, &pk, None, Some(blocked))
         .map_err(|e| e.to_string())?;
-    crate::file_transfer::blocked(&pk, blocked);
     if blocked {
-        super::calls::end_call_with(&pk);
+        end_with_blocked(&pk);
+    } else {
+        crate::file_transfer::blocked(&pk, false);
     }
     Ok(())
+}
+
+/// End what is under way with somebody who was just blocked.
+pub(super) fn end_with_blocked(public_key_hex: &str) {
+    crate::file_transfer::blocked(public_key_hex, true);
+    super::calls::end_call_with(public_key_hex);
 }
 
 /// "Hide my address" for one contact: calls with them go through the bridge.
@@ -319,20 +329,15 @@ pub(crate) fn peer_display_name(peer_pk_hex: &str) -> String {
         return "GhalBol".into();
     }
     if let Some(ns) = crate::dm_event_handler::active_app_namespace() {
-        if let Ok(rows) = contacts_v1::list_contacts(&ns) {
-            if let Some(c) = rows
-                .into_iter()
-                .find(|c| c.public_key_hex.eq_ignore_ascii_case(pk))
+        if let Ok(Some(c)) = contacts_v1::find_by_public_key(&ns, pk) {
+            if let Some(alias) = c
+                .display_alias
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
             {
-                if let Some(alias) = c
-                    .display_alias
-                    .as_deref()
-                    .map(str::trim)
-                    .filter(|s| !s.is_empty())
-                {
-                    // Notification summaries / call banners must not carry unbounded aliases.
-                    return alias.chars().take(128).collect();
-                }
+                // Notification summaries / call banners must not carry unbounded aliases.
+                return alias.chars().take(128).collect();
             }
         }
     }

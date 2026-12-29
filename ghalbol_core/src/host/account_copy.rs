@@ -16,7 +16,7 @@ use crate::session_runtime::unlocked_identity_clone;
 
 pub use crate::account_copy::MAX_FILE_BYTES as MAX_ACCOUNT_FILE_BYTES;
 pub use crate::account_copy::OTHER_KEY;
-pub use crate::recovery_code::{as_on_paper as code_as_on_paper, read as read_recovery_code};
+pub use crate::key_text::{read as read_key_text, read_file as read_key_file};
 
 /// Why the phone could not put the copy in the Google backup.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -154,6 +154,23 @@ pub(super) fn open_found_instead(app_namespace: &str, password: &str) -> Option<
     })
 }
 
+/// Whether the account of [`open_found_instead`] is still there, whatever its password.
+pub(super) fn found_is_left(app_namespace: &str) -> bool {
+    GoogleFiles::new(&cfg(app_namespace)).is_ok_and(|files| files.found().is_some())
+}
+
+/// The account of [`open_found_instead`], if `password` opens it.
+pub(super) fn found_with_password(app_namespace: &str, password: &str) -> Option<super::AccountHere> {
+    let found = GoogleFiles::new(&cfg(app_namespace)).ok()?.found()?;
+    let (ident, name, contacts) = copies::whose(&found[0], password)?;
+    Some(super::AccountHere {
+        public_key_hex: ident.public_key_hex(),
+        name: name.unwrap_or_default(),
+        contacts,
+        used_at_ms: copies::saved_at_ms(&found[0])?,
+    })
+}
+
 /// As [`open_found_instead`], with the private key and a new password.
 pub(super) fn open_found_with_key(
     app_namespace: &str,
@@ -242,20 +259,45 @@ fn open(app_namespace: &str, source: CopySource, opener: &Opener<'_>) -> Result<
     Ok(session)
 }
 
-/// The recovery code of the account that is open. Show it only to somebody who has just typed the
-/// password, made the account, or otherwise proved to be its owner.
-pub fn recovery_code() -> Result<zeroize::Zeroizing<String>, String> {
-    crate::recovery_code::write(&unlocked_identity_clone()?)
+/// The private key of the open account with its algorithm, in the words of [`super::reveal_secret`].
+/// Only for somebody who has just typed the password, or otherwise proved to be the owner.
+pub fn open_key_text() -> Result<String, String> {
+    let ident = unlocked_identity_clone()?;
+    Ok(crate::key_text::write(&crate::keystore_v1::secret_key_hex_from_identity(&ident), ident.algorithm()))
 }
 
-/// What to show unasked: the recovery code, and the choice of copies. Each stays due until the person
-/// has gone on from its page, also when the app was closed on it.
-pub fn offers_due(app_namespace: &str) -> (bool, bool) {
-    copies_get(&cfg(app_namespace)).map_or((false, false), |c| (!c.code_offered, c.copies_due))
+/// The name offered when the key is saved.
+pub fn key_file_name() -> String {
+    format!("GhalBol private key {}.txt", chrono::Local::now().format("%Y-%m-%d"))
 }
 
-pub fn code_offer_answered(app_namespace: &str) {
-    note(copies_update(&cfg(app_namespace), |c| c.code_offered = true));
+/// Whether this private key opens `source`, or the account of this device for `None`.
+pub fn key_fits(app_namespace: &str, source: Option<&CopySource>, secret_hex: &str, algorithm: crate::IdentityAlgorithm) -> bool {
+    let Ok(ident) = crate::keystore_v1::parse_secret_bytes_for_algorithm(algorithm, secret_hex)
+        .and_then(|secret| crate::keystore_v1::identity_from_secret(algorithm, &secret))
+    else {
+        return false;
+    };
+    let cfg = cfg(app_namespace);
+    match source {
+        None => crate::load_keystore_v1(&cfg)
+            .ok()
+            .flatten()
+            .is_some_and(|stored| stored.keystore.identity_public_key == ident.public_key_bytes()),
+        Some(CopySource::Google) => GoogleFiles::new(&cfg).is_ok_and(|files| files.found().is_some() && !holds_another(&files, &ident)),
+        Some(CopySource::File(bytes)) if copies::is_copy(bytes) => copies::belongs_to(bytes, &ident),
+        // A backup of earlier versions says whose it is.
+        Some(CopySource::File(bytes)) => std::str::from_utf8(bytes)
+            .ok()
+            .and_then(|json| crate::keystore_v1::KeystoreV1::from_json_str(json).ok())
+            .is_some_and(|keystore| keystore.identity_public_key == ident.public_key_bytes()),
+    }
+}
+
+/// Whether the choice of copies is to be shown unasked. It stays due until the person has gone on
+/// from its page, also when the app was closed on it.
+pub fn copies_offer_due(app_namespace: &str) -> bool {
+    copies_get(&cfg(app_namespace)).is_ok_and(|c| c.copies_due)
 }
 
 /// `due`: the account is new on this device. Otherwise the person has chosen or passed the copies.

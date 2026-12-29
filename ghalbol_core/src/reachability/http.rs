@@ -1,4 +1,4 @@
-//! Blocking HTTPS clients for direct and SOCKS alternate paths.
+//! Blocking HTTPS clients, direct and through Tor.
 
 use std::net::SocketAddr;
 
@@ -27,7 +27,10 @@ pub fn build_reqwest_blocking_client(
     if let HttpDial::Socks(socks) = dial {
         // `socks5h`: Tor looks the name up, so the local network does not see the question.
         let proxy_url = format!("socks5h://{socks}");
-        let proxy = reqwest::Proxy::all(&proxy_url).map_err(|e| e.to_string())?;
+        let mut proxy = reqwest::Proxy::all(&proxy_url).map_err(|e| e.to_string())?;
+        if let Some((user, password)) = super::key_for(socks) {
+            proxy = proxy.basic_auth(user, password);
+        }
         b = b.proxy(proxy);
     }
     if insecure_tls {

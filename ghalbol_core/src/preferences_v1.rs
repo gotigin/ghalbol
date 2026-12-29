@@ -125,8 +125,6 @@ pub(crate) struct CopySettings {
     pub messages: bool,
     /// When an account file was saved last.
     pub file_at_ms: Option<i64>,
-    /// The person has seen the recovery code and gone on. Nobody is reminded of it again.
-    pub code_offered: bool,
     /// The account is new on this device, and the person has not yet chosen or passed its copies.
     pub copies_due: bool,
 }
@@ -134,8 +132,26 @@ pub(crate) struct CopySettings {
 impl Default for CopySettings {
     /// No copy until the person chooses one; messages are in it unless they take them out.
     fn default() -> Self {
-        Self { google: false, messages: true, file_at_ms: None, code_offered: false, copies_due: false }
+        Self { google: false, messages: true, file_at_ms: None, copies_due: false }
     }
+}
+
+fn open_sealed(sealed: &str, key: &StoreKey) -> Option<PrivatePreferences> {
+    let json = key.open(PRIVATE_LABEL, B64.decode(sealed).ok()?).ok()?;
+    serde_json::from_slice(&json).ok()
+}
+
+/// The person's own name in the preferences `file` of an identity that is not signed in.
+pub(crate) fn display_name_in(file: &Path, ident: &crate::DecryptedIdentity) -> Option<String> {
+    let prefs = parse_preferences_json(&read_preferences_utf8_capped(file).ok()??).ok()?;
+    let sealed = || open_sealed(prefs.sealed_private.as_deref()?, &StoreKey::from_identity(ident));
+    prefs.local_display_name.clone().or_else(|| sanitize_peer_display_alias(&sealed()?.local_display_name?))
+}
+
+/// The same in the settings of a copy ([`export_for_copy`]).
+pub(crate) fn display_name_in_copy(copied: &serde_json::Value) -> Option<String> {
+    let copied = CopiedPreferences::deserialize(copied).ok()?;
+    sanitize_peer_display_alias(&copied.private.local_display_name?)
 }
 
 impl PreferencesV1 {
@@ -158,13 +174,7 @@ impl PreferencesV1 {
         let Some(sealed) = self.sealed_private.as_deref() else {
             return;
         };
-        let Some(private) = B64
-            .decode(sealed)
-            .ok()
-            .zip(local_store::current_key().ok())
-            .and_then(|(bytes, key)| key.open(PRIVATE_LABEL, bytes).ok())
-            .and_then(|json| serde_json::from_slice::<PrivatePreferences>(&json).ok())
-        else {
+        let Some(private) = local_store::current_key().ok().and_then(|key| open_sealed(sealed, &key)) else {
             self.unreadable = true;
             return;
         };

@@ -34,7 +34,9 @@ impl App {
             self.submit_lock(cx);
         }
         if self.ui.button(cx, ids!(only_back_button)).clicked(actions) {
-            self.back_to_only_chat(cx);
+            if !self.leave_account_file(cx) {
+                self.back_to_only_chat(cx);
+            }
         }
     }
 
@@ -70,7 +72,7 @@ impl App {
         };
         self.ui_locked = false;
         self.use_key = false;
-        self.by_code = false;
+        self.key_file = None;
         self.forgot = false;
         self.confirm_delete = false;
         self.clear_unlock_fields(cx);

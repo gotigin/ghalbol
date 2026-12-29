@@ -1,6 +1,7 @@
 //! The wake-up signal from the app's side: giving the mailbox this phone's address, and asking it
 //! to wake somebody we call. The signal itself is empty (`GhalbolWake.java`, `docs/GHALBOL_DELIVERY.md`).
 
+use crate::public_key_util::same_contact_pk;
 use serde_json::{Value, json};
 use std::sync::{Mutex, MutexGuard};
 use std::time::{Duration, Instant};
@@ -9,19 +10,47 @@ use tokio::sync::Notify;
 /// A call that could not be told to the mailbox by then has found its way or ended.
 const CALL_WAITS: Duration = Duration::from_secs(30);
 const MAX_CALLS: usize = 8;
+/// While we dial, another signal follows the last one after this time: one may get lost, and a closed
+/// account rings only for a while after each (`GhalbolClosedCallTimes.java`). The mailbox passes on one
+/// every 4 seconds at most. Asked once a second, so this makes 5 seconds.
+const NEXT_SIGNAL: Duration = Duration::from_millis(4_500);
+/// No signal later than this after the first: the ringing after it lasts until the dialing ends.
+const LAST_SIGNAL: Duration = Duration::from_millis(30_500);
 /// Google may give a phone another address at any time.
 #[cfg(target_os = "android")]
 const ASK_AGAIN_AFTER: Duration = Duration::from_secs(12 * 3600);
 
 static NEWS: Notify = Notify::const_new();
-static HERE: Mutex<Here> = Mutex::new(Here { address: None, calls: Vec::new() });
+static HERE: Mutex<Here> = Mutex::new(Here { address: None, calls: Vec::new(), dials: Vec::new() });
 
 struct Here {
     address: Option<String>,
+    /// Not yet told to the mailbox.
     calls: Vec<(String, Instant)>,
+    /// When the last call to somebody began, and when the last signal for it was due.
+    dials: Vec<(String, Instant, Instant)>,
 }
 
 impl Here {
+    fn dial(&mut self, peer: &str, now: Instant) {
+        self.dials.retain(|(who, began, _)| !same_contact_pk(who, peer) && now - *began < CALL_WAITS * 2);
+        self.dials.push((peer.to_string(), now, now));
+        self.call(peer);
+    }
+
+    /// Whether another signal is due.
+    fn still_dials(&mut self, peer: &str, now: Instant) -> bool {
+        let Some((_, began, last)) = self.dials.iter_mut().find(|(who, ..)| same_contact_pk(who, peer)) else {
+            return false;
+        };
+        let due = now - *last >= NEXT_SIGNAL && now - *began <= LAST_SIGNAL;
+        if due {
+            *last = now;
+            self.call(peer);
+        }
+        due
+    }
+
     fn call(&mut self, peer: &str) {
         self.calls.retain(|(who, since)| who != peer && since.elapsed() < CALL_WAITS);
         if self.calls.len() < MAX_CALLS {
@@ -36,8 +65,15 @@ fn here() -> MutexGuard<'static, Here> {
 
 /// We call `peer`: their phone may have paused the app.
 pub(crate) fn call(peer: &str) {
-    here().call(peer);
+    here().dial(peer, Instant::now());
     NEWS.notify_one();
+}
+
+/// The call of [`call`] has not reached `peer` yet. For every second that this is so.
+pub(crate) fn still_dials(peer: &str) {
+    if here().still_dials(peer, Instant::now()) {
+        NEWS.notify_one();
+    }
 }
 
 /// Returns when there may be something for [`Told::next`].
@@ -87,7 +123,7 @@ pub(crate) fn ask_for_address(key: &str) {
 
 /// Log out: nobody is to be woken here any more.
 pub(crate) fn forget() {
-    *here() = Here { address: None, calls: Vec::new() };
+    *here() = Here { address: None, calls: Vec::new(), dials: Vec::new() };
     #[cfg(target_os = "android")]
     crate::incoming_call_android::forget_wake_address();
 }
@@ -117,7 +153,7 @@ mod tests {
 
     #[test]
     fn each_connection_hears_the_address_once_and_each_call_is_told_once() {
-        let mut here = Here { address: None, calls: Vec::new() };
+        let mut here = Here { address: None, calls: Vec::new(), dials: Vec::new() };
         let mut told = Told::default();
         assert_eq!(told.next_of(&mut here), None);
         here.address = Some("a1".into());
@@ -132,5 +168,24 @@ mod tests {
         assert!(Told::default().next_of(&mut here).is_some(), "the next connection");
         here.calls.push(("late".into(), Instant::now() - CALL_WAITS));
         assert_eq!(told.next_of(&mut here), None, "that call is over");
+    }
+
+    #[test]
+    fn a_call_asks_for_a_signal_every_five_seconds_and_the_next_call_at_once() {
+        let mut here = Here { address: None, calls: Vec::new(), dials: Vec::new() };
+        let peer = "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798";
+        let other = "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
+        let start = Instant::now();
+        let at = |s: u64| start + Duration::from_secs(s);
+        assert!(!here.still_dials(peer, start), "nobody called them");
+        here.dial(peer, start);
+        let due: Vec<u64> = (1..45).filter(|s| here.still_dials(peer, at(*s))).collect();
+        assert_eq!(due, [5, 10, 15, 20, 25, 30]);
+        here.calls.clear();
+        here.dial(peer, at(52));
+        here.dial(other, at(53));
+        assert_eq!(here.calls.len(), 2);
+        assert!(!here.still_dials(peer, at(56)) && here.still_dials(peer, at(57)));
+        assert!(here.still_dials(other, at(58)));
     }
 }

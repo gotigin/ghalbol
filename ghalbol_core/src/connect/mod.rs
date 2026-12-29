@@ -21,6 +21,7 @@ pub mod util;
 pub mod worker;
 
 pub use chat_room_session::freeze_open_chat_room_session;
+pub(crate) use chat_room_session::chat_room_session_at_ms;
 #[cfg(test)]
 pub(crate) use chat_room_session::{clear_chat_room_session, set_chat_room_session_at_ms};
 

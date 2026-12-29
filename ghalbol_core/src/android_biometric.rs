@@ -109,6 +109,16 @@ mod imp {
         })
     }
 
+    pub fn secret_shown(shown: bool) -> Result<(), String> {
+        with_activity(|env, activity| {
+            let told = env.call_method(activity, jni_str!("secretShown"), jni_sig!("(Z)V"), &[jni::JValue::Bool(shown)]);
+            if told.is_err() {
+                env.exception_clear();
+            }
+            told.map(|_| ())
+        })
+    }
+
     /// The person closed the window, or swiped it away. Otherwise Android closed it, and makes the next
     /// one at once or when the person comes back.
     pub fn activity_finishing() -> Result<bool, String> {
@@ -456,7 +466,7 @@ pub fn biometric_unlock_password(_namespace: &str) -> Result<Zeroizing<String>, 
 }
 
 #[cfg(target_os = "android")]
-pub(crate) use imp::{activity_finishing, leave_secret_fields, touches_lost};
+pub(crate) use imp::{activity_finishing, leave_secret_fields, secret_shown, touches_lost};
 
 pub(crate) fn on_identity_removed(namespace: &str) {
     disable_biometric(namespace);

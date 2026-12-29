@@ -21,13 +21,14 @@ mod field_room;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
+mod app_accounts;
 mod app_actions;
 mod app_ask_password;
 mod app_call;
 mod app_camera;
 mod app_chat;
 mod app_chat_list;
-mod app_code;
+mod app_key_file;
 mod app_contacts_file;
 mod app_copies;
 mod app_contact;
@@ -45,6 +46,7 @@ mod app_shell;
 mod app_voice_note;
 mod page_drag;
 mod link_text;
+mod list_parts;
 mod menu_row;
 mod nav_bar;
 mod pane_divider;
@@ -61,6 +63,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, MissingPermissions, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
+use list_parts::Lists;
 use app_contacts_file::ContactsFile;
 use app_voice_note::VoiceNotes;
 use app_live::LiveChat;
@@ -174,21 +177,21 @@ pub struct App {
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
-    /// Unlock screen: opening the account with the recovery code.
+    /// Unlock screen: a file with this private key and its algorithm was chosen.
     #[rust]
-    by_code: bool,
+    key_file: Option<(String, String)>,
     /// "Start with a new account" was tapped, or a file chosen, while an account is on this device.
     #[rust]
     left_account: bool,
     /// The account being opened was not on this device, nor in its Google backup.
     #[rust]
     arrives: bool,
-    /// The recovery code is on the screen, after the password or for a new account.
+    /// The private key is to be saved as a file once the other copies are.
     #[rust]
-    code_open: bool,
-    /// The page that asks for the password before the code came by itself.
+    key_file_due: bool,
+    /// The password was typed just before the choice of copies came, so it may save the key.
     #[rust]
-    code_offered: bool,
+    owner_here: bool,
     /// Unlock screen: "Forgot password?" was tapped, and what is possible is shown.
     #[rust]
     forgot: bool,
@@ -198,6 +201,9 @@ pub struct App {
     /// The private key is on the screen (delete question or Settings).
     #[rust]
     key_shown: bool,
+    /// Its text, for "Copy" and "Save".
+    #[rust]
+    key_text: String,
     /// Sheet whose fields take app passwords; its fields are emptied when it closes.
     #[rust]
     password_page: String,
@@ -276,6 +282,9 @@ pub struct App {
     /// It leaves too little room for every row of a chat.
     #[rust]
     cramped: bool,
+    /// The open chat is with somebody not added yet.
+    #[rust]
+    stranger: bool,
     /// Points of the window above the keyboard.
     #[rust]
     keyboard_free: f64,
@@ -335,10 +344,21 @@ pub struct App {
     /// The first screen, as last drawn, asks for a new password, not for the one of a copy.
     #[rust]
     asks_new_password: bool,
-    /// Account file that waits for the place chosen in Android's save dialog.
+    /// This window asked where a file goes. After Android has made a new window it is false.
     #[cfg(target_os = "android")]
     #[rust]
-    file_to_save: Vec<u8>,
+    asked_where: bool,
+    /// Unlock screen: "Other account on this device" was tapped.
+    #[rust]
+    other_account: bool,
+    /// The typed password opens all of these, and one is to be chosen.
+    #[rust]
+    accounts: Vec<host::AccountHere>,
+    #[rust]
+    seen_account: f64,
+    /// The chosen key file is of another account than the one on this device, which was left for it.
+    #[rust]
+    other_key: bool,
     /// Attachment that waits for the place chosen in Android's save dialog.
     #[cfg(target_os = "android")]
     #[rust]
@@ -400,6 +420,8 @@ pub struct App {
     /// `(public_key_hex, title)` of everybody with a chat, also those the list leaves out now.
     #[rust]
     roster_rows: Vec<(String, String)>,
+    #[rust]
+    lists: Lists,
     /// Set while `chat_log` goes to its end and its height still changes.
     #[rust]
     pin: Option<crate::chat_scroll::Settle>,
@@ -553,6 +575,14 @@ impl AppMain for App {
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
                     languages: []
+                    lang_code: ""
+                    // The page over the chat list.
+                    sheet_title: ""
+                    sheet_body: ""
+                    // Several accounts with the typed password.
+                    accounts: []
+                    account: ""
+                    account_gen: 0
                     asks: []
                     ask: ""
                     ask_gen: 0
@@ -702,6 +732,10 @@ impl App {
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
                     host::leave_to_next_copy();
+                    #[cfg(target_os = "android")]
+                    if !host::window_ends_call() {
+                        self.leave_page_to_next_window();
+                    }
                     // The app can go on without a window.
                     self.session = None;
                     host::close_notices();
@@ -819,6 +853,9 @@ impl App {
         if matches!(event, Event::Background) {
             self.close_camera_page(cx);
             self.end_live();
+            if !asks_for_password(self.session.is_some(), self.ui_locked) {
+                host::note_used(&self.namespace);
+            }
         }
         if self.divider_pointer(cx, event) {
             return;
@@ -875,6 +912,10 @@ impl App {
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
+        // A flick can pass a hundred rows between two polls.
+        if matches!(event, Event::NextFrame(_)) && self.session.is_some() && !self.ui_locked {
+            self.draw_more_rows(cx);
+        }
         if let Event::Draw(_) = event {
             self.stay_at_end(cx);
             self.keep_field_in_view(cx);
@@ -882,6 +923,7 @@ impl App {
             self.fit_composer(cx);
             self.show_last_words(cx);
             self.sync_camera_button(cx);
+            self.sync_copies_action(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
@@ -895,6 +937,7 @@ impl App {
         self.sync_play(cx);
         self.sync_language(cx);
         self.sync_ask_password(cx);
+        self.open_tapped_account(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
             let due = take_signal();
@@ -943,3 +986,66 @@ impl App {
     }
 }
 
+#[cfg(test)]
+mod screen_words {
+    use super::*;
+
+    /// The screens as they are drawn from the code, without a window.
+    fn screens() -> (Cx, App) {
+        let mut cx = Cx::new(Box::new(|_, _| {}));
+        cx.init_cx_os();
+        let app = cx.with_vm(|vm| {
+            let value = App::script_mod(vm);
+            App::script_from_value(vm, value)
+        });
+        (cx, app)
+    }
+
+    /// Between light and dark, and when the device is turned or its display size changes. Before this
+    /// was repaired the app stopped here in Urdu, Tamil, Bengali, Russian and others.
+    #[test]
+    fn the_screens_are_read_again_in_every_language() {
+        let (mut cx, mut app) = screens();
+        for code in ghalbol_core::i18n::pack_codes() {
+            app.lang = code.into();
+            app.apply_language(&mut cx);
+            for how in [Apply::ScriptReapply, Apply::Rebake] {
+                cx.with_vm(|vm| {
+                    let value = vm.with_reload(App::script_mod);
+                    app.script_apply(vm, &how, &mut Scope::empty(), value);
+                });
+            }
+        }
+    }
+
+    /// The screens are read again before some pages were ever open: a word they look for must be there.
+    #[test]
+    fn every_word_the_screens_read_is_there_from_the_start() {
+        let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let mut names = std::collections::BTreeSet::new();
+        for path in std::fs::read_dir(folder).unwrap().map(|file| file.unwrap().path()) {
+            let is_screen = path.file_name().unwrap().to_string_lossy().starts_with("splash_");
+            let code = std::fs::read_to_string(&path).unwrap();
+            for (at, found) in code.match_indices(if is_screen { "state." } else { "mod.state." }) {
+                let rest = &code[at + found.len()..];
+                let end = rest.find(|c: char| !c.is_ascii_lowercase() && c != '_').unwrap_or(rest.len());
+                names.insert(rest[..end].to_string());
+            }
+        }
+        names.remove("");
+        assert!(names.contains("sheet_title") && names.contains("t_no_reply") && names.len() > 40, "{names:?}");
+
+        let (mut cx, _app) = screens();
+        cx.with_vm(|vm| {
+            let state = script_eval!(vm, { mod.state }).as_object().unwrap();
+            let missing: Vec<_> = names
+                .into_iter()
+                .filter(|name| {
+                    let word = vm.bx.heap.value(state, LiveId::from_str(name).into(), NoTrap);
+                    word.is_nil() || word.is_err()
+                })
+                .collect();
+            assert!(missing.is_empty(), "not in mod.state at the start: {missing:?}");
+        });
+    }
+}

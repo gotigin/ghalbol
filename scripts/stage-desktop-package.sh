@@ -66,9 +66,4 @@ EOF
     cp -f "$scripts/windows/Setup.bat" "$out/Setup.bat"
     cp -f "$scripts/windows/Uninstall.bat" "$out/Uninstall.bat"
   fi
-
-  # Optional Tor / WebTunnel next to the app binary. Missing sidecars are fine.
-  if [[ -f "$scripts/pack-reachability-sidecars.sh" ]]; then
-    bash "$scripts/pack-reachability-sidecars.sh" "$out" "$os"
-  fi
 }

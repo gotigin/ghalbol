@@ -138,7 +138,6 @@ save_display_name	Simpan nama paparan
 nav_show_key	Tunjukkan kunci peribadi
 nav_change_password	Tukar kata laluan
 disable_biometric_unlock	Matikan cap jari
-secret_help	Kata laluan apl diperlukan untuk melihat rahsia ini. Simpan sandaran bersama kata laluan anda.
 nav_language	Bahasa — bahasa paparan apl ini
 nav_log	Log apl — diagnostik sesi
 nav_about	Ketersediaan dan Perihal
@@ -384,15 +383,13 @@ copy_who	Siapa yang boleh mendapatkannya
 copy_google_who	Google menyimpan salinan itu tetapi tidak dapat membukanya. Google boleh melihat bahawa anda menggunakan GhalBol.
 copy_know	Baik untuk diketahui
 copy_google_know	Telefon membuat salinan sendiri, paling kerap setiap beberapa jam.
-copy_file	Fail yang anda simpan
-copy_file_body	Simpan di mana-mana sahaja, contohnya pada komputer atau pemacu USB.
+copy_file	Fail dengan kata laluan
 copy_file_need	Fail itu dan kata laluan GhalBol anda. Ia juga berfungsi pada telefon lain atau komputer.
 copy_file_who	Hanya orang yang mempunyai fail itu dan kata laluan anda.
 copy_file_know	Orang yang anda tambah kemudian tiada di dalamnya. Simpan fail baharu sekali-sekala.
 copy_messages	Sertakan mesej anda
 copy_messages_body	Jika tidak semua muat, yang terbaharu disimpan. Foto dan mesej suara tiada dalam salinan. Mesej yang dipadam untuk semua kekal di dalamnya sehingga salinan seterusnya.
-copy_advice	Tidak pasti? Ambil kedua-duanya. Jika satu hilang, anda masih ada yang lain.
-copy_password	Ingat kata laluan anda. Anda memerlukannya untuk membuka salinan.
+copy_advice	Tidak pasti? Ambil lebih daripada satu. Jika satu hilang, anda masih ada yang lain.
 copy_later	Anda boleh menukarnya pada bila-bila masa dalam Tetapan.
 copy_keep	Simpan salinan saya
 copy_none	Teruskan tanpa salinan
@@ -401,7 +398,7 @@ copy_never	Belum ada yang disimpan
 copy_no_lock	Tetapkan kunci skrin pada telefon ini. Tanpanya, tiada salinan dihantar ke Google.
 copy_new_contacts	Kenalan yang ditambah sejak itu: {n}. Mereka tiada dalam fail itu.
 copy_save_file	Simpan fail baharu
-copy_settings_note	Setiap salinan terbuka dengan kata laluan yang anda ada semasa ia dibuat.
+copy_settings_note	Setiap salinan dengan kata laluan terbuka dengan kata laluan yang anda ada semasa ia dibuat.
 copy_explain	Baca fungsi setiap satu
 copy_welcome	Selamat kembali
 copy_found	Kami menemui akaun anda dalam sandaran Google anda. Masukkan kata laluan GhalBol untuk membukanya.
@@ -409,31 +406,35 @@ copy_file_found	Ini fail akaun anda. Masukkan kata laluan yang anda ada semasa m
 copy_open	Buka akaun saya
 copy_use_file	Gunakan fail akaun saya
 copy_new_account	Mula dengan akaun baharu
-code_title	Kod pemulihan
-code_body	Jika anda lupa kata laluan, kod ini membuka akaun anda dan anda memilih kata laluan baharu. Tulis kod ini, atau simpan dan cetak.\n\nSesiapa yang mempunyai kod ini boleh membuka akaun anda. Kami tidak memilikinya: tanpa kata laluan dan tanpa kod, tiada sesiapa boleh membantu.
-code_save	Simpan untuk dicetak
-code_use	Gunakan kod pemulihan saya
-code_opens	Kod pemulihan membuka akaun anda dan setiap salinannya tanpa kata laluan.
-code_enter	Taip kod pemulihan anda dan pilih kata laluan baharu.
-code_no_copy	Kod sahaja tidak mengembalikan kenalan dan mesej. Jika anda ada fail akaun, pilih fail itu dahulu.
-fresh_body	Akaun lama anda kekal pada peranti ini. Kata laluan atau kod pemulihannya akan membukanya semula.
+key_file	Fail tanpa kata laluan
+key_file_body	Ia mengandungi kunci peribadi anda dan algoritmanya sebagai teks biasa. Kedua-duanya membuka akaun anda, walaupun anda terlupa kata laluan.
+key_file_who	Sesiapa yang mempunyai fail ini boleh membuka akaun anda.
+key_file_know	Kenalan dan mesej anda tiada di dalamnya.
+key_save	Simpan ke fail
+key_file_found	Fail ini mengandungi kunci peribadi anda. Pilih kata laluan baharu.
+key_opens	Kunci peribadi anda dengan algoritmanya membuka akaun anda dan setiap salinannya tanpa kata laluan.
+key_no_copy	Kunci sahaja tidak mengembalikan kenalan dan mesej. Jika anda juga ada fail dengan kata laluan, pilih fail itu dahulu.
+fresh_body	Akaun lama anda kekal pada peranti ini. Kata laluan atau kunci peribadinya akan membukanya semula.
 copy_or_new	Anda boleh membuka semula akaun lama anda atau mula dengan yang baharu.
+other_account	Akaun lain pada peranti ini
+accounts_choose	Kata laluan ini membuka lebih daripada satu akaun. Pilih satu.
+account_used	Kali terakhir digunakan: {when}
 old_delete	Padam akaun lama
 old_delete_body	Akaun lama anda akan dipadam daripada peranti ini dan daripada sandaran Google anda. Tiada sesiapa boleh membatalkannya, kami juga tidak. Fail akaun yang anda simpan masih boleh membukanya.
 copy_delete_waits	Telefon anda memadam salinan lama di Google bersama sandaran seterusnya, biasanya dalam beberapa jam. Simpan aplikasi sehingga itu, atau akaun lama boleh kembali.
 copy_delete_done	Salinan lama di Google sudah dipadam.
 contacts_export	Eksport kenalan
 contacts_import	Import kenalan
-contacts_export_body	Bawa kenalan anda ke akaun baharu. Fail ini mengandungi nama mereka, cara menghubungi mereka dan siapa yang anda sekat. Ia tidak mengandungi mesej atau apa-apa yang membuka akaun anda.\n\nPilih kata laluan untuk fail ini. Kod pemulihan akaun ini juga membukanya.
+contacts_export_body	Bawa kenalan anda ke akaun baharu. Fail ini mengandungi nama mereka, cara menghubungi mereka dan siapa yang anda sekat. Ia tidak mengandungi mesej atau apa-apa yang membuka akaun anda.
+contacts_plain_body	Sesiapa yang mempunyai fail ini boleh melihat kenalan anda.
+contacts_locked_body	Pilih kata laluan untuk fail ini. Kunci peribadi akaun ini juga membukanya.
 contacts_saved	Kenalan dalam fail: {n}. Dalam akaun baharu anda, buka Tetapan dan pilih “{import}”.
 contacts_import_body	Pilih fail yang dibuat dengan “{export}”. Nama yang sudah ada di sini kekal seperti sedia ada.
-contacts_open_body	Masukkan kata laluan fail ini, atau kod pemulihan akaun asalnya.
+contacts_open_body	Masukkan kata laluan fail ini, atau kunci peribadi akaun asalnya.
 contacts_done	Kenalan ditambah: {n}. Sudah ada di sini: {m}.
 contacts_new_person	Kenalan anda hanya mengenali akaun lama anda. Tulis kepada mereka dan beritahu siapa anda: mereka melihat orang baharu, yang boleh mereka tambah.
-contacts_first	Untuk membawa kenalan anda, kembali dahulu, buka akaun lama anda dan pilih “{export}” dalam Tetapan. Ini memerlukan kata laluan atau kod pemulihannya.
+contacts_first	Untuk membawa kenalan anda, kembali dahulu, buka akaun lama anda dan pilih “{export}” dalam Tetapan. Ini memerlukan kata laluan atau kunci peribadinya.
 msg_not_contacts_file	Fail itu tidak mengandungi kenalan GhalBol.
-msg_code_wrong	Kod belum betul. Bandingkan baris {line} dengan apa yang anda tulis.
-msg_code_other	Kod ini milik akaun lain.
 old_ask	Dapatkan semula mesej lama
 old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja hanya kembali selepas aplikasi dipasang semula.
 old_ask_text	Mesej lama saya hilang. Boleh hantar sembang kita sekali lagi?

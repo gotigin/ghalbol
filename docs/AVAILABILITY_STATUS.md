@@ -39,7 +39,7 @@ Inner JSON:
 
 ## Sync policy
 
-1. User sets status → save prefs → enqueue sealed status DM (`MsgKind::AvailabilityStatus`) to each registered DM peer over **native-connect**, **and** upload a short-TTL availability control envelope on the **delivery mailbox** for each contact with a public key (all identity algorithms).
+1. User sets status → save prefs → enqueue sealed status DM (`MsgKind::AvailabilityStatus`) to each registered DM peer over **native-connect**, **and** upload a short-TTL availability control envelope on the **delivery mailbox** for each contact with a public key (all identity algorithms). They go out one after another over one connection, the latest chats first, at most ten a second and to at most 5,000 people; it stops after five failures in a row, when the account is locked, and when a newer status takes over. The message id depends only on the recipient (`avail-` and the end of their key), so a newer status takes the place of one still waiting in the mailbox. That matters: the mailbox keeps 8,192 waiting messages of one sender and refuses every further one, chat messages too.
 2. When a peer session becomes ready → send current local status once on native-connect (so late contacts learn it).
 3. Empty status clears the peer’s stored field when received.
 

@@ -1,0 +1,144 @@
+diff --git a/platform/src/os/linux/android/android.rs b/platform/src/os/linux/android/android.rs
+index 5857b9f..2ee2c3d 100644
+--- a/platform/src/os/linux/android/android.rs
++++ b/platform/src/os/linux/android/android.rs
+@@ -2028,6 +2028,7 @@ impl Cx {
+             // SAFETY: This attaches the current thread to the JVM. It's safe as long as we're in the correct thread.
+             unsafe { attach_jni_env() };
+             let mut cx = startup();
++            super::android_file_dialog::app_runs();
+             let mut libegl = LibEgl::try_load().expect("Cant load LibEGL");
+ 
+             cx.os.activity_thread_id = Some(activity_thread_id);
+diff --git a/platform/src/os/linux/android/android_file_dialog.rs b/platform/src/os/linux/android/android_file_dialog.rs
+index 1e42638..9b28708 100644
+--- a/platform/src/os/linux/android/android_file_dialog.rs
++++ b/platform/src/os/linux/android/android_file_dialog.rs
+@@ -67,6 +67,9 @@ static PENDING: Mutex<Vec<Pending>> = Mutex::new(Vec::new());
+ /// when the result is routed through a fragment.
+ const REQUEST_CODE_BASE: i32 = 0x7A00;
+ const REQUEST_CODE_COUNT: i32 = 0x100;
++/// New documents have codes of their own: `MakepadActivity` removes the empty document when the
++/// process that asked for it is gone.
++const CREATE_REQUEST_CODE_BASE: i32 = 0x7B00;
+ static NEXT_REQUEST_CODE: AtomicI32 = AtomicI32::new(0);
+ 
+ pub fn open_select_file_dialog(settings: FileDialog) {
+@@ -91,13 +94,22 @@ pub fn open_save_folder_dialog(settings: FileDialog) {
+ }
+ 
+ fn start(settings: FileDialog, kind: DialogKind) {
+-    let request_code = REQUEST_CODE_BASE
++    let base = if kind == DialogKind::CreateFile {
++        CREATE_REQUEST_CODE_BASE
++    } else {
++        REQUEST_CODE_BASE
++    };
++    let request_code = base
+         + NEXT_REQUEST_CODE.fetch_add(1, Ordering::Relaxed).rem_euclid(REQUEST_CODE_COUNT);
+ 
+     // A tree picker browses providers, not documents: it takes no MIME type
+     // and honours none, so asking for one only confuses the picker.
+     let (mime_type, mime_types) = if kind == DialogKind::OpenTree {
+         ("*/*".to_string(), Vec::new())
++    } else if let (DialogKind::CreateFile, Some(mime)) = (kind, only_mime_type(&settings)) {
++        // With the exact type a second file of the same name becomes "name (1).txt"; without it
++        // "name.txt (1)".
++        (mime.to_string(), Vec::new())
+     } else {
+         intent_mime_types(&settings)
+     };
+@@ -134,6 +146,40 @@ fn start(settings: FileDialog, kind: DialogKind) {
+     }
+ }
+ 
++/// Android can close the window while the dialog is in front of it, and makes a new one, with a new
++/// `Cx`, for the answer. What comes before that one is there waits for it.
++static ANSWERS: Mutex<Answers> = Mutex::new(Answers {
++    app_runs: false,
++    waiting: Vec::new(),
++});
++
++struct Answers {
++    app_runs: bool,
++    waiting: Vec<FileDialogAction>,
++}
++
++/// The new `Cx` is there, and takes actions.
++pub(crate) fn app_runs() {
++    let mut answers = ANSWERS.lock().unwrap();
++    answers.app_runs = true;
++    for action in answers.waiting.drain(..) {
++        Cx::post_action(action);
++    }
++}
++
++pub(crate) fn app_ends() {
++    ANSWERS.lock().unwrap().app_runs = false;
++}
++
++fn give(action: FileDialogAction) {
++    let mut answers = ANSWERS.lock().unwrap();
++    if answers.app_runs {
++        Cx::post_action(action);
++    } else {
++        answers.waiting.push(action);
++    }
++}
++
+ /// Answer a dialog. Called from the JNI result callback, which Android runs
+ /// on the UI thread — not the render thread — so this goes out through
+ /// [`Cx::post_action`], which is the platform-wide contract for a dialog
+@@ -151,20 +197,20 @@ pub(crate) fn on_result(request_code: i32, uris: Vec<String>) {
+     match pending.kind {
+         DialogKind::OpenFile => {
+             let paths: Vec<PathBuf> = paths.collect();
+-            Cx::post_action(if paths.is_empty() {
++            give(if paths.is_empty() {
+                 FileDialogAction::FileCancelled { id }
+             } else {
+                 FileDialogAction::FileSelected { id, paths }
+             });
+         }
+         DialogKind::CreateFile => {
+-            Cx::post_action(match paths.next() {
++            give(match paths.next() {
+                 Some(path) => FileDialogAction::SaveFileSelected { id, path },
+                 None => FileDialogAction::SaveFileCancelled { id },
+             });
+         }
+         DialogKind::OpenTree => {
+-            Cx::post_action(match paths.next() {
++            give(match paths.next() {
+                 Some(path) => FileDialogAction::FolderSelected(path),
+                 None => FileDialogAction::FolderCancelled,
+             });
+@@ -178,6 +224,16 @@ fn take_pending(request_code: i32) -> Option<Pending> {
+     Some(pending.remove(index))
+ }
+ 
++fn only_mime_type(settings: &FileDialog) -> Option<&'static str> {
++    match settings.filters.as_slice() {
++        [filter] => match filter.extensions.as_slice() {
++            [extension] => mime_for_extension(extension),
++            _ => None,
++        },
++        _ => None,
++    }
++}
++
+ /// The Intent's `type` and its `EXTRA_MIME_TYPES` list, derived from the
+ /// dialog's filters.
+ ///
+diff --git a/platform/src/os/linux/android/android_jni.rs b/platform/src/os/linux/android/android_jni.rs
+index 6e46f5e..acc5702 100644
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -349,6 +349,7 @@ impl Drop for RenderThreadRuns {
+         let (lock, ended) = &RENDER_THREAD;
+         let mut thread = lock.lock().unwrap();
+         if thread.number == RENDER_NUMBER.get() {
++            super::android_file_dialog::app_ends();
+             thread.running = false;
+             ended.notify_all();
+         }

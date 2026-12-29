@@ -150,7 +150,6 @@ save_display_name	Görünen adı kaydet
 nav_show_key	Özel anahtarı göster
 nav_change_password	Parolayı değiştir
 disable_biometric_unlock	Parmak izini kapat
-secret_help	Gizli anahtarı görmek için uygulama parolası gerekir. Yedekleri parolanızla birlikte saklayın.
 nav_language	Dil — bu uygulamanın görüntülenme dili
 nav_log	Uygulama günlüğü — oturum tanılaması
 nav_about	Durum ve Hakkında
@@ -406,15 +405,13 @@ copy_who	Kim erişebilir
 copy_google_who	Google kopyayı saklar ama açamaz. Google, GhalBol kullandığınızı görebilir.
 copy_know	Bilmekte fayda var
 copy_google_know	Telefon kopyayı kendisi yapar, en çok birkaç saatte bir.
-copy_file	Sakladığınız bir dosya
-copy_file_body	İstediğiniz yere kaydedersiniz, örneğin bir bilgisayara veya USB belleğe.
+copy_file	Parolalı dosya
 copy_file_need	Dosya ve GhalBol parolanız. Başka bir telefonda veya bilgisayarda da çalışır.
 copy_file_who	Yalnızca hem dosyaya hem parolanıza sahip biri.
 copy_file_know	Sonradan eklediğiniz kişiler içinde yoktur. Ara sıra yeni bir dosya kaydedin.
 copy_messages	Mesajlarınızı da ekleyin
 copy_messages_body	Hepsi sığmazsa en yenileri kalır. Fotoğraflar ve sesli mesajlar kopyada yoktur. Herkesten silinen bir mesaj, bir sonraki kopyaya kadar içinde kalır.
-copy_advice	Emin değil misiniz? İkisini de seçin. Biri kaybolursa diğeri durur.
-copy_password	Parolanızı unutmayın. Bir kopyayı açmak için gerekir.
+copy_advice	Emin değil misiniz? Birden fazlasını seçin. Biri kaybolursa başkası durur.
 copy_later	Bunu Ayarlar'dan istediğiniz zaman değiştirebilirsiniz.
 copy_keep	Kopyamı sakla
 copy_none	Kopya olmadan devam et
@@ -423,7 +420,7 @@ copy_never	Henüz kaydedilmedi
 copy_no_lock	Bu telefonda ekran kilidi ayarlayın. O olmadan Google'a kopya gitmez.
 copy_new_contacts	O zamandan beri eklenen kişi: {n}. O dosyada yoklar.
 copy_save_file	Yeni bir dosya kaydet
-copy_settings_note	Her kopya, yapıldığı sıradaki parolanızla açılır.
+copy_settings_note	Parolalı her kopya, yapıldığı sıradaki parolanızla açılır.
 copy_explain	Her birinin ne yaptığını oku
 copy_welcome	Tekrar hoş geldiniz
 copy_found	Hesabınızı Google yedeğinizde bulduk. Açmak için GhalBol parolanızı girin.
@@ -431,31 +428,35 @@ copy_file_found	Bu sizin hesap dosyanız. Kaydettiğiniz sıradaki parolanızı 
 copy_open	Hesabımı aç
 copy_use_file	Hesap dosyamı kullan
 copy_new_account	Yeni bir hesapla başla
-code_title	Kurtarma kodu
-code_body	Parolanızı unutursanız bu kod hesabınızı açar ve yeni bir parola seçersiniz. Kodu bir yere yazın ya da kaydedip yazdırın.\n\nKod kimdeyse hesabınızı açabilir. Kod bizde yok: Parola ve kod olmadan kimse yardım edemez.
-code_save	Yazdırmak için kaydet
-code_use	Kurtarma kodumu kullan
-code_opens	Kurtarma kodunuz hesabınızı ve onun her kopyasını parola olmadan açar.
-code_enter	Kurtarma kodunuzu yazın ve yeni bir parola seçin.
-code_no_copy	Kod tek başına kişileri ve mesajları geri getirmez. Hesap dosyanız varsa önce dosyayı seçin.
-fresh_body	Eski hesabınız bu cihazda kalır. Onun parolası veya kurtarma kodu onu yeniden açar.
+key_file	Parolasız dosya
+key_file_body	İçinde özel anahtarınız ve algoritması düz metin olarak durur. İkisi birlikte hesabınızı açar, parolanızı unutsanız bile.
+key_file_who	Bu dosyaya sahip olan herkes hesabınızı açabilir.
+key_file_know	Kişileriniz ve mesajlarınız içinde değildir.
+key_save	Dosyaya kaydet
+key_file_found	Bu dosyada özel anahtarınız var. Yeni bir parola seçin.
+key_opens	Özel anahtarınız, algoritmasıyla birlikte hesabınızı ve onun her kopyasını parola olmadan açar.
+key_no_copy	Anahtar tek başına kişileri ve mesajları geri getirmez. Parolalı bir dosyanız da varsa önce o dosyayı seçin.
+fresh_body	Eski hesabınız bu cihazda kalır. Onun parolası veya özel anahtarı onu yeniden açar.
 copy_or_new	Eski hesabınızı yeniden açabilir veya yeni bir hesapla başlayabilirsiniz.
+other_account	Bu cihazdaki başka hesap
+accounts_choose	Bu parola birden fazla hesabı açıyor. Birini seçin.
+account_used	Son kullanım: {when}
 old_delete	Eski hesabı sil
 old_delete_body	Eski hesabınız bu cihazdan ve Google yedeğinizden silinecek. Bunu kimse geri alamaz, biz bile. Kaydettiğiniz bir hesap dosyası onu yine de açar.
 copy_delete_waits	Telefonunuz Google'daki eski kopyayı bir sonraki yedeklemede siler, genellikle birkaç saat içinde. O zamana kadar uygulamayı kaldırmayın, yoksa eski hesap geri gelebilir.
 copy_delete_done	Google'daki eski kopya silindi.
 contacts_export	Kişileri dışa aktar
 contacts_import	Kişileri içe aktar
-contacts_export_body	Kişilerinizi yeni bir hesaba taşıyın. Dosyada adları, onlara nasıl ulaşılacağı ve kimi engellediğiniz bulunur. İçinde mesaj ya da hesabınızı açan bir şey yoktur.\n\nDosya için bir parola seçin. Bu hesabın kurtarma kodu da onu açar.
+contacts_export_body	Kişilerinizi yeni bir hesaba taşıyın. Dosyada adları, onlara nasıl ulaşılacağı ve kimi engellediğiniz bulunur. İçinde mesaj ya da hesabınızı açan bir şey yoktur.
+contacts_plain_body	Bu dosyaya sahip olan herkes kişilerinizi görebilir.
+contacts_locked_body	Dosya için bir parola seçin. Bu hesabın özel anahtarı da onu açar.
 contacts_saved	Dosyadaki kişiler: {n}. Yeni hesabınızda Ayarlar'ı açıp “{import}” seçeneğini seçin.
 contacts_import_body	“{export}” ile oluşturulmuş bir dosya seçin. Burada zaten olan adlar olduğu gibi kalır.
-contacts_open_body	Bu dosyanın parolasını ya da geldiği hesabın kurtarma kodunu girin.
+contacts_open_body	Bu dosyanın parolasını ya da geldiği hesabın özel anahtarını girin.
 contacts_done	Eklenen kişi: {n}. Zaten burada: {m}.
 contacts_new_person	Kişileriniz yalnızca eski hesabınızı tanıyor. Onlara yazın ve kim olduğunuzu söyleyin: ekleyebilecekleri yeni bir kişi görürler.
-contacts_first	Kişilerinizi yanınızda götürmek için önce geri dönün, eski hesabınızı açın ve Ayarlar'da “{export}” seçeneğini seçin. Bunun için onun parolası ya da kurtarma kodu gerekir.
+contacts_first	Kişilerinizi yanınızda götürmek için önce geri dönün, eski hesabınızı açın ve Ayarlar'da “{export}” seçeneğini seçin. Bunun için onun parolası ya da özel anahtarı gerekir.
 msg_not_contacts_file	O dosyada GhalBol kişileri yok.
-msg_code_wrong	Kod henüz doğru değil. {line}. satırı yazdığınızla karşılaştırın.
-msg_code_other	Bu kod başka bir hesaba ait.
 old_ask	Eski mesajları geri al
 old_ask_body	Bu sohbetin mesajlarını kaybettiniz mi, örneğin uygulamayı yeniden yüklediğiniz için? Karşıdaki kişi kabul ederse size gönderebilir. Fotoğraflar ve sesli mesajlar geri gelmez. Yalnızca kendiniz için sildiğiniz mesajlar ancak uygulama yeniden yüklendikten sonra geri gelir.
 old_ask_text	Eski mesajlarım gitti. Sohbetimizi bana tekrar gönderebilir misin?

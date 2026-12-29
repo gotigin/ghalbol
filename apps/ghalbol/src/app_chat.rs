@@ -131,7 +131,10 @@ impl App {
                     Err(e) => Err(e),
                 }
             }
-            "key" => host::reveal_secret(&ns, self.paste.trim()),
+            "key" => {
+                self.show_key_here(cx);
+                return;
+            }
             "biometric" => {
                 let password = self.paste.trim().to_string();
                 crate::bg_jobs::start_fingerprint_on(ns, password);
@@ -140,10 +143,6 @@ impl App {
             crate::app_fingerprint::PAGE => {
                 let password = self.offer_password.clone();
                 crate::bg_jobs::start_fingerprint_on(ns, password);
-                return;
-            }
-            "code" | "code_new" | "code_shown" => {
-                self.answer_code_page(cx);
                 return;
             }
             "copies" => {
@@ -188,8 +187,7 @@ impl App {
             Ok(msg) => {
                 if page == "delivery" || page == "log" {
                     self.open_page(cx, &page);
-                } else if page == "key"
-                    || page == "password"
+                } else if page == "password"
                     || page == "scan"
                 {
                     let msg = i18n::shown(&msg);
@@ -198,7 +196,6 @@ impl App {
                         ui.sheet_copy.render()
                     });
                     self.sync_sheet_body_text(cx, &msg);
-                    self.key_shown = page == "key";
                 } else {
                     self.close_sheet(cx);
                     if page.starts_with("old_") {
@@ -703,10 +700,9 @@ impl App {
             tx("nav_show_key"),
             tx("nav_change_password"),
         );
-        let (bio_on, bio_off, secret_help) = (
+        let (bio_on, bio_off) = (
             tx("unlock_with_biometrics"),
             tx("disable_biometric_unlock"),
-            tx("secret_help"),
         );
         let (nav_language, nav_delivery, nav_log, nav_about) =
             (tx("nav_language"), tx("delivery_short"), tx("nav_log"), tx("nav_about"));
@@ -722,7 +718,7 @@ impl App {
         );
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
-        self.push_code_texts(cx);
+        self.push_key_file_texts(cx);
         self.push_contacts_file_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
         for id in [ids!(ask_button), ids!(ask_here_button)] {
@@ -761,13 +757,11 @@ impl App {
             ui.expert_title_lbl.set_text(#(expert_title))
             ui.biometric_enable_button.set_text(#(bio_on))
             ui.biometric_disable_button.set_text(#(bio_off))
-            ui.secret_help_lbl.set_text(#(secret_help))
             ui.roster_list.render()
             ui.chat_log.render()
         });
         let field_hints = [
             (ids!(secret_input), tx("private_key_hex")),
-            (ids!(code_input), tx("code_title")),
             (ids!(again_input), tx("confirm_new_password")),
             (ids!(search_input), tx("search_chats")),
             (ids!(people_search), tx("search_chats")),
@@ -1005,9 +999,12 @@ impl App {
                 .find(|r| peer_public_key_eq(&r.public_key_hex, &self.open_peer))
                 .map(|r| !r.is_known && !r.is_blocked)
                 .unwrap_or(false);
+        self.stranger = unknown;
+        // It would push the message box under the keyboard.
+        let shown = unknown && !self.cramped;
         let banner = self.ui.view(cx, ids!(trust_banner));
-        if banner.visible() != unknown {
-            banner.set_visible(cx, unknown);
+        if banner.visible() != shown {
+            banner.set_visible(cx, shown);
             self.ui.view(cx, ids!(chat_col)).redraw(cx);
         }
     }
@@ -1251,6 +1248,9 @@ impl App {
             // Transient native error — keep the painted roster and retry on the next bump.
             return;
         };
+        if self.roster_query != self.search || (self.roster_ver != u64::MAX && self.chats_at_top(cx)) {
+            self.lists.chats = Default::default();
+        }
         self.roster_ver = ver;
         self.roster_query = self.search.clone();
         let self_line = i18n::trf("you_key", &[("key", &short_key(&session.public_key_hex))]);
@@ -1272,6 +1272,7 @@ impl App {
         self.roster_rows.clear();
         let searching = !self.search.trim().is_empty();
         let mut shown = 0usize;
+        let most = self.lists.chats.drawn;
         self.show_filters(cx, roster.iter().filter(|r| r.your_turn && !r.is_blocked).count());
         let filter = self.list_filter();
         let ask = if filter == ListFilter::YourTurn { "1" } else { "0" };
@@ -1285,6 +1286,10 @@ impl App {
             self.roster_rows.push((row.public_key_hex.clone(), row.title.clone()));
             let open = self.shell_split && peer_public_key_eq(&row.public_key_hex, &self.open_peer);
             if row.is_blocked || !roster_matches(row, &self.search) || !filter.shows(row, open) {
+                continue;
+            }
+            shown += 1;
+            if shown > most {
                 continue;
             }
             let title = row.title.clone();
@@ -1302,7 +1307,6 @@ impl App {
             let unknown = if row.is_known { "0" } else { "1" };
             let unread = row.unread.to_string();
             let muted = if row.muted { "1" } else { "0" };
-            shown += 1;
             script_eval!(cx, {
                 mod.state.roster.push({
                     title: #(title)
@@ -1319,7 +1323,9 @@ impl App {
                 true
             });
         }
-        let found = self.push_found_messages(cx, &roster);
+        self.lists.chats.of(shown);
+        // They stand below the last chat.
+        let found = if shown > most { Some(0) } else { self.push_found_messages(cx, &roster) };
         shown += found.unwrap_or(0);
         // Flutter empty-search copy — distinguish "no chats" from "no match".
         // Stable roster_empty_* widgets (not on_render) so title/body swap when the
@@ -1524,8 +1530,11 @@ impl App {
         // A reopened app asks for the password before it is marked as locked.
         if self.session.is_some() {
             self.open_tapped_chat(cx);
+            #[cfg(target_os = "android")]
+            self.take_picked_files(cx);
             self.ask_for_shared(cx);
         }
+        self.draw_more_rows(cx);
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
             self.refresh_roster(cx);

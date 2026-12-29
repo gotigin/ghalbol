@@ -33,6 +33,7 @@ pub fn set_ask_password(app_namespace: &str, ask: AskPassword) -> Result<(), Str
 /// is closed or the app ends meanwhile.
 pub fn hold_lock(app_namespace: &str) {
     LOCKED.store(true, Ordering::SeqCst);
+    super::note_used(app_namespace);
     kept_open::leave(&cfg(app_namespace), Left::Locked);
 }
 
@@ -44,6 +45,7 @@ pub(super) fn hold_next_window(app_namespace: &str) {
 /// The person has just opened the app with the password, the key or the fingerprint.
 pub fn opened_by_person(app_namespace: &str) {
     LOCKED.store(false, Ordering::SeqCst);
+    super::note_used(app_namespace);
     let cfg = cfg(app_namespace);
     kept_open::leave(&cfg, Left::Open);
     if kept_open::ask(&cfg) != AskPassword::Never {
@@ -181,6 +183,22 @@ mod tests {
 
         set_ask_password(ns, AskPassword::Start).unwrap();
         assert!(restart(ns).is_none());
+    }
+
+    #[test]
+    fn the_same_account_from_its_file_keeps_the_choice() {
+        let _iso = Isolate::new();
+        let ns = "test.host.same";
+        unlock_with_options(ns, "one", None, None).unwrap();
+        let file = std::fs::read_to_string(crate::storage::keystore_v1_path(&cfg(ns)).unwrap()).unwrap();
+        for ask in [AskPassword::Away, AskPassword::Never] {
+            set_ask_password(ns, ask).unwrap();
+            start_over(ns, || import_keystore(ns, "one", &file)).unwrap();
+            assert_eq!(ask_password(ns), ask);
+        }
+        assert!(restart(ns).is_some());
+        start_over(ns, || unlock_with_options(ns, "two", None, None)).unwrap();
+        assert_eq!(ask_password(ns), AskPassword::Start);
     }
 
     #[test]

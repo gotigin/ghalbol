@@ -87,7 +87,7 @@ pub(crate) fn reply_from_notice(pk: &str, text: &str) {
 }
 
 /// A call from `caller_pk` rang and was not answered.
-pub(crate) fn notify_missed_call(caller_pk: &str, video: bool) {
+pub(crate) fn notify_missed_call(caller_pk: &str, video: bool, at_ms: i64) {
     let pk = caller_pk.trim();
     if pk.is_empty() {
         return;
@@ -102,7 +102,7 @@ pub(crate) fn notify_missed_call(caller_pk: &str, video: bool) {
     #[cfg(test)]
     test_tally_inbound(&missed_call_key(pk));
     let body = crate::i18n::tc(if video { "msg_call_missed_video" } else { "msg_call_missed_voice" });
-    imp::show_missed_call(pk, &crate::host::peer_display_name(pk), &body);
+    imp::show_missed_call(pk, &crate::host::peer_display_name(pk), &body, at_ms);
 }
 
 /// A missed call and a new message from the same person stand side by side.
@@ -245,7 +245,7 @@ mod imp {
         show_as(key(pk), pk, title, body, Kind::Message);
     }
 
-    pub fn show_missed_call(pk: &str, title: &str, body: &str) {
+    pub fn show_missed_call(pk: &str, title: &str, body: &str, _at_ms: i64) {
         show_as(super::missed_call_key(&key(pk)), pk, title, body, Kind::MissedCall);
     }
 
@@ -281,8 +281,8 @@ mod imp {
         }
     }
 
-    pub fn show_missed_call(pk: &str, title: &str, body: &str) {
-        if let Err(e) = crate::incoming_call_android::post_missed_call(pk, title, body) {
+    pub fn show_missed_call(pk: &str, title: &str, body: &str, at_ms: i64) {
+        if let Err(e) = crate::incoming_call_android::post_missed_call(pk, title, body, at_ms) {
             crate::flow_log::warn("call", format!("android missed call notify failed: {e}"));
         }
     }
@@ -302,7 +302,7 @@ mod imp {
 mod imp {
     pub fn show(_pk: &str, _title: &str, _body: &str) {}
 
-    pub fn show_missed_call(_pk: &str, _title: &str, _body: &str) {}
+    pub fn show_missed_call(_pk: &str, _title: &str, _body: &str, _at_ms: i64) {}
 
     pub fn clear(_pk: &str) {}
 

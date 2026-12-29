@@ -150,7 +150,6 @@ save_display_name	표시 이름 저장
 nav_show_key	개인 키 보기
 nav_change_password	비밀번호 변경
 disable_biometric_unlock	지문 끄기
-secret_help	개인 키를 보려면 앱 비밀번호가 필요합니다. 백업은 비밀번호와 함께 보관하세요.
 nav_language	언어 — 이 앱의 표시 언어
 nav_log	앱 로그 — 이번 세션의 진단 정보
 nav_about	접속 상태 및 정보
@@ -406,15 +405,13 @@ copy_who	접근할 수 있는 사람
 copy_google_who	Google은 사본을 보관하지만 열 수 없습니다. Google은 회원님이 GhalBol을 쓴다는 것을 알 수 있습니다.
 copy_know	알아두세요
 copy_google_know	사본은 휴대전화가 알아서 만들며, 많아야 몇 시간에 한 번입니다.
-copy_file	직접 보관하는 파일
-copy_file_body	컴퓨터나 USB 메모리 등 원하는 곳에 저장합니다.
+copy_file	비밀번호가 있는 파일
 copy_file_need	파일과 GhalBol 비밀번호. 다른 휴대전화나 컴퓨터에서도 됩니다.
 copy_file_who	파일과 비밀번호를 모두 가진 사람뿐입니다.
 copy_file_know	나중에 추가한 사람은 들어 있지 않습니다. 가끔 새 파일을 저장하세요.
 copy_messages	메시지도 포함
 copy_messages_body	다 들어가지 않으면 최신 메시지를 남깁니다. 사진과 음성 메시지는 사본에 없습니다. 모두에게서 삭제한 메시지는 다음 사본을 만들 때까지 남아 있습니다.
-copy_advice	잘 모르겠다면 둘 다 선택하세요. 하나를 잃어도 다른 하나가 있습니다.
-copy_password	비밀번호를 기억하세요. 사본을 열 때 필요합니다.
+copy_advice	잘 모르겠다면 두 개 이상 선택하세요. 하나를 잃어도 다른 것이 있습니다.
 copy_later	설정에서 언제든지 바꿀 수 있습니다.
 copy_keep	내 사본 보관
 copy_none	사본 없이 계속
@@ -423,7 +420,7 @@ copy_never	아직 저장한 것이 없음
 copy_no_lock	이 휴대전화에 화면 잠금을 설정하세요. 없으면 사본이 Google로 가지 않습니다.
 copy_new_contacts	그 뒤 추가한 연락처: {n}. 그 파일에는 없습니다.
 copy_save_file	새 파일 저장
-copy_settings_note	사본은 만들 때 쓰던 비밀번호로 열립니다.
+copy_settings_note	비밀번호가 있는 사본은 만들 때 쓰던 비밀번호로 열립니다.
 copy_explain	각각 어떤 것인지 읽기
 copy_welcome	다시 오신 것을 환영합니다
 copy_found	Google 백업에서 회원님의 계정을 찾았습니다. 열려면 GhalBol 비밀번호를 입력하세요.
@@ -431,31 +428,35 @@ copy_file_found	회원님의 계정 파일입니다. 저장할 때 쓰던 비밀
 copy_open	내 계정 열기
 copy_use_file	내 계정 파일 사용
 copy_new_account	새 계정으로 시작
-code_title	복구 코드
-code_body	비밀번호를 잊어버리면 이 코드로 계정을 열고 새 비밀번호를 정합니다. 종이에 적어 두거나 저장해서 인쇄하세요.\n\n이 코드를 가진 사람은 누구나 계정을 열 수 있습니다. 저희에게는 코드가 없습니다. 비밀번호도 코드도 없으면 아무도 도울 수 없습니다.
-code_save	인쇄용으로 저장
-code_use	내 복구 코드 사용
-code_opens	복구 코드가 있으면 비밀번호 없이 계정과 모든 사본을 열 수 있습니다.
-code_enter	복구 코드를 입력하고 새 비밀번호를 정하세요.
-code_no_copy	코드만으로는 연락처와 메시지가 돌아오지 않습니다. 계정 파일이 있으면 먼저 파일을 고르세요.
-fresh_body	이전 계정은 이 기기에 남아 있습니다. 그 계정의 비밀번호나 복구 코드로 다시 열 수 있습니다.
+key_file	비밀번호가 없는 파일
+key_file_body	개인 키와 그 알고리즘이 일반 텍스트로 들어 있습니다. 이 둘이 있으면 비밀번호를 잊어도 계정을 열 수 있습니다.
+key_file_who	이 파일을 가진 사람은 누구나 내 계정을 열 수 있습니다.
+key_file_know	연락처와 메시지는 들어 있지 않습니다.
+key_save	파일로 저장
+key_file_found	이 파일에는 개인 키가 들어 있습니다. 새 비밀번호를 정하세요.
+key_opens	개인 키와 그 알고리즘이 있으면 비밀번호 없이 계정과 모든 사본을 열 수 있습니다.
+key_no_copy	키만으로는 연락처와 메시지가 돌아오지 않습니다. 비밀번호가 있는 파일도 있으면 먼저 그 파일을 고르세요.
+fresh_body	이전 계정은 이 기기에 남아 있습니다. 그 계정의 비밀번호나 개인 키로 다시 열 수 있습니다.
 copy_or_new	이전 계정을 다시 열거나 새 계정으로 시작할 수 있습니다.
+other_account	이 기기의 다른 계정
+accounts_choose	이 비밀번호로 여러 계정을 열 수 있습니다. 하나를 선택하세요.
+account_used	마지막 사용: {when}
 old_delete	이전 계정 삭제
 old_delete_body	이전 계정이 이 기기와 Google 백업에서 삭제됩니다. 아무도 되돌릴 수 없습니다. 저희도 할 수 없습니다. 저장해 둔 계정 파일이 있으면 그 파일로 여전히 열 수 있습니다.
 copy_delete_waits	Google에 있는 이전 사본은 휴대전화가 다음 백업 때 삭제합니다. 보통 몇 시간 안에 됩니다. 그때까지 앱을 지우지 마세요. 지우면 이전 계정이 다시 나타날 수 있습니다.
 copy_delete_done	Google에 있던 이전 사본이 삭제되었습니다.
 contacts_export	연락처 내보내기
 contacts_import	연락처 가져오기
-contacts_export_body	연락처를 새 계정으로 가져가세요. 파일에는 이름, 연락하는 데 필요한 정보, 차단한 사람이 들어 있습니다. 메시지나 내 계정을 여는 정보는 들어 있지 않습니다.\n\n파일의 비밀번호를 정하세요. 이 계정의 복구 코드로도 열 수 있습니다.
+contacts_export_body	연락처를 새 계정으로 가져가세요. 파일에는 이름, 연락하는 데 필요한 정보, 차단한 사람이 들어 있습니다. 메시지나 내 계정을 여는 정보는 들어 있지 않습니다.
+contacts_plain_body	이 파일을 가진 사람은 누구나 내 연락처를 볼 수 있습니다.
+contacts_locked_body	파일의 비밀번호를 정하세요. 이 계정의 개인 키로도 열 수 있습니다.
 contacts_saved	파일에 있는 연락처: {n}. 새 계정에서 설정을 열고 ‘{import}’를 선택하세요.
 contacts_import_body	‘{export}’로 만든 파일을 고르세요. 이미 여기에 있는 이름은 그대로 남습니다.
-contacts_open_body	이 파일의 비밀번호 또는 파일을 만든 계정의 복구 코드를 입력하세요.
+contacts_open_body	이 파일의 비밀번호 또는 파일을 만든 계정의 개인 키를 입력하세요.
 contacts_done	추가한 연락처: {n}. 이미 있던 연락처: {m}.
 contacts_new_person	연락처에 있는 사람들은 이전 계정만 알고 있습니다. 메시지를 보내 누구인지 알려 주세요. 상대방에게는 새로운 사람으로 보이며, 상대방이 추가할 수 있습니다.
-contacts_first	연락처를 가져가려면 먼저 뒤로 돌아가 이전 계정을 열고 설정에서 ‘{export}’를 선택하세요. 그 계정의 비밀번호나 복구 코드가 필요합니다.
+contacts_first	연락처를 가져가려면 먼저 뒤로 돌아가 이전 계정을 열고 설정에서 ‘{export}’를 선택하세요. 그 계정의 비밀번호나 개인 키가 필요합니다.
 msg_not_contacts_file	그 파일에는 GhalBol 연락처가 없습니다.
-msg_code_wrong	코드가 아직 맞지 않습니다. {line}번째 줄을 적어 둔 것과 비교해 보세요.
-msg_code_other	이 코드는 다른 계정의 것입니다.
 old_ask	이전 메시지 되찾기
 old_ask_body	앱을 다시 설치하는 등의 이유로 이 대화의 메시지가 사라졌나요? 상대방이 동의하면 다시 보내 줄 수 있습니다. 사진과 음성 메시지는 돌아오지 않습니다. 나에게서만 삭제한 메시지는 앱을 다시 설치한 뒤에만 돌아옵니다.
 old_ask_text	이전 메시지가 없어졌어요. 우리 대화를 다시 보내 줄 수 있나요?

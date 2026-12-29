@@ -150,7 +150,6 @@ save_display_name	Mesokna bimung ra·kingbo
 nav_show_key	An·tangni chabi mesokbo
 nav_change_password	Password dakgrikbo
 disable_biometric_unlock	Jakskilko bon·bo
-secret_help	Gopgipa chabi-ko nikna app password nanga. Backuprang-ko nang·ni password-ming ra·kingbo.
 nav_language	Ku·sik — ia app-ni ku·sik
 nav_log	App-ni log — ia session-ni nik·ani
 nav_about	Dongani aro Gimin
@@ -406,15 +405,13 @@ copy_who	Sawa iako man·na amgen
 copy_google_who	Google copy-ko rakkia, indiba khulina man·ja. Na·a GhalBol-ko jakkalengako Google nikna man·a.
 copy_know	U·iani nama
 copy_google_know	Phone an·tangan copy-ko daka, bang·bata kan·dikkisa ghontarango changsa.
-copy_file	Na·a rakkigipa file
-copy_file_body	Nang·ni skanggipa biapo rakkibo, jekai computer ba USB-o.
+copy_file	Password donggipa file
 copy_file_need	File aro nang·ni GhalBol password. Gipin phone ba computer-oba kam ka·a.
 copy_file_who	File aro nang·ni password gnigipinikan dongani mande-san.
 copy_file_know	Ja·mano dongipa manderang uano dongja. Somoi somoi gital file-ko rakkibo.
 copy_messages	Nang·ni messagerang-ko dakchapbo
 copy_messages_body	Pilakan re·angjaode, gitalbatgiparang-ko rakkia. Photorang aro ku·rang messagerang copy-o dongja. Pilaknan galgipa message ja·manggipa copy-ona kingking uano donga.
-copy_advice	Indake u·ijama? Gniko ra·bo. Sa gimaodeba gipin donggenkuan.
-copy_password	Nang·ni password-ko gisik ra·bo. Copy-ko khulina uko nanga.
+copy_advice	Indake u·ijama? Sanabate bang·bate ra·bo. Sa gimaodeba gipin donggenkuan.
 copy_later	Na·a iako basakoba Settingrang-o dingtangatna man·a.
 copy_keep	Angni copy-ko rakkibo
 copy_none	Copy gri re·angkubo
@@ -423,7 +420,7 @@ copy_never	Da·ona kingking maikoba rakkijaenga
 copy_no_lock	Ia phone-o screen lock donbo. Uko donjaode, copy Google-ona re·angja.
 copy_new_contacts	Uamangoni dongipa contactrang: {n}. Uamang ua file-o dongja.
 copy_save_file	Gital file-ko rakkibo
-copy_settings_note	Copy pilakan uko dakengon dongipa password-chi khulia.
+copy_settings_note	Password donggipa copy pilakan uko dakengon dongipa password-chi khulia.
 copy_explain	Sakantian maiko daka uko porai·bo
 copy_welcome	Namen re·bataiaha
 copy_found	Nang·ni account-ko nang·ni Google backup-o man·aha. Khulina nang·ni GhalBol password-ko seokbo.
@@ -431,31 +428,35 @@ copy_file_found	Ia nang·ni account file ong·a. Uko rakkiengon dongipa password
 copy_open	Angni account-ko khulibo
 copy_use_file	Angni account file-ko jakkalbo
 copy_new_account	Gital account-chi a·bachengbo
-code_title	Recovery code
-code_body	Na·a password-ko gualode, ia code nang·ni account-ko khulia aro na·a gital password-ko seoka. Uko segatbo, ba save dake print ka·bo.\n\nJeon code dongoa ua nang·ni account-ko khulna man·a. Chingao dongja: password aro code dongjaode sawaba dakchakna man·ja.
-code_save	Print ka·na save dakbo
-code_use	Angni recovery code-ko jakkalbo
-code_opens	Nang·ni recovery code password gri nang·ni account aro uni copy pilakkon khulia.
-code_enter	Nang·ni recovery code-ko sebo aro gital password-ko seokbo.
-code_no_copy	Code-san contact aro message-rangko ra·bapilja. Account file dongode, skang file-ko seokbo.
-fresh_body	Nang·ni gitcham account ia device-ona dongskagen. Uni password ba recovery code uko khulitaigen.
+key_file	Password donggijagipa file
+key_file_body	Ian nang·ni chabi mesokgijagipa aro uni algorithm-ko poraina man·gipa seani gita rakkia. Ia gnian nang·ni account-ko khulia, password-ko gualodeba.
+key_file_who	Je mandeba ia file-ko man·gipa nang·ni account-ko khulina man·gen.
+key_file_know	Nang·ni contact aro message-rang iano dongja.
+key_save	File-o rakkibo
+key_file_found	Ia file-o nang·ni chabi mesokgijagipa donga. Password gital seokbo.
+key_opens	Nang·ni chabi mesokgijagipa uni algorithm baksa password gri nang·ni account aro uni copy pilakkon khulia.
+key_no_copy	Chabi-san contact aro message-rangko ra·bapilja. Password donggipa file-ba dongode, skang ua file-ko seokbo.
+fresh_body	Nang·ni gitcham account ia device-ona dongskagen. Uni password ba chabi mesokgijagipa uko khulitaigen.
 copy_or_new	Nang·ni gitcham account-ko khulitaina ba gital-chi a·bachengna man·gen.
+other_account	Ia device-oni gipin account
+accounts_choose	Ia password account sana bate khulia. Sako seokbo.
+account_used	Bon·kamgipa jakkalani: {when}
 old_delete	Gitcham account-ko galbo
 old_delete_body	Nang·ni gitcham account-ko ia device-oni aro nang·ni Google backup-oni galgen. Iako sawaba pitaina man·ja, chingaba man·ja. Na·a rakkigipa account file uko da·oba khuligen.
 copy_delete_waits	Nang·ni phone Google-o donggipa gitcham copy-ko ja·manni backup baksa gala, bang·bata kan·dikkisa ghontarangni gisepo. Uanona app-ko rakkibo, ong·jaode gitcham account re·bataina man·a.
 copy_delete_done	Google-o donggipa gitcham copy-ko galaha.
 contacts_export	Contactrangko file-o rakkibo
 contacts_import	File-oni contactrangko ra·babo
-contacts_export_body	Nang·ni contactrangko gital account-ona ra·angbo. File-o uamangni bimung, uamangko maidake man·gen, aro nang· saoko block ka·aha uarang donga. Iano message dongja aro nang·ni account-ko khulina man·gipa mamung dongja.\n\nFile-na password-ko seokbo. Ia account-ni recovery code-ba uko khulia.
+contacts_export_body	Nang·ni contactrangko gital account-ona ra·angbo. File-o uamangni bimung, uamangko maidake man·gen, aro nang· saoko block ka·aha uarang donga. Iano message dongja aro nang·ni account-ko khulina man·gipa mamung dongja.
+contacts_plain_body	Je mande ia file-ko donga, ua na·ni contactrangko nikna man·a.
+contacts_locked_body	File-na password-ko seokbo. Ia account-ni an·tangni chabi-ba uko khulia.
 contacts_saved	File-o donggipa contactrang: {n}. Nang·ni gital account-o Settingrang-ko khulibo aro “{import}”-ko seokbo.
 contacts_import_body	“{export}”-chi tarigipa file-ko seokbo. Iano dongsogimin bimungrang uandakesan dongskagen.
-contacts_open_body	Ia file-ni password, ba ian jeoni reba·aha ua account-ni recovery code-ko se·bo.
+contacts_open_body	Ia file-ni password, ba ian jeoni reba·aha ua account-ni an·tangni chabi-ko se·bo.
 contacts_done	Dongipa contactrang: {n}. Skangoni iano: {m}.
 contacts_new_person	Nang·ni contactrang nang·ni gitcham account-kosan u·ia. Uamangna sebo aro na·a sawa ong·a aganbo: uamang gital mande-ko nikgen, jeko uamang donna man·gen.
-contacts_first	Contactrangko ra·angna, skang re·pilbo, gitcham account-ko khulibo aro Settingrang-o “{export}”-ko seokbo. Iana uni password ba recovery code nanga.
+contacts_first	Contactrangko ra·angna, skang re·pilbo, gitcham account-ko khulibo aro Settingrang-o “{export}”-ko seokbo. Iana uni password ba an·tangni chabi nanga.
 msg_not_contacts_file	Ua file-o GhalBol-ni contact dongja.
-msg_code_wrong	Code da·oba kakketja. Line {line}-ko nang·ni segatgipa baksa tosusabo.
-msg_code_other	Ia code gipin account-ni.
 old_ask	Gitcham messagerangko man·taibo
 old_ask_body	Ia chat-ni messagerang gimaama, jekai app-ko install dakpilani gimin? Gipin manderang ku·rachakode nang·na watatna man·gen. Photorang aro ku·rang messagerang re·bapiljawa. Nang·tangnasan galgipa messagerang app-ko install dakpilani ja·manosan re·bapilgen.
 old_ask_text	Angni gitcham messagerang gimaaha. Chingni chat-ko angna watataina man·genma?

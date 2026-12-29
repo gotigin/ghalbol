@@ -52,15 +52,6 @@ foreach ($item in @($exeName, 'ghalbol_app', 'makepad_widgets', 'install-manifes
     if (Test-Path -LiteralPath $to -PathType Container) { Remove-Item -LiteralPath $to -Recurse -Force }
     Copy-Item -LiteralPath $from -Destination $to -Recurse -Force
 }
-# Optional reachability sidecars. The app runs without them.
-foreach ($item in @('tor.exe', 'webtunnel-client.exe', 'webtunnel.bridge', 'ghalbol-tor.exe', 'tor')) {
-    $from = Join-Path $src $item
-    if (Test-Path -LiteralPath $from) {
-        $to = Join-Path $installDir $item
-        if (Test-Path -LiteralPath $to -PathType Container) { Remove-Item -LiteralPath $to -Recurse -Force }
-        Copy-Item -LiteralPath $from -Destination $to -Recurse -Force
-    }
-}
 
 # Start Menu: the app and its uninstaller.
 $menuDir = Join-Path ([Environment]::GetFolderPath('Programs')) $label

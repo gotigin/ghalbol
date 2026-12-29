@@ -30,7 +30,7 @@ impl MatchEvent for App {
         self.on_only_chat_actions(cx, actions);
         self.on_live_actions(cx, actions);
         self.on_copies_actions(cx, actions);
-        self.on_code_actions(cx, actions);
+        self.on_key_file_actions(cx, actions);
         self.on_contacts_file_actions(cx, actions);
         self.on_invite_actions(cx, actions);
         self.on_contact_actions(cx, actions);
@@ -61,7 +61,9 @@ impl MatchEvent for App {
             {
                 self.password = text;
             }
-            if self.confirm_delete {
+            if self.confirm_delete && self.key_shown {
+                self.save_shown_key(cx);
+            } else if self.confirm_delete {
                 self.show_key_before_delete(cx);
             } else {
                 self.submit_unlock(cx);
@@ -110,10 +112,12 @@ impl MatchEvent for App {
             self.add_alias = text;
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
-            if !self.by_code && self.create_new && (self.bring_back_account(cx) || self.bring_back_copy(cx)) {
+            if self.other_account || !self.accounts.is_empty() {
+                self.reset_unlock_screen(cx);
+            } else if self.key_file.is_none() && self.create_new && !self.has_copy_to_open() && (self.bring_back_account(cx) || self.bring_back_copy(cx)) {
                 // It asks for its password again.
-            } else if self.by_code || self.account_here() || self.has_copy_to_open() {
-                if self.use_key || self.by_code || self.confirm_delete || self.forgot {
+            } else if self.key_file.is_some() || self.account_here() || self.has_copy_to_open() {
+                if self.use_key || self.key_file.is_some() || self.confirm_delete || self.forgot {
                     self.close_unlock_question(cx);
                 } else {
                     self.forgot = true;
@@ -128,6 +132,9 @@ impl MatchEvent for App {
                 self.show_identity_status(cx, "");
                 self.push_identity_copy(cx);
             }
+        }
+        if self.ui.button(cx, ids!(other_account_button)).clicked(actions) {
+            self.ask_for_other_account(cx);
         }
         if self.ui.button(cx, ids!(own_key_button)).clicked(actions) {
             self.use_key = true;
@@ -351,7 +358,7 @@ impl MatchEvent for App {
             if peer.is_empty() {
                 self.show_chat_error(cx, "Select a chat first".into());
             } else {
-                self.pick_files_to_send(cx, &peer);
+                self.pick_files_to_send(cx, vec![peer]);
             }
         }
         if self.ui.button(cx, ids!(key_button)).clicked(actions) {

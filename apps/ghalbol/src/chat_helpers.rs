@@ -108,7 +108,7 @@ pub(crate) fn normalize_availability_status(raw: &str) -> Option<String> {
     }
     const MAX: usize = 64;
     if t.len() > MAX {
-        t.truncate(MAX);
+        t.truncate(t.floor_char_boundary(MAX));
         while !t.is_empty() && t.ends_with(' ') {
             t.pop();
         }
@@ -150,6 +150,11 @@ pub(crate) fn format_bytes(n: u64) -> String {
 pub(crate) fn format_mmss(ms: u32) -> String {
     let secs = ms / 1000;
     format!("{}:{:02}", secs / 60, secs % 60)
+}
+
+/// The length of a voice note, the same as in the chat list (`host::voice_line`): a started second counts.
+pub(crate) fn voice_length(ms: u32) -> String {
+    format_mmss(ms.saturating_add(999).max(1000))
 }
 
 /// Cap user-visible status / error lines so poll and host errors cannot bloat Splash state.
@@ -470,28 +475,36 @@ pub(crate) mod android_pick {
     use makepad_widgets::makepad_platform::file_dialogs::{FileDialog, FileDialogAction};
     use makepad_widgets::*;
     use std::sync::Mutex;
+    use std::sync::atomic::AtomicBool;
 
     pub const ATTACHMENT: LiveId = live_id!(pick_attachment);
     pub const ACCOUNT_FILE: LiveId = live_id!(pick_account_file);
     pub const CONTACTS_FILE: LiveId = live_id!(pick_contacts_file);
-    pub const CODE_PAGE: LiveId = live_id!(save_code_page);
+    pub const KEY_FILE: LiveId = live_id!(save_key_file);
     pub const QR_PICTURE: LiveId = live_id!(pick_qr_picture);
     pub const SAVED_FILE: LiveId = live_id!(pick_saved_file);
 
-    /// Chat that was open when Attach was tapped; the answer may arrive after a room switch.
-    static ATTACH_PEER: Mutex<String> = Mutex::new(String::new());
+    /// Files that were chosen to be sent, and for whom. Not in [`crate::App`]: Android can close the
+    /// window behind the dialog, and the new one may ask for the password first.
+    #[derive(Default)]
+    pub struct FilesFor {
+        /// The public key of the account that asked.
+        pub account: String,
+        pub to: Vec<String>,
+        /// Empty until the person has chosen.
+        pub picked: Vec<String>,
+    }
 
-    fn lock_attach_peer(m: &Mutex<String>) -> std::sync::MutexGuard<'_, String> {
-        match m.lock() {
-            Ok(g) => g,
-            Err(p) => p.into_inner(),
-        }
+    static FILES_FOR: Mutex<Option<FilesFor>> = Mutex::new(None);
+
+    pub fn files_for() -> std::sync::MutexGuard<'static, Option<FilesFor>> {
+        FILES_FOR.lock().unwrap_or_else(|p| p.into_inner())
     }
 
     pub enum Answer {
         Picked(LiveId, String),
         /// The dialog of [`pick_attachment`] lets the person choose more than one.
-        Several(LiveId, Vec<String>),
+        Several(Vec<String>),
         Cancelled(LiveId),
         /// The document that the save dialog made.
         SaveTo(LiveId, String),
@@ -508,32 +521,65 @@ pub(crate) mod android_pick {
         cx.open_select_file_dialog(dialog);
     }
 
-    /// Ask where a file goes.
+    /// Ask where a file goes. What it will hold is kept with [`keep_to_save`].
     pub fn ask_where_to_save(cx: &mut Cx, id: LiveId, name: String) {
-        cx.open_save_file_dialog(FileDialog::new().set_id(id).set_filename(name));
+        let text = name.ends_with(".txt");
+        let mut dialog = FileDialog::new().set_id(id).set_filename(name);
+        if text {
+            dialog = dialog.add_filter(String::new(), vec!["txt".into()]);
+        }
+        cx.open_save_file_dialog(dialog);
     }
 
-    pub fn pick_attachment(cx: &mut Cx, peer: &str) {
-        *lock_attach_peer(&ATTACH_PEER) = peer.to_string();
+    /// Content for the place that the save dialog asks for. Not in [`crate::App`]: Android can close the
+    /// window behind the dialog, and the answer comes to a new one.
+    static TO_SAVE: Mutex<Vec<u8>> = Mutex::new(Vec::new());
+
+    /// The private key's file comes after the account file that is being saved.
+    pub static KEY_FILE_NEXT: AtomicBool = AtomicBool::new(false);
+
+    /// What was still chosen on the page after a new account when the save dialog opened.
+    #[derive(Clone, Copy)]
+    pub struct OfferLeft {
+        pub file: bool,
+        pub key: bool,
+        /// The password was typed just before the page came.
+        pub owner: bool,
+    }
+
+    /// For the window that Android makes when it has closed this one meanwhile. Gone after **Lock**.
+    pub fn offer_left() -> std::sync::MutexGuard<'static, Option<OfferLeft>> {
+        static LEFT: Mutex<Option<OfferLeft>> = Mutex::new(None);
+        LEFT.lock().unwrap_or_else(|p| p.into_inner())
+    }
+
+    pub fn keep_to_save(bytes: Vec<u8>) {
+        *TO_SAVE.lock().unwrap_or_else(|p| p.into_inner()) = bytes;
+    }
+
+    /// Empty after **Lock** or when the dialog was cancelled.
+    pub fn take_to_save() -> Vec<u8> {
+        std::mem::take(&mut *TO_SAVE.lock().unwrap_or_else(|p| p.into_inner()))
+    }
+
+    pub fn pick_attachment(cx: &mut Cx, account: String, to: Vec<String>) {
+        *files_for() = Some(FilesFor { account, to, picked: Vec::new() });
         let dialog = FileDialog::new().set_id(ATTACHMENT).set_title(crate::i18n::tr("send_a_file"));
         cx.open_select_file_dialog(dialog.set_multiple(true));
-    }
-
-    pub fn take_attach_peer() -> String {
-        std::mem::take(&mut *lock_attach_peer(&ATTACH_PEER))
     }
 
     pub fn answer(action: &Action) -> Option<Answer> {
         match action.downcast_ref::<FileDialogAction>()? {
             FileDialogAction::FileSelected { id, paths } if *id == ATTACHMENT => Some(Answer::Several(
-                *id,
                 paths.iter().map(|p| p.to_string_lossy().into_owned()).collect(),
             )),
             FileDialogAction::FileSelected { id, paths } => Some(Answer::Picked(
                 *id,
                 paths.first()?.to_string_lossy().into_owned(),
             )),
-            FileDialogAction::FileCancelled { id } => Some(Answer::Cancelled(*id)),
+            FileDialogAction::FileCancelled { id } | FileDialogAction::SaveFileCancelled { id } => {
+                Some(Answer::Cancelled(*id))
+            }
             FileDialogAction::SaveFileSelected { id, path } => {
                 Some(Answer::SaveTo(*id, path.to_string_lossy().into_owned()))
             }
@@ -639,6 +685,14 @@ pub(crate) fn apply_algo_chip_style(cx: &mut Cx, button: &mut WidgetRef, on: boo
 pub(crate) mod bubble_tests {
     use super::{bubble_of, can_fetch, chat_title, earlier_of};
     use ghalbol_core::host::{self, ChatLine, RosterEntry};
+
+    #[test]
+    fn a_voice_note_has_one_length_everywhere() {
+        for ms in [1, 999, 1000, 3000, 3001, 3400, 59_999, 60_000] {
+            let in_list = host::voice_line(ms);
+            assert_eq!(in_list.split(' ').next_back(), Some(super::voice_length(ms).as_str()), "{ms}");
+        }
+    }
 
     #[test]
     fn the_title_names_the_person_written_to() {
@@ -882,6 +936,8 @@ pub(crate) mod bubble_tests {
         let out = super::normalize_availability_status(&long).unwrap();
         assert!(out.len() <= 64);
         assert_eq!(super::normalize_availability_status("   "), None);
+        // Letters of three bytes: not cut in the middle of one.
+        assert_eq!(super::normalize_availability_status(&"क".repeat(40)), Some("क".repeat(21)));
     }
 
     #[test]

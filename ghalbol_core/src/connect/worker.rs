@@ -1,6 +1,6 @@
 //! Main connect worker loop — mDNS + TCP + Noise + mux.
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex};
 
@@ -19,6 +19,7 @@ use super::types::{
     SessionPeer,
 };
 use crate::p2p::native_log;
+use crate::reachability::patience;
 
 /// A question without an answer after this long is not coming back.
 const BRIDGE_QUESTION_LOST_MS: i64 = 60_000;
@@ -94,14 +95,15 @@ static NETWORK_CHANGED_MS: AtomicI64 = AtomicI64::new(0);
 /// noticed yet.
 const OWN_CHANGE_MS: i64 = 10_000;
 /// Otherwise the device with the larger key leaves the peer this long to ask.
-const REOPEN_BY_OTHER_MS: i64 = 2_000;
+const REOPEN_BY_OTHER: std::time::Duration = std::time::Duration::from_secs(2);
 /// Bridges for the running call that were offered while another one came up, see
 /// [`replaces_session`].
 static CROSSED_BRIDGES: Mutex<VecDeque<String>> = Mutex::new(VecDeque::new());
 const MAX_CROSSED_BRIDGES: usize = 16;
 /// A session this young has just proved that its bridge works.
 const JUST_OPENED: std::time::Duration = std::time::Duration::from_secs(2);
-static CALL_SIGNAL_RETRYING: AtomicBool = AtomicBool::new(false);
+/// To whom [`retry_waiting_call_signals`] opens a connection now.
+static CALL_SIGNAL_RETRYING: Mutex<Vec<SessionPeer>> = Mutex::new(Vec::new());
 const CALL_SIGNAL_RETRY_PAUSE: std::time::Duration = std::time::Duration::from_secs(2);
 const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
 /// A connected call in which nothing has arrived for this long gets a new session, also when the
@@ -193,7 +195,8 @@ pub async fn run_connect_node_with_std_io(
     let mut blocked = Vec::new();
     let discovery = Arc::new(std::sync::Mutex::new(discovery));
     let (mdns_tx, mut mdns_rx) = tokio::sync::mpsc::unbounded_channel::<LanDiscoveryEvent>();
-    spawn_event_forwarder(Arc::downgrade(&discovery), mdns_tx);
+    spawn_event_forwarder(Arc::downgrade(&discovery), mdns_tx.clone());
+    let mut contacts_seen = None;
 
     let _ = events_tx.send(GossipChatEvent::NodeReady);
 
@@ -278,6 +281,9 @@ pub async fn run_connect_node_with_std_io(
                 )
                 .await;
                 close_blocked_sessions(&session, &registry, &mut blocked);
+                for ev in follow_contacts(&session, &discovery, &mut contacts_seen) {
+                    let _ = mdns_tx.send(ev);
+                }
                 dial_lan_contacts(&worker, &discovery, &mut lan_dials);
                 // Here and not only when the app asks for the call's state: with the screen off
                 // nothing asks, and the microphone must still stop.
@@ -394,6 +400,38 @@ pub(crate) fn close_blocked_sessions(
     *blocked = now;
 }
 
+/// Search the local network for whoever is a contact now, also if they were added, imported,
+/// unblocked or removed while the app runs. `seen`: the state of the contacts at the last look.
+fn follow_contacts(
+    session: &SessionState,
+    discovery: &std::sync::Mutex<LanDiscovery>,
+    seen: &mut Option<u64>,
+) -> Vec<LanDiscoveryEvent> {
+    let Some(ns) = session.app_namespace.as_deref() else {
+        return Vec::new();
+    };
+    // Taken before reading: a change in between only means reading once more.
+    let now = crate::contacts_v1::contacts_change_version();
+    if *seen == Some(now) {
+        return Vec::new();
+    }
+    let Ok(contacts) = crate::contacts_v1::list_contacts(ns) else {
+        return Vec::new();
+    };
+    let contacts = contacts
+        .iter()
+        .filter(|c| c.is_known && !c.is_blocked)
+        .filter_map(|c| {
+            crate::public_key_util::normalize_contact_identity_wire(&c.public_key_hex).ok()
+        })
+        .collect();
+    let Ok(mut discovery) = discovery.lock() else {
+        return Vec::new();
+    };
+    *seen = Some(now);
+    discovery.set_contacts(contacts)
+}
+
 /// Follow changes of the "Hide my address" switches, of the contacts and of the local network
 /// while the app runs. `announced`: our addresses on the networks where we announced ourselves.
 async fn keep_address_private(
@@ -467,6 +505,7 @@ fn look_at_network() {
             ),
         );
         NETWORK_CHANGED_MS.store(chrono_now_ms(), Ordering::Relaxed);
+        crate::reachability::network_changed();
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
         crate::background::doubt_connections();
         BridgeQuestion::with(BridgeQuestion::give_up);
@@ -511,7 +550,7 @@ fn run_connect_upkeep(
     }
 
     resend_lost_call_signal(&registry, &session, &events_tx);
-    retry_waiting_call_signal(identity, &registry, &session, &events_tx);
+    retry_waiting_call_signals(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let in_call = lost || running_call(&session).is_some();
     let poll_every = if in_call { BRIDGE_PENDING_POLL_CALL_MS } else { BRIDGE_PENDING_POLL_MS };
@@ -573,7 +612,7 @@ fn run_connect_upkeep(
                 // They ask because they have none: ours may be dead without our knowing.
                 let age = reg.session_age(&caller);
                 if !(for_this_call && replaces_session(has_crossed(&item.bridge_id), age)) {
-                    if ours_stays && age.is_some_and(|a| a < JUST_OPENED) {
+                    if ours_stays && age.is_some_and(|a| a < patience(JUST_OPENED)) {
                         // Older apps look for the relay on the bridge that they asked for last,
                         // for as long as it waits for us.
                         native_log::info("bridge", "declining the peer's bridge".to_string());
@@ -646,7 +685,7 @@ fn run_connect_upkeep(
 /// The peer of a running call asks only when it has lost its own end. But when both have asked at
 /// the same moment (`crossed`, or the session is only just there), the offer may be the other one.
 fn replaces_session(crossed: bool, age: Option<std::time::Duration>) -> bool {
-    !crossed && age.is_none_or(|a| a >= super::peer_session::BRIDGES_CROSS)
+    !crossed && age.is_none_or(|a| a >= patience(super::peer_session::BRIDGES_CROSS))
 }
 
 fn note_crossed(bridge_id: &str) {
@@ -668,7 +707,7 @@ fn has_crossed(bridge_id: &str) -> bool {
 /// `lost_ms`: how long the session has been missing; `changed_ms`: how long ago this device
 /// changed networks.
 fn asks_for_bridge(local_is_a: bool, lost_ms: i64, changed_ms: i64) -> bool {
-    local_is_a || changed_ms < OWN_CHANGE_MS || lost_ms >= REOPEN_BY_OTHER_MS
+    local_is_a || changed_ms < OWN_CHANGE_MS || lost_ms >= patience(REOPEN_BY_OTHER).as_millis() as i64
 }
 
 /// The connected call and its peer, if there is one.
@@ -736,7 +775,7 @@ fn reopen_call_session(
             call.call_id,
         );
         tokio::spawn(async move {
-            let _ = tokio::time::timeout(CALL_SESSION_REOPEN_LIMIT, open).await;
+            let _ = tokio::time::timeout(patience(CALL_SESSION_REOPEN_LIMIT), open).await;
             CALL_SESSION_REOPENING.store(false, Ordering::SeqCst);
         });
     }
@@ -744,7 +783,7 @@ fn reopen_call_session(
 }
 
 /// Send the invitation or the end of a call again when the connection it went out on is gone.
-/// What has no connection goes out in [`retry_waiting_call_signal`].
+/// What has no connection goes out in [`retry_waiting_call_signals`].
 fn resend_lost_call_signal(
     registry: &Arc<PeerSessionRegistry>,
     session: &Arc<SessionState>,
@@ -769,40 +808,46 @@ fn resend_lost_call_signal(
     }
 }
 
-/// Connect again for a call signal that found no way out, such as a hangup right after the peer
-/// changed networks.
-fn retry_waiting_call_signal(
+/// Connect again for call signals that found no way out, such as a hangup right after the peer
+/// changed networks. An attempt may take over 20 seconds, so nobody waits for that of another
+/// contact, and the signals that wake a phone don't wait for any.
+fn retry_waiting_call_signals(
     identity: &crate::DecryptedIdentity,
     registry: &Arc<PeerSessionRegistry>,
     session: &Arc<SessionState>,
     events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
 ) {
-    let waiting = session.waiting_call_signal(chrono_now_ms(), |p| registry.writer_open(p));
-    let Some(signal) = waiting else {
-        return;
-    };
-    if !crate::coord_runtime::coord_is_configured()
-        || CALL_SIGNAL_RETRYING.swap(true, Ordering::SeqCst)
-    {
-        return;
+    for signal in session.waiting_call_signals(chrono_now_ms(), |p| registry.writer_open(p)) {
+        if signal.signal_kind == crate::call_sig_v1::CallSigKind::Invite {
+            crate::wake::still_dials(&signal.recipient_public_key_hex);
+        }
+        if !crate::coord_runtime::coord_is_configured() {
+            continue;
+        }
+        {
+            let mut retrying = CALL_SIGNAL_RETRYING.lock().unwrap_or_else(|e| e.into_inner());
+            if retrying.contains(&signal.peer) {
+                continue;
+            }
+            retrying.push(signal.peer.clone());
+        }
+        let peer = signal.peer.clone();
+        let open = super::outbound::open_wan_session(
+            Arc::clone(registry),
+            Arc::clone(session),
+            identity.clone(),
+            events_tx.clone(),
+            signal.peer,
+            signal.recipient_public_key_hex,
+            signal.call_id,
+        );
+        tokio::spawn(async move {
+            open.await;
+            tokio::time::sleep(CALL_SIGNAL_RETRY_PAUSE).await;
+            let mut retrying = CALL_SIGNAL_RETRYING.lock().unwrap_or_else(|e| e.into_inner());
+            retrying.retain(|p| *p != peer);
+        });
     }
-    if signal.signal_kind == crate::call_sig_v1::CallSigKind::Invite {
-        crate::wake::call(&signal.recipient_public_key_hex);
-    }
-    let open = super::outbound::open_wan_session(
-        Arc::clone(registry),
-        Arc::clone(session),
-        identity.clone(),
-        events_tx.clone(),
-        signal.peer,
-        signal.recipient_public_key_hex,
-        signal.call_id,
-    );
-    tokio::spawn(async move {
-        open.await;
-        tokio::time::sleep(CALL_SIGNAL_RETRY_PAUSE).await;
-        CALL_SIGNAL_RETRYING.store(false, Ordering::SeqCst);
-    });
 }
 
 /// Whether an open session of a running call is to be replaced. `silence`: how long nothing has
@@ -811,8 +856,8 @@ fn call_session_is_dead(
     silence: Option<std::time::Duration>,
     age: Option<std::time::Duration>,
 ) -> bool {
-    silence.is_some_and(|s| s >= CALL_SESSION_SILENT_LIMIT)
-        && age.is_none_or(|a| a >= CALL_SESSION_START_LIMIT)
+    silence.is_some_and(|s| s >= patience(CALL_SESSION_SILENT_LIMIT))
+        && age.is_none_or(|a| a >= patience(CALL_SESSION_START_LIMIT))
 }
 
 fn spawn_scheduled_coord_dials(
@@ -830,12 +875,13 @@ fn spawn_scheduled_coord_dials(
     let mut all = session.list_dm_peer_wires();
     if let Some(ns) = session.app_namespace.as_deref() {
         if let Ok(contacts) = crate::contacts_v1::list_contacts(ns) {
-            for c in contacts {
-                if c.has_public_key() && !all.iter().any(|p| p.eq_ignore_ascii_case(&c.public_key_hex))
-                {
-                    all.push(c.public_key_hex);
-                }
-            }
+            let known: HashSet<String> = all.iter().map(|p| p.to_ascii_lowercase()).collect();
+            all.extend(
+                contacts
+                    .into_iter()
+                    .filter(|c| c.has_public_key() && !known.contains(&c.public_key_hex.to_ascii_lowercase()))
+                    .map(|c| c.public_key_hex),
+            );
         }
     }
     let connected: Vec<String> = all
@@ -1013,7 +1059,7 @@ mod call_session_tests {
         const LONG_AGO: i64 = 3_600_000;
         assert!(asks_for_bridge(true, 0, LONG_AGO));
         assert!(!asks_for_bridge(false, 0, LONG_AGO), "the peer asks");
-        assert!(asks_for_bridge(false, REOPEN_BY_OTHER_MS, LONG_AGO), "the peer has not noticed");
+        assert!(asks_for_bridge(false, REOPEN_BY_OTHER.as_millis() as i64, LONG_AGO), "the peer has not noticed");
         assert!(asks_for_bridge(false, 0, 1_000), "our own network changed");
     }
 

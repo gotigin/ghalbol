@@ -83,6 +83,30 @@
     }
 
     #[test]
+    fn an_account_from_the_google_backup_is_part_of_the_choice() {
+        let _iso = Isolate::new();
+        let (old, ns) = ("test.host.choice.old", "test.host.choice.new");
+        let first = unlock_with_options(old, "one", Some("secp256k1"), None).unwrap().public_key_hex;
+        set_local_display_name(old, "Zara").unwrap();
+        let file = account_file(old).unwrap();
+        lock();
+        let copy = _iso._dir.path().join(ns).join("copy");
+        std::fs::create_dir_all(&copy).unwrap();
+        std::fs::write(copy.join("found-account"), file).unwrap();
+        assert!(found_copy(ns).is_some());
+        let second = unlock_with_options(ns, "one", Some("secp256k1"), None).unwrap().public_key_hex;
+        lock();
+        assert!(other_account_here(ns));
+        let all = accounts_with_password(ns, "one");
+        assert_eq!(all.iter().map(|a| a.public_key_hex.as_str()).collect::<Vec<_>>(), [&second, &first]);
+        assert_eq!(all[1].name, "Zara");
+        assert_eq!(unlock_chosen(ns, "one", &first).unwrap().public_key_hex, first);
+        lock();
+        assert_eq!(accounts_with_password(ns, "one").len(), 2, "the newer one was put aside");
+        assert_eq!(unlock_chosen(ns, "one", &second).unwrap().public_key_hex, second);
+    }
+
+    #[test]
     fn unsent_text_is_kept_encrypted() {
         let iso = Isolate::new();
         let ns = "test.host.drafts";
@@ -327,6 +351,7 @@
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                imported: false,
             },
         )
         .unwrap();

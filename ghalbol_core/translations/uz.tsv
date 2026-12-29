@@ -150,7 +150,6 @@ save_display_name	Koʻrsatiladigan ismni saqlash
 nav_show_key	Shaxsiy kalitni koʻrsatish
 nav_change_password	Parolni oʻzgartirish
 disable_biometric_unlock	Barmoq izini oʻchirish
-secret_help	Maxfiy kalitni koʻrish uchun ilova paroli talab qilinadi. Zaxira nusxalarni parolingiz bilan birga saqlang.
 nav_language	Til — bu ilovaning interfeys tili
 nav_log	Ilova jurnali — seans diagnostikasi
 nav_about	Holat va ilova haqida
@@ -406,15 +405,13 @@ copy_who	Unga kim yeta oladi
 copy_google_who	Google nusxani saqlaydi, lekin ocha olmaydi. Google GhalBol ishlatishingizni koʻradi.
 copy_know	Bilib qoʻying
 copy_google_know	Telefon nusxani oʻzi yaratadi, koʻpi bilan bir necha soatda bir marta.
-copy_file	Oʻzingiz saqlaydigan fayl
-copy_file_body	Xohlagan joyingizga saqlaysiz, masalan, kompyuterga yoki USB xotiraga.
+copy_file	Parolli fayl
 copy_file_need	Fayl va GhalBol parolingiz. Boshqa telefonda yoki kompyuterda ham ishlaydi.
 copy_file_who	Faqat ham fayl, ham parolingizga ega boʻlgan odam.
 copy_file_know	Keyin qoʻshgan odamlaringiz unda yoʻq. Vaqti-vaqti bilan yangi fayl saqlang.
 copy_messages	Xabarlaringizni ham qoʻshish
 copy_messages_body	Hammasi sigʻmasa, eng yangilari qoladi. Suratlar va ovozli xabarlar nusxada yoʻq. Hammada oʻchirilgan xabar keyingi nusxagacha unda qoladi.
-copy_advice	Ishonchingiz komil emasmi? Ikkalasini ham tanlang. Biri yoʻqolsa, ikkinchisi qoladi.
-copy_password	Parolingizni eslab qoling. Nusxani ochish uchun kerak boʻladi.
+copy_advice	Ishonchingiz komil emasmi? Bittadan koʻpini tanlang. Biri yoʻqolsa, boshqasi qoladi.
 copy_later	Buni istalgan vaqtda Sozlamalarda oʻzgartirishingiz mumkin.
 copy_keep	Nusxamni saqlash
 copy_none	Nusxasiz davom etish
@@ -423,7 +420,7 @@ copy_never	Hali hech narsa saqlanmagan
 copy_no_lock	Shu telefonda ekran qulfini oʻrnating. Usiz Googlega nusxa yuborilmaydi.
 copy_new_contacts	Shundan beri qoʻshilgan kontaktlar: {n}. Ular oʻsha faylda yoʻq.
 copy_save_file	Yangi fayl saqlash
-copy_settings_note	Har bir nusxa yaratilgan paytdagi parolingiz bilan ochiladi.
+copy_settings_note	Parolli har bir nusxa yaratilgan paytdagi parolingiz bilan ochiladi.
 copy_explain	Har biri nima qilishini oʻqish
 copy_welcome	Xush kelibsiz, qaytganingiz bilan
 copy_found	Hisobingizni Google zaxirangizdan topdik. Uni ochish uchun GhalBol parolingizni kiriting.
@@ -431,31 +428,35 @@ copy_file_found	Bu hisob faylingiz. Uni saqlagan paytdagi parolingizni kiriting.
 copy_open	Hisobimni ochish
 copy_use_file	Hisob faylimdan foydalanish
 copy_new_account	Yangi hisob bilan boshlash
-code_title	Tiklash kodi
-code_body	Parolni unutsangiz, bu kod hisobingizni ochadi va siz yangi parol tanlaysiz. Uni yozib oling yoki saqlab, chop eting.\n\nKodi bor har kim hisobingizni ocha oladi. Bizda u yoʻq: parolsiz va kodsiz hech kim yordam bera olmaydi.
-code_save	Chop etish uchun saqlash
-code_use	Tiklash kodimdan foydalanish
-code_opens	Tiklash kodi hisobingizni va uning har bir nusxasini parolsiz ochadi.
-code_enter	Tiklash kodingizni yozing va yangi parol tanlang.
-code_no_copy	Kodning oʻzi kontaktlar va xabarlarni qaytarmaydi. Hisob faylingiz boʻlsa, avval faylni tanlang.
-fresh_body	Eski hisobingiz shu qurilmada qoladi. Uning paroli yoki tiklash kodi uni yana ochadi.
+key_file	Parolsiz fayl
+key_file_body	Unda shaxsiy kalitingiz va uning algoritmi oddiy matn holida turadi. Ikkalasi birga hisobingizni ochadi, parolni unutsangiz ham.
+key_file_who	Bu faylga ega boʻlgan har kim hisobingizni ochishi mumkin.
+key_file_know	Kontaktlaringiz va xabarlaringiz unda yoʻq.
+key_save	Faylga saqlash
+key_file_found	Bu faylda shaxsiy kalitingiz bor. Yangi parol tanlang.
+key_opens	Shaxsiy kalitingiz algoritmi bilan birga hisobingizni va uning har bir nusxasini parolsiz ochadi.
+key_no_copy	Kalitning oʻzi kontaktlar va xabarlarni qaytarmaydi. Parolli faylingiz ham boʻlsa, avval oʻsha faylni tanlang.
+fresh_body	Eski hisobingiz shu qurilmada qoladi. Uning paroli yoki shaxsiy kaliti uni yana ochadi.
 copy_or_new	Eski hisobingizni yana ochishingiz yoki yangisi bilan boshlashingiz mumkin.
+other_account	Bu qurilmadagi boshqa hisob
+accounts_choose	Bu parol bittadan ortiq hisobni ochadi. Birini tanlang.
+account_used	Oxirgi ishlatilgan: {when}
 old_delete	Eski hisobni oʻchirish
 old_delete_body	Eski hisobingiz bu qurilmadan va Google zaxirangizdan oʻchiriladi. Buni hech kim qaytara olmaydi, hatto biz ham. Oʻzingiz saqlagan hisob fayli uni baribir ochadi.
 copy_delete_waits	Telefoningiz Google’dagi eski nusxani keyingi zaxiralashda oʻchiradi, odatda bir necha soat ichida. Ungacha ilovani oʻchirmang, aks holda eski hisob qaytib kelishi mumkin.
 copy_delete_done	Google’dagi eski nusxa oʻchirildi.
 contacts_export	Kontaktlarni eksport qilish
 contacts_import	Kontaktlarni import qilish
-contacts_export_body	Kontaktlaringizni yangi hisobga oʻzingiz bilan olib keting. Faylda ularning ismlari, ular bilan qanday bogʻlanish va kimni bloklaganingiz bor. Unda xabarlar ham, hisobingizni ochadigan hech narsa ham yoʻq.\n\nFayl uchun parol tanlang. Shu hisobning tiklash kodi ham uni ochadi.
+contacts_export_body	Kontaktlaringizni yangi hisobga oʻzingiz bilan olib keting. Faylda ularning ismlari, ular bilan qanday bogʻlanish va kimni bloklaganingiz bor. Unda xabarlar ham, hisobingizni ochadigan hech narsa ham yoʻq.
+contacts_plain_body	Bu fayl bor har kim kontaktlaringizni koʻra oladi.
+contacts_locked_body	Fayl uchun parol tanlang. Shu hisobning shaxsiy kaliti ham uni ochadi.
 contacts_saved	Fayldagi kontaktlar: {n}. Yangi hisobingizda Sozlamalarni oching va “{import}” ni tanlang.
 contacts_import_body	“{export}” bilan yaratilgan faylni tanlang. Bu yerda allaqachon bor ismlar oʻzgarmaydi.
-contacts_open_body	Shu faylning parolini yoki u kelgan hisobning tiklash kodini kiriting.
+contacts_open_body	Shu faylning parolini yoki u kelgan hisobning shaxsiy kalitini kiriting.
 contacts_done	Qoʻshilgan kontaktlar: {n}. Allaqachon shu yerda: {m}.
 contacts_new_person	Kontaktlaringiz faqat eski hisobingizni biladi. Ularga yozing va kimligingizni ayting: ular qoʻshishi mumkin boʻlgan yangi odamni koʻradi.
-contacts_first	Kontaktlarni olib ketish uchun avval orqaga qayting, eski hisobingizni oching va Sozlamalarda “{export}” ni tanlang. Buning uchun uning paroli yoki tiklash kodi kerak.
+contacts_first	Kontaktlarni olib ketish uchun avval orqaga qayting, eski hisobingizni oching va Sozlamalarda “{export}” ni tanlang. Buning uchun uning paroli yoki shaxsiy kaliti kerak.
 msg_not_contacts_file	U faylda GhalBol kontaktlari yoʻq.
-msg_code_wrong	Kod hali toʻgʻri emas. {line}-qatorni yozib olganingiz bilan solishtiring.
-msg_code_other	Bu kod boshqa hisobga tegishli.
 old_ask	Eski xabarlarni qaytarish
 old_ask_body	Bu suhbatdagi xabarlar yo‘qoldimi, masalan, ilovani qayta o‘rnatganingiz uchun? Boshqa odam rozi bo‘lsa, ularni sizga yuborishi mumkin. Suratlar va ovozli xabarlar qaytmaydi. Faqat o‘zingiz uchun o‘chirgan xabarlaringiz ilova qayta o‘rnatilgandan keyingina qaytadi.
 old_ask_text	Eski xabarlarim yo‘qoldi. Suhbatimizni menga yana yubora olasanmi?

@@ -320,7 +320,10 @@ public final class GhalbolCallActivity extends Activity {
         return true;
     }
 
-    /** What the person or the phone does not allow, of what this device has. */
+    /**
+     * What the person or the phone does not allow, of what this device has. Microphone and camera
+     * count only once they were asked for: before that nobody has refused them.
+     */
     public static int missing(Context context) {
         NotificationManager manager =
                 (NotificationManager) context.getSystemService(NOTIFICATION_SERVICE);
@@ -337,7 +340,17 @@ public final class GhalbolCallActivity extends Activity {
                 && !allowed(context, Manifest.permission.CAMERA)) {
             missing |= CAMERA;
         }
-        return missing;
+        return missing & (NOTICES | LOCK_SCREEN | asked(context, 0));
+    }
+
+    /** Which of microphone and camera were ever asked for, from now on also {@code more}. */
+    private static int asked(Context context, int more) {
+        SharedPreferences told = context.getSharedPreferences("ghalbol_calls", MODE_PRIVATE);
+        int before = told.getInt("media_asked", 0);
+        if ((before | more) != before) {
+            told.edit().putInt("media_asked", before | more).apply();
+        }
+        return before | more;
     }
 
     /** True once for notices and once for the lock screen, when they are missing. */
@@ -399,6 +412,8 @@ public final class GhalbolCallActivity extends Activity {
         if (camera && !allowed(activity, Manifest.permission.CAMERA)) {
             missing.add(Manifest.permission.CAMERA);
         }
+        // Also if allowed now: the person can take it back in the phone's settings.
+        asked(activity, (microphone ? MICROPHONE : 0) | (camera ? CAMERA : 0));
         if (missing.isEmpty()) {
             return false;
         }
@@ -470,6 +485,8 @@ public final class GhalbolCallActivity extends Activity {
     private boolean mAnswering;
     /** The account is closed: nothing is known of the call but that there is one. */
     private boolean mClosed;
+    /** Not on the screen: the screen is dark, or something else is in front. */
+    private boolean mStopped;
 
     private long mConnectedAt;
 
@@ -636,6 +653,9 @@ public final class GhalbolCallActivity extends Activity {
         mSpeakerOn = false;
         mAnswering = false;
         mConnectedAt = 0;
+        // The last call let the screen go dark.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        setVolumeControlStream(AudioManager.STREAM_RING);
         mTitle.setText(intent.getStringExtra("title"));
         mName.setText(intent.getStringExtra("name"));
         paint(RINGING);
@@ -644,13 +664,24 @@ public final class GhalbolCallActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        mStopped = false;
         MAIN.removeCallbacks(mLook);
         look();
     }
 
+    /**
+     * It goes on following the call. A page left from a call that ended while the screen was dark
+     * was used again for the next one, and Android 8 does not light the screen for a used page.
+     */
     @Override
     protected void onStop() {
         super.onStop();
+        mStopped = true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
         MAIN.removeCallbacks(mLook);
     }
 
@@ -675,7 +706,7 @@ public final class GhalbolCallActivity extends Activity {
             finishAndRemoveTask();
             return;
         }
-        if (state == CONNECTED) {
+        if (state == CONNECTED && !mStopped) {
             mAnswering = false;
             if (!locked()) {
                 openApp();
@@ -872,6 +903,8 @@ public final class GhalbolCallActivity extends Activity {
     private LinearLayout row() {
         LinearLayout row = new LinearLayout(this);
         row.setPadding(0, dp(8), 0, dp(8));
+        // Next to a button with two lines of words the other one stood lower, and was cut off.
+        row.setBaselineAligned(false);
         return row;
     }
 

@@ -150,7 +150,6 @@ save_display_name	Sere non ki parèt
 nav_show_key	Montre kle prive
 nav_change_password	Chanje modpas
 disable_biometric_unlock	Dezaktive anprent dwèt
-secret_help	Ou bezwen modpas aplikasyon an pou wè sekrè a. Kenbe sovgad yo ansanm ak modpas ou.
 nav_language	Lang — lang aplikasyon sa a ap parèt
 nav_log	Jounal aplikasyon — dyagnostik sesyon an
 nav_about	Disponiblite ak Enfòmasyon
@@ -406,15 +405,13 @@ copy_who	Ki moun ki ta ka jwenn li
 copy_google_who	Google kenbe kopi a men li pa ka louvri l. Google ka wè ou itilize GhalBol.
 copy_know	Bon pou konnen
 copy_google_know	Telefòn nan fè kopi a poukont li, omaksimòm chak kèk èdtan.
-copy_file	Yon fichye ou kenbe
-copy_file_body	Ou sove l kote ou vle, pa egzanp sou yon òdinatè oswa yon kle USB.
+copy_file	Yon fichye ak modpas
 copy_file_need	Fichye a ak modpas GhalBol ou. Li mache tou sou yon lòt telefòn oswa yon òdinatè.
 copy_file_who	Sèlman yon moun ki gen ni fichye a ni modpas ou.
 copy_file_know	Moun ou ajoute pita pa ladan l. Sove yon nouvo fichye tanzantan.
 copy_messages	Mete mesaj ou yo ladan l
 copy_messages_body	Si tout pa ka antre, se pi nouvo yo ki rete. Foto ak mesaj vokal pa nan kopi a. Yon mesaj yo efase pou tout moun rete ladan l jiska pwochen kopi a.
-copy_advice	Ou pa sèten? Pran tou de. Si youn pèdi, ou gen lòt la toujou.
-copy_password	Sonje modpas ou. Ou bezwen l pou louvri yon kopi.
+copy_advice	Ou pa sèten? Pran plis pase youn. Si youn pèdi, ou gen yon lòt toujou.
 copy_later	Ou ka chanje sa nenpòt lè nan Paramèt.
 copy_keep	Kenbe kopi mwen
 copy_none	Kontinye san kopi
@@ -423,7 +420,7 @@ copy_never	Anyen poko sove
 copy_no_lock	Mete yon vewouyaj ekran sou telefòn sa a. San li, okenn kopi pa ale kay Google.
 copy_new_contacts	Kontak ou ajoute depi lè sa a: {n}. Yo pa nan fichye sa a.
 copy_save_file	Sove yon nouvo fichye
-copy_settings_note	Chak kopi louvri ak modpas ou te genyen lè yo te fè l.
+copy_settings_note	Chak kopi ki gen modpas louvri ak modpas ou te genyen lè yo te fè l.
 copy_explain	Li sa chak fè
 copy_welcome	Byenveni ankò
 copy_found	Nou jwenn kont ou nan sovgad Google ou. Antre modpas GhalBol ou pou louvri l.
@@ -431,31 +428,35 @@ copy_file_found	Sa a se fichye kont ou. Antre modpas ou te genyen lè ou te sove
 copy_open	Louvri kont mwen
 copy_use_file	Itilize fichye kont mwen
 copy_new_account	Kòmanse ak yon nouvo kont
-code_title	Kòd rekiperasyon
-code_body	Si ou bliye modpas ou, kòd sa a louvri kont ou epi ou chwazi yon nouvo modpas. Ekri l sou papye, oswa anrejistre l epi enprime l.\n\nNenpòt moun ki gen kòd la ka louvri kont ou. Nou menm nou pa genyen l: san modpas la ak san kòd la, pèsonn pa ka ede.
-code_save	Anrejistre pou enprime
-code_use	Itilize kòd rekiperasyon mwen
-code_opens	Kòd rekiperasyon ou louvri kont ou ak chak kopi li san modpas la.
-code_enter	Tape kòd rekiperasyon ou epi chwazi yon nouvo modpas.
-code_no_copy	Kòd la sèl pa fè kontak ak mesaj yo tounen. Si ou gen yon fichye kont, chwazi fichye a an premye.
-fresh_body	Ansyen kont ou a rete sou aparèy sa a. Modpas li oswa kòd rekiperasyon li louvri l ankò.
+key_file	Yon fichye san modpas
+key_file_body	Li gen kle prive ou ak algoritm li kòm tèks nòmal. De bagay sa yo louvri kont ou, menm si ou bliye modpas ou.
+key_file_who	Nenpòt moun ki gen fichye sa a ka louvri kont ou.
+key_file_know	Kontak ou ak mesaj ou pa ladan l.
+key_save	Anrejistre nan yon fichye
+key_file_found	Fichye sa a gen kle prive ou. Chwazi yon nouvo modpas.
+key_opens	Kle prive ou ak algoritm li louvri kont ou ak chak kopi li san modpas la.
+key_no_copy	Kle a sèl pa fè kontak ak mesaj yo tounen. Si ou gen yon fichye ak modpas tou, chwazi fichye sa a an premye.
+fresh_body	Ansyen kont ou a rete sou aparèy sa a. Modpas li oswa kle prive li louvri l ankò.
 copy_or_new	Ou ka louvri ansyen kont ou a ankò oswa kòmanse ak yon nouvo.
+other_account	Lòt kont sou aparèy sa a
+accounts_choose	Modpas sa a louvri plis pase yon kont. Chwazi youn.
+account_used	Dènye fwa li sèvi: {when}
 old_delete	Efase ansyen kont lan
 old_delete_body	Ansyen kont ou a pral efase sou aparèy sa a ak nan sovgad Google ou. Pèsonn pa ka defèt sa, menm nou menm. Yon fichye kont ou te anrejistre ap toujou louvri l.
 copy_delete_waits	Telefòn ou efase ansyen kopi a kay Google ak pwochen sovgad la, anjeneral nan kèk èdtan. Kenbe aplikasyon an jiskaske sa fèt, sinon ansyen kont lan ka tounen.
 copy_delete_done	Ansyen kopi a kay Google efase.
 contacts_export	Ekspòte kontak yo
 contacts_import	Enpòte kontak yo
-contacts_export_body	Pote kontak ou yo ale nan yon nouvo kont. Fichye a gen non yo, kijan pou jwenn yo ak ki moun ou bloke. Li pa gen mesaj ladan l, ni anyen ki louvri kont ou.\n\nChwazi yon modpas pou fichye a. Kòd rekiperasyon kont sa a louvri l tou.
+contacts_export_body	Pote kontak ou yo ale nan yon nouvo kont. Fichye a gen non yo, kijan pou jwenn yo ak ki moun ou bloke. Li pa gen mesaj ladan l, ni anyen ki louvri kont ou.
+contacts_plain_body	Nenpòt moun ki gen fichye sa a ka wè kontak ou yo.
+contacts_locked_body	Chwazi yon modpas pou fichye a. Kle prive kont sa a louvri l tou.
 contacts_saved	Kontak nan fichye a: {n}. Nan nouvo kont ou, louvri Paramèt epi chwazi “{import}”.
 contacts_import_body	Chwazi yon fichye ki te fèt ak “{export}”. Non ou genyen isit la deja ap rete jan yo ye.
-contacts_open_body	Antre modpas fichye sa a, oswa kòd rekiperasyon kont kote li soti a.
+contacts_open_body	Antre modpas fichye sa a, oswa kle prive kont kote li soti a.
 contacts_done	Kontak ou ajoute: {n}. Te la deja: {m}.
 contacts_new_person	Kontak ou yo konnen sèlman ansyen kont ou a. Ekri yo epi di kiyès ou ye: yo wè yon nouvo moun, yo ka ajoute l.
-contacts_first	Pou pote kontak ou yo, tounen dabò, louvri ansyen kont ou a epi chwazi “{export}” nan Paramèt. Pou sa ou bezwen modpas li oswa kòd rekiperasyon li.
+contacts_first	Pou pote kontak ou yo, tounen dabò, louvri ansyen kont ou a epi chwazi “{export}” nan Paramèt. Pou sa ou bezwen modpas li oswa kle prive li.
 msg_not_contacts_file	Fichye sa a pa gen kontak GhalBol.
-msg_code_wrong	Kòd la poko bon. Konpare liy {line} ak sa ou te ekri a.
-msg_code_other	Kòd sa a se pou yon lòt kont.
 old_ask	Jwenn ansyen mesaj yo ankò
 old_ask_body	Èske ou pèdi mesaj chat sa a, pa egzanp paske ou enstale aplikasyon an ankò? Lòt moun nan ka voye yo ba ou si li dakò. Foto ak mesaj vwa pa tounen. Mesaj ou te efase pou tèt ou sèlman yo tounen sèlman apre yo fin enstale aplikasyon an ankò.
 old_ask_text	Ansyen mesaj mwen yo pèdi. Èske ou ka voye chat nou an ban mwen ankò?

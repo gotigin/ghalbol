@@ -159,6 +159,15 @@ impl AdaptiveQuality {
         true
     }
 
+    /// The voice shares a slow path with the pictures: begin with the smallest.
+    pub fn start_low(&mut self) {
+        self.tier_idx = TIERS.len() - 1;
+        self.probing = false;
+        self.proven_tier = None;
+        self.queue_ticks = 0;
+        self.path_clear_ticks = 0;
+    }
+
     pub fn set_peer_max_edge(&mut self, max_edge: u32) {
         self.peer_max_edge = max_edge;
     }
@@ -472,6 +481,19 @@ mod tests {
         // On a direct path there is no limit.
         q.note_server_limit(None);
         run(&mut q, 0, 400);
+        assert_eq!(q.tier(), TIERS[0]);
+    }
+
+    #[test]
+    fn a_slow_way_begins_small_and_stays_below_its_limit() {
+        let mut q = AdaptiveQuality::new();
+        q.start_low();
+        assert_eq!(q.tier(), TIERS[TIERS.len() - 1]);
+        q.note_server_limit(Some(150_000));
+        run(&mut q, 0, 600);
+        assert_eq!(q.tier().bitrate_bps, 150_000);
+        q.note_server_limit(None);
+        run(&mut q, 0, 600);
         assert_eq!(q.tier(), TIERS[0]);
     }
 

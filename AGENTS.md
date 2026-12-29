@@ -19,8 +19,8 @@
  few seconds. **Text messaging** uses `ghalbol_delivery` (mailbox), not native-connect P2P.
  Coord upkeep serves **calls** and presence. See `text_transport.rs` and [DESIGN.md](docs/DESIGN.md) § Goals.
  **Censorship / blocked domains:** do **not** redesign delivery or coord. Always try **direct**
- first; Tor + WebTunnel only when failure is classified as censorship-shaped (not offline /
- local ISP breakage, never for loopback / LAN / IP-literal endpoints) — `ghalbol_core::reachability`,
+ first; the same server without its name, then the built-in Tor, only when failure is classified as
+ censorship-shaped (not offline / local ISP breakage, never for loopback / LAN / IP-literal endpoints) — `ghalbol_core::reachability`,
  [docs/REACHABILITY_PLAN.md](docs/REACHABILITY_PLAN.md).
 1. **`ghalbol_core` (Rust) owns all product logic** — crypto, keystore, **text** (`delivery_runtime`), **calls** (native connect), contacts, transcripts, invite codec. The app calls **`ghalbol_core::host`** in-process.
 2. **`ghalbol_app` (Makepad 2) is the only GhalBol UI.** Screens, navigation, hub, composer, and delivery ticks. Hub peers are **Chats · Contacts · Invite · Settings** (+ Lock) — no More hub; selection is idle+active Overlay (`paint_nav_tabs`). Intent→face: navigate = `HubDestBtn`, submit = `Go`/`StackPrimaryBtn`, destroy = `Stop`. **Do not re-implement ack policy, outbox, or transcript merge in the UI.** The open room is **`host::set_open_room`**. App visibility (read gate) is **`host::set_app_visible`**. **Do not** HTTP coord lookup or register from the UI. Splash is `script_mod!`. Where Makepad 2 lacks a widget, fill the gap in Splash. See `docs/MAKEPAD_UI.md`.
@@ -217,5 +217,5 @@ Linux debug data: `~/.local/share/com.ghalbol.debug/` (release: `~/.local/share/
 | `docs/GHALBOL_VIDEO_NATIVE_V1.md` | Native video engine |
 | `docs/COORDINATION_SERVER.md` | Coord server |
 | `docs/TRANSPORT.md` | Native transport policy |
-| `docs/REACHABILITY_PLAN.md` | Plan: Tor + WebTunnel to same coord/delivery when blocked |
+| `docs/REACHABILITY_PLAN.md` | Other ways to the same coord/delivery when they are blocked: without the name, Tor in the app |
 | `docs/README.md` | Full doc index |

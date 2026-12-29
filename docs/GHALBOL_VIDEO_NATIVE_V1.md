@@ -230,7 +230,7 @@ Reuse `call_sig_v1.rs` / `call_state.rs`. Native video signaling:
 | Kind | Native v1 meaning |
 |------|-------------------|
 | `invite` / `accept` | Carry inner JSON `voice_engine`/`video_engine` capability tags (alongside `media`). Both sides supporting `video_engine: native_v1` ⇒ native video is available in-call. |
-| `video_on` | Start the native video substream + camera; payload negotiates `{w,h,fps,codec}` caps (peer takes the min edge; shipping codec `h264`). Switching the camera on again takes the same path, so it also works after both cameras were off and the substream was closed. |
+| `video_on` | Start the native video substream + camera; payload negotiates `{w,h,fps,codec,slow}` caps (peer takes the min edge; `slow`: see [Calls through Tor](REACHABILITY_PLAN.md#calls); shipping codec `h264`). Switching the camera on again takes the same path, so it also works after both cameras were off and the substream was closed. |
 | `video_off` | Stop camera; tear down the video substream when the local camera is already off (receive-only), otherwise keep decode while voice continues. |
 | `key_request` (**new**) | RX → TX: force an immediate keyframe (after loss / late join). |
 

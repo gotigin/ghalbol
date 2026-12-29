@@ -43,20 +43,6 @@ The app's real configuration lives with the app: `apps/ghalbol/env/development.e
 
 `up` prints this machine's LAN address. Never forward 18865 / 18870 on the router.
 
-## Tor / WebTunnel reachability (optional)
-
-When clearnet to coord/delivery looks **censored**, the client may escalate to Tor SOCKS
-(after always trying direct first) — [docs/REACHABILITY_PLAN.md](../docs/REACHABILITY_PLAN.md).
-
-| Variable | Purpose |
-|----------|---------|
-| `GHALBOL_TOR_SOCKS` | Existing SOCKS5 `host:port` (e.g. `127.0.0.1:9050`) |
-| `GHALBOL_TOR_BINARY` | Path to `tor` to spawn if no SOCKS is up |
-| `GHALBOL_WEBTUNNEL_CLIENT` | Path to WebTunnel PT client binary |
-| `GHALBOL_WEBTUNNEL_BRIDGE` | Bridge line for Tor + WebTunnel |
-
-Without those variables the app also looks for `tor` / `webtunnel-client` / `webtunnel.bridge` **next to the running binary** (and in a `tor/` folder beside it), then `tor` on `PATH`, and auto-probes `127.0.0.1:9050` and `:9150`. Offline / local network failures do **not** start Tor. A timeout is not treated as censorship until a neutral HTTPS probe succeeds.
-
 ## Override files
 
 This folder only holds **local overrides** for desktop runs started from the workspace root.

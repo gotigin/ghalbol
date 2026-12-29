@@ -1,22 +1,32 @@
-//! Censorship-resistant reachability: direct first, classify failures, optional Tor SOCKS.
+//! Reaching our servers when a network blocks them (docs/REACHABILITY_PLAN.md).
+//!
+//! 1. Always the usual way first. When it fails, [`classify`] tells a block from a missing network.
+//! 2. The same server without its name in the open ([`unnamed`]): full speed.
+//! 3. Tor, inside the app ([`tor`]), through a disguised entrance where Tor is blocked as well
+//!    ([`entrances`]).
+//!
+//! [`mode`] keeps which way leads to which server, [`usual_way`] looks for the end of the block.
 
 mod classify;
+mod entrances;
 mod http;
 mod mode;
+mod other_tor;
 mod probe;
-mod tor_socks;
+mod socks_door;
+mod tor;
+mod unnamed;
+mod usual_way;
 mod ws;
 
 pub use classify::FailureClass;
-pub use http::{build_reqwest_blocking_client, HttpDial};
-pub use mode::{
-    active_socks, current_mode, enter_alternate, note_direct_failure, reachability_force_direct,
-    reset_to_direct_on_success, should_escalate, status_snapshot, ws_connect_prefer_socks_first,
-    ReachabilityMode, AMBIGUOUS_ESCALATE_THRESHOLD,
-};
+pub use http::{HttpDial, build_reqwest_blocking_client};
+pub use mode::{AMBIGUOUS_ESCALATE_THRESHOLD, Way, direct_works, tor_in_use, way};
 pub use probe::{err_targets_ghalbol_host, general_internet_works};
-pub use tor_socks::ensure_alternate_socks;
-pub use ws::{Counted, dial_direct, dial_via_socks, open_wss_via_socks, upgrade};
+pub use tor::key_for;
+pub use unnamed::remember;
+pub(crate) use unnamed::tls_without_name;
+pub use ws::{Counted, dial_direct, dial_tor, dial_unnamed, upgrade, upgrade_unnamed};
 
 use classify::classify_direct_failure;
 
@@ -24,18 +34,84 @@ use crate::flow_log;
 use crate::p2p::native_log;
 use crate::p2p::network_transport::os_network_snapshot;
 
-/// Record a direct coord/delivery/bridge failure and return whether to retry via alternate SOCKS.
+/// Another way to `host:port`, after the usual one failed in a way that looks like a block. The
+/// caller takes it, and calls [`took`] when it worked. Blocking, for up to half a minute.
+pub fn other_way(host: &str, port: u16) -> Result<Way, String> {
+    if let Some(addr) = unnamed::find(host, port) {
+        return Ok(Way::Unnamed(addr));
+    }
+    if mode::may_be_down(host) {
+        return Err("the server refuses to connect, it may be restarting".into());
+    }
+    if let Some(socks) = other_tor::door(host, port) {
+        return Ok(Way::Tor(socks));
+    }
+    tor::door(host, port).map(Way::Tor)
+}
+
+pub async fn other_way_async(host: String, port: u16) -> Result<Way, String> {
+    tokio::task::spawn_blocking(move || other_way(&host, port))
+        .await
+        .map_err(|e| format!("other way: {e}"))?
+}
+
+/// `way` has just led to `host`.
+pub fn took(host: &str, port: u16, way: Way) {
+    if way == Way::Direct {
+        return direct_works(host);
+    }
+    if mode::way(host) != way {
+        let how = match way {
+            Way::Tor(_) => "through Tor",
+            _ => "without its name",
+        };
+        native_log::info("reachability", format!("{host}: reached {how}"));
+    }
+    mode::take(host, port, way);
+    usual_way::watch();
+}
+
+/// Calls through the server go through Tor at the moment.
+pub fn calls_take_tor() -> bool {
+    crate::coord_runtime::coord_base_urls()
+        .first()
+        .and_then(|base| crate::coord_dial::parse_coord_authority(base).ok())
+        .is_some_and(|(host, _)| way(&host).socks().is_some())
+}
+
+/// How long a call waits for something that takes `usual` without Tor. Tor pauses for seconds, and
+/// a new connection through it takes longer than the pause.
+pub(crate) fn patience(usual: std::time::Duration) -> std::time::Duration {
+    if calls_take_tor() { usual * 3 } else { usual }
+}
+
+/// The device is in another network, which may block other things or nothing.
+pub fn network_changed() {
+    mode::forget();
+    unnamed::network_changed();
+    tor::network_changed();
+}
+
+/// The app's own folder, for the addresses of our servers and Tor's public lists.
+fn data_dir() -> Option<std::path::PathBuf> {
+    let ns = crate::dm_event_handler::active_app_namespace()?;
+    let dir = crate::storage::namespace_data_dir(&crate::app_paths::storage_config_for_namespace(&ns)).ok()?;
+    dir.is_dir().then_some(dir)
+}
+
+/// Record a direct coord/delivery/bridge failure and return whether it looks like a block, so that
+/// [`other_way`] is worth a try.
 pub fn on_direct_transport_failed(err: &str, ghalbol_host: Option<&str>) -> bool {
     // Loopback / LAN / IP-literal endpoints (dev servers, home hairpin dials) are never
     // "blocked by a censor": no neutral probe, no Tor. A stopped local dev server must not
     // make a development build phone Google and spawn Tor.
-    if !ghalbol_host.is_some_and(host_is_public_name) {
+    let Some(host) = ghalbol_host.filter(|h| host_is_public_name(h)) else {
         return false;
-    }
+    };
     let os = os_network_snapshot();
     // Probe when this looks like a GhalBol host failure and the OS claims a network.
     // Timeouts alone are not censorship — classification needs the probe result.
-    let needs_probe = ghalbol_host.is_some() && os.has_internet;
+    let needs_probe = os.has_internet;
     let internet_probe = if needs_probe {
         Some(general_internet_works())
     } else {
@@ -43,8 +119,8 @@ pub fn on_direct_transport_failed(err: &str, ghalbol_host: Option<&str>) -> bool
     };
 
     let (class, reason) = classify_direct_failure(err, ghalbol_host, &os, internet_probe);
-    note_direct_failure(class, &reason);
-    let escalate = should_escalate(class, internet_probe);
+    mode::note_failure(host, class, &reason);
+    let escalate = mode::should_escalate(host, class, internet_probe);
     native_log::info(
         "reachability",
         format!(
@@ -66,22 +142,6 @@ pub async fn on_direct_transport_failed_async(err: String, ghalbol_host: Option<
     tokio::task::spawn_blocking(move || on_direct_transport_failed(&err, ghalbol_host.as_deref()))
         .await
         .unwrap_or(false)
-}
-
-/// Async form of [`ensure_alternate_socks`]: probing local ports or spawning Tor blocks
-/// for up to ~10 s, so it runs on the blocking pool.
-pub async fn ensure_alternate_socks_async() -> Result<std::net::SocketAddr, String> {
-    tokio::task::spawn_blocking(ensure_alternate_socks)
-        .await
-        .map_err(|e| format!("alternate SOCKS task: {e}"))?
-}
-
-/// SOCKS address for a socks-first dial while in alternate mode (async-safe).
-pub async fn alternate_socks_for_dial() -> Option<std::net::SocketAddr> {
-    if let Some(socks) = active_socks() {
-        return Some(socks);
-    }
-    ensure_alternate_socks_async().await.ok()
 }
 
 /// A DNS name that could be filtered on the path (not an IP literal, not localhost / mDNS).
@@ -107,6 +167,26 @@ fn truncate_err(err: &str) -> String {
         // Cut between characters: a byte index can land inside a multi-byte char and panic.
         format!("{}…", err.chars().take(MAX_CHARS).collect::<String>())
     }
+}
+
+/// How `host` is reached, for the screen.
+pub fn status_json(host: &str) -> serde_json::Value {
+    let (class, reason) = mode::last_failure(host);
+    serde_json::json!({
+        "mode": match mode::way(host) {
+            Way::Direct => "direct",
+            Way::Unnamed(_) => "unnamed",
+            Way::Tor(_) => "tor",
+        },
+        "class": class.map(|c| match c {
+            FailureClass::Offline => "offline",
+            FailureClass::LocalCaptiveOrDnsBroken => "local_captive_or_dns",
+            FailureClass::AuthOrConfig => "auth_or_config",
+            FailureClass::LikelyCensorship => "likely_censorship",
+            FailureClass::Ambiguous => "ambiguous",
+        }),
+        "reason": reason,
+    })
 }
 
 #[cfg(test)]
@@ -137,24 +217,4 @@ mod tests {
         assert_eq!(cut.chars().count(), 161);
         assert_eq!(truncate_err("short"), "short");
     }
-}
-
-/// JSON snapshot for UI / host API.
-pub fn reachability_status_json() -> serde_json::Value {
-    let (mode, class, reason, socks) = status_snapshot();
-    serde_json::json!({
-        "mode": match mode {
-            ReachabilityMode::Direct => "direct",
-            ReachabilityMode::Alternate => "alternate",
-        },
-        "class": class.map(|c| match c {
-            FailureClass::Offline => "offline",
-            FailureClass::LocalCaptiveOrDnsBroken => "local_captive_or_dns",
-            FailureClass::AuthOrConfig => "auth_or_config",
-            FailureClass::LikelyCensorship => "likely_censorship",
-            FailureClass::Ambiguous => "ambiguous",
-        }),
-        "reason": reason,
-        "socks": socks.map(|s| s.to_string()),
-    })
 }

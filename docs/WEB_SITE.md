@@ -205,6 +205,7 @@ The text patches are applied by the Android, desktop and web scripts alike:
 | `text_rows_fit_every_script` | A row was as high as the first (Latin) font says, so deep letters (Tamil, `हूँ`, Khmer, Telugu, Kannada…) were cut off at the bottom of a label, and the marks that a font moves up or down (Arabic, Urdu, Khmer, Bengali, Thai) stayed at the height of the line | Rows grow by what their letters really need; rows of Latin text keep their height. Marks sit where the font puts them |
 | `rows_align_without_end_space` | The space that ends a wrapped row counted as part of it, so centred rows stood too far left and a full one lost its first letter at the edge | Centred and right-aligned text: rows are placed by their words |
 | `field_hint_fits` | A hint too long for its field went on in a second row outside the box | Fields: a long hint gets smaller, and if it needs two rows the field grows with it |
+| `script_hint_whole_letters` | A script that looked for a value that is not there stopped the page when a text near it had other than Latin letters: the hint for the error message was cut at a fixed byte | The hint is cut between letters |
 | `color_glyph_clean_edge` | After many different emojis (the full reaction panel), thin coloured lines stood around emojis everywhere until the app was restarted: the glyph atlas is emptied when it is full, and the two free pixels around a colour image kept what was there before | Emojis: the place of a new image is cleaned first |
 
 Checked and **not** ported from Kumkaj (rev 915ce7c):

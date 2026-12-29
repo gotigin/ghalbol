@@ -78,7 +78,7 @@ jobs:
     steps:
       - name: Build tools
         run: |
-          pacman -Syu --noconfirm --needed git clang cmake rust alsa-lib libpulse libx11 libxcursor \
+          pacman -Syu --noconfirm --needed gcc-libs git clang cmake rust alsa-lib libpulse libx11 libxcursor \
             libxi libxkbcommon libxrandr mesa pkgconf wayland openssl xdg-utils desktop-file-utils \
             hicolor-icon-theme libglvnd xorg-server-xvfb
       - uses: actions/checkout@v6

@@ -25,7 +25,7 @@ This Privacy Policy explains how the GhalBol mobile and desktop applications (�
 | Messages | End-to-end encrypted on your device; the delivery server holds only **ciphertext it cannot read**, until the recipient acknowledges it |
 | Identity | **Local** cryptographic key on your device; public key used for invites and discovery |
 | Coordination server | Tells your app that a call is coming and helps the two devices connect. It stores **no** messages and no call content (see below) |
-| Copies of your account | **Only if you choose one:** in your own Google backup or in a file you keep. Encrypted before it leaves the app; we never receive it |
+| Copies of your account | **Only if you choose one:** in your own Google backup or in a file you keep. Encrypted before it leaves the app, except a file with only your private key, if you save one. We never receive it |
 | Ads / analytics | **No** advertising SDKs; **no** third-party analytics in the core app. The public website ([ghalbol.com](https://ghalbol.com)) may use Firebase Analytics for page metrics only |
 | Sale of data | **We do not sell** your personal information |
 
@@ -67,7 +67,8 @@ So that you can get your account back after losing a device or removing the app,
 A copy holds your identity, your contacts and your settings. It also holds your **messages**, unless you switch that off. A photo, voice recording or other file is only named in it; the file itself is left out. Your app password locks the identity in the copy. Your private key, together with its algorithm, encrypts the rest, so nobody without your password or your private key can read it.
 
 - **Copy in your Google backup** (Android 9 or later). The app hands the encrypted copy to Android, which stores it with the other backups in **your own Google account**. Android encrypts it once more with your screen lock; without a screen lock the app hands over nothing, except when Android copies your apps straight to a new phone. Google can see that you use GhalBol, and the time and size of the copy, but not what is in it. Google handles the backup under [its own privacy policy](https://policies.google.com/privacy). If you turn the copy off or delete your identity in the app, the app asks Android to delete it with the next backup. After you uninstall the app, the copy stays in your Google account, so that you can get it back. Google says that it erases the backup of a phone that was not used for 57 days, or when you turn off backup on the phone.
-- **A file that you keep.** You choose where to save it. Whoever has the file can see when it was made, but not whose it is or what is in it. It stays wherever you put it until you delete it.
+- **A file with a password.** You choose where to save it. Whoever has the file can see when it was made, but not whose it is or what is in it. It stays wherever you put it until you delete it.
+- **A file without a password**, or a copy of your private key on the clipboard. It holds only your private key and its algorithm, as plain text, and no contacts or messages. The app makes it only when you ask for it, after your password or fingerprint. **Anyone who has this file can open your account.** We never receive it.
 
 **Delete for everyone** does not reach into copies: a message stays in the copy in the Google backup until the next one is made, and in a file for good.
 
@@ -100,7 +101,7 @@ When you place a **voice or video call**:
 
 **NAT traversal (calls):** If a direct connection is not possible, the app may use the **coord byte bridge** on **GhalBol coordination servers** (for example `coord.ghalbol.com`). Traffic remains encrypted at the transport/protocol layers. Chat text uses the **delivery mailbox**, not the bridge.
 
-**Reachability:** The app always tries GhalBol servers **directly** first. If the device is online, general internet works, and our hosts still look blocked, the app may open the same servers through **Tor** (and **WebTunnel** when that client is configured). Tor relays then see that a circuit exists, not your chat plaintext. Offline or local Wi‑Fi login failures do not start Tor. Call media stays on the direct/peer path when that path works.
+**Reachability:** The app always tries GhalBol servers **directly** first. If the device is online, general internet works, and our hosts still look blocked, the app looks for another way to the same servers: first without showing their name, if need be after asking **Cloudflare** or **Google** (public name services) for the address of our servers, then through **Tor**, which is part of the app in versions that have it. For that it may ask the **Tor Project** for entrances and use one of them. These services see your internet address and that you use Tor or ask for our servers, never your messages or who you write to. Offline or local Wi‑Fi login failures do not start Tor. Call media stays on the direct/peer path when that path works.
 
 ---
 
@@ -182,10 +183,11 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **GhalBol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery, at most 30 days; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
-| **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a GhalBol host failed | Whether general HTTPS works; not used for ads |
+| **Neutral connectivity probe** | `connectivitycheck.gstatic.com`, or `cp.cloudflare.com` if that does not answer, when a GhalBol host failed | Whether general HTTPS works; not used for ads |
 | **Google Play** or the **Microsoft Store** (if the app came from there) | About once a day: is there a newer version for you? | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
 | **ghalbol.com** (Linux package only) | Once a day: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
-| **Tor network** (only after a classified block, when Tor is available) | Alternate path to the **same** coord/delivery | Relays see encrypted Tor traffic, not chat plaintext |
+| **Tor network** and the **Tor Project's** list of entrances (only while a network blocks our servers) | Another way to the **same** coord/delivery | The entrance sees your internet address and encrypted Tor traffic, not chat plaintext or where it goes |
+| **Cloudflare** or **Google** name service (only while a network blocks our servers) | The address of our servers | Your internet address and that our servers' address was asked for |
 
 We do **not** integrate advertising networks or third-party analytics SDKs in the core application code paths described in our open-source tree. The **public website** may load Firebase Analytics for aggregate page metrics; that does not apply to chat or call content in the app.
 

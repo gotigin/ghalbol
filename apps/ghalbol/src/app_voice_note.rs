@@ -13,7 +13,7 @@ use makepad_widgets::*;
 
 use crate::App;
 use crate::app_call::AfterQuestion;
-use crate::chat_helpers::format_mmss;
+use crate::chat_helpers::{format_mmss, voice_length};
 use crate::i18n;
 
 /// A shorter note is a slip of the finger.
@@ -290,7 +290,7 @@ impl App {
             Bar::Held { locked: false } => i18n::trf("release_to_send", &[("time", &format_mmss(elapsed))]),
             Bar::Held { locked: true } | Bar::Recording => format_mmss(elapsed),
             Bar::Waiting { .. } => {
-                let whole = format_mmss(waiting.unwrap_or(0));
+                let whole = voice_length(waiting.unwrap_or(0));
                 played.map_or(whole.clone(), |at| format!("{} / {whole}", format_mmss(at)))
             }
         };

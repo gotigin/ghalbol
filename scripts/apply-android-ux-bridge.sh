@@ -49,13 +49,15 @@ SDK_RS=$ANDROID/sdk.rs
 # up to 16 points per pixel), as on Linux. Android never uses it, and an old tablet compiled it for 45 s.
 # android_window_made_anew: when Android closes the window and opens the next at once in the same process,
 # the next one waits until the drawing thread of the last has ended, which swallowed its first messages.
+# android_file_answer_kept: the answer of a file dialog waits for the new window when Android has closed
+# the one that asked. A new document gets its exact type.
 # android_display_size: a new display size counts as soon as the app is in front again.
 # arm32_no_gap_in_draw_vars: on 32-bit ARM the numbers of every letter were read one place too early: no text.
 # aab_resource_numbers: the app in a Play bundle finds its resources (docs/PUBLISH_PLAY_STORE.md).
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
   keyboard_room_without_field aab_resource_numbers android_window_made_anew android_display_size
-  arm32_no_gap_in_draw_vars)
+  android_file_answer_kept arm32_no_gap_in_draw_vars)
 # Also patches of every platform, in a file that is made anew here.
 OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole)
 # apply-makepad-web-patches.sh patches the files of these as well.
@@ -123,6 +125,20 @@ after_back MakepadActivity-leave-secret-field.java 'public void leaveSecretField
 edit "$ACTIVITY" "lost touches" 'sTouchesLost++;' perl -0pe \
   's{(    \@Override\n    public boolean onTouch\(View view, MotionEvent event\) \{\n)}{    static volatile int sTouchesLost;\n\n$1        if (event.getActionMasked() == MotionEvent.ACTION_CANCEL) {\n            sTouchesLost++;\n        }\n}'
 after_back MakepadActivity-touches-lost.java 'public int touchesLost()'
+after_back MakepadActivity-secret-shown.java 'public void secretShown(final boolean shown)'
+edit "$ACTIVITY" "leaving the front" '        coverSecret();' \
+  sed 's|^        prepareSurfaceSnapshotOverlayForPause();$|        coverSecret();\n&|'
+edit "$ACTIVITY" "coming to the front" '        if (hasWindowFocus()) uncoverSecret();' \
+  sed 's|^        MakepadNative\.activityOnResume();$|        if (hasWindowFocus()) uncoverSecret();\n&|'
+# shellcheck disable=SC2016
+edit "$ACTIVITY" "window focus" '            uncoverSecret();' perl -0pe \
+  's{(        super\.onWindowFocusChanged\(hasFocus\);\n)}{$1        if (hasFocus) {\n            uncoverSecret();\n        } else {\n            coverSecret();\n        }\n}'
+# The answer of a file dialog can come to a new activity (see android_file_answer_kept).
+edit "$ACTIVITY" "file dialog requests" 'private static final HashSet<Integer> mFileDialogRequests' \
+  sed 's|private final HashSet<Integer> mFileDialogRequests|private static final HashSet<Integer> mFileDialogRequests|'
+after_back MakepadActivity-remove-document.java 'private void removeEmptyDocument('
+edit "$ACTIVITY" "document without content" '        removeEmptyDocument(requestCode, resultCode, data);' \
+  sed 's|^        //% MAIN_ACTIVITY_ON_ACTIVITY_RESULT$|        removeEmptyDocument(requestCode, resultCode, data);\n&|'
 # With its content provider, which AndroidManifest.xml.template names.
 after_back MakepadActivity-open-file.java 'class OpenFileProvider'
 
@@ -148,6 +164,21 @@ edit "$ACTIVITY" "real keys, the release" 'Ghalbol: presses seen here' perl -0pe
 # shellcheck disable=SC2016
 edit "$ACTIVITY" "real keys, the pressed ones" 'HashSet<Integer> mPressedKeys' perl -0pe \
   's{(    \@SuppressWarnings\("deprecation"\)\n    \@Override\n    public boolean onKey\()}{    private final java.util.HashSet<Integer> mPressedKeys = new java.util.HashSet<>();\n\n$1}'
+
+# Enter and Tab are done when they are pressed. Written again on release, Enter left an empty line in the
+# message box after the message had gone.
+# shellcheck disable=SC2016
+edit "$ACTIVITY" "real keys, Enter" '!Character.isISOControl(character)' \
+  sed 's|^            if (character != 0) {$|            if (character != 0 \&\& !Character.isISOControl(character)) {|'
+
+# Before Android 15 the system bars have a colour of their own, read once when the window is made. After a
+# change between light and dark they kept the old one, and over the dark pages (a call, a photo) the light
+# signs stood on a light bar. So it follows the signs: dark signs on the light colour, and the other way.
+# shellcheck disable=SC2016
+edit "$ACTIVITY" "colour of the system bars" 'private void colourSystemBars(' perl -0pe '
+  s{(    private void applySystemBarAppearance\(\) \{\n        Window window = getWindow\(\);\n        if \(window == null\) \{\n            return;\n        \}\n)}{$1        colourSystemBars(window);\n};
+  s{(?=    // Applies the currently desired system-bar icon tint)}{    \@SuppressWarnings("deprecation")\n    private void colourSystemBars(Window window) {\n        android.content.res.Configuration look =\n            new android.content.res.Configuration(getResources().getConfiguration());\n        look.uiMode = (look.uiMode & ~android.content.res.Configuration.UI_MODE_NIGHT_MASK)\n            | (mSystemBarDarkIcons\n                ? android.content.res.Configuration.UI_MODE_NIGHT_NO\n                : android.content.res.Configuration.UI_MODE_NIGHT_YES);\n        int colour = createConfigurationContext(look).getColor(R.color.start_background);\n        window.setStatusBarColor(colour);\n        window.setNavigationBarColor(colour);\n    }\n\n};
+'
 
 # The keyboard before Android 11: with "adjust nothing" the system tells nobody that it is there, so it
 # covers the message box and its closing goes unnoticed. "Pan" reports it, and moves nothing here:
@@ -182,7 +213,7 @@ grep -B1 -xF -- "$COVER_JOINS" "$WORK/$ACTIVITY" | grep -qxF '        mSurfaceCo
 # start without a window, call to a closed account),
 # and their names in cargo-makepad's fixed list of Java sources.
 registered=""
-for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolSpeech GhalbolDeviceKey GhalbolStart GhalbolClosedCall; do
+for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolSpeech GhalbolDeviceKey GhalbolStart GhalbolClosedCall GhalbolClosedCallTimes; do
   cp "$PATCHES/$j.java" "$WORK/$JAVA_DIR/$j.java"
   registered+="\\n        makepad_java_classes_dir.join(\"$j.java\"),"
 done

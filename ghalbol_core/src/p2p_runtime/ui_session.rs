@@ -41,20 +41,15 @@ pub fn p2p_set_availability_status(status_raw: &str) -> Value {
     let mut sent = 0usize;
     if let Some(out_tx) = out_tx {
         if let Ok(contacts) = crate::contacts_v1::list_contacts(&ns) {
-            for c in contacts {
-                if !c.has_public_key() || c.is_blocked {
-                    continue;
-                }
-                if out_tx
-                    .send(OutboundCmd::SendAvailabilityStatus {
-                        recipient_public_key_hex: c.public_key_hex,
-                        status: status.clone(),
-                        updated_at_ms,
-                    })
-                    .is_ok()
-                {
-                    sent += 1;
-                }
+            let recipients: Vec<String> = contacts
+                .into_iter()
+                .filter(|c| c.has_public_key() && !c.is_blocked)
+                .map(|c| c.public_key_hex)
+                .collect();
+            let n = recipients.len();
+            let cmd = OutboundCmd::SendAvailabilityStatus { recipients, status: status.clone(), updated_at_ms };
+            if out_tx.send(cmd).is_ok() {
+                sent = n;
             }
         }
     }
@@ -216,6 +211,8 @@ pub fn p2p_set_foreground_peer(public_key_hex: Option<&str>) -> Value {
         .filter(|s| !s.is_empty())
         .map(str::to_string);
     let prev = live_foreground_peer_for_catchup();
+    // Read before the clock belongs to the new room.
+    let left = prev.clone().map(|p| (p, crate::connect::chat_room_session_at_ms()));
     sync_foreground_peer_now(pk.clone());
     if let Some(ref new_pk) = pk {
         let changed =
@@ -231,6 +228,7 @@ pub fn p2p_set_foreground_peer(public_key_hex: Option<&str>) -> Value {
     if out_tx
         .send(OutboundCmd::SetForegroundPeer {
             identity_wire: pk.clone(),
+            left,
             generation,
         })
         .is_err()

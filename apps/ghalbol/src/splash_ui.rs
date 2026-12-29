@@ -146,6 +146,24 @@ script_mod! {
                                             text: state.algo_line
                                             draw_text.color: look.accent
                                         }
+                                    for i, row in state.accounts {
+                                        // The page is centred, and would move the row's sign too.
+                                        View{
+                                            width: Fill
+                                            height: Fit
+                                            flow: Down
+                                            MenuRow{
+                                                sign: row.sign
+                                                margin: 0
+                                                draw_bg.color: look.card
+                                                text: row.name
+                                                on_click: ||{
+                                                    mod.state.account = row.id
+                                                    mod.state.account_gen = mod.state.account_gen + 1
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                             identity_form := View{
@@ -154,18 +172,6 @@ script_mod! {
                                 flow: Down
                                 spacing: 14
                                 align: Center
-                            code_row := View{
-                                visible: false
-                                width: Fill
-                                height: Fit
-                                // All four lines show, to compare them with the paper.
-                                code_input := Field{
-                                    empty_text: "Recovery code"
-                                    is_multiline: true
-                                    width: Fill
-                                    height: Fit
-                                }
-                            }
                             password_row := View{
                                 width: Fill
                                 height: Fit
@@ -239,9 +245,9 @@ script_mod! {
                             only_back_button := StackSecondaryBtn{ text: "" visible: false }
                             biometric_button := StackSecondaryBtn{ text: "Unlock with fingerprint" visible: false }
                             use_file_button := StackSecondaryBtn{ text: "Use my account file" }
-                            code_button := StackSecondaryBtn{ text: "" visible: false }
                             delete_export_button := StackSecondaryBtn{ text: "" visible: false }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
+                            other_account_button := StackSecondaryBtn{ text: "" visible: false }
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             own_key_button := StackSecondaryBtn{ text: "" visible: false }
                             new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
@@ -689,33 +695,38 @@ script_mod! {
                                         draw_bg.color: look.told
                                         width: Fill
                                         height: Fit
-                                        flow: Right
-                                        spacing: 8
-                                        padding: Inset{left: 14. right: 10. top: 8. bottom: 8.}
-                                        align: Align{y: 0.5}
+                                        // Below each other: beside long buttons the words would have no room left.
+                                        flow: Down
+                                        padding: Inset{left: 14. right: 10. top: 8. bottom: 4.}
                                         trust_text_lbl := Label{
                                             width: Fill
+                                            flow: Right{wrap: true}
                                             text: "You have not added this person yet."
                                             draw_text.color: look.ink
                                             draw_text.text_style.font_size: 13
-                                            max_lines: 2
-                                            text_overflow: Ellipsis
                                         }
-                                        trust_add_button := Quiet{
-                                            text: "Add"
-                                            padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
-                                            draw_text.color: look.accent
-                                            draw_text.color_hover: look.accent
-                                            draw_text.color_down: look.accent
-                                            draw_text.color_focus: look.accent
-                                        }
-                                        trust_block_button := Quiet{
-                                            text: "Block"
-                                            padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
-                                            draw_text.color: look.stop
-                                            draw_text.color_hover: look.stop
-                                            draw_text.color_down: look.stop
-                                            draw_text.color_focus: look.stop
+                                        View{
+                                            width: Fill
+                                            height: Fit
+                                            flow: Right
+                                            spacing: 8
+                                            align: Align{x: 1.0 y: 0.5}
+                                            trust_add_button := Quiet{
+                                                text: "Add"
+                                                padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+                                                draw_text.color: look.accent
+                                                draw_text.color_hover: look.accent
+                                                draw_text.color_down: look.accent
+                                                draw_text.color_focus: look.accent
+                                            }
+                                            trust_block_button := Quiet{
+                                                text: "Block"
+                                                padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+                                                draw_text.color: look.stop
+                                                draw_text.color_hover: look.stop
+                                                draw_text.color_down: look.stop
+                                                draw_text.color_focus: look.stop
+                                            }
                                         }
                                     }
                                     // The pinned message; a tap goes to it.
@@ -1727,6 +1738,8 @@ script_mod! {
                                     draw_text.text_style.font_size: 24
                                 }
                                 add_contact_button := HubDestBtn{ text: "Add contact" }
+                                // Above the names: that list can be long.
+                                blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
                                 contacts_list := View{
                                     width: Fill
                                     height: Fit
@@ -1752,7 +1765,6 @@ script_mod! {
                                         }
                                     }
                                 }
-                                blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
                             }
                             }
                         }
@@ -1783,7 +1795,6 @@ script_mod! {
                                 }
                                 invite_note_lbl := Selectable{
                                     width: Fill
-                                    visible: false
                                     text: ""
                                     draw_text.color: look.soft
                                 }
@@ -1835,7 +1846,6 @@ script_mod! {
                                 save_display_name_button := StackSecondaryBtn{ text: "Save display name" }
                                 settings_note_lbl := Selectable{
                                     width: Fill
-                                    visible: false
                                     text: ""
                                     draw_text.color: look.soft
                                 }
@@ -1845,7 +1855,7 @@ script_mod! {
                                 }
                                 call_voice_switch := Switch{ text: "" }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
-                                code_page_button := HubDestBtn{ text: "Recovery code" }
+                                key_button := HubDestBtn{ text: "Show private key" }
                                 export_button := HubDestBtn{ text: "" }
                                 import_button := HubDestBtn{ text: "" }
                                 password_button := HubDestBtn{ text: "Change password" }
@@ -1867,13 +1877,7 @@ script_mod! {
                                     draw_text.color: look.ink
                                     draw_text.text_style.font_size: 16
                                 }
-                                secret_help_lbl := Selectable{
-                                    width: Fill
-                                    text: "App password is required to view the secret. Keep backups with your password."
-                                    draw_text.color: look.faint
-                                }
                                 ActionStack{
-                                    key_button := StackSecondaryBtn{ text: "Show private key" }
                                     key_copy_button := StackSecondaryBtn{ text: "Copy public key" }
                                 }
                                 delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
@@ -2065,23 +2069,31 @@ script_mod! {
                                     }
                                 }
                             }
-                            // The recovery code, as it goes on paper.
-                            code_box := View{
+                            // Under the private key, once it is shown.
+                            key_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 12
+                                key_text_copy_button := StackSecondaryBtn{ text: "" }
+                                key_save_button := StackSecondaryBtn{ text: "" }
+                            }
+                            // Contacts for a new account: the two kinds of file.
+                            contacts_box := View{
                                 visible: false
                                 width: Fill
                                 height: Fit
                                 flow: Down
                                 spacing: 14
                                 CopyCard{
-                                    align: Center
-                                    code_lbl := Selectable{
-                                        width: Fit
-                                        text: ""
-                                        draw_text.text_style.font_size: 19
-                                        draw_text.text_style.line_spacing: 1.6
-                                    }
+                                    contacts_plain_lbl := Selectable{ text: "" }
+                                    contacts_plain_button := StackSecondaryBtn{ text: "" }
                                 }
-                                code_save_button := StackSecondaryBtn{ text: "" }
+                                CopyCard{
+                                    contacts_locked_lbl := Selectable{ text: "" }
+                                    contacts_locked_button := StackSecondaryBtn{ text: "" }
+                                }
                             }
                             // Copies of the account: to choose from, and later in Settings.
                             copies_box := View{
@@ -2127,12 +2139,29 @@ script_mod! {
                                         height: Fit
                                         flow: Down
                                         spacing: 12
-                                        file_body_lbl := Selectable{ text: "" }
                                         file_need := CopyFact{}
                                         file_who := CopyFact{}
                                         file_know := CopyFact{}
                                     }
                                     file_save_button := StackSecondaryBtn{ text: "" }
+                                }
+                                key_card := CopyCard{
+                                    key_switch := Switch{ text: "" }
+                                    key_kept := View{
+                                        width: Fill
+                                        height: Fit
+                                        key_title_lbl := Selectable{ text: "" }
+                                    }
+                                    key_facts := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 12
+                                        key_body_lbl := Selectable{ text: "" }
+                                        key_who := CopyFact{}
+                                        key_know := CopyFact{}
+                                    }
+                                    key_show_button := StackSecondaryBtn{ text: "" }
                                 }
                                 messages_card := CopyCard{
                                     messages_switch := Switch{ text: "" }

@@ -268,6 +268,13 @@ fn forget_unlock_attempts(app_namespace: &str) {
     }
 }
 
+/// Whether [`allow_unlock_attempt`] would allow one more, without counting it.
+fn may_try_to_unlock(app_namespace: &str) -> bool {
+    let Ok(g) = unlock_rate_mx().lock() else { return true };
+    let used_up = |w: &UnlockWindow| w.hits >= UNLOCK_MAX_ATTEMPTS && w.start.elapsed() < UNLOCK_WINDOW;
+    !g.get(app_namespace.trim()).is_some_and(used_up)
+}
+
 pub(super) fn allow_unlock_attempt(app_namespace: &str) -> Result<(), String> {
     let key = app_namespace.trim().to_string();
     if key.is_empty() {
@@ -341,6 +348,7 @@ pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, St
     }
     super::keep_google_copy_current(app_namespace);
     forget_aside(app_namespace);
+    note_used(app_namespace);
     let public_key_hex = v
         .get("public_key_hex")
         .and_then(|x| x.as_str())
@@ -470,6 +478,8 @@ pub fn start_over(
 ) -> Result<UnlockedSession, String> {
     let cfg = cfg(app_namespace);
     let language = ui_locale(app_namespace);
+    let owner = crate::load_keystore_v1(&cfg).ok().flatten().map(|k| k.keystore.identity_public_key);
+    let ask = super::ask_password(app_namespace);
     lock();
     crate::storage::put_identity_aside_v1(&cfg).map_err(|e| e.to_string())?;
     let session = match open() {
@@ -483,6 +493,13 @@ pub fn start_over(
     // Else the next start could bring the old identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg).map_err(|e| e.to_string())?;
     forget_on_device(app_namespace);
+    // The same account, from its file: how often this device asks was the person's choice.
+    let same = crate::session_runtime::unlocked_identity_clone().is_ok_and(|id| owner.as_deref() == Some(id.public_key_bytes()));
+    if same && ask != super::AskPassword::Start
+        && let Err(e) = super::set_ask_password(app_namespace, ask)
+    {
+        crate::flow_log::warn("Storage", format!("how often to ask is not kept: {e}"));
+    }
     Ok(session)
 }
 
@@ -521,6 +538,95 @@ pub fn unlock_put_aside(app_namespace: &str, password: &str, error: String) -> R
         return unlock(app_namespace, password);
     }
     super::open_found_instead(app_namespace, password).unwrap_or(Err(error))
+}
+
+/// An account of this device: the usual one, one that was put aside, or one from the Google backup.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct AccountHere {
+    pub public_key_hex: String,
+    /// Empty if its owner chose none.
+    pub name: String,
+    pub contacts: usize,
+    pub used_at_ms: i64,
+}
+
+/// Whether there is another account on this device than the usual one, whatever its password.
+pub fn other_account_here(app_namespace: &str) -> bool {
+    keystore_exists(app_namespace)
+        && (crate::storage::has_identity_aside_v1(&cfg(app_namespace)) || super::found_is_left(app_namespace))
+}
+
+fn account_here(
+    cfg: &crate::StorageConfig,
+    ident: &crate::DecryptedIdentity,
+    preferences: &std::path::Path,
+    used_at_ms: i64,
+) -> AccountHere {
+    AccountHere {
+        public_key_hex: ident.public_key_hex(),
+        name: preferences_v1::display_name_in(preferences, ident).unwrap_or_default(),
+        contacts: crate::contacts_v1::count_for(cfg, ident),
+        used_at_ms,
+    }
+}
+
+/// The accounts besides the usual one that `password` opens, the one used last first, after the
+/// usual one failed with `error`.
+pub fn other_accounts_with_password(app_namespace: &str, password: &str, error: &str) -> Vec<AccountHere> {
+    if error == TOO_MANY {
+        return Vec::new();
+    }
+    let cfg = cfg(app_namespace);
+    let aside = crate::storage::identities_aside_with_password_v1(&cfg, password).unwrap_or_default();
+    let mut others: Vec<_> = aside.iter().map(|a| account_here(&cfg, &a.identity, &a.preferences, a.at_ms)).collect();
+    if let Some(found) = super::found_with_password(app_namespace, password)
+        && others.iter().all(|a| a.public_key_hex != found.public_key_hex)
+    {
+        others.push(found);
+    }
+    others
+}
+
+/// The accounts that `password` opens, the usual one first. Empty if it opens no other than that.
+pub fn accounts_with_password(app_namespace: &str, password: &str) -> Vec<AccountHere> {
+    if require_app_password(password).is_err() || !may_try_to_unlock(app_namespace) {
+        return Vec::new();
+    }
+    let cfg = cfg(app_namespace);
+    let mut all = other_accounts_with_password(app_namespace, password, "");
+    if all.is_empty() {
+        return all;
+    }
+    let here = crate::load_keystore_v1(&cfg)
+        .ok()
+        .flatten()
+        .and_then(|stored| crate::keystore_v1::unlock_keystore_v1(password, &stored.keystore).ok())
+        .zip(preferences_v1::preferences_v1_path(&cfg).ok())
+        .map(|(ident, prefs)| account_here(&cfg, &ident, &prefs, crate::storage::identity_used_at_v1(&cfg).unwrap_or(0)));
+    if let Some(here) = here {
+        all.retain(|a| a.public_key_hex != here.public_key_hex);
+        all.insert(0, here);
+    }
+    all
+}
+
+/// Open one of [`accounts_with_password`].
+pub fn unlock_chosen(app_namespace: &str, password: &str, public_key_hex: &str) -> Result<UnlockedSession, String> {
+    require_app_password(password)?;
+    let chosen = |k: &KeystoreV1| hex::encode(&k.identity_public_key) == public_key_hex;
+    let opens = |k: &KeystoreV1| chosen(k) && crate::keystore_v1::unlock_keystore_v1(password, k).is_ok();
+    let here = crate::load_keystore_v1(&cfg(app_namespace)).ok().flatten();
+    if here.is_some_and(|stored| chosen(&stored.keystore)) || change_account(app_namespace, opens)? {
+        return unlock(app_namespace, password);
+    }
+    super::open_found_instead(app_namespace, password).unwrap_or_else(|| unlock(app_namespace, password))
+}
+
+/// The account of this device is in use now: [`AccountHere::used_at_ms`].
+pub fn note_used(app_namespace: &str) {
+    if let Err(e) = crate::storage::note_identity_used_v1(&cfg(app_namespace)) {
+        crate::flow_log::warn("Storage", format!("when the account was used is not noted: {e}"));
+    }
 }
 
 /// The open account is in use: what was put aside of it has done its work.
@@ -665,10 +771,7 @@ pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, Stri
     let (hex, algo) = crate::reveal_secret_key_hex_v1(&cfg(app_namespace), password)
         .map_err(|e| e.to_string())?;
     forget_unlock_attempts(app_namespace);
-    Ok(format!(
-        "Anyone with this key can control this account.\n\nAlgorithm: {}\n\n{hex}",
-        algo.wire_id()
-    ))
+    Ok(crate::key_text::write(&hex, algo))
 }
 
 pub fn export_keystore(app_namespace: &str) -> Result<String, String> {
@@ -875,6 +978,7 @@ pub(super) fn install_unlocked(
     crate::delivery_runtime::delivery_start();
     super::keep_google_copy_current(app_namespace);
     forget_aside(app_namespace);
+    note_used(app_namespace);
     Ok(UnlockedSession {
         app_namespace: app_namespace.to_string(),
         public_key_hex,
