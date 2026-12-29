@@ -33,13 +33,15 @@ cta_linux_dl	Linux ñemboguejy
 invite_eyebrow	GhalBol · Ñehenói
 invite_band_title	Ema'ẽ peteĩ jey. Ejuaju reime jave ñandutípe.
 invite_step1	Emoherakuã nde joaju https://ghalbol.com/connect/… térã QR Ñehenóigui GhalBol-pe.
-invite_step2	Ha'ekuéra oipe'a GhalBol-pe (térã oñepyrũ omoĩ Play / Linux guive).
+invite_step2	Ha'ekuéra oipe'a GhalBol-pe (térã oñepyrũ omoĩ Play / Windows/Linux guive).
 invite_step3	Mokõive ojehupyty jave, ñemongeta ha ñehenói ojoaju.
 plat_eyebrow	GhalBol · Tenda
-plat_title	Ko árape Android ha Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Emoĩ GhalBol Play guive. App Links ojehechapyréva oipe'a ñehenói pya'e tembipuru'ípe ikatúramo.
 cta_open_play	Eipe'a Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Eipe'a ñeñongatu ñemosẽ, upéi ./install.sh (peteĩteĩ puruhárape) térã ./run.sh eha'ã hag̃ua upépe.
 names_eyebrow	Téra
@@ -54,7 +56,7 @@ invite_h1	Eike GhalBol-pe
 invite_plain	Emohenda ehechauka'ỹre ko ñehenói Google Play-pe
 invite_come_back	Ejevy ko kuatiaroguépe ha eipe'a ñehenói.
 invite_again	Ejevy ñemongetahápe ha ejopy jey ñehenói, térã emonguatia joaju ha emoĩ GhalBol-pe, “Eike” ryepýpe.
-invite_not_here	GhalBol ndoikói gueteri ko tembipurúpe. Eipe'a ko ñehenói peteĩ pumbyry Android-pe térã mohendaha Linux-pe.
+invite_not_here	GhalBol ndoikói gueteri ko tembipurúpe. Eipe'a ko ñehenói peteĩ pumbyry Android-pe térã mohendaha Windows/Linux-pe.
 invite_open	Eipe'a GhalBol-pe
 copy_web	Emonguatia joaju ñanduti
 invite_install	Emoĩ tembipuru'i

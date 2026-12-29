@@ -33,13 +33,15 @@ cta_linux_dl	Khuphela i-Linux
 invite_eyebrow	I-GhalBol · Izimemo
 invite_band_title	Skena kanye. Qhagamshela xa ukwi-intanethi.
 invite_step1	Yabelana ngekhonkco lakho elithi https://ghalbol.com/connect/… okanye i-QR evela ku-Mema ku-GhalBol.
-invite_step2	Bayivula ku-GhalBol (okanye bayifaka kuqala ku-Play / Linux).
+invite_step2	Bayivula ku-GhalBol (okanye bayifaka kuqala ku-Play / Windows/Linux).
 invite_step3	Xa bobabini befinyeleleka, incoko nezinxibelelwano ziyadibanisa.
 plat_eyebrow	I-GhalBol · Amaqonga
-plat_title	Namhlanje i-Android ne-Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Faka i-GhalBol ku-Play. Ii-App Links eziqinisekisiweyo zivula izimemo ngqo kwi-app xa kunokwenzeka.
 cta_open_play	Vula i-Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Khupha ingobo yeshishini, emva koko ./install.sh (ngomsebenzisi ngamnye) okanye ./run.sh ukuze uzame apho.
 names_eyebrow	Amagama
@@ -54,7 +56,7 @@ invite_h1	Joyina ku-GhalBol
 invite_plain	Faka ngaphandle kokubonisa uGoogle Play esi simemo
 invite_come_back	Buyela kweli phepha uze uvule isimemo.
 invite_again	Buyela kwincoko uze ucofe isimemo kwakhona, okanye ukope ikhonkco uze ulincamathisele kwi-GhalBol phantsi ko-“Joyina”.
-invite_not_here	I-GhalBol ayikasebenzi kwesi sixhobo. Vula esi simemo kwifowuni ye-Android okanye kwikhompyutha ye-Linux.
+invite_not_here	I-GhalBol ayikasebenzi kwesi sixhobo. Vula esi simemo kwifowuni ye-Android okanye kwikhompyutha ye-Windows/Linux.
 invite_open	Vula ku-GhalBol
 copy_web	Kopa ikhonkco lewebhu
 invite_install	Faka i-app

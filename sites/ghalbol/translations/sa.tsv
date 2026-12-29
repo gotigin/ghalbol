@@ -33,13 +33,15 @@ cta_linux_dl	Linux अवतरणम्
 invite_eyebrow	GhalBol · आमन्त्रणानि
 invite_band_title	एकवारं परीक्ष्यताम्. जाले सति युज्यताम्.
 invite_step1	GhalBol आमन्त्रणात् https://ghalbol.com/connect/… सूत्रं वा QR विभज्यताम्.
-invite_step2	ते GhalBol मध्ये विवृण्वन्ति (वा प्रथमं Play / Linux तः संस्थापयन्ति).
+invite_step2	ते GhalBol मध्ये विवृण्वन्ति (वा प्रथमं Play / Windows/Linux तः संस्थापयन्ति).
 invite_step3	उभौ प्राप्यौ चेत् संलापः सम्भाषणानि च युज्यन्ते.
 plat_eyebrow	GhalBol · मञ्चानि
-plat_title	अद्य Android Linux च
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play तः GhalBol संस्थाप्यताम्. परीक्षितानि App Links आमन्त्रणानि शक्ये साक्षात् अनुप्रयोगे विवृण्वन्ति.
 cta_open_play	Play Store उद्घाट्यताम्
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	विमोचनसङ्ग्रहं निष्कास्य, ततः ./install.sh (प्रत्येकप्रयोक्त्रे) वा स्थाने प्रयोजनाय ./run.sh.
 names_eyebrow	नामानि
@@ -54,7 +56,7 @@ invite_h1	GhalBol मध्ये युज्यताम्
 invite_plain	इदम् आमन्त्रणं Google Play इत्यस्मै अदर्शयित्वा स्थापयतु
 invite_come_back	इदं पृष्ठं प्रत्यागत्य आमन्त्रणम् उद्घाटयतु।
 invite_again	संवादं प्रत्यागत्य आमन्त्रणं पुनः स्पृशतु, अथवा सूत्रं प्रतिलिप्य GhalBol मध्ये “सम्मिलतु” इत्यत्र स्थापयतु।
-invite_not_here	GhalBol अस्मिन् यन्त्रे अद्यापि न चलति। इदम् आमन्त्रणम् Android दूरभाषे Linux सङ्गणके वा उद्घाटयतु।
+invite_not_here	GhalBol अस्मिन् यन्त्रे अद्यापि न चलति। इदम् आमन्त्रणम् Android दूरभाषे Windows/Linux सङ्गणके वा उद्घाटयतु।
 invite_open	GhalBol मध्ये उद्घाटयतु
 copy_web	जालसूत्रं प्रतिलिप्यताम्
 invite_install	अनुप्रयोगः संस्थाप्यताम्

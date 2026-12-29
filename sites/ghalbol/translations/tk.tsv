@@ -33,13 +33,15 @@ cta_linux_dl	Linux göçürip almak
 invite_eyebrow	GhalBol · Çakylyklar
 invite_band_title	Bir gezek skanerläň. Onlaýn bolanyňyzda birleşiň.
 invite_step1	GhalBol daky Çakylykdan https://ghalbol.com/connect/… baglanyşygyňyzy ýa-da QR kodyňyzy paýlaşyň.
-invite_step2	Olar ony GhalBol da açýarlar (ýa-da ilki Play / Linux dan gurnaýarlar).
+invite_step2	Olar ony GhalBol da açýarlar (ýa-da ilki Play / Windows/Linux dan gurnaýarlar).
 invite_step3	Ikisi hem ýetişende söhbet we jaňlar birleşýär.
 plat_eyebrow	GhalBol · Platformalar
-plat_title	Şu gün Android we Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	GhalBol programmasyny Play dan gurnaň. Tassyklanan App Links çakylyklary mümkin bolsa gönüden-göni programmada açýar.
 cta_open_play	Play Store açmak
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Çykarylyş arhiwini açyň, soň ./install.sh (ulanyjy üçin) ýa-da ýerinde synamak üçin ./run.sh.
 names_eyebrow	Atlar
@@ -54,7 +56,7 @@ invite_h1	GhalBol a goşulmak
 invite_plain	Bu çakylygy Google Play-e görkezmän guruň
 invite_come_back	Bu sahypa dolanyp geliň we çakylygy açyň.
 invite_again	Söhbete dolanyp, çakylyga ýene basyň ýa-da baglanyşygy göçürip, GhalBol-da “Goşul” bölümine goýuň.
-invite_not_here	GhalBol bu enjamda entek işlemeýär. Bu çakylygy Android telefonda ýa-da Linux kompýuterde açyň.
+invite_not_here	GhalBol bu enjamda entek işlemeýär. Bu çakylygy Android telefonda ýa-da Windows/Linux kompýuterde açyň.
 invite_open	GhalBol da açmak
 copy_web	Web baglanyşygyny göçürmek
 invite_install	Programmany gurnamak

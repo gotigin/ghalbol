@@ -33,13 +33,15 @@ cta_linux_dl	Linux endirməsi
 invite_eyebrow	GhalBol · Dəvətlər
 invite_band_title	Bir dəfə skan edin. Onlayn olanda qoşulun.
 invite_step1	GhalBol-da Dəvətdən https://ghalbol.com/connect/… keçidinizi və ya QR kodunu paylaşın.
-invite_step2	Onu GhalBol-da açırlar (və ya əvvəl Play / Linux üzərindən quraşdırırlar).
+invite_step2	Onu GhalBol-da açırlar (və ya əvvəl Play / Windows/Linux üzərindən quraşdırırlar).
 invite_step3	Hər ikisi əlçatan olanda söhbət və zənglər qoşulur.
 plat_eyebrow	GhalBol · Platformalar
-plat_title	Bu gün Android və Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	GhalBol-u Play üzərindən quraşdırın. Təsdiqlənmiş App Links dəvətləri mümkün olanda birbaşa tətbiqdə açır.
 cta_open_play	Play Store açın
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Buraxılış arxivini açın, sonra ./install.sh (istifadəçi üzrə) və ya yerində sınamaq üçün ./run.sh.
 names_eyebrow	Adlar
@@ -54,7 +56,7 @@ invite_h1	GhalBol-a qoşulun
 invite_plain	Bu dəvəti Google Play-ə göstərmədən quraşdırın
 invite_come_back	Bu səhifəyə qayıdın və dəvəti açın.
 invite_again	Söhbətə qayıdıb dəvətə yenidən toxunun və ya keçidi kopyalayıb GhalBol-da “Qoşul” bölməsinə yapışdırın.
-invite_not_here	GhalBol hələ bu cihazda işləmir. Bu dəvəti Android telefonda və ya Linux kompüterdə açın.
+invite_not_here	GhalBol hələ bu cihazda işləmir. Bu dəvəti Android telefonda və ya Windows/Linux kompüterdə açın.
 invite_open	GhalBol-da açın
 copy_web	Veb keçidini kopyalayın
 invite_install	Tətbiqi quraşdırın

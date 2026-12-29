@@ -33,13 +33,15 @@ cta_linux_dl	تنزيل Linux
 invite_eyebrow	GhalBol · دعوات
 invite_band_title	مسحة واحدة. اتصال حين تكون متصلاً.
 invite_step1	شارك رابطك https://ghalbol.com/connect/… أو QR من «دعوة» في GhalBol.
-invite_step2	يفتحه الطرف الآخر في GhalBol (أو يثبّت أولاً من Play أو Linux).
+invite_step2	يفتحه الطرف الآخر في GhalBol (أو يثبّت أولاً من Play أو Windows/Linux).
 invite_step3	حين يصل الطرفان، تتصل الدردشة والمكالمات.
 plat_eyebrow	GhalBol · المنصات
-plat_title	اليوم Android وLinux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	ثبّت GhalBol من Play. تفتح App Links المتحققة الدعوات مباشرة في التطبيق حين يمكن ذلك.
 cta_open_play	افتح Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	فك أرشيف الإصدار، ثم ./install.sh (لكل مستخدم) أو ./run.sh للتجربة في المكان.
 names_eyebrow	الأسماء
@@ -54,7 +56,7 @@ invite_h1	انضم على GhalBol
 invite_plain	التثبيت دون إظهار هذه الدعوة لـ Google Play
 invite_come_back	عد إلى هذه الصفحة وافتح الدعوة.
 invite_again	عد إلى المحادثة والمس الدعوة مرة أخرى، أو انسخ الرابط والصقه في GhalBol ضمن “انضمام”.
-invite_not_here	لا يعمل GhalBol على هذا الجهاز بعد. افتح هذه الدعوة على هاتف Android أو حاسوب Linux.
+invite_not_here	لا يعمل GhalBol على هذا الجهاز بعد. افتح هذه الدعوة على هاتف Android أو حاسوب Windows/Linux.
 invite_open	افتح في GhalBol
 copy_web	انسخ رابط الويب
 invite_install	ثبّت التطبيق

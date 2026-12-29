@@ -33,13 +33,15 @@ cta_linux_dl	Telechajman Linux
 invite_eyebrow	GhalBol · Envitasyon
 invite_band_title	Eskane yon fwa. Konekte lè w sou entènèt.
 invite_step1	Pataje lyen https://ghalbol.com/connect/… ou QR nan Envite nan GhalBol.
-invite_step2	Yo louvri li nan GhalBol (oswa yo enstale l an premye depi Play / Linux).
+invite_step2	Yo louvri li nan GhalBol (oswa yo enstale l an premye depi Play / Windows/Linux).
 invite_step3	Lè toude ka jwenn youn lòt, chat ak apèl yo konekte.
 plat_eyebrow	GhalBol · Platfòm
-plat_title	Jodi a Android ak Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Enstale GhalBol depi Play. App Links verifye yo louvri envitasyon yo dwat nan aplikasyon an lè sa posib.
 cta_open_play	Louvri Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Dekonprese achiv lansman an, apre ./install.sh (pa itilizatè) oswa ./run.sh pou eseye sou plas.
 names_eyebrow	Non
@@ -54,7 +56,7 @@ invite_h1	Antre nan GhalBol
 invite_plain	Enstale san w pa montre Google Play envitasyon sa a
 invite_come_back	Tounen sou paj sa a epi louvri envitasyon an.
 invite_again	Tounen nan chat la epi peze envitasyon an ankò, oswa kopye lyen an epi kole l nan GhalBol anba “Antre”.
-invite_not_here	GhalBol poko mache sou aparèy sa a. Louvri envitasyon sa a sou yon telefòn Android oswa yon òdinatè Linux.
+invite_not_here	GhalBol poko mache sou aparèy sa a. Louvri envitasyon sa a sou yon telefòn Android oswa yon òdinatè Windows/Linux.
 invite_open	Louvri nan GhalBol
 copy_web	Kopye lyen wèb la
 invite_install	Enstale aplikasyon an

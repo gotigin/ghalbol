@@ -33,13 +33,15 @@ cta_linux_dl	Shkarkim Linux
 invite_eyebrow	GhalBol · Ftesa
 invite_band_title	Skanoni një herë. Lidhuni kur jeni në linjë.
 invite_step1	Ndani lidhjen https://ghalbol.com/connect/… ose QR nga Ftesa në GhalBol.
-invite_step2	E hapin në GhalBol (ose e instalojnë së pari nga Play / Linux).
+invite_step2	E hapin në GhalBol (ose e instalojnë së pari nga Play / Windows/Linux).
 invite_step3	Kur të dy janë të arritshëm, biseda dhe thirrjet lidhen.
 plat_eyebrow	GhalBol · Platformat
-plat_title	Sot Android dhe Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Instaloni GhalBol nga Play. App Links të verifikuara i hapin ftesat drejt në aplikacion kur është e mundur.
 cta_open_play	Hap Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Çpaketoni arkivin e lëshimit, pastaj ./install.sh (për përdorues) ose ./run.sh për ta provuar në vend.
 names_eyebrow	Emrat
@@ -54,7 +56,7 @@ invite_h1	Bashkohuni në GhalBol
 invite_plain	Instalo pa ia treguar këtë ftesë Google Play-t
 invite_come_back	Kthehuni te kjo faqe dhe hapni ftesën.
 invite_again	Kthehuni te biseda dhe prekni sërish ftesën, ose kopjoni lidhjen dhe ngjiteni në GhalBol te “Bashkohu”.
-invite_not_here	GhalBol ende nuk punon në këtë pajisje. Hapeni këtë ftesë në një telefon Android ose kompjuter Linux.
+invite_not_here	GhalBol ende nuk punon në këtë pajisje. Hapeni këtë ftesë në një telefon Android ose kompjuter Windows/Linux.
 invite_open	Hap në GhalBol
 copy_web	Kopjo lidhjen e uebit
 invite_install	Instalo aplikacionin

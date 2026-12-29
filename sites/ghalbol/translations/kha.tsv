@@ -33,13 +33,15 @@ cta_linux_dl	Download Linux
 invite_eyebrow	GhalBol · Ki khot
 invite_band_title	Scan shisien. Iasoh haba phi don ha ka internet.
 invite_step1	Iasam ka link jong phi https://ghalbol.com/connect/… ne QR na Khot ha GhalBol.
-invite_step2	Ki plie ia ka ha GhalBol (ne ki install shwa na Play / Linux).
+invite_step2	Ki plie ia ka ha GhalBol (ne ki install shwa na Play / Windows/Linux).
 invite_step3	Haba ki ar ngut ki lah ban poi, ka jingiakren bad ki jingkren ki iasoh.
 plat_eyebrow	GhalBol · Ki platform
-plat_title	Mynta Android bad Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Install GhalBol na Play. Ki App Links ba la pynskhem ki plie ki khot beit ha ka app haba lah.
 cta_open_play	Plie Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Pynmih ka archive release, hadien ./install.sh (na ka bynta u nongpyndonkam) ne ./run.sh ban pyrshang ha ka jaka.
 names_eyebrow	Ki kyrteng
@@ -54,7 +56,7 @@ invite_h1	Rung ha GhalBol
 invite_plain	Install khlem da pyni ia kane ka khot sha Google Play
 invite_come_back	Wan phai sha kane ka slaid bad plie ia ka khot.
 invite_again	Leit phai sha ka chat bad ktah biang ia ka khot, ne copy ia ka link bad paste ha GhalBol hapoh “Iasoh”.
-invite_not_here	GhalBol kam pat treikam ha kane ka device. Plie ia kane ka khot ha ka phone Android ne ka computer Linux.
+invite_not_here	GhalBol kam pat treikam ha kane ka device. Plie ia kane ka khot ha ka phone Android ne ka computer Windows/Linux.
 invite_open	Plie ha GhalBol
 copy_web	Copy ka link web
 invite_install	Install ka app

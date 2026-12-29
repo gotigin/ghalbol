@@ -33,13 +33,15 @@ cta_linux_dl	Linux yuklab olish
 invite_eyebrow	GhalBol · Takliflar
 invite_band_title	Bir marta skanerlang. Onlayn bo'lganda ulaning.
 invite_step1	GhalBol dagi Taklifdan https://ghalbol.com/connect/… havolangizni yoki QR ni ulashing.
-invite_step2	Ular uni GhalBol da ochadilar (yoki avval Play / Linux dan o'rnatadilar).
+invite_step2	Ular uni GhalBol da ochadilar (yoki avval Play / Windows/Linux dan o'rnatadilar).
 invite_step3	Ikkisi ham yetarli bo'lganda chat va qo'ng'iroqlar ulanadi.
 plat_eyebrow	GhalBol · Platformalar
-plat_title	Bugun Android va Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	GhalBol ni Play dan o'rnating. Tasdiqlangan App Links takliflarni mumkin bo'lsa to'g'ridan-to'g'ri ilovada ochadi.
 cta_open_play	Play Store ni ochish
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Chiqarish arxivini oching, so'ng ./install.sh (foydalanuvchi uchun) yoki joyida sinash uchun ./run.sh.
 names_eyebrow	Nomlar
@@ -54,7 +56,7 @@ invite_h1	GhalBol ga qo'shilish
 invite_plain	Bu taklifni Google Playʼga koʻrsatmasdan oʻrnatish
 invite_come_back	Shu sahifaga qaytib keling va taklifni oching.
 invite_again	Suhbatga qaytib, taklifni yana bosing yoki havolani nusxalab, GhalBol ichida “Qoʻshilish” boʻlimiga qoʻying.
-invite_not_here	GhalBol hozircha bu qurilmada ishlamaydi. Bu taklifni Android telefonda yoki Linux kompyuterda oching.
+invite_not_here	GhalBol hozircha bu qurilmada ishlamaydi. Bu taklifni Android telefonda yoki Windows/Linux kompyuterda oching.
 invite_open	GhalBol da ochish
 copy_web	Veb havolasini nusxa olish
 invite_install	Ilovani o'rnatish

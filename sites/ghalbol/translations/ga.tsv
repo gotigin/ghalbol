@@ -33,13 +33,15 @@ cta_linux_dl	Íoslódáil Linux
 invite_eyebrow	GhalBol · Cuirí
 invite_band_title	Scanáil uair amháin. Ceangail nuair a bhíonn tú ar líne.
 invite_step1	Roinn do nasc https://ghalbol.com/connect/… nó QR ó Chuireadh in GhalBol.
-invite_step2	Osclaíonn siad é in GhalBol (nó suiteálann siad ó Play / Linux ar dtús).
+invite_step2	Osclaíonn siad é in GhalBol (nó suiteálann siad ó Play / Windows/Linux ar dtús).
 invite_step3	Nuair a bhíonn an bheirt inrochtana, nascann comhrá agus glaonna.
 plat_eyebrow	GhalBol · Ardáin
-plat_title	Android agus Linux inniu
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Suiteáil GhalBol ó Play. Osclaíonn App Links fíoraithe cuirí díreach san aip nuair is féidir.
 cta_open_play	Oscail Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Bain an chartlann eisiúna, ansin ./install.sh (in aghaidh an úsáideora) nó ./run.sh chun triail a bhaint as san áit.
 names_eyebrow	Ainmneacha
@@ -54,7 +56,7 @@ invite_h1	Bí páirteach ar GhalBol
 invite_plain	Suiteáil gan an cuireadh seo a thaispeáint do Google Play
 invite_come_back	Tar ar ais go dtí an leathanach seo agus oscail an cuireadh.
 invite_again	Téigh ar ais go dtí an comhrá agus tapáil an cuireadh arís, nó cóipeáil an nasc agus greamaigh é in GhalBol faoi “Glac páirt”.
-invite_not_here	Ní oibríonn GhalBol ar an ngléas seo fós. Oscail an cuireadh seo ar fhón Android nó ar ríomhaire Linux.
+invite_not_here	Ní oibríonn GhalBol ar an ngléas seo fós. Oscail an cuireadh seo ar fhón Android nó ar ríomhaire Windows/Linux.
 invite_open	Oscail in GhalBol
 copy_web	Cóipeáil nasc gréasáin
 invite_install	Suiteáil an aip

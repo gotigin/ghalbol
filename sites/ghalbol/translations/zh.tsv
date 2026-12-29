@@ -33,13 +33,15 @@ cta_linux_dl	Linux 下载
 invite_eyebrow	GhalBol · 邀请
 invite_band_title	扫一次。上线后再连接。
 invite_step1	从 GhalBol 的邀请里分享你的 https://ghalbol.com/connect/… 链接或 QR。
-invite_step2	对方在 GhalBol 中打开（或先从 Play 或 Linux 安装）。
+invite_step2	对方在 GhalBol 中打开（或先从 Play 或 Windows/Linux 安装）。
 invite_step3	双方都可达时，聊天和通话就会连上。
 plat_eyebrow	GhalBol · 平台
-plat_title	目前有 Android 和 Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	从 Play 安装 GhalBol。经核验的 App Links 会在可以时把邀请直接打开到应用里。
 cta_open_play	打开 Play 商店
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	解压发布归档，然后用 ./install.sh（按用户）或 ./run.sh 就地试用。
 names_eyebrow	名称
@@ -54,7 +56,7 @@ invite_h1	在 GhalBol 上加入
 invite_plain	安装，但不让 Google Play 看到此邀请
 invite_come_back	安装后回到此页面，打开邀请。
 invite_again	回到聊天，再次点按邀请；或复制链接，粘贴到 GhalBol 的“加入”中。
-invite_not_here	GhalBol 尚不支持此设备。请在 Android 手机或 Linux 电脑上打开此邀请。
+invite_not_here	GhalBol 尚不支持此设备。请在 Android 手机或 Windows/Linux 电脑上打开此邀请。
 invite_open	在 GhalBol 中打开
 copy_web	复制网页链接
 invite_install	安装应用
