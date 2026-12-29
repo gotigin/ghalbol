@@ -12,8 +12,11 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
+import android.service.notification.StatusBarNotification;
 
 /**
  * Somebody calls while the account is closed: Android had ended the app, or the phone was restarted,
@@ -30,9 +33,15 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
 
     private static final String SILENCE = "dev.makepad.android.SILENCE";
     private static final String OVER = "dev.makepad.android.OVER";
+    /** Android took the notice away, because its time was up. */
+    private static final String GONE = "dev.makepad.android.GONE";
 
     /** Our mailbox gives a signal for a call half a minute to arrive, and one for a message a day. */
     private static final long CALL_LASTS_S = 60;
+
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    /** The phone froze this process while it rang: see {@link #watchForFreezing}. */
+    private static volatile boolean sFrozen = false;
 
     /** Whether the signal is for a call: how long it was good for is all it says. */
     static boolean isCall(Intent signal) {
@@ -67,10 +76,34 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         } else {
             // The notice stays untouched: posted again, it loses its ringtone.
             prefs.edit().putLong("last", now).commit();
+            if (left(context) > 0 && sFrozen) {
+                // Nobody will wake us when the ringing ends, not even {@link #GONE}. So say it now.
+                GhalbolBootReceiver.postMissedCallNotice(context, true);
+            }
         }
+        watchForFreezing();
         if (left(context) > 0) {
             lookAgain(context, now, GhalbolClosedCallTimes.end(since, now));
         }
+    }
+
+    /**
+     * Whether something due in a second runs only much later, with the next signal. Stock Android waits
+     * ten seconds before it freezes, longer than from one signal to the next, and wakes the app for its
+     * alarms. A vivo does neither.
+     */
+    private static void watchForFreezing() {
+        final long due = SystemClock.elapsedRealtime() + 1000;
+        MAIN.postDelayed(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        if (SystemClock.elapsedRealtime() - due > 1500) {
+                            sFrozen = true;
+                        }
+                    }
+                },
+                1000);
     }
 
     /** Come back when the ringing may be over. Replaces the alarm set before. */
@@ -84,7 +117,8 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
 
     /**
      * For how many more milliseconds it rings at most. The alarm {@link #OVER} may end it earlier, but
-     * Android may let that one wait; the notice goes by itself after this time.
+     * Android may let that one wait, or the maker's battery saver may delete it. So the notice also has
+     * a time of its own, see {@link GhalbolClosedCallTimes#notice}, and {@link #GONE} tells when it went.
      */
     static long left(Context context) {
         SharedPreferences prefs = prefs(context);
@@ -140,10 +174,39 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
             lookAgain(context, now, end);
             return;
         }
+        missed(context);
+    }
+
+    /** The notice went by itself. Mostly that is the end; if another call came meanwhile, it rings on. */
+    private static synchronized void gone(Context context) {
+        SharedPreferences prefs = prefs(context);
+        long since = prefs.getLong("since", 0);
+        if (since == 0 || prefs.getBoolean("quiet", false) || GhalbolOnlineService.isWanted()) {
+            return;
+        }
+        for (StatusBarNotification notice : manager(context).getActiveNotifications()) {
+            if (notice.getId() == NOTICE_ID) {
+                // Held back until the next call, which rings already. Posted again, it would fall silent.
+                return;
+            }
+        }
+        long now = System.currentTimeMillis();
+        long last = prefs.getLong("last", 0);
+        if (GhalbolClosedCallTimes.overWithNotice(now, since, last)) {
+            missed(context);
+            return;
+        }
+        manager(context).notify(NOTICE_ID, notice(context, left(context)));
+        lookAgain(context, now, GhalbolClosedCallTimes.end(since, last));
+    }
+
+    private static void missed(Context context) {
         // Whatever comes now is a new call.
-        prefs.edit().putLong("since", 0).commit();
+        prefs(context).edit().putLong("since", 0).commit();
+        ((AlarmManager) context.getSystemService(Context.ALARM_SERVICE))
+                .cancel(broadcast(context, OVER));
         manager(context).cancel(NOTICE_ID);
-        GhalbolBootReceiver.postMissedCallNotice(context);
+        GhalbolBootReceiver.postMissedCallNotice(context, false);
     }
 
     @Override
@@ -152,6 +215,8 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
             decline(context);
         } else if (OVER.equals(intent.getAction())) {
             over(context);
+        } else if (GONE.equals(intent.getAction())) {
+            gone(context);
         }
     }
 
@@ -196,7 +261,9 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
                         // Moved to the silent channel, it doesn't come up again.
                         .setOnlyAlertOnce(true)
                         .setOngoing(true)
-                        .setTimeoutAfter(left)
+                        .setTimeoutAfter(
+                                GhalbolClosedCallTimes.notice(GhalbolClosedCallTimes.AT_MOST - left))
+                        .setDeleteIntent(broadcast(context, GONE))
                         .setContentIntent(app)
                         .setFullScreenIntent(
                                 PendingIntent.getActivity(context, NOTICE_ID + 1, page, flags), true);
