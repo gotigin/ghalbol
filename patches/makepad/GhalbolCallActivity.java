@@ -320,7 +320,10 @@ public final class GhalbolCallActivity extends Activity {
         return true;
     }
 
-    /** What the person or the phone does not allow, of what this device has. */
+    /**
+     * What the person or the phone does not allow, of what this device has. Microphone and camera
+     * count only once they were asked for: before that nobody has refused them.
+     */
     public static int missing(Context context) {
         NotificationManager manager =
                 (NotificationManager) context.getSystemService(NOTIFICATION_SERVICE);
@@ -337,7 +340,17 @@ public final class GhalbolCallActivity extends Activity {
                 && !allowed(context, Manifest.permission.CAMERA)) {
             missing |= CAMERA;
         }
-        return missing;
+        return missing & (NOTICES | LOCK_SCREEN | asked(context, 0));
+    }
+
+    /** Which of microphone and camera were ever asked for, from now on also {@code more}. */
+    private static int asked(Context context, int more) {
+        SharedPreferences told = context.getSharedPreferences("ghalbol_calls", MODE_PRIVATE);
+        int before = told.getInt("media_asked", 0);
+        if ((before | more) != before) {
+            told.edit().putInt("media_asked", before | more).apply();
+        }
+        return before | more;
     }
 
     /** True once for notices and once for the lock screen, when they are missing. */
@@ -399,6 +412,8 @@ public final class GhalbolCallActivity extends Activity {
         if (camera && !allowed(activity, Manifest.permission.CAMERA)) {
             missing.add(Manifest.permission.CAMERA);
         }
+        // Also if allowed now: the person can take it back in the phone's settings.
+        asked(activity, (microphone ? MICROPHONE : 0) | (camera ? CAMERA : 0));
         if (missing.isEmpty()) {
             return false;
         }

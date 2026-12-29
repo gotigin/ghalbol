@@ -3,7 +3,7 @@
 use ghalbol_core::host;
 use makepad_widgets::*;
 
-use crate::chat_helpers::format_mmss;
+use crate::chat_helpers::{format_mmss, voice_length};
 
 script_mod! {
     use mod.prelude.widgets.*
@@ -246,8 +246,12 @@ impl Widget for VoiceBar {
         let track = Rect { pos: rect.pos + track.pos, size: track.size };
         self.draw_track.part = part;
         self.draw_track.draw_abs(cx, track);
-        let shown_ms = if part > 0.0 { self.duration_ms * f64::from(part) } else { self.duration_ms };
-        self.draw_time.draw_abs(cx, track.pos + dvec2(5.0, TRACK_HEIGHT - 2.0), &format_mmss(shown_ms as u32));
+        let time = if part > 0.0 {
+            format_mmss((self.duration_ms * f64::from(part)) as u32)
+        } else {
+            voice_length(self.duration_ms as u32)
+        };
+        self.draw_time.draw_abs(cx, track.pos + dvec2(5.0, TRACK_HEIGHT - 2.0), &time);
 
         let speed = Rect {
             pos: dvec2(rect.pos.x + rect.size.x - SPEED_WIDTH, rect.pos.y),

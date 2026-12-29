@@ -33,6 +33,8 @@ script_mod! {
         path: ""
         full: false
         tile: false
+        draw_words.color: #x3B4A5E
+        draw_words.text_style: theme.font_regular{font_size: 12}
         draw_bg +: {
             picture: texture_2d(float)
             // The part of the picture that is shown, from its middle.
@@ -58,6 +60,8 @@ const FULL_PIXELS: u32 = 2560;
 const CHAT_SIZE: DVec2 = DVec2 { x: 260.0, y: 320.0 };
 const LOADING_SIZE: DVec2 = DVec2 { x: 220.0, y: 165.0 };
 const MIN_SIDE: f64 = 72.0;
+/// Around the words in place of a broken picture.
+const WORDS_BESIDE: f64 = 12.0;
 /// Points a finger moves to get to the next photo.
 const SWIPE: f64 = 50.0;
 /// Photos kept ready; the ones not drawn for longest go first. More than a tall screen shows.
@@ -139,6 +143,10 @@ impl Photos {
         None
     }
 
+    fn failed(&self, key: &Key) -> bool {
+        self.kept.get(key).is_some_and(|k| matches!(k.state, State::Failed))
+    }
+
     fn take_done(&mut self, cx: &mut Cx) -> bool {
         let mut any = false;
         while let Some((key, photo)) = self.done.as_ref().and_then(|d| d.try_recv().ok()) {
@@ -205,6 +213,9 @@ pub struct ChatPhoto {
     #[redraw]
     #[live]
     draw_bg: DrawQuad,
+    /// Says in place of a broken picture that it can't be shown.
+    #[live]
+    draw_words: DrawText,
     #[live]
     path: String,
     /// Fill the screen instead of a chat bubble.
@@ -219,6 +230,11 @@ pub struct ChatPhoto {
 fn fit(picture: DVec2, space: DVec2, largest_scale: f64) -> DVec2 {
     let scale = (space.x / picture.x).min(space.y / picture.y).min(largest_scale);
     picture * scale
+}
+
+/// `size` around the middle of `rect`, which can be empty.
+fn middle_of(rect: Rect, size: DVec2) -> Rect {
+    Rect { pos: rect.pos + (rect.size - size) * 0.5, size }
 }
 
 /// The part of `picture` that fills `space` without changing its shape.
@@ -313,7 +329,18 @@ impl Widget for ChatPhoto {
         if self.full {
             self.draw_bg.set_uniform(cx, live_id!(radius), &[0.0]);
         }
+        // A picture that can't be read has no size of its own to fill the screen with.
+        let failed = ready.is_none() && PHOTOS.with_borrow(|p| p.failed(&(self.path.clone(), self.full)));
+        let rect = if failed && self.full { middle_of(rect, LOADING_SIZE) } else { rect };
         self.draw_bg.draw_abs(cx, rect);
+        if failed && !self.tile {
+            let place = Walk { abs_pos: Some(rect.pos), ..Walk::fixed(rect.size.x, rect.size.y) };
+            let beside = Inset { left: WORDS_BESIDE, top: WORDS_BESIDE, right: WORDS_BESIDE, bottom: WORDS_BESIDE };
+            let layout = Layout { padding: beside, align: Align { x: 0.5, y: 0.5 }, ..Layout::flow_right_wrap() };
+            cx.begin_turtle(place, layout);
+            self.draw_words.draw_walk(cx, Walk::fill_fit(), Align { x: 0.5, y: 0.0 }, &crate::i18n::tr("err_picture"));
+            cx.end_turtle();
+        }
         DrawStep::done()
     }
 }

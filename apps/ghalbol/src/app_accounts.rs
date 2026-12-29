@@ -57,9 +57,14 @@ impl App {
     }
 }
 
-/// The name and when it was used last: two accounts can have the same name, or none.
+/// The name and when it was used last: two accounts can have the same name, or none. Without a name
+/// the number of contacts helps to tell them apart.
 fn row_text(account: &AccountHere) -> String {
     let when = day_and_clock(&ghalbol_core::i18n::current(), 0, account.used_at_ms);
     let used = i18n::trf("account_used", &[("when", &when)]);
-    if account.name.is_empty() { used } else { format!("{}\n{used}", account.name) }
+    if account.name.is_empty() {
+        format!("{}: {}\n{used}", i18n::tr("contacts"), account.contacts)
+    } else {
+        format!("{}\n{used}", account.name)
+    }
 }

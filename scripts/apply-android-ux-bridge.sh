@@ -165,6 +165,21 @@ edit "$ACTIVITY" "real keys, the release" 'Ghalbol: presses seen here' perl -0pe
 edit "$ACTIVITY" "real keys, the pressed ones" 'HashSet<Integer> mPressedKeys' perl -0pe \
   's{(    \@SuppressWarnings\("deprecation"\)\n    \@Override\n    public boolean onKey\()}{    private final java.util.HashSet<Integer> mPressedKeys = new java.util.HashSet<>();\n\n$1}'
 
+# Enter and Tab are done when they are pressed. Written again on release, Enter left an empty line in the
+# message box after the message had gone.
+# shellcheck disable=SC2016
+edit "$ACTIVITY" "real keys, Enter" '!Character.isISOControl(character)' \
+  sed 's|^            if (character != 0) {$|            if (character != 0 \&\& !Character.isISOControl(character)) {|'
+
+# Before Android 15 the system bars have a colour of their own, read once when the window is made. After a
+# change between light and dark they kept the old one, and over the dark pages (a call, a photo) the light
+# signs stood on a light bar. So it follows the signs: dark signs on the light colour, and the other way.
+# shellcheck disable=SC2016
+edit "$ACTIVITY" "colour of the system bars" 'private void colourSystemBars(' perl -0pe '
+  s{(    private void applySystemBarAppearance\(\) \{\n        Window window = getWindow\(\);\n        if \(window == null\) \{\n            return;\n        \}\n)}{$1        colourSystemBars(window);\n};
+  s{(?=    // Applies the currently desired system-bar icon tint)}{    \@SuppressWarnings("deprecation")\n    private void colourSystemBars(Window window) {\n        android.content.res.Configuration look =\n            new android.content.res.Configuration(getResources().getConfiguration());\n        look.uiMode = (look.uiMode & ~android.content.res.Configuration.UI_MODE_NIGHT_MASK)\n            | (mSystemBarDarkIcons\n                ? android.content.res.Configuration.UI_MODE_NIGHT_NO\n                : android.content.res.Configuration.UI_MODE_NIGHT_YES);\n        int colour = createConfigurationContext(look).getColor(R.color.start_background);\n        window.setStatusBarColor(colour);\n        window.setNavigationBarColor(colour);\n    }\n\n};
+'
+
 # The keyboard before Android 11: with "adjust nothing" the system tells nobody that it is there, so it
 # covers the message box and its closing goes unnoticed. "Pan" reports it, and moves nothing here:
 # the field Android sees is the whole surface, which is taller than the room left.

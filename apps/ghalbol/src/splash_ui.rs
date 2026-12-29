@@ -701,11 +701,10 @@ script_mod! {
                                         align: Align{y: 0.5}
                                         trust_text_lbl := Label{
                                             width: Fill
+                                            flow: Right{wrap: true}
                                             text: "You have not added this person yet."
                                             draw_text.color: look.ink
                                             draw_text.text_style.font_size: 13
-                                            max_lines: 2
-                                            text_overflow: Ellipsis
                                         }
                                         trust_add_button := Quiet{
                                             text: "Add"

@@ -546,6 +546,7 @@ pub struct AccountHere {
     pub public_key_hex: String,
     /// Empty if its owner chose none.
     pub name: String,
+    pub contacts: usize,
     pub used_at_ms: i64,
 }
 
@@ -555,10 +556,16 @@ pub fn other_account_here(app_namespace: &str) -> bool {
         && (crate::storage::has_identity_aside_v1(&cfg(app_namespace)) || super::found_is_left(app_namespace))
 }
 
-fn account_here(ident: &crate::DecryptedIdentity, preferences: &std::path::Path, used_at_ms: i64) -> AccountHere {
+fn account_here(
+    cfg: &crate::StorageConfig,
+    ident: &crate::DecryptedIdentity,
+    preferences: &std::path::Path,
+    used_at_ms: i64,
+) -> AccountHere {
     AccountHere {
         public_key_hex: ident.public_key_hex(),
         name: preferences_v1::display_name_in(preferences, ident).unwrap_or_default(),
+        contacts: crate::contacts_v1::count_for(cfg, ident),
         used_at_ms,
     }
 }
@@ -569,8 +576,9 @@ pub fn other_accounts_with_password(app_namespace: &str, password: &str, error: 
     if error == TOO_MANY {
         return Vec::new();
     }
-    let aside = crate::storage::identities_aside_with_password_v1(&cfg(app_namespace), password).unwrap_or_default();
-    let mut others: Vec<_> = aside.iter().map(|a| account_here(&a.identity, &a.preferences, a.at_ms)).collect();
+    let cfg = cfg(app_namespace);
+    let aside = crate::storage::identities_aside_with_password_v1(&cfg, password).unwrap_or_default();
+    let mut others: Vec<_> = aside.iter().map(|a| account_here(&cfg, &a.identity, &a.preferences, a.at_ms)).collect();
     if let Some(found) = super::found_with_password(app_namespace, password)
         && others.iter().all(|a| a.public_key_hex != found.public_key_hex)
     {
@@ -594,7 +602,7 @@ pub fn accounts_with_password(app_namespace: &str, password: &str) -> Vec<Accoun
         .flatten()
         .and_then(|stored| crate::keystore_v1::unlock_keystore_v1(password, &stored.keystore).ok())
         .zip(preferences_v1::preferences_v1_path(&cfg).ok())
-        .map(|(ident, prefs)| account_here(&ident, &prefs, crate::storage::identity_used_at_v1(&cfg).unwrap_or(0)));
+        .map(|(ident, prefs)| account_here(&cfg, &ident, &prefs, crate::storage::identity_used_at_v1(&cfg).unwrap_or(0)));
     if let Some(here) = here {
         all.retain(|a| a.public_key_hex != here.public_key_hex);
         all.insert(0, here);

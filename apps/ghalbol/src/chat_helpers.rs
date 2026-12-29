@@ -152,6 +152,11 @@ pub(crate) fn format_mmss(ms: u32) -> String {
     format!("{}:{:02}", secs / 60, secs % 60)
 }
 
+/// The length of a voice note, the same as in the chat list (`host::voice_line`): a started second counts.
+pub(crate) fn voice_length(ms: u32) -> String {
+    format_mmss(ms.saturating_add(999).max(1000))
+}
+
 /// Cap user-visible status / error lines so poll and host errors cannot bloat Splash state.
 pub(crate) const MAX_UI_DISPLAY_CHARS: usize = 320;
 
@@ -680,6 +685,14 @@ pub(crate) fn apply_algo_chip_style(cx: &mut Cx, button: &mut WidgetRef, on: boo
 pub(crate) mod bubble_tests {
     use super::{bubble_of, can_fetch, chat_title, earlier_of};
     use ghalbol_core::host::{self, ChatLine, RosterEntry};
+
+    #[test]
+    fn a_voice_note_has_one_length_everywhere() {
+        for ms in [1, 999, 1000, 3000, 3001, 3400, 59_999, 60_000] {
+            let in_list = host::voice_line(ms);
+            assert_eq!(in_list.split(' ').next_back(), Some(super::voice_length(ms).as_str()), "{ms}");
+        }
+    }
 
     #[test]
     fn the_title_names_the_person_written_to() {
