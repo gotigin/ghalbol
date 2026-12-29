@@ -33,13 +33,15 @@ cta_linux_dl	Linux ڈاؤن لوڈ
 invite_eyebrow	GhalBol · دعوت
 invite_band_title	اکہِ لٹہِ سکین کٔرِو. آن لائن آسہِ تیلہِ جوڑِو.
 invite_step1	GhalBol ہٕنزِ دعوت پؠٹھ پنُن https://ghalbol.com/connect/… لنک یا QR شیئر کٔرِو.
-invite_step2	تِم چھِ یہِ GhalBol منٛز کھولان (یا گوڈٕ Play / Linux پؠٹھ انسٹال کران).
+invite_step2	تِم چھِ یہِ GhalBol منٛز کھولان (یا گوڈٕ Play / Windows/Linux پؠٹھ انسٹال کران).
 invite_step3	ییلہِ دۄشوے پۄہنٛچِتھ ہٮ۪کن، گَل تہٕ کال چھِ جوڑان.
 plat_eyebrow	GhalBol · پلیٹ فارم
-plat_title	از Android تہٕ Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play پؠٹھ GhalBol انسٹال کٔرِو. تصدیق شُدہ App Links چھِ دعوت ییلہِ ممکن آسہِ سیدھے ایپ منٛز کھولان.
 cta_open_play	Play Store کھولِو
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ریلیز آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh.
 names_eyebrow	ناو
@@ -54,7 +56,7 @@ invite_h1	GhalBol پؠٹھ رَلِو
 invite_plain	یہِ دعوت Google Play ہاونہٕ ورٲے اِنسٹال کٔرِو
 invite_come_back	یَتھ صفحَس پؠٹھ واپس یِیِو تہٕ دعوت کھولِو.
 invite_again	چیٹَس منٛز واپس گژھِو تہٕ دعوتَس پؠٹھ دُبارٕ دبٲوِو، یا لنک کاپی کٔرِو تہٕ GhalBol منٛز “شٲمِل گژھِو” منٛز پیسٹ کٔرِو.
-invite_not_here	GhalBol چھُنہٕ وُنہِ یَتھ آلَس پؠٹھ چلان. یہِ دعوت کھولِو Android فونَس یا Linux کمپیوٹرَس پؠٹھ.
+invite_not_here	GhalBol چھُنہٕ وُنہِ یَتھ آلَس پؠٹھ چلان. یہِ دعوت کھولِو Android فونَس یا Windows/Linux کمپیوٹرَس پؠٹھ.
 invite_open	GhalBol منٛز کھولِو
 copy_web	ویب لنک کاپی کٔرِو
 invite_install	ایپ انسٹال کٔرِو

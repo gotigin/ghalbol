@@ -33,13 +33,15 @@ cta_linux_dl	Linux niðurhal
 invite_eyebrow	GhalBol · Boð
 invite_band_title	Skannaðu einu sinni. Tengstu þegar þú ert á netinu.
 invite_step1	Deildu tenglinum https://ghalbol.com/connect/… eða QR úr Boði í GhalBol.
-invite_step2	Þau opna hann í GhalBol (eða setja fyrst upp úr Play / Linux).
+invite_step2	Þau opna hann í GhalBol (eða setja fyrst upp úr Play / Windows/Linux).
 invite_step3	Þegar bæði eru aðgengileg tengjast spjall og símtöl.
 plat_eyebrow	GhalBol · Vettvangar
-plat_title	Í dag Android og Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Settu upp GhalBol úr Play. Staðfest App Links opna boð beint í forritinu þegar hægt er.
 cta_open_play	Opna Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Afþjappaðu útgáfusafninu, svo ./install.sh (á hvern notanda) eða ./run.sh til að prófa á staðnum.
 names_eyebrow	Nöfn
@@ -54,7 +56,7 @@ invite_h1	Taktu þátt í GhalBol
 invite_plain	Setja upp án þess að sýna Google Play þetta boð
 invite_come_back	Komdu aftur á þessa síðu og opnaðu boðið.
 invite_again	Farðu aftur í spjallið og ýttu aftur á boðið, eða afritaðu tengilinn og límdu hann í GhalBol undir “Tengjast”.
-invite_not_here	GhalBol virkar ekki enn á þessu tæki. Opnaðu þetta boð í Android-síma eða Linux-tölvu.
+invite_not_here	GhalBol virkar ekki enn á þessu tæki. Opnaðu þetta boð í Android-síma eða Windows/Linux-tölvu.
 invite_open	Opna í GhalBol
 copy_web	Afrita vefstengil
 invite_install	Setja upp forritið

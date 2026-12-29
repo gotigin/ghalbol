@@ -33,13 +33,15 @@ cta_linux_dl	Tải Linux
 invite_eyebrow	GhalBol · Lời mời
 invite_band_title	Quét một lần. Nối khi đang trực tuyến.
 invite_step1	Chia sẻ liên kết https://ghalbol.com/connect/… hoặc QR từ Lời mời trong GhalBol.
-invite_step2	Người kia mở trong GhalBol (hoặc cài trước từ Play hoặc Linux).
+invite_step2	Người kia mở trong GhalBol (hoặc cài trước từ Play hoặc Windows/Linux).
 invite_step3	Khi cả hai tới được, trò chuyện và cuộc gọi nối.
 plat_eyebrow	GhalBol · Nền tảng
-plat_title	Hôm nay là Android và Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Cài GhalBol từ Play. App Links đã xác minh mở lời mời thẳng vào ứng dụng khi có thể.
 cta_open_play	Mở Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Giải nén kho phát hành, rồi ./install.sh (theo người dùng) hoặc ./run.sh để thử tại chỗ.
 names_eyebrow	Tên
@@ -54,7 +56,7 @@ invite_h1	Tham gia trên GhalBol
 invite_plain	Cài đặt mà không cho Google Play thấy lời mời này
 invite_come_back	Quay lại trang này và mở lời mời.
 invite_again	Quay lại cuộc trò chuyện và chạm vào lời mời lần nữa, hoặc sao chép liên kết rồi dán vào GhalBol ở mục “Tham gia”.
-invite_not_here	GhalBol chưa chạy được trên thiết bị này. Hãy mở lời mời này trên điện thoại Android hoặc máy tính Linux.
+invite_not_here	GhalBol chưa chạy được trên thiết bị này. Hãy mở lời mời này trên điện thoại Android hoặc máy tính Windows/Linux.
 invite_open	Mở trong GhalBol
 copy_web	Sao chép liên kết web
 invite_install	Cài ứng dụng

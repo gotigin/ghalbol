@@ -33,13 +33,15 @@ cta_linux_dl	Muat turun Linux
 invite_eyebrow	GhalBol · Jemputan
 invite_band_title	Imbas sekali. Sambung apabila dalam talian.
 invite_step1	Kongsi pautan https://ghalbol.com/connect/… atau QR daripada Jemput dalam GhalBol.
-invite_step2	Mereka membukanya dalam GhalBol (atau memasang dahulu daripada Play atau Linux).
+invite_step2	Mereka membukanya dalam GhalBol (atau memasang dahulu daripada Play atau Windows/Linux).
 invite_step3	Apabila kedua-duanya boleh dihubungi, sembang dan panggilan bersambung.
 plat_eyebrow	GhalBol · Platform
-plat_title	Hari ini Android dan Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Pasang GhalBol daripada Play. App Links yang disahkan membuka jemputan terus ke dalam aplikasi apabila boleh.
 cta_open_play	Buka Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Ekstrak arkib keluaran, kemudian ./install.sh (setiap pengguna) atau ./run.sh untuk mencuba di tempat.
 names_eyebrow	Nama
@@ -54,7 +56,7 @@ invite_h1	Sertai di GhalBol
 invite_plain	Pasang tanpa menunjukkan jemputan ini kepada Google Play
 invite_come_back	Kembali ke halaman ini dan buka jemputan.
 invite_again	Kembali ke sembang dan ketik jemputan sekali lagi, atau salin pautan dan tampal di GhalBol pada “Sertai”.
-invite_not_here	GhalBol belum berfungsi pada peranti ini. Buka jemputan ini pada telefon Android atau komputer Linux.
+invite_not_here	GhalBol belum berfungsi pada peranti ini. Buka jemputan ini pada telefon Android atau komputer Windows/Linux.
 invite_open	Buka dalam GhalBol
 copy_web	Salin pautan web
 invite_install	Pasang aplikasi

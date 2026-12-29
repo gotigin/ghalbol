@@ -33,13 +33,15 @@ cta_linux_dl	Linux ডাউনলোড
 invite_eyebrow	GhalBol · আমন্ত্রণ
 invite_band_title	একবার স্ক্যান খা. অনলাইন হলে জোড়.
 invite_step1	GhalBol নি আমন্ত্রণ থাং https://ghalbol.com/connect/… লিঙ্ক নংগা QR ভাগ খা.
-invite_step2	বোরো উহা GhalBol ও খুলে (নংগা আগে Play / Linux থাং ইনস্টল খা).
+invite_step2	বোরো উহা GhalBol ও খুলে (নংগা আগে Play / Windows/Linux থাং ইনস্টল খা).
 invite_step3	দুই জন পৌঁছালে কথা বই কল জোড়ে.
 plat_eyebrow	GhalBol · মঞ্চ
-plat_title	আজ Android বই Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play থাং GhalBol ইনস্টল খা. যাচাই App Links আমন্ত্রণ সম্ভব হলে সরাসরি অ্যাপও খুলে.
 cta_open_play	Play Store খুল
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	রিলিজ আর্কাইভ খুল, উত্তরে ./install.sh (প্রতি ব্যবহারকারী) নংগা জাগাও চেষ্টা লাগি ./run.sh.
 names_eyebrow	নাম
@@ -54,7 +56,7 @@ invite_h1	GhalBol ও জোড়
 invite_plain	অ আমন্ত্রণন' Google Play ন' ফুনুকয়াখে ইনস্টল খালাইদি
 invite_come_back	অ পাতাঅ কিফিলই ফাইদি তেই আমন্ত্রণ খুলদি.
 invite_again	চ্যাটঅ কিফিলই থাংগই আমন্ত্রণন' তেইব' তকদি, এবা লিঙ্ক কপি খালাই GhalBol অ “জরা খালাইদি” অ পেস্ট খালাইদি.
-invite_not_here	GhalBol তাবুক অ ডিভাইসঅ চলিয়া. অ আমন্ত্রণন' Android ফোন এবা Linux কম্পিউটারঅ খুলদি.
+invite_not_here	GhalBol তাবুক অ ডিভাইসঅ চলিয়া. অ আমন্ত্রণন' Android ফোন এবা Windows/Linux কম্পিউটারঅ খুলদি.
 invite_open	GhalBol ও খুল
 copy_web	ওয়েব লিঙ্ক কপি খা
 invite_install	অ্যাপ ইনস্টল খা

@@ -33,13 +33,15 @@ cta_linux_dl	Tniżżil ta' Linux
 invite_eyebrow	GhalBol · Stediniet
 invite_band_title	Skennja darba. Ikkonnettja meta tkun online.
 invite_step1	Aqsam il-ħolqa https://ghalbol.com/connect/… jew il-QR minn Stedina f'GhalBol.
-invite_step2	Jiftħuha f'GhalBol (jew jinstallaw l-ewwel minn Play / Linux).
+invite_step2	Jiftħuha f'GhalBol (jew jinstallaw l-ewwel minn Play / Windows/Linux).
 invite_step3	Meta t-tnejn ikunu jistgħu jintlaħqu, iċ-chat u s-sejħiet jikkonnettjaw.
 plat_eyebrow	GhalBol · Pjattaformi
-plat_title	Illum Android u Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Installa GhalBol minn Play. App Links ivverifikati jiftħu l-istediniet dritt fl-app meta jkun possibbli.
 cta_open_play	Iftaħ Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Oħroġ l-arkivju tar-rilaxx, imbagħad ./install.sh (għal kull utent) jew ./run.sh biex tipprovaha fil-post.
 names_eyebrow	Ismijiet
@@ -54,7 +56,7 @@ invite_h1	Ingħaqad ma' GhalBol
 invite_plain	Installa mingħajr ma turi din l-istedina lil Google Play
 invite_come_back	Erġa' lura f'din il-paġna u iftaħ l-istedina.
 invite_again	Erġa' lura fiċ-chat u erġa' agħfas l-istedina, jew ikkopja l-ħolqa u waħħalha f'GhalBol taħt “Ingħaqad”.
-invite_not_here	GhalBol għadu ma jaħdimx fuq dan l-apparat. Iftaħ din l-istedina fuq telefon Android jew kompjuter Linux.
+invite_not_here	GhalBol għadu ma jaħdimx fuq dan l-apparat. Iftaħ din l-istedina fuq telefon Android jew kompjuter Windows/Linux.
 invite_open	Iftaħ f'GhalBol
 copy_web	Ikkopja l-ħolqa tal-web
 invite_install	Installa l-app

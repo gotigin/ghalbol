@@ -33,13 +33,15 @@ cta_linux_dl	ດາວ​ໂຫຼດ Linux
 invite_eyebrow	GhalBol · ຄຳ​ເຊີນ
 invite_band_title	ສະ​ແກນ​ຄັ້ງ​ດຽວ. ເຊື່ອມ​ເມື່ອ​ອອນ​ລາຍ.
 invite_step1	ແບ່ງປັນ​ລິ້ງ https://ghalbol.com/connect/… ຫຼື QR ຂອງ​ທ່ານ​ຈາກ​ຄຳ​ເຊີນ​ໃນ GhalBol.
-invite_step2	ພວກເຂົາ​ເປີດ​ມັນ​ໃນ GhalBol (ຫຼື​ຕິດຕັ້ງ​ຈາກ Play / Linux ກ່ອນ).
+invite_step2	ພວກເຂົາ​ເປີດ​ມັນ​ໃນ GhalBol (ຫຼື​ຕິດຕັ້ງ​ຈາກ Play / Windows/Linux ກ່ອນ).
 invite_step3	ເມື່ອ​ທັງສອງ​ເຂົ້າເຖິງ​ໄດ້, ສົນທະນາ​ແລະ​ການ​ໂທ​ເຊື່ອມ.
 plat_eyebrow	GhalBol · ແພລດຟອມ
-plat_title	ມື້ນີ້ Android ແລະ Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	ຕິດຕັ້ງ GhalBol ຈາກ Play. App Links ທີ່​ກວດ​ແລ້ວ​ເປີດ​ຄຳ​ເຊີນ​ຊື່ໆ​ເຂົ້າ​ແອັບ​ເມື່ອ​ໄດ້.
 cta_open_play	ເປີດ Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ແຕກ​ແຟ້ມ​ປ່ອຍ, ແລ້ວ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.
 names_eyebrow	ຊື່
@@ -54,7 +56,7 @@ invite_h1	ເຂົ້າຮ່ວມ​ໃນ GhalBol
 invite_plain	ຕິດຕັ້ງ​ໂດຍ​ບໍ່​ສະແດງ​ຄຳ​ເຊີນ​ນີ້​ໃຫ້ Google Play
 invite_come_back	ກັບ​ມາ​ໜ້າ​ນີ້ ແລ້ວ​ເປີດ​ຄຳ​ເຊີນ.
 invite_again	ກັບ​ໄປ​ທີ່​ແຊັດ​ແລ້ວ​ແຕະ​ຄຳ​ເຊີນ​ອີກ​ຄັ້ງ ຫຼື​ສຳເນົາ​ລິ້ງ​ແລ້ວ​ວາງ​ໃນ GhalBol ທີ່ “ເຂົ້າຮ່ວມ”.
-invite_not_here	GhalBol ຍັງ​ໃຊ້​ໃນ​ອຸປະກອນ​ນີ້​ບໍ່​ໄດ້. ເປີດ​ຄຳ​ເຊີນ​ນີ້​ໃນ​ໂທລະສັບ Android ຫຼື​ຄອມພິວເຕີ Linux.
+invite_not_here	GhalBol ຍັງ​ໃຊ້​ໃນ​ອຸປະກອນ​ນີ້​ບໍ່​ໄດ້. ເປີດ​ຄຳ​ເຊີນ​ນີ້​ໃນ​ໂທລະສັບ Android ຫຼື​ຄອມພິວເຕີ Windows/Linux.
 invite_open	ເປີດ​ໃນ GhalBol
 copy_web	ສຳເນົາ​ລິ້ງ​ເວັບ
 invite_install	ຕິດ​ຕັ້ງ​ແອັບ

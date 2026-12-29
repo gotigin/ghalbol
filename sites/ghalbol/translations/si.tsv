@@ -33,13 +33,15 @@ cta_linux_dl	Linux බාගැනීම
 invite_eyebrow	GhalBol · ආරාධනා
 invite_band_title	එක් වරක් ස්කෑන් කරන්න. මාර්ගගත වූ විට සම්බන්ධ වන්න.
 invite_step1	GhalBol ආරාධනාවෙන් https://ghalbol.com/connect/… සබැඳිය හෝ QR බෙදා ගන්න.
-invite_step2	ඔවුන් එය GhalBol හි විවෘත කරයි (හෝ පළමුව Play / Linux වෙතින් ස්ථාපනය කරයි).
+invite_step2	ඔවුන් එය GhalBol හි විවෘත කරයි (හෝ පළමුව Play / Windows/Linux වෙතින් ස්ථාපනය කරයි).
 invite_step3	දෙදෙනාම ළඟා විය හැකි විට කතාබහ සහ ඇමතුම් සම්බන්ධ වේ.
 plat_eyebrow	GhalBol · වේදිකා
-plat_title	අද Android සහ Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play වෙතින් GhalBol ස්ථාපනය කරන්න. සත්‍යාපිත App Links ආරාධනා හැකි විට කෙලින්ම යෙදුමේ විවෘත කරයි.
 cta_open_play	Play Store විවෘත කරන්න
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	නිකුතු සංරක්ෂිතය ගලවා, පසුව ./install.sh (පරිශීලකයෙකුට) හෝ එම ස්ථානයේ උත්සාහයට ./run.sh.
 names_eyebrow	නම්
@@ -54,7 +56,7 @@ invite_h1	GhalBol වෙත එක්වන්න
 invite_plain	මෙම ආරාධනාව Google Play වෙත නොපෙන්වා ස්ථාපනය කරන්න
 invite_come_back	මෙම පිටුවට ආපසු පැමිණ ආරාධනාව විවෘත කරන්න.
 invite_again	කතාබහට ආපසු ගොස් ආරාධනාව නැවත තට්ටු කරන්න, නැතහොත් සබැඳිය පිටපත් කර GhalBol හි “සම්බන්ධ වන්න” තුළ අලවන්න.
-invite_not_here	GhalBol තවම මෙම උපාංගයේ ක්‍රියා නොකරයි. මෙම ආරාධනාව Android දුරකථනයක හෝ Linux පරිගණකයක විවෘත කරන්න.
+invite_not_here	GhalBol තවම මෙම උපාංගයේ ක්‍රියා නොකරයි. මෙම ආරාධනාව Android දුරකථනයක හෝ Windows/Linux පරිගණකයක විවෘත කරන්න.
 invite_open	GhalBol හි විවෘත කරන්න
 copy_web	වෙබ් සබැඳිය පිටපත් කරන්න
 invite_install	යෙදුම ස්ථාපනය කරන්න

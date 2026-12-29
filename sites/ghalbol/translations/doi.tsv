@@ -33,13 +33,15 @@ cta_linux_dl	Linux डाउनलोड
 invite_eyebrow	GhalBol · नेउता
 invite_band_title	इक बरी स्कैन करो. ऑनलाइन होण उप्पर जुड़ो.
 invite_step1	GhalBol दे नेउते थमां https://ghalbol.com/connect/… लिंक जां QR वंडो.
-invite_step2	ओह् GhalBol च खोलदे न (जां पैह्‌लें Play / Linux थमां इंस्टॉल करदे न).
+invite_step2	ओह् GhalBol च खोलदे न (जां पैह्‌लें Play / Windows/Linux थमां इंस्टॉल करदे न).
 invite_step3	दोनें पहुँच च होण उप्पर गल्ल ते कॉल जुड़दे न.
 plat_eyebrow	GhalBol · मंच
-plat_title	अज्ज Android ते Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play थमां GhalBol इंस्टॉल करो. जांचे गे App Links नेउते गी मुमकिन होण उप्पर सीधे ऐप च खोलदे न.
 cta_open_play	Play Store खोलो
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	रिलीज अभिलेख कड्ढो, फ्ही ./install.sh (हर प्रयोक्ता आस्तै) जां जगह उप्पर कोशिश आस्तै ./run.sh.
 names_eyebrow	नां
@@ -54,7 +56,7 @@ invite_h1	GhalBol च जुड़ो
 invite_plain	एह् नेउता Google Play गी दस्से बगैर इंस्टॉल करो
 invite_come_back	इस पन्ने पर वापस आओ ते नेउता खोलो.
 invite_again	चैट च वापस जाइयै नेउते गी फ्ही दबाओ, जां लिंक कॉपी करियै GhalBol च “जुड़ो” च चिपकाओ.
-invite_not_here	GhalBol अजें इस डिवाइस पर नेईं चलदा. एह् नेउता Android फोन जां Linux कंप्यूटर पर खोलो.
+invite_not_here	GhalBol अजें इस डिवाइस पर नेईं चलदा. एह् नेउता Android फोन जां Windows/Linux कंप्यूटर पर खोलो.
 invite_open	GhalBol च खोलो
 copy_web	वेब लिंक कॉपी करो
 invite_install	ऐप इंस्टॉल करो

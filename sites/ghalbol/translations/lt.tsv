@@ -33,13 +33,15 @@ cta_linux_dl	Linux atsisiuntimas
 invite_eyebrow	GhalBol · Kvietimai
 invite_band_title	Nuskaitykite kartą. Prisijunkite, kai esate tinkle.
 invite_step1	Pasidalykite nuoroda https://ghalbol.com/connect/… arba QR iš Kvietimo programoje GhalBol.
-invite_step2	Jie atidaro ją GhalBol (arba pirmiausia įdiegia iš Play / Linux).
+invite_step2	Jie atidaro ją GhalBol (arba pirmiausia įdiegia iš Play / Windows/Linux).
 invite_step3	Kai abu pasiekiami, pokalbis ir skambučiai susijungia.
 plat_eyebrow	GhalBol · Platformos
-plat_title	Šiandien Android ir Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Įdiekite GhalBol iš Play. Patvirtintos App Links atidaro kvietimus tiesiai programoje, kai galima.
 cta_open_play	Atidaryti Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Išpakuokite laidos archyvą, tada ./install.sh (vienam naudotojui) arba ./run.sh, kad išbandytumėte vietoje.
 names_eyebrow	Pavadinimai
@@ -54,7 +56,7 @@ invite_h1	Prisijunkite prie GhalBol
 invite_plain	Įdiegti nerodant šio kvietimo „Google Play“
 invite_come_back	Grįžkite į šį puslapį ir atidarykite kvietimą.
 invite_again	Grįžkite į pokalbį ir vėl palieskite kvietimą arba nukopijuokite nuorodą ir įklijuokite ją „GhalBol“ skiltyje “Prisijungti”.
-invite_not_here	GhalBol šiame įrenginyje dar neveikia. Atidarykite šį kvietimą Android telefone arba Linux kompiuteryje.
+invite_not_here	GhalBol šiame įrenginyje dar neveikia. Atidarykite šį kvietimą Android telefone arba Windows/Linux kompiuteryje.
 invite_open	Atidaryti GhalBol
 copy_web	Kopijuoti žiniatinklio nuorodą
 invite_install	Įdiegti programą

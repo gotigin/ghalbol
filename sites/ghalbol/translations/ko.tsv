@@ -33,13 +33,15 @@ cta_linux_dl	Linux 다운로드
 invite_eyebrow	GhalBol · 초대
 invite_band_title	한 번 스캔. 온라인일 때 연결.
 invite_step1	GhalBol의 초대에서 https://ghalbol.com/connect/… 링크나 QR을 공유하세요.
-invite_step2	상대는 GhalBol에서 엽니다(또는 먼저 Play나 Linux에서 설치합니다).
+invite_step2	상대는 GhalBol에서 엽니다(또는 먼저 Play나 Windows/Linux에서 설치합니다).
 invite_step3	둘 다 닿으면 채팅과 통화가 연결됩니다.
 plat_eyebrow	GhalBol · 플랫폼
-plat_title	오늘은 Android와 Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play에서 GhalBol을 설치하세요. 확인된 App Links는 가능할 때 초대를 앱으로 바로 엽니다.
 cta_open_play	Play 스토어 열기
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	릴리스 압축을 푼 다음 ./install.sh(사용자별) 또는 ./run.sh로 그 자리에서 시험하세요.
 names_eyebrow	이름
@@ -54,7 +56,7 @@ invite_h1	GhalBol에 참여
 invite_plain	이 초대를 Google Play에 보이지 않고 설치
 invite_come_back	이 페이지로 돌아와 초대를 여세요.
 invite_again	채팅으로 돌아가 초대를 다시 누르거나, 링크를 복사해 GhalBol의 “참여”에 붙여 넣으세요.
-invite_not_here	GhalBol은 아직 이 기기에서 실행되지 않습니다. 이 초대를 Android 휴대전화나 Linux 컴퓨터에서 여세요.
+invite_not_here	GhalBol은 아직 이 기기에서 실행되지 않습니다. 이 초대를 Android 휴대전화나 Windows/Linux 컴퓨터에서 여세요.
 invite_open	GhalBol에서 열기
 copy_web	웹 링크 복사
 invite_install	앱 설치

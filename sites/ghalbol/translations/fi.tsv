@@ -33,13 +33,15 @@ cta_linux_dl	Linux-lataus
 invite_eyebrow	GhalBol · Kutsut
 invite_band_title	Skannaa kerran. Yhdistä kun olet verkossa.
 invite_step1	Jaa linkkisi https://ghalbol.com/connect/… tai QR kutsusta GhalBolissa.
-invite_step2	Toinen avaa sen GhalBolissa (tai asentaa ensin Playsta tai Linuxista).
+invite_step2	Toinen avaa sen GhalBolissa (tai asentaa ensin Playsta tai Windows/Linuxista).
 invite_step3	Kun molemmat ovat tavoitettavissa, keskustelu ja puhelut yhdistyvät.
 plat_eyebrow	GhalBol · Alustat
-plat_title	Tänään Android ja Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Asenna GhalBol Playsta. Vahvistetut App Links avaavat kutsut suoraan sovellukseen kun se on mahdollista.
 cta_open_play	Avaa Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Pura julkaisuarkisto, sitten ./install.sh (käyttäjää kohti) tai ./run.sh kokeillaksesi paikallaan.
 names_eyebrow	Nimet
@@ -54,7 +56,7 @@ invite_h1	Liity GhalBoliin
 invite_plain	Asenna näyttämättä tätä kutsua Google Playlle
 invite_come_back	Palaa tälle sivulle ja avaa kutsu.
 invite_again	Palaa keskusteluun ja napauta kutsua uudelleen, tai kopioi linkki ja liitä se GhalBolissa kohtaan “Liity”.
-invite_not_here	GhalBol ei vielä toimi tällä laitteella. Avaa tämä kutsu Android-puhelimella tai Linux-tietokoneella.
+invite_not_here	GhalBol ei vielä toimi tällä laitteella. Avaa tämä kutsu Android-puhelimella tai Windows/Linux-tietokoneella.
 invite_open	Avaa GhalBolissa
 copy_web	Kopioi verkkolinkki
 invite_install	Asenna sovellus

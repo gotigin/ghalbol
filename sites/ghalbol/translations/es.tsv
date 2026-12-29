@@ -33,13 +33,15 @@ cta_linux_dl	Descarga para Linux
 invite_eyebrow	GhalBol · Invitaciones
 invite_band_title	Un escaneo. Conexión cuando haya internet.
 invite_step1	Comparte tu enlace https://ghalbol.com/connect/… o el QR desde Invitar en GhalBol.
-invite_step2	La otra persona lo abre en GhalBol (o instala antes desde Play o Linux).
+invite_step2	La otra persona lo abre en GhalBol (o instala antes desde Play o Windows/Linux).
 invite_step3	Cuando los dos están al alcance, el chat y las llamadas se conectan.
 plat_eyebrow	GhalBol · Plataformas
-plat_title	Hoy Android y Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Instala GhalBol desde Play. Los App Links verificados abren las invitaciones directo en la app cuando se puede.
 cta_open_play	Abrir Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Extrae el archivo de la versión y luego ./install.sh (por usuario) o ./run.sh para probarlo en el lugar.
 names_eyebrow	Nombres
@@ -54,7 +56,7 @@ invite_h1	Únete en GhalBol
 invite_plain	Instalar sin mostrar esta invitación a Google Play
 invite_come_back	Vuelve a esta página y abre la invitación.
 invite_again	Vuelve al chat y toca otra vez la invitación, o copia el enlace y pégalo en GhalBol, en “Unirse”.
-invite_not_here	GhalBol todavía no funciona en este dispositivo. Abre esta invitación en un teléfono Android o un ordenador con Linux.
+invite_not_here	GhalBol todavía no funciona en este dispositivo. Abre esta invitación en un teléfono Android o un ordenador con Windows/Linux.
 invite_open	Abrir en GhalBol
 copy_web	Copiar enlace web
 invite_install	Instalar la app

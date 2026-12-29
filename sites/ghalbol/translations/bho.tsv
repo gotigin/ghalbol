@@ -33,13 +33,15 @@ cta_linux_dl	Linux डाउनलोड
 invite_eyebrow	GhalBol · निमंत्रण
 invite_band_title	एक बेर स्कैन करीं. ऑनलाइन होखला पर जुड़ीं.
 invite_step1	GhalBol के निमंत्रण से https://ghalbol.com/connect/… लिंक वा QR बाँटीं.
-invite_step2	ऊ GhalBol में खोले ला (वा पहिले Play / Linux से इंस्टॉल करे ला).
+invite_step2	ऊ GhalBol में खोले ला (वा पहिले Play / Windows/Linux से इंस्टॉल करे ला).
 invite_step3	दुनू पहुँच में होखला पर गप्प आ कॉल जुड़े ला.
 plat_eyebrow	GhalBol · मंच
-plat_title	आज Android आ Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play से GhalBol इंस्टॉल करीं. जाँचल App Links निमंत्रण के संभव होखला पर सीधे ऐप में खोले ला.
 cta_open_play	Play Store खोलीं
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	रिलीज अभिलेख निकालीं, फेर ./install.sh (हर प्रयोक्ता खातिर) वा जगह पर कोशिश खातिर ./run.sh.
 names_eyebrow	नाम सब
@@ -54,7 +56,7 @@ invite_h1	GhalBol में जुड़ीं
 invite_plain	ई निमंत्रण Google Play के देखवले बिना इंस्टॉल करीं
 invite_come_back	एह पन्ना पर वापस आईं आ निमंत्रण खोलीं.
 invite_again	चैट में वापस जाके निमंत्रण फेर से दबाईं, भा लिंक कॉपी क के GhalBol में “जुड़ीं” में चिपकाईं.
-invite_not_here	GhalBol अबहीं एह डिवाइस पर ना चले ला. ई निमंत्रण Android फोन भा Linux कंप्यूटर पर खोलीं.
+invite_not_here	GhalBol अबहीं एह डिवाइस पर ना चले ला. ई निमंत्रण Android फोन भा Windows/Linux कंप्यूटर पर खोलीं.
 invite_open	GhalBol में खोलीं
 copy_web	वेब लिंक कॉपी करीं
 invite_install	ऐप इंस्टॉल करीं

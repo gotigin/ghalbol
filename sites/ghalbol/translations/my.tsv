@@ -33,13 +33,15 @@ cta_linux_dl	Linux ဒေါင်း​လု​ဒ်
 invite_eyebrow	GhalBol · ဖိတ်ကြား​ချက်
 invite_band_title	တစ်​ကြိမ်​စ​ကန်. အွ​န်​လိုင်း​ဖြစ်​လျှင်​ချိတ်.
 invite_step1	GhalBol ဖိတ်ကြား​ချက်​မှ​သင့် https://ghalbol.com/connect/… လင့်​သို့မဟုတ် QR ကို​မျှဝေ​ပါ.
-invite_step2	သူ​တို့​က GhalBol ထဲ​ဖွင့် (သို့မဟုတ်​အ​ရင် Play / Linux မှ​တပ်​ဆင်).
+invite_step2	သူ​တို့​က GhalBol ထဲ​ဖွင့် (သို့မဟုတ်​အ​ရင် Play / Windows/Linux မှ​တပ်​ဆင်).
 invite_step3	နှစ်​ဦး​စလုံး​ရောက်​နိုင်​လျှင်​စကား​နှင့်​ခေါ်​ဆို​မှု​ချိတ်.
 plat_eyebrow	GhalBol · ပလက်ဖောင်း
-plat_title	ယနေ့ Android နှင့် Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play မှ GhalBol တပ်​ဆင်​ပါ. စစ်ဆေး​ပြီး App Links က​ဖိတ်ကြား​ချက်​ကို​ဖြစ်​နိုင်​လျှင်​အ​က်​ပ်​ထဲ​တန်း​ဖွင့်.
 cta_open_play	Play Store ဖွင့်​ပါ
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ထုတ်​မှတ်တမ်း​ကို​ဖြည်, ပြီး ./install.sh (အသုံးပြု​သူ​တစ်​ဦး) သို့မဟုတ်​နေရာ​တွင်​စမ်း​ရန် ./run.sh.
 names_eyebrow	အမည်
@@ -54,7 +56,7 @@ invite_h1	GhalBol တွင်​ပါဝင်​ပါ
 invite_plain	ဤ​ဖိတ်ကြားချက်​ကို Google Play အား​မ​ပြ​ဘဲ​ထည့်သွင်း​ရန်
 invite_come_back	ဤ​စာမျက်နှာ​သို့​ပြန်​လာ​ပြီး​ဖိတ်ကြားချက်​ကို​ဖွင့်​ပါ။
 invite_again	စကားဝိုင်း​သို့​ပြန်​သွား​ပြီး​ဖိတ်ကြားချက်​ကို​ထပ်​နှိပ်​ပါ၊ သို့မဟုတ်​လင့်​ကို​ကူး​ပြီး GhalBol ရှိ “ပါဝင်​ရန်” တွင်​ကပ်​ပါ။
-invite_not_here	GhalBol သည်​ဤ​စက်​တွင်​အလုပ်​မ​လုပ်​သေး​ပါ။ ဤ​ဖိတ်ကြားချက်​ကို Android ဖုန်း​သို့မဟုတ် Linux ကွန်ပျူတာ​တွင်​ဖွင့်​ပါ။
+invite_not_here	GhalBol သည်​ဤ​စက်​တွင်​အလုပ်​မ​လုပ်​သေး​ပါ။ ဤ​ဖိတ်ကြားချက်​ကို Android ဖုန်း​သို့မဟုတ် Windows/Linux ကွန်ပျူတာ​တွင်​ဖွင့်​ပါ။
 invite_open	GhalBol တွင်​ဖွင့်
 copy_web	ဝ​က်​ဘ်​လင့်​ကူး
 invite_install	အ​က်​ပ်​တပ်​ဆင်
