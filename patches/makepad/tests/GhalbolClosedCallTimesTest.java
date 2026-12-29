@@ -117,8 +117,24 @@ final class GhalbolClosedCallTimesTest {
         if (now != 15_000 || looks != 2) {
             throw new AssertionError("looks " + looks + " times, until " + now);
         }
+        // The notice's own time, for phones that delete the alarm: one call, then only for a second one.
+        checkNotice(0, 46_000);
+        checkNotice(20_000, 26_000);
+        checkNotice(46_000, 44_000);
+        if (!GhalbolClosedCallTimes.overWithNotice(146_000, 100_000, 130_000)
+                || !GhalbolClosedCallTimes.overWithNotice(146_000, 100_000, 133_900)
+                || GhalbolClosedCallTimes.overWithNotice(146_000, 100_000, 140_000)) {
+            throw new AssertionError("the notice went by itself: over after one call, not after two");
+        }
         if (!GhalbolClosedCallTimes.another(1_000, 101_000, 101_000, false)) {
             throw new AssertionError("the clock was set back: a new call");
+        }
+    }
+
+    private static void checkNotice(long passed, long want) {
+        long got = GhalbolClosedCallTimes.notice(passed);
+        if (got != want) {
+            throw new AssertionError("a notice after " + passed + " ms stays " + got + ", expected " + want);
         }
     }
 

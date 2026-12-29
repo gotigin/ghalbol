@@ -21,6 +21,16 @@ final class GhalbolClosedCallTimes {
      */
     static final long AT_MOST = 90 * 1000;
 
+    /**
+     * How long a whole call rings, and a second for its last signal being late. Some makers (seen on a
+     * vivo, Android 15) freeze the closed app between two signals and delete its alarms. The notice then
+     * goes by itself after this time.
+     */
+    static final long ONE_CALL = 46 * 1000;
+
+    /** A second notice for less than this is not worth it. */
+    private static final long SHORT = 3 * 1000;
+
     /** This long after the first signal of a declined call, a signal belongs to another one. */
     private static final long DECLINED = 50 * 1000;
 
@@ -47,6 +57,18 @@ final class GhalbolClosedCallTimes {
     /** When the ringing ends if no other signal comes. */
     static long end(long since, long last) {
         return Math.min(last + AFTER_A_SIGNAL, since + AT_MOST);
+    }
+
+    /** How long a notice stays by itself, if it is posted this long after the first signal. */
+    static long notice(long passed) {
+        return passed < ONE_CALL - SHORT
+                ? ONE_CALL - passed
+                : Math.min(ONE_CALL, AT_MOST - passed);
+    }
+
+    /** The notice went by itself. Whether it rang long enough: a second call may have come meanwhile. */
+    static boolean overWithNotice(long now, long since, long last) {
+        return now < last || end(since, last) - now < SHORT;
     }
 
     /**
