@@ -215,18 +215,12 @@ if [[ "${#EXTRA[@]}" -gt 0 ]]; then
   RUSTFLAGS+=" -C link-arg=-Wl,--build-id=sha1"
 fi
 
-# cargo-makepad reads its own options, the signing ones too, only before the command.
 # GHALBOL_ANDROID_ABIS=armv7 or aarch64,armv7,x86_64 for other processors; the store has aarch64 alone.
 ABIS="${GHALBOL_ANDROID_ABIS:-aarch64}"
-cargo makepad android --sdk-path="$SDK_DIR" --abi="$ABIS" "${ID_ARGS[@]}" "${SIGN_ARGS[@]}" "$MODE" -p ghalbol_app "${EXTRA[@]}"
-if [[ "$MODE" == "build" || "$MODE" == "build-aab" ]]; then
-  echo "Finished. Artifacts under target/makepad-android-apk/."
-fi
-
-# The function names for Google Play, to upload beside the bundle: one folder per processor.
+# The function names for Google Play: the whole library, one per processor. They travel in the bundle,
+# where Play finds them by itself, and go to no device. The zip is for a second upload by hand.
+SYMBOL_FILES=()
 if [[ "$MODE" == "build-aab" ]]; then
-  SYMBOLS="$(mktemp -d)"
-  trap 'rm -rf "$SYMBOLS"' EXIT
   for abi in ${ABIS//,/ }; do
     case "$abi" in
       aarch64) triple=aarch64-linux-android folder=arm64-v8a ;;
@@ -234,10 +228,25 @@ if [[ "$MODE" == "build-aab" ]]; then
       x86_64) triple=x86_64-linux-android folder=x86_64 ;;
       *) echo "error: no folder for the symbols of $abi" >&2; exit 1 ;;
     esac
-    mkdir "$SYMBOLS/$folder"
-    cp "$ROOT/target/android/$triple/release/libghalbol_app.so" "$SYMBOLS/$folder/libmakepad.so"
+    SYMBOL_FILES+=("$folder/libmakepad.so.sym:$ROOT/target/android/$triple/release/libghalbol_app.so")
+  done
+  GHALBOL_BUNDLE_METADATA="$(printf 'com.android.tools.build.debugsymbols/%s\n' "${SYMBOL_FILES[@]}")"
+  export GHALBOL_BUNDLE_METADATA
+fi
+# cargo-makepad reads its own options, the signing ones too, only before the command.
+cargo makepad android --sdk-path="$SDK_DIR" --abi="$ABIS" "${ID_ARGS[@]}" "${SIGN_ARGS[@]}" "$MODE" -p ghalbol_app "${EXTRA[@]}"
+if [[ "$MODE" == "build" || "$MODE" == "build-aab" ]]; then
+  echo "Finished. Artifacts under target/makepad-android-apk/."
+fi
+
+if [[ "$MODE" == "build-aab" ]]; then
+  SYMBOLS="$(mktemp -d)"
+  trap 'rm -rf "$SYMBOLS"' EXIT
+  for file in "${SYMBOL_FILES[@]}"; do
+    mkdir "$SYMBOLS/${file%%/*}"
+    cp "${file#*:}" "$SYMBOLS/${file%%/*}/libmakepad.so"
   done
   rm -f "$ROOT/target/native-debug-symbols.zip"
   (cd "$SYMBOLS" && zip -qr "$ROOT/target/native-debug-symbols.zip" .)
-  echo "Function names for Google Play: target/native-debug-symbols.zip."
+  echo "Function names for Google Play: in the bundle, and in target/native-debug-symbols.zip."
 fi
