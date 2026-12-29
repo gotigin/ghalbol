@@ -105,7 +105,8 @@ devices may have been brought together. **All other calls are played exactly as 
 1. **Suspect:** a clear tone holds its pitch, or the last second repeats itself after one lap. While
    the devices are not known to be near, a tone below -10 dB of full scale must last for 1.2 s.
 2. **Prove:** playback moves up by 12 Hz. A whistle moves up again with every lap, because it is our
-   own sound that comes back. Any other tone stays where it is and is left alone for a while. In music
+   own sound that comes back. Near devices need less proof, because a whistle with a long lap comes in
+   short pulses. Any other tone stays where it is and is left alone for a while. In music
    the pauses between tests grow to 40 s.
 3. **Lower:** playback gets 20 dB quieter, and 10 dB more while the whistle does not fade. After 8 s
    the volume comes back by 1 dB per second. If the whistle returns, the wait doubles, up to a minute,
@@ -122,12 +123,12 @@ there.
 Measured in a simulation (both canceller chains, Opus, the real jitter buffer, a call through the
 server, Wi-Fi pauses of 1.8 s every 16 s, rooms with echo and random resonances):
 
-- Distant devices, 3.2 hours of received sound: never lowered. No 12 Hz test in 64 minutes of speech,
-  5 in 32 minutes of music, 11 in 64 minutes of alarms and noises, 12 in 32 minutes of single notes.
+- Distant devices, 4 hours of received sound: never lowered. No 12 Hz test in 64 minutes of speech,
+  5 in 32 minutes of music, 11 in 64 minutes of alarms and noises, 42 in 80 minutes of single notes.
   Each takes about two seconds.
 - Near devices that both hear speech were all recognized, usually after 5 to 10 s, some after 20 s.
-- Near devices, speaker turned up during the talk: 5 to 6 s of whistle in 35 s instead of 22 to 25 s,
-  also when only one of the two is loud.
+- Near devices, speaker turned up during the talk: about 4 s of whistle in 35 s instead of 21 to 23 s,
+  also when only one of the two is loud. High whistles that pulse: about 1 s in 18 s instead of 8 to 10 s.
 - **Limit:** near devices that are not in one network (one on mobile data, or a call through the
   server) are protected only once they were recognized as near. A whistle that begins before anybody
   has spoken goes on as it did without the guard.

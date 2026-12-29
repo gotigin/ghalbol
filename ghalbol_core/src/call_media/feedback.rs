@@ -346,11 +346,16 @@ impl FeedbackGuard {
                 suspect.lap = lap;
             }
             let short = frames >= 14.max(lap * 7 / 10) && share >= 0.55;
-            let long = frames >= 30.max(2 * lap) && share >= 0.33 && hz >= LOW_HZ;
+            let long = frames >= 30.max(lap) && share >= 0.33 && hz >= LOW_HZ;
             let known = self.near.is_some_and(|near| near.abs_diff(lap) <= 2)
                 && frames >= 10
                 && share >= 0.45;
-            if short || long || known {
+            // Whistles often pulse, and then a lap holds only some frames of them.
+            let pulsing = self.nearness.get() == Nearness::Near
+                && hz >= LOW_HZ
+                && frames >= 10.max(lap * 2 / 5)
+                && share >= 0.5;
+            if short || long || known || pulsing {
                 return self.found(hz, lap);
             }
         }
@@ -864,6 +869,30 @@ mod tests {
             );
             assert_eq!(loud_frames(&with[400..]), 0, "gain {gain}: it goes on");
         }
+    }
+
+    /// With a long lap, the whistle is one short burst that goes round.
+    #[test]
+    fn a_whistle_that_pulses_stops() {
+        const LONG_LAP: usize = 30;
+        let mut guard = FeedbackGuard::new();
+        guard.nearness = NearnessCheck::near();
+        let mut under_way: VecDeque<Vec<i16>> = (0..LONG_LAP * FRAME_SAMPLES)
+            .map(|n| {
+                let on = n < 12 * FRAME_SAMPLES;
+                (sine(n, 4_900.0) * if on { 6_000.0 } else { 0.0 }) as i16
+            })
+            .collect::<Vec<_>>()
+            .chunks(FRAME_SAMPLES)
+            .map(<[i16]>::to_vec)
+            .collect();
+        let lowered = (0..8 * FRAMES_PER_S).find(|_| {
+            let mut pcm = under_way.pop_front().unwrap();
+            guard.on_playout(&mut pcm);
+            under_way.push_back(pcm);
+            guard.cut > 0.0
+        });
+        assert!(lowered.is_some(), "it goes on");
     }
 
     #[test]

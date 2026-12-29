@@ -94,6 +94,14 @@ impl NearnessCheck {
         }
     }
 
+    #[cfg(test)]
+    pub(super) fn near() -> Self {
+        Self {
+            nearness: Nearness::Near,
+            ..Self::new()
+        }
+    }
+
     pub(super) fn get(&self) -> Nearness {
         self.nearness
     }
