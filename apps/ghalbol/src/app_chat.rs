@@ -900,6 +900,10 @@ impl App {
             // A chat that was loaded while it was hidden (after a lock) is not at its end.
             self.show_newest(cx);
             self.record_hub_nav();
+        } else if peer_changed {
+            // Another chat in the place of the last one: Back leads to the list as before.
+            self.show_newest(cx);
+            self.hub_history.replace_top(self.hub_snapshot());
         }
     }
 
@@ -1700,26 +1704,74 @@ impl App {
         self.ui.widget(cx, ids!(scan_preview)).redraw(cx);
     }
 
-    /// After a successful invite accept, land on Chats with the new room open.
-    /// The chat whose notice was tapped.
+    /// The chat whose notice was tapped, whatever stands on the screen now.
     pub(crate) fn open_tapped_chat(&mut self, cx: &mut Cx) {
         if self.only_chat {
             return;
         }
-        if let Some(peer) = host::take_tapped_chat(&self.namespace) {
-            if !self.page.is_empty() {
-                self.close_sheet(cx);
-            }
-            self.open_joined_peer_chat(cx, &peer);
+        let Some(tapped) = host::take_tapped_notice(&self.namespace) else {
+            return;
+        };
+        // First, or its new messages would count as read while the screen changes.
+        if !matches!(&tapped, host::Tapped::Chat(peer) if peer_public_key_eq(peer, &self.open_peer)) {
+            self.leave_open_chat(cx);
+        }
+        self.uncover_chats(cx);
+        match tapped {
+            host::Tapped::Chat(peer) => self.open_joined_peer_chat(cx, &peer),
+            host::Tapped::Chats => self.show_chat_list(cx),
         }
     }
 
+    /// Away with all that covers the chats: a page, a photo, the camera, files that were about to be
+    /// sent, a menu. A call goes on as a small window.
+    fn uncover_chats(&mut self, cx: &mut Cx) {
+        // It has to be answered first, and the chat is behind it.
+        let rings = self.call_covers_app() && self.call.view.phase == host::CallPhase::Incoming;
+        if !self.page.is_empty() {
+            self.close_sheet(cx);
+        }
+        self.set_chat_menu_open(cx, false);
+        self.drop_files_to_send(cx);
+        self.leave_call_that_is_over(cx);
+        self.set_screen(cx, "hub");
+        if rings {
+            self.open_call(cx);
+        }
+    }
+
+    fn show_chat_list(&mut self, cx: &mut Cx) {
+        self.leave_open_chat(cx);
+        self.set_hub_tab(cx, 0);
+        script_eval!(cx, { mod.state.selected_pk = "" });
+        host::set_open_room(None);
+        self.narrow_show_room = false;
+        self.roster_ver = u64::MAX;
+        self.refresh_roster(cx);
+        self.apply_shell_layout(cx);
+        self.hub_history.replace_top(self.hub_snapshot());
+    }
+
+    /// Before another chat is opened from outside the list: showing the chats opens the one that was
+    /// open last.
+    fn leave_open_chat(&mut self, cx: &mut Cx) {
+        if !self.open_peer.is_empty() {
+            self.leave_messages(cx);
+            self.change_draft(cx, "");
+            self.set_open_peer(cx, String::new());
+        }
+    }
+
+    /// Land on Chats with this room open: after an accepted invitation, or a tap on a notice.
     pub(crate) fn open_joined_peer_chat(&mut self, cx: &mut Cx, pk: &str) {
         if self.only_chat {
             return;
         }
-        self.set_hub_tab(cx, 0);
         let pk = canonical_peer_key(pk);
+        if pk != self.open_peer {
+            self.leave_open_chat(cx);
+        }
+        self.set_hub_tab(cx, 0);
         script_eval!(cx, { mod.state.selected_pk = #(pk.clone()) });
         self.open_chat(cx, &pk);
     }

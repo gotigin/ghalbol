@@ -114,6 +114,9 @@ before() {
   '
 }
 
+# A window that is made again must not open the chat of an old tap.
+edit "$ACTIVITY" "old tap on a notice" '        GhalbolChatNotices.windowMade(this, savedInstanceState);' \
+  sed 's|^        super\.onCreate(savedInstanceState);$|&\n        GhalbolChatNotices.windowMade(this, savedInstanceState);|'
 after_back MakepadActivity-move-task-back.java 'public void moveTaskToBackFromNative()'
 # One half in MakepadSurface (its fields are private), one in the activity.
 before '    // Configure keyboard settings - called from Rust' MakepadSurface-leave-secret-field.java \
@@ -210,10 +213,10 @@ grep -B1 -xF -- "$COVER_JOINS" "$WORK/$ACTIVITY" | grep -qxF '        mSurfaceCo
 
 # Whole files (first start, fingerprint, restart notice, call page and its swipe, background service, power saving,
 # wake-up signal, link of the installation, newer version, backup agent, answer to a notice, key store,
-# start without a window, call to a closed account),
+# start without a window, call to a closed account, what a tap on a notice opens),
 # and their names in cargo-makepad's fixed list of Java sources.
 registered=""
-for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolCallSwipe GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolSpeech GhalbolDeviceKey GhalbolStart GhalbolClosedCall GhalbolClosedCallTimes; do
+for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolCallSwipe GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolSpeech GhalbolDeviceKey GhalbolStart GhalbolClosedCall GhalbolClosedCallTimes GhalbolChatNotices GhalbolNoticeBundle; do
   cp "$PATCHES/$j.java" "$WORK/$JAVA_DIR/$j.java"
   registered+="\\n        makepad_java_classes_dir.join(\"$j.java\"),"
 done
