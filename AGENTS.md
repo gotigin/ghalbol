@@ -75,7 +75,7 @@
 | Contacts / unread / preview / **`is_known` / `is_blocked`** | **Rust** (`contacts_v1.rs`); trust UI **Makepad** — `docs/DESIGN.md` § Contact trust |
 | Transcript lines, `delivery` | **Rust** | `ghalbol_core/src/dm_transcript_v1.rs`, `dm_transcript_store.rs` |
 | Invites format 2 | **Rust** | `connect_invite_v1.rs` |
-| Hub, roster, which room is open | **Makepad** | `apps/ghalbol/src/main.rs` via `host::set_open_room` |
+| Hub, roster, which room is open | **Makepad** | `apps/ghalbol/src/app_open_room.rs` via `host::set_open_room`, only while the messages are in sight |
 | Display ticks (no policy) | **Makepad** | transcript `delivery` rendered in the chat column |
 | Start network / dm peers | **Rust** | `host::start_network` |
 | Poll loop (UI refresh only) | **Makepad** | `App::drain_events` |
