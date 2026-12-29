@@ -125,6 +125,8 @@ pub struct FeedbackGuard {
     /// Lap of the last whistle, while the devices count as close together.
     near: Option<usize>,
     pause: usize,
+    /// The same while the devices are near.
+    near_pause: usize,
     pause_until: usize,
     /// The lowering now, in dB.
     cut: f32,
@@ -155,6 +157,7 @@ impl FeedbackGuard {
             nearly: None,
             near: None,
             pause: PAUSE,
+            near_pause: FRAMES_PER_S,
             pause_until: 0,
             cut: 0.0,
             limit: 0.0,
@@ -378,6 +381,12 @@ impl FeedbackGuard {
             self.nearly = Some((suspect.lap, self.now));
         } else if self.near.is_some() {
             self.foreign.push((hz, self.now + FRAMES_PER_S));
+        } else if self.nearness.get() == Nearness::Near {
+            // A whistle that jumps between pitches can fail a test, so the next one comes soon.
+            let pause = self.near_pause;
+            self.foreign.push((hz, self.now + pause));
+            self.pause_until = self.now + pause;
+            self.near_pause = (pause * 2).min(LET_PASS);
         } else {
             self.foreign.push((hz, self.now + LET_PASS));
             // Without a lap in sight, this is music or a machine, and more such tones will come.
@@ -410,6 +419,7 @@ impl FeedbackGuard {
         self.nearly = None;
         self.recent.clear();
         self.pause = PAUSE;
+        self.near_pause = FRAMES_PER_S;
         self.pause_until = 0;
         State::Lowering(Whistle {
             hz,

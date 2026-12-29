@@ -107,7 +107,9 @@ devices may have been brought together. **All other calls are played exactly as 
 2. **Prove:** playback moves up by 12 Hz. A whistle moves up again with every lap, because it is our
    own sound that comes back. Near devices need less proof, because a whistle with a long lap comes in
    short pulses. Any other tone stays where it is and is left alone for a while. In music
-   the pauses between tests grow to 40 s.
+   the pauses between tests grow to 40 s. Near devices are tested again after 1 to 10 s, because a
+   whistle that jumps between pitches can fail a test. A sound that repeats steadily can make distant
+   devices look near; it is then tested about twice a minute, but not lowered.
 3. **Lower:** playback gets 20 dB quieter, and 10 dB more while the whistle does not fade. After 8 s
    the volume comes back by 1 dB per second. If the whistle returns, the wait doubles, up to a minute,
    and the volume waits once more just before the point where it returned.
