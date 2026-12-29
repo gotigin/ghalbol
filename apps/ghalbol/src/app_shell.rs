@@ -389,6 +389,9 @@ impl App {
             self.record_hub_nav();
         }
         self.apply_shell_layout(cx);
+        if chats && prev != tab && self.pin.is_some() {
+            self.pin_chat_bottom(cx);
+        }
     }
 
     pub(crate) fn hub_snapshot(&self) -> HubHistoryEntry {

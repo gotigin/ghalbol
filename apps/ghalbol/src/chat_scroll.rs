@@ -198,8 +198,9 @@ impl App {
     }
 
     pub(crate) fn settle_chat(&mut self, cx: &mut Cx) {
-        // A chat that is not drawn, under a page, would look settled: it goes on in `set_screen`.
-        if !self.ui.widget(cx, ids!(hub_view)).visible() {
+        // A chat that is not drawn, under a page or another tab, would look settled: it goes on in
+        // `set_screen` and `set_hub_tab`.
+        if self.hub_tab != 0 || !self.ui.widget(cx, ids!(hub_view)).visible() {
             return;
         }
         let height = if self.pin.is_some() || self.held.is_some() { self.chat_height(cx) } else { 0.0 };
