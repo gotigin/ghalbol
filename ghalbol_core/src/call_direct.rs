@@ -104,6 +104,8 @@ const STATS_PERIOD: Duration = Duration::from_secs(10);
 /// After a network change QUIC moves the connecting side's path by itself. It cannot when the new
 /// network has no address of the kind in use (IPv6 or IPv4): then a new attempt is needed.
 const MOVE_LIMIT: Duration = Duration::from_secs(3);
+/// An attempt that ends with this is followed by the next one at once.
+const OWN_NETWORK_CHANGED: &str = "own network changed";
 /// How often the path is looked at.
 const TICK: Duration = Duration::from_millis(100);
 /// How far back the older voice copy may lie, in packets of 20 ms. The listener's sound is delayed
@@ -596,10 +598,16 @@ async fn run_way(hooks: &CallHooks, way: Way) {
                 (hooks.peer_ended)();
                 break;
             }
-            Err(e) => native_log::info(
-                "call_direct",
-                format!("call_id={} {way:?} attempt {attempt}: {e}", hooks.call_id),
-            ),
+            Err(e) => {
+                native_log::info(
+                    "call_direct",
+                    format!("call_id={} {way:?} attempt {attempt}: {e}", hooks.call_id),
+                );
+                if e == OWN_NETWORK_CHANGED {
+                    retry = RETRY_FIRST;
+                    continue;
+                }
+            }
         }
         if started.elapsed() > RETRY_MAX {
             retry = RETRY_FIRST;
@@ -703,7 +711,10 @@ async fn run_attempt(
     } else {
         conn.close(VarInt::from_u32(0), b"");
     }
-    let _ = tokio::time::timeout(Duration::from_secs(1), endpoint.wait_idle()).await;
+    // Nobody answers on a path that ended with its network.
+    if !matches!(&end, Err(e) if e == OWN_NETWORK_CHANGED) {
+        let _ = tokio::time::timeout(Duration::from_secs(1), endpoint.wait_idle()).await;
+    }
     end
 }
 
@@ -918,7 +929,7 @@ async fn receive(
                     && heard_at.elapsed() > limit
                     && network.changed_to(&local_addrs(port))
                 {
-                    return Err("own network changed".into());
+                    return Err(OWN_NETWORK_CHANGED.into());
                 }
                 if stats_at.elapsed() >= STATS_PERIOD {
                     stats_at = Instant::now();

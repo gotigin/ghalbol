@@ -7,7 +7,7 @@
 //! where DNS gives both, IPv6 is tried first, IPv4 a moment later without waiting for the end of
 //! that try, and the one that answers goes to the top (as in RFC 8305).
 
-use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
+use std::net::{IpAddr, SocketAddr, TcpStream, ToSocketAddrs};
 use std::sync::{Mutex, mpsc};
 use std::time::{Duration, Instant};
 
@@ -70,14 +70,53 @@ fn first_answer(six: SocketAddr, four: SocketAddr) -> Option<SocketAddr> {
     rx.iter().flatten().next()
 }
 
+/// Right after a change of the network a name lookup may hang for 5 seconds and more, although the new
+/// network works, and with it every connection of a running call. After this long the addresses that
+/// the same name had before in this run are used. They are kept in memory only, and the server behind
+/// them has to show its certificate as always.
+const LOOKUP_KNOWN: Duration = Duration::from_millis(500);
+static LAST_FOUND: Mutex<Vec<(String, Vec<IpAddr>)>> = Mutex::new(Vec::new());
+
+/// The addresses of `host`. Waits for DNS, so not for an async thread.
+pub(crate) fn look_up(host: &str, port: u16) -> Vec<SocketAddr> {
+    let name = host.to_string();
+    let ask = move || (name.as_str(), port).to_socket_addrs().map(|all| all.map(|a| a.ip()).collect::<Vec<IpAddr>>());
+    if host.parse::<IpAddr>().is_ok() {
+        return ask().unwrap_or_default().into_iter().map(|ip| (ip, port).into()).collect();
+    }
+    look_up_with(host, ask).into_iter().map(|ip| (ip, port).into()).collect()
+}
+
+fn look_up_with(
+    host: &str,
+    ask: impl FnOnce() -> std::io::Result<Vec<IpAddr>> + Send + 'static,
+) -> Vec<IpAddr> {
+    let last = || LAST_FOUND.lock().unwrap_or_else(|e| e.into_inner());
+    let known = last().iter().find(|(name, _)| name == host).map(|(_, ips)| ips.clone());
+    let (tx, rx) = mpsc::channel();
+    let name = host.to_string();
+    // A late answer is of use for the next time.
+    std::thread::spawn(move || {
+        let found = ask().unwrap_or_default();
+        if !found.is_empty() {
+            let mut all = LAST_FOUND.lock().unwrap_or_else(|e| e.into_inner());
+            all.retain(|(n, _)| *n != name);
+            all.push((name, found.clone()));
+        }
+        let _ = tx.send(found);
+    });
+    match known {
+        None => rx.recv().unwrap_or_default(),
+        Some(known) => rx.recv_timeout(LOOKUP_KNOWN).ok().filter(|a| !a.is_empty()).unwrap_or(known),
+    }
+}
+
 /// The addresses of a server, the one that answers first on top. Asks DNS and the network, so not
 /// for an async thread.
 pub fn server_addrs(host: &str, port: u16) -> Vec<SocketAddr> {
     let mut out = Vec::new();
-    if let Ok(iter) = (host, port).to_socket_addrs() {
-        for addr in iter {
-            push_unique(&mut out, addr);
-        }
+    for addr in look_up(host, port) {
+        push_unique(&mut out, addr);
     }
     answering_first(out)
 }
@@ -202,6 +241,29 @@ mod tests {
         let (h, p) = parse_coord_authority("https://coord.ghalbol.com:8443").unwrap();
         assert_eq!(h, "coord.ghalbol.com");
         assert_eq!(p, 8443);
+    }
+
+    #[test]
+    fn a_hanging_lookup_does_not_hold_up_a_running_call() {
+        let ips = |ip: &str| vec![ip.parse::<IpAddr>().unwrap()];
+        let ask = |ip: &str, after_ms: u64| {
+            let found = ips(ip);
+            move || {
+                std::thread::sleep(Duration::from_millis(after_ms));
+                Ok(found)
+            }
+        };
+        let fails = || Err(std::io::ErrorKind::NotFound.into());
+        assert_eq!(look_up_with("a.test", fails), Vec::<IpAddr>::new());
+        assert_eq!(look_up_with("a.test", ask("203.0.113.7", 700)), ips("203.0.113.7"), "nothing else is known");
+        let began = Instant::now();
+        assert_eq!(look_up_with("a.test", ask("203.0.113.8", 1_500)), ips("203.0.113.7"));
+        assert!(began.elapsed() < Duration::from_secs(1));
+        assert_eq!(look_up_with("a.test", fails), ips("203.0.113.7"));
+        assert_eq!(look_up_with("a.test", ask("203.0.113.9", 0)), ips("203.0.113.9"));
+        std::thread::sleep(Duration::from_millis(1_500));
+        assert_eq!(look_up_with("a.test", fails), ips("203.0.113.8"), "the late answer");
+        assert_eq!(look_up_with("b.test", fails), Vec::<IpAddr>::new());
     }
 
     /// One test, since the answers are kept for the whole process.
