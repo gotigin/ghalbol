@@ -22,6 +22,8 @@ mod imp {
     const CALL_PAGE: &str = "GhalbolCallActivity";
     const BATTERY: &str = "GhalbolBattery";
     const REPLY: &str = "GhalbolReply";
+    /// What a tap opens, in `GhalbolChatNotices.java`.
+    const CHAT_NOTICES: &str = "GhalbolChatNotices";
     const WAKE: &str = "GhalbolWake";
     const CLOSED_CALL: &str = "GhalbolClosedCall";
     const INSTALL_LINK: &str = "GhalbolInstallLink";
@@ -157,7 +159,7 @@ mod imp {
         Ok(())
     }
 
-    /// The chat that a tap opens. Prefixed as Android asks for extras between apps.
+    /// The chat that a tap opens, or nothing for the list of chats: `GhalbolChatNotices.java`.
     const CHAT_EXTRA: &str = "com.ghalbol.chat";
 
     pub enum Look {
@@ -174,42 +176,19 @@ mod imp {
         with_context(|env, context| {
             let nm = notification_manager(env, context)?;
             ensure_channel(env, context, &nm)?;
-            let intent_class = env.find_class(jni_str!("android/content/Intent"))?;
-            let activity_class = env.get_object_class(context)?;
-            let intent = env.new_object(
-                &intent_class,
-                jni_sig!("(Landroid/content/Context;Ljava/lang/Class;)V"),
-                &[JValue::Object(context), JValue::Object(&activity_class)],
-            )?;
-            let flags = 0x20000000 | 0x04000000;
-            env.call_method(
-                &intent,
-                jni_str!("addFlags"),
-                jni_sig!("(I)Landroid/content/Intent;"),
-                &[JValue::Int(flags)],
-            )?;
-            if let Look::Message(chat) | Look::MissedCall(chat, _) = &look {
-                let key = env.new_string(CHAT_EXTRA)?;
-                let chat = env.new_string(chat)?;
-                env.call_method(
-                    &intent,
-                    jni_str!("putExtra"),
-                    jni_sig!("(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;"),
-                    &[JValue::Object(&key), JValue::Object(&chat)],
-                )?;
-            }
-            let pi_class = env.find_class(jni_str!("android/app/PendingIntent"))?;
-            let pending = env.call_static_method(
-                &pi_class,
-                jni_str!("getActivity"),
-                jni_sig!("(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;"),
-                &[
-                    JValue::Object(context),
-                    JValue::Int(id),
-                    JValue::Object(&intent),
-                    JValue::Int(0x08000000 | 0x04000000),
-                ],
-            )?.l()?;
+            let notices = app_class(env, context, CHAT_NOTICES)?;
+            let chat = match &look {
+                Look::Message(chat) | Look::MissedCall(chat, _) => env.new_string(chat)?.into(),
+                Look::Reminder => JObject::null(),
+            };
+            let pending = env
+                .call_static_method(
+                    &notices,
+                    jni_str!("opens"),
+                    jni_sig!("(Landroid/content/Context;ILjava/lang/String;)Landroid/app/PendingIntent;"),
+                    &[JValue::Object(context), JValue::Int(id), JValue::Object(&chat)],
+                )?
+                .l()?;
             let builder_class = env.find_class(jni_str!("android/app/Notification$Builder"))?;
             let channel = env.new_string(CHANNEL)?;
             let builder = env.new_object(
@@ -288,6 +267,15 @@ mod imp {
                         JValue::Object(&label),
                     ],
                 )?;
+            }
+            if !matches!(look, Look::Reminder) {
+                env.call_static_method(
+                    &notices,
+                    jni_str!("show"),
+                    jni_sig!("(Landroid/content/Context;ILandroid/app/Notification$Builder;)V"),
+                    &[JValue::Object(context), JValue::Int(id), JValue::Object(&builder)],
+                )?;
+                return Ok(());
             }
             let notification = env
                 .call_method(
@@ -725,6 +713,22 @@ mod imp {
                 jni_str!("cancel"),
                 jni_sig!((int) -> void),
                 &[JValue::Int(id)],
+            )?;
+            Ok(())
+        })
+    }
+
+    /// Notices of messages and missed calls.
+    pub fn cancel_chats(ids: &[i32]) -> Result<(), String> {
+        with_context(|env, context| {
+            let notices = app_class(env, context, CHAT_NOTICES)?;
+            let list = env.new_int_array(ids.len())?;
+            list.set_region(env, 0, ids)?;
+            env.call_static_method(
+                &notices,
+                jni_str!("remove"),
+                jni_sig!("(Landroid/content/Context;[I)V"),
+                &[JValue::Object(context), JValue::Object(&list)],
             )?;
             Ok(())
         })
@@ -1875,8 +1879,13 @@ pub fn cancel_chat(peer_public_key_hex: &str) {
     use crate::message_notify::{
         android_message_notification_id, android_missed_call_notification_id,
     };
-    let _ = imp::cancel(android_message_notification_id(peer_public_key_hex));
-    let _ = imp::cancel(android_missed_call_notification_id(peer_public_key_hex));
+    let ids = [
+        android_message_notification_id(peer_public_key_hex),
+        android_missed_call_notification_id(peer_public_key_hex),
+    ];
+    if let Err(e) = imp::cancel_chats(&ids) {
+        crate::flow_log::warn("DM/notify", format!("notices not taken away: {e}"));
+    }
 }
 
 /// The notices stay, without the field to answer in.

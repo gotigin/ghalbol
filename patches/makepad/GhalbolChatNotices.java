@@ -1,0 +1,122 @@
+package dev.makepad.android;
+
+import android.app.Activity;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.service.notification.StatusBarNotification;
+
+/**
+ * What a tap on a notice opens. {@code incoming_call_android.rs} builds the notices.
+ *
+ * <p>Notices of messages and missed calls are bundled by the app itself. Android bundles several
+ * notices of one app that has not done so, and a tap on that bundle only brings the app to the front,
+ * with whatever chat was open last.
+ */
+final class GhalbolChatNotices {
+    /** The chat that a tap opens; empty for the list of chats. Also read in Rust. */
+    static final String CHAT = "com.ghalbol.chat";
+
+    private static final String GROUP = "ghalbol_chats";
+
+    private GhalbolChatNotices() {}
+
+    /**
+     * Opens the app, and there {@code chat}. Null leaves the app as it is. The activity is asked for
+     * by name: {@code context} is the whole app when Android started it without a window.
+     */
+    static PendingIntent opens(Context context, int id, String chat) {
+        Intent launch =
+                context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        Intent app = new Intent();
+        if (launch != null) {
+            app.setComponent(launch.getComponent());
+        }
+        app.addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (chat != null) {
+            app.putExtra(CHAT, chat);
+        }
+        return PendingIntent.getActivity(
+                context, id, app, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Shows the notice of a message or missed call, in the bundle with the others. */
+    static synchronized void show(Context context, int id, Notification.Builder notice) {
+        Notification built =
+                notice.setGroup(GROUP)
+                        .setGroupAlertBehavior(Notification.GROUP_ALERT_CHILDREN)
+                        .build();
+        manager(context).notify(id, built);
+        bundle(context, id, built, new int[0]);
+    }
+
+    /** These are no longer news. */
+    static synchronized void remove(Context context, int[] ids) {
+        for (int id : ids) {
+            manager(context).cancel(id);
+        }
+        bundle(context, 0, null, ids);
+    }
+
+    /** {@code gone}: taken away just now, which Android may not have done yet. */
+    private static void bundle(Context context, int newId, Notification newest, int[] gone) {
+        StatusBarNotification[] all = manager(context).getActiveNotifications();
+        int[] ids = new int[all.length + 1];
+        int count = 0;
+        for (StatusBarNotification one : all) {
+            int id = one.getId();
+            boolean stays = id != newId;
+            for (int other : gone) {
+                stays &= id != other;
+            }
+            if (stays && GhalbolNoticeBundle.isOfChat(id)) {
+                ids[count++] = id;
+                newest = newest == null ? one.getNotification() : newest;
+            }
+        }
+        if (newId != 0) {
+            ids[count++] = newId;
+        }
+        ids = java.util.Arrays.copyOf(ids, count);
+        if (count == 0) {
+            manager(context).cancel(GhalbolNoticeBundle.ID);
+            return;
+        }
+        // Also around a single one, which Android then shows alone.
+        CharSequence text = newest.extras.getCharSequence(Notification.EXTRA_TEXT);
+        Notification.Builder bundle =
+                new Notification.Builder(context, newest.getChannelId())
+                        .setSmallIcon(newest.getSmallIcon())
+                        .setContentTitle("GhalBol")
+                        .setContentText(text)
+                        .setContentIntent(
+                                GhalbolNoticeBundle.isOneChat(ids)
+                                        ? newest.contentIntent
+                                        : opens(context, GhalbolNoticeBundle.ID, ""))
+                        .setGroup(GROUP)
+                        .setGroupSummary(true)
+                        .setGroupAlertBehavior(Notification.GROUP_ALERT_CHILDREN)
+                        .setAutoCancel(true);
+        manager(context).notify(GhalbolNoticeBundle.ID, bundle.build());
+    }
+
+    /**
+     * Android had ended the app and makes its window again, with the intent that opened the first one:
+     * an old tap. A new one comes right after this, in {@code onNewIntent}.
+     */
+    static void windowMade(Activity window, Bundle saved) {
+        if (saved != null && window.getIntent() != null) {
+            window.getIntent().removeExtra(CHAT);
+        }
+    }
+
+    private static NotificationManager manager(Context context) {
+        return (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+    }
+}

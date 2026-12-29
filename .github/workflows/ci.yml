@@ -132,6 +132,9 @@ jobs:
       - name: Tap and swipe on the call page
         run: ./scripts/check_call_swipe.sh
 
+      - name: Tap on several notices
+        run: ./scripts/check_notice_bundle.sh
+
       - name: Arch PKGBUILD regression
         run: ./scripts/check_arch_pkgbuild.sh
 

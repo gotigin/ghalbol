@@ -402,6 +402,29 @@
     }
 
     #[test]
+    fn a_tapped_notice_opens_its_chat_or_the_list() {
+        let _iso = Isolate::new();
+        let ns = "test.host.tapped";
+        const OTHER: &str = "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
+        for peer in [PEER, OTHER] {
+            add_contact(ns, peer, None).unwrap();
+        }
+        let tap = |chat: &str| {
+            crate::message_notify::chat_tapped(chat);
+            take_tapped_notice(ns)
+        };
+        assert_eq!(tap(&format!(" {OTHER} ")), Some(Tapped::Chat(OTHER.into())));
+        assert_eq!(take_tapped_notice(ns), None, "only once");
+        assert_eq!(tap(PEER), Some(Tapped::Chat(PEER.into())));
+        // Never the chat that happened to be open: a bundle of several people, a notice of another
+        // account, and one of somebody who is blocked by now.
+        assert_eq!(tap(""), Some(Tapped::Chats));
+        assert_eq!(tap("not a key"), Some(Tapped::Chats));
+        set_blocked(ns, OTHER, true).unwrap();
+        assert_eq!(tap(OTHER), Some(Tapped::Chats));
+    }
+
+    #[test]
     fn a_search_finds_words_of_every_chat() {
         let _iso = Isolate::new();
         let ns = "test.host.search";

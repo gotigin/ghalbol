@@ -665,12 +665,22 @@ pub fn note_why_in_front() {
     }
 }
 
-/// The contact whose notice was tapped, once. Ask when the app is unlocked.
-pub fn take_tapped_chat(app_namespace: &str) -> Option<String> {
+/// What a tap on a notice opens.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Tapped {
+    /// The chat with this contact.
+    Chat(String),
+    /// The list of chats: notices of several people, or of somebody this account doesn't know.
+    Chats,
+}
+
+/// What the tapped notice opens, once. Ask when the app is unlocked.
+pub fn take_tapped_notice(app_namespace: &str) -> Option<Tapped> {
     let chat = crate::message_notify::take_tapped_chat()?;
-    // Another app can start this one with any text.
+    // Another app can start this one with any text, and the notice can be of another account.
     let known = contacts_v1::find_by_public_key(app_namespace, &chat);
-    known.ok().flatten().filter(|c| !c.is_blocked).map(|c| c.public_key_hex)
+    let known = known.ok().flatten().filter(|c| !c.is_blocked);
+    Some(known.map_or(Tapped::Chats, |c| Tapped::Chat(c.public_key_hex)))
 }
 
 /// Invitation link that the running app was opened with: Android's view intent, once per distinct

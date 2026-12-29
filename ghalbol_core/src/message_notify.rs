@@ -112,6 +112,7 @@ fn missed_call_key(pk: &str) -> String {
 }
 
 /// The chat whose notification was tapped, until the app opens it. That can be after the password.
+/// Empty: a bundle with notifications of several chats.
 static TAPPED: Mutex<Option<String>> = Mutex::new(None);
 
 #[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
@@ -202,13 +203,6 @@ pub(crate) fn android_missed_call_notification_id(pk: &str) -> i32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn a_tapped_chat_is_opened_once() {
-        chat_tapped(" 02ab ");
-        assert_eq!(take_tapped_chat().as_deref(), Some("02ab"));
-        assert_eq!(take_tapped_chat(), None);
-    }
 
     #[test]
     fn a_missed_call_does_not_replace_a_message() {
