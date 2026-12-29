@@ -879,7 +879,7 @@ mod tests {
         guard.nearness = NearnessCheck::near();
         let mut under_way: VecDeque<Vec<i16>> = (0..LONG_LAP * FRAME_SAMPLES)
             .map(|n| {
-                let on = n < 12 * FRAME_SAMPLES;
+                let on = n < 9 * FRAME_SAMPLES;
                 (sine(n, 4_900.0) * if on { 6_000.0 } else { 0.0 }) as i16
             })
             .collect::<Vec<_>>()
