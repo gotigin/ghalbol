@@ -336,9 +336,11 @@ impl Widget for ChatPhoto {
         if failed && !self.tile {
             let place = Walk { abs_pos: Some(rect.pos), ..Walk::fixed(rect.size.x, rect.size.y) };
             let beside = Inset { left: WORDS_BESIDE, top: WORDS_BESIDE, right: WORDS_BESIDE, bottom: WORDS_BESIDE };
-            let layout = Layout { padding: beside, align: Align { x: 0.5, y: 0.5 }, ..Layout::flow_right_wrap() };
+            let layout = Layout { padding: beside, align: Align { x: 0.5, y: 0.5 }, ..Layout::flow_down() };
             cx.begin_turtle(place, layout);
+            cx.begin_turtle(Walk::fill_fit(), Layout::flow_right_wrap());
             self.draw_words.draw_walk(cx, Walk::fill_fit(), Align { x: 0.5, y: 0.0 }, &crate::i18n::tr("err_picture"));
+            cx.end_turtle();
             cx.end_turtle();
         }
         DrawStep::done()
