@@ -18,8 +18,10 @@ pub fn build_reqwest_blocking_client(
     resolve_override: Option<SocketAddr>,
 ) -> Result<reqwest::blocking::Client, String> {
     ensure_rustls_crypto_provider();
+    // Through Tor this includes the way across its network, often more than four seconds.
+    let connect = if matches!(dial, HttpDial::Socks(_)) { 20 } else { 4 };
     let mut b = reqwest::blocking::Client::builder()
-        .connect_timeout(std::time::Duration::from_secs(4))
+        .connect_timeout(std::time::Duration::from_secs(connect))
         .timeout(std::time::Duration::from_secs(25));
     if let Some(addr) = resolve_override {
         b = b.resolve(host, addr);

@@ -104,35 +104,43 @@ async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<(DeliveryWs, Way
             Err(e) => native_log::warn("delivery", format!("{way:?} failed ({e}); trying direct")),
         }
     }
+    // Tor may become ready at any time. A silent try on the usual way is then not worth waiting for.
+    tokio::select! {
+        biased;
+        ws = open_ws_usual(&host, port, url, arrived) => ws,
+        new = reachability::another_way(&host, way) => Ok((open_ws_on(new, url, arrived).await?, new)),
+    }
+}
+
+/// On the usual way, and on another one if it looks blocked.
+async fn open_ws_usual(
+    host: &str,
+    port: u16,
+    url: &str,
+    arrived: &Arc<AtomicU64>,
+) -> Result<(DeliveryWs, Way), String> {
     let err = match open_ws_on(Way::Direct, url, arrived).await {
         Ok(ws) => {
-            reachability::direct_works(&host);
+            reachability::direct_works(host);
             return Ok((ws, Way::Direct));
         }
         Err(e) => e,
     };
     // On a weak line the next direct try often works. It must not wait for the search.
-    let other = open_ws_on_other_way(&host, port, url, arrived, err);
+    let other = open_ws_on_other_way(host, port, url, arrived, err);
     let direct = open_ws_on(Way::Direct, url, arrived);
     tokio::pin!(other, direct);
     let ws = tokio::select! {
         found = &mut other => match found {
             Ok(found) => return Ok(found),
-            // Tor may only just be starting. Once it is ready, a silent direct try is not worth
-            // waiting for.
-            Err(e) => tokio::select! {
-                ws = &mut direct => ws.map_err(|_| e)?,
-                new = reachability::another_way(&host, way) => {
-                    return Ok((open_ws_on(new, url, arrived).await?, new));
-                }
-            },
+            Err(e) => direct.await.map_err(|_| e)?,
         },
         ws = &mut direct => match ws {
             Ok(ws) => ws,
             Err(_) => return other.await,
         },
     };
-    reachability::direct_works(&host);
+    reachability::direct_works(host);
     Ok((ws, Way::Direct))
 }
 

@@ -118,9 +118,14 @@ encrypted handshake payloads:
 {
   "identity_wire": "<normalized contact identity wire>",
   "sig_hex": "<identity signature over sign bytes>",
-  "transport_x25519_hex": "<X25519 public key for the inner layer of calls>"
+  "transport_x25519_hex": "<X25519 public key for the inner layer of calls>",
+  "slow": false
 }
 ```
+
+`slow` is true while calls of this device take Tor. Both sides then wait three times as long before
+they give a silent connection up ([REACHABILITY_PLAN.md](REACHABILITY_PLAN.md)). Older apps leave it
+out and ignore it.
 
 `transport_x25519_hex` is new at every start of the app and never stored. Call signals, call media
 and `ghalbol_msg_v1` payloads on the session are sealed with keys derived from it. Apps from before

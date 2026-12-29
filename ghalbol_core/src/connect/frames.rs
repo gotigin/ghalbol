@@ -1267,6 +1267,11 @@ pub(crate) async fn pump_call_media_out(
     }
 }
 
+/// Longer when one of the two takes Tor, like [`PEER_QUIET_LIMIT`].
+fn loss_grace() -> u64 {
+    crate::reachability::patience(Duration::from_millis(CALL_MEDIA_SESSION_LOSS_GRACE)).as_millis() as u64
+}
+
 /// Count one packet that could not be queued. Returns false when a session that had already
 /// carried media has stayed gone for [`CALL_MEDIA_SESSION_LOSS_GRACE`] packets.
 fn record_undelivered(
@@ -1293,13 +1298,14 @@ fn record_undelivered(
         native_log::info(
             tag,
             format!(
-                "peer session to {peer} lost mid-call ({err}) — dropping for up to {CALL_MEDIA_SESSION_LOSS_GRACE} packets"
+                "peer session to {peer} lost mid-call ({err}) — dropping for up to {} packets",
+                loss_grace()
             ),
         );
     }
     *dropped += 1;
     *loss_streak += 1;
-    if *loss_streak >= CALL_MEDIA_SESSION_LOSS_GRACE {
+    if *loss_streak >= loss_grace() {
         native_log::info(
             tag,
             format!(
@@ -1529,7 +1535,8 @@ async fn peer_went_quiet(
         }
         let quiet = heard_at.elapsed();
         on_quiet((heard > 0 && quiet >= PEER_QUIET_NOTICE).then_some(quiet));
-        if quiet >= if heard > 0 { limit } else { limit.max(PEER_FIRST_LIMIT) } {
+        // Asked anew each time: the connection that says how slow the peer is may come later.
+        if quiet >= crate::reachability::patience(if heard > 0 { limit } else { limit.max(PEER_FIRST_LIMIT) }) {
             return true;
         }
     }

@@ -60,17 +60,28 @@ impl Disguise {
 }
 
 fn fetch_webtunnel() -> Vec<String> {
+    let kept = super::data_dir().map(|dir| dir.join("tor").join("entrances"));
     for list in LISTS {
         match ask_list(list) {
-            Ok(lines) if !lines.is_empty() => return lines,
+            Ok(lines) if !lines.is_empty() => {
+                if let Some(kept) = &kept {
+                    let _ = std::fs::write(kept, lines.join("\n"));
+                }
+                return lines;
+            }
             Ok(_) => {}
             Err(e) => {
                 native_log::info("reachability", format!("list of entrances: {e}"));
-                return Vec::new();
+                break;
             }
         }
     }
-    Vec::new()
+    // The list may be blocked by now, and the entrances of last time not.
+    kept.and_then(|kept| std::fs::read_to_string(kept).ok()).map(|lines| kept_lines(&lines)).unwrap_or_default()
+}
+
+fn kept_lines(lines: &str) -> Vec<String> {
+    lines.lines().filter(|line| line.starts_with("webtunnel ")).take(MAX_ENTRANCES).map(str::to_string).collect()
 }
 
 fn ask_list(list: &str) -> Result<Vec<String>, String> {
@@ -291,6 +302,14 @@ async fn meek_ask(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keeps_only_entrances_from_the_file_of_last_time() {
+        let file = "webtunnel 192.0.2.1:1 AA url=https://a.example/x\n\nobfs4 192.0.2.2:1 BB\nwebtunnel 192.0.2.3:1 CC";
+        let kept = kept_lines(file);
+        assert_eq!(kept.len(), 2);
+        assert!(kept.iter().all(|line| line.starts_with("webtunnel ")));
+    }
 
     #[test]
     fn reads_the_list() {
