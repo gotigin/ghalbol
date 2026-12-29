@@ -236,10 +236,6 @@ pub enum OutboundCmd {
         call_id: String,
         muted: bool,
     },
-    CallMediaSetSpeaker {
-        call_id: String,
-        speaker_on: bool,
-    },
     CallVideoStart {
         call_id: String,
         peer_public_key_hex: String,

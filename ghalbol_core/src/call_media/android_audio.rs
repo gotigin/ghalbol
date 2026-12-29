@@ -1,5 +1,8 @@
 //! Android call mode and sound route.
 //!
+//! Where the sound goes is decided in `loudspeaker.rs`; here Android is told. While it comes from the
+//! earpiece, the phone darkens its screen at the ear, so that a cheek presses no button.
+//!
 //! [`CallAudioRoute`] lives as long as a call's sound. It puts the phone in call mode
 //! (`MODE_IN_COMMUNICATION`), sends sound to a headset when one is connected, and gives the phone
 //! back its normal mode at the end. Create it **before** the streams open: `setMode` tears down an
@@ -11,11 +14,12 @@ mod imp {
     use std::sync::{Arc, Mutex};
     use std::time::Duration;
 
-    use jni::objects::{JObject, JObjectArray, JValue};
+    use jni::objects::{Global, JObject, JObjectArray, JValue};
     use jni::{Env, JavaVM, jni_sig, jni_str};
 
     use super::super::audio_device::is_android_audio_ready;
-    use super::super::{log_audio_info, log_audio_warn, speaker_on};
+    use super::super::loudspeaker::{found_devices, known_headset};
+    use super::super::{log_audio_info, log_audio_warn};
 
     const MODE_NORMAL: i32 = 0;
     const MODE_IN_COMMUNICATION: i32 = 3;
@@ -34,7 +38,17 @@ mod imp {
     /// Calls whose sound is up. The next call can start before the last one is torn down.
     static ACTIVE: Mutex<usize> = Mutex::new(0);
 
+    /// Held while the call is heard from the earpiece.
+    static DARK_AT_THE_EAR: Mutex<Option<Global<JObject<'static>>>> = Mutex::new(None);
+
     fn with_audio_manager<T, F>(f: F) -> Result<T, String>
+    where
+        F: FnOnce(&mut Env, &JObject) -> jni::errors::Result<T>,
+    {
+        with_service(jni_str!("audio"), f)
+    }
+
+    fn with_service<T, F>(name: &jni::strings::JNIStr, f: F) -> Result<T, String>
     where
         F: FnOnce(&mut Env, &JObject) -> jni::errors::Result<T>,
     {
@@ -45,23 +59,16 @@ mod imp {
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         vm.attach_current_thread(|env| -> jni::errors::Result<T> {
             let context = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
-            let class_ctx = env.find_class(jni_str!("android/content/Context"))?;
-            let audio_service = env
-                .get_static_field(
-                    &class_ctx,
-                    jni_str!("AUDIO_SERVICE"),
-                    jni_sig!(java.lang.String),
-                )?
-                .l()?;
-            let am = env
+            let name = env.new_string(name.to_str())?;
+            let service = env
                 .call_method(
                     &context,
                     jni_str!("getSystemService"),
                     jni_sig!((java.lang.String) -> java.lang.Object),
-                    &[JValue::Object(&audio_service)],
+                    &[JValue::Object(&name)],
                 )?
                 .l()?;
-            f(env, &am)
+            f(env, &service)
         })
         .map_err(|e| e.to_string())
     }
@@ -117,10 +124,12 @@ mod imp {
         Ok(types)
     }
 
-    fn headset() -> Result<Option<i32>, String> {
+    /// Whether there is an earpiece, and the headset to use.
+    fn devices() -> Result<(bool, Option<i32>), String> {
         with_audio_manager(|env, am| {
             let types = output_types(env, am)?;
-            Ok(HEADSETS.into_iter().find(|t| types.contains(t)))
+            let headset = HEADSETS.into_iter().find(|t| types.contains(t));
+            Ok((types.contains(&EARPIECE), headset))
         })
     }
 
@@ -155,12 +164,17 @@ mod imp {
             }
         }
         if let Some((_, device)) = best {
-            env.call_method(
-                am,
-                jni_str!("setCommunicationDevice"),
-                jni_sig!((android.media.AudioDeviceInfo) -> boolean),
-                &[JValue::Object(&device)],
-            )?;
+            let taken = env
+                .call_method(
+                    am,
+                    jni_str!("setCommunicationDevice"),
+                    jni_sig!((android.media.AudioDeviceInfo) -> boolean),
+                    &[JValue::Object(&device)],
+                )?
+                .z()?;
+            if !taken {
+                log_audio_warn("Android refused the call's sound device".into());
+            }
         }
         Ok(())
     }
@@ -183,7 +197,7 @@ mod imp {
     }
 
     /// Loudspeaker, or else the connected headset, or else the earpiece.
-    pub fn set_speakerphone(on: bool) -> Result<(), String> {
+    fn set_speakerphone(on: bool) -> Result<(), String> {
         with_audio_manager(|env, am| {
             if api_level(env)? < API_COMMUNICATION_DEVICE {
                 return choose_device_legacy(env, am, on);
@@ -209,32 +223,84 @@ mod imp {
         })
     }
 
-    /// Use the connected headset, or else what the speaker button says. Returns the headset.
-    fn apply_route() -> Option<i32> {
-        let headset = headset().unwrap_or_else(|e| {
-            log_audio_warn(format!("headset check: {e}"));
-            None
+    /// Darken the screen at the ear, or stop doing so. Not every device can.
+    fn dark_at_the_ear(on: bool) -> Result<(), String> {
+        const PROXIMITY_SCREEN_OFF: i32 = 32;
+        /// Stays dark after the call until the phone leaves the ear.
+        const WAIT_FOR_NO_PROXIMITY: i32 = 1;
+        let mut held = DARK_AT_THE_EAR.lock().unwrap_or_else(|e| e.into_inner());
+        if held.is_some() == on {
+            return Ok(());
+        }
+        with_service(jni_str!("power"), |env, power| {
+            if let Some(lock) = held.take() {
+                env.call_method(
+                    &lock,
+                    jni_str!("release"),
+                    jni_sig!((int) -> void),
+                    &[JValue::Int(WAIT_FOR_NO_PROXIMITY)],
+                )?;
+                return Ok(());
+            }
+            let level = JValue::Int(PROXIMITY_SCREEN_OFF);
+            let can = env
+                .call_method(
+                    power,
+                    jni_str!("isWakeLockLevelSupported"),
+                    jni_sig!((int) -> boolean),
+                    &[level],
+                )?
+                .z()?;
+            if !can {
+                return Ok(());
+            }
+            let tag = env.new_string("ghalbol:ear")?;
+            let lock = env
+                .call_method(
+                    power,
+                    jni_str!("newWakeLock"),
+                    jni_sig!("(ILjava/lang/String;)Landroid/os/PowerManager$WakeLock;"),
+                    &[level, JValue::Object(&tag)],
+                )?
+                .l()?;
+            call_void(env, &lock, jni_str!("acquire"))?;
+            *held = Some(env.new_global_ref(&lock)?);
+            Ok(())
+        })
+    }
+
+    /// Send the sound where it belongs now. Only during a call: the phone would keep the route
+    /// afterwards.
+    pub fn reroute_call() {
+        let Ok(active) = ACTIVE.lock() else { return };
+        if *active == 0 {
+            return;
+        }
+        let (earpiece, headset) = devices().unwrap_or_else(|e| {
+            log_audio_warn(format!("sound devices: {e}"));
+            (true, None)
         });
-        let speaker = headset.is_none() && speaker_on();
+        let speaker = found_devices(earpiece, headset);
         log_audio_info(format!(
-            "call sound route: headset {headset:?}, speaker {speaker}"
+            "call sound route: earpiece {earpiece}, headset {headset:?}, speaker {speaker}"
         ));
         if let Err(e) = set_speakerphone(speaker) {
             log_audio_warn(format!("call sound route: {e}"));
         }
-        headset
+        if let Err(e) = dark_at_the_ear(earpiece && headset.is_none() && !speaker) {
+            log_audio_warn(format!("dark screen at the ear: {e}"));
+        }
     }
 
-    /// Follow headsets that come and go: a connected one is used at once, as in other call apps,
-    /// and the person's speaker choice applies again when it leaves.
-    fn follow_headset(stop: &AtomicBool, mut last: Option<i32>) {
+    /// Follow headsets that come and go.
+    fn follow_headset(stop: &AtomicBool) {
         loop {
             std::thread::park_timeout(HEADSET_POLL);
             if stop.load(Ordering::Relaxed) {
                 return;
             }
-            match headset() {
-                Ok(now) if now != last => last = apply_route(),
+            match devices() {
+                Ok((_, headset)) if headset != known_headset() => reroute_call(),
                 Ok(_) => {}
                 Err(_) => return,
             }
@@ -258,12 +324,12 @@ mod imp {
                 }
             }
             // Before the streams open: a route that changes later closes them again.
-            let headset = apply_route();
+            reroute_call();
             let stop = Arc::new(AtomicBool::new(false));
             let stop_follower = Arc::clone(&stop);
             let follower = std::thread::Builder::new()
                 .name("ghalbol-route".into())
-                .spawn(move || follow_headset(&stop_follower, headset))
+                .spawn(move || follow_headset(&stop_follower))
                 .map_err(|e| log_audio_warn(format!("headset check: {e}")))
                 .ok();
             Self { stop, follower }
@@ -281,6 +347,9 @@ mod imp {
                 *active = active.saturating_sub(1);
                 if *active == 0 {
                     crate::incoming_call_android::hold_microphone(false);
+                    if let Err(e) = dark_at_the_ear(false) {
+                        log_audio_warn(format!("dark screen at the ear: {e}"));
+                    }
                     if let Err(e) = release_device().and_then(|()| set_mode(MODE_NORMAL)) {
                         log_audio_warn(format!("normal mode: {e}"));
                     }
@@ -291,9 +360,4 @@ mod imp {
 }
 
 #[cfg(target_os = "android")]
-pub use imp::{CallAudioRoute, set_speakerphone};
-
-#[cfg(not(target_os = "android"))]
-pub fn set_speakerphone(_on: bool) -> Result<(), String> {
-    Err("native speaker route only on Android".into())
-}
+pub use imp::{CallAudioRoute, reroute_call};

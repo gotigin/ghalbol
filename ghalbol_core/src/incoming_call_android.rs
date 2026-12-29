@@ -1772,8 +1772,18 @@ mod call_page {
         _class: jclass,
         on: jboolean,
     ) {
-        if let Err(e) = host::set_speaker(on) {
-            crate::flow_log::warn("call", format!("speaker on the lock screen: {e}"));
+        host::set_speaker(on);
+    }
+
+    /// 0: off, 1: on, 2: there is nothing to choose.
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_speakerState(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) -> jint {
+        match (host::speaker_has_a_choice(), host::speaker_on()) {
+            (false, _) => 2,
+            (true, on) => on.into(),
         }
     }
 

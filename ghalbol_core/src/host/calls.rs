@@ -36,6 +36,7 @@ pub fn start_voice_call(peer_public_key_hex: &str) -> Result<String, String> {
     if let Ok(mut g) = active_call().lock() {
         *g = Some((call_id.clone(), peer));
     }
+    crate::call_media::begin_call(false);
     let _ = start_call_media();
     Ok(call_id)
 }
@@ -82,6 +83,7 @@ pub fn accept_incoming_call() -> Result<(), String> {
     if let Ok(mut g) = active_call().lock() {
         *g = Some((call_id.clone(), peer.clone()));
     }
+    crate::call_media::begin_call(video);
     let _ = start_call_media();
     if video {
         let _ = p2p_runtime::p2p_call_video(&answer_with_video(&call_id, &peer));
@@ -194,6 +196,7 @@ pub fn start_video_call(peer_public_key_hex: &str) -> Result<String, String> {
                 "camera_enabled": true,
             });
             json_error(&p2p_runtime::p2p_call_video(&cfg), "could not start video")?;
+            loud_for_video();
             return Ok(call_id);
         }
     }
@@ -220,6 +223,7 @@ pub fn start_video_call(peer_public_key_hex: &str) -> Result<String, String> {
     if let Ok(mut g) = active_call().lock() {
         *g = Some((call_id.clone(), dial_peer.clone()));
     }
+    crate::call_media::begin_call(true);
     let _ = start_call_media();
     let cfg = json!({
         "action": "start",
@@ -239,13 +243,29 @@ pub fn set_call_camera_enabled(enabled: bool) -> Result<(), String> {
         "call_id": call_id,
         "enabled": enabled,
     });
-    json_error(&p2p_runtime::p2p_call_video(&cfg), "could not change camera")
+    json_error(&p2p_runtime::p2p_call_video(&cfg), "could not change camera")?;
+    if enabled {
+        loud_for_video();
+    }
+    Ok(())
 }
 
-/// Which call the microphone is muted in, and whether the loudspeaker is off: a new window of the app
-/// has to show what the last one set.
+/// Our camera is on: the device is held in front of us now, not at the ear. The other side's camera
+/// alone changes nothing, or it would be loud right at the ear.
+fn loud_for_video() {
+    if crate::call_media::call_has_video() {
+        route_call_sound();
+    }
+}
+
+/// Asks Android, which takes a moment: not on the thread that draws.
+fn route_call_sound() {
+    #[cfg(target_os = "android")]
+    std::thread::spawn(crate::call_media::reroute_call);
+}
+
+/// Which call the microphone is muted in: a new window of the app has to show what the last one set.
 static MUTED_IN: Mutex<Option<String>> = Mutex::new(None);
-static SPEAKER_OFF: AtomicBool = AtomicBool::new(false);
 
 /// The microphone is muted in the call that is on.
 pub fn mic_muted() -> bool {
@@ -253,8 +273,14 @@ pub fn mic_muted() -> bool {
     muted_in.is_some() && current_call().ok().map(|(call_id, _)| call_id) == muted_in
 }
 
+/// The call is heard from the loudspeaker, or on a computer: it is heard.
 pub fn speaker_on() -> bool {
-    !SPEAKER_OFF.load(Ordering::SeqCst)
+    crate::call_media::loudspeaker_on()
+}
+
+/// False on a tablet without an earpiece and without a headset: the button could do nothing.
+pub fn speaker_has_a_choice() -> bool {
+    crate::call_media::loudspeaker_is_a_choice()
 }
 
 /// At the end of a window: it takes the call along, unless Android closed it to make the next one.
@@ -265,20 +291,9 @@ pub fn window_ends_call() -> bool {
     true
 }
 
-pub fn set_speaker(on: bool) -> Result<(), String> {
-    crate::call_media::set_desktop_speaker_on(on);
-    #[cfg(target_os = "android")]
-    {
-        let (call_id, _) = current_call()?;
-        let cfg = json!({
-            "action": "set_speaker",
-            "call_id": call_id,
-            "speaker_on": on,
-        });
-        json_error(&p2p_runtime::p2p_call_media(&cfg), "could not change speaker")?;
-    }
-    SPEAKER_OFF.store(!on, Ordering::SeqCst);
-    Ok(())
+pub fn set_speaker(on: bool) {
+    crate::call_media::choose_loudspeaker(on);
+    route_call_sound();
 }
 
 pub fn set_mic_muted(muted: bool) -> Result<(), String> {

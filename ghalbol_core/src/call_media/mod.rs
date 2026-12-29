@@ -15,6 +15,7 @@ mod audio_device;
 mod codec;
 mod crypto;
 mod jitter;
+mod loudspeaker;
 mod session;
 
 pub(crate) use audio_device::LinearResampler;
@@ -27,10 +28,11 @@ pub use audio_device::set_android_audio_ready;
 pub fn android_p2p_context_ready() -> bool {
     audio_device::is_android_audio_ready()
 }
-#[cfg(not(target_os = "android"))]
-pub use android_audio::set_speakerphone;
 #[cfg(target_os = "android")]
-pub use android_audio::{CallAudioRoute, set_speakerphone};
+pub use android_audio::{CallAudioRoute, reroute_call};
+pub use loudspeaker::{
+    begin_call, call_has_video, choose_loudspeaker, loudspeaker_is_a_choice, loudspeaker_on,
+};
 #[cfg(test)]
 pub use codec::NullCodec;
 pub use codec::{
@@ -39,24 +41,6 @@ pub use codec::{
 pub use session::{MediaControls, run_media_session};
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
-
-static SPEAKER_ON: AtomicBool = AtomicBool::new(true);
-
-/// Desktop playout follows this. Android picks the loudspeaker or the earpiece by it.
-pub fn set_desktop_speaker_on(on: bool) {
-    SPEAKER_ON.store(on, Ordering::Relaxed);
-}
-
-#[cfg(target_os = "android")]
-pub(crate) fn speaker_on() -> bool {
-    SPEAKER_ON.load(Ordering::Relaxed)
-}
-
-#[cfg(not(target_os = "android"))]
-pub fn desktop_speaker_on() -> bool {
-    SPEAKER_ON.load(Ordering::Relaxed)
-}
 
 pub use crypto::CallKey;
 pub(crate) use crypto::{MediaCrypto, first_counter};

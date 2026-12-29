@@ -149,7 +149,6 @@ pub fn p2p_call_signal(config: &Value) -> Value {
 /// - `{"action":"start","call_id":..,"recipient_public_key_hex":..}` — open media.
 /// - `{"action":"stop","call_id":..}` — tear down media.
 /// - `{"action":"set_mic_muted","call_id":..,"muted":bool}` — mute/unmute mic.
-/// - `{"action":"set_speaker","call_id":..,"speaker_on":bool}` — Android speakerphone.
 pub fn p2p_call_media(config: &Value) -> Value {
     let action = config
         .get("action")
@@ -188,16 +187,6 @@ pub fn p2p_call_media(config: &Value) -> Value {
             OutboundCmd::CallMediaSetMicMuted {
                 call_id: call_id.clone(),
                 muted,
-            }
-        }
-        "set_speaker" => {
-            let speaker_on = config
-                .get("speaker_on")
-                .and_then(|x| x.as_bool())
-                .unwrap_or(false);
-            OutboundCmd::CallMediaSetSpeaker {
-                call_id: call_id.clone(),
-                speaker_on,
             }
         }
         other => return json_err(format!("unknown call media action: {other}")),
