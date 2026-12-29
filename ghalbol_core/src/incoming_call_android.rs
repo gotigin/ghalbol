@@ -1506,6 +1506,7 @@ pub fn show(peer_public_key_hex: &str, _call_id: &str) {
             .collect();
     words.push(if video { "1" } else { "" }.into());
     words.push(crate::i18n::tc("call_not_heard"));
+    words.push(crate::i18n::tc("video_call"));
     if let Err(e) = imp::post_call(&title, &name, &words) {
         crate::flow_log::warn("call", format!("android incoming call notify failed: {e}"));
     }
@@ -1738,6 +1739,8 @@ mod call_page {
         match host::call_view().phase {
             CallPhase::Incoming => 1,
             CallPhase::Connected => 2,
+            // The page would close itself, and the lock screen would hide a running call.
+            CallPhase::None if crate::call_state::just_answered(crate::call_state::now_ms()) => 1,
             CallPhase::None | CallPhase::Outgoing => 0,
         }
     }
@@ -1796,6 +1799,14 @@ mod call_page {
         if let Err(e) = host::set_mic_muted(muted) {
             crate::flow_log::warn("call", format!("mute on the lock screen: {e}"));
         }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_wantVideo(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) {
+        host::want_call_video();
     }
 }
 

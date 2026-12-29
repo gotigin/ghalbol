@@ -635,6 +635,32 @@ pub fn add_call_video() -> Result<(), String> {
     start_video_call(&peer).map(|_| ())
 }
 
+/// The voice call that is to become a video call as soon as the app's call screen is there.
+#[cfg(any(test, target_os = "android"))]
+static VIDEO_WANTED: Mutex<Option<String>> = Mutex::new(None);
+
+/// "Video call" on Android's call page over the lock screen, once the phone is unlocked. The app
+/// does the rest: Android gives the camera, and asks for it, only while the app is on the screen.
+#[cfg(any(test, target_os = "android"))]
+pub(crate) fn want_call_video() {
+    *VIDEO_WANTED.lock().unwrap_or_else(|e| e.into_inner()) = Some(call_view().call_id);
+}
+
+#[cfg(target_os = "android")]
+pub fn app_on_screen() -> bool {
+    crate::p2p::app_ui_visible()
+}
+
+/// True once for each such wish, and only for the call it was meant for.
+#[cfg(any(test, target_os = "android"))]
+pub fn take_call_video_wanted(call: &CallView) -> bool {
+    if call.phase != CallPhase::Connected {
+        return false;
+    }
+    let wanted = VIDEO_WANTED.lock().unwrap_or_else(|e| e.into_inner()).take();
+    !call.video && wanted.is_some_and(|id| id == call.call_id)
+}
+
 /// Flip the in-call camera (front ↔ back on Android; no-op elsewhere when unsupported).
 pub fn flip_call_camera() -> Result<(), String> {
     #[cfg(target_os = "android")]
@@ -737,6 +763,32 @@ mod locked_app_tests {
         assert_eq!(resting(), None, "the person turns it on after a lock");
         let_go();
         assert!(!camera_comes_back("r"));
+    }
+
+    #[test]
+    fn video_wanted_on_the_lock_screen_counts_once_and_for_that_call_only() {
+        let _lock = call_state::lock_call_state_tests();
+        let view = |id: &str, phase, video| CallView {
+            phase,
+            call_id: id.into(),
+            video,
+            ..CallView::default()
+        };
+        let want = |id: &str| *VIDEO_WANTED.lock().unwrap() = Some(id.into());
+        want("w");
+        assert!(!take_call_video_wanted(&view("w", CallPhase::None, false)), "it waits for the call");
+        assert!(take_call_video_wanted(&view("w", CallPhase::Connected, false)));
+        assert!(!take_call_video_wanted(&view("w", CallPhase::Connected, false)), "once");
+        want("w");
+        assert!(!take_call_video_wanted(&view("next", CallPhase::Connected, false)));
+        assert!(!take_call_video_wanted(&view("w", CallPhase::Connected, false)), "forgotten");
+        want("w");
+        assert!(!take_call_video_wanted(&view("w", CallPhase::Connected, true)), "it has video already");
+        hold("h");
+        crate::p2p::call_active::on_voice_start("h", PK);
+        want_call_video();
+        assert!(take_call_video_wanted(&call_view()));
+        let_go();
     }
 
     #[test]

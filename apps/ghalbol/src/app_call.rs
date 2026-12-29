@@ -389,6 +389,9 @@ impl App {
             (ids!(end_call_button), if over.is_some() { ("\u{f060}", "back") } else { ("\u{f3dd}", if incoming { "decline" } else { "end_call" }) }, false),
             (ids!(accept_call_button), (if view.video { "\u{f03d}" } else { "\u{f095}" }, "accept"), false),
         ];
+        // People swipe an incoming call as often as they tap it. End call is only tapped.
+        self.ui.call_button(cx, ids!(accept_call_button)).set_swipes(cx, incoming);
+        self.ui.call_button(cx, ids!(end_call_button)).set_swipes(cx, incoming);
         for (id, (sign, word), on) in buttons {
             self.ui.call_button(cx, id).set(cx, sign, &i18n::tr(word), on);
         }
@@ -406,6 +409,11 @@ impl App {
             // It has been on the screen long enough.
             self.close_call(cx);
             return;
+        }
+        // Not behind the lock screen or another app: there is no camera there.
+        #[cfg(target_os = "android")]
+        if host::app_on_screen() && host::take_call_video_wanted(&self.call.view) {
+            self.ask_then_camera_on(cx);
         }
         let now = Instant::now();
         if self.call.error.as_ref().is_some_and(|(_, until)| now >= *until) {
@@ -624,13 +632,11 @@ impl App {
             self.after_call_button(cx, Ok(()));
         }
         if self.ui.call_button(cx, ids!(call_camera_button)).clicked(actions) {
-            let view = &self.call.view;
-            let call_id = view.call_id.clone();
-            if view.video && view.camera_on {
+            if self.call.view.video && self.call.view.camera_on {
                 let done = host::set_call_camera_enabled(false);
                 self.after_call_button(cx, done);
-            } else if !self.ask_first(false, true, AfterQuestion::CallCamera { call_id, at: Instant::now() }) {
-                self.call_camera_on(cx);
+            } else {
+                self.ask_then_camera_on(cx);
             }
         }
         if self.ui.call_button(cx, ids!(accept_call_button)).clicked(actions) {
@@ -656,6 +662,13 @@ impl App {
         let done = host::accept_incoming_call();
         self.after_call_button(cx, done);
         self.refresh_call_line(cx);
+    }
+
+    fn ask_then_camera_on(&mut self, cx: &mut Cx) {
+        let call_id = self.call.view.call_id.clone();
+        if !self.ask_first(false, true, AfterQuestion::CallCamera { call_id, at: Instant::now() }) {
+            self.call_camera_on(cx);
+        }
     }
 
     /// Also what turns a voice call into a video call.

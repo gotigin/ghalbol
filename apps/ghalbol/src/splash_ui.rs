@@ -2679,6 +2679,9 @@ script_mod! {
                                 }
                                 View{ width: Fill height: Fill }
                                 call_bottom := View{
+                                    // A swiped button leaves its row.
+                                    clip_x: false
+                                    clip_y: false
                                     width: Fill
                                     height: Fit
                                     flow: Down
@@ -2711,6 +2714,8 @@ script_mod! {
                                     // Equal columns: every button fits the narrowest phone, and
                                     // End call keeps its place.
                                     call_actions := View{
+                                        clip_x: false
+                                        clip_y: false
                                         width: Fill{max: 460}
                                         height: Fit
                                         flow: Right

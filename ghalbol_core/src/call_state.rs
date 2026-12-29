@@ -223,6 +223,16 @@ pub fn first_incoming_ringing() -> Option<(String, String)> {
     None
 }
 
+/// Answered on this device a moment ago: the sound of the call may not have started yet, and until
+/// then `p2p_call_status` knows no call. Bounded, so that sound that never starts ends this too.
+#[cfg(any(test, target_os = "android"))]
+pub fn just_answered(now: i64) -> bool {
+    store().lock().is_ok_and(|g| {
+        g.values()
+            .any(|c| c.phase == CallPhase::Connected && (0..5_000).contains(&(now - c.phase_at_ms)))
+    })
+}
+
 /// First outbound ring (caller waiting for peer accept) — never show Accept here.
 pub fn first_outgoing_ringing() -> Option<(String, String)> {
     let Ok(g) = store().lock() else {
@@ -613,6 +623,21 @@ mod tests {
         apply_outbound_ex(PK, "facts-2", CallSigKind::Accept, false).unwrap();
         let answered = call_facts("facts-2").unwrap();
         assert!(!answered.dialed && answered.answered_at_ms.is_some());
+        clear_all_calls();
+    }
+
+    #[test]
+    fn an_answered_call_is_known_before_its_sound_starts() {
+        let _lock = lock_call_state_tests();
+        const PK: &str = "0345b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        clear_all_calls();
+        apply_inbound_ex(PK, "gap", CallSigKind::Invite, false).unwrap();
+        assert!(!just_answered(now_ms()), "it still rings");
+        apply_outbound_ex(PK, "gap", CallSigKind::Accept, false).unwrap();
+        assert!(just_answered(now_ms()));
+        assert!(!just_answered(now_ms() + 6_000));
+        apply_inbound_ex(PK, "gap", CallSigKind::Hangup, false).unwrap();
+        assert!(!just_answered(now_ms()), "the other side has hung up");
         clear_all_calls();
     }
 
