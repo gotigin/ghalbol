@@ -250,8 +250,9 @@ pub async fn run_media_session(
                 play_limit = play_due;
             }
             _ = report.tick() => log_audio_info(format!(
-                "{} mic_gap_ms={} speaker_gap_ms={} wire_gap_ms={}",
+                "{} other_device={} mic_gap_ms={} speaker_gap_ms={} wire_gap_ms={}",
                 engine.receive_report(),
+                feedback.report(),
                 mic_gap.take_ms(),
                 speaker_gap.take_ms(),
                 wire_gap.take_ms(),

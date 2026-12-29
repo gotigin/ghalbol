@@ -18,8 +18,7 @@ use std::collections::VecDeque;
 use std::f32::consts::PI;
 use std::ops::RangeInclusive;
 
-use super::fourier::Fourier;
-use super::nearness::{Nearness, NearnessCheck};
+use super::nearness::{Loudness, Nearness, NearnessCheck, RANGES};
 use super::{FRAME_MS, FRAME_SAMPLES, SAMPLE_RATE_HZ, log_audio_info};
 
 const FRAMES_PER_S: usize = 1000 / FRAME_MS as usize;
@@ -36,9 +35,12 @@ const LOW_HZ: f32 = 400.0;
 /// Quietest tone that matters, in dB of full scale.
 const QUIETEST_DB: f32 = -50.0;
 
-/// Possible lengths of a lap, in frames: 160 to 600 ms, around the usual delay of a call.
-const LAPS: RangeInclusive<usize> = 8..=30;
+/// Possible lengths of a lap, in frames: from 160 ms to 1.5 s. After a pause of the network, the
+/// sound comes much later than usual for some seconds.
+const LAPS: RangeInclusive<usize> = 8..=75;
 const LAP_COUNT: usize = *LAPS.end() + 1;
+/// The length of a lap changes by up to so many frames while one is looked at.
+const DRIFT: usize = 1;
 /// Frames in which a steady tone is looked for.
 const RECENT: usize = 75;
 /// A tone that comes close to the loudest possible, as whistles do and hardly anything else.
@@ -106,6 +108,7 @@ struct Heard {
 
 pub struct FeedbackGuard {
     nearness: NearnessCheck,
+    mic_spectrum: Spectrum,
     /// Both devices are in one local network.
     same_network: bool,
     spectrum: Spectrum,
@@ -141,6 +144,7 @@ impl FeedbackGuard {
     pub fn new() -> Self {
         Self {
             nearness: NearnessCheck::new(),
+            mic_spectrum: Spectrum::new(),
             same_network: false,
             spectrum: Spectrum::new(),
             state: State::Listening,
@@ -167,8 +171,14 @@ impl FeedbackGuard {
     /// `pcm` is the next 20 ms of the microphone.
     pub fn on_mic(&mut self, pcm: &[i16]) {
         if pcm.len() == FRAME_SAMPLES {
-            self.nearness.on_mic(pcm);
+            self.mic_spectrum.push(pcm);
+            self.nearness.on_mic(self.mic_spectrum.ranges());
         }
+    }
+
+    /// What is known about the other device, for the log.
+    pub fn report(&mut self) -> String {
+        self.nearness.report()
     }
 
     pub fn set_same_network(&mut self, same: bool) {
@@ -209,7 +219,8 @@ impl FeedbackGuard {
         }
         let clear = self.spectrum.clear_tone();
         self.recent.push_back(clear);
-        self.nearness.on_received(pcm, clear.is_some());
+        self.nearness
+            .on_received(self.spectrum.ranges(), clear.is_some());
         if self.shifting {
             self.shifted += 1;
         }
@@ -219,7 +230,9 @@ impl FeedbackGuard {
             for lap in LAPS.take_while(|lap| *lap < self.heard.len()) {
                 // The newest one kept is one frame old.
                 let end = self.heard.len() - lap;
-                let earlier = self.heard.range(end - 1..(end + 2).min(self.heard.len()));
+                let earlier = self
+                    .heard
+                    .range(end.saturating_sub(DRIFT)..(end + 1 + DRIFT).min(self.heard.len()));
                 let share = |shift| tones.share_from(earlier.clone().map(|h| &h.tones), shift);
                 repeated[lap] = share(0.0);
                 if self.shifting && lap < self.shifted {
@@ -341,12 +354,12 @@ impl FeedbackGuard {
                 return self.found(hz, lap);
             }
         }
-        let stayed = self.shifted >= 50
+        let stayed = self.shifted >= LAP_COUNT + 15
             && self.frames_at(hz, self.shifted) * 10 >= self.shifted.min(RECENT) * 9;
         let doubtful = suspect.best >= 0.2 && self.shifted < 250;
         // Even the longest lap has brought something back by now.
-        let nothing = suspect.best < 0.1 && self.shifted >= 55;
-        if !stayed && !nothing && (self.shifted < 100 || doubtful) {
+        let nothing = suspect.best < 0.1 && self.shifted >= LAP_COUNT + 20;
+        if !stayed && !nothing && (self.shifted < 2 * LAP_COUNT || doubtful) {
             return State::Testing(suspect);
         }
         self.recent.clear();
@@ -412,7 +425,7 @@ impl FeedbackGuard {
         whistle.since_cut += 1;
         // The shift still runs, so a tone that is where it was did not come from us after all.
         let (frames, share) = self.returned(lap, PROOF.min(2 * lap + 10));
-        let stayed = self.frames_at(hz, whistle.since_cut.saturating_sub(2 * lap));
+        let stayed = self.frames_at(hz, whistle.since_cut.saturating_sub(lap + LAP_COUNT));
         if frames >= 15 && share < -0.4 || stayed >= 5 && share < 0.2 {
             log_audio_info(format!(
                 "the tone at {hz:.0} Hz was no whistle, volume back"
@@ -546,6 +559,9 @@ const FILTER: usize = 48;
 /// What a sine at full scale gives in [`Spectrum`].
 const FULL_TONE: f32 = (WINDOW * WINDOW) as f32 * 1.5 / 16.0;
 
+/// Power of a pitch range that counts as silence.
+const SILENCE: f32 = (WINDOW * WINDOW) as f32 * 1e-8;
+
 /// Spectrum of the last 64 ms.
 struct Spectrum {
     /// Low-pass for the lower sample rate of the analysis.
@@ -553,7 +569,7 @@ struct Spectrum {
     input: Vec<f32>,
     ring: Vec<f32>,
     window: Vec<f32>,
-    fourier: Fourier,
+    turns: Vec<(f32, f32)>,
     re: Vec<f32>,
     im: Vec<f32>,
     power: Vec<f32>,
@@ -577,7 +593,7 @@ impl Spectrum {
             input: vec![0.0; FILTER - 1],
             ring: vec![0.0; WINDOW],
             window: (0..WINDOW).map(|i| 0.5 - 0.5 * turn(i).cos()).collect(),
-            fourier: Fourier::new(WINDOW),
+            turns: (0..WINDOW / 2).map(|i| (-turn(i)).sin_cos()).collect(),
             re: vec![0.0; WINDOW],
             im: vec![0.0; WINDOW],
             power: vec![0.0; WINDOW / 2],
@@ -597,9 +613,36 @@ impl Spectrum {
             *re = x * w;
         }
         self.im.fill(0.0);
-        self.fourier.run(&mut self.re, &mut self.im);
+        self.transform();
         for (p, (re, im)) in self.power.iter_mut().zip(self.re.iter().zip(&self.im)) {
             *p = re * re + im * im;
+        }
+    }
+
+    /// Fourier transform of `re` and `im`, in place.
+    fn transform(&mut self) {
+        let (re, im) = (&mut self.re, &mut self.im);
+        let bits = WINDOW.trailing_zeros();
+        for i in 0..WINDOW {
+            let j = i.reverse_bits() >> (usize::BITS - bits);
+            if j > i {
+                re.swap(i, j);
+                im.swap(i, j);
+            }
+        }
+        let mut half = 1;
+        while half < WINDOW {
+            for start in (0..WINDOW).step_by(2 * half) {
+                for k in 0..half {
+                    let (sin, cos) = self.turns[k * (WINDOW / 2 / half)];
+                    let (i, j) = (start + k, start + k + half);
+                    let (a, b) = (re[j] * cos - im[j] * sin, re[j] * sin + im[j] * cos);
+                    (re[j], im[j]) = (re[i] - a, im[i] - b);
+                    re[i] += a;
+                    im[i] += b;
+                }
+            }
+            half *= 2;
         }
     }
 
@@ -650,6 +693,19 @@ impl Spectrum {
             }
         }
         tones
+    }
+
+    /// Loudness of each pitch range. Hiss below -80 dB counts as silence.
+    fn ranges(&self) -> Loudness {
+        std::array::from_fn(|r| {
+            let edge = |r: usize| {
+                let hz = 300.0 * (3_400.0f32 / 300.0).powf(r as f32 / RANGES as f32);
+                (hz / BIN_HZ).round() as usize
+            };
+            let (from, to) = (edge(r), edge(r + 1));
+            let power: f32 = self.power[from..to.max(from + 1)].iter().sum();
+            (power + SILENCE).ln()
+        })
     }
 
     fn loudness(&self) -> f32 {
@@ -856,8 +912,11 @@ mod tests {
         for hz in [440.0, 1_000.0, 2_730.0, 5_005.0] {
             let (cut, changed) = play_foreign(20, |n| sine(n, hz));
             assert_eq!(cut, 0.0, "{hz} Hz");
-            // One test of a second, then the tone is known.
-            assert!(changed <= 60, "{hz} Hz: {changed} frames changed");
+            // One test of two seconds, then the tone is known.
+            assert!(
+                changed <= 2 * FRAMES_PER_S,
+                "{hz} Hz: {changed} frames changed"
+            );
             let beeps = |n: usize| {
                 if (n / 9_600).is_multiple_of(2) {
                     sine(n, hz)
