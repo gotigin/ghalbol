@@ -35,7 +35,7 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 
 Since 1.1.1 an app without an account asks the Play Store app on the same phone for the invitation it was installed from ([ANDROID_APP_LINKS.md](ANDROID_APP_LINKS.md)). That changes no answer either: the app sends it to nobody, so it is not "collected". The invitation page of the website puts it into the link to Play, and the privacy policy says so.
 
-Version 1.2.0 changes no answer:
+Version 1.2.1 changes no answer (1.2.0 was never on Google Play):
 
 - **Another way during a block** (Tor, name services of Cloudflare and Google). They pass on or look up the way to our servers. They see an internet address, no data type of the form, and get no messages, names or public keys. Everything in it stays encrypted in transit.
 - **Files that the person saves** (private key, contacts, with or without a password) go where the person puts them. We don't get them.

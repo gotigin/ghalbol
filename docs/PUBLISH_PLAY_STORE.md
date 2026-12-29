@@ -6,7 +6,7 @@ Developer: **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**
 Listing copy: [`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md)  
 Data safety: [`DATA_SAFETY.md`](DATA_SAFETY.md)
 
-Play has **version code 12** (1.1.1; the Flutter app went up to 9). `apps/ghalbol/Cargo.toml` is at **version code 14 / version name 1.2.0**, the next upload (13 was uploaded and not used; Play takes no code twice). Each later upload increments `version_code` by 1. Never use a timestamp code. Never decrease it. Sign with the **same Play upload key** as those Flutter releases.
+Play has **version code 12** (1.1.1; the Flutter app went up to 9). `apps/ghalbol/Cargo.toml` is at **version code 15 / version name 1.2.1**, the next upload (13 and 14 were 1.2.0, uploaded and never given to everyone; Play takes no code twice). Each later upload increments `version_code` by 1. Never use a timestamp code. Never decrease it. Sign with the **same Play upload key** as those Flutter releases.
 
 ## Store URLs
 

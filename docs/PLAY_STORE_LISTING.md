@@ -73,18 +73,18 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Website: `https://ghalbol.com`
 - Email: support@gotigin.com
 
-## Release notes (v1.2.0 build 14)
+## Release notes (v1.2.1 build 15)
 
-At most 500 characters.
+At most 500 characters. They cover everything since 1.1.1, because 1.2.0 was never on Google Play.
 
-GhalBol 1.2.0:
+GhalBol 1.2.1:
 - If a network blocks GhalBol, it finds another way by itself: very, very hard to block
-- Calls ring also when GhalBol is closed
+- Calls ring also when GhalBol is closed. Swipe or tap to answer, then add video
 - Voice calls start at your ear, and you hear the other phone ringing
 - Video calls start and recover more reliably
 - Louder voice messages
 - Choose when to ask for your password
-- Save your private key, and take your contacts to a new account
+- Save your private key, take your contacts to a new account
 - Starts in your phone's language
 - Fixed: the app could freeze or close
 
