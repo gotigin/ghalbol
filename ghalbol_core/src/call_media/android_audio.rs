@@ -41,7 +41,7 @@ mod imp {
     /// Held while the call is heard from the earpiece.
     static DARK_AT_THE_EAR: Mutex<Option<Global<JObject<'static>>>> = Mutex::new(None);
 
-    fn with_audio_manager<T, F>(f: F) -> Result<T, String>
+    pub(crate) fn with_audio_manager<T, F>(f: F) -> Result<T, String>
     where
         F: FnOnce(&mut Env, &JObject) -> jni::errors::Result<T>,
     {
@@ -105,8 +105,7 @@ mod imp {
         })
     }
 
-    /// Android's id and type of every output connected now.
-    fn outputs(env: &mut Env, am: &JObject) -> jni::errors::Result<Vec<(i32, i32)>> {
+    fn output_list<'a>(env: &mut Env<'a>, am: &JObject) -> jni::errors::Result<JObjectArray<'a>> {
         let devices = env
             .call_method(
                 am,
@@ -115,16 +114,39 @@ mod imp {
                 &[JValue::Int(GET_DEVICES_OUTPUTS)],
             )?
             .l()?;
-        let devices = env.cast_local::<JObjectArray>(devices)?;
+        env.cast_local::<JObjectArray>(devices)
+    }
+
+    fn device_id(env: &mut Env, device: &JObject) -> jni::errors::Result<i32> {
+        env.call_method(device, jni_str!("getId"), jni_sig!(() -> int), &[])?
+            .i()
+    }
+
+    /// Android's id and type of every output connected now.
+    fn outputs(env: &mut Env, am: &JObject) -> jni::errors::Result<Vec<(i32, i32)>> {
+        let devices = output_list(env, am)?;
         let mut found = Vec::new();
         for i in 0..devices.len(env)? {
             let device = devices.get_element(env, i)?;
-            let id = env
-                .call_method(&device, jni_str!("getId"), jni_sig!(() -> int), &[])?
-                .i()?;
-            found.push((id, device_type(env, &device)?));
+            found.push((device_id(env, &device)?, device_type(env, &device)?));
         }
         Ok(found)
+    }
+
+    /// Android's object for the output with this id, if it is still there.
+    pub(crate) fn output_device<'a>(
+        env: &mut Env<'a>,
+        am: &JObject,
+        wanted: i32,
+    ) -> jni::errors::Result<Option<JObject<'a>>> {
+        let devices = output_list(env, am)?;
+        for i in 0..devices.len(env)? {
+            let device = devices.get_element(env, i)?;
+            if device_id(env, &device)? == wanted {
+                return Ok(Some(device));
+            }
+        }
+        Ok(None)
     }
 
     /// Types of the outputs connected now.
@@ -442,4 +464,6 @@ mod imp {
 #[cfg(target_os = "android")]
 pub use imp::{CallAudioRoute, reroute_call};
 #[cfg(target_os = "android")]
-pub(crate) use imp::{NoteAtTheEar, note_way};
+pub(super) use imp::{NoteAtTheEar, output_device, with_audio_manager};
+#[cfg(target_os = "android")]
+pub(crate) use imp::note_way;

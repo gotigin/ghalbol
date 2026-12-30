@@ -16,6 +16,8 @@ mod codec;
 mod crypto;
 mod jitter;
 mod loudspeaker;
+#[cfg(target_os = "android")]
+mod note_track;
 mod session;
 
 pub(crate) use audio_device::LinearResampler;
@@ -31,7 +33,9 @@ pub fn android_p2p_context_ready() -> bool {
 #[cfg(target_os = "android")]
 pub use android_audio::{CallAudioRoute, reroute_call};
 #[cfg(target_os = "android")]
-pub(crate) use android_audio::{NoteAtTheEar, note_way};
+pub(crate) use android_audio::note_way;
+#[cfg(target_os = "android")]
+pub(crate) use note_track::NoteTrack;
 pub(crate) use aec::CallAec;
 pub use loudspeaker::{
     begin_call, call_has_video, choose_loudspeaker, loudspeaker_is_a_choice, loudspeaker_on,

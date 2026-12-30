@@ -49,10 +49,10 @@ impl Output {
 mod imp {
     use super::*;
 
-    use crate::call_media::{NoteAtTheEar, note_way};
+    use crate::call_media::{NoteTrack, note_way};
     use oboe::{
         AudioOutputCallback, AudioOutputStreamSafe, AudioStream, AudioStreamAsync,
-        AudioStreamBuilder, ContentType, DataCallbackResult, Error, Mono, SampleRateConversionQuality, Usage,
+        AudioStreamBuilder, DataCallbackResult, Error, Mono, SampleRateConversionQuality, Usage,
     };
 
     pub(super) struct Feed {
@@ -60,9 +60,9 @@ mod imp {
         gone: Arc<AtomicBool>,
     }
 
-    pub(super) struct Stream {
-        _sound: AudioStreamAsync<oboe::Output, Feed>,
-        _dark: Option<NoteAtTheEar>,
+    pub(super) enum Stream {
+        AndroidChooses { _stream: AudioStreamAsync<oboe::Output, Feed> },
+        Named { _track: NoteTrack },
     }
 
     impl AudioOutputCallback for Feed {
@@ -90,7 +90,13 @@ mod imp {
         gone: Arc<AtomicBool>,
     ) -> Result<(Stream, Way), String> {
         let way = note_way(chose_ear);
-        let mut builder = AudioStreamBuilder::default()
+        let where_to = Way { outside: way.outside, at_ear: way.choice.then_some(way.at_ear) };
+        if let Some(id) = way.device {
+            crate::flow_log::info("Voice", format!("voice note to device {id}, ear {}", way.at_ear));
+            let track = NoteTrack::start(id, way, chose_ear, next, gone)?;
+            return Ok((Stream::Named { _track: track }, where_to));
+        }
+        let mut stream = AudioStreamBuilder::default()
             .set_output()
             .set_mono()
             .set_f32()
@@ -98,24 +104,12 @@ mod imp {
             .set_sample_rate_conversion_quality(SampleRateConversionQuality::Medium)
             .set_channel_conversion_allowed(true)
             .set_format_conversion_allowed(true)
-            .set_usage(Usage::Media);
-        if let Some(id) = way.device {
-            crate::flow_log::info("Voice", format!("voice note to device {id}, ear {}", way.at_ear));
-            builder = builder.set_device_id(id);
-        }
-        let to_ear = way.device.is_some() && way.at_ear;
-        if to_ear {
-            // Android itself plays such sound at the ear, with the volume of calls.
-            builder = builder.set_usage(Usage::VoiceCommunication).set_content_type(ContentType::Speech);
-        }
-        let mut stream = builder
+            .set_usage(Usage::Media)
             .set_callback(Feed { next: Box::new(next), gone })
             .open_stream()
             .map_err(|e| format!("speaker stream: {e:?}"))?;
         stream.start().map_err(|e| format!("speaker start: {e:?}"))?;
-        let dark = to_ear.then(NoteAtTheEar::start);
-        let at_ear = way.choice.then_some(way.at_ear);
-        Ok((Stream { _sound: stream, _dark: dark }, Way { outside: way.outside, at_ear }))
+        Ok((Stream::AndroidChooses { _stream: stream }, where_to))
     }
 }
 
