@@ -68,11 +68,7 @@ jobs:
       # For whoever can read the log but not download the artifact below.
       - name: Pictures as text (base64 of JPEG)
         if: always()
-        run: |
-          for picture in out/*.png; do
-            sips -Z 1000 -s format jpeg -s formatOptions 60 "$picture" --out small.jpg >/dev/null
-            echo "picture $(basename "$picture") $(base64 -i small.jpg)"
-          done
+        run: ./scripts/macos/pictures-as-text.sh out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -81,3 +77,25 @@ jobs:
             out/*.png
             out/*.log
             ~/Library/Logs/DiagnosticReports/*
+
+  # As users would get it, but signed for nobody: it is started here and not kept. It takes long, so
+  # only by hand or with "[mac package]" in the commit message.
+  package:
+    name: Package for both processors
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac package]')
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-package
+          cache-on-failure: true
+      - run: ./scripts/package_macos.sh
+      - name: Start it from the .dmg
+        run: ./scripts/macos/check-dmg.sh dist/ghalbol-macos.dmg out
+      - name: Pictures as text (base64 of JPEG)
+        if: always()
+        run: ./scripts/macos/pictures-as-text.sh out
