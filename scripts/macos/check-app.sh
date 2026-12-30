@@ -148,6 +148,16 @@ hand screen shot "$OUT/file-5-after.png"
 # A file window that is still open would block the rest.
 [[ $FAILED == 0 ]] || { hand "$PID_A" escape; hand "$PID_A" escape; }
 
+# The buttons of a video call hide after a while, and the first click may only wake the window.
+hang_up() {
+  for _ in 1 2 3 4; do
+    hand "$PID_A" click 1 "End call" 2>/dev/null && return
+    hand "$PID_A" tap 40 50
+    hand "$PID_A" shot "$OUT/call-buttons.png"
+  done
+  return 1
+}
+
 # call <voice|video> <words in the menu>: A calls B
 call() {
   hand "$PID_A" tap 97.5 7.5
@@ -160,9 +170,7 @@ call() {
   hand screen shot "$OUT/call-$1-2-screen.png"
   hand "$PID_A" shot "$OUT/call-$1-3-A.png"
   hand "$PID_B" shot "$OUT/call-$1-4-B.png"
-  # The buttons of a video call hide after a while.
-  [[ "$1" == voice ]] || hand "$PID_A" tap 50 50
-  should "$1 call: A hangs up" hand "$PID_A" click 10 "End call"
+  should "$1 call: A hangs up" hang_up
   sleep 4
   hand "$PID_A" shot "$OUT/call-$1-5-after.png"
 }
@@ -182,16 +190,22 @@ wait "$PID_A" 2>/dev/null
 
 # As a person starts it: by macOS itself and with this Mac's own home folder and Keychain. Only so
 # can macOS ask about notices, and only so is there a Keychain that opens the app the next time.
+INSTALLED="/Applications/$(basename "$APP")"
+ditto "$APP" "$INSTALLED"
 opened() {
-  open -n "$APP" --stdout "$OUT/app-C.log" --stderr "$OUT/app-C.log"
+  open -n "$INSTALLED" --stdout "$OUT/app-C.log" --stderr "$OUT/app-C.log"
   sleep 4
-  PID_C="$(pgrep -nf "$BIN")"
+  PID_C="$(pgrep -nf "$INSTALLED/Contents/MacOS/")"
   PIDS+=("$PID_C")
 }
 opened
 account C "$PID_C"
 sleep 3
-hand screen shot "$OUT/C-1-notices.png"
+hand screen shot "$OUT/C-1-questions.png"
+# macOS asks about the local network: "Allow". A question about notices may follow.
+hand screen tap 55.7 44
+sleep 2
+hand screen shot "$OUT/C-1-questions-2.png"
 hand "$PID_C" click 10 "Settings" >/dev/null
 for _ in 1 2 3 4 5 6 7 8; do
   hand "$PID_C" click 1 "When to ask for the password" >/dev/null 2>&1 && break
