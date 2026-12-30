@@ -1,0 +1,10 @@
+[package]
+name = "ghalbol_font_pack"
+version = "0.1.0"
+edition = "2021"
+description = "Packs fonts for the Android download without losing a byte, and opens them in the app"
+publish = false
+
+[dependencies]
+# The version Tor already brings into the app, so the app gets no second copy.
+zstd = { version = "0.14", default-features = false }

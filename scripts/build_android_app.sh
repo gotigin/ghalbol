@@ -87,7 +87,8 @@ fi
 TOOL_DIR="$ROOT/target/cargo-makepad"
 if [[ ! -x "$TOOL_DIR/bin/cargo-makepad" ]] \
   || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/compile.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]] \
-  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/sdk.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]]; then
+  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/sdk.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]] \
+  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/font_assets.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]]; then
   # From scratch: cargo does not look for changes in sources under ~/.cargo.
   rm -rf "$TOOL_DIR/target"
   CARGO_TARGET_DIR="$TOOL_DIR/target" cargo install --force --locked \
@@ -167,6 +168,11 @@ if [[ "$MODE" == "run" ]]; then
     MODE="build"
   fi
 fi
+
+# The fonts go into the package packed (tools/font-pack): the same fonts, about 7 MB less to download.
+export MAKEPAD_PACKED_FONTS="$ROOT/target/packed-fonts"
+cargo run --release -q -p ghalbol_font_pack -- "$MAKEPAD_PACKED_FONTS" \
+  "makepad_widgets=$MAKEPAD_SRC/widgets" "ghalbol_app=$ROOT/apps/ghalbol"
 
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 

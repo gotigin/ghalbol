@@ -14,6 +14,7 @@ members = [
     "tools/serve-dir",
     "tools/check-translations",
     "tools/third-party-licences",
+    "tools/font-pack",
 ]
 exclude = [
     "vendor/makepad",
