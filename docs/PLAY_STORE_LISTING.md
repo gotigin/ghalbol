@@ -78,9 +78,9 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 At most 500 characters. The notes of 1.2.1 and 1.2.2 are on Google Play.
 
 GhalBol 1.3.0:
-- Video calls hang less on long or weak connections
+- Video calls no longer freeze with some phones, and hang less on weak connections
 - A call shows which way it goes, for example Direct
-- Voice messages play on the loudspeaker. One tap moves them to your ear
+- Calls on the loudspeaker and voice messages are louder. One tap moves a voice message to your ear
 - A shared invitation says who sends it
 - New accounts are offered a copy in a file with a password
 - Smaller download

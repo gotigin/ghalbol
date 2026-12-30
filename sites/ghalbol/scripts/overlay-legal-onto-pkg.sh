@@ -84,20 +84,4 @@ fi
 
 "$SITE/scripts/patch-web-shell.sh" "$PKG/index.html"
 
-if ! grep -q '<noscript>' "$PKG/index.html"; then
-  awk '
-    /<\/body>/ && !done {
-      print "        <noscript>"
-      print "          <h1>GhalBol: No border between two people</h1>"
-      print "          <p>Private messages, voice and video calls for two people. Encrypted on your device, no phone number, no ads. Trademark Gotigin · GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED.</p>"
-      print "          <p><a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/support\">Support</a> · <a href=\"/about\">About</a> · <a href=\"/download/windows\">Windows</a> · <a href=\"/download/linux\">Linux</a>.</p>"
-      print "          <p>Parent: <a href=\"https://gotigin.com/\">gotigin.com</a>.</p>"
-      print "        </noscript>"
-      done = 1
-    }
-    { print }
-    END { if (!done) exit 2 }
-  ' "$PKG/index.html" > "$PKG/index.html.tmp" && mv "$PKG/index.html.tmp" "$PKG/index.html"
-fi
-
 echo "Overlayed same-site pages onto $PKG (Makepad index preserved)"

@@ -646,6 +646,10 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
                     now_ms.saturating_sub(parsed.created_at_ms)
                 ),
             );
+            call_state::note_late_invite(
+                &parsed.call_id,
+                call_state::invite_payload_wants_video(&parsed.payload),
+            );
             drop_pending_call_invite(&parsed.call_id);
             call_state::clear_peer(&parsed.sender_public_key_hex);
             platform_incoming_call_dismiss();
@@ -667,6 +671,7 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
     let invite_video = call_state::invite_payload_wants_video(&parsed.payload);
     // Capture before Hangup/Reject clears peer call state.
     let prior_video = call_state::peer_call_video_enabled(&parsed.sender_public_key_hex)
+        || call_state::call_facts(&parsed.call_id).is_some_and(|f| f.video)
         || crate::p2p::call_active::snapshot()
             .filter(|s| s.call_id == parsed.call_id)
             .is_some_and(|s| s.video_active || s.camera_on || s.remote_video_on);

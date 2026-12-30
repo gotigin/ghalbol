@@ -1,7 +1,8 @@
 //! ghalbol.com packs: every catalogue table has every `en.tsv` key, in order.
 //! Hindi and Urdu must be real translations (not English, not `@@EN@@`).
 //! `data-i18n` / `siteT` / `T` keys in the static site must exist in `en.tsv`,
-//! and the inline English must match the source row.
+//! and the inline English must match the source row. `shell/home.html` (the home
+//! page as text) must hold every text `src/main.rs` paints.
 //!
 //!     check-translations <site dir>      (sites/ghalbol)
 //!
@@ -254,6 +255,27 @@ fn main() -> ExitCode {
 
     let mut sources = Vec::new();
     html_files(&site.join("static"), &mut sources);
+    // The home page as text says what the drawn page says: every text main.rs
+    // paints is in it, as often as it is painted.
+    let home = site.join("shell/home.html");
+    let home_text = fs::read_to_string(&home).unwrap_or_default();
+    let main_rs = fs::read_to_string(site.join("src/main.rs")).unwrap_or_default();
+    let mut painted: HashMap<&str, usize> = HashMap::new();
+    for line in main_rs.lines().filter(|l| l.trim_start().starts_with("(ids!(")) {
+        if let Some(key) = line.split('"').nth(1) {
+            *painted.entry(key).or_default() += 1;
+        }
+    }
+    if painted.is_empty() {
+        problems.push("src/main.rs: no painted texts found".into());
+    }
+    for (key, n) in painted {
+        let have = home_text.matches(&format!("data-i18n=\"{key}\"")).count();
+        if have != n {
+            problems.push(format!("shell/home.html: {key} is there {have} times, the drawn page has it {n} times"));
+        }
+    }
+    sources.push(home);
     sources.push(site.join("client/account-app.js"));
     sources.push(site.join("static/js/nav-menu.js"));
     sources.push(site.join("static/js/auth-nav.js"));
