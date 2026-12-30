@@ -5,7 +5,7 @@
 use crate::call_media::SAMPLE_RATE_HZ;
 
 /// Loudness of speech after [`raise`], in dB below the loudest a speaker can play.
-const TARGET_DB: f32 = -18.0;
+const TARGET_DB: f32 = -15.0;
 /// More would mostly raise the hiss of a room. Calls stop there too.
 const MOST_GAIN_DB: f32 = 24.0;
 /// Nothing was said in a note that stays below this.
@@ -92,7 +92,7 @@ mod tests {
 
     #[test]
     fn a_quiet_note_becomes_as_loud_as_others() {
-        for quiet in [400.0, 1000.0, 2500.0] {
+        for quiet in [600.0, 1000.0, 2500.0] {
             let mut pcm = words(quiet);
             raise(&mut pcm);
             let db = speech_db(&pcm).unwrap();

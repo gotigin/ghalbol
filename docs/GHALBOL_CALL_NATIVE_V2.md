@@ -91,6 +91,31 @@ analysis fed the render (playback) stream as the echo reference.
 
 ---
 
+### Loudness on a phone's loudspeaker
+
+`call_media/loudness.rs`, Android only. The sender evens out the voice (AGC2), but leaves its peaks at
+about -5 dB of full scale and its words far below, so the loudspeaker is never used fully. Before the
+echo canceller sees the sound, words are raised by up to 9 dB and peaks are held at -1 dB, 5 ms ahead.
+Speech becomes about 8 dB louder (measured as LUFS with five recordings, three microphone levels each).
+
+- **Only from the loudspeaker** (`loudspeaker_on()`): never at the ear, in a headset, for the dial tones
+  or on a computer.
+- **Not hiss:** sound below -50 dB is not raised, sound above -38 dB fully.
+- **Not between near devices**, which could whistle: `nearness.rs` compares the rhythm of the microphone
+  with what arrives. *Near*: nothing is raised. *Not known yet*: nothing is raised while the call goes
+  directly inside one network. Sound that stays equally loud for 0.8 s takes the extra loudness away for
+  10 s, longer each time. It comes back by 3 dB a second.
+- The report line in the log has `other_device=` with the nearness and `extra_db=`.
+
+Simulated (two rooms, own echo from -5 to 12 dB): what comes back as echo stays the same. Near devices
+in one network: no change. Near devices in different networks can whistle somewhat longer in the first
+seconds, until they are recognized (5 to 10 s of talk). Not measured: what a maker's own sound
+processing does with a call at full volume.
+
+Voice notes are raised as a whole when played, to -15 dB (`voice_level.rs`).
+
+---
+
 ## Transport decision (the one big choice)
 
 A call wants an **unreliable** datagram channel: drop a late audio packet, never

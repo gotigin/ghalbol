@@ -7,7 +7,8 @@
 //! ```
 //! This module owns encode/decode, per-frame crypto, and the jitter buffer.
 //! Audio device I/O and echo cancellation live beside this engine. The session
-//! feeds speaker audio into the canceller before it encodes the microphone.
+//! feeds speaker audio into the canceller before it encodes the microphone. `loudness` raises voices for a
+//! phone's loudspeaker, unless `nearness` hears that the two devices are close together.
 
 mod aec;
 mod android_audio;
@@ -15,12 +16,15 @@ mod audio_device;
 mod codec;
 mod crypto;
 mod jitter;
+mod loudness;
 mod loudspeaker;
+mod nearness;
 #[cfg(target_os = "android")]
 mod note_track;
 mod session;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod sound_blocks;
+mod spectrum;
 
 pub(crate) use audio_device::LinearResampler;
 pub use audio_device::default_audio_backend;
