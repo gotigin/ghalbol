@@ -11,7 +11,7 @@ State of the rules: 2026-12-27. All files are x86_64 and hold the same app.
 
 The .deb, the .rpm and the archive need glibc 2.35: Ubuntu 22.04, Debian 12, Fedora 36 or newer. The files are on GitHub Releases, which costs nothing however many people download them. https://ghalbol.com/download/linux still offers only the archive; the links to the other files join it with the first release, not before, because they would lead nowhere.
 
-**Updates.** An installed app asks ghalbol.com once a day for the newest version number and tells the person; it never installs anything. The person downloads and installs the new file. Chats and contacts stay (`~/.local/share/com.ghalbol`), also after removing the package.
+**Updates.** An installed app asks ghalbol.com for the newest version number, at most every four hours while it is used, and tells the person; it never installs anything. The person downloads and installs the new file. Chats and contacts stay (`~/.local/share/com.ghalbol`), also after removing the package.
 
 ## How the files are made
 

@@ -548,24 +548,25 @@ struct UpdateSlot {
 static UPDATE: Mutex<UpdateSlot> =
     Mutex::new(UpdateSlot { busy: false, ask_again: None, result: None });
 
-/// Ask for a newer version, once a day; an hour after a question without an answer.
+/// Ask for a newer version, every four hours while the app is used; an hour after a
+/// question without an answer.
 pub fn look_for_update() {
-    const DAY: Duration = Duration::from_secs(24 * 60 * 60);
+    const FOUR_HOURS: Duration = Duration::from_secs(4 * 60 * 60);
     const HOUR: Duration = Duration::from_secs(60 * 60);
     {
         let mut s = lock_slot(&UPDATE);
-        // The time of day, because the other clock stands still while a phone sleeps. More than a day
-        // to go: somebody set the clock back.
+        // The time of day, because the other clock stands still while a phone sleeps. More than
+        // four hours to go: somebody set the clock back.
         let now = SystemTime::now();
         let wait = s.ask_again.and_then(|at| at.duration_since(now).ok());
-        if s.busy || wait.is_some_and(|w| w > Duration::ZERO && w <= DAY) {
+        if s.busy || wait.is_some_and(|w| w > Duration::ZERO && w <= FOUR_HOURS) {
             return;
         }
         s.busy = true;
     }
     let started = std::thread::Builder::new().name("ghalbol-update".into()).spawn(|| {
         let answer = newer_version(crate::app_help::VERSION);
-        let pause = if answer.is_ok() { DAY } else { HOUR };
+        let pause = if answer.is_ok() { FOUR_HOURS } else { HOUR };
         {
             let mut s = lock_slot(&UPDATE);
             s.busy = false;
