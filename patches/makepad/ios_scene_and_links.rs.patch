@@ -61,7 +61,7 @@ index 74dc30a6..a2abbc45 100644
          apple::ios::ios_event::IosEvent,
          apple::ios_app::IosApp,
          apple::ios_app::{with_ios_app, GEOM_CHECK_PENDING, IOS_APP},
-@@ -395,6 +395,122 @@ extern "C" fn view_safe_area_insets_did_change(_this: &Object, _: Sel) {
+@@ -395,6 +395,131 @@ extern "C" fn view_safe_area_insets_did_change(_this: &Object, _: Sel) {
      decl.register()
  }
  
@@ -78,6 +78,9 @@ index 74dc30a6..a2abbc45 100644
 +}
 +
 +fn tell_links(contexts: ObjcId) {
++    if contexts.is_null() {
++        return;
++    }
 +    unsafe {
 +        let all: ObjcId = msg_send![contexts, allObjects];
 +        let count: u64 = msg_send![all, count];
@@ -102,9 +105,15 @@ index 74dc30a6..a2abbc45 100644
 +
 +    extern "C" fn will_connect(_: &Object, _: Sel, scene: ObjcId, _: ObjcId, options: ObjcId) {
 +        with_ios_app(|app| app.open_window(scene));
++        if options.is_null() {
++            return;
++        }
 +        unsafe {
 +            tell_links(msg_send![options, URLContexts]);
 +            let activities: ObjcId = msg_send![options, userActivities];
++            if activities.is_null() {
++                return;
++            }
 +            let all: ObjcId = msg_send![activities, allObjects];
 +            let count: u64 = msg_send![all, count];
 +            for index in 0..count {
@@ -184,7 +193,7 @@ index 74dc30a6..a2abbc45 100644
  pub fn define_ios_app_delegate() -> *const Class {
      let superclass = class!(NSObject);
      let mut decl = ClassDecl::new("NSAppDelegate", superclass).unwrap();
-@@ -405,7 +521,19 @@ extern "C" fn did_finish_launching_with_options(
+@@ -405,7 +530,19 @@ extern "C" fn did_finish_launching_with_options(
          _: ObjcId,
          _: ObjcId,
      ) -> BOOL {
@@ -205,7 +214,7 @@ index 74dc30a6..a2abbc45 100644
          YES
      }
  
-@@ -455,6 +583,10 @@ extern "C" fn application_will_terminate(_: &Object, _: Sel, _: ObjcId) {
+@@ -455,6 +592,10 @@ extern "C" fn application_will_terminate(_: &Object, _: Sel, _: ObjcId) {
              sel!(applicationWillTerminate:),
              application_will_terminate as extern "C" fn(&Object, Sel, ObjcId),
          );
