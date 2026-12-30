@@ -826,7 +826,7 @@ mod tests {
     fn the_way_fits_the_narrowest_phone_in_every_language() {
         let mut ruler = crate::word_room::Ruler::new();
         // What the call screen leaves beside the button in the corner, and the button's own edges.
-        let room = crate::word_room::NARROWEST - 20.0 - 49.0 - 4.0 - 2.0 * WAY_EDGE;
+        let room = crate::word_room::NARROWEST - 20.0 - 49.0 - 5.0 - 4.0 - 2.0 * WAY_EDGE;
         let mut wrong = Vec::new();
         for way in [CallWay::Direct, CallWay::Server, CallWay::HiddenRoute] {
             let (sign, name, about) = way_face(way);

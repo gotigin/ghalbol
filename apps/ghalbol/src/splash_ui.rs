@@ -2669,7 +2669,7 @@ script_mod! {
                                                 visible: false
                                                 width: Fit
                                                 height: 30
-                                                margin: Inset{left: 0. right: 0. top: 6. bottom: 0.}
+                                                margin: Inset{left: 5. right: 0. top: 6. bottom: 0.}
                                                 padding: Inset{left: 10. right: 10. top: 0. bottom: 0.}
                                                 draw_bg.border_radius: 15.0
                                                 draw_text.text_style.font_size: 10
