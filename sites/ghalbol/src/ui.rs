@@ -594,7 +594,7 @@ script_mod! {
                                         flow: Down
                                         spacing: 16.
                                         Eyebrow{ body: "GhalBol" }
-                                        hero_title := Headline{ body: "Encrypted chat you own." }
+                                        hero_title := Headline{ body: "No border between two people." }
                                         hero_lede := Lede{ body: "1:1 text and voice/video calls — no phone number, keys and transcripts on your device." }
                                         cta_row := View{
                                             width: Fill height: Fit
