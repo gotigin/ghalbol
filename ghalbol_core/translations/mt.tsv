@@ -331,8 +331,6 @@ msg_display_name_saved	L-isem muri ġie salvat — l-istediniet ġodda jinkluduh
 msg_no_log_lines	Għad m'hemm l-ebda linja fir-reġistru.
 msg_alternate_path	Qed tintuża triq alternattiva biex jintlaħaq GhalBol.
 msg_no_network	M'hemmx netwerk — il-messaġġi jibqgħu fil-kju sakemm l-apparat jikkonnettja.
-msg_network_blocked_locally	Dan in-netwerk jidher imblukkat lokalment (dħul fil-Wi‑Fi jew DNS). Il-messaġġi jibqgħu fil-kju.
-msg_hosts_blocked	Is-servers ta' GhalBol jidhru mblukkati fuq dan in-netwerk. Qed tiġi ppruvata triq alternattiva jekk Tor ikun disponibbli.
 msg_queued_until_online	Fil-kju sakemm jikkonnettja
 msg_banner_incoming	Sejħa dieħla · {name}
 msg_banner_calling	Qed iċċempel lil {name}…

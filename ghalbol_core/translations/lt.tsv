@@ -313,8 +313,6 @@ msg_display_name_saved	Rodomas vardas išsaugotas — jis bus naujuose pakvietim
 msg_no_log_lines	Žurnalo įrašų dar nėra.
 msg_alternate_path	GhalBol pasiekiamas alternatyviu keliu.
 msg_no_network	Nėra tinklo — žinutės lieka eilėje, kol įrenginys prisijungs prie interneto.
-msg_network_blocked_locally	Panašu, kad šis tinklas užblokuotas vietoje (Wi‑Fi prisijungimas arba DNS). Žinutės lieka eilėje.
-msg_hosts_blocked	Panašu, kad GhalBol serveriai šiame tinkle užblokuoti. Jei Tor pasiekiamas, bandomas alternatyvus kelias.
 msg_queued_until_online	Eilėje, kol atsiras ryšys
 msg_banner_incoming	Gaunamas skambutis · {name}
 msg_banner_calling	Skambinama: {name}…

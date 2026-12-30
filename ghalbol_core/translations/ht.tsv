@@ -331,8 +331,6 @@ msg_display_name_saved	Non ki parèt sere — nouvo envitasyon yo ap gen li
 msg_no_log_lines	Poko gen liy nan jounal la.
 msg_alternate_path	N ap sèvi ak yon lòt chemen pou rive nan GhalBol.
 msg_no_network	Pa gen rezo — mesaj yo rete an fil datant jiskaske aparèy la sou entènèt.
-msg_network_blocked_locally	Rezo sa a sanble bloke lokalman (koneksyon Wi‑Fi oswa DNS). Mesaj yo rete an fil datant.
-msg_hosts_blocked	Sèvè GhalBol yo sanble bloke sou rezo sa a. N ap eseye yon lòt chemen si Tor disponib.
 msg_queued_until_online	An fil datant jiskaske ou sou entènèt
 msg_banner_incoming	Apèl k ap antre · {name}
 msg_banner_calling	N ap rele {name}…

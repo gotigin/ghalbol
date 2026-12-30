@@ -331,8 +331,6 @@ msg_display_name_saved	प्रदर्शित नाम सहेजा ग
 msg_no_log_lines	अभी कोई लॉग नहीं।
 msg_alternate_path	GhalBol तक पहुँचने के लिए दूसरा रास्ता इस्तेमाल हो रहा है।
 msg_no_network	नेटवर्क नहीं है — डिवाइस ऑनलाइन होने तक संदेश कतार में रहेंगे।
-msg_network_blocked_locally	यह नेटवर्क स्थानीय रूप से रुका हुआ लगता है (Wi‑Fi लॉगिन या DNS)। संदेश कतार में रहेंगे।
-msg_hosts_blocked	इस नेटवर्क पर GhalBol सर्वर ब्लॉक लगते हैं। Tor उपलब्ध हो तो दूसरा रास्ता आज़माया जा रहा है।
 msg_queued_until_online	ऑनलाइन होने तक कतार में
 msg_banner_incoming	आने वाली कॉल · {name}
 msg_banner_calling	{name} को कॉल कर रहे हैं…

@@ -331,8 +331,6 @@ msg_display_name_saved	საჩვენებელი სახელი შ�
 msg_no_log_lines	ჟურნალში ჩანაწერები ჯერ არ არის.
 msg_alternate_path	GhalBol-თან დასაკავშირებლად გამოიყენება ალტერნატიული გზა.
 msg_no_network	ქსელი არ არის — შეტყობინებები რიგში რჩება, სანამ მოწყობილობა ქსელს არ დაუკავშირდება.
-msg_network_blocked_locally	ეს ქსელი ადგილობრივად დაბლოკილი ჩანს (Wi‑Fi-ში შესვლა ან DNS). შეტყობინებები რიგში რჩება.
-msg_hosts_blocked	GhalBol-ის სერვერები ამ ქსელში დაბლოკილი ჩანს. ვცდილობთ ალტერნატიულ გზას Tor-ით, თუ ის ხელმისაწვდომია.
 msg_queued_until_online	რიგშია კავშირის აღდგენამდე
 msg_banner_incoming	შემომავალი ზარი · {name}
 msg_banner_calling	ირეკება {name}…

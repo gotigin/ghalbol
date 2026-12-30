@@ -331,8 +331,6 @@ msg_display_name_saved	Το εμφανιζόμενο όνομα αποθηκεύ
 msg_no_log_lines	Δεν υπάρχουν ακόμη εγγραφές.
 msg_alternate_path	Χρησιμοποιείται εναλλακτική διαδρομή προς το GhalBol.
 msg_no_network	Δεν υπάρχει δίκτυο — τα μηνύματα μένουν στην ουρά μέχρι η συσκευή να συνδεθεί.
-msg_network_blocked_locally	Αυτό το δίκτυο φαίνεται τοπικά αποκλεισμένο (σύνδεση Wi‑Fi ή DNS). Τα μηνύματα μένουν στην ουρά.
-msg_hosts_blocked	Οι διακομιστές του GhalBol φαίνονται αποκλεισμένοι σε αυτό το δίκτυο. Δοκιμάζεται εναλλακτική διαδρομή αν υπάρχει Tor.
 msg_queued_until_online	Στην ουρά μέχρι τη σύνδεση
 msg_banner_incoming	Εισερχόμενη κλήση · {name}
 msg_banner_calling	Κλήση προς {name}…

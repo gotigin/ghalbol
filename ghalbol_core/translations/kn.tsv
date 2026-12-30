@@ -313,8 +313,6 @@ msg_display_name_saved	ಪ್ರದರ್ಶನ ಹೆಸರು ಉಳಿಸಲ�
 msg_no_log_lines	ಇನ್ನೂ ಲಾಗ್ ಸಾಲುಗಳಿಲ್ಲ.
 msg_alternate_path	GhalBol ತಲುಪಲು ಪರ್ಯಾಯ ಮಾರ್ಗ ಬಳಸಲಾಗುತ್ತಿದೆ.
 msg_no_network	ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲ — ಸಾಧನ ಆನ್‌ಲೈನ್ ಆಗುವವರೆಗೆ ಸಂದೇಶಗಳು ಸರದಿಯಲ್ಲಿರುತ್ತವೆ.
-msg_network_blocked_locally	ಈ ನೆಟ್‌ವರ್ಕ್ ಸ್ಥಳೀಯವಾಗಿ ನಿರ್ಬಂಧಿತವಾಗಿರುವಂತಿದೆ (ವೈ-ಫೈ ಲಾಗಿನ್ ಅಥವಾ DNS). ಸಂದೇಶಗಳು ಸರದಿಯಲ್ಲಿರುತ್ತವೆ.
-msg_hosts_blocked	ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ GhalBol ಸರ್ವರ್‌ಗಳು ನಿರ್ಬಂಧಿತವಾಗಿರುವಂತಿದೆ. Tor ಲಭ್ಯವಿದ್ದರೆ ಪರ್ಯಾಯ ಮಾರ್ಗ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ.
 msg_queued_until_online	ಆನ್‌ಲೈನ್ ಆಗುವವರೆಗೆ ಸರದಿಯಲ್ಲಿದೆ
 msg_banner_incoming	ಒಳಬರುವ ಕರೆ · {name}
 msg_banner_calling	{name} ಅವರಿಗೆ ಕರೆ ಮಾಡಲಾಗುತ್ತಿದೆ…

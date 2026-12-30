@@ -331,8 +331,6 @@ msg_display_name_saved	Tón-sá ming zóm-á — invitation thóm-rem-ló nyí
 msg_no_log_lines	Log mányó.
 msg_alternate_path	GhalBol-ló thí-ná lóm nyím zuk ka-nyí.
 msg_no_network	Network mányó — device online tet message-rem nyí.
-msg_network_blocked_locally	Áre network áre-ló chót-á lyáng (Wi‑Fi login wá DNS). Message-rem nyí.
-msg_hosts_blocked	Áre network-ló GhalBol server-rem chót-á lyáng. Tor nyí-re lóm nyím zuk ka-nyí.
 msg_queued_until_online	Online tet nyí
 msg_banner_incoming	Di-sá call · {name}
 msg_banner_calling	{name} call zuk ka-nyí…

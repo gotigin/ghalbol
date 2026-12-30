@@ -313,8 +313,6 @@ msg_display_name_saved	ڏيکاريل نالو محفوظ ٿيو — نين دع
 msg_no_log_lines	اڃا ڪو لاگ ناهي.
 msg_alternate_path	GhalBol تائين پهچڻ لاءِ ٻيو رستو استعمال ٿي رهيو آهي.
 msg_no_network	نيٽ ورڪ ناهي — ڊوائيس آن لائن ٿيڻ تائين پيغام قطار ۾ رهندا.
-msg_network_blocked_locally	هي نيٽ ورڪ مقامي طور بلاڪ لڳي ٿو (Wi‑Fi لاگ ان يا DNS). پيغام قطار ۾ رهندا.
-msg_hosts_blocked	هن نيٽ ورڪ تي GhalBol سرور بلاڪ لڳن ٿا. جيڪڏهن Tor دستياب آهي ته ٻيو رستو آزمايو پيو وڃي.
 msg_queued_until_online	آن لائن ٿيڻ تائين قطار ۾
 msg_banner_incoming	ايندڙ ڪال · {name}
 msg_banner_calling	{name} کي ڪال ٿي رهي آهي…

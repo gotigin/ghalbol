@@ -313,8 +313,6 @@ msg_display_name_saved	Birtingarnafn vistað — ný boð innihalda það
 msg_no_log_lines	Engar færslur enn.
 msg_alternate_path	Notar aðra leið til að ná í GhalBol.
 msg_no_network	Ekkert net — skilaboð bíða í biðröð þar til tækið er nettengt.
-msg_network_blocked_locally	Þetta net virðist lokað staðbundið (Wi‑Fi-innskráning eða DNS). Skilaboð bíða í biðröð.
-msg_hosts_blocked	Netþjónar GhalBol virðast lokaðir á þessu neti. Reynir aðra leið ef Tor er í boði.
 msg_queued_until_online	Í biðröð þar til nettenging næst
 msg_banner_incoming	Símtal berst · {name}
 msg_banner_calling	Hringir í {name}…

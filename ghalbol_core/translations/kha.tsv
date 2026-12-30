@@ -331,8 +331,6 @@ msg_display_name_saved	La pynsah ia ka kyrteng — ki jingkhot thymmai kin kynth
 msg_no_log_lines	Ym pat don log.
 msg_alternate_path	Dang pyndonkam kawei pat ka lynti ban poi sha GhalBol.
 msg_no_network	Ym don network — ki jingthoh kin ap haduh ba ka tiar ka iasoh.
-msg_network_blocked_locally	Kane ka network ka paw kum ba la khang hangne (login Wi‑Fi ne DNS). Ki jingthoh kin ap.
-msg_hosts_blocked	Ki server GhalBol ki paw kum ba la khang ha kane ka network. Dang pruh kawei pat ka lynti lada Tor ka don.
 msg_queued_until_online	Ka ap haduh ba ka iasoh
 msg_banner_incoming	Khot ba wan · {name}
 msg_banner_calling	Dang khot ia {name}…

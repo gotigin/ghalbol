@@ -331,8 +331,6 @@ msg_display_name_saved	පෙන්වන නම සුරැකිණි — �
 msg_no_log_lines	තවම ලොග් පේළි නැත.
 msg_alternate_path	GhalBol වෙත ළඟා වීමට විකල්ප මාර්ගයක් භාවිත කරමින්.
 msg_no_network	ජාලයක් නැත — උපාංගය සබැඳි වන තුරු පණිවිඩ පෝලිමේ රැඳේ.
-msg_network_blocked_locally	මෙම ජාලය දේශීයව අවහිර වී ඇති බව පෙනේ (Wi‑Fi පිවිසුම හෝ DNS). පණිවිඩ පෝලිමේ රැඳේ.
-msg_hosts_blocked	මෙම ජාලයේ GhalBol සේවාදායක අවහිර වී ඇති බව පෙනේ. Tor ලබාගත හැකි නම් විකල්ප මාර්ගයක් උත්සාහ කරමින්.
 msg_queued_until_online	සබැඳි වන තුරු පෝලිමේ
 msg_banner_incoming	ලැබෙන ඇමතුම · {name}
 msg_banner_calling	{name} අමතමින්…

@@ -331,8 +331,6 @@ msg_display_name_saved	已儲存顯示名稱 — 新的邀請會包含此名稱
 msg_no_log_lines	還沒有記錄。
 msg_alternate_path	正在使用備用路徑連上 GhalBol。
 msg_no_network	沒有網路 — 訊息會在佇列中等候，直到裝置連上網路。
-msg_network_blocked_locally	此網路似乎在本地受到限制（Wi‑Fi 登入或 DNS）。訊息會留在佇列中。
-msg_hosts_blocked	GhalBol 的伺服器在此網路上似乎遭到封鎖。如果 Tor 可用，將嘗試備用路徑。
 msg_queued_until_online	排隊中，連上網路後傳送
 msg_banner_incoming	來電 · {name}
 msg_banner_calling	正在撥打給 {name}…

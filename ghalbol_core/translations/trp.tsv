@@ -313,8 +313,6 @@ msg_display_name_saved	ফুনুকনানি মুং মুথাংখ�
 msg_no_log_lines	তাবুকসা লগ তংয়া।
 msg_alternate_path	GhalBol-ও থুংনা বাগই কৗবাং লামা ব্যবহার খালাইগৗ তং।
 msg_no_network	নেটওয়ার্ক তংয়া — ডিভাইস অনলাইন ফাইয়া পর্যন্ত খবর লাইনও তংনাই।
-msg_network_blocked_locally	ও নেটওয়ার্ক ওনোসে বন্ধ খালাইজাক বাই নুকগো (ওয়াই-ফাই লগইন এবা DNS)। খবর লাইনও তংনাই।
-msg_hosts_blocked	ও নেটওয়ার্কও GhalBol-নি সার্ভার বন্ধ খালাইজাক বাই নুকগো। Tor তংখে কৗবাং লামা বাই চেষ্টা খালাইগৗ তং।
 msg_queued_until_online	অনলাইন ফাইয়া পর্যন্ত লাইনও
 msg_banner_incoming	ফাইগৗ তংমানি কল · {name}
 msg_banner_calling	{name}-ন কল খালাইগৗ তং…

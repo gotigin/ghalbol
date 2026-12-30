@@ -313,8 +313,6 @@ msg_display_name_saved	ਡਿਸਪਲੇ ਨਾਮ ਸੇਵ ਹੋਇਆ — �
 msg_no_log_lines	ਅਜੇ ਕੋਈ ਲੌਗ ਨਹੀਂ।
 msg_alternate_path	GhalBol ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਹੋਰ ਰਸਤਾ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ।
 msg_no_network	ਨੈੱਟਵਰਕ ਨਹੀਂ — ਡਿਵਾਈਸ ਦੇ ਔਨਲਾਈਨ ਹੋਣ ਤੱਕ ਸੁਨੇਹੇ ਕਤਾਰ ਵਿੱਚ ਰਹਿਣਗੇ।
-msg_network_blocked_locally	ਇਹ ਨੈੱਟਵਰਕ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਬਲਾਕ ਲੱਗਦਾ ਹੈ (Wi‑Fi ਲੌਗਇਨ ਜਾਂ DNS)। ਸੁਨੇਹੇ ਕਤਾਰ ਵਿੱਚ ਰਹਿਣਗੇ।
-msg_hosts_blocked	ਇਸ ਨੈੱਟਵਰਕ 'ਤੇ GhalBol ਸਰਵਰ ਬਲਾਕ ਲੱਗਦੇ ਹਨ। Tor ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ ਹੋਰ ਰਸਤਾ ਅਜ਼ਮਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।
 msg_queued_until_online	ਔਨਲਾਈਨ ਹੋਣ ਤੱਕ ਕਤਾਰ ਵਿੱਚ
 msg_banner_incoming	ਆ ਰਹੀ ਕਾਲ · {name}
 msg_banner_calling	{name} ਨੂੰ ਕਾਲ ਕਰ ਰਹੇ ਹਾਂ…

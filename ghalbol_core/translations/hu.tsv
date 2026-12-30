@@ -331,8 +331,6 @@ msg_display_name_saved	Megjelenített név mentve — az új meghívók már tar
 msg_no_log_lines	Még nincsenek naplóbejegyzések.
 msg_alternate_path	Másik útvonalon csatlakozunk a GhalBolhoz.
 msg_no_network	Nincs hálózat — az üzenetek sorban várnak, amíg az eszköz online nem lesz.
-msg_network_blocked_locally	Ez a hálózat helyben korlátozottnak tűnik (Wi‑Fi-bejelentkezés vagy DNS). Az üzenetek sorban várnak.
-msg_hosts_blocked	A GhalBol szerverei ezen a hálózaton letiltottnak tűnnek. Másik útvonalat próbálunk, ha a Tor elérhető.
 msg_queued_until_online	Sorban vár, amíg online nem lesz
 msg_banner_incoming	Bejövő hívás · {name}
 msg_banner_calling	{name} hívása…

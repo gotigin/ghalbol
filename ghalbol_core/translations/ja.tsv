@@ -331,8 +331,6 @@ msg_display_name_saved	表示名を保存しました — 新しい招待に含�
 msg_no_log_lines	ログはまだありません。
 msg_alternate_path	別の経路で GhalBol に接続しています。
 msg_no_network	ネットワークがありません — 端末がオンラインになるまでメッセージは送信待ちになります。
-msg_network_blocked_locally	このネットワークはローカルで制限されているようです（Wi‑Fi のログインまたは DNS）。メッセージは送信待ちのままです。
-msg_hosts_blocked	このネットワークでは GhalBol のサーバーがブロックされているようです。Tor が使える場合は別の経路を試します。
 msg_queued_until_online	オンラインになるまで送信待ち
 msg_banner_incoming	着信 · {name}
 msg_banner_calling	{name} さんに発信中…

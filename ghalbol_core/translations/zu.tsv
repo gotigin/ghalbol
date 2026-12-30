@@ -331,8 +331,6 @@ msg_display_name_saved	Igama lokubonisa lilondoloziwe — izimemo ezintsha zizol
 msg_no_log_lines	Ayikabi khona imigqa yelogi.
 msg_alternate_path	Kusetshenziswa enye indlela yokufinyelela i-GhalBol.
 msg_no_network	Ayikho inethiwekhi — imilayezo ihlala emugqeni kuze kube idivayisi ixhunyiwe.
-msg_network_blocked_locally	Le nethiwekhi ibukeka ivinjiwe lapha (ukungena kwe-Wi‑Fi noma i-DNS). Imilayezo ihlala emugqeni.
-msg_hosts_blocked	Amaseva e-GhalBol abukeka evinjiwe kule nethiwekhi. Kuzanywa enye indlela uma i-Tor itholakala.
 msg_queued_until_online	Kusemugqeni kuze kube uxhunyiwe
 msg_banner_incoming	Ikholi engenayo · {name}
 msg_banner_calling	Ishayela u-{name}…

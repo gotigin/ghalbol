@@ -331,8 +331,6 @@ msg_display_name_saved	Име за приказ сачувано — нове п
 msg_no_log_lines	Записник је још празан.
 msg_alternate_path	Користи се алтернативни пут до мреже GhalBol.
 msg_no_network	Нема мреже — поруке остају у реду док уређај не буде на мрежи.
-msg_network_blocked_locally	Чини се да је ова мрежа локално блокирана (пријава на Wi‑Fi или DNS). Поруке остају у реду.
-msg_hosts_blocked	Чини се да су сервери GhalBol блокирани на овој мрежи. Покушава се алтернативни пут ако је Tor доступан.
 msg_queued_until_online	У реду док не будете на мрежи
 msg_banner_incoming	Долазни позив · {name}
 msg_banner_calling	Позивање: {name}…

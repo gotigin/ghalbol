@@ -331,8 +331,6 @@ msg_display_name_saved	Echekwara aha ngosi — ọkpụkpọ ọhụrụ ga-etin
 msg_no_log_lines	Enweghị ahịrị ndekọ ka ugbu a.
 msg_alternate_path	Na-eji ụzọ ọzọ iru GhalBol.
 msg_no_network	Enweghị netwọk — ozi ga-anọ n'ahịrị ruo mgbe ngwaọrụ jikọrọ na ịntanetị.
-msg_network_blocked_locally	Netwọk a yiri ka egbochiri ya ebe a (nbanye Wi‑Fi ma ọ bụ DNS). Ozi ga-anọ n'ahịrị.
-msg_hosts_blocked	Sava GhalBol yiri ka egbochiri ha na netwọk a. Na-anwa ụzọ ọzọ ma ọ bụrụ na Tor dị.
 msg_queued_until_online	Nọ n'ahịrị ruo mgbe ị jikọrọ
 msg_banner_incoming	Oku na-abata · {name}
 msg_banner_calling	Na-akpọ {name}…

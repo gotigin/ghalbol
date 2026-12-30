@@ -313,8 +313,6 @@ msg_display_name_saved	Näyttönimi tallennettu — uudet kutsut sisältävät s
 msg_no_log_lines	Ei vielä lokirivejä.
 msg_alternate_path	GhalBol -verkkoon yhdistetään vaihtoehtoista reittiä.
 msg_no_network	Ei verkkoa — viestit odottavat jonossa, kunnes laite on verkossa.
-msg_network_blocked_locally	Tämä verkko näyttää olevan estetty paikallisesti (Wi‑Fi-kirjautuminen tai DNS). Viestit odottavat jonossa.
-msg_hosts_blocked	GhalBol -palvelimet näyttävät olevan estettyjä tässä verkossa. Kokeillaan vaihtoehtoista reittiä, jos Tor on käytettävissä.
 msg_queued_until_online	Jonossa, kunnes yhteys palaa
 msg_banner_incoming	Saapuva puhelu · {name}
 msg_banner_calling	Soitetaan: {name}…

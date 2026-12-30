@@ -313,8 +313,6 @@ msg_display_name_saved	प्रदर्श्य-नाम रक्षित�
 msg_no_log_lines	अधुना यावत् लेख-पङ्क्तयः न सन्ति।
 msg_alternate_path	GhalBol प्राप्तुम् अन्यः मार्गः उपयुज्यते।
 msg_no_network	जालं नास्ति — उपकरणं ऑनलाइन यावत् न भवति तावत् सन्देशाः पङ्क्तौ तिष्ठन्ति।
-msg_network_blocked_locally	इदं जालं स्थानीयतया अवरुद्धं प्रतीयते (Wi‑Fi प्रवेशः अथवा DNS)। सन्देशाः पङ्क्तौ तिष्ठन्ति।
-msg_hosts_blocked	अस्मिन् जाले GhalBol सर्वराः अवरुद्धाः प्रतीयन्ते। Tor उपलब्धं चेत् अन्यः मार्गः प्रयुज्यते।
 msg_queued_until_online	ऑनलाइन-पर्यन्तं पङ्क्तौ
 msg_banner_incoming	आगच्छत् आह्वानम् · {name}
 msg_banner_calling	{name} आहूयते…

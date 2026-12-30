@@ -313,8 +313,6 @@ msg_display_name_saved	S'ha desat el nom visible — les invitacions noves l'inc
 msg_no_log_lines	Encara no hi ha línies de registre.
 msg_alternate_path	S'està fent servir un camí alternatiu per arribar a GhalBol.
 msg_no_network	Sense xarxa — els missatges queden a la cua fins que el dispositiu estigui en línia.
-msg_network_blocked_locally	Sembla que aquesta xarxa està bloquejada localment (inici de sessió de la Wi‑Fi o DNS). Els missatges queden a la cua.
-msg_hosts_blocked	Sembla que els servidors de GhalBol estan bloquejats en aquesta xarxa. S'intentarà un camí alternatiu si Tor està disponible.
 msg_queued_until_online	A la cua fins que hi hagi connexió
 msg_banner_incoming	Trucada entrant · {name}
 msg_banner_calling	S'està trucant a {name}…

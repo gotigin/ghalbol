@@ -331,8 +331,6 @@ msg_display_name_saved	Görünən ad saxlanıldı — yeni dəvətlərdə göst�
 msg_no_log_lines	Hələ jurnal qeydi yoxdur.
 msg_alternate_path	GhalBol-a çatmaq üçün alternativ yoldan istifadə olunur.
 msg_no_network	Şəbəkə yoxdur — cihaz onlayn olana qədər mesajlar növbədə qalır.
-msg_network_blocked_locally	Bu şəbəkə yerli olaraq bloklanmış görünür (Wi‑Fi girişi və ya DNS). Mesajlar növbədə qalır.
-msg_hosts_blocked	GhalBol serverləri bu şəbəkədə bloklanmış görünür. Tor varsa, alternativ yol sınanılır.
 msg_queued_until_online	Onlayn olana qədər növbədə
 msg_banner_incoming	Gələn zəng · {name}
 msg_banner_calling	Zəng edilir: {name}…

@@ -313,8 +313,6 @@ msg_display_name_saved	ڈسپلے ناو محفوظ — نٔوۍ دعوتن من
 msg_no_log_lines	وُنی چھےٚ نہٕ کانٛہہ لاگ لائن۔
 msg_alternate_path	GhalBol تام واتنہٕ خٲطرٕ چھےٚ بیٚیہِ وَتھ ورتاونہٕ یِوان۔
 msg_no_network	نیٹ ورک نہٕ — پیغام روزن قطارِ منٛز یوٚت تام نہٕ ڈیوائس آن لائن گژھِ۔
-msg_network_blocked_locally	یہ نیٹ ورک چھُ مقٲمی طور بلاک باسان (Wi‑Fi لاگ اِن یا DNS)۔ پیغام روزن قطارِ منٛز۔
-msg_hosts_blocked	یتھ نیٹ ورکس پیٹھ چھِ GhalBol سرور بلاک باسان۔ اگر Tor دستیاب آسہِ، بیٚیہِ وَتھ چھےٚ آزماونہٕ یِوان۔
 msg_queued_until_online	آن لائن گژھنَس تام قطارِ منٛز
 msg_banner_incoming	اِنکمنگ کال · {name}
 msg_banner_calling	{name} کال لگاونہٕ یِوان…

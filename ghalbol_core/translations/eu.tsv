@@ -331,8 +331,6 @@ msg_display_name_saved	Bistaratzeko izena gordeta — gonbidapen berriek izen ho
 msg_no_log_lines	Oraindik ez dago erregistro-lerrorik.
 msg_alternate_path	Beste bide bat erabiltzen GhalBol-era iristeko.
 msg_no_network	Ez dago sarerik — mezuak ilaran geratzen dira gailua linean egon arte.
-msg_network_blocked_locally	Sare hau lokalki blokeatuta dagoela dirudi (Wi‑Fi saio-hasiera edo DNS). Mezuak ilaran geratzen dira.
-msg_hosts_blocked	GhalBol zerbitzariak blokeatuta daudela dirudi sare honetan. Beste bide bat probatzen, Tor erabilgarri badago.
 msg_queued_until_online	Ilaran, linean egon arte
 msg_banner_incoming	Sarrerako deia · {name}
 msg_banner_calling	Deitzen · {name}…

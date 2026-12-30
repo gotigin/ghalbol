@@ -331,8 +331,6 @@ msg_display_name_saved	Prikazno ime shranjeno — nova povabila ga vsebujejo
 msg_no_log_lines	Dnevnik je še prazen.
 msg_alternate_path	Uporablja se nadomestna pot do omrežja GhalBol.
 msg_no_network	Ni omrežja — sporočila ostanejo v čakalni vrsti, dokler naprava ni povezana.
-msg_network_blocked_locally	Videti je, da je to omrežje lokalno blokirano (prijava v Wi‑Fi ali DNS). Sporočila ostanejo v čakalni vrsti.
-msg_hosts_blocked	Videti je, da so strežniki GhalBol v tem omrežju blokirani. Če je Tor na voljo, se poskuša nadomestna pot.
 msg_queued_until_online	V čakalni vrsti do povezave
 msg_banner_incoming	Dohodni klic · {name}
 msg_banner_calling	Klicanje: {name}…

@@ -331,8 +331,6 @@ msg_display_name_saved	บันทึก​ชื่อ​ที่​แสด
 msg_no_log_lines	ยัง​ไม่​มี​บันทึก
 msg_alternate_path	กำลัง​ใช้​เส้นทาง​สำรอง​เพื่อ​เชื่อมต่อ GhalBol
 msg_no_network	ไม่​มี​เครือข่าย — ข้อความ​จะ​รอ​ใน​คิว​จนกว่า​อุปกรณ์​จะ​ออนไลน์
-msg_network_blocked_locally	เครือข่าย​นี้​ดู​เหมือน​ถูก​บล็อก​ใน​พื้นที่ (การ​ลง​ชื่อ​เข้า Wi‑Fi หรือ DNS) ข้อความ​จะ​รอ​ใน​คิว
-msg_hosts_blocked	โฮสต์ GhalBol ดู​เหมือน​ถูก​บล็อก​ใน​เครือข่าย​นี้ กำลัง​ลอง​เส้นทาง​สำรอง​หาก​มี Tor
 msg_queued_until_online	รอ​ใน​คิว​จนกว่า​จะ​ออนไลน์
 msg_banner_incoming	สาย​เรียก​เข้า · {name}
 msg_banner_calling	กำลัง​โทร​หา {name}…

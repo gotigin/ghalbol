@@ -331,8 +331,6 @@ msg_display_name_saved	Rikuchisqa suti waqaychasqa — musuq minkakuykuna apanqa
 msg_no_log_lines	Manaraqmi qillqasqa siq'ikuna kanchu.
 msg_alternate_path	GhalBolman chayanapaq huk ñanta llamk'achichkan.
 msg_no_network	Manam llika kanchu — willakuykunaqa antacha t'inkikunankama suyanqa.
-msg_network_blocked_locally	Kay llikaqa kaypi hark'asqa rikch'akun (Wi‑Fi yaykuy utaq DNS). Willakuykunaqa suyachkanmi.
-msg_hosts_blocked	GhalBol servidorkunaqa kay llikapi hark'asqa rikch'akun. Tor kaptinqa huk ñanta mask'achkan.
 msg_queued_until_online	T'inkikunankama suyachkan
 msg_banner_incoming	Chayamuq waqyay · {name}
 msg_banner_calling	{name} nisqaman waqyachkan…

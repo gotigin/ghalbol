@@ -313,8 +313,6 @@ msg_display_name_saved	Weergavenaam opgeslagen — nieuwe uitnodigingen bevatten
 msg_no_log_lines	Nog geen logregels.
 msg_alternate_path	GhalBol wordt via een alternatieve route bereikt.
 msg_no_network	Geen netwerk — berichten blijven in de wachtrij tot het apparaat online is.
-msg_network_blocked_locally	Dit netwerk lijkt lokaal geblokkeerd (wifi-aanmelding of DNS). Berichten blijven in de wachtrij.
-msg_hosts_blocked	GhalBol-servers lijken op dit netwerk geblokkeerd. Er wordt een alternatieve route geprobeerd als Tor beschikbaar is.
 msg_queued_until_online	In wachtrij tot je online bent
 msg_banner_incoming	Inkomende oproep · {name}
 msg_banner_calling	{name} bellen…

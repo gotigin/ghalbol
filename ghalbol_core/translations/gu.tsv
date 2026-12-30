@@ -313,8 +313,6 @@ msg_display_name_saved	દેખાતું નામ સાચવ્યું 
 msg_no_log_lines	હજી કોઈ લૉગ નથી.
 msg_alternate_path	GhalBol સુધી પહોંચવા બીજો માર્ગ વપરાય છે.
 msg_no_network	નેટવર્ક નથી — ડિવાઇસ ઑનલાઇન થાય ત્યાં સુધી સંદેશા કતારમાં રહે છે.
-msg_network_blocked_locally	આ નેટવર્ક સ્થાનિક રીતે અવરોધિત લાગે છે (Wi‑Fi લૉગિન અથવા DNS). સંદેશા કતારમાં રહે છે.
-msg_hosts_blocked	આ નેટવર્ક પર GhalBol સર્વર અવરોધિત લાગે છે. Tor ઉપલબ્ધ હોય તો બીજો માર્ગ અજમાવાય છે.
 msg_queued_until_online	ઑનલાઇન થાય ત્યાં સુધી કતારમાં
 msg_banner_incoming	આવતો કૉલ · {name}
 msg_banner_calling	{name} ને કૉલ કરાય છે…

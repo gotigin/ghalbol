@@ -313,8 +313,6 @@ msg_display_name_saved	প্ৰদৰ্শিত নাম সংৰক্ষ�
 msg_no_log_lines	এতিয়ালৈকে কোনো লগ নাই।
 msg_alternate_path	GhalBol-লৈ যাবলৈ বিকল্প পথ ব্যৱহাৰ কৰা হৈছে।
 msg_no_network	নেটৱৰ্ক নাই — ডিভাইচ অনলাইন নোহোৱালৈকে বাৰ্তা শাৰীত থাকিব।
-msg_network_blocked_locally	এই নেটৱৰ্ক স্থানীয়ভাৱে বন্ধ কৰা যেন লাগিছে (ৱাই-ফাই লগইন বা DNS)। বাৰ্তা শাৰীত থাকিব।
-msg_hosts_blocked	এই নেটৱৰ্কত GhalBol-ৰ ছাৰ্ভাৰ বন্ধ কৰা যেন লাগিছে। Tor থাকিলে বিকল্প পথেৰে চেষ্টা কৰা হৈছে।
 msg_queued_until_online	অনলাইন নোহোৱালৈকে শাৰীত
 msg_banner_incoming	অহা কল · {name}
 msg_banner_calling	{name}-ক কল কৰা হৈছে…

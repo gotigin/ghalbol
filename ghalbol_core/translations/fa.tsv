@@ -331,8 +331,6 @@ msg_display_name_saved	نام نمایشی ذخیره شد — دعوت‌های
 msg_no_log_lines	هنوز گزارشی ثبت نشده است.
 msg_alternate_path	از مسیر جایگزین برای دسترسی به GhalBol استفاده می‌شود.
 msg_no_network	شبکه در دسترس نیست — پیام‌ها تا آنلاین شدن دستگاه در صف می‌مانند.
-msg_network_blocked_locally	به نظر می‌رسد این شبکه به‌صورت محلی مسدود است (ورود به Wi‑Fi یا DNS). پیام‌ها در صف می‌مانند.
-msg_hosts_blocked	به نظر می‌رسد سرورهای GhalBol در این شبکه مسدودند. اگر Tor در دسترس باشد، مسیر جایگزین امتحان می‌شود.
 msg_queued_until_online	در صف تا آنلاین شدن
 msg_banner_incoming	تماس ورودی · {name}
 msg_banner_calling	در حال تماس با {name}…

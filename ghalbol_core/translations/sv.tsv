@@ -331,8 +331,6 @@ msg_display_name_saved	Visningsnamn sparat — nya inbjudningar innehåller det
 msg_no_log_lines	Inga loggrader än.
 msg_alternate_path	Använder en alternativ väg för att nå GhalBol.
 msg_no_network	Inget nätverk — meddelanden väntar i kö tills enheten är online.
-msg_network_blocked_locally	Det här nätverket verkar vara blockerat lokalt (Wi‑Fi-inloggning eller DNS). Meddelanden väntar i kö.
-msg_hosts_blocked	GhalBols servrar verkar vara blockerade i det här nätverket. Provar en alternativ väg om Tor finns tillgängligt.
 msg_queued_until_online	I kö tills enheten är online
 msg_banner_incoming	Inkommande samtal · {name}
 msg_banner_calling	Ringer {name}…

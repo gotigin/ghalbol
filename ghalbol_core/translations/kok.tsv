@@ -313,8 +313,6 @@ msg_display_name_saved	डिस्प्ले नांव सांबाळ�
 msg_no_log_lines	अजून लॉग ओळी नात.
 msg_alternate_path	GhalBol मेरेन पावपाक दुसरी वाट वापरता.
 msg_no_network	नेटवर्क ना — डिव्हायस ऑनलायन जायमेरेन संदेश रांगेंत उरतले.
-msg_network_blocked_locally	हें नेटवर्क थळाराच ब्लॉक जाल्लें दिसता (Wi‑Fi लॉगिन वा DNS). संदेश रांगेंत उरतले.
-msg_hosts_blocked	ह्या नेटवर्काचेर GhalBol सर्वर ब्लॉक जाल्ले दिसतात. Tor उपलब्ध आसल्यार दुसरी वाट पळयता.
 msg_queued_until_online	ऑनलायन जायमेरेन रांगेंत
 msg_banner_incoming	येवपी कॉल · {name}
 msg_banner_calling	{name} हांका कॉल करता…

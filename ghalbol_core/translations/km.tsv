@@ -331,8 +331,6 @@ msg_display_name_saved	បាន​រក្សា​ទុក​ឈ្មោះ
 msg_no_log_lines	មិន​ទាន់​មាន​កំណត់​ហេតុ​ទេ។
 msg_alternate_path	កំពុង​ប្រើ​ផ្លូវ​ជំនួស​ដើម្បី​ភ្ជាប់​ទៅ GhalBol។
 msg_no_network	គ្មាន​បណ្ដាញ — សារ​នៅ​ក្នុង​ជួរ​រហូត​ដល់​ឧបករណ៍​មាន​អ៊ីនធឺណិត។
-msg_network_blocked_locally	បណ្ដាញ​នេះ​ហាក់​ដូច​ត្រូវ​បាន​ទប់ស្កាត់​ក្នុង​តំបន់ (ការ​ចូល Wi‑Fi ឬ DNS)។ សារ​នៅ​ក្នុង​ជួរ។
-msg_hosts_blocked	ម៉ាស៊ីន​មេ GhalBol ហាក់​ដូច​ត្រូវ​បាន​ទប់ស្កាត់​នៅ​លើ​បណ្ដាញ​នេះ។ កំពុង​សាក​ផ្លូវ​ជំនួស​ប្រសិន​បើ​មាន Tor។
 msg_queued_until_online	រង់ចាំ​រហូត​ដល់​មាន​អ៊ីនធឺណិត
 msg_banner_incoming	ការ​ហៅ​ចូល · {name}
 msg_banner_calling	កំពុង​ហៅ {name}…

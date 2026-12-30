@@ -331,8 +331,6 @@ msg_display_name_saved	Jina la kuonyesha limehifadhiwa — mialiko mipya italiju
 msg_no_log_lines	Bado hakuna kumbukumbu.
 msg_alternate_path	Inatumia njia mbadala kufikia GhalBol.
 msg_no_network	Hakuna mtandao — ujumbe unabaki foleni hadi kifaa kiwe mtandaoni.
-msg_network_blocked_locally	Mtandao huu unaonekana kuzuiwa hapa (kuingia kwenye Wi‑Fi au DNS). Ujumbe unabaki foleni.
-msg_hosts_blocked	Seva za GhalBol zinaonekana kuzuiwa kwenye mtandao huu. Inajaribu njia mbadala ikiwa Tor inapatikana.
 msg_queued_until_online	Uko foleni hadi mtandao urudi
 msg_banner_incoming	Simu inayoingia · {name}
 msg_banner_calling	Inampigia {name}…

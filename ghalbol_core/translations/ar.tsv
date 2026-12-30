@@ -331,8 +331,6 @@ msg_display_name_saved	حُفظ الاسم المعروض — الدعوات ا�
 msg_no_log_lines	لا توجد أسطر في السجل بعد.
 msg_alternate_path	يُستخدم مسار بديل للوصول إلى GhalBol.
 msg_no_network	لا توجد شبكة — تبقى الرسائل في قائمة الانتظار حتى يتصل الجهاز.
-msg_network_blocked_locally	يبدو أن هذه الشبكة محجوبة محليًا (تسجيل دخول Wi‑Fi أو DNS). تبقى الرسائل في قائمة الانتظار.
-msg_hosts_blocked	يبدو أن خوادم GhalBol محجوبة على هذه الشبكة. تجري محاولة مسار بديل إن كان Tor متاحًا.
 msg_queued_until_online	في الانتظار حتى الاتصال
 msg_banner_incoming	مكالمة واردة · {name}
 msg_banner_calling	جارٍ الاتصال بـ{name}…

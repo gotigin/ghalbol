@@ -331,8 +331,6 @@ msg_display_name_saved	Көрсетілетін аты сақталды — жа
 msg_no_log_lines	Журналда әзірге жазба жоқ.
 msg_alternate_path	GhalBol желісіне жету үшін балама жол пайдаланылуда.
 msg_no_network	Желі жоқ — құрылғы желіге қосылғанша хабарлар кезекте тұрады.
-msg_network_blocked_locally	Бұл желі жергілікті түрде бұғатталған сияқты (Wi‑Fi кіру беті немесе DNS). Хабарлар кезекте тұр.
-msg_hosts_blocked	Бұл желіде GhalBol серверлері бұғатталған сияқты. Tor болса, балама жол сынап көрілуде.
 msg_queued_until_online	Желіге қосылғанша кезекте
 msg_banner_incoming	Кіріс қоңырау · {name}
 msg_banner_calling	Қоңырау шалынуда: {name}…

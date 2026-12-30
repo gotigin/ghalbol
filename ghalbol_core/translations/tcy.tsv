@@ -313,8 +313,6 @@ msg_display_name_saved	ತೋಜುನ ಪುದರ್ ಸೇವ್ ಆಂಡ್
 msg_no_log_lines	ನನಲಾ ಲಾಗ್ ಸಾಲ್‌ಲು ಇಜ್ಜಿ.
 msg_alternate_path	GhalBol ಗ್ ಎತ್ತೆರೆ ಬೇತೆ ದಾರಿ ಉಪಯೋಗ ಮಲ್ತೊಂದುಂಡು.
 msg_no_network	ನೆಟ್‌ವರ್ಕ್ ಇಜ್ಜಿ — ಸಾಧನ ಆನ್‌ಲೈನ್ ಆಪಿನ ಮುಟ್ಟ ಸಂದೇಶೊಲು ಸಾಲ್‌ಡ್ ಉಪ್ಪುಂಡು.
-msg_network_blocked_locally	ಈ ನೆಟ್‌ವರ್ಕ್ ಮುಲ್ಪನೇ ಬ್ಲಾಕ್ ಆತಿಲೆಕ್ಕ ತೋಜುಂಡು (ವೈ-ಫೈ ಲಾಗಿನ್ ಅತ್ತ್ಂಡ DNS). ಸಂದೇಶೊಲು ಸಾಲ್‌ಡ್ ಉಪ್ಪುಂಡು.
-msg_hosts_blocked	ಈ ನೆಟ್‌ವರ್ಕ್‌ಡ್ GhalBol ಸರ್ವರ್‌ಲು ಬ್ಲಾಕ್ ಆತಿಲೆಕ್ಕ ತೋಜುಂಡು. Tor ಲಭ್ಯ ಉಂಡಂಡ ಬೇತೆ ದಾರಿ ಪ್ರಯತ್ನ ಮಲ್ತೊಂದುಂಡು.
 msg_queued_until_online	ಆನ್‌ಲೈನ್ ಆಪಿನ ಮುಟ್ಟ ಸಾಲ್‌ಡ್ ಉಂಡು
 msg_banner_incoming	ಬರ್ಪಿನ ಕಾಲ್ · {name}
 msg_banner_calling	{name} ಗ್ ಕಾಲ್ ಮಲ್ತೊಂದುಂಡು…
