@@ -79,7 +79,7 @@ fn samples(buffer: &AVAudioBuffer) -> Result<(u32, Vec<i16>), String> {
                 let first = pcm.int16ChannelData().as_ref().ok_or("no samples")?.as_ptr();
                 (0..frames).map(|i| *first.add(i * stride)).collect()
             }
-            other => return Err(format!("samples of kind {}", other.0)),
+            other => return Err(format!("sound of an unsupported format {}", other.0)),
         };
         Ok((rate, sound))
     }

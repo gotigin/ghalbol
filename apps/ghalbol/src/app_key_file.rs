@@ -92,7 +92,7 @@ impl App {
 
     pub(crate) fn write_key_file(&mut self, cx: &mut Cx, place: &str, bytes: &[u8]) {
         let saved = host::write_picked_file(place, bytes);
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if saved.is_ok() {
             // Other users of this computer can't read it, where the disk knows users.
             use std::os::unix::fs::PermissionsExt;

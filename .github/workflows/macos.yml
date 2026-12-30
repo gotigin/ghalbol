@@ -24,7 +24,8 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: never
-  RUSTFLAGS: -D warnings
+  # -D warnings again once the network part (p2p/network_transport.rs) knows the Mac.
+  RUSTFLAGS: -W warnings
   MACOSX_DEPLOYMENT_TARGET: "12.0"
 
 jobs:

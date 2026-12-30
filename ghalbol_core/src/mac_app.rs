@@ -4,8 +4,10 @@ use dispatch2::DispatchQueue;
 use objc2::rc::Retained;
 use objc2::runtime::NSObject;
 use objc2::{AnyThread, MainThreadMarker, define_class, msg_send, sel};
-use objc2_app_kit::NSApplication;
-use objc2_foundation::{NSAppleEventDescriptor, NSAppleEventManager, NSObjectProtocol};
+use objc2_app_kit::{NSApplication, NSWorkspace};
+use objc2_foundation::{
+    NSAppleEventDescriptor, NSAppleEventManager, NSObjectProtocol, NSString, NSURL,
+};
 
 /// `kInternetEventClass` and `kAEGetURL`.
 const GET_URL: u32 = u32::from_be_bytes(*b"GURL");
@@ -33,6 +35,21 @@ pub(crate) fn raise() {
             }
         }
     });
+}
+
+/// Open a web page, a mail or a file with the program that this Mac uses for it. From any thread.
+pub(crate) fn open(address: &str) -> Result<(), String> {
+    let text = NSString::from_str(address);
+    let url = if address.starts_with('/') {
+        NSURL::fileURLWithPath(&text)
+    } else {
+        NSURL::URLWithString(&text).ok_or("url not understood")?
+    };
+    if NSWorkspace::sharedWorkspace().openURL(&url) {
+        Ok(())
+    } else {
+        Err("no program opens this url or file".into())
+    }
 }
 
 define_class!(

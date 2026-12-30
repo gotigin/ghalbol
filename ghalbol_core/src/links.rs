@@ -56,7 +56,11 @@ fn percent(text: &str) -> String {
 #[cfg(target_os = "ios")]
 pub(crate) use crate::ios_app::open_address as open;
 
-#[cfg(not(any(target_os = "android", target_os = "ios")))]
+/// Not with the `open` program: the App Store's sandbox watches what an app starts.
+#[cfg(target_os = "macos")]
+pub(crate) use crate::mac_app::open;
+
+#[cfg(not(any(target_os = "android", target_vendor = "apple")))]
 pub(crate) fn open(address: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     let mut opener = {
@@ -64,9 +68,7 @@ pub(crate) fn open(address: &str) -> Result<(), String> {
         c.arg("url.dll,FileProtocolHandler");
         c
     };
-    #[cfg(target_os = "macos")]
-    let mut opener = std::process::Command::new("open");
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    #[cfg(not(target_os = "windows"))]
     let mut opener = std::process::Command::new("xdg-open");
     let mut child = opener.arg(address).spawn().map_err(|e| e.to_string())?;
     // The opener ends when it has handed the address over.

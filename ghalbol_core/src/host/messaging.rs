@@ -881,15 +881,15 @@ pub fn open_local_file(path: &str) -> Result<(), String> {
         crate::ios_app::open_file(path);
         Ok(())
     }
-    #[cfg(target_os = "windows")]
-    // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
-    let mut opener = std::process::Command::new("explorer.exe");
     #[cfg(target_os = "macos")]
-    let mut opener = std::process::Command::new("open");
-    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "ios")))]
-    let mut opener = std::process::Command::new("xdg-open");
-    #[cfg(not(target_os = "ios"))]
+    return crate::mac_app::open(&path.to_string_lossy());
+    #[cfg(not(target_vendor = "apple"))]
     {
+        #[cfg(target_os = "windows")]
+        // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
+        let mut opener = std::process::Command::new("explorer.exe");
+        #[cfg(not(target_os = "windows"))]
+        let mut opener = std::process::Command::new("xdg-open");
         opener.arg(path).spawn().map_err(|e| e.to_string())?;
         Ok(())
     }
