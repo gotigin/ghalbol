@@ -1,0 +1,10 @@
+/* The look of GhalBol's posts: the brand blues, Inter, a phone with the real app. */
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Inter; color: #fff; overflow: hidden; }
+.sky { position: relative; overflow: hidden; background: linear-gradient(150deg, #0b1a52 0%, #10236d 35%, #0183fb 115%); }
+.brand { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 38px; }
+.brand img { width: 72px; }
+h1 { font-weight: 800; font-size: 76px; letter-spacing: -.025em; line-height: 1.06; }
+p { font-size: 30px; line-height: 1.35; color: #dbe8ff; }
+.phone { position: absolute; background: #050a18; padding: 9px; border-radius: 40px; box-shadow: 0 30px 70px #0009; }
+.phone img { display: block; width: 100%; border-radius: 32px; }
