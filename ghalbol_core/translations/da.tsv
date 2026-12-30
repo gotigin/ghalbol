@@ -138,6 +138,9 @@ copy_qr_picture	Kopiér QR-billede
 save_qr_picture	Gem QR-billede
 msg_qr_picture_copied	QR-billede kopieret
 invitation_link	Invitationslink
+invite_hello	Hej!
+invite_hello_name	Hej, det er {name}!
+invite_words	Lad os snakke sammen på GhalBol, en app til private beskeder og opkald. Her er min invitation:
 scan_again	Scan igen
 choose_qr_picture	Vælg et QR-billede
 pictures	Billeder

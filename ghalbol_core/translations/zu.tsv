@@ -138,6 +138,9 @@ copy_qr_picture	Kopisha isithombe se-QR
 save_qr_picture	Londoloza isithombe se-QR
 msg_qr_picture_copied	Isithombe se-QR sikopishiwe
 invitation_link	Ilinki yesimemo
+invite_hello	Sawubona!
+invite_hello_name	Sawubona, u-{name} lo!
+invite_words	Asixoxe ku-GhalBol, uhlelo lokusebenza lwemilayezo nezingcingo eziyimfihlo. Nasi isimemo sami:
 scan_again	Skena futhi
 choose_qr_picture	Khetha isithombe se-QR
 pictures	Izithombe

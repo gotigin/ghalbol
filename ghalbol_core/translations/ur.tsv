@@ -128,6 +128,9 @@ copy_qr_picture	QR تصویر کاپی کریں
 save_qr_picture	QR تصویر محفوظ کریں
 msg_qr_picture_copied	QR تصویر کاپی ہو گئی
 invitation_link	دعوت کا لنک
+invite_hello	السلام علیکم!
+invite_hello_name	السلام علیکم، میں {name}!
+invite_words	آئیے GhalBol پر بات کریں۔ یہ نجی پیغامات اور کالز کی ایپ ہے۔ یہ رہا میرا دعوت نامہ:
 scan_again	دوبارہ اسکین کریں
 choose_qr_picture	QR تصویر منتخب کریں
 pictures	تصاویر

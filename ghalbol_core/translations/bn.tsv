@@ -128,6 +128,9 @@ copy_qr_picture	QR ছবি কপি করুন
 save_qr_picture	QR ছবি সেভ করুন
 msg_qr_picture_copied	QR ছবি কপি হয়েছে
 invitation_link	আমন্ত্রণ লিঙ্ক
+invite_hello	নমস্কার!
+invite_hello_name	নমস্কার, আমি {name}!
+invite_words	চলুন, GhalBol-এ কথা বলি। এটি ব্যক্তিগত বার্তা ও কলের একটি অ্যাপ। এই আমার আমন্ত্রণ:
 scan_again	আবার স্ক্যান করুন
 choose_qr_picture	একটি QR ছবি বাছুন
 pictures	ছবি

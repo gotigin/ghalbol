@@ -138,6 +138,9 @@ copy_qr_picture	QR படத்தை நகலெடு
 save_qr_picture	QR படத்தைச் சேமி
 msg_qr_picture_copied	QR படம் நகலெடுக்கப்பட்டது
 invitation_link	அழைப்பிதழ் இணைப்பு
+invite_hello	வணக்கம்!
+invite_hello_name	வணக்கம், நான் {name}!
+invite_words	GhalBol-இல் பேசலாம் வாருங்கள். இது தனிப்பட்ட செய்திகளுக்கும் அழைப்புகளுக்குமான செயலி. இதோ என் அழைப்பிதழ்:
 scan_again	மீண்டும் ஸ்கேன் செய்
 choose_qr_picture	QR படத்தைத் தேர்ந்தெடு
 pictures	படங்கள்

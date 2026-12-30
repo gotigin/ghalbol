@@ -138,6 +138,9 @@ copy_qr_picture	QR सावगारि कपि खालाम
 save_qr_picture	QR सावगारि थिना दोन
 msg_qr_picture_copied	QR सावगारि कपि जाबाय
 invitation_link	निमन्त्रणनि लिंक
+invite_hello	खुलुमबाय!
+invite_hello_name	खुलुमबाय, आं {name}!
+invite_words	फै, GhalBol आव रायज्लाय। बेयो गावनि खौरां आरो कलनि एप। बेयो आंनि निमन्त्रण:
 scan_again	फिन स्केन खालाम
 choose_qr_picture	मोनसे QR सावगारि सायख
 pictures	सावगारिफोर

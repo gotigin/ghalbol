@@ -138,6 +138,9 @@ copy_qr_picture	ສຳເນົາ​ຮູບ QR
 save_qr_picture	ບັນທຶກ​ຮູບ QR
 msg_qr_picture_copied	ສຳເນົາ​ຮູບ QR ​ແລ້ວ
 invitation_link	ລິ້ງ​ຄຳເຊີນ
+invite_hello	ສະບາຍດີ!
+invite_hello_name	ສະບາຍດີ, ນີ້ແມ່ນ {name}!
+invite_words	ມາລົມກັນໃນ GhalBol ແອັບສຳລັບຂໍ້ຄວາມ ແລະ ການໂທສ່ວນຕົວ. ນີ້ແມ່ນຄຳເຊີນຂອງຂ້ອຍ:
 scan_again	ສະແກນ​ອີກ​ຄັ້ງ
 choose_qr_picture	ເລືອກ​ຮູບ QR
 pictures	ຮູບພາບ

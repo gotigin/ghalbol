@@ -128,6 +128,9 @@ copy_qr_picture	QR चित्रं प्रतिलिखतु
 save_qr_picture	QR चित्रं रक्षतु
 msg_qr_picture_copied	QR चित्रं प्रतिलिखितम्
 invitation_link	आमन्त्रण-लिङ्कम्
+invite_hello	नमस्ते!
+invite_hello_name	नमस्ते, अहं {name}!
+invite_words	GhalBol इत्यत्र सम्भाषामहै। एषः निजसन्देशानाम् आह्वानानां च अनुप्रयोगः। इदं मम आमन्त्रणम्:
 scan_again	पुनः स्कैन करोतु
 choose_qr_picture	QR चित्रं चिनोतु
 pictures	चित्राणि

@@ -138,6 +138,9 @@ copy_qr_picture	نسخ صورة QR
 save_qr_picture	حفظ صورة QR
 msg_qr_picture_copied	تم نسخ صورة QR
 invitation_link	رابط الدعوة
+invite_hello	مرحبًا!
+invite_hello_name	مرحبًا، معك {name}!
+invite_words	لنتحدث على GhalBol، تطبيق للرسائل والمكالمات الخاصة. هذه دعوتي:
 scan_again	المسح مرة أخرى
 choose_qr_picture	اختر صورة QR
 pictures	الصور

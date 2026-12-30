@@ -138,6 +138,9 @@ copy_qr_picture	Kopiuj obraz z QR
 save_qr_picture	Zapisz obraz z QR
 msg_qr_picture_copied	Skopiowano obraz z QR
 invitation_link	Link z zaproszeniem
+invite_hello	Cześć!
+invite_hello_name	Cześć, tu {name}!
+invite_words	Porozmawiajmy w GhalBol, aplikacji do prywatnych wiadomości i połączeń. Oto moje zaproszenie:
 scan_again	Skanuj ponownie
 choose_qr_picture	Wybierz obraz z kodem QR
 pictures	Obrazy

@@ -128,6 +128,9 @@ copy_qr_picture	Kopēt QR attēlu
 save_qr_picture	Saglabāt QR attēlu
 msg_qr_picture_copied	QR attēls nokopēts
 invitation_link	Uzaicinājuma saite
+invite_hello	Sveiki!
+invite_hello_name	Sveiki, te {name}!
+invite_words	Sarunāsimies GhalBol — tā ir lietotne privātām ziņām un zvaniem. Šeit ir mans uzaicinājums:
 scan_again	Skenēt vēlreiz
 choose_qr_picture	Izvēlieties QR attēlu
 pictures	Attēli

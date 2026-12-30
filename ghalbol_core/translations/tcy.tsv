@@ -128,6 +128,9 @@ copy_qr_picture	QR ಪಟ ಕಾಪಿ ಮಲ್ಪುಲೆ
 save_qr_picture	QR ಪಟ ಸೇವ್ ಮಲ್ಪುಲೆ
 msg_qr_picture_copied	QR ಪಟ ಕಾಪಿ ಆಂಡ್
 invitation_link	ಆಹ್ವಾನ ಲಿಂಕ್
+invite_hello	ನಮಸ್ಕಾರ!
+invite_hello_name	ನಮಸ್ಕಾರ, ಯಾನ್ {name}!
+invite_words	ಬಲೆ, GhalBol ಡ್ ಪಾತೆರ್‌ಗ. ಉಂದು ಖಾಸಗಿ ಸಂದೇಶೊಲು ಬೊಕ್ಕ ಕಾಲ್‌ಲೆನ ಆ್ಯಪ್. ಉಂದು ಎನ್ನ ಆಹ್ವಾನ:
 scan_again	ಕುಡ ಸ್ಕ್ಯಾನ್
 choose_qr_picture	QR ಪಟ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ
 pictures	ಪಟೊಲು

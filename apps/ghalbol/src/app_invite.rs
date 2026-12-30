@@ -1,5 +1,5 @@
 //! The own invitation: its page with the QR picture, and the ways to give it to somebody else.
-//! Android's share menu takes picture and link together; a computer copies or saves the picture.
+//! Android's share menu takes the picture and a message with the link together; a computer copies or saves the picture.
 
 use ghalbol_core::host;
 use makepad_widgets::*;
@@ -169,7 +169,9 @@ impl App {
     fn share_invitation(&self) -> Result<(), String> {
         let link = self.own_invitation()?;
         let picture = qr_png(&link, FOR_OTHERS).ok_or(NO_PICTURE)?;
-        host::share_picture(&i18n::tr("share"), &link, FILE_NAME, picture)
+        let name = host::name_in_invitation(&self.namespace);
+        let message = host::invitation_message(&link, name.as_deref());
+        host::share_picture(&i18n::tr("share"), &message, FILE_NAME, picture)
     }
 
     /// `None`: no place was chosen.

@@ -138,6 +138,9 @@ copy_qr_picture	Da àwòrán QR kọ
 save_qr_picture	Fi àwòrán QR pamọ́
 msg_qr_picture_copied	A ti da àwòrán QR kọ
 invitation_link	Ìlujá ìfiwépè
+invite_hello	Ẹ ǹlẹ́ o!
+invite_hello_name	Ẹ ǹlẹ́ o, {name} nìyí!
+invite_words	Ẹ jẹ́ ká máa sọ̀rọ̀ lórí GhalBol, áàpù fún ìfiránṣẹ́ àti ìpè ìkọ̀kọ̀. Ìfiwépè mi nìyí:
 scan_again	Ṣàyẹ̀wò lẹ́ẹ̀kan sí i
 choose_qr_picture	Yan àwòrán QR kan
 pictures	Àwọn àwòrán

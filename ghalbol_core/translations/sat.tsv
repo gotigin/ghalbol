@@ -138,6 +138,9 @@ copy_qr_picture	QR ᱪᱤᱛᱟᱹᱨ ᱱᱚᱠᱚᱞ ᱢᱮ
 save_qr_picture	QR ᱪᱤᱛᱟᱹᱨ ᱥᱟᱸᱪᱟᱣ ᱢᱮ
 msg_qr_picture_copied	QR ᱪᱤᱛᱟᱹᱨ ᱱᱚᱠᱚᱞ ᱮᱱᱟ
 invitation_link	ᱱᱮᱣᱛᱟ ᱞᱤᱝᱠ
+invite_hello	ᱡᱚᱦᱟᱨ!
+invite_hello_name	ᱡᱚᱦᱟᱨ, ᱤᱧ ᱫᱚ {name}!
+invite_words	ᱫᱮᱞᱟ, GhalBol ᱨᱮ ᱵᱚᱱ ᱨᱚᱲᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱱᱤᱡᱟᱨᱟᱜ ᱠᱷᱚᱵᱚᱨ ᱟᱨ ᱠᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱮᱯ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱤᱧᱟᱜ ᱱᱮᱣᱛᱟ ᱠᱟᱱᱟ:
 scan_again	ᱫᱚᱦᱲᱟ ᱥᱠᱮᱱ ᱢᱮ
 choose_qr_picture	ᱢᱤᱫᱴᱟᱹᱝ QR ᱪᱤᱛᱟᱹᱨ ᱵᱟᱪᱷᱟᱣ ᱢᱮ
 pictures	ᱪᱤᱛᱟᱹᱨ ᱠᱚ

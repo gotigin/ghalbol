@@ -138,6 +138,9 @@ copy_qr_picture	Αντιγραφή εικόνας QR
 save_qr_picture	Αποθήκευση εικόνας QR
 msg_qr_picture_copied	Η εικόνα QR αντιγράφηκε
 invitation_link	Σύνδεσμος πρόσκλησης
+invite_hello	Γεια!
+invite_hello_name	Γεια, εδώ {name}!
+invite_words	Ας μιλάμε στο GhalBol, μια εφαρμογή για ιδιωτικά μηνύματα και κλήσεις. Ορίστε η πρόσκλησή μου:
 scan_again	Νέα σάρωση
 choose_qr_picture	Επιλέξτε εικόνα QR
 pictures	Εικόνες

@@ -138,6 +138,9 @@ copy_qr_picture	QR şəklini kopyala
 save_qr_picture	QR şəklini saxla
 msg_qr_picture_copied	QR şəkli kopyalandı
 invitation_link	Dəvət linki
+invite_hello	Salam!
+invite_hello_name	Salam, mən {name}!
+invite_words	Gəlin GhalBol-da danışaq: şəxsi mesajlar və zənglər üçün tətbiqdir. Bu mənim dəvətimdir:
 scan_again	Yenidən skan et
 choose_qr_picture	QR şəkli seçin
 pictures	Şəkillər

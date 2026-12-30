@@ -138,6 +138,9 @@ copy_qr_picture	Копирај слика со QR-код
 save_qr_picture	Зачувај слика со QR-код
 msg_qr_picture_copied	Сликата со QR-код е копирана
 invitation_link	Врска за покана
+invite_hello	Здраво!
+invite_hello_name	Здраво, тука {name}!
+invite_words	Ајде да разговараме на GhalBol, апликација за приватни пораки и повици. Еве ја мојата покана:
 scan_again	Скенирај повторно
 choose_qr_picture	Изберете слика со QR-код
 pictures	Слики

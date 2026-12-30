@@ -138,6 +138,9 @@ copy_qr_picture	คัดลอก​รูป QR
 save_qr_picture	บันทึก​รูป QR
 msg_qr_picture_copied	คัดลอก​รูป QR ​แล้ว
 invitation_link	ลิงก์​คำ​เชิญ
+invite_hello	สวัสดี!
+invite_hello_name	สวัสดี นี่ {name} เอง!
+invite_words	มาคุยกันบน GhalBol แอปสำหรับข้อความและการโทรแบบส่วนตัว นี่คือคำเชิญของฉัน:
 scan_again	สแกน​อีกครั้ง
 choose_qr_picture	เลือก​รูป QR
 pictures	รูปภาพ

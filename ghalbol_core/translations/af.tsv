@@ -138,6 +138,9 @@ copy_qr_picture	Kopieer QR-prent
 save_qr_picture	Stoor QR-prent
 msg_qr_picture_copied	QR-prent gekopieer
 invitation_link	Uitnodigingskakel
+invite_hello	Hallo!
+invite_hello_name	Hallo, dis {name}!
+invite_words	Kom ons gesels op GhalBol, 'n toep vir private boodskappe en oproepe. Hier is my uitnodiging:
 scan_again	Skandeer weer
 choose_qr_picture	Kies ’n QR-prent
 pictures	Prente

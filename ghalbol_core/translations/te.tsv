@@ -128,6 +128,9 @@ copy_qr_picture	QR చిత్రం కాపీ చేయండి
 save_qr_picture	QR చిత్రం సేవ్ చేయండి
 msg_qr_picture_copied	QR చిత్రం కాపీ అయింది
 invitation_link	ఆహ్వాన లింక్
+invite_hello	నమస్తే!
+invite_hello_name	నమస్తే, నేను {name}!
+invite_words	రండి, GhalBol లో మాట్లాడుకుందాం. ఇది వ్యక్తిగత సందేశాలు, కాల్‌ల కోసం ఒక యాప్. ఇదిగో నా ఆహ్వానం:
 scan_again	మళ్లీ స్కాన్
 choose_qr_picture	QR చిత్రం ఎంచుకోండి
 pictures	చిత్రాలు

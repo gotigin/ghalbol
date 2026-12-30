@@ -128,6 +128,9 @@ copy_qr_picture	QR ಚಿತ್ರ ನಕಲಿಸಿ
 save_qr_picture	QR ಚಿತ್ರ ಉಳಿಸಿ
 msg_qr_picture_copied	QR ಚಿತ್ರ ನಕಲಿಸಲಾಗಿದೆ
 invitation_link	ಆಹ್ವಾನ ಲಿಂಕ್
+invite_hello	ನಮಸ್ಕಾರ!
+invite_hello_name	ನಮಸ್ಕಾರ, ನಾನು {name}!
+invite_words	ಬನ್ನಿ, GhalBol ನಲ್ಲಿ ಮಾತನಾಡೋಣ. ಇದು ಖಾಸಗಿ ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳ ಆ್ಯಪ್. ಇದು ನನ್ನ ಆಹ್ವಾನ:
 scan_again	ಮತ್ತೆ ಸ್ಕ್ಯಾನ್
 choose_qr_picture	QR ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ
 pictures	ಚಿತ್ರಗಳು

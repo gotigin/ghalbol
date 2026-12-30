@@ -138,6 +138,9 @@ copy_qr_picture	Kopiraj sliko QR kode
 save_qr_picture	Shrani sliko QR kode
 msg_qr_picture_copied	Slika QR kode kopirana
 invitation_link	Povezava povabila
+invite_hello	Živjo!
+invite_hello_name	Živjo, tukaj {name}!
+invite_words	Pogovarjajmo se prek GhalBola, aplikacije za zasebna sporočila in klice. Tukaj je moje povabilo:
 scan_again	Skeniraj znova
 choose_qr_picture	Izberite sliko QR kode
 pictures	Slike

@@ -128,6 +128,9 @@ copy_qr_picture	Copïo llun QR
 save_qr_picture	Cadw llun QR
 msg_qr_picture_copied	Llun QR wedi'i gopïo
 invitation_link	Dolen gwahoddiad
+invite_hello	Helo!
+invite_hello_name	Helo, {name} sydd yma!
+invite_words	Beth am siarad ar GhalBol, ap ar gyfer negeseuon a galwadau preifat? Dyma fy ngwahoddiad:
 scan_again	Sganio eto
 choose_qr_picture	Dewiswch lun QR
 pictures	Lluniau

@@ -138,6 +138,9 @@ copy_qr_picture	Kopi ia ka dur QR
 save_qr_picture	Pynsah ia ka dur QR
 msg_qr_picture_copied	La kopi ia ka dur QR
 invitation_link	Ka link jingkhot
+invite_hello	Khublei!
+invite_hello_name	Khublei, nga dei {name}!
+invite_words	To ngin ia kren ha GhalBol, ka app na ka bynta ki jingthoh bad ki khot shimet. Kane ka dei ka jingkhot jong nga:
 scan_again	Scan biang
 choose_qr_picture	Jied ka dur QR
 pictures	Ki dur

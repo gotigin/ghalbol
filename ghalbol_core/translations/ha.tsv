@@ -138,6 +138,9 @@ copy_qr_picture	Kwafi hoton QR
 save_qr_picture	Ajiye hoton QR
 msg_qr_picture_copied	An kwafi hoton QR
 invitation_link	Hanyar gayyata
+invite_hello	Sannu!
+invite_hello_name	Sannu, sunana {name}!
+invite_words	Mu yi hira a GhalBol, manhajar saƙonni da kira na sirri. Ga gayyatata:
 scan_again	Sake dubawa
 choose_qr_picture	Zaɓi hoton QR
 pictures	Hotuna

@@ -138,6 +138,9 @@ copy_qr_picture	QR फोटू कॉपी करो
 save_qr_picture	QR फोटू सेव करो
 msg_qr_picture_copied	QR फोटू कॉपी होगी
 invitation_link	न्यूता रो लिंक
+invite_hello	राम राम!
+invite_hello_name	राम राम, म्हैं {name}!
+invite_words	आओ, GhalBol माथै बातां करां। ओ निजी संदेसां अर कॉलां रो ऐप है। ओ म्हारो न्यूतो है:
 scan_again	फेरूं स्कैन करो
 choose_qr_picture	QR फोटू चुणो
 pictures	फोटुवां

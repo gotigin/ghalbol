@@ -128,6 +128,9 @@ copy_qr_picture	Kopyahin ang larawan ng QR
 save_qr_picture	I-save ang larawan ng QR
 msg_qr_picture_copied	Nakopya ang larawan ng QR
 invitation_link	Link ng imbitasyon
+invite_hello	Kumusta!
+invite_hello_name	Kumusta, si {name} ito!
+invite_words	Mag-usap tayo sa GhalBol, isang app para sa mga pribadong mensahe at tawag. Narito ang imbitasyon ko:
 scan_again	I-scan ulit
 choose_qr_picture	Pumili ng larawan ng QR
 pictures	Mga larawan

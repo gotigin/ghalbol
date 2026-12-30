@@ -128,6 +128,9 @@ copy_qr_picture	Kopeeri QR-pilt
 save_qr_picture	Salvesta QR-pilt
 msg_qr_picture_copied	QR-pilt kopeeritud
 invitation_link	Kutselink
+invite_hello	Tere!
+invite_hello_name	Tere, siin {name}!
+invite_words	Räägime GhalBolis, privaatsete sõnumite ja kõnede rakenduses. Siin on minu kutse:
 scan_again	Skanni uuesti
 choose_qr_picture	Vali QR-pilt
 pictures	Pildid

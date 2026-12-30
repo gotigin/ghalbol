@@ -128,6 +128,9 @@ copy_qr_picture	QR फोटू कॉपी करव
 save_qr_picture	QR फोटू सहेजव
 msg_qr_picture_copied	QR फोटू कॉपी होगे
 invitation_link	नेवता लिंक
+invite_hello	जोहार!
+invite_hello_name	जोहार, मैं {name} अंव!
+invite_words	आवव, GhalBol म गोठियाबो। ए निजी संदेश अउ कॉल के ऐप आय। ए मोर नेवता आय:
 scan_again	फेर स्कैन करव
 choose_qr_picture	QR फोटू चुनव
 pictures	फोटू

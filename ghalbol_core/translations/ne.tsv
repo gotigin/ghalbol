@@ -138,6 +138,9 @@ copy_qr_picture	QR तस्बिर कपी गर्नुहोस्
 save_qr_picture	QR तस्बिर सेभ गर्नुहोस्
 msg_qr_picture_copied	QR तस्बिर कपी भयो
 invitation_link	निमन्त्रणा लिंक
+invite_hello	नमस्ते!
+invite_hello_name	नमस्ते, म {name}!
+invite_words	GhalBol मा कुरा गरौँ। यो निजी सन्देश र कलको एप हो। यो मेरो निमन्त्रणा हो:
 scan_again	फेरि स्क्यान गर्नुहोस्
 choose_qr_picture	QR तस्बिर छान्नुहोस्
 pictures	तस्बिरहरू

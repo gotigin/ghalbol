@@ -138,6 +138,9 @@ copy_qr_picture	Kopiraj sliku QR koda
 save_qr_picture	Sačuvaj sliku QR koda
 msg_qr_picture_copied	Slika QR koda kopirana
 invitation_link	Link pozivnice
+invite_hello	Zdravo!
+invite_hello_name	Zdravo, ovdje {name}!
+invite_words	Hajde da razgovaramo na GhalBolu, aplikaciji za privatne poruke i pozive. Evo moje pozivnice:
 scan_again	Skeniraj ponovo
 choose_qr_picture	Izaberite sliku QR koda
 pictures	Slike

@@ -128,6 +128,9 @@ copy_qr_picture	QR تصوير ڪاپي ڪريو
 save_qr_picture	QR تصوير محفوظ ڪريو
 msg_qr_picture_copied	QR تصوير ڪاپي ٿي وئي
 invitation_link	دعوت جي لنڪ
+invite_hello	سلام!
+invite_hello_name	سلام، مان {name}!
+invite_words	اچو ته GhalBol تي ڳالهايون. هيءَ ذاتي پيغامن ۽ ڪالن جي ايپ آهي. هيءَ منهنجي دعوت آهي:
 scan_again	ٻيهر اسڪين ڪريو
 choose_qr_picture	QR تصوير چونڊيو
 pictures	تصويرون

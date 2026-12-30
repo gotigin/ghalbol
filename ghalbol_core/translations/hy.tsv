@@ -138,6 +138,9 @@ copy_qr_picture	Պատճենել QR նկարը
 save_qr_picture	Պահել QR նկարը
 msg_qr_picture_copied	QR նկարը պատճենվեց
 invitation_link	Հրավերի հղում
+invite_hello	Բարև՛
+invite_hello_name	Բարև՛, {name}-ն է։
+invite_words	Եկեք խոսենք GhalBol-ում. դա անձնական հաղորդագրությունների և զանգերի հավելված է։ Ահա իմ հրավերը՝
 scan_again	Կրկին սկանավորել
 choose_qr_picture	Ընտրեք QR նկար
 pictures	Նկարներ

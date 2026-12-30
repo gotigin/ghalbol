@@ -138,6 +138,9 @@ copy_qr_picture	Copiar imaxe QR
 save_qr_picture	Gardar imaxe QR
 msg_qr_picture_copied	Imaxe QR copiada
 invitation_link	Ligazón de convite
+invite_hello	Ola!
+invite_hello_name	Ola, son {name}!
+invite_words	Falemos por GhalBol, unha aplicación para mensaxes e chamadas privadas. Aquí vai o meu convite:
 scan_again	Escanear de novo
 choose_qr_picture	Escolle unha imaxe QR
 pictures	Imaxes

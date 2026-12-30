@@ -128,6 +128,9 @@ copy_qr_picture	QR ଛବି କପି କରନ୍ତୁ
 save_qr_picture	QR ଛବି ସେଭ କରନ୍ତୁ
 msg_qr_picture_copied	QR ଛବି କପି ହେଲା
 invitation_link	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍
+invite_hello	ନମସ୍କାର!
+invite_hello_name	ନମସ୍କାର, ମୁଁ {name}!
+invite_words	ଆସନ୍ତୁ, GhalBol ରେ କଥା ହେବା। ଏହା ବ୍ୟକ୍ତିଗତ ବାର୍ତ୍ତା ଓ କଲ୍‌ର ଏକ ଆପ୍। ଏହା ମୋର ନିମନ୍ତ୍ରଣ:
 scan_again	ପୁଣି ସ୍କାନ୍ କରନ୍ତୁ
 choose_qr_picture	ଗୋଟିଏ QR ଛବି ବାଛନ୍ତୁ
 pictures	ଛବି

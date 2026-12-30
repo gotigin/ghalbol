@@ -138,6 +138,9 @@ copy_qr_picture	کپی تصویر QR
 save_qr_picture	ذخیره تصویر QR
 msg_qr_picture_copied	تصویر QR کپی شد
 invitation_link	پیوند دعوت
+invite_hello	سلام!
+invite_hello_name	سلام، من {name} هستم!
+invite_words	بیایید در GhalBol گفتگو کنیم، برنامه‌ای برای پیام‌ها و تماس‌های خصوصی. این دعوت من است:
 scan_again	اسکن دوباره
 choose_qr_picture	انتخاب تصویر QR
 pictures	تصاویر

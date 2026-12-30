@@ -138,6 +138,9 @@ copy_qr_picture	QR суретін көшіру
 save_qr_picture	QR суретін сақтау
 msg_qr_picture_copied	QR суреті көшірілді
 invitation_link	Шақыру сілтемесі
+invite_hello	Сәлем!
+invite_hello_name	Сәлем, бұл {name}!
+invite_words	GhalBol-да сөйлесейік: бұл — жеке хабарлар мен қоңырауларға арналған қолданба. Міне, менің шақыруым:
 scan_again	Қайта сканерлеу
 choose_qr_picture	QR суретін таңдаңыз
 pictures	Суреттер

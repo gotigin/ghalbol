@@ -138,6 +138,9 @@ copy_qr_picture	QR resmini kopyala
 save_qr_picture	QR resmini kaydet
 msg_qr_picture_copied	QR resmi kopyalandı
 invitation_link	Davet bağlantısı
+invite_hello	Merhaba!
+invite_hello_name	Merhaba, ben {name}!
+invite_words	GhalBol'da konuşalım: özel mesajlar ve aramalar için bir uygulama. İşte davetim:
 scan_again	Tekrar tara
 choose_qr_picture	Bir QR resmi seçin
 pictures	Resimler

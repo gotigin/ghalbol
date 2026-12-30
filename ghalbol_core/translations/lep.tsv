@@ -138,6 +138,9 @@ copy_qr_picture	QR sá photo copy zuk
 save_qr_picture	QR sá photo zóm
 msg_qr_picture_copied	QR sá photo copy zuk-á
 invitation_link	Invitation sá link
+invite_hello	Khámri!
+invite_hello_name	Khámri, go {name} gum!
+invite_words	GhalBol-ká ring li-ká, áre message ká call sá app gum. Áre go sá invitation:
 scan_again	Scan kasu zuk
 choose_qr_picture	QR photo select zuk
 pictures	Photo-rem

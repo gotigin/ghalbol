@@ -292,3 +292,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - `notify_missed_call` was added on 2026-12-28, made from `msg_call_missed_voice` without the word for voice. No native review.
 ### Several accounts with one password — all packs
 - `accounts_choose`, `account_used` and `other_account` were added on 2026-12-28. No native review. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
+### The message that goes with an invitation — all packs
+- `invite_hello`, `invite_hello_name` and `invite_words` were added together on 2026-12-30 and have had no native review. They are sent to another person, often one who does not know GhalBol, with the link on the line below. Check first that they sound like a friend writing, not like advertising, that `invite_hello_name` fits a person of any gender, and that `invite_words` says "private" as in "only between us", not "personal property" or "secret". Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo, sa.
