@@ -261,9 +261,9 @@ fn loud_for_video() {
     }
 }
 
-/// Asks Android, which takes a moment: not on the thread that draws.
+/// Asks the phone, which takes a moment: not on the thread that draws.
 fn route_call_sound() {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     std::thread::spawn(crate::call_media::reroute_call);
 }
 

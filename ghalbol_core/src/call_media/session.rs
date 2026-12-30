@@ -128,6 +128,7 @@ pub async fn run_media_session(
     let mut out = Vec::with_capacity(FRAME_SAMPLES);
     let silence = vec![0i16; FRAME_SAMPLES];
     let mut small = false;
+    #[cfg(not(target_os = "ios"))]
     let mut aec = super::aec::CallAec::new();
     let mut loudness = cfg!(target_os = "android").then(Loudness::new);
     let mut link = None;
@@ -178,8 +179,10 @@ pub async fn run_media_session(
                             if let Some(loudness) = &mut loudness {
                                 loudness.on_mic(src);
                             }
-                            let cleaned = aec.clean_capture(src);
-                            send(&mut engine, if waiting() { &silence } else { &cleaned });
+                            // Apple's voice unit has taken the echo out already.
+                            #[cfg(not(target_os = "ios"))]
+                            let src = &aec.clean_capture(src);
+                            send(&mut engine, if waiting() { &silence } else { src });
                             mic_due = Instant::now() + frame_time;
                             mic_limit = mic_due + MIC_LATE;
                         }
@@ -232,10 +235,11 @@ pub async fn run_media_session(
                 } else if let Some(loudness) = &mut loudness {
                     loudness.run(&mut out, crate::call_media::loudspeaker_on());
                 }
-                #[cfg(not(target_os = "android"))]
+                #[cfg(not(any(target_os = "android", target_os = "ios")))]
                 if !crate::call_media::loudspeaker_on() {
                     out.fill(0);
                 }
+                #[cfg(not(target_os = "ios"))]
                 aec.observe_playout(&out);
                 let _ = audio.playout_tx.try_send(out.clone());
             }
@@ -301,7 +305,7 @@ async fn play_end_tone(tone: &mut DialTone, audio: &mut AudioStreams, call_id: &
                 tokio::time::sleep(Duration::from_millis(100)).await;
                 return;
             }
-            #[cfg(not(target_os = "android"))]
+            #[cfg(not(any(target_os = "android", target_os = "ios")))]
             if !crate::call_media::loudspeaker_on() {
                 out.fill(0);
             }

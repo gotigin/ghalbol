@@ -413,6 +413,12 @@ mod imp {
     }
 }
 
+#[cfg(target_os = "ios")]
+pub use crate::ios_biometric::{
+    biometric_hardware_available, biometric_unlock_available, biometric_unlock_password,
+    disable_biometric, enable_biometric_after_unlock, forget_offered, note_offered, stop_asking,
+    switched_off_by_itself, to_offer,
+};
 #[cfg(target_os = "android")]
 pub use imp::{
     biometric_unlock_available, biometric_unlock_password, disable_biometric,
@@ -420,7 +426,7 @@ pub use imp::{
     switched_off_by_itself, to_offer,
 };
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn biometric_hardware_available() -> bool {
     false
 }
@@ -430,37 +436,37 @@ pub fn biometric_hardware_available() -> bool {
     imp::biometric_hardware_available().unwrap_or(false)
 }
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn biometric_unlock_available(_namespace: &str) -> bool {
     false
 }
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn enable_biometric_after_unlock(_namespace: &str, _password: &str) -> Result<(), NoFingerprint> {
     Err("not available".to_string().into())
 }
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn to_offer(_namespace: &str) -> bool {
     false
 }
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn note_offered() {}
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn stop_asking() {}
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 fn forget_offered() {}
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 fn switched_off_by_itself(_namespace: &str) {}
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn disable_biometric(_namespace: &str) {}
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub fn biometric_unlock_password(_namespace: &str) -> Result<Zeroizing<String>, NoFingerprint> {
     Err("not available".to_string().into())
 }

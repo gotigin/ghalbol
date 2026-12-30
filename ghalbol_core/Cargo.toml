@@ -143,10 +143,14 @@ rqrr = "0.9"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
 
 [target.'cfg(target_os = "ios")'.dependencies]
+# The versions that security-framework uses.
+core-foundation = "0.10"
+security-framework-sys = "2"
 cpal = "0.15"
 dispatch2 = "0.3"
 objc2-av-foundation = "0.3"
 objc2-core-foundation = "0.3"
+objc2-local-authentication = "0.3"
 objc2-ui-kit = "0.3"
 openh264 = "0.9"
 rqrr = "0.9"

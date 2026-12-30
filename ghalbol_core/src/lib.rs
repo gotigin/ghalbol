@@ -18,6 +18,8 @@ mod android_camera;
 #[cfg(any(target_os = "android", test))]
 mod android_held;
 mod android_biometric;
+#[cfg(target_os = "ios")]
+mod ios_biometric;
 #[cfg(target_os = "android")]
 mod android_app;
 #[cfg(target_os = "android")]
@@ -157,6 +159,8 @@ mod wan_coord;
 #[cfg(target_os = "linux")]
 #[cfg(target_os = "linux")]
 mod linux_network;
+#[cfg(target_vendor = "apple")]
+mod apple_network;
 // Built for tests everywhere so its classifier is covered on Linux CI.
 #[cfg(any(target_os = "windows", test))]
 mod windows_network;

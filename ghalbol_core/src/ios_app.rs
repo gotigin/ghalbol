@@ -16,7 +16,7 @@ use objc2_av_foundation::{AVAuthorizationStatus, AVCaptureDevice, AVMediaType, A
 use objc2_core_foundation::{CGPoint, CGRect, CGSize};
 use objc2_foundation::{NSArray, NSDictionary, NSNotification, NSNotificationCenter, NSObjectProtocol, NSString, NSURL};
 use objc2_ui_kit::{
-    UIActivityViewController, UIApplication, UIApplicationOpenSettingsURLString,
+    UIActivityViewController, UIApplication, UIApplicationOpenSettingsURLString, UIDevice,
     UIDocumentInteractionController, UIDocumentInteractionControllerDelegate, UIScreen,
     UIUserInterfaceStyle, UIViewController, UIWindowScene,
 };
@@ -90,6 +90,11 @@ pub(crate) fn open_settings() {
 
 pub(crate) fn keep_screen_on(on: bool) {
     on_main(move |main| UIApplication::sharedApplication(main).setIdleTimerDisabled(on));
+}
+
+/// The screen goes dark while something is close to it, such as the ear.
+pub(crate) fn dark_at_the_ear(on: bool) {
+    on_main(move |main| UIDevice::currentDevice(main).setProximityMonitoringEnabled(on));
 }
 
 /// The share sheet, with words, files or both.
