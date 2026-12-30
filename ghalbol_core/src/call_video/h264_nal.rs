@@ -1,4 +1,22 @@
-//! H.264 Annex-B helpers for platform codecs: find NAL units, read the picture size.
+//! H.264 Annex-B helpers for platform codecs: find NAL units, read the picture size, drop padding.
+
+/// Remove the zero bytes that some hardware encoders put between NAL units to keep a constant
+/// bitrate. They say nothing, can be most of the data, and some hardware decoders stop at them.
+pub fn drop_padding(annexb: &mut Vec<u8>) {
+    let (mut len, mut zeros) = (0, 0);
+    for at in 0..annexb.len() {
+        let b = annexb[at];
+        // Three zeros at most belong to a start code. Inside a NAL unit there are never more than two.
+        if b == 1 && zeros > 3 {
+            len -= zeros - 3;
+        }
+        annexb[len] = b;
+        len += 1;
+        zeros = if b == 0 { zeros + 1 } else { 0 };
+    }
+    // The last byte of a NAL unit is never zero.
+    annexb.truncate(len - zeros);
+}
 
 fn find_start_code(data: &[u8], from: usize) -> Option<(usize, usize)> {
     let at = data.get(from..)?.windows(3).position(|w| w == [0, 0, 1])? + from;
@@ -138,6 +156,23 @@ mod tests {
             assert_eq!(sps_picture_size(sps), Some((w, h)));
             assert!(find_nal(&coded[0].1.data, 8).is_some());
         }
+    }
+
+    #[test]
+    fn padding_goes_and_the_pictures_stay() {
+        let dropped = |bytes: &[u8]| {
+            let mut data = bytes.to_vec();
+            drop_padding(&mut data);
+            data
+        };
+        let (sps, slice) = ([0, 0, 0, 1, 0x67, 0, 0, 3, 1, 9], [0, 0, 1, 0x65, 0, 0, 3, 0, 1, 7]);
+        let clean = [&sps[..], &slice[..]].concat();
+        assert_eq!(dropped(&clean), clean);
+        let padded = [&[0; 5_000], &sps[..], &[0; 40], &slice[..], &[0; 3]].concat();
+        let long_code = [&sps[..], &[0], &slice[..]].concat();
+        assert_eq!(dropped(&padded), long_code);
+        assert!(dropped(&[0; 9]).is_empty());
+        assert!(dropped(&[]).is_empty());
     }
 
     #[test]
