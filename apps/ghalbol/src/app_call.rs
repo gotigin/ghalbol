@@ -229,7 +229,7 @@ impl App {
         self.call.slide_frame = cx.new_next_frame();
         // On a phone the system bars leave with the buttons. A desktop window changes only
         // when asked to, with its own button.
-        if cfg!(target_os = "android") {
+        if cfg!(phone) {
             self.set_whole_screen(cx, away);
         }
     }
@@ -366,7 +366,7 @@ impl App {
                 label.set_text(cx, &about);
             }
         }
-        let desktop = !cfg!(target_os = "android");
+        let desktop = !cfg!(phone);
         for (id, shown) in [
             (ids!(call_way_button), way.is_some()),
             (ids!(call_way_about), way.is_some() && self.call.explained.is_some()),
@@ -436,7 +436,7 @@ impl App {
             return;
         }
         // Not behind the lock screen or another app: there is no camera there.
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         if host::app_on_screen() && host::take_call_video_wanted(&self.call.view) {
             self.ask_then_camera_on(cx);
         }
@@ -468,7 +468,7 @@ impl App {
             return;
         }
         self.call.view = view;
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         host::keep_screen_on(self.call.view.video);
         if self.call.view.phase == CallPhase::Connected && self.call.answered.is_none() {
             // The same moment the chat's line counts from, also when the app was reopened.
@@ -531,7 +531,7 @@ impl App {
     fn close_call(&mut self, cx: &mut Cx) {
         let covered = !self.call.small;
         self.set_whole_screen(cx, false);
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         host::keep_screen_on(false);
         self.call_open = false;
         self.call = CallScreen::default();
@@ -633,7 +633,7 @@ impl App {
             self.paint_call(cx);
         }
         if self.ui.button(cx, ids!(call_full_button)).clicked(actions) {
-            if cfg!(target_os = "android") {
+            if cfg!(phone) {
                 // The app has the whole device already: here it is about the picture.
                 self.stage(cx, |stage, cx| stage.toggle_fill(cx));
             } else {

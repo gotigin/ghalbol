@@ -127,7 +127,7 @@ impl App {
     }
 
     /// Back in the app, perhaps from setting a screen lock.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn look_at_copies_again(&mut self, cx: &mut Cx) {
         if matches!(self.page.as_str(), "copies" | "copies_kept") {
             let page = self.page.clone();
@@ -214,9 +214,9 @@ impl App {
             self.keep_copies(cx, false);
         }
         if self.ui.button(cx, ids!(use_file_button)).clicked(actions) {
-            #[cfg(target_os = "android")]
+            #[cfg(phone)]
             android_pick::open(cx, android_pick::ACCOUNT_FILE, &i18n::tr("copy_use_file"), None);
-            #[cfg(not(target_os = "android"))]
+            #[cfg(not(phone))]
             if let Some(path) = rfd::FileDialog::new().pick_file() {
                 self.use_account_file(cx, &path.display().to_string());
             }
@@ -335,7 +335,7 @@ impl App {
     }
 
     /// The save dialog opens over the page after a new account: Android may close this window.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn leave_offer_to_next_window(&self, cx: &Cx) {
         *android_pick::offer_left() = self.must_choose_copies.then(|| android_pick::OfferLeft {
             file: self.ticked(cx, ids!(file_switch)),
@@ -346,7 +346,7 @@ impl App {
 
     /// The page goes on in this window as it was left in the one before, and the dialog that was open
     /// there answers here.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn go_on_with_offer(&mut self, cx: &mut Cx) {
         let Some(left) = android_pick::offer_left().take() else {
             return;
@@ -361,7 +361,7 @@ impl App {
         self.asked_where = true;
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     fn save_account_file(&mut self, cx: &mut Cx, bytes: Vec<u8>) {
         self.asked_where = true;
         self.leave_offer_to_next_window(cx);
@@ -370,7 +370,7 @@ impl App {
         android_pick::ask_where_to_save(cx, android_pick::ACCOUNT_FILE, host::account_file_name());
     }
 
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(phone))]
     fn save_account_file(&mut self, cx: &mut Cx, bytes: Vec<u8>) {
         let place = rfd::FileDialog::new().set_file_name(host::account_file_name()).save_file();
         // No place chosen: the page stays, and nothing counts as saved.

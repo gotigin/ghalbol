@@ -71,6 +71,11 @@ fn bake_version(crate_dir: &Path) {
 fn main() {
     // Tell rustc about custom cfgs set below (avoids unexpected_cfgs warnings).
     println!("cargo:rustc-check-cfg=cfg(ghalbol_hide_console)");
+    // Android and iPhone: one app on the screen, a file dialog that answers later, a share menu.
+    println!("cargo:rustc-check-cfg=cfg(phone)");
+    if matches!(env::var("CARGO_CFG_TARGET_OS").as_deref(), Ok("android" | "ios")) {
+        println!("cargo:rustc-cfg=phone");
+    }
 
     let ghalbol_env = env::var("GHALBOL_ENV").unwrap_or_else(|_| {
         match env::var("PROFILE").as_deref() {

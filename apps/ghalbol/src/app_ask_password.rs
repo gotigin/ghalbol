@@ -47,7 +47,7 @@ impl App {
         });
         for choice in CHOICES {
             // A window on a computer is not "away": people leave it open beside others.
-            if choice.ask == AskPassword::Away && !cfg!(target_os = "android") {
+            if choice.ask == AskPassword::Away && !cfg!(phone) {
                 continue;
             }
             let on = choice.ask == chosen;
@@ -128,14 +128,14 @@ impl App {
         }
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn note_away(&mut self) {
         host::note_away();
         self.call_when_left = self.call_open.then(|| self.call.view.call_id.clone());
     }
 
     /// Whoever was talking all the time was not away.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn lock_after_long_away(&mut self, cx: &mut Cx) {
         let talked = self.call_when_left.take();
         let still_talks = self.call_open && talked.is_some_and(|id| id == self.call.view.call_id);

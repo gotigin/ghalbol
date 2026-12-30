@@ -1,6 +1,6 @@
 //! Terms, privacy, help, version, reporting a person, and the note about the app's own failures.
 use std::time::Duration;
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 use std::time::Instant;
 
 use makepad_widgets::*;
@@ -179,7 +179,7 @@ impl App {
 
     /// Back in the app, perhaps from the phone's settings or from the question about notices:
     /// Makepad passes on no answer to that one.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn look_at_permissions_again(&mut self, cx: &mut Cx) {
         if std::mem::take(&mut self.asking_notices) {
             self.look_at_permissions = true;
@@ -240,7 +240,7 @@ impl App {
     }
 
     /// The app started, or is back in front, perhaps from the phone's settings.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn look_at_background_again(&mut self, cx: &mut Cx) {
         self.look_at_background = true;
         self.look_at_background_at = Some(Instant::now());

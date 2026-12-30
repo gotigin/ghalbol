@@ -478,7 +478,7 @@ impl App {
     /// `save_file_to` goes on with the answer.
     fn save_file(&mut self, cx: &mut Cx, path: &str) -> Option<Result<String, String>> {
         self.say_over_photo(cx, "");
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         if let Some(name) = host::name_for_save_dialog(path) {
             self.attachment_to_save = path.to_string();
             android_pick::ask_where_to_save(cx, android_pick::SAVED_FILE, name);
@@ -487,7 +487,7 @@ impl App {
         Some(host::save_attachment(path).map(|done| saved_note(&done)))
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn save_file_to(&mut self, cx: &mut Cx, document: &str) {
         let path = std::mem::take(&mut self.attachment_to_save);
         let saved = host::save_attachment_to(&path, document).map(|()| i18n::tr("saved_not_encrypted"));
@@ -596,7 +596,7 @@ impl App {
 
     /// Whoever chose no language in the app has the one of the device, also when that changes while the
     /// app is open.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn follow_device_language(&mut self, cx: &mut Cx) {
         let code = i18n::system_code();
         if self.namespace.is_empty() || code == self.lang || host::ui_locale(&self.namespace).is_some() {
@@ -1361,11 +1361,11 @@ impl App {
         self.sync_problem_row(cx);
         let self_line = i18n::trf("you_key", &[("key", &short_key(&session.public_key_hex))]);
         let display = host::local_display_name(&session.app_namespace);
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         let bio_on = host::biometric_unlock_available(&session.app_namespace);
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         let bio_can = host::biometric_unlock_supported();
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         let (bio_on, bio_can) = (false, false);
         script_eval!(cx, {
             mod.state.self_line = #(self_line)
@@ -1534,7 +1534,7 @@ impl App {
         // A reopened app asks for the password before it is marked as locked.
         if self.session.is_some() {
             self.open_tapped_chat(cx);
-            #[cfg(target_os = "android")]
+            #[cfg(phone)]
             self.take_picked_files(cx);
             self.ask_for_shared(cx);
         }
@@ -1597,7 +1597,7 @@ impl App {
                 }
             }
         }
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         self.take_kept_files(cx);
         if let Some(sent) = crate::bg_jobs::take_sent() {
             self.show_send_result(cx, sent);

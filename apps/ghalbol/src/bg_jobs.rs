@@ -755,24 +755,24 @@ pub fn take_sent() -> Option<Result<&'static str, String>> {
 }
 
 /// A new number for each page before sending, so that a late answer is not taken for the wrong one.
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 pub fn next_round() -> u64 {
     static LAST: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     LAST.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1
 }
 
 /// The page it was picked for, and where the file is kept.
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 type KeptFile = (u64, Result<String, String>);
 
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 fn kept_files() -> &'static Mutex<Vec<KeptFile>> {
     static S: Mutex<Vec<KeptFile>> = Mutex::new(Vec::new());
     &S
 }
 
 /// Keep picked files encrypted, one after the other; [`take_kept_files`] gives those that are done.
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 pub fn keep_picked_files(namespace: String, round: u64, picked: Vec<String>) {
     let count = picked.len();
     let started = std::thread::Builder::new().name("ghalbol-keep-files".into()).spawn(move || {
@@ -787,7 +787,7 @@ pub fn keep_picked_files(namespace: String, round: u64, picked: Vec<String>) {
     }
 }
 
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 pub fn take_kept_files() -> Vec<KeptFile> {
     std::mem::take(&mut *lock_slot(kept_files()))
 }

@@ -13,7 +13,7 @@ impl MatchEvent for App {
     }
 
     fn handle_actions(&mut self, cx: &mut Cx, actions: &Actions) {
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         for action in actions {
             if let Some(answer) = android_pick::answer(action) {
                 self.on_android_pick(cx, answer);
@@ -254,14 +254,14 @@ impl MatchEvent for App {
             self.open_page(cx, "scan");
         }
         if self.ui.button(cx, ids!(scan_file_button)).clicked(actions) {
-            #[cfg(target_os = "android")]
+            #[cfg(phone)]
             android_pick::open(
                 cx,
                 android_pick::QR_PICTURE,
                 &i18n::tr("choose_qr_picture"),
                 Some((&i18n::tr("pictures"), &["png", "jpg", "jpeg"])),
             );
-            #[cfg(not(target_os = "android"))]
+            #[cfg(not(phone))]
             match rfd::FileDialog::new()
                 .add_filter(i18n::tr("pictures"), &["png", "jpg", "jpeg"])
                 .pick_file()

@@ -357,7 +357,7 @@ pub struct App {
     #[rust]
     asks_new_password: bool,
     /// This window asked where a file goes. After Android has made a new window it is false.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     #[rust]
     asked_where: bool,
     /// Unlock screen: "Other account on this device" was tapped.
@@ -372,7 +372,7 @@ pub struct App {
     #[rust]
     other_key: bool,
     /// Attachment that waits for the place chosen in Android's save dialog.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     #[rust]
     attachment_to_save: String,
     #[rust]
@@ -402,7 +402,7 @@ pub struct App {
     #[rust]
     password_page_hidden: Option<std::time::Instant>,
     /// The call that was on when the app left the screen.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     #[rust]
     call_when_left: Option<String>,
     /// The Contacts tab as drawn: what it says without contacts, then names and keys.
@@ -727,7 +727,7 @@ impl App {
             self.join_running_session();
             // Its `Resume` came before this window listened, and the last one left as hidden. First
             // whether it is open: only then does the camera of a call come back with it.
-            #[cfg(target_os = "android")]
+            #[cfg(phone)]
             {
                 host::set_app_locked(asks_for_password(self.session.is_some(), self.ui_locked));
                 host::set_app_visible(true);
@@ -747,7 +747,7 @@ impl App {
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
                     host::leave_to_next_copy();
-                    #[cfg(target_os = "android")]
+                    #[cfg(phone)]
                     if !host::window_ends_call() {
                         self.leave_page_to_next_window();
                     }
@@ -769,7 +769,7 @@ impl App {
                 self.first_frames = 4;
                 let _ = cx.new_next_frame();
                 // A fresh start brings no `Resume`.
-                #[cfg(target_os = "android")]
+                #[cfg(phone)]
                 self.look_at_background_again(cx);
                 self.ask_fingerprint = true;
             }
@@ -842,7 +842,7 @@ impl App {
             }
             Event::KeyDown(key)
                 if key.key_code == KeyCode::Escape
-                    || (key.key_code == KeyCode::Back && !cfg!(target_os = "android"))
+                    || (key.key_code == KeyCode::Back && !cfg!(phone))
                     || (key.key_code == KeyCode::ArrowLeft && key.modifiers.alt) =>
             {
                 // Android KEYCODE_BACK is Event::BackPressed only — KeyCode::Back
@@ -888,7 +888,7 @@ impl App {
         if self.message_pointer(cx, event) {
             return;
         }
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         match event {
             Event::Background => {
                 host::set_app_visible(false);

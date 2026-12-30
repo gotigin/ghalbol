@@ -47,7 +47,7 @@ impl App {
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, false);
         self.ui.widget(cx, ids!(camera_view)).set_visible(cx, true);
         // A computer has one camera.
-        self.ui.widget(cx, ids!(camera_flip)).set_visible(cx, cfg!(target_os = "android"));
+        self.ui.widget(cx, ids!(camera_flip)).set_visible(cx, cfg!(phone));
         self.start_camera(cx, false);
     }
 

@@ -470,7 +470,7 @@ pub(crate) fn scan_placeholder_png() -> Option<Vec<u8>> {
 
 /// Android document picker (Storage Access Framework). Answers arrive later as a
 /// `FileDialogAction` carrying a `content://` URI, which `host` reads for us.
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 pub(crate) mod android_pick {
     use makepad_widgets::makepad_platform::file_dialogs::{FileDialog, FileDialogAction};
     use makepad_widgets::*;
@@ -607,7 +607,7 @@ pub(crate) fn copy_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
 }
 
 /// Like [`copy_to_clipboard`]; Makepad's clipboard holds no pictures.
-#[cfg(not(target_os = "android"))]
+#[cfg(not(phone))]
 pub(crate) fn copy_picture_to_clipboard(picture: &::image::GrayImage) -> Result<(), String> {
     #[cfg(target_os = "linux")]
     if let Some(png) = png_of(picture)
