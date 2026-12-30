@@ -509,6 +509,11 @@ impl VideoEngine {
         self.flow.set_voice_first(yes);
     }
 
+    /// Nothing at all gets through at the moment, or did not until now.
+    pub fn set_paused(&mut self, yes: bool) {
+        self.flow.set_paused(yes);
+    }
+
     /// The path's time without a queue, as far as known.
     pub fn best_rtt(&self) -> std::time::Duration {
         self.flow.best_rtt()

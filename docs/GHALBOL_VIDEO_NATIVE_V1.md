@@ -171,6 +171,14 @@ The quality is measured during each call. Nothing is chosen by device model.
 - **A longer way is not a queue.** The way itself can become longer during a call. When less is sent
   and the frames take just as long, the delay is none of ours: the new time counts from then on, and
   the picture goes back to the quality before. Until that is known, some pictures still go out.
+- **A pause is not a queue.** A radio can be away for a moment and then deliver at once what it held
+  back. When nothing at all has been confirmed over UDP for 250 ms, the quality stays as it is until
+  shortly after the pause, and ten pictures a second still go out, so that the picture moves as soon
+  as the network is back.
+- **Acknowledgements go first.** Over UDP they leave before our own pictures (`send_ack`) and are not
+  given up with them. Otherwise a slow way out would also stop the picture that comes in.
+- **The playout delay grows gently**, by at most a fifth of the time that passes. All at once, the
+  picture would stand still for as long.
 - **Losses** (`loss.rs`): some paths lose packets however little is sent, others because they are
   full, without any queue that would show it. Against the first only copies help, against the
   second only a smaller picture. Each change is a test: more that brings more losses is taken back,

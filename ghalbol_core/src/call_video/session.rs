@@ -121,6 +121,10 @@ const PREVIEW_MAX_EDGE: u32 = 640;
 const STUCK_AFTER: Duration = Duration::from_millis(700);
 /// After an outage, what waited gets this long to arrive.
 const STEADY: Duration = Duration::from_secs(1);
+/// Nothing at all has been confirmed for this long: the path pauses. On a full one something still
+/// arrives in this time.
+const PAUSE: Duration = Duration::from_millis(250);
+const AFTER_PAUSE: Duration = Duration::from_millis(200);
 /// Not again so soon: the new keyframe has to get through.
 const STUCK_AGAIN: Duration = Duration::from_secs(2);
 
@@ -228,6 +232,7 @@ pub async fn run_video_session(
     let mut logged_first = false;
     let mut link: Option<usize> = None;
     let mut abandoned_at: Option<std::time::Instant> = None;
+    let mut paused_at: Option<std::time::Instant> = None;
     let mut voice_only = false;
     let mut was_slow = false;
     let mut not_before: Option<std::time::Instant> = None;
@@ -405,7 +410,9 @@ pub async fn run_video_session(
             }
             _ = ack.tick() => {
                 if let Some(wire) = engine.take_ack() {
-                    let _ = wire_out.try_send(wire);
+                    if let Err(wire) = crate::call_direct::send_ack(&call_id, wire) {
+                        let _ = wire_out.try_send(wire);
+                    }
                 }
             }
             _ = stop_poll.tick() => {
@@ -492,7 +499,17 @@ pub async fn run_video_session(
                     losses.note_longer_way(now);
                 }
                 let queue = engine.queue_delay().max(waiting_in_session(&controls, link));
-                adaptive.note_queue(queue, engine.delivered_bps());
+                if crate::call_direct::quiet_for(&call_id) >= PAUSE {
+                    paused_at = Some(now);
+                }
+                // What was held back is confirmed a round trip after the pause.
+                let paused = paused_at.is_some_and(|at| at.elapsed() < AFTER_PAUSE + 2 * engine.best_rtt());
+                engine.set_paused(paused);
+                if paused {
+                    adaptive.note_pause();
+                } else {
+                    adaptive.note_queue(queue, engine.delivered_bps());
+                }
                 engine.set_rtt(rtt);
                 let pictures = Pictures {
                     bps: adaptive.tier().bitrate_bps,

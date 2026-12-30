@@ -242,6 +242,13 @@ impl AdaptiveQuality {
         }
     }
 
+    /// Call instead of [`Self::note_queue`] while nothing at all gets through: a radio that is away for
+    /// a moment holds everything back and then delivers it at once. That is no full path, and a
+    /// smaller picture would not help.
+    pub fn note_pause(&mut self) {
+        self.deep_ticks = 0;
+    }
+
     /// Call once per tick with what the losses say ([`super::loss::LossJudge`]).
     pub fn note_loss(&mut self, judge: &LossJudge) {
         let copies = judge.copies();
@@ -269,7 +276,7 @@ impl AdaptiveQuality {
         self.settle_ticks = SETTLE_TICKS;
         self.queue_ticks = 0;
         self.path_clear_ticks = 0;
-        Some(self.log_tier_change())
+        Some(self.log_tier_change("stuck"))
     }
 
     /// The best step that the path and the server allow.
@@ -363,7 +370,7 @@ impl AdaptiveQuality {
             self.device_retry = self.device_retry_after;
             self.device_retry_after = (self.device_retry_after * 2).min(DEVICE_RETRY_TICKS_MAX);
             self.probing = false;
-            return Some(self.log_tier_change());
+            return Some(self.log_tier_change("device"));
         }
         // The test has shown that a smaller picture does not help.
         let back = self.before_test.filter(|_| !self.testing);
@@ -374,7 +381,7 @@ impl AdaptiveQuality {
             self.tier_idx = step;
             self.path_clear_ticks = 0;
             self.settle_ticks = SETTLE_TICKS;
-            return Some(self.log_tier_change());
+            return Some(self.log_tier_change("test over"));
         }
         if self.tier_idx < self.path_tier() {
             if self.testing {
@@ -386,7 +393,7 @@ impl AdaptiveQuality {
             // What was sent before still has to drain.
             self.settle_ticks = SETTLE_TICKS;
             self.queue_ticks = 0;
-            return Some(self.log_tier_change());
+            return Some(self.log_tier_change("loss or server"));
         }
         self.settle_ticks = self.settle_ticks.saturating_sub(1);
         let congested =
@@ -401,7 +408,7 @@ impl AdaptiveQuality {
             self.settling_down = true;
             self.congested_ticks = 0;
             self.clear_ticks = 0;
-            return Some(self.log_tier_change());
+            return Some(self.log_tier_change("queue"));
         }
         if self.path_clear_ticks >= PROVEN_TICKS {
             self.probing = false;
@@ -423,19 +430,19 @@ impl AdaptiveQuality {
             self.probing = true;
             self.congested_ticks = 0;
             self.clear_ticks = 0;
-            return Some(self.log_tier_change());
+            return Some(self.log_tier_change("clear"));
         }
         None
     }
 
-    fn log_tier_change(&mut self) -> Tier {
+    fn log_tier_change(&mut self, why: &str) -> Tier {
         let t = self.tier();
         if self.last_logged_tier != self.tier_idx {
             self.last_logged_tier = self.tier_idx;
             crate::p2p::native_log::info(
                 "call_video",
                 format!(
-                    "quality_tier max_edge={} bitrate_bps={}",
+                    "quality_tier max_edge={} bitrate_bps={} why={why}",
                     t.max_edge, t.bitrate_bps
                 ),
             );
@@ -486,6 +493,20 @@ mod tests {
         assert_eq!(q.tier_idx, 3);
         (q.loss_tier, q.testing) = (0, false);
         q.tick();
+        assert_eq!(q.tier_idx, 0);
+    }
+
+    #[test]
+    fn a_pause_of_the_network_keeps_the_picture() {
+        let mut q = AdaptiveQuality::new();
+        run(&mut q, 0, 600);
+        for _ in 0..5 {
+            for _ in 0..12 {
+                q.note_pause();
+                assert!(q.tick().is_none());
+            }
+            run(&mut q, 0, 20);
+        }
         assert_eq!(q.tier_idx, 0);
     }
 

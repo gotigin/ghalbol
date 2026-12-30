@@ -137,6 +137,8 @@ const PONG: u8 = 2;
 const PICK: u8 = 3;
 
 const STREAM_VIDEO: u8 = 2;
+/// Pictures have 0 and less.
+const ACK_PRIORITY: i32 = 1;
 const MAX_STREAM: usize = 1 + crate::call_video::MAX_VIDEO_MEDIA_WIRE;
 
 /// What a direct path is for. Either side refuses a path for something else.
@@ -185,6 +187,8 @@ struct Link {
     copy_back: AtomicUsize,
     /// Nothing arrives at the moment, not even keep-alives.
     silent: AtomicBool,
+    /// When packets were last confirmed.
+    heard_at: Mutex<Instant>,
     /// Since when packets have been arriving without an outage.
     steady_since: Mutex<Option<Instant>>,
     /// How often every picture is sent.
@@ -224,6 +228,7 @@ impl Link {
             recent_voice: Mutex::default(),
             copy_back: AtomicUsize::new(0),
             silent: AtomicBool::new(false),
+            heard_at: Mutex::new(Instant::now()),
             steady_since: Mutex::new(Some(Instant::now())),
             copies: AtomicU32::new(1),
             extra: AtomicU32::new(0),
@@ -447,6 +452,13 @@ pub fn steady_for(call_id: &str) -> Duration {
         .map_or(Duration::ZERO, |since| since.elapsed())
 }
 
+/// How long nothing has been confirmed over UDP. Usually that happens many times a second, also on a
+/// slow or full way.
+pub fn quiet_for(call_id: &str) -> Duration {
+    link_in_use(call_id)
+        .map_or(Duration::ZERO, |link| link.heard_at.lock().unwrap_or_else(|e| e.into_inner()).elapsed())
+}
+
 /// Bytes of video that have been on their way over UDP for at least `long` without arriving.
 pub fn late_video(call_id: &str, long: Duration) -> usize {
     link_in_use(call_id).map_or(0, |link| link.late_video(long))
@@ -503,10 +515,30 @@ pub async fn send(call_id: &str, video: bool, wire: Vec<u8>) -> Result<(), Vec<u
     sent.map_err(|_| wire)
 }
 
+/// Send an acknowledgement: the other side waits for it before its next picture. It goes ahead of our own
+/// pictures and is not given up with them, or a slow way out would also stop the picture coming in.
+/// Gives it back when there is no such way.
+pub fn send_ack(call_id: &str, wire: Vec<u8>) -> Result<(), Vec<u8>> {
+    let Some(link) = link_in_use(call_id) else {
+        return Err(wire);
+    };
+    // An error: the connection has ended, and the next one starts anew.
+    tokio::spawn(async move { send_on_stream(&link.conn, &wire, |_| ACK_PRIORITY).await });
+    Ok(())
+}
+
 async fn send_video(conn: &Connection, wire: &[u8]) -> Result<quinn::SendStream, String> {
-    let mut s = conn.open_uni().await.map_err(|e| e.to_string())?;
     // The decoder needs frames in order: let older streams finish first.
-    let _ = s.set_priority((s.id().index() as i32).wrapping_neg());
+    send_on_stream(conn, wire, |index| (index as i32).wrapping_neg()).await
+}
+
+async fn send_on_stream(
+    conn: &Connection,
+    wire: &[u8],
+    priority: impl Fn(u64) -> i32,
+) -> Result<quinn::SendStream, String> {
+    let mut s = conn.open_uni().await.map_err(|e| e.to_string())?;
+    let _ = s.set_priority(priority(s.id().index()));
     s.write_all(&[STREAM_VIDEO])
         .await
         .map_err(|e| e.to_string())?;
@@ -1000,6 +1032,7 @@ async fn receive(
                 if now_heard != heard {
                     heard = now_heard;
                     heard_at = Instant::now();
+                    *link.heard_at.lock().unwrap_or_else(|e| e.into_inner()) = heard_at;
                     if network.seen_at.elapsed() >= NETWORK_CHECK {
                         network.heard(local_addrs(port));
                     }
@@ -1770,6 +1803,28 @@ mod tests {
         link.copies.store(3, Ordering::Relaxed);
         link.extra.store(0, Ordering::Relaxed);
         assert_eq!(copies(&link), 300);
+    }
+
+    #[tokio::test]
+    async fn an_acknowledgement_does_not_wait_for_pictures() {
+        let (a, b) = pair(None, None).await;
+        let ((_ea, a), (_eb, b)) = (a.unwrap(), b.unwrap());
+        let link = Link::new(a, false);
+        for _ in 0..8 {
+            link.send_video(&vec![7; 500_000]).await.unwrap();
+        }
+        send_on_stream(&link.conn, b"ack", |_| ACK_PRIORITY).await.unwrap();
+        // Also when the pictures are given up.
+        link.abandon_video();
+        let arrived = async {
+            loop {
+                let data = b.accept_uni().await.unwrap().read_to_end(1_000_000).await;
+                if data.is_ok_and(|data| data == b"\x02ack") {
+                    break;
+                }
+            }
+        };
+        tokio::time::timeout(Duration::from_secs(5), arrived).await.expect("the acknowledgement arrives");
     }
 
     #[tokio::test]
