@@ -49,6 +49,8 @@ SDK_RS=$ANDROID/sdk.rs
 # up to 16 points per pixel), as on Linux. Android never uses it, and an old tablet compiled it for 45 s.
 # android_window_made_anew: when Android closes the window and opens the next at once in the same process,
 # the next one waits until the drawing thread of the last has ended, which swallowed its first messages.
+# android_rest_out_of_sight: without a window in sight the drawing loop ticks 4 times a second, not at the
+# pace of the screen, which used the processor day and night.
 # android_file_answer_kept: the answer of a file dialog waits for the new window when Android has closed
 # the one that asked. A new document gets its exact type.
 # android_display_size: a new display size counts as soon as the app is in front again.
@@ -57,7 +59,7 @@ SDK_RS=$ANDROID/sdk.rs
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
   keyboard_room_without_field aab_resource_numbers android_window_made_anew android_display_size
-  android_file_answer_kept arm32_no_gap_in_draw_vars)
+  android_file_answer_kept android_rest_out_of_sight arm32_no_gap_in_draw_vars)
 # Also patches of every platform, in a file that is made anew here.
 OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole)
 # apply-makepad-web-patches.sh patches the files of these as well.
