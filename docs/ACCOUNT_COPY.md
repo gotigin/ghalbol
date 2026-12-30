@@ -10,6 +10,8 @@ Whoever loses a phone or removes the app gets the account and contacts back, and
 
 We never get a copy. Our servers have no part in it.
 
+The page after a new account has **A file with a password** switched on, because a file of their own is what most people need. It is a suggestion: nothing is saved until the person taps **Keep my copy** and says where in the system's dialog. The switch can be turned off, and **Continue without a copy** below passes the page with one tap. The other two are off until they are chosen, the file without a password because anyone can read it. Once a file was saved, or the account was opened from one, the switch is off (`suggests_file`).
+
 The rest of this page is about the first two.
 
 ## What is in it

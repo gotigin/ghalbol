@@ -108,6 +108,8 @@ fn an_account_comes_back_on_a_new_device() {
     assert_eq!(texts(), ["see you at noon", "yes"]);
     assert!(!data.join("copy/found-account").exists());
     assert_eq!(host::found_copy(NS), None);
+    // The file that was saved before is still known.
+    assert!(host::copy_status(NS).file_at_ms.is_some());
     // The password still opens the app the next time.
     host::lock();
     host::unlock(NS, PASSWORD).unwrap();
@@ -145,9 +147,13 @@ fn an_account_comes_back_on_a_new_device() {
     new_device(&home);
     host::open_copy(NS, CopySource::File(full_file), PASSWORD).unwrap();
     assert_eq!(texts(), ["see you at noon", "yes"]);
+    // The person still has that file, so the app doesn't suggest saving another one.
+    let status = host::copy_status(NS);
+    assert!(status.file_at_ms.unwrap() > 1_700_000_000_000 && status.contacts_since_file == 0);
     new_device(&home);
     let old = host::open_copy(NS, CopySource::File(old_backup.clone().into_bytes()), "a new lamp sofa").unwrap();
     assert_eq!(old.identity_wire, session.identity_wire);
+    assert_eq!(host::copy_status(NS).file_at_ms, None);
     new_device(&home);
     assert!(host::open_copy(NS, CopySource::File(b"a picture".to_vec()), PASSWORD).is_err());
 
@@ -158,9 +164,10 @@ fn an_account_comes_back_on_a_new_device() {
     let text = host::open_key_text().unwrap();
     assert_eq!(text, host::reveal_secret(NS, PASSWORD).unwrap());
     let (hex, algorithm) = host::read_key_file(text.as_bytes()).unwrap();
+    let other_key = format!("{}{}", if hex.starts_with('a') { "b" } else { "a" }, &hex[1..]);
     for source in [None, Some(CopySource::File(small_file.clone())), Some(CopySource::File(old_backup.clone().into_bytes()))] {
         assert!(host::key_fits(NS, source.as_ref(), &hex, algorithm));
-        assert!(!host::key_fits(NS, source.as_ref(), &hex.replace('a', "b"), algorithm));
+        assert!(!host::key_fits(NS, source.as_ref(), &other_key, algorithm));
     }
     // The choice of copies is due until the person has gone on from it.
     assert!(!host::copies_offer_due(NS));

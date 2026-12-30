@@ -2277,6 +2277,7 @@ script_mod! {
                         sheet_action := StackPrimaryBtn{ text: "Save" }
                         // In its place where the button takes something away (`takes_away`).
                         sheet_stop := StackStopBtn{ text: "" visible: false }
+                        copies_none_button := StackSecondaryBtn{ text: "" visible: false }
                         keep_password_button := StackSecondaryBtn{ text: "" visible: false }
                         ask_here_button := StackSecondaryBtn{ text: "" visible: false }
                         }

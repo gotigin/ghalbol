@@ -239,6 +239,7 @@ fn open(app_namespace: &str, source: CopySource, opener: &Opener<'_>) -> Result<
         CopySource::Google => (google.found().ok_or(copies::NOT_A_COPY)?, true),
         CopySource::File(bytes) => (vec![bytes], false),
     };
+    let file_at_ms = if from_google { None } else { copies::saved_at_ms(&files[0]) };
     let Opened { identity, account, messages } = copies::open_and_keep_identity(&cfg, &files, opener)?;
     let session = install_unlocked(app_namespace, identity)?;
     let with_messages = messages.is_some() || account.as_ref().is_some_and(copies::wants_messages);
@@ -255,6 +256,10 @@ fn open(app_namespace: &str, source: CopySource, opener: &Opener<'_>) -> Result<
         }
         Ok(()) => {}
         Err(e) => crate::flow_log::warn("Copy", format!("not everything was put back: {e}")),
+    }
+    // The person has this file: Settings names its day, and no other one is suggested.
+    if file_at_ms.is_some() {
+        note(copies_update(&cfg, |c| c.file_at_ms = file_at_ms));
     }
     Ok(session)
 }
@@ -307,7 +312,7 @@ pub fn copies_offer(app_namespace: &str, due: bool) {
 
 fn note(saved: Result<(), crate::storage::KeystoreStorageError>) {
     if let Err(e) = saved {
-        crate::flow_log::warn("Copy", format!("an offer may come again: {e}"));
+        crate::flow_log::warn("Copy", format!("not noted, an offer may come again: {e}"));
     }
 }
 

@@ -62,7 +62,7 @@ You may keep a **copy of your account** (next section) or (after re-entering you
 
 ## Copies of your account
 
-So that you can get your account back after losing a device or removing the app, you can keep a copy. Nothing is copied unless you choose it, and you can change your choice in Settings at any time. We never receive a copy.
+So that you can get your account back after losing a device or removing the app, you can keep a copy. For a new account the app suggests a file with a password; it saves nothing until you confirm and choose the place, and you can go on without a copy. You can change your choice in Settings at any time. We never receive a copy.
 
 A copy holds your identity, your contacts and your settings. It also holds your **messages**, unless you switch that off. A photo, voice recording or other file is only named in it; the file itself is left out. Your app password locks the identity in the copy. Your private key, together with its algorithm, encrypts the rest, so nobody without your password or your private key can read it.
 
