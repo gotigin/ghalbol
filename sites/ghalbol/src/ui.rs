@@ -549,6 +549,7 @@ script_mod! {
                                 wrap_spacing: 8.
                                 align: Align{y: 0.5}
                                 nav_messenger := NavBtn{ text: "Messenger" }
+                                nav_windows := NavBtn{ text: "Windows" }
                                 nav_linux := NavBtn{ text: "Linux" }
                                 nav_privacy := NavBtn{ text: "Privacy" }
                                 nav_play := NavBtn{ text: "Play Store" }
@@ -644,6 +645,7 @@ script_mod! {
                                     spacing: 12.
                                     wrap_spacing: 10.
                                     cta_google_play := PrimaryBtn{ text: "Google Play" }
+                                    cta_microsoft_top := PrimaryBtn{ text: "Microsoft Store" }
                                     cta_linux_dl := GhostBtn{ text: "Linux download" }
                                 }
                             }
@@ -706,6 +708,7 @@ script_mod! {
                                     spacing: 10.
                                     wrap_spacing: 8.
                                     foot_play := GhostBtn{ text: "Play" }
+                                    foot_windows := GhostBtn{ text: "Windows" }
                                     foot_linux := GhostBtn{ text: "Linux" }
                                     foot_gotigin := GhostBtn{ text: "gotigin.com" }
                                 }
