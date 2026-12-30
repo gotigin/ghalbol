@@ -10,6 +10,7 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 source "$ROOT/scripts/cargo-target-dir.sh"
+set +e # that file switches it on, and here a step may fail
 APP="$(cd "$1" && pwd)"
 BIN="$APP/Contents/MacOS/ghalbol-app"
 mkdir -p "$2"
@@ -48,12 +49,11 @@ PIDS+=($!)
 start() {
   if [[ ! -d "$OUT/home-$1" ]]; then
     mkdir -p "$OUT/home-$1/Library/Keychains" "$OUT/home-$1/Library/Preferences"
-    # A Keychain of its own, as a person's home folder has one.
+    # A Keychain of its own, as a person's home folder has one. It is open once it is made.
     local ring="$OUT/home-$1/Library/Keychains/login.keychain-db"
     HOME="$OUT/home-$1" security create-keychain -p test "$ring" &&
       HOME="$OUT/home-$1" security default-keychain -d user -s "$ring" &&
-      HOME="$OUT/home-$1" security list-keychains -d user -s "$ring" &&
-      HOME="$OUT/home-$1" security unlock-keychain -p test "$ring" || bad "$1: a Keychain"
+      HOME="$OUT/home-$1" security list-keychains -d user -s "$ring" || bad "$1: a Keychain"
   fi
   HOME="$OUT/home-$1" GHALBOL_LOOK="$2" "$BIN" >>"$OUT/app-$1.log" 2>&1 &
   eval "PID_$1=$!"
@@ -136,7 +136,6 @@ hand screen shot "$OUT/screen.png"
 # A sends a file: the paper clip, then the file window of macOS, where "/" asks for a path.
 echo "a file from a Mac" >"$OUT/from-a-mac.txt"
 hand "$PID_A" tap 54.9 96.3
-hand "$PID_A" click 2 "File" >/dev/null 2>&1
 sleep 2
 hand screen shot "$OUT/file-1-window.png"
 hand "$PID_A" type "$OUT/from-a-mac.txt"
