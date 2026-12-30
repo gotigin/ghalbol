@@ -1,6 +1,7 @@
 iOS apps have to use scenes with the SDK after 26: a scene delegate opens the window, and links that
 open the app are told as the notification "MakepadOpenURL". An event before the first draw (a
-keyboard that is connected) no longer pauses the view for good. For iPhone builds only.
+keyboard that is connected) no longer pauses the view for good. A touch has the time at which the
+finger was there, not the time at which the app got to it. For iPhone builds only.
 
 --- a/platform/src/os/apple/ios/ios_app.rs
 +++ b/platform/src/os/apple/ios/ios_app.rs
@@ -16,6 +17,15 @@ keyboard that is connected) no longer pauses the view for good. For iPhone build
              view_controller: define_makepad_view_controller(),
              mtk_view: define_mtk_view(),
              mtk_view_delegate: define_mtk_view_delegate(),
+@@ -192,7 +195,7 @@
+     pub last_forwarded_text: Option<String>,
+     pub timer_delegate_instance: ObjcId,
+     timers: Vec<IosTimer>,
+-    touches: Vec<TouchPoint>,
++    pub(crate) touches: Vec<TouchPoint>,
+     pub last_window_geom: WindowGeom,
+     metal_device: ObjcId,
+     first_draw: bool,
 @@ -310,13 +313,25 @@
          }
      }
@@ -47,6 +57,19 @@ keyboard that is connected) no longer pauses the view for good. For iPhone build
  
              let mtk_view_obj: ObjcId = msg_send![get_ios_class_global().mtk_view, alloc];
              let mtk_view_obj: ObjcId = msg_send![mtk_view_obj, initWithFrame: screen_rect];
+@@ -702,10 +717,10 @@
+     }
+ 
+     pub fn send_touch_update() {
+-        let time_now = with_ios_app(|app| app.time_now());
+         let touches = with_ios_app(|app| app.touches.clone());
++        let time = touches.iter().map(|touch| touch.time).reduce(f64::max);
+         IosApp::do_callback(IosEvent::TouchUpdate(TouchUpdateEvent {
+-            time: time_now,
++            time: time.unwrap_or_else(|| with_ios_app(|app| app.time_now())),
+             window_id: CxWindowPool::id_zero(),
+             modifiers: KeyModifiers::default(),
+             touches,
 @@ -1138,7 +1153,10 @@
              let mtk_view = with_ios_app(|app| app.mtk_view.unwrap());
              with_ios_app(|app| app.event_flow = event_flow);
@@ -234,7 +257,32 @@ keyboard that is connected) no longer pauses the view for good. For iPhone build
      }
  
      return decl.register();
-@@ -1071,7 +1212,8 @@
+@@ -549,6 +690,12 @@
+                 // majorRadius is in points, representing the radius of the touch area
+                 let major_radius: f64 = msg_send![ios_touch, majorRadius];
+                 let force: f64 = msg_send![ios_touch, force];
++                // A page that takes long to draw hears of the finger late: without the real time a
++                // short tap looks like a long press, and a tapped field gets no keyboard.
++                let when: f64 = msg_send![ios_touch, timestamp];
++                let process: ObjcId = msg_send![class!(NSProcessInfo), processInfo];
++                let now: f64 = msg_send![process, systemUptime];
++                let late = (now - when).max(0.0);
+ 
+                 with_ios_app(|app| {
+                     app.update_touch_with_details(
+@@ -557,7 +704,10 @@
+                         state,
+                         dvec2(major_radius, major_radius),
+                         force,
+-                    )
++                    );
++                    if let Some(touch) = app.touches.iter_mut().find(|touch| touch.uid == uid) {
++                        touch.time -= late;
++                    }
+                 });
+             }
+         }
+@@ -1071,7 +1221,8 @@
  
      extern "C" fn physical_keyboard_changed(_: &Object, _: Sel, _notif: ObjcId) {
          let event = try_with_ios_app(|app| app.sync_physical_keyboard_state()).flatten();

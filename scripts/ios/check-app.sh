@@ -45,6 +45,7 @@ stop() {
     lldb -p "$pid" --batch \
       -o 'expression -l objc -O -- [[[UIApplication sharedApplication] keyWindow] recursiveDescription]' \
       -o 'expression -l objc -O -- [[[[[UIApplication sharedApplication] keyWindow] rootViewController] view] valueForKey:@"paused"]' \
+      -o 'expression -l objc -O -- [[[UIApplication sharedApplication] keyWindow] performSelector:@selector(firstResponder)]' \
       2>&1 | cut -c1-300 | tail -n 40
   done
   xcrun simctl spawn "${PHONES[0]}" log show --last 10m --style compact \
@@ -99,6 +100,7 @@ account() { # <A|B>
   good "$1: first screen"
   picture "$1" 1-start
   must "$1: password field" phone "$1" click 10 "New password"
+  picture "$1" 1-tapped
   phone "$1" type "river lamp"
   must "$1: second password field" phone "$1" click 10 "Confirm new password"
   phone "$1" type "river lamp"
