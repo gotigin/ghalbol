@@ -41,6 +41,11 @@ stop() {
   for pid in $(pgrep -x ghalbol-app); do
     sample "$pid" 2 -mayDie -file "$OUT/sample-$pid.log" >/dev/null 2>&1
     head -n 160 "$OUT/sample-$pid.log" | cut -c1-240
+    # The views on the page, and whether the one we draw on is resting.
+    lldb -p "$pid" --batch \
+      -o 'expression -l objc -O -- [[[UIApplication sharedApplication] keyWindow] recursiveDescription]' \
+      -o 'expression -l objc -O -- [[[[[UIApplication sharedApplication] keyWindow] rootViewController] view] valueForKey:@"paused"]' \
+      2>&1 | cut -c1-300 | tail -n 40
   done
   xcrun simctl spawn "${PHONES[0]}" log show --last 10m --style compact \
     --predicate 'process == "ghalbol-app"' >"$OUT/system.log" 2>/dev/null
