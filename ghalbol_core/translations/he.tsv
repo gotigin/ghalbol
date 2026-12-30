@@ -68,6 +68,11 @@ save_status	שמור סטטוס
 speaker	רמקול
 speaker_off	כבה רמקול
 call_direct	ישיר
+call_by_server	דרך השרת שלנו
+call_by_hidden_route	נתיב נסתר
+call_direct_about	הקול והווידאו עוברים ישירות ממכשיר למכשיר.
+call_by_server_about	השיחות עוברות דרך השרת שלנו ולכן עלולות להיות איטיות יותר. הן נשארות מוצפנות.
+call_by_hidden_route_about	השיחות עוברות בנתיב נסתר דרך השרת שלנו ולכן עלולות להיות איטיות יותר. הן נשארות מוצפנות.
 press_back_again_exit	לחצו שוב על „חזרה” כדי לצאת
 added	איש הקשר נוסף
 saved_prefix	נשמר

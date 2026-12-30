@@ -75,6 +75,9 @@ public final class GhalbolCallActivity extends Activity {
 
     private static native int callState();
 
+    /** 0: direct, 1: through our server, 2: by the hidden route. */
+    private static native int callWay();
+
     private static native boolean answer();
 
     private static native void hangUp();
@@ -671,7 +674,7 @@ public final class GhalbolCallActivity extends Activity {
         answerIfAsked(intent);
     }
 
-    /** {@code words}: accept, decline, end, mute, unmute, speaker, speaker off, "1" for video, not heard, video call. */
+    /** {@code words}: accept, decline, end, mute, unmute, speaker, speaker off, "1" for video, not heard, video call, and the three ways of {@code callWay}. */
     private void read(Intent intent) {
         String[] words = intent.getStringArrayExtra("words");
         String[] closed = intent.getStringArrayExtra("closed");
@@ -788,7 +791,9 @@ public final class GhalbolCallActivity extends Activity {
                         && android.os.SystemClock.elapsedRealtime() - mConnectedAt >= 1000);
         if (connected && mConnectedAt > 0) {
             long s = (android.os.SystemClock.elapsedRealtime() - mConnectedAt) / 1000;
-            mTitle.setText(android.text.format.DateUtils.formatElapsedTime(s));
+            String time = android.text.format.DateUtils.formatElapsedTime(s);
+            int way = 10 + callWay();
+            mTitle.setText(way < mWords.length ? mWords[way] + " · " + time : time);
         }
     }
 

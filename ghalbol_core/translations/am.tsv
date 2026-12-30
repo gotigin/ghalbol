@@ -68,6 +68,11 @@ save_status	ሁኔታ አስቀምጥ
 speaker	ድምፅ ማጉያ
 speaker_off	ድምፅ ማጉያ አጥፋ
 call_direct	ቀጥታ
+call_by_server	በአገልጋያችን በኩል
+call_by_hidden_route	የተደበቀ መንገድ
+call_direct_about	ድምጽ እና ቪዲዮ ከመሣሪያ ወደ መሣሪያ በቀጥታ ይሄዳሉ።
+call_by_server_about	ጥሪዎች በአገልጋያችን በኩል ያልፋሉ፣ ስለዚህ ሊዘገዩ ይችላሉ። እንደተመሰጠሩ ይቆያሉ።
+call_by_hidden_route_about	ጥሪዎች በተደበቀ መንገድ በአገልጋያችን በኩል ያልፋሉ፣ ስለዚህ ሊዘገዩ ይችላሉ። እንደተመሰጠሩ ይቆያሉ።
 press_back_again_exit	ለመውጣት እንደገና ተመለስን ይጫኑ
 added	እውቂያ ታክሏል
 saved_prefix	ተቀምጧል

@@ -2643,7 +2643,7 @@ script_mod! {
                                         flip_camera_button := CallTool{ visible: false text: "\u{e0d8}" }
                                     }
                                     // Under the buttons, not between them: on a phone they leave
-                                    // too little room for the line that says the call is direct.
+                                    // too little room for these lines.
                                     View{
                                         width: Fill
                                         height: Fit
@@ -2663,6 +2663,26 @@ script_mod! {
                                                 flow: Right{wrap: true}
                                                 max_lines: 2
                                                 text_overflow: Ellipsis
+                                            }
+                                            // Which way the call goes. A tap says what it means.
+                                            call_way_button := CallTool{
+                                                visible: false
+                                                width: Fit
+                                                height: 30
+                                                margin: Inset{left: 0. right: 0. top: 6. bottom: 0.}
+                                                padding: Inset{left: 10. right: 10. top: 0. bottom: 0.}
+                                                draw_bg.border_radius: 15.0
+                                                draw_text.text_style.font_size: 10
+                                                text: ""
+                                            }
+                                            call_way_about := Label{
+                                                visible: false
+                                                width: Fill
+                                                margin: Inset{left: 0. right: 0. top: 6. bottom: 0.}
+                                                text: ""
+                                                draw_text.color: #FFFFFF
+                                                draw_text.text_style.font_size: 10
+                                                flow: Right{wrap: true}
                                             }
                                             call_error_line := Label{
                                                 visible: false

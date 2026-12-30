@@ -68,6 +68,11 @@ save_status	Holatni saqlash
 speaker	Karnay
 speaker_off	Karnay oʻchirilgan
 call_direct	Toʻgʻridan-toʻgʻri
+call_by_server	Serverimiz orqali
+call_by_hidden_route	Yashirin yo‘l
+call_direct_about	Ovoz va video qurilmadan qurilmaga to‘g‘ridan-to‘g‘ri boradi.
+call_by_server_about	Qo‘ng‘iroqlar serverimiz orqali o‘tadi, shuning uchun sekinroq bo‘lishi mumkin. Ular shifrlangan holda qoladi.
+call_by_hidden_route_about	Qo‘ng‘iroqlar yashirin yo‘l bilan serverimiz orqali o‘tadi, shuning uchun sekinroq bo‘lishi mumkin. Ular shifrlangan holda qoladi.
 press_back_again_exit	Chiqish uchun «Orqaga»ni yana bosing
 added	Kontakt qoʻshildi
 saved_prefix	Saqlandi

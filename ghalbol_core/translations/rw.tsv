@@ -68,6 +68,11 @@ save_status	Bika imiterere
 speaker	Indangururamajwi
 speaker_off	Indangururamajwi irazimye
 call_direct	Bitaziguye
+call_by_server	Kuri seriveri yacu
+call_by_hidden_route	Inzira ihishe
+call_direct_about	Ijwi na videwo biva ku gikoresho kimwe bijya ku kindi bitaziguye.
+call_by_server_about	Guhamagara binyura kuri seriveri yacu, bityo bishobora gutinda. Bikomeza kuba bihishe mu ibanga.
+call_by_hidden_route_about	Guhamagara binyura mu nzira ihishe no kuri seriveri yacu, bityo bishobora gutinda. Bikomeza kuba bihishe mu ibanga.
 press_back_again_exit	Kanda Subira inyuma nanone kugira ngo usohoke
 added	Uwo tuvugana yongeweho
 saved_prefix	Byabitswe

@@ -68,6 +68,11 @@ save_status	Gem status
 speaker	Højttaler
 speaker_off	Højttaler fra
 call_direct	Direkte
+call_by_server	Via vores server
+call_by_hidden_route	Skjult rute
+call_direct_about	Lyd og video går direkte fra enhed til enhed.
+call_by_server_about	Opkald går gennem vores server og kan derfor være langsommere. De forbliver krypterede.
+call_by_hidden_route_about	Opkald går ad en skjult rute gennem vores server og kan derfor være langsommere. De forbliver krypterede.
 press_back_again_exit	Tryk på Tilbage igen for at afslutte
 added	Kontakt tilføjet
 saved_prefix	Gemt

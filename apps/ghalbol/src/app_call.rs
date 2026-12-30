@@ -3,7 +3,7 @@
 //! The pictures themselves live in `call_stage.rs`.
 use std::time::{Duration, Instant};
 
-use ghalbol_core::host::{self, CallPhase, CallView, DialEnd, DialStage, MissingPermissions};
+use ghalbol_core::host::{self, CallPhase, CallView, CallWay, DialEnd, DialStage, MissingPermissions};
 use makepad_widgets::*;
 
 use crate::App;
@@ -21,6 +21,8 @@ const ACCEPT_SETTLES: Duration = Duration::from_millis(800);
 /// An answer that comes sooner is Android's own: it no longer asks the person.
 const NOBODY_ANSWERS_SOONER: Duration = Duration::from_millis(700);
 const SLIDE_SECS: f64 = 0.2;
+/// Long enough to read what the way of the call means.
+const EXPLAINED_FOR: Duration = Duration::from_secs(12);
 
 /// What Android's question about the microphone or camera interrupted.
 pub(crate) enum AfterQuestion {
@@ -61,6 +63,8 @@ pub(crate) struct CallScreen {
     slide_frame: NextFrame,
     error: Option<(String, Instant)>,
     whole_screen: bool,
+    /// The words about the way of the call show since then.
+    explained: Option<Instant>,
 }
 
 /// `m:ss`, or `h:mm:ss` from an hour on.
@@ -109,14 +113,17 @@ fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> Stri
             }
             let kind = i18n::tr(if view.video { "msg_call_video" } else { "msg_call_voice" });
             let time = call_clock(secs);
-            let line = i18n::trf("msg_call_duration", &[("kind", &kind), ("time", &time)]);
-            if view.direct {
-                // First, so a narrow screen or a long language never cuts it off.
-                format!("\u{f023}  {} · {line}", i18n::tr("call_direct"))
-            } else {
-                format!("\u{f023}  {line}")
-            }
+            format!("\u{f023}  {}", i18n::trf("msg_call_duration", &[("kind", &kind), ("time", &time)]))
         }
+    }
+}
+
+/// Sign, name and explanation of the way a call goes.
+fn way_face(way: CallWay) -> (&'static str, &'static str, &'static str) {
+    match way {
+        CallWay::Direct => ("\u{f0ec}", "call_direct", "call_direct_about"),
+        CallWay::Server => ("\u{f233}", "call_by_server", "call_by_server_about"),
+        CallWay::HiddenRoute => ("\u{f4d7}", "call_by_hidden_route", "call_by_hidden_route_about"),
     }
 }
 
@@ -313,7 +320,12 @@ impl App {
             }
             (name, line)
         };
-        let note = if connected && connecting.is_none() { call_clock(secs) } else { "\u{f095}".into() };
+        // Not while it reconnects: the way is just being looked for.
+        let way = (connected && connecting.is_none() && over.is_none()).then(|| way_face(view.way));
+        let note = match way {
+            Some((sign, ..)) => format!("{sign}  {}", call_clock(secs)),
+            None => "\u{f095}".into(),
+        };
         let error = self.call.error.as_ref().map(|(words, _)| words.clone());
         let initial = call_avatar_initial(&name);
 
@@ -343,8 +355,21 @@ impl App {
         if let Some(error) = &error {
             self.ui.label(cx, ids!(call_error_line)).set_text(cx, error);
         }
+        if let Some((sign, name, about)) = way {
+            let words = format!("{sign}  {}  \u{f05a}", i18n::tr(name));
+            let button = self.ui.button(cx, ids!(call_way_button));
+            if button.text() != words {
+                button.set_text(cx, &words);
+            }
+            let (label, about) = (self.ui.label(cx, ids!(call_way_about)), i18n::tr(about));
+            if label.text() != about {
+                label.set_text(cx, &about);
+            }
+        }
         let desktop = !cfg!(target_os = "android");
         for (id, shown) in [
+            (ids!(call_way_button), way.is_some()),
+            (ids!(call_way_about), way.is_some() && self.call.explained.is_some()),
             (ids!(call_error_line), error.is_some()),
             (ids!(call_state_line), error.is_none()),
             (ids!(call_peer_block), !video),
@@ -420,7 +445,9 @@ impl App {
             self.call.error = None;
         }
         if !self.call.small {
-            if !buttons_may_hide(&self.call.view) || self.call.error.is_some() {
+            self.call.explained.take_if(|since| since.elapsed() >= EXPLAINED_FOR);
+            let reading = self.call.error.is_some() || self.call.explained.is_some();
+            if !buttons_may_hide(&self.call.view) || reading {
                 self.show_call_buttons(cx);
             } else if self.call.hide_at.is_some_and(|at| now >= at) {
                 self.set_buttons_away(cx, true);
@@ -576,6 +603,7 @@ impl App {
                     if self.call.buttons_away || !buttons_may_hide(&self.call.view) {
                         self.show_call_buttons(cx);
                     } else {
+                        self.call.explained = None;
                         self.set_buttons_away(cx, true);
                     }
                 }
@@ -593,6 +621,11 @@ impl App {
         if self.ui.button(cx, ids!(call_shrink_button)).clicked(actions) {
             self.shrink_call(cx);
             return;
+        }
+        if self.ui.button(cx, ids!(call_way_button)).clicked(actions) {
+            self.call.explained = if self.call.explained.is_some() { None } else { Some(Instant::now()) };
+            self.show_call_buttons(cx);
+            self.paint_call(cx);
         }
         if self.ui.button(cx, ids!(call_layout_button)).clicked(actions) {
             self.stage(cx, |stage, cx| stage.toggle_equal(cx));
@@ -764,6 +797,10 @@ impl App {
 mod tests {
     use super::*;
 
+    /// As in `splash_ui.rs`: `call_way_button`.
+    const WAY_EDGE: f32 = 10.0;
+    const WAY_SIZE: f32 = 10.0;
+
     #[test]
     fn clock_reads_like_a_phone() {
         assert_eq!(call_clock(0), "0:00");
@@ -772,18 +809,41 @@ mod tests {
     }
 
     #[test]
-    fn direct_comes_first_where_it_cannot_be_cut_off() {
-        let view = CallView {
-            phase: CallPhase::Connected,
-            video: true,
-            direct: true,
-            ..CallView::default()
-        };
-        let direct = i18n::tr("call_direct");
-        let line = call_state_text(&view, None, 5);
-        assert!(line.trim_start_matches('\u{f023}').trim_start().starts_with(&direct), "{line}");
-        let view = CallView { direct: false, ..view };
-        assert!(!call_state_text(&view, None, 5).contains(&direct));
+    fn every_way_has_its_own_words_that_never_say_tor() {
+        let faces = [CallWay::Direct, CallWay::Server, CallWay::HiddenRoute].map(way_face);
+        let mut names: Vec<_> = faces.iter().map(|(_, name, _)| i18n::tr(name)).collect();
+        names.sort();
+        names.dedup();
+        assert_eq!(names.len(), 3);
+        for (_, name, about) in faces {
+            for (code, words) in [name, about].into_iter().flat_map(crate::word_room::in_all_languages) {
+                assert!(!words.split(|c: char| !c.is_alphanumeric()).any(|w| w == "Tor"), "{code}: {words}");
+            }
+        }
+    }
+
+    #[test]
+    fn the_way_fits_the_narrowest_phone_in_every_language() {
+        let mut ruler = crate::word_room::Ruler::new();
+        // What the call screen leaves beside the button in the corner, and the button's own edges.
+        let room = crate::word_room::NARROWEST - 20.0 - 49.0 - 4.0 - 2.0 * WAY_EDGE;
+        let mut wrong = Vec::new();
+        for way in [CallWay::Direct, CallWay::Server, CallWay::HiddenRoute] {
+            let (sign, name, about) = way_face(way);
+            for (code, words) in crate::word_room::in_all_languages(name) {
+                let width = ruler.width(&format!("{sign}  {words}  \u{f05a}"), WAY_SIZE);
+                if width > room {
+                    wrong.push(format!("{code}: {width} of {room}: {words}"));
+                }
+            }
+            for (code, words) in crate::word_room::in_all_languages(about) {
+                let rows = ruler.rows(&words, WAY_SIZE, room);
+                if rows > 6 {
+                    wrong.push(format!("{code}: {rows} rows: {words}"));
+                }
+            }
+        }
+        assert!(wrong.is_empty(), "{}", wrong.join("\n"));
     }
 
     #[test]

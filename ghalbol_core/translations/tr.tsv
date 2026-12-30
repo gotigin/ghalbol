@@ -68,6 +68,11 @@ save_status	Durumu kaydet
 speaker	Hoparlör
 speaker_off	Hoparlör kapalı
 call_direct	Doğrudan
+call_by_server	Sunucumuz üzerinden
+call_by_hidden_route	Gizli yol
+call_direct_about	Ses ve görüntü doğrudan cihazdan cihaza gider.
+call_by_server_about	Aramalar sunucumuzdan geçer, bu yüzden daha yavaş olabilir. Şifreli kalırlar.
+call_by_hidden_route_about	Aramalar gizli bir yoldan, sunucumuz üzerinden geçer, bu yüzden daha yavaş olabilir. Şifreli kalırlar.
 press_back_again_exit	Çıkmak için tekrar geri basın
 added	Kişi eklendi
 saved_prefix	Kaydedildi

@@ -68,6 +68,11 @@ save_status	Londoloza isimo
 speaker	Isipikha
 speaker_off	Isipikha sivaliwe
 call_direct	Ngqo
+call_by_server	Ngeseva yethu
+call_by_hidden_route	Indlela efihliwe
+call_direct_about	Izwi nevidiyo kuya ngqo kusuka kudivayisi kuya kwenye.
+call_by_server_about	Izingcingo zidlula kuseva yethu, ngakho zingase zihambe kancane. Zihlala zibethelwe.
+call_by_hidden_route_about	Izingcingo zihamba ngendlela efihliwe zidlule kuseva yethu, ngakho zingase zihambe kancane. Zihlala zibethelwe.
 press_back_again_exit	Cindezela Emuva futhi ukuze uphume
 added	Oxhumana naye wengeziwe
 saved_prefix	Kulondoloziwe

@@ -68,6 +68,11 @@ save_status	حفظ الحالة
 speaker	مكبّر الصوت
 speaker_off	إيقاف مكبّر الصوت
 call_direct	مباشر
+call_by_server	عبر خادمنا
+call_by_hidden_route	مسار مخفي
+call_direct_about	ينتقل الصوت والفيديو مباشرة من جهاز إلى جهاز.
+call_by_server_about	تمر المكالمات عبر خادمنا، لذلك قد تكون أبطأ. وتبقى مشفّرة.
+call_by_hidden_route_about	تمر المكالمات بمسار مخفي عبر خادمنا، لذلك قد تكون أبطأ. وتبقى مشفّرة.
 press_back_again_exit	اضغط رجوع مرة أخرى للخروج
 added	تمت إضافة جهة الاتصال
 saved_prefix	تم الحفظ

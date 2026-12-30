@@ -64,6 +64,11 @@ save_status	Salvesta olek
 speaker	Kõlar
 speaker_off	Kõlar väljas
 call_direct	Otse
+call_by_server	Meie serveri kaudu
+call_by_hidden_route	Varjatud tee
+call_direct_about	Heli ja video liiguvad otse seadmest seadmesse.
+call_by_server_about	Kõned lähevad läbi meie serveri ja võivad seetõttu olla aeglasemad. Need jäävad krüpteerituks.
+call_by_hidden_route_about	Kõned lähevad varjatud teed pidi läbi meie serveri ja võivad seetõttu olla aeglasemad. Need jäävad krüpteerituks.
 press_back_again_exit	Väljumiseks vajuta uuesti Tagasi
 added	Kontakt lisatud
 saved_prefix	Salvestatud

@@ -64,6 +64,11 @@ save_status	Sábháil stádas
 speaker	Callaire
 speaker_off	Callaire múchta
 call_direct	Díreach
+call_by_server	Tríd ár bhfreastalaí
+call_by_hidden_route	Bealach folaithe
+call_direct_about	Téann guth agus físeán díreach ó ghléas go gléas.
+call_by_server_about	Téann glaonna tríd ár bhfreastalaí, mar sin d'fhéadfadh siad a bheith níos moille. Fanann siad criptithe.
+call_by_hidden_route_about	Téann glaonna ar bhealach folaithe tríd ár bhfreastalaí, mar sin d'fhéadfadh siad a bheith níos moille. Fanann siad criptithe.
 press_back_again_exit	Brúigh Siar arís chun scoir
 added	Teagmhálaí curtha leis
 saved_prefix	Sábháilte

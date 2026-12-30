@@ -68,6 +68,11 @@ save_status	स्टेटस जतन करा
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	थेट
+call_by_server	आमच्या सर्व्हरमधून
+call_by_hidden_route	लपलेला मार्ग
+call_direct_about	आवाज आणि व्हिडिओ थेट एका डिव्हाइसवरून दुसऱ्या डिव्हाइसवर जातात.
+call_by_server_about	कॉल आमच्या सर्व्हरमधून जातात, त्यामुळे ते धीमे असू शकतात. ते एन्क्रिप्टेड राहतात.
+call_by_hidden_route_about	कॉल लपलेल्या मार्गाने आमच्या सर्व्हरमधून जातात, त्यामुळे ते धीमे असू शकतात. ते एन्क्रिप्टेड राहतात.
 press_back_again_exit	बाहेर पडण्यासाठी पुन्हा मागे दाबा
 added	संपर्क जोडला
 saved_prefix	जतन केले

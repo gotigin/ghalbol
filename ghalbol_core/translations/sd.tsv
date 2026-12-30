@@ -64,6 +64,11 @@ save_status	اسٽيٽس محفوظ ڪريو
 speaker	اسپيڪر
 speaker_off	اسپيڪر بند
 call_direct	سڌو
+call_by_server	اسان جي سرور ذريعي
+call_by_hidden_route	لڪل رستو
+call_direct_about	آواز ۽ وڊيو سڌو هڪ ڊوائيس کان ٻي ڊوائيس تائين وڃن ٿا.
+call_by_server_about	ڪالون اسان جي سرور ذريعي وڃن ٿيون، تنهنڪري سست ٿي سگهن ٿيون. اهي انڪرپٽ ٿيل رهن ٿيون.
+call_by_hidden_route_about	ڪالون لڪل رستي سان اسان جي سرور ذريعي وڃن ٿيون، تنهنڪري سست ٿي سگهن ٿيون. اهي انڪرپٽ ٿيل رهن ٿيون.
 press_back_again_exit	ٻاهر نڪرڻ لاءِ ٻيهر پوئتي دٻايو
 added	رابطو شامل ٿي ويو
 saved_prefix	محفوظ ٿيو

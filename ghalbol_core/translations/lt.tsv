@@ -64,6 +64,11 @@ save_status	Išsaugoti būseną
 speaker	Garsiakalbis
 speaker_off	Garsiakalbis išjungtas
 call_direct	Tiesiogiai
+call_by_server	Per mūsų serverį
+call_by_hidden_route	Paslėptas kelias
+call_direct_about	Garsas ir vaizdas keliauja tiesiai iš įrenginio į įrenginį.
+call_by_server_about	Skambučiai eina per mūsų serverį, todėl gali būti lėtesni. Jie lieka užšifruoti.
+call_by_hidden_route_about	Skambučiai eina paslėptu keliu per mūsų serverį, todėl gali būti lėtesni. Jie lieka užšifruoti.
 press_back_again_exit	Paspauskite Atgal dar kartą, kad išeitumėte
 added	Kontaktas pridėtas
 saved_prefix	Išsaugota

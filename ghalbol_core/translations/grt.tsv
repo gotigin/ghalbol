@@ -68,6 +68,11 @@ save_status	Status ra·kingbo
 speaker	Speaker
 speaker_off	Speaker bon·aha
 call_direct	Direct
+call_by_server	Ching·ni server-chi
+call_by_hidden_route	Donua rama
+call_direct_about	Ku·rang aro video device-oni gipin device-ona direct re·anga.
+call_by_server_about	Callrang ching·ni server-chi re·anga, uni gimin ka·sinbata ong·na man·gen. Uarang encrypt ka·gipa-n dongenga.
+call_by_hidden_route_about	Callrang donua rama-chi ching·ni server-chi re·anga, uni gimin ka·sinbata ong·na man·gen. Uarang encrypt ka·gipa-n dongenga.
 press_back_again_exit	Ong·katna Ja·man-ko gimik tipbo
 added	Contact add ka·aha
 saved_prefix	Ra·kingaha

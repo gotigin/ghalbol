@@ -294,3 +294,7 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - `accounts_choose`, `account_used` and `other_account` were added on 2026-12-28. No native review. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
 ### The message that goes with an invitation — all packs
 - `invite_hello`, `invite_hello_name` and `invite_words` were added together on 2026-12-30 and have had no native review. They are sent to another person, often one who does not know GhalBol, with the link on the line below. Check first that they sound like a friend writing, not like advertising, that `invite_hello_name` fits a person of any gender, and that `invite_words` says "private" as in "only between us", not "personal property" or "secret". Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo, sa.
+### Which way a call goes — all packs
+- 2026-12-30: new texts `call_by_server`, `call_by_hidden_route` and their explanations `call_direct_about`,
+  `call_by_server_about`, `call_by_hidden_route_about` written by Claude in all packs, close to the words of
+  `hide_address_warning` and `call_say_hidden_route`. Not reviewed. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo, sa.

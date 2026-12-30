@@ -1511,6 +1511,8 @@ pub fn show(peer_public_key_hex: &str, _call_id: &str) {
     words.push(if video { "1" } else { "" }.into());
     words.push(crate::i18n::tc("call_not_heard"));
     words.push(crate::i18n::tc("video_call"));
+    // In the order of `callWay`.
+    words.extend(["call_direct", "call_by_server", "call_by_hidden_route"].map(crate::i18n::tc));
     if let Err(e) = imp::post_call(&title, &name, &words) {
         crate::flow_log::warn("call", format!("android incoming call notify failed: {e}"));
     }
@@ -1746,6 +1748,19 @@ mod call_page {
             // The page would close itself, and the lock screen would hide a running call.
             CallPhase::None if crate::call_state::just_answered(crate::call_state::now_ms()) => 1,
             CallPhase::None | CallPhase::Outgoing => 0,
+        }
+    }
+
+    /// The way the call goes: 0 direct, 1 through our server, 2 by the hidden route.
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_callWay(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) -> jint {
+        match host::call_view().way {
+            host::CallWay::Direct => 0,
+            host::CallWay::Server => 1,
+            host::CallWay::HiddenRoute => 2,
         }
     }
 

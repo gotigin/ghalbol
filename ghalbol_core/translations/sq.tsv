@@ -68,6 +68,11 @@ save_status	Ruaj statusin
 speaker	Altoparlanti
 speaker_off	Altoparlanti fikur
 call_direct	Drejtpërdrejt
+call_by_server	Përmes serverit tonë
+call_by_hidden_route	Rrugë e fshehur
+call_direct_about	Zëri dhe videoja shkojnë drejt nga një pajisje te tjetra.
+call_by_server_about	Thirrjet kalojnë përmes serverit tonë, prandaj mund të jenë më të ngadalta. Ato mbeten të enkriptuara.
+call_by_hidden_route_about	Thirrjet kalojnë nëpër një rrugë të fshehur përmes serverit tonë, prandaj mund të jenë më të ngadalta. Ato mbeten të enkriptuara.
 press_back_again_exit	Shtyp sërish Prapa për të dalë
 added	Kontakti u shtua
 saved_prefix	U ruajt

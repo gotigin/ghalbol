@@ -68,6 +68,11 @@ save_status	Salvar status
 speaker	Alto-falante
 speaker_off	Alto-falante desligado
 call_direct	Direto
+call_by_server	Pelo nosso servidor
+call_by_hidden_route	Caminho oculto
+call_direct_about	Voz e vídeo vão direto de um aparelho para o outro.
+call_by_server_about	As chamadas passam pelo nosso servidor e podem ficar mais lentas. Elas continuam criptografadas.
+call_by_hidden_route_about	As chamadas passam pelo nosso servidor por um caminho oculto e podem ficar mais lentas. Elas continuam criptografadas.
 press_back_again_exit	Toque em Voltar de novo para sair
 added	Contato adicionado
 saved_prefix	Salvo
