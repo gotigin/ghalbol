@@ -27,22 +27,35 @@ Never because of any error, only when the failure looks like a block:
 | No network | Airplane mode, no route | No |
 | Local network | Wi-Fi with a login page; the neutral question fails too | No |
 | Refused by our server | HTTP 401 | No |
-| **Likely a block** | Timeout, reset or missing name for our server while a neutral place answers (`connectivitycheck.gstatic.com`, else `cp.cloudflare.com`) | **Yes** |
+| **Likely a block** | Timeout, reset or missing name for our server while a neutral place answers (`connectivitycheck.gstatic.com`, else `cp.cloudflare.com`) | **Yes**: way 2 at once, way 3 once it is certain |
 | Unclear | "Connection refused" | After two failures and a good answer to the neutral question |
 
 Local addresses and plain IP addresses (development servers) never leave way 1.
 
 - The way is kept **per server name**: a blocked mailbox does not send calls through Tor.
-- Way 3 starts only when way 2 has failed, and while our server refuses instead of being silent only after 3 minutes: it may just be restarting.
+- Way 3 starts only when way 2 has failed and it is certain that the server is blocked, and not down (next section).
+- Way 3 does not start during a call that goes straight between the two devices: such a call needs no server. It starts after the call if it is still needed. If Tor was needed before the call, to find the other person, it stays for messages and other calls; voice and picture don't go through it as long as the direct path is up.
 - While another way is looked for, the usual one is tried again: on a weak line it often works first. Starting it does not hold anything up: whoever waits for a connection is told when Tor is ready.
 - An entrance that makes no progress for 25 seconds (12 if nothing answers at all) is given up for the next one; meek gets 2 minutes, because it is slow: its first start takes some minutes, later ones seconds. Its first answer alone often takes 7 to 11 s, so Arti's fixed limits for it (5 and 10 s) last three times as long there (`tor.rs`, `Clock`). Each entrance also has its own `state` folder: Arti learns how fast circuits usually are, and what it learned on a direct way is too short for meek. The entrance that worked is tried first the next time. The last WebTunnel entrances are kept on the device (`tor/entrances` in the app's own folder) for when the list of them is blocked too.
 - After a failed start Tor rests for 30 s, then twice as long each time up to 8 minutes, or until the network changes.
 - Tor ends 5 minutes after its last use.
 - Texts have a connection of their own (`blocking_upload_texts`). Through Tor it stays open for 40 s after a text, because opening one takes seconds there, by meek more than ten.
 
+## A block, or our server is down?
+
+A silent server looks the same in both cases. Without our server the difference shows in how this network treats our **name** (`certain.rs`). One of these is enough for way 3, at once:
+
+- A neutral place (the two from above) answers a TLS greeting that asks for another strange name, but not the same greeting with the name of our server, twice in a row.
+- The device's name lookup gives an address that no public server can have, or something else than Cloudflare's or Google's name service, while neither is an address of ours that the app knows.
+- Our server was reached through Tor during the last 3 days while the direct way was shut (`server_blocked` in the app's own folder, only the time).
+
+Otherwise only time counts, with a good answer to the neutral question at every failure: 90 seconds of silence, 3 minutes of refusals, or 20 seconds if our other server answers. A failure without a working network, or a gap of 10 minutes, starts the count again. So a server that restarts never starts Tor. A network that blocks nothing but our address costs up to 2 minutes, the first time.
+
+When Tor is ready it asks our server too. No answer from two different places means that it is down: Tor ends, and looks again after 2 minutes at the earliest, then at growing distances. If the usual way works again by then, Tor isn't used.
+
 ## Back to the usual way
 
-While a server is on way 2 or 3, `usual_way.rs` looks again after 2 minutes, then at growing distances up to 30 minutes, never during a call. If way 1 works, everything goes back to it. On Tor it also looks for a faster way 2. A change of network starts from way 1.
+While a server is on way 2 or 3, `usual_way.rs` looks again after 2 minutes, then at growing distances up to 30 minutes, but not during a call through our server. If way 1 works, everything goes back to it. On Tor it also looks for a faster way 2. A change of network starts from way 1.
 
 ## New server addresses
 
@@ -82,6 +95,18 @@ A network that blocks our name, our address, all of Tor and its lists of entranc
 | meek from a computer on a home network in India, Tor's list from before | 6 of 6 starts, 16 to 38 s. A tablet there: 4 of 4 with a fresh Tor folder, never after a day of use (before the correction below) |
 | Linux, private test internet, first answer of meek after 11 s, and after 18 s with pauses of 4.6 s every 20 s | Ready after 12 s and 18 to 19 s (8 of 8 starts). Before: never |
 | The same network, meek after long use of the direct way | Before: never, as on the tablet. With a `state` of its own: ready after 9 to 13 s (4 of 4 starts) |
+
+Private test internet, 2026-12-30, this version against the one before:
+
+| What happens | Before | Now |
+|---|---|---|
+| Our server silent for 25 s | Tor | No Tor |
+| Our server silent for good | Tor after 12 s, stays | One look through Tor after 2 minutes: down, Tor ends |
+| Our server silent for 100 s during a direct video call | Tor beside the call | No Tor; 28 pictures/s |
+| Name blocked | Way 2 at once | The same |
+| Name, address and Tor's servers blocked; the list of entrances too | First message after 26 s | The same |
+| Only the address blocked | First message after 16 s | 112 s the first time, 16 s at the next start |
+| Name, address and Tor's servers blocked during a direct call | | No Tor in the call, ready 14 s after its end |
 
 Not tested: a real block in a real country, the Windows app with its window during a block.
 

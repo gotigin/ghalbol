@@ -246,6 +246,11 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           ./ghalbol-tests.exe --ignored --nocapture windows_shows_replaces
           if ($LASTEXITCODE) { exit 1 }
+      - name: Google and Cloudflare still answer to any name, as the app expects
+        shell: pwsh
+        run: |
+          ./ghalbol-tests.exe --ignored --nocapture neutral_places
+          if ($LASTEXITCODE) { exit 1 }
       - name: The app itself
         shell: pwsh
         run: ./scripts/windows/check-app.ps1 -Package ghalbol-windows-x64.msix -PictureDir "$env:RUNNER_TEMP\wack"

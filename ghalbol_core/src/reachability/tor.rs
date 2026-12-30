@@ -46,6 +46,9 @@ const LONGEST_REST: Duration = Duration::from_secs(8 * 60);
 const KEPT: Duration = Duration::from_secs(5 * 60);
 /// So many failures of Tor itself in a row: its entrance is blocked by now.
 const LOST: u32 = 6;
+/// Our server itself did not answer so many times, asked from different places: it is down.
+const DOWN: u32 = 2;
+const IS_DOWN: &str = "our server does not answer there either, so it is down";
 
 /// Arti's limits for the first answer of an entrance, 5 and 10 seconds, can't be set. The one of
 /// meek often takes 7 to 11 seconds (measured 2026-12-29), and every try after a limit begins anew.
@@ -196,6 +199,7 @@ fn run(dir: &Path, goal: (String, u16)) {
                 for ((host, port), _) in std::mem::take(&mut *asked()) {
                     if mode::last_failure(&host).0.is_some() {
                         super::took(&host, port, mode::Way::Tor(door));
+                        super::usual_way::look_at_once(host, port);
                     }
                 }
                 crate::background::doubt_connections();
@@ -208,6 +212,12 @@ fn run(dir: &Path, goal: (String, u16)) {
             Err(e) => {
                 last = format!("{}: {e}", name(entrance));
                 native_log::info("reachability", format!("Tor, {last}"));
+                if e == IS_DOWN {
+                    // Another entrance leads to the same place. The next look is not so soon.
+                    FAILED_STARTS.fetch_max(2, Ordering::Relaxed);
+                    mode::no_block_after_all();
+                    break;
+                }
             }
         }
         runtime.shutdown_timeout(Duration::from_secs(3));
@@ -261,17 +271,32 @@ async fn start(
     let patience = if entrance == Some(Disguise::Meek) { NO_PROGRESS_MEEK } else { NO_PROGRESS };
     bootstrap(&client, patience).await?;
     // With a list from last time that is no proof yet: nothing may have been asked.
+    let silent = AtomicU32::new(0);
     let proof = async {
+        let mut from = client.clone();
         loop {
-            match client.connect((goal.0.as_str(), goal.1)).await {
-                Ok(_) => return,
-                Err(e) if beyond_tor(e.kind()) => return,
+            match from.connect((goal.0.as_str(), goal.1)).await {
+                Ok(_) => return Ok(()),
+                Err(e) if server_silent(e.kind()) => {
+                    silent.fetch_add(1, Ordering::Relaxed);
+                    if silent.load(Ordering::Relaxed) >= DOWN {
+                        return Err(IS_DOWN);
+                    }
+                    // The next question leaves Tor at another place.
+                    from = client.isolated_client();
+                }
+                Err(e) if beyond_tor(e.kind()) => return Ok(()),
                 Err(_) => tokio::time::sleep(Duration::from_secs(1)).await,
             }
         }
     };
     let longest = if entrance == Some(Disguise::Meek) { WAY_THROUGH_MEEK } else { WAY_THROUGH };
-    tokio::time::timeout(longest, proof).await.map_err(|_| "no way through")?;
+    match tokio::time::timeout(longest, proof).await {
+        Ok(answer) => answer?,
+        // Tor itself works.
+        Err(_) if silent.load(Ordering::Relaxed) > 0 => {}
+        Err(_) => return Err("no way through".into()),
+    }
     let door = open_door(client.clone()).await.map_err(|e| e.to_string())?;
     Ok((client, door))
 }
@@ -295,6 +320,14 @@ async fn bootstrap(client: &Client, patience: Duration) -> Result<(), String> {
             return Err(format!("connect stuck at {:.0} %: {status}", far * 100.0));
         }
     }
+}
+
+/// Tor did its part, and our server gave no answer.
+fn server_silent(kind: ErrorKind) -> bool {
+    matches!(
+        kind,
+        ErrorKind::RemoteConnectionRefused | ErrorKind::RemoteNetworkFailed | ErrorKind::RemoteNetworkTimeout
+    )
 }
 
 /// Tor did its part, the other end did not answer as hoped.

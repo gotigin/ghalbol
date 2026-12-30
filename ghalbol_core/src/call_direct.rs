@@ -336,6 +336,13 @@ pub fn is_direct(call_id: &str) -> bool {
     link_for(call_id, Way::Direct).is_some()
 }
 
+/// The call in progress has a path straight to the other device, even if nothing arrives on it for
+/// the moment.
+pub fn call_in_progress_is_direct() -> bool {
+    let Some(call) = crate::p2p::call_active::snapshot() else { return false };
+    slots().lock().is_ok_and(|g| g.get(&(call.call_id, Way::Direct)).is_some_and(|slot| slot.link.is_some()))
+}
+
 /// The call's media goes over UDP right now, directly or through the server.
 pub fn has_link(call_id: &str) -> bool {
     is_direct(call_id) || link_for(call_id, Way::Relay).is_some()
