@@ -30,7 +30,7 @@ env:
 
 jobs:
   simulator:
-    name: Build and start in the simulator
+    name: Build and use in the simulator, and check for a real iPhone
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -58,6 +58,15 @@ jobs:
         timeout-minutes: 25
         run: ./scripts/ios/check-app.sh "dist/ios/GhalBol Dev.app" out
 
+      # For whoever can read the log but not download the artifact below.
+      - name: Pictures as text (base64 of JPEG)
+        if: always()
+        run: |
+          for picture in out/*.png; do
+            sips -Z 1000 -s format jpeg -s formatOptions 60 "$picture" --out small.jpg >/dev/null
+            echo "picture $(basename "$picture") $(base64 -i small.jpg)"
+          done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -67,18 +76,8 @@ jobs:
             out/*.log
             ~/Library/Logs/DiagnosticReports/*
 
-  phone:
-    name: Check for a real iPhone
-    runs-on: macos-26
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-ios
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: ios-phone
-          cache-on-failure: true
-      - run: ./scripts/apply-ios-crate-patches.sh
-      - run: AWS_LC_SYS_CMAKE_BUILDER=1 IPHONEOS_DEPLOYMENT_TARGET=16.0 cargo check -p ghalbol_app --target aarch64-apple-ios
+      # Here and not in a job of its own: GitHub has few Macs, and a job can wait for one in vain.
+      - name: Check for a real iPhone
+        run: |
+          rustup target add aarch64-apple-ios
+          AWS_LC_SYS_CMAKE_BUILDER=1 IPHONEOS_DEPLOYMENT_TARGET=16.0 cargo check -p ghalbol_app --target aarch64-apple-ios
