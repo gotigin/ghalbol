@@ -29,6 +29,8 @@ stop() { bad "$*"; "$HAND" screen shot "$OUT/end.png"; exit 1; }
 hand() { "$HAND" "$@"; }
 # must <what it is> <command…>
 must() { local name="$1"; shift; "$@" >/dev/null && good "$name" || stop "$name"; }
+# Like must, but the rest goes on after a failure.
+should() { local name="$1"; shift; "$@" >/dev/null && good "$name" || bad "$name"; }
 
 swiftc -O -o "$HAND" "$ROOT/scripts/macos/hand.swift" || exit 1
 
@@ -97,6 +99,26 @@ sleep 3
 hand "$PID_A" shot "$OUT/A-5-chat.png"
 hand "$PID_B" shot "$OUT/B-5-chat.png"
 hand screen shot "$OUT/screen.png"
+
+
+# call <voice|video> <words in the menu>: A calls B
+call() {
+  hand "$PID_A" tap 97.5 7.5
+  hand "$PID_A" shot "$OUT/A-6-menu.png"
+  should "$1 call: menu" hand "$PID_A" click 10 "$2" || return
+  sleep 2
+  hand screen shot "$OUT/call-$1-1-ringing.png"
+  should "$1 call: B accepts" hand "$PID_B" click 30 "Accept" || return
+  sleep 10
+  hand screen shot "$OUT/call-$1-2-screen.png"
+  hand "$PID_A" shot "$OUT/call-$1-3-A.png"
+  hand "$PID_B" shot "$OUT/call-$1-4-B.png"
+  should "$1 call: A hangs up" hand "$PID_A" click 10 "End call"
+  sleep 4
+  hand "$PID_A" shot "$OUT/call-$1-5-after.png"
+}
+call voice "Voice call"
+call video "Video call"
 
 # The same home again: this start must end by itself, and leave the first one running.
 HOME="$OUT/home-A" "$BIN" "$LINK" >"$OUT/app-second.log" 2>&1 &

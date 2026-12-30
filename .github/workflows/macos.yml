@@ -65,6 +65,14 @@ jobs:
       - name: Start and use
         timeout-minutes: 15
         run: ./scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out
+      # For whoever can read the log but not download the artifact below.
+      - name: Pictures as text (base64 of JPEG)
+        if: always()
+        run: |
+          for picture in out/*.png; do
+            sips -Z 1000 -s format jpeg -s formatOptions 60 "$picture" --out small.jpg >/dev/null
+            echo "picture $(basename "$picture") $(base64 -i small.jpg)"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

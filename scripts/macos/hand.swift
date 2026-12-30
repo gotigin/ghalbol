@@ -81,10 +81,19 @@ func find(_ words: String, _ seconds: Double) -> CGPoint? {
   return nil
 }
 
+/// macOS leaves it to the program in front whether another one may come before it, so this asks the
+/// way that screen readers do.
 func toFront() {
   guard let pid else { return }
-  NSRunningApplication(processIdentifier: pid)?.activate(options: [.activateIgnoringOtherApps])
-  usleep(400_000)
+  let app = AXUIElementCreateApplication(pid)
+  for _ in 1...10 where NSWorkspace.shared.frontmostApplication?.processIdentifier != pid {
+    AXUIElementSetAttributeValue(app, kAXFrontmostAttribute as CFString, kCFBooleanTrue)
+    NSRunningApplication(processIdentifier: pid)?.activate()
+    RunLoop.current.run(until: Date().addingTimeInterval(0.4))
+  }
+  if NSWorkspace.shared.frontmostApplication?.processIdentifier != pid {
+    print("not in front: \(pid), but \(NSWorkspace.shared.frontmostApplication?.localizedName ?? "nothing")")
+  }
 }
 
 func click(_ at: CGPoint) {
