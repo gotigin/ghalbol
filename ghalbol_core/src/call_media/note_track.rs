@@ -127,6 +127,10 @@ fn open<'a>(
     const USAGE_VOICE_COMMUNICATION: i32 = 2;
     const CONTENT_TYPE_SPEECH: i32 = 1;
     const MODE_STREAM: i32 = 1;
+    const PERFORMANCE_MODE_NONE: i32 = 0;
+    /// Gives the sound a way of its own through the phone. Otherwise it is mixed with what another
+    /// app plays at the ear, and goes there with it.
+    const PERFORMANCE_MODE_POWER_SAVING: i32 = 2;
     let rate = SAMPLE_RATE_HZ as i32;
     // Android itself plays the second at the ear, with the volume of calls.
     let usage = if at_ear { USAGE_VOICE_COMMUNICATION } else { USAGE_MEDIA };
@@ -170,17 +174,32 @@ fn open<'a>(
         .i()?;
     // At least 80 ms, two bytes each.
     let bytes = least.max((PIECE * 4 * 2) as i32);
-    let track = env.new_object(
-        &class,
-        jni_sig!((android.media.AudioAttributes, android.media.AudioFormat, int, int, int) -> void),
-        &[
-            JValue::Object(&attributes),
-            JValue::Object(&format),
-            JValue::Int(bytes),
-            JValue::Int(MODE_STREAM),
-            JValue::Int(0),
-        ],
+    let class = env.find_class(jni_str!("android/media/AudioTrack$Builder"))?;
+    let builder = env.new_object(class, jni_sig!(() -> void), &[])?;
+    env.call_method(
+        &builder,
+        jni_str!("setAudioAttributes"),
+        jni_sig!("(Landroid/media/AudioAttributes;)Landroid/media/AudioTrack$Builder;"),
+        &[JValue::Object(&attributes)],
     )?;
+    env.call_method(
+        &builder,
+        jni_str!("setAudioFormat"),
+        jni_sig!("(Landroid/media/AudioFormat;)Landroid/media/AudioTrack$Builder;"),
+        &[JValue::Object(&format)],
+    )?;
+    let performance = if at_ear { PERFORMANCE_MODE_NONE } else { PERFORMANCE_MODE_POWER_SAVING };
+    for (name, value) in [
+        (jni_str!("setBufferSizeInBytes"), bytes),
+        (jni_str!("setTransferMode"), MODE_STREAM),
+        (jni_str!("setPerformanceMode"), performance),
+    ] {
+        let sig = jni_sig!("(I)Landroid/media/AudioTrack$Builder;");
+        env.call_method(&builder, name, sig, &[JValue::Int(value)])?;
+    }
+    let track = env
+        .call_method(&builder, build, jni_sig!(() -> android.media.AudioTrack), &[])?
+        .l()?;
     if let Some(device) = output_device(env, am, device)? {
         env.call_method(
             &track,

@@ -362,8 +362,11 @@ fn play_opus(
 
 /// Play until the note is over. False when it was stopped or could not be played.
 fn play_to_end(pcm: Vec<i16>, head: &Arc<Playhead>, stop: &AtomicBool) -> bool {
-    /// A call that ends or a headset that comes takes the speaker away once or twice, not more.
+    /// A call that ends or a headset that comes takes the speaker away once or twice in a row, not
+    /// more.
     const MOST_SPEAKERS: usize = 5;
+    /// One that played this long was a good one.
+    const GOOD: Duration = Duration::from_secs(1);
     /// What the speaker had taken and nobody heard.
     const AGAIN: usize = SAMPLE_RATE_HZ as usize / 10;
     let player = Arc::new(Mutex::new(Player::new(pcm, Arc::clone(head))));
@@ -391,12 +394,14 @@ fn play_to_end(pcm: Vec<i16>, head: &Arc<Playhead>, stop: &AtomicBool) -> bool {
             return false;
         }
         show_way(way);
+        let since = Instant::now();
         let end = wait_for_end(head, stop, &output, chosen);
         drop(output);
         match end {
             End::Heard => return true,
             End::Stopped => return false,
-            End::Switched => {}
+            End::Switched => lost = 0,
+            End::SpeakerGone if since.elapsed() >= GOOD => lost = 1,
             End::SpeakerGone => lost += 1,
         }
         head.go_to(head.at().saturating_sub(AGAIN));
