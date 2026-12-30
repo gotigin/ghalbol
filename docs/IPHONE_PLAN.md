@@ -1,8 +1,43 @@
 # GhalBol for iPhone: the plan
 
-**Status, 2026-12-30:** started. The code for iPhone is written up to the call page of iOS and passes the type check. The first complete build and start on GitHub's Macs is the next step; until it is done, nothing below has run on an iPhone or in Apple's simulator. Not published, and not in Apple's program yet.
+**Status, 2026-12-30:** started. GhalBol builds on GitHub's Macs and starts in Apple's simulator with its first page. Creating an account there does not work yet: typed text does not reach the password fields. Nothing has run on a real iPhone. Not published, and not in Apple's program yet. To go on with the work, begin at [Where the work stands](#where-the-work-stands).
 
 This page keeps three things apart: what is **decided**, what is a **fact** (with where it comes from), and what is **not tried**. Facts from the web were looked up on 2026-12-29. Apple and GitHub change their rules, so look again before relying on one.
+
+## Where the work stands
+
+Written on 2026-12-30 so that anybody can go on from here. Everything is in pull request 228 (branch `claude/project-thread-myn48m`). The Mac version is pull request 227 ([MAC_PLAN.md](MAC_PLAN.md)); both change some of the same files, and `scripts/macos/hand.swift` is the same in both.
+
+**Done**
+
+- The app builds for the simulator, and the type check for a real iPhone passed on GitHub's Mac (last at commit `b302563`; it runs only after the simulator test has passed).
+- It starts, draws its first page correctly, and its buttons answer a tap (commit `a628d20`, run 52806612878, third attempt).
+- The other parts are written but have not run; see [What is written](#what-is-written).
+
+**Not done**
+
+- The simulator test stops at the new account. Everything after it is untried: list of chats, invitation, link, messages, files, settings, calls.
+- What is under [What is still missing](#what-is-still-missing), the wake-up above all.
+
+**The black page (solved)**
+
+The app stayed open but drew nothing. In Makepad the first draw starts the app, and after any event with nothing to do Makepad rests the view it draws on. The likely order: the simulator reported its keyboard before the first draw, the view was put to rest, and the first draw never came. `patches/makepad/ios_scene_and_links.rs.patch` now never rests the view before the first draw, and keeps an early keyboard report for the start. After that change the page appeared. The order itself was read from the source, not watched.
+
+**Starting a test on GitHub's Macs**
+
+- A push to the pull request starts `.github/workflows/ios.yml`, and cancels a run that is still going. To repeat a run without a change: "Re-run failed jobs" on its page.
+- It takes about 35 minutes when everything is built anew, and about 10 when the earlier build was kept. When GitHub has no free Mac, the job is cancelled after 15 minutes with "not acquired by Runner": nothing was tested, start it again.
+- `scripts/ios/check-app.sh` uses the app as a person would and prints `ok` or `FAILED` for each step. After a failure it prints the words on the page, what the app is doing, its views and the messages of iOS.
+- Pictures are in the artifact, and in the log as lines `picture <name> <base64 of a JPEG>`.
+- On a Mac: `./scripts/build_ios_app.sh --dev --simulator`, `cargo build -p ghalbol_coord -p ghalbol_delivery`, then `./scripts/ios/check-app.sh "dist/ios/GhalBol Dev.app" out`.
+
+**The next three steps**
+
+1. **Typing.** The test taps "New password" and types, but the field stays empty and shows no cursor; "Start with a new account" then answers "App password is required." Not known yet: whether the tap does not select the field, or the keys do not arrive (the test's own typing in `hand.swift`, the simulator's keyboard setting, or Makepad's hidden text field in `ios_text_input.rs`). A picture right after the tap tells the first two apart.
+2. **The rest of the test:** account, invitation, link, messages both ways. Look at every picture, light and dark, and fix what it shows. Then add files, settings and the other pages.
+3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
+
+**Rules that apply:** nothing is merged before 1.3.0 is out. The live message server, Apple's program, payments and certificates each need the owner's own yes. Tests are never skipped to get a pass.
 
 ## Decided
 
@@ -52,9 +87,9 @@ Read in the source of the version we pin, `1f60033e` (`platform/src/os/apple/`, 
 
 | Part | Where | Tried |
 | --- | --- | --- |
-| Building the app without Xcode's project files | `scripts/build_ios_app.sh`, `scripts/ios/Info.plist` | No |
-| Test that uses the app in two simulated iPhones as a person would | `scripts/ios/check-app.sh`, `.github/workflows/ios.yml` | No |
-| Scene life cycle, and links that open the app | `patches/makepad/ios_scene_and_links.rs.patch`, `ios_app.rs` | No |
+| Building the app without Xcode's project files | `scripts/build_ios_app.sh`, `scripts/ios/Info.plist` | Yes, for the simulator |
+| Test that uses the app in two simulated iPhones as a person would | `scripts/ios/check-app.sh`, `.github/workflows/ios.yml` | Up to the new account |
+| Scene life cycle, and links that open the app | `patches/makepad/ios_scene_and_links.rs.patch`, `ios_app.rs` | The app's start: yes. Links: no |
 | Web pages, files in other apps, share sheet, settings page | `ios_app.rs` | No |
 | Key of the device in the Keychain, notices, system voice | Shared with the Mac: `device_key.rs`, `apple_notice.rs`, `apple_speech.rs` | On the Mac: see its plan |
 | Wi-Fi or mobile data | `apple_network.rs`, for both | No |
@@ -99,8 +134,6 @@ Nothing of this is built, and a change on the live server needs its own go-ahead
 
 ## Not tried
 
-- The C code in the Tor, video and encryption libraries: it has to build for iPhone with Apple's tools.
-- Whether Makepad's simulator build runs on GitHub's Macs, and whether 7 GB of memory and 14 GB of disk are enough for ours.
 - Whether our Makepad changes (`patches/makepad/`) fit and work on iPhone. Many are for Android only; the ones for text matter here too.
 - What sound, camera and the call screen do in the simulator on such a Mac. Developers [report](https://developer.apple.com/forums/thread/796868) that the simulator gets no push address on virtual Macs like GitHub's, so the real wake-up probably needs the iPhone.
 - Whether direct connections work on iPhone as they do on Android.
