@@ -58,7 +58,7 @@ field() {
   local first again
   first="$(hand "$1" click 10 "$2")" || return
   again="$(hand "$1" click 2 "$2" 2>/dev/null)"
-  say "        \"$2\" at $first, then at ${again:-no place}"
+  say "        \"$2\" at $first, then at ${again:-no place}" >&2
   hand "$1" type "$3"
   hand "$1" shot "$OUT/field-$1-${2// /-}.png"
 }
@@ -103,7 +103,8 @@ must "A: Join" hand "$PID_A" click 20 "Join"
 must "A: field for the link" hand "$PID_A" click 10 "Invitation link"
 hand "$PID_A" type "$LINK"
 hand "$PID_A" shot "$OUT/A-4-join.png"
-must "A: join" hand "$PID_A" click 10 "Join"
+# The button "Join" below; the eyes miss so short a word in white.
+must "A: join" hand "$PID_A" tap 50 94
 hand "$PID_A" wait 20 "Message" >/dev/null 2>&1 || hand "$PID_A" click 20 "Tap to open chat" >/dev/null 2>&1
 must "A: chat with B" hand "$PID_A" click 20 "Message"
 hand "$PID_A" type "Hello from a Mac"
