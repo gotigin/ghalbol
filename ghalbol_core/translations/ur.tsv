@@ -316,8 +316,6 @@ msg_display_name_saved	ڈسپلے نام محفوظ ہو گیا — نئے دع�
 msg_no_log_lines	ابھی کوئی لاگ نہیں۔
 msg_alternate_path	GhalBol تک پہنچنے کے لیے متبادل راستہ استعمال ہو رہا ہے۔
 msg_no_network	نیٹ ورک نہیں — ڈیوائس آن لائن ہونے تک پیغامات قطار میں رہیں گے۔
-msg_network_blocked_locally	یہ نیٹ ورک مقامی طور پر بلاک لگتا ہے (Wi‑Fi لاگ اِن یا DNS)۔ پیغامات قطار میں رہیں گے۔
-msg_hosts_blocked	اس نیٹ ورک پر GhalBol سرورز بلاک لگتے ہیں۔ Tor دستیاب ہو تو متبادل راستہ آزمایا جا رہا ہے۔
 msg_queued_until_online	آن لائن ہونے تک قطار میں
 msg_banner_incoming	آنے والی کال · {name}
 msg_banner_calling	{name} کو کال کی جا رہی ہے…

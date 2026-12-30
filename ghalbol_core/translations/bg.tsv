@@ -316,8 +316,6 @@ msg_display_name_saved	Името е запазено — новите пока�
 msg_no_log_lines	В дневника още няма записи.
 msg_alternate_path	Използва се заобиколен път до GhalBol.
 msg_no_network	Няма мрежа — съобщенията чакат на опашка, докато устройството се свърже.
-msg_network_blocked_locally	Тази мрежа изглежда блокирана локално (вход в Wi‑Fi или DNS). Съобщенията чакат на опашка.
-msg_hosts_blocked	Сървърите на GhalBol изглеждат блокирани в тази мрежа. Опитваме заобиколен път, ако е наличен Tor.
 msg_queued_until_online	На опашка до свързване към мрежата
 msg_banner_incoming	Входящо обаждане · {name}
 msg_banner_calling	Обаждане на {name}…

@@ -316,8 +316,6 @@ msg_display_name_saved	Parādāmais vārds saglabāts — jaunie uzaicinājumi t
 msg_no_log_lines	Žurnālā vēl nav ierakstu.
 msg_alternate_path	GhalBol tiek sasniegts pa alternatīvu ceļu.
 msg_no_network	Nav tīkla — ziņas gaida rindā, līdz ierīce būs tiešsaistē.
-msg_network_blocked_locally	Šķiet, ka šis tīkls ir bloķēts lokāli (Wi‑Fi pieteikšanās vai DNS). Ziņas gaida rindā.
-msg_hosts_blocked	Šķiet, ka GhalBol serveri šajā tīklā ir bloķēti. Tiek mēģināts alternatīvs ceļš, ja ir pieejams Tor.
 msg_queued_until_online	Rindā, līdz būs tiešsaiste
 msg_banner_incoming	Ienākošais zvans · {name}
 msg_banner_calling	Zvana kontaktam {name}…

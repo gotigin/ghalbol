@@ -334,8 +334,6 @@ msg_display_name_saved	የማሳያ ስሙ ተቀምጧል — አዳዲስ ግ�
 msg_no_log_lines	እስካሁን ምዝግብ የለም።
 msg_alternate_path	ወደ GhalBol ለመድረስ አማራጭ መንገድ በመጠቀም ላይ።
 msg_no_network	አውታረ መረብ የለም — መሣሪያው መስመር ላይ እስኪሆን ድረስ መልዕክቶች ወረፋ ላይ ይቆያሉ።
-msg_network_blocked_locally	ይህ አውታረ መረብ በአካባቢው የታገደ ይመስላል (የWi‑Fi መግቢያ ወይም DNS)። መልዕክቶች ወረፋ ላይ ይቆያሉ።
-msg_hosts_blocked	የGhalBol አገልጋዮች በዚህ አውታረ መረብ ላይ የታገዱ ይመስላሉ። Tor ካለ አማራጭ መንገድ በመሞከር ላይ።
 msg_queued_until_online	መስመር ላይ እስኪሆን ወረፋ ላይ
 msg_banner_incoming	ገቢ ጥሪ · {name}
 msg_banner_calling	ወደ {name} በመደወል ላይ…

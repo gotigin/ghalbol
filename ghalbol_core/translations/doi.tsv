@@ -316,8 +316,6 @@ msg_display_name_saved	डिस्प्ले नां सेव होई �
 msg_no_log_lines	अजें कोई लॉग लाइन नेईं।
 msg_alternate_path	GhalBol तगर पुज्जने आस्तै दूआ रस्ता बरतेआ जा करदा ऐ।
 msg_no_network	नेटवर्क नेईं — डिवाइस ऑनलाइन होने तगर संदेश कतार च रौंह्गन।
-msg_network_blocked_locally	एह् नेटवर्क इत्थें गै ब्लॉक लगदा ऐ (Wi‑Fi लॉगिन जां DNS)। संदेश कतार च रौंह्गन।
-msg_hosts_blocked	इस नेटवर्क पर GhalBol सर्वर ब्लॉक लगदे न। जेकर Tor उपलब्ध ऐ तां दूआ रस्ता अजमाया जा करदा ऐ।
 msg_queued_until_online	ऑनलाइन होने तगर कतार च
 msg_banner_incoming	आंदी कॉल · {name}
 msg_banner_calling	{name} गी कॉल करा करदे…

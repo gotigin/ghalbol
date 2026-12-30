@@ -334,8 +334,6 @@ msg_display_name_saved	Koʻrsatiladigan ism saqlandi — yangi takliflarda koʻr
 msg_no_log_lines	Jurnalda hali yozuvlar yoʻq.
 msg_alternate_path	GhalBol’ga ulanish uchun muqobil yoʻl ishlatilmoqda.
 msg_no_network	Tarmoq yoʻq — qurilma onlayn boʻlguncha xabarlar navbatda turadi.
-msg_network_blocked_locally	Bu tarmoq mahalliy darajada bloklanganga oʻxshaydi (Wi‑Fi kirish sahifasi yoki DNS). Xabarlar navbatda turibdi.
-msg_hosts_blocked	Bu tarmoqda GhalBol serverlari bloklanganga oʻxshaydi. Tor mavjud boʻlsa, muqobil yoʻl sinab koʻrilmoqda.
 msg_queued_until_online	Onlayn boʻlguncha navbatda
 msg_banner_incoming	Kiruvchi qoʻngʻiroq · {name}
 msg_banner_calling	Qoʻngʻiroq qilinmoqda: {name}…

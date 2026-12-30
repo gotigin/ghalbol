@@ -316,8 +316,6 @@ msg_display_name_saved	Харагдах нэр хадгалагдлаа — ши
 msg_no_log_lines	Одоогоор логийн бичлэг алга.
 msg_alternate_path	GhalBol-д хүрэхийн тулд өөр зам ашиглаж байна.
 msg_no_network	Сүлжээ алга — төхөөрөмж сүлжээнд холбогдох хүртэл мессежүүд дараалалд хүлээнэ.
-msg_network_blocked_locally	Энэ сүлжээ дотоодоос хаагдсан бололтой (Wi‑Fi нэвтрэх хуудас эсвэл DNS). Мессежүүд дараалалд хүлээнэ.
-msg_hosts_blocked	Энэ сүлжээнд GhalBol серверүүд хаагдсан бололтой. Tor боломжтой бол өөр замаар оролдож байна.
 msg_queued_until_online	Сүлжээнд холбогдох хүртэл дараалалд
 msg_banner_incoming	Ирж буй дуудлага · {name}
 msg_banner_calling	{name} руу залгаж байна…

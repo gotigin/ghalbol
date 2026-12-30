@@ -334,8 +334,6 @@ msg_display_name_saved	Izina rigaragara ryabitswe — ubutumire bushya buzaba bu
 msg_no_log_lines	Nta nyandiko zirahari.
 msg_alternate_path	Turimo gukoresha indi nzira yo kugera kuri GhalBol.
 msg_no_network	Nta murandasi — ubutumwa burategereza kugeza igikoresho kibonye murandasi.
-msg_network_blocked_locally	Uyu muyoboro usa n'uwahagaritswe aho uri (kwinjira muri Wi‑Fi cyangwa DNS). Ubutumwa burategereza.
-msg_hosts_blocked	Seriveri za GhalBol zisa n'izahagaritswe kuri uyu muyoboro. Turagerageza indi nzira niba Tor iboneka.
 msg_queued_until_online	Burategereje murandasi
 msg_banner_incoming	Uguhamagaye · {name}
 msg_banner_calling	Turimo guhamagara {name}…

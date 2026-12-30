@@ -334,8 +334,6 @@ msg_display_name_saved	Téra ojehechaukáva oñeñongatúma — invitasiõ pyahu
 msg_no_log_lines	Ndaipóri gueteri tembiasakue.
 msg_alternate_path	Oipuruhína ambue tape oñeg̃uahẽ hag̃ua GhalBol-pe.
 msg_no_network	Ndaipóri ñanduti — marandu oha'arõ mba'e'oka ojoaju peve.
-msg_network_blocked_locally	Ko ñanduti ojekóicha ko'ápe (Wi‑Fi jeike térã DNS). Marandu oha'arõ.
-msg_hosts_blocked	GhalBol mohendaha ojekóicha ko ñandutípe. Oñeha'ãhína ambue tape Tor oĩramo.
 msg_queued_until_online	Oha'arõ ojoaju peve
 msg_banner_incoming	Ñehenói oúva · {name}
 msg_banner_calling	Ohenóihína {name}-pe…

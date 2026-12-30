@@ -334,8 +334,6 @@ msg_display_name_saved	दिखाबा रो नांव सेव हो�
 msg_no_log_lines	हाल तांई कोई लॉग कोनी।
 msg_alternate_path	GhalBol तांई पूगबा सारू दूजो रस्तो काम मांय ले रिया हां।
 msg_no_network	नेटवर्क कोनी — डिवाइस ऑनलाइन होवै जद तांई संदेसा कतार मांय रैवैला।
-msg_network_blocked_locally	ओ नेटवर्क अठै ई बंद लागै (Wi‑Fi लॉगिन या DNS)। संदेसा कतार मांय रैवैला।
-msg_hosts_blocked	इण नेटवर्क माथै GhalBol रा सर्वर बंद लागै। Tor उपलब्ध होवै तो दूजो रस्तो अजमा रिया हां।
 msg_queued_until_online	ऑनलाइन होवै जद तांई कतार मांय
 msg_banner_incoming	आवती कॉल · {name}
 msg_banner_calling	{name} नै कॉल कर रिया हां…

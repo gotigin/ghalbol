@@ -334,8 +334,6 @@ msg_display_name_saved	Görünen ad kaydedildi — yeni davetler bu adı içerir
 msg_no_log_lines	Henüz günlük kaydı yok.
 msg_alternate_path	GhalBol'a ulaşmak için alternatif bir yol kullanılıyor.
 msg_no_network	Ağ yok — cihaz çevrimiçi olana kadar mesajlar sırada bekler.
-msg_network_blocked_locally	Bu ağ yerel olarak engellenmiş görünüyor (Wi‑Fi girişi veya DNS). Mesajlar sırada bekliyor.
-msg_hosts_blocked	GhalBol sunucuları bu ağda engellenmiş görünüyor. Tor varsa alternatif bir yol deneniyor.
 msg_queued_until_online	Çevrimiçi olana kadar sırada
 msg_banner_incoming	Gelen arama · {name}
 msg_banner_calling	{name} aranıyor…

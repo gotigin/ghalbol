@@ -316,8 +316,6 @@ msg_display_name_saved	Nume afișat salvat — invitațiile noi îl includ
 msg_no_log_lines	Încă nu există linii în jurnal.
 msg_alternate_path	GhalBol este accesat pe o cale alternativă.
 msg_no_network	Fără rețea — mesajele rămân în așteptare până când dispozitivul este online.
-msg_network_blocked_locally	Această rețea pare blocată local (autentificare Wi‑Fi sau DNS). Mesajele rămân în așteptare.
-msg_hosts_blocked	Serverele GhalBol par blocate în această rețea. Se încearcă o cale alternativă dacă Tor este disponibil.
 msg_queued_until_online	În așteptare până revii online
 msg_banner_incoming	Apel primit · {name}
 msg_banner_calling	Se apelează {name}…

@@ -334,8 +334,6 @@ msg_display_name_saved	Đã lưu tên hiển thị — lời mời mới sẽ c�
 msg_no_log_lines	Chưa có dòng nhật ký nào.
 msg_alternate_path	Đang dùng đường thay thế để kết nối tới GhalBol.
 msg_no_network	Không có mạng — tin nhắn sẽ chờ cho đến khi thiết bị trực tuyến.
-msg_network_blocked_locally	Mạng này có vẻ bị chặn cục bộ (đăng nhập Wi‑Fi hoặc DNS). Tin nhắn sẽ chờ gửi.
-msg_hosts_blocked	Máy chủ GhalBol có vẻ bị chặn trên mạng này. Đang thử đường thay thế nếu có Tor.
 msg_queued_until_online	Chờ đến khi trực tuyến
 msg_banner_incoming	Cuộc gọi đến · {name}
 msg_banner_calling	Đang gọi {name}…

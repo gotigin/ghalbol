@@ -316,8 +316,6 @@ msg_display_name_saved	Görkezilýän at saklandy — täze çakylyklarda ol bol
 msg_no_log_lines	Žurnalda entek ýazgy ýok.
 msg_alternate_path	GhalBol-a ýetmek üçin başga ýol ulanylýar.
 msg_no_network	Ulgam ýok — enjam ulgama birikýänçä habarlar nobatda galýar.
-msg_network_blocked_locally	Bu ulgam ýerli petiklenen ýaly (Wi‑Fi giriş sahypasy ýa-da DNS). Habarlar nobatda galýar.
-msg_hosts_blocked	Bu ulgamda GhalBol serwerleri petiklenen ýaly. Tor elýeterli bolsa, başga ýol synanyşylýar.
 msg_queued_until_online	Ulgama birikýänçä nobatda
 msg_banner_incoming	Gelýän jaň · {name}
 msg_banner_calling	Jaň edilýär: {name}…

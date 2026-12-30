@@ -334,8 +334,6 @@ msg_display_name_saved	दिन्थिनाय मुं थिना दो
 msg_no_log_lines	दासिम लग गैया।
 msg_alternate_path	GhalBol आव सौनो गुबुन लामा बाहायगासिनो दं।
 msg_no_network	नेटवार्क गैया — डिभाइसआ अनलाइन जानायनि सिम खौरांफोरा लाइनआव थागोन।
-msg_network_blocked_locally	बे नेटवार्कआ बेयावनो होबथानाय बादि नुजायो (Wi‑Fi लगइन एबा DNS)। खौरांफोरा लाइनआव थागोन।
-msg_hosts_blocked	बे नेटवार्कआव GhalBol नि होस्टफोरा होबथानाय बादि नुजायो। Tor थाब्ला गुबुन लामा नाजागोन।
 msg_queued_until_online	अनलाइन जानायनि सिम लाइनआव दं
 msg_banner_incoming	फैगासिनो थानाय कल · {name}
 msg_banner_calling	{name} खौ कल खालामगासिनो दं…

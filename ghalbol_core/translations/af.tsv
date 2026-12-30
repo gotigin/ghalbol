@@ -334,8 +334,6 @@ msg_display_name_saved	Vertoonnaam gestoor — nuwe uitnodigings sluit dit in
 msg_no_log_lines	Nog geen loglyne nie.
 msg_alternate_path	Gebruik ’n alternatiewe roete om GhalBol te bereik.
 msg_no_network	Geen netwerk nie — boodskappe bly in die tou totdat die toestel aanlyn is.
-msg_network_blocked_locally	Hierdie netwerk lyk plaaslik geblokkeer (Wi‑Fi-aanmelding of DNS). Boodskappe bly in die tou.
-msg_hosts_blocked	GhalBol-bedieners lyk geblokkeer op hierdie netwerk. Probeer ’n alternatiewe roete as Tor beskikbaar is.
 msg_queued_until_online	In tou totdat jy aanlyn is
 msg_banner_incoming	Inkomende oproep · {name}
 msg_banner_calling	Bel {name}…

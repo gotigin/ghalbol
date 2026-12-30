@@ -334,8 +334,6 @@ msg_display_name_saved	ښکاره نوم خوندي شو — نوې بلنې ب�
 msg_no_log_lines	تر اوسه په لاګ کې هېڅ کرښه نشته.
 msg_alternate_path	GhalBol ته د رسېدو لپاره بدیله لاره کارول کېږي.
 msg_no_network	شبکه نشته — پیغامونه تر هغه په کتار کې پاتې کېږي چې وسیله آنلاین شي.
-msg_network_blocked_locally	داسې ښکاري چې دا شبکه په محلي توګه بنده ده (د Wi‑Fi ننوتل یا DNS). پیغامونه په کتار کې پاتې کېږي.
-msg_hosts_blocked	داسې ښکاري چې د GhalBol سرورونه په دې شبکه کې بند دي. که Tor شتون ولري، بدیله لاره ازمویل کېږي.
 msg_queued_until_online	تر آنلاین کېدو پورې په کتار کې
 msg_banner_incoming	راتلونکی زنګ · {name}
 msg_banner_calling	{name} ته زنګ وهل کېږي…

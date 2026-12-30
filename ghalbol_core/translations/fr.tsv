@@ -334,8 +334,6 @@ msg_display_name_saved	Nom affiché enregistré — les nouvelles invitations l�
 msg_no_log_lines	Aucune ligne de journal pour l’instant.
 msg_alternate_path	Utilisation d’un autre chemin pour joindre GhalBol.
 msg_no_network	Pas de réseau — les messages restent en attente jusqu’au retour de la connexion.
-msg_network_blocked_locally	Ce réseau semble bloqué localement (connexion Wi‑Fi ou DNS). Les messages restent en attente.
-msg_hosts_blocked	Les serveurs GhalBol semblent bloqués sur ce réseau. Essai d’un autre chemin si Tor est disponible.
 msg_queued_until_online	En attente de connexion
 msg_banner_incoming	Appel entrant · {name}
 msg_banner_calling	Appel vers {name}…

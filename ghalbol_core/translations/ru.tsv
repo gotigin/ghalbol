@@ -316,8 +316,6 @@ msg_display_name_saved	Имя сохранено — оно будет в нов
 msg_no_log_lines	В журнале пока нет записей.
 msg_alternate_path	Используется обходной путь для связи с GhalBol.
 msg_no_network	Нет сети — сообщения ждут в очереди, пока устройство не выйдет в сеть.
-msg_network_blocked_locally	Похоже, эта сеть заблокирована локально (вход в Wi‑Fi или DNS). Сообщения ждут в очереди.
-msg_hosts_blocked	Похоже, серверы GhalBol заблокированы в этой сети. Пробуем обходной путь, если доступен Tor.
 msg_queued_until_online	В очереди до подключения к сети
 msg_banner_incoming	Входящий звонок · {name}
 msg_banner_calling	Вызов: {name}…

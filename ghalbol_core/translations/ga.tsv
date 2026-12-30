@@ -316,8 +316,6 @@ msg_display_name_saved	Ainm taispeána sábháilte — beidh sé ar chuirí nua
 msg_no_log_lines	Níl aon línte loga fós.
 msg_alternate_path	Bealach eile á úsáid chun GhalBol a shroicheadh.
 msg_no_network	Gan líonra — fanann teachtaireachtaí sa scuaine go dtí go mbíonn an gléas ar líne.
-msg_network_blocked_locally	Is cosúil go bhfuil an líonra seo bactha go háitiúil (logáil isteach Wi‑Fi nó DNS). Fanann teachtaireachtaí sa scuaine.
-msg_hosts_blocked	Is cosúil go bhfuil freastalaithe GhalBol bactha ar an líonra seo. Bealach eile á thriail má tá Tor ar fáil.
 msg_queued_until_online	Sa scuaine go dtí go mbeidh tú ar líne
 msg_banner_incoming	Glao isteach · {name}
 msg_banner_calling	Ag glaoch ar {name}…

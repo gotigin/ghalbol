@@ -334,8 +334,6 @@ msg_display_name_saved	שם התצוגה נשמר — הזמנות חדשות כ
 msg_no_log_lines	עדיין אין שורות ביומן.
 msg_alternate_path	משתמש בנתיב חלופי כדי להגיע ל‑GhalBol.
 msg_no_network	אין רשת — ההודעות ממתינות בתור עד שהמכשיר יתחבר.
-msg_network_blocked_locally	נראה שהרשת הזו חסומה מקומית (התחברות ל‑Wi‑Fi או DNS). ההודעות ממתינות בתור.
-msg_hosts_blocked	נראה שהשרתים של GhalBol חסומים ברשת הזו. מנסה נתיב חלופי אם Tor זמין.
 msg_queued_until_online	בתור עד לחיבור
 msg_banner_incoming	שיחה נכנסת · {name}
 msg_banner_calling	מתקשר אל {name}…

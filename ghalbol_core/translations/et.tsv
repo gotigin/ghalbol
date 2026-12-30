@@ -316,8 +316,6 @@ msg_display_name_saved	Kuvatav nimi salvestatud — uued kutsed sisaldavad seda
 msg_no_log_lines	Logiridu veel pole.
 msg_alternate_path	GhalBol võrguga ühendamiseks kasutatakse alternatiivset teed.
 msg_no_network	Võrku pole — sõnumid jäävad järjekorda, kuni seade on võrgus.
-msg_network_blocked_locally	See võrk näib olevat kohalikult blokeeritud (Wi‑Fi sisselogimine või DNS). Sõnumid jäävad järjekorda.
-msg_hosts_blocked	GhalBol serverid näivad selles võrgus olevat blokeeritud. Kui Tor on saadaval, proovitakse alternatiivset teed.
 msg_queued_until_online	Järjekorras, kuni ühendus taastub
 msg_banner_incoming	Sissetulev kõne · {name}
 msg_banner_calling	Helistamine: {name}…

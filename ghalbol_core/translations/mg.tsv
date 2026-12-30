@@ -334,8 +334,6 @@ msg_display_name_saved	Voatahiry ny anarana aseho — ho ao amin'ny fanasana vao
 msg_no_log_lines	Mbola tsy misy diary.
 msg_alternate_path	Mampiasa lalana hafa hahatongavana amin'ny GhalBol.
 msg_no_network	Tsy misy tambajotra — miandry ny hafatra mandra-pifandray amin'ny internet ny fitaovana.
-msg_network_blocked_locally	Toa voasakana eto an-toerana ity tambajotra ity (fidirana Wi‑Fi na DNS). Miandry ny hafatra.
-msg_hosts_blocked	Toa voasakana amin'ity tambajotra ity ny mpizara GhalBol. Manandrana lalana hafa raha misy Tor.
 msg_queued_until_online	Miandry ny internet
 msg_banner_incoming	Antso miditra · {name}
 msg_banner_calling	Miantso an'i {name}…

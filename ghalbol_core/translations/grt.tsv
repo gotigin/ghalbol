@@ -334,8 +334,6 @@ msg_display_name_saved	Mesokna bimung ra·kingaha — gital invitationrang-o ia 
 msg_no_log_lines	Da·o ba·sa log dongja.
 msg_alternate_path	GhalBol-chi re·bana gipin rama-ko ba·ra·enga.
 msg_no_network	Network dongja — device-a online ong·na skang katta-rang sanenggen.
-msg_network_blocked_locally	Ia network-a ia-o block ka·gipa ong·a (Wi‑Fi login ba DNS). Katta-rang sanenggen.
-msg_hosts_blocked	Ia network-o GhalBol-ni serverrang block ka·gipa ong·a. Tor dong·ode gipin rama-ko nisienga.
 msg_queued_until_online	Online ong·na skang sanenga
 msg_banner_incoming	Re·bagipa call · {name}
 msg_banner_calling	{name}-ko call ka·enga…

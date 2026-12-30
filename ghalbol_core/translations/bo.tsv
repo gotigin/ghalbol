@@ -334,8 +334,6 @@ msg_display_name_saved	མངོན་རྒྱུའི་མིང་ཉར་
 msg_no_log_lines	ད་དུང་ཉིན་ཐོའི་ཕྲེང་མེད།
 msg_alternate_path	GhalBol ལ་སླེབས་པར་ལམ་གཞན་ཞིག་བེད་སྤྱོད་བྱེད་བཞིན་པ།
 msg_no_network	དྲ་རྒྱ་མེད — སྒྲིག་ཆས་དྲ་ཐོག་ཏུ་མ་ཡོང་བར་འཕྲིན་ཡིག་གྲལ་དུ་སྒུག
-msg_network_blocked_locally	དྲ་རྒྱ་འདི་ས་གནས་ནས་བཀག་ཡོད་པ་འདྲ། (Wi‑Fi ནང་འཛུལ་ལམ་ DNS) འཕྲིན་ཡིག་གྲལ་དུ་སྒུག
-msg_hosts_blocked	དྲ་རྒྱ་འདིའི་སྟེང་ GhalBol ཞབས་ཞུ་འཕྲུལ་ཆས་བཀག་ཡོད་པ་འདྲ། Tor ཡོད་ན་ལམ་གཞན་ཞིག་ཚོད་ལྟ་བྱེད་བཞིན་པ།
 msg_queued_until_online	དྲ་ཐོག་ཏུ་མ་ཡོང་བར་གྲལ་དུ་སྒུག
 msg_banner_incoming	ཁ་པར་ཡོང་བཞིན་པ · {name}
 msg_banner_calling	{name} ལ་ཁ་པར་གཏོང་བཞིན་པ…

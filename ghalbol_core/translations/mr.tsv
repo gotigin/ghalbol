@@ -334,8 +334,6 @@ msg_display_name_saved	दिसणारे नाव जतन केले �
 msg_no_log_lines	अजून कोणताही लॉग नाही.
 msg_alternate_path	GhalBol पर्यंत पोहोचण्यासाठी पर्यायी मार्ग वापरत आहे.
 msg_no_network	नेटवर्क नाही — डिव्हाइस ऑनलाइन होईपर्यंत संदेश रांगेत राहतील.
-msg_network_blocked_locally	हे नेटवर्क स्थानिक पातळीवर अडवलेले दिसते (Wi‑Fi लॉगिन किंवा DNS). संदेश रांगेत राहतील.
-msg_hosts_blocked	या नेटवर्कवर GhalBol सर्व्हर अडवलेले दिसतात. Tor उपलब्ध असल्यास पर्यायी मार्ग वापरून पाहत आहे.
 msg_queued_until_online	ऑनलाइन होईपर्यंत रांगेत
 msg_banner_incoming	येणारा कॉल · {name}
 msg_banner_calling	{name} यांना कॉल करत आहे…

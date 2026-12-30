@@ -334,8 +334,6 @@ msg_display_name_saved	ꯎꯠꯄ ꯃꯃꯤꯡ ꯊꯃꯂꯦ — ꯑꯅꯧꯕ ꯏ�
 msg_no_log_lines	ꯂꯣꯒ ꯑꯃꯠꯇ ꯂꯩꯗ꯭ꯔꯤ꯫
 msg_alternate_path	GhalBol ꯗ ꯌꯧꯅꯕ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
 msg_no_network	ꯅꯦꯠꯋꯥꯔꯛ ꯂꯩꯇꯦ — ꯗꯤꯚꯥꯏꯁ ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ꯫
-msg_network_blocked_locally	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤ ꯃꯐꯝ ꯑꯁꯤꯗꯃꯛ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ (Wi‑Fi ꯂꯣꯒꯏꯟ ꯅꯠꯇ꯭ꯔꯒ DNS)꯫ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ꯫
-msg_hosts_blocked	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤꯗ GhalBol ꯍꯣꯁ꯭ꯠꯁꯤꯡ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ꯫ Tor ꯂꯩꯔꯕꯗꯤ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯍꯣꯠꯅꯒꯅꯤ꯫
 msg_queued_until_online	ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯤ
 msg_banner_incoming	ꯂꯥꯛꯂꯤꯕ ꯀꯣꯜ · {name}
 msg_banner_calling	{name} ꯕꯨ ꯀꯣꯜ ꯇꯧꯔꯤ…

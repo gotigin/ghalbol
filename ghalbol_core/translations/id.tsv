@@ -316,8 +316,6 @@ msg_display_name_saved	Nama tampilan disimpan — undangan baru menyertakannya
 msg_no_log_lines	Belum ada baris log.
 msg_alternate_path	Memakai jalur alternatif untuk menjangkau GhalBol.
 msg_no_network	Tidak ada jaringan — pesan tetap dalam antrean sampai perangkat online.
-msg_network_blocked_locally	Jaringan ini tampaknya diblokir secara lokal (login Wi‑Fi atau DNS). Pesan tetap dalam antrean.
-msg_hosts_blocked	Server GhalBol tampaknya diblokir di jaringan ini. Mencoba jalur alternatif jika Tor tersedia.
 msg_queued_until_online	Dalam antrean sampai online
 msg_banner_incoming	Panggilan masuk · {name}
 msg_banner_calling	Menelepon {name}…

@@ -334,8 +334,6 @@ msg_display_name_saved	표시 이름을 저장했습니다 — 새 초대에 포
 msg_no_log_lines	아직 로그가 없습니다.
 msg_alternate_path	다른 경로로 GhalBol에 연결하고 있습니다.
 msg_no_network	네트워크 없음 — 기기가 온라인 상태가 될 때까지 메시지는 대기열에 남습니다.
-msg_network_blocked_locally	이 네트워크가 로컬에서 차단된 것 같습니다(Wi‑Fi 로그인 또는 DNS). 메시지는 대기열에 남습니다.
-msg_hosts_blocked	이 네트워크에서 GhalBol 서버가 차단된 것 같습니다. Tor를 사용할 수 있으면 다른 경로를 시도합니다.
 msg_queued_until_online	온라인이 될 때까지 대기 중
 msg_banner_incoming	수신 전화 · {name}
 msg_banner_calling	{name} 님에게 거는 중…

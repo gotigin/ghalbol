@@ -47,6 +47,14 @@ Same workspace pattern as Kumkaj: **brand + independent products**, with **copy-
 
 Do not rename protocol strings, Noise info, on-disk folder names, or the `ghalbol://` scheme to match the spelling of the brand. See `AGENTS.md`.
 
+## How GhalBol speaks in public
+
+For store pages, release notes, the website and posts:
+
+- Say what GhalBol does for the two people who use it. GhalBol is for people and against nobody
+- Name no countries, authorities, organisations or other apps, and compare with none. A name that people need in order to use the app is fine, such as "your own Google backup" or the system it runs on
+- Say "made to stay connected", not how or against what. The privacy policy, the terms and the stores' data forms are the exception: they stay complete and exact
+
 ## Workspace layout
 
 ```

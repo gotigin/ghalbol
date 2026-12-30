@@ -99,7 +99,7 @@ The first submission cannot be automated, and only a person may accept the agree
 > - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
 > - Chats are kept encrypted on your computer and open with your password
 > - "Hide my address": your contacts never see your internet address
-> - If a network blocks GhalBol, the app looks for another way by itself, through Tor if need be. That makes it very, very hard to block
+> - Made to stay connected: if the usual way to our servers fails, the app looks for another one by itself. Our privacy page explains how
 >
 > Everything a chat needs
 > - Replies, reactions with any emoji, pinned messages, and delivered and read marks

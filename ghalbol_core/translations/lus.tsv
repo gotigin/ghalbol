@@ -334,8 +334,6 @@ msg_display_name_saved	Hming lantir dah tha a ni — sawmna tharah a tel ang
 msg_no_log_lines	Log a la awm lo.
 msg_alternate_path	GhalBol thlen nan kawng dang hman mek.
 msg_no_network	Network a awm lo — device online a nih hma loh chu thuchah an nghak ang.
-msg_network_blocked_locally	He network hi hetah khap a ang (Wi‑Fi login emaw DNS). Thuchah an nghak ang.
-msg_hosts_blocked	He network-ah GhalBol host te khap an ang. Tor a awm chuan kawng dang hman tum a ni.
 msg_queued_until_online	Online a nih hma loh chu a nghak
 msg_banner_incoming	Call lo lut · {name}
 msg_banner_calling	{name} call mek…

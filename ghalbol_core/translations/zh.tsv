@@ -334,8 +334,6 @@ msg_display_name_saved	已保存显示名称 — 新的邀请将包含此名称
 msg_no_log_lines	还没有日志。
 msg_alternate_path	正在使用备用线路连接 GhalBol。
 msg_no_network	没有网络 — 消息会排队，直到设备联网。
-msg_network_blocked_locally	此网络似乎在本地受到限制（Wi‑Fi 登录或 DNS）。消息会继续排队。
-msg_hosts_blocked	GhalBol 的服务器在此网络上似乎被屏蔽。如果 Tor 可用，将尝试备用线路。
 msg_queued_until_online	排队中，联网后发送
 msg_banner_incoming	来电 · {name}
 msg_banner_calling	正在呼叫 {name}…

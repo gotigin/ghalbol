@@ -334,8 +334,6 @@ msg_display_name_saved	ບັນທຶກ​ຊື່​ທີ່​ສະແດ
 msg_no_log_lines	ຍັງ​ບໍ່​ມີ​ບັນທຶກ
 msg_alternate_path	ກຳລັງ​ໃຊ້​ເສັ້ນທາງ​ສຳຮອງ​ເພື່ອ​ເຊື່ອມຕໍ່ GhalBol
 msg_no_network	ບໍ່​ມີ​ເຄືອຂ່າຍ — ຂໍ້ຄວາມ​ຈະ​ລໍ​ໃນ​ຄິວ​ຈົນ​ກວ່າ​ອຸປະກອນ​ຈະ​ອອນລາຍ
-msg_network_blocked_locally	ເຄືອຂ່າຍ​ນີ້​ເບິ່ງ​ຄື​ຖືກ​ບລັອກ​ໃນ​ທ້ອງຖິ່ນ (ການ​ເຂົ້າ​ສູ່​ລະບົບ Wi‑Fi ຫຼື DNS) ຂໍ້ຄວາມ​ຈະ​ລໍ​ໃນ​ຄິວ
-msg_hosts_blocked	ໂຮສ GhalBol ເບິ່ງ​ຄື​ຖືກ​ບລັອກ​ໃນ​ເຄືອຂ່າຍ​ນີ້ ກຳລັງ​ລອງ​ເສັ້ນທາງ​ສຳຮອງ​ຖ້າ​ມີ Tor
 msg_queued_until_online	ລໍ​ໃນ​ຄິວ​ຈົນ​ກວ່າ​ຈະ​ອອນລາຍ
 msg_banner_incoming	ສາຍ​ເຂົ້າ · {name}
 msg_banner_calling	ກຳລັງ​ໂທ​ຫາ {name}…

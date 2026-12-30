@@ -316,8 +316,6 @@ msg_display_name_saved	Anzeigename gespeichert — neue Einladungen enthalten ih
 msg_no_log_lines	Noch keine Protokollzeilen.
 msg_alternate_path	GhalBol wird über einen alternativen Weg erreicht.
 msg_no_network	Kein Netzwerk — Nachrichten warten, bis das Gerät online ist.
-msg_network_blocked_locally	Dieses Netzwerk scheint lokal gesperrt zu sein (WLAN-Anmeldung oder DNS). Nachrichten warten in der Warteschlange.
-msg_hosts_blocked	GhalBol-Server scheinen in diesem Netzwerk gesperrt zu sein. Ein alternativer Weg wird versucht, falls Tor verfügbar ist.
 msg_queued_until_online	Wartet, bis eine Verbindung besteht
 msg_banner_incoming	Eingehender Anruf · {name}
 msg_banner_calling	{name} wird angerufen…

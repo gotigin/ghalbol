@@ -334,8 +334,6 @@ msg_display_name_saved	Името за прикажување е зачуван�
 msg_no_log_lines	Дневникот сè уште е празен.
 msg_alternate_path	Се користи алтернативен пат до мрежата GhalBol.
 msg_no_network	Нема мрежа — пораките чекаат во редица додека уредот не се поврзе.
-msg_network_blocked_locally	Оваа мрежа изгледа локално блокирана (најава на Wi‑Fi или DNS). Пораките чекаат во редица.
-msg_hosts_blocked	Серверите на GhalBol изгледаат блокирани на оваа мрежа. Се обидува алтернативен пат ако Tor е достапен.
 msg_queued_until_online	Во редица додека не се поврзете
 msg_banner_incoming	Дојдовен повик · {name}
 msg_banner_calling	Се повикува {name}…

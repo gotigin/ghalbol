@@ -316,8 +316,6 @@ msg_display_name_saved	Nome visualizzato salvato — i nuovi inviti lo includono
 msg_no_log_lines	Ancora nessuna riga di log.
 msg_alternate_path	GhalBol viene raggiunto tramite un percorso alternativo.
 msg_no_network	Nessuna rete — i messaggi restano in coda finché il dispositivo non è online.
-msg_network_blocked_locally	Questa rete sembra bloccata localmente (accesso Wi‑Fi o DNS). I messaggi restano in coda.
-msg_hosts_blocked	I server di GhalBol sembrano bloccati su questa rete. Si prova un percorso alternativo se Tor è disponibile.
 msg_queued_until_online	In coda finché non torni online
 msg_banner_incoming	Chiamata in arrivo · {name}
 msg_banner_calling	Chiamata a {name}…

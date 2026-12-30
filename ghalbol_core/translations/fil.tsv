@@ -316,8 +316,6 @@ msg_display_name_saved	Na-save ang pangalang ipinapakita — kasama na ito sa mg
 msg_no_log_lines	Wala pang linya ng log.
 msg_alternate_path	Gumagamit ng ibang daan para maabot ang GhalBol.
 msg_no_network	Walang network — nakapila ang mga mensahe hanggang mag-online ang device.
-msg_network_blocked_locally	Mukhang naka-block ang network na ito sa lokal (Wi‑Fi login o DNS). Nakapila ang mga mensahe.
-msg_hosts_blocked	Mukhang naka-block ang mga server ng GhalBol sa network na ito. Susubok ng ibang daan kung available ang Tor.
 msg_queued_until_online	Nakapila hanggang mag-online
 msg_banner_incoming	Papasok na tawag · {name}
 msg_banner_calling	Tinatawagan si {name}…

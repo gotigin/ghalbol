@@ -334,8 +334,6 @@ msg_display_name_saved	Ime za prikaz sačuvano — nove pozivnice ga sadrže
 msg_no_log_lines	Zapisnik je još prazan.
 msg_alternate_path	Koristi se zamjenski put do mreže GhalBol.
 msg_no_network	Nema mreže — poruke ostaju u redu dok uređaj ne bude na mreži.
-msg_network_blocked_locally	Čini se da je ova mreža lokalno blokirana (prijava na Wi‑Fi ili DNS). Poruke ostaju u redu.
-msg_hosts_blocked	Čini se da su serveri GhalBol blokirani na ovoj mreži. Pokušava se zamjenski put ako je Tor dostupan.
 msg_queued_until_online	U redu dok ne budete na mreži
 msg_banner_incoming	Dolazni poziv · {name}
 msg_banner_calling	Pozivanje: {name}…

@@ -316,8 +316,6 @@ msg_display_name_saved	প্রদর্শিত নাম সেভ হয়
 msg_no_log_lines	এখনও কোনো লগ নেই।
 msg_alternate_path	GhalBol-এ পৌঁছাতে বিকল্প পথ ব্যবহার করা হচ্ছে।
 msg_no_network	নেটওয়ার্ক নেই — ডিভাইস অনলাইন না হওয়া পর্যন্ত মেসেজ সারিতে থাকবে।
-msg_network_blocked_locally	এই নেটওয়ার্ক স্থানীয়ভাবে আটকানো মনে হচ্ছে (ওয়াই-ফাই লগইন বা DNS)। মেসেজ সারিতে থাকবে।
-msg_hosts_blocked	এই নেটওয়ার্কে GhalBol-এর সার্ভার আটকানো মনে হচ্ছে। Tor থাকলে বিকল্প পথে চেষ্টা করা হচ্ছে।
 msg_queued_until_online	অনলাইন না হওয়া পর্যন্ত সারিতে
 msg_banner_incoming	ইনকামিং কল · {name}
 msg_banner_calling	{name}-কে কল করা হচ্ছে…

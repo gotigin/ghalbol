@@ -316,8 +316,6 @@ msg_display_name_saved	Ім’я збережено — воно буде в н�
 msg_no_log_lines	У журналі ще немає записів.
 msg_alternate_path	Використовується обхідний шлях до GhalBol.
 msg_no_network	Немає мережі — повідомлення чекають у черзі, доки пристрій не з’явиться в мережі.
-msg_network_blocked_locally	Схоже, цю мережу заблоковано локально (вхід у Wi‑Fi або DNS). Повідомлення чекають у черзі.
-msg_hosts_blocked	Схоже, сервери GhalBol заблоковано в цій мережі. Пробуємо обхідний шлях, якщо доступний Tor.
 msg_queued_until_online	У черзі до підключення до мережі
 msg_banner_incoming	Вхідний дзвінок · {name}
 msg_banner_calling	Виклик: {name}…

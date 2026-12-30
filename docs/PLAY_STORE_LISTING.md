@@ -21,7 +21,7 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
 - Chats are kept encrypted on your device and open with your password, or your fingerprint if you like
 - "Hide my address": with this switch on, your contacts never see your internet address
-- If a network blocks GhalBol, the app looks for another way by itself, through Tor if need be. That makes it very, very hard to block
+- Made to stay connected: if the usual way to our servers fails, the app looks for another one by itself. Our privacy page explains how
 
 **Everything a chat needs**
 - Replies, reactions with any emoji, pinned messages, and delivered and read marks
@@ -73,35 +73,17 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Website: `https://ghalbol.com`
 - Email: support@gotigin.com
 
-## Release notes (v1.2.2 build 16)
+## Release notes (the version after 1.2.2)
 
-At most 500 characters. They repeat the main points of 1.2.1, because many people update straight from 1.1.1.
+At most 500 characters. They repeat the main points since 1.2, because many people update straight from 1.1.1. The notes of 1.2.1 and 1.2.2 are on Google Play.
 
-GhalBol 1.2.2:
-- Fixed: tapping a notification opens the chat it is about
-
-Also new since version 1.2:
-- If a network blocks GhalBol, it finds another way by itself: very, very hard to block
+- Fixed: a message that comes in during a call, or while you are on another page, gives a notification
+- Tapping a notification opens the chat it is about
+- Made to stay connected: if the usual way to our servers fails, the app looks for another one by itself
 - Calls ring also when GhalBol is closed. Swipe or tap to answer, then add video
-- Voice calls start at your ear, and you hear the other phone ringing
 - Louder voice messages
 - Choose when to ask for your password
 - Starts in your phone's language
-
-## Release notes (v1.2.1 build 15)
-
-At most 500 characters. They cover everything since 1.1.1, because 1.2.0 was never on Google Play.
-
-GhalBol 1.2.1:
-- If a network blocks GhalBol, it finds another way by itself: very, very hard to block
-- Calls ring also when GhalBol is closed. Swipe or tap to answer, then add video
-- Voice calls start at your ear, and you hear the other phone ringing
-- Video calls start and recover more reliably
-- Louder voice messages
-- Choose when to ask for your password
-- Save your private key, take your contacts to a new account
-- Starts in your phone's language
-- Fixed: the app could freeze or close
 
 ## Release notes (v1.1.1 build 12)
 

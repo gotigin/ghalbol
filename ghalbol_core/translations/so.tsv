@@ -334,8 +334,6 @@ msg_display_name_saved	Magaca muuqda waa la kaydiyay — casuumadaha cusubi way 
 msg_no_log_lines	Weli diiwaan ma jiro.
 msg_alternate_path	Waxaa la isticmaalayaa waddo kale oo lagu gaaro GhalBol.
 msg_no_network	Shabakad ma jirto — fariimuhu way sugayaan ilaa qalabku internet helo.
-msg_network_blocked_locally	Shabakaddan waxay u muuqataa mid gudaha laga xannibay (gelitaanka Wi‑Fi ama DNS). Fariimuhu way sugayaan.
-msg_hosts_blocked	Serverada GhalBol waxay u muuqdaan kuwo shabakaddan laga xannibay. Waddo kale ayaa la isku dayayaa haddii Tor la heli karo.
 msg_queued_until_online	Waa sugaysaa ilaa internet la helo
 msg_banner_incoming	Wicitaan soo galaya · {name}
 msg_banner_calling	Waa la wacayaa {name}…

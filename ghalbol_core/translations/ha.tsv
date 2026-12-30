@@ -334,8 +334,6 @@ msg_display_name_saved	An ajiye sunan nuni — sababbin gayyata za su ƙunshe sh
 msg_no_log_lines	Babu bayanai tukuna.
 msg_alternate_path	Ana amfani da wata hanya dabam don isa ga GhalBol.
 msg_no_network	Babu hanyar sadarwa — saƙonni suna jira a layi har na'urar ta shiga yanar gizo.
-msg_network_blocked_locally	Wannan hanyar sadarwa kamar an toshe ta a nan (shiga Wi‑Fi ko DNS). Saƙonni suna jira a layi.
-msg_hosts_blocked	Sabobin GhalBol kamar an toshe su a wannan hanyar sadarwa. Ana gwada wata hanya dabam idan Tor yana samuwa.
 msg_queued_until_online	Yana jira har a dawo kan layi
 msg_banner_incoming	Kira mai shigowa · {name}
 msg_banner_calling	Ana kiran {name}…

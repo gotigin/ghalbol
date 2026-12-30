@@ -316,8 +316,6 @@ msg_display_name_saved	देखावे वाला नाम सहेजल
 msg_no_log_lines	अबहीं कवनो लॉग नइखे।
 msg_alternate_path	GhalBol तक पहुँचे खातिर दोसर रास्ता इस्तेमाल हो रहल बा।
 msg_no_network	नेटवर्क नइखे — डिवाइस ऑनलाइन होखे तक संदेश कतार में रही।
-msg_network_blocked_locally	ई नेटवर्क इहें रुकल लागत बा (Wi‑Fi लॉगिन भा DNS)। संदेश कतार में रही।
-msg_hosts_blocked	एह नेटवर्क पर GhalBol के सर्वर रुकल लागत बा। Tor मिली त दोसर रास्ता आजमावल जाई।
 msg_queued_until_online	ऑनलाइन होखे तक कतार में
 msg_banner_incoming	आवत कॉल · {name}
 msg_banner_calling	{name} के कॉल लाग रहल बा…

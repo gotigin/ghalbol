@@ -334,8 +334,6 @@ msg_display_name_saved	देखिने नाम सेभ भयो — न�
 msg_no_log_lines	अहिलेसम्म कुनै लग छैन।
 msg_alternate_path	GhalBol सम्म पुग्न वैकल्पिक बाटो प्रयोग हुँदैछ।
 msg_no_network	नेटवर्क छैन — उपकरण अनलाइन नभएसम्म सन्देश लाइनमा रहन्छन्।
-msg_network_blocked_locally	यो नेटवर्क स्थानीय रूपमा रोकिएको देखिन्छ (Wi‑Fi लगइन वा DNS)। सन्देश लाइनमा रहन्छन्।
-msg_hosts_blocked	यो नेटवर्कमा GhalBol सर्भरहरू रोकिएका देखिन्छन्। Tor उपलब्ध भए वैकल्पिक बाटो प्रयास गर्दैछ।
 msg_queued_until_online	अनलाइन नभएसम्म लाइनमा
 msg_banner_incoming	आउँदै गरेको कल · {name}
 msg_banner_calling	{name} लाई कल गर्दै…

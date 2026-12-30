@@ -335,8 +335,6 @@ msg_display_name_saved	Display name saved — new invitations include it
 msg_no_log_lines	No log lines yet.
 msg_alternate_path	Using an alternate path to reach GhalBol.
 msg_no_network	No network — messages stay queued until the device is online.
-msg_network_blocked_locally	This network looks blocked locally (Wi‑Fi login or DNS). Messages stay queued.
-msg_hosts_blocked	GhalBol hosts look blocked on this network. Trying an alternate path if Tor is available.
 msg_queued_until_online	Queued until online
 msg_banner_incoming	Incoming call · {name}
 msg_banner_calling	Calling {name}…

@@ -334,8 +334,6 @@ msg_display_name_saved	Nome visible gardado — os convites novos inclúeno
 msg_no_log_lines	Aínda non hai liñas no rexistro.
 msg_alternate_path	Usando un camiño alternativo para chegar a GhalBol.
 msg_no_network	Sen rede — as mensaxes quedan en cola ata que o dispositivo estea en liña.
-msg_network_blocked_locally	Esta rede parece bloqueada localmente (inicio de sesión da Wi‑Fi ou DNS). As mensaxes quedan en cola.
-msg_hosts_blocked	Os servidores de GhalBol parecen bloqueados nesta rede. Probando un camiño alternativo se Tor está dispoñible.
 msg_queued_until_online	En cola ata estar en liña
 msg_banner_incoming	Chamada entrante · {name}
 msg_banner_calling	Chamando a {name}…

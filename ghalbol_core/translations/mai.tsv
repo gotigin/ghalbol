@@ -334,8 +334,6 @@ msg_display_name_saved	देखाइ देबए बला नाम सह�
 msg_no_log_lines	एखन धरि कोनो लॉग नहि।
 msg_alternate_path	GhalBol धरि पहुँचबाक लेल दोसर रस्ता उपयोग भऽ रहल अछि।
 msg_no_network	नेटवर्क नहि अछि — डिवाइस ऑनलाइन हेबा धरि संदेश कतारमे रहत।
-msg_network_blocked_locally	ई नेटवर्क स्थानीय रूपसँ रोकल बुझाइत अछि (Wi‑Fi लॉगिन वा DNS)। संदेश कतारमे रहत।
-msg_hosts_blocked	एहि नेटवर्कपर GhalBol सर्वर रोकल बुझाइत अछि। Tor उपलब्ध हो तँ दोसर रस्ता आजमाओल जा रहल अछि।
 msg_queued_until_online	ऑनलाइन हेबा धरि कतारमे
 msg_banner_incoming	आबि रहल कॉल · {name}
 msg_banner_calling	{name} केँ कॉल भऽ रहल अछि…

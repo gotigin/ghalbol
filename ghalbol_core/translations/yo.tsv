@@ -334,8 +334,6 @@ msg_display_name_saved	A ti fi orúkọ ìfihàn pamọ́ — àwọn ìfiwépè
 msg_no_log_lines	Kò sí àkọsílẹ̀ síbẹ̀.
 msg_alternate_path	Ó ń lo ọ̀nà mìíràn láti dé GhalBol.
 msg_no_network	Kò sí nẹ́tíwọ́ọ̀kì — àtẹ̀jíṣẹ́ wà ní ìlà ìdúró títí ẹ̀rọ yóò fi wà lórí ayélujára.
-msg_network_blocked_locally	Ó dàbí pé a dènà nẹ́tíwọ́ọ̀kì yìí níbí (ìwọlé Wi‑Fi tàbí DNS). Àtẹ̀jíṣẹ́ wà ní ìlà ìdúró.
-msg_hosts_blocked	Ó dàbí pé a dènà àwọn sáfà GhalBol lórí nẹ́tíwọ́ọ̀kì yìí. Ó ń gbìyànjú ọ̀nà mìíràn bí Tor bá wà.
 msg_queued_until_online	Ní ìlà ìdúró títí ayélujára yóò fi dé
 msg_banner_incoming	Ìpè tó ń wọlé · {name}
 msg_banner_calling	Ó ń pe {name}…

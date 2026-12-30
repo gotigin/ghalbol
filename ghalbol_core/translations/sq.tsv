@@ -334,8 +334,6 @@ msg_display_name_saved	Emri i shfaqur u ruajt — ftesat e reja e përfshijnë
 msg_no_log_lines	Ende pa rreshta në regjistër.
 msg_alternate_path	Po përdoret një rrugë alternative për të arritur GhalBol.
 msg_no_network	Pa rrjet — mesazhet mbeten në radhë derisa pajisja të lidhet.
-msg_network_blocked_locally	Ky rrjet duket i bllokuar lokalisht (hyrje në Wi‑Fi ose DNS). Mesazhet mbeten në radhë.
-msg_hosts_blocked	Serverët e GhalBol duken të bllokuar në këtë rrjet. Po provohet një rrugë alternative nëse Tor është i disponueshëm.
 msg_queued_until_online	Në radhë derisa të lidhet
 msg_banner_incoming	Thirrje hyrëse · {name}
 msg_banner_calling	Po telefonohet {name}…

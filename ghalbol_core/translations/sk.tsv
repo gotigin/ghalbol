@@ -334,8 +334,6 @@ msg_display_name_saved	Zobrazované meno uložené — nové pozvánky ho budú 
 msg_no_log_lines	Zatiaľ žiadne záznamy v denníku.
 msg_alternate_path	K GhalBol sa pripájame inou cestou.
 msg_no_network	Žiadna sieť — správy čakajú v poradí, kým zariadenie nebude online.
-msg_network_blocked_locally	Táto sieť vyzerá lokálne blokovaná (prihlásenie do Wi‑Fi alebo DNS). Správy čakajú v poradí.
-msg_hosts_blocked	Servery GhalBol vyzerajú v tejto sieti blokované. Skúšame inú cestu, ak je k dispozícii Tor.
 msg_queued_until_online	V poradí do pripojenia
 msg_banner_incoming	Prichádzajúci hovor · {name}
 msg_banner_calling	Volanie: {name}…

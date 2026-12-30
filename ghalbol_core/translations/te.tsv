@@ -316,8 +316,6 @@ msg_display_name_saved	ప్రదర్శన పేరు సేవ్ అయ
 msg_no_log_lines	ఇంకా లాగ్ లైన్లు లేవు.
 msg_alternate_path	GhalBol ను చేరుకోవడానికి ప్రత్యామ్నాయ మార్గం వాడుతోంది.
 msg_no_network	నెట్‌వర్క్ లేదు — పరికరం ఆన్‌లైన్ అయ్యే వరకు సందేశాలు వరుసలో ఉంటాయి.
-msg_network_blocked_locally	ఈ నెట్‌వర్క్ స్థానికంగా బ్లాక్ అయినట్లుంది (వై-ఫై లాగిన్ లేదా DNS). సందేశాలు వరుసలో ఉంటాయి.
-msg_hosts_blocked	ఈ నెట్‌వర్క్‌లో GhalBol సర్వర్లు బ్లాక్ అయినట్లున్నాయి. Tor అందుబాటులో ఉంటే ప్రత్యామ్నాయ మార్గం ప్రయత్నిస్తోంది.
 msg_queued_until_online	ఆన్‌లైన్ అయ్యే వరకు వరుసలో ఉంది
 msg_banner_incoming	ఇన్‌కమింగ్ కాల్ · {name}
 msg_banner_calling	{name} కు కాల్ చేస్తోంది…

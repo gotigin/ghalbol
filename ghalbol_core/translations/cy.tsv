@@ -316,8 +316,6 @@ msg_display_name_saved	Enw dangos wedi'i gadw — bydd gwahoddiadau newydd yn ei
 msg_no_log_lines	Dim llinellau log eto.
 msg_alternate_path	Yn defnyddio llwybr arall i gyrraedd GhalBol.
 msg_no_network	Dim rhwydwaith — mae negeseuon yn aros yn y ciw nes bod y ddyfais ar-lein.
-msg_network_blocked_locally	Mae'n edrych fel bod y rhwydwaith hwn wedi'i rwystro'n lleol (mewngofnodi Wi‑Fi neu DNS). Mae negeseuon yn aros yn y ciw.
-msg_hosts_blocked	Mae'n edrych fel bod gweinyddion GhalBol wedi'u rhwystro ar y rhwydwaith hwn. Yn rhoi cynnig ar lwybr arall os yw Tor ar gael.
 msg_queued_until_online	Yn y ciw nes bod ar-lein
 msg_banner_incoming	Galwad i mewn · {name}
 msg_banner_calling	Yn galw {name}…
