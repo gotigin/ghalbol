@@ -169,7 +169,7 @@ if [[ "$MODE" == "run" ]]; then
   fi
 fi
 
-# The fonts go into the package packed (tools/font-pack): the same fonts, about 7 MB less to download.
+# The fonts go into the package packed (tools/font-pack): the same fonts, 7 MB less to download.
 export MAKEPAD_PACKED_FONTS="$ROOT/target/packed-fonts"
 cargo run --release -q -p ghalbol_font_pack -- "$MAKEPAD_PACKED_FONTS" \
   "makepad_widgets=$MAKEPAD_SRC/widgets" "ghalbol_app=$ROOT/apps/ghalbol"
