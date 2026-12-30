@@ -68,6 +68,11 @@ save_status	Status dah tha
 speaker	Speaker hawng
 speaker_off	Speaker khar
 call_direct	Direct
+call_by_server	Kan server atangin
+call_by_hidden_route	Kawng thup
+call_direct_about	Aw leh video te chu device pakhat atangin a dang ah direct in a kal.
+call_by_server_about	Call te chu kan server atangin a kal a, chuvangin a muang deuh thei. Encrypt-in an awm reng.
+call_by_hidden_route_about	Call te chu kawng thup leh kan server atangin a kal a, chuvangin a muang deuh thei. Encrypt-in an awm reng.
 press_back_again_exit	Chhuak turin Kir hmet leh rawh
 added	Contact telh a ni
 saved_prefix	Dah tha a ni

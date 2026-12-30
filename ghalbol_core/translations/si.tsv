@@ -68,6 +68,11 @@ save_status	තත්ත්වය සුරකින්න
 speaker	ස්පීකරය
 speaker_off	ස්පීකරය අක්‍රියයි
 call_direct	සෘජු
+call_by_server	අපගේ සේවාදායකය හරහා
+call_by_hidden_route	සැඟවුණු මාර්ගය
+call_direct_about	හඬ සහ වීඩියෝව එක් උපාංගයකින් අනෙකට කෙළින්ම යයි.
+call_by_server_about	ඇමතුම් අපගේ සේවාදායකය හරහා යන බැවින් මන්දගාමී විය හැක. ඒවා සංකේතනය වී පවතී.
+call_by_hidden_route_about	ඇමතුම් සැඟවුණු මාර්ගයකින් අපගේ සේවාදායකය හරහා යන බැවින් මන්දගාමී විය හැක. ඒවා සංකේතනය වී පවතී.
 press_back_again_exit	පිටවීමට නැවත ආපසු බොත්තම ඔබන්න
 added	සම්බන්ධතාව එක් කළා
 saved_prefix	සුරැකිණි

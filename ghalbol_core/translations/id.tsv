@@ -64,6 +64,11 @@ save_status	Simpan status
 speaker	Speaker
 speaker_off	Speaker mati
 call_direct	Langsung
+call_by_server	Lewat server kami
+call_by_hidden_route	Jalur tersembunyi
+call_direct_about	Suara dan video langsung dari perangkat ke perangkat.
+call_by_server_about	Panggilan melewati server kami sehingga mungkin lebih lambat. Panggilan tetap terenkripsi.
+call_by_hidden_route_about	Panggilan melewati jalur tersembunyi dan server kami sehingga mungkin lebih lambat. Panggilan tetap terenkripsi.
 press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
 added	Kontak ditambahkan
 saved_prefix	Disimpan

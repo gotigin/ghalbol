@@ -68,6 +68,11 @@ save_status	Pynsah status
 speaker	Ka speaker
 speaker_off	Speaker la pyniap
 call_direct	Beit
+call_by_server	Lyngba ka server jong ngi
+call_by_hidden_route	Ka lynti ba buhrieh
+call_direct_about	Ka sur bad ka video ki leit beit na kawei ka device sha kawei pat.
+call_by_server_about	Ki khot ki leit lyngba ka server jong ngi, kumta ki lah ban suki. Ki dang sah kiba la encrypt.
+call_by_hidden_route_about	Ki khot ki leit da ka lynti ba buhrieh lyngba ka server jong ngi, kumta ki lah ban suki. Ki dang sah kiba la encrypt.
 press_back_again_exit	Nion Phai biang ban mih
 added	La pyndap ia ka kontak
 saved_prefix	La pynsah

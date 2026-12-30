@@ -27,6 +27,8 @@ script_mod! {
 
 /// Room of one emoji; a finger needs about this much.
 const CELL: f64 = 42.0;
+/// The page with all emoji is never higher than this part of the screen (`emoji_scroll`).
+const MOST_OF_SCREEN: f64 = 0.6;
 /// The newest that the font of the app can draw.
 const NEWEST: (u32, u32) = (16, 0);
 
@@ -148,13 +150,16 @@ impl Widget for EmojiGrid {
         let (columns, cell) = self.columns(width);
         let rows = self.shown.len().div_ceil(columns);
         let walk = Walk { height: Size::Fixed(rows as f64 * CELL), ..walk };
+        // What is scrolled past the upper edge of the page. The page itself can still move down once
+        // the rest of the screen is laid out, so only its own edges say what will be seen.
+        let top = cx.turtle().origin_unscrolled().y;
         cx.begin_turtle(walk, Layout::default());
         let from = cx.turtle().rect().pos;
-        let screen = cx.current_pass_size().y;
+        let bottom = top + cx.current_pass_size().y * MOST_OF_SCREEN;
         for (index, emoji) in self.shown.iter().enumerate() {
             let pos = from + dvec2((index % columns) as f64 * cell, (index / columns) as f64 * CELL);
             // Each new picture costs time and memory on the graphics chip.
-            if pos.y > screen || pos.y + CELL < 0.0 {
+            if pos.y > bottom || pos.y + CELL < top {
                 continue;
             }
             if self.kinds && index == self.kind {

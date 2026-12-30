@@ -68,6 +68,11 @@ save_status	Сачувај статус
 speaker	Звучник
 speaker_off	Звучник искључен
 call_direct	Директно
+call_by_server	Преко нашег сервера
+call_by_hidden_route	Скривени пут
+call_direct_about	Глас и видео иду право са уређаја на уређај.
+call_by_server_about	Позиви иду преко нашег сервера, па могу бити спорији. Остају шифровани.
+call_by_hidden_route_about	Позиви иду скривеним путем преко нашег сервера, па могу бити спорији. Остају шифровани.
 press_back_again_exit	Поново притисните Назад за излаз
 added	Контакт додат
 saved_prefix	Сачувано

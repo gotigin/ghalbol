@@ -64,6 +64,11 @@ save_status	Desa l'estat
 speaker	Altaveu
 speaker_off	Altaveu desactivat
 call_direct	Directe
+call_by_server	Pel nostre servidor
+call_by_hidden_route	Ruta oculta
+call_direct_about	La veu i el vídeo van directament de dispositiu a dispositiu.
+call_by_server_about	Les trucades passen pel nostre servidor i poden ser més lentes. Continuen xifrades.
+call_by_hidden_route_about	Les trucades passen pel nostre servidor per una ruta oculta i poden ser més lentes. Continuen xifrades.
 press_back_again_exit	Torna a prémer Enrere per sortir
 added	Contacte afegit
 saved_prefix	Desat

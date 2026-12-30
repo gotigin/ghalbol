@@ -64,6 +64,11 @@ save_status	স্ট্যাটাস সেভ করুন
 speaker	স্পিকার
 speaker_off	স্পিকার বন্ধ
 call_direct	সরাসরি
+call_by_server	আমাদের সার্ভার দিয়ে
+call_by_hidden_route	গোপন পথ
+call_direct_about	কথা ও ভিডিও সরাসরি এক ডিভাইস থেকে অন্য ডিভাইসে যায়।
+call_by_server_about	কল আমাদের সার্ভারের মাধ্যমে যায়, তাই ধীর হতে পারে। সেগুলি এনক্রিপ্টেড থাকে।
+call_by_hidden_route_about	কল গোপন পথে আমাদের সার্ভারের মাধ্যমে যায়, তাই ধীর হতে পারে। সেগুলি এনক্রিপ্টেড থাকে।
 press_back_again_exit	বেরোতে আবার «ফিরে যান» চাপুন
 added	পরিচিতি যোগ হয়েছে
 saved_prefix	সেভ হয়েছে

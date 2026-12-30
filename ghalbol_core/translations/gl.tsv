@@ -68,6 +68,11 @@ save_status	Gardar estado
 speaker	Altofalante
 speaker_off	Altofalante apagado
 call_direct	Directo
+call_by_server	Polo noso servidor
+call_by_hidden_route	Ruta oculta
+call_direct_about	A voz e o vídeo van directamente dun dispositivo a outro.
+call_by_server_about	As chamadas pasan polo noso servidor e poden ser máis lentas. Seguen cifradas.
+call_by_hidden_route_about	As chamadas pasan polo noso servidor por unha ruta oculta e poden ser máis lentas. Seguen cifradas.
 press_back_again_exit	Preme Atrás outra vez para saír
 added	Contacto engadido
 saved_prefix	Gardado

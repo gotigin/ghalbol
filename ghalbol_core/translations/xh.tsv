@@ -68,6 +68,11 @@ save_status	Gcina imeko
 speaker	Isandisi-lizwi
 speaker_off	Isandisi-lizwi sicinyiwe
 call_direct	Ngqo
+call_by_server	Ngeseva yethu
+call_by_hidden_route	Indlela efihliweyo
+call_direct_about	Ilizwi nevidiyo zihamba ngqo ukusuka kwisixhobo ukuya kwesinye.
+call_by_server_about	Iminxeba ihamba ngeseva yethu, ngoko isenokucotha. Ihlala ifihliwe ngekhowudi.
+call_by_hidden_route_about	Iminxeba ihamba ngendlela efihliweyo nangeseva yethu, ngoko isenokucotha. Ihlala ifihliwe ngekhowudi.
 press_back_again_exit	Cofa Emva kwakhona ukuze uphume
 added	Umqhagamshelwano wongeziwe
 saved_prefix	Kugciniwe

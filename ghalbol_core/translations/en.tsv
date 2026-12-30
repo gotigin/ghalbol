@@ -69,6 +69,11 @@ save_status	Save status
 speaker	Speaker
 speaker_off	Speaker off
 call_direct	Direct
+call_by_server	Through our server
+call_by_hidden_route	Hidden route
+call_direct_about	Voice and video go straight from device to device.
+call_by_server_about	Calls go through our server, so they may be slower. They stay encrypted.
+call_by_hidden_route_about	Calls take a hidden route through our server, so they may be slower. They stay encrypted.
 press_back_again_exit	Press back again to exit
 added	Contact added
 saved_prefix	Saved

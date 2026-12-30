@@ -46,6 +46,8 @@ mod call_direct;
 mod call_pace;
 mod call_relay;
 #[cfg(not(target_arch = "wasm32"))]
+mod call_way;
+#[cfg(not(target_arch = "wasm32"))]
 mod call_servers;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_history;
@@ -189,6 +191,8 @@ mod desktop_media;
 mod voice_note;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 mod voice_level;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+mod voice_output;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 mod voice_player;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]

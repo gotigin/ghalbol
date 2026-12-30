@@ -68,6 +68,11 @@ save_status	حالت خوندي کړئ
 speaker	سپیکر
 speaker_off	سپیکر بند
 call_direct	مستقیم
+call_by_server	زموږ د سرور له لارې
+call_by_hidden_route	پټه لار
+call_direct_about	غږ او ویډیو مستقیم له یوې وسیلې بلې ته ځي.
+call_by_server_about	زنګونه زموږ د سرور له لارې ځي، نو ښايي ورو وي. دوی کوډ شوي پاتې کېږي.
+call_by_hidden_route_about	زنګونه په پټه لار زموږ د سرور له لارې ځي، نو ښايي ورو وي. دوی کوډ شوي پاتې کېږي.
 press_back_again_exit	د وتلو لپاره بیا «شاته» کېکاږئ
 added	اړیکه زیاته شوه
 saved_prefix	خوندي شو

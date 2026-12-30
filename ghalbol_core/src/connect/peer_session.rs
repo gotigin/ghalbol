@@ -19,6 +19,7 @@ use super::noise_session::ConnectNoiseSession;
 use super::session::{SessionState, chrono_now_ms};
 use super::types::{GossipChatEvent, SessionPeer};
 use super::worker::{mark_peer_connected, mark_peer_disconnected};
+use crate::call_way::CallWay;
 use crate::call_video::{Backlog, PathTime, Waiting};
 use crate::reachability::patience;
 use crate::p2p::native_log;
@@ -699,6 +700,12 @@ where
     mark_peer_connected(session.as_ref(), &peer_wire, &events_tx);
     session.call_video_new_session(&peer_wire);
     crate::reachability::note_peer(&peer_wire, remote.slow && !direct);
+    let way = match (direct, remote.slow) {
+        (true, _) => CallWay::Direct,
+        (false, true) => CallWay::HiddenRoute,
+        (false, false) => CallWay::Server,
+    };
+    crate::call_way::note_session(&peer_wire, way);
     end_outbound_dial(&registry, &expected_peer, &peer_wire);
 
     let reg_c = Arc::clone(&registry);

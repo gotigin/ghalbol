@@ -64,6 +64,11 @@ save_status	স্ট্যাটাস মুথাংদি
 speaker	স্পিকার
 speaker_off	স্পিকার অফ
 call_direct	সোজা
+call_by_server	চিনি সার্ভার বাই
+call_by_hidden_route	হুইজাক লামা
+call_direct_about	খরাং তেই ভিডিও কাইসা ডিভাইসনি কুবুন ডিভাইসঅ সোজা থাংগো।
+call_by_server_about	কলরগ চিনি সার্ভার বাই থাংগো, আবনি বাগই কচাং অংমানো। বরগ এনক্রিপ্টেড ন তংগো।
+call_by_hidden_route_about	কলরগ হুইজাক লামা বাই চিনি সার্ভার বাই থাংগো, আবনি বাগই কচাং অংমানো। বরগ এনক্রিপ্টেড ন তংগো।
 press_back_again_exit	ওংথাংনা বাগই তেই «ফাই» তিপদি
 added	কনট্যাক্ট যোগ খালাইখা
 saved_prefix	মুথাংখা

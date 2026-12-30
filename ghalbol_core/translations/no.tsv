@@ -68,6 +68,11 @@ save_status	Lagre status
 speaker	Høyttaler
 speaker_off	Høyttaler av
 call_direct	Direkte
+call_by_server	Via serveren vår
+call_by_hidden_route	Skjult rute
+call_direct_about	Lyd og video går rett fra enhet til enhet.
+call_by_server_about	Samtaler går gjennom serveren vår og kan derfor være tregere. De forblir kryptert.
+call_by_hidden_route_about	Samtaler går en skjult rute gjennom serveren vår og kan derfor være tregere. De forblir kryptert.
 press_back_again_exit	Trykk Tilbake igjen for å avslutte
 added	Kontakt lagt til
 saved_prefix	Lagret

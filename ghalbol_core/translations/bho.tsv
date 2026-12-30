@@ -64,6 +64,11 @@ save_status	स्टेटस सहेजीं
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	सीधा
+call_by_server	हमनी के सर्वर से
+call_by_hidden_route	छिपल रास्ता
+call_direct_about	आवाज आ वीडियो सीधे एगो डिवाइस से दोसरा डिवाइस ले जाला।
+call_by_server_about	कॉल हमनी के सर्वर से होके जाला, एहसे धीमा हो सकेला। ऊ एन्क्रिप्टेड रहेला।
+call_by_hidden_route_about	कॉल छिपल रास्ता से हमनी के सर्वर से होके जाला, एहसे धीमा हो सकेला। ऊ एन्क्रिप्टेड रहेला।
 press_back_again_exit	बाहर निकले खातिर फेर से पीछे दबाईं
 added	संपर्क जुड़ गइल
 saved_prefix	सहेजल गइल

@@ -68,6 +68,11 @@ save_status	Chekwaa ọnọdụ
 speaker	Ụda ekwentị
 speaker_off	Ụda ekwentị gbanyụrụ
 call_direct	Ozugbo
+call_by_server	Site na sava anyị
+call_by_hidden_route	Ụzọ zoro ezo
+call_direct_about	Olu na vidiyo na-aga ozugbo site n'otu ngwaọrụ gaa na nke ọzọ.
+call_by_server_about	Oku na-agafe na sava anyị, ya mere ha nwere ike ịdị nwayọ. Ha na-anọgide na nzuzo ezoro ezo.
+call_by_hidden_route_about	Oku na-esi n'ụzọ zoro ezo gafee na sava anyị, ya mere ha nwere ike ịdị nwayọ. Ha na-anọgide na nzuzo ezoro ezo.
 press_back_again_exit	Pịa Azụ ọzọ ka ị pụọ
 added	Etinyela kọntaktị
 saved_prefix	Echekwara

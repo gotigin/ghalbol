@@ -68,6 +68,11 @@ save_status	स्टेटस सहेजू
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	सीधा
+call_by_server	हमर सर्वर सँ
+call_by_hidden_route	नुकायल बाट
+call_direct_about	आवाज आ वीडियो सोझे एक डिवाइस सँ दोसर डिवाइस धरि जाइत अछि।
+call_by_server_about	कॉल हमर सर्वर भऽ कऽ जाइत अछि, तेँ धीमा भऽ सकैत अछि। ओ एन्क्रिप्टेड रहैत अछि।
+call_by_hidden_route_about	कॉल नुकायल बाट सँ हमर सर्वर भऽ कऽ जाइत अछि, तेँ धीमा भऽ सकैत अछि। ओ एन्क्रिप्टेड रहैत अछि।
 press_back_again_exit	बाहर निकलबाक लेल फेर पाछाँ दबाउ
 added	संपर्क जोड़ल गेल
 saved_prefix	सहेजल गेल

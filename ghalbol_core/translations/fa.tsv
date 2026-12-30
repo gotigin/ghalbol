@@ -68,6 +68,11 @@ save_status	ذخیره وضعیت
 speaker	بلندگو
 speaker_off	خاموش کردن بلندگو
 call_direct	مستقیم
+call_by_server	از راه سرور ما
+call_by_hidden_route	مسیر پنهان
+call_direct_about	صدا و تصویر مستقیم از دستگاهی به دستگاه دیگر می‌روند.
+call_by_server_about	تماس‌ها از سرور ما می‌گذرند و شاید کندتر باشند. همچنان رمزگذاری‌شده می‌مانند.
+call_by_hidden_route_about	تماس‌ها از یک مسیر پنهان و از سرور ما می‌گذرند و شاید کندتر باشند. همچنان رمزگذاری‌شده می‌مانند.
 press_back_again_exit	برای خروج دوباره دکمه بازگشت را بزنید
 added	مخاطب افزوده شد
 saved_prefix	ذخیره شد
