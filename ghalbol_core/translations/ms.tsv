@@ -128,6 +128,9 @@ copy_qr_picture	Salin gambar QR
 save_qr_picture	Simpan gambar QR
 msg_qr_picture_copied	Gambar QR disalin
 invitation_link	Pautan jemputan
+invite_hello	Helo!
+invite_hello_name	Helo, ini {name}!
+invite_words	Mari berbual di GhalBol, aplikasi untuk mesej dan panggilan peribadi. Ini jemputan saya:
 scan_again	Imbas semula
 choose_qr_picture	Pilih gambar QR
 pictures	Gambar

@@ -128,6 +128,9 @@ copy_qr_picture	Copia la imatge QR
 save_qr_picture	Desa la imatge QR
 msg_qr_picture_copied	S'ha copiat la imatge QR
 invitation_link	Enllaç d'invitació
+invite_hello	Hola!
+invite_hello_name	Hola, soc {name}!
+invite_words	Parlem per GhalBol, una aplicació per a missatges i trucades privades. Aquí tens la meva invitació:
 scan_again	Torna a escanejar
 choose_qr_picture	Tria una imatge QR
 pictures	Imatges

@@ -128,6 +128,9 @@ copy_qr_picture	QR ਤਸਵੀਰ ਕਾਪੀ ਕਰੋ
 save_qr_picture	QR ਤਸਵੀਰ ਸੇਵ ਕਰੋ
 msg_qr_picture_copied	QR ਤਸਵੀਰ ਕਾਪੀ ਹੋ ਗਈ
 invitation_link	ਸੱਦਾ ਲਿੰਕ
+invite_hello	ਸਤ ਸ੍ਰੀ ਅਕਾਲ!
+invite_hello_name	ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਂ {name}!
+invite_words	ਆਓ, GhalBol 'ਤੇ ਗੱਲ ਕਰੀਏ। ਇਹ ਨਿੱਜੀ ਸੁਨੇਹਿਆਂ ਅਤੇ ਕਾਲਾਂ ਦੀ ਐਪ ਹੈ। ਇਹ ਮੇਰਾ ਸੱਦਾ ਹੈ:
 scan_again	ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ
 choose_qr_picture	QR ਤਸਵੀਰ ਚੁਣੋ
 pictures	ਤਸਵੀਰਾਂ

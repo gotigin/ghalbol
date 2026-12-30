@@ -128,6 +128,9 @@ copy_qr_picture	Cóipeáil pictiúr QR
 save_qr_picture	Sábháil pictiúr QR
 msg_qr_picture_copied	Pictiúr QR cóipeáilte
 invitation_link	Nasc cuiridh
+invite_hello	Dia duit!
+invite_hello_name	Dia duit, {name} anseo!
+invite_words	Bímis ag caint ar GhalBol, aip le haghaidh teachtaireachtaí agus glaonna príobháideacha. Seo mo chuireadh:
 scan_again	Scan arís
 choose_qr_picture	Roghnaigh pictiúr QR
 pictures	Pictiúir

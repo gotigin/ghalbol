@@ -138,6 +138,9 @@ copy_qr_picture	Mbohasa QR ta'ãnga
 save_qr_picture	Ñongatu QR ta'ãnga
 msg_qr_picture_copied	QR ta'ãnga oñembohasáma
 invitation_link	Invitasiõ juajuha
+invite_hello	Mba'éichapa!
+invite_hello_name	Mba'éichapa, che {name}!
+invite_words	Ñañomongeta GhalBol rupive, peteĩ aplicación marandu ha ñehenói ñemigua. Péina ko'ápe che invitasiõ:
 scan_again	Mohesa'ỹijo jey
 choose_qr_picture	Eiporavo peteĩ QR ta'ãnga
 pictures	Ta'ãngakuéra

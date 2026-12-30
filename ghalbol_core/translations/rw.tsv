@@ -138,6 +138,9 @@ copy_qr_picture	Koporora ifoto ya QR
 save_qr_picture	Bika ifoto ya QR
 msg_qr_picture_copied	Ifoto ya QR yakoporowe
 invitation_link	Umurongo w'ubutumire
+invite_hello	Muraho!
+invite_hello_name	Muraho, ni {name}!
+invite_words	Reka tuganirire kuri GhalBol, porogaramu y'ubutumwa n'amatelefone byihariye. Dore ubutumire bwanjye:
 scan_again	Ongera usikane
 choose_qr_picture	Hitamo ifoto ya QR
 pictures	Amafoto

@@ -128,6 +128,9 @@ copy_qr_picture	QR-afbeelding kopiëren
 save_qr_picture	QR-afbeelding opslaan
 msg_qr_picture_copied	QR-afbeelding gekopieerd
 invitation_link	Uitnodigingslink
+invite_hello	Hallo!
+invite_hello_name	Hallo, met {name}!
+invite_words	Laten we praten via GhalBol, een app voor privéberichten en gesprekken. Hier is mijn uitnodiging:
 scan_again	Opnieuw scannen
 choose_qr_picture	Kies een QR-afbeelding
 pictures	Afbeeldingen

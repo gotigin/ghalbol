@@ -128,6 +128,9 @@ copy_qr_picture	QR ছবি কপি খালাইদি
 save_qr_picture	QR ছবি মুথাংদি
 msg_qr_picture_copied	QR ছবি কপি খালাইখা
 invitation_link	নিমন্ত্রণ লিংক
+invite_hello	খুলুমখা!
+invite_hello_name	খুলুমখা, আং {name}!
+invite_words	ফাইদি, GhalBol অ কক সানা। অব' সাকনি খবর তেই কলনি এপ। অব' আনি নিমন্ত্রণ:
 scan_again	তেই স্ক্যান খালাইদি
 choose_qr_picture	QR ছবি কাইসা চংদি
 pictures	ছবি

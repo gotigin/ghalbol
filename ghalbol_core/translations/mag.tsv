@@ -128,6 +128,9 @@ copy_qr_picture	QR फोटो कॉपी करऽ
 save_qr_picture	QR फोटो सहेजऽ
 msg_qr_picture_copied	QR फोटो कॉपी हो गेल
 invitation_link	न्योता लिंक
+invite_hello	प्रणाम!
+invite_hello_name	प्रणाम, हम {name} हिअइ!
+invite_words	आवऽ, GhalBol पर बतिआल जाय। ई निजी संदेश आउ कॉल के ऐप हई। ई हमर न्योता हई:
 scan_again	फेनु स्कैन करऽ
 choose_qr_picture	QR फोटो चुनऽ
 pictures	फोटो

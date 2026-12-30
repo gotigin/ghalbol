@@ -138,6 +138,9 @@ copy_qr_picture	Koobi sawirka QR
 save_qr_picture	Kaydi sawirka QR
 msg_qr_picture_copied	Sawirka QR waa la koobiyay
 invitation_link	Xiriirka casuumadda
+invite_hello	Salaan!
+invite_hello_name	Salaan, waa {name}!
+invite_words	Aan ku wada hadalno GhalBol, waa app loogu talagalay fariimaha iyo wicitaannada gaarka ah. Waa tan casuumaddaydu:
 scan_again	Mar kale sawir
 choose_qr_picture	Dooro sawir QR ah
 pictures	Sawirro

@@ -138,6 +138,9 @@ copy_qr_picture	Kopiatu QR irudia
 save_qr_picture	Gorde QR irudia
 msg_qr_picture_copied	QR irudia kopiatu da
 invitation_link	Gonbidapen-esteka
+invite_hello	Kaixo!
+invite_hello_name	Kaixo, {name} naiz!
+invite_words	Hitz egin dezagun GhalBol bidez, mezu eta dei pribatuetarako aplikazioa da. Hona nire gonbidapena:
 scan_again	Eskaneatu berriro
 choose_qr_picture	Aukeratu QR irudi bat
 pictures	Irudiak

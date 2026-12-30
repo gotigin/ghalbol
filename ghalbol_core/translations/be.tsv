@@ -128,6 +128,9 @@ copy_qr_picture	Скапіяваць відарыс з QR
 save_qr_picture	Захаваць відарыс з QR
 msg_qr_picture_copied	Відарыс з QR скапіяваны
 invitation_link	Спасылка-запрашэнне
+invite_hello	Вітаю!
+invite_hello_name	Вітаю, гэта {name}!
+invite_words	Давайце размаўляць у GhalBol — гэта праграма для прыватных паведамленняў і званкоў. Вось маё запрашэнне:
 scan_again	Сканаваць зноў
 choose_qr_picture	Выберыце відарыс з QR
 pictures	Відарысы

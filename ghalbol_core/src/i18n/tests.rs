@@ -255,8 +255,8 @@ fn right_to_left_text_starts_every_line_with_a_mark() {
     assert_eq!(message_key(&format!("{RLM}Contact added")).unwrap().0, "msg_contact_added");
 }
 
-/// The text of the question for old messages goes to the other person as a message.
-const SENT_AS_A_MESSAGE: &str = "old_ask_text";
+/// These go to another person: the question for old messages, and what is sent with an invitation.
+const SENT_AS_A_MESSAGE: &[&str] = &["old_ask_text", "invite_hello", "invite_hello_name", "invite_words"];
 
 /// Thai, Lao, Khmer and Burmese have no spaces between words: a line breaks at spaces and at
 /// zero-width spaces (U+200B). A phrase wider than a line would break inside a word.
@@ -267,7 +267,7 @@ fn assert_long_phrases_say_where_they_may_break(code: &str, script: std::ops::Ra
     for (key, text) in table(code).unwrap() {
         for phrase in text.split(|c| !script.contains(&c)).filter(|p| !p.is_empty()) {
             phrases += 1;
-            if phrase.chars().count() > MOST && *key != SENT_AS_A_MESSAGE {
+            if phrase.chars().count() > MOST && !SENT_AS_A_MESSAGE.contains(key) {
                 too_long.push(format!("{code}: {key}: {phrase}"));
             }
         }
@@ -300,7 +300,16 @@ fn long_burmese_phrases_say_where_they_may_break() {
 #[test]
 fn a_sent_message_has_no_zero_width_spaces() {
     for code in pack_codes() {
-        assert!(!t(code, SENT_AS_A_MESSAGE).contains('\u{200B}'), "{code}: {SENT_AS_A_MESSAGE}");
+        for key in SENT_AS_A_MESSAGE {
+            assert!(!t(code, key).contains('\u{200B}'), "{code}: {key}");
+        }
+    }
+}
+
+#[test]
+fn every_invitation_names_the_app() {
+    for code in pack_codes() {
+        assert!(t(code, "invite_words").contains("GhalBol"), "{code}");
     }
 }
 

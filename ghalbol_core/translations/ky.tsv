@@ -128,6 +128,9 @@ copy_qr_picture	QR сүрөтүн көчүрүү
 save_qr_picture	QR сүрөтүн сактоо
 msg_qr_picture_copied	QR сүрөтү көчүрүлдү
 invitation_link	Чакыруу шилтемеси
+invite_hello	Салам!
+invite_hello_name	Салам, бул {name}!
+invite_words	GhalBol'до сүйлөшөлү: бул жеке билдирүүлөр жана чалуулар үчүн колдонмо. Мына менин чакыруум:
 scan_again	Кайра скандоо
 choose_qr_picture	QR сүрөтүн тандоо
 pictures	Сүрөттөр

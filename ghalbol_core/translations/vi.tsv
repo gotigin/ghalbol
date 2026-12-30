@@ -138,6 +138,9 @@ copy_qr_picture	Sao chép ảnh QR
 save_qr_picture	Lưu ảnh QR
 msg_qr_picture_copied	Đã sao chép ảnh QR
 invitation_link	Liên kết mời
+invite_hello	Xin chào!
+invite_hello_name	Xin chào, {name} đây!
+invite_words	Hãy cùng trò chuyện trên GhalBol, ứng dụng nhắn tin và gọi điện riêng tư. Đây là lời mời của tôi:
 scan_again	Quét lại
 choose_qr_picture	Chọn ảnh QR
 pictures	Ảnh

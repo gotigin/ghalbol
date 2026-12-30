@@ -138,6 +138,9 @@ copy_qr_picture	QR පින්තූරය පිටපත් කරන්න
 save_qr_picture	QR පින්තූරය සුරකින්න
 msg_qr_picture_copied	QR පින්තූරය පිටපත් කළා
 invitation_link	ආරාධනා සබැඳිය
+invite_hello	ආයුබෝවන්!
+invite_hello_name	ආයුබෝවන්, මේ {name}!
+invite_words	අපි GhalBol එකෙන් කතා කරමු. එය පුද්ගලික පණිවිඩ සහ ඇමතුම් සඳහා වූ යෙදුමකි. මෙන්න මගේ ආරාධනාව:
 scan_again	නැවත ස්කෑන් කරන්න
 choose_qr_picture	QR පින්තූරයක් තෝරන්න
 pictures	පින්තූර

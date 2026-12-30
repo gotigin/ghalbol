@@ -128,6 +128,9 @@ copy_qr_picture	QR फोटो कॉपी करात
 save_qr_picture	QR फोटो सांबाळात
 msg_qr_picture_copied	QR फोटो कॉपी जालो
 invitation_link	आमंत्रण लिंक
+invite_hello	नमस्कार!
+invite_hello_name	नमस्कार, हांव {name}!
+invite_words	येयात, GhalBol चेर उलोवया. हें खाजगी संदेश आनी कॉल हांचें ॲप. हें म्हजें आमंत्रण:
 scan_again	परत स्कॅन करात
 choose_qr_picture	QR फोटो वेंचात
 pictures	फोटो

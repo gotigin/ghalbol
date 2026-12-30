@@ -138,6 +138,9 @@ copy_qr_picture	QR 사진 복사
 save_qr_picture	QR 사진 저장
 msg_qr_picture_copied	QR 사진을 복사했습니다
 invitation_link	초대 링크
+invite_hello	안녕하세요!
+invite_hello_name	안녕하세요, {name}입니다!
+invite_words	GhalBol에서 이야기해요. 사적인 메시지와 통화를 위한 앱이에요. 제 초대예요:
 scan_again	다시 스캔
 choose_qr_picture	QR 사진 선택
 pictures	사진

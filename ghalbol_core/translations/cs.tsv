@@ -138,6 +138,9 @@ copy_qr_picture	Kopírovat obrázek s QR
 save_qr_picture	Uložit obrázek s QR
 msg_qr_picture_copied	Obrázek s QR zkopírován
 invitation_link	Odkaz na pozvánku
+invite_hello	Ahoj!
+invite_hello_name	Ahoj, tady {name}!
+invite_words	Pojďme si psát a volat přes GhalBol, aplikaci pro soukromé zprávy a hovory. Tady je moje pozvánka:
 scan_again	Skenovat znovu
 choose_qr_picture	Vyberte obrázek s QR kódem
 pictures	Obrázky

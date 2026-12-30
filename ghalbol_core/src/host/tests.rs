@@ -207,6 +207,19 @@
     const PEER: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
 
     #[test]
+    fn a_shared_invitation_says_who_sends_it_and_opens_when_pasted() {
+        let (link, _) = invite_links(PEER, Some("Ada")).unwrap();
+        let named = invitation_message(&link, Some("Ada"));
+        assert!(named.contains("Ada!\n") && named.contains("GhalBol") && named.ends_with(&format!("\n{link}")));
+        assert_eq!(invite_preview(&named).unwrap(), (PEER.into(), Some("Ada".into())));
+
+        let (link, _) = invite_links(PEER, None).unwrap();
+        let unnamed = invitation_message(&link, None);
+        assert!(!unnamed.contains("Ada") && !unnamed.contains('{'));
+        assert_eq!(invite_preview(&unnamed).unwrap(), (PEER.into(), None));
+    }
+
+    #[test]
     fn your_own_invitation_adds_nobody() {
         for algorithm in ["secp256k1", "ed25519", "ecdsa-p256"] {
             let _iso = Isolate::new();

@@ -139,6 +139,9 @@ copy_qr_picture	Copy QR picture
 save_qr_picture	Save QR picture
 msg_qr_picture_copied	QR picture copied
 invitation_link	Invitation link
+invite_hello	Hello!
+invite_hello_name	Hello, this is {name}!
+invite_words	Let's talk on GhalBol, an app for private messages and calls. Here is my invitation:
 scan_again	Scan again
 choose_qr_picture	Choose a QR picture
 pictures	Pictures

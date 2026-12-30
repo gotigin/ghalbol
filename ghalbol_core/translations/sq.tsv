@@ -138,6 +138,9 @@ copy_qr_picture	Kopjo foton QR
 save_qr_picture	Ruaj foton QR
 msg_qr_picture_copied	Fotoja QR u kopjua
 invitation_link	Lidhja e ftesës
+invite_hello	Përshëndetje!
+invite_hello_name	Përshëndetje, jam {name}!
+invite_words	Le të flasim në GhalBol, një aplikacion për mesazhe dhe telefonata private. Ja ftesa ime:
 scan_again	Skano përsëri
 choose_qr_picture	Zgjidh një foto QR
 pictures	Fotot

@@ -128,6 +128,9 @@ copy_qr_picture	QR suratyny göçür
 save_qr_picture	QR suratyny sakla
 msg_qr_picture_copied	QR suraty göçürildi
 invitation_link	Çakylyk baglanyşygy
+invite_hello	Salam!
+invite_hello_name	Salam, men {name}!
+invite_words	Geliň, GhalBol-da gürleşeliň: bu şahsy habarlar we jaňlar üçin programma. Ine meniň çakylygym:
 scan_again	Täzeden skanirle
 choose_qr_picture	QR suratyny saýla
 pictures	Suratlar

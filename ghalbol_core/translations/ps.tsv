@@ -138,6 +138,9 @@ copy_qr_picture	د QR انځور کاپي کړئ
 save_qr_picture	د QR انځور خوندي کړئ
 msg_qr_picture_copied	د QR انځور کاپي شو
 invitation_link	د بلنې لینک
+invite_hello	سلام!
+invite_hello_name	سلام، زه {name} یم!
+invite_words	راځئ په GhalBol کې خبرې وکړو. دا د شخصي پیغامونو او زنګونو اپلیکېشن دی. دا زما بلنه ده:
 scan_again	بیا سکین کړئ
 choose_qr_picture	د QR انځور وټاکئ
 pictures	انځورونه

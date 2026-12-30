@@ -138,6 +138,9 @@ copy_qr_picture	Adikao ny sarin'ny QR
 save_qr_picture	Tehirizo ny sarin'ny QR
 msg_qr_picture_copied	Voadika ny sarin'ny QR
 invitation_link	Rohy fanasana
+invite_hello	Salama!
+invite_hello_name	Salama, {name} ity!
+invite_words	Andao hiresaka ao amin'ny GhalBol, fampiharana ho an'ny hafatra sy antso manokana. Ity ny fanasako:
 scan_again	Skaneo indray
 choose_qr_picture	Misafidiana sarin'ny QR
 pictures	Sary
