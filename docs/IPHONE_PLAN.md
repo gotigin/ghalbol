@@ -1,6 +1,6 @@
 # GhalBol for iPhone: the plan
 
-**Status, 2026-12-30:** started. GhalBol builds on GitHub's Macs and starts in Apple's simulator with its first page. Creating an account there does not work yet: typed text does not reach the password fields. Nothing has run on a real iPhone. Not published, and not in Apple's program yet. To go on with the work, begin at [Where the work stands](#where-the-work-stands).
+**Status, 2026-12-30:** started. GhalBol builds on GitHub's Macs and starts in Apple's simulator with its first page. A new account can be created there. Nothing has run on a real iPhone. Not published, and not in Apple's program yet. To go on with the work, begin at [Where the work stands](#where-the-work-stands).
 
 This page keeps three things apart: what is **decided**, what is a **fact** (with where it comes from), and what is **not tried**. Facts from the web were looked up on 2026-12-29. Apple and GitHub change their rules, so look again before relying on one.
 
@@ -16,12 +16,16 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 
 **Not done**
 
-- The simulator test stops at the new account. Everything after it is untried: list of chats, invitation, link, messages, files, settings, calls.
+- Everything after the offer of copies is untried in the simulator: list of chats, invitation, link, messages, files, settings, calls.
 - What is under [What is still missing](#what-is-still-missing), the wake-up above all.
 
 **The black page (solved)**
 
 The app stayed open but drew nothing. In Makepad the first draw starts the app, and after any event with nothing to do Makepad rests the view it draws on. The likely order: the simulator reported its keyboard before the first draw, the view was put to rest, and the first draw never came. `patches/makepad/ios_scene_and_links.rs.patch` now never rests the view before the first draw, and keeps an early keyboard report for the start. After that change the page appeared. The order itself was read from the source, not watched.
+
+**Typing (solved)**
+
+On a slow page a short tap counted as a long one, so a field got no keyboard: a touch now has its real time (Makepad patch). And with another keyboard connected, iOS hides the one on the screen; GhalBol took that for "the person closed it" and left the field. On iPhone the field now stays (`main.rs`, `VirtualKeyboardEvent::DidHide`). In the simulator the app's log has lines `typing: …` with what happens to touch, focus and keyboard, never the letters.
 
 **Starting a test on GitHub's Macs**
 
@@ -33,8 +37,8 @@ The app stayed open but drew nothing. In Makepad the first draw starts the app, 
 
 **The next three steps**
 
-1. **Typing.** Two causes found. On a slow page a short tap counted as a long one, so the field got no keyboard: solved, a touch now has its real time (run 52833320751 shows the field with the cursor and the keyboard). With another keyboard connected (the Mac's keys, in the simulator) the field loses the cursor right after the tap (run 52840998850). Suspected: GhalBol takes the hidden keyboard on the screen for "the person closed it" and leaves the field; it no longer does that on iPhone (`main.rs`, `VirtualKeyboardEvent::DidHide`), not tried yet. In the simulator the app's log now has lines `typing: …` with what happens to touch, focus and keyboard, never the letters. The pictures `A-1-tapped` and `A-1-typed` show the field before and after typing.
-2. **The rest of the test:** account, invitation, link, messages both ways. Look at every picture, light and dark, and fix what it shows. Then add files, settings and the other pages.
+1. **The test up to the messages:** the list of chats, invitation, link, messages both ways. Run 52847768615 got as far as the offer of copies; there macOS gave no picture of the simulator's window and the test ended without saying why. `hand.swift` now takes that place on the screen instead.
+2. **Every other page:** look at every picture, light and dark, and fix what it shows. Then add files and settings.
 3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
 
 **Rules that apply:** nothing is merged before 1.3.0 is out. The live message server, Apple's program, payments and certificates each need the owner's own yes. Tests are never skipped to get a pass.
@@ -88,7 +92,7 @@ Read in the source of the version we pin, `1f60033e` (`platform/src/os/apple/`, 
 | Part | Where | Tried |
 | --- | --- | --- |
 | Building the app without Xcode's project files | `scripts/build_ios_app.sh`, `scripts/ios/Info.plist` | Yes, for the simulator |
-| Test that uses the app in two simulated iPhones as a person would | `scripts/ios/check-app.sh`, `.github/workflows/ios.yml` | Up to the new account |
+| Test that uses the app in two simulated iPhones as a person would | `scripts/ios/check-app.sh`, `.github/workflows/ios.yml` | Up to a new account |
 | Scene life cycle, and links that open the app | `patches/makepad/ios_scene_and_links.rs.patch`, `ios_app.rs` | The app's start: yes. Links: no |
 | Web pages, files in other apps, share sheet, settings page | `ios_app.rs` | No |
 | Key of the device in the Keychain, notices, system voice | Shared with the Mac: `device_key.rs`, `apple_notice.rs`, `apple_speech.rs` | On the Mac: see its plan |

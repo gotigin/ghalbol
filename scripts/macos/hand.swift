@@ -39,31 +39,50 @@ func window() -> (id: Int, frame: CGRect)? {
   }.max { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }
 }
 
-func shot(_ file: String, _ id: Int) -> Bool {
+func screencapture(_ how: [String], _ file: String) -> Bool {
   let run = Process()
   run.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
-  run.arguments = (id == 0 ? ["-x"] : ["-x", "-o", "-l\(id)"]) + [file]
+  run.arguments = ["-x"] + how + [file]
   try? run.run()
   run.waitUntilExit()
   return run.terminationStatus == 0
+}
+
+/// macOS sometimes gives no picture of a window ("could not create image from window"): then the
+/// same place on the screen is taken.
+func shot(_ file: String, _ id: Int, _ frame: CGRect) -> Bool {
+  if id == 0 { return screencapture([], file) }
+  let place = [frame.minX, frame.minY, frame.width, frame.height].map { String(Int($0)) }
+  return screencapture(["-o", "-l\(id)"], file)
+    || screencapture(["-R" + place.joined(separator: ",")], file)
 }
 
 /// Every line of text in the window, with its middle on the screen.
 func read() -> [(text: String, at: CGPoint)] {
   let file = NSTemporaryDirectory() + "hand-\(getpid()).png"
   defer { try? FileManager.default.removeItem(atPath: file) }
-  guard let (id, frame) = window(), shot(file, id),
+  guard let (id, frame) = window(), shot(file, id, frame),
     let picture = NSImage(contentsOfFile: file)?.cgImage(forProposedRect: nil, context: nil, hints: nil)
   else { return [] }
-  let ask = VNRecognizeTextRequest()
-  ask.recognitionLevel = .accurate
-  ask.usesLanguageCorrection = false
-  try? VNImageRequestHandler(cgImage: picture).perform([ask])
-  return (ask.results ?? []).compactMap { line in
-    guard let text = line.topCandidates(1).first?.string else { return nil }
-    let box = line.boundingBox
-    return (text, CGPoint(x: frame.minX + box.midX * frame.width, y: frame.minY + (1 - box.midY) * frame.height))
+  // White words on a blue button are often missed, but not in the negative of the picture.
+  let whole = CIImage(cgImage: picture)
+  let negative = CIContext().createCGImage(whole.applyingFilter("CIColorInvert"), from: whole.extent)
+  var lines: [(text: String, at: CGPoint)] = []
+  for one in [picture, negative].compactMap({ $0 }) {
+    let ask = VNRecognizeTextRequest()
+    ask.recognitionLevel = .accurate
+    ask.usesLanguageCorrection = false
+    try? VNImageRequestHandler(cgImage: one).perform([ask])
+    for line in ask.results ?? [] {
+      guard let text = line.topCandidates(1).first?.string else { continue }
+      let box = line.boundingBox
+      let at = CGPoint(x: frame.minX + box.midX * frame.width, y: frame.minY + (1 - box.midY) * frame.height)
+      if !lines.contains(where: { $0.text == text && abs($0.at.x - at.x) < 9 && abs($0.at.y - at.y) < 9 }) {
+        lines.append((text, at))
+      }
+    }
   }
+  return lines
 }
 
 /// A whole line comes before a part of one.
@@ -133,7 +152,7 @@ func press(_ key: CGKeyCode, _ text: String?, shift: Bool = false) {
 
 switch what {
 case "shot":
-  guard let (id, _) = window(), shot(args[3], id) else { fail("no window") }
+  guard let (id, frame) = window(), shot(args[3], id, frame) else { fail("no window") }
 case "read":
   read().forEach { print("\(Int($0.at.x)) \(Int($0.at.y)) \($0.text)") }
 case "wait", "click":
@@ -160,6 +179,10 @@ case "return":
   toFront()
   press(36, nil)
   usleep(300_000)
+case "escape":
+  toFront()
+  press(53, nil)
+  usleep(500_000)
 default:
   fail("unknown: \(what)")
 }

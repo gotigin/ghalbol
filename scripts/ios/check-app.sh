@@ -113,7 +113,7 @@ account() { # <A|B>
   must "$1: new account" phone "$1" click 10 "Start with a new account"
   must "$1: copies offered" phone "$1" wait 60 "Continue without a copy"
   picture "$1" 3-copies
-  phone "$1" click 10 "Continue without a copy" >/dev/null
+  must "$1: no copy" phone "$1" click 30 "Continue without a copy"
   must "$1: list of chats" phone "$1" wait 60 "No chats yet"
   picture "$1" 4-chats
 }
