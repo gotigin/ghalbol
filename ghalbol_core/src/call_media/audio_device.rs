@@ -369,12 +369,15 @@ mod device_backend {
 
     impl SpeakerFeed {
         /// Start one callback that needs `frames` samples from [`Self::next_sample`].
-        pub(super) fn begin(&mut self, frames: usize) {
+        /// False when too little sound waits.
+        pub(super) fn begin(&mut self, frames: usize) -> bool {
             self.state.largest_read.fetch_max(frames, Ordering::Relaxed);
             self.started |= !self.queue.is_empty();
-            if self.started && self.queue.slots() < frames {
+            let short = self.started && self.queue.slots() < frames;
+            if short {
                 self.state.underruns.fetch_add(1, Ordering::Relaxed);
             }
+            !short
         }
 
         pub(super) fn next_sample(&mut self) -> f32 {
@@ -638,6 +641,7 @@ mod device_backend {
 /// Desktop streams.
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod cpal_device {
+    use super::super::sound_blocks::{Blocks, Side};
     use super::device_backend::{MicFeed, MicOut, OpenSpeaker, SpeakerFeed, speaker_queue};
     use super::*;
 
@@ -659,13 +663,19 @@ mod cpal_device {
             .unwrap_or(default)
     }
 
-    fn on_error(what: &'static str, gone: &Arc<AtomicBool>) -> impl Fn(cpal::StreamError) + use<> {
+    fn on_error(
+        what: &'static str,
+        gone: &Arc<AtomicBool>,
+        blocks: &Blocks,
+    ) -> impl Fn(cpal::StreamError) + use<> {
         let gone = Arc::clone(gone);
+        let blocks = blocks.clone();
         // Any error ends the stream, and the call opens a new one. On Linux an underrun can leave it
         // in a state where cpal only repeats the error, as fast as it can, and plays nothing more.
         move |e| {
             if !gone.swap(true, Ordering::Relaxed) {
                 log_audio_warn(format!("{what} stream error: {e}"));
+                blocks.failed();
             }
         }
     }
@@ -684,10 +694,20 @@ mod cpal_device {
             Err(_) => default,
         };
         let rate = config.sample_rate().0;
+        let blocks = Blocks::choose(Side::Speaker, rate);
         let (queue, feed, state) = speaker_queue(rate);
-        let stream = build_output_stream(&dev, &config, feed, gone)?;
-        stream.play().map_err(|e| format!("start output: {e}"))?;
-        log_audio_info(format!("speaker up: {rate}Hz x{}", config.channels()));
+        let stream = build_output_stream(&dev, &config, feed, gone, &blocks)
+            .and_then(|s| {
+                s.play()
+                    .map(|()| s)
+                    .map_err(|e| format!("start output: {e}"))
+            })
+            .inspect_err(|_| blocks.failed())?;
+        blocks.watch(gone);
+        log_audio_info(format!(
+            "speaker up: {rate}Hz x{} {blocks}",
+            config.channels()
+        ));
         Ok(OpenSpeaker {
             stream,
             rate,
@@ -711,16 +731,19 @@ mod cpal_device {
             Ok(ranges) => at_engine_rate(default, ranges),
             Err(_) => default,
         };
+        let blocks = Blocks::choose(Side::Mic, config.sample_rate().0);
         let feed = MicFeed::new(config.sample_rate().0, out.clone());
         let stream = match config.sample_format() {
-            cpal::SampleFormat::F32 => build_input::<f32>(&dev, &config, feed, gone),
-            cpal::SampleFormat::I16 => build_input::<i16>(&dev, &config, feed, gone),
-            cpal::SampleFormat::U16 => build_input::<u16>(&dev, &config, feed, gone),
+            cpal::SampleFormat::F32 => build_input::<f32>(&dev, &config, feed, gone, &blocks),
+            cpal::SampleFormat::I16 => build_input::<i16>(&dev, &config, feed, gone, &blocks),
+            cpal::SampleFormat::U16 => build_input::<u16>(&dev, &config, feed, gone, &blocks),
             other => Err(format!("unsupported input format {other:?}")),
-        }?;
-        stream.play().map_err(|e| format!("start mic: {e}"))?;
+        }
+        .and_then(|s| s.play().map(|()| s).map_err(|e| format!("start mic: {e}")))
+        .inspect_err(|_| blocks.failed())?;
+        blocks.watch(gone);
         log_audio_info(format!(
-            "mic up: {}Hz x{}",
+            "mic up: {}Hz x{} {blocks}",
             config.sample_rate().0,
             config.channels()
         ));
@@ -732,11 +755,12 @@ mod cpal_device {
         config: &SupportedStreamConfig,
         feed: SpeakerFeed,
         gone: &Arc<AtomicBool>,
+        blocks: &Blocks,
     ) -> Result<cpal::Stream, String> {
         match config.sample_format() {
-            cpal::SampleFormat::F32 => build_output::<f32>(dev, config, feed, gone),
-            cpal::SampleFormat::I16 => build_output::<i16>(dev, config, feed, gone),
-            cpal::SampleFormat::U16 => build_output::<u16>(dev, config, feed, gone),
+            cpal::SampleFormat::F32 => build_output::<f32>(dev, config, feed, gone, blocks),
+            cpal::SampleFormat::I16 => build_output::<i16>(dev, config, feed, gone, blocks),
+            cpal::SampleFormat::U16 => build_output::<u16>(dev, config, feed, gone, blocks),
             other => Err(format!("unsupported output format {other:?}")),
         }
     }
@@ -746,20 +770,25 @@ mod cpal_device {
         config: &SupportedStreamConfig,
         mut feed: SpeakerFeed,
         gone: &Arc<AtomicBool>,
+        blocks: &Blocks,
     ) -> Result<cpal::Stream, String>
     where
         T: cpal::SizedSample + FromSample<f32>,
     {
         let channels = config.channels().max(1) as usize;
+        let mut late = blocks.late(gone);
         dev.build_output_stream(
-            &config.config(),
+            &blocks.apply(config),
             move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
-                feed.begin(data.len() / channels);
+                late.callback(data.len() / channels);
+                if !feed.begin(data.len() / channels) {
+                    late.queue_was_short();
+                }
                 for frame in data.chunks_mut(channels) {
                     frame.fill(T::from_sample(feed.next_sample()));
                 }
             },
-            on_error("output", gone),
+            on_error("output", gone, blocks),
             None,
         )
         .map_err(|e| format!("build output stream: {e}"))
@@ -770,23 +799,26 @@ mod cpal_device {
         config: &SupportedStreamConfig,
         mut feed: MicFeed,
         gone: &Arc<AtomicBool>,
+        blocks: &Blocks,
     ) -> Result<cpal::Stream, String>
     where
         T: cpal::SizedSample,
         f32: FromSample<T>,
     {
         let channels = config.channels().max(1) as usize;
+        let mut late = blocks.late(gone);
         let mut mono: Vec<f32> = Vec::with_capacity(2048);
         dev.build_input_stream(
-            &config.config(),
+            &blocks.apply(config),
             move |data: &[T], _: &cpal::InputCallbackInfo| {
+                late.callback(data.len() / channels);
                 mono.clear();
                 mono.extend(data.chunks(channels).map(|frame| {
                     frame.iter().map(|&s| f32::from_sample(s)).sum::<f32>() / channels as f32
                 }));
                 feed.push(&mono);
             },
-            on_error("input", gone),
+            on_error("input", gone, blocks),
             None,
         )
         .map_err(|e| format!("build input stream: {e}"))
