@@ -119,7 +119,7 @@ pub fn publish_decoded_frame(call_id: &str, frame: RawVideoFrame) {
     } else {
         return;
     };
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
     crate::call_pictures::picture_ready();
     if first {
         crate::p2p::native_log::info(
@@ -152,7 +152,7 @@ pub fn publish_local_preview(call_id: &str, frame: RawVideoFrame) {
     } else {
         return;
     };
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
     crate::call_pictures::picture_ready();
     if first {
         crate::p2p::native_log::info(

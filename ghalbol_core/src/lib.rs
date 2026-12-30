@@ -55,7 +55,7 @@ mod call_history;
 mod call_media;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_media_key;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 mod call_pictures;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_sig_v1;
@@ -181,21 +181,21 @@ mod symmetric_seal;
 #[cfg(not(target_arch = "wasm32"))]
 mod transport_kem_v1;
 mod voice_msg_v1;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 mod qr_luma;
 #[cfg(target_os = "android")]
 mod android_qr;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod desktop_media;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 mod voice_note;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 mod voice_level;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 mod voice_output;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 mod voice_player;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 mod live_voice;
 
 pub use identity::{Identity, IdentityAlgorithm, normalize_identity_wire, same_contact_identity};

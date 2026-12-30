@@ -126,6 +126,12 @@ openh264 = "0.9"
 rqrr = "0.9"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
 
+[target.'cfg(target_os = "ios")'.dependencies]
+cpal = "0.15"
+openh264 = "0.9"
+rqrr = "0.9"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+
 [build-dependencies]
 flate2 = "1"
 

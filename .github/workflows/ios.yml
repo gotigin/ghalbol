@@ -1,0 +1,55 @@
+name: iPhone
+
+# Apple's machines are slow and few: only for changes that can matter to the iPhone.
+on:
+  push:
+    branches: [pre-production]
+    paths: &paths
+      - 'ghalbol_core/**'
+      - 'apps/ghalbol/**'
+      - 'patches/**'
+      - 'scripts/*ios*'
+      - 'scripts/makepad-text-patches.sh'
+      - 'Cargo.lock'
+      - '.github/workflows/ios.yml'
+  pull_request:
+    paths: *paths
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  simulator:
+    name: Build and start in the simulator
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios-sim, aarch64-apple-ios
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ios
+
+      - name: What this machine has
+        run: xcodebuild -version; xcrun simctl list devices available | head -40; df -h /; sysctl hw.memsize
+
+      - name: Changes that crates need for iPhone
+        run: ./scripts/apply-ios-crate-patches.sh
+
+      - name: Check the shared code
+        run: cargo check -p ghalbol_core --target aarch64-apple-ios-sim
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coreaudio
+          path: target/aarch64-apple-ios-sim/debug/build/coreaudio-sys-*/out/coreaudio.rs

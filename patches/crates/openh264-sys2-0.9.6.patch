@@ -1,0 +1,11 @@
+--- a/build.rs
++++ b/build.rs
+@@ -109,7 +109,7 @@
+                 _ => panic!("Unknown target arch: {arch}"),
+             };
+             let env = match env.as_str() {
+-                "" => TargetEnv::NoEnv,
++                "" | "sim" => TargetEnv::NoEnv,
+                 "gnu" => TargetEnv::Gnu,
+                 "msvc" => TargetEnv::Msvc,
+                 "musl" => TargetEnv::Musl,

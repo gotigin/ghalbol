@@ -369,7 +369,7 @@ pub fn end_call() -> Result<(), String> {
     if let Ok(mut g) = active_call().lock() {
         *g = None;
     }
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
     crate::call_pictures::clear_call_pictures();
     Ok(())
 }
@@ -405,7 +405,7 @@ pub(crate) fn end_call_with(peer_public_key_hex: &str) {
             let _ = p2p_runtime::p2p_call_media(&json!({ "action": "stop", "call_id": call_id }));
             let _ = p2p_runtime::p2p_call_video(&json!({ "action": "stop", "call_id": call_id }));
             let _ = crate::p2p::call_active::take_if_call(&call_id);
-            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
             crate::call_pictures::clear_call_pictures();
         } else {
             let reason = if ringing { "rejected" } else { "ui_hangup" };
@@ -419,7 +419,7 @@ pub(crate) fn end_call_with(peer_public_key_hex: &str) {
     }
 }
 
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 pub use crate::call_state::incoming_title as incoming_call_title;
 pub use crate::call_dial::{DialEnd, DialStage};
 pub use crate::call_way::CallWay;
@@ -427,7 +427,7 @@ pub use crate::call_history::is_missed_call;
 pub use crate::call_pictures::{CallPictureFrame, on_call_picture};
 
 /// Local / remote camera pictures of the current call that are newer than the last ones taken.
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
 pub fn call_pictures() -> (Option<CallPictureFrame>, Option<CallPictureFrame>) {
     match current_call() {
         Ok((call_id, _)) => crate::call_pictures::call_pictures(&call_id),
