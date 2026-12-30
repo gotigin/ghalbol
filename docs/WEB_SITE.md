@@ -59,7 +59,7 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 | Piece | Location |
 |-------|----------|
 | Home `/` | `sites/ghalbol/src/` (`main.rs`, `ui.rs`, `locale.rs`) → Makepad wasm, built single-threaded (`cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`) |
-| Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
+| Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`) and the home page as text (`home.html`, `home.css`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
 | HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
 | Media | `sites/ghalbol/static/media/` — app icon, home page picture and `link-preview.jpg` (drawn from `sites/ghalbol/pictures/` by `make-pictures.sh`) |
 | Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home and the invite page do not |
@@ -129,6 +129,19 @@ page at build time), follows the visitor's language (`boot_*` rows in the
 packs), and turns into a Reload / help state on any failed start. Makepad's
 crash reports to `/api/crash` and `/$report_error` are answered inside the page
 (Hosting has no such endpoint).
+
+**The home page as text** (`shell/home.html`, `home.css`): the same words, order
+and links as the drawn page, as ordinary HTML inside the page itself. It lies
+under the start-up screen and is taken away once the canvas has painted. When
+the canvas cannot start (no WebGL 2, no WebAssembly, no JavaScript, a trap, files
+that did not arrive, or half a minute without progress) it is the page: it
+scrolls, follows the visitor's language, and the reason stands in its last line
+with Reload. Search engines read the home page this way too; an error message
+alone made Google call it a "Soft 404". A text or link changed in `src/ui.rs` is
+changed in `home.html` as well: `check-translations.sh`, which every staging
+runs, compares its words with `i18n/en.tsv` and with what `src/main.rs` paints
+(links it does not compare). No text there is for search engines only.
+
 `./sites/ghalbol/scripts/check-web-mobile-layout.sh` checks that the
 Desktop-site / pinch-zoom guard made it into the staged `public/index.html`.
 
