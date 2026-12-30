@@ -20,6 +20,8 @@ mod android_held;
 mod android_biometric;
 #[cfg(target_os = "ios")]
 mod ios_biometric;
+#[cfg(target_os = "ios")]
+mod ios_camera;
 #[cfg(target_os = "android")]
 mod android_app;
 #[cfg(target_os = "android")]

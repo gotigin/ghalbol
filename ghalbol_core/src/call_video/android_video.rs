@@ -41,7 +41,7 @@ fn frame_tx() -> &'static Mutex<Option<mpsc::Sender<RawVideoFrame>>> {
 }
 
 /// Pack Android `YUV_420_888` planes into I420 (`Y` then `U` then `V`).
-#[cfg(any(target_os = "android", test))]
+#[cfg(any(target_os = "android", target_os = "ios", test))]
 pub fn yuv420888_to_i420(
     width: u32,
     height: u32,

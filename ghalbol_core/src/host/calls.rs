@@ -623,9 +623,9 @@ pub fn call_view() -> CallView {
         camera_on: flag("camera_on"),
         remote_video_on: flag("remote_video_on"),
         way: media.as_ref().map(|s| crate::call_way::of(&call_id, &s.peer_public_key_hex)).unwrap_or_default(),
-        #[cfg(target_os = "android")]
+        #[cfg(any(target_os = "android", target_os = "ios"))]
         mirror_own: crate::call_video::front_camera(),
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(any(target_os = "android", target_os = "ios")))]
         mirror_own: true,
         dial: crate::call_dial::stage(&call_id),
         answered_at_ms: call_state::call_facts(&call_id).and_then(|f| f.answered_at_ms),
@@ -665,15 +665,15 @@ pub fn take_call_video_wanted(call: &CallView) -> bool {
     !call.video && wanted.is_some_and(|id| id == call.call_id)
 }
 
-/// Flip the in-call camera (front ↔ back on Android; no-op elsewhere when unsupported).
+/// Flip the in-call camera (front ↔ back on a phone; no-op elsewhere when unsupported).
 pub fn flip_call_camera() -> Result<(), String> {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     {
         return crate::call_video::flip_camera();
     }
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
-        Err("Camera flip is only available on Android during a video call".into())
+        Err("Camera flip is only available on a phone during a video call".into())
     }
 }
 

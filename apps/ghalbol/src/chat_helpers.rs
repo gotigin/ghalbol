@@ -374,6 +374,7 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
 }
 
 /// Where a file went, and that the app no longer protects that copy.
+#[cfg(not(target_os = "ios"))]
 pub(crate) fn saved_note(done: &str) -> String {
     format!("{}\n{}", crate::i18n::shown(done), crate::i18n::tr("saved_not_encrypted"))
 }

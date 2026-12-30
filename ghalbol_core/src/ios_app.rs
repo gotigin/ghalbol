@@ -92,6 +92,17 @@ pub(crate) fn keep_screen_on(on: bool) {
     on_main(move |main| UIApplication::sharedApplication(main).setIdleTimerDisabled(on));
 }
 
+/// How the page is turned, as `UIInterfaceOrientation` counts: 1 upright, 3 and 4 on a side.
+pub(crate) fn screen_turn(tell: impl FnOnce(isize) + Send + 'static) {
+    on_main(move |main| {
+        let scenes = UIApplication::sharedApplication(main).connectedScenes();
+        let scene = scenes.iter().find_map(|scene| scene.downcast::<UIWindowScene>().ok());
+        // The newer way (`effectiveGeometry`) needs iOS 16 and says the same.
+        #[allow(deprecated)]
+        tell(scene.map_or(1, |scene| scene.interfaceOrientation().0));
+    });
+}
+
 /// The screen goes dark while something is close to it, such as the ear.
 pub(crate) fn dark_at_the_ear(on: bool) {
     on_main(move |main| UIDevice::currentDevice(main).setProximityMonitoringEnabled(on));

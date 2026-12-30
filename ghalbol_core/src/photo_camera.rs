@@ -299,7 +299,43 @@ mod device {
     }
 }
 
-#[cfg(not(target_os = "android"))]
+#[cfg(target_os = "ios")]
+mod device {
+    use super::Planes;
+    use crate::ios_camera::{Camera, Picture, Use};
+
+    pub(super) struct Stream(Camera);
+
+    impl Stream {
+        pub(super) fn open(front: bool, round: u64) -> Result<Self, String> {
+            let arrived = move |picture: &Picture| {
+                let planes = Planes {
+                    width: picture.width,
+                    height: picture.height,
+                    y: picture.y,
+                    y_row: picture.y_row,
+                    u: picture.color,
+                    v: &picture.color[1..],
+                    color_row: picture.color_row,
+                    color_step: 2,
+                };
+                super::arrived(round, &planes, 0, 0, front);
+            };
+            Camera::open(front, Use::Photo, Box::new(arrived)).map(Self)
+        }
+    }
+
+    pub(super) fn look_at_screen() {
+        // Not while a camera opens: this comes from the thread that draws.
+        if let Ok(live) = super::LIVE.try_lock()
+            && let Some(Stream(camera)) = &*live
+        {
+            camera.turn_with_screen();
+        }
+    }
+}
+
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 mod device {
     use super::Planes;
     use crate::call_video::{RawVideoFrame, VideoControls, spawn_camera_capture};
@@ -346,7 +382,7 @@ mod device {
 
 /// The screen may have been turned. Cheap enough to be asked a few times a second.
 pub fn look_at_screen() {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     device::look_at_screen();
 }
 

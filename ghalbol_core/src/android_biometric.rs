@@ -3,6 +3,7 @@
 //! Password bytes are encrypted with an AES-GCM key in Android Keystore that requires
 //! recent biometric auth. Ciphertext lives under the app files dir (`biometric_unlock.v1`).
 
+#[cfg(not(target_os = "ios"))]
 use zeroize::Zeroizing;
 
 /// Why the phone gave no fingerprint or face.
