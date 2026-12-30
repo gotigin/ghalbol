@@ -1,0 +1,42 @@
+Fonts travel packed in the Android package (tools/font-pack): cargo-makepad copies the packed ones when
+MAKEPAD_PACKED_FONTS names their folder, and the app opens them when it reads them.
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -1647,6 +1647,11 @@ pub unsafe fn to_java_switch_activity(env: *mut jni_sys::JNIEnv) {
+     ndk_utils::call_void_method!(env, get_activity(), "switchActivity", "()V");
+ }
+ 
++extern "Rust" {
++    /// Defined by the app. Gives a file back as it is, or unpacked when the package holds it packed.
++    fn app_unpack_asset(data: Vec<u8>) -> Option<Vec<u8>>;
++}
++
+ pub(crate) unsafe fn to_java_load_asset(filepath: &str) -> Option<Vec<u8>> {
+     let env = attach_jni_env();
+ 
+@@ -1674,7 +1679,7 @@ pub(crate) unsafe fn to_java_load_asset(filepath: &str) -> Option<Vec<u8>> {
+     buffer.resize(length as usize, 0u8);
+     if ndk_sys::AAsset_read(asset, buffer.as_ptr() as *mut _, length as _) > 0 {
+         ndk_sys::AAsset_close(asset);
+-        return Some(buffer);
++        return app_unpack_asset(buffer);
+     }
+     return None;
+ }
+--- a/tools/cargo_makepad/src/font_assets.rs
++++ b/tools/cargo_makepad/src/font_assets.rs
+@@ -234,6 +234,14 @@ impl<'a> FontPackage<'a> {
+                     format!("cannot create resource directory {parent:?}: {error}")
+                 })?;
+             }
++            // A folder with packed copies of the fonts: `<folder>/<logical path>`.
++            let packed = std::env::var_os("MAKEPAD_PACKED_FONTS")
++                .filter(|_| is_font_path(&source_path))
++                .map(|folder| Path::new(&folder).join(&logical_path));
++            if let Some(packed) = &packed {
++                self.packaged.insert(logical_path, packed.metadata().map_or(0, |file| file.len()));
++            }
++            let source_path = packed.unwrap_or(source_path);
+             fs::copy(&source_path, &dest_path).map_err(|error| {
+                 format!("cannot copy resource {source_path:?} to {dest_path:?}: {error}")
+             })?;

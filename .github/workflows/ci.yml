@@ -55,6 +55,9 @@ jobs:
       - name: App tests (languages, bubbles, navigation history)
         run: cargo test -p ghalbol_app
 
+      - name: Fonts come back whole (packed for Android)
+        run: cargo test -p ghalbol_font_pack
+
       - name: Check whole workspace (all targets)
         run: cargo check --workspace --all-targets
 

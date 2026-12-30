@@ -16,7 +16,7 @@ This directory contains the **GhalBol** messenger (E2EE chat and calls), built o
 |------|------|
 | `src/main.rs` | Makepad 2 UI shell (~5200 lines). Hub, chat, invites, calls |
 | `src/i18n.rs` | UI language: thin wrapper over `ghalbol_core::i18n` (packs in `ghalbol_core/translations/`, 117 catalogue languages) |
-| `resources/fonts/` | Noto Sans scripts + Font Awesome (CJK LXGW and Noto Emoji come from `makepad_widgets`) |
+| `resources/fonts/` | Noto Sans scripts + Font Awesome (CJK LXGW and Noto Emoji come from `makepad_widgets`); packed by `tools/font-pack` for Android |
 | `resources/android/` | Android manifest template, launcher icons, launch theme |
 | `env/development.env` | Dev coord/delivery URLs, debug app ID |
 | `env/production.env` | Prod coord/delivery URLs |

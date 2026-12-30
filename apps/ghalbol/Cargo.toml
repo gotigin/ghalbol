@@ -42,6 +42,8 @@ arboard = { version = "3.6", default-features = false, features = ["image-data",
 # Must match makepad-platform's crates.io pin so JNI_OnLoad is not linked twice.
 [target.'cfg(target_os = "android")'.dependencies]
 makepad-android-state = "0.1.0"
+# Opens the fonts, which travel packed (scripts/build_android_app.sh).
+ghalbol_font_pack = { path = "../../tools/font-pack" }
 
 # Package stays `ghalbol_app` (Makepad/Android `-p` + resource folder). Binary is kebab-case.
 [[bin]]

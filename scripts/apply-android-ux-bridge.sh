@@ -55,11 +55,12 @@ SDK_RS=$ANDROID/sdk.rs
 # the one that asked. A new document gets its exact type.
 # android_display_size: a new display size counts as soon as the app is in front again.
 # arm32_no_gap_in_draw_vars: on 32-bit ARM the numbers of every letter were read one place too early: no text.
+# packed_fonts: the fonts in the package are packed smaller (tools/font-pack), and the app opens them.
 # aab_resource_numbers: the app in a Play bundle finds its resources (docs/PUBLISH_PLAY_STORE.md).
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
   keyboard_room_without_field aab_resource_numbers android_window_made_anew android_display_size
-  android_file_answer_kept android_rest_out_of_sight arm32_no_gap_in_draw_vars)
+  android_file_answer_kept android_rest_out_of_sight arm32_no_gap_in_draw_vars packed_fonts)
 # Also patches of every platform, in a file that is made anew here.
 OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole)
 # apply-makepad-web-patches.sh patches the files of these as well.
@@ -274,6 +275,17 @@ edit "$COMPILE_RS" "the smaller library" 'fn strip_library(' perl -0pe '
 '
 [[ "$(grep -cF 'strip_library(sdk_dir, host_os, urls, &dst_lib)?;' "$WORK/$COMPILE_RS")" == 2 ]] ||
   die "the smaller library does not fit compile.rs of $REV"
+
+# The C++ library of the NDK comes with the names of its functions too, five times as large.
+edit "$COMPILE_RS" "the smaller C++ library" 'strip_library(sdk_dir, host_os, urls, &dst_lib)?;' perl -0pe '
+  s{( +)(cp\(&candidate, &dst_lib, false\)\?;\n)(?=(?:(?!cp\().)*?Bundled NDK shared dep)}{$1$2$1strip_library(sdk_dir, host_os, urls, &dst_lib)?;\n}gs;
+'
+[[ "$(grep -cF 'strip_library(sdk_dir, host_os, urls, &dst_lib)?;' "$WORK/$COMPILE_RS")" == 4 ]] ||
+  die "the smaller C++ library does not fit compile.rs of $REV"
+
+# The icon files next to the other resources are for the computer versions; Android has its own in res/.
+edit "$COMPILE_RS" "no computer icons" 'starts_with("icon_")' \
+  sed -E '/^fn cp_android_runtime_assets\(/,/^}/s/^( +)\|relative\| relative\.starts_with\("android"\) \|\| relative\.starts_with\("ios"\),$/\1|relative| {\n\1    let name = relative.to_string_lossy();\n\1    relative.starts_with("android")\n\1        || relative.starts_with("ios")\n\1        || name.starts_with("icon_")\n\1        || name == "icon.ico"\n\1},/'
 
 # Extra files for the Play bundle that no device gets, one "folder/name:file" per line in
 # GHALBOL_BUNDLE_METADATA: the function names (build_android_app.sh).

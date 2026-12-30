@@ -197,6 +197,7 @@ Linux debug data: `~/.local/share/com.ghalbol.debug/` (release: `~/.local/share/
 | Android: read on screen, sender single tick | `set_app_visible(false)` while backgrounded; resume must reopen the read gate |
 | Android: no messages after reboot or update until app opened | Activity is the process and the key is locked; `GhalbolBootReceiver` posts a "tap to open" notification (id 71002). Android 10+ forbids the app opening itself |
 | Android: no messages with screen off | The phone paused the app. App log: "the phone paused the app for … s" (`background.rs`); Settings → "Messages and calls with the screen off"; [PRODUCTION_RELEASE.md](docs/PRODUCTION_RELEASE.md) |
+| Android: squares instead of letters | A font in the package did not open: `app_unpack_asset` in `main.rs`, `tools/font-pack` (`cargo test -p ghalbol_font_pack`), or it is missing in `font_assets` |
 | Linux: quiet after login | Autostart `~/.config/autostart/com.ghalbol.desktop` starts `ghalbol-app` (release builds only — dev builds never install autostart) |
 | Linux: click on a notice does not raise the window | `linux_notice.rs`; Makepad built without `patches/makepad/linux_raise_window.rs.patch` (`cargo ghalbol-dev` and the package scripts apply it) |
 | Windows: the app does not start, or asks for `libstdc++-6.dll` | Built without `windows_ensure_toolchain` (`scripts/windows-env.sh`), which puts the C++ library into the program. `wack-precheck.sh` finds it |
