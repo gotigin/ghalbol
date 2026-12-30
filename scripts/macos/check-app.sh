@@ -5,8 +5,8 @@
 #
 #   scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" <out>
 #
-# Everything stays on this Mac: the app talks to the servers that this script starts. Each account
-# has a home folder of its own under <out>. Written for the bash 3.2 that macOS has.
+# Everything stays on this Mac: the app talks to the servers that this script starts. A and B
+# have a home folder of their own under <out>; C uses that of the test Mac. Written for the bash 3.2 that macOS has.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 source "$ROOT/scripts/cargo-target-dir.sh"
@@ -47,14 +47,7 @@ PIDS+=($!)
 
 # start <A|B>: sets PID_A or PID_B
 start() {
-  if [[ ! -d "$OUT/home-$1" ]]; then
-    mkdir -p "$OUT/home-$1/Library/Keychains" "$OUT/home-$1/Library/Preferences"
-    # A Keychain of its own, as a person's home folder has one. It is open once it is made.
-    local ring="$OUT/home-$1/Library/Keychains/login.keychain-db"
-    HOME="$OUT/home-$1" security create-keychain -p test "$ring" &&
-      HOME="$OUT/home-$1" security default-keychain -d user -s "$ring" &&
-      HOME="$OUT/home-$1" security list-keychains -d user -s "$ring" || bad "$1: a Keychain"
-  fi
+  mkdir -p "$OUT/home-$1"
   HOME="$OUT/home-$1" GHALBOL_LOOK="$2" "$BIN" >>"$OUT/app-$1.log" 2>&1 &
   eval "PID_$1=$!"
   PIDS+=($!)
@@ -149,7 +142,7 @@ hand screen shot "$OUT/file-3-chosen.png"
 hand "$PID_A" return
 sleep 3
 hand screen shot "$OUT/file-4-before.png"
-hand "$PID_A" return
+hand "$PID_A" tap 84.2 95.2
 should "B: the file is there" hand "$PID_B" wait 30 "from-a-mac"
 hand screen shot "$OUT/file-5-after.png"
 # A file window that is still open would block the rest.
@@ -179,12 +172,6 @@ call video "Video call"
 # B ends. A link from outside comes to A, and after a new start the Keychain opens A's account.
 kill "$PID_B"; wait "$PID_B" 2>/dev/null
 hand "$PID_A" click 10 "Settings" >/dev/null
-sleep 1
-hand "$PID_A" shot "$OUT/A-8-settings.png"
-should "A: page about the password" hand "$PID_A" click 10 "When to ask for the password"
-should "A: don't ask" hand "$PID_A" click 10 "Don't ask on this device"
-sleep 2
-hand "$PID_A" shot "$OUT/A-9-ask.png"
 should "open a ghalbol:// link" open -a "$APP" "ghalbol://${LINK#https://ghalbol.com/}"
 sleep 4
 hand screen shot "$OUT/link.png"
@@ -192,9 +179,32 @@ kill -0 "$PID_A" 2>/dev/null && good "A still runs" || bad "A has ended"
 kill "$PID_A"; sleep 3
 kill -9 "$PID_A" 2>/dev/null && bad "A does not end when it is asked to"
 wait "$PID_A" 2>/dev/null
-start A light
-should "A again: chats without the password" hand "$PID_A" wait 40 "New chat"
-hand "$PID_A" shot "$OUT/A-7-again.png"
+
+# As a person starts it: by macOS itself and with this Mac's own home folder and Keychain. Only so
+# can macOS ask about notices, and only so is there a Keychain that opens the app the next time.
+opened() {
+  open -n "$APP" --stdout "$OUT/app-C.log" --stderr "$OUT/app-C.log"
+  sleep 4
+  PID_C="$(pgrep -nf "$BIN")"
+  PIDS+=("$PID_C")
+}
+opened
+account C "$PID_C"
+sleep 3
+hand screen shot "$OUT/C-1-notices.png"
+hand "$PID_C" click 10 "Settings" >/dev/null
+for _ in 1 2 3 4 5 6 7 8; do
+  hand "$PID_C" click 1 "When to ask for the password" >/dev/null 2>&1 && break
+  hand "$PID_C" scroll -8
+done
+hand "$PID_C" shot "$OUT/C-2-settings.png"
+should "C: don't ask" hand "$PID_C" click 10 "Don't ask on this device"
+sleep 2
+hand screen shot "$OUT/C-3-ask.png"
+kill "$PID_C"; sleep 3
+opened
+should "C again: chats without the password" hand "$PID_C" wait 40 "New chat"
+hand screen shot "$OUT/C-4-again.png"
 
 grep -hE "notice|kept|Storage|audio|panicked" "$OUT"/app-?.log | sort | uniq -c | sort -rn | head -40
 exit $FAILED

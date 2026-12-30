@@ -10,7 +10,7 @@ Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (dra
 
 **Seen to work on GitHub's Macs:** all tests of `ghalbol_core`, also those for Apple's voice unit, network monitor and video hardware; the type check for Intel; the app starts in the light and the dark look; two new accounts; a second start ends and leaves the first copy; the invitation page, and its link on the clipboard; the package for both processors (97 MB as `.dmg`), copied out of the `.dmg` and started; joining with a link, messages both ways with their ticks, a voice call and a video call with the test picture (direct, encoded by Apple's hardware or OpenH264), and a `ghalbol://` link from outside.
 
-**Written, not yet seen to work:** notices (macOS refused the permission on the test Mac; the log now says why), the Keychain (the setting "Don't ask on this device"), sending a file, and opening files and pages.
+**Written, not yet seen to work:** notices (macOS refused the permission on the test Mac; the log now says why), the Keychain (the setting "Don't ask on this device"), sending a file (choosing it in the file window of macOS works), and opening files and pages.
 
 **Start a test:** push to the branch. A change in the paths listed in `.github/workflows/macos.yml` starts it; `[mac package]` in the last commit message also builds the package. Then:
 
