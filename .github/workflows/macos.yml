@@ -1,0 +1,84 @@
+# GhalBol on a Mac: tested, built for Apple's and for Intel's processors, started and used.
+# Nothing is published, and nothing here is signed for other people's Macs (docs/MAC_PLAN.md).
+name: macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-ps842k]
+    paths:
+      - .github/workflows/macos.yml
+      - Cargo.lock
+      - "ghalbol_core/**"
+      - "apps/ghalbol/**"
+      - "patches/makepad/**"
+      - "scripts/package_macos.sh"
+      - "scripts/macos/**"
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  RUSTFLAGS: -D warnings
+  MACOSX_DEPLOYMENT_TARGET: "12.0"
+
+jobs:
+  core:
+    name: Core tests
+    runs-on: macos-26
+    env:
+      GHALBOL_COORD_URLS: ""
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-core
+          cache-on-failure: true
+      - run: cargo test -p ghalbol_core --lib --test encrypted_storage --no-run
+      - run: cargo test -p ghalbol_core --lib --test encrypted_storage
+
+  start:
+    name: Build and use (Apple processor)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-start
+          cache-on-failure: true
+      - name: Build
+        run: ./scripts/package_macos.sh --dev --target aarch64-apple-darwin
+      - name: Local servers
+        run: cargo build -p ghalbol_coord -p ghalbol_delivery
+      - name: Start and use
+        timeout-minutes: 15
+        run: ./scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-pictures
+          path: |
+            out/*.png
+            out/*.log
+            ~/Library/Logs/DiagnosticReports/*
+
+  intel:
+    name: Check (Intel processor)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-intel
+          cache-on-failure: true
+      - run: cargo check -p ghalbol_app --target x86_64-apple-darwin

@@ -13,7 +13,7 @@ use crate::p2p_runtime::{self, p2p_poll_event, p2p_start, p2p_sync_ui_session};
 use crate::preferences_v1;
 
 use super::contacts::note_outbound_trust;
-#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 use super::identity::{keystore_exists, session_unlocked};
 use super::{
     cfg, json_error, require_app_namespace, require_contact_pk, require_delivery_message_id,
@@ -324,9 +324,11 @@ fn ui_visible_for_open_room_sync(opening_room: bool) -> bool {
 pub fn desktop_session_start(app_namespace: &str) {
     #[cfg(target_os = "linux")]
     crate::linux_desktop_launch::install_user_autostart();
-    #[cfg(target_os = "windows")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     crate::desktop_notice::listen();
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(target_os = "macos")]
+    crate::mac_app::hear_links();
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     if keystore_exists(app_namespace) && !session_unlocked() {
         crate::desktop_notice::notify_unlock_needed();
     }
@@ -1010,7 +1012,7 @@ fn send_about(peer: &str, text: &str, about: Option<&About>) -> Result<(), Strin
 /// Desktop: the window came to the front or went behind another one. It decides about notices only.
 pub fn set_window_focused(focused: bool) {
     crate::connect::ui_session::set_window_behind(!focused);
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     if focused {
         crate::desktop_notice::close_unlock_notice();
     }
@@ -1023,7 +1025,7 @@ pub fn take_window_raise() -> Option<String> {
 
 /// The app exits: nobody would answer its notices.
 pub fn close_notices() {
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     crate::desktop_notice::close_all();
 }
 
