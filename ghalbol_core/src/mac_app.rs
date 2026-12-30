@@ -43,12 +43,12 @@ pub(crate) fn open(address: &str) -> Result<(), String> {
     let url = if address.starts_with('/') {
         NSURL::fileURLWithPath(&text)
     } else {
-        NSURL::URLWithString(&text).ok_or("not an address")?
+        NSURL::URLWithString(&text).ok_or("url not understood")?
     };
     if NSWorkspace::sharedWorkspace().openURL(&url) {
         Ok(())
     } else {
-        Err("no program on this Mac opens it".into())
+        Err("no program opens this url or file".into())
     }
 }
 
