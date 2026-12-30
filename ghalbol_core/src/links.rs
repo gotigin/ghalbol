@@ -53,7 +53,10 @@ fn percent(text: &str) -> String {
     out
 }
 
-#[cfg(not(target_os = "android"))]
+#[cfg(target_os = "ios")]
+pub(crate) use crate::ios_app::open_address as open;
+
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub(crate) fn open(address: &str) -> Result<(), String> {
     #[cfg(target_os = "windows")]
     let mut opener = {

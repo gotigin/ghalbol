@@ -156,6 +156,20 @@ pub fn secret_shown(shown: bool) {
     let _ = shown;
 }
 
+/// The save dialog made nothing yet on an iPhone.
+#[cfg(target_os = "ios")]
+pub fn remove_document(_document: &str) {}
+
+/// Offer a PNG and the words that go with it in the iPhone's share sheet.
+#[cfg(target_os = "ios")]
+pub fn share_picture(_title: &str, words: &str, name: &str, png: Vec<u8>) -> Result<(), String> {
+    // An invitation is no secret, and iOS empties this folder.
+    let file = std::env::temp_dir().join(name);
+    std::fs::write(&file, png).map_err(|e| e.to_string())?;
+    crate::ios_app::share(Some(words.to_string()), vec![file]);
+    Ok(())
+}
+
 /// Offer a PNG and the words that go with it in Android's share menu.
 #[cfg(target_os = "android")]
 pub fn share_picture(title: &str, words: &str, name: &str, mut png: Vec<u8>) -> Result<(), String> {

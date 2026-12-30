@@ -478,12 +478,16 @@ impl App {
     /// `save_file_to` goes on with the answer.
     fn save_file(&mut self, cx: &mut Cx, path: &str) -> Option<Result<String, String>> {
         self.say_over_photo(cx, "");
-        #[cfg(phone)]
+        // The share sheet says by itself what became of it.
+        #[cfg(target_os = "ios")]
+        return host::share_attachment(path).err().map(Err);
+        #[cfg(target_os = "android")]
         if let Some(name) = host::name_for_save_dialog(path) {
             self.attachment_to_save = path.to_string();
             android_pick::ask_where_to_save(cx, android_pick::SAVED_FILE, name);
             return None;
         }
+        #[cfg(not(target_os = "ios"))]
         Some(host::save_attachment(path).map(|done| saved_note(&done)))
     }
 
@@ -1475,6 +1479,10 @@ impl App {
         self.take_ask_password(cx);
         self.stop_hiding_password_page(cx);
         self.ask_fingerprint_when_due(cx);
+        #[cfg(target_os = "ios")]
+        if host::take_media_answer() {
+            self.question_answered(cx);
+        }
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {
                 self.show_chat_error(cx, format!("Network: {e}"));

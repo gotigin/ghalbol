@@ -36,7 +36,7 @@ mod quality;
 mod recover;
 mod session;
 mod workers;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
 mod test_pattern;
 
 pub(crate) use loss::Path;
@@ -119,7 +119,7 @@ pub fn publish_decoded_frame(call_id: &str, frame: RawVideoFrame) {
     } else {
         return;
     };
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
     crate::call_pictures::picture_ready();
     if first {
         crate::p2p::native_log::info(
@@ -152,7 +152,7 @@ pub fn publish_local_preview(call_id: &str, frame: RawVideoFrame) {
     } else {
         return;
     };
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
     crate::call_pictures::picture_ready();
     if first {
         crate::p2p::native_log::info(

@@ -142,6 +142,10 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 
 [target.'cfg(target_os = "ios")'.dependencies]
 cpal = "0.15"
+dispatch2 = "0.3"
+objc2-av-foundation = "0.3"
+objc2-core-foundation = "0.3"
+objc2-ui-kit = "0.3"
 openh264 = "0.9"
 rqrr = "0.9"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }

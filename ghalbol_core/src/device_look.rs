@@ -45,6 +45,12 @@ pub fn dark_look() -> bool {
             }
         }
     });
+    #[cfg(target_os = "ios")]
+    if chosen().is_none() {
+        if let Some(dark) = crate::ios_app::dark() {
+            DARK.store(dark, Ordering::Release);
+        }
+    }
     #[cfg(target_os = "android")]
     if chosen().is_none() {
         if let Some(dark) = android::dark() {

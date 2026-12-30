@@ -13,7 +13,7 @@ use crate::p2p_runtime::{self, p2p_poll_event, p2p_start, p2p_sync_ui_session};
 use crate::preferences_v1;
 
 use super::contacts::note_outbound_trust;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 use super::identity::{keystore_exists, session_unlocked};
 use super::{
     cfg, json_error, require_app_namespace, require_contact_pk, require_delivery_message_id,
@@ -113,6 +113,18 @@ pub fn keep_picked_file(app_namespace: &str, picked: &str) -> Result<String, Str
     let (name, _, mut file) = crate::incoming_call_android::open_content_uri(picked)?;
     let path = crate::attach_v1::keep_to_send(app_namespace, &name, &mut file)?;
     Ok(path.display().to_string())
+}
+
+/// iPhone: the same for a file that the picker copied into the app's folder for passing files.
+#[cfg(target_os = "ios")]
+pub fn keep_picked_file(app_namespace: &str, picked: &str) -> Result<String, String> {
+    let picked = std::path::Path::new(picked);
+    let name = picked.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    let mut file = std::fs::File::open(picked).map_err(|e| e.to_string())?;
+    let kept = crate::attach_v1::keep_to_send(app_namespace, &name, &mut file);
+    // The unencrypted copy has served.
+    let _ = std::fs::remove_file(picked);
+    Ok(kept?.display().to_string())
 }
 
 /// Remove a file that was kept for sending (a picked one on Android, a photo taken here) and is not
@@ -324,11 +336,11 @@ fn ui_visible_for_open_room_sync(opening_room: bool) -> bool {
 pub fn desktop_session_start(app_namespace: &str) {
     #[cfg(target_os = "linux")]
     crate::linux_desktop_launch::install_user_autostart();
-    #[cfg(any(target_os = "macos", target_os = "windows"))]
+    #[cfg(any(target_os = "macos", target_os = "ios", target_os = "windows"))]
     crate::desktop_notice::listen();
     #[cfg(target_os = "macos")]
     crate::mac_app::hear_links();
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
     if keystore_exists(app_namespace) && !session_unlocked() {
         crate::desktop_notice::notify_unlock_needed();
     }
@@ -638,8 +650,17 @@ pub fn name_for_save_dialog(local_path: &str) -> Option<String> {
         .then(|| crate::local_media::viewer_name(local_path))
 }
 
-/// Copy a downloaded attachment to `document`, which the system's save dialog made.
-#[cfg(target_os = "android")]
+/// An iPhone has no folder for downloads: the share sheet offers "Save to Files" and the photos.
+#[cfg(target_os = "ios")]
+pub fn share_attachment(local_path: &str) -> Result<(), String> {
+    let copy = crate::local_media::copy_for_viewer(&crate::local_media::active_config(), local_path)
+        .map_err(|_| "Attachment file is missing".to_string())?;
+    crate::ios_app::share(None, vec![copy]);
+    Ok(())
+}
+
+/// Copy a downloaded attachment to `document`, which the system's save dialog made or named.
+#[cfg(any(target_os = "android", target_os = "ios"))]
 pub fn save_attachment_to(local_path: &str, document: &str) -> Result<(), String> {
     // Read it inside: the empty document exists already, and goes again if this fails.
     let content = |out: &mut dyn std::io::Write| {
@@ -647,6 +668,9 @@ pub fn save_attachment_to(local_path: &str, document: &str) -> Result<(), String
             .map_err(|_| "Attachment file is missing".to_string())?
             .copy_to(out)
     };
+    #[cfg(target_os = "ios")]
+    return std::fs::File::create(document).map_err(|e| e.to_string()).and_then(|mut file| content(&mut file));
+    #[cfg(target_os = "android")]
     crate::incoming_call_android::save_file_to_document(&content, document)
 }
 
@@ -852,15 +876,23 @@ pub fn open_local_file(path: &str) -> Result<(), String> {
     }
     let path = crate::local_media::copy_for_viewer(&crate::local_media::active_config(), path)
         .map_err(|_| "That file is not on this device yet.".to_string())?;
+    #[cfg(target_os = "ios")]
+    {
+        crate::ios_app::open_file(path);
+        Ok(())
+    }
     #[cfg(target_os = "windows")]
     // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
     let mut opener = std::process::Command::new("explorer.exe");
     #[cfg(target_os = "macos")]
     let mut opener = std::process::Command::new("open");
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "ios")))]
     let mut opener = std::process::Command::new("xdg-open");
-    opener.arg(path).spawn().map_err(|e| e.to_string())?;
-    Ok(())
+    #[cfg(not(target_os = "ios"))]
+    {
+        opener.arg(path).spawn().map_err(|e| e.to_string())?;
+        Ok(())
+    }
 }
 
 /// Soft UI/API ceiling — sealed delivery blobs stay well under the 4 MiB ciphertext cap.
@@ -1012,7 +1044,7 @@ fn send_about(peer: &str, text: &str, about: Option<&About>) -> Result<(), Strin
 /// Desktop: the window came to the front or went behind another one. It decides about notices only.
 pub fn set_window_focused(focused: bool) {
     crate::connect::ui_session::set_window_behind(!focused);
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
     if focused {
         crate::desktop_notice::close_unlock_notice();
     }
@@ -1025,7 +1057,7 @@ pub fn take_window_raise() -> Option<String> {
 
 /// The app exits: nobody would answer its notices.
 pub fn close_notices() {
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
     crate::desktop_notice::close_all();
 }
 

@@ -1,0 +1,218 @@
+iOS apps have to use scenes with the SDK after 26: a scene delegate opens the window, and links that
+open the app are told as the notification "MakepadOpenURL". For iPhone builds only.
+
+diff --git a/platform/src/os/apple/ios/ios_app.rs b/platform/src/os/apple/ios/ios_app.rs
+index 087e6e5e..0e1f1a67 100644
+--- a/platform/src/os/apple/ios/ios_app.rs
++++ b/platform/src/os/apple/ios/ios_app.rs
+@@ -152,7 +152,10 @@ pub struct IosClasses {
+ impl IosClasses {
+     pub fn new() -> Self {
+         Self {
+-            app_delegate: define_ios_app_delegate(),
++            app_delegate: {
++                define_scene_delegate();
++                define_ios_app_delegate()
++            },
+             view_controller: define_makepad_view_controller(),
+             mtk_view: define_mtk_view(),
+             mtk_view_delegate: define_mtk_view_delegate(),
+@@ -310,13 +313,25 @@ pub fn new(
+         }
+     }
+ 
+-    pub fn did_finish_launching_with_options(&mut self) {
++    /// The app's one window. `scene` is nil in an app whose Info.plist names no scenes.
++    pub fn open_window(&mut self, scene: ObjcId) {
+         unsafe {
+-            let main_screen: ObjcId = msg_send![class!(UIScreen), mainScreen];
+-            let screen_rect: NSRect = msg_send![main_screen, bounds];
+-
+             let window_obj: ObjcId = msg_send![class!(UIWindow), alloc];
+-            let window_obj: ObjcId = msg_send![window_obj, initWithFrame: screen_rect];
++            let window_obj: ObjcId = if scene.is_null() {
++                let main_screen: ObjcId = msg_send![class!(UIScreen), mainScreen];
++                let screen_rect: NSRect = msg_send![main_screen, bounds];
++                msg_send![window_obj, initWithFrame: screen_rect]
++            } else {
++                msg_send![window_obj, initWithWindowScene: scene]
++            };
++            // iOS may take the scene of an app in the background and give a new one later: the page
++            // with everything on it goes on in a new window.
++            if let Some(view_ctrl_obj) = self.view_controller {
++                let () = msg_send![window_obj, setRootViewController: view_ctrl_obj];
++                let () = msg_send![window_obj, makeKeyAndVisible];
++                return;
++            }
++            let screen_rect: NSRect = msg_send![window_obj, bounds];
+ 
+             let mtk_view_obj: ObjcId = msg_send![get_ios_class_global().mtk_view, alloc];
+             let mtk_view_obj: ObjcId = msg_send![mtk_view_obj, initWithFrame: screen_rect];
+diff --git a/platform/src/os/apple/ios/ios_delegates.rs b/platform/src/os/apple/ios/ios_delegates.rs
+index 74dc30a6..a2abbc45 100644
+--- a/platform/src/os/apple/ios/ios_delegates.rs
++++ b/platform/src/os/apple/ios/ios_delegates.rs
+@@ -6,7 +6,7 @@
+     makepad_math::*,
+     os::{
+         apple::apple_sys::*,
+-        apple::apple_util::key_modifiers_from_flags,
++        apple::apple_util::{key_modifiers_from_flags, str_to_nsstring},
+         apple::ios::ios_event::IosEvent,
+         apple::ios_app::IosApp,
+         apple::ios_app::{with_ios_app, GEOM_CHECK_PENDING, IOS_APP},
+@@ -395,6 +395,122 @@ extern "C" fn view_safe_area_insets_did_change(_this: &Object, _: Sel) {
+     decl.register()
+ }
+ 
++/// Tells the app of a link that was opened, by the notification "MakepadOpenURL".
++fn tell_link(url: ObjcId) {
++    if url.is_null() {
++        return;
++    }
++    unsafe {
++        let link: ObjcId = msg_send![url, absoluteString];
++        let center: ObjcId = msg_send![class!(NSNotificationCenter), defaultCenter];
++        let () = msg_send![center, postNotificationName: str_to_nsstring("MakepadOpenURL") object: link];
++    }
++}
++
++fn tell_links(contexts: ObjcId) {
++    unsafe {
++        let all: ObjcId = msg_send![contexts, allObjects];
++        let count: u64 = msg_send![all, count];
++        for index in 0..count {
++            let context: ObjcId = msg_send![all, objectAtIndex: index];
++            tell_link(msg_send![context, URL]);
++        }
++    }
++}
++
++/// `webpageURL` is nil for anything but a link of a website that belongs to the app.
++fn tell_activity(activity: ObjcId) {
++    tell_link(unsafe { msg_send![activity, webpageURL] });
++}
++
++/// The app's window as iOS wants it since iOS 13. An app uses it by naming `MakepadSceneDelegate`
++/// under UIApplicationSceneManifest in its Info.plist; iOS then calls these instead of the
++/// application delegate's functions of the same meaning.
++pub fn define_scene_delegate() -> *const Class {
++    let superclass = class!(UIResponder);
++    let mut decl = ClassDecl::new("MakepadSceneDelegate", superclass).unwrap();
++
++    extern "C" fn will_connect(_: &Object, _: Sel, scene: ObjcId, _: ObjcId, options: ObjcId) {
++        with_ios_app(|app| app.open_window(scene));
++        unsafe {
++            tell_links(msg_send![options, URLContexts]);
++            let activities: ObjcId = msg_send![options, userActivities];
++            let all: ObjcId = msg_send![activities, allObjects];
++            let count: u64 = msg_send![all, count];
++            for index in 0..count {
++                tell_activity(msg_send![all, objectAtIndex: index]);
++            }
++        }
++    }
++
++    extern "C" fn open_url_contexts(_: &Object, _: Sel, _: ObjcId, contexts: ObjcId) {
++        tell_links(contexts);
++    }
++
++    extern "C" fn continue_activity(_: &Object, _: Sel, _: ObjcId, activity: ObjcId) {
++        tell_activity(activity);
++    }
++
++    /// The first time these come before the app has started, which tells of itself.
++    fn tell(event: IosEvent) {
++        if !IosApp::is_before_first_draw() {
++            IosApp::do_callback(event);
++        }
++    }
++
++    extern "C" fn will_enter_foreground(_: &Object, _: Sel, _: ObjcId) {
++        tell(IosEvent::Foreground);
++    }
++
++    extern "C" fn did_enter_background(_: &Object, _: Sel, _: ObjcId) {
++        tell(IosEvent::Background);
++    }
++
++    extern "C" fn will_resign_active(_: &Object, _: Sel, _: ObjcId) {
++        tell(IosEvent::Pause);
++    }
++
++    extern "C" fn did_become_active(_: &Object, _: Sel, _: ObjcId) {
++        tell(IosEvent::Resume);
++    }
++
++    unsafe {
++        if let Some(protocol) = Protocol::get("UIWindowSceneDelegate") {
++            decl.add_protocol(protocol);
++        }
++        decl.add_method(
++            sel!(scene: willConnectToSession: options:),
++            will_connect as extern "C" fn(&Object, Sel, ObjcId, ObjcId, ObjcId),
++        );
++        decl.add_method(
++            sel!(scene: openURLContexts:),
++            open_url_contexts as extern "C" fn(&Object, Sel, ObjcId, ObjcId),
++        );
++        decl.add_method(
++            sel!(scene: continueUserActivity:),
++            continue_activity as extern "C" fn(&Object, Sel, ObjcId, ObjcId),
++        );
++        decl.add_method(
++            sel!(sceneWillEnterForeground:),
++            will_enter_foreground as extern "C" fn(&Object, Sel, ObjcId),
++        );
++        decl.add_method(
++            sel!(sceneDidEnterBackground:),
++            did_enter_background as extern "C" fn(&Object, Sel, ObjcId),
++        );
++        decl.add_method(
++            sel!(sceneWillResignActive:),
++            will_resign_active as extern "C" fn(&Object, Sel, ObjcId),
++        );
++        decl.add_method(
++            sel!(sceneDidBecomeActive:),
++            did_become_active as extern "C" fn(&Object, Sel, ObjcId),
++        );
++    }
++
++    decl.register()
++}
++
+ pub fn define_ios_app_delegate() -> *const Class {
+     let superclass = class!(NSObject);
+     let mut decl = ClassDecl::new("NSAppDelegate", superclass).unwrap();
+@@ -405,7 +521,19 @@ extern "C" fn did_finish_launching_with_options(
+         _: ObjcId,
+         _: ObjcId,
+     ) -> BOOL {
+-        with_ios_app(|app| app.did_finish_launching_with_options());
++        // With scenes the window comes with the scene (`MakepadSceneDelegate`).
++        let scenes: ObjcId = unsafe {
++            let main: ObjcId = msg_send![class!(NSBundle), mainBundle];
++            msg_send![main, objectForInfoDictionaryKey: str_to_nsstring("UIApplicationSceneManifest")]
++        };
++        if scenes.is_null() {
++            with_ios_app(|app| app.open_window(nil));
++        }
++        YES
++    }
++
++    extern "C" fn open_url(_: &Object, _: Sel, _: ObjcId, url: ObjcId, _: ObjcId) -> BOOL {
++        tell_link(url);
+         YES
+     }
+ 
+@@ -455,6 +583,10 @@ extern "C" fn application_will_terminate(_: &Object, _: Sel, _: ObjcId) {
+             sel!(applicationWillTerminate:),
+             application_will_terminate as extern "C" fn(&Object, Sel, ObjcId),
+         );
++        decl.add_method(
++            sel!(application: openURL: options:),
++            open_url as extern "C" fn(&Object, Sel, ObjcId, ObjcId, ObjcId) -> BOOL,
++        );
+     }
+ 
+     return decl.register();

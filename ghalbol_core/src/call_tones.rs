@@ -88,6 +88,25 @@ fn sound(wav: &[u8]) {
     });
 }
 
+/// Returns when it has been played.
+#[cfg(target_os = "ios")]
+fn sound(wav: &[u8]) {
+    use objc2::AnyThread;
+    use objc2_avf_audio::AVAudioPlayer;
+    use objc2_foundation::NSData;
+    objc2::rc::autoreleasepool(|_| {
+        // SAFETY: whole objects; the player lives until the sound has ended.
+        unsafe {
+            let Ok(player) = AVAudioPlayer::initWithData_error(AVAudioPlayer::alloc(), &NSData::with_bytes(wav)) else {
+                return;
+            };
+            if player.play() {
+                std::thread::sleep(Duration::from_secs_f64(player.duration().clamp(0.0, 10.0)));
+            }
+        }
+    });
+}
+
 fn ring_tone() -> Vec<u8> {
     let rate = 16000u32;
     let samples = rate / 2;

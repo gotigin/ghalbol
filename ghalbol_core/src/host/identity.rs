@@ -45,8 +45,8 @@ pub fn ask_for_notices() -> bool {
         static ASKED: AtomicBool = AtomicBool::new(false);
         !ASKED.swap(true, Ordering::SeqCst) && crate::incoming_call_android::ask_notices()
     }
-    // macOS asks in its own way, and the app does not wait for the answer.
-    #[cfg(target_os = "macos")]
+    // Apple's systems ask in their own way, and the app does not wait for the answer.
+    #[cfg(target_vendor = "apple")]
     crate::apple_notice::ask();
     #[cfg(not(target_os = "android"))]
     {
@@ -74,7 +74,15 @@ impl MissingPermissions {
         {
             Self(crate::incoming_call_android::missing_permissions())
         }
-        #[cfg(not(target_os = "android"))]
+        #[cfg(target_os = "ios")]
+        {
+            use crate::ios_app::{media_refused, notices_refused};
+            [(notices_refused(), Self::NOTICES), (media_refused(true), Self::MICROPHONE), (media_refused(false), Self::CAMERA)]
+                .iter()
+                .filter(|(refused, _)| *refused)
+                .fold(Self(0), |all, (_, one)| Self(all.0 | one.0))
+        }
+        #[cfg(not(any(target_os = "android", target_os = "ios")))]
         {
             Self::default()
         }
@@ -96,6 +104,8 @@ impl MissingPermissions {
     pub fn open_settings(self) {
         #[cfg(target_os = "android")]
         crate::incoming_call_android::open_missing(self.0);
+        #[cfg(target_os = "ios")]
+        crate::ios_app::open_settings();
     }
 }
 
@@ -119,20 +129,34 @@ pub fn ask_for_media(microphone: bool, camera: bool) -> bool {
     {
         crate::incoming_call_android::ask_media(microphone, camera)
     }
-    #[cfg(not(target_os = "android"))]
+    #[cfg(target_os = "ios")]
+    {
+        crate::ios_app::ask_media(microphone, camera)
+    }
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
         let _ = (microphone, camera);
         false
     }
 }
 
-/// Android was told not to give this app the microphone: in a call the other person hears nothing.
+/// iPhone: true once after each answer to the question of [`ask_for_media`]. Android tells the window.
+#[cfg(target_os = "ios")]
+pub fn take_media_answer() -> bool {
+    crate::ios_app::take_media_answer()
+}
+
+/// The phone was told not to give this app the microphone: in a call the other person hears nothing.
 pub fn microphone_refused() -> bool {
     #[cfg(target_os = "android")]
     {
         crate::incoming_call_android::microphone_refused()
     }
-    #[cfg(not(target_os = "android"))]
+    #[cfg(target_os = "ios")]
+    {
+        crate::ios_app::media_refused(true)
+    }
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
         false
     }
@@ -145,10 +169,12 @@ pub fn microphone_allowed_in_call() {
     crate::incoming_call_android::hold_microphone(true);
 }
 
-/// Android's page of settings for this app, for a permission that it no longer asks about.
+/// The phone's page of settings for this app, for a permission that it no longer asks about.
 pub fn open_app_settings() {
     #[cfg(target_os = "android")]
     crate::incoming_call_android::open_app_settings();
+    #[cfg(target_os = "ios")]
+    crate::ios_app::open_settings();
 }
 
 /// Hand this process's Java VM and Activity to native audio, camera, and HTTPS.
@@ -709,7 +735,11 @@ pub fn take_view_invite() -> Option<String> {
     {
         crate::one_copy::take_link()
     }
-    #[cfg(not(any(target_os = "android", target_os = "linux", target_os = "macos", target_os = "windows")))]
+    #[cfg(target_os = "ios")]
+    {
+        crate::ios_app::take_link()
+    }
+    #[cfg(not(any(target_os = "android", target_os = "ios", target_os = "linux", target_os = "macos", target_os = "windows")))]
     {
         None
     }
@@ -749,6 +779,9 @@ pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {
     {
         crate::one_copy::is_first(app_namespace, link)
     }
+    // iOS never starts a second one.
+    #[cfg(target_os = "ios")]
+    crate::ios_app::hear_links();
     #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
     {
         let _ = (app_namespace, link);

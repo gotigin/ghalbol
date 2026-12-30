@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 
 #[cfg(target_os = "linux")]
 use crate::linux_notice::Desktop;
-#[cfg(target_os = "macos")]
+#[cfg(target_vendor = "apple")]
 use crate::apple_notice::Desktop;
 #[cfg(target_os = "windows")]
 use crate::windows_notice::Desktop;
@@ -66,7 +66,7 @@ pub(crate) enum Sound {
 }
 
 enum Job {
-    #[cfg(any(target_os = "macos", target_os = "windows"))]
+    #[cfg(any(target_os = "macos", target_os = "ios", target_os = "windows"))]
     Listen,
     Show(String, Notice),
     Close(String),
@@ -125,7 +125,7 @@ pub(crate) fn close_all() {
 }
 
 /// At the start: Windows and macOS can have started the app for a click on a notice.
-#[cfg(any(target_os = "macos", target_os = "windows"))]
+#[cfg(any(target_os = "macos", target_os = "ios", target_os = "windows"))]
 pub(crate) fn listen() {
     send(Job::Listen);
 }
@@ -134,7 +134,7 @@ pub(crate) fn listen() {
 fn may_post() -> bool {
     #[cfg(target_os = "linux")]
     let skip = crate::linux_desktop_launch::skip_desktop_integration();
-    #[cfg(any(target_os = "macos", target_os = "windows"))]
+    #[cfg(any(target_os = "macos", target_os = "ios", target_os = "windows"))]
     let skip = std::env::var_os("GHALBOL_SKIP_DESKTOP_INSTALL").is_some_and(|v| v != "0");
     !cfg!(test) && !skip
 }
@@ -162,7 +162,7 @@ fn work(jobs: &Receiver<Job>) {
     let mut desktop = Desktop::new(slots.clone());
     while let Ok(job) = jobs.recv() {
         match job {
-            #[cfg(any(target_os = "macos", target_os = "windows"))]
+            #[cfg(any(target_os = "macos", target_os = "ios", target_os = "windows"))]
             Job::Listen => {}
             Job::Show(slot, notice) => {
                 let count = slots.lock().get(&slot).map_or(1, |s| s.count + 1);
