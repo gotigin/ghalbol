@@ -45,6 +45,13 @@ Version 1.2.1 changes no answer (1.2.0 was never on Google Play):
 
 Version 1.2.2 changes no answer either: it only changes how notices open the right chat.
 
+Version 1.3.0 changes no answer:
+
+- The invitation that a person shares now carries a greeting with their display name, if the switch on the Invite page is on. The person sends it, to whom they choose; we don't get it.
+- The app asks for a newer version every four hours instead of once a day, still only the Play Store app on the phone.
+- To tell a block from a fault of our servers it may ask Google or Cloudflare whether a connection that names our servers gets through. They see an internet address and that name, nothing about the person or the chats.
+- No new Android permission.
+
 Device or other IDs: the identity is a local key pair. The public key is registered for presence. We do not use the Android advertising ID.
 
 ## Copies of the account in the form
