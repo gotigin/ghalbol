@@ -18,7 +18,7 @@ mod imp {
     use jni::{Env, JavaVM, jni_sig, jni_str};
 
     use super::super::audio_device::is_android_audio_ready;
-    use super::super::loudspeaker::{found_devices, known_headset};
+    use super::super::loudspeaker::{NoteWay, found_devices, known_headset};
     use super::super::{log_audio_info, log_audio_warn};
 
     const MODE_NORMAL: i32 = 0;
@@ -105,8 +105,8 @@ mod imp {
         })
     }
 
-    /// Types of the outputs connected now.
-    fn output_types(env: &mut Env, am: &JObject) -> jni::errors::Result<Vec<i32>> {
+    /// Android's id and type of every output connected now.
+    fn outputs(env: &mut Env, am: &JObject) -> jni::errors::Result<Vec<(i32, i32)>> {
         let devices = env
             .call_method(
                 am,
@@ -116,12 +116,51 @@ mod imp {
             )?
             .l()?;
         let devices = env.cast_local::<JObjectArray>(devices)?;
-        let mut types = Vec::new();
+        let mut found = Vec::new();
         for i in 0..devices.len(env)? {
             let device = devices.get_element(env, i)?;
-            types.push(device_type(env, &device)?);
+            let id = env
+                .call_method(&device, jni_str!("getId"), jni_sig!(() -> int), &[])?
+                .i()?;
+            found.push((id, device_type(env, &device)?));
         }
-        Ok(types)
+        Ok(found)
+    }
+
+    /// Types of the outputs connected now.
+    fn output_types(env: &mut Env, am: &JObject) -> jni::errors::Result<Vec<i32>> {
+        Ok(outputs(env, am)?.into_iter().map(|(_, kind)| kind).collect())
+    }
+
+    /// Somebody records, any app: what tells a call from a call mode that was left behind.
+    fn microphone_in_use(env: &mut Env, am: &JObject) -> jni::errors::Result<bool> {
+        let list = env
+            .call_method(
+                am,
+                jni_str!("getActiveRecordingConfigurations"),
+                jni_sig!(() -> java.util.List),
+                &[],
+            )?
+            .l()?;
+        Ok(env
+            .call_method(&list, jni_str!("size"), jni_sig!(() -> int), &[])?
+            .i()?
+            > 0)
+    }
+
+    /// Where a voice note goes now.
+    pub(crate) fn note_way() -> NoteWay {
+        with_audio_manager(|env, am| {
+            let mode = env
+                .call_method(am, jni_str!("getMode"), jni_sig!(() -> int), &[])?
+                .i()?;
+            let in_call = mode != MODE_IN_COMMUNICATION || microphone_in_use(env, am)?;
+            Ok(NoteWay::find(!in_call, &outputs(env, am)?))
+        })
+        .unwrap_or_else(|e| {
+            log_audio_warn(format!("sound devices for a voice note: {e}"));
+            NoteWay::default()
+        })
     }
 
     /// Whether there is an earpiece, and the headset to use.
@@ -350,7 +389,11 @@ mod imp {
                     if let Err(e) = dark_at_the_ear(false) {
                         log_audio_warn(format!("dark screen at the ear: {e}"));
                     }
-                    if let Err(e) = release_device().and_then(|()| set_mode(MODE_NORMAL)) {
+                    if let Err(e) = release_device() {
+                        log_audio_warn(format!("call's sound device: {e}"));
+                    }
+                    // Whatever happened before: in call mode every other sound stays at the ear.
+                    if let Err(e) = set_mode(MODE_NORMAL) {
                         log_audio_warn(format!("normal mode: {e}"));
                     }
                 }
@@ -361,3 +404,5 @@ mod imp {
 
 #[cfg(target_os = "android")]
 pub use imp::{CallAudioRoute, reroute_call};
+#[cfg(target_os = "android")]
+pub(crate) use imp::note_way;

@@ -9,9 +9,10 @@ use std::time::{Duration, Instant};
 
 use cpal::traits::StreamTrait;
 
-use crate::call_media::{AudioCodec, FRAME_SAMPLES, OpusDecoderCodec, OpusEncoderCodec, SAMPLE_RATE_HZ};
+use crate::call_media::{AudioCodec, CallAec, FRAME_SAMPLES, OpusDecoderCodec, OpusEncoderCodec, SAMPLE_RATE_HZ};
 use crate::file_transfer::live::{self, LiveSay};
 use crate::p2p::native_log;
+use crate::voice_output::Output;
 
 /// Gathered before the first sound, so that packets may come unevenly.
 const HEAD_START: usize = SAMPLE_RATE_HZ as usize * 120 / 1000;
@@ -83,6 +84,9 @@ fn in_call() -> bool {
 static TALKING: Mutex<Option<Arc<Talk>>> = Mutex::new(None);
 /// Why the microphone did not open.
 static REFUSED: Mutex<Option<String>> = Mutex::new(None);
+/// Cleans and raises our voice as in calls: Android gives the bare microphone, much too quiet. Kept
+/// from one press of the button to the next, because it learns how loud the voice is.
+static CLEANER: Mutex<Option<CallAec>> = Mutex::new(None);
 static SPEAKER: Mutex<Option<mpsc::Sender<Vec<u8>>>> = Mutex::new(None);
 
 pub(crate) fn microphone() -> LiveMicrophone {
@@ -169,8 +173,10 @@ fn hear(talk: &Talk) -> Result<(), String> {
 }
 
 fn encode(encoder: &mut OpusEncoderCodec, samples: Vec<i16>, waiting: &mut VecDeque<Vec<u8>>) {
+    let mut cleaner = locked(&CLEANER);
+    let cleaner = cleaner.get_or_insert_with(CallAec::new);
     for frame in samples.chunks_exact(FRAME_SAMPLES) {
-        match encoder.encode(frame) {
+        match encoder.encode(&cleaner.clean_capture(frame)) {
             Ok(packet) => waiting.push_back(packet),
             Err(e) => native_log::warn("live", format!("voice: {e}")),
         }
@@ -247,12 +253,19 @@ impl Waiting {
 fn speak(packets: &mpsc::Receiver<Vec<u8>>) -> Result<(), String> {
     let mut decoder = OpusDecoderCodec::new()?;
     let waiting = Arc::new(Mutex::new(Waiting::default()));
-    let from = Arc::clone(&waiting);
-    let stream = crate::voice_note::start_output(move || locked(&from).next())?;
-    stream.play().map_err(|e| format!("speaker start: {e}"))?;
+    let start = || {
+        let from = Arc::clone(&waiting);
+        Output::start(move || locked(&from).next())
+    };
+    let mut output = start()?;
     let mut last = Instant::now();
     let mut frame = Vec::new();
     while last.elapsed() < REST {
+        if output.gone() {
+            // Before the new one: Android gives the way of the sound only once it is free.
+            drop(output);
+            output = start()?;
+        }
         if let Ok(packet) = packets.recv_timeout(Duration::from_millis(100)) {
             last = Instant::now();
             if decoder.decode(&packet, &mut frame).is_ok() {

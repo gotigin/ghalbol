@@ -103,9 +103,48 @@ pub(super) fn known_headset() -> Option<i32> {
     now().headset
 }
 
+/// Where the sound of a voice note goes on Android, which sends all sound to the ear while any app
+/// has the phone in call mode. Some apps leave it so when their call is over.
+#[cfg(any(test, target_os = "android"))]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct NoteWay {
+    /// Android's id of the loudspeaker, when Android has to be told to use it.
+    pub loudspeaker: Option<i32>,
+    /// Headphones or something else are connected, and Android chooses.
+    pub outside: bool,
+}
+
+#[cfg(any(test, target_os = "android"))]
+impl NoteWay {
+    /// `left_behind`: call mode without a call. In a real one the note stays with the call's sound:
+    /// from the loudspeaker the other person would hear it too. `outputs`: Android's ids and types.
+    pub(super) fn find(left_behind: bool, outputs: &[(i32, i32)]) -> Self {
+        const SPEAKER: i32 = 2;
+        /// Earpiece, loudspeaker, the phone network, and the loudspeaker for alarms.
+        const BUILT_IN: [i32; 4] = [1, SPEAKER, 18, 24];
+        let outside = outputs.iter().any(|(_, kind)| !BUILT_IN.contains(kind));
+        let speaker = outputs.iter().find(|(_, kind)| *kind == SPEAKER).map(|(id, _)| *id);
+        Self { loudspeaker: speaker.filter(|_| left_behind && !outside), outside }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_voice_note_is_loud_when_a_call_mode_was_left_behind() {
+        let phone = [(3, 1), (4, 2), (9, 18)];
+        let way = |loudspeaker, outside| NoteWay { loudspeaker, outside };
+        assert_eq!(NoteWay::find(true, &phone), way(Some(4), false));
+        assert_eq!(NoteWay::find(false, &phone), way(None, false));
+        // Bluetooth music, wired headphones, a hearing aid.
+        for kind in [8, 4, 23] {
+            let connected = [phone.as_slice(), &[(12, kind)]].concat();
+            assert_eq!(NoteWay::find(true, &connected), way(None, true));
+        }
+        assert_eq!(NoteWay::find(true, &[(3, 1)]), way(None, false));
+    }
 
     const WIRED: Option<i32> = Some(3);
 

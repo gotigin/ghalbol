@@ -13,6 +13,7 @@ use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, Sample};
 
 use crate::call_media::{LinearResampler, SAMPLE_RATE_HZ};
+use crate::voice_output::Output;
 use crate::voice_player::{Player, Playhead, SPEEDS};
 use crate::voice_msg_v1::{self, VOICE_MAX_DURATION_MS, decode_opus_blob_to_pcm, encode_pcm_to_opus_blob};
 
@@ -281,23 +282,16 @@ fn play_opus(
     let receipt_mid = message_id;
     thread::spawn(move || {
         // A played receipt means the person heard it: never send one when no output
-        // device opened (or `play()` failed) and nothing came out of the speaker.
-        let mut heard = false;
-        let mut player = Player::new(pcm, Arc::clone(&head));
-        let output = start_output(move || player.next_sample())
-            .and_then(|s| s.play().map(|()| s).map_err(|e| format!("speaker start: {e}")));
-        if let Err(e) = &output {
-            crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
-        }
-        if let Ok(stream) = output {
-            heard = wait_for_end(&head, &stop);
-            drop(stream);
-        }
+        // device opened and nothing came out of the speaker.
+        let heard = play_to_end(pcm, &head, &stop);
         let mut natural_complete = false;
         if let Ok(mut current) = playing_slot().lock() {
             if current.as_ref().is_some_and(|s| Arc::ptr_eq(&s.stop, &stop)) {
-                *current = None;
-                if let Ok(mut left) = LEFT_AT.lock() {
+                let part = current.take().map_or(0.0, |s| s.part());
+                if !heard {
+                    // It goes on from there when it is played again.
+                    leave_at(&path, part);
+                } else if let Ok(mut left) = LEFT_AT.lock() {
                     left.take_if(|(left, _)| *left == path);
                 }
                 natural_complete = heard;
@@ -313,8 +307,51 @@ fn play_opus(
     Ok(true)
 }
 
-/// Wait until the note is over. False when it was stopped, or when the speaker takes no more sound.
-fn wait_for_end(head: &Playhead, stop: &AtomicBool) -> bool {
+/// Play until the note is over. False when it was stopped or could not be played.
+fn play_to_end(pcm: Vec<i16>, head: &Arc<Playhead>, stop: &AtomicBool) -> bool {
+    /// A call that ends or a headset that comes takes the speaker away once or twice, not more.
+    const MOST_SPEAKERS: usize = 5;
+    /// What the speaker had taken and nobody heard.
+    const AGAIN: usize = SAMPLE_RATE_HZ as usize / 10;
+    let player = Arc::new(Mutex::new(Player::new(pcm, Arc::clone(head))));
+    let mut outside = false;
+    for _ in 0..MOST_SPEAKERS {
+        let from = Arc::clone(&player);
+        let output = match Output::start(move || from.lock().map_or(0, |mut p| p.next_sample())) {
+            Ok(output) => output,
+            Err(e) => {
+                crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
+                return false;
+            }
+        };
+        if outside && !output.outside() {
+            // Headphones were pulled out: nobody else is meant to hear the rest.
+            return false;
+        }
+        outside = output.outside();
+        match wait_for_end(head, stop, &output) {
+            End::Heard => return true,
+            End::Stopped => return false,
+            End::SpeakerGone => {
+                drop(output);
+                head.go_to(head.at().saturating_sub(AGAIN));
+            }
+        }
+    }
+    false
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum End {
+    Heard,
+    /// By the person, or because the speaker takes no more sound.
+    Stopped,
+    /// The sound has to go another way now.
+    SpeakerGone,
+}
+
+/// Wait until the note is over.
+fn wait_for_end(head: &Playhead, stop: &AtomicBool, output: &Output) -> End {
     const TICK: Duration = Duration::from_millis(50);
     const STUCK: Duration = Duration::from_secs(5);
     /// What the speaker still holds when it has taken the last sample.
@@ -323,17 +360,20 @@ fn wait_for_end(head: &Playhead, stop: &AtomicBool) -> bool {
     let mut ended = None;
     loop {
         if stop.load(Ordering::Relaxed) {
-            return false;
+            return End::Stopped;
+        }
+        if output.gone() && !head.ended() {
+            return End::SpeakerGone;
         }
         ended = if head.ended() { ended.or_else(|| Some(Instant::now())) } else { None };
         if ended.is_some_and(|since: Instant| since.elapsed() >= TAIL) {
-            return true;
+            return End::Heard;
         }
         if head.at() != at {
             (at, moved) = (head.at(), Instant::now());
         } else if ended.is_none() && moved.elapsed() > STUCK {
             crate::flow_log::warn("Voice", "voice note not played: the speaker takes no sound");
-            return false;
+            return End::Stopped;
         }
         thread::sleep(TICK);
     }
@@ -394,61 +434,6 @@ where
             None,
         )
         .map_err(|e| format!("mic stream: {e}"))
-}
-
-/// `next` gives one sample after the other, mono at 48 kHz.
-pub(crate) fn start_output(next: impl FnMut() -> i16 + Send + 'static) -> Result<cpal::Stream, String> {
-    let host = cpal::default_host();
-    let device = host
-        .default_output_device()
-        .ok_or_else(|| "no speaker".to_string())?;
-    let supported = device
-        .default_output_config()
-        .map_err(|e| format!("speaker config: {e}"))?;
-    let cfg = supported.config();
-    let rate = cfg.sample_rate.0;
-    let channels = cfg.channels.max(1) as usize;
-    match supported.sample_format() {
-        cpal::SampleFormat::F32 => output_typed::<f32>(&device, &cfg, rate, channels, next),
-        cpal::SampleFormat::I16 => output_typed::<i16>(&device, &cfg, rate, channels, next),
-        cpal::SampleFormat::U16 => output_typed::<u16>(&device, &cfg, rate, channels, next),
-        other => Err(format!("unsupported speaker format {other:?}")),
-    }
-}
-
-fn output_typed<T>(
-    device: &cpal::Device,
-    cfg: &cpal::StreamConfig,
-    rate: u32,
-    channels: usize,
-    mut next: impl FnMut() -> i16 + Send + 'static,
-) -> Result<cpal::Stream, String>
-where
-    T: cpal::SizedSample + FromSample<f32>,
-{
-    let mut sample = next();
-    let mut index = 0.0f64;
-    let step = f64::from(SAMPLE_RATE_HZ) / f64::from(rate.max(1));
-    device
-        .build_output_stream(
-            cfg,
-            move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
-                for frame in data.chunks_mut(channels) {
-                    let out = T::from_sample(sample as f32 / i16::MAX as f32);
-                    index += step;
-                    while index >= 1.0 {
-                        index -= 1.0;
-                        sample = next();
-                    }
-                    for slot in frame.iter_mut() {
-                        *slot = out;
-                    }
-                }
-            },
-            |e| eprintln!("ghalbol voice note speaker: {e}"),
-            None,
-        )
-        .map_err(|e| format!("speaker stream: {e}"))
 }
 
 #[cfg(test)]
