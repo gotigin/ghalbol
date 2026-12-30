@@ -1,6 +1,13 @@
 {
   "hosting": {
     "public": "public",
+    "redirects": [
+      {
+        "source": "/download/windows",
+        "destination": "https://apps.microsoft.com/detail/9NQPZD5HTJP9",
+        "type": 302
+      }
+    ],
     "ignore": [
       "firebase.json",
       "**/node_modules/**"

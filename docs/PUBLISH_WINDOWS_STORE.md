@@ -84,6 +84,8 @@ The same workflow starts the package on Windows, on a computer without a graphic
 3. Complete Store listing, age rating (not directed at children), privacy policy **https://ghalbol.com/privacy**, capabilities review (`runFullTrust`, network, webcam, microphone, `ghalbol://`)
 4. Submit for certification
 
+Version 1.2.1 was approved on 30 December 2026: https://apps.microsoft.com/detail/9NQPZD5HTJP9. A new version is an **Update** on the product's page.
+
 The first submission cannot be automated, and only a person may accept the agreements and press Submit ([checklist](https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist)).
 
 ### Texts and answers

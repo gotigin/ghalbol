@@ -62,7 +62,7 @@ You may keep a **copy of your account** (next section) or (after re-entering you
 
 ## Copies of your account
 
-So that you can get your account back after losing a device or removing the app, you can keep a copy. For a new account the app suggests a file with a password; it saves nothing until you confirm and choose the place, and you can go on without a copy. You can change your choice in Settings at any time. We never receive a copy.
+So that you can get your account back after losing a device or removing the app, you can keep a copy. Nothing is saved until you confirm it. From version 1.3.0 the app suggests a file with a password for a new account; you choose the place, and you can go on without a copy. You can change your choice in Settings at any time. We never receive a copy.
 
 A copy holds your identity, your contacts and your settings. It also holds your **messages**, unless you switch that off. A photo, voice recording or other file is only named in it; the file itself is left out. Your app password locks the identity in the copy. Your private key, together with its algorithm, encrypts the rest, so nobody without your password or your private key can read it.
 
@@ -102,7 +102,7 @@ When you place a **voice or video call**:
 
 **NAT traversal (calls):** If a direct connection is not possible, the app may use the **coord byte bridge** on **GhalBol coordination servers** (for example `coord.ghalbol.com`). Traffic remains encrypted at the transport/protocol layers. Chat text uses the **delivery mailbox**, not the bridge.
 
-**Reachability:** The app always tries GhalBol servers **directly** first. If the device is online, general internet works, and our hosts still look blocked, the app looks for another way to the same servers: first without showing their name, if need be after asking **Cloudflare** or **Google** (public name services) for the address of our servers, then through **Tor**, which is part of the app in versions that have it. For that it may ask the **Tor Project** for entrances and use one of them. These services see your internet address and that you use Tor or ask for our servers, never your messages or who you write to. To tell a block from a fault of our servers, it may ask **Google** or **Cloudflare** whether a connection that names our servers gets through. Offline or local Wi‑Fi login failures do not start Tor, and neither does a call that already runs directly between the two devices. Call media stays on the direct/peer path when that path works.
+**Reachability:** The app always tries GhalBol servers **directly** first. If the device is online, general internet works, and our hosts still look blocked, the app looks for another way to the same servers: first without showing their name, if need be after asking **Cloudflare** or **Google** (public name services) for the address of our servers, then through **Tor**, which is part of the app in versions that have it. For that it may ask the **Tor Project** for entrances and use one of them. These services see your internet address and that you use Tor or ask for our servers, never your messages or who you write to. To tell a block from a fault of our servers, it may ask **Google** or **Cloudflare** whether a connection that names our servers gets through. Offline or local Wi‑Fi login failures do not start Tor. From version 1.3.0, a call that already runs directly between the two devices does not start it either. Call media stays on the direct/peer path when that path works.
 
 ---
 
