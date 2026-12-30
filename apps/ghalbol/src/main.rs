@@ -976,9 +976,20 @@ impl App {
                 self.drain_events(cx);
                 // Poll may join via QR / roster bumps — open the room same frame.
                 self.sync_open_chat(cx);
+                clear_script_leftovers(cx);
             }
         }
     }
+}
+
+/// Each `script_eval!` leaves objects behind. Makepad clears them only after it has drawn, and out of
+/// sight nothing is drawn: there they piled up by about 10 MB an hour.
+fn clear_script_leftovers(cx: &mut Cx) {
+    cx.with_vm(|vm| {
+        if vm.heap().needs_gc() {
+            vm.gc();
+        }
+    });
 }
 
 /// Avatar glyph for a roster row: first letter of the display name, upper-cased;
@@ -1012,6 +1023,21 @@ impl App {
 #[cfg(test)]
 mod screen_words {
     use super::*;
+
+    #[test]
+    fn polls_that_draw_nothing_leave_nothing_behind() {
+        let (mut cx, mut app) = screens();
+        let mut poll = |times: usize| {
+            for _ in 0..times {
+                crate::env_load::request_poll();
+                app.on_event(&mut cx, &Event::Signal);
+            }
+            cx.with_vm(|vm| vm.heap().gc_live_len())
+        };
+        let soon = poll(2_000);
+        let later = poll(20_000);
+        assert!(later < soon * 3, "{soon} script values after 2000 polls, {later} after 22000");
+    }
 
     /// The screens as they are drawn from the code, without a window.
     fn screens() -> (Cx, App) {

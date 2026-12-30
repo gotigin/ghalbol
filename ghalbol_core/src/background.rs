@@ -118,7 +118,7 @@ pub(crate) fn look_at_connections() {
 
 /// Nobody looks at the app and nothing runs that needs speed: upkeep can come less often. A phone
 /// also stops apps that work a lot in the background.
-pub(crate) fn at_rest() -> bool {
+pub fn at_rest() -> bool {
     cfg!(target_os = "android")
         && !crate::connect::ui_session::app_ui_visible()
         && crate::p2p::call_active::snapshot().is_none()
