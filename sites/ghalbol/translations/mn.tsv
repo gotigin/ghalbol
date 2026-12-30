@@ -33,13 +33,15 @@ cta_linux_dl	Linux таталт
 invite_eyebrow	GhalBol · Урилга
 invite_band_title	Нэг удаа скан хийнэ үү. Онлайн болоход холбогдоно уу.
 invite_step1	GhalBol дахь Урилгаас https://ghalbol.com/connect/… холбоос эсвэл QR-аа хуваалцана уу.
-invite_step2	Тэд үүнийг GhalBol дээр нээнэ (эсвэл эхлээд Play / Linux-ээс суулгана).
+invite_step2	Тэд үүнийг GhalBol дээр нээнэ (эсвэл эхлээд Play / Windows/Linux-ээс суулгана).
 invite_step3	Хоёул хүрч болоход чат ба дуудлага холбогдоно.
 plat_eyebrow	GhalBol · Платформууд
-plat_title	Өнөөдөр Android ба Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	GhalBol-г Play-ээс суулгана уу. Баталгаажсан App Links урилгыг боломжтой үед шууд апп руу нээнэ.
 cta_open_play	Play Store нээх
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Хувилбарын архивыг задалж, дараа нь ./install.sh (хэрэглэгч бүрээр) эсвэл газар дээр нь турших ./run.sh.
 names_eyebrow	Нэрс
@@ -54,7 +56,7 @@ invite_h1	GhalBol-д нэгдэх
 invite_plain	Энэ урилгыг Google Play-д харуулалгүй суулгах
 invite_come_back	Энэ хуудас руу буцаж ирээд урилгыг нээнэ үү.
 invite_again	Чат руу буцаж урилгыг дахин товших эсвэл холбоосыг хуулж GhalBol-ийн “Нэгдэх” хэсэгт буулгана уу.
-invite_not_here	GhalBol энэ төхөөрөмж дээр хараахан ажиллахгүй. Энэ урилгыг Android утас эсвэл Linux компьютер дээр нээнэ үү.
+invite_not_here	GhalBol энэ төхөөрөмж дээр хараахан ажиллахгүй. Энэ урилгыг Android утас эсвэл Windows/Linux компьютер дээр нээнэ үү.
 invite_open	GhalBol дээр нээх
 copy_web	Вэб холбоос хуулах
 invite_install	Апп суулгах

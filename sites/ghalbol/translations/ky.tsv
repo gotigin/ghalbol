@@ -33,13 +33,15 @@ cta_linux_dl	Linux жүктөөсү
 invite_eyebrow	GhalBol · Чакыруулар
 invite_band_title	Бир жолу скандаңыз. Тармакта болгондо кошулуңуз.
 invite_step1	GhalBol ичиндеги Чакыруудан https://ghalbol.com/connect/… шилтемесин же QR кодун бөлүшүңүз.
-invite_step2	Алар аны GhalBol ичинде ачат (же адегенде Play / Linux аркылуу орнотушат).
+invite_step2	Алар аны GhalBol ичинде ачат (же адегенде Play / Windows/Linux аркылуу орнотушат).
 invite_step3	Экөө тең жеткиликтүү болгондо, маек менен чалуулар кошулат.
 plat_eyebrow	GhalBol · Платформалар
-plat_title	Бүгүн Android жана Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	GhalBol колдонмосун Play аркылуу орнотуңуз. Текшерилген App Links чакырууларды мүмкүн болгондо түз колдонмодо ачат.
 cta_open_play	Play Store ачуу
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Чыгарылыш архивин ачыңыз, андан кийин ./install.sh (колдонуучуга) же ордунда сыноо үчүн ./run.sh.
 names_eyebrow	Аталыштар
@@ -54,7 +56,7 @@ invite_h1	GhalBolго кошулуу
 invite_plain	Бул чакырууну Google Play'ге көрсөтпөй орнотуу
 invite_come_back	Бул бетке кайтып келип, чакырууну ачыңыз.
 invite_again	Чатка кайтып, чакырууну кайра басыңыз же шилтемени көчүрүп, GhalBol ичиндеги “Кошулуу” бөлүмүнө чаптаңыз.
-invite_not_here	GhalBol бул түзмөктө азырынча иштебейт. Бул чакырууну Android телефондо же Linux компьютерде ачыңыз.
+invite_not_here	GhalBol бул түзмөктө азырынча иштебейт. Бул чакырууну Android телефондо же Windows/Linux компьютерде ачыңыз.
 invite_open	GhalBol ичинде ачуу
 copy_web	Веб шилтемесин көчүрүү
 invite_install	Колдонмону орнотуу

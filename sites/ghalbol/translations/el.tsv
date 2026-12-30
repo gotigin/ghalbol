@@ -33,13 +33,15 @@ cta_linux_dl	Λήψη Linux
 invite_eyebrow	GhalBol · Προσκλήσεις
 invite_band_title	Μία σάρωση. Σύνδεση όταν είστε σε σύνδεση.
 invite_step1	Μοιραστείτε τον σύνδεσμο https://ghalbol.com/connect/… ή το QR από την Πρόσκληση στο GhalBol.
-invite_step2	Ο άλλος το ανοίγει στο GhalBol (ή εγκαθιστά πρώτα από το Play ή το Linux).
+invite_step2	Ο άλλος το ανοίγει στο GhalBol (ή εγκαθιστά πρώτα από το Play ή το Windows/Linux).
 invite_step3	Όταν και οι δύο είναι προσβάσιμοι, η συνομιλία και οι κλήσεις συνδέονται.
 plat_eyebrow	GhalBol · Πλατφόρμες
-plat_title	Σήμερα Android και Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Εγκαταστήστε το GhalBol από το Play. Τα επαληθευμένα App Links ανοίγουν τις προσκλήσεις κατευθείαν στην εφαρμογή όταν γίνεται.
 cta_open_play	Άνοιγμα του Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Αποσυμπιέστε το αρχείο της έκδοσης, έπειτα ./install.sh (ανά χρήστη) ή ./run.sh για δοκιμή επί τόπου.
 names_eyebrow	Ονόματα
@@ -54,7 +56,7 @@ invite_h1	Συμμετοχή στο GhalBol
 invite_plain	Εγκατάσταση χωρίς να φανεί αυτή η πρόσκληση στο Google Play
 invite_come_back	Επιστρέψτε σε αυτή τη σελίδα και ανοίξτε την πρόσκληση.
 invite_again	Επιστρέψτε στη συνομιλία και αγγίξτε ξανά την πρόσκληση ή αντιγράψτε τον σύνδεσμο και επικολλήστε τον στο GhalBol, στο “Σύνδεση”.
-invite_not_here	Το GhalBol δεν λειτουργεί ακόμη σε αυτή τη συσκευή. Ανοίξτε αυτή την πρόσκληση σε τηλέφωνο Android ή υπολογιστή Linux.
+invite_not_here	Το GhalBol δεν λειτουργεί ακόμη σε αυτή τη συσκευή. Ανοίξτε αυτή την πρόσκληση σε τηλέφωνο Android ή υπολογιστή Windows/Linux.
 invite_open	Άνοιγμα στο GhalBol
 copy_web	Αντιγραφή συνδέσμου ιστού
 invite_install	Εγκατάσταση της εφαρμογής

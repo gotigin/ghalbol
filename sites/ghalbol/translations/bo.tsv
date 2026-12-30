@@ -33,13 +33,15 @@ cta_linux_dl	Linux ཕབ་ལེན།
 invite_eyebrow	GhalBol · མགྲོན་འབོད།
 invite_band_title	ཐེངས་གཅིག་བཤར། དྲ་ཐོག་ཏུ་ཡོད་སྐབས་འབྲེལ།
 invite_step1	GhalBol གི་མགྲོན་འབོད་ནས་ཁྱེད་ཀྱི་ https://ghalbol.com/connect/… སྦྲེལ་ཐག་ཡང་ན་ QR མཉམ་སྤྱོད།
-invite_step2	ཁོང་ཚོས་ GhalBol ནང་ཁ་ཕྱེ (ཡང་ན་སྔོན་ལ་ Play / Linux ནས་སྒྲིག་འཇུག)།
+invite_step2	ཁོང་ཚོས་ GhalBol ནང་ཁ་ཕྱེ (ཡང་ན་སྔོན་ལ་ Play / Windows/Linux ནས་སྒྲིག་འཇུག)།
 invite_step3	གཉིས་ཀ་འབྱོར་ཐུབ་སྐབས་གླེང་མོལ་དང་འབོད་འབྲེལ་།
 plat_eyebrow	GhalBol · སྟེགས་བུ།
-plat_title	དེ་རིང་ Android དང་ Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play ནས་ GhalBol སྒྲིག་འཇུག App Links བདེན་པ་ཡིན་ན་མགྲོན་འབོད་ཐུབ་སྐབས་ཉེར་སྤྱོད་ནང་ཐད་ཀར་ཁ་ཕྱེ།
 cta_open_play	Play Store ཁ་ཕྱེ།
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ཐོན་སྐབས་ཡིག་ཚགས་ཕྱིར་འདོན། དེ་ནས་ ./install.sh (སྤྱོད་མཁན་རེར) ཡང་ན་ས་གནས་སུ་ཚོད་ལྟར་ ./run.sh.
 names_eyebrow	མིང་།
@@ -54,7 +56,7 @@ invite_h1	GhalBol ལ་ཞུགས།
 invite_plain	མགྲོན་འབོད་འདི་ Google Play ལ་མ་བསྟན་པར་སྒྲིག་འཇུག་བྱེད།
 invite_come_back	ཤོག་ངོས་འདིར་ཕྱིར་ལོག་ནས་མགྲོན་འབོད་ཁ་ཕྱེ།
 invite_again	ཁ་བརྡར་ཕྱིར་ལོག་ནས་མགྲོན་འབོད་ཡང་བསྐྱར་མནན། ཡང་ན་སྦྲེལ་ཐག་འདྲ་བཤུས་ནས་ GhalBol ནང་གི་ “མཉམ་ཞུགས” ལ་སྦྱར།
-invite_not_here	GhalBol ད་དུང་སྒྲིག་ཆས་འདིར་འཁོར་མི་ཐུབ། མགྲོན་འབོད་འདི་ Android ཁ་པར་རམ་ Linux གློག་ཀླད་ནང་ཁ་ཕྱེ།
+invite_not_here	GhalBol ད་དུང་སྒྲིག་ཆས་འདིར་འཁོར་མི་ཐུབ། མགྲོན་འབོད་འདི་ Android ཁ་པར་རམ་ Windows/Linux གློག་ཀླད་ནང་ཁ་ཕྱེ།
 invite_open	GhalBol ནང་ཁ་ཕྱེ།
 copy_web	དྲ་བའི་སྦྲེལ་ཐག་འདྲ་བཤུས།
 invite_install	ཉེར་སྤྱོད་སྒྲིག་འཇུག

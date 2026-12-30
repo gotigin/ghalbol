@@ -33,13 +33,15 @@ cta_linux_dl	ទាញ​យក Linux
 invite_eyebrow	GhalBol · ការ​អញ្ជើញ
 invite_band_title	ស្កេន​ម្ដង. ភ្ជាប់​ពេល​អន​ឡាញ.
 invite_step1	ចែករំលែក​តំណ https://ghalbol.com/connect/… ឬ QR របស់​អ្នក​ពី​ការ​អញ្ជើញ​ក្នុង GhalBol.
-invite_step2	ពួកគេ​បើក​វា​ក្នុង GhalBol (ឬ​ដំឡើង​ពី Play / Linux សិន).
+invite_step2	ពួកគេ​បើក​វា​ក្នុង GhalBol (ឬ​ដំឡើង​ពី Play / Windows/Linux សិន).
 invite_step3	ពេល​ទាំងពីរ​អាច​ទៅដល់, ជជែក​និង​ការ​ហៅ​ភ្ជាប់.
 plat_eyebrow	GhalBol · វេទិកា
-plat_title	ថ្ងៃនេះ Android និង Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	ដំឡើង GhalBol ពី Play. App Links ដែល​ផ្ទៀងផ្ទាត់​បើក​ការ​អញ្ជើញ​ត្រង់​ទៅ​កម្មវិធី​ពេល​អាច.
 cta_open_play	បើក Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ស្រង់​ប័ណ្ណសារ​ចេញ, រួច ./install.sh (ក្នុង​ម្នាក់) ឬ ./run.sh ដើម្បី​សាកល្បង​នៅកន្លែង.
 names_eyebrow	ឈ្មោះ
@@ -54,7 +56,7 @@ invite_h1	ចូលរួម​លើ GhalBol
 invite_plain	ដំឡើង​ដោយ​មិន​បង្ហាញ​ការ​អញ្ជើញ​នេះ​ទៅ Google Play
 invite_come_back	ត្រឡប់​មក​ទំព័រ​នេះ​វិញ ហើយ​បើក​ការ​អញ្ជើញ។
 invite_again	ត្រឡប់​ទៅ​ការ​ជជែក​វិញ ហើយ​ប៉ះ​ការ​អញ្ជើញ​ម្តង​ទៀត ឬ​ចម្លង​តំណ​ហើយ​បិទភ្ជាប់​ក្នុង GhalBol ត្រង់ “ចូល​រួម”។
-invite_not_here	GhalBol មិន​ទាន់​ដំណើរការ​លើ​ឧបករណ៍​នេះ​ទេ។ បើក​ការ​អញ្ជើញ​នេះ​លើ​ទូរស័ព្ទ Android ឬ​កុំព្យូទ័រ Linux។
+invite_not_here	GhalBol មិន​ទាន់​ដំណើរការ​លើ​ឧបករណ៍​នេះ​ទេ។ បើក​ការ​អញ្ជើញ​នេះ​លើ​ទូរស័ព្ទ Android ឬ​កុំព្យូទ័រ Windows/Linux។
 invite_open	បើក​ក្នុង GhalBol
 copy_web	ចម្លង​តំណ​វេប
 invite_install	ដំឡើង​កម្មវិធី

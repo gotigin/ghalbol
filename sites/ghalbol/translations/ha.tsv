@@ -33,13 +33,15 @@ cta_linux_dl	Zazzage Linux
 invite_eyebrow	GhalBol · Gayyatoci
 invite_band_title	Duba sau ɗaya. Haɗa idan kana kan layi.
 invite_step1	Raba mahaɗinka https://ghalbol.com/connect/… ko QR daga Gayyata a cikin GhalBol.
-invite_step2	Suna buɗe shi a cikin GhalBol (ko su shigar da farko daga Play ko Linux).
+invite_step2	Suna buɗe shi a cikin GhalBol (ko su shigar da farko daga Play ko Windows/Linux).
 invite_step3	Idan duka biyu ana iya isa gare su, tattaunawa da kiraye-kiraye suna haɗuwa.
 plat_eyebrow	GhalBol · Dandamali
-plat_title	Yau Android da Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Shigar da GhalBol daga Play. App Links da aka tabbatar suna buɗe gayyatoci kai tsaye cikin manhaja idan ya yiwu.
 cta_open_play	Buɗe Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Buɗe ajiyar fitowa, sai ./install.sh (ga kowane mai amfani) ko ./run.sh don gwada a wurin.
 names_eyebrow	Sunaye
@@ -54,7 +56,7 @@ invite_h1	Shiga a GhalBol
 invite_plain	Shigar ba tare da nuna wa Google Play wannan gayyata ba
 invite_come_back	Ka dawo wannan shafi ka buɗe gayyatar.
 invite_again	Ka koma hirar ka sake taɓa gayyatar, ko ka kwafi mahaɗin ka manna shi a GhalBol a ƙarƙashin “Shiga”.
-invite_not_here	GhalBol ba ya aiki a wannan na'ura tukuna. Ka buɗe wannan gayyata a wayar Android ko kwamfutar Linux.
+invite_not_here	GhalBol ba ya aiki a wannan na'ura tukuna. Ka buɗe wannan gayyata a wayar Android ko kwamfutar Windows/Linux.
 invite_open	Buɗe a GhalBol
 copy_web	Kwafi mahaɗin yanar gizo
 invite_install	Shigar da manhaja

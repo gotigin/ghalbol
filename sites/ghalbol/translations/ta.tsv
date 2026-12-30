@@ -33,13 +33,15 @@ cta_linux_dl	Linux பதிவிறக்கம்
 invite_eyebrow	GhalBol · அழைப்புகள்
 invite_band_title	ஒருமுறை வருடுங்கள். இணையத்தில் இருக்கும்போது இணையுங்கள்.
 invite_step1	GhalBol-இல் அழைப்பிலிருந்து உங்கள் https://ghalbol.com/connect/… இணைப்பு அல்லது QR-ஐப் பகிருங்கள்.
-invite_step2	அவர்கள் அதை GhalBol-இல் திறக்கிறார்கள் (அல்லது முதலில் Play / Linux-இலிருந்து நிறுவுகிறார்கள்).
+invite_step2	அவர்கள் அதை GhalBol-இல் திறக்கிறார்கள் (அல்லது முதலில் Play / Windows/Linux-இலிருந்து நிறுவுகிறார்கள்).
 invite_step3	இருவரும் அடையக்கூடியபோது அரட்டையும் அழைப்புகளும் இணையும்.
 plat_eyebrow	GhalBol · தளங்கள்
-plat_title	இன்று Android மற்றும் Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play-இலிருந்து GhalBol-ஐ நிறுவுங்கள். சரிபார்க்கப்பட்ட App Links முடிந்தால் அழைப்புகளை நேராகச் செயலியில் திறக்கும்.
 cta_open_play	Play அங்காடியைத் திற
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	வெளியீட்டு காப்பகத்தை விரித்து, பிறகு ./install.sh (பயனருக்கு) அல்லது இடத்திலேயே முயல ./run.sh.
 names_eyebrow	பெயர்கள்
@@ -54,7 +56,7 @@ invite_h1	GhalBol-இல் சேருங்கள்
 invite_plain	இந்த அழைப்பை Google Play-க்குக் காட்டாமல் நிறுவுங்கள்
 invite_come_back	இந்தப் பக்கத்திற்குத் திரும்பி வந்து அழைப்பைத் திறங்கள்.
 invite_again	அரட்டைக்குத் திரும்பி அழைப்பை மீண்டும் தொடுங்கள், அல்லது இணைப்பை நகலெடுத்து GhalBol-இல் “இணை” என்பதில் ஒட்டுங்கள்.
-invite_not_here	GhalBol இன்னும் இந்தச் சாதனத்தில் இயங்காது. இந்த அழைப்பை Android ஃபோனில் அல்லது Linux கணினியில் திறங்கள்.
+invite_not_here	GhalBol இன்னும் இந்தச் சாதனத்தில் இயங்காது. இந்த அழைப்பை Android ஃபோனில் அல்லது Windows/Linux கணினியில் திறங்கள்.
 invite_open	GhalBol-இல் திற
 copy_web	வலை இணைப்பை நகலெடு
 invite_install	செயலியை நிறுவு

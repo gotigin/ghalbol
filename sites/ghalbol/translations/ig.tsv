@@ -33,13 +33,15 @@ cta_linux_dl	Nbudata Linux
 invite_eyebrow	GhalBol · Ịkpọ
 invite_band_title	Nyochaa otu ugboro. Jikọọ mgbe ị nọ n'ịntanetị.
 invite_step1	Kekọrịta njikọ gị https://ghalbol.com/connect/… ma ọ bụ QR site na Ịkpọ na GhalBol.
-invite_step2	Ha na-emepe ya na GhalBol (ma ọ bụ ha buru ụzọ tinye site na Play / Linux).
+invite_step2	Ha na-emepe ya na GhalBol (ma ọ bụ ha buru ụzọ tinye site na Play / Windows/Linux).
 invite_step3	Mgbe ha abụọ nwere ike iru, mkparịta ụka na oku na-ejikọ.
 plat_eyebrow	GhalBol · Ikpo okwu
-plat_title	Taa Android na Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Tinye GhalBol site na Play. App Links e kwadoro na-emepe ịkpọ ozugbo na ngwa mgbe o kwere omume.
 cta_open_play	Mepee Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Wepụta ebe nchekwa mwepụta, wee ./install.sh (maka onye ọrụ) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.
 names_eyebrow	Aha
@@ -54,7 +56,7 @@ invite_h1	Sonye na GhalBol
 invite_plain	Wụnye n'egosighị Google Play ịkpọ a
 invite_come_back	Laghachi na ibe a ma mepee ịkpọ ahụ.
 invite_again	Laghachi na nkata ahụ ma kpatụ ịkpọ ahụ ọzọ, ma ọ bụ detuo njikọ ahụ ma tinye ya na GhalBol n'okpuru “Sonye”.
-invite_not_here	GhalBol anaghị arụ ọrụ na ngwaọrụ a ugbu a. Mepee ịkpọ a na ekwentị Android ma ọ bụ kọmputa Linux.
+invite_not_here	GhalBol anaghị arụ ọrụ na ngwaọrụ a ugbu a. Mepee ịkpọ a na ekwentị Android ma ọ bụ kọmputa Windows/Linux.
 invite_open	Mepee na GhalBol
 copy_web	Detuo njikọ webụ
 invite_install	Tinye ngwa

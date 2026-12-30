@@ -57,6 +57,7 @@ include!("ui.rs");
 
 const PUBLIC_HOST: &str = "https://ghalbol.com";
 const PLAY_URL: &str = "https://play.google.com/store/apps/details?id=com.ghalbol";
+const MICROSOFT_URL: &str = "https://apps.microsoft.com/detail/9NQPZD5HTJP9";
 const GITHUB_URL: &str = "https://github.com/gotigin/ghalbol";
 const GOTIGIN_URL: &str = "https://gotigin.com/";
 
@@ -427,6 +428,8 @@ impl App {
             (ids!(plat_title), "plat_title", true),
             (ids!(plat_android_title), "plat_android", true),
             (ids!(plat_android_body), "plat_android_body", false),
+            (ids!(plat_windows_title), "plat_windows", true),
+            (ids!(plat_windows_body), "invite_install", false),
             (ids!(plat_linux_title), "plat_linux", true),
             (ids!(plat_linux_body), "plat_linux_body", false),
             (ids!(names_eyebrow), "names_eyebrow", true),
@@ -460,6 +463,7 @@ impl App {
             (ids!(cta_google_play), "cta_google_play"),
             (ids!(cta_linux_dl), "cta_linux_dl"),
             (ids!(cta_open_play), "cta_open_play"),
+            (ids!(cta_microsoft_store), "cta_microsoft_store"),
             (ids!(cta_linux_plat), "cta_linux_dl"),
             (ids!(foot_privacy), "privacy"),
             (ids!(foot_terms), "terms"),
@@ -716,6 +720,9 @@ impl MatchEvent for App {
         {
             close_nav = true;
             open_external(cx, PLAY_URL);
+        }
+        if self.ui.button(cx, ids!(cta_microsoft_store)).clicked(actions) {
+            open_external(cx, MICROSOFT_URL);
         }
 
         if self.ui.button(cx, ids!(open_nav_github)).clicked(actions) {

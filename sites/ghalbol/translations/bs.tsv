@@ -33,13 +33,15 @@ cta_linux_dl	Preuzimanje za Linux
 invite_eyebrow	GhalBol · Pozivnice
 invite_band_title	Skenirajte jednom. Povežite se kad ste na mreži.
 invite_step1	Podijelite vezu https://ghalbol.com/connect/… ili QR iz Pozivnice u GhalBol.
-invite_step2	Oni je otvaraju u GhalBol (ili je prvo instaliraju s Play / Linux).
+invite_step2	Oni je otvaraju u GhalBol (ili je prvo instaliraju s Play / Windows/Linux).
 invite_step3	Kad su oboje dostupni, razgovor i pozivi se povezuju.
 plat_eyebrow	GhalBol · Platforme
-plat_title	Danas Android i Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Instalirajte GhalBol s Play. Provjerene App Links otvaraju pozivnice pravo u aplikaciji kad je moguće.
 cta_open_play	Otvori Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Raspakujte arhivu izdanja, zatim ./install.sh (po korisniku) ili ./run.sh da probate na licu mjesta.
 names_eyebrow	Imena
@@ -54,7 +56,7 @@ invite_h1	Pridružite se na GhalBol
 invite_plain	Instaliraj bez prikazivanja ove pozivnice Google Playu
 invite_come_back	Vratite se na ovu stranicu i otvorite pozivnicu.
 invite_again	Vratite se u razgovor i ponovo dodirnite pozivnicu ili kopirajte vezu i nalijepite je u GhalBol pod “Pridruži se”.
-invite_not_here	GhalBol još ne radi na ovom uređaju. Otvorite ovu pozivnicu na Android telefonu ili Linux računaru.
+invite_not_here	GhalBol još ne radi na ovom uređaju. Otvorite ovu pozivnicu na Android telefonu ili Windows/Linux računaru.
 invite_open	Otvori u GhalBol
 copy_web	Kopiraj veb vezu
 invite_install	Instaliraj aplikaciju
