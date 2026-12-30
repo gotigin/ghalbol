@@ -98,8 +98,9 @@ recompiles everything once (std included).
   - `web_font_pending_not_missing` — no "not packaged" error for a font
     still downloading. App: none.
 - **Start-up screen** (`shell/`): shows real download progress, follows the
-  visitor's language (`boot_*` rows in the packs), and turns into a Reload /
-  help state on any failed start. Makepad's crash reports to `/api/crash` and
+  visitor's language (`boot_*` rows in the packs). On any failed start the
+  page is `shell/home.html`: the drawn page's words and links as HTML, which is
+  also what search engines read (`docs/WEB_SITE.md` § Start-up screen). Makepad's crash reports to `/api/crash` and
   `/$report_error` are answered in the page (Hosting has no such endpoint).
 
 ## Firebase

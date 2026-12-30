@@ -1,6 +1,7 @@
 /* ghalbol.com start-up screen: shown from the first byte of HTML until the
    Makepad canvas has painted. Inlined into index.html by
    scripts/patch-web-shell.sh, so it needs no request of its own.
+   After a failed start the page is home.html (home.css has that state).
    Colours are the site's own (src/ui.rs: Surface, Ink, Muted, Primary, Navy). */
 html, body {
   background-color: #eef2f8;
@@ -107,8 +108,6 @@ canvas.full_canvas, canvas {
   cursor: pointer;
   text-decoration: underline;
 }
-#boot.boot--failed .boot-orbit, #boot.boot--failed .boot-logo { animation: none; }
-#boot.boot--failed .boot-orbit { opacity: 0; }
 @keyframes boot-orbit { to { transform: rotate(360deg); } }
 @keyframes boot-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) {
