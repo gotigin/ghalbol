@@ -13,7 +13,7 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md) | Windows MSI sideload and Microsoft Store MSIX |
 | [PUBLISH_LINUX.md](PUBLISH_LINUX.md) | Linux packages, where they are published, and which stores are closed to us |
 | [MAC_PLAN.md](MAC_PLAN.md) | GhalBol for the Mac: state, how to build and test it, ways to publish it, what is left. Not published |
-| [IPHONE_PLAN.md](IPHONE_PLAN.md) | GhalBol for iPhone: the plan, what is missing, what nobody has tried. Not started |
+| [IPHONE_PLAN.md](IPHONE_PLAN.md) | GhalBol for iPhone: what is written, what is different and why, what is missing, the tests on a real iPhone. Not published |
 | [DATA_SAFETY.md](DATA_SAFETY.md) | Play Data safety answers |
 | [DESIGN.md](DESIGN.md) | **Canonical** layers, truthful ticks, room open/close, transcripts, trust, process |
 | [MAKEPAD_UI.md](MAKEPAD_UI.md) | Makepad 2 shell (`ghalbol_app`); palette, intent→face, hub peers, scrolling, `host` |

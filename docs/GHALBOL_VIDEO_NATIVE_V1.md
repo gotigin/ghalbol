@@ -334,7 +334,7 @@ tests.
 - Group video / SFU.
 - Screen share, recording, virtual backgrounds.
 - Browser/web video.
-- Replacing video on all platforms at once (phased; iOS not started).
+- Replacing video on all platforms at once (phased; iOS: [IPHONE_PLAN.md](IPHONE_PLAN.md)).
 - MoQ.
 
 ---

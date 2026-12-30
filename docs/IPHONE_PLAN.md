@@ -1,12 +1,12 @@
 # GhalBol for iPhone: the plan
 
-**Status, 2026-12-29:** decided, not started. GhalBol has never been built or tried for iPhone.
+**Status, 2026-12-30:** started. The code for iPhone is written up to the call page of iOS and passes the type check. The first complete build and start on GitHub's Macs is the next step; until it is done, nothing below has run on an iPhone or in Apple's simulator. Not published, and not in Apple's program yet.
 
 This page keeps three things apart: what is **decided**, what is a **fact** (with where it comes from), and what is **not tried**. Facts from the web were looked up on 2026-12-29. Apple and GitHub change their rules, so look again before relying on one.
 
 ## Decided
 
-1. **When:** work starts as soon as the version after 1.1.1 is out.
+1. **When:** started on 2026-12-30, together with the Mac version ([MAC_PLAN.md](MAC_PLAN.md)). Parts that both need exist once.
 2. **Without our own Mac:** building, trying it in Apple's simulator (a simulated iPhone) and the upload to Apple all run on the Macs that GitHub lends to public repositories.
 3. **A real iPhone only for the last tests:** sound at the ear, camera, ringing while the phone is locked, and calls over mobile data. **Calls are not published before these tests have passed.**
 4. **Joining Apple's developer program comes last,** when the app is nearly ready. GhalBol joins as the company, Gotigin. Until then nothing is paid.
@@ -46,35 +46,60 @@ Read in the source of the version we pin, `1f60033e` (`platform/src/os/apple/`, 
 | Video compression for calls | **Missing** on iPhone: the encoder and decoder for files are for the Mac only |
 | Call screen, wake-up, notices, Face ID, Apple's key store (Keychain), the share sheet | **Missing** |
 
-## What GhalBol is missing
+## What is written
 
-Read in our code on 2026-12-29. Most of the shared logic (accounts, encryption, messages, contacts, connections) names no system and should carry over. The code decides by system in many places, and iPhone is in none of them.
+**Written** means: it passes the type check for iPhone. It says nothing about whether it works; the last column does.
 
-**It does not compile for iPhone as it is.** `ghalbol_core/Cargo.toml` brings in `image`, `rqrr`, `openh264` and `cpal` only for Linux, Mac, Windows and Android, but `photo.rs` uses `image` and `call_video/codec_h264.rs` uses `openh264` on every system. `voice_note` is left out on iPhone (`lib.rs`), but `host/messaging.rs` calls it. These are the first things to fix; more will show up after them.
-
-| Part | Now | Needed |
+| Part | Where | Tried |
 | --- | --- | --- |
-| Call sound | Silence on systems we don't know (`call_media/audio_device.rs`) | Sound through Apple's voice unit; ear, loudspeaker and headset; working together with CallKit. Phase P3 of [GHALBOL_CALL_NATIVE_V2.md](GHALBOL_CALL_NATIVE_V2.md) |
-| Camera | "not available on this platform" (`call_video/capture.rs`) | Front and back camera for calls, photos and scanning a code |
-| Video | OpenH264, which uses the processor | Apple's hardware (VideoToolbox), as Android has its own. Phase V4 of [GHALBOL_VIDEO_NATIVE_V1.md](GHALBOL_VIDEO_NATIVE_V1.md) |
-| Ringing | Android and computers only (`incoming_call_notify.rs`) | CallKit and PushKit, also while the app is closed or the phone locked |
-| Wake-up signal | The app asks Google for an address (`wake.rs`), and the server sends to Google ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)) | A second way through Apple's servers, in the app and in `ghalbol_delivery` |
-| Messages in the background | Android keeps the app running with a service of its own | iPhone allows no such service: the connection ends when the app is suspended, and the wake-up has to do the work |
-| Notices | Nothing happens (`message_notify.rs`) | Notices for messages and missed calls, cleared after reading |
-| Keeping the key | "No safe place" (`device_key.rs`), so the app would always ask for the password | Keychain |
-| Face ID and Touch ID | Android only (`android_biometric.rs`) | Apple's LocalAuthentication |
-| Sharing, files, pictures on the clipboard | Android's way, or computer libraries (`rfd`, `arboard`) that the app adds for every system except Android | Makepad's file dialogs, the share sheet, and receiving from other apps |
-| Links | Would call `xdg-open`, a Linux program (`links.rs`) | Opening web pages, and invitations that open the app (`ghalbol://` and `https://ghalbol.com/connect`) |
-| Wi-Fi or mobile data | Unknown (`p2p/network_transport.rs`) | Apple's network monitor, needed for the direct way ([TRANSPORT.md](TRANSPORT.md) § Network truth) |
-| Devices in the same Wi-Fi | Our own search (`mdns-sd`, `connect/lan_discovery.rs`) | The person's permission, and either the entitlement or Apple's own search (Bonjour) |
-| Copy of the account | Google's backup on Android, and the account file ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)) | The account file, and a decision about a locked copy in Apple's backup |
-| Website | "GhalBol does not run on this device yet" ([WEB_SITE.md](WEB_SITE.md)) | App Store link and the file that lets invitations open the app |
+| Building the app without Xcode's project files | `scripts/build_ios_app.sh`, `scripts/ios/Info.plist` | No |
+| Test that uses the app in two simulated iPhones as a person would | `scripts/ios/check-app.sh`, `.github/workflows/ios.yml` | No |
+| Scene life cycle, and links that open the app | `patches/makepad/ios_scene_and_links.rs.patch`, `ios_app.rs` | No |
+| Web pages, files in other apps, share sheet, settings page | `ios_app.rs` | No |
+| Key of the device in the Keychain, notices, system voice | Shared with the Mac: `device_key.rs`, `apple_notice.rs`, `apple_speech.rs` | On the Mac: see its plan |
+| Wi-Fi or mobile data | `apple_network.rs`, for both | No |
+| Face ID and Touch ID | `ios_biometric.rs` | No |
+| Sound of a call: ear, loudspeaker, headset, dark screen at the ear, coming back after another call | `call_media/ios_audio.rs`, on Apple's voice unit in `apple_audio.rs` | No |
+| Camera for calls, photos and scanning | `ios_camera.rs` | No |
+| Video compression by Apple's hardware, OpenH264 behind it | `call_video/codec_videotoolbox.rs`, for both | Its tests run on GitHub's Mac |
+| Ringing on the call page of iOS while GhalBol is not in front | `ios_calls.rs` | No |
 
-One thing needs a design first. Our wake-up signal is **empty** on purpose, and Android tells a call from a message by how long the signal is good for. On iPhone a call signal must lead to Apple's call screen, so calls and messages need two separate signals. What Apple can learn from that has to be written down, as it is for Google.
+## What is different on iPhone, and why
+
+| On iPhone | Why |
+| --- | --- |
+| Behind another app, a call rings on Apple's call page. In front, GhalBol's own page rings | Only Apple's page may ring there, and an app that is woken for a call must use it |
+| Calls are not in the phone's own list of calls | Apple copies that list to its cloud. GhalBol has its own |
+| No service that keeps the app running | iOS has none. Until the wake-up through Apple exists, messages and calls arrive only while GhalBol is open and a short moment after |
+| Saving a file opens the share sheet | There the person chooses the place |
+| GhalBol's own echo cancelling is off in calls | Apple's voice unit has done it already |
+| Runs on an iPad only in the size of a phone | The store asks for tests and pictures of every kind of device |
+
+## What is still missing
+
+| Part | Needed |
+| --- | --- |
+| Wake-up signal | A way through Apple's servers, in the app and in `ghalbol_delivery` (below) |
+| Devices in the same Wi-Fi | The person's permission, and either Apple's entitlement for our own search (`mdns-sd`) or Apple's search (Bonjour) |
+| Receiving pictures and files from other apps | An extension of its own in the app |
+| Copy of the account | The account file works. iOS also copies an app's files into the person's device backup: they are encrypted, but what belongs there has to be decided |
+| A photo that is upright although the screen's turning is locked | Apple's motion sensors |
+| Words | Some texts say "fingerprint" where the phone has Face ID |
+| Website | App Store link and the file that lets invitations open the app ([WEB_SITE.md](WEB_SITE.md)) |
+
+## The wake-up through Apple: a plan
+
+Nothing of this is built, and a change on the live server needs its own go-ahead. Our wake-up signal is **empty** on purpose, and Android tells a call from a message by how long the signal is good for. On iPhone a call signal must lead to Apple's call screen, so calls and messages need two separate signals. What Apple can learn from that has to be written down, as it is for Google.
+
+- **Call:** a PushKit signal. The app must show Apple's call page at once, before it knows who calls: it rings with "GhalBol", asks our server, and puts in the name, or ends the ringing when nobody calls any more.
+- **Message:** a notice with fixed words ("New message") that carries nothing else. iOS shows it also when the app was closed by hand. An empty silent signal is not enough: iOS delivers those when it likes.
+- **What Apple learns:** that this device got a signal from GhalBol, when, and whether it was for a call or a message. No name, no text, no key of a person.
+- **On the server:** a second kind of address next to Google's, and a signing key from Apple's program. The key stays on the server like the one for Google.
+- **Still open:** what a locked account shows, since then the app cannot know the name.
 
 ## Not tried
 
-- What else stands in the way of compiling, after the known errors. The Tor and encryption libraries contain C code that has to build for iPhone too.
+- The C code in the Tor, video and encryption libraries: it has to build for iPhone with Apple's tools.
 - Whether Makepad's simulator build runs on GitHub's Macs, and whether 7 GB of memory and 14 GB of disk are enough for ours.
 - Whether our Makepad changes (`patches/makepad/`) fit and work on iPhone. Many are for Android only; the ones for text matter here too.
 - What sound, camera and the call screen do in the simulator on such a Mac. Developers [report](https://developer.apple.com/forums/thread/796868) that the simulator gets no push address on virtual Macs like GitHub's, so the real wake-up probably needs the iPhone.
@@ -83,7 +108,7 @@ One thing needs a design first. Our wake-up signal is **empty** on purpose, and 
 
 ## Order of work
 
-1. **Compile.** Add iPhone to our code with empty parts where something is missing, and a check on GitHub's Macs that keeps it compiling.
+1. **Compile.** Done; `.github/workflows/ios.yml` keeps it so.
 2. **Start in the simulator.** Every screen, account, messages, files, links. Includes the scene life cycle in Makepad.
 3. **Phone parts.** Keychain, Face ID, notices, sharing, network changes.
 4. **Calls.** Sound, camera, video, then CallKit. As far as the simulator goes.
@@ -91,3 +116,19 @@ One thing needs a design first. Our wake-up signal is **empty** on purpose, and 
 6. **Nearly ready:** get an iPhone, join Apple's program as Gotigin, set up signing and the upload from GitHub. Signing keys are kept as GitHub secrets, never in the repository.
 7. **Last tests on the real iPhone,** with TestFlight: ear, camera, ringing while locked, mobile data, and calls with Android, Linux and Windows.
 8. **App Store:** store page, privacy details, review, website.
+
+## The last tests, on a real iPhone
+
+What GitHub's Macs cannot show. Each with another device that has GhalBol (Android or a computer).
+
+1. **First start:** new account, and an account file from another device. Keyboard, turning the phone, larger text, dark look.
+2. **Face ID:** switch it on, close the app, open it. Then let somebody else try.
+3. **Voice call:** at the ear (the screen goes dark), loudspeaker, wired and Bluetooth headset, changing during the call. No echo on the other side.
+4. **Video call:** both cameras, phone turned, camera off and on, at least ten minutes for heat and battery.
+5. **Two calls:** a normal phone call arrives during a GhalBol call. Afterwards both sides hear each other again.
+6. **Leaving the app during a call:** another app, and the screen off. The call goes on.
+7. **Networks:** Wi-Fi, mobile data, and changing between them in a call. The call says "Direct" where it does on Android.
+8. **Same Wi-Fi without internet:** iOS asks for the local network; messages arrive.
+9. **Camera:** scan an invitation, take a photo, send it, save one that arrived.
+10. **Links:** an invitation opened from Mail or Messages opens GhalBol.
+11. **After the wake-up exists:** ringing and messages with the app closed, the phone locked and "Do Not Disturb" on.

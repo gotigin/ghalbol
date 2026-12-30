@@ -159,7 +159,7 @@ The app does not ask for `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`. Play allows tha
 
 ## iPhone
 
-Not started. The plan and what is missing: [IPHONE_PLAN.md](IPHONE_PLAN.md).
+Not published. State, gaps and last tests: [IPHONE_PLAN.md](IPHONE_PLAN.md). `.github/workflows/ios.yml` builds it and uses it in two simulated iPhones.
 
 ---
 
