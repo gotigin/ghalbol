@@ -64,6 +64,11 @@ save_status	स्टेटस सहेजौ
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	सीधा
+call_by_server	हमरे सर्वर से
+call_by_hidden_route	छिपा रस्ता
+call_direct_about	आवाज अउर वीडियो सीधे एक डिवाइस से दूसर डिवाइस तक जात हैं।
+call_by_server_about	कॉल हमरे सर्वर से होइके जात हैं, यहि से धीमी होइ सकत हैं। ऊ एन्क्रिप्टेड रहत हैं।
+call_by_hidden_route_about	कॉल छिपे रस्ता से हमरे सर्वर से होइके जात हैं, यहि से धीमी होइ सकत हैं। ऊ एन्क्रिप्टेड रहत हैं।
 press_back_again_exit	बाहर निकरै खातिर फिर से पाछे दबावौ
 added	संपर्क जुड़िगा
 saved_prefix	सहेज लीन गवा

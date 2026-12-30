@@ -68,6 +68,11 @@ save_status	Uložit stav
 speaker	Reproduktor
 speaker_off	Reproduktor vyp.
 call_direct	Přímo
+call_by_server	Přes náš server
+call_by_hidden_route	Skrytá cesta
+call_direct_about	Hlas a video jdou přímo ze zařízení do zařízení.
+call_by_server_about	Hovory jdou přes náš server, takže mohou být pomalejší. Zůstávají šifrované.
+call_by_hidden_route_about	Hovory jdou skrytou cestou přes náš server, takže mohou být pomalejší. Zůstávají šifrované.
 press_back_again_exit	Dalším stisknutím Zpět aplikaci ukončíte
 added	Kontakt přidán
 saved_prefix	Uloženo

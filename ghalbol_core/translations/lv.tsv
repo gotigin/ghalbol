@@ -64,6 +64,11 @@ save_status	Saglabāt statusu
 speaker	Skaļrunis
 speaker_off	Skaļrunis izslēgts
 call_direct	Tieši
+call_by_server	Caur mūsu serveri
+call_by_hidden_route	Slēpts ceļš
+call_direct_about	Balss un video iet tieši no ierīces uz ierīci.
+call_by_server_about	Zvani iet caur mūsu serveri, tāpēc var būt lēnāki. Tie paliek šifrēti.
+call_by_hidden_route_about	Zvani iet pa slēptu ceļu caur mūsu serveri, tāpēc var būt lēnāki. Tie paliek šifrēti.
 press_back_again_exit	Nospiediet “Atpakaļ” vēlreiz, lai izietu
 added	Kontakts pievienots
 saved_prefix	Saglabāts

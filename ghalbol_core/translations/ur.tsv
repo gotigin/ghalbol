@@ -64,6 +64,11 @@ save_status	اسٹیٹس محفوظ کریں
 speaker	اسپیکر
 speaker_off	اسپیکر بند
 call_direct	براہ راست
+call_by_server	ہمارے سرور سے
+call_by_hidden_route	چھپا راستہ
+call_direct_about	آواز اور ویڈیو سیدھے ایک ڈیوائس سے دوسری ڈیوائس تک جاتے ہیں۔
+call_by_server_about	کالیں ہمارے سرور سے گزرتی ہیں، اس لیے سست ہو سکتی ہیں۔ وہ انکرپٹڈ رہتی ہیں۔
+call_by_hidden_route_about	کالیں چھپے راستے سے ہمارے سرور سے گزرتی ہیں، اس لیے سست ہو سکتی ہیں۔ وہ انکرپٹڈ رہتی ہیں۔
 press_back_again_exit	باہر نکلنے کے لیے دوبارہ واپس دبائیں
 added	رابطہ شامل ہو گیا
 saved_prefix	محفوظ ہو گیا

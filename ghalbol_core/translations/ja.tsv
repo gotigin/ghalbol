@@ -68,6 +68,11 @@ save_status	ステータスを保存
 speaker	スピーカー
 speaker_off	スピーカー オフ
 call_direct	直接接続
+call_by_server	サーバー経由
+call_by_hidden_route	隠れた経路
+call_direct_about	音声と映像は端末から端末へ直接届きます。
+call_by_server_about	通話は当社のサーバーを経由するため、遅くなることがあります。暗号化は保たれます。
+call_by_hidden_route_about	通話は隠れた経路で当社のサーバーを経由するため、遅くなることがあります。暗号化は保たれます。
 press_back_again_exit	もう一度戻るを押すと終了します
 added	連絡先を追加しました
 saved_prefix	保存しました

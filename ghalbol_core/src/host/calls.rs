@@ -422,6 +422,7 @@ pub(crate) fn end_call_with(peer_public_key_hex: &str) {
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 pub use crate::call_state::incoming_title as incoming_call_title;
 pub use crate::call_dial::{DialEnd, DialStage};
+pub use crate::call_way::CallWay;
 pub use crate::call_history::is_missed_call;
 pub use crate::call_pictures::{CallPictureFrame, on_call_picture};
 
@@ -584,8 +585,8 @@ pub struct CallView {
     pub video: bool,
     pub camera_on: bool,
     pub remote_video_on: bool,
-    /// Media goes straight to the other device, not through the bridge.
-    pub direct: bool,
+    /// The way of the media at the moment. Means something only while connected.
+    pub way: CallWay,
     /// Nothing has arrived from the other device for a moment.
     pub quiet: bool,
     /// Our own picture is from the camera that faces us: it is shown as in a mirror.
@@ -618,7 +619,7 @@ pub fn call_view() -> CallView {
         video: call_shows_video_from(&status),
         camera_on: flag("camera_on"),
         remote_video_on: flag("remote_video_on"),
-        direct: crate::call_direct::is_direct(&call_id),
+        way: media.as_ref().map(|s| crate::call_way::of(&call_id, &s.peer_public_key_hex)).unwrap_or_default(),
         #[cfg(target_os = "android")]
         mirror_own: crate::call_video::front_camera(),
         #[cfg(not(target_os = "android"))]

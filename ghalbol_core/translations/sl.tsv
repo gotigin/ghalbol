@@ -68,6 +68,11 @@ save_status	Shrani stanje
 speaker	Zvočnik
 speaker_off	Zvočnik izklopljen
 call_direct	Neposredno
+call_by_server	Prek našega strežnika
+call_by_hidden_route	Skrita pot
+call_direct_about	Glas in video gresta naravnost z naprave na napravo.
+call_by_server_about	Klici gredo prek našega strežnika, zato so lahko počasnejši. Ostanejo šifrirani.
+call_by_hidden_route_about	Klici gredo po skriti poti prek našega strežnika, zato so lahko počasnejši. Ostanejo šifrirani.
 press_back_again_exit	Za izhod znova pritisnite Nazaj
 added	Stik dodan
 saved_prefix	Shranjeno

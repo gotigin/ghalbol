@@ -68,6 +68,11 @@ save_status	ᱦᱟᱞᱚᱛ ᱥᱟᱸᱪᱟᱣ ᱢᱮ
 speaker	ᱥᱯᱤᱠᱟᱨ
 speaker_off	ᱥᱯᱤᱠᱟᱨ ᱵᱚᱸᱫᱚ
 call_direct	ᱥᱚᱡᱷᱮ
+call_by_server	ᱟᱞᱮᱭᱟᱜ ᱥᱚᱨᱵᱷᱚᱨ ᱛᱮ
+call_by_hidden_route	ᱩᱠᱩ ᱦᱚᱨ
+call_direct_about	ᱟᱲᱟᱝ ᱟᱨ ᱵᱷᱤᱰᱤᱭᱳ ᱥᱚᱡᱷᱮ ᱢᱤᱫ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱮᱴᱟᱜ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱛᱮ ᱪᱟᱞᱟᱜᱼᱟ᱾
+call_by_server_about	ᱠᱚᱞ ᱠᱚ ᱟᱞᱮᱭᱟᱜ ᱥᱚᱨᱵᱷᱚᱨ ᱛᱮ ᱪᱟᱞᱟᱜᱼᱟ, ᱚᱱᱟᱛᱮ ᱵᱟᱹᱭ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ ᱚᱱᱟ ᱠᱚ ᱮᱱᱠᱨᱤᱯᱴ ᱜᱮ ᱛᱟᱦᱮᱱᱟ᱾
+call_by_hidden_route_about	ᱠᱚᱞ ᱠᱚ ᱩᱠᱩ ᱦᱚᱨ ᱛᱮ ᱟᱞᱮᱭᱟᱜ ᱥᱚᱨᱵᱷᱚᱨ ᱛᱮ ᱪᱟᱞᱟᱜᱼᱟ, ᱚᱱᱟᱛᱮ ᱵᱟᱹᱭ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ ᱚᱱᱟ ᱠᱚ ᱮᱱᱠᱨᱤᱯᱴ ᱜᱮ ᱛᱟᱦᱮᱱᱟ᱾
 press_back_again_exit	ᱚᱰᱚᱠ ᱞᱟᱹᱜᱤᱫ ᱫᱚᱦᱲᱟ ᱨᱩᱣᱟᱹᱲ ᱴᱮᱯ ᱢᱮ
 added	ᱡᱚᱜᱟᱡᱚᱜ ᱥᱮᱞᱮᱫ ᱮᱱᱟ
 saved_prefix	ᱥᱟᱸᱪᱟᱣ ᱮᱱᱟ

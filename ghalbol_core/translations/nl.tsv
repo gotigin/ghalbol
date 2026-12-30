@@ -64,6 +64,11 @@ save_status	Status opslaan
 speaker	Luidspreker
 speaker_off	Luidspreker uit
 call_direct	Direct
+call_by_server	Via onze server
+call_by_hidden_route	Verborgen route
+call_direct_about	Geluid en beeld gaan rechtstreeks van apparaat naar apparaat.
+call_by_server_about	Oproepen lopen via onze server en kunnen daardoor trager zijn. Ze blijven versleuteld.
+call_by_hidden_route_about	Oproepen lopen langs een verborgen route via onze server en kunnen daardoor trager zijn. Ze blijven versleuteld.
 press_back_again_exit	Druk nogmaals op Terug om af te sluiten
 added	Contact toegevoegd
 saved_prefix	Opgeslagen

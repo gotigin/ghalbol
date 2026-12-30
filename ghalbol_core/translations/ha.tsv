@@ -68,6 +68,11 @@ save_status	Ajiye matsayi
 speaker	Lasifika
 speaker_off	Kashe lasifika
 call_direct	Kai tsaye
+call_by_server	Ta sabar mu
+call_by_hidden_route	Ɓoyayyiyar hanya
+call_direct_about	Murya da bidiyo suna tafiya kai tsaye daga na'ura zuwa na'ura.
+call_by_server_about	Kira na bi ta sabar mu, saboda haka zai iya yin jinkiri. Kiran yana nan a ɓoye.
+call_by_hidden_route_about	Kira na bi ta ɓoyayyiyar hanya ta sabar mu, saboda haka zai iya yin jinkiri. Kiran yana nan a ɓoye.
 press_back_again_exit	Sake danna Baya don fita
 added	An ƙara lambar sadarwa
 saved_prefix	An ajiye

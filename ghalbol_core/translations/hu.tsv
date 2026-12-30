@@ -68,6 +68,11 @@ save_status	Állapot mentése
 speaker	Hangszóró
 speaker_off	Hangszóró ki
 call_direct	Közvetlen
+call_by_server	A szerverünkön át
+call_by_hidden_route	Rejtett út
+call_direct_about	A hang és a kép közvetlenül egyik eszközről a másikra megy.
+call_by_server_about	A hívások a szerverünkön mennek át, ezért lassabbak lehetnek. Titkosítva maradnak.
+call_by_hidden_route_about	A hívások rejtett úton, a szerverünkön mennek át, ezért lassabbak lehetnek. Titkosítva maradnak.
 press_back_again_exit	A kilépéshez nyomja meg újra a Vissza gombot
 added	Névjegy hozzáadva
 saved_prefix	Mentve

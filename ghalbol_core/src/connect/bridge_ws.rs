@@ -417,6 +417,9 @@ pub async fn connect_bridge_session(
         let why = if bridge.meeting.elsewhere { NOT_THERE } else { "bridge noise session not established" };
         return Err(why.into());
     }
+    if server.is_none() {
+        crate::call_way::note_session(&peer_watch, crate::call_way::CallWay::HiddenRoute);
+    }
     if let Some((server, port)) = server.zip(bridge.meeting.relay_udp_port) {
         let server = SocketAddr::new(server.ip(), port);
         let held = crate::call_relay::hold(&peer_watch, server, &bridge.bridge_id, &bridge.token);

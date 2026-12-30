@@ -64,6 +64,11 @@ save_status	Status speichern
 speaker	Lautsprecher
 speaker_off	Lautsprecher aus
 call_direct	Direkt
+call_by_server	Über unseren Server
+call_by_hidden_route	Verborgener Weg
+call_direct_about	Ton und Bild gehen direkt von Gerät zu Gerät.
+call_by_server_about	Anrufe laufen über unseren Server und können daher langsamer sein. Sie bleiben verschlüsselt.
+call_by_hidden_route_about	Anrufe laufen auf einem verborgenen Weg über unseren Server und können daher langsamer sein. Sie bleiben verschlüsselt.
 press_back_again_exit	Zum Beenden erneut „Zurück“ drücken
 added	Kontakt hinzugefügt
 saved_prefix	Gespeichert

@@ -68,6 +68,11 @@ save_status	Sere estati
 speaker	Opalè
 speaker_off	Opalè etenn
 call_direct	Dirèk
+call_by_server	Sou sèvè nou an
+call_by_hidden_route	Wout kache
+call_direct_about	Vwa ak videyo ale dirèkteman de yon aparèy a yon lòt.
+call_by_server_about	Apèl yo pase sou sèvè nou an, kidonk yo ka pi dousman. Yo rete chifre.
+call_by_hidden_route_about	Apèl yo pran yon wout kache sou sèvè nou an, kidonk yo ka pi dousman. Yo rete chifre.
 press_back_again_exit	Peze Retounen ankò pou soti
 added	Kontak ajoute
 saved_prefix	Sere

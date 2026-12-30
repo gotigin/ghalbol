@@ -64,6 +64,11 @@ save_status	સ્ટેટસ સાચવો
 speaker	સ્પીકર
 speaker_off	સ્પીકર બંધ
 call_direct	સીધું
+call_by_server	અમારા સર્વર દ્વારા
+call_by_hidden_route	છુપાયેલો રસ્તો
+call_direct_about	અવાજ અને વીડિયો સીધા એક ડિવાઇસથી બીજા ડિવાઇસ પર જાય છે.
+call_by_server_about	કૉલ અમારા સર્વર દ્વારા જાય છે, તેથી ધીમા હોઈ શકે. તે એન્ક્રિપ્ટેડ રહે છે.
+call_by_hidden_route_about	કૉલ છુપાયેલા રસ્તે અમારા સર્વર દ્વારા જાય છે, તેથી ધીમા હોઈ શકે. તે એન્ક્રિપ્ટેડ રહે છે.
 press_back_again_exit	બહાર નીકળવા ફરી પાછળ દબાવો
 added	સંપર્ક ઉમેરાયો
 saved_prefix	સાચવ્યું

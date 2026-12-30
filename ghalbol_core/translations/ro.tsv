@@ -64,6 +64,11 @@ save_status	Salvează statusul
 speaker	Difuzor
 speaker_off	Difuzor oprit
 call_direct	Direct
+call_by_server	Prin serverul nostru
+call_by_hidden_route	Cale ascunsă
+call_direct_about	Vocea și imaginea merg direct de la un dispozitiv la altul.
+call_by_server_about	Apelurile trec prin serverul nostru, deci pot fi mai lente. Rămân criptate.
+call_by_hidden_route_about	Apelurile trec pe o cale ascunsă prin serverul nostru, deci pot fi mai lente. Rămân criptate.
 press_back_again_exit	Apasă din nou Înapoi pentru a ieși
 added	Contact adăugat
 saved_prefix	Salvat

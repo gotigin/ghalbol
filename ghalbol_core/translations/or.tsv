@@ -64,6 +64,11 @@ save_status	ଷ୍ଟାଟସ୍ ସେଭ କରନ୍ତୁ
 speaker	ସ୍ପିକର
 speaker_off	ସ୍ପିକର ଅଫ୍
 call_direct	ସିଧାସଳଖ
+call_by_server	ଆମ ସର୍ଭର ଦେଇ
+call_by_hidden_route	ଲୁଚା ରାସ୍ତା
+call_direct_about	ସ୍ୱର ଓ ଭିଡିଓ ସିଧାସଳଖ ଗୋଟିଏ ଡିଭାଇସରୁ ଅନ୍ୟ ଡିଭାଇସକୁ ଯାଏ।
+call_by_server_about	କଲ୍ ଆମ ସର୍ଭର ଦେଇ ଯାଏ, ତେଣୁ ଧୀର ହୋଇପାରେ। ସେଗୁଡ଼ିକ ଏନକ୍ରିପ୍ଟେଡ୍ ରହେ।
+call_by_hidden_route_about	କଲ୍ ଲୁଚା ରାସ୍ତାରେ ଆମ ସର୍ଭର ଦେଇ ଯାଏ, ତେଣୁ ଧୀର ହୋଇପାରେ। ସେଗୁଡ଼ିକ ଏନକ୍ରିପ୍ଟେଡ୍ ରହେ।
 press_back_again_exit	ବାହାରିବାକୁ ପୁଣି «ପଛକୁ» ଦବାନ୍ତୁ
 added	ଯୋଗାଯୋଗ ଯୋଡ଼ାଗଲା
 saved_prefix	ସେଭ ହେଲା

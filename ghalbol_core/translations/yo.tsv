@@ -68,6 +68,11 @@ save_status	Fi ipò pamọ́
 speaker	Gbohùngbohùn
 speaker_off	Pa gbohùngbohùn
 call_direct	Tààrà
+call_by_server	Nípasẹ̀ sáfà wa
+call_by_hidden_route	Ọ̀nà tó fara sin
+call_direct_about	Ohùn àti fídíò ń lọ tààrà láti ẹ̀rọ kan sí èkejì.
+call_by_server_about	Àwọn ìpè ń gba orí sáfà wa kọjá, nítorí náà wọ́n lè lọ́ra. Wọ́n ṣì wà ní ìpàrokò.
+call_by_hidden_route_about	Àwọn ìpè ń gba ọ̀nà tó fara sin kọjá lórí sáfà wa, nítorí náà wọ́n lè lọ́ra. Wọ́n ṣì wà ní ìpàrokò.
 press_back_again_exit	Tẹ Padà lẹ́ẹ̀kan sí i láti jáde
 added	A ti ṣàfikún olùbásọ̀rọ̀
 saved_prefix	A ti fi pamọ́

@@ -64,6 +64,11 @@ save_status	I-save ang status
 speaker	Speaker
 speaker_off	Patay ang speaker
 call_direct	Direkta
+call_by_server	Sa server namin
+call_by_hidden_route	Nakatagong ruta
+call_direct_about	Diretso ang boses at video mula device papunta sa kabilang device.
+call_by_server_about	Dumadaan ang mga tawag sa server namin, kaya maaaring mas mabagal. Naka-encrypt pa rin ang mga ito.
+call_by_hidden_route_about	Dumadaan ang mga tawag sa isang nakatagong ruta at sa server namin, kaya maaaring mas mabagal. Naka-encrypt pa rin ang mga ito.
 press_back_again_exit	Pindutin ulit ang Bumalik para lumabas
 added	Naidagdag ang contact
 saved_prefix	Na-save

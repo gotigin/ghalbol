@@ -68,6 +68,11 @@ save_status	保存状态
 speaker	扬声器
 speaker_off	关闭扬声器
 call_direct	直连
+call_by_server	经由我们的服务器
+call_by_hidden_route	隐藏路径
+call_direct_about	语音和视频直接从设备传到设备。
+call_by_server_about	通话会经过我们的服务器，因此可能较慢。通话仍保持加密。
+call_by_hidden_route_about	通话会走隐藏路径经过我们的服务器，因此可能较慢。通话仍保持加密。
 press_back_again_exit	再按一次返回键退出
 added	已添加联系人
 saved_prefix	已保存

@@ -68,6 +68,11 @@ save_status	Enregistrer le statut
 speaker	Haut-parleur
 speaker_off	Haut-parleur désactivé
 call_direct	Direct
+call_by_server	Par notre serveur
+call_by_hidden_route	Chemin caché
+call_direct_about	La voix et la vidéo vont directement d'un appareil à l'autre.
+call_by_server_about	Les appels passent par notre serveur et peuvent donc être plus lents. Ils restent chiffrés.
+call_by_hidden_route_about	Les appels passent par notre serveur en suivant un chemin caché et peuvent donc être plus lents. Ils restent chiffrés.
 press_back_again_exit	Appuyez de nouveau sur Retour pour quitter
 added	Contact ajouté
 saved_prefix	Enregistré

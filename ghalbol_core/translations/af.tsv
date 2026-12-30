@@ -68,6 +68,11 @@ save_status	Stoor status
 speaker	Luidspreker
 speaker_off	Luidspreker af
 call_direct	Direk
+call_by_server	Deur ons bediener
+call_by_hidden_route	Verborge roete
+call_direct_about	Stem en video gaan reguit van toestel na toestel.
+call_by_server_about	Oproepe gaan deur ons bediener en kan dus stadiger wees. Hulle bly geënkripteer.
+call_by_hidden_route_about	Oproepe gaan met 'n verborge roete deur ons bediener en kan dus stadiger wees. Hulle bly geënkripteer.
 press_back_again_exit	Druk weer Terug om uit te gaan
 added	Kontak bygevoeg
 saved_prefix	Gestoor

@@ -64,6 +64,11 @@ save_status	ਸਟੇਟਸ ਸੇਵ ਕਰੋ
 speaker	ਸਪੀਕਰ
 speaker_off	ਸਪੀਕਰ ਬੰਦ
 call_direct	ਸਿੱਧਾ
+call_by_server	ਸਾਡੇ ਸਰਵਰ ਰਾਹੀਂ
+call_by_hidden_route	ਲੁਕਵਾਂ ਰਸਤਾ
+call_direct_about	ਆਵਾਜ਼ ਅਤੇ ਵੀਡੀਓ ਸਿੱਧੇ ਇੱਕ ਡਿਵਾਈਸ ਤੋਂ ਦੂਜੇ ਡਿਵਾਈਸ ਤੱਕ ਜਾਂਦੇ ਹਨ।
+call_by_server_about	ਕਾਲਾਂ ਸਾਡੇ ਸਰਵਰ ਰਾਹੀਂ ਜਾਂਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਹੌਲੀ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਉਹ ਇਨਕ੍ਰਿਪਟਡ ਰਹਿੰਦੀਆਂ ਹਨ।
+call_by_hidden_route_about	ਕਾਲਾਂ ਲੁਕਵੇਂ ਰਸਤੇ ਸਾਡੇ ਸਰਵਰ ਰਾਹੀਂ ਜਾਂਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਹੌਲੀ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਉਹ ਇਨਕ੍ਰਿਪਟਡ ਰਹਿੰਦੀਆਂ ਹਨ।
 press_back_again_exit	ਬਾਹਰ ਜਾਣ ਲਈ ਦੁਬਾਰਾ ਪਿੱਛੇ ਦਬਾਓ
 added	ਸੰਪਰਕ ਜੁੜ ਗਿਆ
 saved_prefix	ਸੇਵ ਹੋਇਆ

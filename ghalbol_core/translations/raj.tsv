@@ -68,6 +68,11 @@ save_status	स्टेटस सेव करो
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	सीधो
+call_by_server	म्हारै सर्वर सूं
+call_by_hidden_route	लुक्योड़ो रस्तो
+call_direct_about	आवाज अर वीडियो सीधा अेक डिवाइस सूं दूजै डिवाइस तांई जावै।
+call_by_server_about	कॉल म्हारै सर्वर सूं हुय'र जावै, इण वास्तै धीमी हुय सकै। वै एन्क्रिप्टेड रैवै।
+call_by_hidden_route_about	कॉल लुक्योड़ै रस्तै सूं म्हारै सर्वर सूं हुय'र जावै, इण वास्तै धीमी हुय सकै। वै एन्क्रिप्टेड रैवै।
 press_back_again_exit	बारै निकळबा सारू फेरूं पाछो दबाओ
 added	संपर्क जुड़ग्यो
 saved_prefix	सेव होग्यो

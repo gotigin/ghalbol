@@ -68,6 +68,11 @@ save_status	Tehirizo ny sata
 speaker	Fanamafisam-peo
 speaker_off	Maty ny fanamafisam-peo
 call_direct	Mivantana
+call_by_server	Amin'ny mpizaranay
+call_by_hidden_route	Làlana miafina
+call_direct_about	Mandeha mivantana avy amin'ny fitaovana iray mankany amin'ny iray hafa ny feo sy ny video.
+call_by_server_about	Mandalo amin'ny mpizaranay ny antso, ka mety ho miadana kokoa. Mijanona ho voafehy miafina izy ireo.
+call_by_hidden_route_about	Mandalo làlana miafina sy ny mpizaranay ny antso, ka mety ho miadana kokoa. Mijanona ho voafehy miafina izy ireo.
 press_back_again_exit	Tsindrio indray ny Hiverina raha hivoaka
 added	Voampiana ny mpifandray
 saved_prefix	Voatahiry

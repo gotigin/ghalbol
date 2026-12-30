@@ -64,6 +64,11 @@ save_status	स्टेटस सांबाळात
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	थेट
+call_by_server	आमच्या सर्वरांतल्यान
+call_by_hidden_route	लिपिल्ली वाट
+call_direct_about	आवाज आनी व्हिडियो थेट एका डिव्हायसा वयल्यान दुसऱ्या डिव्हायसाचेर वता.
+call_by_server_about	कॉल आमच्या सर्वरांतल्यान वतात, देखून ते मंद आसूं येतात. ते एन्क्रिप्टेड उरतात.
+call_by_hidden_route_about	कॉल लिपिल्ल्या वाटेन आमच्या सर्वरांतल्यान वतात, देखून ते मंद आसूं येतात. ते एन्क्रिप्टेड उरतात.
 press_back_again_exit	भायर सरपाक परत फाटीं दामात
 added	संपर्क जोडलो
 saved_prefix	सांबाळ्ळें

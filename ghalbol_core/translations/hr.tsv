@@ -68,6 +68,11 @@ save_status	Spremi status
 speaker	Zvučnik
 speaker_off	Zvučnik isključen
 call_direct	Izravno
+call_by_server	Preko našeg poslužitelja
+call_by_hidden_route	Skriveni put
+call_direct_about	Glas i video idu ravno s uređaja na uređaj.
+call_by_server_about	Pozivi idu preko našeg poslužitelja pa mogu biti sporiji. Ostaju šifrirani.
+call_by_hidden_route_about	Pozivi idu skrivenim putem preko našeg poslužitelja pa mogu biti sporiji. Ostaju šifrirani.
 press_back_again_exit	Ponovno pritisnite Natrag za izlaz
 added	Kontakt dodan
 saved_prefix	Spremljeno

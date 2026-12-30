@@ -68,6 +68,11 @@ save_status	Spara status
 speaker	Högtalare
 speaker_off	Högtalare av
 call_direct	Direkt
+call_by_server	Via vår server
+call_by_hidden_route	Dold väg
+call_direct_about	Ljud och bild går direkt från enhet till enhet.
+call_by_server_about	Samtal går via vår server och kan därför vara långsammare. De förblir krypterade.
+call_by_hidden_route_about	Samtal går en dold väg via vår server och kan därför vara långsammare. De förblir krypterade.
 press_back_again_exit	Tryck Tillbaka igen för att avsluta
 added	Kontakt tillagd
 saved_prefix	Sparad

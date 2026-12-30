@@ -64,6 +64,11 @@ save_status	Vista stöðu
 speaker	Hátalari
 speaker_off	Slökkt á hátalara
 call_direct	Beint
+call_by_server	Um netþjóninn okkar
+call_by_hidden_route	Falin leið
+call_direct_about	Hljóð og mynd fara beint úr tæki í tæki.
+call_by_server_about	Símtöl fara um netþjóninn okkar og geta því verið hægari. Þau haldast dulkóðuð.
+call_by_hidden_route_about	Símtöl fara falda leið um netþjóninn okkar og geta því verið hægari. Þau haldast dulkóðuð.
 press_back_again_exit	Ýttu aftur á Til baka til að hætta
 added	Tengilið bætt við
 saved_prefix	Vistað
