@@ -36,6 +36,16 @@ stop() {
   bad "$*"
   "$HAND" screen shot "$OUT/end.png"
   tail -n 40 "$OUT"/app-*.log
+  # What the app does right now, and what iOS says about it.
+  local pid
+  for pid in $(pgrep -x ghalbol-app); do
+    sample "$pid" 2 -mayDie -file "$OUT/sample-$pid.log" >/dev/null 2>&1
+    head -n 160 "$OUT/sample-$pid.log" | cut -c1-240
+  done
+  xcrun simctl spawn "${PHONES[0]}" log show --last 10m --style compact \
+    --predicate 'process == "ghalbol-app"' >"$OUT/system.log" 2>/dev/null
+  grep -vE " Db | I  .*(CFNetwork|libxpc)" "$OUT/system.log" | cut -c1-260 | head -n 60
+  tail -n 40 "$OUT/system.log" | cut -c1-260
   exit 1
 }
 # phone <A|B> <what hand can do…>
