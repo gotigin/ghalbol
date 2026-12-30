@@ -17,6 +17,7 @@ impl App {
             (ids!(other_account_button), "other_account"),
             (ids!(file_save_button), "copy_save_file"),
             (ids!(copies_explain_button), "copy_explain"),
+            (ids!(copies_none_button), "copy_none"),
         ];
         for (id, key) in buttons {
             self.ui.button(cx, id).set_text(cx, &i18n::tr(key));
@@ -69,17 +70,20 @@ impl App {
         let status = host::copy_status(&self.namespace);
         for (id, on) in [
             (ids!(google_switch), status.google),
-            // A file is a thing of the moment: every one is chosen anew.
-            (ids!(file_switch), false),
+            (ids!(file_switch), suggests_file(&status)),
+            // Readable by anyone who has it, so it is never suggested.
             (ids!(key_switch), false),
             (ids!(messages_switch), status.messages),
         ] {
             self.ui.check_box(cx, id).set_active(cx, on, Animate::No);
         }
-        if page == "copies" && !(status.google && host::google_copy_supported()) {
+        if page == "copies" && !self.any_copy_ticked(cx) {
             action = i18n::tr("copy_none");
         }
         self.show_sheet(cx, page, &i18n::tr(title), body, &action);
+        if page == "copies" {
+            self.name_copies_action(cx);
+        }
     }
 
     /// Show the parts of the sheet that `page` has, or hide them for a page of another kind.
@@ -168,8 +172,11 @@ impl App {
     }
 
     pub(crate) fn name_copies_action(&self, cx: &mut Cx) {
-        let key = if self.any_copy_ticked(cx) { "copy_keep" } else { "copy_none" };
+        let any = self.any_copy_ticked(cx);
+        let key = if any { "copy_keep" } else { "copy_none" };
         self.ui.button(cx, ids!(sheet_action)).set_text(cx, &i18n::tr(key));
+        // A file is switched on from the start, and going on without one stays a single tap.
+        self.ui.widget(cx, ids!(copies_none_button)).set_visible(cx, self.must_choose_copies && any);
     }
 
     /// Makepad gives the button its first words back when it sets the screens anew, as in a new window.
@@ -192,6 +199,10 @@ impl App {
         }
         if self.ui.button(cx, ids!(key_show_button)).clicked(actions) {
             self.open_page(cx, "key");
+        }
+        if self.ui.button(cx, ids!(copies_none_button)).clicked(actions) && self.page == "copies" && self.must_choose_copies {
+            self.skip_offer(cx);
+            return;
         }
         let google = self.ui.check_box(cx, ids!(google_switch)).changed(actions).is_some();
         let file = self.ui.check_box(cx, ids!(file_switch)).changed(actions).is_some();
@@ -484,6 +495,12 @@ impl App {
     }
 }
 
+/// The file with a password is switched on until there is one. Nothing is saved before the person
+/// taps the button and says where.
+fn suggests_file(status: &CopyStatus) -> bool {
+    status.file_at_ms.is_none()
+}
+
 /// The Google backup is the only copy that was chosen, and Android has not taken one yet.
 fn only_waits_for_google(status: &CopyStatus) -> bool {
     status.google && status.google_at_ms.is_none() && status.file_at_ms.is_none()
@@ -524,6 +541,13 @@ fn saved_when(at_ms: i64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_file_is_suggested_until_there_is_one() {
+        assert!(suggests_file(&CopyStatus::default()));
+        assert!(suggests_file(&CopyStatus { google: true, google_at_ms: Some(1), ..Default::default() }));
+        assert!(!suggests_file(&CopyStatus { file_at_ms: Some(1), ..Default::default() }));
+    }
 
     #[test]
     fn a_first_google_copy_that_is_not_made_yet_is_named() {

@@ -1658,6 +1658,7 @@ impl App {
         for id in [ids!(keep_password_button), ids!(ask_here_button)] {
             self.ui.widget(cx, id).set_visible(cx, page == crate::app_fingerprint::PAGE);
         }
+        self.ui.widget(cx, ids!(copies_none_button)).set_visible(cx, false);
     }
 
     pub(crate) fn show_sheet(&mut self, cx: &mut Cx, page: &str, title: &str, body: String, action: &str) {
