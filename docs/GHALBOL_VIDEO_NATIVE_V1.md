@@ -96,7 +96,7 @@ RX:  transport.recv ─▶ unseal ─▶ reassemble frame (by frame_seq) ─▶ 
 | Resolution | long edge 640 | 320 to 1280 (`call_video/quality.rs`), at most what the peer accepts |
 | Frame rate | 30 fps | 15 or 10 on the lowest steps |
 | Bitrate | 900 kbps | 100 kbps to 2.5 Mbps (§ Congestion) |
-| Keyframe interval | ~2 s + on-demand | `key_request` signal forces an immediate IDR after loss/join |
+| Keyframe interval | 10 s + on-demand | `key_request` signal forces an immediate IDR after loss/join |
 | Jitter target | 100–200 ms | larger than audio; video tolerates more buffering than glitching |
 
 The **audio path is unchanged and independent** — voice stays on `/ghalbol/call/1.0.0`
@@ -168,6 +168,15 @@ The quality is measured during each call. Nothing is chosen by device model.
   growing queue lowers the quality to what the link delivered in the last seconds, at once and not
   one step at a time, then waits for the queue to drain. A clear link raises it again, first as a
   trial; a failed trial goes back to the quality that worked.
+- **A longer way is not a queue.** The way itself can become longer during a call. When less is sent
+  and the frames take just as long, the delay is none of ours: the new time counts from then on, and
+  the picture goes back to the quality before. Until that is known, some pictures still go out.
+- **Losses** (`loss.rs`): some paths lose packets however little is sent, others because they are
+  full, without any queue that would show it. Against the first only copies help, against the
+  second only a smaller picture. Each change is a test: more that brings more losses is taken back,
+  and at 8 % loss less is sent for a moment, which goes on only if it helps. On a round trip of
+  150 ms or more, the room for a better picture is tested beforehand with extra copies of the present
+  one, so a test that fails costs no picture.
 - **Nothing piles up before the socket.** When encoded pictures have waited 100 ms to be written,
   new captures are skipped before they are encoded. See
   [Media over the bridge](GHALBOL_CONNECT_V1.md#media-over-the-bridge).

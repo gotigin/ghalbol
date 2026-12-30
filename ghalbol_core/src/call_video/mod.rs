@@ -29,6 +29,7 @@ mod flow;
 #[cfg(any(target_os = "android", test))]
 mod h264_nal;
 mod jitter;
+mod loss;
 mod packet;
 mod playout;
 mod quality;
@@ -39,6 +40,7 @@ mod workers;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod test_pattern;
 
+pub(crate) use loss::Path;
 pub use capture::{desktop_capture_backend, spawn_gated_camera};
 #[cfg(not(target_os = "android"))]
 pub(crate) use capture::spawn_camera_capture;
@@ -275,7 +277,7 @@ pub fn i420_downscale_max_edge(frame: &RawVideoFrame, max_edge: u32) -> RawVideo
 /// Max in-flight partial frames during reassembly, and max buffered complete frames
 /// in the jitter buffer. Video tolerates more buffering than audio but we keep this
 /// bounded for latency + memory.
-pub const DEFAULT_REASSEMBLY_PENDING: usize = 8;
+pub const DEFAULT_REASSEMBLY_PENDING: usize = 64;
 /// Room for a burst after a network stall (~4 s). This adds no delay: every render tick decodes
 /// all that is ready and shows the newest. A small cap would drop frames that did arrive, and
 /// each drop freezes the picture until the next keyframe.
@@ -549,6 +551,21 @@ impl VideoEngine {
     /// What the path has been able to carry lately, in bits per second. `None`: not known yet.
     pub fn delivered_bps(&self) -> Option<u32> {
         self.flow.delivered_bps(std::time::Instant::now())
+    }
+
+    /// True once after the way to the peer has turned out to be longer than before.
+    pub fn take_longer_way(&mut self) -> bool {
+        self.flow.take_longer_way()
+    }
+
+    /// Every picture is sent this often, one copy after the other.
+    pub fn set_copies(&mut self, copies: u32) {
+        self.flow.set_spread(crate::call_direct::NEXT_COPY_AFTER * copies.saturating_sub(1));
+    }
+
+    /// What the path takes there and back now: a missing picture may be sent again.
+    pub fn set_rtt(&mut self, rtt: std::time::Duration) {
+        self.jitter.set_rtt(rtt);
     }
 
     /// Codec bytes per packet for the frames that follow.

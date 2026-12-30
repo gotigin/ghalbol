@@ -17,10 +17,9 @@ use openh264::formats::YUVSource;
 /// drive these adaptively later (see docs); fixed for the first working version.
 pub const DEFAULT_BITRATE_BPS: u32 = 1_200_000;
 const DEFAULT_FPS: u32 = 30;
-/// Periodic intra (key) frame interval. The receiver's keyframe-aware jitter buffer
-/// recovers from packet loss by jumping to the next keyframe, so a steady keyframe
-/// cadence bounds recovery time without needing an explicit peer key-request path.
-const INTRA_PERIOD_FRAMES: u32 = 60; // ~2 s at 30 fps
+/// Periodic intra (key) frame interval, as on Android. A receiver that misses something asks for a
+/// keyframe; without a need they are only large, and on a weak path each one is a pause.
+const INTRA_PERIOD_FRAMES: u32 = 300; // 10 s at 30 fps
 
 use super::codec::{EncodedVideoFrame, RawVideoFrame, VideoDecoder, VideoEncoder};
 

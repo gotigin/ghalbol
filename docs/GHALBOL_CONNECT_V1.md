@@ -229,9 +229,20 @@ while nothing arrives, so a new network address is followed without a new connec
 when nothing arrives and there is a new bridge, the next attempt starts at once. When the bridge
 itself goes through Tor, the relay is not used.
 
-Where a path loses packets and its round trip is 150 ms or more, every picture is sent a second time
-70 ms later (`SECOND_COPY_AFTER`), because a resend after a loss would come too late to be shown. The picture is then at most 960 wide, so
-that both copies stay below the server's limit for one call.
+Where a path loses packets and its round trip is 150 ms or more, every picture is sent two to four times,
+70 ms apart (`NEXT_COPY_AFTER`), because a resend after a loss would come too late to be shown. How often, and
+whether a smaller picture helps more, is decided from what the path does: see
+[Congestion control](GHALBOL_VIDEO_NATIVE_V1.md#congestion-control--adaptive-quality). All copies together stay below
+the server's limit for one call.
+
+Voice packets also carry copies of earlier ones. On a good path that is the packet before. Where groups of packets
+or many single ones get lost, the copies are up to 120 ms older (`voice_copies`), because packets that leave together
+also get lost together.
+
+A call's connection does not use the usual congestion control of QUIC (`call_pace.rs`). That one sends a large
+picture almost in one go on a long way, more than a slow line on the way keeps waiting, or sends less for several
+round trips after a loss. Here the packets are spread out at 1.5 to 4 times the speed of the video, and the video
+quality decides the amount. Files keep QUIC's BBR.
 
 Where the system has no IPv6, the call socket is an IPv4 one and direct IPv4 still works.
 
