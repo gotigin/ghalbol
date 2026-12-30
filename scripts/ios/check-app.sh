@@ -96,11 +96,54 @@ account() { # <A|B>
   picture "$1" 4-chats
 }
 
+# may <what> <command…>: goes on when it fails, and leaves a picture of both phones
+may() {
+  local name="$1"; shift
+  if "$@" >/dev/null 2>"$OUT/why"; then good "$name"; return 0; fi
+  bad "$name: $(head -c 600 "$OUT/why")"
+  local at="${name//[^A-Za-z0-9]/-}"
+  picture A "failed-$at"; picture B "failed-$at"
+  return 1
+}
+
 start A light
 account A
 must "A: Invite" phone A click 20 "Invite"
 sleep 2
 picture A 5-invite
-running A && good "A: still runs" || bad "A: has ended"
+printf '' | xcrun simctl pbcopy "$PHONE_A"
+phone A click 10 "Copy invitation link" >/dev/null 2>&1 || phone A click 10 "Copy link" >/dev/null 2>&1
+sleep 1
+LINK="$(xcrun simctl pbpaste "$PHONE_A")"
+[[ "$LINK" == https://ghalbol.com/connect/* ]] && good "A: the link is on the clipboard" || stop "A: clipboard has \"$LINK\""
+
+start B dark
+account B
+xcrun simctl openurl "$PHONE_B" "${LINK/https:\/\/ghalbol.com/ghalbol:/}"
+sleep 2
+picture B 5-link
+phone B click 5 "Open" >/dev/null 2>&1
+sleep 3
+picture B 6-link-opened
+phone B wait 10 "Message" >/dev/null 2>&1 || phone B click 10 "Tap to open chat" >/dev/null 2>&1
+if may "B: chat with A" phone B click 20 "Message"; then
+  phone B type "Hello from one iPhone"
+  picture B 7-writing
+  phone B return
+  phone A click 5 "Chats" >/dev/null 2>&1 || phone A click 5 "Back" >/dev/null 2>&1
+  may "A: the message is there" phone A click 60 "Hello from one"
+  may "A: chat with B" phone A click 20 "Message"
+  phone A type "And hello back"
+  phone A return
+  may "B: the answer is there" phone B wait 60 "And hello back"
+  sleep 2
+  picture A 6-chat
+  picture B 8-chat
+fi
+for name in A B; do
+  running "$name" && good "$name: still runs" || bad "$name: has ended"
+done
+"$HAND" screen shot "$OUT/screen.png"
+xcrun simctl spawn "$PHONE_A" log show --last 20m --predicate 'process CONTAINS "ghalbol"' --style compact >"$OUT/system-A.log" 2>/dev/null
 grep -hE "notice|device key|Storage|audio|panicked" "$OUT"/app-*.log | sort | uniq -c | sort -rn | head -40
 exit $FAILED

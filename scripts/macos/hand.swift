@@ -5,6 +5,7 @@
 //   hand <pid|screen> read
 //   hand <pid|screen> wait  <seconds> <words>
 //   hand <pid|screen> click <seconds> <words>
+//   hand <pid|screen> tap <across> <down>       in hundredths of the window, for a button without words
 //   hand <pid> type <text>
 //   hand <pid> return
 //
@@ -137,6 +138,11 @@ case "wait", "click":
     click(at)
     usleep(500_000)
   }
+case "tap":
+  guard let frame = window()?.frame, let across = Double(args[3]), let down = Double(args[4]) else { fail("no window") }
+  toFront()
+  click(CGPoint(x: frame.minX + frame.width * across / 100, y: frame.minY + frame.height * down / 100))
+  usleep(500_000)
 case "type":
   toFront()
   args[3].forEach { type($0) }
