@@ -1,8 +1,32 @@
 # GhalBol for the Mac: state and plan
 
-**Status, 2026-12-30:** written, being built on GitHub's Macs. Not published anywhere. Public texts say "Mac coming soon" until it is really out.
+**Status, 2026-12-30:** it builds, starts and makes accounts on GitHub's Macs. Not published anywhere. Public texts say "Mac coming soon" until it is really out.
 
 Nobody here owns a Mac. Everything below marked as tried was tried on the Macs that GitHub lends to public repositories. Facts from the web were looked up on 2026-12-30; look again before relying on one.
+
+## To go on from here
+
+Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (draft). It is not merged before version 1.3.0 is out. The iPhone version (pull request 228) builds on this branch and shares the files named `apple_*.rs` and `codec_videotoolbox.rs`: change them in one place and tell the other.
+
+**Seen to work on GitHub's Macs:** all tests of `ghalbol_core`, also those for Apple's voice unit, network monitor and video hardware; the type check for Intel; the app starts in the light and the dark look; two new accounts; a second start ends and leaves the first copy; the invitation page, and its link on the clipboard.
+
+**Written, not yet seen to work:** joining with a link, messages, notices, the Keychain, calls with sound and picture, a `ghalbol://` link from outside, opening files and pages, and the package for both processors with its `.dmg`.
+
+**Start a test:** push to the branch. A change in the paths listed in `.github/workflows/macos.yml` starts it; `[mac package]` in the last commit message also builds the package. Then:
+
+```bash
+gh run list --workflow macOS --branch claude/project-thread-ps842k
+gh run view <run> --log-failed                   # each step says "ok" or "FAILED", with the words it saw
+gh run download <run> --name mac-pictures        # pictures of every step, and the logs of the app
+```
+
+A new push cancels the run before it. A run takes 10 to 35 minutes, and sometimes GitHub has no free Mac: then `gh run rerun <run> --failed`. Before the merge, the trigger has to change from this branch to pull requests with the same paths.
+
+**Next three steps:**
+
+1. Look at the run of commit `5cb7b39`. The test (`scripts/macos/check-app.sh`) stopped at the button "Join", because short white words on blue are not read; it now presses by place. Go on until messages, both calls, the link from outside and the new start without a password are "ok", and look at the pictures. The app has a home folder of its own in the test, so the Keychain may be missing there; that would be the test's fault and not the app's.
+2. Look at the job "Package for both processors" of the same run, its first try, and correct `scripts/package_macos.sh` or `scripts/macos/check-dmg.sh`.
+3. Add to the test: a file sent through the file window, the notice of a message and its question for permission. Then merge `pre-production` in, and write the results here.
 
 ## What is there
 
