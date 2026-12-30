@@ -19,6 +19,8 @@ mod loudspeaker;
 #[cfg(target_os = "android")]
 mod note_track;
 mod session;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+mod sound_blocks;
 
 pub(crate) use audio_device::LinearResampler;
 pub use audio_device::default_audio_backend;
