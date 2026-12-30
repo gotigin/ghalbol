@@ -19,7 +19,7 @@ mod search;
 mod tests;
 
 pub use account_copy::*;
-pub use crate::background::{Background, background, open_background_settings, take_background_notice};
+pub use crate::background::{Background, at_rest, background, open_background_settings, take_background_notice};
 pub use ask_password::*;
 pub use calls::*;
 pub use crate::device_look::dark_look;

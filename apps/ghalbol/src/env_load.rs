@@ -3,6 +3,7 @@
 use ghalbol_core::host::{self, BuildProfile};
 use makepad_widgets::*;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, Instant};
 
 pub(crate) fn short_key(pk: &str) -> String {
     let t = pk.trim();
@@ -52,14 +53,24 @@ pub(crate) fn take_signal() -> Due {
     Due { picture: picture && !poll, live, poll }
 }
 
+/// How often the poll runs while the app is out of sight and in no call. Nobody sees what it paints, and
+/// messages, calls and their notices do not need it. A call or the app in front brings the old pace
+/// back within one step.
+const POLL_AT_REST: Duration = Duration::from_secs(4);
+
 pub(crate) fn start_ui_poll() {
     use std::sync::Once;
     static START: Once = Once::new();
     START.call_once(|| {
         std::thread::spawn(|| {
+            let mut last = Instant::now();
             loop {
                 let ms = if host::qr_scan_ui_active() { 50 } else { 400 };
-                std::thread::sleep(std::time::Duration::from_millis(ms));
+                std::thread::sleep(Duration::from_millis(ms));
+                if host::at_rest() && last.elapsed() < POLL_AT_REST {
+                    continue;
+                }
+                last = Instant::now();
                 POLL_DUE.store(true, Ordering::Release);
                 makepad_widgets::makepad_platform::SignalToUI::set_ui_signal();
             }

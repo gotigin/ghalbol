@@ -1,0 +1,103 @@
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -727,7 +727,10 @@
+             }
+         }
+         match CHOREOGRAPHER_POST_CALLBACK_FN {
+-            Some(_) => post_vsync_callback(),
++            Some(_) => {
++                post_vsync_callback();
++                init_out_of_sight_loop();
++            }
+             None => init_simple_render_loop(device_refresh_rate),
+         }
+     }
+@@ -740,7 +743,58 @@
+ ) {
+     VSYNC_POSTED.store(false, Ordering::Relaxed);
+     send_from_java_message(FromJavaMessage::RenderLoop);
+-    post_vsync_callback();
++    if *WINDOWS_IN_SIGHT.0.lock().unwrap() > 0 {
++        post_vsync_callback();
++    }
++}
++
++/// How many windows are between `onStart` and `onStop`. The next one may start before the last stops.
++static WINDOWS_IN_SIGHT: (Mutex<u32>, Condvar) = (Mutex::new(0), Condvar::new());
++
++/// While no window is in sight there is nothing to draw. Timers and signals from other threads still
++/// need the render loop, but not at the pace of the screen: that kept the processor busy all day.
++const PACE_OUT_OF_SIGHT: Duration = Duration::from_millis(250);
++
++/// Runs on Android's main thread, as the vsync callback does.
++unsafe fn window_in_sight(started: bool) {
++    {
++        let mut windows = WINDOWS_IN_SIGHT.0.lock().unwrap();
++        *windows = if started { *windows + 1 } else { windows.saturating_sub(1) };
++        WINDOWS_IN_SIGHT.1.notify_all();
++    }
++    #[cfg(not(no_android_choreographer))]
++    if started {
++        post_vsync_callback();
++    }
++}
++
++/// Waits up to `time` for a window to come in sight (`wanted`) or for the last one to go.
++/// True: it is so.
++fn wait_for_sight(wanted: bool, time: Duration) -> bool {
++    let windows = WINDOWS_IN_SIGHT.0.lock().unwrap();
++    let (windows, _) = WINDOWS_IN_SIGHT
++        .1
++        .wait_timeout_while(windows, time, |n| (*n > 0) != wanted)
++        .unwrap();
++    (*windows > 0) == wanted
++}
++
++/// The pace out of sight, where the Choreographer gives the one in sight.
++#[cfg(not(no_android_choreographer))]
++fn init_out_of_sight_loop() {
++    let number = RENDER_THREAD.0.lock().unwrap().number;
++    std::thread::spawn(move || {
++        while from_java_messages_already_set()
++            && RENDER_THREAD.0.lock().unwrap().number == number
++        {
++            // The time only lets the thread end when its render thread is gone.
++            if wait_for_sight(false, Duration::from_secs(60))
++                && !wait_for_sight(true, PACE_OUT_OF_SIGHT)
++            {
++                send_from_java_message(FromJavaMessage::RenderLoop);
++            }
++        }
++    });
+ }
+ 
+ /// One is on its way; it may be left from the activity before.
+@@ -793,6 +847,12 @@
+                 break;
+             }
+ 
++            if !wait_for_sight(true, Duration::ZERO) {
++                wait_for_sight(true, PACE_OUT_OF_SIGHT);
++                send_from_java_message(FromJavaMessage::RenderLoop);
++                continue;
++            }
++
+             let now = std::time::Instant::now();
+             let elapsed = now - last_frame_time;
+ 
+@@ -855,6 +915,7 @@
+     _: *mut jni_sys::JNIEnv,
+     _: jni_sys::jobject,
+ ) {
++    window_in_sight(true);
+     send_from_java_message(FromJavaMessage::Start);
+ }
+ 
+@@ -879,6 +940,7 @@
+     _: *mut jni_sys::JNIEnv,
+     _: jni_sys::jobject,
+ ) {
++    window_in_sight(false);
+     send_from_java_message(FromJavaMessage::Stop);
+ }
+ 

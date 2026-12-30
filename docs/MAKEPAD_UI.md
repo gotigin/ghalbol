@@ -223,7 +223,7 @@ Heavy or unbounded host work must not run on the Makepad event loop. The shell u
 | QR **picture** decode + join | yes (`start_qr_picture_join`) |
 | Attachment tap **Download** | yes (`start_attachment_fetch`; host uses `start_grace_ms: 0` so the worker does not block-wait) |
 
-`host::poll_event` / `drain_events` cap work per signal (`MAX_HOST_POLL_PER_DRAIN`, poll skip cap in `ghalbol_core`) so a stuck queue cannot freeze the shell. Mutex locks in the app use poison recovery (`into_inner`) on swipe-exit and bg job slots.
+`host::poll_event` / `drain_events` cap work per signal (`MAX_HOST_POLL_PER_DRAIN`, poll skip cap in `ghalbol_core`) so a stuck queue cannot freeze the shell. The poll also clears what `script_eval!` leaves in the script heap (`clear_script_leftovers`): Makepad does that only after drawing, so an app that polls for days without a window in sight would grow by some 10 MB an hour. Mutex locks in the app use poison recovery (`into_inner`) on swipe-exit and bg job slots.
 
 ## Run
 
