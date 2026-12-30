@@ -98,19 +98,32 @@ start() {
 # running <A|B>
 running() { xcrun simctl spawn "$(udid "$1")" launchctl list | grep -q "$APP_ID"; }
 
-account() { # <A|B>
-  phone "$1" wait 90 "Start with a new account" >/dev/null || { picture "$1" 0-nothing; stop "$1: first screen"; }
-  good "$1: first screen"
-  picture "$1" 1-start
+passwords() { # <A|B>
   must "$1: password field" phone "$1" click 10 "New password"
+  sleep 2
   picture "$1" 1-tapped
   phone "$1" type "river lamp"
   sleep 2
   picture "$1" 1-typed
   must "$1: second password field" phone "$1" click 10 "Confirm new password"
+  sleep 2
   phone "$1" type "river lamp"
+  sleep 2
   picture "$1" 2-password
   must "$1: new account" phone "$1" click 10 "Start with a new account"
+}
+
+account() { # <A|B>
+  phone "$1" wait 90 "Start with a new account" >/dev/null || { picture "$1" 0-nothing; stop "$1: first screen"; }
+  good "$1: first screen"
+  picture "$1" 1-start
+  passwords "$1"
+  if ! phone "$1" wait 60 "Continue without a copy" >/dev/null 2>&1; then
+    # A fault, but what comes after it can be tried.
+    bad "$1: the letters did not arrive"
+    grep -h "typing: " "$OUT/app-$1.err.log" | cut -c1-300 | head -n 40
+    passwords "$1"
+  fi
   must "$1: copies offered" phone "$1" wait 60 "Continue without a copy"
   picture "$1" 3-copies
   must "$1: no copy" phone "$1" click 30 "Continue without a copy"

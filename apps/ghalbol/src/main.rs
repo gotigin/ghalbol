@@ -659,7 +659,18 @@ fn link_argument() -> Option<String> {
 /// For the test in the simulator: what happens to the keyboard and the focus. Never what is typed.
 #[cfg(all(target_os = "ios", debug_assertions))]
 fn tell_of_typing(cx: &Cx, event: &Event) {
+    use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+    static FRAMES: AtomicU32 = AtomicU32::new(0);
+    static DRAWS: AtomicU32 = AtomicU32::new(0);
     let what = match event {
+        Event::NextFrame(_) => {
+            FRAMES.fetch_add(1, Relaxed);
+            return;
+        }
+        Event::Draw(_) => {
+            DRAWS.fetch_add(1, Relaxed);
+            return;
+        }
         Event::VirtualKeyboard(change) => format!("{change:?}"),
         Event::PhysicalKeyboard(change) => format!("{change:?}"),
         Event::KeyFocus(change) => format!("focus {:?} to {:?}", change.prev, change.focus),
@@ -671,7 +682,13 @@ fn tell_of_typing(cx: &Cx, event: &Event) {
         }
         _ => return,
     };
-    eprintln!("typing: {what}, other keyboard {}", cx.keyboard.has_physical_keyboard());
+    eprintln!(
+        "typing: after {} frames and {} pictures: {what}, other keyboard {}, a field has the focus {}",
+        FRAMES.swap(0, Relaxed),
+        DRAWS.swap(0, Relaxed),
+        cx.keyboard.has_physical_keyboard(),
+        !cx.has_key_focus(Area::Empty),
+    );
 }
 
 impl App {

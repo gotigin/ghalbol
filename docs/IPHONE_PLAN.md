@@ -23,9 +23,9 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 
 The app stayed open but drew nothing. In Makepad the first draw starts the app, and after any event with nothing to do Makepad rests the view it draws on. The likely order: the simulator reported its keyboard before the first draw, the view was put to rest, and the first draw never came. `patches/makepad/ios_scene_and_links.rs.patch` now never rests the view before the first draw, and keeps an early keyboard report for the start. After that change the page appeared. The order itself was read from the source, not watched.
 
-**Typing (solved)**
+**Typing (works in most runs)**
 
-On a slow page a short tap counted as a long one, so a field got no keyboard: a touch now has its real time (Makepad patch). And with another keyboard connected, iOS hides the one on the screen; GhalBol took that for "the person closed it" and left the field. On iPhone the field now stays (`main.rs`, `VirtualKeyboardEvent::DidHide`). In the simulator the app's log has lines `typing: …` with what happens to touch, focus and keyboard, never the letters.
+On a slow page a short tap counted as a long one, so a field got no keyboard: a touch now has its real time (Makepad patch). And with another keyboard connected, iOS hides the one on the screen; GhalBol took that for "the person closed it" and left the field. On iPhone the field now stays (`main.rs`, `VirtualKeyboardEvent::DidHide`). In run 52859827522 it failed once more in another way: the field had the focus, but the page was not drawn again, so the keyboard was never asked for. Cause not known yet; the log now counts frames and pictures. In the simulator the app's log has lines `typing: …` with what happens to touch, focus and keyboard, never the letters.
 
 **Starting a test on GitHub's Macs**
 
