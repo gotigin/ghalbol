@@ -338,6 +338,7 @@ pub fn desktop_session_start(app_namespace: &str) {
 }
 
 pub fn set_open_room(public_key_hex: Option<&str>) {
+    crate::voice_note::chat_opened(public_key_hex);
     if let Some(peer) = public_key_hex {
         // A call that ends opens its chat again, also behind another app: its notice must stay.
         if ui_visible_for_open_room_sync(true) {
@@ -789,6 +790,17 @@ pub fn voice_speed() -> u32 {
 
 pub fn voice_speed_next() -> u32 {
     crate::voice_note::voice_speed_next()
+}
+
+/// Whether the voice note that plays is heard at the ear. `None` when there is no choice: without an
+/// earpiece, or with headphones.
+pub fn voice_play_at_ear() -> Option<bool> {
+    crate::voice_note::voice_play_at_ear()
+}
+
+/// Move the voice note that plays to the ear, or back to the loudspeaker. Holds for this chat.
+pub fn voice_play_switch_ear() {
+    crate::voice_note::voice_play_switch_ear();
 }
 
 pub fn stop_voice_play() {

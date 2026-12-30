@@ -13,7 +13,7 @@ use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, Sample};
 
 use crate::call_media::{LinearResampler, SAMPLE_RATE_HZ};
-use crate::voice_output::Output;
+use crate::voice_output::{Output, Way};
 use crate::voice_player::{Player, Playhead, SPEEDS};
 use crate::voice_msg_v1::{self, VOICE_MAX_DURATION_MS, decode_opus_blob_to_pcm, encode_pcm_to_opus_blob};
 
@@ -179,6 +179,57 @@ fn leave_at(path: &str, part: f32) {
     }
 }
 
+/// Ear or loudspeaker for the notes of the chat that is open. Nothing chosen means loud.
+#[derive(Default)]
+struct Choice {
+    ear: Option<bool>,
+    chat: String,
+}
+
+impl Choice {
+    /// Loud again in another chat: nobody shall wonder later why notes are heard at the ear.
+    /// `None`: no chat is open, or the app is not in front, and the same one may come back.
+    fn chat_opened(&mut self, chat: Option<&str>) {
+        if let Some(chat) = chat.filter(|c| *c != self.chat) {
+            *self = Self { ear: None, chat: chat.to_string() };
+        }
+    }
+}
+
+static CHOICE: Mutex<Choice> = Mutex::new(Choice { ear: None, chat: String::new() });
+/// Where the note that plays is heard.
+static WAY: Mutex<Way> = Mutex::new(Way { outside: false, at_ear: None });
+
+fn chose_ear() -> Option<bool> {
+    CHOICE.lock().ok().and_then(|c| c.ear)
+}
+
+pub(crate) fn chat_opened(chat: Option<&str>) {
+    if let Ok(mut choice) = CHOICE.lock() {
+        choice.chat_opened(chat);
+    }
+}
+
+/// Whether the note that plays is heard at the ear. `None` when there is no choice.
+pub fn voice_play_at_ear() -> Option<bool> {
+    WAY.lock().ok().and_then(|w| w.at_ear)
+}
+
+/// Move the note that plays to the ear or back to the loudspeaker. It goes on where it is.
+pub fn voice_play_switch_ear() {
+    if let Some(at_ear) = voice_play_at_ear()
+        && let Ok(mut choice) = CHOICE.lock()
+    {
+        choice.ear = Some(!at_ear);
+    }
+}
+
+fn show_way(way: Way) {
+    if let Ok(mut now) = WAY.lock() {
+        *now = way;
+    }
+}
+
 pub fn voice_speed() -> u32 {
     SPEED.load(Ordering::Relaxed)
 }
@@ -202,6 +253,7 @@ pub fn stop_voice_play() {
         && let Some(playing) = current.take()
     {
         playing.stop.store(true, Ordering::Relaxed);
+        show_way(Way::default());
         leave_at(&playing.path, playing.part());
     }
 }
@@ -288,6 +340,7 @@ fn play_opus(
         if let Ok(mut current) = playing_slot().lock() {
             if current.as_ref().is_some_and(|s| Arc::ptr_eq(&s.stop, &stop)) {
                 let part = current.take().map_or(0.0, |s| s.part());
+                show_way(Way::default());
                 if !heard {
                     // It goes on from there when it is played again.
                     leave_at(&path, part);
@@ -315,28 +368,38 @@ fn play_to_end(pcm: Vec<i16>, head: &Arc<Playhead>, stop: &AtomicBool) -> bool {
     const AGAIN: usize = SAMPLE_RATE_HZ as usize / 10;
     let player = Arc::new(Mutex::new(Player::new(pcm, Arc::clone(head))));
     let mut outside = false;
-    for _ in 0..MOST_SPEAKERS {
+    let mut lost = 0;
+    while lost < MOST_SPEAKERS {
         let from = Arc::clone(&player);
-        let output = match Output::start(move || from.lock().map_or(0, |mut p| p.next_sample())) {
+        let chosen = chose_ear();
+        let next = move || from.lock().map_or(0, |mut p| p.next_sample());
+        let output = match Output::start(chosen, next) {
             Ok(output) => output,
             Err(e) => {
                 crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
                 return false;
             }
         };
-        if outside && !output.outside() {
+        let way = output.way();
+        if outside && !way.outside {
             // Headphones were pulled out: nobody else is meant to hear the rest.
             return false;
         }
-        outside = output.outside();
-        match wait_for_end(head, stop, &output) {
+        outside = way.outside;
+        if stop.load(Ordering::Relaxed) {
+            // The next note says itself where it is heard.
+            return false;
+        }
+        show_way(way);
+        let end = wait_for_end(head, stop, &output, chosen);
+        drop(output);
+        match end {
             End::Heard => return true,
             End::Stopped => return false,
-            End::SpeakerGone => {
-                drop(output);
-                head.go_to(head.at().saturating_sub(AGAIN));
-            }
+            End::Switched => {}
+            End::SpeakerGone => lost += 1,
         }
+        head.go_to(head.at().saturating_sub(AGAIN));
     }
     false
 }
@@ -348,10 +411,12 @@ enum End {
     Stopped,
     /// The sound has to go another way now.
     SpeakerGone,
+    /// The person chose ear or loudspeaker.
+    Switched,
 }
 
-/// Wait until the note is over.
-fn wait_for_end(head: &Playhead, stop: &AtomicBool, output: &Output) -> End {
+/// Wait until the note is over. `chosen`: ear or loudspeaker, as `output` was started.
+fn wait_for_end(head: &Playhead, stop: &AtomicBool, output: &Output, chosen: Option<bool>) -> End {
     const TICK: Duration = Duration::from_millis(50);
     const STUCK: Duration = Duration::from_secs(5);
     /// What the speaker still holds when it has taken the last sample.
@@ -364,6 +429,9 @@ fn wait_for_end(head: &Playhead, stop: &AtomicBool, output: &Output) -> End {
         }
         if output.gone() && !head.ended() {
             return End::SpeakerGone;
+        }
+        if chose_ear() != chosen && output.way().at_ear.is_some() && !head.ended() {
+            return End::Switched;
         }
         ended = if head.ended() { ended.or_else(|| Some(Instant::now())) } else { None };
         if ended.is_some_and(|since: Instant| since.elapsed() >= TAIL) {
@@ -438,7 +506,19 @@ where
 
 #[cfg(test)]
 mod tests {
-    use super::{LinearResampler, SAMPLE_RATE_HZ, read_voice_file};
+    use super::{Choice, LinearResampler, SAMPLE_RATE_HZ, read_voice_file};
+
+    #[test]
+    fn the_ear_is_chosen_for_one_chat() {
+        let mut choice = Choice::default();
+        choice.chat_opened(Some("a"));
+        choice.ear = Some(true);
+        choice.chat_opened(None);
+        choice.chat_opened(Some("a"));
+        assert_eq!(choice.ear, Some(true), "the app was only in the background");
+        choice.chat_opened(Some("b"));
+        assert_eq!(choice.ear, None);
+    }
 
     #[test]
     fn a_second_stays_a_second_with_every_microphone() {

@@ -10,15 +10,28 @@ use crate::call_media::SAMPLE_RATE_HZ;
 pub(crate) struct Output {
     _stream: imp::Stream,
     gone: Arc<AtomicBool>,
-    outside: bool,
+    way: Way,
+}
+
+/// Where the sound goes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Way {
+    /// To something that is connected, such as headphones. Known on Android only.
+    pub outside: bool,
+    /// At the ear or loud, where there is a choice.
+    pub at_ear: Option<bool>,
 }
 
 impl Output {
-    /// `next` gives one sample after the other, mono at 48 kHz.
-    pub(crate) fn start(next: impl FnMut() -> i16 + Send + 'static) -> Result<Self, String> {
+    /// `next` gives one sample after the other, mono at 48 kHz. `chose_ear`: what the person said
+    /// about ear or loudspeaker, if anything.
+    pub(crate) fn start(
+        chose_ear: Option<bool>,
+        next: impl FnMut() -> i16 + Send + 'static,
+    ) -> Result<Self, String> {
         let gone = Arc::new(AtomicBool::new(false));
-        let (stream, outside) = imp::start(next, Arc::clone(&gone))?;
-        Ok(Self { _stream: stream, gone, outside })
+        let (stream, way) = imp::start(chose_ear, next, Arc::clone(&gone))?;
+        Ok(Self { _stream: stream, gone, way })
     }
 
     /// It plays nothing more, because the sound has to go another way now. Another one can be
@@ -27,9 +40,8 @@ impl Output {
         self.gone.load(Ordering::Relaxed)
     }
 
-    /// Something was connected, such as headphones. Known on Android only.
-    pub(crate) fn outside(&self) -> bool {
-        self.outside
+    pub(crate) fn way(&self) -> Way {
+        self.way
     }
 }
 
@@ -37,9 +49,10 @@ impl Output {
 mod imp {
     use super::*;
 
+    use crate::call_media::{NoteAtTheEar, note_way};
     use oboe::{
         AudioOutputCallback, AudioOutputStreamSafe, AudioStream, AudioStreamAsync,
-        AudioStreamBuilder, DataCallbackResult, Error, Mono, SampleRateConversionQuality, Usage,
+        AudioStreamBuilder, ContentType, DataCallbackResult, Error, Mono, SampleRateConversionQuality, Usage,
     };
 
     pub(super) struct Feed {
@@ -47,7 +60,10 @@ mod imp {
         gone: Arc<AtomicBool>,
     }
 
-    pub(super) type Stream = AudioStreamAsync<oboe::Output, Feed>;
+    pub(super) struct Stream {
+        _sound: AudioStreamAsync<oboe::Output, Feed>,
+        _dark: Option<NoteAtTheEar>,
+    }
 
     impl AudioOutputCallback for Feed {
         type FrameType = (f32, Mono);
@@ -69,10 +85,11 @@ mod imp {
     }
 
     pub(super) fn start(
+        chose_ear: Option<bool>,
         next: impl FnMut() -> i16 + Send + 'static,
         gone: Arc<AtomicBool>,
-    ) -> Result<(Stream, bool), String> {
-        let way = crate::call_media::note_way();
+    ) -> Result<(Stream, Way), String> {
+        let way = note_way(chose_ear);
         let mut builder = AudioStreamBuilder::default()
             .set_output()
             .set_mono()
@@ -82,16 +99,23 @@ mod imp {
             .set_channel_conversion_allowed(true)
             .set_format_conversion_allowed(true)
             .set_usage(Usage::Media);
-        if let Some(id) = way.loudspeaker {
-            crate::flow_log::info("Voice", "call mode without a call: to the loudspeaker");
+        if let Some(id) = way.device {
+            crate::flow_log::info("Voice", format!("voice note to device {id}, ear {}", way.at_ear));
             builder = builder.set_device_id(id);
+        }
+        let to_ear = way.device.is_some() && way.at_ear;
+        if to_ear {
+            // Android itself plays such sound at the ear, with the volume of calls.
+            builder = builder.set_usage(Usage::VoiceCommunication).set_content_type(ContentType::Speech);
         }
         let mut stream = builder
             .set_callback(Feed { next: Box::new(next), gone })
             .open_stream()
             .map_err(|e| format!("speaker stream: {e:?}"))?;
         stream.start().map_err(|e| format!("speaker start: {e:?}"))?;
-        Ok((stream, way.outside))
+        let dark = to_ear.then(NoteAtTheEar::start);
+        let at_ear = way.choice.then_some(way.at_ear);
+        Ok((Stream { _sound: stream, _dark: dark }, Way { outside: way.outside, at_ear }))
     }
 }
 
@@ -105,9 +129,10 @@ mod imp {
     pub(super) type Stream = cpal::Stream;
 
     pub(super) fn start(
+        _chose_ear: Option<bool>,
         next: impl FnMut() -> i16 + Send + 'static,
         gone: Arc<AtomicBool>,
-    ) -> Result<(Stream, bool), String> {
+    ) -> Result<(Stream, Way), String> {
         let host = cpal::default_host();
         let device = host
             .default_output_device()
@@ -125,7 +150,7 @@ mod imp {
             other => Err(format!("unsupported speaker format {other:?}")),
         }?;
         stream.play().map_err(|e| format!("speaker start: {e}"))?;
-        Ok((stream, false))
+        Ok((stream, Way::default()))
     }
 
     fn output_typed<T>(

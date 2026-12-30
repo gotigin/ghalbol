@@ -255,7 +255,7 @@ fn speak(packets: &mpsc::Receiver<Vec<u8>>) -> Result<(), String> {
     let waiting = Arc::new(Mutex::new(Waiting::default()));
     let start = || {
         let from = Arc::clone(&waiting);
-        Output::start(move || locked(&from).next())
+        Output::start(None, move || locked(&from).next())
     };
     let mut output = start()?;
     let mut last = Instant::now();

@@ -1,4 +1,5 @@
-//! A voice note in the chat: play and pause, a bar to drag along, and how fast it plays.
+//! A voice note in the chat: play and pause, a bar to drag along, and how fast it plays. While it
+//! plays on a phone, a button moves it from the loudspeaker to the ear and back.
 
 use ghalbol_core::host;
 use makepad_widgets::*;
@@ -48,6 +49,7 @@ script_mod! {
         }
         draw_sign +: { color: #FFFFFF text_style.font_size: 12 }
         draw_time +: { color: look.soft text_style.font_size: 11 }
+        draw_way +: { color: look.link text_style.font_size: 14 }
         draw_speed +: { color: look.link text_style.font_size: 12 }
     }
 }
@@ -57,6 +59,10 @@ const PAUSE: &str = "\u{f04c}";
 /// The round button, and the room for "1.5×" at the other end.
 const BUTTON: f64 = 38.0;
 const SPEED_WIDTH: f64 = 44.0;
+/// The same signs as on the call screen, and an ear.
+const LOUD: &str = "\u{f028}";
+const AT_EAR: &str = "\u{f2a2}";
+const WAY_WIDTH: f64 = 40.0;
 const GAP: f64 = 8.0;
 const TRACK_HEIGHT: f64 = 28.0;
 /// What `VoiceBubble` leaves free at the left and right, which the widest width still counts.
@@ -89,6 +95,8 @@ pub enum VoiceBarAction {
 enum Part {
     Button,
     Track,
+    /// Ear or loudspeaker.
+    Way,
     Speed,
 }
 
@@ -113,6 +121,11 @@ pub struct VoiceBar {
     #[live]
     draw_speed: DrawText,
     #[live]
+    draw_way: DrawText,
+    /// The button for ear or loudspeaker is there.
+    #[rust]
+    has_way: bool,
+    #[live]
     path: String,
     #[live]
     message_id: String,
@@ -130,24 +143,27 @@ pub struct VoiceBar {
     dragged: Option<f32>,
 }
 
-fn track_of(size: DVec2) -> Rect {
+fn track_of(size: DVec2, has_way: bool) -> Rect {
     let from = BUTTON + GAP;
-    Rect { pos: dvec2(from, 0.0), size: dvec2((size.x - from - GAP - SPEED_WIDTH).max(1.0), TRACK_HEIGHT) }
+    let right = GAP + SPEED_WIDTH + if has_way { WAY_WIDTH } else { 0.0 };
+    Rect { pos: dvec2(from, 0.0), size: dvec2((size.x - from - right).max(1.0), TRACK_HEIGHT) }
 }
 
-fn part_at(at: DVec2, size: DVec2) -> Part {
-    let track = track_of(size);
+fn part_at(at: DVec2, size: DVec2, has_way: bool) -> Part {
+    let track = track_of(size, has_way);
     if at.x < track.pos.x - GAP * 0.5 {
         Part::Button
     } else if at.x < track.pos.x + track.size.x + GAP * 0.5 {
         Part::Track
+    } else if at.x < size.x - SPEED_WIDTH {
+        Part::Way
     } else {
         Part::Speed
     }
 }
 
-fn place_at(x: f64, size: DVec2) -> f32 {
-    let track = track_of(size);
+fn place_at(x: f64, size: DVec2, has_way: bool) -> f32 {
+    let track = track_of(size, has_way);
     // The middle of the knob runs between the two ends of the line.
     let knob = 6.0;
     (((x - track.pos.x - knob) / (track.size.x - 2.0 * knob).max(1.0)) as f32).clamp(0.0, 1.0)
@@ -171,14 +187,19 @@ impl VoiceBar {
                     cx.widget_action(uid, VoiceBarAction::Changed);
                 }
             }
-            Some(part) if up.is_over && up.was_tap() && part_at(up.abs - rect.pos, rect.size) == part => {
-                if part == Part::Button {
-                    let action = VoiceBarAction::Toggle(self.path.clone(), self.message_id.clone());
-                    cx.widget_action(uid, action);
-                } else {
-                    host::voice_speed_next();
-                    cx.widget_action(uid, VoiceBarAction::Changed);
-                }
+            Some(part) if up.is_over && up.was_tap() && part_at(up.abs - rect.pos, rect.size, self.has_way) == part => {
+                let action = match part {
+                    Part::Button => VoiceBarAction::Toggle(self.path.clone(), self.message_id.clone()),
+                    Part::Way => {
+                        host::voice_play_switch_ear();
+                        VoiceBarAction::Changed
+                    }
+                    Part::Speed | Part::Track => {
+                        host::voice_speed_next();
+                        VoiceBarAction::Changed
+                    }
+                };
+                cx.widget_action(uid, action);
             }
             _ => {}
         }
@@ -196,15 +217,15 @@ impl Widget for VoiceBar {
         match event.hits(cx, self.area) {
             Hit::FingerHoverIn(_) => cx.set_cursor(MouseCursor::Hand),
             Hit::FingerDown(down) if down.is_primary_hit() => {
-                let part = part_at(down.abs - rect.pos, rect.size);
+                let part = part_at(down.abs - rect.pos, rect.size, self.has_way);
                 self.pressed = Some(part);
                 if part == Part::Track {
-                    self.dragged = Some(place_at(down.abs.x - rect.pos.x, rect.size));
+                    self.dragged = Some(place_at(down.abs.x - rect.pos.x, rect.size, self.has_way));
                     self.redraw(cx);
                 }
             }
             Hit::FingerMove(moved) if self.pressed == Some(Part::Track) => {
-                self.dragged = Some(place_at(moved.abs.x - rect.pos.x, rect.size));
+                self.dragged = Some(place_at(moved.abs.x - rect.pos.x, rect.size, self.has_way));
                 self.redraw(cx);
             }
             Hit::FingerLongPress(_) => {
@@ -228,6 +249,11 @@ impl Widget for VoiceBar {
         let rect = cx.turtle().rect();
         let (part, playing) = host::voice_play_place(&self.path);
         let part = self.dragged.unwrap_or(part);
+        let at_ear = host::voice_play_at_ear().filter(|_| playing);
+        // Not under a finger: what it touches stays where it is.
+        if self.pressed.is_none() {
+            self.has_way = at_ear.is_some();
+        }
 
         let button = Rect { pos: rect.pos + dvec2(0.0, (rect.size.y - BUTTON) * 0.5), size: dvec2(BUTTON, BUTTON) };
         self.draw_play.draw_abs(cx, button);
@@ -242,7 +268,7 @@ impl Widget for VoiceBar {
         let sign = Rect { pos: button.pos + nudge, size: button.size };
         centred(cx, &mut self.draw_sign, sign, if playing { PAUSE } else { PLAY });
 
-        let track = track_of(rect.size);
+        let track = track_of(rect.size, self.has_way);
         let track = Rect { pos: rect.pos + track.pos, size: track.size };
         self.draw_track.part = part;
         self.draw_track.draw_abs(cx, track);
@@ -257,6 +283,10 @@ impl Widget for VoiceBar {
             pos: dvec2(rect.pos.x + rect.size.x - SPEED_WIDTH, rect.pos.y),
             size: dvec2(SPEED_WIDTH, rect.size.y),
         };
+        if let Some(at_ear) = at_ear.filter(|_| self.has_way) {
+            let way = Rect { pos: speed.pos - dvec2(WAY_WIDTH, 0.0), size: dvec2(WAY_WIDTH, rect.size.y) };
+            centred(cx, &mut self.draw_way, way, if at_ear { AT_EAR } else { LOUD });
+        }
         centred(cx, &mut self.draw_speed, speed, &speed_words(host::voice_speed()));
         cx.end_turtle_with_area(&mut self.area);
         if playing && self.tick.is_empty() {
@@ -271,7 +301,7 @@ impl VoiceBarRef {
     pub fn drags_at(&self, cx: &Cx, at: DVec2) -> bool {
         self.borrow().is_some_and(|inner| {
             let rect = inner.area.rect(cx);
-            rect.contains(at) && part_at(at - rect.pos, rect.size) == Part::Track
+            rect.contains(at) && part_at(at - rect.pos, rect.size, inner.has_way) == Part::Track
         })
     }
 }
@@ -284,18 +314,27 @@ mod tests {
 
     #[test]
     fn button_bar_and_speed_have_their_own_room() {
-        assert_eq!(part_at(dvec2(10.0, 20.0), SIZE), Part::Button);
-        assert_eq!(part_at(dvec2(100.0, 20.0), SIZE), Part::Track);
-        assert_eq!(part_at(dvec2(220.0, 20.0), SIZE), Part::Speed);
+        assert_eq!(part_at(dvec2(10.0, 20.0), SIZE, false), Part::Button);
+        assert_eq!(part_at(dvec2(100.0, 20.0), SIZE, false), Part::Track);
+        assert_eq!(part_at(dvec2(220.0, 20.0), SIZE, false), Part::Speed);
+    }
+
+    #[test]
+    fn ear_and_loudspeaker_take_their_room_from_the_bar() {
+        assert_eq!(part_at(dvec2(100.0, 20.0), SIZE, true), Part::Track);
+        assert_eq!(part_at(dvec2(170.0, 20.0), SIZE, true), Part::Way);
+        assert_eq!(part_at(dvec2(220.0, 20.0), SIZE, true), Part::Speed);
+        let (with, without) = (track_of(SIZE, true), track_of(SIZE, false));
+        assert_eq!(without.size.x - with.size.x, WAY_WIDTH);
     }
 
     #[test]
     fn the_bar_reaches_both_ends_of_the_note() {
-        let track = track_of(SIZE);
-        assert_eq!(place_at(track.pos.x, SIZE), 0.0);
-        assert_eq!(place_at(track.pos.x + track.size.x, SIZE), 1.0);
-        assert!((place_at(track.pos.x + track.size.x * 0.5, SIZE) - 0.5).abs() < 0.001);
-        assert_eq!(place_at(-50.0, SIZE), 0.0);
+        let track = track_of(SIZE, false);
+        assert_eq!(place_at(track.pos.x, SIZE, false), 0.0);
+        assert_eq!(place_at(track.pos.x + track.size.x, SIZE, false), 1.0);
+        assert!((place_at(track.pos.x + track.size.x * 0.5, SIZE, false) - 0.5).abs() < 0.001);
+        assert_eq!(place_at(-50.0, SIZE, false), 0.0);
     }
 
     #[test]

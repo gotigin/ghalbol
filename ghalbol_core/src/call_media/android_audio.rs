@@ -18,7 +18,7 @@ mod imp {
     use jni::{Env, JavaVM, jni_sig, jni_str};
 
     use super::super::audio_device::is_android_audio_ready;
-    use super::super::loudspeaker::{NoteWay, found_devices, known_headset};
+    use super::super::loudspeaker::{Around, NoteWay, found_devices, known_headset};
     use super::super::{log_audio_info, log_audio_warn};
 
     const MODE_NORMAL: i32 = 0;
@@ -148,19 +148,56 @@ mod imp {
             > 0)
     }
 
-    /// Where a voice note goes now.
-    pub(crate) fn note_way() -> NoteWay {
+    /// Where a voice note goes now. `chose_ear`: what the person said, if anything.
+    pub(crate) fn note_way(chose_ear: Option<bool>) -> NoteWay {
+        const MODE_IN_CALL: i32 = 2;
         with_audio_manager(|env, am| {
             let mode = env
                 .call_method(am, jni_str!("getMode"), jni_sig!(() -> int), &[])?
                 .i()?;
-            let in_call = mode != MODE_IN_COMMUNICATION || microphone_in_use(env, am)?;
-            Ok(NoteWay::find(!in_call, &outputs(env, am)?))
+            let around = match mode {
+                MODE_IN_CALL | MODE_IN_COMMUNICATION => {
+                    if mode == MODE_IN_COMMUNICATION && !microphone_in_use(env, am)? {
+                        Around::LeftBehind
+                    } else {
+                        let on = jni_str!("isSpeakerphoneOn");
+                        let loud = env.call_method(am, on, jni_sig!(() -> boolean), &[])?.z()?;
+                        Around::Call { loud }
+                    }
+                }
+                _ => Around::Nothing,
+            };
+            Ok(NoteWay::find(around, &outputs(env, am)?, chose_ear))
         })
         .unwrap_or_else(|e| {
             log_audio_warn(format!("sound devices for a voice note: {e}"));
             NoteWay::default()
         })
+    }
+
+    /// Darkens the screen at the ear while a voice note plays there. A call does so by itself.
+    pub(crate) struct NoteAtTheEar(());
+
+    impl NoteAtTheEar {
+        pub(crate) fn start() -> Self {
+            Self::dark(true);
+            Self(())
+        }
+
+        fn dark(on: bool) {
+            let Ok(active) = ACTIVE.lock() else { return };
+            if *active == 0 {
+                if let Err(e) = dark_at_the_ear(on) {
+                    log_audio_warn(format!("dark screen at the ear: {e}"));
+                }
+            }
+        }
+    }
+
+    impl Drop for NoteAtTheEar {
+        fn drop(&mut self) {
+            Self::dark(false);
+        }
     }
 
     /// Whether there is an earpiece, and the headset to use.
@@ -405,4 +442,4 @@ mod imp {
 #[cfg(target_os = "android")]
 pub use imp::{CallAudioRoute, reroute_call};
 #[cfg(target_os = "android")]
-pub(crate) use imp::note_way;
+pub(crate) use imp::{NoteAtTheEar, note_way};
