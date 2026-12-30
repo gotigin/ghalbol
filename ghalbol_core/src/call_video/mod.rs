@@ -24,6 +24,8 @@ mod codec;
 mod codec_h264;
 #[cfg(target_os = "android")]
 mod codec_mediacodec;
+#[cfg(target_vendor = "apple")]
+mod codec_videotoolbox;
 mod backlog;
 mod flow;
 mod h264_nal;
@@ -32,22 +34,24 @@ mod loss;
 mod packet;
 mod playout;
 mod quality;
-#[cfg(any(target_os = "android", test))]
+#[cfg(any(target_os = "android", target_vendor = "apple", test))]
 mod recover;
 mod session;
 mod workers;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
 mod test_pattern;
 
 pub(crate) use loss::Path;
 pub use capture::{desktop_capture_backend, spawn_gated_camera};
-#[cfg(not(target_os = "android"))]
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 pub(crate) use capture::spawn_camera_capture;
 #[cfg(test)]
 pub use codec::NullVideoCodec;
 pub use codec::{RawVideoFrame, VideoDecoder, VideoEncoder};
 #[cfg(target_os = "android")]
-use codec_mediacodec::{MediaCodecH264Decoder, MediaCodecH264Encoder};
+use codec_mediacodec::{MediaCodecH264Decoder as HardwareDecoder, MediaCodecH264Encoder as HardwareEncoder};
+#[cfg(target_vendor = "apple")]
+use codec_videotoolbox::{VideoToolboxH264Decoder as HardwareDecoder, VideoToolboxH264Encoder as HardwareEncoder};
 pub use quality::{CAP_HEIGHT, CAP_WIDTH};
 pub(crate) use backlog::{Backlog, PathTime, Waiting};
 pub use session::{VideoControls, VideoStreams, run_video_session};
@@ -119,7 +123,7 @@ pub fn publish_decoded_frame(call_id: &str, frame: RawVideoFrame) {
     } else {
         return;
     };
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
     crate::call_pictures::picture_ready();
     if first {
         crate::p2p::native_log::info(
@@ -152,7 +156,7 @@ pub fn publish_local_preview(call_id: &str, frame: RawVideoFrame) {
     } else {
         return;
     };
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
     crate::call_pictures::picture_ready();
     if first {
         crate::p2p::native_log::info(
@@ -682,22 +686,22 @@ impl VideoEngine {
 
 pub type Codecs = (Box<dyn VideoEncoder>, Box<dyn VideoDecoder>);
 
-/// H.264 encoder/decoder pair for calls: the phone's video hardware on Android (with OpenH264
-/// behind it), OpenH264 elsewhere.
+/// H.264 encoder/decoder pair for calls: the device's video hardware on Android, iPhone and Mac
+/// (with OpenH264 behind it), OpenH264 elsewhere.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn create_h264_codecs() -> Result<Codecs, String> {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_vendor = "apple"))]
     return Ok((
         Box::new(recover::RecoveringEncoder::new(
-            Box::new(|| Box::new(MediaCodecH264Encoder::new())),
+            Box::new(|| Box::new(HardwareEncoder::new())),
             Box::new(codec_h264::H264Encoder::new()?),
         )),
         Box::new(recover::RecoveringDecoder::new(
-            Box::new(|| Box::new(MediaCodecH264Decoder::new())),
+            Box::new(|| Box::new(HardwareDecoder::new())),
             Box::new(codec_h264::H264Decoder::new()?),
         )),
     ));
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(any(target_os = "android", target_vendor = "apple")))]
     Ok((
         Box::new(codec_h264::H264Encoder::new()?),
         Box::new(codec_h264::H264Decoder::new()?),

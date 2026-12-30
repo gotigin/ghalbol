@@ -93,8 +93,12 @@ objc2 = "0.6"
 objc2-audio-toolbox = "0.3"
 objc2-core-audio-types = "0.3"
 objc2-avf-audio = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-media = "0.3"
+objc2-core-video = "0.3"
 objc2-foundation = "0.3"
 objc2-user-notifications = "0.3"
+objc2-video-toolbox = "0.3"
 security-framework = "3"
 
 [target.'cfg(target_os = "macos")'.dependencies]

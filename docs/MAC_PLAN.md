@@ -18,6 +18,8 @@ Nobody here owns a Mac. Everything below marked as tried was tried on the Macs t
 | Dark look and language | As set in macOS | `device_look.rs` |
 | Call sound | As on Linux and Windows: `cpal`, with our own echo cancelling. Apple's voice unit is ready for the iPhone (`call_media/apple_audio.rs`); on a Mac it would also turn down the sound of other programs | `call_media/` |
 | Spoken words in calls | Apple's voices | `apple_speech.rs` |
+| Video in calls | Apple's hardware (VideoToolbox), with OpenH264 behind it | `call_video/codec_videotoolbox.rs` (shared with the iPhone) |
+| Which network carries the traffic | Apple's network monitor | `apple_network.rs` (shared with the iPhone) |
 | Camera, file windows | The same libraries as on Linux and Windows (`nokhwa`, `rfd`) | |
 | "A new version is ready" | Nothing yet. Needs a version file on the website, as for Linux; the App Store does it by itself | `update_check.rs` |
 

@@ -27,7 +27,7 @@ pub(crate) struct OsNetworkSnapshot {
     pub has_internet: bool,
     /// Wi‑Fi link up (Android any-WiFi-network or Linux `wl*` operstate).
     pub wifi_link_up: bool,
-    /// Linux / Windows: iface carrying the default IPv4 route (e.g. `wlan0`, `Wi-Fi`).
+    /// Linux / Windows / Apple: iface carrying the default IPv4 route (e.g. `wlan0`, `Wi-Fi`).
     pub default_route_iface: Option<String>,
 }
 
@@ -127,7 +127,11 @@ fn probe_os_network_truth_platform() -> OsNetworkSnapshot {
     {
         return crate::windows_network::probe_connectivity_truth();
     }
-    #[cfg(not(any(target_os = "android", target_os = "linux", target_os = "windows")))]
+    #[cfg(target_vendor = "apple")]
+    {
+        return crate::apple_network::probe_connectivity_truth();
+    }
+    #[cfg(not(any(target_os = "android", target_os = "linux", target_os = "windows", target_vendor = "apple")))]
     {
         OsNetworkSnapshot::default()
     }

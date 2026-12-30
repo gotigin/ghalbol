@@ -31,19 +31,23 @@ fn find_start_code(data: &[u8], from: usize) -> Option<(usize, usize)> {
     }
 }
 
-/// First NAL unit of type `wanted` (header byte + payload, no start code).
-#[cfg(any(target_os = "android", test))]
-pub fn find_nal(annexb: &[u8], wanted: u8) -> Option<&[u8]> {
-    let (mut at, mut len) = find_start_code(annexb, 0)?;
-    loop {
+/// The NAL units in order (header byte + payload, no start code). Empty ones are left out.
+#[cfg(any(target_os = "android", target_vendor = "apple", test))]
+pub fn nals(annexb: &[u8]) -> impl Iterator<Item = &[u8]> {
+    let mut next = find_start_code(annexb, 0);
+    std::iter::from_fn(move || {
+        let (at, len) = next?;
         let start = at + len;
-        let next = find_start_code(annexb, start);
-        let nal = &annexb[start..next.map_or(annexb.len(), |(p, _)| p)];
-        if nal.first().is_some_and(|b| b & 0x1F == wanted) {
-            return Some(nal);
-        }
-        (at, len) = next?;
-    }
+        next = find_start_code(annexb, start);
+        Some(&annexb[start..next.map_or(annexb.len(), |(p, _)| p)])
+    })
+    .filter(|nal| !nal.is_empty())
+}
+
+/// First NAL unit of type `wanted`.
+#[cfg(any(target_os = "android", target_vendor = "apple", test))]
+pub fn find_nal(annexb: &[u8], wanted: u8) -> Option<&[u8]> {
+    nals(annexb).find(|nal| nal[0] & 0x1F == wanted)
 }
 
 /// The same video, marked so that OpenH264 gives every picture out at once.
