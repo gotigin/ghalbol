@@ -26,6 +26,11 @@
   var got = 0;
   var finished = false;
   var failed = false;
+  var hopeless = false; // failed for good: a late "painted" sign is not believed
+  var root = document.documentElement;
+  var home = document.getElementById('home-text');
+  // Under this screen, home.html takes no focus and is not read out.
+  if (home) home.setAttribute('inert', '');
 
   // 0. Makepad's crash reporter POSTs to /api/crash and falls back to GET
   // /$report_error: a cargo-makepad dev server answers those, Firebase Hosting
@@ -120,6 +125,8 @@
   if (nativeFetch && window.ReadableStream && window.Response && total > 0) {
     window.fetch = function (input) {
       var url = typeof input === 'string' ? input : (input && input.url) || '';
+      // Nothing can run it: spare the visitor the download.
+      if (hopeless && /\.wasm(\?|$)/.test(url)) return Promise.reject(new TypeError('ghalbol.com: this browser cannot start the canvas'));
       var pending = nativeFetch.apply(this, arguments);
       if (!/\.wasm(\?|$)/.test(url)) return pending;
       pending.catch(function () {
@@ -140,6 +147,8 @@
                 if (step.done) {
                   controller.close();
                   window.fetch = nativeFetch;
+                  downloaded = true;
+                  movedAt = Date.now();
                   if (!finished && !failed) {
                     setProgress(DOWNLOAD_SHARE);
                     say('boot_starting');
@@ -147,6 +156,7 @@
                   return;
                 }
                 got += step.value.byteLength;
+                movedAt = Date.now();
                 if (!finished && !failed) {
                   var part = Math.min(1, got / total);
                   setProgress(part * DOWNLOAD_SHARE);
@@ -166,6 +176,16 @@
       });
     };
   }
+
+  // A start that stands still for half a minute without naming an error gets
+  // the text too. If the canvas paints after all, finish() goes back to it.
+  var downloaded = false;
+  var movedAt = Date.now();
+  var stallTimer = window.setInterval(function () {
+    if (finished || failed) return window.clearInterval(stallTimer);
+    if (document.hidden) movedAt = Date.now(); // a tab in the background is slowed down
+    else if (Date.now() - movedAt > 30000) fail(downloaded ? 'boot_failed_start' : 'boot_failed');
+  }, 1000);
 
   // 3. A second line that changes, so a long wait is not a still picture.
   var lines = (tag.getAttribute('data-lines') || '').split('|').filter(Boolean);
@@ -231,8 +251,10 @@
     help.hidden = false;
   }, 15000);
   var consoleError = console.error;
-  function fail(key) {
-    if (finished || failed) return;
+  function fail(key, forGood) {
+    if (finished) return;
+    if (forGood) hopeless = true;
+    if (failed) return;
     failed = true;
     window.clearInterval(lineTimer);
     window.clearTimeout(slowTimer);
@@ -241,6 +263,40 @@
     slow = false;
     say(key);
     help.hidden = false;
+    showHome();
+  }
+  // The page as text (home.html), with this screen's message as its last line.
+  function showHome() {
+    if (!home) return;
+    home.removeAttribute('inert');
+    var pictures = home.querySelectorAll('img[data-src]');
+    for (var i = 0; i < pictures.length; i++) {
+      pictures[i].src = pictures[i].getAttribute('data-src');
+      pictures[i].removeAttribute('data-src');
+    }
+    // The links beside Reload are all on the page itself.
+    help.textContent = '';
+    help.appendChild(reload);
+    document.getElementById('home-text-foot').appendChild(boot);
+    root.classList.remove('site-starting');
+    // Its words in the visitor's language, as on the other HTML pages.
+    status.setAttribute('data-i18n', sayingKey);
+    status.setAttribute('data-i18n-en', EN[sayingKey]);
+    reload.setAttribute('data-i18n', 'boot_reload');
+    reload.setAttribute('data-i18n-en', EN.boot_reload);
+    var i18n = document.createElement('script');
+    i18n.src = './js/site-i18n.js';
+    document.body.appendChild(i18n);
+    var langButton = document.getElementById('home-text-lang');
+    langButton.hidden = false;
+    langButton.textContent = code.toUpperCase();
+    langButton.addEventListener('click', function () {
+      if (window.__SITE_OPEN_LANG__) window.__SITE_OPEN_LANG__();
+    });
+    window.addEventListener('gotigin:lang', function (event) {
+      langButton.textContent = event.detail.lang.toUpperCase();
+    });
+    if (location.hash === '#product') document.getElementById('product').scrollIntoView();
   }
   var reload = document.getElementById('boot-reload');
   if (reload) reload.addEventListener('click', function () { location.reload(); });
@@ -248,6 +304,11 @@
   // broken compile (CSP without 'wasm-unsafe-eval' gives CompileError), the
   // bridge's "Wasm object is undefined", or an eval refused by the policy.
   var WASM_FAIL = /time not implemented|unreachable|RuntimeError|CompileError|LinkError|WebAssembly\.|Wasm object is undefined|EvalError/i;
+  // After a trap the canvas stays dead, although Makepad's timer still takes
+  // its loader away as if it had painted.
+  var TRAP = /RuntimeError|unreachable/i;
+  // The page's own modules did not arrive (each browser words it differently).
+  var MODULE_FAIL = /dynamically imported module|importing a module script failed/i;
   function ownScript(from) {
     try {
       var url = new URL(from, location.href);
@@ -262,12 +323,13 @@
     var msg = String((event && event.message) || '');
     // Only a failure of the page's own start-up counts: errors from other
     // scripts (analytics, a blocked request) do not stop the canvas.
-    if (WASM_FAIL.test(msg) || (from && ownScript(from))) fail('boot_failed_start');
+    if (WASM_FAIL.test(msg) || (from && ownScript(from))) fail('boot_failed_start', TRAP.test(msg));
   });
   window.addEventListener('unhandledrejection', function (event) {
     var reason = event && event.reason;
     var msg = reason && (reason.message || String(reason)) || '';
-    if (WASM_FAIL.test(msg)) fail('boot_failed_start');
+    if (WASM_FAIL.test(msg)) fail('boot_failed_start', TRAP.test(msg));
+    else if (MODULE_FAIL.test(msg)) fail('boot_failed');
   });
   // The bridge reports a failed compile with console.error and carries on.
   console.error = function () {
@@ -275,7 +337,7 @@
       var text = Array.prototype.map.call(arguments, function (a) {
         return a && a.message ? a.name + ': ' + a.message : String(a);
       }).join(' ');
-      if (WASM_FAIL.test(text)) fail('boot_failed_start');
+      if (WASM_FAIL.test(text)) fail('boot_failed_start', TRAP.test(text));
     } catch (e) {}
     return consoleError.apply(console, arguments);
   };
@@ -284,27 +346,33 @@
     if (blocked === 'wasm-eval' || blocked === 'eval') fail('boot_failed_start');
   });
   try {
-    var probe = document.createElement('canvas');
-    if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) {
-      fail('boot_no_webgl');
-    }
+    // Makepad draws with WebGL 2 only.
+    if (!document.createElement('canvas').getContext('webgl2')) fail('boot_no_webgl', true);
   } catch (e) {}
+  if (typeof WebAssembly !== 'object' || !('noModule' in document.createElement('script'))) {
+    fail('boot_failed_start', true);
+  }
 
   // 5. Leave when the canvas has painted.
   function finish() {
-    if (finished) return;
+    if (finished || hopeless) return;
     finished = true;
     window.clearInterval(lineTimer);
     window.clearTimeout(slowTimer);
     window.fetch = nativeFetch;
     console.error = consoleError;
-    if (failed) boot.classList.remove('boot--failed');
+    if (failed) {
+      boot.classList.remove('boot--failed');
+      root.classList.add('site-starting');
+      window.scrollTo(0, 0);
+    }
     help.hidden = true;
     setProgress(1);
     boot.setAttribute('aria-busy', 'false');
     boot.classList.add('boot--done');
     window.setTimeout(function () {
       if (boot.parentNode) boot.parentNode.removeChild(boot);
+      if (home) home.hidden = true; // the canvas shows the same words now
     }, 400);
   }
   function loaderGone() {
