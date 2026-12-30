@@ -852,15 +852,18 @@ pub fn open_local_file(path: &str) -> Result<(), String> {
     }
     let path = crate::local_media::copy_for_viewer(&crate::local_media::active_config(), path)
         .map_err(|_| "That file is not on this device yet.".to_string())?;
-    #[cfg(target_os = "windows")]
-    // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
-    let mut opener = std::process::Command::new("explorer.exe");
     #[cfg(target_os = "macos")]
-    let mut opener = std::process::Command::new("open");
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
-    let mut opener = std::process::Command::new("xdg-open");
-    opener.arg(path).spawn().map_err(|e| e.to_string())?;
-    Ok(())
+    return crate::mac_app::open(&path.to_string_lossy());
+    #[cfg(not(target_os = "macos"))]
+    {
+        #[cfg(target_os = "windows")]
+        // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
+        let mut opener = std::process::Command::new("explorer.exe");
+        #[cfg(not(target_os = "windows"))]
+        let mut opener = std::process::Command::new("xdg-open");
+        opener.arg(path).spawn().map_err(|e| e.to_string())?;
+        Ok(())
+    }
 }
 
 /// Soft UI/API ceiling — sealed delivery blobs stay well under the 4 MiB ciphertext cap.

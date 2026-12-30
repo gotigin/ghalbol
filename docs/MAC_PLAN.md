@@ -1,0 +1,63 @@
+# GhalBol for the Mac: state and plan
+
+**Status, 2026-12-30:** written, being built on GitHub's Macs. Not published anywhere. Public texts say "Mac coming soon" until it is really out.
+
+Nobody here owns a Mac. Everything below marked as tried was tried on the Macs that GitHub lends to public repositories. Facts from the web were looked up on 2026-12-30; look again before relying on one.
+
+## What is there
+
+| Part | How | Where |
+| --- | --- | --- |
+| The app | One app for Apple's and for Intel's processors, from macOS 12 on | `scripts/package_macos.sh`, `scripts/macos/` |
+| Notices | Apple's notices, with an answer field for messages. macOS asks the person once | `apple_notice.rs` (shared with the iPhone) |
+| Keeping the key | A random key in the Keychain locks the file with the account's key | `device_key.rs` |
+| Links | `ghalbol://` opens the app, also when it is closed | `mac_app.rs` |
+| Links to `https://ghalbol.com/connect` | Open the website, which offers the app. Opening the app straight away needs a signed app and a file on the website | not done |
+| One running copy | A second start hands its link over and ends | `one_copy.rs` |
+| Ringing | A sound of the system, and a notice | `call_tones.rs`, `incoming_call_notify.rs` |
+| Dark look and language | As set in macOS | `device_look.rs` |
+| Call sound | As on Linux and Windows: `cpal`, with our own echo cancelling. Apple's voice unit is ready for the iPhone (`call_media/apple_audio.rs`); on a Mac it would also turn down the sound of other programs | `call_media/` |
+| Spoken words in calls | Apple's voices | `apple_speech.rs` |
+| Camera, file windows | The same libraries as on Linux and Windows (`nokhwa`, `rfd`) | |
+| "A new version is ready" | Nothing yet. Needs a version file on the website, as for Linux; the App Store does it by itself | `update_check.rs` |
+
+## Build and test
+
+```bash
+scripts/package_macos.sh --dev --target aarch64-apple-darwin   # "GhalBol Dev", local servers only
+scripts/package_macos.sh                                       # both processors, and the .dmg
+scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out    # uses it and leaves pictures in out/
+```
+
+`.github/workflows/macos.yml` runs the core tests, builds the app, starts it with two accounts and local servers, and keeps the pictures as `mac-pictures`. It clicks on what it reads in the window (`scripts/macos/hand.swift`).
+
+## What GitHub's Macs can't prove
+
+- A real microphone, loudspeaker or headset, and whether an echo comes back.
+- A real camera.
+- Calls and direct connections over real networks, with Android, Linux, Windows and another Mac.
+- The first start on somebody else's Mac after a download, which needs the signed app that Apple has checked.
+- Sleep and waking up, more than one screen, and an older macOS than the runner has.
+- An Intel Mac: that version is built, not started.
+
+## How people get it
+
+| | From GitHub and ghalbol.com (`.dmg`) | Mac App Store |
+| --- | --- | --- |
+| Needs | Apple's developer program, a "Developer ID" certificate, and Apple's automatic check (notarization). Apple [requires](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) that check for software signed this way | The same program, a store page, privacy details, and a review by people for each version |
+| Limits | The app has to tell about new versions itself | The app runs in a sandbox: it reaches only files that the person picks. A few countries have rules of their own, such as [France's declaration about encryption](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/) |
+| Ready | `scripts/package_macos.sh` signs and has it checked when the certificate is there (`GHALBOL_MAC_SIGN`, `GHALBOL_MAC_NOTARY`) | `--store` signs with the sandbox. Not tried; the upload package is missing |
+
+**Recommended: the `.dmg` first, the App Store after it.** The first way needs no review by people, works without the sandbox, and keeps GhalBol independent of one store. Both need the same membership (99 US dollars a year), which also covers the iPhone.
+
+An app without Apple's check is not offered to users: macOS stops it with a warning, and going around that is a bad habit to teach.
+
+macOS 26 is [the last one for Intel Macs](https://appleinsider.com/articles/26/06/12/how-and-when-macos-will-finally-stop-support-for-intel-apps), so the Intel half can go when it is no longer used.
+
+## Left to do
+
+1. Everything in the list of what GitHub's Macs can't prove, on a borrowed Mac.
+2. Only the owner of the project: Apple's membership, the certificates, the answers about encryption.
+3. Notice of a new version, and the download page.
+4. The sandbox: start and use the `--store` version, then the package for the upload.
+5. `https://ghalbol.com/connect` links straight into the app.

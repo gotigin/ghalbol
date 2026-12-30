@@ -12,6 +12,7 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md) | Play AAB, upload key, version code 11 |
 | [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md) | Windows MSI sideload and Microsoft Store MSIX |
 | [PUBLISH_LINUX.md](PUBLISH_LINUX.md) | Linux packages, where they are published, and which stores are closed to us |
+| [MAC_PLAN.md](MAC_PLAN.md) | GhalBol for the Mac: state, how to build and test it, ways to publish it, what is left. Not published |
 | [IPHONE_PLAN.md](IPHONE_PLAN.md) | GhalBol for iPhone: the plan, what is missing, what nobody has tried. Not started |
 | [DATA_SAFETY.md](DATA_SAFETY.md) | Play Data safety answers |
 | [DESIGN.md](DESIGN.md) | **Canonical** layers, truthful ticks, room open/close, transcripts, trust, process |
