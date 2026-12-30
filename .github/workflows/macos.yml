@@ -1,0 +1,65 @@
+# GhalBol on a Mac: compiled for Apple's and for Intel's processors, tested, and started.
+name: macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-ps842k]
+    paths:
+      - .github/workflows/macos.yml
+      - Cargo.lock
+      - "ghalbol_core/**"
+      - "apps/ghalbol/**"
+      - "patches/makepad/**"
+      - "scripts/**"
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  RUSTFLAGS: -D warnings
+  MACOSX_DEPLOYMENT_TARGET: "12.0"
+
+jobs:
+  core:
+    name: Core tests
+    runs-on: macos-26
+    env:
+      GHALBOL_COORD_URLS: ""
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-core
+          cache-on-failure: true
+      - run: cargo test -p ghalbol_core --lib --test encrypted_storage --no-run
+      - run: cargo test -p ghalbol_core --lib --test encrypted_storage
+
+  app:
+    name: App (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [aarch64-apple-darwin, x86_64-apple-darwin]
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-${{ matrix.target }}
+          cache-on-failure: true
+      - name: Build
+        run: |
+          source scripts/cargo-target-dir.sh
+          source scripts/makepad-text-patches.sh
+          ensure_makepad_text_patches --target ${{ matrix.target }}
+          cargo build -p ghalbol_app --target ${{ matrix.target }}
