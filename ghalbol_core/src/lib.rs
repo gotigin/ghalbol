@@ -127,12 +127,18 @@ mod message_notify;
 mod linux_desktop_launch;
 #[cfg(target_os = "linux")]
 mod linux_notice;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod one_copy;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod call_tones;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod desktop_notice;
+#[cfg(target_vendor = "apple")]
+mod apple_speech;
+#[cfg(target_os = "macos")]
+mod apple_notice;
+#[cfg(target_os = "macos")]
+mod mac_app;
 #[cfg(target_os = "windows")]
 mod windows_notice;
 #[cfg(target_os = "windows")]

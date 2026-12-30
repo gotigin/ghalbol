@@ -5,13 +5,13 @@
 
 use std::sync::Once;
 use std::sync::atomic::{AtomicBool, Ordering};
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 use std::time::Duration;
 
 static DARK: AtomicBool = AtomicBool::new(false);
 
 /// How long the start waits for the desktop's answer. A later one still counts, as a change.
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 const WAIT_AT_START: Duration = Duration::from_millis(300);
 
 /// `GHALBOL_LOOK=dark` or `light` decides instead of the device, to try a look on any desktop.
@@ -31,7 +31,7 @@ pub fn dark_look() -> bool {
             DARK.store(dark, Ordering::Release);
             return;
         }
-        #[cfg(any(target_os = "linux", target_os = "windows"))]
+        #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
         {
             let (answered, answer) = std::sync::mpsc::channel();
             let watcher = std::thread::Builder::new().name("device look".into()).spawn(move || {
@@ -61,6 +61,13 @@ pub(crate) fn languages() -> String {
     if let Some(tags) = android::languages() {
         return tags;
     }
+    #[cfg(target_vendor = "apple")]
+    {
+        // An app started from the Finder has no `LANG` either.
+        let tags = objc2_foundation::NSLocale::preferredLanguages();
+        return tags.iter().map(|tag| tag.to_string()).collect::<Vec<_>>().join(",");
+    }
+    #[cfg(not(target_vendor = "apple"))]
     std::env::var("LANG").unwrap_or_default()
 }
 
@@ -115,6 +122,38 @@ mod desktop {
             }
         }
         Ok(())
+    }
+}
+
+/// "Appearance" in the settings of macOS.
+#[cfg(target_os = "macos")]
+mod desktop {
+    use std::ptr::NonNull;
+    use std::sync::atomic::Ordering;
+
+    use block2::RcBlock;
+    use objc2_foundation::{NSDistributedNotificationCenter, NSNotification, NSUserDefaults, ns_string};
+
+    /// The setting has a value in dark mode only.
+    fn is_dark() -> bool {
+        NSUserDefaults::standardUserDefaults()
+            .stringForKey(ns_string!("AppleInterfaceStyle"))
+            .is_some_and(|style| style.to_string() == "Dark")
+    }
+
+    pub(super) fn watch(tell: impl Fn(bool)) {
+        tell(is_dark());
+        let changed = RcBlock::new(|_: NonNull<NSNotification>| super::DARK.store(is_dark(), Ordering::Release));
+        // SAFETY: the block captures nothing and may run on any thread. It is never taken off again.
+        let watcher = unsafe {
+            NSDistributedNotificationCenter::defaultCenter().addObserverForName_object_queue_usingBlock(
+                Some(ns_string!("AppleInterfaceThemeChangedNotification")),
+                None,
+                None,
+                &changed,
+            )
+        };
+        std::mem::forget(watcher);
     }
 }
 

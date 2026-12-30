@@ -1,0 +1,80 @@
+//! The window and the links of the app on a Mac.
+
+use dispatch2::DispatchQueue;
+use objc2::rc::Retained;
+use objc2::runtime::NSObject;
+use objc2::{AnyThread, MainThreadMarker, define_class, msg_send, sel};
+use objc2_app_kit::NSApplication;
+use objc2_foundation::{NSAppleEventDescriptor, NSAppleEventManager, NSObjectProtocol};
+
+/// `kInternetEventClass` and `kAEGetURL`.
+const GET_URL: u32 = u32::from_be_bytes(*b"GURL");
+/// `keyDirectObject`
+const DIRECT_OBJECT: u32 = u32::from_be_bytes(*b"----");
+
+/// Bring the window to the front, also out of the Dock. From any thread.
+pub(crate) fn raise() {
+    // Tests have no window and no main loop.
+    if cfg!(test) {
+        return;
+    }
+    DispatchQueue::main().exec_async(|| {
+        let Some(main) = MainThreadMarker::new() else { return };
+        let app = NSApplication::sharedApplication(main);
+        // By name: its successor is there from macOS 14 on only.
+        // SAFETY: the method takes one yes or no and gives nothing.
+        let () = unsafe { msg_send![&app, activateIgnoringOtherApps: true] };
+        for window in app.windows() {
+            if window.isMiniaturized() {
+                window.deminiaturize(None);
+            }
+            if window.canBecomeKeyWindow() {
+                window.makeKeyAndOrderFront(None);
+            }
+        }
+    });
+}
+
+define_class!(
+    // SAFETY: NSObject has no rules for its subclasses, and there is no `Drop`.
+    #[unsafe(super(NSObject))]
+    #[name = "GhalbolLinkListener"]
+    struct LinkListener;
+
+    impl LinkListener {
+        #[unsafe(method(openLink:withReply:))]
+        fn open_link(&self, event: &NSAppleEventDescriptor, _reply: &NSAppleEventDescriptor) {
+            // SAFETY: the event is a whole one, and the method gives an object or none.
+            let link: Option<Retained<NSAppleEventDescriptor>> =
+                unsafe { msg_send![event, paramDescriptorForKeyword: DIRECT_OBJECT] };
+            if let Some(link) = link.and_then(|link| link.stringValue()) {
+                crate::one_copy::link_opened(link.to_string());
+            }
+        }
+    }
+
+    unsafe impl NSObjectProtocol for LinkListener {}
+);
+
+/// `ghalbol://` links, which `Info.plist` names as ours. Before the main loop begins: the link that
+/// started the app comes right after.
+pub(crate) fn hear_links() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        // SAFETY: `init` of NSObject takes nothing and returns the object.
+        let listener: Retained<LinkListener> = unsafe { msg_send![LinkListener::alloc(), init] };
+        let manager = NSAppleEventManager::sharedAppleEventManager();
+        // SAFETY: the method has the two arguments that the manager passes.
+        unsafe {
+            let () = msg_send![
+                &manager,
+                setEventHandler: &*listener,
+                andSelector: sel!(openLink:withReply:),
+                forEventClass: GET_URL,
+                andEventID: GET_URL,
+            ];
+        }
+        // The manager does not keep it.
+        std::mem::forget(listener);
+    });
+}

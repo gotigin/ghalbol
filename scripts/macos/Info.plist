@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- scripts/package_macos.sh fills in the names between @ signs. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>@APP_ID@</string>
+	<key>CFBundleName</key>
+	<string>@LABEL@</string>
+	<key>CFBundleDisplayName</key>
+	<string>@LABEL@</string>
+	<key>CFBundleExecutable</key>
+	<string>ghalbol-app</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@BUILD@</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleAllowMixedLocalizations</key>
+	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>@OLDEST@</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.social-networking</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>GhalBol uses the microphone for calls and voice messages.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>GhalBol uses the camera for video calls, photos and scanning invitations.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>GhalBol looks for your contacts in the same network, so that calls go directly between your devices.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ghalbol._tcp</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>@APP_ID@.invitation</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>ghalbol</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
