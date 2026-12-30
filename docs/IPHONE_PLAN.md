@@ -33,7 +33,7 @@ The app stayed open but drew nothing. In Makepad the first draw starts the app, 
 
 **The next three steps**
 
-1. **Typing.** The test taps "New password" and types, but the field stays empty and shows no cursor; "Start with a new account" then answers "App password is required." Not known yet: whether the tap does not select the field, or the keys do not arrive (the test's own typing in `hand.swift`, the simulator's keyboard setting, or Makepad's hidden text field in `ios_text_input.rs`). A picture right after the tap tells the first two apart.
+1. **Typing.** Two causes found. On a slow page a short tap counted as a long one, so the field got no keyboard: solved, a touch now has its real time (run 52833320751 shows the field with the cursor and the keyboard). And with a connected keyboard iOS hides the one on the screen at the first letter, which GhalBol took for "the person closed it" and left the field: changed in `main.rs` (`VirtualKeyboardEvent::DidHide`), not tried yet. The pictures `A-1-tapped` and `A-1-typed` show the field before and after typing.
 2. **The rest of the test:** account, invitation, link, messages both ways. Look at every picture, light and dark, and fix what it shows. Then add files, settings and the other pages.
 3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
 

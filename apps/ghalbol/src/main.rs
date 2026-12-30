@@ -807,6 +807,8 @@ impl App {
                 self.show_chat_rows(cx);
                 self.make_room_for_field(cx, self.window_height);
                 let typing = self.key_pressed.is_some_and(|at| at.elapsed().as_secs() < 1);
+                // iOS tells of no pressed letters, and hides the soft keyboard at the first one.
+                let typing = typing || cfg!(target_os = "ios");
                 if !(typing && cx.keyboard.has_physical_keyboard()) {
                     self.release_composer_key_focus(cx);
                     self.release_caption(cx);

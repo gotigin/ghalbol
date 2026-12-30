@@ -85,6 +85,9 @@ start() {
   PHONES+=("$id")
   xcrun simctl bootstatus "$id" -b >/dev/null || stop "$1: the simulated iPhone does not start"
   xcrun simctl ui "$id" appearance "$2"
+  # The keys of the Mac are a keyboard connected to this iPhone.
+  defaults write com.apple.iphonesimulator DevicePreferences -dict-add "$id" \
+    '<dict><key>ConnectHardwareKeyboard</key><true/></dict>'
   open -a Simulator --args -CurrentDeviceUDID "$id"
   sleep 5
   SIMULATOR="$(pgrep -x Simulator)"
@@ -102,6 +105,8 @@ account() { # <A|B>
   must "$1: password field" phone "$1" click 10 "New password"
   picture "$1" 1-tapped
   phone "$1" type "river lamp"
+  sleep 2
+  picture "$1" 1-typed
   must "$1: second password field" phone "$1" click 10 "Confirm new password"
   phone "$1" type "river lamp"
   picture "$1" 2-password
