@@ -102,7 +102,7 @@ pub(super) fn prove(host: &str, addr: SocketAddr, tls: Arc<rustls::ClientConfig>
     Ok(())
 }
 
-fn known_addresses(host: &str) -> Vec<IpAddr> {
+pub(super) fn known_addresses(host: &str) -> Vec<IpAddr> {
     let mut out: Vec<IpAddr> = with_known(|k| k.get(host).copied()).into_iter().collect();
     // All our names live on one machine at present, so an address learned for one helps the other.
     let others = with_known(|k| k.values().copied().collect::<Vec<_>>());
@@ -114,7 +114,7 @@ fn known_addresses(host: &str) -> Vec<IpAddr> {
     out
 }
 
-fn ask_name_services(host: &str) -> Vec<IpAddr> {
+pub(super) fn ask_name_services(host: &str) -> Vec<IpAddr> {
     let mut out = Vec::new();
     for service in NAME_SERVICES {
         for kind in ["A", "AAAA"] {

@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Duration;
 
 use super::mode::{self, Way};
-use super::{tor, unnamed};
+use super::{certain, tor, unnamed};
 use crate::p2p::native_log;
 
 /// First look; every further one comes after twice the time.
@@ -33,7 +33,9 @@ pub(super) fn watch() {
                     return;
                 }
             }
-            if crate::p2p::call_active::snapshot().is_some() {
+            // A call through our server is not to be disturbed. A direct one is not, and Tor should
+            // not run beside it for longer than the block lasts.
+            if crate::p2p::call_active::snapshot().is_some() && !crate::call_direct::call_in_progress_is_direct() {
                 continue;
             }
             look();
@@ -46,16 +48,32 @@ pub(super) fn watch() {
     }
 }
 
+/// Tor has just reached `host`. If the usual way works again by now, it was no block. If it still
+/// does not, it is one for sure.
+pub(super) fn look_at_once(host: String, port: u16) {
+    std::thread::spawn(move || {
+        if usual_way_works(&host, port) {
+            native_log::info("reachability", format!("{host}: the usual way works, Tor not needed"));
+            mode::direct_works(&host);
+        } else {
+            certain::remember();
+        }
+    });
+}
+
+fn usual_way_works(host: &str, port: u16) -> bool {
+    let named = Arc::new(crate::coord::webpki_client_config());
+    crate::coord_dial::server_addrs(host, port)
+        .into_iter()
+        .take(2)
+        .any(|addr| unnamed::prove(host, addr, named.clone()).is_ok())
+}
+
 /// Try the usual way to each server that is reached in another one. While that is Tor, also look
 /// whether the server can be reached without its name, perhaps at a new address.
 fn look() {
     for (host, port, way) in mode::off_the_usual_way() {
-        let named = Arc::new(crate::coord::webpki_client_config());
-        let direct = crate::coord_dial::server_addrs(&host, port)
-            .into_iter()
-            .take(2)
-            .any(|addr| unnamed::prove(&host, addr, named.clone()).is_ok());
-        if direct {
+        if usual_way_works(&host, port) {
             native_log::info("reachability", format!("{host}: the usual way is free again"));
             mode::direct_works(&host);
             continue;

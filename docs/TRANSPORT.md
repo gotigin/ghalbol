@@ -123,7 +123,7 @@ Identity: **secp256k1** device key ([IDENTITY.md](IDENTITY.md)). Product WAN dis
 
 **The roles stay:** text → `ghalbol_delivery`; calls → native connect (+ coord bridge when needed). A block of `*.ghalbol.com` by name server, name or address needs another way to the same servers, not another design.
 
-`ghalbol_core::reachability`, everything in the app itself: **direct** first; only after a failure that looks like a block (a timeout alone is not one: a neutral HTTPS question must have been answered) the **same server without its name** in the open part of the connection, certificate checked in full; then **Tor** (Arti), directly or through a disguised entrance (WebTunnel, meek). Kept per server name, and back to direct by itself. Coord HTTP, delivery WSS and bridge WSS go that way; sound and picture of a call only if no direct path is found.
+`ghalbol_core::reachability`, everything in the app itself: **direct** first; only after a failure that looks like a block (a timeout alone is not one: a neutral HTTPS question must have been answered) the **same server without its name** in the open part of the connection, certificate checked in full; then, once it is certain that the server is blocked and not down, **Tor** (Arti), directly or through a disguised entrance (WebTunnel, meek), but it does not start during a direct call. Kept per server name, and back to direct by itself. Coord HTTP, delivery WSS and bridge WSS go that way; sound and picture of a call only if no direct path is found.
 
 Host: `ghalbol_core::host::reachability_status()` JSON; the chat uses `delivery_offline_hint`.
 
@@ -405,7 +405,7 @@ Each URL is **HTTP(S) presence + bridge WSS on the same host**. Coord may name a
 
 **No disk cache** for coord dial addrs or bridge tokens.
 
-**Two exceptions**, both only for the time when our servers are blocked: `server_addresses`, the last address of our server that worked (used only after a full certificate check, never before the usual lookup; a stale one costs one failed attempt), and `tor/`, Tor's public list of its servers with its own expiry dates.
+**Three exceptions**, all only for the time when our servers are blocked: `server_addresses`, the last address of our server that worked (used only after a full certificate check, never before the usual lookup; a stale one costs one failed attempt), `server_blocked`, when a block was last proven (forgotten after 3 days), and `tor/`, Tor's public list of its servers with its own expiry dates.
 
 **In memory:** `coord_dial::look_up` keeps the last DNS answer for our servers' names until the app ends. It is used only when a lookup fails or takes more than half a second, as right after a change of the network. DNS is asked every time, and a late answer replaces the kept one. The certificate is checked as always.
 

@@ -2,11 +2,13 @@
 //!
 //! 1. Always the usual way first. When it fails, [`classify`] tells a block from a missing network.
 //! 2. The same server without its name in the open ([`unnamed`]): full speed.
-//! 3. Tor, inside the app ([`tor`]), through a disguised entrance where Tor is blocked as well
+//! 3. Tor, inside the app ([`tor`]), once it is certain that the server is blocked and not down
+//!    ([`certain`]), through a disguised entrance where Tor is blocked as well
 //!    ([`entrances`]).
 //!
 //! [`mode`] keeps which way leads to which server, [`usual_way`] looks for the end of the block.
 
+mod certain;
 mod classify;
 mod entrances;
 mod http;
@@ -46,11 +48,25 @@ pub fn other_way(host: &str, port: u16) -> Result<Way, String> {
     {
         return Ok(now);
     }
+    // Meanwhile, so that a real block costs no time.
+    let (tell, proof) = std::sync::mpsc::channel();
+    if !mode::is_certain(host) {
+        let host = host.to_string();
+        std::thread::spawn(move || tell.send(certain::name_is_blocked(&host)));
+    }
     if let Some(addr) = unnamed::find(host, port) {
         return Ok(Way::Unnamed(addr));
     }
-    if mode::may_be_down(host) {
-        return Err("the server refuses to connect, it may be restarting".into());
+    // Such a call needs no server, and gets the line for itself.
+    if crate::call_direct::call_in_progress_is_direct() {
+        return Err("a direct call is going on, Tor does not start during it".into());
+    }
+    if !mode::is_certain(host) {
+        let long = || mode::out_of_reach_for_long(host);
+        if !(certain::remembered() || long() || proof.recv().unwrap_or(false)) {
+            return Err("our server does not answer; nothing shows that it is blocked".into());
+        }
+        mode::now_certain(host);
     }
     if let Some(socks) = other_tor::door(host, port) {
         return Ok(Way::Tor(socks));
@@ -132,6 +148,7 @@ fn peer_of_call_is_slow() -> bool {
 /// The device is in another network, which may block other things or nothing.
 pub fn network_changed() {
     mode::forget();
+    certain::network_changed();
     unnamed::network_changed();
     tor::network_changed();
 }
@@ -230,6 +247,7 @@ pub fn status_json(host: &str) -> serde_json::Value {
             FailureClass::Ambiguous => "ambiguous",
         }),
         "reason": reason,
+        "certain": mode::is_certain(host),
     })
 }
 

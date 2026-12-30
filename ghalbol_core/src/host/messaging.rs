@@ -235,8 +235,8 @@ pub fn delivery_offline_hint() -> Option<String> {
         return None;
     }
     let reach = reachability_status();
-    match reach.get("class").and_then(|v| v.as_str()) {
-        Some("likely_censorship") => Some(crate::i18n::t("en", "call_say_hidden_route")),
+    match reach.get("certain").and_then(|v| v.as_bool()) {
+        Some(true) => Some(crate::i18n::t("en", "call_say_hidden_route")),
         _ => Some(crate::i18n::t("en", "err_network")),
     }
 }
