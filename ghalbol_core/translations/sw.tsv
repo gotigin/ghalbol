@@ -68,6 +68,11 @@ save_status	Hifadhi hali
 speaker	Spika
 speaker_off	Zima spika
 call_direct	Moja kwa moja
+call_by_server	Kupitia seva yetu
+call_by_hidden_route	Njia iliyofichwa
+call_direct_about	Sauti na video huenda moja kwa moja kutoka kifaa hadi kifaa.
+call_by_server_about	Simu hupitia seva yetu, kwa hivyo zinaweza kuwa polepole. Zinabaki zimesimbwa.
+call_by_hidden_route_about	Simu hupitia njia iliyofichwa na seva yetu, kwa hivyo zinaweza kuwa polepole. Zinabaki zimesimbwa.
 press_back_again_exit	Bonyeza Rudi tena ili kutoka
 added	Anwani imeongezwa
 saved_prefix	Imehifadhiwa

@@ -68,6 +68,11 @@ save_status	Zapisz status
 speaker	Głośnik
 speaker_off	Głośnik wył.
 call_direct	Bezpośrednio
+call_by_server	Przez nasz serwer
+call_by_hidden_route	Ukryta droga
+call_direct_about	Głos i obraz idą prosto z urządzenia na urządzenie.
+call_by_server_about	Połączenia idą przez nasz serwer, więc mogą być wolniejsze. Pozostają zaszyfrowane.
+call_by_hidden_route_about	Połączenia idą ukrytą drogą przez nasz serwer, więc mogą być wolniejsze. Pozostają zaszyfrowane.
 press_back_again_exit	Naciśnij Wstecz ponownie, aby wyjść
 added	Dodano kontakt
 saved_prefix	Zapisano

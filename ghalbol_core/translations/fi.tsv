@@ -64,6 +64,11 @@ save_status	Tallenna tila
 speaker	Kaiutin
 speaker_off	Kaiutin pois
 call_direct	Suora
+call_by_server	Palvelimemme kautta
+call_by_hidden_route	Piilotettu reitti
+call_direct_about	Ääni ja video kulkevat suoraan laitteesta laitteeseen.
+call_by_server_about	Puhelut kulkevat palvelimemme kautta, joten ne voivat olla hitaampia. Ne pysyvät salattuina.
+call_by_hidden_route_about	Puhelut kulkevat piilotettua reittiä palvelimemme kautta, joten ne voivat olla hitaampia. Ne pysyvät salattuina.
 press_back_again_exit	Poistu painamalla Takaisin uudelleen
 added	Yhteystieto lisätty
 saved_prefix	Tallennettu

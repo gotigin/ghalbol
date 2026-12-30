@@ -64,6 +64,11 @@ save_status	Salva stato
 speaker	Altoparlante
 speaker_off	Altoparlante spento
 call_direct	Diretta
+call_by_server	Dal nostro server
+call_by_hidden_route	Percorso nascosto
+call_direct_about	Voce e video vanno direttamente da un dispositivo all'altro.
+call_by_server_about	Le chiamate passano dal nostro server e possono essere più lente. Restano crittografate.
+call_by_hidden_route_about	Le chiamate passano dal nostro server per un percorso nascosto e possono essere più lente. Restano crittografate.
 press_back_again_exit	Premi di nuovo Indietro per uscire
 added	Contatto aggiunto
 saved_prefix	Salvato

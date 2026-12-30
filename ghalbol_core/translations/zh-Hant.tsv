@@ -68,6 +68,11 @@ save_status	儲存狀態
 speaker	擴音
 speaker_off	關閉擴音
 call_direct	直連
+call_by_server	經由我們的伺服器
+call_by_hidden_route	隱藏路徑
+call_direct_about	語音和影像直接從裝置傳到裝置。
+call_by_server_about	通話會經過我們的伺服器，因此可能較慢。通話仍保持加密。
+call_by_hidden_route_about	通話會走隱藏路徑經過我們的伺服器，因此可能較慢。通話仍保持加密。
 press_back_again_exit	再按一次返回鍵即可離開
 added	已新增聯絡人
 saved_prefix	已儲存

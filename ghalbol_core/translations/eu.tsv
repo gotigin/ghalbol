@@ -68,6 +68,11 @@ save_status	Gorde egoera
 speaker	Bozgorailua
 speaker_off	Bozgorailua itzalita
 call_direct	Zuzenean
+call_by_server	Gure zerbitzaritik
+call_by_hidden_route	Ezkutuko bidea
+call_direct_about	Ahotsa eta bideoa zuzenean doaz gailu batetik bestera.
+call_by_server_about	Deiak gure zerbitzaritik igarotzen dira, eta motelagoak izan daitezke. Zifratuta jarraitzen dute.
+call_by_hidden_route_about	Deiak ezkutuko bide batetik igarotzen dira gure zerbitzarian zehar, eta motelagoak izan daitezke. Zifratuta jarraitzen dute.
 press_back_again_exit	Sakatu Atzera berriro irteteko
 added	Kontaktua gehitu da
 saved_prefix	Gordeta

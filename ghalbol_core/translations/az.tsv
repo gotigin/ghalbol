@@ -68,6 +68,11 @@ save_status	Statusu saxla
 speaker	Dinamik
 speaker_off	Dinamik bağlıdır
 call_direct	Birbaşa
+call_by_server	Serverimizlə
+call_by_hidden_route	Gizli yol
+call_direct_about	Səs və video birbaşa cihazdan cihaza gedir.
+call_by_server_about	Zənglər serverimizdən keçir, ona görə daha yavaş ola bilər. Onlar şifrəli qalır.
+call_by_hidden_route_about	Zənglər gizli yolla serverimizdən keçir, ona görə daha yavaş ola bilər. Onlar şifrəli qalır.
 press_back_again_exit	Çıxmaq üçün yenidən Geri düyməsini basın
 added	Kontakt əlavə edildi
 saved_prefix	Saxlanıldı

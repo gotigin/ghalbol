@@ -68,6 +68,11 @@ save_status	Kaydi xaaladda
 speaker	Sameecad
 speaker_off	Sameecadda waa dansan tahay
 call_direct	Toos
+call_by_server	Server-keenna
+call_by_hidden_route	Waddo qarsoon
+call_direct_about	Codka iyo muuqaalku waxay si toos ah uga gudbaan qalab ilaa qalab.
+call_by_server_about	Wicitaannadu waxay maraan server-keenna, markaa way ka gaabin karaan. Way sii sirsan yihiin.
+call_by_hidden_route_about	Wicitaannadu waxay maraan waddo qarsoon iyo server-keenna, markaa way ka gaabin karaan. Way sii sirsan yihiin.
 press_back_again_exit	Mar kale taabo dib si aad uga baxdo
 added	Xiriirka waa la daray
 saved_prefix	La kaydiyay

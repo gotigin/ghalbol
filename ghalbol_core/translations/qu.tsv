@@ -68,6 +68,11 @@ save_status	Imayna kasqata waqaychay
 speaker	Altavoz
 speaker_off	Altavoz wañuchisqa
 call_direct	Chiqan
+call_by_server	Servidorniykuwan
+call_by_hidden_route	Pakasqa ñan
+call_direct_about	Rimaypas videopas chiqan huk aparatomanta hukninman rin.
+call_by_server_about	Waqyaykunaqa servidorniykuta pasan, chayrayku aswan allilla kanman. Pakasqa kachkanku.
+call_by_hidden_route_about	Waqyaykunaqa pakasqa ñanninta servidorniykuta pasan, chayrayku aswan allilla kanman. Pakasqa kachkanku.
 press_back_again_exit	Lluqsinaykipaq Kutiyta wakmanta ñit'iy
 added	Kontakto yapasqa
 saved_prefix	Waqaychasqa

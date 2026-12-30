@@ -64,6 +64,11 @@ save_status	Cadw statws
 speaker	Seinydd
 speaker_off	Seinydd i ffwrdd
 call_direct	Uniongyrchol
+call_by_server	Trwy ein gweinydd
+call_by_hidden_route	Llwybr cudd
+call_direct_about	Mae llais a fideo'n mynd yn syth o ddyfais i ddyfais.
+call_by_server_about	Mae galwadau'n mynd trwy ein gweinydd, felly gallant fod yn arafach. Maent yn aros wedi'u hamgryptio.
+call_by_hidden_route_about	Mae galwadau'n mynd ar lwybr cudd trwy ein gweinydd, felly gallant fod yn arafach. Maent yn aros wedi'u hamgryptio.
 press_back_again_exit	Pwyswch Nôl eto i adael
 added	Cyswllt wedi'i ychwanegu
 saved_prefix	Wedi'i gadw

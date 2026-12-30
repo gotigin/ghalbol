@@ -68,6 +68,11 @@ save_status	Ñongatu tekotee
 speaker	Ñe'ẽmbotuichaha
 speaker_off	Ñe'ẽmbotuichaha mbogue
 call_direct	Hekopete
+call_by_server	Ore servidor rupive
+call_by_hidden_route	Tape kañymby
+call_direct_about	Ñe'ẽ ha vídeo oho hekopete peteĩ mba'e'okágui ambuépe.
+call_by_server_about	Umi ñehenói ohasa ore servidor rupive, upévare ikatu imbegueve. Opyta ñemiguápe.
+call_by_hidden_route_about	Umi ñehenói ohasa tape kañýme ore servidor rupive, upévare ikatu imbegueve. Opyta ñemiguápe.
 press_back_again_exit	Eikutu Tapykue jey resẽ hag̃ua
 added	Kontakto ojuajúma
 saved_prefix	Ñongatupyre

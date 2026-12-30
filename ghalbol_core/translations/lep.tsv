@@ -68,6 +68,11 @@ save_status	Status zóm
 speaker	Aw pe
 speaker_off	Aw pe chót
 call_direct	Direct
+call_by_server	Ká-yú-sá server lam
+call_by_hidden_route	Máp-bú lóm
+call_direct_about	Voice sá video device-nun device-ká direct nóng.
+call_by_server_about	Call-rem ká-yú-sá server lam nóng, áre-ren nyóm khu. Ho-rem encrypt mát-tet nyí.
+call_by_hidden_route_about	Call-rem máp-bú lóm lam-ká ká-yú-sá server lam nóng, áre-ren nyóm khu. Ho-rem encrypt mát-tet nyí.
 press_back_again_exit	Thón-ná Nyim kasu tap zuk
 added	Contact nyot-á
 saved_prefix	Zóm-á

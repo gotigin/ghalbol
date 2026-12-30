@@ -68,6 +68,11 @@ save_status	Lưu trạng thái
 speaker	Loa ngoài
 speaker_off	Tắt loa ngoài
 call_direct	Trực tiếp
+call_by_server	Qua máy chủ của chúng tôi
+call_by_hidden_route	Đường ẩn
+call_direct_about	Âm thanh và hình ảnh đi thẳng từ thiết bị này sang thiết bị kia.
+call_by_server_about	Cuộc gọi đi qua máy chủ của chúng tôi nên có thể chậm hơn. Cuộc gọi vẫn được mã hóa.
+call_by_hidden_route_about	Cuộc gọi đi theo một đường ẩn qua máy chủ của chúng tôi nên có thể chậm hơn. Cuộc gọi vẫn được mã hóa.
 press_back_again_exit	Nhấn Quay lại lần nữa để thoát
 added	Đã thêm liên hệ
 saved_prefix	Đã lưu

@@ -45,6 +45,8 @@ mod call_voice;
 mod call_direct;
 mod call_relay;
 #[cfg(not(target_arch = "wasm32"))]
+mod call_way;
+#[cfg(not(target_arch = "wasm32"))]
 mod call_servers;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_history;

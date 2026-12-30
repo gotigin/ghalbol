@@ -68,6 +68,11 @@ save_status	Salva l-istatus
 speaker	Spiker
 speaker_off	Spiker mitfi
 call_direct	Dirett
+call_by_server	Mis-server tagħna
+call_by_hidden_route	Triq moħbija
+call_direct_about	Il-vuċi u l-vidjo jmorru dritt minn apparat għal ieħor.
+call_by_server_about	It-telefonati jgħaddu mis-server tagħna, għalhekk jistgħu jkunu aktar bil-mod. Jibqgħu kriptati.
+call_by_hidden_route_about	It-telefonati jgħaddu minn triq moħbija u mis-server tagħna, għalhekk jistgħu jkunu aktar bil-mod. Jibqgħu kriptati.
 press_back_again_exit	Agħfas Lura darb'oħra biex toħroġ
 added	Kuntatt miżjud
 saved_prefix	Salvat

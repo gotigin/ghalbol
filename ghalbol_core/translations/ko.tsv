@@ -68,6 +68,11 @@ save_status	상태 저장
 speaker	스피커
 speaker_off	스피커 끄기
 call_direct	직접 연결
+call_by_server	저희 서버 경유
+call_by_hidden_route	숨겨진 경로
+call_direct_about	음성과 영상이 기기에서 기기로 바로 전달됩니다.
+call_by_server_about	통화가 저희 서버를 거치므로 더 느릴 수 있습니다. 암호화는 유지됩니다.
+call_by_hidden_route_about	통화가 숨겨진 경로로 저희 서버를 거치므로 더 느릴 수 있습니다. 암호화는 유지됩니다.
 press_back_again_exit	한 번 더 누르면 종료됩니다
 added	연락처를 추가했습니다
 saved_prefix	저장됨

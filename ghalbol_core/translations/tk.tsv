@@ -64,6 +64,11 @@ save_status	Ýagdaýy sakla
 speaker	Dinamik
 speaker_off	Dinamik öçük
 call_direct	Göni
+call_by_server	Serwerimiz arkaly
+call_by_hidden_route	Gizlin ýol
+call_direct_about	Ses we wideo enjamdan enjama göni gidýär.
+call_by_server_about	Jaňlar serwerimiziň üsti bilen geçýär, şonuň üçin haýalrak bolup biler. Olar şifrlenen bolup galýar.
+call_by_hidden_route_about	Jaňlar gizlin ýol bilen serwerimiziň üstünden geçýär, şonuň üçin haýalrak bolup biler. Olar şifrlenen bolup galýar.
 press_back_again_exit	Çykmak üçin «Yzyna» ýene bir gezek basyň
 added	Kontakt goşuldy
 saved_prefix	Saklandy

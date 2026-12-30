@@ -64,6 +64,11 @@ save_status	Simpan status
 speaker	Pembesar suara
 speaker_off	Pembesar suara mati
 call_direct	Terus
+call_by_server	Melalui pelayan kami
+call_by_hidden_route	Laluan tersembunyi
+call_direct_about	Suara dan video pergi terus dari peranti ke peranti.
+call_by_server_about	Panggilan melalui pelayan kami, jadi mungkin lebih perlahan. Panggilan kekal disulitkan.
+call_by_hidden_route_about	Panggilan melalui laluan tersembunyi dan pelayan kami, jadi mungkin lebih perlahan. Panggilan kekal disulitkan.
 press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
 added	Kenalan ditambah
 saved_prefix	Disimpan
