@@ -365,6 +365,8 @@ pub fn set_app_visible(visible: bool) {
         crate::incoming_call_android::dismiss_unlock_prompt();
     }
     super::calls::rest_call_camera(!visible);
+    #[cfg(target_os = "android")]
+    crate::call_media::app_in_front(visible);
     let _ = p2p_sync_ui_session(visible, room.as_deref());
 }
 

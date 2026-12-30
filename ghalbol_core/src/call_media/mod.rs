@@ -33,7 +33,7 @@ pub fn android_p2p_context_ready() -> bool {
 #[cfg(target_os = "android")]
 pub use android_audio::{CallAudioRoute, reroute_call};
 #[cfg(target_os = "android")]
-pub(crate) use android_audio::note_way;
+pub(crate) use android_audio::{app_in_front, note_way};
 #[cfg(target_os = "android")]
 pub(crate) use note_track::NoteTrack;
 pub(crate) use aec::CallAec;

@@ -63,6 +63,8 @@ const SPEED_WIDTH: f64 = 44.0;
 const LOUD: &str = "\u{f028}";
 const AT_EAR: &str = "\u{f2a2}";
 const WAY_WIDTH: f64 = 40.0;
+/// The time stands below the track and needs this much too.
+const SHORTEST_TRACK: f64 = 56.0;
 const GAP: f64 = 8.0;
 const TRACK_HEIGHT: f64 = 28.0;
 /// What `VoiceBubble` leaves free at the left and right, which the widest width still counts.
@@ -143,9 +145,16 @@ pub struct VoiceBar {
     dragged: Option<f32>,
 }
 
+/// Room for the speed. On a very narrow screen it gives way to the button for ear or loudspeaker,
+/// so that the time and the bar stay.
+fn speed_width(size: DVec2, has_way: bool) -> f64 {
+    let track = size.x - BUTTON - GAP - GAP - SPEED_WIDTH - WAY_WIDTH;
+    if has_way && track < SHORTEST_TRACK { 0.0 } else { SPEED_WIDTH }
+}
+
 fn track_of(size: DVec2, has_way: bool) -> Rect {
     let from = BUTTON + GAP;
-    let right = GAP + SPEED_WIDTH + if has_way { WAY_WIDTH } else { 0.0 };
+    let right = GAP + speed_width(size, has_way) + if has_way { WAY_WIDTH } else { 0.0 };
     Rect { pos: dvec2(from, 0.0), size: dvec2((size.x - from - right).max(1.0), TRACK_HEIGHT) }
 }
 
@@ -155,7 +164,7 @@ fn part_at(at: DVec2, size: DVec2, has_way: bool) -> Part {
         Part::Button
     } else if at.x < track.pos.x + track.size.x + GAP * 0.5 {
         Part::Track
-    } else if at.x < size.x - SPEED_WIDTH {
+    } else if at.x < size.x - speed_width(size, has_way) {
         Part::Way
     } else {
         Part::Speed
@@ -279,15 +288,18 @@ impl Widget for VoiceBar {
         };
         self.draw_time.draw_abs(cx, track.pos + dvec2(5.0, TRACK_HEIGHT - 2.0), &time);
 
+        let speed_width = speed_width(rect.size, self.has_way);
         let speed = Rect {
-            pos: dvec2(rect.pos.x + rect.size.x - SPEED_WIDTH, rect.pos.y),
-            size: dvec2(SPEED_WIDTH, rect.size.y),
+            pos: dvec2(rect.pos.x + rect.size.x - speed_width, rect.pos.y),
+            size: dvec2(speed_width, rect.size.y),
         };
         if let Some(at_ear) = at_ear.filter(|_| self.has_way) {
             let way = Rect { pos: speed.pos - dvec2(WAY_WIDTH, 0.0), size: dvec2(WAY_WIDTH, rect.size.y) };
             centred(cx, &mut self.draw_way, way, if at_ear { AT_EAR } else { LOUD });
         }
-        centred(cx, &mut self.draw_speed, speed, &speed_words(host::voice_speed()));
+        if speed_width > 0.0 {
+            centred(cx, &mut self.draw_speed, speed, &speed_words(host::voice_speed()));
+        }
         cx.end_turtle_with_area(&mut self.area);
         if playing && self.tick.is_empty() {
             self.tick = cx.start_timeout(TICK);
@@ -326,6 +338,14 @@ mod tests {
         assert_eq!(part_at(dvec2(220.0, 20.0), SIZE, true), Part::Speed);
         let (with, without) = (track_of(SIZE, true), track_of(SIZE, false));
         assert_eq!(without.size.x - with.size.x, WAY_WIDTH);
+    }
+
+    #[test]
+    fn on_a_very_narrow_screen_the_speed_gives_way() {
+        let narrow = dvec2(170.0, 48.0);
+        assert!(track_of(narrow, true).size.x >= SHORTEST_TRACK);
+        assert_eq!(part_at(dvec2(160.0, 20.0), narrow, true), Part::Way);
+        assert_eq!(part_at(dvec2(160.0, 20.0), narrow, false), Part::Speed);
     }
 
     #[test]

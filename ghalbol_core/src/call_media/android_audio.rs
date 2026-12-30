@@ -197,28 +197,44 @@ mod imp {
         })
     }
 
-    /// Darkens the screen at the ear while a voice note plays there. A call does so by itself.
+    /// Darkens the screen at the ear while a voice note plays there and the app is in front: over
+    /// another app a hand near the phone must not darken it. A call does so by itself.
     pub(crate) struct NoteAtTheEar(());
+
+    static NOTE_AT_THE_EAR: AtomicBool = AtomicBool::new(false);
+    static IN_FRONT: AtomicBool = AtomicBool::new(true);
 
     impl NoteAtTheEar {
         pub(crate) fn start() -> Self {
-            Self::dark(true);
+            NOTE_AT_THE_EAR.store(true, Ordering::SeqCst);
+            darken_for_note();
             Self(())
-        }
-
-        fn dark(on: bool) {
-            let Ok(active) = ACTIVE.lock() else { return };
-            if *active == 0 {
-                if let Err(e) = dark_at_the_ear(on) {
-                    log_audio_warn(format!("dark screen at the ear: {e}"));
-                }
-            }
         }
     }
 
     impl Drop for NoteAtTheEar {
         fn drop(&mut self) {
-            Self::dark(false);
+            NOTE_AT_THE_EAR.store(false, Ordering::SeqCst);
+            darken_for_note();
+        }
+    }
+
+    /// The app came to the front or left it.
+    pub(crate) fn app_in_front(front: bool) {
+        // Asked for often, and nothing to do most times.
+        if IN_FRONT.swap(front, Ordering::SeqCst) != front && NOTE_AT_THE_EAR.load(Ordering::SeqCst) {
+            darken_for_note();
+        }
+    }
+
+    fn darken_for_note() {
+        let Ok(active) = ACTIVE.lock() else { return };
+        if *active > 0 {
+            return;
+        }
+        let on = NOTE_AT_THE_EAR.load(Ordering::SeqCst) && IN_FRONT.load(Ordering::SeqCst);
+        if let Err(e) = dark_at_the_ear(on) {
+            log_audio_warn(format!("dark screen at the ear: {e}"));
         }
     }
 
@@ -466,4 +482,4 @@ pub use imp::{CallAudioRoute, reroute_call};
 #[cfg(target_os = "android")]
 pub(super) use imp::{NoteAtTheEar, output_device, with_audio_manager};
 #[cfg(target_os = "android")]
-pub(crate) use imp::note_way;
+pub(crate) use imp::{app_in_front, note_way};
