@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Starts a DEVELOPMENT build of GhalBol on a test Mac and uses it as a person would: two accounts,
-# an invitation, messages both ways, a call, a link from outside and a second start. It clicks on
+# a second start, an invitation, messages both ways, calls, and a link from outside. It clicks on
 # what it reads in pictures of the windows, and leaves those pictures and the logs in <out>.
 #
 #   scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" <out>
@@ -52,13 +52,23 @@ start() {
   PIDS+=($!)
 }
 
+# field <pid> <words in the empty field> <text>. A click that only brings the window to the front
+# writes nothing, so it looks whether the field is still empty.
+field() {
+  hand "$1" click 10 "$2" >/dev/null || return
+  hand "$1" type "$3"
+  if hand "$1" wait 0 "$2" >/dev/null 2>&1; then
+    say "        \"$2\" stayed empty, once more"
+    hand "$1" click 10 "$2" >/dev/null && hand "$1" type "$3"
+  fi
+}
+
 account() { # <name> <pid>
   must "$1: first screen" hand "$2" wait 60 "Start with a new account"
   hand "$2" shot "$OUT/$1-1-start.png"
-  must "$1: password field" hand "$2" click 10 "New password"
-  hand "$2" type "river lamp $1"
-  must "$1: second password field" hand "$2" click 10 "Confirm new password"
-  hand "$2" type "river lamp $1"
+  # The second one first: its words hold those of the first.
+  must "$1: second password field" field "$2" "Confirm new password" "river lamp $1"
+  must "$1: password field" field "$2" "New password" "river lamp $1"
   must "$1: new account" hand "$2" click 10 "Start with a new account"
   must "$1: copies offered" hand "$2" wait 60 "Continue without a copy"
   hand "$2" shot "$OUT/$1-2-copies.png"
@@ -69,6 +79,15 @@ account() { # <name> <pid>
 
 start A light
 account A "$PID_A"
+
+# The same home again: this start must end by itself, and leave the first one running.
+HOME="$OUT/home-A" "$BIN" >"$OUT/app-second.log" 2>&1 &
+SECOND=$!
+for _ in $(seq 1 40); do kill -0 $SECOND 2>/dev/null || break; sleep 0.5; done
+if kill -0 $SECOND 2>/dev/null; then kill $SECOND; bad "a second copy goes on running"
+elif kill -0 "$PID_A" 2>/dev/null; then good "a second start ends and leaves the first copy"
+else bad "a second start ended the first copy"; fi
+
 start B dark
 account B "$PID_B"
 
@@ -100,7 +119,6 @@ hand "$PID_A" shot "$OUT/A-5-chat.png"
 hand "$PID_B" shot "$OUT/B-5-chat.png"
 hand screen shot "$OUT/screen.png"
 
-
 # call <voice|video> <words in the menu>: A calls B
 call() {
   hand "$PID_A" tap 97.5 7.5
@@ -120,14 +138,17 @@ call() {
 call voice "Voice call"
 call video "Video call"
 
-# The same home again: this start must end by itself, and leave the first one running.
-HOME="$OUT/home-A" "$BIN" "$LINK" >"$OUT/app-second.log" 2>&1 &
-SECOND=$!
-for _ in $(seq 1 40); do kill -0 $SECOND 2>/dev/null || break; sleep 0.5; done
-if kill -0 $SECOND 2>/dev/null; then kill $SECOND; bad "a second copy goes on running"
-elif kill -0 "$PID_A" 2>/dev/null; then good "a second start ends and leaves the first copy"
-else bad "a second start ended the first copy"; fi
+# B ends. A link from outside comes to A, and after a new start the Keychain opens A's account.
+kill "$PID_B"; wait "$PID_B" 2>/dev/null
+hand "$PID_A" click 10 "Settings" >/dev/null
+should "open a ghalbol:// link" open -a "$APP" "ghalbol://${LINK#https://ghalbol.com/}"
+sleep 4
+hand screen shot "$OUT/link.png"
+kill -0 "$PID_A" 2>/dev/null && good "A still runs" || bad "A has ended"
+kill "$PID_A"; wait "$PID_A" 2>/dev/null
+start A light
+should "A again: chats without the password" hand "$PID_A" wait 40 "New chat"
+hand "$PID_A" shot "$OUT/A-7-again.png"
 
 grep -hE "notice|device key|Storage|audio|panicked" "$OUT"/app-?.log | sort | uniq -c | sort -rn | head -40
-kill -0 "$PID_A" 2>/dev/null && kill -0 "$PID_B" 2>/dev/null && good "both still run" || bad "one has ended"
 exit $FAILED
