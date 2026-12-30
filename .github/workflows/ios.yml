@@ -59,7 +59,7 @@ jobs:
         run: cargo build -p ghalbol_coord -p ghalbol_delivery
 
       - name: Start and use
-        timeout-minutes: 25
+        timeout-minutes: 40
         run: ./scripts/ios/check-app.sh "dist/ios/GhalBol Dev.app" out
 
       # For whoever can read the log but not download the artifact below.

@@ -114,6 +114,10 @@ account() { # <A|B>
   must "$1: copies offered" phone "$1" wait 60 "Continue without a copy"
   picture "$1" 3-copies
   must "$1: no copy" phone "$1" click 30 "Continue without a copy"
+  # iOS asks for notices as soon as the chats are there.
+  must "$1: iOS asks for notices" phone "$1" wait 60 "Send You Notifications"
+  picture "$1" 4-asked
+  must "$1: notices allowed" phone "$1" click 10 "Allow"
   must "$1: list of chats" phone "$1" wait 60 "No chats yet"
   picture "$1" 4-chats
 }

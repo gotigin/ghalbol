@@ -16,7 +16,7 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 
 **Not done**
 
-- Everything after the offer of copies is untried in the simulator: list of chats, invitation, link, messages, files, settings, calls.
+- Everything after the list of chats is untried in the simulator: invitation, link, messages, files, settings, calls.
 - What is under [What is still missing](#what-is-still-missing), the wake-up above all.
 
 **The black page (solved)**
@@ -37,7 +37,7 @@ On a slow page a short tap counted as a long one, so a field got no keyboard: a 
 
 **The next three steps**
 
-1. **The test up to the messages:** the list of chats, invitation, link, messages both ways. Run 52847768615 got as far as the offer of copies; there macOS gave no picture of the simulator's window and the test ended without saying why. `hand.swift` now takes that place on the screen instead.
+1. **The test up to the messages:** the list of chats, invitation, link, messages both ways. Run 52854371605 reached the list of chats, where iOS asks whether GhalBol may send notices; the test now answers that.
 2. **Every other page:** look at every picture, light and dark, and fix what it shows. Then add files and settings.
 3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
 
