@@ -199,7 +199,7 @@ mod tests {
     use super::*;
 
     fn facts(dialed: bool, answered_at_ms: Option<i64>) -> Option<CallFacts> {
-        Some(CallFacts { dialed, answered_at_ms })
+        Some(CallFacts { dialed, video: false, answered_at_ms })
     }
 
     #[test]
