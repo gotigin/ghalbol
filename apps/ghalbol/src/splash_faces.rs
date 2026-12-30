@@ -98,6 +98,7 @@ script_mod! {
     mod.widgets.VoiceBar.draw_sign.text_style.font_family = WorldFonts
     mod.widgets.VoiceBar.draw_time.text_style.font_family = WorldFonts
     mod.widgets.VoiceBar.draw_speed.text_style.font_family = WorldFonts
+    mod.widgets.VoiceBar.draw_way.text_style.font_family = WorldFonts
     mod.widgets.EmojiGrid.draw_text.text_style.font_family = WorldFonts
     mod.widgets.CallStage.draw_mark.text_style.font_family = WorldFonts
     mod.widgets.CallStage.draw_note.text_style.font_family = WorldFonts

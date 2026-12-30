@@ -103,9 +103,99 @@ pub(super) fn known_headset() -> Option<i32> {
     now().headset
 }
 
+/// Where the sound of a voice note goes on Android, which sends all sound to the ear while any app
+/// has the phone in call mode. Some apps leave it so when their call is over.
+#[cfg(any(test, target_os = "android"))]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct NoteWay {
+    /// Android's id of the device to use, when Android must not choose.
+    pub device: Option<i32>,
+    pub at_ear: bool,
+    /// Headphones or something else are connected, and Android chooses.
+    pub outside: bool,
+    /// There is an earpiece and a loudspeaker to choose from.
+    pub choice: bool,
+}
+
+/// What the phone does while a voice note starts.
+#[cfg(any(test, target_os = "android"))]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Around {
+    Nothing,
+    /// The phone is in call mode, and there is no call.
+    LeftBehind,
+    /// A call of ours or of another app, heard from the loudspeaker or not.
+    Call { loud: bool },
+}
+
+#[cfg(any(test, target_os = "android"))]
+impl NoteWay {
+    /// Loud, unless the person `chose` the ear. In a call the note stays with the call's sound until
+    /// they choose: from the loudspeaker the other person would hear it too. `outputs`: Android's
+    /// ids and types.
+    pub(super) fn find(around: Around, outputs: &[(i32, i32)], chose_ear: Option<bool>) -> Self {
+        const EARPIECE: i32 = 1;
+        const SPEAKER: i32 = 2;
+        /// Those two, the phone network, and the loudspeaker for alarms.
+        const BUILT_IN: [i32; 4] = [EARPIECE, SPEAKER, 18, 24];
+        if outputs.iter().any(|(_, kind)| !BUILT_IN.contains(kind)) {
+            return Self { outside: true, ..Self::default() };
+        }
+        let id = |kind| outputs.iter().find(|(_, k)| *k == kind).map(|(id, _)| *id);
+        let (Some(earpiece), Some(speaker)) = (id(EARPIECE), id(SPEAKER)) else {
+            return Self::default();
+        };
+        let (device, at_ear) = match (chose_ear, around) {
+            (Some(true), _) => (Some(earpiece), true),
+            // By name also without any call: Android leaves the ear only after a moment.
+            (Some(false), _) | (None, Around::LeftBehind) => (Some(speaker), false),
+            (None, Around::Nothing) => (None, false),
+            (None, Around::Call { loud }) => (None, !loud),
+        };
+        Self { device, at_ear, outside: false, choice: true }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Android's ids and types of earpiece, loudspeaker and phone network.
+    const PHONE: [(i32, i32); 3] = [(3, 1), (4, 2), (9, 18)];
+
+    fn note(around: Around, chose_ear: Option<bool>) -> (Option<i32>, bool) {
+        let way = NoteWay::find(around, &PHONE, chose_ear);
+        assert!(way.choice && !way.outside);
+        (way.device, way.at_ear)
+    }
+
+    #[test]
+    fn a_voice_note_is_loud_unless_there_is_a_call() {
+        assert_eq!(note(Around::Nothing, None), (None, false));
+        assert_eq!(note(Around::LeftBehind, None), (Some(4), false));
+        assert_eq!(note(Around::Call { loud: false }, None), (None, true));
+        assert_eq!(note(Around::Call { loud: true }, None), (None, false));
+    }
+
+    #[test]
+    fn the_person_moves_a_voice_note_to_the_ear_and_back() {
+        let calls = [Around::Call { loud: false }, Around::Call { loud: true }];
+        for around in [Around::Nothing, Around::LeftBehind].into_iter().chain(calls) {
+            assert_eq!(note(around, Some(true)), (Some(3), true));
+            assert_eq!(note(around, Some(false)), (Some(4), false));
+        }
+    }
+
+    #[test]
+    fn headphones_come_first_and_a_tablet_has_no_choice() {
+        // Bluetooth music, wired headphones, a hearing aid.
+        for kind in [8, 4, 23] {
+            let connected = [PHONE.as_slice(), &[(12, kind)]].concat();
+            let way = NoteWay::find(Around::LeftBehind, &connected, Some(true));
+            assert_eq!(way, NoteWay { outside: true, ..NoteWay::default() });
+        }
+        assert_eq!(NoteWay::find(Around::Nothing, &[(4, 2)], Some(true)), NoteWay::default());
+    }
 
     const WIRED: Option<i32> = Some(3);
 

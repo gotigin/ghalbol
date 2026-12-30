@@ -13,6 +13,7 @@ use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, Sample};
 
 use crate::call_media::{LinearResampler, SAMPLE_RATE_HZ};
+use crate::voice_output::{Output, Way};
 use crate::voice_player::{Player, Playhead, SPEEDS};
 use crate::voice_msg_v1::{self, VOICE_MAX_DURATION_MS, decode_opus_blob_to_pcm, encode_pcm_to_opus_blob};
 
@@ -178,6 +179,57 @@ fn leave_at(path: &str, part: f32) {
     }
 }
 
+/// Ear or loudspeaker for the notes of the chat that is open. Nothing chosen means loud.
+#[derive(Default)]
+struct Choice {
+    ear: Option<bool>,
+    chat: String,
+}
+
+impl Choice {
+    /// Loud again in another chat: nobody shall wonder later why notes are heard at the ear.
+    /// `None`: no chat is open, or the app is not in front, and the same one may come back.
+    fn chat_opened(&mut self, chat: Option<&str>) {
+        if let Some(chat) = chat.filter(|c| *c != self.chat) {
+            *self = Self { ear: None, chat: chat.to_string() };
+        }
+    }
+}
+
+static CHOICE: Mutex<Choice> = Mutex::new(Choice { ear: None, chat: String::new() });
+/// Where the note that plays is heard.
+static WAY: Mutex<Way> = Mutex::new(Way { outside: false, at_ear: None });
+
+fn chose_ear() -> Option<bool> {
+    CHOICE.lock().ok().and_then(|c| c.ear)
+}
+
+pub(crate) fn chat_opened(chat: Option<&str>) {
+    if let Ok(mut choice) = CHOICE.lock() {
+        choice.chat_opened(chat);
+    }
+}
+
+/// Whether the note that plays is heard at the ear. `None` when there is no choice.
+pub fn voice_play_at_ear() -> Option<bool> {
+    WAY.lock().ok().and_then(|w| w.at_ear)
+}
+
+/// Move the note that plays to the ear or back to the loudspeaker. It goes on where it is.
+pub fn voice_play_switch_ear() {
+    if let Some(at_ear) = voice_play_at_ear()
+        && let Ok(mut choice) = CHOICE.lock()
+    {
+        choice.ear = Some(!at_ear);
+    }
+}
+
+fn show_way(way: Way) {
+    if let Ok(mut now) = WAY.lock() {
+        *now = way;
+    }
+}
+
 pub fn voice_speed() -> u32 {
     SPEED.load(Ordering::Relaxed)
 }
@@ -201,6 +253,7 @@ pub fn stop_voice_play() {
         && let Some(playing) = current.take()
     {
         playing.stop.store(true, Ordering::Relaxed);
+        show_way(Way::default());
         leave_at(&playing.path, playing.part());
     }
 }
@@ -281,23 +334,17 @@ fn play_opus(
     let receipt_mid = message_id;
     thread::spawn(move || {
         // A played receipt means the person heard it: never send one when no output
-        // device opened (or `play()` failed) and nothing came out of the speaker.
-        let mut heard = false;
-        let mut player = Player::new(pcm, Arc::clone(&head));
-        let output = start_output(move || player.next_sample())
-            .and_then(|s| s.play().map(|()| s).map_err(|e| format!("speaker start: {e}")));
-        if let Err(e) = &output {
-            crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
-        }
-        if let Ok(stream) = output {
-            heard = wait_for_end(&head, &stop);
-            drop(stream);
-        }
+        // device opened and nothing came out of the speaker.
+        let heard = play_to_end(pcm, &head, &stop);
         let mut natural_complete = false;
         if let Ok(mut current) = playing_slot().lock() {
             if current.as_ref().is_some_and(|s| Arc::ptr_eq(&s.stop, &stop)) {
-                *current = None;
-                if let Ok(mut left) = LEFT_AT.lock() {
+                let part = current.take().map_or(0.0, |s| s.part());
+                show_way(Way::default());
+                if !heard {
+                    // It goes on from there when it is played again.
+                    leave_at(&path, part);
+                } else if let Ok(mut left) = LEFT_AT.lock() {
                     left.take_if(|(left, _)| *left == path);
                 }
                 natural_complete = heard;
@@ -313,8 +360,73 @@ fn play_opus(
     Ok(true)
 }
 
-/// Wait until the note is over. False when it was stopped, or when the speaker takes no more sound.
-fn wait_for_end(head: &Playhead, stop: &AtomicBool) -> bool {
+/// Play until the note is over. False when it was stopped or could not be played.
+fn play_to_end(pcm: Vec<i16>, head: &Arc<Playhead>, stop: &AtomicBool) -> bool {
+    /// A call that ends or a headset that comes takes the speaker away once or twice in a row, not
+    /// more.
+    const MOST_SPEAKERS: usize = 5;
+    /// One that played this long was a good one.
+    const GOOD: Duration = Duration::from_secs(1);
+    const AGAIN_AFTER: Duration = Duration::from_millis(50);
+    /// What the speaker had taken and nobody heard.
+    const AGAIN: usize = SAMPLE_RATE_HZ as usize / 10;
+    let player = Arc::new(Mutex::new(Player::new(pcm, Arc::clone(head))));
+    let mut outside = false;
+    let mut lost = 0;
+    while lost < MOST_SPEAKERS {
+        let from = Arc::clone(&player);
+        let chosen = chose_ear();
+        let next = move || from.lock().map_or(0, |mut p| p.next_sample());
+        let output = match Output::start(chosen, next) {
+            Ok(output) => output,
+            Err(e) => {
+                crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
+                return false;
+            }
+        };
+        let way = output.way();
+        if outside && !way.outside {
+            // Headphones were pulled out: nobody else is meant to hear the rest.
+            return false;
+        }
+        outside = way.outside;
+        if stop.load(Ordering::Relaxed) {
+            // The next note says itself where it is heard.
+            return false;
+        }
+        show_way(way);
+        let since = Instant::now();
+        let end = wait_for_end(head, stop, &output, chosen);
+        drop(output);
+        match end {
+            End::Heard => return true,
+            End::Stopped => return false,
+            End::Switched => lost = 0,
+            End::SpeakerGone if since.elapsed() >= GOOD => lost = 1,
+            End::SpeakerGone => {
+                lost += 1;
+                // Android is still changing the way of the sound.
+                thread::sleep(AGAIN_AFTER * lost as u32);
+            }
+        }
+        head.go_to(head.at().saturating_sub(AGAIN));
+    }
+    false
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum End {
+    Heard,
+    /// By the person, or because the speaker takes no more sound.
+    Stopped,
+    /// The sound has to go another way now.
+    SpeakerGone,
+    /// The person chose ear or loudspeaker.
+    Switched,
+}
+
+/// Wait until the note is over. `chosen`: ear or loudspeaker, as `output` was started.
+fn wait_for_end(head: &Playhead, stop: &AtomicBool, output: &Output, chosen: Option<bool>) -> End {
     const TICK: Duration = Duration::from_millis(50);
     const STUCK: Duration = Duration::from_secs(5);
     /// What the speaker still holds when it has taken the last sample.
@@ -323,17 +435,23 @@ fn wait_for_end(head: &Playhead, stop: &AtomicBool) -> bool {
     let mut ended = None;
     loop {
         if stop.load(Ordering::Relaxed) {
-            return false;
+            return End::Stopped;
+        }
+        if output.gone() && !head.ended() {
+            return End::SpeakerGone;
+        }
+        if chose_ear() != chosen && output.way().at_ear.is_some() && !head.ended() {
+            return End::Switched;
         }
         ended = if head.ended() { ended.or_else(|| Some(Instant::now())) } else { None };
         if ended.is_some_and(|since: Instant| since.elapsed() >= TAIL) {
-            return true;
+            return End::Heard;
         }
         if head.at() != at {
             (at, moved) = (head.at(), Instant::now());
         } else if ended.is_none() && moved.elapsed() > STUCK {
             crate::flow_log::warn("Voice", "voice note not played: the speaker takes no sound");
-            return false;
+            return End::Stopped;
         }
         thread::sleep(TICK);
     }
@@ -396,64 +514,21 @@ where
         .map_err(|e| format!("mic stream: {e}"))
 }
 
-/// `next` gives one sample after the other, mono at 48 kHz.
-pub(crate) fn start_output(next: impl FnMut() -> i16 + Send + 'static) -> Result<cpal::Stream, String> {
-    let host = cpal::default_host();
-    let device = host
-        .default_output_device()
-        .ok_or_else(|| "no speaker".to_string())?;
-    let supported = device
-        .default_output_config()
-        .map_err(|e| format!("speaker config: {e}"))?;
-    let cfg = supported.config();
-    let rate = cfg.sample_rate.0;
-    let channels = cfg.channels.max(1) as usize;
-    match supported.sample_format() {
-        cpal::SampleFormat::F32 => output_typed::<f32>(&device, &cfg, rate, channels, next),
-        cpal::SampleFormat::I16 => output_typed::<i16>(&device, &cfg, rate, channels, next),
-        cpal::SampleFormat::U16 => output_typed::<u16>(&device, &cfg, rate, channels, next),
-        other => Err(format!("unsupported speaker format {other:?}")),
-    }
-}
-
-fn output_typed<T>(
-    device: &cpal::Device,
-    cfg: &cpal::StreamConfig,
-    rate: u32,
-    channels: usize,
-    mut next: impl FnMut() -> i16 + Send + 'static,
-) -> Result<cpal::Stream, String>
-where
-    T: cpal::SizedSample + FromSample<f32>,
-{
-    let mut sample = next();
-    let mut index = 0.0f64;
-    let step = f64::from(SAMPLE_RATE_HZ) / f64::from(rate.max(1));
-    device
-        .build_output_stream(
-            cfg,
-            move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
-                for frame in data.chunks_mut(channels) {
-                    let out = T::from_sample(sample as f32 / i16::MAX as f32);
-                    index += step;
-                    while index >= 1.0 {
-                        index -= 1.0;
-                        sample = next();
-                    }
-                    for slot in frame.iter_mut() {
-                        *slot = out;
-                    }
-                }
-            },
-            |e| eprintln!("ghalbol voice note speaker: {e}"),
-            None,
-        )
-        .map_err(|e| format!("speaker stream: {e}"))
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{LinearResampler, SAMPLE_RATE_HZ, read_voice_file};
+    use super::{Choice, LinearResampler, SAMPLE_RATE_HZ, read_voice_file};
+
+    #[test]
+    fn the_ear_is_chosen_for_one_chat() {
+        let mut choice = Choice::default();
+        choice.chat_opened(Some("a"));
+        choice.ear = Some(true);
+        choice.chat_opened(None);
+        choice.chat_opened(Some("a"));
+        assert_eq!(choice.ear, Some(true), "the app was only in the background");
+        choice.chat_opened(Some("b"));
+        assert_eq!(choice.ear, None);
+    }
 
     #[test]
     fn a_second_stays_a_second_with_every_microphone() {
