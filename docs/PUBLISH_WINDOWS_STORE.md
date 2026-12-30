@@ -92,11 +92,11 @@ The first submission cannot be automated, and only a person may accept the agree
 
 **Description**
 
-> GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
+> GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads.
 >
 > Private from the start
 > - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
-> - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
+> - Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted. The call shows which way it goes
 > - Chats are kept encrypted on your computer and open with your password
 > - "Hide my address": your contacts never see your internet address
 > - Made to stay connected: if the usual way to our servers fails, the app looks for another one by itself. Our privacy page explains how

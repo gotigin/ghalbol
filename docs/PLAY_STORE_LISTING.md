@@ -14,11 +14,11 @@ Private messages, voice and video calls, encrypted. No phone number needed.
 
 At most 4,000 characters. Play shows no bold; leave the stars out.
 
-GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
+GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads.
 
 **Private from the start**
 - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
-- Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
+- Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted. The call shows which way it goes
 - Chats are kept encrypted on your device and open with your password, or your fingerprint if you like
 - "Hide my address": with this switch on, your contacts never see your internet address
 - Made to stay connected: if the usual way to our servers fails, the app looks for another one by itself. Our privacy page explains how
@@ -31,7 +31,7 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 - Dark look that follows your device
 - Calls ring also when GhalBol is closed. Mute a chat, and answer from the notification
 - Links open with a tap, after showing you the full address
-- Voice notes at 1.5 or double speed, and a bar to go back to any place
+- Voice notes on the loudspeaker or at your ear, at 1.5 or double speed, with a bar to go back to any place
 - Photos, taken in the chat or picked, with a caption. Share from other apps, and forward to several people
 - Files. Large files go straight to the other device and continue after a break
 - "Show only this chat": hand somebody your phone without showing them your other chats
@@ -73,17 +73,19 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Website: `https://ghalbol.com`
 - Email: support@gotigin.com
 
-## Release notes (the version after 1.2.2)
+## Release notes (v1.3.0 build 17)
 
-At most 500 characters. They repeat the main points since 1.2, because many people update straight from 1.1.1. The notes of 1.2.1 and 1.2.2 are on Google Play.
+At most 500 characters. The notes of 1.2.1 and 1.2.2 are on Google Play.
 
-- Fixed: a message that comes in during a call, or while you are on another page, gives a notification
-- Tapping a notification opens the chat it is about
-- Made to stay connected: if the usual way to our servers fails, the app looks for another one by itself
-- Calls ring also when GhalBol is closed. Swipe or tap to answer, then add video
-- Louder voice messages
-- Choose when to ask for your password
-- Starts in your phone's language
+GhalBol 1.3.0:
+- Video calls hang less on long or weak connections
+- A call shows which way it goes, for example Direct
+- Voice messages play on the loudspeaker. One tap moves them to your ear
+- A shared invitation says who sends it
+- New accounts are offered a copy in a file with a password
+- Smaller download
+- Fixed: missing notifications for a chat hidden behind another page
+- Fixed: wrong emoji on the page with all emoji
 
 ## Release notes (v1.1.1 build 12)
 
