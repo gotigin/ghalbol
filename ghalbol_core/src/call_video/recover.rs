@@ -184,6 +184,8 @@ pub struct RecoveringDecoder {
     proven: u32,
     /// The hardware has had its first keyframe.
     started: bool,
+    /// OpenH264 could not decode the last picture, so the hardware's are shown already.
+    software_fails: bool,
 }
 
 impl RecoveringDecoder {
@@ -198,7 +200,7 @@ impl RecoveringDecoder {
         past: Arc<Mutex<Past>>,
     ) -> Self {
         let hardware = Hardware::new(make, past, DECODER_STUCK, Some(DECODER_REST));
-        Self { hardware, software, polled: false, proven: 0, started: false }
+        Self { hardware, software, polled: false, proven: 0, started: false, software_fails: false }
     }
 
     fn decode_at(
@@ -211,6 +213,7 @@ impl RecoveringDecoder {
             self.proven = 0;
         }
         let shows = self.proven >= PROOF;
+        let mut on_the_side = None;
         if let Some(hardware) = &mut self.hardware.codec
             && (frame.keyframe || self.started)
         {
@@ -223,14 +226,16 @@ impl RecoveringDecoder {
             });
             match decoded {
                 Ok(picture) if shows => return Ok(picture),
-                Ok(_) => {}
+                Ok(picture) => on_the_side = picture,
                 Err(e) => self.stop_hardware(&e, now),
             }
             if shows && !frame.keyframe {
                 return Err("waiting for a keyframe".into());
             }
         }
-        self.software.decode(frame)
+        let decoded = self.software.decode(frame);
+        self.software_fails = decoded.is_err();
+        if decoded.is_err() && on_the_side.is_some() { Ok(on_the_side) } else { decoded }
     }
 
     fn stop_hardware(&mut self, error: &str, now: Instant) {
@@ -253,7 +258,7 @@ impl VideoDecoder for RecoveringDecoder {
         match hardware.poll() {
             Ok(picture) => {
                 self.polled |= picture.is_some();
-                Ok(picture.filter(|_| shows))
+                Ok(picture.filter(|_| shows || self.software_fails))
             }
             Err(e) => {
                 self.stop_hardware(&e, Instant::now());
@@ -377,6 +382,7 @@ mod tests {
     struct Decoder {
         d: RecoveringDecoder,
         state: Arc<AtomicU8>,
+        software: Arc<AtomicU8>,
         start: Instant,
     }
 
@@ -384,12 +390,13 @@ mod tests {
         fn new(state: u8, past: &Arc<Mutex<Past>>, start: Instant) -> Self {
             let state = Arc::new(AtomicU8::new(state));
             let hardware = Arc::clone(&state);
+            let software = Arc::default();
             let d = RecoveringDecoder::with_past(
                 Box::new(move || Box::new(fake(HARDWARE, &hardware, &Arc::default()))),
-                Box::new(fake(SOFTWARE, &Arc::default(), &Arc::default())),
+                Box::new(fake(SOFTWARE, &software, &Arc::default())),
                 Arc::clone(past),
             );
-            Self { d, state, start }
+            Self { d, state, software, start }
         }
 
         /// Who decoded the picture that came `at` ms.
@@ -410,6 +417,16 @@ mod tests {
     fn a_hardware_decoder_shows_pictures_when_it_has_proven_itself() {
         let mut d = Decoder::new(WORKS, &Arc::default(), Instant::now());
         assert_eq!(d.takes_over(0), Some(u64::from(PROOF)));
+    }
+
+    #[test]
+    fn what_openh264_cannot_decode_is_shown_from_the_hardware_at_once() {
+        let mut d = Decoder::new(WORKS, &Arc::default(), Instant::now());
+        assert_eq!(d.at(true, 0), Ok(Some(SOFTWARE)));
+        d.software.store(FAILS, SeqCst);
+        assert_eq!(d.at(false, 33), Ok(Some(HARDWARE)));
+        d.state.store(SILENT, SeqCst);
+        assert!(d.at(false, 66).is_err());
     }
 
     #[test]

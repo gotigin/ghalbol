@@ -1,7 +1,10 @@
-//! H.264 Annex-B helpers for platform codecs: find NAL units, read the picture size, drop padding.
+//! H.264 Annex-B helpers: find NAL units, read the picture size, drop padding, stop OpenH264 from waiting.
+
+use std::borrow::Cow;
 
 /// Remove the zero bytes that some hardware encoders put between NAL units to keep a constant
 /// bitrate. They say nothing, can be most of the data, and some hardware decoders stop at them.
+#[cfg(any(target_os = "android", test))]
 pub fn drop_padding(annexb: &mut Vec<u8>) {
     let (mut len, mut zeros) = (0, 0);
     for at in 0..annexb.len() {
@@ -29,6 +32,7 @@ fn find_start_code(data: &[u8], from: usize) -> Option<(usize, usize)> {
 }
 
 /// First NAL unit of type `wanted` (header byte + payload, no start code).
+#[cfg(any(target_os = "android", test))]
 pub fn find_nal(annexb: &[u8], wanted: u8) -> Option<&[u8]> {
     let (mut at, mut len) = find_start_code(annexb, 0)?;
     loop {
@@ -40,6 +44,95 @@ pub fn find_nal(annexb: &[u8], wanted: u8) -> Option<&[u8]> {
         }
         (at, len) = next?;
     }
+}
+
+/// The same video, marked so that OpenH264 gives every picture out at once.
+///
+/// In the Main and High profiles it holds pictures back to put B-frames in order. Call encoders send
+/// none, and a picture asked for early is never freed: with the picture numbers many phones write, it
+/// has no memory left after a few pictures. It does not wait in the scalable Baseline profile (83),
+/// which has the same fields as High and allows the same tools there.
+pub fn without_reordering(annexb: &[u8]) -> Cow<'_, [u8]> {
+    let mut out = Vec::new();
+    let mut copied = 0;
+    let mut next = find_start_code(annexb, 0);
+    while let Some((at, len)) = next {
+        let start = at + len;
+        match annexb.get(start).map(|b| b & 0x1F) {
+            // The parameter sets are in front of the picture.
+            Some(1 | 5) => break,
+            Some(7) => {
+                next = find_start_code(annexb, start);
+                let end = next.map_or(annexb.len(), |(p, _)| p);
+                if let Some(sps) = sps_without_reordering(&annexb[start..end]) {
+                    out.extend_from_slice(&annexb[copied..start]);
+                    out.extend_from_slice(&sps);
+                    copied = end;
+                }
+            }
+            _ => next = find_start_code(annexb, start),
+        }
+    }
+    if copied == 0 {
+        return Cow::Borrowed(annexb);
+    }
+    out.extend_from_slice(&annexb[copied..]);
+    Cow::Owned(out)
+}
+
+fn sps_without_reordering(sps: &[u8]) -> Option<Vec<u8>> {
+    match sps.get(1)? {
+        100 => {
+            let mut sps = sps.to_vec();
+            sps[1] = 83;
+            Some(sps)
+        }
+        77 => {
+            let data = unescaped(&sps[1..]);
+            let end = data.len() * 8 - data.last()?.trailing_zeros() as usize;
+            let mut r = Bits { data, at: 24 };
+            r.ue()?;
+            let id_end = r.at;
+            r.at = 0;
+            let mut bits = Vec::with_capacity(end + 14);
+            for at in 0..end {
+                if at == id_end {
+                    // What High has here: 4:2:0, 8 bits, no lossless mode, no scaling lists.
+                    bits.extend([0, 1, 0, 1, 1, 0, 0]);
+                }
+                bits.push(r.bit()?);
+            }
+            bits.resize(bits.len().next_multiple_of(8), 0);
+            let mut out = vec![sps[0]];
+            let mut zeros = 0;
+            for (i, byte) in bits.chunks(8).enumerate() {
+                let byte = if i == 0 { 83 } else { byte.iter().fold(0, |v, b| v << 1 | *b as u8) };
+                if zeros == 2 && byte <= 3 {
+                    out.push(3);
+                    zeros = 0;
+                }
+                zeros = if byte == 0 { zeros + 1 } else { 0 };
+                out.push(byte);
+            }
+            Some(out)
+        }
+        _ => None,
+    }
+}
+
+/// `00 00 03` escapes a start code inside the payload.
+fn unescaped(payload: &[u8]) -> Vec<u8> {
+    let mut data = Vec::with_capacity(payload.len());
+    let mut zeros = 0;
+    for &b in payload {
+        if b == 3 && zeros >= 2 {
+            zeros = 0;
+            continue;
+        }
+        zeros = if b == 0 { zeros + 1 } else { 0 };
+        data.push(b);
+    }
+    data
 }
 
 struct Bits {
@@ -73,16 +166,9 @@ impl Bits {
 }
 
 /// Picture size (after cropping) in a sequence parameter set, for 4:2:0 video.
+#[cfg(any(target_os = "android", test))]
 pub fn sps_picture_size(sps: &[u8]) -> Option<(usize, usize)> {
-    let mut data = Vec::with_capacity(sps.len());
-    for &b in sps.get(1..)? {
-        // `00 00 03` escapes a start code inside the payload.
-        if b == 3 && data.ends_with(&[0, 0]) {
-            continue;
-        }
-        data.push(b);
-    }
-    let mut r = Bits { data, at: 0 };
+    let mut r = Bits { data: unescaped(sps.get(1..)?), at: 0 };
     let profile = r.bits(8)?;
     r.bits(16)?;
     r.ue()?;
@@ -173,6 +259,24 @@ mod tests {
         assert_eq!(dropped(&padded), long_code);
         assert!(dropped(&[0; 9]).is_empty());
         assert!(dropped(&[]).is_empty());
+    }
+
+    #[test]
+    fn openh264_need_not_wait() {
+        let main = [0u8, 0, 0, 1, 0x67, 77, 0, 31, 0x8d, 0x8d, 0x41, 0x62, 0x74, 0xd4, 8, 8, 8, 0x1e, 0x11, 8, 0xd4];
+        let slice = [0, 0, 1, 0x65, 1, 2];
+        let video = [&main[..], &slice[..]].concat();
+        let changed = without_reordering(&video);
+        assert_eq!(changed[5], 83);
+        assert!(changed.ends_with(&slice));
+        let size = |video: &[u8]| sps_picture_size(find_nal(video, 7).unwrap());
+        assert_eq!(size(&changed), Some((176, 144)));
+        assert_eq!(size(&changed), size(&video));
+
+        for same in [&[][..], &slice, &[0, 0, 1, 0x67], &[0, 0, 1, 0x67, 77], &[0, 0, 1, 0x67, 66, 0, 30, 9]] {
+            assert_eq!(&*without_reordering(same), same);
+        }
+        assert_eq!(&*without_reordering(&[0, 0, 1, 0x67, 77, 0, 0, 0, 0]), [0, 0, 1, 0x67, 77, 0, 0, 0, 0]);
     }
 
     #[test]

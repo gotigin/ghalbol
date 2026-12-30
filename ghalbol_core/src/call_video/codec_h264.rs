@@ -22,6 +22,7 @@ const DEFAULT_FPS: u32 = 30;
 const INTRA_PERIOD_FRAMES: u32 = 300; // 10 s at 30 fps
 
 use super::codec::{EncodedVideoFrame, RawVideoFrame, VideoDecoder, VideoEncoder};
+use super::h264_nal::without_reordering;
 
 /// Borrowed I420 view passed to the OpenH264 encoder (no copy).
 struct I420View<'a> {
@@ -184,7 +185,7 @@ impl VideoDecoder for H264Decoder {
     fn decode(&mut self, frame: &EncodedVideoFrame) -> Result<Option<RawVideoFrame>, String> {
         let decoded = self
             .dec
-            .decode(&frame.data)
+            .decode(&without_reordering(&frame.data))
             .map_err(|e| format!("h264 decode: {e}"))?;
         let Some(yuv) = decoded else {
             return Ok(None);
@@ -279,6 +280,33 @@ mod tests {
             f.data.len() < raw,
             "encoded frame should be smaller than raw I420"
         );
+    }
+
+    /// Pictures that a phone's encoder made. They are numbered 0, 2, 4, as in most phones.
+    #[test]
+    fn every_picture_of_a_phone_comes_out_at_once() {
+        for clip in [
+            &include_bytes!("testdata/phone_encoder_high.bin")[..],
+            &include_bytes!("testdata/phone_encoder_main.bin")[..],
+        ] {
+            let mut dec = H264Decoder::new().unwrap();
+            // Again and again from the keyframe, as when the picture size changes.
+            for round in 0..5 {
+                let mut rest = clip;
+                while let Some((len, after)) = rest.split_first_chunk::<4>() {
+                    let (data, after) = after.split_at(u32::from_le_bytes(*len) as usize);
+                    let keyframe = rest.len() == clip.len();
+                    rest = after;
+                    let picture = dec.decode(&EncodedVideoFrame { keyframe, data: data.to_vec() });
+                    let picture = picture.unwrap().unwrap_or_else(|| panic!("round {round}: held back"));
+                    assert_eq!((picture.width, picture.height), (176, 144));
+                }
+                // The phone goes on in software with another size, and later back.
+                let own = H264Encoder::new().unwrap().encode(&gradient_i420(320, 240, round), true, 0).unwrap();
+                let picture = dec.decode(&own[0].1).unwrap().expect("own picture");
+                assert_eq!((picture.width, picture.height), (320, 240));
+            }
+        }
     }
 
     #[test]
