@@ -8,9 +8,9 @@ Nobody here owns a Mac. Everything below marked as tried was tried on the Macs t
 
 Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (draft). It is not merged before version 1.3.0 is out. The iPhone version (pull request 228) builds on this branch and shares the files named `apple_*.rs` and `codec_videotoolbox.rs`: change them in one place and tell the other.
 
-**Seen to work on GitHub's Macs:** all tests of `ghalbol_core`, also those for Apple's voice unit, network monitor and video hardware; the type check for Intel; the app starts in the light and the dark look; two new accounts; a second start ends and leaves the first copy; the invitation page, and its link on the clipboard; the package for both processors (97 MB as `.dmg`), copied out of the `.dmg` and started.
+**Seen to work on GitHub's Macs:** all tests of `ghalbol_core`, also those for Apple's voice unit, network monitor and video hardware; the type check for Intel; the app starts in the light and the dark look; two new accounts; a second start ends and leaves the first copy; the invitation page, and its link on the clipboard; the package for both processors (97 MB as `.dmg`), copied out of the `.dmg` and started; joining with a link, messages both ways with their ticks, a voice call and a video call with the test picture (direct, encoded by Apple's hardware or OpenH264), and a `ghalbol://` link from outside.
 
-**Written, not yet seen to work:** joining with a link, messages, notices, the Keychain, calls with sound and picture, a `ghalbol://` link from outside, and opening files and pages.
+**Written, not yet seen to work:** notices (macOS refused the permission on the test Mac; the log now says why), the Keychain (the setting "Don't ask on this device"), sending a file, and opening files and pages.
 
 **Start a test:** push to the branch. A change in the paths listed in `.github/workflows/macos.yml` starts it; `[mac package]` in the last commit message also builds the package. Then:
 
@@ -24,8 +24,8 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 
 **Next steps:**
 
-1. Go on with `scripts/macos/check-app.sh` until joining, messages, both calls, the link from outside and the new start without a password are "ok", and look at the pictures. The app has a home folder of its own in the test, so the Keychain may be missing there; that would be the test's fault and not the app's.
-2. Add to the test: a file sent through the file window, the notice of a message and its question for permission. Then write the results here.
+1. Go on with `scripts/macos/check-app.sh` until notices, a sent file and the new start without a password are "ok", and look at the pictures.
+2. Try the version with the App Store's sandbox (`--store`) the same way.
 
 ## What is there
 

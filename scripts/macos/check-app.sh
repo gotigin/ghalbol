@@ -46,8 +46,16 @@ PIDS+=($!)
 
 # start <A|B>: sets PID_A or PID_B
 start() {
-  mkdir -p "$OUT/home-$1"
-  HOME="$OUT/home-$1" GHALBOL_LOOK="$2" "$BIN" >"$OUT/app-$1.log" 2>&1 &
+  if [[ ! -d "$OUT/home-$1" ]]; then
+    mkdir -p "$OUT/home-$1/Library/Keychains" "$OUT/home-$1/Library/Preferences"
+    # A Keychain of its own, as a person's home folder has one.
+    local ring="$OUT/home-$1/Library/Keychains/login.keychain-db"
+    HOME="$OUT/home-$1" security create-keychain -p test "$ring" &&
+      HOME="$OUT/home-$1" security default-keychain -d user -s "$ring" &&
+      HOME="$OUT/home-$1" security list-keychains -d user -s "$ring" &&
+      HOME="$OUT/home-$1" security unlock-keychain -p test "$ring" || bad "$1: a Keychain"
+  fi
+  HOME="$OUT/home-$1" GHALBOL_LOOK="$2" "$BIN" >>"$OUT/app-$1.log" 2>&1 &
   eval "PID_$1=$!"
   PIDS+=($!)
 }
@@ -77,7 +85,11 @@ account() { # <name> <pid>
   hand "$2" shot "$OUT/$1-3-chats.png"
 }
 
+# macOS shows notices only of an app that it knows.
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
 start A light
+sleep 5
+hand screen shot "$OUT/A-0-screen.png"
 account A "$PID_A"
 
 # The same home again: this start must end by itself, and leave the first one running.
@@ -121,6 +133,24 @@ hand "$PID_A" shot "$OUT/A-5-chat.png"
 hand "$PID_B" shot "$OUT/B-5-chat.png"
 hand screen shot "$OUT/screen.png"
 
+# A sends a file: the paper clip, then the file window of macOS, where "/" asks for a path.
+echo "a file from a Mac" >"$OUT/from-a-mac.txt"
+hand "$PID_A" tap 54.9 96.3
+hand "$PID_A" click 2 "File" >/dev/null 2>&1
+sleep 2
+hand screen shot "$OUT/file-1-window.png"
+hand "$PID_A" type "$OUT/from-a-mac.txt"
+sleep 1
+hand screen shot "$OUT/file-2-path.png"
+hand "$PID_A" return
+sleep 1
+hand "$PID_A" return
+sleep 3
+hand screen shot "$OUT/file-3-before.png"
+hand "$PID_A" return
+should "B: the file is there" hand "$PID_B" wait 30 "from-a-mac"
+hand screen shot "$OUT/file-4-after.png"
+
 # call <voice|video> <words in the menu>: A calls B
 call() {
   hand "$PID_A" tap 97.5 7.5
@@ -133,6 +163,8 @@ call() {
   hand screen shot "$OUT/call-$1-2-screen.png"
   hand "$PID_A" shot "$OUT/call-$1-3-A.png"
   hand "$PID_B" shot "$OUT/call-$1-4-B.png"
+  # The buttons of a video call hide after a while.
+  [[ "$1" == voice ]] || hand "$PID_A" tap 50 50
   should "$1 call: A hangs up" hand "$PID_A" click 10 "End call"
   sleep 4
   hand "$PID_A" shot "$OUT/call-$1-5-after.png"
@@ -143,6 +175,12 @@ call video "Video call"
 # B ends. A link from outside comes to A, and after a new start the Keychain opens A's account.
 kill "$PID_B"; wait "$PID_B" 2>/dev/null
 hand "$PID_A" click 10 "Settings" >/dev/null
+sleep 1
+hand "$PID_A" shot "$OUT/A-8-settings.png"
+should "A: page about the password" hand "$PID_A" click 10 "When to ask for the password"
+should "A: don't ask" hand "$PID_A" click 10 "Don't ask on this device"
+sleep 2
+hand "$PID_A" shot "$OUT/A-9-ask.png"
 should "open a ghalbol:// link" open -a "$APP" "ghalbol://${LINK#https://ghalbol.com/}"
 sleep 4
 hand screen shot "$OUT/link.png"
@@ -152,5 +190,5 @@ start A light
 should "A again: chats without the password" hand "$PID_A" wait 40 "New chat"
 hand "$PID_A" shot "$OUT/A-7-again.png"
 
-grep -hE "notice|device key|Storage|audio|panicked" "$OUT"/app-?.log | sort | uniq -c | sort -rn | head -40
+grep -hE "notice|kept|Storage|audio|panicked" "$OUT"/app-?.log | sort | uniq -c | sort -rn | head -40
 exit $FAILED
