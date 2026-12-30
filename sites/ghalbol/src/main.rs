@@ -455,12 +455,14 @@ impl App {
         }
         let btns: &[(&[LiveId], &str)] = &[
             (ids!(nav_messenger), "nav_messenger"),
+            (ids!(nav_windows), "plat_windows"),
             (ids!(nav_linux), "nav_linux"),
             (ids!(nav_privacy), "privacy"),
             (ids!(nav_play), "nav_play"),
             (ids!(cta_see), "cta_see"),
             (ids!(cta_play), "cta_play"),
             (ids!(cta_google_play), "cta_google_play"),
+            (ids!(cta_microsoft_top), "cta_microsoft_store"),
             (ids!(cta_linux_dl), "cta_linux_dl"),
             (ids!(cta_open_play), "cta_open_play"),
             (ids!(cta_microsoft_store), "cta_microsoft_store"),
@@ -472,6 +474,7 @@ impl App {
             (ids!(foot_cancellation), "cancellation"),
             (ids!(foot_about), "about"),
             (ids!(foot_play), "play"),
+            (ids!(foot_windows), "plat_windows"),
             (ids!(foot_linux), "nav_linux"),
         ];
         // Buttons start on Plex (Latin); eval only when the face changes.
@@ -721,7 +724,12 @@ impl MatchEvent for App {
             close_nav = true;
             open_external(cx, PLAY_URL);
         }
-        if self.ui.button(cx, ids!(cta_microsoft_store)).clicked(actions) {
+        if self.ui.button(cx, ids!(nav_windows)).clicked(actions)
+            || self.ui.button(cx, ids!(cta_microsoft_top)).clicked(actions)
+            || self.ui.button(cx, ids!(cta_microsoft_store)).clicked(actions)
+            || self.ui.button(cx, ids!(foot_windows)).clicked(actions)
+        {
+            close_nav = true;
             open_external(cx, MICROSOFT_URL);
         }
 
