@@ -133,7 +133,7 @@ jobs:
           start="$SECONDS"
           runuser -u builder -- env PKGDEST=/var/tmp/aur ./scripts/linux/publish_aur.sh ghalbol --try /var/tmp/aur/source.tar.gz
           kill $!
-          lowest="$(sort -n /var/tmp/aur/memory | head -1)"
+          lowest="$(awk 'NR == 1 || $1 < low { low = $1 } END { print low }' /var/tmp/aur/memory)"
           echo "Build: $(( (SECONDS - start) / 60 )) min $(( (SECONDS - start) % 60 )) s with $(nproc) processors, at most $(( (before - lowest) / 1024 )) MB memory"
         shell: bash
       - name: Install and start
