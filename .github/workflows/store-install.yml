@@ -1,0 +1,55 @@
+# One-time test, never merged: does GhalBol install from the Microsoft Store, and does it start?
+# The owner allowed this test computer to accept the Store terms, for this test only (2026-12-30).
+name: Microsoft Store installation
+
+on:
+  pull_request:
+    paths: [.github/workflows/store-install.yml]
+
+permissions: {}
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - name: Install from the Store
+        shell: pwsh
+        run: |
+          Get-ComputerInfo -Property OsName, OsVersion | Format-List
+          winget --version
+          winget install --id 9NQPZD5HTJP9 --source msstore --accept-source-agreements --accept-package-agreements --disable-interactivity
+          Write-Host "winget ended with $LASTEXITCODE"
+          $app = Get-AppxPackage -Name Gotigin.GhalBol
+          if (-not $app) { throw 'GhalBol is not installed' }
+          $app | Format-List Name, Version, Architecture, SignatureKind, Status, PackageFamilyName
+      - name: Start
+        shell: powershell
+        run: |
+          $app = Get-AppxPackage -Name Gotigin.GhalBol
+          Start-Process "shell:AppsFolder\$($app.PackageFamilyName)!App"
+          Start-Sleep -Seconds 25
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $area = [Windows.Forms.SystemInformation]::VirtualScreen
+          $picture = New-Object Drawing.Bitmap $area.Width, $area.Height
+          try { [Drawing.Graphics]::FromImage($picture).CopyFromScreen($area.Location, [Drawing.Point]::Empty, $area.Size) } catch { Write-Host "no picture: $_" }
+          $picture.Save("$env:RUNNER_TEMP\start.png")
+          $copies = @(Get-Process -Name ghalbol-app -ErrorAction SilentlyContinue)
+          $copies | Format-List Id, Path, MainWindowTitle, Responding
+          if ($copies.Count -ne 1 -or -not $copies[0].MainWindowTitle) { throw 'GhalBol did not start with a window' }
+      - name: Remove
+        if: always()
+        shell: powershell
+        run: |
+          Get-Process -Name ghalbol-app -ErrorAction SilentlyContinue | Stop-Process -Force
+          Get-AppxPackage -Name Gotigin.GhalBol | Remove-AppxPackage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: start-${{ matrix.os }}
+          path: ${{ runner.temp }}/start.png
+          if-no-files-found: ignore
