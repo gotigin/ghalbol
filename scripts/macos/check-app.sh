@@ -52,15 +52,15 @@ start() {
   PIDS+=($!)
 }
 
-# field <pid> <words in the empty field> <text>. A click that only brings the window to the front
-# writes nothing, so it looks whether the field is still empty.
+# field <pid> <words in the empty field> <text>. A click that comes too early does not reach the
+# field, so it clicks twice, and says where.
 field() {
-  hand "$1" click 10 "$2" >/dev/null || return
+  local first again
+  first="$(hand "$1" click 10 "$2")" || return
+  again="$(hand "$1" click 2 "$2" 2>/dev/null)"
+  say "        \"$2\" at $first, then at ${again:-no place}"
   hand "$1" type "$3"
-  if hand "$1" wait 0 "$2" >/dev/null 2>&1; then
-    say "        \"$2\" stayed empty, once more"
-    hand "$1" click 10 "$2" >/dev/null && hand "$1" type "$3"
-  fi
+  hand "$1" shot "$OUT/field-$1-${2// /-}.png"
 }
 
 account() { # <name> <pid>
