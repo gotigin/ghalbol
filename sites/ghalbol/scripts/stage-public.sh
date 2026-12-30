@@ -156,7 +156,7 @@ done
 
 PREVIEW="$OUT/media/link-preview.jpg"
 if [[ ! -f "$PREVIEW" ]]; then
-  echo "error: missing static/media/link-preview.jpg — run sites/ghalbol/scripts/make-link-preview.sh" >&2
+  echo "error: missing static/media/link-preview.jpg — run sites/ghalbol/scripts/make-pictures.sh" >&2
   exit 1
 fi
 PREVIEW_V="$(sha256sum "$PREVIEW" | cut -c1-10)"
