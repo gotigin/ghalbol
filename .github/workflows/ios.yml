@@ -48,6 +48,10 @@ jobs:
       - name: What this machine has
         run: xcodebuild -version; xcrun simctl list runtimes; df -h /; sysctl hw.memsize
 
+      # The kept one has the patches of an earlier run. Cargo makes it anew from its own copy.
+      - name: Makepad without patches
+        run: rm -rf ~/.cargo/git/checkouts/makepad-*
+
       - name: Build
         run: ./scripts/build_ios_app.sh --dev --simulator
 
