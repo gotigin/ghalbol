@@ -134,21 +134,26 @@ hand "$PID_B" shot "$OUT/B-5-chat.png"
 hand screen shot "$OUT/screen.png"
 
 # A sends a file: the paper clip, then the file window of macOS, where "/" asks for a path.
-echo "a file from a Mac" >"$OUT/from-a-mac.txt"
+echo "a file from a Mac" >/tmp/from-a-mac.txt
 hand "$PID_A" tap 54.9 96.3
 sleep 2
 hand screen shot "$OUT/file-1-window.png"
-hand "$PID_A" type "$OUT/from-a-mac.txt"
+hand "$PID_A" type "/"
 sleep 1
+hand "$PID_A" type "tmp/from-a-mac.txt"
+sleep 2
 hand screen shot "$OUT/file-2-path.png"
 hand "$PID_A" return
-sleep 1
+sleep 2
+hand screen shot "$OUT/file-3-chosen.png"
 hand "$PID_A" return
 sleep 3
-hand screen shot "$OUT/file-3-before.png"
+hand screen shot "$OUT/file-4-before.png"
 hand "$PID_A" return
 should "B: the file is there" hand "$PID_B" wait 30 "from-a-mac"
-hand screen shot "$OUT/file-4-after.png"
+hand screen shot "$OUT/file-5-after.png"
+# A file window that is still open would block the rest.
+[[ $FAILED == 0 ]] || { hand "$PID_A" escape; hand "$PID_A" escape; }
 
 # call <voice|video> <words in the menu>: A calls B
 call() {
@@ -184,7 +189,9 @@ should "open a ghalbol:// link" open -a "$APP" "ghalbol://${LINK#https://ghalbol
 sleep 4
 hand screen shot "$OUT/link.png"
 kill -0 "$PID_A" 2>/dev/null && good "A still runs" || bad "A has ended"
-kill "$PID_A"; wait "$PID_A" 2>/dev/null
+kill "$PID_A"; sleep 3
+kill -9 "$PID_A" 2>/dev/null && bad "A does not end when it is asked to"
+wait "$PID_A" 2>/dev/null
 start A light
 should "A again: chats without the password" hand "$PID_A" wait 40 "New chat"
 hand "$PID_A" shot "$OUT/A-7-again.png"

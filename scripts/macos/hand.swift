@@ -170,6 +170,10 @@ case "return":
   toFront()
   press(36, nil)
   usleep(300_000)
+case "escape":
+  toFront()
+  press(53, nil)
+  usleep(500_000)
 default:
   fail("unknown: \(what)")
 }
