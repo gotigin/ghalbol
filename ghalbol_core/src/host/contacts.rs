@@ -246,9 +246,19 @@ pub fn invite_links(identity_wire: &str, alias: Option<&str>) -> Result<(String,
     Ok((https, app))
 }
 
-/// Who an invitation link is for: identity and the name the link gives, if any. Adds nobody.
+/// What **Share invitation** sends next to the picture, in the language of the app: a greeting, with
+/// `name` if there is one, what GhalBol is, and the link on a line of its own.
+pub fn invitation_message(link: &str, name: Option<&str>) -> String {
+    let hello = match name {
+        Some(name) => crate::i18n::tfc("invite_hello_name", &[("name", name)]),
+        None => crate::i18n::tc("invite_hello"),
+    };
+    format!("{hello}\n{}\n{link}", crate::i18n::tc("invite_words"))
+}
+
+/// Who an invitation link, or a message with one in it, is for: identity and the name the link gives, if any. Adds nobody.
 pub fn invite_preview(raw: &str) -> Result<(String, Option<String>), String> {
-    let value = crate::connect_invite_v1::parse_connect_invite_uri(raw.trim())?;
+    let value = crate::connect_invite_v1::parse_invite_in_text(raw.trim())?;
     let wire = crate::connect_invite_v1::identity_wire_from_invite(&value)?;
     Ok((wire, crate::connect_invite_v1::global_alias_from_invite(&value)))
 }

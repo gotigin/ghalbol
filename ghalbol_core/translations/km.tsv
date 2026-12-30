@@ -138,6 +138,9 @@ copy_qr_picture	ចម្លង​រូប QR
 save_qr_picture	រក្សា​ទុក​រូប QR
 msg_qr_picture_copied	បាន​ចម្លង​រូប QR
 invitation_link	តំណ​អញ្ជើញ
+invite_hello	សួស្ដី!
+invite_hello_name	សួស្ដី នេះគឺ {name}!
+invite_words	តោះជជែកគ្នានៅលើ GhalBol ជាកម្មវិធីសម្រាប់សារ និងការហៅឯកជន។ នេះជាការអញ្ជើញរបស់ខ្ញុំ៖
 scan_again	ស្កេន​ម្ដង​ទៀត
 choose_qr_picture	ជ្រើស​រូប QR
 pictures	រូបភាព

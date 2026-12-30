@@ -128,6 +128,9 @@ copy_qr_picture	QR تصویر کاپی کٔرِو
 save_qr_picture	QR تصویر محفوظ کٔرِو
 msg_qr_picture_copied	QR تصویر آیہ کاپی کرنہٕ
 invitation_link	دعوت لِنک
+invite_hello	اسلام علیکم!
+invite_hello_name	اسلام علیکم، بہٕ، {name}!
+invite_words	یِیو، GhalBol پؠٹھ کرو کتھ۔ یہِ چھِ ذٲتی پیغامن تہٕ کالن ہٕنٛز ایپ۔ یہِ چھِ میٲنۍ دعوت:
 scan_again	بیٚیہِ سکین کٔرِو
 choose_qr_picture	QR تصویر ژٲرِو
 pictures	تصویرٕ

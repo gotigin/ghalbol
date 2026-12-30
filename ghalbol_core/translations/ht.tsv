@@ -138,6 +138,9 @@ copy_qr_picture	Kopye foto QR
 save_qr_picture	Sere foto QR
 msg_qr_picture_copied	Foto QR kopye
 invitation_link	Lyen envitasyon
+invite_hello	Bonjou!
+invite_hello_name	Bonjou, se {name}!
+invite_words	Ann pale sou GhalBol, yon aplikasyon pou mesaj ak apèl prive. Men envitasyon mwen:
 scan_again	Eskane ankò
 choose_qr_picture	Chwazi yon foto QR
 pictures	Foto

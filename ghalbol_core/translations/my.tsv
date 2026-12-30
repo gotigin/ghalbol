@@ -128,6 +128,9 @@ copy_qr_picture	QR​ပုံ​ကူးယူ​ရန်
 save_qr_picture	QR​ပုံ​သိမ်း​ရန်
 msg_qr_picture_copied	QR​ပုံ​ကူးယူ​ပြီး
 invitation_link	ဖိတ်ကြားချက်​လင့်ခ်
+invite_hello	မင်္ဂလာပါ!
+invite_hello_name	မင်္ဂလာပါ၊ {name} ပါ!
+invite_words	GhalBol မှာ စကားပြောကြရအောင်။ ကိုယ်ပိုင် မက်ဆေ့ချ်နဲ့ ဖုန်းခေါ်ဆိုမှုတွေအတွက် အက်ပ်ပါ။ ဒါက ကျွန်ုပ်ရဲ့ ဖိတ်ကြားချက်ပါ -
 scan_again	ထပ်​စကင်ဖတ်​ရန်
 choose_qr_picture	QR​ပုံ​ရွေး​ရန်
 pictures	ပုံ​များ

@@ -128,6 +128,9 @@ copy_qr_picture	QR ચિત્ર કૉપિ કરો
 save_qr_picture	QR ચિત્ર સાચવો
 msg_qr_picture_copied	QR ચિત્ર કૉપિ થયું
 invitation_link	આમંત્રણ લિંક
+invite_hello	નમસ્તે!
+invite_hello_name	નમસ્તે, હું {name}!
+invite_words	ચાલો GhalBol પર વાત કરીએ. તે ખાનગી સંદેશા અને કૉલ માટેની ઍપ છે. આ રહ્યું મારું આમંત્રણ:
 scan_again	ફરી સ્કૅન કરો
 choose_qr_picture	QR ચિત્ર પસંદ કરો
 pictures	ચિત્રો

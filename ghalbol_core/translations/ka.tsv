@@ -138,6 +138,9 @@ copy_qr_picture	QR სურათის კოპირება
 save_qr_picture	QR სურათის შენახვა
 msg_qr_picture_copied	QR სურათი დაკოპირდა
 invitation_link	მოწვევის ბმული
+invite_hello	გამარჯობა!
+invite_hello_name	გამარჯობა, {name} ვარ!
+invite_words	მოდი, GhalBol-ში ვისაუბროთ. ეს არის აპი პირადი შეტყობინებებისა და ზარებისთვის. აი ჩემი მოწვევა:
 scan_again	ხელახლა სკანირება
 choose_qr_picture	აირჩიეთ QR სურათი
 pictures	სურათები

@@ -402,6 +402,30 @@ pub fn parse_connect_invite_uri(input: &str) -> Result<Value, String> {
     parse_path_style_invite(&t)
 }
 
+/// The invitation in what a person pasted: a link, or a whole message with a link in it, such as
+/// the one that **Share invitation** sends.
+pub fn parse_invite_in_text(text: &str) -> Result<Value, String> {
+    let whole = parse_connect_invite_uri(text);
+    if whole.is_ok() || text.len() > MAX_INVITE_URI_CHARS {
+        return whole;
+    }
+    // Changes no byte's place, unlike `to_lowercase`.
+    let lower = text.to_ascii_lowercase();
+    [
+        format!("https://{CONNECT_HTTPS_HOST}/{CONNECT_PATH_SEGMENT}/"),
+        format!("{CONNECT_APP_SCHEME}://{CONNECT_PATH_SEGMENT}/"),
+    ]
+    .iter()
+    .filter_map(|start| lower.find(start.as_str()))
+    .find_map(|at| {
+        let rest = &text[at..];
+        let link = rest.split_whitespace().next()?;
+        // Some apps break a long link into several lines.
+        parse_connect_invite_uri(link).or_else(|_| parse_connect_invite_uri(rest)).ok()
+    })
+    .map_or(whole, Ok)
+}
+
 /// Verify **`ghalbol_connect_v1`** JSON (formats **2** and **3**).
 pub fn verify_ghalbol_connect_invite_value(v: &Value) -> Result<(), String> {
     let fv = v
@@ -462,6 +486,29 @@ mod tests {
             "multiaddrs": [format!("/ip4/10.0.0.1/tcp/1234/p2p/{pid}")],
         });
         assert!(verify_ghalbol_connect_invite_value(&v).is_err());
+    }
+
+    #[test]
+    fn a_link_is_found_in_the_message_around_it() {
+        let (_ks, id) = create_keystore_v1("pw", None).unwrap();
+        let map = wire_map_from_public_key_and_alias(&id.public_key_hex(), Some("Asha")).unwrap();
+        let https = connect_invite_https_uri_from_wire_map(&map).unwrap();
+        let app = connect_invite_app_uri_from_wire_map(&map).unwrap();
+        let (first, second) = https.split_at(60);
+        for text in [
+            https.clone(),
+            format!("नमस्ते, मैं आशा!\nGhalBol: {https}"),
+            format!("İ {https} See you there"),
+            format!("Hello\n{app}\n"),
+            format!("Hello\n{first}\n{second}"),
+        ] {
+            let found = parse_invite_in_text(&text).unwrap();
+            assert_eq!(global_alias_from_invite(&found).as_deref(), Some("Asha"), "{text}");
+            assert_eq!(identity_wire_from_invite(&found).unwrap(), id.public_key_hex());
+        }
+        let nothing = "https://ghalbol.com/connect/ and https://example.com";
+        assert_eq!(parse_invite_in_text(nothing), parse_connect_invite_uri(nothing));
+        assert!(parse_invite_in_text(&format!("{}{https}", "a ".repeat(MAX_INVITE_URI_CHARS))).is_err());
     }
 
     #[test]

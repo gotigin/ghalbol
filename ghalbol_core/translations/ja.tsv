@@ -138,6 +138,9 @@ copy_qr_picture	QR画像をコピー
 save_qr_picture	QR画像を保存
 msg_qr_picture_copied	QR画像をコピーしました
 invitation_link	招待リンク
+invite_hello	こんにちは！
+invite_hello_name	こんにちは、{name}です！
+invite_words	GhalBolで話しませんか。プライベートなメッセージと通話のためのアプリです。私の招待はこちらです：
 scan_again	もう一度スキャン
 choose_qr_picture	QR画像を選択
 pictures	画像

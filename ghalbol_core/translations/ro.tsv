@@ -128,6 +128,9 @@ copy_qr_picture	Copiază imaginea QR
 save_qr_picture	Salvează imaginea QR
 msg_qr_picture_copied	Imagine QR copiată
 invitation_link	Link de invitație
+invite_hello	Bună!
+invite_hello_name	Bună, sunt {name}!
+invite_words	Hai să vorbim pe GhalBol, o aplicație pentru mesaje și apeluri private. Iată invitația mea:
 scan_again	Scanează din nou
 choose_qr_picture	Alege o imagine QR
 pictures	Imagini

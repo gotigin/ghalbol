@@ -138,6 +138,9 @@ copy_qr_picture	העתק תמונת QR
 save_qr_picture	שמור תמונת QR
 msg_qr_picture_copied	תמונת ה-QR הועתקה
 invitation_link	קישור הזמנה
+invite_hello	שלום!
+invite_hello_name	שלום, כאן {name}!
+invite_words	בואו נדבר ב-GhalBol, אפליקציה להודעות ולשיחות פרטיות. הנה ההזמנה שלי:
 scan_again	סרוק שוב
 choose_qr_picture	בחרו תמונת QR
 pictures	תמונות

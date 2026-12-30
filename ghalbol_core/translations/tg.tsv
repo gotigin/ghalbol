@@ -128,6 +128,9 @@ copy_qr_picture	Нусха бардоштани расми QR
 save_qr_picture	Нигоҳ доштани расми QR
 msg_qr_picture_copied	Расми QR нусха бардошта шуд
 invitation_link	Пайванди даъват
+invite_hello	Салом!
+invite_hello_name	Салом, ман {name}!
+invite_words	Биёед дар GhalBol сӯҳбат кунем: ин барнома барои паёмҳо ва зангҳои шахсӣ аст. Ин даъвати ман аст:
 scan_again	Боз скан кардан
 choose_qr_picture	Интихоби расми QR
 pictures	Расмҳо

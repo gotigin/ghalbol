@@ -138,6 +138,9 @@ copy_qr_picture	QR-kép másolása
 save_qr_picture	QR-kép mentése
 msg_qr_picture_copied	QR-kép másolva
 invitation_link	Meghívólink
+invite_hello	Szia!
+invite_hello_name	Szia, itt {name}!
+invite_words	Beszéljünk a GhalBolon, ez egy alkalmazás privát üzenetekhez és hívásokhoz. Itt a meghívóm:
 scan_again	Újra beolvasás
 choose_qr_picture	Válasszon QR-képet
 pictures	Képek

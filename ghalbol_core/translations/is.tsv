@@ -128,6 +128,9 @@ copy_qr_picture	Afrita QR-mynd
 save_qr_picture	Vista QR-mynd
 msg_qr_picture_copied	QR-mynd afrituð
 invitation_link	Boðstengill
+invite_hello	Halló!
+invite_hello_name	Halló, þetta er {name}!
+invite_words	Tölum saman á GhalBol, forriti fyrir einkaskilaboð og símtöl. Hér er boðið mitt:
 scan_again	Skanna aftur
 choose_qr_picture	Veldu QR-mynd
 pictures	Myndir

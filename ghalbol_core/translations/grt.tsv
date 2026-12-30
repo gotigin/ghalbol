@@ -138,6 +138,9 @@ copy_qr_picture	QR-ni sawi copy ka·bo
 save_qr_picture	QR-ni sawi ra·kingbo
 msg_qr_picture_copied	QR-ni sawi copy ka·aha
 invitation_link	Invitation link
+invite_hello	Salam!
+invite_hello_name	Salam, anga {name}!
+invite_words	GhalBol-o golpo ka·na, ia an·tangni katta aro callrangni app ong·a. Ia angni invitation:
 scan_again	Gimik scan ka·bo
 choose_qr_picture	QR-ni sawi sebo
 pictures	Sawirang

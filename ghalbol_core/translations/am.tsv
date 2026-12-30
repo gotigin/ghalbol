@@ -138,6 +138,9 @@ copy_qr_picture	የQR ምስል ቅዳ
 save_qr_picture	የQR ምስል አስቀምጥ
 msg_qr_picture_copied	የQR ምስሉ ተቀድቷል
 invitation_link	የግብዣ አገናኝ
+invite_hello	ሰላም!
+invite_hello_name	ሰላም፣ {name} ነኝ!
+invite_words	በ GhalBol እንነጋገር፤ ለግል መልእክቶችና ጥሪዎች የሚሆን መተግበሪያ ነው። ግብዣዬ ይኸውና፦
 scan_again	እንደገና ቃኝ
 choose_qr_picture	የQR ምስል ይምረጡ
 pictures	ምስሎች

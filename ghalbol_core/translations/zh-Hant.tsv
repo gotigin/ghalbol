@@ -138,6 +138,9 @@ copy_qr_picture	複製 QR 碼圖片
 save_qr_picture	儲存 QR 碼圖片
 msg_qr_picture_copied	已複製 QR 碼圖片
 invitation_link	邀請連結
+invite_hello	你好！
+invite_hello_name	你好，我是{name}！
+invite_words	我們在 GhalBol 上聊聊吧，這是一款用於私密訊息和通話的應用程式。這是我的邀請：
 scan_again	重新掃描
 choose_qr_picture	選擇 QR 碼圖片
 pictures	圖片

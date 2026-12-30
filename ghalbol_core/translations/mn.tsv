@@ -128,6 +128,9 @@ copy_qr_picture	QR зураг хуулах
 save_qr_picture	QR зураг хадгалах
 msg_qr_picture_copied	QR зураг хуулагдлаа
 invitation_link	Урилгын холбоос
+invite_hello	Сайн байна уу!
+invite_hello_name	Сайн байна уу, {name} байна!
+invite_words	GhalBol дээр ярилцъя. Энэ бол хувийн мессеж, дуудлагад зориулсан апп. Энэ миний урилга:
 scan_again	Дахин уншуулах
 choose_qr_picture	QR зураг сонгох
 pictures	Зургууд

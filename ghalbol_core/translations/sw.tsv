@@ -138,6 +138,9 @@ copy_qr_picture	Nakili picha ya QR
 save_qr_picture	Hifadhi picha ya QR
 msg_qr_picture_copied	Picha ya QR imenakiliwa
 invitation_link	Kiungo cha mwaliko
+invite_hello	Habari!
+invite_hello_name	Habari, ni {name}!
+invite_words	Tuzungumze kwenye GhalBol, programu ya ujumbe na simu za faragha. Huu ni mwaliko wangu:
 scan_again	Changanua tena
 choose_qr_picture	Chagua picha ya QR
 pictures	Picha

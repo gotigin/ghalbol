@@ -138,6 +138,9 @@ copy_qr_picture	复制二维码图片
 save_qr_picture	保存二维码图片
 msg_qr_picture_copied	已复制二维码图片
 invitation_link	邀请链接
+invite_hello	你好！
+invite_hello_name	你好，我是{name}！
+invite_words	我们在 GhalBol 上聊聊吧，这是一款用于私密消息和通话的应用。这是我的邀请：
 scan_again	重新扫描
 choose_qr_picture	选择二维码图片
 pictures	图片

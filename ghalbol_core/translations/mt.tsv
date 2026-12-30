@@ -138,6 +138,9 @@ copy_qr_picture	Ikkopja l-istampa QR
 save_qr_picture	Salva l-istampa QR
 msg_qr_picture_copied	L-istampa QR ġiet ikkupjata
 invitation_link	Link tal-istedina
+invite_hello	Bonġu!
+invite_hello_name	Bonġu, jien {name}!
+invite_words	Ejja nitkellmu fuq GhalBol, app għal messaġġi u telefonati privati. Din hija l-istedina tiegħi:
 scan_again	Skennja mill-ġdid
 choose_qr_picture	Agħżel stampa QR
 pictures	Stampi

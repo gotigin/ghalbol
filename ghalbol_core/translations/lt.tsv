@@ -128,6 +128,9 @@ copy_qr_picture	Kopijuoti QR paveikslėlį
 save_qr_picture	Išsaugoti QR paveikslėlį
 msg_qr_picture_copied	QR paveikslėlis nukopijuotas
 invitation_link	Pakvietimo nuoroda
+invite_hello	Sveiki!
+invite_hello_name	Sveiki, čia {name}!
+invite_words	Bendraukime per „GhalBol“ – tai programa privačioms žinutėms ir skambučiams. Štai mano pakvietimas:
 scan_again	Nuskaityti dar kartą
 choose_qr_picture	Pasirinkite QR paveikslėlį
 pictures	Paveikslėliai
