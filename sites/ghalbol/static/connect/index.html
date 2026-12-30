@@ -65,12 +65,13 @@
     <h1 data-i18n="invite_h1">Join on GhalBol</h1>
     <p data-i18n="hero_alt">GhalBol: private encrypted messaging and calls</p>
     <p id="bad" hidden data-i18n="notfound_body">There is nothing at this address. An invite link looks like ghalbol.com/connect/… — check that it was copied in full.</p>
-    <p id="not-here" hidden data-i18n="invite_not_here">GhalBol does not run on this device yet. Open this invitation on an Android phone or a Linux computer.</p>
+    <p id="not-here" hidden data-i18n="invite_not_here">GhalBol does not run on this device yet. Open this invitation on an Android phone or a Windows or Linux computer.</p>
     <ol id="steps">
       <li id="get">
         <p data-i18n="invite_install">Install the app</p>
         <a class="btn primary" id="play" href="https://play.google.com/store/apps/details?id=com.ghalbol" data-i18n="cta_google_play">Google Play</a>
         <p id="plain" hidden><a class="plain" href="https://play.google.com/store/apps/details?id=com.ghalbol" data-i18n="invite_plain">Install without showing this invitation to Google Play</a></p>
+        <a class="btn primary" id="microsoft" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" data-i18n="cta_microsoft_store" hidden>Microsoft Store</a>
         <a class="btn" id="linux" href="/download/linux" data-i18n="cta_linux_dl">Linux download</a>
       </li>
       <li id="open-here" hidden>
@@ -119,11 +120,13 @@
       // Chrome's "Desktop site" on a phone says Linux: a touch screen tells them apart.
       var linux = /Linux|X11/.test(ua) && !/Android|CrOS/.test(ua);
       var phone = /Android/.test(ua) || (linux && navigator.maxTouchPoints > 0);
-      var runsHere = phone || linux;
+      var windows = /Windows NT/.test(ua);
+      var runsHere = phone || linux || windows;
       show("not-here", !runsHere);
       show("steps", runsHere);
       show("play", phone);
       show("plain", phone);
+      show("microsoft", windows);
       show("linux", linux);
       if (!phone) el("linux").className = "btn primary";
 

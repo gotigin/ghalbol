@@ -33,13 +33,15 @@ cta_linux_dl	Linux ಡೌನ್‌ಲೋಡ್
 invite_eyebrow	GhalBol · ಆಹ್ವಾನ
 invite_band_title	ಒರ ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ. ಆನ್‌ಲೈನ್ ಆನಗ ಸೇರುಲೆ.
 invite_step1	GhalBol ದ ಆಹ್ವಾನಡ್ದ್ https://ghalbol.com/connect/… ಲಿಂಕ್ ಅತ್ತ್ಂಡ QR ಪಟ್ಟುಲೆ.
-invite_step2	ಆರ್ GhalBol ಡ್ ತೆರೆಯುವೆರ್ (ಅತ್ತ್ಂಡ ಸುರುಕು Play / Linux ಡ್ದ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುವೆರ್).
+invite_step2	ಆರ್ GhalBol ಡ್ ತೆರೆಯುವೆರ್ (ಅತ್ತ್ಂಡ ಸುರುಕು Play / Windows/Linux ಡ್ದ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುವೆರ್).
 invite_step3	ರಡ್ಡ್ ಜನಲ ತಿಕ್ಕುನಗ ಪಾತೆರ ಬೊಕ್ಕ ಕಾಲ್ ಸೇರುಂಡು.
 plat_eyebrow	GhalBol · ವೇದಿಕೆ
-plat_title	ಇನಿ Android ಬೊಕ್ಕ Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play ಡ್ದ್ GhalBol ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ. ಪರೀಕ್ಷಿತ App Links ಆಹ್ವಾನನ್ ಸಾಧ್ಯ ಆನಗ ನೇರ ಆ್ಯಪ್‌ಡ್ ತೆರೆಯುಂಡು.
 cta_open_play	Play Store ತೆರೆಯಲೆ
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ರಿಲೀಸ್ ಆರ್ಕೈವ್ ದೆತ್ತ್, ಅವೆರ್ದ್ ಬೊಕ್ಕ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh.
 names_eyebrow	ಪುದರ್
@@ -54,7 +56,7 @@ invite_h1	GhalBol ಗ್ ಸೇರುಲೆ
 invite_plain	ಈ ಆಹ್ವಾನೊನು Google Play ಗ್ ತೋಜಾವಂದೆ ಸ್ಥಾಪನೆ ಮಲ್ಪುಲೆ
 invite_come_back	ಈ ಪುಟೊಗು ಪಿರ ಬತ್ತ್ ಆಹ್ವಾನೊನು ತೆರೆಲೆ.
 invite_again	ಚಾಟ್‌ಗ್ ಪಿರ ಪೋದು ಆಹ್ವಾನೊನು ಕುಡ ಒತ್ತುಲೆ, ಇಜ್ಜಂಡ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ತ್‌ದ್ GhalBol ಡ್ “ಸೇರ್ಲೆ” ಡ್ ಅಂಟಾಲೆ.
-invite_not_here	GhalBol ನನಲಾ ಈ ಸಾಧನೊಡು ನಡಪುಜಿ. ಈ ಆಹ್ವಾನೊನು Android ಫೋನ್ ಅತ್ತಂಡ Linux ಕಂಪ್ಯೂಟರ್‌ಡ್ ತೆರೆಲೆ.
+invite_not_here	GhalBol ನನಲಾ ಈ ಸಾಧನೊಡು ನಡಪುಜಿ. ಈ ಆಹ್ವಾನೊನು Android ಫೋನ್ ಅತ್ತಂಡ Windows/Linux ಕಂಪ್ಯೂಟರ್‌ಡ್ ತೆರೆಲೆ.
 invite_open	GhalBol ಡ್ ತೆರೆಯಲೆ
 copy_web	ವೆಬ್ ಲಿಂಕ್ ನಕಲ್ ಮಲ್ಪುಲೆ
 invite_install	ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ

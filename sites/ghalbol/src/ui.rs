@@ -549,6 +549,7 @@ script_mod! {
                                 wrap_spacing: 8.
                                 align: Align{y: 0.5}
                                 nav_messenger := NavBtn{ text: "Messenger" }
+                                nav_windows := NavBtn{ text: "Windows" }
                                 nav_linux := NavBtn{ text: "Linux" }
                                 nav_privacy := NavBtn{ text: "Privacy" }
                                 nav_play := NavBtn{ text: "Play Store" }
@@ -644,6 +645,7 @@ script_mod! {
                                     spacing: 12.
                                     wrap_spacing: 10.
                                     cta_google_play := PrimaryBtn{ text: "Google Play" }
+                                    cta_microsoft_top := PrimaryBtn{ text: "Microsoft Store" }
                                     cta_linux_dl := GhostBtn{ text: "Linux download" }
                                 }
                             }
@@ -652,13 +654,13 @@ script_mod! {
                                 invite_eyebrow := Eyebrow{ body: "GhalBol · Invites" }
                                 invite_title := Subhead{ body: "Scan once. Connect when online." }
                                 invite_step1 := Body{ body: "1 — Share your https://ghalbol.com/connect/… link or QR from Invite in GhalBol." }
-                                invite_step2 := Body{ body: "2 — They open it in GhalBol (or install from Play / Linux first)." }
+                                invite_step2 := Body{ body: "2 — They open it in GhalBol (or install from Play / Microsoft Store / Linux first)." }
                                 invite_step3 := Body{ body: "3 — When both are reachable, chat and calls connect." }
                             }
 
                             platforms := BandAlt{
                                 plat_eyebrow := Eyebrow{ body: "GhalBol · Platforms" }
-                                plat_title := Subhead{ body: "Android and Linux today" }
+                                plat_title := Subhead{ body: "Android, Windows, Linux" }
                                 plat_cards := View{
                                     width: Fill height: Fit
                                     flow: Right
@@ -667,6 +669,11 @@ script_mod! {
                                         plat_android_title := CardTitle{ body: "Android" }
                                         plat_android_body := Body{ body: "Install GhalBol from Play. Verified App Links open invites straight into the app when possible." }
                                         cta_open_play := PrimaryBtn{ text: "Open Play Store" }
+                                    }
+                                    plat_windows := Panel{
+                                        plat_windows_title := CardTitle{ body: "Windows" }
+                                        plat_windows_body := Body{ body: "Install the app" }
+                                        cta_microsoft_store := PrimaryBtn{ text: "Microsoft Store" }
                                     }
                                     plat_linux := Panel{
                                         plat_linux_title := CardTitle{ body: "Linux x86_64" }
@@ -701,6 +708,7 @@ script_mod! {
                                     spacing: 10.
                                     wrap_spacing: 8.
                                     foot_play := GhostBtn{ text: "Play" }
+                                    foot_windows := GhostBtn{ text: "Windows" }
                                     foot_linux := GhostBtn{ text: "Linux" }
                                     foot_gotigin := GhostBtn{ text: "gotigin.com" }
                                 }

@@ -204,6 +204,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 |-----|------|
 | `/` | Home (Makepad) — Play Store + **Download for Linux** |
 | `/download/linux` | Linux instructions + link to the tarball |
+| `/download/windows` | Redirect to the Microsoft Store page |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
 | `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed copies compare it with their own once a day |
 | `/connect/<public-key-hex>` | Invite handoff: get the app, then open the invitation ([behaviour](#invite-link-behaviour)) |

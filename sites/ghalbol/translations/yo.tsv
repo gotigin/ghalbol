@@ -33,13 +33,15 @@ cta_linux_dl	Ìgbàsílẹ̀ Linux
 invite_eyebrow	GhalBol · Àwọn ìpè
 invite_band_title	Ṣàwárí lẹ́ẹ̀kan. Sopọ̀ nígbà tí o bá wà lórí ayélujára.
 invite_step1	Pín ìtọ́kasí rẹ https://ghalbol.com/connect/… tàbí QR láti inú Ìpè nínú GhalBol.
-invite_step2	Wọ́n ń ṣí i nínú GhalBol (tàbí wọ́n kọ́kọ́ fi sórí ẹ̀rọ láti Play / Linux).
+invite_step2	Wọ́n ń ṣí i nínú GhalBol (tàbí wọ́n kọ́kọ́ fi sórí ẹ̀rọ láti Play / Windows/Linux).
 invite_step3	Nígbà tí àwọn méjèèjì bá ṣe é dé, ìjíròrò àti ìpè ń sopọ̀.
 plat_eyebrow	GhalBol · Àwọn pẹpẹ
-plat_title	Lónìí Android àti Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Fi GhalBol sórí ẹ̀rọ láti Play. Àwọn App Links tí a jẹ́rìí ń ṣí àwọn ìpè tààrà nínú áàpù nígbà tí ó bá ṣeé ṣe.
 cta_open_play	Ṣí Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Yọ àkójọpọ̀ ìtẹ̀jáde, lẹ́yìn náà ./install.sh (fún olùlò kọ̀ọ̀kan) tàbí ./run.sh láti gbìyànjú ní ibẹ̀.
 names_eyebrow	Àwọn orúkọ
@@ -54,7 +56,7 @@ invite_h1	Darapọ̀ mọ́ GhalBol
 invite_plain	Fi sórí ẹ̀rọ láì fi ìpè yìí han Google Play
 invite_come_back	Padà sí ojú ìwé yìí kí o sì ṣí ìpè náà.
 invite_again	Padà sí ìfọ̀rọ̀wérọ̀ náà kí o tún tẹ ìpè náà, tàbí kí o ṣe àwòkọ ìtọ́kasí náà kí o sì lẹ̀ ẹ́ mọ́ GhalBol lábẹ́ “Darapọ̀”.
-invite_not_here	GhalBol kò tíì ṣiṣẹ́ lórí ẹ̀rọ yìí. Ṣí ìpè yìí lórí fóònù Android tàbí kọ̀ǹpútà Linux.
+invite_not_here	GhalBol kò tíì ṣiṣẹ́ lórí ẹ̀rọ yìí. Ṣí ìpè yìí lórí fóònù Android tàbí kọ̀ǹpútà Windows/Linux.
 invite_open	Ṣí nínú GhalBol
 copy_web	Ṣe àwòkọ ìtọ́kasí wẹ́ẹ̀bù
 invite_install	Fi áàpù sórí ẹ̀rọ

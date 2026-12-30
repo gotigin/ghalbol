@@ -33,13 +33,15 @@ cta_linux_dl	Linux డౌన్‌లోడ్
 invite_eyebrow	GhalBol · ఆహ్వానాలు
 invite_band_title	ఒకసారి స్కాన్. ఆన్‌లైన్‌లో ఉన్నప్పుడు కలవండి.
 invite_step1	GhalBolలో ఆహ్వానం నుండి మీ https://ghalbol.com/connect/… లింక్ లేదా QRను పంచుకోండి.
-invite_step2	వారు దాన్ని GhalBolలో తెరుస్తారు (లేదా ముందు Play / Linux నుండి ఇన్‌స్టాల్ చేస్తారు).
+invite_step2	వారు దాన్ని GhalBolలో తెరుస్తారు (లేదా ముందు Play / Windows/Linux నుండి ఇన్‌స్టాల్ చేస్తారు).
 invite_step3	ఇద్దరూ అందుబాటులో ఉంటే చాట్ మరియు కాల్‌లు కలుస్తాయి.
 plat_eyebrow	GhalBol · వేదికలు
-plat_title	ఈరోజు Android మరియు Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play నుండి GhalBol ఇన్‌స్టాల్ చేయండి. ధృవీకరించిన App Links వీలైతే ఆహ్వానాలను నేరుగా యాప్‌లో తెరుస్తాయి.
 cta_open_play	Play స్టోర్ తెరవండి
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	విడుదల ఆర్కైవ్‌ను విప్పి, తర్వాత ./install.sh (వినియోగదారుకు) లేదా అక్కడే ప్రయత్నించేందుకు ./run.sh.
 names_eyebrow	పేర్లు
@@ -54,7 +56,7 @@ invite_h1	GhalBolలో చేరండి
 invite_plain	ఈ ఆహ్వానాన్ని Google Play కు చూపకుండా ఇన్‌స్టాల్ చేయండి
 invite_come_back	ఈ పేజీకి తిరిగి వచ్చి ఆహ్వానాన్ని తెరవండి.
 invite_again	చాట్‌కు తిరిగి వెళ్లి ఆహ్వానాన్ని మళ్లీ తాకండి, లేదా లింక్‌ను కాపీ చేసి GhalBol లో “చేరండి” వద్ద అతికించండి.
-invite_not_here	GhalBol ఇంకా ఈ పరికరంలో పనిచేయదు. ఈ ఆహ్వానాన్ని Android ఫోన్‌లో లేదా Linux కంప్యూటర్‌లో తెరవండి.
+invite_not_here	GhalBol ఇంకా ఈ పరికరంలో పనిచేయదు. ఈ ఆహ్వానాన్ని Android ఫోన్‌లో లేదా Windows/Linux కంప్యూటర్‌లో తెరవండి.
 invite_open	GhalBolలో తెరవండి
 copy_web	వెబ్ లింక్ కాపీ
 invite_install	యాప్ ఇన్‌స్టాల్ చేయండి

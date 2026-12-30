@@ -33,13 +33,15 @@ cta_linux_dl	د Linux ښکته کول
 invite_eyebrow	GhalBol · بلنې
 invite_band_title	یو ځل سکین کړئ. کله چې آنلاین شئ ونښلئ.
 invite_step1	خپل https://ghalbol.com/connect/… لینک یا QR د GhalBol په بلنه کې شریک کړئ.
-invite_step2	هغوی یې په GhalBol کې پرانیزي (یا لومړی له Play / Linux نصبوي).
+invite_step2	هغوی یې په GhalBol کې پرانیزي (یا لومړی له Play / Windows/Linux نصبوي).
 invite_step3	کله چې دواړه د رسېدو وړ وي، خبرې او زنګونه نښلي.
 plat_eyebrow	GhalBol · پلیټفارمونه
-plat_title	نن Android او Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	GhalBol له Play نصب کړئ. تایید شوي App Links بلنې کله چې ممکن وي مستقیم اپلیکیشن ته پرانیزي.
 cta_open_play	Play Store پرانیزئ
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	د خپرونې آرشیف وباسئ، بیا ./install.sh (هر کارن) یا ./run.sh چې په ځای یې وازمویئ.
 names_eyebrow	نومونه
@@ -54,7 +56,7 @@ invite_h1	پر GhalBol یوځای شئ
 invite_plain	دا بلنه Google Play ته له ښودلو پرته نصب کړئ
 invite_come_back	دې پاڼې ته بېرته راشئ او بلنه پرانیزئ.
 invite_again	چټ ته بېرته لاړ شئ او پر بلنه بیا کېکاږئ، یا لینک کاپي کړئ او په GhalBol کې یې په “ګډون وکړئ” کې پیسټ کړئ.
-invite_not_here	GhalBol لا په دې وسیله کار نه کوي. دا بلنه په Android ټلیفون یا Linux کمپیوټر کې پرانیزئ.
+invite_not_here	GhalBol لا په دې وسیله کار نه کوي. دا بلنه په Android ټلیفون یا Windows/Linux کمپیوټر کې پرانیزئ.
 invite_open	په GhalBol کې پرانیزئ
 copy_web	ویب لینک کاپي کړئ
 invite_install	اپلیکیشن نصب کړئ

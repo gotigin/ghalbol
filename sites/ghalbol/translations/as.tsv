@@ -33,13 +33,15 @@ cta_linux_dl	Linux ডাউনলোড
 invite_eyebrow	GhalBol · নিমন্ত্ৰণ
 invite_band_title	এবাৰ স্কেন কৰক. অনলাইন হ'লে সংযোগ কৰক.
 invite_step1	GhalBol ৰ নিমন্ত্ৰণৰ পৰা https://ghalbol.com/connect/… লিংক বা QR বিতৰণ কৰক.
-invite_step2	সিহঁতে GhalBol ত খোলে (বা প্ৰথমে Play / Linux ৰ পৰা ইনষ্টল কৰে).
+invite_step2	সিহঁতে GhalBol ত খোলে (বা প্ৰথমে Play / Windows/Linux ৰ পৰা ইনষ্টল কৰে).
 invite_step3	দুয়ো গৈ পালে কথা আৰু কল সংযোগ হয়.
 plat_eyebrow	GhalBol · মঞ্চ
-plat_title	আজি Android আৰু Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play ৰ পৰা GhalBol ইনষ্টল কৰক. পৰীক্ষিত App Links এ নিমন্ত্ৰণ সম্ভৱ হ'লে পোনপটীয়াকৈ এপত খোলে.
 cta_open_play	Play Store খোলক
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ৰিলিজ আৰ্কাইভ উলিয়াই, তাৰ পাছত ./install.sh (প্ৰতি ব্যৱহাৰকাৰীৰ বাবে) বা ঠাইতে চেষ্টাৰ বাবে ./run.sh.
 names_eyebrow	নাম
@@ -54,7 +56,7 @@ invite_h1	GhalBol ত যোগ দিয়ক
 invite_plain	এই নিমন্ত্ৰণ Google Play ক নেদেখুৱাকৈ ইনষ্টল কৰক
 invite_come_back	এই পৃষ্ঠালৈ ঘূৰি আহি নিমন্ত্ৰণখন খোলক.
 invite_again	চেটলৈ ঘূৰি গৈ নিমন্ত্ৰণখন আকৌ টিপক, বা লিংকটো কপি কৰি GhalBol ৰ “যোগ দিয়ক” ত পেষ্ট কৰক.
-invite_not_here	GhalBol এতিয়াও এই ডিভাইচত নচলে. এই নিমন্ত্ৰণ Android ফোন বা Linux কম্পিউটাৰত খোলক.
+invite_not_here	GhalBol এতিয়াও এই ডিভাইচত নচলে. এই নিমন্ত্ৰণ Android ফোন বা Windows/Linux কম্পিউটাৰত খোলক.
 invite_open	GhalBol ত খোলক
 copy_web	ৱেব লিংক কপি কৰক
 invite_install	এপ ইনষ্টল কৰক

@@ -33,13 +33,15 @@ cta_linux_dl	لینکس ڈاؤن لوڈ
 invite_eyebrow	GhalBol · دعوتیں
 invite_band_title	ایک بار اسکین کریں۔ آن لائن ہوں تو جڑیں۔
 invite_step1	GhalBol میں Invite سے اپنا https://ghalbol.com/connect/… لنک یا QR شیئر کریں۔
-invite_step2	وہ اسے GhalBol میں کھولتے ہیں (یا پہلے Play / لینکس سے انسٹال کرتے ہیں)۔
+invite_step2	وہ اسے GhalBol میں کھولتے ہیں (یا پہلے Play / ونڈوز / لینکس سے انسٹال کرتے ہیں)۔
 invite_step3	جب دونوں پہنچ میں ہوں، گفتگو اور کالیں جڑتی ہیں۔
 plat_eyebrow	GhalBol · پلیٹ فارم
-plat_title	آج Android اور لینکس
+plat_title	Android، ونڈوز، لینکس
 plat_android	اینڈروئیڈ
 plat_android_body	Play سے GhalBol انسٹال کریں۔ تصدیق شدہ App Links ممکن ہو تو دعوتیں سیدھے ایپ میں کھولتے ہیں۔
 cta_open_play	پلے اسٹور کھولیں
+plat_windows	ونڈوز
+cta_microsoft_store	مائیکروسافٹ اسٹور
 plat_linux	لینکس x86_64
 plat_linux_body	ریلیز آرکائیو نکالیں، پھر ./install.sh (فی صارف) یا وہیں آزمانے کے لیے ./run.sh چلائیں۔
 names_eyebrow	نام
@@ -54,7 +56,7 @@ invite_h1	GhalBol پر شامل ہوں
 invite_plain	یہ دعوت Google Play کو دکھائے بغیر انسٹال کریں
 invite_come_back	اس صفحے پر واپس آئیں اور دعوت کھولیں۔
 invite_again	چیٹ میں واپس جا کر دعوت پر دوبارہ ٹیپ کریں، یا لنک کاپی کر کے GhalBol میں “شامل ہوں” میں پیسٹ کریں۔
-invite_not_here	GhalBol ابھی اس ڈیوائس پر نہیں چلتا۔ یہ دعوت کسی Android فون یا Linux کمپیوٹر پر کھولیں۔
+invite_not_here	GhalBol ابھی اس ڈیوائس پر نہیں چلتا۔ یہ دعوت کسی Android فون یا Windows/Linux کمپیوٹر پر کھولیں۔
 invite_open	GhalBol میں کھولیں
 copy_web	ویب لنک کاپی کریں
 invite_install	ایپ انسٹال کریں

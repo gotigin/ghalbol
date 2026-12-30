@@ -164,10 +164,11 @@ One-time: `npm i -g firebase-tools && firebase login`.
 
 | URL | Page |
 | --- | --- |
-| `/` | Home — Play Store + Linux download |
+| `/` | Home — Google Play, Microsoft Store, Linux |
 | `/download/linux` | Linux instructions + tarball link |
+| `/download/windows` | Goes to the Microsoft Store page (a redirect in `firebase.json`; not in the local preview) |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file when present |
-| `/connect/<public-key-hex>` | Invite handoff: get the app, then open the invitation |
+| `/connect/<public-key-hex>` | Invite handoff: get the app (Google Play, Microsoft Store or Linux, by the device), then open the invitation |
 | `/privacy` | Privacy (mirrors `docs/PRIVACY_POLICY.md`) |
 | `/terms` | Terms (`docs/legal/TERMS.md`) |
 | `/licences` | Open-source licences; the text file is copied from the app's resources |

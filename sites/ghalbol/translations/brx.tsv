@@ -33,13 +33,15 @@ cta_linux_dl	Linux डाउनलोड
 invite_eyebrow	GhalBol · बोसोन
 invite_band_title	मोनसे स्क्यान खालाम. अनलाइन जायोब्ला फोनांजाब.
 invite_step1	GhalBol नि बोसोननिफ्राय https://ghalbol.com/connect/… लिंक एबा QR रान.
-invite_step2	बिसोर GhalBol आव खुलियो (एबा गिबि Play / Linux निफ्राय इन्स्टल खालामो).
+invite_step2	बिसोर GhalBol आव खुलियो (एबा गिबि Play / Windows/Linux निफ्राय इन्स्टल खालामो).
 invite_step3	मोननैयै सौहै जाथावनाय समाव राव आरो कल फोनांजाबो.
 plat_eyebrow	GhalBol · मञ्च
-plat_title	दिनै Android आरो Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play निफ्राय GhalBol इन्स्टल खालाम. नायबिजिरनाय App Links बोसोनखौ जाथावनाय समाव एपआव खुलि होयो.
 cta_open_play	Play Store खुलि
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	रिलिज आर्काइभ निकाल, उनाव ./install.sh (गासै बाहायग्रा नि थाखाय) एबा जायगायाव नाजावनायनि थाखाय ./run.sh.
 names_eyebrow	मुंफोर
@@ -54,7 +56,7 @@ invite_h1	GhalBol आव फोनांजाब
 invite_plain	बे बोसोनखौ Google Play नो दिन्थियालासे इनस्टल खालाम
 invite_come_back	बे बिलाइआव थांफिन आरो बोसोनखौ खेव.
 invite_again	चेटआव थांफिननानै बोसोनखौ फिन नार, एबा लिंकखौ कपि खालामनानै GhalBol नि “फोनांजाब” आव पेस्ट खालाम.
-invite_not_here	GhalBol आ दासिमबो बे डिभाइसआव सोलिया. बे बोसोनखौ Android फन एबा Linux कम्पिउटारआव खेव.
+invite_not_here	GhalBol आ दासिमबो बे डिभाइसआव सोलिया. बे बोसोनखौ Android फन एबा Windows/Linux कम्पिउटारआव खेव.
 invite_open	GhalBol आव खुलि
 copy_web	वेब लिंक कपि खालाम
 invite_install	एप इन्स्टल खालाम

@@ -33,13 +33,15 @@ cta_linux_dl	Linux ᱰᱟᱩᱱᱞᱚᱰ
 invite_eyebrow	GhalBol · ᱱᱮᱶᱛᱟ ᱠᱚ
 invite_band_title	ᱢᱤᱫ ᱫᱷᱟᱣ ᱥᱠᱮᱱ ᱢᱮ. ᱚᱱᱞᱟᱭᱤᱱ ᱨᱮ ᱡᱚᱲᱟᱣ ᱢᱮ.
 invite_step1	GhalBol ᱱᱮᱶᱛᱟ ᱠᱷᱚᱱ ᱟᱢᱟᱜ https://ghalbol.com/connect/… ᱞᱤᱝᱠ ᱥᱮ QR ᱦᱟᱹᱴᱤᱧ ᱢᱮ.
-invite_step2	ᱩᱱᱠᱩ GhalBol ᱨᱮ ᱡᱷᱤᱡᱟ (ᱥᱮ ᱢᱟᱬᱟᱝ Play / Linux ᱠᱷᱚᱱ ᱤᱱᱥᱴᱚᱞᱟ).
+invite_step2	ᱩᱱᱠᱩ GhalBol ᱨᱮ ᱡᱷᱤᱡᱟ (ᱥᱮ ᱢᱟᱬᱟᱝ Play / Windows/Linux ᱠᱷᱚᱱ ᱤᱱᱥᱴᱚᱞᱟ).
 invite_step3	ᱵᱟᱱᱟᱨ ᱥᱮᱴᱮᱨ ᱫᱟᱲᱮ ᱨᱮ ᱠᱟᱛᱷᱟ ᱟᱨ ᱠᱚᱞ ᱡᱚᱲᱟᱣᱜᱼᱟ.
 plat_eyebrow	GhalBol · ᱯᱞᱮᱴᱯᱷᱚᱨᱢ
-plat_title	ᱛᱮᱦᱮᱧ Android ᱟᱨ Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Play ᱠᱷᱚᱱ GhalBol ᱤᱱᱥᱴᱚᱞ ᱢᱮ. ᱥᱟᱹᱵᱤᱛ App Links ᱱᱮᱶᱛᱟ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱨᱮ ᱥᱟᱹᱫᱷᱟ ᱮᱯ ᱨᱮ ᱡᱷᱤᱡᱟ.
 cta_open_play	Play Store ᱡᱷᱤᱡ ᱢᱮ
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ᱩᱪᱷᱟᱹᱱ ᱟᱨᱠᱟᱭᱤᱵᱽ ᱚᱰᱚᱠ ᱢᱮ, ᱛᱟᱭᱚᱢ ./install.sh (ᱡᱚᱛᱚ ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ) ᱥᱮ ᱡᱟᱭᱜᱟ ᱨᱮ ᱪᱮᱥᱴᱟ ᱞᱟᱹᱜᱤᱫ ./run.sh.
 names_eyebrow	ᱧᱩᱛᱩᱢ ᱠᱚ
@@ -54,7 +56,7 @@ invite_h1	GhalBol ᱨᱮ ᱡᱚᱲᱟᱣ ᱢᱮ
 invite_plain	ᱱᱚᱶᱟ ᱱᱮᱶᱛᱟ Google Play ᱵᱟᱝ ᱩᱫᱩᱜ ᱠᱟᱛᱮ ᱤᱱᱥᱴᱚᱞ ᱢᱮ
 invite_come_back	ᱱᱚᱶᱟ ᱥᱟᱦᱴᱟ ᱛᱮ ᱨᱩᱣᱟᱹᱲ ᱦᱤᱡᱩᱜ ᱢᱮ ᱟᱨ ᱱᱮᱶᱛᱟ ᱡᱷᱤᱡ ᱢᱮ.
 invite_again	ᱪᱮᱴ ᱛᱮ ᱨᱩᱣᱟᱹᱲ ᱠᱟᱛᱮ ᱱᱮᱶᱛᱟ ᱟᱨᱦᱚᱸ ᱚᱛᱟᱭ ᱢᱮ, ᱵᱟᱝᱠᱷᱟᱱ ᱞᱤᱝᱠ ᱱᱚᱠᱚᱞ ᱠᱟᱛᱮ GhalBol ᱨᱮ “ᱡᱚᱲᱟᱣᱚᱜ ᱢᱮ” ᱨᱮ ᱞᱟᱴᱷᱟᱭ ᱢᱮ.
-invite_not_here	GhalBol ᱱᱤᱛᱚᱜ ᱦᱟᱹᱵᱤᱡ ᱱᱚᱶᱟ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱵᱟᱭ ᱪᱟᱞᱟᱜᱼᱟ. ᱱᱚᱶᱟ ᱱᱮᱶᱛᱟ Android ᱯᱷᱚᱱ ᱵᱟᱝᱠᱷᱟᱱ Linux ᱠᱚᱢᱯᱤᱣᱴᱚᱨ ᱨᱮ ᱡᱷᱤᱡ ᱢᱮ.
+invite_not_here	GhalBol ᱱᱤᱛᱚᱜ ᱦᱟᱹᱵᱤᱡ ᱱᱚᱶᱟ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱵᱟᱭ ᱪᱟᱞᱟᱜᱼᱟ. ᱱᱚᱶᱟ ᱱᱮᱶᱛᱟ Android ᱯᱷᱚᱱ ᱵᱟᱝᱠᱷᱟᱱ Windows/Linux ᱠᱚᱢᱯᱤᱣᱴᱚᱨ ᱨᱮ ᱡᱷᱤᱡ ᱢᱮ.
 invite_open	GhalBol ᱨᱮ ᱡᱷᱤᱡ ᱢᱮ
 copy_web	ᱣᱮᱵᱽ ᱞᱤᱝᱠ ᱱᱚᱠᱚᱞ ᱢᱮ
 invite_install	ᱮᱯ ᱤᱱᱥᱴᱚᱞ ᱢᱮ

@@ -33,13 +33,15 @@ cta_linux_dl	Upakuaji wa Linux
 invite_eyebrow	GhalBol · Mialiko
 invite_band_title	Changanua mara moja. Ungana ukiwa mtandaoni.
 invite_step1	Shiriki kiungo chako https://ghalbol.com/connect/… au QR kutoka Alika ndani ya GhalBol.
-invite_step2	Wao hukifungua ndani ya GhalBol (au kusakinisha kwanza kutoka Play au Linux).
+invite_step2	Wao hukifungua ndani ya GhalBol (au kusakinisha kwanza kutoka Play au Windows/Linux).
 invite_step3	Wote wawili wanapofikika, soga na simu huungana.
 plat_eyebrow	GhalBol · Majukwaa
-plat_title	Leo Android na Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Sakinisha GhalBol kutoka Play. App Links zilizothibitishwa hufungua mialiko moja kwa moja kwenye programu inapowezekana.
 cta_open_play	Fungua Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Fungua kumbukumbu ya toleo, kisha ./install.sh (kwa kila mtumiaji) au ./run.sh ili kujaribu papo hapo.
 names_eyebrow	Majina
@@ -54,7 +56,7 @@ invite_h1	Jiunge kwenye GhalBol
 invite_plain	Sakinisha bila kuonyesha Google Play mwaliko huu
 invite_come_back	Rudi kwenye ukurasa huu na ufungue mwaliko.
 invite_again	Rudi kwenye gumzo na uguse mwaliko tena, au nakili kiungo na ukibandike katika GhalBol chini ya “Jiunge”.
-invite_not_here	GhalBol bado haifanyi kazi kwenye kifaa hiki. Fungua mwaliko huu kwenye simu ya Android au kompyuta ya Linux.
+invite_not_here	GhalBol bado haifanyi kazi kwenye kifaa hiki. Fungua mwaliko huu kwenye simu ya Android au kompyuta ya Windows/Linux.
 invite_open	Fungua kwenye GhalBol
 copy_web	Nakili kiungo cha wavuti
 invite_install	Sakinisha programu

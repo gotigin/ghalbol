@@ -33,13 +33,15 @@ cta_linux_dl	Fisintonana Linux
 invite_eyebrow	GhalBol · Fanasana
 invite_band_title	Scanina indray mandeha. Mifandraisa rehefa an-tserasera ianao.
 invite_step1	Zarao ny rohy https://ghalbol.com/connect/… na ny QR avy amin'ny Fanasana ao amin'ny GhalBol.
-invite_step2	Sokafan'izy ireo ao amin'ny GhalBol izany (na apetrany aloha avy amin'ny Play / Linux).
+invite_step2	Sokafan'izy ireo ao amin'ny GhalBol izany (na apetrany aloha avy amin'ny Play / Windows/Linux).
 invite_step3	Rehefa tratra izy roa, mifandray ny resaka sy ny antso.
 plat_eyebrow	GhalBol · Lampihazo
-plat_title	Android sy Linux anio
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Apetraho ny GhalBol avy amin'ny Play. Ny App Links voamarina dia manokatra ny fanasana mivantana ao amin'ny fampiharana rehefa azo atao.
 cta_open_play	Sokafy ny Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Esory ny tahirin-kevitra famoahana, avy eo ./install.sh (isan'ny mpampiasa) na ./run.sh hizaha toerana.
 names_eyebrow	Anarana
@@ -54,7 +56,7 @@ invite_h1	Midira ao amin'ny GhalBol
 invite_plain	Apetraho nefa aza aseho amin'ny Google Play ity fanasana ity
 invite_come_back	Miverena amin'ity pejy ity ary sokafy ny fanasana.
 invite_again	Miverena amin'ny resaka ary tsindrio indray ny fanasana, na adikao ny rohy ary apetaho ao amin'ny GhalBol eo ambanin'ny “Hiditra”.
-invite_not_here	Mbola tsy mandeha amin'ity fitaovana ity ny GhalBol. Sokafy amin'ny finday Android na solosaina Linux ity fanasana ity.
+invite_not_here	Mbola tsy mandeha amin'ity fitaovana ity ny GhalBol. Sokafy amin'ny finday Android na solosaina Windows/Linux ity fanasana ity.
 invite_open	Sokafy ao amin'ny GhalBol
 copy_web	Adikao ny rohy tranonkala
 invite_install	Apetraho ny fampiharana

@@ -33,13 +33,15 @@ cta_linux_dl	Linux ներբեռնում
 invite_eyebrow	GhalBol · Հրավերներ
 invite_band_title	Սկանավորեք մեկ անգամ. Միացեք, երբ առցանց եք.
 invite_step1	Կիսվեք ձեր https://ghalbol.com/connect/… հղումով կամ QR-ով GhalBol-ի Հրավերից.
-invite_step2	Նրանք այն բացում են GhalBol-ում (կամ նախ տեղադրում են Play-ից / Linux-ից).
+invite_step2	Նրանք այն բացում են GhalBol-ում (կամ նախ տեղադրում են Play-ից / Windows/Linux-ից).
 invite_step3	Երբ երկուսն էլ հասանելի են, զրույցն ու զանգերը միանում են.
 plat_eyebrow	GhalBol · Հարթակներ
-plat_title	Այսօր Android և Linux
+plat_title	Android, Windows, Linux
 plat_android	Android
 plat_android_body	Տեղադրեք GhalBol-ը Play-ից. Հաստատված App Links-ը հնարավորության դեպքում հրավերները բացում է ուղիղ հավելվածում.
 cta_open_play	Բացել Play Store
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Հանեք թողարկման արխիվը, ապա ./install.sh (յուրաքանչյուր օգտատիրոջ) կամ ./run.sh՝ տեղում փորձելու համար.
 names_eyebrow	Անուններ
@@ -54,7 +56,7 @@ invite_h1	Միանալ GhalBol-ում
 invite_plain	Տեղադրել՝ առանց այս հրավերը Google Play-ին ցույց տալու
 invite_come_back	Վերադարձեք այս էջ և բացեք հրավերը.
 invite_again	Վերադարձեք զրույց և կրկին հպեք հրավերին, կամ պատճենեք հղումը և տեղադրեք այն GhalBol-ում՝ “Միանալ” բաժնում.
-invite_not_here	GhalBol-ը դեռ չի աշխատում այս սարքում. Բացեք այս հրավերը Android հեռախոսով կամ Linux համակարգչով.
+invite_not_here	GhalBol-ը դեռ չի աշխատում այս սարքում. Բացեք այս հրավերը Android հեռախոսով կամ Windows/Linux համակարգչով.
 invite_open	Բացել GhalBol-ում
 copy_web	Պատճենել վեբ հղումը
 invite_install	Տեղադրել հավելվածը
