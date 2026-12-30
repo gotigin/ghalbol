@@ -31,6 +31,8 @@ MAKEPAD_TEXT_PATCHES=(
   read_only_text_whole
   # No thin coloured lines around an emoji once many different ones have been shown.
   color_glyph_clean_edge
+  # Letters and emoji stay whole when many different ones are on one screen.
+  full_glyph_atlas
   # Looking for a missing value does not stop the app because its hint cuts a letter in two.
   script_hint_whole_letters
   # Not text: a click on a notice brings the window to the front (Linux, Wayland and X11).

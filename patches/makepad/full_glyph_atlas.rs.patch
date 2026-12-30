@@ -1,0 +1,319 @@
+diff --git a/draw/src/cx_draw.rs b/draw/src/cx_draw.rs
+index db4d839a..bae734ea 100644
+--- a/draw/src/cx_draw.rs
++++ b/draw/src/cx_draw.rs
+@@ -76,6 +76,7 @@ pub fn new(cx: &'a mut Cx, draw_event: &'a DrawEvent) -> Self {
+         cx.redraw_id += 1;
+         let fonts = cx.get_global::<Rc<RefCell<Fonts>>>().clone();
+         fonts.borrow_mut().prepare_atlases_if_needed(cx);
++        fonts.borrow_mut().empty_full_atlas(draw_event);
+         let nav_tree_rc = cx.get_global::<CxNavTreeRc>().clone();
+         let mut scratch = cx.global::<CxDrawScratchPool>().0.pop().unwrap_or_default();
+         scratch.pass_stack.reserve(16);
+diff --git a/draw/src/text/fonts.rs b/draw/src/text/fonts.rs
+index 2f8d81f5..9896b17a 100644
+--- a/draw/src/text/fonts.rs
++++ b/draw/src/text/fonts.rs
+@@ -64,6 +64,9 @@ pub struct Fonts {
+     lazy_font_requests: LazyFontRequests,
+     missing_font_paths: FxHashSet<String>,
+     needs_prepare_atlases: bool,
++    /// Time of the last draw event, and whether it began with an empty atlas.
++    last_draw: Option<f64>,
++    began_empty: bool,
+     atlas_texture: Texture,
+     slug_atlas: SlugAtlas,
+     slug_min_dpxs_per_em: f32,
+@@ -121,6 +124,8 @@ pub fn new(cx: &mut Cx, settings: layouter::Settings) -> Self {
+             lazy_font_requests: Default::default(),
+             missing_font_paths: FxHashSet::default(),
+             needs_prepare_atlases: false,
++            last_draw: None,
++            began_empty: false,
+             atlas_texture: Texture::new_with_format(
+                 cx,
+                 TextureFormat::VecBGRAu8_32 {
+@@ -321,12 +326,6 @@ pub fn prepare_textures(&mut self, cx: &mut Cx) -> bool {
+         assert!(!self.needs_prepare_atlases);
+         // Frame boundary for the layout cache's working-set protection.
+         self.layouter.advance_cache_generation();
+-        let mut rasterizer = self.layouter.rasterizer().borrow_mut();
+-        if rasterizer.color_atlas_mut().reset_if_needed() {
+-            rasterizer.on_atlas_reset();
+-            return false;
+-        }
+-        drop(rasterizer);
+         // Same idea for the append-only slug glyph atlas: if it grew past its cap, clear it
+         // here (before any upload below) and force a full redraw so every slug glyph rebuilds
+         // into the fresh atlas. Returning false leaves the existing slug textures intact for
+@@ -345,7 +344,9 @@ pub fn prepare_textures(&mut self, cx: &mut Cx) -> bool {
+         }
+         self.prepare_atlas_texture(cx);
+         self.needs_prepare_atlases = true;
+-        true
++        // What found no room is missing in this frame. All else is where this frame looks for it,
++        // so the atlas is emptied only when the next one begins (`empty_full_atlas`).
++        !self.layouter.rasterizer().borrow().color_atlas().needs_reset()
+     }
+ 
+     fn prepare_atlas_texture(&mut self, cx: &mut Cx) {
+@@ -370,6 +371,25 @@ pub fn prepare_atlases_if_needed(&mut self, cx: &mut Cx) {
+         self.needs_prepare_atlases = false;
+     }
+ 
++    /// Call as a frame begins. A full atlas is emptied only for a frame that draws everything
++    /// again, and once per draw event, which can draw several windows.
++    pub fn empty_full_atlas(&mut self, event: &DrawEvent) {
++        if self.last_draw == Some(event.time) {
++            return;
++        }
++        self.last_draw = Some(event.time);
++        let mut rasterizer = self.layouter.rasterizer().borrow_mut();
++        let full = event.redraw_all && rasterizer.color_atlas_mut().reset_if_needed();
++        if full {
++            // Without this a screen that does not fit would never be complete.
++            if self.began_empty {
++                rasterizer.use_less_room();
++            }
++            rasterizer.on_atlas_reset();
++        }
++        self.began_empty = full;
++    }
++
+     fn prepare_atlas(&mut self, cx: &mut Cx) {
+         let mut rasterizer = self.layouter.rasterizer().borrow_mut();
+         let pixels = self.atlas_texture.take_vec_u32(cx);
+@@ -425,10 +445,51 @@ fn u32_vec_into_bgra(vec: Vec<u32>) -> Vec<Bgra> {
+ mod tests {
+     use super::LazyFontRequests;
+     use crate::{
+-        makepad_platform::LazyFontFamily,
+-        text::font_family::FontFamilyId,
++        cx_draw::CxDraw,
++        makepad_platform::{Cx, DrawEvent, LazyFontFamily, SharedBytes},
++        text::{font::Font, font_face::FontFace, font_family::FontFamilyId},
+     };
+ 
++    /// A page of emoji on a tablet or a large window needs more room than the atlas has.
++    #[test]
++    fn a_screen_with_too_many_emoji_is_soon_complete_and_stays_so() {
++        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../widgets/resources/NotoColorEmoji.ttf");
++        let data = SharedBytes::from_file_mmap_or_read(path).expect("font bytes should load");
++        let mut cx = Cx::new(Box::new(|_, _| {}));
++        CxDraw::lazy_construct_fonts(&mut cx);
++        let mut font: Option<Font> = None;
++        let mut glyphs = Vec::new();
++        let mut complete = Vec::new();
++        for frame in 1..=12 {
++            let event = DrawEvent { redraw_all: true, time: frame as f64, ..Default::default() };
++            let draw = CxDraw::new(&mut cx, &event);
++            let fonts = draw.fonts.clone();
++            let font = font.get_or_insert_with(|| {
++                let face = FontFace::from_data_and_index(data.clone(), 0).unwrap();
++                Font::new(1.into(), fonts.borrow().rasterizer().clone(), face, 0.0, 0.0)
++            });
++            if glyphs.is_empty() {
++                glyphs = font.with_ttf_parser_face(|face| {
++                    ('\u{1f300}'..='\u{1f6ff}').filter_map(|c| face.glyph_index(c)).map(|g| g.0).collect()
++                });
++                glyphs.truncate(500);
++                assert_eq!(glyphs.len(), 500);
++            }
++            let places: Vec<_> = glyphs
++                .iter()
++                .map(|glyph| font.rasterize_glyph(*glyph, 80.0).map(|it| it.atlas_image_bounds))
++                .collect();
++            drop(draw);
++            // This frame is painted now: what it shows must still be where it was put.
++            for (glyph, place) in glyphs.iter().zip(&places).filter(|(_, place)| place.is_some()) {
++                assert_eq!(font.rasterize_glyph(*glyph, 80.0).map(|it| it.atlas_image_bounds), *place);
++            }
++            complete.push(places.iter().all(|place| place.is_some()));
++        }
++        assert!(!complete[0], "the first frame should not fit, or this tests nothing");
++        assert!(complete[6..].iter().all(|it| *it), "{complete:?}");
++    }
++
+     #[test]
+     fn glyph_miss_requests_each_lazy_family_once() {
+         let family_id: FontFamilyId = 0xFA17_u64.into();
+diff --git a/draw/src/text/rasterizer.rs b/draw/src/text/rasterizer.rs
+index aece95b8..ed5d06da 100644
+--- a/draw/src/text/rasterizer.rs
++++ b/draw/src/text/rasterizer.rs
+@@ -27,9 +27,28 @@ pub struct Rasterizer {
+     outline_msdf_failed: FxHashSet<GlyphImageKey>,
+     queued_msdf_jobs: Vec<QueuedMsdfJob>,
+     atlas_epoch: u64,
++    /// How many steps smaller than usual glyphs are kept, because one screen did not fit.
++    tight_steps: i32,
+ }
+ 
++/// Each step makes a color glyph this much smaller in the atlas.
++const SIZE_BUCKET_FACTOR: f32 = 1.25;
++const MAX_TIGHT_STEPS: i32 = 8;
++/// Letters stay as sharp as the screen for this many steps; color glyphs have pixels to spare.
++const TIGHT_STEPS_BEFORE_LETTERS: i32 = 2;
++
+ impl Rasterizer {
++    /// One screen alone needs more room than the atlas has.
++    pub(crate) fn use_less_room(&mut self) {
++        self.tight_steps = (self.tight_steps + 1).min(MAX_TIGHT_STEPS);
++    }
++
++    /// The SDF and MSDF paths must agree on this: the MSDF slot begins as a copy of the SDF.
++    fn outline_dpxs_per_em(&self, dpxs_per_em: f32) -> f32 {
++        let steps = (self.tight_steps - TIGHT_STEPS_BEFORE_LETTERS).max(0);
++        (dpxs_per_em / SIZE_BUCKET_FACTOR.powi(steps)).max(self.msdf_resolution.min_dpxs_per_em)
++    }
++
+     pub(crate) fn epoch(&self) -> u64 {
+         self.atlas_epoch
+     }
+@@ -94,6 +113,7 @@ pub fn new(settings: Settings) -> Self {
+             outline_msdf_failed: FxHashSet::default(),
+             queued_msdf_jobs: Vec::new(),
+             atlas_epoch: 0,
++            tight_steps: 0,
+         }
+     }
+ 
+@@ -206,13 +226,18 @@ fn allocate_sdf_slot(&mut self, key: GlyphImageKey) -> Option<(AtlasSlot, bool)>
+     }
+ 
+     fn allocate_shared_slot(&mut self, key: GlyphImageKey) -> Option<(AtlasSlot, bool)> {
++        let slot = self.allocate_shared_slot_if_room(key);
++        if slot.is_none() {
++            self.atlas.request_reset();
++        }
++        slot
++    }
++
++    fn allocate_shared_slot_if_room(&mut self, key: GlyphImageKey) -> Option<(AtlasSlot, bool)> {
+         if let Some(slot) = self.get_cached_slot(&key) {
+             return Some((slot, false));
+         }
+-        let Some(rect) = self.allocator.allocate_shared_slot(key.size) else {
+-            self.atlas.request_reset();
+-            return None;
+-        };
++        let rect = self.allocator.allocate_shared_slot(key.size)?;
+         let slot = AtlasSlot {
+             rect,
+             plane: AtlasPlane::R,
+@@ -327,7 +352,7 @@ fn rasterize_glyph_outline_sdf(
+             self.sdfer.settings().padding,
+             self.msdfer.settings().padding
+         );
+-        dpxs_per_em = dpxs_per_em.max(self.msdf_resolution.min_dpxs_per_em);
++        dpxs_per_em = self.outline_dpxs_per_em(dpxs_per_em);
+         let mut outline = None;
+         let bounds_in_ems = font.glyph_outline_bounds_in_ems(glyph_id, &mut outline)?;
+         let outline = outline.unwrap_or_else(|| font.glyph_outline_rc(glyph_id).unwrap());
+@@ -396,7 +421,8 @@ fn rasterize_glyph_outline_msdf(
+         if !is_msdf_complexity_acceptable(self.msdf_complexity, complexity) {
+             return self.rasterize_glyph_outline_sdf(font, glyph_id, dpxs_per_em);
+         }
+-        let dpxs_per_em = dpxs_per_em.max(self.msdf_resolution.min_dpxs_per_em);
++        let requested = dpxs_per_em;
++        let dpxs_per_em = self.outline_dpxs_per_em(requested);
+         let atlas_image_size = glyph_outline_image_size(bounds_in_ems.size, dpxs_per_em);
+         let atlas_image_padding = self.msdfer.settings().padding;
+         let key = GlyphImageKey {
+@@ -406,7 +432,7 @@ fn rasterize_glyph_outline_msdf(
+             kind: GlyphImageKind::OutlineMsdf,
+         };
+         if self.outline_msdf_failed.contains(&key) {
+-            return self.rasterize_glyph_outline_sdf(font, glyph_id, dpxs_per_em);
++            return self.rasterize_glyph_outline_sdf(font, glyph_id, requested);
+         }
+         if self.outline_msdf_ready.contains(&key) {
+             if let Some(slot) = self.get_cached_slot(&key) {
+@@ -423,13 +449,14 @@ fn rasterize_glyph_outline_msdf(
+             self.outline_msdf_ready.remove(&key);
+         }
+ 
+-        let sdf_glyph = self.rasterize_glyph_outline_sdf(font, glyph_id, dpxs_per_em)?;
++        let sdf_glyph = self.rasterize_glyph_outline_sdf(font, glyph_id, requested)?;
+         if self.outline_msdf_ready.contains(&key) || self.outline_msdf_pending.contains(&key) {
+             return Some(sdf_glyph);
+         }
+-        let (slot, allocated) = match self.allocate_shared_slot(key.clone()) {
+-            Some(slot) => slot,
+-            None => return Some(sdf_glyph),
++        // The SDF is drawn already: no reason to empty a full atlas for a finer one.
++        let Some((slot, allocated)) = self.allocate_shared_slot_if_room(key.clone()) else {
++            self.outline_msdf_failed.insert(key);
++            return Some(sdf_glyph);
+         };
+         if allocated {
+             self.seed_msdf_slot_from_sdf(slot, sdf_glyph);
+@@ -476,13 +503,13 @@ fn rasterize_glyph_raster_image(
+             // change re-decodes the full strike and allocates a fresh slot for every
+             // sub-pixel size step. Rounding up keeps at least the requested resolution,
+             // and the achieved-scale compensation below keeps the on-screen size exact.
+-            const SIZE_BUCKET_FACTOR: f32 = 1.25;
+             let scale = if scale > 0.0 && scale < 1.0 {
+                 let steps = ((1.0 / scale).ln() / SIZE_BUCKET_FACTOR.ln() + 1.0e-3).floor();
+                 (1.0 / SIZE_BUCKET_FACTOR.powf(steps)).min(1.0)
+             } else {
+                 scale
+             };
++            let scale = scale / SIZE_BUCKET_FACTOR.powi(self.tight_steps);
+             let target = if scale < 1.0 {
+                 Size::new(
+                     ((native.width as f32 * scale).round() as usize).max(1),
+@@ -993,3 +1020,53 @@ fn is_msdf_complexity_acceptable(
+     complexity.outline_commands <= settings.max_outline_commands
+         && complexity.estimated_segments <= settings.max_estimated_segments
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::{
++        makepad_platform::SharedBytes,
++        text::{font::FontId, font_face::FontFace, layouter},
++    };
++    use std::{cell::RefCell, rc::Rc};
++
++    fn font_with(atlas_size: Size<usize>) -> (Font, GlyphId, Rc<RefCell<Rasterizer>>) {
++        let mut settings = layouter::Settings::default().loader.rasterizer;
++        settings.atlas_size = atlas_size;
++        let rasterizer = Rc::new(RefCell::new(Rasterizer::new(settings)));
++        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../widgets/resources/IBMPlexSans-Text.ttf");
++        let data = SharedBytes::from_file_mmap_or_read(path).expect("font bytes should load");
++        let face = FontFace::from_data_and_index(data, 0).expect("font face should load");
++        let font = Font::new(FontId::from(0x5EED_u64), rasterizer.clone(), face, 0.0, 0.0);
++        let glyph = font.with_ttf_parser_face(|face| face.glyph_index('H')).expect("glyph").0;
++        (font, glyph, rasterizer)
++    }
++
++    #[test]
++    fn a_full_atlas_is_not_emptied_for_a_finer_letter() {
++        let (font, glyph, _) = font_with(Size::new(512, 512));
++        let size = font.rasterize_glyph(glyph, 40.0).unwrap().atlas_image_bounds.size;
++        let (font, glyph, rasterizer) = font_with(size + Size::new(2, 2));
++        for _ in 0..2 {
++            assert_eq!(font.rasterize_glyph(glyph, 40.0).unwrap().atlas_kind, AtlasKind::Grayscale);
++            assert!(!rasterizer.borrow().color_atlas().needs_reset());
++        }
++        assert!(rasterizer.borrow_mut().take_queued_msdf_jobs().is_empty());
++    }
++
++    #[test]
++    fn letters_get_smaller_after_emoji_and_say_so() {
++        let (font, glyph, rasterizer) = font_with(Size::new(512, 512));
++        let size_after = |steps| {
++            for _ in 0..steps {
++                rasterizer.borrow_mut().use_less_room();
++            }
++            rasterizer.borrow_mut().on_atlas_reset();
++            font.rasterize_glyph(glyph, 100.0).unwrap().dpxs_per_em
++        };
++        assert_eq!(size_after(0), 100.0);
++        assert_eq!(size_after(TIGHT_STEPS_BEFORE_LETTERS), 100.0);
++        assert_eq!(size_after(1), 80.0);
++        assert_eq!(size_after(99), 32.0);
++    }
++}

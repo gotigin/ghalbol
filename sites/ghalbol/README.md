@@ -78,9 +78,6 @@ recompiles everything once (std included).
     (no white-on-white wash from the dark-theme label mixes). App: none.
   - `sdf_hairline_glyph_no_box` — `。` and other hairline glyphs no longer
     draw as grey boxes. App: same fix for its SDF text.
-  - `text_atlas_pressure` — a glyph atlas too small for one frame no longer
-    garbles all text. App: only when the atlas is full (MSDF upgrades are
-    declined; after a second overflow glyphs rasterize smaller and softer).
   - `text_flow_paragraph_align` — right-aligned RTL prose. App: none.
   - `wasm_no_threads_sdf_outlines` — no `Cx::spawn_worker is unsupported`
     error on every load; SDF-only outlines without atomics. App: none.
