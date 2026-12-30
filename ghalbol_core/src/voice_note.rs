@@ -367,6 +367,7 @@ fn play_to_end(pcm: Vec<i16>, head: &Arc<Playhead>, stop: &AtomicBool) -> bool {
     const MOST_SPEAKERS: usize = 5;
     /// One that played this long was a good one.
     const GOOD: Duration = Duration::from_secs(1);
+    const AGAIN_AFTER: Duration = Duration::from_millis(50);
     /// What the speaker had taken and nobody heard.
     const AGAIN: usize = SAMPLE_RATE_HZ as usize / 10;
     let player = Arc::new(Mutex::new(Player::new(pcm, Arc::clone(head))));
@@ -402,7 +403,11 @@ fn play_to_end(pcm: Vec<i16>, head: &Arc<Playhead>, stop: &AtomicBool) -> bool {
             End::Stopped => return false,
             End::Switched => lost = 0,
             End::SpeakerGone if since.elapsed() >= GOOD => lost = 1,
-            End::SpeakerGone => lost += 1,
+            End::SpeakerGone => {
+                lost += 1;
+                // Android is still changing the way of the sound.
+                thread::sleep(AGAIN_AFTER * lost as u32);
+            }
         }
         head.go_to(head.at().saturating_sub(AGAIN));
     }

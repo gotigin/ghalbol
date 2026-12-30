@@ -147,8 +147,9 @@ impl NoteWay {
         };
         let (device, at_ear) = match (chose_ear, around) {
             (Some(true), _) => (Some(earpiece), true),
-            (_, Around::Nothing) => (None, false),
+            // By name also without any call: Android leaves the ear only after a moment.
             (Some(false), _) | (None, Around::LeftBehind) => (Some(speaker), false),
+            (None, Around::Nothing) => (None, false),
             (None, Around::Call { loud }) => (None, !loud),
         };
         Self { device, at_ear, outside: false, choice: true }
@@ -178,12 +179,11 @@ mod tests {
 
     #[test]
     fn the_person_moves_a_voice_note_to_the_ear_and_back() {
-        for around in [Around::LeftBehind, Around::Call { loud: false }, Around::Call { loud: true }] {
+        let calls = [Around::Call { loud: false }, Around::Call { loud: true }];
+        for around in [Around::Nothing, Around::LeftBehind].into_iter().chain(calls) {
             assert_eq!(note(around, Some(true)), (Some(3), true));
             assert_eq!(note(around, Some(false)), (Some(4), false));
         }
-        assert_eq!(note(Around::Nothing, Some(true)), (Some(3), true));
-        assert_eq!(note(Around::Nothing, Some(false)), (None, false));
     }
 
     #[test]
