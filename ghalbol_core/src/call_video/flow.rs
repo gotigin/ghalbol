@@ -74,6 +74,8 @@ pub struct SendFlow {
     /// The way has turned out to be longer: what looked like a queue was none.
     was_longer: bool,
     voice_first: bool,
+    /// Nothing at all gets through at the moment, or did not until now.
+    paused: bool,
     /// A picture may come with a later copy: that is no queue.
     spread: Duration,
 }
@@ -182,6 +184,12 @@ impl SendFlow {
         self.voice_first = yes;
     }
 
+    /// The network is away for a moment. A few pictures still go out: when it is back, they are there
+    /// at once, and nobody has to wait for the first acknowledgement.
+    pub fn set_paused(&mut self, yes: bool) {
+        self.paused = yes;
+    }
+
     pub fn set_spread(&mut self, spread: Duration) {
         self.spread = spread;
     }
@@ -249,7 +257,7 @@ impl SendFlow {
             return self.queue_delay(now) < MAX_QUEUE_WITH_VOICE;
         }
         let is_due = |last: &Sent| now.saturating_duration_since(last.at) >= TRY_EVERY;
-        self.queue_delay(now) < MAX_QUEUE || (self.in_flight.back().is_none_or(is_due) && self.is_even(now))
+        self.queue_delay(now) < MAX_QUEUE || (self.in_flight.back().is_none_or(is_due) && (self.paused || self.is_even(now)))
     }
 }
 
@@ -285,6 +293,23 @@ mod tests {
         assert!(f.can_send(now));
         f.set_voice_first(true);
         assert!(!f.can_send(now));
+    }
+
+    #[test]
+    fn a_few_pictures_go_out_during_a_pause() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        f.on_sent(0, 1_000, t);
+        f.on_ack(0, t + ms(50));
+        f.on_sent(1, 1_000, t + ms(50));
+        assert!(!f.can_send(t + ms(800)));
+        f.set_paused(true);
+        assert!(f.can_send(t + ms(800)));
+        f.on_sent(2, 1_000, t + ms(800));
+        assert!(!f.can_send(t + ms(833)));
+        assert!(f.can_send(t + ms(900)));
+        f.set_paused(false);
+        assert!(!f.can_send(t + ms(1_000)));
     }
 
     #[test]

@@ -15,6 +15,9 @@ const WINDOW: usize = 300;
 const WINDOW_MS: i64 = 10_000;
 /// Share of frames that should be in time.
 const IN_TIME_PERCENT: usize = 95;
+/// The delay grows by this part of the time that passes: all at once, the picture would stand still
+/// for as long.
+const GROWS_PERCENT: i64 = 20;
 const MAX_PENDING: usize = 256;
 /// Half a render tick: show a frame at the nearest tick, not always the one after.
 const TICK_TOLERANCE_MS: i64 = 8;
@@ -69,6 +72,7 @@ impl Playout {
             self.captured.pop_first();
         }
         let arrived = self.ms(now);
+        let last = self.transits.back().map(|(at, _)| *at);
         self.transits.push_back((arrived, arrived - captured));
         while self.transits.len() > WINDOW
             || self.transits.front().is_some_and(|(at, _)| arrived - at > WINDOW_MS)
@@ -78,7 +82,12 @@ impl Playout {
         let mut sorted: Vec<i64> = self.transits.iter().map(|(_, transit)| *transit).collect();
         sorted.sort_unstable();
         let most = sorted[(sorted.len() - 1) * IN_TIME_PERCENT / 100];
-        self.allowed = most.min(sorted[0] + MAX_DELAY_MS);
+        let wanted = most.min(sorted[0] + MAX_DELAY_MS);
+        let most_now = last.map_or(wanted, |last| {
+            // A part of a millisecond counts as a whole one, or the delay would never grow.
+            self.allowed + ((arrived - last).max(0) * GROWS_PERCENT + 99) / 100
+        });
+        self.allowed = wanted.min(most_now);
     }
 
     /// Frames without a capture time (older versions) are shown as they come.
@@ -130,6 +139,19 @@ mod tests {
     fn resends_are_covered_and_stalls_are_capped() {
         assert_eq!(play(5, 90).delay_ms(), 90);
         assert_eq!(play(5, 2_000).delay_ms(), MAX_DELAY_MS);
+    }
+
+    #[test]
+    fn the_delay_grows_while_the_picture_moves() {
+        let mut p = play(0, 0);
+        // After a pause everything comes late at once.
+        let mut before = p.delay_ms();
+        for i in 300..400u32 {
+            p.on_frame(i, 33 * i, p.epoch + Duration::from_millis(5_000 + 33 * u64::from(i) + 200));
+            assert!(p.delay_ms() - before <= 8, "{} after {before}", p.delay_ms());
+            before = p.delay_ms();
+        }
+        assert_eq!(before, 200);
     }
 
     #[test]
