@@ -26,7 +26,6 @@ mod codec_h264;
 mod codec_mediacodec;
 mod backlog;
 mod flow;
-#[cfg(any(target_os = "android", test))]
 mod h264_nal;
 mod jitter;
 mod loss;

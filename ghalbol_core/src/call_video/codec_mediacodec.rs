@@ -9,7 +9,7 @@ use std::ptr::null_mut;
 
 use super::codec::{EncodedVideoFrame, RawVideoFrame, VideoDecoder, VideoEncoder};
 use super::codec_h264::{DEFAULT_BITRATE_BPS, annexb_has_keyframe};
-use super::h264_nal::{find_nal, sps_picture_size};
+use super::h264_nal::{drop_padding, find_nal, sps_picture_size};
 
 const MIME_AVC: &str = "video/avc";
 /// How long to wait for a free input buffer, and for the picture that was just put in.
@@ -403,6 +403,7 @@ impl MediaCodecH264Encoder {
                 }
                 let _ = AMediaCodec_releaseOutputBuffer(self.codec, idx, false);
             }
+            drop_padding(&mut data);
             if info.flags & BUFFER_FLAG_CODEC_CONFIG != 0 {
                 self.csd = data;
                 continue;
@@ -672,6 +673,9 @@ impl VideoDecoder for MediaCodecH264Decoder {
         if self.codec.is_null() {
             return Ok(None);
         }
+        // A peer with an older version still sends the padding of its encoder.
+        let mut data = frame.data.clone();
+        drop_padding(&mut data);
         let mut shown = None;
         // Every coded picture has to go in, or the ones after it break.
         let mut tries = 0;
@@ -681,7 +685,7 @@ impl VideoDecoder for MediaCodecH264Decoder {
                 break idx;
             }
             tries += 1;
-            if tries > 25 {
+            if tries > 10 {
                 return Err("mediacodec decoder: stuck".to_string());
             }
             shown = self.drain_picture()?.or(shown);
@@ -692,12 +696,12 @@ impl VideoDecoder for MediaCodecH264Decoder {
         unsafe {
             let mut cap = 0usize;
             let ptr = AMediaCodec_getInputBuffer(self.codec, idx as usize, &mut cap);
-            if ptr.is_null() || cap < frame.data.len() {
+            if ptr.is_null() || cap < data.len() {
                 return Err("mediacodec decoder: input buffer too small".to_string());
             }
-            std::ptr::copy_nonoverlapping(frame.data.as_ptr(), ptr, frame.data.len());
+            std::ptr::copy_nonoverlapping(data.as_ptr(), ptr, data.len());
             let st =
-                AMediaCodec_queueInputBuffer(self.codec, idx, 0, frame.data.len(), self.pts_us, 0);
+                AMediaCodec_queueInputBuffer(self.codec, idx, 0, data.len(), self.pts_us, 0);
             if st != AMEDIA_OK {
                 return Err(media_err("decoder queueInputBuffer", st));
             }
