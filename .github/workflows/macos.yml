@@ -29,19 +29,24 @@ env:
 
 jobs:
   core:
-    name: Core tests
+    name: Core tests, and Intel's processors
     runs-on: macos-26
     env:
       GHALBOL_COORD_URLS: ""
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
       - uses: Swatinem/rust-cache@v2
         with:
           key: macos-core
           cache-on-failure: true
       - run: cargo test -p ghalbol_core --lib --test encrypted_storage --no-run
       - run: cargo test -p ghalbol_core --lib --test encrypted_storage
+      # Here and not in a job of its own: GitHub has few Macs, and a job can wait for one in vain.
+      - name: Check for Intel's processors
+        run: cargo check -p ghalbol_app --target x86_64-apple-darwin
 
   start:
     name: Build and use (Apple processor)
@@ -68,17 +73,3 @@ jobs:
             out/*.png
             out/*.log
             ~/Library/Logs/DiagnosticReports/*
-
-  intel:
-    name: Check (Intel processor)
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: x86_64-apple-darwin
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: macos-intel
-          cache-on-failure: true
-      - run: cargo check -p ghalbol_app --target x86_64-apple-darwin
