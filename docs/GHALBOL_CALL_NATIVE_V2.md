@@ -103,12 +103,18 @@ Speech becomes about 8 dB louder (measured as LUFS with five recordings, three m
 - **Not hiss:** sound below -50 dB is not raised, sound above -38 dB fully.
 - **Not between near devices**, which could whistle: `nearness.rs` compares the rhythm of the microphone
   with what arrives. *Near*: nothing is raised. *Not known yet*: nothing is raised while the call goes
-  directly inside one network. Sound that stays equally loud for 0.8 s takes the extra loudness away for
-  10 s, longer each time. It comes back by 3 dB a second.
+  directly inside one network. After *near*, and after sound that stays equally loud for 0.8 s, as a
+  whistle does, it stays away for a minute, twice as long after each further whistle (8 minutes at
+  most). Then it comes back by 3 dB a second.
+  Each side decides for itself, and that is enough: a whistle goes from one loudspeaker to the other
+  microphone and back to the same loudspeaker, so only the side that whistles must hear its own sound
+  come back.
 - The report line in the log has `other_device=` with the nearness and `extra_db=`.
 
 Simulated (two rooms, own echo from -5 to 12 dB): what comes back as echo stays the same. Near devices
-in one network: no change. Near devices in different networks can whistle somewhat longer in the first
+that both hear the voices
+in the room, in one network: no change. Devices that hear each other's loudspeaker but not each
+other's voices (a thin wall): the extra loudness can let one whistle of 2 to 5 s begin, then it stays away. Near devices in different networks can whistle somewhat longer in the first
 seconds, until they are recognized (5 to 10 s of talk). Not measured: what a maker's own sound
 processing does with a call at full volume.
 
