@@ -33,7 +33,7 @@ The app stayed open but drew nothing. In Makepad the first draw starts the app, 
 
 **The next three steps**
 
-1. **Typing.** Two causes found. On a slow page a short tap counted as a long one, so the field got no keyboard: solved, a touch now has its real time (run 52833320751 shows the field with the cursor and the keyboard). And with a connected keyboard iOS hides the one on the screen at the first letter, which GhalBol took for "the person closed it" and left the field: changed in `main.rs` (`VirtualKeyboardEvent::DidHide`), not tried yet. The pictures `A-1-tapped` and `A-1-typed` show the field before and after typing.
+1. **Typing.** Two causes found. On a slow page a short tap counted as a long one, so the field got no keyboard: solved, a touch now has its real time (run 52833320751 shows the field with the cursor and the keyboard). With another keyboard connected (the Mac's keys, in the simulator) the field loses the cursor right after the tap (run 52840998850). Suspected: GhalBol takes the hidden keyboard on the screen for "the person closed it" and leaves the field; it no longer does that on iPhone (`main.rs`, `VirtualKeyboardEvent::DidHide`), not tried yet. In the simulator the app's log now has lines `typing: …` with what happens to touch, focus and keyboard, never the letters. The pictures `A-1-tapped` and `A-1-typed` show the field before and after typing.
 2. **The rest of the test:** account, invitation, link, messages both ways. Look at every picture, light and dark, and fix what it shows. Then add files, settings and the other pages.
 3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
 

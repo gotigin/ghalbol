@@ -656,8 +656,28 @@ fn link_argument() -> Option<String> {
     Some(strip_surrounding_quotes(&link))
 }
 
+/// For the test in the simulator: what happens to the keyboard and the focus. Never what is typed.
+#[cfg(all(target_os = "ios", debug_assertions))]
+fn tell_of_typing(cx: &Cx, event: &Event) {
+    let what = match event {
+        Event::VirtualKeyboard(change) => format!("{change:?}"),
+        Event::PhysicalKeyboard(change) => format!("{change:?}"),
+        Event::KeyFocus(change) => format!("focus {:?} to {:?}", change.prev, change.focus),
+        Event::TextInput(_) => "letters".to_string(),
+        Event::KeyDown(_) => "key".to_string(),
+        Event::TouchUpdate(touch) => {
+            let states: Vec<_> = touch.touches.iter().map(|one| (one.state, one.abs)).collect();
+            format!("touch at {:.3}: {states:?}", touch.time)
+        }
+        _ => return,
+    };
+    eprintln!("typing: {what}, other keyboard {}", cx.keyboard.has_physical_keyboard());
+}
+
 impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
+        #[cfg(all(target_os = "ios", debug_assertions))]
+        tell_of_typing(cx, event);
         if self.keyboard_already_left(cx, event) {
             return;
         }
@@ -807,9 +827,11 @@ impl App {
                 self.show_chat_rows(cx);
                 self.make_room_for_field(cx, self.window_height);
                 let typing = self.key_pressed.is_some_and(|at| at.elapsed().as_secs() < 1);
-                // iOS tells of no pressed letters, and hides the soft keyboard at the first one.
-                let typing = typing || cfg!(target_os = "ios");
-                if !(typing && cx.keyboard.has_physical_keyboard()) {
+                // On iPhone the field stays the one that gets the letters: iOS also hides the
+                // soft keyboard when another one is connected, and Makepad doesn't bring it back
+                // before the next tap.
+                let stays = cfg!(target_os = "ios") || (typing && cx.keyboard.has_physical_keyboard());
+                if !stays {
                     self.release_composer_key_focus(cx);
                     self.release_caption(cx);
                     self.release_field(cx);

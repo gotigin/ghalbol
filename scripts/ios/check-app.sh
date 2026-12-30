@@ -35,7 +35,7 @@ bad() { say "FAILED  $*"; FAILED=1; }
 stop() {
   bad "$*"
   "$HAND" screen shot "$OUT/end.png"
-  tail -n 40 "$OUT"/app-*.log
+  tail -n 60 "$OUT"/app-*.log | cut -c1-400
   # What the app does right now, and what iOS says about it.
   local pid
   for pid in $(pgrep -x ghalbol-app); do
