@@ -29,7 +29,7 @@
 
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket as StdUdpSocket};
-use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
@@ -44,7 +44,9 @@ use tokio::sync::watch;
 
 use crate::call_addr::{Mapped, Nat64};
 use crate::call_media::{MediaCrypto, MediaFrame};
+use crate::call_pace::{Pace, PaceConfig};
 use crate::call_relay::{Joiner, RelaySocket, Ticket};
+use crate::call_video::Path;
 use crate::p2p::native_log;
 
 /// How the connection reaches the peer.
@@ -111,17 +113,21 @@ const TICK: Duration = Duration::from_millis(100);
 /// How far back the older voice copy may lie, in packets of 20 ms. The listener's sound is delayed
 /// by as much while such copies are needed.
 const MAX_COPY_BACK: usize = 6;
-/// Where a lost packet is only replaced after a long round trip, every picture is sent a second time
-/// this much later: long enough for a short outage to be over, short enough to come in time.
-const SECOND_COPY_AFTER: Duration = Duration::from_millis(70);
-const COPIES_FROM_RTT: Duration = Duration::from_millis(150);
-const COPIES_FROM_LOST_PERMILLE: u32 = 5;
+/// Loss ratio from which an older voice copy is sent, whatever the groups, and how far back.
+const BACK_FROM_LOSS: [(f64, usize); 2] = [(0.1, MAX_COPY_BACK), (0.03, 4)];
+/// What is left of the counts for that ratio after each [`TICK`]: about five seconds.
+const LOSS_FADES: f64 = 0.98;
+/// Fewer losses than this say nothing about a ratio.
+const LOSSES_FOR_RATIO: f64 = 4.5;
+/// Losses in more ticks than this in a row are no group.
+const LONGEST_GROUP: u32 = 5;
+/// Where a lost packet is only replaced after a long round trip, every picture is sent again this
+/// much later: long enough for a short outage to be over, short enough to come in time.
+pub(crate) const NEXT_COPY_AFTER: Duration = Duration::from_millis(70);
 /// How many earlier video packets a copy is compared with.
-const COPY_MEMORY: usize = 1_024;
+const COPY_MEMORY: usize = 4_096;
 /// Video packets remembered while they are on the way: several seconds of the best picture.
-const MAX_VIDEO_UNDER_WAY: usize = 1_024;
-/// How long a loss counts for sending copies.
-const LOSS_WINDOW: Duration = Duration::from_secs(10);
+const MAX_VIDEO_UNDER_WAY: usize = 4_096;
 /// How long a group of lost packets counts.
 const LOSS_MEMORY: Duration = Duration::from_secs(30);
 
@@ -160,7 +166,7 @@ pub(crate) struct Offer {
     /// Our public IPv4 address, when the server could tell it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     mapped: Option<Mapped>,
-    /// This side leaves out pictures that come twice ([`SECOND_COPY_AFTER`]).
+    /// This side leaves out pictures that come twice ([`NEXT_COPY_AFTER`]).
     #[serde(default)]
     takes_copies: bool,
 }
@@ -181,16 +187,23 @@ struct Link {
     silent: AtomicBool,
     /// Since when packets have been arriving without an outage.
     steady_since: Mutex<Option<Instant>>,
-    /// Packets lost per thousand, over the last [`LOSS_WINDOW`] or so.
-    lost_permille: AtomicU32,
+    /// How often every picture is sent.
+    copies: AtomicU32,
+    /// Packets per thousand that go out once more, and how much of the next one is due.
+    extra: AtomicU32,
+    extra_due: AtomicU32,
+    pace: Option<Arc<Pace>>,
     peer_takes_copies: bool,
     /// Video packets that may still be on the way, oldest first.
     video: Mutex<VecDeque<SentVideo>>,
+    next_packet: AtomicU64,
     /// Counts [`Link::abandon_video`].
     abandoned: AtomicU32,
 }
 
 struct SentVideo {
+    /// The same for all copies of a packet.
+    packet: u64,
     at: Instant,
     bytes: usize,
     stream: quinn::SendStream,
@@ -206,39 +219,79 @@ impl SentVideo {
 impl Link {
     fn new(conn: Connection, peer_takes_copies: bool) -> Self {
         Self {
+            pace: Pace::of(&conn),
             conn,
             recent_voice: Mutex::default(),
             copy_back: AtomicUsize::new(0),
             silent: AtomicBool::new(false),
             steady_since: Mutex::new(Some(Instant::now())),
-            lost_permille: AtomicU32::new(0),
+            copies: AtomicU32::new(1),
+            extra: AtomicU32::new(0),
+            extra_due: AtomicU32::new(0),
             peer_takes_copies,
             video: Mutex::default(),
+            next_packet: AtomicU64::new(0),
             abandoned: AtomicU32::new(0),
         }
     }
 
-    async fn send_video(&self, wire: &[u8]) -> Result<(), String> {
+    async fn send_video(&self, wire: &[u8]) -> Result<u64, String> {
+        let packet = self.next_packet.fetch_add(1, Ordering::Relaxed);
+        self.send_copy(packet, wire).await?;
+        Ok(packet)
+    }
+
+    async fn send_copy(&self, packet: u64, wire: &[u8]) -> Result<(), String> {
         let at = Instant::now();
         let stream = send_video(&self.conn, wire).await?;
         let mut video = self.video.lock().unwrap_or_else(|e| e.into_inner());
         while video.len() >= MAX_VIDEO_UNDER_WAY || video.front().is_some_and(|v| !v.is_under_way()) {
             video.pop_front();
         }
-        video.push_back(SentVideo { at, bytes: wire.len(), stream });
+        video.push_back(SentVideo { packet, at, bytes: wire.len(), stream });
         Ok(())
+    }
+
+    /// How often the next packet is sent. The extra copies are counted in bytes: packets differ much.
+    fn copies_now(&self, bytes: usize) -> u32 {
+        let copies = self.copies.load(Ordering::Relaxed);
+        let extra = self.extra.load(Ordering::Relaxed);
+        if extra == 0 {
+            self.extra_due.store(0, Ordering::Relaxed);
+            return copies;
+        }
+        let bytes = bytes as u32;
+        let due = self.extra_due.load(Ordering::Relaxed) + bytes * extra / 1_000;
+        let more = due / bytes.max(1);
+        self.extra_due.store(due - more * bytes, Ordering::Relaxed);
+        copies + more
+    }
+
+    /// One copy is enough: the others are not sent again when they get lost.
+    fn forget_arrived(video: &mut VecDeque<SentVideo>) {
+        let arrived: HashSet<u64> = video.iter().filter(|v| !v.is_under_way()).map(|v| v.packet).collect();
+        if arrived.is_empty() {
+            return;
+        }
+        video.retain_mut(|v| {
+            let done = arrived.contains(&v.packet);
+            if done {
+                // An error: this copy has arrived.
+                let _ = v.stream.reset(VarInt::from_u32(0));
+            }
+            !done
+        });
     }
 
     /// Bytes of video that have been on the way for at least `long`.
     fn late_video(&self, long: Duration) -> usize {
         let mut video = self.video.lock().unwrap_or_else(|e| e.into_inner());
-        while video.front().is_some_and(|v| !v.is_under_way()) {
-            video.pop_front();
-        }
+        Self::forget_arrived(&mut video);
+        let mut seen = HashSet::new();
         video
             .iter()
             .take_while(|v| v.at.elapsed() >= long)
-            .filter(|v| v.is_under_way())
+            .filter(|v| seen.insert(v.packet))
             .map(|v| v.bytes)
             .sum()
     }
@@ -251,12 +304,6 @@ impl Link {
             .drain(..)
             .filter_map(|mut v| v.stream.reset(VarInt::from_u32(0)).is_ok().then_some(v.bytes))
             .sum()
-    }
-
-    fn wants_copies(&self) -> bool {
-        self.peer_takes_copies
-            && self.lost_permille.load(Ordering::Relaxed) >= COPIES_FROM_LOST_PERMILLE
-            && self.conn.rtt() >= COPIES_FROM_RTT
     }
 }
 
@@ -348,9 +395,35 @@ pub fn has_link(call_id: &str) -> bool {
     is_direct(call_id) || link_for(call_id, Way::Relay).is_some()
 }
 
-/// Each picture is sent a second time at the moment ([`SECOND_COPY_AFTER`]).
-pub fn sends_twice(call_id: &str) -> bool {
-    link_in_use(call_id).is_some_and(|link| link.wants_copies())
+/// What the way over UDP has sent and lost. `None`: the media takes the connect session.
+pub fn path(call_id: &str) -> Option<Path> {
+    let link = link_in_use(call_id)?;
+    let path = link.conn.stats().path;
+    Some(Path {
+        id: link.conn.stable_id(),
+        sent: path.sent_packets,
+        lost: path.lost_packets,
+        rtt: path.rtt,
+        takes_copies: link.peer_takes_copies,
+    })
+}
+
+/// How the pictures are sent from now on: bits per second before copies, how often each one, and
+/// packets per thousand that go out once more. `losing`, `full_at`: see [`Pace::set`].
+pub fn set_sending(
+    call_id: &str,
+    bps: u32,
+    copies: u32,
+    extra: u32,
+    losing: bool,
+    full_at: Option<u32>,
+) {
+    let Some(link) = link_in_use(call_id) else { return };
+    link.copies.store(copies, Ordering::Relaxed);
+    link.extra.store(extra, Ordering::Relaxed);
+    if let Some(pace) = &link.pace {
+        pace.set(bps / 1_000 * (copies * 1_000 + extra), losing, full_at);
+    }
 }
 
 fn link_in_use(call_id: &str) -> Option<Arc<Link>> {
@@ -397,26 +470,31 @@ pub async fn send(call_id: &str, video: bool, wire: Vec<u8>) -> Result<(), Vec<u
     let sent = if video {
         let abandoned = link.abandoned.load(Ordering::Relaxed);
         let sent = link.send_video(&wire).await;
-        if sent.is_ok() && link.wants_copies() {
+        let copies = link.copies_now(wire.len());
+        if let Some(packet) = sent.as_ref().ok().filter(|_| copies > 1).copied() {
             let link = Arc::clone(&link);
             tokio::spawn(async move {
-                tokio::time::sleep(SECOND_COPY_AFTER).await;
-                if link.abandoned.load(Ordering::Relaxed) == abandoned {
-                    let _ = link.send_video(&wire).await;
+                for _ in 1..copies {
+                    tokio::time::sleep(NEXT_COPY_AFTER).await;
+                    if link.abandoned.load(Ordering::Relaxed) != abandoned
+                        || link.send_copy(packet, &wire).await.is_err()
+                    {
+                        break;
+                    }
                 }
             });
             return Ok(());
         }
-        sent
+        sent.map(|_| ())
     } else {
         let datagram = {
             let mut recent = link.recent_voice.lock().unwrap_or_else(|e| e.into_inner());
             recent.push_front(wire.clone());
             recent.truncate(MAX_COPY_BACK + 1);
             let back = link.copy_back.load(Ordering::Relaxed);
-            let copies = [1, back].into_iter().filter_map(|n| recent.get(n));
+            let copies = voice_copies(back).iter().filter_map(|n| recent.get(*n));
             let room = link.conn.max_datagram_size().unwrap_or(0);
-            pack_voice(&wire, copies.take(if back > 1 { 2 } else { 1 }), room)
+            pack_voice(&wire, copies, room)
         };
         link.conn
             .send_datagram(datagram.into())
@@ -435,6 +513,19 @@ async fn send_video(conn: &Connection, wire: &[u8]) -> Result<quinn::SendStream,
     s.write_all(wire).await.map_err(|e| e.to_string())?;
     s.finish().map_err(|e| e.to_string())?;
     Ok(s)
+}
+
+/// Which earlier packets go along with a voice packet. Two that leave together also get lost
+/// together, so where much gets lost the copies are spread out.
+fn voice_copies(back: usize) -> &'static [usize] {
+    match back {
+        0 | 1 => &[1],
+        2 => &[1, 2],
+        3 => &[1, 3],
+        4 => &[2, 4],
+        5 => &[2, 5],
+        _ => &[1, 3, 6],
+    }
 }
 
 /// `(len(2 LE) || packet)*`, newest first. Copies that would not fit in `room` are left out.
@@ -480,8 +571,11 @@ struct LossGroups {
     lost: u64,
     /// Packets sent per tick, smoothed. With video there are many more than voice packets.
     pace: f64,
-    /// Lost since the last tick without a loss.
+    /// Lost since the last tick without a loss, and for how many ticks.
     open: u64,
+    open_ticks: u32,
+    /// Sent, lost, and ticks with a loss lately, all fading.
+    recent: (f64, f64, f64),
     /// When each recent group ended, and how many voice packets long it was.
     groups: VecDeque<(Instant, usize)>,
 }
@@ -494,12 +588,16 @@ impl LossGroups {
         self.pace += (new_sent as f64 - self.pace) * 0.1;
         if new_lost > 0 {
             self.open += new_lost;
+            self.open_ticks += 1;
+        } else if self.open > 0 && self.open_ticks > LONGEST_GROUP {
+            // Single packets again and again. The loss ratio covers that.
+            (self.open, self.open_ticks) = (0, 0);
         } else if self.open > 0 {
             let voice_per_tick = TICK.as_millis() as f64 / f64::from(crate::call_media::FRAME_MS);
             let per_voice = (self.pace / voice_per_tick).max(1.0);
             let len = (self.open as f64 / per_voice).round() as usize;
             self.groups.push_back((now, len));
-            self.open = 0;
+            (self.open, self.open_ticks) = (0, 0);
         }
         while self.groups.front().is_some_and(|(at, _)| now.duration_since(*at) > LOSS_MEMORY) {
             self.groups.pop_front();
@@ -507,10 +605,21 @@ impl LossGroups {
         // The second longest: one bad moment is not a pattern.
         let mut lens: Vec<usize> = self.groups.iter().map(|(_, len)| *len).collect();
         lens.sort_unstable_by(|a, b| b.cmp(a));
-        match lens.get(1) {
+        let for_groups = match lens.get(1) {
             Some(&len) if len > 1 => (len + 1).min(MAX_COPY_BACK),
             _ => 0,
-        }
+        };
+        for_groups.max(self.back_for_ratio(new_sent, new_lost))
+    }
+
+    /// Where many single packets get lost, the one after a lost packet often is, too.
+    fn back_for_ratio(&mut self, sent: u64, lost: u64) -> usize {
+        self.recent.0 = self.recent.0 * LOSS_FADES + sent as f64;
+        self.recent.1 = self.recent.1 * LOSS_FADES + lost as f64;
+        self.recent.2 = self.recent.2 * LOSS_FADES + f64::from(u8::from(lost > 0));
+        let is_pattern = self.recent.0 >= 100.0 && self.recent.2 >= LOSSES_FOR_RATIO;
+        let ratio = if is_pattern { self.recent.1 / self.recent.0 } else { 0.0 };
+        BACK_FROM_LOSS.iter().find(|(from, _)| ratio >= *from).map_or(0, |(_, back)| *back)
     }
 }
 
@@ -843,9 +952,6 @@ async fn receive(
     let mut tick = tokio::time::interval(TICK);
     let mut stats_at = Instant::now();
     let mut losses = LossGroups::default();
-    // Packets sent and lost, each fading over [`LOSS_WINDOW`].
-    let mut recent = (0.0, 0.0);
-    let mut before = (0, 0);
     let seen = Arc::new(Mutex::new(SeenPackets::default()));
     loop {
         let lost = tokio::select! {
@@ -885,14 +991,6 @@ async fn receive(
                 let stats = conn.stats();
                 let back = losses.tick(Instant::now(), stats.path.sent_packets, stats.path.lost_packets);
                 link.copy_back.store(back, Ordering::Relaxed);
-                let now = (stats.path.sent_packets, stats.path.lost_packets);
-                let keep = 1.0 - TICK.as_secs_f64() / LOSS_WINDOW.as_secs_f64();
-                recent.0 = recent.0 * keep + now.0.saturating_sub(before.0) as f64;
-                recent.1 = recent.1 * keep + now.1.saturating_sub(before.1) as f64;
-                before = now;
-                // Too few packets say nothing yet.
-                let lost = if recent.0 < 100.0 { 0.0 } else { recent.1 / recent.0 };
-                link.lost_permille.store((lost * 1_000.0) as u32, Ordering::Relaxed);
                 let now_heard = stats.frame_rx.acks;
                 let pause = heard_at.elapsed() > PAUSE;
                 if pause || now_heard != heard {
@@ -1129,11 +1227,16 @@ fn transport_config(purpose: Purpose) -> quinn::TransportConfig {
     t.max_idle_timeout(Some(VarInt::from_u32(10_000).into()));
     // Probes just measured the way: the 333 ms default only delays the first resends.
     t.initial_rtt(Duration::from_millis(100));
-    t.max_concurrent_uni_streams(VarInt::from_u32(1024));
+    t.max_concurrent_uni_streams(VarInt::from_u32(4_096));
     // Files use one stream with both directions; calls none.
     t.max_concurrent_bidi_streams(VarInt::from_u32(u32::from(purpose == Purpose::Files)));
-    // Mobile links lose packets without being full; BBR does not slow down for that alone.
-    t.congestion_controller_factory(Arc::new(quinn::congestion::BbrConfig::default()));
+    match purpose {
+        Purpose::Call => t.congestion_controller_factory(Arc::new(PaceConfig::default())),
+        // Mobile links lose packets without being full; BBR does not slow down for that alone.
+        Purpose::Files => {
+            t.congestion_controller_factory(Arc::new(quinn::congestion::BbrConfig::default()))
+        }
+    };
     t
 }
 
@@ -1529,6 +1632,31 @@ mod tests {
     }
 
     #[test]
+    fn single_losses_without_an_end_also_need_an_older_copy() {
+        let back = |every: u64| {
+            let mut losses = LossGroups::default();
+            let (now, mut back) = (Instant::now(), 0);
+            for tick in 1..200u32 {
+                // 20 packets a tick, one in `every` lost.
+                let sent = u64::from(tick) * 20;
+                back = losses.tick(now + TICK * tick, sent, sent / every);
+            }
+            back
+        };
+        assert_eq!(back(5), MAX_COPY_BACK);
+        assert_eq!(back(20), 4);
+        assert_eq!(back(100), 0);
+    }
+
+    #[test]
+    fn voice_copies_reach_as_far_back_as_asked() {
+        assert_eq!(voice_copies(0), [1]);
+        for back in 2..=MAX_COPY_BACK {
+            assert_eq!(voice_copies(back).last(), Some(&back));
+        }
+    }
+
+    #[test]
     fn only_routable_peer_addresses_are_probed() {
         let addrs: Vec<SocketAddr> = [
             "127.0.0.1:5",
@@ -1632,6 +1760,19 @@ mod tests {
     }
 
     #[tokio::test(flavor = "multi_thread")]
+    async fn extra_copies_are_a_part_of_the_bytes() {
+        let (a, _b) = pair(None, None).await;
+        let link = Link::new(a.unwrap().1, true);
+        let copies = |link: &Link| (0..100).map(|_| link.copies_now(1_000)).sum::<u32>();
+        assert_eq!(copies(&link), 100);
+        link.extra.store(300, Ordering::Relaxed);
+        assert_eq!(copies(&link), 130);
+        link.copies.store(3, Ordering::Relaxed);
+        link.extra.store(0, Ordering::Relaxed);
+        assert_eq!(copies(&link), 300);
+    }
+
+    #[tokio::test]
     async fn old_video_is_given_up_and_new_video_arrives() {
         let (a, b) = pair(None, None).await;
         let ((_ea, a), (_eb, b)) = (a.unwrap(), b.unwrap());
@@ -1643,6 +1784,14 @@ mod tests {
         assert_eq!(read().await.unwrap(), b"\x02first");
         within(5, "the first one is confirmed", || link.late_video(Duration::ZERO) == 0).await;
         assert_eq!(link.abandon_video(), 0);
+        // Of several copies only the bytes of one count, and one that arrives is enough.
+        let packet = link.send_video(b"copy").await.unwrap();
+        link.send_copy(packet, b"copy").await.unwrap();
+        assert!(link.late_video(Duration::ZERO) <= 5);
+        assert_eq!(read().await.unwrap(), b"\x02copy");
+        within(5, "one copy is confirmed", || link.late_video(Duration::ZERO) == 0).await;
+        assert_eq!(link.abandon_video(), 0);
+        let _ = read().await;
         // Far more than goes out at once.
         link.send_video(&vec![7; 1_000_000]).await.unwrap();
         assert_eq!(link.late_video(Duration::from_secs(5)), 0);

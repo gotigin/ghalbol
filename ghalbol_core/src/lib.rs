@@ -43,6 +43,7 @@ mod call_dial;
 mod call_voice;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_direct;
+mod call_pace;
 mod call_relay;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_servers;

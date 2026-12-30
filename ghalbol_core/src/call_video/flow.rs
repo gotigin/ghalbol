@@ -25,6 +25,24 @@ const RATE_OVER: Duration = Duration::from_secs(1);
 /// Time over which the rate right now is measured.
 const RATE_NOW: Duration = Duration::from_millis(500);
 const RATE_WINDOW: Duration = Duration::from_secs(3);
+/// Frames that take longer than the best time by this much may have a longer way now.
+const LONGER_BY: Duration = Duration::from_millis(100);
+/// A queue gets shorter within this time when less is sent.
+const DRAINS_WITHIN: Duration = Duration::from_millis(1_000);
+/// Times of a way without a queue differ by less than this.
+const EVEN: Duration = Duration::from_millis(50);
+
+/// How often a frame goes out although others take long, as long as they do not take longer and
+/// longer. It shows whether that is a queue, and the picture still moves.
+const TRY_EVERY: Duration = Duration::from_millis(100);
+
+/// Frames have been taking longer for a while.
+struct Longer {
+    /// When each was acknowledged, its time, and its bytes.
+    acks: VecDeque<(Instant, Duration, usize)>,
+    /// The most bytes that arrived within [`DRAINS_WITHIN`] since then.
+    most: usize,
+}
 
 struct Sent {
     seq: u32,
@@ -52,7 +70,12 @@ pub struct SendFlow {
     newest_arrived: Option<u32>,
     /// Frames were given up, but what the network holds of them is still ahead of the next one.
     draining: bool,
+    longer: Option<Longer>,
+    /// The way has turned out to be longer: what looked like a queue was none.
+    was_longer: bool,
     voice_first: bool,
+    /// A picture may come with a later copy: that is no queue.
+    spread: Duration,
 }
 
 impl SendFlow {
@@ -83,6 +106,7 @@ impl SendFlow {
         if frame.alone || self.best_rtt.is_none_or(|best| self.last_rtt < best) {
             self.best_rtt = Some(self.last_rtt);
         }
+        self.look_for_longer_way(bytes, now);
         self.delivered.push_back((now, bytes));
         while self
             .delivered
@@ -93,10 +117,58 @@ impl SendFlow {
         }
     }
 
+    /// The way itself may have become longer. A queue drains when less is sent: when the frames take
+    /// just as long after that, it is none.
+    fn look_for_longer_way(&mut self, bytes: usize, now: Instant) {
+        let best = self.best_rtt.unwrap_or_default();
+        if self.last_rtt < best + LONGER_BY + self.spread {
+            self.longer = None;
+            return;
+        }
+        let longer = self.longer.get_or_insert_with(|| Longer { acks: VecDeque::new(), most: 0 });
+        longer.acks.push_back((now, self.last_rtt, bytes));
+        let since = longer.acks[0].0;
+        while longer.acks.front().is_some_and(|(at, ..)| now.duration_since(*at) > DRAINS_WITHIN) {
+            longer.acks.pop_front();
+        }
+        let arrived: usize = longer.acks.iter().map(|(.., bytes)| bytes).sum();
+        longer.most = longer.most.max(arrived);
+        let shortest = |late: bool| {
+            let half = |at: &Instant| (now.duration_since(*at) < DRAINS_WITHIN / 2) == late;
+            longer.acks.iter().filter(|(at, ..)| half(at)).map(|(_, took, _)| *took).min()
+        };
+        if let (Some(early), Some(late)) = (shortest(false), shortest(true)) {
+            let is_even = early.abs_diff(late) < EVEN;
+            if is_even && now.duration_since(since) > DRAINS_WITHIN && arrived * 4 <= longer.most * 3 {
+                self.best_rtt = Some(early.min(late));
+                self.longer = None;
+                self.was_longer = true;
+            }
+        }
+    }
+
+    /// The frames take long, but no longer than a moment ago.
+    fn is_even(&self, now: Instant) -> bool {
+        let Some(longer) = &self.longer else {
+            return false;
+        };
+        let since = |at: &Instant| now.saturating_duration_since(*at);
+        let before = longer.acks.iter().filter(|(at, ..)| since(at) >= DRAINS_WITHIN / 4);
+        let earlier = before.map(|(_, took, _)| *took).min();
+        let fresh = longer.acks.back().is_some_and(|(at, ..)| since(at) < self.last_rtt + ACK_INTERVAL);
+        fresh && earlier.is_some_and(|earlier| self.last_rtt < earlier + EVEN)
+    }
+
+    /// True once after the way has turned out to be longer.
+    pub fn take_longer_way(&mut self) -> bool {
+        std::mem::take(&mut self.was_longer)
+    }
+
     /// What was on the way is lost, and the next frames take another path.
     pub fn restart(&mut self) {
         self.in_flight.clear();
         self.last_rtt = Duration::ZERO;
+        self.longer = None;
         self.draining = false;
     }
 
@@ -108,6 +180,10 @@ impl SendFlow {
 
     pub fn set_voice_first(&mut self, yes: bool) {
         self.voice_first = yes;
+    }
+
+    pub fn set_spread(&mut self, spread: Duration) {
+        self.spread = spread;
     }
 
     pub fn set_path(&mut self, path: Option<(Duration, Duration)>) {
@@ -161,7 +237,7 @@ impl SendFlow {
         // The first frame is large and may itself have filled the path.
         let best = [self.best_rtt, self.path.map(|(best, _)| best)].into_iter().flatten().min();
         let current = now.saturating_duration_since(oldest.at).max(self.last_rtt);
-        current.saturating_sub(best.unwrap_or_default() + ACK_INTERVAL)
+        current.saturating_sub(best.unwrap_or_default() + ACK_INTERVAL + self.spread)
     }
 
     pub fn can_send(&mut self, now: Instant) -> bool {
@@ -169,7 +245,11 @@ impl SendFlow {
         if self.in_flight.back().is_some_and(|f| quiet(f.at)) && self.last_ack.is_none_or(quiet) {
             self.in_flight.clear();
         }
-        self.queue_delay(now) < if self.voice_first { MAX_QUEUE_WITH_VOICE } else { MAX_QUEUE }
+        if self.voice_first {
+            return self.queue_delay(now) < MAX_QUEUE_WITH_VOICE;
+        }
+        let is_due = |last: &Sent| now.saturating_duration_since(last.at) >= TRY_EVERY;
+        self.queue_delay(now) < MAX_QUEUE || (self.in_flight.back().is_none_or(is_due) && self.is_even(now))
     }
 }
 
@@ -338,5 +418,44 @@ mod tests {
             }
         }
         assert!(late > 200, "only {late} of 240 frames");
+    }
+
+    #[test]
+    fn a_longer_way_is_learned_when_less_brings_no_change() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        let mut arrives = VecDeque::new();
+        let mut seq = 0u32;
+        let mut learned = None;
+        for now in (0..20_000u64).step_by(10) {
+            while arrives.front().is_some_and(|(at, _)| *at <= now) {
+                f.on_ack(arrives.pop_front().unwrap().1, t + ms(now));
+            }
+            if f.take_longer_way() {
+                learned.get_or_insert(now);
+            }
+            // Too little to stop the pictures, and half as much from 7 s on.
+            let path = if now < 5_000 { 300 } else { 500 };
+            if now % 30 == 0 && f.can_send(t + ms(now)) {
+                f.on_sent(seq, if now < 7_000 { 5_000 } else { 2_500 }, t + ms(now));
+                arrives.push_back((now + path, seq));
+                seq += 1;
+            }
+        }
+        assert!(learned.is_some_and(|at| (7_000..10_000).contains(&at)), "{learned:?}");
+        assert_eq!(f.best_rtt(), ms(500));
+    }
+
+    #[test]
+    fn later_copies_are_no_queue() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        f.on_sent(0, 1_000, t);
+        f.on_ack(0, t + ms(300));
+        f.on_sent(1, 1_000, t + ms(300));
+        let now = t + ms(300 + 300 + 100 + 140);
+        assert_eq!(f.queue_delay(now), ms(140));
+        f.set_spread(ms(140));
+        assert_eq!(f.queue_delay(now), Duration::ZERO);
     }
 }

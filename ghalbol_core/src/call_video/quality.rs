@@ -4,6 +4,7 @@
 
 use std::time::{Duration, Instant};
 
+use super::loss::{LossJudge, MOST_WITH_COPIES_BPS};
 use super::{RawVideoFrame, i420_downscale_max_edge};
 
 /// Target camera capture (even dimensions). HW/backends may deliver closest size (desktop nokhwa).
@@ -61,6 +62,8 @@ const START_TIER: usize = 2;
 const USABLE_PERCENT: u64 = 80;
 /// Queue that means the path cannot carry the current step.
 const QUEUE_CONGESTED: Duration = Duration::from_millis(200);
+/// Twice that for this many ticks is a queue, also where packets get lost.
+const DEEP_TICKS: u16 = 3;
 /// Ticks (~100 ms) of a clear path before trying a better picture, doubled up to the maximum
 /// each time the better picture turns out to be too much.
 const STEP_UP_TICKS: u16 = 20;
@@ -72,9 +75,6 @@ const PROVEN_TICKS: u16 = 50;
 const UNKNOWN_TICKS: u16 = 30;
 /// Ticks after a step down before the next: what was sent earlier has to drain first.
 const SETTLE_TICKS: u16 = 15;
-/// Best step while every picture is sent twice. The step above, twice, is close to what the server
-/// passes on for one call, and everything over that limit is lost.
-const TWICE_TIER: usize = 1;
 /// Ticks a device is behind before the picture gets smaller. One pause does not count.
 const DEVICE_BEHIND_TICKS: u16 = 10;
 /// Ticks before a larger picture is tried again on a device that was too slow for it, doubled
@@ -83,6 +83,11 @@ const DEVICE_RETRY_TICKS: u16 = 300;
 const DEVICE_RETRY_TICKS_MAX: u16 = 2_400;
 /// Clear captures before trying a better picture.
 const STEP_UP_CAPTURES: u8 = 20;
+
+/// The best step that takes no more than this.
+fn best_within(bps: u32) -> usize {
+    TIERS.iter().position(|t| t.bitrate_bps <= bps).unwrap_or(TIERS.len() - 1)
+}
 
 /// Observes wire-queue drops and steps between [`TIERS`].
 #[derive(Debug)]
@@ -97,6 +102,10 @@ pub struct AdaptiveQuality {
     /// The last change was a step up that has not proven itself yet.
     probing: bool,
     settle_ticks: u16,
+    /// The last change was a step down because of a queue.
+    settling_down: bool,
+    /// The step before the last queue.
+    before_queue: Option<usize>,
     /// Best step that has proven itself on this path.
     proven_tier: Option<usize>,
     /// Best step both devices keep up with (measured, never assumed from the model), and how
@@ -114,8 +123,16 @@ pub struct AdaptiveQuality {
     encode_due: Option<Instant>,
     /// What the path has delivered lately, in bits per second.
     delivered_bps: Option<u32>,
-    /// Every picture is sent twice.
-    twice: bool,
+    /// Best step that the losses allow, with the copies they make necessary.
+    loss_tier: usize,
+    /// How long the queue has been longer than a packet needs that is sent again.
+    deep_ticks: u16,
+    /// Packets have been lost lately.
+    resends: bool,
+    /// It is not known yet what the last change did to the losses.
+    testing: bool,
+    /// The step before the losses made it smaller for a test.
+    before_test: Option<usize>,
     /// Best step that our server has room for.
     server_tier: usize,
 }
@@ -131,6 +148,8 @@ impl AdaptiveQuality {
             step_up_after: STEP_UP_TICKS,
             probing: false,
             settle_ticks: 0,
+            settling_down: false,
+            before_queue: None,
             proven_tier: None,
             device_tier: 0,
             device_retry: 0,
@@ -141,7 +160,11 @@ impl AdaptiveQuality {
             peer_max_edge: 0,
             encode_due: None,
             delivered_bps: None,
-            twice: false,
+            loss_tier: 0,
+            deep_ticks: 0,
+            resends: false,
+            testing: false,
+            before_test: None,
             server_tier: 0,
         }
     }
@@ -209,6 +232,7 @@ impl AdaptiveQuality {
     /// the path delivered lately.
     pub fn note_queue(&mut self, delay: Duration, delivered_bps: Option<u32>) {
         self.delivered_bps = delivered_bps;
+        self.deep_ticks = if delay >= QUEUE_CONGESTED * 2 { self.deep_ticks.saturating_add(1) } else { 0 };
         if delay >= QUEUE_CONGESTED {
             self.queue_ticks = self.queue_ticks.saturating_add(1);
             self.path_clear_ticks = 0;
@@ -218,16 +242,19 @@ impl AdaptiveQuality {
         }
     }
 
-    /// Call once per tick with whether pictures are sent twice on this path.
-    pub fn note_twice(&mut self, twice: bool) {
-        self.twice = twice;
+    /// Call once per tick with what the losses say ([`super::loss::LossJudge`]).
+    pub fn note_loss(&mut self, judge: &LossJudge) {
+        let copies = judge.copies();
+        let most = if copies > 1 { MOST_WITH_COPIES_BPS / copies } else { u32::MAX };
+        self.loss_tier = best_within(judge.limit_bps().map_or(most, |limit| limit.min(most)));
+        self.testing = judge.is_testing();
+        self.resends = judge.lost_lately();
     }
 
     /// Call once per tick with the most that our server wants to pass on, where the video goes
     /// through it.
     pub fn note_server_limit(&mut self, bps: Option<u32>) {
-        let fits = |t: &Tier| bps.is_none_or(|bps| t.bitrate_bps <= bps);
-        self.server_tier = TIERS.iter().position(fits).unwrap_or(TIERS.len() - 1);
+        self.server_tier = best_within(bps.unwrap_or(u32::MAX));
     }
 
     /// Pictures got stuck on a path that delivers only this much now. Returns the new step when it
@@ -237,9 +264,8 @@ impl AdaptiveQuality {
             return None;
         }
         self.delivered_bps = Some(bps);
-        self.probing = false;
-        self.proven_tier = None;
         self.tier_idx = self.step_down();
+        self.note_step_failed();
         self.settle_ticks = SETTLE_TICKS;
         self.queue_ticks = 0;
         self.path_clear_ticks = 0;
@@ -248,7 +274,7 @@ impl AdaptiveQuality {
 
     /// The best step that the path and the server allow.
     fn path_tier(&self) -> usize {
-        self.server_tier.max(if self.twice { TWICE_TIER } else { 0 })
+        self.server_tier.max(self.loss_tier)
     }
 
     /// The best step that also the devices allow.
@@ -285,8 +311,51 @@ impl AdaptiveQuality {
         TIERS[next..].iter().position(usable).map_or(TIERS.len() - 1, |i| next + i)
     }
 
+    /// What the next better picture takes, when only the losses may stand against it.
+    pub fn next_bps(&self) -> Option<u32> {
+        let others = self.device_tier.max(self.server_tier);
+        (self.is_clear() && self.tier_idx > others).then(|| TIERS[self.tier_idx - 1].bitrate_bps)
+    }
+
+    /// The step of this tick was made because the path is full.
+    pub fn is_settling_down(&self) -> bool {
+        self.settling_down
+    }
+
+    /// A lasting queue, not one large picture, and not one that is sent again.
+    pub fn is_queued(&self) -> bool {
+        let enough = if self.resends && self.deep_ticks < DEEP_TICKS { 10 } else { 5 };
+        self.queue_ticks >= enough
+    }
+
+    /// The path has been clear for long enough to try a better picture.
+    fn is_clear(&self) -> bool {
+        self.clear_ticks >= STEP_UP_CAPTURES && self.path_clear_ticks >= self.step_up_after
+    }
+
+    /// The path was too full. When the last step up did that, the next one waits longer.
+    fn note_step_failed(&mut self) {
+        if self.probing {
+            self.step_up_after = (self.step_up_after * 2).min(STEP_UP_TICKS_MAX);
+        } else {
+            self.proven_tier = None;
+        }
+        self.probing = false;
+    }
+
+    /// What looked like a queue was a longer way: back to the step before.
+    pub fn note_longer_way(&mut self) {
+        self.queue_ticks = 0;
+        self.step_up_after = STEP_UP_TICKS;
+        if let Some(step) = self.before_queue.take() {
+            self.proven_tier = Some(step);
+            self.path_clear_ticks = STEP_UP_TICKS;
+        }
+    }
+
     /// Periodic tick (~100 ms). Returns the new step when it changes.
     pub fn tick(&mut self) -> Option<Tier> {
+        self.settling_down = false;
         if self.device_behind >= DEVICE_BEHIND_TICKS && self.tier_idx + 1 < TIERS.len() {
             self.device_behind = 0;
             self.tier_idx += 1;
@@ -296,26 +365,40 @@ impl AdaptiveQuality {
             self.probing = false;
             return Some(self.log_tier_change());
         }
+        // The test has shown that a smaller picture does not help.
+        let back = self.before_test.filter(|_| !self.testing);
+        if back.is_some() {
+            self.before_test = None;
+        }
+        if let Some(step) = back.map(|step| step.max(self.best_tier())).filter(|step| *step < self.tier_idx) {
+            self.tier_idx = step;
+            self.path_clear_ticks = 0;
+            self.settle_ticks = SETTLE_TICKS;
+            return Some(self.log_tier_change());
+        }
         if self.tier_idx < self.path_tier() {
+            if self.testing {
+                self.before_test.get_or_insert(self.tier_idx);
+            }
             self.tier_idx = self.path_tier();
             self.path_clear_ticks = 0;
             self.probing = false;
+            // What was sent before still has to drain.
+            self.settle_ticks = SETTLE_TICKS;
+            self.queue_ticks = 0;
             return Some(self.log_tier_change());
         }
         self.settle_ticks = self.settle_ticks.saturating_sub(1);
         let congested =
-            (self.congested_ticks >= 8 || self.queue_ticks >= 5) && self.settle_ticks == 0;
+            (self.congested_ticks >= 8 || self.is_queued()) && self.settle_ticks == 0;
         if congested && self.tier_idx + 1 < TIERS.len() {
+            self.before_queue.get_or_insert(self.tier_idx);
             self.tier_idx = self.step_down();
             self.settle_ticks = SETTLE_TICKS;
             self.queue_ticks = 0;
             self.path_clear_ticks = 0;
-            if !self.probing {
-                self.proven_tier = None;
-            } else {
-                self.step_up_after = (self.step_up_after * 2).min(STEP_UP_TICKS_MAX);
-            }
-            self.probing = false;
+            self.note_step_failed();
+            self.settling_down = true;
             self.congested_ticks = 0;
             self.clear_ticks = 0;
             return Some(self.log_tier_change());
@@ -323,10 +406,11 @@ impl AdaptiveQuality {
         if self.path_clear_ticks >= PROVEN_TICKS {
             self.probing = false;
             self.proven_tier = Some(self.tier_idx);
+            self.before_queue = None;
         }
-        if self.clear_ticks >= STEP_UP_CAPTURES
-            && self.path_clear_ticks >= self.step_up_after
+        if self.is_clear()
             && self.tier_idx > self.best_tier()
+            && !self.testing
         {
             // Quality is seen to be good only for this long: that is proof enough to come back.
             if self.path_clear_ticks >= STEP_UP_TICKS && !self.probing {
@@ -383,11 +467,36 @@ mod tests {
         let mut q = AdaptiveQuality::new();
         run(&mut q, 0, 600);
         assert_eq!(q.tier_idx, 0);
-        q.note_twice(true);
+        for copies in 2..=4 {
+            q.loss_tier = best_within(MOST_WITH_COPIES_BPS / copies);
+            run(&mut q, 0, 600);
+            assert!(q.tier().bitrate_bps * copies <= MOST_WITH_COPIES_BPS);
+        }
+        q.loss_tier = 0;
         run(&mut q, 0, 600);
-        assert_eq!(q.tier_idx, TWICE_TIER);
-        q.note_twice(false);
+        assert_eq!(q.tier_idx, 0);
+    }
+
+    #[test]
+    fn a_test_that_changed_nothing_brings_the_picture_back() {
+        let mut q = AdaptiveQuality::new();
         run(&mut q, 0, 600);
+        (q.loss_tier, q.testing) = (3, true);
+        run(&mut q, 0, 5);
+        assert_eq!(q.tier_idx, 3);
+        (q.loss_tier, q.testing) = (0, false);
+        q.tick();
+        assert_eq!(q.tier_idx, 0);
+    }
+
+    #[test]
+    fn a_longer_way_brings_the_picture_back() {
+        let mut q = AdaptiveQuality::new();
+        run(&mut q, 0, 600);
+        run(&mut q, 300, 20);
+        assert!(q.tier_idx > 1);
+        q.note_longer_way();
+        run(&mut q, 0, 60);
         assert_eq!(q.tier_idx, 0);
     }
 

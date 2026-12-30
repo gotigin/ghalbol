@@ -16,7 +16,8 @@ use std::time::{Duration, Instant};
 use super::codec::EncodedVideoFrame;
 
 /// How long a missing frame may still be on its way: a lost packet is resent within a round trip
-/// or two. Asking for a keyframe sooner costs a large frame on a link that is already losing.
+/// or two. On a long way that takes longer ([`VideoJitter::set_rtt`]). Asking for a keyframe sooner
+/// costs a large frame on a link that is already losing.
 const RESEND_GRACE: Duration = Duration::from_millis(500);
 
 pub struct VideoJitter {
@@ -27,6 +28,7 @@ pub struct VideoJitter {
     keyframe_request: bool,
     /// Since when the next frame is missing while later ones are here.
     gap_since: Option<Instant>,
+    resend_grace: Duration,
 }
 
 impl VideoJitter {
@@ -38,7 +40,13 @@ impl VideoJitter {
             max_depth: max_depth.max(2),
             keyframe_request: false,
             gap_since: None,
+            resend_grace: RESEND_GRACE,
         }
+    }
+
+    /// Asking before a resend can be here brings a large frame that nobody needs.
+    pub fn set_rtt(&mut self, rtt: Duration) {
+        self.resend_grace = RESEND_GRACE.max(rtt * 5 / 4 + Duration::from_millis(100));
     }
 
     /// How far ahead of the play cursor / buffer base we accept (bounds sparse-seq DoS).
@@ -152,7 +160,7 @@ impl VideoJitter {
 
     fn note_gap(&mut self, now: Instant) {
         let since = *self.gap_since.get_or_insert(now);
-        if now.saturating_duration_since(since) >= RESEND_GRACE {
+        if now.saturating_duration_since(since) >= self.resend_grace {
             self.keyframe_request = true;
         }
     }

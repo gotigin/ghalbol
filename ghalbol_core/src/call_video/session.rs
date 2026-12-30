@@ -18,6 +18,7 @@ use std::time::Duration;
 
 use tokio::sync::mpsc;
 
+use super::loss::Pictures;
 use super::quality::AdaptiveQuality;
 use super::workers::{DecodeWorker, EncodeWorker};
 use super::{Codecs, RawVideoFrame, VideoEngine, i420_downscale_max_edge};
@@ -110,6 +111,9 @@ const RENDER_TICK_MS: u64 = 16;
 const MAX_BACKLOG: Duration = Duration::from_millis(100);
 /// Codec bytes per packet: on the connect session, voice has to wait for one that is being sent.
 const CHUNK_BYTES_UDP: usize = 16 * 1024;
+/// Where packets get lost, one that is sent again must be whole by itself: of a larger piece each
+/// copy would miss something.
+const CHUNK_BYTES_LOSSY: usize = 1_100;
 const CHUNK_BYTES_SESSION: usize = 4 * 1024;
 /// Largest side of our own preview: it is a small tile.
 const PREVIEW_MAX_EDGE: u32 = 640;
@@ -220,6 +224,7 @@ pub async fn run_video_session(
     render.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
     let mut stop_poll = tokio::time::interval(Duration::from_millis(100));
     let mut adaptive = AdaptiveQuality::new();
+    let mut losses = super::loss::LossJudge::default();
     let mut logged_first = false;
     let mut link: Option<usize> = None;
     let mut abandoned_at: Option<std::time::Instant> = None;
@@ -334,10 +339,12 @@ pub async fn run_video_session(
             }
             // Encoder → fragment/seal → transport (each frame may be several chunks).
             Some(coded) = encoded_rx.recv() => {
-                engine.set_chunk_bytes(if crate::call_direct::has_link(&call_id) {
-                    CHUNK_BYTES_UDP
-                } else {
+                engine.set_chunk_bytes(if !crate::call_direct::has_link(&call_id) {
                     CHUNK_BYTES_SESSION
+                } else if losses.is_losing() {
+                    CHUNK_BYTES_LOSSY
+                } else {
+                    CHUNK_BYTES_UDP
                 });
                 let sealed = coded.and_then(|coded| {
                     if coded.frame.keyframe {
@@ -434,6 +441,7 @@ pub async fn run_video_session(
                 }
                 let now_link = crate::call_direct::link_id(&call_id);
                 let udp = now_link.is_some();
+                let now = std::time::Instant::now();
                 let new_session = controls.new_session.swap(false, Ordering::Relaxed);
                 // Also back from the connect session: what it still holds must not keep the picture waiting.
                 let moved = std::mem::replace(&mut link, now_link) != now_link;
@@ -475,13 +483,24 @@ pub async fn run_video_session(
                     if let Some(tier) = adaptive.note_stuck(bps) {
                         encode.set_rate(tier.bitrate_bps, tier.fps);
                     }
+                    losses.note_stuck(adaptive.tier().bitrate_bps, now);
                 }
                 engine.set_session_path(if udp { None } else { controls.backlog.path() });
-                adaptive.note_queue(
-                    engine.queue_delay().max(waiting_in_session(&controls, link)),
-                    engine.delivered_bps(),
-                );
-                adaptive.note_twice(crate::call_direct::sends_twice(&call_id));
+                engine.set_copies(losses.copies());
+                if engine.take_longer_way() {
+                    adaptive.note_longer_way();
+                    losses.note_longer_way(now);
+                }
+                let queue = engine.queue_delay().max(waiting_in_session(&controls, link));
+                adaptive.note_queue(queue, engine.delivered_bps());
+                engine.set_rtt(rtt);
+                let pictures = Pictures {
+                    bps: adaptive.tier().bitrate_bps,
+                    next_bps: adaptive.next_bps(),
+                    queued: adaptive.is_queued(),
+                };
+                losses.tick(crate::call_direct::path(&call_id), pictures, now);
+                adaptive.note_loss(&losses);
                 let limit = crate::call_servers::video_limit_bps(&call_id);
                 let slow = is_slow_way(&controls, link);
                 engine.set_voice_first(slow);
@@ -503,10 +522,25 @@ pub async fn run_video_session(
                 }
                 adaptive.note_device(std::mem::take(&mut encoder_busy) || engine.peer_behind());
                 note(&|s| s.log_if_due(&call_id));
+                let edge = adaptive.tier().max_edge;
                 if let Some(tier) = adaptive.tick() {
                     encode.set_rate(tier.bitrate_bps, tier.fps);
-                    controls.force_keyframe.store(true, Ordering::Relaxed);
+                    if adaptive.is_settling_down() {
+                        losses.note_full(tier.bitrate_bps, now);
+                    }
+                    // Of the same size, the next pictures can go on from the last ones.
+                    if tier.max_edge != edge {
+                        controls.force_keyframe.store(true, Ordering::Relaxed);
+                    }
                 }
+                crate::call_direct::set_sending(
+                    &call_id,
+                    adaptive.tier().bitrate_bps,
+                    losses.copies(),
+                    losses.extra(),
+                    losses.is_losing(),
+                    losses.full_at(),
+                );
             }
         }
     }

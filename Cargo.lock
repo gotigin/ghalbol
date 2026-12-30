@@ -2722,6 +2722,7 @@ dependencies = [
  "p256",
  "qrcode",
  "quinn",
+ "quinn-proto",
  "rand_core 0.6.4",
  "rcgen",
  "reqwest",
