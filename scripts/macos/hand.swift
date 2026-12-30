@@ -5,8 +5,11 @@
 //   hand <pid|screen> read
 //   hand <pid|screen> wait  <seconds> <words>
 //   hand <pid|screen> click <seconds> <words>
+//   hand <pid|screen> tap <across> <down>       in hundredths of the window, for a button without words
 //   hand <pid> type <text>
 //   hand <pid> return
+//
+// <pid>:<words> is the window of that program with these words in its title.
 import AppKit
 import Vision
 
@@ -17,7 +20,8 @@ func fail(_ why: String) -> Never {
 
 let args = CommandLine.arguments
 guard args.count >= 3 else { fail("usage: hand <pid|screen> <what> ...") }
-let pid = Int32(args[1])
+let whose = args[1].split(separator: ":", maxSplits: 1).map(String.init)
+let pid = Int32(whose[0])
 let what = args[2]
 
 /// Number and place (in points, from the top left) of the largest window.
@@ -26,6 +30,7 @@ func window() -> (id: Int, frame: CGRect)? {
   let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
   return all.compactMap { info -> (id: Int, frame: CGRect)? in
     guard info[kCGWindowOwnerPID as String] as? Int32 == pid,
+      whose.count < 2 || (info[kCGWindowName as String] as? String ?? "").contains(whose[1]),
       let id = info[kCGWindowNumber as String] as? Int,
       let bounds = info[kCGWindowBounds as String] as? [String: Any],
       let frame = CGRect(dictionaryRepresentation: bounds as CFDictionary)
@@ -90,9 +95,24 @@ func click(_ at: CGPoint) {
   }
 }
 
-func press(_ key: CGKeyCode, _ text: String?) {
+/// The simulated iPhone sees which key goes down, not the letter that belongs to it.
+let keys: [Character: CGKeyCode] = [
+  "a": 0, "s": 1, "d": 2, "f": 3, "h": 4, "g": 5, "z": 6, "x": 7, "c": 8, "v": 9, "b": 11, "q": 12,
+  "w": 13, "e": 14, "r": 15, "y": 16, "t": 17, "1": 18, "2": 19, "3": 20, "4": 21, "6": 22, "5": 23,
+  "=": 24, "9": 25, "7": 26, "-": 27, "8": 28, "0": 29, "o": 31, "u": 32, "i": 34, "p": 35, "l": 37,
+  "j": 38, "k": 40, ",": 43, "/": 44, "n": 45, "m": 46, ".": 47, " ": 49,
+]
+let shifted: [Character: Character] = ["_": "-", "?": "/", ":": ";", "!": "1", "#": "3", "&": "7", "+": "="]
+
+func type(_ letter: Character) {
+  let small = shifted[letter] ?? Character(letter.lowercased())
+  press(small == ";" ? 41 : keys[small] ?? 0, String(letter), shift: small != letter)
+}
+
+func press(_ key: CGKeyCode, _ text: String?, shift: Bool = false) {
   for down in [true, false] {
     let event = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: down)
+    event?.flags = shift ? .maskShift : []
     if let text {
       let units = Array(text.utf16)
       event?.keyboardSetUnicodeString(stringLength: units.count, unicodeString: units)
@@ -118,9 +138,14 @@ case "wait", "click":
     click(at)
     usleep(500_000)
   }
+case "tap":
+  guard let frame = window()?.frame, let across = Double(args[3]), let down = Double(args[4]) else { fail("no window") }
+  toFront()
+  click(CGPoint(x: frame.minX + frame.width * across / 100, y: frame.minY + frame.height * down / 100))
+  usleep(500_000)
 case "type":
   toFront()
-  args[3].forEach { press(0, String($0)) }
+  args[3].forEach { type($0) }
   usleep(300_000)
 case "return":
   toFront()
