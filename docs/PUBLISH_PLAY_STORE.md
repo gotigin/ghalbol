@@ -48,6 +48,8 @@ Play App Signing uses the **app signing** certificate in `sites/ghalbol/static/.
 
 **Function names.** The library in a release package has no names of functions, which makes it smaller. `--aab` puts the whole library into the bundle as well (`BUNDLE-METADATA/com.android.tools.build.debugsymbols`), as Android Studio does. Play takes it from there for readable crash reports and sends it to no device. `target/native-debug-symbols.zip` has the same library, in case Play still asks for it. Both carry the build ID of the library in the package.
 
+**Size.** Fonts are most of the download after the app's own library: every character of 114 languages, Chinese, Japanese and Korean signs and all emoji come with the app, because phones differ in the fonts they have. `build_android_app.sh` therefore packs them (`tools/font-pack` into `target/packed-fonts`) and cargo-makepad puts those into the package (`MAKEPAD_PACKED_FONTS`). The app gets the same files back, byte for byte, when it reads them (`packed_fonts.rs.patch`, `app_unpack_asset` in `main.rs`); packing fails if a font does not come back exactly. No character is ever left out to save space. The C++ library also goes in without function names, and the icon files of the computer versions stay out.
+
 **Processors.** The bundle holds arm64 only. `GHALBOL_ANDROID_ABIS=aarch64,armv7,x86_64` builds one for 32-bit phones and x86 devices too. Not for the store yet: messages and calls are untested on 32-bit. The patch `arm32_no_gap_in_draw_vars` is what lets text appear there.
 
 The bundle is not the same app as the APK: other tools put it together. Before an upload, install what Play would make of it and open it (`bundletool build-apks --mode=universal` with a throwaway key, then `adb install` on an emulator).

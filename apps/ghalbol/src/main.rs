@@ -114,6 +114,18 @@ mod start {
 
     #[cfg(not(target_os = "android"))]
     pub(crate) const MAKEPAD: fn() = main;
+
+    /// Makepad gives every file it reads from the Android package to this, because the fonts are
+    /// packed there (`patches/makepad/packed_fonts.rs.patch`).
+    #[cfg(target_os = "android")]
+    #[unsafe(no_mangle)]
+    fn app_unpack_asset(data: Vec<u8>) -> Option<Vec<u8>> {
+        if ghalbol_font_pack::is_packed(&data) {
+            ghalbol_font_pack::unpack(&data)
+        } else {
+            Some(data)
+        }
+    }
 }
 
 #[cfg(not(target_os = "android"))]
