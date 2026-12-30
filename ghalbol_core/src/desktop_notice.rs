@@ -18,6 +18,7 @@ use crate::windows_notice::Desktop;
 /// What a click opens. The window comes to the front in every case.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) enum Click {
+    #[cfg_attr(target_os = "ios", expect(dead_code, reason = "a call has the page of iOS"))]
     Call,
     Chat(String),
     Unlock,

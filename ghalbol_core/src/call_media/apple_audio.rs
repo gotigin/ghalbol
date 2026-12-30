@@ -250,7 +250,22 @@ unsafe extern "C-unwind" fn hear(
     0
 }
 
-pub(super) fn open_speaker(_gone: &Arc<AtomicBool>) -> Result<OpenSpeaker<VoiceUnit>, String> {
+/// Set to have the unit of the call opened again. The microphone needs nothing: it listens to
+/// whichever unit runs.
+static GONE: Mutex<Option<Arc<AtomicBool>>> = Mutex::new(None);
+
+/// iOS stopped the sound, or allows it only now.
+#[cfg(target_os = "ios")]
+pub(in crate::call_media) fn open_again() {
+    if let Ok(gone) = GONE.lock()
+        && let Some(gone) = &*gone
+    {
+        gone.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+}
+
+pub(super) fn open_speaker(gone: &Arc<AtomicBool>) -> Result<OpenSpeaker<VoiceUnit>, String> {
+    *GONE.lock().map_err(|_| "voice unit: lock")? = Some(Arc::clone(gone));
     let (queue, feed, state) = speaker_queue(ENGINE_RATE);
     let mut stream = VoiceUnit::create()?;
     stream.start(feed)?;

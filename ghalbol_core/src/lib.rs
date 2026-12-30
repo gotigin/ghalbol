@@ -21,6 +21,8 @@ mod android_biometric;
 #[cfg(target_os = "ios")]
 mod ios_biometric;
 #[cfg(target_os = "ios")]
+mod ios_calls;
+#[cfg(target_os = "ios")]
 mod ios_camera;
 #[cfg(target_os = "android")]
 mod android_app;

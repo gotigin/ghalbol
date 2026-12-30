@@ -1,6 +1,6 @@
 //! The notice of an incoming call: one per call, gone when it is answered, declined or over.
 
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod desktop {
     use crate::desktop_notice::{self, Click, Kind, Notice};
     use std::sync::Mutex;
@@ -45,14 +45,25 @@ mod desktop {
     }
 }
 
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 pub fn show_incoming_call(peer_public_key_hex: &str, call_id: &str) {
     desktop::show(peer_public_key_hex, call_id);
 }
 
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 pub fn dismiss_incoming_call() {
     desktop::dismiss();
+}
+
+#[cfg(target_os = "ios")]
+pub fn show_incoming_call(peer_public_key_hex: &str, call_id: &str) {
+    crate::ios_calls::show(peer_public_key_hex, call_id);
+}
+
+/// Apple's page stays while the call goes on; it looks what became of it.
+#[cfg(target_os = "ios")]
+pub fn dismiss_incoming_call() {
+    crate::ios_calls::look();
 }
 
 #[cfg(target_os = "android")]
@@ -71,7 +82,7 @@ pub fn show_incoming_call(_peer_public_key_hex: &str, _call_id: &str) {}
 #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android")))]
 pub fn dismiss_incoming_call() {}
 
-#[cfg(all(test, any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows")))]
+#[cfg(all(test, any(target_os = "linux", target_os = "macos", target_os = "windows")))]
 mod tests {
     use super::desktop::is_new;
 

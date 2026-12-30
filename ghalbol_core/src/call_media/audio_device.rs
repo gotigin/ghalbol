@@ -678,6 +678,8 @@ mod device_backend {
 #[cfg(any(target_os = "ios", all(test, target_os = "macos")))]
 #[path = "apple_audio.rs"]
 mod apple_device;
+#[cfg(target_os = "ios")]
+pub(super) use apple_device::open_again;
 
 /// Desktop streams.
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]

@@ -2,17 +2,21 @@
 //! goes (ear, loudspeaker or headset). The voice unit itself is in `apple_audio.rs`.
 
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, Once};
+use std::ptr::NonNull;
 use std::time::Duration;
 
+use block2::RcBlock;
 use objc2::rc::Retained;
 use objc2_avf_audio::{
     AVAudioSession, AVAudioSessionCategoryOptions, AVAudioSessionCategoryPlayAndRecord,
+    AVAudioSessionInterruptionNotification, AVAudioSessionInterruptionType,
+    AVAudioSessionInterruptionTypeKey, AVAudioSessionMediaServicesWereResetNotification,
     AVAudioSessionModeVoiceChat, AVAudioSessionPortBuiltInMic, AVAudioSessionPortBuiltInReceiver,
     AVAudioSessionPortBuiltInSpeaker, AVAudioSessionPortDescription, AVAudioSessionPortOverride,
     AVAudioSessionSetActiveOptions,
 };
-use objc2_foundation::{NSArray, NSError};
+use objc2_foundation::{NSArray, NSError, NSNotification, NSNotificationCenter, NSNumber};
 
 use super::loudspeaker::{found_devices, known_headset};
 use super::{log_audio_info, log_audio_warn};
@@ -84,6 +88,55 @@ fn follow_headset(stop: &AtomicBool) {
     }
 }
 
+/// iOS had stopped the sound of the call, or gives it only now. Only during a call.
+pub fn reopen_call_sound(why: &str) {
+    if !ACTIVE.lock().is_ok_and(|active| *active > 0) {
+        return;
+    }
+    log_audio_info(format!("call sound again: {why}"));
+    // SAFETY: a plain value.
+    unsafe { session().setActive_error(true) }.unwrap_or_else(failed("sound for the call"));
+    super::audio_device::open_again();
+    reroute_call();
+}
+
+/// A phone call or an alarm stops the sound of every app. Afterwards it has to be asked for again.
+fn hear_interruptions() {
+    static ONCE: Once = Once::new();
+    ONCE.call_once(|| {
+        // SAFETY: constants of AVFAudio, which every iOS has.
+        let names = unsafe {
+            [
+                (AVAudioSessionInterruptionNotification, "after another call or an alarm"),
+                (AVAudioSessionMediaServicesWereResetNotification, "the sound of iOS began anew"),
+            ]
+        };
+        for (name, why) in names {
+            let heard = RcBlock::new(move |note: NonNull<NSNotification>| {
+                // SAFETY: iOS gives a whole object for the length of this call.
+                if !has_begun(unsafe { note.as_ref() }) {
+                    reopen_call_sound(why);
+                }
+            });
+            // SAFETY: the block holds plain words and may run on any thread. It is never taken off.
+            let watcher = unsafe {
+                NSNotificationCenter::defaultCenter()
+                    .addObserverForName_object_queue_usingBlock(name, None, None, &heard)
+            };
+            std::mem::forget(watcher);
+        }
+    });
+}
+
+/// The interruption begins; the same notice comes at its end.
+fn has_begun(note: &NSNotification) -> bool {
+    // SAFETY: a constant of AVFAudio, and a dictionary that iOS filled.
+    let kind = note.userInfo().zip(unsafe { AVAudioSessionInterruptionTypeKey }).and_then(|(info, key)| {
+        info.objectForKey(key)?.downcast::<NSNumber>().ok()
+    });
+    kind.is_some_and(|kind| kind.unsignedIntegerValue() == AVAudioSessionInterruptionType::Began.0)
+}
+
 pub struct CallAudioRoute {
     stop: Arc<AtomicBool>,
     follower: Option<std::thread::JoinHandle<()>>,
@@ -92,6 +145,7 @@ pub struct CallAudioRoute {
 impl CallAudioRoute {
     /// Before the voice unit opens, which takes what the session allows.
     pub fn start() -> Self {
+        hear_interruptions();
         if let Ok(mut active) = ACTIVE.lock() {
             *active += 1;
             // SAFETY: constants of AVFAudio, which every iOS has.

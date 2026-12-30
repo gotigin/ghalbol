@@ -153,6 +153,7 @@ security-framework-sys = "2"
 cpal = "0.15"
 dispatch2 = "0.3"
 objc2-av-foundation = { version = "0.3", features = ["objc2-core-media"] }
+objc2-call-kit = "0.3"
 objc2-local-authentication = "0.3"
 objc2-ui-kit = "0.3"
 openh264 = "0.9"
