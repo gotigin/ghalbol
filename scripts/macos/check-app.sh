@@ -94,7 +94,8 @@ account B "$PID_B"
 must "B: Invite" hand "$PID_B" click 20 "Invite"
 hand "$PID_B" shot "$OUT/B-4-invite.png"
 printf '' | pbcopy
-hand "$PID_B" click 10 "Copy invitation link" >/dev/null 2>&1 || must "B: copy the link" hand "$PID_B" click 10 "Copy link"
+# The blue button below the picture.
+must "B: copy the link" hand "$PID_B" tap 50 94
 sleep 1
 LINK="$(pbpaste)"
 [[ "$LINK" == https://ghalbol.com/connect/* ]] && good "B: the link is on the clipboard" || stop "B: clipboard has \"$LINK\""

@@ -55,15 +55,25 @@ func read() -> [(text: String, at: CGPoint)] {
   guard let (id, frame) = window(), shot(file, id),
     let picture = NSImage(contentsOfFile: file)?.cgImage(forProposedRect: nil, context: nil, hints: nil)
   else { return [] }
-  let ask = VNRecognizeTextRequest()
-  ask.recognitionLevel = .accurate
-  ask.usesLanguageCorrection = false
-  try? VNImageRequestHandler(cgImage: picture).perform([ask])
-  return (ask.results ?? []).compactMap { line in
-    guard let text = line.topCandidates(1).first?.string else { return nil }
-    let box = line.boundingBox
-    return (text, CGPoint(x: frame.minX + box.midX * frame.width, y: frame.minY + (1 - box.midY) * frame.height))
+  // White words on a blue button are often missed, but not in the negative of the picture.
+  let whole = CIImage(cgImage: picture)
+  let negative = CIContext().createCGImage(whole.applyingFilter("CIColorInvert"), from: whole.extent)
+  var lines: [(text: String, at: CGPoint)] = []
+  for one in [picture, negative].compactMap({ $0 }) {
+    let ask = VNRecognizeTextRequest()
+    ask.recognitionLevel = .accurate
+    ask.usesLanguageCorrection = false
+    try? VNImageRequestHandler(cgImage: one).perform([ask])
+    for line in ask.results ?? [] {
+      guard let text = line.topCandidates(1).first?.string else { continue }
+      let box = line.boundingBox
+      let at = CGPoint(x: frame.minX + box.midX * frame.width, y: frame.minY + (1 - box.midY) * frame.height)
+      if !lines.contains(where: { $0.text == text && abs($0.at.x - at.x) < 9 && abs($0.at.y - at.y) < 9 }) {
+        lines.append((text, at))
+      }
+    }
   }
+  return lines
 }
 
 /// A whole line comes before a part of one.
