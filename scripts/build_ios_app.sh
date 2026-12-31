@@ -46,9 +46,9 @@ if [[ "$PLATFORM" == iPhoneSimulator ]]; then
 fi
 
 "$ROOT/scripts/apply-ios-crate-patches.sh"
-# The ones for touch, which scripts/apply-android-ux-bridge.sh explains, and the one for iOS alone.
+# The ones for touch, which scripts/apply-android-ux-bridge.sh explains, and the two for iOS alone.
 MAKEPAD_TEXT_PATCHES+=(text_input_focus_on_tap check_box_change_on_tap keyboard_room_without_field
-  ios_scene_and_links)
+  ios_scene_and_links ios_text_of_each_field)
 if [[ "$PROFILE" == release ]]; then
   ensure_makepad_text_patches --release --target "$TARGET"
   cargo build -p ghalbol_app --release --target "$TARGET"

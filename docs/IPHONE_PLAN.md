@@ -28,6 +28,10 @@ The app stayed open but drew nothing. In Makepad the first draw starts the app, 
 
 On a slow page a short tap counted as a long one, so a field got no keyboard: a touch now has its real time (Makepad patch). And with another keyboard connected, iOS hides the one on the screen; GhalBol took that for "the person closed it" and left the field. On iPhone the field now stays (`main.rs`, `VirtualKeyboardEvent::DidHide`). Letters were also lost in some runs because the first tap on a field makes iOS load its keyboard: the app stood still for about 20 seconds on GitHub's small Mac (run 52883772886), and the test typed meanwhile. The test now waits for the keyboard's report. How long this takes on a real iPhone is one of the last tests. In the simulator the app's log has lines `typing: …` with what happens to touch, focus and keyboard, never the letters.
 
+**The text of another field (fixed, not yet seen)**
+
+All fields share one view of iOS, which reports its whole text after each letter. In run 52954722526 the second password field got the ten letters of the first one as well, so "New password and confirmation do not match". Read in Makepad's source: when a letter came before the view had been given the text of the new field, Makepad kept the old text. `patches/makepad/ios_text_of_each_field.rs.patch` gives the view the new text at once, whatever it holds.
+
 **Starting a test on GitHub's Macs**
 
 - A push to the pull request starts `.github/workflows/ios.yml`, and cancels a run that is still going. To repeat a run without a change: "Re-run failed jobs" on its page.
@@ -106,6 +110,7 @@ Read in the source of the version we pin, `1f60033e` (`platform/src/os/apple/`, 
 | --- | --- | --- |
 | Building the app without Xcode's project files | `scripts/build_ios_app.sh`, `scripts/ios/Info.plist` | Yes, for the simulator |
 | Test that uses two copies of the app in a simulated iPhone as a person would | `scripts/ios/check-app.sh`, `.github/workflows/ios.yml` | Up to a new account |
+| Each text field keeps its own text | `patches/makepad/ios_text_of_each_field.rs.patch` | No |
 | Scene life cycle, and links that open the app | `patches/makepad/ios_scene_and_links.rs.patch`, `ios_app.rs` | The app's start: yes. Links: no |
 | Web pages, files in other apps, share sheet, settings page | `ios_app.rs` | No |
 | Key of the device in the Keychain, notices, system voice | Shared with the Mac: `device_key.rs`, `apple_notice.rs`, `apple_speech.rs` | On the Mac: see its plan |

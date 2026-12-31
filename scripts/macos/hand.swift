@@ -7,6 +7,7 @@
 //   hand <pid|screen> click <seconds> <words>
 //   hand <pid|screen> tap <across> <down>       in hundredths of the window, for a button without words
 //   hand <pid|screen> at <x> <y>               a place as "read" gives it
+//   hand <pid|screen> hold <x> <y>             the same, with a finger that stays down for a while
 //   hand <pid|screen> drag <from> <to>         a finger that moves up or down, in hundredths of the window
 //   hand <pid> type <text>
 //   hand <pid> return
@@ -173,6 +174,14 @@ case "at":
   toFront()
   click(CGPoint(x: x, y: y))
   usleep(500_000)
+case "hold":
+  guard let x = Double(args[3]), let y = Double(args[4]) else { fail("hold <x> <y>, as \"read\" gives them") }
+  toFront()
+  for kind in [CGEventType.leftMouseDown, .leftMouseUp] {
+    CGEvent(mouseEventSource: nil, mouseType: kind, mouseCursorPosition: CGPoint(x: x, y: y), mouseButton: .left)?
+      .post(tap: .cghidEventTap)
+    usleep(1_500_000)
+  }
 case "tap":
   guard let frame = window()?.frame, let across = Double(args[3]), let down = Double(args[4]) else { fail("no window") }
   toFront()

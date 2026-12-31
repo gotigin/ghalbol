@@ -27,6 +27,7 @@ pub(crate) enum Click {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) enum Kind {
     /// Stays in front of the person until the call is answered or over.
+    #[cfg_attr(target_os = "ios", expect(dead_code, reason = "a call has the page of iOS"))]
     Call,
     MissedCall,
     Message,

@@ -141,6 +141,16 @@ beside() {
   [[ -n "$y" ]] && phone "$1" at "$((x + $3))" "$y"
 }
 
+# menu_of <A|B> <words> <first|last>: what iOS offers after a long press on the highest or lowest place
+# with these words
+menu_of() {
+  local x y
+  read -r x y _ < <(phone "$1" read | grep -F "$2" | sort -n -k2 | if [[ "$3" == first ]]; then head -1; else tail -1; fi)
+  [[ -n "$y" ]] || return 1
+  phone "$1" hold "$x" "$y"
+  phone "$1" read | grep -oiwE "Cut|Copy|Paste|Select All" | sort -u | tr '\n' ' '
+}
+
 # Apple's page for choosing a file goes when it is pulled down. Its buttons are now here, now there.
 close_files() {
   local _
@@ -380,6 +390,21 @@ if page "Write to us" write; then
   phone B click 20 "See what is sent" >/dev/null 2>&1
   sleep 2
   picture B 9-write-shown
+  # A text that is only read offers no Cut and Paste, a field does.
+  MENU="$(menu_of B "A letter of the" last)"
+  picture B 9-write-menu-shown
+  [[ "$MENU" == *Copy*Select* && "$MENU" != *Cut* && "$MENU" != *Paste* ]] &&
+    good "B: the shown letter offers $MENU" || bad "B: the shown letter offers \"$MENU\""
+  # Paste is only there when something was copied.
+  phone B click 10 "Copy" >/dev/null 2>&1
+  sleep 2
+  MENU="$(menu_of B "A letter of the" first)"
+  picture B 9-write-menu-field
+  [[ "$MENU" == *Copy*Cut*Paste* ]] &&
+    good "B: the field offers $MENU" || bad "B: the field offers \"$MENU\""
+  # The menu goes with a tap beside it.
+  phone B click 10 "Write to us" >/dev/null 2>&1
+  sleep 1
   may "B: Send" phone B click 20 "Send"
   may "B: the letter has arrived" phone B wait 60 "It has reached us"
   picture B 9-write-sent
