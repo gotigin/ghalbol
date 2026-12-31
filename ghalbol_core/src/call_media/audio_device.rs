@@ -335,6 +335,8 @@ mod device_backend {
                 // The device hangs. When it answers after all, the thread goes on with it.
                 log_audio_warn("speaker does not answer, the call starts without it".to_string());
                 self.missing.speaker_failed(true);
+                // It waited for the speaker until now. The first sound it hears clears this.
+                self.missing.mic_failed(true);
                 if ready_rx.try_recv().is_ok() {
                     self.missing.speaker_failed(false);
                 }
