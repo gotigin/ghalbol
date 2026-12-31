@@ -80,7 +80,7 @@ caret 0.11.2 — MIT OR Apache-2.0 — https://gitlab.torproject.org/tpo/core/ar
 cesu8 1.1.0 — Apache-2.0/MIT — https://github.com/emk/cesu8-rs
 cfg-if 1.0.4 — MIT OR Apache-2.0 — https://github.com/rust-lang/cfg-if
 cfg-if 1.0.5 — MIT OR Apache-2.0 — https://github.com/rust-lang/cfg-if
-chacha20 0.10.1 — MIT OR Apache-2.0 — https://github.com/RustCrypto/stream-ciphers
+chacha20 0.10.2 — MIT OR Apache-2.0 — https://github.com/RustCrypto/stream-ciphers
 chacha20 0.9.1 — Apache-2.0 OR MIT — https://github.com/RustCrypto/stream-ciphers
 chacha20poly1305 0.10.1 — Apache-2.0 OR MIT — https://github.com/RustCrypto/AEADs/tree/master/chacha20poly1305
 chrono 0.4.46 — MIT OR Apache-2.0 — https://github.com/chronotope/chrono
@@ -111,8 +111,8 @@ crypto-common 0.1.7 — MIT OR Apache-2.0 — https://github.com/RustCrypto/trai
 crypto-common 0.2.2 — MIT OR Apache-2.0 — https://github.com/RustCrypto/traits
 ctr 0.10.1 — MIT OR Apache-2.0 — https://github.com/RustCrypto/block-modes
 ctr 0.9.2 — MIT OR Apache-2.0 — https://github.com/RustCrypto/block-modes
-ctutils 0.4.2 — Apache-2.0 OR MIT — https://github.com/RustCrypto/utils
-curve25519-dalek 4.1.3 — BSD-3-Clause — https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek
+ctutils 0.4.9 — Apache-2.0 OR MIT — https://github.com/RustCrypto/utils
+curve25519-dalek 4.1.4 — BSD-3-Clause — https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek
 curve25519-dalek 5.1.1 — BSD-3-Clause — https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek
 curve25519-dalek-derive 0.1.1 — MIT/Apache-2.0 — https://github.com/dalek-cryptography/curve25519-dalek
 darling 0.14.4 — MIT — https://github.com/TedDriggs/darling
@@ -168,7 +168,7 @@ enumset_derive 0.15.1 — MIT/Apache-2.0 — https://github.com/Lymia/enumset
 equivalent 1.0.2 — Apache-2.0 OR MIT — https://github.com/indexmap-rs/equivalent
 errno 0.3.14 — MIT OR Apache-2.0 — https://github.com/lambda-fairy/rust-errno
 error-code 3.4.1 — BSL-1.0 — https://github.com/DoumanAsh/error-code
-event-listener 5.4.1 — Apache-2.0 OR MIT — https://github.com/smol-rs/event-listener
+event-listener 5.4.2 — Apache-2.0 OR MIT — https://github.com/smol-rs/event-listener
 event-listener-strategy 0.5.4 — Apache-2.0 OR MIT — https://github.com/smol-rs/event-listener-strategy
 extend 1.2.0 — MIT — https://github.com/davidpdrsn/extend
 extended 0.1.0 — MIT — https://github.com/depp/extended-rs
@@ -188,7 +188,7 @@ flume 0.12.0 — Apache-2.0/MIT — https://github.com/zesterer/flume
 fnv 1.0.7 — Apache-2.0 / MIT — https://github.com/servo/rust-fnv
 foldhash 0.1.5 — Zlib — https://github.com/orlp/foldhash
 foldhash 0.2.0 — Zlib — https://github.com/orlp/foldhash
-form_urlencoded 1.2.2 — MIT OR Apache-2.0 — https://github.com/servo/rust-url
+form_urlencoded 1.2.3 — MIT OR Apache-2.0 — https://github.com/servo/rust-url
 fs-mistrust 0.16.2 — MIT OR Apache-2.0 — https://gitlab.torproject.org/tpo/core/arti.git/
 fs4 0.13.1 — MIT OR Apache-2.0 — https://github.com/al8n/fs4-rs
 fslock-guard 0.9.2 — MIT OR Apache-2.0 — https://gitlab.torproject.org/tpo/core/arti.git/
@@ -218,7 +218,7 @@ ghash 0.5.1 — Apache-2.0 OR MIT — https://github.com/RustCrypto/universal-ha
 gif 0.14.2 — MIT OR Apache-2.0 — https://github.com/image-rs/image-gif
 glob-match 0.2.1 — MIT — registry+https://github.com/rust-lang/crates.io-index
 group 0.13.0 — MIT/Apache-2.0 — https://github.com/zkcrypto/group
-h2 0.4.15 — MIT — https://github.com/hyperium/h2
+h2 0.4.21 — MIT — https://github.com/hyperium/h2
 half 2.7.1 — MIT OR Apache-2.0 — https://github.com/VoidStarKat/half-rs
 hashbrown 0.12.3 — MIT OR Apache-2.0 — https://github.com/rust-lang/hashbrown
 hashbrown 0.15.5 — MIT OR Apache-2.0 — https://github.com/rust-lang/hashbrown
@@ -418,7 +418,7 @@ phf_shared 0.13.1 — MIT — https://github.com/rust-phf/rust-phf
 phf_shared 0.14.0 — MIT — https://github.com/rust-phf/rust-phf
 pin-project 1.2.0 — Apache-2.0 OR MIT — https://github.com/taiki-e/pin-project
 pin-project-internal 1.2.0 — Apache-2.0 OR MIT — https://github.com/taiki-e/pin-project
-pin-project-lite 0.2.17 — Apache-2.0 OR MIT — https://github.com/taiki-e/pin-project-lite
+pin-project-lite 0.2.19 — Apache-2.0 OR MIT — https://github.com/taiki-e/pin-project-lite
 piper 0.2.5 — MIT OR Apache-2.0 — https://github.com/smol-rs/piper
 pkcs1 0.7.5 — Apache-2.0 OR MIT — https://github.com/RustCrypto/formats/tree/master/pkcs1
 pkcs8 0.10.2 — Apache-2.0 OR MIT — https://github.com/RustCrypto/formats/tree/master/pkcs8
@@ -443,9 +443,9 @@ pxfm 0.1.29 — BSD-3-Clause OR Apache-2.0 — https://github.com/awxkee/pxfm
 qrcode 0.14.1 — MIT OR Apache-2.0 — https://github.com/kennytm/qrcode-rust
 quick-error 2.0.1 — MIT/Apache-2.0 — http://github.com/tailhook/quick-error
 quick-xml 0.41.0 — MIT — https://github.com/tafia/quick-xml
-quinn 0.11.11 — MIT OR Apache-2.0 — https://github.com/quinn-rs/quinn
-quinn-proto 0.11.16 — MIT OR Apache-2.0 — https://github.com/quinn-rs/quinn
-quinn-udp 0.5.15 — MIT OR Apache-2.0 — https://github.com/quinn-rs/quinn
+quinn 0.11.12 — MIT OR Apache-2.0 — https://github.com/quinn-rs/quinn
+quinn-proto 0.11.19 — MIT OR Apache-2.0 — https://github.com/quinn-rs/quinn
+quinn-udp 0.5.16 — MIT OR Apache-2.0 — https://github.com/quinn-rs/quinn
 quote 1.0.46 — MIT OR Apache-2.0 — https://github.com/dtolnay/quote
 radium 0.7.0 — MIT — https://github.com/bitvecto-rs/radium
 rand 0.10.5 — MIT OR Apache-2.0 — https://github.com/rust-random/rand
@@ -484,7 +484,7 @@ rusqlite 0.39.0 — MIT — https://github.com/rusqlite/rusqlite
 rustc-hash 1.1.0 — Apache-2.0/MIT — https://github.com/rust-lang-nursery/rustc-hash
 rustc-hash 2.1.3 — Apache-2.0 OR MIT — https://github.com/rust-lang/rustc-hash
 rusticata-macros 4.1.0 — MIT/Apache-2.0 — https://github.com/rusticata/rusticata-macros.git
-rustix 1.1.4 — Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT — https://github.com/bytecodealliance/rustix
+rustix 1.1.7 — Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT — https://github.com/bytecodealliance/rustix
 rustls 0.23.49 — Apache-2.0 OR ISC OR MIT — https://github.com/rustls/rustls
 rustls-native-certs 0.8.4 — Apache-2.0 OR ISC OR MIT — https://github.com/rustls/rustls-native-certs
 rustls-pki-types 1.15.0 — MIT OR Apache-2.0 — https://github.com/rustls/pki-types
@@ -676,7 +676,7 @@ universal-hash 0.6.1 — MIT OR Apache-2.0 — https://github.com/RustCrypto/tra
 untrusted 0.7.1 — ISC — https://github.com/briansmith/untrusted
 untrusted 0.9.0 — ISC — https://github.com/briansmith/untrusted
 unty 0.0.4 — MIT OR Apache-2.0 — https://github.com/bincode-org/unty
-url 2.5.8 — MIT OR Apache-2.0 — https://github.com/servo/rust-url
+url 2.5.9 — MIT OR Apache-2.0 — https://github.com/servo/rust-url
 urlencoding 2.1.3 — MIT — https://github.com/kornelski/rust_urlencoding
 utf-8 0.7.6 — MIT OR Apache-2.0 — https://github.com/SimonSapin/rust-utf8
 utf8_iter 1.0.4 — Apache-2.0 OR MIT — https://github.com/hsivonen/utf8_iter
@@ -702,7 +702,7 @@ weak-table 0.4.0 — MIT — https://github.com/tov/weak-table-rs
 web-time 1.1.0 — MIT OR Apache-2.0 — https://github.com/daxpedda/web-time
 web-time-compat 0.3.1 — MIT OR Apache-2.0 — https://gitlab.torproject.org/tpo/core/arti.git/
 webpki-roots 0.26.11 — CDLA-Permissive-2.0 — https://github.com/rustls/webpki-roots
-webpki-roots 1.0.7 — CDLA-Permissive-2.0 — https://github.com/rustls/webpki-roots
+webpki-roots 1.0.12 — CDLA-Permissive-2.0 — https://github.com/rustls/webpki-roots
 weezl 0.1.12 — MIT OR Apache-2.0 — https://github.com/image-rs/weezl
 wide 0.7.33 — Zlib OR Apache-2.0 OR MIT — https://github.com/Lokathor/wide
 winapi 0.3.9 — MIT/Apache-2.0 — https://github.com/retep998/winapi-rs
@@ -740,9 +740,10 @@ x509-parser 0.18.1 — MIT OR Apache-2.0 — https://github.com/rusticata/x509-p
 yasna 0.6.0 — MIT OR Apache-2.0 — https://github.com/qnighy/yasna.rs
 yoke 0.8.4 — Unicode-3.0 — https://github.com/unicode-org/icu4x
 yoke-derive 0.8.4 — Unicode-3.0 — https://github.com/unicode-org/icu4x
-zbus 5.16.0 — MIT — https://github.com/z-galaxy/zbus/
-zbus_macros 5.16.0 — MIT — https://github.com/z-galaxy/zbus/
-zbus_names 4.3.2 — MIT — https://github.com/z-galaxy/zbus/
+zbus 5.19.2 — MIT — https://github.com/z-galaxy/zbus/
+zbus_macros 5.19.2 — MIT — https://github.com/z-galaxy/zbus/
+zbus_names 4.3.5 — MIT — https://github.com/z-galaxy/zbus/
+zcheapstr 1.4.0 — MIT — https://github.com/z-galaxy/zcheapstr/
 zerocopy 0.8.39 — BSD-2-Clause OR Apache-2.0 OR MIT — https://github.com/google/zerocopy
 zerocopy 0.8.52 — BSD-2-Clause OR Apache-2.0 OR MIT — https://github.com/google/zerocopy
 zerocopy-derive 0.8.52 — BSD-2-Clause OR Apache-2.0 OR MIT — https://github.com/google/zerocopy
@@ -760,9 +761,9 @@ zstd-safe 8.5.0 — BSD-3-Clause — https://github.com/gyscos/zstd-rs
 zstd-sys 2.2.1+zstd.1.6.0 — BSD-3-Clause AND BSD-2-Clause — https://github.com/gyscos/zstd-rs
 zune-core 0.5.3 — MIT OR Apache-2.0 OR Zlib — https://github.com/etemesi254/zune-image
 zune-jpeg 0.5.15 — MIT OR Apache-2.0 OR Zlib — https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg
-zvariant 5.12.0 — MIT — https://github.com/z-galaxy/zbus/
-zvariant_derive 5.12.0 — MIT — https://github.com/z-galaxy/zbus/
-zvariant_utils 3.4.0 — MIT — https://github.com/z-galaxy/zbus/
+zvariant 5.15.2 — MIT — https://github.com/z-galaxy/zbus/
+zvariant_derive 5.15.1 — MIT — https://github.com/z-galaxy/zbus/
+zvariant_utils 4.2.1 — MIT — https://github.com/z-galaxy/zbus/
 Noto Sans, Noto Color Emoji (fonts) — OFL-1.1 — https://github.com/notofonts
 LXGW WenKai (font) — OFL-1.1 — https://github.com/lxgw/LxgwWenKai
 IBM Plex Sans (font) — OFL-1.1 — https://github.com/IBM/plex
@@ -1018,7 +1019,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ==============================================================================
-adler2 2.0.1, allocator-api2 0.2.21, async-channel 2.5.0, async-executor 1.14.0, async-fs 2.2.0, async-io 2.6.0, async-lock 3.4.2, async-net 2.0.0, async-process 2.5.0, async-recursion 1.1.1, async-signal 0.2.14, async-task 4.7.1, async-trait 0.1.95, atomic-waker 1.1.2, blocking 1.6.2, concurrent-queue 2.5.0, curve25519-dalek-derive 0.1.1, displaydoc 0.2.6, dyn-clone 1.0.20, emojis 0.9.1, endi 1.1.1, event-listener 5.4.1, event-listener-strategy 0.5.4, fastrand 2.4.1, flume 0.11.1, flume 0.12.0, futures-lite 2.6.1, group 0.13.0, inventory 0.3.29, itoa 1.0.18, linux-raw-sys 0.12.1, minimal-lexical 0.2.1, num_enum 0.7.6, num_enum_derive 0.7.6, once_cell 1.21.3, once_cell 1.21.4, ordered-stream 0.2.0, parking 2.2.1, paste 1.0.15, pin-project 1.2.0, pin-project-internal 1.2.0, pin-project-lite 0.2.17, piper 0.2.5, polling 3.11.0, proc-macro-crate 3.5.0, proc-macro2 1.0.106, quote 1.0.46, ref-cast 1.0.27, ref-cast-impl 1.0.27, rsa 0.9.10, rtrb 0.3.6, rustc-hash 1.1.0, rustc-hash 2.1.3, rustix 1.1.4, rustversion 1.0.22, sdfer 0.2.1, serde 1.0.230, serde_bytes 0.11.19, serde_core 1.0.230, serde_derive 1.0.230, serde_ignored 0.1.14, serde_json 1.0.157, serde_repr 0.1.20, simd_cesu8 1.1.1, siphasher 1.0.6, syn 1.0.109, syn 2.0.118, syn 3.0.6, thiserror 1.0.69, thiserror 2.0.18, thiserror-impl 1.0.69, thiserror-impl 2.0.18, tinyvec 1.11.0, unicode-ident 1.0.22, unicode-ident 1.0.24, utf-8 0.7.6, winnow 0.7.15, winnow 1.0.3, zmij 1.0.21, zvariant_utils 3.4.0
+adler2 2.0.1, allocator-api2 0.2.21, async-channel 2.5.0, async-executor 1.14.0, async-fs 2.2.0, async-io 2.6.0, async-lock 3.4.2, async-net 2.0.0, async-process 2.5.0, async-recursion 1.1.1, async-signal 0.2.14, async-task 4.7.1, async-trait 0.1.95, atomic-waker 1.1.2, blocking 1.6.2, concurrent-queue 2.5.0, curve25519-dalek-derive 0.1.1, displaydoc 0.2.6, dyn-clone 1.0.20, emojis 0.9.1, endi 1.1.1, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.4.1, flume 0.11.1, flume 0.12.0, futures-lite 2.6.1, group 0.13.0, inventory 0.3.29, itoa 1.0.18, linux-raw-sys 0.12.1, minimal-lexical 0.2.1, num_enum 0.7.6, num_enum_derive 0.7.6, once_cell 1.21.3, once_cell 1.21.4, ordered-stream 0.2.0, parking 2.2.1, paste 1.0.15, pin-project 1.2.0, pin-project-internal 1.2.0, pin-project-lite 0.2.19, piper 0.2.5, polling 3.11.0, proc-macro-crate 3.5.0, proc-macro2 1.0.106, quote 1.0.46, ref-cast 1.0.27, ref-cast-impl 1.0.27, rsa 0.9.10, rtrb 0.3.6, rustc-hash 1.1.0, rustc-hash 2.1.3, rustix 1.1.7, rustversion 1.0.22, sdfer 0.2.1, serde 1.0.230, serde_bytes 0.11.19, serde_core 1.0.230, serde_derive 1.0.230, serde_ignored 0.1.14, serde_json 1.0.157, serde_repr 0.1.20, simd_cesu8 1.1.1, siphasher 1.0.6, syn 1.0.109, syn 2.0.118, syn 3.0.6, thiserror 1.0.69, thiserror 2.0.18, thiserror-impl 1.0.69, thiserror-impl 2.0.18, tinyvec 1.11.0, unicode-ident 1.0.22, unicode-ident 1.0.24, utf-8 0.7.6, winnow 0.7.15, winnow 1.0.3, zmij 1.0.21, zvariant_utils 4.2.1
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -1045,7 +1046,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-aead 0.5.2, aes 0.8.4, aes 0.9.4, aes-gcm 0.10.3, argon2 0.5.3, arrayvec 0.7.6, arrayvec 0.7.8, asn1-rs 0.7.2, asn1-rs-derive 0.6.0, async-channel 2.5.0, async-compression 0.4.56, async-executor 1.14.0, async-fs 2.2.0, async-io 2.6.0, async-lock 3.4.2, async-net 2.0.0, async-process 2.5.0, async-recursion 1.1.1, async-signal 0.2.14, async-task 4.7.1, atomic 0.5.3, atomic-waker 1.1.2, base16ct 0.2.0, base64 0.22.1, base64 0.23.1, base64ct 1.8.3, bit-set 0.8.0, bit-vec 0.8.0, bit-vec 0.9.1, bitflags 1.3.2, bitflags 2.10.0, bitflags 2.13.0, blake2 0.10.6, block-buffer 0.10.4, block-buffer 0.12.1, blocking 1.6.2, bs58 0.5.1, bstr 1.14.0, by_address 1.2.1, bytemuck 1.25.0, bytemuck_derive 1.12.1, cfg-if 1.0.4, cfg-if 1.0.5, chacha20 0.10.1, chacha20 0.9.1, chacha20poly1305 0.10.1, cipher 0.4.4, cipher 0.5.3, cmov 0.5.4, compression-codecs 0.4.51, compression-core 0.4.34, concurrent-queue 2.5.0, const-oid 0.10.2, const-oid 0.9.6, core_detect 1.0.0, cpal 0.15.3, cpubits 0.1.1, cpufeatures 0.2.17, cpufeatures 0.3.0, crossbeam-queue 0.3.14, crossbeam-utils 0.8.21, crypto-bigint 0.5.5, crypto-common 0.1.7, crypto-common 0.2.2, ctr 0.10.1, ctr 0.9.2, ctutils 0.4.2, curve25519-dalek-derive 0.1.1, der 0.7.10, der 0.8.3, der-parser 10.0.0, digest 0.10.7, digest 0.11.3, displaydoc 0.2.6, downcast-rs 1.2.1, downcast-rs 2.0.2, either 1.16.0, elliptic-curve 0.13.8, emojis 0.9.1, encoding_rs 0.8.44, enumset 1.1.15, enumset_derive 0.15.1, equivalent 1.0.2, errno 0.3.14, event-listener 5.4.1, event-listener-strategy 0.5.4, fastrand 2.4.1, ff 0.13.1, filetime 0.2.29, fixedbitset 0.5.9, flate2 1.1.10, flume 0.11.1, flume 0.12.0, fnv 1.0.7, form_urlencoded 1.2.2, fs4 0.13.1, futures-lite 2.6.1, gethostname 1.1.0, ghash 0.5.1, gif 0.14.2, group 0.13.0, hashbrown 0.12.3, hashbrown 0.15.5, hashbrown 0.16.1, hashbrown 0.17.1, hashlink 0.11.1, heck 0.5.0, hkdf 0.12.4, hkdf 0.13.0, hmac 0.12.1, hmac 0.13.0, httparse 1.10.1, httpdate 1.0.3, humantime-serde 1.1.1, hybrid-array 0.4.13, hyper-rustls 0.27.9, idna 1.1.0, idna_adapter 1.2.2, imara-diff 0.2.0, indexmap 1.9.3, indexmap 2.13.0, indexmap 2.14.0, inout 0.1.4, inout 0.2.6, itertools 0.15.0, jni 0.21.1, keccak 0.2.2, lazy_static 1.5.0, liblzma 0.4.9, liblzma-sys 0.4.11, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.33, lru-slab 0.1.2, makepad-gif 0.1.0, makepad-zune-bmp 0.5.2, makepad-zune-core 0.5.1, makepad-zune-inflate 0.2.54, makepad-zune-jpeg 0.5.15, makepad-zune-png 0.5.2, makepad-zune-qoi 0.5.2, minimal-lexical 0.2.1, multiversion_no_op 1.0.0, nokhwa 0.10.11, ntapi 0.4.3, num-bigint 0.4.8, num-bigint-dig 0.8.6, num-derive 0.4.2, num-integer 0.1.47, num-iter 0.1.46, num-traits 0.2.19, num-traits 0.2.20, oid-registry 0.8.1, once_cell 1.21.3, once_cell 1.21.4, opaque-debug 0.3.1, openssl-probe 0.2.1, ordered-stream 0.2.0, p256 0.13.2, p384 0.13.1, p521 0.13.3, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, password-hash 0.5.0, pem-rfc7468 0.7.0, percent-encoding 2.3.2, petgraph 0.8.3, piper 0.2.5, pkcs1 0.7.5, pkcs8 0.10.2, pkcs8 0.11.0, png 0.18.1, polling 3.11.0, pollster 0.4.0, poly1305 0.8.0, polyval 0.6.2, polyval 0.7.3, primeorder 0.13.6, pure-rust-locales 0.8.2, qrcode 0.14.1, quinn 0.11.11, quinn-proto 0.11.16, quinn-udp 0.5.15, regex 1.12.4, regex-automata 0.4.14, regex-syntax 0.8.11, reseeding_rng 0.10.7, rsa 0.9.10, rtrb 0.3.6, rustc-hash 1.1.0, rusticata-macros 4.1.0, rustix 1.1.4, rustls 0.23.49, rustls-native-certs 0.8.4, rustls-platform-verifier 0.7.0, safe_arch 0.7.4, scoped-tls 1.0.1, scopeguard 1.2.0, sec1 0.7.3, serde_with 3.25.0, serde_with_macros 3.25.0, sha1 0.10.7, sha1 0.11.0, sha2 0.10.9, sha2 0.11.3, sha3 0.12.0, shake 0.1.0, shellexpand 3.1.2, signal-hook-registry 1.4.8, signature 2.2.0, signature 3.0.0, simd_cesu8 1.1.1, siphasher 1.0.6, smallvec 1.15.1, smallvec 1.16.7, socket2 0.6.7, spki 0.7.3, spki 0.8.1, sponge-cursor 0.1.0, ssh-cipher-fork-arti 0.2.0, ssh-encoding-fork-arti 0.2.0, ssh-key-fork-arti 0.6.7, stable_deref_trait 1.2.1, static_assertions 1.1.0, syn 1.0.109, tinyvec 1.11.0, ttf-parser 0.24.1, tungstenite 0.28.0, unicase 2.9.0, unicode-bidi 0.3.18, unicode-bidi-mirroring 0.3.0, unicode-ccc 0.3.0, unicode-linebreak 0.1.5, unicode-properties 0.1.4, unicode-segmentation 1.12.0, unicode-segmentation 1.13.3, unicode-xid 0.2.6, universal-hash 0.5.1, universal-hash 0.6.1, url 2.5.8, utf8_iter 1.0.4, uuid 1.23.4, weezl 0.1.12, wl-clipboard-rs 0.9.5, x11rb 0.13.2, x11rb-protocol 0.13.2, x509-parser 0.18.1, yasna 0.6.0, zeroize 1.9.0, zeroize_derive 1.5.0, zune-core 0.5.3, zune-jpeg 0.5.15
+aead 0.5.2, aes 0.8.4, aes 0.9.4, aes-gcm 0.10.3, argon2 0.5.3, arrayvec 0.7.6, arrayvec 0.7.8, asn1-rs 0.7.2, asn1-rs-derive 0.6.0, async-channel 2.5.0, async-compression 0.4.56, async-executor 1.14.0, async-fs 2.2.0, async-io 2.6.0, async-lock 3.4.2, async-net 2.0.0, async-process 2.5.0, async-recursion 1.1.1, async-signal 0.2.14, async-task 4.7.1, atomic 0.5.3, atomic-waker 1.1.2, base16ct 0.2.0, base64 0.22.1, base64 0.23.1, base64ct 1.8.3, bit-set 0.8.0, bit-vec 0.8.0, bit-vec 0.9.1, bitflags 1.3.2, bitflags 2.10.0, bitflags 2.13.0, blake2 0.10.6, block-buffer 0.10.4, block-buffer 0.12.1, blocking 1.6.2, bs58 0.5.1, bstr 1.14.0, by_address 1.2.1, bytemuck 1.25.0, bytemuck_derive 1.12.1, cfg-if 1.0.4, cfg-if 1.0.5, chacha20 0.10.2, chacha20 0.9.1, chacha20poly1305 0.10.1, cipher 0.4.4, cipher 0.5.3, cmov 0.5.4, compression-codecs 0.4.51, compression-core 0.4.34, concurrent-queue 2.5.0, const-oid 0.10.2, const-oid 0.9.6, core_detect 1.0.0, cpal 0.15.3, cpubits 0.1.1, cpufeatures 0.2.17, cpufeatures 0.3.0, crossbeam-queue 0.3.14, crossbeam-utils 0.8.21, crypto-bigint 0.5.5, crypto-common 0.1.7, crypto-common 0.2.2, ctr 0.10.1, ctr 0.9.2, ctutils 0.4.9, curve25519-dalek-derive 0.1.1, der 0.7.10, der 0.8.3, der-parser 10.0.0, digest 0.10.7, digest 0.11.3, displaydoc 0.2.6, downcast-rs 1.2.1, downcast-rs 2.0.2, either 1.16.0, elliptic-curve 0.13.8, emojis 0.9.1, encoding_rs 0.8.44, enumset 1.1.15, enumset_derive 0.15.1, equivalent 1.0.2, errno 0.3.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.4.1, ff 0.13.1, filetime 0.2.29, fixedbitset 0.5.9, flate2 1.1.10, flume 0.11.1, flume 0.12.0, fnv 1.0.7, form_urlencoded 1.2.3, fs4 0.13.1, futures-lite 2.6.1, gethostname 1.1.0, ghash 0.5.1, gif 0.14.2, group 0.13.0, hashbrown 0.12.3, hashbrown 0.15.5, hashbrown 0.16.1, hashbrown 0.17.1, hashlink 0.11.1, heck 0.5.0, hkdf 0.12.4, hkdf 0.13.0, hmac 0.12.1, hmac 0.13.0, httparse 1.10.1, httpdate 1.0.3, humantime-serde 1.1.1, hybrid-array 0.4.13, hyper-rustls 0.27.9, idna 1.1.0, idna_adapter 1.2.2, imara-diff 0.2.0, indexmap 1.9.3, indexmap 2.13.0, indexmap 2.14.0, inout 0.1.4, inout 0.2.6, itertools 0.15.0, jni 0.21.1, keccak 0.2.2, lazy_static 1.5.0, liblzma 0.4.9, liblzma-sys 0.4.11, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.33, lru-slab 0.1.2, makepad-gif 0.1.0, makepad-zune-bmp 0.5.2, makepad-zune-core 0.5.1, makepad-zune-inflate 0.2.54, makepad-zune-jpeg 0.5.15, makepad-zune-png 0.5.2, makepad-zune-qoi 0.5.2, minimal-lexical 0.2.1, multiversion_no_op 1.0.0, nokhwa 0.10.11, ntapi 0.4.3, num-bigint 0.4.8, num-bigint-dig 0.8.6, num-derive 0.4.2, num-integer 0.1.47, num-iter 0.1.46, num-traits 0.2.19, num-traits 0.2.20, oid-registry 0.8.1, once_cell 1.21.3, once_cell 1.21.4, opaque-debug 0.3.1, openssl-probe 0.2.1, ordered-stream 0.2.0, p256 0.13.2, p384 0.13.1, p521 0.13.3, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, password-hash 0.5.0, pem-rfc7468 0.7.0, percent-encoding 2.3.2, petgraph 0.8.3, piper 0.2.5, pkcs1 0.7.5, pkcs8 0.10.2, pkcs8 0.11.0, png 0.18.1, polling 3.11.0, pollster 0.4.0, poly1305 0.8.0, polyval 0.6.2, polyval 0.7.3, primeorder 0.13.6, pure-rust-locales 0.8.2, qrcode 0.14.1, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16, regex 1.12.4, regex-automata 0.4.14, regex-syntax 0.8.11, reseeding_rng 0.10.7, rsa 0.9.10, rtrb 0.3.6, rustc-hash 1.1.0, rusticata-macros 4.1.0, rustix 1.1.7, rustls 0.23.49, rustls-native-certs 0.8.4, rustls-platform-verifier 0.7.0, safe_arch 0.7.4, scoped-tls 1.0.1, scopeguard 1.2.0, sec1 0.7.3, serde_with 3.25.0, serde_with_macros 3.25.0, sha1 0.10.7, sha1 0.11.0, sha2 0.10.9, sha2 0.11.3, sha3 0.12.0, shake 0.1.0, shellexpand 3.1.2, signal-hook-registry 1.4.8, signature 2.2.0, signature 3.0.0, simd_cesu8 1.1.1, siphasher 1.0.6, smallvec 1.15.1, smallvec 1.16.7, socket2 0.6.7, spki 0.7.3, spki 0.8.1, sponge-cursor 0.1.0, ssh-cipher-fork-arti 0.2.0, ssh-encoding-fork-arti 0.2.0, ssh-key-fork-arti 0.6.7, stable_deref_trait 1.2.1, static_assertions 1.1.0, syn 1.0.109, tinyvec 1.11.0, ttf-parser 0.24.1, tungstenite 0.28.0, unicase 2.9.0, unicode-bidi 0.3.18, unicode-bidi-mirroring 0.3.0, unicode-ccc 0.3.0, unicode-linebreak 0.1.5, unicode-properties 0.1.4, unicode-segmentation 1.12.0, unicode-segmentation 1.13.3, unicode-xid 0.2.6, universal-hash 0.5.1, universal-hash 0.6.1, url 2.5.9, utf8_iter 1.0.4, uuid 1.23.4, weezl 0.1.12, wl-clipboard-rs 0.9.5, x11rb 0.13.2, x11rb-protocol 0.13.2, x509-parser 0.18.1, yasna 0.6.0, zeroize 1.9.0, zeroize_derive 1.5.0, zune-core 0.5.3, zune-jpeg 0.5.15
 
 Apache License
                         Version 2.0, January 2004
@@ -1428,7 +1429,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 
 ==============================================================================
-allocator-api2 0.2.21, alsa 0.9.1, arboard 3.7.0, async-trait 0.1.95, dyn-clone 1.0.20, fdeflate 0.3.7, figment 0.10.19, half 2.7.1, image 0.25.10, image-webp 0.2.5, inventory 0.3.29, itoa 1.0.18, libc 0.2.192, makepad-half 2.7.1, miniz_oxide 0.8.9, miniz_oxide 0.9.1, naga 27.0.3, nonany 0.3.0, num-conv 0.2.2, num_enum 0.7.6, num_enum_derive 0.7.6, os_str_bytes 6.6.1, paste 1.0.15, pin-project 1.2.0, pin-project-internal 1.2.0, pin-project-lite 0.2.17, proc-macro2 1.0.106, quote 1.0.46, raw-window-handle 0.6.2, ref-cast 1.0.27, ref-cast-impl 1.0.27, rustc-hash 2.1.3, rustversion 1.0.22, serde 1.0.230, serde_bytes 0.11.19, serde_core 1.0.230, serde_derive 1.0.230, serde_ignored 0.1.14, serde_json 1.0.157, serde_repr 0.1.20, simdutf8 0.1.5, syn 2.0.118, syn 3.0.6, sync_wrapper 1.0.2, thiserror 1.0.69, thiserror 2.0.18, thiserror-impl 1.0.69, thiserror-impl 2.0.18, time 0.3.55, time-core 0.1.9, time-macros 0.2.32, typed-index-collections 3.5.0, uncased 0.9.10, unicode-ident 1.0.22, unicode-ident 1.0.24, utf-8 0.7.6
+allocator-api2 0.2.21, alsa 0.9.1, arboard 3.7.0, async-trait 0.1.95, dyn-clone 1.0.20, fdeflate 0.3.7, figment 0.10.19, half 2.7.1, image 0.25.10, image-webp 0.2.5, inventory 0.3.29, itoa 1.0.18, libc 0.2.192, makepad-half 2.7.1, miniz_oxide 0.8.9, miniz_oxide 0.9.1, naga 27.0.3, nonany 0.3.0, num-conv 0.2.2, num_enum 0.7.6, num_enum_derive 0.7.6, os_str_bytes 6.6.1, paste 1.0.15, pin-project 1.2.0, pin-project-internal 1.2.0, pin-project-lite 0.2.19, proc-macro2 1.0.106, quote 1.0.46, raw-window-handle 0.6.2, ref-cast 1.0.27, ref-cast-impl 1.0.27, rustc-hash 2.1.3, rustversion 1.0.22, serde 1.0.230, serde_bytes 0.11.19, serde_core 1.0.230, serde_derive 1.0.230, serde_ignored 0.1.14, serde_json 1.0.157, serde_repr 0.1.20, simdutf8 0.1.5, syn 2.0.118, syn 3.0.6, sync_wrapper 1.0.2, thiserror 1.0.69, thiserror 2.0.18, thiserror-impl 1.0.69, thiserror-impl 2.0.18, time 0.3.55, time-core 0.1.9, time-macros 0.2.32, typed-index-collections 3.5.0, uncased 0.9.10, unicode-ident 1.0.22, unicode-ident 1.0.24, utf-8 0.7.6
 
 Apache License
                         Version 2.0, January 2004
@@ -4232,7 +4233,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-chacha20 0.10.1, polyval 0.7.3, zeroize_derive 1.5.0
+chacha20 0.10.2, polyval 0.7.3, zeroize_derive 1.5.0
 
 Copyright (c) 2019-2026 The RustCrypto Project Developers
 
@@ -5247,7 +5248,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-ctutils 0.4.2
+ctutils 0.4.9
 
 Copyright (c) 2025-2026 The RustCrypto Project Developers
 
@@ -5276,7 +5277,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-curve25519-dalek 4.1.3
+curve25519-dalek 4.1.4
 
 Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
 Copyright (c) 2016-2021 Henry de Valence. All rights reserved.
@@ -7281,7 +7282,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 ==============================================================================
-form_urlencoded 1.2.2
+form_urlencoded 1.2.3
 
 Copyright (c) 2013-2016 The rust-url developers
 
@@ -8511,7 +8512,7 @@ license, shall be dual licensed as above, without any additional terms or
 conditions.
 
 ==============================================================================
-h2 0.4.15
+h2 0.4.21
 
 Copyright (c) 2017 h2 authors
 
@@ -9574,7 +9575,7 @@ Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
 
 ==============================================================================
-idna 1.1.0, percent-encoding 2.3.2, url 2.5.8
+idna 1.1.0, percent-encoding 2.3.2, url 2.5.9
 
 Copyright (c) 2013-2025 The rust-url developers
 
@@ -10505,7 +10506,7 @@ is licensed under:
 at your option.
 
 ==============================================================================
-linux-raw-sys 0.12.1, rustix 1.1.4
+linux-raw-sys 0.12.1, rustix 1.1.7
 
 Apache License
                            Version 2.0, January 2004
@@ -13627,7 +13628,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-quinn 0.11.11, quinn-proto 0.11.16, quinn-udp 0.5.15
+quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16
 
 Copyright (c) 2018 The quinn Developers
 
@@ -15760,7 +15761,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-rustix 1.1.4
+rustix 1.1.7
 
 Short version for non-lawyers:
 
@@ -19557,7 +19558,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-webpki-roots 0.26.11, webpki-roots 1.0.7
+webpki-roots 0.26.11, webpki-roots 1.0.12
 
 # Community Data License Agreement - Permissive - Version 2.0
 
@@ -20002,9 +20003,38 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-zbus 5.16.0, zbus_macros 5.16.0, zbus_names 4.3.2, zvariant 5.12.0, zvariant_derive 5.12.0
+zbus 5.19.2, zbus_macros 5.19.2, zbus_names 4.3.5, zvariant 5.15.2, zvariant_derive 5.15.1
 
 Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+zcheapstr 1.4.0
+
+Copyright (c) 2026 Zeeshan Ali Khan & zcheapstr contributors
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
