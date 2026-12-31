@@ -1,5 +1,8 @@
 //! Local call-history lines in the chat transcript (optional GHALBOL_VOICE_V1 follow-up).
 
+use serde_json::{Value, json};
+
+use crate::call_dial::DialStage;
 use crate::call_state::{CallFacts, call_facts, now_ms};
 use crate::dm_transcript_store::StoredChatLine;
 use crate::p2p::call_active::ActiveCallSnapshot;
@@ -95,25 +98,101 @@ fn ended_at(end: End, told_ms: Option<i64>, now_ms: i64) -> i64 {
     }
 }
 
-/// Append a local-only call summary to the peer transcript (no wire send).
-pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
-    record_end(snap, reason, None);
+/// What the caller's app leaves in the mailbox when a call did not reach the other device, so that
+/// the person hears of it later. `docs/GHALBOL_VOICE_V1.md` § Missed while away.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MissedCall {
+    pub call_id: String,
+    pub video: bool,
+    /// When the caller gave up, by their clock.
+    pub at_ms: i64,
 }
 
-fn record_end(snap: &ActiveCallSnapshot, reason: &str, told_ms: Option<i64>) {
+impl MissedCall {
+    pub(crate) fn to_json(&self) -> Value {
+        json!({ "call_id": self.call_id, "video": self.video, "at_ms": self.at_ms })
+    }
+
+    pub(crate) fn from_json(raw: &Value) -> Option<Self> {
+        Some(Self {
+            call_id: raw.get("call_id")?.as_str()?.to_string(),
+            video: raw.get("video")?.as_bool()?,
+            at_ms: raw.get("at_ms")?.as_i64()?,
+        })
+    }
+
+    /// The note for the other side of our own line about a call.
+    pub(crate) fn of_line(line: &StoredChatLine) -> Option<Self> {
+        Some(Self {
+            call_id: line.message_id.as_deref()?.strip_prefix("call-")?.to_string(),
+            video: line.text.starts_with(VIDEO_CALL),
+            at_ms: line.created_at_ms?,
+        })
+    }
+
+    /// For how many more seconds the note is news. `None`: for none.
+    pub(crate) fn good_for_secs(&self, now_ms: i64) -> Option<u64> {
+        let left = LATEST_NEWS_MS - now_ms.saturating_sub(self.at_ms).max(0);
+        u64::try_from(left / 1000).ok().filter(|secs| *secs > 0)
+    }
+}
+
+/// Whether the other person has to be told through the mailbox. A device that said it rings writes
+/// the missed call down itself.
+fn needs_note(outcome: Outcome, stage: DialStage, in_other_call: bool) -> bool {
+    outcome.outgoing
+        && matches!(outcome.end, End::NoAnswer | End::Cancelled | End::NoSound)
+        && matches!(stage, DialStage::Connecting | DialStage::Sent)
+        // Both called at once, and their call took the place of ours.
+        && !in_other_call
+}
+
+/// Write down the call that `peer` tells of. False when this device knows the call already.
+pub(crate) fn record_missed_while_away(peer: &str, call: &MissedCall) -> Result<bool, String> {
+    let known = call_facts(&call.call_id).is_some_and(|f| f.dialed || f.answered_at_ms.is_some());
+    // One that still rings here gets its line when that ends.
+    if known || crate::call_state::peer_in_call(peer, &call.call_id) {
+        return Ok(false);
+    }
+    match ring_snapshot(&call.call_id, peer, call.video) {
+        Some(snap) => record_end(&snap, "missed", Some(call.at_ms)),
+        None => Ok(false),
+    }
+}
+
+/// Append the call's line to the chat. If the other person can't know of the call yet, the line
+/// waits like an unsent message until the mailbox has the note for them (`delivery_outbox_upkeep`).
+pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
+    record_or_log(snap, reason, None);
+}
+
+fn record_or_log(snap: &ActiveCallSnapshot, reason: &str, told_ms: Option<i64>) {
+    if let Err(e) = record_end(snap, reason, told_ms) {
+        crate::flow_log::warn("call", format!("call not written to the chat: {e}"));
+    }
+}
+
+/// True when the line is new.
+fn record_end(snap: &ActiveCallSnapshot, reason: &str, told_ms: Option<i64>) -> Result<bool, String> {
     let now = now_ms();
-    let Outcome { outgoing, end } = outcome(call_facts(&snap.call_id), reason, now);
+    let outcome = outcome(call_facts(&snap.call_id), reason, now);
+    let Outcome { outgoing, end } = outcome;
     let ended = ended_at(end, told_ms, now);
     if outgoing && matches!(end, End::Declined | End::NoAnswer) {
         crate::call_dial::ended(&snap.call_id, end == End::Declined);
     }
     let Some(ns) = crate::dm_event_handler::active_app_namespace() else {
-        return;
+        return Ok(false);
     };
     let peer = snap.peer_public_key_hex.trim();
     if peer.is_empty() {
-        return;
+        return Ok(false);
     }
+    let note = needs_note(
+        outcome,
+        crate::call_dial::stage(&snap.call_id),
+        crate::call_state::peer_in_other_call(peer, &snap.call_id),
+    );
     let kind = call_kind(snap);
     let text = summary_text(kind, end);
     let talked = if let End::Answered(ms) = end { ms } else { 0 };
@@ -127,7 +206,7 @@ fn record_end(snap: &ActiveCallSnapshot, reason: &str, told_ms: Option<i64>) {
             Some(peer.to_string())
         },
         message_id: Some(format!("call-{}", snap.call_id)),
-        delivery: "read".into(),
+        delivery: if note { "pending" } else { "read" }.into(),
         created_at_ms: Some(ended),
         received_at_ms: if outgoing { None } else { Some(now) },
         read_ack_sent: true,
@@ -145,9 +224,9 @@ fn record_end(snap: &ActiveCallSnapshot, reason: &str, told_ms: Option<i64>) {
         size_bytes: None,
         local_path: None,
     };
-    let added = crate::dm_transcript_store::append_if_new(&ns, peer, line);
+    let added = crate::dm_transcript_store::append_if_new(&ns, peer, line).map_err(|e| e.to_string())?;
     // The same end can come twice, and a declined call is no news when the caller hangs up.
-    if matches!(added, Ok(true)) && !crate::contacts_v1::is_shut_out(&ns, peer) {
+    if added && !crate::contacts_v1::is_shut_out(&ns, peer) {
         // Not when the chat is open in front of the person, as with a message.
         let unread = end == End::Missed
             && !crate::connect::ui_session::inbound_suppresses_hub_unread(peer, peer);
@@ -156,6 +235,7 @@ fn record_end(snap: &ActiveCallSnapshot, reason: &str, told_ms: Option<i64>) {
             crate::message_notify::notify_missed_call(peer, kind == VIDEO_CALL, ended);
         }
     }
+    Ok(added)
 }
 
 /// Snapshot-based record when ending from UI / remote hangup.
@@ -178,13 +258,19 @@ pub(crate) fn record_ring_told(
     reason: &str,
     told_ms: Option<i64>,
 ) {
+    if let Some(snap) = ring_snapshot(call_id, peer_public_key_hex, video) {
+        record_or_log(&snap, reason, told_ms);
+    }
+}
+
+fn ring_snapshot(call_id: &str, peer_public_key_hex: &str, video: bool) -> Option<ActiveCallSnapshot> {
     let call_id = call_id.trim();
     let peer = peer_public_key_hex.trim();
     // Match call_state / media ceilings — refuse pathological ids before transcript write.
     if call_id.is_empty() || call_id.len() > 128 || peer.is_empty() || peer.len() > 192 {
-        return;
+        return None;
     }
-    let snap = ActiveCallSnapshot {
+    Some(ActiveCallSnapshot {
         call_id: call_id.to_string(),
         peer_public_key_hex: peer.to_string(),
         voice_active: false,
@@ -193,8 +279,7 @@ pub(crate) fn record_ring_told(
         remote_video_on: false,
         had_video: video,
         quiet_since: None,
-    };
-    record_end(&snap, reason, told_ms);
+    })
 }
 
 #[cfg(test)]
@@ -238,6 +323,37 @@ mod tests {
         assert_eq!(line(called, "rejected"), (false, "Voice call · declined".into()));
         // Nothing known of the call, for example after a restart.
         assert_eq!(line(None, "remote_hangup"), (false, "Missed voice call".into()));
+    }
+
+    #[test]
+    fn only_a_call_that_the_other_device_may_not_know_needs_a_note() {
+        let of = |reason, dialed, answered| outcome(facts(dialed, answered), reason, 999_000);
+        for reason in ["no_answer", "ui_hangup", "peer_session_lost", "media_failed"] {
+            let ours = of(reason, true, None);
+            for stage in [DialStage::Connecting, DialStage::Sent] {
+                assert!(needs_note(ours, stage, false), "{reason} {stage:?}");
+                assert!(!needs_note(ours, stage, true), "their call took its place");
+            }
+            for stage in [DialStage::Ringing, DialStage::InOtherCall] {
+                assert!(!needs_note(ours, stage, false), "{reason} {stage:?}");
+            }
+            assert!(!needs_note(of(reason, true, Some(100_000)), DialStage::Sent, false), "answered");
+        }
+        assert!(!needs_note(of("remote_reject", true, None), DialStage::Sent, false), "declined");
+        for reason in ["missed", "remote_hangup", "rejected"] {
+            assert!(!needs_note(of(reason, false, None), DialStage::Connecting, false), "theirs");
+        }
+    }
+
+    #[test]
+    fn a_note_is_news_for_thirty_days() {
+        let day = 24 * 3600;
+        let note = MissedCall { call_id: "c".into(), video: false, at_ms: 1_000_000 };
+        let after = |days: i64| note.good_for_secs(note.at_ms + days * day * 1000);
+        assert_eq!(after(0), Some(30 * day as u64));
+        assert_eq!(after(-5), Some(30 * day as u64), "our clock was set back");
+        assert_eq!(after(29), Some(day as u64));
+        assert_eq!((after(30), after(400)), (None, None));
     }
 
     #[test]

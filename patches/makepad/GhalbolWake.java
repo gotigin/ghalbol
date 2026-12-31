@@ -115,7 +115,7 @@ public final class GhalbolWake extends BroadcastReceiver {
                             if (!open && call) {
                                 GhalbolClosedCall.ring(context);
                             } else if (!open) {
-                                GhalbolBootReceiver.postStoppedNotice(context);
+                                GhalbolBootReceiver.postWaitingNotice(context);
                             }
                             result.finish();
                         }

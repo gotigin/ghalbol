@@ -7,6 +7,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.service.notification.StatusBarNotification;
 
 /**
  * After a phone restart (or an app update), GhalBol is not running. If the person chose that this
@@ -21,6 +22,9 @@ import android.os.Build;
  */
 public final class GhalbolBootReceiver extends BroadcastReceiver {
     static final int UNLOCK_NOTIFICATION_ID = 71002;
+
+    /** The caller's note is in the mailbox within seconds; the signal for it may take a little longer. */
+    private static final long OF_THE_SAME_CALL_MS = 60 * 1000;
 
     @Override
     public void onReceive(final Context context, Intent intent) {
@@ -81,6 +85,41 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
     /** The process was ended in the background: the same notice, without a reason to explain. */
     static void postStoppedNotice(Context context) {
         postStoppedNotice(context, false);
+    }
+
+    /**
+     * Something waits in the mailbox of a closed account. A missed call that the person has not seen
+     * keeps its place: soon after it comes the caller's note about that same call, which is no news.
+     */
+    static void postWaitingNotice(Context context) {
+        try {
+            NotificationManager nm =
+                    (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            String missed = text(context, "notify_missed_call", "Missed call");
+            for (StatusBarNotification notice : nm.getActiveNotifications()) {
+                if (notice.getId() != UNLOCK_NOTIFICATION_ID
+                        || !missed.contentEquals(
+                                notice.getNotification()
+                                        .extras
+                                        .getCharSequence(Notification.EXTRA_TITLE, ""))) {
+                    continue;
+                }
+                if (System.currentTimeMillis() - notice.getPostTime() > OF_THE_SAME_CALL_MS) {
+                    postUnlockNotice(
+                            context,
+                            missed,
+                            text(
+                                    context,
+                                    "notify_unlock_to_receive",
+                                    "Enter your password to receive messages"),
+                            false);
+                }
+                return;
+            }
+        } catch (RuntimeException ignored) {
+            // As above.
+        }
+        postStoppedNotice(context);
     }
 
     /** {@code silent}: the person was just told by the ringing of a call. */

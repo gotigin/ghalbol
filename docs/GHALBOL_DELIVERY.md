@@ -359,7 +359,7 @@ The server sends signals only if `GHALBOL_DELIVERY_WAKE_URL` is set. Wire: [GHAL
 
 **Text messaging** uses this delivery server. Native-connect / LAN P2P is **not** the product chat path.
 
-**Voice and video** stay on native connect (LAN direct or coord bridge). Delivery is not involved in call media.
+**Voice and video** stay on native connect (LAN direct or coord bridge). Delivery is not involved in call media. It carries one thing about calls: when a call never reached the other device, a sealed note for its missed call, which the server can't tell from a message ([GHALBOL_VOICE_V1.md](GHALBOL_VOICE_V1.md) § Missed while away).
 
 ---
 
