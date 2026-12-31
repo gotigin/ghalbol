@@ -345,6 +345,7 @@ msg_call_missed_voice	مسڈ وائس کال
 msg_call_missed_video	مسڈ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_no_answer	{kind} · کوئی جواب نہیں
+msg_call_no_sound	{kind} · کوئی آواز نہیں
 msg_call_declined	{kind} · مسترد
 msg_call_duration	{kind} · {time}
 day_today	آج
@@ -462,6 +463,8 @@ update_there	نیا ورژن تیار ہے
 
 # ——— Call without a microphone ———
 call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکروفون کی اجازت دینے کے لیے دبائیں۔
+call_no_speaker	کوئی اسپیکر نہیں ملا۔
+call_no_microphone	کوئی مائیکروفون نہیں ملا۔
 
 # ——— Show only this chat ———
 only_chat	صرف یہ چیٹ دکھائیں

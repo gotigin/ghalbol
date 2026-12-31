@@ -345,6 +345,7 @@ msg_call_missed_voice	Кабыл алынбаган үн чалуу
 msg_call_missed_video	Кабыл алынбаган видео чалуу
 msg_call_cancelled	{kind} · жокко чыгарылды
 msg_call_no_answer	{kind} · жооп жок
+msg_call_no_sound	{kind} · үнсүз
 msg_call_declined	{kind} · четке кагылды
 msg_call_duration	{kind} · {time}
 day_today	Бүгүн
@@ -462,6 +463,8 @@ update_there	Жаңы версия даяр
 
 # ——— Call without a microphone ———
 call_not_heard	Экинчи адам сизди укпай жатат. Микрофонго уруксат берүү үчүн басыңыз.
+call_no_speaker	Динамик табылган жок.
+call_no_microphone	Микрофон табылган жок.
 
 # ——— Show only this chat ———
 only_chat	Ушул маекти гана көрсөтүү

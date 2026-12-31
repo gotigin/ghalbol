@@ -345,6 +345,7 @@ msg_call_missed_voice	अप्राप्तं ध्वनि-आह्व�
 msg_call_missed_video	अप्राप्तं चलचित्र-आह्वानम्
 msg_call_cancelled	{kind} · निरस्तम्
 msg_call_no_answer	{kind} · उत्तरं नास्ति
+msg_call_no_sound	{kind} · ध्वनिः नास्ति
 msg_call_declined	{kind} · अस्वीकृतम्
 msg_call_duration	{kind} · {time}
 day_today	अद्य
@@ -462,6 +463,8 @@ update_there	नूतनं संस्करणं सज्जम्
 
 # ——— Call without a microphone ———
 call_not_heard	अन्यः जनः भवन्तं श्रोतुं न शक्नोति। माइक्रोफोनम् अनुमन्तुं स्पृशतु।
+call_no_speaker	ध्वनिवर्धकः न प्राप्तः।
+call_no_microphone	माइक्रोफोन न प्राप्तः।
 
 # ——— Show only this chat ———
 only_chat	केवलम् एतं संवादं दर्शयतु

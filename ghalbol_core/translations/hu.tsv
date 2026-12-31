@@ -365,6 +365,7 @@ msg_call_missed_voice	Nem fogadott hanghívás
 msg_call_missed_video	Nem fogadott videohívás
 msg_call_cancelled	{kind} · megszakítva
 msg_call_no_answer	{kind} · nincs válasz
+msg_call_no_sound	{kind} · nincs hang
 msg_call_declined	{kind} · elutasítva
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Elkészült egy új verzió
 
 # ——— Call without a microphone ———
 call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.
+call_no_speaker	Nem található hangszóró.
+call_no_microphone	Nem található mikrofon.
 
 # ——— Show only this chat ———
 only_chat	Csak ezt a csevegést mutassa

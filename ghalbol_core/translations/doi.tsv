@@ -345,6 +345,7 @@ msg_call_missed_voice	छुट्टी दी वॉइस कॉल
 msg_call_missed_video	छुट्टी दी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कोई जवाब नेईं
+msg_call_no_sound	{kind} · कोई अवाज नेईं
 msg_call_declined	{kind} · नामंजूर कीती गेई
 msg_call_duration	{kind} · {time}
 day_today	अज्ज
@@ -462,6 +463,8 @@ update_there	नमां वर्जन त्यार ऐ
 
 # ——— Call without a microphone ———
 call_not_heard	दूआ माह्नू तुंदी गल्ल नेईं सुनी सकदा। माइक्रोफोन दी इजाजत देने आस्तै दबाओ।
+call_no_speaker	कोई स्पीकर नेईं थ्होआ।
+call_no_microphone	कोई माइक्रोफोन नेईं थ्होआ।
 
 # ——— Show only this chat ———
 only_chat	सिर्फ एह् चैट दस्सो

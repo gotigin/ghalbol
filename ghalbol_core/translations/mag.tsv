@@ -345,6 +345,7 @@ msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कोई जवाब नऽ
+msg_call_no_sound	{kind} · कोई आवाज न
 msg_call_declined	{kind} · मना कइल गेल
 msg_call_duration	{kind} · {time}
 day_today	आज
@@ -462,6 +463,8 @@ update_there	नया संस्करण तैयार हे
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर अदमी अपने के न सुन सकऽ हथ। माइक के अनुमति देवे ला दबावऽ।
+call_no_speaker	कोई स्पीकर नञ मिलल।
+call_no_microphone	कोई माइक नञ मिलल।
 
 # ——— Show only this chat ———
 only_chat	खाली ई चैट देखावऽ

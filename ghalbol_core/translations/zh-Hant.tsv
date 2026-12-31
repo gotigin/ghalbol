@@ -365,6 +365,7 @@ msg_call_missed_voice	未接語音通話
 msg_call_missed_video	未接視訊通話
 msg_call_cancelled	{kind} · 已取消
 msg_call_no_answer	{kind} · 無人接聽
+msg_call_no_sound	{kind} · 無聲
 msg_call_declined	{kind} · 已拒絕
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	新版本已就緒
 
 # ——— Call without a microphone ———
 call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。
+call_no_speaker	找不到喇叭。
+call_no_microphone	找不到麥克風。
 
 # ——— Show only this chat ———
 only_chat	只顯示這個聊天

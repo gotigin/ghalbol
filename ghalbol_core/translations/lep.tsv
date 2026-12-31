@@ -365,6 +365,7 @@ msg_call_missed_voice	Thop mányó-sá aw call
 msg_call_missed_video	Thop mányó-sá video sá call
 msg_call_cancelled	{kind} · chót-á
 msg_call_no_answer	{kind} · lóng ma-nyin
+msg_call_no_sound	{kind} · aw mányó
 msg_call_declined	{kind} · mányen-á
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Version ál-bo tyár
 
 # ——— Call without a microphone ———
 call_not_heard	Maro kát-sang adom-nun thyo ma-khan. Mic byi-shang tap zuk.
+call_no_speaker	Aw pe thop mányó.
+call_no_microphone	Mic thop mányó.
 
 # ——— Show only this chat ———
 only_chat	Aré chat zóng tón

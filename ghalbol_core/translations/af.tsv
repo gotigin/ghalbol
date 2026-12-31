@@ -365,6 +365,7 @@ msg_call_missed_voice	Gemiste stemoproep
 msg_call_missed_video	Gemiste video-oproep
 msg_call_cancelled	{kind} · gekanselleer
 msg_call_no_answer	{kind} · geen antwoord nie
+msg_call_no_sound	{kind} · geen klank
 msg_call_declined	{kind} · geweier
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	'n Nuwe weergawe is gereed
 
 # ——— Call without a microphone ———
 call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe te laat.
+call_no_speaker	Geen luidspreker gevind nie.
+call_no_microphone	Geen mikrofoon gevind nie.
 
 # ——— Show only this chat ———
 only_chat	Wys net hierdie klets

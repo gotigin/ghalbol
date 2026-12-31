@@ -345,6 +345,7 @@ msg_call_missed_voice	ମିସ୍‌ଡ ଭଏସ୍ କଲ୍
 msg_call_missed_video	ମିସ୍‌ଡ ଭିଡିଓ କଲ୍
 msg_call_cancelled	{kind} · ବାତିଲ୍
 msg_call_no_answer	{kind} · ଉତ୍ତର ନାହିଁ
+msg_call_no_sound	{kind} · କୌଣସି ଶବ୍ଦ ନାହିଁ
 msg_call_declined	{kind} · ପ୍ରତ୍ୟାଖ୍ୟାତ
 msg_call_duration	{kind} · {time}
 day_today	ଆଜି
@@ -462,6 +463,8 @@ update_there	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ
 
 # ——— Call without a microphone ———
 call_not_heard	ଅନ୍ୟ ବ୍ୟକ୍ତି ଆପଣଙ୍କୁ ଶୁଣିପାରୁନାହାଁନ୍ତି। ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦେବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।
+call_no_speaker	କୌଣସି ସ୍ପିକର ମିଳିଲା ନାହିଁ।
+call_no_microphone	କୌଣସି ମାଇକ୍ରୋଫୋନ୍ ମିଳିଲା ନାହିଁ।
 
 # ——— Show only this chat ———
 only_chat	କେବଳ ଏହି ଚାଟ୍ ଦେଖାନ୍ତୁ

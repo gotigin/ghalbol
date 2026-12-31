@@ -365,6 +365,7 @@ msg_call_missed_voice	Buraxılmış səsli zəng
 msg_call_missed_video	Buraxılmış video zəng
 msg_call_cancelled	{kind} · ləğv edildi
 msg_call_no_answer	{kind} · cavab yoxdur
+msg_call_no_sound	{kind} · səssiz
 msg_call_declined	{kind} · imtina edildi
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Yeni versiya hazırdır
 
 # ——— Call without a microphone ———
 call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün toxunun.
+call_no_speaker	Dinamik tapılmadı.
+call_no_microphone	Mikrofon tapılmadı.
 
 # ——— Show only this chat ———
 only_chat	Yalnız bu söhbəti göstər

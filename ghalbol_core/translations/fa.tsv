@@ -365,6 +365,7 @@ msg_call_missed_voice	تماس صوتی بی‌پاسخ
 msg_call_missed_video	تماس تصویری بی‌پاسخ
 msg_call_cancelled	{kind} · لغو شد
 msg_call_no_answer	{kind} · بدون پاسخ
+msg_call_no_sound	{kind} · بدون صدا
 msg_call_declined	{kind} · رد شد
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	نسخهٔ تازه آماده است
 
 # ——— Call without a microphone ———
 call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برای اجازه دادن به میکروفون بزنید.
+call_no_speaker	بلندگویی پیدا نشد.
+call_no_microphone	میکروفونی پیدا نشد.
 
 # ——— Show only this chat ———
 only_chat	فقط همین گفتگو نمایش داده شود

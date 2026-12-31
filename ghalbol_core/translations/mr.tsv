@@ -365,6 +365,7 @@ msg_call_missed_voice	मिस्ड व्हॉइस कॉल
 msg_call_missed_video	मिस्ड व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · उत्तर नाही
+msg_call_no_sound	{kind} · आवाज नाही
 msg_call_declined	{kind} · नाकारला
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	नवीन आवृत्ती तयार आहे
 
 # ——— Call without a microphone ———
 call_not_heard	समोरच्या व्यक्तीला तुमचा आवाज ऐकू येत नाही. मायक्रोफोनला परवानगी देण्यासाठी टॅप करा.
+call_no_speaker	स्पीकर सापडला नाही.
+call_no_microphone	मायक्रोफोन सापडला नाही.
 
 # ——— Show only this chat ———
 only_chat	फक्त हा चॅट दाखवा

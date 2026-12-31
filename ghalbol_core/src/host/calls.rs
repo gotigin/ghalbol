@@ -592,6 +592,9 @@ pub struct CallView {
     pub way: CallWay,
     /// Nothing has arrived from the other device for a moment.
     pub quiet: bool,
+    /// No speaker or microphone of this device works. The call goes on without.
+    pub no_speaker: bool,
+    pub no_mic: bool,
     /// Our own picture is from the camera that faces us: it is shown as in a mirror.
     pub mirror_own: bool,
     /// How far our own unanswered call has come.
@@ -616,7 +619,10 @@ pub fn call_view() -> CallView {
     };
     let call_id = status.get("call_id").and_then(|v| v.as_str()).unwrap_or("").to_string();
     let media = crate::p2p::call_active::snapshot().filter(|s| s.call_id == call_id);
+    let (no_speaker, no_mic) = crate::call_media::missing_sound::of(&call_id);
     CallView {
+        no_speaker,
+        no_mic,
         quiet: media.as_ref().is_some_and(|s| s.quiet()),
         phase,
         video: call_shows_video_from(&status),

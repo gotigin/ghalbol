@@ -8,7 +8,8 @@
 //!
 //! All streams live on a dedicated OS thread that owns them for their whole lifetime (they are not
 //! `Send` everywhere); audio crosses threads only through channels and a lock-free queue. When a
-//! device goes away, that thread opens the current one, and the call goes on.
+//! device goes away, that thread opens the current one, and the call goes on. So it does when there
+//! is none: [`MissingSound`] tells the call screen, and a device that is connected later is used.
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -17,6 +18,7 @@ use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
 
 use super::FRAME_SAMPLES;
+use super::missing_sound::MissingSound;
 use super::session::{AudioBackend, AudioStreams, PlayoutWant};
 use super::{log_audio_info, log_audio_warn};
 
@@ -233,6 +235,8 @@ mod device_backend {
     pub(super) struct SpeakerState {
         /// Most samples (per channel) one callback asked for.
         largest_read: AtomicUsize,
+        /// How often the speaker asked for sound.
+        reads: AtomicUsize,
         /// Callbacks that found too little sound waiting.
         underruns: AtomicUsize,
     }
@@ -286,6 +290,7 @@ mod device_backend {
 
     pub struct DeviceAudioBackend {
         stop: Arc<AtomicBool>,
+        missing: Arc<MissingSound>,
         thread: Option<std::thread::JoinHandle<()>>,
     }
 
@@ -299,6 +304,7 @@ mod device_backend {
         pub fn new() -> Self {
             Self {
                 stop: Arc::new(AtomicBool::new(false)),
+                missing: Arc::default(),
                 thread: None,
             }
         }
@@ -310,46 +316,57 @@ mod device_backend {
             let (playout_tx, playout_rx) = mpsc::channel::<Vec<i16>>(MAX_REQUESTED);
             let (want_tx, playout_want) = mpsc::channel::<PlayoutWant>(MAX_REQUESTED);
             let stop = Arc::clone(&self.stop);
-            let stop_thread = Arc::clone(&stop);
+            let missing = Arc::clone(&self.missing);
 
-            // The audio thread builds + owns both cpal streams (not Send) and
-            // signals readiness/error back through a oneshot-style channel.
-            let (ready_tx, ready_rx) = std::sync::mpsc::channel::<Result<(), String>>();
+            // The audio thread builds + owns both cpal streams (not Send) and says here when the
+            // speaker runs, or that the call has to start without one.
+            let (ready_tx, ready_rx) = std::sync::mpsc::channel::<()>();
             let thread = std::thread::Builder::new()
                 .name("ghalbol-audio".into())
                 .spawn(move || {
-                    audio_thread_main(stop_thread, cap_tx, playout_rx, want_tx, ready_tx);
+                    audio_thread_main(stop, &missing, cap_tx, playout_rx, want_tx, ready_tx);
                 })
                 .map_err(|e| format!("spawn audio thread: {e}"))?;
+            self.thread = Some(thread);
+            #[cfg(target_os = "linux")]
+            super::super::sound_blocks::watch_for_dummies(&self.stop, &self.missing);
 
-            match ready_rx.recv_timeout(FIRST_OPEN_LIMIT + Duration::from_secs(3)) {
-                Ok(Ok(())) => {
-                    self.thread = Some(thread);
-                    Ok(AudioStreams {
-                        capture_rx,
-                        playout_tx,
-                        playout_want,
-                    })
-                }
-                Ok(Err(e)) => {
-                    stop.store(true, Ordering::Relaxed);
-                    let _ = thread.join();
-                    Err(e)
-                }
-                Err(_) => {
-                    // The device hangs, so the thread cannot be waited for. It ends by itself
-                    // when the device answers after all.
-                    stop.store(true, Ordering::Relaxed);
-                    Err("audio device init timed out".to_string())
+            if ready_rx.recv_timeout(HANGING).is_err() {
+                // The device hangs. When it answers after all, the thread goes on with it.
+                log_audio_warn("speaker does not answer, the call starts without it".to_string());
+                self.missing.speaker_failed(true);
+                // It waited for the speaker until now. The first sound it hears clears this.
+                self.missing.mic_failed(true);
+                if ready_rx.try_recv().is_ok() {
+                    self.missing.speaker_failed(false);
                 }
             }
+            Ok(AudioStreams {
+                capture_rx,
+                playout_tx,
+                playout_want,
+            })
         }
 
         fn stop(&mut self) {
             self.stop.store(true, Ordering::Relaxed);
-            if let Some(t) = self.thread.take() {
-                let _ = t.join();
+            let Some(thread) = self.thread.take() else {
+                return;
+            };
+            // A device that hangs cannot be waited for. Its thread ends when it answers.
+            let until = Instant::now() + HANGING;
+            while !thread.is_finished() {
+                if Instant::now() >= until {
+                    log_audio_warn("sound device does not answer, left alone".to_string());
+                    return;
+                }
+                std::thread::sleep(Duration::from_millis(2));
             }
+            let _ = thread.join();
+        }
+
+        fn missing(&self) -> Option<Arc<MissingSound>> {
+            Some(Arc::clone(&self.missing))
         }
     }
 
@@ -372,6 +389,7 @@ mod device_backend {
         /// False when too little sound waits.
         pub(super) fn begin(&mut self, frames: usize) -> bool {
             self.state.largest_read.fetch_max(frames, Ordering::Relaxed);
+            self.state.reads.fetch_add(1, Ordering::Relaxed);
             self.started |= !self.queue.is_empty();
             let short = self.started && self.queue.slots() < frames;
             if short {
@@ -457,69 +475,67 @@ mod device_backend {
 
     /// Wait before a device is opened again when that just failed, or when it left at once.
     const REOPEN_WAIT: Duration = Duration::from_millis(200);
-    /// How long the first speaker of a call may take. Android closes a stream that is opened while
-    /// the sound moves from the ringtone to the call, and the next one works.
-    const FIRST_OPEN_LIMIT: Duration = Duration::from_secs(2);
-    /// Wait before looking for a microphone again.
-    const MIC_RETRY: Duration = Duration::from_secs(2);
+    /// How long a call may be without a device before it says so, and starts without one. Android
+    /// closes a stream that is opened while the sound moves from the ringtone to the call, and the
+    /// next one works.
+    const MISSING_AFTER: Duration = Duration::from_secs(2);
+    /// A device that has not answered for this long is not waited for.
+    const HANGING: Duration = Duration::from_secs(5);
+    /// Wait before looking again for a device that is missing.
+    const MISSING_RETRY: Duration = Duration::from_secs(2);
     /// A microphone that delivers nothing for this long, not even silence, is opened again.
     const MIC_STUCK: Duration = Duration::from_secs(3);
+    /// A speaker that has not asked for sound for this long after it opened counts as missing. One
+    /// that stops asking is opened again: a device can go away without an error (Linux, when the
+    /// sound service ends).
+    const SPEAKER_SILENT: Duration = Duration::from_secs(3);
 
     /// Runs the speaker, and the microphone on a thread of its own: a new route (speaker button,
     /// headset) closes both, and neither should wait for the other to come back.
     fn audio_thread_main(
         stop: Arc<AtomicBool>,
+        missing: &Arc<MissingSound>,
         cap_tx: mpsc::Sender<Vec<i16>>,
         mut playout_rx: mpsc::Receiver<Vec<i16>>,
         want_tx: mpsc::Sender<PlayoutWant>,
-        ready_tx: std::sync::mpsc::Sender<Result<(), String>>,
+        ready_tx: std::sync::mpsc::Sender<()>,
     ) {
-        // Set by a stream that failed or whose device went away.
-        let gone = Arc::new(AtomicBool::new(false));
-        let until = Instant::now() + FIRST_OPEN_LIMIT;
-        let mut speaker = loop {
-            gone.store(false, Ordering::Relaxed);
-            match open_speaker(&gone) {
-                Ok(s) => break s,
-                Err(e) if stop.load(Ordering::Relaxed) || Instant::now() >= until => {
-                    let _ = ready_tx.send(Err(e));
-                    return;
-                }
-                Err(e) => {
-                    log_audio_warn(format!("open speaker, trying again: {e}"));
-                    std::thread::sleep(REOPEN_WAIT);
-                }
-            }
-        };
-        let _ = ready_tx.send(Ok(()));
-        let mic_stop = Arc::clone(&stop);
+        // The microphone waits for the first speaker, but not for one that hangs. `cap_tx` stays
+        // open here as well: the call would end with it.
+        let (mic_go, mic_wait) = std::sync::mpsc::channel::<()>();
+        let (mic_stop, mic_missing, mic_tx) =
+            (Arc::clone(&stop), Arc::clone(missing), cap_tx.clone());
         let mic = std::thread::Builder::new()
             .name("ghalbol-mic".into())
-            .spawn(move || mic_thread_main(&mic_stop, &cap_tx))
-            .map_err(|e| log_audio_warn(format!("mic thread: {e}")))
+            .spawn(move || {
+                let _ = mic_wait.recv_timeout(HANGING);
+                mic_thread_main(&mic_stop, &mic_missing, &mic_tx);
+            })
+            .map_err(|e| {
+                log_audio_warn(format!("mic thread: {e}"));
+                missing.mic_failed(true);
+            })
             .ok();
-        'call: loop {
+        let start_call = || {
+            let _ = ready_tx.send(());
+            let _ = mic_go.send(());
+        };
+        // Set by a stream that failed or whose device went away.
+        let gone = Arc::new(AtomicBool::new(false));
+        let mut speaker = open_some_speaker(open_speaker, &stop, &gone, missing, &start_call);
+        start_call();
+        let mut silent_since = None;
+        while let Some(open) = speaker {
             let opened = Instant::now();
-            if !run_speaker(&stop, &gone, speaker, &mut playout_rx, &want_tx) {
+            let silent = (missing.as_ref(), &mut silent_since);
+            if !run_speaker(&stop, &gone, silent, open, &mut playout_rx, &want_tx) {
                 break;
             }
             log_audio_info("speaker went away, opening the current one".to_string());
             if opened.elapsed() < REOPEN_WAIT {
                 std::thread::sleep(REOPEN_WAIT);
             }
-            speaker = loop {
-                if stop.load(Ordering::Relaxed) {
-                    break 'call;
-                }
-                gone.store(false, Ordering::Relaxed);
-                match open_speaker(&gone) {
-                    Ok(s) => break s,
-                    Err(e) => {
-                        log_audio_warn(format!("open speaker again: {e}"));
-                        std::thread::sleep(REOPEN_WAIT);
-                    }
-                }
-            };
+            speaker = open_some_speaker(open_speaker, &stop, &gone, missing, || ());
         }
         // The session may have ended first; the mic must close as well.
         stop.store(true, Ordering::Relaxed);
@@ -529,9 +545,52 @@ mod device_backend {
         log_audio_info("audio devices stopped".to_string());
     }
 
+    /// Sleep, but not past the end of the call.
+    fn pause(stop: &AtomicBool, wait: Duration) {
+        let until = Instant::now() + wait;
+        while !stop.load(Ordering::Relaxed) && Instant::now() < until {
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+
+    /// The current speaker, as soon as one opens. After [`MISSING_AFTER`] it counts as missing, and
+    /// `none_yet` runs. `None` when the call ended first.
+    pub(super) fn open_some_speaker<S>(
+        open: impl Fn(&Arc<AtomicBool>) -> Result<S, String>,
+        stop: &AtomicBool,
+        gone: &Arc<AtomicBool>,
+        missing: &MissingSound,
+        none_yet: impl Fn(),
+    ) -> Option<S> {
+        let until = Instant::now() + MISSING_AFTER;
+        let mut warned = false;
+        let mut late = false;
+        while !stop.load(Ordering::Relaxed) {
+            gone.store(false, Ordering::Relaxed);
+            match open(gone) {
+                Ok(speaker) => return Some(speaker),
+                Err(e) if !warned => log_audio_warn(format!("open speaker, trying again: {e}")),
+                Err(_) => {}
+            }
+            warned = true;
+            if !late && Instant::now() >= until {
+                late = true;
+                log_audio_warn("no speaker, the call goes on without it".to_string());
+                missing.speaker_failed(true);
+                none_yet();
+            }
+            pause(stop, if late { MISSING_RETRY } else { REOPEN_WAIT });
+        }
+        None
+    }
+
     /// The mic is optional: a call still works one-way without it, and one that is connected
     /// later is picked up.
-    fn mic_thread_main(stop: &AtomicBool, cap_tx: &mpsc::Sender<Vec<i16>>) {
+    fn mic_thread_main(
+        stop: &AtomicBool,
+        missing: &MissingSound,
+        cap_tx: &mpsc::Sender<Vec<i16>>,
+    ) {
         const POLL: Duration = Duration::from_millis(10);
         let gone = Arc::new(AtomicBool::new(false));
         let out = MicOut {
@@ -539,18 +598,21 @@ mod device_backend {
             heard: Arc::new(AtomicBool::new(false)),
         };
         let mut warned = false;
+        let mut heard_last = Instant::now();
         let mut follow_route = true;
         while !stop.load(Ordering::Relaxed) {
             gone.store(false, Ordering::Relaxed);
             let opened = Instant::now();
             let wait = match open_mic(&out, &gone, follow_route) {
                 Ok(_mic) => {
-                    warned = false;
                     let mut heard_at = Instant::now();
                     while !stop.load(Ordering::Relaxed) && !gone.load(Ordering::Relaxed) {
                         std::thread::sleep(POLL);
                         if out.heard.swap(false, Ordering::Relaxed) {
                             heard_at = Instant::now();
+                            heard_last = heard_at;
+                            warned = false;
+                            missing.mic_failed(false);
                         } else if heard_at.elapsed() > MIC_STUCK {
                             log_audio_warn("mic delivers nothing, opening it again".to_string());
                             follow_route = false;
@@ -564,21 +626,22 @@ mod device_backend {
                         log_audio_warn(format!("no mic, the call is playback-only: {e}"));
                     }
                     warned = true;
-                    MIC_RETRY
+                    MISSING_RETRY
                 }
             };
-            let until = Instant::now() + wait;
-            while !stop.load(Ordering::Relaxed) && Instant::now() < until {
-                std::thread::sleep(POLL);
+            if heard_last.elapsed() >= MISSING_AFTER {
+                missing.mic_failed(true);
             }
+            pause(stop, wait);
         }
     }
 
     /// Bridge engine playout (mono 48 kHz) → speaker queue. Returns true when the speaker went
     /// away and the call goes on.
-    fn run_speaker<S>(
+    pub(super) fn run_speaker<S>(
         stop: &AtomicBool,
         gone: &AtomicBool,
+        (missing, silent_since): (&MissingSound, &mut Option<Instant>),
         speaker: OpenSpeaker<S>,
         playout_rx: &mut mpsc::Receiver<Vec<i16>>,
         want_tx: &mpsc::Sender<PlayoutWant>,
@@ -590,7 +653,20 @@ mod device_backend {
             state,
         } = speaker;
         let running = || !stop.load(Ordering::Relaxed) && !gone.load(Ordering::Relaxed);
-        while running() && state.largest_read.load(Ordering::Relaxed) == 0 {
+        // Counted over all speakers that opened and never asked for sound.
+        let since = *silent_since.get_or_insert_with(Instant::now);
+        loop {
+            if state.largest_read.load(Ordering::Relaxed) > 0 {
+                *silent_since = None;
+                missing.speaker_failed(false);
+                break;
+            }
+            if since.elapsed() >= SPEAKER_SILENT {
+                missing.speaker_failed(true);
+            }
+            if !running() {
+                break;
+            }
             std::thread::sleep(Duration::from_millis(2));
         }
         // Meant for the speaker before this one.
@@ -600,8 +676,19 @@ mod device_backend {
         let mut requested = 0usize;
         let mut resampler = LinearResampler::new(ENGINE_RATE, rate);
         let mut mono_out: Vec<f32> = Vec::with_capacity(2048);
+        let mut reads = 0;
+        let mut asked_at = Instant::now();
         while !stop.load(Ordering::Relaxed) {
-            if gone.load(Ordering::Relaxed) {
+            let now_read = state.reads.load(Ordering::Relaxed);
+            if now_read != reads {
+                reads = now_read;
+                asked_at = Instant::now();
+            }
+            let stuck = asked_at.elapsed() >= SPEAKER_SILENT;
+            if stuck {
+                log_audio_warn("speaker stopped asking for sound".to_string());
+            }
+            if stuck || gone.load(Ordering::Relaxed) {
                 log_audio_info(pacer.report(&state));
                 return true;
             }
@@ -1070,6 +1157,77 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn a_call_starts_without_a_speaker_and_takes_the_one_that_comes() {
+        use std::cell::Cell;
+
+        let (stop, gone) = (AtomicBool::new(false), Arc::default());
+        let missing = MissingSound::default();
+        let (tries, started) = (Cell::new(0), Cell::new(0));
+        let open = |_: &Arc<AtomicBool>| {
+            tries.set(tries.get() + 1);
+            if started.get() == 0 { Err("no device".to_string()) } else { Ok("speaker") }
+        };
+        let got = device_backend::open_some_speaker(open, &stop, &gone, &missing, || {
+            assert!(missing.speaker());
+            started.set(started.get() + 1);
+        });
+        assert_eq!((got, started.get()), (Some("speaker"), 1));
+        assert!(tries.get() > 5, "a speaker that comes at once is not waited for: {}", tries.get());
+
+        // A hiccup is nobody's business.
+        let missing = MissingSound::default();
+        let (tries, late) = (Cell::new(0), Cell::new(false));
+        let open = |_: &Arc<AtomicBool>| {
+            tries.set(tries.get() + 1);
+            if tries.get() < 3 { Err("busy".to_string()) } else { Ok(()) }
+        };
+        let got =
+            device_backend::open_some_speaker(open, &stop, &gone, &missing, || late.set(true));
+        assert!(got.is_some() && !missing.speaker() && !late.get());
+
+        // The call ended meanwhile.
+        stop.store(true, Ordering::Relaxed);
+        let open = |_: &Arc<AtomicBool>| Err::<(), _>("no device".to_string());
+        assert!(device_backend::open_some_speaker(open, &stop, &gone, &missing, || ()).is_none());
+    }
+
+    /// A sound service that ends takes the device away without an error.
+    #[test]
+    fn a_speaker_that_stops_asking_is_opened_again() {
+        use device_backend::{OpenSpeaker, run_speaker, speaker_queue};
+
+        let (stop, gone) = (AtomicBool::new(false), AtomicBool::new(false));
+        let missing = MissingSound::default();
+        missing.speaker_failed(true);
+        let (_frames, mut playout_rx) = mpsc::channel(4);
+        let (want_tx, _wants) = mpsc::channel(4);
+        let (queue, mut feed, state) = speaker_queue(ENGINE_RATE);
+        let speaker = OpenSpeaker { stream: (), rate: ENGINE_RATE, queue, state };
+        // Asks longer than the limit, and then no more.
+        let asks = Duration::from_millis(3500);
+        let device = std::thread::spawn(move || {
+            let until = Instant::now() + asks;
+            while Instant::now() < until {
+                feed.begin(480);
+                std::thread::sleep(Duration::from_millis(10));
+            }
+        });
+        let began = Instant::now();
+        let mut silent = None;
+        assert!(run_speaker(
+            &stop,
+            &gone,
+            (&missing, &mut silent),
+            speaker,
+            &mut playout_rx,
+            &want_tx
+        ));
+        assert!(began.elapsed() > asks + Duration::from_secs(2), "{:?}", began.elapsed());
+        assert!(!missing.speaker());
+        device.join().unwrap();
     }
 
     #[tokio::test]

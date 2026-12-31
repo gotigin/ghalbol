@@ -365,6 +365,7 @@ msg_call_missed_voice	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ 
 msg_call_missed_video	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ວິດີໂອ)
 msg_call_cancelled	{kind} · ຍົກເລີກ​ແລ້ວ
 msg_call_no_answer	{kind} · ບໍ່​ມີ​ຄົນ​ຮັບ
+msg_call_no_sound	{kind} · ບໍ່ມີສຽງ
 msg_call_declined	{kind} · ຖືກ​ປະຕິເສດ
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	ເວີຊັນໃໝ່ພ້ອມແລ້ວ
 
 # ——— Call without a microphone ———
 call_not_heard	ອີກ​ຝ່າຍ​ບໍ່​ໄດ້​ຍິນ​ສຽງ​ທ່ານ. ແຕະ​ເພື່ອ​ອະນຸຍາດ​ໄມໂຄຣໂຟນ.
+call_no_speaker	ບໍ່​ພົບ​ລຳໂພງ
+call_no_microphone	ບໍ່​ພົບ​ໄມໂຄຣໂຟນ
 
 # ——— Show only this chat ———
 only_chat	ສະແດງ​ແຊັດ​ນີ້​ເທົ່ານັ້ນ

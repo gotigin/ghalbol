@@ -345,6 +345,7 @@ msg_call_missed_voice	Apel vocal ratat
 msg_call_missed_video	Apel video ratat
 msg_call_cancelled	{kind} · anulat
 msg_call_no_answer	{kind} · fără răspuns
+msg_call_no_sound	{kind} · fără sunet
 msg_call_declined	{kind} · respins
 msg_call_duration	{kind} · {time}
 day_today	Astăzi
@@ -462,6 +463,8 @@ update_there	O versiune nouă este gata
 
 # ——— Call without a microphone ———
 call_not_heard	Cealaltă persoană nu te aude. Atinge pentru a permite microfonul.
+call_no_speaker	Nu s-a găsit niciun difuzor.
+call_no_microphone	Nu s-a găsit niciun microfon.
 
 # ——— Show only this chat ———
 only_chat	Arată doar acest chat

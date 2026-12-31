@@ -365,6 +365,7 @@ msg_call_missed_voice	Cuộc gọi thoại nhỡ
 msg_call_missed_video	Cuộc gọi video nhỡ
 msg_call_cancelled	{kind} · đã hủy
 msg_call_no_answer	{kind} · không trả lời
+msg_call_no_sound	{kind} · không có âm thanh
 msg_call_declined	{kind} · đã từ chối
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Đã có phiên bản mới
 
 # ——— Call without a microphone ———
 call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép micrô.
+call_no_speaker	Không tìm thấy loa.
+call_no_microphone	Không tìm thấy micrô.
 
 # ——— Show only this chat ———
 only_chat	Chỉ hiện cuộc trò chuyện này

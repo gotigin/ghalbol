@@ -365,6 +365,7 @@ msg_call_missed_voice	Αναπάντητη φωνητική κλήση
 msg_call_missed_video	Αναπάντητη βιντεοκλήση
 msg_call_cancelled	{kind} · ακυρώθηκε
 msg_call_no_answer	{kind} · χωρίς απάντηση
+msg_call_no_sound	{kind} · χωρίς ήχο
 msg_call_declined	{kind} · απορρίφθηκε
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Μια νέα έκδοση είναι έτοιμη
 
 # ——— Call without a microphone ———
 call_not_heard	Ο άλλος δεν σας ακούει. Πατήστε για να επιτρέψετε το μικρόφωνο.
+call_no_speaker	Δεν βρέθηκε ηχείο.
+call_no_microphone	Δεν βρέθηκε μικρόφωνο.
 
 # ——— Show only this chat ———
 only_chat	Εμφάνιση μόνο αυτής της συνομιλίας

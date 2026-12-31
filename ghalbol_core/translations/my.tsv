@@ -345,6 +345,7 @@ msg_call_missed_voice	လွတ်​သွား​သော​အသံ​ခ�
 msg_call_missed_video	လွတ်​သွား​သော​ဗီဒီယို​ခေါ်ဆို​မှု
 msg_call_cancelled	{kind} · ပယ်ဖျက်​လိုက်​သည်
 msg_call_no_answer	{kind} · ပြန်​မ​ဖြေ​ပါ
+msg_call_no_sound	{kind} · အသံမရှိ
 msg_call_declined	{kind} · ငြင်းပယ်​လိုက်​သည်
 msg_call_duration	{kind} · {time}
 day_today	ယနေ့
@@ -462,6 +463,8 @@ update_there	ဗားရှင်းအသစ် အသင့်ဖြစ်ပ
 
 # ——— Call without a microphone ———
 call_not_heard	တစ်ဖက်လူက​သင့်အသံကို​မကြားရပါ။ မိုက်ခရိုဖုန်းကို​ခွင့်ပြုရန်​နှိပ်ပါ။
+call_no_speaker	စပီကာ​မ​ရှိ​ပါ။
+call_no_microphone	မိုက်ခရိုဖုန်း​မ​ရှိ​ပါ။
 
 # ——— Show only this chat ———
 only_chat	ဤ​ချတ်​ကို​သာ​ပြ​ရန်

@@ -365,6 +365,7 @@ msg_call_missed_voice	不在着信（音声通話）
 msg_call_missed_video	不在着信（ビデオ通話）
 msg_call_cancelled	{kind} · キャンセル
 msg_call_no_answer	{kind} · 応答なし
+msg_call_no_sound	{kind} · 音なし
 msg_call_declined	{kind} · 拒否されました
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	新しいバージョンがあります
 
 # ——— Call without a microphone ———
 call_not_heard	相手にあなたの声が聞こえていません。タップしてマイクを許可してください。
+call_no_speaker	スピーカーが見つかりません。
+call_no_microphone	マイクが見つかりません。
 
 # ——— Show only this chat ———
 only_chat	このチャットだけを表示

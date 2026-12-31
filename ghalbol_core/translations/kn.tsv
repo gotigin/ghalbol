@@ -345,6 +345,7 @@ msg_call_missed_voice	ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆ
 msg_call_missed_video	ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆ
 msg_call_cancelled	{kind} · ರದ್ದಾಗಿದೆ
 msg_call_no_answer	{kind} · ಉತ್ತರವಿಲ್ಲ
+msg_call_no_sound	{kind} · ಧ್ವನಿ ಇಲ್ಲ
 msg_call_declined	{kind} · ನಿರಾಕರಿಸಲಾಗಿದೆ
 msg_call_duration	{kind} · {time}
 day_today	ಇಂದು
@@ -462,6 +463,8 @@ update_there	ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ
 
 # ——— Call without a microphone ———
 call_not_heard	ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿಗೆ ನಿಮ್ಮ ಮಾತು ಕೇಳಿಸುತ್ತಿಲ್ಲ. ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.
+call_no_speaker	ಸ್ಪೀಕರ್ ಕಂಡುಬಂದಿಲ್ಲ.
+call_no_microphone	ಮೈಕ್ರೊಫೋನ್ ಕಂಡುಬಂದಿಲ್ಲ.
 
 # ——— Show only this chat ———
 only_chat	ಈ ಚಾಟ್ ಮಾತ್ರ ತೋರಿಸಿ

@@ -365,6 +365,7 @@ msg_call_missed_voice	தவறிய குரல் அழைப்பு
 msg_call_missed_video	தவறிய வீடியோ அழைப்பு
 msg_call_cancelled	{kind} · ரத்து செய்யப்பட்டது
 msg_call_no_answer	{kind} · பதில் இல்லை
+msg_call_no_sound	{kind} · ஒலி இல்லை
 msg_call_declined	{kind} · நிராகரிக்கப்பட்டது
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	புதிய பதிப்பு தயார்
 
 # ——— Call without a microphone ———
 call_not_heard	மறுமுனையில் இருப்பவருக்கு நீங்கள் பேசுவது கேட்கவில்லை. மைக்ரோஃபோனை அனுமதிக்கத் தட்டவும்.
+call_no_speaker	ஸ்பீக்கர் இல்லை.
+call_no_microphone	மைக்ரோஃபோன் இல்லை.
 
 # ——— Show only this chat ———
 only_chat	இந்த அரட்டையை மட்டும் காட்டு
