@@ -31,13 +31,15 @@ feat_id_body	ಪ್ರತಿ ಇನ್‌ಸ್ಟಾಲ್ ಜಾಗೆದ ಕ�
 cta_google_play	Google Play
 cta_linux_dl	Linux ಡೌನ್‌ಲೋಡ್
 cta_android_dl	Android ಡೌನ್‌ಲೋಡ್
+cta_mac_dl	Mac ಡೌನ್‌ಲೋಡ್
+cta_app_store	App Store
 invite_eyebrow	GhalBol · ಆಹ್ವಾನ
 invite_band_title	ಒರ ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ. ಆನ್‌ಲೈನ್ ಆನಗ ಸೇರುಲೆ.
 invite_step1	GhalBol ದ ಆಹ್ವಾನಡ್ದ್ https://ghalbol.com/connect/… ಲಿಂಕ್ ಅತ್ತ್ಂಡ QR ಪಟ್ಟುಲೆ.
 invite_step2	ಆರ್ GhalBol ಡ್ ತೆರೆಯುವೆರ್ (ಅತ್ತ್ಂಡ ಸುರುಕು Play / Windows/Linux ಡ್ದ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುವೆರ್).
 invite_step3	ರಡ್ಡ್ ಜನಲ ತಿಕ್ಕುನಗ ಪಾತೆರ ಬೊಕ್ಕ ಕಾಲ್ ಸೇರುಂಡು.
 plat_eyebrow	GhalBol · ವೇದಿಕೆ
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play ಡ್ದ್ GhalBol ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ. ಪರೀಕ್ಷಿತ App Links ಆಹ್ವಾನನ್ ಸಾಧ್ಯ ಆನಗ ನೇರ ಆ್ಯಪ್‌ಡ್ ತೆರೆಯುಂಡು.
 cta_open_play	Play Store ತೆರೆಯಲೆ
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ರಿಲೀಸ್ ಆರ್ಕೈವ್ ದೆತ್ತ್, ಅವೆರ್ದ್ ಬೊಕ್ಕ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	ಪುದರ್
 names_title	ಟ್ರೇಡ್‌ಮಾರ್ಕ್, ಕಂಪನಿ, ಬ್ರಾಂಡ್
 names_body	Gotigin ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (ತಾಂತ್ರಿಕತೆ ಶೋಧನೆನ್ ಸೇರುನ ಜಾಗೆ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ಕಂಪನಿ. GhalBol ಸಂವಹನ ಉತ್ಪನ್ನದ ಬ್ರಾಂಡ್; ಈ ಸೈಟ್ ghalbol.com. ಸಂದೇಶಕಾರ ಇನಿ ಪಿದಯಿ ಬರ್ಪುನವು. ಪ್ಯಾಕೇಜ್ ಪುದರ್ ಬೊಕ್ಕ ಡೊಮೇನ್ ghalbol ಆದ್ ಉಪ್ಪುಂಡು — ಒಂಜಿ ಪದ.
@@ -53,6 +57,7 @@ linux_title	Linux ಗ್ GhalBol
 linux_lead	x86_64 ಉತ್ಪಾದನೆ ಬಂಡಲ್. ಆರ್ಕೈವ್ ದೆತ್ತ್ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್, ~/.local ಉಳಯಿ) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh ನಡಪಾಲೆ.
 android_title	Android ಗ್ GhalBol
 android_lead	Google Play ಇಜ್ಜಂದಿ ಫೋನ್‌ಲೆಗ್. ಡೌನ್‌ಲೋಡ್ ಆಯಿನ ಫೈಲ್ ತೆರೆಲೆ, Android ಕೇಂಡ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪೆರೆ ಬುಡ್ಲೆ. ಮುಲ್ತುಡ್ದ್ ಅತ್ತಂಡ Google Play ಡ್ದ್ ಅಪ್‌ಡೇಟ್ ಮಲ್ತ್ಂಡಲಾ ಈರೆನ ಖಾತೆ ಬೊಕ್ಕ ಚಾಟ್ ಒರಿಪುಂಡು.
+mac_title	Mac ಗ್ GhalBol
 linux_download	Linux ಬಂಡಲ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ
 invite_kicker	ಆಹ್ವಾನ
 invite_h1	GhalBol ಗ್ ಸೇರುಲೆ

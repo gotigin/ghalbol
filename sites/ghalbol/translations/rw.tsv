@@ -31,13 +31,15 @@ feat_id_body	Buri gushyiraho gukora indangamuntu y'ibanga y'ahantu. Tumira ukore
 cta_google_play	Google Play
 cta_linux_dl	Gukurura Linux
 cta_android_dl	Gukurura Android
+cta_mac_dl	Gukurura Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Ubutumire
 invite_band_title	Sikanisha rimwe. Huza iyo uri kuri murandasi.
 invite_step1	Sangiza umurongo wawe https://ghalbol.com/connect/… cyangwa QR biva mu Butumire muri GhalBol.
 invite_step2	Babifungura muri GhalBol (cyangwa babanza gushyiraho bava kuri Play / Windows/Linux).
 invite_step3	Iyo bombi bashobora kugerwaho, ikiganiro n'amamaza bihurira.
 plat_eyebrow	GhalBol · Imbuga
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Shiraho GhalBol biva kuri Play. App Links zemejwe zifungura ubutumire mu porogaramu iyo bishoboka.
 cta_open_play	Fungura Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Fungura ububiko bw'isosiyo, hanyuma ./install.sh (ku mukoresha) cyangwa ./run.sh kugira ngo ugerageze aho uri.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Amazina
 names_title	Ikirango, ikigo, ikirango
 names_body	Gotigin ni ikirango (Aho ikoranabuhanga rihurira n'ubuvumbuzi). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni ikigo. GhalBol ni ikirango cy'ibicuruzwa by'itumanaho; uru rubuga ni ghalbol.com. Umbutumwa ni icyo gisohoka uyu munsi. Amazina ya pake n'urubuga biguma ghalbol — ijambo rimwe.
@@ -53,6 +57,7 @@ linux_title	GhalBol ya Linux
 linux_lead	Pake y'umusaruro x86_64. Fungura ububiko hanyuma ukore ./install.sh (ku mukoresha, muri ~/.local) cyangwa ./run.sh kugira ngo ugerageze aho uri.
 android_title	GhalBol ya Android
 android_lead	Kuri telefone zidafite Google Play. Fungura dosiye yamanuwe kandi wemere ko ishyirwamo nimba Android ibibajije. Ivugurura riva hano cyangwa kuri Google Play rigumana konti yawe n'ibiganiro byawe.
+mac_title	GhalBol ya Mac
 linux_download	Kurura pake ya Linux
 invite_kicker	Ubutumire
 invite_h1	Jya muri GhalBol

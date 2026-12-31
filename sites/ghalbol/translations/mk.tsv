@@ -31,13 +31,15 @@ feat_id_body	Секоја инсталација создава локален �
 cta_google_play	Google Play
 cta_linux_dl	Преземање за Linux
 cta_android_dl	Преземање за Android
+cta_mac_dl	Преземање за Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Покани
 invite_band_title	Скенирајте еднаш. Поврзете се кога сте на мрежа.
 invite_step1	Споделете ја врската https://ghalbol.com/connect/… или QR од Покана во GhalBol.
 invite_step2	Тие ја отвораат во GhalBol (или прво ја инсталираат од Play / Windows/Linux).
 invite_step3	Кога и двајцата се достапни, разговорот и повиците се поврзуваат.
 plat_eyebrow	GhalBol · Платформи
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Инсталирајте GhalBol од Play. Проверените App Links ги отвораат поканите право во апликацијата кога е можно.
 cta_open_play	Отвори Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Отпакувајте ја архивата на изданието, па ./install.sh (по корисник) или ./run.sh за да пробате на место.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Имиња
 names_title	Заштитен знак, компанија, марка
 names_body	Gotigin е заштитниот знак (Каде технологијата се среќава со откритието). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED е компанијата. GhalBol е марката за комуникациски производи; овој сајт е ghalbol.com. Гласникот е тоа што излегува денес. Имињата на пакетите и доменот остануваат ghalbol — еден збор.
@@ -53,6 +57,7 @@ linux_title	GhalBol за Linux
 linux_lead	Производен пакет x86_64. Отпакувајте ја архивата и пуштете ./install.sh (по корисник, во ~/.local) или ./run.sh за да пробате на место.
 android_title	GhalBol за Android
 android_lead	За телефони без Google Play. Отворете ја преземената датотека и дозволете ја инсталацијата ако Android праша. Ажурирањата оттука или од Google Play ги зачувуваат вашата сметка и разговорите.
+mac_title	GhalBol за Mac
 linux_download	Преземете го пакетот Linux
 invite_kicker	Покана
 invite_h1	Придружете се на GhalBol

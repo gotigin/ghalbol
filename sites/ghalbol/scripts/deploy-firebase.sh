@@ -100,6 +100,19 @@ if [[ ! -s "$SITE/public/downloads/android-version.txt" ]]; then
   fi
 fi
 
+# The Mac app asks for its version here, and /download/iphone needs the app's number in the App Store.
+missing=""
+[[ -s "$SITE/public/downloads/mac-version.txt" ]] || missing="static/downloads/mac-version.txt"
+if grep -q APP_STORE_ID "$SITE/firebase.json"; then missing="$missing APP_STORE_ID in firebase.json"; fi
+if [[ -n "$missing" ]]; then
+  if [[ "$DRY" -eq 1 ]]; then
+    echo "note: missing: $missing; a real deploy stops here" >&2
+  else
+    echo "error: missing: $missing" >&2
+    exit 1
+  fi
+fi
+
 echo "Deploy Firebase Hosting → project $PROJECT"
 cd "$SITE"
 if [[ "$DRY" -eq 1 ]]; then

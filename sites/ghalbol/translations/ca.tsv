@@ -31,13 +31,15 @@ feat_id_body	Cada instal·lació crea una identitat criptogràfica local. Convid
 cta_google_play	Google Play
 cta_linux_dl	Baixada de Linux
 cta_android_dl	Baixada de Android
+cta_mac_dl	Baixada de Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Invitacions
 invite_band_title	Escanegeu una vegada. Connecteu-vos quan sigueu en línia.
 invite_step1	Compartiu l'enllaç https://ghalbol.com/connect/… o el QR des d'Invitació a GhalBol.
 invite_step2	L'obren a GhalBol (o l'instal·len primer des de Play / Windows/Linux).
 invite_step3	Quan tots dos són accessibles, el xat i les trucades es connecten.
 plat_eyebrow	GhalBol · Plataformes
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Instal·leu GhalBol des de Play. Els App Links verificats obren les invitacions directament a l'aplicació quan és possible.
 cta_open_play	Obre Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Extraieu l'arxiu de la versió i després ./install.sh (per usuari) o ./run.sh per provar-ho al lloc.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Noms
 names_title	Marca registrada, empresa, marca
 names_body	Gotigin és la marca registrada (On la tecnologia es troba amb el descobriment). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED és l'empresa. GhalBol és la marca dels productes de comunicació; aquest lloc és ghalbol.com. El missatger és el que surt avui. Els noms dels paquets i el domini es queden en ghalbol — una paraula.
@@ -53,6 +57,7 @@ linux_title	GhalBol per a Linux
 linux_lead	Paquet de producció x86_64. Extraieu l'arxiu i executeu ./install.sh (per usuari, a ~/.local) o ./run.sh per provar-ho al lloc.
 android_title	GhalBol per a Android
 android_lead	Per a telèfons sense Google Play. Obre el fitxer baixat i permet la instal·lació si Android ho demana. Les actualitzacions d'aquí o de Google Play conserven el compte i els xats.
+mac_title	GhalBol per a Mac
 linux_download	Baixeu el paquet Linux
 invite_kicker	Invitació
 invite_h1	Uniu-vos a GhalBol

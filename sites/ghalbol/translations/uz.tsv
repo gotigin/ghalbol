@@ -31,13 +31,15 @@ feat_id_body	Har bir o'rnatish mahalliy kriptografik shaxs yaratadi. QR yoki hav
 cta_google_play	Google Play
 cta_linux_dl	Linux yuklab olish
 cta_android_dl	Android yuklab olish
+cta_mac_dl	Mac yuklab olish
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Takliflar
 invite_band_title	Bir marta skanerlang. Onlayn bo'lganda ulaning.
 invite_step1	GhalBol dagi Taklifdan https://ghalbol.com/connect/… havolangizni yoki QR ni ulashing.
 invite_step2	Ular uni GhalBol da ochadilar (yoki avval Play / Windows/Linux dan o'rnatadilar).
 invite_step3	Ikkisi ham yetarli bo'lganda chat va qo'ng'iroqlar ulanadi.
 plat_eyebrow	GhalBol · Platformalar
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	GhalBol ni Play dan o'rnating. Tasdiqlangan App Links takliflarni mumkin bo'lsa to'g'ridan-to'g'ri ilovada ochadi.
 cta_open_play	Play Store ni ochish
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Chiqarish arxivini oching, so'ng ./install.sh (foydalanuvchi uchun) yoki joyida sinash uchun ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nomlar
 names_title	Savdo belgisi, kompaniya, brend
 names_body	Gotigin savdo belgisidir (Texnologiya kashfiyot bilan uchrashadigan joy). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniyadir. GhalBol aloqa mahsulotlari brendidir; bu sayt ghalbol.com. Xabarchi bugun chiqayotganidir. Paket nomlari va domen ghalbol bo'lib qoladi — bitta so'z.
@@ -53,6 +57,7 @@ linux_title	Linux uchun GhalBol
 linux_lead	x86_64 ishlab chiqarish to'plami. Arxivni ochib, ./install.sh (foydalanuvchi uchun, ~/.local ichiga) yoki joyida sinash uchun ./run.sh ni ishga tushiring.
 android_title	Android uchun GhalBol
 android_lead	Google Play yo‘q telefonlar uchun. Yuklab olingan faylni oching va Android so‘rasa, o‘rnatishga ruxsat bering. Bu yerdan yoki Google Play’dan yangilanganda hisobingiz va suhbatlaringiz saqlanib qoladi.
+mac_title	Mac uchun GhalBol
 linux_download	Linux to'plamini yuklab olish
 invite_kicker	Taklif
 invite_h1	GhalBol ga qo'shilish

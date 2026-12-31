@@ -60,7 +60,7 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 |-------|----------|
 | Home `/` | `sites/ghalbol/src/` (`main.rs`, `ui.rs`, `locale.rs`) → Makepad wasm, built single-threaded (`cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`) |
 | Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`) and the home page as text (`home.html`, `home.css`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
-| HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `download/android/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
+| HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `download/android/`, `download/mac/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
 | Media | `sites/ghalbol/static/media/` — app icon, home page picture and `link-preview.jpg` (drawn from `sites/ghalbol/pictures/` by `make-pictures.sh`) |
 | Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home and the invite page do not |
 | Hosting config | `sites/ghalbol/firebase.json` → staged `public/` |
@@ -92,7 +92,7 @@ bands + platforms + footer) with the GhalBol palette from
 Firebase serves real files first (tarball, `assetlinks.json`). Rewrites:
 `/connect` and `/connect/**` → `/connect/index.html`, `/download/linux` →
 `/download/linux/index.html`, `/download/android` →
-`/download/android/index.html`, each legal page → its `index.html`, `/favicon.ico` → `/favicon.png`. Any other unknown path gets
+`/download/android/index.html`, `/download/mac` → `/download/mac/index.html`, each legal page → its `index.html`, `/favicon.ico` → `/favicon.png`. Any other unknown path gets
 `404.html` with a real 404 status (until 2026-11-22 it answered with the home
 page, a soft 404 that search engines index as a duplicate).
 
@@ -238,6 +238,8 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/download/linux` | .deb, .rpm and Arch package (links to the newest GitHub release, so publish that first), and the archive |
 | `/download/android` | The Android app as a file (link to the newest GitHub release, so publish that first), and Google Play ([PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md#the-android-app-without-google-play)) |
 | `/download/windows` | Redirect to the Microsoft Store page |
+| `/download/iphone` | Redirect to the App Store. The app's number there is known once its entry exists: put it in place of `APP_STORE_ID` in `firebase.json`; until then a real deploy stops |
+| `/download/mac` | `ghalbol-macos.dmg` from the newest GitHub release, and the App Store |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
 | `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed Linux copies compare it with their own, at most every four hours while they are used; the others ask their store (`update_check.rs`) |
 | `/downloads/android-version.txt` | Version of `ghalbol-android.apk` on GitHub, one line. Android copies that Google Play did not install compare it with their own in the same way |

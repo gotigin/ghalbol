@@ -31,13 +31,15 @@ feat_id_body	Gbogbo ìfisí ń dá ìdánimọ̀ ìkọ̀kọ̀ agbègbè. Pe p�
 cta_google_play	Google Play
 cta_linux_dl	Ìgbàsílẹ̀ Linux
 cta_android_dl	Ìgbàsílẹ̀ Android
+cta_mac_dl	Ìgbàsílẹ̀ Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Àwọn ìpè
 invite_band_title	Ṣàwárí lẹ́ẹ̀kan. Sopọ̀ nígbà tí o bá wà lórí ayélujára.
 invite_step1	Pín ìtọ́kasí rẹ https://ghalbol.com/connect/… tàbí QR láti inú Ìpè nínú GhalBol.
 invite_step2	Wọ́n ń ṣí i nínú GhalBol (tàbí wọ́n kọ́kọ́ fi sórí ẹ̀rọ láti Play / Windows/Linux).
 invite_step3	Nígbà tí àwọn méjèèjì bá ṣe é dé, ìjíròrò àti ìpè ń sopọ̀.
 plat_eyebrow	GhalBol · Àwọn pẹpẹ
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Fi GhalBol sórí ẹ̀rọ láti Play. Àwọn App Links tí a jẹ́rìí ń ṣí àwọn ìpè tààrà nínú áàpù nígbà tí ó bá ṣeé ṣe.
 cta_open_play	Ṣí Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Yọ àkójọpọ̀ ìtẹ̀jáde, lẹ́yìn náà ./install.sh (fún olùlò kọ̀ọ̀kan) tàbí ./run.sh láti gbìyànjú ní ibẹ̀.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Àwọn orúkọ
 names_title	Àmì ìṣòwò, ilé iṣẹ́, àmì
 names_body	Gotigin ni àmì ìṣòwò (Ibí ìmọ̀ ẹ̀rọ tí pàdé ìwárí). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni ilé iṣẹ́. GhalBol ni àmì fún àwọn ọjà ìbánisọ̀rọ̀; ojú òpó yìí ni ghalbol.com. Oníṣẹ́ ìránṣẹ́ ni ohun tó ń jáde lónìí. Àwọn orúkọ pákéèjì àti ibùgbé ń wà gẹ́gẹ́ bí ghalbol — ọ̀rọ̀ kan.
@@ -53,6 +57,7 @@ linux_title	GhalBol fún Linux
 linux_lead	Pákéèjì iṣelọ́pọ̀ x86_64. Yọ àkójọpọ̀ kí o sì ṣe ./install.sh (fún olùlò kọ̀ọ̀kan, sínú ~/.local) tàbí ./run.sh láti gbìyànjú ní ibẹ̀.
 android_title	GhalBol fún Android
 android_lead	Fún àwọn fóònù tí kò ní Google Play. Ṣí fáìlì tí o gbà wálẹ̀, kí o sì gba ìfisórí láàyè bí Android bá béèrè. Àwọn ìmúdójúìwọ̀n láti ibí tàbí láti Google Play ń pa àkáǹtì àti ìjíròrò rẹ mọ́.
+mac_title	GhalBol fún Mac
 linux_download	Gbà pákéèjì Linux sílẹ̀
 invite_kicker	Ìpè
 invite_h1	Darapọ̀ mọ́ GhalBol

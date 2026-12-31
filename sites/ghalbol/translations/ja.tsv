@@ -31,13 +31,15 @@ feat_id_body	インストールごとにローカルな暗号の身元が作ら�
 cta_google_play	Google Play
 cta_linux_dl	Linux のダウンロード
 cta_android_dl	Android のダウンロード
+cta_mac_dl	Mac のダウンロード
+cta_app_store	App Store
 invite_eyebrow	GhalBol · 招待
 invite_band_title	一度スキャン。オンラインになったらつながる。
 invite_step1	GhalBol の招待から、https://ghalbol.com/connect/… のリンクまたは QR を共有します。
 invite_step2	相手はそれを GhalBol で開きます（または先に Play か Windows/Linux からインストールします）。
 invite_step3	双方が届く状態になると、チャットと通話がつながります。
 plat_eyebrow	GhalBol · プラットフォーム
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play から GhalBol をインストールします。確認済みの App Links は、可能なとき招待をアプリへ直接開きます。
 cta_open_play	Play ストアを開く
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	リリースの書庫を展開し、./install.sh（ユーザーごと）または ./run.sh でその場で試します。
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	名称
 names_title	商標、会社、ブランド
 names_body	Gotigin は商標です（技術が発見と出会う場所）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED が会社です。GhalBol はコミュニケーション製品のブランドで、このサイトは ghalbol.com です。メッセンジャーが、いま出しているものです。パッケージ名とドメインは ghalbol のまま — 一語です。
@@ -53,6 +57,7 @@ linux_title	Linux 向け GhalBol
 linux_lead	x86_64 の製品版一式。書庫を展開し、./install.sh（ユーザーごと、~/.local へ）または ./run.sh でその場で試します。
 android_title	Android 向け GhalBol
 android_lead	Google Play のないスマートフォン向けです。ダウンロードしたファイルを開き、Android に確認されたらインストールを許可してください。ここからでも Google Play からでも、更新後もアカウントとチャットは残ります。
+mac_title	Mac 向け GhalBol
 linux_download	Linux 一式をダウンロード
 invite_kicker	招待
 invite_h1	GhalBol に参加

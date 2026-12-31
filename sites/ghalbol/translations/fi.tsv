@@ -31,13 +31,15 @@ feat_id_body	Jokainen asennus luo paikallisen salaushenkilöllisyyden. Kutsu QR:
 cta_google_play	Google Play
 cta_linux_dl	Linux-lataus
 cta_android_dl	Android-lataus
+cta_mac_dl	Mac-lataus
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Kutsut
 invite_band_title	Skannaa kerran. Yhdistä kun olet verkossa.
 invite_step1	Jaa linkkisi https://ghalbol.com/connect/… tai QR kutsusta GhalBolissa.
 invite_step2	Toinen avaa sen GhalBolissa (tai asentaa ensin Playsta tai Windows/Linuxista).
 invite_step3	Kun molemmat ovat tavoitettavissa, keskustelu ja puhelut yhdistyvät.
 plat_eyebrow	GhalBol · Alustat
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Asenna GhalBol Playsta. Vahvistetut App Links avaavat kutsut suoraan sovellukseen kun se on mahdollista.
 cta_open_play	Avaa Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Pura julkaisuarkisto, sitten ./install.sh (käyttäjää kohti) tai ./run.sh kokeillaksesi paikallaan.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nimet
 names_title	Tavaramerkki, yhtiö, tuotemerkki
 names_body	Gotigin on tavaramerkki (Siellä missä teknologia kohtaa löytämisen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on yhtiö. GhalBol on viestintätuotteiden tuotemerkki; tämä sivusto on ghalbol.com. Viestiohjelma on se, mikä julkaistaan tänään. Pakettien nimet ja verkkotunnus pysyvät ghalbol — yksi sana.
@@ -53,6 +57,7 @@ linux_title	GhalBol Linuxille
 linux_lead	x86_64-tuotantopaketti. Pura arkisto ja aja sitten ./install.sh (käyttäjää kohti, hakemistoon ~/.local) tai ./run.sh kokeillaksesi paikallaan.
 android_title	GhalBol Androidille
 android_lead	Puhelimille, joissa ei ole Google Playta. Avaa ladattu tiedosto ja salli asennus, jos Android kysyy. Päivitykset täältä tai Google Playsta säilyttävät tilisi ja keskustelusi.
+mac_title	GhalBol Macille
 linux_download	Lataa Linux-paketti
 invite_kicker	Kutsu
 invite_h1	Liity GhalBoliin

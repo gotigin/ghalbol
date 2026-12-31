@@ -31,13 +31,15 @@ feat_id_body	Peteĩteĩ ñemoĩ omoheñói téra ñemi tendagua. Ehenói QR tér
 cta_google_play	Google Play
 cta_linux_dl	Linux ñemboguejy
 cta_android_dl	Android ñemboguejy
+cta_mac_dl	Mac ñemboguejy
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Ñehenói
 invite_band_title	Ema'ẽ peteĩ jey. Ejuaju reime jave ñandutípe.
 invite_step1	Emoherakuã nde joaju https://ghalbol.com/connect/… térã QR Ñehenóigui GhalBol-pe.
 invite_step2	Ha'ekuéra oipe'a GhalBol-pe (térã oñepyrũ omoĩ Play / Windows/Linux guive).
 invite_step3	Mokõive ojehupyty jave, ñemongeta ha ñehenói ojoaju.
 plat_eyebrow	GhalBol · Tenda
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Emoĩ GhalBol Play guive. App Links ojehechapyréva oipe'a ñehenói pya'e tembipuru'ípe ikatúramo.
 cta_open_play	Eipe'a Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Eipe'a ñeñongatu ñemosẽ, upéi ./install.sh (peteĩteĩ puruhárape) térã ./run.sh eha'ã hag̃ua upépe.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Téra
 names_title	Terañemi, atýra, terañemi
 names_body	Gotigin ha'e terañemi (Moõpa tembiporu ojuajú ojejuhúvare). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ha'e atýra. GhalBol ha'e terañemi mba'e ñe'ẽmondo; ko tenda ha'e ghalbol.com. Ñe'ẽmondoha ha'e ojehecháva ko árape. Téra mbyaty ha tenda opyta ghalbol — ñe'ẽ peteĩ.
@@ -53,6 +57,7 @@ linux_title	GhalBol Linux peg̃uarã
 linux_lead	Mbyaty apo x86_64. Eipe'a ñeñongatu ha ejapo ./install.sh (peteĩteĩ puruhárape, ~/.local ryepýpe) térã ./run.sh eha'ã hag̃ua upépe.
 android_title	GhalBol Android peg̃uarã
 android_lead	Umi telefono ndorekóiva Google Play-pe g̃uarã. Eipe'a pe marandurenda reguejyva'ekue ha emoneĩ ñemohenda Android oporandúrõ. Ñembopyahu ko'águi térã Google Play-gui oñongatu ne kuenta ha ne ñemongeta.
+mac_title	GhalBol Mac peg̃uarã
 linux_download	Emboguejy Linux mbyaty
 invite_kicker	Ñehenói
 invite_h1	Eike GhalBol-pe

@@ -31,13 +31,15 @@ feat_id_body	Fiecare instalare creează o identitate criptografică locală. Inv
 cta_google_play	Google Play
 cta_linux_dl	Descărcare Linux
 cta_android_dl	Descărcare Android
+cta_mac_dl	Descărcare Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Invitații
 invite_band_title	O scanare. Conectare când ești online.
 invite_step1	Împarte linkul https://ghalbol.com/connect/… sau QR-ul din Invită în GhalBol.
 invite_step2	Celălalt îl deschide în GhalBol (sau instalează mai întâi din Play sau Windows/Linux).
 invite_step3	Când amândoi sunt accesibili, chatul și apelurile se conectează.
 plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Instalează GhalBol din Play. App Links verificate deschid invitațiile direct în aplicație când se poate.
 cta_open_play	Deschide Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Extrage arhiva ediției, apoi ./install.sh (per utilizator) sau ./run.sh ca să încerci pe loc.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nume
 names_title	Marcă înregistrată, societate, marcă
 names_body	Gotigin este marca înregistrată (Acolo unde tehnologia întâlnește descoperirea). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED este societatea. GhalBol este marca produselor de comunicare; acest site este ghalbol.com. Mesagerul este ce apare azi. Numele pachetelor și domeniul rămân ghalbol — un singur cuvânt.
@@ -53,6 +57,7 @@ linux_title	GhalBol pentru Linux
 linux_lead	Pachet de producție x86_64. Extrage arhiva, apoi rulează ./install.sh (per utilizator, în ~/.local) sau ./run.sh ca să încerci pe loc.
 android_title	GhalBol pentru Android
 android_lead	Pentru telefoane fără Google Play. Deschideți fișierul descărcat și permiteți instalarea dacă Android întreabă. Actualizările de aici sau din Google Play păstrează contul și conversațiile.
+mac_title	GhalBol pentru Mac
 linux_download	Descarcă pachetul Linux
 invite_kicker	Invitație
 invite_h1	Alătură-te pe GhalBol

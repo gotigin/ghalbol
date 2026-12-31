@@ -31,13 +31,15 @@ feat_id_body	Každá inštalácia vytvorí miestnu kryptografickú totožnosť. 
 cta_google_play	Google Play
 cta_linux_dl	Stiahnutie pre Linux
 cta_android_dl	Stiahnutie pre Android
+cta_mac_dl	Stiahnutie pre Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Pozvánky
 invite_band_title	Jedno skenovanie. Spojenie, keď budete online.
 invite_step1	Zdieľajte odkaz https://ghalbol.com/connect/… alebo QR z Pozvať v GhalBol.
 invite_step2	Druhá strana ho otvorí v GhalBol (alebo najprv nainštaluje z Play či Windows/Linux).
 invite_step3	Keď sú obaja dostupní, chat a hovory sa spoja.
 plat_eyebrow	GhalBol · Platformy
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Nainštalujte GhalBol z Play. Overené App Links otvárajú pozvánky rovno v aplikácii, keď sa dá.
 cta_open_play	Otvoriť Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Rozbaľte archív vydania, potom ./install.sh (pre používateľa) alebo ./run.sh, aby ste to vyskúšali na mieste.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Názvy
 names_title	Ochranná známka, spoločnosť, značka
 names_body	Gotigin je ochranná známka (Tam, kde sa technológia stretáva s objavom). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je spoločnosť. GhalBol je značka produktov na komunikáciu; tento web je ghalbol.com. Komunikátor je to, čo vychádza dnes. Názvy balíkov a doména ostávajú ghalbol — jedno slovo.
@@ -53,6 +57,7 @@ linux_title	GhalBol pre Linux
 linux_lead	Produkčný balík x86_64. Rozbaľte archív a spustite ./install.sh (pre používateľa do ~/.local) alebo ./run.sh, aby ste to vyskúšali na mieste.
 android_title	GhalBol pre Android
 android_lead	Pre telefóny bez Google Play. Otvorte stiahnutý súbor a povoľte inštaláciu, ak sa Android opýta. Aktualizácie odtiaľto alebo z Google Play zachovajú váš účet a čety.
+mac_title	GhalBol pre Mac
 linux_download	Stiahnuť balík Linux
 invite_kicker	Pozvánka
 invite_h1	Pripojte sa na GhalBol

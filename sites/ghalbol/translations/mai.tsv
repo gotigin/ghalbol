@@ -31,13 +31,15 @@ feat_id_body	हर इंस्टॉल स्थानीय क्रिप�
 cta_google_play	Google Play
 cta_linux_dl	Linux डाउनलोड
 cta_android_dl	Android डाउनलोड
+cta_mac_dl	Mac डाउनलोड
+cta_app_store	App Store
 invite_eyebrow	GhalBol · निमंत्रण
 invite_band_title	एक बेर स्कैन करू. ऑनलाइन भेला पर जुड़ू.
 invite_step1	GhalBol केर निमंत्रण सँ https://ghalbol.com/connect/… लिंक वा QR बाँटू.
 invite_step2	ओ GhalBol मे खोलैत अछि (वा पहिने Play / Windows/Linux सँ इंस्टॉल करैत अछि).
 invite_step3	दुनू पहुँच मे भेला पर गप्प आ कॉल जुड़ैत अछि.
 plat_eyebrow	GhalBol · मंच
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play सँ GhalBol इंस्टॉल करू. जाँचल App Links निमंत्रण केँ संभव भेला पर सीधे ऐप मे खोलैत अछि.
 cta_open_play	Play Store खोलू
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	रिलीज अभिलेख निकालू, फेर ./install.sh (हर प्रयोक्ता लेल) वा जगह पर कोशिश लेल ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	नाम सभ
 names_title	ट्रेडमार्क, कंपनी, ब्रांड
 names_body	Gotigin ट्रेडमार्क अछि (जतय तकनीक खोज सँ भेंट करैत अछि). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कंपनी अछि. GhalBol संचार उत्पादक ब्रांड अछि; ई साइट ghalbol.com अछि. संदेशवाहक आइ निकलैत अछि. पैकेज नाम आ डोमेन ghalbol रहैत अछि — एक शब्द.
@@ -53,6 +57,7 @@ linux_title	Linux लेल GhalBol
 linux_lead	x86_64 उत्पादन बंडल. अभिलेख निकालि कए ./install.sh (हर प्रयोक्ता लेल, ~/.local मे) वा जगह पर कोशिश लेल ./run.sh चलाउ.
 android_title	Android लेल GhalBol
 android_lead	जाहि फोनमे Google Play नहि अछि, तकरा लेल। डाउनलोड कएल फाइल खोलू आ Android पूछय तँ इंस्टॉल करबाक अनुमति दिअ। एतयसँ वा Google Play सँ अपडेट कएलापर अहाँक खाता आ चैट बनल रहैत अछि।
+mac_title	Mac लेल GhalBol
 linux_download	Linux बंडल डाउनलोड करू
 invite_kicker	निमंत्रण
 invite_h1	GhalBol मे जुड़ू

@@ -6,6 +6,11 @@
         "source": "/download/windows",
         "destination": "https://apps.microsoft.com/detail/9NQPZD5HTJP9",
         "type": 302
+      },
+      {
+        "source": "/download/iphone",
+        "destination": "https://apps.apple.com/app/APP_STORE_ID",
+        "type": 302
       }
     ],
     "ignore": [
@@ -223,6 +228,10 @@
       {
         "source": "/download/android",
         "destination": "/download/android/index.html"
+      },
+      {
+        "source": "/download/mac",
+        "destination": "/download/mac/index.html"
       }
     ]
   }

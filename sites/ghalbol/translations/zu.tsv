@@ -31,13 +31,15 @@ feat_id_body	Ukufakwa ngakunye kwenza ubunikazi bendawo bokufihla. Mema nge-QR n
 cta_google_play	Google Play
 cta_linux_dl	Landa i-Linux
 cta_android_dl	Landa i-Android
+cta_mac_dl	Landa i-Mac
+cta_app_store	App Store
 invite_eyebrow	I-GhalBol · Izimemo
 invite_band_title	Skena kanye. Xhuma uma usu-inthanethi.
 invite_step1	Yabelana ngesixhumanisi sakho esithi https://ghalbol.com/connect/… noma i-QR evela ku-Mema ku-GhalBol.
 invite_step2	Bayivula ku-GhalBol (noma bayifaka kuqala ku-Play / Windows/Linux).
 invite_step3	Uma bobabili befinyeleleka, ingxoxo nezincingo zixhuma.
 plat_eyebrow	I-GhalBol · Izinkundla
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Faka i-GhalBol ku-Play. Ama-App Links aqinisekisiwe avula izimemo ngqo ku-app uma kungenzeka.
 cta_open_play	Vula i-Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Khipha ingobo yomlando yokukhishwa, bese ./install.sh (ngomsebenzisi ngamunye) noma ./run.sh ukuze uzame lapho.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Amagama
 names_title	Uphawu lokuhweba, inkampani, uphawu
 names_body	I-Gotigin iwuphawu lokuhweba (Lapho ubuchwepheshe buhlangana nokutholwa). I-GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED iyinkampani. I-GhalBol iwuphawu lwemikhiqizo yezokuxhumana; le sayithi ngu-ghalbol.com. Isithunywa yilokho okuphuma namuhla. Amagama amaphakheji nedomeyini ahlala e-ghalbol — igama elilodwa.
@@ -53,6 +57,7 @@ linux_title	I-GhalBol ye-Linux
 linux_lead	Iphakheji yokukhiqiza ye-x86_64. Khipha ingobo bese uqalisa i-./install.sh (ngomsebenzisi ngamunye, ku-~/.local) noma i-./run.sh ukuze uzame lapho.
 android_title	I-GhalBol ye-Android
 android_lead	Kwamafoni angenayo i-Google Play. Vula ifayela elilandiwe bese uvumela ukufakwa uma i-Android ibuza. Izibuyekezo ezivela lapha noma ku-Google Play zigcina i-akhawunti yakho nezingxoxo zakho.
+mac_title	I-GhalBol ye-Mac
 linux_download	Landa iphakheji ye-Linux
 invite_kicker	Isimemo
 invite_h1	Joyina ku-GhalBol

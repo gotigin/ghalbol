@@ -56,6 +56,7 @@ ui-debug.log
 /sites/ghalbol/static/downloads/*.tar.gz
 /sites/ghalbol/static/downloads/linux-version.txt
 /sites/ghalbol/static/downloads/android-version.txt
+/sites/ghalbol/static/downloads/mac-version.txt
 
 # makepkg working dirs and the Arch package from scripts/package_arch.sh
 /scripts/linux/arch/src/
