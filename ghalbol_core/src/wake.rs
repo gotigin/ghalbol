@@ -154,7 +154,7 @@ pub(crate) fn ask_for_address(by: &WakesBy) {
 }
 
 /// iOS gave an address. A new one takes the place of the one with the same beginning.
-#[cfg(any(test, target_os = "ios"))]
+#[cfg(target_os = "ios")]
 pub(crate) fn address_known(kind: &str, token: &str) {
     here().keep(kind, token);
     NEWS.notify_one();
