@@ -1187,7 +1187,7 @@ pub(crate) fn blocking_upload_missed_call(
             let envelope = crate::delivery_msg_v1::build_missed_call_envelope(
                 &ident, &message_id, &recipient_wire, &call, now_ms(),
             )?;
-            session.upload_envelope(&ident, envelope, Some(ttl_secs)).await
+            session.upload_envelope(&ident, envelope, false, Some(ttl_secs)).await
         })
     })
 }
