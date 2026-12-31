@@ -20,7 +20,7 @@ use symphonia::core::meta::MetadataOptions;
 use symphonia::core::probe::Hint;
 
 use crate::call_media::{LinearResampler, SAMPLE_RATE_HZ};
-use crate::sounds::{APP, DEVICE, NONE};
+use crate::sounds::{APP, DEVICE, For, NONE, at_first};
 use crate::voice_output::Output;
 
 const RING: &[u8] = include_bytes!("../../apps/ghalbol/resources/android/res/raw/ghalbol_ring.ogg");
@@ -69,7 +69,9 @@ fn read(folder: &Path) -> Chosen {
 
 fn chosen_in(folder: &Path, call: bool) -> One {
     let all = read(folder);
-    if call { all.call } else { all.message }.unwrap_or_else(One::app)
+    let what = if call { For::Calls } else { For::Messages };
+    if call { all.call } else { all.message }
+        .unwrap_or_else(|| One { id: at_first(what).into(), name: String::new() })
 }
 
 /// The copy of a picked file.
