@@ -72,15 +72,19 @@ jobs:
       - name: Local servers
         run: cargo build -p ghalbol_coord -p ghalbol_delivery
       - name: Start and use
-        if: "!contains(github.event.head_commit.message, '[mac starts]')"
+        if: "!contains(github.event.head_commit.message, '[mac starts]') && !contains(github.event.head_commit.message, '[mac pictures]')"
         timeout-minutes: 15
         run: ./scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out
       - name: Start and use, in the sandbox of the store
-        if: "!cancelled() && !contains(github.event.head_commit.message, '[mac starts]')"
+        if: "!cancelled() && !contains(github.event.head_commit.message, '[mac starts]') && !contains(github.event.head_commit.message, '[mac pictures]')"
         timeout-minutes: 10
         run: ./scripts/macos/check-app.sh "dist/macos-store/GhalBol Dev.app" out/store alone
+      - name: Pictures for the store
+        if: "!cancelled() && contains(github.event.head_commit.message, '[mac pictures]')"
+        timeout-minutes: 25
+        run: ./scripts/macos/store-pictures.sh "dist/macos/GhalBol Dev.app" out/for-the-store
       - name: First start, many times
-        if: "!cancelled()"
+        if: "!cancelled() && !contains(github.event.head_commit.message, '[mac pictures]')"
         timeout-minutes: 20
         run: ./scripts/macos/check-first-start.sh "dist/macos/GhalBol Dev.app" out
       # For whoever can read the log but not download the artifact below.

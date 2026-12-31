@@ -187,7 +187,7 @@ two_people() {
   call video "Video call"
 
   # What came from somebody else is marked as a download, also the copy that another program opens.
-  hand "$PID_B" click 10 "from-a-mac" >/dev/null
+  should "B: open the file" hand "$PID_B" click 10 "Open"
   sleep 3
   hand screen shot "$OUT/file-6-opened.png"
   local copy
