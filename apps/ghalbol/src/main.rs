@@ -35,6 +35,7 @@ mod app_contact;
 mod app_fingerprint;
 mod app_forward;
 mod app_help;
+mod app_write;
 mod app_invite;
 mod app_live;
 mod app_message;
@@ -44,6 +45,7 @@ mod app_open_room;
 mod app_search;
 mod app_send_files;
 mod app_shell;
+mod app_sounds;
 mod app_voice_note;
 mod page_drag;
 mod link_text;
@@ -57,6 +59,7 @@ mod emoji_grid;
 #[cfg(test)]
 mod word_room;
 
+use app_write::Letter;
 use crate::nav_bar::NavBarWidgetRefExt;
 use std::collections::HashMap;
 use makepad_widgets::*;
@@ -184,6 +187,9 @@ pub struct App {
     /// The contact that the open "rename", "remove_contact" or "report" sheet is about.
     #[rust]
     sheet_peer: String,
+    /// What the person is about to write to us.
+    #[rust]
+    letter: Letter,
     /// Frames until the name field of the "rename" sheet is drawn and can take the cursor.
     #[rust]
     name_focus_in: u8,
@@ -396,6 +402,14 @@ pub struct App {
     seen_person: f64,
     #[rust]
     seen_ask: f64,
+    #[rust]
+    seen_sound: f64,
+    /// The open page is one of `app_sounds`.
+    #[rust]
+    on_sounds: bool,
+    /// Read when that page opens.
+    #[rust]
+    of_device: Vec<ghalbol_core::sounds::Sound>,
     /// A tap on "When to ask for the password" is being carried out.
     #[rust]
     ask_changing: bool,
@@ -603,6 +617,10 @@ impl AppMain for App {
                     asks: []
                     ask: ""
                     ask_gen: 0
+                    sounds: []
+                    sound: ""
+                    sound_listen: ""
+                    sound_gen: 0
                     people: []
                     people_action: ""
                     // The Contacts tab, and what it says while there are none.
@@ -911,6 +929,7 @@ impl App {
         if matches!(event, Event::Background) {
             self.close_camera_page(cx);
             self.end_live();
+            ghalbol_core::sounds::stop();
             if !asks_for_password(self.session.is_some(), self.ui_locked) {
                 host::note_used(&self.namespace);
             }
@@ -1003,6 +1022,8 @@ impl App {
         self.sync_play(cx);
         self.sync_language(cx);
         self.sync_ask_password(cx);
+        self.sync_sounds(cx);
+        self.hush_left_page();
         self.open_tapped_account(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.

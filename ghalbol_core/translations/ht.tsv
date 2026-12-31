@@ -395,7 +395,7 @@ privacy	Règleman sou vi prive
 help	Èd
 licences	Lisans kòd sous lib
 report	Siyale
-report_body	Ekri {email} sa ki te pase. Ou ka bloke moun sa a tou.
+report_body	Kisa ki te pase? Nou resevwa kle piblik moun sa a tou.
 problem_nav	GhalBol te gen yon pwoblèm — voye yon rapò
 problem_body	Rapò a di ki kote aplikasyon an te echwe. Li pa gen mesaj, non oswa kle ladan l.
 
@@ -539,3 +539,14 @@ forwarded	Transfere deja
 send_to	Voye bay…
 go_on	Swivan
 text_sent	Voye deja
+sound_ringtone	Sonnri
+sound_message	Son mesaj
+sound_usual	Son nòmal aparèy sa a
+sound_none	San son
+msg_sound_not_playable	Son sa a pa ka jwe.
+write_us	Ekri nou
+write_body	Yon pwoblèm, yon lide oswa yon plent? Nou li tout bagay. Nou pa wè kiyès ou ye. Si ou vle yon repons, ekri kijan nou ka jwenn ou.
+write_log_about	Li montre sa aplikasyon an te fè dènyèman. Pa gen mesaj, non, kle oswa adrès ladan l.
+write_show	Gade sa k ap voye
+write_sent	Mèsi. Nou resevwa l.
+write_waits	Mèsi. L ap ale depi ou gen koneksyon.

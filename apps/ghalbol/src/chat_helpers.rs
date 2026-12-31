@@ -483,6 +483,8 @@ pub(crate) mod android_pick {
     pub const CONTACTS_FILE: LiveId = live_id!(pick_contacts_file);
     pub const KEY_FILE: LiveId = live_id!(save_key_file);
     pub const QR_PICTURE: LiveId = live_id!(pick_qr_picture);
+    pub const RINGTONE: LiveId = live_id!(pick_ringtone);
+    pub const MESSAGE_SOUND: LiveId = live_id!(pick_message_sound);
     pub const SAVED_FILE: LiveId = live_id!(pick_saved_file);
 
     /// Files that were chosen to be sent, and for whom. Not in [`crate::App`]: Android can close the

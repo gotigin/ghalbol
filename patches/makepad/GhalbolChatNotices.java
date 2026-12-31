@@ -2,11 +2,15 @@ package dev.makepad.android;
 
 import android.app.Activity;
 import android.app.Notification;
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.service.notification.StatusBarNotification;
 
 /**
@@ -22,7 +26,68 @@ final class GhalbolChatNotices {
 
     private static final String GROUP = "ghalbol_chats";
 
+    private static final String CHANNEL = "ghalbol_messages";
+    /** Of versions up to 1.3.0. It never vibrated, and an app can't change that afterwards. */
+    private static final String OLD_CHANNEL = "ghalbol";
+
     private GhalbolChatNotices() {}
+
+    /**
+     * The channel of messages, missed calls and the reminder to unlock: with sound and vibration,
+     * unless the person chose otherwise. Also called from Rust.
+     */
+    static synchronized String channel(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return CHANNEL;
+        }
+        NotificationManager manager = manager(context);
+        String id = GhalbolSounds.channelId(context, false, CHANNEL);
+        // Also gives Android leave to read a sound of the person's own.
+        Uri chosen = GhalbolSounds.chosen(context, false);
+        if (manager.getNotificationChannel(id) != null) {
+            return id;
+        }
+        NotificationChannel old = manager.getNotificationChannel(OLD_CHANNEL);
+        NotificationChannel channel =
+                new NotificationChannel(
+                        id,
+                        "GhalBol",
+                        old == null ? NotificationManager.IMPORTANCE_HIGH : old.getImportance());
+        // Whoever took the sound away wants it quiet.
+        boolean quiet = old != null && old.getSound() == null;
+        channel.enableVibration(!quiet);
+        if (old == null || Settings.System.DEFAULT_NOTIFICATION_URI.equals(old.getSound())) {
+            // The phone's own sound is quiet and dull on some phones. The person can go back to it.
+            channel.setSound(chosen, GhalbolSounds.use(false));
+        } else {
+            channel.setSound(old.getSound(), old.getAudioAttributes());
+        }
+        manager.createNotificationChannel(channel);
+        if (old != null) {
+            manager.deleteNotificationChannel(OLD_CHANNEL);
+        }
+        return id;
+    }
+
+    /** Another sound was chosen in the app: everything else stays as it is in {@code old}. */
+    static synchronized void replace(Context context, NotificationChannel old, Uri sound) {
+        int importance = old.getImportance();
+        if (sound != null && importance != NotificationManager.IMPORTANCE_NONE) {
+            // Below this Android plays no sound at all.
+            importance = Math.max(importance, NotificationManager.IMPORTANCE_DEFAULT);
+        }
+        NotificationChannel channel =
+                new NotificationChannel(
+                        GhalbolSounds.channelId(context, false, CHANNEL), "GhalBol", importance);
+        channel.enableVibration(old.shouldVibrate());
+        channel.enableLights(old.shouldShowLights());
+        channel.setShowBadge(old.canShowBadge());
+        channel.setBypassDnd(old.canBypassDnd());
+        channel.setLockscreenVisibility(old.getLockscreenVisibility());
+        channel.setSound(sound, sound == null ? null : GhalbolSounds.use(false));
+        manager(context).createNotificationChannel(channel);
+        manager(context).deleteNotificationChannel(old.getId());
+    }
 
     /**
      * Opens the app, and there {@code chat}. Null leaves the app as it is. The activity is asked for

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Put ghalbol.com's start-up screen into a staged Makepad wasm index.html.
+# Put ghalbol.com's start-up screen and the home page's plain HTML into a staged Makepad wasm index.html.
 #
 #   ./sites/ghalbol/scripts/patch-web-shell.sh <path/to/index.html>
 set -euo pipefail
@@ -13,7 +13,7 @@ if [[ ! -f "$INDEX" ]]; then
   exit 1
 fi
 PKG="$(cd "$(dirname "$INDEX")" && pwd)"
-for f in boot.css boot.html boot.js logo.webp; do
+for f in boot.css boot.html boot.js home.css home.html logo.webp; do
   if [[ ! -f "$SHELL_SRC/$f" ]]; then
     echo "error: missing $SHELL_SRC/$f" >&2
     exit 1
@@ -74,7 +74,7 @@ if [[ ! -f "$GUARD_SRC" ]]; then
   exit 1
 fi
 
-awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v js="$SHELL_SRC/boot.js" -v guard="$GUARD_SRC" '
+awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v home="$SHELL_SRC/home.html" -v homecss="$SHELL_SRC/home.css" -v js="$SHELL_SRC/boot.js" -v guard="$GUARD_SRC" '
   function cat(file,   line) {
     while ((getline line < file) > 0) print line
     close(file)
@@ -90,20 +90,31 @@ awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v js="$SHELL_SRC/boot.js" 
   /<\/head>/ && !styled {
     print "        <style>"
     cat(css)
+    cat(homecss)
     print "        </style>"
     print "        <script>"
+    # Without JavaScript the class is never set and home.html is the page.
+    print "document.documentElement.className += \" site-starting\";"
     cat(guard)
     print "        </script>"
     styled = 1
   }
   /class=.canvas_loader./ && !booted {
     cat(body)
+    cat(home)
     print "        <script>"
     cat(js)
     print "        </script>"
     booted = 1
     skip = 2
     next
+  }
+  /<canvas class=.full_canvas.>/ && !sharp {
+    # Makepad draws a web page with at most one dot per CSS pixel on a phone
+    # and 1.5 on a computer, which a dense screen shows blurred. Ask for the
+    # dots of the screen itself, up to 3 per CSS pixel and 3840x2160 in all.
+    sub(/<canvas /, "<canvas maxdpr=\"3\" renderpixelbudget=\"8294400\" ")
+    sharp = 1
   }
   /<\/body>/ && !langjs {
     # Language picker for the Makepad chip (#lang).
@@ -112,7 +123,7 @@ awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v js="$SHELL_SRC/boot.js" 
     langjs = 1
   }
   { print }
-  END { if (!styled || !booted || !langjs) exit 3 }
+  END { if (!styled || !booted || !langjs || !sharp) exit 3 }
 ' "$INDEX" > "$INDEX.tmp"
 mv "$INDEX.tmp" "$INDEX"
 
@@ -126,6 +137,10 @@ if ! grep -q 'lang-nav.js' "$INDEX"; then
 fi
 if ! grep -q 'lang-nav.css' "$INDEX"; then
   echo "error: lang-nav.css was not injected into $INDEX" >&2
+  exit 1
+fi
+if ! grep -q 'id="home-text"' "$INDEX"; then
+  echo "error: the home page's text was not placed in $INDEX" >&2
   exit 1
 fi
 echo "Patched $INDEX (start-up screen, lang-nav, lang-nav.css, wasm $WASM_BYTES bytes)"

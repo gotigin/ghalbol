@@ -1854,6 +1854,8 @@ script_mod! {
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
                                 call_voice_switch := Switch{ text: "" }
+                                ringtone_button := HubDestBtn{ text: "" }
+                                message_sound_button := HubDestBtn{ text: "" }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
                                 key_button := HubDestBtn{ text: "Show private key" }
                                 export_button := HubDestBtn{ text: "" }
@@ -1867,6 +1869,7 @@ script_mod! {
                                 allow_button := HubDestBtn{ text: "" visible: false }
                                 about_button := HubDestBtn{ text: "Availability and About" }
                                 problem_button := HubDestBtn{ text: "" visible: false }
+                                write_button := HubDestBtn{ text: "" }
                                 help_button := HubDestBtn{ text: "" }
                                 terms_button := HubDestBtn{ text: "" }
                                 privacy_button := HubDestBtn{ text: "" }
@@ -2043,6 +2046,37 @@ script_mod! {
                                                     }
                                                 }
                                         }
+                                    // Ringtones and message sounds: to listen to, and to choose.
+                                    for i, row in state.sounds {
+                                        View{
+                                            width: Fill
+                                            height: Fit
+                                            flow: Right
+                                            spacing: 8
+                                            align: Align{y: 0.5}
+                                            MenuRow{
+                                                sign: row.sign
+                                                margin: 0
+                                                draw_bg.color: if row.on { look.mine } else { look.card }
+                                                draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
+                                                text: row.name
+                                                on_click: ||{
+                                                    mod.state.sound = row.id
+                                                    mod.state.sound_listen = "0"
+                                                    mod.state.sound_gen = mod.state.sound_gen + 1
+                                                }
+                                            }
+                                            if row.plays != ""
+                                                IconBtn{
+                                                    text: row.plays
+                                                    on_click: ||{
+                                                        mod.state.sound = row.id
+                                                        mod.state.sound_listen = "1"
+                                                        mod.state.sound_gen = mod.state.sound_gen + 1
+                                                    }
+                                                }
+                                        }
+                                    }
                                     // How often the password is asked: each choice with what it means.
                                     for i, row in state.asks {
                                         MenuRow{
@@ -2066,6 +2100,37 @@ script_mod! {
                                                 draw_text.color: look.soft
                                                 draw_text.text_style.font_size: 13
                                             }
+                                    }
+                                }
+                            }
+                            // A letter to us, and all of it to read before it goes out.
+                            write_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 14
+                                write_input := Field{
+                                    empty_text: ""
+                                    width: Fill
+                                    height: Fit{min: FitBound.Abs(120) max: FitBound.Abs(260)}
+                                    is_multiline: true
+                                    flow: Right{wrap: true}
+                                }
+                                CopyCard{
+                                    write_log_switch := Switch{ text: "" }
+                                    write_log_lbl := Selectable{
+                                        text: ""
+                                        draw_text.color: look.soft_deep
+                                        draw_text.text_style.font_size: 13
+                                    }
+                                }
+                                write_show_button := StackSecondaryBtn{ text: "" }
+                                write_preview := CopyCard{
+                                    visible: false
+                                    write_preview_lbl := Selectable{
+                                        text: ""
+                                        draw_text.text_style.font_size: 12
                                     }
                                 }
                             }

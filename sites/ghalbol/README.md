@@ -65,6 +65,15 @@ recompiles everything once (std included).
   `resources/fonts/SiteCJK-*.otf` are cut to the zh / zh-Hant / ja / ko packs
   by `scripts/site-cjk-font.sh` (pinned Noto Sans CJK Sans2.004) — rerun it when
   one of those packs changes. Staging drops the unused `makepad_widgets` fonts.
+- **Sharpness**: `patch-web-shell.sh` sets `maxdpr="3"` and
+  `renderpixelbudget="8294400"` (3840×2160) on the canvas. Makepad's defaults
+  (1 dot per CSS pixel on phones, 1.5 on computers, 2 million in all) look
+  blurred on dense screens. `check-web-mobile-layout.sh` checks it is there.
+- **Touch**: a finger always scrolls, whether it lands on text or on a button
+  (patches `web_touch_scrolls_over_text`, `web_swipe_from_button_scrolls`).
+- **Long visits**: patch `web_drawing_never_runs_out`. Without it the page
+  went blank after some 500 drawn frames (a few swipes): Makepad never gave
+  finished drawing buffers back on a page without threads.
 - **Makepad patches**: `patches/makepad/*.patch` are applied to the 1f60033
   checkout by `scripts/makepad-tools.sh` before each wasm build, after the
   workspace web patches. The site's Rust code does not depend on them to
@@ -84,8 +93,9 @@ recompiles everything once (std included).
   - `web_font_pending_not_missing` — no "not packaged" error for a font
     still downloading. App: none.
 - **Start-up screen** (`shell/`): shows real download progress, follows the
-  visitor's language (`boot_*` rows in the packs), and turns into a Reload /
-  help state on any failed start. Makepad's crash reports to `/api/crash` and
+  visitor's language (`boot_*` rows in the packs). On any failed start the
+  page is `shell/home.html`: the drawn page's words and links as HTML, which is
+  also what search engines read (`docs/WEB_SITE.md` § Start-up screen). Makepad's crash reports to `/api/crash` and
   `/$report_error` are answered in the page (Hosting has no such endpoint).
 
 ## Firebase

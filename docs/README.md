@@ -27,6 +27,7 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [COORDINATION_SERVER.md](COORDINATION_SERVER.md) | Run/test `ghalbol_coord`, local/prod, troubleshooting |
 | [SERVERS_AND_DNS.md](SERVERS_AND_DNS.md) | Plain guide: which servers run where, DNS records, how to run locally |
 | [ACCOUNT_COPY.md](ACCOUNT_COPY.md) | Copies of the account: Google backup, account file, format |
+| [WRITE_TO_US.md](WRITE_TO_US.md) | Feedback, complaints and the app log: what is sent, how, and how we read it |
 | [IDENTITY.md](IDENTITY.md) | Local identity (`secp256k1`, `ed25519`, `ecdsa-p256`) |
 | [MULTI_ALGO.md](MULTI_ALGO.md) | Multi-algorithm identity wire |
 | [GHALBOL_VOICE_V1.md](GHALBOL_VOICE_V1.md) | Call signaling (`ghalbol_call_v1`) |

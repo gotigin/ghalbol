@@ -241,7 +241,7 @@ async fn an_iphone_gets_a_notice_with_fixed_words_for_new_messages_only() {
     assert_eq!(signal.headers["apns-push-type"], "alert");
     assert_eq!(signal.headers["apns-topic"], "com.ghalbol");
     let body: Value = serde_json::from_str(&signal.body).unwrap();
-    let words = json!({ "alert": { "loc-key": "new_message" }, "sound": "default", "content-available": 1 });
+    let words = json!({ "alert": { "loc-key": "new_message" }, "sound": "message.wav", "content-available": 1 });
     assert_eq!(body, json!({ "aps": words }), "nothing about the message");
     assert!(signal.headers["authorization"].to_str().unwrap().starts_with("bearer "));
 }

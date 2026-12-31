@@ -1,0 +1,110 @@
+        <!-- The home page as plain HTML: the same words, order and links as the drawn page (src/ui.rs).
+             It is what shows whenever the canvas cannot start, without JavaScript, and to search
+             engines. tools/check-translations compares it with i18n/en.tsv and src/main.rs. -->
+        <div id="home-text" class="ht">
+            <header class="ht-top">
+                <a class="ht-brand" href="/"><img data-src="/media/icon.webp" width="40" height="40" alt=""><noscript><img src="/media/icon.webp" width="40" height="40" alt=""></noscript><span>GhalBol</span></a>
+                <nav class="ht-nav" aria-label="Site" data-i18n-aria-label="nav_site">
+                    <a href="#product" data-i18n="nav_messenger">Messenger</a>
+                    <a href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" target="_blank" rel="noopener" data-i18n="plat_windows">Windows</a>
+                    <a href="/download/linux" data-i18n="nav_linux">Linux</a>
+                    <a href="/privacy" data-i18n="privacy">Privacy</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="nav_play">Play Store</a>
+                    <a href="https://github.com/gotigin/ghalbol" target="_blank" rel="noopener">GitHub</a>
+                    <button type="button" id="home-text-lang" hidden>EN</button>
+                </nav>
+            </header>
+            <main>
+                <section class="ht-band">
+                    <div class="ht-hero">
+                        <div>
+                            <p class="ht-eyebrow">GhalBol</p>
+                            <h1 data-i18n="hero_title">No border between two people.</h1>
+                            <p class="ht-lede" data-i18n="hero_lede">1:1 text and voice/video calls — no phone number, keys and transcripts on your device.</p>
+                            <p class="ht-btns">
+                                <a class="ht-go" href="#product" data-i18n="cta_see">See the messenger</a>
+                                <a class="ht-btn" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="cta_play">Get it on Play</a>
+                            </p>
+                        </div>
+                        <div>
+                            <img class="ht-feature" data-src="/media/feature.webp" width="1072" height="714" alt="GhalBol: private encrypted messaging and calls" aria-label="GhalBol: private encrypted messaging and calls" data-i18n-aria-label="hero_alt">
+                            <noscript><img class="ht-feature" src="/media/feature.webp" width="1072" height="714" alt="GhalBol: private encrypted messaging and calls"></noscript>
+                        </div>
+                    </div>
+                </section>
+                <section class="ht-band ht-alt" id="product">
+                    <p class="ht-eyebrow" data-i18n="product_eyebrow">Product</p>
+                    <h2 data-i18n="product_title">GhalBol messenger</h2>
+                    <div class="ht-cards">
+                        <div class="ht-card">
+                            <h3 data-i18n="feat_e2e_title">End-to-end chat</h3>
+                            <p data-i18n="feat_e2e_body">Messages are sealed on your device. The delivery mailbox holds only opaque ciphertext until the recipient acknowledges it.</p>
+                        </div>
+                        <div class="ht-card">
+                            <h3 data-i18n="feat_call_title">Voice &amp; video calls</h3>
+                            <p data-i18n="feat_call_body">Calls connect directly between the devices when possible, otherwise through a light bridge that never decrypts media.</p>
+                        </div>
+                        <div class="ht-card">
+                            <h3 data-i18n="feat_id_title">Device-owned identity</h3>
+                            <p data-i18n="feat_id_body">Each install creates a local cryptographic identity. Invite with QR or link — no phone number or social login.</p>
+                        </div>
+                    </div>
+                    <p class="ht-btns">
+                        <a class="ht-go" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="cta_google_play">Google Play</a>
+                        <a class="ht-go" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" target="_blank" rel="noopener" data-i18n="cta_microsoft_store">Microsoft Store</a>
+                        <a class="ht-btn" href="/download/linux" data-i18n="cta_linux_dl">Linux download</a>
+                    </p>
+                </section>
+                <section class="ht-band">
+                    <p class="ht-eyebrow" data-i18n="invite_eyebrow">GhalBol · Invites</p>
+                    <h2 data-i18n="invite_band_title">Scan once. Connect when online.</h2>
+                    <p data-i18n="invite_step1">Share your https://ghalbol.com/connect/… link or QR from Invite in GhalBol.</p>
+                    <p data-i18n="invite_step2">They open it in GhalBol (or install from Play / Microsoft Store / Linux first).</p>
+                    <p data-i18n="invite_step3">When both are reachable, chat and calls connect.</p>
+                </section>
+                <section class="ht-band ht-alt">
+                    <p class="ht-eyebrow" data-i18n="plat_eyebrow">GhalBol · Platforms</p>
+                    <h2 data-i18n="plat_title">Android, Windows, Linux</h2>
+                    <div class="ht-cards">
+                        <div class="ht-card">
+                            <h3 data-i18n="plat_android">Android</h3>
+                            <p data-i18n="plat_android_body">Install GhalBol from Play. Verified App Links open invites straight into the app when possible.</p>
+                            <a class="ht-go" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="cta_open_play">Open Play Store</a>
+                        </div>
+                        <div class="ht-card">
+                            <h3 data-i18n="plat_windows">Windows</h3>
+                            <p data-i18n="invite_install">Install the app</p>
+                            <a class="ht-go" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" target="_blank" rel="noopener" data-i18n="cta_microsoft_store">Microsoft Store</a>
+                        </div>
+                        <div class="ht-card">
+                            <h3 data-i18n="plat_linux">Linux x86_64</h3>
+                            <p data-i18n="plat_linux_body">Extract the release archive, then ./install.sh (per-user) or ./run.sh to try in place.</p>
+                            <a class="ht-btn" href="/download/linux" data-i18n="cta_linux_dl">Linux download</a>
+                        </div>
+                    </div>
+                </section>
+                <section class="ht-band">
+                    <p class="ht-eyebrow" data-i18n="names_eyebrow">Names</p>
+                    <h2 data-i18n="names_title">Trademark, company, brand</h2>
+                    <p data-i18n="names_body">Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED is the company. GhalBol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word.</p>
+                </section>
+            </main>
+            <footer class="ht-band ht-alt" id="home-text-foot">
+                <p class="ht-btns">
+                    <a class="ht-btn" href="/privacy" data-i18n="privacy">Privacy</a>
+                    <a class="ht-btn" href="/terms" data-i18n="terms">Terms</a>
+                    <a class="ht-btn" href="/support" data-i18n="support">Support</a>
+                    <a class="ht-btn" href="/data-deletion" data-i18n="data_deletion">Data deletion</a>
+                    <a class="ht-btn" href="/cancellation" data-i18n="cancellation">Cancellation</a>
+                    <a class="ht-btn" href="/about" data-i18n="about">About</a>
+                </p>
+                <p class="ht-btns">
+                    <a class="ht-btn" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="play">Play</a>
+                    <a class="ht-btn" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" target="_blank" rel="noopener" data-i18n="plat_windows">Windows</a>
+                    <a class="ht-btn" href="/download/linux" data-i18n="nav_linux">Linux</a>
+                    <a class="ht-btn" href="https://gotigin.com/" target="_blank" rel="noopener">gotigin.com</a>
+                </p>
+                <p><bdi>Gotigin · GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · GhalBol</bdi></p>
+                <p><bdi>© 2026 GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</bdi></p>
+            </footer>
+        </div>

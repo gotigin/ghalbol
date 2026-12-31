@@ -40,6 +40,10 @@ On a slow page a short tap counted as a long one, so a field got no keyboard: a 
 
 The iPhone test stops at the first problem, so it has been red in every run so far; most reds were the test's or the slow Mac's fault. Collect changes and push once for each test. "Run workflow" by hand is only there once the file is on the main branch.
 
+**A page meant for Android (solved)**
+
+After a pause GhalBol told the person to find a setting for running in the background. An iPhone pauses every app and has no such setting, so the page no longer comes there (run 52927881137, `background.rs`).
+
 **The next three steps**
 
 1. **The wake-up through Apple:** written for the app and the message server ([below](#the-wake-up-through-apple)). The test sends a signal for a message with `simctl push`. Signals for calls can't be played in the simulator.
@@ -142,7 +146,22 @@ Written, and off on the live server: that change needs its own go-ahead. Our sig
 - **On the server:** `GHALBOL_DELIVERY_APPLE_KEY_FILE`, `_KEY_ID`, `_TEAM` ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)). Without them nothing changes there. The key comes from Apple's program and stays on the server.
 - **Known limit:** the server doesn't know which chats are muted or blocked. If iOS doesn't let the app run, "New message" also appears for those.
 - **Opening the account:** the key that opens it without a password is readable while the iPhone is locked, but not before it was unlocked once after a start, and not on another device.
+- **Its sound:** the signal always names the file `message.wav`; see [Ringtone and message sound](#ringtone-and-message-sound).
 - **Not tried:** all of it with Apple's real service. It needs the membership and a real iPhone.
+
+## Ringtone and message sound
+
+Written, in `ios_sounds.rs`; the choice itself is kept as on a computer (`desktop_sounds.rs`). iOS plays both sounds, not GhalBol, and Apple allows different things for the two:
+
+| | GhalBol's | The iPhone's own | None | A file of one's own |
+| --- | --- | --- | --- | --- |
+| Message ([Apple](https://developer.apple.com/documentation/usernotifications/unnotificationsound)) | yes | yes | yes | yes, its first 15 seconds |
+| Ringtone ([Apple](https://developer.apple.com/documentation/callkit/cxproviderconfiguration/ringtonesound)) | yes | yes | yes | **no**: only files inside the app |
+
+- **Message:** the app writes the chosen sound to `Library/Sounds/message.wav`. The signal names this file for everybody, so neither our server nor Apple learns what was chosen. Without the file iOS plays its own sound.
+- **Ringtone:** `apps/ghalbol/resources/ios/ghalbol_ring.caf` is GhalBol's ring from Android in a format that Apple takes, and `ghalbol_silence.caf` is a second of nothing.
+- iOS gives no list of its sounds, and an app can't play them, so the row for the iPhone's own has no button to listen.
+- **Not tried:** hearing any of it. The simulator only shows that the pages work.
 
 ## Words that Apple doesn't want
 

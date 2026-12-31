@@ -90,6 +90,8 @@ fn store() -> &'static Mutex<HashMap<String, PeerCall>> {
 pub struct CallFacts {
     /// We called them.
     pub dialed: bool,
+    /// The invite asked for video.
+    pub video: bool,
     /// When it was answered, by our own clock.
     pub answered_at_ms: Option<i64>,
 }
@@ -102,7 +104,7 @@ fn facts() -> &'static Mutex<VecDeque<(String, CallFacts)>> {
 }
 
 /// The first note about a call id stays: another invite with the same id changes nothing.
-fn note_ringing(call_id: &str, dialed: bool) {
+fn note_ringing(call_id: &str, dialed: bool, video: bool) {
     let Ok(mut f) = facts().lock() else { return };
     if f.iter().any(|(id, _)| id == call_id) {
         return;
@@ -110,7 +112,12 @@ fn note_ringing(call_id: &str, dialed: bool) {
     if f.len() >= MAX_CALL_FACTS {
         f.pop_front();
     }
-    f.push_back((call_id.to_string(), CallFacts { dialed, answered_at_ms: None }));
+    f.push_back((call_id.to_string(), CallFacts { dialed, video, answered_at_ms: None }));
+}
+
+/// An invite that came too late to ring. The hangup behind it does not say what kind of call it was.
+pub fn note_late_invite(call_id: &str, video: bool) {
+    note_ringing(call_id, false, video);
 }
 
 fn note_answered(call_id: &str) {
@@ -338,7 +345,7 @@ pub fn apply_outbound_ex(
                             invite_video,
                         ),
                     );
-                    note_ringing(call_id, true);
+                    note_ringing(call_id, true, invite_video);
                     crate::call_dial::begin(call_id);
                 }
                 // Idempotent: host applies before enqueue; the outbound worker applies again.
@@ -469,7 +476,7 @@ pub fn apply_inbound_ex(
                             invite_video,
                         ),
                     );
-                    note_ringing(call_id, false);
+                    note_ringing(call_id, false, invite_video);
                 }
                 Some(c) if c.phase == CallPhase::OutgoingRinging => {
                     // Glare: both sides tapped Call — lower call_id is the canonical call.
@@ -482,7 +489,7 @@ pub fn apply_inbound_ex(
                                 invite_video,
                             ),
                         );
-                        note_ringing(call_id, false);
+                        note_ringing(call_id, false, invite_video);
                     } else {
                         return Err("busy".to_string());
                     }
@@ -601,12 +608,21 @@ mod tests {
     }
 
     #[test]
+    fn a_late_video_invite_is_remembered_as_video() {
+        let _lock = lock_call_state_tests();
+        note_late_invite("late-video", true);
+        note_late_invite("late-voice", false);
+        assert_eq!(call_facts("late-video"), Some(CallFacts { dialed: false, video: true, answered_at_ms: None }));
+        assert!(!call_facts("late-voice").unwrap().video);
+    }
+
+    #[test]
     fn facts_outlive_the_call_and_keep_the_first_answer() {
         let _lock = lock_call_state_tests();
         const PK: &str = "0335b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
         clear_all_calls();
         apply_outbound_ex(PK, "facts-1", CallSigKind::Invite, false).unwrap();
-        assert_eq!(call_facts("facts-1"), Some(CallFacts { dialed: true, answered_at_ms: None }));
+        assert_eq!(call_facts("facts-1"), Some(CallFacts { dialed: true, video: false, answered_at_ms: None }));
         apply_inbound_ex(PK, "facts-1", CallSigKind::Accept, false).unwrap();
         let answered = call_facts("facts-1").unwrap();
         assert!(answered.answered_at_ms.is_some());

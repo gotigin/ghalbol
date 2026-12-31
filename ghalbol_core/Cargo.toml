@@ -86,6 +86,10 @@ test-minimal-swarm = []
 zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
 
 # One family with one version for everything of Apple's: raise them together.
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))'.dependencies]
+# Ringtones and message sounds from the person's own files. Android plays them by itself.
+symphonia = { version = "0.5", default-features = false, features = ["aac", "aiff", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+
 [target.'cfg(target_vendor = "apple")'.dependencies]
 block2 = "0.6"
 libc = "0.2"

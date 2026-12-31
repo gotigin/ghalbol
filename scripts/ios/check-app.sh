@@ -67,7 +67,13 @@ env -i HOME="$OUT/servers" PATH=/usr/bin:/bin NO_COLOR=1 GHALBOL_COORD_LISTEN=12
   GHALBOL_COORD_DB="$OUT/servers/coord.db" GHALBOL_COORD_PUBLIC_URL=http://127.0.0.1:18865 \
   "$SERVERS/ghalbol-coord" >"$OUT/coord.log" 2>&1 &
 PIDS+=($!)
+# With a key made for this test and nobody at the address of the push service: enough for the app to ask
+# iOS for its own addresses.
+openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt >"$OUT/servers/push.pem"
 env -i HOME="$OUT/servers" PATH=/usr/bin:/bin NO_COLOR=1 GHALBOL_DELIVERY_LISTEN=127.0.0.1:18870 \
+  GHALBOL_DELIVERY_APPLE_KEY_FILE="$OUT/servers/push.pem" GHALBOL_DELIVERY_APPLE_KEY_ID=TEST \
+  GHALBOL_DELIVERY_APPLE_TEAM=TEST GHALBOL_DELIVERY_APPLE_APP=test \
+  GHALBOL_DELIVERY_APPLE_URL=http://127.0.0.1:18899/3/device/ \
   GHALBOL_DELIVERY_DATA_DIR="$OUT/servers/delivery" GHALBOL_DELIVERY_INSTANCE_ID=dev-local \
   "$SERVERS/ghalbol-delivery" >"$OUT/delivery.log" 2>&1 &
 PIDS+=($!)
@@ -121,7 +127,7 @@ running() { [[ "$(xcrun simctl spawn "$PHONE" launchctl list 2>/dev/null)" == *"
 # out_of_chat <A|B>: the arrow beside the short key on top of a chat
 out_of_chat() {
   local x y
-  read -r x y _ < <(phone "$1" read | grep -E '\.\.\.|…' | head -1)
+  read -r x y _ < <(phone "$1" read | grep -E '[0-9a-f]{8}\.*…?\.*[0-9a-f]{4}$' | head -1)
   [[ -n "$y" ]] && phone "$1" at "$((x - 76))" "$y"
 }
 
@@ -229,12 +235,18 @@ if may "B: chat with A" phone B click 60 "Message"; then
   picture B 8-chat
 fi
 # Apple's push service, played by the simulator: iOS shows the fixed words, and the app runs.
-echo '{"aps":{"alert":{"loc-key":"new_message"},"sound":"default","content-available":1}}' >"$OUT/push.json"
+echo '{"aps":{"alert":{"loc-key":"new_message"},"sound":"message.wav","content-available":1}}' >"$OUT/push.json"
 if may "A: a signal for a message" xcrun simctl push "$PHONE" "$(id_of A)" "$OUT/push.json"; then
   may "A: iOS shows it in words" phone B wait 15 "New message"
   picture B 8-signal
   sleep 5
-  grep -h "wake-up signal" "$OUT"/app-*.log || bad "A: the app has not heard the signal"
+  grep -h "wake-up signal" "$OUT"/app-*.log
+  grep -q "wake-up signal for a message" "$OUT"/app-*.log || {
+    bad "A: the app has not heard the signal"
+    xcrun simctl spawn "$PHONE" log show --last 15m --style compact 2>/dev/null \
+      --predicate 'eventMessage CONTAINS[c] "aps-environment" OR eventMessage CONTAINS[c] "remote notif" OR eventMessage CONTAINS "content-available"' |
+      cut -c1-300 | tail -n 25
+  }
 fi
 # The other pages, one look each.
 for name in A B; do
@@ -247,18 +259,59 @@ for name in A B; do
   done
 done
 # Pages behind these, in one of the two.
-page() { # <tab> <words of the button> <words on the page> <picture>
-  phone B click 30 "$1" >/dev/null 2>&1
-  may "B: $2" phone B click 30 "$2" || return
-  may "B: page $3" phone B wait 30 "$3"
-  picture B "9-$4"
-  phone B click 20 "Back" >/dev/null 2>&1
+# reach <words>: clicks on a button of a long page, which may lie further down
+reach() {
+  local _
+  for _ in 1 2 3 4 5 6 7; do
+    phone B click 6 "$1" && return 0
+    phone B drag 75 35
+  done
+  return 1
 }
-page Contacts "Add contact" "Back" add-contact
-page Contacts "Blocked contacts" "Back" blocked
-page Settings "Getting your account back" "Back" account-back
-page Chats "New chat" "Back" new-chat
-page Chats "Scan" "Back" scan
+leave() { phone B click 20 "Back" >/dev/null 2>&1; sleep 1; }
+page() { # <words of the button> <picture>
+  may "B: button $1" reach "$1" || return 1
+  may "B: page $1" phone B wait 30 "Back"
+  sleep 2
+  picture B "9-$2"
+}
+tab() { phone B click 30 "$1" >/dev/null 2>&1; }
+tab Contacts
+page "Add contact" add-contact && leave
+page "Blocked contacts" blocked && leave
+tab Chats
+page "New chat" new-chat && leave
+page "Scan" scan && leave
+tab Settings
+# From top to bottom, as they stand there.
+page "Ringtone" ringtone && leave
+if page "Message sound" message-sound; then
+  may "B: no sound" phone B click 20 "No sound"
+  may "B: GhalBol's sound" phone B click 20 "GhalBol"
+  may "B: iOS lets choose a file" phone B click 20 "Choose file"
+  sleep 4
+  picture B 9-message-sound-file
+  phone B click 20 "Cancel" >/dev/null 2>&1
+  leave
+fi
+page "Getting your account back" account-back && leave
+page "Show private key" key && leave
+page "Change password" password && leave
+page "Language" language && leave
+if page "Write to us" write; then
+  phone B click 20 "Message" >/dev/null 2>&1
+  sleep 3
+  phone B type "A letter of the test"
+  may "B: the letter is written" phone B wait 60 "A letter of the"
+  phone B click 20 "See what is sent" >/dev/null 2>&1
+  sleep 2
+  picture B 9-write-shown
+  may "B: Send" phone B click 20 "Send"
+  may "B: the letter has arrived" phone B wait 60 "It has reached us"
+  picture B 9-write-sent
+  leave
+fi
+page "App log" log && leave
 for name in A B; do
   running "$name" && good "$name: still runs" || bad "$name: has ended"
 done

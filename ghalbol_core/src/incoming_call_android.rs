@@ -18,12 +18,12 @@ mod imp {
     use jni::vm::{AttachConfig, AttachmentExceptionPolicy};
     use jni::{JavaVM, jni_sig, jni_str};
 
-    const CHANNEL: &str = "ghalbol";
     const CALL_PAGE: &str = "GhalbolCallActivity";
     const BATTERY: &str = "GhalbolBattery";
     const REPLY: &str = "GhalbolReply";
     /// What a tap opens, in `GhalbolChatNotices.java`.
     const CHAT_NOTICES: &str = "GhalbolChatNotices";
+    const SOUNDS: &str = "GhalbolSounds";
     const WAKE: &str = "GhalbolWake";
     const CLOSED_CALL: &str = "GhalbolClosedCall";
     const INSTALL_LINK: &str = "GhalbolInstallLink";
@@ -131,34 +131,6 @@ mod imp {
         .l()
     }
 
-    fn ensure_channel(env: &mut jni::Env, context: &JObject, nm: &JObject) -> jni::errors::Result<()> {
-        let version = env.find_class(jni_str!("android/os/Build$VERSION"))?;
-        let sdk = env.get_static_field(&version, jni_str!("SDK_INT"), jni_sig!(int))?.i()?;
-        if sdk < 26 {
-            return Ok(());
-        }
-        let channel_class = env.find_class(jni_str!("android/app/NotificationChannel"))?;
-        let id = env.new_string(CHANNEL)?;
-        let name = env.new_string("GhalBol")?;
-        let channel = env.new_object(
-            &channel_class,
-            jni_sig!("(Ljava/lang/String;Ljava/lang/CharSequence;I)V"),
-            &[
-                JValue::Object(&id),
-                JValue::Object(&name),
-                JValue::Int(4),
-            ],
-        )?;
-        env.call_method(
-            nm,
-            jni_str!("createNotificationChannel"),
-            jni_sig!("(Landroid/app/NotificationChannel;)V"),
-            &[JValue::Object(&channel)],
-        )?;
-        let _ = context;
-        Ok(())
-    }
-
     /// The chat that a tap opens, or nothing for the list of chats: `GhalbolChatNotices.java`.
     const CHAT_EXTRA: &str = "com.ghalbol.chat";
 
@@ -175,7 +147,6 @@ mod imp {
         let body = body.to_string();
         with_context(|env, context| {
             let nm = notification_manager(env, context)?;
-            ensure_channel(env, context, &nm)?;
             let notices = app_class(env, context, CHAT_NOTICES)?;
             let chat = match &look {
                 Look::Message(chat) | Look::MissedCall(chat, _) => env.new_string(chat)?.into(),
@@ -190,7 +161,14 @@ mod imp {
                 )?
                 .l()?;
             let builder_class = env.find_class(jni_str!("android/app/Notification$Builder"))?;
-            let channel = env.new_string(CHANNEL)?;
+            let channel = env
+                .call_static_method(
+                    &notices,
+                    jni_str!("channel"),
+                    jni_sig!("(Landroid/content/Context;)Ljava/lang/String;"),
+                    &[JValue::Object(context)],
+                )?
+                .l()?;
             let builder = env.new_object(
                 &builder_class,
                 jni_sig!("(Landroid/content/Context;Ljava/lang/String;)V"),
@@ -365,6 +343,75 @@ mod imp {
         with_context(|env, context| {
             let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(&page, jni_str!("stopRinging"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    /// The choice of ringtone and message sound: `GhalbolSounds.java`.
+    fn sounds_text(method: &str, call: bool) -> Result<String, String> {
+        let mut text = String::new();
+        with_context(|env, context| {
+            let sounds = app_class(env, context, SOUNDS)?;
+            let method = jni::strings::JNIString::from(method);
+            let found = env
+                .call_static_method(
+                    &sounds,
+                    &method,
+                    jni_sig!("(Landroid/content/Context;Z)Ljava/lang/String;"),
+                    &[JValue::Object(context), JValue::Bool(call)],
+                )?
+                .l()?;
+            text = jni::objects::JString::cast_local(env, found)?.try_to_string(env)?;
+            Ok(())
+        })?;
+        Ok(text)
+    }
+
+    pub fn sounds(call: bool) -> Result<String, String> {
+        sounds_text("list", call)
+    }
+
+    pub fn sound_now(call: bool) -> Result<String, String> {
+        sounds_text("current", call)
+    }
+
+    /// False: it can't be played.
+    pub fn choose_sound(call: bool, id: &str, name: &str) -> Result<bool, String> {
+        let mut done = false;
+        with_context(|env, context| {
+            let sounds = app_class(env, context, SOUNDS)?;
+            let (id, name) = (env.new_string(id)?, env.new_string(name)?);
+            done = env
+                .call_static_method(
+                    &sounds,
+                    jni_str!("choose"),
+                    jni_sig!("(Landroid/content/Context;ZLjava/lang/String;Ljava/lang/String;)Z"),
+                    &[JValue::Object(context), JValue::Bool(call), JValue::Object(&id), JValue::Object(&name)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(done)
+    }
+
+    pub fn play_sound(call: bool, id: &str) -> Result<(), String> {
+        with_context(|env, context| {
+            let sounds = app_class(env, context, SOUNDS)?;
+            let id = env.new_string(id)?;
+            env.call_static_method(
+                &sounds,
+                jni_str!("play"),
+                jni_sig!("(Landroid/content/Context;ZLjava/lang/String;)V"),
+                &[JValue::Object(context), JValue::Bool(call), JValue::Object(&id)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn stop_sound() -> Result<(), String> {
+        with_context(|env, context| {
+            let sounds = app_class(env, context, SOUNDS)?;
+            env.call_static_method(&sounds, jni_str!("stopPlaying"), jni_sig!("()V"), &[])?;
             Ok(())
         })
     }
@@ -1561,6 +1608,9 @@ pub(crate) use imp::device_key;
 
 #[cfg(target_os = "android")]
 pub(crate) use imp::speak;
+
+#[cfg(target_os = "android")]
+pub(crate) use imp::{choose_sound, play_sound, sound_now, sounds, stop_sound};
 
 /// See `GhalbolBattery.java`.
 #[cfg(target_os = "android")]

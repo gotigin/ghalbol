@@ -754,6 +754,29 @@ pub fn take_sent() -> Option<Result<&'static str, String>> {
     lock_slot(sent()).pop()
 }
 
+type LetterResult = Result<ghalbol_core::write_to_us::Sent, String>;
+
+fn letter() -> &'static Mutex<Option<LetterResult>> {
+    static S: Mutex<Option<LetterResult>> = Mutex::new(None);
+    &S
+}
+
+/// Send a letter to us off the UI thread; [`take_letter`] gives what came of it.
+pub fn send_letter(namespace: String, text: String) {
+    let started = std::thread::Builder::new().name("ghalbol-letter".into()).spawn(move || {
+        let result = ghalbol_core::write_to_us::send(&namespace, &text);
+        *lock_slot(letter()) = Some(result);
+        wake_ui();
+    });
+    if let Err(e) = started {
+        *lock_slot(letter()) = Some(Err(e.to_string()));
+    }
+}
+
+pub fn take_letter() -> Option<LetterResult> {
+    lock_slot(letter()).take()
+}
+
 /// A new number for each page before sending, so that a late answer is not taken for the wrong one.
 #[cfg(phone)]
 pub fn next_round() -> u64 {

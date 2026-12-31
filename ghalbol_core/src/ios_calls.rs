@@ -77,6 +77,26 @@ unsafe impl Send for Provider {}
 // SAFETY: as above.
 unsafe impl Sync for Provider {}
 
+fn configuration() -> Retained<CXProviderConfiguration> {
+    // SAFETY: whole objects.
+    unsafe {
+        let how = CXProviderConfiguration::init(CXProviderConfiguration::alloc());
+        how.setSupportsVideo(true);
+        how.setMaximumCallsPerCallGroup(1);
+        how.setMaximumCallGroups(1);
+        // The phone's own list of calls goes to Apple's cloud, and GhalBol has its own.
+        how.setIncludesCallsInRecents(false);
+        how.setRingtoneSound(crate::ios_sounds::ringtone().as_deref());
+        how
+    }
+}
+
+/// The next call rings with the ringtone that is chosen now.
+pub(crate) fn ringtone_changed() {
+    // SAFETY: a whole object.
+    unsafe { provider().setConfiguration(&configuration()) };
+}
+
 fn provider() -> &'static CXProvider {
     static PROVIDER: OnceLock<Provider> = OnceLock::new();
     let provider = PROVIDER.get_or_init(|| {
@@ -88,13 +108,7 @@ fn provider() -> &'static CXProvider {
         // SAFETY: whole objects; the listener lives as long as the provider, which keeps only a weak
         // link to it. Without a queue its methods come on the main thread.
         let provider = unsafe {
-            let how = CXProviderConfiguration::init(CXProviderConfiguration::alloc());
-            how.setSupportsVideo(true);
-            how.setMaximumCallsPerCallGroup(1);
-            how.setMaximumCallGroups(1);
-            // The phone's own list of calls goes to Apple's cloud, and GhalBol has its own.
-            how.setIncludesCallsInRecents(false);
-            let provider = CXProvider::initWithConfiguration(CXProvider::alloc(), &how);
+            let provider = CXProvider::initWithConfiguration(CXProvider::alloc(), &configuration());
             provider.setDelegate_queue(Some(ProtocolObject::from_ref(&*listener)), None);
             provider
         };

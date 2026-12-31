@@ -7,6 +7,7 @@
 //   hand <pid|screen> click <seconds> <words>
 //   hand <pid|screen> tap <across> <down>       in hundredths of the window, for a button without words
 //   hand <pid|screen> at <x> <y>               a place as "read" gives it
+//   hand <pid|screen> drag <from> <to>         a finger that moves up or down, in hundredths of the window
 //   hand <pid> type <text>
 //   hand <pid> return
 //
@@ -176,6 +177,19 @@ case "tap":
   guard let frame = window()?.frame, let across = Double(args[3]), let down = Double(args[4]) else { fail("no window") }
   toFront()
   click(CGPoint(x: frame.minX + frame.width * across / 100, y: frame.minY + frame.height * down / 100))
+  usleep(500_000)
+case "drag":
+  guard let frame = window()?.frame, let from = Double(args[3]), let to = Double(args[4]) else { fail("no window") }
+  toFront()
+  for step in 0...22 {
+    // It lies still in the end: otherwise the page would glide on.
+    let down = from + (to - from) * Double(min(step, 20)) / 20
+    let kind: CGEventType = step == 0 ? .leftMouseDown : step == 22 ? .leftMouseUp : .leftMouseDragged
+    CGEvent(mouseEventSource: nil, mouseType: kind,
+      mouseCursorPosition: CGPoint(x: frame.midX, y: frame.minY + frame.height * down / 100), mouseButton: .left)?
+      .post(tap: .cghidEventTap)
+    usleep(step == 21 ? 300_000 : 30_000)
+  }
   usleep(500_000)
 case "type":
   toFront()

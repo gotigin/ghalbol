@@ -10,6 +10,8 @@
 //! directly inside one network. Sound that stays equally loud for longer than any word, as a whistle
 //! does, takes the extra loudness away too.
 
+use std::collections::VecDeque;
+
 use super::nearness::{Nearness, NearnessCheck};
 use super::spectrum::Spectrum;
 use super::{FRAME_SAMPLES, SAMPLE_RATE_HZ};
@@ -98,7 +100,11 @@ impl Loudness {
         self.received.push(pcm);
         self.nearness.on_received(self.received.ranges(), self.received.is_tone());
         let may_whistle = match self.nearness.get() {
-            Nearness::Near => true,
+            // For a while longer than it is known: some looks fail between near devices.
+            Nearness::Near => {
+                self.steady.near();
+                true
+            }
             Nearness::Apart => false,
             Nearness::Unknown => self.same_network,
         };
@@ -142,59 +148,49 @@ impl Loudness {
     }
 }
 
-/// Finds sound that stays equally loud for longer than speech ever does: a whistle between two near
+/// Finds sound that stays equally loud for longer than speech does: a whistle between two near
 /// devices, of one tone or of several.
 struct Steady {
-    /// Loudness of the last frames.
-    db: [f32; Self::FRAMES],
-    at: usize,
-    /// Frames until sound may be raised again, and how long that is the next time.
+    /// Loudness of the last frames, the newest last.
+    db: VecDeque<f32>,
+    /// Frames until sound may be raised again, and how long that is after the next whistle.
     pause: u32,
     next_pause: u32,
-    /// Frames since the last steady sound.
-    calm: u32,
 }
 
 impl Steady {
-    /// 800 ms.
+    /// 800 ms: a whistle. The devices are near, and stay so for a while.
     const FRAMES: usize = 40;
     const SPAN_DB: f32 = 7.0;
+    const FIRST_PAUSE: u32 = 60 * 50;
+    const LONGEST_PAUSE: u32 = 480 * 50;
     /// Quieter sound does not come from a whistle that matters.
     const LOUD_DB: f32 = -35.0;
-    const FIRST_PAUSE: u32 = 10 * 50;
-    const LONGEST_PAUSE: u32 = 120 * 50;
-    /// Without steady sound for this long, the next one is the first again.
-    const FORGET: u32 = 60 * 50;
 
     fn new() -> Self {
-        Self {
-            db: [f32::MIN; Self::FRAMES],
-            at: 0,
-            pause: 0,
-            next_pause: Self::FIRST_PAUSE,
-            calm: 0,
-        }
+        Self { db: VecDeque::new(), pause: 0, next_pause: Self::FIRST_PAUSE }
     }
 
     /// True while there was steady sound not long ago.
     fn listen(&mut self, pcm: &[i16]) -> bool {
-        self.db[self.at] = level_db(pcm.iter().map(|&s| f32::from(s) / 32768.0));
-        self.at = (self.at + 1) % Self::FRAMES;
-        self.pause = self.pause.saturating_sub(1);
-        self.calm += 1;
-        if self.calm > Self::FORGET {
-            self.next_pause = Self::FIRST_PAUSE;
+        if self.db.len() == Self::FRAMES {
+            self.db.pop_front();
         }
+        self.db.push_back(level_db(pcm.iter().map(|&s| f32::from(s) / 32768.0)));
+        self.pause = self.pause.saturating_sub(1);
         let lowest = self.db.iter().copied().fold(f32::MAX, f32::min);
         let highest = self.db.iter().copied().fold(f32::MIN, f32::max);
-        if lowest > Self::LOUD_DB && highest - lowest < Self::SPAN_DB {
-            self.calm = 0;
-            if self.pause == 0 {
-                self.pause = self.next_pause;
-                self.next_pause = (self.next_pause * 2).min(Self::LONGEST_PAUSE);
-            }
+        let whole = self.db.len() == Self::FRAMES;
+        if whole && self.pause == 0 && lowest > Self::LOUD_DB && highest - lowest < Self::SPAN_DB {
+            self.pause = self.next_pause;
+            self.next_pause = (self.next_pause * 2).min(Self::LONGEST_PAUSE);
         }
         self.pause > 0
+    }
+
+    /// The devices hear each other.
+    fn near(&mut self) {
+        self.pause = self.pause.max(Self::FIRST_PAUSE);
     }
 }
 
@@ -276,6 +272,27 @@ mod tests {
         let out = play(&mut Loudness::new(), &whistle, true);
         let end = 2 * SAMPLE_RATE_HZ as usize;
         assert!((db(&out[end..]) - db(&whistle[end..])).abs() < 0.1);
+    }
+
+    #[test]
+    fn after_a_whistle_or_near_devices_it_stays_away_for_a_minute() {
+        let whistle: Vec<i16> = (0..SAMPLE_RATE_HZ)
+            .map(|i| ((i as f32 * 0.4).sin() * 3_000.0) as i16)
+            .collect();
+        let voice = words(55, 6_000.0, 140.0);
+        for near in [false, true] {
+            let mut loudness = Loudness::new();
+            if near {
+                loudness.steady.near();
+            } else {
+                play(&mut loudness, &whistle, true);
+            }
+            let out = play(&mut loudness, &voice, true);
+            let from = SAMPLE_RATE_HZ as usize;
+            assert_eq!(out[from + PIECE..], voice[from..voice.len() - PIECE], "near {near}");
+            let out = play(&mut loudness, &words(12, 6_000.0, 140.0), true);
+            assert!(db(&out[9 * from..]) > db(&voice) + 5.0, "near {near}: and then it comes back");
+        }
     }
 
     #[test]

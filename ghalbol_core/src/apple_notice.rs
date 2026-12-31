@@ -11,7 +11,7 @@ use objc2_user_notifications::{
     UNAuthorizationOptions, UNMutableNotificationContent, UNNotification, UNNotificationCategory,
     UNNotificationCategoryOptions, UNNotificationDismissActionIdentifier,
     UNNotificationPresentationOptions, UNNotificationRequest, UNNotificationResponse,
-    UNNotificationSound, UNTextInputNotificationAction, UNTextInputNotificationResponse,
+    UNTextInputNotificationAction, UNTextInputNotificationResponse,
     UNNotificationActionOptions, UNUserNotificationCenter, UNUserNotificationCenterDelegate,
 };
 
@@ -45,6 +45,8 @@ pub(crate) struct Desktop {
 
 impl Desktop {
     pub fn new(slots: Slots) -> Self {
+        #[cfg(target_os = "ios")]
+        crate::ios_sounds::at_start();
         if let Some(center) = center() {
             let listener = Listener::alloc().set_ivars(slots.clone());
             // SAFETY: `init` of NSObject takes nothing and returns the object.
@@ -72,7 +74,10 @@ impl Desktop {
         let sound = if crate::ios_wake::rang_lately() { Sound::Silent } else { sound };
         // The ring of a call is ours (`call_tones`).
         if sound == Sound::Heard && notice.kind != Kind::Call {
-            content.setSound(Some(&UNNotificationSound::defaultSound()));
+            #[cfg(target_os = "ios")]
+            content.setSound(crate::ios_sounds::of_notice().as_deref());
+            #[cfg(target_os = "macos")]
+            content.setSound(Some(&objc2_user_notifications::UNNotificationSound::defaultSound()));
         }
         set_categories(&center, notice.reply.as_deref());
         let category = if notice.reply.is_some() { WITH_REPLY } else { PLAIN };

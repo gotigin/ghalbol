@@ -395,7 +395,7 @@ privacy	Zásady ochrany súkromia
 help	Pomoc
 licences	Licencie otvoreného softvéru
 report	Nahlásiť
-report_body	Napíšte na {email}, čo sa stalo. Túto osobu môžete aj zablokovať.
+report_body	Čo sa stalo? Dostaneme aj verejný kľúč tejto osoby.
 problem_nav	GhalBol mal problém — odoslať hlásenie
 problem_body	Hlásenie hovorí, kde aplikácia zlyhala. Neobsahuje správy, mená ani kľúče.
 
@@ -539,3 +539,14 @@ forwarded	Preposlané
 send_to	Odoslať komu…
 go_on	Ďalej
 text_sent	Odoslané
+sound_ringtone	Zvonenie
+sound_message	Zvuk správy
+sound_usual	Obvyklý zvuk tohto zariadenia
+sound_none	Bez zvuku
+msg_sound_not_playable	Tento zvuk sa nedá prehrať.
+write_us	Napíšte nám
+write_body	Problém, nápad alebo sťažnosť? Čítame všetko. Nevidíme, kto ste. Ak chcete odpoveď, napíšte, ako vás môžeme kontaktovať.
+write_log_about	Ukazuje, čo aplikácia nedávno robila. Neobsahuje správy, mená, kľúče ani adresy.
+write_show	Pozrieť, čo sa odošle
+write_sent	Ďakujeme. Dostali sme to.
+write_waits	Ďakujeme. Odošle sa, hneď ako budete online.

@@ -30,6 +30,14 @@ const WS_CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
 const WS_CONNECT_TIMEOUT_TOR: Duration = Duration::from_secs(40);
 /// Per-frame wait while expecting a typed JSON response (upload / inbox / auth).
 const WS_RESPONSE_FRAME_TIMEOUT: Duration = Duration::from_secs(90);
+/// While an answer is awaited and not one byte comes, the connection counts as dead after this
+/// long: it can die without a sign, and the next try works on a new one.
+const SILENT_FOR: Duration = Duration::from_secs(15);
+const SILENT_FOR_TOR: Duration = Duration::from_secs(40);
+/// Another way than the usual one has this long before the usual one is tried beside it.
+const HEAD_START: Duration = Duration::from_secs(3);
+/// A large upload goes out before its answer: a second more for each of these.
+const UPLOADED_A_SECOND: usize = 8 * 1024;
 /// Bound push frames buffered while waiting for a typed reply (DoS / backlog).
 const MAX_PREFETCHED_PUSH_FRAMES: usize = 512;
 /// Matches `ghalbol_delivery` `DEFAULT_MAX_WS_MESSAGE_BYTES` — reject before JSON parse.
@@ -99,8 +107,8 @@ async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<(DeliveryWs, Way
     };
     let way = reachability::way(&host);
     if way != Way::Direct {
-        match open_ws_on(way, url, arrived).await {
-            Ok(ws) => return Ok((ws, way)),
+        match open_ws_off_the_usual_way(way, &host, url, arrived).await {
+            Ok(found) => return Ok(found),
             Err(e) => native_log::warn("delivery", format!("{way:?} failed ({e}); trying direct")),
         }
     }
@@ -110,6 +118,35 @@ async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<(DeliveryWs, Way
         ws = open_ws_usual(&host, port, url, arrived) => ws,
         new = reachability::another_way(&host, way) => Ok((open_ws_on(new, url, arrived).await?, new)),
     }
+}
+
+/// `way` can have become slow or dead. When our other server, the one for calls, was just reached
+/// on the usual way, this one may be free there too: then both are tried, and the first one counts.
+async fn open_ws_off_the_usual_way(
+    way: Way,
+    host: &str,
+    url: &str,
+    arrived: &Arc<AtomicU64>,
+) -> Result<(DeliveryWs, Way), String> {
+    let taken = open_ws_on(way, url, arrived);
+    let usual = async {
+        tokio::time::sleep(HEAD_START).await;
+        if !reachability::neighbour_works(host) {
+            return None;
+        }
+        open_ws_on(Way::Direct, url, arrived).await.ok()
+    };
+    tokio::pin!(taken, usual);
+    let ws = tokio::select! {
+        ws = &mut taken => return Ok((ws?, way)),
+        ws = &mut usual => match ws {
+            Some(ws) => ws,
+            None => return Ok((taken.await?, way)),
+        },
+    };
+    native_log::info("delivery", "the usual way is free again");
+    reachability::direct_works(host);
+    Ok((ws, Way::Direct))
 }
 
 /// On the usual way, and on another one if it looks blocked.
@@ -202,7 +239,8 @@ pub async fn connect_and_auth(
         .await
         .map_err(|e| format!("ws send: {e}"))?;
 
-    let mut prefetched = Meanwhile::default();
+    let silent_for = if way.socks().is_some() { SILENT_FOR_TOR } else { SILENT_FOR };
+    let mut prefetched = Meanwhile { arrived: arrived.clone(), silent_for, ..Default::default() };
     let challenge = recv_until_type(
         &mut read,
         &mut write,
@@ -279,6 +317,9 @@ struct Meanwhile {
     /// Number of the last ping, which the server sends back, and whether it did.
     pinged: u64,
     ponged: bool,
+    /// Counts bytes, see [`DeliverySession::arrived`].
+    arrived: Arc<AtomicU64>,
+    silent_for: Duration,
 }
 
 impl Meanwhile {
@@ -306,6 +347,20 @@ pub struct DeliverySession {
 }
 
 impl DeliverySession {
+    /// Sends a `message.upload` frame and waits for the answer.
+    async fn upload(&mut self, frame: &Value) -> Result<Value, String> {
+        let frame = frame.to_string();
+        let usual = self.prefetched.silent_for;
+        let going_out = Duration::from_secs((frame.len() / UPLOADED_A_SECOND) as u64);
+        self.write.send(Message::Text(frame.into())).await.map_err(|e| format!("upload send: {e}"))?;
+        self.prefetched.silent_for = usual + going_out;
+        let answer =
+            recv_until_type(&mut self.read, &mut self.write, "message.upload.ok", &mut self.prefetched, self.cancel)
+                .await;
+        self.prefetched.silent_for = usual;
+        answer
+    }
+
     /// The connection goes through Tor, and a faster way has been found since.
     pub(crate) fn has_a_better_way(&self, url: &str) -> bool {
         self.way.socks().is_some()
@@ -322,15 +377,25 @@ impl DeliverySession {
         written_at_ms: i64,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
+        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, written_at_ms, now_ms())?;
+        // The mailbox gets to know this much, so that an iPhone shows no "New message" for it.
+        let quiet = !crate::chat_about::is_message(about);
+        self.upload_envelope(ident, envelope, quiet, ttl_secs).await
+    }
+
+    /// Upload what `ident` has locked and signed before.
+    pub(crate) async fn upload_envelope(
+        &mut self,
+        ident: &crate::DecryptedIdentity,
+        envelope: Value,
+        quiet: bool,
+        ttl_secs: Option<u64>,
+    ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
         let op_nonce = parse_nonce32(op_nonce_hex)?;
-        let created_at_ms = now_ms();
-        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, written_at_ms, created_at_ms)?;
-        let recipient_norm = envelope
-            .get("recipient_wire")
-            .and_then(|v| v.as_str())
-            .unwrap_or(recipient_wire);
-        let upload_msg = upload_challenge_bytes(&op_nonce, message_id, recipient_norm)?;
+        let message_id = envelope["message_id"].as_str().ok_or("missing message_id")?;
+        let recipient = envelope["recipient_wire"].as_str().ok_or("missing recipient_wire")?;
+        let upload_msg = upload_challenge_bytes(&op_nonce, message_id, recipient)?;
         let sig = sign_delivery_challenge(ident, &upload_msg)?;
         let mut frame = json!({
             "type": "message.upload",
@@ -338,25 +403,13 @@ impl DeliverySession {
             "op_nonce_hex": op_nonce_hex,
             "signature_hex": hex::encode(sig),
         });
-        // The mailbox gets to know this much, so that an iPhone shows no "New message" for it.
-        if !crate::chat_about::is_message(about) {
+        if quiet {
             frame["quiet"] = json!(true);
         }
         if let Some(ttl) = ttl_secs {
             frame["ttl_secs"] = json!(ttl);
         }
-        self.write
-            .send(Message::Text(frame.to_string().into()))
-            .await
-            .map_err(|e| format!("upload send: {e}"))?;
-        let resp = recv_until_type(
-            &mut self.read,
-            &mut self.write,
-            "message.upload.ok",
-            &mut self.prefetched,
-            self.cancel,
-        )
-        .await?;
+        let resp = self.upload(&frame).await?;
         update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
         if let Some(q) = resp.get("quota") {
             self.quota = q.clone();
@@ -401,18 +454,7 @@ impl DeliverySession {
         if let Some(ttl) = ttl_secs {
             frame["ttl_secs"] = json!(ttl);
         }
-        self.write
-            .send(Message::Text(frame.to_string().into()))
-            .await
-            .map_err(|e| format!("upload send: {e}"))?;
-        let resp = recv_until_type(
-            &mut self.read,
-            &mut self.write,
-            "message.upload.ok",
-            &mut self.prefetched,
-            self.cancel,
-        )
-        .await?;
+        let resp = self.upload(&frame).await?;
         update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
         if let Some(q) = resp.get("quota") {
             self.quota = q.clone();
@@ -449,18 +491,7 @@ impl DeliverySession {
         if let Some(ttl) = ttl_secs {
             frame["ttl_secs"] = json!(ttl);
         }
-        self.write
-            .send(Message::Text(frame.to_string().into()))
-            .await
-            .map_err(|e| format!("upload send: {e}"))?;
-        let resp = recv_until_type(
-            &mut self.read,
-            &mut self.write,
-            "message.upload.ok",
-            &mut self.prefetched,
-            self.cancel,
-        )
-        .await?;
+        let resp = self.upload(&frame).await?;
         update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
         if let Some(q) = resp.get("quota") {
             self.quota = q.clone();
@@ -491,18 +522,7 @@ impl DeliverySession {
             "signature_hex": hex::encode(sig),
             "quiet": true,
         });
-        self.write
-            .send(Message::Text(frame.to_string().into()))
-            .await
-            .map_err(|e| format!("upload send: {e}"))?;
-        let resp = recv_until_type(
-            &mut self.read,
-            &mut self.write,
-            "message.upload.ok",
-            &mut self.prefetched,
-            self.cancel,
-        )
-        .await?;
+        let resp = self.upload(&frame).await?;
         update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
         if let Some(q) = resp.get("quota") {
             self.quota = q.clone();
@@ -546,18 +566,7 @@ impl DeliverySession {
         if let Some(ttl) = ttl_secs {
             frame["ttl_secs"] = json!(ttl);
         }
-        self.write
-            .send(Message::Text(frame.to_string().into()))
-            .await
-            .map_err(|e| format!("upload send: {e}"))?;
-        let resp = recv_until_type(
-            &mut self.read,
-            &mut self.write,
-            "message.upload.ok",
-            &mut self.prefetched,
-            self.cancel,
-        )
-        .await?;
+        let resp = self.upload(&frame).await?;
         update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
         if let Some(q) = resp.get("quota") {
             self.quota = q.clone();
@@ -819,26 +828,32 @@ async fn wait_delivery_canceled(cancel: Option<&'static AtomicBool>) {
     }
 }
 
-async fn ws_read_next_with_cancel(
+/// The next frame. Gives up when no byte has arrived for `silent_for`, or when one frame takes too long.
+async fn ws_read_next(
     read: &mut WsRead,
+    arrived: &AtomicU64,
+    silent_for: Duration,
     cancel: Option<&'static AtomicBool>,
 ) -> Result<Option<Result<Message, tokio_tungstenite::tungstenite::Error>>, String> {
-    let timed = if cancel.is_some() {
-        tokio::select! {
-            () = wait_delivery_canceled(cancel) => {
-                return Err("delivery stopped".into());
+    let silent = async {
+        let mut seen = arrived.load(Ordering::Relaxed);
+        loop {
+            tokio::time::sleep(silent_for.min(WS_RESPONSE_FRAME_TIMEOUT)).await;
+            let now = arrived.load(Ordering::Relaxed);
+            if std::mem::replace(&mut seen, now) == now {
+                return;
             }
-            t = tokio::time::timeout(WS_RESPONSE_FRAME_TIMEOUT, read.next()) => t,
         }
-    } else {
-        tokio::time::timeout(WS_RESPONSE_FRAME_TIMEOUT, read.next()).await
     };
-    timed.map_err(|_| {
-        format!(
-            "timed out waiting for ws frame ({}s)",
-            WS_RESPONSE_FRAME_TIMEOUT.as_secs()
-        )
-    })
+    tokio::select! {
+        biased;
+        frame = read.next() => Ok(frame),
+        () = wait_delivery_canceled(cancel), if cancel.is_some() => Err("delivery stopped".into()),
+        () = silent => Err("the server no longer answers".into()),
+        () = tokio::time::sleep(WS_RESPONSE_FRAME_TIMEOUT) => {
+            Err(format!("timed out waiting for ws frame ({}s)", WS_RESPONSE_FRAME_TIMEOUT.as_secs()))
+        }
+    }
 }
 
 async fn recv_until_type(
@@ -855,7 +870,7 @@ async fn recv_until_type(
         if delivery_canceled(cancel) {
             return Err("delivery stopped".into());
         }
-        let msg = match ws_read_next_with_cancel(read, cancel).await? {
+        let msg = match ws_read_next(read, &meanwhile.arrived, meanwhile.silent_for, cancel).await? {
             Some(Ok(m)) => m,
             Some(Err(e)) => return Err(format!("ws read: {e}")),
             None => return Err("ws closed while waiting for response".to_string()),
@@ -1228,6 +1243,31 @@ pub(crate) async fn upload_availability_to_all(
 
 #[cfg(test)]
 mod tests {
+    /// The way taken earlier swallows everything, the usual one is free, and calls use it.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_dead_other_way_does_not_hold_up_texts_while_calls_get_through() {
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let server = tokio::net::TcpListener::bind("127.0.0.77:0").await.unwrap();
+        let port = server.local_addr().unwrap().port();
+        tokio::spawn(async move { axum::serve(server, ghalbol_delivery::app(state)).await });
+        let dead = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let tor = super::Way::Tor(dead.local_addr().unwrap());
+        // This machine, by an address that no other test uses, and a neighbour of the same owner.
+        let (mail, calls) = ("127.0.0.77", "calls.0.0.77");
+        let url = format!("ws://{mail}:{port}/v1/ws");
+        let open = async || {
+            crate::reachability::took(mail, port, tor);
+            let arrived = Default::default();
+            let opening = super::open_ws(&url, &arrived);
+            tokio::time::timeout(std::time::Duration::from_secs(10), opening).await
+        };
+        assert!(open().await.is_err(), "nothing speaks for the usual way: it is not tried beside");
+        crate::reachability::direct_works(calls);
+        let (_, way) = open().await.expect("soon").unwrap();
+        assert_eq!(way, super::Way::Direct);
+        assert_eq!(crate::reachability::way(mail), super::Way::Direct);
+    }
+
     use std::collections::VecDeque;
 
     use serde_json::json;

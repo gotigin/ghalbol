@@ -26,6 +26,7 @@ impl MatchEvent for App {
         self.on_emoji_actions(cx, actions);
         self.on_message_actions(cx, actions);
         self.on_help_actions(cx, actions);
+        self.on_write_actions(cx, actions);
         self.on_old_messages_actions(cx, actions);
         self.on_only_chat_actions(cx, actions);
         self.on_live_actions(cx, actions);
@@ -428,6 +429,12 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(logout_button)).clicked(actions) {
             self.open_page(cx, "log_out");
+        }
+        if self.ui.button(cx, ids!(ringtone_button)).clicked(actions) {
+            self.open_page(cx, crate::app_sounds::RINGTONE);
+        }
+        if self.ui.button(cx, ids!(message_sound_button)).clicked(actions) {
+            self.open_page(cx, crate::app_sounds::MESSAGE);
         }
         if self.ui.button(cx, ids!(language_button)).clicked(actions) {
             self.open_languages(cx);

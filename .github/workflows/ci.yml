@@ -52,6 +52,9 @@ jobs:
       - name: Unit tests (ghalbol_delivery)
         run: cargo test -p ghalbol_delivery
 
+      - name: Reader for what people send with "Write to us"
+        run: cargo test -p ghalbol-letters
+
       - name: App tests (languages, bubbles, navigation history)
         run: cargo test -p ghalbol_app
 

@@ -55,6 +55,8 @@ mkdir -p "$APP/makepad"
 cp "$(cargo_target_dir)/$TARGET/$PROFILE/ghalbol-app" "$APP/ghalbol-app"
 makepad_copy_desktop_resources "$APP/makepad"
 cp "$ROOT/scripts/ios/PrivacyInfo.xcprivacy" "$APP/"
+# The ringtones for Apple's call page, which takes them only from here.
+cp "$GHALBOL_APP_DIR"/resources/ios/*.caf "$APP/"
 printf 'APPL????' >"$APP/PkgInfo"
 # The words of the notice that Apple's push service brings: iOS shows it without asking the app.
 for file in "$ROOT"/ghalbol_core/translations/*.tsv; do

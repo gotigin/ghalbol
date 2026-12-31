@@ -59,7 +59,7 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 | Piece | Location |
 |-------|----------|
 | Home `/` | `sites/ghalbol/src/` (`main.rs`, `ui.rs`, `locale.rs`) → Makepad wasm, built single-threaded (`cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`) |
-| Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
+| Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`) and the home page as text (`home.html`, `home.css`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
 | HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
 | Media | `sites/ghalbol/static/media/` — app icon, home page picture and `link-preview.jpg` (drawn from `sites/ghalbol/pictures/` by `make-pictures.sh`) |
 | Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home and the invite page do not |
@@ -129,6 +129,19 @@ page at build time), follows the visitor's language (`boot_*` rows in the
 packs), and turns into a Reload / help state on any failed start. Makepad's
 crash reports to `/api/crash` and `/$report_error` are answered inside the page
 (Hosting has no such endpoint).
+
+**The home page as text** (`shell/home.html`, `home.css`): the same words, order
+and links as the drawn page, as ordinary HTML inside the page itself. It lies
+under the start-up screen and is taken away once the canvas has painted. When
+the canvas cannot start (no WebGL 2, no WebAssembly, no JavaScript, a trap, files
+that did not arrive, or half a minute without progress) it is the page: it
+scrolls, follows the visitor's language, and the reason stands in its last line
+with Reload. Search engines read the home page this way too; an error message
+alone made Google call it a "Soft 404". A text or link changed in `src/ui.rs` is
+changed in `home.html` as well: `check-translations.sh`, which every staging
+runs, compares its words with `i18n/en.tsv` and with what `src/main.rs` paints
+(links it does not compare). No text there is for search engines only.
+
 `./sites/ghalbol/scripts/check-web-mobile-layout.sh` checks that the
 Desktop-site / pinch-zoom guard made it into the staged `public/index.html`.
 
@@ -188,6 +201,9 @@ uses as context; tests go inside a test module, not at its end).
 | `wasm_no_threads_sdf_outlines` | Each page load logged `Cx::spawn_worker is unsupported on wasm without atomics`; MSDF upgrades ran on the UI thread and took an atlas slot on all four planes next to the SDF already drawn | None: only a wasm build without atomics. There, outlines are SDF only and no MSDF worker is requested |
 | `web_font_pending_not_missing` | A font still downloading was reported as "not packaged" | None: native fonts are never pending |
 | `web_manifest_dir_no_host_path` | The wasm carried the build machine's folders — ghalbol-site and the makepad-platform, -draw and -widgets checkout folders under `$HOME/.cargo/git/checkouts` (the OS user name) — and every visitor's console printed one (`crate_resource_unmapped … abs_path=/home/…`). A wasm32 build now records `/makepad/<dir in the checkout>` or `/workspace/sites/ghalbol` (`script_mod!`, `desktop_style.rs`); the loader only matches resource paths against these, so every resource URL is unchanged, and that log line drops `abs_path` | None: every native target still records the real crate folder (`env!("CARGO_MANIFEST_DIR")`, the same value as before), which the app reads its `self:` resources from; the log line is wasm-only code |
+| `web_drawing_never_runs_out` | The page went blank after some 500 drawn frames. Every frame's buffers are charged to an allowance (80 MB); on the web nothing polled for finished frames, and without threads no worker emptied the release queue, so nothing was given back and every draw call was refused. The page now polls after each painted frame and releases directly | None: the poll is web-only code, the direct release is wasm32 without threads only |
+| `web_swipe_from_button_scrolls` | A swipe that started on a button did not scroll the page: the button kept the finger. Past 10 px of travel the page now takes it over and the button lets go; a tap still presses | None: wasm32 only |
+| `web_touch_scrolls_over_text` | A swipe that started on text marked words instead of scrolling. A finger now always scrolls; a mouse or pen still marks text | None: wasm32 only |
 
 The text patches are applied by the Android, desktop and web scripts alike:
 

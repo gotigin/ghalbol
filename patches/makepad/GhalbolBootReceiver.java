@@ -1,7 +1,6 @@
 package dev.makepad.android;
 
 import android.app.Notification;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -21,8 +20,6 @@ import android.os.Build;
  * {@code dismiss_unlock_prompt()} clears it as soon as the network starts after unlock.
  */
 public final class GhalbolBootReceiver extends BroadcastReceiver {
-    private static final String CHANNEL_ID = "ghalbol";
-    private static final String CHANNEL_NAME = "GhalBol";
     static final int UNLOCK_NOTIFICATION_ID = 71002;
 
     @Override
@@ -185,12 +182,7 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
 
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            // Same id, name and importance as the native channel; creating it again is a no-op
-            // and keeps any changes the person made to it.
-            nm.createNotificationChannel(
-                    new NotificationChannel(
-                            CHANNEL_ID, CHANNEL_NAME, NotificationManager.IMPORTANCE_HIGH));
-            b = new Notification.Builder(context, CHANNEL_ID);
+            b = new Notification.Builder(context, GhalbolChatNotices.channel(context));
         } else {
             b = new Notification.Builder(context).setPriority(Notification.PRIORITY_HIGH);
         }

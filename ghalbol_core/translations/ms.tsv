@@ -373,7 +373,7 @@ privacy	Dasar privasi
 help	Bantuan
 licences	Lesen sumber terbuka
 report	Laporkan
-report_body	Tulis kepada {email} apa yang berlaku. Anda juga boleh menyekat orang ini.
+report_body	Apa yang berlaku? Kami juga menerima kunci awam orang ini.
 problem_nav	GhalBol menghadapi masalah — hantar laporan
 problem_body	Laporan menyatakan di mana aplikasi gagal. Tiada mesej, nama atau kunci di dalamnya.
 
@@ -517,3 +517,14 @@ forwarded	Dimajukan
 send_to	Hantar kepada…
 go_on	Seterusnya
 text_sent	Dihantar
+sound_ringtone	Nada dering
+sound_message	Bunyi mesej
+sound_usual	Bunyi biasa peranti ini
+sound_none	Tiada bunyi
+msg_sound_not_playable	Bunyi ini tidak dapat dimainkan.
+write_us	Tulis kepada kami
+write_body	Ada masalah, idea atau aduan? Kami membaca semuanya. Kami tidak nampak siapa anda. Jika mahukan jawapan, tulis cara kami boleh menghubungi anda.
+write_log_about	Ia menunjukkan apa yang dilakukan aplikasi baru-baru ini. Tiada mesej, nama, kunci atau alamat di dalamnya.
+write_show	Lihat apa yang dihantar
+write_sent	Terima kasih. Kami telah menerimanya.
+write_waits	Terima kasih. Ia akan dihantar sebaik sahaja anda dalam talian.

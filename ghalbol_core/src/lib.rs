@@ -140,6 +140,10 @@ mod one_copy;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
 mod call_tones;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
+mod desktop_sounds;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod sounds;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
 mod desktop_notice;
 #[cfg(target_vendor = "apple")]
 mod apple_speech;
@@ -147,6 +151,8 @@ mod apple_speech;
 mod apple_notice;
 #[cfg(target_os = "ios")]
 mod ios_app;
+#[cfg(target_os = "ios")]
+mod ios_sounds;
 #[cfg(target_os = "macos")]
 mod mac_app;
 #[cfg(target_os = "windows")]
@@ -188,6 +194,10 @@ pub mod web_links;
 pub mod update_check;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod problem_note;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod log_clean;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod write_to_us;
 mod preferences_v1;
 mod public_key_util;
 #[cfg(not(target_arch = "wasm32"))]

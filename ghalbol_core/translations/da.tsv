@@ -395,7 +395,7 @@ privacy	Privatlivspolitik
 help	Hjælp
 licences	Open source-licenser
 report	Anmeld
-report_body	Skriv til {email}, hvad der skete. Du kan også blokere personen.
+report_body	Hvad skete der? Vi får også personens offentlige nøgle.
 problem_nav	GhalBol havde et problem — send en rapport
 problem_body	Rapporten siger, hvor appen fejlede. Den indeholder ingen beskeder, navne eller nøgler.
 
@@ -539,3 +539,14 @@ forwarded	Videresendt
 send_to	Send til…
 go_on	Næste
 text_sent	Sendt
+sound_ringtone	Ringetone
+sound_message	Beskedlyd
+sound_usual	Enhedens sædvanlige lyd
+sound_none	Ingen lyd
+msg_sound_not_playable	Denne lyd kan ikke afspilles.
+write_us	Skriv til os
+write_body	Et problem, en idé eller en klage? Vi læser alt. Vi kan ikke se, hvem du er. Hvis du vil have svar, så skriv, hvordan vi kan få fat i dig.
+write_log_about	Den viser, hvad appen har gjort for nylig. Den indeholder ingen beskeder, navne, nøgler eller adresser.
+write_show	Se, hvad der sendes
+write_sent	Tak. Vi har modtaget det.
+write_waits	Tak. Det sendes, så snart du er online.

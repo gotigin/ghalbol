@@ -209,6 +209,10 @@ pub fn background() -> Background {
 
 /// Whether to show that page now by itself. True once: then it counts as shown.
 pub fn take_background_notice(app_namespace: &str) -> bool {
+    // iOS pauses every app, no setting changes that, and a signal wakes this one (`ios_wake`).
+    if cfg!(target_os = "ios") {
+        return false;
+    }
     let paused = PAUSED.load(Ordering::SeqCst);
     let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
     let Ok(told) = crate::preferences_v1::background_told_get(&cfg) else {

@@ -20,6 +20,9 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 pub(crate) const APPLE: &str = "apple:";
 /// Apple refuses a pass that is older than an hour, and one that changes more than every 20 minutes.
 const PASS_LASTS: Duration = Duration::from_secs(40 * 60);
+/// A file that the app fills with the sound the person chose (`ghalbol_core/src/ios_sounds.rs`), so it
+/// is the same for everybody here. Where it is missing, iOS plays the phone's own.
+const SOUND: &str = "message.wav";
 
 pub(crate) struct Apple {
     key: SigningKey,
@@ -63,7 +66,7 @@ impl Apple {
             (("notice", token), What::Message) => {
                 // "content-available": the app may also run for a moment, and get the message.
                 let words = json!({
-                    "alert": { "loc-key": "new_message" }, "sound": "default", "content-available": 1,
+                    "alert": { "loc-key": "new_message" }, "sound": SOUND, "content-available": 1,
                 });
                 (token, "alert", self.app.clone(), MESSAGE_TTL_SECS, json!({ "aps": words }))
             }
