@@ -365,6 +365,7 @@ msg_call_missed_voice	Ra·jagipa ku·rang call
 msg_call_missed_video	Ra·jagipa video-chi call
 msg_call_cancelled	{kind} · bon·aha
 msg_call_no_answer	{kind} · aganchakani dongja
+msg_call_no_sound	{kind} · ku·rang dongja
 msg_call_declined	{kind} · ra·jajok
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Gital version tariaha
 
 # ——— Call without a microphone ———
 call_not_heard	Gipin mande nang·ko knana man·ja. Mic-ko on·na gita tipbo.
+call_no_speaker	Speaker man·jaha.
+call_no_microphone	Mic man·jaha.
 
 # ——— Show only this chat ———
 only_chat	Ia golporangkosan mesokbo

@@ -345,6 +345,7 @@ msg_call_missed_voice	Panggilan suara tak terjawab
 msg_call_missed_video	Panggilan video tak terjawab
 msg_call_cancelled	{kind} · dibatalkan
 msg_call_no_answer	{kind} · tidak dijawab
+msg_call_no_sound	{kind} · tanpa suara
 msg_call_declined	{kind} · ditolak
 msg_call_duration	{kind} · {time}
 day_today	Hari ini
@@ -462,6 +463,8 @@ update_there	Versi baru sudah siap
 
 # ——— Call without a microphone ———
 call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.
+call_no_speaker	Tidak ada speaker.
+call_no_microphone	Tidak ada mikrofon.
 
 # ——— Show only this chat ———
 only_chat	Tampilkan obrolan ini saja

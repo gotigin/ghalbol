@@ -365,6 +365,7 @@ msg_call_missed_voice	छुटेको भ्वाइस कल
 msg_call_missed_video	छुटेको भिडियो कल
 msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · जवाफ आएन
+msg_call_no_sound	{kind} · आवाज छैन
 msg_call_declined	{kind} · अस्वीकार गरियो
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	नयाँ संस्करण तयार छ
 
 # ——— Call without a microphone ———
 call_not_heard	अर्को व्यक्तिले तपाईंलाई सुन्न सक्दैन। माइक्रोफोनलाई अनुमति दिन थिच्नुहोस्।
+call_no_speaker	स्पिकर भेटिएन।
+call_no_microphone	माइक्रोफोन भेटिएन।
 
 # ——— Show only this chat ———
 only_chat	यो च्याट मात्र देखाउनुहोस्

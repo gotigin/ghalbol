@@ -345,6 +345,7 @@ msg_call_missed_voice	మిస్డ్ వాయిస్ కాల్
 msg_call_missed_video	మిస్డ్ వీడియో కాల్
 msg_call_cancelled	{kind} · రద్దయింది
 msg_call_no_answer	{kind} · సమాధానం లేదు
+msg_call_no_sound	{kind} · ధ్వని లేదు
 msg_call_declined	{kind} · తిరస్కరించబడింది
 msg_call_duration	{kind} · {time}
 day_today	ఈరోజు
@@ -462,6 +463,8 @@ update_there	కొత్త వెర్షన్ సిద్ధంగా ఉ�
 
 # ——— Call without a microphone ———
 call_not_heard	అవతలి వ్యక్తికి మీ మాట వినిపించడం లేదు. మైక్రోఫోన్‌ను అనుమతించడానికి నొక్కండి.
+call_no_speaker	స్పీకర్ కనిపించలేదు.
+call_no_microphone	మైక్రోఫోన్ కనిపించలేదు.
 
 # ——— Show only this chat ———
 only_chat	ఈ చాట్ మాత్రమే చూపించు

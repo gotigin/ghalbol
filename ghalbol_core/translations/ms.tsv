@@ -345,6 +345,7 @@ msg_call_missed_voice	Panggilan suara terlepas
 msg_call_missed_video	Panggilan video terlepas
 msg_call_cancelled	{kind} · dibatalkan
 msg_call_no_answer	{kind} · tiada jawapan
+msg_call_no_sound	{kind} · tiada bunyi
 msg_call_declined	{kind} · ditolak
 msg_call_duration	{kind} · {time}
 day_today	Hari ini
@@ -462,6 +463,8 @@ update_there	Versi baharu sudah sedia
 
 # ——— Call without a microphone ———
 call_not_heard	Orang di sana tidak dapat mendengar anda. Ketik untuk membenarkan mikrofon.
+call_no_speaker	Tiada pembesar suara.
+call_no_microphone	Tiada mikrofon.
 
 # ——— Show only this chat ———
 only_chat	Tunjukkan sembang ini sahaja

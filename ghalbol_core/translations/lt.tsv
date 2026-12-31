@@ -345,6 +345,7 @@ msg_call_missed_voice	Praleistas balso skambutis
 msg_call_missed_video	Praleistas vaizdo skambutis
 msg_call_cancelled	{kind} · atšauktas
 msg_call_no_answer	{kind} · neatsakyta
+msg_call_no_sound	{kind} · be garso
 msg_call_declined	{kind} · atmestas
 msg_call_duration	{kind} · {time}
 day_today	Šiandien
@@ -462,6 +463,8 @@ update_there	Paruošta nauja versija
 
 # ——— Call without a microphone ———
 call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.
+call_no_speaker	Garsiakalbis nerastas.
+call_no_microphone	Mikrofonas nerastas.
 
 # ——— Show only this chat ———
 only_chat	Rodyti tik šį pokalbį

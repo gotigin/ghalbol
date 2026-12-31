@@ -12,11 +12,10 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use rustls::pki_types::ServerName;
 
+use super::probe::NEUTRAL;
 use super::unnamed;
 use crate::p2p::native_log;
 
-/// Large places that have nothing to do with us and answer whatever name they are asked for.
-const NEUTRAL: [&str; 2] = ["connectivitycheck.gstatic.com", "cp.cloudflare.com"];
 /// A name that belongs to neither of us, for comparison.
 const OTHER_NAME: &str = "www.example.com";
 const CONNECT_WAIT: Duration = Duration::from_secs(3);

@@ -118,6 +118,19 @@ fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> Stri
     }
 }
 
+/// What this device lacks for the call. Without the permission for the microphone, the call screen
+/// says that instead.
+fn missing_sound_text(view: &CallView, mic_refused: bool) -> Option<String> {
+    let missing: Vec<String> = [
+        (view.no_speaker, "call_no_speaker"),
+        (view.no_mic && !mic_refused, "call_no_microphone"),
+    ]
+    .into_iter()
+    .filter_map(|(missing, key)| missing.then(|| i18n::tr(key)))
+    .collect();
+    (!missing.is_empty()).then(|| missing.join("\n"))
+}
+
 /// Sign, name and explanation of the way a call goes.
 fn way_face(way: CallWay) -> (&'static str, &'static str, &'static str) {
     match way {
@@ -366,8 +379,18 @@ impl App {
                 label.set_text(cx, &about);
             }
         }
+        let missing = (!incoming && over.is_none())
+            .then(|| missing_sound_text(&view, self.call.mic_refused))
+            .flatten();
+        if let Some(words) = &missing {
+            let label = self.ui.label(cx, ids!(call_missing_sound_text));
+            if label.text() != *words {
+                label.set_text(cx, words);
+            }
+        }
         let desktop = !cfg!(phone);
         for (id, shown) in [
+            (ids!(call_missing_sound), missing.is_some()),
             (ids!(call_way_button), way.is_some()),
             (ids!(call_way_about), way.is_some() && self.call.explained.is_some()),
             (ids!(call_error_line), error.is_some()),
@@ -870,6 +893,19 @@ mod tests {
         lines.dedup();
         assert_eq!(lines.len(), 7);
         assert!(!line(DialStage::Connecting).ends_with(['·', ' ']));
+    }
+
+    #[test]
+    fn a_call_says_which_sound_is_missing() {
+        let mut view = CallView::default();
+        let lines = |view: &CallView, refused| {
+            missing_sound_text(view, refused).map_or(0, |words| words.lines().count())
+        };
+        assert_eq!(lines(&view, false), 0);
+        view.no_mic = true;
+        assert_eq!((lines(&view, false), lines(&view, true)), (1, 0));
+        view.no_speaker = true;
+        assert_eq!((lines(&view, false), lines(&view, true)), (2, 1));
     }
 
     #[test]

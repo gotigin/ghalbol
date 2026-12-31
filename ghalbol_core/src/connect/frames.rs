@@ -1443,7 +1443,8 @@ pub(crate) async fn start_call_media_for_peer(
             move || stop.is_stopped(),
         )
         .await;
-        // Nobody asked for the end, so our own sound broke. The direct path closes with it, and
+        // Nobody asked for the end, so our own sound broke. A missing device is no reason: the call
+        // goes on without it. The direct path closes with it, and
         // the peer ends the call: end it here too, and tell the peer in case there is no path.
         if !ctl.is_stopped() && !outcome.peer_session_lost {
             let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
@@ -1479,10 +1480,11 @@ pub(crate) async fn start_call_media_for_peer(
         }
     });
     let session_ctl = controls.clone();
+    let sound_call = call_id.clone();
     tokio::spawn(async move {
         // The sound device may take seconds, and this must not hold up the connect worker. When
         // it fails, `wire_out_tx` closes here, which ends the call on both sides (see above).
-        let opened = tokio::task::spawn_blocking(|| {
+        let opened = tokio::task::spawn_blocking(move || {
             #[cfg(target_os = "android")]
             let route = (
                 crate::call_media::CallAudioRoute::start(),
@@ -1493,6 +1495,8 @@ pub(crate) async fn start_call_media_for_peer(
             #[cfg(not(any(target_os = "android", target_os = "ios")))]
             let route = ();
             let mut backend = crate::call_media::default_audio_backend();
+            let missing = backend.missing().unwrap_or_default();
+            crate::call_media::missing_sound::begin(&sound_call, missing);
             let audio = backend.start()?;
             Ok::<_, String>((route, backend, audio))
         })

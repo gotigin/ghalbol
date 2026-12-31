@@ -2778,6 +2778,23 @@ script_mod! {
                                         left: (mod.widgets.SAFE_INSET_PAD_LEFT + 8)
                                         right: (mod.widgets.SAFE_INSET_PAD_RIGHT + 8)
                                     }
+                                    call_missing_sound := RoundedView{
+                                        visible: false
+                                        width: Fill{max: 460}
+                                        height: Fit
+                                        margin: Inset{left: 4. right: 4. top: 0. bottom: 12.}
+                                        padding: Inset{left: 14. right: 14. top: 12. bottom: 12.}
+                                        draw_bg.color: #FFD166
+                                        draw_bg.border_radius: 10.0
+                                        call_missing_sound_text := Label{
+                                            width: Fill
+                                            flow: Right{wrap: true}
+                                            align: Align{x: 0.5, y: 0.0}
+                                            text: ""
+                                            draw_text.color: #1B1B1B
+                                            draw_text.text_style.font_size: 11
+                                        }
+                                    }
                                     call_not_heard_button := Button{
                                         visible: false
                                         width: Fill{max: 460}

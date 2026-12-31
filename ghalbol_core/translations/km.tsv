@@ -365,6 +365,7 @@ msg_call_missed_voice	ការ​ហៅ​ជា​សំឡេង​ដែល�
 msg_call_missed_video	ការ​ហៅ​ជា​វីដេអូ​ដែល​ខកខាន
 msg_call_cancelled	{kind} · បាន​បោះបង់
 msg_call_no_answer	{kind} · គ្មាន​ចម្លើយ
+msg_call_no_sound	{kind} · គ្មាន​សំឡេង
 msg_call_declined	{kind} · បាន​បដិសេធ
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	កំណែថ្មីរួចរាល់ហើយ
 
 # ——— Call without a microphone ———
 call_not_heard	អ្នក​ម្ខាង​ទៀត​មិន​អាច​ឮ​អ្នក​ទេ។ ចុច​ដើម្បី​អនុញ្ញាត​មីក្រូហ្វូន។
+call_no_speaker	រក​មិន​ឃើញ​ឧបករណ៍​បំពង​សំឡេង​ទេ។
+call_no_microphone	រក​មិន​ឃើញ​មីក្រូហ្វូន​ទេ។
 
 # ——— Show only this chat ———
 only_chat	បង្ហាញ​តែ​ការ​ជជែក​នេះ

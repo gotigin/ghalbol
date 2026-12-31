@@ -365,6 +365,7 @@ msg_call_missed_voice	Khot da sur ba la duh
 msg_call_missed_video	Khot da video ba la duh
 msg_call_cancelled	{kind} · la pynsangeh
 msg_call_no_answer	{kind} · ym don jubab
+msg_call_no_sound	{kind} · ym don sur
 msg_call_declined	{kind} · la kyntait
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Ka version thymmai ka la biang
 
 # ——— Call without a microphone ———
 call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.
+call_no_speaker	Ym shem ia ka speaker.
+call_no_microphone	Ym shem ia ka mic.
 
 # ——— Show only this chat ———
 only_chat	Pyni tang ia kane ka jingiakren

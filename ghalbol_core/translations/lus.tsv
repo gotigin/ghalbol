@@ -365,6 +365,7 @@ msg_call_missed_voice	Aw call chhan loh
 msg_call_missed_video	Video call chhan loh
 msg_call_cancelled	{kind} · tihtawp
 msg_call_no_answer	{kind} · chhangtu an awm lo
+msg_call_no_sound	{kind} · ri awm lo
 msg_call_declined	{kind} · hnar a ni
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Version thar a inpeih
 
 # ——— Call without a microphone ———
 call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet rawh.
+call_no_speaker	Speaker a awm lo.
+call_no_microphone	Microphone a awm lo.
 
 # ——— Show only this chat ———
 only_chat	He chat chauh hi entir rawh

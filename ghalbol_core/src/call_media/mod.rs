@@ -20,6 +20,7 @@ mod ios_audio;
 mod jitter;
 mod loudness;
 mod loudspeaker;
+pub(crate) mod missing_sound;
 mod nearness;
 #[cfg(target_os = "android")]
 mod note_track;

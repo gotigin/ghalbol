@@ -345,6 +345,7 @@ msg_call_missed_voice	Vastamata häälkõne
 msg_call_missed_video	Vastamata videokõne
 msg_call_cancelled	{kind} · tühistatud
 msg_call_no_answer	{kind} · ei vastatud
+msg_call_no_sound	{kind} · heli puudub
 msg_call_declined	{kind} · keelduti
 msg_call_duration	{kind} · {time}
 day_today	Täna
@@ -462,6 +463,8 @@ update_there	Uus versioon on valmis
 
 # ——— Call without a microphone ———
 call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.
+call_no_speaker	Kõlarit ei leitud.
+call_no_microphone	Mikrofoni ei leitud.
 
 # ——— Show only this chat ———
 only_chat	Näita ainult seda vestlust

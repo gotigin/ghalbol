@@ -365,6 +365,7 @@ msg_call_missed_voice	부재중 음성 통화
 msg_call_missed_video	부재중 영상 통화
 msg_call_cancelled	{kind} · 취소됨
 msg_call_no_answer	{kind} · 응답 없음
+msg_call_no_sound	{kind} · 소리 없음
 msg_call_declined	{kind} · 거절됨
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	새 버전이 준비되었습니다
 
 # ——— Call without a microphone ———
 call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하여 마이크를 허용하세요.
+call_no_speaker	스피커를 찾을 수 없습니다.
+call_no_microphone	마이크를 찾을 수 없습니다.
 
 # ——— Show only this chat ———
 only_chat	이 채팅만 표시

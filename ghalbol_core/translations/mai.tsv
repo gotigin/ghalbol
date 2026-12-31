@@ -365,6 +365,7 @@ msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कोनो उत्तर नहि
+msg_call_no_sound	{kind} · कोनो आवाज नहि
 msg_call_declined	{kind} · अस्वीकार कएल गेल
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	नव संस्करण तैयार अछि
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर व्यक्ति अहाँकेँ नहि सुनि सकैत छथि। माइक्रोफोनक अनुमति देबाक लेल दबाउ।
+call_no_speaker	कोनो स्पीकर नहि भेटल।
+call_no_microphone	कोनो माइक्रोफोन नहि भेटल।
 
 # ——— Show only this chat ———
 only_chat	केवल ई चैट देखाउ

@@ -177,6 +177,33 @@ fn is_card(name: &str, card: &str) -> bool {
     name.trim().starts_with(card) && !name.trim().ends_with(".monitor")
 }
 
+/// On a computer without a sound card, PulseAudio and PipeWire swallow the sound themselves, and
+/// every stream opens as if there were a device. Look for that until the call ends.
+#[cfg(target_os = "linux")]
+pub(super) fn watch_for_dummies(stop: &Arc<AtomicBool>, missing: &Arc<super::missing_sound::MissingSound>) {
+    let (stop, missing) = (Arc::clone(stop), Arc::clone(missing));
+    let spawned = std::thread::Builder::new()
+        .name("ghalbol-sound-look".into())
+        .spawn(move || {
+            while !stop.load(Ordering::Relaxed) {
+                let dummy = |ask| pactl(ask).is_some_and(|name| is_dummy(&name));
+                missing.only_dummies(dummy("get-default-sink"), dummy("get-default-source"));
+                let until = Instant::now() + LOOK_EVERY;
+                while !stop.load(Ordering::Relaxed) && Instant::now() < until {
+                    std::thread::sleep(Duration::from_millis(50));
+                }
+            }
+        });
+    if let Err(e) = spawned {
+        log_audio_warn(format!("sound look thread: {e}"));
+    }
+}
+
+#[cfg(any(test, target_os = "linux"))]
+fn is_dummy(name: &str) -> bool {
+    matches!(name.trim(), "auto_null" | "auto_null.monitor")
+}
+
 /// Answer of PulseAudio's `pactl`, which PipeWire answers too. Never waits long.
 fn pactl(ask: &str) -> Option<String> {
     use std::io::Read;
@@ -230,6 +257,15 @@ mod tests {
         ));
         assert!(!is_card("alsa_input.pci.monitor", "alsa_input."));
         assert!(is_card("alsa_input.pci.analog-stereo", "alsa_input."));
+    }
+
+    #[test]
+    fn a_dummy_is_no_device() {
+        assert!(is_dummy("auto_null\n"));
+        assert!(is_dummy("auto_null.monitor"));
+        assert!(!is_dummy("alsa_output.pci-0000_00_1f.3.analog-stereo"));
+        assert!(!is_dummy("easyeffects_sink"));
+        assert!(!is_dummy(""));
     }
 
     #[test]

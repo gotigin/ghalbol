@@ -345,6 +345,7 @@ msg_call_missed_voice	Занги овозии ҷавобнадода
 msg_call_missed_video	Занги видеоии ҷавобнадода
 msg_call_cancelled	{kind} · бекор шуд
 msg_call_no_answer	{kind} · бе ҷавоб
+msg_call_no_sound	{kind} · бе садо
 msg_call_declined	{kind} · рад шуд
 msg_call_duration	{kind} · {time}
 day_today	Имрӯз
@@ -462,6 +463,8 @@ update_there	Версияи нав омода аст
 
 # ——— Call without a microphone ———
 call_not_heard	Шахси дигар шуморо намешунавад. Барои иҷозат додани микрофон ламс кунед.
+call_no_speaker	Баландгӯяк ёфт нашуд.
+call_no_microphone	Микрофон ёфт нашуд.
 
 # ——— Show only this chat ———
 only_chat	Танҳо ҳамин сӯҳбатро нишон додан

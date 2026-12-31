@@ -365,6 +365,7 @@ msg_call_missed_voice	Ìpè ohùn tí ó fò
 msg_call_missed_video	Ìpè fídíò tí ó fò
 msg_call_cancelled	{kind} · a ti fagilé
 msg_call_no_answer	{kind} · kò sí ìdáhùn
+msg_call_no_sound	{kind} · kò sí ohùn
 msg_call_declined	{kind} · a ti kọ̀
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Ẹ̀yà tuntun ti ṣetán
 
 # ——— Call without a microphone ———
 call_not_heard	Ẹni kejì kò gbọ́ ọ. Tẹ̀ láti gba máíkì láyè.
+call_no_speaker	Kò sí gbohùngbohùn.
+call_no_microphone	Kò sí máíkì.
 
 # ——— Show only this chat ———
 only_chat	Fi ìjíròrò yìí nìkan hàn

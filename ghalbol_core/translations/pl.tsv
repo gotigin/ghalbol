@@ -365,6 +365,7 @@ msg_call_missed_voice	Nieodebrane połączenie głosowe
 msg_call_missed_video	Nieodebrane połączenie wideo
 msg_call_cancelled	{kind} · anulowane
 msg_call_no_answer	{kind} · brak odpowiedzi
+msg_call_no_sound	{kind} · bez dźwięku
 msg_call_declined	{kind} · odrzucone
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Nowa wersja jest gotowa
 
 # ——— Call without a microphone ———
 call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.
+call_no_speaker	Nie znaleziono głośnika.
+call_no_microphone	Nie znaleziono mikrofonu.
 
 # ——— Show only this chat ———
 only_chat	Pokaż tylko ten czat

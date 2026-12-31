@@ -345,6 +345,7 @@ msg_call_missed_voice	छूटे वॉइस कॉल
 msg_call_missed_video	छूटे वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कोनो जवाब नइ
+msg_call_no_sound	{kind} · कोनो अवाज नइ
 msg_call_declined	{kind} · मना करे गिस
 msg_call_duration	{kind} · {time}
 day_today	आज
@@ -462,6 +463,8 @@ update_there	नवा संस्करण तियार हे
 
 # ——— Call without a microphone ———
 call_not_heard	दूसर मनखे तुंहर बात नइ सुन सकय। माइक के अनुमति देय बर दबावव।
+call_no_speaker	कोनो स्पीकर नइ मिलिस।
+call_no_microphone	कोनो माइक नइ मिलिस।
 
 # ——— Show only this chat ———
 only_chat	सिरिफ ए चैट देखावव

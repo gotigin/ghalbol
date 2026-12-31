@@ -243,10 +243,12 @@ impl App {
     pub(crate) fn leave_account(&mut self, cx: &mut Cx) {
         let _ = host::end_call();
         self.refresh_call_line(cx);
+        self.save_drafts(cx);
         host::lock();
         self.session = None;
         self.ui_locked = false;
         self.call_open = false;
+        self.forget_account(cx);
         self.left_account = true;
     }
 

@@ -365,6 +365,7 @@ msg_call_missed_voice	Simu ya sauti ambayo haikupokelewa
 msg_call_missed_video	Simu ya video ambayo haikupokelewa
 msg_call_cancelled	{kind} · imeghairiwa
 msg_call_no_answer	{kind} · haikujibiwa
+msg_call_no_sound	{kind} · bila sauti
 msg_call_declined	{kind} · imekataliwa
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Toleo jipya liko tayari
 
 # ——— Call without a microphone ———
 call_not_heard	Mtu mwingine hawezi kukusikia. Gusa ili kuruhusu maikrofoni.
+call_no_speaker	Hakuna spika.
+call_no_microphone	Hakuna maikrofoni.
 
 # ——— Show only this chat ———
 only_chat	Onyesha gumzo hili tu

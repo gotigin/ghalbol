@@ -602,7 +602,7 @@ impl App {
         self.refresh_roster(cx);
         self.chat_rev = 0;
         self.refresh_transcript(cx);
-        self.painted_call_strip.clear();
+        self.painted_call_strip = None;
         self.refresh_call_line(cx);
     }
 

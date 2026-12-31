@@ -174,7 +174,6 @@ fn is_device_name(token: &str) -> bool {
 fn is_id(token: &str) -> bool {
     let bare = token.trim_matches(|c: char| !c.is_ascii_alphanumeric());
     let digits = bare.bytes().filter(u8::is_ascii_digit).count();
-    let letters = bare.bytes().filter(u8::is_ascii_alphabetic).count();
     let hex = bare.bytes().filter(u8::is_ascii_hexdigit).count();
     let upper = bare.bytes().any(|b| b.is_ascii_uppercase());
     let lower = bare.bytes().any(|b| b.is_ascii_lowercase());
@@ -182,7 +181,8 @@ fn is_id(token: &str) -> bool {
     let cut = token.contains('…') && token.split('…').any(|part| part.len() >= 6 && part.bytes().all(|b| b.is_ascii_hexdigit()));
     cut || digits >= 9
         || (bare.len() >= 20 && digits >= 2)
-        || (bare.len() >= 8 && hex == bare.len() && digits > 0 && letters > 0)
+        // Any eight hex digits, with or without letters.
+        || (bare.len() >= 8 && hex == bare.len())
         || (bare.len() >= 12 && digits > 0 && upper && lower && !bare.contains(['.', '_', '-']))
         || (bare.len() >= 32 && !bare.contains(['.', '_', '-']))
 }
@@ -219,6 +219,9 @@ mod tests {
             ("from मेराज भगद done".into(), "from <text> <text> done".into()),
             ("host annas-phone.local.:55".into(), "host <device>:55".into()),
             ("call +919967717702".into(), "call +#1".into()),
+            ("poll for 03663634: 404".into(), "poll for #1: 404".into()),
+            ("poll for deadbeef: 404".into(), "poll for #1: 404".into()),
+            ("dial 2001:db8:1:2:3:4:5:6:4433".into(), "dial <address>".into()),
             ("append text_len=25 ok".into(), "append text_len=# ok".into()),
         ] {
             assert_eq!(clean(&line), wanted, "{line}");

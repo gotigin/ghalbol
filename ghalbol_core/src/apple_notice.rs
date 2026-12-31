@@ -15,6 +15,7 @@ use objc2_user_notifications::{
     UNNotificationActionOptions, UNUserNotificationCenter, UNUserNotificationCenterDelegate,
 };
 
+#[cfg(target_os = "macos")]
 use crate::desktop_sounds::{self, MessageSound};
 use crate::desktop_notice::{Kind, Notice, Shown, Slots, Sound, clicked};
 
@@ -122,6 +123,7 @@ impl Desktop {
 }
 
 /// As chosen, `None` for silence.
+#[cfg(target_os = "macos")]
 fn message_sound() -> Option<Retained<UNNotificationSound>> {
     let named = match desktop_sounds::message_sound() {
         MessageSound::Silent => return None,

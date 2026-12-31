@@ -345,6 +345,7 @@ msg_call_missed_voice	Glao gutha caillte
 msg_call_missed_video	Glao físe caillte
 msg_call_cancelled	{kind} · curtha ar ceal
 msg_call_no_answer	{kind} · gan freagra
+msg_call_no_sound	{kind} · gan fuaim
 msg_call_declined	{kind} · diúltaithe
 msg_call_duration	{kind} · {time}
 day_today	Inniu
@@ -462,6 +463,8 @@ update_there	Tá leagan nua réidh
 
 # ——— Call without a microphone ———
 call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a cheadú.
+call_no_speaker	Níor aimsíodh callaire.
+call_no_microphone	Níor aimsíodh micreafón.
 
 # ——— Show only this chat ———
 only_chat	Taispeáin an comhrá seo amháin

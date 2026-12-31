@@ -5,9 +5,11 @@
 # and with --call, then hold a voice or video call with each other through the local servers, or
 # (switch) a voice call in which each side turns its camera on, off and on with the call screen's
 # camera button, or (unanswered) three calls that nobody takes: declined, not answered, and to an
-# app that is not running. With PROOF_APP_B_BIN=<path>, B runs that (older) build.
+# app that is not running, or (nosound) a voice call that A makes without any sound device: one is
+# connected during the call, taken away and connected again. With PROOF_APP_B_BIN=<path>, B runs
+# that (older) build, and with PROOF_APP_A_BIN=<path> A does.
 #
-#   scripts/dev-two-window-proof.sh [--no-netns] [--call voice|video|switch|unanswered] [OUT_DIR]
+#   scripts/dev-two-window-proof.sh [--no-netns] [--call voice|video|switch|unanswered|nosound] [OUT_DIR]
 #
 # OUT_DIR must be new or empty (default: .dev/proof-<timestamp>/) and is never the owner's HOME,
 # anything under ~/.local/share or ~/.config, or production data. What it does, the way a person
@@ -136,7 +138,7 @@ declare -A CALL_BUTTON=([voice]="1034 26" [video]="1088 26")
 CALL_SECS=12
 declare -A TONE_HZ=([A]=600 [B]=1000)
 
-usage() { sed -n '2,8p' "$SELF" | sed 's/^# \{0,1\}//'; echo '(details, safety rules and exit codes: the header of this script)'; }
+usage() { sed -n '2,10p' "$SELF" | sed 's/^# \{0,1\}//'; echo '(details, safety rules and exit codes: the header of this script)'; }
 
 OUT=""
 NETNS=auto
@@ -152,8 +154,8 @@ while (($#)); do
       else
         CALL="${1#--call=}"
       fi
-      [[ "$CALL" == voice || "$CALL" == video || "$CALL" == switch || "$CALL" == unanswered ]] || {
-        echo "dev-two-window-proof: --call needs voice, video, switch or unanswered" >&2
+      [[ "$CALL" == voice || "$CALL" == video || "$CALL" == switch || "$CALL" == unanswered || "$CALL" == nosound ]] || {
+        echo "dev-two-window-proof: --call needs voice, video, switch, unanswered or nosound" >&2
         exit 1
       }
       ;;
@@ -984,6 +986,7 @@ start_app() {
     audio=(PIPEWIRE_RUNTIME_DIR="${PWRT[$side]}")
   fi
   local bin="$APP_BIN"
+  [[ "$side" != A || -z "${PROOF_APP_A_BIN:-}" ]] || bin="$PROOF_APP_A_BIN"
   [[ "$side" != B || -z "${PROOF_APP_B_BIN:-}" ]] || bin="$PROOF_APP_B_BIN"
   (
     cd "$home"
@@ -1565,11 +1568,11 @@ audio_up() {
   chmod 700 "$rt"
   PWRT[$side]="$rt"
   rm -f "$OUT/run/stop-audio"
-  mkfifo "$d/speaker.fifo"
+  [[ -p "$d/speaker.fifo" ]] || mkfifo "$d/speaker.fifo"
   pw_conf "$d" "${TONE_HZ[$side]}" >"$d/pipewire.conf"
   # stdbuf -o0: cat's block buffer would leave the file size behind the samples already played,
   # so the connected-call window would include audio from before the mark.
-  (exec stdbuf -o0 cat "$d/speaker.fifo") >"$d/speaker.raw" 2>"$d/speaker.err" </dev/null &
+  (exec stdbuf -o0 cat "$d/speaker.fifo") >>"$d/speaker.raw" 2>"$d/speaker.err" </dev/null &
   record_pid "speaker-$side" $!
   (exec env -i HOME="$d" PATH=/usr/bin:/bin PIPEWIRE_RUNTIME_DIR="$rt" XDG_RUNTIME_DIR="$rt" \
     pipewire -c "$d/pipewire.conf") >"$d/pipewire.log" 2>&1 </dev/null &
@@ -1582,6 +1585,14 @@ audio_up() {
   (pw_linker "$side") >"$d/linker.log" 2>&1 </dev/null &
   record_pid "linker-$side" $!
   log "audio $side: private PipeWire $rt (dummy clock), microphone = ${TONE_HZ[$side]} Hz sine, speaker -> audio/$side/speaker.raw"
+}
+
+# audio_down <side>: its sound device goes away. ALSA's "default" then opens nothing.
+audio_down() {
+  local name
+  for name in linker pipewire speaker; do stop_pid "$name-$1"; done
+  rm -f "${PWRT[$1]}"/pipewire-0*
+  log "audio $1: no sound device"
 }
 
 speaker_bytes() { stat -c %s "$OUT/audio/$1/speaker.raw" 2>/dev/null || echo 0; }
@@ -1844,10 +1855,74 @@ unanswered_drive() {
   ends_with unreachable 75 "reached right now"
 }
 
+# hears <side> <name>: the side's speaker plays the other side's tone in the next 4 seconds.
+hears() {
+  local side="$1" other=B from to seg="$OUT/call/$2.raw" stats
+  [[ "$side" == A ]] || other=A
+  from="$(speaker_bytes "$side")"
+  sleep 4
+  to="$(speaker_bytes "$side")"
+  tail -c +"$((from + 1))" "$OUT/audio/$side/speaker.raw" 2>/dev/null | head -c "$(((to - from) / 2 * 2))" >"$seg" || true
+  stats="$(tone_share "$seg" "${TONE_HZ[$other]}")"
+  log "audio: $side hears $other ($2) — $stats"
+  awk -v l="$stats" 'BEGIN { split(l, a, /[ =]/); exit !(a[4] >= 2 && a[6] >= 0.02 && a[10] >= 0.5) }' &&
+    result "HEARD_$2" yes || result "HEARD_$2" no
+}
+
+# A calls without a sound device. The call must hold, A's screen must say what is missing, and the
+# sound must start with the device, each time.
+nosound_drive() {
+  local xy side
+  audio_down A
+  sleep 2
+  dial_a nosound
+  xy="$(wait_text B 40 any Accept)" || fail "B: no incoming call"
+  # Longer than a call waits for its first device.
+  sleep 6
+  shot A 20-rings-without-sound
+  if wait_text A 6 any Ringing >/dev/null; then result HELD_ringing yes; else result HELD_ringing no; fi
+  # shellcheck disable=SC2086 # "x y"
+  click B $xy
+  for side in A B; do
+    if wait_text "$side" 15 any "Voice call" >/dev/null; then result "CALL_CONNECTED_$side" yes; else
+      result "CALL_CONNECTED_$side" no
+      shot "$side" 21-not-connected
+      fail "$side: not connected without a sound device at A"
+    fi
+  done
+  if wait_text A 8 any "No working speaker found" >/dev/null; then result SAID_missing yes; else result SAID_missing no; fi
+  shot A 21-without-sound
+  shot B 21-without-sound
+  audio_up A
+  if wait_gone A 12 "No working"; then result GONE_connected yes; else result GONE_connected no; fi
+  hears A A_connected
+  hears B B_connected
+  shot A 22-device-connected
+  audio_down A
+  if wait_text A 12 any "No working speaker found" >/dev/null; then result SAID_taken_away yes; else result SAID_taken_away no; fi
+  shot A 23-device-taken-away
+  audio_up A
+  if wait_gone A 12 "No working"; then result GONE_again yes; else result GONE_again no; fi
+  hears A A_again
+  hears B B_again
+  wake_call A
+  xy="$(wait_text A 5 any End call)" || fail "A: no End call button"
+  # shellcheck disable=SC2086 # "x y"
+  click A $xy
+  if wait_gone A 10 End call && wait_gone B 30 End call; then result HUNG_UP yes; else result HUNG_UP no; fi
+  sleep 1
+  shot A 24-after-hangup
+  shot B 24-after-hangup
+}
+
 call_drive() {
   local item xy png side other t0 left shown
   if [[ "$CALL" == unanswered ]]; then
     unanswered_drive
+    return
+  fi
+  if [[ "$CALL" == nosound ]]; then
+    nosound_drive
     return
   fi
   if [[ "$CALL" == video ]]; then item="Video call"; else item="Voice call"; fi
@@ -2064,6 +2139,16 @@ call_evidence() {
       log "$one: $(result_get "$one")"
       # An older app at B never says that it rings.
       [[ "$one" == SAID_RINGING && -n "${PROOF_APP_B_BIN:-}" ]] && continue
+      [[ "$(result_get "$one")" == yes ]] || ok=no
+    done
+    result CALL_OK "$ok"
+    return 0
+  fi
+  if [[ "$CALL" == nosound ]]; then
+    local one ok=yes
+    for one in HELD_ringing CALL_CONNECTED_A CALL_CONNECTED_B SAID_missing GONE_connected HEARD_A_connected HEARD_B_connected \
+      SAID_taken_away GONE_again HEARD_A_again HEARD_B_again HUNG_UP; do
+      log "$one: $(result_get "$one")"
       [[ "$(result_get "$one")" == yes ]] || ok=no
     done
     result CALL_OK "$ok"

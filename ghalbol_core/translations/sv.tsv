@@ -365,6 +365,7 @@ msg_call_missed_voice	Missat röstsamtal
 msg_call_missed_video	Missat videosamtal
 msg_call_cancelled	{kind} · avbrutet
 msg_call_no_answer	{kind} · inget svar
+msg_call_no_sound	{kind} · inget ljud
 msg_call_declined	{kind} · avvisat
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	En ny version är klar
 
 # ——— Call without a microphone ———
 call_not_heard	Den andra personen hör dig inte. Tryck för att tillåta mikrofonen.
+call_no_speaker	Ingen högtalare hittades.
+call_no_microphone	Ingen mikrofon hittades.
 
 # ——— Show only this chat ———
 only_chat	Visa bara den här chatten

@@ -345,6 +345,7 @@ msg_call_missed_voice	Vastaamaton äänipuhelu
 msg_call_missed_video	Vastaamaton videopuhelu
 msg_call_cancelled	{kind} · peruttu
 msg_call_no_answer	{kind} · ei vastausta
+msg_call_no_sound	{kind} · ei ääntä
 msg_call_declined	{kind} · hylätty
 msg_call_duration	{kind} · {time}
 day_today	Tänään
@@ -462,6 +463,8 @@ update_there	Uusi versio on valmis
 
 # ——— Call without a microphone ———
 call_not_heard	Toinen henkilö ei kuule sinua. Salli mikrofoni napauttamalla.
+call_no_speaker	Kaiutinta ei löytynyt.
+call_no_microphone	Mikrofonia ei löytynyt.
 
 # ——— Show only this chat ———
 only_chat	Näytä vain tämä keskustelu
