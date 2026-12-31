@@ -1,0 +1,34 @@
+--- a/widgets/src/scroll_bar.rs
++++ b/widgets/src/scroll_bar.rs
+@@ -877,7 +877,30 @@
+             return;
+         }
+ 
+-        match event.hits(cx, scroll_area) {
++        // Site patch: on a web page a swipe that starts on a button scrolls too.
++        // The view takes the finger next to the button; once the finger has
++        // travelled further than a tap, the button lets go (see FingerMove).
++        #[cfg(target_arch = "wasm32")]
++        let hit =
++            event.hits_with_capture_overload(cx, scroll_area, matches!(event, Event::TouchUpdate(_)));
++        #[cfg(not(target_arch = "wasm32"))]
++        let hit = event.hits(cx, scroll_area);
++        #[cfg(target_arch = "wasm32")]
++        if let Hit::FingerMove(e) = &hit {
++            if cx.fingers.is_digit_captured_elsewhere(e.digit_id, scroll_area) {
++                let travel = match self.axis {
++                    ScrollAxis::Horizontal => e.abs.x - e.abs_start.x,
++                    ScrollAxis::Vertical => e.abs.y - e.abs_start.y,
++                };
++                if travel.abs() < 10.0 {
++                    return;
++                }
++                cx.promote_finger_capture_over(scroll_area);
++                cx.clear_all_hovers();
++            }
++        }
++
++        match hit {
+             Hit::FingerDown(fe) if fe.is_primary_hit() => {
+                 let abs = match self.axis {
+                     ScrollAxis::Horizontal => fe.abs.x,
