@@ -10,6 +10,7 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 source "$ROOT/scripts/cargo-target-dir.sh"
+set +e # which that file sets: a step that fails is told of below, and the test goes on
 APP="$(cd "$1" && pwd)"
 APP_ID=com.ghalbol.debug
 mkdir -p "$2"
@@ -147,18 +148,24 @@ may() {
 
 start A light
 account A
-must "A: Invite" phone A click 20 "Invite"
+must "A: Invite" phone A click 60 "Invite"
 sleep 2
 picture A 5-invite
-printf '' | xcrun simctl pbcopy "$PHONE_A"
-phone A click 10 "Copy invitation link" >/dev/null 2>&1 || phone A click 10 "Copy link" >/dev/null 2>&1
-sleep 1
-LINK="$(xcrun simctl pbpaste "$PHONE_A")"
+must "A: Copy link" phone A click 60 "Copy link"
+# The simulator sometimes doesn't answer for the clipboard in time.
+LINK=""
+for _ in 1 2 3 4 5; do
+  sleep 2
+  LINK="$(xcrun simctl pbpaste "$PHONE_A" 2>/dev/null)" || true
+  [[ "$LINK" == https://ghalbol.com/connect/* ]] && break
+done
 [[ "$LINK" == https://ghalbol.com/connect/* ]] && good "A: the link is on the clipboard" || stop "A: clipboard has \"$LINK\""
 
 start B dark
 account B
-xcrun simctl openurl "$PHONE_B" "${LINK/https:\/\/ghalbol.com/ghalbol:/}"
+for _ in 1 2 3; do
+  xcrun simctl openurl "$PHONE_B" "${LINK/https:\/\/ghalbol.com/ghalbol:/}" && break
+done
 sleep 2
 picture B 5-link
 phone B click 30 "Open" >/dev/null 2>&1

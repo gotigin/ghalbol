@@ -37,7 +37,7 @@ On a slow page a short tap counted as a long one, so a field got no keyboard: a 
 
 **The next three steps**
 
-1. **The test up to the messages:** the list of chats, invitation, link, messages both ways. Run 52866533714 made an account, answered the question about notices, opened the list of chats and the invitation and copied its link. The second simulated iPhone needs about 10 minutes to start beside the first on such a small Mac, so the test now waits longer.
+1. **The test up to the messages:** the list of chats, invitation, link, messages both ways. Run 52866533714 made an account, answered the question about notices, opened the list of chats and the invitation and copied its link. The second simulated iPhone needs about 10 minutes to start beside the first on such a small Mac, so the test now waits longer. Run 52873824465 ended without a word when the simulator did not answer for the clipboard; the test now asks again.
 2. **Every other page:** look at every picture, light and dark, and fix what it shows. Then add files and settings.
 3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
 
