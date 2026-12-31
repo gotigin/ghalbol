@@ -14,7 +14,7 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 - It starts, draws its first page correctly, and its buttons answer a tap (commit `a628d20`, run 52806612878, third attempt).
 - One iPhone opens the other's invitation link, and messages go both ways, with their ticks, light and dark (run 52916578513).
 - The paused app hears the signal for a message. The question about the camera, its page ("no camera" in a simulator), Contacts, blocked contacts, the QR code, pasting a link, Ringtone and Message sound work (run 52992898453). An account and Settings work on a simulated iPad (run 52974573211).
-- Two simulated iPhones rang and talked: GhalBol's own page, way "Direct", sound in both directions for half an hour with 26 and 29 short gaps (run 53014904376).
+- Two copies of the app on a simulated iPhone rang and talked: GhalBol's own page, way "Direct", sound in both directions for half an hour with 26 and 29 short gaps (run 53014904376).
 - The package for the store is built, checked and signed with a test certificate (run 53003647861). Only Apple's own check is left.
 - The other parts are written but have not run; see [What is written](#what-is-written).
 

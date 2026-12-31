@@ -81,6 +81,12 @@ open_account B "Noor"
 must "B: chat with Noor" phone B click 20 "Noor"
 sleep 3
 store 5-chat-dark
+# The two find each other first. On this Mac that takes longer than a call rings.
+home
+front A
+sleep 20
+home
+front B
 across B "Noor" 90
 sleep 1
 may "B: Voice call" phone B click 20 "Voice call"
@@ -96,7 +102,8 @@ if may "A: the call rings" phone A wait 40 "Accept"; then
   store 4-call
   hang_up A
 fi
-grep -hE "panicked|\[call\]" "$OUT"/app-*.log | cut -c1-200 | tail -n 30
+grep -h "panicked" "$OUT"/app-*.log
+sort -s -k1,1 "$OUT"/times-*.log | grep -v "call_audio" | cut -c1-200 | tail -n 150
 
 # For whoever can read the log but not download the pictures. Long lines would be cut there.
 for file in "$OUT"/store-*.jpg; do

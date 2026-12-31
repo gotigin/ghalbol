@@ -120,6 +120,10 @@ start() {
   look "$1"
   SIMCTL_CHILD_GHALBOL_APP_ID="$id" xcrun simctl launch \
     --stdout="$OUT/app-$1.log" --stderr="$OUT/app-$1.err.log" "$PHONE" "$id" || stop "$1: the app does not start"
+  # The same with the time of each line.
+  tail -n +1 -F "$OUT/app-$1.log" 2>/dev/null |
+    perl -MPOSIX -ne 'BEGIN { $| = 1 } print strftime("%H:%M:%S ", localtime), "'"$1"' ", $_' >"$OUT/times-$1.log" &
+  PIDS+=($!)
 }
 # A in the light look, B in the dark one.
 look() { xcrun simctl ui "$PHONE" appearance "$([[ "$1" == A ]] && echo light || echo dark)"; }
