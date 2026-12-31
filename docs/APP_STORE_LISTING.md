@@ -55,7 +55,9 @@ GhalBol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Questions: su
 
 ## Pictures
 
-At least one, at most ten, of an iPhone with Dynamic Island: 1179 × 2556 pixels, PNG or JPEG without transparency. That is the size of the simulated iPhone 16 of the test. Wanted: a chat, the list of chats, a voice call, a video call, the invitation, Settings. With invented names, not with keys as in the test.
+At least one, at most ten, of the largest iPhone: 1320 × 2868 pixels, PNG or JPEG without transparency. Apple makes the smaller sizes from them.
+
+`scripts/ios/store-pictures.sh` takes them in the simulator: the list of chats, a chat, a call that rings, a voice call, Settings, and a chat in the dark look. The people and chats are invented (`ghalbol_core/tests/demo_account.rs`); their keys are public, so there is no picture of an invitation. The label "iphone pictures" on the pull request, or starting the workflow by hand, adds it to the test (`.github/workflows/ios.yml`); the pictures are in the artifact, and in the log as lines `store <name> <base64 of a JPEG>`.
 
 ## For the reviewer
 

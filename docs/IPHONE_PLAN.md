@@ -38,6 +38,7 @@ All fields share one view of iOS, which reports its whole text after each letter
 - It takes about 35 minutes when everything is built anew, and about 10 when the earlier build was kept. When GitHub has no free Mac, the job is cancelled after 15 minutes with "not acquired by Runner": nothing was tested, start it again.
 - `scripts/ios/check-app.sh` uses the app as a person would and prints `ok` or `FAILED` for each step. After a failure it prints the words on the page, what the app is doing, its views and the messages of iOS.
 - Pictures are in the artifact, and in the log as lines `picture <name> <base64 of a JPEG>`.
+- What the test and the pictures for the store share is in `scripts/ios/simulator.sh`; the latter: [APP_STORE_LISTING.md](APP_STORE_LISTING.md#pictures).
 - On a Mac: `./scripts/build_ios_app.sh --dev --simulator`, `cargo build -p ghalbol_coord -p ghalbol_delivery`, then `./scripts/ios/check-app.sh "dist/ios/GhalBol Dev.app" out`.
 
 **Red runs**

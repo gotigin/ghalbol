@@ -82,6 +82,19 @@ jobs:
             out/*.log
             ~/Library/Logs/DiagnosticReports/*
 
+      # With the label "iphone pictures", or by hand. After the test, because it needs the same build.
+      - name: Pictures for the App Store
+        if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'iphone pictures')) }}
+        timeout-minutes: 45
+        run: ./scripts/ios/store-pictures.sh "dist/ios/GhalBol Dev.app" store
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: iphone-store-pictures
+          path: store/*.jpg
+          if-no-files-found: ignore
+
       # Here and not in a job of its own: GitHub has few Macs, and a job can wait for one in vain.
       - name: Check for a real iPhone
         run: |
