@@ -9,9 +9,6 @@ on:
 permissions:
   contents: read
 
-env:
-  SITE: claude/project-thread-vkwcaa
-
 jobs:
   look:
     runs-on: macos-26
@@ -20,24 +17,21 @@ jobs:
       - uses: actions/checkout@v6
         with:
           path: test
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ env.SITE }}
-          path: site
-      - run: ./sites/ghalbol/scripts/stage-public.sh --no-wasm || true
-        working-directory: site
       - name: Look
         run: |
           mkdir out
           swiftc -O -o hand test/scripts/macos/hand.swift
-          place=site/sites/ghalbol/public
-          [[ -f $place/download/mac/index.html ]] || place=site/sites/ghalbol/static
-          echo "from $place"
+          place=page
+          cp -R test/sites/ghalbol/static $place
+          mkdir -p $place/i18n
+          cp test/sites/ghalbol/translations/*.tsv $place/i18n/
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$place" >out/server.log 2>&1 &
           ./hand screen larger
+          open -a Safari "http://127.0.0.1:8765/privacy/" # the first start of Safari is slow
+          sleep 30
           for page in download/mac download/linux connect; do
             open -a Safari "http://127.0.0.1:8765/$page/"
-            sleep 12
+            sleep 25
             ./hand screen shot "out/safari-${page//\//-}.png"
             ./hand "$(pgrep -x Safari)" read || true
           done
