@@ -6,7 +6,7 @@ use futures_util::{SinkExt, StreamExt};
 use ghalbol_core::DecryptedIdentity;
 use ghalbol_core::delivery_auth::{session_challenge_bytes, sign_delivery_challenge, upload_challenge_bytes};
 use ghalbol_core::delivery_msg_v1::build_text_envelope;
-use ghalbol_delivery::{AppState, DeliveryConfig, app};
+use ghalbol_delivery::{AppState, AppleWake, DeliveryConfig, app};
 use serde_json::{Value, json};
 use std::time::Duration;
 use tokio::net::TcpListener;
@@ -44,11 +44,29 @@ async fn push_service() -> (String, mpsc::UnboundedReceiver<Signal>) {
 async fn mailbox(wake_url: Option<String>) -> (String, tempfile::TempDir) {
     let dir = tempfile::tempdir().unwrap();
     let config = DeliveryConfig { data_dir: dir.path().into(), wake_url, ..Default::default() };
+    (serve(config).await, dir)
+}
+
+/// A mailbox that wakes iPhones, with a signing key made here.
+async fn apple_mailbox(push: String) -> (String, tempfile::TempDir) {
+    use p256::pkcs8::EncodePrivateKey;
+    let dir = tempfile::tempdir().unwrap();
+    let key_file = dir.path().join("test.p8");
+    let key = p256::SecretKey::from_slice(&[7; 32]).unwrap();
+    std::fs::write(&key_file, key.to_pkcs8_pem(Default::default()).unwrap().as_bytes()).unwrap();
+    let apple = AppleWake {
+        key_file, key_id: "KEY1".into(), team: "TEAM1".into(), app: "com.ghalbol".into(), url: push,
+    };
+    let config = DeliveryConfig { data_dir: dir.path().into(), wake_apple: Some(apple), ..Default::default() };
+    (serve(config).await, dir)
+}
+
+async fn serve(config: DeliveryConfig) -> String {
     let router = app(AppState::new(config).unwrap());
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
     tokio::spawn(async move { axum::serve(listener, router).await.unwrap() });
-    (url, dir)
+    url
 }
 
 struct Device {
@@ -96,15 +114,21 @@ impl Device {
     }
 
     async fn write_to(&mut self, recipient: &str, id: &str) {
+        self.upload(recipient, id, json!({})).await;
+    }
+
+    /// `more`: what else the frame says.
+    async fn upload(&mut self, recipient: &str, id: &str, more: Value) {
         let op = self.ready["op_nonce_hex"].as_str().unwrap().to_string();
         let nonce: [u8; 32] = hex::decode(&op).unwrap().try_into().unwrap();
         let bytes = upload_challenge_bytes(&nonce, id, recipient).unwrap();
         let signature = hex::encode(sign_delivery_challenge(&self.ident, &bytes).unwrap());
         let envelope = build_text_envelope(&self.ident, id, recipient, "hello", None, 1_000, 1_000).unwrap();
-        self.send(json!({
+        let mut frame = json!({
             "type": "message.upload", "envelope": envelope, "op_nonce_hex": op, "signature_hex": signature,
-        }))
-        .await;
+        });
+        frame.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        self.send(frame).await;
         let ok = self.read().await;
         assert_eq!(ok["type"], "message.upload.ok", "{ok}");
         self.ready["op_nonce_hex"] = ok["op_nonce_hex"].clone();
@@ -191,4 +215,61 @@ async fn a_server_without_the_signal_says_so() {
     assert!(phone.ready.get("wake_key").is_none());
     phone.send(json!({ "type": "wake.set", "address": "phone" })).await;
     phone.settle().await;
+}
+
+#[tokio::test]
+async fn an_iphone_gets_a_notice_with_fixed_words_for_new_messages_only() {
+    let (push, mut signals) = push_service().await;
+    let (url, _dir) = apple_mailbox(push).await;
+    let mut phone = Device::sign_in(&url, person()).await;
+    let mut friend = Device::sign_in(&url, person()).await;
+    assert_eq!(phone.ready["wake_apple"], true);
+    assert!(phone.ready.get("wake_key").is_none(), "no signals for Android here");
+    phone.send(json!({ "type": "wake.set", "address": "apple:aa11:bb22" })).await;
+    phone.settle().await;
+
+    friend.upload(&phone.wire(), "edit", json!({ "quiet": true })).await;
+    friend.upload(&phone.wire(), "status", json!({ "ttl_secs": 24 * 3600 })).await;
+    assert!(next(&mut signals, 5).await.is_none(), "nothing to show");
+
+    // The gap after the quiet ones is waited out.
+    friend.write_to(&phone.wire(), "one").await;
+    let signal = next(&mut signals, 18).await.expect("woken");
+    assert_eq!(signal.address, "aa11");
+    assert_eq!(signal.headers["apns-push-type"], "alert");
+    assert_eq!(signal.headers["apns-topic"], "com.ghalbol");
+    let body: Value = serde_json::from_str(&signal.body).unwrap();
+    assert_eq!(body, json!({ "aps": { "alert": { "loc-key": "new_message" }, "sound": "default" } }));
+    assert!(signal.headers["authorization"].to_str().unwrap().starts_with("bearer "));
+}
+
+#[tokio::test]
+async fn a_call_to_an_iphone_goes_to_its_address_for_calls() {
+    let (push, mut signals) = push_service().await;
+    let (url, _dir) = apple_mailbox(push).await;
+    let mut phone = Device::sign_in(&url, person()).await;
+    let mut friend = Device::sign_in(&url, person()).await;
+    let call = json!({ "type": "wake.call", "recipient_wire": phone.wire() });
+
+    // Notices only, and an Android phone at a server without its push service: nothing to ring.
+    for address in ["apple:aa11:", "phone"] {
+        phone.send(json!({ "type": "wake.set", "address": address })).await;
+    }
+    phone.settle().await;
+    friend.send(call.clone()).await;
+    assert!(next(&mut signals, 1).await.is_none());
+
+    phone.send(json!({ "type": "wake.set", "address": "apple:aa11:gone22" })).await;
+    phone.settle().await;
+    tokio::time::sleep(Duration::from_secs(4)).await;
+    friend.send(call.clone()).await;
+    let signal = next(&mut signals, 2).await.expect("at once");
+    assert_eq!(signal.address, "gone22");
+    assert_eq!(signal.headers["apns-push-type"], "voip");
+    assert_eq!(signal.headers["apns-topic"], "com.ghalbol.voip");
+    assert_eq!(signal.body, r#"{"aps":{}}"#, "nothing about the caller");
+
+    tokio::time::sleep(Duration::from_secs(4)).await;
+    friend.send(call).await;
+    assert!(next(&mut signals, 2).await.is_none(), "forgotten");
 }

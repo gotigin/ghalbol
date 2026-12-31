@@ -19,6 +19,19 @@ pub const DEFAULT_MAX_TERMINAL_ROWS_PER_PEER: u64 = 8192;
 /// Frames on their way to all devices together. Above it, the slowest sockets are closed.
 pub const DEFAULT_MAX_HELD_BYTES: usize = 128 * 1024 * 1024;
 
+/// What Apple gives to a member of its program for signals to an app.
+#[derive(Clone, Debug)]
+pub struct AppleWake {
+    /// The signing key as Apple hands it out (`.p8`).
+    pub key_file: PathBuf,
+    pub key_id: String,
+    pub team: String,
+    /// The app's bundle id.
+    pub app: String,
+    /// Where the address of a phone is appended.
+    pub url: String,
+}
+
 /// Runtime configuration for the delivery server.
 #[derive(Clone, Debug)]
 pub struct DeliveryConfig {
@@ -39,6 +52,8 @@ pub struct DeliveryConfig {
     pub max_held_bytes: usize,
     /// Where the address of a phone is appended to wake its app ([`crate::wake`]); `None`: no signals.
     pub wake_url: Option<String>,
+    /// How to wake iPhones ([`crate::apple`]); `None`: no signals for them.
+    pub wake_apple: Option<AppleWake>,
 }
 
 impl Default for DeliveryConfig {
@@ -60,8 +75,24 @@ impl Default for DeliveryConfig {
             max_terminal_rows_per_peer: DEFAULT_MAX_TERMINAL_ROWS_PER_PEER,
             max_held_bytes: DEFAULT_MAX_HELD_BYTES,
             wake_url: None,
+            wake_apple: None,
         }
     }
+}
+
+fn apple_from_env() -> Option<AppleWake> {
+    let value = |name: &str| {
+        let text = std::env::var(format!("GHALBOL_DELIVERY_APPLE_{name}")).ok()?;
+        Some(text.trim().to_string()).filter(|t| !t.is_empty())
+    };
+    Some(AppleWake {
+        key_file: value("KEY_FILE")?.into(),
+        // Empty ones are refused at the start: a server without signals must not look like a good one.
+        key_id: value("KEY_ID").unwrap_or_default(),
+        team: value("TEAM").unwrap_or_default(),
+        app: value("APP").unwrap_or_else(|| "com.ghalbol".into()),
+        url: value("URL").unwrap_or_else(|| "https://api.push.apple.com/3/device/".into()),
+    })
 }
 
 /// `~/.local/share/com.ghalbol.delivery/ghalbol_delivery/` on Linux.
@@ -154,6 +185,7 @@ impl DeliveryConfig {
                 cfg.wake_url = Some(t.to_string());
             }
         }
+        cfg.wake_apple = apple_from_env();
         cfg.normalize();
         cfg
     }

@@ -1063,7 +1063,12 @@ async fn handle_session_auth(
         }
     });
     if let Some(wake) = &state.wake {
-        ready["wake_key"] = json!(wake.public_key);
+        if let Some(key) = wake.web_key() {
+            ready["wake_key"] = json!(key);
+        }
+        if wake.wakes_apple() {
+            ready["wake_apple"] = json!(true);
+        }
     }
     Ok(Some(ready))
 }
@@ -1145,7 +1150,9 @@ async fn handle_upload(
         )
         .await;
     if let Some(wake) = &state.wake {
-        wake.message_waits(&state.store, &recipient_wire, now_ms);
+        // What a person reads lasts longer than a day. Apps up to 1.3.0 don't say `quiet`.
+        let quiet = frame["quiet"].as_bool().unwrap_or(false) || ttl_secs <= 24 * 3600;
+        wake.message_waits(&state.store, &recipient_wire, now_ms, quiet);
     }
     push_quota_warning(state, session, &quota).await;
 

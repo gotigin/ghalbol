@@ -15,9 +15,10 @@ mod routes;
 mod socket;
 mod store;
 mod wake;
+mod apple;
 mod ws;
 
-pub use config::{DeliveryConfig, DELIVERY_DATA_DIR, DATA_NAMESPACE, default_data_dir};
+pub use config::{AppleWake, DeliveryConfig, DELIVERY_DATA_DIR, DATA_NAMESPACE, default_data_dir};
 pub use error::{DeliveryError, Result};
 pub use envelope::{parse_wire_message_id, ValidatedEnvelope, validate_envelope};
 pub use instance::instance_id;
@@ -98,10 +99,7 @@ fn assemble(mut config: DeliveryConfig, conn: rusqlite::Connection) -> Result<Ar
     let store = MailboxStore::shared(conn, &config);
     let policy = PolicyLimits::from_config(&config);
     let registry = SessionRegistry::with_limits(config.max_connections, config.max_held_bytes);
-    let wake = match &config.wake_url {
-        Some(url) => Some(Arc::new(wake::Wake::new(url, &config.data_dir)?)),
-        None => None,
-    };
+    let wake = wake::Wake::from_config(&config)?.map(Arc::new);
     Ok(Arc::new(AppState {
         config,
         store,
