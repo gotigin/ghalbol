@@ -170,6 +170,7 @@ fn patch_outgoing_received_at_merged(
 }
 
 /// Persist inbound text as soon as the DM stream delivers it (must not wait for UI poll).
+/// On an error it is not saved and must not be confirmed; the same holds for the two below.
 pub fn persist_inbound_text_on_wire(
     from_peer_id: &str,
     message_id: &str,
@@ -179,7 +180,7 @@ pub fn persist_inbound_text_on_wire(
     sender_public_key_hex: &str,
     created_at_ms: i64,
     received_at_ms: i64,
-) -> bool {
+) -> Result<bool, String> {
     let ev = serde_json::json!({
         "kind": "dm_message",
         "from": from_peer_id,
@@ -192,7 +193,7 @@ pub fn persist_inbound_text_on_wire(
         "created_at_ms": created_at_ms,
         "received_at_ms": received_at_ms,
     });
-    apply_p2p_event_json(&ev)
+    try_apply_p2p_event_json(&ev)
 }
 
 /// Persist inbound voice as soon as the DM stream/delivery worker decrypts it.
@@ -205,7 +206,7 @@ pub fn persist_inbound_voice_on_wire(
     sender_public_key_hex: &str,
     created_at_ms: i64,
     received_at_ms: i64,
-) -> bool {
+) -> Result<bool, String> {
     let preview = crate::voice_msg_v1::voice_preview(duration_ms);
     let ev = serde_json::json!({
         "kind": "dm_message",
@@ -220,7 +221,7 @@ pub fn persist_inbound_voice_on_wire(
         "created_at_ms": created_at_ms,
         "received_at_ms": received_at_ms,
     });
-    apply_p2p_event_json(&ev)
+    try_apply_p2p_event_json(&ev)
 }
 
 /// Persist an inbound attachment as soon as the sealed DM is accepted.
@@ -237,7 +238,7 @@ pub fn persist_inbound_attachment_offer_on_wire(
     created_at_ms: i64,
     received_at_ms: i64,
     local_path: Option<&str>,
-) -> bool {
+) -> Result<bool, String> {
     let mut ev = serde_json::json!({
         "kind": "dm_message",
         "from": from_peer_id,
@@ -257,14 +258,20 @@ pub fn persist_inbound_attachment_offer_on_wire(
             obj.insert("local_path".to_string(), serde_json::json!(path));
         }
     }
-    apply_p2p_event_json(&ev)
+    try_apply_p2p_event_json(&ev)
 }
 
 /// Returns `true` when contacts or transcript were updated (UI should refresh).
 pub fn apply_p2p_event_json(ev: &Value) -> bool {
+    try_apply_p2p_event_json(ev).unwrap_or(false)
+}
+
+/// Like [`apply_p2p_event_json`]. An error means that a message is not saved, so whoever sent it
+/// must not be told that it has arrived.
+fn try_apply_p2p_event_json(ev: &Value) -> Result<bool, String> {
     let kind = ev.get("kind").and_then(|v| v.as_str()).unwrap_or("");
     let Ok(mut g) = state_mx().lock() else {
-        return false;
+        return Err("handler context lost".into());
     };
     let Some(st) = g.as_mut() else {
         if kind == "dm_message" || kind == "peer_identified" {
@@ -273,7 +280,7 @@ pub fn apply_p2p_event_json(ev: &Value) -> bool {
                 "event ignored: handler context not set (p2p_start?)",
             );
         }
-        return false;
+        return Err("handler context not set".into());
     };
     let ns = st.app_namespace.clone();
     drop(g);
@@ -287,7 +294,7 @@ pub fn apply_p2p_event_json(ev: &Value) -> bool {
                     format!("merge discovered pk={}", short_hex(&pk)),
                 );
                 let _ = merge_discovered_peer_id(&ns, &pk, "");
-                return true;
+                return Ok(true);
             }
             flow_log::warn(
                 "DM/store",
@@ -309,13 +316,13 @@ pub fn apply_p2p_event_json(ev: &Value) -> bool {
                 return apply_inbound_attachment_offer(&ns, ev);
             }
             if msg_kind == "availability_status" {
-                return apply_inbound_availability_status(&ns, ev);
+                return Ok(apply_inbound_availability_status(&ns, ev));
             }
             if msg_kind == "ack_received" || msg_kind == "ack_read" || msg_kind == "ack_played" {
-                return apply_inbound_ack(&ns, ev, msg_kind);
+                return Ok(apply_inbound_ack(&ns, ev, msg_kind));
             }
             if msg_kind == "attachment_complete" {
-                return apply_inbound_ack(&ns, ev, msg_kind);
+                return Ok(apply_inbound_ack(&ns, ev, msg_kind));
             }
             flow_log::warn(
                 "DM/store",
@@ -324,7 +331,7 @@ pub fn apply_p2p_event_json(ev: &Value) -> bool {
         }
         _ => {}
     }
-    false
+    Ok(false)
 }
 
 /// Transcript keys for poll replay — pk + peer-id buckets (DESIGN.md § Transcript threads).
@@ -526,7 +533,7 @@ pub(crate) fn persist_inbound_history(
     Ok(kept)
 }
 
-fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
+fn apply_inbound_text(ns: &str, ev: &Value) -> Result<bool, String> {
     let my_pk = unlocked_identity_clone()
         .ok()
         .map(|id| id.public_key_hex())
@@ -543,14 +550,14 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
             "DM/store",
             format!("inbound text dropped: empty text or from (id={msg_id})"),
         );
-        return false;
+        return Ok(false);
     }
     if is_valid_public_key_hex(&my_pk) && sender_pk == my_pk {
         flow_log::info(
             "DM/store",
             format!("inbound text ignored: own message id={msg_id}"),
         );
-        return false;
+        return Ok(false);
     }
     if contact_is_blocked(ns, &sender_pk, wire_peer_id) {
         flow_log::info(
@@ -560,7 +567,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                 short_hex(&sender_pk)
             ),
         );
-        return false;
+        return Ok(false);
     }
 
     let mut skip_unread =
@@ -598,55 +605,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
     }
 
     let mut changed = false;
-    if is_valid_public_key_hex(&sender_pk) {
-        if find_by_public_key(ns, &sender_pk).ok().flatten().is_none() {
-            flow_log::info(
-                "DM/store",
-                format!(
-                    "auto-create contact from inbound text pk={}",
-                    short_hex(&sender_pk)
-                ),
-            );
-            let _ = upsert_contact(
-                ns,
-                SavedContact {
-                    public_key_hex: sender_pk.clone(),
-                    display_alias: None,
-                    availability_status: None,
-                    last_message_preview: None,
-                    last_message_at_ms: None,
-                    unread_count: 0,
-                    created_at_ms: None,
-                    updated_at_ms: None,
-                    is_known: false,
-                    is_blocked: false,
-                    chat_room_exit_at_ms: None,
-                    hide_address: false,
-                    your_turn: false,
-                    muted_until_ms: None,
-                    imported: false,
-                },
-            );
-        }
-        let at = ev
-            .get("created_at_ms")
-            .and_then(|v| v.as_i64())
-            .filter(|&t| t > 0)
-            .unwrap_or_else(now_ms);
-        let show = is_message && !already_deleted(ns, &conv_key, msg_id);
-        if !poll_replay && show {
-            let bump_unread = !skip_unread;
-            let _ = record_inbound_preview(ns, &sender_pk, text, bump_unread, Some(at));
-            if bump_unread || crate::connect::ui_session::window_behind() {
-                crate::message_notify::notify_inbound(
-                    &sender_pk,
-                    crate::message_notify::Arrived::Text,
-                );
-            }
-            changed = true;
-        }
-    }
-
+    let deleted = already_deleted(ns, &conv_key, msg_id);
     let created_at_ms = ev
         .get("created_at_ms")
         .and_then(|v| v.as_i64())
@@ -687,34 +646,85 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         size_bytes: None,
         local_path: None,
     };
-    if poll_replay {
-        return changed;
+    // First of all: who is told about a message must find it, and an error keeps it in the mailbox.
+    if !poll_replay {
+        match append_if_new(ns, &conv_key, line) {
+            Ok(_) => {
+                flow_log::info(
+                    "DM/store",
+                    format!(
+                        "transcript append inbound id={msg_id} conv={conv_key} from={line_from} len={}",
+                        text.len()
+                    ),
+                );
+                changed = true;
+            }
+            Err(e) => {
+                flow_log::warn(
+                    "DM/store",
+                    format!("transcript append failed id={msg_id} conv={conv_key}: {e}"),
+                );
+                return Err(e.to_string());
+            }
+        }
     }
-    match append_if_new(ns, &conv_key, line) {
-        Ok(_) => {
+    if is_valid_public_key_hex(&sender_pk) {
+        if find_by_public_key(ns, &sender_pk).ok().flatten().is_none() {
             flow_log::info(
                 "DM/store",
                 format!(
-                    "transcript append inbound id={msg_id} conv={conv_key} from={line_from} len={}",
-                    text.len()
+                    "auto-create contact from inbound text pk={}",
+                    short_hex(&sender_pk)
                 ),
             );
-            changed = true;
-            if about.is_some_and(|a| matches!(a.kind, AboutKind::Delete | AboutKind::Edit)) {
-                refresh_preview(ns, &conv_key, &sender_pk);
-            }
-        }
-        Err(e) => {
-            flow_log::warn(
-                "DM/store",
-                format!("transcript append failed id={msg_id} conv={conv_key}: {e}"),
+            let _ = upsert_contact(
+                ns,
+                SavedContact {
+                    public_key_hex: sender_pk.clone(),
+                    display_alias: None,
+                    availability_status: None,
+                    last_message_preview: None,
+                    last_message_at_ms: None,
+                    unread_count: 0,
+                    created_at_ms: None,
+                    updated_at_ms: None,
+                    is_known: false,
+                    is_blocked: false,
+                    chat_room_exit_at_ms: None,
+                    hide_address: false,
+                    your_turn: false,
+                    muted_until_ms: None,
+                    imported: false,
+                },
             );
         }
+        let at = ev
+            .get("created_at_ms")
+            .and_then(|v| v.as_i64())
+            .filter(|&t| t > 0)
+            .unwrap_or_else(now_ms);
+        let show = is_message && !deleted;
+        if !poll_replay && show {
+            let bump_unread = !skip_unread;
+            let _ = record_inbound_preview(ns, &sender_pk, text, bump_unread, Some(at));
+            if bump_unread || crate::connect::ui_session::window_behind() {
+                crate::message_notify::notify_inbound(
+                    &sender_pk,
+                    crate::message_notify::Arrived::Text,
+                );
+            }
+            changed = true;
+        }
     }
-    changed
+    if !poll_replay
+        && about.is_some_and(|a| matches!(a.kind, AboutKind::Delete | AboutKind::Edit))
+    {
+        refresh_preview(ns, &conv_key, &sender_pk);
+    }
+    Ok(changed)
 }
 
-fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
+fn apply_inbound_voice(ns: &str, ev: &Value) -> Result<bool, String> {
     let my_pk = unlocked_identity_clone()
         .ok()
         .map(|id| id.public_key_hex())
@@ -734,21 +744,21 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         .unwrap_or("");
     if !msg_id.is_empty() && audio_path.is_empty() {
         // Poll replay after wire persistence carries metadata only; transcript already has the path.
-        return false;
+        return Ok(false);
     }
     if msg_id.is_empty() || from_key.is_empty() {
         flow_log::warn(
             "DM/store",
             format!("inbound voice dropped: missing id/from/audio_path (id={msg_id})"),
         );
-        return false;
+        return Ok(false);
     }
     if is_valid_public_key_hex(&my_pk) && sender_pk == my_pk {
         flow_log::info(
             "DM/store",
             format!("inbound voice ignored: own message id={msg_id}"),
         );
-        return false;
+        return Ok(false);
     }
     if contact_is_blocked(ns, &sender_pk, wire_peer_id) {
         flow_log::info(
@@ -758,7 +768,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
                 short_hex(&sender_pk)
             ),
         );
-        return false;
+        return Ok(false);
     }
 
     let mut skip_unread =
@@ -800,6 +810,68 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         .unwrap_or_else(|| crate::voice_msg_v1::voice_preview(duration_ms.unwrap_or(1)));
 
     let mut changed = false;
+    let deleted = already_deleted(ns, &conv_key, msg_id);
+    let created_at_ms = ev
+        .get("created_at_ms")
+        .and_then(|v| v.as_i64())
+        .filter(|&t| t > 0)
+        .unwrap_or_else(now_ms);
+    let received_at_ms = ev
+        .get("received_at_ms")
+        .and_then(|v| v.as_i64())
+        .filter(|&t| t > 0)
+        .unwrap_or_else(now_ms);
+    let local_id = format!("bg-{created_at_ms}-{}", from_key.len());
+    let line_from = if !wire_peer_id.is_empty() {
+        wire_peer_id.to_string()
+    } else {
+        from_key.clone()
+    };
+    let line = StoredChatLine {
+        local_id,
+        text: preview.clone(),
+        outgoing: false,
+        from: Some(line_from.clone()),
+        message_id: Some(msg_id.to_string()),
+        delivery: "pending".to_string(),
+        created_at_ms: Some(created_at_ms),
+        received_at_ms: Some(received_at_ms),
+        read_ack_sent: false,
+        played_ack_sent: false,
+        no_proof: false,
+        proof: ev.get("proof").and_then(Proof::from_json),
+        receipt: None,
+        about: None,
+        msg_kind: "voice".to_string(),
+        duration_ms,
+        audio_path: Some(audio_path.to_string()),
+        file_name: None,
+        caption: None,
+        mime_type: Some("audio/opus".to_string()),
+        size_bytes: None,
+        local_path: Some(audio_path.to_string()),
+    };
+    // First of all: who is told about a message must find it, and an error keeps it in the mailbox.
+    if !poll_replay {
+        match append_if_new(ns, &conv_key, line) {
+            Ok(_) => {
+                flow_log::info(
+                    "DM/store",
+                    format!(
+                        "transcript append inbound voice id={msg_id} conv={conv_key} from={line_from}"
+                    ),
+                );
+                changed = true;
+            }
+            Err(e) => {
+                flow_log::warn(
+                    "DM/store",
+                    format!("transcript append voice failed id={msg_id} conv={conv_key}: {e}"),
+                );
+                return Err(e.to_string());
+            }
+        }
+    }
     if is_valid_public_key_hex(&sender_pk) {
         if find_by_public_key(ns, &sender_pk).ok().flatten().is_none() {
             flow_log::info(
@@ -835,7 +907,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
             .and_then(|v| v.as_i64())
             .filter(|&t| t > 0)
             .unwrap_or_else(now_ms);
-        if !poll_replay && !already_deleted(ns, &conv_key, msg_id) {
+        if !poll_replay && !deleted {
             let bump_unread = !skip_unread;
             let _ = record_inbound_preview(ns, &sender_pk, &preview, bump_unread, Some(at));
             if bump_unread || crate::connect::ui_session::window_behind() {
@@ -847,71 +919,10 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
             changed = true;
         }
     }
-
-    let created_at_ms = ev
-        .get("created_at_ms")
-        .and_then(|v| v.as_i64())
-        .filter(|&t| t > 0)
-        .unwrap_or_else(now_ms);
-    let received_at_ms = ev
-        .get("received_at_ms")
-        .and_then(|v| v.as_i64())
-        .filter(|&t| t > 0)
-        .unwrap_or_else(now_ms);
-    let local_id = format!("bg-{created_at_ms}-{}", from_key.len());
-    let line_from = if !wire_peer_id.is_empty() {
-        wire_peer_id.to_string()
-    } else {
-        from_key.clone()
-    };
-    let line = StoredChatLine {
-        local_id,
-        text: preview,
-        outgoing: false,
-        from: Some(line_from.clone()),
-        message_id: Some(msg_id.to_string()),
-        delivery: "pending".to_string(),
-        created_at_ms: Some(created_at_ms),
-        received_at_ms: Some(received_at_ms),
-        read_ack_sent: false,
-        played_ack_sent: false,
-        no_proof: false,
-        proof: ev.get("proof").and_then(Proof::from_json),
-        receipt: None,
-        about: None,
-        msg_kind: "voice".to_string(),
-        duration_ms,
-        audio_path: Some(audio_path.to_string()),
-        file_name: None,
-        caption: None,
-        mime_type: Some("audio/opus".to_string()),
-        size_bytes: None,
-        local_path: Some(audio_path.to_string()),
-    };
-    if poll_replay {
-        return changed;
-    }
-    match append_if_new(ns, &conv_key, line) {
-        Ok(_) => {
-            flow_log::info(
-                "DM/store",
-                format!(
-                    "transcript append inbound voice id={msg_id} conv={conv_key} from={line_from}"
-                ),
-            );
-            changed = true;
-        }
-        Err(e) => {
-            flow_log::warn(
-                "DM/store",
-                format!("transcript append voice failed id={msg_id} conv={conv_key}: {e}"),
-            );
-        }
-    }
-    changed
+    Ok(changed)
 }
 
-fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
+fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> Result<bool, String> {
     let my_pk = unlocked_identity_clone()
         .ok()
         .map(|id| id.public_key_hex())
@@ -938,10 +949,10 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
             "DM/store",
             format!("inbound attachment dropped: missing id/from (id={msg_id})"),
         );
-        return false;
+        return Ok(false);
     }
     if is_valid_public_key_hex(&my_pk) && sender_pk == my_pk {
-        return false;
+        return Ok(false);
     }
     if contact_is_blocked(ns, &sender_pk, wire_peer_id) {
         flow_log::info(
@@ -951,7 +962,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
                 short_hex(&sender_pk)
             ),
         );
-        return false;
+        return Ok(false);
     }
     let mut skip_unread =
         crate::connect::ui_session::inbound_suppresses_hub_unread(&sender_pk, &from_key);
@@ -983,45 +994,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
         .filter(|s| !s.is_empty() && s.len() <= crate::attach_v1::MAX_CAPTION_BYTES);
     let preview = crate::attach_v1::attachment_line(file_name, caption.unwrap_or_default());
     let mut changed = false;
-    if is_valid_public_key_hex(&sender_pk) {
-        if find_by_public_key(ns, &sender_pk).ok().flatten().is_none() {
-            let _ = upsert_contact(
-                ns,
-                SavedContact {
-                    public_key_hex: sender_pk.clone(),
-                    display_alias: None,
-                    availability_status: None,
-                    last_message_preview: None,
-                    last_message_at_ms: None,
-                    unread_count: 0,
-                    created_at_ms: None,
-                    updated_at_ms: None,
-                    is_known: false,
-                    is_blocked: false,
-                    chat_room_exit_at_ms: None,
-                    hide_address: false,
-                    your_turn: false,
-                    muted_until_ms: None,
-                    imported: false,
-                },
-            );
-        }
-        let at = ev
-            .get("created_at_ms")
-            .and_then(|v| v.as_i64())
-            .filter(|&t| t > 0)
-            .unwrap_or_else(now_ms);
-        if !poll_replay && !already_deleted(ns, &conv_key, msg_id) {
-            let _ = record_inbound_preview(ns, &sender_pk, &preview, !skip_unread, Some(at));
-            if !skip_unread || crate::connect::ui_session::window_behind() {
-                crate::message_notify::notify_inbound(
-                    &sender_pk,
-                    crate::message_notify::Arrived::File,
-                );
-            }
-            changed = true;
-        }
-    }
+    let deleted = already_deleted(ns, &conv_key, msg_id);
     let created_at_ms = ev
         .get("created_at_ms")
         .and_then(|v| v.as_i64())
@@ -1066,25 +1039,65 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
             .filter(|s| !s.is_empty())
             .map(str::to_string),
     };
-    if poll_replay {
-        return changed;
+    // First of all: who is told about a message must find it, and an error keeps it in the mailbox.
+    if !poll_replay {
+        match append_if_new(ns, &conv_key, line) {
+            Ok(_) => {
+                flow_log::info(
+                    "DM/store",
+                    format!("transcript append inbound attachment id={msg_id} conv={conv_key}"),
+                );
+                changed = true;
+            }
+            Err(e) => {
+                flow_log::warn(
+                    "DM/store",
+                    format!("transcript append attachment failed id={msg_id} conv={conv_key}: {e}"),
+                );
+                return Err(e.to_string());
+            }
+        }
     }
-    match append_if_new(ns, &conv_key, line) {
-        Ok(_) => {
-            flow_log::info(
-                "DM/store",
-                format!("transcript append inbound attachment id={msg_id} conv={conv_key}"),
+    if is_valid_public_key_hex(&sender_pk) {
+        if find_by_public_key(ns, &sender_pk).ok().flatten().is_none() {
+            let _ = upsert_contact(
+                ns,
+                SavedContact {
+                    public_key_hex: sender_pk.clone(),
+                    display_alias: None,
+                    availability_status: None,
+                    last_message_preview: None,
+                    last_message_at_ms: None,
+                    unread_count: 0,
+                    created_at_ms: None,
+                    updated_at_ms: None,
+                    is_known: false,
+                    is_blocked: false,
+                    chat_room_exit_at_ms: None,
+                    hide_address: false,
+                    your_turn: false,
+                    muted_until_ms: None,
+                    imported: false,
+                },
             );
+        }
+        let at = ev
+            .get("created_at_ms")
+            .and_then(|v| v.as_i64())
+            .filter(|&t| t > 0)
+            .unwrap_or_else(now_ms);
+        if !poll_replay && !deleted {
+            let _ = record_inbound_preview(ns, &sender_pk, &preview, !skip_unread, Some(at));
+            if !skip_unread || crate::connect::ui_session::window_behind() {
+                crate::message_notify::notify_inbound(
+                    &sender_pk,
+                    crate::message_notify::Arrived::File,
+                );
+            }
             changed = true;
         }
-        Err(e) => {
-            flow_log::warn(
-                "DM/store",
-                format!("transcript append attachment failed id={msg_id} conv={conv_key}: {e}"),
-            );
-        }
     }
-    changed
+    Ok(changed)
 }
 
 fn outbound_row_message_id_matches(row: &StoredChatLine, ref_id: &str) -> bool {
@@ -1403,14 +1416,14 @@ pub(crate) mod tests {
             let sealed = proof.add_to(text_inner(text, about.as_ref()).to_string().into_bytes()).unwrap();
             let inner: Value = serde_json::from_slice(&sealed).unwrap();
             let kept = Proof::of_inbound(&inner, &peer_wire, &me, id, &said).unwrap();
-            assert!(persist_inbound_text_on_wire("", id, text, about.as_ref(), kept.as_ref(), &peer_wire, at + 9, at + 10));
+            assert!(persist_inbound_text_on_wire("", id, text, about.as_ref(), kept.as_ref(), &peer_wire, at + 9, at + 10).unwrap());
         };
         let keys = [peer_wire.clone()];
         let rows = || crate::dm_transcript_store::load_merged(NS, &keys, None).unwrap();
         from_peer("m1", "at noon", None, 1000);
         from_peer("e1", "at one", About::new(AboutKind::Edit, "m1"), 2000);
-        crate::delivery_runtime::append_outbound_transcript(NS, &peer_wire, "o1", "fine", None);
-        crate::delivery_runtime::append_outbound_voice_transcript(NS, &peer_wire, "v1", 700, b"opus");
+        crate::delivery_runtime::append_outbound_transcript(NS, &peer_wire, "o1", "fine", None).unwrap();
+        crate::delivery_runtime::append_outbound_voice_transcript(NS, &peer_wire, "v1", 700, b"opus").unwrap();
         assert_eq!(rows().len(), 4);
         for row in rows() {
             let (from, to) = if row.outgoing { (&me, &peer_wire) } else { (&peer_wire, &me) };
@@ -1535,6 +1548,32 @@ pub(crate) mod tests {
         let c = find_by_public_key(NS, PK_A).unwrap().unwrap();
         assert_eq!(c.unread_count, 1);
         clear_p2p_handler_context();
+    }
+
+    /// Nobody may be told that a message has arrived which is not saved: the mailbox deletes it then.
+    #[test]
+    fn a_message_that_cannot_be_saved_is_an_error_and_comes_again() {
+        const NS: &str = "test.inbound.not_saved";
+        let _store = isolated_store(NS);
+        // A folder where the chats belong: nothing can be written, as on a full disk.
+        let chats = crate::dm_transcript_store::block_saving(NS);
+        let text = |id: &str| persist_inbound_text_on_wire("", id, "hello", None, None, PK_A, 1000, 1001);
+        let voice = || persist_inbound_voice_on_wire("", "v1", 900, "/x", None, PK_A, 1000, 1001);
+        let file = || {
+            persist_inbound_attachment_offer_on_wire("", "f1", "a.txt", "", "text/plain", 1, None, PK_A, 1000, 1001, None)
+        };
+        assert!(text("t1").is_err());
+        assert!(voice().is_err());
+        assert!(file().is_err());
+        assert!(find_by_public_key(NS, PK_A).unwrap().is_none(), "announced, but not saved");
+        std::fs::remove_dir(&chats).unwrap();
+        assert!(text("t1").unwrap());
+        assert!(voice().unwrap());
+        assert!(file().unwrap());
+        assert!(!text("t1").unwrap(), "saved already: may be confirmed again");
+        assert_eq!(find_by_public_key(NS, PK_A).unwrap().unwrap().unread_count, 3);
+        clear_p2p_handler_context();
+        assert!(text("t2").is_err(), "nobody is there to save it");
     }
 
     #[test]
