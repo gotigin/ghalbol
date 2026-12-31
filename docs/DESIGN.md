@@ -55,6 +55,7 @@ The UI shows `delivery` only after the transcript on disk says so.
 - Tick authority is the **delivery** path ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)). The sender never invents ticks.
 - Poll applies events for display. Poll does not send acks.
 - Outbound `pending` while the peer already has the text is normal. Devices do not sync transcripts.
+- A connection can die without a sign. While an answer of the mailbox is awaited and not one byte comes for 15 s (40 s through Tor, more behind a large upload), it is given up. A text then stays `pending`, the worker checks its own connection at once, and the text goes out again with the same id, before the later ones.
 - Receipts are pushed only while the sender is connected. After every connect the client asks the mailbox for the state of its messages (`mailbox.outbox.list`), so receipts from while the app was closed still arrive.
 - The recipient signs each receipt, and the sender's app checks it ([GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Signed receipts).
 - "Read" and "played" receipts are only queued when a chat is opened or left, or a voice note ends. The delivery worker sends them within about a second on the connection it already has; the UI thread never waits for the network. One that fails waits longer before each new try (1 s up to about 8 minutes) and does not hold up the others.
