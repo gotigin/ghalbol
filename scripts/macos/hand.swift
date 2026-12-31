@@ -11,6 +11,9 @@
 //   hand <pid|screen> drag <from> <to>         a finger that moves up or down, in hundredths of the window
 //   hand <pid> type <text>
 //   hand <pid> return
+//   hand <pid> size <width> <height>            of the window, in points
+//   hand <pid> picture <file.png> <width> <height>
+//       the window in the middle of a plain picture of this size, as the store wants it
 //
 // <pid>:<words> is the window of that program with these words in its title.
 import AppKit
@@ -118,6 +121,31 @@ func toFront() {
   }
 }
 
+/// Without transparency: the store refuses it.
+func picture(_ file: String, _ width: Int, _ height: Int) -> Bool {
+  let raw = NSTemporaryDirectory() + "hand-\(getpid()).png"
+  defer { try? FileManager.default.removeItem(atPath: raw) }
+  guard let (id, frame) = window(), shot(raw, id, frame),
+    let seen = NSImage(contentsOfFile: raw)?.cgImage(forProposedRect: nil, context: nil, hints: nil)
+  else { return false }
+  // Two on a screen with fine dots.
+  let dots = CGFloat(seen.width) / frame.width
+  let whole = CGRect(x: 0, y: 0, width: CGFloat(width) * dots, height: CGFloat(height) * dots)
+  guard let paper = CGContext(data: nil, width: Int(whole.width), height: Int(whole.height), bitsPerComponent: 8,
+    bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+  else { return false }
+  paper.setFillColor(CGColor(srgbRed: 0.60, green: 0.73, blue: 0.90, alpha: 1))
+  paper.fill(whole)
+  let place = CGRect(x: ((whole.width - CGFloat(seen.width)) / 2).rounded(),
+    y: ((whole.height - CGFloat(seen.height)) / 2).rounded(), width: CGFloat(seen.width), height: CGFloat(seen.height))
+  paper.setShadow(offset: CGSize(width: 0, height: -8 * dots), blur: 24 * dots, color: CGColor(gray: 0, alpha: 0.35))
+  paper.draw(seen, in: place)
+  guard let done = paper.makeImage(),
+    let png = NSBitmapImageRep(cgImage: done).representation(using: .png, properties: [:])
+  else { return false }
+  return (try? png.write(to: URL(fileURLWithPath: file))) != nil
+}
+
 func click(_ at: CGPoint) {
   for kind in [CGEventType.mouseMoved, .leftMouseDown, .leftMouseUp] {
     CGEvent(mouseEventSource: nil, mouseType: kind, mouseCursorPosition: at, mouseButton: .left)?
@@ -220,6 +248,20 @@ case "scroll":
     usleep(20_000)
   }
   usleep(500_000)
+case "size":
+  guard let pid, let width = Double(args[3]), let height = Double(args[4]) else { fail("no window") }
+  var found: CFTypeRef?
+  AXUIElementCopyAttributeValue(AXUIElementCreateApplication(pid), kAXWindowsAttribute as CFString, &found)
+  guard let first = (found as? [AXUIElement])?.first else { fail("no window") }
+  var corner = CGPoint(x: 60, y: 60)
+  var size = CGSize(width: width, height: height)
+  AXUIElementSetAttributeValue(first, kAXPositionAttribute as CFString, AXValueCreate(.cgPoint, &corner)!)
+  AXUIElementSetAttributeValue(first, kAXSizeAttribute as CFString, AXValueCreate(.cgSize, &size)!)
+  usleep(1_500_000)
+  print(window().map { "\($0.frame)" } ?? "no window")
+case "picture":
+  guard args.count > 5, let width = Int(args[4]), let height = Int(args[5]), picture(args[3], width, height)
+  else { fail("no picture") }
 case "escape":
   toFront()
   press(53, nil)

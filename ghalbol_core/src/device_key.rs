@@ -336,11 +336,15 @@ mod apple {
             .encrypt(&nonce, Payload { msg: plain, aad: namespace.as_bytes() })
             .map_err(text)?;
         sealed.extend(body);
-        // In place of an earlier one.
+        // In place of an earlier one. A Mac lets another version of the app (from the store, or the
+        // .dmg) write over it, but then not read it.
         #[cfg(target_os = "ios")]
         keep(namespace, &*key)?;
         #[cfg(not(target_os = "ios"))]
-        set_generic_password(namespace, USE, &*key).map_err(text)?;
+        {
+            forget(namespace)?;
+            set_generic_password(namespace, USE, &*key).map_err(text)?;
+        }
         Ok(sealed)
     }
 
