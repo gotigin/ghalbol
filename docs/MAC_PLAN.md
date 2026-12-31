@@ -12,7 +12,7 @@ Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (dra
 
 **Written, not yet seen to work:** opening files and pages, and notices. macOS answers "Notifications are not allowed for this application" on the test Mac, also when macOS itself starts the app from the Applications folder. The likely reason is that the app has no signature from Apple yet; try again with the first signed app.
 
-**Seen once, not explained (2026-12-31):** in one of the runs the first start from the Applications folder drew the words, but not the shapes behind them (password fields, blue button), for at least 14 seconds. The next run drew them within 3 seconds. Makepad prepares shapes in the background; `check-app.sh` now waits up to 90 seconds for them and prints what Metal says, so a run that fails there tells more.
+**Seen once, not explained (2026-12-31):** in one of the runs the first start from the Applications folder drew the words, but not the shapes behind them (password fields, blue button), for at least 14 seconds. The next run drew them within 3 seconds. Makepad prepares shapes in the background; `check-app.sh` now waits up to 90 seconds for them and prints what Metal says, so a run that fails there tells more. `scripts/macos/check-first-start.sh` starts the app twelve times as if it were new, to find it.
 
 **Start a test:** push to the branch. A change in the paths listed in `.github/workflows/macos.yml` starts it; `[mac package]` in the last commit message also builds the package. Then:
 

@@ -65,6 +65,10 @@ jobs:
       - name: Start and use
         timeout-minutes: 15
         run: ./scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out
+      - name: First start, many times
+        if: always()
+        timeout-minutes: 12
+        run: ./scripts/macos/check-first-start.sh "dist/macos/GhalBol Dev.app" out
       # For whoever can read the log but not download the artifact below.
       - name: Pictures as text (base64 of JPEG)
         if: always()
