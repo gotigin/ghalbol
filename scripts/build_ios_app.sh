@@ -36,6 +36,15 @@ VERSION="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$GHALBOL_APP_DIR/Cargo.toml" | 
 # Has to grow with every upload to the store: the same number as on Android.
 BUILD="$(sed -n 's/^version_code = \([0-9]*\)$/\1/p' "$GHALBOL_APP_DIR/Cargo.toml" | head -1)"
 
+if [[ "$PLATFORM" == iPhoneSimulator ]]; then
+  # Built into the program, as Xcode does it: a simulated iPhone does not look at the signature.
+  export GHALBOL_SIMULATOR_ENTITLEMENTS="$(cargo_target_dir)/simulator-entitlements"
+  mkdir -p "$GHALBOL_SIMULATOR_ENTITLEMENTS"
+  cp "$ROOT/scripts/ios/entitlements.plist" "$GHALBOL_SIMULATOR_ENTITLEMENTS/plain.plist"
+  xcrun derq query -f xml -i "$ROOT/scripts/ios/entitlements.plist" \
+    -o "$GHALBOL_SIMULATOR_ENTITLEMENTS/der" --raw || echo "no derq: only the plain entitlements"
+fi
+
 "$ROOT/scripts/apply-ios-crate-patches.sh"
 # The ones for touch, which scripts/apply-android-ux-bridge.sh explains, and the one for iOS alone.
 MAKEPAD_TEXT_PATCHES+=(text_input_focus_on_tap check_box_change_on_tap keyboard_room_without_field

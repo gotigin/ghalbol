@@ -109,6 +109,8 @@ start() {
   [[ "$1" == B ]] || plutil -remove CFBundleURLTypes "$copy/Info.plist"
   codesign --force --sign - --timestamp=none "$copy" 2>/dev/null
   xcrun simctl install "$PHONE" "$copy" || stop "$1: the app cannot be installed"
+  # Without the question: iOS ends an app that runs when this changes.
+  xcrun simctl privacy "$PHONE" grant microphone "$id"
   look "$1"
   SIMCTL_CHILD_GHALBOL_APP_ID="$id" xcrun simctl launch \
     --stdout="$OUT/app-$1.log" --stderr="$OUT/app-$1.err.log" "$PHONE" "$id" || stop "$1: the app does not start"
@@ -129,6 +131,14 @@ out_of_chat() {
   local x y
   read -r x y _ < <(phone "$1" read | grep -E '[0-9a-f]{8}\.*…?\.*[0-9a-f]{4}$' | head -1)
   [[ -n "$y" ]] && phone "$1" at "$((x - 76))" "$y"
+}
+
+# beside <A|B> <words> <how far to the right>: a button without words, by the highest words of the page
+# that contain these
+beside() {
+  local x y
+  read -r x y _ < <(phone "$1" read | grep -F "$2" | sort -n -k2 | head -1)
+  [[ -n "$y" ]] && phone "$1" at "$((x + $3))" "$y"
 }
 
 # letters <A|B>: how often typing has reached the app
@@ -248,6 +258,43 @@ if may "A: a signal for a message" xcrun simctl push "$PHONE" "$(id_of A)" "$OUT
       cut -c1-300 | tail -n 25
   }
 fi
+# In B's chat: files, the camera, the menu, and a call to A, which comes to the front meanwhile.
+front B
+beside B "Message" -57
+sleep 4
+picture B 10-files
+beside B "Recents" 66
+sleep 2
+beside B "Message" 106
+sleep 4
+picture B 10-camera
+phone B click 5 "Back" >/dev/null 2>&1 || phone B click 5 "Close" >/dev/null 2>&1
+front B
+read -r x y _ < <(phone B read | grep -E '[0-9a-f]{8}\.*…?\.*[0-9a-f]{4}$' | sort -n -k2 | head -1)
+[[ -n "$y" ]] && phone B at "$((x + 126))" "$y"
+sleep 2
+picture B 10-menu
+if may "B: Voice call" phone B click 20 "Voice call"; then
+  sleep 4
+  picture B 11-calls
+  front A
+  if may "A: the call rings" phone A wait 40 "Accept"; then
+    picture A 11-rings
+    phone A click 20 "Accept" >/dev/null
+    may "A: answered" phone A wait 40 "End call"
+    sleep 8
+    picture A 11-talks
+    may "A: End call" phone A click 20 "End call"
+    sleep 3
+    picture A 11-over
+  else
+    picture A 11-no-call
+  fi
+  front B
+  picture B 11-after
+  phone B click 8 "End call" >/dev/null 2>&1 || phone B click 5 "Back" >/dev/null 2>&1
+fi
+grep -hE "\[call\]|call page|audio" "$OUT"/app-*.log | cut -c1-200 | tail -n 60
 # The other pages, one look each.
 for name in A B; do
   front "$name"
@@ -277,11 +324,17 @@ page() { # <words of the button> <picture>
 }
 tab() { phone B click 30 "$1" >/dev/null 2>&1; }
 tab Contacts
-page "Add contact" add-contact && leave
 page "Blocked contacts" blocked && leave
+# "Add contact" and "New chat" lead to other tabs.
+may "B: Add contact" phone B click 20 "Add contact"
+may "B: it leads to Invite" phone B wait 20 "Join someone"
+picture B 9-invite
+page "Show QR invitation" qr && leave
+page "Paste invitation link" paste && leave
 tab Chats
-page "New chat" new-chat && leave
-page "Scan" scan && leave
+may "B: New chat" phone B click 20 "New chat"
+may "B: it leads to Contacts" phone B wait 20 "Add contact"
+tab Chats
 tab Settings
 # From top to bottom, as they stand there.
 page "Ringtone" ringtone && leave
@@ -291,7 +344,9 @@ if page "Message sound" message-sound; then
   may "B: iOS lets choose a file" phone B click 20 "Choose file"
   sleep 4
   picture B 9-message-sound-file
-  phone B click 20 "Cancel" >/dev/null 2>&1
+  # The cross of Apple's page.
+  beside B "Recents" 66
+  sleep 2
   leave
 fi
 page "Getting your account back" account-back && leave

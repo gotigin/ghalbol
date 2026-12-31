@@ -40,6 +40,10 @@ On a slow page a short tap counted as a long one, so a field got no keyboard: a 
 
 The iPhone test stops at the first problem, so it has been red in every run so far; most reds were the test's or the slow Mac's fault. Collect changes and push once for each test. "Run workflow" by hand is only there once the file is on the main branch.
 
+**The signal in the simulator**
+
+In run 52936649607 iOS showed "New message", but told the app nothing: "No valid 'aps-environment' entitlement string found". `scripts/ios/entitlements.plist` now asks for it. A simulated iPhone reads it from the program itself (`apps/ghalbol/build.rs`), a real one from the signature, which does not exist yet.
+
 **A page meant for Android (solved)**
 
 After a pause GhalBol told the person to find a setting for running in the background. An iPhone pauses every app and has no such setting, so the page no longer comes there (run 52927881137, `background.rs`).
@@ -160,6 +164,7 @@ Written, in `ios_sounds.rs`; the choice itself is kept as on a computer (`deskto
 
 - **Message:** the app writes the chosen sound to `Library/Sounds/message.wav`. The signal names this file for everybody, so neither our server nor Apple learns what was chosen. Without the file iOS plays its own sound.
 - **Ringtone:** `apps/ghalbol/resources/ios/ghalbol_ring.caf` is GhalBol's ring from Android in a format that Apple takes, and `ghalbol_silence.caf` is a second of nothing.
+- **The default ringtone is the phone's own** (decided 2026-12-31); for messages it is GhalBol's sound. Only iOS can play the phone's own ringtone. So with it, Apple's strip for a call comes also while GhalBol is in front; with GhalBol's ring only GhalBol's page rings there.
 - iOS gives no list of its sounds, and an app can't play them, so the row for the iPhone's own has no button to listen.
 - **Not tried:** hearing any of it. The simulator only shows that the pages work.
 

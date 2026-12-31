@@ -883,9 +883,14 @@ pub fn note_call_banner(line: &str) {
         use std::sync::atomic::{AtomicBool, Ordering};
         static RANG: AtomicBool = AtomicBool::new(false);
         let rings = line.starts_with("Incoming");
-        // While Apple's page is up, it rings.
         #[cfg(target_os = "ios")]
-        crate::call_tones::ring(rings && !crate::ios_calls::is_up());
+        {
+            if rings && !RANG.load(Ordering::Relaxed) {
+                crate::ios_calls::ring_in_front();
+            }
+            // While Apple's page is up, it rings.
+            crate::call_tones::ring(rings && !crate::ios_calls::is_up());
+        }
         #[cfg(not(target_os = "ios"))]
         crate::call_tones::ring(rings);
         if RANG.swap(rings, Ordering::Relaxed) && !rings {

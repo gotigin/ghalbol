@@ -179,6 +179,16 @@ pub(crate) fn show(peer: &str, call_id: &str) {
     ring(&mut shown, peer, call_id, &words_for(peer));
 }
 
+/// GhalBol's own page is in front. Only iOS can play the phone's own ringtone, so for that one Apple's
+/// page comes as well, as a strip at the top.
+pub(crate) fn ring_in_front() {
+    if crate::ios_sounds::ringtone().is_none()
+        && let Some((peer, call_id)) = call_state::first_incoming_ringing()
+    {
+        show(&peer, &call_id);
+    }
+}
+
 fn ring(shown: &mut Option<Shown>, peer: &str, call_id: &str, update: &CXCallUpdate) {
     let watcher: std::io::Result<JoinHandle<()>> =
         std::thread::Builder::new().name("ghalbol-call-page".into()).spawn(follow);

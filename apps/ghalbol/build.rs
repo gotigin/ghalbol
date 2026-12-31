@@ -68,7 +68,21 @@ fn bake_version(crate_dir: &Path) {
     println!("cargo:rustc-env=GHALBOL_VERSION={version}");
 }
 
+/// What the app asks of iOS. Simulated iPhones read it from here, real ones from the signature.
+fn link_entitlements() {
+    println!("cargo:rerun-if-env-changed=GHALBOL_SIMULATOR_ENTITLEMENTS");
+    let Ok(folder) = env::var("GHALBOL_SIMULATOR_ENTITLEMENTS") else { return };
+    for (section, file) in [("__entitlements", "plain.plist"), ("__ents_der", "der")] {
+        let file = Path::new(&folder).join(file);
+        println!("cargo:rerun-if-changed={}", file.display());
+        if file.is_file() {
+            println!("cargo:rustc-link-arg-bins=-Wl,-sectcreate,__TEXT,{section},{}", file.display());
+        }
+    }
+}
+
 fn main() {
+    link_entitlements();
     // Tell rustc about custom cfgs set below (avoids unexpected_cfgs warnings).
     println!("cargo:rustc-check-cfg=cfg(ghalbol_hide_console)");
     // Android and iPhone: one app on the screen, a file dialog that answers later, a share menu.
