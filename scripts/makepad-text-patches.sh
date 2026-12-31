@@ -39,8 +39,6 @@ MAKEPAD_TEXT_PATCHES=(
   linux_raise_window
   # Not text: the app opens on a computer without a graphics card that fits (virtual, remote).
   windows_start_without_graphics_card
-  # Not text: on a Mac the page is drawn to its end also when macOS did not show the last frame.
-  macos_paint_what_is_missing
 )
 
 # has_all_lines <checkout> <patch>: every line the patch adds is in its file. True for a patch that
