@@ -38,7 +38,7 @@ Sign with the device identity key (algorithm-specific, same rules as `POST /v1/r
 1. `session.open` — `{ "type": "session.open", "identity_wire": "…" }`
 2. Server → `session.challenge` — `{ "type": "session.challenge", "nonce_hex": "…" }`
 3. `session.auth` — `{ "type": "session.auth", "signature_hex": "…" }`
-4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`). `wake_key` (base64url, P-256) is there if the server can wake a paused phone
+4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`). `wake_key` (base64url, P-256) is there if the server can wake a paused Android phone, `wake_apple: true` if it can wake an iPhone
 
 After `session.ready`, the connection is bound to `identity_wire`. All mailbox operations on this socket are scoped to that identity.
 
@@ -135,6 +135,8 @@ Server stores `envelope` blob + metadata only.
 | Resend-replace | Same `message_id` while row `state=queued` replaces blob and refreshes `expires_at` |
 | After expiry | New upload creates new queued row |
 
+Optional `quiet: true`: no new message to show, such as an edit or a status. The server then sends no notice to an iPhone.
+
 Responses: `message.upload.ok` or `error` (`quota_exceeded`, `invalid_envelope`, `forbidden`).
 
 ### `inbox.ack`
@@ -221,7 +223,7 @@ Rules:
 { "type": "wake.call", "recipient_wire": "…" }
 ```
 
-Only if `session.ready` has a `wake_key`. `wake.set` gives the push address of this phone, made for that key; a client sends it once per connection. An address belongs to the identity that sent it last. `wake.call`: the client is calling `recipient_wire`, whose phone may need an empty signal. Neither has an answer, except `error` if the frame is wrong: a caller does not learn whether there is an address. See [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) § Waking a paused phone.
+Only if `session.ready` has a `wake_key` or `wake_apple`. `wake.set` gives the push address of this phone, for Android made for that key; a client sends it once per connection. An iPhone sends two: `apple:notice:<token>` and `apple:call:<token>`. An address belongs to the identity that sent it last. `wake.call`: the client is calling `recipient_wire`, whose phone may need an empty signal. Neither has an answer, except `error` if the frame is wrong: a caller does not learn whether there is an address. See [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) § Waking a paused phone.
 
 ## Server → client frames
 
@@ -454,6 +456,10 @@ Structured fields only: `identity_wire`, `message_id`, `bytes`, `state`, `reject
 | `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS` | `30` |
 | `GHALBOL_DELIVERY_MAX_HELD_BYTES` | `134217728` (128 MiB) |
 | `GHALBOL_DELIVERY_WAKE_URL` | unset: no wake-up signals. Production: `https://fcm.googleapis.com/fcm/send/` |
+| `GHALBOL_DELIVERY_APPLE_KEY_FILE` | unset: no wake-up signals for iPhones. The signing key (`.p8`) from Apple |
+| `GHALBOL_DELIVERY_APPLE_KEY_ID`, `_TEAM` | What Apple shows beside the key, and the id of the team; both needed with the key |
+| `GHALBOL_DELIVERY_APPLE_APP` | `com.ghalbol` |
+| `GHALBOL_DELIVERY_APPLE_URL` | `https://api.push.apple.com/3/device/` |
 
 WebSocket text frames larger than `GHALBOL_DELIVERY_MAX_WS_MESSAGE_BYTES` are rejected (and the socket is closed). Envelope ciphertext is capped at 4 MiB (8 MiB hex), matching the client. Unauthenticated sockets are closed after `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS`. Frames above `GHALBOL_DELIVERY_MAX_FRAMES_PER_SEC` get a `rate_limited` error and are dropped for that second; the socket stays open.
 

@@ -4,12 +4,15 @@
 //! ring as long as a call does, and with it a call can be answered there. Apple's page also makes room
 //! between GhalBol's calls and those of the phone.
 //!
+//! A wake-up signal says only that somebody calls. iOS wants the page at once, so it rings with the
+//! app's name until the call itself has arrived ([`signal`]).
+//!
 //! What happens to the call is decided in one place, `call_state`: a thread looks there while a call
 //! is on Apple's page, and tells it what changed.
 
 use std::sync::{Mutex, OnceLock};
 use std::thread::{JoinHandle, Thread};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use block2::RcBlock;
 use objc2::rc::Retained;
@@ -24,18 +27,25 @@ use objc2_call_kit::{
 use objc2_foundation::{NSError, NSObjectProtocol, NSString, NSUUID};
 
 use crate::call_state::{self, CallPhase};
+use crate::desktop_notice::{Click, Kind, Notice};
 use crate::flow_log::{info, warn};
 
 const LOOK_EVERY: Duration = Duration::from_millis(500);
+/// The caller asks for another signal every 5 seconds while it dials (`wake.rs`). One may get lost.
+const SIGNAL_LASTS: Duration = Duration::from_secs(12);
+/// A signal this soon after the end of a call belongs to that call.
+const LATE_SIGNAL: Duration = Duration::from_secs(8);
 
 /// The call that is on Apple's page.
 struct Shown {
+    /// Empty as long as only the signal has come.
     call_id: String,
     peer: String,
     uuid: Retained<NSUUID>,
     /// Apple's page knows that it is answered.
     answered: bool,
     muted: bool,
+    last_signal: Instant,
     watcher: Thread,
 }
 
@@ -43,6 +53,18 @@ struct Shown {
 unsafe impl Send for Shown {}
 
 static SHOWN: Mutex<Option<Shown>> = Mutex::new(None);
+
+/// When the last call was over, and whether the person declined it before it had arrived.
+static OVER: Mutex<Option<(Instant, bool)>> = Mutex::new(None);
+
+fn note_over(declined: bool) {
+    *OVER.lock().unwrap_or_else(|e| e.into_inner()) = Some((Instant::now(), declined));
+}
+
+fn just_over() -> Option<bool> {
+    let over = OVER.lock().unwrap_or_else(|e| e.into_inner());
+    over.filter(|(at, _)| at.elapsed() < LATE_SIGNAL).map(|(_, declined)| declined)
+}
 
 fn shown() -> std::sync::MutexGuard<'static, Option<Shown>> {
     SHOWN.lock().unwrap_or_else(|e| e.into_inner())
@@ -81,12 +103,69 @@ fn provider() -> &'static CXProvider {
     &provider.0
 }
 
+/// What the page says of a call. The contact's key as the handle would be one that Apple keeps.
+fn words(name: &str, video: bool) -> Retained<CXCallUpdate> {
+    // SAFETY: whole objects.
+    unsafe {
+        let update = CXCallUpdate::new();
+        let name = NSString::from_str(name);
+        let handle = CXHandle::initWithType_value(CXHandle::alloc(), CXHandleType::Generic, &name);
+        update.setRemoteHandle(Some(&handle));
+        update.setLocalizedCallerName(Some(&name));
+        update.setHasVideo(video);
+        update.setSupportsHolding(false);
+        update.setSupportsGrouping(false);
+        update.setSupportsUngrouping(false);
+        update.setSupportsDTMF(false);
+        update
+    }
+}
+
+fn words_for(peer: &str) -> Retained<CXCallUpdate> {
+    words(&crate::host::peer_display_name(peer), call_state::peer_call_video_enabled(peer))
+}
+
+/// Before GhalBol knows who calls. A closed account has to be opened first.
+fn words_before() -> Retained<CXCallUpdate> {
+    let open = crate::session_runtime::unlocked_identity_clone().is_ok();
+    words(&if open { "GhalBol".to_string() } else { crate::i18n::tc("notify_open_app") }, false)
+}
+
+fn report(uuid: &NSUUID, update: &CXCallUpdate, failed: impl Fn(&NSError) + 'static) {
+    let done = RcBlock::new(move |error: *mut NSError| {
+        // SAFETY: an error or nothing.
+        if let Some(error) = unsafe { error.as_ref() } {
+            failed(error);
+        }
+    });
+    // SAFETY: whole objects, and a block that takes an error or nothing.
+    unsafe { provider().reportNewIncomingCallWithUUID_update_completion(uuid, update, &done) };
+}
+
+fn report_end(uuid: &NSUUID, why: CXCallEndedReason) {
+    // SAFETY: whole objects.
+    unsafe { provider().reportCallWithUUID_endedAtDate_reason(uuid, None, why) };
+}
+
 /// Ring on Apple's page. A call that is there already stays as it is.
 pub(crate) fn show(peer: &str, call_id: &str) {
-    let mut shown = shown();
-    if call_id.trim().is_empty() || shown.is_some() {
+    if call_id.trim().is_empty() {
         return;
     }
+    let mut shown = shown();
+    match shown.as_mut() {
+        Some(call) if call.call_id.is_empty() => return adopt(call, peer, call_id),
+        Some(_) => return,
+        None => {}
+    }
+    if just_over() == Some(true) {
+        info("call", "the call that was declined before it arrived");
+        return off_main("decline", crate::host::end_call);
+    }
+    ring(&mut shown, peer, call_id, &words_for(peer));
+}
+
+fn ring(shown: &mut Option<Shown>, peer: &str, call_id: &str, update: &CXCallUpdate) {
     let watcher: std::io::Result<JoinHandle<()>> =
         std::thread::Builder::new().name("ghalbol-call-page".into()).spawn(follow);
     let watcher = match watcher {
@@ -94,31 +173,82 @@ pub(crate) fn show(peer: &str, call_id: &str) {
         Err(e) => return warn("call", format!("call page: {e}")),
     };
     let uuid = NSUUID::new();
-    // SAFETY: whole objects, and a block that takes an error or nothing.
-    unsafe {
-        let update = CXCallUpdate::new();
-        let name = NSString::from_str(&crate::host::peer_display_name(peer));
-        // What the page and Siri take for a number. The contact's key would be one that Apple keeps.
-        let handle = CXHandle::initWithType_value(CXHandle::alloc(), CXHandleType::Generic, &name);
-        update.setRemoteHandle(Some(&handle));
-        update.setLocalizedCallerName(Some(&name));
-        update.setHasVideo(call_state::peer_call_video_enabled(peer));
-        update.setSupportsHolding(false);
-        update.setSupportsGrouping(false);
-        update.setSupportsUngrouping(false);
-        update.setSupportsDTMF(false);
-        let done = RcBlock::new(|error: *mut NSError| {
-            // Do Not Disturb, for example. The missed call is noted when the ringing is over.
-            if let Some(error) = error.as_ref() {
-                warn("call", format!("iOS does not show the call: {}", error.localizedDescription()));
-                self::shown().take();
-            }
-        });
-        provider().reportNewIncomingCallWithUUID_update_completion(&uuid, &update, &done);
-    }
+    report(&uuid, update, |error| {
+        // Do Not Disturb, for example. The missed call is noted when the ringing is over.
+        warn("call", format!("iOS does not show the call: {}", error.localizedDescription()));
+        self::shown().take();
+    });
     info("call", "incoming call on the page of iOS");
     let (call_id, peer) = (call_id.trim().to_string(), peer.to_string());
-    *shown = Some(Shown { call_id, peer, uuid, answered: false, muted: false, watcher });
+    let last_signal = Instant::now();
+    *shown = Some(Shown { call_id, peer, uuid, answered: false, muted: false, last_signal, watcher });
+}
+
+/// A signal for a call came. iOS ends an app that does not report a call for each of them.
+pub(crate) fn signal() {
+    let mut shown = shown();
+    if let Some(call) = shown.as_mut() {
+        info("call", "wake-up signal for the call that is on the page");
+        call.last_signal = Instant::now();
+        // iOS knows it already and changes nothing.
+        let update = if call.call_id.is_empty() { words_before() } else { words_for(&call.peer) };
+        return report(&call.uuid, &update, |_| {});
+    }
+    if let Some(declined) = just_over() {
+        info("call", "late wake-up signal for a call");
+        let uuid = NSUUID::new();
+        report(&uuid, &words_before(), |_| {});
+        report_end(&uuid, CXCallEndedReason::RemoteEnded);
+        if declined {
+            note_over(true);
+        }
+        return;
+    }
+    info("call", "wake-up signal for a call");
+    ring(&mut shown, "", "", &words_before());
+    drop(shown);
+    let woken = std::thread::Builder::new().name("ghalbol-woken".into()).spawn(|| {
+        if crate::ios_wake::account_opens() {
+            crate::background::look_at_connections();
+        }
+    });
+    if let Err(e) = woken {
+        warn("call", format!("wake-up signal: {e}"));
+    }
+}
+
+/// The call that rings on the page has arrived.
+fn adopt(call: &mut Shown, peer: &str, call_id: &str) {
+    call.call_id = call_id.trim().to_string();
+    call.peer = peer.to_string();
+    // SAFETY: whole objects.
+    unsafe { provider().reportCallWithUUID_updated(&call.uuid, &words_for(peer)) };
+    if call.answered {
+        off_main("answer", crate::host::accept_incoming_call);
+    }
+}
+
+/// The call that is on now, ringing or answered.
+fn call_now() -> Option<(String, String)> {
+    call_state::first_incoming_ringing()
+        .or_else(|| crate::p2p::call_active::snapshot().map(|s| (s.peer_public_key_hex, s.call_id)))
+}
+
+/// Nobody calls any more, and GhalBol never learned who it was.
+fn tell_missed() {
+    if crate::session_runtime::unlocked_identity_clone().is_ok() {
+        return;
+    }
+    crate::desktop_notice::show(
+        "closed-call".into(),
+        Notice {
+            kind: Kind::MissedCall,
+            title: crate::i18n::tc("notify_missed_call"),
+            body: crate::i18n::tc("notify_open_app"),
+            click: Click::Unlock,
+            reply: None,
+        },
+    );
 }
 
 /// Apple's page rings, or shows a call that goes on.
@@ -139,6 +269,17 @@ fn follow() {
         std::thread::park_timeout(LOOK_EVERY);
         let mut shown = shown();
         let Some(call) = shown.as_mut() else { return };
+        if call.call_id.is_empty() {
+            if let Some((peer, call_id)) = call_now() {
+                adopt(call, &peer, &call_id);
+            } else if call.last_signal.elapsed() > SIGNAL_LASTS {
+                report_end(&call.uuid, CXCallEndedReason::Unanswered);
+                *shown = None;
+                note_over(false);
+                return tell_missed();
+            }
+            continue;
+        }
         let now = call_state::snapshot_for_peer(&call.peer);
         let phase = if now.call_id.as_deref() == Some(&*call.call_id) { now.phase } else { CallPhase::Idle };
         match phase {
@@ -159,9 +300,9 @@ fn follow() {
             }
             CallPhase::Idle => {
                 let why = if call.answered { CXCallEndedReason::RemoteEnded } else { CXCallEndedReason::Unanswered };
-                // SAFETY: whole objects.
-                unsafe { provider().reportCallWithUUID_endedAtDate_reason(&call.uuid, None, why) };
+                report_end(&call.uuid, why);
                 *shown = None;
+                note_over(false);
                 return;
             }
         }
@@ -213,7 +354,9 @@ define_class!(
         #[unsafe(method(provider:performAnswerCallAction:))]
         fn answer(&self, _: &CXProvider, action: &CXAnswerCallAction) {
             let first = shown().as_mut().is_some_and(|call| !std::mem::replace(&mut call.answered, true));
-            if first {
+            // Otherwise it is answered as soon as it has arrived.
+            let arrived = shown().as_ref().is_some_and(|call| !call.call_id.is_empty());
+            if first && arrived {
                 off_main("answer", crate::host::accept_incoming_call);
             }
             // SAFETY: a whole object, once.
@@ -222,8 +365,13 @@ define_class!(
 
         #[unsafe(method(provider:performEndCallAction:))]
         fn end(&self, _: &CXProvider, action: &CXEndCallAction) {
-            if shown().take().is_some() {
-                off_main("end", crate::host::end_call);
+            let ended = shown().take();
+            if let Some(call) = ended {
+                let arrived = !call.call_id.is_empty();
+                note_over(!arrived);
+                if arrived {
+                    off_main("end", crate::host::end_call);
+                }
             }
             // SAFETY: a whole object, once.
             unsafe { action.fulfill() };

@@ -16,7 +16,7 @@ use serde_json::{Value, json};
 use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-/// An iPhone's address: `apple:<token for notices>:<token for calls>`, either of them may be empty.
+/// An iPhone has two addresses: `apple:notice:<token>` and `apple:call:<token>`.
 pub(crate) const APPLE: &str = "apple:";
 /// Apple refuses a pass that is older than an hour, and one that changes more than every 20 minutes.
 const PASS_LASTS: Duration = Duration::from_secs(40 * 60);
@@ -58,19 +58,20 @@ impl Apple {
 
     /// `None` when there is nothing to send to this phone. `GONE` for every way in which Apple says
     /// that the address is dead.
-    pub async fn send(&self, tokens: &str, what: What) -> Option<reqwest::Result<StatusCode>> {
-        let (notices, calls) = tokens.split_once(':').unwrap_or((tokens, ""));
-        let (token, kind, topic, lasts, body) = match what {
-            What::Quiet => return None,
-            What::Message => {
-                let words = json!({ "alert": { "loc-key": "new_message" }, "sound": "default" });
-                (notices, "alert", self.app.clone(), MESSAGE_TTL_SECS, json!({ "aps": words }))
+    pub async fn send(&self, address: &str, what: What) -> Option<reqwest::Result<StatusCode>> {
+        let (token, kind, topic, lasts, body) = match (address.split_once(':')?, what) {
+            (("notice", token), What::Message) => {
+                // "content-available": the app may also run for a moment, and get the message.
+                let words = json!({
+                    "alert": { "loc-key": "new_message" }, "sound": "default", "content-available": 1,
+                });
+                (token, "alert", self.app.clone(), MESSAGE_TTL_SECS, json!({ "aps": words }))
             }
-            What::Call => (calls, "voip", format!("{}.voip", self.app), CALL_TTL_SECS, json!({ "aps": {} })),
+            (("call", token), What::Call) => {
+                (token, "voip", format!("{}.voip", self.app), CALL_TTL_SECS, json!({ "aps": {} }))
+            }
+            _ => return None,
         };
-        if token.is_empty() {
-            return None;
-        }
         let mut url = self.url.clone();
         url.set_path(&format!("{}{token}", self.url.path()));
         let until = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs() + lasts;

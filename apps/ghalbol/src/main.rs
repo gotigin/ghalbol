@@ -133,6 +133,8 @@ fn main() {
     load_env_once();
     // The copy that runs already has come to the front and has the link.
     if host::is_first_copy(&host::default_app_namespace(), link_argument().as_deref()) {
+        #[cfg(target_os = "ios")]
+        host::when_woken(app_ask_password::open_account_when_woken);
         start::MAKEPAD();
     }
 }

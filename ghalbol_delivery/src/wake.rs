@@ -156,7 +156,7 @@ impl Wake {
         };
         for address in addresses {
             let answer = match (address.strip_prefix(APPLE), &self.apple, &self.web) {
-                (Some(tokens), Some(apple), _) => match apple.send(tokens, what).await {
+                (Some(address), Some(apple), _) => match apple.send(address, what).await {
                     Some(answer) => answer,
                     None => continue,
                 },

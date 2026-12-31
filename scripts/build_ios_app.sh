@@ -56,6 +56,16 @@ cp "$(cargo_target_dir)/$TARGET/$PROFILE/ghalbol-app" "$APP/ghalbol-app"
 makepad_copy_desktop_resources "$APP/makepad"
 cp "$ROOT/scripts/ios/PrivacyInfo.xcprivacy" "$APP/"
 printf 'APPL????' >"$APP/PkgInfo"
+# The words of the notice that Apple's push service brings: iOS shows it without asking the app.
+for file in "$ROOT"/ghalbol_core/translations/*.tsv; do
+  language="$(basename "$file" .tsv)"
+  words="$(sed -n "s/^notify_new_message$(printf '\t')//p" "$file")"
+  [[ "$language" == zh ]] && language=zh-Hans
+  [[ -n "$words" ]] || continue
+  mkdir -p "$APP/$language.lproj"
+  printf '"new_message" = "%s";\n' "$words" >"$APP/$language.lproj/Localizable.strings"
+done
+plutil -lint -s "$APP"/*.lproj/Localizable.strings
 sed -e "s/@APP_ID@/$APP_ID/" -e "s/@LABEL@/$LABEL/" -e "s/@VERSION@/$VERSION/" -e "s/@BUILD@/$BUILD/" \
   -e "s/@OLDEST@/$IPHONEOS_DEPLOYMENT_TARGET/" -e "s/@PLATFORM@/$PLATFORM/" \
   "$ROOT/scripts/ios/Info.plist" >"$APP/Info.plist"

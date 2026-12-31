@@ -72,8 +72,8 @@ pub struct HealthMetrics {
     pub oldest_pending_age_secs: i64,
 }
 
-/// Phones of one identity that are woken.
-const MAX_WAKE_ADDRESSES: i64 = 4;
+/// Of one identity. An iPhone has two, for notices and for calls.
+const MAX_WAKE_ADDRESSES: i64 = 8;
 
 pub struct MailboxStore {
     conn: Mutex<Connection>,
@@ -1029,13 +1029,13 @@ mod tests {
         store.forget_wake_address("phone").unwrap();
         assert!(store.wake_addresses("b").unwrap().is_empty());
 
-        for n in 0..6 {
+        for n in 0..10 {
             store.keep_wake_address("a", &format!("phone{n}")).unwrap();
         }
         assert_eq!(store.wake_addresses("a").unwrap().len(), MAX_WAKE_ADDRESSES as usize);
         assert_eq!(store.purge_wake_addresses(std::time::Duration::from_secs(60)).unwrap(), 0);
         std::thread::sleep(std::time::Duration::from_millis(5));
-        assert_eq!(store.purge_wake_addresses(std::time::Duration::ZERO).unwrap(), 4);
+        assert_eq!(store.purge_wake_addresses(std::time::Duration::ZERO).unwrap(), 8);
     }
 
     #[test]

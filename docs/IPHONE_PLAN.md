@@ -1,6 +1,6 @@
 # GhalBol for iPhone: the plan
 
-**Status, 2026-12-30:** started. GhalBol builds on GitHub's Macs and starts in Apple's simulator with its first page. A new account can be created there. Nothing has run on a real iPhone. Not published, and not in Apple's program yet. To go on with the work, begin at [Where the work stands](#where-the-work-stands).
+**Status, 2026-12-31:** in progress. GhalBol runs in Apple's simulator: new account, invitation, messages both ways. The wake-up through Apple is written. Nothing has run on a real iPhone. Not published, and not in Apple's program yet. To go on with the work, begin at [Where the work stands](#where-the-work-stands).
 
 This page keeps three things apart: what is **decided**, what is a **fact** (with where it comes from), and what is **not tried**. Facts from the web were looked up on 2026-12-29. Apple and GitHub change their rules, so look again before relying on one.
 
@@ -12,12 +12,12 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 
 - The app builds for the simulator, and the type check for a real iPhone passed on GitHub's Mac (last at commit `b302563`; it runs only after the simulator test has passed).
 - It starts, draws its first page correctly, and its buttons answer a tap (commit `a628d20`, run 52806612878, third attempt).
+- One iPhone opens the other's invitation link, and messages go both ways, with their ticks, light and dark (run 52916578513).
 - The other parts are written but have not run; see [What is written](#what-is-written).
 
 **Not done**
 
-- Untried in the simulator: messages, files, calls. Contacts and Settings open and look right, light and dark (run 52910026052).
-- Opening a link in the running app did nothing in that run: iOS hands the link over after the app is in front, and GhalBol looked for it only at that moment. It now looks on every round of its clock (`app_chat.rs`); the next run shows whether that was all.
+- Untried in the simulator: files, calls, most of the settings.
 - What is under [What is still missing](#what-is-still-missing), the wake-up above all.
 
 **The black page (solved)**
@@ -38,7 +38,7 @@ On a slow page a short tap counted as a long one, so a field got no keyboard: a 
 
 **The next three steps**
 
-1. **The test up to the messages:** the list of chats, invitation, link, messages both ways. Run 52866533714 made an account, answered the question about notices, opened the list of chats and the invitation and copied its link. Two simulated iPhones at once turned out to be too much for such a small Mac (17 minutes for the second to start, run 52893426540). The test now uses one simulated iPhone with two copies of the app, each with its own account; the copy that isn't in front is asleep, so this also tries the way over the mailbox.
+1. **The wake-up through Apple:** written for the app and the message server ([below](#the-wake-up-through-apple)). The test sends a signal for a message with `simctl push`. Signals for calls can't be played in the simulator.
 2. **Every other page:** look at every picture, light and dark, and fix what it shows. Then add files and settings.
 3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
 
@@ -119,7 +119,7 @@ Read in the source of the version we pin, `1f60033e` (`platform/src/os/apple/`, 
 
 | Part | Needed |
 | --- | --- |
-| Wake-up signal | A way through Apple's servers, in the app and in `ghalbol_delivery` (below) |
+| Wake-up signal | Written ([below](#the-wake-up-through-apple)); the live server and Apple's key are missing |
 | Devices in the same Wi-Fi | The person's permission, and either Apple's entitlement for our own search (`mdns-sd`) or Apple's search (Bonjour) |
 | Receiving pictures and files from other apps | An extension of its own in the app |
 | Copy of the account | The account file works. iOS also copies an app's files into the person's device backup: they are encrypted, but what belongs there has to be decided |
@@ -127,15 +127,25 @@ Read in the source of the version we pin, `1f60033e` (`platform/src/os/apple/`, 
 | Words | Some texts say "fingerprint" where the phone has Face ID |
 | Website | App Store link and the file that lets invitations open the app ([WEB_SITE.md](WEB_SITE.md)) |
 
-## The wake-up through Apple: a plan
+## The wake-up through Apple
 
-Nothing of this is built, and a change on the live server needs its own go-ahead. Our wake-up signal is **empty** on purpose, and Android tells a call from a message by how long the signal is good for. On iPhone a call signal must lead to Apple's call screen, so calls and messages need two separate signals. What Apple can learn from that has to be written down, as it is for Google.
+Written, and off on the live server: that change needs its own go-ahead. Our signal for Android is **empty**. Apple's cannot be, because iOS wakes a closed app only for something it can show at once, so calls and messages have separate signals.
 
-- **Call:** a PushKit signal. The app must show Apple's call page at once, before it knows who calls: it rings with "GhalBol", asks our server, and puts in the name, or ends the ringing when nobody calls any more.
-- **Message:** a notice with fixed words ("New message") that carries nothing else. iOS shows it also when the app was closed by hand. An empty silent signal is not enough: iOS delivers those when it likes.
-- **What Apple learns:** that this device got a signal from GhalBol, when, and whether it was for a call or a message. No name, no text, no key of a person.
-- **On the server:** a second kind of address next to Google's, and a signing key from Apple's program. The key stays on the server like the one for Google.
-- **Still open:** what a locked account shows, since then the app cannot know the name.
+- **Call:** a PushKit signal (`ios_wake.rs`). The app must show Apple's call page at once, before it knows who calls (`ios_calls.rs`). It rings with "GhalBol", asks our server, and puts in the name. If the account is closed it says "Open GhalBol"; whoever answers then is connected as soon as the account is open. Without a call the ringing ends 12 seconds after the last signal; the caller's app asks for one every 5 seconds. A signal that arrives just after a call shows the page only for a moment.
+- **Message:** a notice with the fixed words "New message" in the language of the iPhone, from `Localizable.strings` in the app. iOS shows it also when the app was closed by hand. Where iOS lets the app run for a moment, the app gets the message and puts its own notice, with the name, in that place.
+- **No notice for what is no new message:** status, edits, reactions, deletions. The app marks these with `quiet` when it hands them to the mailbox. This is one thing more that our server learns.
+- **What Apple learns:** that this device got a signal from GhalBol, when, and whether it was for a call or a message. No name, no text, no key of a person. This has to be in the privacy policy before the app is published.
+- **On the server:** `GHALBOL_DELIVERY_APPLE_KEY_FILE`, `_KEY_ID`, `_TEAM` ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)). Without them nothing changes there. The key comes from Apple's program and stays on the server.
+- **Known limit:** the server doesn't know which chats are muted or blocked. If iOS doesn't let the app run, "New message" also appears for those.
+- **Opening the account:** the key that opens it without a password is readable while the iPhone is locked, but not before it was unlocked once after a start, and not on another device.
+- **Not tried:** all of it with Apple's real service. It needs the membership and a real iPhone.
+
+## Words that Apple doesn't want
+
+Apple's rule [2.3.10](https://developer.apple.com/app-store/review/guidelines/) forbids the names, icons and pictures of other mobile platforms and other app stores, in the app and on its store page.
+
+- **In the app:** the texts with "Google" are about the copy in the Google backup, which iPhone doesn't show. No other text in the app names Android or Google Play.
+- **On the store page:** its texts and pictures must not say "Android" or "Google Play". Instead of "works with Android" write "with friends on other phones and computers". Pictures come from the iPhone.
 
 ## Not tried
 

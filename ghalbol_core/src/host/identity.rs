@@ -772,6 +772,13 @@ pub fn take_install_invite() -> Option<String> {
     None
 }
 
+/// iPhone, before the app starts: how to open the account when a wake-up signal comes and it is
+/// closed. True if it is open then.
+#[cfg(target_os = "ios")]
+pub fn when_woken(open_account: fn() -> bool) {
+    crate::ios_wake::at_start(open_account);
+}
+
 /// Desktop, before anything else: false when this account is open in a running copy already.
 /// That copy came to the front and has `link`, so this one must end.
 pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {
@@ -779,7 +786,7 @@ pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {
     {
         crate::one_copy::is_first(app_namespace, link)
     }
-    // iOS never starts a second one.
+    // iOS never starts a second one. It may start this one for a call, without a window.
     #[cfg(target_os = "ios")]
     crate::ios_app::hear_links();
     #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]

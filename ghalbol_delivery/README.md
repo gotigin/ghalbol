@@ -55,6 +55,7 @@ ghalbol-delivery import-mailbox --in mailbox-export.tar.zst --replace
 | `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS` | `30` |
 | `GHALBOL_DELIVERY_MAX_HELD_BYTES` | `134217728` (128 MiB) for messages on their way, all devices together |
 | `GHALBOL_DELIVERY_WAKE_URL` | unset: no wake-up signals for paused phones. Production: `https://fcm.googleapis.com/fcm/send/` ([docs](../docs/GHALBOL_DELIVERY.md#waking-a-paused-phone)). The server then makes `wake.key` in its data folder and needs to reach that address |
+| `GHALBOL_DELIVERY_APPLE_KEY_FILE`, `_APPLE_KEY_ID`, `_APPLE_TEAM` | unset: no wake-up signals for iPhones ([docs](../docs/IPHONE_PLAN.md#the-wake-up-through-apple)) |
 
 SIGTERM and Ctrl-C stop new work, close mailbox sockets, stop the TTL sweeper, checkpoint SQLite, and then exit.
 

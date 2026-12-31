@@ -68,6 +68,8 @@ impl Desktop {
         let content = UNMutableNotificationContent::new();
         content.setTitle(&NSString::from_str(&notice.title(count)));
         content.setBody(&NSString::from_str(&notice.body()));
+        #[cfg(target_os = "ios")]
+        let sound = if crate::ios_wake::rang_lately() { Sound::Silent } else { sound };
         // The ring of a call is ours (`call_tones`).
         if sound == Sound::Heard && notice.kind != Kind::Call {
             content.setSound(Some(&UNNotificationSound::defaultSound()));
@@ -89,6 +91,8 @@ impl Desktop {
             }
         });
         center.addNotificationRequest_withCompletionHandler(&request, Some(&done));
+        #[cfg(target_os = "ios")]
+        crate::ios_wake::take_plain_notice_away();
         Ok(())
     }
 
@@ -149,9 +153,13 @@ define_class!(
         fn will_present(
             &self,
             _center: &UNUserNotificationCenter,
-            _notice: &UNNotification,
+            notice: &UNNotification,
             answer: &DynBlock<dyn Fn(UNNotificationPresentationOptions)>,
         ) {
+            // One of the push service: the app runs, and shows its own.
+            if !notice.request().identifier().to_string().starts_with(NAME) {
+                return answer.call((UNNotificationPresentationOptions::empty(),));
+            }
             answer.call((UNNotificationPresentationOptions::Banner
                 | UNNotificationPresentationOptions::List
                 | UNNotificationPresentationOptions::Sound,));

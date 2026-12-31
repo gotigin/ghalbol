@@ -22,7 +22,7 @@ use objc2_ui_kit::{
 };
 use objc2_user_notifications::{UNAuthorizationStatus, UNNotificationSettings, UNUserNotificationCenter};
 
-fn on_main(work: impl FnOnce(MainThreadMarker) + Send + 'static) {
+pub(crate) fn on_main(work: impl FnOnce(MainThreadMarker) + Send + 'static) {
     DispatchQueue::main().exec_async(move || {
         if let Some(main) = MainThreadMarker::new() {
             work(main);

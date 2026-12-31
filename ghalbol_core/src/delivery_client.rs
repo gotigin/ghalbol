@@ -266,7 +266,7 @@ pub async fn connect_and_auth(
             .get("features")
             .and_then(Value::as_array)
             .is_some_and(|f| f.iter().any(|name| name == "inbox.drop")),
-        wake_key: ready.get("wake_key").and_then(Value::as_str).map(String::from),
+        wakes_by: crate::wake::WakesBy::of(&ready),
         way,
         cancel,
     })
@@ -299,8 +299,8 @@ pub struct DeliverySession {
     pub quota: Value,
     /// The server knows `inbox.drop`.
     pub can_drop: bool,
-    /// The server can wake a paused phone, with this key ([`crate::wake`]).
-    pub(crate) wake_key: Option<String>,
+    /// The server can wake paused phones ([`crate::wake`]).
+    pub(crate) wakes_by: crate::wake::WakesBy,
     way: Way,
     cancel: Option<&'static AtomicBool>,
 }
@@ -338,6 +338,10 @@ impl DeliverySession {
             "op_nonce_hex": op_nonce_hex,
             "signature_hex": hex::encode(sig),
         });
+        // The mailbox gets to know this much, so that an iPhone shows no "New message" for it.
+        if !crate::chat_about::is_message(about) {
+            frame["quiet"] = json!(true);
+        }
         if let Some(ttl) = ttl_secs {
             frame["ttl_secs"] = json!(ttl);
         }
@@ -485,6 +489,7 @@ impl DeliverySession {
             "envelope": envelope,
             "op_nonce_hex": op_nonce_hex,
             "signature_hex": hex::encode(sig),
+            "quiet": true,
         });
         self.write
             .send(Message::Text(frame.to_string().into()))
@@ -536,6 +541,7 @@ impl DeliverySession {
             "envelope": envelope,
             "op_nonce_hex": op_nonce_hex,
             "signature_hex": hex::encode(sig),
+            "quiet": true,
         });
         if let Some(ttl) = ttl_secs {
             frame["ttl_secs"] = json!(ttl);

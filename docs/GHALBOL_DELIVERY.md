@@ -346,12 +346,14 @@ Phones pause apps to save battery, vivo one second after the screen goes dark. T
 
 - **The signal is empty.** Google learns that a device got a signal from us, and when. It gets no text, no name, no sender and no key of a person. A signal for a call is good for 30 seconds, one for a message for a day. The app wakes up and gets the message or the call the usual way.
 - **Only when it is needed.** For a message the server first waits 3 seconds. If the app has taken it by then, there is no signal. One signal serves all messages that wait, and the next comes 15 seconds later at the earliest. For a call there is no time to wait: the caller's app asks the server, which signals at once, at most every 4 seconds. As long as the call has not arrived, the caller's app asks again every 5 seconds, for 30 seconds.
-- **The address** of a phone is given by Google to the app and by the app to the server, which keeps it with the identity: at most four phones, until Google says it is no longer valid or 60 days after the app was last connected. At log out the app has Google cancel it.
+- **The address** of a phone is given by Google to the app and by the app to the server, which keeps it with the identity: at most eight addresses, until Google says it is no longer valid or 60 days after the app was last connected. At log out the app has Google cancel it.
 - **No Google library and no Firebase project.** The app asks Google Play services directly (`GhalbolWake.java`), as open-source push clients do, and the server uses Google's web push address with a signing key of its own (RFC 8030, RFC 8292). The key is made at the first start, `wake.key` in the data folder. If it is lost, the apps ask for new addresses by themselves.
 - **Phones without Google Play services** get no address and work as before: the app tells the person which battery setting to change ([PRODUCTION_RELEASE.md](PRODUCTION_RELEASE.md)).
 - **If the process has ended**, the signal starts a new one. The identity is locked then. For a message it shows the notice that asks for the password. For a call the phone rings ([PRODUCTION_RELEASE.md](PRODUCTION_RELEASE.md)): the app tells the two apart by how long the signal was good for, which Android hands over with it (`google.ttl`). Without that value it counts as a message. Where the person chose not to be asked on the device ([IDENTITY.md](IDENTITY.md)), it opens the account and fetches what waits.
 
-The server sends signals only if `GHALBOL_DELIVERY_WAKE_URL` is set. Wire: [GHALBOL_DELIVERY_WIRE_V1.md](GHALBOL_DELIVERY_WIRE_V1.md).
+**iPhones** get their signals from Apple, which wants something to show at once: a call page for a call, a notice with fixed words for a message ([IPHONE_PLAN.md](IPHONE_PLAN.md#the-wake-up-through-apple)). Apple learns that a device got a signal, when, and which of the two. An iPhone has two addresses, `apple:notice:…` and `apple:call:…`, so an identity can have eight in all. An upload that is no new message (`quiet`, or kept for a day at most) gives no signal to an iPhone.
+
+The server sends signals to Android phones only if `GHALBOL_DELIVERY_WAKE_URL` is set, and to iPhones only if `GHALBOL_DELIVERY_APPLE_KEY_FILE` is. Wire: [GHALBOL_DELIVERY_WIRE_V1.md](GHALBOL_DELIVERY_WIRE_V1.md).
 
 ---
 

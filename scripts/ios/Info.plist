@@ -76,6 +76,7 @@
 	<array>
 		<string>audio</string>
 		<string>voip</string>
+		<string>remote-notification</string>
 	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>GhalBol opens your account with Face ID instead of the password, if you want that.</string>

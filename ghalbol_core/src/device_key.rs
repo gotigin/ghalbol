@@ -295,7 +295,9 @@ mod apple {
     use chacha20poly1305::aead::rand_core::RngCore;
     use chacha20poly1305::aead::{Aead, KeyInit, OsRng, Payload};
     use chacha20poly1305::{XChaCha20Poly1305, XNonce};
-    use security_framework::passwords::{delete_generic_password, get_generic_password, set_generic_password};
+    #[cfg(not(target_os = "ios"))]
+    use security_framework::passwords::set_generic_password;
+    use security_framework::passwords::{delete_generic_password, get_generic_password};
     use zeroize::Zeroizing;
 
     const NONCE: usize = 24;
@@ -311,6 +313,19 @@ mod apple {
         XChaCha20Poly1305::new_from_slice(key).map_err(text)
     }
 
+    /// A call can wake the app while the phone is locked: readable then too, but not before the first
+    /// unlock after a start of the phone, and never on another device.
+    #[cfg(target_os = "ios")]
+    fn keep(namespace: &str, key: &[u8]) -> Result<(), String> {
+        use security_framework::access_control::{ProtectionMode, SecAccessControl};
+        use security_framework::passwords::{PasswordOptions, set_generic_password_options};
+        forget(namespace)?;
+        let when = ProtectionMode::AccessibleAfterFirstUnlockThisDeviceOnly;
+        let mut options = PasswordOptions::new_generic_password(namespace, USE);
+        options.set_access_control(SecAccessControl::create_with_protection(Some(when), 0).map_err(text)?);
+        set_generic_password_options(key, options).map_err(text)
+    }
+
     pub fn seal(namespace: &str, plain: &[u8]) -> Result<Vec<u8>, String> {
         let mut key = Zeroizing::new([0u8; 32]);
         OsRng.fill_bytes(&mut *key);
@@ -322,6 +337,9 @@ mod apple {
             .map_err(text)?;
         sealed.extend(body);
         // In place of an earlier one.
+        #[cfg(target_os = "ios")]
+        keep(namespace, &*key)?;
+        #[cfg(not(target_os = "ios"))]
         set_generic_password(namespace, USE, &*key).map_err(text)?;
         Ok(sealed)
     }

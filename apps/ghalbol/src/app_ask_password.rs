@@ -145,6 +145,15 @@ impl App {
     }
 }
 
+/// iOS started the app for a call or a message, and there may be no window. True once the account is
+/// open, on a phone where it opens without the password.
+#[cfg(target_os = "ios")]
+pub(crate) fn open_account_when_woken() -> bool {
+    let namespace = host::default_app_namespace();
+    i18n::set_lang(&host::ui_locale(&namespace).unwrap_or_else(i18n::system_code));
+    bg_jobs::open_kept_account(&namespace).is_some()
+}
+
 /// `GhalbolStart.java`: the phone was restarted, the app updated or ended by Android, and there is no
 /// window. True once the account is open, so that messages and calls arrive.
 #[cfg(target_os = "android")]

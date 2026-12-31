@@ -150,6 +150,8 @@ pub fn set_app_ui_visible(visible: bool) {
         // The call screen takes over from the notice. On a phone it rings on until the answer.
         #[cfg(target_os = "android")]
         crate::incoming_call_android::hide_notice();
+        #[cfg(target_os = "ios")]
+        crate::ios_wake::take_plain_notice_away();
         #[cfg(not(target_os = "android"))]
         platform_incoming_call_dismiss();
         if !was {

@@ -118,6 +118,13 @@ front() {
 # running <A|B>
 running() { [[ "$(xcrun simctl spawn "$PHONE" launchctl list 2>/dev/null)" == *"UIKitApplication:$(id_of "$1")["* ]]; }
 
+# out_of_chat <A|B>: the arrow beside the short key on top of a chat
+out_of_chat() {
+  local x y
+  read -r x y _ < <(phone "$1" read | grep -E '\.\.\.|…' | head -1)
+  [[ -n "$y" ]] && phone "$1" at "$((x - 76))" "$y"
+}
+
 # fill <A|B> <words in the empty field> <text>
 fill() {
   must "$1: field \"$2\"" phone "$1" click 60 "$2"
@@ -208,10 +215,18 @@ if may "B: chat with A" phone B click 60 "Message"; then
   may "B: the answer is there" phone B wait 180 "And hello back"
   picture B 8-chat
 fi
+# Apple's push service, played by the simulator: iOS shows the fixed words, and the app runs.
+echo '{"aps":{"alert":{"loc-key":"new_message"},"sound":"default","content-available":1}}' >"$OUT/push.json"
+if may "A: a signal for a message" xcrun simctl push "$PHONE" "$(id_of A)" "$OUT/push.json"; then
+  may "A: iOS shows it in words" phone B wait 15 "New message"
+  picture B 8-signal
+  sleep 5
+  grep -h "wake-up signal" "$OUT"/app-*.log || bad "A: the app has not heard the signal"
+fi
 # The other pages, one look each.
 for name in A B; do
   front "$name"
-  phone "$name" click 20 "Back" >/dev/null 2>&1
+  out_of_chat "$name"
   for page in Contacts Settings; do
     may "$name: $page" phone "$name" click 30 "$page"
     sleep 3

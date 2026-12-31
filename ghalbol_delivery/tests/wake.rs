@@ -225,7 +225,9 @@ async fn an_iphone_gets_a_notice_with_fixed_words_for_new_messages_only() {
     let mut friend = Device::sign_in(&url, person()).await;
     assert_eq!(phone.ready["wake_apple"], true);
     assert!(phone.ready.get("wake_key").is_none(), "no signals for Android here");
-    phone.send(json!({ "type": "wake.set", "address": "apple:aa11:bb22" })).await;
+    for address in ["apple:notice:aa11", "apple:call:bb22"] {
+        phone.send(json!({ "type": "wake.set", "address": address })).await;
+    }
     phone.settle().await;
 
     friend.upload(&phone.wire(), "edit", json!({ "quiet": true })).await;
@@ -239,7 +241,8 @@ async fn an_iphone_gets_a_notice_with_fixed_words_for_new_messages_only() {
     assert_eq!(signal.headers["apns-push-type"], "alert");
     assert_eq!(signal.headers["apns-topic"], "com.ghalbol");
     let body: Value = serde_json::from_str(&signal.body).unwrap();
-    assert_eq!(body, json!({ "aps": { "alert": { "loc-key": "new_message" }, "sound": "default" } }));
+    let words = json!({ "alert": { "loc-key": "new_message" }, "sound": "default", "content-available": 1 });
+    assert_eq!(body, json!({ "aps": words }), "nothing about the message");
     assert!(signal.headers["authorization"].to_str().unwrap().starts_with("bearer "));
 }
 
@@ -252,14 +255,14 @@ async fn a_call_to_an_iphone_goes_to_its_address_for_calls() {
     let call = json!({ "type": "wake.call", "recipient_wire": phone.wire() });
 
     // Notices only, and an Android phone at a server without its push service: nothing to ring.
-    for address in ["apple:aa11:", "phone"] {
+    for address in ["apple:notice:aa11", "phone"] {
         phone.send(json!({ "type": "wake.set", "address": address })).await;
     }
     phone.settle().await;
     friend.send(call.clone()).await;
     assert!(next(&mut signals, 1).await.is_none());
 
-    phone.send(json!({ "type": "wake.set", "address": "apple:aa11:gone22" })).await;
+    phone.send(json!({ "type": "wake.set", "address": "apple:call:gone22" })).await;
     phone.settle().await;
     tokio::time::sleep(Duration::from_secs(4)).await;
     friend.send(call.clone()).await;

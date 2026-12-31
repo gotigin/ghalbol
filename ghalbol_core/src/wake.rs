@@ -21,17 +21,45 @@ const LAST_SIGNAL: Duration = Duration::from_millis(30_500);
 const ASK_AGAIN_AFTER: Duration = Duration::from_secs(12 * 3600);
 
 static NEWS: Notify = Notify::const_new();
-static HERE: Mutex<Here> = Mutex::new(Here { address: None, calls: Vec::new(), dials: Vec::new() });
+static HERE: Mutex<Here> = Mutex::new(Here { addresses: Vec::new(), calls: Vec::new(), dials: Vec::new() });
 
 struct Here {
-    address: Option<String>,
+    /// An Android phone has one, an iPhone one for notices and one for calls.
+    addresses: Vec<String>,
     /// Not yet told to the mailbox.
     calls: Vec<(String, Instant)>,
     /// When the last call to somebody began, and when the last signal for it was due.
     dials: Vec<(String, Instant, Instant)>,
 }
 
+/// How a mailbox can wake phones, as it says when we sign in.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct WakesBy {
+    /// The push service of Android phones, with this key.
+    pub web_key: Option<String>,
+    /// Apple's.
+    pub apple: bool,
+}
+
+impl WakesBy {
+    pub(crate) fn of(ready: &Value) -> Self {
+        let web_key = ready["wake_key"].as_str().map(String::from);
+        Self { web_key, apple: ready["wake_apple"].as_bool().unwrap_or(false) }
+    }
+
+    pub(crate) fn any(&self) -> bool {
+        self.web_key.is_some() || self.apple
+    }
+}
+
 impl Here {
+    #[cfg(any(test, target_os = "ios"))]
+    fn keep(&mut self, kind: &str, token: &str) {
+        let kind = format!("apple:{kind}:");
+        self.addresses.retain(|a| !a.starts_with(&kind));
+        self.addresses.push(format!("{kind}{token}"));
+    }
+
     fn dial(&mut self, peer: &str, now: Instant) {
         self.dials.retain(|(who, began, _)| !same_contact_pk(who, peer) && now - *began < CALL_WAITS * 2);
         self.dials.push((peer.to_string(), now, now));
@@ -84,7 +112,7 @@ pub(crate) async fn news() {
 /// What one connection to the mailbox has been told.
 #[derive(Default)]
 pub(crate) struct Told {
-    address: Option<String>,
+    addresses: Vec<String>,
 }
 
 impl Told {
@@ -94,9 +122,9 @@ impl Told {
     }
 
     fn next_of(&mut self, here: &mut Here) -> Option<Value> {
-        if here.address.is_some() && here.address != self.address {
-            self.address = here.address.clone();
-            return Some(json!({ "type": "wake.set", "address": self.address }));
+        if let Some(new) = here.addresses.iter().find(|a| !self.addresses.contains(a)) {
+            self.addresses.push(new.clone());
+            return Some(json!({ "type": "wake.set", "address": new }));
         }
         here.calls.retain(|(_, since)| since.elapsed() < CALL_WAITS);
         let (peer, _) = here.calls.pop()?;
@@ -104,26 +132,39 @@ impl Told {
     }
 }
 
-/// Get this phone's address for signals of the mailbox with this key.
-pub(crate) fn ask_for_address(key: &str) {
+/// Get this phone's address for signals of a mailbox that can wake it.
+pub(crate) fn ask_for_address(by: &WakesBy) {
+    #[cfg(target_os = "ios")]
+    if by.apple {
+        crate::ios_wake::ask();
+    }
     #[cfg(target_os = "android")]
-    {
+    if let Some(key) = by.web_key.as_deref() {
         static ASKED: Mutex<Option<(String, Instant)>> = Mutex::new(None);
         let mut asked = ASKED.lock().unwrap_or_else(|e| e.into_inner());
-        let known = here().address.is_some();
+        let known = !here().addresses.is_empty();
         if known && asked.as_ref().is_some_and(|(k, at)| k == key && at.elapsed() < ASK_AGAIN_AFTER) {
             return;
         }
         *asked = Some((key.to_string(), Instant::now()));
         crate::incoming_call_android::ask_for_wake_address(key);
     }
-    #[cfg(not(target_os = "android"))]
-    let _ = key;
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    let _ = by;
+}
+
+/// iOS gave an address. A new one takes the place of the one with the same beginning.
+#[cfg(any(test, target_os = "ios"))]
+pub(crate) fn address_known(kind: &str, token: &str) {
+    here().keep(kind, token);
+    NEWS.notify_one();
 }
 
 /// Log out: nobody is to be woken here any more.
 pub(crate) fn forget() {
-    *here() = Here { address: None, calls: Vec::new(), dials: Vec::new() };
+    #[cfg(target_os = "ios")]
+    crate::ios_wake::forget();
+    *here() = Here { addresses: Vec::new(), calls: Vec::new(), dials: Vec::new() };
     #[cfg(target_os = "android")]
     crate::incoming_call_android::forget_wake_address();
 }
@@ -136,7 +177,7 @@ mod from_java {
     pub extern "system" fn Java_dev_makepad_android_GhalbolWake_addressKnown(_env: *mut JNIEnv, _class: jclass) {
         let address = crate::incoming_call_android::wake_address();
         crate::flow_log::info("app", format!("wake-up signal: address known={}", address.is_some()));
-        super::here().address = address;
+        super::here().addresses = address.into_iter().collect();
         super::NEWS.notify_one();
     }
 
@@ -153,17 +194,17 @@ mod tests {
 
     #[test]
     fn each_connection_hears_the_address_once_and_each_call_is_told_once() {
-        let mut here = Here { address: None, calls: Vec::new(), dials: Vec::new() };
+        let mut here = Here { addresses: Vec::new(), calls: Vec::new(), dials: Vec::new() };
         let mut told = Told::default();
         assert_eq!(told.next_of(&mut here), None);
-        here.address = Some("a1".into());
+        here.addresses = vec!["a1".into()];
         assert_eq!(told.next_of(&mut here), Some(json!({ "type": "wake.set", "address": "a1" })));
         assert_eq!(told.next_of(&mut here), None);
         here.call("peer");
         here.call("peer");
         assert_eq!(told.next_of(&mut here), Some(json!({ "type": "wake.call", "recipient_wire": "peer" })));
         assert_eq!(told.next_of(&mut here), None);
-        here.address = Some("a2".into());
+        here.addresses = vec!["a2".into()];
         assert!(told.next_of(&mut here).is_some(), "another address");
         assert!(Told::default().next_of(&mut here).is_some(), "the next connection");
         here.calls.push(("late".into(), Instant::now() - CALL_WAITS));
@@ -171,8 +212,24 @@ mod tests {
     }
 
     #[test]
+    fn an_iphone_tells_both_addresses_and_a_new_one_again() {
+        let mut here = Here { addresses: Vec::new(), calls: Vec::new(), dials: Vec::new() };
+        let mut told = Told::default();
+        here.keep("notice", "a1");
+        here.keep("call", "b1");
+        let mut next = |here: &mut Here| told.next_of(here).map(|frame| frame["address"].clone());
+        assert_eq!(next(&mut here), Some(json!("apple:notice:a1")));
+        assert_eq!(next(&mut here), Some(json!("apple:call:b1")));
+        assert_eq!(next(&mut here), None);
+        here.keep("call", "b2");
+        assert_eq!(here.addresses, ["apple:notice:a1", "apple:call:b2"]);
+        assert_eq!(next(&mut here), Some(json!("apple:call:b2")));
+        assert_eq!(next(&mut here), None);
+    }
+
+    #[test]
     fn a_call_asks_for_a_signal_every_five_seconds_and_the_next_call_at_once() {
-        let mut here = Here { address: None, calls: Vec::new(), dials: Vec::new() };
+        let mut here = Here { addresses: Vec::new(), calls: Vec::new(), dials: Vec::new() };
         let peer = "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798";
         let other = "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
         let start = Instant::now();
