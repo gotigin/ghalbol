@@ -15,7 +15,7 @@ use objc2::rc::Retained;
 use objc2::runtime::{NSObject, ProtocolObject};
 use objc2::{AnyThread, MainThreadMarker, define_class, msg_send};
 use objc2_foundation::{
-    NSArray, NSData, NSNotification, NSNotificationCenter, NSObjectProtocol, NSSet, NSString,
+    NSArray, NSData, NSError, NSNotification, NSNotificationCenter, NSObjectProtocol, NSSet, NSString,
     NSUserDefaults,
 };
 use objc2_push_kit::{
@@ -36,6 +36,7 @@ const WANTED: &str = "ghalbol.wake";
 /// Makepad tells of these by these names (`patches/makepad/ios_scene_and_links.rs.patch`).
 const ADDRESS_KNOWN: &str = "MakepadPushToken";
 const WOKEN: &str = "MakepadPush";
+const REFUSED: &str = "MakepadPushRefused";
 
 /// Opens the account without a question, if this phone does so. False: it stays closed.
 static OPEN_ACCOUNT: OnceLock<fn() -> bool> = OnceLock::new();
@@ -77,6 +78,11 @@ pub(crate) fn at_start(open_account: fn() -> bool) {
                 known("notice", &token);
             }
         });
+        hear(&NSString::from_str(REFUSED), |note| {
+            let why = note.object().and_then(|error| error.downcast::<NSError>().ok());
+            let why = why.map(|e| e.localizedDescription().to_string()).unwrap_or_default();
+            warn("app", format!("wake-up signal: iOS gives no address: {why}"));
+        });
         hear(&NSString::from_str(WOKEN), |note| {
             if let Some(done) = note.object() {
                 // SAFETY: the patch hands over iOS's block, which takes a UIBackgroundFetchResult.
@@ -112,6 +118,7 @@ pub(crate) fn forget() {
 }
 
 fn listen(main: MainThreadMarker) {
+    info("app", "wake-up signal: asking iOS for the addresses");
     UIApplication::sharedApplication(main).registerForRemoteNotifications();
     CALLS.with_borrow_mut(|calls| {
         // SAFETY: whole objects on the main thread, whose queue the registry uses; the listener stays

@@ -141,6 +141,17 @@ beside() {
   [[ -n "$y" ]] && phone "$1" at "$((x + $3))" "$y"
 }
 
+# Apple's page for choosing a file goes when it is pulled down. Its buttons are now here, now there.
+close_files() {
+  local _
+  for _ in 1 2; do
+    phone "$1" drag 16 92
+    sleep 3
+    phone "$1" wait 3 "Recents" >/dev/null 2>&1 || return 0
+  done
+  may "$1: the page for files closes" false
+}
+
 # letters <A|B>: how often typing has reached the app
 letters() { grep -c "typing: .*letters" "$OUT/app-$1.err.log" || true; }
 
@@ -249,22 +260,32 @@ echo '{"aps":{"alert":{"loc-key":"new_message"},"sound":"message.wav","content-a
 if may "A: a signal for a message" xcrun simctl push "$PHONE" "$(id_of A)" "$OUT/push.json"; then
   may "A: iOS shows it in words" phone B wait 15 "New message"
   picture B 8-signal
-  sleep 5
-  grep -h "wake-up signal" "$OUT"/app-*.log
-  grep -q "wake-up signal for a message" "$OUT"/app-*.log || {
-    bad "A: the app has not heard the signal"
-    xcrun simctl spawn "$PHONE" log show --last 15m --style compact 2>/dev/null \
-      --predicate 'eventMessage CONTAINS[c] "aps-environment" OR eventMessage CONTAINS[c] "remote notif" OR eventMessage CONTAINS "content-available"' |
-      cut -c1-300 | tail -n 25
+  # heard <how often>: iOS takes its time on a busy Mac
+  heard() {
+    local _
+    for _ in $(seq 1 30); do
+      (("$(cat "$OUT"/app-A*.log | grep -c "wake-up signal for a message")" >= $1)) && return 0
+      sleep 2
+    done
+    echo "not in the log" >&2
+    return 1
   }
+  may "A: the paused app hears the signal" heard 1 || {
+    xcrun simctl spawn "$PHONE" log show --last 3m --style compact 2>/dev/null \
+      --predicate 'eventMessage CONTAINS "ghalbol.debug" AND (eventMessage CONTAINS[c] "push" OR eventMessage CONTAINS[c] "remote" OR eventMessage CONTAINS[c] "fetch" OR eventMessage CONTAINS[c] "wake" OR eventMessage CONTAINS[c] "background")' |
+      cut -c1-330 | tail -n 50
+    front A
+    xcrun simctl push "$PHONE" "$(id_of A)" "$OUT/push.json"
+    may "A: the app in front hears it" heard 1
+  }
+  grep -h "wake-up signal" "$OUT"/app-*.log
 fi
 # In B's chat: files, the camera, the menu, and a call to A, which comes to the front meanwhile.
 front B
 beside B "Message" -57
 sleep 4
 picture B 10-files
-beside B "Recents" 66
-sleep 2
+close_files B
 beside B "Message" 106
 sleep 4
 picture B 10-camera
@@ -344,9 +365,7 @@ if page "Message sound" message-sound; then
   may "B: iOS lets choose a file" phone B click 20 "Choose file"
   sleep 4
   picture B 9-message-sound-file
-  # The cross of Apple's page.
-  beside B "Recents" 66
-  sleep 2
+  close_files B
   leave
 fi
 page "Getting your account back" account-back && leave

@@ -1,6 +1,6 @@
 iOS apps have to use scenes with the SDK after 26: a scene delegate opens the window. Links that open
 the app, the phone's address for push signals and the signals themselves are told as notifications
-("MakepadOpenURL", "MakepadPushToken", "MakepadPush"). An event before the first draw (a keyboard that
+("MakepadOpenURL", "MakepadPushToken", "MakepadPushRefused", "MakepadPush"). An event before the first draw (a keyboard that
 is connected) no longer pauses the view for good. A touch has the time at which the finger was there,
 not the time at which the app got to it. For iPhone builds only.
 
@@ -228,7 +228,7 @@ not the time at which the app got to it. For iPhone builds only.
  pub fn define_ios_app_delegate() -> *const Class {
      let superclass = class!(NSObject);
      let mut decl = ClassDecl::new("NSAppDelegate", superclass).unwrap();
-@@ -405,10 +532,31 @@
+@@ -405,10 +532,35 @@
          _: ObjcId,
          _: ObjcId,
      ) -> BOOL {
@@ -253,6 +253,10 @@ not the time at which the app got to it. For iPhone builds only.
 +        tell("MakepadPushToken", token);
 +    }
 +
++    extern "C" fn push_refused(_: &Object, _: Sel, _: ObjcId, error: ObjcId) {
++        tell("MakepadPushRefused", error);
++    }
++
 +    /// `done` has to be called in the end: with an observer, that is its task.
 +    extern "C" fn push_received(_: &Object, _: Sel, _: ObjcId, _: ObjcId, done: ObjcId) {
 +        tell("MakepadPush", done);
@@ -261,7 +265,7 @@ not the time at which the app got to it. For iPhone builds only.
      extern "C" fn application_will_enter_foreground(_: &Object, _: Sel, _: ObjcId) {
          IosApp::do_callback(crate::os::apple::ios::ios_event::IosEvent::Foreground);
      }
-@@ -455,6 +603,18 @@
+@@ -455,6 +607,22 @@
              sel!(applicationWillTerminate:),
              application_will_terminate as extern "C" fn(&Object, Sel, ObjcId),
          );
@@ -274,13 +278,17 @@ not the time at which the app got to it. For iPhone builds only.
 +            push_token as extern "C" fn(&Object, Sel, ObjcId, ObjcId),
 +        );
 +        decl.add_method(
++            sel!(application: didFailToRegisterForRemoteNotificationsWithError:),
++            push_refused as extern "C" fn(&Object, Sel, ObjcId, ObjcId),
++        );
++        decl.add_method(
 +            sel!(application: didReceiveRemoteNotification: fetchCompletionHandler:),
 +            push_received as extern "C" fn(&Object, Sel, ObjcId, ObjcId, ObjcId),
 +        );
      }
  
      return decl.register();
-@@ -549,6 +709,12 @@
+@@ -549,6 +717,12 @@
                  // majorRadius is in points, representing the radius of the touch area
                  let major_radius: f64 = msg_send![ios_touch, majorRadius];
                  let force: f64 = msg_send![ios_touch, force];
@@ -293,7 +301,7 @@ not the time at which the app got to it. For iPhone builds only.
  
                  with_ios_app(|app| {
                      app.update_touch_with_details(
-@@ -557,7 +723,10 @@
+@@ -557,7 +731,10 @@
                          state,
                          dvec2(major_radius, major_radius),
                          force,
@@ -305,7 +313,7 @@ not the time at which the app got to it. For iPhone builds only.
                  });
              }
          }
-@@ -1071,7 +1240,8 @@
+@@ -1071,7 +1248,8 @@
  
      extern "C" fn physical_keyboard_changed(_: &Object, _: Sel, _notif: ObjcId) {
          let event = try_with_ios_app(|app| app.sync_physical_keyboard_state()).flatten();

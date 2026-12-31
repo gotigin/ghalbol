@@ -42,7 +42,7 @@ The iPhone test stops at the first problem, so it has been red in every run so f
 
 **The signal in the simulator**
 
-In run 52936649607 iOS showed "New message", but told the app nothing: "No valid 'aps-environment' entitlement string found". `scripts/ios/entitlements.plist` now asks for it. A simulated iPhone reads it from the program itself (`apps/ghalbol/build.rs`), a real one from the signature, which does not exist yet.
+In run 52936649607 iOS showed "New message", but told the app nothing: "No valid 'aps-environment' entitlement string found". `scripts/ios/entitlements.plist` now asks for it. A simulated iPhone reads it from the program itself (`apps/ghalbol/build.rs`), a real one from the signature, which does not exist yet. With it that line was gone (run 52944730718), but the app still said nothing within six seconds. The test now waits a minute, tries it again with the app in front, and the app writes down when iOS refuses an address.
 
 **A page meant for Android (solved)**
 
