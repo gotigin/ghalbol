@@ -1,0 +1,38 @@
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -862,6 +862,11 @@
+ 
+     let time = unsafe { ndk_utils::call_long_method!(env, event, "getEventTime", "()J") } as i64;
+ 
++    // ACTION_CANCEL: a gesture of the system, such as Back from the edge, has taken every finger
++    // away, and nothing more is heard of them. Each one counts as lifted, far from everything, so that
++    // whatever holds it lets go and nothing is pressed. Left out, it would swallow the next tap.
++    let cancelled = action_masked == 3;
++
+     let mut touches = Vec::with_capacity(touch_count as usize);
+     for touch_index in 0..touch_count {
+         let id =
+@@ -887,7 +892,9 @@
+ 
+         touches.push(TouchPoint {
+             state: {
+-                if action_index == touch_index {
++                if cancelled {
++                    TouchState::Stop
++                } else if action_index == touch_index {
+                     match action_masked {
+                         0 | 5 => TouchState::Start,
+                         1 | 6 => TouchState::Stop,
+@@ -904,7 +911,11 @@
+             radius,
+             handled: Cell::new(Area::Empty),
+             sweep_lock: Cell::new(Area::Empty),
+-            abs: dvec2(x as f64, y as f64),
++            abs: if cancelled {
++                dvec2(-1.0e6, -1.0e6)
++            } else {
++                dvec2(x as f64, y as f64)
++            },
+             time: time as f64 / 1000.0,
+         });
+     }

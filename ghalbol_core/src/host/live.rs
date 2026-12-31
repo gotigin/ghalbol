@@ -71,8 +71,8 @@ pub fn live_stop_talking() {
     crate::live_voice::stop_talking();
 }
 
-/// How many times Android has taken the fingers away from the app without saying that they were
-/// lifted, for a gesture of its own.
+/// How many times Android has taken the fingers away from the app for a gesture of its own. For
+/// widgets that is a finger lifted far away; whoever has to tell the two apart asks this count.
 pub fn touches_lost() -> i32 {
     #[cfg(target_os = "android")]
     {
