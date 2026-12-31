@@ -39,6 +39,7 @@ Local addresses and plain IP addresses (development servers) never leave way 1.
 - While another way is looked for, the usual one is tried again: on a weak line it often works first. Starting it does not hold anything up: whoever waits for a connection is told when Tor is ready.
 - An entrance that makes no progress for 25 seconds (12 if nothing answers at all) is given up for the next one; meek gets 2 minutes, because it is slow: its first start takes some minutes, later ones seconds. Its first answer alone often takes 7 to 11 s, so Arti's fixed limits for it (5 and 10 s) last three times as long there (`tor.rs`, `Clock`). Each entrance also has its own `state` folder: Arti learns how fast circuits usually are, and what it learned on a direct way is too short for meek. The entrance that worked is tried first the next time. The last WebTunnel entrances are kept on the device (`tor/entrances` in the app's own folder) for when the list of them is blocked too.
 - An entrance can stop working while it is in use. After two connections in a row without any answer, Tor is asked for the two neutral places. If neither answers within 15 s (meek: 40 s), but one does without Tor, the entrance is given up, the search starts again at once, and our servers move over to the new entrance. After a change of network the same question is asked at once, and Tor starts again with the entrance it had, if it is needed there.
+- Tor keeps one path for about 10 minutes. If its last relay does not get through to our server, the same connection is tried at once on up to two other paths, and later connections to that server take the new one.
 - After a failed start Tor rests for 30 s, then twice as long each time up to 8 minutes, or until the network changes.
 - Tor ends 5 minutes after its last use.
 - Texts have a connection of their own (`blocking_upload_texts`). Through Tor it stays open for 40 s after a text, because opening one takes seconds there, by meek more than ten.
@@ -118,6 +119,7 @@ Private test internet, 2026-12-31, for 1.4.0:
 | Block begins while the app runs | Messages go on after 38 s, none lost |
 | Block ends, also during a call through Tor | Back to way 1, the call goes on, no message lost |
 | Only the mailbox blocked | First message after 37 s |
+| 5 of 7 last relays don't get through to our server any more | Messages go on without a stop (before: only after about 10 minutes) |
 | From one blocked network into another | Messages go on after 17 s |
 | From a blocked network into a free one | Way 1 at once |
 

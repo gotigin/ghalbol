@@ -51,6 +51,8 @@ const STILL_WORKS: Duration = Duration::from_secs(15);
 const STILL_WORKS_MEEK: Duration = Duration::from_secs(40);
 /// Our server itself did not answer so many times, asked from different places: it is down.
 const DOWN: u32 = 2;
+/// So many paths are tried for one connection when the last relay says that it did not get through.
+const PATHS_AT_ONCE: u32 = 3;
 const IS_DOWN: &str = "our server does not answer there either, so it is down";
 
 /// Arti's limits for the first answer of an entrance, 5 and 10 seconds, can't be set. The one of
@@ -332,7 +334,7 @@ async fn start(
     // With a list from last time that is no proof yet: nothing may have been asked.
     let (silent, said) = (AtomicU32::new(0), AtomicU32::new(0));
     let proof = async {
-        let mut from = client.clone();
+        let (mut from, mut refused) = (client.clone(), 0);
         loop {
             match from.connect((goal.0.as_str(), goal.1)).await {
                 Ok(_) => return true,
@@ -344,7 +346,14 @@ async fn start(
                     // The next question leaves Tor at another place.
                     from = client.isolated_client();
                 }
-                Err(e) if beyond_tor(e.kind()) => return true,
+                Err(e) if beyond_tor(e.kind()) => {
+                    // Perhaps only this last relay does not get through.
+                    refused += 1;
+                    if refused >= PATHS_AT_ONCE {
+                        return true;
+                    }
+                    from = client.isolated_client();
+                }
                 Err(_) => tokio::time::sleep(Duration::from_secs(1)).await,
             }
         }
@@ -448,17 +457,42 @@ async fn config(dir: &Path, disguise: Option<Disguise>) -> Result<TorClientConfi
     config.build().map_err(|e| e.to_string())
 }
 
+/// Tor keeps a path for many minutes. When its last relay does not get through to our server, every
+/// further connection fails the same way, so the next one takes another path.
+struct Paths {
+    client: Client,
+    by_host: Mutex<BTreeMap<String, Client>>,
+}
+
+impl Paths {
+    async fn connect(&self, host: &str, port: u16) -> arti_client::Result<arti_client::DataStream> {
+        let by_host = || self.by_host.lock().unwrap_or_else(|e| e.into_inner());
+        let mut tried = 0;
+        loop {
+            let client = by_host().get(host).unwrap_or(&self.client).clone();
+            let got = client.connect((host, port)).await;
+            let Err(e) = &got else { return got };
+            by_host().insert(host.to_string(), self.client.isolated_client());
+            tried += 1;
+            if tried >= PATHS_AT_ONCE || !answered(e.kind()) {
+                return got;
+            }
+        }
+    }
+}
+
 async fn open_door(client: Client) -> std::io::Result<SocketAddr> {
     let (listener, addr) = socks_door::open().await?;
+    let paths = Arc::new(Paths { client, by_host: Mutex::default() });
     tokio::spawn(async move {
         while let Ok((tcp, _)) = listener.accept().await {
-            let client = client.clone();
+            let paths = paths.clone();
             tokio::spawn(async move {
                 let Ok(asked) = socks_door::hear(tcp).await else { return };
                 if asked.user != KEY.0.as_bytes() || asked.password != KEY.1.as_bytes() {
                     return asked.reject().await;
                 }
-                match client.connect((asked.host.as_str(), asked.port)).await {
+                match paths.connect(&asked.host, asked.port).await {
                     Ok(mut there) => {
                         UNANSWERED.store(0, Ordering::Relaxed);
                         if let Ok(mut here) = asked.accept().await {

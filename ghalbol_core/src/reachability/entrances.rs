@@ -72,7 +72,10 @@ fn fetch_webtunnel() -> Vec<String> {
             Ok(_) => {}
             Err(e) => {
                 native_log::info("reachability", format!("list of entrances: {e}"));
-                break;
+                // Without the entrances of last time it is worth a second question.
+                if kept.as_ref().is_some_and(|kept| kept.exists()) {
+                    break;
+                }
             }
         }
     }
