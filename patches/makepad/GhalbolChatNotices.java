@@ -50,7 +50,8 @@ final class GhalbolChatNotices {
                         CHANNEL,
                         "GhalBol",
                         old == null ? NotificationManager.IMPORTANCE_HIGH : old.getImportance());
-        channel.enableVibration(true);
+        // Whoever took the sound away wants it quiet.
+        channel.enableVibration(old == null || old.getSound() != null);
         if (old == null) {
             channel.setSound(
                     Settings.System.DEFAULT_NOTIFICATION_URI,
