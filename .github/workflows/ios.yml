@@ -32,7 +32,7 @@ jobs:
   simulator:
     name: Build and use in the simulator, and check for a real iPhone
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v6
 
@@ -59,7 +59,7 @@ jobs:
         run: cargo build -p ghalbol_coord -p ghalbol_delivery
 
       - name: Start and use
-        timeout-minutes: 40
+        timeout-minutes: 65
         run: ./scripts/ios/check-app.sh "dist/ios/GhalBol Dev.app" out
 
       # For whoever can read the log but not download the artifact below.

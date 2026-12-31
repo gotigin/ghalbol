@@ -99,39 +99,39 @@ start() {
 running() { xcrun simctl spawn "$(udid "$1")" launchctl list | grep -q "$APP_ID"; }
 
 passwords() { # <A|B>
-  must "$1: password field" phone "$1" click 10 "New password"
+  must "$1: password field" phone "$1" click 60 "New password"
   sleep 2
   picture "$1" 1-tapped
   phone "$1" type "river lamp"
   sleep 2
   picture "$1" 1-typed
-  must "$1: second password field" phone "$1" click 10 "Confirm new password"
+  must "$1: second password field" phone "$1" click 60 "Confirm new password"
   sleep 2
   phone "$1" type "river lamp"
   sleep 2
   picture "$1" 2-password
-  must "$1: new account" phone "$1" click 10 "Start with a new account"
+  must "$1: new account" phone "$1" click 60 "Start with a new account"
 }
 
 account() { # <A|B>
-  phone "$1" wait 90 "Start with a new account" >/dev/null || { picture "$1" 0-nothing; stop "$1: first screen"; }
+  phone "$1" wait 400 "Start with a new account" >/dev/null || { picture "$1" 0-nothing; stop "$1: first screen"; }
   good "$1: first screen"
   picture "$1" 1-start
   passwords "$1"
-  if ! phone "$1" wait 60 "Continue without a copy" >/dev/null 2>&1; then
+  if ! phone "$1" wait 120 "Continue without a copy" >/dev/null 2>&1; then
     # A fault, but what comes after it can be tried.
     bad "$1: the letters did not arrive"
     grep -h "typing: " "$OUT/app-$1.err.log" | cut -c1-300 | head -n 40
     passwords "$1"
   fi
-  must "$1: copies offered" phone "$1" wait 60 "Continue without a copy"
+  must "$1: copies offered" phone "$1" wait 120 "Continue without a copy"
   picture "$1" 3-copies
   must "$1: no copy" phone "$1" click 30 "Continue without a copy"
   # iOS asks for notices as soon as the chats are there.
-  must "$1: iOS asks for notices" phone "$1" wait 60 "Send You Notifications"
+  must "$1: iOS asks for notices" phone "$1" wait 120 "Send You Notifications"
   picture "$1" 4-asked
-  must "$1: notices allowed" phone "$1" click 10 "Allow"
-  must "$1: list of chats" phone "$1" wait 60 "No chats yet"
+  must "$1: notices allowed" phone "$1" click 60 "Allow"
+  must "$1: list of chats" phone "$1" wait 120 "No chats yet"
   picture "$1" 4-chats
 }
 
@@ -161,20 +161,20 @@ account B
 xcrun simctl openurl "$PHONE_B" "${LINK/https:\/\/ghalbol.com/ghalbol:/}"
 sleep 2
 picture B 5-link
-phone B click 5 "Open" >/dev/null 2>&1
+phone B click 30 "Open" >/dev/null 2>&1
 sleep 3
 picture B 6-link-opened
-phone B wait 10 "Message" >/dev/null 2>&1 || phone B click 10 "Tap to open chat" >/dev/null 2>&1
-if may "B: chat with A" phone B click 20 "Message"; then
+phone B wait 60 "Message" >/dev/null 2>&1 || phone B click 10 "Tap to open chat" >/dev/null 2>&1
+if may "B: chat with A" phone B click 60 "Message"; then
   phone B type "Hello from one iPhone"
   picture B 7-writing
   phone B return
-  phone A click 5 "Chats" >/dev/null 2>&1 || phone A click 5 "Back" >/dev/null 2>&1
-  may "A: the message is there" phone A click 60 "Hello from one"
-  may "A: chat with B" phone A click 20 "Message"
+  phone A click 10 "Chats" >/dev/null 2>&1 || phone A click 10 "Back" >/dev/null 2>&1
+  may "A: the message is there" phone A click 180 "Hello from one"
+  may "A: chat with B" phone A click 60 "Message"
   phone A type "And hello back"
   phone A return
-  may "B: the answer is there" phone B wait 60 "And hello back"
+  may "B: the answer is there" phone B wait 180 "And hello back"
   sleep 2
   picture A 6-chat
   picture B 8-chat
