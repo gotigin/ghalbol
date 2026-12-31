@@ -14,7 +14,7 @@ Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (dra
 
 **Shapes missing at the first start (2026-12-31, cause not known):** now and then the first page showed its words, but not the shapes behind them (password fields, blue button), until the mouse moved. 1 in 12 to 1 in 36 starts from a new folder did so, never a start with an empty Metal cache. Metal reported no error. Two corrections in Makepad did not help and are gone: a timer that draws when the display link is silent, and painting the page again when a shape got ready after the last frame. Now the app draws everything anew 1.5, 4, 10 and 25 seconds after its start (`DRAWN_AGAIN` in `main.rs`), as the moved mouse did. `scripts/macos/check-first-start.sh` starts the app 36 times; `late` marks a start that only this made whole. With it 36 of 36 were whole, none late. That can still be chance, so look at this again when a real Mac shows it.
 
-**Start a test:** put `[mac]` into the message of the last commit and push to the branch; `[mac starts]` runs only the many first starts, `[mac package]` also builds the package. `[mac pictures]` takes the pictures for the store instead (`scripts/macos/store-pictures.sh`, with the invented people of `ghalbol_core/tests/demo_account.rs`). Then:
+**Start a test:** put one or more of these into the message of the last commit and push to the branch. `[mac]`: use the app, also in the store's sandbox, core tests, Intel. `[mac package]`: signed `.dmg` and store package, with test certificates. `[mac pictures]`: the pictures for the store (`scripts/macos/store-pictures.sh`, with the invented people of `ghalbol_core/tests/demo_account.rs`). `[mac starts]`: many first starts. Then:
 
 ```bash
 gh run list --workflow macOS --branch claude/project-thread-ps842k
@@ -26,10 +26,11 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 
 **Next steps:**
 
-1. See the version with the App Store's sandbox at work (`check-app.sh … alone`), and the store's package.
+1. Done on 2026-12-31: the version for the store works in its sandbox (one account; two would share a folder there), and its package is built and signed with a test certificate.
 2. The release run (`packages.yml`, a tag `v…`) signs the `.dmg`, has Apple check it, starts it and adds it to the draft release. It also sends the store's version to App Store Connect, where a person publishes it. It needs the environment `apple-release` in the repository's settings, open to tags `v*` only, with these secrets: `APPLE_DEVELOPER_ID_P12`, `APPLE_P12_PASSWORD`, `APPLE_API_KEY`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`, and for the store also `APPLE_DISTRIBUTION_P12`, `APPLE_MAC_INSTALLER_P12`, `APPLE_MAC_PROFILE` (what each holds: `scripts/macos/use-certificate.sh`; the profile is the `MAC_APP_STORE` one as base64). Whatever is missing is named in a warning, and the rest of the release goes on. The files stay with the owner, never in the repository. The test runs sign with certificates that only the test Mac trusts (`test-certificate.sh`), so everything but Apple's check and the upload is tried without a membership.
-3. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
-4. With a signed app: hear the chosen message sound with a notice (`mac_message_sound`), also while Focus is on. Choosing sounds is part of `check-app.sh`.
+3. The store's page: texts are in [MAC_STORE_LISTING.md](MAC_STORE_LISTING.md).
+4. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
+5. With a signed app: hear the chosen message sound with a notice (`mac_message_sound`), also while Focus is on. Choosing sounds is part of `check-app.sh`.
 
 ## What is there
 

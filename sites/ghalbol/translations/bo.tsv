@@ -30,6 +30,7 @@ feat_id_title	སྒྲིག་ཆས་རང་གི་ངོ་བོ།
 feat_id_body	སྒྲིག་འཇུག་རེ་རེས་ས་གནས་ཀྱི་གསང་རྟགས་ངོ་བོ་བཟོ། QR ཡང་ན་སྦྲེལ་ཐག་གིས་མགྲོན་འབོད་ — ཁ་པར་ཨང་གྲངས་སམ་སྤྱི་ཚོགས་ནང་འཛུལ་མེད།
 cta_google_play	Google Play
 cta_linux_dl	Linux ཕབ་ལེན།
+cta_android_dl	Android ཕབ་ལེན།
 invite_eyebrow	GhalBol · མགྲོན་འབོད།
 invite_band_title	ཐེངས་གཅིག་བཤར། དྲ་ཐོག་ཏུ་ཡོད་སྐབས་འབྲེལ།
 invite_step1	GhalBol གི་མགྲོན་འབོད་ནས་ཁྱེད་ཀྱི་ https://ghalbol.com/connect/… སྦྲེལ་ཐག་ཡང་ན་ QR མཉམ་སྤྱོད།
@@ -50,6 +51,8 @@ names_body	Gotigin ནི་ཚོང་རྟགས་ཡིན (ལག་ར�
 linux_eyebrow	ཅོག་ངོས།
 linux_title	Linux ལ་ GhalBol
 linux_lead	x86_64 ཐོན་སྐྱེད་ཐུམ་སྒྲིལ། ཡིག་ཚགས་ཕྱིར་འདོན། དེ་ནས་ ./install.sh (སྤྱོད་མཁན་རེར། ~/.local ནང་) ཡང་ན་ས་གནས་སུ་ཚོད་ལྟར་ ./run.sh འཁོར།
+android_title	Android ལ་ GhalBol
+android_lead	Google Play མེད་པའི་ཁ་པར་གྱི་ཆེད། ཕབ་ལེན་བྱས་པའི་ཡིག་ཆ་ཁ་ཕྱེ་ནས་ Android གྱིས་དྲིས་ན་སྒྲིག་འཇུག་བྱེད་དུ་ཆུག འདི་ནས་སམ་ Google Play ནས་གསར་བསྒྱུར་བྱས་ན་ཁྱེད་ཀྱི་རྩིས་ཐོ་དང་ཁ་བརྡ་རྣམས་གནས་ཡོང་།
 linux_download	Linux ཐུམ་སྒྲིལ་ཕབ་ལེན།
 invite_kicker	མགྲོན་འབོད།
 invite_h1	GhalBol ལ་ཞུགས།

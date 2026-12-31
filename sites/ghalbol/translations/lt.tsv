@@ -30,6 +30,7 @@ feat_id_title	Įrenginiui priklausanti tapatybė
 feat_id_body	Kiekvienas diegimas sukuria vietinę kriptografinę tapatybę. Kvieskite per QR arba nuorodą — be telefono numerio ir be socialinio prisijungimo.
 cta_google_play	Google Play
 cta_linux_dl	Linux atsisiuntimas
+cta_android_dl	Android atsisiuntimas
 invite_eyebrow	GhalBol · Kvietimai
 invite_band_title	Nuskaitykite kartą. Prisijunkite, kai esate tinkle.
 invite_step1	Pasidalykite nuoroda https://ghalbol.com/connect/… arba QR iš Kvietimo programoje GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin yra prekės ženklas (Kur technologija susitinka su atradimu)
 linux_eyebrow	Darbalaukis
 linux_title	GhalBol skirtas Linux
 linux_lead	x86_64 gamybos paketas. Išpakuokite archyvą ir paleiskite ./install.sh (vienam naudotojui, į ~/.local) arba ./run.sh, kad išbandytumėte vietoje.
+android_title	GhalBol skirtas Android
+android_lead	Telefonams be „Google Play“. Atverkite atsisiųstą failą ir leiskite įdiegti, jei Android paklaus. Atnaujinus iš čia arba iš „Google Play“, jūsų paskyra ir pokalbiai išlieka.
 linux_download	Atsisiųsti Linux paketą
 invite_kicker	Kvietimas
 invite_h1	Prisijunkite prie GhalBol

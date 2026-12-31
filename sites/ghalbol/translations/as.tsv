@@ -30,6 +30,7 @@ feat_id_title	সঁজুলিৰ নিজৰ পৰিচয়
 feat_id_body	প্ৰতিটো ইনষ্টলে স্থানীয় ক্ৰিপ্টোগ্ৰাফিক পৰিচয় সৃষ্টি কৰে. QR বা লিংকৰে নিমন্ত্ৰণ — ফোন নম্বৰ বা সামাজিক লগইন নাই.
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
+cta_android_dl	Android ডাউনলোড
 invite_eyebrow	GhalBol · নিমন্ত্ৰণ
 invite_band_title	এবাৰ স্কেন কৰক. অনলাইন হ'লে সংযোগ কৰক.
 invite_step1	GhalBol ৰ নিমন্ত্ৰণৰ পৰা https://ghalbol.com/connect/… লিংক বা QR বিতৰণ কৰক.
@@ -50,6 +51,8 @@ names_body	Gotigin ট্ৰেডমাৰ্ক (য'ত প্ৰযুক্
 linux_eyebrow	ডেস্কটপ
 linux_title	Linux ৰ বাবে GhalBol
 linux_lead	x86_64 উৎপাদন বাণ্ডল. আৰ্কাইভ উলিয়াই ./install.sh (প্ৰতি ব্যৱহাৰকাৰীৰ বাবে, ~/.local ত) বা ঠাইতে চেষ্টাৰ বাবে ./run.sh চলাওক.
+android_title	Android ৰ বাবে GhalBol
+android_lead	Google Play নথকা ফোনৰ বাবে। ডাউনলোড কৰা ফাইলটো খোলক আৰু Android এ সুধিলে ইনষ্টল কৰাৰ অনুমতি দিয়ক। ইয়াৰ পৰা বা Google Play ৰ পৰা কৰা আপডেটে আপোনাৰ একাউণ্ট আৰু চেট ৰাখে।
 linux_download	Linux বাণ্ডল ডাউনলোড কৰক
 invite_kicker	নিমন্ত্ৰণ
 invite_h1	GhalBol ত যোগ দিয়ক

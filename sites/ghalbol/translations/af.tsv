@@ -30,6 +30,7 @@ feat_id_title	Identiteit op die toestel
 feat_id_body	Elke installasie skep ’n plaaslike kriptografiese identiteit. Nooi met QR of ’n skakel — geen telefoonnommer of sosiale aanmelding nie.
 cta_google_play	Google Play
 cta_linux_dl	Linux-aflaai
+cta_android_dl	Android-aflaai
 invite_eyebrow	GhalBol · Uitnodigings
 invite_band_title	Skandeer een keer. Koppel wanneer julle aanlyn is.
 invite_step1	Deel jou skakel https://ghalbol.com/connect/… of QR vanuit Nooi in GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin is die handelsmerk (Waar tegnologie ontdekking ontmoet). GOTI
 linux_eyebrow	Werkskerm
 linux_title	GhalBol vir Linux
 linux_lead	x86_64-produksiebondel. Pak die argief uit en laat loop ./install.sh (per gebruiker, na ~/.local) of ./run.sh om dit daar te probeer.
+android_title	GhalBol vir Android
+android_lead	Vir fone sonder Google Play. Maak die afgelaaide lêer oop en laat die installasie toe as Android vra. Opdaterings van hier of van Google Play behou jou rekening en kletse.
 linux_download	Laai die Linux-bondel af
 invite_kicker	Uitnodiging
 invite_h1	Sluit by GhalBol aan

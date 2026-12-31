@@ -30,6 +30,7 @@ feat_id_title	Maha-izy ny fitaovana
 feat_id_body	Ny fametrahana tsirairay dia mamorona maha-izy miafina eo an-toerana. Asao amin'ny QR na rohy — tsy misy laharan-telefaona ary tsy misy fidirana sosialy.
 cta_google_play	Google Play
 cta_linux_dl	Fisintonana Linux
+cta_android_dl	Fisintonana Android
 invite_eyebrow	GhalBol · Fanasana
 invite_band_title	Scanina indray mandeha. Mifandraisa rehefa an-tserasera ianao.
 invite_step1	Zarao ny rohy https://ghalbol.com/connect/… na ny QR avy amin'ny Fanasana ao amin'ny GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin no marika varotra (Izay ihaonan'ny teknolojia sy ny fahitana)
 linux_eyebrow	Birao
 linux_title	GhalBol ho an'ny Linux
 linux_lead	Fonosana famokarana x86_64. Esory ny tahiry ary alefaso ./install.sh (isan'ny mpampiasa, ao amin'ny ~/.local) na ./run.sh hizaha toerana.
+android_title	GhalBol ho an'ny Android
+android_lead	Ho an'ny finday tsy misy Google Play. Sokafy ny rakitra nalaina ary avelao ny fametrahana raha manontany i Android. Mitahiry ny kaontinao sy ny resakao ny fanavaozana avy eto na avy amin'ny Google Play.
 linux_download	Sintomy ny fonosana Linux
 invite_kicker	Fanasana
 invite_h1	Midira ao amin'ny GhalBol

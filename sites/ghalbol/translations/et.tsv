@@ -30,6 +30,7 @@ feat_id_title	Seadmele kuuluv identiteet
 feat_id_body	Iga paigaldus loob kohaliku krüptograafilise identiteedi. Kutsu QR või lingiga — ilma telefoninumbri ja sotsiaalse sisselogimiseta.
 cta_google_play	Google Play
 cta_linux_dl	Linuxi allalaadimine
+cta_android_dl	Androidi allalaadimine
 invite_eyebrow	GhalBol · Kutsed
 invite_band_title	Skanni üks kord. Ühendu, kui oled võrgus.
 invite_step1	Jaga linki https://ghalbol.com/connect/… või QR-i GhalBoli Kutsest.
@@ -50,6 +51,8 @@ names_body	Gotigin on kaubamärk (Kus tehnoloogia kohtub avastusega). GOTIGIN SO
 linux_eyebrow	Töölaud
 linux_title	GhalBol Linuxile
 linux_lead	x86_64 tootmispakett. Paki arhiiv lahti ja käivita ./install.sh (kasutaja kohta, kausta ~/.local) või ./run.sh, et proovida kohapeal.
+android_title	GhalBol Androidile
+android_lead	Telefonidele, millel pole Google Playd. Avage allalaaditud fail ja lubage paigaldamine, kui Android küsib. Uuendused siit või Google Playst säilitavad teie konto ja vestlused.
 linux_download	Laadi alla Linuxi pakett
 invite_kicker	Kutse
 invite_h1	Liitu GhalBoliga

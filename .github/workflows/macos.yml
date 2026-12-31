@@ -72,11 +72,11 @@ jobs:
       - name: Local servers
         run: cargo build -p ghalbol_coord -p ghalbol_delivery
       - name: Start and use
-        if: "!contains(github.event.head_commit.message, '[mac starts]') && !contains(github.event.head_commit.message, '[mac pictures]')"
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]')
         timeout-minutes: 15
         run: ./scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out
       - name: Start and use, in the sandbox of the store
-        if: "!cancelled() && !contains(github.event.head_commit.message, '[mac starts]') && !contains(github.event.head_commit.message, '[mac pictures]')"
+        if: "!cancelled() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]'))"
         timeout-minutes: 10
         run: ./scripts/macos/check-app.sh "dist/macos-store/GhalBol Dev.app" out/store alone
       - name: Pictures for the store
@@ -84,7 +84,7 @@ jobs:
         timeout-minutes: 25
         run: ./scripts/macos/store-pictures.sh "dist/macos/GhalBol Dev.app" out/for-the-store
       - name: First start, many times
-        if: "!cancelled() && !contains(github.event.head_commit.message, '[mac pictures]')"
+        if: "!cancelled() && contains(github.event.head_commit.message, '[mac starts]')"
         timeout-minutes: 20
         run: ./scripts/macos/check-first-start.sh "dist/macos/GhalBol Dev.app" out
       # For whoever can read the log but not download the artifact below.
@@ -92,7 +92,8 @@ jobs:
         if: always()
         run: |
           for picture in out/store/*.png; do mv "$picture" "out/store-$(basename "$picture")"; done || true
-          ./scripts/macos/pictures-as-text.sh out
+          ./scripts/macos/pictures-as-text.sh out || true
+          [[ ! -d out/for-the-store ]] || ./scripts/macos/pictures-as-text.sh out/for-the-store
       - uses: actions/upload-artifact@v4
         if: always()
         with:

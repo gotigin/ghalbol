@@ -1,5 +1,6 @@
 //! Is there a newer version? Asked of the place the app comes from: Google Play, the Microsoft Store,
-//! or, for Linux and the Mac, one small file on ghalbol.com written with the package beside it.
+//! or, for the Linux packages, the Mac's download and an Android app that Google Play did not install,
+//! one small file on ghalbol.com written with the package beside it.
 //!
 //! The stores answer for this person, so nobody is told of a version that they cannot get yet. The
 //! question to the website carries nothing about the person or the app, and takes the way through Tor
@@ -42,9 +43,14 @@ pub fn is_aside(app_namespace: &str, newer: &Newer) -> bool {
 #[cfg(target_os = "android")]
 mod imp {
     use super::Newer;
-    use crate::incoming_call_android::{newer_code, open_store};
+    use crate::incoming_call_android::{from_play, newer_code, open_store};
 
-    pub fn newer(_mine: &str) -> Result<Option<Newer>, String> {
+    const VERSION_URL: &str = "https://ghalbol.com/downloads/android-version.txt";
+
+    pub fn newer(mine: &str) -> Result<Option<Newer>, String> {
+        if !from_play()? {
+            return super::website::newer(mine, VERSION_URL);
+        }
         match newer_code()? {
             0 => Ok(None),
             code @ 1.. => Ok(Some(Newer { version: None, mark: code.to_string() })),
@@ -53,7 +59,10 @@ mod imp {
     }
 
     pub fn open() -> Result<(), String> {
-        open_store()
+        if from_play()? {
+            return open_store();
+        }
+        crate::links::open_page(crate::links::Page::AndroidDownload)
     }
 }
 
@@ -74,49 +83,59 @@ mod imp {
     }
 }
 
-#[cfg(any(target_os = "linux", target_os = "macos"))]
+#[cfg(target_os = "linux")]
 mod imp {
-    use super::{Newer, newer_of};
-    use crate::links::Page;
-    use std::io::Read;
+    pub fn newer(mine: &str) -> Result<Option<super::Newer>, String> {
+        super::website::newer(mine, "https://ghalbol.com/downloads/linux-version.txt")
+    }
 
-    const HOST: &str = "ghalbol.com";
-    const VERSION_URL: &str = if cfg!(target_os = "macos") {
-        "https://ghalbol.com/downloads/mac-version.txt"
-    } else {
-        "https://ghalbol.com/downloads/linux-version.txt"
-    };
+    pub fn open() -> Result<(), String> {
+        crate::links::open_page(crate::links::Page::LinuxDownload)
+    }
+}
 
-    pub fn newer(mine: &str) -> Result<Option<Newer>, String> {
+#[cfg(target_os = "macos")]
+mod imp {
+    pub fn newer(mine: &str) -> Result<Option<super::Newer>, String> {
         if from_app_store() {
             return Ok(None);
         }
-        Ok(newer_of(mine, &ask()?).map(|v| Newer { mark: v.clone(), version: Some(v) }))
+        super::website::newer(mine, "https://ghalbol.com/downloads/mac-version.txt")
     }
 
     /// Apple's App Store brings its own updates, and leaves a receipt in the app.
     fn from_app_store() -> bool {
-        cfg!(target_os = "macos")
-            && std::env::current_exe()
-                .is_ok_and(|exe| exe.ancestors().any(|folder| folder.join("_MASReceipt/receipt").exists()))
+        std::env::current_exe()
+            .is_ok_and(|exe| exe.ancestors().any(|folder| folder.join("_MASReceipt/receipt").exists()))
     }
 
-    fn ask() -> Result<String, String> {
+    pub fn open() -> Result<(), String> {
+        crate::links::open_page(crate::links::Page::MacDownload)
+    }
+}
+
+#[cfg(any(target_os = "android", target_os = "linux", target_os = "macos"))]
+mod website {
+    use super::{Newer, newer_of};
+    use std::io::Read;
+
+    const HOST: &str = "ghalbol.com";
+
+    pub fn newer(mine: &str, url: &str) -> Result<Option<Newer>, String> {
+        Ok(newer_of(mine, &ask(url)?).map(|v| Newer { mark: v.clone(), version: Some(v) }))
+    }
+
+    fn ask(url: &str) -> Result<String, String> {
         use crate::reachability::{HttpDial, build_reqwest_blocking_client, tor_in_use};
         let dial = tor_in_use().map_or(HttpDial::Direct, HttpDial::Socks);
         let answer = build_reqwest_blocking_client(dial, HOST, false, None)?
-            .get(VERSION_URL)
+            .get(url)
             .send()
             .and_then(|r| r.error_for_status())
             .map_err(|e| e.to_string())?;
         let mut text = String::new();
         answer.take(64).read_to_string(&mut text).map_err(|e| e.to_string())?;
         Ok(text)
-    }
-
-    pub fn open() -> Result<(), String> {
-        let page = if cfg!(target_os = "macos") { Page::MacDownload } else { Page::LinuxDownload };
-        crate::links::open_page(page)
     }
 }
 
@@ -131,14 +150,14 @@ mod imp {
     }
 }
 
-#[cfg(any(test, target_os = "linux", target_os = "macos"))]
+#[cfg(any(test, target_os = "android", target_os = "linux", target_os = "macos"))]
 fn newer_of(mine: &str, theirs: &str) -> Option<String> {
     let theirs = theirs.trim();
     (parts(theirs)? > parts(mine)?).then(|| theirs.to_owned())
 }
 
 /// `1.10.0` as numbers. Anything else, such as a "page not found" page, is no version.
-#[cfg(any(test, target_os = "linux", target_os = "macos"))]
+#[cfg(any(test, target_os = "android", target_os = "linux", target_os = "macos"))]
 fn parts(version: &str) -> Option<[u32; 3]> {
     let numbers: Vec<u32> = version.split('.').map(|n| n.parse().ok()).collect::<Option<_>>()?;
     numbers.try_into().ok()

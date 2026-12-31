@@ -30,6 +30,7 @@ feat_id_title	Indangamuntu ya mudasobwa
 feat_id_body	Buri gushyiraho gukora indangamuntu y'ibanga y'ahantu. Tumira ukoresheje QR cyangwa umurongo — nta nimero ya telefone no kwinjira muri mbuga nkoranyambaga.
 cta_google_play	Google Play
 cta_linux_dl	Gukurura Linux
+cta_android_dl	Gukurura Android
 invite_eyebrow	GhalBol · Ubutumire
 invite_band_title	Sikanisha rimwe. Huza iyo uri kuri murandasi.
 invite_step1	Sangiza umurongo wawe https://ghalbol.com/connect/… cyangwa QR biva mu Butumire muri GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin ni ikirango (Aho ikoranabuhanga rihurira n'ubuvumbuzi). GOTIG
 linux_eyebrow	Ibiro
 linux_title	GhalBol ya Linux
 linux_lead	Pake y'umusaruro x86_64. Fungura ububiko hanyuma ukore ./install.sh (ku mukoresha, muri ~/.local) cyangwa ./run.sh kugira ngo ugerageze aho uri.
+android_title	GhalBol ya Android
+android_lead	Kuri telefone zidafite Google Play. Fungura dosiye yamanuwe kandi wemere ko ishyirwamo nimba Android ibibajije. Ivugurura riva hano cyangwa kuri Google Play rigumana konti yawe n'ibiganiro byawe.
 linux_download	Kurura pake ya Linux
 invite_kicker	Ubutumire
 invite_h1	Jya muri GhalBol

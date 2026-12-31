@@ -30,6 +30,7 @@ feat_id_title	Utambulisho wa kifaa chenyewe
 feat_id_body	Kila usakinishaji huunda utambulisho wa siri wa karibu. Alika kwa QR au kiungo — bila namba ya simu wala kuingia kwa mtandao wa kijamii.
 cta_google_play	Google Play
 cta_linux_dl	Upakuaji wa Linux
+cta_android_dl	Upakuaji wa Android
 invite_eyebrow	GhalBol · Mialiko
 invite_band_title	Changanua mara moja. Ungana ukiwa mtandaoni.
 invite_step1	Shiriki kiungo chako https://ghalbol.com/connect/… au QR kutoka Alika ndani ya GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin ni alama ya biashara (Pale teknolojia inapokutana na ugunduzi
 linux_eyebrow	Kompyuta ya mezani
 linux_title	GhalBol kwa Linux
 linux_lead	Fungu la uzalishaji la x86_64. Fungua kumbukumbu, kisha endesha ./install.sh (kwa kila mtumiaji, kwenye ~/.local) au ./run.sh ili kujaribu papo hapo.
+android_title	GhalBol kwa Android
+android_lead	Kwa simu zisizo na Google Play. Fungua faili iliyopakuliwa na uruhusu usakinishaji Android ikiuliza. Masasisho kutoka hapa au Google Play huhifadhi akaunti na gumzo zako.
 linux_download	Pakua fungu la Linux
 invite_kicker	Mwaliko
 invite_h1	Jiunge kwenye GhalBol

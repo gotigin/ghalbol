@@ -367,7 +367,7 @@ impl SessionState {
         };
         waiting
             .iter()
-            .filter(|s| now_ms.saturating_sub(s.created_at_ms) < CALL_SIGNAL_RETRY_MS)
+            .filter(|s| now_ms.saturating_sub(s.created_at_ms) < CALL_SIGNAL_RETRY_MS.max(crate::call_state::longest_ring_ms()))
             .filter(|s| match s.signal_kind {
                 CallSigKind::Hangup | CallSigKind::Reject => true,
                 CallSigKind::Invite => crate::call_state::is_dialing(&s.call_id),

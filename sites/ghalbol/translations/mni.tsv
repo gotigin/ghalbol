@@ -30,6 +30,7 @@ feat_id_title	ꯗꯤꯚꯥꯏꯁꯀꯤ ꯃꯁꯥꯒꯤ ꯃꯃꯤꯡ
 feat_id_body	ꯏꯟꯁ꯭ꯇꯣꯜ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯂꯣꯏꯁꯤꯟ ꯀ꯭ꯔꯤꯞꯇꯣ ꯃꯃꯤꯡ ꯁꯦꯝꯃꯤ. QR ꯅꯠꯔꯒꯥ ꯂꯤꯡꯛꯅ ꯀꯧꯕ — ꯐꯣꯟ ꯅꯝꯕꯔ ꯅꯠꯔꯒꯥ ꯁꯣꯁꯤꯑꯦꯜ ꯂꯣꯒꯏꯟ ꯂꯩꯇꯦ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ꯗꯥꯎꯟꯂꯣꯗ
+cta_android_dl	Android ꯗꯥꯎꯟꯂꯣꯗ
 invite_eyebrow	GhalBol · ꯀꯧꯕꯁꯤꯡ
 invite_band_title	ꯑꯃꯠꯇ ꯁ꯭ꯀꯦꯟ ꯇꯧꯕꯤꯌꯨ. ꯑꯣꯟꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯄ ꯃꯇꯝꯗ ꯌꯥꯎꯕꯤꯌꯨ.
 invite_step1	GhalBol ꯀꯧꯕꯗꯒꯤ ꯅꯍꯥꯛꯀꯤ https://ghalbol.com/connect/… ꯂꯤꯡꯛ ꯅꯠꯔꯒꯥ QR ꯁꯦꯌꯔ ꯇꯧꯕꯤꯌꯨ.
@@ -50,6 +51,8 @@ names_body	Gotigin ꯕꯦꯄꯥꯔ ꯃꯤꯡꯅꯤ (ꯇꯦꯛꯅꯣꯂꯣꯖꯤ 
 linux_eyebrow	ꯗꯦꯁ꯭ꯛꯇꯣꯞ
 linux_title	Linux ꯒꯤꯗꯃꯛ GhalBol
 linux_lead	x86_64 ꯊꯣꯔꯛꯄ ꯕꯟꯗꯜ. ꯑꯥꯔꯀꯥꯏꯕ ꯊꯣꯡꯕꯤꯌꯨ, ꯃꯇꯨꯡꯗ ./install.sh (ꯁꯤꯖꯤꯟꯅꯔꯤꯕ ꯈꯨꯗꯤꯡꯃꯛ, ~/.local ꯃꯅꯨꯡꯗ) ꯅꯠꯔꯒꯥ ꯃꯐꯝꯗ ꯍꯣꯠꯅꯕ ./run.sh ꯆꯠꯍꯟꯕꯤꯌꯨ.
+android_title	Android ꯒꯤꯗꯃꯛ GhalBol
+android_lead	Google Play যাওদবা ফোনশিংগীদমক। ডাউনলোদ তৌরবা ফাইল অদু হাংদোকউ অমসুং Android না হংলবদি ইন্সতোল তৌনবা অয়াবা পীবিয়ু। মসিদগী নত্ত্রগা Google Play দগী অপদেৎ তৌবদা অদোমগী একাউন্ত অমসুং চেৎশিং লৈহৌগনি।
 linux_download	Linux ꯕꯟꯗꯜ ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯕꯤꯌꯨ
 invite_kicker	ꯀꯧꯕ
 invite_h1	GhalBol ꯗ ꯌꯥꯎꯕꯤꯌꯨ

@@ -96,6 +96,8 @@ static ASKED: Mutex<BTreeMap<(String, u16), Instant>> = Mutex::new(BTreeMap::new
 static FAILED_STARTS: AtomicU32 = AtomicU32::new(0);
 /// Connections in a row that Tor left without an answer from the far end.
 static UNANSWERED: AtomicU32 = AtomicU32::new(0);
+/// The entrance in use, or the one of last time, is meek.
+static BY_MEEK: AtomicBool = AtomicBool::new(false);
 /// The device came to another network after Tor was ready: its connections are probably gone.
 static MOVED: AtomicBool = AtomicBool::new(false);
 /// User name and password of the door.
@@ -166,6 +168,10 @@ pub(super) fn network_changed() {
 }
 
 /// Where the rest of the world finds `host`. Blocking.
+pub(super) fn by_meek() -> bool {
+    BY_MEEK.load(Ordering::Relaxed)
+}
+
 pub(super) fn look_up(host: &str) -> Vec<IpAddr> {
     let (client, runtime) = match &*state() {
         State::Ready(_, client, runtime) => (client.clone(), runtime.clone()),
@@ -212,6 +218,7 @@ fn run_once(dir: &Path, goal: &(String, u16)) -> bool {
                 let _ = std::fs::write(&note, name(entrance));
                 UNANSWERED.store(0, Ordering::Relaxed);
                 MOVED.store(false, Ordering::Relaxed);
+                BY_MEEK.store(entrance == Some(Disguise::Meek), Ordering::Relaxed);
                 FAILED_STARTS.store(0, Ordering::Relaxed);
                 *state() = State::Ready(door, client.clone(), runtime.handle().clone());
                 // Whoever waited need not find out once more that the other ways are blocked.
@@ -347,7 +354,8 @@ async fn start(
                     from = client.isolated_client();
                 }
                 Err(e) if beyond_tor(e.kind()) => {
-                    // Perhaps only this last relay does not get through.
+                    // Perhaps only this last relay does not get through. Tor itself works.
+                    said.fetch_add(1, Ordering::Relaxed);
                     refused += 1;
                     if refused >= PATHS_AT_ONCE {
                         return true;

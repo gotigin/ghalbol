@@ -30,6 +30,7 @@ feat_id_title	Ταυτότητα που ανήκει στη συσκευή
 feat_id_body	Κάθε εγκατάσταση δημιουργεί μια τοπική κρυπτογραφική ταυτότητα. Πρόσκληση με QR ή σύνδεσμο — χωρίς αριθμό τηλεφώνου και χωρίς κοινωνική σύνδεση.
 cta_google_play	Google Play
 cta_linux_dl	Λήψη Linux
+cta_android_dl	Λήψη Android
 invite_eyebrow	GhalBol · Προσκλήσεις
 invite_band_title	Μία σάρωση. Σύνδεση όταν είστε σε σύνδεση.
 invite_step1	Μοιραστείτε τον σύνδεσμο https://ghalbol.com/connect/… ή το QR από την Πρόσκληση στο GhalBol.
@@ -50,6 +51,8 @@ names_body	Το Gotigin είναι το εμπορικό σήμα (Εκεί όπ
 linux_eyebrow	Επιφάνεια εργασίας
 linux_title	GhalBol για Linux
 linux_lead	Πακέτο παραγωγής x86_64. Αποσυμπιέστε το αρχείο και τρέξτε ./install.sh (ανά χρήστη, στο ~/.local) ή ./run.sh για δοκιμή επί τόπου.
+android_title	GhalBol για Android
+android_lead	Για τηλέφωνα χωρίς Google Play. Ανοίξτε το αρχείο που κατεβάσατε και επιτρέψτε την εγκατάσταση αν ρωτήσει το Android. Οι ενημερώσεις από εδώ ή από το Google Play διατηρούν τον λογαριασμό και τις συνομιλίες σας.
 linux_download	Λήψη του πακέτου Linux
 invite_kicker	Πρόσκληση
 invite_h1	Συμμετοχή στο GhalBol

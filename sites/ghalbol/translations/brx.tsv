@@ -30,6 +30,7 @@ feat_id_title	सामाननि गाव मोनथि
 feat_id_body	गासै इन्स्टलआ जायगायारि क्रिप्टोग्राफिक मोनथि सोरजियो. QR एबा लिंकजों बोसोन — फोन नम्बर एबा सामाजिक लगइन गैया.
 cta_google_play	Google Play
 cta_linux_dl	Linux डाउनलोड
+cta_android_dl	Android डाउनलोड
 invite_eyebrow	GhalBol · बोसोन
 invite_band_title	मोनसे स्क्यान खालाम. अनलाइन जायोब्ला फोनांजाब.
 invite_step1	GhalBol नि बोसोननिफ्राय https://ghalbol.com/connect/… लिंक एबा QR रान.
@@ -50,6 +51,8 @@ names_body	Gotigin आ ट्रेडमार्क (जायगायाव 
 linux_eyebrow	डेस्कटप
 linux_title	Linux नि थाखाय GhalBol
 linux_lead	x86_64 दानाय बन्डल. आर्काइभ निकाल आरो ./install.sh (गासै बाहायग्रा नि थाखाय, ~/.local सिम) एबा जायगायाव नाजावनायनि थाखाय ./run.sh सालाय.
+android_title	Android नि थाखाय GhalBol
+android_lead	Google Play गैयि फोनफोरनि थाखाय। डाउनलोड खालामनाय फाइलखौ खेव आरो Android आ सोंब्ला इन्सटल खालामनो हो। बेनिफ्राय एबा Google Play निफ्राय आपडेट खालामोब्ला नोंथांनि एकाउन्ट आरो चेटफोरा थायो।
 linux_download	Linux बन्डल डाउनलोड खालाम
 invite_kicker	बोसोन
 invite_h1	GhalBol आव फोनांजाब

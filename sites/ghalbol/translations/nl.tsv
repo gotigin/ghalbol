@@ -30,6 +30,7 @@ feat_id_title	Identiteit op het apparaat
 feat_id_body	Elke installatie maakt een lokale cryptografische identiteit. Uitnodigen met QR of link — zonder telefoonnummer of social login.
 cta_google_play	Google Play
 cta_linux_dl	Linux-download
+cta_android_dl	Android-download
 invite_eyebrow	GhalBol · Uitnodigingen
 invite_band_title	Eén scan. Verbinden zodra je online bent.
 invite_step1	Deel je link https://ghalbol.com/connect/… of de QR via Uitnodigen in GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin is het handelsmerk (Waar technologie ontdekking ontmoet). GOT
 linux_eyebrow	Bureaublad
 linux_title	GhalBol voor Linux
 linux_lead	Productiepakket voor x86_64. Pak het archief uit en voer daarna ./install.sh uit (per gebruiker, in ~/.local) of ./run.sh om het ter plaatse te proberen.
+android_title	GhalBol voor Android
+android_lead	Voor telefoons zonder Google Play. Open het gedownloade bestand en sta de installatie toe als Android erom vraagt. Updates van hier of van Google Play behouden je account en chats.
 linux_download	Linux-pakket downloaden
 invite_kicker	Uitnodiging
 invite_h1	Meedoen op GhalBol

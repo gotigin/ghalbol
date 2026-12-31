@@ -30,6 +30,7 @@ feat_id_title	Aitheantas ar leis an ngléas é
 feat_id_body	Cruthaíonn gach suiteáil aitheantas cripteagrafach áitiúil. Tabhair cuireadh le QR nó nasc — gan uimhir fóin agus gan síniú isteach sóisialta.
 cta_google_play	Google Play
 cta_linux_dl	Íoslódáil Linux
+cta_android_dl	Íoslódáil Android
 invite_eyebrow	GhalBol · Cuirí
 invite_band_title	Scanáil uair amháin. Ceangail nuair a bhíonn tú ar líne.
 invite_step1	Roinn do nasc https://ghalbol.com/connect/… nó QR ó Chuireadh in GhalBol.
@@ -50,6 +51,8 @@ names_body	Is é Gotigin an trádmharc (Áit a mbuaileann an teicneolaíocht lei
 linux_eyebrow	Deasc
 linux_title	GhalBol do Linux
 linux_lead	Pacáiste táirgeachta x86_64. Bain an chartlann agus rith ./install.sh (in aghaidh an úsáideora, isteach i ~/.local) nó ./run.sh chun triail a bhaint as san áit.
+android_title	GhalBol do Android
+android_lead	Do ghutháin gan Google Play. Oscail an comhad íoslódáilte agus ceadaigh an tsuiteáil má iarrann Android é. Coinníonn nuashonruithe uaidh seo nó ó Google Play do chuntas agus do chomhráite.
 linux_download	Íoslódáil pacáiste Linux
 invite_kicker	Cuireadh
 invite_h1	Bí páirteach ar GhalBol

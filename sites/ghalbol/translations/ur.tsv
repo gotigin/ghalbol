@@ -30,6 +30,7 @@ feat_id_title	آلے کی اپنی شناخت
 feat_id_body	ہر انسٹال ایک مقامی خفیہ شناخت بناتا ہے۔ QR یا لنک سے دعوت — بغیر فون نمبر یا سوشل لاگ اِن۔
 cta_google_play	Google پلے
 cta_linux_dl	لینکس ڈاؤن لوڈ
+cta_android_dl	اینڈروئیڈ ڈاؤن لوڈ
 invite_eyebrow	GhalBol · دعوتیں
 invite_band_title	ایک بار اسکین کریں۔ آن لائن ہوں تو جڑیں۔
 invite_step1	GhalBol میں Invite سے اپنا https://ghalbol.com/connect/… لنک یا QR شیئر کریں۔
@@ -50,6 +51,8 @@ names_body	Gotigin ٹریڈ مارک ہے (Where Technology Meets Discovery)۔ G
 linux_eyebrow	ڈیسک ٹاپ
 linux_title	لینکس کے لیے GhalBol
 linux_lead	x86_64 پروڈکشن بنڈل۔ آرکائیو نکالیں، پھر ./install.sh چلائیں (فی صارف، ~/.local میں) یا وہیں آزمانے کے لیے ./run.sh۔
+android_title	اینڈروئیڈ کے لیے GhalBol
+android_lead	ان فونز کے لیے جن میں Google Play نہیں ہے۔ ڈاؤن لوڈ کی گئی فائل کھولیں اور Android پوچھے تو انسٹال کی اجازت دیں۔ یہاں سے یا Google Play سے اپ ڈیٹ کرنے پر آپ کا اکاؤنٹ اور چیٹس برقرار رہتی ہیں۔
 linux_download	لینکس بنڈل ڈاؤن لوڈ کریں
 invite_kicker	دعوت
 invite_h1	GhalBol پر شامل ہوں

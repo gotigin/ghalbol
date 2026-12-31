@@ -12,6 +12,7 @@
 //   hand <pid> type <text>
 //   hand <pid> return
 //   hand <pid> size <width> <height>            of the window, in points
+//   hand screen larger                          at least 1440 x 900, if this screen can; says its size
 //   hand <pid> picture <file.png> <width> <height>
 //       the window in the middle of a plain picture of this size, as the store wants it
 //
@@ -146,6 +147,20 @@ func picture(_ file: String, _ width: Int, _ height: Int) -> Bool {
   return (try? png.write(to: URL(fileURLWithPath: file))) != nil
 }
 
+func larger() {
+  let screen = CGMainDisplayID()
+  let all = CGDisplayCopyAllDisplayModes(screen, [kCGDisplayShowDuplicateLowResolutionModes: true] as CFDictionary) as? [CGDisplayMode] ?? []
+  // Fine dots first, then the smallest that is large enough.
+  let fit = all.filter { $0.width >= 1440 && $0.height >= 900 }
+    .min { ($0.width == $0.pixelWidth ? 1 : 0, $0.width) < ($1.width == $1.pixelWidth ? 1 : 0, $1.width) }
+  var change: CGDisplayConfigRef?
+  if let fit, CGBeginDisplayConfiguration(&change) == .success {
+    CGConfigureDisplayWithDisplayMode(change, screen, fit, nil)
+    CGCompleteDisplayConfiguration(change, .forSession)
+    sleep(3)
+  }
+}
+
 func click(_ at: CGPoint) {
   for kind in [CGEventType.mouseMoved, .leftMouseDown, .leftMouseUp] {
     CGEvent(mouseEventSource: nil, mouseType: kind, mouseCursorPosition: at, mouseButton: .left)?
@@ -248,12 +263,16 @@ case "scroll":
     usleep(20_000)
   }
   usleep(500_000)
+case "larger":
+  larger()
+  let now = CGDisplayBounds(CGMainDisplayID())
+  print("\(Int(now.width)) \(Int(now.height))")
 case "size":
   guard let pid, let width = Double(args[3]), let height = Double(args[4]) else { fail("no window") }
   var found: CFTypeRef?
   AXUIElementCopyAttributeValue(AXUIElementCreateApplication(pid), kAXWindowsAttribute as CFString, &found)
   guard let first = (found as? [AXUIElement])?.first else { fail("no window") }
-  var corner = CGPoint(x: 60, y: 60)
+  var corner = CGPoint(x: 10, y: 30)
   var size = CGSize(width: width, height: height)
   AXUIElementSetAttributeValue(first, kAXPositionAttribute as CFString, AXValueCreate(.cgPoint, &corner)!)
   AXUIElementSetAttributeValue(first, kAXSizeAttribute as CFString, AXValueCreate(.cgSize, &size)!)

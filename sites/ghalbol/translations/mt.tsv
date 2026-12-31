@@ -30,6 +30,7 @@ feat_id_title	Identità tal-apparat
 feat_id_body	Kull installazzjoni toħloq identità kriptografika lokali. Stieden b'QR jew ħolqa — mingħajr numru tat-telefon u mingħajr dħul soċjali.
 cta_google_play	Google Play
 cta_linux_dl	Tniżżil ta' Linux
+cta_android_dl	Tniżżil ta' Android
 invite_eyebrow	GhalBol · Stediniet
 invite_band_title	Skennja darba. Ikkonnettja meta tkun online.
 invite_step1	Aqsam il-ħolqa https://ghalbol.com/connect/… jew il-QR minn Stedina f'GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin hija l-marka (Fejn it-teknoloġija tiltaqa' mal-iskoperta). G
 linux_eyebrow	Skrivanija
 linux_title	GhalBol għal Linux
 linux_lead	Pakkett ta' produzzjoni x86_64. Oħroġ l-arkivju u mexxi ./install.sh (għal kull utent, f'~/.local) jew ./run.sh biex tipprovaha fil-post.
+android_title	GhalBol għal Android
+android_lead	Għal telefowns mingħajr Google Play. Iftaħ il-fajl imniżżel u ħalli l-installazzjoni jekk jitlob Android. L-aġġornamenti minn hawn jew minn Google Play iżommu l-kont u ċ-chats tiegħek.
 linux_download	Niżżel il-pakkett Linux
 invite_kicker	Stedina
 invite_h1	Ingħaqad ma' GhalBol

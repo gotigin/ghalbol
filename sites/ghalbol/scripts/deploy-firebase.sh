@@ -68,8 +68,8 @@ if [[ ! -f "$SITE/public/.well-known/assetlinks.json" ]]; then
   echo "error: missing assetlinks.json in public/" >&2
   exit 1
 fi
-if [[ ! -f "$SITE/public/connect/index.html" || ! -f "$SITE/public/download/linux/index.html" ]]; then
-  echo "error: missing connect or download/linux after stage" >&2
+if [[ ! -f "$SITE/public/connect/index.html" || ! -f "$SITE/public/download/linux/index.html" || ! -f "$SITE/public/download/android/index.html" ]]; then
+  echo "error: missing connect, download/linux or download/android after stage" >&2
   exit 1
 fi
 if ! grep -q 'lang-nav.js' "$SITE/public/index.html"; then
@@ -85,6 +85,17 @@ if [[ ! -s "$SITE/public/downloads/ghalbol-linux-x64.tar.gz" ]]; then
   else
     echo "error: missing sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz" >&2
     echo "  build it (./scripts/package_linux_release.sh) or fetch the one that is online now" >&2
+    exit 1
+  fi
+fi
+
+# Android copies that did not come from Google Play learn of a new version from this file only.
+if [[ ! -s "$SITE/public/downloads/android-version.txt" ]]; then
+  if [[ "$DRY" -eq 1 ]]; then
+    echo "note: public/downloads/android-version.txt is missing; a real deploy stops here" >&2
+  else
+    echo "error: missing sites/ghalbol/static/downloads/android-version.txt" >&2
+    echo "  write the version of ghalbol-android.apk on GitHub into it (docs/PUBLISH_PLAY_STORE.md)" >&2
     exit 1
   fi
 fi

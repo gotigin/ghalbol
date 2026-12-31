@@ -2677,7 +2677,7 @@ version = "0.1.0"
 
 [[package]]
 name = "ghalbol_app"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "arboard",
  "emojis",

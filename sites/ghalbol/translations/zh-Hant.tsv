@@ -30,6 +30,7 @@ feat_id_title	裝置自有身分
 feat_id_body	每次安裝都會建立本機加密身分。用 QR 或連結邀請——無需手機號碼，也無需社群帳號登入。
 cta_google_play	Google Play
 cta_linux_dl	Linux 下載
+cta_android_dl	Android 下載
 invite_eyebrow	GhalBol · 邀請
 invite_band_title	掃一次。上線後再連接。
 invite_step1	從 GhalBol 的邀請裡分享你的 https://ghalbol.com/connect/… 連結或 QR。
@@ -50,6 +51,8 @@ names_body	Gotigin 是商標（技術與發現相遇之處）。GOTIGIN SOFTWARE
 linux_eyebrow	桌面
 linux_title	適用於 Linux 的 GhalBol
 linux_lead	x86_64 生產套件。解壓縮封存檔，然後執行 ./install.sh（按使用者裝到 ~/.local）或 ./run.sh 就地試用。
+android_title	適用於 Android 的 GhalBol
+android_lead	適用於沒有 Google Play 的手機。開啟下載的檔案，若 Android 詢問，請允許安裝。無論從這裡還是從 Google Play 更新，您的帳號和聊天都會保留。
 linux_download	下載 Linux 套件
 invite_kicker	邀請
 invite_h1	在 GhalBol 上加入

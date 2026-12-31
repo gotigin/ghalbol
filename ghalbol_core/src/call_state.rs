@@ -8,6 +8,16 @@ use crate::call_sig_v1::CallSigKind;
 
 /// Match Makepad `CallController._maxLiveInviteAgeMs` — invites and ringing UI must not outlive this.
 pub const MAX_LIVE_CALL_INVITE_AGE_MS: i64 = 45_000;
+/// A call rings this long, and an invitation counts as fresh, while calls go through Tor's slowest
+/// entrance on our side or the peer's: there the invitation alone may take most of the usual time.
+const SLOWEST_RING_MS: i64 = 90_000;
+
+pub(crate) fn longest_ring_ms() -> i64 {
+    match crate::reachability::slowest_pace() {
+        crate::reachability::Pace::Slowest => SLOWEST_RING_MS,
+        _ => MAX_LIVE_CALL_INVITE_AGE_MS,
+    }
+}
 /// Match transport/call_media call_id ceiling — reject before HashMap insert.
 const MAX_CALL_ID_CHARS: usize = 128;
 /// Bound concurrent peer call rows under invite storms.
@@ -34,7 +44,7 @@ pub fn call_invite_is_live(created_at_ms: i64, now_ms: i64) -> bool {
     }
     // Two devices' clocks differ, often by more than an invite takes to arrive, so a fresh
     // invite can look like it comes from the future.
-    now_ms.saturating_sub(created_at_ms).saturating_abs() <= MAX_LIVE_CALL_INVITE_AGE_MS
+    now_ms.saturating_sub(created_at_ms).saturating_abs() <= longest_ring_ms()
 }
 
 /// True while our own dial with this id is not answered yet.
@@ -158,19 +168,20 @@ pub struct ExpiredRing {
     pub video_enabled: bool,
 }
 
-/// Drop [CallPhase::IncomingRinging] / [CallPhase::OutgoingRinging] older than [MAX_LIVE_CALL_INVITE_AGE_MS].
+/// Drop [CallPhase::IncomingRinging] / [CallPhase::OutgoingRinging] older than [longest_ring_ms].
 /// Returns each expired ring so callers can record missed / cancelled history.
 pub fn expire_stale_ringing(now_ms: i64) -> Vec<ExpiredRing> {
     let Ok(mut g) = store().lock() else {
         return Vec::new();
     };
     let mut expired = Vec::new();
+    let longest = longest_ring_ms();
     g.retain(|pk, c| {
         let ringing = matches!(
             c.phase,
             CallPhase::IncomingRinging | CallPhase::OutgoingRinging
         );
-        if !ringing || now_ms.saturating_sub(c.phase_at_ms) <= MAX_LIVE_CALL_INVITE_AGE_MS {
+        if !ringing || now_ms.saturating_sub(c.phase_at_ms) <= longest {
             return true;
         }
         expired.push(ExpiredRing {

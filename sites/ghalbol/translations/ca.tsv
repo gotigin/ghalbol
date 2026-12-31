@@ -30,6 +30,7 @@ feat_id_title	Identitat de l'aparell
 feat_id_body	Cada instal·lació crea una identitat criptogràfica local. Convideu amb QR o enllaç — sense número de telèfon ni inici de sessió social.
 cta_google_play	Google Play
 cta_linux_dl	Baixada de Linux
+cta_android_dl	Baixada de Android
 invite_eyebrow	GhalBol · Invitacions
 invite_band_title	Escanegeu una vegada. Connecteu-vos quan sigueu en línia.
 invite_step1	Compartiu l'enllaç https://ghalbol.com/connect/… o el QR des d'Invitació a GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin és la marca registrada (On la tecnologia es troba amb el des
 linux_eyebrow	Escriptori
 linux_title	GhalBol per a Linux
 linux_lead	Paquet de producció x86_64. Extraieu l'arxiu i executeu ./install.sh (per usuari, a ~/.local) o ./run.sh per provar-ho al lloc.
+android_title	GhalBol per a Android
+android_lead	Per a telèfons sense Google Play. Obre el fitxer baixat i permet la instal·lació si Android ho demana. Les actualitzacions d'aquí o de Google Play conserven el compte i els xats.
 linux_download	Baixeu el paquet Linux
 invite_kicker	Invitació
 invite_h1	Uniu-vos a GhalBol

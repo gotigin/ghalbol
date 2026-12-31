@@ -30,6 +30,7 @@ feat_id_title	ᱰᱤᱵᱷᱟᱭᱤᱥ ᱟᱡᱟᱜ ᱪᱤᱱᱦᱟᱹᱯ
 feat_id_body	ᱡᱚᱛᱚ ᱤᱱᱥᱴᱚᱞ ᱡᱟᱭᱜᱟ ᱫᱟᱱᱟᱝ ᱪᱤᱱᱦᱟᱹᱯ ᱵᱮᱱᱟᱣᱟ. QR ᱥᱮ ᱞᱤᱝᱠ ᱛᱮ ᱱᱮᱶᱛᱟ — ᱯᱷᱚᱱ ᱱᱚᱢᱵᱚᱨ ᱥᱮ ᱥᱟᱶᱛᱟ ᱞᱚᱜᱤᱱ ᱵᱟᱹᱱᱩᱜᱼᱟ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ᱰᱟᱩᱱᱞᱚᱰ
+cta_android_dl	Android ᱰᱟᱩᱱᱞᱚᱰ
 invite_eyebrow	GhalBol · ᱱᱮᱶᱛᱟ ᱠᱚ
 invite_band_title	ᱢᱤᱫ ᱫᱷᱟᱣ ᱥᱠᱮᱱ ᱢᱮ. ᱚᱱᱞᱟᱭᱤᱱ ᱨᱮ ᱡᱚᱲᱟᱣ ᱢᱮ.
 invite_step1	GhalBol ᱱᱮᱶᱛᱟ ᱠᱷᱚᱱ ᱟᱢᱟᱜ https://ghalbol.com/connect/… ᱞᱤᱝᱠ ᱥᱮ QR ᱦᱟᱹᱴᱤᱧ ᱢᱮ.
@@ -50,6 +51,8 @@ names_body	Gotigin ᱵᱮᱯᱟᱨ ᱪᱤᱱᱦᱟᱹ ᱠᱟᱱᱟ (ᱡᱟᱦᱟ
 linux_eyebrow	ᱰᱮᱥᱠᱴᱚᱯ
 linux_title	Linux ᱞᱟᱹᱜᱤᱫ GhalBol
 linux_lead	x86_64 ᱩᱪᱷᱟᱹᱱ ᱵᱟᱱᱰᱤᱞ. ᱟᱨᱠᱟᱭᱤᱵᱽ ᱚᱰᱚᱠ ᱢᱮ, ᱛᱟᱭᱚᱢ ./install.sh (ᱡᱚᱛᱚ ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ, ~/.local ᱵᱷᱤᱛᱨᱤ) ᱥᱮ ᱡᱟᱭᱜᱟ ᱨᱮ ᱪᱮᱥᱴᱟ ᱞᱟᱹᱜᱤᱫ ./run.sh ᱪᱟᱞᱟᱣ ᱢᱮ.
+android_title	Android ᱞᱟᱹᱜᱤᱫ GhalBol
+android_lead	Google Play ᱵᱟᱹᱱᱩᱜ ᱯᱷᱳᱱ ᱞᱟᱹᱜᱤᱫ᱾ ᱰᱟᱩᱱᱞᱳᱰ ᱟᱠᱟᱱ ᱯᱷᱟᱭᱤᱞ ᱡᱷᱤᱡᱽ ᱢᱮ ᱟᱨ Android ᱠᱩᱞᱤ ᱞᱮᱠᱷᱟᱱ ᱤᱱᱥᱴᱚᱞ ᱪᱷᱟᱲ ᱟᱢ ᱢᱮ᱾ ᱱᱚᱸᱰᱮ ᱠᱷᱚᱱ ᱥᱮ Google Play ᱠᱷᱚᱱ ᱟᱯᱰᱮᱴ ᱞᱮᱠᱷᱟᱱ ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱟᱨ ᱪᱮᱴ ᱛᱟᱦᱮᱱᱟ᱾
 linux_download	Linux ᱵᱟᱱᱰᱤᱞ ᱰᱟᱩᱱᱞᱚᱰ ᱢᱮ
 invite_kicker	ᱱᱮᱶᱛᱟ
 invite_h1	GhalBol ᱨᱮ ᱡᱚᱲᱟᱣ ᱢᱮ

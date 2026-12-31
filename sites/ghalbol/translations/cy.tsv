@@ -30,6 +30,7 @@ feat_id_title	Hunaniaeth sy'n perthyn i'r ddyfais
 feat_id_body	Mae pob gosodiad yn creu hunaniaeth cryptograffig leol. Gwahoddwch gyda QR neu ddolen — dim rhif ffôn a dim mewngofnodi cymdeithasol.
 cta_google_play	Google Play
 cta_linux_dl	Lawrlwythiad Linux
+cta_android_dl	Lawrlwythiad Android
 invite_eyebrow	GhalBol · Gwahoddiadau
 invite_band_title	Sganiwch unwaith. Cysylltwch pan fyddwch ar-lein.
 invite_step1	Rhannwch eich dolen https://ghalbol.com/connect/… neu QR o Wahodd yn GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin yw'r nod masnach (Lle mae technoleg yn cwrdd â darganfod). G
 linux_eyebrow	Bwrdd gwaith
 linux_title	GhalBol ar gyfer Linux
 linux_lead	Pecyn cynhyrchu x86_64. Echdynnwch yr archif ac yna rhedwch ./install.sh (fesul defnyddiwr, i ~/.local) neu ./run.sh i roi cynnig arni yn ei lle.
+android_title	GhalBol ar gyfer Android
+android_lead	Ar gyfer ffonau heb Google Play. Agorwch y ffeil a lawrlwythwyd a chaniatáu'r gosod os bydd Android yn gofyn. Mae diweddariadau oddi yma neu o Google Play yn cadw eich cyfrif a'ch sgyrsiau.
 linux_download	Lawrlwytho pecyn Linux
 invite_kicker	Gwahoddiad
 invite_h1	Ymunwch â GhalBol

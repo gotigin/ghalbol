@@ -30,6 +30,7 @@ feat_id_title	Төхөөрөмжийн өөрийн биеийн байцаал�
 feat_id_body	Суулгалт бүр орон нутгийн криптограф биеийн байцаалт үүсгэнэ. QR эсвэл холбоосоор урина — утасны дугааргүй, нийгмийн нэвтрэлтгүй.
 cta_google_play	Google Play
 cta_linux_dl	Linux таталт
+cta_android_dl	Android таталт
 invite_eyebrow	GhalBol · Урилга
 invite_band_title	Нэг удаа скан хийнэ үү. Онлайн болоход холбогдоно уу.
 invite_step1	GhalBol дахь Урилгаас https://ghalbol.com/connect/… холбоос эсвэл QR-аа хуваалцана уу.
@@ -50,6 +51,8 @@ names_body	Gotigin бол худалдааны тэмдэг (Технологи 
 linux_eyebrow	Ширээний
 linux_title	Linux-д зориулсан GhalBol
 linux_lead	x86_64 үйлдвэрлэлийн багц. Архивыг задалж ./install.sh (хэрэглэгч бүрээр, ~/.local руу) эсвэл газар дээр нь турших ./run.sh ажиллуулна уу.
+android_title	Android-д зориулсан GhalBol
+android_lead	Google Play байхгүй утсанд зориулав. Татсан файлаа нээгээд Android асуувал суулгахыг зөвшөөрнө үү. Эндээс эсвэл Google Play-ээс шинэчлэхэд таны бүртгэл, чатууд хэвээр үлдэнэ.
 linux_download	Linux багцыг татах
 invite_kicker	Урилга
 invite_h1	GhalBol-д нэгдэх

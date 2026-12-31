@@ -30,6 +30,7 @@ feat_id_title	Pagkakakilanlang pag-aari ng device
 feat_id_body	Bawat install ay lumilikha ng lokal na pagkakakilanlang kriptograpiko. Mag-imbita gamit ang QR o link — walang numero ng telepono at walang social na pag-login.
 cta_google_play	Google Play
 cta_linux_dl	Download ng Linux
+cta_android_dl	Download ng Android
 invite_eyebrow	GhalBol · Mga imbitasyon
 invite_band_title	I-scan nang isang beses. Kumonekta kapag online.
 invite_step1	Ibahagi ang link na https://ghalbol.com/connect/… o ang QR mula sa Imbitasyon sa GhalBol.
@@ -50,6 +51,8 @@ names_body	Ang Gotigin ang tatar (Kung saan nagtatagpo ang teknolohiya at ang pa
 linux_eyebrow	Mesa
 linux_title	GhalBol para sa Linux
 linux_lead	Bundle ng produksyon na x86_64. I-extract ang archive, saka patakbuhin ang ./install.sh (bawat user, sa ~/.local) o ./run.sh para subukan sa lugar.
+android_title	GhalBol para sa Android
+android_lead	Para sa mga teleponong walang Google Play. Buksan ang na-download na file at payagan ang pag-install kung magtanong ang Android. Nananatili ang iyong account at mga chat sa mga update mula rito o sa Google Play.
 linux_download	I-download ang bundle ng Linux
 invite_kicker	Imbitasyon
 invite_h1	Sumali sa GhalBol

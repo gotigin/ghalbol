@@ -30,6 +30,7 @@ feat_id_title	Ka jinglong ba ka device ka ioh
 feat_id_body	Ka install baroh ka thaw ka jinglong ba la encrypt na ka jaka. Khot da QR ne ka link — khlem number phone bad khlem login social.
 cta_google_play	Google Play
 cta_linux_dl	Download Linux
+cta_android_dl	Download Android
 invite_eyebrow	GhalBol · Ki khot
 invite_band_title	Scan shisien. Iasoh haba phi don ha ka internet.
 invite_step1	Iasam ka link jong phi https://ghalbol.com/connect/… ne QR na Khot ha GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin ka long ka mar (Haba ka teknologi i iakynduh bad ka jingshem)
 linux_eyebrow	Ka desk
 linux_title	GhalBol na ka bynta Linux
 linux_lead	Ka package production x86_64. Pynmih ka archive hadien pynlong ./install.sh (na ka bynta u nongpyndonkam, ha ~/.local) ne ./run.sh ban pyrshang ha ka jaka.
+android_title	GhalBol na ka bynta Android
+android_lead	Na ka bynta ki phone kiym don Google Play. Plie ïa ka file ba la download bad shah ban install lada Android ka kylli. Ki update na hangne ne na Google Play ki bat ïa ka account bad ki chat jong phi.
 linux_download	Download ka package Linux
 invite_kicker	Ka khot
 invite_h1	Rung ha GhalBol

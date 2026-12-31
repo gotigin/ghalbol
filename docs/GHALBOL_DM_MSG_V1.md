@@ -202,6 +202,22 @@ After a reinstall the other person still has the chat. **Get old messages back**
 
 Code: `ghalbol_core/src/chat_resync.rs`, screens in `app_old_messages.rs`.
 
+### Missed calls
+
+The note about a call that never reached the other device
+([GHALBOL_VOICE_V1.md](GHALBOL_VOICE_V1.md) § Missed while away) is an empty part of old messages with one more field:
+
+```json
+{ "kind": "chat_history", "question": "<message id>", "rows": [],
+  "missed_call": { "call_id": "…", "video": false, "at_ms": 0 } }
+```
+
+A version that doesn't know `missed_call` sees a part that it never asked for, acknowledges it and shows nothing. A new
+`kind` would come back to such a version at every connection. The mailbox `message_id` is random and doesn't
+contain the call's id. `at_ms` is the caller's time; one in the future counts as now.
+
+Code: `call_history::MissedCall`, `delivery_msg_v1::build_missed_call_envelope`.
+
 ### Voice messages
 
 `kind: voice` uses the same signed envelope, transport KEM v2 seal, outbox retry, transcript patch, and `ack_received` / `ack_read` authority as native-connect text. The sealed inner JSON carries one Opus voice-note payload and metadata such as `duration_ms`, `sample_rate_hz`, and `channels`; poll/transcript rows expose only playback metadata (`msg_kind: "voice"`, `duration_ms`, `audio_path` / `local_path`) after native persists the local audio file.
