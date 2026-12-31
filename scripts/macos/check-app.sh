@@ -225,14 +225,14 @@ for page in "Ringtone" "Message sound"; do
   in_settings "$page"
   sleep 2
   hand "$PID_C" shot "$OUT/C-2-${page// /-}.png"
-  should "C: $page" hand "$PID_C" click 10 "Glass"
+  should "C: $page" hand "$PID_C" click 10 "Blow"
   sleep 3
   hand "$PID_C" shot "$OUT/C-2-${page// /-}-chosen.png"
   hand "$PID_C" escape
   sleep 1
 done
 KEPT="$(find "$HOME/Library" -path '*sounds/chosen.json' 2>/dev/null | head -1)"
-[[ "$(grep -o "Glass.aiff" "$KEPT" 2>/dev/null | wc -l)" -eq 2 ]] && good "C: both sounds are kept" ||
+[[ "$(grep -o "Blow.aiff" "$KEPT" 2>/dev/null | wc -l)" -eq 2 ]] && good "C: both sounds are kept" ||
   bad "C: chosen sounds are $(cat "$KEPT" 2>/dev/null)"
 hand "$PID_C" scroll 80
 in_settings "Write to us" && sleep 2
