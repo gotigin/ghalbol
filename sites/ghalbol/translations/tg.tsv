@@ -30,6 +30,7 @@ feat_id_title	Ҳувияти дастгоҳ
 feat_id_body	Ҳар насб ҳувияти криптографии маҳаллӣ месозад. Бо QR ё пайванд даъват кунед — бе рақами телефон ва бе вуруди иҷтимоӣ.
 cta_google_play	Google Play
 cta_linux_dl	Боргирии Linux
+cta_android_dl	Боргирии Android
 invite_eyebrow	GhalBol · Даъватҳо
 invite_band_title	Як бор скан кунед. Вақте онлайн ҳастед, пайванд шавед.
 invite_step1	Пайванди https://ghalbol.com/connect/… ё QR-ро аз Даъват дар GhalBol мубодила кунед.
@@ -50,6 +51,8 @@ names_body	Gotigin нишони тиҷоратӣ аст (Ҷое, ки техно
 linux_eyebrow	Мизи корӣ
 linux_title	GhalBol барои Linux
 linux_lead	Бастаи истеҳсолии x86_64. Бойгониро кушоед ва ./install.sh (барои ҳар корбар, ба ~/.local) ё ./run.sh-ро барои озмоиш дар ҷо иҷро кунед.
+android_title	GhalBol барои Android
+android_lead	Барои телефонҳое, ки Google Play надоранд. Файли боргиришударо кушоед ва агар Android пурсад, ба насб иҷозат диҳед. Ҳангоми навсозӣ аз ин ҷо ё аз Google Play ҳисоб ва чатҳои шумо боқӣ мемонанд.
 linux_download	Бастаи Linux-ро боргирӣ кунед
 invite_kicker	Даъват
 invite_h1	Ба GhalBol ҳамроҳ шавед

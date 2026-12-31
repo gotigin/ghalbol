@@ -30,6 +30,7 @@ feat_id_title	هوية يملكها الجهاز
 feat_id_body	كل تثبيت ينشئ هوية تشفير محلية. الدعوة بـQR أو برابط — بلا رقم هاتف وبلا دخول عبر شبكة اجتماعية.
 cta_google_play	Google Play
 cta_linux_dl	تنزيل Linux
+cta_android_dl	تنزيل Android
 invite_eyebrow	GhalBol · دعوات
 invite_band_title	مسحة واحدة. اتصال حين تكون متصلاً.
 invite_step1	شارك رابطك https://ghalbol.com/connect/… أو QR من «دعوة» في GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin هي العلامة التجارية (حيث تلتقي ال�
 linux_eyebrow	سطح المكتب
 linux_title	GhalBol لـLinux
 linux_lead	حزمة إنتاج x86_64. فك الأرشيف، ثم شغّل ./install.sh (لكل مستخدم في ~/.local) أو ./run.sh للتجربة في المكان.
+android_title	GhalBol لـAndroid
+android_lead	للهواتف التي ليس فيها Google Play. افتح الملف بعد تنزيله واسمح بالتثبيت إذا سألك Android. التحديثات من هنا أو من Google Play تُبقي حسابك ومحادثاتك.
 linux_download	نزّل حزمة Linux
 invite_kicker	دعوة
 invite_h1	انضم على GhalBol

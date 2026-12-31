@@ -161,6 +161,7 @@ One-time: `npm i -g firebase-tools && firebase login`.
 | URL | Page |
 | --- | --- |
 | `/` | Home — Google Play, Microsoft Store, Linux |
+| `/download/android` | The Android app as a file, from GitHub Releases |
 | `/download/linux` | Links to the Linux packages on GitHub Releases, and the archive |
 | `/download/windows` | Goes to the Microsoft Store page (a redirect in `firebase.json`; not in the local preview) |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file when present |
@@ -173,7 +174,7 @@ One-time: `npm i -g firebase-tools && firebase login`.
 | `/cancellation` | No website subscription; store / local uninstall |
 | `/about` | About (`docs/legal/ABOUT.md`) |
 | `/robots.txt` | Crawl rules + sitemap pointer |
-| `/sitemap.xml` | Home, download/linux, legal pages |
+| `/sitemap.xml` | Home, download/linux, download/android, legal pages |
 | `/.well-known/assetlinks.json` | Android App Links |
 
 Details: [`docs/WEB_SITE.md`](../../docs/WEB_SITE.md),

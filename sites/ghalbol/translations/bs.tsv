@@ -30,6 +30,7 @@ feat_id_title	Identitet na uređaju
 feat_id_body	Svaka instalacija pravi lokalni kriptografski identitet. Pozovite pomoću QR ili veze — bez broja telefona i bez društvene prijave.
 cta_google_play	Google Play
 cta_linux_dl	Preuzimanje za Linux
+cta_android_dl	Preuzimanje za Android
 invite_eyebrow	GhalBol · Pozivnice
 invite_band_title	Skenirajte jednom. Povežite se kad ste na mreži.
 invite_step1	Podijelite vezu https://ghalbol.com/connect/… ili QR iz Pozivnice u GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin je žig (Gdje se tehnologija susreće s otkrićem). GOTIGIN S
 linux_eyebrow	Radna površina
 linux_title	GhalBol za Linux
 linux_lead	Proizvodni paket x86_64. Raspakujte arhivu, zatim pokrenite ./install.sh (po korisniku, u ~/.local) ili ./run.sh da probate na licu mjesta.
+android_title	GhalBol za Android
+android_lead	Za telefone bez Google Playa. Otvorite preuzetu datoteku i dozvolite instalaciju ako Android pita. Ažuriranja odavde ili s Google Playa čuvaju vaš račun i razgovore.
 linux_download	Preuzmite Linux paket
 invite_kicker	Pozivnica
 invite_h1	Pridružite se na GhalBol

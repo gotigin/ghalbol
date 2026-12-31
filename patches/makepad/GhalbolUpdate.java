@@ -20,6 +20,8 @@ import java.util.concurrent.TimeUnit;
  *
  * <p>Google Play is asked directly, as its In-App Updates library does, so the app needs no library of
  * Google's. The app downloads and installs nothing: a tap opens its page in Google Play.
+ *
+ * <p>Only for a copy that Google Play installed. Others ask ghalbol.com, see update_check.rs.
  */
 public final class GhalbolUpdate {
     private static final String PLAY = "com.android.vending";
@@ -35,6 +37,12 @@ public final class GhalbolUpdate {
     private static final int LIBRARY_VERSION = 11004;
     private static final int UPDATE_AVAILABLE = 2;
     private static final long ANSWER_WITHIN_S = 30;
+
+    /** Whether Google Play installed this copy, or the update to it. */
+    public static boolean fromPlay(Context context) {
+        return PLAY.equals(
+                context.getPackageManager().getInstallerPackageName(context.getPackageName()));
+    }
 
     /**
      * The version code of the newer version, 0 if there is none, or minus the error number if Google

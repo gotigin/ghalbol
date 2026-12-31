@@ -30,6 +30,7 @@ feat_id_title	Shaidar da na'ura ke da ita
 feat_id_body	Kowane shigarwa yana ƙirƙirar shaidar ɓoye ta gida. Gayyata da QR ko mahaɗi — ba tare da lambar waya ko shiga ta hanyar zamantakewa ba.
 cta_google_play	Google Play
 cta_linux_dl	Zazzage Linux
+cta_android_dl	Zazzage Android
 invite_eyebrow	GhalBol · Gayyatoci
 invite_band_title	Duba sau ɗaya. Haɗa idan kana kan layi.
 invite_step1	Raba mahaɗinka https://ghalbol.com/connect/… ko QR daga Gayyata a cikin GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin alamar kasuwanci ce (Inda fasaha ta haɗu da gano). GOTIGIN S
 linux_eyebrow	Tebur
 linux_title	GhalBol don Linux
 linux_lead	Damfarin samarwa na x86_64. Buɗe ajiya, sai ka gudanar da ./install.sh (ga kowane mai amfani, zuwa ~/.local) ko ./run.sh don gwada a wurin.
+android_title	GhalBol don Android
+android_lead	Don wayoyin da ba su da Google Play. Buɗe fayil ɗin da aka sauke, ka yarda da shigarwa idan Android ta tambaya. Sabuntawa daga nan ko daga Google Play tana barin asusunka da hirarrakinka.
 linux_download	Zazzage damfarin Linux
 invite_kicker	Gayyata
 invite_h1	Shiga a GhalBol

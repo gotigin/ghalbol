@@ -30,6 +30,7 @@ feat_id_title	Ubunikazi bedivayisi
 feat_id_body	Ukufakwa ngakunye kwenza ubunikazi bendawo bokufihla. Mema nge-QR noma isixhumanisi — ngaphandle kwenombolo yefoni nangaphandle kokungena komphakathi.
 cta_google_play	Google Play
 cta_linux_dl	Landa i-Linux
+cta_android_dl	Landa i-Android
 invite_eyebrow	I-GhalBol · Izimemo
 invite_band_title	Skena kanye. Xhuma uma usu-inthanethi.
 invite_step1	Yabelana ngesixhumanisi sakho esithi https://ghalbol.com/connect/… noma i-QR evela ku-Mema ku-GhalBol.
@@ -50,6 +51,8 @@ names_body	I-Gotigin iwuphawu lokuhweba (Lapho ubuchwepheshe buhlangana nokuthol
 linux_eyebrow	Ideskithophu
 linux_title	I-GhalBol ye-Linux
 linux_lead	Iphakheji yokukhiqiza ye-x86_64. Khipha ingobo bese uqalisa i-./install.sh (ngomsebenzisi ngamunye, ku-~/.local) noma i-./run.sh ukuze uzame lapho.
+android_title	I-GhalBol ye-Android
+android_lead	Kwamafoni angenayo i-Google Play. Vula ifayela elilandiwe bese uvumela ukufakwa uma i-Android ibuza. Izibuyekezo ezivela lapha noma ku-Google Play zigcina i-akhawunti yakho nezingxoxo zakho.
 linux_download	Landa iphakheji ye-Linux
 invite_kicker	Isimemo
 invite_h1	Joyina ku-GhalBol

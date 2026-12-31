@@ -30,6 +30,7 @@ feat_id_title	Device ta identity
 feat_id_body	Install tin a local cryptographic identity a siam. QR emaw link hmangin sawm rawh — phone number awm lo, social login awm lo.
 cta_google_play	Google Play
 cta_linux_dl	Linux la rawh
+cta_android_dl	Android la rawh
 invite_eyebrow	GhalBol · Sawmna te
 invite_band_title	Vawi khat scan rawh. Online i nih hunah inhawng rawh.
 invite_step1	https://ghalbol.com/connect/… link emaw QR chu GhalBol Invite atangin sem rawh.
@@ -50,6 +51,8 @@ names_body	Gotigin chu thil neih a ni (Technology leh hmuhchhuah inhmuhna). GOTI
 linux_eyebrow	Computer bung
 linux_title	Linux tan GhalBol
 linux_lead	x86_64 production bundle. Archive chu chhuah la, ./install.sh (user tin tan, ~/.local-ah) emaw ./run.sh hmunah hman turin.
+android_title	Android tan GhalBol
+android_lead	Google Play nei lo phone-te tan. File download kha hawng la, Android-in a zawh chuan install phal rawh. Hetah hian emaw Google Play atangin emaw update la, i account leh chat-te an awm reng ang.
 linux_download	Linux bundle download rawh
 invite_kicker	Sawmna
 invite_h1	GhalBol-ah tel rawh

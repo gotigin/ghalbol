@@ -69,6 +69,7 @@ const ABOUT_PATH: &str = "/about";
 const DELETION_PATH: &str = "/data-deletion";
 const CANCELLATION_PATH: &str = "/cancellation";
 const LINUX_PATH: &str = "/download/linux";
+const ANDROID_PATH: &str = "/download/android";
 
 const CARDS_SIDE_BY_SIDE_FROM: f64 = 900.0;
 const MIN_WIDTH: f64 = 320.0;
@@ -465,6 +466,7 @@ impl App {
             (ids!(cta_microsoft_top), "cta_microsoft_store"),
             (ids!(cta_linux_dl), "cta_linux_dl"),
             (ids!(cta_open_play), "cta_open_play"),
+            (ids!(cta_android_dl), "cta_android_dl"),
             (ids!(cta_microsoft_store), "cta_microsoft_store"),
             (ids!(cta_linux_plat), "cta_linux_dl"),
             (ids!(foot_privacy), "privacy"),
@@ -677,6 +679,11 @@ impl MatchEvent for App {
         {
             close_nav = true;
             self.scroll_to_product(cx);
+        }
+
+        if self.ui.button(cx, ids!(cta_android_dl)).clicked(actions) {
+            close_nav = true;
+            open_site(cx, &Self::site_url(cx, ANDROID_PATH));
         }
 
         if self.ui.button(cx, ids!(nav_linux)).clicked(actions)

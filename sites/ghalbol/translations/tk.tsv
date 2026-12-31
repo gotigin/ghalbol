@@ -30,6 +30,7 @@ feat_id_title	Enjama degişli şahsyýet
 feat_id_body	Her gurnama ýerli kriptografik şahsyýet döredýär. QR ýa-da baglanyşyk bilen çagyryň — telefon belgisisiz we jemgyýetçilik girişi bolmazdan.
 cta_google_play	Google Play
 cta_linux_dl	Linux göçürip almak
+cta_android_dl	Android göçürip almak
 invite_eyebrow	GhalBol · Çakylyklar
 invite_band_title	Bir gezek skanerläň. Onlaýn bolanyňyzda birleşiň.
 invite_step1	GhalBol daky Çakylykdan https://ghalbol.com/connect/… baglanyşygyňyzy ýa-da QR kodyňyzy paýlaşyň.
@@ -50,6 +51,8 @@ names_body	Gotigin söwda belgisidir (Tehnologiýa açyş bilen duşýan ýer). 
 linux_eyebrow	Iş stoly
 linux_title	Linux üçin GhalBol
 linux_lead	x86_64 önümçilik toplumy. Arhiwi açyp, ./install.sh (ulanyjy üçin, ~/.local içine) ýa-da ýerinde synamak üçin ./run.sh işlediň.
+android_title	Android üçin GhalBol
+android_lead	Google Play bolmadyk telefonlar üçin. Ýüklenen faýly açyň we Android sorasa, gurmaga rugsat beriň. Şu ýerden ýa-da Google Play-den täzeleseňiz, hasabyňyz we çatlaryňyz saklanýar.
 linux_download	Linux toplumyny göçürip almak
 invite_kicker	Çakylyk
 invite_h1	GhalBol a goşulmak

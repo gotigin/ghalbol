@@ -55,11 +55,13 @@ pub fn copy_status(app_namespace: &str) -> CopyStatus {
     }
 }
 
-/// Android 9 and later encrypt the backup end to end, so only they are offered it.
+/// Android 9 and later encrypt the backup end to end, so only they are offered it, and only where
+/// Google Play services, which make it, are there.
 pub fn google_copy_supported() -> bool {
     #[cfg(target_os = "android")]
     {
-        crate::incoming_call_android::sdk_int().is_ok_and(|sdk| sdk >= 28)
+        use crate::incoming_call_android::{google_services, sdk_int};
+        sdk_int().is_ok_and(|sdk| sdk >= 28) && google_services()
     }
     #[cfg(not(target_os = "android"))]
     {

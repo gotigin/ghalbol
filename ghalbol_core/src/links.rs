@@ -10,6 +10,7 @@ pub enum Page {
     Help,
     Licences,
     LinuxDownload,
+    AndroidDownload,
 }
 
 impl Page {
@@ -20,6 +21,7 @@ impl Page {
             Page::Help => "https://ghalbol.com/support",
             Page::Licences => "https://ghalbol.com/licences",
             Page::LinuxDownload => "https://ghalbol.com/download/linux",
+            Page::AndroidDownload => "https://ghalbol.com/download/android",
         }
     }
 }

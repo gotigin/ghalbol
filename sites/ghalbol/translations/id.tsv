@@ -30,6 +30,7 @@ feat_id_title	Identitas milik perangkat
 feat_id_body	Setiap pemasangan membuat identitas kriptografi lokal. Undang dengan QR atau tautan — tanpa nomor telepon atau masuk lewat jejaring sosial.
 cta_google_play	Google Play
 cta_linux_dl	Unduhan Linux
+cta_android_dl	Unduhan Android
 invite_eyebrow	GhalBol · Undangan
 invite_band_title	Pindai sekali. Sambung saat daring.
 invite_step1	Bagikan tautan https://ghalbol.com/connect/… atau QR dari Undang di GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin adalah merek dagang (Tempat teknologi bertemu penemuan). GOTI
 linux_eyebrow	Desktop
 linux_title	GhalBol untuk Linux
 linux_lead	Bundel produksi x86_64. Ekstrak arsip, lalu jalankan ./install.sh (per pengguna, ke ~/.local) atau ./run.sh untuk mencoba di tempat.
+android_title	GhalBol untuk Android
+android_lead	Untuk ponsel tanpa Google Play. Buka file yang diunduh dan izinkan pemasangan jika Android bertanya. Pembaruan dari sini atau dari Google Play tetap menyimpan akun dan obrolan Anda.
 linux_download	Unduh bundel Linux
 invite_kicker	Undangan
 invite_h1	Gabung di GhalBol

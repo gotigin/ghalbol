@@ -30,6 +30,7 @@ feat_id_title	機器が持つ身元
 feat_id_body	インストールごとにローカルな暗号の身元が作られます。QR またはリンクで招待 — 電話番号もソーシャルログインも不要です。
 cta_google_play	Google Play
 cta_linux_dl	Linux のダウンロード
+cta_android_dl	Android のダウンロード
 invite_eyebrow	GhalBol · 招待
 invite_band_title	一度スキャン。オンラインになったらつながる。
 invite_step1	GhalBol の招待から、https://ghalbol.com/connect/… のリンクまたは QR を共有します。
@@ -50,6 +51,8 @@ names_body	Gotigin は商標です（技術が発見と出会う場所）。GOTI
 linux_eyebrow	デスクトップ
 linux_title	Linux 向け GhalBol
 linux_lead	x86_64 の製品版一式。書庫を展開し、./install.sh（ユーザーごと、~/.local へ）または ./run.sh でその場で試します。
+android_title	Android 向け GhalBol
+android_lead	Google Play のないスマートフォン向けです。ダウンロードしたファイルを開き、Android に確認されたらインストールを許可してください。ここからでも Google Play からでも、更新後もアカウントとチャットは残ります。
 linux_download	Linux 一式をダウンロード
 invite_kicker	招待
 invite_h1	GhalBol に参加

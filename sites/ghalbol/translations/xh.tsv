@@ -30,6 +30,7 @@ feat_id_title	Ubuni besixhobo
 feat_id_body	Ufakelo ngalunye lwenza ubuni bendawo bokufihla. Mema nge-QR okanye ikhonkco — ngaphandle kwenombolo yefowuni nangaphandle kokungena koluntu.
 cta_google_play	Google Play
 cta_linux_dl	Khuphela i-Linux
+cta_android_dl	Khuphela i-Android
 invite_eyebrow	I-GhalBol · Izimemo
 invite_band_title	Skena kanye. Qhagamshela xa ukwi-intanethi.
 invite_step1	Yabelana ngekhonkco lakho elithi https://ghalbol.com/connect/… okanye i-QR evela ku-Mema ku-GhalBol.
@@ -50,6 +51,8 @@ names_body	I-Gotigin luphawu lorhwebo (Apho ubugcisa buhlangana nokufumanisa). I
 linux_eyebrow	Idesika
 linux_title	I-GhalBol ye-Linux
 linux_lead	Ipakethe yemveliso ye-x86_64. Khupha ingobo uze uqalise i-./install.sh (ngomsebenzisi ngamnye, ku-~/.local) okanye i-./run.sh ukuze uzame apho.
+android_title	I-GhalBol ye-Android
+android_lead	Kwiifowuni ezingenayo i-Google Play. Vula ifayile ekhutshelweyo uze uvumele ufakelo ukuba i-Android iyabuza. Uhlaziyo olusuka apha okanye ku-Google Play luyayigcina iakhawunti yakho neencoko zakho.
 linux_download	Khuphela ipakethe ye-Linux
 invite_kicker	Isimemo
 invite_h1	Joyina ku-GhalBol

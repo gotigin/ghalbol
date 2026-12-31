@@ -30,6 +30,7 @@ feat_id_title	சாதனத்தின் சொந்த அடையாள�
 feat_id_body	ஒவ்வொரு நிறுவலும் உள்ளூர் மறையீட்டு அடையாளத்தை உருவாக்கும். QR அல்லது இணைப்பால் அழைப்பு — தொலைபேசி எண் அல்லது சமூக உள்நுழைவு இல்லை.
 cta_google_play	Google Play
 cta_linux_dl	Linux பதிவிறக்கம்
+cta_android_dl	Android பதிவிறக்கம்
 invite_eyebrow	GhalBol · அழைப்புகள்
 invite_band_title	ஒருமுறை வருடுங்கள். இணையத்தில் இருக்கும்போது இணையுங்கள்.
 invite_step1	GhalBol-இல் அழைப்பிலிருந்து உங்கள் https://ghalbol.com/connect/… இணைப்பு அல்லது QR-ஐப் பகிருங்கள்.
@@ -50,6 +51,8 @@ names_body	Gotigin வர்த்தக முத்திரை (தொழி�
 linux_eyebrow	மேசை
 linux_title	Linux-க்கான GhalBol
 linux_lead	x86_64 உற்பத்திப் பொதி. காப்பகத்தை விரித்து, பிறகு ./install.sh இயக்குங்கள் (பயனருக்கு, ~/.local-இல்) அல்லது இடத்திலேயே முயல ./run.sh.
+android_title	Android-க்கான GhalBol
+android_lead	Google Play இல்லாத ஃபோன்களுக்கு. பதிவிறக்கிய கோப்பைத் திறந்து, Android கேட்டால் நிறுவ அனுமதியுங்கள். இங்கிருந்தோ Google Play-இலிருந்தோ புதுப்பித்தாலும் உங்கள் கணக்கும் அரட்டைகளும் இருக்கும்.
 linux_download	Linux பொதியைப் பதிவிறக்கு
 invite_kicker	அழைப்பு
 invite_h1	GhalBol-இல் சேருங்கள்

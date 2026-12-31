@@ -27,8 +27,8 @@ if [[ ! -f "$PKG/privacy/index.html" ]]; then
   echo "error: privacy HTML missing after overlay" >&2
   exit 1
 fi
-if [[ ! -f "$PKG/connect/index.html" || ! -f "$PKG/download/linux/index.html" ]]; then
-  echo "error: connect or download/linux HTML missing after overlay" >&2
+if [[ ! -f "$PKG/connect/index.html" || ! -f "$PKG/download/linux/index.html" || ! -f "$PKG/download/android/index.html" ]]; then
+  echo "error: connect, download/linux or download/android HTML missing after overlay" >&2
   exit 1
 fi
 if ! grep -qE 'ghalbol-site(\.[0-9a-f]+)?\.wasm|web_gl|full_canvas|makepad' "$PKG/index.html"; then

@@ -30,6 +30,7 @@ feat_id_title	ڈیوائس ہُند پنُن پہچان
 feat_id_body	پرؠتھ انسٹال چھُ مقٲمی کرپٹوگرافک پہچان بناوان. QR یا لنک سٟتۍ دعوت — فون نمبر یا سماجی لاگ اِن چھُنہٕ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ڈاؤن لوڈ
+cta_android_dl	Android ڈاؤن لوڈ
 invite_eyebrow	GhalBol · دعوت
 invite_band_title	اکہِ لٹہِ سکین کٔرِو. آن لائن آسہِ تیلہِ جوڑِو.
 invite_step1	GhalBol ہٕنزِ دعوت پؠٹھ پنُن https://ghalbol.com/connect/… لنک یا QR شیئر کٔرِو.
@@ -50,6 +51,8 @@ names_body	Gotigin چھُ تجارتی نشان (یتہِ ٹیکنالوجی د�
 linux_eyebrow	ڈیسک ٹاپ
 linux_title	Linux خٲطرٕ GhalBol
 linux_lead	x86_64 پیداوار بنڈل. آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف، ~/.local اندر) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh چلاوِو.
+android_title	Android خٲطرٕ GhalBol
+android_lead	یِمن فونن منٛز Google Play چھُ نہٕ، تِہنٛدِ خٲطرٕ۔ ڈاؤنلوڈ کٔرمٕژ فایل کھولِو تہٕ Android پرٛژھِ تہٕ انسٹال کرنٕچ اجازت دِیو۔ یَتہِ پؠٹھہٕ یا Google Play پؠٹھہٕ اپڈیٹ کرنہٕ سٟتؠ چھِ تُہنٛد اکاؤنٹ تہٕ چیٹ روزان۔
 linux_download	Linux بنڈل ڈاؤن لوڈ کٔرِو
 invite_kicker	دعوت
 invite_h1	GhalBol پؠٹھ رَلِو

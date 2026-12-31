@@ -30,6 +30,7 @@ feat_id_title	උපකරණයේම අනන්‍යතාව
 feat_id_body	සෑම ස්ථාපනයක්ම දේශීය ගුප්ත අනන්‍යතාවක් සාදයි. QR හෝ සබැඳියකින් ආරාධනා — දුරකථන අංකයක් හෝ සමාජ පිවිසීමක් නැත.
 cta_google_play	Google Play
 cta_linux_dl	Linux බාගැනීම
+cta_android_dl	Android බාගැනීම
 invite_eyebrow	GhalBol · ආරාධනා
 invite_band_title	එක් වරක් ස්කෑන් කරන්න. මාර්ගගත වූ විට සම්බන්ධ වන්න.
 invite_step1	GhalBol ආරාධනාවෙන් https://ghalbol.com/connect/… සබැඳිය හෝ QR බෙදා ගන්න.
@@ -50,6 +51,8 @@ names_body	Gotigin වෙළඳ ලකුණයි (තාක්ෂණය සො
 linux_eyebrow	ඩෙස්ක්ටොප්
 linux_title	Linux සඳහා GhalBol
 linux_lead	x86_64 නිෂ්පාදන බණ්ඩලය. සංරක්ෂිතය ගලවා ./install.sh (පරිශීලකයෙකුට, ~/.local තුළ) හෝ එම ස්ථානයේ උත්සාහයට ./run.sh ධාවනය කරන්න.
+android_title	Android සඳහා GhalBol
+android_lead	Google Play නැති දුරකථන සඳහා. බාගත් ගොනුව විවෘත කර, Android ඇසුවොත් ස්ථාපනයට ඉඩ දෙන්න. මෙතැනින් හෝ Google Play වෙතින් යාවත්කාලීන කළත් ඔබේ ගිණුම සහ කතාබස් පවතී.
 linux_download	Linux බණ්ඩලය බාගන්න
 invite_kicker	ආරාධනාව
 invite_h1	GhalBol වෙත එක්වන්න

@@ -77,7 +77,8 @@ public final class GhalbolBattery extends BroadcastReceiver {
 
     /**
      * 1: left out of Android's battery saving. 2: the person or the phone forbade the background. 4:
-     * the phone's maker is known to pause apps as soon as the screen is off.
+     * the phone's maker is known to pause apps as soon as the screen is off, or the phone has no Google
+     * Play services, so that no signal can end a pause (GhalbolWake).
      */
     public static int state(Context context) {
         PowerManager power = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
@@ -89,7 +90,9 @@ public final class GhalbolBattery extends BroadcastReceiver {
                 state |= 2;
             }
         }
-        if (isStrictMaker(Build.MANUFACTURER) || isStrictMaker(Build.BRAND)) {
+        if (isStrictMaker(Build.MANUFACTURER)
+                || isStrictMaker(Build.BRAND)
+                || !GhalbolWake.canWake(context)) {
             state |= 4;
         }
         return state;
