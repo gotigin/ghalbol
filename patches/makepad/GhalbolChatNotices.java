@@ -2,11 +2,15 @@ package dev.makepad.android;
 
 import android.app.Activity;
 import android.app.Notification;
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.media.AudioAttributes;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.service.notification.StatusBarNotification;
 
 /**
@@ -22,7 +26,48 @@ final class GhalbolChatNotices {
 
     private static final String GROUP = "ghalbol_chats";
 
+    private static final String CHANNEL = "ghalbol_messages";
+    /** Of versions up to 1.3.0. It never vibrated, and an app can't change that afterwards. */
+    private static final String OLD_CHANNEL = "ghalbol";
+
     private GhalbolChatNotices() {}
+
+    /**
+     * The channel of messages, missed calls and the reminder to unlock: with sound and vibration,
+     * unless the person chose otherwise. Also called from Rust.
+     */
+    static synchronized String channel(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return CHANNEL;
+        }
+        NotificationManager manager = manager(context);
+        if (manager.getNotificationChannel(CHANNEL) != null) {
+            return CHANNEL;
+        }
+        NotificationChannel old = manager.getNotificationChannel(OLD_CHANNEL);
+        NotificationChannel channel =
+                new NotificationChannel(
+                        CHANNEL,
+                        "GhalBol",
+                        old == null ? NotificationManager.IMPORTANCE_HIGH : old.getImportance());
+        channel.enableVibration(true);
+        if (old == null) {
+            channel.setSound(
+                    Settings.System.DEFAULT_NOTIFICATION_URI,
+                    new AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build());
+        } else {
+            // The person may have chosen another sound, or none.
+            channel.setSound(old.getSound(), old.getAudioAttributes());
+        }
+        manager.createNotificationChannel(channel);
+        if (old != null) {
+            manager.deleteNotificationChannel(OLD_CHANNEL);
+        }
+        return CHANNEL;
+    }
 
     /**
      * Opens the app, and there {@code chat}. Null leaves the app as it is. The activity is asked for
