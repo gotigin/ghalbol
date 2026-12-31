@@ -1362,6 +1362,8 @@ fn text_done(recipient: &str, t: &TextUpload, sent: Result<Value, String>) -> bo
         return true;
     }
     stop_line(recipient);
+    // The worker sends the text again, and its own connection may be as dead as this one.
+    crate::background::doubt_connections();
     false
 }
 
@@ -2181,6 +2183,51 @@ mod tests {
         crate::session_runtime::lock_identity();
         crate::dm_event_handler::clear_p2p_handler_context();
         crate::app_paths::clear_test_data_directory();
+    }
+
+    /// Between the app and a mailbox server in this process stands a relay. It goes on taking what
+    /// comes, but passes nothing on any more: a connection that died without a sign.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_text_on_a_dead_connection_is_given_up_soon() {
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let server = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let behind = server.local_addr().unwrap();
+        tokio::spawn(async move { axum::serve(server, ghalbol_delivery::app(state)).await });
+        let relay = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", relay.local_addr().unwrap());
+        static DEAD: AtomicBool = AtomicBool::new(false);
+        tokio::spawn(async move {
+            while let Ok((near, _)) = relay.accept().await {
+                let far = tokio::net::TcpStream::connect(behind).await.unwrap();
+                let ((near_in, near_out), (far_in, far_out)) = (near.into_split(), far.into_split());
+                let pass = async |mut from: tokio::net::tcp::OwnedReadHalf, mut to: tokio::net::tcp::OwnedWriteHalf| {
+                    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+                    let mut some = [0; 4096];
+                    while let Ok(n @ 1..) = from.read(&mut some).await {
+                        if !DEAD.load(Ordering::SeqCst) && to.write_all(&some[..n]).await.is_err() {
+                            return;
+                        }
+                    }
+                };
+                tokio::spawn(async move { tokio::join!(pass(near_in, far_out), pass(far_in, near_out)) });
+            }
+        });
+
+        let identity = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (me, to) = (identity(), identity().identity_wire());
+        let mut session = connect_and_auth(&url, &me, None).await.unwrap();
+        session.upload_text(&me, "alive", &to, "hello", None, now_ms(), None).await.unwrap();
+        DEAD.store(true, Ordering::SeqCst);
+        let began = Instant::now();
+        let sent = session.upload_text(&me, "dead", &to, "hello", None, now_ms(), None).await;
+        let e = sent.unwrap_err();
+        assert!(!is_hard_upload_error(&e), "it stays waiting and goes out again: {e}");
+        assert!(began.elapsed() < Duration::from_secs(20), "{:?}", began.elapsed());
+
+        // The same text again, on a new connection.
+        DEAD.store(false, Ordering::SeqCst);
+        let mut session = connect_and_auth(&url, &me, None).await.unwrap();
+        session.upload_text(&me, "dead", &to, "hello", None, now_ms(), None).await.unwrap();
     }
 
     /// Against a mailbox server in this process, as through Tor: the second text is written while the

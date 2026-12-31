@@ -23,7 +23,7 @@ mod ws;
 
 pub use classify::FailureClass;
 pub use http::{HttpDial, build_reqwest_blocking_client};
-pub use mode::{AMBIGUOUS_ESCALATE_THRESHOLD, Way, direct_works, tor_in_use, way};
+pub use mode::{AMBIGUOUS_ESCALATE_THRESHOLD, Way, direct_works, neighbour_works, tor_in_use, way};
 pub use probe::{err_targets_ghalbol_host, general_internet_works};
 pub use tor::key_for;
 pub use unnamed::remember;
