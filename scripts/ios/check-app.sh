@@ -92,8 +92,13 @@ picture B 10-files
 close_files B
 across B "Message" 83
 sleep 4
+picture B 10-camera-asked
+may "B: iOS asks for the camera" phone B click 20 "Allow"
+sleep 5
 picture B 10-camera
-phone B click 5 "Back" >/dev/null 2>&1 || phone B click 5 "Close" >/dev/null 2>&1
+# The cross, in the line of the name.
+across B "$KEY" 8
+sleep 2
 front B
 across B "$KEY" 90
 sleep 2
