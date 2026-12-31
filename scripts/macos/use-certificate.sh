@@ -3,7 +3,7 @@
 # their own, and tells the next steps how package_macos.sh finds them. The Mac is thrown away
 # afterwards. Prints none of them.
 #
-# APPLE_P12_PASSWORD opens these three files, given as base64. The first is needed:
+# APPLE_P12_PASSWORD opens these three files, given as base64. What is not there is left out:
 #   APPLE_DEVELOPER_ID_P12   "Developer ID Application", for the .dmg
 #   APPLE_DISTRIBUTION_P12   "Apple Distribution", for the app in Apple's store
 #   APPLE_MAC_INSTALLER_P12  "3rd Party Mac Developer Installer", for the package that is uploaded
@@ -19,7 +19,7 @@ WORD="$(openssl rand -hex 24)"
 security create-keychain -p "$WORD" "$KEYCHAIN"
 security set-keychain-settings -lut 21600 "$KEYCHAIN"
 security unlock-keychain -p "$WORD" "$KEYCHAIN"
-for file in "${APPLE_DEVELOPER_ID_P12:?}" "${APPLE_DISTRIBUTION_P12:-}" "${APPLE_MAC_INSTALLER_P12:-}"; do
+for file in "${APPLE_DEVELOPER_ID_P12:-}" "${APPLE_DISTRIBUTION_P12:-}" "${APPLE_MAC_INSTALLER_P12:-}"; do
   [[ -n "$file" ]] || continue
   printf '%s' "$file" | base64 --decode >"$PLACE/certificate.p12"
   security import "$PLACE/certificate.p12" -k "$KEYCHAIN" -P "$APPLE_P12_PASSWORD" \
@@ -37,7 +37,7 @@ tell() {
   echo "$1=$name" >>"$GITHUB_ENV"
   echo "ready: $3"
 }
-tell GHALBOL_MAC_SIGN codesigning "Developer ID Application"
+[[ -z "${APPLE_DEVELOPER_ID_P12:-}" ]] || tell GHALBOL_MAC_SIGN codesigning "Developer ID Application"
 [[ -z "${APPLE_DISTRIBUTION_P12:-}" ]] || tell GHALBOL_MAC_STORE_SIGN codesigning "Apple Distribution"
 [[ -z "${APPLE_MAC_INSTALLER_P12:-}" ]] || tell GHALBOL_MAC_INSTALLER basic "3rd Party Mac Developer Installer"
 

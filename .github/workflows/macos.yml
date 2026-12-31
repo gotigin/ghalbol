@@ -113,13 +113,15 @@ jobs:
         with:
           key: macos-package
           cache-on-failure: true
+      # In the order of the release run (packages.yml).
+      - run: ./scripts/package_macos.sh --build-only
       - run: ./scripts/macos/test-certificate.sh
-      - run: ./scripts/package_macos.sh
+      - run: ./scripts/package_macos.sh --built
       - name: Start it from the .dmg
         run: ./scripts/macos/check-dmg.sh dist/ghalbol-macos.dmg out
       - name: Package for the store
         run: |
-          ./scripts/package_macos.sh --store
+          ./scripts/package_macos.sh --store --built
           pkgutil --check-signature dist/ghalbol-macos.pkg
           pkgutil --payload-files dist/ghalbol-macos.pkg | head -5
       - name: Pictures as text (base64 of JPEG)

@@ -4,7 +4,9 @@ use dispatch2::DispatchQueue;
 use objc2::rc::Retained;
 use objc2::runtime::NSObject;
 use objc2::{AnyThread, MainThreadMarker, define_class, msg_send, sel};
-use objc2_app_kit::{NSApplication, NSWorkspace};
+use objc2_app_kit::{
+    NSApplication, NSPasteboard, NSPasteboardContentsOptions, NSPasteboardTypeString, NSWorkspace,
+};
 use objc2_foundation::{
     NSAppleEventDescriptor, NSAppleEventManager, NSObjectProtocol, NSString, NSURL,
 };
@@ -35,6 +37,21 @@ pub(crate) fn raise() {
             }
         }
     });
+}
+
+/// Copy a text for this Mac alone: not for the person's other devices, and marked so that programs
+/// which keep a history of copies leave it out (nspasteboard.org).
+pub fn copy_secret(text: &str) -> Result<(), String> {
+    let board = NSPasteboard::generalPasteboard();
+    board.prepareForNewContentsWithOptions(NSPasteboardContentsOptions::CurrentHostOnly);
+    // SAFETY: a constant of the system.
+    let kind = unsafe { NSPasteboardTypeString };
+    if !board.setString_forType(&NSString::from_str(text), kind) {
+        return Err("not copied".into());
+    }
+    let mark = NSString::from_str("org.nspasteboard.ConcealedType");
+    board.setString_forType(&NSString::new(), &mark);
+    Ok(())
 }
 
 /// Open a web page, a mail or a file with the program that this Mac uses for it. From any thread.

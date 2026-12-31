@@ -186,6 +186,16 @@ two_people() {
   call voice "Voice call"
   call video "Video call"
 
+  # What came from somebody else is marked as a download, also the copy that another program opens.
+  hand "$PID_B" click 10 "from-a-mac" >/dev/null
+  sleep 3
+  hand screen shot "$OUT/file-6-opened.png"
+  local copy
+  copy="$(find "$OUT/home-B" -path '*from-a-mac*' -type f | head -1)"
+  [[ -n "$copy" ]] && xattr -p com.apple.quarantine "$copy" >/dev/null 2>&1 &&
+    good "B: the opened file is marked" || bad "B: the opened file is not marked: ${copy:-none}"
+  killall TextEdit 2>/dev/null
+
   # B ends. A link from outside comes to A, and after a new start the Keychain opens A's account.
   kill "$PID_B"; wait "$PID_B" 2>/dev/null
   hand "$PID_A" click 10 "Settings" >/dev/null
@@ -244,6 +254,8 @@ done
 KEPT="$(find "$HOME/Library" -path '*sounds/chosen.json' 2>/dev/null | head -1)"
 [[ "$(grep -o "Blow.aiff" "$KEPT" 2>/dev/null | wc -l)" -eq 2 ]] && good "C: both sounds are kept" ||
   bad "C: chosen sounds are $(cat "$KEPT" 2>/dev/null)"
+xattr -p com.apple.quarantine "$KEPT" >/dev/null 2>&1 && good "C: files it writes are marked" ||
+  bad "C: files it writes are not marked"
 hand "$PID_C" scroll 80
 in_settings "Write to us" && sleep 2
 hand "$PID_C" shot "$OUT/C-2-write-to-us.png"

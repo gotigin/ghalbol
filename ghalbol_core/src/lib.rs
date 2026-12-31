@@ -143,6 +143,8 @@ mod apple_speech;
 mod apple_notice;
 #[cfg(target_os = "macos")]
 mod mac_app;
+#[cfg(target_os = "macos")]
+pub use mac_app::copy_secret;
 #[cfg(target_os = "windows")]
 mod windows_notice;
 #[cfg(target_os = "windows")]
