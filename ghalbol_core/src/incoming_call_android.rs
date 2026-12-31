@@ -538,6 +538,23 @@ mod imp {
         Ok(referrer)
     }
 
+    pub fn google_services() -> Result<bool, String> {
+        let mut yes = false;
+        with_context(|env, context| {
+            let wake = app_class(env, context, WAKE)?;
+            yes = env
+                .call_static_method(
+                    &wake,
+                    jni_str!("canWake"),
+                    jni_sig!("(Landroid/content/Context;)Z"),
+                    &[JValue::Object(context)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(yes)
+    }
+
     pub fn from_play() -> Result<bool, String> {
         let mut yes = false;
         with_context(|env, context| {
@@ -1704,6 +1721,13 @@ pub(crate) fn install_referrer() -> String {
         crate::flow_log::warn("app", format!("install link: {e}"));
         String::new()
     })
+}
+
+/// Whether this phone has Google Play services, switched on. An unanswered question counts as yes, as
+/// on nearly every phone. See `GhalbolWake.java`.
+#[cfg(target_os = "android")]
+pub(crate) fn google_services() -> bool {
+    imp::google_services().unwrap_or(true)
 }
 
 /// Whether Google Play installed this copy. See `GhalbolUpdate.java`.

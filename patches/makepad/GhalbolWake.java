@@ -53,7 +53,7 @@ public final class GhalbolWake extends BroadcastReceiver {
     }
 
     /** Whether this phone has Google Play services, switched on. */
-    static boolean canWake(Context context) {
+    public static boolean canWake(Context context) {
         try {
             return context.getPackageManager().getApplicationInfo(GMS, 0).enabled;
         } catch (PackageManager.NameNotFoundException e) {
