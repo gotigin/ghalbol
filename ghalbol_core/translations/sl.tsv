@@ -540,6 +540,9 @@ mute_always	Vedno
 forward	Posreduj
 forwarded	Posredovano
 send_to	Pošlji osebi…
+share_contact	Deli stik
+share_contact_body	Kdor ima to povezavo, lahko piše osebi {name}.
+other_app	Druga aplikacija…
 go_on	Naprej
 text_sent	Poslano
 sound_ringtone	Melodija zvonjenja

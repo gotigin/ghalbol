@@ -518,6 +518,9 @@ mute_always	I gcónaí
 forward	Cuir ar aghaidh
 forwarded	Curtha ar aghaidh
 send_to	Seol chuig…
+share_contact	Comhroinn teagmhálaí
+share_contact_body	Is féidir le haon duine a bhfuil an nasc seo aige scríobh chuig {name}.
+other_app	Aip eile…
 go_on	Ar aghaidh
 text_sent	Seolta
 sound_ringtone	Ton buailte

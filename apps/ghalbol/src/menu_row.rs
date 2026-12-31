@@ -31,8 +31,8 @@ fn sign_color(sign: &str) -> Vec4 {
         "\u{f519}" | "\u{f075}" | "\u{f08d}" => "sign_special",
         // Amber, to change or hold: rename and edit, pause, mute and for how long.
         "\u{f304}" | "\u{f04c}" | "\u{f1f6}" | "\u{f017}" | "\u{f133}" => "sign_change",
-        // Teal, to get what is there: old messages, copy.
-        "\u{f1da}" | "\u{f0c5}" => "sign_get",
+        // Teal, to get what is there: old messages, copy, public key.
+        "\u{f1da}" | "\u{f0c5}" | "\u{f084}" => "sign_get",
         // Orange, a warning: report.
         "\u{f024}" => "sign_warn",
         // Red, to stop or take away: block, remove contact, delete, cancel.

@@ -518,6 +518,9 @@ mute_always	ہمیشہ
 forward	آگے بھیجیں
 forwarded	آگے بھیج دیا گیا
 send_to	کسے بھیجیں…
+share_contact	رابطہ شیئر کریں
+share_contact_body	جس کے پاس یہ لنک ہو، وہ {name} کو لکھ سکتا ہے۔
+other_app	دوسری ایپ…
 go_on	آگے
 text_sent	بھیج دیا گیا
 sound_ringtone	رنگ ٹون

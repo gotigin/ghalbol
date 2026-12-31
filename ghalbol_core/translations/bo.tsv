@@ -540,6 +540,9 @@ mute_always	རྟག་པར
 forward	གཞན་ལ་བརྒྱུད་གཏོང་
 forwarded	བརྒྱུད་བཏང་ཟིན།
 send_to	སུ་ལ་གཏོང་…
+share_contact	འབྲེལ་མི་མཉམ་སྤྱོད
+share_contact_body	སྦྲེལ་མཐུད་འདི་ཡོད་མཁན་སུ་ཡིན་ཡང་ {name} ལ་འཕྲིན་ཡིག་གཏོང་ཐུབ།
+other_app	མཉེན་ཆས་གཞན་…
 go_on	རྗེས་མ་
 text_sent	བཏང་ཟིན།
 sound_ringtone	འབོད་སྒྲ།

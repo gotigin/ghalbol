@@ -185,6 +185,9 @@ pub struct App {
     /// The contact that the open "rename", "remove_contact" or "report" sheet is about.
     #[rust]
     sheet_peer: String,
+    /// The name on the page "Share contact" when "Send to…" was tapped, and whose contact it is.
+    #[rust]
+    shared_name: Option<(String, String)>,
     /// What the person is about to write to us.
     #[rust]
     letter: Letter,
@@ -422,9 +425,9 @@ pub struct App {
     #[cfg(target_os = "android")]
     #[rust]
     call_when_left: Option<String>,
-    /// The Contacts tab as drawn: what it says without contacts, then names and keys.
+    /// The Contacts tab as drawn: its title, what it says without contacts, then names and keys.
     #[rust]
-    contact_rows: Option<(String, Vec<(String, String)>)>,
+    contact_rows: Option<([String; 2], Vec<(String, String)>)>,
     #[rust]
     seen_algo: f64,
     #[rust]
@@ -435,6 +438,9 @@ pub struct App {
     roster_query: String,
     #[rust]
     filter: ListFilter,
+    /// The chosen filter as last brought into sight: it, the width of the strip, its own width.
+    #[rust]
+    filter_in_sight: (ListFilter, f64, f64),
     #[rust]
     seen_answered: f64,
     /// The chat that the core was told is being read, or nothing (`app_open_room.rs`).

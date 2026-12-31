@@ -25,6 +25,11 @@ impl ListFilter {
         }
     }
 
+    /// How many chats stand in the list. The open one is not counted as unread once it was read.
+    fn count(self, roster: &[RosterEntry]) -> usize {
+        roster.iter().filter(|r| !r.is_blocked && self.shows(r, false)).count()
+    }
+
     /// What an empty list says.
     pub(crate) fn empty_texts(self) -> (String, String) {
         match self {
@@ -33,6 +38,16 @@ impl ListFilter {
             Self::YourTurn => (i18n::tr("your_turn_empty"), i18n::tr("your_turn_empty_body")),
         }
     }
+}
+
+/// "Unread · 3", and the word alone when there are none.
+pub(crate) fn with_count(word: &str, count: usize) -> String {
+    if count == 0 { word.to_string() } else { format!("{word} · {count}") }
+}
+
+/// Where a strip scrolled to `at`, `room` wide, has to stand to show the button at `start` whole.
+fn scroll_to_see(at: f64, room: f64, start: f64, width: f64) -> f64 {
+    at.max(start + width - room).min(start)
 }
 
 impl App {
@@ -57,21 +72,44 @@ impl App {
         }
     }
 
-    /// The buttons above the list; `turns` chats wait for an answer.
-    pub(crate) fn show_filters(&self, cx: &mut Cx, turns: usize) {
-        let your_turn = match turns {
-            0 => i18n::tr("your_turn"),
-            n => format!("{} · {n}", i18n::tr("your_turn")),
-        };
-        for (id, filter, text) in [
-            (ids!(filter_all), ListFilter::All, i18n::tr("filter_all")),
-            (ids!(filter_unread), ListFilter::Unread, i18n::tr("filter_unread")),
-            (ids!(filter_turn), ListFilter::YourTurn, your_turn),
+    /// The buttons above the list, each with the number of its chats.
+    pub(crate) fn show_filters(&self, cx: &mut Cx, roster: &[RosterEntry]) {
+        for (id, filter, word) in [
+            (ids!(filter_all), ListFilter::All, "filter_all"),
+            (ids!(filter_unread), ListFilter::Unread, "filter_unread"),
+            (ids!(filter_turn), ListFilter::YourTurn, "your_turn"),
         ] {
+            let text = with_count(&i18n::tr(word), filter.count(roster));
             self.ui.button(cx, id).set_text(cx, &text);
             apply_algo_chip_style(cx, &mut self.ui.widget(cx, id), self.filter == filter);
         }
         self.ui.widget(cx, ids!(roster_filters)).set_visible(cx, self.search.trim().is_empty());
+    }
+
+    /// Scroll the strip so that the chosen filter shows whole, with its number, when it was chosen
+    /// or when the room for it changed. In between the strip stays where a finger put it.
+    pub(crate) fn show_chosen_filter(&mut self, cx: &mut Cx) {
+        let chosen = match self.filter {
+            ListFilter::All => ids!(filter_all),
+            ListFilter::Unread => ids!(filter_unread),
+            ListFilter::YourTurn => ids!(filter_turn),
+        };
+        let strip = self.ui.view(cx, ids!(roster_filters));
+        let (seen, first, chip) = (
+            strip.area().rect(cx),
+            self.ui.button(cx, ids!(filter_all)).area().rect(cx),
+            self.ui.button(cx, chosen).area().rect(cx),
+        );
+        let now = (self.filter, seen.size.x, chip.size.x);
+        if seen.size.x <= 0.0 || chip.size.x <= 0.0 || now == self.filter_in_sight {
+            return;
+        }
+        self.filter_in_sight = now;
+        let at = seen.pos.x - first.pos.x;
+        let to = scroll_to_see(at, seen.size.x, chip.pos.x - first.pos.x, chip.size.x);
+        if to != at {
+            strip.set_scroll_pos(cx, dvec2(to, 0.0));
+        }
     }
 
     /// "No reply needed" was tapped in one of the rows.
@@ -109,5 +147,29 @@ mod tests {
             assert_eq!(shown(ListFilter::YourTurn, &row), turn);
         }
         assert!(ListFilter::Unread.shows(&row(0, false), true), "open beside the list");
+    }
+
+    #[test]
+    fn the_chosen_filter_shows_whole() {
+        assert_eq!(scroll_to_see(0.0, 300.0, 180.0, 100.0), 0.0, "it already does");
+        assert_eq!(scroll_to_see(0.0, 250.0, 180.0, 100.0), 30.0, "cut on the right");
+        assert_eq!(scroll_to_see(30.0, 250.0, 0.0, 70.0), 0.0, "cut on the left");
+        assert_eq!(scroll_to_see(0.0, 80.0, 180.0, 100.0), 180.0, "wider than the strip: its beginning");
+    }
+
+    #[test]
+    fn each_filter_counts_its_own_chats_without_blocked_people() {
+        let row = |unread, your_turn, is_blocked| RosterEntry {
+            unread,
+            your_turn,
+            is_blocked,
+            ..crate::chat_helpers::bubble_tests::contact()
+        };
+        let roster = [row(5, true, false), row(0, true, false), row(0, false, false), row(1, true, true)];
+        assert_eq!(ListFilter::All.count(&roster), 3);
+        assert_eq!(ListFilter::Unread.count(&roster), 1, "chats, not messages");
+        assert_eq!(ListFilter::YourTurn.count(&roster), 2);
+        assert_eq!(with_count("All", 3), "All · 3");
+        assert_eq!(with_count("All", 0), "All");
     }
 }

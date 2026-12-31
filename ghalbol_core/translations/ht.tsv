@@ -540,6 +540,9 @@ mute_always	Toujou
 forward	Transfere
 forwarded	Transfere deja
 send_to	Voye bay…
+share_contact	Pataje kontak
+share_contact_body	Nenpòt moun ki gen lyen sa a ka ekri {name}.
+other_app	Yon lòt aplikasyon…
 go_on	Swivan
 text_sent	Voye deja
 sound_ringtone	Sonnri

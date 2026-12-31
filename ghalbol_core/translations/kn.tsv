@@ -518,6 +518,9 @@ mute_always	ಯಾವಾಗಲೂ
 forward	ಫಾರ್ವರ್ಡ್ ಮಾಡಿ
 forwarded	ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ
 send_to	ಯಾರಿಗೆ ಕಳುಹಿಸಬೇಕು…
+share_contact	ಸಂಪರ್ಕ ಹಂಚಿಕೊಳ್ಳಿ
+share_contact_body	ಈ ಲಿಂಕ್ ಇರುವ ಯಾರಾದರೂ {name} ಅವರಿಗೆ ಬರೆಯಬಹುದು.
+other_app	ಬೇರೆ ಆ್ಯಪ್…
 go_on	ಮುಂದೆ
 text_sent	ಕಳುಹಿಸಲಾಗಿದೆ
 sound_ringtone	ರಿಂಗ್‌ಟೋನ್

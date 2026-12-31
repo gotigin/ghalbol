@@ -540,6 +540,9 @@ mute_always	Toujours
 forward	Transférer
 forwarded	Transféré
 send_to	Envoyer à…
+share_contact	Partager le contact
+share_contact_body	Toute personne qui a ce lien peut écrire à {name}.
+other_app	Autre application…
 go_on	Suivant
 text_sent	Envoyé
 sound_ringtone	Sonnerie

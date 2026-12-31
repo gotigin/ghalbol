@@ -518,6 +518,9 @@ mute_always	Aina
 forward	Välitä
 forwarded	Välitetty
 send_to	Lähetä vastaanottajalle…
+share_contact	Jaa yhteystieto
+share_contact_body	Kuka tahansa, jolla on tämä linkki, voi kirjoittaa käyttäjälle {name}.
+other_app	Toinen sovellus…
 go_on	Seuraava
 text_sent	Lähetetty
 sound_ringtone	Soittoääni

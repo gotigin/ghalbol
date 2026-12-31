@@ -1170,7 +1170,7 @@ impl App {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
-        for id in [ids!(paste_input), ids!(pk_input), ids!(alias_input)] {
+        for id in [ids!(paste_input), ids!(pk_input), ids!(alias_input), ids!(contact_name_input)] {
             self.ui.text_input(cx, id).set_text(cx, "");
         }
     }
@@ -1526,6 +1526,7 @@ impl App {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
+        self.shared_name = None;
         self.contact_rows = None;
         self.lists = Default::default();
         self.contacts_file = Default::default();
@@ -1550,6 +1551,7 @@ impl App {
             ids!(paste_input),
             ids!(pk_input),
             ids!(alias_input),
+            ids!(contact_name_input),
             ids!(search_input),
             ids!(people_search),
             ids!(contact_hide_address_warning_lbl),
@@ -1696,7 +1698,7 @@ impl App {
         let body = i18n::shown(&body);
         let action = action.to_string();
         let stop = action.clone();
-        let show_invite = page == crate::app_invite::PAGE;
+        let show_invite = crate::app_invite::is_page(page);
         let show_scan = page == "scan";
         let show_paste = matches!(
             page,
@@ -1850,6 +1852,8 @@ impl App {
         let lang = self.lang.clone();
         match page {
             crate::app_invite::PAGE => self.open_invite_page(cx),
+            crate::app_invite::CONTACT_PAGE => self.open_share_contact(cx),
+            crate::app_contact::KEY_PAGE => self.show_contact_key(cx),
             "join" => self.show_sheet(
                 cx,
                 page,

@@ -540,6 +540,9 @@ mute_always	تل
 forward	مخکې ولېږئ
 forwarded	مخکې ولېږل شو
 send_to	چا ته ولېږئ…
+share_contact	اړیکه شریکه کړئ
+share_contact_body	هر څوک چې دا لینک ولري، {name} ته لیکلی شي.
+other_app	بل اپلیکېشن…
 go_on	بل
 text_sent	ولېږل شو
 sound_ringtone	د زنګ غږ

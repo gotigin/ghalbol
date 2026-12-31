@@ -518,6 +518,9 @@ mute_always	အမြဲတမ်း
 forward	တစ်ဆင့်​ပို့​ရန်
 forwarded	တစ်ဆင့်​ပို့​ပြီး
 send_to	ပို့​ရန်​လူ…
+share_contact	အဆက်အသွယ်​မျှဝေ​ရန်
+share_contact_body	ဤလင့်ခ်ရှိသူတိုင်း {name} ထံ စာရေးနိုင်သည်။
+other_app	အခြား​အက်ပ်…
 go_on	ရှေ့သို့
 text_sent	ပို့​ပြီးပါပြီ
 sound_ringtone	ဖုန်းမြည်သံ

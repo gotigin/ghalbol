@@ -540,6 +540,9 @@ mute_always	Altyd
 forward	Stuur aan
 forwarded	Aangestuur
 send_to	Stuur aan …
+share_contact	Deel kontak
+share_contact_body	Enigiemand wat hierdie skakel het, kan vir {name} skryf.
+other_app	’n Ander app …
 go_on	Volgende
 text_sent	Gestuur
 sound_ringtone	Luitoon

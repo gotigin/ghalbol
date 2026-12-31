@@ -81,7 +81,7 @@ GhalBol 1.4.0:
 - Choose your own ringtone and message sound
 - Messages have a clear sound of their own, and vibrate
 - Write to us from Settings, with feedback or a problem. You read everything before it goes out
-- Messages leave sooner after a change of network
+- Share a contact from the menu of a chat
 - A call goes on when the speaker or microphone doesn't work, and tells you so
 - Missed calls appear even if your phone was off when they came
 - Fixed: after deleting an account, the older one on the phone opens again

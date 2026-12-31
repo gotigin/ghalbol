@@ -769,6 +769,8 @@ script_mod! {
                                     menu_live_button := MenuRow{ sign: "\u{f519}" visible: false text: "" }
                                     menu_add_button := MenuRow{ sign: "\u{f234}" text: "Add contact" }
                                     menu_rename_button := MenuRow{ sign: "\u{f304}" visible: false text: "" }
+                                    menu_share_button := MenuRow{ sign: "\u{f1e0}" visible: false text: "" }
+                                    menu_key_button := MenuRow{ sign: "\u{f084}" text: "" }
                                     // This contact only; the switch in Settings covers everyone.
                                     menu_hide_address := View{
                                         visible: false
@@ -2247,6 +2249,17 @@ script_mod! {
                                 height: Fit
                                 flow: Down
                                 spacing: 12
+                                // Above the picture, which holds the name. Only for a contact.
+                                contact_name_box := View{
+                                    visible: false
+                                    width: Fill
+                                    height: Fit
+                                    contact_name_input := Field{
+                                        empty_text: "Display name"
+                                        width: Fill
+                                        height: Fit
+                                    }
+                                }
                                 SolidView{
                                     show_bg: true
                                     draw_bg.color: #FFFFFF
@@ -2267,6 +2280,7 @@ script_mod! {
                                     invite_name_switch := Switch{ text: "" }
                                 }
                                 ActionStack{
+                                    other_app_button := StackSecondaryBtn{ text: "" visible: false }
                                     qr_link_button := StackSecondaryBtn{ text: "Copy link" visible: false }
                                     qr_copy_button := StackSecondaryBtn{ text: "Copy QR picture" visible: false }
                                     qr_save_button := StackSecondaryBtn{ text: "Save QR picture" visible: false }

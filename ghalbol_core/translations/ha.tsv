@@ -540,6 +540,9 @@ mute_always	Koyaushe
 forward	Tura gaba
 forwarded	An tura gaba
 send_to	Aika zuwa…
+share_contact	Raba lambar sadarwa
+share_contact_body	Duk wanda yake da wannan hanya zai iya rubuta wa {name}.
+other_app	Wata manhaja…
 go_on	Na gaba
 text_sent	An aika
 sound_ringtone	Sautin kira

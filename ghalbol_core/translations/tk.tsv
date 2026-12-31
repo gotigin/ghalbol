@@ -518,6 +518,9 @@ mute_always	Hemişe
 forward	Başga birine iber
 forwarded	Başga birine iberildi
 send_to	Kime ibermeli…
+share_contact	Kontakty paýlaş
+share_contact_body	Bu baglanyşygy bar bolan her kim {name} atly adama ýazyp biler.
+other_app	Başga programma…
 go_on	Indiki
 text_sent	Iberildi
 sound_ringtone	Jaň sesi

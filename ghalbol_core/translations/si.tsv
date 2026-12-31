@@ -540,6 +540,9 @@ mute_always	සැමවිටම
 forward	ඉදිරියට යවන්න
 forwarded	ඉදිරියට යැව්වා
 send_to	යවන්නේ කාටද…
+share_contact	සම්බන්ධතාව බෙදාගන්න
+share_contact_body	මෙම සබැඳිය ඇති ඕනෑම කෙනෙකුට {name} වෙත ලිවිය හැක.
+other_app	වෙනත් යෙදුමක්…
 go_on	ඊළඟ
 text_sent	යැව්වා
 sound_ringtone	නාද රටාව

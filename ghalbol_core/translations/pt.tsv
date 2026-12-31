@@ -540,6 +540,9 @@ mute_always	Sempre
 forward	Reencaminhar
 forwarded	Reencaminhada
 send_to	Enviar para…
+share_contact	Partilhar contacto
+share_contact_body	Qualquer pessoa que tenha esta ligação pode escrever a {name}.
+other_app	Outra aplicação…
 go_on	Seguinte
 text_sent	Enviado
 sound_ringtone	Toque
