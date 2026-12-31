@@ -190,6 +190,10 @@ pub(crate) fn ring_in_front() {
 }
 
 fn ring(shown: &mut Option<Shown>, peer: &str, call_id: &str, update: &CXCallUpdate) {
+    // The simulated iPhone has no such page and declines the call at once. There GhalBol's own rings.
+    if cfg!(target_abi = "sim") {
+        return info("call", "a simulated iPhone has no page for calls");
+    }
     // A sound that is being tried in Settings.
     let _ = crate::desktop_sounds::stop_sound();
     let watcher: std::io::Result<JoinHandle<()>> =

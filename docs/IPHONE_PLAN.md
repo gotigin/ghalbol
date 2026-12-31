@@ -13,11 +13,13 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 - The app builds for the simulator, and the type check for a real iPhone passed on GitHub's Mac (last at commit `b302563`; it runs only after the simulator test has passed).
 - It starts, draws its first page correctly, and its buttons answer a tap (commit `a628d20`, run 52806612878, third attempt).
 - One iPhone opens the other's invitation link, and messages go both ways, with their ticks, light and dark (run 52916578513).
+- The paused app hears the signal for a message. The question about the camera, its page ("no camera" in a simulator), Contacts, blocked contacts, the QR code, pasting a link, Ringtone and Message sound work (run 52992898453). An account and Settings work on a simulated iPad (run 52974573211).
 - The other parts are written but have not run; see [What is written](#what-is-written).
 
 **Not done**
 
-- Untried in the simulator: files, calls, most of the settings.
+- Untried in the simulator: a call that is answered, sending files, the lower half of Settings.
+- Apple's page for calls can only be tried on a real iPhone. In run 52992898453 the call was declined the moment it was reported to that page, with nobody touching it. So in a simulator GhalBol's own page rings (`ios_calls.rs`).
 - What is under [What is still missing](#what-is-still-missing), the wake-up above all.
 
 **The black page (solved)**
@@ -47,7 +49,7 @@ The iPhone test stops at the first problem, so it has been red in every run so f
 
 **The signal in the simulator**
 
-In run 52936649607 iOS showed "New message", but told the app nothing: "No valid 'aps-environment' entitlement string found". `scripts/ios/entitlements.plist` now asks for it. A simulated iPhone reads it from the program itself (`apps/ghalbol/build.rs`), a real one from the signature, which does not exist yet. With it that line was gone (run 52944730718), but the app still said nothing within six seconds. The test now waits a minute, tries it again with the app in front, and the app writes down when iOS refuses an address.
+In run 52936649607 iOS showed "New message", but told the app nothing: "No valid 'aps-environment' entitlement string found". `scripts/ios/entitlements.plist` now asks for it. A simulated iPhone reads it from the program itself (`apps/ghalbol/build.rs`), a real one from the signature, which does not exist yet. With it that line was gone (run 52944730718). The app itself hears the signal since the test copy has the background mode "fetch" (run 52974573211).
 
 **A page meant for Android (solved)**
 

@@ -175,20 +175,14 @@ menu_of() {
   phone "$1" read | grep -oiwE "Cut|Copy|Paste|Select All" | sort -u | tr '\n' ' '
 }
 
-# Apple's page for choosing a file. Its cross has no words: it stands at the end of the title's row, whose
-# middle is "Recents"; the last of the three buttons below tells how large the window is.
+# close_files <A|B>: Apple's page for files, with its cross. It has no words, and is at the edge or, beside
+# another button, a little further in. Otherwise the page is pulled down.
 close_files() {
-  local x y right side
+  local place
   mac_question
-  for side in 1 -1 0; do
+  for place in 76 90 10 pull; do
     phone "$1" wait 3 "Recents" >/dev/null 2>&1 || return 0
-    read -r x y _ < <(phone "$1" read | grep -F "Recents" | sort -n -k2 | head -1)
-    read -r right _ < <(phone "$1" read | grep -E "Brows" | sort -n -k2 | tail -1)
-    if [[ $side == 0 || -z "$x" || -z "$right" ]]; then
-      phone "$1" drag 16 92
-    else
-      phone "$1" at "$((x + side * (right - x) * 184 / 100))" "$y"
-    fi
+    if [[ $place == pull ]]; then phone "$1" drag 16 92; else across "$1" "Recents" $place; fi
     sleep 3
   done
   phone "$1" wait 3 "Recents" >/dev/null 2>&1 || return 0
