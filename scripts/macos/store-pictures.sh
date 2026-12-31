@@ -16,7 +16,14 @@ OUT="$(cd "$2" && pwd)"
 SERVERS="$(GHALBOL_ROOT="$ROOT" cargo_target_dir)/debug"
 WORK="$(mktemp -d)"
 PIDS=()
-trap 'kill "${PIDS[@]}" 2>/dev/null; rm -rf "$WORK"' EXIT
+# Also what is there when it stops early.
+printed() {
+  for picture in "$OUT"/mac-*.png; do
+    base64 -i "$picture" | tr -d '\n' | fold -w 60000 | sed "s/^/part $(basename "$picture") /"
+    echo
+  done
+}
+trap 'kill "${PIDS[@]}" 2>/dev/null; rm -rf "$WORK"; printed' EXIT
 hand() { "$WORK/hand" "$@"; }
 must() { local name="$1"; shift; "$@" >/dev/null || { echo "FAILED  $name"; hand screen shot "$OUT/end.png"; exit 1; }; }
 
@@ -50,7 +57,7 @@ start() {
   hand "$PID" type "river lamp"
   hand "$PID" return
   hand "$PID" click 2 "Unlock" >/dev/null 2>&1
-  must "$1: chats" hand "$PID" wait 60 "See you on Saturday!"
+  must "$1: chats" hand "$PID" wait 60 "New chat"
 }
 keep() { sleep 2; must "$1" hand "$PID" picture "$OUT/$1.png" "${PAPER[@]}"; }
 
@@ -85,8 +92,3 @@ wait "$NOOR" 2>/dev/null
 start noor dark
 must "open the chat, dark" hand "$PID" click 10 "Mira"
 keep mac-4-dark
-
-for picture in "$OUT"/mac-*.png; do
-  base64 -i "$picture" | tr -d '\n' | fold -w 60000 | sed "s/^/part $(basename "$picture") /"
-  echo
-done

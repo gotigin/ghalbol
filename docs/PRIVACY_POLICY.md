@@ -54,7 +54,7 @@ The app keeps data **locally** under your control, including:
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and sent **only if you choose** to add it when you write to us.
 - **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to send it to us, and it is deleted once you have done so.
 
-Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to GhalBol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers. If you choose that the app does not ask for the password on a device, your private key is also kept there, encrypted with a key held by the system’s own key store (Android Keystore, the Linux desktop’s key store, or Windows data protection); it never leaves the device that way.
+Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to GhalBol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers. If you choose that the app does not ask for the password on a device, your private key is also kept there, encrypted with a key held by the system’s own key store (Android Keystore, the Linux desktop’s key store, Windows data protection, or the Keychain of a Mac); it never leaves the device that way.
 
 You may keep a **copy of your account** (next section) or (after re-entering your password) view/copy your private key. You may **delete** the local identity from the app or remove all app data by **uninstalling**.
 
@@ -188,7 +188,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com`, or `cp.cloudflare.com` if that does not answer, when a GhalBol host failed | Whether general HTTPS works; not used for ads |
 | **Google Play** or the **Microsoft Store** (if the app came from there) | At most every four hours while you use the app: is there a newer version for you? | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
-| **ghalbol.com** (Linux package only) | At most every four hours while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
+| **ghalbol.com** (Linux package, and the Mac’s download) | At most every four hours while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
 | **Tor network** and the **Tor Project's** list of entrances (only while a network blocks our servers) | Another way to the **same** coord/delivery | The entrance sees your internet address and encrypted Tor traffic, not chat plaintext or where it goes |
 | **Cloudflare** or **Google** name service (only while a network blocks our servers) | The address of our servers, and whether connections that name them get through | Your internet address and the name of our servers |
 

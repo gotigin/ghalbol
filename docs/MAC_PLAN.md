@@ -26,7 +26,7 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 
 **Next steps:**
 
-1. See the version with the App Store's sandbox at work (`check-app.sh … alone`), and the store's package.
+1. Done on 2026-12-31: the version for the store works in its sandbox (one account; two would share a folder there), and its package is built and signed with a test certificate.
 2. The release run (`packages.yml`, a tag `v…`) signs the `.dmg`, has Apple check it, starts it and adds it to the draft release. It also sends the store's version to App Store Connect, where a person publishes it. It needs the environment `apple-release` in the repository's settings, open to tags `v*` only, with these secrets: `APPLE_DEVELOPER_ID_P12`, `APPLE_P12_PASSWORD`, `APPLE_API_KEY`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`, and for the store also `APPLE_DISTRIBUTION_P12`, `APPLE_MAC_INSTALLER_P12`, `APPLE_MAC_PROFILE` (what each holds: `scripts/macos/use-certificate.sh`; the profile is the `MAC_APP_STORE` one as base64). Whatever is missing is named in a warning, and the rest of the release goes on. The files stay with the owner, never in the repository. The test runs sign with certificates that only the test Mac trusts (`test-certificate.sh`), so everything but Apple's check and the upload is tried without a membership.
 3. The store's page: texts are in [MAC_STORE_LISTING.md](MAC_STORE_LISTING.md).
 4. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
