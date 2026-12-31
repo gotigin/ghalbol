@@ -71,6 +71,9 @@ recompiles everything once (std included).
   blurred on dense screens. `check-web-mobile-layout.sh` checks it is there.
 - **Touch**: a finger always scrolls, whether it lands on text or on a button
   (patches `web_touch_scrolls_over_text`, `web_swipe_from_button_scrolls`).
+- **Long visits**: patch `web_drawing_never_runs_out`. Without it the page
+  went blank after some 500 drawn frames (a few swipes): Makepad never gave
+  finished drawing buffers back on a page without threads.
 - **Makepad patches**: `patches/makepad/*.patch` are applied to the 1f60033
   checkout by `scripts/makepad-tools.sh` before each wasm build, after the
   workspace web patches. The site's Rust code does not depend on them to
