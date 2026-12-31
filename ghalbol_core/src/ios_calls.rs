@@ -190,6 +190,8 @@ pub(crate) fn ring_in_front() {
 }
 
 fn ring(shown: &mut Option<Shown>, peer: &str, call_id: &str, update: &CXCallUpdate) {
+    // A sound that is being tried in Settings.
+    let _ = crate::desktop_sounds::stop_sound();
     let watcher: std::io::Result<JoinHandle<()>> =
         std::thread::Builder::new().name("ghalbol-call-page".into()).spawn(follow);
     let watcher = match watcher {
