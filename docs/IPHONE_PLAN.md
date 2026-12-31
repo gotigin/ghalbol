@@ -23,9 +23,9 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 
 The app stayed open but drew nothing. In Makepad the first draw starts the app, and after any event with nothing to do Makepad rests the view it draws on. The likely order: the simulator reported its keyboard before the first draw, the view was put to rest, and the first draw never came. `patches/makepad/ios_scene_and_links.rs.patch` now never rests the view before the first draw, and keeps an early keyboard report for the start. After that change the page appeared. The order itself was read from the source, not watched.
 
-**Typing (works in most runs)**
+**Typing (solved)**
 
-On a slow page a short tap counted as a long one, so a field got no keyboard: a touch now has its real time (Makepad patch). And with another keyboard connected, iOS hides the one on the screen; GhalBol took that for "the person closed it" and left the field. On iPhone the field now stays (`main.rs`, `VirtualKeyboardEvent::DidHide`). In run 52859827522 it failed once more in another way: the field had the focus, but the page was not drawn again, so the keyboard was never asked for. Cause not known yet; the log now counts frames and pictures. In the simulator the app's log has lines `typing: …` with what happens to touch, focus and keyboard, never the letters.
+On a slow page a short tap counted as a long one, so a field got no keyboard: a touch now has its real time (Makepad patch). And with another keyboard connected, iOS hides the one on the screen; GhalBol took that for "the person closed it" and left the field. On iPhone the field now stays (`main.rs`, `VirtualKeyboardEvent::DidHide`). Letters were also lost in some runs because the first tap on a field makes iOS load its keyboard: the app stood still for about 20 seconds on GitHub's small Mac (run 52883772886), and the test typed meanwhile. The test now waits for the keyboard's report. How long this takes on a real iPhone is one of the last tests. In the simulator the app's log has lines `typing: …` with what happens to touch, focus and keyboard, never the letters.
 
 **Starting a test on GitHub's Macs**
 
@@ -158,7 +158,7 @@ Nothing of this is built, and a change on the live server needs its own go-ahead
 
 What GitHub's Macs cannot show. Each with another device that has GhalBol (Android or a computer).
 
-1. **First start:** new account, and an account file from another device. Keyboard, turning the phone, larger text, dark look.
+1. **First start:** the first tap on a field opens the keyboard without a noticeable wait. New account, and an account file from another device. Keyboard, turning the phone, larger text, dark look.
 2. **Face ID:** switch it on, close the app, open it. Then let somebody else try.
 3. **Voice call:** at the ear (the screen goes dark), loudspeaker, wired and Bluetooth headset, changing during the call. No echo on the other side.
 4. **Video call:** both cameras, phone turned, camera off and on, at least ten minutes for heat and battery.
