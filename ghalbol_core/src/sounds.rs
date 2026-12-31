@@ -35,12 +35,17 @@ fn sound(line: &str) -> Option<Sound> {
     Some(Sound { id: id.into(), name: name.trim().into() })
 }
 
+/// Until the person chooses: a call rings like any other on the device, a message has GhalBol's sound.
+pub(crate) fn at_first(what: For) -> &'static str {
+    if what == For::Calls && device_has_one(what) { DEVICE } else { APP }
+}
+
 /// What is chosen now.
 pub fn now(what: For) -> Sound {
     device::sound_now(what == For::Calls)
         .ok()
         .and_then(|line| sound(&line))
-        .unwrap_or_else(|| Sound { id: APP.into(), name: String::new() })
+        .unwrap_or_else(|| Sound { id: at_first(what).into(), name: String::new() })
 }
 
 /// The sounds that came with the device or were added to it, by name.
