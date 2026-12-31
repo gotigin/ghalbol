@@ -4,6 +4,7 @@ use makepad_widgets::makepad_draw::text::selection::Cursor;
 use makepad_widgets::*;
 use ghalbol_core::host::{self, Mute, RosterEntry};
 use crate::App;
+use crate::app_chat_list::with_count;
 use crate::chat_helpers::*;
 use crate::menu_row::MenuRowWidgetRefExt;
 use crate::{i18n, short_key, splash_f64, splash_string};
@@ -125,19 +126,21 @@ impl App {
         }
     }
 
-    /// The Contacts tab: everybody by name. A tap opens the chat.
+    /// The Contacts tab: how many there are, and everybody by name. A tap opens the chat.
     pub(crate) fn show_contacts(&mut self, cx: &mut Cx, roster: &[RosterEntry]) {
         let rows: Vec<_> = people_of(roster.to_vec(), false)
             .into_iter()
             .map(|r| (r.title, r.public_key_hex))
             .collect();
-        let now = (i18n::tr("none"), rows);
+        let title = with_count(&i18n::tr("contacts"), rows.len());
+        let now = ([title, i18n::tr("none")], rows);
         if self.contact_rows.as_ref() == Some(&now) {
             return;
         }
         script_eval!(cx, {
             mod.state.contacts = []
-            mod.state.contacts_none = #(now.0.clone())
+            mod.state.contacts_none = #(now.0[1].clone())
+            ui.contacts_title_lbl.set_text(#(now.0[0].clone()))
             true
         });
         for (name, pk) in now.1.iter().take(self.lists.contacts.of(now.1.len())) {
