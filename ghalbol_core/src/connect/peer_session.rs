@@ -21,7 +21,7 @@ use super::types::{GossipChatEvent, SessionPeer};
 use super::worker::{mark_peer_connected, mark_peer_disconnected};
 use crate::call_way::CallWay;
 use crate::call_video::{Backlog, PathTime, Waiting};
-use crate::reachability::patience;
+use crate::reachability::{Pace, patience};
 use crate::p2p::native_log;
 
 /// Wall-clock guard for half-open TCP before transport mode (peer may stall mid-handshake).
@@ -699,8 +699,8 @@ where
     session.set_peer_on_local_lan(&peer_wire, true);
     mark_peer_connected(session.as_ref(), &peer_wire, &events_tx);
     session.call_video_new_session(&peer_wire);
-    crate::reachability::note_peer(&peer_wire, remote.slow && !direct);
-    let way = match (direct, remote.slow) {
+    crate::reachability::note_peer(&peer_wire, if direct { Pace::Usual } else { remote.pace });
+    let way = match (direct, remote.pace > Pace::Usual) {
         (true, _) => CallWay::Direct,
         (false, true) => CallWay::HiddenRoute,
         (false, false) => CallWay::Server,
