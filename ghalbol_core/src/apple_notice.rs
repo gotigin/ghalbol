@@ -16,6 +16,9 @@ use objc2_user_notifications::{
 };
 
 #[cfg(target_os = "macos")]
+use objc2_user_notifications::UNNotificationSound;
+
+#[cfg(target_os = "macos")]
 use crate::desktop_sounds::{self, MessageSound};
 use crate::desktop_notice::{Kind, Notice, Shown, Slots, Sound, clicked};
 
