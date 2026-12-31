@@ -28,8 +28,10 @@ env:
   MACOSX_DEPLOYMENT_TARGET: "12.0"
 
 jobs:
+  # GitHub has few Macs, so only on request while the pull request is a draft (docs/MAC_PLAN.md).
   core:
     name: Core tests, and Intel's processors
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]') || contains(github.event.head_commit.message, '[mac package]')
     runs-on: macos-26
     env:
       GHALBOL_COORD_URLS: ""
@@ -50,6 +52,7 @@ jobs:
 
   start:
     name: Build and use (Apple processor)
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac')
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v6
@@ -63,16 +66,17 @@ jobs:
       - name: Local servers
         run: cargo build -p ghalbol_coord -p ghalbol_delivery
       - name: Start and use
+        if: "!contains(github.event.head_commit.message, '[mac starts]')"
         timeout-minutes: 15
         run: ./scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out
+      - name: First start, many times
+        if: "!cancelled()"
+        timeout-minutes: 20
+        run: ./scripts/macos/check-first-start.sh "dist/macos/GhalBol Dev.app" out
       # For whoever can read the log but not download the artifact below.
       - name: Pictures as text (base64 of JPEG)
         if: always()
-        run: |
-          for picture in out/*.png; do
-            sips -Z 1000 -s format jpeg -s formatOptions 60 "$picture" --out small.jpg >/dev/null
-            echo "picture $(basename "$picture") $(base64 -i small.jpg)"
-          done
+        run: ./scripts/macos/pictures-as-text.sh out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -81,3 +85,25 @@ jobs:
             out/*.png
             out/*.log
             ~/Library/Logs/DiagnosticReports/*
+
+  # As users would get it, but signed for nobody: it is started here and not kept. It takes long, so
+  # only by hand or with "[mac package]" in the commit message.
+  package:
+    name: Package for both processors
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac package]')
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-package
+          cache-on-failure: true
+      - run: ./scripts/package_macos.sh
+      - name: Start it from the .dmg
+        run: ./scripts/macos/check-dmg.sh dist/ghalbol-macos.dmg out
+      - name: Pictures as text (base64 of JPEG)
+        if: always()
+        run: ./scripts/macos/pictures-as-text.sh out

@@ -1,8 +1,35 @@
 # GhalBol for the Mac: state and plan
 
-**Status, 2026-12-30:** written, being built on GitHub's Macs. Not published anywhere. Public texts say "Mac coming soon" until it is really out.
+**Status, 2026-12-30:** it builds, starts and makes accounts on GitHub's Macs. Not published anywhere. Public texts say "Mac coming soon" until it is really out.
 
 Nobody here owns a Mac. Everything below marked as tried was tried on the Macs that GitHub lends to public repositories. Facts from the web were looked up on 2026-12-30; look again before relying on one.
+
+## To go on from here
+
+Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (draft). It is not merged before version 1.3.0 is out. The iPhone version (pull request 228) builds on this branch and shares the files named `apple_*.rs` and `codec_videotoolbox.rs`: change them in one place and tell the other.
+
+**Seen to work on GitHub's Macs:** all tests of `ghalbol_core`, also those for Apple's voice unit, network monitor and video hardware; the type check for Intel; the app starts in the light and the dark look; two new accounts; a second start ends and leaves the first copy; the invitation page, and its link on the clipboard; the package for both processors (97 MB as `.dmg`), copied out of the `.dmg` and started; joining with a link, messages both ways with their ticks, a voice call and a video call with the test picture (direct, encoded by Apple's hardware or OpenH264), a file chosen in the file window of macOS and received, a `ghalbol://` link from outside, the question about the local network, and a new start without the password ("Don't ask on this device", kept in the Keychain).
+
+**Written, not yet seen to work:** opening files and pages, and notices. macOS answers "Notifications are not allowed for this application" on the test Mac, also when macOS itself starts the app from the Applications folder. The likely reason is that the app has no signature from Apple yet; try again with the first signed app.
+
+**Shapes missing at the first start (2026-12-31, open):** now and then the first page showed its words, but not the shapes behind them (password fields, blue button), until the mouse moved. 1 in 12 to 1 in 36 starts from a new folder did so, never a start with an empty Metal cache. Metal reported no error. Two corrections in Makepad did not help and are gone: a timer that draws when the display link is silent, and painting the page again when a shape got ready after the last frame. The cause is not known. Being tried: the app draws everything anew 1.5, 4, 10 and 25 seconds after its start (`DRAWN_AGAIN` in `main.rs`), as the moved mouse did. `scripts/macos/check-first-start.sh` starts the app 36 times; `late` marks a start that only this made whole.
+
+**Start a test:** put `[mac]` into the message of the last commit and push to the branch; `[mac starts]` runs only the many first starts, `[mac package]` also builds the package. Then:
+
+```bash
+gh run list --workflow macOS --branch claude/project-thread-ps842k
+gh run view <run> --log-failed                   # each step says "ok" or "FAILED", with the words it saw
+gh run download <run> --name mac-pictures        # pictures of every step, and the logs of the app
+```
+
+A new push cancels the run before it. A run takes 10 to 35 minutes, and sometimes GitHub has no free Mac: then `gh run rerun <run> --failed`. Before the merge, the trigger has to change from this branch to pull requests with the same paths.
+
+**Next steps:**
+
+1. Try the version with the App Store's sandbox (`--store`) with `scripts/macos/check-app.sh`.
+2. Build the signed `.dmg` in the release run (`packages.yml`), once there is a certificate.
+3. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
+4. After pull request 239 (own ringtone and message sound) is in `pre-production` and merged here: ring with the chosen tone (`call_tones.rs`), and let `apple_notice.rs` follow `desktop_sounds::message_sound()`: Silent gives no sound, Desktop the usual one, Chosen a silent notice plus `desktop_sounds::play_message()`, not during Focus if macOS tells.
 
 ## What is there
 

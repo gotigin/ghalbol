@@ -146,6 +146,11 @@ fn main() {
 /// Room above the keyboard, in layout points, from which a chat keeps its call buttons.
 const MIN_HEIGHT_FOR_CHAT_ACTIONS: f64 = 320.0;
 
+/// Seconds after the start at which a Mac draws everything once more. Now and then the first page
+/// came without its fields and buttons, and stayed so until something was drawn anew.
+#[cfg(target_os = "macos")]
+const DRAWN_AGAIN: [f64; 4] = [1.5, 4.0, 10.0, 25.0];
+
 #[derive(Script, ScriptHook)]
 pub struct App {
     #[live]
@@ -157,6 +162,10 @@ pub struct App {
     /// Frames still to draw after the app's start, see `on_event`.
     #[rust]
     first_frames: u8,
+    /// Runs out when everything is drawn once more after the app's start, see `DRAWN_AGAIN`.
+    #[cfg(target_os = "macos")]
+    #[rust]
+    drawn_again: Vec<Timer>,
     /// Text typed but not sent, for each chat that is not open.
     #[rust]
     drafts: HashMap<String, String>,
@@ -825,10 +834,18 @@ impl App {
             Event::Startup => {
                 self.first_frames = 4;
                 let _ = cx.new_next_frame();
+                #[cfg(target_os = "macos")]
+                {
+                    self.drawn_again = DRAWN_AGAIN.map(|after| cx.start_timeout(after)).to_vec();
+                }
                 // A fresh start brings no `Resume`.
                 #[cfg(phone)]
                 self.look_at_background_again(cx);
                 self.ask_fingerprint = true;
+            }
+            #[cfg(target_os = "macos")]
+            Event::Timer(timer) if self.drawn_again.iter().any(|again| again.is_timer(timer).is_some()) => {
+                cx.redraw_all();
             }
             Event::WindowGeomChange(change) => {
                 self.apply_shell_widths(cx, change.new_geom.inner_size.x);

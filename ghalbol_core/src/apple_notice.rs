@@ -29,8 +29,13 @@ fn center() -> Option<Retained<UNUserNotificationCenter>> {
 /// macOS asks the person once and remembers the answer.
 pub(crate) fn ask() {
     let Some(center) = center() else { return };
-    let answered = RcBlock::new(|allowed: Bool, _: *mut NSError| {
-        crate::flow_log::info("notice", format!("allowed: {}", allowed.as_bool()));
+    let answered = RcBlock::new(|allowed: Bool, error: *mut NSError| {
+        // SAFETY: Apple gives a whole error or none, for the length of this call.
+        let why = unsafe { error.as_ref() }.map(|e| e.localizedDescription().to_string());
+        crate::flow_log::info(
+            "notice",
+            format!("allowed: {} {}", allowed.as_bool(), why.unwrap_or_default()),
+        );
     });
     center.requestAuthorizationWithOptions_completionHandler(
         UNAuthorizationOptions::Alert | UNAuthorizationOptions::Sound,

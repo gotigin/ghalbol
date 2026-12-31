@@ -105,4 +105,6 @@ if [[ -n "${GHALBOL_MAC_NOTARY:-}" ]]; then
   xcrun notarytool submit "$DMG" --keychain-profile "$GHALBOL_MAC_NOTARY" --wait
   xcrun stapler staple "$DMG"
 fi
+# For the website: installed copies compare their version with it (update_check.rs).
+echo "$VERSION" >"$ROOT/dist/mac-version.txt"
 echo "Wrote dist/ghalbol-macos.dmg ($(du -h "$DMG" | awk '{print $1}'))"

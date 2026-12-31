@@ -199,6 +199,18 @@ case "return":
   toFront()
   press(36, nil)
   usleep(300_000)
+case "scroll":
+  guard let frame = window()?.frame, let lines = Int32(args[3]) else { fail("no window") }
+  toFront()
+  CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: CGPoint(x: frame.midX, y: frame.midY), mouseButton: .left)?
+    .post(tap: .cghidEventTap)
+  usleep(100_000)
+  for _ in 0..<abs(lines) {
+    CGEvent(scrollWheelEvent2Source: nil, units: .pixel, wheelCount: 1, wheel1: lines < 0 ? -40 : 40, wheel2: 0, wheel3: 0)?
+      .post(tap: .cghidEventTap)
+    usleep(20_000)
+  }
+  usleep(500_000)
 case "escape":
   toFront()
   press(53, nil)
