@@ -125,7 +125,6 @@ front() {
   look "$1"
   xcrun simctl launch "$PHONE" "$(id_of "$1")" >/dev/null || bad "$1: does not come to the front"
   sleep 5
-  mac_question
 }
 # running <A|B>
 running() { [[ "$(xcrun simctl spawn "$PHONE" launchctl list 2>/dev/null)" == *"UIKitApplication:$(id_of "$1")["* ]]; }
@@ -176,11 +175,11 @@ menu_of() {
 }
 
 # close_files <A|B>: Apple's page for files, with its cross. It has no words, and is at the edge or, beside
-# another button, a little further in. Otherwise the page is pulled down.
+# another button, a little further in; the menu of that button goes with a tap. Otherwise the page is pulled down.
 close_files() {
   local place
   mac_question
-  for place in 76 90 10 pull; do
+  for place in 90 76 76 10 pull; do
     phone "$1" wait 3 "Recents" >/dev/null 2>&1 || return 0
     if [[ $place == pull ]]; then phone "$1" drag 16 92; else across "$1" "Recents" $place; fi
     sleep 3

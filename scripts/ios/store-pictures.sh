@@ -31,10 +31,9 @@ store() {
 }
 
 # From the home screen, so that iOS doesn't write "back to the other app" above.
-to_front() {
+home() {
   xcrun simctl launch "$PHONE" com.apple.springboard >/dev/null 2>&1
-  sleep 2
-  front "$1"
+  sleep 1
 }
 
 open_account() { # <A|B> <somebody in its list of chats>
@@ -75,20 +74,20 @@ phone A wait 20 "the boat" >/dev/null || bad "A: the chat is empty"
 sleep 2
 store 2-chat
 across A "Mira" 10
-may "A: Settings" phone A click 20 "Settings"
-sleep 2
-store 5-settings
-phone A click 20 "Chats" >/dev/null 2>&1
 
+home
 start B
 open_account B "Noor"
 must "B: chat with Noor" phone B click 20 "Noor"
 sleep 3
-store 6-chat-dark
+store 5-chat-dark
 across B "Noor" 90
 sleep 1
 may "B: Voice call" phone B click 20 "Voice call"
-to_front A
+# Quickly: it rings for 45 seconds, and reading the screen takes this Mac several.
+home
+look A
+xcrun simctl launch "$PHONE" "$(id_of A)" >/dev/null
 if may "A: the call rings" phone A wait 40 "Accept"; then
   store 3-rings
   phone A click 20 "Accept" >/dev/null
