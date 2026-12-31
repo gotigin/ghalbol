@@ -540,6 +540,9 @@ mute_always	항상
 forward	전달
 forwarded	전달했습니다
 send_to	받는 사람…
+share_contact	연락처 공유
+share_contact_body	이 링크를 가진 사람은 누구나 {name} 님에게 메시지를 보낼 수 있습니다.
+other_app	다른 앱…
 go_on	다음
 text_sent	보냈습니다
 sound_ringtone	벨소리

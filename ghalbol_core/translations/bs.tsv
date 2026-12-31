@@ -540,6 +540,9 @@ mute_always	Uvijek
 forward	Proslijedi
 forwarded	Proslijeđeno
 send_to	Pošalji osobi…
+share_contact	Podijeli kontakt
+share_contact_body	Svako ko ima ovaj link može pisati osobi {name}.
+other_app	Druga aplikacija…
 go_on	Dalje
 text_sent	Poslano
 sound_ringtone	Melodija zvona

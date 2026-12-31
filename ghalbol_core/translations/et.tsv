@@ -518,6 +518,9 @@ mute_always	Alati
 forward	Edasta
 forwarded	Edastatud
 send_to	Saada kellele…
+share_contact	Jaga kontakti
+share_contact_body	Igaüks, kellel see link on, saab kasutajale {name} kirjutada.
+other_app	Muu rakendus…
 go_on	Edasi
 text_sent	Saadetud
 sound_ringtone	Helin

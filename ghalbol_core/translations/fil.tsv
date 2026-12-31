@@ -518,6 +518,9 @@ mute_always	Palagi
 forward	Ipasa
 forwarded	Naipasa na
 send_to	Ipadala kay…
+share_contact	Ibahagi ang contact
+share_contact_body	Makakasulat kay {name} ang sinumang may hawak ng link na ito.
+other_app	Ibang app…
 go_on	Susunod
 text_sent	Naipadala na
 sound_ringtone	Ringtone

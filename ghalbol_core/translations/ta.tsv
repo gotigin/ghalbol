@@ -540,6 +540,9 @@ mute_always	எப்போதும்
 forward	முன்னனுப்பு
 forwarded	முன்னனுப்பப்பட்டது
 send_to	யாருக்கு அனுப்ப…
+share_contact	தொடர்பைப் பகிர்
+share_contact_body	இந்த இணைப்பை வைத்திருக்கும் எவரும் {name} என்பவருக்கு எழுத முடியும்.
+other_app	வேறு செயலி…
 go_on	அடுத்து
 text_sent	அனுப்பப்பட்டது
 sound_ringtone	அழைப்பு ஒலி

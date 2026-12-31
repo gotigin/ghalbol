@@ -540,6 +540,9 @@ mute_always	सदिखन
 forward	आगाँ पठाउ
 forwarded	आगाँ पठाओल गेल
 send_to	किनका पठाउ…
+share_contact	संपर्क साझा करू
+share_contact_body	जकरा लग ई लिंक अछि, ओ {name} केँ लिखि सकैत अछि।
+other_app	दोसर ऐप…
 go_on	आगाँ
 text_sent	पठाओल गेल
 sound_ringtone	रिंगटोन

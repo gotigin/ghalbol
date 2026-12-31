@@ -518,6 +518,9 @@ mute_always	Bob amser
 forward	Anfon ymlaen
 forwarded	Wedi’i anfon ymlaen
 send_to	Anfon at…
+share_contact	Rhannu cyswllt
+share_contact_body	Gall unrhyw un sydd â'r ddolen hon ysgrifennu at {name}.
+other_app	Ap arall…
 go_on	Nesaf
 text_sent	Wedi’i anfon
 sound_ringtone	Tôn ffôn

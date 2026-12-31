@@ -518,6 +518,9 @@ mute_always	ସବୁବେଳେ
 forward	ଆଗକୁ ପଠାନ୍ତୁ
 forwarded	ଆଗକୁ ପଠାଗଲା
 send_to	କାହାକୁ ପଠାଇବେ…
+share_contact	ଯୋଗାଯୋଗ ସେୟାର କରନ୍ତୁ
+share_contact_body	ଯାହା ପାଖରେ ଏହି ଲିଙ୍କ୍ ଅଛି, ସେ {name}ଙ୍କୁ ଲେଖିପାରିବେ।
+other_app	ଅନ୍ୟ ଆପ୍…
 go_on	ପରବର୍ତ୍ତୀ
 text_sent	ପଠାଗଲା
 sound_ringtone	ରିଂଟୋନ୍

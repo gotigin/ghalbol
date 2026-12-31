@@ -540,6 +540,9 @@ mute_always	Doim
 forward	Uzatish
 forwarded	Uzatildi
 send_to	Kimga yuborish…
+share_contact	Kontaktni ulashish
+share_contact_body	Bu havola bor har kim {name} ismli odamga yoza oladi.
+other_app	Boshqa ilova…
 go_on	Keyingi
 text_sent	Yuborildi
 sound_ringtone	Jiringlash ohangi

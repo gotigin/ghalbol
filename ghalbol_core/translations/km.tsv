@@ -540,6 +540,9 @@ mute_always	ជានិច្ច
 forward	បញ្ជូន​បន្ត
 forwarded	បាន​បញ្ជូន​បន្ត
 send_to	ផ្ញើ​ទៅ…
+share_contact	ចែករំលែក​ទំនាក់ទំនង
+share_contact_body	អ្នកណាដែលមាន​តំណនេះ អាចសរសេរ​ទៅ {name} បាន។
+other_app	កម្មវិធី​ផ្សេង…
 go_on	បន្ទាប់
 text_sent	បាន​ផ្ញើ​ហើយ
 sound_ringtone	សំឡេង​រោទ៍

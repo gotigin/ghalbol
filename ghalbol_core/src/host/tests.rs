@@ -220,6 +220,34 @@
     }
 
     #[test]
+    fn a_shared_contact_does_not_rename_somebody_already_here() {
+        let _iso = Isolate::new();
+        let ns = "test.host.shared.contact";
+        let title = || list_roster(ns).unwrap()[0].title.clone();
+        let link = |name| invite_links(PEER, name).unwrap().0;
+        accept_invite(ns, &link(None)).unwrap();
+        // Until now without a name.
+        accept_invite(ns, &format!("Ada\n{}", link(Some("Ada")))).unwrap();
+        assert_eq!(title(), "Ada");
+        accept_invite(ns, &link(Some("Somebody else"))).unwrap();
+        assert_eq!(title(), "Ada");
+        // Removed and added again, the name in the link counts.
+        remove_contact(ns, PEER).unwrap();
+        accept_invite(ns, &link(Some("Ada L"))).unwrap();
+        assert_eq!(title(), "Ada L");
+    }
+
+    #[test]
+    fn a_key_names_its_algorithm() {
+        assert_eq!(key_algorithm(PEER).unwrap(), "secp256k1");
+        for algorithm in ["secp256k1", "ed25519", "ecdsa-p256"] {
+            let _iso = Isolate::new();
+            let me = unlock_with_options("test.host.algorithm", "river lamp", Some(algorithm), None).unwrap();
+            assert_eq!(key_algorithm(&me.identity_wire).unwrap(), algorithm);
+        }
+    }
+
+    #[test]
     fn your_own_invitation_adds_nobody() {
         for algorithm in ["secp256k1", "ed25519", "ecdsa-p256"] {
             let _iso = Isolate::new();

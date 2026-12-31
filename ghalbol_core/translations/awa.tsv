@@ -518,6 +518,9 @@ mute_always	हमेसा
 forward	आगे भेजौ
 forwarded	आगे भेज दीन गा
 send_to	केका भेजौ…
+share_contact	संपर्क भेजौ
+share_contact_body	जेकरे लगे ई लिंक है, ऊ {name} का लिख सकत है।
+other_app	दूसर ऐप…
 go_on	आगे
 text_sent	भेज दीन गा
 sound_ringtone	रिंगटोन

@@ -540,6 +540,9 @@ mute_always	Gjithmonë
 forward	Përcille
 forwarded	U përcoll
 send_to	Dërgo te…
+share_contact	Ndaj kontaktin
+share_contact_body	Kushdo që e ka këtë lidhje mund t'i shkruajë {name}.
+other_app	Aplikacion tjetër…
 go_on	Tjetra
 text_sent	U dërgua
 sound_ringtone	Zilja

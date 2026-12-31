@@ -540,6 +540,9 @@ mute_always	Engtiklai pawhin
 forward	Thawn chhawng
 forwarded	Thawn chhawng a ni
 send_to	Thawnna tur…
+share_contact	Contact sem
+share_contact_body	He link nei apiang chuan {name} hnenah thu an thawn thei.
+other_app	App dang…
 go_on	A dawt
 text_sent	Thawn a ni ta
 sound_ringtone	Ringtone

@@ -540,6 +540,9 @@ mute_always	Zawsze
 forward	Przekaż dalej
 forwarded	Przekazano dalej
 send_to	Wyślij do…
+share_contact	Udostępnij kontakt
+share_contact_body	Każdy, kto ma ten link, może napisać do: {name}.
+other_app	Inna aplikacja…
 go_on	Dalej
 text_sent	Wysłano
 sound_ringtone	Dzwonek

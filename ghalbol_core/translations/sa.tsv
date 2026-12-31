@@ -518,6 +518,9 @@ mute_always	सर्वदा
 forward	अग्रे प्रेषयतु
 forwarded	अग्रे प्रेषितम्
 send_to	कस्मै प्रेषणीयम्…
+share_contact	सम्पर्कं प्रेषयतु
+share_contact_body	यस्य समीपे एतत् लिङ्कम् अस्ति, सः {name} प्रति लेखितुं शक्नोति।
+other_app	अन्यत् ऐप्…
 go_on	अग्रे
 text_sent	प्रेषितम्
 sound_ringtone	आह्वाननादः

@@ -518,6 +518,9 @@ mute_always	Vienmēr
 forward	Pārsūtīt
 forwarded	Pārsūtīts
 send_to	Sūtīt kam…
+share_contact	Kopīgot kontaktu
+share_contact_body	Ikviens, kam ir šī saite, var rakstīt lietotājam {name}.
+other_app	Cita lietotne…
 go_on	Tālāk
 text_sent	Nosūtīts
 sound_ringtone	Zvana signāls

@@ -8,9 +8,12 @@ use crate::chat_helpers::*;
 use crate::menu_row::MenuRowWidgetRefExt;
 use crate::{i18n, short_key, splash_f64, splash_string};
 
+/// The page with the public key of the open chat.
+pub(crate) const KEY_PAGE: &str = "contact_key";
+
 /// The name a person gave to this contact. Without one the list shows a short key, which is no
 /// name to start editing from.
-fn given_name(contact: &RosterEntry) -> String {
+pub(crate) fn given_name(contact: &RosterEntry) -> String {
     if contact.title == short_key(&contact.public_key_hex) {
         String::new()
     } else {
@@ -29,7 +32,7 @@ fn people_of(roster: Vec<RosterEntry>, blocked: bool) -> Vec<RosterEntry> {
 }
 
 impl App {
-    fn roster_entry_of(&self, peer: &str) -> Option<RosterEntry> {
+    pub(crate) fn roster_entry_of(&self, peer: &str) -> Option<RosterEntry> {
         host::list_roster(&self.namespace)
             .unwrap_or_default()
             .into_iter()
@@ -40,6 +43,8 @@ impl App {
         for (id, key) in [
             (ids!(menu_rename_button), "rename"),
             (ids!(menu_remove_button), "remove_contact"),
+            (ids!(menu_key_button), "public_key"),
+            (ids!(menu_share_button), "share_contact"),
             (ids!(mute_hours_button), "mute_hours"),
             (ids!(mute_week_button), "mute_week"),
             (ids!(mute_always_button), "mute_always"),
@@ -52,6 +57,8 @@ impl App {
         for (id, page) in [
             (ids!(menu_rename_button), "rename"),
             (ids!(menu_remove_button), "remove_contact"),
+            (ids!(menu_key_button), KEY_PAGE),
+            (ids!(menu_share_button), crate::app_invite::CONTACT_PAGE),
         ] {
             if self.ui.menu_row(cx, id).clicked(actions) {
                 self.set_chat_menu_open(cx, false);
@@ -91,7 +98,32 @@ impl App {
         self.refresh_roster(cx);
     }
 
-    /// The rows of the ⋮ menu that are only for a contact: rename, remove, and "Hide my address".
+    /// "Public key" of the open chat, also of somebody outside the contacts: comparing it is how a
+    /// person makes sure who that is.
+    pub(crate) fn show_contact_key(&mut self, cx: &mut Cx) {
+        let Some(contact) = self.roster_entry_of(&self.open_peer) else {
+            return;
+        };
+        let key = contact.public_key_hex;
+        let algorithm = match host::key_algorithm(&key) {
+            Ok(name) => i18n::trf("msg_algorithm_line", &[("name", name)]),
+            Err(e) => i18n::shown_error(&e),
+        };
+        let body = format!("{}\n\n{algorithm}\n\n{key}", contact.title);
+        self.sheet_peer = key;
+        self.show_sheet(cx, KEY_PAGE, &i18n::tr("public_key"), body, &i18n::tr("copy_public_key"));
+    }
+
+    /// The button of that page.
+    pub(crate) fn copy_contact_key(&mut self, cx: &mut Cx) {
+        let told = match copy_to_clipboard(cx, &self.sheet_peer) {
+            Ok(()) => format!("\u{2713} {}", i18n::tr("msg_public_key_copied")),
+            Err(e) => i18n::shown_error(&e),
+        };
+        self.ui.button(cx, ids!(sheet_action)).set_text(cx, &told);
+    }
+
+    /// The rows of the ⋮ menu that are only for a contact: rename, share, remove, and "Hide my address".
     /// "Add" is only for the others.
     /// People outside the contacts never see the address, so there is nothing to switch for them.
     pub(crate) fn sync_contact_rows(&mut self, cx: &mut Cx) {
@@ -99,6 +131,7 @@ impl App {
         for id in [
             ids!(menu_rename_button),
             ids!(menu_remove_button),
+            ids!(menu_share_button),
             ids!(menu_hide_address),
             ids!(menu_old_button),
             ids!(menu_mute_button),

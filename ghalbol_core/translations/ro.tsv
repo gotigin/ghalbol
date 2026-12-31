@@ -518,6 +518,9 @@ mute_always	Întotdeauna
 forward	Redirecționează
 forwarded	Redirecționat
 send_to	Trimite către…
+share_contact	Distribuie contactul
+share_contact_body	Oricine are acest link îi poate scrie lui {name}.
+other_app	Altă aplicație…
 go_on	Înainte
 text_sent	Trimis
 sound_ringtone	Ton de apel

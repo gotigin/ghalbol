@@ -540,6 +540,9 @@ mute_always	常に
 forward	転送
 forwarded	転送しました
 send_to	送信先…
+share_contact	連絡先を共有
+share_contact_body	このリンクを持っている人は誰でも、{name}さんにメッセージを送ることができます。
+other_app	ほかのアプリ…
 go_on	次へ
 text_sent	送信しました
 sound_ringtone	着信音

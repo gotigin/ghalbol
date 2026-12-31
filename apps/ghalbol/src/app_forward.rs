@@ -75,6 +75,11 @@ impl App {
         self.show_who_gets(cx, what, "forward", "send");
     }
 
+    /// Ask who gets words that were made here, such as a contact.
+    pub(crate) fn ask_who_gets_text(&mut self, cx: &mut Cx, text: String) {
+        self.show_who_gets(cx, What::Shared(Shared { text, files: Vec::new() }), "send_to", "send");
+    }
+
     /// Ask who gets what another app shared, if it did.
     pub(crate) fn ask_for_shared(&mut self, cx: &mut Cx) {
         if self.only_chat || self.must_choose_copies {
@@ -159,6 +164,8 @@ impl App {
         let Some(Forward { what, chosen, .. }) = self.forward.take_if(|f| f.has_people()) else {
             return;
         };
+        // A contact that went out is done with, and Back leads to the chat before it.
+        self.hub_history.forget_page(crate::app_invite::CONTACT_PAGE);
         self.close_sheet(cx);
         if let [peer] = chosen.as_slice() {
             self.open_joined_peer_chat(cx, peer);

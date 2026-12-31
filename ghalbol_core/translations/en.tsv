@@ -542,6 +542,9 @@ mute_always	Always
 forward	Forward
 forwarded	Forwarded
 send_to	Send to…
+share_contact	Share contact
+share_contact_body	Anyone who has this link can write to {name}.
+other_app	Another app…
 go_on	Next
 text_sent	Sent
 sound_ringtone	Ringtone
