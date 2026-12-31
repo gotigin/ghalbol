@@ -15,22 +15,34 @@ FAILED=0
 PID=
 trap '[[ -z "$PID" ]] || kill -9 "$PID" 2>/dev/null' EXIT
 
-for n in $(seq 1 "${3:-12}"); do
+for n in $(seq 1 "${3:-24}"); do
   PLACE="$(mktemp -d)"
   LOG="$OUT/first-$n.log"
   ditto "$APP" "$PLACE/GhalBol Dev.app"
   mkdir "$PLACE/home"
-  # What Metal has kept for this app: without it every shape is prepared again.
-  rm -rf "$(getconf DARWIN_USER_CACHE_DIR)$ID"
-  HOME="$PLACE/home" "$PLACE/GhalBol Dev.app/Contents/MacOS/ghalbol-app" >"$LOG" 2>&1 &
-  PID=$!
   SECONDS=0
+  if ((n % 2)); then
+    how=new
+    # What Metal has kept for this app: without it every shape is prepared again.
+    rm -rf "$(getconf DARWIN_USER_CACHE_DIR)$ID"
+    HOME="$PLACE/home" "$PLACE/GhalBol Dev.app/Contents/MacOS/ghalbol-app" >"$LOG" 2>&1 &
+    PID=$!
+  else
+    # As when the fault was seen: started by macOS, from another place than the copy before it,
+    # with what Metal kept from that copy, which was killed.
+    how=moved
+    open -n "$PLACE/GhalBol Dev.app" --env HOME="$PLACE/home" --stdout "$LOG" --stderr "$LOG"
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+      PID="$(pgrep -nf "$PLACE/GhalBol Dev.app/Contents/MacOS/")" && break
+      sleep 0.5
+    done
+  fi
   "$HAND" "$PID" wait 60 "Choose a password" >/dev/null 2>&1; words=$SECONDS
   if "$HAND" "$PID" wait 25 "Confirm new password" >/dev/null 2>&1; then
-    echo "start $n: words after $words s, whole after $SECONDS s"
+    echo "start $n ($how): words after $words s, whole after $SECONDS s"
   else
     FAILED=1
-    echo "start $n: FAILED, words after $words s, still not whole after $SECONDS s"
+    echo "start $n ($how): FAILED, words after $words s, still not whole after $SECONDS s"
     "$HAND" "$PID" shot "$OUT/first-$n.png"
     # Does it only need to be drawn once more?
     "$HAND" "$PID" scroll 3
