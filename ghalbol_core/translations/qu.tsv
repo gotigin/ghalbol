@@ -395,7 +395,7 @@ privacy	Pakasqa willay kamachikuy
 help	Yanapay
 licences	Kichasqa qallariy lisinsiyakuna
 report	Willay
-report_body	{email} nisqaman qillqay ima pasasqanta. Kay runata hark'ayta atillankitaq.
+report_body	¿Imataq pasarqan? Kay runap llapapaq kichanantapas chaskiyku.
 problem_nav	GhalBol sasachakuyniyuq karqan — willakuyta apachiy
 problem_body	Kay willakuyqa nin maypi app pantasqanta. Manam willakuykuna, sutikuna, kichanakuna kanchu.
 
@@ -539,3 +539,14 @@ forwarded	Hukman apachisqaña
 send_to	Pimantaq apachiy…
 go_on	Qatiq
 text_sent	Apachisqaña
+sound_ringtone	Waqyana takiy
+sound_message	Willakuy uyariy
+sound_usual	Kay aparatup sapa kuti uyariynin
+sound_none	Mana uyariyniyuq
+msg_sound_not_playable	Kay uyariyqa manam waqachiy atikunchu.
+write_us	Ñuqaykuman qillqamuy
+write_body	¿Sasachakuy, yuyay utaq quejakuy kanchu? Tukuyta ñawinchayku. Manam rikuykuchu pi kasqaykita. Kutichiyta munaspaqa, qillqay imayna qanwan rimanaykupaq.
+write_log_about	App qayna p'unchawkuna ima ruwasqanta rikuchin. Manam willakuykuna, sutikuna, kichanakuna, direccionkuna kanchu.
+write_show	Ima apachikusqanta qhaway
+write_sent	Añay. Ñuqaykuman chayamun.
+write_waits	Añay. Internetpi kaptiykim apachikunqa.

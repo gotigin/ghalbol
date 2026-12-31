@@ -395,7 +395,7 @@ privacy	Pravilnik o zasebnosti
 help	Pomoč
 licences	Licence odprte kode
 report	Prijavi
-report_body	Na {email} napišite, kaj se je zgodilo. Osebo lahko tudi blokirate.
+report_body	Kaj se je zgodilo? Prejmemo tudi javni ključ te osebe.
 problem_nav	GhalBol je imel težavo — pošljite poročilo
 problem_body	Poročilo pove, kje je aplikacija odpovedala. Ne vsebuje sporočil, imen ali ključev.
 
@@ -539,3 +539,14 @@ forwarded	Posredovano
 send_to	Pošlji osebi…
 go_on	Naprej
 text_sent	Poslano
+sound_ringtone	Melodija zvonjenja
+sound_message	Zvok sporočila
+sound_usual	Običajni zvok te naprave
+sound_none	Brez zvoka
+msg_sound_not_playable	Tega zvoka ni mogoče predvajati.
+write_us	Pišite nam
+write_body	Težava, zamisel ali pritožba? Preberemo vse. Ne vidimo, kdo ste. Če želite odgovor, napišite, kako vas lahko dosežemo.
+write_log_about	Pokaže, kaj je aplikacija nedavno počela. Ne vsebuje sporočil, imen, ključev ali naslovov.
+write_show	Oglejte si, kaj se pošlje
+write_sent	Hvala. Prispelo je do nas.
+write_waits	Hvala. Poslano bo, takoj ko boste na spletu.

@@ -373,7 +373,7 @@ privacy	Privacybeleid
 help	Hulp
 licences	Opensourcelicenties
 report	Melden
-report_body	Schrijf naar {email} wat er is gebeurd. Je kunt deze persoon ook blokkeren.
+report_body	Wat is er gebeurd? We krijgen ook de openbare sleutel van deze persoon.
 problem_nav	GhalBol had een probleem — stuur een rapport
 problem_body	Het rapport zegt waar de app is vastgelopen. Er staan geen berichten, namen of sleutels in.
 
@@ -517,3 +517,14 @@ forwarded	Doorgestuurd
 send_to	Versturen naar…
 go_on	Volgende
 text_sent	Verstuurd
+sound_ringtone	Beltoon
+sound_message	Berichtgeluid
+sound_usual	Gewone geluid van dit apparaat
+sound_none	Geen geluid
+msg_sound_not_playable	Dit geluid kan niet worden afgespeeld.
+write_us	Schrijf ons
+write_body	Een probleem, een idee of een klacht? We lezen alles. We zien niet wie je bent. Wil je antwoord, schrijf dan hoe we je kunnen bereiken.
+write_log_about	Het toont wat de app onlangs deed. Er staan geen berichten, namen, sleutels of adressen in.
+write_show	Bekijk wat er wordt verzonden
+write_sent	Bedankt. We hebben het ontvangen.
+write_waits	Bedankt. Het wordt verzonden zodra je online bent.

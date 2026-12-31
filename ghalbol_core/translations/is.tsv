@@ -373,7 +373,7 @@ privacy	Persónuverndarstefna
 help	Hjálp
 licences	Leyfi opins hugbúnaðar
 report	Tilkynna
-report_body	Skrifaðu til {email} hvað gerðist. Þú getur líka lokað á viðkomandi.
+report_body	Hvað gerðist? Við fáum líka opinbera lykil þessarar manneskju.
 problem_nav	Vandamál kom upp í GhalBol — senda skýrslu
 problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilaboð, nöfn eða lyklar.
 
@@ -517,3 +517,14 @@ forwarded	Áframsent
 send_to	Senda til…
 go_on	Áfram
 text_sent	Sent
+sound_ringtone	Hringitónn
+sound_message	Skilaboðahljóð
+sound_usual	Venjulegt hljóð tækisins
+sound_none	Ekkert hljóð
+msg_sound_not_playable	Ekki er hægt að spila þetta hljóð.
+write_us	Skrifaðu okkur
+write_body	Vandamál, hugmynd eða kvörtun? Við lesum allt. Við sjáum ekki hver þú ert. Ef þú vilt svar skaltu skrifa hvernig við náum í þig.
+write_log_about	Það sýnir hvað forritið gerði nýlega. Það inniheldur engin skilaboð, nöfn, lykla eða vistföng.
+write_show	Sjá hvað er sent
+write_sent	Takk. Þetta barst okkur.
+write_waits	Takk. Þetta verður sent um leið og þú ert á netinu.

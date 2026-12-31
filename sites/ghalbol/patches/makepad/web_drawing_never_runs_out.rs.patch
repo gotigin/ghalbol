@@ -1,0 +1,48 @@
+--- a/platform/src/retained_instances.rs
++++ b/platform/src/retained_instances.rs
+@@ -352,10 +352,17 @@
+         RetainedAllocation(record)
+     }
+     pub fn collect(&mut self, completed: u64) {
+-        for _ in 0..self.records.len().min(64) {
++        // Site patch: a page without threads has no worker to empty
++        // `metadata_disposals`. Once it was full no allocation was given back,
++        // the allowance ran out after some 500 frames and every draw call was
++        // refused: a blank page. There the records are dropped right here, and
++        // each sweep sees all of them (a few hundred).
++        let no_worker = cfg!(all(target_arch = "wasm32", not(target_feature = "atomics")));
++        let sweep = if no_worker { self.records.len() } else { self.records.len().min(64) };
++        for _ in 0..sweep {
+             // A full worker-disposal inventory retains the record for retry.
+             // Never free its last Arc (or grow this queue) on the UI thread.
+-            if self.metadata_disposals.len() == self.metadata_disposals.capacity() {
++            if !no_worker && self.metadata_disposals.len() == self.metadata_disposals.capacity() {
+                 break;
+             }
+             if self.collect_cursor >= self.records.len() {
+@@ -367,8 +374,10 @@
+             {
+                 self.bytes -= record.bytes;
+                 self.released.fetch_sub(1, Ordering::AcqRel);
+-                self.metadata_disposals
+-                    .push(self.records.swap_remove(self.collect_cursor));
++                let record = self.records.swap_remove(self.collect_cursor);
++                if !no_worker {
++                    self.metadata_disposals.push(record);
++                }
+             } else {
+                 self.collect_cursor += 1;
+             }
+--- a/platform/src/os/web/web.rs
++++ b/platform/src/os/web/web.rs
+@@ -946,6 +946,10 @@
+             // them before computing and encoding this frame's pass graph.
+             self.retire_webgl_resources();
+             self.handle_repaint(time);
++            // Site patch: nothing asked the browser which frames are done, so
++            // no frame ever counted as finished and none of its buffers was
++            // given back to the allowance (see `RetainedAllocationBudget`).
++            self.poll_texture_lifetimes();
+         }
+ 
+         if network_responses.len() != 0 {

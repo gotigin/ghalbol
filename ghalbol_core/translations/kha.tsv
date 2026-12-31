@@ -395,7 +395,7 @@ privacy	Ka polisi jingrieh
 help	Jingiarap
 licences	Ki license open source
 report	Ujor
-report_body	Thoh sha {email} aiu ka la jia. Phi lah ruh ban pynkhang ia une u briew.
+report_body	Aiu ka la jia? Ngi ïoh ruh ia ka public key jong une u briew.
 problem_nav	GhalBol ka la ioh jingeh — phah ia ka report
 problem_body	Ka report ka ong haei ka app ka la bakla. Ym don jingthoh, kyrteng ne kunji hapoh.
 
@@ -539,3 +539,14 @@ forwarded	La phah shakhmat
 send_to	Phah sha…
 go_on	Bud
 text_sent	La phah
+sound_ringtone	Ringtone
+sound_message	Ka sur jingthoh
+sound_usual	Ka sur kaba ju pyndonkam kane ka device
+sound_none	Ym don sur
+msg_sound_not_playable	Kane ka sur kam lah ban tem.
+write_us	Thoh sha ngi
+write_body	Ka jingeh, ka jingmut ne ka jingujor? Ngi pule ia baroh. Ngim iohi phi dei uno. Lada phi kwah jubab, thoh kumno ngin ïakren bad phi.
+write_log_about	Ka pyni aiu ka app ka la leh hadien kine. Ym don jingthoh, kyrteng, kunji ne address hapoh.
+write_show	Peit aiu ban phah
+write_sent	Khublei. La poi sha ngi.
+write_waits	Khublei. Yn phah mar shu don internet phi.

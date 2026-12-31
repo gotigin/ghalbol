@@ -373,7 +373,7 @@ privacy	Datenschutzerklärung
 help	Hilfe
 licences	Open-Source-Lizenzen
 report	Melden
-report_body	Schreiben Sie an {email}, was passiert ist. Sie können die Person auch blockieren.
+report_body	Was ist passiert? Wir erhalten auch den öffentlichen Schlüssel dieser Person.
 problem_nav	GhalBol hatte ein Problem — Bericht senden
 problem_body	Der Bericht sagt, wo die App versagt hat. Er enthält keine Nachrichten, Namen oder Schlüssel.
 
@@ -517,3 +517,14 @@ forwarded	Weitergeleitet
 send_to	Senden an …
 go_on	Weiter
 text_sent	Gesendet
+sound_ringtone	Klingelton
+sound_message	Nachrichtenton
+sound_usual	Üblicher Ton dieses Geräts
+sound_none	Kein Ton
+msg_sound_not_playable	Dieser Ton kann nicht abgespielt werden.
+write_us	Schreiben Sie uns
+write_body	Ein Problem, eine Idee oder eine Beschwerde? Wir lesen alles. Wir sehen nicht, wer Sie sind. Wenn Sie eine Antwort möchten, schreiben Sie, wie wir Sie erreichen.
+write_log_about	Es zeigt, was die App zuletzt getan hat. Es enthält keine Nachrichten, Namen, Schlüssel oder Adressen.
+write_show	Ansehen, was gesendet wird
+write_sent	Danke. Es ist bei uns angekommen.
+write_waits	Danke. Es wird gesendet, sobald Sie online sind.

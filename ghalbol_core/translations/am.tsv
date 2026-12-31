@@ -395,7 +395,7 @@ privacy	የግላዊነት ፖሊሲ
 help	እገዛ
 licences	የክፍት ምንጭ ፈቃዶች
 report	ሪፖርት አድርግ
-report_body	የሆነውን ነገር ወደ {email} ይጻፉ። ይህን ሰው ማገድም ይችላሉ።
+report_body	ምን ተፈጠረ? የዚህን ሰው ይፋዊ ቁልፍም እናገኛለን።
 problem_nav	GhalBol ችግር ገጥሞት ነበር — ሪፖርት ይላኩ
 problem_body	ሪፖርቱ መተግበሪያው የት እንደተበላሸ ይናገራል። መልዕክቶችን፣ ስሞችን ወይም ቁልፎችን አይይዝም።
 
@@ -539,3 +539,14 @@ forwarded	ተላልፏል
 send_to	ላክ ለ…
 go_on	ቀጣይ
 text_sent	ተልኳል
+sound_ringtone	የጥሪ ድምፅ
+sound_message	የመልእክት ድምፅ
+sound_usual	የዚህ መሣሪያ የተለመደ ድምፅ
+sound_none	ድምፅ የለም
+msg_sound_not_playable	ይህ ድምፅ ሊጫወት አይችልም።
+write_us	ይጻፉልን
+write_body	ችግር፣ ሐሳብ ወይም ቅሬታ አለዎት? ሁሉንም እናነባለን። ማን እንደሆኑ አናይም። መልስ ከፈለጉ እንዴት ልናገኝዎ እንደምንችል ይጻፉ።
+write_log_about	መተግበሪያው በቅርቡ ያደረገውን ያሳያል። መልዕክቶችን፣ ስሞችን፣ ቁልፎችን ወይም አድራሻዎችን አይይዝም።
+write_show	የሚላከውን ይመልከቱ
+write_sent	እናመሰግናለን። ደርሶናል።
+write_waits	እናመሰግናለን። መስመር ላይ እንደሆኑ ይላካል።

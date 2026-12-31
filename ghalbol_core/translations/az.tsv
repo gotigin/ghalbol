@@ -395,7 +395,7 @@ privacy	Məxfilik siyasəti
 help	Kömək
 licences	Açıq mənbə lisenziyaları
 report	Şikayət et
-report_body	Nə baş verdiyini {email} ünvanına yazın. Bu şəxsi bloklaya da bilərsiniz.
+report_body	Nə baş verdi? Bu şəxsin açıq açarını da alırıq.
 problem_nav	GhalBol-da problem oldu — hesabat göndərin
 problem_body	Hesabat tətbiqin harada xəta verdiyini göstərir. Orada mesaj, ad və ya açar yoxdur.
 
@@ -539,3 +539,14 @@ forwarded	Yönləndirildi
 send_to	Kimə göndərilsin…
 go_on	Növbəti
 text_sent	Göndərildi
+sound_ringtone	Zəng melodiyası
+sound_message	Mesaj səsi
+sound_usual	Bu cihazın adi səsi
+sound_none	Səssiz
+msg_sound_not_playable	Bu səsi oxutmaq mümkün deyil.
+write_us	Bizə yazın
+write_body	Problem, fikir və ya şikayət var? Hər şeyi oxuyuruq. Kim olduğunuzu görmürük. Cavab istəyirsinizsə, sizinlə necə əlaqə saxlaya biləcəyimizi yazın.
+write_log_about	Tətbiqin son vaxtlar nə etdiyini göstərir. Mesaj, ad, açar və ya ünvan yoxdur.
+write_show	Nə göndərildiyinə baxın
+write_sent	Təşəkkür edirik. Bizə çatdı.
+write_waits	Təşəkkür edirik. Onlayn olan kimi göndəriləcək.

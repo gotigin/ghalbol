@@ -119,7 +119,10 @@ impl App {
                 self.missing().open_settings();
                 return;
             }
-            "report" | "problem" => self.send_mail_sheet(cx, &page),
+            page if crate::app_write::is_page(page) => {
+                self.send_letter(cx);
+                return;
+            }
             "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
             crate::app_invite::PAGE => {
                 self.invite_sheet_go(cx);
@@ -147,6 +150,10 @@ impl App {
             }
             "copies" => {
                 self.answer_copies_page(cx);
+                return;
+            }
+            page if crate::app_sounds::of_page(page).is_some() => {
+                self.pick_sound_file(cx);
                 return;
             }
             page if page.starts_with("contacts_") => {
@@ -282,6 +289,7 @@ impl App {
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
             mod.state.asks = []
+            mod.state.sounds = []
             mod.state.people = []
             true
         });
@@ -717,9 +725,11 @@ impl App {
             tx("clear"),
         );
         self.push_help_texts(cx);
+        self.push_write_texts(cx);
         self.push_copies_texts(cx);
         self.push_key_file_texts(cx);
         self.push_contacts_file_texts(cx);
+        self.push_sound_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
         for id in [ids!(ask_button), ids!(ask_here_button)] {
             self.ui.button(cx, id).set_text(cx, &tx("ask_password_title"));
@@ -1565,6 +1575,7 @@ impl App {
 
     fn take_job_results(&mut self, cx: &mut Cx) {
         self.take_found_messages(cx);
+        self.take_sent_letter(cx);
         if let Some(newer) = crate::bg_jobs::take_update() {
             self.newer = newer;
             self.show_update(cx);

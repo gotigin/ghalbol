@@ -1,6 +1,6 @@
 # GhalBol support
 
-_Last updated: 25 December 2026_
+_Last updated: 31 December 2026_
 
 ## Contact
 
@@ -12,6 +12,8 @@ _Last updated: 25 December 2026_
 | Company | GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED |
 | Registered office | Gosiya Manzil, Darbargadh, Dhoraji, Rajkot, Gujarat 360410, India |
 | Product site | [ghalbol.com](https://ghalbol.com) |
+
+In the app: Settings → **Write to us** (from version 1.4.0).
 
 Use this email for Google Play and Microsoft Store support fields.
 

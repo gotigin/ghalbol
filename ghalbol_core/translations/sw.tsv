@@ -395,7 +395,7 @@ privacy	Sera ya faragha
 help	Msaada
 licences	Leseni za programu huria
 report	Ripoti
-report_body	Andika kwa {email} kilichotokea. Unaweza pia kumzuia mtu huyu.
+report_body	Nini kilitokea? Tunapata pia ufunguo wa umma wa mtu huyu.
 problem_nav	GhalBol ilipata tatizo — tuma ripoti
 problem_body	Ripoti inasema programu ilishindwa wapi. Haina ujumbe, majina wala funguo.
 
@@ -539,3 +539,14 @@ forwarded	Imesambazwa
 send_to	Tuma kwa…
 go_on	Endelea
 text_sent	Imetumwa
+sound_ringtone	Mlio wa simu
+sound_message	Sauti ya ujumbe
+sound_usual	Sauti ya kawaida ya kifaa hiki
+sound_none	Bila sauti
+msg_sound_not_playable	Sauti hii haiwezi kuchezwa.
+write_us	Tuandikie
+write_body	Tatizo, wazo au lalamiko? Tunasoma kila kitu. Hatuoni wewe ni nani. Ukitaka jibu, andika jinsi tunavyoweza kukufikia.
+write_log_about	Inaonyesha programu ilifanya nini hivi karibuni. Haina ujumbe, majina, funguo wala anwani.
+write_show	Ona kinachotumwa
+write_sent	Asante. Imetufikia.
+write_waits	Asante. Itatumwa mara tu utakapokuwa mtandaoni.

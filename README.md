@@ -37,6 +37,7 @@ ghalbol/
 ├── tools/                        # Per-product cargo entrypoints (thin wrappers)
 │   ├── ghalbol-dev/              # `cargo ghalbol-dev` → dev.sh
 │   ├── ghalbol-android-dev/      # `cargo ghalbol-android-dev` → android-dev.sh
+│   ├── letters/                  # `ghalbol-letters`: reads what people send with "Write to us"
 │   └── ghalbol-windows-dev/      # `cargo ghalbol-windows-dev` → windows-dev.sh
 ├── dist/                         # Build outputs (gitignored)
 │   ├── windows/                  # Production Windows package (Setup.bat per-user install)

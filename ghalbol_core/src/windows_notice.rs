@@ -5,8 +5,12 @@
 //! for it when it is not running.
 
 use windows::Data::Xml::Dom::XmlDocument;
-use windows::UI::Notifications::{ToastNotification, ToastNotificationManager, ToastNotifier};
+use windows::UI::Notifications::{
+    NotificationSetting, ToastNotification, ToastNotificationManager, ToastNotificationMode,
+    ToastNotifier,
+};
 use windows::Win32::Foundation::{APPMODEL_ERROR_NO_PACKAGE, CLASS_E_NOAGGREGATION};
+use windows::Win32::Media::Audio::{PlaySoundW, SND_ALIAS, SND_ASYNC, SND_NODEFAULT};
 use windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName;
 use windows::Win32::System::Com::{
     CLSCTX_LOCAL_SERVER, COINIT_MULTITHREADED, CoInitializeEx, CoRegisterClassObject,
@@ -17,9 +21,13 @@ use windows::Win32::UI::Notifications::{
     INotificationActivationCallback, INotificationActivationCallback_Impl,
     NOTIFICATION_USER_INPUT_DATA,
 };
-use windows::core::{BOOL, GUID, HSTRING, IUnknown, Interface, PCWSTR, Ref, Result, implement};
+use windows::Win32::UI::Shell::{
+    QUNS_ACCEPTS_NOTIFICATIONS, QUNS_APP, SHQueryUserNotificationState,
+};
+use windows::core::{BOOL, GUID, HSTRING, IUnknown, Interface, PCWSTR, Ref, Result, implement, w};
 
 use crate::desktop_notice::{Kind, Notice, Shown, Slots, Sound, app_label, clicked};
+use crate::desktop_sounds::{MessageSound, message_sound};
 
 /// The release app's COM object. The same number stands in `scripts/msix/pack_msix.sh`.
 const RELEASE: GUID = GUID::from_u128(0x7b0c54de_3f0e_4c1a_9c55_6a4f0e2d91b7);
@@ -62,7 +70,13 @@ impl Desktop {
         toast.SetSuppressPopup(sound == Sound::Silent)?;
         let shown = Shown { id, count, notice: notice.clone() };
         self.slots.lock().insert(slot.to_string(), shown);
-        self.notifier()?.Show(&toast)
+        let notifier = self.notifier()?;
+        notifier.Show(&toast)?;
+        let loud = sound == Sound::Heard && matches!(notice.kind, Kind::Message | Kind::MissedCall);
+        if loud && message_sound() == MessageSound::Chosen && may_sound(&notifier) {
+            crate::desktop_sounds::play_message();
+        }
+        Ok(())
     }
 
     /// Windows does not say when the person has cleared one away, but keeps a list.
@@ -92,6 +106,25 @@ impl Desktop {
     }
 }
 
+/// Not with notices turned off, nor during a presentation, a film or "do not disturb".
+fn may_sound(notifier: &ToastNotifier) -> bool {
+    // SAFETY: it takes nothing and gives a number.
+    let state = unsafe { SHQueryUserNotificationState() };
+    // Windows 11 tells it, older ones don't.
+    let mode = ToastNotificationManager::GetDefault().and_then(|m| m.NotificationMode());
+    notifier.Setting().is_ok_and(|s| s == NotificationSetting::Enabled)
+        && state.map_or(true, |s| s == QUNS_ACCEPTS_NOTIFICATIONS || s == QUNS_APP)
+        && mode.map_or(true, |m| m == ToastNotificationMode::Unrestricted)
+}
+
+/// The sound that Windows has for a message, to try it.
+pub(crate) fn play_usual() {
+    // SAFETY: the name is a literal, and SND_ASYNC keeps its own copy.
+    unsafe {
+        let _ = PlaySoundW(w!("Notification.IM"), None, SND_ALIAS | SND_ASYNC | SND_NODEFAULT);
+    }
+}
+
 pub(crate) fn is_packaged() -> bool {
     let mut length = 0;
     // SAFETY: with no buffer it only says how long the name is, or that there is no package.
@@ -107,6 +140,10 @@ fn xml(id: u32, notice: &Notice, count: u32, sound: Sound) -> String {
         Kind::Call => (" scenario=\"incomingCall\"", "<audio silent=\"true\"/>"),
         _ if sound == Sound::Silent => ("", "<audio silent=\"true\"/>"),
         Kind::Unlock => ("", "<audio silent=\"true\"/>"),
+        // Windows plays only its own sounds. The app plays any other.
+        Kind::Message | Kind::MissedCall if message_sound() != MessageSound::Desktop => {
+            ("", "<audio silent=\"true\"/>")
+        }
         Kind::Message | Kind::MissedCall => ("", "<audio src=\"ms-winsoundevent:Notification.IM\"/>"),
     };
     let actions = if notice.kind == Kind::Call {
@@ -317,7 +354,6 @@ mod tests {
     #[ignore]
     fn windows_shows_replaces_and_closes_a_notice_and_brings_the_click_back() {
         use windows::Win32::System::Com::CoCreateInstance;
-        use windows::core::w;
 
         let up = || {
             let app = HSTRING::from(crate::host::default_app_namespace());

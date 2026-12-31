@@ -12,7 +12,7 @@ Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (dra
 
 **Written, not yet seen to work:** opening files and pages, and notices. macOS answers "Notifications are not allowed for this application" on the test Mac, also when macOS itself starts the app from the Applications folder. The likely reason is that the app has no signature from Apple yet; try again with the first signed app.
 
-**Shapes missing at the first start (2026-12-31, open):** now and then the first page showed its words, but not the shapes behind them (password fields, blue button), until the mouse moved. 1 in 12 to 1 in 36 starts from a new folder did so, never a start with an empty Metal cache. Metal reported no error. Two corrections in Makepad did not help and are gone: a timer that draws when the display link is silent, and painting the page again when a shape got ready after the last frame. The cause is not known. Being tried: the app draws everything anew 1.5, 4, 10 and 25 seconds after its start (`DRAWN_AGAIN` in `main.rs`), as the moved mouse did. `scripts/macos/check-first-start.sh` starts the app 36 times; `late` marks a start that only this made whole.
+**Shapes missing at the first start (2026-12-31, cause not known):** now and then the first page showed its words, but not the shapes behind them (password fields, blue button), until the mouse moved. 1 in 12 to 1 in 36 starts from a new folder did so, never a start with an empty Metal cache. Metal reported no error. Two corrections in Makepad did not help and are gone: a timer that draws when the display link is silent, and painting the page again when a shape got ready after the last frame. Now the app draws everything anew 1.5, 4, 10 and 25 seconds after its start (`DRAWN_AGAIN` in `main.rs`), as the moved mouse did. `scripts/macos/check-first-start.sh` starts the app 36 times; `late` marks a start that only this made whole. With it 36 of 36 were whole, none late. That can still be chance, so look at this again when a real Mac shows it.
 
 **Start a test:** put `[mac]` into the message of the last commit and push to the branch; `[mac starts]` runs only the many first starts, `[mac package]` also builds the package. Then:
 
@@ -29,7 +29,7 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 1. Try the version with the App Store's sandbox (`--store`) with `scripts/macos/check-app.sh`.
 2. Build the signed `.dmg` in the release run (`packages.yml`), once there is a certificate.
 3. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
-4. After pull request 239 (own ringtone and message sound) is in `pre-production` and merged here: ring with the chosen tone (`call_tones.rs`), and let `apple_notice.rs` follow `desktop_sounds::message_sound()`: Silent gives no sound, Desktop the usual one, Chosen a silent notice plus `desktop_sounds::play_message()`, not during Focus if macOS tells.
+4. With a signed app: hear the chosen message sound with a notice (`mac_message_sound`), also while Focus is on. Choosing sounds is part of `check-app.sh`.
 
 ## What is there
 

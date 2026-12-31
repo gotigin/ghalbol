@@ -395,7 +395,7 @@ privacy	Adatvédelmi szabályzat
 help	Súgó
 licences	Nyílt forráskódú licencek
 report	Bejelentés
-report_body	Írja meg a(z) {email} címre, mi történt. A személyt le is tilthatja.
+report_body	Mi történt? Megkapjuk ennek a személynek a nyilvános kulcsát is.
 problem_nav	A GhalBol hibába ütközött — jelentés küldése
 problem_body	A jelentés megmondja, hol hibázott az alkalmazás. Nincsenek benne üzenetek, nevek vagy kulcsok.
 
@@ -539,3 +539,14 @@ forwarded	Továbbítva
 send_to	Küldés neki…
 go_on	Tovább
 text_sent	Elküldve
+sound_ringtone	Csengőhang
+sound_message	Üzenethang
+sound_usual	Az eszköz szokásos hangja
+sound_none	Nincs hang
+msg_sound_not_playable	Ez a hang nem játszható le.
+write_us	Írjon nekünk
+write_body	Probléma, ötlet vagy panasz? Mindent elolvasunk. Nem látjuk, ki Ön. Ha választ szeretne, írja meg, hogyan érhetjük el.
+write_log_about	Megmutatja, mit csinált az alkalmazás mostanában. Nincsenek benne üzenetek, nevek, kulcsok vagy címek.
+write_show	Nézze meg, mi kerül elküldésre
+write_sent	Köszönjük. Megérkezett hozzánk.
+write_waits	Köszönjük. Elküldjük, amint online lesz.

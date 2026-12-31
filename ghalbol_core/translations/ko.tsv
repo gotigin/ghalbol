@@ -395,7 +395,7 @@ privacy	개인정보 처리방침
 help	도움말
 licences	오픈 소스 라이선스
 report	신고
-report_body	무슨 일이 있었는지 {email}로 알려 주세요. 이 사람을 차단할 수도 있습니다.
+report_body	무슨 일이 있었나요? 이 사람의 공개 키도 함께 전송됩니다.
 problem_nav	GhalBol에 문제가 있었습니다 — 보고서 보내기
 problem_body	보고서는 앱의 어느 부분에서 문제가 생겼는지 알려 줍니다. 메시지, 이름, 키는 들어 있지 않습니다.
 
@@ -539,3 +539,14 @@ forwarded	전달했습니다
 send_to	받는 사람…
 go_on	다음
 text_sent	보냈습니다
+sound_ringtone	벨소리
+sound_message	메시지 소리
+sound_usual	이 기기의 기본 소리
+sound_none	소리 없음
+msg_sound_not_playable	이 소리를 재생할 수 없습니다.
+write_us	의견 보내기
+write_body	문제, 아이디어 또는 불만이 있나요? 모두 읽습니다. 누구인지는 저희에게 보이지 않습니다. 답변을 원하시면 연락 방법을 적어 주세요.
+write_log_about	앱이 최근에 한 일을 보여 줍니다. 메시지, 이름, 키, 주소는 들어 있지 않습니다.
+write_show	보내는 내용 보기
+write_sent	감사합니다. 잘 받았습니다.
+write_waits	감사합니다. 온라인이 되면 바로 전송됩니다.

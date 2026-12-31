@@ -1696,6 +1696,7 @@ impl App {
             mod.state.sheet_body = #(body)
             mod.state.languages = []
             mod.state.asks = []
+            mod.state.sounds = []
             mod.state.people = []
             mod.state.people_action = ""
             ui.sheet_action.set_text(#(action))
@@ -1710,6 +1711,7 @@ impl App {
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
         self.show_copies_box(cx, page);
+        self.show_write_box(cx, page);
         self.show_key_box(cx);
         self.show_forgot_here(cx, page);
         self.show_sheet_button(cx, self.keyboard_free);
@@ -1790,6 +1792,7 @@ impl App {
             ids!(key_switch),
             ids!(messages_switch),
             ids!(invite_name_switch),
+            ids!(write_log_switch),
         ] {
             let switch = self.ui.check_box(cx, id);
             let on = switch.active(cx);
@@ -1865,7 +1868,7 @@ impl App {
             "log" => {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));
             }
-            "report" | "problem" => self.show_mail_sheet(cx, page),
+            page if crate::app_write::is_page(page) => self.show_write_sheet(cx, page),
             "rename" | "remove_contact" | "block" => self.show_contact_sheet(cx, page),
             "log_out" => {
                 let log_out = i18n::tr("log_out");
@@ -1880,6 +1883,7 @@ impl App {
                 &i18n::phrase(&lang, "show_key"),
             ),
             "copies" | "copies_kept" => self.open_copies_page(cx, page),
+            page if crate::app_sounds::of_page(page).is_some() => self.show_sounds(cx, page),
             page if page.starts_with("contacts_") => self.open_contacts_file_page(cx, page),
             "background" => self.show_background_sheet(cx),
             "allow" => self.show_allow_sheet(cx),
@@ -2187,6 +2191,12 @@ impl App {
             }
             Answer::SaveTo(_, uri) => self.save_file_to(cx, &uri),
             Answer::Picked(id, uri) if id == android_pick::CONTACTS_FILE => self.use_contacts_file(cx, &uri),
+            Answer::Picked(id, uri) if id == android_pick::RINGTONE => {
+                self.use_sound_file(cx, crate::app_sounds::RINGTONE, &uri);
+            }
+            Answer::Picked(id, uri) if id == android_pick::MESSAGE_SOUND => {
+                self.use_sound_file(cx, crate::app_sounds::MESSAGE, &uri);
+            }
             Answer::Picked(id, uri) if id == android_pick::QR_PICTURE => {
                 self.join_from_qr_picture(cx, &uri);
             }
