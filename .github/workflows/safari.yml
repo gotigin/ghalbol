@@ -1,0 +1,46 @@
+# Opens pages of a website branch in Safari, for one look. Nothing is published.
+name: Website in Safari
+
+on:
+  push:
+    branches: [claude/project-thread-ps842k]
+    paths: [.github/workflows/safari.yml]
+
+permissions:
+  contents: read
+
+env:
+  SITE: claude/project-thread-vkwcaa
+
+jobs:
+  look:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: test
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.SITE }}
+          path: site
+      - run: ./sites/ghalbol/scripts/stage-public.sh --no-wasm || true
+        working-directory: site
+      - name: Look
+        run: |
+          mkdir out
+          swiftc -O -o hand test/scripts/macos/hand.swift
+          place=site/sites/ghalbol/public
+          [[ -f $place/download/mac/index.html ]] || place=site/sites/ghalbol/static
+          echo "from $place"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$place" >out/server.log 2>&1 &
+          ./hand screen larger
+          for page in download/mac download/linux connect; do
+            open -a Safari "http://127.0.0.1:8765/$page/"
+            sleep 12
+            ./hand screen shot "out/safari-${page//\//-}.png"
+            ./hand "$(pgrep -x Safari)" read || true
+          done
+          grep -v ' 200 \| 304 ' out/server.log || true
+      - run: ./test/scripts/macos/pictures-as-text.sh out
+        if: always()
