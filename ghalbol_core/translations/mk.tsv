@@ -540,6 +540,9 @@ mute_always	Секогаш
 forward	Препрати
 forwarded	Препратено
 send_to	Испрати до…
+share_contact	Сподели контакт
+share_contact_body	Секој што ја има оваа врска може да му пише на корисникот {name}.
+other_app	Друга апликација…
 go_on	Следно
 text_sent	Испратено
 sound_ringtone	Мелодија на ѕвонење

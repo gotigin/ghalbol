@@ -540,6 +540,9 @@ mute_always	ตลอดไป
 forward	ส่ง​ต่อ
 forwarded	ส่ง​ต่อ​แล้ว
 send_to	ส่ง​ถึง…
+share_contact	แชร์​รายชื่อ​ติดต่อ
+share_contact_body	ใครก็ตามที่มี​ลิงก์นี้ จะเขียนถึง {name} ได้
+other_app	แอป​อื่น…
 go_on	ถัดไป
 text_sent	ส่ง​แล้ว
 sound_ringtone	เสียงเรียกเข้า

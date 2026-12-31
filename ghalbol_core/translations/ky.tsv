@@ -518,6 +518,9 @@ mute_always	Дайыма
 forward	Башкага жөнөтүү
 forwarded	Башкага жөнөтүлдү
 send_to	Кимге жөнөтүү…
+share_contact	Байланышты бөлүшүү
+share_contact_body	Бул шилтемеси бар ар бир адам {name} аттуу адамга жаза алат.
+other_app	Башка колдонмо…
 go_on	Кийинки
 text_sent	Жөнөтүлдү
 sound_ringtone	Чалуу обону

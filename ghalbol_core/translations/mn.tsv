@@ -518,6 +518,9 @@ mute_always	Үргэлж
 forward	Дамжуулах
 forwarded	Дамжууллаа
 send_to	Хэнд илгээх…
+share_contact	Харилцагч хуваалцах
+share_contact_body	Энэ холбоостой хэн ч {name} гэсэн хүнд бичиж чадна.
+other_app	Өөр апп…
 go_on	Дараах
 text_sent	Илгээлээ
 sound_ringtone	Дуудлагын ая

@@ -128,6 +128,14 @@ impl App {
                 self.invite_sheet_go(cx);
                 return;
             }
+            crate::app_invite::CONTACT_PAGE => {
+                self.send_contact(cx);
+                return;
+            }
+            crate::app_contact::KEY_PAGE => {
+                self.copy_contact_key(cx);
+                return;
+            }
             "scan" => {
                 match self.start_qr_scan() {
                     Ok(()) => Ok("Point the camera at an invitation QR…".into()),

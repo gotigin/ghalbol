@@ -185,6 +185,9 @@ pub struct App {
     /// The contact that the open "rename", "remove_contact" or "report" sheet is about.
     #[rust]
     sheet_peer: String,
+    /// The name on the page "Share contact" when "Send to…" was tapped, and whose contact it is.
+    #[rust]
+    shared_name: Option<(String, String)>,
     /// What the person is about to write to us.
     #[rust]
     letter: Letter,

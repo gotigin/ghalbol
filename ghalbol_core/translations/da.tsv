@@ -540,6 +540,9 @@ mute_always	Altid
 forward	Videresend
 forwarded	Videresendt
 send_to	Send til…
+share_contact	Del kontakt
+share_contact_body	Alle, der har dette link, kan skrive til {name}.
+other_app	En anden app…
 go_on	Næste
 text_sent	Sendt
 sound_ringtone	Ringetone

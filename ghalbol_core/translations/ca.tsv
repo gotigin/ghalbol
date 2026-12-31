@@ -518,6 +518,9 @@ mute_always	Sempre
 forward	Reenvia
 forwarded	S’ha reenviat
 send_to	Envia a…
+share_contact	Comparteix el contacte
+share_contact_body	Qualsevol que tingui aquest enllaç pot escriure a {name}.
+other_app	Una altra aplicació…
 go_on	Següent
 text_sent	S’ha enviat
 sound_ringtone	To de trucada

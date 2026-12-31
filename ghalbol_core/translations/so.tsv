@@ -540,6 +540,9 @@ mute_always	Had iyo jeer
 forward	Gudbi
 forwarded	Waa la gudbiyay
 send_to	U dir…
+share_contact	Wadaag xiriirka
+share_contact_body	Qof kasta oo haysta xiriiriyahan wuu u qori karaa {name}.
+other_app	App kale…
 go_on	Xiga
 text_sent	Waa la diray
 sound_ringtone	Codka wicitaanka

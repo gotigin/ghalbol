@@ -540,6 +540,9 @@ mute_always	Beti
 forward	Birbidali
 forwarded	Birbidalita
 send_to	Bidali honi…
+share_contact	Partekatu kontaktua
+share_contact_body	Esteka hau duen edonork idatz diezaioke {name} kontaktuari.
+other_app	Beste aplikazio bat…
 go_on	Hurrengoa
 text_sent	Bidalita
 sound_ringtone	Dei-tonua

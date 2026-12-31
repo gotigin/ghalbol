@@ -540,6 +540,9 @@ mute_always	Always
 forward	Kón lyo
 forwarded	Kón lyo-bo
 send_to	To-ká lyo…
+share_contact	Contact zo
+share_contact_body	Áre link nyí-bo tare-lá {name}-ká message klóng khu.
+other_app	App kát…
 go_on	Kón
 text_sent	Lyo-bo
 sound_ringtone	Ringtone

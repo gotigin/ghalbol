@@ -518,6 +518,9 @@ mute_always	هميشه
 forward	اڳتي موڪليو
 forwarded	اڳتي موڪليو ويو
 send_to	ڪنهن کي موڪليو…
+share_contact	رابطو شيئر ڪريو
+share_contact_body	جنهن وٽ هيءَ لنڪ آهي، اهو {name} کي لکي سگهي ٿو.
+other_app	ٻي ايپ…
 go_on	اڳتي
 text_sent	موڪليو ويو
 sound_ringtone	رنگ ٽون

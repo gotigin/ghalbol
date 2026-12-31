@@ -540,6 +540,9 @@ mute_always	Luôn luôn
 forward	Chuyển tiếp
 forwarded	Đã chuyển tiếp
 send_to	Gửi đến…
+share_contact	Chia sẻ liên hệ
+share_contact_body	Bất kỳ ai có liên kết này đều nhắn tin được cho {name}.
+other_app	Ứng dụng khác…
 go_on	Tiếp
 text_sent	Đã gửi
 sound_ringtone	Nhạc chuông

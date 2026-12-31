@@ -16,6 +16,8 @@ Coordination server URL is configured per device (env / native preferences), not
 
 **Wire map (v2):** `format_version: 2`, `public_key_hex` holds the identity wire; optional `peer_alias`.
 
+**A contact passed on** (**Share contact**) is the same link with the contact's identity and the name that the sender chose. Nothing in it says who passed it on, and it is not signed: the name is a suggestion, the key is what counts. It names a contact that has no name yet, and never replaces one that the person gave.
+
 **Local alias:** device-specific `display_alias` in the encrypted contacts only — never authoritative on coord or delivery server. See [IDENTITY.md](IDENTITY.md).
 
 **Implementation:** `ghalbol_core/src/connect_invite_v1.rs` encodes, decodes, and verifies. The app calls `host`.

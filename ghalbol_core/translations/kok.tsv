@@ -518,6 +518,9 @@ mute_always	सदांच
 forward	फुडें धाडात
 forwarded	फुडें धाडलें
 send_to	कोणाक धाडात…
+share_contact	संपर्क शेअर करात
+share_contact_body	जाचे कडेन ही लिंक आसा, तो {name} हांकां बरोवंक शकता.
+other_app	दुसरें ॲप…
 go_on	फुडें
 text_sent	धाडलें
 sound_ringtone	रिंगटोन

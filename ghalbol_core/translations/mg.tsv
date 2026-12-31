@@ -540,6 +540,9 @@ mute_always	Foana
 forward	Ampitao
 forwarded	Nampitaina
 send_to	Handefa any amin’i…
+share_contact	Zarao ny mpifandray
+share_contact_body	Izay rehetra manana ity rohy ity dia afaka manoratra amin’i {name}.
+other_app	Rindranasa hafa…
 go_on	Manaraka
 text_sent	Lasa
 sound_ringtone	Feon'antso

@@ -540,6 +540,9 @@ mute_always	Vždy
 forward	Preposlať
 forwarded	Preposlané
 send_to	Odoslať komu…
+share_contact	Zdieľať kontakt
+share_contact_body	Ktokoľvek má tento odkaz, môže používateľovi {name} písať.
+other_app	Iná aplikácia…
 go_on	Ďalej
 text_sent	Odoslané
 sound_ringtone	Zvonenie

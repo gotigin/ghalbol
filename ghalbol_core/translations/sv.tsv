@@ -540,6 +540,9 @@ mute_always	Alltid
 forward	Vidarebefordra
 forwarded	Vidarebefordrat
 send_to	Skicka till…
+share_contact	Dela kontakt
+share_contact_body	Alla som har den här länken kan skriva till {name}.
+other_app	En annan app…
 go_on	Nästa
 text_sent	Skickat
 sound_ringtone	Ringsignal

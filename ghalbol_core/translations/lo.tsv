@@ -540,6 +540,9 @@ mute_always	ຕະຫຼອດ
 forward	ສົ່ງ​ຕໍ່
 forwarded	ສົ່ງ​ຕໍ່​ແລ້ວ
 send_to	ສົ່ງ​ຫາ…
+share_contact	ແບ່ງປັນ​ລາຍຊື່​ຕິດຕໍ່
+share_contact_body	ໃຜທີ່ມີ​ລິ້ງນີ້ ກໍຂຽນຫາ {name} ໄດ້
+other_app	ແອັບ​ອື່ນ…
 go_on	ຕໍ່ໄປ
 text_sent	ສົ່ງ​ແລ້ວ
 sound_ringtone	ສຽງໂທເຂົ້າ

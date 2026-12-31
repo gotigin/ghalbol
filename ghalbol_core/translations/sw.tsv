@@ -540,6 +540,9 @@ mute_always	Daima
 forward	Sambaza
 forwarded	Imesambazwa
 send_to	Tuma kwa…
+share_contact	Shiriki anwani
+share_contact_body	Yeyote aliye na kiungo hiki anaweza kumwandikia {name}.
+other_app	Programu nyingine…
 go_on	Endelea
 text_sent	Imetumwa
 sound_ringtone	Mlio wa simu

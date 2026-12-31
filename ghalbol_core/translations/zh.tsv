@@ -540,6 +540,9 @@ mute_always	始终
 forward	转发
 forwarded	已转发
 send_to	发送给…
+share_contact	分享联系人
+share_contact_body	拥有这个链接的任何人都能给 {name} 发消息。
+other_app	其他应用…
 go_on	下一步
 text_sent	已发送
 sound_ringtone	铃声

@@ -1,14 +1,35 @@
-//! The own invitation: its page with the QR picture, and the ways to give it to somebody else.
-//! Android's share menu takes the picture and a message with the link together; a computer copies or saves the picture.
+//! The own invitation and that of a contact: the page with the QR picture, and the ways to give it to
+//! somebody else. Android's share menu takes the picture and a message with the link together; a
+//! computer copies or saves the picture.
 
 use ghalbol_core::host;
 use makepad_widgets::*;
 
 use crate::App;
+use crate::app_contact::given_name;
 use crate::chat_helpers::*;
 use crate::i18n;
 
 pub(crate) const PAGE: &str = "invite";
+/// The same for a contact, with the name in a field. What is chosen there goes out as `contact_words`.
+pub(crate) const CONTACT_PAGE: &str = "share_contact";
+
+/// Pages with the QR picture of an invitation.
+pub(crate) fn is_page(page: &str) -> bool {
+    matches!(page, PAGE | CONTACT_PAGE)
+}
+
+fn share_body(contact: &host::RosterEntry) -> String {
+    i18n::trf("share_contact_body", &[("name", &contact.title)])
+}
+
+/// What somebody gets who is sent a contact: who it is, and the link on a line of its own.
+fn contact_words(name: &str, link: &str) -> String {
+    match name.trim() {
+        "" => link.to_string(),
+        name => format!("{name}\n{link}"),
+    }
+}
 
 /// Pixels on the page itself.
 const ON_PAGE: u32 = 280;
@@ -22,6 +43,64 @@ impl App {
         let session = self.session.as_ref().ok_or("Unlock first")?;
         let name = host::name_in_invitation(&self.namespace);
         host::invite_links(&session.identity_wire, name.as_deref()).map(|(https, _)| https)
+    }
+
+    /// The link of the contact on the page, with the name as it stands in the field.
+    fn contact_invitation(&self) -> Result<String, String> {
+        host::invite_links(&self.sheet_peer, Some(&self.add_alias)).map(|(https, _)| https)
+    }
+
+    /// The link that the open page or tab is about.
+    fn invitation(&self) -> Result<String, String> {
+        if self.page == CONTACT_PAGE { self.contact_invitation() } else { self.own_invitation() }
+    }
+
+    /// "Share contact" of the open chat.
+    pub(crate) fn open_share_contact(&mut self, cx: &mut Cx) {
+        let Some(contact) = self.roster_entry_of(&self.open_peer) else {
+            return;
+        };
+        let body = share_body(&contact);
+        self.sheet_peer = contact.public_key_hex.clone();
+        self.show_sheet(cx, CONTACT_PAGE, &i18n::tr("share_contact"), body, &i18n::tr("send_to"));
+        // Back from "Send to…" finds the name as it was left there, not the one in the list.
+        let left = self.shared_name.take().filter(|(peer, _)| self.history_suppress && *peer == contact.public_key_hex);
+        self.add_alias = left.map_or_else(|| given_name(&contact), |(_, name)| name);
+        self.ui.text_input(cx, ids!(contact_name_input)).set_text(cx, &self.add_alias);
+        self.push_invite_texts(cx);
+        if let Ok(link) = self.contact_invitation() {
+            self.show_picture_of(cx, &link);
+        }
+    }
+
+    /// After every letter of the name: the picture holds it, and "Copied" was about the one before.
+    fn show_contact_picture(&mut self, cx: &mut Cx) {
+        if self.page != CONTACT_PAGE {
+            return;
+        }
+        let told = self.contact_invitation().map(|link| {
+            self.show_picture_of(cx, &link);
+            self.roster_entry_of(&self.sheet_peer).map(|c| share_body(&c)).unwrap_or_default()
+        });
+        self.show_invite_result(cx, told);
+    }
+
+    fn show_picture_of(&mut self, cx: &mut Cx, link: &str) {
+        if let Some(png) = qr_png(link, ON_PAGE) {
+            let _ = self.ui.image(cx, ids!(invite_qr)).load_png_from_data(cx, &png);
+        }
+    }
+
+    /// "Send to…": the contact as a message to people in this app.
+    pub(crate) fn send_contact(&mut self, cx: &mut Cx) {
+        match self.contact_invitation() {
+            Ok(link) => {
+                let text = contact_words(&self.add_alias, &link);
+                self.shared_name = Some((self.sheet_peer.clone(), self.add_alias.clone()));
+                self.ask_who_gets_contact(cx, self.sheet_peer.clone(), text);
+            }
+            Err(e) => self.show_invite_result(cx, Err(e)),
+        }
     }
 
     pub(crate) fn open_invite_page(&mut self, cx: &mut Cx) {
@@ -40,9 +119,7 @@ impl App {
         switch.set_active(cx, host::name_in_invitation(&self.namespace).is_some(), Animate::No);
         self.paste = link.clone();
         self.ui.text_input(cx, ids!(paste_input)).set_text(cx, &link);
-        if let Some(png) = qr_png(&link, ON_PAGE) {
-            let _ = self.ui.image(cx, ids!(invite_qr)).load_png_from_data(cx, &png);
-        }
+        self.show_picture_of(cx, &link);
     }
 
     /// The size that the picture should have and has not: nobody can scan one that is higher than
@@ -51,7 +128,7 @@ impl App {
         let page = self.ui.widget(cx, ids!(sheet_scroll)).area().rect(cx).size.y;
         let side = Size::Fixed(side_on_page(page));
         let now = self.ui.image(cx, ids!(invite_qr)).borrow()?.walk.height;
-        (self.page == PAGE && page > 0.0 && now != side).then_some(side)
+        (is_page(&self.page) && page > 0.0 && now != side).then_some(side)
     }
 
     /// After a draw, which tells how high the page is. What is changed here would not be drawn.
@@ -76,11 +153,15 @@ impl App {
     /// Android has a share menu, a computer has not.
     pub(crate) fn show_invite_buttons(&self, cx: &mut Cx) {
         let android = cfg!(target_os = "android");
-        let has_name = self.session.is_some() && !host::local_display_name(&self.namespace).is_empty();
+        let contact = self.page == CONTACT_PAGE;
+        let has_name = !contact && self.session.is_some() && !host::local_display_name(&self.namespace).is_empty();
         for (id, show) in [
             (ids!(invite_name_box), has_name),
+            (ids!(contact_name_box), contact),
             (ids!(invite_share_button), android),
-            (ids!(qr_link_button), android),
+            (ids!(other_app_button), android && contact),
+            // On a computer it is the main button of the own invitation.
+            (ids!(qr_link_button), android || contact),
             (ids!(qr_copy_button), !android),
             (ids!(qr_save_button), !android),
         ] {
@@ -91,12 +172,15 @@ impl App {
     pub(crate) fn push_invite_texts(&self, cx: &mut Cx) {
         for (id, key) in [
             (ids!(invite_share_button), "share"),
+            (ids!(other_app_button), "other_app"),
             (ids!(qr_link_button), "copy_link"),
             (ids!(qr_copy_button), "copy_qr_picture"),
             (ids!(qr_save_button), "save_qr_picture"),
         ] {
             self.ui.button(cx, id).set_text(cx, &i18n::tr(key));
         }
+        let name = i18n::tr("display_name");
+        self.ui.text_input(cx, ids!(contact_name_input)).set_empty_text(cx, name);
         self.show_invite_buttons(cx);
     }
 
@@ -114,22 +198,35 @@ impl App {
             self.show_own_invitation(cx);
             self.show_invite_result(cx, kept.map(|()| String::new()));
         }
+        if let Some(name) = self.ui.text_input(cx, ids!(contact_name_input)).changed(actions) {
+            self.add_alias = name;
+            self.push_invite_texts(cx);
+            self.show_contact_picture(cx);
+        }
+        if self.ui.button(cx, ids!(qr_link_button)).clicked(actions) {
+            match self.copy_invitation_link(cx) {
+                // The page keeps saying what the link does.
+                Ok(told) if self.page == CONTACT_PAGE => self.ui.button(cx, ids!(qr_link_button)).set_text(cx, &told),
+                copied => self.show_invite_result(cx, copied),
+            }
+        }
         #[cfg(target_os = "android")]
         {
+            if self.ui.button(cx, ids!(other_app_button)).clicked(actions) {
+                if let Err(e) = self.share_invitation() {
+                    self.show_invite_result(cx, Err(e));
+                }
+            }
             if self.ui.button(cx, ids!(invite_share_button)).clicked(actions) {
                 let note = self.share_invitation().err().map(|e| i18n::shown_error(&e));
                 self.pane_note(cx, ids!(invite_note_lbl), &note.unwrap_or_default());
-            }
-            if self.ui.button(cx, ids!(qr_link_button)).clicked(actions) {
-                let copied = self.copy_invitation_link(cx);
-                self.show_invite_result(cx, copied);
             }
         }
         #[cfg(not(target_os = "android"))]
         {
             if self.ui.button(cx, ids!(qr_copy_button)).clicked(actions) {
                 let copied = self
-                    .own_invitation()
+                    .invitation()
                     .and_then(|link| copy_picture_to_clipboard(&qr_for_others(&link)?))
                     .map(|()| i18n::tr("msg_qr_picture_copied"));
                 self.show_invite_result(cx, copied);
@@ -152,8 +249,13 @@ impl App {
     }
 
     fn copy_invitation_link(&self, cx: &mut Cx) -> Result<String, String> {
-        let link = self.own_invitation()?;
-        copy_to_clipboard(cx, &link).map(|()| i18n::tr("msg_invitation_copied"))
+        let link = self.invitation()?;
+        copy_to_clipboard(cx, &link)?;
+        Ok(if self.page == CONTACT_PAGE {
+            format!("\u{2713} {}", i18n::tr("copy_link"))
+        } else {
+            i18n::tr("msg_invitation_copied")
+        })
     }
 
     fn show_invite_result(&mut self, cx: &mut Cx, done: Result<String, String>) {
@@ -167,18 +269,22 @@ impl App {
 
     #[cfg(target_os = "android")]
     fn share_invitation(&self) -> Result<(), String> {
-        let link = self.own_invitation()?;
+        let link = self.invitation()?;
         let picture = qr_png(&link, FOR_OTHERS).ok_or(NO_PICTURE)?;
-        let name = host::name_in_invitation(&self.namespace);
-        let message = host::invitation_message(&link, name.as_deref());
-        host::share_picture(&i18n::tr("share"), &message, FILE_NAME, picture)
+        let (title, message) = if self.page == CONTACT_PAGE {
+            ("share_contact", contact_words(&self.add_alias, &link))
+        } else {
+            let name = host::name_in_invitation(&self.namespace);
+            ("share", host::invitation_message(&link, name.as_deref()))
+        };
+        host::share_picture(&i18n::tr(title), &message, FILE_NAME, picture)
     }
 
     /// `None`: no place was chosen.
     #[cfg(not(target_os = "android"))]
     fn save_invitation_picture(&self) -> Option<Result<String, String>> {
         let picture = self
-            .own_invitation()
+            .invitation()
             .and_then(|link| qr_png(&link, FOR_OTHERS).ok_or(NO_PICTURE.into()));
         let picture = match picture {
             Ok(picture) => picture,
@@ -220,7 +326,18 @@ fn qr_for_others(link: &str) -> Result<::image::GrayImage, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::side_on_page;
+    use super::{contact_words, side_on_page};
+    use ghalbol_core::host;
+
+    #[test]
+    fn whoever_is_sent_a_contact_gets_name_and_key() {
+        let key = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        for (typed, kept) in [(" Amina Müller & Söhne 😀 ", Some("Amina Müller & Söhne 😀")), ("", None)] {
+            let (link, _) = host::invite_links(key, Some(typed)).unwrap();
+            let words = contact_words(typed, &link);
+            assert_eq!(host::invite_preview(&words).unwrap(), (key.into(), kept.map(str::to_string)));
+        }
+    }
 
     #[test]
     fn the_whole_picture_fits_on_a_low_page() {

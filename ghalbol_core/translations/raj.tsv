@@ -540,6 +540,9 @@ mute_always	हमेसा
 forward	आगै भेजो
 forwarded	आगै भेज दियो
 send_to	किण नै भेजो…
+share_contact	संपर्क साझा करो
+share_contact_body	जिण कनै ओ लिंक है, वो {name} नै लिख सकै।
+other_app	दूजो ऐप…
 go_on	आगै
 text_sent	भेज दियो
 sound_ringtone	रिंगटोन

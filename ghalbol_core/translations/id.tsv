@@ -518,6 +518,9 @@ mute_always	Selalu
 forward	Teruskan
 forwarded	Diteruskan
 send_to	Kirim ke…
+share_contact	Bagikan kontak
+share_contact_body	Siapa pun yang memiliki tautan ini dapat menulis kepada {name}.
+other_app	Aplikasi lain…
 go_on	Lanjut
 text_sent	Terkirim
 sound_ringtone	Nada dering

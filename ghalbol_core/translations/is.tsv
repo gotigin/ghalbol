@@ -518,6 +518,9 @@ mute_always	Alltaf
 forward	Áframsenda
 forwarded	Áframsent
 send_to	Senda til…
+share_contact	Deila tengilið
+share_contact_body	Hver sem hefur þennan tengil getur skrifað til {name}.
+other_app	Annað forrit…
 go_on	Áfram
 text_sent	Sent
 sound_ringtone	Hringitónn

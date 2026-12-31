@@ -80,11 +80,20 @@ impl HubHistoryStack {
 
     /// Back and Forward no longer lead to the chat of `key`. The entry shown now stays.
     pub(crate) fn forget_chat(&mut self, key: &str) {
+        self.forget(|entry| entry.conversation_key.eq_ignore_ascii_case(key));
+    }
+
+    /// Nor to `page`, where everything is done. The entry shown now stays.
+    pub(crate) fn forget_page(&mut self, page: &str) {
+        self.forget(|entry| entry.page == page);
+    }
+
+    fn forget(&mut self, gone: impl Fn(&HubHistoryEntry) -> bool) {
         let mut kept: Vec<HubHistoryEntry> = Vec::new();
         let mut index = 0;
         for (i, entry) in std::mem::take(&mut self.entries).into_iter().enumerate() {
             let shown = i == self.index;
-            if !shown && entry.conversation_key.eq_ignore_ascii_case(key) {
+            if !shown && gone(&entry) {
                 continue;
             }
             if kept.last() != Some(&entry) {
@@ -215,6 +224,17 @@ mod hub_history_tests {
             h.entries[0].conversation_key.chars().count(),
             MAX_HISTORY_KEY_CHARS
         );
+    }
+
+    #[test]
+    fn back_skips_a_page_that_is_done() {
+        let mut h = HubHistoryStack::default();
+        h.reset(entry(0, ""));
+        h.record(entry(0, "share_contact"));
+        h.record(entry(0, "send_to"));
+        h.forget_page("share_contact");
+        assert_eq!(h.go_back().unwrap().page, "");
+        assert!(!h.can_go_back());
     }
 
     #[test]
