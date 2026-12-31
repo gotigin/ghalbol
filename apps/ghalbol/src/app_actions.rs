@@ -431,6 +431,13 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(logout_button)).clicked(actions) {
             self.open_page(cx, "log_out");
         }
+        // Apple wants this in the settings. The question itself is on the password screen, because
+        // deleting needs the password.
+        if self.ui.button(cx, ids!(settings_delete_button)).clicked(actions) {
+            self.submit_lock(cx);
+            self.confirm_delete = true;
+            self.reset_unlock_screen(cx);
+        }
         if self.ui.button(cx, ids!(ringtone_button)).clicked(actions) {
             self.open_page(cx, crate::app_sounds::RINGTONE);
         }

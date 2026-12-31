@@ -66,7 +66,7 @@ Sign-in: not required. Apple also asks for a name, a phone number and an email a
 > 1. Choose any password in the app, for example GhalBol-review-1, type it twice, and tap "Start with a new account". Go on without a copy.
 > 2. For messages and calls you need two devices with GhalBol. On the first open Invite; on the second scan the code or open the link. The attached video shows both.
 > 3. People can only write to each other after one has opened the other's invitation. There is no directory, no search for people and no public content. In the menu of each chat a person can be blocked and reported; reports reach us in the app, and we answer at support@gotigin.com.
-> 4. The account can be deleted in the app: tap Lock, then "Delete account on this device" on the page that asks for the password.
+> 4. The account can be deleted in the app: Settings, at the end: "Delete account on this device". It asks first, and wants the password.
 > 5. Background modes: "voip" and "audio" for calls, which are shown with CallKit at once, "remote-notification" for messages. PushKit signals are sent for incoming calls only.
 > 6. Calls, messages and files are end-to-end encrypted. The local network is used only to reach a contact in the same Wi-Fi directly.
 
@@ -103,7 +103,7 @@ Checked against [Apple's rules](https://developer.apple.com/app-store/review/gui
 | 2.4.1 An iPhone app has to run on an iPad too | Not tried yet |
 | 2.5.4 Background only for its purpose | Calls and messages only |
 | 4.5.4 The app works without push notices | It does while it is open. No advertising in them |
-| 5.1.1 Policy in the app, deleting the account in the app | Both there. Apple wants the deletion [easy to find](https://developer.apple.com/support/offering-account-deletion-in-your-app), usually in the settings; ours is only on the password page, so a line in Settings would be safer. The public policy has to name Apple's push service first (written in this version) |
+| 5.1.1 Policy in the app, deleting the account in the app | Both there. Apple wants the deletion [easy to find](https://developer.apple.com/support/offering-account-deletion-in-your-app), usually in the settings: Settings → **Delete account on this device**. The public policy has to name Apple's push service first (written in this version) |
 | Icon without transparency, reasons for system functions, right SDK | `scripts/ios/check-store.sh` looks at the finished app |
 | China mainland has rules of its own | [Below](#countries) |
 

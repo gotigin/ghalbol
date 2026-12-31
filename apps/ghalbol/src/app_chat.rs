@@ -647,6 +647,7 @@ impl App {
         let lock = i18n::text(lang, i18n::Key::Lock).to_string();
         let lock_hub = lock.clone();
         let logout = i18n::text(lang, i18n::Key::Logout).to_string();
+        let delete_identity = i18n::tr("delete_identity");
         let older = i18n::text(lang, i18n::Key::Older).to_string();
         let scan = i18n::text(lang, i18n::Key::ScanQr).to_string();
         let scan_file = i18n::text(lang, i18n::Key::QrPicture).to_string();
@@ -811,6 +812,7 @@ impl App {
             ui.lock_button.set_text(#(lock))
             ui.hub_lock_button.set_text(#(lock_hub))
             ui.logout_button.set_text(#(logout))
+            ui.settings_delete_button.set_text(#(delete_identity))
             ui.older_button.set_text(#(older))
             // Hub peers — idle + active faces share the same label.
             ui.tab_chats.set_text(#(tab_chats_l))

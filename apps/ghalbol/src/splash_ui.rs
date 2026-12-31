@@ -1891,6 +1891,7 @@ script_mod! {
                                     draw_text.color: look.faint
                                 }
                                 logout_button := Stop{ text: "Log out" width: Fit }
+                                settings_delete_button := Stop{ text: "Delete identity on this device" width: Fit }
                             }
                             }
                         }

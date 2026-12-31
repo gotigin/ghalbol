@@ -411,6 +411,10 @@ if page "Write to us" write; then
   leave
 fi
 page "App log" log && leave
+# Last, because the account is locked then.
+may "B: button Delete account" reach "Delete account"
+may "B: it asks first, and offers the key" phone B wait 30 "Show private key"
+picture B 9-delete-asks
 for name in A B; do
   running "$name" && good "$name: still runs" || bad "$name: has ended"
 done
