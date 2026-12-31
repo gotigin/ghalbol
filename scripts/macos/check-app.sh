@@ -251,7 +251,7 @@ should "C again: chats without the password" hand "$PID_C" wait 40 "New chat"
 hand screen shot "$OUT/C-4-again.png"
 
 # Is there a ringtone of the Mac's own that an app may read?
-find /System/Library -name '*.m4r' 2>/dev/null | head -5
+find /System/Library -path '*Ringtones*' -name '*.m4r' 2>/dev/null | head -5
 
 logs
 exit $FAILED
