@@ -697,7 +697,8 @@ impl App {
         let (t_download, t_open, t_save, t_unknown) =
             (tx("download"), tx("open"), tx("save_short"), tx("unknown"));
         let scan_chip = tx("scan");
-        let nav_blocked = tx("nav_blocked");
+        // Two buttons share a line in a low window.
+        let nav_blocked = tx(if self.low_window() { "blocked" } else { "nav_blocked" });
         let (invite_title, show_qr_full) = (tx("invite"), tx("show_qr_invitation"));
         let (copy_invite, copy_key, join_title) =
             (tx("copy_invitation_link"), tx("copy_public_key"), tx("join_someone"));
@@ -834,6 +835,7 @@ impl App {
             ui.delivery_nav_button.set_text(#(nav_delivery))
             ui.invite_button_id.set_text(#(show_qr_full))
         });
+        self.name_twins(cx);
         let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, password);
         let _ = (about, language, scan_file);
         // Composer/mic/attach stay FA IconBtn glyphs — keep Key variants constructed

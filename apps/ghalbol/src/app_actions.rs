@@ -96,12 +96,17 @@ impl MatchEvent for App {
         }
         if let Some(text) = self.ui.text_input(cx, ids!(search_input)).changed(actions) {
             self.search = text;
+            // Also when its last letter goes: the field stays while somebody writes in it.
+            self.search_open = self.search_folded;
             if self.page.is_empty() && self.session.is_some() {
                 self.refresh_roster(cx);
             }
         }
         if self.ui.button(cx, ids!(search_clear)).clicked(actions) {
             self.clear_search(cx);
+        }
+        if self.ui.button(cx, ids!(low_search)).clicked(actions) {
+            self.open_search(cx);
         }
         if let Some(text) = self.ui.text_input(cx, ids!(paste_input)).changed(actions) {
             self.paste = text;
@@ -191,7 +196,7 @@ impl MatchEvent for App {
                 }
             }
         }
-        if self.ui.button(cx, ids!(new_chat_button)).clicked(actions) {
+        if self.shortcut_clicked(cx, ids!(new_chat_button), actions) {
             // The people one knows, and "Add contact" for everybody else.
             self.set_hub_tab(cx, 1);
         }
@@ -224,7 +229,7 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(chat_back_button)).clicked(actions) {
             let _ = self.navigate_back(cx, false);
         }
-        if self.ui.button(cx, ids!(invite_button)).clicked(actions) {
+        if self.shortcut_clicked(cx, ids!(invite_button), actions) {
             self.open_page(cx, "invite");
         }
         if self.ui.button(cx, ids!(invite_button_id)).clicked(actions) {
@@ -239,7 +244,7 @@ impl MatchEvent for App {
                 self.pane_note(cx, ids!(settings_note_lbl), &msg);
             }
         }
-        if self.ui.button(cx, ids!(join_button)).clicked(actions)
+        if self.shortcut_clicked(cx, ids!(join_button), actions)
             || self.ui.button(cx, ids!(join_nav_button)).clicked(actions)
         {
             self.open_page(cx, "join");
@@ -250,7 +255,7 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(delivery_nav_button)).clicked(actions) {
             self.open_page(cx, "delivery");
         }
-        if self.ui.button(cx, ids!(scan_button)).clicked(actions)
+        if self.shortcut_clicked(cx, ids!(scan_button), actions)
             || self.ui.button(cx, ids!(scan_nav_button)).clicked(actions)
         {
             self.open_page(cx, "scan");
@@ -286,7 +291,7 @@ impl MatchEvent for App {
         {
             self.sheet_go(cx);
         }
-        if self.ui.button(cx, ids!(delivery_button)).clicked(actions) {
+        if self.shortcut_clicked(cx, ids!(delivery_button), actions) {
             self.open_page(cx, "delivery");
         }
         if self.ui.button(cx, ids!(log_button)).clicked(actions) {
@@ -349,7 +354,7 @@ impl MatchEvent for App {
             self.dial(cx, true);
         }
         if self.ui.menu_row(cx, ids!(menu_lock_button)).clicked(actions)
-            || self.ui.button(cx, ids!(hub_lock_button)).clicked(actions)
+            || self.shortcut_clicked(cx, ids!(hub_lock_button), actions)
         {
             self.set_chat_menu_open(cx, false);
             self.submit_lock(cx);
