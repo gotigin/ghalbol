@@ -28,7 +28,7 @@ good() { say "ok      $*"; }
 bad() { say "FAILED  $*"; FAILED=1; }
 stop() { bad "$*"; "$HAND" screen shot "$OUT/end.png"; logs; exit 1; }
 logs() {
-  grep -hE "notice|kept|Storage|audio|panicked|Metal|frame was not shown" "$OUT"/app-?.log | cut -c1-300 | sort | uniq -c | sort -rn | head -40
+  grep -hE "notice|kept|Storage|audio|sounds|panicked|Metal|frame was not shown" "$OUT"/app-?.log | cut -c1-300 | sort | uniq -c | sort -rn | head -40
 }
 hand() { "$HAND" "$@"; }
 # must <what it is> <command…>
@@ -212,10 +212,35 @@ hand screen tap 55.7 44
 sleep 2
 hand screen shot "$OUT/C-1-questions-2.png"
 hand "$PID_C" click 10 "Settings" >/dev/null
-for _ in 1 2 3 4 5 6 7 8; do
-  hand "$PID_C" click 1 "When to ask for the password" >/dev/null 2>&1 && break
-  hand "$PID_C" scroll -8
+# in_settings <words>: scrolls down to them
+in_settings() {
+  for _ in 1 2 3 4 5 6 7 8; do
+    hand "$PID_C" click 1 "$1" >/dev/null 2>&1 && return
+    hand "$PID_C" scroll -8
+  done
+  return 1
+}
+# One of the Mac's own sounds, for calls and for messages.
+for page in "Ringtone" "Message sound"; do
+  in_settings "$page"
+  sleep 2
+  hand "$PID_C" shot "$OUT/C-2-${page// /-}.png"
+  should "C: $page" hand "$PID_C" click 10 "Blow"
+  sleep 3
+  hand "$PID_C" shot "$OUT/C-2-${page// /-}-chosen.png"
+  hand "$PID_C" escape
+  sleep 1
 done
+KEPT="$(find "$HOME/Library" -path '*sounds/chosen.json' 2>/dev/null | head -1)"
+[[ "$(grep -o "Blow.aiff" "$KEPT" 2>/dev/null | wc -l)" -eq 2 ]] && good "C: both sounds are kept" ||
+  bad "C: chosen sounds are $(cat "$KEPT" 2>/dev/null)"
+hand "$PID_C" scroll 80
+in_settings "Write to us" && sleep 2
+hand "$PID_C" shot "$OUT/C-2-write-to-us.png"
+hand "$PID_C" escape
+sleep 1
+hand "$PID_C" scroll 80
+in_settings "When to ask for the password"
 hand "$PID_C" shot "$OUT/C-2-settings.png"
 should "C: don't ask" hand "$PID_C" click 10 "Don't ask on this device"
 sleep 2
@@ -224,6 +249,9 @@ kill "$PID_C"; sleep 3
 opened
 should "C again: chats without the password" hand "$PID_C" wait 40 "New chat"
 hand screen shot "$OUT/C-4-again.png"
+
+# Is there a ringtone of the Mac's own that an app may read?
+find /System/Library -name '*.m4r' 2>/dev/null | head -5
 
 logs
 exit $FAILED

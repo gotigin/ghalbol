@@ -15,6 +15,7 @@ use objc2_user_notifications::{
     UNNotificationActionOptions, UNUserNotificationCenter, UNUserNotificationCenterDelegate,
 };
 
+use crate::desktop_sounds::{self, MessageSound};
 use crate::desktop_notice::{Kind, Notice, Shown, Slots, Sound, clicked};
 
 const NAME: &str = "ghalbol-";
@@ -77,12 +78,12 @@ impl Desktop {
         content.setBody(&NSString::from_str(&notice.body()));
         #[cfg(target_os = "ios")]
         let sound = if crate::ios_wake::rang_lately() { Sound::Silent } else { sound };
-        // The ring of a call is ours (`call_tones`).
-        if sound == Sound::Heard && notice.kind != Kind::Call {
+        // The app itself rings for a call.
+        if sound == Sound::Heard && matches!(notice.kind, Kind::Message | Kind::MissedCall) {
             #[cfg(target_os = "ios")]
             content.setSound(crate::ios_sounds::of_notice().as_deref());
             #[cfg(target_os = "macos")]
-            content.setSound(Some(&objc2_user_notifications::UNNotificationSound::defaultSound()));
+            content.setSound(message_sound().as_deref());
         }
         set_categories(&center, notice.reply.as_deref());
         let category = if notice.reply.is_some() { WITH_REPLY } else { PLAIN };
@@ -118,6 +119,19 @@ impl Desktop {
             center.removePendingNotificationRequestsWithIdentifiers(&name);
         }
     }
+}
+
+/// As chosen, `None` for silence.
+fn message_sound() -> Option<Retained<UNNotificationSound>> {
+    let named = match desktop_sounds::message_sound() {
+        MessageSound::Silent => return None,
+        MessageSound::Desktop => None,
+        MessageSound::Chosen => desktop_sounds::mac_message_sound(),
+    };
+    Some(match named {
+        Some(name) => UNNotificationSound::soundNamed(&NSString::from_str(&name)),
+        None => UNNotificationSound::defaultSound(),
+    })
 }
 
 /// The two kinds of notices. `reply` names the field, in the language of the app.

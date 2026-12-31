@@ -107,7 +107,7 @@ security-framework = "3"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 dispatch2 = "0.3"
-objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication", "NSSound", "NSWindow", "NSWorkspace"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSGraphics", "NSResponder", "NSRunningApplication", "NSWindow", "NSWorkspace"] }
 
 # The version nokhwa pulls in.
 [target.'cfg(target_os = "windows")'.dependencies]

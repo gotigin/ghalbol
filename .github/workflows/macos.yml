@@ -45,6 +45,8 @@ jobs:
           key: macos-core
           cache-on-failure: true
       - run: cargo test -p ghalbol_core --lib --test encrypted_storage --no-run
+      # A Mac has only 127.0.0.1 by itself, and one test (delivery_client) uses this one too.
+      - run: sudo ifconfig lo0 alias 127.0.0.77
       - run: cargo test -p ghalbol_core --lib --test encrypted_storage
       # Here and not in a job of its own: GitHub has few Macs, and a job can wait for one in vain.
       - name: Check for Intel's processors
