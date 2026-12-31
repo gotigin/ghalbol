@@ -65,6 +65,12 @@ recompiles everything once (std included).
   `resources/fonts/SiteCJK-*.otf` are cut to the zh / zh-Hant / ja / ko packs
   by `scripts/site-cjk-font.sh` (pinned Noto Sans CJK Sans2.004) — rerun it when
   one of those packs changes. Staging drops the unused `makepad_widgets` fonts.
+- **Sharpness**: `patch-web-shell.sh` sets `maxdpr="3"` and
+  `renderpixelbudget="8294400"` (3840×2160) on the canvas. Makepad's defaults
+  (1 dot per CSS pixel on phones, 1.5 on computers, 2 million in all) look
+  blurred on dense screens. `check-web-mobile-layout.sh` checks it is there.
+- **Touch**: a finger always scrolls, whether it lands on text or on a button
+  (patches `web_touch_scrolls_over_text`, `web_swipe_from_button_scrolls`).
 - **Makepad patches**: `patches/makepad/*.patch` are applied to the 1f60033
   checkout by `scripts/makepad-tools.sh` before each wasm build, after the
   workspace web patches. The site's Rust code does not depend on them to

@@ -109,6 +109,13 @@ awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v home="$SHELL_SRC/home.ht
     skip = 2
     next
   }
+  /<canvas class=.full_canvas.>/ && !sharp {
+    # Makepad draws a web page with at most one dot per CSS pixel on a phone
+    # and 1.5 on a computer, which a dense screen shows blurred. Ask for the
+    # dots of the screen itself, up to 3 per CSS pixel and 3840x2160 in all.
+    sub(/<canvas /, "<canvas maxdpr=\"3\" renderpixelbudget=\"8294400\" ")
+    sharp = 1
+  }
   /<\/body>/ && !langjs {
     # Language picker for the Makepad chip (#lang).
     print "        <link rel=\"stylesheet\" href=\"./css/lang-nav.css\" />"
@@ -116,7 +123,7 @@ awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v home="$SHELL_SRC/home.ht
     langjs = 1
   }
   { print }
-  END { if (!styled || !booted || !langjs) exit 3 }
+  END { if (!styled || !booted || !langjs || !sharp) exit 3 }
 ' "$INDEX" > "$INDEX.tmp"
 mv "$INDEX.tmp" "$INDEX"
 
