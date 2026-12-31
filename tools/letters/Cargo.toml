@@ -1,0 +1,17 @@
+[package]
+name = "ghalbol-letters"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Fetches what people wrote to us from the app and shows it in the browser of this computer"
+
+[[bin]]
+name = "ghalbol-letters"
+path = "main.rs"
+
+[dependencies]
+getrandom = "0.3"
+ghalbol_core = { path = "../../ghalbol_core" }
+hex = "0.4"
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }

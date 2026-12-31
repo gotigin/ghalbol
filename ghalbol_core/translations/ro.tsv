@@ -373,7 +373,7 @@ privacy	Politica de confidențialitate
 help	Ajutor
 licences	Licențe open source
 report	Raportează
-report_body	Scrie la {email} ce s-a întâmplat. Poți și să blochezi această persoană.
+report_body	Ce s-a întâmplat? Primim și cheia publică a acestei persoane.
 problem_nav	GhalBol a avut o problemă — trimite un raport
 problem_body	Raportul spune unde a eșuat aplicația. Nu conține mesaje, nume sau chei.
 
@@ -522,3 +522,9 @@ sound_message	Sunet pentru mesaje
 sound_usual	Sunetul obișnuit al dispozitivului
 sound_none	Fără sunet
 msg_sound_not_playable	Acest sunet nu poate fi redat.
+write_us	Scrieți-ne
+write_body	O problemă, o idee sau o plângere? Citim tot. Nu vedem cine sunteți. Dacă doriți un răspuns, scrieți cum vă putem contacta.
+write_log_about	Arată ce a făcut aplicația în ultimul timp. Nu conține mesaje, nume, chei sau adrese.
+write_show	Vedeți ce se trimite
+write_sent	Mulțumim. A ajuns la noi.
+write_waits	Mulțumim. Se trimite imediat ce sunteți online.

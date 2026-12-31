@@ -395,7 +395,7 @@ privacy	Gizlilik politikası
 help	Yardım
 licences	Açık kaynak lisansları
 report	Şikâyet et
-report_body	Ne olduğunu {email} adresine yazın. Bu kişiyi engelleyebilirsiniz de.
+report_body	Ne oldu? Bu kişinin açık anahtarını da alıyoruz.
 problem_nav	GhalBol bir sorun yaşadı — rapor gönder
 problem_body	Rapor, uygulamanın nerede hata verdiğini söyler. İçinde mesaj, ad veya anahtar yoktur.
 
@@ -544,3 +544,9 @@ sound_message	Mesaj sesi
 sound_usual	Bu cihazın normal sesi
 sound_none	Ses yok
 msg_sound_not_playable	Bu ses çalınamıyor.
+write_us	Bize yazın
+write_body	Bir sorun, fikir veya şikâyet mi var? Hepsini okuyoruz. Kim olduğunuzu görmüyoruz. Yanıt istiyorsanız size nasıl ulaşabileceğimizi yazın.
+write_log_about	Uygulamanın son zamanlarda ne yaptığını gösterir. İçinde mesaj, ad, anahtar veya adres yoktur.
+write_show	Ne gönderildiğini görün
+write_sent	Teşekkürler. Bize ulaştı.
+write_waits	Teşekkürler. Çevrimiçi olduğunuzda gönderilecek.

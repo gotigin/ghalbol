@@ -395,7 +395,7 @@ privacy	Política de privacidad
 help	Ayuda
 licences	Licencias de código abierto
 report	Denunciar
-report_body	Escribe a {email} qué pasó. También puedes bloquear a esta persona.
+report_body	¿Qué ha pasado? También recibimos la clave pública de esta persona.
 problem_nav	GhalBol tuvo un problema: enviar un informe
 problem_body	El informe dice dónde falló la aplicación. No contiene mensajes, nombres ni claves.
 
@@ -544,3 +544,9 @@ sound_message	Sonido de mensajes
 sound_usual	Sonido habitual de este dispositivo
 sound_none	Sin sonido
 msg_sound_not_playable	No se puede reproducir este sonido.
+write_us	Escríbenos
+write_body	¿Un problema, una idea o una queja? Lo leemos todo. No vemos quién eres. Si quieres una respuesta, escribe cómo podemos contactarte.
+write_log_about	Muestra lo que la app hizo últimamente. No contiene mensajes, nombres, claves ni direcciones.
+write_show	Ver lo que se envía
+write_sent	Gracias. Nos ha llegado.
+write_waits	Gracias. Se enviará en cuanto tengas conexión.

@@ -1869,6 +1869,7 @@ script_mod! {
                                 allow_button := HubDestBtn{ text: "" visible: false }
                                 about_button := HubDestBtn{ text: "Availability and About" }
                                 problem_button := HubDestBtn{ text: "" visible: false }
+                                write_button := HubDestBtn{ text: "" }
                                 help_button := HubDestBtn{ text: "" }
                                 terms_button := HubDestBtn{ text: "" }
                                 privacy_button := HubDestBtn{ text: "" }
@@ -2099,6 +2100,37 @@ script_mod! {
                                                 draw_text.color: look.soft
                                                 draw_text.text_style.font_size: 13
                                             }
+                                    }
+                                }
+                            }
+                            // A letter to us, and all of it to read before it goes out.
+                            write_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 14
+                                write_input := Field{
+                                    empty_text: ""
+                                    width: Fill
+                                    height: Fit{min: FitBound.Abs(120) max: FitBound.Abs(260)}
+                                    is_multiline: true
+                                    flow: Right{wrap: true}
+                                }
+                                CopyCard{
+                                    write_log_switch := Switch{ text: "" }
+                                    write_log_lbl := Selectable{
+                                        text: ""
+                                        draw_text.color: look.soft_deep
+                                        draw_text.text_style.font_size: 13
+                                    }
+                                }
+                                write_show_button := StackSecondaryBtn{ text: "" }
+                                write_preview := CopyCard{
+                                    visible: false
+                                    write_preview_lbl := Selectable{
+                                        text: ""
+                                        draw_text.text_style.font_size: 12
                                     }
                                 }
                             }

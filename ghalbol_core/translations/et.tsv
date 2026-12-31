@@ -373,7 +373,7 @@ privacy	Privaatsuspoliitika
 help	Abi
 licences	Avatud lähtekoodi litsentsid
 report	Teata
-report_body	Kirjuta aadressile {email}, mis juhtus. Võid selle inimese ka blokeerida.
+report_body	Mis juhtus? Saame ka selle inimese avaliku võtme.
 problem_nav	GhalBolil oli probleem — saada aruanne
 problem_body	Aruanne ütleb, kus rakendus tõrkus. Selles pole sõnumeid, nimesid ega võtmeid.
 
@@ -522,3 +522,9 @@ sound_message	Sõnumi heli
 sound_usual	Selle seadme tavaline heli
 sound_none	Heli puudub
 msg_sound_not_playable	Seda heli ei saa esitada.
+write_us	Kirjutage meile
+write_body	Probleem, idee või kaebus? Loeme kõike. Me ei näe, kes te olete. Kui soovite vastust, kirjutage, kuidas teiega ühendust saada.
+write_log_about	See näitab, mida rakendus viimati tegi. Selles pole sõnumeid, nimesid, võtmeid ega aadresse.
+write_show	Vaadake, mis saadetakse
+write_sent	Aitäh. See jõudis meieni.
+write_waits	Aitäh. See saadetakse kohe, kui olete võrgus.

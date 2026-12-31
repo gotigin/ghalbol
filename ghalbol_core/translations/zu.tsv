@@ -395,7 +395,7 @@ privacy	Inqubomgomo yobumfihlo
 help	Usizo
 licences	Amalayisense omthombo ovulekile
 report	Bika
-report_body	Bhalela ku-{email} ngokwenzekile. Ungamvimba futhi lo muntu.
+report_body	Kwenzekeni? Sithola nokhiye osesidlangalaleni walo muntu.
 problem_nav	I-GhalBol ibe nenkinga — thumela umbiko
 problem_body	Umbiko usho lapho uhlelo luhluleke khona. Awunamilayezo, magama noma okhiye.
 
@@ -544,3 +544,9 @@ sound_message	Umsindo womlayezo
 sound_usual	Umsindo ojwayelekile wale divayisi
 sound_none	Awukho umsindo
 msg_sound_not_playable	Lo msindo awudlaleki.
+write_us	Sibhalele
+write_body	Inkinga, umbono noma isikhalazo? Sifunda konke. Asiboni ukuthi ungubani. Uma ufuna impendulo, bhala ukuthi singakuthola kanjani.
+write_log_about	Ikhombisa lokho uhlelo olukwenzile muva nje. Ayinayo imilayezo, amagama, okhiye noma amakheli.
+write_show	Bona okuthunyelwayo
+write_sent	Siyabonga. Kufikile kithi.
+write_waits	Siyabonga. Kuzothunyelwa lapho nje uku-inthanethi.

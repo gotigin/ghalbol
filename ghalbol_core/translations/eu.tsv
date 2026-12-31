@@ -395,7 +395,7 @@ privacy	Pribatutasun-politika
 help	Laguntza
 licences	Kode irekiko lizentziak
 report	Salatu
-report_body	Idatzi {email} helbidera zer gertatu den. Pertsona hau blokeatu ere egin dezakezu.
+report_body	Zer gertatu da? Pertsona honen gako publikoa ere jasotzen dugu.
 problem_nav	GhalBol-ek arazo bat izan du — bidali txostena
 problem_body	Txostenak aplikazioak non huts egin duen esaten du. Ez dauka mezurik, izenik edo gakorik.
 
@@ -544,3 +544,9 @@ sound_message	Mezuen soinua
 sound_usual	Gailu honen ohiko soinua
 sound_none	Soinurik ez
 msg_sound_not_playable	Ezin da soinu hau erreproduzitu.
+write_us	Idatzi iezaguzu
+write_body	Arazo, ideia edo kexaren bat? Dena irakurtzen dugu. Ez dugu ikusten nor zaren. Erantzuna nahi baduzu, idatzi nola jarri gaitezkeen zurekin harremanetan.
+write_log_about	Aplikazioak azkenaldian egin duena erakusten du. Ez du mezurik, izenik, gakorik edo helbiderik.
+write_show	Ikusi zer bidaltzen den
+write_sent	Eskerrik asko. Iritsi zaigu.
+write_waits	Eskerrik asko. Konexioa duzun bezain laster bidaliko da.

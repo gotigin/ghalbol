@@ -391,6 +391,7 @@ fn delivery_worker_loop(ws_url: String) {
                     reconnect_backoff_secs = 1;
                     update_mirror_connected(&session.quota, &session.policy);
                     delivery_outbox_upkeep();
+                    crate::write_to_us::send_waiting();
                     let mut receipt_tries = MISSED_RECEIPT_TRIES;
                     let mut session_drop_err: Option<String> = None;
                     let mut told = crate::wake::Told::default();

@@ -1,0 +1,16 @@
+--- a/widgets/src/text_flow.rs
++++ b/widgets/src/text_flow.rs
+@@ -1228,6 +1228,13 @@
+         // Handle selection events when selectable (standalone mode only)
+         // When inside a selectable PortalList, PortalList handles events directly
+         if !self.selectable {
++            return;
++        }
++        // Site patch: on a web page a finger scrolls, also when it lands on
++        // text; only a mouse or pen marks words. Taking the press here would
++        // keep it from the scroll view around the text.
++        #[cfg(target_arch = "wasm32")]
++        if matches!(event, Event::TouchUpdate(_)) {
+             return;
+         }
+ 

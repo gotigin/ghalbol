@@ -373,7 +373,7 @@ privacy	Patakaran sa privacy
 help	Tulong
 licences	Mga lisensyang open source
 report	I-report
-report_body	Isulat sa {email} kung ano ang nangyari. Maaari mo ring i-block ang taong ito.
+report_body	Ano ang nangyari? Matatanggap din namin ang public key ng taong ito.
 problem_nav	Nagkaproblema ang GhalBol — magpadala ng ulat
 problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe, pangalan, o key.
 
@@ -522,3 +522,9 @@ sound_message	Tunog ng mensahe
 sound_usual	Karaniwang tunog ng device na ito
 sound_none	Walang tunog
 msg_sound_not_playable	Hindi mapatugtog ang tunog na ito.
+write_us	Sumulat sa amin
+write_body	Problema, ideya o reklamo? Binabasa namin ang lahat. Hindi namin nakikita kung sino ka. Kung gusto mo ng sagot, isulat kung paano ka namin makokontak.
+write_log_about	Ipinapakita nito ang ginawa ng app kamakailan. Wala itong mensahe, pangalan, susi o address.
+write_show	Tingnan ang ipapadala
+write_sent	Salamat. Natanggap na namin.
+write_waits	Salamat. Ipapadala ito kapag online ka na.

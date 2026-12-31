@@ -395,7 +395,7 @@ privacy	Privaatheidsbeleid
 help	Hulp
 licences	Oopbronlisensies
 report	Rapporteer
-report_body	Skryf aan {email} wat gebeur het. Jy kan hierdie persoon ook blokkeer.
+report_body	Wat het gebeur? Ons kry ook hierdie persoon se publieke sleutel.
 problem_nav	GhalBol het 'n probleem gehad — stuur 'n verslag
 problem_body	Die verslag sê waar die app misluk het. Dit bevat geen boodskappe, name of sleutels nie.
 
@@ -544,3 +544,9 @@ sound_message	Boodskapklank
 sound_usual	Hierdie toestel se gewone klank
 sound_none	Geen klank
 msg_sound_not_playable	Hierdie klank kan nie gespeel word nie.
+write_us	Skryf aan ons
+write_body	'n Probleem, 'n idee of 'n klagte? Ons lees alles. Ons sien nie wie jy is nie. As jy 'n antwoord wil hê, skryf hoe ons jou kan bereik.
+write_log_about	Dit wys wat die app onlangs gedoen het. Dit bevat geen boodskappe, name, sleutels of adresse nie.
+write_show	Sien wat gestuur word
+write_sent	Dankie. Dit het ons bereik.
+write_waits	Dankie. Dit word gestuur sodra jy aanlyn is.

@@ -396,7 +396,7 @@ privacy	Privacy policy
 help	Help
 licences	Open-source licences
 report	Report
-report_body	Write to {email} what happened. You can also block this person.
+report_body	What happened? We also get this person's public key.
 problem_nav	GhalBol had a problem — send a report
 problem_body	The report says where the app failed. It holds no messages, names or keys.
 
@@ -546,3 +546,10 @@ sound_message	Message sound
 sound_usual	This device's usual sound
 sound_none	No sound
 msg_sound_not_playable	This sound can't be played.
+# ——— Writing to us from the app; the last two: it arrived, it waits for a connection ———
+write_us	Write to us
+write_body	A problem, an idea or a complaint? We read everything. We don't see who you are. If you want an answer, write how we can reach you.
+write_log_about	It shows what the app did lately. It holds no messages, names, keys or addresses.
+write_show	See what is sent
+write_sent	Thank you. It has reached us.
+write_waits	Thank you. It goes out as soon as you are online.

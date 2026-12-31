@@ -395,7 +395,7 @@ privacy	Manufar sirri
 help	Taimako
 licences	Lasisin buɗaɗɗen tushe
 report	Kai ƙara
-report_body	Rubuta wa {email} abin da ya faru. Za ka kuma iya toshe wannan mutum.
+report_body	Me ya faru? Muna kuma samun maɓallin jama'a na wannan mutum.
 problem_nav	GhalBol ta sami matsala — aika rahoto
 problem_body	Rahoton yana faɗin inda manhajar ta gaza. Babu saƙonni, sunaye ko maɓallai a ciki.
 
@@ -544,3 +544,9 @@ sound_message	Sautin saƙo
 sound_usual	Sautin da na'urar nan ta saba
 sound_none	Babu sauti
 msg_sound_not_playable	Ba za a iya kunna wannan sautin ba.
+write_us	Rubuta mana
+write_body	Matsala, shawara ko ƙorafi? Muna karanta komai. Ba ma ganin ko kai wane ne. Idan kana son amsa, rubuta yadda za mu same ka.
+write_log_about	Yana nuna abin da manhajar ta yi kwanan nan. Babu saƙonni, sunaye, maɓallai ko adireshi a ciki.
+write_show	Duba abin da za a aika
+write_sent	Mun gode. Ya iso gare mu.
+write_waits	Mun gode. Za a aika da zarar ka shiga yanar gizo.

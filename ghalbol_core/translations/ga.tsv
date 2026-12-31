@@ -373,7 +373,7 @@ privacy	Polasaí príobháideachais
 help	Cabhair
 licences	Ceadúnais foinse oscailte
 report	Tuairiscigh
-report_body	Scríobh chuig {email} faoinar tharla. Is féidir leat an duine seo a bhlocáil freisin.
+report_body	Cad a tharla? Faighimid eochair phoiblí an duine seo freisin.
 problem_nav	Bhí fadhb ag GhalBol — seol tuairisc
 problem_body	Deir an tuairisc cár theip ar an aip. Níl teachtaireachtaí, ainmneacha ná eochracha inti.
 
@@ -522,3 +522,9 @@ sound_message	Fuaim teachtaireachta
 sound_usual	Gnáthfhuaim an ghléis seo
 sound_none	Gan fuaim
 msg_sound_not_playable	Ní féidir an fhuaim seo a sheinm.
+write_us	Scríobh chugainn
+write_body	Fadhb, smaoineamh nó gearán? Léimid gach rud. Ní fheicimid cé thú féin. Más mian leat freagra, scríobh conas is féidir linn teagmháil a dhéanamh leat.
+write_log_about	Taispeánann sé cad a rinne an aip le déanaí. Níl teachtaireachtaí, ainmneacha, eochracha ná seoltaí ann.
+write_show	Féach cad a sheoltar
+write_sent	Go raibh maith agat. Fuaireamar é.
+write_waits	Go raibh maith agat. Seolfar é chomh luath agus a bheidh tú ar líne.

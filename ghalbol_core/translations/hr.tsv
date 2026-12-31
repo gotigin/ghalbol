@@ -395,7 +395,7 @@ privacy	Pravila o privatnosti
 help	Pomoć
 licences	Licence otvorenog koda
 report	Prijavi
-report_body	Napišite na {email} što se dogodilo. Osobu možete i blokirati.
+report_body	Što se dogodilo? Dobivamo i javni ključ ove osobe.
 problem_nav	GhalBol je imao problem — pošaljite izvješće
 problem_body	Izvješće kaže gdje je aplikacija zakazala. Ne sadrži poruke, imena ni ključeve.
 
@@ -544,3 +544,9 @@ sound_message	Zvuk poruke
 sound_usual	Uobičajeni zvuk ovog uređaja
 sound_none	Bez zvuka
 msg_sound_not_playable	Ovaj se zvuk ne može reproducirati.
+write_us	Pišite nam
+write_body	Problem, ideja ili pritužba? Čitamo sve. Ne vidimo tko ste. Ako želite odgovor, napišite kako vas možemo dobiti.
+write_log_about	Pokazuje što je aplikacija nedavno radila. Ne sadrži poruke, imena, ključeve ni adrese.
+write_show	Pogledajte što se šalje
+write_sent	Hvala. Stiglo nam je.
+write_waits	Hvala. Šalje se čim budete na mreži.

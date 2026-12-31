@@ -13,7 +13,7 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 | Encrypted in transit | Yes |
 | Data sold | No |
 | Ads / analytics in the app | No advertising SDK and no third-party analytics in the app. ghalbol.com may use Firebase Analytics for page views only |
-| Crash logs / diagnostics | Not collected. After a failure the app keeps a short note on the device (version, system, place in the program); the person can send it by email |
+| Crash logs / diagnostics | Only what the person sends themselves with "Write to us" (from 1.4.0): a note about a failure (version, system, place in the program), and the app log if they switch it on. Never by itself. See [WRITE_TO_US.md](WRITE_TO_US.md) |
 | Deletion | Uninstall or clear app storage. Presence expires; records on the delivery server are deleted 30 days after delivery or expiry. A copy in the Google backup goes when it is switched off or the identity is deleted in the app. See https://ghalbol.com/data-deletion |
 | Backups | Off until the person chooses it. The app then hands Android's backup one copy of the account, contacts and (can be switched off) messages with the names of files, stored in the person's own Google account. It is encrypted so that neither Google nor we can read it. Nothing else of the app is backed up. An account file is the person's own file, suggested for a new account and saved only where they say; we never receive it. One kind of it is locked with their password; the other holds their private key as plain text and is written only when they ask for it. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md) |
 | Children | Not directed at children under 13 |
@@ -29,6 +29,8 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 | Personal info: **User IDs** | Collected, not shared, not ephemeral, required. Purpose: App functionality. It is the public key |
 | Contacts: **Contacts** | Collected, not shared, not ephemeral, required. Purpose: App functionality. Not the address book, which the app never reads: until 30 days after delivery the delivery server keeps which public key wrote to which, when, and the size. Play counts such records ("social graph", "contact recency") as contacts |
 | Device or other IDs: **Device or other IDs** | Collected, not shared, not ephemeral, required. Purpose: App functionality. It is the address that Google's push service gives the app for the empty wake-up signal. Google handles it for us, which Play does not count as sharing |
+| App info and performance: **Crash logs**, **Diagnostics** (from 1.4.0) | Collected, not shared, not ephemeral, optional. Purpose: App functionality. Only with a letter that the person sends from "Write to us" |
+| App activity: **Other user-generated content** (from 1.4.0) | Collected, not shared, not ephemeral, optional. Purpose: App functionality. The words of such a letter |
 | Everything else | Not collected: messages, voice notes, photos, files and calls are end-to-end encrypted |
 
 "Show only this chat" sends nothing and changes no answer.
@@ -51,6 +53,8 @@ Version 1.3.0 changes no answer:
 - The app asks for a newer version every four hours instead of once a day, still only the Play Store app on the phone.
 - To tell a block from a fault of our servers it may ask Google or Cloudflare whether a connection that names our servers gets through. They see an internet address and that name, nothing about the person or the chats.
 - No new Android permission.
+
+Version 1.4.0 **changes answers**: "Write to us" sends feedback, complaints and, if the person adds it, the app log from inside the app. We can read these letters, so they count as collected. Save the form with the three types above, and publish the privacy policy, before the version goes out.
 
 Device or other IDs: the identity is a local key pair. The public key is registered for presence. We do not use the Android advertising ID.
 

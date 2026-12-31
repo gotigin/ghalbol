@@ -395,7 +395,7 @@ privacy	Politiki y'ibanga
 help	Ubufasha
 licences	Impushya za porogaramu zifunguye
 report	Tanga raporo
-report_body	Andikira {email} ibyabaye. Ushobora no guhagarika uyu muntu.
+report_body	Byagenze bite? Tubona n'urufunguzo rusange rw'uyu muntu.
 problem_nav	GhalBol yagize ikibazo — ohereza raporo
 problem_body	Raporo ivuga aho porogaramu yananiriwe. Nta butumwa, amazina cyangwa imfunguzo birimo.
 
@@ -544,3 +544,9 @@ sound_message	Ijwi ry'ubutumwa
 sound_usual	Ijwi risanzwe ry'iki gikoresho
 sound_none	Nta jwi
 msg_sound_not_playable	Iri jwi ntirishobora gukinwa.
+write_us	Twandikire
+write_body	Ikibazo, igitekerezo cyangwa ikirego? Dusoma byose. Ntitubona uwo uri we. Niba ushaka igisubizo, andika uko twakugeraho.
+write_log_about	Yerekana ibyo porogaramu iherutse gukora. Nta butumwa, amazina, imfunguzo cyangwa aderesi birimo.
+write_show	Reba ibyoherezwa
+write_sent	Murakoze. Byatugezeho.
+write_waits	Murakoze. Bizoherezwa ukimara kujya kuri interineti.

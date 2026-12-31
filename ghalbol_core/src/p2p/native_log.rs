@@ -8,6 +8,7 @@ use std::collections::VecDeque;
 use std::fmt::Display;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
+use std::time::SystemTime;
 
 #[derive(Clone, Debug)]
 pub struct NativeLogLine {
@@ -92,7 +93,7 @@ fn shorten_keys(message: &str) -> String {
 }
 
 /// The in-app log is made to be shared, so it does not say from where anyone connects.
-fn hide_addresses(message: &str) -> String {
+pub(crate) fn hide_addresses(message: &str) -> String {
     use std::net::{IpAddr, SocketAddr};
     let part = |c: char| c.is_ascii_hexdigit() || c == '.' || c == ':';
     map_runs(message, part, |run| {
@@ -163,12 +164,13 @@ pub fn error(tag: &str, message: impl Display) {
     emit("error", tag, message);
 }
 
-const LOG_CAP: usize = 400;
+/// A day with chats and some calls, in about a megabyte of memory at most times.
+const LOG_CAP: usize = 3_000;
 /// Per-line ceiling so a single pathological message cannot balloon the ring.
 const LOG_LINE_MAX_CHARS: usize = 2_048;
 
-fn log_ring() -> &'static Mutex<VecDeque<String>> {
-    static RING: OnceLock<Mutex<VecDeque<String>>> = OnceLock::new();
+fn log_ring() -> &'static Mutex<VecDeque<(SystemTime, String)>> {
+    static RING: OnceLock<Mutex<VecDeque<(SystemTime, String)>>> = OnceLock::new();
     RING.get_or_init(|| Mutex::new(VecDeque::new()))
 }
 
@@ -182,19 +184,32 @@ fn remember_line(level: &str, tag: &str, message: &str) {
         line.push('…');
     }
     if let Ok(mut ring) = log_ring().lock() {
-        ring.push_back(line);
+        ring.push_back((SystemTime::now(), line));
         while ring.len() > LOG_CAP {
             ring.pop_front();
         }
     }
 }
 
-/// Newest diagnostic lines for the in-app log screen.
-pub fn recent_lines() -> Vec<String> {
-    log_ring()
+/// The newest lines, newest first, as a person may hand them on ([`crate::log_clean`]). In front: how
+/// long before `now`, not the time of day.
+pub fn recent_lines(now: SystemTime) -> Vec<String> {
+    let lines: Vec<_> = log_ring()
         .lock()
         .map(|ring| ring.iter().rev().cloned().collect())
-        .unwrap_or_default()
+        .unwrap_or_default();
+    let mut cleaner = crate::log_clean::Cleaner::default();
+    lines
+        .iter()
+        .map(|(at, line)| format!("{} {}", before(*at, now), cleaner.line(line)))
+        .collect()
+}
+
+/// `-1:02:03.4`: hours, minutes, seconds.
+fn before(at: SystemTime, now: SystemTime) -> String {
+    let tenths = now.duration_since(at).unwrap_or_default().as_millis() / 100;
+    let secs = tenths / 10;
+    format!("-{}:{:02}:{:02}.{}", secs / 3600, secs / 60 % 60, secs % 60, tenths % 10)
 }
 
 #[cfg(test)]
@@ -218,14 +233,16 @@ mod tests {
 
     #[test]
     fn remember_line_truncates_pathological_messages() {
-        let huge = "x".repeat(LOG_LINE_MAX_CHARS + 500);
+        let huge = "x ".repeat(LOG_LINE_MAX_CHARS);
         remember_line("info", "test", &huge);
-        let lines = recent_lines();
+        let lines = recent_lines(SystemTime::now());
         let hit = lines
             .iter()
             .find(|l| l.contains("[info] test:"))
             .expect("line stored");
-        assert!(hit.chars().count() <= LOG_LINE_MAX_CHARS + 1);
+        // The time stands in front of what was kept.
+        let kept = &hit[hit.find('[').unwrap()..];
+        assert!(kept.chars().count() <= LOG_LINE_MAX_CHARS + 1);
         assert!(hit.ends_with('…'));
     }
 }

@@ -35,6 +35,7 @@ mod app_contact;
 mod app_fingerprint;
 mod app_forward;
 mod app_help;
+mod app_write;
 mod app_invite;
 mod app_live;
 mod app_message;
@@ -58,6 +59,7 @@ mod emoji_grid;
 #[cfg(test)]
 mod word_room;
 
+use app_write::Letter;
 use crate::nav_bar::NavBarWidgetRefExt;
 use std::collections::HashMap;
 use makepad_widgets::*;
@@ -183,6 +185,9 @@ pub struct App {
     /// The contact that the open "rename", "remove_contact" or "report" sheet is about.
     #[rust]
     sheet_peer: String,
+    /// What the person is about to write to us.
+    #[rust]
+    letter: Letter,
     /// Frames until the name field of the "rename" sheet is drawn and can take the cursor.
     #[rust]
     name_focus_in: u8,

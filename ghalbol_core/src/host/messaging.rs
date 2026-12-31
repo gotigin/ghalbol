@@ -247,7 +247,7 @@ pub fn log_warning(tag: &str, message: &str) {
 }
 
 pub fn app_log_text() -> String {
-    let lines = crate::p2p::native_log::recent_lines();
+    let lines = crate::p2p::native_log::recent_lines(std::time::SystemTime::now());
     if lines.is_empty() {
         "No log lines yet.".into()
     } else {

@@ -2655,6 +2655,17 @@ name = "ghalbol-dev"
 version = "0.1.0"
 
 [[package]]
+name = "ghalbol-letters"
+version = "0.1.0"
+dependencies = [
+ "getrandom 0.3.4",
+ "ghalbol_core",
+ "hex",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "ghalbol-site"
 version = "0.1.0"
 dependencies = [
