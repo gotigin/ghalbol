@@ -31,13 +31,15 @@ feat_id_body	Cada instalação cria uma identidade criptográfica local. Convite
 cta_google_play	Google Play
 cta_linux_dl	Download para Linux
 cta_android_dl	Download para Android
+cta_mac_dl	Download para Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Convites
 invite_band_title	Um escaneamento. Conexão quando estiver online.
 invite_step1	Compartilhe seu link https://ghalbol.com/connect/… ou o QR em Convidar no GhalBol.
 invite_step2	A outra pessoa abre no GhalBol (ou instala antes pelo Play ou pelo Windows/Linux).
 invite_step3	Quando os dois estão alcançáveis, o chat e as chamadas conectam.
 plat_eyebrow	GhalBol · Plataformas
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Instale o GhalBol pelo Play. App Links verificados abrem convites direto no app quando possível.
 cta_open_play	Abrir a Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Extraia o arquivo da versão e depois ./install.sh (por usuário) ou ./run.sh para experimentar no lugar.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nomes
 names_title	Marca registrada, empresa, marca
 names_body	Gotigin é a marca registrada (Onde a tecnologia encontra a descoberta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED é a empresa. GhalBol é a marca dos produtos de comunicação; este site é ghalbol.com. O mensageiro é o que se publica hoje. Nomes de pacote e o domínio continuam ghalbol — uma palavra só.
@@ -53,6 +57,7 @@ linux_title	GhalBol para Linux
 linux_lead	Pacote de produção x86_64. Extraia o arquivo e depois execute ./install.sh (por usuário, em ~/.local) ou ./run.sh para experimentar no lugar.
 android_title	GhalBol para Android
 android_lead	Para telemóveis sem Google Play. Abra o ficheiro transferido e permita a instalação se o Android perguntar. As atualizações daqui ou do Google Play mantêm a sua conta e as suas conversas.
+mac_title	GhalBol para Mac
 linux_download	Baixar o pacote Linux
 invite_kicker	Convite
 invite_h1	Entrar no GhalBol

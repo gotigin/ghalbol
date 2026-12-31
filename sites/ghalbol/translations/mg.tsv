@@ -31,13 +31,15 @@ feat_id_body	Ny fametrahana tsirairay dia mamorona maha-izy miafina eo an-toeran
 cta_google_play	Google Play
 cta_linux_dl	Fisintonana Linux
 cta_android_dl	Fisintonana Android
+cta_mac_dl	Fisintonana Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Fanasana
 invite_band_title	Scanina indray mandeha. Mifandraisa rehefa an-tserasera ianao.
 invite_step1	Zarao ny rohy https://ghalbol.com/connect/… na ny QR avy amin'ny Fanasana ao amin'ny GhalBol.
 invite_step2	Sokafan'izy ireo ao amin'ny GhalBol izany (na apetrany aloha avy amin'ny Play / Windows/Linux).
 invite_step3	Rehefa tratra izy roa, mifandray ny resaka sy ny antso.
 plat_eyebrow	GhalBol · Lampihazo
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Apetraho ny GhalBol avy amin'ny Play. Ny App Links voamarina dia manokatra ny fanasana mivantana ao amin'ny fampiharana rehefa azo atao.
 cta_open_play	Sokafy ny Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Esory ny tahirin-kevitra famoahana, avy eo ./install.sh (isan'ny mpampiasa) na ./run.sh hizaha toerana.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Anarana
 names_title	Marika varotra, orinasa, marika
 names_body	Gotigin no marika varotra (Izay ihaonan'ny teknolojia sy ny fahitana). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED no orinasa. GhalBol no marika ho an'ny vokatra fifandraisana; ity tranokala ity dia ghalbol.com. Ny iraka no mivoaka anio. Ny anaran'ny fonosana sy ny sehatra dia mijanona ho ghalbol — teny iray.
@@ -53,6 +57,7 @@ linux_title	GhalBol ho an'ny Linux
 linux_lead	Fonosana famokarana x86_64. Esory ny tahiry ary alefaso ./install.sh (isan'ny mpampiasa, ao amin'ny ~/.local) na ./run.sh hizaha toerana.
 android_title	GhalBol ho an'ny Android
 android_lead	Ho an'ny finday tsy misy Google Play. Sokafy ny rakitra nalaina ary avelao ny fametrahana raha manontany i Android. Mitahiry ny kaontinao sy ny resakao ny fanavaozana avy eto na avy amin'ny Google Play.
+mac_title	GhalBol ho an'ny Mac
 linux_download	Sintomy ny fonosana Linux
 invite_kicker	Fanasana
 invite_h1	Midira ao amin'ny GhalBol

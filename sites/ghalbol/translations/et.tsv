@@ -31,13 +31,15 @@ feat_id_body	Iga paigaldus loob kohaliku krüptograafilise identiteedi. Kutsu QR
 cta_google_play	Google Play
 cta_linux_dl	Linuxi allalaadimine
 cta_android_dl	Androidi allalaadimine
+cta_mac_dl	Maci allalaadimine
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Kutsed
 invite_band_title	Skanni üks kord. Ühendu, kui oled võrgus.
 invite_step1	Jaga linki https://ghalbol.com/connect/… või QR-i GhalBoli Kutsest.
 invite_step2	Nad avavad selle GhalBolis (või paigaldavad esmalt Play / Windows/Linux kaudu).
 invite_step3	Kui mõlemad on kättesaadavad, ühenduvad vestlus ja kõned.
 plat_eyebrow	GhalBol · Platvormid
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Paigalda GhalBol Play kaudu. Kinnitatud App Links avavad kutsed võimalusel otse rakendusse.
 cta_open_play	Ava Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Paki lahti väljalaskearhiiv, siis ./install.sh (kasutaja kohta) või ./run.sh, et proovida kohapeal.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nimed
 names_title	Kaubamärk, ettevõte, bränd
 names_body	Gotigin on kaubamärk (Kus tehnoloogia kohtub avastusega). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on ettevõte. GhalBol on bränd suhtlustoodetele; see sait on ghalbol.com. Sõnumitooja on see, mis täna ilmub. Paketinimed ja domeen jäävad ghalbol — üks sõna.
@@ -53,6 +57,7 @@ linux_title	GhalBol Linuxile
 linux_lead	x86_64 tootmispakett. Paki arhiiv lahti ja käivita ./install.sh (kasutaja kohta, kausta ~/.local) või ./run.sh, et proovida kohapeal.
 android_title	GhalBol Androidile
 android_lead	Telefonidele, millel pole Google Playd. Avage allalaaditud fail ja lubage paigaldamine, kui Android küsib. Uuendused siit või Google Playst säilitavad teie konto ja vestlused.
+mac_title	GhalBol Macile
 linux_download	Laadi alla Linuxi pakett
 invite_kicker	Kutse
 invite_h1	Liitu GhalBoliga

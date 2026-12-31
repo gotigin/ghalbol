@@ -70,6 +70,9 @@ const DELETION_PATH: &str = "/data-deletion";
 const CANCELLATION_PATH: &str = "/cancellation";
 const LINUX_PATH: &str = "/download/linux";
 const ANDROID_PATH: &str = "/download/android";
+const MAC_PATH: &str = "/download/mac";
+/// Leads to the App Store (`firebase.json`).
+const IPHONE_PATH: &str = "/download/iphone";
 
 const CARDS_SIDE_BY_SIDE_FROM: f64 = 900.0;
 const MIN_WIDTH: f64 = 320.0;
@@ -433,6 +436,10 @@ impl App {
             (ids!(plat_windows_body), "invite_install", false),
             (ids!(plat_linux_title), "plat_linux", true),
             (ids!(plat_linux_body), "plat_linux_body", false),
+            (ids!(plat_iphone_title), "plat_iphone", true),
+            (ids!(plat_iphone_body), "invite_install", false),
+            (ids!(plat_mac_title), "plat_mac", true),
+            (ids!(plat_mac_body), "invite_install", false),
             (ids!(names_eyebrow), "names_eyebrow", true),
             (ids!(names_title), "names_title", true),
             (ids!(names_body), "names_body", false),
@@ -469,6 +476,10 @@ impl App {
             (ids!(cta_android_dl), "cta_android_dl"),
             (ids!(cta_microsoft_store), "cta_microsoft_store"),
             (ids!(cta_linux_plat), "cta_linux_dl"),
+            (ids!(cta_app_store_top), "cta_app_store"),
+            (ids!(cta_app_store), "cta_app_store"),
+            (ids!(cta_mac_dl), "cta_mac_dl"),
+            (ids!(cta_mac_plat), "cta_mac_dl"),
             (ids!(foot_privacy), "privacy"),
             (ids!(foot_terms), "terms"),
             (ids!(foot_support), "support"),
@@ -604,7 +615,7 @@ impl App {
         }
 
         let stack = layout_w < CARDS_SIDE_BY_SIDE_FROM;
-        for path in [ids!(feature_grid), ids!(plat_cards), ids!(hero_row)] {
+        for path in [ids!(feature_grid), ids!(plat_cards), ids!(plat_cards_apple), ids!(hero_row)] {
             if let Some(mut view) = self.ui.view(cx, path).borrow_mut() {
                 view.layout.flow = if stack {
                     Flow::Down
@@ -679,6 +690,19 @@ impl MatchEvent for App {
         {
             close_nav = true;
             self.scroll_to_product(cx);
+        }
+
+        if self.ui.button(cx, ids!(cta_app_store_top)).clicked(actions)
+            || self.ui.button(cx, ids!(cta_app_store)).clicked(actions)
+        {
+            close_nav = true;
+            open_site(cx, &Self::site_url(cx, IPHONE_PATH));
+        }
+        if self.ui.button(cx, ids!(cta_mac_dl)).clicked(actions)
+            || self.ui.button(cx, ids!(cta_mac_plat)).clicked(actions)
+        {
+            close_nav = true;
+            open_site(cx, &Self::site_url(cx, MAC_PATH));
         }
 
         if self.ui.button(cx, ids!(cta_android_dl)).clicked(actions) {

@@ -31,13 +31,15 @@ feat_id_body	Յուրաքանչյուր տեղադրում ստեղծում է �
 cta_google_play	Google Play
 cta_linux_dl	Linux ներբեռնում
 cta_android_dl	Android ներբեռնում
+cta_mac_dl	Mac ներբեռնում
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Հրավերներ
 invite_band_title	Սկանավորեք մեկ անգամ. Միացեք, երբ առցանց եք.
 invite_step1	Կիսվեք ձեր https://ghalbol.com/connect/… հղումով կամ QR-ով GhalBol-ի Հրավերից.
 invite_step2	Նրանք այն բացում են GhalBol-ում (կամ նախ տեղադրում են Play-ից / Windows/Linux-ից).
 invite_step3	Երբ երկուսն էլ հասանելի են, զրույցն ու զանգերը միանում են.
 plat_eyebrow	GhalBol · Հարթակներ
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Տեղադրեք GhalBol-ը Play-ից. Հաստատված App Links-ը հնարավորության դեպքում հրավերները բացում է ուղիղ հավելվածում.
 cta_open_play	Բացել Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Հանեք թողարկման արխիվը, ապա ./install.sh (յուրաքանչյուր օգտատիրոջ) կամ ./run.sh՝ տեղում փորձելու համար.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Անուններ
 names_title	Ապրանքային նշան, ընկերություն, ապրանքանիշ
 names_body	Gotigin-ը ապրանքային նշանն է (Որտեղ տեխնոլոգիան հանդիպում է հայտնագործությանը). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED-ը ընկերությունն է. GhalBol-ը հաղորդակցման ապրանքների ապրանքանիշն է. այս կայքը ghalbol.com է. Սուրհանդակն այն է, ինչ դուրս է գալիս այսօր. Փաթեթների անուններն ու դոմենը մնում են ghalbol — մեկ բառ.
@@ -53,6 +57,7 @@ linux_title	GhalBol Linux-ի համար
 linux_lead	x86_64 արտադրական փաթեթ. Հանեք արխիվը, ապա գործարկեք ./install.sh (յուրաքանչյուր օգտատիրոջ, ~/.local-ի մեջ) կամ ./run.sh՝ տեղում փորձելու համար.
 android_title	GhalBol Android-ի համար
 android_lead	Google Play չունեցող հեռախոսների համար։ Բացեք ներբեռնված ֆայլը և թույլատրեք տեղադրումը, եթե Android-ը հարցնի։ Այստեղից կամ Google Play-ից թարմացնելիս ձեր հաշիվն ու զրույցները մնում են։
+mac_title	GhalBol Mac-ի համար
 linux_download	Ներբեռնել Linux փաթեթը
 invite_kicker	Հրավեր
 invite_h1	Միանալ GhalBol-ում

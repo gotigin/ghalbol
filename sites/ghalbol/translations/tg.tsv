@@ -31,13 +31,15 @@ feat_id_body	Ҳар насб ҳувияти криптографии маҳал�
 cta_google_play	Google Play
 cta_linux_dl	Боргирии Linux
 cta_android_dl	Боргирии Android
+cta_mac_dl	Боргирии Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Даъватҳо
 invite_band_title	Як бор скан кунед. Вақте онлайн ҳастед, пайванд шавед.
 invite_step1	Пайванди https://ghalbol.com/connect/… ё QR-ро аз Даъват дар GhalBol мубодила кунед.
 invite_step2	Онҳо онро дар GhalBol мекушоянд (ё аввал аз Play / Windows/Linux насб мекунанд).
 invite_step3	Вақте ҳар ду дастрасанд, сӯҳбат ва зангҳо мепайванданд.
 plat_eyebrow	GhalBol · Платформаҳо
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	GhalBol-ро аз Play насб кунед. App Links тасдиқшуда даъватҳоро ҳангоми имкон рост ба барнома мекушоянд.
 cta_open_play	Кушодани Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Бойгонии нашрро кушоед, баъд ./install.sh (барои ҳар корбар) ё ./run.sh барои озмоиш дар ҷо.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Номҳо
 names_title	Нишони тиҷоратӣ, ширкат, бренд
 names_body	Gotigin нишони тиҷоратӣ аст (Ҷое, ки технология бо кашфиёт вомехӯрад). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ширкат аст. GhalBol бренди маҳсулоти муошират аст; ин сайт ghalbol.com аст. Паёмрасон он чизест, ки имрӯз мебарояд. Номҳои баста ва домен ghalbol мемонанд — як калима.
@@ -53,6 +57,7 @@ linux_title	GhalBol барои Linux
 linux_lead	Бастаи истеҳсолии x86_64. Бойгониро кушоед ва ./install.sh (барои ҳар корбар, ба ~/.local) ё ./run.sh-ро барои озмоиш дар ҷо иҷро кунед.
 android_title	GhalBol барои Android
 android_lead	Барои телефонҳое, ки Google Play надоранд. Файли боргиришударо кушоед ва агар Android пурсад, ба насб иҷозат диҳед. Ҳангоми навсозӣ аз ин ҷо ё аз Google Play ҳисоб ва чатҳои шумо боқӣ мемонанд.
+mac_title	GhalBol барои Mac
 linux_download	Бастаи Linux-ро боргирӣ кунед
 invite_kicker	Даъват
 invite_h1	Ба GhalBol ҳамроҳ шавед

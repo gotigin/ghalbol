@@ -31,13 +31,15 @@ feat_id_body	Hver uppsetning býr til staðbundið dulritað auðkenni. Bjóddu 
 cta_google_play	Google Play
 cta_linux_dl	Linux niðurhal
 cta_android_dl	Android niðurhal
+cta_mac_dl	Mac niðurhal
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Boð
 invite_band_title	Skannaðu einu sinni. Tengstu þegar þú ert á netinu.
 invite_step1	Deildu tenglinum https://ghalbol.com/connect/… eða QR úr Boði í GhalBol.
 invite_step2	Þau opna hann í GhalBol (eða setja fyrst upp úr Play / Windows/Linux).
 invite_step3	Þegar bæði eru aðgengileg tengjast spjall og símtöl.
 plat_eyebrow	GhalBol · Vettvangar
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Settu upp GhalBol úr Play. Staðfest App Links opna boð beint í forritinu þegar hægt er.
 cta_open_play	Opna Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Afþjappaðu útgáfusafninu, svo ./install.sh (á hvern notanda) eða ./run.sh til að prófa á staðnum.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nöfn
 names_title	Vörumerki, fyrirtæki, merki
 names_body	Gotigin er vörumerkið (Þar sem tækni mætir uppgötvun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er fyrirtækið. GhalBol er merkið fyrir samskiptavörur; þessi síða er ghalbol.com. Skilaboðaforritið er það sem kemur út í dag. Pakkanöfn og lénið haldast ghalbol — eitt orð.
@@ -53,6 +57,7 @@ linux_title	GhalBol fyrir Linux
 linux_lead	x86_64 framleiðslupakki. Afþjappaðu safninu og keyrðu ./install.sh (á hvern notanda, í ~/.local) eða ./run.sh til að prófa á staðnum.
 android_title	GhalBol fyrir Android
 android_lead	Fyrir síma án Google Play. Opnaðu skrána sem þú sóttir og leyfðu uppsetninguna ef Android spyr. Uppfærslur héðan eða frá Google Play halda reikningnum þínum og spjallinu.
+mac_title	GhalBol fyrir Mac
 linux_download	Sækja Linux pakkann
 invite_kicker	Boð
 invite_h1	Taktu þátt í GhalBol

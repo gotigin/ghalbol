@@ -31,13 +31,15 @@ feat_id_body	Всяка инсталация създава локална кр�
 cta_google_play	Google Play
 cta_linux_dl	Изтегляне за Linux
 cta_android_dl	Изтегляне за Android
+cta_mac_dl	Изтегляне за Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Покани
 invite_band_title	Сканирайте веднъж. Свържете се, когато сте онлайн.
 invite_step1	Споделете връзката https://ghalbol.com/connect/… или QR от Покана в GhalBol.
 invite_step2	Те я отварят в GhalBol (или първо я инсталират от Play / Windows/Linux).
 invite_step3	Когато и двамата са достъпни, разговорът и обажданията се свързват.
 plat_eyebrow	GhalBol · Платформи
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Инсталирайте GhalBol от Play. Проверените App Links отварят поканите направо в приложението, когато е възможно.
 cta_open_play	Отвори Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Разопаковайте архива на изданието, после ./install.sh (за потребител) или ./run.sh, за да пробвате на място.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Имена
 names_title	Търговска марка, компания, марка
 names_body	Gotigin е търговската марка (Където технологията среща откритието). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED е компанията. GhalBol е марката за комуникационни продукти; този сайт е ghalbol.com. Месинджърът е това, което излиза днес. Имената на пакетите и домейнът остават ghalbol — една дума.
@@ -53,6 +57,7 @@ linux_title	GhalBol за Linux
 linux_lead	Производствен пакет x86_64. Разопаковайте архива и пуснете ./install.sh (за потребител, в ~/.local) или ./run.sh, за да пробвате на място.
 android_title	GhalBol за Android
 android_lead	За телефони без Google Play. Отворете изтегления файл и разрешете инсталирането, ако Android попита. Актуализациите оттук или от Google Play запазват профила и чатовете ви.
+mac_title	GhalBol за Mac
 linux_download	Изтеглете пакета Linux
 invite_kicker	Покана
 invite_h1	Присъединете се към GhalBol

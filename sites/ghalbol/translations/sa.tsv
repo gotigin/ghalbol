@@ -31,13 +31,15 @@ feat_id_body	प्रत्येकम् संस्थापनं स्�
 cta_google_play	Google Play
 cta_linux_dl	Linux अवतरणम्
 cta_android_dl	Android अवतरणम्
+cta_mac_dl	Mac अवतरणम्
+cta_app_store	App Store
 invite_eyebrow	GhalBol · आमन्त्रणानि
 invite_band_title	एकवारं परीक्ष्यताम्. जाले सति युज्यताम्.
 invite_step1	GhalBol आमन्त्रणात् https://ghalbol.com/connect/… सूत्रं वा QR विभज्यताम्.
 invite_step2	ते GhalBol मध्ये विवृण्वन्ति (वा प्रथमं Play / Windows/Linux तः संस्थापयन्ति).
 invite_step3	उभौ प्राप्यौ चेत् संलापः सम्भाषणानि च युज्यन्ते.
 plat_eyebrow	GhalBol · मञ्चानि
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play तः GhalBol संस्थाप्यताम्. परीक्षितानि App Links आमन्त्रणानि शक्ये साक्षात् अनुप्रयोगे विवृण्वन्ति.
 cta_open_play	Play Store उद्घाट्यताम्
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	विमोचनसङ्ग्रहं निष्कास्य, ततः ./install.sh (प्रत्येकप्रयोक्त्रे) वा स्थाने प्रयोजनाय ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	नामानि
 names_title	व्यापारचिह्नम्, कम्पनी, चिह्नम्
 names_body	Gotigin व्यापारचिह्नम् अस्ति (यत्र तन्त्रज्ञानम् अन्वेषणेन मिलति). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कम्पनी अस्ति. GhalBol संचारोत्पादानां चिह्नम्; इदं स्थलं ghalbol.com. सन्देशवाहकः अद्य निर्गच्छति. सञ्चयनामानि डोमेनं च ghalbol तिष्ठन्ति — एकः शब्दः.
@@ -53,6 +57,7 @@ linux_title	Linux अर्थे GhalBol
 linux_lead	x86_64 उत्पादनसञ्चयः. सङ्ग्रहं निष्कास्य ./install.sh (प्रत्येकप्रयोक्त्रे, ~/.local मध्ये) वा स्थाने प्रयोजनाय ./run.sh चालयतु.
 android_title	Android अर्थे GhalBol
 android_lead	येषु दूरभाषेषु Google Play नास्ति, तेषां कृते। अवारोपितां सञ्चिकाम् उद्घाटयतु, Android पृच्छति चेत् स्थापनम् अनुमन्यताम्। इतः वा Google Play तः अद्यतने कृते भवतः लेखा संवादाश्च तिष्ठन्ति।
+mac_title	Mac अर्थे GhalBol
 linux_download	Linux सञ्चयम् अवतारयतु
 invite_kicker	आमन्त्रणम्
 invite_h1	GhalBol मध्ये युज्यताम्

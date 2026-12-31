@@ -31,13 +31,15 @@ feat_id_body	Bawat install ay lumilikha ng lokal na pagkakakilanlang kriptograpi
 cta_google_play	Google Play
 cta_linux_dl	Download ng Linux
 cta_android_dl	Download ng Android
+cta_mac_dl	Download ng Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Mga imbitasyon
 invite_band_title	I-scan nang isang beses. Kumonekta kapag online.
 invite_step1	Ibahagi ang link na https://ghalbol.com/connect/… o ang QR mula sa Imbitasyon sa GhalBol.
 invite_step2	Binubuksan nila ito sa GhalBol (o ini-install muna mula sa Play / Windows/Linux).
 invite_step3	Kapag parehong abot, kumokonekta ang chat at ang mga tawag.
 plat_eyebrow	GhalBol · Mga plataporma
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	I-install ang GhalBol mula sa Play. Binubuksan ng napatunayang App Links ang mga imbitasyon diretso sa app kung maaari.
 cta_open_play	Buksan ang Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	I-extract ang archive ng release, saka ./install.sh (bawat user) o ./run.sh para subukan sa lugar.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Mga pangalan
 names_title	Tatar, kumpanya, tatak
 names_body	Ang Gotigin ang tatar (Kung saan nagtatagpo ang teknolohiya at ang pagtuklas). Ang GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ang kumpanya. Ang GhalBol ang tatak para sa mga produkto ng komunikasyon; ang site na ito ay ghalbol.com. Ang mensahero ang lumalabas ngayon. Ang mga pangalan ng package at ang domain ay nananatiling ghalbol — isang salita.
@@ -53,6 +57,7 @@ linux_title	GhalBol para sa Linux
 linux_lead	Bundle ng produksyon na x86_64. I-extract ang archive, saka patakbuhin ang ./install.sh (bawat user, sa ~/.local) o ./run.sh para subukan sa lugar.
 android_title	GhalBol para sa Android
 android_lead	Para sa mga teleponong walang Google Play. Buksan ang na-download na file at payagan ang pag-install kung magtanong ang Android. Nananatili ang iyong account at mga chat sa mga update mula rito o sa Google Play.
+mac_title	GhalBol para sa Mac
 linux_download	I-download ang bundle ng Linux
 invite_kicker	Imbitasyon
 invite_h1	Sumali sa GhalBol

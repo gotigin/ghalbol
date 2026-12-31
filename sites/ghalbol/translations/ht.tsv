@@ -31,13 +31,15 @@ feat_id_body	Chak enstalasyon kreye yon idantite kriptografik lokal. Envite ak Q
 cta_google_play	Google Play
 cta_linux_dl	Telechajman Linux
 cta_android_dl	Telechajman Android
+cta_mac_dl	Telechajman Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Envitasyon
 invite_band_title	Eskane yon fwa. Konekte lè w sou entènèt.
 invite_step1	Pataje lyen https://ghalbol.com/connect/… ou QR nan Envite nan GhalBol.
 invite_step2	Yo louvri li nan GhalBol (oswa yo enstale l an premye depi Play / Windows/Linux).
 invite_step3	Lè toude ka jwenn youn lòt, chat ak apèl yo konekte.
 plat_eyebrow	GhalBol · Platfòm
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Enstale GhalBol depi Play. App Links verifye yo louvri envitasyon yo dwat nan aplikasyon an lè sa posib.
 cta_open_play	Louvri Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Dekonprese achiv lansman an, apre ./install.sh (pa itilizatè) oswa ./run.sh pou eseye sou plas.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Non
 names_title	Mak komèsyal, konpayi, mak
 names_body	Gotigin se mak komèsyal la (Kote teknoloji rankontre dekouvèt). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED se konpayi an. GhalBol se mak pou pwodwi kominikasyon; sit sa a se ghalbol.com. Mesaje a se sa ki soti jodi a. Non pake yo ak domèn nan rete ghalbol — yon mo.
@@ -53,6 +57,7 @@ linux_title	GhalBol pou Linux
 linux_lead	Pake pwodiksyon x86_64. Dekonprese achiv la, epi kouri ./install.sh (pa itilizatè, nan ~/.local) oswa ./run.sh pou eseye sou plas.
 android_title	GhalBol pou Android
 android_lead	Pou telefòn ki pa gen Google Play. Louvri fichye ou telechaje a epi pèmèt enstalasyon an si Android mande. Mizajou ki soti isit la oswa nan Google Play kenbe kont ou ak chat ou yo.
+mac_title	GhalBol pou Mac
 linux_download	Telechaje pake Linux la
 invite_kicker	Envitasyon
 invite_h1	Antre nan GhalBol

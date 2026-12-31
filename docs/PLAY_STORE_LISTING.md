@@ -83,7 +83,7 @@ GhalBol 1.4.0:
 - Write to us from Settings, with feedback or a problem. You read everything before it goes out
 - Messages leave sooner after a change of network
 - A call goes on when the speaker or microphone doesn't work, and tells you so
-- A message is confirmed only once it is saved, so a full phone loses none
+- Missed calls appear even if your phone was off when they came
 - Fixed: after deleting an account, the older one on the phone opens again
 
 ## Release notes (v1.3.0 build 17)

@@ -31,13 +31,15 @@ feat_id_body	Każda instalacja tworzy lokalną tożsamość kryptograficzną. Za
 cta_google_play	Google Play
 cta_linux_dl	Pobieranie na Linux
 cta_android_dl	Pobieranie na Android
+cta_mac_dl	Pobieranie na Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Zaproszenia
 invite_band_title	Jedno skanowanie. Połączenie, gdy jesteś online.
 invite_step1	Udostępnij link https://ghalbol.com/connect/… albo QR z Zaproszenia w GhalBol.
 invite_step2	Druga osoba otwiera go w GhalBol (albo najpierw instaluje z Play albo Windows/Linux).
 invite_step3	Gdy oboje są osiągalni, czat i połączenia się łączą.
 plat_eyebrow	GhalBol · Platformy
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Zainstaluj GhalBol z Play. Zweryfikowane App Links otwierają zaproszenia wprost w aplikacji, gdy się da.
 cta_open_play	Otwórz Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Rozpakuj archiwum wydania, potem ./install.sh (dla użytkownika) albo ./run.sh, żeby sprawdzić na miejscu.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nazwy
 names_title	Znak towarowy, firma, marka
 names_body	Gotigin to znak towarowy (Gdzie technologia spotyka odkrycie). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED to firma. GhalBol to marka produktów do komunikacji; ta strona to ghalbol.com. Komunikator jest tym, co wychodzi dziś. Nazwy pakietów i domena zostają ghalbol — jedno słowo.
@@ -53,6 +57,7 @@ linux_title	GhalBol na Linux
 linux_lead	Pakiet produkcyjny x86_64. Rozpakuj archiwum, potem uruchom ./install.sh (dla użytkownika, do ~/.local) albo ./run.sh, żeby sprawdzić na miejscu.
 android_title	GhalBol na Android
 android_lead	Dla telefonów bez Google Play. Otwórz pobrany plik i zezwól na instalację, jeśli Android zapyta. Aktualizacje stąd lub z Google Play zachowują konto i czaty.
+mac_title	GhalBol na Mac
 linux_download	Pobierz pakiet Linux
 invite_kicker	Zaproszenie
 invite_h1	Dołącz w GhalBol

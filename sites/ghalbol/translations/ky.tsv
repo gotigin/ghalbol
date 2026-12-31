@@ -31,13 +31,15 @@ feat_id_body	Ар бир орнотуу жергиликтүү криптогр�
 cta_google_play	Google Play
 cta_linux_dl	Linux жүктөөсү
 cta_android_dl	Android жүктөөсү
+cta_mac_dl	Mac жүктөөсү
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Чакыруулар
 invite_band_title	Бир жолу скандаңыз. Тармакта болгондо кошулуңуз.
 invite_step1	GhalBol ичиндеги Чакыруудан https://ghalbol.com/connect/… шилтемесин же QR кодун бөлүшүңүз.
 invite_step2	Алар аны GhalBol ичинде ачат (же адегенде Play / Windows/Linux аркылуу орнотушат).
 invite_step3	Экөө тең жеткиликтүү болгондо, маек менен чалуулар кошулат.
 plat_eyebrow	GhalBol · Платформалар
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	GhalBol колдонмосун Play аркылуу орнотуңуз. Текшерилген App Links чакырууларды мүмкүн болгондо түз колдонмодо ачат.
 cta_open_play	Play Store ачуу
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Чыгарылыш архивин ачыңыз, андан кийин ./install.sh (колдонуучуга) же ордунда сыноо үчүн ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Аталыштар
 names_title	Соода белгиси, компания, бренд
 names_body	Gotigin — соода белгиси (Технология ачылыш менен жолуккан жер). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — компания. GhalBol — байланыш өнүмдөрүнүн бренди; бул сайт ghalbol.com. Кабарчы — бүгүн чыкканы. Топтом аталыштары менен домен ghalbol бойдон калат — бир сөз.
@@ -53,6 +57,7 @@ linux_title	Linux үчүн GhalBol
 linux_lead	x86_64 өндүрүш топтому. Архивди ачып, ./install.sh (колдонуучуга, ~/.local ичине) же ордунда сыноо үчүн ./run.sh иштетиңиз.
 android_title	Android үчүн GhalBol
 android_lead	Google Play жок телефондор үчүн. Жүктөлгөн файлды ачып, Android сураса, орнотууга уруксат бериңиз. Бул жерден же Google Play'ден жаңыртканда аккаунтуңуз жана чаттарыңыз сакталат.
+mac_title	Mac үчүн GhalBol
 linux_download	Linux топтомун жүктөө
 invite_kicker	Чакыруу
 invite_h1	GhalBolго кошулуу

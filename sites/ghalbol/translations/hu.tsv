@@ -31,13 +31,15 @@ feat_id_body	Minden telepítés helyi kriptográfiai személyazonosságot hoz l�
 cta_google_play	Google Play
 cta_linux_dl	Linux-letöltés
 cta_android_dl	Android-letöltés
+cta_mac_dl	Mac-letöltés
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Meghívók
 invite_band_title	Egy beolvasás. Kapcsolódás, amikor online van.
 invite_step1	Ossza meg a https://ghalbol.com/connect/… hivatkozását vagy a QR-t a Meghívásból a GhalBolban.
 invite_step2	A másik fél a GhalBolban nyitja meg (vagy előbb telepíti a Playről vagy a Windows/Linuxról).
 invite_step3	Amikor mindketten elérhetők, a csevegés és a hívások összekapcsolódnak.
 plat_eyebrow	GhalBol · Platformok
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Telepítse a GhalBolt a Playről. Az ellenőrzött App Links a meghívókat egyenesen az alkalmazásba nyitja, ha lehet.
 cta_open_play	A Play Store megnyitása
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Csomagolja ki a kiadás archívumát, majd ./install.sh (felhasználónként) vagy ./run.sh a helybeni próbához.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nevek
 names_title	Védjegy, társaság, márka
 names_body	A Gotigin a védjegy (Ahol a technológia találkozik a felfedezéssel). A GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED a társaság. A GhalBol a kommunikációs termékek márkája; ez az oldal a ghalbol.com. Az üzenetküldő az, ami ma megjelenik. A csomagnevek és a tartomány ghalbol marad — egy szó.
@@ -53,6 +57,7 @@ linux_title	GhalBol Linuxra
 linux_lead	x86_64 gyártási csomag. Csomagolja ki az archívumot, majd futtassa a ./install.sh fájlt (felhasználónként, a ~/.local könyvtárba) vagy a ./run.sh fájlt a helybeni próbához.
 android_title	GhalBol Androidra
 android_lead	Google Play nélküli telefonokhoz. Nyissa meg a letöltött fájlt, és engedélyezze a telepítést, ha az Android kérdezi. Az innen vagy a Google Playről érkező frissítések megőrzik fiókját és csevegéseit.
+mac_title	GhalBol Macra
 linux_download	A Linux-csomag letöltése
 invite_kicker	Meghívó
 invite_h1	Csatlakozás a GhalBolon

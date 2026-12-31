@@ -31,13 +31,15 @@ feat_id_body	Instalazio bakoitzak identitate kriptografiko lokal bat sortzen du.
 cta_google_play	Google Play
 cta_linux_dl	Linux deskarga
 cta_android_dl	Android deskarga
+cta_mac_dl	Mac deskarga
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Gonbidapenak
 invite_band_title	Eskaneatu behin. Konektatu linean zaudenean.
 invite_step1	Partekatu https://ghalbol.com/connect/… esteka edo QR GhalBoleko Gonbidapenetik.
 invite_step2	GhalBolen irekitzen dute (edo lehenik Play / Windows/Linux bidez instalatzen dute).
 invite_step3	Biak eskuragarri daudenean, txata eta deiak konektatzen dira.
 plat_eyebrow	GhalBol · Plataformak
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Instalatu GhalBol Playtik. Egiaztatutako App Links gonbidapenak aplikazioan zuzenean irekitzen dituzte ahal denean.
 cta_open_play	Ireki Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Atera argitalpen-artxiboa, gero ./install.sh (erabiltzaileko) edo ./run.sh bertan probatzeko.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Izenak
 names_title	Marka erregistratua, enpresa, marka
 names_body	Gotigin marka erregistratua da (Teknologia aurkikuntzarekin elkartzen den tokia). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED enpresa da. GhalBol komunikazio-produktuen marka da; gune hau ghalbol.com da. Mezularia da gaur ateratzen dena. Pakete-izenak eta domeinua ghalbol geratzen dira — hitz bat.
@@ -53,6 +57,7 @@ linux_title	GhalBol Linuxerako
 linux_lead	x86_64 ekoizpen-paketea. Atera artxiboa eta exekutatu ./install.sh (erabiltzaileko, ~/.local barruan) edo ./run.sh bertan probatzeko.
 android_title	GhalBol Androiderako
 android_lead	Google Play ez duten telefonoentzat. Ireki deskargatutako fitxategia eta baimendu instalazioa Androidek galdetzen badu. Hemengo edo Google Play-ko eguneratzeek zure kontua eta txatak gordetzen dituzte.
+mac_title	GhalBol Macerako
 linux_download	Deskargatu Linux paketea
 invite_kicker	Gonbidapena
 invite_h1	Bat egin GhalBolen

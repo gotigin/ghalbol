@@ -31,13 +31,15 @@ feat_id_body	Vsaka namestitev ustvari lokalno kriptografsko identiteto. Povabite
 cta_google_play	Google Play
 cta_linux_dl	Prenos za Linux
 cta_android_dl	Prenos za Android
+cta_mac_dl	Prenos za Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Vabila
 invite_band_title	Skenirajte enkrat. Povežite se, ko ste na spletu.
 invite_step1	Delite povezavo https://ghalbol.com/connect/… ali QR iz Vabila v GhalBol.
 invite_step2	Odprejo jo v GhalBol (ali jo najprej namestijo iz Play / Windows/Linux).
 invite_step3	Ko sta oba dosegljiva, se pogovor in klici povežejo.
 plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Namestite GhalBol iz Play. Preverjene App Links odprejo vabila naravnost v aplikaciji, ko je mogoče.
 cta_open_play	Odpri Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Razširite arhiv izdaje, nato ./install.sh (na uporabnika) ali ./run.sh, da preizkusite na mestu.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Imena
 names_title	Blagovna znamka, podjetje, znamka
 names_body	Gotigin je blagovna znamka (Kjer se tehnologija sreča z odkritjem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je podjetje. GhalBol je znamka za izdelke sporazumevanja; to mesto je ghalbol.com. Glasnik je tisto, kar danes izide. Imena paketov in domena ostanejo ghalbol — ena beseda.
@@ -53,6 +57,7 @@ linux_title	GhalBol za Linux
 linux_lead	Proizvodni paket x86_64. Razširite arhiv, nato zaženite ./install.sh (na uporabnika, v ~/.local) ali ./run.sh, da preizkusite na mestu.
 android_title	GhalBol za Android
 android_lead	Za telefone brez Google Playa. Odprite preneseno datoteko in dovolite namestitev, če Android vpraša. Posodobitve od tu ali iz Google Playa ohranijo vaš račun in klepete.
+mac_title	GhalBol za Mac
 linux_download	Prenesite paket Linux
 invite_kicker	Vabilo
 invite_h1	Pridružite se na GhalBol

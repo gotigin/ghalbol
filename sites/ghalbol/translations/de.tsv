@@ -31,13 +31,15 @@ feat_id_body	Jede Installation erzeugt eine lokale kryptografische Identität. E
 cta_google_play	Google Play
 cta_linux_dl	Linux-Download
 cta_android_dl	Android-Download
+cta_mac_dl	Mac-Download
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Einladungen
 invite_band_title	Einmal scannen. Verbinden, sobald Sie online sind.
 invite_step1	Teilen Sie Ihren Link https://ghalbol.com/connect/… oder den QR über Einladen in GhalBol.
 invite_step2	Die andere Person öffnet ihn in GhalBol (oder installiert die App zuerst über Play oder Windows/Linux).
 invite_step3	Sind beide erreichbar, verbinden sich Chat und Anrufe.
 plat_eyebrow	GhalBol · Plattformen
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Installieren Sie GhalBol über Play. Verifizierte App Links öffnen Einladungen direkt in der App, wenn das möglich ist.
 cta_open_play	Play Store öffnen
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Entpacken Sie das Veröffentlichungsarchiv, dann ./install.sh (pro Benutzer) oder ./run.sh, um es an Ort und Stelle zu starten.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Namen
 names_title	Markenzeichen, Unternehmen, Marke
 names_body	Gotigin ist das Markenzeichen (Wo Technologie auf Entdeckung trifft). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ist das Unternehmen. GhalBol ist die Marke für Kommunikationsprodukte; diese Seite ist ghalbol.com. Der Messenger ist das, was heute ausgeliefert wird. Paketnamen und die Domain bleiben ghalbol — ein Wort.
@@ -53,6 +57,7 @@ linux_title	GhalBol für Linux
 linux_lead	Produktionspaket für x86_64. Entpacken Sie das Archiv, dann führen Sie ./install.sh aus (pro Benutzer nach ~/.local) oder ./run.sh, um es an Ort und Stelle zu starten.
 android_title	GhalBol für Android
 android_lead	Für Handys ohne Google Play. Öffnen Sie die heruntergeladene Datei und erlauben Sie die Installation, wenn Android fragt. Bei Updates von hier oder von Google Play bleiben Ihr Konto und Ihre Chats erhalten.
+mac_title	GhalBol für Mac
 linux_download	Linux-Paket herunterladen
 invite_kicker	Einladung
 invite_h1	Bei GhalBol mitmachen

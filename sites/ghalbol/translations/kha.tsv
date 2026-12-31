@@ -31,13 +31,15 @@ feat_id_body	Ka install baroh ka thaw ka jinglong ba la encrypt na ka jaka. Khot
 cta_google_play	Google Play
 cta_linux_dl	Download Linux
 cta_android_dl	Download Android
+cta_mac_dl	Download Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Ki khot
 invite_band_title	Scan shisien. Iasoh haba phi don ha ka internet.
 invite_step1	Iasam ka link jong phi https://ghalbol.com/connect/… ne QR na Khot ha GhalBol.
 invite_step2	Ki plie ia ka ha GhalBol (ne ki install shwa na Play / Windows/Linux).
 invite_step3	Haba ki ar ngut ki lah ban poi, ka jingiakren bad ki jingkren ki iasoh.
 plat_eyebrow	GhalBol · Ki platform
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Install GhalBol na Play. Ki App Links ba la pynskhem ki plie ki khot beit ha ka app haba lah.
 cta_open_play	Plie Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Pynmih ka archive release, hadien ./install.sh (na ka bynta u nongpyndonkam) ne ./run.sh ban pyrshang ha ka jaka.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Ki kyrteng
 names_title	Ka mar, ka kompani, ka mar
 names_body	Gotigin ka long ka mar (Haba ka teknologi i iakynduh bad ka jingshem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ka long ka kompani. GhalBol ka long ka mar na ka bynta ki jingpule iti khubor; kane ka jaka ka long ghalbol.com. U messenger ka long kaba mih mynta. Ki kyrteng package bad ka domain ki sah ghalbol — ka ktien wei.
@@ -53,6 +57,7 @@ linux_title	GhalBol na ka bynta Linux
 linux_lead	Ka package production x86_64. Pynmih ka archive hadien pynlong ./install.sh (na ka bynta u nongpyndonkam, ha ~/.local) ne ./run.sh ban pyrshang ha ka jaka.
 android_title	GhalBol na ka bynta Android
 android_lead	Na ka bynta ki phone kiym don Google Play. Plie ïa ka file ba la download bad shah ban install lada Android ka kylli. Ki update na hangne ne na Google Play ki bat ïa ka account bad ki chat jong phi.
+mac_title	GhalBol na ka bynta Mac
 linux_download	Download ka package Linux
 invite_kicker	Ka khot
 invite_h1	Rung ha GhalBol

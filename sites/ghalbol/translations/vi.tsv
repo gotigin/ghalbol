@@ -31,13 +31,15 @@ feat_id_body	Mỗi lần cài tạo một danh tính mật mã tại chỗ. Mờ
 cta_google_play	Google Play
 cta_linux_dl	Tải Linux
 cta_android_dl	Tải Android
+cta_mac_dl	Tải Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Lời mời
 invite_band_title	Quét một lần. Nối khi đang trực tuyến.
 invite_step1	Chia sẻ liên kết https://ghalbol.com/connect/… hoặc QR từ Lời mời trong GhalBol.
 invite_step2	Người kia mở trong GhalBol (hoặc cài trước từ Play hoặc Windows/Linux).
 invite_step3	Khi cả hai tới được, trò chuyện và cuộc gọi nối.
 plat_eyebrow	GhalBol · Nền tảng
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Cài GhalBol từ Play. App Links đã xác minh mở lời mời thẳng vào ứng dụng khi có thể.
 cta_open_play	Mở Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Giải nén kho phát hành, rồi ./install.sh (theo người dùng) hoặc ./run.sh để thử tại chỗ.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Tên
 names_title	Nhãn hiệu, công ty, thương hiệu
 names_body	Gotigin là nhãn hiệu (Nơi công nghệ gặp sự khám phá). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED là công ty. GhalBol là thương hiệu sản phẩm truyền thông; trang này là ghalbol.com. Trình nhắn tin là thứ phát hành hôm nay. Tên gói và tên miền vẫn là ghalbol — một từ.
@@ -53,6 +57,7 @@ linux_title	GhalBol cho Linux
 linux_lead	Gói sản xuất x86_64. Giải nén kho, rồi chạy ./install.sh (theo người dùng, vào ~/.local) hoặc ./run.sh để thử tại chỗ.
 android_title	GhalBol cho Android
 android_lead	Dành cho điện thoại không có Google Play. Mở tệp đã tải xuống và cho phép cài đặt nếu Android hỏi. Cập nhật từ đây hoặc từ Google Play vẫn giữ tài khoản và các cuộc trò chuyện của bạn.
+mac_title	GhalBol cho Mac
 linux_download	Tải gói Linux
 invite_kicker	Lời mời
 invite_h1	Tham gia trên GhalBol

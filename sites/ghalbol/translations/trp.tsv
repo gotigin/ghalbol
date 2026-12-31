@@ -31,13 +31,15 @@ feat_id_body	প্রতি ইনস্টল জাগানি ক্রি�
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
 cta_android_dl	Android ডাউনলোড
+cta_mac_dl	Mac ডাউনলোড
+cta_app_store	App Store
 invite_eyebrow	GhalBol · আমন্ত্রণ
 invite_band_title	একবার স্ক্যান খা. অনলাইন হলে জোড়.
 invite_step1	GhalBol নি আমন্ত্রণ থাং https://ghalbol.com/connect/… লিঙ্ক নংগা QR ভাগ খা.
 invite_step2	বোরো উহা GhalBol ও খুলে (নংগা আগে Play / Windows/Linux থাং ইনস্টল খা).
 invite_step3	দুই জন পৌঁছালে কথা বই কল জোড়ে.
 plat_eyebrow	GhalBol · মঞ্চ
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play থাং GhalBol ইনস্টল খা. যাচাই App Links আমন্ত্রণ সম্ভব হলে সরাসরি অ্যাপও খুলে.
 cta_open_play	Play Store খুল
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	রিলিজ আর্কাইভ খুল, উত্তরে ./install.sh (প্রতি ব্যবহারকারী) নংগা জাগাও চেষ্টা লাগি ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	নাম
 names_title	ট্রেডমার্ক, কোম্পানি, ব্র্যান্ড
 names_body	Gotigin ট্রেডমার্ক (তেকনোলজি আবিষ্কার বাহাইনা জাগা). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানি. GhalBol যোগাযোগ উৎপাদননি ব্র্যান্ড; ই সাইট ghalbol.com. বার্তাবাহক আজ বাইরো ইনা. প্যাকেজ নাম বই ডোমেন ghalbol হিসাবে থাং — এক কথা.
@@ -53,6 +57,7 @@ linux_title	Linux লাগি GhalBol
 linux_lead	x86_64 উৎপাদন বান্ডিল. আর্কাইভ খুল ./install.sh (প্রতি ব্যবহারকারী, ~/.local ভিতরে) নংগা জাগাও চেষ্টা লাগি ./run.sh চালা.
 android_title	Android লাগি GhalBol
 android_lead	Google Play kwrwi phone rogni bagwi. Download khlaimani file no khulwidi, Android swngkhe install khlaina rwdi. Oro ni bai eba Google Play ni bai update khlaikhe nini account tei chat rog tongo.
+mac_title	Mac লাগি GhalBol
 linux_download	Linux বান্ডিল ডাউনলোড খা
 invite_kicker	আমন্ত্রণ
 invite_h1	GhalBol ও জোড়

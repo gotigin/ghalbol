@@ -31,13 +31,15 @@ feat_id_body	پرؠتھ انسٹال چھُ مقٲمی کرپٹوگرافک پہ
 cta_google_play	Google Play
 cta_linux_dl	Linux ڈاؤن لوڈ
 cta_android_dl	Android ڈاؤن لوڈ
+cta_mac_dl	Mac ڈاؤن لوڈ
+cta_app_store	App Store
 invite_eyebrow	GhalBol · دعوت
 invite_band_title	اکہِ لٹہِ سکین کٔرِو. آن لائن آسہِ تیلہِ جوڑِو.
 invite_step1	GhalBol ہٕنزِ دعوت پؠٹھ پنُن https://ghalbol.com/connect/… لنک یا QR شیئر کٔرِو.
 invite_step2	تِم چھِ یہِ GhalBol منٛز کھولان (یا گوڈٕ Play / Windows/Linux پؠٹھ انسٹال کران).
 invite_step3	ییلہِ دۄشوے پۄہنٛچِتھ ہٮ۪کن، گَل تہٕ کال چھِ جوڑان.
 plat_eyebrow	GhalBol · پلیٹ فارم
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play پؠٹھ GhalBol انسٹال کٔرِو. تصدیق شُدہ App Links چھِ دعوت ییلہِ ممکن آسہِ سیدھے ایپ منٛز کھولان.
 cta_open_play	Play Store کھولِو
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ریلیز آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	ناو
 names_title	تجارتی نشان، کمپنی، برانڈ
 names_body	Gotigin چھُ تجارتی نشان (یتہِ ٹیکنالوجی دریافتَس سٟتۍ مِلان چھِ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED چھُ کمپنی. GhalBol چھُ رابطٕہٕ پروڈکٹ ہُند برانڈ؛ یہِ سائٹ چھُ ghalbol.com. پٲغام رساوُن والہِ چھُ از نِران. پیکج ناو تہٕ ڈومین چھِ ghalbol روزان — اکھ لفظ.
@@ -53,6 +57,7 @@ linux_title	Linux خٲطرٕ GhalBol
 linux_lead	x86_64 پیداوار بنڈل. آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف، ~/.local اندر) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh چلاوِو.
 android_title	Android خٲطرٕ GhalBol
 android_lead	یِمن فونن منٛز Google Play چھُ نہٕ، تِہنٛدِ خٲطرٕ۔ ڈاؤنلوڈ کٔرمٕژ فایل کھولِو تہٕ Android پرٛژھِ تہٕ انسٹال کرنٕچ اجازت دِیو۔ یَتہِ پؠٹھہٕ یا Google Play پؠٹھہٕ اپڈیٹ کرنہٕ سٟتؠ چھِ تُہنٛد اکاؤنٹ تہٕ چیٹ روزان۔
+mac_title	Mac خٲطرٕ GhalBol
 linux_download	Linux بنڈل ڈاؤن لوڈ کٔرِو
 invite_kicker	دعوت
 invite_h1	GhalBol پؠٹھ رَلِو

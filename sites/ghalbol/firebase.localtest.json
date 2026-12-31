@@ -212,6 +212,10 @@
       {
         "source": "/download/android",
         "destination": "/download/android/index.html"
+      },
+      {
+        "source": "/download/mac",
+        "destination": "/download/mac/index.html"
       }
     ]
   },
