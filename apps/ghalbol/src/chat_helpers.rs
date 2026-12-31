@@ -609,6 +609,17 @@ pub(crate) fn copy_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// Copy the private key.
+pub(crate) fn copy_secret_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        let _ = cx;
+        ghalbol_core::copy_secret(text)
+    }
+    #[cfg(not(target_os = "macos"))]
+    copy_to_clipboard(cx, text)
+}
+
 /// Like [`copy_to_clipboard`]; Makepad's clipboard holds no pictures.
 #[cfg(not(phone))]
 pub(crate) fn copy_picture_to_clipboard(picture: &::image::GrayImage) -> Result<(), String> {

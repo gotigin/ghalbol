@@ -27,6 +27,9 @@
 	<true/>
 	<key>LSMinimumSystemVersion</key>
 	<string>@OLDEST@</string>
+	<!-- Files that the app writes get the mark of a download. -->
+	<key>LSFileQuarantineEnabled</key>
+	<true/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.social-networking</string>
 	<key>NSPrincipalClass</key>

@@ -852,7 +852,8 @@ pub fn file_can_run(path: &str) -> bool {
         // Linux and macOS
         "desktop", "appimage", "sh", "bash", "run", "bin", "deb", "rpm", "flatpakref", "command",
         "app", "pkg", "dmg", "workflow", "terminal", "scpt", "applescript", "webloc", "inetloc",
-        "fileloc",
+        "fileloc", "ftploc", "afploc", "tool", "mpkg", "mobileconfig", "action", "shortcut", "zsh",
+        "csh", "ksh",
         // Any
         "jar", "jnlp", "py", "pyw", "pyz", "pl", "rb",
     ];

@@ -276,8 +276,45 @@ jobs:
       made: ${{ steps.certificate.outputs.made }}
     steps:
       - uses: actions/checkout@v6
-      - name: Certificates
+      - name: Are the certificates there?
         id: certificate
+        env:
+          APPLE_DEVELOPER_ID_P12: ${{ secrets.APPLE_DEVELOPER_ID_P12 != '' }}
+          APPLE_DISTRIBUTION_P12: ${{ secrets.APPLE_DISTRIBUTION_P12 != '' }}
+          APPLE_MAC_INSTALLER_P12: ${{ secrets.APPLE_MAC_INSTALLER_P12 != '' }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD != '' }}
+          APPLE_MAC_PROFILE: ${{ secrets.APPLE_MAC_PROFILE != '' }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY != '' }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID != '' }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER != '' }}
+        run: |
+          missing=
+          for name in APPLE_DEVELOPER_ID_P12 APPLE_P12_PASSWORD APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER; do
+            [[ "${!name}" == true ]] || missing="$missing $name"
+          done
+          if [[ -n "$missing" ]]; then
+            echo "::warning title=No Mac package::Missing secrets:$missing"
+            exit 0
+          fi
+          echo "made=yes" >>"$GITHUB_OUTPUT"
+          for name in APPLE_DISTRIBUTION_P12 APPLE_MAC_INSTALLER_P12 APPLE_MAC_PROFILE; do
+            [[ "${!name}" == true ]] || missing="$missing $name"
+          done
+          if [[ -n "$missing" ]]; then
+            echo "::warning title=No Mac version for the App Store::Missing secrets:$missing"
+          else
+            echo "store=yes" >>"$GITHUB_OUTPUT"
+          fi
+      - name: Build
+        if: steps.certificate.outputs.made
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          ./scripts/package_macos.sh --build-only
+      # Only now, when nothing is built any more.
+      - name: Certificates
+        if: steps.certificate.outputs.made
         env:
           APPLE_DEVELOPER_ID_P12: ${{ secrets.APPLE_DEVELOPER_ID_P12 }}
           APPLE_DISTRIBUTION_P12: ${{ secrets.APPLE_DISTRIBUTION_P12 }}
@@ -288,33 +325,13 @@ jobs:
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
-          missing=
-          for name in APPLE_DEVELOPER_ID_P12 APPLE_P12_PASSWORD APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER; do
-            [[ -n "${!name}" ]] || missing="$missing $name"
-          done
-          if [[ -n "$missing" ]]; then
-            echo "::warning title=No Mac package::Missing secrets:$missing"
-            exit 0
-          fi
           ./scripts/macos/use-certificate.sh
-          echo "made=yes" >>"$GITHUB_OUTPUT"
-          for name in APPLE_DISTRIBUTION_P12 APPLE_MAC_INSTALLER_P12 APPLE_MAC_PROFILE; do
-            [[ -n "${!name}" ]] || missing="$missing $name"
-          done
-          if [[ -n "$missing" ]]; then
-            echo "::warning title=No Mac version for the App Store::Missing secrets:$missing"
-          else
-            printf '%s' "$APPLE_MAC_PROFILE" | base64 --decode >"$RUNNER_TEMP/store.provisionprofile"
-            echo "GHALBOL_MAC_PROFILE=$RUNNER_TEMP/store.provisionprofile" >>"$GITHUB_ENV"
-            echo "store=yes" >>"$GITHUB_OUTPUT"
-          fi
-      - uses: dtolnay/rust-toolchain@stable
+          [[ -n "$APPLE_MAC_PROFILE" ]] || exit 0
+          printf '%s' "$APPLE_MAC_PROFILE" | base64 --decode >"$RUNNER_TEMP/store.provisionprofile"
+          echo "GHALBOL_MAC_PROFILE=$RUNNER_TEMP/store.provisionprofile" >>"$GITHUB_ENV"
+      - name: Sign, and have it checked by Apple
         if: steps.certificate.outputs.made
-        with:
-          targets: x86_64-apple-darwin
-      - name: Build, sign, and have it checked by Apple
-        if: steps.certificate.outputs.made
-        run: ./scripts/package_macos.sh
+        run: ./scripts/package_macos.sh --built
       - name: What a Mac says after a download, and start it
         if: steps.certificate.outputs.made
         run: |
@@ -336,7 +353,7 @@ jobs:
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
-          ./scripts/package_macos.sh --store
+          ./scripts/package_macos.sh --store --built
           for step in --validate-app --upload-app; do
             xcrun altool $step -f dist/ghalbol-macos.pkg -t macos --apiKey "$APPLE_API_KEY_ID" --apiIssuer "$APPLE_API_ISSUER"
           done

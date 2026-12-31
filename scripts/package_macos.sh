@@ -2,10 +2,12 @@
 # GhalBol for the Mac: dist/macos/GhalBol.app and, for the release, dist/ghalbol-macos.dmg.
 # Runs on a Mac with Xcode's command line tools (docs/MAC_PLAN.md).
 #
-#   scripts/package_macos.sh [--dev] [--store] [--target <rust target>]...
+#   scripts/package_macos.sh [--dev] [--store] [--build-only | --built] [--target <rust target>]...
 #
 #   --dev     "GhalBol Dev": talks to the local dev servers only, no .dmg
 #   --store   with the sandbox of the Mac App Store: dist/macos-store/GhalBol.app, and a .pkg
+#   --build-only  stop before the packages; --built  start there. So that no certificate is on the
+#             machine while it builds.
 #   --target  aarch64-apple-darwin or x86_64-apple-darwin. Without it: both, in one app.
 #
 # Signing: GHALBOL_MAC_SIGN names the certificate in the Keychain. Without it the app is signed
@@ -26,12 +28,14 @@ source "$ROOT/scripts/cargo-target-dir.sh"
 source "$ROOT/scripts/makepad-text-patches.sh"
 
 export GHALBOL_ENV=production
-APP_ID=com.ghalbol LABEL=GhalBol PROFILE=release STORE=""
+APP_ID=com.ghalbol LABEL=GhalBol PROFILE=release STORE="" BUILD_ONLY="" IS_BUILT=""
 TARGETS=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dev) GHALBOL_ENV=development APP_ID=com.ghalbol.debug LABEL="GhalBol Dev" PROFILE=debug ;;
     --store) STORE=1 ;;
+    --build-only) BUILD_ONLY=1 ;;
+    --built) IS_BUILT=1 ;;
     --target) TARGETS+=("${2:?--target needs a name}"); shift ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
@@ -50,6 +54,8 @@ BUILD="$(sed -n 's/^version_code = \([0-9]*\)$/\1/p' "$GHALBOL_APP_DIR/Cargo.tom
 
 BUILT=()
 for target in "${TARGETS[@]}"; do
+  BUILT+=("$(cargo_target_dir)/$target/$PROFILE/ghalbol-app")
+  [[ -z "$IS_BUILT" ]] || continue
   # Not every one of our patches is for a Mac, but the ones for text are.
   if [[ "$PROFILE" == release ]]; then
     ensure_makepad_text_patches --release --target "$target"
@@ -58,8 +64,8 @@ for target in "${TARGETS[@]}"; do
     ensure_makepad_text_patches --target "$target"
     cargo build -p ghalbol_app --target "$target"
   fi
-  BUILT+=("$(cargo_target_dir)/$target/$PROFILE/ghalbol-app")
 done
+[[ -z "$BUILD_ONLY" ]] || exit 0
 
 OUT="$ROOT/dist/macos${STORE:+-store}"
 APP="$OUT/$LABEL.app"

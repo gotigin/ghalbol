@@ -49,7 +49,7 @@ impl App {
 
     pub(crate) fn on_key_file_actions(&mut self, cx: &mut Cx, actions: &Actions) {
         if self.ui.button(cx, ids!(key_text_copy_button)).clicked(actions) && self.key_shown {
-            let done = match copy_to_clipboard(cx, &self.key_text) {
+            let done = match copy_secret_to_clipboard(cx, &self.key_text) {
                 Ok(()) => format!("\u{2713} {}", i18n::tr("copy")),
                 Err(e) => i18n::shown_error(&e),
             };
