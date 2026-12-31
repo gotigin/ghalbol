@@ -350,7 +350,8 @@ public final class GhalbolSounds {
                 });
     }
 
-    private static void stop() {
+    /** On the main thread. */
+    static void stop() {
         if (sTried != null) {
             sTried.stop();
             sTried = null;

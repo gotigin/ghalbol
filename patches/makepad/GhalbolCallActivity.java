@@ -139,6 +139,8 @@ public final class GhalbolCallActivity extends Activity {
             return;
         }
         sRinging = true;
+        // A sound that is being tried on the page in Settings.
+        GhalbolSounds.stop();
         AudioAttributes use =
                 new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
