@@ -54,9 +54,10 @@ const SWIPE_FAR: f64 = 64.0;
 /// Below this a finger only trembles, and the button keeps still.
 const SWIPE_STILL: f64 = 8.0;
 
-/// `on_button`: the finger left the glass where the button stands when nobody pulls it.
-fn counts_as_press(pull: DVec2, on_button: bool, swipes: bool) -> bool {
-    on_button || (swipes && pull.length() >= SWIPE_FAR)
+/// `on_button`: the finger left the glass where the button stands when nobody pulls it. `taken`:
+/// Android took it over for a gesture of its own, which answers no call.
+fn counts_as_press(pull: DVec2, on_button: bool, swipes: bool, taken: bool) -> bool {
+    !taken && (on_button || (swipes && pull.length() >= SWIPE_FAR))
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -156,7 +157,8 @@ impl Widget for CallButton {
                 let pull = fe.abs - fe.abs_start;
                 let on_button = if self.swipes { self.home.contains(fe.abs) } else { fe.is_over };
                 self.follow(cx, DVec2::default());
-                if fe.is_primary_hit() && counts_as_press(pull, on_button, self.swipes) {
+                let taken = self.lost != host::touches_lost();
+                if fe.is_primary_hit() && counts_as_press(pull, on_button, self.swipes, taken) {
                     cx.widget_action(self.uid, CallButtonAction::Clicked);
                 }
             }
@@ -214,8 +216,8 @@ impl CallButtonRef {
         )
     }
 
-    /// Called as long as there is a call. Android's own gesture may have taken the finger away,
-    /// and then no `FingerUp` comes.
+    /// Called as long as there is a call. A button that was pulled goes back when Android's own
+    /// gesture takes the finger away.
     pub fn set_swipes(&self, cx: &mut Cx, swipes: bool) {
         if let Some(mut inner) = self.borrow_mut() {
             inner.swipes = swipes;
@@ -241,11 +243,12 @@ mod tests {
     #[test]
     fn an_incoming_call_is_answered_by_a_tap_or_a_swipe() {
         for (x, y) in [(0.0, -64.0), (64.0, 0.0), (-64.0, 0.0), (0.0, 64.0), (-50.0, -50.0)] {
-            assert!(counts_as_press(dvec2(x, y), false, true));
-            assert!(!counts_as_press(dvec2(x, y), false, false), "the other buttons are only tapped");
+            assert!(counts_as_press(dvec2(x, y), false, true, false));
+            assert!(!counts_as_press(dvec2(x, y), false, false, false), "the other buttons are only tapped");
         }
-        assert!(counts_as_press(dvec2(0.0, 0.0), true, true));
-        assert!(counts_as_press(dvec2(3.0, 2.0), true, false));
-        assert!(!counts_as_press(dvec2(0.0, -60.0), false, true), "too short");
+        assert!(counts_as_press(dvec2(0.0, 0.0), true, true, false));
+        assert!(counts_as_press(dvec2(3.0, 2.0), true, false, false));
+        assert!(!counts_as_press(dvec2(0.0, -60.0), false, true, false), "too short");
+        assert!(!counts_as_press(dvec2(-1.0e6, -1.0e6), false, true, true), "taken by Android");
     }
 }

@@ -760,7 +760,7 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
-                            // Android's own gesture ends a touch without a word.
+                            // A finger that was lost without a word.
                             if o.is_some_and(|(uid, ..)| uid == t.uid) {
                                 *o = None;
                             }
