@@ -39,7 +39,7 @@ for n in $(seq 1 "${3:-24}"); do
   fi
   "$HAND" "$PID" wait 60 "Choose a password" >/dev/null 2>&1; words=$SECONDS
   if "$HAND" "$PID" wait 25 "Confirm new password" >/dev/null 2>&1; then
-    echo "start $n ($how): words after $words s, whole after $SECONDS s"
+    echo "start $n ($how): words after $words s, whole after $SECONDS s$(grep -q "display link is silent" "$LOG" && echo ", drawn by the timer")"
   else
     FAILED=1
     echo "start $n ($how): FAILED, words after $words s, still not whole after $SECONDS s"

@@ -28,7 +28,7 @@ good() { say "ok      $*"; }
 bad() { say "FAILED  $*"; FAILED=1; }
 stop() { bad "$*"; "$HAND" screen shot "$OUT/end.png"; logs; exit 1; }
 logs() {
-  grep -hE "notice|kept|Storage|audio|panicked|Metal" "$OUT"/app-?.log | cut -c1-300 | sort | uniq -c | sort -rn | head -40
+  grep -hE "notice|kept|Storage|audio|panicked|Metal|display link" "$OUT"/app-?.log | cut -c1-300 | sort | uniq -c | sort -rn | head -40
 }
 hand() { "$HAND" "$@"; }
 # must <what it is> <command…>

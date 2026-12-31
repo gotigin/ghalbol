@@ -1,0 +1,52 @@
+diff --git a/platform/src/os/apple/macos/macos.rs b/platform/src/os/apple/macos/macos.rs
+index 59a5a69a..94dc66e0 100644
+--- a/platform/src/os/apple/macos/macos.rs
++++ b/platform/src/os/apple/macos/macos.rs
+@@ -66,6 +66,15 @@
+ /// drawable pool holds three, so acquiring with fewer outstanding can't block.
+ const PRESENT_GATE_IN_FLIGHT: u32 = 3;
+ 
++thread_local! {
++    static LAST_LINK_BEAT: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) };
++}
++
++/// No display link has fired for a while: it is paused, or it is armed and does not come.
++fn link_is_silent() -> bool {
++    LAST_LINK_BEAT.with(|last| last.get().is_none_or(|t| t.elapsed() > Duration::from_millis(150)))
++}
++
+ /// How long we trust `occlusionState` before presenting anyway. The flag can
+ /// stick on "hidden" while the window is really on screen, which used to skip
+ /// every beat forever.
+@@ -1036,6 +1045,9 @@ fn ensure_timer0_started(&mut self) {
+         if !self.os.timer0_armed {
+             with_macos_app(|app| app.stop_timer(0));
+             if want_link && with_macos_app(|app| app.ensure_display_link()) {
++                // A link can be armed and never fire, although its window is on screen. The slow
++                // timer runs beside it, and `link_is_silent` lets it paint when that happens.
++                with_macos_app(|app| app.start_timer(0, 0.2, true));
+                 self.os.timer0_armed = true;
+                 self.os.timer0_idle_since = None;
+                 return;
+@@ -1116,6 +1128,13 @@ fn cocoa_event_callback(
+                 crate::os::apple::metal::note_input_event();
+             }
+             MacosEvent::Timer(te) => {
++                if te.timer_id == 0 && self.os.link_scope.is_none() && !link_is_silent() {
++                    return EventFlow::Wait;
++                }
++                if self.os.timer0_armed && self.any_passes_dirty() && LAST_LINK_BEAT.with(|last| last.get().is_some()) {
++                    static SAID: std::sync::Once = std::sync::Once::new();
++                    SAID.call_once(|| crate::log!("macos: the display link is silent, the timer paints"));
++                }
+                 if take_contained_panic() {
+                     // Per-draw state (Cx2d) is rebuilt every frame, so a
+                     // redraw is a clean slate; the exploded view is the
+@@ -1390,6 +1409,7 @@ fn cocoa_event_callback(
+                 drawable: _,
+                 target_presentation_time,
+             } => {
++                LAST_LINK_BEAT.with(|last| last.set(Some(Instant::now())));
+                 self.os.link_scope = Some(window as usize);
+                 self.os.link_flip_time = Some(time);
+                 self.os.link_target_presentation_time = target_presentation_time;

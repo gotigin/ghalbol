@@ -12,7 +12,7 @@ Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (dra
 
 **Written, not yet seen to work:** opening files and pages, and notices. macOS answers "Notifications are not allowed for this application" on the test Mac, also when macOS itself starts the app from the Applications folder. The likely reason is that the app has no signature from Apple yet; try again with the first signed app.
 
-**Seen once, not explained (2026-12-31):** in one of the runs the first start from the Applications folder drew the words, but not the shapes behind them (password fields, blue button), for at least 14 seconds. The next run drew them within 3 seconds. Makepad prepares shapes in the background; `check-app.sh` now waits up to 90 seconds for them and prints what Metal says, so a run that fails there tells more. `scripts/macos/check-first-start.sh` starts the app 24 times, as new and as moved to another folder. Twelve starts as new were all right: the shapes came about 2 seconds after the words.
+**Shapes missing at the first start (2026-12-31):** now and then the first page showed its words, but not the shapes behind them (password fields, blue button), until the mouse moved. Two of 25 starts from a new folder did so; none of 13 other starts. Metal reported no error, and moving the mouse was enough. The likely cause: Makepad waits for the signal of macOS to draw (the display link), and it does not always come. `patches/makepad/macos_paint_without_display_link.rs.patch` lets a slow timer draw when that signal is silent. `scripts/macos/check-first-start.sh` starts the app 24 times and says when the timer had to help.
 
 **Start a test:** push to the branch. A change in the paths listed in `.github/workflows/macos.yml` starts it; `[mac package]` in the last commit message also builds the package. Then:
 
@@ -27,7 +27,8 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 **Next steps:**
 
 1. Try the version with the App Store's sandbox (`--store`) with `scripts/macos/check-app.sh`.
-2. Look again at the shapes that were missing once, if it comes back.
+2. Build the signed `.dmg` in the release run (`packages.yml`), once there is a certificate.
+3. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
 
 ## What is there
 
