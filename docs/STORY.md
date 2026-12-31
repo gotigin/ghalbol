@@ -31,7 +31,7 @@ Guest scans host. Mutual QR is not required.
 
 | Surface | Status |
 | --- | --- |
-| Android (`com.ghalbol`) | Play package path: [`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md). **1.2.2** (version code 16) is live; **1.3.0** (17) is the next upload |
+| Android (`com.ghalbol`) | Play package path: [`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md). **1.3.0** is version code 17; **1.4.0** (18) is the next upload |
 | Linux x86_64 | .deb, .rpm, Arch package and archive — [`PUBLISH_LINUX.md`](PUBLISH_LINUX.md) |
 | Windows | Per-user MSI, folder `Setup.bat`, and Store MSIX — [`PUBLISH_WINDOWS_STORE.md`](PUBLISH_WINDOWS_STORE.md) |
 | ghalbol.com | Brand site, invite handoff, privacy and store URLs |
