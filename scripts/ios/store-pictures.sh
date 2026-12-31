@@ -91,10 +91,10 @@ xcrun simctl launch "$PHONE" "$(id_of A)" >/dev/null
 if may "A: the call rings" phone A wait 40 "Accept"; then
   store 3-rings
   phone A click 20 "Accept" >/dev/null
-  may "A: answered" phone A wait 40 "End call"
+  may "A: answered" phone A wait 40 "Speaker"
   sleep 6
   store 4-call
-  phone A click 20 "End call" >/dev/null
+  hang_up A
 fi
 grep -hE "panicked|\[call\]" "$OUT"/app-*.log | cut -c1-200 | tail -n 30
 

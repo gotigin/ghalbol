@@ -110,18 +110,19 @@ if may "B: Voice call" phone B click 20 "Voice call"; then
   if may "A: the call rings" phone A wait 40 "Accept"; then
     picture A 11-rings
     phone A click 20 "Accept" >/dev/null
-    may "A: answered" phone A wait 40 "End call"
+    may "A: answered" phone A wait 40 "Speaker"
     sleep 8
     picture A 11-talks
-    may "A: End call" phone A click 20 "End call"
+    hang_up A
     sleep 3
     picture A 11-over
+    may "A: the call is over" phone A wait 20 "Message"
   else
     picture A 11-no-call
   fi
   front B
   picture B 11-after
-  phone B click 8 "End call" >/dev/null 2>&1 || phone B click 5 "Back" >/dev/null 2>&1
+  phone B wait 3 "Speaker" >/dev/null 2>&1 && hang_up B
 fi
 grep -hE "\[call\]|call page|audio" "$OUT"/app-*.log | cut -c1-200 | tail -n 60
 # The other pages, one look each.

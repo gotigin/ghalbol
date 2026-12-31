@@ -94,6 +94,9 @@ device() {
 name_of() { echo "GhalBol $1"; }
 id_of() { [[ "$1" == A ]] && echo "$APP_ID" || echo "${APP_ID}2"; }
 
+# hang_up <A|B>: the words "End call" are too small to be read for sure, those beside them are not
+hang_up() { across "$1" "Speaker" 87 10; }
+
 # before_start <A|B> <id of the app>: for a script that has something to put into the installed app
 before_start() { :; }
 
@@ -153,13 +156,13 @@ measure() {
   [[ -n "$LEFT" ]] || stop "$1: Chats and Settings are not at the lower end"
 }
 
-# across <A|B> <words, as an expression> <hundredths of the width>: a button without words, in the line of
-# the highest words of the page that match
+# across <A|B> <words, as an expression> <hundredths of the width> [<how far above, the same>]: a button
+# without words, in the line of the highest words of the page that match, or above it
 across() {
   local y
   mac_question
   y="$(phone "$1" read | grep -E "$2" | sort -n -k2 | head -1 | cut -d' ' -f2)"
-  [[ -n "$y" ]] && phone "$1" at "$((LEFT + WIDE * $3 / 100))" "$y"
+  [[ -n "$y" ]] && phone "$1" at "$((LEFT + WIDE * $3 / 100))" "$((y - WIDE * ${4:-0} / 100))"
 }
 # The short key on top of a chat with somebody who has no name.
 KEY='[0-9a-f]{8}\.*…?\.*[0-9a-f]{4}$'
