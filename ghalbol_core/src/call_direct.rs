@@ -998,7 +998,8 @@ async fn receive(
     let mut network = WorkingNetwork::new(local_addrs(port));
     // Confirmations of what we send, not just any packet: back in the Wi-Fi of a peer, theirs still
     // come over the mobile network for a while, and ours get lost at the router.
-    let mut heard = conn.stats().frame_rx.acks;
+    let confirmed = || link.pace.as_ref().map_or(0, |p| p.confirmed());
+    let mut heard = confirmed();
     let mut heard_at = Instant::now();
     let mut tick = tokio::time::interval(TICK);
     let mut stats_at = Instant::now();
@@ -1042,7 +1043,7 @@ async fn receive(
                 let stats = conn.stats();
                 let back = losses.tick(Instant::now(), stats.path.sent_packets, stats.path.lost_packets);
                 link.copy_back.store(back, Ordering::Relaxed);
-                let now_heard = stats.frame_rx.acks;
+                let now_heard = confirmed();
                 let pause = heard_at.elapsed() > PAUSE;
                 if pause || now_heard != heard {
                     let mut since = link.steady_since.lock().unwrap_or_else(|e| e.into_inner());

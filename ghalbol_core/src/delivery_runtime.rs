@@ -359,6 +359,10 @@ async fn wait_before_retry(secs: u64, doubts: u64, stop: &AtomicBool) -> bool {
     crate::background::doubts() == doubts
 }
 
+/// The next try for a message that could not be saved, such as on a full disk. Not often: everything
+/// that waits comes over the network again.
+const NOT_KEPT_AGAIN: Duration = Duration::from_secs(10 * 60);
+
 fn delivery_worker_loop(ws_url: String) {
     let rt = match tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -440,6 +444,13 @@ fn delivery_worker_loop(ws_url: String) {
                             }
                             Ok(Ok(None)) | Err(_) if session.has_a_better_way(&ws_url) => {
                                 native_log::info("delivery", "connecting again on a faster way");
+                                break;
+                            }
+                            // The mailbox gives it again only on a new connection.
+                            Ok(Ok(None)) | Err(_)
+                                if session.not_kept.is_some_and(|since| since.elapsed() >= NOT_KEPT_AGAIN) =>
+                            {
+                                native_log::info("delivery", "connecting again for what could not be saved");
                                 break;
                             }
                             // A request on a dead connection would hang for a long time.
@@ -629,7 +640,7 @@ async fn handle_push_frame(
                         .get("created_at_ms")
                         .and_then(|v| v.as_i64())
                         .unwrap_or(now);
-                    let updated = persist_inbound_text_on_wire(
+                    let saved = persist_inbound_text_on_wire(
                         "",
                         &message_id,
                         &text,
@@ -639,6 +650,15 @@ async fn handle_push_frame(
                         created,
                         now,
                     );
+                    let updated = match saved {
+                        Ok(updated) => updated,
+                        // Stays in the mailbox and comes again.
+                        Err(e) => {
+                            native_log::warn("delivery", format!("message not kept message_id={message_id}: {e}"));
+                            session.not_kept.get_or_insert_with(Instant::now);
+                            return;
+                        }
+                    };
                     if updated {
                         enqueue_dm_poll(
                             &sender_wire,
@@ -690,10 +710,11 @@ async fn handle_push_frame(
                                     "voice inbound audio persist failed message_id={message_id}: {e}"
                                 ),
                             );
+                            session.not_kept.get_or_insert_with(Instant::now);
                             return;
                         }
                     };
-                    let updated = persist_inbound_voice_on_wire(
+                    let saved = persist_inbound_voice_on_wire(
                         "",
                         &message_id,
                         duration_ms,
@@ -703,6 +724,15 @@ async fn handle_push_frame(
                         created,
                         now,
                     );
+                    let updated = match saved {
+                        Ok(updated) => updated,
+                        // Stays in the mailbox and comes again.
+                        Err(e) => {
+                            native_log::warn("delivery", format!("voice not kept message_id={message_id}: {e}"));
+                            session.not_kept.get_or_insert_with(Instant::now);
+                            return;
+                        }
+                    };
                     if updated {
                         enqueue_dm_poll(
                             &sender_wire,
@@ -749,6 +779,7 @@ async fn handle_push_frame(
                             "delivery",
                             format!("attachment inbound not kept message_id={message_id}: {e}"),
                         );
+                        session.not_kept.get_or_insert_with(Instant::now);
                         return;
                     }
                     if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
@@ -923,7 +954,7 @@ pub(crate) fn keep_attachment(
         created,
         now,
         local_path.as_deref(),
-    );
+    )?;
     if inner.direct && content.is_none() {
         crate::file_transfer::wake(sender_wire);
     }
@@ -1064,11 +1095,11 @@ pub(crate) fn append_outbound_transcript(
     message_id: &str,
     text: &str,
     about: Option<&About>,
-) -> i64 {
+) -> Result<i64, String> {
     let conv_key = recipient_wire.trim().to_string();
     let now = now_ms();
     if !is_valid_public_key_hex(&conv_key) {
-        return now;
+        return Ok(now);
     }
     // Preserve existing timestamp if message already persisted (Makepad saves before calling Rust)
     // This ensures timestamps are immutable - once set, never changed
@@ -1097,11 +1128,11 @@ pub(crate) fn append_outbound_transcript(
         size_bytes: None,
         local_path: None,
     };
-    let _ = append_if_new(ns, &conv_key, line);
+    append_if_new(ns, &conv_key, line).map_err(|e| e.to_string())?;
     if crate::chat_about::is_message(about) {
         let _ = record_thread_message_preview(ns, &conv_key, text, false, Some(now));
     }
-    created_at_ms
+    Ok(created_at_ms)
 }
 
 /// Returns when the voice note was written, see [`append_outbound_transcript`].
@@ -1111,11 +1142,11 @@ pub(crate) fn append_outbound_voice_transcript(
     message_id: &str,
     duration_ms: u32,
     opus_blob: &[u8],
-) -> i64 {
+) -> Result<i64, String> {
     let conv_key = recipient_wire.trim().to_string();
     let now = now_ms();
     if !is_valid_public_key_hex(&conv_key) {
-        return now;
+        return Ok(now);
     }
     let created_at_ms = existing_outbound_created_at_ms(ns, &conv_key, message_id).unwrap_or(now);
     let preview = crate::voice_msg_v1::voice_preview(duration_ms);
@@ -1154,9 +1185,14 @@ pub(crate) fn append_outbound_voice_transcript(
         size_bytes: Some(opus_blob.len() as u64),
         local_path: audio_path,
     };
-    let _ = append_if_new(ns, &conv_key, line);
+    append_if_new(ns, &conv_key, line).map_err(|e| e.to_string())?;
     let _ = record_thread_message_preview(ns, &conv_key, &preview, false, Some(now));
-    created_at_ms
+    Ok(created_at_ms)
+}
+
+/// A message that this device can't keep is not sent: it would be missing from the chat here.
+pub(crate) fn not_saved(e: &str) -> String {
+    format!("message not saved on this device: {e}")
 }
 
 fn prune_outbox_last_attempt_map(m: &mut HashMap<String, i64>) {
@@ -1748,9 +1784,13 @@ pub fn delivery_send_text_dm(
             return json!({ "ok": false, "error": "cannot send DM to own identity" });
         }
     }
-    let written_at_ms = active_app_namespace().map_or_else(now_ms, |ns| {
+    let written = active_app_namespace().map_or_else(|| Ok(now_ms()), |ns| {
         append_outbound_transcript(&ns, recipient, message_id, text, about)
     });
+    let written_at_ms = match written {
+        Ok(at) => at,
+        Err(e) => return json!({ "ok": false, "error": not_saved(&e) }),
+    };
     let behind = text_lines_mx()
         .lock()
         .is_ok_and(|lines| lines.get(recipient).is_some_and(|line| line.behind));
@@ -1796,9 +1836,13 @@ pub fn delivery_send_voice_dm(
             return json!({ "ok": false, "error": "cannot send DM to own identity" });
         }
     }
-    let written_at_ms = active_app_namespace().map_or_else(now_ms, |ns| {
+    let written = active_app_namespace().map_or_else(|| Ok(now_ms()), |ns| {
         append_outbound_voice_transcript(&ns, recipient, message_id, duration_ms, &opus_blob)
     });
+    let written_at_ms = match written {
+        Ok(at) => at,
+        Err(e) => return json!({ "ok": false, "error": not_saved(&e) }),
+    };
     spawn_delivery_voice_upload(
         recipient.to_string(),
         duration_ms,
@@ -1956,6 +2000,38 @@ mod tests {
                 crate::dm_transcript_store::load_merged(NS, &[their_wire.clone()], None).unwrap();
             assert_eq!(lines.len(), usize::from(!blocked));
         }
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_message_that_could_not_be_saved_stays_in_the_mailbox() {
+        const NS: &str = "test.delivery.not_saved";
+        let _store = crate::dm_event_handler::tests::isolated_store(NS);
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+        let identity = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (us, them) = (identity(), identity());
+        let (our_wire, their_wire) = (us.identity_wire(), them.identity_wire());
+        let mut theirs = connect_and_auth(&url, &them, None).await.unwrap();
+        theirs.upload_text(&them, "kept-1", &our_wire, "hello", None, 1, None).await.unwrap();
+
+        let chats = crate::dm_transcript_store::block_saving(NS);
+        for saved in [false, true] {
+            if saved {
+                std::fs::remove_dir(&chats).unwrap();
+            }
+            let mut ours = connect_and_auth(&url, &us, None).await.unwrap();
+            let push = tokio::time::timeout(Duration::from_secs(5), ours.recv_push()).await;
+            let frame = push.expect("still in the mailbox").unwrap().unwrap();
+            handle_push_frame(&us, &mut ours, &frame).await;
+            assert_eq!(ours.not_kept.is_none(), saved);
+            assert_eq!(has_inbound(NS, &their_wire, "kept-1"), saved);
+        }
+        let mut ours = connect_and_auth(&url, &us, None).await.unwrap();
+        assert!(tokio::time::timeout(Duration::from_millis(500), ours.recv_push()).await.is_err(), "taken");
         crate::dm_event_handler::clear_p2p_handler_context();
         crate::app_paths::clear_test_data_directory();
     }

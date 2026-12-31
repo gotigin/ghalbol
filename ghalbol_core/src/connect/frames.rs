@@ -136,7 +136,7 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
             let mut persisted_on_wire = false;
             if is_new {
                 let received_at_ms = chrono_now_ms();
-                persisted_on_wire = crate::dm_event_handler::persist_inbound_text_on_wire(
+                let saved = crate::dm_event_handler::persist_inbound_text_on_wire(
                     &ctx.peer,
                     &t.id,
                     &t.text,
@@ -146,6 +146,15 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                     t.created_at_ms,
                     received_at_ms,
                 );
+                persisted_on_wire = match saved {
+                    Ok(updated) => updated,
+                    // Not confirmed, so it is sent again.
+                    Err(e) => {
+                        native_log::warn("connect", format!("text not kept id={}: {e}", t.id));
+                        ctx.session.forget_seen_inbound(&t.id);
+                        return;
+                    }
+                };
                 if persisted_on_wire {
                     if let Some(tx) = &ctx.events_tx {
                         let _ = tx.send(GossipChatEvent::DmMessage {
@@ -211,6 +220,7 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                 let received_at_ms = chrono_now_ms();
                 let Some(ns) = crate::dm_event_handler::active_app_namespace() else {
                     native_log::warn("connect", "drop voice: handler namespace not set");
+                    ctx.session.forget_seen_inbound(&v.id);
                     return;
                 };
                 let audio_path =
@@ -221,10 +231,11 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                                 "connect",
                                 format!("drop voice: persist audio failed: {e}"),
                             );
+                            ctx.session.forget_seen_inbound(&v.id);
                             return;
                         }
                     };
-                persisted_on_wire = crate::dm_event_handler::persist_inbound_voice_on_wire(
+                let saved = crate::dm_event_handler::persist_inbound_voice_on_wire(
                     &ctx.peer,
                     &v.id,
                     v.duration_ms,
@@ -234,6 +245,15 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                     v.created_at_ms,
                     received_at_ms,
                 );
+                persisted_on_wire = match saved {
+                    Ok(updated) => updated,
+                    // Not confirmed, so it is sent again.
+                    Err(e) => {
+                        native_log::warn("connect", format!("voice not kept id={}: {e}", v.id));
+                        ctx.session.forget_seen_inbound(&v.id);
+                        return;
+                    }
+                };
                 if persisted_on_wire {
                     if let Some(tx) = &ctx.events_tx {
                         let _ = tx.send(GossipChatEvent::DmMessage {
@@ -293,15 +313,16 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                         ctx.peer, a.id, a.size_plaintext
                     ),
                 );
-                match ctx.session.app_namespace.as_deref() {
-                    Some(ns) => crate::attach_v1::write_attachment_file(
-                        ns,
-                        &a.id,
-                        &a.file_name,
-                        plain,
-                    )
-                    .ok(),
-                    None => None,
+                let written = ctx.session.app_namespace.as_deref().map(|ns| {
+                    crate::attach_v1::write_attachment_file(ns, &a.id, &a.file_name, plain)
+                });
+                match written.transpose() {
+                    Ok(path) => path,
+                    // Not confirmed, so it is sent again.
+                    Err(e) => {
+                        native_log::warn("connect", format!("attachment not kept id={}: {e}", a.id));
+                        return;
+                    }
                 }
             } else {
                 native_log::info(
@@ -329,20 +350,28 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
             let mut persisted_on_wire = false;
             if is_new {
                 let received_at_ms = chrono_now_ms();
-                persisted_on_wire =
-                    crate::dm_event_handler::persist_inbound_attachment_offer_on_wire(
-                        &ctx.peer,
-                        &a.id,
-                        &a.file_name,
-                        &a.caption,
-                        &a.mime_type,
-                        a.size_plaintext,
-                        a.proof.as_ref(),
-                        &a.sender_public_key_hex,
-                        a.created_at_ms,
-                        received_at_ms,
-                        local_path.as_deref(),
-                    );
+                let saved = crate::dm_event_handler::persist_inbound_attachment_offer_on_wire(
+                    &ctx.peer,
+                    &a.id,
+                    &a.file_name,
+                    &a.caption,
+                    &a.mime_type,
+                    a.size_plaintext,
+                    a.proof.as_ref(),
+                    &a.sender_public_key_hex,
+                    a.created_at_ms,
+                    received_at_ms,
+                    local_path.as_deref(),
+                );
+                persisted_on_wire = match saved {
+                    Ok(updated) => updated,
+                    // Not confirmed, so it is sent again.
+                    Err(e) => {
+                        native_log::warn("connect", format!("attachment not kept id={}: {e}", a.id));
+                        ctx.session.forget_seen_inbound(&a.id);
+                        return;
+                    }
+                };
                 if persisted_on_wire {
                     if let Some(tx) = &ctx.events_tx {
                         let _ = tx.send(GossipChatEvent::DmMessage {

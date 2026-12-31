@@ -141,6 +141,8 @@ Responses: `message.upload.ok` or `error` (`quota_exceeded`, `invalid_envelope`,
 
 Recipient acknowledges delivery (deletes ciphertext, retains metadata for 30 days).
 
+The app sends it only once the message is saved on the device. If that fails, for example on a full disk, the message stays in the mailbox; the app connects again after 10 minutes at the latest and gets it again.
+
 ```json
 {
   "type": "inbox.ack",
