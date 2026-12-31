@@ -172,8 +172,8 @@ impl MatchEvent for App {
                 Ok(()) => {
                     self.session = None;
                     self.ui_locked = false;
-                    self.set_only_chat(false);
                     self.call_open = false;
+                    self.forget_account(cx);
                     self.clear_unlock_fields(cx);
                     self.confirm_delete = false;
                     self.begin_new_account();
