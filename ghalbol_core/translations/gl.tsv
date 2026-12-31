@@ -365,6 +365,7 @@ msg_call_missed_voice	Chamada de voz perdida
 msg_call_missed_video	Videochamada perdida
 msg_call_cancelled	{kind} · cancelada
 msg_call_no_answer	{kind} · sen resposta
+msg_call_no_sound	{kind} · sen son
 msg_call_declined	{kind} · rexeitada
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Hai unha versión nova lista
 
 # ——— Call without a microphone ———
 call_not_heard	A outra persoa non te oe. Toca para permitir o micrófono.
+call_no_speaker	Non se atopou ningún altofalante.
+call_no_microphone	Non se atopou ningún micrófono.
 
 # ——— Show only this chat ———
 only_chat	Mostrar só esta conversa

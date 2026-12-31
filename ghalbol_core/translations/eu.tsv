@@ -365,6 +365,7 @@ msg_call_missed_voice	Galdutako ahots-deia
 msg_call_missed_video	Galdutako bideo-deia
 msg_call_cancelled	{kind} · bertan behera utzia
 msg_call_no_answer	{kind} · erantzunik ez
+msg_call_no_sound	{kind} · soinurik ez
 msg_call_declined	{kind} · ukatua
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Bertsio berri bat prest dago
 
 # ——— Call without a microphone ———
 call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.
+call_no_speaker	Ez da bozgorailurik aurkitu.
+call_no_microphone	Ez da mikrofonorik aurkitu.
 
 # ——— Show only this chat ———
 only_chat	Erakutsi txat hau bakarrik

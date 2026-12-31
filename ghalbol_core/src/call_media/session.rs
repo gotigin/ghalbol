@@ -20,6 +20,7 @@ use tokio::sync::mpsc;
 use tokio::time::Instant;
 
 use super::loudness::Loudness;
+use super::missing_sound::MissingSound;
 use super::{FRAME_SAMPLES, MediaEngine, log_audio_info};
 use crate::call_dial::{self, DialTone};
 use crate::call_voice::StepVoice;
@@ -81,6 +82,10 @@ impl LongestGap {
 pub trait AudioBackend: Send {
     fn start(&mut self) -> Result<AudioStreams, String>;
     fn stop(&mut self);
+    /// What the call has to do without, for backends that can tell.
+    fn missing(&self) -> Option<Arc<MissingSound>> {
+        None
+    }
 }
 
 /// Shared mute flag — when set, captured frames are replaced with silence before

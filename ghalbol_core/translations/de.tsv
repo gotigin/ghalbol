@@ -345,6 +345,7 @@ msg_call_missed_voice	Verpasster Sprachanruf
 msg_call_missed_video	Verpasster Videoanruf
 msg_call_cancelled	{kind} · abgebrochen
 msg_call_no_answer	{kind} · keine Antwort
+msg_call_no_sound	{kind} · kein Ton
 msg_call_declined	{kind} · abgelehnt
 msg_call_duration	{kind} · {time}
 day_today	Heute
@@ -462,6 +463,8 @@ update_there	Eine neue Version ist bereit
 
 # ——— Call without a microphone ———
 call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erlauben.
+call_no_speaker	Kein Lautsprecher gefunden.
+call_no_microphone	Kein Mikrofon gefunden.
 
 # ——— Show only this chat ———
 only_chat	Nur diesen Chat zeigen

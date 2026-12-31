@@ -38,6 +38,8 @@ enum End {
     NoAnswer,
     Declined,
     Cancelled,
+    /// Our own sound broke before the answer.
+    NoSound,
 }
 
 fn outcome(facts: Option<CallFacts>, reason: &str, now_ms: i64) -> Outcome {
@@ -52,6 +54,7 @@ fn outcome(facts: Option<CallFacts>, reason: &str, now_ms: i64) -> Outcome {
         "ui_hangup" => (true, End::Cancelled),
         "no_answer" => (true, End::NoAnswer),
         "missed" => (false, End::Missed),
+        "media_failed" if dialed == Some(true) => (true, End::NoSound),
         // They hung up, or the connection went, while it rang.
         _ if dialed == Some(true) => (true, End::NoAnswer),
         _ => (false, End::Missed),
@@ -66,6 +69,7 @@ fn summary_text(kind: &str, end: End) -> String {
         End::NoAnswer => format!("{kind} · no answer"),
         End::Declined => format!("{kind} · declined"),
         End::Cancelled => format!("{kind} · cancelled"),
+        End::NoSound => format!("{kind} · no sound"),
     }
 }
 
@@ -100,8 +104,7 @@ fn record_end(snap: &ActiveCallSnapshot, reason: &str, told_ms: Option<i64>) {
     let now = now_ms();
     let Outcome { outgoing, end } = outcome(call_facts(&snap.call_id), reason, now);
     let ended = ended_at(end, told_ms, now);
-    // Our own sound that broke says nothing about the other side.
-    if outgoing && matches!(end, End::Declined | End::NoAnswer) && reason != "media_failed" {
+    if outgoing && matches!(end, End::Declined | End::NoAnswer) {
         crate::call_dial::ended(&snap.call_id, end == End::Declined);
     }
     let Some(ns) = crate::dm_event_handler::active_app_namespace() else {
@@ -227,6 +230,8 @@ mod tests {
         assert_eq!(line(caller, "peer_session_lost"), (true, "Voice call · no answer".into()));
         assert_eq!(line(caller, "remote_reject"), (true, "Voice call · declined".into()));
         assert_eq!(line(caller, "ui_hangup"), (true, "Voice call · cancelled".into()));
+        // Our own sound that broke says nothing about the other side.
+        assert_eq!(line(caller, "media_failed"), (true, "Voice call · no sound".into()));
         let called = facts(false, None);
         assert_eq!(line(called, "missed"), (false, "Missed voice call".into()));
         assert_eq!(line(called, "remote_hangup"), (false, "Missed voice call".into()));

@@ -161,6 +161,8 @@ impl App {
             i18n::tr("hint_import_key")
         } else if copy {
             self.copy_found_text()
+        } else if exists && self.old_is_back {
+            i18n::tr("fresh_body")
         } else if exists && host::password_change_untold(&self.namespace) {
             format!("{}\n\n{}", i18n::tr("msg_password_changed"), i18n::tr("hint_unlock"))
         } else {
@@ -1046,6 +1048,9 @@ impl App {
     pub(crate) fn clear_unlock_fields(&mut self, cx: &mut Cx) {
         self.accounts.clear();
         self.other_account = false;
+        self.old_is_back = false;
+        // What comes next is another page, and begins at its top.
+        self.ui.view(cx, ids!(unlock_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
         self.password.clear();
         self.secret.clear();
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
@@ -1244,6 +1249,9 @@ impl App {
                 self.configure_secret_field(cx, ids!(again_input), ids!(again_eye), true);
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
+                if self.session.as_ref().is_some_and(|old| old.public_key_hex != pk) {
+                    self.forget_account(cx);
+                }
                 self.session = Some(session);
                 self.ui_locked = false;
                 self.set_only_chat(false);
@@ -1573,7 +1581,7 @@ impl App {
     pub(crate) fn submit_logout(&mut self, cx: &mut Cx) {
         let _ = host::end_call();
         self.call_open = false;
-        self.painted_call_strip.clear();
+        self.painted_call_strip = None;
         if self.page == "scan" {
             self.end_qr_scan_ui();
         }
@@ -1581,10 +1589,24 @@ impl App {
         self.end_live();
         self.save_drafts(cx);
         host::log_out(&self.namespace);
-        self.forget_messages(cx);
         self.session = None;
-        self.offer_password.clear();
         self.ui_locked = false;
+        self.forget_account(cx);
+        self.offer_password.clear();
+        self.pending_invite.clear();
+        script_eval!(cx, {
+            mod.state.screen = "identity"
+        });
+        self.show_identity_status(cx, "");
+        self.page.clear();
+        self.push_identity_copy(cx);
+        self.set_screen(cx, "identity");
+    }
+
+    /// Nothing of the account that was open may show in the next one: its open chat, what was typed
+    /// there, its people. For every way out of an account except the lock, which comes back to it.
+    pub(crate) fn forget_account(&mut self, cx: &mut Cx) {
+        self.forget_messages(cx);
         self.set_only_chat(false);
         self.forget_voice_notes(cx);
         self.set_open_peer(cx, String::new());
@@ -1603,18 +1625,12 @@ impl App {
         self.chat_lines_peer.clear();
         self.chat_lines_len = 0;
         self.roster_ver = u64::MAX;
-        self.pending_invite.clear();
+        self.seen_open_gen = 0.0;
         script_eval!(cx, {
-            mod.state.screen = "identity"
             mod.state.roster = []
             mod.state.selected_pk = ""
             mod.state.open_gen = 0
         });
-        self.show_identity_status(cx, "");
-        self.seen_open_gen = 0.0;
-        self.page.clear();
-        self.push_identity_copy(cx);
-        self.set_screen(cx, "identity");
     }
 
     /// Splash `text:` on read-only TextInput often skips relayout until resize.
@@ -1935,7 +1951,7 @@ impl App {
         self.chat_notice.clear();
         self.chat_notice_error = false;
         self.chat_notice_until = None;
-        self.painted_call_strip.clear();
+        self.painted_call_strip = None;
     }
 
     fn show_chat_notice(&mut self, cx: &mut Cx, msg: String, is_error: bool) {
@@ -2045,10 +2061,10 @@ impl App {
     /// The line above the transcript: the call, or else what the mailbox reports.
     pub(crate) fn paint_chat_status_line(&mut self, cx: &mut Cx, call: &str) {
         let line = if call.is_empty() { self.delivery_hint.clone() } else { call.to_string() };
-        if line == self.painted_call_strip {
+        if self.painted_call_strip.as_deref() == Some(line.as_str()) {
             return;
         }
-        self.painted_call_strip = line.clone();
+        self.painted_call_strip = Some(line.clone());
         // Both are written in English; read them in the chosen language here, at the screen.
         let line = i18n::shown(&line);
         script_eval!(cx, {

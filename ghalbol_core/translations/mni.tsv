@@ -365,6 +365,7 @@ msg_call_missed_voice	ꯂꯧꯗꯕ ꯚꯣꯏꯁ ꯀꯣꯜ
 msg_call_missed_video	ꯂꯧꯗꯕ ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
 msg_call_cancelled	{kind} · ꯀꯦꯟꯁꯦꯜ ꯇꯧꯔꯦ
 msg_call_no_answer	{kind} · ꯄꯥꯎꯈꯨꯝ ꯂꯩꯇꯦ
+msg_call_no_sound	{kind} · ꯈꯣꯟꯖꯦꯜ ꯂꯩꯇꯦ
 msg_call_declined	{kind} · ꯌꯥꯈꯤꯗꯦ
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	ꯑꯅꯧꯕ ꯚꯔꯖꯟ ꯁꯦꯝ ꯁꯥꯔꯦ
 
 # ——— Call without a microphone ———
 call_not_heard	ꯑꯇꯣꯞꯄ ꯃꯤꯑꯣꯏ ꯑꯗꯨꯅ ꯅꯍꯥꯛꯄꯨ ꯇꯥꯕ ꯉꯃꯗꯦ꯫ ꯃꯥꯏꯛ ꯌꯥꯍꯟꯅꯕ ꯅꯝꯃꯨ꯫
+call_no_speaker	ꯁ꯭ꯄꯤꯀꯔ ꯂꯩꯇꯦ꯫
+call_no_microphone	ꯃꯥꯏꯛ ꯂꯩꯇꯦ꯫
 
 # ——— Show only this chat ———
 only_chat	ꯆꯦꯠ ꯑꯁꯤꯈꯛꯇ ꯎꯠꯂꯨ

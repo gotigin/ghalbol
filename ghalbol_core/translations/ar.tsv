@@ -365,6 +365,7 @@ msg_call_missed_voice	مكالمة صوتية فائتة
 msg_call_missed_video	مكالمة فيديو فائتة
 msg_call_cancelled	{kind} · أُلغيت
 msg_call_no_answer	{kind} · لا رد
+msg_call_no_sound	{kind} · بلا صوت
 msg_call_declined	{kind} · مرفوضة
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	يتوفر إصدار جديد
 
 # ——— Call without a microphone ———
 call_not_heard	لا يستطيع الطرف الآخر سماعك. اضغط للسماح باستخدام الميكروفون.
+call_no_speaker	لا يوجد مكبّر صوت.
+call_no_microphone	لا يوجد ميكروفون.
 
 # ——— Show only this chat ———
 only_chat	إظهار هذه المحادثة فقط

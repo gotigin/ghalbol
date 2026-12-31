@@ -595,7 +595,8 @@ mod tests {
         let reinstall = || {
             host::lock();
             std::fs::remove_dir_all(files.account().parent().unwrap()).unwrap();
-            crate::delete_stored_identity_v1(&cfg(NS)).unwrap();
+            // Everything went with the app, also what was put aside.
+            std::fs::remove_dir_all(crate::storage::namespace_data_dir(&cfg(NS)).unwrap()).unwrap();
             std::fs::create_dir_all(files.account().parent().unwrap()).unwrap();
             std::fs::write(files.account().with_file_name("found-account"), &copy).unwrap();
         };

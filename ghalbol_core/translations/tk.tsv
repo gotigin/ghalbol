@@ -345,6 +345,7 @@ msg_call_missed_voice	Jogapsyz sesli jaň
 msg_call_missed_video	Jogapsyz wideo jaň
 msg_call_cancelled	{kind} · ýatyryldy
 msg_call_no_answer	{kind} · jogap ýok
+msg_call_no_sound	{kind} · sessiz
 msg_call_declined	{kind} · ret edildi
 msg_call_duration	{kind} · {time}
 day_today	Şu gün
@@ -462,6 +463,8 @@ update_there	Täze wersiýa taýýar
 
 # ——— Call without a microphone ———
 call_not_heard	Beýleki adam sizi eşitmeýär. Mikrofona rugsat bermek üçin basyň.
+call_no_speaker	Dinamik tapylmady.
+call_no_microphone	Mikrofon tapylmady.
 
 # ——— Show only this chat ———
 only_chat	Diňe şu söhbeti görkez

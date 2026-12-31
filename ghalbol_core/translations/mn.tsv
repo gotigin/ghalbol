@@ -345,6 +345,7 @@ msg_call_missed_voice	Аваагүй дуут дуудлага
 msg_call_missed_video	Аваагүй видео дуудлага
 msg_call_cancelled	{kind} · цуцлагдсан
 msg_call_no_answer	{kind} · хариу өгөөгүй
+msg_call_no_sound	{kind} · дуугүй
 msg_call_declined	{kind} · татгалзсан
 msg_call_duration	{kind} · {time}
 day_today	Өнөөдөр
@@ -462,6 +463,8 @@ update_there	Шинэ хувилбар бэлэн боллоо
 
 # ——— Call without a microphone ———
 call_not_heard	Нөгөө хүн таныг сонсохгүй байна. Микрофоныг зөвшөөрөхийн тулд дарна уу.
+call_no_speaker	Чанга яригч олдсонгүй.
+call_no_microphone	Микрофон олдсонгүй.
 
 # ——— Show only this chat ———
 only_chat	Зөвхөн энэ чатыг харуулах

@@ -365,6 +365,7 @@ msg_call_missed_voice	Ikholi yezwi ephuthiwe
 msg_call_missed_video	Ikholi yevidiyo ephuthiwe
 msg_call_cancelled	{kind} · ikhanseliwe
 msg_call_no_answer	{kind} · ayikho impendulo
+msg_call_no_sound	{kind} · awukho umsindo
 msg_call_declined	{kind} · yenqatshiwe
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Inguqulo entsha isilungile
 
 # ——— Call without a microphone ———
 call_not_heard	Omunye umuntu akakuzwa. Thepha ukuze uvumele imakrofoni.
+call_no_speaker	Asikho isipikha esitholakele.
+call_no_microphone	Ayikho imakrofoni etholakele.
 
 # ——— Show only this chat ———
 only_chat	Bonisa le ngxoxo kuphela

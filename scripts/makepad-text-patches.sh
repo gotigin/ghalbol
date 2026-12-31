@@ -29,6 +29,8 @@ MAKEPAD_TEXT_PATCHES=(
   shown_password_as_typed
   # A long text is not cut off where the page is low, such as on a phone held sideways.
   read_only_text_whole
+  # A long press on text that is only read offers Copy and Select all, not Cut and Paste.
+  read_only_text_menu
   # No thin coloured lines around an emoji once many different ones have been shown.
   color_glyph_clean_edge
   # Letters and emoji stay whole when many different ones are on one screen.

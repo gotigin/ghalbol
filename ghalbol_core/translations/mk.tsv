@@ -365,6 +365,7 @@ msg_call_missed_voice	Пропуштен гласовен повик
 msg_call_missed_video	Пропуштен видеоповик
 msg_call_cancelled	{kind} · откажан
 msg_call_no_answer	{kind} · без одговор
+msg_call_no_sound	{kind} · без звук
 msg_call_declined	{kind} · одбиен
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Подготвена е нова верзија
 
 # ——— Call without a microphone ———
 call_not_heard	Другото лице не ве слуша. Допрете за да го дозволите микрофонот.
+call_no_speaker	Не е пронајден звучник.
+call_no_microphone	Не е пронајден микрофон.
 
 # ——— Show only this chat ———
 only_chat	Прикажи го само овој разговор

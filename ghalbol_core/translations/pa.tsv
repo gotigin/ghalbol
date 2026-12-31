@@ -345,6 +345,7 @@ msg_call_missed_voice	ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ
 msg_call_missed_video	ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ
 msg_call_cancelled	{kind} · ਰੱਦ ਹੋਈ
 msg_call_no_answer	{kind} · ਕੋਈ ਜਵਾਬ ਨਹੀਂ
+msg_call_no_sound	{kind} · ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ
 msg_call_declined	{kind} · ਇਨਕਾਰ ਕੀਤੀ ਗਈ
 msg_call_duration	{kind} · {time}
 day_today	ਅੱਜ
@@ -462,6 +463,8 @@ update_there	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ
 
 # ——— Call without a microphone ———
 call_not_heard	ਦੂਜਾ ਵਿਅਕਤੀ ਤੁਹਾਨੂੰ ਨਹੀਂ ਸੁਣ ਸਕਦਾ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ।
+call_no_speaker	ਕੋਈ ਸਪੀਕਰ ਨਹੀਂ ਮਿਲਿਆ।
+call_no_microphone	ਕੋਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਮਿਲਿਆ।
 
 # ——— Show only this chat ———
 only_chat	ਸਿਰਫ਼ ਇਹ ਚੈਟ ਦਿਖਾਓ

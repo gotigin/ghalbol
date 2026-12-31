@@ -345,6 +345,7 @@ msg_call_missed_voice	ತಪ್ಪಿನ ವಾಯ್ಸ್ ಕಾಲ್
 msg_call_missed_video	ತಪ್ಪಿನ ವೀಡಿಯೊ ಕಾಲ್
 msg_call_cancelled	{kind} · ರದ್ದ್ ಆಂಡ್
 msg_call_no_answer	{kind} · ಉತ್ತರ ಇಜ್ಜಿ
+msg_call_no_sound	{kind} · ಸ್ವರ ಇಜ್ಜಿ
 msg_call_declined	{kind} · ನಿರಾಕರಣೆ ಆಂಡ್
 msg_call_duration	{kind} · {time}
 day_today	ಇನಿ
@@ -462,6 +463,8 @@ update_there	ಪೊಸ ಆವೃತ್ತಿ ತಯಾರ್ ಉಂಡು
 
 # ——— Call without a microphone ———
 call_not_heard	ಬೊಕೊರಿ ಜನಕ್ಕ್ ಈರೆನ ಪಾತೆರ ಕೇನುಜಿ. ಮೈಕ್ರೊಫೋನ್‌ಗ್ ಅನುಮತಿ ಕೊರ್ಯೆರೆ ಒತ್ತುಲೆ.
+call_no_speaker	ಸ್ಪೀಕರ್ ತಿಕ್ಕಿಜಿ.
+call_no_microphone	ಮೈಕ್ರೊಫೋನ್ ತಿಕ್ಕಿಜಿ.
 
 # ——— Show only this chat ———
 only_chat	ಈ ಚಾಟ್ ಮಾತ್ರ ತೋಜಾಲೆ

@@ -345,6 +345,7 @@ msg_call_missed_voice	ধরয়াজাক ভয়েস কল
 msg_call_missed_video	ধরয়াজাক ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
 msg_call_no_answer	{kind} · ফিরকজাক কুরুই
+msg_call_no_sound	{kind} · আওয়াজ কৗরৗই
 msg_call_declined	{kind} · নাসুংদি খা
 msg_call_duration	{kind} · {time}
 day_today	Tini
@@ -462,6 +463,8 @@ update_there	কতাল ভার্সন তৈয়ার
 
 # ——— Call without a microphone ———
 call_not_heard	উব' বরকন' নিনি কক খনা মানয়া। মাইক্রোফোন ন অনুমতি রনা বাগই তিপদি।
+call_no_speaker	স্পিকার বাইসা মানয়া।
+call_no_microphone	মাইক্রোফোন বাইসা মানয়া।
 
 # ——— Show only this chat ———
 only_chat	খালি অ চ্যাট ফুনুকদি

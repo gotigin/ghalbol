@@ -453,6 +453,7 @@ pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String
     // While its key and settings can still be read. If the next step fails, the copy can be chosen again.
     super::drop_google_copy(app_namespace);
     crate::delete_stored_identity_v1(&cfg(app_namespace)).map_err(|e| e.to_string())?;
+    use_put_aside(app_namespace);
     keep_language(app_namespace, language);
     // Else the next start would bring the deleted identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg(app_namespace)).map_err(|e| e.to_string())?;
@@ -472,6 +473,42 @@ fn keep_language(app_namespace: &str, language: Option<String>) {
     }
 }
 
+/// How many are changing the account of this device. It can have none for a moment then.
+static CHANGING: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
+
+struct Changing;
+
+impl Changing {
+    fn begin() -> Self {
+        *CHANGING.lock().unwrap_or_else(|e| e.into_inner()) += 1;
+        Self
+    }
+}
+
+impl Drop for Changing {
+    fn drop(&mut self) {
+        *CHANGING.lock().unwrap_or_else(|e| e.into_inner()) -= 1;
+    }
+}
+
+/// The app starts. If accounts were put aside and none is in use, the last of them is again: up to
+/// 1.3.0 none took the place of a deleted one, and the app can end while accounts change.
+pub fn use_put_aside_at_start(app_namespace: &str) {
+    let changing = CHANGING.lock().unwrap_or_else(|e| e.into_inner());
+    if *changing > 0 || keystore_exists(app_namespace) {
+        return;
+    }
+    let language = ui_locale(app_namespace);
+    use_put_aside(app_namespace);
+    keep_language(app_namespace, language);
+}
+
+fn use_put_aside(app_namespace: &str) {
+    if let Err(e) = crate::storage::use_identity_aside_v1(&cfg(app_namespace)) {
+        crate::flow_log::warn("Storage", format!("the account put aside is not back: {e}"));
+    }
+}
+
 /// Start anew without the password: `open` makes or opens another account. The one of this device
 /// stays in the data folder, locked as it was, under another name; if `open` fails, it keeps its place.
 /// Its chats and contacts have names of their own, so a new account leaves them be.
@@ -479,6 +516,7 @@ pub fn start_over(
     app_namespace: &str,
     open: impl FnOnce() -> Result<UnlockedSession, String>,
 ) -> Result<UnlockedSession, String> {
+    let _changing = Changing::begin();
     let cfg = cfg(app_namespace);
     let language = ui_locale(app_namespace);
     let owner = crate::load_keystore_v1(&cfg).ok().flatten().map(|k| k.keystore.identity_public_key);
@@ -521,6 +559,7 @@ fn has_key(secret_hex: &str, algorithm: crate::IdentityAlgorithm) -> Result<impl
 
 /// Put the account of this device aside for one that was put aside earlier and that `opens` accepts.
 fn change_account(app_namespace: &str, opens: impl Fn(&KeystoreV1) -> bool) -> Result<bool, String> {
+    let _changing = Changing::begin();
     let changed = crate::storage::change_to_identity_aside_v1(&cfg(app_namespace), opens).map_err(|e| e.to_string())?;
     if changed {
         lock();

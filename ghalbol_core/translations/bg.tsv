@@ -345,6 +345,7 @@ msg_call_missed_voice	Пропуснато гласово обаждане
 msg_call_missed_video	Пропуснато видеообаждане
 msg_call_cancelled	{kind} · отменено
 msg_call_no_answer	{kind} · без отговор
+msg_call_no_sound	{kind} · без звук
 msg_call_declined	{kind} · отказано
 msg_call_duration	{kind} · {time}
 day_today	Днес
@@ -462,6 +463,8 @@ update_there	Готова е нова версия
 
 # ——— Call without a microphone ———
 call_not_heard	Другият човек не ви чува. Докоснете, за да разрешите микрофона.
+call_no_speaker	Не е намерен високоговорител.
+call_no_microphone	Не е намерен микрофон.
 
 # ——— Show only this chat ———
 only_chat	Покажи само този чат

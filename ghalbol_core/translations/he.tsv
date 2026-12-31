@@ -365,6 +365,7 @@ msg_call_missed_voice	שיחה קולית שלא נענתה
 msg_call_missed_video	שיחת וידאו שלא נענתה
 msg_call_cancelled	{kind} · בוטלה
 msg_call_no_answer	{kind} · אין מענה
+msg_call_no_sound	{kind} · ללא צליל
 msg_call_declined	{kind} · נדחתה
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	גרסה חדשה מוכנה
 
 # ——— Call without a microphone ———
 call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי לאפשר את המיקרופון.
+call_no_speaker	לא נמצא רמקול.
+call_no_microphone	לא נמצא מיקרופון.
 
 # ——— Show only this chat ———
 only_chat	הצג רק את הצ׳אט הזה

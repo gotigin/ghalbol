@@ -365,6 +365,7 @@ msg_call_missed_voice	Oku olu a zaghị
 msg_call_missed_video	Oku vidiyo a zaghị
 msg_call_cancelled	{kind} · a kagburu
 msg_call_no_answer	{kind} · enweghị azịza
+msg_call_no_sound	{kind} · enweghị ụda
 msg_call_declined	{kind} · a jụrụ
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Ụdị ọhụrụ adịla njikere
 
 # ——— Call without a microphone ———
 call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.
+call_no_speaker	Ahụghị ụda ekwentị ọ bụla.
+call_no_microphone	Ahụghị maikrofon ọ bụla.
 
 # ——— Show only this chat ———
 only_chat	Gosi naanị nkata a

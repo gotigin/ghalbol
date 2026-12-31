@@ -365,6 +365,7 @@ msg_call_missed_voice	Javobsiz ovozli qoʻngʻiroq
 msg_call_missed_video	Javobsiz video qoʻngʻiroq
 msg_call_cancelled	{kind} · bekor qilindi
 msg_call_no_answer	{kind} · javob yoʻq
+msg_call_no_sound	{kind} · ovozsiz
 msg_call_declined	{kind} · rad etildi
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Yangi versiya tayyor
 
 # ——— Call without a microphone ———
 call_not_heard	Suhbatdosh sizni eshitmayapti. Mikrofonga ruxsat berish uchun bosing.
+call_no_speaker	Karnay topilmadi.
+call_no_microphone	Mikrofon topilmadi.
 
 # ——— Show only this chat ———
 only_chat	Faqat shu chatni koʻrsatish

@@ -153,6 +153,7 @@ scripts/dev-two-window-proof.sh --call voice     # then a voice call; evidence i
 scripts/dev-two-window-proof.sh --call video     # voice plus each window's remote picture
 scripts/dev-two-window-proof.sh --call switch    # a voice call; each side turns its camera on, off and on
 scripts/dev-two-window-proof.sh --call unanswered # declined, no answer, other app closed: what A says
+scripts/dev-two-window-proof.sh --call nosound   # A calls without a sound device; one comes, goes and comes again
 ```
 
 `--call` runs only in the network namespace (it refuses host mode, and it refuses when the dev

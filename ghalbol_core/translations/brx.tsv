@@ -365,6 +365,7 @@ msg_call_missed_voice	मोनाखै भइस कल
 msg_call_missed_video	मोनाखै भिडिअ कल
 msg_call_cancelled	{kind} · केन्सेल जाबाय
 msg_call_no_answer	{kind} · फिननाय गैया
+msg_call_no_sound	{kind} · सोदोब गैया
 msg_call_declined	{kind} · नेवसिजाबाय
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	गोदान भार्सन थियारि जाबा�
 
 # ——— Call without a microphone ———
 call_not_heard	गुबुन सुबुंआ नोंथांखौ खोनानो हाया। माइक्रफननि गनायथि होनो थाखाय नारसिन।
+call_no_speaker	स्पिकार गैया।
+call_no_microphone	माइक्रफन गैया।
 
 # ——— Show only this chat ———
 only_chat	बे चेटफोरखौल' दिन्थि

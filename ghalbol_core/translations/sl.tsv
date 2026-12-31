@@ -365,6 +365,7 @@ msg_call_missed_voice	Zgrešen glasovni klic
 msg_call_missed_video	Zgrešen video klic
 msg_call_cancelled	{kind} · preklican
 msg_call_no_answer	{kind} · ni odgovora
+msg_call_no_sound	{kind} · brez zvoka
 msg_call_declined	{kind} · zavrnjen
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Nova različica je pripravljena
 
 # ——— Call without a microphone ———
 call_not_heard	Druga oseba vas ne sliši. Tapnite, da dovolite mikrofon.
+call_no_speaker	Zvočnika ni mogoče najti.
+call_no_microphone	Mikrofona ni mogoče najti.
 
 # ——— Show only this chat ———
 only_chat	Pokaži samo ta klepet

@@ -365,6 +365,7 @@ msg_call_missed_voice	Sejħa bil-vuċi mitlufa
 msg_call_missed_video	Sejħa bil-vidjo mitlufa
 msg_call_cancelled	{kind} · ikkanċellata
 msg_call_no_answer	{kind} · l-ebda risposta
+msg_call_no_sound	{kind} · l-ebda ħoss
 msg_call_declined	{kind} · irrifjutata
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Hemm verżjoni ġdida lesta
 
 # ——— Call without a microphone ———
 call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.
+call_no_speaker	Ma nstab l-ebda spiker.
+call_no_microphone	Ma nstab l-ebda mikrofonu.
 
 # ——— Show only this chat ———
 only_chat	Uri dan iċ-chat biss

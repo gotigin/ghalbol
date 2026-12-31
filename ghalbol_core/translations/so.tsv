@@ -365,6 +365,7 @@ msg_call_missed_voice	Wicitaan cod oo laga dhaafay
 msg_call_missed_video	Wicitaan muuqaal oo laga dhaafay
 msg_call_cancelled	{kind} · la joojiyay
 msg_call_no_answer	{kind} · jawaab ma jirto
+msg_call_no_sound	{kind} · cod la'aan
 msg_call_declined	{kind} · waa la diiday
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Nooc cusub ayaa diyaar ah
 
 # ——— Call without a microphone ———
 call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka.
+call_no_speaker	Sameecad lama helin.
+call_no_microphone	Makarafoon lama helin.
 
 # ——— Show only this chat ———
 only_chat	Muuji sheekadan oo keliya

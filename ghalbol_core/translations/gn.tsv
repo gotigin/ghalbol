@@ -365,6 +365,7 @@ msg_call_missed_voice	Ñe'ẽ ñehenói ojehupyty'ỹva
 msg_call_missed_video	Ta'ãngamýi ñehenói ojehupyty'ỹva
 msg_call_cancelled	{kind} · oñemboykéva
 msg_call_no_answer	{kind} · ndaipóri mbohovái
+msg_call_no_sound	{kind} · ñe'ẽpu'ỹ
 msg_call_declined	{kind} · oñemboyke
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Oĩma versión pyahu
 
 # ——— Call without a microphone ———
 call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.
+call_no_speaker	Ndaipóri ñe'ẽmbotuichaha.
+call_no_microphone	Ndaipóri ñe'ẽjokoha.
 
 # ——— Show only this chat ———
 only_chat	Ehechauka ko ñomongeta añoite

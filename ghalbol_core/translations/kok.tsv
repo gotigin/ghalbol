@@ -345,6 +345,7 @@ msg_call_missed_voice	चुकिल्लो व्हॉयस कॉल
 msg_call_missed_video	चुकिल्लो व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · जाप ना
+msg_call_no_sound	{kind} · आवाज ना
 msg_call_declined	{kind} · न्हयकारलो
 msg_call_duration	{kind} · {time}
 day_today	आयज
@@ -462,6 +463,8 @@ update_there	नवी आवृत्ती तयार आसा
 
 # ——— Call without a microphone ———
 call_not_heard	दुसऱ्या मनशाक तुमचें आयकूंक येना. मायक्रोफोनाक परवानगी दिवपाक दाबात.
+call_no_speaker	स्पीकर मेळूंक ना.
+call_no_microphone	मायक्रोफोन मेळूंक ना.
 
 # ——— Show only this chat ———
 only_chat	फकत हो चॅट दाखयात
