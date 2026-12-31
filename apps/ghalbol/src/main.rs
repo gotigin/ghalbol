@@ -541,8 +541,9 @@ pub struct App {
     #[rust]
     live_chat: LiveChat,
     /// Last status strip painted above the transcript (skip `chat_log.render` on poll).
+    /// Nothing means not known: an old line may still stand there and has to be painted over.
     #[rust]
-    painted_call_strip: String,
+    painted_call_strip: Option<String>,
 }
 
 impl AppMain for App {
