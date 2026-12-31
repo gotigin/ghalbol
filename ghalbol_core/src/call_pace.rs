@@ -7,6 +7,7 @@
 //! by sending less for several round trips. On a long way that is a picture that stands still.
 
 use std::any::Any;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -27,7 +28,10 @@ const MIN_WINDOW: u64 = 32 * 1024;
 
 /// The present speed, shared by the video session and the connection.
 #[derive(Debug)]
-pub(crate) struct Pace(Mutex<Speed>);
+pub(crate) struct Pace {
+    speed: Mutex<Speed>,
+    confirmed: AtomicU64,
+}
 
 #[derive(Clone, Copy, Debug)]
 struct Speed {
@@ -38,7 +42,10 @@ struct Speed {
 
 impl Default for Pace {
     fn default() -> Self {
-        Self(Mutex::new(Speed { bps: START_BPS, before: START_BPS, since: Instant::now() }))
+        Self {
+            speed: Mutex::new(Speed { bps: START_BPS, before: START_BPS, since: Instant::now() }),
+            confirmed: AtomicU64::new(0),
+        }
     }
 }
 
@@ -53,7 +60,7 @@ impl Pace {
             None => rate.saturating_mul(4),
         };
         let rate = rate.max(SLOWEST_BPS);
-        let mut speed = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        let mut speed = self.speed.lock().unwrap_or_else(|e| e.into_inner());
         if speed.bps != rate {
             *speed = Speed { bps: rate, before: speed.bps, since: Instant::now() };
         }
@@ -61,12 +68,18 @@ impl Pace {
 
     /// Bytes that may be on the way at once.
     fn held(&self, on_the_way: Duration, now: Instant) -> u64 {
-        let speed = *self.0.lock().unwrap_or_else(|e| e.into_inner());
+        let speed = *self.speed.lock().unwrap_or_else(|e| e.into_inner());
         let bytes = |bps: u32, time: Duration| f64::from(bps) / 8.0 * time.as_secs_f64();
         // What left faster is still on the way for a while. The pictures after it must not wait.
         let faster = on_the_way.saturating_sub(now.saturating_duration_since(speed.since));
         let more = bytes(speed.before.saturating_sub(speed.bps), faster);
         ((bytes(speed.bps, on_the_way) + more) * SPREAD) as u64
+    }
+
+    /// How many of our packets the other side has confirmed. The number of confirmations that came in
+    /// says less: QUIC repeats them while nothing of ours arrives.
+    pub(crate) fn confirmed(&self) -> u64 {
+        self.confirmed.load(Ordering::Relaxed)
     }
 
     /// The one that this connection follows. `None`: it was not made for a call.
@@ -103,6 +116,7 @@ impl Paced {
 impl Controller for Paced {
     fn on_ack(&mut self, now: Instant, sent: Instant, _bytes: u64, _app_limited: bool, rtt: &RttEstimator) {
         self.heard = now;
+        self.pace.confirmed.fetch_add(1, Ordering::Relaxed);
         // The average follows a longer way only after a while.
         self.rtt = rtt.get().max(now.saturating_duration_since(sent));
     }

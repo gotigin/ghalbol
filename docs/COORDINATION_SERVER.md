@@ -200,9 +200,10 @@ allowance, and the last one begins when both ways together have used it up:
 | Global unpaired pending | 4096 | fixed |
 | HTTP JSON body | 64 KiB | fixed |
 | In-flight HTTP | 512 | fixed |
+| Open questions for calls (`/v1/bridge/pending`) | 16,384 | fixed; not counted in the row above |
 | Stored peers (SQLite) | 50 000 distinct rows | fixed |
 
-The per-identity cap counts each bridge **once**, whether it is still pending or already active, and it applies to both caller and callee. Check-and-insert is one critical section. A new `POST /v1/bridge/request` for the same caller→callee (or same `call_id`) **replaces** an unpaired pending entry and any half-open socket so WSS retries are not blocked. When that pending TTL passes, the half-open socket is closed. A second connect for a role that is already attached is rejected. SIGINT/SIGTERM stops accepting and closes bridge sockets; a stuck connection is aborted after about 8 seconds.
+The per-identity cap counts each bridge **once**, whether it is still pending or already active. It counts for the caller, and for the callee once they joined. Of the offers to one person the newest 32 are kept. Check-and-insert is one critical section. A new `POST /v1/bridge/request` for the same caller→callee (or same `call_id`) **replaces** an unpaired pending entry and any half-open socket so WSS retries are not blocked. When that pending TTL passes, the half-open socket is closed. A second connect for a role that is already attached is rejected. SIGINT/SIGTERM stops accepting and closes bridge sockets; a stuck connection is aborted after about 8 seconds.
 
 ---
 

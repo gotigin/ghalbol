@@ -35,13 +35,13 @@ fn append_outbound_attachment_transcript(
     message_id: &str,
     file: &crate::attach_v1::AttachmentInner,
     local_path: &str,
-) -> i64 {
+) -> Result<i64, String> {
     let Some(ns) = active_app_namespace() else {
-        return now_ms();
+        return Ok(now_ms());
     };
     let conv_key = recipient.trim().to_string();
     if !is_valid_public_key_hex(&conv_key) {
-        return now_ms();
+        return Ok(now_ms());
     }
     let created_at_ms =
         existing_outbound_created_at_ms(&conv_key, message_id).unwrap_or_else(now_ms);
@@ -69,7 +69,8 @@ fn append_outbound_attachment_transcript(
         size_bytes: Some(file.size_plaintext),
         local_path: Some(local_path.to_string()),
     };
-    let _ = crate::dm_transcript_store::append_if_new(&ns, &conv_key, line);
+    crate::dm_transcript_store::append_if_new(&ns, &conv_key, line)
+        .map_err(|e| crate::delivery_runtime::not_saved(&e.to_string()))?;
     let _ = crate::contacts_v1::record_thread_message_preview(
         &ns,
         &conv_key,
@@ -77,7 +78,7 @@ fn append_outbound_attachment_transcript(
         false,
         Some(created_at_ms),
     );
-    created_at_ms
+    Ok(created_at_ms)
 }
 
 fn enqueue_send_text_dm(
@@ -192,13 +193,16 @@ fn enqueue_send_voice_dm(
         }
     }
     if let Some(ns) = active_app_namespace() {
-        crate::delivery_runtime::append_outbound_voice_transcript(
+        let saved = crate::delivery_runtime::append_outbound_voice_transcript(
             &ns,
             &recipient_trim,
             &message_id,
             duration_ms,
             &opus_blob,
         );
+        if let Err(e) = saved {
+            return json_err(crate::delivery_runtime::not_saved(&e));
+        }
     }
     let out_tx = {
         let g = match p2p_mx().lock() {
@@ -419,7 +423,10 @@ pub fn p2p_send_text_dm(recipient: &str, text: &str, about: Option<&crate::chat_
     }
     if let Some(ns) = active_app_namespace() {
         // The row keeps the signature, and the frame builder reads from it what the text is about.
-        crate::delivery_runtime::append_outbound_transcript(&ns, recipient, &message_id, text, about);
+        let saved = crate::delivery_runtime::append_outbound_transcript(&ns, recipient, &message_id, text, about);
+        if let Err(e) = saved {
+            return json_err(crate::delivery_runtime::not_saved(&e));
+        }
     }
     enqueue_send_text_dm(message_id, recipient.to_string(), text.to_string(), false)
 }
@@ -488,12 +495,16 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
             Ok(None) => {}
             Ok(Some(offer)) => {
                 let offer = offer.with_caption(caption);
-                let written_at_ms = append_outbound_attachment_transcript(
+                let written = append_outbound_attachment_transcript(
                     recipient,
                     &message_id,
                     &offer,
                     file_path,
                 );
+                let written_at_ms = match written {
+                    Ok(at) => at,
+                    Err(e) => return json_err(e),
+                };
                 let result = crate::delivery_runtime::delivery_send_attachment(
                     recipient,
                     offer,
@@ -517,12 +528,16 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
         Ok(inner) => {
             let inner = inner.with_caption(caption);
             let preview = crate::attach_v1::attachment_line(&inner.file_name, &inner.caption);
-            let written_at_ms = append_outbound_attachment_transcript(
+            let written = append_outbound_attachment_transcript(
                 recipient,
                 &message_id,
                 &inner,
                 file_path,
             );
+            let written_at_ms = match written {
+                Ok(at) => at,
+                Err(e) => return json_err(e),
+            };
             let offer_json = match inner.to_json_value() {
                 Ok(v) => v,
                 Err(e) => return json_err(e),
@@ -592,7 +607,9 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
                 &staged.sha256_plaintext,
             )
             .with_caption(caption);
-            append_outbound_attachment_transcript(recipient, &message_id, &shown, file_path);
+            if let Err(e) = append_outbound_attachment_transcript(recipient, &message_id, &shown, file_path) {
+                return json_err(e);
+            }
             let mut offer_json = staged.offer_json;
             if !caption.is_empty() {
                 offer_json["caption"] = serde_json::json!(caption);

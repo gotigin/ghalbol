@@ -307,9 +307,13 @@ impl BridgeRegistry {
     ) -> Vec<BridgePendingItem> {
         self.purge_expired().await;
         let g = self.inner.lock().await;
-        g.pending
+        let mut offers: Vec<_> = g.pending
             .values()
             .filter(|b| same_party(&b.callee_wire, callee))
+            .collect();
+        offers.sort_by_key(|b| std::cmp::Reverse(b.expires));
+        offers
+            .into_iter()
             .take(MAX_BRIDGE_PENDING_RESPONSE)
             .map(|b| BridgePendingItem {
                 bridge_id: b.bridge_id.clone(),
@@ -352,6 +356,7 @@ impl BridgeRegistry {
         let mut g = self.inner.lock().await;
         purge_locked(&mut g);
         drop_replaceable_locked(&mut g, caller, callee, call_id);
+        make_room_for_offer_locked(&mut g, callee);
         if count_locked(&g, caller) >= self.max_per_peer
             || count_locked(&g, callee) >= self.max_per_peer
         {
@@ -402,24 +407,48 @@ fn active_admit_allowed(g: &BridgeInner, bridge_id: &str) -> bool {
     g.active.contains_key(bridge_id) || g.active.len() < MAX_TOTAL_ACTIVE_BRIDGES
 }
 
+/// The bridges `wire` takes part in. An offer counts for whoever made it, and for the other side
+/// only once that side has joined.
 fn count_locked(g: &BridgeInner, wire: &str) -> usize {
-    let mut ids = std::collections::HashSet::new();
+    let mut ids = HashSet::new();
     for (id, bridge) in &g.pending {
-        if same_party(&bridge.caller_wire, wire) || same_party(&bridge.callee_wire, wire) {
-            ids.insert(id.clone());
+        if same_party(&bridge.caller_wire, wire) {
+            ids.insert(id);
         }
     }
     for (id, bridge) in &g.active {
-        if same_party(&bridge.caller_wire, wire) || same_party(&bridge.callee_wire, wire) {
-            ids.insert(id.clone());
+        let joined = bridge.was_paired || bridge.callee_tx.is_some();
+        if same_party(&bridge.caller_wire, wire) || (joined && same_party(&bridge.callee_wire, wire)) {
+            ids.insert(id);
         }
     }
     for (id, bridge) in &g.elsewhere {
         if same_party(&bridge.caller_wire, wire) || same_party(&bridge.callee_wire, wire) {
-            ids.insert(id.clone());
+            ids.insert(id);
         }
     }
     ids.len()
+}
+
+/// Keep the open offers to one person few enough for one answer: the oldest makes room.
+fn make_room_for_offer_locked(g: &mut BridgeInner, callee: &str) {
+    let mut open: Vec<(Instant, String)> = g
+        .pending
+        .iter()
+        .filter(|(id, b)| {
+            same_party(&b.callee_wire, callee)
+                && g.active.get(*id).is_none_or(|a| !a.was_paired && a.callee_tx.is_none())
+        })
+        .map(|(id, b)| (b.expires, id.clone()))
+        .collect();
+    open.sort();
+    let too_many = (open.len() + 1).saturating_sub(MAX_BRIDGE_PENDING_RESPONSE);
+    for (_, id) in open.into_iter().take(too_many) {
+        g.pending.remove(&id);
+        if let Some(active) = g.active.remove(&id) {
+            active.notify.notify_waiters();
+        }
+    }
 }
 
 /// A bridge on another server counts as ended when that server says nothing for this long.
@@ -1146,8 +1175,7 @@ mod tests {
         assert_eq!(reg.count_for_peer("aa").await, 2);
         reg.purge_expired().await;
         assert_eq!(reg.count_for_peer("aa").await, 1);
-        assert_eq!(reg.count_for_peer("bb").await, 1);
-        assert_eq!(reg.count_for_peer("cc").await, 0);
+        assert_eq!(reg.count_for_peer("bb").await, 0, "only offered to them");
     }
 
     #[tokio::test]
@@ -1375,26 +1403,6 @@ mod tests {
         ));
     }
 
-    #[tokio::test]
-    async fn callee_pending_poll_respects_response_cap() {
-        let reg = registry_for_test(128, 90);
-        for i in 0..48u8 {
-            reg.admit(&format!("caller-{i}"), "victim", &format!("cap-{i}"))
-                .await
-                .unwrap();
-        }
-        let g = reg.inner.lock().await;
-        let w = "victim".to_ascii_lowercase();
-        let listed: Vec<_> = g
-            .pending
-            .values()
-            .filter(|b| b.callee_wire.to_ascii_lowercase() == w)
-            .take(MAX_BRIDGE_PENDING_RESPONSE)
-            .collect();
-        assert_eq!(listed.len(), MAX_BRIDGE_PENDING_RESPONSE);
-        assert!(g.pending.len() >= 48);
-    }
-
     #[tokio::test(start_paused = true)]
     async fn a_full_queue_makes_the_sender_wait() {
         let (tx, mut rx) = tokio::sync::mpsc::channel(1);
@@ -1408,6 +1416,24 @@ mod tests {
         assert_eq!(rx.recv().await, Some(Message::Binary(Bytes::from_static(&[1]))));
         assert!(waiting.await.unwrap());
         assert!(!forward_to_peer(&tx, Bytes::from_static(&[3])).await, "nothing taken for too long");
+    }
+
+    #[tokio::test]
+    async fn offers_count_for_the_caller_and_the_newest_always_gets_through() {
+        let reg = registry_for_test(4, 90);
+        for i in 0..100 {
+            reg.admit(&format!("caller{i}"), "callee", &format!("c{i}")).await.unwrap();
+        }
+        assert_eq!(reg.count_for_peer("callee").await, 0);
+        reg.admit("callee", "friend", "out").await.expect("can still call");
+        let (newest, _) = reg.admit("friend", "callee", "in").await.expect("can still be called");
+        let offers = reg.offers_for("callee", &ServerConfig::default()).await;
+        assert_eq!(offers.len(), MAX_BRIDGE_PENDING_RESPONSE);
+        assert_eq!(offers[0].bridge_id, newest);
+        for i in 0..4 {
+            reg.admit("busy", &format!("p{i}"), &format!("b{i}")).await.unwrap();
+        }
+        assert!(reg.admit("busy", "p9", "b9").await.is_err());
     }
 
     #[tokio::test]

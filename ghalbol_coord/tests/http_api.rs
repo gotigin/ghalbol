@@ -817,3 +817,25 @@ async fn bridge_request_rejects_control_character_call_id() {
     let v = json_body(resp).await;
     assert!(v["error"].as_str().unwrap().contains("call_id"));
 }
+
+/// Every app that is online keeps a question for calls open. However many there are, others must
+/// still be able to sign in.
+#[tokio::test]
+async fn waiting_apps_leave_room_for_everybody_else() {
+    let app = ghalbol_coord::app(Arc::new(AppState::open_in_memory(ServerConfig::default()).unwrap()));
+    let (sk, pk) = secp_identity(43);
+    let mut open = tokio::task::JoinSet::new();
+    let mut token = String::new();
+    for i in 0..ghalbol_coord::MAX_INFLIGHT_REQUESTS + 40 {
+        // One person may ask 40 times in 10 seconds.
+        if i % 40 == 0 {
+            let (sk, pk) = secp_identity(100 + (i / 40) as u8);
+            token = sign_in(&app, &sk, &pk).await;
+        }
+        let (app, token) = (app.clone(), token.clone());
+        open.spawn(async move { with_session(&app, "GET", "/v1/bridge/pending?wait=20", &token, None).await });
+    }
+    tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+    assert!(open.try_join_next().is_none(), "the questions are open");
+    assert_eq!(open_session(&app, &sk, &pk).await.status(), StatusCode::OK);
+}

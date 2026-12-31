@@ -547,6 +547,13 @@ impl SessionState {
         false
     }
 
+    /// It could not be saved, so it counts as new when it is sent again.
+    pub fn forget_seen_inbound(&self, id: &str) {
+        if let Ok(mut g) = self.seen_inbound_ids.write() {
+            g.remove(id);
+        }
+    }
+
     pub fn emit_chat_ready_once(&self, peer: &SessionPeer) -> bool {
         self.chat_ready_emitted
             .write()
