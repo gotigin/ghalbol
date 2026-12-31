@@ -101,6 +101,8 @@ pub(crate) fn hide_addresses(message: &str) -> String {
         let ip = token
             .parse::<IpAddr>()
             .or_else(|_| token.parse::<SocketAddr>().map(|a| a.ip()))
+            // A full IPv6 address with a port behind it, without brackets.
+            .or_else(|_| token.rsplit_once(':').map_or("", |(ip, _)| ip).parse::<IpAddr>())
             .ok()?;
         let own = ip.is_loopback() || ip.is_unspecified();
         (!own).then(|| format!("<address>{}", &run[token.len()..]))
@@ -227,6 +229,7 @@ mod tests {
             hide_addresses("to 203.0.113.7:4433, [2001:db8::7]:4433 and 192.168.1.4."),
             "to <address>, [<address>]:4433 and <address>."
         );
+        assert_eq!(hide_addresses("dial 2001:db8:1:2:3:4:5:6:4433 peer"), "dial <address> peer");
         let kept = "at 12:30:45 v1.2.3 on 127.0.0.1:8765, 3 éa";
         assert_eq!(hide_addresses(kept), kept);
     }

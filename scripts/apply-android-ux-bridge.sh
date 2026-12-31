@@ -62,7 +62,7 @@ OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_s
   keyboard_room_without_field aab_resource_numbers android_window_made_anew android_display_size
   android_file_answer_kept android_rest_out_of_sight arm32_no_gap_in_draw_vars packed_fonts)
 # Also patches of every platform, in a file that is made anew here.
-OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole)
+OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole read_only_text_menu)
 # apply-makepad-web-patches.sh patches the files of these as well.
 SHARED_PATCHES=(android_slug_msdf_first_paint)
 for name in "${MAKEPAD_TEXT_PATCHES[@]}"; do

@@ -1,0 +1,207 @@
+--- a/platform/src/cx_api.rs
++++ b/platform/src/cx_api.rs
+@@ -355,6 +355,7 @@ pub enum CxOsOp {
+     UpdateMacosMenu(MacosMenu),
+     ShowClipboardActions {
+         has_selection: bool,
++        can_edit: bool,
+         rect: Rect,
+         keyboard_shift: f64,
+     },
+@@ -1463,8 +1464,20 @@ pub fn set_window_dpi_override(&mut self, window_id: WindowId, dpi_override: Opt
+     /// the text selection from Rust directly. The `has_selection` parameter is only
+     /// used to determine which menu items to show, not for the operations themselves.
+     pub fn show_clipboard_actions(&mut self, has_selection: bool, rect: Rect, keyboard_shift: f64) {
++        self.show_clipboard_actions_for(has_selection, true, rect, keyboard_shift);
++    }
++
++    /// Text that is only read (`can_edit` false) offers neither cut nor paste.
++    pub fn show_clipboard_actions_for(
++        &mut self,
++        has_selection: bool,
++        can_edit: bool,
++        rect: Rect,
++        keyboard_shift: f64,
++    ) {
+         self.platform_ops.push_back(CxOsOp::ShowClipboardActions {
+             has_selection,
++            can_edit,
+             rect,
+             keyboard_shift,
+         });
+--- a/platform/src/os/apple/ios/ios.rs
++++ b/platform/src/os/apple/ios/ios.rs
+@@ -1226,6 +1226,7 @@ fn handle_platform_ops(&mut self, metal_cx: &MetalCx) {
+                 }
+                 CxOsOp::ShowClipboardActions {
+                     has_selection,
++                    can_edit,
+                     rect,
+                     keyboard_shift,
+                 } => {
+@@ -1233,7 +1234,7 @@ fn handle_platform_ops(&mut self, metal_cx: &MetalCx) {
+                     let window = &self.windows[window_id];
+                     let rect = window.layout_rect_to_native_points(rect);
+                     let keyboard_shift = window.layout_points_to_native_points(keyboard_shift);
+-                    IosApp::show_clipboard_actions(has_selection, rect, keyboard_shift);
++                    IosApp::show_clipboard_actions(has_selection, can_edit, rect, keyboard_shift);
+                 }
+                 CxOsOp::HideClipboardActions => {
+                     IosApp::hide_clipboard_actions();
+--- a/platform/src/os/apple/ios/ios_app.rs
++++ b/platform/src/os/apple/ios/ios_app.rs
+@@ -1431,7 +1431,7 @@ pub fn paste_from_clipboard(&self) -> String {
+         }
+     }
+ 
+-    pub fn show_clipboard_actions(has_selection: bool, rect: Rect, _keyboard_shift: f64) {
++    pub fn show_clipboard_actions(has_selection: bool, can_edit: bool, rect: Rect, _keyboard_shift: f64) {
+         // Extract what we need from IosApp first, then do ObjC calls AFTER the borrow ends
+         // This avoids re-entrant borrow panics when UIKit triggers keyboard notifications
+         let views = IOS_APP
+@@ -1454,6 +1454,7 @@ pub fn show_clipboard_actions(has_selection: bool, rect: Rect, _keyboard_shift:
+             // Store selection state in the view for canPerformAction filtering
+             let has_sel: BOOL = if has_selection { YES } else { NO };
+             (*mtk_view).set_ivar::<BOOL>("has_selection", has_sel);
++            (*mtk_view).set_ivar::<BOOL>("can_edit", if can_edit { YES } else { NO });
+ 
+             // Store the menu rect in the view for the delegate's targetRectForConfiguration
+             (*mtk_view).set_ivar::<f64>("menu_rect_x", rect.pos.x);
+--- a/platform/src/os/apple/ios/ios_delegates.rs
++++ b/platform/src/os/apple/ios/ios_delegates.rs
+@@ -465,6 +465,7 @@ pub fn define_mtk_view() -> *const Class {
+ 
+     // Add instance variables for clipboard menu state
+     decl.add_ivar::<BOOL>("has_selection");
++    decl.add_ivar::<BOOL>("can_edit");
+     decl.add_ivar::<f64>("menu_rect_x");
+     decl.add_ivar::<f64>("menu_rect_y");
+     decl.add_ivar::<f64>("menu_rect_width");
+@@ -490,6 +491,12 @@ extern "C" fn input_view(_: &Object, _: Sel) -> ObjcId {
+     extern "C" fn can_perform_action(this: &Object, _: Sel, action: Sel, _sender: ObjcId) -> BOOL {
+         unsafe {
+             let has_selection: BOOL = *this.get_ivar("has_selection");
++            let can_edit: BOOL = *this.get_ivar("can_edit");
++
++            // Text that is only read
++            if can_edit == NO && (action == sel!(cut:) || action == sel!(paste:)) {
++                return NO;
++            }
+ 
+             // Copy and Cut require a selection
+             if action == sel!(copy:) || action == sel!(cut:) {
+--- a/platform/src/os/linux/android/android.rs
++++ b/platform/src/os/linux/android/android.rs
+@@ -2570,12 +2570,14 @@ fn handle_platform_ops(&mut self) -> EventFlow {
+                 CxOsOp::AccessibilityUpdate(_) => {}
+                 CxOsOp::ShowClipboardActions {
+                     has_selection,
++                    can_edit,
+                     rect,
+                     keyboard_shift,
+                 } => unsafe {
+                     let dpi_factor = self.windows[CxWindowPool::id_zero()].effective_dpi_factor();
+                     android_jni::to_java_show_clipboard_actions(
+                         has_selection,
++                        can_edit,
+                         rect,
+                         keyboard_shift,
+                         dpi_factor,
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -1572,6 +1572,7 @@ pub unsafe fn to_java_paste_from_clipboard() -> String {
+ 
+ pub unsafe fn to_java_show_clipboard_actions(
+     has_selection: bool,
++    can_edit: bool,
+     rect: crate::makepad_math::Rect,
+     keyboard_shift: f64,
+     dpi_factor: f64,
+@@ -1587,8 +1588,9 @@ pub unsafe fn to_java_show_clipboard_actions(
+         env,
+         get_activity(),
+         "showClipboardActions",
+-        "(ZIIIII)V",
++        "(ZZIIIII)V",
+         has_selection as jni_sys::jboolean as std::ffi::c_uint,
++        can_edit as jni_sys::jboolean as std::ffi::c_uint,
+         left,
+         top,
+         right,
+--- a/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
++++ b/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
+@@ -1038,6 +1038,7 @@ public class MakepadActivity
+     // clipboard actions (ActionMode for copy/paste/cut)
+     private ActionMode mActionMode;
+     private boolean mHasSelection = false;
++    private boolean mCanEdit = true;
+     private int[] mSelectionBounds = new int[4]; // left, top, right, bottom
+     private int mKeyboardShift = 0; // keyboard shift amount from Rust
+ 
+@@ -2241,11 +2242,12 @@ public class MakepadActivity
+         return applicationInfo.icon;
+     }
+ 
+-    public void showClipboardActions(final boolean hasSelection, final int left, final int top, final int right, final int bottom, final int keyboardShift) {
++    public void showClipboardActions(final boolean hasSelection, final boolean canEdit, final int left, final int top, final int right, final int bottom, final int keyboardShift) {
+         runOnUiThread(new Runnable() {
+             @Override
+             public void run() {
+                 mHasSelection = hasSelection;
++                mCanEdit = canEdit;
+                 mSelectionBounds[0] = left;
+                 mSelectionBounds[1] = top;
+                 mSelectionBounds[2] = right;
+@@ -2364,8 +2366,8 @@ public class MakepadActivity
+         MenuItem pasteItem = menu.findItem(android.R.id.paste);
+ 
+         if (copyItem != null) copyItem.setVisible(hasSelection);
+-        if (cutItem != null) cutItem.setVisible(hasSelection);
+-        if (pasteItem != null) pasteItem.setVisible(hasClipboard);
++        if (cutItem != null) cutItem.setVisible(hasSelection && mCanEdit);
++        if (pasteItem != null) pasteItem.setVisible(hasClipboard && mCanEdit);
+ 
+         return true;
+     }
+--- a/widgets/src/text_input.rs
++++ b/widgets/src/text_input.rs
+@@ -2641,7 +2641,7 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+                 {
+                     let has_selection = !self.selected_text().is_empty();
+                     let selection_rect = self.get_selection_rect(cx);
+-                    cx.show_clipboard_actions(has_selection, selection_rect, cx.keyboard_shift);
++                    cx.show_clipboard_actions_for(has_selection, !self.is_read_only, selection_rect, cx.keyboard_shift);
+                 }
+             }
+             Hit::FingerDown(FingerDownEvent {
+@@ -2683,8 +2683,9 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+                         if device.is_touch() {
+                             let has_selection = !self.selected_text().is_empty();
+                             let selection_rect = self.get_selection_rect(cx);
+-                            cx.show_clipboard_actions(
++                            cx.show_clipboard_actions_for(
+                                 has_selection,
++                                !self.is_read_only,
+                                 selection_rect,
+                                 cx.keyboard_shift,
+                             );
+@@ -2695,8 +2696,9 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+                         if device.is_touch() {
+                             let has_selection = !self.selected_text().is_empty();
+                             let selection_rect = self.get_selection_rect(cx);
+-                            cx.show_clipboard_actions(
++                            cx.show_clipboard_actions_for(
+                                 has_selection,
++                                !self.is_read_only,
+                                 selection_rect,
+                                 cx.keyboard_shift,
+                             );
+@@ -2750,7 +2752,7 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+                 if lp.device.is_touch() {
+                     let has_selection = !self.selected_text().is_empty();
+                     let selection_rect = self.get_selection_rect(cx);
+-                    cx.show_clipboard_actions(has_selection, selection_rect, cx.keyboard_shift);
++                    cx.show_clipboard_actions_for(has_selection, !self.is_read_only, selection_rect, cx.keyboard_shift);
+                 }
+ 
+                 // Skip next move to prevent selection change when finger lifts

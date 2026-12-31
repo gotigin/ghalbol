@@ -119,6 +119,7 @@ impl App {
         let text = self.composed(cx);
         self.letter.sending = true;
         field.set_is_read_only(cx, true);
+        Self::close_keyboard(cx);
         self.ui.button(cx, ids!(sheet_action)).set_text(cx, &format!("{}…", i18n::tr("send")));
         bg_jobs::send_letter(self.namespace.clone(), text);
     }
