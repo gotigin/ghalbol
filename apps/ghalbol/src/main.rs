@@ -366,6 +366,9 @@ pub struct App {
     #[cfg(target_os = "android")]
     #[rust]
     asked_where: bool,
+    /// Unlock screen: an account was just deleted, and this is the one that was put aside for it.
+    #[rust]
+    old_is_back: bool,
     /// Unlock screen: "Other account on this device" was tapped.
     #[rust]
     other_account: bool,
@@ -719,6 +722,7 @@ impl App {
                 // The data directory is known only now.
                 ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
             }
+            host::use_put_aside_at_start(&self.namespace);
             // After the Android context: the choice is read from the data directory,
             // and the language also writes the restart notice's words for the Java receiver.
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);

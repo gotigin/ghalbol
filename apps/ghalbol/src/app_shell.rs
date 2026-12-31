@@ -161,6 +161,8 @@ impl App {
             i18n::tr("hint_import_key")
         } else if copy {
             self.copy_found_text()
+        } else if exists && self.old_is_back {
+            i18n::tr("fresh_body")
         } else if exists && host::password_change_untold(&self.namespace) {
             format!("{}\n\n{}", i18n::tr("msg_password_changed"), i18n::tr("hint_unlock"))
         } else {
@@ -1046,6 +1048,7 @@ impl App {
     pub(crate) fn clear_unlock_fields(&mut self, cx: &mut Cx) {
         self.accounts.clear();
         self.other_account = false;
+        self.old_is_back = false;
         self.password.clear();
         self.secret.clear();
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
