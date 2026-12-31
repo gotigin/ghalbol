@@ -125,6 +125,9 @@ out_of_chat() {
   [[ -n "$y" ]] && phone "$1" at "$((x - 76))" "$y"
 }
 
+# letters <A|B>: how often typing has reached the app
+letters() { grep -c "typing: .*letters" "$OUT/app-$1.err.log" || true; }
+
 # fill <A|B> <words in the empty field> <text>
 fill() {
   must "$1: field \"$2\"" phone "$1" click 60 "$2"
@@ -135,8 +138,18 @@ fill() {
     sleep 2
   done
   sleep 2
+  local before now=0
+  before="$(letters "$1")"
   phone "$1" type "$3"
-  sleep 3
+  # On a busy Mac letters reach the app up to a minute later. The next tap would come before them.
+  for _ in $(seq 1 60); do
+    now="$(letters "$1")"
+    # Each one is a key and a letter.
+    ((now - before >= 2 * ${#3})) && break
+    sleep 2
+  done
+  sleep 1
+  say "$1: \"$2\" got $((now - before)) letters"
 }
 
 account() { # <A|B>
@@ -233,6 +246,19 @@ for name in A B; do
     picture "$name" "9-$page"
   done
 done
+# Pages behind these, in one of the two.
+page() { # <tab> <words of the button> <words on the page> <picture>
+  phone B click 30 "$1" >/dev/null 2>&1
+  may "B: $2" phone B click 30 "$2" || return
+  may "B: page $3" phone B wait 30 "$3"
+  picture B "9-$4"
+  phone B click 20 "Back" >/dev/null 2>&1
+}
+page Contacts "Add contact" "Back" add-contact
+page Contacts "Blocked contacts" "Back" blocked
+page Settings "Getting your account back" "Back" account-back
+page Chats "New chat" "Back" new-chat
+page Chats "Scan" "Back" scan
 for name in A B; do
   running "$name" && good "$name: still runs" || bad "$name: has ended"
 done

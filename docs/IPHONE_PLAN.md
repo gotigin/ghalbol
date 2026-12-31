@@ -36,6 +36,10 @@ On a slow page a short tap counted as a long one, so a field got no keyboard: a 
 - Pictures are in the artifact, and in the log as lines `picture <name> <base64 of a JPEG>`.
 - On a Mac: `./scripts/build_ios_app.sh --dev --simulator`, `cargo build -p ghalbol_coord -p ghalbol_delivery`, then `./scripts/ios/check-app.sh "dist/ios/GhalBol Dev.app" out`.
 
+**Red runs**
+
+The iPhone test stops at the first problem, so it has been red in every run so far; most reds were the test's or the slow Mac's fault. Collect changes and push once for each test. "Run workflow" by hand is only there once the file is on the main branch.
+
 **The next three steps**
 
 1. **The wake-up through Apple:** written for the app and the message server ([below](#the-wake-up-through-apple)). The test sends a signal for a message with `simctl push`. Signals for calls can't be played in the simulator.
