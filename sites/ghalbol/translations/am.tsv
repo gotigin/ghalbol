@@ -31,13 +31,15 @@ feat_id_body	እያንዳንዱ ጭነት የአካባቢ ምስጠራዊ ማን
 cta_google_play	Google Play
 cta_linux_dl	የ Linux ማውረድ
 cta_android_dl	የ Android ማውረድ
+cta_mac_dl	የ Mac ማውረድ
+cta_app_store	App Store
 invite_eyebrow	GhalBol · ግብዣዎች
 invite_band_title	አንድ ጊዜ ይቃኙ። በመስመር ላይ ሲሆኑ ይገናኙ።
 invite_step1	የእርስዎን https://ghalbol.com/connect/… አገናኝ ወይም QR ከ GhalBol ግብዣ ያጋሩ።
 invite_step2	በ GhalBol ውስጥ ይከፍቱታል (ወይም መጀመሪያ ከ Play / Windows/Linux ይጭናሉ)።
 invite_step3	ሁለቱም ሲደርሱ ውይይት እና ጥሪዎች ይገናኛሉ።
 plat_eyebrow	GhalBol · መድረኮች
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	GhalBolን ከ Play ይጫኑ። የተረጋገጡ App Links ግብዣዎችን በሚቻልበት ጊዜ ቀጥታ ወደ መተግበሪያው ይከፍታሉ።
 cta_open_play	Play Store ክፈት
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	የልቀት ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ) ወይም በቦታው ለመሞከር ./run.sh።
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	ስሞች
 names_title	የንግድ ምልክት፣ ኩባንያ፣ ብራንድ
 names_body	Gotigin የንግድ ምልክት ነው (ቴክኖሎጂ ግኝትን የሚገናኝበት ቦታ)። GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ኩባንያው ነው። GhalBol የመገናኛ ምርቶች ብራንድ ነው። ይህ ጣቢያ ghalbol.com ነው። መልእክተኛው ዛሬ የሚወጣው ነው። የጥቅል ስሞች እና ጎራው ghalbol ሆነው ይቀራሉ — አንድ ቃል።
@@ -53,6 +57,7 @@ linux_title	ለ Linux GhalBol
 linux_lead	የ x86_64 ምርት ጥቅል። ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ፣ በ ~/.local ውስጥ) ወይም በቦታው ለመሞከር ./run.sh ያሂዱ።
 android_title	ለ Android GhalBol
 android_lead	Google Play ለሌላቸው ስልኮች። የወረደውን ፋይል ይክፈቱ፣ Android ከጠየቀ መጫኑን ይፍቀዱ። ከዚህ ወይም ከGoogle Play የሚመጡ ዝማኔዎች መለያዎንና ውይይቶችዎን ይጠብቃሉ።
+mac_title	ለ Mac GhalBol
 linux_download	የ Linux ጥቅል ያውርዱ
 invite_kicker	ግብዣ
 invite_h1	በ GhalBol ይቀላቀሉ

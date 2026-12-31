@@ -31,13 +31,15 @@ feat_id_body	Hver installation skaber en lokal kryptografisk identitet. Inviter 
 cta_google_play	Google Play
 cta_linux_dl	Linux-hentning
 cta_android_dl	Android-hentning
+cta_mac_dl	Mac-hentning
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Invitationer
 invite_band_title	Skan én gang. Forbind, når du er online.
 invite_step1	Del dit link https://ghalbol.com/connect/… eller QR fra Inviter i GhalBol.
 invite_step2	Den anden åbner det i GhalBol (eller installerer først fra Play eller Windows/Linux).
 invite_step3	Når begge kan nås, forbindes chat og opkald.
 plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Installer GhalBol fra Play. Bekræftede App Links åbner invitationer direkte i appen, når det kan lade sig gøre.
 cta_open_play	Åbn Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Pak udgivelsesarkivet ud, derefter ./install.sh (pr. bruger) eller ./run.sh for at prøve på stedet.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Navne
 names_title	Varemærke, virksomhed, mærke
 names_body	Gotigin er varemærket (Der hvor teknologien møder opdagelsen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er virksomheden. GhalBol er mærket for kommunikationsprodukter; dette websted er ghalbol.com. Beskedtjenesten er det, der udgives i dag. Pakkenavne og domæne forbliver ghalbol — ét ord.
@@ -53,6 +57,7 @@ linux_title	GhalBol til Linux
 linux_lead	Produktionspakke til x86_64. Pak arkivet ud, og kør derefter ./install.sh (pr. bruger, til ~/.local) eller ./run.sh for at prøve på stedet.
 android_title	GhalBol til Android
 android_lead	Til telefoner uden Google Play. Åbn den hentede fil, og tillad installationen, hvis Android spørger. Opdateringer herfra eller fra Google Play bevarer din konto og dine chats.
+mac_title	GhalBol til Mac
 linux_download	Hent Linux-pakken
 invite_kicker	Invitation
 invite_h1	Deltag på GhalBol

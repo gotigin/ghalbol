@@ -31,13 +31,15 @@ feat_id_body	Install tin a local cryptographic identity a siam. QR emaw link hma
 cta_google_play	Google Play
 cta_linux_dl	Linux la rawh
 cta_android_dl	Android la rawh
+cta_mac_dl	Mac la rawh
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Sawmna te
 invite_band_title	Vawi khat scan rawh. Online i nih hunah inhawng rawh.
 invite_step1	https://ghalbol.com/connect/… link emaw QR chu GhalBol Invite atangin sem rawh.
 invite_step2	An GhalBol-ah an hawng (emaw Play / Windows/Linux atangin an install hmasa).
 invite_step3	An pahnih an thlen theih hunah chat leh call an inhawng.
 plat_eyebrow	GhalBol · Platform te
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	GhalBol chu Play atangin install rawh. App Links finfiah te chuan invite te a theih hunah app-ah an hawng nghal.
 cta_open_play	Play Store hawng rawh
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Release archive chu chhuah rawh, chuan ./install.sh (user tin tan) emaw ./run.sh hmunah hman turin.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Hming te
 names_title	Thil neih, company, mar
 names_body	Gotigin chu thil neih a ni (Technology leh hmuhchhuah inhmuhna). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED chu company a ni. GhalBol chu thuchah thil siam mar a ni; he site hi ghalbol.com a ni. Thuchah chu vawiin a chhuak a ni. Package hming leh domain te ghalbol an la ni — thu pakhat.
@@ -53,6 +57,7 @@ linux_title	Linux tan GhalBol
 linux_lead	x86_64 production bundle. Archive chu chhuah la, ./install.sh (user tin tan, ~/.local-ah) emaw ./run.sh hmunah hman turin.
 android_title	Android tan GhalBol
 android_lead	Google Play nei lo phone-te tan. File download kha hawng la, Android-in a zawh chuan install phal rawh. Hetah hian emaw Google Play atangin emaw update la, i account leh chat-te an awm reng ang.
+mac_title	Mac tan GhalBol
 linux_download	Linux bundle download rawh
 invite_kicker	Sawmna
 invite_h1	GhalBol-ah tel rawh

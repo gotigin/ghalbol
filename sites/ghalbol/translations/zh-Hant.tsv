@@ -31,13 +31,15 @@ feat_id_body	每次安裝都會建立本機加密身分。用 QR 或連結邀請
 cta_google_play	Google Play
 cta_linux_dl	Linux 下載
 cta_android_dl	Android 下載
+cta_mac_dl	Mac 下載
+cta_app_store	App Store
 invite_eyebrow	GhalBol · 邀請
 invite_band_title	掃一次。上線後再連接。
 invite_step1	從 GhalBol 的邀請裡分享你的 https://ghalbol.com/connect/… 連結或 QR。
 invite_step2	對方在 GhalBol 中開啟（或先從 Play 或 Windows/Linux 安裝）。
 invite_step3	雙方都可達時，聊天和通話就會連上。
 plat_eyebrow	GhalBol · 平臺
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	從 Play 安裝 GhalBol。經核驗的 App Links 會在可以時把邀請直接開啟到應用裡。
 cta_open_play	開啟 Play 商店
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	解壓縮發布封存檔，然後用 ./install.sh（按使用者）或 ./run.sh 就地試用。
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	名稱
 names_title	商標、公司、品牌
 names_body	Gotigin 是商標（技術與發現相遇之處）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED 是公司。GhalBol 是通訊產品的品牌；本站是 ghalbol.com。通訊軟體是今天交付的產品。包名和網域保持 ghalbol——一個詞。
@@ -53,6 +57,7 @@ linux_title	適用於 Linux 的 GhalBol
 linux_lead	x86_64 生產套件。解壓縮封存檔，然後執行 ./install.sh（按使用者裝到 ~/.local）或 ./run.sh 就地試用。
 android_title	適用於 Android 的 GhalBol
 android_lead	適用於沒有 Google Play 的手機。開啟下載的檔案，若 Android 詢問，請允許安裝。無論從這裡還是從 Google Play 更新，您的帳號和聊天都會保留。
+mac_title	適用於 Mac 的 GhalBol
 linux_download	下載 Linux 套件
 invite_kicker	邀請
 invite_h1	在 GhalBol 上加入

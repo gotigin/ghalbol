@@ -140,7 +140,8 @@ for html in \
   "$OUT/cancellation/index.html" \
   "$OUT/connect/index.html" \
   "$OUT/download/linux/index.html" \
-  "$OUT/download/android/index.html"; do
+  "$OUT/download/android/index.html" \
+  "$OUT/download/mac/index.html"; do
   if [[ ! -f "$html" ]]; then
     echo "error: missing $html" >&2
     exit 1
@@ -171,7 +172,8 @@ for html in "$INDEX" \
   "$OUT/cancellation/index.html" \
   "$OUT/connect/index.html" \
   "$OUT/download/linux/index.html" \
-  "$OUT/download/android/index.html"; do
+  "$OUT/download/android/index.html" \
+  "$OUT/download/mac/index.html"; do
   sed -i -E "s#(https://ghalbol\\.com/media/link-preview\\.jpg)(\\?v=[0-9a-f]+)?\"#\\1?v=${PREVIEW_V}\"#g" "$html"
   if ! grep -q "link-preview.jpg?v=${PREVIEW_V}" "$html"; then
     echo "error: link-preview tags missing from $html" >&2

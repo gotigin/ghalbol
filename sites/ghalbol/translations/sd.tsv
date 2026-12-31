@@ -31,13 +31,15 @@ feat_id_body	هر انسٽال مقامي ڪرپٽوگرافڪ سڃاڻپ ٺاه
 cta_google_play	Google Play
 cta_linux_dl	Linux ڊائون لوڊ
 cta_android_dl	Android ڊائون لوڊ
+cta_mac_dl	Mac ڊائون لوڊ
+cta_app_store	App Store
 invite_eyebrow	GhalBol · دعوتون
 invite_band_title	هڪ ڀيرو اسڪين ڪريو. آن لائن ٿيو ته ڳنڍيو.
 invite_step1	GhalBol جي دعوت مان پنهنجو https://ghalbol.com/connect/… لنڪ يا QR شيئر ڪريو.
 invite_step2	اهي ان کي GhalBol ۾ کولين ٿا (يا پهرين Play / Windows/Linux مان انسٽال ڪن ٿا).
 invite_step3	جڏهن ٻئي پهچي سگهن، ڳالهه ۽ ڪالون ڳنڍجن.
 plat_eyebrow	GhalBol · پليٽ فارم
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play مان GhalBol انسٽال ڪريو. تصديق ٿيل App Links دعوتون ممڪن هجي ته سڌو ايپ ۾ کولين ٿا.
 cta_open_play	Play Store کوليو
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	رليز آرڪائيو ڪڍو، پوءِ ./install.sh (هر استعمال ڪندڙ) يا جاءِ تي ڪوشش لاءِ ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	نالا
 names_title	واپاري نشان، ڪمپني، برانڊ
 names_body	Gotigin واپاري نشان آهي (جتي ٽيڪنالاجي دريافت سان ملي ٿي). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ڪمپني آهي. GhalBol رابطي جي پراڊڪٽ جو برانڊ آهي؛ هي سائيٽ ghalbol.com آهي. پيغام رسائيندڙ اڄ نڪري ٿو. پيڪيج نالا ۽ ڊومين ghalbol رهندا آهن — هڪ لفظ.
@@ -53,6 +57,7 @@ linux_title	Linux لاءِ GhalBol
 linux_lead	x86_64 پيداوار بنڊل. آرڪائيو ڪڍو، پوءِ ./install.sh (هر استعمال ڪندڙ، ~/.local اندر) يا جاءِ تي ڪوشش لاءِ ./run.sh هلايو.
 android_title	Android لاءِ GhalBol
 android_lead	انهن فونن لاءِ جن ۾ Google Play ناهي. ڊائونلوڊ ٿيل فائل کوليو ۽ Android پڇي ته انسٽال ڪرڻ جي اجازت ڏيو. هتان يا Google Play تان اپڊيٽ ڪرڻ سان توهان جو اڪائونٽ ۽ چيٽون رهن ٿيون.
+mac_title	Mac لاءِ GhalBol
 linux_download	Linux بنڊل ڊائون لوڊ ڪريو
 invite_kicker	دعوت
 invite_h1	GhalBol تي شامل ٿيو

@@ -31,13 +31,15 @@ feat_id_body	Each install creates a local cryptographic identity. Invite with QR
 cta_google_play	Google Play
 cta_linux_dl	Linux download
 cta_android_dl	Android download
+cta_mac_dl	Mac download
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Invites
 invite_band_title	Scan once. Connect when online.
 invite_step1	Share your https://ghalbol.com/connect/… link or QR from Invite in GhalBol.
 invite_step2	They open it in GhalBol (or install from Play / Microsoft Store / Linux first).
 invite_step3	When both are reachable, chat and calls connect.
 plat_eyebrow	GhalBol · Platforms
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Install GhalBol from Play. Verified App Links open invites straight into the app when possible.
 cta_open_play	Open Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Extract the release archive, then ./install.sh (per-user) or ./run.sh to try in place.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Names
 names_title	Trademark, company, brand
 names_body	Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is the company. GhalBol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word.
@@ -53,6 +57,7 @@ linux_title	GhalBol for Linux
 linux_lead	x86_64 production bundle. Extract the archive, then run ./install.sh (per-user into ~/.local) or ./run.sh to try it in place.
 android_title	GhalBol for Android
 android_lead	For phones without Google Play. Open the downloaded file, and allow the installation if Android asks. Updates from here or from Google Play keep your account and chats.
+mac_title	GhalBol for Mac
 linux_download	Download Linux bundle
 invite_kicker	Invitation
 invite_h1	Join on GhalBol

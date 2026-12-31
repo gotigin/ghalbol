@@ -31,13 +31,15 @@ feat_id_body	Setiap pemasangan membuat identitas kriptografi lokal. Undang denga
 cta_google_play	Google Play
 cta_linux_dl	Unduhan Linux
 cta_android_dl	Unduhan Android
+cta_mac_dl	Unduhan Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Undangan
 invite_band_title	Pindai sekali. Sambung saat daring.
 invite_step1	Bagikan tautan https://ghalbol.com/connect/… atau QR dari Undang di GhalBol.
 invite_step2	Mereka membukanya di GhalBol (atau memasang dulu dari Play atau Windows/Linux).
 invite_step3	Saat keduanya terjangkau, obrolan dan panggilan tersambung.
 plat_eyebrow	GhalBol · Platform
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Pasang GhalBol dari Play. App Links yang terverifikasi membuka undangan langsung ke aplikasi bila memungkinkan.
 cta_open_play	Buka Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Ekstrak arsip rilis, lalu ./install.sh (per pengguna) atau ./run.sh untuk mencoba di tempat.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nama
 names_title	Merek dagang, perusahaan, merek
 names_body	Gotigin adalah merek dagang (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED adalah perusahaannya. GhalBol adalah merek produk komunikasi; situs ini ghalbol.com. Pengirim pesan adalah yang terbit hari ini. Nama paket dan domain tetap ghalbol — satu kata.
@@ -53,6 +57,7 @@ linux_title	GhalBol untuk Linux
 linux_lead	Bundel produksi x86_64. Ekstrak arsip, lalu jalankan ./install.sh (per pengguna, ke ~/.local) atau ./run.sh untuk mencoba di tempat.
 android_title	GhalBol untuk Android
 android_lead	Untuk ponsel tanpa Google Play. Buka file yang diunduh dan izinkan pemasangan jika Android bertanya. Pembaruan dari sini atau dari Google Play tetap menyimpan akun dan obrolan Anda.
+mac_title	GhalBol untuk Mac
 linux_download	Unduh bundel Linux
 invite_kicker	Undangan
 invite_h1	Gabung di GhalBol

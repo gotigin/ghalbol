@@ -31,13 +31,15 @@ feat_id_body	Ntinye ọ bụla na-emepụta njirimara nzuzo mpaghara. Kpọọ s
 cta_google_play	Google Play
 cta_linux_dl	Nbudata Linux
 cta_android_dl	Nbudata Android
+cta_mac_dl	Nbudata Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Ịkpọ
 invite_band_title	Nyochaa otu ugboro. Jikọọ mgbe ị nọ n'ịntanetị.
 invite_step1	Kekọrịta njikọ gị https://ghalbol.com/connect/… ma ọ bụ QR site na Ịkpọ na GhalBol.
 invite_step2	Ha na-emepe ya na GhalBol (ma ọ bụ ha buru ụzọ tinye site na Play / Windows/Linux).
 invite_step3	Mgbe ha abụọ nwere ike iru, mkparịta ụka na oku na-ejikọ.
 plat_eyebrow	GhalBol · Ikpo okwu
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Tinye GhalBol site na Play. App Links e kwadoro na-emepe ịkpọ ozugbo na ngwa mgbe o kwere omume.
 cta_open_play	Mepee Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Wepụta ebe nchekwa mwepụta, wee ./install.sh (maka onye ọrụ) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Aha
 names_title	Akara ahịa, ụlọ ọrụ, akara
 names_body	Gotigin bụ akara ahịa (Ebe teknụzụ na nchọpụta na-ezute). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED bụ ụlọ ọrụ. GhalBol bụ akara maka ngwaahịa nkwukọrịta; saịtị a bụ ghalbol.com. Onye ozi bụ ihe na-apụta taa. Aha ngwugwu na ngalaba na-anọgide ghalbol — otu okwu.
@@ -53,6 +57,7 @@ linux_title	GhalBol maka Linux
 linux_lead	Ngwugwu mmepụta x86_64. Wepụta ebe nchekwa wee mee ./install.sh (maka onye ọrụ, n'ime ~/.local) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.
 android_title	GhalBol maka Android
 android_lead	Maka ekwentị na-enweghị Google Play. Mepee faịlụ ebudatara ma kwe ka etinye ya ma Android jụọ. Mmelite sitere ebe a ma ọ bụ Google Play na-edebe akaụntụ gị na nkata gị.
+mac_title	GhalBol maka Mac
 linux_download	Budata ngwugwu Linux
 invite_kicker	Ịkpọ
 invite_h1	Sonye na GhalBol

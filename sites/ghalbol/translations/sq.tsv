@@ -31,13 +31,15 @@ feat_id_body	Çdo instalim krijon një identitet kriptografik lokal. Ftoni me QR
 cta_google_play	Google Play
 cta_linux_dl	Shkarkim Linux
 cta_android_dl	Shkarkim Android
+cta_mac_dl	Shkarkim Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Ftesa
 invite_band_title	Skanoni një herë. Lidhuni kur jeni në linjë.
 invite_step1	Ndani lidhjen https://ghalbol.com/connect/… ose QR nga Ftesa në GhalBol.
 invite_step2	E hapin në GhalBol (ose e instalojnë së pari nga Play / Windows/Linux).
 invite_step3	Kur të dy janë të arritshëm, biseda dhe thirrjet lidhen.
 plat_eyebrow	GhalBol · Platformat
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Instaloni GhalBol nga Play. App Links të verifikuara i hapin ftesat drejt në aplikacion kur është e mundur.
 cta_open_play	Hap Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Çpaketoni arkivin e lëshimit, pastaj ./install.sh (për përdorues) ose ./run.sh për ta provuar në vend.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Emrat
 names_title	Markë tregtare, kompani, markë
 names_body	Gotigin është marka tregtare (Ku teknologjia takon zbulimin). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED është kompania. GhalBol është marka për produktet e komunikimit; ky sajt është ghalbol.com. Lajmëtari është ajo që del sot. Emrat e paketave dhe domeni mbeten ghalbol — një fjalë.
@@ -53,6 +57,7 @@ linux_title	GhalBol për Linux
 linux_lead	Paketë prodhimi x86_64. Çpaketoni arkivin dhe nisni ./install.sh (për përdorues, në ~/.local) ose ./run.sh për ta provuar në vend.
 android_title	GhalBol për Android
 android_lead	Për telefona pa Google Play. Hapni skedarin e shkarkuar dhe lejoni instalimin nëse pyet Android-i. Përditësimet nga këtu ose nga Google Play e ruajnë llogarinë dhe bisedat tuaja.
+mac_title	GhalBol për Mac
 linux_download	Shkarkoni paketën Linux
 invite_kicker	Ftesë
 invite_h1	Bashkohuni në GhalBol
