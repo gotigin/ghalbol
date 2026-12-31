@@ -1526,6 +1526,7 @@ impl App {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
+        self.shared_name = None;
         self.contact_rows = None;
         self.lists = Default::default();
         self.contacts_file = Default::default();

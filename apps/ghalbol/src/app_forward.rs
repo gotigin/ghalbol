@@ -20,11 +20,13 @@ pub(crate) struct Forward {
     what: What,
     chosen: Vec<String>,
     search: String,
+    /// Whose contact it is: that person needs none of themselves.
+    about: String,
 }
 
 impl Forward {
     fn new(what: What) -> Self {
-        Self { what, chosen: Vec::new(), search: String::new() }
+        Self { what, chosen: Vec::new(), search: String::new(), about: String::new() }
     }
 
     /// The beginning of a shared text, so that the person sees what goes out.
@@ -58,7 +60,7 @@ impl Forward {
         let search = self.search.trim().to_lowercase();
         roster
             .into_iter()
-            .filter(|r| r.is_known && !r.is_blocked)
+            .filter(|r| r.is_known && !r.is_blocked && !peer_public_key_eq(&r.public_key_hex, &self.about))
             .map(|r| {
                 let on = self.chosen.iter().any(|p| peer_public_key_eq(p, &r.public_key_hex));
                 (r, on)
@@ -75,9 +77,13 @@ impl App {
         self.show_who_gets(cx, what, "forward", "send");
     }
 
-    /// Ask who gets words that were made here, such as a contact.
-    pub(crate) fn ask_who_gets_text(&mut self, cx: &mut Cx, text: String) {
+    /// Ask who gets the contact `about`, in the words that are sent.
+    pub(crate) fn ask_who_gets_contact(&mut self, cx: &mut Cx, about: String, text: String) {
         self.show_who_gets(cx, What::Shared(Shared { text, files: Vec::new() }), "send_to", "send");
+        if let Some(forward) = &mut self.forward {
+            forward.about = about;
+        }
+        self.paint_who_gets(cx);
     }
 
     /// Ask who gets what another app shared, if it did.
@@ -202,6 +208,9 @@ mod tests {
         let mut forward = Forward::new(What::Message { from: "a9".into(), id: "m".into() });
         let names = |f: &Forward| f.people(roster()).into_iter().map(|(r, on)| (r.title, on)).collect::<Vec<_>>();
         assert_eq!(names(&forward), [("Ravi".into(), false), ("Asha".into(), false)]);
+        forward.about = "a2".into();
+        assert_eq!(names(&forward), [("Ravi".into(), false)]);
+        forward.about.clear();
         forward.toggle("a1");
         forward.search = "ash".into();
         assert_eq!(names(&forward), [("Ravi".into(), true), ("Asha".into(), false)]);

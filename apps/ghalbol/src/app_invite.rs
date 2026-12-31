@@ -63,7 +63,9 @@ impl App {
         let body = share_body(&contact);
         self.sheet_peer = contact.public_key_hex.clone();
         self.show_sheet(cx, CONTACT_PAGE, &i18n::tr("share_contact"), body, &i18n::tr("send_to"));
-        self.add_alias = given_name(&contact);
+        // Back from "Send to…" finds the name as it was left there, not the one in the list.
+        let left = self.shared_name.take().filter(|(peer, _)| self.history_suppress && *peer == contact.public_key_hex);
+        self.add_alias = left.map_or_else(|| given_name(&contact), |(_, name)| name);
         self.ui.text_input(cx, ids!(contact_name_input)).set_text(cx, &self.add_alias);
         self.push_invite_texts(cx);
         if let Ok(link) = self.contact_invitation() {
@@ -94,7 +96,8 @@ impl App {
         match self.contact_invitation() {
             Ok(link) => {
                 let text = contact_words(&self.add_alias, &link);
-                self.ask_who_gets_text(cx, text);
+                self.shared_name = Some((self.sheet_peer.clone(), self.add_alias.clone()));
+                self.ask_who_gets_contact(cx, self.sheet_peer.clone(), text);
             }
             Err(e) => self.show_invite_result(cx, Err(e)),
         }
@@ -197,11 +200,15 @@ impl App {
         }
         if let Some(name) = self.ui.text_input(cx, ids!(contact_name_input)).changed(actions) {
             self.add_alias = name;
+            self.push_invite_texts(cx);
             self.show_contact_picture(cx);
         }
         if self.ui.button(cx, ids!(qr_link_button)).clicked(actions) {
-            let copied = self.copy_invitation_link(cx);
-            self.show_invite_result(cx, copied);
+            match self.copy_invitation_link(cx) {
+                // The page keeps saying what the link does.
+                Ok(told) if self.page == CONTACT_PAGE => self.ui.button(cx, ids!(qr_link_button)).set_text(cx, &told),
+                copied => self.show_invite_result(cx, copied),
+            }
         }
         #[cfg(target_os = "android")]
         {
