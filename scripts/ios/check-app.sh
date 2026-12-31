@@ -6,7 +6,7 @@
 #   scripts/ios/check-app.sh "dist/ios/GhalBol Dev.app" <out>
 #
 # Everything stays on this Mac: the app talks to the servers that this script starts, and the
-# simulated iPhones are made for it and deleted at the end. Written for the bash 3.2 that macOS has.
+# simulated iPhone is made for it and deleted at the end. Written for the bash 3.2 that macOS has.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 source "$ROOT/scripts/cargo-target-dir.sh"
@@ -56,10 +56,9 @@ stop() {
   exit 1
 }
 # phone <A|B> <what hand can do…>
-phone() { local name="$1"; shift; "$HAND" "$SIMULATOR:GhalBol $name" "$@"; }
+phone() { shift; "$HAND" "$SIMULATOR:GhalBol test" "$@"; }
 must() { local name="$1"; shift; "$@" >/dev/null && good "$name" || stop "$name"; }
-udid() { eval "echo \$PHONE_$1"; }
-picture() { xcrun simctl io "$(udid "$1")" screenshot "$OUT/$1-$2.png" >/dev/null 2>&1; }
+picture() { xcrun simctl io "$PHONE" screenshot "$OUT/$1-$2.png" >/dev/null 2>&1; }
 
 swiftc -O -o "$HAND" "$ROOT/scripts/macos/hand.swift" || exit 1
 
@@ -78,26 +77,46 @@ RUNTIME="$(xcrun simctl list runtimes available | grep -oE 'com\.apple\.CoreSimu
 say "$MODEL with $RUNTIME"
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool true
 
-# start <A|B> <light|dark>
+# One simulated iPhone with two copies of the app, A and B, each with its own account: two
+# simulated iPhones at once are too much for GitHub's small Macs.
+PHONE="$(xcrun simctl create "GhalBol test" "$MODEL" "$RUNTIME")" || stop "no simulated iPhone"
+PHONES+=("$PHONE")
+xcrun simctl bootstatus "$PHONE" -b >/dev/null || stop "the simulated iPhone does not start"
+# The keys of the Mac are a keyboard connected to this iPhone.
+defaults write com.apple.iphonesimulator DevicePreferences -dict-add "$PHONE" \
+  '<dict><key>ConnectHardwareKeyboard</key><true/></dict>'
+open -a Simulator --args -CurrentDeviceUDID "$PHONE"
+sleep 5
+SIMULATOR="$(pgrep -x Simulator)"
+
+id_of() { [[ "$1" == A ]] && echo "$APP_ID" || echo "${APP_ID}2"; }
+
+# start <A|B>
 start() {
-  local id
-  id="$(xcrun simctl create "GhalBol $1" "$MODEL" "$RUNTIME")" || stop "$1: no simulated iPhone"
-  eval "PHONE_$1=$id"
-  PHONES+=("$id")
-  xcrun simctl bootstatus "$id" -b >/dev/null || stop "$1: the simulated iPhone does not start"
-  xcrun simctl ui "$id" appearance "$2"
-  # The keys of the Mac are a keyboard connected to this iPhone.
-  defaults write com.apple.iphonesimulator DevicePreferences -dict-add "$id" \
-    '<dict><key>ConnectHardwareKeyboard</key><true/></dict>'
-  open -a Simulator --args -CurrentDeviceUDID "$id"
+  local copy="$OUT/copies/$1.app" id
+  id="$(id_of "$1")"
+  mkdir -p "$OUT/copies"
+  cp -R "$APP" "$copy"
+  plutil -replace CFBundleIdentifier -string "$id" "$copy/Info.plist"
+  plutil -replace CFBundleDisplayName -string "GhalBol $1" "$copy/Info.plist"
+  # A link opens B, the one that is invited.
+  [[ "$1" == B ]] || plutil -remove CFBundleURLTypes "$copy/Info.plist"
+  codesign --force --sign - --timestamp=none "$copy" 2>/dev/null
+  xcrun simctl install "$PHONE" "$copy" || stop "$1: the app cannot be installed"
+  look "$1"
+  SIMCTL_CHILD_GHALBOL_APP_ID="$id" xcrun simctl launch \
+    --stdout="$OUT/app-$1.log" --stderr="$OUT/app-$1.err.log" "$PHONE" "$id" || stop "$1: the app does not start"
+}
+# A in the light look, B in the dark one.
+look() { xcrun simctl ui "$PHONE" appearance "$([[ "$1" == A ]] && echo light || echo dark)"; }
+# front <A|B>: brings the copy that already runs to the front
+front() {
+  look "$1"
+  xcrun simctl launch "$PHONE" "$(id_of "$1")" >/dev/null || bad "$1: does not come to the front"
   sleep 5
-  SIMULATOR="$(pgrep -x Simulator)"
-  xcrun simctl install "$id" "$APP" || stop "$1: the app cannot be installed"
-  xcrun simctl launch --stdout="$OUT/app-$1.log" --stderr="$OUT/app-$1.err.log" "$id" "$APP_ID" ||
-    stop "$1: the app does not start"
 }
 # running <A|B>
-running() { xcrun simctl spawn "$(udid "$1")" launchctl list | grep -q "$APP_ID"; }
+running() { xcrun simctl spawn "$PHONE" launchctl list | grep -q "UIKitApplication:$(id_of "$1")\["; }
 
 # fill <A|B> <words in the empty field> <text>
 fill() {
@@ -134,17 +153,17 @@ account() { # <A|B>
   picture "$1" 4-chats
 }
 
-# may <what> <command…>: goes on when it fails, and leaves a picture of both phones
+# may <what> <command…>: goes on when it fails, and leaves a picture
 may() {
   local name="$1"; shift
   if "$@" >/dev/null 2>"$OUT/why"; then good "$name"; return 0; fi
   bad "$name: $(head -c 600 "$OUT/why")"
   local at="${name//[^A-Za-z0-9]/-}"
-  picture A "failed-$at"; picture B "failed-$at"
+  picture "${name%%:*}" "failed-$at"
   return 1
 }
 
-start A light
+start A
 account A
 must "A: Invite" phone A click 60 "Invite"
 sleep 2
@@ -154,15 +173,15 @@ must "A: Copy link" phone A click 60 "Copy link"
 LINK=""
 for _ in 1 2 3 4 5; do
   sleep 2
-  LINK="$(xcrun simctl pbpaste "$PHONE_A" 2>/dev/null)" || true
+  LINK="$(xcrun simctl pbpaste "$PHONE" 2>/dev/null)" || true
   [[ "$LINK" == https://ghalbol.com/connect/* ]] && break
 done
 [[ "$LINK" == https://ghalbol.com/connect/* ]] && good "A: the link is on the clipboard" || stop "A: clipboard has \"$LINK\""
 
-start B dark
+start B
 account B
 for _ in 1 2 3; do
-  xcrun simctl openurl "$PHONE_B" "${LINK/https:\/\/ghalbol.com/ghalbol:/}" && break
+  xcrun simctl openurl "$PHONE" "${LINK/https:\/\/ghalbol.com/ghalbol:/}" && break
 done
 sleep 2
 picture B 5-link
@@ -174,20 +193,34 @@ if may "B: chat with A" phone B click 60 "Message"; then
   phone B type "Hello from one iPhone"
   picture B 7-writing
   phone B return
-  phone A click 10 "Chats" >/dev/null 2>&1 || phone A click 10 "Back" >/dev/null 2>&1
+  sleep 5
+  front A
+  phone A click 20 "Back" >/dev/null 2>&1
+  phone A click 20 "Chats" >/dev/null 2>&1
   may "A: the message is there" phone A click 180 "Hello from one"
   may "A: chat with B" phone A click 60 "Message"
   phone A type "And hello back"
   phone A return
-  may "B: the answer is there" phone B wait 180 "And hello back"
-  sleep 2
+  sleep 5
   picture A 6-chat
+  front B
+  may "B: the answer is there" phone B wait 180 "And hello back"
   picture B 8-chat
 fi
+# The other pages, one look each.
+for name in A B; do
+  front "$name"
+  phone "$name" click 20 "Back" >/dev/null 2>&1
+  for page in Contacts Settings; do
+    may "$name: $page" phone "$name" click 30 "$page"
+    sleep 3
+    picture "$name" "9-$page"
+  done
+done
 for name in A B; do
   running "$name" && good "$name: still runs" || bad "$name: has ended"
 done
 "$HAND" screen shot "$OUT/screen.png"
-xcrun simctl spawn "$PHONE_A" log show --last 20m --predicate 'process CONTAINS "ghalbol"' --style compact >"$OUT/system-A.log" 2>/dev/null
+xcrun simctl spawn "$PHONE" log show --last 20m --predicate 'process CONTAINS "ghalbol"' --style compact >"$OUT/system-A.log" 2>/dev/null
 grep -hE "notice|device key|Storage|audio|panicked" "$OUT"/app-*.log | sort | uniq -c | sort -rn | head -40
 exit $FAILED
