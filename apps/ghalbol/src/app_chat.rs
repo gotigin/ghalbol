@@ -1492,6 +1492,9 @@ impl App {
         if !self.ui_locked && !self.only_chat {
             self.take_job_results(cx);
         }
+        // iOS tells of an opened link when the app is in front already, after `Resume`.
+        #[cfg(target_os = "ios")]
+        self.open_new_link(cx);
         if let Some(token) = host::take_window_raise() {
             // Read by patches/makepad/linux_raise_window.rs.patch. Without the patch nothing happens.
             *cx.global::<Option<std::ffi::OsString>>() = Some(token.into());

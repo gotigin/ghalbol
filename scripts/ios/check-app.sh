@@ -116,7 +116,7 @@ front() {
   sleep 5
 }
 # running <A|B>
-running() { xcrun simctl spawn "$PHONE" launchctl list | grep -q "UIKitApplication:$(id_of "$1")\["; }
+running() { [[ "$(xcrun simctl spawn "$PHONE" launchctl list 2>/dev/null)" == *"UIKitApplication:$(id_of "$1")["* ]]; }
 
 # fill <A|B> <words in the empty field> <text>
 fill() {
@@ -186,8 +186,9 @@ done
 sleep 2
 picture B 5-link
 phone B click 30 "Open" >/dev/null 2>&1
-sleep 3
+may "B: the link asks before it joins" phone B wait 60 "Join someone"
 picture B 6-link-opened
+phone B click 20 "Join" >/dev/null 2>&1
 phone B wait 60 "Message" >/dev/null 2>&1 || phone B click 10 "Tap to open chat" >/dev/null 2>&1
 if may "B: chat with A" phone B click 60 "Message"; then
   phone B type "Hello from one iPhone"
@@ -222,5 +223,5 @@ for name in A B; do
 done
 "$HAND" screen shot "$OUT/screen.png"
 xcrun simctl spawn "$PHONE" log show --last 20m --predicate 'process CONTAINS "ghalbol"' --style compact >"$OUT/system-A.log" 2>/dev/null
-grep -hE "notice|device key|Storage|audio|panicked" "$OUT"/app-*.log | sort | uniq -c | sort -rn | head -40
+grep -hE "a link was opened|notice|device key|Storage|audio|panicked" "$OUT"/app-*.log | sort | uniq -c | sort -rn | head -40
 exit $FAILED

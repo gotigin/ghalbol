@@ -16,7 +16,8 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 
 **Not done**
 
-- Everything after the invitation is untried in the simulator: opening the link, messages, files, settings, calls.
+- Untried in the simulator: messages, files, calls. Contacts and Settings open and look right, light and dark (run 52910026052).
+- Opening a link in the running app did nothing in that run: iOS hands the link over after the app is in front, and GhalBol looked for it only at that moment. It now looks on every round of its clock (`app_chat.rs`); the next run shows whether that was all.
 - What is under [What is still missing](#what-is-still-missing), the wake-up above all.
 
 **The black page (solved)**

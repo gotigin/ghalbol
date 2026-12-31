@@ -265,6 +265,8 @@ pub(crate) fn hear_links() {
             // SAFETY: iOS gives a whole object for the length of this call.
             let link = unsafe { note.as_ref() }.object().and_then(|link| link.downcast::<NSString>().ok());
             if let Some(link) = link {
+                #[cfg(debug_assertions)]
+                eprintln!("a link was opened");
                 *LINK.lock().unwrap_or_else(|e| e.into_inner()) = Some(link.to_string());
             }
         });
