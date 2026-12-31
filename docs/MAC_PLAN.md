@@ -26,8 +26,8 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 
 **Next steps:**
 
-1. Try the version with the App Store's sandbox (`--store`) with `scripts/macos/check-app.sh`.
-2. Build the signed `.dmg` in the release run (`packages.yml`), once there is a certificate.
+1. See the version with the App Store's sandbox at work (`check-app.sh … alone`), and the store's package.
+2. The release run (`packages.yml`, a tag `v…`) signs the `.dmg`, has Apple check it, starts it and adds it to the draft release. It also sends the store's version to App Store Connect, where a person publishes it. It needs the environment `apple-release` in the repository's settings, open to tags `v*` only, with these secrets: `APPLE_DEVELOPER_ID_P12`, `APPLE_P12_PASSWORD`, `APPLE_API_KEY`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`, and for the store also `APPLE_DISTRIBUTION_P12`, `APPLE_MAC_INSTALLER_P12`, `APPLE_MAC_PROFILE` (what each holds: `scripts/macos/use-certificate.sh`; the profile is the `MAC_APP_STORE` one as base64). Whatever is missing is named in a warning, and the rest of the release goes on. The files stay with the owner, never in the repository. The test runs sign with certificates that only the test Mac trusts (`test-certificate.sh`), so everything but Apple's check and the upload is tried without a membership.
 3. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
 4. With a signed app: hear the chosen message sound with a notice (`mac_message_sound`), also while Focus is on. Choosing sounds is part of `check-app.sh`.
 
@@ -75,7 +75,7 @@ scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out    # uses it and lea
 | --- | --- | --- |
 | Needs | Apple's developer program, a "Developer ID" certificate, and Apple's automatic check (notarization). Apple [requires](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) that check for software signed this way | The same program, a store page, privacy details, and a review by people for each version |
 | Limits | The app has to tell about new versions itself | The app runs in a sandbox: it reaches only files that the person picks. A few countries have rules of their own, such as [France's declaration about encryption](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/) |
-| Ready | `scripts/package_macos.sh` signs and has it checked when the certificate is there (`GHALBOL_MAC_SIGN`, `GHALBOL_MAC_NOTARY`) | `--store` signs with the sandbox. Not tried; the upload package is missing |
+| Ready | `scripts/package_macos.sh` signs and has it checked when the certificate is there (`GHALBOL_MAC_SIGN`, `GHALBOL_MAC_NOTARY`) | `--store` signs with the sandbox and makes the `.pkg` for the upload |
 
 **Recommended: the `.dmg` first, the App Store after it.** The first way needs no review by people, works without the sandbox, and keeps GhalBol independent of one store. Both need the same membership (99 US dollars a year), which also covers the iPhone.
 

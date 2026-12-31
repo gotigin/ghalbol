@@ -6,7 +6,7 @@
 #   --dev         "GhalBol Dev": talks to the local dev servers only
 #   --simulator   for the simulated iPhone of Xcode instead of a real one
 #
-# A real iPhone takes the app only after it is signed, which this script does not do yet.
+# A real iPhone takes the app only after it is signed: scripts/package_ios.sh.
 # Written for the bash 3.2 that macOS has.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -85,7 +85,8 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 ICONS="$WORK/Assets.xcassets/AppIcon.appiconset"
 mkdir -p "$ICONS"
-cp "$GHALBOL_APP_DIR/resources/icon_1024.png" "$ICONS/icon.png"
+# Without the black frame of the other systems' icon, and without transparency, which the store refuses.
+cp "$GHALBOL_APP_DIR/resources/ios/icon_1024.png" "$ICONS/icon.png"
 echo '{"info":{"author":"ghalbol","version":1}}' >"$WORK/Assets.xcassets/Contents.json"
 echo '{"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],
   "info":{"author":"ghalbol","version":1}}' >"$ICONS/Contents.json"
@@ -94,6 +95,24 @@ xcrun actool "$WORK/Assets.xcassets" --compile "$APP" --app-icon AppIcon \
   --minimum-deployment-target "$IPHONEOS_DEPLOYMENT_TARGET" --target-device iphone \
   --output-partial-info-plist "$WORK/icon.plist" >"$WORK/actool" || { cat "$WORK/actool" >&2; exit 1; }
 /usr/libexec/PlistBuddy -c "Merge $WORK/icon.plist" "$APP/Info.plist"
+# With what it was built. Xcode writes this into every app, and the store looks at it.
+SDK="$(echo "$PLATFORM" | tr '[:upper:]' '[:lower:]')"
+fact() { xcrun --sdk "$SDK" "--show-sdk-$1"; }
+XCODE="$(xcodebuild -version | awk '/^Xcode/ {split($2, v, "."); printf "%02d%d%d", v[1], v[2], v[3]}')"
+XCODE_BUILD="$(xcodebuild -version | awk '/^Build/ {print $3}')"
+while read -r name value; do
+  /usr/libexec/PlistBuddy -c "Add :$name string $value" "$APP/Info.plist"
+done <<FACTS
+BuildMachineOSBuild $(sw_vers -buildVersion)
+DTCompiler com.apple.compilers.llvm.clang.1_0
+DTPlatformName $SDK
+DTPlatformVersion $(fact version)
+DTPlatformBuild $(fact build-version)
+DTSDKName $SDK$(fact version)
+DTSDKBuild $(fact build-version)
+DTXcode $XCODE
+DTXcodeBuild $XCODE_BUILD
+FACTS
 plutil -lint "$APP/Info.plist" "$APP/PrivacyInfo.xcprivacy"
 [[ -f "$APP/Assets.car" ]] || { echo "error: the app has no icon" >&2; exit 1; }
 

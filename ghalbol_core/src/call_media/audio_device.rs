@@ -265,7 +265,7 @@ mod device_backend {
         /// Most samples (per channel) one callback asked for.
         pub(super) largest_read: AtomicUsize,
         /// How often the speaker asked for sound.
-        pub(super) reads: AtomicUsize,
+        reads: AtomicUsize,
         /// Callbacks that found too little sound waiting.
         underruns: AtomicUsize,
     }

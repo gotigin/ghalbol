@@ -154,6 +154,14 @@ On Android, a background service keeps the app connected from unlock until you l
 
 ---
 
+## iPhone
+
+**Waking a paused app:** An iPhone pauses every app shortly after you leave it. If a message is not picked up within a few seconds, or somebody calls you, our delivery server sends a **signal** through Apple's push service. For a message it makes the iPhone show the words "New message", and for a call it makes the iPhone ring; the app then connects and gets the rest itself. Apple learns that your device got a signal from GhalBol, when, and whether it was for a call or for a message. It gets no message, no name, no public key, and not who wrote or called. For this Apple gives the app addresses for your device, which the delivery server keeps with your public key until you log out and Apple reports them as cancelled, or until 60 days after your app was last connected. So that the iPhone stays quiet for a read mark or a reaction, the app of the person who writes tells the delivery server that such a delivery needs no notice; it does not say what it is.
+
+Face ID, Touch ID and the key that opens your account without a password stay with the iPhone (Apple's Keychain); we never get them. When you save a file, the share sheet of the iPhone opens and you choose the place.
+
+---
+
 ## When you write to us
 
 Settings → **Write to us**, **Report** (in a chat's menu) and the problem report send what you wrote from inside the app, in versions that have it (older ones open your own mail app). Nothing goes out until you tap **Send**, and you can read all of it before. It holds your words, the version of the app, your system and its processor type. A report about a person also names their public key, never your messages. A problem report names the place in the program that failed. The **app log** goes with it only if you switch it on for that letter: it says what the app did lately, without messages, names, keys or addresses.
@@ -185,6 +193,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **GhalBol coordination server** | Presence, endpoint lookup, WAN call byte bridge | Public key, endpoints, heartbeats; opaque bridged call bytes (not decrypted) |
 | **GhalBol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery, at most 30 days; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
+| **Apple's push service** (iPhone only) | Signals that wake the app for a message or a call | An address of your device, the time, and whether it is a call or a message; no content, no names, no keys |
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com`, or `cp.cloudflare.com` if that does not answer, when a GhalBol host failed | Whether general HTTPS works; not used for ads |
 | **Google Play** or the **Microsoft Store** (if the app came from there) | At most every four hours while you use the app: is there a newer version for you? | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |

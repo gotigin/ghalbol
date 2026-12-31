@@ -1,7 +1,7 @@
-# The files people install: .deb, .rpm, Arch package, Linux archive, and the MSIX for the Microsoft
-# Store. Each Linux package is installed on the systems it is meant for, and the app is started.
+# The files people install: .deb, .rpm, Arch package, Linux archive, the MSIX for the Microsoft Store,
+# and with a version tag the .dmg for the Mac. Each Linux package is installed on the systems it is meant for, and the app is started.
 #
-# Nothing is published. A tag "v1.2.3" puts the Linux files into a draft release, which a person
+# Nothing is published. A tag "v1.2.3" puts the Linux and Mac files into a draft release, which a person
 # publishes (docs/PUBLISH_LINUX.md).
 name: Packages
 
@@ -262,6 +262,143 @@ jobs:
         with:
           name: windows-check
           path: ${{ runner.temp }}/wack
+
+  # Signed for everybody and checked by Apple; the store's version goes to App Store Connect, where
+  # a person publishes it. Does nothing until the certificates are there, and holds nothing else up:
+  # GitHub has few Macs (docs/MAC_PLAN.md).
+  mac:
+    name: Mac package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-26
+    # Its secrets are given to runs of version tags only.
+    environment: apple-release
+    outputs:
+      made: ${{ steps.certificate.outputs.made }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Certificates
+        id: certificate
+        env:
+          APPLE_DEVELOPER_ID_P12: ${{ secrets.APPLE_DEVELOPER_ID_P12 }}
+          APPLE_DISTRIBUTION_P12: ${{ secrets.APPLE_DISTRIBUTION_P12 }}
+          APPLE_MAC_INSTALLER_P12: ${{ secrets.APPLE_MAC_INSTALLER_P12 }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          APPLE_MAC_PROFILE: ${{ secrets.APPLE_MAC_PROFILE }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          missing=
+          for name in APPLE_DEVELOPER_ID_P12 APPLE_P12_PASSWORD APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER; do
+            [[ -n "${!name}" ]] || missing="$missing $name"
+          done
+          if [[ -n "$missing" ]]; then
+            echo "::warning title=No Mac package::Missing secrets:$missing"
+            exit 0
+          fi
+          ./scripts/macos/use-certificate.sh
+          echo "made=yes" >>"$GITHUB_OUTPUT"
+          for name in APPLE_DISTRIBUTION_P12 APPLE_MAC_INSTALLER_P12 APPLE_MAC_PROFILE; do
+            [[ -n "${!name}" ]] || missing="$missing $name"
+          done
+          if [[ -n "$missing" ]]; then
+            echo "::warning title=No Mac version for the App Store::Missing secrets:$missing"
+          else
+            printf '%s' "$APPLE_MAC_PROFILE" | base64 --decode >"$RUNNER_TEMP/store.provisionprofile"
+            echo "GHALBOL_MAC_PROFILE=$RUNNER_TEMP/store.provisionprofile" >>"$GITHUB_ENV"
+            echo "store=yes" >>"$GITHUB_OUTPUT"
+          fi
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.certificate.outputs.made
+        with:
+          targets: x86_64-apple-darwin
+      - name: Build, sign, and have it checked by Apple
+        if: steps.certificate.outputs.made
+        run: ./scripts/package_macos.sh
+      - name: What a Mac says after a download, and start it
+        if: steps.certificate.outputs.made
+        run: |
+          xcrun stapler validate dist/ghalbol-macos.dmg
+          spctl --assess --type open --context context:primary-signature --verbose dist/ghalbol-macos.dmg
+          ./scripts/macos/check-dmg.sh dist/ghalbol-macos.dmg out
+          spctl --assess --type execute --verbose out/GhalBol.app
+      - uses: actions/upload-artifact@v4
+        if: steps.certificate.outputs.made
+        with:
+          name: mac
+          path: |
+            dist/ghalbol-macos.dmg
+            dist/mac-version.txt
+          if-no-files-found: error
+      - name: The store's version, to App Store Connect
+        if: steps.certificate.outputs.store
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          ./scripts/package_macos.sh --store
+          for step in --validate-app --upload-app; do
+            xcrun altool $step -f dist/ghalbol-macos.pkg -t macos --apiKey "$APPLE_API_KEY_ID" --apiIssuer "$APPLE_API_ISSUER"
+          done
+
+  # Goes to App Store Connect, where a person publishes it. Without the certificate it only says so.
+  iphone:
+    name: iPhone app, to App Store Connect
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-26
+    environment: apple-release
+    env:
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Certificate
+        id: certificate
+        env:
+          APPLE_DISTRIBUTION_P12: ${{ secrets.APPLE_DISTRIBUTION_P12 }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_IOS_PROFILE: ${{ secrets.APPLE_IOS_PROFILE }}
+        run: |
+          missing=
+          for name in APPLE_DISTRIBUTION_P12 APPLE_P12_PASSWORD APPLE_IOS_PROFILE APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER; do
+            [[ -n "${!name}" ]] || missing="$missing $name"
+          done
+          if [[ -n "$missing" ]]; then
+            echo "::warning title=No iPhone app::Missing secrets:$missing (docs/APPLE_STEPS.md)"
+            exit 0
+          fi
+          ./scripts/macos/use-certificate.sh
+          printf '%s' "$APPLE_IOS_PROFILE" | base64 --decode >"$RUNNER_TEMP/store.mobileprovision"
+          echo "made=yes" >>"$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.certificate.outputs.made
+        with:
+          targets: aarch64-apple-ios
+      - name: Build, sign, have it checked by Apple, and upload
+        if: steps.certificate.outputs.made
+        run: |
+          GHALBOL_IOS_SIGN="$GHALBOL_MAC_STORE_SIGN" GHALBOL_IOS_PROFILE="$RUNNER_TEMP/store.mobileprovision" \
+            ./scripts/package_ios.sh --upload
+
+  mac-to-release:
+    name: Mac package into the draft release
+    needs: [mac, draft-release]
+    if: needs.mac.outputs.made
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: mac
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern SHA256SUMS
+          sha256sum ghalbol-macos.dmg >>SHA256SUMS
+          gh release upload "$GITHUB_REF_NAME" --clobber ghalbol-macos.dmg SHA256SUMS
 
   draft-release:
     name: Draft release

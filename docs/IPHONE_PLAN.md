@@ -52,6 +52,10 @@ In run 52936649607 iOS showed "New message", but told the app nothing: "No valid
 
 After a pause GhalBol told the person to find a setting for running in the background. An iPhone pauses every app and has no such setting, so the page no longer comes there (run 52927881137, `background.rs`).
 
+**The package for the store**
+
+`scripts/package_ios.sh`, see [APPLE_STEPS.md](APPLE_STEPS.md). The icon for iPhone is its own file (`apps/ghalbol/resources/ios/icon_1024.png`): the other one has black corners and a transparency layer, and iOS rounds the corners itself.
+
 **The next three steps**
 
 1. **The wake-up through Apple:** written for the app and the message server ([below](#the-wake-up-through-apple)). The test sends a signal for a message with `simctl push`. Signals for calls can't be played in the simulator.
@@ -185,7 +189,7 @@ Apple's rule [2.3.10](https://developer.apple.com/app-store/review/guidelines/) 
 - Whether our Makepad changes (`patches/makepad/`) fit and work on iPhone. Many are for Android only; the ones for text matter here too.
 - What sound, camera and the call screen do in the simulator on such a Mac. Developers [report](https://developer.apple.com/forums/thread/796868) that the simulator gets no push address on virtual Macs like GitHub's, so the real wake-up probably needs the iPhone.
 - Whether direct connections work on iPhone as they do on Android.
-- Apple's review: its questions about encryption, the privacy details for the store page, and its rules for chat apps. Not looked up yet.
+- Apple's review. What its rules mean for GhalBol: [APP_STORE_LISTING.md](APP_STORE_LISTING.md#usual-reasons-for-a-refusal).
 
 ## Order of work
 
@@ -194,7 +198,7 @@ Apple's rule [2.3.10](https://developer.apple.com/app-store/review/guidelines/) 
 3. **Phone parts.** Keychain, Face ID, notices, sharing, network changes.
 4. **Calls.** Sound, camera, video, then CallKit. As far as the simulator goes.
 5. **Wake-up through Apple,** in the app and on the message server. A change on the live server needs its own go-ahead.
-6. **Nearly ready:** get an iPhone, join Apple's program as Gotigin, set up signing and the upload from GitHub. Signing keys are kept as GitHub secrets, never in the repository.
+6. **Nearly ready:** the owner's steps after the enrolment ([APPLE_STEPS.md](APPLE_STEPS.md)). Signing keys are kept as GitHub secrets, never in the repository.
 7. **Last tests on the real iPhone,** with TestFlight: ear, camera, ringing while locked, mobile data, and calls with Android, Linux and Windows.
 8. **App Store:** store page, privacy details, review, website.
 

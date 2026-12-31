@@ -3,7 +3,10 @@
 # a second start, an invitation, messages both ways, calls, and a link from outside. It clicks on
 # what it reads in pictures of the windows, and leaves those pictures and the logs in <out>.
 #
-#   scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" <out>
+#   scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" <out> [alone]
+#
+# "alone" leaves A and B out: in the sandbox of the store all copies share one folder, wherever the
+# home folder is.
 #
 # Everything stays on this Mac: the app talks to the servers that this script starts. A and B
 # have a home folder of their own under <out>; C uses that of the test Mac. Written for the bash 3.2 that macOS has.
@@ -83,119 +86,123 @@ account() { # <name> <pid>
   hand "$2" shot "$OUT/$1-3-chats.png"
 }
 
-# macOS shows notices only of an app that it knows.
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
-start A light
-sleep 5
-hand screen shot "$OUT/A-0-screen.png"
-account A "$PID_A"
+two_people() {
+  # macOS shows notices only of an app that it knows.
+  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
+  start A light
+  sleep 5
+  hand screen shot "$OUT/A-0-screen.png"
+  account A "$PID_A"
 
-# The same home again: this start must end by itself, and leave the first one running.
-HOME="$OUT/home-A" "$BIN" >"$OUT/app-second.log" 2>&1 &
-SECOND=$!
-for _ in $(seq 1 40); do kill -0 $SECOND 2>/dev/null || break; sleep 0.5; done
-if kill -0 $SECOND 2>/dev/null; then kill $SECOND; bad "a second copy goes on running"
-elif kill -0 "$PID_A" 2>/dev/null; then good "a second start ends and leaves the first copy"
-else bad "a second start ended the first copy"; fi
+  # The same home again: this start must end by itself, and leave the first one running.
+  HOME="$OUT/home-A" "$BIN" >"$OUT/app-second.log" 2>&1 &
+  SECOND=$!
+  for _ in $(seq 1 40); do kill -0 $SECOND 2>/dev/null || break; sleep 0.5; done
+  if kill -0 $SECOND 2>/dev/null; then kill $SECOND; bad "a second copy goes on running"
+  elif kill -0 "$PID_A" 2>/dev/null; then good "a second start ends and leaves the first copy"
+  else bad "a second start ended the first copy"; fi
 
-start B dark
-account B "$PID_B"
+  start B dark
+  account B "$PID_B"
 
-must "B: Invite" hand "$PID_B" click 20 "Invite"
-hand "$PID_B" shot "$OUT/B-4-invite.png"
-printf '' | pbcopy
-# The blue button below the picture.
-must "B: copy the link" hand "$PID_B" tap 50 94
-sleep 1
-LINK="$(pbpaste)"
-[[ "$LINK" == https://ghalbol.com/connect/* ]] && good "B: the link is on the clipboard" || stop "B: clipboard has \"$LINK\""
+  must "B: Invite" hand "$PID_B" click 20 "Invite"
+  hand "$PID_B" shot "$OUT/B-4-invite.png"
+  printf '' | pbcopy
+  # The blue button below the picture.
+  must "B: copy the link" hand "$PID_B" tap 50 94
+  sleep 1
+  LINK="$(pbpaste)"
+  [[ "$LINK" == https://ghalbol.com/connect/* ]] && good "B: the link is on the clipboard" || stop "B: clipboard has \"$LINK\""
 
-must "A: Join" hand "$PID_A" click 20 "Join"
-must "A: field for the link" hand "$PID_A" click 10 "Invitation link"
-hand "$PID_A" type "$LINK"
-hand "$PID_A" shot "$OUT/A-4-join.png"
-# The button "Join" below; the eyes miss so short a word in white.
-must "A: join" hand "$PID_A" tap 50 94
-hand "$PID_A" wait 20 "Message" >/dev/null 2>&1 || hand "$PID_A" click 20 "Tap to open chat" >/dev/null 2>&1
-must "A: chat with B" hand "$PID_A" click 20 "Message"
-hand "$PID_A" type "Hello from a Mac"
-hand "$PID_A" return
-hand "$PID_B" click 5 "Chats" >/dev/null 2>&1 || hand "$PID_B" click 5 "Back" >/dev/null 2>&1
-must "B: the message is there" hand "$PID_B" click 60 "Hello from a Mac"
-must "B: chat with A" hand "$PID_B" click 20 "Message"
-hand "$PID_B" type "And hello back"
-hand "$PID_B" return
-must "A: the answer is there" hand "$PID_A" wait 60 "And hello back"
-sleep 3
-hand "$PID_A" shot "$OUT/A-5-chat.png"
-hand "$PID_B" shot "$OUT/B-5-chat.png"
-hand screen shot "$OUT/screen.png"
+  must "A: Join" hand "$PID_A" click 20 "Join"
+  must "A: field for the link" hand "$PID_A" click 10 "Invitation link"
+  hand "$PID_A" type "$LINK"
+  hand "$PID_A" shot "$OUT/A-4-join.png"
+  # The button "Join" below; the eyes miss so short a word in white.
+  must "A: join" hand "$PID_A" tap 50 94
+  hand "$PID_A" wait 20 "Message" >/dev/null 2>&1 || hand "$PID_A" click 20 "Tap to open chat" >/dev/null 2>&1
+  must "A: chat with B" hand "$PID_A" click 20 "Message"
+  hand "$PID_A" type "Hello from a Mac"
+  hand "$PID_A" return
+  hand "$PID_B" click 5 "Chats" >/dev/null 2>&1 || hand "$PID_B" click 5 "Back" >/dev/null 2>&1
+  must "B: the message is there" hand "$PID_B" click 60 "Hello from a Mac"
+  must "B: chat with A" hand "$PID_B" click 20 "Message"
+  hand "$PID_B" type "And hello back"
+  hand "$PID_B" return
+  must "A: the answer is there" hand "$PID_A" wait 60 "And hello back"
+  sleep 3
+  hand "$PID_A" shot "$OUT/A-5-chat.png"
+  hand "$PID_B" shot "$OUT/B-5-chat.png"
+  hand screen shot "$OUT/screen.png"
 
-# A sends a file: the paper clip, then the file window of macOS, where "/" asks for a path.
-echo "a file from a Mac" >/tmp/from-a-mac.txt
-hand "$PID_A" tap 54.9 96.3
-sleep 2
-hand screen shot "$OUT/file-1-window.png"
-hand "$PID_A" type "/"
-sleep 1
-hand "$PID_A" type "tmp/from-a-mac.txt"
-sleep 2
-hand screen shot "$OUT/file-2-path.png"
-hand "$PID_A" return
-sleep 2
-hand screen shot "$OUT/file-3-chosen.png"
-hand "$PID_A" return
-sleep 3
-hand screen shot "$OUT/file-4-before.png"
-hand "$PID_A" tap 84.2 95.2
-should "B: the file is there" hand "$PID_B" wait 30 "from-a-mac"
-hand screen shot "$OUT/file-5-after.png"
-# A file window that is still open would block the rest.
-[[ $FAILED == 0 ]] || { hand "$PID_A" escape; hand "$PID_A" escape; }
-
-# The buttons of a video call hide after a while, and come back when the mouse moves.
-hang_up() {
-  for _ in 1 2 3 4; do
-    hand "$PID_A" click 1 "End call" 2>/dev/null && return
-    hand "$PID_A" scroll 1
-    hand "$PID_A" shot "$OUT/call-buttons.png"
-  done
-  return 1
-}
-
-# call <voice|video> <words in the menu>: A calls B
-call() {
-  hand "$PID_A" tap 97.5 7.5
-  hand "$PID_A" shot "$OUT/A-6-menu.png"
-  should "$1 call: menu" hand "$PID_A" click 10 "$2" || return
+  # A sends a file: the paper clip, then the file window of macOS, where "/" asks for a path.
+  echo "a file from a Mac" >/tmp/from-a-mac.txt
+  hand "$PID_A" tap 54.9 96.3
   sleep 2
-  hand screen shot "$OUT/call-$1-1-ringing.png"
-  should "$1 call: B accepts" hand "$PID_B" click 30 "Accept" || return
-  sleep 10
-  hand screen shot "$OUT/call-$1-2-screen.png"
-  hand "$PID_A" shot "$OUT/call-$1-3-A.png"
-  hand "$PID_B" shot "$OUT/call-$1-4-B.png"
-  should "$1 call: A hangs up" hang_up
-  sleep 4
-  hand "$PID_A" shot "$OUT/call-$1-5-after.png"
-}
-call voice "Voice call"
-call video "Video call"
+  hand screen shot "$OUT/file-1-window.png"
+  hand "$PID_A" type "/"
+  sleep 1
+  hand "$PID_A" type "tmp/from-a-mac.txt"
+  sleep 2
+  hand screen shot "$OUT/file-2-path.png"
+  hand "$PID_A" return
+  sleep 2
+  hand screen shot "$OUT/file-3-chosen.png"
+  hand "$PID_A" return
+  sleep 3
+  hand screen shot "$OUT/file-4-before.png"
+  hand "$PID_A" tap 84.2 95.2
+  should "B: the file is there" hand "$PID_B" wait 30 "from-a-mac"
+  hand screen shot "$OUT/file-5-after.png"
+  # A file window that is still open would block the rest.
+  [[ $FAILED == 0 ]] || { hand "$PID_A" escape; hand "$PID_A" escape; }
 
-# B ends. A link from outside comes to A, and after a new start the Keychain opens A's account.
-kill "$PID_B"; wait "$PID_B" 2>/dev/null
-hand "$PID_A" click 10 "Settings" >/dev/null
-should "open a ghalbol:// link" open -a "$APP" "ghalbol://${LINK#https://ghalbol.com/}"
-sleep 4
-hand screen shot "$OUT/link.png"
-kill -0 "$PID_A" 2>/dev/null && good "A still runs" || bad "A has ended"
-kill "$PID_A"; sleep 3
-kill -9 "$PID_A" 2>/dev/null && bad "A does not end when it is asked to"
-wait "$PID_A" 2>/dev/null
+  # The buttons of a video call hide after a while, and come back when the mouse moves.
+  hang_up() {
+    for _ in 1 2 3 4; do
+      hand "$PID_A" click 1 "End call" 2>/dev/null && return
+      hand "$PID_A" scroll 1
+      hand "$PID_A" shot "$OUT/call-buttons.png"
+    done
+    return 1
+  }
+
+  # call <voice|video> <words in the menu>: A calls B
+  call() {
+    hand "$PID_A" tap 97.5 7.5
+    hand "$PID_A" shot "$OUT/A-6-menu.png"
+    should "$1 call: menu" hand "$PID_A" click 10 "$2" || return
+    sleep 2
+    hand screen shot "$OUT/call-$1-1-ringing.png"
+    should "$1 call: B accepts" hand "$PID_B" click 30 "Accept" || return
+    sleep 10
+    hand screen shot "$OUT/call-$1-2-screen.png"
+    hand "$PID_A" shot "$OUT/call-$1-3-A.png"
+    hand "$PID_B" shot "$OUT/call-$1-4-B.png"
+    should "$1 call: A hangs up" hang_up
+    sleep 4
+    hand "$PID_A" shot "$OUT/call-$1-5-after.png"
+  }
+  call voice "Voice call"
+  call video "Video call"
+
+  # B ends. A link from outside comes to A, and after a new start the Keychain opens A's account.
+  kill "$PID_B"; wait "$PID_B" 2>/dev/null
+  hand "$PID_A" click 10 "Settings" >/dev/null
+  should "open a ghalbol:// link" open -a "$APP" "ghalbol://${LINK#https://ghalbol.com/}"
+  sleep 4
+  hand screen shot "$OUT/link.png"
+  kill -0 "$PID_A" 2>/dev/null && good "A still runs" || bad "A has ended"
+  kill "$PID_A"; sleep 3
+  kill -9 "$PID_A" 2>/dev/null && bad "A does not end when it is asked to"
+  wait "$PID_A" 2>/dev/null
+}
+[[ "${3:-}" == alone ]] || two_people
 
 # As a person starts it: by macOS itself and with this Mac's own home folder and Keychain. Only so
 # can macOS ask about notices, and only so is there a Keychain that opens the app the next time.
 INSTALLED="/Applications/$(basename "$APP")"
+rm -rf "$INSTALLED"
 ditto "$APP" "$INSTALLED"
 opened() {
   open -n "$INSTALLED" --stdout "$OUT/app-C.log" --stderr "$OUT/app-C.log"
@@ -204,6 +211,9 @@ opened() {
   PIDS+=("$PID_C")
 }
 opened
+if codesign -d --entitlements - "$INSTALLED" 2>/dev/null | grep -q app-sandbox; then
+  [[ -d "$HOME/Library/Containers/com.ghalbol.debug/Data" ]] && good "C: runs in the sandbox" || bad "C: no sandbox"
+fi
 account C "$PID_C"
 sleep 3
 hand screen shot "$OUT/C-1-questions.png"
@@ -251,7 +261,7 @@ should "C again: chats without the password" hand "$PID_C" wait 40 "New chat"
 hand screen shot "$OUT/C-4-again.png"
 
 # Is there a ringtone of the Mac's own that an app may read?
-find /System/Library -name '*.m4r' 2>/dev/null | head -5
+find /System/Library -path '*Ringtones*' -name '*.m4r' 2>/dev/null | head -5
 
 logs
 exit $FAILED

@@ -59,12 +59,56 @@ At least one, at most ten, of an iPhone with Dynamic Island: 1179 × 2556 pixels
 
 ## For the reviewer
 
-Sign-in: not required. Notes: "There is no account with us and no login on a server. On the first start, choose a password in the app yourself, for example GhalBol-review-1, type it twice and continue with 'Start with a new account'. Everything is then open. To try messages and calls, install the app on two devices: open Invite on one and scan its code with the other. People can be blocked and reported in the menu of each chat. VoIP pushes are used only for incoming calls, which are shown with CallKit at once."
+Sign-in: not required. Apple also asks for a name, a phone number and an email address for questions. Notes:
 
-Apple also asks for a name, a phone number and an email address for questions about the review.
+> GhalBol is a private messenger for two people. There is no account with us and no login on a server: the account is a key that the app makes on the iPhone.
+>
+> 1. Choose any password in the app, for example GhalBol-review-1, type it twice, and tap "Start with a new account". Go on without a copy.
+> 2. For messages and calls you need two devices with GhalBol. On the first open Invite; on the second scan the code or open the link. The attached video shows both.
+> 3. People can only write to each other after one has opened the other's invitation. There is no directory, no search for people and no public content. In the menu of each chat a person can be blocked and reported; reports reach us in the app, and we answer at support@gotigin.com.
+> 4. The account can be deleted in the app: tap Lock, then "Delete account on this device" on the page that asks for the password.
+> 5. Background modes: "voip" and "audio" for calls, which are shown with CallKit at once, "remote-notification" for messages. PushKit signals are sent for incoming calls only.
+> 6. Calls, messages and files are end-to-end encrypted. The local network is used only to reach a contact in the same Wi-Fi directly.
 
-## Still to be decided
+**Attach a video** of two iPhones (or an iPhone and a computer): invitation, message, call, block, report, delete the account. A reviewer with one device can't see the main thing otherwise.
 
-- **Encryption.** Apple asks whether the app contains encryption that needs papers. GhalBol encrypts messages and calls itself, so the answer is a legal declaration of the company, also about France. It is not in `Info.plist` until the company has decided ([Apple](https://developer.apple.com/help/app-store-connect/manage-app-information/overview-of-export-compliance/)).
-- **Privacy answers** ("App Privacy"). They have to match [DATA_SAFETY.md](DATA_SAFETY.md), `scripts/ios/PrivacyInfo.xcprivacy` and the privacy policy, which has to mention Apple's push service first.
-- **Age rating** by Apple's questions.
+## Privacy answers ("App Privacy")
+
+The same facts as in [DATA_SAFETY.md](DATA_SAFETY.md) and in `scripts/ios/PrivacyInfo.xcprivacy`; change all three together. Everything: purpose "App Functionality", not used for tracking.
+
+| Apple's type | Linked to the person | What it is |
+| --- | --- | --- |
+| Contacts: Contacts | yes | Not the address book, which the app never reads. The delivery server knows for up to 30 days which public key wrote to which |
+| Identifiers: User ID | yes | The public key |
+| Identifiers: Device ID | yes | The addresses that Apple gives the app for its signals |
+| User Content: Customer Support | no | The words of a letter with "Write to us", sent with a key made for that letter |
+| Diagnostics: Crash Data, Other Diagnostic Data | no | Only in such a letter |
+
+Messages, photos, voice notes, files and calls are not on the list: they are end-to-end encrypted and we can't read them. Apple counts as "collected" what we can access.
+
+## Age rating
+
+The form asks questions and works out the rating. Yes: "Messaging and Chat". No: ads, unrestricted web access, gambling, contests, medical content, and all kinds of content (none comes from us). "User-Generated Content" is meant for broad distribution ([Apple's words](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions/)); GhalBol has only private chats, so: no. "Parental Controls" and "Age Assurance": no.
+
+## Usual reasons for a refusal
+
+Checked against [Apple's rules](https://developer.apple.com/app-store/review/guidelines/) on 2026-12-31.
+
+| Rule | GhalBol |
+| --- | --- |
+| 1.2 Block, report, a way to reach us | There, in each chat. Agreement to the terms on the first page |
+| 1.2 "Random or anonymous chat" is not wanted | Only with people who were invited; the notes say so |
+| 2.1 The reviewer has to see everything | No login; a video for what needs two devices. The message server must have Apple's key before the review, otherwise calls don't ring |
+| 2.3.10 No other phone systems or stores | [Checked](IPHONE_PLAN.md#words-that-apple-doesnt-want) |
+| 2.4.1 An iPhone app has to run on an iPad too | Not tried yet |
+| 2.5.4 Background only for its purpose | Calls and messages only |
+| 4.5.4 The app works without push notices | It does while it is open. No advertising in them |
+| 5.1.1 Policy in the app, deleting the account in the app | Both there. Apple wants the deletion [easy to find](https://developer.apple.com/support/offering-account-deletion-in-your-app), usually in the settings; ours is only on the password page, so a line in Settings would be safer. The public policy has to name Apple's push service first (written in this version) |
+| Icon without transparency, reasons for system functions, right SDK | `scripts/ios/check-store.sh` looks at the finished app |
+| China: apps with CallKit [are refused there](https://developer.apple.com/forums/thread/698413) | Leave China mainland out of the countries |
+
+## Still to be decided by the company
+
+1. **Encryption.** GhalBol brings its own copies of known, public algorithms (not only those of iOS). For that Apple [wants](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/) one paper: the French declaration, and only if the app is offered in France. **Suggested: begin without France,** file the declaration, and add France later. The answer is a legal statement of the company, so `ITSAppUsesNonExemptEncryption` is not in `Info.plist` yet; until then App Store Connect asks at each upload. Apple also [points](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations) to a yearly report to the US government that may be due; that needs somebody who knows the law.
+2. **Trader in the EU.** A company normally is one. Apple then [shows](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/) its address, a phone number and an email address on the store page in the EU, and wants a document about the company. Without an answer the app is not offered there.
+3. **Age laws** in Texas, California, Brazil and other places. Apple [says](https://developer.apple.com/support/age-assurance/) that apps have to ask for the age range where the law requires it. GhalBol does not do that yet. To be looked into before the app is offered there.

@@ -11,6 +11,7 @@ on:
       - 'scripts/*ios*'
       - 'scripts/ios/**'
       - 'scripts/macos/hand.swift'
+      - 'scripts/macos/*certificate.sh'
       - 'scripts/makepad-text-patches.sh'
       - 'Cargo.lock'
       - '.github/workflows/ios.yml'
@@ -85,3 +86,27 @@ jobs:
         run: |
           rustup target add aarch64-apple-ios
           AWS_LC_SYS_CMAKE_BUILDER=1 IPHONEOS_DEPLOYMENT_TARGET=16.0 cargo check -p ghalbol_app --target aarch64-apple-ios
+
+  # Slow, so only for a pull request with the label "iphone package", or by hand.
+  package:
+    name: Package for the store, with a test certificate
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'iphone package')
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ios-package
+          cache-on-failure: true
+      - name: Makepad without patches
+        run: rm -rf ~/.cargo/git/checkouts/makepad-*
+      - run: ./scripts/ios/test-package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iphone-package-unusable
+          path: dist/ghalbol-ios.ipa
+          retention-days: 3
