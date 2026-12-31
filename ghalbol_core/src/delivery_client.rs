@@ -293,6 +293,7 @@ pub async fn connect_and_auth(
         None => None,
     };
     Ok(DeliverySession {
+        not_kept: None,
         write,
         read,
         arrived,
@@ -342,6 +343,8 @@ pub struct DeliverySession {
     pub can_drop: bool,
     /// The server can wake paused phones ([`crate::wake`]).
     pub(crate) wakes_by: crate::wake::WakesBy,
+    /// Since when something waits in the mailbox because it could not be saved here.
+    pub(crate) not_kept: Option<std::time::Instant>,
     way: Way,
     cancel: Option<&'static AtomicBool>,
 }

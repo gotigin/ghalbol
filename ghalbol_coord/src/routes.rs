@@ -33,6 +33,9 @@ pub struct RouteState {
     pub sessions: SessionKeys,
 }
 
+/// Where every app that is online waits for calls.
+pub const PENDING_PATH: &str = "/v1/bridge/pending";
+
 pub fn router(app: Arc<AppState>) -> Router {
     let state = Arc::new(RouteState {
         app: Arc::clone(&app),
@@ -58,7 +61,7 @@ pub fn router(app: Arc<AppState>) -> Router {
         .route("/v1/peers/{identity_wire}", get(get_peer))
         .route("/v1/bridge/challenge", post(bridge_challenge))
         .route("/v1/bridge/request", post(post_bridge_request))
-        .route("/v1/bridge/pending", get(get_bridge_pending))
+        .route(PENDING_PATH, get(get_bridge_pending))
         .route("/v1/relays", get(get_relays))
         .route("/v1/relay/report", post(post_report))
         .with_state(state)

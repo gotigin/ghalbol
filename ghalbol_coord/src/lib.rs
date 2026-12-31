@@ -46,6 +46,10 @@ pub const MAX_REQUEST_BODY_BYTES: usize = 64 * 1024;
 /// Concurrent HTTP work. Further requests are refused with 429.
 pub const MAX_INFLIGHT_REQUESTS: usize = 512;
 
+/// Questions for calls that wait for an answer. Every app that is online keeps one open, which is
+/// no work, so they are not among [`MAX_INFLIGHT_REQUESTS`].
+pub const MAX_WAITING_QUESTIONS: usize = 16_384;
+
 /// Shared application state.
 pub struct AppState {
     pub config: ServerConfig,
@@ -100,11 +104,13 @@ pub fn router(state: Arc<AppState>) -> Router {
 /// Production app: routes + body limit + in-flight cap + request tracing.
 pub fn app(state: Arc<AppState>) -> Router {
     let inflight = Arc::new(Semaphore::new(MAX_INFLIGHT_REQUESTS));
+    let waiting = Arc::new(Semaphore::new(MAX_WAITING_QUESTIONS));
     router(state)
         .layer(RequestBodyLimitLayer::new(MAX_REQUEST_BODY_BYTES))
         .layer(axum::middleware::from_fn(
             move |req: Request, next: Next| {
-                let inflight = Arc::clone(&inflight);
+                let waits = req.uri().path() == routes::PENDING_PATH;
+                let inflight = Arc::clone(if waits { &waiting } else { &inflight });
                 async move {
                     match inflight.try_acquire_owned() {
                         Ok(permit) => {
