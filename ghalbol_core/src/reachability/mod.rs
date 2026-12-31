@@ -121,12 +121,7 @@ pub fn calls_take_tor() -> bool {
 /// Both devices wait longer when one of them takes Tor: the other one would otherwise replace a
 /// connection that only pauses, and could not be told about the new one during the pause.
 pub(crate) fn patience(usual: std::time::Duration) -> std::time::Duration {
-    let ours = Pace::of_calls();
-    match peer_of_call().map_or(ours, |peer| ours.max(peer)) {
-        Pace::Usual => usual,
-        Pace::Slow => usual * 3,
-        Pace::Slowest => usual * 8,
-    }
+    peer_of_call().unwrap_or_default().patience(usual)
 }
 
 /// How quickly calls through the server get an answer on one side.
@@ -148,6 +143,15 @@ impl Pace {
             false => Self::Usual,
         }
     }
+
+    /// [`patience`] with somebody whose pace is this one.
+    pub(crate) fn patience(self, usual: std::time::Duration) -> std::time::Duration {
+        match self.max(Self::of_calls()) {
+            Self::Usual => usual,
+            Self::Slow => usual * 3,
+            Self::Slowest => usual * 8,
+        }
+    }
 }
 
 /// The people whose present connection to us goes through Tor on their side.
@@ -161,6 +165,12 @@ pub(crate) fn note_peer(peer: &str, pace: Pace) {
     } else {
         peers.remove(peer);
     }
+}
+
+/// The slowest pace of ours and of everybody who is connected.
+pub(crate) fn slowest_pace() -> Pace {
+    let peers = SLOW_PEERS.lock().unwrap_or_else(|e| e.into_inner()).values().max().copied();
+    peers.unwrap_or_default().max(Pace::of_calls())
 }
 
 fn peer_of_call() -> Option<Pace> {

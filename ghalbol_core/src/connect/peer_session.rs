@@ -1,6 +1,6 @@
 //! One peer TCP session: Noise XX + channel mux read/write loops.
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, RwLock};
 use std::time::{Duration, Instant};
@@ -26,6 +26,25 @@ use crate::p2p::native_log;
 
 /// Wall-clock guard for half-open TCP before transport mode (peer may stall mid-handshake).
 const NOISE_HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(20);
+/// The same on a bridge to somebody who has just not come in that time: through Tor's slowest entrance
+/// it takes longer to get there.
+const LATE_HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(45);
+/// So long it is remembered who came late.
+const LATE_FOR: Duration = Duration::from_secs(5 * 60);
+static CAME_LATE: std::sync::Mutex<BTreeMap<SessionPeer, Instant>> = std::sync::Mutex::new(BTreeMap::new());
+
+fn handshake_time(peer: &SessionPeer, direct: bool) -> Duration {
+    let mut late = CAME_LATE.lock().unwrap_or_else(|e| e.into_inner());
+    late.retain(|_, at| at.elapsed() < LATE_FOR);
+    let long = !direct && (late.contains_key(peer) || Pace::of_calls() == Pace::Slowest);
+    if long { LATE_HANDSHAKE_TIMEOUT } else { NOISE_HANDSHAKE_TIMEOUT }
+}
+
+fn note_late(peer: &SessionPeer) {
+    if !peer.is_empty() {
+        CAME_LATE.lock().unwrap_or_else(|e| e.into_inner()).insert(peer.clone(), Instant::now());
+    }
+}
 /// Two short messages on the local network.
 const KNOCK_TIMEOUT: Duration = Duration::from_secs(5);
 /// Cap parallel TCP dials so a coord addr list cannot pin unbounded `dial_inflight` entries.
@@ -141,8 +160,8 @@ fn call_answer_limit(slowest: Option<Duration>) -> Duration {
 
 /// Whether a running call gives this connection up. `waits`: since when it waits for an answer;
 /// `stuck`: how long the question is unanswered, or a small packet could not be written.
-fn call_gives_up(path: &PathTime, waits: Option<Instant>, stuck: Duration, now: Instant) -> bool {
-    let limit = patience(call_answer_limit(path.slowest_recent()));
+fn call_gives_up(path: &PathTime, pace: Pace, waits: Option<Instant>, stuck: Duration, now: Instant) -> bool {
+    let limit = pace.patience(call_answer_limit(path.slowest_recent()));
     waits.is_some_and(|since| stuck >= limit && path.silence(since, now) >= limit)
 }
 
@@ -583,7 +602,7 @@ where
             ConnectNoiseSession::responder(&identity, &transport_pk, knock_key, read, write).await
         }
     };
-    let hs = tokio::time::timeout(NOISE_HANDSHAKE_TIMEOUT, hs_fut).await;
+    let hs = tokio::time::timeout(handshake_time(&expected_peer, direct), hs_fut).await;
     let (noise, remote, read, write) = match hs {
         Ok(Ok(v)) => v,
         Ok(Err(e)) => {
@@ -600,6 +619,9 @@ where
             return false;
         }
         Err(_) => {
+            if !direct {
+                note_late(&expected_peer);
+            }
             if is_outbound {
                 end_outbound_dial(&registry, &expected_peer, &expected_peer);
             }
@@ -731,6 +753,7 @@ where
     #[cfg(test)]
     mux_parse_tests::note_path(&peer_wire, &path_w);
     let (stop_tx, mut stop_rx) = mpsc::channel::<()>(1);
+    let pace = if direct { Pace::Usual } else { remote.pace };
 
     let write_task = tokio::spawn(async move {
         let mut write = write;
@@ -754,8 +777,8 @@ where
             }
             let now = Instant::now();
             let unanswered = path_w.unanswered(now);
-            if (still_there && unanswered >= patience(NO_ANSWER_LIMIT))
-                || call_gives_up(&path_w, outbox.call_waits, unanswered, now)
+            if (still_there && unanswered >= pace.patience(NO_ANSWER_LIMIT))
+                || call_gives_up(&path_w, pace, outbox.call_waits, unanswered, now)
             {
                 native_log::info("connect", "the peer does not answer".to_string());
                 break;
@@ -792,7 +815,7 @@ where
                         outbox.push(item);
                     }
                     let now = Instant::now();
-                    if small && call_gives_up(&path_w, outbox.call_waits, now - began, now) {
+                    if small && call_gives_up(&path_w, pace, outbox.call_waits, now - began, now) {
                         native_log::info("connect", "the peer does not answer, and nothing goes out".to_string());
                         break Err("no answer".to_string());
                     }
@@ -1392,6 +1415,15 @@ mod mux_parse_tests {
         }
     }
 
+    #[test]
+    fn who_came_late_gets_more_time_on_the_next_bridge() {
+        let peer = "came-late-test".to_string();
+        assert_eq!(handshake_time(&peer, false), NOISE_HANDSHAKE_TIMEOUT);
+        note_late(&peer);
+        assert_eq!(handshake_time(&peer, false), LATE_HANDSHAKE_TIMEOUT);
+        assert_eq!(handshake_time(&peer, true), NOISE_HANDSHAKE_TIMEOUT);
+    }
+
     #[tokio::test]
     async fn a_running_call_keeps_a_slow_connection_that_works() {
         let net = Arc::new(Net { delay: Duration::from_millis(650), ..Net::default() });
@@ -1413,10 +1445,11 @@ mod mux_parse_tests {
         path.asked(t);
         path.answered(t + ms(40));
         let (later, stuck) = (t + ms(5_000), ms(1_500));
-        assert!(call_gives_up(&path, Some(t), stuck, later));
-        assert!(!call_gives_up(&path, None, stuck, later), "no call");
+        assert!(call_gives_up(&path, Pace::Usual, Some(t), stuck, later));
+        assert!(!call_gives_up(&path, Pace::Usual, None, stuck, later), "no call");
         // The answer is late, but something else arrives.
         path.heard(t + ms(4_500));
-        assert!(!call_gives_up(&path, Some(t), stuck, later));
+        assert!(!call_gives_up(&path, Pace::Slowest, Some(t), stuck, later), "through meek");
+        assert!(!call_gives_up(&path, Pace::Usual, Some(t), stuck, later));
     }
 }
