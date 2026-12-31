@@ -8,9 +8,11 @@ Nobody here owns a Mac. Everything below marked as tried was tried on the Macs t
 
 Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (draft). It is not merged before version 1.3.0 is out. The iPhone version (pull request 228) builds on this branch and shares the files named `apple_*.rs` and `codec_videotoolbox.rs`: change them in one place and tell the other.
 
-**Seen to work on GitHub's Macs:** all tests of `ghalbol_core`, also those for Apple's voice unit, network monitor and video hardware; the type check for Intel; the app starts in the light and the dark look; two new accounts; a second start ends and leaves the first copy; the invitation page, and its link on the clipboard; the package for both processors (97 MB as `.dmg`), copied out of the `.dmg` and started; joining with a link, messages both ways with their ticks, a voice call and a video call with the test picture (direct, encoded by Apple's hardware or OpenH264), a file chosen in the file window of macOS and received, and a `ghalbol://` link from outside.
+**Seen to work on GitHub's Macs:** all tests of `ghalbol_core`, also those for Apple's voice unit, network monitor and video hardware; the type check for Intel; the app starts in the light and the dark look; two new accounts; a second start ends and leaves the first copy; the invitation page, and its link on the clipboard; the package for both processors (97 MB as `.dmg`), copied out of the `.dmg` and started; joining with a link, messages both ways with their ticks, a voice call and a video call with the test picture (direct, encoded by Apple's hardware or OpenH264), a file chosen in the file window of macOS and received, a `ghalbol://` link from outside, the question about the local network, and a new start without the password ("Don't ask on this device", kept in the Keychain).
 
-**Written, not yet seen to work:** notices (macOS refused the permission on the test Mac; the log now says why), the Keychain (the setting "Don't ask on this device"), and opening files and pages.
+**Written, not yet seen to work:** opening files and pages, and notices. macOS answers "Notifications are not allowed for this application" on the test Mac, also when macOS itself starts the app from the Applications folder. The likely reason is that the app has no signature from Apple yet; try again with the first signed app.
+
+**Seen once, not explained (2026-12-31):** in one of the runs the first start from the Applications folder drew the words, but not the shapes behind them (password fields, blue button), for at least 14 seconds. The next run drew them within 3 seconds. Makepad prepares shapes in the background; `check-app.sh` now waits up to 90 seconds for them and prints what Metal says, so a run that fails there tells more.
 
 **Start a test:** push to the branch. A change in the paths listed in `.github/workflows/macos.yml` starts it; `[mac package]` in the last commit message also builds the package. Then:
 
@@ -24,8 +26,8 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 
 **Next steps:**
 
-1. Go on with `scripts/macos/check-app.sh` until notices, a sent file and the new start without a password are "ok", and look at the pictures.
-2. Try the version with the App Store's sandbox (`--store`) the same way.
+1. Try the version with the App Store's sandbox (`--store`) with `scripts/macos/check-app.sh`.
+2. Look again at the shapes that were missing once, if it comes back.
 
 ## What is there
 
