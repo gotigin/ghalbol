@@ -1049,6 +1049,8 @@ impl App {
         self.accounts.clear();
         self.other_account = false;
         self.old_is_back = false;
+        // What comes next is another page, and begins at its top.
+        self.ui.view(cx, ids!(unlock_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
         self.password.clear();
         self.secret.clear();
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
