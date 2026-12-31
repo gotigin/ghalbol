@@ -73,6 +73,8 @@
         <p id="plain" hidden><a class="plain" href="https://play.google.com/store/apps/details?id=com.ghalbol" data-i18n="invite_plain">Install without showing this invitation to Google Play</a></p>
         <a class="btn" id="android" href="/download/android" data-i18n="cta_android_dl" hidden>Android download</a>
         <a class="btn primary" id="microsoft" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" data-i18n="cta_microsoft_store" hidden>Microsoft Store</a>
+        <a class="btn primary" id="iphone" href="/download/iphone" data-i18n="cta_app_store" hidden>App Store</a>
+        <a class="btn primary" id="mac" href="/download/mac" data-i18n="cta_mac_dl" hidden>Mac download</a>
         <a class="btn" id="linux" href="/download/linux" data-i18n="cta_linux_dl">Linux download</a>
       </li>
       <li id="open-here" hidden>
@@ -122,7 +124,10 @@
       var linux = /Linux|X11/.test(ua) && !/Android|CrOS/.test(ua);
       var phone = /Android/.test(ua) || (linux && navigator.maxTouchPoints > 0);
       var windows = /Windows NT/.test(ua);
-      var runsHere = phone || linux || windows;
+      // An iPad says Macintosh too: again the touch screen tells them apart.
+      var mac = /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1);
+      var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && !mac);
+      var runsHere = phone || linux || windows || mac || iphone;
       show("not-here", !runsHere);
       show("steps", runsHere);
       show("play", phone);
@@ -130,6 +135,8 @@
       show("android", phone);
       show("microsoft", windows);
       show("linux", linux);
+      show("iphone", iphone);
+      show("mac", mac);
       if (!phone) el("linux").className = "btn primary";
 
       // The browsers built into other apps show an error page for a link into an app.

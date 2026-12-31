@@ -646,7 +646,9 @@ script_mod! {
                                     wrap_spacing: 10.
                                     cta_google_play := PrimaryBtn{ text: "Google Play" }
                                     cta_microsoft_top := PrimaryBtn{ text: "Microsoft Store" }
+                                    cta_app_store_top := PrimaryBtn{ text: "App Store" }
                                     cta_linux_dl := GhostBtn{ text: "Linux download" }
+                                    cta_mac_dl := GhostBtn{ text: "Mac download" }
                                 }
                             }
 
@@ -660,7 +662,7 @@ script_mod! {
 
                             platforms := BandAlt{
                                 plat_eyebrow := Eyebrow{ body: "GhalBol · Platforms" }
-                                plat_title := Subhead{ body: "Android, Windows, Linux" }
+                                plat_title := Subhead{ body: "Android, Windows, Linux, Mac, iPhone" }
                                 plat_cards := View{
                                     width: Fill height: Fit
                                     flow: Right
@@ -680,6 +682,21 @@ script_mod! {
                                         plat_linux_title := CardTitle{ body: "Linux x86_64" }
                                         plat_linux_body := Body{ body: "Extract the release archive, then ./install.sh (per-user) or ./run.sh to try in place." }
                                         cta_linux_plat := GhostBtn{ text: "Linux download" }
+                                    }
+                                }
+                                plat_cards_apple := View{
+                                    width: Fill height: Fit
+                                    flow: Right
+                                    spacing: 16.
+                                    plat_iphone := Panel{
+                                        plat_iphone_title := CardTitle{ body: "iPhone" }
+                                        plat_iphone_body := Body{ body: "Install the app" }
+                                        cta_app_store := PrimaryBtn{ text: "App Store" }
+                                    }
+                                    plat_mac := Panel{
+                                        plat_mac_title := CardTitle{ body: "Mac" }
+                                        plat_mac_body := Body{ body: "Install the app" }
+                                        cta_mac_plat := GhostBtn{ text: "Mac download" }
                                     }
                                 }
                             }

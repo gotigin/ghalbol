@@ -31,13 +31,15 @@ feat_id_body	כל התקנה יוצרת זהות הצפנה מקומית. הזמ
 cta_google_play	Google Play
 cta_linux_dl	הורדה ל-Linux
 cta_android_dl	הורדה ל-Android
+cta_mac_dl	הורדה ל-Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · הזמנות
 invite_band_title	סריקה אחת. חיבור כשאתם מקוונים.
 invite_step1	שתפו את הקישור https://ghalbol.com/connect/… או את ה-QR מתוך הזמנה ב-GhalBol.
 invite_step2	הצד השני פותח אותו ב-GhalBol (או מתקין קודם מ-Play או מ-Windows/Linux).
 invite_step3	כששני הצדדים ניתנים להשגה, הצ׳אט והשיחות מתחברים.
 plat_eyebrow	GhalBol · פלטפורמות
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	התקינו את GhalBol מ-Play. App Links מאומתים פותחים הזמנות ישר ביישום כשאפשר.
 cta_open_play	פתיחת Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	חלצו את ארכיון המהדורה, ואז ./install.sh (למשתמש) או ./run.sh כדי לנסות במקום.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	שמות
 names_title	סימן מסחר, חברה, מותג
 names_body	Gotigin הוא סימן המסחר (המקום שבו הטכנולוגיה פוגשת את הגילוי). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED היא החברה. GhalBol הוא המותג למוצרי תקשורת; האתר הזה הוא ghalbol.com. המסר הוא מה שיוצא היום. שמות החבילות והדומיין נשארים ghalbol — מילה אחת.
@@ -53,6 +57,7 @@ linux_title	GhalBol ל-Linux
 linux_lead	חבילת ייצור ל-x86_64. חלצו את הארכיון, ואז הריצו ./install.sh (למשתמש, אל ~/.local) או ./run.sh כדי לנסות במקום.
 android_title	GhalBol ל-Android
 android_lead	לטלפונים בלי Google Play. פתחו את הקובץ שהורד ואשרו את ההתקנה אם Android שואל. עדכונים מכאן או מ-Google Play שומרים על החשבון והצ'אטים שלכם.
+mac_title	GhalBol ל-Mac
 linux_download	הורדת חבילת Linux
 invite_kicker	הזמנה
 invite_h1	הצטרפות ב-GhalBol

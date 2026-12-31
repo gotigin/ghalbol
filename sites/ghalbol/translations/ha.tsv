@@ -31,13 +31,15 @@ feat_id_body	Kowane shigarwa yana ƙirƙirar shaidar ɓoye ta gida. Gayyata da Q
 cta_google_play	Google Play
 cta_linux_dl	Zazzage Linux
 cta_android_dl	Zazzage Android
+cta_mac_dl	Zazzage Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Gayyatoci
 invite_band_title	Duba sau ɗaya. Haɗa idan kana kan layi.
 invite_step1	Raba mahaɗinka https://ghalbol.com/connect/… ko QR daga Gayyata a cikin GhalBol.
 invite_step2	Suna buɗe shi a cikin GhalBol (ko su shigar da farko daga Play ko Windows/Linux).
 invite_step3	Idan duka biyu ana iya isa gare su, tattaunawa da kiraye-kiraye suna haɗuwa.
 plat_eyebrow	GhalBol · Dandamali
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Shigar da GhalBol daga Play. App Links da aka tabbatar suna buɗe gayyatoci kai tsaye cikin manhaja idan ya yiwu.
 cta_open_play	Buɗe Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Buɗe ajiyar fitowa, sai ./install.sh (ga kowane mai amfani) ko ./run.sh don gwada a wurin.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Sunaye
 names_title	Alamar kasuwanci, kamfani, alama
 names_body	Gotigin alamar kasuwanci ce (Inda fasaha ta haɗu da gano). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kamfani ne. GhalBol alamar kayayyakin sadarwa ce; wannan shafi ghalbol.com ne. Manzo shi ne abin da ke fitowa yau. Sunayen fakiti da yanki suna kasancewa ghalbol — kalma ɗaya.
@@ -53,6 +57,7 @@ linux_title	GhalBol don Linux
 linux_lead	Damfarin samarwa na x86_64. Buɗe ajiya, sai ka gudanar da ./install.sh (ga kowane mai amfani, zuwa ~/.local) ko ./run.sh don gwada a wurin.
 android_title	GhalBol don Android
 android_lead	Don wayoyin da ba su da Google Play. Buɗe fayil ɗin da aka sauke, ka yarda da shigarwa idan Android ta tambaya. Sabuntawa daga nan ko daga Google Play tana barin asusunka da hirarrakinka.
+mac_title	GhalBol don Mac
 linux_download	Zazzage damfarin Linux
 invite_kicker	Gayyata
 invite_h1	Shiga a GhalBol

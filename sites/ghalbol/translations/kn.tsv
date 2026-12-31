@@ -31,13 +31,15 @@ feat_id_body	ಪ್ರತಿ ಅನುಸ್ಥಾಪನೆ ಸ್ಥಳೀಯ �
 cta_google_play	Google Play
 cta_linux_dl	Linux ಡೌನ್‌ಲೋಡ್
 cta_android_dl	Android ಡೌನ್‌ಲೋಡ್
+cta_mac_dl	Mac ಡೌನ್‌ಲೋಡ್
+cta_app_store	App Store
 invite_eyebrow	GhalBol · ಆಹ್ವಾನಗಳು
 invite_band_title	ಒಮ್ಮೆ ಸ್ಕ್ಯಾನ್. ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರುವಾಗ ಸೇರಿ.
 invite_step1	GhalBol ನ ಆಹ್ವಾನದಿಂದ ನಿಮ್ಮ https://ghalbol.com/connect/… ಕೊಂಡಿ ಅಥವಾ QR ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.
 invite_step2	ಅವರು ಅದನ್ನು GhalBol ನಲ್ಲಿ ತೆರೆಯುತ್ತಾರೆ (ಅಥವಾ ಮೊದಲು Play / Windows/Linux ನಿಂದ ಅನುಸ್ಥಾಪಿಸುತ್ತಾರೆ).
 invite_step3	ಇಬ್ಬರೂ ತಲುಪಬಹುದಾದಾಗ ಚಾಟ್ ಮತ್ತು ಕರೆಗಳು ಸೇರುತ್ತವೆ.
 plat_eyebrow	GhalBol · ವೇದಿಕೆಗಳು
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play ನಿಂದ GhalBol ಅನುಸ್ಥಾಪಿಸಿ. ಪರಿಶೀಲಿತ App Links ಸಾಧ್ಯವಾದಾಗ ಆಹ್ವಾನಗಳನ್ನು ನೇರವಾಗಿ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತವೆ.
 cta_open_play	Play ಅಂಗಡಿ ತೆರೆಯಿರಿ
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ಬಿಡುಗಡೆ ಆರ್ಕೈವ್ ಅನ್ನು ಬಿಚ್ಚಿ, ನಂತರ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಾರ) ಅಥವಾ ಅಲ್ಲೇ ಪ್ರಯತ್ನಿಸಲು ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	ಹೆಸರುಗಳು
 names_title	ಟ್ರೇಡ್‌ಮಾರ್ಕ್, ಕಂಪನಿ, ಬ್ರಾಂಡ್
 names_body	Gotigin ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (ತಂತ್ರಜ್ಞಾನವು ಅನ್ವೇಷಣೆಯನ್ನು ಸಂಧಿಸುವೆಡೆ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ಕಂಪನಿ. GhalBol ಸಂವಹನ ಉತ್ಪನ್ನಗಳ ಬ್ರಾಂಡ್; ಈ ಸೈಟ್ ghalbol.com. ಸಂದೇಶವಾಹಕವೇ ಇಂದು ಬರುವುದು. ಪ್ಯಾಕೇಜ್ ಹೆಸರುಗಳು ಮತ್ತು ಡೊಮೇನ್ ghalbol ಆಗಿ ಉಳಿಯುತ್ತವೆ — ಒಂದು ಪದ.
@@ -53,6 +57,7 @@ linux_title	Linux ಗಾಗಿ GhalBol
 linux_lead	x86_64 ಉತ್ಪಾದನಾ ಕಟ್ಟು. ಆರ್ಕೈವ್ ಅನ್ನು ಬಿಚ್ಚಿ, ನಂತರ ./install.sh ಚಲಾಯಿಸಿ (ಪ್ರತಿ ಬಳಕೆದಾರ, ~/.local ಗೆ) ಅಥವಾ ಅಲ್ಲೇ ಪ್ರಯತ್ನಿಸಲು ./run.sh.
 android_title	Android ಗಾಗಿ GhalBol
 android_lead	Google Play ಇಲ್ಲದ ಫೋನ್‌ಗಳಿಗೆ. ಡೌನ್‌ಲೋಡ್ ಆದ ಫೈಲ್ ತೆರೆಯಿರಿ, Android ಕೇಳಿದರೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಅನುಮತಿಸಿ. ಇಲ್ಲಿಂದ ಅಥವಾ Google Play ನಿಂದ ಅಪ್‌ಡೇಟ್ ಮಾಡಿದರೂ ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಚಾಟ್‌ಗಳು ಉಳಿಯುತ್ತವೆ.
+mac_title	Mac ಗಾಗಿ GhalBol
 linux_download	Linux ಕಟ್ಟು ಡೌನ್‌ಲೋಡ್
 invite_kicker	ಆಹ್ವಾನ
 invite_h1	GhalBol ನಲ್ಲಿ ಸೇರಿ

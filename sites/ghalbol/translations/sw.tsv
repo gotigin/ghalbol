@@ -31,13 +31,15 @@ feat_id_body	Kila usakinishaji huunda utambulisho wa siri wa karibu. Alika kwa Q
 cta_google_play	Google Play
 cta_linux_dl	Upakuaji wa Linux
 cta_android_dl	Upakuaji wa Android
+cta_mac_dl	Upakuaji wa Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Mialiko
 invite_band_title	Changanua mara moja. Ungana ukiwa mtandaoni.
 invite_step1	Shiriki kiungo chako https://ghalbol.com/connect/… au QR kutoka Alika ndani ya GhalBol.
 invite_step2	Wao hukifungua ndani ya GhalBol (au kusakinisha kwanza kutoka Play au Windows/Linux).
 invite_step3	Wote wawili wanapofikika, soga na simu huungana.
 plat_eyebrow	GhalBol · Majukwaa
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Sakinisha GhalBol kutoka Play. App Links zilizothibitishwa hufungua mialiko moja kwa moja kwenye programu inapowezekana.
 cta_open_play	Fungua Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Fungua kumbukumbu ya toleo, kisha ./install.sh (kwa kila mtumiaji) au ./run.sh ili kujaribu papo hapo.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Majina
 names_title	Alama ya biashara, kampuni, chapa
 names_body	Gotigin ni alama ya biashara (Pale teknolojia inapokutana na ugunduzi). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni kampuni. GhalBol ni chapa ya bidhaa za mawasiliano; tovuti hii ni ghalbol.com. Mjumbe ndiye anayetoka leo. Majina ya vifurushi na kikoa hubaki ghalbol — neno moja.
@@ -53,6 +57,7 @@ linux_title	GhalBol kwa Linux
 linux_lead	Fungu la uzalishaji la x86_64. Fungua kumbukumbu, kisha endesha ./install.sh (kwa kila mtumiaji, kwenye ~/.local) au ./run.sh ili kujaribu papo hapo.
 android_title	GhalBol kwa Android
 android_lead	Kwa simu zisizo na Google Play. Fungua faili iliyopakuliwa na uruhusu usakinishaji Android ikiuliza. Masasisho kutoka hapa au Google Play huhifadhi akaunti na gumzo zako.
+mac_title	GhalBol kwa Mac
 linux_download	Pakua fungu la Linux
 invite_kicker	Mwaliko
 invite_h1	Jiunge kwenye GhalBol

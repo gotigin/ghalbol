@@ -31,13 +31,15 @@ feat_id_body	Mae pob gosodiad yn creu hunaniaeth cryptograffig leol. Gwahoddwch 
 cta_google_play	Google Play
 cta_linux_dl	Lawrlwythiad Linux
 cta_android_dl	Lawrlwythiad Android
+cta_mac_dl	Lawrlwythiad Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Gwahoddiadau
 invite_band_title	Sganiwch unwaith. Cysylltwch pan fyddwch ar-lein.
 invite_step1	Rhannwch eich dolen https://ghalbol.com/connect/… neu QR o Wahodd yn GhalBol.
 invite_step2	Maen nhw'n ei hagor yn GhalBol (neu'n gosod o Play / Windows/Linux yn gyntaf).
 invite_step3	Pan fydd y ddau yn gyraeddadwy, mae sgwrs a galwadau'n cysylltu.
 plat_eyebrow	GhalBol · Platfformau
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Gosodwch GhalBol o Play. Mae App Links wedi'u dilysu yn agor gwahoddiadau yn syth i'r ap pan fo modd.
 cta_open_play	Agor Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Echdynnwch archif y rhyddhad, yna ./install.sh (fesul defnyddiwr) neu ./run.sh i roi cynnig arni yn ei lle.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Enwau
 names_title	Nod masnach, cwmni, brand
 names_body	Gotigin yw'r nod masnach (Lle mae technoleg yn cwrdd â darganfod). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yw'r cwmni. GhalBol yw'r brand ar gyfer cynhyrchion cyfathrebu; y safle hwn yw ghalbol.com. Y negesydd yw'r hyn sy'n dod allan heddiw. Mae enwau pecynnau a'r parth yn aros yn ghalbol — un gair.
@@ -53,6 +57,7 @@ linux_title	GhalBol ar gyfer Linux
 linux_lead	Pecyn cynhyrchu x86_64. Echdynnwch yr archif ac yna rhedwch ./install.sh (fesul defnyddiwr, i ~/.local) neu ./run.sh i roi cynnig arni yn ei lle.
 android_title	GhalBol ar gyfer Android
 android_lead	Ar gyfer ffonau heb Google Play. Agorwch y ffeil a lawrlwythwyd a chaniatáu'r gosod os bydd Android yn gofyn. Mae diweddariadau oddi yma neu o Google Play yn cadw eich cyfrif a'ch sgyrsiau.
+mac_title	GhalBol ar gyfer Mac
 linux_download	Lawrlwytho pecyn Linux
 invite_kicker	Gwahoddiad
 invite_h1	Ymunwch â GhalBol

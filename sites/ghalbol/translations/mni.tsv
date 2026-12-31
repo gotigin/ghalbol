@@ -31,13 +31,15 @@ feat_id_body	ꯏꯟꯁ꯭ꯇꯣꯜ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯂꯣꯏꯁꯤꯟ �
 cta_google_play	Google Play
 cta_linux_dl	Linux ꯗꯥꯎꯟꯂꯣꯗ
 cta_android_dl	Android ꯗꯥꯎꯟꯂꯣꯗ
+cta_mac_dl	Mac ꯗꯥꯎꯟꯂꯣꯗ
+cta_app_store	App Store
 invite_eyebrow	GhalBol · ꯀꯧꯕꯁꯤꯡ
 invite_band_title	ꯑꯃꯠꯇ ꯁ꯭ꯀꯦꯟ ꯇꯧꯕꯤꯌꯨ. ꯑꯣꯟꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯄ ꯃꯇꯝꯗ ꯌꯥꯎꯕꯤꯌꯨ.
 invite_step1	GhalBol ꯀꯧꯕꯗꯒꯤ ꯅꯍꯥꯛꯀꯤ https://ghalbol.com/connect/… ꯂꯤꯡꯛ ꯅꯠꯔꯒꯥ QR ꯁꯦꯌꯔ ꯇꯧꯕꯤꯌꯨ.
 invite_step2	ꯃꯈꯣꯏꯅ ꯃꯁꯤ GhalBol ꯗ ꯍꯥꯡꯗꯣꯛꯏ (ꯅꯠꯔꯒꯥ ꯍꯧꯖꯤꯛꯀꯤ ꯃꯃꯥꯡꯗ Play / Windows/Linux ꯗꯒꯤ ꯏꯟꯁ꯭ꯇꯣꯜ ꯇꯧꯏ).
 invite_step3	ꯑꯅꯤꯃꯛ ꯌꯧꯔꯛꯄ ꯃꯇꯝꯗ ꯋꯥꯔꯤ ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯌꯥꯎꯏ.
 plat_eyebrow	GhalBol · ꯄ꯭ꯂꯦꯠꯐꯣꯔꯝ
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play ꯗꯒꯤ GhalBol ꯏꯟꯁ꯭ꯇꯣꯜ ꯇꯧꯕꯤꯌꯨ. ꯆꯦꯛꯁꯤꯟꯔꯕ App Links ꯀꯧꯕ ꯌꯥꯕ ꯃꯇꯝꯗ ꯁꯤꯗ ꯑꯦꯞꯇ ꯍꯥꯡꯗꯣꯛꯏ.
 cta_open_play	Play Store ꯍꯥꯡꯗꯣꯛꯄꯤꯌꯨ
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ꯔꯤꯂꯤꯖ ꯑꯥꯔꯀꯥꯏꯕ ꯊꯣꯡꯕꯤꯌꯨ, ꯃꯇꯨꯡꯗ ./install.sh (ꯁꯤꯖꯤꯟꯅꯔꯤꯕ ꯈꯨꯗꯤꯡꯃꯛ) ꯅꯠꯔꯒꯥ ꯃꯐꯝꯗ ꯍꯣꯠꯅꯕ ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	ꯃꯃꯤꯡꯁꯤꯡ
 names_title	ꯕꯦꯄꯥꯔ ꯃꯤꯡ, ꯀꯝꯄꯦꯅꯤ, ꯕ꯭ꯔꯥꯟꯗ
 names_body	Gotigin ꯕꯦꯄꯥꯔ ꯃꯤꯡꯅꯤ (ꯇꯦꯛꯅꯣꯂꯣꯖꯤ ꯊꯤꯕꯒ ꯎꯅꯕ ꯃꯐꯝ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ꯀꯝꯄꯦꯅꯤꯅꯤ. GhalBol ꯄꯥꯎ ꯄꯨꯛꯅꯤꯡ ꯄ꯭ꯔꯣꯗꯛꯇꯒꯤ ꯕ꯭ꯔꯥꯟꯗꯅꯤ. ꯁꯥꯏꯠ ꯑꯁꯤ ghalbol.com ꯅꯤ. ꯃꯦꯁꯦꯟꯖꯔ ꯉꯁꯤ ꯊꯣꯔꯛꯄꯅꯤ. ꯄꯦꯀꯦꯖ ꯃꯃꯤꯡ ꯑꯃꯁꯨꯡ ꯗꯣꯃꯦꯟ ghalbol ꯍꯥꯏꯅ ꯂꯩ — ꯋꯥꯍꯩ ꯑꯃ.
@@ -53,6 +57,7 @@ linux_title	Linux ꯒꯤꯗꯃꯛ GhalBol
 linux_lead	x86_64 ꯊꯣꯔꯛꯄ ꯕꯟꯗꯜ. ꯑꯥꯔꯀꯥꯏꯕ ꯊꯣꯡꯕꯤꯌꯨ, ꯃꯇꯨꯡꯗ ./install.sh (ꯁꯤꯖꯤꯟꯅꯔꯤꯕ ꯈꯨꯗꯤꯡꯃꯛ, ~/.local ꯃꯅꯨꯡꯗ) ꯅꯠꯔꯒꯥ ꯃꯐꯝꯗ ꯍꯣꯠꯅꯕ ./run.sh ꯆꯠꯍꯟꯕꯤꯌꯨ.
 android_title	Android ꯒꯤꯗꯃꯛ GhalBol
 android_lead	Google Play যাওদবা ফোনশিংগীদমক। ডাউনলোদ তৌরবা ফাইল অদু হাংদোকউ অমসুং Android না হংলবদি ইন্সতোল তৌনবা অয়াবা পীবিয়ু। মসিদগী নত্ত্রগা Google Play দগী অপদেৎ তৌবদা অদোমগী একাউন্ত অমসুং চেৎশিং লৈহৌগনি।
+mac_title	Mac ꯒꯤꯗꯃꯛ GhalBol
 linux_download	Linux ꯕꯟꯗꯜ ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯕꯤꯌꯨ
 invite_kicker	ꯀꯧꯕ
 invite_h1	GhalBol ꯗ ꯌꯥꯎꯕꯤꯌꯨ

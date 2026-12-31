@@ -31,13 +31,15 @@ feat_id_body	Кожне встановлення створює локальну
 cta_google_play	Google Play
 cta_linux_dl	Завантаження для Linux
 cta_android_dl	Завантаження для Android
+cta_mac_dl	Завантаження для Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Запрошення
 invite_band_title	Одне сканування. Зв’язок, коли ви в мережі.
 invite_step1	Поділіться посиланням https://ghalbol.com/connect/… або QR із «Запросити» в GhalBol.
 invite_step2	Інша людина відкриває його в GhalBol (або спершу ставить застосунок із Play чи Windows/Linux).
 invite_step3	Коли обидва доступні, чат і дзвінки з’єднуються.
 plat_eyebrow	GhalBol · Платформи
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Установіть GhalBol із Play. Перевірені App Links відкривають запрошення одразу в застосунку, коли це можливо.
 cta_open_play	Відкрити Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Розпакуйте архів випуску, потім ./install.sh (для користувача) або ./run.sh, щоб спробувати на місці.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Імена
 names_title	Торговельна марка, компанія, бренд
 names_body	Gotigin — торговельна марка (Там, де технологія зустрічається з відкриттям). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — компанія. GhalBol — бренд продуктів для зв’язку; цей сайт — ghalbol.com. Месенджер — те, що виходить сьогодні. Імена пакетів і домен лишаються ghalbol — одне слово.
@@ -53,6 +57,7 @@ linux_title	GhalBol для Linux
 linux_lead	Виробничий пакет x86_64. Розпакуйте архів, потім запустіть ./install.sh (для користувача, у ~/.local) або ./run.sh, щоб спробувати на місці.
 android_title	GhalBol для Android
 android_lead	Для телефонів без Google Play. Відкрийте завантажений файл і дозвольте встановлення, якщо Android запитає. Після оновлення звідси або з Google Play ваш обліковий запис і чати залишаються.
+mac_title	GhalBol для Mac
 linux_download	Завантажити пакет Linux
 invite_kicker	Запрошення
 invite_h1	Приєднатися в GhalBol

@@ -48,7 +48,7 @@ DIR="$OUT"
 ROOT="$(cd "$SITE/../.." && pwd)"
 # The server runs as a child, so a TERM to this script (not only Ctrl+C) stops it.
 cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$DIR" --bind 127.0.0.1 --port "$PORT" \
-  --rewrite /connect=/connect/index.html --rewrite /download/linux=/download/linux/index.html --rewrite /download/android=/download/android/index.html --fallback /index.html &
+  --rewrite /connect=/connect/index.html --rewrite /download/linux=/download/linux/index.html --rewrite /download/android=/download/android/index.html --rewrite /download/mac=/download/mac/index.html --fallback /index.html &
 SERVER=$!
 trap 'kill -TERM "$SERVER" 2>/dev/null || true; exit 130' INT TERM
 wait "$SERVER"

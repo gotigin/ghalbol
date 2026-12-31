@@ -31,13 +31,15 @@ feat_id_body	Elke installasie skep ’n plaaslike kriptografiese identiteit. Noo
 cta_google_play	Google Play
 cta_linux_dl	Linux-aflaai
 cta_android_dl	Android-aflaai
+cta_mac_dl	Mac-aflaai
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Uitnodigings
 invite_band_title	Skandeer een keer. Koppel wanneer julle aanlyn is.
 invite_step1	Deel jou skakel https://ghalbol.com/connect/… of QR vanuit Nooi in GhalBol.
 invite_step2	Hulle maak dit in GhalBol oop (of installeer eers vanaf Play / Windows/Linux).
 invite_step3	Wanneer albei bereikbaar is, koppel klets en oproepe.
 plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Installeer GhalBol vanaf Play. Geverifieerde App Links maak uitnodigings reguit in die toepassing oop wanneer dit kan.
 cta_open_play	Maak Play Store oop
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Pak die vrystellingsargief uit, dan ./install.sh (per gebruiker) of ./run.sh om dit daar te probeer.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Name
 names_title	Handelsmerk, maatskappy, merk
 names_body	Gotigin is die handelsmerk (Waar tegnologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is die maatskappy. GhalBol is die merk vir kommunikasieprodukte; hierdie werf is ghalbol.com. Die boodskapper is wat vandag uitkom. Pakketname en die domein bly ghalbol — een woord.
@@ -53,6 +57,7 @@ linux_title	GhalBol vir Linux
 linux_lead	x86_64-produksiebondel. Pak die argief uit en laat loop ./install.sh (per gebruiker, na ~/.local) of ./run.sh om dit daar te probeer.
 android_title	GhalBol vir Android
 android_lead	Vir fone sonder Google Play. Maak die afgelaaide lêer oop en laat die installasie toe as Android vra. Opdaterings van hier of van Google Play behou jou rekening en kletse.
+mac_title	GhalBol vir Mac
 linux_download	Laai die Linux-bondel af
 invite_kicker	Uitnodiging
 invite_h1	Sluit by GhalBol aan

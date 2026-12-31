@@ -31,13 +31,15 @@ feat_id_body	Setiap pemasangan mencipta identiti kriptografi tempatan. Jemput de
 cta_google_play	Google Play
 cta_linux_dl	Muat turun Linux
 cta_android_dl	Muat turun Android
+cta_mac_dl	Muat turun Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Jemputan
 invite_band_title	Imbas sekali. Sambung apabila dalam talian.
 invite_step1	Kongsi pautan https://ghalbol.com/connect/… atau QR daripada Jemput dalam GhalBol.
 invite_step2	Mereka membukanya dalam GhalBol (atau memasang dahulu daripada Play atau Windows/Linux).
 invite_step3	Apabila kedua-duanya boleh dihubungi, sembang dan panggilan bersambung.
 plat_eyebrow	GhalBol · Platform
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Pasang GhalBol daripada Play. App Links yang disahkan membuka jemputan terus ke dalam aplikasi apabila boleh.
 cta_open_play	Buka Play Store
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Ekstrak arkib keluaran, kemudian ./install.sh (setiap pengguna) atau ./run.sh untuk mencuba di tempat.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Nama
 names_title	Cap dagangan, syarikat, jenama
 names_body	Gotigin ialah cap dagangan (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ialah syarikat. GhalBol ialah jenama produk komunikasi; tapak ini ghalbol.com. Utusan ialah apa yang keluar hari ini. Nama pakej dan domain kekal ghalbol — satu perkataan.
@@ -53,6 +57,7 @@ linux_title	GhalBol untuk Linux
 linux_lead	Berkas pengeluaran x86_64. Ekstrak arkib, kemudian jalankan ./install.sh (setiap pengguna, ke ~/.local) atau ./run.sh untuk mencuba di tempat.
 android_title	GhalBol untuk Android
 android_lead	Untuk telefon tanpa Google Play. Buka fail yang dimuat turun dan benarkan pemasangan jika Android bertanya. Kemas kini dari sini atau dari Google Play mengekalkan akaun dan sembang anda.
+mac_title	GhalBol untuk Mac
 linux_download	Muat turun berkas Linux
 invite_kicker	Jemputan
 invite_h1	Sertai di GhalBol

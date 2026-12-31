@@ -31,13 +31,15 @@ feat_id_body	هر نصب یک هویت رمزنگاری محلی می‌سازد
 cta_google_play	Google Play
 cta_linux_dl	بارگیری Linux
 cta_android_dl	بارگیری Android
+cta_mac_dl	بارگیری Mac
+cta_app_store	App Store
 invite_eyebrow	GhalBol · دعوت‌ها
 invite_band_title	یک بار اسکن. وصل شدن وقتی آنلاین هستید.
 invite_step1	پیوند https://ghalbol.com/connect/… یا QR را از دعوت در GhalBol هم‌رسانی کنید.
 invite_step2	طرف دیگر آن را در GhalBol باز می‌کند (یا نخست از Play یا Windows/Linux نصب می‌کند).
 invite_step3	وقتی هر دو در دسترس باشند، گفت‌وگو و تماس وصل می‌شوند.
 plat_eyebrow	GhalBol · سکّوها
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	GhalBol را از Play نصب کنید. App Links تأییدشده در صورت امکان دعوت‌ها را مستقیم در اپ باز می‌کنند.
 cta_open_play	Play Store را باز کنید
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	بایگانی انتشار را باز کنید، سپس ./install.sh (برای هر کاربر) یا ./run.sh برای آزمایش در جا.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	نام‌ها
 names_title	علامت تجاری، شرکت، نشان
 names_body	Gotigin علامت تجاری است (جایی که فناوری به کشف می‌رسد). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED شرکت است. GhalBol نشان محصولات ارتباط است؛ این سایت ghalbol.com است. پیام‌رسان همان است که امروز منتشر می‌شود. نام بسته‌ها و دامنه ghalbol می‌مانند — یک واژه.
@@ -53,6 +57,7 @@ linux_title	GhalBol برای Linux
 linux_lead	بستهٔ تولید x86_64. بایگانی را باز کنید، سپس ./install.sh را اجرا کنید (برای هر کاربر، در ~/.local) یا ./run.sh برای آزمایش در جا.
 android_title	GhalBol برای Android
 android_lead	برای گوشی‌های بدون Google Play. فایل دانلودشده را باز کنید و اگر Android پرسید، اجازهٔ نصب بدهید. با به‌روزرسانی از اینجا یا از Google Play، حساب و گفتگوهایتان می‌مانند.
+mac_title	GhalBol برای Mac
 linux_download	بارگیری بستهٔ Linux
 invite_kicker	دعوت
 invite_h1	در GhalBol بپیوندید

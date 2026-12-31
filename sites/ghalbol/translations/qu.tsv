@@ -31,13 +31,15 @@ feat_id_body	Sapa churay kaylla pakasqa sut'ita paqarichin. QR icha t'inkiywan w
 cta_google_play	Google Play
 cta_linux_dl	Linux uraykachiy
 cta_android_dl	Android uraykachiy
+cta_mac_dl	Mac uraykachiy
+cta_app_store	App Store
 invite_eyebrow	GhalBol · Waqyaykuna
 invite_band_title	Huk kuti qhaway. Intirnitpi kaspa tinkukuy.
 invite_step1	https://ghalbol.com/connect/… t'inkiykita icha QR ta Waqyaymanta GhalBol ukhupi rakinakuy.
 invite_step2	Paykuna GhalBol ukhupi kichanku (icha ñawpaqta Play / Windows/Linuxmanta churanku).
 invite_step3	Iskaynin chayanakuptin, rimanakuy wan waqyaykuna tinkukunku.
 plat_eyebrow	GhalBol · Pata
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	GhalBol ta Playmanta churay. Chiqaqchasqa App Links waqyaykunata app ukhupi kichan atikuptin.
 cta_open_play	Play Store kichay
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	Lluqsiy waqaychata kichay, chaymanta ./install.sh (sapa llamk'aqpaq) icha ./run.sh chaypi mallinaykipaq.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	Sutikuna
 names_title	Rikch'a, ayllu, rikch'a
 names_body	Gotigin rikch'am (Maypi llamk'ana tariywan tinkun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ayllum. GhalBol rimay rurukunapaq rikch'am; kay tiyanaqa ghalbol.com. Willaqqa kunan lluqsiqmi. Q'ipi sutikuna wan tiyana ghalbol kakunku — huk simi.
@@ -53,6 +57,7 @@ linux_title	Linuxpaq GhalBol
 linux_lead	x86_64 ruway q'ipi. Waqaychata kichay chaymanta ./install.sh (sapa llamk'aqpaq, ~/.local ukhupi) icha ./run.sh chaypi mallinaykipaq purichiy.
 android_title	Androidpaq GhalBol
 android_lead	Mana Google Play kaqniyuq telefonokunapaq. Uraykachisqa archivota kichay, Android tapuptinqa churayta saqiy. Kaymanta utaq Google Playmanta musuqyachiyqa cuentaykita rimanakuynikikunatapas waqaychan.
+mac_title	Macpaq GhalBol
 linux_download	Linux q'ipita uraykachiy
 invite_kicker	Waqyay
 invite_h1	GhalBolman yaykuy

@@ -31,13 +31,15 @@ feat_id_body	ഓരോ ഇൻസ്റ്റാളും പ്രാദേശ�
 cta_google_play	Google Play
 cta_linux_dl	Linux ഡൗൺലോഡ്
 cta_android_dl	Android ഡൗൺലോഡ്
+cta_mac_dl	Mac ഡൗൺലോഡ്
+cta_app_store	App Store
 invite_eyebrow	GhalBol · ക്ഷണങ്ങൾ
 invite_band_title	ഒരു സ്കാൻ. ഓൺലൈനായിരിക്കുമ്പോൾ ചേരൂ.
 invite_step1	GhalBol-ലെ ക്ഷണത്തിൽ നിന്ന് നിങ്ങളുടെ https://ghalbol.com/connect/… ലിങ്കോ QR-ഓ പങ്കിടൂ.
 invite_step2	അവർ അത് GhalBol-ൽ തുറക്കുന്നു (അല്ലെങ്കിൽ ആദ്യം Play / Windows/Linux-ൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുന്നു).
 invite_step3	രണ്ടുപേരും എത്താവുന്നപ്പോൾ ചാറ്റും കോളുകളും ചേരുന്നു.
 plat_eyebrow	GhalBol · പ്ലാറ്റ്‌ഫോമുകൾ
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play-യിൽ നിന്ന് GhalBol ഇൻസ്റ്റാൾ ചെയ്യൂ. പരിശോധിച്ച App Links കഴിയുമ്പോൾ ക്ഷണങ്ങൾ നേരിട്ട് ആപ്പിൽ തുറക്കും.
 cta_open_play	Play സ്റ്റോർ തുറക്കൂ
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	റിലീസ് ആർക്കൈവ് തുറന്ന്, പിന്നെ ./install.sh (ഓരോ ഉപയോക്താവിനും) അല്ലെങ്കിൽ അവിടെ പരീക്ഷിക്കാൻ ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	പേരുകൾ
 names_title	വ്യാപാരമുദ്ര, കമ്പനി, ബ്രാൻഡ്
 names_body	Gotigin വ്യാപാരമുദ്രയാണ് (സാങ്കേതികവിദ്യ കണ്ടെത്തലിനെ കണ്ടുമുട്ടുന്നിടം). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED കമ്പനിയാണ്. GhalBol ആശയവിനിമയ ഉൽപ്പന്നങ്ങളുടെ ബ്രാൻഡാണ്; ഈ സൈറ്റ് ghalbol.com ആണ്. സന്ദേശവാഹകനാണ് ഇന്ന് പുറത്തിറങ്ങുന്നത്. പാക്കേജ് പേരുകളും ഡൊമെയ്‌നും ghalbol ആയി നിൽക്കുന്നു — ഒരു വാക്ക്.
@@ -53,6 +57,7 @@ linux_title	Linux-നുള്ള GhalBol
 linux_lead	x86_64 ഉൽപ്പാദന ബണ്ടിൽ. ആർക്കൈവ് തുറന്ന്, പിന്നെ ./install.sh ഓടിക്കൂ (ഓരോ ഉപയോക്താവിനും, ~/.local-ൽ) അല്ലെങ്കിൽ അവിടെ പരീക്ഷിക്കാൻ ./run.sh.
 android_title	Android-നുള്ള GhalBol
 android_lead	Google Play ഇല്ലാത്ത ഫോണുകൾക്ക്. ഡൗൺലോഡ് ചെയ്ത ഫയൽ തുറന്ന്, Android ചോദിച്ചാൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക. ഇവിടെനിന്നോ Google Play-യിൽനിന്നോ അപ്ഡേറ്റ് ചെയ്താലും നിങ്ങളുടെ അക്കൗണ്ടും ചാറ്റുകളും നിലനിൽക്കും.
+mac_title	Mac-നുള്ള GhalBol
 linux_download	Linux ബണ്ടിൽ ഡൗൺലോഡ്
 invite_kicker	ക്ഷണം
 invite_h1	GhalBol-ൽ ചേരൂ

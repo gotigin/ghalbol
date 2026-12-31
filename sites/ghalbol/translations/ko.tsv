@@ -31,13 +31,15 @@ feat_id_body	설치할 때마다 로컬 암호 신원이 생깁니다. QR 또는
 cta_google_play	Google Play
 cta_linux_dl	Linux 다운로드
 cta_android_dl	Android 다운로드
+cta_mac_dl	Mac 다운로드
+cta_app_store	App Store
 invite_eyebrow	GhalBol · 초대
 invite_band_title	한 번 스캔. 온라인일 때 연결.
 invite_step1	GhalBol의 초대에서 https://ghalbol.com/connect/… 링크나 QR을 공유하세요.
 invite_step2	상대는 GhalBol에서 엽니다(또는 먼저 Play나 Windows/Linux에서 설치합니다).
 invite_step3	둘 다 닿으면 채팅과 통화가 연결됩니다.
 plat_eyebrow	GhalBol · 플랫폼
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play에서 GhalBol을 설치하세요. 확인된 App Links는 가능할 때 초대를 앱으로 바로 엽니다.
 cta_open_play	Play 스토어 열기
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	릴리스 압축을 푼 다음 ./install.sh(사용자별) 또는 ./run.sh로 그 자리에서 시험하세요.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	이름
 names_title	상표, 회사, 브랜드
 names_body	Gotigin은 상표입니다(기술이 발견과 만나는 곳). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED가 회사입니다. GhalBol은 통신 제품의 브랜드이고, 이 사이트는 ghalbol.com입니다. 메신저가 오늘 나오는 것입니다. 패키지 이름과 도메인은 ghalbol로 남습니다 — 한 단어.
@@ -53,6 +57,7 @@ linux_title	Linux용 GhalBol
 linux_lead	x86_64 제품 묶음. 압축을 푼 다음 ./install.sh(사용자별, ~/.local로) 또는 ./run.sh로 그 자리에서 시험하세요.
 android_title	Android용 GhalBol
 android_lead	Google Play가 없는 휴대전화용입니다. 다운로드한 파일을 열고 Android가 물으면 설치를 허용하세요. 여기서든 Google Play에서든 업데이트해도 계정과 채팅은 그대로 남습니다.
+mac_title	Mac용 GhalBol
 linux_download	Linux 묶음 다운로드
 invite_kicker	초대
 invite_h1	GhalBol에 참여

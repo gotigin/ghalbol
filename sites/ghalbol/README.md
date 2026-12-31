@@ -162,6 +162,7 @@ One-time: `npm i -g firebase-tools && firebase login`.
 | --- | --- |
 | `/` | Home — Google Play, Microsoft Store, Linux |
 | `/download/android` | The Android app as a file, from GitHub Releases |
+| `/download/iphone`, `/download/mac` | The App Store; the Mac app from GitHub Releases |
 | `/download/linux` | Links to the Linux packages on GitHub Releases, and the archive |
 | `/download/windows` | Goes to the Microsoft Store page (a redirect in `firebase.json`; not in the local preview) |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file when present |

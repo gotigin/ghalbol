@@ -31,13 +31,15 @@ feat_id_body	တပ်​ဆင်​မှု​တိုင်း​က​ဒ�
 cta_google_play	Google Play
 cta_linux_dl	Linux ဒေါင်း​လု​ဒ်
 cta_android_dl	Android ဒေါင်း​လု​ဒ်
+cta_mac_dl	Mac ဒေါင်း​လု​ဒ်
+cta_app_store	App Store
 invite_eyebrow	GhalBol · ဖိတ်ကြား​ချက်
 invite_band_title	တစ်​ကြိမ်​စ​ကန်. အွ​န်​လိုင်း​ဖြစ်​လျှင်​ချိတ်.
 invite_step1	GhalBol ဖိတ်ကြား​ချက်​မှ​သင့် https://ghalbol.com/connect/… လင့်​သို့မဟုတ် QR ကို​မျှဝေ​ပါ.
 invite_step2	သူ​တို့​က GhalBol ထဲ​ဖွင့် (သို့မဟုတ်​အ​ရင် Play / Windows/Linux မှ​တပ်​ဆင်).
 invite_step3	နှစ်​ဦး​စလုံး​ရောက်​နိုင်​လျှင်​စကား​နှင့်​ခေါ်​ဆို​မှု​ချိတ်.
 plat_eyebrow	GhalBol · ပလက်ဖောင်း
-plat_title	Android, Windows, Linux
+plat_title	Android, Windows, Linux, Mac, iPhone
 plat_android	Android
 plat_android_body	Play မှ GhalBol တပ်​ဆင်​ပါ. စစ်ဆေး​ပြီး App Links က​ဖိတ်ကြား​ချက်​ကို​ဖြစ်​နိုင်​လျှင်​အ​က်​ပ်​ထဲ​တန်း​ဖွင့်.
 cta_open_play	Play Store ဖွင့်​ပါ
@@ -45,6 +47,8 @@ plat_windows	Windows
 cta_microsoft_store	Microsoft Store
 plat_linux	Linux x86_64
 plat_linux_body	ထုတ်​မှတ်တမ်း​ကို​ဖြည်, ပြီး ./install.sh (အသုံးပြု​သူ​တစ်​ဦး) သို့မဟုတ်​နေရာ​တွင်​စမ်း​ရန် ./run.sh.
+plat_mac	Mac
+plat_iphone	iPhone
 names_eyebrow	အမည်
 names_title	ကုန်​အမှတ်​တံဆိပ်, ကုမ္ပဏီ, အမှတ်​တံဆိပ်
 names_body	Gotigin သည်​ကုန်​အမှတ်​တံဆိပ် (နည်း​ပညာရှာ​ဖွေ​မှု​နှင့်​တွေ့ဆုံ​ရာ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED သည်​ကုမ္ပဏီ. GhalBol သည်​ဆက်​သွယ်​ရေး​ထုတ်ကုန်​အမှတ်​တံဆိပ်. ဤ​ဆိုက်သည် ghalbol.com. စာပို့​သူ​သည်​ယနေ့​ထွက်​သော​အရာ. အထုပ်​အမည်​နှ​င့်​ဒို​မိန်း​သည် ghalbol — စကားလုံး​တစ်လုံး.
@@ -53,6 +57,7 @@ linux_title	Linux အတွက် GhalBol
 linux_lead	x86_64 ထုတ်လုပ်​အထုပ်. မှတ်တမ်း​ကို​ဖြည်, ပြီး ./install.sh (အသုံးပြု​သူ​တစ်​ဦး, ~/.local ထဲ) သို့မဟုတ်​နေရာ​တွင်​စမ်း​ရန် ./run.sh ကို​မောင်း.
 android_title	Android အတွက် GhalBol
 android_lead	Google Play မရှိသောဖုန်းများအတွက်။ ဒေါင်းလုဒ်လုပ်ထားသောဖိုင်ကိုဖွင့်ပြီး Android ကမေးလျှင် ထည့်သွင်းခွင့်ပြုပါ။ ဤနေရာမှဖြစ်စေ Google Play မှဖြစ်စေ အပ်ဒိတ်လုပ်လျှင် သင့်အကောင့်နှင့် ချတ်များ ကျန်ရှိနေမည်။
+mac_title	Mac အတွက် GhalBol
 linux_download	Linux အထုပ်​ဒေါင်း​လု​ဒ်
 invite_kicker	ဖိတ်ကြား​ချက်
 invite_h1	GhalBol တွင်​ပါဝင်​ပါ
