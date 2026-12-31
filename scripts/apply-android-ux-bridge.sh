@@ -54,15 +54,19 @@ SDK_RS=$ANDROID/sdk.rs
 # android_file_answer_kept: the answer of a file dialog waits for the new window when Android has closed
 # the one that asked. A new document gets its exact type.
 # android_display_size: a new display size counts as soon as the app is in front again.
+# android_touch_cancelled: a finger that a gesture of Android takes away, such as Back, counts as lifted
+# beside everything. Its widget held it for good, and the next tap did nothing.
 # arm32_no_gap_in_draw_vars: on 32-bit ARM the numbers of every letter were read one place too early: no text.
 # packed_fonts: the fonts in the package are packed smaller (tools/font-pack), and the app opens them.
 # aab_resource_numbers: the app in a Play bundle finds its resources (docs/PUBLISH_PLAY_STORE.md).
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
   keyboard_room_without_field aab_resource_numbers android_window_made_anew android_display_size
-  android_file_answer_kept android_rest_out_of_sight arm32_no_gap_in_draw_vars packed_fonts)
+  android_file_answer_kept android_rest_out_of_sight android_touch_cancelled
+  arm32_no_gap_in_draw_vars packed_fonts)
 # Also patches of every platform, in a file that is made anew here.
-OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole read_only_text_menu)
+OWN_PATCHES+=(field_hint_fits shown_password_as_typed read_only_text_whole read_only_text_menu
+  menu_of_the_field_in_focus)
 # apply-makepad-web-patches.sh patches the files of these as well.
 SHARED_PATCHES=(android_slug_msdf_first_paint)
 for name in "${MAKEPAD_TEXT_PATCHES[@]}"; do
@@ -125,8 +129,8 @@ after_back MakepadActivity-move-task-back.java 'public void moveTaskToBackFromNa
 before '    // Configure keyboard settings - called from Rust' MakepadSurface-leave-secret-field.java \
   '    void leaveSecretField()'
 after_back MakepadActivity-leave-secret-field.java 'public void leaveSecretField()'
-# A gesture of Android's own takes the fingers away (ACTION_CANCEL), which the Rust side leaves out. What
-# goes on only while a finger holds a button, such as the microphone of "Live", has to know.
+# A gesture of Android's own takes the fingers away (ACTION_CANCEL). The Rust side hears that they were
+# lifted (android_touch_cancelled). Whoever has to tell the two apart, such as a voice note, asks this count.
 # shellcheck disable=SC2016
 edit "$ACTIVITY" "lost touches" 'sTouchesLost++;' perl -0pe \
   's{(    \@Override\n    public boolean onTouch\(View view, MotionEvent event\) \{\n)}{    static volatile int sTouchesLost;\n\n$1        if (event.getActionMasked() == MotionEvent.ACTION_CANCEL) {\n            sTouchesLost++;\n        }\n}'

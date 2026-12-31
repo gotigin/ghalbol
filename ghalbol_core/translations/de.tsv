@@ -518,6 +518,9 @@ mute_always	Immer
 forward	Weiterleiten
 forwarded	Weitergeleitet
 send_to	Senden an …
+share_contact	Kontakt teilen
+share_contact_body	Wer diesen Link hat, kann {name} schreiben.
+other_app	Andere App …
 go_on	Weiter
 text_sent	Gesendet
 sound_ringtone	Klingelton

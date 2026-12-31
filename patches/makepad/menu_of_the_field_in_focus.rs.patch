@@ -1,0 +1,28 @@
+--- a/platform/src/cx_api.rs
++++ b/platform/src/cx_api.rs
+@@ -1488,6 +1488,14 @@
+         self.platform_ops.push_back(CxOsOp::HideClipboardActions);
+     }
+ 
++    /// Hides the menu of a field that has lost the focus. The field that took it by a long press has
++    /// asked for its own menu in the same event, and that one stays.
++    pub fn hide_clipboard_actions_of_lost_focus(&mut self) {
++        if !self.platform_ops.iter().any(|op| matches!(op, CxOsOp::ShowClipboardActions { .. })) {
++            self.hide_clipboard_actions();
++        }
++    }
++
+     /// Copies the given string to the clipboard.
+     ///
+     /// Due to lack of platform clipboard support, it does not work on Web or tvOS.
+--- a/widgets/src/text_input.rs
++++ b/widgets/src/text_input.rs
+@@ -1924,7 +1924,7 @@
+         // Only hide clipboard actions on mobile platforms where they're supported
+         match cx.os_type() {
+             OsType::Android(_) | OsType::Ios(_) => {
+-                cx.hide_clipboard_actions();
++                cx.hide_clipboard_actions_of_lost_focus();
+             }
+             _ => {}
+         }

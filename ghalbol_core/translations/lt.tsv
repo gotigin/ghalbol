@@ -518,6 +518,9 @@ mute_always	Visada
 forward	Persiųsti
 forwarded	Persiųsta
 send_to	Siųsti kam…
+share_contact	Bendrinti kontaktą
+share_contact_body	Kiekvienas, kas turi šią nuorodą, gali parašyti: {name}.
+other_app	Kita programa…
 go_on	Toliau
 text_sent	Išsiųsta
 sound_ringtone	Skambėjimo melodija

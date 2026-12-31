@@ -518,6 +518,9 @@ mute_always	Altijd
 forward	Doorsturen
 forwarded	Doorgestuurd
 send_to	Versturen naar…
+share_contact	Contact delen
+share_contact_body	Iedereen die deze link heeft, kan {name} schrijven.
+other_app	Andere app…
 go_on	Volgende
 text_sent	Verstuurd
 sound_ringtone	Beltoon

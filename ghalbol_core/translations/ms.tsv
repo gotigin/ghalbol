@@ -518,6 +518,9 @@ mute_always	Sentiasa
 forward	Majukan
 forwarded	Dimajukan
 send_to	Hantar kepada…
+share_contact	Kongsi kenalan
+share_contact_body	Sesiapa yang mempunyai pautan ini boleh menulis kepada {name}.
+other_app	Aplikasi lain…
 go_on	Seterusnya
 text_sent	Dihantar
 sound_ringtone	Nada dering

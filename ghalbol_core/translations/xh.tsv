@@ -540,6 +540,9 @@ mute_always	Ngalo lonke ixesha
 forward	Dlulisela
 forwarded	Kudlulisiwe
 send_to	Thumela ku…
+share_contact	Yabelana ngomqhagamshelwano
+share_contact_body	Nabani na onale khonkco angabhalela u-{name}.
+other_app	Enye iapp…
 go_on	Okulandelayo
 text_sent	Kuthunyelwe
 sound_ringtone	Ithoni yokukhala

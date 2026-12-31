@@ -272,8 +272,23 @@ pub fn accept_invite(app_namespace: &str, raw: &str) -> Result<String, String> {
         return Ok(key);
     }
     let (wire, alias) = invite_preview(raw)?;
+    // Whoever made the link chose the name in it. It never replaces one that this person gave.
+    let alias = alias.filter(|_| !has_given_name(app_namespace, &wire));
     add_contact(app_namespace, &wire, alias.as_deref())?;
     Ok(wire)
+}
+
+fn has_given_name(app_namespace: &str, public_key_hex: &str) -> bool {
+    contacts_v1::list_contacts(app_namespace).unwrap_or_default().iter().any(|c| {
+        c.public_key_hex.eq_ignore_ascii_case(public_key_hex)
+            && c.is_known
+            && c.display_alias.as_deref().is_some_and(|name| !name.trim().is_empty())
+    })
+}
+
+/// The algorithm of a contact's public key, as it stands before the key (none there: secp256k1).
+pub fn key_algorithm(public_key_hex: &str) -> Result<&'static str, String> {
+    crate::identity::Identity::parse(public_key_hex).map(|id| id.algorithm.wire_id())
 }
 
 pub fn availability_status() -> String {

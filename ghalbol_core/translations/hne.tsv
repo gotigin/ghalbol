@@ -518,6 +518,9 @@ mute_always	हमेसा
 forward	आगू भेजव
 forwarded	आगू भेज दे गिस
 send_to	कोन ला भेजव…
+share_contact	संपर्क भेजव
+share_contact_body	जेकर कना ए लिंक हे, ओ {name} ला लिख सकथे।
+other_app	दूसर ऐप…
 go_on	आगू
 text_sent	भेज दे गिस
 sound_ringtone	रिंगटोन

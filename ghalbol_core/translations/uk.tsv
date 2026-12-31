@@ -518,6 +518,9 @@ mute_always	Завжди
 forward	Переслати
 forwarded	Переслано
 send_to	Надіслати кому…
+share_contact	Поділитися контактом
+share_contact_body	Кожен, хто має це посилання, може написати користувачу {name}.
+other_app	Інший застосунок…
 go_on	Далі
 text_sent	Надіслано
 sound_ringtone	Мелодія дзвінка

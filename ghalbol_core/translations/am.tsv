@@ -540,6 +540,9 @@ mute_always	ሁልጊዜ
 forward	አስተላልፍ
 forwarded	ተላልፏል
 send_to	ላክ ለ…
+share_contact	እውቂያ አጋራ
+share_contact_body	ይህ አገናኝ ያለው ማንኛውም ሰው ለ{name} መጻፍ ይችላል።
+other_app	ሌላ መተግበሪያ…
 go_on	ቀጣይ
 text_sent	ተልኳል
 sound_ringtone	የጥሪ ድምፅ

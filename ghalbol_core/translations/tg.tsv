@@ -518,6 +518,9 @@ mute_always	Ҳамеша
 forward	Ба дигарон фиристодан
 forwarded	Ба дигарон фиристода шуд
 send_to	Ба кӣ фиристодан…
+share_contact	Фиристодани тамос
+share_contact_body	Ҳар касе, ки ин пайвандро дорад, метавонад ба {name} нависад.
+other_app	Барномаи дигар…
 go_on	Оянда
 text_sent	Фиристода шуд
 sound_ringtone	Оҳанги занг

@@ -1,6 +1,6 @@
 # GhalBol for iPhone: the plan
 
-**Status, 2026-12-31:** in progress. GhalBol runs in Apple's simulator: new account, invitation, messages both ways. The wake-up through Apple is written. Nothing has run on a real iPhone. Not published, and not in Apple's program yet. To go on with the work, begin at [Where the work stands](#where-the-work-stands).
+**Status, 2026-12-31:** in progress. GhalBol runs in Apple's simulator: accounts, messages, files, every page of Settings and a call from ringing to its end. The wake-up through Apple is written. Nothing has run on a real iPhone. Not published, and not in Apple's program yet. To go on with the work, begin at [Where the work stands](#where-the-work-stands).
 
 This page keeps three things apart: what is **decided**, what is a **fact** (with where it comes from), and what is **not tried**. Facts from the web were looked up on 2026-12-29. Apple and GitHub change their rules, so look again before relying on one.
 
@@ -15,12 +15,14 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 - One iPhone opens the other's invitation link, and messages go both ways, with their ticks, light and dark (run 52916578513).
 - The paused app hears the signal for a message. The question about the camera, its page ("no camera" in a simulator), Contacts, blocked contacts, the QR code, pasting a link, Ringtone and Message sound work (run 52992898453). An account and Settings work on a simulated iPad (run 52974573211).
 - Two copies of the app on a simulated iPhone rang and talked: GhalBol's own page, way "Direct", sound in both directions for half an hour with 26 and 29 short gaps (run 53014904376).
+- That call was also ended, and the message about it stands in the chat. Every page of Settings, "Write to us" up to its arrival, the private key, the password, the language, the App log and the question before Delete account work (run 53037793045).
 - The package for the store is built, checked and signed with a test certificate (run 53003647861). Only Apple's own check is left.
-- The other parts are written but have not run; see [What is written](#what-is-written).
+- Some parts are written but have not run; see [What is written](#what-is-written).
 
 **Not done**
 
-- Untried in the simulator: ending a call, sending files, the lower half of Settings.
+- Untried in the simulator: sending a file (its page opens), a video call (there is no camera).
+- In run 53037793045 a long press in a field offered nothing while another field had the focus: that field took the new one's menu away. `patches/makepad/menu_of_the_field_in_focus.rs.patch` should end it, on Android too; not yet seen.
 - Apple's page for calls can only be tried on a real iPhone. In run 52992898453 the call was declined the moment it was reported to that page, with nobody touching it. So in a simulator GhalBol's own page rings (`ios_calls.rs`).
 - What is under [What is still missing](#what-is-still-missing), the wake-up above all.
 
@@ -32,7 +34,7 @@ The app stayed open but drew nothing. In Makepad the first draw starts the app, 
 
 On a slow page a short tap counted as a long one, so a field got no keyboard: a touch now has its real time (Makepad patch). And with another keyboard connected, iOS hides the one on the screen; GhalBol took that for "the person closed it" and left the field. On iPhone the field now stays (`main.rs`, `VirtualKeyboardEvent::DidHide`). Letters were also lost in some runs because the first tap on a field makes iOS load its keyboard: the app stood still for about 20 seconds on GitHub's small Mac (run 52883772886), and the test typed meanwhile. The test now waits for the keyboard's report. How long this takes on a real iPhone is one of the last tests. In the simulator the app's log has lines `typing: …` with what happens to touch, focus and keyboard, never the letters.
 
-**The text of another field (fixed, not yet seen)**
+**The text of another field (solved)**
 
 All fields share one view of iOS, which reports its whole text after each letter. In run 52954722526 the second password field got the ten letters of the first one as well, so "New password and confirmation do not match". Read in Makepad's source: when a letter came before the view had been given the text of the new field, Makepad kept the old text. `patches/makepad/ios_text_of_each_field.rs.patch` gives the view the new text at once, whatever it holds.
 
@@ -47,7 +49,7 @@ All fields share one view of iOS, which reports its whole text after each letter
 
 **Red runs**
 
-The iPhone test stops at the first problem, so it has been red in every run so far; most reds were the test's or the slow Mac's fault. Collect changes and push once for each test. "Run workflow" by hand is only there once the file is on the main branch.
+The iPhone test is red as soon as one step fails, so it has been red in every run so far; most reds were the test's or the slow Mac's fault. Collect changes and push once for each test. "Run workflow" by hand is only there once the file is on the main branch.
 
 **The signal in the simulator**
 
@@ -61,11 +63,10 @@ After a pause GhalBol told the person to find a setting for running in the backg
 
 `scripts/package_ios.sh`, see [APPLE_STEPS.md](APPLE_STEPS.md). The icon for iPhone is its own file (`apps/ghalbol/resources/ios/icon_1024.png`): the other one has black corners and a transparency layer, and iOS rounds the corners itself.
 
-**The next three steps**
+**The next steps**
 
 1. **The wake-up through Apple:** written for the app and the message server ([below](#the-wake-up-through-apple)). The test sends a signal for a message with `simctl push`; the simulator hands it to the app only as a "fetch", so the test copy has that background mode and the patch for Makepad takes it in simulators. Signals for calls can't be played in the simulator.
-2. **Every other page:** look at every picture, light and dark, and fix what it shows. Then add files and settings.
-3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
+2. **After joining Apple's program:** [APPLE_STEPS.md](APPLE_STEPS.md), the live message server, then [the last tests](#the-last-tests-on-a-real-iphone).
 
 **Rules that apply:** nothing is merged before 1.3.0 is out. The live message server, Apple's program, payments and certificates each need the owner's own yes. Tests are never skipped to get a pass.
 
@@ -118,15 +119,15 @@ Read in the source of the version we pin, `1f60033e` (`platform/src/os/apple/`, 
 | Part | Where | Tried |
 | --- | --- | --- |
 | Building the app without Xcode's project files | `scripts/build_ios_app.sh`, `scripts/ios/Info.plist` | Yes, for the simulator |
-| Test that uses two copies of the app in a simulated iPhone as a person would | `scripts/ios/check-app.sh`, `.github/workflows/ios.yml` | Up to a new account |
-| Each text field keeps its own text | `patches/makepad/ios_text_of_each_field.rs.patch` | No |
-| Scene life cycle, and links that open the app | `patches/makepad/ios_scene_and_links.rs.patch`, `ios_app.rs` | The app's start: yes. Links: no |
+| Test that uses two copies of the app in a simulated iPhone as a person would | `scripts/ios/check-app.sh`, `.github/workflows/ios.yml` | Yes |
+| Each text field keeps its own text | `patches/makepad/ios_text_of_each_field.rs.patch` | Yes |
+| Scene life cycle, and links that open the app | `patches/makepad/ios_scene_and_links.rs.patch`, `ios_app.rs` | Yes |
 | Web pages, files in other apps, share sheet, settings page | `ios_app.rs` | No |
 | Key of the device in the Keychain, notices, system voice | Shared with the Mac: `device_key.rs`, `apple_notice.rs`, `apple_speech.rs` | On the Mac: see its plan |
 | Wi-Fi or mobile data | `apple_network.rs`, for both | No |
 | Face ID and Touch ID | `ios_biometric.rs` | No |
-| Sound of a call: ear, loudspeaker, headset, dark screen at the ear, coming back after another call | `call_media/ios_audio.rs`, on Apple's voice unit in `apple_audio.rs` | No |
-| Camera for calls, photos and scanning | `ios_camera.rs` | No |
+| Sound of a call: ear, loudspeaker, headset, dark screen at the ear, coming back after another call | `call_media/ios_audio.rs`, on Apple's voice unit in `apple_audio.rs` | Sound both ways in the simulator, the rest no |
+| Camera for calls, photos and scanning | `ios_camera.rs` | Only its question and its page |
 | Video compression by Apple's hardware, OpenH264 behind it | `call_video/codec_videotoolbox.rs`, for both | Its tests run on GitHub's Mac |
 | Ringing on the call page of iOS while GhalBol is not in front | `ios_calls.rs` | No |
 

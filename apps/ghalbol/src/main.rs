@@ -50,6 +50,7 @@ mod app_voice_note;
 mod page_drag;
 mod link_text;
 mod list_parts;
+mod low_window;
 mod menu_row;
 mod nav_bar;
 mod pane_divider;
@@ -196,6 +197,9 @@ pub struct App {
     /// The contact that the open "rename", "remove_contact" or "report" sheet is about.
     #[rust]
     sheet_peer: String,
+    /// The name on the page "Share contact" when "Send to…" was tapped, and whose contact it is.
+    #[rust]
+    shared_name: Option<(String, String)>,
     /// What the person is about to write to us.
     #[rust]
     letter: Letter,
@@ -328,6 +332,14 @@ pub struct App {
     field_draws: u8,
     #[rust]
     window_height: f64,
+    /// Search and filters take turns on one line, and whether the search has it (`low_window.rs`).
+    #[rust]
+    search_folded: bool,
+    #[rust]
+    search_open: bool,
+    /// Frames until the opened search field gets the cursor: it has to be drawn first.
+    #[rust]
+    search_focus_in: u8,
     #[rust]
     ui_locked: bool,
     /// "Show only this chat": only the open chat can be read until the password is given.
@@ -433,9 +445,9 @@ pub struct App {
     #[cfg(phone)]
     #[rust]
     call_when_left: Option<String>,
-    /// The Contacts tab as drawn: what it says without contacts, then names and keys.
+    /// The Contacts tab as drawn: its title, what it says without contacts, then names and keys.
     #[rust]
-    contact_rows: Option<(String, Vec<(String, String)>)>,
+    contact_rows: Option<([String; 2], Vec<(String, String)>)>,
     #[rust]
     seen_algo: f64,
     #[rust]
@@ -446,6 +458,9 @@ pub struct App {
     roster_query: String,
     #[rust]
     filter: ListFilter,
+    /// The chosen filter as last brought into sight: it, the width of the strip, its own width.
+    #[rust]
+    filter_in_sight: (ListFilter, f64, f64),
     #[rust]
     seen_answered: f64,
     /// The chat that the core was told is being read, or nothing (`app_open_room.rs`).
@@ -759,6 +774,9 @@ impl App {
             self.roster_ver = u64::MAX;
             self.refresh_roster(cx);
         }
+        if let Event::KeyFocus(focus) = event {
+            self.search_lost_cursor(cx, focus.prev);
+        }
         self.watch_voice_slide(cx, event);
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
@@ -853,8 +871,8 @@ impl App {
                 cx.redraw_all();
             }
             Event::WindowGeomChange(change) => {
-                self.apply_shell_widths(cx, change.new_geom.inner_size.x);
                 self.window_height = change.new_geom.inner_size.y;
+                self.apply_shell_widths(cx, change.new_geom.inner_size.x);
             }
             // After IME reflow shrinks chat_log, pin to the latest messages so
             // they stay above the keyboard — never left scrolled under it.
@@ -904,6 +922,7 @@ impl App {
                 self.settle_chat(cx);
                 self.apply_reveal(cx);
                 self.focus_name_field(cx);
+                self.focus_opened_search(cx);
                 self.slide_call_bars(cx, event);
                 self.follow_camera(cx);
                 self.fit_invite_picture(cx);
@@ -1016,6 +1035,9 @@ impl App {
         }
         if let Event::KeyDown(_) = event {
             self.key_pressed = Some(std::time::Instant::now());
+        }
+        if let Event::Draw(_) = event {
+            self.close_up_list(cx);
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());

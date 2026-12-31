@@ -19,7 +19,7 @@ const COMPOSER_MOST: f64 = 100.0;
 
 /// Every field that lies on a scrolling page, with the page. A field outside a scroller (search,
 /// the message box) stays in view because the rows around it make room.
-const FIELDS: [(&[LiveId], &[LiveId]); 8] = [
+const FIELDS: [(&[LiveId], &[LiveId]); 9] = [
     (ids!(password_input), ids!(unlock_scroll)),
     (ids!(again_input), ids!(unlock_scroll)),
     (ids!(secret_input), ids!(unlock_scroll)),
@@ -28,6 +28,7 @@ const FIELDS: [(&[LiveId], &[LiveId]); 8] = [
     (ids!(pk_input), ids!(sheet_scroll)),
     (ids!(alias_input), ids!(sheet_scroll)),
     (ids!(write_input), ids!(sheet_scroll)),
+    (ids!(contact_name_input), ids!(sheet_scroll)),
 ];
 
 /// Pages whose button takes something away; it is red.
@@ -47,10 +48,8 @@ impl App {
     /// The keyboard came, changed or went, or another field took the cursor: `free` points of the
     /// window are above the keyboard.
     pub(crate) fn make_room_for_field(&mut self, cx: &mut Cx, free: f64) {
-        let searching = cx.has_key_focus(self.ui.text_input(cx, ids!(search_input)).area());
+        self.show_list_head(cx);
         for (id, shown) in [
-            (ids!(roster_title_row), !(self.cramped && searching)),
-            (ids!(roster_actions), !(self.cramped && searching)),
             (ids!(sheet_back_row), !self.cramped),
             (ids!(trust_banner), self.stranger && !self.only_chat && !self.cramped),
             (ids!(send_files_strip), !self.cramped && self.files_to_send.as_ref().is_some_and(|f| f.are_several())),

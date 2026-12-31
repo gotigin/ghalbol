@@ -540,6 +540,9 @@ mute_always	Dejjem
 forward	Għaddi
 forwarded	Mgħoddi
 send_to	Ibgħat lil…
+share_contact	Aqsam il-kuntatt
+share_contact_body	Kull min għandu din il-link jista' jikteb lil {name}.
+other_app	App oħra…
 go_on	Li jmiss
 text_sent	Intbagħat
 sound_ringtone	Ton taċ-ċempil

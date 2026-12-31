@@ -540,6 +540,9 @@ mute_always	हमेशा
 forward	आगे भेजें
 forwarded	आगे भेजा गया
 send_to	किसे भेजें…
+share_contact	संपर्क साझा करें
+share_contact_body	जिसके पास यह लिंक है, वह {name} को लिख सकता है।
+other_app	दूसरा ऐप…
 go_on	आगे
 text_sent	भेज दिया गया
 sound_ringtone	रिंगटोन

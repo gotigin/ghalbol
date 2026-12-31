@@ -540,6 +540,9 @@ mute_always	Πάντα
 forward	Προώθηση
 forwarded	Προωθήθηκε
 send_to	Αποστολή σε…
+share_contact	Κοινοποίηση επαφής
+share_contact_body	Όποιος έχει αυτόν τον σύνδεσμο μπορεί να γράψει στον χρήστη {name}.
+other_app	Άλλη εφαρμογή…
 go_on	Επόμενο
 text_sent	Στάλθηκε
 sound_ringtone	Ήχος κλήσης

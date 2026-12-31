@@ -540,6 +540,9 @@ mute_always	همیشه
 forward	هدایت
 forwarded	هدایت شد
 send_to	ارسال به…
+share_contact	اشتراک‌گذاری مخاطب
+share_contact_body	هر کسی که این پیوند را داشته باشد می‌تواند به {name} پیام بدهد.
+other_app	برنامه‌ای دیگر…
 go_on	بعدی
 text_sent	ارسال شد
 sound_ringtone	آهنگ زنگ

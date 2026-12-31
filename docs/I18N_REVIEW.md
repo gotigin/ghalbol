@@ -300,3 +300,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   `hide_address_warning` and `call_say_hidden_route`. Not reviewed. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo, sa.
 - 2026-12-31: `call_no_speaker` and `call_no_microphone` repeat `msg_no_speaker` and `msg_no_microphone` of each pack, and
   `msg_call_no_sound` uses its `sound_none`. Put together by a program, not read by a native speaker.
+### Share contact — all packs
+- 2026-12-31: `share_contact`, `share_contact_body` and `other_app` were added to every pack by Claude. No native review. Check first `share_contact_body`: whoever has the link can write to the CONTACT, not to the sender. Then that `share_contact` means passing somebody's contact on, and that `other_app` reads well as a button ("Another app…"). Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.

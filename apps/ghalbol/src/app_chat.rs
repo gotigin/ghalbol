@@ -128,6 +128,14 @@ impl App {
                 self.invite_sheet_go(cx);
                 return;
             }
+            crate::app_invite::CONTACT_PAGE => {
+                self.send_contact(cx);
+                return;
+            }
+            crate::app_contact::KEY_PAGE => {
+                self.copy_contact_key(cx);
+                return;
+            }
             "scan" => {
                 match self.start_qr_scan() {
                     Ok(()) => Ok("Point the camera at an invitation QR…".into()),
@@ -656,7 +664,6 @@ impl App {
         // Short ActionBar label (same word as the Invite hub peer) — not "My invitation".
         let invite_chip = invite_tab.clone();
         let settings = i18n::text(lang, i18n::Key::Settings).to_string();
-        let contacts_menu = contacts.clone();
         let voice_call = i18n::text(lang, i18n::Key::VoiceCall).to_string();
         let video_call = i18n::text(lang, i18n::Key::VideoCall).to_string();
         let add_menu = i18n::phrase(lang, "add_short");
@@ -695,8 +702,8 @@ impl App {
         let (t_download, t_open, t_save, t_unknown) =
             (tx("download"), tx("open"), tx("save_short"), tx("unknown"));
         let scan_chip = tx("scan");
-        let contacts_title = contacts_menu.clone();
-        let nav_blocked = tx("nav_blocked");
+        // Two buttons share a line in a low window.
+        let nav_blocked = tx(if self.low_window() { "blocked" } else { "nav_blocked" });
         let (invite_title, show_qr_full) = (tx("invite"), tx("show_qr_invitation"));
         let (copy_invite, copy_key, join_title) =
             (tx("copy_invitation_link"), tx("copy_public_key"), tx("join_someone"));
@@ -760,7 +767,6 @@ impl App {
             ui.trust_text_lbl.set_text(#(trust_text))
             ui.trust_add_button.set_text(#(trust_add))
             ui.trust_block_button.set_text(#(trust_block))
-            ui.contacts_title_lbl.set_text(#(contacts_title))
             ui.invite_title_lbl.set_text(#(invite_title))
             ui.invite_copy_button.set_text(#(copy_invite))
             ui.key_copy_button.set_text(#(copy_key))
@@ -835,8 +841,9 @@ impl App {
             ui.delivery_nav_button.set_text(#(nav_delivery))
             ui.invite_button_id.set_text(#(show_qr_full))
         });
+        self.name_twins(cx);
         let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, password);
-        let _ = (about, language, scan_file, contacts_menu);
+        let _ = (about, language, scan_file);
         // Composer/mic/attach stay FA IconBtn glyphs — keep Key variants constructed
         // so catalogs stay complete without translating onto icon faces.
         let _chrome_icon_keys = (
@@ -1293,7 +1300,7 @@ impl App {
         let searching = !self.search.trim().is_empty();
         let mut shown = 0usize;
         let most = self.lists.chats.drawn;
-        self.show_filters(cx, roster.iter().filter(|r| r.your_turn && !r.is_blocked).count());
+        self.show_filters(cx, &roster);
         let filter = self.list_filter();
         let ask = if filter == ListFilter::YourTurn { "1" } else { "0" };
         script_eval!(cx, {
@@ -1562,6 +1569,7 @@ impl App {
             self.ask_for_shared(cx);
         }
         self.draw_more_rows(cx);
+        self.show_chosen_filter(cx);
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
             self.refresh_roster(cx);

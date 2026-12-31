@@ -540,6 +540,9 @@ mute_always	Her zaman
 forward	İlet
 forwarded	İletildi
 send_to	Şuraya gönder…
+share_contact	Kişiyi paylaş
+share_contact_body	Bu bağlantıya sahip olan herkes {name} adlı kişiye yazabilir.
+other_app	Başka uygulama…
 go_on	İleri
 text_sent	Gönderildi
 sound_ringtone	Zil sesi

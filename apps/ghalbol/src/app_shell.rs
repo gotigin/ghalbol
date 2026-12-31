@@ -760,7 +760,7 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
-                            // Android's own gesture ends a touch without a word.
+                            // A finger that was lost without a word.
                             if o.is_some_and(|(uid, ..)| uid == t.uid) {
                                 *o = None;
                             }
@@ -885,7 +885,9 @@ impl App {
             ^ ((only as u64) << 52)
             ^ ((form_w as u64) << 8)
             ^ ((rail as u64) << 20)
-            ^ ((roster_w as u64) << 28);
+            ^ ((roster_w as u64) << 28)
+            // Only a low window is laid out by its height.
+            ^ (if self.low_window() { self.window_height as u64 + 1 } else { 0 }) << 53;
         if sig == self.shell_layout_sig {
             return;
         }
@@ -944,6 +946,8 @@ impl App {
             .widget(cx, ids!(hub_lock_button))
             .set_visible(cx, on_hub && !show_rail);
 
+        let list_w = if roster_w > 0.0 { roster_w } else if show_rail { window_w - rail } else { window_w };
+        self.fit_window_height(cx, list_w, show_rail);
         if show_rail {
             // Never use a skinny icon-only rail: peer labels ("Contacts", "Settings")
             // must fit with padding + nav marks. Wide windows get a roomier rail.
@@ -1170,7 +1174,7 @@ impl App {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
-        for id in [ids!(paste_input), ids!(pk_input), ids!(alias_input)] {
+        for id in [ids!(paste_input), ids!(pk_input), ids!(alias_input), ids!(contact_name_input)] {
             self.ui.text_input(cx, id).set_text(cx, "");
         }
     }
@@ -1526,6 +1530,7 @@ impl App {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
+        self.shared_name = None;
         self.contact_rows = None;
         self.lists = Default::default();
         self.contacts_file = Default::default();
@@ -1550,6 +1555,7 @@ impl App {
             ids!(paste_input),
             ids!(pk_input),
             ids!(alias_input),
+            ids!(contact_name_input),
             ids!(search_input),
             ids!(people_search),
             ids!(contact_hide_address_warning_lbl),
@@ -1696,7 +1702,7 @@ impl App {
         let body = i18n::shown(&body);
         let action = action.to_string();
         let stop = action.clone();
-        let show_invite = page == crate::app_invite::PAGE;
+        let show_invite = crate::app_invite::is_page(page);
         let show_scan = page == "scan";
         let show_paste = matches!(
             page,
@@ -1850,6 +1856,8 @@ impl App {
         let lang = self.lang.clone();
         match page {
             crate::app_invite::PAGE => self.open_invite_page(cx),
+            crate::app_invite::CONTACT_PAGE => self.open_share_contact(cx),
+            crate::app_contact::KEY_PAGE => self.show_contact_key(cx),
             "join" => self.show_sheet(
                 cx,
                 page,

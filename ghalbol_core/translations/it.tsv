@@ -518,6 +518,9 @@ mute_always	Sempre
 forward	Inoltra
 forwarded	Inoltrato
 send_to	Invia a…
+share_contact	Condividi contatto
+share_contact_body	Chiunque abbia questo link può scrivere a {name}.
+other_app	Un'altra app…
 go_on	Avanti
 text_sent	Inviato
 sound_ringtone	Suoneria

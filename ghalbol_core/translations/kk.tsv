@@ -540,6 +540,9 @@ mute_always	Әрқашан
 forward	Қайта бағыттау
 forwarded	Қайта бағытталды
 send_to	Кімге жіберу…
+share_contact	Контактімен бөлісу
+share_contact_body	Осы сілтемесі бар кез келген адам {name} атты адамға жаза алады.
+other_app	Басқа қолданба…
 go_on	Келесі
 text_sent	Жіберілді
 sound_ringtone	Қоңырау әуені

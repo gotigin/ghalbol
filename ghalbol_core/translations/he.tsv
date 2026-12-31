@@ -540,6 +540,9 @@ mute_always	תמיד
 forward	העברה
 forwarded	הועבר
 send_to	שליחה אל…
+share_contact	שיתוף איש קשר
+share_contact_body	כל מי שיש לו את הקישור הזה יכול לכתוב אל {name}.
+other_app	אפליקציה אחרת…
 go_on	הבא
 text_sent	נשלח
 sound_ringtone	רינגטון
