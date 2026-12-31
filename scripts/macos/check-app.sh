@@ -26,7 +26,10 @@ trap 'kill "${PIDS[@]}" 2>/dev/null' EXIT
 say() { echo "$(date +%T) $*"; }
 good() { say "ok      $*"; }
 bad() { say "FAILED  $*"; FAILED=1; }
-stop() { bad "$*"; "$HAND" screen shot "$OUT/end.png"; exit 1; }
+stop() { bad "$*"; "$HAND" screen shot "$OUT/end.png"; logs; exit 1; }
+logs() {
+  grep -hE "notice|kept|Storage|audio|panicked|Metal" "$OUT"/app-?.log | cut -c1-300 | sort | uniq -c | sort -rn | head -40
+}
 hand() { "$HAND" "$@"; }
 # must <what it is> <command…>
 must() { local name="$1"; shift; "$@" >/dev/null && good "$name" || stop "$name"; }
@@ -67,6 +70,8 @@ field() {
 account() { # <name> <pid>
   must "$1: first screen" hand "$2" wait 60 "Start with a new account"
   hand "$2" shot "$OUT/$1-1-start.png"
+  # macOS prepares the shapes of a new app in the background; the words can be there before them.
+  must "$1: the fields are drawn" hand "$2" wait 90 "Confirm new password"
   # The second one first: its words hold those of the first.
   must "$1: second password field" field "$2" "Confirm new password" "river lamp $1"
   must "$1: password field" field "$2" "New password" "river lamp $1"
@@ -148,11 +153,11 @@ hand screen shot "$OUT/file-5-after.png"
 # A file window that is still open would block the rest.
 [[ $FAILED == 0 ]] || { hand "$PID_A" escape; hand "$PID_A" escape; }
 
-# The buttons of a video call hide after a while, and the first click may only wake the window.
+# The buttons of a video call hide after a while, and come back when the mouse moves.
 hang_up() {
   for _ in 1 2 3 4; do
     hand "$PID_A" click 1 "End call" 2>/dev/null && return
-    hand "$PID_A" tap 40 50
+    hand "$PID_A" scroll 1
     hand "$PID_A" shot "$OUT/call-buttons.png"
   done
   return 1
@@ -220,5 +225,5 @@ opened
 should "C again: chats without the password" hand "$PID_C" wait 40 "New chat"
 hand screen shot "$OUT/C-4-again.png"
 
-grep -hE "notice|kept|Storage|audio|panicked" "$OUT"/app-?.log | sort | uniq -c | sort -rn | head -40
+logs
 exit $FAILED
