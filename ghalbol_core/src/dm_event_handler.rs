@@ -533,6 +533,44 @@ pub(crate) fn persist_inbound_history(
     Ok(kept)
 }
 
+/// Somebody who wrote or called without being in the contacts.
+fn sender_not_added(public_key_hex: &str) -> SavedContact {
+    SavedContact {
+        public_key_hex: public_key_hex.to_string(),
+        display_alias: None,
+        availability_status: None,
+        last_message_preview: None,
+        last_message_at_ms: None,
+        unread_count: 0,
+        created_at_ms: None,
+        updated_at_ms: None,
+        is_known: false,
+        is_blocked: false,
+        chat_room_exit_at_ms: None,
+        hide_address: false,
+        your_turn: false,
+        muted_until_ms: None,
+        imported: false,
+    }
+}
+
+/// `sender` called while this device could not be reached. True when the chat has a new line for it.
+pub(crate) fn persist_missed_call(
+    sender: &str,
+    call: &crate::call_history::MissedCall,
+) -> Result<bool, String> {
+    let ns = active_app_namespace().ok_or("app namespace not set")?;
+    let sender = crate::public_key_util::normalize_contact_identity_wire(sender)?;
+    if crate::contacts_v1::is_shut_out(&ns, &sender) {
+        return Ok(false);
+    }
+    let peer = match find_by_public_key(&ns, &sender).map_err(|e| e.to_string())? {
+        Some(contact) => contact.public_key_hex,
+        None => upsert_contact(&ns, sender_not_added(&sender)).map_err(|e| e.to_string())?.public_key_hex,
+    };
+    crate::call_history::record_missed_while_away(peer.trim(), call)
+}
+
 fn apply_inbound_text(ns: &str, ev: &Value) -> Result<bool, String> {
     let my_pk = unlocked_identity_clone()
         .ok()
@@ -677,26 +715,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> Result<bool, String> {
                     short_hex(&sender_pk)
                 ),
             );
-            let _ = upsert_contact(
-                ns,
-                SavedContact {
-                    public_key_hex: sender_pk.clone(),
-                    display_alias: None,
-                    availability_status: None,
-                    last_message_preview: None,
-                    last_message_at_ms: None,
-                    unread_count: 0,
-                    created_at_ms: None,
-                    updated_at_ms: None,
-                    is_known: false,
-                    is_blocked: false,
-                    chat_room_exit_at_ms: None,
-                    hide_address: false,
-                    your_turn: false,
-                    muted_until_ms: None,
-                    imported: false,
-                },
-            );
+            let _ = upsert_contact(ns, sender_not_added(&sender_pk));
         }
         let at = ev
             .get("created_at_ms")
@@ -881,26 +900,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> Result<bool, String> {
                     short_hex(&sender_pk)
                 ),
             );
-            let _ = upsert_contact(
-                ns,
-                SavedContact {
-                    public_key_hex: sender_pk.clone(),
-                    display_alias: None,
-                    availability_status: None,
-                    last_message_preview: None,
-                    last_message_at_ms: None,
-                    unread_count: 0,
-                    created_at_ms: None,
-                    updated_at_ms: None,
-                    is_known: false,
-                    is_blocked: false,
-                    chat_room_exit_at_ms: None,
-                    hide_address: false,
-                    your_turn: false,
-                    muted_until_ms: None,
-                    imported: false,
-                },
-            );
+            let _ = upsert_contact(ns, sender_not_added(&sender_pk));
         }
         let at = ev
             .get("created_at_ms")
@@ -1060,26 +1060,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> Result<bool, String> 
     }
     if is_valid_public_key_hex(&sender_pk) {
         if find_by_public_key(ns, &sender_pk).ok().flatten().is_none() {
-            let _ = upsert_contact(
-                ns,
-                SavedContact {
-                    public_key_hex: sender_pk.clone(),
-                    display_alias: None,
-                    availability_status: None,
-                    last_message_preview: None,
-                    last_message_at_ms: None,
-                    unread_count: 0,
-                    created_at_ms: None,
-                    updated_at_ms: None,
-                    is_known: false,
-                    is_blocked: false,
-                    chat_room_exit_at_ms: None,
-                    hide_address: false,
-                    your_turn: false,
-                    muted_until_ms: None,
-                    imported: false,
-                },
-            );
+            let _ = upsert_contact(ns, sender_not_added(&sender_pk));
         }
         let at = ev
             .get("created_at_ms")
@@ -2098,6 +2079,55 @@ pub(crate) mod tests {
         assert_eq!(rows[2].0, "call-mine");
         let row = crate::host::list_roster(NS).unwrap().remove(0);
         assert_eq!((row.unread, crate::host::is_missed_call(&row.preview)), (2, false), "the newest stays on top");
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn a_call_told_through_the_mailbox_is_missed_once_whatever_else_says_so() {
+        use crate::call_history::{MissedCall, record_ring_outcome, record_ring_told};
+        use crate::call_sig_v1::CallSigKind;
+        use crate::call_state::{apply_inbound_ex, apply_outbound_ex, clear_all_calls};
+        const NS: &str = "test.missed.call.told";
+        let _store = isolated_store(NS);
+        let _calls = crate::call_state::lock_call_state_tests();
+        clear_all_calls();
+        crate::message_notify::test_reset_inbound_notify_counts();
+        let shown = || crate::message_notify::test_inbound_notify_count(&format!("call:{PK_A}"));
+        let at_ms = crate::call_state::now_ms() - 3_600_000;
+        let told = |id: &str| {
+            persist_missed_call(PK_A, &MissedCall { call_id: id.into(), video: true, at_ms }).unwrap()
+        };
+        // The late signal after the note, and the other way round. They need not be in the contacts.
+        assert!(told("t-note-first"));
+        record_ring_told("t-note-first", PK_A, false, "remote_hangup", Some(at_ms + 5));
+        assert!(!told("t-note-first"));
+        record_ring_told("t-signal-first", PK_A, false, "remote_hangup", Some(at_ms));
+        assert!(!told("t-signal-first"));
+        assert_eq!(shown(), 2);
+        let row = crate::host::list_roster(NS).unwrap().remove(0);
+        assert_eq!((row.unread, crate::host::is_missed_call(&row.preview)), (2, true));
+        let rows = load_merged(NS, &[PK_A.to_string()], None).unwrap();
+        let note = rows.iter().find(|r| r.message_id.as_deref() == Some("call-t-note-first")).unwrap();
+        assert_eq!((note.text.as_str(), note.created_at_ms, note.outgoing), ("Missed video call", Some(at_ms), false));
+
+        record_ring_outcome("t-declined", PK_A, false, "rejected");
+        assert!(!told("t-declined"));
+        apply_inbound_ex(PK_A, "t-ringing", CallSigKind::Invite, false).unwrap();
+        assert!(!told("t-ringing"), "it gets its line when the ringing ends");
+        apply_outbound_ex(PK_A, "t-ringing", CallSigKind::Accept, false).unwrap();
+        assert!(!told("t-ringing"));
+        apply_inbound_ex(PK_A, "t-ringing", CallSigKind::Hangup, false).unwrap();
+        assert!(!told("t-ringing"), "answered");
+        apply_outbound_ex(PK_A, "t-ours", CallSigKind::Invite, false).unwrap();
+        clear_all_calls();
+        assert!(!told("t-ours"), "nobody else can name a call of ours");
+        assert!(!told(""));
+        assert!(!told(&"c".repeat(200)));
+
+        crate::host::set_blocked(NS, PK_A, true).unwrap();
+        assert!(!told("t-blocked"));
+        assert_eq!(shown(), 2);
+        crate::message_notify::test_reset_inbound_notify_counts();
         clear_p2p_handler_context();
     }
 

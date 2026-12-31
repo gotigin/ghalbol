@@ -1156,6 +1156,34 @@ pub fn blocking_upload_history(
     })
 }
 
+pub(crate) fn blocking_upload_missed_call(
+    url: &str,
+    recipient_wire: &str,
+    call: &crate::call_history::MissedCall,
+    ttl_secs: u64,
+) -> Result<Value, String> {
+    let ws_url = ws_url_from_base(url);
+    let (recipient_wire, call) = (recipient_wire.to_string(), call.clone());
+    on_delivery_io_thread(move || {
+        crate::rustls_init::ensure_rustls_crypto_provider();
+        let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .map_err(|e| format!("tokio: {e}"))?;
+        rt.block_on(async {
+            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
+            // The mailbox sees this id, so it is a new one that says nothing of a call. A note that
+            // is sent twice counts once: the call's own id is inside.
+            let message_id = crate::connect::new_msg_id_for_ffi();
+            let envelope = crate::delivery_msg_v1::build_missed_call_envelope(
+                &ident, &message_id, &recipient_wire, &call, now_ms(),
+            )?;
+            session.upload_envelope(&ident, envelope, Some(ttl_secs)).await
+        })
+    })
+}
+
 /// The mailbox keeps 8,192 waiting messages of one person and refuses every further one, chats too.
 /// So a status never takes more than part of it.
 const MOST_TOLD_A_STATUS: usize = 5_000;

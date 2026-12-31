@@ -95,6 +95,7 @@ When you place a **voice or video call**:
 
 1. Signaling and media use **native connect** (direct on LAN when possible, otherwise the coord byte bridge).
 2. Media remains end-to-end encrypted on device. Coordination does not decrypt call content.
+3. If the call could not reach the other device, in versions of the app that can do it, your app leaves an encrypted note in the delivery mailbox, so that the other person sees a missed call later. It says that you called, when, and whether it was a video call. It waits for up to 30 days, like a message, and the server cannot read it.
 
 **Delivery and read receipts** for chat are decided by the **recipient’s device** and returned through the delivery path; the sender’s app updates ticks only when those signals arrive.
 
@@ -132,7 +133,7 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 ## Voice and video calls
 
-Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox. **Chat text** uses the delivery server.
+Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox; only an encrypted note about a call that could not reach the other device goes there. **Chat text** uses the delivery server.
 
 Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call, while "Live" is on or while a large file goes straight between your devices. Calls and files with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls and files between devices through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
 

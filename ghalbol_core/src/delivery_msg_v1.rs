@@ -2,6 +2,7 @@
 
 use serde_json::{Value, json};
 
+use crate::call_history::MissedCall;
 use crate::chat_about::About;
 use crate::message_proof::{Content, Proof, sha256_hex};
 use crate::delivery_auth::{sign_delivery_challenge, verify_delivery_signature};
@@ -177,12 +178,43 @@ pub fn build_history_envelope(
     rows: &[Value],
     created_at_ms: i64,
 ) -> Result<Value, String> {
+    let inner = json!({ "kind": crate::chat_resync::PART, "question": question, "rows": rows });
+    seal_inner(ident, message_id, recipient_wire, &inner, created_at_ms)
+}
+
+/// Tells of a call that did not reach the other device. To versions up to 1.3.0 it is an empty part
+/// of a chat they never asked for: they take it off the mailbox and show nothing. An unknown kind
+/// would come again with each of their connections.
+pub fn build_missed_call_envelope(
+    ident: &DecryptedIdentity,
+    message_id: &str,
+    recipient_wire: &str,
+    call: &MissedCall,
+    created_at_ms: i64,
+) -> Result<Value, String> {
+    let inner = json!({
+        "kind": crate::chat_resync::PART,
+        "question": message_id,
+        "rows": [],
+        "missed_call": call.to_json(),
+    });
+    seal_inner(ident, message_id, recipient_wire, &inner, created_at_ms)
+}
+
+/// A message without a proof of its own: only the envelope is signed.
+fn seal_inner(
+    ident: &DecryptedIdentity,
+    message_id: &str,
+    recipient_wire: &str,
+    inner: &Value,
+    created_at_ms: i64,
+) -> Result<Value, String> {
     validate_delivery_message_id(message_id)?;
     let sender_wire = ident.identity_wire();
     let recipient_norm = normalize_contact_identity_wire(recipient_wire)?;
     let recipient_id = Identity::parse(&recipient_norm)?;
-    let inner = json!({ "kind": crate::chat_resync::PART, "question": question, "rows": rows }).to_string();
-    let sealed = seal_to_identity_public(recipient_id.algorithm, &recipient_id.public_key, inner.as_bytes())?;
+    let sealed =
+        seal_to_identity_public(recipient_id.algorithm, &recipient_id.public_key, inner.to_string().as_bytes())?;
     let ciphertext_hex = hex::encode(&sealed);
     let sign_bytes = envelope_sign_bytes(message_id, &sender_wire, &recipient_norm, created_at_ms, &ciphertext_hex)?;
     let signature = sign_delivery_challenge(ident, &sign_bytes)?;
@@ -317,6 +349,12 @@ pub enum DeliveryOpenedMessage {
         question: String,
         rows: Vec<Value>,
     },
+    /// They called, and this device did not hear of it.
+    MissedCall {
+        message_id: String,
+        sender_wire: String,
+        call: MissedCall,
+    },
     /// Control: peer availability text — not a chat bubble.
     AvailabilityStatus {
         message_id: String,
@@ -334,6 +372,7 @@ impl DeliveryOpenedMessage {
             | Self::Voice { message_id, sender_wire, .. }
             | Self::Attachment { message_id, sender_wire, .. }
             | Self::History { message_id, sender_wire, .. }
+            | Self::MissedCall { message_id, sender_wire, .. }
             | Self::AvailabilityStatus { message_id, sender_wire, .. } => (message_id, sender_wire),
         }
     }
@@ -376,6 +415,10 @@ pub fn open_message_from_envelope(
         .get("kind")
         .and_then(|v| v.as_str())
         .unwrap_or("");
+    if let Some(raw) = inner.get("missed_call").filter(|_| kind == crate::chat_resync::PART) {
+        let call = MissedCall::from_json(raw).ok_or("missed_call invalid")?;
+        return Ok(DeliveryOpenedMessage::MissedCall { message_id, sender_wire, call });
+    }
     if kind == crate::chat_resync::PART {
         let rows = inner.get("rows").and_then(Value::as_array).ok_or("missing rows")?.clone();
         let question = inner.get("question").and_then(Value::as_str).ok_or("missing question")?.to_string();
