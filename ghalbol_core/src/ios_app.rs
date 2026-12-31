@@ -14,11 +14,15 @@ use objc2::runtime::{AnyObject, Bool, NSObject, ProtocolObject};
 use objc2::{MainThreadMarker, MainThreadOnly, define_class, msg_send};
 use objc2_av_foundation::{AVAuthorizationStatus, AVCaptureDevice, AVMediaType, AVMediaTypeAudio, AVMediaTypeVideo};
 use objc2_core_foundation::{CGPoint, CGRect, CGSize};
-use objc2_foundation::{NSArray, NSDictionary, NSNotification, NSNotificationCenter, NSObjectProtocol, NSString, NSURL};
+use objc2_foundation::{
+    NSArray, NSDate, NSDictionary, NSNotification, NSNotificationCenter, NSNumber, NSObjectProtocol, NSString, NSURL,
+    NSURLIsExcludedFromBackupKey, ns_string,
+};
 use objc2_ui_kit::{
-    UIActivityViewController, UIApplication, UIApplicationOpenSettingsURLString, UIDevice,
-    UIDocumentInteractionController, UIDocumentInteractionControllerDelegate, UIScreen,
-    UIUserInterfaceStyle, UIViewController, UIWindowScene,
+    UIActivityViewController, UIApplication, UIApplicationOpenSettingsURLString, UIColor, UIDevice,
+    UIDocumentInteractionController, UIDocumentInteractionControllerDelegate, UIPasteboard,
+    UIPasteboardOptionExpirationDate, UIPasteboardOptionLocalOnly, UISceneDidActivateNotification,
+    UISceneWillDeactivateNotification, UIScreen, UIUserInterfaceStyle, UIView, UIViewController, UIWindowScene,
 };
 use objc2_user_notifications::{UNAuthorizationStatus, UNNotificationSettings, UNUserNotificationCenter};
 
@@ -184,6 +188,91 @@ pub(crate) fn open_file(file: PathBuf) {
             share_items(main, &[url_of(&file).into()]);
         }
     });
+}
+
+// --- What stays on this iPhone -------------------------------------------------------------------
+
+/// How long a copied private key can be pasted.
+const COPY_LASTS_SECS: f64 = 120.0;
+
+/// Copy a text for this iPhone alone, not for the person's other devices, and only for a while.
+pub fn copy_secret(text: &str) -> Result<(), String> {
+    let item: Retained<NSDictionary<NSString, AnyObject>> =
+        NSDictionary::from_retained_objects(&[ns_string!("public.utf8-plain-text")], &[NSString::from_str(text).into()]);
+    let until = NSDate::dateWithTimeIntervalSinceNow(COPY_LASTS_SECS);
+    // SAFETY: constants of UIKit, with a value of the kind that each of them takes.
+    unsafe {
+        let options: Retained<NSDictionary<NSString, AnyObject>> = NSDictionary::from_retained_objects(
+            &[UIPasteboardOptionLocalOnly, UIPasteboardOptionExpirationDate],
+            &[NSNumber::new_bool(true).into(), until.into()],
+        );
+        UIPasteboard::generalPasteboard().setItems_options(&NSArray::from_retained_slice(&[item]), &options);
+    }
+    Ok(())
+}
+
+/// The private key is on the screen.
+static SECRET: AtomicBool = AtomicBool::new(false);
+
+/// iOS keeps a picture of the app for its list of open apps. While a secret is shown, an empty
+/// page lies over it from the moment the app is left.
+pub(crate) fn secret_shown(shown: bool) {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    SECRET.store(shown, Ordering::Release);
+    ONCE.call_once(|| {
+        // SAFETY: constants of UIKit.
+        let (left, back) = unsafe { (UISceneWillDeactivateNotification, UISceneDidActivateNotification) };
+        for (name, leaving) in [(left, true), (back, false)] {
+            // iOS runs it at once and on the main thread.
+            let work = RcBlock::new(move |_: std::ptr::NonNull<NSNotification>| {
+                if let Some(main) = MainThreadMarker::new() {
+                    cover(main, leaving && SECRET.load(Ordering::Acquire));
+                }
+            });
+            // SAFETY: the block captures one yes or no. It is never taken off again.
+            let watcher = unsafe {
+                NSNotificationCenter::defaultCenter()
+                    .addObserverForName_object_queue_usingBlock(Some(name), None, None, &work)
+            };
+            std::mem::forget(watcher);
+        }
+    });
+}
+
+fn cover(main: MainThreadMarker, on: bool) {
+    thread_local! {
+        static COVER: std::cell::RefCell<Vec<Retained<UIView>>> = const { std::cell::RefCell::new(Vec::new()) };
+    }
+    for old in COVER.take() {
+        old.removeFromSuperview();
+    }
+    if !on {
+        return;
+    }
+    let scenes = UIApplication::sharedApplication(main).connectedScenes();
+    let windows = scenes.iter().filter_map(|scene| scene.downcast::<UIWindowScene>().ok());
+    let covers = windows.flat_map(|scene| scene.windows().to_vec()).map(|window| {
+        let page = UIView::initWithFrame(UIView::alloc(main), window.bounds());
+        page.setBackgroundColor(Some(&UIColor::systemBackgroundColor()));
+        window.addSubview(&page);
+        page
+    });
+    COVER.set(covers.collect());
+}
+
+/// The privacy policy promises that copies of the account exist only where the person makes them:
+/// neither iCloud nor a computer gets the app's folder. Files that come into it later count too.
+pub(crate) fn keep_out_of_backups(app_namespace: &str) {
+    let config = crate::app_paths::storage_config_for_namespace(app_namespace);
+    let kept_out = crate::storage::base_data_dir(&config).map_err(|e| e.to_string()).and_then(|dir| {
+        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        // SAFETY: a constant of the system, which takes a yes or no.
+        unsafe { url_of(&dir).setResourceValue_forKey_error(Some(&NSNumber::new_bool(true)), NSURLIsExcludedFromBackupKey) }
+            .map_err(|e| e.localizedDescription().to_string())
+    });
+    if let Err(e) = kept_out {
+        crate::flow_log::warn("Storage", format!("folder not kept out of backups: {e}"));
+    }
 }
 
 // --- Permissions ---------------------------------------------------------------------------------

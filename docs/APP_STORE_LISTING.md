@@ -105,10 +105,29 @@ Checked against [Apple's rules](https://developer.apple.com/app-store/review/gui
 | 4.5.4 The app works without push notices | It does while it is open. No advertising in them |
 | 5.1.1 Policy in the app, deleting the account in the app | Both there. Apple wants the deletion [easy to find](https://developer.apple.com/support/offering-account-deletion-in-your-app), usually in the settings; ours is only on the password page, so a line in Settings would be safer. The public policy has to name Apple's push service first (written in this version) |
 | Icon without transparency, reasons for system functions, right SDK | `scripts/ios/check-store.sh` looks at the finished app |
-| China: apps with CallKit [are refused there](https://developer.apple.com/forums/thread/698413) | Leave China mainland out of the countries |
+| China mainland has rules of its own | [Below](#countries) |
+
+## Countries
+
+The aim is everywhere. A country that can only follow later doesn't hold up the others: App Store Connect takes each one by itself, and one can be added without a new version.
+
+**France: reachable.** The [declaration](https://cyber.gouv.fr/reglementation/reglementation-identite-confiance-numerique/controles-reglementaires-cryptographie/controle-moyen-de-cryptologie/) of a "moyen de cryptologie" goes to the French agency ANSSI.
+
+- **Who:** the supplier or the first importer, so Gotigin. A company outside France gives its own register extract, not older than three months, in place of the French one.
+- **How:** [online](https://demarche.numerique.gouv.fr/commencer/declaration-relative-a-un-moyen-de-cryptologie), with an account there, a presentation of the company, a commercial and a technical description, and manuals if there are any. The page can be switched to English. It names no fee.
+- **How long:** to be filed [at least a month](https://www.arcep.fr/fileadmin/reprise/textes/decrets/d2007-663.pdf) before the app is offered. Without an answer after that month it may be offered; if papers are missing, the month begins again when they arrive. One developer [reported](https://cryptomator.org/blog/2016/06/16/indepth-french-app-store/) two months in 2016.
+- **Then** the paper is uploaded in App Store Connect, where Apple checks it; one developer [reported](https://developer.apple.com/forums/thread/863901) more than two weeks in 2026. The Mac App Store asks the same question.
+
+**China mainland: not reachable at present,** for reasons that no change of the app removes:
+
+- Apple [asks](https://developer.apple.com/cn/help/app-store-connect/reference/app-information/app-and-compliance-information) there for proof of a completed security assessment and its report for an app with end-to-end encrypted messages, and for the number of a filing with the Chinese ministry (ICP) for certain apps.
+- For the filing, [according to a consultancy](https://appinchina.co/blog/the-complete-guide-to-chinas-mobile-app-filing/), a company needs a Chinese business licence or a Chinese partner, and the servers have to stand in China.
+- Apple's call page (CallKit) is refused there, as developers [report](https://developer.apple.com/forums/thread/103083). It could be switched off, but iOS wakes a closed app for a call only if it shows that page. GhalBol would then only show a notice, and ring in full only while it is open.
+
+People there can install the iPhone version with an Apple account of another country.
 
 ## Still to be decided by the company
 
-1. **Encryption.** GhalBol brings its own copies of known, public algorithms (not only those of iOS). For that Apple [wants](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/) one paper: the French declaration, and only if the app is offered in France. **Suggested: begin without France,** file the declaration, and add France later. The answer is a legal statement of the company, so `ITSAppUsesNonExemptEncryption` is not in `Info.plist` yet; until then App Store Connect asks at each upload. Apple also [points](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations) to a yearly report to the US government that may be due; that needs somebody who knows the law.
+1. **Encryption.** GhalBol brings its own copies of known, public algorithms (not only those of iOS). For that Apple [wants](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/) one paper: the French declaration, and only if the app is offered in France. What to file is [below](#countries). The answer is a legal statement of the company, so `ITSAppUsesNonExemptEncryption` is not in `Info.plist` yet; until then App Store Connect asks at each upload. Apple also [points](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations) to a yearly report to the US government that may be due; that needs somebody who knows the law.
 2. **Trader in the EU.** A company normally is one. Apple then [shows](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/) its address, a phone number and an email address on the store page in the EU, and wants a document about the company. Without an answer the app is not offered there.
 3. **Age laws** in Texas, California, Brazil and other places. Apple [says](https://developer.apple.com/support/age-assurance/) that apps have to ask for the age range where the law requires it. GhalBol does not do that yet. To be looked into before the app is offered there.

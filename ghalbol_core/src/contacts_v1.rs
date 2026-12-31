@@ -778,6 +778,15 @@ pub fn is_blocked(app_namespace: &str, public_key_hex: &str) -> bool {
     with_block_list(app_namespace, |blocked| blocked.contains(&id)).unwrap_or(false)
 }
 
+/// The blocked people as the servers write them, in a fixed order. `None` if nobody can tell.
+pub(crate) fn blocked_wires(app_namespace: &str) -> Option<Vec<String>> {
+    with_block_list(app_namespace, |blocked| {
+        let mut wires: Vec<_> = blocked.iter().map(Identity::to_wire).collect();
+        wires.sort_unstable();
+        wires
+    })
+}
+
 /// Whether nothing from this contact may come in: blocked, or nobody can tell.
 pub(crate) fn is_shut_out(app_namespace: &str, public_key_hex: &str) -> bool {
     !knows_who_is_blocked(app_namespace) || is_blocked(app_namespace, public_key_hex)

@@ -827,7 +827,10 @@ pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {
     }
     // iOS never starts a second one. It may start this one for a call, without a window.
     #[cfg(target_os = "ios")]
-    crate::ios_app::hear_links();
+    {
+        crate::ios_app::hear_links();
+        crate::ios_app::keep_out_of_backups(app_namespace);
+    }
     #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
     {
         let _ = (app_namespace, link);

@@ -76,7 +76,7 @@ The version tag starts `packages.yml`, which signs both apps, has Apple check th
 
 ## 9. Store page and review
 
-Texts, pictures, privacy answers, age rating and the notes for the reviewer are in [APP_STORE_LISTING.md](APP_STORE_LISTING.md), ready to paste. Before that the website shows the new privacy page. Countries: not China mainland, and France only with the paper about encryption. Then **Add for Review**.
+Texts, pictures, privacy answers, age rating and the notes for the reviewer are in [APP_STORE_LISTING.md](APP_STORE_LISTING.md), ready to paste. Before that the website shows the new privacy page. Countries: all but China mainland, and France as soon as [its paper](APP_STORE_LISTING.md#countries) is there. Then **Add for Review**.
 
 ## For whoever works on the release
 

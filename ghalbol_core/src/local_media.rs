@@ -358,6 +358,9 @@ fn open_dirs(cfg: &StorageConfig) -> Vec<PathBuf> {
             }
         }
     }
+    // The one place that iOS never puts into a backup.
+    #[cfg(target_os = "ios")]
+    dirs.push(std::env::temp_dir().join(OPEN_DIR));
     if let Ok(root) = ui_data_dir(cfg) {
         dirs.push(root.join(OPEN_DIR));
     }

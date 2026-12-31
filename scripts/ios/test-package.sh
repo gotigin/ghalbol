@@ -21,7 +21,7 @@ security create-keychain -p test "$WORK/form.keychain-db"
 security import "$WORK/form.p12" -k "$WORK/form.keychain-db" -P test
 security delete-keychain "$WORK/form.keychain-db"
 
-echo "== With them"
+echo "== With them, the app of the first step"
 ./scripts/macos/test-certificate.sh
 while read -r line; do export "${line?}"; done < <(grep '^GHALBOL_' "$GITHUB_ENV")
 cat >"$WORK/profile.plist" <<'PROFILE'
@@ -41,7 +41,7 @@ cat >"$WORK/profile.plist" <<'PROFILE'
 PROFILE
 /usr/bin/openssl smime -sign -nodetach -outform der -signer "$WORK/pem" -inkey "$WORK/key" \
   -in "$WORK/profile.plist" -out "$WORK/test.mobileprovision"
-GHALBOL_IOS_SIGN="$GHALBOL_MAC_STORE_SIGN" GHALBOL_IOS_PROFILE="$WORK/test.mobileprovision" ./scripts/package_ios.sh
+GHALBOL_IOS_SIGN="$GHALBOL_MAC_STORE_SIGN" GHALBOL_IOS_PROFILE="$WORK/test.mobileprovision" ./scripts/package_ios.sh --built
 
 echo "== What is in the package"
 unzip -q dist/ghalbol-ios.ipa -d "$WORK/out"

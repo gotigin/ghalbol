@@ -294,6 +294,7 @@ async fn nobody_wakes_a_phone_that_refuses_them() {
     pest.send(call.clone()).await;
     pest.write_to(&phone.wire(), "one").await;
     assert!(next(&mut signals, 5).await.is_none(), "refused");
+    assert_eq!(phone.read().await["type"], "message.inbound");
     friend.send(call.clone()).await;
     assert_eq!(next(&mut signals, 2).await.expect("a friend").address, "bb22");
 

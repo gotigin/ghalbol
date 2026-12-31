@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # GhalBol for Apple's store: dist/ghalbol-ios.ipa. Runs on a Mac with Xcode (docs/APPLE_STEPS.md).
 #
-#   scripts/package_ios.sh [--upload]
+#   scripts/package_ios.sh [--build-only | --built] [--upload]
 #
+#   --build-only  stop before the signing; --built  start there. So that no certificate is on the
+#              machine while it builds.
 #   --upload   has Apple check the package and sends it to App Store Connect. There it is a test
 #              version at first: a person publishes it.
 #
@@ -18,15 +20,21 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 UPLOAD=""
-case "${1:-}" in
-  "") ;;
-  --upload) UPLOAD=1 ;;
-  *) echo "unknown option: $1" >&2; exit 1 ;;
-esac
+BUILD_ONLY=""
+IS_BUILT=""
+for option in "$@"; do
+  case "$option" in
+    --upload) UPLOAD=1 ;;
+    --build-only) BUILD_ONLY=1 ;;
+    --built) IS_BUILT=1 ;;
+    *) echo "unknown option: $option" >&2; exit 1 ;;
+  esac
+done
 
-./scripts/build_ios_app.sh
+[[ -n "$IS_BUILT" ]] || ./scripts/build_ios_app.sh
 APP="$ROOT/dist/ios/GhalBol.app"
 ./scripts/ios/check-store.sh "$APP"
+[[ -z "$BUILD_ONLY" ]] || exit 0
 
 missing=""
 [[ -n "${GHALBOL_IOS_SIGN:-}" ]] || missing="$missing GHALBOL_IOS_SIGN"

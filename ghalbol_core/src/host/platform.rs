@@ -164,11 +164,13 @@ pub fn remove_document(document: &str) {
     }
 }
 
-/// While the private key is on the screen, Android's list of recent apps does not show it.
+/// While the private key is on the screen, a phone's list of open apps does not show it.
 pub fn secret_shown(shown: bool) {
     #[cfg(target_os = "android")]
     let _ = crate::android_biometric::secret_shown(shown);
-    #[cfg(not(target_os = "android"))]
+    #[cfg(target_os = "ios")]
+    crate::ios_app::secret_shown(shown);
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     let _ = shown;
 }
 

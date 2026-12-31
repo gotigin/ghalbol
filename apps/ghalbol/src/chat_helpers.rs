@@ -611,12 +611,12 @@ pub(crate) fn copy_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
 
 /// Copy the private key.
 pub(crate) fn copy_secret_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
-    #[cfg(target_os = "macos")]
+    #[cfg(target_vendor = "apple")]
     {
         let _ = cx;
         ghalbol_core::copy_secret(text)
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(not(target_vendor = "apple"))]
     copy_to_clipboard(cx, text)
 }
 

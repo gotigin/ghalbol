@@ -113,9 +113,34 @@ pub(crate) async fn news() {
 #[derive(Default)]
 pub(crate) struct Told {
     addresses: Vec<String>,
+    /// The contacts as they were then, and who was blocked.
+    refused: Option<(u64, Vec<String>)>,
 }
 
+/// The mailbox takes no more.
+const MAX_REFUSED: usize = 1000;
+
 impl Told {
+    /// Whose signals this phone doesn't want. Only an iPhone tells: it has to show something for each
+    /// signal, before it can know from whom it is. An Android phone finds out by itself, in silence.
+    pub(crate) fn refused(&mut self, app_namespace: &str) -> Option<Value> {
+        let version = crate::contacts_v1::contacts_change_version();
+        if self.refused.as_ref().is_some_and(|(of, _)| *of == version) {
+            return None;
+        }
+        let mut blocked = crate::contacts_v1::blocked_wires(app_namespace)?;
+        blocked.truncate(MAX_REFUSED);
+        self.refuse(version, blocked)
+    }
+
+    /// The first list of a connection is told in any case: the mailbox may still have an old one.
+    fn refuse(&mut self, version: u64, blocked: Vec<String>) -> Option<Value> {
+        let news = self.refused.as_ref().is_none_or(|(_, told)| *told != blocked);
+        let frame = news.then(|| json!({ "type": "wake.refuse", "senders": blocked }));
+        self.refused = Some((version, blocked));
+        frame
+    }
+
     /// The next thing to tell a mailbox that knows the signal.
     pub(crate) fn next(&mut self) -> Option<Value> {
         self.next_of(&mut here())
@@ -209,6 +234,16 @@ mod tests {
         assert!(Told::default().next_of(&mut here).is_some(), "the next connection");
         here.calls.push(("late".into(), Instant::now() - CALL_WAITS));
         assert_eq!(told.next_of(&mut here), None, "that call is over");
+    }
+
+    #[test]
+    fn who_is_blocked_is_told_at_first_and_when_it_changes() {
+        let mut told = Told::default();
+        let frame = |senders: &[&str]| Some(json!({ "type": "wake.refuse", "senders": senders }));
+        assert_eq!(told.refuse(1, vec![]), frame(&[]));
+        assert_eq!(told.refuse(2, vec![]), None, "another change of the contacts");
+        assert_eq!(told.refuse(3, vec!["a".into()]), frame(&["a"]));
+        assert_eq!(told.refuse(4, vec![]), frame(&[]));
     }
 
     #[test]

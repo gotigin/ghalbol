@@ -364,39 +364,55 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: macos-26
     environment: apple-release
-    env:
-      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-      APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
     steps:
       - uses: actions/checkout@v6
-      - name: Certificate
+      - name: Are the certificates there?
         id: certificate
         env:
-          APPLE_DISTRIBUTION_P12: ${{ secrets.APPLE_DISTRIBUTION_P12 }}
-          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
-          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
-          APPLE_IOS_PROFILE: ${{ secrets.APPLE_IOS_PROFILE }}
+          APPLE_DISTRIBUTION_P12: ${{ secrets.APPLE_DISTRIBUTION_P12 != '' }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD != '' }}
+          APPLE_IOS_PROFILE: ${{ secrets.APPLE_IOS_PROFILE != '' }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY != '' }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID != '' }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER != '' }}
         run: |
           missing=
           for name in APPLE_DISTRIBUTION_P12 APPLE_P12_PASSWORD APPLE_IOS_PROFILE APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER; do
-            [[ -n "${!name}" ]] || missing="$missing $name"
+            [[ "${!name}" == true ]] || missing="$missing $name"
           done
           if [[ -n "$missing" ]]; then
             echo "::warning title=No iPhone app::Missing secrets:$missing (docs/APPLE_STEPS.md)"
-            exit 0
+          else
+            echo "made=yes" >>"$GITHUB_OUTPUT"
           fi
-          ./scripts/macos/use-certificate.sh
-          printf '%s' "$APPLE_IOS_PROFILE" | base64 --decode >"$RUNNER_TEMP/store.mobileprovision"
-          echo "made=yes" >>"$GITHUB_OUTPUT"
-      - uses: dtolnay/rust-toolchain@stable
-        if: steps.certificate.outputs.made
-        with:
-          targets: aarch64-apple-ios
-      - name: Build, sign, have it checked by Apple, and upload
+      - name: Build
         if: steps.certificate.outputs.made
         run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-ios
+          ./scripts/package_ios.sh --build-only
+      # Only now, when nothing is built any more.
+      - name: Certificate
+        if: steps.certificate.outputs.made
+        env:
+          APPLE_DISTRIBUTION_P12: ${{ secrets.APPLE_DISTRIBUTION_P12 }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          APPLE_IOS_PROFILE: ${{ secrets.APPLE_IOS_PROFILE }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          ./scripts/macos/use-certificate.sh
+          printf '%s' "$APPLE_IOS_PROFILE" | base64 --decode >"$RUNNER_TEMP/store.mobileprovision"
+      - name: Sign, have it checked by Apple, and upload
+        if: steps.certificate.outputs.made
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
           GHALBOL_IOS_SIGN="$GHALBOL_MAC_STORE_SIGN" GHALBOL_IOS_PROFILE="$RUNNER_TEMP/store.mobileprovision" \
-            ./scripts/package_ios.sh --upload
+            ./scripts/package_ios.sh --built --upload
 
   mac-to-release:
     name: Mac package into the draft release

@@ -218,14 +218,15 @@ Rules:
 { "type": "ping" }
 ```
 
-### `wake.set`, `wake.call`
+### `wake.set`, `wake.refuse`, `wake.call`
 
 ```json
 { "type": "wake.set", "address": "…" }
+{ "type": "wake.refuse", "senders": ["…"] }
 { "type": "wake.call", "recipient_wire": "…" }
 ```
 
-Only if `session.ready` has a `wake_key` or `wake_apple`. `wake.set` gives the push address of this phone, for Android made for that key; a client sends it once per connection. An iPhone sends two: `apple:notice:<token>` and `apple:call:<token>`. An address belongs to the identity that sent it last. `wake.call`: the client is calling `recipient_wire`, whose phone may need an empty signal. Neither has an answer, except `error` if the frame is wrong: a caller does not learn whether there is an address. See [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) § Waking a paused phone.
+Only if `session.ready` has a `wake_key` or `wake_apple`. `wake.set` gives the push address of this phone, for Android made for that key; a client sends it once per connection. An iPhone sends two: `apple:notice:<token>` and `apple:call:<token>`. An address belongs to the identity that sent it last. `wake.refuse`: the people (at most 1000 identity wires) who are to cause no signal for this identity, in place of the list before; sent by iPhones only, to a server with `wake_apple`. `wake.call`: the client is calling `recipient_wire`, whose phone may need an empty signal. None has an answer, except `error` if the frame is wrong: a caller does not learn whether there is an address. See [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) § Waking a paused phone.
 
 ## Server → client frames
 
@@ -411,8 +412,8 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 | `inbox.read` | Same scope as `inbox.ack`; replay after `read` does not re-notify |
 | `inbox.played` | Same scope as `inbox.ack`; replay after `played` does not re-notify |
 | `inbox.drop` | Same scope as `inbox.ack`, `state=queued`; never notifies |
-| `wake.set` | Own identity only |
-| `wake.call` | Any signed-in identity; at most one signal per callee every 4 seconds |
+| `wake.set`, `wake.refuse` | Own identity only |
+| `wake.call` | Any signed-in identity; at most one signal per callee every 4 seconds, for a minute per call, for 4 calls to one person and 40 in all within 10 minutes; none if the callee refuses the caller |
 
 **Never** return another peer's quota, mailbox rows, or ciphertext to the wrong session.
 

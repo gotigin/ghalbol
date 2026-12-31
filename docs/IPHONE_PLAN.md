@@ -143,7 +143,7 @@ Read in the source of the version we pin, `1f60033e` (`platform/src/os/apple/`, 
 | Wake-up signal | Written ([below](#the-wake-up-through-apple)); the live server and Apple's key are missing |
 | Devices in the same Wi-Fi | The person's permission, and either Apple's entitlement for our own search (`mdns-sd`) or Apple's search (Bonjour) |
 | Receiving pictures and files from other apps | An extension of its own in the app |
-| Copy of the account | The account file works. iOS also copies an app's files into the person's device backup: they are encrypted, but what belongs there has to be decided |
+| Copy of the account | The account file works. The app's folder is kept out of iCloud's and the computer's backup (`ios_app.rs`, `keep_out_of_backups`), so a new iPhone starts without the account and needs the file or the private key. A switch as on Android can come later |
 | A photo that is upright although the screen's turning is locked | Apple's motion sensors |
 | Words | Some texts say "fingerprint" where the phone has Face ID |
 | Website | App Store link and the file that lets invitations open the app ([WEB_SITE.md](WEB_SITE.md)) |
@@ -157,7 +157,8 @@ Written, and off on the live server: that change needs its own go-ahead. Our sig
 - **No notice for what is no new message:** status, edits, reactions, deletions. The app marks these with `quiet` when it hands them to the mailbox. This is one thing more that our server learns.
 - **What Apple learns:** that this device got a signal from GhalBol, when, and whether it was for a call or a message. No name, no text, no key of a person. This has to be in the privacy policy before the app is published.
 - **On the server:** `GHALBOL_DELIVERY_APPLE_KEY_FILE`, `_KEY_ID`, `_TEAM` ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)). Without them nothing changes there. The key comes from Apple's program and stays on the server.
-- **Known limit:** the server doesn't know which chats are muted or blocked. If iOS doesn't let the app run, "New message" also appears for those.
+- **Blocked people** give no signal: the app tells the server who they are (`wake.refuse`). Only an iPhone does, because Android's signal is silent and the app sorts it out itself.
+- **Known limit:** the server doesn't know which chats are muted. If iOS doesn't let the app run, "New message" also appears for those.
 - **Opening the account:** the key that opens it without a password is readable while the iPhone is locked, but not before it was unlocked once after a start, and not on another device.
 - **Its sound:** the signal always names the file `message.wav`; see [Ringtone and message sound](#ringtone-and-message-sound).
 - **Not tried:** all of it with Apple's real service. It needs the membership and a real iPhone.
