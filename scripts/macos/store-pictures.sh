@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pictures for the Mac App Store, from a DEVELOPMENT build with invented people
-# (ghalbol_core/tests/demo_account.rs) and local servers. 1440 x 900, or twice that on a screen with
-# fine dots: both are sizes that Apple takes.
+# (ghalbol_core/tests/demo_account.rs) and local servers. 1440 x 900, or 1280 x 800 on a small screen,
+# or twice that on one with fine dots: all are sizes that Apple takes.
 #
 #   scripts/macos/store-pictures.sh "dist/macos/GhalBol Dev.app" <out>
 #
@@ -21,6 +21,10 @@ hand() { "$WORK/hand" "$@"; }
 must() { local name="$1"; shift; "$@" >/dev/null || { echo "FAILED  $name"; hand screen shot "$OUT/end.png"; exit 1; }; }
 
 swiftc -O -o "$WORK/hand" "$ROOT/scripts/macos/hand.swift" || exit 1
+SCREEN="$(hand screen larger)"
+echo "screen: $SCREEN"
+WINDOW=(1280 800) PAPER=(1440 900) CALL=88.4
+[[ "${SCREEN%% *}" -ge 1440 ]] || { WINDOW=(1000 650); PAPER=(1280 800) CALL=85.8; }
 for person in noor mira; do
   (cd "$ROOT" && GHALBOL_DEMO_HOME="$WORK/$person" cargo test -q -p ghalbol_core --test demo_account "$person" -- --ignored) || exit 1
 done
@@ -40,7 +44,7 @@ start() {
   PID=$!
   PIDS+=("$PID")
   must "$1: password page" hand "$PID" wait 60 "Unlock"
-  hand "$PID" size 1280 800
+  hand "$PID" size "${WINDOW[@]}"
   sleep 12 # later the app draws everything once more
   must "$1: password" hand "$PID" click 20 "Password"
   hand "$PID" type "river lamp"
@@ -48,7 +52,7 @@ start() {
   hand "$PID" click 2 "Unlock" >/dev/null 2>&1
   must "$1: chats" hand "$PID" wait 60 "See you on Saturday!"
 }
-keep() { sleep 2; must "$1" hand "$PID" picture "$OUT/$1.png" 1440 900; }
+keep() { sleep 2; must "$1" hand "$PID" picture "$OUT/$1.png" "${PAPER[@]}"; }
 
 start mira light
 MIRA=$PID
@@ -65,7 +69,8 @@ hand "$NOOR" escape
 # The telephone at the top of the chat.
 hand "$NOOR" click 5 "Chats" >/dev/null
 hand "$NOOR" click 5 "See you on Saturday!" >/dev/null
-hand "$NOOR" tap 88.4 6.8
+hand "$NOOR" shot "$OUT/before-the-call.png"
+hand "$NOOR" tap "$CALL" 6.8
 must "Mira accepts" hand "$MIRA" click 30 "Accept"
 sleep 14
 PID=$NOOR
@@ -81,7 +86,7 @@ start noor dark
 must "open the chat, dark" hand "$PID" click 10 "Mira"
 keep mac-4-dark
 
-for picture in "$OUT"/*.png; do
+for picture in "$OUT"/mac-*.png; do
   base64 -i "$picture" | tr -d '\n' | fold -w 60000 | sed "s/^/part $(basename "$picture") /"
   echo
 done
