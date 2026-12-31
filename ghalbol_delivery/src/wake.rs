@@ -26,6 +26,12 @@ const TIME_TO_TAKE: Duration = Duration::from_secs(3);
 const MESSAGE_GAP: Duration = Duration::from_secs(15);
 /// Between two signals for calls: a caller may ask for several connections for the same call.
 const CALL_GAP: Duration = Duration::from_secs(4);
+/// The signals for one call. The caller's app asks for them for half a minute.
+const CALL_LASTS: Duration = Duration::from_secs(60);
+/// Calls of one person to another, and to everybody, that give signals within [`CALLS_WITHIN`].
+const CALLS_TO_ONE: usize = 4;
+const CALLS_TO_ALL: usize = 40;
+const CALLS_WITHIN: Duration = Duration::from_secs(600);
 /// How long the push service keeps a signal for a device that is off. A call is over by then.
 pub(crate) const MESSAGE_TTL_SECS: u64 = 24 * 3600;
 pub(crate) const CALL_TTL_SECS: u64 = 30;
@@ -47,6 +53,31 @@ pub(crate) struct Wake {
     web: Option<WebPush>,
     apple: Option<Apple>,
     due: Mutex<HashMap<String, Due>>,
+    calls: Mutex<Calls>,
+}
+
+/// By caller: whom they called lately, and when each call began.
+#[derive(Default)]
+struct Calls(HashMap<String, Vec<(String, Instant)>>);
+
+impl Calls {
+    /// Whether this request of `caller` may give a signal.
+    fn allow(&mut self, caller: &str, callee: &str, now: Instant) -> bool {
+        if self.0.len() > 1024 {
+            self.0.retain(|_, calls| calls.iter().any(|(_, at)| now - *at < CALLS_WITHIN));
+        }
+        let calls = self.0.entry(caller.to_string()).or_default();
+        calls.retain(|(_, at)| now - *at < CALLS_WITHIN);
+        let to_one = || calls.iter().filter(|(who, _)| who == callee);
+        if to_one().any(|(_, at)| now - *at < CALL_LASTS) {
+            return true;
+        }
+        let allowed = to_one().count() < CALLS_TO_ONE && calls.len() < CALLS_TO_ALL;
+        if allowed {
+            calls.push((callee.to_string(), now));
+        }
+        allowed
+    }
 }
 
 /// The push service of Android phones.
@@ -76,7 +107,7 @@ impl Wake {
         let web = config.wake_url.as_deref().map(|url| WebPush::new(url, &config.data_dir)).transpose()?;
         let apple = config.wake_apple.as_ref().map(Apple::new).transpose()?;
         let any = web.is_some() || apple.is_some();
-        Ok(any.then(|| Self { web, apple, due: Mutex::default() }))
+        Ok(any.then(|| Self { web, apple, due: Mutex::default(), calls: Mutex::default() }))
     }
 
     /// The key an Android phone needs to get an address.
@@ -88,9 +119,11 @@ impl Wake {
         self.apple.is_some()
     }
 
-    /// A message was stored for `recipient`. If nobody has taken it soon, wake the app.
-    pub fn message_waits(self: &Arc<Self>, store: &Arc<MailboxStore>, recipient: &str, since_ms: i64, quiet: bool) {
-        if !matches!(store.wake_addresses(recipient), Ok(a) if !a.is_empty()) {
+    /// A message of `sender` was stored for `recipient`. If nobody has taken it soon, wake the app.
+    pub fn message_waits(
+        self: &Arc<Self>, store: &Arc<MailboxStore>, sender: &str, recipient: &str, since_ms: i64, quiet: bool,
+    ) {
+        if !may_wake(store, sender, recipient) {
             return;
         }
         let wait = {
@@ -123,9 +156,11 @@ impl Wake {
         });
     }
 
-    /// Somebody calls `callee`. There is no time to find out first whether the app runs.
-    pub fn call(self: &Arc<Self>, store: &Arc<MailboxStore>, callee: &str) {
-        if !matches!(store.wake_addresses(callee), Ok(a) if !a.is_empty()) {
+    /// `caller` calls `callee`. There is no time to find out first whether the app runs.
+    pub fn call(self: &Arc<Self>, store: &Arc<MailboxStore>, caller: &str, callee: &str) {
+        if !may_wake(store, caller, callee)
+            || !self.calls.lock().unwrap_or_else(|e| e.into_inner()).allow(caller, callee, Instant::now())
+        {
             return;
         }
         {
@@ -177,6 +212,15 @@ impl Wake {
             }
         }
     }
+}
+
+/// There is a device to wake, and its owner wants signals from `from`.
+fn may_wake(store: &MailboxStore, from: &str, to: &str) -> bool {
+    matches!(store.wake_addresses(to), Ok(a) if !a.is_empty())
+        && !store.wakes_not_for(to, from).unwrap_or_else(|e| {
+            tracing::warn!(error = %e, "wake-up signal: refused senders not read");
+            false
+        })
 }
 
 impl WebPush {
@@ -308,6 +352,21 @@ mod tests {
         for bad in ["", "../x", "a/b", "a?b", "a#b", "a b", "a%2f", "ä", &"a".repeat(513)] {
             assert!(check_address(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn a_call_gives_signals_for_a_minute_and_only_a_few_calls_do() {
+        let start = Instant::now();
+        let at = |s: u64| start + Duration::from_secs(s);
+        let mut calls = Calls::default();
+        let mut allowed = |s: u64| calls.allow("me", "them", at(s));
+        let rung: Vec<u64> = (0..600).step_by(5).filter(|s| allowed(*s)).collect();
+        assert_eq!(rung.len(), 4 * 12);
+        assert_eq!(rung.last(), Some(&235));
+        assert!(allowed(601), "the first call is long ago");
+        assert!(calls.allow("another", "them", at(300)) && calls.allow("me", "another", at(300)));
+        let reached = (0..100).filter(|n| calls.allow("dialer", &n.to_string(), at(300))).count();
+        assert_eq!(reached, CALLS_TO_ALL);
     }
 
     #[test]

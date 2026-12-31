@@ -951,7 +951,7 @@ async fn process_frame(
         "mailbox.ttl.extend" => {
             handle_extend(frame, state, authenticated, op_nonce_hex, challenges).await
         }
-        "wake.set" | "wake.call" => handle_wake(&frame_type, &frame, state, authenticated),
+        "wake.set" | "wake.refuse" | "wake.call" => handle_wake(&frame_type, &frame, state, authenticated),
         "quota.status" => handle_quota(state, authenticated).await,
         "ping" => Ok(Some(json!({ "type": "pong" }))),
         _ => Err(DeliveryError::BadRequest(format!(
@@ -1152,7 +1152,7 @@ async fn handle_upload(
     if let Some(wake) = &state.wake {
         // What a person reads lasts longer than a day. Apps up to 1.3.0 don't say `quiet`.
         let quiet = frame["quiet"].as_bool().unwrap_or(false) || ttl_secs <= 24 * 3600;
-        wake.message_waits(&state.store, &recipient_wire, now_ms, quiet);
+        wake.message_waits(&state.store, session, &recipient_wire, now_ms, quiet);
     }
     push_quota_warning(state, session, &quota).await;
 
@@ -1401,9 +1401,18 @@ fn handle_wake(
     };
     match frame_type {
         "wake.set" => state.store.keep_wake_address(session, check_address(field("address")?)?)?,
+        "wake.refuse" => {
+            let senders = frame["senders"].as_array().filter(|s| s.len() <= MAX_WAKE_REFUSED);
+            let senders = senders.ok_or_else(|| DeliveryError::BadRequest("invalid senders".into()))?;
+            let senders = senders
+                .iter()
+                .map(|s| crate::identity::normalize_identity_wire(s.as_str().unwrap_or_default()))
+                .collect::<Result<Vec<_>, _>>()?;
+            state.store.keep_wake_refused(session, &senders)?;
+        }
         _ => {
             let callee = crate::identity::normalize_identity_wire(field("recipient_wire")?)?;
-            wake.call(&state.store, &callee);
+            wake.call(&state.store, session, &callee);
         }
     }
     Ok(None)
@@ -1439,6 +1448,9 @@ fn error_frame(code: &str, message: &str, request_id: Option<Value>) -> Value {
 
 /// As long as the longest time a message may wait for its recipient.
 const FINISHED_RETENTION: Duration = Duration::from_secs(30 * 24 * 3600);
+
+/// People for whom one identity wants no wake-up signals.
+const MAX_WAKE_REFUSED: usize = 1000;
 
 /// An app sends its address with every connection. One that was away for this long is gone.
 const WAKE_ADDRESS_RETENTION: Duration = Duration::from_secs(60 * 24 * 3600);

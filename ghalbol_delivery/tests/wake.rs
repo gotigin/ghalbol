@@ -276,3 +276,34 @@ async fn a_call_to_an_iphone_goes_to_its_address_for_calls() {
     friend.send(call).await;
     assert!(next(&mut signals, 2).await.is_none(), "forgotten");
 }
+
+#[tokio::test]
+async fn nobody_wakes_a_phone_that_refuses_them() {
+    let (push, mut signals) = push_service().await;
+    let (url, _dir) = apple_mailbox(push).await;
+    let mut phone = Device::sign_in(&url, person()).await;
+    let mut pest = Device::sign_in(&url, person()).await;
+    let mut friend = Device::sign_in(&url, person()).await;
+    for address in ["apple:notice:aa11", "apple:call:bb22"] {
+        phone.send(json!({ "type": "wake.set", "address": address })).await;
+    }
+    phone.send(json!({ "type": "wake.refuse", "senders": [pest.wire()] })).await;
+    phone.settle().await;
+
+    let call = json!({ "type": "wake.call", "recipient_wire": phone.wire() });
+    pest.send(call.clone()).await;
+    pest.write_to(&phone.wire(), "one").await;
+    assert!(next(&mut signals, 5).await.is_none(), "refused");
+    friend.send(call.clone()).await;
+    assert_eq!(next(&mut signals, 2).await.expect("a friend").address, "bb22");
+
+    // The new list takes the place of the old one.
+    phone.send(json!({ "type": "wake.refuse", "senders": [] })).await;
+    phone.settle().await;
+    tokio::time::sleep(Duration::from_secs(4)).await;
+    pest.send(call).await;
+    assert_eq!(next(&mut signals, 2).await.expect("allowed again").address, "bb22");
+
+    phone.send(json!({ "type": "wake.refuse", "senders": ["nobody"] })).await;
+    assert_eq!(phone.read().await["type"], "error");
+}

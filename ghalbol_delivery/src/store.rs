@@ -760,11 +760,40 @@ impl MailboxStore {
         Ok(addresses)
     }
 
+    /// The people for whom nobody is to wake `identity_wire`, in place of those named before.
+    pub(crate) fn keep_wake_refused(&self, identity_wire: &str, senders: &[String]) -> Result<()> {
+        let mut conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let tx = conn.transaction()?;
+        tx.execute("DELETE FROM wake_refused WHERE identity_wire = ?1", [identity_wire])?;
+        for sender in senders {
+            tx.execute(
+                "INSERT OR IGNORE INTO wake_refused (identity_wire, sender_wire, set_at_ms) VALUES (?1, ?2, ?3)",
+                params![identity_wire, sender, Self::now_ms()],
+            )?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub(crate) fn wakes_not_for(&self, identity_wire: &str, sender_wire: &str) -> Result<bool> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let mut stmt = conn.prepare_cached(
+            "SELECT EXISTS (SELECT 1 FROM wake_refused WHERE identity_wire = ?1 AND sender_wire = ?2)",
+        )?;
+        Ok(stmt.query_row([identity_wire, sender_wire], |r| r.get(0))?)
+    }
+
+    /// Addresses, and with them who is not to wake that device.
     pub(crate) fn purge_wake_addresses(&self, older_than: std::time::Duration) -> Result<usize> {
         let conn = self.conn.lock().map_err(|_| {
             DeliveryError::Internal("store mutex poisoned".into())
         })?;
         let before = Self::now_ms() - older_than.as_millis() as i64;
+        conn.execute("DELETE FROM wake_refused WHERE set_at_ms < ?1", [before])?;
         Ok(conn.execute("DELETE FROM wake_addresses WHERE set_at_ms < ?1", [before])?)
     }
 
