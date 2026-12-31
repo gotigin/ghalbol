@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# For the release run on GitHub: puts the certificate and the key for Apple's check from the
-# environment into a keychain of their own, and tells the next steps how package_macos.sh finds
-# them. The test Mac is thrown away afterwards. Prints neither of them.
+# For runs on GitHub: puts the certificates and Apple's key from the environment into a keychain of
+# their own, and tells the next steps how package_macos.sh finds them. The Mac is thrown away
+# afterwards. Prints none of them.
 #
-# Needs MAC_CERTIFICATE (the .p12 file as base64), MAC_CERTIFICATE_PASSWORD, MAC_NOTARY_KEY (the
-# text of the .p8 file), MAC_NOTARY_KEY_ID and MAC_NOTARY_ISSUER (docs/MAC_PLAN.md).
+# APPLE_P12_PASSWORD opens these three files, given as base64. The first is needed:
+#   APPLE_DEVELOPER_ID_P12   "Developer ID Application", for the .dmg
+#   APPLE_DISTRIBUTION_P12   "Apple Distribution", for the app in Apple's store
+#   APPLE_MAC_INSTALLER_P12  "3rd Party Mac Developer Installer", for the package that is uploaded
+# APPLE_API_KEY (the text of the .p8 file of a team key), APPLE_API_KEY_ID and APPLE_API_ISSUER:
+# without them the app is signed, but not checked by Apple.
 set -euo pipefail
 : "${GITHUB_ENV:?only for a run on GitHub}"
 umask 077
@@ -15,20 +19,40 @@ WORD="$(openssl rand -hex 24)"
 security create-keychain -p "$WORD" "$KEYCHAIN"
 security set-keychain-settings -lut 21600 "$KEYCHAIN"
 security unlock-keychain -p "$WORD" "$KEYCHAIN"
-
-printf '%s' "$MAC_CERTIFICATE" | base64 --decode >"$PLACE/certificate.p12"
-security import "$PLACE/certificate.p12" -k "$KEYCHAIN" -P "$MAC_CERTIFICATE_PASSWORD" -T /usr/bin/codesign >/dev/null
-# Without this macOS would ask on the screen whether codesign may use it.
+for file in "${APPLE_DEVELOPER_ID_P12:?}" "${APPLE_DISTRIBUTION_P12:-}" "${APPLE_MAC_INSTALLER_P12:-}"; do
+  [[ -n "$file" ]] || continue
+  printf '%s' "$file" | base64 --decode >"$PLACE/certificate.p12"
+  security import "$PLACE/certificate.p12" -k "$KEYCHAIN" -P "$APPLE_P12_PASSWORD" \
+    -T /usr/bin/codesign -T /usr/bin/productbuild >/dev/null
+done
+# Without this macOS would ask on the screen whether codesign may use them.
 security set-key-partition-list -S apple-tool:,apple: -s -k "$WORD" "$KEYCHAIN" >/dev/null
 security list-keychains -d user -s "$KEYCHAIN" login.keychain-db
-NAME="$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n 's/.*"\(Developer ID Application: .*\)"$/\1/p' | head -1)"
-[[ -n "$NAME" ]] || { echo "the certificate is not a valid \"Developer ID Application\"" >&2; exit 1; }
 
-printf '%s\n' "$MAC_NOTARY_KEY" >"$PLACE/notary.p8"
-xcrun notarytool store-credentials ghalbol --keychain "$KEYCHAIN" --key "$PLACE/notary.p8" \
-  --key-id "$MAC_NOTARY_KEY_ID" --issuer "$MAC_NOTARY_ISSUER" >/dev/null
+# tell <variable> <policy> <start of the certificate's name>
+tell() {
+  local name
+  name="$(security find-identity -v -p "$2" "$KEYCHAIN" | sed -n "s/.*\"\\($3: .*\\)\"\$/\\1/p" | head -1)"
+  [[ -n "$name" ]] || { echo "no valid certificate \"$3\"" >&2; security find-identity "$KEYCHAIN" >&2; exit 1; }
+  echo "$1=$name" >>"$GITHUB_ENV"
+  echo "ready: $3"
+}
+tell GHALBOL_MAC_SIGN codesigning "Developer ID Application"
+[[ -z "${APPLE_DISTRIBUTION_P12:-}" ]] || tell GHALBOL_MAC_STORE_SIGN codesigning "Apple Distribution"
+[[ -z "${APPLE_MAC_INSTALLER_P12:-}" ]] || tell GHALBOL_MAC_INSTALLER basic "3rd Party Mac Developer Installer"
+
+if [[ -z "${APPLE_API_KEY:-}" ]]; then
+  echo "APPLE_API_KEY is missing: signed, but not checked by Apple"
+  exit 0
+fi
+# Where altool looks for it.
+KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${APPLE_API_KEY_ID:?}.p8"
+mkdir -p "$(dirname "$KEY")"
+printf '%s\n' "$APPLE_API_KEY" >"$KEY"
+xcrun notarytool store-credentials ghalbol --keychain "$KEYCHAIN" --key "$KEY" \
+  --key-id "$APPLE_API_KEY_ID" --issuer "${APPLE_API_ISSUER:?}" >/dev/null
 {
-  echo "GHALBOL_MAC_SIGN=$NAME"
   echo "GHALBOL_MAC_NOTARY=ghalbol"
   echo "GHALBOL_MAC_KEYCHAIN=$KEYCHAIN"
 } >>"$GITHUB_ENV"
+echo "ready: Apple's check"

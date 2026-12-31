@@ -5,7 +5,7 @@
 #   scripts/package_macos.sh [--dev] [--store] [--target <rust target>]...
 #
 #   --dev     "GhalBol Dev": talks to the local dev servers only, no .dmg
-#   --store   with the sandbox of the Mac App Store
+#   --store   with the sandbox of the Mac App Store: dist/macos-store/GhalBol.app, and a .pkg
 #   --target  aarch64-apple-darwin or x86_64-apple-darwin. Without it: both, in one app.
 #
 # Signing: GHALBOL_MAC_SIGN names the certificate in the Keychain. Without it the app is signed
@@ -13,6 +13,8 @@
 # GHALBOL_MAC_NOTARY names the profile that `xcrun notarytool store-credentials` made; the .dmg is
 # then checked by Apple, and the answer is attached to it. GHALBOL_MAC_KEYCHAIN: the keychain file
 # that holds the profile, if it is not the usual one.
+# With --store: GHALBOL_MAC_STORE_SIGN for the app, GHALBOL_MAC_INSTALLER for the package that is
+# uploaded (dist/ghalbol-macos.pkg), GHALBOL_MAC_PROFILE the file of the store's profile.
 #
 # Written for the bash 3.2 that macOS has.
 set -euo pipefail
@@ -59,7 +61,7 @@ for target in "${TARGETS[@]}"; do
   BUILT+=("$(cargo_target_dir)/$target/$PROFILE/ghalbol-app")
 done
 
-OUT="$ROOT/dist/macos"
+OUT="$ROOT/dist/macos${STORE:+-store}"
 APP="$OUT/$LABEL.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -82,15 +84,39 @@ sed -e "s/@APP_ID@/$APP_ID/" -e "s/@LABEL@/$LABEL/" -e "s/@VERSION@/$VERSION/" -
   -e "s/@OLDEST@/$MACOSX_DEPLOYMENT_TARGET/" "$ROOT/scripts/macos/Info.plist" >"$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
 
-ENTITLEMENTS="$ROOT/scripts/macos/entitlements${STORE:+-store}.plist"
+SIGN="${GHALBOL_MAC_SIGN:-}"
+[[ -z "$STORE" ]] || SIGN="${GHALBOL_MAC_STORE_SIGN:-}"
 STAMP="--timestamp=none"
-[[ -z "${GHALBOL_MAC_SIGN:-}" ]] || STAMP=--timestamp
-codesign --force --options runtime "$STAMP" --entitlements "$ENTITLEMENTS" \
-  --sign "${GHALBOL_MAC_SIGN:--}" "$APP"
+[[ -z "$SIGN" ]] || STAMP=--timestamp
+# Apple wants them without comments.
+ENTITLEMENTS="$ICONS/entitlements.plist"
+plutil -convert xml1 -o "$ENTITLEMENTS" "$ROOT/scripts/macos/entitlements${STORE:+-store}.plist"
+if [[ -n "$STORE" && -n "${GHALBOL_MAC_PROFILE:-}" ]]; then
+  cp "$GHALBOL_MAC_PROFILE" "$APP/Contents/embedded.provisionprofile"
+  # The two that tie the app to its profile.
+  security cms -D -i "$GHALBOL_MAC_PROFILE" >"$ICONS/profile.plist"
+  TEAM="$(plutil -extract TeamIdentifier.0 raw "$ICONS/profile.plist")"
+  /usr/libexec/PlistBuddy -c "Add :com.apple.application-identifier string $TEAM.$APP_ID" \
+    -c "Add :com.apple.developer.team-identifier string $TEAM" "$ENTITLEMENTS"
+fi
+# The store refuses files with the mark of a download.
+xattr -cr "$APP"
+codesign --force --options runtime "$STAMP" --entitlements "$ENTITLEMENTS" --sign "${SIGN:--}" "$APP"
 codesign --verify --strict --verbose=2 "$APP"
-echo "Wrote dist/macos/$LABEL.app $VERSION ($BUILD): $(lipo -archs "$APP/Contents/MacOS/ghalbol-app")"
+echo "Wrote ${APP#"$ROOT/"} $VERSION ($BUILD): $(lipo -archs "$APP/Contents/MacOS/ghalbol-app"), signed by ${SIGN:-nobody}"
 
-[[ "$GHALBOL_ENV" == production && -z "$STORE" ]] || exit 0
+if [[ -n "$STORE" ]]; then
+  PKG="$ROOT/dist/ghalbol-macos.pkg"
+  rm -f "$PKG"
+  if [[ -n "${GHALBOL_MAC_INSTALLER:-}" ]]; then
+    productbuild --component "$APP" /Applications --sign "$GHALBOL_MAC_INSTALLER" "$PKG"
+  else
+    productbuild --component "$APP" /Applications "$PKG"
+  fi
+  echo "Wrote ${PKG#"$ROOT/"}"
+  exit 0
+fi
+[[ "$GHALBOL_ENV" == production ]] || exit 0
 
 DMG="$ROOT/dist/ghalbol-macos.dmg"
 STAGE="$ICONS/dmg"

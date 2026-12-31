@@ -31,7 +31,7 @@ jobs:
   # GitHub has few Macs, so only on request while the pull request is a draft (docs/MAC_PLAN.md).
   core:
     name: Core tests, and Intel's processors
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]') || contains(github.event.head_commit.message, '[mac package]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]')
     runs-on: macos-26
     env:
       GHALBOL_COORD_URLS: ""
@@ -63,14 +63,22 @@ jobs:
         with:
           key: macos-start
           cache-on-failure: true
+      - name: Certificates that only this Mac trusts
+        run: ./scripts/macos/test-certificate.sh
       - name: Build
-        run: ./scripts/package_macos.sh --dev --target aarch64-apple-darwin
+        run: |
+          ./scripts/package_macos.sh --dev --target aarch64-apple-darwin
+          ./scripts/package_macos.sh --dev --store --target aarch64-apple-darwin
       - name: Local servers
         run: cargo build -p ghalbol_coord -p ghalbol_delivery
       - name: Start and use
         if: "!contains(github.event.head_commit.message, '[mac starts]')"
         timeout-minutes: 15
         run: ./scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out
+      - name: Start and use, in the sandbox of the store
+        if: "!cancelled() && !contains(github.event.head_commit.message, '[mac starts]')"
+        timeout-minutes: 10
+        run: ./scripts/macos/check-app.sh "dist/macos-store/GhalBol Dev.app" out/store alone
       - name: First start, many times
         if: "!cancelled()"
         timeout-minutes: 20
@@ -78,7 +86,9 @@ jobs:
       # For whoever can read the log but not download the artifact below.
       - name: Pictures as text (base64 of JPEG)
         if: always()
-        run: ./scripts/macos/pictures-as-text.sh out
+        run: |
+          for picture in out/store/*.png; do mv "$picture" "out/store-$(basename "$picture")"; done || true
+          ./scripts/macos/pictures-as-text.sh out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -103,9 +113,15 @@ jobs:
         with:
           key: macos-package
           cache-on-failure: true
+      - run: ./scripts/macos/test-certificate.sh
       - run: ./scripts/package_macos.sh
       - name: Start it from the .dmg
         run: ./scripts/macos/check-dmg.sh dist/ghalbol-macos.dmg out
+      - name: Package for the store
+        run: |
+          ./scripts/package_macos.sh --store
+          pkgutil --check-signature dist/ghalbol-macos.pkg
+          pkgutil --payload-files dist/ghalbol-macos.pkg | head -5
       - name: Pictures as text (base64 of JPEG)
         if: always()
         run: ./scripts/macos/pictures-as-text.sh out
