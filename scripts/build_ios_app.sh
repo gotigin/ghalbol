@@ -103,6 +103,7 @@ XCODE_BUILD="$(xcodebuild -version | awk '/^Build/ {print $3}')"
 while read -r name value; do
   /usr/libexec/PlistBuddy -c "Add :$name string $value" "$APP/Info.plist"
 done <<FACTS
+CFBundleIconName AppIcon
 BuildMachineOSBuild $(sw_vers -buildVersion)
 DTCompiler com.apple.compilers.llvm.clang.1_0
 DTPlatformName $SDK

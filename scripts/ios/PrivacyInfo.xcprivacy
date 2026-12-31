@@ -110,6 +110,16 @@
 				<string>35F9.1</string>
 			</array>
 		</dict>
+		<!-- SQLite asks what kind of volume its file is on, and Makepad how much room there is, before
+		     something is written. Nothing of it leaves the device. -->
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>E174.1</string>
+			</array>
+		</dict>
 	</array>
 </dict>
 </plist>
