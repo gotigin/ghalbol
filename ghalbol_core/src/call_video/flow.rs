@@ -60,6 +60,8 @@ pub struct SendFlow {
     /// route is learned from a frame that travelled alone.
     best_rtt: Option<Duration>,
     last_rtt: Duration,
+    /// A frame other than the first has shown how long the path takes.
+    measured: bool,
     /// The connect session's own measure of both, while it carries the frames.
     path: Option<(Duration, Duration)>,
     last_ack: Option<Instant>,
@@ -93,6 +95,7 @@ impl SendFlow {
     pub fn on_ack(&mut self, seq: u32, now: Instant) {
         self.peer_acks = true;
         self.newest_arrived = self.newest_arrived.max(Some(seq));
+        let is_first = self.best_rtt.is_none();
         let mut newest = None;
         let mut bytes = 0;
         while self.in_flight.front().is_some_and(|f| f.seq <= seq) {
@@ -107,6 +110,7 @@ impl SendFlow {
         self.last_rtt = now.saturating_duration_since(frame.at);
         if frame.alone || self.best_rtt.is_none_or(|best| self.last_rtt < best) {
             self.best_rtt = Some(self.last_rtt);
+            self.measured |= !is_first;
         }
         self.look_for_longer_way(bytes, now);
         self.delivered.push_back((now, bytes));
@@ -143,6 +147,7 @@ impl SendFlow {
             let is_even = early.abs_diff(late) < EVEN;
             if is_even && now.duration_since(since) > DRAINS_WITHIN && arrived * 4 <= longer.most * 3 {
                 self.best_rtt = Some(early.min(late));
+                self.measured = true;
                 self.longer = None;
                 self.was_longer = true;
             }
@@ -242,8 +247,10 @@ impl SendFlow {
         let Some(oldest) = self.in_flight.front() else {
             return Duration::ZERO;
         };
-        // The first frame is large and may itself have filled the path.
-        let best = [self.best_rtt, self.path.map(|(best, _)| best)].into_iter().flatten().min();
+        // The first frame is large and may itself have filled the path. After that the frames know
+        // better: the best time the session ever saw may be far below what its way takes now.
+        let session = self.path.map(|(best, _)| best).filter(|_| !self.measured);
+        let best = [self.best_rtt, session].into_iter().flatten().min();
         let current = now.saturating_duration_since(oldest.at).max(self.last_rtt);
         current.saturating_sub(best.unwrap_or_default() + ACK_INTERVAL + self.spread)
     }
@@ -252,6 +259,10 @@ impl SendFlow {
         let quiet = |since: Instant| now.saturating_duration_since(since) > LOST_AFTER;
         if self.in_flight.back().is_some_and(|f| quiet(f.at)) && self.last_ack.is_none_or(quiet) {
             self.in_flight.clear();
+        }
+        // On an uneven way the session's times look like a queue for ever. Only a frame can tell.
+        if !self.peer_acks && self.in_flight.is_empty() {
+            return true;
         }
         if self.voice_first {
             return self.queue_delay(now) < MAX_QUEUE_WITH_VOICE;
@@ -482,5 +493,47 @@ mod tests {
         assert_eq!(f.queue_delay(now), ms(140));
         f.set_spread(ms(140));
         assert_eq!(f.queue_delay(now), Duration::ZERO);
+    }
+
+    /// A way like Tor's: 690 ms at best, up to 600 ms more, changing slowly, in order, and it carries
+    /// `bytes_per_ms`. Pictures leave at most 10 times a second, of 1,500 bytes, the first one of 9,000.
+    /// Pictures sent within a minute, when the first was sent, and the longest queue they made.
+    fn on_an_uneven_way(bytes_per_ms: u64) -> (u32, u64, u64) {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        f.set_voice_first(true);
+        let mut arrives = VecDeque::new();
+        let (mut free, mut seq, mut last, mut first, mut longest) = (0u64, 0u32, 0u64, None, 0);
+        let more = |now: u64| {
+            let wave = |period: u64| (now % period).abs_diff(period / 2) * 2 * 300 / period;
+            wave(2_300) + wave(7_100)
+        };
+        for now in (0..60_000u64).step_by(10) {
+            while arrives.front().is_some_and(|(at, _)| *at <= now) {
+                f.on_ack(arrives.pop_front().unwrap().1, t + ms(now));
+            }
+            f.set_path(Some((ms(690), ms(more(now).max(160)))));
+            if now % 100 == 0 && f.can_send(t + ms(now)) {
+                let bytes = if seq == 0 { 9_000 } else { 1_500 };
+                f.on_sent(seq, bytes, t + ms(now));
+                first.get_or_insert(now);
+                free = free.max(now) + bytes as u64 / bytes_per_ms;
+                longest = longest.max(free - now);
+                last = last.max(free + 690 + more(now));
+                arrives.push_back((last.next_multiple_of(100), seq));
+                seq += 1;
+            }
+        }
+        (seq, first.unwrap_or(u64::MAX), longest)
+    }
+
+    #[test]
+    fn an_uneven_way_is_not_a_queue() {
+        for (bytes_per_ms, most_ms) in [(100, 100), (18, 600)] {
+            let (pictures, first, longest) = on_an_uneven_way(bytes_per_ms);
+            assert_eq!(first, 0);
+            assert!(pictures > 350, "only {pictures} of 600");
+            assert!(longest < most_ms, "queue of {longest} ms");
+        }
     }
 }

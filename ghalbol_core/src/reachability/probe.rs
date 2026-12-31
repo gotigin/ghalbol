@@ -5,6 +5,7 @@ use std::time::Duration;
 use super::http::{build_reqwest_blocking_client, HttpDial};
 
 /// The second one is for networks that block the first.
+pub(super) const NEUTRAL: [&str; 2] = ["connectivitycheck.gstatic.com", "cp.cloudflare.com"];
 const PROBES: [&str; 2] =
     ["https://connectivitycheck.gstatic.com/generate_204", "https://cp.cloudflare.com/generate_204"];
 const PROBE_TIMEOUT: Duration = Duration::from_secs(4);
