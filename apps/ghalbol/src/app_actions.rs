@@ -177,6 +177,7 @@ impl MatchEvent for App {
                     self.clear_unlock_fields(cx);
                     self.confirm_delete = false;
                     self.begin_new_account();
+                    self.old_is_back = self.account_here();
                     script_eval!(cx, {
                         mod.state.screen = "identity"
                     });

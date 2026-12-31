@@ -662,6 +662,17 @@ pub fn bring_identity_back_v1(cfg: &StorageConfig) -> Result<(), KeystoreStorage
     })
 }
 
+/// While no identity is in use: the one that was put aside last takes its place, if one can be read.
+pub(crate) fn use_identity_aside_v1(cfg: &StorageConfig) -> Result<bool, KeystoreStorageError> {
+    with_keystore_io(cfg, || {
+        if keystore_v1_path(cfg)?.exists() {
+            return Ok(false);
+        }
+        let readable = times_put_aside(cfg)?.into_iter().find(|at_ms| keystore_aside(cfg, *at_ms).is_some());
+        readable.map_or(Ok(false), |at_ms| rename_back(cfg, at_ms).map(|()| true))
+    })
+}
+
 /// Change places with an identity that was put aside and that `opens` accepts, the newest first.
 /// False, and nothing is changed, if there is none.
 pub(crate) fn change_to_identity_aside_v1(
