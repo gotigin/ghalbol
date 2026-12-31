@@ -132,16 +132,16 @@ async fn open_ws_off_the_usual_way(
     let usual = async {
         tokio::time::sleep(HEAD_START).await;
         if !reachability::neighbour_works(host) {
-            return Err("nothing speaks for the usual way".to_string());
+            return None;
         }
-        open_ws_on(Way::Direct, url, arrived).await
+        open_ws_on(Way::Direct, url, arrived).await.ok()
     };
     tokio::pin!(taken, usual);
     let ws = tokio::select! {
         ws = &mut taken => return Ok((ws?, way)),
         ws = &mut usual => match ws {
-            Ok(ws) => ws,
-            Err(_) => return Ok((taken.await?, way)),
+            Some(ws) => ws,
+            None => return Ok((taken.await?, way)),
         },
     };
     native_log::info("delivery", "the usual way is free again");
