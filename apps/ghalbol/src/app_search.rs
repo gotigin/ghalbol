@@ -38,11 +38,12 @@ impl App {
         }
     }
 
-    /// The ✕ in the field is there while there is something to clear.
+    /// The ✕ in the field is there while there is something to clear, or the filters to bring back.
     pub(crate) fn show_search_clear(&self, cx: &mut Cx) {
         let clear = self.ui.widget(cx, ids!(search_clear));
-        if clear.visible() == self.search.is_empty() {
-            clear.set_visible(cx, !self.search.is_empty());
+        let shown = !self.search.is_empty() || (self.search_folded && self.search_open);
+        if clear.visible() != shown {
+            clear.set_visible(cx, shown);
         }
     }
 
@@ -54,9 +55,14 @@ impl App {
             && self.page.is_empty()
             && self.hub_tab == 0
             && (self.shell_split || !self.narrow_show_room);
-        if !list_shown || self.ui.text_input(cx, ids!(search_input)).text().is_empty() {
+        if !list_shown {
             return false;
         }
+        let field = self.ui.text_input(cx, ids!(search_input));
+        if field.text().is_empty() {
+            return self.close_search(cx);
+        }
+        self.search_open = cx.has_key_focus(field.area());
         self.ui.text_input(cx, ids!(search_input)).set_text(cx, "");
         self.ui.view(cx, ids!(roster_list)).set_scroll_pos(cx, dvec2(0.0, 0.0));
         self.refresh_roster(cx);

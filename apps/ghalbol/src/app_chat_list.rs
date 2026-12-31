@@ -83,7 +83,7 @@ impl App {
             self.ui.button(cx, id).set_text(cx, &text);
             apply_algo_chip_style(cx, &mut self.ui.widget(cx, id), self.filter == filter);
         }
-        self.ui.widget(cx, ids!(roster_filters)).set_visible(cx, self.search.trim().is_empty());
+        self.show_list_tools(cx);
     }
 
     /// Scroll the strip so that the chosen filter shows whole, with its number, when it was chosen
