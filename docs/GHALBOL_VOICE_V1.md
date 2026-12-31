@@ -54,6 +54,27 @@ the clock on the call screen; ringing is not counted. A call nobody answered has
 caller reads "no answer", "declined" or "cancelled", the person called reads "Missed" or "declined".
 The line stands on the caller's side of the chat: on the right when we called, on the left when they did.
 
+### Missed while away
+
+`invite` and `hangup` wait only in the caller's memory. When the other device was off or offline for the whole
+call, the caller's app leaves a note in the mailbox, and the other app shows an ordinary missed call once it is back.
+
+- **When**: a call we made that ended with no answer, by our own hangup, or because no sound could be started, while
+  the dial was still `Connecting` or `Sent`. A device that said `ringing` writes its own line, so there is no
+  note, and none after an answered or declined call.
+- **How it waits**: our own line about the call is stored with `delivery` `pending`. The outbox
+  (`delivery_outbox_upkeep`) sends the note and sets it to `read`, also after a restart of the app or once we are back
+  online ourselves. These lines show no ticks. A blocked contact gets no note.
+- **What it says**: who called, voice or video, and when the caller gave up. It is signed and sealed like a message and
+  waits at most 30 days from the call. The mailbox server sees one more sealed message, not that it is a call. Format:
+  [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Missed calls.
+- **At the other end** (`dm_event_handler::persist_missed_call`): the line has the time of the call, the chat
+  counts it as unread, and the missed call notification comes. The line's id is `call-<call_id>`, so a
+  late `invite` or `hangup` and the note make one missed call, not two. A call that is ringing here, was answered or was
+  ours is left alone. Notes from blocked people are dropped. Muted chats: as with every missed call.
+
+Code: `call_history.rs`; tried with two apps by `scripts/dev-two-window-proof.sh --call unanswered`.
+
 ### What the caller hears and reads (`call_dial.rs`)
 
 The caller is never left with silence between **Call** and the answer.

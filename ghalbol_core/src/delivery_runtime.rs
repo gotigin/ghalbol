@@ -806,6 +806,20 @@ async fn handle_push_frame(
                         native_log::warn("delivery", format!("inbox.ack failed message_id={message_id}: {e}"));
                     }
                 }
+                Ok(DeliveryOpenedMessage::MissedCall { message_id, sender_wire, call }) => {
+                    match crate::dm_event_handler::persist_missed_call(&sender_wire, &call) {
+                        Ok(new) => native_log::info("call", format!("missed while away: new={new}")),
+                        // Stays in the mailbox and comes again.
+                        Err(e) => {
+                            native_log::warn("delivery", format!("missed call not kept message_id={message_id}: {e}"));
+                            session.not_kept.get_or_insert_with(Instant::now);
+                            return;
+                        }
+                    }
+                    if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
+                        native_log::warn("delivery", format!("inbox.ack failed message_id={message_id}: {e}"));
+                    }
+                }
                 Ok(DeliveryOpenedMessage::AvailabilityStatus {
                     message_id,
                     sender_wire,
@@ -1541,6 +1555,50 @@ fn spawn_delivery_history_upload(ns: &str, recipient: String, question: String, 
     }
 }
 
+/// Our line about a call that did not reach the other device: tell the mailbox, for them to hear of it.
+fn spawn_delivery_missed_call_upload(
+    ns: &str,
+    recipient: &str,
+    call: crate::call_history::MissedCall,
+    ttl_secs: u64,
+    line_id: &str,
+) {
+    let Some(url) = delivery_url() else {
+        return;
+    };
+    if !try_claim_outbox_upload(line_id) {
+        return;
+    }
+    mark_outbox_attempt(line_id, now_ms());
+    let (ns, to, id) = (ns.to_string(), recipient.to_string(), line_id.to_string());
+    let spawned = std::thread::Builder::new().name("delivery_upload".into()).spawn(move || {
+        let _guard = OutboxUploadGuard::new(&id);
+        match crate::delivery_client::blocking_upload_missed_call(&url, &to, &call, ttl_secs) {
+            Ok(_) => native_log::info("delivery", "missed call told"),
+            Err(e) => {
+                native_log::warn("delivery", format!("missed call not told: {e}"));
+                if !is_hard_upload_error(&e) {
+                    return;
+                }
+            }
+        }
+        missed_call_settled(&ns, &to, &id);
+    });
+    if let Err(e) = spawned {
+        release_outbox_upload(line_id);
+        native_log::warn("delivery", format!("upload thread spawn failed: {e}"));
+    }
+}
+
+/// Nothing more to send for this line about a call. It has no ticks: nobody receives the line itself.
+fn missed_call_settled(ns: &str, recipient: &str, line_id: &str) {
+    clear_outbox_attempt(line_id);
+    if let Err(e) = crate::dm_transcript_store::patch_outgoing_delivery(ns, recipient, line_id, "read") {
+        native_log::warn("delivery", format!("call line not changed: {e}"));
+    }
+    remember_uploaded(line_id);
+}
+
 /// Look through all chats again after this long, whatever the counters say.
 const OUTBOX_REST: Duration = Duration::from_secs(300);
 
@@ -1617,7 +1675,10 @@ pub fn delivery_outbox_upkeep() {
             };
             let is_text = matches!(row.msg_kind.trim(), "text" | "" | crate::chat_about::HELD);
             waiting |= is_text
-                || matches!(row.msg_kind.trim(), "voice" | "attachment_offer" | crate::chat_resync::PART);
+                || matches!(
+                    row.msg_kind.trim(),
+                    "voice" | "attachment_offer" | "call_event" | crate::chat_resync::PART
+                );
             // In this order: an upload is remembered before its claim is released.
             if outbox_upload_in_flight(mid) || uploaded_since(mid, read) || (behind && is_text) {
                 continue;
@@ -1737,7 +1798,17 @@ pub fn delivery_outbox_upkeep() {
                         spawned += 1;
                     }
                 }
-                // call_event / availability_status / unknown — never re-upload as text.
+                "call_event" => {
+                    let call = crate::call_history::MissedCall::of_line(&row).filter(|_| !contact.is_blocked);
+                    match call.and_then(|call| Some((call.good_for_secs(now)?, call))) {
+                        Some((ttl_secs, call)) => {
+                            spawn_delivery_missed_call_upload(&ns, pk, call, ttl_secs, mid);
+                            spawned += 1;
+                        }
+                        None => missed_call_settled(&ns, pk, mid),
+                    }
+                }
+                // availability_status / unknown — never re-upload as text.
                 other => {
                     native_log::debug(
                         "delivery",
@@ -2516,6 +2587,79 @@ mod tests {
 
         set_delivery_url(None);
         clear_delivery_outbox_in_flight();
+        crate::session_runtime::lock_identity();
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
+    }
+
+    /// Against a mailbox server in this process: the caller closes the app before the mailbox knows.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_call_to_somebody_offline_is_missed_there_later() {
+        use crate::call_history::record_ring_outcome;
+        const NS: &str = "dev.delivery.missed_call";
+        let _storage = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let _serial = outbox_test_lock();
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+
+        let identity = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (a, b) = (identity(), identity());
+        let (a_wire, b_wire) = (a.identity_wire(), b.identity_wire());
+        let (a_dir, b_dir) = (tempfile::TempDir::new().unwrap(), tempfile::TempDir::new().unwrap());
+        let device = |dir: &tempfile::TempDir, who: &crate::DecryptedIdentity| {
+            crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
+            crate::set_p2p_handler_context(NS);
+            crate::session_runtime::install_unlocked_identity(who.clone()).unwrap();
+        };
+        let rows = |peer: &str| load_merged(NS, &[peer.to_string()], None).unwrap();
+        let states = || rows(&b_wire).into_iter().map(|r| r.delivery).collect::<Vec<_>>();
+
+        device(&a_dir, &a);
+        crate::host::add_contact(NS, &b_wire, None).unwrap();
+        record_ring_outcome("m-away", &b_wire, true, "no_answer");
+        record_ring_outcome("m-declined", &b_wire, false, "remote_reject");
+        let called_at = rows(&b_wire)[0].created_at_ms.unwrap();
+        assert_eq!(states(), ["pending", "read"], "no mailbox yet");
+        set_delivery_url(Some(&url));
+        for _ in 0..60 {
+            tokio::task::spawn_blocking(delivery_outbox_upkeep).await.unwrap();
+            if states() == ["read", "read"] {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(200)).await;
+        }
+        assert_eq!(states(), ["read", "read"]);
+        set_delivery_url(None);
+        clear_delivery_outbox_in_flight();
+
+        device(&b_dir, &b);
+        let mut session = connect_and_auth(&url, &b, None).await.unwrap();
+        let frame = tokio::time::timeout(Duration::from_secs(5), session.recv_push()).await;
+        let frame = frame.expect("the note waits").unwrap().unwrap();
+        assert!(!frame.to_string().contains("m-away"), "the mailbox cannot tell which call");
+        // What versions up to 1.3.0 make of it: an answer to a question they never asked.
+        let (id, _, plain) = crate::delivery_msg_v1::open_plain_from_envelope(&b, &frame["envelope"]).unwrap();
+        let inner: Value = serde_json::from_slice(&plain).unwrap();
+        assert_eq!((&inner["kind"], &inner["rows"]), (&json!(crate::chat_resync::PART), &json!([])));
+        let question = inner["question"].as_str().unwrap();
+        crate::host::add_contact(NS, &a_wire, None).unwrap();
+        let old = crate::dm_event_handler::persist_inbound_history(NS, &b_wire, &a_wire, &id, question, &[], 1);
+        assert_eq!((old, rows(&a_wire).len()), (Ok(false), 0));
+
+        handle_push_frame(&b, &mut session, &frame).await;
+        let got = rows(&a_wire);
+        assert_eq!(got.len(), 1);
+        assert_eq!((got[0].text.as_str(), got[0].outgoing), ("Missed video call", false));
+        assert_eq!(got[0].created_at_ms, Some(called_at));
+        assert_eq!(crate::host::list_roster(NS).unwrap()[0].unread, 1);
+        let mut session = connect_and_auth(&url, &b, None).await.unwrap();
+        let more = tokio::time::timeout(Duration::from_millis(500), session.recv_push()).await;
+        assert!(more.is_err(), "taken, and nothing about the declined call: {more:?}");
+
         crate::session_runtime::lock_identity();
         crate::dm_event_handler::clear_p2p_handler_context();
         crate::app_paths::clear_test_data_directory();
