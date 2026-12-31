@@ -395,7 +395,7 @@ privacy	Maxfiylik siyosati
 help	Yordam
 licences	Ochiq kod litsenziyalari
 report	Shikoyat qilish
-report_body	Nima boʻlganini {email} manziliga yozing. Bu odamni bloklashingiz ham mumkin.
+report_body	Nima bo‘ldi? Bu odamning ochiq kalitini ham olamiz.
 problem_nav	GhalBol’da muammo yuz berdi — hisobot yuborish
 problem_body	Hisobot ilova qayerda ishdan chiqqanini aytadi. Unda xabar, ism yoki kalit yoʻq.
 
@@ -539,3 +539,9 @@ forwarded	Uzatildi
 send_to	Kimga yuborish…
 go_on	Keyingi
 text_sent	Yuborildi
+write_us	Bizga yozing
+write_body	Muammo, fikr yoki shikoyat bormi? Hammasini o‘qiymiz. Kimligingizni ko‘rmaymiz. Javob kerak bo‘lsa, siz bilan qanday bog‘lanishni yozing.
+write_log_about	Ilova yaqinda nima qilganini ko‘rsatadi. Unda xabarlar, ismlar, kalitlar yoki manzillar yo‘q.
+write_show	Nima yuborilishini ko‘rish
+write_sent	Rahmat. Bizga yetib keldi.
+write_waits	Rahmat. Onlayn bo‘lishingiz bilan yuboriladi.

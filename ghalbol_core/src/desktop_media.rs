@@ -322,7 +322,7 @@ fn open_camera() -> Result<Camera, String> {
             let index = device.index().clone();
             crate::p2p::native_log::info(
                 "qr",
-                format!("camera[{i}] index={index} {}", device.human_name()),
+                format!("camera[{i}] index={index}"),
             );
             indices.push(index);
         }

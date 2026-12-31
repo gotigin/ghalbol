@@ -26,6 +26,7 @@ impl MatchEvent for App {
         self.on_emoji_actions(cx, actions);
         self.on_message_actions(cx, actions);
         self.on_help_actions(cx, actions);
+        self.on_write_actions(cx, actions);
         self.on_old_messages_actions(cx, actions);
         self.on_only_chat_actions(cx, actions);
         self.on_live_actions(cx, actions);

@@ -395,7 +395,7 @@ privacy	Personvernerklæring
 help	Hjelp
 licences	Lisenser for åpen kildekode
 report	Rapporter
-report_body	Skriv til {email} hva som skjedde. Du kan også blokkere personen.
+report_body	Hva skjedde? Vi får også denne personens offentlige nøkkel.
 problem_nav	GhalBol hadde et problem — send en rapport
 problem_body	Rapporten sier hvor appen sviktet. Den inneholder ingen meldinger, navn eller nøkler.
 
@@ -539,3 +539,9 @@ forwarded	Videresendt
 send_to	Send til…
 go_on	Neste
 text_sent	Sendt
+write_us	Skriv til oss
+write_body	Et problem, en idé eller en klage? Vi leser alt. Vi ser ikke hvem du er. Hvis du vil ha svar, skriv hvordan vi kan nå deg.
+write_log_about	Den viser hva appen har gjort i det siste. Den inneholder ingen meldinger, navn, nøkler eller adresser.
+write_show	Se hva som sendes
+write_sent	Takk. Vi har mottatt det.
+write_waits	Takk. Det sendes så snart du er på nett.

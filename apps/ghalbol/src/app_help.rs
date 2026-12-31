@@ -1,11 +1,11 @@
-//! Terms, privacy, help, version, reporting a person, and the note about the app's own failures.
+//! Terms, privacy, help, version, what the phone must allow, and where to write to us (`app_write`).
 use std::time::Duration;
 #[cfg(target_os = "android")]
 use std::time::Instant;
 
 use makepad_widgets::*;
 use ghalbol_core::host::{self, MissingPermissions};
-use ghalbol_core::links::{self, Page, SUPPORT_EMAIL};
+use ghalbol_core::links::{self, Page};
 use ghalbol_core::problem_note;
 use ghalbol_core::update_check::{self, Newer};
 use crate::App;
@@ -120,7 +120,7 @@ impl App {
             self.ui.widget(cx, ids!(update_row)).set_visible(cx, false);
         }
         if self.ui.button(cx, ids!(problem_button)).clicked(actions) {
-            self.open_page(cx, "problem");
+            self.open_page(cx, crate::app_write::PROBLEM);
         }
         if self.ui.button(cx, ids!(background_button)).clicked(actions) {
             self.open_page(cx, "background");
@@ -131,7 +131,7 @@ impl App {
         if self.ui.menu_row(cx, ids!(menu_report_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             if !self.open_peer.is_empty() {
-                self.open_page(cx, "report");
+                self.open_page(cx, crate::app_write::REPORT);
             }
         }
     }
@@ -247,31 +247,6 @@ impl App {
         if self.page == "background" {
             self.show_background_sheet(cx);
         }
-    }
-
-    /// The sheet of `page` ("report" or "problem"): what the mail will say, before it exists.
-    pub(crate) fn show_mail_sheet(&mut self, cx: &mut Cx, page: &str) {
-        let (title, body) = if page == "report" {
-            self.sheet_peer = self.open_peer.clone();
-            (i18n::tr("report"), i18n::trf("report_body", &[("email", SUPPORT_EMAIL)]))
-        } else {
-            let note = problem_note::read().unwrap_or_default();
-            (i18n::tr("help"), format!("{}\n\n{note}", i18n::tr("problem_body")))
-        };
-        self.show_sheet(cx, page, &title, body, &i18n::tr("send"));
-    }
-
-    /// Hand the mail of the open sheet to the person's mail app.
-    pub(crate) fn send_mail_sheet(&mut self, cx: &mut Cx, page: &str) -> Result<String, String> {
-        if page == "report" {
-            let about = format!("{}: {}\n\n", i18n::tr("public_key"), self.sheet_peer);
-            links::write_to_support(&i18n::tr("report"), &about)?;
-        } else {
-            links::write_to_support("GhalBol", &problem_note::read().unwrap_or_default())?;
-            problem_note::drop_note();
-            self.sync_problem_row(cx);
-        }
-        Ok(String::new())
     }
 }
 

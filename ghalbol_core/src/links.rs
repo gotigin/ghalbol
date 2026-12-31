@@ -1,9 +1,7 @@
-//! Pages of ghalbol.com and mails to support, opened in the person's browser or mail app.
+//! Pages of ghalbol.com, opened in the person's browser.
 //!
 //! Only these fixed places. The one thing from other people that reaches the system's opener is a
 //! web address that [`crate::web_links`] checked.
-
-pub const SUPPORT_EMAIL: &str = "support@gotigin.com";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Page {
@@ -28,29 +26,6 @@ impl Page {
 
 pub fn open_page(page: Page) -> Result<(), String> {
     open(page.url())
-}
-
-/// Start a mail to support. The person reads it and sends it themselves.
-pub fn write_to_support(subject: &str, body: &str) -> Result<(), String> {
-    open(&support_mail(subject, body))
-}
-
-fn support_mail(subject: &str, body: &str) -> String {
-    let body = body.replace("\r\n", "\n").replace('\n', "\r\n");
-    format!("mailto:{SUPPORT_EMAIL}?subject={}&body={}", percent(subject), percent(&body))
-}
-
-/// Everything but RFC 3986 unreserved characters, so no text can add a field to the mail.
-fn percent(text: &str) -> String {
-    let mut out = String::with_capacity(text.len() * 3);
-    for b in text.bytes() {
-        if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
-            out.push(b as char);
-        } else {
-            out.push_str(&format!("%{b:02X}"));
-        }
-    }
-    out
 }
 
 #[cfg(not(target_os = "android"))]
@@ -98,12 +73,7 @@ pub(crate) fn open(address: &str) -> Result<(), String> {
                 &[JValue::Object(&text)],
             )?
             .l()?;
-        // SENDTO reaches mail apps only.
-        let action = if address.starts_with("mailto:") {
-            env.new_string("android.intent.action.SENDTO")?
-        } else {
-            env.new_string("android.intent.action.VIEW")?
-        };
+        let action = env.new_string("android.intent.action.VIEW")?;
         let intent = env.new_object(
             jni_str!("android/content/Intent"),
             jni_sig!("(Ljava/lang/String;Landroid/net/Uri;)V"),
@@ -121,7 +91,7 @@ pub(crate) fn open(address: &str) -> Result<(), String> {
             jni_sig!("(Landroid/content/Intent;)V"),
             &[JValue::Object(&intent)],
         );
-        // No browser or mail app: a Java error left pending would stop the app.
+        // No browser: a Java error left pending would stop the app.
         if started.is_err() {
             env.exception_clear();
         }
@@ -133,15 +103,6 @@ pub(crate) fn open(address: &str) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn text_cannot_add_fields_to_the_mail() {
-        assert_eq!(
-            support_mail("Report", "key: a&bcc=x@y.z\nरिपोर्ट"),
-            "mailto:support@gotigin.com?subject=Report&body=key%3A%20a%26bcc%3Dx%40y.z%0D%0A\
-             %E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F"
-        );
-    }
 
     #[test]
     fn pages_are_ours() {

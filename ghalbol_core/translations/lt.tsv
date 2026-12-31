@@ -373,7 +373,7 @@ privacy	Privatumo politika
 help	Pagalba
 licences	Atvirojo kodo licencijos
 report	Pranešti
-report_body	Parašykite adresu {email}, kas nutiko. Šį asmenį taip pat galite užblokuoti.
+report_body	Kas nutiko? Taip pat gauname viešąjį šio žmogaus raktą.
 problem_nav	„GhalBol“ patyrė triktį — siųsti ataskaitą
 problem_body	Ataskaita nurodo, kur programa sutriko. Joje nėra žinučių, vardų ar raktų.
 
@@ -517,3 +517,9 @@ forwarded	Persiųsta
 send_to	Siųsti kam…
 go_on	Toliau
 text_sent	Išsiųsta
+write_us	Parašykite mums
+write_body	Problema, idėja ar skundas? Skaitome viską. Nematome, kas jūs esate. Jei norite atsakymo, parašykite, kaip su jumis susisiekti.
+write_log_about	Rodo, ką programėlė pastaruoju metu darė. Joje nėra žinučių, vardų, raktų ar adresų.
+write_show	Žiūrėti, kas siunčiama
+write_sent	Ačiū. Mes tai gavome.
+write_waits	Ačiū. Bus išsiųsta, kai tik prisijungsite.

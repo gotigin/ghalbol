@@ -395,7 +395,7 @@ privacy	Privacy policy
 help	Dakchakani
 licences	Open source licenserang
 report	Report ka·bo
-report_body	Maiko ong·ahachim uko {email}-ona sebo. Na·a ia mandeko block-ba ka·na man·gen.
+report_body	Maiko ong·aha? Chinga ia mandeni public key-kosa man·gen.
 problem_nav	GhalBol-o jelgni ong·aha — report watatbo
 problem_body	App bano gital ong·jahachim uko report agana. Iano katta, bimung aro chabi dongja.
 
@@ -539,3 +539,9 @@ forwarded	Gipinna watataha
 send_to	Sana watatgen…
 go_on	Ja·mano
 text_sent	Watataha
+write_us	Chingona sebo
+write_body	Problem, chanchiani ba complain dongama? Chinga pilakkon poraia. Na·a sawa ong·a uko chinga nikja. Aganchakaniko nangode, nang·ko maidake sokna man·gen uko sebo.
+write_log_about	Iade app da·ororo maiko dakaha uko mesoka. Iano katta, bimung, chabi aro address dongja.
+write_show	Maiko watata uko nibo
+write_sent	Mitela. Chinga man·aha.
+write_waits	Mitela. Na·a online ong·on watatgen.

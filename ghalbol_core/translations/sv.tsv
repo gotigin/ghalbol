@@ -395,7 +395,7 @@ privacy	Integritetspolicy
 help	Hjälp
 licences	Licenser för öppen källkod
 report	Anmäl
-report_body	Skriv till {email} vad som hände. Du kan också blockera personen.
+report_body	Vad hände? Vi får också personens publika nyckel.
 problem_nav	GhalBol hade ett problem — skicka en rapport
 problem_body	Rapporten säger var appen misslyckades. Den innehåller inga meddelanden, namn eller nycklar.
 
@@ -539,3 +539,9 @@ forwarded	Vidarebefordrat
 send_to	Skicka till…
 go_on	Nästa
 text_sent	Skickat
+write_us	Skriv till oss
+write_body	Ett problem, en idé eller ett klagomål? Vi läser allt. Vi ser inte vem du är. Om du vill ha svar, skriv hur vi kan nå dig.
+write_log_about	Den visar vad appen gjort på sistone. Den innehåller inga meddelanden, namn, nycklar eller adresser.
+write_show	Se vad som skickas
+write_sent	Tack. Vi har fått det.
+write_waits	Tack. Det skickas så snart du är online.

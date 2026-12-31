@@ -1,6 +1,6 @@
 # GhalBol — Privacy Policy
 
-**Last updated:** 30 December 2026
+**Last updated:** 31 December 2026
 
 | | |
 | --- | --- |
@@ -51,8 +51,8 @@ The app keeps data **locally** under your control, including:
 - **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
 - **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device**, encrypted, and in a copy only if you keep one (next section). They open with your app password. Text you wrote but did not send yet is kept the same way, on this device only, never in a copy. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
 - **Preferences** — such as your language and whether to hide your address.
-- **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
-- **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.
+- **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and sent **only if you choose** to add it when you write to us.
+- **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to send it to us, and it is deleted once you have done so.
 
 Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to GhalBol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers. If you choose that the app does not ask for the password on a device, your private key is also kept there, encrypted with a key held by the system’s own key store (Android Keystore, the Linux desktop’s key store, or Windows data protection); it never leaves the device that way.
 
@@ -156,7 +156,9 @@ On Android, a background service keeps the app connected from unlock until you l
 
 ## When you write to us
 
-Help, **Report** (in a chat's menu) and the problem report open your own mail app. Nothing goes out until you send the email. A report about a person names their public key, never your messages. We receive your email address and what you wrote, and keep it only as long as we need it to answer and to handle the report.
+Settings → **Write to us**, **Report** (in a chat's menu) and the problem report send what you wrote from inside the app, in versions that have it (older ones open your own mail app). Nothing goes out until you tap **Send**, and you can read all of it before. It holds your words, the version of the app, your system and its processor type. A report about a person also names their public key, never your messages. A problem report names the place in the program that failed. The **app log** goes with it only if you switch it on for that letter: it says what the app did lately, without messages, names, keys or addresses.
+
+It is encrypted on your device so that only we can open it, and travels through our delivery server, which keeps it for up to 30 days until we fetch it. It is sent with a key made for this one letter, so we do not learn whose it is unless you write it. If you want an answer, write how we can reach you. We keep a letter, an email and what you told us about yourself only as long as we need it to answer and to handle the matter.
 
 ---
 

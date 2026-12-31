@@ -373,7 +373,7 @@ privacy	Informativa sulla privacy
 help	Aiuto
 licences	Licenze open source
 report	Segnala
-report_body	Scrivi a {email} cosa è successo. Puoi anche bloccare questa persona.
+report_body	Che cosa è successo? Riceviamo anche la chiave pubblica di questa persona.
 problem_nav	GhalBol ha avuto un problema: invia un rapporto
 problem_body	Il rapporto dice dove l'app ha avuto l'errore. Non contiene messaggi, nomi o chiavi.
 
@@ -517,3 +517,9 @@ forwarded	Inoltrato
 send_to	Invia a…
 go_on	Avanti
 text_sent	Inviato
+write_us	Scrivici
+write_body	Un problema, un'idea o un reclamo? Leggiamo tutto. Non vediamo chi sei. Se vuoi una risposta, scrivi come possiamo contattarti.
+write_log_about	Mostra che cosa ha fatto l'app di recente. Non contiene messaggi, nomi, chiavi o indirizzi.
+write_show	Vedi che cosa viene inviato
+write_sent	Grazie. Ci è arrivato.
+write_waits	Grazie. Verrà inviato appena sarai online.

@@ -373,7 +373,7 @@ privacy	Kebijakan privasi
 help	Bantuan
 licences	Lisensi sumber terbuka
 report	Laporkan
-report_body	Tulis ke {email} apa yang terjadi. Anda juga dapat memblokir orang ini.
+report_body	Apa yang terjadi? Kami juga menerima kunci publik orang ini.
 problem_nav	GhalBol mengalami masalah — kirim laporan
 problem_body	Laporan menyebutkan di mana aplikasi gagal. Tidak ada pesan, nama, atau kunci di dalamnya.
 
@@ -517,3 +517,9 @@ forwarded	Diteruskan
 send_to	Kirim ke…
 go_on	Lanjut
 text_sent	Terkirim
+write_us	Tulis kepada kami
+write_body	Ada masalah, ide, atau keluhan? Kami membaca semuanya. Kami tidak melihat siapa Anda. Jika ingin jawaban, tuliskan cara menghubungi Anda.
+write_log_about	Ini menunjukkan apa yang dilakukan aplikasi belakangan ini. Tidak ada pesan, nama, kunci, atau alamat di dalamnya.
+write_show	Lihat apa yang dikirim
+write_sent	Terima kasih. Sudah kami terima.
+write_waits	Terima kasih. Akan dikirim begitu Anda online.

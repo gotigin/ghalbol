@@ -1,6 +1,6 @@
 # GhalBol terms of use
 
-_Last updated: 25 December 2026_
+_Last updated: 31 December 2026_
 
 ## Agreement
 
@@ -43,7 +43,7 @@ You must not:
 
 You can **block** a person in their chat's menu: their messages and calls no longer reach you.
 
-You can **report** a person in the same menu, or write to [support@gotigin.com](mailto:support@gotigin.com). The report is an email you send yourself; it names the person's public key. Your messages are not attached, because we cannot read them. Add what we need to know, such as a screenshot. We read reports and act on them as these Terms and the law allow. In an emergency, or if a child is in danger, contact the police first.
+You can **report** a person in the same menu, or write to [support@gotigin.com](mailto:support@gotigin.com). You send the report yourself; it names the person's public key. Your messages are not attached, because we cannot read them. Write what we need to know; a screenshot can come by email. We read reports and act on them as these Terms and the law allow. In an emergency, or if a child is in danger, contact the police first.
 
 ## Misuse of the service
 

@@ -395,7 +395,7 @@ privacy	Siyaasadda asturnaanta
 help	Caawin
 licences	Shatiyada isha furan
 report	Soo sheeg
-report_body	U qor {email} waxa dhacay. Qofkan waad xannibi kartaa sidoo kale.
+report_body	Maxaa dhacay? Waxaan sidoo kale helnaa furaha guud ee qofkan.
 problem_nav	GhalBol cillad ayaa ku dhacday — dir warbixin
 problem_body	Warbixintu waxay sheegaysaa meesha uu app-ku ku fashilmay. Kuma jiraan farriimo, magacyo ama furayaal.
 
@@ -539,3 +539,9 @@ forwarded	Waa la gudbiyay
 send_to	U dir…
 go_on	Xiga
 text_sent	Waa la diray
+write_us	Noo soo qor
+write_body	Dhibaato, fikrad ama cabasho? Wax walba waan akhrinnaa. Ma aragno cidda aad tahay. Haddii aad jawaab rabto, qor sida aan kuula soo xiriiri karno.
+write_log_about	Waxay muujinaysaa waxa app-ku dhawaan sameeyay. Kuma jiraan farriimo, magacyo, furayaal ama ciwaanno.
+write_show	Arag waxa la dirayo
+write_sent	Mahadsanid. Way na soo gaartay.
+write_waits	Mahadsanid. Waa la dirayaa marka aad online noqoto.

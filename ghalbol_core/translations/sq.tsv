@@ -395,7 +395,7 @@ privacy	Politika e privatësisë
 help	Ndihmë
 licences	Licencat me kod të hapur
 report	Raporto
-report_body	Shkruaj te {email} çfarë ndodhi. Mund ta bllokosh edhe këtë person.
+report_body	Çfarë ndodhi? Marrim edhe çelësin publik të këtij personi.
 problem_nav	GhalBol pati një problem — dërgo një raport
 problem_body	Raporti tregon ku dështoi aplikacioni. Nuk përmban mesazhe, emra apo çelësa.
 
@@ -539,3 +539,9 @@ forwarded	U përcoll
 send_to	Dërgo te…
 go_on	Tjetra
 text_sent	U dërgua
+write_us	Na shkruani
+write_body	Një problem, një ide apo një ankesë? Lexojmë gjithçka. Nuk e shohim kush jeni. Nëse doni përgjigje, shkruani si mund t'ju kontaktojmë.
+write_log_about	Tregon çfarë ka bërë aplikacioni së fundi. Nuk përmban mesazhe, emra, çelësa apo adresa.
+write_show	Shihni çfarë dërgohet
+write_sent	Faleminderit. Na mbërriti.
+write_waits	Faleminderit. Do të dërgohet sapo të jeni në linjë.

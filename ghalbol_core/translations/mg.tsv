@@ -395,7 +395,7 @@ privacy	Politikan'ny tsiambaratelo
 help	Fanampiana
 licences	Lisansa loharano misokatra
 report	Hitatitra
-report_body	Soraty amin'ny {email} izay nitranga. Azonao sakanana koa io olona io.
+report_body	Inona no nitranga? Mahazo ny lakile ampahibemaso an'io olona io koa izahay.
 problem_nav	Nisy olana ny GhalBol — mandefasa tatitra
 problem_body	Milaza ny toerana nahatapaka ny app ny tatitra. Tsy misy hafatra, anarana na lakile ao.
 
@@ -539,3 +539,9 @@ forwarded	Nampitaina
 send_to	Handefa any amin’i…
 go_on	Manaraka
 text_sent	Lasa
+write_us	Manorata aminay
+write_body	Olana, hevitra na fitarainana? Vakinay daholo. Tsy hitanay hoe iza ianao. Raha mila valiny ianao, soraty ny fomba ahafahanay mifandray aminao.
+write_log_about	Asehony izay nataon'ny app vao haingana. Tsy misy hafatra, anarana, lakile na adiresy ao.
+write_show	Jereo izay alefa
+write_sent	Misaotra. Tonga aminay izany.
+write_waits	Misaotra. Halefa izany raha vao tafiditra an-tserasera ianao.

@@ -395,7 +395,7 @@ privacy	Iwu nzuzo
 help	Enyemaka
 licences	Ikikere koodu mepere emepe
 report	Kpesa
-report_body	Degara {email} ihe mere. Ị nwekwara ike igbochi onye a.
+report_body	Gịnị mere? Anyị na-enwetakwa igodo ọha nke onye a.
 problem_nav	GhalBol nwere nsogbu — zipu akụkọ
 problem_body	Akụkọ ahụ na-ekwu ebe ngwa ahụ dara. O nweghị ozi, aha ma ọ bụ igodo.
 
@@ -539,3 +539,9 @@ forwarded	Ezigaharịala
 send_to	Zigara…
 go_on	Osote
 text_sent	Ezipụla
+write_us	Degara anyị
+write_body	Nsogbu, echiche ma ọ bụ mkpesa? Anyị na-agụ ihe niile. Anyị anaghị ahụ onye ị bụ. Ọ bụrụ na ị chọrọ azịza, dee otu anyị ga-esi kpọtụrụ gị.
+write_log_about	Ọ na-egosi ihe ngwa ahụ mere n'oge na-adịbeghị anya. O nweghị ozi, aha, igodo ma ọ bụ adreesị.
+write_show	Lee ihe a na-eziga
+write_sent	Daalụ. O ruru anyị aka.
+write_waits	Daalụ. A ga-eziga ya ozugbo ị nọ n'ịntanetị.
