@@ -87,7 +87,9 @@ impl App {
 
     fn show_picture_of(&mut self, cx: &mut Cx, link: &str) {
         if let Some(png) = qr_png(link, ON_PAGE) {
-            let _ = self.ui.image(cx, ids!(invite_qr)).load_png_from_data(cx, &png);
+            for picture in [ids!(invite_qr), ids!(invite_qr_beside)] {
+                let _ = self.ui.image(cx, picture).load_png_from_data(cx, &png);
+            }
         }
     }
 
@@ -120,6 +122,31 @@ impl App {
         self.paste = link.clone();
         self.ui.text_input(cx, ids!(paste_input)).set_text(cx, &link);
         self.show_picture_of(cx, &link);
+    }
+
+    /// The width of the page, and where the picture stands. In a low window it is beside the page,
+    /// as high as the window allows; on the page there would be room for a strip of it.
+    pub(crate) fn fit_sheet(&mut self, cx: &mut Cx) {
+        let edges = cx.display_context.safe_area_insets;
+        let window_w = if self.window_w >= 1.0 { self.window_w } else { 1180.0 };
+        let wide = window_w - edges.left - edges.right - 2.0 * SHEET_SIDE;
+        let high = self.window_height - edges.top - edges.bottom.max(self.keyboard_height) - SHEET_ENDS;
+        let side = if is_page(&self.page) && self.low_window() { side_beside_page(wide, high) } else { None };
+        self.ui.widget(cx, ids!(invite_beside)).set_visible(cx, side.is_some());
+        self.ui.widget(cx, ids!(invite_card)).set_visible(cx, side.is_none());
+        if let Some(mut sheet) = self.ui.view(cx, ids!(sheet_view)).borrow_mut() {
+            sheet.layout.flow = if side.is_some() { Flow::right() } else { Flow::Down };
+            sheet.layout.spacing = if side.is_some() { SHEET_SIDE } else { 0.0 };
+        }
+        let form = crate::app_shell::form_width(window_w);
+        let form = side.map_or(form, |side| form.min(wide - side - 2.0 * WHITE - SHEET_SIDE));
+        self.ui.view(cx, ids!(sheet_column)).set_walk(cx, Walk::new(Size::Fixed(form), Size::fill()));
+        if let Some(side) = side
+            && let Some(mut picture) = self.ui.image(cx, ids!(invite_qr_beside)).borrow_mut()
+        {
+            picture.walk.width = Size::Fixed(side);
+            picture.walk.height = Size::Fixed(side);
+        }
     }
 
     /// The size that the picture should have and has not: nobody can scan one that is higher than
@@ -309,12 +336,26 @@ impl App {
     }
 }
 
-/// The width of the picture on a page this high, with the white around it.
+/// White on each side of the picture, and what a sheet keeps free beside, above and below itself, as
+/// in `splash_ui.rs`.
+const WHITE: f64 = 18.0;
+const SHEET_SIDE: f64 = 24.0;
+const SHEET_ENDS: f64 = 20.0 + 16.0;
+/// Smaller than this, a camera no longer reads the picture.
+const SMALLEST: f64 = 120.0;
+
+/// The width of the picture beside the page, in a window with this much room. None where the page
+/// or the picture would get too small.
+fn side_beside_page(wide: f64, high: f64) -> Option<f64> {
+    const PAGE: f64 = 240.0;
+    let side = (high - 2.0 * WHITE).min(wide - PAGE - SHEET_SIDE - 2.0 * WHITE);
+    (side >= SMALLEST).then(|| side.min(f64::from(ON_PAGE)).floor())
+}
+
+/// The width of the picture on a page this high, with the white around it. Below the smallest, the
+/// page scrolls.
 fn side_on_page(page: f64) -> f64 {
-    const WHITE_AROUND: f64 = 36.0;
-    // Smaller than this, a camera no longer reads it; then the page scrolls.
-    const SMALLEST: f64 = 120.0;
-    (page - WHITE_AROUND).clamp(SMALLEST, f64::from(ON_PAGE)).floor()
+    (page - 2.0 * WHITE).clamp(SMALLEST, f64::from(ON_PAGE)).floor()
 }
 
 const NO_PICTURE: &str = "The picture could not be made.";
@@ -326,7 +367,7 @@ fn qr_for_others(link: &str) -> Result<::image::GrayImage, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{contact_words, side_on_page};
+    use super::{contact_words, side_beside_page, side_on_page};
     use ghalbol_core::host;
 
     #[test]
@@ -344,5 +385,14 @@ mod tests {
         assert_eq!(side_on_page(700.0), 280.0);
         assert_eq!(side_on_page(190.5), 154.0);
         assert_eq!(side_on_page(40.0), 120.0);
+    }
+
+    #[test]
+    fn a_phone_held_sideways_shows_a_large_picture_beside_the_page() {
+        assert_eq!(side_beside_page(800.0, 301.0), Some(265.0));
+        assert_eq!(side_beside_page(592.0, 276.0), Some(240.0));
+        assert_eq!(side_beside_page(800.0, 500.0), Some(280.0), "never larger than usual");
+        assert_eq!(side_beside_page(800.0, 100.0), None, "above the keyboard");
+        assert_eq!(side_beside_page(345.0, 500.0), None, "a narrow, low window");
     }
 }

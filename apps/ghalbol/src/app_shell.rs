@@ -53,6 +53,11 @@ pub(crate) struct StripTouch {
     panning: bool,
 }
 
+/// Sheets (backup, invite QR, language, …) and the unlock page share this width.
+pub(crate) fn form_width(window_w: f64) -> f64 {
+    (window_w - 48.0).clamp(240.0, 360.0)
+}
+
 fn is_sideways_drag(travel: DVec2) -> bool {
     travel.x.abs() >= STRIP_DRAG_START && travel.x.abs() > travel.y.abs()
 }
@@ -862,7 +867,7 @@ impl App {
         let show_bottom = on_hub && !split && !only && !(chats && self.narrow_show_room);
         let show_roster = chats && !only && (split || !self.narrow_show_room);
         let show_chat = chats && room_open;
-        let form_w = (window_w - 48.0).clamp(240.0, 360.0);
+        let form_w = form_width(window_w);
         let rail = crate::rail::width(window_w);
         let roster_w = if split && show_chat && show_roster {
             crate::pane_divider::list_width(window_w, rail, self.chosen_list_w)
@@ -870,6 +875,7 @@ impl App {
             0.0
         };
         self.list_w = roster_w;
+        self.fit_sheet(cx);
         self.rail_w = rail;
         // Cheap fingerprint — geom spam / no-op tab presses must not repaint hub+identity.
         let sig = (window_w as u64)
@@ -898,15 +904,6 @@ impl App {
             Walk {
                 width: Size::Fixed(form_w),
                 height: Size::fit(),
-                ..Default::default()
-            },
-        );
-        // Sheets (backup, invite QR, language, …) share the same ≤360 form width.
-        self.ui.view(cx, ids!(sheet_column)).set_walk(
-            cx,
-            Walk {
-                width: Size::Fixed(form_w),
-                height: Size::fill(),
                 ..Default::default()
             },
         );
@@ -1675,6 +1672,7 @@ impl App {
             self.empty_sheet_fields(cx);
         }
         self.page = page.to_string();
+        self.fit_sheet(cx);
         // Here and not in show_sheet: the language page opens without that, and must not keep the
         // buttons of the fingerprint offer.
         for id in [ids!(keep_password_button), ids!(ask_here_button)] {
