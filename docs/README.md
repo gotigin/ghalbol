@@ -42,6 +42,7 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [WEB_SITE.md](WEB_SITE.md) | ghalbol.com hosting |
 | [ANDROID_APP_LINKS.md](ANDROID_APP_LINKS.md) | App Links verification |
 | [PLAY_STORE_LISTING.md](PLAY_STORE_LISTING.md) | Store copy |
+| [APP_STORE_LISTING.md](APP_STORE_LISTING.md) | Store copy for the iPhone (draft) |
 | [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | Privacy policy |
 | [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) | Dropped: paid backup, payments and file storage on our servers |
 | [env/README.md](../env/README.md) | Coord/delivery env files |
