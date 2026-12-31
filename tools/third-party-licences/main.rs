@@ -22,14 +22,15 @@ const TARGETS: [&str; 3] =
     ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-gnu", "aarch64-linux-android"];
 const LICENCE_NAMES: [&str; 6] =
     ["license", "licence", "copying", "copyright", "notice", "unlicense"];
-/// Not in Cargo.lock: fonts in the packages, and the C code inside a crate.
-const EXTRA: [&str; 6] = [
+/// Not in Cargo.lock: fonts and the message sound in the packages, and the C code inside a crate.
+const EXTRA: [&str; 7] = [
     "Noto Sans, Noto Color Emoji (fonts) — OFL-1.1 — https://github.com/notofonts",
     "LXGW WenKai (font) — OFL-1.1 — https://github.com/lxgw/LxgwWenKai",
     "IBM Plex Sans (font) — OFL-1.1 — https://github.com/IBM/plex",
     "Inter, Roboto Flex, JetBrains Mono, Liberation Mono (fonts) — OFL-1.1 — https://openfontlicense.org",
     "New Computer Modern Math (font) — GUST Font License (LPPL-1.3c) — https://ctan.org/pkg/newcomputermodern",
     "Font Awesome Free 6 (font) — OFL-1.1 — https://fontawesome.com/license/free",
+    "Fluid (R3) GM SoundFont (recordings in the message sound) — MIT — https://musescore.org",
 ];
 
 struct Package {
@@ -189,7 +190,7 @@ fn render(found: &[Package], fonts: &Path) -> Result<String> {
     }
     for file in entries(fonts)? {
         let name = file.file_stem().unwrap_or_default().to_string_lossy().into_owned();
-        if name.starts_with("font-") {
+        if name.starts_with("font-") || name.starts_with("sound-") {
             texts.add(&file, &name)?;
         }
     }

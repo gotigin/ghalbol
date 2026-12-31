@@ -8,6 +8,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.media.AudioAttributes;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -51,16 +52,17 @@ final class GhalbolChatNotices {
                         "GhalBol",
                         old == null ? NotificationManager.IMPORTANCE_HIGH : old.getImportance());
         // Whoever took the sound away wants it quiet.
-        channel.enableVibration(old == null || old.getSound() != null);
-        if (old == null) {
+        boolean quiet = old != null && old.getSound() == null;
+        channel.enableVibration(!quiet);
+        if (old == null || Settings.System.DEFAULT_NOTIFICATION_URI.equals(old.getSound())) {
+            // The phone's own sound is quiet and dull on some phones. The person can go back to it.
             channel.setSound(
-                    Settings.System.DEFAULT_NOTIFICATION_URI,
+                    Uri.parse("android.resource://" + context.getPackageName() + "/raw/ghalbol_message"),
                     new AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                             .build());
         } else {
-            // The person may have chosen another sound, or none.
             channel.setSound(old.getSound(), old.getAudioAttributes());
         }
         manager.createNotificationChannel(channel);
