@@ -756,6 +756,7 @@ IBM Plex Sans (font) — OFL-1.1 — https://github.com/IBM/plex
 Inter, Roboto Flex, JetBrains Mono, Liberation Mono (fonts) — OFL-1.1 — https://openfontlicense.org
 New Computer Modern Math (font) — GUST Font License (LPPL-1.3c) — https://ctan.org/pkg/newcomputermodern
 Font Awesome Free 6 (font) — OFL-1.1 — https://fontawesome.com/license/free
+Fluid (R3) GM SoundFont (recordings in the message sound) — MIT — https://musescore.org
 
 ==============================================================================
 ab_glyph_rasterizer 0.1.8, fxhash 0.2.1, hexf-parse 0.2.1, makepad-android-state 0.1.0, makepad-byteorder-lite 0.1.0, makepad-derive-widget 2.0.0, makepad-draw 2.0.0, makepad-error-log 1.0.0, makepad-fast-inflate 0.1.0, makepad-filesystem-watcher 0.1.0, makepad-futures 1.0.0, makepad-futures-legacy 1.0.0, makepad-git 0.1.0, makepad-html 1.0.0, makepad-latex-math 0.1.0, makepad-live-id 1.0.0, makepad-live-id-macros 1.0.0, makepad-live-reload-core 0.1.0, makepad-math 1.0.0, makepad-micro-proc-macro 1.0.0, makepad-micro-serde 1.0.0, makepad-micro-serde-derive 1.0.0, makepad-network 1.0.0, makepad-platform 2.0.0, makepad-platform-video 1.0.0, makepad-regex 0.1.0, makepad-script 1.0.0, makepad-script-derive 1.0.0, makepad-script-std 1.0.0, makepad-shared-bytes 1.0.0, makepad-stitch 0.1.0, makepad-studio-protocol 0.1.0, makepad-svg 1.0.0, makepad-tsdf 0.1.0, makepad-webp 0.2.4, makepad-widgets 2.0.0, spirv 0.3.0+sdk-1.3.268.0
@@ -20473,3 +20474,31 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+==============================================================================
+sound-FluidR3
+
+Fluid (R3) GM SoundFont
+
+Copyright (c) 2000-2002, 2008 Frank Wen <getfrank@gmail.com>
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
