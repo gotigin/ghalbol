@@ -15,13 +15,13 @@ FAILED=0
 PID=
 trap '[[ -z "$PID" ]] || kill -9 "$PID" 2>/dev/null' EXIT
 
-for n in $(seq 1 "${3:-24}"); do
+for n in $(seq 1 "${3:-36}"); do
   PLACE="$(mktemp -d)"
   LOG="$OUT/first-$n.log"
   ditto "$APP" "$PLACE/GhalBol Dev.app"
   mkdir "$PLACE/home"
   SECONDS=0
-  if ((n % 2)); then
+  if ((n % 6 == 1)); then
     how=new
     # What Metal has kept for this app: without it every shape is prepared again.
     rm -rf "$(getconf DARWIN_USER_CACHE_DIR)$ID"
@@ -39,7 +39,7 @@ for n in $(seq 1 "${3:-24}"); do
   fi
   "$HAND" "$PID" wait 60 "Choose a password" >/dev/null 2>&1; words=$SECONDS
   if "$HAND" "$PID" wait 25 "Confirm new password" >/dev/null 2>&1; then
-    echo "start $n ($how): words after $words s, whole after $SECONDS s$(grep -q "display link is silent" "$LOG" && echo ", drawn by the timer")"
+    echo "start $n ($how): words after $words s, whole after $SECONDS s, $(grep -c "frame was not shown" "$LOG") frames not shown"
   else
     FAILED=1
     echo "start $n ($how): FAILED, words after $words s, still not whole after $SECONDS s"

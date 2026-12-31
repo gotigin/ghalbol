@@ -12,9 +12,9 @@ Work happens on the branch `claude/project-thread-ps842k`, pull request 227 (dra
 
 **Written, not yet seen to work:** opening files and pages, and notices. macOS answers "Notifications are not allowed for this application" on the test Mac, also when macOS itself starts the app from the Applications folder. The likely reason is that the app has no signature from Apple yet; try again with the first signed app.
 
-**Shapes missing at the first start (2026-12-31):** now and then the first page showed its words, but not the shapes behind them (password fields, blue button), until the mouse moved. Two of 25 starts from a new folder did so; none of 13 other starts. Metal reported no error, and moving the mouse was enough. The likely cause: Makepad waits for the signal of macOS to draw (the display link), and it does not always come. `patches/makepad/macos_paint_without_display_link.rs.patch` lets a slow timer draw when that signal is silent. `scripts/macos/check-first-start.sh` starts the app 24 times and says when the timer had to help.
+**Shapes missing at the first start (2026-12-31, open):** now and then the first page showed its words, but not the shapes behind them (password fields, blue button), until the mouse moved. About one in ten starts from a new folder did so, never a start with an empty Metal cache. Metal reported no error. It is not a missing signal to draw (display link): a timer that draws without it did not help. Being tried: `patches/makepad/macos_paint_what_is_missing.rs.patch` paints the page again when macOS says that it did not show a frame, and when a shape got ready after the last frame. `scripts/macos/check-first-start.sh` starts the app 36 times and counts such frames.
 
-**Start a test:** push to the branch. A change in the paths listed in `.github/workflows/macos.yml` starts it; `[mac package]` in the last commit message also builds the package. Then:
+**Start a test:** put `[mac]` into the message of the last commit and push to the branch; `[mac starts]` runs only the many first starts, `[mac package]` also builds the package. Then:
 
 ```bash
 gh run list --workflow macOS --branch claude/project-thread-ps842k
