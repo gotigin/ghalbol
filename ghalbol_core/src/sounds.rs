@@ -56,6 +56,11 @@ pub fn device_has_one(what: For) -> bool {
     cfg!(target_os = "android") || what == For::Messages
 }
 
+/// An iPhone rings only with sounds that are inside the app.
+pub fn takes_files(what: For) -> bool {
+    !cfg!(target_os = "ios") || what == For::Messages
+}
+
 pub fn choose(what: For, sound: &Sound) -> Result<(), String> {
     match device::choose_sound(what == For::Calls, &sound.id, &sound.name) {
         Ok(true) => Ok(()),
