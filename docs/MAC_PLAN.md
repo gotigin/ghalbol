@@ -29,6 +29,7 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 1. Try the version with the App Store's sandbox (`--store`) with `scripts/macos/check-app.sh`.
 2. Build the signed `.dmg` in the release run (`packages.yml`), once there is a certificate.
 3. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
+4. After pull request 239 (own ringtone and message sound) is in `pre-production` and merged here: ring with the chosen tone (`call_tones.rs`), and let `apple_notice.rs` follow `desktop_sounds::message_sound()`: Silent gives no sound, Desktop the usual one, Chosen a silent notice plus `desktop_sounds::play_message()`, not during Focus if macOS tells.
 
 ## What is there
 
