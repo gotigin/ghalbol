@@ -38,7 +38,8 @@ pub struct PendingChallenge {
     pub expires_at: Instant,
 }
 
-/// Cap on distinct pending challenges. Re-issuing an existing one does not take a new slot.
+/// Cap on distinct pending challenges; beyond it the oldest makes room, because an app answers its
+/// own within seconds. Re-issuing an existing one does not take a new slot.
 pub const MAX_PENDING_CHALLENGES: usize = 8_192;
 
 /// Real signatures are 64 bytes (ed25519) or about 72 (DER).
@@ -89,9 +90,10 @@ impl ChallengeStore {
             return Ok(existing.clone());
         }
         if self.pending.len() >= self.max_pending {
-            return Err(ServerError::RateLimited(
-                "too many pending challenges".into(),
-            ));
+            let oldest = self.pending.iter().min_by_key(|(_, ch)| ch.expires_at).map(|(k, _)| k.clone());
+            if let Some(oldest) = oldest {
+                self.pending.remove(&oldest);
+            }
         }
         let mut nonce = [0u8; 32];
         rand::rng().fill_bytes(&mut nonce);
@@ -384,18 +386,18 @@ mod tests {
     }
 
     #[test]
-    fn pending_cap_rejects_new_identity_but_not_reissue() {
-        let mut store = ChallengeStore::with_max_pending(1);
-        let a = wire_from_seed(6);
-        let b = wire_from_seed(7);
+    fn a_full_store_lets_new_ones_in_and_the_oldest_goes() {
+        let mut store = ChallengeStore::with_max_pending(2);
         let ttl = Duration::from_secs(60);
-        let first = store.issue(ChallengePurpose::Register, &a, ttl).unwrap();
-        let again = store.issue(ChallengePurpose::Register, &a, ttl).unwrap();
-        assert_eq!(first.nonce, again.nonce);
-        let err = store
-            .issue(ChallengePurpose::Register, &b, ttl)
-            .unwrap_err();
-        assert!(matches!(err, ServerError::RateLimited(_)));
+        let [a, b, c] = [6, 7, 8].map(wire_from_seed);
+        let of = |store: &mut ChallengeStore, wire: &str| store.issue(ChallengePurpose::Register, wire, ttl).unwrap();
+        let first = of(&mut store, &a);
+        let second = of(&mut store, &b);
+        assert_eq!(of(&mut store, &a).nonce, first.nonce, "asking again takes no slot");
+        let third = of(&mut store, &c);
+        assert!(store.peek_valid(ChallengePurpose::Register, &a, &first.nonce).is_err());
+        store.peek_valid(ChallengePurpose::Register, &b, &second.nonce).unwrap();
+        store.peek_valid(ChallengePurpose::Register, &c, &third.nonce).unwrap();
     }
 
     #[test]
@@ -438,18 +440,11 @@ mod tests {
     }
 
     #[test]
-    fn expired_challenge_frees_pending_cap_after_purge() {
+    fn expired_challenge_is_refused() {
         let mut store = ChallengeStore::with_max_pending(2);
         let ttl = Duration::from_millis(50);
         let a = wire_from_seed(20);
-        let b = wire_from_seed(21);
         let ch_a = store.issue(ChallengePurpose::Register, &a, ttl).unwrap();
-        store.issue(ChallengePurpose::Register, &b, ttl).unwrap();
-        let err = store
-            .issue(ChallengePurpose::Register, &wire_from_seed(22), ttl)
-            .unwrap_err();
-        assert!(matches!(err, ServerError::RateLimited(_)));
-
         std::thread::sleep(Duration::from_millis(60));
         let err = store
             .take_valid(ChallengePurpose::Register, &a, &ch_a.nonce)
@@ -458,11 +453,6 @@ mod tests {
             err,
             ServerError::Unauthorized(ref m) if m.contains("expired")
         ));
-        store.purge_expired();
-        let after = store
-            .issue(ChallengePurpose::Register, &wire_from_seed(22), Duration::from_secs(60))
-            .unwrap();
-        assert_eq!(after.nonce.len(), 32);
     }
 
     #[test]

@@ -612,6 +612,15 @@ pub(crate) fn read_root_unlocked(path: &Path) -> Result<Value, TranscriptStoreEr
     Ok(merged)
 }
 
+#[cfg(test)]
+pub(crate) fn block_saving(ns: &str) -> std::path::PathBuf {
+    let path = resolve_transcript_path(ns).unwrap();
+    let mut tmp = chats_document(&path).sealed_path(&local_store::current_key().unwrap()).into_os_string();
+    tmp.push(".tmp");
+    fs::create_dir_all(&tmp).unwrap();
+    tmp.into()
+}
+
 fn plain_is_readable(path: &Path) -> Result<bool, TranscriptStoreError> {
     Ok(read_root_bytes_capped(path)?
         .as_deref()
