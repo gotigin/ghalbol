@@ -517,3 +517,8 @@ forwarded	आगू भेज दे गिस
 send_to	कोन ला भेजव…
 go_on	आगू
 text_sent	भेज दे गिस
+sound_ringtone	रिंगटोन
+sound_message	संदेस के अवाज
+sound_usual	ए डिवाइस के आम अवाज
+sound_none	कोनो अवाज नइ
+msg_sound_not_playable	ए अवाज नइ बज सकय।

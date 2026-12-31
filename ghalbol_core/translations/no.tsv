@@ -539,3 +539,8 @@ forwarded	Videresendt
 send_to	Send til…
 go_on	Neste
 text_sent	Sendt
+sound_ringtone	Ringetone
+sound_message	Meldingslyd
+sound_usual	Enhetens vanlige lyd
+sound_none	Ingen lyd
+msg_sound_not_playable	Denne lyden kan ikke spilles av.

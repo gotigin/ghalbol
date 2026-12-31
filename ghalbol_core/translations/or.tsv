@@ -517,3 +517,8 @@ forwarded	ଆଗକୁ ପଠାଗଲା
 send_to	କାହାକୁ ପଠାଇବେ…
 go_on	ପରବର୍ତ୍ତୀ
 text_sent	ପଠାଗଲା
+sound_ringtone	ରିଂଟୋନ୍
+sound_message	ବାର୍ତ୍ତାର ଶବ୍ଦ
+sound_usual	ଏହି ଡିଭାଇସର ସାଧାରଣ ଶବ୍ଦ
+sound_none	କୌଣସି ଶବ୍ଦ ନାହିଁ
+msg_sound_not_playable	ଏହି ଶବ୍ଦ ବଜାଯାଇପାରିବ ନାହିଁ।

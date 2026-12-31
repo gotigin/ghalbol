@@ -517,3 +517,8 @@ forwarded	Başga birine iberildi
 send_to	Kime ibermeli…
 go_on	Indiki
 text_sent	Iberildi
+sound_ringtone	Jaň sesi
+sound_message	Habar sesi
+sound_usual	Bu enjamyň adaty sesi
+sound_none	Sessiz
+msg_sound_not_playable	Bu sesi oýnadyp bolmaýar.

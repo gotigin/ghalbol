@@ -539,3 +539,8 @@ forwarded	ඉදිරියට යැව්වා
 send_to	යවන්නේ කාටද…
 go_on	ඊළඟ
 text_sent	යැව්වා
+sound_ringtone	නාද රටාව
+sound_message	පණිවිඩ හඬ
+sound_usual	මෙම උපාංගයේ සාමාන්‍ය හඬ
+sound_none	හඬක් නැත
+msg_sound_not_playable	මෙම හඬ වාදනය කළ නොහැක.

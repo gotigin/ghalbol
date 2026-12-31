@@ -149,6 +149,10 @@ impl App {
                 self.answer_copies_page(cx);
                 return;
             }
+            page if crate::app_sounds::of_page(page).is_some() => {
+                self.pick_sound_file(cx);
+                return;
+            }
             page if page.starts_with("contacts_") => {
                 self.answer_contacts_file_page(cx);
                 return;
@@ -282,6 +286,7 @@ impl App {
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
             mod.state.asks = []
+            mod.state.sounds = []
             mod.state.people = []
             true
         });
@@ -720,6 +725,7 @@ impl App {
         self.push_copies_texts(cx);
         self.push_key_file_texts(cx);
         self.push_contacts_file_texts(cx);
+        self.push_sound_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
         for id in [ids!(ask_button), ids!(ask_here_button)] {
             self.ui.button(cx, id).set_text(cx, &tx("ask_password_title"));

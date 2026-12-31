@@ -77,6 +77,8 @@ openh264 = "0.9"
 nokhwa = { version = "0.10", default-features = false, features = ["input-native", "decoding"] }
 rqrr = "0.9"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+# Ringtones and message sounds from the person's own files. A phone plays them by itself.
+symphonia = { version = "0.5", default-features = false, features = ["aac", "aiff", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
 
 [features]
 default = []

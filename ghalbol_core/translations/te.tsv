@@ -517,3 +517,8 @@ forwarded	ఫార్వర్డ్ చేయబడింది
 send_to	ఎవరికి పంపాలి…
 go_on	తర్వాత
 text_sent	పంపబడింది
+sound_ringtone	రింగ్‌టోన్
+sound_message	సందేశ ధ్వని
+sound_usual	ఈ పరికరం సాధారణ ధ్వని
+sound_none	ధ్వని లేదు
+msg_sound_not_playable	ఈ ధ్వనిని ప్లే చేయడం సాధ్యం కాదు.

@@ -539,3 +539,8 @@ forwarded	முன்னனுப்பப்பட்டது
 send_to	யாருக்கு அனுப்ப…
 go_on	அடுத்து
 text_sent	அனுப்பப்பட்டது
+sound_ringtone	அழைப்பு ஒலி
+sound_message	செய்தி ஒலி
+sound_usual	இந்தச் சாதனத்தின் வழக்கமான ஒலி
+sound_none	ஒலி இல்லை
+msg_sound_not_playable	இந்த ஒலியை இயக்க முடியாது.

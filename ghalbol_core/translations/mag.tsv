@@ -517,3 +517,8 @@ forwarded	आगे भेज देल गेलइ
 send_to	केकरा भेजऽ…
 go_on	आगे
 text_sent	भेज देल गेलइ
+sound_ringtone	रिंगटोन
+sound_message	संदेस के आवाज
+sound_usual	ई डिवाइस के आम आवाज
+sound_none	कोई आवाज न
+msg_sound_not_playable	ई आवाज न बज सकऽ हे।

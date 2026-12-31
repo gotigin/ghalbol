@@ -517,3 +517,8 @@ forwarded	ফরওয়ার্ড করা হয়েছে
 send_to	কাকে পাঠাবেন…
 go_on	পরবর্তী
 text_sent	পাঠানো হয়েছে
+sound_ringtone	রিংটোন
+sound_message	বার্তার শব্দ
+sound_usual	এই ডিভাইসের সাধারণ শব্দ
+sound_none	কোনো শব্দ নয়
+msg_sound_not_playable	এই শব্দটি বাজানো যাচ্ছে না।

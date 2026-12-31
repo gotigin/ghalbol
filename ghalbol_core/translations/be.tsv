@@ -517,3 +517,8 @@ forwarded	Пераслана
 send_to	Адправіць каму…
 go_on	Далей
 text_sent	Адпраўлена
+sound_ringtone	Мелодыя званка
+sound_message	Гук паведамлення
+sound_usual	Звычайны гук гэтай прылады
+sound_none	Без гуку
+msg_sound_not_playable	Гэты гук немагчыма прайграць.

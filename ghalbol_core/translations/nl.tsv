@@ -517,3 +517,8 @@ forwarded	Doorgestuurd
 send_to	Versturen naar…
 go_on	Volgende
 text_sent	Verstuurd
+sound_ringtone	Beltoon
+sound_message	Berichtgeluid
+sound_usual	Gewone geluid van dit apparaat
+sound_none	Geen geluid
+msg_sound_not_playable	Dit geluid kan niet worden afgespeeld.

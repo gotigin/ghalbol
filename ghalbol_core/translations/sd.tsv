@@ -517,3 +517,8 @@ forwarded	اڳتي موڪليو ويو
 send_to	ڪنهن کي موڪليو…
 go_on	اڳتي
 text_sent	موڪليو ويو
+sound_ringtone	رنگ ٽون
+sound_message	پيغام جو آواز
+sound_usual	هن ڊوائيس جو عام آواز
+sound_none	ڪو آواز نه
+msg_sound_not_playable	هي آواز هلائي نٿو سگهجي.

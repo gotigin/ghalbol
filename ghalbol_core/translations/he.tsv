@@ -539,3 +539,8 @@ forwarded	הועבר
 send_to	שליחה אל…
 go_on	הבא
 text_sent	נשלח
+sound_ringtone	רינגטון
+sound_message	צליל הודעה
+sound_usual	הצליל הרגיל של המכשיר
+sound_none	ללא צליל
+msg_sound_not_playable	אי אפשר להשמיע את הצליל הזה.

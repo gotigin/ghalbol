@@ -517,3 +517,8 @@ forwarded	Переслано
 send_to	Отправить кому…
 go_on	Далее
 text_sent	Отправлено
+sound_ringtone	Мелодия звонка
+sound_message	Звук сообщения
+sound_usual	Обычный звук этого устройства
+sound_none	Без звука
+msg_sound_not_playable	Этот звук нельзя воспроизвести.

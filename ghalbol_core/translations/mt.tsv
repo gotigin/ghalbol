@@ -539,3 +539,8 @@ forwarded	Mgħoddi
 send_to	Ibgħat lil…
 go_on	Li jmiss
 text_sent	Intbagħat
+sound_ringtone	Ton taċ-ċempil
+sound_message	Ħoss tal-messaġġi
+sound_usual	Il-ħoss tas-soltu ta' dan l-apparat
+sound_none	L-ebda ħoss
+msg_sound_not_playable	Dan il-ħoss ma jistax jindaqq.

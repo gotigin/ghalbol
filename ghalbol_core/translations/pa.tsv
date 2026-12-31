@@ -517,3 +517,8 @@ forwarded	ਅੱਗੇ ਭੇਜਿਆ ਗਿਆ
 send_to	ਕਿਸ ਨੂੰ ਭੇਜਣਾ ਹੈ…
 go_on	ਅੱਗੇ
 text_sent	ਭੇਜ ਦਿੱਤਾ
+sound_ringtone	ਰਿੰਗਟੋਨ
+sound_message	ਸੁਨੇਹੇ ਦੀ ਆਵਾਜ਼
+sound_usual	ਇਸ ਡਿਵਾਈਸ ਦੀ ਆਮ ਆਵਾਜ਼
+sound_none	ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ
+msg_sound_not_playable	ਇਹ ਆਵਾਜ਼ ਨਹੀਂ ਚੱਲ ਸਕਦੀ।

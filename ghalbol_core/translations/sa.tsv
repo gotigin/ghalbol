@@ -517,3 +517,8 @@ forwarded	अग्रे प्रेषितम्
 send_to	कस्मै प्रेषणीयम्…
 go_on	अग्रे
 text_sent	प्रेषितम्
+sound_ringtone	आह्वाननादः
+sound_message	सन्देशध्वनिः
+sound_usual	अस्य यन्त्रस्य सामान्यध्वनिः
+sound_none	ध्वनिः नास्ति
+msg_sound_not_playable	अयं ध्वनिः वादयितुं न शक्यते।

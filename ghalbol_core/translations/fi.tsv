@@ -517,3 +517,8 @@ forwarded	Välitetty
 send_to	Lähetä vastaanottajalle…
 go_on	Seuraava
 text_sent	Lähetetty
+sound_ringtone	Soittoääni
+sound_message	Viestin ääni
+sound_usual	Laitteen tavallinen ääni
+sound_none	Ei ääntä
+msg_sound_not_playable	Tätä ääntä ei voi toistaa.

@@ -539,3 +539,8 @@ forwarded	Kudlulisiwe
 send_to	Thumela ku…
 go_on	Okulandelayo
 text_sent	Kuthunyelwe
+sound_ringtone	Ithoni yokukhala
+sound_message	Umsindo womlayezo
+sound_usual	Umsindo ojwayelekile wale divayisi
+sound_none	Awukho umsindo
+msg_sound_not_playable	Lo msindo awudlaleki.

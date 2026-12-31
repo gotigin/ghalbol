@@ -539,3 +539,8 @@ forwarded	Mensaxe reenviada
 send_to	Enviar a…
 go_on	Seguinte
 text_sent	Enviada
+sound_ringtone	Ton de chamada
+sound_message	Son das mensaxes
+sound_usual	Son habitual deste dispositivo
+sound_none	Sen son
+msg_sound_not_playable	Non se pode reproducir este son.

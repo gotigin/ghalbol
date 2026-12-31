@@ -539,3 +539,8 @@ forwarded	La phah shakhmat
 send_to	Phah sha…
 go_on	Bud
 text_sent	La phah
+sound_ringtone	Ringtone
+sound_message	Ka sur jingthoh
+sound_usual	Ka sur kaba ju pyndonkam kane ka device
+sound_none	Ym don sur
+msg_sound_not_playable	Kane ka sur kam lah ban tem.

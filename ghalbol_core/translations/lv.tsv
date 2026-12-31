@@ -517,3 +517,8 @@ forwarded	Pārsūtīts
 send_to	Sūtīt kam…
 go_on	Tālāk
 text_sent	Nosūtīts
+sound_ringtone	Zvana signāls
+sound_message	Ziņas skaņa
+sound_usual	Šīs ierīces parastā skaņa
+sound_none	Bez skaņas
+msg_sound_not_playable	Šo skaņu nevar atskaņot.

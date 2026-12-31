@@ -539,3 +539,8 @@ forwarded	転送しました
 send_to	送信先…
 go_on	次へ
 text_sent	送信しました
+sound_ringtone	着信音
+sound_message	メッセージの音
+sound_usual	この端末の通常の音
+sound_none	音なし
+msg_sound_not_playable	この音は再生できません。

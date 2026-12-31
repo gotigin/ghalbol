@@ -517,3 +517,8 @@ forwarded	Inoltrato
 send_to	Invia a…
 go_on	Avanti
 text_sent	Inviato
+sound_ringtone	Suoneria
+sound_message	Suono dei messaggi
+sound_usual	Suono abituale di questo dispositivo
+sound_none	Nessun suono
+msg_sound_not_playable	Impossibile riprodurre questo suono.

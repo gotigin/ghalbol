@@ -517,3 +517,8 @@ forwarded	တစ်ဆင့်​ပို့​ပြီး
 send_to	ပို့​ရန်​လူ…
 go_on	ရှေ့သို့
 text_sent	ပို့​ပြီးပါပြီ
+sound_ringtone	ဖုန်းမြည်သံ
+sound_message	မက်ဆေ့ချ်အသံ
+sound_usual	ဤစက်၏ ပုံမှန်အသံ
+sound_none	အသံမရှိ
+msg_sound_not_playable	ဤအသံကို ဖွင့်၍မရပါ။

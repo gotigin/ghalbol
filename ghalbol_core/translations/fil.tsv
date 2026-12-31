@@ -517,3 +517,8 @@ forwarded	Naipasa na
 send_to	Ipadala kay…
 go_on	Susunod
 text_sent	Naipadala na
+sound_ringtone	Ringtone
+sound_message	Tunog ng mensahe
+sound_usual	Karaniwang tunog ng device na ito
+sound_none	Walang tunog
+msg_sound_not_playable	Hindi mapatugtog ang tunog na ito.

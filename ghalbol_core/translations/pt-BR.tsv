@@ -539,3 +539,8 @@ forwarded	Encaminhada
 send_to	Enviar para…
 go_on	Avançar
 text_sent	Enviado
+sound_ringtone	Toque
+sound_message	Som de mensagem
+sound_usual	Som habitual deste aparelho
+sound_none	Sem som
+msg_sound_not_playable	Não é possível reproduzir este som.

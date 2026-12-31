@@ -517,3 +517,8 @@ forwarded	आगे भेज दिहल गइल
 send_to	केकरा के भेजीं…
 go_on	आगे
 text_sent	भेज दिहल गइल
+sound_ringtone	रिंगटोन
+sound_message	संदेश के आवाज
+sound_usual	एह डिवाइस के आम आवाज
+sound_none	कवनो आवाज ना
+msg_sound_not_playable	ई आवाज ना बाज सकेला।

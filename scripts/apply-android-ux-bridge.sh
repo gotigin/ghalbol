@@ -216,10 +216,10 @@ grep -B1 -xF -- "$COVER_JOINS" "$WORK/$ACTIVITY" | grep -qxF '        mSurfaceCo
 
 # Whole files (first start, fingerprint, restart notice, call page and its swipe, background service, power saving,
 # wake-up signal, link of the installation, newer version, backup agent, answer to a notice, key store,
-# start without a window, call to a closed account, what a tap on a notice opens),
+# start without a window, call to a closed account, what a tap on a notice opens, chosen sounds),
 # and their names in cargo-makepad's fixed list of Java sources.
 registered=""
-for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolCallSwipe GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolSpeech GhalbolDeviceKey GhalbolStart GhalbolClosedCall GhalbolClosedCallTimes GhalbolChatNotices GhalbolNoticeBundle; do
+for j in MakepadShaderCompileScreen GhalbolBiometricHelper GhalbolBootReceiver GhalbolCallActivity GhalbolCallSwipe GhalbolOnlineService GhalbolBattery GhalbolWake GhalbolInstallLink GhalbolUpdate GhalbolBackupAgent GhalbolReply GhalbolSpeech GhalbolDeviceKey GhalbolStart GhalbolClosedCall GhalbolClosedCallTimes GhalbolChatNotices GhalbolNoticeBundle GhalbolSounds; do
   cp "$PATCHES/$j.java" "$WORK/$JAVA_DIR/$j.java"
   registered+="\\n        makepad_java_classes_dir.join(\"$j.java\"),"
 done

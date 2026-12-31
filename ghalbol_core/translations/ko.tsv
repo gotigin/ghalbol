@@ -539,3 +539,8 @@ forwarded	전달했습니다
 send_to	받는 사람…
 go_on	다음
 text_sent	보냈습니다
+sound_ringtone	벨소리
+sound_message	메시지 소리
+sound_usual	이 기기의 기본 소리
+sound_none	소리 없음
+msg_sound_not_playable	이 소리를 재생할 수 없습니다.

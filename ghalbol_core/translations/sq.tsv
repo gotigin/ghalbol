@@ -539,3 +539,8 @@ forwarded	U përcoll
 send_to	Dërgo te…
 go_on	Tjetra
 text_sent	U dërgua
+sound_ringtone	Zilja
+sound_message	Tingulli i mesazheve
+sound_usual	Tingulli i zakonshëm i kësaj pajisjeje
+sound_none	Pa tingull
+msg_sound_not_playable	Ky tingull nuk mund të luhet.

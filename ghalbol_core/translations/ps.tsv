@@ -539,3 +539,8 @@ forwarded	مخکې ولېږل شو
 send_to	چا ته ولېږئ…
 go_on	بل
 text_sent	ولېږل شو
+sound_ringtone	د زنګ غږ
+sound_message	د پیغام غږ
+sound_usual	د دې وسیلې معمول غږ
+sound_none	بې غږه
+msg_sound_not_playable	دا غږ نه شي غږول کېدای.

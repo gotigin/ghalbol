@@ -517,3 +517,8 @@ forwarded	آگے بھیج دیا گیا
 send_to	کسے بھیجیں…
 go_on	آگے
 text_sent	بھیج دیا گیا
+sound_ringtone	رنگ ٹون
+sound_message	پیغام کی آواز
+sound_usual	اس آلے کی معمول کی آواز
+sound_none	کوئی آواز نہیں
+msg_sound_not_playable	یہ آواز نہیں چل سکتی۔

@@ -517,3 +517,8 @@ forwarded	Wedi’i anfon ymlaen
 send_to	Anfon at…
 go_on	Nesaf
 text_sent	Wedi’i anfon
+sound_ringtone	Tôn ffôn
+sound_message	Sain neges
+sound_usual	Sain arferol y ddyfais hon
+sound_none	Dim sain
+msg_sound_not_playable	Ni ellir chwarae'r sain hon.

@@ -539,3 +539,8 @@ forwarded	გადაიგზავნა
 send_to	ვის გაეგზავნოს…
 go_on	შემდეგი
 text_sent	გაიგზავნა
+sound_ringtone	ზარის მელოდია
+sound_message	შეტყობინების ხმა
+sound_usual	ამ მოწყობილობის ჩვეული ხმა
+sound_none	ხმის გარეშე
+msg_sound_not_playable	ამ ხმის დაკვრა შეუძლებელია.

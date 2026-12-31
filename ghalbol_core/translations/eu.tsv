@@ -539,3 +539,8 @@ forwarded	Birbidalita
 send_to	Bidali honi…
 go_on	Hurrengoa
 text_sent	Bidalita
+sound_ringtone	Dei-tonua
+sound_message	Mezuen soinua
+sound_usual	Gailu honen ohiko soinua
+sound_none	Soinurik ez
+msg_sound_not_playable	Ezin da soinu hau erreproduzitu.

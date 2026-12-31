@@ -539,3 +539,8 @@ forwarded	आगाँ पठाओल गेल
 send_to	किनका पठाउ…
 go_on	आगाँ
 text_sent	पठाओल गेल
+sound_ringtone	रिंगटोन
+sound_message	संदेशक आवाज
+sound_usual	एहि डिवाइसक सामान्य आवाज
+sound_none	कोनो आवाज नहि
+msg_sound_not_playable	ई आवाज नहि बाजि सकैत अछि।

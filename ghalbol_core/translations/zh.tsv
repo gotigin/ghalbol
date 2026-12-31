@@ -539,3 +539,8 @@ forwarded	已转发
 send_to	发送给…
 go_on	下一步
 text_sent	已发送
+sound_ringtone	铃声
+sound_message	消息提示音
+sound_usual	此设备的常用声音
+sound_none	无声
+msg_sound_not_playable	无法播放此声音。

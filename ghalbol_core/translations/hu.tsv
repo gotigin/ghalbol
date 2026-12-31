@@ -539,3 +539,8 @@ forwarded	Továbbítva
 send_to	Küldés neki…
 go_on	Tovább
 text_sent	Elküldve
+sound_ringtone	Csengőhang
+sound_message	Üzenethang
+sound_usual	Az eszköz szokásos hangja
+sound_none	Nincs hang
+msg_sound_not_playable	Ez a hang nem játszható le.

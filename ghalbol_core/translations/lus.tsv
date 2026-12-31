@@ -539,3 +539,8 @@ forwarded	Thawn chhawng a ni
 send_to	Thawnna tur…
 go_on	A dawt
 text_sent	Thawn a ni ta
+sound_ringtone	Ringtone
+sound_message	Message ri
+sound_usual	He device ri pangngai
+sound_none	Ri awm lo
+msg_sound_not_playable	He ri hi a play theih loh.

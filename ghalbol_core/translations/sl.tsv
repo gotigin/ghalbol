@@ -539,3 +539,8 @@ forwarded	Posredovano
 send_to	Pošlji osebi…
 go_on	Naprej
 text_sent	Poslano
+sound_ringtone	Melodija zvonjenja
+sound_message	Zvok sporočila
+sound_usual	Običajni zvok te naprave
+sound_none	Brez zvoka
+msg_sound_not_playable	Tega zvoka ni mogoče predvajati.

@@ -517,3 +517,8 @@ forwarded	সকাং থাংখা
 send_to	সাব নি থানি থাংদি…
 go_on	ওল’
 text_sent	থাংখা
+sound_ringtone	রিংটোন
+sound_message	খবরনি আওয়াজ
+sound_usual	অ ডিভাইসনি আওয়াজ
+sound_none	আওয়াজ কৗরৗই
+msg_sound_not_playable	অ আওয়াজ বাজাই মানয়া।

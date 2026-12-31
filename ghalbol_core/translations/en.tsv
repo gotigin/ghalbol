@@ -541,3 +541,8 @@ forwarded	Forwarded
 send_to	Send to…
 go_on	Next
 text_sent	Sent
+sound_ringtone	Ringtone
+sound_message	Message sound
+sound_usual	This device's usual sound
+sound_none	No sound
+msg_sound_not_playable	This sound can't be played.

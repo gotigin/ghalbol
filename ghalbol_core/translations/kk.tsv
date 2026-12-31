@@ -539,3 +539,8 @@ forwarded	Қайта бағытталды
 send_to	Кімге жіберу…
 go_on	Келесі
 text_sent	Жіберілді
+sound_ringtone	Қоңырау әуені
+sound_message	Хабар дыбысы
+sound_usual	Осы құрылғының әдеттегі дыбысы
+sound_none	Дыбыссыз
+msg_sound_not_playable	Бұл дыбысты ойнату мүмкін емес.

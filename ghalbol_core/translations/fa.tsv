@@ -539,3 +539,8 @@ forwarded	هدایت شد
 send_to	ارسال به…
 go_on	بعدی
 text_sent	ارسال شد
+sound_ringtone	آهنگ زنگ
+sound_message	صدای پیام
+sound_usual	صدای معمول این دستگاه
+sound_none	بدون صدا
+msg_sound_not_playable	این صدا پخش نمی‌شود.

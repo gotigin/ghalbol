@@ -10,12 +10,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.media.AudioAttributes;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.provider.Settings;
 import android.service.notification.StatusBarNotification;
 
 /**
@@ -220,25 +218,30 @@ public final class GhalbolClosedCall extends BroadcastReceiver {
         }
     }
 
+    /** Another ringtone was chosen: the next call makes its own channel. */
+    static void forgetChannels(Context context) {
+        String now = GhalbolSounds.channelId(context, true, CHANNEL_ID);
+        for (NotificationChannel channel : manager(context).getNotificationChannels()) {
+            if (channel.getId().startsWith(CHANNEL_ID) && !channel.getId().equals(now)) {
+                manager(context).deleteNotificationChannel(channel.getId());
+            }
+        }
+    }
+
     private static Notification notice(Context context, long left) {
         String title = GhalbolBootReceiver.text(context, "notify_incoming_call", "Incoming call");
         String open = GhalbolBootReceiver.text(context, "notify_open_app", "Open GhalBol");
         String decline = GhalbolBootReceiver.text(context, "decline", "Decline");
         boolean hushed = prefs(context).getBoolean("hushed", false);
+        String loud = GhalbolSounds.channelId(context, true, CHANNEL_ID);
         NotificationChannel channel =
-                new NotificationChannel(CHANNEL_ID, title, NotificationManager.IMPORTANCE_HIGH);
-        // This address stands for whatever ringtone the person has chosen, now or later.
-        channel.setSound(
-                Settings.System.DEFAULT_RINGTONE_URI,
-                new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build());
+                new NotificationChannel(loud, title, NotificationManager.IMPORTANCE_HIGH);
+        channel.setSound(GhalbolSounds.chosen(context, true), GhalbolSounds.use(true));
         channel.enableVibration(true);
         channel.setVibrationPattern(GhalbolCallActivity.VIBRATION);
         manager(context).createNotificationChannel(channel);
         // Android ends the ringtone when the notice moves to a channel without a sound.
-        String channelId = hushed ? GhalbolCallActivity.silentChannel(context, title) : CHANNEL_ID;
+        String channelId = hushed ? GhalbolCallActivity.silentChannel(context, title) : loud;
 
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         PendingIntent app =

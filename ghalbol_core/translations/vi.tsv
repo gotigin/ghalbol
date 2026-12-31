@@ -539,3 +539,8 @@ forwarded	Đã chuyển tiếp
 send_to	Gửi đến…
 go_on	Tiếp
 text_sent	Đã gửi
+sound_ringtone	Nhạc chuông
+sound_message	Âm báo tin nhắn
+sound_usual	Âm thanh thường dùng của thiết bị
+sound_none	Không có âm thanh
+msg_sound_not_playable	Không thể phát âm thanh này.

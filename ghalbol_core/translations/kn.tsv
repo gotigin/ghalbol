@@ -517,3 +517,8 @@ forwarded	ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ
 send_to	ಯಾರಿಗೆ ಕಳುಹಿಸಬೇಕು…
 go_on	ಮುಂದೆ
 text_sent	ಕಳುಹಿಸಲಾಗಿದೆ
+sound_ringtone	ರಿಂಗ್‌ಟೋನ್
+sound_message	ಸಂದೇಶದ ಧ್ವನಿ
+sound_usual	ಈ ಸಾಧನದ ಸಾಮಾನ್ಯ ಧ್ವನಿ
+sound_none	ಧ್ವನಿ ಇಲ್ಲ
+msg_sound_not_playable	ಈ ಧ್ವನಿಯನ್ನು ನುಡಿಸಲಾಗುವುದಿಲ್ಲ.

@@ -539,3 +539,8 @@ forwarded	Yönləndirildi
 send_to	Kimə göndərilsin…
 go_on	Növbəti
 text_sent	Göndərildi
+sound_ringtone	Zəng melodiyası
+sound_message	Mesaj səsi
+sound_usual	Bu cihazın adi səsi
+sound_none	Səssiz
+msg_sound_not_playable	Bu səsi oxutmaq mümkün deyil.

@@ -539,3 +539,8 @@ forwarded	ᱞᱟᱦᱟ ᱠᱩᱞ ᱮᱱᱟ
 send_to	ᱚᱠᱚᱭ ᱴᱷᱮᱱ ᱠᱩᱞ ᱟᱢ…
 go_on	ᱤᱱᱟᱹ ᱛᱟᱭᱚᱢ
 text_sent	ᱠᱩᱞ ᱮᱱᱟ
+sound_ringtone	ᱨᱤᱝᱴᱚᱱ
+sound_message	ᱠᱷᱚᱵᱚᱨ ᱥᱟᱰᱮ
+sound_usual	ᱱᱚᱶᱟ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮᱭᱟᱜ ᱥᱟᱫᱷᱟᱨᱚᱱ ᱥᱟᱰᱮ
+sound_none	ᱥᱟᱰᱮ ᱵᱟᱱᱩᱜᱼᱟ
+msg_sound_not_playable	ᱱᱚᱶᱟ ᱥᱟᱰᱮ ᱵᱟᱝ ᱥᱟᱰᱮ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾

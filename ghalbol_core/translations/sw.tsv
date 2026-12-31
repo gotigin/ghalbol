@@ -539,3 +539,8 @@ forwarded	Imesambazwa
 send_to	Tuma kwa…
 go_on	Endelea
 text_sent	Imetumwa
+sound_ringtone	Mlio wa simu
+sound_message	Sauti ya ujumbe
+sound_usual	Sauti ya kawaida ya kifaa hiki
+sound_none	Bila sauti
+msg_sound_not_playable	Sauti hii haiwezi kuchezwa.

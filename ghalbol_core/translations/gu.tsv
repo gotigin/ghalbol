@@ -517,3 +517,8 @@ forwarded	આગળ મોકલ્યું
 send_to	કોને મોકલવું…
 go_on	આગળ
 text_sent	મોકલ્યું
+sound_ringtone	રિંગટોન
+sound_message	સંદેશનો અવાજ
+sound_usual	આ ઉપકરણનો સામાન્ય અવાજ
+sound_none	કોઈ અવાજ નહીં
+msg_sound_not_playable	આ અવાજ વગાડી શકાતો નથી.

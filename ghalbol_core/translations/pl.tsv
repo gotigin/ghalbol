@@ -539,3 +539,8 @@ forwarded	Przekazano dalej
 send_to	Wyślij do…
 go_on	Dalej
 text_sent	Wysłano
+sound_ringtone	Dzwonek
+sound_message	Dźwięk wiadomości
+sound_usual	Zwykły dźwięk tego urządzenia
+sound_none	Bez dźwięku
+msg_sound_not_playable	Nie można odtworzyć tego dźwięku.

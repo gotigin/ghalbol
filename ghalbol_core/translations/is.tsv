@@ -517,3 +517,8 @@ forwarded	Áframsent
 send_to	Senda til…
 go_on	Áfram
 text_sent	Sent
+sound_ringtone	Hringitónn
+sound_message	Skilaboðahljóð
+sound_usual	Venjulegt hljóð tækisins
+sound_none	Ekkert hljóð
+msg_sound_not_playable	Ekki er hægt að spila þetta hljóð.

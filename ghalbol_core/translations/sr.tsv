@@ -539,3 +539,8 @@ forwarded	Прослеђено
 send_to	Пошаљи особи…
 go_on	Даље
 text_sent	Послато
+sound_ringtone	Мелодија звона
+sound_message	Звук поруке
+sound_usual	Уобичајени звук овог уређаја
+sound_none	Без звука
+msg_sound_not_playable	Овај звук не може да се пусти.

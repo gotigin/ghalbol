@@ -517,3 +517,8 @@ forwarded	Препратено
 send_to	Изпрати до…
 go_on	Напред
 text_sent	Изпратено
+sound_ringtone	Мелодия за звънене
+sound_message	Звук за съобщения
+sound_usual	Обичайният звук на устройството
+sound_none	Без звук
+msg_sound_not_playable	Този звук не може да се възпроизведе.

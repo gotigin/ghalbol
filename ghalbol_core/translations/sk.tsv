@@ -539,3 +539,8 @@ forwarded	Preposlané
 send_to	Odoslať komu…
 go_on	Ďalej
 text_sent	Odoslané
+sound_ringtone	Zvonenie
+sound_message	Zvuk správy
+sound_usual	Obvyklý zvuk tohto zariadenia
+sound_none	Bez zvuku
+msg_sound_not_playable	Tento zvuk sa nedá prehrať.

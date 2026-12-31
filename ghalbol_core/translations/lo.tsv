@@ -539,3 +539,8 @@ forwarded	ສົ່ງ​ຕໍ່​ແລ້ວ
 send_to	ສົ່ງ​ຫາ…
 go_on	ຕໍ່ໄປ
 text_sent	ສົ່ງ​ແລ້ວ
+sound_ringtone	ສຽງໂທເຂົ້າ
+sound_message	ສຽງຂໍ້ຄວາມ
+sound_usual	ສຽງປົກກະຕິຂອງອຸປະກອນນີ້
+sound_none	ບໍ່ມີສຽງ
+msg_sound_not_playable	ບໍ່ສາມາດຫຼິ້ນສຽງນີ້ໄດ້.

@@ -517,3 +517,8 @@ forwarded	Edastatud
 send_to	Saada kellele…
 go_on	Edasi
 text_sent	Saadetud
+sound_ringtone	Helin
+sound_message	Sõnumi heli
+sound_usual	Selle seadme tavaline heli
+sound_none	Heli puudub
+msg_sound_not_playable	Seda heli ei saa esitada.

@@ -539,3 +539,8 @@ forwarded	İletildi
 send_to	Şuraya gönder…
 go_on	İleri
 text_sent	Gönderildi
+sound_ringtone	Zil sesi
+sound_message	Mesaj sesi
+sound_usual	Bu cihazın normal sesi
+sound_none	Ses yok
+msg_sound_not_playable	Bu ses çalınamıyor.

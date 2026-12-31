@@ -539,3 +539,8 @@ forwarded	ተላልፏል
 send_to	ላክ ለ…
 go_on	ቀጣይ
 text_sent	ተልኳል
+sound_ringtone	የጥሪ ድምፅ
+sound_message	የመልእክት ድምፅ
+sound_usual	የዚህ መሣሪያ የተለመደ ድምፅ
+sound_none	ድምፅ የለም
+msg_sound_not_playable	ይህ ድምፅ ሊጫወት አይችልም።

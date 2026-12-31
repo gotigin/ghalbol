@@ -539,3 +539,8 @@ forwarded	Nampitaina
 send_to	Handefa any amin’i…
 go_on	Manaraka
 text_sent	Lasa
+sound_ringtone	Feon'antso
+sound_message	Feon'ny hafatra
+sound_usual	Feo mahazatra amin'ity fitaovana ity
+sound_none	Tsy misy feo
+msg_sound_not_playable	Tsy azo alefa ity feo ity.

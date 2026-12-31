@@ -517,3 +517,8 @@ forwarded	ದುಂಬು ಕಡಪುಡ್ದುಂಡು
 send_to	ಏರೆಗ್ ಕಡಪುಡೊಡು…
 go_on	ದುಂಬು
 text_sent	ಕಡಪುಡ್ದುಂಡು
+sound_ringtone	ರಿಂಗ್‌ಟೋನ್
+sound_message	ಸಂದೇಶದ ಸ್ವರ
+sound_usual	ಈ ಸಾಧನದ ಸಾಮಾನ್ಯ ಸ್ವರ
+sound_none	ಸ್ವರ ಇಜ್ಜಿ
+msg_sound_not_playable	ಈ ಸ್ವರೊನು ಗೊಬ್ಬಾವರೆ ಆಪುಜಿ.

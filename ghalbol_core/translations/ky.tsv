@@ -517,3 +517,8 @@ forwarded	Башкага жөнөтүлдү
 send_to	Кимге жөнөтүү…
 go_on	Кийинки
 text_sent	Жөнөтүлдү
+sound_ringtone	Чалуу обону
+sound_message	Билдирүү үнү
+sound_usual	Бул түзмөктүн кадимки үнү
+sound_none	Үнсүз
+msg_sound_not_playable	Бул үндү ойнотууга болбойт.

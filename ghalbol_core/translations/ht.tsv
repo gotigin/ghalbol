@@ -539,3 +539,8 @@ forwarded	Transfere deja
 send_to	Voye bay…
 go_on	Swivan
 text_sent	Voye deja
+sound_ringtone	Sonnri
+sound_message	Son mesaj
+sound_usual	Son nòmal aparèy sa a
+sound_none	San son
+msg_sound_not_playable	Son sa a pa ka jwe.

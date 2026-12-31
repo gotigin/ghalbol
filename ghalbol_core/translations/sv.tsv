@@ -539,3 +539,8 @@ forwarded	Vidarebefordrat
 send_to	Skicka till…
 go_on	Nästa
 text_sent	Skickat
+sound_ringtone	Ringsignal
+sound_message	Meddelandeljud
+sound_usual	Enhetens vanliga ljud
+sound_none	Inget ljud
+msg_sound_not_playable	Det här ljudet kan inte spelas upp.

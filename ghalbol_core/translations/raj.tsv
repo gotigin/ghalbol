@@ -539,3 +539,8 @@ forwarded	आगै भेज दियो
 send_to	किण नै भेजो…
 go_on	आगै
 text_sent	भेज दियो
+sound_ringtone	रिंगटोन
+sound_message	संदेस री आवाज
+sound_usual	इण डिवाइस री आम आवाज
+sound_none	कोई आवाज कोनी
+msg_sound_not_playable	आ आवाज कोनी बाज सकै।

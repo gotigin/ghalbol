@@ -517,3 +517,8 @@ forwarded	Weitergeleitet
 send_to	Senden an …
 go_on	Weiter
 text_sent	Gesendet
+sound_ringtone	Klingelton
+sound_message	Nachrichtenton
+sound_usual	Üblicher Ton dieses Geräts
+sound_none	Kein Ton
+msg_sound_not_playable	Dieser Ton kann nicht abgespielt werden.

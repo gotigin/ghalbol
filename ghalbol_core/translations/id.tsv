@@ -517,3 +517,8 @@ forwarded	Diteruskan
 send_to	Kirim ke…
 go_on	Lanjut
 text_sent	Terkirim
+sound_ringtone	Nada dering
+sound_message	Suara pesan
+sound_usual	Suara biasa perangkat ini
+sound_none	Tanpa suara
+msg_sound_not_playable	Suara ini tidak dapat diputar.

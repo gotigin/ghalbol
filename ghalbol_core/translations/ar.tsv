@@ -539,3 +539,8 @@ forwarded	تمت إعادة التوجيه
 send_to	إرسال إلى…
 go_on	التالي
 text_sent	تم الإرسال
+sound_ringtone	نغمة الرنين
+sound_message	صوت الرسائل
+sound_usual	الصوت المعتاد لهذا الجهاز
+sound_none	بلا صوت
+msg_sound_not_playable	لا يمكن تشغيل هذا الصوت.

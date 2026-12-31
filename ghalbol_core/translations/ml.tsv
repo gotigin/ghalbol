@@ -517,3 +517,8 @@ forwarded	കൈമാറി
 send_to	ആർക്ക് അയയ്ക്കണം…
 go_on	അടുത്തത്
 text_sent	അയച്ചു
+sound_ringtone	റിംഗ്‌ടോൺ
+sound_message	സന്ദേശ ശബ്ദം
+sound_usual	ഈ ഉപകരണത്തിന്റെ സാധാരണ ശബ്ദം
+sound_none	ശബ്ദമില്ല
+msg_sound_not_playable	ഈ ശബ്ദം പ്ലേ ചെയ്യാനാകില്ല.

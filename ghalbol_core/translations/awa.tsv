@@ -517,3 +517,8 @@ forwarded	आगे भेज दीन गा
 send_to	केका भेजौ…
 go_on	आगे
 text_sent	भेज दीन गा
+sound_ringtone	रिंगटोन
+sound_message	संदेश कै आवाज
+sound_usual	ई डिवाइस कै आम आवाज
+sound_none	कौनो आवाज नाहीं
+msg_sound_not_playable	ई आवाज नाहीं बजि सकत।

@@ -539,3 +539,8 @@ forwarded	បាន​បញ្ជូន​បន្ត
 send_to	ផ្ញើ​ទៅ…
 go_on	បន្ទាប់
 text_sent	បាន​ផ្ញើ​ហើយ
+sound_ringtone	សំឡេង​រោទ៍
+sound_message	សំឡេង​សារ
+sound_usual	សំឡេង​ធម្មតា​របស់​ឧបករណ៍​នេះ
+sound_none	គ្មាន​សំឡេង
+msg_sound_not_playable	មិន​អាច​ចាក់​សំឡេង​នេះ​បាន​ទេ។

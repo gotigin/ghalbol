@@ -539,3 +539,8 @@ forwarded	Transféré
 send_to	Envoyer à…
 go_on	Suivant
 text_sent	Envoyé
+sound_ringtone	Sonnerie
+sound_message	Son des messages
+sound_usual	Son habituel de cet appareil
+sound_none	Aucun son
+msg_sound_not_playable	Ce son ne peut pas être lu.
