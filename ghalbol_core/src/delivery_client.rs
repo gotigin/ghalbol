@@ -322,15 +322,22 @@ impl DeliverySession {
         written_at_ms: i64,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
+        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, written_at_ms, now_ms())?;
+        self.upload_envelope(ident, envelope, ttl_secs).await
+    }
+
+    /// Upload what `ident` has locked and signed before.
+    pub(crate) async fn upload_envelope(
+        &mut self,
+        ident: &crate::DecryptedIdentity,
+        envelope: Value,
+        ttl_secs: Option<u64>,
+    ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
         let op_nonce = parse_nonce32(op_nonce_hex)?;
-        let created_at_ms = now_ms();
-        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, written_at_ms, created_at_ms)?;
-        let recipient_norm = envelope
-            .get("recipient_wire")
-            .and_then(|v| v.as_str())
-            .unwrap_or(recipient_wire);
-        let upload_msg = upload_challenge_bytes(&op_nonce, message_id, recipient_norm)?;
+        let message_id = envelope["message_id"].as_str().ok_or("missing message_id")?;
+        let recipient = envelope["recipient_wire"].as_str().ok_or("missing recipient_wire")?;
+        let upload_msg = upload_challenge_bytes(&op_nonce, message_id, recipient)?;
         let sig = sign_delivery_challenge(ident, &upload_msg)?;
         let mut frame = json!({
             "type": "message.upload",

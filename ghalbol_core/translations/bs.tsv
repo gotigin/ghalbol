@@ -395,7 +395,7 @@ privacy	Politika privatnosti
 help	Pomoć
 licences	Licence otvorenog koda
 report	Prijavi
-report_body	Napišite na {email} šta se desilo. Osobu možete i blokirati.
+report_body	Šta se dogodilo? Dobijamo i javni ključ ove osobe.
 problem_nav	GhalBol je imao problem — pošaljite izvještaj
 problem_body	Izvještaj kaže gdje je aplikacija zakazala. Ne sadrži poruke, imena ni ključeve.
 
@@ -539,3 +539,9 @@ forwarded	Proslijeđeno
 send_to	Pošalji osobi…
 go_on	Dalje
 text_sent	Poslano
+write_us	Pišite nam
+write_body	Problem, ideja ili pritužba? Čitamo sve. Ne vidimo ko ste. Ako želite odgovor, napišite kako vas možemo dobiti.
+write_log_about	Pokazuje šta je aplikacija nedavno radila. Ne sadrži poruke, imena, ključeve ni adrese.
+write_show	Pogledajte šta se šalje
+write_sent	Hvala. Stiglo je do nas.
+write_waits	Hvala. Šalje se čim budete na mreži.

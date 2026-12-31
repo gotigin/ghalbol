@@ -395,7 +395,7 @@ privacy	Privacy policy
 help	Rung
 licences	Open source license-rem
 report	Report zuk
-report_body	Shú ngún-bo {email} ká brí. Ho áre maró chót lá zuk khu.
+report_body	Shú ngún? Káyú áre maró-sá public key lá thób.
 problem_nav	GhalBol ká problem ngún — report lyo
 problem_body	Report-re app sá-re mányó-bo dun. Áre ká message, bríyáng ká chabi mányó.
 
@@ -539,3 +539,9 @@ forwarded	Kón lyo-bo
 send_to	To-ká lyo…
 go_on	Kón
 text_sent	Lyo-bo
+write_us	Káyúm brí
+write_body	Problem, idea ká complaint nyí? Káyú áre gún brí ngún. Ho to gó ma nyó shi. Jawáb gát gang, ho-ká sa-lo contact zuk-shang brí.
+write_log_about	App-nun áre thá sá zuk-bo dun. Áre ká message, bríyáng, chabi ká address mányó.
+write_show	Shú sát-shang ngún
+write_sent	Ay thúkchí. Káyú thób.
+write_waits	Ay thúkchí. Ho online ngún-lá sát-shang.

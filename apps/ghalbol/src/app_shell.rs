@@ -1710,6 +1710,7 @@ impl App {
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
         self.show_copies_box(cx, page);
+        self.show_write_box(cx, page);
         self.show_key_box(cx);
         self.show_forgot_here(cx, page);
         self.show_sheet_button(cx, self.keyboard_free);
@@ -1790,6 +1791,7 @@ impl App {
             ids!(key_switch),
             ids!(messages_switch),
             ids!(invite_name_switch),
+            ids!(write_log_switch),
         ] {
             let switch = self.ui.check_box(cx, id);
             let on = switch.active(cx);
@@ -1865,7 +1867,7 @@ impl App {
             "log" => {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));
             }
-            "report" | "problem" => self.show_mail_sheet(cx, page),
+            page if crate::app_write::is_page(page) => self.show_write_sheet(cx, page),
             "rename" | "remove_contact" | "block" => self.show_contact_sheet(cx, page),
             "log_out" => {
                 let log_out = i18n::tr("log_out");

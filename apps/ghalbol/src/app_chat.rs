@@ -119,7 +119,10 @@ impl App {
                 self.missing().open_settings();
                 return;
             }
-            "report" | "problem" => self.send_mail_sheet(cx, &page),
+            page if crate::app_write::is_page(page) => {
+                self.send_letter(cx);
+                return;
+            }
             "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
             crate::app_invite::PAGE => {
                 self.invite_sheet_go(cx);
@@ -717,6 +720,7 @@ impl App {
             tx("clear"),
         );
         self.push_help_texts(cx);
+        self.push_write_texts(cx);
         self.push_copies_texts(cx);
         self.push_key_file_texts(cx);
         self.push_contacts_file_texts(cx);
@@ -1565,6 +1569,7 @@ impl App {
 
     fn take_job_results(&mut self, cx: &mut Cx) {
         self.take_found_messages(cx);
+        self.take_sent_letter(cx);
         if let Some(newer) = crate::bg_jobs::take_update() {
             self.newer = newer;
             self.show_update(cx);

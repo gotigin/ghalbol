@@ -395,7 +395,7 @@ privacy	隱私權政策
 help	說明
 licences	開放原始碼授權
 report	檢舉
-report_body	請寫信到 {email} 說明發生了什麼事。你也可以封鎖此人。
+report_body	發生了什麼事？我們也會收到此人的公鑰。
 problem_nav	GhalBol 發生問題 — 傳送報告
 problem_body	報告會說明應用程式在哪裡出錯，不含訊息、姓名或金鑰。
 
@@ -539,3 +539,9 @@ forwarded	已轉寄
 send_to	傳送給…
 go_on	下一步
 text_sent	已傳送
+write_us	寫信給我們
+write_body	有問題、想法或投訴嗎？我們會閱讀所有內容。我們看不到你是誰。如果想得到回覆，請寫下聯絡方式。
+write_log_about	它顯示應用程式最近做了什麼。不含訊息、姓名、金鑰或位址。
+write_show	查看傳送的內容
+write_sent	謝謝。我們已收到。
+write_waits	謝謝。你一上線就會傳送。

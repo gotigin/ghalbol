@@ -373,7 +373,7 @@ privacy	Privātuma politika
 help	Palīdzība
 licences	Atvērtā koda licences
 report	Ziņot
-report_body	Rakstiet uz {email}, kas notika. Varat šo personu arī bloķēt.
+report_body	Kas notika? Mēs saņemam arī šīs personas publisko atslēgu.
 problem_nav	GhalBol radās problēma — nosūtīt atskaiti
 problem_body	Atskaite norāda, kur lietotne kļūdījās. Tajā nav ziņu, vārdu vai atslēgu.
 
@@ -517,3 +517,9 @@ forwarded	Pārsūtīts
 send_to	Sūtīt kam…
 go_on	Tālāk
 text_sent	Nosūtīts
+write_us	Rakstiet mums
+write_body	Problēma, ideja vai sūdzība? Mēs lasām visu. Mēs neredzam, kas jūs esat. Ja vēlaties atbildi, uzrakstiet, kā ar jums sazināties.
+write_log_about	Tas parāda, ko lietotne nesen darījusi. Tajā nav ziņu, vārdu, atslēgu vai adrešu.
+write_show	Skatīt, kas tiek sūtīts
+write_sent	Paldies. Mēs to saņēmām.
+write_waits	Paldies. Tiks nosūtīts, tiklīdz būsiet tiešsaistē.

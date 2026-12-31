@@ -19,7 +19,7 @@ const COMPOSER_MOST: f64 = 100.0;
 
 /// Every field that lies on a scrolling page, with the page. A field outside a scroller (search,
 /// the message box) stays in view because the rows around it make room.
-const FIELDS: [(&[LiveId], &[LiveId]); 7] = [
+const FIELDS: [(&[LiveId], &[LiveId]); 8] = [
     (ids!(password_input), ids!(unlock_scroll)),
     (ids!(again_input), ids!(unlock_scroll)),
     (ids!(secret_input), ids!(unlock_scroll)),
@@ -27,6 +27,7 @@ const FIELDS: [(&[LiveId], &[LiveId]); 7] = [
     (ids!(paste_input), ids!(sheet_scroll)),
     (ids!(pk_input), ids!(sheet_scroll)),
     (ids!(alias_input), ids!(sheet_scroll)),
+    (ids!(write_input), ids!(sheet_scroll)),
 ];
 
 /// Pages whose button takes something away; it is red.
@@ -83,7 +84,7 @@ impl App {
         let nobody = self.page == crate::app_forward::PAGE && !self.forward.as_ref().is_some_and(|f| f.has_people());
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
         let key_is_there = self.page == "key" && self.key_shown;
-        let shown = room && !is_list && !nobody && !key_is_there;
+        let shown = room && !is_list && !nobody && !key_is_there && !self.letter_is_sent();
         let stop = takes_away(&self.page);
         self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, shown && !stop);
         self.ui.widget(cx, ids!(sheet_stop)).set_visible(cx, shown && stop);

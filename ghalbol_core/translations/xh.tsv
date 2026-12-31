@@ -395,7 +395,7 @@ privacy	Umgaqo-nkqubo wabucala
 help	Uncedo
 licences	Iilayisenisi zomthombo ovulekileyo
 report	Xela
-report_body	Bhalela u-{email} ngento eyenzekileyo. Ungambhloka nokumbhloka lo mntu.
+report_body	Kwenzeke ntoni? Sifumana nesitshixo sikawonke-wonke salo mntu.
 problem_nav	I-GhalBol ibe nengxaki — thumela ingxelo
 problem_body	Ingxelo ichaza apho usetyenziso lusilele khona. Akukho miyalezo, magama okanye zitshixo kuyo.
 
@@ -539,3 +539,9 @@ forwarded	Kudlulisiwe
 send_to	Thumela ku…
 go_on	Okulandelayo
 text_sent	Kuthunyelwe
+write_us	Sibhalele
+write_body	Ingxaki, uluvo okanye isikhalazo? Sifunda yonke into. Asiboni ukuba ungubani. Ukuba ufuna impendulo, bhala indlela esinokukufumana ngayo.
+write_log_about	Ibonisa into eyenziwe lusetyenziso kutshanje. Akukho miyalezo, magama, zitshixo okanye dilesi kuyo.
+write_show	Jonga into ethunyelwayo
+write_sent	Enkosi. Ifikile kuthi.
+write_waits	Enkosi. Iza kuthunyelwa nje ukuba ube kwi-intanethi.

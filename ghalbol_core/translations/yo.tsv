@@ -395,7 +395,7 @@ privacy	Ìlànà àṣírí
 help	Ìrànlọ́wọ́
 licences	Àwọn ìwé-àṣẹ orísun ṣíṣí
 report	Fi sùn
-report_body	Kọ ohun tó ṣẹlẹ̀ sí {email}. O tún lè dènà ẹni yìí.
+report_body	Kí ló ṣẹlẹ̀? A tún ń gba kọ́kọ́rọ́ gbangba ẹni yìí.
 problem_nav	GhalBol ní ìṣòro — fi ìjábọ̀ ránṣẹ́
 problem_body	Ìjábọ̀ náà sọ ibi tí áàpù náà ti kùnà. Kò sí àtẹ̀jíṣẹ́, orúkọ tàbí kọ́kọ́rọ́ nínú rẹ̀.
 
@@ -539,3 +539,9 @@ forwarded	A ti fi ṣọwọ́ sí ẹlòmíràn
 send_to	Fi ránṣẹ́ sí…
 go_on	Tókàn
 text_sent	A ti fi ránṣẹ́
+write_us	Kọ̀wé sí wa
+write_body	Ìṣòro, èrò tàbí ẹ̀sùn? A ń ka ohun gbogbo. A kò rí ẹni tí o jẹ́. Tí o bá fẹ́ ìdáhùn, kọ bí a ṣe lè kàn sí ọ.
+write_log_about	Ó ń fi ohun tí áàpù náà ṣe láìpẹ́ hàn. Kò sí àtẹ̀jíṣẹ́, orúkọ, kọ́kọ́rọ́ tàbí àdírẹ́sì nínú rẹ̀.
+write_show	Wo ohun tí a ń fi ránṣẹ́
+write_sent	O ṣeun. Ó ti dé ọ̀dọ̀ wa.
+write_waits	O ṣeun. A ó fi ránṣẹ́ ní kété tí o bá wà lórí ayélujára.

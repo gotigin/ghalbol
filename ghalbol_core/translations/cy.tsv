@@ -373,7 +373,7 @@ privacy	Polisi preifatrwydd
 help	Cymorth
 licences	Trwyddedau cod agored
 report	Adrodd
-report_body	Ysgrifennwch at {email} beth ddigwyddodd. Gallwch hefyd rwystro'r person hwn.
+report_body	Beth ddigwyddodd? Rydym hefyd yn cael allwedd gyhoeddus y person hwn.
 problem_nav	Cafodd GhalBol broblem — anfonwch adroddiad
 problem_body	Mae'r adroddiad yn dweud ble methodd yr ap. Nid oes ynddo negeseuon, enwau nac allweddi.
 
@@ -517,3 +517,9 @@ forwarded	Wedi’i anfon ymlaen
 send_to	Anfon at…
 go_on	Nesaf
 text_sent	Wedi’i anfon
+write_us	Ysgrifennwch atom
+write_body	Problem, syniad neu gŵyn? Rydym yn darllen popeth. Nid ydym yn gweld pwy ydych chi. Os ydych am gael ateb, ysgrifennwch sut y gallwn gysylltu â chi.
+write_log_about	Mae'n dangos beth wnaeth yr ap yn ddiweddar. Nid yw'n cynnwys negeseuon, enwau, allweddi na chyfeiriadau.
+write_show	Gweld beth sy'n cael ei anfon
+write_sent	Diolch. Mae wedi ein cyrraedd.
+write_waits	Diolch. Caiff ei anfon cyn gynted ag y byddwch ar-lein.

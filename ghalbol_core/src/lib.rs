@@ -170,6 +170,10 @@ pub mod web_links;
 pub mod update_check;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod problem_note;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod log_clean;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod write_to_us;
 mod preferences_v1;
 mod public_key_util;
 #[cfg(not(target_arch = "wasm32"))]

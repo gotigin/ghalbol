@@ -373,7 +373,7 @@ privacy	Gizlinlik syýasaty
 help	Kömek
 licences	Açyk kod ygtyýarnamalary
 report	Şikaýat et
-report_body	Näme bolandygyny {email} salgysyna ýazyň. Bu adamy petikläp hem bilersiňiz.
+report_body	Näme boldy? Bu adamyň açyk açaryny hem alýarys.
 problem_nav	GhalBol-da näsazlyk boldy — hasabat iberiň
 problem_body	Hasabat programmanyň nirede bozulandygyny aýdýar. Onda habar, at ýa-da açar ýok.
 
@@ -517,3 +517,9 @@ forwarded	Başga birine iberildi
 send_to	Kime ibermeli…
 go_on	Indiki
 text_sent	Iberildi
+write_us	Bize ýazyň
+write_body	Mesele, pikir ýa-da şikaýat barmy? Hemmesini okaýarys. Siziň kimdigiňizi görmeýäris. Jogap isleseňiz, size nädip habarlaşyp boljagyny ýazyň.
+write_log_about	Programmanyň soňky wagtda näme edendigini görkezýär. Onda habar, at, açar ýa-da salgy ýok.
+write_show	Näme iberilýändigini görüň
+write_sent	Sag boluň. Bize gowuşdy.
+write_waits	Sag boluň. Onlaýn bolan badyňyza iberiler.

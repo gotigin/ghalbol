@@ -395,7 +395,7 @@ privacy	Chính sách quyền riêng tư
 help	Trợ giúp
 licences	Giấy phép mã nguồn mở
 report	Báo cáo
-report_body	Viết cho {email} chuyện đã xảy ra. Bạn cũng có thể chặn người này.
+report_body	Chuyện gì đã xảy ra? Chúng tôi cũng nhận khóa công khai của người này.
 problem_nav	GhalBol đã gặp sự cố — gửi báo cáo
 problem_body	Báo cáo cho biết ứng dụng bị lỗi ở đâu. Trong đó không có tin nhắn, tên hay khóa.
 
@@ -539,3 +539,9 @@ forwarded	Đã chuyển tiếp
 send_to	Gửi đến…
 go_on	Tiếp
 text_sent	Đã gửi
+write_us	Viết cho chúng tôi
+write_body	Có vấn đề, ý tưởng hay khiếu nại? Chúng tôi đọc tất cả. Chúng tôi không thấy bạn là ai. Nếu muốn được trả lời, hãy viết cách liên hệ với bạn.
+write_log_about	Cho thấy ứng dụng đã làm gì gần đây. Không có tin nhắn, tên, khóa hay địa chỉ.
+write_show	Xem nội dung được gửi
+write_sent	Cảm ơn bạn. Chúng tôi đã nhận được.
+write_waits	Cảm ơn bạn. Sẽ được gửi ngay khi bạn trực tuyến.
