@@ -58,7 +58,7 @@ After a pause GhalBol told the person to find a setting for running in the backg
 
 **The next three steps**
 
-1. **The wake-up through Apple:** written for the app and the message server ([below](#the-wake-up-through-apple)). The test sends a signal for a message with `simctl push`. Signals for calls can't be played in the simulator.
+1. **The wake-up through Apple:** written for the app and the message server ([below](#the-wake-up-through-apple)). The test sends a signal for a message with `simctl push`; the simulator hands it to the app only as a "fetch", so the test copy has that background mode and the patch for Makepad takes it in simulators. Signals for calls can't be played in the simulator.
 2. **Every other page:** look at every picture, light and dark, and fix what it shows. Then add files and settings.
 3. **Calls in the simulator** as far as it goes (allow the microphone with `simctl privacy`), and bring the "Tried" column below up to date.
 

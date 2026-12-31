@@ -100,7 +100,7 @@ Checked against [Apple's rules](https://developer.apple.com/app-store/review/gui
 | 1.2 "Random or anonymous chat" is not wanted | Only with people who were invited; the notes say so |
 | 2.1 The reviewer has to see everything | No login; a video for what needs two devices. The message server must have Apple's key before the review, otherwise calls don't ring |
 | 2.3.10 No other phone systems or stores | [Checked](IPHONE_PLAN.md#words-that-apple-doesnt-want) |
-| 2.4.1 An iPhone app has to run on an iPad too | Not tried yet |
+| 2.4.1 An iPhone app has to run on an iPad too | The test on GitHub's Mac makes an account on a simulated iPad (`scripts/ios/check-app.sh`) |
 | 2.5.4 Background only for its purpose | Calls and messages only |
 | 4.5.4 The app works without push notices | It does while it is open. No advertising in them |
 | 5.1.1 Policy in the app, deleting the account in the app | Both there. Apple wants the deletion [easy to find](https://developer.apple.com/support/offering-account-deletion-in-your-app), usually in the settings: Settings → **Delete account on this device**. The public policy has to name Apple's push service first (written in this version) |

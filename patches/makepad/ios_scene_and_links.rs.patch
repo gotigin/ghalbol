@@ -228,7 +228,7 @@ not the time at which the app got to it. For iPhone builds only.
  pub fn define_ios_app_delegate() -> *const Class {
      let superclass = class!(NSObject);
      let mut decl = ClassDecl::new("NSAppDelegate", superclass).unwrap();
-@@ -405,10 +532,35 @@
+@@ -405,10 +532,40 @@
          _: ObjcId,
          _: ObjcId,
      ) -> BOOL {
@@ -262,10 +262,15 @@ not the time at which the app got to it. For iPhone builds only.
 +        tell("MakepadPush", done);
 +    }
 +
++    #[cfg(target_abi = "sim")]
++    extern "C" fn fetch(_: &Object, _: Sel, _: ObjcId, done: ObjcId) {
++        tell("MakepadPush", done);
++    }
++
      extern "C" fn application_will_enter_foreground(_: &Object, _: Sel, _: ObjcId) {
          IosApp::do_callback(crate::os::apple::ios::ios_event::IosEvent::Foreground);
      }
-@@ -455,6 +607,22 @@
+@@ -455,6 +612,28 @@
              sel!(applicationWillTerminate:),
              application_will_terminate as extern "C" fn(&Object, Sel, ObjcId),
          );
@@ -285,10 +290,16 @@ not the time at which the app got to it. For iPhone builds only.
 +            sel!(application: didReceiveRemoteNotification: fetchCompletionHandler:),
 +            push_received as extern "C" fn(&Object, Sel, ObjcId, ObjcId, ObjcId),
 +        );
++        // The simulator calls this one instead, if the app has the background mode "fetch".
++        #[cfg(target_abi = "sim")]
++        decl.add_method(
++            sel!(application: performFetchWithCompletionHandler:),
++            fetch as extern "C" fn(&Object, Sel, ObjcId, ObjcId),
++        );
      }
  
      return decl.register();
-@@ -549,6 +717,12 @@
+@@ -549,6 +728,12 @@
                  // majorRadius is in points, representing the radius of the touch area
                  let major_radius: f64 = msg_send![ios_touch, majorRadius];
                  let force: f64 = msg_send![ios_touch, force];
@@ -301,7 +312,7 @@ not the time at which the app got to it. For iPhone builds only.
  
                  with_ios_app(|app| {
                      app.update_touch_with_details(
-@@ -557,7 +731,10 @@
+@@ -557,7 +742,10 @@
                          state,
                          dvec2(major_radius, major_radius),
                          force,
@@ -313,7 +324,7 @@ not the time at which the app got to it. For iPhone builds only.
                  });
              }
          }
-@@ -1071,7 +1248,8 @@
+@@ -1071,7 +1259,8 @@
  
      extern "C" fn physical_keyboard_changed(_: &Object, _: Sel, _notif: ObjcId) {
          let event = try_with_ios_app(|app| app.sync_physical_keyboard_state()).flatten();

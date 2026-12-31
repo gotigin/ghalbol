@@ -85,15 +85,19 @@ defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool true
 
 # One simulated iPhone with two copies of the app, A and B, each with its own account: two
 # simulated iPhones at once are too much for GitHub's small Macs.
-PHONE="$(xcrun simctl create "GhalBol test" "$MODEL" "$RUNTIME")" || stop "no simulated iPhone"
-PHONES+=("$PHONE")
-xcrun simctl bootstatus "$PHONE" -b >/dev/null || stop "the simulated iPhone does not start"
-# The keys of the Mac are a keyboard connected to this iPhone.
-defaults write com.apple.iphonesimulator DevicePreferences -dict-add "$PHONE" \
-  '<dict><key>ConnectHardwareKeyboard</key><true/></dict>'
-open -a Simulator --args -CurrentDeviceUDID "$PHONE"
-sleep 5
-SIMULATOR="$(pgrep -x Simulator)"
+# device <model>
+device() {
+  PHONE="$(xcrun simctl create "GhalBol test" "$1" "$RUNTIME")" || stop "no simulated $1"
+  PHONES+=("$PHONE")
+  xcrun simctl bootstatus "$PHONE" -b >/dev/null || stop "the simulated $1 does not start"
+  # The keys of the Mac are a keyboard connected to it.
+  defaults write com.apple.iphonesimulator DevicePreferences -dict-add "$PHONE" \
+    '<dict><key>ConnectHardwareKeyboard</key><true/></dict>'
+  open -a Simulator --args -CurrentDeviceUDID "$PHONE"
+  sleep 5
+  SIMULATOR="$(pgrep -x Simulator)"
+}
+device "$MODEL"
 
 id_of() { [[ "$1" == A ]] && echo "$APP_ID" || echo "${APP_ID}2"; }
 
@@ -105,6 +109,8 @@ start() {
   cp -R "$APP" "$copy"
   plutil -replace CFBundleIdentifier -string "$id" "$copy/Info.plist"
   plutil -replace CFBundleDisplayName -string "GhalBol $1" "$copy/Info.plist"
+  # The simulator gives a signal to the app only with this, and as a "fetch".
+  plutil -insert UIBackgroundModes -string fetch -append "$copy/Info.plist"
   # A link opens B, the one that is invited.
   [[ "$1" == B ]] || plutil -remove CFBundleURLTypes "$copy/Info.plist"
   codesign --force --sign - --timestamp=none "$copy" 2>/dev/null
@@ -151,15 +157,24 @@ menu_of() {
   phone "$1" read | grep -oiwE "Cut|Copy|Paste|Select All" | sort -u | tr '\n' ' '
 }
 
-# Apple's page for choosing a file goes when it is pulled down. Its buttons are now here, now there.
+# Apple's page for choosing a file. Its cross has no words: it stands at the end of the title's row, whose
+# middle is "Recents"; the last of the three buttons below tells how large the window is.
 close_files() {
-  local _
-  for _ in 1 2; do
-    phone "$1" drag 16 92
-    sleep 3
+  local x y right side
+  for side in 1 -1 0; do
     phone "$1" wait 3 "Recents" >/dev/null 2>&1 || return 0
+    read -r x y _ < <(phone "$1" read | grep -F "Recents" | sort -n -k2 | head -1)
+    read -r right _ < <(phone "$1" read | grep -E "Brows" | sort -n -k2 | tail -1)
+    if [[ $side == 0 || -z "$x" || -z "$right" ]]; then
+      phone "$1" drag 16 92
+    else
+      phone "$1" at "$((x + side * (right - x) * 184 / 100))" "$y"
+    fi
+    sleep 3
   done
-  may "$1: the page for files closes" false
+  phone "$1" wait 3 "Recents" >/dev/null 2>&1 || return 0
+  picture "$1" failed-files
+  stop "$1: the page for files stays, and everything else is behind it"
 }
 
 # letters <A|B>: how often typing has reached the app
@@ -421,4 +436,15 @@ done
 "$HAND" screen shot "$OUT/screen.png"
 xcrun simctl spawn "$PHONE" log show --last 20m --predicate 'process CONTAINS "ghalbol"' --style compact >"$OUT/system-A.log" 2>/dev/null
 grep -hE "a link was opened|notice|device key|Storage|audio|panicked" "$OUT"/app-*.log | sort | uniq -c | sort -rn | head -40
+
+# Apple's rule 2.4.1: an app for the iPhone has to run on an iPad too. With an account of its own.
+xcrun simctl shutdown "$PHONE"
+kill "$SIMULATOR"
+sleep 5
+device "$(xcrun simctl list devicetypes | grep -oE 'com\.apple\.CoreSimulator\.SimDeviceType\.iPad-Pro-11-inch[A-Za-z0-9-]*' | tail -1)"
+start Pad
+account Pad
+may "Pad: Settings" phone Pad click 30 "Settings"
+sleep 3
+picture Pad 5-settings
 exit $FAILED
