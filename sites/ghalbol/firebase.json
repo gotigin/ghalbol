@@ -219,6 +219,10 @@
       {
         "source": "/download/linux",
         "destination": "/download/linux/index.html"
+      },
+      {
+        "source": "/download/android",
+        "destination": "/download/android/index.html"
       }
     ]
   }

@@ -30,6 +30,7 @@ feat_id_title	អត្តសញ្ញាណ​របស់​ឧបករណ៍
 feat_id_body	រាល់​ការដំឡើង​បង្កើត​អត្តសញ្ញាណ​គ្រីប​ក្នុង​តំបន់. អញ្ជើញ​ដោយ QR ឬ​តំណ — គ្មាន​លេខទូរស័ព្ទ​ឬ​ការ​ចូល​សង្គម.
 cta_google_play	Google Play
 cta_linux_dl	ទាញ​យក Linux
+cta_android_dl	ទាញ​យក Android
 invite_eyebrow	GhalBol · ការ​អញ្ជើញ
 invite_band_title	ស្កេន​ម្ដង. ភ្ជាប់​ពេល​អន​ឡាញ.
 invite_step1	ចែករំលែក​តំណ https://ghalbol.com/connect/… ឬ QR របស់​អ្នក​ពី​ការ​អញ្ជើញ​ក្នុង GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin គឺ​សញ្ញា​ពាណិជ្ជ (កន្�
 linux_eyebrow	ផ្ទៃតុ
 linux_title	GhalBol សម្រាប់ Linux
 linux_lead	បាច់​ផលិត x86_64. ស្រង់​ប័ណ្ណសារ, រួច​ដំណើរការ ./install.sh (ក្នុង​ម្នាក់​ទៅ ~/.local) ឬ ./run.sh ដើម្បី​សាកល្បង​នៅកន្លែង.
+android_title	GhalBol សម្រាប់ Android
+android_lead	សម្រាប់ទូរសព្ទដែលគ្មាន Google Play។ បើកឯកសារដែលបានទាញយក ហើយអនុញ្ញាតឱ្យដំឡើង ប្រសិនបើ Android សួរ។ ការធ្វើបច្ចុប្បន្នភាពពីទីនេះ ឬពី Google Play រក្សាគណនី និងការជជែករបស់អ្នក។
 linux_download	ទាញ​យក​បាច់ Linux
 invite_kicker	ការ​អញ្ជើញ
 invite_h1	ចូលរួម​លើ GhalBol

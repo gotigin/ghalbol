@@ -30,6 +30,7 @@ feat_id_title	Az eszköz saját személyazonossága
 feat_id_body	Minden telepítés helyi kriptográfiai személyazonosságot hoz létre. Meghívás QR-rel vagy hivatkozással — telefonszám és közösségi belépés nélkül.
 cta_google_play	Google Play
 cta_linux_dl	Linux-letöltés
+cta_android_dl	Android-letöltés
 invite_eyebrow	GhalBol · Meghívók
 invite_band_title	Egy beolvasás. Kapcsolódás, amikor online van.
 invite_step1	Ossza meg a https://ghalbol.com/connect/… hivatkozását vagy a QR-t a Meghívásból a GhalBolban.
@@ -50,6 +51,8 @@ names_body	A Gotigin a védjegy (Ahol a technológia találkozik a felfedezésse
 linux_eyebrow	Asztal
 linux_title	GhalBol Linuxra
 linux_lead	x86_64 gyártási csomag. Csomagolja ki az archívumot, majd futtassa a ./install.sh fájlt (felhasználónként, a ~/.local könyvtárba) vagy a ./run.sh fájlt a helybeni próbához.
+android_title	GhalBol Androidra
+android_lead	Google Play nélküli telefonokhoz. Nyissa meg a letöltött fájlt, és engedélyezze a telepítést, ha az Android kérdezi. Az innen vagy a Google Playről érkező frissítések megőrzik fiókját és csevegéseit.
 linux_download	A Linux-csomag letöltése
 invite_kicker	Meghívó
 invite_h1	Csatlakozás a GhalBolon

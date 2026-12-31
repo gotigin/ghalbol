@@ -30,6 +30,7 @@ feat_id_title	Identitāte, kas pieder ierīcei
 feat_id_body	Katra instalācija izveido vietējo kriptogrāfisko identitāti. Uzaiciniet ar QR vai saiti — bez tālruņa numura un bez sociālās pieteikšanās.
 cta_google_play	Google Play
 cta_linux_dl	Linux lejupielāde
+cta_android_dl	Android lejupielāde
 invite_eyebrow	GhalBol · Uzaicinājumi
 invite_band_title	Skenējiet vienreiz. Savienojieties, kad esat tiešsaistē.
 invite_step1	Dalieties ar saiti https://ghalbol.com/connect/… vai QR no Uzaicinājuma lietotnē GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin ir preču zīme (Kur tehnoloģija satiek atklājumu). GOTIGIN
 linux_eyebrow	Darbvirsma
 linux_title	GhalBol Linux ierīcēm
 linux_lead	x86_64 ražošanas pakotne. Atpakojiet arhīvu un palaidiet ./install.sh (katram lietotājam, mapē ~/.local) vai ./run.sh, lai izmēģinātu uz vietas.
+android_title	GhalBol Android ierīcēm
+android_lead	Tālruņiem bez Google Play. Atveriet lejupielādēto failu un atļaujiet instalēšanu, ja Android jautā. Atjauninājumi no šejienes vai no Google Play saglabā jūsu kontu un tērzēšanas.
 linux_download	Lejupielādēt Linux pakotni
 invite_kicker	Uzaicinājums
 invite_h1	Pievienojieties GhalBol

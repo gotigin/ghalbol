@@ -30,6 +30,7 @@ feat_id_title	Danh tính của chính thiết bị
 feat_id_body	Mỗi lần cài tạo một danh tính mật mã tại chỗ. Mời bằng QR hoặc liên kết — không số điện thoại, không đăng nhập mạng xã hội.
 cta_google_play	Google Play
 cta_linux_dl	Tải Linux
+cta_android_dl	Tải Android
 invite_eyebrow	GhalBol · Lời mời
 invite_band_title	Quét một lần. Nối khi đang trực tuyến.
 invite_step1	Chia sẻ liên kết https://ghalbol.com/connect/… hoặc QR từ Lời mời trong GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin là nhãn hiệu (Nơi công nghệ gặp sự khám phá). G
 linux_eyebrow	Máy bàn
 linux_title	GhalBol cho Linux
 linux_lead	Gói sản xuất x86_64. Giải nén kho, rồi chạy ./install.sh (theo người dùng, vào ~/.local) hoặc ./run.sh để thử tại chỗ.
+android_title	GhalBol cho Android
+android_lead	Dành cho điện thoại không có Google Play. Mở tệp đã tải xuống và cho phép cài đặt nếu Android hỏi. Cập nhật từ đây hoặc từ Google Play vẫn giữ tài khoản và các cuộc trò chuyện của bạn.
 linux_download	Tải gói Linux
 invite_kicker	Lời mời
 invite_h1	Tham gia trên GhalBol

@@ -29,7 +29,7 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 - Delete a message for both of you
 - Search in all your messages, on your device only
 - Dark look that follows your device
-- Calls ring also when GhalBol is closed. Mute a chat, and answer from the notification
+- Calls ring also when GhalBol is closed. Choose your ringtone and message sound, mute a chat, and answer from the notification
 - Links open with a tap, after showing you the full address
 - Voice notes on the loudspeaker or at your ear, at 1.5 or double speed, with a bar to go back to any place
 - Photos, taken in the chat or picked, with a caption. Share from other apps, and forward to several people
@@ -73,9 +73,20 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Website: `https://ghalbol.com`
 - Email: support@gotigin.com
 
-## Release notes (v1.3.0 build 17)
+## Release notes (v1.4.0 build 18)
 
 At most 500 characters. The notes of 1.2.1 and 1.2.2 are on Google Play.
+
+GhalBol 1.4.0:
+- Choose your own ringtone and message sound
+- Messages have a clear sound of their own, and vibrate
+- Write to us from Settings, with feedback or a problem. You read everything before it goes out
+- Messages leave sooner after a change of network
+- A call goes on when the speaker or microphone doesn't work, and tells you so
+- A message is confirmed only once it is saved, so a full phone loses none
+- Fixed: after deleting an account, the older one on the phone opens again
+
+## Release notes (v1.3.0 build 17)
 
 GhalBol 1.3.0:
 - Video calls no longer freeze with some phones, and hang less on weak connections

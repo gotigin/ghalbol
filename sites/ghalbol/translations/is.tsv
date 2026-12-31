@@ -30,6 +30,7 @@ feat_id_title	Auðkenni sem tækið á
 feat_id_body	Hver uppsetning býr til staðbundið dulritað auðkenni. Bjóddu með QR eða tengli — ekkert símanúmer og engin samfélagsinnskráning.
 cta_google_play	Google Play
 cta_linux_dl	Linux niðurhal
+cta_android_dl	Android niðurhal
 invite_eyebrow	GhalBol · Boð
 invite_band_title	Skannaðu einu sinni. Tengstu þegar þú ert á netinu.
 invite_step1	Deildu tenglinum https://ghalbol.com/connect/… eða QR úr Boði í GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin er vörumerkið (Þar sem tækni mætir uppgötvun). GOTIGIN 
 linux_eyebrow	Skjáborð
 linux_title	GhalBol fyrir Linux
 linux_lead	x86_64 framleiðslupakki. Afþjappaðu safninu og keyrðu ./install.sh (á hvern notanda, í ~/.local) eða ./run.sh til að prófa á staðnum.
+android_title	GhalBol fyrir Android
+android_lead	Fyrir síma án Google Play. Opnaðu skrána sem þú sóttir og leyfðu uppsetninguna ef Android spyr. Uppfærslur héðan eða frá Google Play halda reikningnum þínum og spjallinu.
 linux_download	Sækja Linux pakkann
 invite_kicker	Boð
 invite_h1	Taktu þátt í GhalBol

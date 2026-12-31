@@ -30,6 +30,7 @@ feat_id_title	የመሣሪያው የራሱ ማንነት
 feat_id_body	እያንዳንዱ ጭነት የአካባቢ ምስጠራዊ ማንነት ይፈጥራል። በ QR ወይም በአገናኝ ይጋብዙ — የስልክ ቁጥር ወይም ማህበራዊ መግቢያ የለም።
 cta_google_play	Google Play
 cta_linux_dl	የ Linux ማውረድ
+cta_android_dl	የ Android ማውረድ
 invite_eyebrow	GhalBol · ግብዣዎች
 invite_band_title	አንድ ጊዜ ይቃኙ። በመስመር ላይ ሲሆኑ ይገናኙ።
 invite_step1	የእርስዎን https://ghalbol.com/connect/… አገናኝ ወይም QR ከ GhalBol ግብዣ ያጋሩ።
@@ -50,6 +51,8 @@ names_body	Gotigin የንግድ ምልክት ነው (ቴክኖሎጂ ግኝት�
 linux_eyebrow	ዴስክቶፕ
 linux_title	ለ Linux GhalBol
 linux_lead	የ x86_64 ምርት ጥቅል። ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ፣ በ ~/.local ውስጥ) ወይም በቦታው ለመሞከር ./run.sh ያሂዱ።
+android_title	ለ Android GhalBol
+android_lead	Google Play ለሌላቸው ስልኮች። የወረደውን ፋይል ይክፈቱ፣ Android ከጠየቀ መጫኑን ይፍቀዱ። ከዚህ ወይም ከGoogle Play የሚመጡ ዝማኔዎች መለያዎንና ውይይቶችዎን ይጠብቃሉ።
 linux_download	የ Linux ጥቅል ያውርዱ
 invite_kicker	ግብዣ
 invite_h1	በ GhalBol ይቀላቀሉ

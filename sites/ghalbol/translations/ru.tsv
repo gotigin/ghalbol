@@ -30,6 +30,7 @@ feat_id_title	Личность на устройстве
 feat_id_body	Каждая установка создаёт локальную криптографическую личность. Приглашение по QR или ссылке — без номера телефона и без входа через соцсеть.
 cta_google_play	Google Play
 cta_linux_dl	Загрузка для Linux
+cta_android_dl	Загрузка для Android
 invite_eyebrow	GhalBol · Приглашения
 invite_band_title	Одно сканирование. Связь, когда вы в сети.
 invite_step1	Поделитесь ссылкой https://ghalbol.com/connect/… или QR из «Пригласить» в GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin — товарный знак (Там, где техноло�
 linux_eyebrow	Рабочий стол
 linux_title	GhalBol для Linux
 linux_lead	Производственный пакет x86_64. Распакуйте архив, затем запустите ./install.sh (для пользователя, в ~/.local) или ./run.sh, чтобы попробовать на месте.
+android_title	GhalBol для Android
+android_lead	Для телефонов без Google Play. Откройте скачанный файл и разрешите установку, если Android спросит. При обновлении отсюда или из Google Play ваш аккаунт и чаты сохраняются.
 linux_download	Скачать пакет Linux
 invite_kicker	Приглашение
 invite_h1	Присоединиться в GhalBol

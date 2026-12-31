@@ -30,6 +30,7 @@ feat_id_title	זהות שבבעלות המכשיר
 feat_id_body	כל התקנה יוצרת זהות הצפנה מקומית. הזמנה ב-QR או בקישור — בלי מספר טלפון ובלי כניסה חברתית.
 cta_google_play	Google Play
 cta_linux_dl	הורדה ל-Linux
+cta_android_dl	הורדה ל-Android
 invite_eyebrow	GhalBol · הזמנות
 invite_band_title	סריקה אחת. חיבור כשאתם מקוונים.
 invite_step1	שתפו את הקישור https://ghalbol.com/connect/… או את ה-QR מתוך הזמנה ב-GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin הוא סימן המסחר (המקום שבו הטכנולו�
 linux_eyebrow	שולחן עבודה
 linux_title	GhalBol ל-Linux
 linux_lead	חבילת ייצור ל-x86_64. חלצו את הארכיון, ואז הריצו ./install.sh (למשתמש, אל ~/.local) או ./run.sh כדי לנסות במקום.
+android_title	GhalBol ל-Android
+android_lead	לטלפונים בלי Google Play. פתחו את הקובץ שהורד ואשרו את ההתקנה אם Android שואל. עדכונים מכאן או מ-Google Play שומרים על החשבון והצ'אטים שלכם.
 linux_download	הורדת חבילת Linux
 invite_kicker	הזמנה
 invite_h1	הצטרפות ב-GhalBol

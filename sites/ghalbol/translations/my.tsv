@@ -30,6 +30,7 @@ feat_id_title	စက်​ပိုင်​အထောက်အထား
 feat_id_body	တပ်​ဆင်​မှု​တိုင်း​က​ဒေသ​ဆိုင်ရာ​လျှို့ဝှက်​အထောက်အထား​ဖန်တီး. QR သို့မဟုတ်​လင့်​ဖြင့်​ဖိတ် — ဖုန်း​နံပါတ်​သို့မဟုတ်​လူမှု​ဝင်​ရောက်​မှု​မ​ရှိ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ဒေါင်း​လု​ဒ်
+cta_android_dl	Android ဒေါင်း​လု​ဒ်
 invite_eyebrow	GhalBol · ဖိတ်ကြား​ချက်
 invite_band_title	တစ်​ကြိမ်​စ​ကန်. အွ​န်​လိုင်း​ဖြစ်​လျှင်​ချိတ်.
 invite_step1	GhalBol ဖိတ်ကြား​ချက်​မှ​သင့် https://ghalbol.com/connect/… လင့်​သို့မဟုတ် QR ကို​မျှဝေ​ပါ.
@@ -50,6 +51,8 @@ names_body	Gotigin သည်​ကုန်​အမှတ်​တံဆိပ�
 linux_eyebrow	စားပွဲ
 linux_title	Linux အတွက် GhalBol
 linux_lead	x86_64 ထုတ်လုပ်​အထုပ်. မှတ်တမ်း​ကို​ဖြည်, ပြီး ./install.sh (အသုံးပြု​သူ​တစ်​ဦး, ~/.local ထဲ) သို့မဟုတ်​နေရာ​တွင်​စမ်း​ရန် ./run.sh ကို​မောင်း.
+android_title	Android အတွက် GhalBol
+android_lead	Google Play မရှိသောဖုန်းများအတွက်။ ဒေါင်းလုဒ်လုပ်ထားသောဖိုင်ကိုဖွင့်ပြီး Android ကမေးလျှင် ထည့်သွင်းခွင့်ပြုပါ။ ဤနေရာမှဖြစ်စေ Google Play မှဖြစ်စေ အပ်ဒိတ်လုပ်လျှင် သင့်အကောင့်နှင့် ချတ်များ ကျန်ရှိနေမည်။
 linux_download	Linux အထုပ်​ဒေါင်း​လု​ဒ်
 invite_kicker	ဖိတ်ကြား​ချက်
 invite_h1	GhalBol တွင်​ပါဝင်​ပါ

@@ -669,6 +669,7 @@ script_mod! {
                                         plat_android_title := CardTitle{ body: "Android" }
                                         plat_android_body := Body{ body: "Install GhalBol from Play. Verified App Links open invites straight into the app when possible." }
                                         cta_open_play := PrimaryBtn{ text: "Open Play Store" }
+                                        cta_android_dl := GhostBtn{ text: "Android download" }
                                     }
                                     plat_windows := Panel{
                                         plat_windows_title := CardTitle{ body: "Windows" }

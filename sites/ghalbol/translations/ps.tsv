@@ -30,6 +30,7 @@ feat_id_title	د وسیلې خپله پېژندنه
 feat_id_body	هر نصب یوه ځايي کوډیزه پېژندنه جوړوي. په QR یا لینک بلنه — د تلیفون شمېره یا ټولنیز ننوتل نشته.
 cta_google_play	Google Play
 cta_linux_dl	د Linux ښکته کول
+cta_android_dl	د Android ښکته کول
 invite_eyebrow	GhalBol · بلنې
 invite_band_title	یو ځل سکین کړئ. کله چې آنلاین شئ ونښلئ.
 invite_step1	خپل https://ghalbol.com/connect/… لینک یا QR د GhalBol په بلنه کې شریک کړئ.
@@ -50,6 +51,8 @@ names_body	Gotigin سوداګریزه نښه ده (چیرې چې ټکنالوژ�
 linux_eyebrow	ډیسکټاپ
 linux_title	د Linux لپاره GhalBol
 linux_lead	د x86_64 تولید بنډل. آرشیف وباسئ، بیا ./install.sh (هر کارن، ~/.local کې) یا ./run.sh چې په ځای یې وازمویئ.
+android_title	د Android لپاره GhalBol
+android_lead	د هغو تلیفونونو لپاره چې Google Play نه لري. ډاونلوډ شوې فایل پرانیزئ او که Android وپوښتي د نصبولو اجازه ورکړئ. له دې ځایه یا له Google Play څخه په تازه کولو ستاسو حساب او چټونه پاتې کېږي.
 linux_download	د Linux بنډل ښکته کړئ
 invite_kicker	بلنه
 invite_h1	پر GhalBol یوځای شئ

@@ -51,7 +51,7 @@ The app keeps data **locally** under your control, including:
 - **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
 - **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device**, encrypted, and in a copy only if you keep one (next section). They open with your app password. Text you wrote but did not send yet is kept the same way, on this device only, never in a copy. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
 - **Preferences** — such as your language and whether to hide your address.
-- **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and sent **only if you choose** to add it when you write to us.
+- **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory. It leaves the app **only if you choose** so, for example when you add it to what you write to us.
 - **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to send it to us, and it is deleted once you have done so.
 
 Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to GhalBol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers. If you choose that the app does not ask for the password on a device, your private key is also kept there, encrypted with a key held by the system’s own key store (Android Keystore, the Linux desktop’s key store, Windows data protection, or the Keychain of a Mac); it never leaves the device that way.
@@ -95,6 +95,7 @@ When you place a **voice or video call**:
 
 1. Signaling and media use **native connect** (direct on LAN when possible, otherwise the coord byte bridge).
 2. Media remains end-to-end encrypted on device. Coordination does not decrypt call content.
+3. If the call could not reach the other device, in versions of the app that can do it, your app leaves an encrypted note in the delivery mailbox, so that the other person sees a missed call later. It says that you called, when, and whether it was a video call. It waits for up to 30 days, like a message, and the server cannot read it.
 
 **Delivery and read receipts** for chat are decided by the **recipient’s device** and returned through the delivery path; the sender’s app updates ticks only when those signals arrive.
 
@@ -132,7 +133,7 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 ## Voice and video calls
 
-Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox. **Chat text** uses the delivery server.
+Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox; only an encrypted note about a call that could not reach the other device goes there. **Chat text** uses the delivery server.
 
 Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call, while "Live" is on or while a large file goes straight between your devices. Calls and files with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls and files between devices through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
 
@@ -188,7 +189,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com`, or `cp.cloudflare.com` if that does not answer, when a GhalBol host failed | Whether general HTTPS works; not used for ads |
 | **Google Play** or the **Microsoft Store** (if the app came from there) | At most every four hours while you use the app: is there a newer version for you? | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
-| **ghalbol.com** (Linux package, and the Mac’s download) | At most every four hours while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
+| **ghalbol.com** (Linux package, the Mac’s download, and an Android app that Google Play did not install) | At most every four hours while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
 | **Tor network** and the **Tor Project's** list of entrances (only while a network blocks our servers) | Another way to the **same** coord/delivery | The entrance sees your internet address and encrypted Tor traffic, not chat plaintext or where it goes |
 | **Cloudflare** or **Google** name service (only while a network blocks our servers) | The address of our servers, and whether connections that name them get through | Your internet address and the name of our servers |
 

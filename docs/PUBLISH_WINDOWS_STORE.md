@@ -108,7 +108,7 @@ The first submission cannot be automated, and only a person may accept the agree
 > - Change a message after sending it. Both of you can see the earlier versions
 > - Search in all your messages, on your computer only
 > - Dark look that follows Windows
-> - Notifications for messages and calls. Answer in the notification, or mute a chat
+> - Notifications for messages and calls. Choose their sounds, answer in the notification, or mute a chat
 > - Links open with a click, after showing you the full address
 > - Forward a message, and play voice notes at 1.5 or double speed
 > - Photos, voice notes and files. Large files go straight to the other device and continue after a break
@@ -122,6 +122,8 @@ The first submission cannot be automated, and only a person may accept the agree
 > - One-to-one chats only, no groups
 > - GhalBol starts when you sign in to Windows. Unlock it once, so that messages and calls reach you, or choose in Settings that this computer doesn't ask for the password. You can turn the start off in Windows Settings, Apps, Startup
 > - We can't reset your password, because we don't have it. Keep it safe
+
+**Privacy, from 1.4.0.** The app sends personal information: Yes. Privacy policy: https://ghalbol.com/privacy. "Write to us" adds what a person writes to us and, if they add it, the app log. Both go out only after a tap on Send. The policy must be online before the submission. The same facts as for Google Play: [DATA_SAFETY.md](DATA_SAFETY.md).
 
 **Restricted capability `runFullTrust`** (Submission options asks why):
 

@@ -4,7 +4,7 @@ Whoever loses a phone or removes the app gets the account and contacts back, and
 
 | Way | Where the copy is | How it comes back |
 | --- | --- | --- |
-| **Copy in your Google backup** (Android 9 and later) | Android's backup in the person's own Google account | By itself, when the app is installed again |
+| **Copy in your Google backup** (Android 9 and later, with Google Play services) | Android's backup in the person's own Google account | By itself, when the app is installed again |
 | **A file with a password** (every platform) | Where the person saves it | **Use my account file** on the first screen, on any device, with the password |
 | **A file without a password** (every platform) | Where the person saves it | The same button, with a new password. It holds only the private key and its algorithm, readable by anyone who has it ([IDENTITY.md](IDENTITY.md#a-file-without-a-password)) |
 

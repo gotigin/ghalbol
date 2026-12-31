@@ -30,6 +30,7 @@ feat_id_title	ডিভাইসনি নিজের পরিচয়
 feat_id_body	প্রতি ইনস্টল জাগানি ক্রিপ্টোগ্রাফিক পরিচয় গড়ে. QR নংগা লিঙ্কনি আমন্ত্রণ — ফোন নম্বর নংগা সামাজিক লগইন নংগা.
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
+cta_android_dl	Android ডাউনলোড
 invite_eyebrow	GhalBol · আমন্ত্রণ
 invite_band_title	একবার স্ক্যান খা. অনলাইন হলে জোড়.
 invite_step1	GhalBol নি আমন্ত্রণ থাং https://ghalbol.com/connect/… লিঙ্ক নংগা QR ভাগ খা.
@@ -50,6 +51,8 @@ names_body	Gotigin ট্রেডমার্ক (তেকনোলজি আ�
 linux_eyebrow	ডেস্কটপ
 linux_title	Linux লাগি GhalBol
 linux_lead	x86_64 উৎপাদন বান্ডিল. আর্কাইভ খুল ./install.sh (প্রতি ব্যবহারকারী, ~/.local ভিতরে) নংগা জাগাও চেষ্টা লাগি ./run.sh চালা.
+android_title	Android লাগি GhalBol
+android_lead	Google Play kwrwi phone rogni bagwi. Download khlaimani file no khulwidi, Android swngkhe install khlaina rwdi. Oro ni bai eba Google Play ni bai update khlaikhe nini account tei chat rog tongo.
 linux_download	Linux বান্ডিল ডাউনলোড খা
 invite_kicker	আমন্ত্রণ
 invite_h1	GhalBol ও জোড়

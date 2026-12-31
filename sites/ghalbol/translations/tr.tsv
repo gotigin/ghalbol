@@ -30,6 +30,7 @@ feat_id_title	Aygıtın kendi kimliği
 feat_id_body	Her kurulum yerel bir şifreleme kimliği oluşturur. QR veya bağlantıyla davet — telefon numarası ya da sosyal oturum yok.
 cta_google_play	Google Play
 cta_linux_dl	Linux indirmesi
+cta_android_dl	Android indirmesi
 invite_eyebrow	GhalBol · Davetler
 invite_band_title	Bir kez tarayın. Çevrimiçi olunca bağlanın.
 invite_step1	GhalBol içindeki Davet’ten https://ghalbol.com/connect/… bağlantınızı veya QR kodunu paylaşın.
@@ -50,6 +51,8 @@ names_body	Gotigin ticari markadır (Teknolojinin keşifle buluştuğu yer). GOT
 linux_eyebrow	Masaüstü
 linux_title	Linux için GhalBol
 linux_lead	x86_64 üretim paketi. Arşivi açın, sonra ./install.sh çalıştırın (kullanıcı başına, ~/.local içine) veya yerinde denemek için ./run.sh.
+android_title	Android için GhalBol
+android_lead	Google Play olmayan telefonlar için. İndirilen dosyayı açın ve Android sorarsa yüklemeye izin verin. Buradan veya Google Play'den yapılan güncellemelerde hesabınız ve sohbetleriniz kalır.
 linux_download	Linux paketini indir
 invite_kicker	Davet
 invite_h1	GhalBol’da katılın

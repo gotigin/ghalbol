@@ -30,6 +30,7 @@ feat_id_title	Түзмөккө таандык инсан
 feat_id_body	Ар бир орнотуу жергиликтүү криптографиялык инсан жаратат. QR же шилтеме менен чакырыңыз — телефон номерисиз жана социалдык кирүүсүз.
 cta_google_play	Google Play
 cta_linux_dl	Linux жүктөөсү
+cta_android_dl	Android жүктөөсү
 invite_eyebrow	GhalBol · Чакыруулар
 invite_band_title	Бир жолу скандаңыз. Тармакта болгондо кошулуңуз.
 invite_step1	GhalBol ичиндеги Чакыруудан https://ghalbol.com/connect/… шилтемесин же QR кодун бөлүшүңүз.
@@ -50,6 +51,8 @@ names_body	Gotigin — соода белгиси (Технология ачыл�
 linux_eyebrow	Иш тактасы
 linux_title	Linux үчүн GhalBol
 linux_lead	x86_64 өндүрүш топтому. Архивди ачып, ./install.sh (колдонуучуга, ~/.local ичине) же ордунда сыноо үчүн ./run.sh иштетиңиз.
+android_title	Android үчүн GhalBol
+android_lead	Google Play жок телефондор үчүн. Жүктөлгөн файлды ачып, Android сураса, орнотууга уруксат бериңиз. Бул жерден же Google Play'ден жаңыртканда аккаунтуңуз жана чаттарыңыз сакталат.
 linux_download	Linux топтомун жүктөө
 invite_kicker	Чакыруу
 invite_h1	GhalBolго кошулуу

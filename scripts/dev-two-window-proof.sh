@@ -5,7 +5,7 @@
 # and with --call, then hold a voice or video call with each other through the local servers, or
 # (switch) a voice call in which each side turns its camera on, off and on with the call screen's
 # camera button, or (unanswered) three calls that nobody takes: declined, not answered, and to an
-# app that is not running, or (nosound) a voice call that A makes without any sound device: one is
+# app that is not running, which is then started and must show the missed call, or (nosound) a voice call that A makes without any sound device: one is
 # connected during the call, taken away and connected again. With PROOF_APP_B_BIN=<path>, B runs
 # that (older) build, and with PROOF_APP_A_BIN=<path> A does.
 #
@@ -1853,6 +1853,27 @@ unanswered_drive() {
   if wait_text A 10 any Connecting >/dev/null; then result SAID_CONNECTING yes; else result SAID_CONNECTING no; fi
   shot A 20-connecting
   ends_with unreachable 75 "reached right now"
+  told_later
+}
+
+# The caller closes the app too, then the person called opens theirs: the call is there as missed.
+told_later() {
+  local i
+  for i in $(seq 1 20); do
+    grep -aq "missed call told" "$OUT/app-A.log" && break
+    sleep 0.5
+  done
+  stop_pid app-A
+  cp "$OUT/app-B.log" "$OUT/app-B-before.log"
+  start_app B
+  find_window B
+  fill_field B Password "${PASS[B]}" "the app password"
+  key B Return
+  if wait_text B 40 any "Missed voice call" >/dev/null; then result TOLD_shown yes; else result TOLD_shown no; fi
+  sleep 5
+  shot B 25-missed-while-away
+  # An older app at B takes the note without a word.
+  if [[ "$(grep -ac "missed while away: new=true" "$OUT/app-B.log")" == 1 ]]; then result TOLD_once yes; else result TOLD_once no; fi
 }
 
 # hears <side> <name>: the side's speaker plays the other side's tone in the next 4 seconds.
@@ -2135,10 +2156,12 @@ call_evidence() {
   [[ -n "$CALL" ]] || return 0
   if [[ "$CALL" == unanswered ]]; then
     local one ok=yes
-    for one in ENDED_declined ENDED_no_answer ENDED_unreachable CLOSED_declined CLOSED_no_answer CLOSED_unreachable SAID_RINGING SAID_CONNECTING; do
+    for one in ENDED_declined ENDED_no_answer ENDED_unreachable CLOSED_declined CLOSED_no_answer CLOSED_unreachable SAID_RINGING SAID_CONNECTING TOLD_shown TOLD_once; do
       log "$one: $(result_get "$one")"
       # An older app at B never says that it rings.
       [[ "$one" == SAID_RINGING && -n "${PROOF_APP_B_BIN:-}" ]] && continue
+      # Nor does one know the note about a call that it missed.
+      [[ "$one" == TOLD_* && -n "${PROOF_APP_B_BIN:-}" ]] && continue
       [[ "$(result_get "$one")" == yes ]] || ok=no
     done
     result CALL_OK "$ok"

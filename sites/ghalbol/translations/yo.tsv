@@ -30,6 +30,7 @@ feat_id_title	Ìdánimọ̀ tí ẹ̀rọ ní
 feat_id_body	Gbogbo ìfisí ń dá ìdánimọ̀ ìkọ̀kọ̀ agbègbè. Pe pẹ̀lú QR tàbí ìtọ́kasí — láìsí nọ́mbà fóònù àti láìsí wíwọlé àwùjọ.
 cta_google_play	Google Play
 cta_linux_dl	Ìgbàsílẹ̀ Linux
+cta_android_dl	Ìgbàsílẹ̀ Android
 invite_eyebrow	GhalBol · Àwọn ìpè
 invite_band_title	Ṣàwárí lẹ́ẹ̀kan. Sopọ̀ nígbà tí o bá wà lórí ayélujára.
 invite_step1	Pín ìtọ́kasí rẹ https://ghalbol.com/connect/… tàbí QR láti inú Ìpè nínú GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin ni àmì ìṣòwò (Ibí ìmọ̀ ẹ̀rọ tí pàdé ìwá
 linux_eyebrow	Tábìlì iṣẹ́
 linux_title	GhalBol fún Linux
 linux_lead	Pákéèjì iṣelọ́pọ̀ x86_64. Yọ àkójọpọ̀ kí o sì ṣe ./install.sh (fún olùlò kọ̀ọ̀kan, sínú ~/.local) tàbí ./run.sh láti gbìyànjú ní ibẹ̀.
+android_title	GhalBol fún Android
+android_lead	Fún àwọn fóònù tí kò ní Google Play. Ṣí fáìlì tí o gbà wálẹ̀, kí o sì gba ìfisórí láàyè bí Android bá béèrè. Àwọn ìmúdójúìwọ̀n láti ibí tàbí láti Google Play ń pa àkáǹtì àti ìjíròrò rẹ mọ́.
 linux_download	Gbà pákéèjì Linux sílẹ̀
 invite_kicker	Ìpè
 invite_h1	Darapọ̀ mọ́ GhalBol

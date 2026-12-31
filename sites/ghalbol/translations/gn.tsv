@@ -30,6 +30,7 @@ feat_id_title	Téra mba'e'oka mba'éva
 feat_id_body	Peteĩteĩ ñemoĩ omoheñói téra ñemi tendagua. Ehenói QR térã joaju rupive — ndaipóri papapy pumbyry térã jeike atyguasu.
 cta_google_play	Google Play
 cta_linux_dl	Linux ñemboguejy
+cta_android_dl	Android ñemboguejy
 invite_eyebrow	GhalBol · Ñehenói
 invite_band_title	Ema'ẽ peteĩ jey. Ejuaju reime jave ñandutípe.
 invite_step1	Emoherakuã nde joaju https://ghalbol.com/connect/… térã QR Ñehenóigui GhalBol-pe.
@@ -50,6 +51,8 @@ names_body	Gotigin ha'e terañemi (Moõpa tembiporu ojuajú ojejuhúvare). GOTIG
 linux_eyebrow	Mesa mba'apo
 linux_title	GhalBol Linux peg̃uarã
 linux_lead	Mbyaty apo x86_64. Eipe'a ñeñongatu ha ejapo ./install.sh (peteĩteĩ puruhárape, ~/.local ryepýpe) térã ./run.sh eha'ã hag̃ua upépe.
+android_title	GhalBol Android peg̃uarã
+android_lead	Umi telefono ndorekóiva Google Play-pe g̃uarã. Eipe'a pe marandurenda reguejyva'ekue ha emoneĩ ñemohenda Android oporandúrõ. Ñembopyahu ko'águi térã Google Play-gui oñongatu ne kuenta ha ne ñemongeta.
 linux_download	Emboguejy Linux mbyaty
 invite_kicker	Ñehenói
 invite_h1	Eike GhalBol-pe

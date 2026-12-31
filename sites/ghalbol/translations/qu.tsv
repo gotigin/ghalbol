@@ -30,6 +30,7 @@ feat_id_title	Llamk'anapaq kikin sut'i
 feat_id_body	Sapa churay kaylla pakasqa sut'ita paqarichin. QR icha t'inkiywan waqyay — mana teléfono yupay, mana ayllu yaykuy.
 cta_google_play	Google Play
 cta_linux_dl	Linux uraykachiy
+cta_android_dl	Android uraykachiy
 invite_eyebrow	GhalBol · Waqyaykuna
 invite_band_title	Huk kuti qhaway. Intirnitpi kaspa tinkukuy.
 invite_step1	https://ghalbol.com/connect/… t'inkiykita icha QR ta Waqyaymanta GhalBol ukhupi rakinakuy.
@@ -50,6 +51,8 @@ names_body	Gotigin rikch'am (Maypi llamk'ana tariywan tinkun). GOTIGIN SOFTWARE 
 linux_eyebrow	Mesa
 linux_title	Linuxpaq GhalBol
 linux_lead	x86_64 ruway q'ipi. Waqaychata kichay chaymanta ./install.sh (sapa llamk'aqpaq, ~/.local ukhupi) icha ./run.sh chaypi mallinaykipaq purichiy.
+android_title	Androidpaq GhalBol
+android_lead	Mana Google Play kaqniyuq telefonokunapaq. Uraykachisqa archivota kichay, Android tapuptinqa churayta saqiy. Kaymanta utaq Google Playmanta musuqyachiyqa cuentaykita rimanakuynikikunatapas waqaychan.
 linux_download	Linux q'ipita uraykachiy
 invite_kicker	Waqyay
 invite_h1	GhalBolman yaykuy

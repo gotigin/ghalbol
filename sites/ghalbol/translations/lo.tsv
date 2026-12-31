@@ -30,6 +30,7 @@ feat_id_title	ຕົວ​ຕົນ​ຂອງ​ອຸປະກອນ
 feat_id_body	ທຸກ​ການ​ຕິດຕັ້ງ​ສ້າງ​ຕົວ​ຕົນ​ລັບ​ໃນ​ທ້ອງຖິ່ນ. ເຊີນ​ດ້ວຍ QR ຫຼື​ລິ້ງ — ບໍ່ມີ​ເບີ​ໂທ​ຫຼື​ການເຂົ້າ​ສັງຄົມ.
 cta_google_play	Google Play
 cta_linux_dl	ດາວ​ໂຫຼດ Linux
+cta_android_dl	ດາວ​ໂຫຼດ Android
 invite_eyebrow	GhalBol · ຄຳ​ເຊີນ
 invite_band_title	ສະ​ແກນ​ຄັ້ງ​ດຽວ. ເຊື່ອມ​ເມື່ອ​ອອນ​ລາຍ.
 invite_step1	ແບ່ງປັນ​ລິ້ງ https://ghalbol.com/connect/… ຫຼື QR ຂອງ​ທ່ານ​ຈາກ​ຄຳ​ເຊີນ​ໃນ GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin ແມ່ນ​ເຄື່ອງໝາຍການຄ້າ 
 linux_eyebrow	ໂຕະ
 linux_title	GhalBol ສຳລັບ Linux
 linux_lead	ມັດ​ຜະລິດ x86_64. ແຕກ​ແຟ້ມ, ແລ້ວ​ແລ່ນ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້​ເຂົ້າ ~/.local) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.
+android_title	GhalBol ສຳລັບ Android
+android_lead	ສຳລັບໂທລະສັບທີ່ບໍ່ມີ Google Play. ເປີດໄຟລ໌ທີ່ດາວໂຫຼດແລ້ວ ແລະ ອະນຸຍາດໃຫ້ຕິດຕັ້ງຖ້າ Android ຖາມ. ການອັບເດດຈາກບ່ອນນີ້ ຫຼື ຈາກ Google Play ຍັງຮັກສາບັນຊີ ແລະ ແຊັດຂອງທ່ານໄວ້.
 linux_download	ດາວ​ໂຫຼດມັດ Linux
 invite_kicker	ຄຳ​ເຊີນ
 invite_h1	ເຂົ້າຮ່ວມ​ໃນ GhalBol
