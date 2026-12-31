@@ -5,6 +5,7 @@ use crate::envelope::ValidatedEnvelope;
 use crate::error::{DeliveryError, Result};
 use crate::policy::PolicyLimits;
 use rusqlite::{Connection, OptionalExtension, params};
+use std::collections::BTreeSet;
 use std::sync::{Arc, Mutex};
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -72,6 +73,7 @@ pub struct HealthMetrics {
     pub oldest_pending_age_secs: i64,
 }
 
+const DAY_MS: i64 = 24 * 3600 * 1000;
 /// Of one identity. An iPhone has two, for notices and for calls.
 const MAX_WAKE_ADDRESSES: i64 = 8;
 
@@ -765,6 +767,18 @@ impl MailboxStore {
         let mut conn = self.conn.lock().map_err(|_| {
             DeliveryError::Internal("store mutex poisoned".into())
         })?;
+        // Every iPhone sends its list with each connection, and it is nearly always the same one.
+        let (there, set_at_ms) = {
+            let mut stmt =
+                conn.prepare_cached("SELECT sender_wire, set_at_ms FROM wake_refused WHERE identity_wire = ?1")?;
+            let rows = stmt.query_map([identity_wire], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?;
+            let rows = rows.collect::<std::result::Result<Vec<_>, _>>()?;
+            let oldest = rows.iter().map(|(_, at)| *at).min().unwrap_or(i64::MAX);
+            (rows.into_iter().map(|(who, _)| who).collect::<BTreeSet<_>>(), oldest)
+        };
+        if there.iter().eq(senders.iter().collect::<BTreeSet<_>>()) && Self::now_ms() - DAY_MS < set_at_ms {
+            return Ok(());
+        }
         let tx = conn.transaction()?;
         tx.execute("DELETE FROM wake_refused WHERE identity_wire = ?1", [identity_wire])?;
         for sender in senders {
@@ -785,6 +799,17 @@ impl MailboxStore {
             "SELECT EXISTS (SELECT 1 FROM wake_refused WHERE identity_wire = ?1 AND sender_wire = ?2)",
         )?;
         Ok(stmt.query_row([identity_wire, sender_wire], |r| r.get(0))?)
+    }
+
+    /// Whether a message from one to the other is among those of the last weeks.
+    pub(crate) fn has_written_to(&self, sender_wire: &str, recipient_wire: &str) -> Result<bool> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let mut stmt = conn.prepare_cached(
+            "SELECT EXISTS (SELECT 1 FROM pending_messages WHERE sender_wire = ?1 AND recipient_wire = ?2)",
+        )?;
+        Ok(stmt.query_row([sender_wire, recipient_wire], |r| r.get(0))?)
     }
 
     /// Addresses, and with them who is not to wake that device.
@@ -1065,6 +1090,30 @@ mod tests {
         assert_eq!(store.purge_wake_addresses(std::time::Duration::from_secs(60)).unwrap(), 0);
         std::thread::sleep(std::time::Duration::from_millis(5));
         assert_eq!(store.purge_wake_addresses(std::time::Duration::ZERO).unwrap(), 8);
+    }
+
+    #[test]
+    fn the_same_list_of_refused_people_is_written_again_only_after_a_day() {
+        let store = MailboxStore::new(crate::db::open_memory().unwrap(), &DeliveryConfig::default());
+        let set_to = |ms: i64| {
+            store.conn.lock().unwrap().execute("UPDATE wake_refused SET set_at_ms = ?1", [ms]).unwrap();
+        };
+        let set_at = || -> i64 {
+            store.conn.lock().unwrap().query_row("SELECT max(set_at_ms) FROM wake_refused", [], |r| r.get(0)).unwrap()
+        };
+        let list = ["x".to_string(), "y".to_string()];
+        store.keep_wake_refused("me", &list).unwrap();
+        let an_hour_ago = MailboxStore::now_ms() - 3600 * 1000;
+        set_to(an_hour_ago);
+        store.keep_wake_refused("me", &["y".into(), "x".into()]).unwrap();
+        assert_eq!(set_at(), an_hour_ago);
+        set_to(an_hour_ago - DAY_MS);
+        store.keep_wake_refused("me", &list).unwrap();
+        assert!(set_at() > an_hour_ago);
+        store.keep_wake_refused("me", &list[..1]).unwrap();
+        assert!(store.wakes_not_for("me", "x").unwrap() && !store.wakes_not_for("me", "y").unwrap());
+        store.keep_wake_refused("me", &[]).unwrap();
+        assert!(!store.wakes_not_for("me", "x").unwrap());
     }
 
     #[test]

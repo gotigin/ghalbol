@@ -28,9 +28,11 @@ const MESSAGE_GAP: Duration = Duration::from_secs(15);
 const CALL_GAP: Duration = Duration::from_secs(4);
 /// The signals for one call. The caller's app asks for them for half a minute.
 const CALL_LASTS: Duration = Duration::from_secs(60);
-/// Calls of one person to another, and to everybody, that give signals within [`CALLS_WITHIN`].
-const CALLS_TO_ONE: usize = 4;
+/// Calls that ring an iPhone within [`CALLS_WITHIN`]: of one person to another, of one person to
+/// everybody, and to one person from all together whom they have not written to.
+const CALLS_TO_ONE: usize = 10;
 const CALLS_TO_ALL: usize = 40;
+const CALLS_OF_UNKNOWN: usize = 3;
 const CALLS_WITHIN: Duration = Duration::from_secs(600);
 /// How long the push service keeps a signal for a device that is off. A call is over by then.
 pub(crate) const MESSAGE_TTL_SECS: u64 = 24 * 3600;
@@ -56,27 +58,41 @@ pub(crate) struct Wake {
     calls: Mutex<Calls>,
 }
 
-/// By caller: whom they called lately, and when each call began.
+/// The calls to iPhones, which ring for each signal. An Android phone finds out in silence.
 #[derive(Default)]
-struct Calls(HashMap<String, Vec<(String, Instant)>>);
+struct Calls {
+    /// By caller: whom they called lately, and when each call began.
+    of: HashMap<String, Vec<(String, Instant)>>,
+    /// By the person called: when calls of unknown people began.
+    unknown: HashMap<String, Vec<Instant>>,
+}
 
 impl Calls {
     /// Whether this request of `caller` may give a signal.
-    fn allow(&mut self, caller: &str, callee: &str, now: Instant) -> bool {
-        if self.0.len() > 1024 {
-            self.0.retain(|_, calls| calls.iter().any(|(_, at)| now - *at < CALLS_WITHIN));
+    fn allow(&mut self, caller: &str, callee: &str, known: impl FnOnce() -> bool, now: Instant) -> bool {
+        if self.of.len() + self.unknown.len() > 1024 {
+            self.of.retain(|_, calls| calls.iter().any(|(_, at)| now - *at < CALLS_WITHIN));
+            self.unknown.retain(|_, calls| calls.iter().any(|at| now - *at < CALLS_WITHIN));
         }
-        let calls = self.0.entry(caller.to_string()).or_default();
+        let calls = self.of.entry(caller.to_string()).or_default();
         calls.retain(|(_, at)| now - *at < CALLS_WITHIN);
         let to_one = || calls.iter().filter(|(who, _)| who == callee);
         if to_one().any(|(_, at)| now - *at < CALL_LASTS) {
             return true;
         }
-        let allowed = to_one().count() < CALLS_TO_ONE && calls.len() < CALLS_TO_ALL;
-        if allowed {
-            calls.push((callee.to_string(), now));
+        if to_one().count() >= CALLS_TO_ONE || calls.len() >= CALLS_TO_ALL {
+            return false;
         }
-        allowed
+        if !known() {
+            let unknown = self.unknown.entry(callee.to_string()).or_default();
+            unknown.retain(|at| now - *at < CALLS_WITHIN);
+            if unknown.len() >= CALLS_OF_UNKNOWN {
+                return false;
+            }
+            unknown.push(now);
+        }
+        calls.push((callee.to_string(), now));
+        true
     }
 }
 
@@ -99,6 +115,7 @@ struct Due {
     to_show: bool,
     message: Option<Instant>,
     call: Option<Instant>,
+    call_apple: Option<Instant>,
 }
 
 impl Wake {
@@ -158,28 +175,33 @@ impl Wake {
 
     /// `caller` calls `callee`. There is no time to find out first whether the app runs.
     pub fn call(self: &Arc<Self>, store: &Arc<MailboxStore>, caller: &str, callee: &str) {
-        if !may_wake(store, caller, callee)
-            || !self.calls.lock().unwrap_or_else(|e| e.into_inner()).allow(caller, callee, Instant::now())
-        {
+        if !may_wake(store, caller, callee) {
             return;
         }
+        let Ok(addresses) = store.wake_addresses(callee) else { return };
+        let (apple, web): (Vec<_>, Vec<_>) = addresses.into_iter().partition(|a| a.starts_with(APPLE));
+        let known = || store.has_written_to(callee, caller).unwrap_or(true);
+        if !apple.is_empty()
+            && self.calls.lock().unwrap_or_else(|e| e.into_inner()).allow(caller, callee, known, Instant::now())
+            && is_due(&mut self.due().entry(callee.to_string()).or_default().call_apple)
         {
-            let mut due = self.due();
-            let mine = due.entry(callee.to_string()).or_default();
-            if mine.call.is_some_and(|at| at.elapsed() < CALL_GAP) {
-                return;
-            }
-            mine.call = Some(Instant::now());
+            self.signal_call(store, apple);
         }
-        let (wake, store, callee) = (Arc::clone(self), Arc::clone(store), callee.to_string());
-        tokio::spawn(async move { wake.signal(&store, &callee, What::Call).await });
+        if !web.is_empty() && is_due(&mut self.due().entry(callee.to_string()).or_default().call) {
+            self.signal_call(store, web);
+        }
+    }
+
+    fn signal_call(self: &Arc<Self>, store: &Arc<MailboxStore>, addresses: Vec<String>) {
+        let (wake, store) = (Arc::clone(self), Arc::clone(store));
+        tokio::spawn(async move { wake.signal_to(&store, addresses, What::Call).await });
     }
 
     fn due(&self) -> std::sync::MutexGuard<'_, HashMap<String, Due>> {
         let mut due = self.due.lock().unwrap_or_else(|e| e.into_inner());
         if due.len() > 1024 {
             let old = |at: Option<Instant>| at.is_none_or(|at| at.elapsed() > MESSAGE_GAP);
-            due.retain(|_, d| d.looking || !old(d.message) || !old(d.call));
+            due.retain(|_, d| d.looking || !old(d.message) || !old(d.call) || !old(d.call_apple));
         }
         due
     }
@@ -189,6 +211,10 @@ impl Wake {
             Ok(addresses) => addresses,
             Err(e) => return tracing::warn!(error = %e, "wake-up signal: addresses not read"),
         };
+        self.signal_to(store, addresses, what).await;
+    }
+
+    async fn signal_to(&self, store: &MailboxStore, addresses: Vec<String>, what: What) {
         for address in addresses {
             let answer = match (address.strip_prefix(APPLE), &self.apple, &self.web) {
                 (Some(address), Some(apple), _) => match apple.send(address, what).await {
@@ -212,6 +238,15 @@ impl Wake {
             }
         }
     }
+}
+
+/// Whether the last signal for a call is long enough ago. This one counts then.
+fn is_due(last: &mut Option<Instant>) -> bool {
+    let due = last.is_none_or(|at| at.elapsed() >= CALL_GAP);
+    if due {
+        *last = Some(Instant::now());
+    }
+    due
 }
 
 /// There is a device to wake, and its owner wants signals from `from`.
@@ -355,18 +390,33 @@ mod tests {
     }
 
     #[test]
-    fn a_call_gives_signals_for_a_minute_and_only_a_few_calls_do() {
+    fn a_call_rings_an_iphone_for_a_minute_and_not_every_call_does() {
         let start = Instant::now();
         let at = |s: u64| start + Duration::from_secs(s);
         let mut calls = Calls::default();
-        let mut allowed = |s: u64| calls.allow("me", "them", at(s));
-        let rung: Vec<u64> = (0..600).step_by(5).filter(|s| allowed(*s)).collect();
-        assert_eq!(rung.len(), 4 * 12);
-        assert_eq!(rung.last(), Some(&235));
-        assert!(allowed(601), "the first call is long ago");
-        assert!(calls.allow("another", "them", at(300)) && calls.allow("me", "another", at(300)));
-        let reached = (0..100).filter(|n| calls.allow("dialer", &n.to_string(), at(300))).count();
+        let rung: Vec<u64> = (0..60).step_by(5).filter(|s| calls.allow("me", "them", || true, at(*s))).collect();
+        assert_eq!(rung.len(), 12, "one call");
+        assert_eq!(calls.of["me"].len(), 1);
+        let mut soon = Calls::default();
+        soon.of.insert("me".into(), vec![("them".into(), start); CALLS_TO_ONE]);
+        assert!(!soon.allow("me", "them", || true, at(61)));
+        assert!(soon.allow("another", "them", || true, at(61)), "others still ring");
+        assert!(soon.allow("me", "them", || true, at(601)), "long ago");
+        let reached = (0..100).filter(|n| calls.allow("dialer", &n.to_string(), || true, at(0))).count();
         assert_eq!(reached, CALLS_TO_ALL);
+    }
+
+    #[test]
+    fn all_unknown_callers_share_a_few_calls() {
+        let start = Instant::now();
+        let at = |s: u64| start + Duration::from_secs(s);
+        let mut calls = Calls::default();
+        let rung = (0..50).filter(|n| calls.allow(&format!("new{n}"), "them", || false, at(*n))).count();
+        assert_eq!(rung, CALLS_OF_UNKNOWN);
+        assert!(calls.allow("new0", "them", || false, at(50)), "the same call goes on");
+        assert!(calls.allow("friend", "them", || true, at(50)));
+        assert!(calls.allow("new9", "others", || false, at(50)));
+        assert!(calls.allow("new9", "them", || false, at(603)), "long ago");
     }
 
     #[test]

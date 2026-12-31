@@ -413,7 +413,7 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 | `inbox.played` | Same scope as `inbox.ack`; replay after `played` does not re-notify |
 | `inbox.drop` | Same scope as `inbox.ack`, `state=queued`; never notifies |
 | `wake.set`, `wake.refuse` | Own identity only |
-| `wake.call` | Any signed-in identity; at most one signal per callee every 4 seconds, for a minute per call, for 4 calls to one person and 40 in all within 10 minutes; none if the callee refuses the caller |
+| `wake.call` | Any signed-in identity; at most one signal per callee every 4 seconds; none if the callee refuses the caller. iPhones: a minute per call, and within 10 minutes 10 calls to one person, 40 to everybody, 3 of all people together to whom the callee has not written |
 
 **Never** return another peer's quota, mailbox rows, or ciphertext to the wrong session.
 
