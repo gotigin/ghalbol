@@ -10,7 +10,7 @@
 use std::collections::BTreeMap;
 use std::net::{IpAddr, SocketAddr};
 use std::path::Path;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::{Duration, Instant};
 
@@ -21,7 +21,7 @@ use tor_rtcompat::tokio::TokioRustlsRuntime;
 use tor_rtcompat::{CompoundRuntime, SleepProvider};
 
 use super::entrances::{self, Disguise};
-use super::{mode, socks_door};
+use super::{mode, probe, socks_door};
 use crate::p2p::native_log;
 
 type Tokio = TokioRustlsRuntime;
@@ -44,10 +44,15 @@ const REST: Duration = Duration::from_secs(30);
 const LONGEST_REST: Duration = Duration::from_secs(8 * 60);
 /// Kept running this long after the last use.
 const KEPT: Duration = Duration::from_secs(5 * 60);
-/// So many failures of Tor itself in a row: its entrance is blocked by now.
-const LOST: u32 = 6;
+/// After so many connections in a row without any answer from the far end of Tor, it is asked whether
+/// it still leads anywhere: its entrance may be blocked by now, or belong to a network we have left.
+const DOUBTFUL: u32 = 2;
+const STILL_WORKS: Duration = Duration::from_secs(15);
+const STILL_WORKS_MEEK: Duration = Duration::from_secs(40);
 /// Our server itself did not answer so many times, asked from different places: it is down.
 const DOWN: u32 = 2;
+/// So many paths are tried for one connection when the last relay says that it did not get through.
+const PATHS_AT_ONCE: u32 = 3;
 const IS_DOWN: &str = "our server does not answer there either, so it is down";
 
 /// Arti's limits for the first answer of an entrance, 5 and 10 seconds, can't be set. The one of
@@ -89,7 +94,10 @@ static STATE: Mutex<State> = Mutex::new(State::Off);
 static ASKED: Mutex<BTreeMap<(String, u16), Instant>> = Mutex::new(BTreeMap::new());
 /// Starts in a row that failed on this network.
 static FAILED_STARTS: AtomicU32 = AtomicU32::new(0);
-static FAILURES: AtomicU32 = AtomicU32::new(0);
+/// Connections in a row that Tor left without an answer from the far end.
+static UNANSWERED: AtomicU32 = AtomicU32::new(0);
+/// The device came to another network after Tor was ready: its connections are probably gone.
+static MOVED: AtomicBool = AtomicBool::new(false);
 /// User name and password of the door.
 static KEY: LazyLock<(String, String)> = LazyLock::new(|| {
     let word = || format!("{:016x}{:016x}", OsRng.next_u64(), OsRng.next_u64());
@@ -147,8 +155,13 @@ fn rest(failed_starts: u32) -> Duration {
 pub(super) fn network_changed() {
     FAILED_STARTS.store(0, Ordering::Relaxed);
     let mut state = state();
-    if matches!(*state, State::Failed(..)) {
-        *state = State::Off;
+    match &*state {
+        State::Failed(..) => *state = State::Off,
+        State::Ready(..) => {
+            MOVED.store(true, Ordering::Relaxed);
+            UNANSWERED.store(DOUBTFUL, Ordering::Relaxed);
+        }
+        State::Off | State::Starting => {}
     }
 }
 
@@ -167,6 +180,11 @@ pub(super) fn look_up(host: &str) -> Vec<IpAddr> {
 }
 
 fn run(dir: &Path, goal: (String, u16)) {
+    while run_once(dir, &goal) {}
+}
+
+/// Whether Tor worked and has to look for another entrance, because somebody still needs it.
+fn run_once(dir: &Path, goal: &(String, u16)) -> bool {
     crate::rustls_init::ensure_rustls_crypto_provider();
     let began = Instant::now();
     let note = dir.join("entrance");
@@ -185,16 +203,17 @@ fn run(dir: &Path, goal: (String, u16)) {
                 break;
             }
         };
-        let got = runtime.block_on(start(dir, entrance, &goal));
-        let worked = got.is_ok();
+        let got = runtime.block_on(start(dir, entrance, goal));
+        let (worked, mut lost) = (got.is_ok(), false);
         match got {
             Ok((client, door)) => {
                 let secs = began.elapsed().as_secs();
                 native_log::info("reachability", format!("Tor is ready, {}, after {secs} s", name(entrance)));
                 let _ = std::fs::write(&note, name(entrance));
-                FAILURES.store(0, Ordering::Relaxed);
+                UNANSWERED.store(0, Ordering::Relaxed);
+                MOVED.store(false, Ordering::Relaxed);
                 FAILED_STARTS.store(0, Ordering::Relaxed);
-                *state() = State::Ready(door, client, runtime.handle().clone());
+                *state() = State::Ready(door, client.clone(), runtime.handle().clone());
                 // Whoever waited need not find out once more that the other ways are blocked.
                 for ((host, port), _) in std::mem::take(&mut *asked()) {
                     if mode::last_failure(&host).0.is_some() {
@@ -202,9 +221,18 @@ fn run(dir: &Path, goal: (String, u16)) {
                         super::usual_way::look_at_once(host, port);
                     }
                 }
+                // Those that came here by the door of the entrance before.
+                for (host, port, way) in mode::off_the_usual_way() {
+                    if matches!(way, mode::Way::Tor(old) if old != door) {
+                        mode::take(&host, port, mode::Way::Tor(door));
+                    }
+                }
                 crate::background::doubt_connections();
-                runtime.block_on(until_unused());
-                if FAILURES.load(Ordering::Relaxed) >= LOST {
+                lost = runtime.block_on(until_unused_or_lost(&client, still_works(entrance)));
+                // In another network the same entrance may well work, and perhaps nothing is blocked.
+                if lost && MOVED.swap(false, Ordering::Relaxed) {
+                    lost = mode::tor_in_use().is_some();
+                } else if lost {
                     let _ = std::fs::remove_file(&note);
                 }
                 *state() = State::Starting;
@@ -221,15 +249,19 @@ fn run(dir: &Path, goal: (String, u16)) {
             }
         }
         runtime.shutdown_timeout(Duration::from_secs(3));
+        if lost {
+            return true;
+        }
         if worked {
             *state() = State::Off;
-            return;
+            return false;
         }
     }
     let failed = FAILED_STARTS.fetch_add(1, Ordering::Relaxed) + 1;
     let pause = rest(failed).as_secs();
     native_log::warn("reachability", format!("Tor did not start: {last}; next try after {pause} s"));
     *state() = State::Failed(Instant::now(), last);
+    false
 }
 
 fn runtime() -> std::io::Result<tokio::runtime::Runtime> {
@@ -240,19 +272,48 @@ fn name(entrance: Option<Disguise>) -> &'static str {
     entrance.map_or("directly", Disguise::name)
 }
 
-async fn until_unused() {
+fn still_works(entrance: Option<Disguise>) -> Duration {
+    if entrance == Some(Disguise::Meek) { STILL_WORKS_MEEK } else { STILL_WORKS }
+}
+
+/// `true`: Tor is still needed, but its entrance no longer works: no neutral place answers through Tor,
+/// while one answers without it. Then it is neither our server nor this network.
+async fn until_unused_or_lost(client: &Client, patience: Duration) -> bool {
     let mut used = Instant::now();
     while used.elapsed() < KEPT {
-        tokio::time::sleep(Duration::from_secs(20)).await;
-        if FAILURES.load(Ordering::Relaxed) >= LOST {
-            native_log::info("reachability", "Tor's entrance does not work any more");
-            return;
+        tokio::time::sleep(Duration::from_secs(2)).await;
+        if UNANSWERED.load(Ordering::Relaxed) >= DOUBTFUL {
+            let moved = MOVED.load(Ordering::Relaxed);
+            if leads_somewhere(client, if moved { patience / 2 } else { patience }).await {
+                MOVED.store(false, Ordering::Relaxed);
+                UNANSWERED.store(0, Ordering::Relaxed);
+            } else if tokio::task::spawn_blocking(probe::general_internet_works).await.unwrap_or(false) {
+                native_log::info("reachability", "Tor's entrance does not work any more");
+                return true;
+            } else if !moved {
+                // This network does not work either.
+                UNANSWERED.store(0, Ordering::Relaxed);
+            }
         }
         if asked().values().any(|at| at.elapsed() < KEPT) || mode::tor_in_use().is_some() {
             used = Instant::now();
         }
     }
     native_log::info("reachability", "Tor is not needed any more");
+    false
+}
+
+/// Through Tor some neutral place answers.
+async fn leads_somewhere(client: &Client, patience: Duration) -> bool {
+    // Not on the paths that have just failed.
+    let fresh = client.isolated_client();
+    let answers = async |place| match tokio::time::timeout(patience, fresh.connect((place, 443))).await {
+        Ok(Ok(_)) => true,
+        Ok(Err(e)) => answered(e.kind()),
+        Err(_) => false,
+    };
+    let (one, two) = tokio::join!(answers(probe::NEUTRAL[0]), answers(probe::NEUTRAL[1]));
+    one || two
 }
 
 /// Tor, once it has reached `goal` through `entrance`.
@@ -271,31 +332,43 @@ async fn start(
     let patience = if entrance == Some(Disguise::Meek) { NO_PROGRESS_MEEK } else { NO_PROGRESS };
     bootstrap(&client, patience).await?;
     // With a list from last time that is no proof yet: nothing may have been asked.
-    let silent = AtomicU32::new(0);
+    let (silent, said) = (AtomicU32::new(0), AtomicU32::new(0));
     let proof = async {
-        let mut from = client.clone();
+        let (mut from, mut refused) = (client.clone(), 0);
         loop {
             match from.connect((goal.0.as_str(), goal.1)).await {
-                Ok(_) => return Ok(()),
+                Ok(_) => return true,
                 Err(e) if server_silent(e.kind()) => {
-                    silent.fetch_add(1, Ordering::Relaxed);
-                    if silent.load(Ordering::Relaxed) >= DOWN {
-                        return Err(IS_DOWN);
+                    said.fetch_add(u32::from(answered(e.kind())), Ordering::Relaxed);
+                    if silent.fetch_add(1, Ordering::Relaxed) + 1 >= DOWN {
+                        return false;
                     }
                     // The next question leaves Tor at another place.
                     from = client.isolated_client();
                 }
-                Err(e) if beyond_tor(e.kind()) => return Ok(()),
+                Err(e) if beyond_tor(e.kind()) => {
+                    // Perhaps only this last relay does not get through.
+                    refused += 1;
+                    if refused >= PATHS_AT_ONCE {
+                        return true;
+                    }
+                    from = client.isolated_client();
+                }
                 Err(_) => tokio::time::sleep(Duration::from_secs(1)).await,
             }
         }
     };
     let longest = if entrance == Some(Disguise::Meek) { WAY_THROUGH_MEEK } else { WAY_THROUGH };
-    match tokio::time::timeout(longest, proof).await {
-        Ok(answer) => answer?,
-        // Tor itself works.
-        Err(_) if silent.load(Ordering::Relaxed) > 0 => {}
-        Err(_) => return Err("no way through".into()),
+    let reached = tokio::time::timeout(longest, proof).await;
+    if reached != Ok(true) {
+        // Is it our server or Tor itself that says nothing?
+        let works = said.into_inner() > 0
+            || silent.into_inner() > 0 && leads_somewhere(&client, still_works(entrance)).await;
+        match reached {
+            _ if !works => return Err("no way through".into()),
+            Ok(_) => return Err(IS_DOWN.into()),
+            Err(_) => {}
+        }
     }
     let door = open_door(client.clone()).await.map_err(|e| e.to_string())?;
     Ok((client, door))
@@ -322,12 +395,21 @@ async fn bootstrap(client: &Client, patience: Duration) -> Result<(), String> {
     }
 }
 
-/// Tor did its part, and our server gave no answer.
+/// Tor seems to have done its part, and our server gave no answer.
 fn server_silent(kind: ErrorKind) -> bool {
     matches!(
         kind,
-        ErrorKind::RemoteConnectionRefused | ErrorKind::RemoteNetworkFailed | ErrorKind::RemoteNetworkTimeout
+        ErrorKind::RemoteConnectionRefused
+            | ErrorKind::RemoteNetworkFailed
+            | ErrorKind::RemoteNetworkTimeout
+            | ErrorKind::ExitTimeout
     )
+}
+
+/// The far end of Tor said something, if only that the place does not answer. The library also names
+/// [`ErrorKind::RemoteNetworkTimeout`] when nothing at all came back.
+fn answered(kind: ErrorKind) -> bool {
+    beyond_tor(kind) && kind != ErrorKind::RemoteNetworkTimeout
 }
 
 /// Tor did its part, the other end did not answer as hoped.
@@ -375,26 +457,53 @@ async fn config(dir: &Path, disguise: Option<Disguise>) -> Result<TorClientConfi
     config.build().map_err(|e| e.to_string())
 }
 
+/// Tor keeps a path for many minutes. When its last relay does not get through to our server, every
+/// further connection fails the same way, so the next one takes another path.
+struct Paths {
+    client: Client,
+    by_host: Mutex<BTreeMap<String, Client>>,
+}
+
+impl Paths {
+    async fn connect(&self, host: &str, port: u16) -> arti_client::Result<arti_client::DataStream> {
+        let by_host = || self.by_host.lock().unwrap_or_else(|e| e.into_inner());
+        let mut tried = 0;
+        loop {
+            let client = by_host().get(host).unwrap_or(&self.client).clone();
+            let got = client.connect((host, port)).await;
+            let Err(e) = &got else { return got };
+            by_host().insert(host.to_string(), self.client.isolated_client());
+            tried += 1;
+            if tried >= PATHS_AT_ONCE || !answered(e.kind()) {
+                return got;
+            }
+        }
+    }
+}
+
 async fn open_door(client: Client) -> std::io::Result<SocketAddr> {
     let (listener, addr) = socks_door::open().await?;
+    let paths = Arc::new(Paths { client, by_host: Mutex::default() });
     tokio::spawn(async move {
         while let Ok((tcp, _)) = listener.accept().await {
-            let client = client.clone();
+            let paths = paths.clone();
             tokio::spawn(async move {
                 let Ok(asked) = socks_door::hear(tcp).await else { return };
                 if asked.user != KEY.0.as_bytes() || asked.password != KEY.1.as_bytes() {
                     return asked.reject().await;
                 }
-                match client.connect((asked.host.as_str(), asked.port)).await {
+                match paths.connect(&asked.host, asked.port).await {
                     Ok(mut there) => {
-                        FAILURES.store(0, Ordering::Relaxed);
+                        UNANSWERED.store(0, Ordering::Relaxed);
                         if let Ok(mut here) = asked.accept().await {
                             let _ = tokio::io::copy_bidirectional(&mut here, &mut there).await;
                         }
                     }
                     Err(e) => {
-                        if !beyond_tor(e.kind()) {
-                            FAILURES.fetch_add(1, Ordering::Relaxed);
+                        if answered(e.kind()) {
+                            UNANSWERED.store(0, Ordering::Relaxed);
+                        } else {
+                            UNANSWERED.fetch_add(1, Ordering::Relaxed);
                         }
                         native_log::info("reachability", format!("Tor to {}:{}: {e}", asked.host, asked.port));
                         asked.reject().await;
@@ -414,6 +523,16 @@ mod tests {
     fn failed_starts_are_repeated_at_growing_distances() {
         let secs = [1, 2, 3, 4, 5, 6, 40].map(|failed| rest(failed).as_secs());
         assert_eq!(secs, [30, 60, 120, 240, 480, 480, 480]);
+    }
+
+    #[test]
+    fn silence_is_not_an_answer_from_the_far_end() {
+        for kind in [ErrorKind::RemoteNetworkTimeout, ErrorKind::TorNetworkTimeout] {
+            assert!(!answered(kind), "{kind:?}");
+        }
+        for kind in [ErrorKind::RemoteConnectionRefused, ErrorKind::ExitTimeout] {
+            assert!(answered(kind), "{kind:?}");
+        }
     }
 
     #[tokio::test]
