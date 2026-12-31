@@ -30,7 +30,7 @@ pub use unnamed::remember;
 pub(crate) use unnamed::tls_without_name;
 pub use ws::{Counted, dial_direct, dial_tor, dial_unnamed, upgrade, upgrade_unnamed};
 
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 use std::sync::Mutex;
 
 use classify::classify_direct_failure;
@@ -121,28 +121,66 @@ pub fn calls_take_tor() -> bool {
 /// Both devices wait longer when one of them takes Tor: the other one would otherwise replace a
 /// connection that only pauses, and could not be told about the new one during the pause.
 pub(crate) fn patience(usual: std::time::Duration) -> std::time::Duration {
-    if calls_take_tor() || peer_of_call_is_slow() { usual * 3 } else { usual }
+    peer_of_call().unwrap_or_default().patience(usual)
+}
+
+/// How quickly calls through the server get an answer on one side.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Pace {
+    #[default]
+    Usual,
+    /// Through Tor.
+    Slow,
+    /// Through Tor by its slowest entrance: answers may take more than ten seconds.
+    Slowest,
+}
+
+impl Pace {
+    pub fn of_calls() -> Self {
+        match calls_take_tor() {
+            true if tor::by_meek() => Self::Slowest,
+            true => Self::Slow,
+            false => Self::Usual,
+        }
+    }
+
+    /// [`patience`] with somebody whose pace is this one.
+    pub(crate) fn patience(self, usual: std::time::Duration) -> std::time::Duration {
+        match self.max(Self::of_calls()) {
+            Self::Usual => usual,
+            Self::Slow => usual * 3,
+            Self::Slowest => usual * 8,
+        }
+    }
 }
 
 /// The people whose present connection to us goes through Tor on their side.
-static SLOW_PEERS: Mutex<BTreeSet<String>> = Mutex::new(BTreeSet::new());
+static SLOW_PEERS: Mutex<BTreeMap<String, Pace>> = Mutex::new(BTreeMap::new());
 
 /// With every new connection to `peer`.
-pub(crate) fn note_peer(peer: &str, slow: bool) {
+pub(crate) fn note_peer(peer: &str, pace: Pace) {
     let mut peers = SLOW_PEERS.lock().unwrap_or_else(|e| e.into_inner());
-    if slow {
-        peers.insert(peer.to_string());
+    if pace > Pace::Usual {
+        peers.insert(peer.to_string(), pace);
     } else {
         peers.remove(peer);
     }
 }
 
-fn peer_of_call_is_slow() -> bool {
+/// The slowest pace of ours and of everybody who is connected.
+pub(crate) fn slowest_pace() -> Pace {
+    let peers = SLOW_PEERS.lock().unwrap_or_else(|e| e.into_inner()).values().max().copied();
+    peers.unwrap_or_default().max(Pace::of_calls())
+}
+
+fn peer_of_call() -> Option<Pace> {
     let peers = SLOW_PEERS.lock().unwrap_or_else(|e| e.into_inner()).clone();
-    !peers.is_empty()
-        && crate::p2p::call_active::snapshot()
-            .and_then(|call| crate::connect::types::session_peer_from_identity_wire(&call.peer_public_key_hex).ok())
-            .is_some_and(|peer| peers.contains(&peer))
+    if peers.is_empty() {
+        return None;
+    }
+    let call = crate::p2p::call_active::snapshot()?;
+    let peer = crate::connect::types::session_peer_from_identity_wire(&call.peer_public_key_hex).ok()?;
+    peers.get(&peer).copied()
 }
 
 /// The device is in another network, which may block other things or nothing.

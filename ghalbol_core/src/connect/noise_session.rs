@@ -7,6 +7,7 @@ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use x25519_dalek::{PublicKey, StaticSecret};
 
 use super::lan_knock::HandshakeKey;
+use crate::reachability::Pace;
 
 pub const NOISE_PATTERN: &str = "Noise_XX_25519_ChaChaPoly_BLAKE2s";
 /// After a knock (`lan_knock.rs`): only the two who share its key can run the handshake.
@@ -29,8 +30,8 @@ pub struct RemotePeer {
     /// Key for the inner layer of calls; `None` from an app that does not send one. Nobody on the
     /// way can take it out: it is in the encrypted handshake payload of the proven identity.
     pub transport_pk: Option<[u8; 32]>,
-    /// Their calls take Tor, see [`crate::reachability::patience`]. Older apps don't say it.
-    pub slow: bool,
+    /// See [`crate::reachability::patience`]. Older apps say nothing, or only that it is slow.
+    pub pace: Pace,
 }
 
 impl ConnectNoiseSession {
@@ -201,11 +202,13 @@ fn build_identity_proof(
     sign_bytes.extend_from_slice(hash);
     sign_bytes.extend_from_slice(static_pub.as_bytes());
     let sig = ident.sign_message(&sign_bytes)?;
+    let pace = Pace::of_calls();
     Ok(serde_json::json!({
         "identity_wire": wire,
         "sig_hex": hex::encode(sig),
         "transport_x25519_hex": hex::encode(transport_pk),
-        "slow": crate::reachability::calls_take_tor(),
+        "slow": pace > Pace::Usual,
+        "slowest": pace == Pace::Slowest,
     })
     .to_string())
 }
@@ -248,10 +251,16 @@ fn verify_remote_proof(
         )?),
         None => None,
     };
+    let says = |what: &str| v.get(what).and_then(|x| x.as_bool()) == Some(true);
+    let pace = match (says("slowest"), says("slow")) {
+        (true, _) => Pace::Slowest,
+        (false, true) => Pace::Slow,
+        (false, false) => Pace::Usual,
+    };
     Ok(RemotePeer {
         identity_wire: wire.to_string(),
         transport_pk,
-        slow: v.get("slow").and_then(|x| x.as_bool()) == Some(true),
+        pace,
     })
 }
 
