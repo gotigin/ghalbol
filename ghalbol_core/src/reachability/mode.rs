@@ -85,6 +85,9 @@ const APART: Duration = Duration::from_secs(10 * 60);
 /// One of our names works, another one on the same machine is silent for this long.
 const NEIGHBOUR: Duration = Duration::from_secs(20);
 
+/// A device in use reaches the call server more often than this.
+const LATELY: Duration = Duration::from_secs(2 * 60);
+
 /// When the usual way to each server worked last.
 static WORKED: Mutex<Option<HashMap<String, Instant>>> = Mutex::new(None);
 
@@ -156,6 +159,11 @@ pub(super) fn should_escalate(host: &str, class: FailureClass, internet_probe: O
 pub(super) fn out_of_reach_for_long(host: &str) -> bool {
     let neighbour = with_worked(|w| w.iter().filter(|(name, _)| neighbours(name, host)).map(|(_, at)| *at).max());
     with_hosts(|h| h.get(host).is_some_and(|h| h.out_of_reach_for_long(neighbour)))
+}
+
+/// Another server of ours was reached in the usual way in the last minutes.
+pub fn neighbour_works(host: &str) -> bool {
+    with_worked(|w| w.iter().any(|(name, at)| neighbours(name, host) && at.elapsed() < LATELY))
 }
 
 /// Two names of the same owner, such as `coord` and `delivery`.

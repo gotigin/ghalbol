@@ -56,7 +56,7 @@ When Tor is ready it asks our server too. No answer from two different places me
 
 ## Back to the usual way
 
-While a server is on way 2 or 3, `usual_way.rs` looks again after 2 minutes, then at growing distances up to 30 minutes, but not during a call through our server. If way 1 works, everything goes back to it. On Tor it also looks for a faster way 2. A change of network starts from way 1.
+While a server is on way 2 or 3, `usual_way.rs` looks again after 2 minutes, then at growing distances up to 30 minutes, but not during a call through our server. If way 1 works, everything goes back to it. On Tor it also looks for a faster way 2. A new mailbox connection doesn't wait for that: if the call server was reached on way 1 in the last 2 minutes, way 1 is tried 3 seconds after the other way, and the first one that opens is used. A change of network starts from way 1.
 
 ## New server addresses
 
