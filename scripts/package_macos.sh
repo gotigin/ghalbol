@@ -11,7 +11,8 @@
 # Signing: GHALBOL_MAC_SIGN names the certificate in the Keychain. Without it the app is signed
 # "ad hoc": it runs on the Mac that built it, and is not to be given to anybody.
 # GHALBOL_MAC_NOTARY names the profile that `xcrun notarytool store-credentials` made; the .dmg is
-# then checked by Apple, and the answer is attached to it.
+# then checked by Apple, and the answer is attached to it. GHALBOL_MAC_KEYCHAIN: the keychain file
+# that holds the profile, if it is not the usual one.
 #
 # Written for the bash 3.2 that macOS has.
 set -euo pipefail
@@ -102,7 +103,8 @@ if [[ -n "${GHALBOL_MAC_SIGN:-}" ]]; then
   codesign --sign "$GHALBOL_MAC_SIGN" --timestamp "$DMG"
 fi
 if [[ -n "${GHALBOL_MAC_NOTARY:-}" ]]; then
-  xcrun notarytool submit "$DMG" --keychain-profile "$GHALBOL_MAC_NOTARY" --wait
+  xcrun notarytool submit "$DMG" --keychain-profile "$GHALBOL_MAC_NOTARY" \
+    ${GHALBOL_MAC_KEYCHAIN:+--keychain "$GHALBOL_MAC_KEYCHAIN"} --wait
   xcrun stapler staple "$DMG"
 fi
 # For the website: installed copies compare their version with it (update_check.rs).

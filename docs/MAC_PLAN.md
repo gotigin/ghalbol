@@ -27,7 +27,7 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 **Next steps:**
 
 1. Try the version with the App Store's sandbox (`--store`) with `scripts/macos/check-app.sh`.
-2. Build the signed `.dmg` in the release run (`packages.yml`), once there is a certificate.
+2. The release run (`packages.yml`, a tag `v…`) signs the `.dmg`, has Apple check it, starts it and adds it to the draft release. It is written but never ran: it needs the environment `mac-release` in the repository's settings, open to tags `v*` only, with these secrets: `MAC_CERTIFICATE` (the "Developer ID Application" certificate with its key, a `.p12` file as base64), `MAC_CERTIFICATE_PASSWORD`, and for Apple's check a key from App Store Connect: `MAC_NOTARY_KEY` (text of the `.p8` file), `MAC_NOTARY_KEY_ID`, `MAC_NOTARY_ISSUER`. Without them the job ends at once and the rest of the release goes on. The files stay with the owner, never in the repository.
 3. Website, with the first Mac version: `/download/mac` and `/downloads/mac-version.txt`. The app already asks for the version there.
 4. With a signed app: hear the chosen message sound with a notice (`mac_message_sound`), also while Focus is on. Choosing sounds is part of `check-app.sh`.
 

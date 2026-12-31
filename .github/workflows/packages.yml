@@ -1,7 +1,7 @@
-# The files people install: .deb, .rpm, Arch package, Linux archive, and the MSIX for the Microsoft
-# Store. Each Linux package is installed on the systems it is meant for, and the app is started.
+# The files people install: .deb, .rpm, Arch package, Linux archive, the MSIX for the Microsoft Store,
+# and with a version tag the .dmg for the Mac. Each Linux package is installed on the systems it is meant for, and the app is started.
 #
-# Nothing is published. A tag "v1.2.3" puts the Linux files into a draft release, which a person
+# Nothing is published. A tag "v1.2.3" puts the Linux and Mac files into a draft release, which a person
 # publishes (docs/PUBLISH_LINUX.md).
 name: Packages
 
@@ -262,6 +262,75 @@ jobs:
         with:
           name: windows-check
           path: ${{ runner.temp }}/wack
+
+  # Signed for everybody and checked by Apple. Does nothing until the certificate is there, and holds
+  # nothing else up: GitHub has few Macs (docs/MAC_PLAN.md).
+  mac:
+    name: Mac package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-26
+    # Its secrets are given to runs of version tags only.
+    environment: mac-release
+    outputs:
+      made: ${{ steps.certificate.outputs.made }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Certificate
+        id: certificate
+        env:
+          MAC_CERTIFICATE: ${{ secrets.MAC_CERTIFICATE }}
+          MAC_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          MAC_NOTARY_KEY: ${{ secrets.MAC_NOTARY_KEY }}
+          MAC_NOTARY_KEY_ID: ${{ secrets.MAC_NOTARY_KEY_ID }}
+          MAC_NOTARY_ISSUER: ${{ secrets.MAC_NOTARY_ISSUER }}
+        run: |
+          if [[ -z "$MAC_CERTIFICATE" ]]; then
+            echo "::notice::No certificate yet: no Mac package"
+            exit 0
+          fi
+          ./scripts/macos/use-certificate.sh
+          echo "made=yes" >>"$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.certificate.outputs.made
+        with:
+          targets: x86_64-apple-darwin
+      - name: Build, sign, and have it checked by Apple
+        if: steps.certificate.outputs.made
+        run: ./scripts/package_macos.sh
+      - name: What a Mac says after a download, and start it
+        if: steps.certificate.outputs.made
+        run: |
+          xcrun stapler validate dist/ghalbol-macos.dmg
+          spctl --assess --type open --context context:primary-signature --verbose dist/ghalbol-macos.dmg
+          ./scripts/macos/check-dmg.sh dist/ghalbol-macos.dmg out
+          spctl --assess --type execute --verbose out/GhalBol.app
+      - uses: actions/upload-artifact@v4
+        if: steps.certificate.outputs.made
+        with:
+          name: mac
+          path: |
+            dist/ghalbol-macos.dmg
+            dist/mac-version.txt
+          if-no-files-found: error
+
+  mac-to-release:
+    name: Mac package into the draft release
+    needs: [mac, draft-release]
+    if: needs.mac.outputs.made
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: mac
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern SHA256SUMS
+          sha256sum ghalbol-macos.dmg >>SHA256SUMS
+          gh release upload "$GITHUB_REF_NAME" --clobber ghalbol-macos.dmg SHA256SUMS
 
   draft-release:
     name: Draft release
