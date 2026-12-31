@@ -517,6 +517,11 @@ forwarded	Persiųsta
 send_to	Siųsti kam…
 go_on	Toliau
 text_sent	Išsiųsta
+sound_ringtone	Skambėjimo melodija
+sound_message	Žinutės garsas
+sound_usual	Įprastas šio įrenginio garsas
+sound_none	Be garso
+msg_sound_not_playable	Šio garso paleisti negalima.
 write_us	Parašykite mums
 write_body	Problema, idėja ar skundas? Skaitome viską. Nematome, kas jūs esate. Jei norite atsakymo, parašykite, kaip su jumis susisiekti.
 write_log_about	Rodo, ką programėlė pastaruoju metu darė. Joje nėra žinučių, vardų, raktų ar adresų.

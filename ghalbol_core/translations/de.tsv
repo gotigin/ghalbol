@@ -517,6 +517,11 @@ forwarded	Weitergeleitet
 send_to	Senden an …
 go_on	Weiter
 text_sent	Gesendet
+sound_ringtone	Klingelton
+sound_message	Nachrichtenton
+sound_usual	Üblicher Ton dieses Geräts
+sound_none	Kein Ton
+msg_sound_not_playable	Dieser Ton kann nicht abgespielt werden.
 write_us	Schreiben Sie uns
 write_body	Ein Problem, eine Idee oder eine Beschwerde? Wir lesen alles. Wir sehen nicht, wer Sie sind. Wenn Sie eine Antwort möchten, schreiben Sie, wie wir Sie erreichen.
 write_log_about	Es zeigt, was die App zuletzt getan hat. Es enthält keine Nachrichten, Namen, Schlüssel oder Adressen.

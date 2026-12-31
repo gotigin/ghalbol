@@ -539,6 +539,11 @@ forwarded	Nampitaina
 send_to	Handefa any amin’i…
 go_on	Manaraka
 text_sent	Lasa
+sound_ringtone	Feon'antso
+sound_message	Feon'ny hafatra
+sound_usual	Feo mahazatra amin'ity fitaovana ity
+sound_none	Tsy misy feo
+msg_sound_not_playable	Tsy azo alefa ity feo ity.
 write_us	Manorata aminay
 write_body	Olana, hevitra na fitarainana? Vakinay daholo. Tsy hitanay hoe iza ianao. Raha mila valiny ianao, soraty ny fomba ahafahanay mifandray aminao.
 write_log_about	Asehony izay nataon'ny app vao haingana. Tsy misy hafatra, anarana, lakile na adiresy ao.

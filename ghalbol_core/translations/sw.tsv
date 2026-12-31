@@ -539,6 +539,11 @@ forwarded	Imesambazwa
 send_to	Tuma kwa…
 go_on	Endelea
 text_sent	Imetumwa
+sound_ringtone	Mlio wa simu
+sound_message	Sauti ya ujumbe
+sound_usual	Sauti ya kawaida ya kifaa hiki
+sound_none	Bila sauti
+msg_sound_not_playable	Sauti hii haiwezi kuchezwa.
 write_us	Tuandikie
 write_body	Tatizo, wazo au lalamiko? Tunasoma kila kitu. Hatuoni wewe ni nani. Ukitaka jibu, andika jinsi tunavyoweza kukufikia.
 write_log_about	Inaonyesha programu ilifanya nini hivi karibuni. Haina ujumbe, majina, funguo wala anwani.

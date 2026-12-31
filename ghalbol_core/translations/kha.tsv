@@ -539,6 +539,11 @@ forwarded	La phah shakhmat
 send_to	Phah sha…
 go_on	Bud
 text_sent	La phah
+sound_ringtone	Ringtone
+sound_message	Ka sur jingthoh
+sound_usual	Ka sur kaba ju pyndonkam kane ka device
+sound_none	Ym don sur
+msg_sound_not_playable	Kane ka sur kam lah ban tem.
 write_us	Thoh sha ngi
 write_body	Ka jingeh, ka jingmut ne ka jingujor? Ngi pule ia baroh. Ngim iohi phi dei uno. Lada phi kwah jubab, thoh kumno ngin ïakren bad phi.
 write_log_about	Ka pyni aiu ka app ka la leh hadien kine. Ym don jingthoh, kyrteng, kunji ne address hapoh.

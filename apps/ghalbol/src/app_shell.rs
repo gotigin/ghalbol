@@ -1696,6 +1696,7 @@ impl App {
             mod.state.sheet_body = #(body)
             mod.state.languages = []
             mod.state.asks = []
+            mod.state.sounds = []
             mod.state.people = []
             mod.state.people_action = ""
             ui.sheet_action.set_text(#(action))
@@ -1882,6 +1883,7 @@ impl App {
                 &i18n::phrase(&lang, "show_key"),
             ),
             "copies" | "copies_kept" => self.open_copies_page(cx, page),
+            page if crate::app_sounds::of_page(page).is_some() => self.show_sounds(cx, page),
             page if page.starts_with("contacts_") => self.open_contacts_file_page(cx, page),
             "background" => self.show_background_sheet(cx),
             "allow" => self.show_allow_sheet(cx),
@@ -2189,6 +2191,12 @@ impl App {
             }
             Answer::SaveTo(_, uri) => self.save_file_to(cx, &uri),
             Answer::Picked(id, uri) if id == android_pick::CONTACTS_FILE => self.use_contacts_file(cx, &uri),
+            Answer::Picked(id, uri) if id == android_pick::RINGTONE => {
+                self.use_sound_file(cx, crate::app_sounds::RINGTONE, &uri);
+            }
+            Answer::Picked(id, uri) if id == android_pick::MESSAGE_SOUND => {
+                self.use_sound_file(cx, crate::app_sounds::MESSAGE, &uri);
+            }
             Answer::Picked(id, uri) if id == android_pick::QR_PICTURE => {
                 self.join_from_qr_picture(cx, &uri);
             }

@@ -539,6 +539,11 @@ forwarded	Birbidalita
 send_to	Bidali honi…
 go_on	Hurrengoa
 text_sent	Bidalita
+sound_ringtone	Dei-tonua
+sound_message	Mezuen soinua
+sound_usual	Gailu honen ohiko soinua
+sound_none	Soinurik ez
+msg_sound_not_playable	Ezin da soinu hau erreproduzitu.
 write_us	Idatzi iezaguzu
 write_body	Arazo, ideia edo kexaren bat? Dena irakurtzen dugu. Ez dugu ikusten nor zaren. Erantzuna nahi baduzu, idatzi nola jarri gaitezkeen zurekin harremanetan.
 write_log_about	Aplikazioak azkenaldian egin duena erakusten du. Ez du mezurik, izenik, gakorik edo helbiderik.

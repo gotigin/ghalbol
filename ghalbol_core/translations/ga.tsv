@@ -517,6 +517,11 @@ forwarded	Curtha ar aghaidh
 send_to	Seol chuig…
 go_on	Ar aghaidh
 text_sent	Seolta
+sound_ringtone	Ton buailte
+sound_message	Fuaim teachtaireachta
+sound_usual	Gnáthfhuaim an ghléis seo
+sound_none	Gan fuaim
+msg_sound_not_playable	Ní féidir an fhuaim seo a sheinm.
 write_us	Scríobh chugainn
 write_body	Fadhb, smaoineamh nó gearán? Léimid gach rud. Ní fheicimid cé thú féin. Más mian leat freagra, scríobh conas is féidir linn teagmháil a dhéanamh leat.
 write_log_about	Taispeánann sé cad a rinne an aip le déanaí. Níl teachtaireachtaí, ainmneacha, eochracha ná seoltaí ann.

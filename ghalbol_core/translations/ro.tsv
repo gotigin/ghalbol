@@ -517,6 +517,11 @@ forwarded	Redirecționat
 send_to	Trimite către…
 go_on	Înainte
 text_sent	Trimis
+sound_ringtone	Ton de apel
+sound_message	Sunet pentru mesaje
+sound_usual	Sunetul obișnuit al dispozitivului
+sound_none	Fără sunet
+msg_sound_not_playable	Acest sunet nu poate fi redat.
 write_us	Scrieți-ne
 write_body	O problemă, o idee sau o plângere? Citim tot. Nu vedem cine sunteți. Dacă doriți un răspuns, scrieți cum vă putem contacta.
 write_log_about	Arată ce a făcut aplicația în ultimul timp. Nu conține mesaje, nume, chei sau adrese.

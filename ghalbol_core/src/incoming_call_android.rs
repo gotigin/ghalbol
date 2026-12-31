@@ -23,6 +23,7 @@ mod imp {
     const REPLY: &str = "GhalbolReply";
     /// What a tap opens, in `GhalbolChatNotices.java`.
     const CHAT_NOTICES: &str = "GhalbolChatNotices";
+    const SOUNDS: &str = "GhalbolSounds";
     const WAKE: &str = "GhalbolWake";
     const CLOSED_CALL: &str = "GhalbolClosedCall";
     const INSTALL_LINK: &str = "GhalbolInstallLink";
@@ -342,6 +343,75 @@ mod imp {
         with_context(|env, context| {
             let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(&page, jni_str!("stopRinging"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    /// The choice of ringtone and message sound: `GhalbolSounds.java`.
+    fn sounds_text(method: &str, call: bool) -> Result<String, String> {
+        let mut text = String::new();
+        with_context(|env, context| {
+            let sounds = app_class(env, context, SOUNDS)?;
+            let method = jni::strings::JNIString::from(method);
+            let found = env
+                .call_static_method(
+                    &sounds,
+                    &method,
+                    jni_sig!("(Landroid/content/Context;Z)Ljava/lang/String;"),
+                    &[JValue::Object(context), JValue::Bool(call)],
+                )?
+                .l()?;
+            text = jni::objects::JString::cast_local(env, found)?.try_to_string(env)?;
+            Ok(())
+        })?;
+        Ok(text)
+    }
+
+    pub fn sounds(call: bool) -> Result<String, String> {
+        sounds_text("list", call)
+    }
+
+    pub fn sound_now(call: bool) -> Result<String, String> {
+        sounds_text("current", call)
+    }
+
+    /// False: it can't be played.
+    pub fn choose_sound(call: bool, id: &str, name: &str) -> Result<bool, String> {
+        let mut done = false;
+        with_context(|env, context| {
+            let sounds = app_class(env, context, SOUNDS)?;
+            let (id, name) = (env.new_string(id)?, env.new_string(name)?);
+            done = env
+                .call_static_method(
+                    &sounds,
+                    jni_str!("choose"),
+                    jni_sig!("(Landroid/content/Context;ZLjava/lang/String;Ljava/lang/String;)Z"),
+                    &[JValue::Object(context), JValue::Bool(call), JValue::Object(&id), JValue::Object(&name)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(done)
+    }
+
+    pub fn play_sound(call: bool, id: &str) -> Result<(), String> {
+        with_context(|env, context| {
+            let sounds = app_class(env, context, SOUNDS)?;
+            let id = env.new_string(id)?;
+            env.call_static_method(
+                &sounds,
+                jni_str!("play"),
+                jni_sig!("(Landroid/content/Context;ZLjava/lang/String;)V"),
+                &[JValue::Object(context), JValue::Bool(call), JValue::Object(&id)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn stop_sound() -> Result<(), String> {
+        with_context(|env, context| {
+            let sounds = app_class(env, context, SOUNDS)?;
+            env.call_static_method(&sounds, jni_str!("stopPlaying"), jni_sig!("()V"), &[])?;
             Ok(())
         })
     }
@@ -1538,6 +1608,9 @@ pub(crate) use imp::device_key;
 
 #[cfg(target_os = "android")]
 pub(crate) use imp::speak;
+
+#[cfg(target_os = "android")]
+pub(crate) use imp::{choose_sound, play_sound, sound_now, sounds, stop_sound};
 
 /// See `GhalbolBattery.java`.
 #[cfg(target_os = "android")]

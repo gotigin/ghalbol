@@ -84,7 +84,8 @@ impl App {
         let nobody = self.page == crate::app_forward::PAGE && !self.forward.as_ref().is_some_and(|f| f.has_people());
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
         let key_is_there = self.page == "key" && self.key_shown;
-        let shown = room && !is_list && !nobody && !key_is_there && !self.letter_is_sent();
+        let no_files = crate::app_sounds::of_page(&self.page).is_some_and(|what| !ghalbol_core::sounds::takes_files(what));
+        let shown = room && !no_files && !is_list && !nobody && !key_is_there && !self.letter_is_sent();
         let stop = takes_away(&self.page);
         self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, shown && !stop);
         self.ui.widget(cx, ids!(sheet_stop)).set_visible(cx, shown && stop);

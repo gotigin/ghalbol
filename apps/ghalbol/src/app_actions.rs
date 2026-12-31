@@ -430,6 +430,12 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(logout_button)).clicked(actions) {
             self.open_page(cx, "log_out");
         }
+        if self.ui.button(cx, ids!(ringtone_button)).clicked(actions) {
+            self.open_page(cx, crate::app_sounds::RINGTONE);
+        }
+        if self.ui.button(cx, ids!(message_sound_button)).clicked(actions) {
+            self.open_page(cx, crate::app_sounds::MESSAGE);
+        }
         if self.ui.button(cx, ids!(language_button)).clicked(actions) {
             self.open_languages(cx);
         }

@@ -517,6 +517,11 @@ forwarded	Dimajukan
 send_to	Hantar kepada…
 go_on	Seterusnya
 text_sent	Dihantar
+sound_ringtone	Nada dering
+sound_message	Bunyi mesej
+sound_usual	Bunyi biasa peranti ini
+sound_none	Tiada bunyi
+msg_sound_not_playable	Bunyi ini tidak dapat dimainkan.
 write_us	Tulis kepada kami
 write_body	Ada masalah, idea atau aduan? Kami membaca semuanya. Kami tidak nampak siapa anda. Jika mahukan jawapan, tulis cara kami boleh menghubungi anda.
 write_log_about	Ia menunjukkan apa yang dilakukan aplikasi baru-baru ini. Tiada mesej, nama, kunci atau alamat di dalamnya.

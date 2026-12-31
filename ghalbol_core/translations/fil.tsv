@@ -517,6 +517,11 @@ forwarded	Naipasa na
 send_to	Ipadala kay…
 go_on	Susunod
 text_sent	Naipadala na
+sound_ringtone	Ringtone
+sound_message	Tunog ng mensahe
+sound_usual	Karaniwang tunog ng device na ito
+sound_none	Walang tunog
+msg_sound_not_playable	Hindi mapatugtog ang tunog na ito.
 write_us	Sumulat sa amin
 write_body	Problema, ideya o reklamo? Binabasa namin ang lahat. Hindi namin nakikita kung sino ka. Kung gusto mo ng sagot, isulat kung paano ka namin makokontak.
 write_log_about	Ipinapakita nito ang ginawa ng app kamakailan. Wala itong mensahe, pangalan, susi o address.

@@ -131,6 +131,10 @@ mod linux_notice;
 mod one_copy;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 mod call_tones;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+mod desktop_sounds;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+pub mod sounds;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 mod desktop_notice;
 #[cfg(target_os = "windows")]

@@ -146,11 +146,17 @@ public final class GhalbolCallActivity extends Activity {
                         .build();
         AudioManager audio = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         try {
-            Uri uri =
-                    RingtoneManager.getActualDefaultRingtoneUri(
-                            context, RingtoneManager.TYPE_RINGTONE);
-            // No sound chosen in the phone's settings: null, and it only vibrates.
-            sRingtone = uri == null ? null : RingtoneManager.getRingtone(context, uri);
+            Uri uri = GhalbolSounds.chosen(context, true);
+            boolean silent = uri == null;
+            sRingtone = silent ? null : RingtoneManager.getRingtone(context, uri);
+            if (!silent
+                    && (sRingtone == null || Settings.System.DEFAULT_RINGTONE_URI.equals(uri))) {
+                uri =
+                        RingtoneManager.getActualDefaultRingtoneUri(
+                                context, RingtoneManager.TYPE_RINGTONE);
+                // No sound chosen in the phone's settings: null, and it only vibrates.
+                sRingtone = uri == null ? null : RingtoneManager.getRingtone(context, uri);
+            }
             if (sRingtone != null) {
                 sRingtone.setAudioAttributes(use);
             }

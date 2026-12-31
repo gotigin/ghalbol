@@ -539,6 +539,11 @@ forwarded	Uzatildi
 send_to	Kimga yuborish…
 go_on	Keyingi
 text_sent	Yuborildi
+sound_ringtone	Jiringlash ohangi
+sound_message	Xabar ovozi
+sound_usual	Bu qurilmaning odatiy ovozi
+sound_none	Ovozsiz
+msg_sound_not_playable	Bu ovozni ijro etib bo‘lmaydi.
 write_us	Bizga yozing
 write_body	Muammo, fikr yoki shikoyat bormi? Hammasini o‘qiymiz. Kimligingizni ko‘rmaymiz. Javob kerak bo‘lsa, siz bilan qanday bog‘lanishni yozing.
 write_log_about	Ilova yaqinda nima qilganini ko‘rsatadi. Unda xabarlar, ismlar, kalitlar yoki manzillar yo‘q.

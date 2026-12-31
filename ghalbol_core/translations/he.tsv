@@ -539,6 +539,11 @@ forwarded	הועבר
 send_to	שליחה אל…
 go_on	הבא
 text_sent	נשלח
+sound_ringtone	רינגטון
+sound_message	צליל הודעה
+sound_usual	הצליל הרגיל של המכשיר
+sound_none	ללא צליל
+msg_sound_not_playable	אי אפשר להשמיע את הצליל הזה.
 write_us	כתבו לנו
 write_body	בעיה, רעיון או תלונה? אנחנו קוראים הכול. איננו רואים מי אתם. אם תרצו תשובה, כתבו איך אפשר להשיג אתכם.
 write_log_about	מראה מה האפליקציה עשתה לאחרונה. אין בו הודעות, שמות, מפתחות או כתובות.

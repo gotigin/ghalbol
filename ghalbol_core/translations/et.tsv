@@ -517,6 +517,11 @@ forwarded	Edastatud
 send_to	Saada kellele…
 go_on	Edasi
 text_sent	Saadetud
+sound_ringtone	Helin
+sound_message	Sõnumi heli
+sound_usual	Selle seadme tavaline heli
+sound_none	Heli puudub
+msg_sound_not_playable	Seda heli ei saa esitada.
 write_us	Kirjutage meile
 write_body	Probleem, idee või kaebus? Loeme kõike. Me ei näe, kes te olete. Kui soovite vastust, kirjutage, kuidas teiega ühendust saada.
 write_log_about	See näitab, mida rakendus viimati tegi. Selles pole sõnumeid, nimesid, võtmeid ega aadresse.

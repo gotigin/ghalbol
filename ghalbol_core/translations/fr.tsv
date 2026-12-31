@@ -539,6 +539,11 @@ forwarded	Transféré
 send_to	Envoyer à…
 go_on	Suivant
 text_sent	Envoyé
+sound_ringtone	Sonnerie
+sound_message	Son des messages
+sound_usual	Son habituel de cet appareil
+sound_none	Aucun son
+msg_sound_not_playable	Ce son ne peut pas être lu.
 write_us	Écrivez-nous
 write_body	Un problème, une idée ou une plainte ? Nous lisons tout. Nous ne voyons pas qui vous êtes. Si vous voulez une réponse, écrivez comment vous joindre.
 write_log_about	Il montre ce que l'application a fait récemment. Il ne contient ni messages, ni noms, ni clés, ni adresses.

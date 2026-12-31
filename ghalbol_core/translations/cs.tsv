@@ -539,6 +539,11 @@ forwarded	Přeposláno
 send_to	Odeslat komu…
 go_on	Další
 text_sent	Odesláno
+sound_ringtone	Vyzvánění
+sound_message	Zvuk zprávy
+sound_usual	Obvyklý zvuk tohoto zařízení
+sound_none	Bez zvuku
+msg_sound_not_playable	Tento zvuk nelze přehrát.
 write_us	Napište nám
 write_body	Problém, nápad nebo stížnost? Čteme všechno. Nevidíme, kdo jste. Pokud chcete odpověď, napište, jak vás můžeme kontaktovat.
 write_log_about	Ukazuje, co aplikace v poslední době dělala. Neobsahuje zprávy, jména, klíče ani adresy.

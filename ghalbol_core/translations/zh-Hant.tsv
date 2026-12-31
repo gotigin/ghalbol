@@ -539,6 +539,11 @@ forwarded	已轉寄
 send_to	傳送給…
 go_on	下一步
 text_sent	已傳送
+sound_ringtone	鈴聲
+sound_message	訊息音效
+sound_usual	此裝置的一般音效
+sound_none	無聲
+msg_sound_not_playable	無法播放此音效。
 write_us	寫信給我們
 write_body	有問題、想法或投訴嗎？我們會閱讀所有內容。我們看不到你是誰。如果想得到回覆，請寫下聯絡方式。
 write_log_about	它顯示應用程式最近做了什麼。不含訊息、姓名、金鑰或位址。
