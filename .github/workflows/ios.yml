@@ -19,8 +19,9 @@ on:
     paths: *paths
 
 concurrency:
+  # A test takes long: the next one waits for it, and only the newest one waits.
   group: ios-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read

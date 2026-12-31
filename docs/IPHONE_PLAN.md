@@ -34,7 +34,7 @@ All fields share one view of iOS, which reports its whole text after each letter
 
 **Starting a test on GitHub's Macs**
 
-- A push to the pull request starts `.github/workflows/ios.yml`, and cancels a run that is still going. To repeat a run without a change: "Re-run failed jobs" on its page.
+- A push to the pull request starts `.github/workflows/ios.yml`. A run that is still going is finished first. To repeat a run without a change: "Re-run failed jobs" on its page.
 - It takes about 35 minutes when everything is built anew, and about 10 when the earlier build was kept. When GitHub has no free Mac, the job is cancelled after 15 minutes with "not acquired by Runner": nothing was tested, start it again.
 - `scripts/ios/check-app.sh` uses the app as a person would and prints `ok` or `FAILED` for each step. After a failure it prints the words on the page, what the app is doing, its views and the messages of iOS.
 - Pictures are in the artifact, and in the log as lines `picture <name> <base64 of a JPEG>`.
