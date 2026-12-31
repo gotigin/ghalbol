@@ -88,21 +88,27 @@ pub(crate) fn choose_sound(call: bool, id: &str, name: &str) -> Result<bool, Str
 
 fn choose_in(folder: &Path, call: bool, id: &str, name: &str) -> Result<bool, String> {
     let mut name = name.to_string();
-    if let Some(path) = id.strip_prefix(PICKED) {
-        let Some(samples) = decode_file(Path::new(path), call) else { return Ok(false) };
-        name = stem(Path::new(path));
-        fs::create_dir_all(folder).map_err(|e| e.to_string())?;
-        fs::write(copy(folder, call), wav(&samples)).map_err(|e| e.to_string())?;
-    } else if ![APP, DEVICE, NONE].contains(&id) && decode_file(Path::new(id), call).is_none() {
-        return Ok(false);
+    let mut keep = None;
+    if ![APP, DEVICE, NONE].contains(&id) {
+        let path = Path::new(id.strip_prefix(PICKED).unwrap_or(id));
+        let Some(samples) = decode_file(path, call) else { return Ok(false) };
+        if id.starts_with(PICKED) {
+            name = stem(path);
+        }
+        if id.starts_with(PICKED) || !desktop_plays(path) {
+            keep = Some(samples);
+        }
     }
     fs::create_dir_all(folder).map_err(|e| e.to_string())?;
+    if let Some(samples) = &keep {
+        fs::write(copy(folder, call), wav(samples)).map_err(|e| e.to_string())?;
+    }
     let mut all = read(folder);
     let one = Some(One { id: id.into(), name });
     if call { all.call = one } else { all.message = one }
     let text = serde_json::to_vec(&all).map_err(|e| e.to_string())?;
     fs::write(folder.join("chosen.json"), text).map_err(|e| e.to_string())?;
-    if !id.starts_with(PICKED) {
+    if keep.is_none() {
         let _ = fs::remove_file(copy(folder, call));
     }
     Ok(true)
@@ -155,6 +161,12 @@ fn look(folder: &Path, depth: usize, found: &mut Vec<PathBuf>) {
             found.push(path);
         }
     }
+}
+
+/// Linux desktops play only these with a notice.
+fn desktop_plays(path: &Path) -> bool {
+    let ending = path.extension().unwrap_or_default().to_string_lossy().to_lowercase();
+    ["wav", "ogg", "oga"].contains(&ending.as_str())
 }
 
 fn is_sound(path: &Path) -> bool {
@@ -296,15 +308,24 @@ pub(crate) fn message_sound() -> MessageSound {
 pub(crate) fn message_file() -> Option<PathBuf> {
     let folder = folder()?;
     let one = chosen_in(&folder, false);
+    message_file_in(&folder, &one)
+}
+
+#[cfg(target_os = "linux")]
+fn message_file_in(folder: &Path, one: &One) -> Option<PathBuf> {
+    let kept = copy(folder, false);
+    if one.id != APP && kept.is_file() {
+        return Some(kept);
+    }
     if one.id.starts_with(PICKED) {
-        return Some(copy(&folder, false)).filter(|f| f.is_file());
+        return None;
     }
     if one.id != APP && Path::new(&one.id).is_file() {
-        return Some(one.id.into());
+        return Some(one.id.clone().into());
     }
     let file = folder.join("ghalbol_message.ogg");
     if !fs::metadata(&file).is_ok_and(|m| m.len() == MESSAGE.len() as u64) {
-        fs::create_dir_all(&folder).ok()?;
+        fs::create_dir_all(folder).ok()?;
         fs::write(&file, MESSAGE).ok()?;
     }
     Some(file)
@@ -421,6 +442,23 @@ mod tests {
 
         assert_eq!(choose_in(&folder, true, NONE, ""), Ok(true));
         assert!(!copy(&folder, true).exists());
+    }
+
+    /// The desktop gets a file that it can play, also for a sound of another kind on the computer.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_notice_gets_a_kind_that_desktops_play() {
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().join("sounds");
+        for (name, own_copy) in [("bell.flac", true), ("bell.wav", false)] {
+            // The reader goes by the content.
+            let file = dir.path().join(name);
+            fs::write(&file, wav(&[1234; 4_800])).unwrap();
+            let id = file.display().to_string();
+            assert_eq!(choose_in(&folder, false, &id, "Bell"), Ok(true));
+            let given = message_file_in(&folder, &chosen_in(&folder, false)).unwrap();
+            assert_eq!(given, if own_copy { copy(&folder, false) } else { file });
+        }
     }
 
     #[test]
