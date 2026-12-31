@@ -30,6 +30,7 @@ feat_id_title	Identitet që i përket pajisjes
 feat_id_body	Çdo instalim krijon një identitet kriptografik lokal. Ftoni me QR ose lidhje — pa numër telefoni dhe pa hyrje shoqërore.
 cta_google_play	Google Play
 cta_linux_dl	Shkarkim Linux
+cta_android_dl	Shkarkim Android
 invite_eyebrow	GhalBol · Ftesa
 invite_band_title	Skanoni një herë. Lidhuni kur jeni në linjë.
 invite_step1	Ndani lidhjen https://ghalbol.com/connect/… ose QR nga Ftesa në GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin është marka tregtare (Ku teknologjia takon zbulimin). GOTIG
 linux_eyebrow	Desktopi
 linux_title	GhalBol për Linux
 linux_lead	Paketë prodhimi x86_64. Çpaketoni arkivin dhe nisni ./install.sh (për përdorues, në ~/.local) ose ./run.sh për ta provuar në vend.
+android_title	GhalBol për Android
+android_lead	Për telefona pa Google Play. Hapni skedarin e shkarkuar dhe lejoni instalimin nëse pyet Android-i. Përditësimet nga këtu ose nga Google Play e ruajnë llogarinë dhe bisedat tuaja.
 linux_download	Shkarkoni paketën Linux
 invite_kicker	Ftesë
 invite_h1	Bashkohuni në GhalBol

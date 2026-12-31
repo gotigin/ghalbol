@@ -71,6 +71,7 @@
         <p data-i18n="invite_install">Install the app</p>
         <a class="btn primary" id="play" href="https://play.google.com/store/apps/details?id=com.ghalbol" data-i18n="cta_google_play">Google Play</a>
         <p id="plain" hidden><a class="plain" href="https://play.google.com/store/apps/details?id=com.ghalbol" data-i18n="invite_plain">Install without showing this invitation to Google Play</a></p>
+        <a class="btn" id="android" href="/download/android" data-i18n="cta_android_dl" hidden>Android download</a>
         <a class="btn primary" id="microsoft" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" data-i18n="cta_microsoft_store" hidden>Microsoft Store</a>
         <a class="btn" id="linux" href="/download/linux" data-i18n="cta_linux_dl">Linux download</a>
       </li>
@@ -126,6 +127,7 @@
       show("steps", runsHere);
       show("play", phone);
       show("plain", phone);
+      show("android", phone);
       show("microsoft", windows);
       show("linux", linux);
       if (!phone) el("linux").className = "btn primary";

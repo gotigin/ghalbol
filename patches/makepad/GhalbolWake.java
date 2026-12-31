@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -49,6 +50,15 @@ public final class GhalbolWake extends BroadcastReceiver {
                         ask(app, id, key, false);
                     }
                 });
+    }
+
+    /** Whether this phone has Google Play services, switched on. */
+    static boolean canWake(Context context) {
+        try {
+            return context.getPackageManager().getApplicationInfo(GMS, 0).enabled;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
     }
 
     /** The address that Google answered last, or nothing. */

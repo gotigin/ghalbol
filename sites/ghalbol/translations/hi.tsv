@@ -30,6 +30,7 @@ feat_id_title	डिवाइस की अपनी पहचान
 feat_id_body	हर इंस्टॉल एक स्थानीय क्रिप्टोग्राफ़िक पहचान बनाता है। QR या लिंक से आमंत्रण — बिना फ़ोन नंबर या सोशल लॉगिन।
 cta_google_play	Google प्ले
 cta_linux_dl	लिनक्स डाउनलोड
+cta_android_dl	एंड्रॉइड डाउनलोड
 invite_eyebrow	GhalBol · निमंत्रण
 invite_band_title	एक बार स्कैन करें। ऑनलाइन होने पर जुड़ें।
 invite_step1	GhalBol में Invite से अपना https://ghalbol.com/connect/… लिंक या QR साझा करें।
@@ -50,6 +51,8 @@ names_body	Gotigin ट्रेडमार्क है (Where Technology Meets
 linux_eyebrow	डेस्कटॉप
 linux_title	लिनक्स के लिए GhalBol
 linux_lead	x86_64 प्रोडक्शन बंडल। आर्काइव निकालें, फिर ./install.sh चलाएँ (प्रति उपयोगकर्ता, ~/.local में) या जगह पर आज़माने के लिए ./run.sh।
+android_title	एंड्रॉइड के लिए GhalBol
+android_lead	जिन फ़ोन में Google Play नहीं है, उनके लिए। डाउनलोड की गई फ़ाइल खोलें और Android पूछे तो इंस्टॉल करने दें। यहाँ से या Google Play से अपडेट करने पर आपका खाता और चैट बने रहते हैं।
 linux_download	लिनक्स बंडल डाउनलोड करें
 invite_kicker	निमंत्रण
 invite_h1	GhalBol पर जुड़ें

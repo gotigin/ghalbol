@@ -30,6 +30,7 @@ feat_id_title	기기가 가진 신원
 feat_id_body	설치할 때마다 로컬 암호 신원이 생깁니다. QR 또는 링크로 초대 — 전화번호나 소셜 로그인 없이.
 cta_google_play	Google Play
 cta_linux_dl	Linux 다운로드
+cta_android_dl	Android 다운로드
 invite_eyebrow	GhalBol · 초대
 invite_band_title	한 번 스캔. 온라인일 때 연결.
 invite_step1	GhalBol의 초대에서 https://ghalbol.com/connect/… 링크나 QR을 공유하세요.
@@ -50,6 +51,8 @@ names_body	Gotigin은 상표입니다(기술이 발견과 만나는 곳). GOTIGI
 linux_eyebrow	데스크톱
 linux_title	Linux용 GhalBol
 linux_lead	x86_64 제품 묶음. 압축을 푼 다음 ./install.sh(사용자별, ~/.local로) 또는 ./run.sh로 그 자리에서 시험하세요.
+android_title	Android용 GhalBol
+android_lead	Google Play가 없는 휴대전화용입니다. 다운로드한 파일을 열고 Android가 물으면 설치를 허용하세요. 여기서든 Google Play에서든 업데이트해도 계정과 채팅은 그대로 남습니다.
 linux_download	Linux 묶음 다운로드
 invite_kicker	초대
 invite_h1	GhalBol에 참여

@@ -30,6 +30,7 @@ feat_id_title	Idantite ki pou aparèy la
 feat_id_body	Chak enstalasyon kreye yon idantite kriptografik lokal. Envite ak QR oswa lyen — san nimewo telefòn epi san koneksyon sosyal.
 cta_google_play	Google Play
 cta_linux_dl	Telechajman Linux
+cta_android_dl	Telechajman Android
 invite_eyebrow	GhalBol · Envitasyon
 invite_band_title	Eskane yon fwa. Konekte lè w sou entènèt.
 invite_step1	Pataje lyen https://ghalbol.com/connect/… ou QR nan Envite nan GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin se mak komèsyal la (Kote teknoloji rankontre dekouvèt). GOT
 linux_eyebrow	Biwo
 linux_title	GhalBol pou Linux
 linux_lead	Pake pwodiksyon x86_64. Dekonprese achiv la, epi kouri ./install.sh (pa itilizatè, nan ~/.local) oswa ./run.sh pou eseye sou plas.
+android_title	GhalBol pou Android
+android_lead	Pou telefòn ki pa gen Google Play. Louvri fichye ou telechaje a epi pèmèt enstalasyon an si Android mande. Mizajou ki soti isit la oswa nan Google Play kenbe kont ou ak chat ou yo.
 linux_download	Telechaje pake Linux la
 invite_kicker	Envitasyon
 invite_h1	Antre nan GhalBol

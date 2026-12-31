@@ -30,6 +30,7 @@ feat_id_title	Aqoonsiga qalabka
 feat_id_body	Rakibid kasta waxay abuurtaa aqoonsi qarsoodi ah oo maxalli ah. Ku casuun QR ama xiriir — lambarka taleefan la'aan iyo gelitaan bulsho la'aan.
 cta_google_play	Google Play
 cta_linux_dl	Soo dejinta Linux
+cta_android_dl	Soo dejinta Android
 invite_eyebrow	GhalBol · Casuumado
 invite_band_title	Hal mar iskaanka. Ku xir markaad khadka ku jirto.
 invite_step1	La wadaag xiriirkaaga https://ghalbol.com/connect/… ama QR Casuumaadda GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin waa summadda ganacsiga (Meesha tignoolajiyadu ay la kulanto d
 linux_eyebrow	Miiska
 linux_title	GhalBol ee Linux
 linux_lead	Xirmo wax-soo-saar x86_64. Ka fur kaydka ka dibna socodsii ./install.sh (isticmaale kasta, gudaha ~/.local) ama ./run.sh si aad meesha ugu tijaabiso.
+android_title	GhalBol ee Android
+android_lead	Taleefannada aan lahayn Google Play. Fur faylka la soo dejiyey oo oggolow rakibidda haddii Android ku weydiiyo. Cusboonaysiinta halkan ama Google Play waxay hayaan akoonkaaga iyo sheekooyinkaaga.
 linux_download	Soo deji xirmada Linux
 invite_kicker	Casuumaad
 invite_h1	Ku biir GhalBol

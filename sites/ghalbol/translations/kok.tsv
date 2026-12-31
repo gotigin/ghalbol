@@ -30,6 +30,7 @@ feat_id_title	उपकरणाची स्वताची वळख
 feat_id_body	दर एक इंस्टॉल थळावी क्रिप्टोग्राफिक वळख तयार करता. QR वा लिंकान आपोवप — फोन नंबर वा सामाजिक लॉगिन ना.
 cta_google_play	Google Play
 cta_linux_dl	Linux डाउनलोड
+cta_android_dl	Android डाउनलोड
 invite_eyebrow	GhalBol · आमंत्रणां
 invite_band_title	एक फावट स्कॅन करात. ऑनलाइन आसल्यार जोडात.
 invite_step1	GhalBol च्या आमंत्रणांतले https://ghalbol.com/connect/… लिंक वा QR वांटून घेयात.
@@ -50,6 +51,8 @@ names_body	Gotigin हो ट्रेडमार्क (जंय तंत्
 linux_eyebrow	डेस्कटॉप
 linux_title	Linux खातीर GhalBol
 linux_lead	x86_64 उत्पादन बंडल. आर्काईव्ह काडून ./install.sh (वापरप्या खातीर, ~/.local भितर) वा थळार प्रयत्न करपाक ./run.sh चलाईत.
+android_title	Android खातीर GhalBol
+android_lead	Google Play नाशिल्ल्या फोनां खातीर. डाऊनलोड केल्ली फायल उगडात आनी Android न विचारल्यार इन्स्टॉल करपाक परवानगी दियात. हांगाच्यान वा Google Play वयल्यान अपडेट केल्यार तुमचें खातें आनी चॅट उरतात.
 linux_download	Linux बंडल डाउनलोड करात
 invite_kicker	आमंत्रण
 invite_h1	GhalBol ॲपांत जोडात

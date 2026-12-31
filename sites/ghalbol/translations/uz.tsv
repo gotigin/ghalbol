@@ -30,6 +30,7 @@ feat_id_title	Qurilmaga tegishli shaxs
 feat_id_body	Har bir o'rnatish mahalliy kriptografik shaxs yaratadi. QR yoki havola bilan taklif qiling — telefon raqamisiz va ijtimoiy kirishsiz.
 cta_google_play	Google Play
 cta_linux_dl	Linux yuklab olish
+cta_android_dl	Android yuklab olish
 invite_eyebrow	GhalBol · Takliflar
 invite_band_title	Bir marta skanerlang. Onlayn bo'lganda ulaning.
 invite_step1	GhalBol dagi Taklifdan https://ghalbol.com/connect/… havolangizni yoki QR ni ulashing.
@@ -50,6 +51,8 @@ names_body	Gotigin savdo belgisidir (Texnologiya kashfiyot bilan uchrashadigan j
 linux_eyebrow	Ish stoli
 linux_title	Linux uchun GhalBol
 linux_lead	x86_64 ishlab chiqarish to'plami. Arxivni ochib, ./install.sh (foydalanuvchi uchun, ~/.local ichiga) yoki joyida sinash uchun ./run.sh ni ishga tushiring.
+android_title	Android uchun GhalBol
+android_lead	Google Play yo‘q telefonlar uchun. Yuklab olingan faylni oching va Android so‘rasa, o‘rnatishga ruxsat bering. Bu yerdan yoki Google Play’dan yangilanganda hisobingiz va suhbatlaringiz saqlanib qoladi.
 linux_download	Linux to'plamini yuklab olish
 invite_kicker	Taklif
 invite_h1	GhalBol ga qo'shilish

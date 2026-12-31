@@ -30,6 +30,7 @@ feat_id_title	Ідэнтычнасць прылады
 feat_id_body	Кожная ўстаноўка стварае лакальную крыптаграфічную ідэнтычнасць. Запрасіце праз QR або спасылку — без нумара тэлефона і без сацыяльнага ўваходу.
 cta_google_play	Google Play
 cta_linux_dl	Спампоўка Linux
+cta_android_dl	Спампоўка Android
 invite_eyebrow	GhalBol · Запрашэнні
 invite_band_title	Скануйце адзін раз. Злучыцеся, калі вы ў сетцы.
 invite_step1	Падзяліцеся спасылкай https://ghalbol.com/connect/… або QR з Запрашэння ў GhalBol.
@@ -50,6 +51,8 @@ names_body	Gotigin — гэта гандлёвы знак (Дзе тэхнало
 linux_eyebrow	Працоўны стол
 linux_title	GhalBol для Linux
 linux_lead	Вытворчы пакет x86_64. Распакуйце архіў і запусціце ./install.sh (на карыстальніка, у ~/.local) або ./run.sh, каб паспрабаваць на месцы.
+android_title	GhalBol для Android
+android_lead	Для тэлефонаў без Google Play. Адкрыйце спампаваны файл і дазвольце ўсталяванне, калі Android спытае. Абнаўленні адсюль або з Google Play захоўваюць ваш уліковы запіс і чаты.
 linux_download	Спампаваць пакет Linux
 invite_kicker	Запрашэнне
 invite_h1	Далучыцца да GhalBol

@@ -30,6 +30,7 @@ feat_id_title	Gailuaren identitatea
 feat_id_body	Instalazio bakoitzak identitate kriptografiko lokal bat sortzen du. Gonbidatu QR edo esteka bidez — telefono-zenbakirik eta saio sozialik gabe.
 cta_google_play	Google Play
 cta_linux_dl	Linux deskarga
+cta_android_dl	Android deskarga
 invite_eyebrow	GhalBol · Gonbidapenak
 invite_band_title	Eskaneatu behin. Konektatu linean zaudenean.
 invite_step1	Partekatu https://ghalbol.com/connect/… esteka edo QR GhalBoleko Gonbidapenetik.
@@ -50,6 +51,8 @@ names_body	Gotigin marka erregistratua da (Teknologia aurkikuntzarekin elkartzen
 linux_eyebrow	Mahaigaina
 linux_title	GhalBol Linuxerako
 linux_lead	x86_64 ekoizpen-paketea. Atera artxiboa eta exekutatu ./install.sh (erabiltzaileko, ~/.local barruan) edo ./run.sh bertan probatzeko.
+android_title	GhalBol Androiderako
+android_lead	Google Play ez duten telefonoentzat. Ireki deskargatutako fitxategia eta baimendu instalazioa Androidek galdetzen badu. Hemengo edo Google Play-ko eguneratzeek zure kontua eta txatak gordetzen dituzte.
 linux_download	Deskargatu Linux paketea
 invite_kicker	Gonbidapena
 invite_h1	Bat egin GhalBolen

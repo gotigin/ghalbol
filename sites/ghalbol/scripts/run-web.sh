@@ -45,7 +45,7 @@ echo "    POST /api/crash accepted (Makepad crash reporter)"
 # The server runs as a child, so a TERM to this script (not only Ctrl+C) stops it.
 cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$PKG" --bind 127.0.0.1 --port "$PORT" \
   --accept-post /api/crash --rewrite /connect=/connect/index.html \
-  --rewrite /download/linux=/download/linux/index.html --not-found /json/version --fallback /index.html &
+  --rewrite /download/linux=/download/linux/index.html --rewrite /download/android=/download/android/index.html --not-found /json/version --fallback /index.html &
 SERVER=$!
 trap 'kill -TERM "$SERVER" 2>/dev/null || true; exit 130' INT TERM
 wait "$SERVER"

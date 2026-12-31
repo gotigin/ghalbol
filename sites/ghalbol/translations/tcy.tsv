@@ -30,6 +30,7 @@ feat_id_title	ಸಾಧನದ ಸ್ವಂತ ಗುರುತು
 feat_id_body	ಪ್ರತಿ ಇನ್‌ಸ್ಟಾಲ್ ಜಾಗೆದ ಕ್ರಿಪ್ಟೋಗ್ರಾಫಿಕ್ ಗುರುತು ಮಲ್ಪುಂಡು. QR ಅತ್ತ್ಂಡ ಲಿಂಕ್ ಡ್ ಆಹ್ವಾನ — ಫೋನ್ ನಂಬರ್ ಅತ್ತ್ಂಡ ಸಾಮಾಜಿಕ ಲಾಗಿನ್ ಇಜ್ಜಿ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ಡೌನ್‌ಲೋಡ್
+cta_android_dl	Android ಡೌನ್‌ಲೋಡ್
 invite_eyebrow	GhalBol · ಆಹ್ವಾನ
 invite_band_title	ಒರ ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ. ಆನ್‌ಲೈನ್ ಆನಗ ಸೇರುಲೆ.
 invite_step1	GhalBol ದ ಆಹ್ವಾನಡ್ದ್ https://ghalbol.com/connect/… ಲಿಂಕ್ ಅತ್ತ್ಂಡ QR ಪಟ್ಟುಲೆ.
@@ -50,6 +51,8 @@ names_body	Gotigin ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (ತಾಂತ್ರ�
 linux_eyebrow	ಡೆಸ್ಕ್‌ಟಾಪ್
 linux_title	Linux ಗ್ GhalBol
 linux_lead	x86_64 ಉತ್ಪಾದನೆ ಬಂಡಲ್. ಆರ್ಕೈವ್ ದೆತ್ತ್ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್, ~/.local ಉಳಯಿ) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh ನಡಪಾಲೆ.
+android_title	Android ಗ್ GhalBol
+android_lead	Google Play ಇಜ್ಜಂದಿ ಫೋನ್‌ಲೆಗ್. ಡೌನ್‌ಲೋಡ್ ಆಯಿನ ಫೈಲ್ ತೆರೆಲೆ, Android ಕೇಂಡ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪೆರೆ ಬುಡ್ಲೆ. ಮುಲ್ತುಡ್ದ್ ಅತ್ತಂಡ Google Play ಡ್ದ್ ಅಪ್‌ಡೇಟ್ ಮಲ್ತ್ಂಡಲಾ ಈರೆನ ಖಾತೆ ಬೊಕ್ಕ ಚಾಟ್ ಒರಿಪುಂಡು.
 linux_download	Linux ಬಂಡಲ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ
 invite_kicker	ಆಹ್ವಾನ
 invite_h1	GhalBol ಗ್ ಸೇರುಲೆ
