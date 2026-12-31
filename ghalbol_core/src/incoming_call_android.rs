@@ -18,7 +18,6 @@ mod imp {
     use jni::vm::{AttachConfig, AttachmentExceptionPolicy};
     use jni::{JavaVM, jni_sig, jni_str};
 
-    const CHANNEL: &str = "ghalbol";
     const CALL_PAGE: &str = "GhalbolCallActivity";
     const BATTERY: &str = "GhalbolBattery";
     const REPLY: &str = "GhalbolReply";
@@ -131,34 +130,6 @@ mod imp {
         .l()
     }
 
-    fn ensure_channel(env: &mut jni::Env, context: &JObject, nm: &JObject) -> jni::errors::Result<()> {
-        let version = env.find_class(jni_str!("android/os/Build$VERSION"))?;
-        let sdk = env.get_static_field(&version, jni_str!("SDK_INT"), jni_sig!(int))?.i()?;
-        if sdk < 26 {
-            return Ok(());
-        }
-        let channel_class = env.find_class(jni_str!("android/app/NotificationChannel"))?;
-        let id = env.new_string(CHANNEL)?;
-        let name = env.new_string("GhalBol")?;
-        let channel = env.new_object(
-            &channel_class,
-            jni_sig!("(Ljava/lang/String;Ljava/lang/CharSequence;I)V"),
-            &[
-                JValue::Object(&id),
-                JValue::Object(&name),
-                JValue::Int(4),
-            ],
-        )?;
-        env.call_method(
-            nm,
-            jni_str!("createNotificationChannel"),
-            jni_sig!("(Landroid/app/NotificationChannel;)V"),
-            &[JValue::Object(&channel)],
-        )?;
-        let _ = context;
-        Ok(())
-    }
-
     /// The chat that a tap opens, or nothing for the list of chats: `GhalbolChatNotices.java`.
     const CHAT_EXTRA: &str = "com.ghalbol.chat";
 
@@ -175,7 +146,6 @@ mod imp {
         let body = body.to_string();
         with_context(|env, context| {
             let nm = notification_manager(env, context)?;
-            ensure_channel(env, context, &nm)?;
             let notices = app_class(env, context, CHAT_NOTICES)?;
             let chat = match &look {
                 Look::Message(chat) | Look::MissedCall(chat, _) => env.new_string(chat)?.into(),
@@ -190,7 +160,14 @@ mod imp {
                 )?
                 .l()?;
             let builder_class = env.find_class(jni_str!("android/app/Notification$Builder"))?;
-            let channel = env.new_string(CHANNEL)?;
+            let channel = env
+                .call_static_method(
+                    &notices,
+                    jni_str!("channel"),
+                    jni_sig!("(Landroid/content/Context;)Ljava/lang/String;"),
+                    &[JValue::Object(context)],
+                )?
+                .l()?;
             let builder = env.new_object(
                 &builder_class,
                 jni_sig!("(Landroid/content/Context;Ljava/lang/String;)V"),
