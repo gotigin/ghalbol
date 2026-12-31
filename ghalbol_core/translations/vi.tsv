@@ -539,6 +539,11 @@ forwarded	Đã chuyển tiếp
 send_to	Gửi đến…
 go_on	Tiếp
 text_sent	Đã gửi
+sound_ringtone	Nhạc chuông
+sound_message	Âm báo tin nhắn
+sound_usual	Âm thanh thường dùng của thiết bị
+sound_none	Không có âm thanh
+msg_sound_not_playable	Không thể phát âm thanh này.
 write_us	Viết cho chúng tôi
 write_body	Có vấn đề, ý tưởng hay khiếu nại? Chúng tôi đọc tất cả. Chúng tôi không thấy bạn là ai. Nếu muốn được trả lời, hãy viết cách liên hệ với bạn.
 write_log_about	Cho thấy ứng dụng đã làm gì gần đây. Không có tin nhắn, tên, khóa hay địa chỉ.

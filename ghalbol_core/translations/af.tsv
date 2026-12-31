@@ -539,6 +539,11 @@ forwarded	Aangestuur
 send_to	Stuur aan …
 go_on	Volgende
 text_sent	Gestuur
+sound_ringtone	Luitoon
+sound_message	Boodskapklank
+sound_usual	Hierdie toestel se gewone klank
+sound_none	Geen klank
+msg_sound_not_playable	Hierdie klank kan nie gespeel word nie.
 write_us	Skryf aan ons
 write_body	'n Probleem, 'n idee of 'n klagte? Ons lees alles. Ons sien nie wie jy is nie. As jy 'n antwoord wil hê, skryf hoe ons jou kan bereik.
 write_log_about	Dit wys wat die app onlangs gedoen het. Dit bevat geen boodskappe, name, sleutels of adresse nie.

@@ -539,6 +539,11 @@ forwarded	已转发
 send_to	发送给…
 go_on	下一步
 text_sent	已发送
+sound_ringtone	铃声
+sound_message	消息提示音
+sound_usual	此设备的常用声音
+sound_none	无声
+msg_sound_not_playable	无法播放此声音。
 write_us	写信给我们
 write_body	有问题、想法或投诉吗？我们会阅读所有内容。我们看不到你是谁。如果想得到回复，请写下联系方式。
 write_log_about	它显示应用最近做了什么。不含消息、姓名、密钥或地址。

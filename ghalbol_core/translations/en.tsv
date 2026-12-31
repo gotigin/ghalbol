@@ -541,6 +541,11 @@ forwarded	Forwarded
 send_to	Send to…
 go_on	Next
 text_sent	Sent
+sound_ringtone	Ringtone
+sound_message	Message sound
+sound_usual	This device's usual sound
+sound_none	No sound
+msg_sound_not_playable	This sound can't be played.
 # ——— Writing to us from the app; the last two: it arrived, it waits for a connection ———
 write_us	Write to us
 write_body	A problem, an idea or a complaint? We read everything. We don't see who you are. If you want an answer, write how we can reach you.

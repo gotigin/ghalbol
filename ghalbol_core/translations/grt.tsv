@@ -539,6 +539,11 @@ forwarded	Gipinna watataha
 send_to	Sana watatgen…
 go_on	Ja·mano
 text_sent	Watataha
+sound_ringtone	Ringtone
+sound_message	Kattani ku·rang
+sound_usual	Ia device-ni pangnan ku·rang
+sound_none	Ku·rang dongja
+msg_sound_not_playable	Ia ku·rang-ko bajina man·ja.
 write_us	Chingona sebo
 write_body	Problem, chanchiani ba complain dongama? Chinga pilakkon poraia. Na·a sawa ong·a uko chinga nikja. Aganchakaniko nangode, nang·ko maidake sokna man·gen uko sebo.
 write_log_about	Iade app da·ororo maiko dakaha uko mesoka. Iano katta, bimung, chabi aro address dongja.

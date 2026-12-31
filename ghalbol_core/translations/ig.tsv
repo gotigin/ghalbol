@@ -539,6 +539,11 @@ forwarded	Ezigaharịala
 send_to	Zigara…
 go_on	Osote
 text_sent	Ezipụla
+sound_ringtone	Ụda oku
+sound_message	Ụda ozi
+sound_usual	Ụda ngwaọrụ a na-ejikarị
+sound_none	Enweghị ụda
+msg_sound_not_playable	Enweghị ike ịkpọ ụda a.
 write_us	Degara anyị
 write_body	Nsogbu, echiche ma ọ bụ mkpesa? Anyị na-agụ ihe niile. Anyị anaghị ahụ onye ị bụ. Ọ bụrụ na ị chọrọ azịza, dee otu anyị ga-esi kpọtụrụ gị.
 write_log_about	Ọ na-egosi ihe ngwa ahụ mere n'oge na-adịbeghị anya. O nweghị ozi, aha, igodo ma ọ bụ adreesị.

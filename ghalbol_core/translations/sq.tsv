@@ -539,6 +539,11 @@ forwarded	U përcoll
 send_to	Dërgo te…
 go_on	Tjetra
 text_sent	U dërgua
+sound_ringtone	Zilja
+sound_message	Tingulli i mesazheve
+sound_usual	Tingulli i zakonshëm i kësaj pajisjeje
+sound_none	Pa tingull
+msg_sound_not_playable	Ky tingull nuk mund të luhet.
 write_us	Na shkruani
 write_body	Një problem, një ide apo një ankesë? Lexojmë gjithçka. Nuk e shohim kush jeni. Nëse doni përgjigje, shkruani si mund t'ju kontaktojmë.
 write_log_about	Tregon çfarë ka bërë aplikacioni së fundi. Nuk përmban mesazhe, emra, çelësa apo adresa.

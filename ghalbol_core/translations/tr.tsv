@@ -539,6 +539,11 @@ forwarded	İletildi
 send_to	Şuraya gönder…
 go_on	İleri
 text_sent	Gönderildi
+sound_ringtone	Zil sesi
+sound_message	Mesaj sesi
+sound_usual	Bu cihazın normal sesi
+sound_none	Ses yok
+msg_sound_not_playable	Bu ses çalınamıyor.
 write_us	Bize yazın
 write_body	Bir sorun, fikir veya şikâyet mi var? Hepsini okuyoruz. Kim olduğunuzu görmüyoruz. Yanıt istiyorsanız size nasıl ulaşabileceğimizi yazın.
 write_log_about	Uygulamanın son zamanlarda ne yaptığını gösterir. İçinde mesaj, ad, anahtar veya adres yoktur.

@@ -517,6 +517,11 @@ forwarded	Pārsūtīts
 send_to	Sūtīt kam…
 go_on	Tālāk
 text_sent	Nosūtīts
+sound_ringtone	Zvana signāls
+sound_message	Ziņas skaņa
+sound_usual	Šīs ierīces parastā skaņa
+sound_none	Bez skaņas
+msg_sound_not_playable	Šo skaņu nevar atskaņot.
 write_us	Rakstiet mums
 write_body	Problēma, ideja vai sūdzība? Mēs lasām visu. Mēs neredzam, kas jūs esat. Ja vēlaties atbildi, uzrakstiet, kā ar jums sazināties.
 write_log_about	Tas parāda, ko lietotne nesen darījusi. Tajā nav ziņu, vārdu, atslēgu vai adrešu.

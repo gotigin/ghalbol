@@ -539,6 +539,11 @@ forwarded	Proslijeđeno
 send_to	Pošalji osobi…
 go_on	Dalje
 text_sent	Poslano
+sound_ringtone	Melodija zvona
+sound_message	Zvuk poruke
+sound_usual	Uobičajeni zvuk ovog uređaja
+sound_none	Bez zvuka
+msg_sound_not_playable	Ovaj zvuk se ne može reproducirati.
 write_us	Pišite nam
 write_body	Problem, ideja ili pritužba? Čitamo sve. Ne vidimo ko ste. Ako želite odgovor, napišite kako vas možemo dobiti.
 write_log_about	Pokazuje šta je aplikacija nedavno radila. Ne sadrži poruke, imena, ključeve ni adrese.

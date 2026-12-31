@@ -539,6 +539,11 @@ forwarded	An tura gaba
 send_to	Aika zuwa…
 go_on	Na gaba
 text_sent	An aika
+sound_ringtone	Sautin kira
+sound_message	Sautin saƙo
+sound_usual	Sautin da na'urar nan ta saba
+sound_none	Babu sauti
+msg_sound_not_playable	Ba za a iya kunna wannan sautin ba.
 write_us	Rubuta mana
 write_body	Matsala, shawara ko ƙorafi? Muna karanta komai. Ba ma ganin ko kai wane ne. Idan kana son amsa, rubuta yadda za mu same ka.
 write_log_about	Yana nuna abin da manhajar ta yi kwanan nan. Babu saƙonni, sunaye, maɓallai ko adireshi a ciki.

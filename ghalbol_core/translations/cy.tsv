@@ -517,6 +517,11 @@ forwarded	Wedi’i anfon ymlaen
 send_to	Anfon at…
 go_on	Nesaf
 text_sent	Wedi’i anfon
+sound_ringtone	Tôn ffôn
+sound_message	Sain neges
+sound_usual	Sain arferol y ddyfais hon
+sound_none	Dim sain
+msg_sound_not_playable	Ni ellir chwarae'r sain hon.
 write_us	Ysgrifennwch atom
 write_body	Problem, syniad neu gŵyn? Rydym yn darllen popeth. Nid ydym yn gweld pwy ydych chi. Os ydych am gael ateb, ysgrifennwch sut y gallwn gysylltu â chi.
 write_log_about	Mae'n dangos beth wnaeth yr ap yn ddiweddar. Nid yw'n cynnwys negeseuon, enwau, allweddi na chyfeiriadau.

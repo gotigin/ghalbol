@@ -539,6 +539,11 @@ forwarded	Reencaminhada
 send_to	Enviar para…
 go_on	Seguinte
 text_sent	Enviado
+sound_ringtone	Toque
+sound_message	Som das mensagens
+sound_usual	Som habitual deste dispositivo
+sound_none	Sem som
+msg_sound_not_playable	Não é possível reproduzir este som.
 write_us	Escreva-nos
 write_body	Um problema, uma ideia ou uma reclamação? Lemos tudo. Não vemos quem é. Se quiser uma resposta, escreva como o podemos contactar.
 write_log_about	Mostra o que a aplicação fez recentemente. Não contém mensagens, nomes, chaves nem endereços.

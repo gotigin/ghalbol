@@ -539,6 +539,11 @@ forwarded	Vidarebefordrat
 send_to	Skicka till…
 go_on	Nästa
 text_sent	Skickat
+sound_ringtone	Ringsignal
+sound_message	Meddelandeljud
+sound_usual	Enhetens vanliga ljud
+sound_none	Inget ljud
+msg_sound_not_playable	Det här ljudet kan inte spelas upp.
 write_us	Skriv till oss
 write_body	Ett problem, en idé eller ett klagomål? Vi läser allt. Vi ser inte vem du är. Om du vill ha svar, skriv hur vi kan nå dig.
 write_log_about	Den visar vad appen gjort på sistone. Den innehåller inga meddelanden, namn, nycklar eller adresser.

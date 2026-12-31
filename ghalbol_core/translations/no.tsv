@@ -539,6 +539,11 @@ forwarded	Videresendt
 send_to	Send til…
 go_on	Neste
 text_sent	Sendt
+sound_ringtone	Ringetone
+sound_message	Meldingslyd
+sound_usual	Enhetens vanlige lyd
+sound_none	Ingen lyd
+msg_sound_not_playable	Denne lyden kan ikke spilles av.
 write_us	Skriv til oss
 write_body	Et problem, en idé eller en klage? Vi leser alt. Vi ser ikke hvem du er. Hvis du vil ha svar, skriv hvordan vi kan nå deg.
 write_log_about	Den viser hva appen har gjort i det siste. Den inneholder ingen meldinger, navn, nøkler eller adresser.

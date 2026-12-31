@@ -517,6 +517,11 @@ forwarded	Doorgestuurd
 send_to	Versturen naar…
 go_on	Volgende
 text_sent	Verstuurd
+sound_ringtone	Beltoon
+sound_message	Berichtgeluid
+sound_usual	Gewone geluid van dit apparaat
+sound_none	Geen geluid
+msg_sound_not_playable	Dit geluid kan niet worden afgespeeld.
 write_us	Schrijf ons
 write_body	Een probleem, een idee of een klacht? We lezen alles. We zien niet wie je bent. Wil je antwoord, schrijf dan hoe we je kunnen bereiken.
 write_log_about	Het toont wat de app onlangs deed. Er staan geen berichten, namen, sleutels of adressen in.

@@ -539,6 +539,11 @@ forwarded	Waa la gudbiyay
 send_to	U dir…
 go_on	Xiga
 text_sent	Waa la diray
+sound_ringtone	Codka wicitaanka
+sound_message	Codka fariinta
+sound_usual	Codka caadiga ah ee qalabkan
+sound_none	Cod la'aan
+msg_sound_not_playable	Codkan lama daari karo.
 write_us	Noo soo qor
 write_body	Dhibaato, fikrad ama cabasho? Wax walba waan akhrinnaa. Ma aragno cidda aad tahay. Haddii aad jawaab rabto, qor sida aan kuula soo xiriiri karno.
 write_log_about	Waxay muujinaysaa waxa app-ku dhawaan sameeyay. Kuma jiraan farriimo, magacyo, furayaal ama ciwaanno.

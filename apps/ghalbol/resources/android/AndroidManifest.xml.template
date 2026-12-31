@@ -99,6 +99,12 @@
             android:authorities="{package_id}.openfile"
             android:exported="false"
             android:grantUriPermissions="true" />
+        <!-- Lets Android play a ringtone or message sound of the person's own. -->
+        <provider
+            android:name="dev.makepad.android.GhalbolSounds$Provider"
+            android:authorities="{package_id}.sounds"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <service
             android:name="dev.makepad.android.GhalbolOnlineService"
             android:exported="false"

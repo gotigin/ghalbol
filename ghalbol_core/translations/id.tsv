@@ -517,6 +517,11 @@ forwarded	Diteruskan
 send_to	Kirim ke…
 go_on	Lanjut
 text_sent	Terkirim
+sound_ringtone	Nada dering
+sound_message	Suara pesan
+sound_usual	Suara biasa perangkat ini
+sound_none	Tanpa suara
+msg_sound_not_playable	Suara ini tidak dapat diputar.
 write_us	Tulis kepada kami
 write_body	Ada masalah, ide, atau keluhan? Kami membaca semuanya. Kami tidak melihat siapa Anda. Jika ingin jawaban, tuliskan cara menghubungi Anda.
 write_log_about	Ini menunjukkan apa yang dilakukan aplikasi belakangan ini. Tidak ada pesan, nama, kunci, atau alamat di dalamnya.

@@ -517,6 +517,11 @@ forwarded	Välitetty
 send_to	Lähetä vastaanottajalle…
 go_on	Seuraava
 text_sent	Lähetetty
+sound_ringtone	Soittoääni
+sound_message	Viestin ääni
+sound_usual	Laitteen tavallinen ääni
+sound_none	Ei ääntä
+msg_sound_not_playable	Tätä ääntä ei voi toistaa.
 write_us	Kirjoita meille
 write_body	Ongelma, idea tai valitus? Luemme kaiken. Emme näe, kuka olet. Jos haluat vastauksen, kirjoita, miten tavoitamme sinut.
 write_log_about	Se näyttää, mitä sovellus on viime aikoina tehnyt. Siinä ei ole viestejä, nimiä, avaimia tai osoitteita.

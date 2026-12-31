@@ -517,6 +517,11 @@ forwarded	S’ha reenviat
 send_to	Envia a…
 go_on	Següent
 text_sent	S’ha enviat
+sound_ringtone	To de trucada
+sound_message	So dels missatges
+sound_usual	So habitual d'aquest dispositiu
+sound_none	Sense so
+msg_sound_not_playable	Aquest so no es pot reproduir.
 write_us	Escriu-nos
 write_body	Un problema, una idea o una queixa? Ho llegim tot. No veiem qui ets. Si vols una resposta, escriu com podem contactar amb tu.
 write_log_about	Mostra què ha fet l'aplicació últimament. No conté missatges, noms, claus ni adreces.

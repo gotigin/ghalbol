@@ -539,6 +539,11 @@ forwarded	Kón lyo-bo
 send_to	To-ká lyo…
 go_on	Kón
 text_sent	Lyo-bo
+sound_ringtone	Ringtone
+sound_message	Message aw
+sound_usual	Áre device-sá aw
+sound_none	Aw mányó
+msg_sound_not_playable	Áre aw play mathup.
 write_us	Káyúm brí
 write_body	Problem, idea ká complaint nyí? Káyú áre gún brí ngún. Ho to gó ma nyó shi. Jawáb gát gang, ho-ká sa-lo contact zuk-shang brí.
 write_log_about	App-nun áre thá sá zuk-bo dun. Áre ká message, bríyáng, chabi ká address mányó.

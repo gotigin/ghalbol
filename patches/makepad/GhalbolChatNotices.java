@@ -7,7 +7,6 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -42,13 +41,16 @@ final class GhalbolChatNotices {
             return CHANNEL;
         }
         NotificationManager manager = manager(context);
-        if (manager.getNotificationChannel(CHANNEL) != null) {
-            return CHANNEL;
+        String id = GhalbolSounds.channelId(context, false, CHANNEL);
+        // Also gives Android leave to read a sound of the person's own.
+        Uri chosen = GhalbolSounds.chosen(context, false);
+        if (manager.getNotificationChannel(id) != null) {
+            return id;
         }
         NotificationChannel old = manager.getNotificationChannel(OLD_CHANNEL);
         NotificationChannel channel =
                 new NotificationChannel(
-                        CHANNEL,
+                        id,
                         "GhalBol",
                         old == null ? NotificationManager.IMPORTANCE_HIGH : old.getImportance());
         // Whoever took the sound away wants it quiet.
@@ -56,12 +58,7 @@ final class GhalbolChatNotices {
         channel.enableVibration(!quiet);
         if (old == null || Settings.System.DEFAULT_NOTIFICATION_URI.equals(old.getSound())) {
             // The phone's own sound is quiet and dull on some phones. The person can go back to it.
-            channel.setSound(
-                    Uri.parse("android.resource://" + context.getPackageName() + "/raw/ghalbol_message"),
-                    new AudioAttributes.Builder()
-                            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .build());
+            channel.setSound(chosen, GhalbolSounds.use(false));
         } else {
             channel.setSound(old.getSound(), old.getAudioAttributes());
         }
@@ -69,7 +66,27 @@ final class GhalbolChatNotices {
         if (old != null) {
             manager.deleteNotificationChannel(OLD_CHANNEL);
         }
-        return CHANNEL;
+        return id;
+    }
+
+    /** Another sound was chosen in the app: everything else stays as it is in {@code old}. */
+    static synchronized void replace(Context context, NotificationChannel old, Uri sound) {
+        int importance = old.getImportance();
+        if (sound != null && importance != NotificationManager.IMPORTANCE_NONE) {
+            // Below this Android plays no sound at all.
+            importance = Math.max(importance, NotificationManager.IMPORTANCE_DEFAULT);
+        }
+        NotificationChannel channel =
+                new NotificationChannel(
+                        GhalbolSounds.channelId(context, false, CHANNEL), "GhalBol", importance);
+        channel.enableVibration(old.shouldVibrate());
+        channel.enableLights(old.shouldShowLights());
+        channel.setShowBadge(old.canShowBadge());
+        channel.setBypassDnd(old.canBypassDnd());
+        channel.setLockscreenVisibility(old.getLockscreenVisibility());
+        channel.setSound(sound, sound == null ? null : GhalbolSounds.use(false));
+        manager(context).createNotificationChannel(channel);
+        manager(context).deleteNotificationChannel(old.getId());
     }
 
     /**

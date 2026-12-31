@@ -10,9 +10,12 @@ use zbus::blocking::{Connection, MessageIterator};
 use zbus::zvariant::Value;
 
 use crate::desktop_notice::{Kind, Notice, Shown, Slots, Sound, clicked};
+use crate::desktop_sounds::{MessageSound, message_sound};
 
 const SERVER: &str = "org.freedesktop.Notifications";
 const PATH: &str = "/org/freedesktop/Notifications";
+/// The desktop's own sound for a message.
+const USUAL: &str = "message-new-instant";
 
 pub(crate) struct Desktop {
     slots: Slots,
@@ -76,11 +79,11 @@ fn post(
     let title = notice.title(count);
     // Servers read it as markup.
     let body = escape(&notice.body());
-    let (category, name) = match notice.kind {
-        Kind::Call => ("call.incoming", Some("phone-incoming-call")),
-        Kind::MissedCall => ("call.unanswered", Some("message-new-instant")),
-        Kind::Message => ("im.received", Some("message-new-instant")),
-        Kind::Unlock => ("im", None),
+    let category = match notice.kind {
+        Kind::Call => "call.incoming",
+        Kind::MissedCall => "call.unanswered",
+        Kind::Message => "im.received",
+        Kind::Unlock => "im",
     };
     let app_id = crate::host::default_app_namespace();
     let mut hints: HashMap<&str, Value> = HashMap::from([
@@ -88,13 +91,22 @@ fn post(
         ("category", Value::from(category)),
         ("urgency", Value::from(if notice.kind == Kind::Call { 2u8 } else { 1u8 })),
     ]);
-    match name.filter(|_| sound == Sound::Heard) {
-        Some(name) => hints.insert("sound-name", Value::from(name)),
+    // The app itself rings for a call.
+    let loud = sound == Sound::Heard && matches!(notice.kind, Kind::Message | Kind::MissedCall);
+    let wanted = if loud { message_sound() } else { MessageSound::Silent };
+    let plays = has(connection, "sound");
+    let file = match wanted {
+        MessageSound::Chosen if plays => crate::desktop_sounds::message_file(),
+        _ => None,
+    };
+    match file {
+        Some(file) => hints.insert("sound-file", Value::from(file.display().to_string())),
+        None if wanted == MessageSound::Desktop => hints.insert("sound-name", Value::from(USUAL)),
         None => hints.insert("suppress-sound", Value::from(true)),
     };
     let open = crate::i18n::tc("notify_open_app");
     let mut actions = vec!["default", open.as_str()];
-    if let Some(reply) = notice.reply.as_deref().filter(|_| has_reply_field(connection)) {
+    if let Some(reply) = notice.reply.as_deref().filter(|_| has(connection, "inline-reply")) {
         actions.extend(["inline-reply", reply]);
         hints.insert("x-kde-reply-placeholder-text", Value::from(reply));
     }
@@ -117,15 +129,33 @@ fn post(
     )?;
     let id: u32 = reply.body().deserialize()?;
     slots.lock().insert(slot.to_string(), Shown { id, count, notice: notice.clone() });
+    if wanted == MessageSound::Chosen && !plays && !is_quiet(connection) {
+        crate::desktop_sounds::play_message();
+    }
     Ok(())
 }
 
-/// KDE has a field in the notice itself; others would show a button that does nothing.
-fn has_reply_field(connection: &Connection) -> bool {
+/// "Do not disturb", as far as the desktop tells it.
+fn is_quiet(connection: &Connection) -> bool {
+    let answer = connection.call_method(
+        Some(SERVER),
+        PATH,
+        Some("org.freedesktop.DBus.Properties"),
+        "Get",
+        &(SERVER, "Inhibited"),
+    );
+    answer
+        .and_then(|a| a.body().deserialize::<zbus::zvariant::OwnedValue>())
+        .is_ok_and(|quiet| bool::try_from(quiet).unwrap_or(false))
+}
+
+/// What the desktop can do: play the sound of a notice, or show a field to answer in, where others
+/// would show a button that does nothing.
+fn has(connection: &Connection, what: &str) -> bool {
     let answer = connection.call_method(Some(SERVER), PATH, Some(SERVER), "GetCapabilities", &());
     answer
         .and_then(|a| a.body().deserialize::<Vec<String>>())
-        .is_ok_and(|all| all.iter().any(|c| c == "inline-reply"))
+        .is_ok_and(|all| all.iter().any(|c| c == what))
 }
 
 fn escape(text: &str) -> String {
