@@ -365,6 +365,7 @@ msg_call_missed_voice	Appel vocal manqué
 msg_call_missed_video	Appel vidéo manqué
 msg_call_cancelled	{kind} · annulé
 msg_call_no_answer	{kind} · sans réponse
+msg_call_no_sound	{kind} · aucun son
 msg_call_declined	{kind} · refusé
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Une nouvelle version est prête
 
 # ——— Call without a microphone ———
 call_not_heard	L'autre personne ne vous entend pas. Appuyez pour autoriser le micro.
+call_no_speaker	Aucun haut-parleur trouvé.
+call_no_microphone	Aucun micro trouvé.
 
 # ——— Show only this chat ———
 only_chat	Afficher seulement cette discussion

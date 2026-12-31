@@ -345,6 +345,7 @@ msg_call_missed_voice	Ósvarað símtal
 msg_call_missed_video	Ósvarað myndsímtal
 msg_call_cancelled	{kind} · hætt við
 msg_call_no_answer	{kind} · ekkert svar
+msg_call_no_sound	{kind} · ekkert hljóð
 msg_call_declined	{kind} · hafnað
 msg_call_duration	{kind} · {time}
 day_today	Í dag
@@ -462,6 +463,8 @@ update_there	Ný útgáfa er tilbúin
 
 # ——— Call without a microphone ———
 call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðnemann.
+call_no_speaker	Enginn hátalari fannst.
+call_no_microphone	Enginn hljóðnemi fannst.
 
 # ——— Show only this chat ———
 only_chat	Sýna aðeins þetta spjall

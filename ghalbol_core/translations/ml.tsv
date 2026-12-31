@@ -345,6 +345,7 @@ msg_call_missed_voice	മിസ്ഡ് വോയ്‌സ് കോൾ
 msg_call_missed_video	മിസ്ഡ് വീഡിയോ കോൾ
 msg_call_cancelled	{kind} · റദ്ദാക്കി
 msg_call_no_answer	{kind} · മറുപടിയില്ല
+msg_call_no_sound	{kind} · ശബ്ദമില്ല
 msg_call_declined	{kind} · നിരസിച്ചു
 msg_call_duration	{kind} · {time}
 day_today	ഇന്ന്
@@ -462,6 +463,8 @@ update_there	പുതിയ പതിപ്പ് തയ്യാറാണ്
 
 # ——— Call without a microphone ———
 call_not_heard	മറ്റേയാൾക്ക് നിങ്ങളെ കേൾക്കാനാകുന്നില്ല. മൈക്രോഫോൺ അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക.
+call_no_speaker	സ്പീക്കർ കണ്ടെത്തിയില്ല.
+call_no_microphone	മൈക്രോഫോൺ കണ്ടെത്തിയില്ല.
 
 # ——— Show only this chat ———
 only_chat	ഈ ചാറ്റ് മാത്രം കാണിക്കുക

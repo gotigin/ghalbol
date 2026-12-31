@@ -345,6 +345,7 @@ msg_call_missed_voice	Пропущенный голосовой звонок
 msg_call_missed_video	Пропущенный видеозвонок
 msg_call_cancelled	{kind} · отменён
 msg_call_no_answer	{kind} · без ответа
+msg_call_no_sound	{kind} · без звука
 msg_call_declined	{kind} · отклонён
 msg_call_duration	{kind} · {time}
 day_today	Сегодня
@@ -462,6 +463,8 @@ update_there	Готова новая версия
 
 # ——— Call without a microphone ———
 call_not_heard	Собеседник вас не слышит. Нажмите, чтобы разрешить микрофон.
+call_no_speaker	Динамик не найден.
+call_no_microphone	Микрофон не найден.
 
 # ——— Show only this chat ———
 only_chat	Показать только этот чат

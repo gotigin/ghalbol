@@ -365,6 +365,7 @@ msg_call_missed_voice	Բաց թողնված ձայնային զանգ
 msg_call_missed_video	Բաց թողնված տեսազանգ
 msg_call_cancelled	{kind} · չեղարկված
 msg_call_no_answer	{kind} · անպատասխան
+msg_call_no_sound	{kind} · առանց ձայնի
 msg_call_declined	{kind} · մերժված
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Նոր տարբերակը պատրաստ է
 
 # ——— Call without a microphone ———
 call_not_heard	Մյուս անձը ձեզ չի լսում։ Հպեք՝ խոսափողը թույլատրելու համար։
+call_no_speaker	Բարձրախոս չի գտնվել։
+call_no_microphone	Խոսափող չի գտնվել։
 
 # ——— Show only this chat ———
 only_chat	Ցույց տալ միայն այս զրույցը

@@ -345,6 +345,7 @@ msg_call_missed_voice	Neatbildēts balss zvans
 msg_call_missed_video	Neatbildēts videozvans
 msg_call_cancelled	{kind} · atcelts
 msg_call_no_answer	{kind} · bez atbildes
+msg_call_no_sound	{kind} · bez skaņas
 msg_call_declined	{kind} · noraidīts
 msg_call_duration	{kind} · {time}
 day_today	Šodien
@@ -462,6 +463,8 @@ update_there	Ir gatava jauna versija
 
 # ——— Call without a microphone ———
 call_not_heard	Otra persona jūs nedzird. Pieskarieties, lai atļautu mikrofonu.
+call_no_speaker	Skaļrunis nav atrasts.
+call_no_microphone	Mikrofons nav atrasts.
 
 # ——— Show only this chat ———
 only_chat	Rādīt tikai šo tērzēšanu

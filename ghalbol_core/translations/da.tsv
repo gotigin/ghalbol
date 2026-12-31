@@ -365,6 +365,7 @@ msg_call_missed_voice	Ubesvaret taleopkald
 msg_call_missed_video	Ubesvaret videoopkald
 msg_call_cancelled	{kind} · annulleret
 msg_call_no_answer	{kind} · intet svar
+msg_call_no_sound	{kind} · ingen lyd
 msg_call_declined	{kind} · afvist
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	En ny version er klar
 
 # ——— Call without a microphone ———
 call_not_heard	Den anden person kan ikke høre dig. Tryk for at tillade mikrofonen.
+call_no_speaker	Der blev ikke fundet nogen højttaler.
+call_no_microphone	Der blev ikke fundet nogen mikrofon.
 
 # ——— Show only this chat ———
 only_chat	Vis kun denne chat

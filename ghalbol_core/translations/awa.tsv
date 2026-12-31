@@ -345,6 +345,7 @@ msg_call_missed_voice	छूटी वॉइस कॉल
 msg_call_missed_video	छूटी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कउनो जवाब नाहीं
+msg_call_no_sound	{kind} · कौनो आवाज नाहीं
 msg_call_declined	{kind} · मना कीन गवा
 msg_call_duration	{kind} · {time}
 day_today	आजु
@@ -462,6 +463,8 @@ update_there	नवा संस्करण तैयार है
 
 # ——— Call without a microphone ———
 call_not_heard	दूसर मनई आपका नाहीं सुनि सकत। माइक के अनुमति देय खातिर दबावा।
+call_no_speaker	कौनो स्पीकर नाहीं मिला।
+call_no_microphone	कौनो माइक नाहीं मिला।
 
 # ——— Show only this chat ———
 only_chat	खाली इहै चैट देखावौ

@@ -345,6 +345,7 @@ msg_call_missed_voice	مِس گٔمٕژ وائس کال
 msg_call_missed_video	مِس گٔمٕژ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_no_answer	{kind} · کانٛہہ جواب نہٕ
+msg_call_no_sound	{kind} · کانٛہہ آواز نہٕ
 msg_call_declined	{kind} · نامنظور کرنہٕ آو
 msg_call_duration	{kind} · {time}
 day_today	اَز
@@ -462,6 +463,8 @@ update_there	نٔو ورژن چھُ تیار
 
 # ——— Call without a microphone ———
 call_not_heard	دۄیِم نفر ہیٚکہِ نہٕ تُہنٛز آواز بوٗزِتھ۔ مائیکروفونس اجازت دِنہٕ خٲطرٕ دَبٲوِو۔
+call_no_speaker	کانٛہہ سپیکر میلیوو نہٕ۔
+call_no_microphone	کانٛہہ مائیکروفون میلیوو نہٕ۔
 
 # ——— Show only this chat ———
 only_chat	صِرف یہِ چیٹ ہٲوِو

@@ -365,6 +365,7 @@ msg_call_missed_voice	Thirrje zanore e humbur
 msg_call_missed_video	Thirrje video e humbur
 msg_call_cancelled	{kind} · u anulua
 msg_call_no_answer	{kind} · pa përgjigje
+msg_call_no_sound	{kind} · pa tingull
 msg_call_declined	{kind} · u refuzua
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Një version i ri është gati
 
 # ——— Call without a microphone ———
 call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin.
+call_no_speaker	Nuk u gjet altoparlant.
+call_no_microphone	Nuk u gjet mikrofon.
 
 # ——— Show only this chat ———
 only_chat	Shfaq vetëm këtë bisedë

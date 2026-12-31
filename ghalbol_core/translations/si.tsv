@@ -365,6 +365,7 @@ msg_call_missed_voice	මඟ හැරුණු හඬ ඇමතුම
 msg_call_missed_video	මඟ හැරුණු වීඩියෝ ඇමතුම
 msg_call_cancelled	{kind} · අවලංගු කළා
 msg_call_no_answer	{kind} · පිළිතුරක් නැත
+msg_call_no_sound	{kind} · හඬක් නැත
 msg_call_declined	{kind} · ප්‍රතික්ෂේප කළා
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	නව අනුවාදයක් සූදානම්
 
 # ——— Call without a microphone ———
 call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙන්නේ නැත. මයික්‍රොෆෝනයට ඉඩ දීමට තට්ටු කරන්න.
+call_no_speaker	ස්පීකරයක් නැත.
+call_no_microphone	මයික්‍රොෆෝනයක් නැත.
 
 # ——— Show only this chat ———
 only_chat	මෙම කතාබහ පමණක් පෙන්වන්න

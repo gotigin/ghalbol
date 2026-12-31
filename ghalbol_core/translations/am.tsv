@@ -365,6 +365,7 @@ msg_call_missed_voice	ያመለጠ የድምፅ ጥሪ
 msg_call_missed_video	ያመለጠ የቪዲዮ ጥሪ
 msg_call_cancelled	{kind} · ተሰርዟል
 msg_call_no_answer	{kind} · መልስ የለም
+msg_call_no_sound	{kind} · ድምፅ የለም
 msg_call_declined	{kind} · ውድቅ ተደርጓል
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	አዲስ ስሪት ዝግጁ ነው
 
 # ——— Call without a microphone ———
 call_not_heard	ሌላው ሰው አይሰማዎትም። ማይክሮፎኑን ለመፍቀድ ይንኩ።
+call_no_speaker	ድምፅ ማጉያ የለም።
+call_no_microphone	ማይክሮፎን የለም።
 
 # ——— Show only this chat ———
 only_chat	ይህን ውይይት ብቻ አሳይ

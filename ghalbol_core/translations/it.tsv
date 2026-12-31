@@ -345,6 +345,7 @@ msg_call_missed_voice	Chiamata vocale persa
 msg_call_missed_video	Videochiamata persa
 msg_call_cancelled	{kind} · annullata
 msg_call_no_answer	{kind} · nessuna risposta
+msg_call_no_sound	{kind} · nessun suono
 msg_call_declined	{kind} · rifiutata
 msg_call_duration	{kind} · {time}
 day_today	Oggi
@@ -462,6 +463,8 @@ update_there	È pronta una nuova versione
 
 # ——— Call without a microphone ———
 call_not_heard	L'altra persona non ti sente. Tocca per consentire il microfono.
+call_no_speaker	Nessun altoparlante trovato.
+call_no_microphone	Nessun microfono trovato.
 
 # ——— Show only this chat ———
 only_chat	Mostra solo questa chat

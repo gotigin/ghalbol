@@ -365,6 +365,7 @@ msg_call_missed_voice	Kiran murya da aka rasa
 msg_call_missed_video	Kiran bidiyo da aka rasa
 msg_call_cancelled	{kind} · an soke
 msg_call_no_answer	{kind} · ba amsa
+msg_call_no_sound	{kind} · babu sauti
 msg_call_declined	{kind} · an ƙi
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Sabon siga ya shirya
 
 # ——— Call without a microphone ———
 call_not_heard	Ɗayan mutumin ba ya jin ka. Taɓa don ba da izinin makirufo.
+call_no_speaker	Babu lasifika.
+call_no_microphone	Babu makirufo.
 
 # ——— Show only this chat ———
 only_chat	Nuna wannan hira kaɗai

@@ -345,6 +345,7 @@ msg_call_missed_voice	মিসড ভয়েস কল
 msg_call_missed_video	মিসড ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
 msg_call_no_answer	{kind} · উত্তর নেই
+msg_call_no_sound	{kind} · কোনো শব্দ নয়
 msg_call_declined	{kind} · প্রত্যাখ্যাত
 msg_call_duration	{kind} · {time}
 day_today	আজ
@@ -462,6 +463,8 @@ update_there	নতুন সংস্করণ তৈরি
 
 # ——— Call without a microphone ———
 call_not_heard	অন্য ব্যক্তি আপনাকে শুনতে পাচ্ছেন না। মাইক্রোফোনের অনুমতি দিতে ট্যাপ করুন।
+call_no_speaker	কোনো স্পিকার পাওয়া যায়নি।
+call_no_microphone	কোনো মাইক্রোফোন পাওয়া যায়নি।
 
 # ——— Show only this chat ———
 only_chat	শুধু এই চ্যাট দেখান

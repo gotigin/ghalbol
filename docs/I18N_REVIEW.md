@@ -298,3 +298,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-30: new texts `call_by_server`, `call_by_hidden_route` and their explanations `call_direct_about`,
   `call_by_server_about`, `call_by_hidden_route_about` written by Claude in all packs, close to the words of
   `hide_address_warning` and `call_say_hidden_route`. Not reviewed. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo, sa.
+- 2026-12-31: `call_no_speaker` and `call_no_microphone` repeat `msg_no_speaker` and `msg_no_microphone` of each pack, and
+  `msg_call_no_sound` uses its `sound_none`. Put together by a program, not read by a native speaker.

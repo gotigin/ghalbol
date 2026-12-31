@@ -345,6 +345,7 @@ msg_call_missed_voice	ચૂકી ગયેલો વૉઇસ કૉલ
 msg_call_missed_video	ચૂકી ગયેલો વીડિયો કૉલ
 msg_call_cancelled	{kind} · રદ થયો
 msg_call_no_answer	{kind} · જવાબ નથી
+msg_call_no_sound	{kind} · કોઈ અવાજ નહીં
 msg_call_declined	{kind} · નકાર્યો
 msg_call_duration	{kind} · {time}
 day_today	આજે
@@ -462,6 +463,8 @@ update_there	નવું વર્ઝન તૈયાર છે
 
 # ——— Call without a microphone ———
 call_not_heard	સામેની વ્યક્તિ તમને સાંભળી શકતી નથી. માઇક્રોફોનની મંજૂરી આપવા ટૅપ કરો.
+call_no_speaker	કોઈ સ્પીકર મળ્યું નહીં.
+call_no_microphone	કોઈ માઇક્રોફોન મળ્યો નહીં.
 
 # ——— Show only this chat ———
 only_chat	ફક્ત આ ચેટ બતાવો

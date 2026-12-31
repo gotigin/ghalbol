@@ -345,6 +345,7 @@ msg_call_missed_voice	مس ٿيل آواز ڪال
 msg_call_missed_video	مس ٿيل وڊيو ڪال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_no_answer	{kind} · ڪو جواب نه
+msg_call_no_sound	{kind} · ڪو آواز نه
 msg_call_declined	{kind} · رد ڪيل
 msg_call_duration	{kind} · {time}
 day_today	اڄ
@@ -462,6 +463,8 @@ update_there	نئون ورزن تيار آهي
 
 # ——— Call without a microphone ———
 call_not_heard	ٻيو ماڻهو توهان کي ٻڌي نٿو سگهي. مائڪروفون جي اجازت ڏيڻ لاءِ دٻايو.
+call_no_speaker	ڪو اسپيڪر نه مليو.
+call_no_microphone	ڪو مائڪروفون نه مليو.
 
 # ——— Show only this chat ———
 only_chat	رڳو هيءَ چيٽ ڏيکاريو

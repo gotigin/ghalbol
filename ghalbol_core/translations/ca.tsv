@@ -345,6 +345,7 @@ msg_call_missed_voice	Trucada de veu perduda
 msg_call_missed_video	Videotrucada perduda
 msg_call_cancelled	{kind} · cancel·lada
 msg_call_no_answer	{kind} · sense resposta
+msg_call_no_sound	{kind} · sense so
 msg_call_declined	{kind} · rebutjada
 msg_call_duration	{kind} · {time}
 day_today	Avui
@@ -462,6 +463,8 @@ update_there	Hi ha una versió nova a punt
 
 # ——— Call without a microphone ———
 call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.
+call_no_speaker	No s'ha trobat cap altaveu.
+call_no_microphone	No s'ha trobat cap micròfon.
 
 # ——— Show only this chat ———
 only_chat	Mostra només aquest xat

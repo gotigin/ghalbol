@@ -365,6 +365,7 @@ msg_call_missed_voice	Zmeškaný hlasový hovor
 msg_call_missed_video	Zmeškaný videohovor
 msg_call_cancelled	{kind} · zrušený
 msg_call_no_answer	{kind} · bez odpovede
+msg_call_no_sound	{kind} · bez zvuku
 msg_call_declined	{kind} · odmietnutý
 msg_call_duration	{kind} · {time}
 
@@ -484,6 +485,8 @@ update_there	Je pripravená nová verzia
 
 # ——— Call without a microphone ———
 call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.
+call_no_speaker	Nenašiel sa žiadny reproduktor.
+call_no_microphone	Nenašiel sa žiadny mikrofón.
 
 # ——— Show only this chat ———
 only_chat	Zobraziť len tento chat
