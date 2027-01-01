@@ -86,6 +86,13 @@ public final class GhalbolOnlineService extends Service {
         return sWanted;
     }
 
+    /** Android may have refused it when the alarm opened the account. Only on the main thread. */
+    static void startIfMissing(Context context) {
+        if (sWanted && sRunning == null) {
+            start(context);
+        }
+    }
+
     public static void setInCall(final boolean inCall) {
         MAIN.post(
                 new Runnable() {

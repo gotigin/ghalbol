@@ -28,6 +28,8 @@ public final class GhalbolOff extends BroadcastReceiver {
     private static final String ALIVE = "alive";
     /** Updated from a version that did not note {@link #ALIVE}, and not opened since. */
     private static final String UPDATED = "updated";
+    /** For a paused app to ask for what waits. The phone stays awake as long. */
+    private static final long LOOK_FOR_MS = 10 * 1000;
 
     // ---- Called from Rust on any thread ----
 
@@ -88,7 +90,11 @@ public final class GhalbolOff extends BroadcastReceiver {
         prefs(context).edit().putLong(ALIVE, System.currentTimeMillis()).apply();
     }
 
-    /** In the process of the alarm: if the app's own process is gone, a new one looks what to do. */
+    /**
+     * In the process of the alarm: if the app's own process is gone, a new one looks what to do. Also if
+     * Android has put it aside as one that does nothing: so it is without our service, and then it is
+     * paused, and nothing else would end that.
+     */
     static void lookFor(Context context) {
         ActivityManager am = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
         java.util.List<ActivityManager.RunningAppProcessInfo> running = am.getRunningAppProcesses();
@@ -96,7 +102,9 @@ public final class GhalbolOff extends BroadcastReceiver {
             return;
         }
         for (ActivityManager.RunningAppProcessInfo process : running) {
-            if (context.getPackageName().equals(process.processName)) {
+            if (context.getPackageName().equals(process.processName)
+                    && process.importance
+                            < ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED) {
                 // Also when the phone has paused it. A question to a paused app could end it.
                 return;
             }
@@ -104,11 +112,15 @@ public final class GhalbolOff extends BroadcastReceiver {
         context.sendBroadcast(new Intent(context, GhalbolOff.class));
     }
 
-    // ---- The process is new ----
+    // ---- The process is new, or was put aside ----
 
     @Override
     public void onReceive(final Context context, Intent intent) {
-        if (GhalbolOnlineService.isWanted() || !isExpected(context) || isTold(context)) {
+        if (GhalbolOnlineService.isWanted()) {
+            lookAtConnections(context);
+            return;
+        }
+        if (!isExpected(context) || isTold(context)) {
             return;
         }
         final PendingResult result = goAsync();
@@ -123,6 +135,21 @@ public final class GhalbolOff extends BroadcastReceiver {
                         result.finish();
                     }
                 });
+    }
+
+    private void lookAtConnections(Context context) {
+        GhalbolOnlineService.startIfMissing(context);
+        GhalbolWake.woken();
+        final PendingResult result = goAsync();
+        new Handler(Looper.getMainLooper())
+                .postDelayed(
+                        new Runnable() {
+                            @Override
+                            public void run() {
+                                result.finish();
+                            }
+                        },
+                        LOOK_FOR_MS);
     }
 
     private static boolean isTold(Context context) {
