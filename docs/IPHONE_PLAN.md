@@ -16,13 +16,13 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 - The paused app hears the signal for a message. The question about the camera, its page ("no camera" in a simulator), Contacts, blocked contacts, the QR code, pasting a link, Ringtone and Message sound work (run 52992898453). An account and Settings work on a simulated iPad (run 52974573211).
 - Two copies of the app on a simulated iPhone rang and talked: GhalBol's own page, way "Direct", sound in both directions for half an hour with 26 and 29 short gaps (run 53014904376).
 - That call was also ended, and the message about it stands in the chat. Every page of Settings, "Write to us" up to its arrival, the private key, the password, the language, the App log and the question before Delete account work (run 53037793045).
+- A long press in a field offers Copy, Cut and Paste also when another field had the focus (`patches/makepad/menu_of_the_field_in_focus.rs.patch`), and the whole test passed for the first time, with all five pictures for the App Store (run 53072739053).
 - The package for the store is built, checked and signed with a test certificate (run 53003647861). Only Apple's own check is left.
 - Some parts are written but have not run; see [What is written](#what-is-written).
 
 **Not done**
 
 - Untried in the simulator: sending a file (its page opens), a video call (there is no camera).
-- In run 53037793045 a long press in a field offered nothing while another field had the focus: that field took the new one's menu away. `patches/makepad/menu_of_the_field_in_focus.rs.patch` should end it, on Android too; not yet seen.
 - Apple's page for calls can only be tried on a real iPhone. In run 52992898453 the call was declined the moment it was reported to that page, with nobody touching it. So in a simulator GhalBol's own page rings (`ios_calls.rs`).
 - What is under [What is still missing](#what-is-still-missing), the wake-up above all.
 
@@ -49,7 +49,7 @@ All fields share one view of iOS, which reports its whole text after each letter
 
 **Red runs**
 
-The iPhone test is red as soon as one step fails, so it has been red in every run so far; most reds were the test's or the slow Mac's fault. Collect changes and push once for each test. "Run workflow" by hand is only there once the file is on the main branch.
+The iPhone test is red as soon as one step fails. Before run 53072739053 every run was red, mostly through the test's or the slow Mac's fault. Collect changes and push once for each test. "Run workflow" by hand is only there once the file is on the main branch.
 
 **The signal in the simulator**
 
