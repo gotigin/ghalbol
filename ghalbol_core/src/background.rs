@@ -26,6 +26,88 @@ pub(crate) fn doubt_connections() {
     DOUBTS.fetch_add(1, Ordering::SeqCst);
 }
 
+/// Counts the times when the connections are certainly or very probably dead: make new ones at once.
+static DEAD: AtomicU64 = AtomicU64::new(0);
+
+pub(crate) fn dead() -> u64 {
+    DEAD.load(Ordering::SeqCst)
+}
+
+/// Networks forget a quiet connection, mobile ones sooner than others, and nobody tells us.
+const CONNECTIONS_LAST_MS: i64 = 60 * 1000;
+/// A signal and the clocks notice the same stop, in either order.
+const SAME_STOP_MS: i64 = 10 * 1000;
+/// A message that waited this long in the mailbox while the app stood still: the signal for it, which
+/// the mailbox sends after three seconds, has not ended the stop.
+const SIGNAL_IN_VAIN_MS: i64 = 5 * 60 * 1000;
+/// Once may be a phone without a network.
+const TOO_OFTEN_IN_VAIN: u8 = 2;
+
+/// By the clock on the wall, because that one goes on while the processor sleeps.
+struct Looks {
+    /// The app ran last.
+    last_ms: i64,
+    /// The last long stop.
+    from_ms: i64,
+    to_ms: i64,
+    /// For that stop the connections were given up, or a message was late.
+    gave_up: bool,
+    was_late: bool,
+    in_vain: u8,
+}
+
+static LOOKS: Mutex<Looks> = Mutex::new(Looks::new());
+
+impl Looks {
+    const fn new() -> Self {
+        Self { last_ms: 0, from_ms: 0, to_ms: 0, gave_up: false, was_late: false, in_vain: 0 }
+    }
+
+    fn look(&mut self, now_ms: i64) {
+        if self.last_ms > 0 && now_ms - self.last_ms >= CONNECTIONS_LAST_MS {
+            (self.from_ms, self.to_ms) = (self.last_ms, now_ms);
+            (self.gave_up, self.was_late) = (false, false);
+        }
+        self.last_ms = now_ms;
+    }
+
+    /// A signal came. True if it ended a long stop: what it is for must not wait until a dead
+    /// connection is found out, because a phone may pause the app again after five seconds.
+    fn give_up_connections(&mut self, now_ms: i64) -> bool {
+        self.look(now_ms);
+        let just = self.to_ms > 0 && (0..SAME_STOP_MS).contains(&(now_ms - self.to_ms));
+        just && !std::mem::replace(&mut self.gave_up, true)
+    }
+
+    /// A message came that is in the mailbox since `stored_ms`.
+    fn mail(&mut self, stored_ms: i64, now_ms: i64) {
+        self.look(now_ms);
+        let waited = self.to_ms - stored_ms;
+        if stored_ms >= self.from_ms && waited >= SIGNAL_IN_VAIN_MS && !std::mem::replace(&mut self.was_late, true) {
+            self.in_vain = self.in_vain.saturating_add(1);
+        }
+    }
+}
+
+fn looks() -> std::sync::MutexGuard<'static, Looks> {
+    LOOKS.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// The wake-up signal: a message or a call waits for us.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub(crate) fn woken() {
+    if looks().give_up_connections(crate::call_state::now_ms()) {
+        crate::flow_log::info("app", "connections from before the stop given up");
+        crate::coord::forget_connections();
+        DEAD.fetch_add(1, Ordering::SeqCst);
+    }
+    look_at_connections();
+}
+
+pub(crate) fn mail_came(stored_ms: i64) {
+    looks().mail(stored_ms, crate::call_state::now_ms());
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Stop {
     /// The processor slept, with everything on the device.
@@ -154,6 +236,8 @@ pub(crate) fn start() {
         note_opened();
         let mut alarm_set: Option<SystemTime> = None;
         let mut connection = Connection::default();
+        // The time without the app, or without the account, is no stop.
+        *looks() = Looks::new();
         while WATCH.load(Ordering::SeqCst) == mine {
             // Short sleeps count here, as they do for the alarm.
             if alarm_set.is_none_or(|at| at.elapsed().map_or(true, |t| t > PUT_OFF_ALARM)) {
@@ -162,6 +246,7 @@ pub(crate) fn start() {
             }
             let (running, wall) = (Instant::now(), SystemTime::now());
             std::thread::sleep(LOOK_EVERY);
+            looks().look(crate::call_state::now_ms());
             // A clock that was set only makes us ask once too often.
             match stop_between(running.elapsed(), wall.elapsed().unwrap_or_default()) {
                 None => {
@@ -295,7 +380,7 @@ fn standing(setting: PhoneSetting, paused: u8) -> Background {
 }
 
 /// The step of telling that is due, as it is remembered afterwards. Only where a pause keeps messages
-/// and calls away: the background is forbidden, or no signal can end the pause. At most once for
+/// and calls away: the background is forbidden, or no signal can end the pause or has done so. At most once for
 /// Android's setting and once for the maker's.
 fn step_due(setting: PhoneSetting, signal_wakes: bool, paused: u8, told: u8) -> Option<u8> {
     if signal_wakes && setting != PhoneSetting::Forbidden {
@@ -322,7 +407,7 @@ pub fn take_background_notice(app_namespace: &str) -> bool {
     let Ok(told) = crate::preferences_v1::background_told_get(&cfg) else {
         return false;
     };
-    let Some(step) = step_due(setting_of(state), signal_wakes(state), paused, told) else {
+    let Some(step) = step_due(setting_of(state), signal_wakes(state) && looks().in_vain < TOO_OFTEN_IN_VAIN, paused, told) else {
         return false;
     };
     // Not remembered means it would come again each time: then rather not at all.
@@ -337,6 +422,7 @@ pub fn open_background_settings() {
     crate::incoming_call_android::open_battery_settings(phone_setting() == PhoneSetting::Free);
     // What was measured before says nothing about the new setting.
     PAUSED.store(0, Ordering::SeqCst);
+    looks().in_vain = 0;
 }
 
 #[cfg(test)]
@@ -352,6 +438,46 @@ mod tests {
         assert_eq!(stop_between(s(2), s(302)), Some(Stop::Asleep(s(300))));
         assert_eq!(stop_between(s(32), s(302)), Some(Stop::Paused(s(30))), "both");
         assert_eq!(stop_between(s(2), Duration::ZERO), None, "the clock was set back");
+    }
+
+    #[test]
+    fn a_signal_after_a_long_stop_gives_the_old_connections_up_once() {
+        let s = |s: i64| 1_000_000 + s * 1000;
+        let mut looks = Looks::new();
+        assert!(!looks.give_up_connections(s(0)), "just opened");
+        looks.look(s(2));
+        assert!(!looks.give_up_connections(s(40)), "a short stop: they may live");
+        assert!(looks.give_up_connections(s(1000)), "the signal comes before the clocks");
+        looks.look(s(1001));
+        assert!(!looks.give_up_connections(s(1005)), "the next signal leaves the new ones alone");
+        looks.look(s(2000));
+        assert!(looks.give_up_connections(s(2001)), "the clocks noticed the stop first");
+        looks.look(s(3000));
+        for t in 3001..3030 {
+            looks.look(s(t));
+        }
+        assert!(!looks.give_up_connections(s(3030)), "the app runs since half a minute");
+        looks.look(s(10));
+        assert!(!looks.give_up_connections(s(11)), "the clock was set back");
+    }
+
+    #[test]
+    fn messages_that_no_signal_brought_are_counted_once_for_each_stop() {
+        let s = |s: i64| 1_000_000 + s * 1000;
+        let mut looks = Looks::new();
+        looks.look(s(0));
+        looks.mail(s(890), s(900));
+        assert_eq!(looks.in_vain, 0, "the signal brought it after ten seconds");
+        looks.look(s(902));
+        looks.mail(s(1000), s(2000));
+        looks.mail(s(1001), s(2001));
+        assert_eq!(looks.in_vain, 1);
+        looks.look(s(2002));
+        looks.mail(s(700), s(3000));
+        assert_eq!(looks.in_vain, 1, "it waited since before the stop");
+        looks.look(s(3002));
+        looks.mail(s(3100), s(4000));
+        assert_eq!(looks.in_vain, TOO_OFTEN_IN_VAIN);
     }
 
     #[test]
