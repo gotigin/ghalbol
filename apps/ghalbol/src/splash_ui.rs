@@ -1973,6 +1973,19 @@ script_mod! {
                                 height: 280
                             }
                         }
+                        // The camera's picture of "Scan QR", for the same reason.
+                        scan_beside := SolidView{
+                            visible: false
+                            show_bg: true
+                            draw_bg.color: #0B1220
+                            width: Fit
+                            height: Fit
+                            padding: 12
+                            scan_preview_beside := Image{
+                                width: 320
+                                height: 240
+                            }
+                        }
                         sheet_column := View{
                             width: Fill
                             height: Fill

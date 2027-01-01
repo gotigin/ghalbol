@@ -5,6 +5,7 @@ use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, FileStanding, RosterEntry};
 use crate::app_call::AfterQuestion;
 use crate::app_chat_list::ListFilter;
+use crate::app_invite::shape_within;
 use crate::App;
 use crate::app_message::Fresh;
 use crate::chat_helpers::*;
@@ -1710,17 +1711,21 @@ impl App {
         // Linux builds a mip chain per frame and skips redraw outside draw events —
         // that is why the camera log showed ~30fps while the UI looked frozen.
         let texture = rgba_to_bgra_texture(cx, w, h, &rgba);
-        let image = self.ui.image(cx, ids!(scan_preview));
-        image.set_texture(cx, Some(texture));
-        // The shape of the camera's picture, upright on a phone, within the width of the page.
-        let page = self.ui.widget(cx, ids!(scan_frame)).area().rect(cx).size.x - 24.0;
-        let room = dvec2(if page > 0.0 { page.min(320.0) } else { 240.0 }, 320.0);
-        let scale = (room.x / f64::from(w)).min(room.y / f64::from(h));
-        let (width, height) = (f64::from(w) * scale, f64::from(h) * scale);
-        let mut preview = self.ui.widget(cx, ids!(scan_preview));
+        // Beside the page in a low window (`fit_sheet`), else within the width of the page.
+        let (id, room) = match self.scan_room_beside(cx) {
+            Some(room) => (ids!(scan_preview_beside), room),
+            None => {
+                let page = self.ui.widget(cx, ids!(scan_frame)).area().rect(cx).size.x - 24.0;
+                (ids!(scan_preview), dvec2(if page > 0.0 { page.min(320.0) } else { 240.0 }, 320.0))
+            }
+        };
+        self.ui.image(cx, id).set_texture(cx, Some(texture));
+        // The shape of the camera's picture, upright on a phone.
+        let DVec2 { x: width, y: height } = shape_within(room, dvec2(f64::from(w), f64::from(h)));
+        let mut preview = self.ui.widget(cx, id);
         script_apply_eval!(cx, preview, { width: #(width) height: #(height) });
         // set_texture only auto-redraws inside a draw event; Signal polls need this.
-        self.ui.widget(cx, ids!(scan_preview)).redraw(cx);
+        self.ui.widget(cx, id).redraw(cx);
     }
 
     /// The chat whose notice was tapped, whatever stands on the screen now.
