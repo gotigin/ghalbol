@@ -13,6 +13,7 @@
 mod aec;
 mod android_audio;
 mod audio_device;
+mod catch_up;
 mod codec;
 mod crypto;
 mod jitter;
