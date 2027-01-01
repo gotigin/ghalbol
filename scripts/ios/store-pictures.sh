@@ -81,29 +81,39 @@ open_account B "Noor"
 must "B: chat with Noor" phone B click 20 "Noor"
 sleep 3
 store 5-chat-dark
-# The two find each other first. On this Mac that takes longer than a call rings.
+# Each has to run once more after its pause before the other can find it, so the first call may come too late.
 home
 front A
 sleep 20
-home
-front B
-across B "Noor" 90
-sleep 1
-may "B: Voice call" phone B click 20 "Voice call"
-# Quickly: it rings for 45 seconds, and reading the screen takes this Mac several.
-home
-look A
-xcrun simctl launch "$PHONE" "$(id_of A)" >/dev/null
-if may "A: the call rings" phone A wait 40 "Accept"; then
+RINGS=no
+for try in 1 2 3; do
+  home
+  front B
+  if ! phone B wait 3 "Speaker" >/dev/null 2>&1; then
+    across B "Noor" 90
+    sleep 1
+    say "call $try"
+    phone B click 20 "Voice call" >/dev/null || continue
+  fi
+  # Quickly: it rings for 45 seconds, and reading the screen takes this Mac several.
+  home
+  look A
+  xcrun simctl launch "$PHONE" "$(id_of A)" >/dev/null
+  phone A wait 60 "Accept" >/dev/null 2>&1 && RINGS=yes && break
+done
+if [[ "$RINGS" == yes ]]; then
+  good "A: the call rings"
   store 3-rings
   phone A click 20 "Accept" >/dev/null
   may "A: answered" phone A wait 40 "Speaker"
   sleep 6
   store 4-call
   hang_up A
+else
+  bad "A: the call rings"
 fi
 grep -h "panicked" "$OUT"/app-*.log
-sort -s -k1,1 "$OUT"/times-*.log | grep -v "call_audio" | cut -c1-200 | tail -n 150
+sort -s -k1,1 "$OUT"/times-*.log | grep -v "call_audio" | cut -c1-200 | grep -v "typing:" | tail -n 250
 
 # For whoever can read the log but not download the pictures. Long lines would be cut there.
 for file in "$OUT"/store-*.jpg; do

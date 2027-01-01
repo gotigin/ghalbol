@@ -120,8 +120,8 @@ start() {
   look "$1"
   SIMCTL_CHILD_GHALBOL_APP_ID="$id" xcrun simctl launch \
     --stdout="$OUT/app-$1.log" --stderr="$OUT/app-$1.err.log" "$PHONE" "$id" || stop "$1: the app does not start"
-  # The same with the time of each line.
-  tail -n +1 -F "$OUT/app-$1.log" 2>/dev/null |
+  # What GhalBol tells, with the time of each line.
+  tail -n +1 -F "$OUT/app-$1.err.log" 2>/dev/null |
     perl -MPOSIX -ne 'BEGIN { $| = 1 } print strftime("%H:%M:%S ", localtime), "'"$1"' ", $_' >"$OUT/times-$1.log" &
   PIDS+=($!)
 }
@@ -201,23 +201,27 @@ letters() { grep -c "typing: .*letters" "$OUT/app-$1.err.log" || true; }
 
 # fill <A|B> <words in the empty field> <text>
 fill() {
-  must "$1: field \"$2\"" phone "$1" click 60 "$2"
-  # The first field of all makes iOS load its keyboard. On a small Mac that takes up to half a
-  # minute, and what is typed meanwhile is lost: a person would wait for the cursor as well.
-  for _ in $(seq 1 60); do
-    grep -qE "typing: .*(DidShow|DidHide)" "$OUT/app-$1.err.log" && break
-    sleep 2
-  done
-  sleep 2
   local before now=0
   before="$(letters "$1")"
-  phone "$1" type "$3"
-  # On a busy Mac letters reach the app up to a minute later. The next tap would come before them.
-  for _ in $(seq 1 60); do
-    now="$(letters "$1")"
-    # Each one is a key and a letter.
-    ((now - before >= 2 * ${#3})) && break
+  # When the Mac stands still in the middle of a tap, it is a long one for iOS, and the field stays as it was.
+  for _ in 1 2 3; do
+    must "$1: field \"$2\"" phone "$1" click 60 "$2"
+    # The first field of all makes iOS load its keyboard. On a small Mac that takes up to half a
+    # minute, and what is typed meanwhile is lost: a person would wait for the cursor as well.
+    for _ in $(seq 1 30); do
+      grep -qE "typing: .*(DidShow|DidHide)" "$OUT/app-$1.err.log" && break
+      sleep 2
+    done
     sleep 2
+    phone "$1" type "$3"
+    # On a busy Mac letters reach the app up to a minute later. The next tap would come before them.
+    for _ in $(seq 1 30); do
+      now="$(letters "$1")"
+      # Each one is a key and a letter.
+      ((now - before >= 2 * ${#3})) && break
+      sleep 2
+    done
+    ((now > before)) && break
   done
   sleep 1
   say "$1: \"$2\" got $((now - before)) letters"
