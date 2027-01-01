@@ -424,7 +424,7 @@ fn delivery_worker_loop(ws_url: String) {
                         }
                         let (arrived, doubts) = (session.arrived(), crate::background::doubts());
                         let doubted = match pulse.next(Instant::now(), arrived, doubts) {
-                            _ if crate::background::dead() != dead => Err("it is from before a stop".to_string()),
+                            _ if crate::background::dead() != dead => Err("no answer from the mailbox expected after a stop".to_string()),
                             Beat::Fine => Ok(()),
                             Beat::Ask => session.ping().await,
                             Beat::Lost => Err("no answer from the mailbox".to_string()),
