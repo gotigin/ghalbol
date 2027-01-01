@@ -53,7 +53,12 @@ impl App {
             let on = choice.ask == chosen;
             let sign = if on { menu_row::CHOSEN } else { menu_row::NOT_CHOSEN };
             let name = i18n::tr(choice.name);
-            let about = if choice.about.is_empty() { String::new() } else { i18n::tr(choice.about) };
+            // On a phone the account is open by then: only the screen asks.
+            let about = match choice.ask {
+                AskPassword::Away | AskPassword::Start if cfg!(target_os = "android") => "ask_arrives",
+                _ => choice.about,
+            };
+            let about = if about.is_empty() { String::new() } else { i18n::tr(about) };
             let id = choice.id;
             script_eval!(cx, {
                 mod.state.asks.push({ id: #(id) name: #(name) about: #(about) sign: #(sign) on: #(on) })
@@ -92,9 +97,10 @@ impl App {
         self.paint_ask_password(cx, host::ask_password(&self.namespace), done.err());
     }
 
-    /// The app starts on a device that doesn't ask: no password page while the account opens.
+    /// The app starts and the account opens by itself: no password page until it is known whether the
+    /// window asks.
     pub(crate) fn open_without_password(&mut self, cx: &mut Cx) {
-        if self.session.is_some() || host::ask_password(&self.namespace) != AskPassword::Never {
+        if self.session.is_some() || !host::opens_by_itself(&self.namespace) {
             return;
         }
         bg_jobs::start_kept_account(self.namespace.clone());

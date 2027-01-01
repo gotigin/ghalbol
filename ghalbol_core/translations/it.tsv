@@ -176,6 +176,7 @@ ask_password_title	Quando chiedere la password
 ask_away	Dopo 5 minuti di assenza
 ask_start	All'avvio di GhalBol
 ask_start_body	Anche dopo un aggiornamento o un riavvio di questo dispositivo.
+ask_arrives	Messaggi e chiamate arrivano anche prima di inserire la password.
 ask_never	Non chiedere su questo dispositivo
 ask_never_body	Chiunque possa usare questo dispositivo mentre è sbloccato può aprire le tue chat.
 ask_password_note	«Blocca», «Esci» e «Mostra solo questa chat» la chiedono sempre. La tua password e la tua chiave privata continuano a funzionare.
@@ -482,6 +483,8 @@ allow_lock_screen	Chiamate sulla schermata di blocco
 allow_microphone	Microfono
 allow_camera	Fotocamera
 background_switch	Se l'interruttore in quella pagina è già attivo, non basta: tocca le parole accanto e scegli l'uso senza limiti.\n\n“Consenti l'utilizzo in background” → “Senza limitazioni”
+was_off	GhalBol era spento: {from} – {to}
+was_off_body	In questo periodo messaggi e chiamate non potevano raggiungerti. I messaggi in attesa arrivano ora. Potresti aver perso delle chiamate.
 
 # ——— Your turn ———
 filter_all	Tutte

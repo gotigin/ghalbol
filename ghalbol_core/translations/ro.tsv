@@ -176,6 +176,7 @@ ask_password_title	Când să ceară parola
 ask_away	După 5 minute de absență
 ask_start	Când pornește GhalBol
 ask_start_body	Și după o actualizare sau după repornirea acestui dispozitiv.
+ask_arrives	Mesajele și apelurile sosesc chiar înainte să introduci parola.
 ask_never	Nu cere pe acest dispozitiv
 ask_never_body	Oricine poate folosi acest dispozitiv cât timp e deblocat îți poate deschide conversațiile.
 ask_password_note	„Blochează”, „Deconectează-te” și „Arată doar acest chat” o cer mereu. Parola și cheia ta privată funcționează în continuare.
@@ -482,6 +483,8 @@ allow_lock_screen	Apeluri pe ecranul de blocare
 allow_microphone	Microfon
 allow_camera	Cameră
 background_switch	Dacă comutatorul de pe acea pagină este deja pornit, nu este suficient: atingeți cuvintele de lângă el și alegeți utilizarea fără limite.\n\n“Permite folosirea în fundal” → “Fără restricții”
+was_off	GhalBol a fost oprit: {from} – {to}
+was_off_body	În acest timp, mesajele și apelurile nu puteau ajunge la tine. Mesajele în așteptare sosesc acum. Poate ai apeluri ratate.
 
 # ——— Your turn ———
 filter_all	Toate

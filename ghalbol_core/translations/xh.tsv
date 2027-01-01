@@ -188,6 +188,7 @@ ask_password_title	Icelwa nini iphasiwedi
 ask_away	Emva kwemizuzu emi-5 ungekho
 ask_start	Xa iGhalBol iqala
 ask_start_body	Nasemva kohlaziyo, okanye emva kokuba esi sixhobo siqalise kwakhona.
+ask_arrives	Imiyalezo neminxeba iyangena nangaphambi kokuba ufake iphasiwedi.
 ask_never	Musa ukucela kwesi sixhobo
 ask_never_body	Nabani na onokusebenzisa esi sixhobo xa sivuliwe angazivula iincoko zakho.
 ask_password_note	I-"Tshixa", "Phuma" ne-"Bonisa le ncoko kuphela" zihlala zicela. Iphasiwedi yakho nesitshixo sakho sabucala ziyaqhubeka zisebenza.
@@ -504,6 +505,8 @@ allow_lock_screen	Iminxeba kwisikrini esitshixiweyo
 allow_microphone	Imakrofoni
 allow_camera	Ikhamera
 background_switch	Ukuba iswitshi ekuloo phepha sele ivuliwe, oko akwanelanga: cofa amagama asecaleni kwayo uze ukhethe ukusetyenziswa ngaphandle kwemida.\n\n“Allow background usage” → “Unrestricted”
+was_off	I-GhalBol ibicinyiwe: {from} – {to}
+was_off_body	Ngeli xesha imiyalezo neminxeba ayikwazanga ukufika kuwe. Imiyalezo ebilindile iyangena ngoku. Kusenokwenzeka ukuba kukho iminxeba engaphendulwanga.
 
 # ——— Your turn ———
 filter_all	Zonke

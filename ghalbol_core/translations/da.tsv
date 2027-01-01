@@ -188,6 +188,7 @@ ask_password_title	Hvornår adgangskoden skal kræves
 ask_away	Efter 5 minutter væk
 ask_start	Når GhalBol starter
 ask_start_body	Også efter en opdatering, eller når denne enhed er genstartet.
+ask_arrives	Beskeder og opkald når frem, også før du indtaster adgangskoden.
 ask_never	Spørg ikke på denne enhed
 ask_never_body	Alle, der kan bruge denne enhed, mens den er låst op, kan åbne dine chats.
 ask_password_note	"Lås", "Log ud" og "Vis kun denne chat" spørger altid. Din adgangskode og din private nøgle virker stadig.
@@ -504,6 +505,8 @@ allow_lock_screen	Opkald på låseskærmen
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Hvis kontakten på den side allerede er slået til, er det ikke nok: tryk på ordene ved siden af, og vælg brug uden begrænsninger.\n\n“Tillad brug i baggrunden” → “Ubegrænset”
+was_off	GhalBol var slukket: {from} – {to}
+was_off_body	I denne tid kunne beskeder og opkald ikke nå frem til dig. Ventende beskeder kommer nu. Du kan have ubesvarede opkald.
 
 # ——— Your turn ———
 filter_all	Alle

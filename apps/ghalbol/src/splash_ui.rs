@@ -489,6 +489,23 @@ script_mod! {
                                         }
                                         update_aside_button := ClearBtn{}
                                     }
+                                    // The app was not running for a while (`App::show_off_time`).
+                                    off_row := View{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 4
+                                        align: Align{y: 0.5}
+                                        off_button := HubDestBtn{
+                                            text: ""
+                                            draw_bg.color: look.mine
+                                            draw_bg.color_hover: look.mine_hover
+                                            draw_bg.color_down: look.mine_down
+                                            draw_bg.color_focus: look.mine
+                                        }
+                                        off_aside_button := ClearBtn{}
+                                    }
                                     // On one line in a low, wide window (`low_window.rs`).
                                     roster_tools := View{
                                     width: Fill

@@ -176,6 +176,7 @@ ask_password_title	पासवर्ड कब पूछल जाव
 ask_away	5 मिनट दूर रहला के बाद
 ask_start	जब GhalBol चालू होखे
 ask_start_body	अपडेट के बाद भा ई डिवाइस फेर से चालू भइला के बाद भी।
+ask_arrives	पासवर्ड डाले से पहिले भी संदेश आ कॉल आवेला।
 ask_never	एह डिवाइस पर मत पूछीं
 ask_never_body	जे एह डिवाइस के अनलॉक रहला पर इस्तेमाल कर सकेला, ऊ राउर चैट खोल सकेला।
 ask_password_note	"लॉक", "लॉग आउट" आ "खाली ई चैट देखाईं" हमेशा पूछेला। राउर पासवर्ड आ निजी चाबी काम करत रही।
@@ -482,6 +483,8 @@ allow_lock_screen	लॉक स्क्रीन पर कॉल
 allow_microphone	माइक
 allow_camera	कैमरा
 background_switch	ओह पन्ना पर स्विच पहिले से चालू होखे तबो काफी नइखे: बगल के शब्दन पर दबाईं आ बिना रोक-टोक इस्तेमाल चुनीं।\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol बंद रहल: {from} – {to}
+was_off_body	एह दौरान संदेश आ कॉल रउरा तक ना पहुँच सकल। रुकल संदेश अब आ रहल बा। हो सकेला कि कुछ कॉल छूट गइल होखे।
 
 # ——— Your turn ———
 filter_all	सब

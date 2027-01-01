@@ -188,6 +188,7 @@ ask_password_title	Lano ban kylli ia ka ktien rieh
 ask_away	Hadien 5 minit ba phi leit noh
 ask_start	Haba GhalBol ka sdang
 ask_start_body	Ruh hadien ka update, lane hadien ba ka device kane ka sdang biang.
+ask_arrives	Ki jingthoh bad ki khot ki poi wat shwa ba phin thep ia ka ktien rieh.
 ask_never	Wat kylli ha kane ka device
 ask_never_body	Uno uno uba lah ban pyndonkam ia kane ka device katba ka plie, u lah ban plie ia ki chat jong phi.
 ask_password_note	"Khang", "Mih noh" bad "Pyni tang ia kane ka jingiakren" ki kylli barabor. Ka ktien rieh bad ka kunji shimet jong phi ki dang treikam.
@@ -504,6 +505,8 @@ allow_lock_screen	Ki khot ha ka lock screen
 allow_microphone	Mic
 allow_camera	Kamera
 background_switch	Lada ka switch ha kata ka page ka la on lypa, kam pat biang: nion ia ki kyntien harud jong ka bad jied ban pyndonkam khlem jingkhang.\n\n“Allow background usage” → “Unrestricted”
+was_off	Ka GhalBol ka la iap: {from} – {to}
+was_off_body	Ha kane ka por, ki jingthoh bad ki khot kim shym lah ban poi sha phi. Ki jingthoh ba ap ki wan poi mynta. Lehse phi la duh katto katne ki khot.
 
 # ——— Your turn ———
 filter_all	Baroh

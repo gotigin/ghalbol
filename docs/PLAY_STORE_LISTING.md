@@ -44,7 +44,7 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 
 **Good to know**
 - One-to-one chats only, no groups
-- After restarting your phone, open GhalBol once and unlock it, so that messages and calls reach you. Or choose in Settings that this phone doesn't ask for the password
+- Messages and calls reach you after a restart of your phone too, even before you open GhalBol
 - We can't reset your password, because we don't have it. Keep it safe
 
 GhalBol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Questions: support@gotigin.com or ghalbol.com.
@@ -126,7 +126,7 @@ Previous: v1.0.1 — native calls and connectivity fixes. v1.0.0 — initial rel
 
 ## Android process
 
-Native connect runs in the app process, which `GhalbolOnlineService` keeps from unlock to log out. An incoming call posts a notification. After a reboot or an app update, a notification asks the person to open and unlock the app; until then no messages or calls arrive.
+Native connect runs in the app process, which `GhalbolOnlineService` keeps from unlock to log out. An incoming call posts a notification. After a reboot or an app update the account opens by itself and messages and calls arrive; the window still asks for the password.
 
 Play Console asks for a declaration, with a short video, for each foreground service type (App content, Foreground service permissions):
 

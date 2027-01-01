@@ -188,6 +188,7 @@ ask_password_title	Parola ne zaman sorulsun
 ask_away	5 dakika uzak kaldıktan sonra
 ask_start	GhalBol başladığında
 ask_start_body	Güncellemeden veya bu cihaz yeniden başladıktan sonra da.
+ask_arrives	Mesajlar ve aramalar parolayı girmeden önce de gelir.
 ask_never	Bu cihazda sorma
 ask_never_body	Bu cihazı kilidi açıkken kullanabilen herkes sohbetlerinizi açabilir.
 ask_password_note	"Kilitle", "Çıkış yap" ve "Yalnızca bu sohbeti göster" her zaman sorar. Parolanız ve özel anahtarınız çalışmaya devam eder.
@@ -504,6 +505,8 @@ allow_lock_screen	Kilit ekranında aramalar
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	O sayfadaki anahtar zaten açıksa bu yeterli değildir: yanındaki sözcüklere dokunun ve sınırsız kullanımı seçin.\n\n“Arka planda kullanıma izin ver” → “Kısıtlanmamış”
+was_off	GhalBol kapalıydı: {from} – {to}
+was_off_body	Bu sürede mesajlar ve aramalar size ulaşamadı. Bekleyen mesajlar şimdi geliyor. Cevapsız aramalarınız olabilir.
 
 # ——— Your turn ———
 filter_all	Tümü

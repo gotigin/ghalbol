@@ -176,6 +176,7 @@ ask_password_title	Milloin salasanaa kysytään
 ask_away	Kun olet ollut poissa 5 minuuttia
 ask_start	Kun GhalBol käynnistyy
 ask_start_body	Myös päivityksen tai tämän laitteen uudelleenkäynnistyksen jälkeen.
+ask_arrives	Viestit ja puhelut saapuvat jo ennen salasanan syöttämistä.
 ask_never	Älä kysy tällä laitteella
 ask_never_body	Kuka tahansa, joka voi käyttää tätä laitetta sen ollessa auki, voi avata keskustelusi.
 ask_password_note	”Lukitse”, ”Kirjaudu ulos” ja ”Näytä vain tämä keskustelu” kysyvät aina. Salasanasi ja yksityinen avaimesi toimivat edelleen.
@@ -482,6 +483,8 @@ allow_lock_screen	Puhelut lukitusnäytöllä
 allow_microphone	Mikrofoni
 allow_camera	Kamera
 background_switch	Jos sivun kytkin on jo päällä, se ei riitä: napauta sen vieressä olevia sanoja ja valitse käyttö ilman rajoituksia.\n\n“Salli käyttö taustalla” → “Ei rajoituksia”
+was_off	GhalBol ei ollut käynnissä: {from} – {to}
+was_off_body	Tänä aikana viestit ja puhelut eivät voineet tavoittaa sinua. Odottavat viestit saapuvat nyt. Sinulla voi olla vastaamattomia puheluita.
 
 # ——— Your turn ———
 filter_all	Kaikki

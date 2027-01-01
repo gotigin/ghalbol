@@ -188,6 +188,7 @@ ask_password_title	Araka'épa ojejeruréta ñe'ẽñemi
 ask_away	5 aravo'i mombyry rire
 ask_start	GhalBol oñepyrũvo
 ask_start_body	Avei oñembopyahu rire, térã ko mba'e'oka oñepyrũ jey rire.
+ask_arrives	Marandu ha ñehenói oguahẽ emoinge mboyve jepe ñe'ẽñemi.
 ask_never	Ani ejerure ko mba'e'okápe
 ask_never_body	Oimeraẽva oiporukuaáva ko mba'e'oka ojepe'a jave, ikatu oipe'a ne ñemongeta.
 ask_password_note	"Mboty", "Ñesẽ" ha "Ehechauka ko ñomongeta añoite" ojerure akóinte. Ne ñe'ẽñemi ha nde yave ñemi oiko gueteri.
@@ -504,6 +505,8 @@ allow_lock_screen	Ñehenói mba'erechaha oñembotýva ári
 allow_microphone	Ñe'ẽjokoha
 allow_camera	Ta'ãnganohẽha
 background_switch	Pe kuatiaroguépe pe mbogueha oñemyendýma jepe, nda'éi upévante: ejopy ñe'ẽ ijykérepe oĩva ha eiporavo jeporu jokoha'ỹre.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol oñemboguékuri: {from} – {to}
+was_off_body	Upe aja marandu ha ñehenói ndaikatúi oguahẽ ndéve. Umi marandu oha'arõva oguahẽ ko'ág̃a. Ikatu oĩ ñehenói ojehupyty'ỹva.
 
 # ——— Your turn ———
 filter_all	Opavave

@@ -41,7 +41,7 @@ Version 1.2.1 changes no answer (1.2.0 was never on Google Play):
 
 - **Another way during a block** (Tor, name services of Cloudflare and Google). They pass on or look up the way to our servers. They see an internet address, no data type of the form, and get no messages, names or public keys. Everything in it stays encrypted in transit.
 - **Files that the person saves** (private key, contacts, with or without a password) go where the person puts them. We don't get them.
-- **"Don't ask for the password"** keeps the key on the device, encrypted by Android Keystore.
+- **"Don't ask for the password"** keeps the key on the device, encrypted by Android Keystore. From 1.4.0 on this is so for everybody, so that messages and calls arrive after a restart or an update; it changes no answer, because the key never leaves the device.
 - **Question about a newer version** goes to the Play Store app on the phone. **Spoken steps of a call** use only voices that need no internet.
 - No new Android permission.
 

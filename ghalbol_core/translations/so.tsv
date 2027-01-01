@@ -188,6 +188,7 @@ ask_password_title	Goorma la weydiiyo erayga sirta
 ask_away	5 daqiiqo oo maqnaansho ah ka dib
 ask_start	Marka GhalBol bilaabmo
 ask_start_body	Sidoo kale cusboonaysiin ka dib, ama marka qalabkani dib u bilaabmo.
+ask_arrives	Fariimaha iyo wicitaannadu way soo gaaraan xitaa ka hor intaadan gelin erayga sirta.
 ask_never	Ha ku weydiin qalabkan
 ask_never_body	Qof kasta oo isticmaali kara qalabkan isagoo furan wuxuu furi karaa wada sheekaysigaaga.
 ask_password_note	"Xidh", "Ka bax" iyo "Muuji sheekadan oo keliya" mar walba way weydiiyaan. Erayga sirtaada iyo furahaaga gaarka ah way sii shaqeeyaan.
@@ -504,6 +505,8 @@ allow_lock_screen	Wicitaannada shaashadda qufulka
 allow_microphone	Makarafoon
 allow_camera	Kaamirada
 background_switch	Haddii furaha boggaas uu horeba u shidan yahay, taasi kuma filna: taabo erayada agtiisa ku yaal oo dooro isticmaal aan xad lahayn.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol wuu dansanaa: {from} – {to}
+was_off_body	Muddadaas fariimaha iyo wicitaannadu kuma soo gaari karin. Fariimihii sugayay hadda ayay imanayaan. Waxaa laga yaabaa in wicitaanno ku dhaafeen.
 
 # ——— Your turn ———
 filter_all	Dhammaan

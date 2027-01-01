@@ -188,6 +188,7 @@ ask_password_title	När lösenordet ska efterfrågas
 ask_away	Efter 5 minuters frånvaro
 ask_start	När GhalBol startar
 ask_start_body	Även efter en uppdatering, eller när den här enheten har startats om.
+ask_arrives	Meddelanden och samtal kommer fram även innan du anger lösenordet.
 ask_never	Fråga inte på den här enheten
 ask_never_body	Den som kan använda den här enheten när den är upplåst kan öppna dina chattar.
 ask_password_note	”Lås”, ”Logga ut” och ”Visa bara den här chatten” frågar alltid. Ditt lösenord och din privata nyckel fortsätter att fungera.
@@ -504,6 +505,8 @@ allow_lock_screen	Samtal på låsskärmen
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Om reglaget på den sidan redan är på räcker det inte: tryck på orden bredvid och välj användning utan begränsningar.\n\n“Tillåt bakgrundsanvändning” → “Obegränsad”
+was_off	GhalBol var avstängd: {from} – {to}
+was_off_body	Under den här tiden kunde meddelanden och samtal inte nå fram till dig. Väntande meddelanden kommer nu. Du kan ha missat samtal.
 
 # ——— Your turn ———
 filter_all	Alla

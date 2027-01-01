@@ -188,6 +188,7 @@ ask_password_title	Password-ko basako sing·gen
 ask_away	5 minute dongjaani ja·mano
 ask_start	GhalBol a·bachengon
 ask_start_body	Update ka·ani ja·mano, ba ia device gimik a·bachengani ja·manoba.
+ask_arrives	Password-ko on·na skangoba katta aro callrang re·baa.
 ask_never	Ia device-o da·sing·abe
 ask_never_body	Ia device kulienga somoio jakkalna man·gipa sawaba nang·ni chat-ko kulina man·gen.
 ask_password_note	"Tala sikbo", "Ong·katbo" aro "Ia golporangkosan mesokbo" pangnan sing·a. Nang·ni password aro an·tangni chabi kam ka·kuenga.
@@ -504,6 +505,8 @@ allow_lock_screen	Lock screen-o callrang
 allow_microphone	Mic
 allow_camera	Camera
 background_switch	Ua page-o switch on ong·aigenchimoba, uan chu·gija: uni sepango donggipa kattarangko tipbo aro limit gri jakkalaniko seokbo.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol bon·ahachim: {from} – {to}
+was_off_body	Ia somoio katta aro callrang nang·chi re·bana man·jaha. Sengenggipa kattarang da·o re·baenga. Ra·jagipa callrang dongna man·a.
 
 # ——— Your turn ———
 filter_all	Pilak

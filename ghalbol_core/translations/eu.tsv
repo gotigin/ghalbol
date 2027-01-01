@@ -188,6 +188,7 @@ ask_password_title	Noiz eskatu pasahitza
 ask_away	5 minutu kanpoan egon ondoren
 ask_start	GhalBol abiaraztean
 ask_start_body	Baita eguneratze baten ondoren edo gailu hau berrabiarazi ondoren ere.
+ask_arrives	Mezuak eta deiak pasahitza idatzi aurretik ere iristen dira.
 ask_never	Ez eskatu gailu honetan
 ask_never_body	Gailu hau desblokeatuta dagoela erabil dezakeen edonork zure txatak ireki ditzake.
 ask_password_note	"Blokeatu", "Saioa itxi" eta "Erakutsi txat hau bakarrik" aukerek beti eskatzen dute. Zure pasahitzak eta gako pribatuak balio izaten jarraitzen dute.
@@ -504,6 +505,8 @@ allow_lock_screen	Deiak blokeo-pantailan
 allow_microphone	Mikrofonoa
 allow_camera	Kamera
 background_switch	Orri horretako etengailua dagoeneko aktibatuta badago, ez da nahikoa: sakatu ondoko hitzak eta aukeratu mugarik gabeko erabilera.\n\n“Eman atzeko planoan erabiltzeko baimena” → “Mugagabea”
+was_off	GhalBol itzalita egon da: {from} – {to}
+was_off_body	Denbora horretan mezuak eta deiak ezin ziren zuregana iritsi. Zain zeuden mezuak orain iristen ari dira. Baliteke deiak galdu izana.
 
 # ——— Your turn ———
 filter_all	Denak

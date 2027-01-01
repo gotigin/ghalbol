@@ -6,8 +6,8 @@ import android.os.Looper;
 
 /**
  * Opens the account in a new process that has no window: after a restart of the phone, an update, or
- * when Android had ended the app. Only for people who chose that GhalBol does not ask for the
- * password on this device; for everybody else only the password opens it.
+ * when Android had ended the app. Messages and calls arrive then; the window still asks for the
+ * password, unless the person chose otherwise. Not after **Log out**.
  */
 final class GhalbolStart {
     private GhalbolStart() {}

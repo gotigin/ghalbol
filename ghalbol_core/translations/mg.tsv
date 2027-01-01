@@ -188,6 +188,7 @@ ask_password_title	Rahoviana no hangatahana ny teny miafina
 ask_away	Rehefa lasa 5 minitra
 ask_start	Rehefa manomboka ny GhalBol
 ask_start_body	Aorian'ny fanavaozana koa, na rehefa velona indray ity fitaovana ity.
+ask_arrives	Tonga ny hafatra sy antso na dia alohan'ny hampidiranao ny teny miafina aza.
 ask_never	Aza mangataka amin'ity fitaovana ity
 ask_never_body	Izay afaka mampiasa ity fitaovana ity rehefa tsy mihidy dia afaka manokatra ny resakao.
 ask_password_note	Mangataka foana ny "Hidio", "Hivoaka" ary "Ity resaka ity ihany no aseho". Mbola mandeha ny teny miafinao sy ny lakile manokanao.
@@ -504,6 +505,8 @@ allow_lock_screen	Antso eo amin'ny efijery mihidy
 allow_microphone	Mikrô
 allow_camera	Fakan-tsary
 background_switch	Raha efa mandeha ny bokotra eo amin'io pejy io dia tsy ampy izany: tsindrio ny teny eo anilany ary safidio ny fampiasana tsy misy fetra.\n\n“Allow background usage” → “Unrestricted”
+was_off	Maty ny GhalBol: {from} – {to}
+was_off_body	Nandritra io fotoana io dia tsy afaka tonga aminao ny hafatra sy antso. Tonga izao ny hafatra niandry. Mety nisy antso tsy voarainao.
 
 # ——— Your turn ———
 filter_all	Rehetra

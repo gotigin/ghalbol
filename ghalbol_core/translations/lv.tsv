@@ -176,6 +176,7 @@ ask_password_title	Kad prasīt paroli
 ask_away	Pēc 5 minūšu prombūtnes
 ask_start	Kad GhalBol tiek palaists
 ask_start_body	Arī pēc atjauninājuma vai šīs ierīces restartēšanas.
+ask_arrives	Ziņas un zvani pienāk arī pirms paroles ievadīšanas.
 ask_never	Šajā ierīcē neprasīt
 ask_never_body	Ikviens, kas var lietot šo ierīci, kamēr tā ir atbloķēta, var atvērt jūsu tērzēšanas.
 ask_password_note	“Bloķēt”, “Izrakstīties” un “Rādīt tikai šo tērzēšanu” prasa vienmēr. Jūsu parole un privātā atslēga turpina darboties.
@@ -482,6 +483,8 @@ allow_lock_screen	Zvani bloķēšanas ekrānā
 allow_microphone	Mikrofons
 allow_camera	Kamera
 background_switch	Ja slēdzis tajā lapā jau ir ieslēgts, ar to nepietiek: pieskarieties vārdiem blakus un izvēlieties lietošanu bez ierobežojumiem.\n\n“Atļaut lietojumu fonā” → “Neierobežots”
+was_off	GhalBol bija izslēgts: {from} – {to}
+was_off_body	Šajā laikā ziņas un zvani nevarēja jūs sasniegt. Gaidošās ziņas pienāk tagad. Iespējams, jums ir neatbildēti zvani.
 
 # ——— Your turn ———
 filter_all	Visas

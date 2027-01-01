@@ -176,6 +176,7 @@ ask_password_title	Wanneer het wachtwoord vragen
 ask_away	Na 5 minuten afwezigheid
 ask_start	Wanneer GhalBol start
 ask_start_body	Ook na een update of nadat dit apparaat opnieuw is opgestart.
+ask_arrives	Berichten en oproepen komen ook binnen voordat je het wachtwoord invoert.
 ask_never	Niet vragen op dit apparaat
 ask_never_body	Wie dit apparaat kan gebruiken terwijl het ontgrendeld is, kan je chats openen.
 ask_password_note	'Vergrendelen', 'Afmelden' en 'Alleen deze chat tonen' vragen er altijd om. Je wachtwoord en je privésleutel blijven werken.
@@ -482,6 +483,8 @@ allow_lock_screen	Oproepen op het vergrendelscherm
 allow_microphone	Microfoon
 allow_camera	Camera
 background_switch	Als een schakelaar op die pagina al aan staat, is dat niet genoeg: tik op de woorden ernaast en kies gebruik zonder beperkingen.\n\n“Achtergrondgebruik toestaan” → “Onbeperkt”
+was_off	GhalBol stond uit: {from} – {to}
+was_off_body	In deze tijd konden berichten en oproepen je niet bereiken. Wachtende berichten komen nu binnen. Misschien heb je oproepen gemist.
 
 # ——— Your turn ———
 filter_all	Alle

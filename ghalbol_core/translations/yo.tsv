@@ -188,6 +188,7 @@ ask_password_title	Ìgbà tí a ó béèrè ọ̀rọ̀ ìgbaniwọlé
 ask_away	Lẹ́yìn ìṣẹ́jú 5 tí o kò sí níbẹ̀
 ask_start	Nígbà tí GhalBol bá bẹ̀rẹ̀
 ask_start_body	Àti lẹ́yìn ìmúdójúìwọ̀n, tàbí lẹ́yìn tí ẹ̀rọ yìí bá tún bẹ̀rẹ̀.
+ask_arrives	Àtẹ̀jíṣẹ́ àti ìpè ń wọlé kódà kí o tó tẹ ọ̀rọ̀ ìgbaniwọlé.
 ask_never	Má béèrè lórí ẹ̀rọ yìí
 ask_never_body	Ẹnikẹ́ni tó bá lè lo ẹ̀rọ yìí nígbà tó wà ní ṣíṣí lè ṣí àwọn ìfọ̀rọ̀wérọ̀ rẹ.
 ask_password_note	"Tìpa", "Jáde" àti "Fi ìjíròrò yìí nìkan hàn" máa ń béèrè nígbà gbogbo. Ọ̀rọ̀ ìgbaniwọlé rẹ àti kọ́kọ́rọ́ àdáni rẹ ṣì ń ṣiṣẹ́.
@@ -504,6 +505,8 @@ allow_lock_screen	Ìpè lórí ojú ẹ̀rọ títìpa
 allow_microphone	Máíkì
 allow_camera	Kámẹ́rà
 background_switch	Bí bọ́tìnì ojú ìwé yẹn bá ti wà ní títàn, ìyẹn kò tó: tẹ àwọn ọ̀rọ̀ tó wà lẹ́gbẹ̀ẹ́ rẹ̀, kí o sì yan lílò láìsí ìdíwọ́.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol ti wà ní pípa: {from} – {to}
+was_off_body	Ní àkókò yìí, àtẹ̀jíṣẹ́ àti ìpè kò lè dé ọ̀dọ̀ rẹ. Àwọn àtẹ̀jíṣẹ́ tó ń dúró ń wọlé báyìí. Ó ṣeé ṣe kí àwọn ìpè kan ti fò ọ́.
 
 # ——— Your turn ———
 filter_all	Gbogbo

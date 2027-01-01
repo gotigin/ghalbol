@@ -176,6 +176,7 @@ ask_password_title	Wann nach dem Passwort gefragt wird
 ask_away	Nach 5 Minuten Abwesenheit
 ask_start	Wenn GhalBol startet
 ask_start_body	Auch nach einem Update oder einem Neustart dieses Geräts.
+ask_arrives	Nachrichten und Anrufe kommen auch an, bevor Sie das Passwort eingeben.
 ask_never	Auf diesem Gerät nicht fragen
 ask_never_body	Wer dieses Gerät im entsperrten Zustand benutzen kann, kann Ihre Chats öffnen.
 ask_password_note	„Sperren“, „Abmelden“ und „Nur diesen Chat zeigen“ fragen immer. Ihr Passwort und Ihr privater Schlüssel funktionieren weiterhin.
@@ -482,6 +483,8 @@ allow_lock_screen	Anrufe auf dem Sperrbildschirm
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Wenn ein Schalter auf dieser Seite schon an ist, reicht das nicht: Tippen Sie auf die Wörter daneben und wählen Sie die Nutzung ohne Einschränkung.\n\n“Hintergrundnutzung zulassen” → “Uneingeschränkt”
+was_off	GhalBol war aus: {from} – {to}
+was_off_body	In dieser Zeit konnten Sie keine Nachrichten und Anrufe erreichen. Wartende Nachrichten kommen jetzt an. Vielleicht haben Sie Anrufe verpasst.
 
 # ——— Your turn ———
 filter_all	Alle

@@ -302,3 +302,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   `msg_call_no_sound` uses its `sound_none`. Put together by a program, not read by a native speaker.
 ### Share contact — all packs
 - 2026-12-31: `share_contact`, `share_contact_body` and `other_app` were added to every pack by Claude. No native review. Check first `share_contact_body`: whoever has the link can write to the CONTACT, not to the sender. Then that `share_contact` means passing somebody's contact on, and that `other_app` reads well as a button ("Another app…"). Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
+- 2027-01-01: `was_off` and `was_off_body` (the app was not running for a while) and `ask_arrives` (messages and calls arrive even before the password is entered) added to every pack by Claude. Not
+  reviewed. Least sure: `lep`, `trp`, `brx`, `grt`, `sat`, `gn`, `qu`, `kha`, `tcy`, `mni`, `dv`, `ks`, `bo`, `doi`.

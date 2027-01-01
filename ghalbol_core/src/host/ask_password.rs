@@ -23,6 +23,11 @@ pub fn ask_password(app_namespace: &str) -> AskPassword {
     kept_open::ask(&cfg(app_namespace))
 }
 
+/// Whether the account opens by itself when the app starts; its window may still ask.
+pub fn opens_by_itself(app_namespace: &str) -> bool {
+    kept_open::opens_by_itself(ask_password(app_namespace))
+}
+
 /// The system's key store can ask the person something: not on the thread that draws.
 pub fn set_ask_password(app_namespace: &str, ask: AskPassword) -> Result<(), String> {
     let id = crate::session_runtime::unlocked_identity_clone()?;
@@ -48,7 +53,7 @@ pub fn opened_by_person(app_namespace: &str) {
     super::note_used(app_namespace);
     let cfg = cfg(app_namespace);
     kept_open::leave(&cfg, Left::Open);
-    if kept_open::ask(&cfg) != AskPassword::Never {
+    if !kept_open::opens_by_itself(kept_open::ask(&cfg)) {
         return;
     }
     let Ok(id) = crate::session_runtime::unlocked_identity_clone() else { return };
@@ -67,7 +72,7 @@ pub fn log_out(app_namespace: &str) {
     super::lock();
 }
 
-/// The app starts: open the account if this device doesn't ask. [`new_window_is_locked`] tells then
+/// The app starts: open the account if its key is kept here. [`new_window_is_locked`] tells then
 /// whether the window still does.
 pub fn open_without_password(app_namespace: &str) -> Option<UnlockedSession> {
     if let Some(running) = super::running_session(app_namespace) {
@@ -152,8 +157,16 @@ mod tests {
         let ns = "test.host.never";
         let me = unlock_with_options(ns, "river lamp", Some("ed25519"), None).unwrap().identity_wire;
         assert_eq!(ask_password(ns), AskPassword::Start);
-        assert!(restart(ns).is_none());
+        assert!(restart(ns).is_none(), "the key is kept from the first opening on");
         unlock(ns, "river lamp").unwrap();
+        for ask in [AskPassword::Start, AskPassword::Away] {
+            set_ask_password(ns, ask).unwrap();
+            opened_by_person(ns);
+            assert_eq!(restart(ns).unwrap().identity_wire, me, "messages and calls arrive");
+            assert!(new_window_is_locked(ns), "and the window asks");
+            opened_by_person(ns);
+            assert!(!new_window_is_locked(ns));
+        }
         set_ask_password(ns, AskPassword::Never).unwrap();
         assert_eq!(restart(ns).unwrap().identity_wire, me);
         assert!(!new_window_is_locked(ns));
@@ -182,7 +195,8 @@ mod tests {
         assert!(restart(ns).is_some());
 
         set_ask_password(ns, AskPassword::Start).unwrap();
-        assert!(restart(ns).is_none());
+        log_out(ns);
+        assert!(restart(ns).is_none(), "off because the person wants it so");
     }
 
     #[test]
