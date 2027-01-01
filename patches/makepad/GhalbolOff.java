@@ -86,6 +86,12 @@ public final class GhalbolOff extends BroadcastReceiver {
         }
     }
 
+    /** The person wants it off: no notice after a restart or an update. */
+    static boolean isLoggedOut(Context context) {
+        SharedPreferences prefs = prefs(context);
+        return prefs.contains(ALIVE) && prefs.getLong(ALIVE, 0) == 0;
+    }
+
     static void alive(Context context) {
         prefs(context).edit().putLong(ALIVE, System.currentTimeMillis()).apply();
     }

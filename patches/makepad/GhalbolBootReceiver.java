@@ -70,7 +70,7 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                     @Override
                     public void done(boolean open) {
                         try {
-                            if (!open) {
+                            if (!open && !GhalbolOff.isLoggedOut(context)) {
                                 if (updated) {
                                     GhalbolOff.closedByUpdate(context);
                                 }
