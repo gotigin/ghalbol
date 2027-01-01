@@ -165,11 +165,12 @@ measure() {
 across() {
   local y
   mac_question
-  y="$(phone "$1" read | grep -E "$2" | sort -n -k2 | head -1 | cut -d' ' -f2)"
+  # The Mac sometimes takes a letter or number for a Cyrillic one that looks the same.
+  y="$(phone "$1" read | perl -CSD -Mutf8 -pe 'tr/ОЗСАВЕасеоб/03CABEaceo6/' | grep -E "$2" | sort -n -k2 | head -1 | cut -d' ' -f2)"
   [[ -n "$y" ]] && phone "$1" at "$((LEFT + WIDE * $3 / 100))" "$((y - WIDE * ${4:-0} / 100))"
 }
 # The short key on top of a chat with somebody who has no name.
-KEY='[0-9a-f]{8}\.*…?\.*[0-9a-f]{4}$'
+KEY='[0-9a-fOoSl]{8}\.*…?\.*[0-9a-fOoSl]{4}$'
 
 # menu_of <A|B> <words> <first|last>: what iOS offers after a long press on the highest or lowest place
 # with these words

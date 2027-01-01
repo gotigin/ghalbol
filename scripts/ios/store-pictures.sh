@@ -99,14 +99,16 @@ for try in 1 2 3; do
   home
   look A
   xcrun simctl launch "$PHONE" "$(id_of A)" >/dev/null
-  phone A wait 60 "Accept" >/dev/null 2>&1 && RINGS=yes && break
+  # On the largest iPhone the words under the buttons are too small for the Mac to read.
+  phone A wait 40 "Incoming call" >/dev/null 2>&1 && RINGS=yes && break
+  store "failed-rings-$try"
 done
 if [[ "$RINGS" == yes ]]; then
   good "A: the call rings"
   store 3-rings
-  phone A click 20 "Accept" >/dev/null
-  may "A: answered" phone A wait 40 "Speaker"
-  sleep 6
+  across A "Incoming call" 74 -161
+  sleep 10
+  grep -q "kind=accept" "$OUT/app-A.err.log" && good "A: answered" || bad "A: answered"
   store 4-call
   hang_up A
 else
