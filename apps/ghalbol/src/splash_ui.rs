@@ -1959,6 +1959,20 @@ script_mod! {
                         align: Center
                         // Clamped to ≤360 in apply_shell_layout (same as identity_column)
                         // so Save backup / Invite QR / language sheets stay centered on desk.
+                        // In a low window the QR picture of an invitation stands here, beside the
+                        // page instead of on it (`fit_sheet`).
+                        invite_beside := SolidView{
+                            visible: false
+                            show_bg: true
+                            draw_bg.color: #FFFFFF
+                            width: Fit
+                            height: Fit
+                            padding: 18
+                            invite_qr_beside := Image{
+                                width: 280
+                                height: 280
+                            }
+                        }
                         sheet_column := View{
                             width: Fill
                             height: Fill
@@ -2294,7 +2308,7 @@ script_mod! {
                                         height: Fit
                                     }
                                 }
-                                SolidView{
+                                invite_card := SolidView{
                                     show_bg: true
                                     draw_bg.color: #FFFFFF
                                     width: Fill
