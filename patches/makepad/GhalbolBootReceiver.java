@@ -62,6 +62,7 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
         } else {
             return;
         }
+        final boolean updated = Intent.ACTION_MY_PACKAGE_REPLACED.equals(action);
         final PendingResult result = goAsync();
         GhalbolStart.open(
                 context,
@@ -70,6 +71,9 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
                     public void done(boolean open) {
                         try {
                             if (!open) {
+                                if (updated) {
+                                    GhalbolOff.closedByUpdate(context);
+                                }
                                 postUnlockNotice(context, title, body, false);
                             }
                         } catch (RuntimeException ignored) {

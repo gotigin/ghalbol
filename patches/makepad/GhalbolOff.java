@@ -26,6 +26,8 @@ public final class GhalbolOff extends BroadcastReceiver {
     private static final String PREFS = "ghalbol_off";
     /** When the open account was last known to run. Missing: nobody expects messages here. */
     private static final String ALIVE = "alive";
+    /** Updated from a version that did not note {@link #ALIVE}, and not opened since. */
+    private static final String UPDATED = "updated";
 
     // ---- Called from Rust on any thread ----
 
@@ -55,7 +57,7 @@ public final class GhalbolOff extends BroadcastReceiver {
 
     /** Logged out: from now on it is off because the person wants it so. */
     public static void forget(Context context) {
-        prefs(context).edit().clear().apply();
+        prefs(context).edit().clear().putLong(ALIVE, 0).apply();
     }
 
     /** The app leaves the screen. Without the password it is as off as before, and its notice was taken away. */
@@ -74,6 +76,13 @@ public final class GhalbolOff extends BroadcastReceiver {
     }
 
     // ---- From our other classes ----
+
+    /** The update closed the app, and only the password opens it. Not news to who had logged out. */
+    static void closedByUpdate(Context context) {
+        if (!prefs(context).contains(ALIVE)) {
+            prefs(context).edit().putBoolean(UPDATED, true).apply();
+        }
+    }
 
     static void alive(Context context) {
         prefs(context).edit().putLong(ALIVE, System.currentTimeMillis()).apply();
@@ -128,7 +137,8 @@ public final class GhalbolOff extends BroadcastReceiver {
     }
 
     private static boolean isExpected(Context context) {
-        return prefs(context).getLong(ALIVE, 0) > 0;
+        SharedPreferences prefs = prefs(context);
+        return prefs.getLong(ALIVE, 0) > 0 || prefs.getBoolean(UPDATED, false);
     }
 
     private static SharedPreferences prefs(Context context) {
