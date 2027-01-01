@@ -1,6 +1,6 @@
 //! Voice receive buffer. [`NetEq`] (a Rust port of WebRTC's) orders packets, conceals lost ones,
 //! and adapts the delay to the network: it grows when packets arrive unevenly and shrinks again,
-//! by playing speech slightly faster, once they arrive evenly.
+//! by playing speech slightly faster, once they arrive evenly. After a pause [`CatchUp`] hurries.
 
 use std::sync::Arc;
 
@@ -8,6 +8,7 @@ use neteq::api::audio_decoder::{AudioDecoder, AudioDecoderFactory, SpeechType};
 use neteq::api::clock::Clock;
 use neteq::{AudioFrame, Config, NetEq, NetEqError, RtpHeader, RtpPacketInfo, SdpAudioFormat};
 
+use super::catch_up::CatchUp;
 use super::{AudioCodec, FRAME_SAMPLES, MediaFrame, SAMPLE_RATE_HZ};
 
 /// Makes the decoder, and a fresh one whenever the stream restarts.
@@ -16,6 +17,9 @@ pub type DecoderFactory = Arc<dyn Fn() -> Result<Box<dyn AudioCodec>, String> + 
 const PAYLOAD_TYPE: u8 = 111;
 /// 1 s of voice. A longer burst after a stall is flushed, so the call returns to live speech.
 const MAX_PACKETS: usize = 50;
+/// The most that is held back on purpose. People who hear each other later than that talk over each
+/// other, which is worse than a gap whenever the network pauses for longer.
+const MAX_DELAY_MS: i32 = 300;
 /// NetEq hands out 10 ms at a time.
 const CHUNK: usize = FRAME_SAMPLES / 2;
 /// A counter this far ahead comes from a new sender ([`super::first_counter`]), not from losses.
@@ -37,9 +41,14 @@ impl VoiceReceiver {
         let config = Config {
             sample_rate_hz: SAMPLE_RATE_HZ as i32,
             max_packets_in_buffer: MAX_PACKETS,
+            max_delay_ms: MAX_DELAY_MS,
             ..Config::default()
         };
+        let for_controller = config.clone();
         let mut neteq = NetEq::builder(config)
+            .controller_factory(Box::new(move |controller| {
+                Box::new(CatchUp::new(&for_controller, controller))
+            }))
             .clock(Arc::clone(&clock))
             .decoder_factory(Arc::new(CodecFactory(decoder)))
             .build();
@@ -324,6 +333,42 @@ mod tests {
         rig.steady(265, 1000);
         let after = rig.rx.buffered_ms();
         assert!(after <= before + 40, "after {after} ms, before {before} ms");
+    }
+
+    #[test]
+    fn the_voice_is_soon_back_to_now_after_a_long_pause() {
+        let mut rig = Rig::new();
+        rig.steady(0, 250);
+        for _ in 0..40 {
+            rig.tick();
+        }
+        for seq in 250..290 {
+            rig.push(seq);
+        }
+        assert!(rig.rx.buffered_ms() >= 700);
+        rig.steady(290, 100);
+        let after = rig.rx.buffered_ms();
+        // The limit, what is left to the usual way, and a frame.
+        assert!(after <= MAX_DELAY_MS as u64 + 120, "after 2 s {after} ms");
+    }
+
+    #[test]
+    fn pauses_again_and_again_do_not_make_the_call_late() {
+        let mut rig = Rig::new();
+        rig.steady(0, 250);
+        let (mut seq, mut waiting) = (250, Vec::new());
+        for _ in 0..10 {
+            for _ in 0..40 {
+                rig.tick();
+            }
+            for s in seq..seq + 40 {
+                rig.push(s);
+            }
+            rig.steady(seq + 40, 400);
+            seq += 440;
+            waiting.push(rig.rx.buffered_ms());
+        }
+        assert!(waiting.iter().all(|ms| *ms <= MAX_DELAY_MS as u64 + 120), "{waiting:?}");
     }
 
     #[test]

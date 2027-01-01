@@ -5,7 +5,7 @@
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
 use sonora::config::{
-    AdaptiveDigital, EchoCanceller, GainController2, MaxProcessingRate, NoiseSuppression, Pipeline,
+    AdaptiveDigital, EchoCanceller, EchoCanceller3Config, GainController2, MaxProcessingRate, NoiseSuppression, Pipeline,
 };
 use sonora::{AudioProcessing, Config, StreamConfig};
 
@@ -13,7 +13,13 @@ use super::SAMPLE_RATE_HZ;
 
 const CHUNK: usize = (SAMPLE_RATE_HZ as usize) / 100;
 
+/// On a loudspeaker that is driven hard, echo counts as audible from this part of the usual level on. Its
+/// distortion cannot be predicted and is louder than the canceller thinks. Less than this would also
+/// silence a person who talks at the same time.
+const AUDIBLE_ECHO_WHEN_LOUD: f32 = 0.6;
+
 pub struct CallAec {
+    loud: bool,
     apm: AudioProcessing,
     render: Vec<f32>,
     capture: Vec<f32>,
@@ -24,8 +30,18 @@ pub struct CallAec {
 
 impl CallAec {
     pub fn new() -> Self {
+        Self::with(false)
+    }
+
+    /// For a phone, whose loudspeaker gets the sound of `loudness.rs`.
+    pub fn for_loud_speaker() -> Self {
+        Self::with(true)
+    }
+
+    fn with(loud: bool) -> Self {
         Self {
-            apm: Self::canceller(),
+            loud,
+            apm: Self::canceller(loud),
             render: vec![0.0; CHUNK],
             capture: vec![0.0; CHUNK],
             render_out: vec![0.0; CHUNK],
@@ -34,7 +50,7 @@ impl CallAec {
         }
     }
 
-    fn canceller() -> AudioProcessing {
+    fn canceller(loud: bool) -> AudioProcessing {
         let stream = StreamConfig::new(SAMPLE_RATE_HZ, 1);
         let config = Config {
             pipeline: Pipeline {
@@ -54,7 +70,16 @@ impl CallAec {
             }),
             ..Config::default()
         };
+        let mut echo = EchoCanceller3Config::default();
+        if loud {
+            let usual = &mut echo.suppressor.normal_tuning;
+            for mask in [&mut usual.mask_lf, &mut usual.mask_hf] {
+                mask.enr_transparent *= AUDIBLE_ECHO_WHEN_LOUD;
+                mask.enr_suppress *= AUDIBLE_ECHO_WHEN_LOUD;
+            }
+        }
         AudioProcessing::builder()
+            .echo_canceller3_config(echo)
             .config(config)
             .capture_config(stream)
             .render_config(stream)
@@ -69,7 +94,7 @@ impl CallAec {
                 "call_audio",
                 "echo canceller failed, starting a new one",
             );
-            self.apm = Self::canceller();
+            self.apm = Self::canceller(self.loud);
             false
         })
     }

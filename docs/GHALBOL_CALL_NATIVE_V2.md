@@ -95,11 +95,17 @@ analysis fed the render (playback) stream as the echo reference.
 
 `call_media/loudness.rs`, Android only. The sender evens out the voice (AGC2), but leaves its peaks at
 about -5 dB of full scale and its words far below, so the loudspeaker is never used fully. Before the
-echo canceller sees the sound, words are raised by up to 9 dB and peaks are held at -1 dB, 5 ms ahead.
-Speech becomes about 8 dB louder (measured as LUFS with five recordings, three microphone levels each).
+echo canceller sees the sound, words are raised by up to 6 dB and peaks are held at -1 dB, 5 ms ahead.
+It was 9 dB in 1.3.0. On a small loudspeaker that distorts, those last 3 dB made it only about 1 dB
+louder, but brought much more echo.
 
 - **Only from the loudspeaker** (`loudspeaker_on()`): never at the ear, in a headset, for the dial tones
   or on a computer.
+- **Not while our own side is heard** (`on_sent`): a loudspeaker that distorts makes echo which the
+  canceller cannot predict, and to hide it, it also silences the person who talks at the same time. So
+  the extra loudness is gone as soon as more than the noise of the room leaves this device, be it a voice
+  or echo. It comes back 0.8 s after that, by 12 dB a second. On Android the canceller also counts echo as audible
+  from a lower level on (`AUDIBLE_ECHO_WHEN_LOUD`).
 - **Not hiss:** sound below -50 dB is not raised, sound above -38 dB fully.
 - **Not between near devices**, which could whistle: `nearness.rs` compares the rhythm of the microphone
   with what arrives. *Near*: nothing is raised. *Not known yet*: nothing is raised while the call goes
@@ -111,7 +117,9 @@ Speech becomes about 8 dB louder (measured as LUFS with five recordings, three m
   come back.
 - The report line in the log has `other_device=` with the nearness and `extra_db=`.
 
-Simulated (two rooms, own echo from -5 to 12 dB): what comes back as echo stays the same. Near devices
+Simulated echo of a loudspeaker that distorts, as the share of time in which it is louder than -50 dB,
+and the loudest of it: 0 % without extra loudness, 2.7 to 7.8 % and up to -42 dB in 1.3.0, 1 to 2.2 % and up to -53 dB
+now. Near devices
 that both hear the voices
 in the room, in one network: no change. Devices that hear each other's loudspeaker but not each
 other's voices (a thin wall): the extra loudness can let one whistle of 2 to 5 s begin, then it stays away. Near devices in different networks can whistle somewhat longer in the first
@@ -119,6 +127,21 @@ seconds, until they are recognized (5 to 10 s of talk). Not measured: what a mak
 processing does with a call at full volume.
 
 Voice notes are raised as a whole when played, to -15 dB (`voice_level.rs`).
+
+### Delay after a network pause
+
+What a pause held back arrives all at once and is played from its start, so the call is late by the length
+of the pause. NetEq alone makes up for that by a tenth of the time that passes, and pauses that
+come back raised its target to 750 ms: both people then talk over each other. So:
+
+- **No more than 300 ms is held back on purpose** (`MAX_DELAY_MS` in `jitter.rs`). The price: where the
+  network often pauses for longer than that, more of these pauses are heard as gaps.
+- **`catch_up.rs` hurries** while 100 ms more than the target waits: NetEq's own shortening of speech by whole
+  pitch periods, without its breaks in between. No word is left out.
+
+Simulated calls, mouth to ear on average, before and after: 795 and 540 ms with pauses of 0.8 s every 12 s,
+520 and 410 ms with 0.6 s every 15 s, 695 and 605 ms with 0.4 s every 8 s (there, concealed sound
+rises from 0.6 to 1.4 s a minute). Without long pauses nothing changes.
 
 ---
 
