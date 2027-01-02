@@ -36,6 +36,7 @@ impl MatchEvent for App {
         self.on_invite_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.on_forward_actions(cx, actions);
+        self.on_category_actions(cx, actions);
         self.on_language_actions(cx, actions);
         self.on_chat_list_actions(cx, actions);
         self.sync_algorithm(cx);
@@ -118,7 +119,7 @@ impl MatchEvent for App {
             self.add_alias = text;
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
-            if self.other_account || !self.accounts.is_empty() {
+            if self.other_account || self.confirm_block || !self.accounts.is_empty() {
                 self.reset_unlock_screen(cx);
             } else if self.key_file.is_none() && self.create_new && !self.has_copy_to_open() && (self.bring_back_account(cx) || self.bring_back_copy(cx)) {
                 // It asks for its password again.
@@ -145,6 +146,9 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(own_key_button)).clicked(actions) {
             self.use_key = true;
             self.reset_unlock_screen(cx);
+        }
+        if self.ui.button(cx, ids!(block_by_key_button)).clicked(actions) {
+            self.tap_block_by_key(cx);
         }
         if self.ui.button(cx, ids!(advanced_button)).clicked(actions) {
             self.choose_algorithm = true;
@@ -370,6 +374,9 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(key_button)).clicked(actions) {
             self.open_page(cx, "key");
+        }
+        if self.ui.button(cx, ids!(account_block_button)).clicked(actions) {
+            self.open_page(cx, crate::app_account_block::PAGE);
         }
         if self.ui.button(cx, ids!(password_button)).clicked(actions) {
             self.open_page(cx, "password");

@@ -188,6 +188,7 @@ ask_password_title	Noiz eskatu pasahitza
 ask_away	5 minutu kanpoan egon ondoren
 ask_start	GhalBol abiaraztean
 ask_start_body	Baita eguneratze baten ondoren edo gailu hau berrabiarazi ondoren ere.
+ask_arrives	Mezuak eta deiak pasahitza idatzi aurretik ere iristen dira.
 ask_never	Ez eskatu gailu honetan
 ask_never_body	Gailu hau desblokeatuta dagoela erabil dezakeen edonork zure txatak ireki ditzake.
 ask_password_note	"Blokeatu", "Saioa itxi" eta "Erakutsi txat hau bakarrik" aukerek beti eskatzen dute. Zure pasahitzak eta gako pribatuak balio izaten jarraitzen dute.
@@ -509,6 +510,8 @@ allow_lock_screen	Deiak blokeo-pantailan
 allow_microphone	Mikrofonoa
 allow_camera	Kamera
 background_switch	Orri horretako etengailua dagoeneko aktibatuta badago, ez da nahikoa: sakatu ondoko hitzak eta aukeratu mugarik gabeko erabilera.\n\n“Eman atzeko planoan erabiltzeko baimena” → “Mugagabea”
+was_off	GhalBol itzalita egon da: {from} – {to}
+was_off_body	Denbora horretan mezuak eta deiak ezin ziren zuregana iritsi. Zain zeuden mezuak orain iristen ari dira. Baliteke deiak galdu izana.
 
 # ——— Your turn ———
 filter_all	Denak
@@ -561,3 +564,14 @@ write_log_about	Aplikazioak azkenaldian egin duena erakusten du. Ez du mezurik, 
 write_show	Ikusi zer bidaltzen den
 write_sent	Eskerrik asko. Iritsi zaigu.
 write_waits	Eskerrik asko. Konexioa duzun bezain laster bidaliko da.
+
+account_block	Blokeatu lapurtutako kontu bat
+account_block_body	Beste norbaitek zure gako pribatua badu, blokeatu kontu hau. Ezingo du inoiz gehiago idatzi edo deitu, inongo gailutan, eta zure kontaktuei jakinaraziko zaie. Hau ezin da desegin.
+msg_account_blocked	Kontu hau betiko blokeatuta dago.
+account_blocked_contact	Kontu hau blokeatuta dago, beste norbaitek haren gako pribatua izan dezakeelako. Ez fidatu haren mezuez. Eskatu pertsona honi gonbidapen berri bat beste bide batetik.
+
+categories	Kategoriak
+categories_body	Antolatu kontaktuak nahi duzun bezala. Kontaktu bat hainbat kategoriatan egon daiteke. Zuk bakarrik ikusten duzu hau.
+new_category	Kategoria berria
+category_remove_body	Kategoria desagertuko da. Bertako kontaktuak geratzen dira.
+category_exists	Baduzu lehendik izen hau duen kategoria bat.

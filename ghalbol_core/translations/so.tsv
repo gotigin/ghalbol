@@ -188,6 +188,7 @@ ask_password_title	Goorma la weydiiyo erayga sirta
 ask_away	5 daqiiqo oo maqnaansho ah ka dib
 ask_start	Marka GhalBol bilaabmo
 ask_start_body	Sidoo kale cusboonaysiin ka dib, ama marka qalabkani dib u bilaabmo.
+ask_arrives	Fariimaha iyo wicitaannadu way soo gaaraan xitaa ka hor intaadan gelin erayga sirta.
 ask_never	Ha ku weydiin qalabkan
 ask_never_body	Qof kasta oo isticmaali kara qalabkan isagoo furan wuxuu furi karaa wada sheekaysigaaga.
 ask_password_note	"Xidh", "Ka bax" iyo "Muuji sheekadan oo keliya" mar walba way weydiiyaan. Erayga sirtaada iyo furahaaga gaarka ah way sii shaqeeyaan.
@@ -509,6 +510,8 @@ allow_lock_screen	Wicitaannada shaashadda qufulka
 allow_microphone	Makarafoon
 allow_camera	Kaamirada
 background_switch	Haddii furaha boggaas uu horeba u shidan yahay, taasi kuma filna: taabo erayada agtiisa ku yaal oo dooro isticmaal aan xad lahayn.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol wuu dansanaa: {from} – {to}
+was_off_body	Muddadaas fariimaha iyo wicitaannadu kuma soo gaari karin. Fariimihii sugayay hadda ayay imanayaan. Waxaa laga yaabaa in wicitaanno ku dhaafeen.
 
 # ——— Your turn ———
 filter_all	Dhammaan
@@ -561,3 +564,14 @@ write_log_about	Waxay muujinaysaa waxa app-ku dhawaan sameeyay. Kuma jiraan farr
 write_show	Arag waxa la dirayo
 write_sent	Mahadsanid. Way na soo gaartay.
 write_waits	Mahadsanid. Waa la dirayaa marka aad online noqoto.
+
+account_block	Xannib akoon la xaday
+account_block_body	Haddii qof kale haysto furahaaga gaarka ah, xannib akoonkan. Kadib weligiis ma qori karo mana wici karo mar dambe, qalab kasta, xiriirradaadana waa la ogeysiin doonaa. Tan lagama noqon karo.
+msg_account_blocked	Akoonkan waa la xannibay weligiis.
+account_blocked_contact	Akoonkan waa la xannibay sababtoo ah qof kale ayaa laga yaabaa inuu haysto furihiisa gaarka ah. Ha aaminin fariimihiisa. Qofkan si kale uga codso casuumad cusub.
+
+categories	Qaybo
+categories_body	U habee xiriirradaada sidaad rabto. Xiriir wuxuu ku jiri karaa dhowr qaybood. Adiga oo keliya ayaa arki kara.
+new_category	Qayb cusub
+category_remove_body	Qaybtu way baxaysaa. Xiriirradeedu way sii jirayaan.
+category_exists	Waxaad hore u lahayd qayb magacan leh.

@@ -188,6 +188,7 @@ ask_password_title	Parol nə vaxt soruşulsun
 ask_away	5 dəqiqə kənarda qaldıqdan sonra
 ask_start	GhalBol başlayanda
 ask_start_body	Yeniləmədən və ya bu cihaz yenidən başladıqdan sonra da.
+ask_arrives	Mesajlar və zənglər parolu daxil etməzdən əvvəl də gəlir.
 ask_never	Bu cihazda soruşma
 ask_never_body	Bu cihazı kilidi açıq ikən istifadə edə bilən hər kəs söhbətlərinizi aça bilər.
 ask_password_note	"Kilidlə", "Çıxış" və "Yalnız bu söhbəti göstər" həmişə soruşur. Parolunuz və şəxsi açarınız işləməyə davam edir.
@@ -509,6 +510,8 @@ allow_lock_screen	Kilid ekranında zənglər
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Həmin səhifədəki açar artıq yanılıdırsa, bu kifayət deyil: yanındakı sözlərə toxunun və məhdudiyyətsiz istifadəni seçin.\n\n“Arxa fonda istifadəsinə icazə verin” → “Məhdudiyyətsiz”
+was_off	GhalBol bağlı idi: {from} – {to}
+was_off_body	Bu müddətdə mesajlar və zənglər sizə çata bilmədi. Gözləyən mesajlar indi gəlir. Buraxılmış zənglər ola bilər.
 
 # ——— Your turn ———
 filter_all	Hamısı
@@ -561,3 +564,14 @@ write_log_about	Tətbiqin son vaxtlar nə etdiyini göstərir. Mesaj, ad, açar 
 write_show	Nə göndərildiyinə baxın
 write_sent	Təşəkkür edirik. Bizə çatdı.
 write_waits	Təşəkkür edirik. Onlayn olan kimi göndəriləcək.
+
+account_block	Oğurlanmış hesabı blokla
+account_block_body	Şəxsi açarınız başqasındadırsa, bu hesabı bloklayın. Bundan sonra o, heç bir cihazdan bir daha yaza və ya zəng edə bilməz, kontaktlarınıza isə xəbər verilir. Bunu geri qaytarmaq olmaz.
+msg_account_blocked	Bu hesab həmişəlik bloklanıb.
+account_blocked_contact	Bu hesab bloklanıb, çünki şəxsi açarı başqasında ola bilər. Ondan gələn mesajlara inanmayın. Bu şəxsdən başqa yolla yeni dəvət istəyin.
+
+categories	Kateqoriyalar
+categories_body	Kontaktlarınızı istədiyiniz kimi sıralayın. Bir kontakt bir neçə kateqoriyada ola bilər. Bunu yalnız siz görürsünüz.
+new_category	Yeni kateqoriya
+category_remove_body	Kateqoriya silinir. İçindəki kontaktlar qalır.
+category_exists	Bu adda kateqoriyanız artıq var.

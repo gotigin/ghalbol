@@ -89,7 +89,8 @@ public final class GhalbolWake extends BroadcastReceiver {
 
     private static native void addressKnown();
 
-    private static native void woken();
+    /** Look at the connections now. Only where the account is open: the library is loaded then. */
+    static native void woken();
 
     // ---- The signal ----
 
@@ -102,6 +103,8 @@ public final class GhalbolWake extends BroadcastReceiver {
         }
         if (GhalbolOnlineService.isWanted()) {
             woken();
+            // With the signal Android allows it.
+            GhalbolOnlineService.startIfMissing(context);
         } else {
             // The process is new, and the identity locked: something waits for the password, unless
             // this device doesn't ask. Then opening the account fetches it.

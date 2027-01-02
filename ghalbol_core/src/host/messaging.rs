@@ -327,7 +327,10 @@ pub fn desktop_session_start(app_namespace: &str) {
     #[cfg(any(target_os = "macos", target_os = "windows"))]
     crate::desktop_notice::listen();
     #[cfg(target_os = "macos")]
-    crate::mac_app::hear_links();
+    {
+        crate::mac_app::hear_links();
+        crate::mac_app::run_while_hidden();
+    }
     #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     if keystore_exists(app_namespace) && !session_unlocked() {
         crate::desktop_notice::notify_unlock_needed();
@@ -365,6 +368,13 @@ pub fn set_app_visible(visible: bool) {
         }
         #[cfg(target_os = "android")]
         crate::incoming_call_android::dismiss_unlock_prompt();
+    }
+    #[cfg(target_os = "android")]
+    match (visible, crate::session_runtime::session_unlocked()) {
+        // Opened without a window, the account may have been refused the service that keeps the app.
+        (true, true) => crate::incoming_call_android::stay_online(true),
+        (false, false) => crate::incoming_call_android::left_closed(),
+        _ => {}
     }
     super::calls::rest_call_camera(!visible);
     #[cfg(target_os = "android")]
@@ -1041,6 +1051,13 @@ pub fn poll_event() -> Option<Value> {
         return Some(json!({ "kind": "unlock_wake" }));
     }
     p2p_poll_event()
+}
+
+/// Where our servers are, for what runs before an account is open.
+pub(crate) fn set_servers(app_namespace: &str) {
+    let (urls, insecure) = coord_for_namespace(app_namespace);
+    crate::coord_runtime::set_coord_base_urls(&urls, insecure);
+    crate::delivery_runtime::set_delivery_url(delivery_url_from_env().as_deref());
 }
 
 /// Delivery mailbox URL for `start_network`. `GHALBOL_DELIVERY_URL_LOCAL` is a development-only

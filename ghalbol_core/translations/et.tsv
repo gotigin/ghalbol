@@ -176,6 +176,7 @@ ask_password_title	Millal parooli küsida
 ask_away	Pärast 5 minutit eemalolekut
 ask_start	Kui GhalBol käivitub
 ask_start_body	Ka pärast uuendust või selle seadme taaskäivitamist.
+ask_arrives	Sõnumid ja kõned jõuavad kohale ka enne parooli sisestamist.
 ask_never	Ära selles seadmes küsi
 ask_never_body	Igaüks, kes saab seda lukustamata seadet kasutada, saab avada sinu vestlused.
 ask_password_note	„Lukusta“, „Logi välja“ ja „Näita ainult seda vestlust“ küsivad alati. Sinu parool ja privaatvõti töötavad edasi.
@@ -487,6 +488,8 @@ allow_lock_screen	Kõned lukustuskuval
 allow_microphone	Mikrofon
 allow_camera	Kaamera
 background_switch	Kui lüliti sellel lehel on juba sees, siis sellest ei piisa: puudutage selle kõrval olevaid sõnu ja valige piiranguteta kasutus.\n\n“Taustal kasutamise lubamine” → “Piiranguteta”
+was_off	GhalBol oli väljas: {from} – {to}
+was_off_body	Sel ajal ei saanud sõnumid ega kõned sinuni jõuda. Ootavad sõnumid saabuvad nüüd. Sul võib olla vastamata kõnesid.
 
 # ——— Your turn ———
 filter_all	Kõik
@@ -539,3 +542,14 @@ write_log_about	See näitab, mida rakendus viimati tegi. Selles pole sõnumeid, 
 write_show	Vaadake, mis saadetakse
 write_sent	Aitäh. See jõudis meieni.
 write_waits	Aitäh. See saadetakse kohe, kui olete võrgus.
+
+account_block	Blokeeri varastatud konto
+account_block_body	Kui teie privaatvõti on kellegi teise käes, blokeerige see konto. Seejärel ei saa see enam kunagi kirjutada ega helistada, üheski seadmes, ja teie kontaktidele antakse teada. Seda ei saa tagasi võtta.
+msg_account_blocked	See konto on jäädavalt blokeeritud.
+account_blocked_contact	See konto on blokeeritud, sest selle privaatvõti võib olla kellegi teise käes. Ärge usaldage selle sõnumeid. Küsige sellelt inimeselt muul viisil uus kutse.
+
+categories	Kategooriad
+categories_body	Korrasta kontakte nii, nagu soovid. Kontakt võib olla mitmes kategoorias. Seda näed ainult sina.
+new_category	Uus kategooria
+category_remove_body	Kategooria kaob. Selle kontaktid jäävad alles.
+category_exists	Sul on juba sellise nimega kategooria.

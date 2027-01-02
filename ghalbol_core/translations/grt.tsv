@@ -188,6 +188,7 @@ ask_password_title	Password-ko basako sing·gen
 ask_away	5 minute dongjaani ja·mano
 ask_start	GhalBol a·bachengon
 ask_start_body	Update ka·ani ja·mano, ba ia device gimik a·bachengani ja·manoba.
+ask_arrives	Password-ko on·na skangoba katta aro callrang re·baa.
 ask_never	Ia device-o da·sing·abe
 ask_never_body	Ia device kulienga somoio jakkalna man·gipa sawaba nang·ni chat-ko kulina man·gen.
 ask_password_note	"Tala sikbo", "Ong·katbo" aro "Ia golporangkosan mesokbo" pangnan sing·a. Nang·ni password aro an·tangni chabi kam ka·kuenga.
@@ -509,6 +510,8 @@ allow_lock_screen	Lock screen-o callrang
 allow_microphone	Mic
 allow_camera	Camera
 background_switch	Ua page-o switch on ong·aigenchimoba, uan chu·gija: uni sepango donggipa kattarangko tipbo aro limit gri jakkalaniko seokbo.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol bon·ahachim: {from} – {to}
+was_off_body	Ia somoio katta aro callrang nang·chi re·bana man·jaha. Sengenggipa kattarang da·o re·baenga. Ra·jagipa callrang dongna man·a.
 
 # ——— Your turn ———
 filter_all	Pilak
@@ -561,3 +564,14 @@ write_log_about	Iade app da·ororo maiko dakaha uko mesoka. Iano katta, bimung, 
 write_show	Maiko watata uko nibo
 write_sent	Mitela. Chinga man·aha.
 write_waits	Mitela. Na·a online ong·on watatgen.
+
+account_block	Cha·uatgipa account-ko block ka·bo
+account_block_body	Gipin mande nang·ni private key-ko man·aha ong·ode, ia account-ko block ka·bo. Uni gimin ia da·oniko mamung device-onibaba see ba call ka·na man·jawa, aro nang·ni contact-rangna uiatgen. Iako pil·ataina man·jawa.
+msg_account_blocked	Ia account-ko pangnan block ka·aha.
+account_blocked_contact	Ia account-ko block ka·aha, maina gipin mandeo uni private key donga gita ong·na man·gen. Uni message-rangko bebe ra·nabe. Ia mandeoniko gipin ramachi gital invitation-ko bi·bo.
+
+categories	Category-rang
+categories_body	Nang·ni contact-rangko namnikgipa gita tarisobo. Mingsa contact bang·a category-rango donga man·a. Iako na·an sa nika.
+new_category	Category gital
+category_remove_body	Category-ko galgen. Uni contact-rang dongskagen.
+category_exists	Ia bimungni category nang·o skangoni donga.

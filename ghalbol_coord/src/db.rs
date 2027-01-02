@@ -22,6 +22,8 @@ pub fn open_and_migrate(path: &Path) -> Result<Connection, ServerError> {
          PRAGMA busy_timeout=5000;",
     )?;
     migrate(&conn)?;
+    // Without a new schema version, so that the previous server still opens this database.
+    crate::blocks::create_table(&conn)?;
     Ok(conn)
 }
 
@@ -76,5 +78,6 @@ pub fn open_memory() -> Result<Connection, ServerError> {
          CREATE INDEX idx_peers_last_heartbeat ON peers(last_heartbeat_unix_ms);
          INSERT INTO schema_version (version) VALUES (1);",
     )?;
+    crate::blocks::create_table(&conn)?;
     Ok(conn)
 }

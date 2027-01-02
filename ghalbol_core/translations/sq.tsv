@@ -188,6 +188,7 @@ ask_password_title	Kur të kërkohet fjalëkalimi
 ask_away	Pas 5 minutash larg
 ask_start	Kur niset GhalBol
 ask_start_body	Edhe pas një përditësimi ose rinisjeje të kësaj pajisjeje.
+ask_arrives	Mesazhet dhe thirrjet vijnë edhe para se të shkruash fjalëkalimin.
 ask_never	Mos kërko në këtë pajisje
 ask_never_body	Kushdo që mund ta përdorë këtë pajisje kur është e zhbllokuar, mund t'i hapë bisedat e tua.
 ask_password_note	"Kyç", "Dil" dhe "Shfaq vetëm këtë bisedë" e kërkojnë gjithmonë. Fjalëkalimi dhe çelësi yt privat vazhdojnë të funksionojnë.
@@ -509,6 +510,8 @@ allow_lock_screen	Thirrjet në ekranin e kyçjes
 allow_microphone	Mikrofoni
 allow_camera	Kamera
 background_switch	Nëse çelësi në atë faqe është tashmë i ndezur, kjo nuk mjafton: prekni fjalët pranë tij dhe zgjidhni përdorimin pa kufizime.\n\n“Lejo përdorimin në sfond” → “Pa kufizim”
+was_off	GhalBol ishte i fikur: {from} – {to}
+was_off_body	Gjatë kësaj kohe mesazhet dhe thirrjet nuk mund të të arrinin. Mesazhet në pritje po vijnë tani. Mund të kesh thirrje të humbura.
 
 # ——— Your turn ———
 filter_all	Të gjitha
@@ -561,3 +564,14 @@ write_log_about	Tregon çfarë ka bërë aplikacioni së fundi. Nuk përmban mes
 write_show	Shihni çfarë dërgohet
 write_sent	Faleminderit. Na mbërriti.
 write_waits	Faleminderit. Do të dërgohet sapo të jeni në linjë.
+
+account_block	Blloko një llogari të vjedhur
+account_block_body	Nëse dikush tjetër ka çelësin tuaj privat, bllokojeni këtë llogari. Pas kësaj ajo nuk mund të shkruajë a të telefonojë më kurrë, në asnjë pajisje, dhe kontaktet tuaja njoftohen. Kjo nuk mund të zhbëhet.
+msg_account_blocked	Kjo llogari është bllokuar përgjithmonë.
+account_blocked_contact	Kjo llogari është bllokuar sepse dikush tjetër mund të ketë çelësin e saj privat. Mos u besoni mesazheve të saj. Kërkojini këtij personi një ftesë të re në një mënyrë tjetër.
+
+categories	Kategoritë
+categories_body	Renditi kontaktet si të duash. Një kontakt mund të jetë në disa kategori. Këtë e sheh vetëm ti.
+new_category	Kategori e re
+category_remove_body	Kategoria zhduket. Kontaktet e saj mbeten.
+category_exists	Ke tashmë një kategori me këtë emër.

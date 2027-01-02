@@ -251,6 +251,7 @@ script_mod! {
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             own_key_button := StackSecondaryBtn{ text: "" visible: false }
                             new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
+                            block_by_key_button := StackStopBtn{ margin: Inset{top: 40.} text: "" visible: false }
                             // Full-width HScroll — never stack these as Fill-width Down rows
                             // (that removes horizontal pan on Android).
                             algo_row := HScroll{
@@ -463,6 +464,21 @@ script_mod! {
                                         hub_lock_button := BarChip{ text: "Lock" }
                                     }
                                 }
+                                own_block_line := SolidView{
+                                    visible: false
+                                    show_bg: true
+                                    draw_bg.color: look.told
+                                    width: Fill
+                                    height: Fit
+                                    padding: Inset{left: 14. right: 14. top: 10. bottom: 10.}
+                                    own_block_lbl := Label{
+                                        width: Fill
+                                        flow: Right{wrap: true}
+                                        text: ""
+                                        draw_text.color: look.stop
+                                        draw_text.text_style.font_size: 13
+                                    }
+                                }
                                 roster_head := SolidView{
                                     show_bg: true
                                     draw_bg.color: look.card
@@ -486,6 +502,23 @@ script_mod! {
                                         update_button := Go{ text: "" }
                                         update_aside_button := ClearBtn{}
                                     }
+                                    // The app was not running for a while (`App::show_off_time`).
+                                    off_row := View{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 4
+                                        align: Align{y: 0.5}
+                                        off_button := HubDestBtn{
+                                            text: ""
+                                            draw_bg.color: look.mine
+                                            draw_bg.color_hover: look.mine_hover
+                                            draw_bg.color_down: look.mine_down
+                                            draw_bg.color_focus: look.mine
+                                        }
+                                        off_aside_button := ClearBtn{}
+                                    }
                                     // On one line in a low, wide window (`low_window.rs`).
                                     roster_tools := View{
                                     width: Fill
@@ -507,6 +540,8 @@ script_mod! {
                                     }
                                     // Which chats the list shows (`app_chat_list.rs`).
                                     roster_filters := HScroll{
+                                        // As tall as its buttons: a bar would lie on them.
+                                        scroll_bars.scroll_bar_x.bar_size: 0.0
                                         width: Fill
                                         height: 44
                                         padding: 0
@@ -516,6 +551,30 @@ script_mod! {
                                         filter_all := BarChip{ text: "" }
                                         filter_unread := BarChip{ text: "" }
                                         filter_turn := BarChip{ text: "" }
+                                        // The person's own categories (`app_categories.rs`).
+                                        filter_own := View{
+                                            width: Fit
+                                            height: Fit
+                                            flow: Right
+                                            spacing: 8
+                                            on_render: ||{
+                                                // Without any child the buttons drawn before would stay.
+                                                if state.chat_categories.len() == 0 { View{ width: 0 height: 0 } }
+                                                for i, row in state.chat_categories {
+                                                    BarChip{
+                                                        text: row.name
+                                                        draw_bg.color: if row.on { look.mine } else { look.card }
+                                                        draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
+                                                        draw_bg.color_down: if row.on { look.mine_down } else { look.down }
+                                                        draw_bg.color_focus: if row.on { look.mine } else { look.card }
+                                                        on_click: ||{
+                                                            mod.state.category = row.id
+                                                            mod.state.category_gen = mod.state.category_gen + 1
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
                                         // In a low window the shortcuts of `roster_actions` stand here.
                                         low_line := SolidView{
                                             visible: false
@@ -711,6 +770,22 @@ script_mod! {
                                         video_button := IconBtn{ text: "\u{f03d}" }
                                         chat_menu_button := IconBtn{ text: "\u{f142}" }
                                     }
+                                    // The account of this chat, or the own one, is blocked for good.
+                                    chat_block_line := SolidView{
+                                        visible: false
+                                        show_bg: true
+                                        draw_bg.color: look.told
+                                        width: Fill
+                                        height: Fit
+                                        padding: Inset{left: 14. right: 14. top: 10. bottom: 10.}
+                                        chat_block_lbl := Label{
+                                            width: Fill
+                                            flow: Right{wrap: true}
+                                            text: ""
+                                            draw_text.color: look.stop
+                                            draw_text.text_style.font_size: 13
+                                        }
+                                    }
                                     // Contact-trust banner (DESIGN.md § Contact trust): shown only
                                     // while the open peer is `is_known: false`. Add / Block here;
                                     // ack policy is untouched — this is chrome only.
@@ -795,6 +870,7 @@ script_mod! {
                                     menu_add_button := MenuRow{ sign: "\u{f234}" text: "Add contact" }
                                     menu_rename_button := MenuRow{ sign: "\u{f304}" visible: false text: "" }
                                     menu_share_button := MenuRow{ sign: "\u{f1e0}" visible: false text: "" }
+                                    menu_categories_button := MenuRow{ sign: "\u{f02b}" visible: false text: "" }
                                     menu_key_button := MenuRow{ sign: "\u{f084}" text: "" }
                                     // This contact only; the switch in Settings covers everyone.
                                     menu_hide_address := View{
@@ -1771,7 +1847,40 @@ script_mod! {
                                     flow: Down
                                     spacing: 10
                                     add_contact_button := HubDestBtn{ text: "Add contact" }
+                                    categories_button := HubDestBtn{ text: "Categories" }
                                     blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
+                                }
+                                // Only when there are any.
+                                contacts_filters := HScroll{
+                                    visible: false
+                                    // As tall as its buttons: a bar would lie on them.
+                                    scroll_bars.scroll_bar_x.bar_size: 0.0
+                                    width: Fill
+                                    height: 44
+                                    padding: 0
+                                    contacts_own := View{
+                                        width: Fit
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 8
+                                        on_render: ||{
+                                            // Without any child the buttons drawn before would stay.
+                                            if state.contact_categories.len() == 0 { View{ width: 0 height: 0 } }
+                                            for i, row in state.contact_categories {
+                                                BarChip{
+                                                    text: row.name
+                                                    draw_bg.color: if row.on { look.mine } else { look.card }
+                                                    draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
+                                                    draw_bg.color_down: if row.on { look.mine_down } else { look.down }
+                                                    draw_bg.color_focus: if row.on { look.mine } else { look.card }
+                                                    on_click: ||{
+                                                        mod.state.category = row.id
+                                                        mod.state.category_gen = mod.state.category_gen + 1
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                                 contacts_list := View{
                                     width: Fill
@@ -1895,6 +2004,7 @@ script_mod! {
                                 export_button := HubDestBtn{ text: "" }
                                 import_button := HubDestBtn{ text: "" }
                                 password_button := HubDestBtn{ text: "Change password" }
+                                account_block_button := HubDestBtn{ text: "" }
                                 biometric_enable_button := HubDestBtn{ text: "Unlock with fingerprint" visible: false }
                                 biometric_disable_button := StackSecondaryBtn{ text: "Turn off fingerprint" visible: false }
                                 ask_button := HubDestBtn{ text: "" }
@@ -2023,6 +2133,22 @@ script_mod! {
                         sheet_scroll := VScroll{
                             spacing: 14
                             padding: Inset{left: 0. right: 0. top: 4. bottom: 12.}
+                            // Over the contacts of one category.
+                            category_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Right
+                                spacing: 8
+                                category_name_button := Quiet{ text: "" }
+                                category_remove_button := Quiet{
+                                    text: ""
+                                    draw_text.color: look.stop
+                                    draw_text.color_hover: look.stop
+                                    draw_text.color_down: look.stop
+                                    draw_text.color_focus: look.stop
+                                }
+                            }
                             sheet_copy := View{
                                 width: Fill
                                 height: Fit

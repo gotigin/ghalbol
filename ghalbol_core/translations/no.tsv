@@ -188,6 +188,7 @@ ask_password_title	Når passordet skal kreves
 ask_away	Etter 5 minutter borte
 ask_start	Når GhalBol starter
 ask_start_body	Også etter en oppdatering, eller når denne enheten er startet på nytt.
+ask_arrives	Meldinger og anrop kommer frem også før du skriver inn passordet.
 ask_never	Ikke spør på denne enheten
 ask_never_body	Alle som kan bruke denne enheten mens den er låst opp, kan åpne chattene dine.
 ask_password_note	«Lås», «Logg ut» og «Vis bare denne chatten» spør alltid. Passordet og den private nøkkelen din virker fortsatt.
@@ -509,6 +510,8 @@ allow_lock_screen	Anrop på låseskjermen
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Hvis bryteren på den siden allerede er på, er det ikke nok: trykk på ordene ved siden av, og velg bruk uten begrensninger.\n\n“Tillat bruk i bakgrunnen” → “Ubegrenset”
+was_off	GhalBol var av: {from} – {to}
+was_off_body	I denne tiden kunne ikke meldinger og anrop nå frem til deg. Ventende meldinger kommer nå. Du kan ha tapte anrop.
 
 # ——— Your turn ———
 filter_all	Alle
@@ -561,3 +564,14 @@ write_log_about	Den viser hva appen har gjort i det siste. Den inneholder ingen 
 write_show	Se hva som sendes
 write_sent	Takk. Vi har mottatt det.
 write_waits	Takk. Det sendes så snart du er på nett.
+
+account_block	Blokker en stjålet konto
+account_block_body	Hvis noen andre har den private nøkkelen din, blokker denne kontoen. Den kan da aldri mer skrive eller ringe, på noen enhet, og kontaktene dine får beskjed. Dette kan ikke angres.
+msg_account_blocked	Denne kontoen er blokkert for alltid.
+account_blocked_contact	Denne kontoen er blokkert fordi noen andre kan ha den private nøkkelen. Ikke stol på meldingene fra den. Be denne personen om en ny invitasjon på en annen måte.
+
+categories	Kategorier
+categories_body	Sorter kontaktene dine slik du vil. En kontakt kan være i flere kategorier. Bare du ser dette.
+new_category	Ny kategori
+category_remove_body	Kategorien forsvinner. Kontaktene i den blir.
+category_exists	Du har allerede en kategori med dette navnet.

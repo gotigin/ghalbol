@@ -188,6 +188,7 @@ ask_password_title	何时询问密码
 ask_away	离开 5 分钟后
 ask_start	GhalBol 启动时
 ask_start_body	更新后或此设备重启后也会询问。
+ask_arrives	即使尚未输入密码，消息和来电也会送达。
 ask_never	在此设备上不询问
 ask_never_body	任何人只要能在解锁状态下使用此设备，就能打开你的聊天。
 ask_password_note	“锁定”、“退出登录”和“只显示这个聊天”始终会询问。你的密码和私钥仍可使用。
@@ -509,6 +510,8 @@ allow_lock_screen	锁屏上的来电
 allow_microphone	麦克风
 allow_camera	相机
 background_switch	即使该页面上的开关已经打开，也还不够：请点按旁边的文字，然后选择无限制使用。\n\n“允许后台使用” → “无限制”
+was_off	GhalBol 曾关闭：{from} – {to}
+was_off_body	这段时间内，消息和来电无法送达。等待中的消息正在送达。你可能有未接来电。
 
 # ——— Your turn ———
 filter_all	全部
@@ -561,3 +564,14 @@ write_log_about	它显示应用最近做了什么。不含消息、姓名、密�
 write_show	查看发送的内容
 write_sent	谢谢。我们已收到。
 write_waits	谢谢。你一上线就会发送。
+
+account_block	屏蔽被盗的账号
+account_block_body	如果别人持有你的私钥，请屏蔽此账号。之后它在任何设备上都永远无法再发消息或通话，并会告知你的联系人。此操作无法撤销。
+msg_account_blocked	此账号已被永久屏蔽。
+account_blocked_contact	此账号已被屏蔽，因为别人可能持有它的私钥。不要相信它发来的消息。请通过其他方式向此人索取新的邀请。
+
+categories	分类
+categories_body	按你的喜好整理联系人。一个联系人可以属于多个分类。只有你能看到。
+new_category	新分类
+category_remove_body	分类会消失，其中的联系人会保留。
+category_exists	你已经有同名的分类。

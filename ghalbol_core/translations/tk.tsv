@@ -176,6 +176,7 @@ ask_password_title	Parol haçan soralmaly
 ask_away	5 minut ýok bolandan soň
 ask_start	GhalBol başlanda
 ask_start_body	Täzelenenden ýa-da bu enjam täzeden açylandan soň hem.
+ask_arrives	Habarlar we jaňlar parol girizilmezden öň hem gelýär.
 ask_never	Bu enjamda sorama
 ask_never_body	Bu enjamy gulpy açykka ulanyp bilýän her kim siziň söhbetleriňizi açyp biler.
 ask_password_note	"Gulpla", "Çykmak" we "Diňe şu söhbeti görkez" elmydama soraýar. Parolyňyz we gizlin açaryňyz işlemegini dowam etdirýär.
@@ -487,6 +488,8 @@ allow_lock_screen	Gulp ekranyndaky jaňlar
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Şol sahypadaky açar eýýäm açyk bolsa-da, bu ýeterlik däl: ýanyndaky sözlere basyň we çäksiz ulanmagy saýlaň.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol öçükdi: {from} – {to}
+was_off_body	Bu wagtda habarlar we jaňlar size gelip bilmedi. Garaşan habarlar häzir gelýär. Jogapsyz jaňlar bolup biler.
 
 # ——— Your turn ———
 filter_all	Hemmesi
@@ -539,3 +542,14 @@ write_log_about	Programmanyň soňky wagtda näme edendigini görkezýär. Onda 
 write_show	Näme iberilýändigini görüň
 write_sent	Sag boluň. Bize gowuşdy.
 write_waits	Sag boluň. Onlaýn bolan badyňyza iberiler.
+
+account_block	Ogurlanan hasaby petiklemek
+account_block_body	Gizlin açaryňyz başga birinde bolsa, bu hasaby petikläň. Şondan soň ol hiç bir enjamdan hiç haçan ýazyp ýa-da jaň edip bilmez, aragatnaşyklaryňyza bolsa habar berler. Muny yzyna gaýtaryp bolmaýar.
+msg_account_blocked	Bu hasap hemişelik petiklendi.
+account_blocked_contact	Bu hasap petiklendi, sebäbi onuň gizlin açary başga birinde bolup biler. Onuň habarlaryna ynanmaň. Bu adamdan başga ýol bilen täze çakylyk soraň.
+
+categories	Kategoriýalar
+categories_body	Kontaktlaryňyzy islän ýaly tertipläň. Bir kontakt birnäçe kategoriýada bolup biler. Muny diňe siz görýärsiňiz.
+new_category	Täze kategoriýa
+category_remove_body	Kategoriýa aýrylýar. Içindäki kontaktlar galýar.
+category_exists	Bu atly kategoriýaňyz eýýäm bar.

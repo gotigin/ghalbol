@@ -839,3 +839,38 @@ async fn waiting_apps_leave_room_for_everybody_else() {
     assert!(open.try_join_next().is_none(), "the questions are open");
     assert_eq!(open_session(&app, &sk, &pk).await.status(), StatusCode::OK);
 }
+
+#[tokio::test]
+async fn a_blocked_account_is_gone_for_good() {
+    use sha2::{Digest, Sha256};
+    let app = test_app();
+    let (stolen_sk, stolen) = secp_identity(61);
+    let (friend_sk, friend) = secp_identity(62);
+    let token = sign_in(&app, &stolen_sk, &stolen).await;
+    let block = |sk: &secp256k1::SecretKey| {
+        let msg = ghalbol_coord::account_block_bytes(7, &stolen);
+        let digest = secp256k1::Message::from_digest(Sha256::digest(&msg).into());
+        let sig = secp256k1::Secp256k1::new().sign_ecdsa(digest, sk);
+        serde_json::json!({
+            "identity_wire": stolen, "at_ms": 7, "signature_hex": hex::encode(sig.serialize_der()),
+        })
+    };
+    assert_eq!(post_json(&app, "/v1/blocks", block(&friend_sk)).await.status(), StatusCode::UNAUTHORIZED);
+    for _ in 0..2 {
+        assert_eq!(post_json(&app, "/v1/blocks", block(&stolen_sk)).await.status(), StatusCode::OK);
+    }
+
+    assert_eq!(open_session(&app, &stolen_sk, &stolen).await.status(), StatusCode::FORBIDDEN);
+    let beat = serde_json::json!({ "public_key_hex": stolen });
+    for (method, uri, body) in [("POST", "/v1/heartbeat", Some(beat)), ("GET", "/v1/bridge/pending", None)] {
+        let resp = with_session(&app, method, uri, &token, body).await;
+        assert_eq!(resp.status(), StatusCode::FORBIDDEN, "an earlier session ends too: {uri}");
+    }
+    for (sk, from, to) in [(&friend_sk, &friend, &stolen), (&stolen_sk, &stolen, &friend)] {
+        let (nonce_hex, nonce) = issue_bridge_nonce(&app, from).await;
+        let sig = sign_bridge_request_secp(sk, &nonce, from, to, "call");
+        let resp = post_bridge_request(&app, from, to, "call", &nonce_hex, &sig).await;
+        assert_eq!(resp.status(), StatusCode::FORBIDDEN);
+    }
+    assert_eq!(open_session(&app, &friend_sk, &friend).await.status(), StatusCode::OK);
+}

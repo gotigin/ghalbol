@@ -176,6 +176,7 @@ ask_password_title	Hvenær á að biðja um lykilorðið
 ask_away	Eftir 5 mínútna fjarveru
 ask_start	Þegar GhalBol ræsist
 ask_start_body	Líka eftir uppfærslu eða endurræsingu þessa tækis.
+ask_arrives	Skilaboð og símtöl berast jafnvel áður en þú slærð inn lykilorðið.
 ask_never	Ekki spyrja á þessu tæki
 ask_never_body	Hver sem getur notað þetta tæki ólæst getur opnað spjöllin þín.
 ask_password_note	„Læsa“, „Skrá út“ og „Sýna aðeins þetta spjall“ spyrja alltaf. Lykilorðið þitt og einkalykillinn virka áfram.
@@ -487,6 +488,8 @@ allow_lock_screen	Símtöl á lásskjánum
 allow_microphone	Hljóðnemi
 allow_camera	Myndavél
 background_switch	Ef rofinn á þeirri síðu er þegar á er það ekki nóg: ýttu á orðin við hliðina og veldu notkun án takmarkana.\n\n“Leyfa notkun í bakgrunni” → “Ótakmörkuð”
+was_off	Slökkt var á GhalBol: {from} – {to}
+was_off_body	Á þessum tíma gátu skilaboð og símtöl ekki borist þér. Skilaboð sem biðu berast núna. Þú gætir átt ósvöruð símtöl.
 
 # ——— Your turn ———
 filter_all	Allt
@@ -539,3 +542,14 @@ write_log_about	Það sýnir hvað forritið gerði nýlega. Það inniheldur en
 write_show	Sjá hvað er sent
 write_sent	Takk. Þetta barst okkur.
 write_waits	Takk. Þetta verður sent um leið og þú ert á netinu.
+
+account_block	Loka stolnum reikningi
+account_block_body	Ef einhver annar hefur einkalykilinn þinn skaltu loka þessum reikningi. Hann getur þá aldrei framar skrifað eða hringt, í neinu tæki, og tengiliðir þínir fá að vita það. Þetta er ekki hægt að afturkalla.
+msg_account_blocked	Þessum reikningi hefur verið lokað fyrir fullt og allt.
+account_blocked_contact	Þessum reikningi hefur verið lokað því einhver annar gæti haft einkalykil hans. Ekki treysta skilaboðum hans. Biddu þessa manneskju um nýtt boð á annan hátt.
+
+categories	Flokkar
+categories_body	Raðaðu tengiliðunum eins og þú vilt. Tengiliður getur verið í mörgum flokkum. Aðeins þú sérð þetta.
+new_category	Nýr flokkur
+category_remove_body	Flokkurinn hverfur. Tengiliðirnir í honum verða áfram.
+category_exists	Þú ert nú þegar með flokk með þessu nafni.

@@ -147,14 +147,17 @@ fn camera_comes_back(call_id: &str) -> bool {
     call_is_live(call_id) && !APP_LOCKED.load(Ordering::SeqCst)
 }
 
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "macos"))]
 static SCREEN_KEPT_ON: AtomicBool = AtomicBool::new(false);
 
-/// A phone must not go dark while someone looks at a video call. Call it as often as you like.
-#[cfg(target_os = "android")]
+/// A phone or a Mac must not go dark while someone looks at a video call. Call it as often as you like.
+#[cfg(any(target_os = "android", target_os = "macos"))]
 pub fn keep_screen_on(on: bool) {
     if SCREEN_KEPT_ON.swap(on, Ordering::SeqCst) != on {
+        #[cfg(target_os = "android")]
         crate::incoming_call_android::keep_screen_on(on);
+        #[cfg(target_os = "macos")]
+        crate::mac_app::keep_screen_on(on);
     }
 }
 

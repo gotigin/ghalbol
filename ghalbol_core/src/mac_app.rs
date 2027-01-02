@@ -1,14 +1,14 @@
-//! The window and the links of the app on a Mac.
+//! The window and the links of the app on a Mac, and how long it stays awake.
 
 use dispatch2::DispatchQueue;
 use objc2::rc::Retained;
-use objc2::runtime::NSObject;
+use objc2::runtime::{NSObject, ProtocolObject};
 use objc2::{AnyThread, MainThreadMarker, define_class, msg_send, sel};
 use objc2_app_kit::{
     NSApplication, NSPasteboard, NSPasteboardContentsOptions, NSPasteboardTypeString, NSWorkspace,
 };
 use objc2_foundation::{
-    NSAppleEventDescriptor, NSAppleEventManager, NSObjectProtocol, NSString, NSURL,
+    NSActivityOptions, NSAppleEventDescriptor, NSAppleEventManager, NSObjectProtocol, NSProcessInfo, NSString, NSURL,
 };
 
 /// `kInternetEventClass` and `kAEGetURL`.
@@ -66,6 +66,36 @@ pub(crate) fn open(address: &str) -> Result<(), String> {
         Ok(())
     } else {
         Err("no program opens this url or file".into())
+    }
+}
+
+type Activity = Retained<ProtocolObject<dyn NSObjectProtocol>>;
+
+fn begin(options: NSActivityOptions, reason: &str) -> Activity {
+    NSProcessInfo::processInfo().beginActivityWithOptions_reason(options, &NSString::from_str(reason))
+}
+
+/// macOS slows down an app whose window nobody sees ("App Nap"), and messages and calls would come
+/// late. The Mac itself may sleep as before.
+pub(crate) fn run_while_hidden() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        // Until the app ends.
+        std::mem::forget(begin(NSActivityOptions::UserInitiatedAllowingIdleSystemSleep, "Messages and calls"));
+    });
+}
+
+/// From the thread of the window only.
+pub(crate) fn keep_screen_on(on: bool) {
+    thread_local! {
+        static KEPT_ON: std::cell::RefCell<Option<Activity>> = const { std::cell::RefCell::new(None) };
+    }
+    let new = on.then(|| {
+        begin(NSActivityOptions::UserInitiated | NSActivityOptions::IdleDisplaySleepDisabled, "Video call")
+    });
+    if let Some(old) = KEPT_ON.replace(new) {
+        // SAFETY: it came from the method that begins one.
+        unsafe { NSProcessInfo::processInfo().endActivity(&old) };
     }
 }
 

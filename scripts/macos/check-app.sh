@@ -70,6 +70,15 @@ field() {
   hand "$1" shot "$OUT/field-$1-${2// /-}.png"
 }
 
+# scroll_to <pid> <words>: down to them, and clicks
+scroll_to() {
+  for _ in 1 2 3 4 5 6 7 8; do
+    hand "$1" click 1 "$2" >/dev/null 2>&1 && return
+    hand "$1" scroll -8
+  done
+  return 1
+}
+
 account() { # <name> <pid>
   must "$1: first screen" hand "$2" wait 60 "Start with a new account"
   hand "$2" shot "$OUT/$1-1-start.png"
@@ -179,9 +188,13 @@ two_people() {
     hand screen shot "$OUT/call-$1-2-screen.png"
     hand "$PID_A" shot "$OUT/call-$1-3-A.png"
     hand "$PID_B" shot "$OUT/call-$1-4-B.png"
+    # A video call keeps the screen on, and its end lets go of it.
+    pmset -g assertions | grep "($PID_A)" | tee "$OUT/awake-$1.txt"
+    [[ "$1" == voice ]] || should "video call: the screen stays on" grep -q 'UserIdleDisplaySleep.*Video call' "$OUT/awake-$1.txt"
     should "$1 call: A hangs up" hang_up
     sleep 4
     hand "$PID_A" shot "$OUT/call-$1-5-after.png"
+    pmset -g assertions | grep "($PID_A)" | grep -q "Video call" && bad "$1 call: the screen stays on after it"
   }
   call voice "Voice call"
   call video "Video call"
@@ -195,6 +208,34 @@ two_people() {
   [[ -n "$copy" ]] && xattr -p com.apple.quarantine "$copy" >/dev/null 2>&1 &&
     good "B: the opened file is marked" || bad "B: the opened file is not marked: ${copy:-none}"
   killall TextEdit 2>/dev/null
+
+  # A puts B into a category of their own, out of the chat's menu.
+  hand "$PID_A" tap 97.5 7.5
+  should "A: Categories in the menu" scroll_to "$PID_A" "Categories"
+  should "A: name of a category" hand "$PID_A" click 10 "New category"
+  hand "$PID_A" type "Family"
+  hand "$PID_A" return
+  sleep 2
+  hand "$PID_A" shot "$OUT/category-1-page.png"
+  hand "$PID_A" escape
+  sleep 1
+  hand "$PID_A" wait 2 "Your turn" >/dev/null 2>&1 || hand "$PID_A" click 5 "Chats" >/dev/null 2>&1
+  should "A: the category is above the chats" hand "$PID_A" click 10 "Family"
+  sleep 1
+  hand "$PID_A" shot "$OUT/category-2-chats.png"
+
+  # B blocks their own account for good, as after a theft. It is an account of this test only.
+  hand "$PID_B" escape
+  hand "$PID_B" click 10 "Settings" >/dev/null 2>&1
+  should "B: Block a stolen account" scroll_to "$PID_B" "Block a stolen account"
+  should "B: password for it" field "$PID_B" "Current password" "river lamp B"
+  # The red button below.
+  hand "$PID_B" tap 50 94
+  should "B: blocked for good" hand "$PID_B" wait 30 "blocked for good"
+  hand "$PID_B" shot "$OUT/block-1-B.png"
+  hand "$PID_A" click 5 "And hello back" >/dev/null 2>&1
+  should "A: is told that B is blocked" hand "$PID_A" wait 90 "private key. Do not trust"
+  hand "$PID_A" shot "$OUT/block-2-A.png"
 
   # B ends. A link from outside comes to A, and after a new start the Keychain opens A's account.
   kill "$PID_B"; wait "$PID_B" 2>/dev/null
@@ -232,14 +273,7 @@ hand screen tap 55.7 44
 sleep 2
 hand screen shot "$OUT/C-1-questions-2.png"
 hand "$PID_C" click 10 "Settings" >/dev/null
-# in_settings <words>: scrolls down to them
-in_settings() {
-  for _ in 1 2 3 4 5 6 7 8; do
-    hand "$PID_C" click 1 "$1" >/dev/null 2>&1 && return
-    hand "$PID_C" scroll -8
-  done
-  return 1
-}
+in_settings() { scroll_to "$PID_C" "$1"; }
 # One of the Mac's own sounds, for calls and for messages.
 for page in "Ringtone" "Message sound"; do
   in_settings "$page"

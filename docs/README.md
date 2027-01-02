@@ -13,6 +13,7 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md) | Windows MSI sideload and Microsoft Store MSIX |
 | [PUBLISH_LINUX.md](PUBLISH_LINUX.md) | Linux packages, where they are published, and which stores are closed to us |
 | [MAC_PLAN.md](MAC_PLAN.md) | GhalBol for the Mac: state, how to build and test it, ways to publish it, what is left. Not published |
+| [MAC_TRY.md](MAC_TRY.md) | Steps for trying GhalBol on a real Mac |
 | [MAC_STORE_LISTING.md](MAC_STORE_LISTING.md) | Texts for the page in the Mac App Store. Draft |
 | [IPHONE_PLAN.md](IPHONE_PLAN.md) | GhalBol for iPhone: the plan, what is missing, what nobody has tried. Not started |
 | [DATA_SAFETY.md](DATA_SAFETY.md) | Play Data safety answers |
@@ -28,6 +29,7 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [COORDINATION_SERVER.md](COORDINATION_SERVER.md) | Run/test `ghalbol_coord`, local/prod, troubleshooting |
 | [SERVERS_AND_DNS.md](SERVERS_AND_DNS.md) | Plain guide: which servers run where, DNS records, how to run locally |
 | [ACCOUNT_COPY.md](ACCOUNT_COPY.md) | Copies of the account: Google backup, account file, format |
+| [ACCOUNT_BLOCK.md](ACCOUNT_BLOCK.md) | Blocking a stolen account for good: signed text, servers, app, contacts |
 | [WRITE_TO_US.md](WRITE_TO_US.md) | Feedback, complaints and the app log: what is sent, how, and how we read it |
 | [IDENTITY.md](IDENTITY.md) | Local identity (`secp256k1`, `ed25519`, `ecdsa-p256`) |
 | [MULTI_ALGO.md](MULTI_ALGO.md) | Multi-algorithm identity wire |

@@ -189,6 +189,7 @@ ask_password_title	When to ask for the password
 ask_away	After 5 minutes away
 ask_start	When GhalBol starts
 ask_start_body	Also after an update, or after a restart of this device.
+ask_arrives	Messages and calls arrive even before you enter the password.
 ask_never	Don't ask on this device
 ask_never_body	Whoever can use this device while it is unlocked can open your chats.
 ask_password_note	Lock, Log out and "Show only this chat" always ask. Your password and your private key keep working.
@@ -510,6 +511,8 @@ allow_lock_screen	Calls on the lock screen
 allow_microphone	Microphone
 allow_camera	Camera
 background_switch	If a switch on that page is already on, that is not enough: tap the words beside it and choose use without limits.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol was off: {from} – {to}
+was_off_body	During this time, messages and calls could not reach you. Waiting messages arrive now. You may have missed calls.
 
 # ——— Which chats the list shows ———
 filter_all	All
@@ -564,3 +567,15 @@ write_log_about	It shows what the app did lately. It holds no messages, names, k
 write_show	See what is sent
 write_sent	Thank you. It has reached us.
 write_waits	Thank you. It goes out as soon as you are online.
+
+# ——— An account whose private key somebody else may have ———
+account_block	Block a stolen account
+account_block_body	If somebody else has your private key, block this account. It can then never write or call again, on any device, and your contacts are told. This cannot be undone.
+msg_account_blocked	This account is blocked for good.
+account_blocked_contact	This account is blocked because somebody else may have its private key. Do not trust its messages. Ask this person in another way for a new invitation.
+
+categories	Categories
+categories_body	Sort your contacts as you like. A contact can be in several categories. Only you can see this.
+new_category	New category
+category_remove_body	The category goes away. Its contacts stay.
+category_exists	You already have a category with this name.

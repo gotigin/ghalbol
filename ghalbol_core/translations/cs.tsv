@@ -188,6 +188,7 @@ ask_password_title	Kdy se ptát na heslo
 ask_away	Po 5 minutách mimo aplikaci
 ask_start	Při spuštění GhalBol
 ask_start_body	Také po aktualizaci nebo po restartu tohoto zařízení.
+ask_arrives	Zprávy a hovory přicházejí i před zadáním hesla.
 ask_never	Na tomto zařízení se neptat
 ask_never_body	Kdo může používat toto odemčené zařízení, může otevřít vaše chaty.
 ask_password_note	„Zamknout“, „Odhlásit se“ a „Zobrazit jen tento chat“ se ptají vždy. Vaše heslo i soukromý klíč fungují dál.
@@ -509,6 +510,8 @@ allow_lock_screen	Hovory na zamykací obrazovce
 allow_microphone	Mikrofon
 allow_camera	Fotoaparát
 background_switch	Pokud je přepínač na té stránce už zapnutý, nestačí to: klepněte na slova vedle něj a vyberte používání bez omezení.\n\n“Povolit používání aplikace na pozadí” → “Neomezeno”
+was_off	GhalBol byl vypnutý: {from} – {to}
+was_off_body	V této době k vám zprávy a hovory nemohly dorazit. Čekající zprávy přicházejí teď. Možná jste zmeškali hovory.
 
 # ——— Your turn ———
 filter_all	Vše
@@ -561,3 +564,14 @@ write_log_about	Ukazuje, co aplikace v poslední době dělala. Neobsahuje zprá
 write_show	Zobrazit, co se odešle
 write_sent	Děkujeme. Dorazilo to k nám.
 write_waits	Děkujeme. Odešle se, jakmile budete online.
+
+account_block	Zablokovat odcizený účet
+account_block_body	Pokud má váš soukromý klíč někdo jiný, zablokujte tento účet. Už nikdy pak nebude moci psát ani volat, na žádném zařízení, a vaše kontakty se to dozvědí. Nelze to vrátit zpět.
+msg_account_blocked	Tento účet je natrvalo zablokovaný.
+account_blocked_contact	Tento účet je zablokovaný, protože jeho soukromý klíč může mít někdo jiný. Nevěřte jeho zprávám. Požádejte tuto osobu jinou cestou o novou pozvánku.
+
+categories	Kategorie
+categories_body	Uspořádejte si kontakty, jak chcete. Kontakt může být ve více kategoriích. Vidíte to jen vy.
+new_category	Nová kategorie
+category_remove_body	Kategorie zmizí. Její kontakty zůstanou.
+category_exists	Kategorii s tímto názvem už máte.

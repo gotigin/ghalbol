@@ -100,7 +100,12 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 - Blocking ends a call with that person, ringing or running, and closes an open session with them within two seconds.
 - What a blocked person sends is taken from the mailbox and dropped before anything is saved. The app uses `inbox.drop` for that: the sender sees "sent", and "failed" once the message expires. An earlier server doesn't offer it and gets the usual confirmation, so there it reads as delivered. What was dropped does not come back with Unblock; what the device had not fetched yet does come. They get no read or played marks and not our availability, and theirs is ignored. Availability never adds a contact.
 - If the contacts can't be read, the last known list of blocked people counts. If there is none since the unlock, nothing is taken in: mail stays in the mailbox and direct messages stay unconfirmed, so both come again.
+- An account that its own holder [blocked for good](ACCOUNT_BLOCK.md) counts as blocked too, whatever `is_blocked` says. Unblock doesn't change that, and the chat stays in the list with the reason.
 - Trust does not change foreground order or ack policy.
+
+### Categories
+
+A person can sort contacts into categories of their own, such as Family or Work. They are for that person's overview only: nothing about them is sent to anyone, and no rule (trust, acks, notices, calls) depends on them. The names with their numbers are in the sealed part of the preferences, and each contact holds the numbers of its categories (`categories.rs`), so a new name changes no contact. Both go into the copies of the account ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)) and not into a contacts file, which can be readable and passed on.
 
 ## Calls
 
@@ -158,7 +163,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
 | `ghalbol/drafts-{key id}.sealed` | Text written and not sent yet, by chat (`drafts.rs`). Not in a copy of the account. Removed when there is none |
 | `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
-| `device_lock_v1.json` | How often this device asks for the password, and for **Don't ask** the private key, encrypted with a key that the system keeps ([IDENTITY.md](IDENTITY.md)). Not in a copy of the account |
+| `device_lock_v1.json` | How often this device asks for the password, and (on Android always, on a computer for **Don't ask**) the private key, encrypted with a key that the system keeps ([IDENTITY.md](IDENTITY.md)). Not in a copy of the account |
 | `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, whether the invitation carries it, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |
 
 ### Encrypted storage

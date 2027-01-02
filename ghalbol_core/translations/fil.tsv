@@ -176,6 +176,7 @@ ask_password_title	Kailan hihingin ang password
 ask_away	Pagkatapos ng 5 minutong wala
 ask_start	Kapag nagsimula ang GhalBol
 ask_start_body	Pati pagkatapos ng update, o pagkatapos mag-restart ng device na ito.
+ask_arrives	Dumarating ang mga mensahe at tawag kahit bago mo ilagay ang password.
 ask_never	Huwag humingi sa device na ito
 ask_never_body	Sinumang makakagamit ng device na ito habang naka-unlock ay makakapagbukas ng mga chat mo.
 ask_password_note	Laging humihingi ang "I-lock", "Mag-log out" at "Ipakita lang ang chat na ito". Gumagana pa rin ang password at pribadong key mo.
@@ -487,6 +488,8 @@ allow_lock_screen	Mga tawag sa lock screen
 allow_microphone	Mikropono
 allow_camera	Camera
 background_switch	Kung naka-on na ang switch sa page na iyon, hindi iyon sapat: i-tap ang mga salita sa tabi nito at piliin ang paggamit nang walang limitasyon.\n\n“Payagan ang paggamit sa background” → “Hindi pinaghihigpitan”
+was_off	Naka-off ang GhalBol: {from} – {to}
+was_off_body	Sa panahong ito, hindi makarating sa iyo ang mga mensahe at tawag. Dumarating na ngayon ang mga naghihintay na mensahe. Maaaring may mga hindi ka nasagot na tawag.
 
 # ——— Your turn ———
 filter_all	Lahat
@@ -539,3 +542,14 @@ write_log_about	Ipinapakita nito ang ginawa ng app kamakailan. Wala itong mensah
 write_show	Tingnan ang ipapadala
 write_sent	Salamat. Natanggap na namin.
 write_waits	Salamat. Ipapadala ito kapag online ka na.
+
+account_block	I-block ang ninakaw na account
+account_block_body	Kung nasa iba ang private key mo, i-block ang account na ito. Hindi na ito kailanman makakasulat o makakatawag, sa anumang device, at ipapaalam ito sa mga contact mo. Hindi na ito mababawi.
+msg_account_blocked	Naka-block na ang account na ito habambuhay.
+account_blocked_contact	Naka-block ang account na ito dahil maaaring nasa iba ang private key nito. Huwag magtiwala sa mga mensahe nito. Humingi sa taong ito ng bagong imbitasyon sa ibang paraan.
+
+categories	Mga kategorya
+categories_body	Ayusin ang iyong mga contact ayon sa gusto mo. Puwedeng nasa ilang kategorya ang isang contact. Ikaw lang ang nakakakita nito.
+new_category	Bagong kategorya
+category_remove_body	Mawawala ang kategorya. Mananatili ang mga contact nito.
+category_exists	Mayroon ka nang kategorya na may ganitong pangalan.

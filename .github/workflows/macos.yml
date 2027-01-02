@@ -103,7 +103,8 @@ jobs:
             out/*.log
             ~/Library/Logs/DiagnosticReports/*
 
-  # As users would get it, but signed for nobody: it is started here and not kept. It takes long, so
+  # As users would get it, but not signed by Apple: for our own look at it on a real Mac
+  # (docs/MAC_TRY.md), and gone after two weeks. It takes long, so
   # only by hand or with "[mac package]" in the commit message.
   package:
     name: Package for both processors
@@ -124,6 +125,11 @@ jobs:
       - run: ./scripts/package_macos.sh --built
       - name: Start it from the .dmg
         run: ./scripts/macos/check-dmg.sh dist/ghalbol-macos.dmg out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-to-try
+          path: dist/ghalbol-macos.dmg
+          retention-days: 14
       - name: Package for the store
         run: |
           ./scripts/package_macos.sh --store --built

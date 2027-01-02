@@ -188,6 +188,7 @@ ask_password_title	Kiedy pytać o hasło
 ask_away	Po 5 minutach nieobecności
 ask_start	Gdy GhalBol się uruchamia
 ask_start_body	Także po aktualizacji lub ponownym uruchomieniu tego urządzenia.
+ask_arrives	Wiadomości i połączenia przychodzą nawet przed wpisaniem hasła.
 ask_never	Nie pytaj na tym urządzeniu
 ask_never_body	Każdy, kto może używać tego urządzenia, gdy jest odblokowane, może otworzyć Twoje czaty.
 ask_password_note	„Zablokuj”, „Wyloguj” i „Pokaż tylko ten czat” zawsze pytają. Twoje hasło i klucz prywatny nadal działają.
@@ -509,6 +510,8 @@ allow_lock_screen	Połączenia na ekranie blokady
 allow_microphone	Mikrofon
 allow_camera	Aparat
 background_switch	Jeśli przełącznik na tej stronie jest już włączony, to nie wystarczy: dotknij słów obok niego i wybierz używanie bez ograniczeń.\n\n“Zezwalaj na użycie w tle” → “Bez ograniczeń”
+was_off	GhalBol był wyłączony: {from} – {to}
+was_off_body	W tym czasie wiadomości i połączenia nie mogły do Ciebie dotrzeć. Oczekujące wiadomości przychodzą teraz. Możesz mieć nieodebrane połączenia.
 
 # ——— Your turn ———
 filter_all	Wszystkie
@@ -561,3 +564,14 @@ write_log_about	Pokazuje, co aplikacja ostatnio robiła. Nie zawiera wiadomości
 write_show	Zobacz, co zostanie wysłane
 write_sent	Dziękujemy. Dotarło do nas.
 write_waits	Dziękujemy. Zostanie wysłane, gdy tylko będziesz online.
+
+account_block	Zablokuj skradzione konto
+account_block_body	Jeśli ktoś inny ma Twój klucz prywatny, zablokuj to konto. Nigdy więcej nie będzie można z niego pisać ani dzwonić, na żadnym urządzeniu, a Twoje kontakty zostaną powiadomione. Nie można tego cofnąć.
+msg_account_blocked	To konto jest zablokowane na zawsze.
+account_blocked_contact	To konto jest zablokowane, bo ktoś inny może mieć jego klucz prywatny. Nie ufaj jego wiadomościom. Poproś tę osobę o nowe zaproszenie w inny sposób.
+
+categories	Kategorie
+categories_body	Uporządkuj kontakty tak, jak chcesz. Kontakt może być w kilku kategoriach. Tylko Ty to widzisz.
+new_category	Nowa kategoria
+category_remove_body	Kategoria zniknie. Jej kontakty zostaną.
+category_exists	Masz już kategorię o tej nazwie.

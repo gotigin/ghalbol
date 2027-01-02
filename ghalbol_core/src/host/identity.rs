@@ -376,7 +376,11 @@ pub fn lock() {
     crate::android_network::hold_multicast_lock(false);
     lock_identity();
     #[cfg(target_os = "android")]
-    crate::incoming_call_android::cancel_all();
+    {
+        crate::incoming_call_android::cancel_all();
+        crate::incoming_call_android::logged_out();
+    }
+    crate::background::put_off_time_aside();
 }
 
 pub fn session_unlocked() -> bool {
@@ -824,6 +828,32 @@ pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, Stri
         .map_err(|e| e.to_string())?;
     forget_unlock_attempts(app_namespace);
     Ok(crate::key_text::write(&hex, algo))
+}
+
+/// Block the open account for good, everywhere. Takes effect here at once; [`own_account_block`]
+/// says when the servers have it.
+pub fn block_open_account(app_namespace: &str, password: &str) -> Result<(), String> {
+    require_app_password(password)?;
+    allow_unlock_attempt(app_namespace)?;
+    crate::reveal_secret_key_hex_v1(&cfg(app_namespace), password).map_err(|e| e.to_string())?;
+    forget_unlock_attempts(app_namespace);
+    crate::account_block::block_open_account(app_namespace)?;
+    let _ = super::end_call();
+    Ok(())
+}
+
+/// Block an account of which there is only the private key. Waits for the servers.
+pub fn block_account_with_key(app_namespace: &str, secret_hex: &str, algorithm: &str) -> Result<(), String> {
+    let algorithm = crate::IdentityAlgorithm::from_wire_id(algorithm)?;
+    let secret = crate::keystore_v1::parse_secret_bytes_for_algorithm(algorithm, secret_hex).map_err(|e| e.to_string())?;
+    let ident = crate::keystore_v1::identity_from_secret(algorithm, &secret).map_err(|e| e.to_string())?;
+    // No account may be open yet, and so no network.
+    crate::host::messaging::set_servers(app_namespace);
+    crate::account_block::block_with_key(&ident)
+}
+
+pub fn own_account_block(app_namespace: &str) -> Option<crate::account_block::OwnBlock> {
+    crate::account_block::own_block(app_namespace)
 }
 
 pub fn export_keystore(app_namespace: &str) -> Result<String, String> {

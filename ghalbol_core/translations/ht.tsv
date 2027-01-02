@@ -188,6 +188,7 @@ ask_password_title	Kilè pou mande modpas la
 ask_away	Apre 5 minit ou pa la
 ask_start	Lè GhalBol kòmanse
 ask_start_body	Epi tou apre yon mizajou, oswa apre aparèy sa a rekòmanse.
+ask_arrives	Mesaj ak apèl rive menm anvan ou antre modpas la.
 ask_never	Pa mande sou aparèy sa a
 ask_never_body	Nenpòt moun ki ka sèvi ak aparèy sa a pandan li debloke ka louvri chat ou yo.
 ask_password_note	"Bloke", "Dekonekte" ak "Montre chat sa a sèlman" toujou mande. Modpas ou ak kle prive ou kontinye mache.
@@ -509,6 +510,8 @@ allow_lock_screen	Apèl sou ekran ki bloke a
 allow_microphone	Mikwo
 allow_camera	Kamera
 background_switch	Si bouton ki sou paj sa a deja limen, sa pa sifi: tape sou mo ki bò kote l yo epi chwazi itilizasyon san limit.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol te etenn: {from} – {to}
+was_off_body	Pandan tan sa a, mesaj ak apèl pa t ka rive jwenn ou. Mesaj ki t ap tann yo ap rive kounye a. Ou ka rate kèk apèl.
 
 # ——— Your turn ———
 filter_all	Tout
@@ -561,3 +564,14 @@ write_log_about	Li montre sa aplikasyon an te fè dènyèman. Pa gen mesaj, non,
 write_show	Gade sa k ap voye
 write_sent	Mèsi. Nou resevwa l.
 write_waits	Mèsi. L ap ale depi ou gen koneksyon.
+
+account_block	Bloke yon kont yo vòlè
+account_block_body	Si yon lòt moun gen kle prive ou a, bloke kont sa a. Li p ap janm ka ekri ni rele ankò, sou okenn aparèy, epi kontak ou yo ap konnen sa. Sa pa ka defèt.
+msg_account_blocked	Kont sa a bloke pou tout tan.
+account_blocked_contact	Kont sa a bloke paske yon lòt moun ka gen kle prive li a. Pa fè mesaj li yo konfyans. Mande moun sa a yon nouvo envitasyon yon lòt jan.
+
+categories	Kategori yo
+categories_body	Ranje kontak ou yo jan ou vle. Yon kontak ka nan plizyè kategori. Se ou menm sèl ki wè sa.
+new_category	Nouvo kategori
+category_remove_body	Kategori a ap disparèt. Kontak ki ladan l yo ap rete.
+category_exists	Ou gen yon kategori ki gen non sa a deja.

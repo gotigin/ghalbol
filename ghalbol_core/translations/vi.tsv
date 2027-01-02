@@ -188,6 +188,7 @@ ask_password_title	Khi nào hỏi mật khẩu
 ask_away	Sau 5 phút rời đi
 ask_start	Khi GhalBol khởi động
 ask_start_body	Cả sau khi cập nhật, hoặc sau khi thiết bị này khởi động lại.
+ask_arrives	Tin nhắn và cuộc gọi vẫn đến ngay cả trước khi bạn nhập mật khẩu.
 ask_never	Không hỏi trên thiết bị này
 ask_never_body	Bất kỳ ai dùng được thiết bị này khi đang mở khóa đều có thể mở các cuộc trò chuyện của bạn.
 ask_password_note	"Khóa", "Đăng xuất" và "Chỉ hiện cuộc trò chuyện này" luôn hỏi. Mật khẩu và khóa riêng tư của bạn vẫn dùng được.
@@ -509,6 +510,8 @@ allow_lock_screen	Cuộc gọi trên màn hình khóa
 allow_microphone	Micrô
 allow_camera	Máy ảnh
 background_switch	Nếu công tắc trên trang đó đã bật thì vẫn chưa đủ: hãy chạm vào dòng chữ bên cạnh và chọn sử dụng không giới hạn.\n\n“Cho phép sử dụng ở chế độ nền” → “Không hạn chế”
+was_off	GhalBol đã tắt: {from} – {to}
+was_off_body	Trong thời gian này, tin nhắn và cuộc gọi không thể đến được bạn. Tin nhắn đang chờ sẽ đến bây giờ. Có thể bạn đã lỡ cuộc gọi.
 
 # ——— Your turn ———
 filter_all	Tất cả
@@ -561,3 +564,14 @@ write_log_about	Cho thấy ứng dụng đã làm gì gần đây. Không có ti
 write_show	Xem nội dung được gửi
 write_sent	Cảm ơn bạn. Chúng tôi đã nhận được.
 write_waits	Cảm ơn bạn. Sẽ được gửi ngay khi bạn trực tuyến.
+
+account_block	Chặn tài khoản bị đánh cắp
+account_block_body	Nếu người khác có khóa riêng tư của bạn, hãy chặn tài khoản này. Sau đó, tài khoản sẽ không bao giờ nhắn tin hay gọi được nữa, trên mọi thiết bị, và các liên hệ của bạn sẽ được báo. Không thể hoàn tác việc này.
+msg_account_blocked	Tài khoản này đã bị chặn vĩnh viễn.
+account_blocked_contact	Tài khoản này bị chặn vì người khác có thể có khóa riêng tư của nó. Đừng tin các tin nhắn từ tài khoản này. Hãy xin người này lời mời mới bằng cách khác.
+
+categories	Danh mục
+categories_body	Sắp xếp danh bạ theo ý bạn. Một liên hệ có thể nằm trong nhiều danh mục. Chỉ bạn nhìn thấy điều này.
+new_category	Danh mục mới
+category_remove_body	Danh mục sẽ mất đi. Các liên hệ trong đó vẫn còn.
+category_exists	Bạn đã có danh mục mang tên này.

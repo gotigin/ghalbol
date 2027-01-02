@@ -283,6 +283,7 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 | GET | `/health` | — | `ok`, `service`, `database`, `bridge` |
 | POST | `/v1/register/challenge` | `{ "public_key_hex" }` | Nonce for register signature |
 | POST | `/v1/register` | `public_key_hex`, `nonce_hex`, `signature_hex`, `endpoints[]`, optional `ipv4` / `ipv6` / `transport_capabilities` | Upsert presence |
+| POST | `/v1/blocks` | `identity_wire`, `at_ms`, `signature_hex` | [Blocks the account for good](ACCOUNT_BLOCK.md); no session. Afterwards **403** `account blocked` for it everywhere, and for calls to it. At most 10 new ones an hour from one address (**429**) |
 | POST | `/v1/session/challenge` | `{ "identity_wire" }` | Nonce for signing in |
 | POST | `/v1/session` | `identity_wire`, `nonce_hex`, `signature_hex` | Sign in; returns `token`, `expires_in_secs` |
 | POST | `/v1/heartbeat` | `{ "public_key_hex" }` + session | Refresh own `last_heartbeat` |
@@ -299,7 +300,7 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 
 "Session" in the table means the header `Authorization: Bearer <token>`. A device gets the token by signing `ghalbol:session:v1\n<nonce_hex>\n<identity_wire>` with its identity key. It lasts one hour. The server stores no sessions: the token carries the identity, the expiry and an HMAC with a key that is new at every server start ([`session.rs`](../ghalbol_coord/src/session.rs)). After a restart apps get **401** once and sign in again. `GHALBOL_COORD_REQUIRE_SESSION=0` also accepts requests without a token, for apps from before sessions. The app works with servers from before sessions too ([`coord.rs`](../ghalbol_core/src/coord.rs)).
 
-The server log and the nginx log do not name identities or addresses of users.
+The server log does not name identities or addresses of users. For a bridged call it holds the random bridge id, the time and the length. nginx keeps no access log; its error log can name the IP address of a connection that failed, for example in the TLS handshake. Neither log has a fixed date of deletion.
 
 ### Identity wire
 

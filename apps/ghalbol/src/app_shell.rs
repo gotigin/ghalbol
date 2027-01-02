@@ -29,7 +29,11 @@ struct Strip {
 const SHOW_SIGN: &str = "\u{f06e}";
 const HIDE_SIGN: &str = "\u{f070}";
 
-const STRIPS: [Strip; 3] = [
+const STRIPS: [Strip; 4] = [
+    Strip {
+        path: &[ids!(hub_view), ids!(contacts_pane), ids!(contacts_filters)],
+        bar_band: 0.0,
+    },
     Strip {
         path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_filters)],
         bar_band: 0.0,
@@ -137,7 +141,11 @@ impl App {
         });
         // A password that is chosen here, not one that must fit.
         let chosen = setup || by_key;
-        let mut hint = if choosing {
+        // An account is being blocked by its key: that, and the way back, is all there is.
+        let blocking = self.confirm_block;
+        let mut hint = if blocking {
+            i18n::tr("account_block_body")
+        } else if choosing {
             i18n::tr("accounts_choose")
         } else if other {
             i18n::tr("other_account")
@@ -173,12 +181,12 @@ impl App {
         } else {
             i18n::tr("hint_unlock_long")
         };
-        if chosen {
+        if chosen && !blocking {
             hint = format!("{hint}\n\n{}", i18n::tr("msg_password_advice"));
         }
         // The account that was left just now comes back with "Back".
         let undo = creating && self.left_an_old_one();
-        let mode = i18n::tr(if choosing || other || by_key || deleting || deleting_copy || forgot || undo {
+        let mode = i18n::tr(if blocking || choosing || other || by_key || deleting || deleting_copy || forgot || undo {
             "back"
         } else if exists || copy {
             "forgot_password"
@@ -187,11 +195,11 @@ impl App {
         } else {
             "copy_new_account"
         });
-        let show_file = if choosing { false } else if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked && !deleting_copy };
+        let show_file = if choosing || blocking { false } else if exists { forgot && !self.only_chat } else { !by_key && !self.ui_locked && !deleting_copy };
         // Not for somebody who was handed the phone with one chat open.
-        let show_new = (copy && !by_key && !deleting_copy) || (exists && forgot && !self.only_chat);
+        let show_new = !blocking && ((copy && !by_key && !deleting_copy) || (exists && forgot && !self.only_chat));
         // Somebody who was handed the phone with one chat open gets here with **Unlock**.
-        let show_delete = !choosing && !other && (exists || from_google) && !by_key && !forgot && !self.only_chat;
+        let show_delete = !blocking && !choosing && !other && (exists || from_google) && !by_key && !forgot && !self.only_chat;
         let delete = i18n::tr(if from_google { "old_delete" } else { "delete_identity" });
         // Most people never need to know that there is a key, or an algorithm.
         let show_advanced = creating && !self.choose_algorithm;
@@ -221,15 +229,17 @@ impl App {
             ui.delete_button.set_visible(#(show_delete))
             ui.use_file_button.set_visible(#(show_file))
             ui.new_account_button.set_visible(#(show_new))
-            ui.terms_row.set_visible(#(setup))
+            ui.terms_row.set_visible(#(setup && !blocking))
             ui.biometric_button.set_visible(#(show_biometric))
             ui.identity_copy.render()
         });
         for (id, shown) in [
-            (ids!(password_row), !forgot && !deleting_copy && !choosing),
-            (ids!(again_row), chosen),
-            (ids!(unlock_button), !forgot && !deleting_copy && !choosing),
+            (ids!(password_row), !blocking && !forgot && !deleting_copy && !choosing),
+            (ids!(again_row), chosen && !blocking),
+            (ids!(unlock_button), !blocking && !forgot && !deleting_copy && !choosing),
             (ids!(own_key_button), forgot),
+            // Whoever has the key may do it, without opening the account first.
+            (ids!(block_by_key_button), (show_secret || key_file) && !choosing && !self.only_chat),
             (ids!(other_account_button), show_other),
             (ids!(delete_export_button), deleting && !self.only_chat),
         ] {
@@ -248,7 +258,7 @@ impl App {
         self.ui.widget(cx, ids!(delete_button)).set_visible(cx, show_delete);
         self.ui.widget(cx, ids!(use_file_button)).set_visible(cx, show_file);
         self.ui.widget(cx, ids!(new_account_button)).set_visible(cx, show_new);
-        self.ui.widget(cx, ids!(terms_row)).set_visible(cx, setup);
+        self.ui.widget(cx, ids!(terms_row)).set_visible(cx, setup && !blocking);
         self.ui
             .widget(cx, ids!(biometric_button))
             .set_visible(cx, show_biometric);
@@ -524,7 +534,7 @@ impl App {
             self.close_unlock_question(cx);
             return true;
         }
-        if self.other_account || !self.accounts.is_empty() {
+        if self.other_account || self.confirm_block || !self.accounts.is_empty() {
             clear_exit_back_arm();
             self.reset_unlock_screen(cx);
             return true;
@@ -835,7 +845,8 @@ impl App {
             (ids!(video_button), chat_w >= WIDE_CHAT),
             (ids!(chat_menu_button), true),
         ] {
-            self.ui.widget(cx, id).set_visible(cx, shown && !self.only_chat);
+            let calls = id != ids!(chat_menu_button);
+            self.ui.widget(cx, id).set_visible(cx, shown && !self.only_chat && !(calls && self.writes_to_nobody()));
         }
     }
 
@@ -889,6 +900,7 @@ impl App {
             ^ ((self.ui_locked as u64) << 50)
             ^ ((self.cramped as u64) << 51)
             ^ ((only as u64) << 52)
+            ^ ((self.writes_to_nobody() as u64) << 63)
             ^ ((form_w as u64) << 8)
             ^ ((rail as u64) << 20)
             ^ ((roster_w as u64) << 28)
@@ -1050,6 +1062,7 @@ impl App {
         self.accounts.clear();
         self.other_account = false;
         self.old_is_back = false;
+        self.confirm_block = false;
         // What comes next is another page, and begins at its top.
         self.ui.view(cx, ids!(unlock_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
         self.password.clear();
@@ -1529,6 +1542,7 @@ impl App {
         self.add_alias.clear();
         self.shared_name = None;
         self.contact_rows = None;
+        self.forget_category_chips(cx);
         self.lists = Default::default();
         self.contacts_file = Default::default();
         self.search.clear();
@@ -1618,6 +1632,8 @@ impl App {
         self.drafts_saved.clear();
         self.filter = Default::default();
         self.contact_rows = None;
+        self.categories.contacts = None;
+        self.forget_category_chips(cx);
         self.search.clear();
         self.forget_search();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
@@ -1703,10 +1719,12 @@ impl App {
         let show_invite = crate::app_invite::is_page(page);
         let show_paste = matches!(
             page,
-            "join" | "key" | "password" | "invite" | "biometric" | crate::app_contacts_file::OPEN
+            "join" | "key" | "password" | "invite" | "biometric" | crate::app_contacts_file::OPEN | crate::app_account_block::PAGE
         );
+        // Nothing is left to type once the account is blocked.
+        let show_paste = show_paste && !(page == crate::app_account_block::PAGE && host::own_account_block(&self.namespace).is_some());
         let show_pk = matches!(page, "password" | crate::app_contacts_file::LOCK);
-        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::LOCK);
+        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::LOCK | crate::app_categories::NAME);
         let [paste_secret, pk_secret, _] = secret_fields(page);
         let title_sync = title.clone();
         let body_sync = body.clone();
@@ -1740,9 +1758,11 @@ impl App {
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, show_paste);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, show_pk);
         self.ui.widget(cx, ids!(alias_row)).set_visible(cx, show_alias);
-        for id in [ids!(people_search_row), ids!(people_title)] {
-            self.ui.widget(cx, id).set_visible(cx, page == crate::app_forward::PAGE);
-        }
+        let list = page == crate::app_forward::PAGE || crate::app_categories::is_list(page);
+        self.ui.widget(cx, ids!(people_search_row)).set_visible(cx, list);
+        self.ui.widget(cx, ids!(people_title)).set_visible(cx, list);
+        self.show_list_field_hint(cx, page);
+        self.ui.widget(cx, ids!(category_box)).set_visible(cx, page == crate::app_categories::ONE);
         self.mask_page_fields(cx);
         if paste_secret {
             self.ui
@@ -1880,6 +1900,7 @@ impl App {
                 self.show_scan(cx, started);
             }
             "blocked" => self.show_blocked(cx),
+            page if crate::app_categories::is_page(page) => self.open_category_page(cx, page),
             "delivery" => {
                 // The number of waiting messages comes a moment later: `take_job_results`.
                 crate::bg_jobs::start_delivery_state(self.namespace.clone());
@@ -1896,6 +1917,7 @@ impl App {
                 self.show_sheet(cx, page, &log_out, i18n::tr("log_out_body"), &log_out);
             }
             "old_ask" | "old_send" => self.show_old_messages_sheet(cx, page),
+            crate::app_account_block::PAGE => self.show_account_block(cx),
             "key" => self.show_sheet(
                 cx,
                 page,
@@ -1907,6 +1929,7 @@ impl App {
             page if crate::app_sounds::of_page(page).is_some() => self.show_sounds(cx, page),
             page if page.starts_with("contacts_") => self.open_contacts_file_page(cx, page),
             "background" => self.show_background_sheet(cx),
+            crate::app_help::OFF_PAGE => self.show_off_sheet(cx),
             "allow" => self.show_allow_sheet(cx),
             "password" => self.show_sheet(
                 cx,
@@ -2260,7 +2283,7 @@ fn notice_time(words: &str) -> std::time::Duration {
 fn secret_fields(page: &str) -> [bool; 3] {
     let changes_it = page == "password";
     let chosen = changes_it || page == crate::app_contacts_file::LOCK;
-    [changes_it || matches!(page, "key" | "biometric" | crate::app_contacts_file::OPEN), chosen, chosen]
+    [changes_it || matches!(page, "key" | "biometric" | crate::app_contacts_file::OPEN | crate::app_account_block::PAGE), chosen, chosen]
 }
 
 #[cfg(test)]

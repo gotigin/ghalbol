@@ -754,6 +754,8 @@ pub(crate) mod bubble_tests {
             hide_address: false,
             your_turn: false,
             muted: false,
+            account_blocked: false,
+            categories: Vec::new(),
         }
     }
 

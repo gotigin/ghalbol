@@ -176,6 +176,7 @@ ask_password_title	Wann nach dem Passwort gefragt wird
 ask_away	Nach 5 Minuten Abwesenheit
 ask_start	Wenn GhalBol startet
 ask_start_body	Auch nach einem Update oder einem Neustart dieses Geräts.
+ask_arrives	Nachrichten und Anrufe kommen auch an, bevor Sie das Passwort eingeben.
 ask_never	Auf diesem Gerät nicht fragen
 ask_never_body	Wer dieses Gerät im entsperrten Zustand benutzen kann, kann Ihre Chats öffnen.
 ask_password_note	„Sperren“, „Abmelden“ und „Nur diesen Chat zeigen“ fragen immer. Ihr Passwort und Ihr privater Schlüssel funktionieren weiterhin.
@@ -487,6 +488,8 @@ allow_lock_screen	Anrufe auf dem Sperrbildschirm
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Wenn ein Schalter auf dieser Seite schon an ist, reicht das nicht: Tippen Sie auf die Wörter daneben und wählen Sie die Nutzung ohne Einschränkung.\n\n“Hintergrundnutzung zulassen” → “Uneingeschränkt”
+was_off	GhalBol war aus: {from} – {to}
+was_off_body	In dieser Zeit konnten Sie keine Nachrichten und Anrufe erreichen. Wartende Nachrichten kommen jetzt an. Vielleicht haben Sie Anrufe verpasst.
 
 # ——— Your turn ———
 filter_all	Alle
@@ -539,3 +542,14 @@ write_log_about	Es zeigt, was die App zuletzt getan hat. Es enthält keine Nachr
 write_show	Ansehen, was gesendet wird
 write_sent	Danke. Es ist bei uns angekommen.
 write_waits	Danke. Es wird gesendet, sobald Sie online sind.
+
+account_block	Gestohlenes Konto blockieren
+account_block_body	Wenn jemand anders Ihren privaten Schlüssel hat, blockieren Sie dieses Konto. Es kann dann nie wieder schreiben oder anrufen, auf keinem Gerät, und Ihre Kontakte erfahren davon. Das lässt sich nicht rückgängig machen.
+msg_account_blocked	Dieses Konto ist für immer blockiert.
+account_blocked_contact	Dieses Konto ist blockiert, weil vielleicht jemand anders seinen privaten Schlüssel hat. Trauen Sie seinen Nachrichten nicht. Bitten Sie diese Person auf anderem Weg um eine neue Einladung.
+
+categories	Kategorien
+categories_body	Ordnen Sie Ihre Kontakte, wie Sie möchten. Ein Kontakt kann in mehreren Kategorien sein. Nur Sie sehen das.
+new_category	Neue Kategorie
+category_remove_body	Die Kategorie verschwindet. Ihre Kontakte bleiben.
+category_exists	Sie haben schon eine Kategorie mit diesem Namen.

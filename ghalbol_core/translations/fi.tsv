@@ -176,6 +176,7 @@ ask_password_title	Milloin salasanaa kysytään
 ask_away	Kun olet ollut poissa 5 minuuttia
 ask_start	Kun GhalBol käynnistyy
 ask_start_body	Myös päivityksen tai tämän laitteen uudelleenkäynnistyksen jälkeen.
+ask_arrives	Viestit ja puhelut saapuvat jo ennen salasanan syöttämistä.
 ask_never	Älä kysy tällä laitteella
 ask_never_body	Kuka tahansa, joka voi käyttää tätä laitetta sen ollessa auki, voi avata keskustelusi.
 ask_password_note	”Lukitse”, ”Kirjaudu ulos” ja ”Näytä vain tämä keskustelu” kysyvät aina. Salasanasi ja yksityinen avaimesi toimivat edelleen.
@@ -487,6 +488,8 @@ allow_lock_screen	Puhelut lukitusnäytöllä
 allow_microphone	Mikrofoni
 allow_camera	Kamera
 background_switch	Jos sivun kytkin on jo päällä, se ei riitä: napauta sen vieressä olevia sanoja ja valitse käyttö ilman rajoituksia.\n\n“Salli käyttö taustalla” → “Ei rajoituksia”
+was_off	GhalBol ei ollut käynnissä: {from} – {to}
+was_off_body	Tänä aikana viestit ja puhelut eivät voineet tavoittaa sinua. Odottavat viestit saapuvat nyt. Sinulla voi olla vastaamattomia puheluita.
 
 # ——— Your turn ———
 filter_all	Kaikki
@@ -539,3 +542,14 @@ write_log_about	Se näyttää, mitä sovellus on viime aikoina tehnyt. Siinä ei
 write_show	Katso, mitä lähetetään
 write_sent	Kiitos. Se tuli perille.
 write_waits	Kiitos. Se lähetetään heti, kun olet verkossa.
+
+account_block	Estä varastettu tili
+account_block_body	Jos yksityinen avaimesi on jollakulla muulla, estä tämä tili. Sillä ei voi sen jälkeen enää koskaan kirjoittaa tai soittaa millään laitteella, ja yhteystiedoillesi kerrotaan asiasta. Tätä ei voi perua.
+msg_account_blocked	Tämä tili on estetty pysyvästi.
+account_blocked_contact	Tämä tili on estetty, koska sen yksityinen avain voi olla jollakulla muulla. Älä luota sen viesteihin. Pyydä tältä henkilöltä uusi kutsu muulla tavalla.
+
+categories	Luokat
+categories_body	Järjestä yhteystietosi haluamallasi tavalla. Yhteystieto voi olla useassa luokassa. Vain sinä näet tämän.
+new_category	Uusi luokka
+category_remove_body	Luokka poistuu. Sen yhteystiedot säilyvät.
+category_exists	Sinulla on jo tämänniminen luokka.

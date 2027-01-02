@@ -66,6 +66,7 @@ public final class GhalbolBattery extends BroadcastReceiver {
                         new Intent(app, GhalbolBattery.class),
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         if (on) {
+            GhalbolOff.alive(app);
             alarms.setAndAllowWhileIdle(
                     AlarmManager.ELAPSED_REALTIME_WAKEUP,
                     SystemClock.elapsedRealtime() + ALARM_AFTER_MS,
@@ -77,8 +78,7 @@ public final class GhalbolBattery extends BroadcastReceiver {
 
     /**
      * 1: left out of Android's battery saving. 2: the person or the phone forbade the background. 4:
-     * the phone's maker is known to pause apps as soon as the screen is off, or the phone has no Google
-     * Play services, so that no signal can end a pause (GhalbolWake).
+     * the phone has no Google Play services, so that no signal can end a pause (GhalbolWake).
      */
     public static int state(Context context) {
         PowerManager power = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
@@ -90,29 +90,10 @@ public final class GhalbolBattery extends BroadcastReceiver {
                 state |= 2;
             }
         }
-        if (isStrictMaker(Build.MANUFACTURER)
-                || isStrictMaker(Build.BRAND)
-                || !GhalbolWake.canWake(context)) {
+        if (!GhalbolWake.canWake(context)) {
             state |= 4;
         }
         return state;
-    }
-
-    /**
-     * Makers whose phones pause apps by a power saving of their own. Seen by us on vivo; for the
-     * others it is widely reported. A wrong one costs the person one page, shown once.
-     */
-    private static final String[] STRICT_MAKERS = {
-        "vivo", "iqoo", "xiaomi", "redmi", "poco", "oppo", "realme", "oneplus", "huawei", "honor",
-    };
-
-    private static boolean isStrictMaker(String name) {
-        for (String maker : STRICT_MAKERS) {
-            if (maker.equalsIgnoreCase(name)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /**
@@ -201,6 +182,7 @@ public final class GhalbolBattery extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        GhalbolOff.lookFor(context);
         // The phone stays awake until this is finished. A wake lock would stay for good if this
         // process were paused before its end.
         final PendingResult done = goAsync();

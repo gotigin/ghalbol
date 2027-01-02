@@ -4,6 +4,7 @@
 
 pub mod addr;
 mod auth;
+mod blocks;
 mod bridge;
 mod bridge_auth;
 mod config;
@@ -20,6 +21,7 @@ mod session;
 mod traffic;
 
 pub use auth::{registration_challenge_bytes, registration_message_digest};
+pub use blocks::{Blocks, account_block_bytes};
 pub use bridge_auth::bridge_request_bytes;
 pub use bridge::BridgeRegistry;
 pub use config::ServerConfig;
@@ -55,34 +57,36 @@ pub struct AppState {
     pub config: ServerConfig,
     pub presence: Arc<PresenceStore>,
     pub bridge: BridgeRegistry,
+    pub blocks: Blocks,
     shutdown_tx: watch::Sender<bool>,
     /// Keeps the watch channel open so `send` stores the flag with no other subscribers.
     _shutdown_rx: watch::Receiver<bool>,
 }
 
 impl AppState {
-    fn assemble(config: ServerConfig, presence: PresenceStore) -> Self {
+    fn assemble(config: ServerConfig, presence: PresenceStore) -> Result<Self, ServerError> {
         let (shutdown_tx, shutdown_rx) = watch::channel(false);
         let bridge = BridgeRegistry::from_env()
             .with(Relays::new(&config), Traffic::new(config.month_bytes, config.extra_bytes));
-        Self {
+        Ok(Self {
             config,
+            blocks: presence.blocks()?,
             presence: Arc::new(presence),
             bridge,
             shutdown_tx,
             _shutdown_rx: shutdown_rx,
-        }
+        })
     }
 
     pub fn open(config: ServerConfig) -> Result<Self, ServerError> {
         let presence = PresenceStore::open(&config.database_path)?;
         tracing::info!(db = %config.database_path.display(), "sqlite ready");
-        Ok(Self::assemble(config, presence))
+        Self::assemble(config, presence)
     }
 
     /// Used by integration tests (`:memory:` SQLite).
     pub fn open_in_memory(config: ServerConfig) -> Result<Self, ServerError> {
-        Ok(Self::assemble(config, PresenceStore::open_in_memory()?))
+        Self::assemble(config, PresenceStore::open_in_memory()?)
     }
 
     /// Sticky shutdown. Late subscribers still observe it (unlike `Notify::notify_waiters`).

@@ -188,6 +188,7 @@ ask_password_title	Cando pedir o contrasinal
 ask_away	Despois de 5 minutos fóra
 ask_start	Cando se inicia GhalBol
 ask_start_body	Tamén despois dunha actualización ou de reiniciar este dispositivo.
+ask_arrives	As mensaxes e as chamadas chegan mesmo antes de introducir o contrasinal.
 ask_never	Non pedilo neste dispositivo
 ask_never_body	Quen poida usar este dispositivo mentres está desbloqueado pode abrir as túas conversas.
 ask_password_note	«Bloquear», «Pechar sesión» e «Mostrar só esta conversa» pídeno sempre. O teu contrasinal e a túa chave privada seguen funcionando.
@@ -509,6 +510,8 @@ allow_lock_screen	Chamadas na pantalla de bloqueo
 allow_microphone	Micrófono
 allow_camera	Cámara
 background_switch	Se o interruptor desa páxina xa está activado, non abonda: toca as palabras do lado e escolle o uso sen límites.\n\n“Permitir o uso en segundo plano” → “Sen restricións”
+was_off	GhalBol estivo apagado: {from} – {to}
+was_off_body	Durante este tempo non podían chegarche mensaxes nin chamadas. As mensaxes en espera chegan agora. Pode que teñas chamadas perdidas.
 
 # ——— Your turn ———
 filter_all	Todas
@@ -561,3 +564,14 @@ write_log_about	Mostra o que fixo a aplicación ultimamente. Non contén mensaxe
 write_show	Ver o que se envía
 write_sent	Grazas. Chegounos.
 write_waits	Grazas. Enviarase en canto teñas conexión.
+
+account_block	Bloquear unha conta roubada
+account_block_body	Se outra persoa ten a túa clave privada, bloquea esta conta. Nunca máis poderá escribir nin chamar, en ningún dispositivo, e avisarase os teus contactos. Isto non se pode desfacer.
+msg_account_blocked	Esta conta está bloqueada para sempre.
+account_blocked_contact	Esta conta está bloqueada porque outra persoa podería ter a súa clave privada. Non te fíes das súas mensaxes. Pídelle a esta persoa un novo convite por outro medio.
+
+categories	Categorías
+categories_body	Ordena os teus contactos como queiras. Un contacto pode estar en varias categorías. Só ti o ves.
+new_category	Nova categoría
+category_remove_body	A categoría desaparece. Os seus contactos quedan.
+category_exists	Xa tes unha categoría con este nome.

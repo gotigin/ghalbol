@@ -188,6 +188,7 @@ ask_password_title	Hayk'aq pakasqa simita mañana
 ask_away	5 minuto karupi kasqanmanta
 ask_start	GhalBol qallariptin
 ask_start_body	Musuqyachisqa kaptinpas, utaq kay aparato wakmanta qallariptinpas.
+ask_arrives	Willakuykuna, waqyaykunapas manaraq pakasqa simita churachkaptiykipas chayamunmi.
 ask_never	Kay aparatopi ama mañaychu
 ask_never_body	Pipas kay aparatota kichasqa kachkaptin llamk'achiyta atiqqa, rimanakuyniykikunata kichayta atin.
 ask_password_note	"Wichqay", "Lluqsiy", "Kay rimanakuyllata rikuchiy" ima sapa kuti mañanku. Pakasqa simiykiwan pakasqa kichanaykiwan llamk'achkallanku.
@@ -509,6 +510,8 @@ allow_lock_screen	Wichqasqa pantallapi waqyaykuna
 allow_microphone	Micrófono
 allow_camera	Kamara
 background_switch	Chay p'anqapi botón ña hap'ichisqa kaptinpas manam aypanchu: waqtanpi kaq simikunata ñit'iy, hinaspa mana hark'asqa llamk'achiyta akllay.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol wañusqa karqan: {from} – {to}
+was_off_body	Chay pacha willakuykuna, waqyaykunapas mana chayamuyta atisurqankichu. Suyaq willakuykuna kunan chayamuchkan. Ichapas chinkachisqa waqyaykuna kan.
 
 # ——— Your turn ———
 filter_all	Llapan
@@ -561,3 +564,14 @@ write_log_about	App qayna p'unchawkuna ima ruwasqanta rikuchin. Manam willakuyku
 write_show	Ima apachikusqanta qhaway
 write_sent	Añay. Ñuqaykuman chayamun.
 write_waits	Añay. Internetpi kaptiykim apachikunqa.
+
+account_block	Suwasqa cuentata hark'ay
+account_block_body	Huk runa pakasqa kichanaykiyuq kaqtinqa, kay cuentata hark'ay. Chaymanta manañam hayk'aqpas qillqayta nitaq waqyayta atinqachu, mayqin aparatomantapas, kontaktoykikunamantaq willasqa kanqa. Kayqa manam kutichiy atikunchu.
+msg_account_blocked	Kay cuentaqa wiñaypaq hark'asqa.
+account_blocked_contact	Kay cuentaqa hark'asqa, huk runa pakasqa kichanayuq kayta atisqanrayku. Ama willakuyninkunapi iñiychu. Kay runamanta huk ñanninta musuq invitacionta mañakuy.
+
+categories	T'aqakuna
+categories_body	Kontaktoykikunata munasqaykiman hina allichay. Huk kontaktoqa achka t'aqakunapi kanman. Qamlla kayta rikunki.
+new_category	Musuq t'aqa
+category_remove_body	T'aqaqa chinkanqa. Kontaktonkunaqa qhipanqa.
+category_exists	Kay sutiyuq t'aqayki kanñam.

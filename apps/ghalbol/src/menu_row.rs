@@ -27,8 +27,8 @@ fn sign_color(sign: &str) -> Vec4 {
         "\u{f095}" | "\u{f03d}" | "\u{f234}" | "\u{f04b}" => "sign_reach",
         // Blue, to pass on or answer: share, join, reply, forward; and what is chosen.
         "\u{f1e0}" | "\u{f0c1}" | "\u{f3e5}" | "\u{f064}" | CHOSEN => "sign_pass",
-        // Purple, what is special about a chat: live, only this chat, pin.
-        "\u{f519}" | "\u{f075}" | "\u{f08d}" => "sign_special",
+        // Purple, what is special about a chat: live, only this chat, pin, category.
+        "\u{f519}" | "\u{f075}" | "\u{f08d}" | "\u{f02b}" => "sign_special",
         // Amber, to change or hold: rename and edit, pause, mute and for how long.
         "\u{f304}" | "\u{f04c}" | "\u{f1f6}" | "\u{f017}" | "\u{f133}" => "sign_change",
         // Teal, to get what is there: old messages, copy, public key.

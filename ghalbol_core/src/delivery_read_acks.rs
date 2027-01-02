@@ -557,6 +557,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -701,6 +702,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -983,6 +985,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1084,6 +1087,7 @@ mod tests {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    categories: Vec::new(),
                     imported: false,
                 },
             )
@@ -1189,6 +1193,7 @@ mod tests {
                     hide_address: false,
                     your_turn: false,
                     muted_until_ms: None,
+                    categories: Vec::new(),
                     imported: false,
                 },
             )
@@ -1291,6 +1296,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )

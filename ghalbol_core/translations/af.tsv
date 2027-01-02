@@ -188,6 +188,7 @@ ask_password_title	Wanneer om die wagwoord te vra
 ask_away	Ná 5 minute weg
 ask_start	Wanneer GhalBol begin
 ask_start_body	Ook ná 'n opdatering, of nadat hierdie toestel herbegin het.
+ask_arrives	Boodskappe en oproepe kom ook aan voordat jy die wagwoord intik.
 ask_never	Moenie op hierdie toestel vra nie
 ask_never_body	Enigiemand wat hierdie toestel kan gebruik terwyl dit ontsluit is, kan jou kletse oopmaak.
 ask_password_note	"Sluit", "Meld af" en "Wys net hierdie klets" vra altyd. Jou wagwoord en jou privaat sleutel bly werk.
@@ -509,6 +510,8 @@ allow_lock_screen	Oproepe op die sluitskerm
 allow_microphone	Mikrofoon
 allow_camera	Kamera
 background_switch	As 'n skakelaar op daardie bladsy reeds aan is, is dit nie genoeg nie: tik op die woorde langsaan en kies gebruik sonder beperkings.\n\n“Laat agtergrondgebruik toe” → “Onbeperk”
+was_off	GhalBol was af: {from} – {to}
+was_off_body	In hierdie tyd kon boodskappe en oproepe jou nie bereik nie. Wagtende boodskappe kom nou aan. Jy het dalk oproepe gemis.
 
 # ——— Your turn ———
 filter_all	Alles
@@ -561,3 +564,14 @@ write_log_about	Dit wys wat die app onlangs gedoen het. Dit bevat geen boodskapp
 write_show	Sien wat gestuur word
 write_sent	Dankie. Dit het ons bereik.
 write_waits	Dankie. Dit word gestuur sodra jy aanlyn is.
+
+account_block	Blokkeer 'n gesteelde rekening
+account_block_body	As iemand anders jou private sleutel het, blokkeer hierdie rekening. Dit kan dan nooit weer op enige toestel skryf of bel nie, en jou kontakte word ingelig. Dit kan nie ongedaan gemaak word nie.
+msg_account_blocked	Hierdie rekening is vir altyd geblokkeer.
+account_blocked_contact	Hierdie rekening is geblokkeer omdat iemand anders dalk sy private sleutel het. Moenie sy boodskappe vertrou nie. Vra hierdie persoon op 'n ander manier vir 'n nuwe uitnodiging.
+
+categories	Kategorieë
+categories_body	Rangskik jou kontakte soos jy wil. 'n Kontak kan in verskeie kategorieë wees. Net jy kan dit sien.
+new_category	Nuwe kategorie
+category_remove_body	Die kategorie verdwyn. Die kontakte daarin bly.
+category_exists	Jy het reeds 'n kategorie met hierdie naam.

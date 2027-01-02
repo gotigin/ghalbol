@@ -188,6 +188,7 @@ ask_password_title	Quando pedir a senha
 ask_away	Após 5 minutos fora
 ask_start	Quando o GhalBol inicia
 ask_start_body	Também depois de uma atualização ou de reiniciar este dispositivo.
+ask_arrives	Mensagens e chamadas chegam mesmo antes de você digitar a senha.
 ask_never	Não pedir neste dispositivo
 ask_never_body	Quem puder usar este dispositivo desbloqueado pode abrir suas conversas.
 ask_password_note	"Bloquear", "Sair" e "Mostrar só esta conversa" sempre pedem. Sua senha e sua chave privada continuam funcionando.
@@ -509,6 +510,8 @@ allow_lock_screen	Chamadas na tela de bloqueio
 allow_microphone	Microfone
 allow_camera	Câmera
 background_switch	Se a chave nessa página já estiver ativada, isso não basta: toque nas palavras ao lado e escolha o uso sem limites.\n\n“Permitir o uso em segundo plano” → “Sem restrições”
+was_off	O GhalBol ficou desligado: {from} – {to}
+was_off_body	Durante esse tempo, mensagens e chamadas não podiam chegar até você. As mensagens em espera estão chegando agora. Talvez você tenha chamadas perdidas.
 
 # ——— Your turn ———
 filter_all	Todas
@@ -561,3 +564,14 @@ write_log_about	Mostra o que o app fez recentemente. Não contém mensagens, nom
 write_show	Ver o que será enviado
 write_sent	Obrigado. Chegou até nós.
 write_waits	Obrigado. Será enviado assim que você estiver online.
+
+account_block	Bloquear uma conta roubada
+account_block_body	Se outra pessoa tiver sua chave privada, bloqueie esta conta. Ela nunca mais poderá escrever nem ligar, em nenhum dispositivo, e seus contatos serão avisados. Isso não pode ser desfeito.
+msg_account_blocked	Esta conta está bloqueada para sempre.
+account_blocked_contact	Esta conta está bloqueada porque outra pessoa pode ter a chave privada dela. Não confie nas mensagens dela. Peça a esta pessoa um novo convite por outro meio.
+
+categories	Categorias
+categories_body	Organize seus contatos como quiser. Um contato pode estar em várias categorias. Só você vê isso.
+new_category	Nova categoria
+category_remove_body	A categoria desaparece. Os contatos dela ficam.
+category_exists	Você já tem uma categoria com esse nome.

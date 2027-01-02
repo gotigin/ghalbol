@@ -188,6 +188,7 @@ ask_password_title	Kada tražiti lozinku
 ask_away	Nakon 5 minuta odsutnosti
 ask_start	Kada se GhalBol pokrene
 ask_start_body	Također nakon ažuriranja ili ponovnog pokretanja ovog uređaja.
+ask_arrives	Poruke i pozivi stižu i prije nego što unesete lozinku.
 ask_never	Ne pitaj na ovom uređaju
 ask_never_body	Tko god može koristiti ovaj uređaj dok je otključan, može otvoriti vaše razgovore.
 ask_password_note	„Zaključaj”, „Odjava” i „Prikaži samo ovaj razgovor” uvijek traže lozinku. Vaša lozinka i privatni ključ i dalje rade.
@@ -509,6 +510,8 @@ allow_lock_screen	Pozivi na zaključanom zaslonu
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Ako je prekidač na toj stranici već uključen, to nije dovoljno: dodirnite riječi pokraj njega i odaberite korištenje bez ograničenja.\n\n“Omogućivanje upotrebe u pozadini” → “Neograničeno”
+was_off	GhalBol je bio isključen: {from} – {to}
+was_off_body	U tom razdoblju poruke i pozivi nisu mogli stići do vas. Poruke na čekanju stižu sada. Možda ste propustili pozive.
 
 # ——— Your turn ———
 filter_all	Sve
@@ -561,3 +564,14 @@ write_log_about	Pokazuje što je aplikacija nedavno radila. Ne sadrži poruke, i
 write_show	Pogledajte što se šalje
 write_sent	Hvala. Stiglo nam je.
 write_waits	Hvala. Šalje se čim budete na mreži.
+
+account_block	Blokiraj ukradeni račun
+account_block_body	Ako netko drugi ima vaš privatni ključ, blokirajte ovaj račun. Nakon toga više nikada neće moći pisati ni zvati, ni na jednom uređaju, a vaši će kontakti biti obaviješteni. To se ne može poništiti.
+msg_account_blocked	Ovaj je račun zauvijek blokiran.
+account_blocked_contact	Ovaj je račun blokiran jer netko drugi možda ima njegov privatni ključ. Ne vjerujte njegovim porukama. Zatražite od te osobe novu pozivnicu na drugi način.
+
+categories	Kategorije
+categories_body	Rasporedite kontakte kako želite. Kontakt može biti u više kategorija. Samo vi to vidite.
+new_category	Nova kategorija
+category_remove_body	Kategorija nestaje. Njezini kontakti ostaju.
+category_exists	Već imate kategoriju s ovim nazivom.

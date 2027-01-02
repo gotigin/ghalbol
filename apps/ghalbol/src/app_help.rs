@@ -19,6 +19,16 @@ const LOOK_FOR_PAUSE: Duration = Duration::from_secs(4);
 /// The one version number of every package, from `Cargo.toml` (baked by `build.rs`).
 pub(crate) const VERSION: &str = env!("GHALBOL_VERSION");
 
+/// The page about the time in which the app was off.
+pub(crate) const OFF_PAGE: &str = "was_off";
+
+fn off_line(lang: &str, off: host::OffTime) -> String {
+    // The day only where the two are not of the same one.
+    let from = crate::chat_helpers::day_and_clock(lang, off.to_ms, off.from_ms);
+    let to = crate::chat_helpers::day_and_clock(lang, off.from_ms, off.to_ms);
+    i18n::trf("was_off", &[("from", &from), ("to", &to)])
+}
+
 impl App {
     /// The words of this module, in the chosen language.
     pub(crate) fn push_help_texts(&self, cx: &mut Cx) {
@@ -44,6 +54,7 @@ impl App {
             .text_input(cx, ids!(version_lbl))
             .set_text(cx, &format!("GhalBol {VERSION}"));
         self.show_update(cx);
+        self.write_off_time(cx, host::off_time());
         self.sync_problem_row(cx);
         // Only phones stop apps that are not on the screen.
         self.ui
@@ -190,6 +201,12 @@ impl App {
             }
             self.ui.widget(cx, ids!(update_row)).set_visible(cx, false);
         }
+        if self.ui.button(cx, ids!(off_button)).clicked(actions) {
+            self.open_page(cx, OFF_PAGE);
+        }
+        if self.ui.button(cx, ids!(off_aside_button)).clicked(actions) {
+            self.put_off_time_aside(cx);
+        }
         if self.ui.button(cx, ids!(problem_button)).clicked(actions) {
             self.open_page(cx, crate::app_write::PROBLEM);
         }
@@ -204,6 +221,61 @@ impl App {
             if !self.open_peer.is_empty() {
                 self.open_page(cx, crate::app_write::REPORT);
             }
+        }
+    }
+
+    /// Above the chats, until the person puts it aside or has read the page.
+    pub(crate) fn show_off_time(&mut self, cx: &mut Cx, off: Option<host::OffTime>) {
+        self.shown_off_time = off;
+        self.write_off_time(cx, off);
+    }
+
+    fn write_off_time(&self, cx: &mut Cx, off: Option<host::OffTime>) {
+        if let Some(off) = off {
+            self.ui.button(cx, ids!(off_button)).set_text(cx, &off_line(&self.lang, off));
+        }
+        self.ui.widget(cx, ids!(off_row)).set_visible(cx, off.is_some());
+        self.ui.widget(cx, ids!(roster_head)).redraw(cx);
+    }
+
+    /// It is known a moment after the account is open, and also when no window was there.
+    pub(crate) fn look_for_off_time(&mut self, cx: &mut Cx) {
+        let off = host::off_time();
+        if off != self.shown_off_time {
+            self.show_off_time(cx, off);
+        }
+    }
+
+    fn put_off_time_aside(&mut self, cx: &mut Cx) {
+        host::put_off_time_aside();
+        self.show_off_time(cx, None);
+    }
+
+    /// What the time without the app meant, and what helps against the next one.
+    pub(crate) fn show_off_sheet(&mut self, cx: &mut Cx) {
+        let Some(off) = self.shown_off_time else { return };
+        let body = i18n::tr("was_off_body");
+        let (body, action) = match off.why {
+            host::WhyOff::Problem => (body, "problem_nav"),
+            host::WhyOff::Restart => (body, "ask_password_title"),
+            host::WhyOff::Closed => {
+                let help = match host::background() {
+                    host::Background::Limited => "background_limited",
+                    _ => "background_maker",
+                };
+                (format!("{body}\n\n{}", i18n::tr(help)), "background_open")
+            }
+        };
+        self.show_sheet(cx, OFF_PAGE, &off_line(&self.lang.clone(), off), body, &i18n::tr(action));
+    }
+
+    pub(crate) fn off_sheet_go(&mut self, cx: &mut Cx) {
+        let Some(off) = self.shown_off_time else { return };
+        self.put_off_time_aside(cx);
+        match off.why {
+            host::WhyOff::Problem => self.open_page(cx, crate::app_write::PROBLEM),
+            host::WhyOff::Restart => self.open_page(cx, crate::app_ask_password::PAGE),
+            host::WhyOff::Closed => host::open_background_settings(),
         }
     }
 

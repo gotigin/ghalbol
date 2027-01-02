@@ -188,6 +188,7 @@ ask_password_title	Nini lapho kucelwa khona iphasiwedi
 ask_away	Ngemva kwemizuzu engu-5 ungekho
 ask_start	Lapho i-GhalBol iqala
 ask_start_body	Nangemva kwesibuyekezo, noma ngemva kokuba le divayisi iqale kabusha.
+ask_arrives	Imilayezo namakholi kuyangena nangaphambi kokuthi ufake iphasiwedi.
 ask_never	Ungaceli kule divayisi
 ask_never_body	Noma ubani ongasebenzisa le divayisi ngenkathi ivuliwe angavula izingxoxo zakho.
 ask_password_note	U-"Khiya", u-"Phuma" no-"Bonisa le ngxoxo kuphela" bacela njalo. Iphasiwedi yakho nokhiye wakho oyimfihlo kuyaqhubeka kusebenza.
@@ -509,6 +510,8 @@ allow_lock_screen	Izingcingo esikrinini esikhiyiwe
 allow_microphone	Imakrofoni
 allow_camera	Ikhamera
 background_switch	Uma iswishi ekulelo khasi isivele ivuliwe, lokho akwanele: thepha amagama aseceleni kwayo bese ukhetha ukusebenzisa ngaphandle kwemikhawulo.\n\n“Vumela ukusetshenziswa kwengemuva” → “Akunamkhawulo”
+was_off	I-GhalBol ibivaliwe: {from} – {to}
+was_off_body	Ngalesi sikhathi imilayezo namakholi akukwazanga ukufika kuwe. Imilayezo ebilindile iyangena manje. Kungenzeka kukhona amakholi akuphuthile.
 
 # ——— Your turn ———
 filter_all	Zonke
@@ -561,3 +564,14 @@ write_log_about	Ikhombisa lokho uhlelo olukwenzile muva nje. Ayinayo imilayezo, 
 write_show	Bona okuthunyelwayo
 write_sent	Siyabonga. Kufikile kithi.
 write_waits	Siyabonga. Kuzothunyelwa lapho nje uku-inthanethi.
+
+account_block	Vimba i-akhawunti eyebiwe
+account_block_body	Uma omunye umuntu enokhiye wakho oyimfihlo, vimba le akhawunti. Ngemva kwalokho ayisoze yaphinde ibhale noma ishaye ucingo, kunoma iyiphi idivayisi, futhi oxhumana nabo bazokwaziswa. Lokhu akunakuhlehliswa.
+msg_account_blocked	Le akhawunti ivinjwe unomphela.
+account_blocked_contact	Le akhawunti ivinjwe ngoba omunye umuntu angase abe nokhiye wayo oyimfihlo. Ungayethembi imilayezo yayo. Cela isimemo esisha kulo muntu ngenye indlela.
+
+categories	Izigaba
+categories_body	Hlela oxhumana nabo ngendlela othanda ngayo. Oxhumana naye angaba sezigabeni eziningi. Nguwe wedwa obona lokhu.
+new_category	Isigaba esisha
+category_remove_body	Isigaba siyasuka. Oxhumana nabo abakuso bayasala.
+category_exists	Usunaso isigaba esinaleli gama.

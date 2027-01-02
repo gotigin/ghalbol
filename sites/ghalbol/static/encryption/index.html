@@ -75,10 +75,10 @@
     <h2>What our server has, and what it doesn’t</h2>
     <table>
       <tr><th>What you write, your photos and voice notes</th><td>Only locked, only until they are picked up, at most 30 days</td></tr>
-      <tr><th>Your calls</th><td>Never stored. Passed on, locked, when no direct way exists</td></tr>
+      <tr><th>Your calls</th><td>What you say and show is never stored. When no direct way exists, our server passes the call on, locked, and notes when that was and how long it took, without keys, names or addresses</td></tr>
       <tr><th>Your private key and your password</th><td>No</td></tr>
       <tr><th>Your phone number or email address</th><td>No, we don’t ask for them</td></tr>
-      <tr><th>Your internet address</th><td>Visible to us while your app is connected, as it is to every website. Not stored</td></tr>
+      <tr><th>Your internet address</th><td>Visible to us while your app is connected, as it is to every website. We don’t keep a list of addresses. Only when something fails, such as a secure connection, can our server note the address in an error log. Such a note can stay for months</td></tr>
       <tr><th>Your contact list</th><td>Not stored. When your app reaches somebody through us, our server sees that in this moment</td></tr>
       <tr><th>Which key sent a message to which key, when, and how large it was</th><td>Yes, as a note without the message. Erased 30 days after the message was picked up or ran out</td></tr>
     </table>
@@ -136,7 +136,7 @@
       <li>Two devices connect with Noise XX and prove their identities. Each device brings an X25519 key that is made anew at every start of the app and never stored.</li>
       <li>The key for a call comes from X25519 and HKDF, with the call’s id as salt and both identities bound in.</li>
       <li>Between contacts, the devices then look for a direct path: IPv6 first, then IPv4 with UDP hole punching. Media runs over QUIC.</li>
-      <li>Without a direct path, or with “Hide my address”, our server passes the encrypted packets on. It has no key for them.</li>
+      <li>Without a direct path, or with “Hide my address”, our server passes the encrypted packets on. It has no key for them. For each such connection it logs a random number, the time and the length, without public keys or addresses.</li>
     </ol>
     <p>Because these keys are short-lived, an identity key that is stolen later doesn’t open a call that was recorded earlier.</p>
     <p>Code: <a href="https://github.com/gotigin/ghalbol/blob/v1.3.0/ghalbol_core/src/call_media_key.rs">call_media_key.rs</a>, <a href="https://github.com/gotigin/ghalbol/blob/v1.3.0/ghalbol_core/src/call_direct.rs">call_direct.rs</a>, <a href="https://github.com/gotigin/ghalbol/blob/v1.3.0/ghalbol_core/src/address_privacy.rs">address_privacy.rs</a></p>
@@ -153,7 +153,7 @@
       <li><strong>First contact depends on the invitation.</strong> The invitation carries the public key. Scan it in person, or send it in a way you trust.</li>
       <li><strong>No outside audit yet.</strong> The code is public under the MIT and Apache 2.0 licences: <a href="https://github.com/gotigin/ghalbol">github.com/gotigin/ghalbol</a></li>
     </ul>
-    <p>Found something? Write to <a href="mailto:ghalbol@gotigin.com">ghalbol@gotigin.com</a>.</p>
+    <p>Found something? Write to <a href="mailto:support@gotigin.com">support@gotigin.com</a>.</p>
     </div>
     <a class="btn secondary block" href="/" data-i18n="back_home">Back to home</a>
     <footer class="footer">
