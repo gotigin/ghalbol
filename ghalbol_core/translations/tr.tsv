@@ -98,7 +98,7 @@ locked_hint	Sohbetleri göstermek için parolanızı girin. Ağ bağlantısı a�
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Henüz sohbet yok
-no_chats_body	1:1 sohbet başlatmak için bir QR tarayın veya davet yapıştırın.
+no_chats_body	Sohbet başlatmak için bir QR tarayın veya davet yapıştırın.
 no_matches	Eşleşme yok
 try_different_search	Farklı bir arama deneyin.
 select_a_chat	Bir sohbet seçin

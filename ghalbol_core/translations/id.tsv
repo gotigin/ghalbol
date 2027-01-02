@@ -90,7 +90,7 @@ still_unlocking	Masih membuka kunci…
 unlocking	Membuka kunci…
 locked_hint	Masukkan kata sandi untuk menampilkan obrolan. Jaringan tetap terhubung.
 no_chats_yet	Belum ada obrolan
-no_chats_body	Pindai QR atau tempel undangan untuk memulai obrolan 1:1.
+no_chats_body	Pindai QR atau tempel undangan untuk memulai obrolan.
 no_matches	Tidak ada yang cocok
 try_different_search	Coba kata pencarian lain.
 select_a_chat	Pilih obrolan

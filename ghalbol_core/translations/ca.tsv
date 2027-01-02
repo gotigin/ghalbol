@@ -90,7 +90,7 @@ still_unlocking	Encara s'està desbloquejant…
 unlocking	S'està desbloquejant…
 locked_hint	Introdueix la contrasenya per mostrar els xats. La xarxa continua connectada.
 no_chats_yet	Encara no hi ha xats
-no_chats_body	Escaneja un QR o enganxa una invitació per començar un xat 1:1.
+no_chats_body	Escaneja un QR o enganxa una invitació per començar un xat.
 no_matches	Cap coincidència
 try_different_search	Prova una altra cerca.
 select_a_chat	Selecciona un xat

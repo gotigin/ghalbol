@@ -98,7 +98,7 @@ locked_hint	輸入密碼以顯示聊天。網路會保持連線。
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	還沒有聊天
-no_chats_body	掃描 QR 碼或貼上邀請，即可開始 1:1 聊天。
+no_chats_body	掃描 QR 碼或貼上邀請，即可開始聊天。
 no_matches	沒有符合的結果
 try_different_search	請換個關鍵字搜尋。
 select_a_chat	選擇一個聊天

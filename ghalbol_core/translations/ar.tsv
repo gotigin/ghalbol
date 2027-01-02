@@ -98,7 +98,7 @@ locked_hint	أدخل كلمة المرور لعرض المحادثات. يبقى
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	لا توجد محادثات بعد
-no_chats_body	امسح رمز QR أو الصق دعوة لبدء محادثة 1:1.
+no_chats_body	امسح رمز QR أو الصق دعوة لبدء محادثة.
 no_matches	لا توجد نتائج
 try_different_search	جرّب بحثًا مختلفًا.
 select_a_chat	اختر محادثة

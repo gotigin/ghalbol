@@ -98,7 +98,7 @@ locked_hint	Indtast din adgangskode for at se chats. Netværket forbliver forbun
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Ingen chats endnu
-no_chats_body	Scan en QR-kode, eller indsæt en invitation for at starte en 1:1-chat.
+no_chats_body	Scan en QR-kode, eller indsæt en invitation for at starte en chat.
 no_matches	Ingen resultater
 try_different_search	Prøv en anden søgning.
 select_a_chat	Vælg en chat
