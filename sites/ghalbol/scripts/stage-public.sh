@@ -132,6 +132,7 @@ fi
 # Cache-bust Analytics on HTML shells that reference it.
 for html in \
   "$OUT/privacy/index.html" \
+  "$OUT/encryption/index.html" \
   "$OUT/terms/index.html" \
   "$OUT/licences/index.html" \
   "$OUT/support/index.html" \
@@ -162,6 +163,7 @@ fi
 PREVIEW_V="$(sha256sum "$PREVIEW" | cut -c1-10)"
 for html in "$INDEX" \
   "$OUT/privacy/index.html" \
+  "$OUT/encryption/index.html" \
   "$OUT/terms/index.html" \
   "$OUT/licences/index.html" \
   "$OUT/support/index.html" \

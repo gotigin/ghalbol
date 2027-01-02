@@ -130,7 +130,7 @@
         ]
       },
       {
-        "source": "/{privacy,terms,support,about,data-deletion,cancellation}",
+        "source": "/{privacy,encryption,terms,support,about,data-deletion,cancellation}",
         "headers": [
           {
             "key": "Cache-Control",
@@ -139,7 +139,7 @@
         ]
       },
       {
-        "source": "/{privacy,terms,support,about,data-deletion,cancellation}/**",
+        "source": "/{privacy,encryption,terms,support,about,data-deletion,cancellation}/**",
         "headers": [
           {
             "key": "Cache-Control",
@@ -176,6 +176,10 @@
       {
         "source": "/privacy",
         "destination": "/privacy/index.html"
+      },
+      {
+        "source": "/encryption",
+        "destination": "/encryption/index.html"
       },
       {
         "source": "/terms",
