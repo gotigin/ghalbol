@@ -3,7 +3,7 @@ use crate::auth::{
     ChallengePurpose, ChallengeStore, decode_nonce_hex, decode_signature_hex,
     verify_registration_signature,
 };
-use crate::blocks::{block_limiter, post_block};
+use crate::blocks::post_block;
 use crate::bridge::{bridge_challenge, get_bridge_pending, post_bridge_request, ws_bridge_connect};
 use crate::error::{ApiResult, ServerError};
 use crate::identity::{check_identity_param_len, normalize_identity_wire, percent_decode_uri_component};
@@ -31,7 +31,6 @@ pub struct RouteState {
     pub challenges: Mutex<ChallengeStore>,
     pub heartbeat_limits: Mutex<KeyedRateLimit>,
     pub bridge_poll_limits: Mutex<KeyedRateLimit>,
-    pub block_limits: Mutex<KeyedRateLimit>,
     pub sessions: SessionKeys,
 }
 
@@ -44,7 +43,6 @@ pub fn router(app: Arc<AppState>) -> Router {
         challenges: Mutex::new(ChallengeStore::default()),
         heartbeat_limits: Mutex::new(heartbeat_limiter()),
         bridge_poll_limits: Mutex::new(bridge_poll_limiter()),
-        block_limits: Mutex::new(block_limiter()),
         sessions: SessionKeys::default(),
     });
 
@@ -157,7 +155,7 @@ async fn register(
 ) -> ApiResult<Json<RegisterResponse>> {
     check_identity_param_len(req.public_key_hex.trim())?;
     let pk = normalize_identity_wire(&req.public_key_hex)?;
-    state.app.blocks.refuse(&pk)?;
+    state.app.presence.refuse_blocked(&pk)?;
     let caps = clean_capabilities(req.transport_capabilities)?;
     let ipv4 = clean_ip_hint(req.ipv4, false)?;
     let ipv6 = clean_ip_hint(req.ipv6, true)?;
@@ -209,7 +207,7 @@ async fn heartbeat(
     check_identity_param_len(wire)?;
     let pk = normalize_identity_wire(wire)?;
     state.caller_is(&headers, &pk)?;
-    state.app.blocks.refuse(&pk)?;
+    state.app.presence.refuse_blocked(&pk)?;
     {
         let mut limits = state.heartbeat_limits.lock().await;
         if !limits.allow(&pk) {

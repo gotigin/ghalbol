@@ -16,6 +16,8 @@ Environment=GHALBOL_COORD_DB=/var/lib/ghalbol-coord/coord.db
 Environment=GHALBOL_COORD_PUBLIC_URL=https://coord.ghalbol.com
 # Apps from before sessions must keep working.
 Environment=GHALBOL_COORD_REQUIRE_SESSION=0
+# Several devices and calls of one account.
+Environment=GHALBOL_BRIDGE_MAX_PER_PEER=8
 Environment=RUST_LOG=info
 UMask=0077
 NoNewPrivileges=yes

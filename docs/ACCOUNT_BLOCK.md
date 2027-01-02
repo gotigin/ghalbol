@@ -45,7 +45,8 @@ back:
 - the records of delivered messages, from and for the account, its wake-up addresses and its presence.
 
 The block counts from the first moment. The mailbox then deletes in small steps, so that nobody else waits, and looks
-again every 30 seconds, so a restart in between leaves nothing behind.
+again every 30 seconds, so a restart in between leaves nothing behind (`blocked_leftovers`). A notice that was
+fetched goes within an hour.
 
 **Devices keep their chats**, those of the account and those of its contacts. The servers can't reach them, and the
 owner may still need them. Deleting the account in the app removes them from that device.
@@ -83,8 +84,8 @@ All three end in the same line with the same message id, so there is one.
 ## Limits
 
 - One entry per account, for good.
-- Ten new blocks an hour from one internet address, on each server. Anyone can make accounts and block them;
-  that harms nobody, but would fill the list.
+- No limit per internet address: many people can share one. Anyone can make accounts and block them, so the
+  servers look a block up in their database by its key, and accounts of which nothing is left cost no work.
 - The block can't undo what happened before: a thief has read what the account could read, and may still have it.
 - Somebody who never connects again with this version doesn't hear of it from the mailbox.
 

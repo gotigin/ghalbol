@@ -70,8 +70,6 @@ async fn ws_upgrade(
         ops: state.ops.clone(),
         wake: state.wake.clone(),
         limits: ConnLimits::from_config(&state.config),
-        block_limits: state.block_limits.clone(),
-        address: crate::blocks::caller_address(request.headers()),
     });
     accept(request, ws_state)
 }

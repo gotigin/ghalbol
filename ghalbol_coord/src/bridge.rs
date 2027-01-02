@@ -732,8 +732,8 @@ pub async fn post_bridge_request(
         ch.peek_valid(ChallengePurpose::Bridge, &caller, &nonce)?;
         verify_bridge_request_signature(&caller, &nonce, &callee, call_id, &sig)?;
     }
-    state.app.blocks.refuse(&caller)?;
-    state.app.blocks.refuse(&callee)?;
+    state.app.presence.refuse_blocked(&caller)?;
+    state.app.presence.refuse_blocked(&callee)?;
 
     let registry = state.app.bridge.clone();
     // One lock: replace, cap check, insert. Split locks raced past max_per_peer.
@@ -749,7 +749,7 @@ pub async fn post_bridge_request(
         }
     }
     // Blocked while this request was on its way.
-    if let Err(e) = state.app.blocks.refuse(&caller).and_then(|()| state.app.blocks.refuse(&callee)) {
+    if let Err(e) = state.app.presence.refuse_blocked(&caller).and_then(|()| state.app.presence.refuse_blocked(&callee)) {
         registry.revoke_admitted(&bridge_id).await;
         return Err(e);
     }
@@ -782,7 +782,7 @@ pub async fn get_bridge_pending(
         (None, Some(raw)) => {
             check_identity_param_len(&raw)?;
             let wire = normalize_identity_wire(&raw)?;
-            state.app.blocks.refuse(&wire)?;
+            state.app.presence.refuse_blocked(&wire)?;
             wire
         }
         (None, None) => return Err(ServerError::BadRequest("identity_wire required".into())),

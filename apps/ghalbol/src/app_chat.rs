@@ -1668,7 +1668,7 @@ impl App {
         if let Some(state) = crate::bg_jobs::take_delivery_state()
             && self.page == "delivery"
         {
-            let body = delivery_text(state.connected, Some(state.waiting));
+            let body = self.own_block_text().unwrap_or_else(|| delivery_text(state.connected, Some(state.waiting)));
             script_eval!(cx, {
                 mod.state.sheet_body = #(body.clone())
                 ui.sheet_copy.render()

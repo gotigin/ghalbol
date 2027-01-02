@@ -11,10 +11,7 @@ use rusqlite::{Connection, OptionalExtension, params};
 use serde::Serialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::collections::HashMap;
-use std::net::IpAddr;
-use std::sync::Mutex;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// A question with more accounts behind it is answered with "more": the app asks again with one
 /// more character. Few enough that one answer stays small.
@@ -24,6 +21,8 @@ const MAX_STARTS: usize = 256;
 const DELETED_AT_ONCE: i64 = 50;
 /// A notice to a contact is never larger.
 const MAX_NOTICE_BYTES: i64 = 16 * 1024;
+/// How long a fetched notice may stay.
+const NOTICES_AGAIN_MS: i64 = 3600 * 1000;
 const MAX_SIGNATURE_HEX: usize = 256;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -70,7 +69,12 @@ pub(crate) fn create_table(conn: &Connection, schema: &str) -> Result<()> {
             identity_wire TEXT NOT NULL,
             at_ms INTEGER NOT NULL,
             signature_hex TEXT NOT NULL
-         ) WITHOUT ROWID;"
+         ) WITHOUT ROWID;
+         CREATE TABLE IF NOT EXISTS {schema}.blocked_leftovers (
+            identity_wire TEXT PRIMARY KEY NOT NULL,
+            next_ms INTEGER NOT NULL
+         ) WITHOUT ROWID;
+         CREATE INDEX IF NOT EXISTS {schema}.idx_leftovers_next ON blocked_leftovers(next_ms);"
     ))?;
     Ok(())
 }
@@ -104,49 +108,79 @@ impl MailboxStore {
         block_of(&*self.conn()?, identity_wire)
     }
 
+    /// For the operator; counts no further than 10,000.
     pub(crate) fn blocked_accounts(&self) -> Result<i64> {
-        Ok(self.conn()?.query_row("SELECT COUNT(*) FROM blocked_accounts", [], |r| r.get(0))?)
+        Ok(self.conn()?.query_row("SELECT COUNT(*) FROM (SELECT 1 FROM blocked_accounts LIMIT 10000)", [], |r| r.get(0))?)
     }
 
     /// Save a block. From then on the account gets and sends nothing; [`Self::forget_blocked`]
     /// deletes what is left of it. False if the account was blocked before; the first block stays.
     pub(crate) fn block_account(&self, block: &AccountBlock) -> Result<bool> {
         let wire = &block.identity_wire;
-        Ok(self.conn()?.execute(
+        let mut conn = self.conn()?;
+        let tx = conn.transaction()?;
+        let new = tx.execute(
             "INSERT OR IGNORE INTO blocked_accounts (key_hash, identity_wire, at_ms, signature_hex)
              VALUES (?1, ?2, ?3, ?4)",
             params![key_hash(wire), wire, block.at_ms, block.signature_hex],
-        )? == 1)
+        )? == 1;
+        if new {
+            tx.execute("INSERT OR IGNORE INTO blocked_leftovers (identity_wire, next_ms) VALUES (?1, 0)", [wire])?;
+        }
+        tx.commit()?;
+        Ok(new)
     }
 
-    /// Delete everything of blocked accounts but the block: messages from and for them, the records
+    /// Delete everything of one blocked account but the block: messages from and for it, the records
     /// of delivered ones, wake-up addresses. Only the notices to contacts stay until they are
-    /// fetched, one for each (`notice_id` in the app). Bounded; returns how many messages went, 0
-    /// when nothing is left. Runs again and again, so a restart in between leaves nothing behind.
-    pub(crate) fn forget_blocked(&self) -> Result<usize> {
-        let conn = self.conn()?;
-        conn.prepare_cached(
-            "DELETE FROM wake_addresses WHERE identity_wire IN (SELECT identity_wire FROM blocked_accounts)",
-        )?
-        .execute([])?;
-        let mut stmt = conn.prepare_cached(
-            "DELETE FROM pending_messages WHERE rowid IN (
-                SELECT m.rowid FROM blocked_accounts b CROSS JOIN pending_messages m
-                    ON m.recipient_wire = b.identity_wire
-                UNION ALL
-                SELECT m.rowid FROM blocked_accounts b CROSS JOIN pending_messages m
-                    ON m.sender_wire = b.identity_wire
-                    WHERE NOT (m.state = 'queued' AND m.size_bytes <= ?2
-                               AND m.message_id = 'blocked-' || substr(m.recipient_wire, -24))
-                LIMIT ?1
-             )",
-        )?;
-        Ok(stmt.execute([DELETED_AT_ONCE, MAX_NOTICE_BYTES])?)
+    /// fetched, one for each (`notice_id` in the app); the account is looked at again for them.
+    /// Bounded; false when nothing is to do at `now_ms`. What is left is written down, so that it
+    /// goes on after a restart, and accounts without leftovers cost nothing.
+    fn forget_blocked(&self, now_ms: i64) -> Result<bool> {
+        let mut conn = self.conn()?;
+        let tx = conn.transaction()?;
+        let wire: Option<String> = tx
+            .prepare_cached("SELECT identity_wire FROM blocked_leftovers WHERE next_ms <= ?1 ORDER BY next_ms LIMIT 1")?
+            .query_row([now_ms], |r| r.get(0))
+            .optional()?;
+        let Some(wire) = wire else {
+            return Ok(false);
+        };
+        tx.execute("DELETE FROM wake_addresses WHERE identity_wire = ?1", [&wire])?;
+        let deleted = tx
+            .prepare_cached(
+                "DELETE FROM pending_messages WHERE rowid IN (
+                    SELECT rowid FROM pending_messages WHERE recipient_wire = ?1
+                    UNION ALL
+                    SELECT rowid FROM pending_messages WHERE sender_wire = ?1
+                        AND NOT (state = 'queued' AND size_bytes <= ?3
+                                 AND message_id = 'blocked-' || substr(recipient_wire, -24))
+                    LIMIT ?2
+                 )",
+            )?
+            .execute(params![wire, DELETED_AT_ONCE, MAX_NOTICE_BYTES])?;
+        if deleted == 0 {
+            let notices = tx
+                .prepare_cached("SELECT 1 FROM pending_messages WHERE sender_wire = ?1 LIMIT 1")?
+                .exists([&wire])?;
+            if notices {
+                let next_ms = now_ms.saturating_add(NOTICES_AGAIN_MS);
+                tx.execute("UPDATE blocked_leftovers SET next_ms = ?2 WHERE identity_wire = ?1", params![wire, next_ms])?;
+            } else {
+                tx.execute("DELETE FROM blocked_leftovers WHERE identity_wire = ?1", [&wire])?;
+            }
+        }
+        tx.commit()?;
+        Ok(true)
     }
 
-    /// [`Self::forget_blocked`] until nothing is left. Others get their turn in between.
+    /// [`Self::forget_blocked`] until nothing is to do. Others get their turn in between. Only one
+    /// runs at a time; what it misses at its very end is for the next round of the sweeper.
     pub(crate) fn forget_all_blocked(&self) -> Result<()> {
-        while self.forget_blocked()? > 0 {
+        let Ok(_runs) = self.forgetting.try_lock() else {
+            return Ok(());
+        };
+        while self.forget_blocked(Self::now_ms())? {
             std::thread::sleep(Duration::from_millis(5));
         }
         Ok(())
@@ -184,42 +218,6 @@ pub(crate) fn find(store: &MailboxStore, frame: &Value) -> Result<Value> {
         }
     }
     Ok(json!({ "type": "account.find.ok", "blocks": blocks, "more": more }))
-}
-
-/// New blocks from one internet address. Anyone can make accounts and block them, which harms
-/// nobody but would fill the list.
-const BLOCKS_PER_ADDRESS: u32 = 10;
-const BLOCKS_WINDOW: Duration = Duration::from_secs(3600);
-const MAX_ADDRESSES: usize = 50_000;
-
-#[derive(Default)]
-pub struct BlockLimits(Mutex<HashMap<String, (Instant, u32)>>);
-
-impl BlockLimits {
-    pub(crate) fn allow(&self, address: &str) -> bool {
-        let mut seen = self.0.lock().unwrap_or_else(|e| e.into_inner());
-        if seen.len() >= MAX_ADDRESSES {
-            seen.retain(|_, (since, _)| since.elapsed() < BLOCKS_WINDOW);
-            if seen.len() >= MAX_ADDRESSES && !seen.contains_key(address) {
-                return false;
-            }
-        }
-        let (since, count) = seen.entry(address.to_string()).or_insert((Instant::now(), 0));
-        if since.elapsed() >= BLOCKS_WINDOW {
-            (*since, *count) = (Instant::now(), 0);
-        }
-        *count += 1;
-        *count <= BLOCKS_PER_ADDRESS
-    }
-}
-
-/// Whose budget a connection counts for. nginx names the address; one household has a whole IPv6 /64.
-pub(crate) fn caller_address(headers: &axum::http::HeaderMap) -> String {
-    let raw = headers.get("x-real-ip").and_then(|v| v.to_str().ok()).unwrap_or("").trim();
-    match raw.parse() {
-        Ok(IpAddr::V6(ip)) if ip.to_ipv4_mapped().is_none() => format!("{:x?}", &ip.segments()[..4]),
-        _ => raw.to_string(),
-    }
 }
 
 #[cfg(test)]
@@ -267,7 +265,8 @@ mod tests {
         store.keep_wake_address("stolen", "phone").unwrap();
         store.keep_wake_address("friend", "another").unwrap();
 
-        store.forget_all_blocked().unwrap();
+        let forget = |now: i64| while store.forget_blocked(now).unwrap() {};
+        forget(0);
         let rows = || -> Vec<(String, String)> {
             let conn = store.conn().unwrap();
             let mut all = conn.prepare("SELECT sender_wire, message_id FROM pending_messages ORDER BY 1, 2").unwrap();
@@ -277,19 +276,25 @@ mod tests {
 
         assert!(store.block_account(&block("stolen")).unwrap());
         assert!(!store.block_account(&block("stolen")).unwrap(), "only the first one counts");
-        assert_eq!(store.forget_blocked().unwrap(), 50, "others don't wait for all of it");
+        store.forget_blocked(0).unwrap();
+        assert_eq!(rows().len(), 196, "others don't wait for all of it");
         // The rest after a restart, as the sweeper does it.
-        store.forget_all_blocked().unwrap();
+        forget(0);
         let row = |from: &str, id: &str| (from.to_string(), id.to_string());
         let others = [row("friend", "theirs"), row("friend", "theirs-done")];
         assert_eq!(rows(), [&others[..], &[row("stolen", &notice)]].concat());
         assert!(store.wake_addresses("stolen").unwrap().is_empty());
         assert_eq!(store.wake_addresses("friend").unwrap(), ["another"]);
 
-        // Fetched, the notice goes as well.
+        // Fetched, the notice goes as well, and nothing is left to look at.
         store.ack_deliver(&friend, &notice, "stolen").unwrap();
-        store.forget_all_blocked().unwrap();
-        assert_eq!(rows(), others);
+        let leftovers = || -> i64 {
+            store.conn().unwrap().query_row("SELECT COUNT(*) FROM blocked_leftovers", [], |r| r.get(0)).unwrap()
+        };
+        assert_eq!(leftovers(), 1);
+        forget(NOTICES_AGAIN_MS);
+        assert_eq!((rows(), leftovers()), (others.to_vec(), 0));
+        assert!(store.keep_wake_address("stolen", "phone").is_err());
 
         for (from, to) in [("stolen", "friend"), ("friend", "stolen")] {
             assert!(matches!(send(&store, from, to, "later"), Err(DeliveryError::AccountBlocked(_))));
@@ -315,12 +320,5 @@ mod tests {
         for bad in ["a", "AB", "zz", "a%"] {
             assert!(find(&store, &json!({ "starts": [bad] })).is_err(), "{bad}");
         }
-    }
-
-    #[test]
-    fn a_flood_from_one_address_stops() {
-        let limits = BlockLimits::default();
-        assert_eq!((0..50).filter(|_| limits.allow("one")).count(), BLOCKS_PER_ADDRESS as usize);
-        assert!(limits.allow("another"));
     }
 }

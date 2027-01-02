@@ -231,7 +231,7 @@ Only if `session.ready` has a `wake_key`. `wake.set` gives the push address of t
 { "type": "account.block", "identity_wire": "…", "at_ms": 1798875000000, "signature_hex": "…" }
 ```
 
-Blocks the account for good; see [ACCOUNT_BLOCK.md](ACCOUNT_BLOCK.md) for the signed text. Needs **no** session, because the signature says it all. Answer `account.block.ok`, also if it was blocked before; the first block stays. Everything from and for the account is deleted, queued or finished, and its wake-up addresses. Only its notices stay until they are fetched: one queued message for each recipient, up to 16 KB, with the `message_id` `blocked-` and the last 24 characters of the recipient's `identity_wire`. Other people's outbox lists lose the rows that went to it. At most 10 new blocks an hour from one internet address (`rate_limited`).
+Blocks the account for good; see [ACCOUNT_BLOCK.md](ACCOUNT_BLOCK.md) for the signed text. Needs **no** session, because the signature says it all. Answer `account.block.ok`, also if it was blocked before; the first block stays. Everything from and for the account is deleted, queued or finished, and its wake-up addresses. Only its notices stay until they are fetched: one queued message for each recipient, up to 16 KB, with the `message_id` `blocked-` and the last 24 characters of the recipient's `identity_wire`. Other people's outbox lists lose the rows that went to it.
 
 ```json
 { "type": "account.find", "starts": ["ab", "c41"] }

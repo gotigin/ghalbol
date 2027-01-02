@@ -1,6 +1,6 @@
 //! WebSocket session handler.
 
-use crate::blocks::{AccountBlock, BlockLimits};
+use crate::blocks::AccountBlock;
 use crate::auth::{
     ChallengeStore, extend_challenge_bytes, parse_nonce_hex, parse_signature_hex,
     session_challenge_bytes, upload_challenge_bytes, verify_signature,
@@ -687,9 +687,6 @@ pub struct WsState {
     pub ops: Arc<OpsCounters>,
     pub(crate) wake: Option<Arc<Wake>>,
     pub limits: ConnLimits,
-    pub(crate) block_limits: Arc<BlockLimits>,
-    /// Of this connection, see [`crate::blocks::caller_address`].
-    pub(crate) address: String,
 }
 
 /// Releases a `try_admit` slot even if the socket task panics.
@@ -1120,23 +1117,22 @@ async fn handle_block(
 ) -> Result<Option<Value>, DeliveryError> {
     let block = AccountBlock::signed_in(frame)?;
     let wire = &block.identity_wire;
-    if state.store.account_block(wire)?.is_none() {
-        if !state.block_limits.allow(&state.address) {
-            return Err(DeliveryError::QuotaExceeded("too many blocks from this address".into()));
-        }
-        if state.store.block_account(&block)? {
-            tracing::info!("an account was blocked by its holder");
-            state.registry.end_blocked(wire, json!({ "type": "account.blocked", "block": block })).await;
-            // The sweeper does the rest if this is interrupted.
-            let store = Arc::clone(&state.store);
-            tokio::task::spawn_blocking(move || {
-                if let Err(e) = store.forget_all_blocked() {
-                    tracing::warn!(error = %e, "deleting what a blocked account left failed");
-                }
-            });
-        }
+    if state.store.block_account(&block)? {
+        tracing::info!("an account was blocked by its holder");
+        state.registry.end_blocked(wire, json!({ "type": "account.blocked", "block": block })).await;
+        // The sweeper does the rest if this is interrupted.
+        forget_blocked_later(&state.store);
     }
     Ok(Some(json!({ "type": "account.block.ok" })))
+}
+
+fn forget_blocked_later(store: &Arc<MailboxStore>) {
+    let store = Arc::clone(store);
+    tokio::task::spawn_blocking(move || {
+        if let Err(e) = store.forget_all_blocked() {
+            tracing::warn!(error = %e, "deleting what blocked accounts left failed");
+        }
+    });
 }
 
 async fn handle_upload(
@@ -1540,9 +1536,7 @@ pub fn spawn_ttl_sweeper(
                     if let Err(e) = store.purge_finished(FINISHED_RETENTION) {
                         tracing::warn!(error = %e, "purge of finished messages failed");
                     }
-                    if let Err(e) = store.forget_blocked() {
-                        tracing::warn!(error = %e, "deleting what blocked accounts left failed");
-                    }
+                    forget_blocked_later(&store);
                     if let Err(e) = store.purge_wake_addresses(WAKE_ADDRESS_RETENTION) {
                         tracing::warn!(error = %e, "purge of old wake-up addresses failed");
                     }

@@ -1117,6 +1117,7 @@ script_mod! {
     mod.widgets.RailTabOn = RailTabOn
     mod.widgets.NavMark = NavMark
     mod.widgets.NavMarkSlot = NavMarkSlot
+    mod.widgets.MarkChip = MarkChip
     mod.widgets.RosterRow = RosterRow
     mod.widgets.FoundRow = FoundRow
     mod.widgets.MenuRow = MenuRow

@@ -27,6 +27,13 @@ pub fn open_and_migrate(path: &Path) -> Result<Connection, ServerError> {
     Ok(conn)
 }
 
+/// Only reads, beside the writing connection (`journal_mode=WAL`).
+pub(crate) fn open_reader(path: &Path) -> Result<Connection, ServerError> {
+    let conn = Connection::open(path)?;
+    conn.execute_batch("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;")?;
+    Ok(conn)
+}
+
 pub fn migrate(conn: &Connection) -> Result<(), ServerError> {
     let version: i32 = conn
         .query_row("SELECT version FROM schema_version LIMIT 1", [], |r| {
