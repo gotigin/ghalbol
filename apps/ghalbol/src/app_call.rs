@@ -491,7 +491,7 @@ impl App {
             return;
         }
         self.call.view = view;
-        #[cfg(phone)]
+        #[cfg(any(phone, target_os = "macos"))]
         host::keep_screen_on(self.call.view.video);
         if self.call.view.phase == CallPhase::Connected && self.call.answered.is_none() {
             // The same moment the chat's line counts from, also when the app was reopened.
@@ -554,7 +554,7 @@ impl App {
     fn close_call(&mut self, cx: &mut Cx) {
         let covered = !self.call.small;
         self.set_whole_screen(cx, false);
-        #[cfg(phone)]
+        #[cfg(any(phone, target_os = "macos"))]
         host::keep_screen_on(false);
         self.call_open = false;
         self.call = CallScreen::default();

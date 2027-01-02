@@ -17,7 +17,7 @@ For [App Store Connect](https://appstoreconnect.apple.com), once Gotigin is in A
 
 ## Description (4,000 characters, no formatting)
 
-GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads.
+GhalBol is a private messenger: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads.
 
 PRIVATE FROM THE START
 - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
@@ -63,7 +63,7 @@ At least one, at most ten, of the largest iPhone: 1320 × 2868 pixels, PNG or JP
 
 Sign-in: not required. Apple also asks for a name, a phone number and an email address for questions. Notes:
 
-> GhalBol is a private messenger for two people. There is no account with us and no login on a server: the account is a key that the app makes on the iPhone.
+> GhalBol is a private messenger. There is no account with us and no login on a server: the account is a key that the app makes on the iPhone.
 >
 > 1. Choose any password in the app, for example GhalBol-review-1, type it twice, and tap "Start with a new account". Go on without a copy.
 > 2. For messages and calls you need two devices with GhalBol. On the first open Invite; on the second scan the code or open the link. The attached video shows both.

@@ -49,6 +49,7 @@ A new push cancels the run before it. A run takes 10 to 35 minutes, and sometime
 | Video in calls | Apple's hardware (VideoToolbox), with OpenH264 behind it | `call_video/codec_videotoolbox.rs` (shared with the iPhone) |
 | Which network carries the traffic | Apple's network monitor | `apple_network.rs` (shared with the iPhone) |
 | Camera, file windows | The same libraries as on Linux and Windows (`nokhwa`, `rfd`) | |
+| Awake | macOS slows down apps whose window nobody sees ("App Nap"); GhalBol asks it not to, so that messages and calls come in time. During a video call the screen stays on | `mac_app.rs` |
 | "A new version is ready" | From the website: `mac-version.txt`, then the app gets the `.dmg` itself, see below. From the App Store: Apple's public look-up, and **Update** opens the store's page | `update_check.rs`, `mac_update.rs` |
 
 **Updates of the copy from the website** (`mac_update.rs`). The app gets `ghalbol-macos.dmg` from the release on GitHub, in the background unless **Download new versions automatically** is off. It uses it only if the signed list of the release names it ([PUBLISH_LINUX.md](PUBLISH_LINUX.md#release)), if the app inside carries the same signature as this one, because permissions and the Keychain depend on it, and if it runs on this Mac. **Restart**, or the next start, checks that signature once more and lets the two apps change places. An app that lies where this person may not change it, that was started right from the `.dmg`, or that macOS runs from a place of its own, opens the download page instead. So a new certificate of another team would stop updates: people would have to download once by hand. The copy from the App Store contains none of this in use: its receipt and its sandbox switch it off, as Apple's rule 2.4.5 (vii) asks.
@@ -64,6 +65,8 @@ scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out    # uses it and lea
 `.github/workflows/macos.yml` runs the core tests, builds the app, starts it with two accounts and local servers, and keeps the pictures as `mac-pictures`. It clicks on what it reads in the window (`scripts/macos/hand.swift`).
 
 ## What GitHub's Macs can't prove
+
+The steps for a person with a Mac are in [MAC_TRY.md](MAC_TRY.md).
 
 - A real microphone, loudspeaker or headset, and whether an echo comes back.
 - A real camera.

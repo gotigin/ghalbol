@@ -339,9 +339,16 @@ pub fn desktop_session_start(app_namespace: &str) {
     #[cfg(any(target_os = "macos", target_os = "ios", target_os = "windows"))]
     crate::desktop_notice::listen();
     #[cfg(target_os = "macos")]
-    crate::mac_app::hear_links();
+    {
+        crate::mac_app::hear_links();
+        crate::mac_app::run_while_hidden();
+    }
+    // An iPhone opens the account by itself, and its window asks.
     #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
-    if keystore_exists(app_namespace) && !session_unlocked() {
+    if keystore_exists(app_namespace)
+        && !session_unlocked()
+        && !(cfg!(target_os = "ios") && super::opens_by_itself(app_namespace))
+    {
         crate::desktop_notice::notify_unlock_needed();
     }
     #[cfg(target_os = "android")]
