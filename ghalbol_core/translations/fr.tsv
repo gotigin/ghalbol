@@ -188,6 +188,7 @@ ask_password_title	Quand demander le mot de passe
 ask_away	Après 5 minutes d’absence
 ask_start	Au démarrage de GhalBol
 ask_start_body	Aussi après une mise à jour ou un redémarrage de cet appareil.
+ask_arrives	Les messages et les appels arrivent même avant la saisie du mot de passe.
 ask_never	Ne pas demander sur cet appareil
 ask_never_body	Toute personne qui peut utiliser cet appareil déverrouillé peut ouvrir vos discussions.
 ask_password_note	« Verrouiller », « Se déconnecter » et « Afficher seulement cette discussion » le demandent toujours. Votre mot de passe et votre clé privée continuent de fonctionner.
@@ -509,6 +510,8 @@ allow_lock_screen	Appels sur l'écran de verrouillage
 allow_microphone	Microphone
 allow_camera	Appareil photo
 background_switch	Si l'interrupteur de cette page est déjà activé, cela ne suffit pas : touchez les mots à côté et choisissez l'utilisation sans limites.\n\n“Autoriser l'utilisation en arrière-plan” → “Sans restriction”
+was_off	GhalBol était arrêté : {from} – {to}
+was_off_body	Pendant ce temps, les messages et les appels ne pouvaient pas vous parvenir. Les messages en attente arrivent maintenant. Vous avez peut-être manqué des appels.
 
 # ——— Your turn ———
 filter_all	Toutes

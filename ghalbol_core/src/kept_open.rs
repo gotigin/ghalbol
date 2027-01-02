@@ -1,4 +1,4 @@
-//! When this device asks for the password, and the account's key kept for a device that doesn't ask.
+//! When this device asks for the password, and the account's key kept so that the account opens by itself.
 //! See docs/IDENTITY.md, "How often the password is asked".
 //!
 //! `device_lock_v1.json` belongs to the device and goes into no copy of the account. It holds the
@@ -24,14 +24,15 @@ const FILE: &str = "device_lock_v1.json";
 pub enum AskPassword {
     /// Also when the app comes back after some minutes.
     Away,
-    /// When the app starts: after a restart of the device, an update, or when the system ended it.
+    /// When the app starts: after a restart of the device, an update, or when the system ended it. On a
+    /// phone the account opens before that, so that messages and calls arrive ([`opens_by_itself`]).
     #[default]
     Start,
     /// Only after **Lock**, **Log out** and **Show only this chat**.
     Never,
 }
 
-/// What the person left the app as; it counts for the next start of a device that doesn't ask.
+/// What the person left the app as; it counts for the next start of a device that keeps the key.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum Left {
@@ -49,6 +50,18 @@ struct DeviceLock {
     left: Left,
     /// The private key and its algorithm, locked by the system.
     key: Option<String>,
+}
+
+/// Phones end apps whenever they like, and nobody notices that calls no longer come. A computer's key
+/// store may ask the person something, so there only who chose [`AskPassword::Never`] uses it.
+const ON_A_PHONE: bool = cfg!(any(target_os = "android", target_os = "ios", test));
+
+/// Whether the account opens without the password. Its window may still ask for it.
+pub(crate) fn opens_by_itself(ask: AskPassword) -> bool {
+    match ask {
+        AskPassword::Never => true,
+        AskPassword::Away | AskPassword::Start => ON_A_PHONE,
+    }
 }
 
 static FILE_LOCK: Mutex<()> = Mutex::new(());
@@ -84,17 +97,26 @@ fn seal(namespace: &str, id: &DecryptedIdentity) -> Result<String, String> {
     Ok(B64.encode(device_key::seal(namespace, plain.as_bytes())?))
 }
 
+fn seal_if(keep: bool, namespace: &str, id: &DecryptedIdentity) -> Result<Option<String>, String> {
+    keep.then(|| seal(namespace, id)).transpose()
+}
+
 /// Change how often this device asks. `id`: the open account.
 pub(crate) fn set_ask(cfg: &StorageConfig, namespace: &str, ask: AskPassword, id: &DecryptedIdentity) -> Result<(), String> {
     let _io = file_lock();
     let mut lock = read(cfg);
-    lock.key = match ask {
-        AskPassword::Never => Some(seal(namespace, id)?),
-        _ => None,
+    let keep = opens_by_itself(ask);
+    lock.key = match seal_if(keep, namespace, id) {
+        // It goes on as before this was possible: nothing arrives until the password is typed.
+        Err(e) if ask != AskPassword::Never => {
+            crate::flow_log::warn("Storage", format!("the key is not kept: {e}"));
+            None
+        }
+        key => key?,
     };
     lock.ask = ask;
     write(cfg, &lock)?;
-    if ask != AskPassword::Never {
+    if !keep {
         device_key::forget(namespace);
     }
     Ok(())
@@ -104,7 +126,7 @@ pub(crate) fn set_ask(cfg: &StorageConfig, namespace: &str, ask: AskPassword, id
 pub(crate) fn leave(cfg: &StorageConfig, left: Left) {
     let _io = file_lock();
     let mut lock = read(cfg);
-    if lock.ask != AskPassword::Never || lock.left == left {
+    if !opens_by_itself(lock.ask) || lock.left == left {
         return;
     }
     lock.left = left;
@@ -118,11 +140,11 @@ pub(crate) fn leave(cfg: &StorageConfig, left: Left) {
     }
 }
 
-/// The password opened the app although this device should not ask: the system lost the key. Keep it anew.
+/// The password opened the app, and the key should be kept: for the first time, or the system lost it.
 pub(crate) fn mend(cfg: &StorageConfig, namespace: &str, id: &DecryptedIdentity) {
     let _io = file_lock();
     let mut lock = read(cfg);
-    if lock.ask != AskPassword::Never || opens(cfg, namespace, &lock).is_some() {
+    if !opens_by_itself(lock.ask) || opens(cfg, namespace, &lock).is_some() {
         return;
     }
     let done = seal(namespace, id).and_then(|key| {
@@ -134,14 +156,15 @@ pub(crate) fn mend(cfg: &StorageConfig, namespace: &str, id: &DecryptedIdentity)
     }
 }
 
-/// The account of this device without its password, if the person chose that.
+/// The account of this device without its password. `Locked`: the window asks for it.
 pub(crate) fn open(cfg: &StorageConfig, namespace: &str) -> Option<(DecryptedIdentity, Left)> {
     let _io = file_lock();
     let lock = read(cfg);
-    if lock.ask != AskPassword::Never || lock.left == Left::LoggedOut {
+    if !opens_by_itself(lock.ask) || lock.left == Left::LoggedOut {
         return None;
     }
-    Some((opens(cfg, namespace, &lock)?, lock.left))
+    let left = if lock.ask == AskPassword::Never { lock.left } else { Left::Locked };
+    Some((opens(cfg, namespace, &lock)?, left))
 }
 
 /// Only the account whose keystore is here.

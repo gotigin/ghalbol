@@ -17,6 +17,7 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 - Two copies of the app on a simulated iPhone rang and talked: GhalBol's own page, way "Direct", sound in both directions for half an hour with 26 and 29 short gaps (run 53014904376).
 - That call was also ended, and the message about it stands in the chat. Every page of Settings, "Write to us" up to its arrival, the private key, the password, the language, the App log and the question before Delete account work (run 53037793045).
 - A long press in a field offers Copy, Cut and Paste also when another field had the focus (`patches/makepad/menu_of_the_field_in_focus.rs.patch`), and the whole test passed for the first time, with all five pictures for the App Store (run 53072739053).
+- The account opens by itself when Apple's signal starts the app, while the window still asks for the password, as on Android (`kept_open.rs`). Written, not yet tried.
 - The package for the store is built, checked and signed with a test certificate (run 53003647861). Only Apple's own check is left.
 - Some parts are written but have not run; see [What is written](#what-is-written).
 
@@ -211,16 +212,26 @@ Apple's rule [2.3.10](https://developer.apple.com/app-store/review/guidelines/) 
 
 ## The last tests, on a real iPhone
 
-What GitHub's Macs cannot show. Each with another device that has GhalBol (Android or a computer).
+What GitHub's Macs cannot show. Needed: the iPhone with the test version (TestFlight, [APPLE_STEPS.md](APPLE_STEPS.md)), and a second device with GhalBol. About an hour.
 
-1. **First start:** the first tap on a field opens the keyboard without a noticeable wait. New account, and an account file from another device. Keyboard, turning the phone, larger text, dark look.
-2. **Face ID:** switch it on, close the app, open it. Then let somebody else try.
-3. **Voice call:** at the ear (the screen goes dark), loudspeaker, wired and Bluetooth headset, changing during the call. No echo on the other side.
-4. **Video call:** both cameras, phone turned, camera off and on, at least ten minutes for heat and battery.
-5. **Two calls:** a normal phone call arrives during a GhalBol call. Afterwards both sides hear each other again.
-6. **Leaving the app during a call:** another app, and the screen off. The call goes on.
-7. **Networks:** Wi-Fi, mobile data, and changing between them in a call. The call says "Direct" where it does on Android.
-8. **Same Wi-Fi without internet:** iOS asks for the local network; messages arrive.
-9. **Camera:** scan an invitation, take a photo, send it, save one that arrived.
-10. **Links:** an invitation opened from Mail or Messages opens GhalBol.
-11. **After the wake-up exists:** ringing and messages with the app closed, the phone locked and "Do Not Disturb" on.
+**Without our change on the live message server**
+
+1. **First start:** tap the first field: the keyboard opens without a noticeable wait. Make a new account. Look at it in the light and the dark look, with larger text, and with the phone on its side.
+2. **Link and camera:** open an invitation from Mail or Messages; GhalBol opens. Scan an invitation. Take a photo, send it, save one that arrived.
+3. **Voice call:** at the ear (the screen goes dark), loudspeaker, wired and Bluetooth headset, changing during the call. The other side hears no echo.
+4. **Video call:** both cameras, phone turned, camera off and on. Ten minutes: the picture stays smooth and sharp, and the phone doesn't get hot.
+5. **Leave the app during a call:** another app, then the screen off. The call goes on. It also goes on, or comes back, after a normal phone call.
+6. **Networks:** change between Wi-Fi and mobile data in a call. It says "Direct" where it does on Android. In a Wi-Fi without internet, iOS asks for the local network, and messages arrive.
+7. **Face ID:** switch it on, close the app, open it. Then somebody else tries.
+8. **Sounds:** choose a ringtone and a message sound, and hear both.
+
+**After the change on the live message server**
+
+9. **App closed, phone locked:** a message shows "New message" or the name, and a call rings on Apple's page with the caller's name. Again after half an hour in which nobody touched the phone.
+10. **After a restart of the iPhone:** unlock it once, don't open GhalBol, and have somebody call. It rings with the name, and GhalBol still asks for its password when opened.
+11. **Muted:** with "Do Not Disturb" on, nothing rings, and the missed call stands in the chat.
+12. **A blocked person** calls: nothing rings.
+
+**After the first version is in the App Store**
+
+13. **Update:** with an older version installed, a line above the chats tells of the new one, and its button opens GhalBol's page in the App Store.

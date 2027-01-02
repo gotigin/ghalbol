@@ -118,12 +118,37 @@ start() {
   # Without the question: iOS ends an app that runs when this changes.
   xcrun simctl privacy "$PHONE" grant microphone "$id"
   look "$1"
-  SIMCTL_CHILD_GHALBOL_APP_ID="$id" xcrun simctl launch \
-    --stdout="$OUT/app-$1.log" --stderr="$OUT/app-$1.err.log" "$PHONE" "$id" || stop "$1: the app does not start"
+  launch "$1" ""
   # What GhalBol tells, with the time of each line.
   tail -n +1 -F "$OUT/app-$1.err.log" 2>/dev/null |
     perl -MPOSIX -ne 'BEGIN { $| = 1 } print strftime("%H:%M:%S ", localtime), "'"$1"' ", $_' >"$OUT/times-$1.log" &
   PIDS+=($!)
+}
+# launch <A|B> <addition to the names of its logs>: the installed app, which is not running
+launch() {
+  local id
+  id="$(id_of "$1")"
+  SIMCTL_CHILD_GHALBOL_APP_ID="$id" xcrun simctl launch \
+    --stdout="$OUT/app-$1$2.log" --stderr="$OUT/app-$1$2.err.log" "$PHONE" "$id" || stop "$1: the app does not start"
+}
+# unlock <A|B> <addition to the names of its logs>: types the password of `account` and the demo accounts
+unlock() {
+  local x y log="$OUT/app-$1$2.err.log"
+  phone "$1" wait 400 "Unlock" >/dev/null || stop "$1: password page"
+  sleep 2
+  read -r x y _ < <(phone "$1" read | grep -iE " (App )?password$" | sort -n -k2 | tail -1)
+  [[ -n "$y" ]] && phone "$1" at "$x" "$y"
+  for _ in $(seq 1 60); do
+    grep -qE "typing: .*(DidShow|DidHide)" "$log" && break
+    sleep 2
+  done
+  sleep 2
+  phone "$1" type "river lamp"
+  for _ in $(seq 1 30); do
+    (("$(grep -c "typing: .*letters" "$log")" >= 20)) && break
+    sleep 2
+  done
+  phone "$1" return
 }
 # A in the light look, B in the dark one.
 look() { xcrun simctl ui "$PHONE" appearance "$([[ "$1" == A ]] && echo light || echo dark)"; }

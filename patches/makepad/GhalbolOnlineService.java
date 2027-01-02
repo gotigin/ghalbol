@@ -30,6 +30,7 @@ public final class GhalbolOnlineService extends Service {
     private static GhalbolOnlineService sRunning;
     private static boolean sWanted;
     private static boolean sInCall;
+    private static boolean sConnected = true;
 
     // ---- Called from Rust on any thread ----
 
@@ -85,6 +86,13 @@ public final class GhalbolOnlineService extends Service {
         return sWanted;
     }
 
+    /** Android may have refused it when the alarm opened the account. Only on the main thread. */
+    static void startIfMissing(Context context) {
+        if (sWanted && sRunning == null) {
+            start(context);
+        }
+    }
+
     public static void setInCall(final boolean inCall) {
         MAIN.post(
                 new Runnable() {
@@ -93,6 +101,23 @@ public final class GhalbolOnlineService extends Service {
                         sInCall = inCall;
                         if (sRunning != null) {
                             sRunning.show();
+                        }
+                    }
+                });
+    }
+
+    /** The notice says "on" only while messages and calls really can come. */
+    public static void setConnected(final boolean connected) {
+        MAIN.post(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        sConnected = connected;
+                        if (sRunning != null) {
+                            NotificationManager nm =
+                                    (NotificationManager)
+                                            sRunning.getSystemService(NOTIFICATION_SERVICE);
+                            nm.notify(NOTICE_ID, sRunning.notice());
                         }
                     }
                 });
@@ -181,6 +206,13 @@ public final class GhalbolOnlineService extends Service {
                         this,
                         "notify_on",
                         "GhalBol is on \u2014 you can receive messages and calls");
+        String title =
+                sConnected
+                        ? text
+                        : GhalbolBootReceiver.text(
+                                this,
+                                "err_network",
+                                "Could not reach the GhalBol network.");
         // No sound and no mark on the app's icon: this notice is always there.
         NotificationChannel channel =
                 new NotificationChannel(CHANNEL_ID, text, NotificationManager.IMPORTANCE_LOW);
@@ -189,7 +221,7 @@ public final class GhalbolOnlineService extends Service {
         Notification.Builder b =
                 new Notification.Builder(this, CHANNEL_ID)
                         .setSmallIcon(android.R.drawable.stat_notify_chat)
-                        .setContentTitle(text)
+                        .setContentTitle(title)
                         .setCategory(Notification.CATEGORY_SERVICE)
                         .setOngoing(true)
                         .setShowWhen(false);

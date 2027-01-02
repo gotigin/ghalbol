@@ -166,7 +166,7 @@ fn message_waits(done: Done) {
         let open = account_opens();
         info("app", format!("wake-up signal for a message, account open={open}"));
         if open {
-            crate::background::look_at_connections();
+            crate::background::woken();
             std::thread::sleep(FETCHES);
         }
         on_main(move |_| {

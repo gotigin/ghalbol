@@ -126,6 +126,8 @@ const LOOP_PAUSE_AT_REST: std::time::Duration = std::time::Duration::from_millis
 const NETWORK_LOOK_AT_REST_MS: i64 = 5_000;
 static LAST_NETWORK_LOOK_MS: std::sync::atomic::AtomicI64 = std::sync::atomic::AtomicI64::new(0);
 static SEEN_DOUBTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// The same for [`crate::background::dead`].
+static SEEN_DEAD: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 /// Storm throttle for coord public-TCP sweep (urgent/priority still win inside the pass).
 const COORD_DIAL_SWEEP_MS: i64 = 5_000;
 /// Outbound dial task uses a 4s connect timeout — wait before trying the next coord address.
@@ -315,6 +317,7 @@ pub async fn run_connect_node_with_std_io(
                     .await;
                 }
             }
+            () = super::notify::woken() => {}
             _ = tokio::time::sleep(if crate::background::at_rest() {
                 LOOP_PAUSE_AT_REST
             } else {
@@ -521,6 +524,14 @@ fn run_connect_upkeep(
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
 ) {
     look_at_network();
+    let dead = crate::background::dead();
+    if SEEN_DEAD.swap(dead, Ordering::SeqCst) != dead {
+        // To ask them takes three seconds, and until then the offer of a call is not taken up.
+        let in_call = running_call(&session).map(|(_, peer)| peer);
+        for peer in registry.close_from_before_a_stop(in_call.as_ref()) {
+            native_log::info("connect", format!("session from before the stop closed {peer}"));
+        }
+    }
     let doubts = crate::background::doubts();
     if SEEN_DOUBTS.swap(doubts, Ordering::SeqCst) != doubts {
         // A session of the old network, or of before a pause, looks open for a long time, and

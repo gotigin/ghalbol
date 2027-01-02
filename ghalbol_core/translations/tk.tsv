@@ -176,6 +176,7 @@ ask_password_title	Parol haçan soralmaly
 ask_away	5 minut ýok bolandan soň
 ask_start	GhalBol başlanda
 ask_start_body	Täzelenenden ýa-da bu enjam täzeden açylandan soň hem.
+ask_arrives	Habarlar we jaňlar parol girizilmezden öň hem gelýär.
 ask_never	Bu enjamda sorama
 ask_never_body	Bu enjamy gulpy açykka ulanyp bilýän her kim siziň söhbetleriňizi açyp biler.
 ask_password_note	"Gulpla", "Çykmak" we "Diňe şu söhbeti görkez" elmydama soraýar. Parolyňyz we gizlin açaryňyz işlemegini dowam etdirýär.
@@ -487,6 +488,8 @@ allow_lock_screen	Gulp ekranyndaky jaňlar
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Şol sahypadaky açar eýýäm açyk bolsa-da, bu ýeterlik däl: ýanyndaky sözlere basyň we çäksiz ulanmagy saýlaň.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol öçükdi: {from} – {to}
+was_off_body	Bu wagtda habarlar we jaňlar size gelip bilmedi. Garaşan habarlar häzir gelýär. Jogapsyz jaňlar bolup biler.
 
 # ——— Your turn ———
 filter_all	Hemmesi

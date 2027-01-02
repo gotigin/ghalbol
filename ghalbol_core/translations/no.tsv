@@ -188,6 +188,7 @@ ask_password_title	Når passordet skal kreves
 ask_away	Etter 5 minutter borte
 ask_start	Når GhalBol starter
 ask_start_body	Også etter en oppdatering, eller når denne enheten er startet på nytt.
+ask_arrives	Meldinger og anrop kommer frem også før du skriver inn passordet.
 ask_never	Ikke spør på denne enheten
 ask_never_body	Alle som kan bruke denne enheten mens den er låst opp, kan åpne chattene dine.
 ask_password_note	«Lås», «Logg ut» og «Vis bare denne chatten» spør alltid. Passordet og den private nøkkelen din virker fortsatt.
@@ -509,6 +510,8 @@ allow_lock_screen	Anrop på låseskjermen
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Hvis bryteren på den siden allerede er på, er det ikke nok: trykk på ordene ved siden av, og velg bruk uten begrensninger.\n\n“Tillat bruk i bakgrunnen” → “Ubegrenset”
+was_off	GhalBol var av: {from} – {to}
+was_off_body	I denne tiden kunne ikke meldinger og anrop nå frem til deg. Ventende meldinger kommer nå. Du kan ha tapte anrop.
 
 # ——— Your turn ———
 filter_all	Alle

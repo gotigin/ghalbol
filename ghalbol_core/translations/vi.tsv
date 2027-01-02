@@ -188,6 +188,7 @@ ask_password_title	Khi nào hỏi mật khẩu
 ask_away	Sau 5 phút rời đi
 ask_start	Khi GhalBol khởi động
 ask_start_body	Cả sau khi cập nhật, hoặc sau khi thiết bị này khởi động lại.
+ask_arrives	Tin nhắn và cuộc gọi vẫn đến ngay cả trước khi bạn nhập mật khẩu.
 ask_never	Không hỏi trên thiết bị này
 ask_never_body	Bất kỳ ai dùng được thiết bị này khi đang mở khóa đều có thể mở các cuộc trò chuyện của bạn.
 ask_password_note	"Khóa", "Đăng xuất" và "Chỉ hiện cuộc trò chuyện này" luôn hỏi. Mật khẩu và khóa riêng tư của bạn vẫn dùng được.
@@ -509,6 +510,8 @@ allow_lock_screen	Cuộc gọi trên màn hình khóa
 allow_microphone	Micrô
 allow_camera	Máy ảnh
 background_switch	Nếu công tắc trên trang đó đã bật thì vẫn chưa đủ: hãy chạm vào dòng chữ bên cạnh và chọn sử dụng không giới hạn.\n\n“Cho phép sử dụng ở chế độ nền” → “Không hạn chế”
+was_off	GhalBol đã tắt: {from} – {to}
+was_off_body	Trong thời gian này, tin nhắn và cuộc gọi không thể đến được bạn. Tin nhắn đang chờ sẽ đến bây giờ. Có thể bạn đã lỡ cuộc gọi.
 
 # ——— Your turn ———
 filter_all	Tất cả

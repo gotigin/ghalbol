@@ -85,13 +85,15 @@ The app wraps the app password with an AES-GCM key in **Android Keystore** (`set
 
 | Choice | GhalBol asks |
 |--------|--------------|
-| After 5 minutes away (Android) | when it starts, and when it comes back after that time. Not if a call went on all the time |
-| When GhalBol starts (default) | after a restart of the device, an update, or when the system ended the app. Not because a window was closed |
-| Don't ask on this device | not at all; on Android the account also opens by itself after a restart, so messages and calls arrive. The page says what that means: whoever can use the unlocked device can open the chats |
+| After 5 minutes away (phones) | when its window starts, and when it comes back after that time. Not if a call went on all the time |
+| When GhalBol starts (default) | after a restart of the device, an update, or when the system ended the app. Not because a window was closed. On a phone messages and calls arrive before that |
+| Don't ask on this device | not at all. The page says what that means: whoever can use the unlocked device can open the chats |
 
 **Lock**, **Log out** and **Show only this chat** ask with every choice, also when the app ended in between. After **Lock** the account opens at the next start and messages arrive, but the window asks; after **Log out** nothing opens without the password. Showing the private key, changing the password and deleting the identity need the password as before.
 
-For **Don't ask**, `device_lock_v1.json` beside the keystore holds the private key and its algorithm, never the password, encrypted with a key that the system keeps: Android Keystore, on Linux the desktop's key store (Secret Service: GNOME Keyring, KWallet), on Windows its data protection (DPAPI) for this person's sign-in. It is one more way in, and takes none away: the password and the private key always open the account, and a changed password changes nothing here. The file goes into no copy of the account and to no server. It opens only the account whose keystore is on the device, and is removed when another choice is made or the account is deleted or put aside. If the system has lost its key, GhalBol asks for the password once and keeps the key anew; a computer without a key store can't choose this, and the page says why.
+**On a phone the account opens by itself**, with every choice: after a restart, an update, or when the system ended the app, messages and calls arrive (on an iPhone when Apple's signal starts the app, after the first unlock since a restart) and a call shows the caller's name, while the window asks for the password. Other chat apps do the same; until 1.3.0 GhalBol kept the key only for **Don't ask**, and people missed calls without knowing it. Who wants it closed chooses **Log out**. On a computer the key is kept only for **Don't ask**.
+
+For this, `device_lock_v1.json` beside the keystore holds the private key and its algorithm, never the password, encrypted with a key that the system keeps: Android Keystore, on Linux the desktop's key store (Secret Service: GNOME Keyring, KWallet), Apple's Keychain, on Windows its data protection (DPAPI) for this person's sign-in. It is one more way in, and takes none away: the password and the private key always open the account, and a changed password changes nothing here. The file goes into no copy of the account and to no server. It opens only the account whose keystore is on the device, and is removed when the account is deleted or put aside, and on a computer also when another choice is made. If the system has lost its key, GhalBol asks for the password once and keeps the key anew; a computer without a key store can't choose this, and the page says why.
 
 Code: `apps/ghalbol/src/app_ask_password.rs`, `ghalbol_core/src/host/ask_password.rs`, `kept_open.rs` (the file), `device_key.rs` (the key stores), `patches/makepad/GhalbolDeviceKey.java`.
 

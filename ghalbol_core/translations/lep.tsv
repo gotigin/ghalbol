@@ -188,6 +188,7 @@ ask_password_title	Password sáthá vyet
 ask_away	5 minute má-nyí-ná
 ask_start	GhalBol kasu lat
 ask_start_body	Update lóng-sá, yáng ná ho sá device kasu lat lóng-sá.
+ask_arrives	Password sá byí-lung ngan-lá message ká call thí.
 ask_never	Do device-ká má-vyet
 ask_never_body	Do device unlock nyí-lung sá-re use zuk khu, ho sá chat open zuk khu.
 ask_password_note	"Lock zuk", "Logout zuk" sá "Aré chat zóng tón" kúm-kúm vyet. Ho sá password sá chabi zuk thup.
@@ -509,6 +510,8 @@ allow_lock_screen	Lock screen-ká call
 allow_microphone	Mic
 allow_camera	Camera
 background_switch	Ore page-ká switch on nyí gang-lá ma-gún: ore sang ríng-ká tap zuk ká limit ma-nyin-ná zuk-shang dyam.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol chót nyí: {from} – {to}
+was_off_body	Óre sathá message ká call ho-ló thí mathup. Message athi-wung-pong áló thí. Call thop mányó-sá nyí khu.
 
 # ——— Your turn ———
 filter_all	Gumdung

@@ -402,7 +402,11 @@ pub fn lock() {
     crate::android_network::hold_multicast_lock(false);
     lock_identity();
     #[cfg(target_os = "android")]
-    crate::incoming_call_android::cancel_all();
+    {
+        crate::incoming_call_android::cancel_all();
+        crate::incoming_call_android::logged_out();
+    }
+    crate::background::put_off_time_aside();
 }
 
 pub fn session_unlocked() -> bool {

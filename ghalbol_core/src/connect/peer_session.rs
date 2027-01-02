@@ -210,6 +210,9 @@ const SAME_MOMENT: Duration = Duration::from_secs(10);
 /// time of the session's start may be the other one of the two.
 pub(crate) const BRIDGES_CROSS: Duration = Duration::from_secs(4);
 
+/// The signal that ends a stop comes sooner than a session can be this old.
+const NEW_SINCE_STOP: Duration = Duration::from_secs(10);
+
 struct ActiveSession {
     since: std::time::Instant,
     is_outbound: bool,
@@ -379,6 +382,17 @@ impl PeerSessionRegistry {
     /// Everybody with an open session, whatever its path.
     pub fn session_peers(&self) -> Vec<SessionPeer> {
         self.sessions.read().map(|g| g.keys().cloned().collect()).unwrap_or_default()
+    }
+
+    /// After a long stop of the app: nothing arrives on the sessions that it had. Not on that of a
+    /// running call, which finds it out by itself, and one from after the stop stays.
+    pub fn close_from_before_a_stop(&self, in_call: Option<&SessionPeer>) -> Vec<SessionPeer> {
+        let mut closed = self.session_peers();
+        closed.retain(|peer| Some(peer) != in_call && self.session_age(peer).is_some_and(|a| a >= NEW_SINCE_STOP));
+        for peer in &closed {
+            self.remove_session(peer);
+        }
+        closed
     }
 
     /// Stop every live Noise/mux task (log out / worker shutdown).
@@ -1198,6 +1212,20 @@ mod registry_tests {
         reg.remove_session(&peer);
         assert!(abort.load(Ordering::SeqCst));
         assert!(!reg.has_session(&peer));
+    }
+
+    #[test]
+    fn a_long_stop_closes_the_sessions_from_before_it() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let [old, new, call] = ["aa", "bb", "cc"].map(|p| p.repeat(32));
+        for peer in [&old, &new, &call] {
+            reg.register_session(peer.clone(), true, false, Arc::default());
+        }
+        for peer in [&old, &call] {
+            reg.sessions.write().unwrap().get_mut(peer).unwrap().since -= NEW_SINCE_STOP;
+        }
+        assert_eq!(reg.close_from_before_a_stop(Some(&call)), [old]);
+        assert!(reg.has_session(&new) && reg.has_session(&call));
     }
 
     #[test]

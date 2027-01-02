@@ -378,6 +378,13 @@ pub fn set_app_visible(visible: bool) {
         #[cfg(target_os = "android")]
         crate::incoming_call_android::dismiss_unlock_prompt();
     }
+    #[cfg(target_os = "android")]
+    match (visible, crate::session_runtime::session_unlocked()) {
+        // Opened without a window, the account may have been refused the service that keeps the app.
+        (true, true) => crate::incoming_call_android::stay_online(true),
+        (false, false) => crate::incoming_call_android::left_closed(),
+        _ => {}
+    }
     super::calls::rest_call_camera(!visible);
     #[cfg(target_os = "android")]
     crate::call_media::app_in_front(visible);

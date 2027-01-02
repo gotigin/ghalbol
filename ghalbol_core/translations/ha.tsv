@@ -188,6 +188,7 @@ ask_password_title	Yaushe za a tambayi kalmar wucewa
 ask_away	Bayan minti 5 ba ka nan
 ask_start	Lokacin da GhalBol ta fara
 ask_start_body	Har ma bayan sabuntawa, ko bayan sake kunna wannan na'ura.
+ask_arrives	Saƙonni da kira suna shigowa tun kafin ka shigar da kalmar wucewa.
 ask_never	Kada a tambaya a wannan na'ura
 ask_never_body	Duk wanda zai iya amfani da wannan na'ura yayin da take buɗe zai iya buɗe hirarrakinka.
 ask_password_note	"Kulle", "Fita" da "Nuna wannan hira kaɗai" koyaushe suna tambaya. Kalmar wucewarka da maɓallin sirrinka suna ci gaba da aiki.
@@ -509,6 +510,8 @@ allow_lock_screen	Kira a kan allon kulle
 allow_microphone	Makirufo
 allow_camera	Kyamara
 background_switch	Idan maɓallin da ke shafin a kunne yake tuni, hakan bai isa ba: taɓa kalmomin da ke gefensa ka zaɓi amfani ba tare da iyaka ba.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol ya kasance a kashe: {from} – {to}
+was_off_body	A wannan lokacin saƙonni da kira ba su iya isa gare ka ba. Saƙonnin da ke jira suna shigowa yanzu. Mai yiwuwa ka rasa wasu kira.
 
 # ——— Your turn ———
 filter_all	Duka

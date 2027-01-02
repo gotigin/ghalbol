@@ -176,6 +176,7 @@ ask_password_title	Cathain a iarrfar an pasfhocal
 ask_away	Tar éis 5 nóiméad as láthair
 ask_start	Nuair a thosaíonn GhalBol
 ask_start_body	Freisin tar éis nuashonraithe, nó tar éis an gléas seo a atosú.
+ask_arrives	Tagann teachtaireachtaí agus glaonna fiú sula gcuireann tú an pasfhocal isteach.
 ask_never	Ná hiarr ar an ngléas seo
 ask_never_body	Is féidir le duine ar bith atá in ann an gléas seo a úsáid agus é díghlasáilte do chomhráite a oscailt.
 ask_password_note	Iarrann "Glasáil", "Logáil amach" agus "Taispeáin an comhrá seo amháin" i gcónaí é. Oibríonn do phasfhocal agus d'eochair phríobháideach fós.
@@ -487,6 +488,8 @@ allow_lock_screen	Glaonna ar an scáileán glasála
 allow_microphone	Micreafón
 allow_camera	Ceamara
 background_switch	Má tá an lasc ar an leathanach sin ar siúl cheana, ní leor é sin: tapáil na focail in aice leis agus roghnaigh úsáid gan teorainn.\n\n“Allow background usage” → “Unrestricted”
+was_off	Bhí GhalBol múchta: {from} – {to}
+was_off_body	Le linn an ama seo, ní raibh teachtaireachtaí ná glaonna in ann tú a shroicheadh. Tá na teachtaireachtaí a bhí ag fanacht ag teacht anois. B'fhéidir gur chaill tú glaonna.
 
 # ——— Your turn ———
 filter_all	Gach ceann

@@ -11,6 +11,7 @@
 //   hand <pid|screen> drag <from> <to>         a finger that moves up or down, in hundredths of the window
 //   hand <pid> type <text>
 //   hand <pid> return
+//   hand <pid> turn <left|right>               the simulated iPhone
 //   hand <pid> size <width> <height>            of the window, in points
 //   hand screen larger                          at least 1440 x 900, if this screen can; says its size
 //   hand <pid> picture <file.png> <width> <height>
@@ -251,6 +252,15 @@ case "return":
   toFront()
   press(36, nil)
   usleep(300_000)
+case "turn":
+  toFront()
+  for down in [true, false] {
+    let event = CGEvent(keyboardEventSource: nil, virtualKey: args[3] == "left" ? 123 : 124, keyDown: down)
+    event?.flags = [.maskCommand, .maskNumericPad, .maskSecondaryFn]
+    event?.post(tap: .cghidEventTap)
+    usleep(50_000)
+  }
+  usleep(500_000)
 case "scroll":
   guard let frame = window()?.frame, let lines = Int32(args[3]) else { fail("no window") }
   toFront()

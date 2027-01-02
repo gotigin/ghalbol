@@ -239,7 +239,7 @@ pub(crate) fn signal() {
     drop(shown);
     let woken = std::thread::Builder::new().name("ghalbol-woken".into()).spawn(|| {
         if crate::ios_wake::account_opens() {
-            crate::background::look_at_connections();
+            crate::background::woken();
         }
     });
     if let Err(e) = woken {

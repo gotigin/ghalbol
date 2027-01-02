@@ -176,6 +176,7 @@ ask_password_title	पासवर्ड कब पूछा जाय
 ask_away	5 मिनट दूर रहै के बाद
 ask_start	जब GhalBol चालू होय
 ask_start_body	अपडेट के बाद या ई डिवाइस फिर से चालू होय के बाद भी।
+ask_arrives	पासवर्ड डारै से पहिले भी संदेस अउर कॉल आवत हैं।
 ask_never	ई डिवाइस पै न पूछौ
 ask_never_body	जे ई डिवाइस का अनलॉक रहत इस्तेमाल कइ सकत है, ऊ आपकै चैट खोल सकत है।
 ask_password_note	"लॉक", "लॉग आउट" अउर "खाली इहै चैट देखावौ" हमेशा पूछत हैं। आपकै पासवर्ड अउर निजी चाभी काम करत रहिहैं।
@@ -487,6 +488,8 @@ allow_lock_screen	लॉक स्क्रीन पै कॉल
 allow_microphone	माइक
 allow_camera	कैमरा
 background_switch	वहि पन्ना पै स्विच पहिले से चालू होय तबौ काफी नाहीं: बगल के सब्दन पै दबावा अउर बिना रोक-टोक इस्तेमाल चुना।\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol बंद रहा: {from} – {to}
+was_off_body	ई समय संदेस अउर कॉल आप तक नाहीं पहुँचि सके। रुके संदेस अब आवत हैं। होइ सकत है कुछ कॉल छूटि गई होयँ।
 
 # ——— Your turn ———
 filter_all	सब

@@ -367,6 +367,9 @@ pub struct App {
     /// Back on the screen: the phone may have stopped the app meanwhile.
     #[rust]
     look_at_background: bool,
+    /// Above the chats (`show_off_time`).
+    #[rust]
+    shown_off_time: Option<host::OffTime>,
     /// When the app came back: a pause is noticed up to two seconds later.
     #[rust]
     look_at_background_at: Option<std::time::Instant>,

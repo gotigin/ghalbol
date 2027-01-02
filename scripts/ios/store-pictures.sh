@@ -37,22 +37,7 @@ home() {
 }
 
 open_account() { # <A|B> <somebody in its list of chats>
-  local x y
-  phone "$1" wait 400 "Unlock" >/dev/null || stop "$1: password page"
-  sleep 2
-  read -r x y _ < <(phone "$1" read | grep -iE " (App )?password$" | sort -n -k2 | tail -1)
-  [[ -n "$y" ]] && phone "$1" at "$x" "$y"
-  for _ in $(seq 1 60); do
-    grep -qE "typing: .*(DidShow|DidHide)" "$OUT/app-$1.err.log" && break
-    sleep 2
-  done
-  sleep 2
-  phone "$1" type "river lamp"
-  for _ in $(seq 1 30); do
-    (("$(letters "$1")" >= 20)) && break
-    sleep 2
-  done
-  phone "$1" return
+  unlock "$1" ""
   phone "$1" click 60 "Allow" >/dev/null 2>&1
   phone "$1" wait 90 "$2" >/dev/null || { store "failed-$1"; stop "$1: list of chats"; }
   good "$1: account open"

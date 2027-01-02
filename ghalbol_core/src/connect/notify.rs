@@ -18,6 +18,19 @@ pub(crate) fn drop_pending_call_invite(call_id: &str) {
     }
 }
 
+static WOKEN_NOTIFY: AtomicBool = AtomicBool::new(false);
+static WOKEN: tokio::sync::Notify = tokio::sync::Notify::const_new();
+
+/// A wake-up signal: look for the call at once. The phone may pause the app again in seconds.
+pub(crate) fn notify_woken() {
+    WOKEN_NOTIFY.store(true, Ordering::SeqCst);
+    WOKEN.notify_one();
+}
+
+pub(crate) async fn woken() {
+    WOKEN.notified().await;
+}
+
 pub fn notify_network_change() {
     NETWORK_CHANGE_NOTIFY.store(true, Ordering::SeqCst);
 }
@@ -28,6 +41,7 @@ pub fn notify_relay_refresh() {
 
 pub(crate) fn take_connect_upkeep_notify() -> bool {
     NETWORK_CHANGE_NOTIFY.swap(false, Ordering::SeqCst)
+        | WOKEN_NOTIFY.swap(false, Ordering::SeqCst)
         | RELAY_REFRESH_NOTIFY.swap(false, Ordering::SeqCst)
         | DM_PRESENCE_WAKE_NOTIFY.swap(false, Ordering::SeqCst)
 }

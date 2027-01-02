@@ -209,7 +209,7 @@ mod from_java {
     #[unsafe(no_mangle)]
     pub extern "system" fn Java_dev_makepad_android_GhalbolWake_woken(_env: *mut JNIEnv, _class: jclass) {
         crate::flow_log::info("app", "wake-up signal");
-        crate::background::look_at_connections();
+        crate::background::woken();
     }
 }
 

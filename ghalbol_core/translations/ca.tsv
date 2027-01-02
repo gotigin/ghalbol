@@ -176,6 +176,7 @@ ask_password_title	Quan s'ha de demanar la contrasenya
 ask_away	Després de 5 minuts fora
 ask_start	Quan s'inicia GhalBol
 ask_start_body	També després d'una actualització o de reiniciar aquest dispositiu.
+ask_arrives	Els missatges i les trucades arriben fins i tot abans d'introduir la contrasenya.
 ask_never	No la demanis en aquest dispositiu
 ask_never_body	Qui pugui fer servir aquest dispositiu mentre està desbloquejat pot obrir els teus xats.
 ask_password_note	«Bloqueja», «Tanca la sessió» i «Mostra només aquest xat» la demanen sempre. La contrasenya i la clau privada continuen funcionant.
@@ -487,6 +488,8 @@ allow_lock_screen	Trucades a la pantalla de bloqueig
 allow_microphone	Micròfon
 allow_camera	Càmera
 background_switch	Si l'interruptor d'aquella pàgina ja està activat, no n'hi ha prou: toqueu les paraules del costat i trieu l'ús sense límits.\n\n“Permet l'ús en segon pla” → “Sense restriccions”
+was_off	GhalBol ha estat aturat: {from} – {to}
+was_off_body	Durant aquest temps, els missatges i les trucades no et podien arribar. Els missatges pendents arriben ara. Potser has perdut trucades.
 
 # ——— Your turn ———
 filter_all	Tots

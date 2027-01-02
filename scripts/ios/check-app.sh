@@ -153,8 +153,29 @@ page() { # <words of the button> <picture>
   picture B "9-$2"
 }
 tab() { phone B click 30 "$1" >/dev/null 2>&1; }
+# lowest <words>: clicks on the lowest place with them, for a button that is named like its page
+lowest() {
+  local x y
+  read -r x y _ < <(phone B read | grep -F "$1" | sort -n -k2 | tail -1)
+  [[ -n "$y" ]] && phone B at "$x" "$y"
+}
 tab Contacts
 page "Blocked contacts" blocked && leave
+if page "Categories" categories; then
+  phone B click 20 "New category" >/dev/null 2>&1
+  sleep 3
+  phone B type "Family"
+  sleep 5
+  phone B return
+  may "B: the new category opens" phone B wait 30 "Rename"
+  across B "$KEY" 40
+  sleep 2
+  picture B 9-category
+  leave
+  leave
+  may "B: its button is above the contacts" phone B wait 20 "Family"
+  picture B 9-Contacts-category
+fi
 # "Add contact" and "New chat" lead to other tabs.
 may "B: Add contact" phone B click 20 "Add contact"
 may "B: it leads to Invite" phone B wait 20 "Join someone"
@@ -210,6 +231,63 @@ if page "Write to us" write; then
   leave
 fi
 page "App log" log && leave
+# On its side: the same pages with little height.
+tab Chats
+phone B turn left
+sleep 5
+picture B 12-sideways-chats
+across B "$KEY" 40
+sleep 4
+picture B 12-sideways-chat
+phone B turn right
+sleep 5
+may "B: upright again, with the chat" phone B wait 30 "Message"
+# The system ended A. A message arrives although nobody has typed the password yet.
+xcrun simctl terminate "$PHONE" "$(id_of A)"
+phone B click 20 "Message" >/dev/null 2>&1
+sleep 2
+phone B type "Are you still there"
+phone B return
+sleep 5
+look A
+launch A 2
+may "A: started again, it asks for the password" phone A wait 120 "Unlock"
+picture A 13-asks
+arrived() {
+  local _
+  for _ in $(seq 1 30); do
+    grep -qE "shown: Message|append line" "$OUT/app-A2.err.log" && return 0
+    sleep 2
+  done
+  echo "not in the log" >&2
+  return 1
+}
+may "A: a message arrives before the password" arrived
+unlock A 2
+may "A: the message is there" phone A wait 60 "Are you still there"
+picture A 13-open
+# B's account is blocked for good, and A is told.
+front B
+phone B click 20 "Back" >/dev/null 2>&1
+tab Settings
+if page "Block a stolen account" block; then
+  phone B click 20 "Password" >/dev/null 2>&1
+  sleep 3
+  phone B type "river lamp"
+  sleep 8
+  lowest "Block a stolen account"
+  may "B: the account is blocked" phone B wait 60 "blocked for good"
+  sleep 10
+  picture B 14-blocked
+  leave
+  front A
+  phone A click 10 "Are you still there" >/dev/null 2>&1
+  may "A: is told in the chat" phone A wait 90 "Do not trust"
+  picture A 14-told
+  front B
+  tab Settings
+fi
+grep -hE "account block|kept|Keychain|device key" "$OUT"/app-*.log | sort | uniq -c | tail -n 20
 # Last, because the account is locked then.
 may "B: button Delete account" reach "Delete account"
 may "B: it asks first, and offers the key" phone B wait 30 "Show private key"
