@@ -186,7 +186,7 @@ impl App {
         let _ = cx.new_next_frame();
     }
 
-    /// The room is about to change its width, and with it the height of every message.
+    /// The room is about to change its width or its language, and with it the height of every message.
     pub(crate) fn keep_chat_while_resizing(&mut self, cx: &mut Cx) {
         if let Some(place) = self.held.take().map(|(place, _)| place) {
             self.keep_place(cx, place);
