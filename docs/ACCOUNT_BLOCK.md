@@ -29,13 +29,26 @@ can't block anybody on its own.
 
 | | |
 | --- | --- |
-| Mailbox | Takes nothing from or for the account (`forbidden`). What the account had waiting for others is erased, except the notices to its contacts. Its wake-up addresses are deleted. |
+| Mailbox | Doesn't let the account in and takes nothing from or for it (`forbidden`). Deletes everything else of it, see below. |
 | Call server | No presence, no sign-in, no calls (403 `account blocked`). Running calls through the bridge end. |
 | Devices with the account | Say so over the chats, and can't write or call. Chats, contacts and the private key stay readable: the key always opens what belongs to its owner. |
-| Contacts | One line in the chat, in their own language. They can't write or call any more, and nothing from the account gets in, also directly between two devices. |
+| Contacts | **Blocked** beside the name in Chats and Contacts, and one line in the chat, in their own language. They can't write or call any more, and nothing from the account gets in, also directly between two devices. |
 
-**What waits for the account** can still be fetched until it expires (30 days). Both holders of the key could read
-it anyway, and the owner would otherwise lose messages.
+**What the servers keep** is the signed text: public key, time, signature. Without it the block would end.
+Everything else of the account is deleted for good, and going back to an earlier server program doesn't bring it
+back:
+
+- messages that wait for the account. Who sent them still has them in their own chat;
+- messages from the account that others haven't fetched, because the thief may have written them. Only the
+  notice to each contact stays until it is fetched or 30 days old. The mailbox knows it by its id and size, so
+  nothing else can be kept that way;
+- the records of delivered messages, from and for the account, its wake-up addresses and its presence.
+
+The block counts from the first moment. The mailbox then deletes in small steps, so that nobody else waits, and looks
+again every 30 seconds, so a restart in between leaves nothing behind.
+
+**Devices keep their chats**, those of the account and those of its contacts. The servers can't reach them, and the
+owner may still need them. Deleting the account in the app removes them from that device.
 
 **A new account** is the way on. **Contacts** in Settings saves the people into a file for it
 ([ACCOUNT_COPY.md](ACCOUNT_COPY.md) § Contacts for a new account). For everybody else it is a new person, and the
@@ -58,8 +71,8 @@ told before it can do it.
 1. **A message from the account**, sent before the block: a normal text with `about` of kind `account_blocked`
    ([GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md)). Its `id` is `{at_ms}.{signature, base64url}`. Versions before
    1.4.0 show the text. Sending them takes at most 30 seconds; then the block follows, told or not.
-2. **From the mailbox.** The app asks every six hours, and after each start, whether somebody of this device is
-   blocked. It sends only how the SHA-256 of each public key begins (`account.find`, 2 characters at first), so the
+2. **From the mailbox.** The app asks every six hours, after each start, and at once about somebody new, whether
+   somebody of this device is blocked. It sends only how the SHA-256 of each public key begins (`account.find`, 2 characters at first), so the
    question doesn't say whom it is about, and compares the answer itself.
 3. **From an answer.** Who writes to a blocked account gets the signed text with the refusal.
 

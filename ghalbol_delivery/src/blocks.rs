@@ -20,8 +20,10 @@ use std::time::{Duration, Instant};
 /// more character. Few enough that one answer stays small.
 const MAX_BLOCKS_PER_START: usize = 20;
 const MAX_STARTS: usize = 256;
-/// Notices to contacts that stay in the mailbox when everything else from the account goes.
-const MAX_KEPT: usize = 20_000;
+/// Messages deleted at once. Others wait for the mailbox meanwhile, and each can be large.
+const DELETED_AT_ONCE: i64 = 50;
+/// A notice to a contact is never larger.
+const MAX_NOTICE_BYTES: i64 = 16 * 1024;
 const MAX_SIGNATURE_HEX: usize = 256;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -106,30 +108,48 @@ impl MailboxStore {
         Ok(self.conn()?.query_row("SELECT COUNT(*) FROM blocked_accounts", [], |r| r.get(0))?)
     }
 
-    /// Save a block. Whoever holds the key may have written what the account has in the mailbox, so
-    /// that goes, except the messages in `keep`. What waits for the account stays until it expires.
-    /// False if the account was blocked before; the first block stays as it is.
-    pub(crate) fn block_account(&self, block: &AccountBlock, keep: &[String]) -> Result<bool> {
-        let mut conn = self.conn()?;
-        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+    /// Save a block. From then on the account gets and sends nothing; [`Self::forget_blocked`]
+    /// deletes what is left of it. False if the account was blocked before; the first block stays.
+    pub(crate) fn block_account(&self, block: &AccountBlock) -> Result<bool> {
         let wire = &block.identity_wire;
-        let new = tx.execute(
+        Ok(self.conn()?.execute(
             "INSERT OR IGNORE INTO blocked_accounts (key_hash, identity_wire, at_ms, signature_hex)
              VALUES (?1, ?2, ?3, ?4)",
             params![key_hash(wire), wire, block.at_ms, block.signature_hex],
-        )? == 1;
-        if new {
-            let keep = serde_json::to_string(keep).map_err(|e| DeliveryError::Internal(e.to_string()))?;
-            tx.execute(
-                "UPDATE pending_messages SET state = 'expired', envelope_blob = NULL, expired_at_ms = ?2
-                 WHERE sender_wire = ?1 AND state = 'queued'
-                   AND message_id NOT IN (SELECT value FROM json_each(?3))",
-                params![wire, Self::now_ms(), keep],
-            )?;
-            tx.execute("DELETE FROM wake_addresses WHERE identity_wire = ?1", [wire])?;
+        )? == 1)
+    }
+
+    /// Delete everything of blocked accounts but the block: messages from and for them, the records
+    /// of delivered ones, wake-up addresses. Only the notices to contacts stay until they are
+    /// fetched, one for each (`notice_id` in the app). Bounded; returns how many messages went, 0
+    /// when nothing is left. Runs again and again, so a restart in between leaves nothing behind.
+    pub(crate) fn forget_blocked(&self) -> Result<usize> {
+        let conn = self.conn()?;
+        conn.prepare_cached(
+            "DELETE FROM wake_addresses WHERE identity_wire IN (SELECT identity_wire FROM blocked_accounts)",
+        )?
+        .execute([])?;
+        let mut stmt = conn.prepare_cached(
+            "DELETE FROM pending_messages WHERE rowid IN (
+                SELECT m.rowid FROM blocked_accounts b CROSS JOIN pending_messages m
+                    ON m.recipient_wire = b.identity_wire
+                UNION ALL
+                SELECT m.rowid FROM blocked_accounts b CROSS JOIN pending_messages m
+                    ON m.sender_wire = b.identity_wire
+                    WHERE NOT (m.state = 'queued' AND m.size_bytes <= ?2
+                               AND m.message_id = 'blocked-' || substr(m.recipient_wire, -24))
+                LIMIT ?1
+             )",
+        )?;
+        Ok(stmt.execute([DELETED_AT_ONCE, MAX_NOTICE_BYTES])?)
+    }
+
+    /// [`Self::forget_blocked`] until nothing is left. Others get their turn in between.
+    pub(crate) fn forget_all_blocked(&self) -> Result<()> {
+        while self.forget_blocked()? > 0 {
+            std::thread::sleep(Duration::from_millis(5));
         }
-        tx.commit()?;
-        Ok(new)
+        Ok(())
     }
 
     fn blocks_starting(&self, start: &str) -> Result<Vec<AccountBlock>> {
@@ -164,25 +184,6 @@ pub(crate) fn find(store: &MailboxStore, frame: &Value) -> Result<Value> {
         }
     }
     Ok(json!({ "type": "account.find.ok", "blocks": blocks, "more": more }))
-}
-
-/// The messages that the blocking app wants to stay.
-pub(crate) fn kept(frame: &Value) -> Result<Vec<String>> {
-    let Some(list) = frame.get("keep") else {
-        return Ok(Vec::new());
-    };
-    let list = list
-        .as_array()
-        .filter(|l| l.len() <= MAX_KEPT)
-        .ok_or_else(|| DeliveryError::BadRequest("keep must be a list".into()))?;
-    list.iter()
-        .map(|id| {
-            id.as_str()
-                .filter(|id| id.len() <= 128)
-                .map(str::to_string)
-                .ok_or_else(|| DeliveryError::BadRequest("keep must be a list of message ids".into()))
-        })
-        .collect()
 }
 
 /// New blocks from one internet address. Anyone can make accounts and block them, which harms
@@ -246,22 +247,50 @@ mod tests {
     }
 
     #[test]
-    fn a_block_ends_sending_and_keeps_what_waits_for_the_account() {
+    fn a_block_deletes_everything_of_the_account_and_nothing_of_others() {
         let store = store();
-        send(&store, "stolen", "friend", "scam").unwrap();
-        send(&store, "stolen", "friend", "notice").unwrap();
-        send(&store, "friend", "stolen", "waiting").unwrap();
+        let friend = format!("ed25519:{}", "ab".repeat(32));
+        let notice = format!("blocked-{}", &friend[friend.len() - 24..]);
+        for n in 0..120 {
+            send(&store, "stolen", "other", &format!("scam{n}")).unwrap();
+            send(&store, "friend", "stolen", &format!("waiting{n}")).unwrap();
+        }
+        send(&store, "stolen", &friend, &notice).unwrap();
+        send(&store, "stolen", &friend, "blocked-somebody").unwrap();
+        send(&store, "stolen", "other", "done").unwrap();
+        store.ack_deliver("other", "done", "stolen").unwrap();
+        send(&store, "friend", "stolen", "fetched").unwrap();
+        store.ack_deliver("stolen", "fetched", "friend").unwrap();
+        send(&store, "friend", "other", "theirs").unwrap();
+        send(&store, "friend", "other", "theirs-done").unwrap();
+        store.ack_deliver("other", "theirs-done", "friend").unwrap();
         store.keep_wake_address("stolen", "phone").unwrap();
+        store.keep_wake_address("friend", "another").unwrap();
 
-        assert!(store.block_account(&block("stolen"), &["notice".into()]).unwrap());
-        assert!(!store.block_account(&block("stolen"), &[]).unwrap(), "only the first one counts");
-
-        let waits = |who: &str| -> Vec<String> {
-            store.pending_for_recipient(who).unwrap().into_iter().map(|(_, id, _)| id).collect()
+        store.forget_all_blocked().unwrap();
+        let rows = || -> Vec<(String, String)> {
+            let conn = store.conn().unwrap();
+            let mut all = conn.prepare("SELECT sender_wire, message_id FROM pending_messages ORDER BY 1, 2").unwrap();
+            all.query_map([], |r| Ok((r.get(0)?, r.get(1)?))).unwrap().map(|r| r.unwrap()).collect()
         };
-        assert_eq!(waits("friend"), ["notice"]);
-        assert_eq!(waits("stolen"), ["waiting"]);
+        assert_eq!(rows().len(), 246, "nobody is blocked");
+
+        assert!(store.block_account(&block("stolen")).unwrap());
+        assert!(!store.block_account(&block("stolen")).unwrap(), "only the first one counts");
+        assert_eq!(store.forget_blocked().unwrap(), 50, "others don't wait for all of it");
+        // The rest after a restart, as the sweeper does it.
+        store.forget_all_blocked().unwrap();
+        let row = |from: &str, id: &str| (from.to_string(), id.to_string());
+        let others = [row("friend", "theirs"), row("friend", "theirs-done")];
+        assert_eq!(rows(), [&others[..], &[row("stolen", &notice)]].concat());
         assert!(store.wake_addresses("stolen").unwrap().is_empty());
+        assert_eq!(store.wake_addresses("friend").unwrap(), ["another"]);
+
+        // Fetched, the notice goes as well.
+        store.ack_deliver(&friend, &notice, "stolen").unwrap();
+        store.forget_all_blocked().unwrap();
+        assert_eq!(rows(), others);
+
         for (from, to) in [("stolen", "friend"), ("friend", "stolen")] {
             assert!(matches!(send(&store, from, to, "later"), Err(DeliveryError::AccountBlocked(_))));
         }
@@ -272,7 +301,7 @@ mod tests {
     fn a_question_says_only_how_a_hash_begins() {
         let store = store();
         for n in 0..30 {
-            store.block_account(&block(&format!("account{n}")), &[]).unwrap();
+            store.block_account(&block(&format!("account{n}"))).unwrap();
         }
         let hash = key_hash("account7");
         let ask = |start: &str| find(&store, &json!({ "starts": [start] })).unwrap();

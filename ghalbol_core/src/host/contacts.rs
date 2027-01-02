@@ -401,7 +401,8 @@ fn roster_entry(app_namespace: &str, c: SavedContact) -> RosterEntry {
         unread: c.unread_count,
         is_known: c.is_known,
         is_blocked: c.is_blocked,
-        availability: c.availability_status.unwrap_or_default(),
+        // Whoever blocked the account isn't there any more, whatever they said last.
+        availability: c.availability_status.filter(|_| !account_blocked).unwrap_or_default(),
         hide_address: c.hide_address,
         your_turn: c.your_turn && !account_blocked,
         muted,

@@ -44,6 +44,22 @@ pub(crate) fn roster_initial(row: &RosterEntry) -> String {
     call_avatar_initial(&row.title)
 }
 
+/// What stands beside somebody in a list, if they aren't like the others.
+pub(crate) fn chat_mark(row: &RosterEntry) -> String {
+    match row {
+        // Nothing reaches them any more, whoever they are.
+        r if r.account_blocked => i18n::tr("msg_blocked"),
+        r if !r.is_known => i18n::tr("unknown"),
+        _ => String::new(),
+    }
+}
+
+/// The name with that mark, where a row has only one text. Strangers are not in such rows, or
+/// not marked there.
+pub(crate) fn marked_title(row: &RosterEntry) -> String {
+    if row.account_blocked { format!("{} · {}", row.title, i18n::tr("msg_blocked")) } else { row.title.clone() }
+}
+
 pub(crate) fn call_avatar_initial(title: &str) -> String {
     let title = title.trim();
     // `short_key` titles look like `0279be66…1798` — do not use a hex digit as the avatar.
@@ -866,6 +882,17 @@ pub(crate) mod bubble_tests {
         assert!(!super::keep_painted_transcript(0, true, 3));
         assert!(!super::keep_painted_transcript(2, false, 3));
         assert!(!super::keep_painted_transcript(0, false, 0));
+    }
+
+    #[test]
+    fn a_blocked_account_is_marked_wherever_it_stands() {
+        use crate::chat_helpers::{chat_mark, marked_title};
+        let mut row = contact();
+        row.title = "Asha".into();
+        assert_eq!((chat_mark(&row), marked_title(&row)), (String::new(), "Asha".into()));
+        row.account_blocked = true;
+        assert!(!chat_mark(&row).is_empty());
+        assert!(marked_title(&row).starts_with("Asha · "));
     }
 
     #[test]

@@ -213,6 +213,9 @@ async fn whoever_has_the_key_blocks_the_account_for_good() {
     hear(&mut read, "account.block.ok").await;
     // A device that is online learns of it at once.
     assert_eq!(hear(&mut online_read, "account.blocked").await["block"]["at_ms"], 7);
+    // And its connection ends.
+    let end = tokio::time::timeout(std::time::Duration::from_secs(10), online_read.next()).await;
+    assert!(matches!(end.expect("an end"), Some(Ok(tokio_tungstenite::tungstenite::Message::Close(_))) | None));
     say(&mut write, signed(&stolen)).await;
     hear(&mut read, "account.block.ok").await;
 
@@ -237,15 +240,20 @@ async fn whoever_has_the_key_blocks_the_account_for_good() {
     assert_eq!(found["blocks"].as_array().unwrap().len(), 1);
     assert_ne!(friend_wire, wire);
 
-    // It can still sign in and collect what waits, and is told.
+    // It can't sign in any more, and is told why. Nobody without the key learns anything by trying.
     let (ws, _) = connect_async(&ws_url).await.unwrap();
     let (mut write, mut read) = ws.split();
-    say(&mut write, json!({ "type": "session.open", "identity_wire": wire })).await;
-    let nonce = parse_nonce(hear(&mut read, "session.challenge").await["nonce_hex"].as_str().unwrap());
-    let signature = sign_delivery_challenge(&stolen, session_challenge_bytes(&nonce, &wire).as_ref().unwrap()).unwrap();
-    say(&mut write, json!({
-        "type": "session.auth", "identity_wire": wire, "nonce_hex": hex::encode(nonce),
-        "signature_hex": hex::encode(signature),
-    })).await;
-    assert_eq!(hear(&mut read, "session.ready").await["blocked"]["at_ms"], 7);
+    for (by, told) in [(&friend, false), (&stolen, true)] {
+        say(&mut write, json!({ "type": "session.open", "identity_wire": wire })).await;
+        let nonce = parse_nonce(hear(&mut read, "session.challenge").await["nonce_hex"].as_str().unwrap());
+        let signature = sign_delivery_challenge(by, session_challenge_bytes(&nonce, &wire).as_ref().unwrap()).unwrap();
+        say(&mut write, json!({
+            "type": "session.auth", "identity_wire": wire, "nonce_hex": hex::encode(nonce),
+            "signature_hex": hex::encode(signature),
+        })).await;
+        let refused = hear(&mut read, "error").await;
+        assert_eq!(refused["block"]["at_ms"] == 7, told, "{refused}");
+    }
+    say(&mut write, json!({ "type": "quota.status" })).await;
+    assert_eq!(hear(&mut read, "error").await["code"], "unauthorized");
 }

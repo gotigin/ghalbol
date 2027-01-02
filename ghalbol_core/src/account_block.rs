@@ -161,6 +161,11 @@ pub fn own_block(app_namespace: &str) -> Option<OwnBlock> {
     own(app_namespace).map(|own| OwnBlock { at_ms: own.statement.at_ms, confirmed: own.mailbox && own.calls })
 }
 
+/// The mailbox has the block of the open account, so it doesn't let this device in any more.
+pub(crate) fn mailbox_is_closed() -> bool {
+    crate::dm_event_handler::active_app_namespace().and_then(|ns| own(&ns)).is_some_and(|own| own.mailbox)
+}
+
 /// For the parts that only run with an open account.
 pub(crate) fn is_own_blocked() -> bool {
     crate::dm_event_handler::active_app_namespace().is_some_and(|ns| own(&ns).is_some())
@@ -226,8 +231,9 @@ fn note_person(ns: &str, me: &str, statement: Statement) -> Result<(), String> {
 }
 
 /// The same for the message from the account and for the line that an app writes itself, so that
-/// there is one. It says nothing in the mailbox.
-fn notice_id(recipient_wire: &str) -> String {
+/// there is one. It says nothing in the mailbox, which keeps only this one message of a blocked
+/// account for each contact (`forget_blocked` there).
+pub(crate) fn notice_id(recipient_wire: &str) -> String {
     format!("blocked-{}", &recipient_wire[recipient_wire.len().saturating_sub(24)..])
 }
 
@@ -271,7 +277,7 @@ static BUSY: AtomicBool = AtomicBool::new(false);
 static TRIED: Mutex<Option<Instant>> = Mutex::new(None);
 const AGAIN_AFTER: Duration = Duration::from_secs(60);
 
-/// The mailbox connection is open: what was not confirmed yet goes out again.
+/// What a server has not confirmed yet goes out again.
 pub(crate) fn upkeep() {
     let due = lock(&TRIED).is_none_or(|at| at.elapsed() >= AGAIN_AFTER);
     let open = || {
@@ -363,31 +369,47 @@ const LOOK_EVERY: Duration = Duration::from_secs(6 * 3600);
 pub(crate) struct Look {
     hashes: Vec<String>,
     whose: String,
+    version: u64,
 }
 
-static LOOKED: Mutex<Option<(String, Instant)>> = Mutex::new(None);
+struct Looked {
+    look: Look,
+    at: Instant,
+}
+
+static LOOKED: Mutex<Option<Looked>> = Mutex::new(None);
 
 impl Look {
     pub(crate) fn due(ident: &DecryptedIdentity) -> Option<Self> {
         let whose = ident.identity_wire();
-        if lock(&LOOKED).as_ref().is_some_and(|(of, at)| *of == whose && at.elapsed() < LOOK_EVERY) {
+        let version = crate::contacts_v1::contacts_change_version();
+        let mut looked = lock(&LOOKED);
+        let mut fresh = looked.as_mut().filter(|l| l.look.whose == whose && l.at.elapsed() < LOOK_EVERY);
+        if fresh.as_ref().is_some_and(|l| l.look.version == version) {
             return None;
         }
         let ns = crate::dm_event_handler::active_app_namespace()?;
         let people = crate::contacts_v1::list_contacts(&ns).ok()?;
-        let hashes = people
+        let hashes: Vec<String> = people
             .iter()
             .filter_map(|c| normalize_contact_identity_wire(&c.public_key_hex).ok())
             .filter(|wire| blocked_since(&ns, wire).is_none())
             .map(|wire| hex::encode(Sha256::digest(wire.as_bytes())))
             .collect();
-        Some(Self { hashes, whose })
+        // Somebody new is looked up at once, before anything is written to them.
+        if let Some(l) = &mut fresh
+            && hashes.iter().all(|h| l.look.hashes.contains(h))
+        {
+            l.look.version = version;
+            return None;
+        }
+        Some(Self { hashes, whose, version })
     }
 
     #[cfg(test)]
     pub(crate) fn about(wires: &[String]) -> Self {
         let hash = |w: &String| hex::encode(Sha256::digest(normalize_contact_identity_wire(w).unwrap().as_bytes()));
-        Self { hashes: wires.iter().map(hash).collect(), whose: String::new() }
+        Self { hashes: wires.iter().map(hash).collect(), whose: String::new(), version: 0 }
     }
 
     /// The first `len` characters of each hash that begins with one of `of`, or of all.
@@ -404,7 +426,7 @@ impl Look {
     }
 
     pub(crate) fn done(self) {
-        *lock(&LOOKED) = Some((self.whose, Instant::now()));
+        *lock(&LOOKED) = Some(Looked { look: self, at: Instant::now() });
     }
 }
 
@@ -443,7 +465,7 @@ mod tests {
 
     #[test]
     fn the_mailbox_hears_only_how_hashes_begin() {
-        let look = Look { hashes: vec!["ab12".into(), "ab34".into(), "cd56".into()], whose: String::new() };
+        let look = Look { hashes: vec!["ab12".into(), "ab34".into(), "cd56".into()], whose: String::new(), version: 0 };
         assert_eq!(look.starts(2, None), ["ab", "cd"]);
         assert_eq!(look.starts(3, Some(&["ab".into()])), ["ab1", "ab3"]);
     }

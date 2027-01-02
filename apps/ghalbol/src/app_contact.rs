@@ -171,7 +171,10 @@ impl App {
         let rows: Vec<_> = people
             .into_iter()
             .filter(|r| chosen.is_none_or(|id| r.categories.contains(&id)))
-            .map(|r| (r.title, r.public_key_hex))
+            .map(|r| {
+                let mark = chat_mark(&r);
+                [r.title, r.public_key_hex, mark]
+            })
             .collect();
         let now = ([title, i18n::tr("none")], rows);
         if self.contact_rows.as_ref() == Some(&now) {
@@ -183,9 +186,9 @@ impl App {
             ui.contacts_title_lbl.set_text(#(now.0[0].clone()))
             true
         });
-        for (name, pk) in now.1.iter().take(self.lists.contacts.of(now.1.len())) {
+        for [name, pk, mark] in now.1.iter().take(self.lists.contacts.of(now.1.len())) {
             script_eval!(cx, {
-                mod.state.contacts.push({ name: #(name.clone()) pk: #(pk.clone()) })
+                mod.state.contacts.push({ name: #(name.clone()) pk: #(pk.clone()) mark: #(mark.clone()) })
                 true
             });
         }
