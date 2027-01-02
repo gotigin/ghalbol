@@ -13,7 +13,7 @@ pub(crate) const PAGE: &str = "account_block";
 
 impl App {
     /// The words of an account that is blocked; `None` for any other.
-    fn own_block_text(&self) -> Option<String> {
+    pub(crate) fn own_block_text(&self) -> Option<String> {
         let block = host::own_account_block(&self.namespace)?;
         let mut lines = vec![i18n::tr("msg_account_blocked")];
         if !block.confirmed {

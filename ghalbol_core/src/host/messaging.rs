@@ -229,6 +229,10 @@ pub fn take_delivery_quota_warning() -> Option<String> {
 
 /// Short line for chat chrome while the mailbox cannot be reached, with the likely reason.
 pub fn delivery_offline_hint() -> Option<String> {
+    // Nobody tries any more; the app says instead that the account is blocked.
+    if crate::account_block::mailbox_is_closed() {
+        return None;
+    }
     let status = crate::delivery_runtime::delivery_connection_status();
     let url = status.get("delivery_url").and_then(|v| v.as_str()).unwrap_or("").trim();
     if url.is_empty() || status.get("connected").and_then(|v| v.as_bool()) == Some(true) {

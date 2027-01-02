@@ -1,10 +1,10 @@
 # Coordination server (`ghalbol_coord`)
 
-Signed peer **presence**, **endpoint lookup**, and a co-located **WAN call byte bridge**. No message bodies, transcripts, or DM mailboxes.
+The **WAN call byte bridge** and the sign-in for it. No message bodies, transcripts, or DM mailboxes. It also has an address book (`/v1/register`, `/v1/heartbeat`, `/v1/peers/…`) from before the bridge: no published version of the app registers an address, and the app no longer asks for one.
 
 | Server | Role | Product path |
 |------|------|----------------|
-| **coord** | Who is online, dialable public TCP (when any), pair outbound WSS for calls | This doc |
+| **coord** | Who waits for calls, pair outbound WSS for calls | This doc |
 | **delivery** | Mailbox for encrypted messages until they are delivered | [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) |
 
 The Makepad app (`ghalbol_app`) calls **`ghalbol_core::host`** in-process. After unlock, **`host::start_network`** starts native connect (calls) and delivery (text); **`coord_runtime`** talks to coord over HTTPS. **Text** always uses the delivery server when configured; **voice/video calls** use native connect (LAN or coord bridge). See [DESIGN.md](DESIGN.md), [AGENTS.md](../AGENTS.md), and [TRANSPORT.md](TRANSPORT.md).
@@ -18,7 +18,7 @@ The Makepad app (`ghalbol_app`) calls **`ghalbol_core::host`** in-process. After
                     │  GET  /v1/peers/{identity}          │
                     │  WSS  /v1/bridge/connect (calls)    │
                     └──────────────▲──────────────────────┘
-           register / lookup      │        bridge request + WSS
+        session / open question   │        bridge request + WSS
                                   │
               ┌───────────────────┴───────────────────┐
               │ ghalbol_core (coord_runtime,       │
@@ -47,30 +47,19 @@ JSON array or comma-separated list; no hardcoded URLs in the app binary. `apps/g
 
 **Which address:** where DNS gives IPv6 and IPv4, the app tries IPv6 first and IPv4 a quarter of a second later, uses the one that answers first, and keeps to it for a minute (`coord_dial::server_addrs`, for coord, bridge and mailbox server). Some networks hand out IPv6 addresses but carry nothing over them; waiting for that on each request made a call take 20 seconds to ring.
 
-**Multi-server policy:** register and heartbeat on **every** URL in the list. **Lookup** (`GET /v1/peers/…`) tries servers **in order** and stops on the first success for that dial attempt; after a disconnect, repeat from the first server.
+**Multi-server policy:** the app signs in and asks for calls at the **first** URL in the list.
 
 Broader connectivity rules: [TRANSPORT.md](TRANSPORT.md) § Connectivity lifecycle.
 
-### Register and heartbeat (`coord_runtime.rs`)
+### What the app asks for
 
-**Goal:** stay present on coord with a **correct** row — steady, not spam. **The app no longer publishes its address** (see [TRANSPORT.md](TRANSPORT.md#who-may-see-this-devices-address)), so it has no endpoints and skips registration; rows come from older apps, and the table below applies only when there are endpoints. **`coord_registered`** in logs means a recent successful register or heartbeat on at least one configured server.
+While nobody calls, an app keeps one question open (`GET /v1/bridge/pending?wait=…`), renewed about every 25 seconds, whatever the number of contacts. Keep it that way: what one app asks once a second, thousands of apps ask thousands of times a second.
 
-| Trigger | Action |
-|---------|--------|
-| Publishable **public TCP** endpoint set **changed** | Full `POST /v1/register` on **all** coord URLs (`schedule_register_presence_force`) |
-| Last register **failed** or never succeeded | Retry register (min gap **2 s**) |
-| **Network handover** (endpoints invalidated) | Re-register when a new publishable set is known |
-| **Presence stale** — no successful heartbeat in **~70 s** (`PRESENCE_STALE_MS`; server TTL **90 s**) | Force re-register |
-| **`host::start_network`** | Register when listen endpoints are known; do not trust a prior process |
-| Endpoints **unchanged** and recently registered | **Throttle** full register (min gap **10 s** when registered); **`POST /v1/heartbeat` every 25 s** |
-
-Implementation: `should_throttle_register`, `spawn_register_presence_inner`, `coord_register_tick` in `ghalbol_core/src/coord_runtime.rs`.
-
-**CGNAT / mobile-only peers** often have **no** public routable IPv4 to post. They still place **WAN calls** via `POST /v1/bridge/*` + WSS; **text** uses delivery only.
+Versions up to 1.3.0 also ask for the addresses of contacts (`GET /v1/peers/…`). No published version registers one, so the answer is always 404, and [`nginx-coord.conf`](../ghalbol_coord/deploy/nginx-coord.conf) gives it without asking the call server.
 
 ---
 
-## Presence model
+## Address book (unused by the app)
 
 | Source | Stored in SQLite | Removed |
 |--------|------------------|---------|
@@ -191,7 +180,7 @@ allowance, and the last one begins when both ways together have used it up:
 | Session max duration | 4 h | `GHALBOL_BRIDGE_MAX_SECS` |
 | Unpaired pending TTL | 90 s | `GHALBOL_BRIDGE_PENDING_SECS` |
 | Max relayed bytes | unlimited (`0`) | `GHALBOL_BRIDGE_MAX_BYTES` |
-| Max concurrent bridges per identity | 4 | `GHALBOL_BRIDGE_MAX_PER_PEER` |
+| Max concurrent bridges per identity | 4 (8 on the live server) | `GHALBOL_BRIDGE_MAX_PER_PEER` |
 | Idle timeout | 120 s | `GHALBOL_BRIDGE_IDLE_SECS` |
 | Unpaired pre-pair buffer | 256 KiB / 64 frames | fixed |
 | WebSocket message | 8 MiB | fixed |
@@ -283,7 +272,7 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 | GET | `/health` | — | `ok`, `service`, `database`, `bridge` |
 | POST | `/v1/register/challenge` | `{ "public_key_hex" }` | Nonce for register signature |
 | POST | `/v1/register` | `public_key_hex`, `nonce_hex`, `signature_hex`, `endpoints[]`, optional `ipv4` / `ipv6` / `transport_capabilities` | Upsert presence |
-| POST | `/v1/blocks` | `identity_wire`, `at_ms`, `signature_hex` | [Blocks the account for good](ACCOUNT_BLOCK.md); no session. Afterwards **403** `account blocked` for it everywhere, and for calls to it. At most 10 new ones an hour from one address (**429**) |
+| POST | `/v1/blocks` | `identity_wire`, `at_ms`, `signature_hex` | [Blocks the account for good](ACCOUNT_BLOCK.md); no session. Afterwards **403** `account blocked` for it everywhere, and for calls to it. |
 | POST | `/v1/session/challenge` | `{ "identity_wire" }` | Nonce for signing in |
 | POST | `/v1/session` | `identity_wire`, `nonce_hex`, `signature_hex` | Sign in; returns `token`, `expires_in_secs` |
 | POST | `/v1/heartbeat` | `{ "public_key_hex" }` + session | Refresh own `last_heartbeat` |
@@ -347,9 +336,7 @@ Deploy walkthrough: [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/REA
 | Pattern | Likely cause | Action |
 |---------|--------------|--------|
 | `GET /v1/bridge/connect` **400**, client logs missing `upgrade` | nginx not forwarding WebSocket | Add `Upgrade` / `Connection` on `/v1/bridge/connect` (`nginx-coord.conf`) |
-| `GET /v1/peers/…` **404** | Never registered, TTL expired, or wrong coord URL in app | Check register/heartbeat logs; verify `GHALBOL_COORD_URLS`; `curl /health` |
-| Register **400** on `endpoints` | LAN/CGNAT host posted as public TCP | Expected on mobile-only; use bridge for calls, delivery for text |
-| Heartbeat **404** / “peer not on coord” | Row expired or DB wiped | Client forces re-register; check server uptime and TTL |
+| `GET /v1/peers/…` **404** | An app up to 1.3.0 asks for a contact's address | Nothing: that is the normal answer |
 | Bridge **400** “bad token” / “unknown bridge” | Expired pending, wrong token side, or second leg too slow | Retry `bridge/request`; check `GHALBOL_BRIDGE_PENDING_SECS` |
 | Bridge **400** “bridge limit per identity” | Too many concurrent/pending bridges | Wait for idle close or hang up other calls |
 

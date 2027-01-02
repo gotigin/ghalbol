@@ -7,57 +7,25 @@ use crate::auth::{decode_signature_hex, verify_identity_message};
 use crate::error::{ApiResult, ServerError};
 use crate::identity::{check_identity_param_len, normalize_identity_wire};
 use crate::json_extract::ApiJson;
-use crate::limits::KeyedRateLimit;
 use crate::routes::RouteState;
 use axum::extract::State;
-use axum::http::HeaderMap;
 use rusqlite::{Connection, params};
 use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
-use std::net::IpAddr;
-use std::sync::{Arc, RwLock};
-use std::time::Duration;
-
-/// New blocks from one internet address. Anyone can make accounts and block them, which harms
-/// nobody but would fill the list.
-const BLOCKS_PER_ADDRESS: u32 = 10;
-const BLOCKS_WINDOW: Duration = Duration::from_secs(3600);
-
-pub fn block_limiter() -> KeyedRateLimit {
-    KeyedRateLimit::new(BLOCKS_PER_ADDRESS, BLOCKS_WINDOW, 50_000)
-}
+use std::sync::Arc;
 
 /// What the account's key signs.
 pub fn account_block_bytes(at_ms: i64, identity_wire: &str) -> Vec<u8> {
     format!("ghalbol:account-block:v1\n{at_ms}\n{}", identity_wire.trim().to_ascii_lowercase()).into_bytes()
 }
 
-/// The blocked accounts, kept in memory because every request asks.
-#[derive(Default)]
-pub struct Blocks(RwLock<HashSet<String>>);
-
-impl Blocks {
-    pub(crate) fn load(conn: &Connection) -> Result<Self, ServerError> {
-        let mut stmt = conn.prepare("SELECT identity_wire FROM blocked_accounts")?;
-        let all = stmt.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
-        Ok(Self(RwLock::new(all)))
+/// Fails for a blocked account. Every request asks; the database answers by its primary key, so
+/// that the list may grow.
+pub(crate) fn refuse(conn: &Connection, wire: &str) -> ApiResult<()> {
+    let mut stmt = conn.prepare_cached("SELECT 1 FROM blocked_accounts WHERE identity_wire = ?1")?;
+    if stmt.exists([wire])? {
+        return Err(ServerError::Forbidden("account blocked".into()));
     }
-
-    pub fn contains(&self, wire: &str) -> bool {
-        self.0.read().unwrap_or_else(|e| e.into_inner()).contains(wire)
-    }
-
-    /// Fails for a blocked account.
-    pub(crate) fn refuse(&self, wire: &str) -> ApiResult<()> {
-        if self.contains(wire) {
-            return Err(ServerError::Forbidden("account blocked".into()));
-        }
-        Ok(())
-    }
-
-    fn add(&self, wire: String) {
-        self.0.write().unwrap_or_else(|e| e.into_inner()).insert(wire);
-    }
+    Ok(())
 }
 
 pub(crate) fn create_table(conn: &Connection) -> Result<(), ServerError> {
@@ -83,15 +51,6 @@ pub(crate) fn save(conn: &mut Connection, wire: &str, at_ms: i64, signature_hex:
     Ok(())
 }
 
-/// Whose budget a request counts for. nginx names the address; one household has a whole IPv6 /64.
-fn caller_address(headers: &HeaderMap) -> String {
-    let raw = headers.get("x-real-ip").and_then(|v| v.to_str().ok()).unwrap_or("").trim();
-    match raw.parse() {
-        Ok(IpAddr::V6(ip)) if ip.to_ipv4_mapped().is_none() => format!("{:x?}", &ip.segments()[..4]),
-        _ => raw.to_string(),
-    }
-}
-
 #[derive(Deserialize)]
 pub struct BlockRequest {
     identity_wire: String,
@@ -106,44 +65,23 @@ pub struct BlockResponse {
 
 pub async fn post_block(
     State(state): State<Arc<RouteState>>,
-    headers: HeaderMap,
     ApiJson(req): ApiJson<BlockRequest>,
 ) -> ApiResult<axum::Json<BlockResponse>> {
     check_identity_param_len(req.identity_wire.trim())?;
     let wire = normalize_identity_wire(&req.identity_wire)?;
-    if state.app.blocks.contains(&wire) {
-        return Ok(axum::Json(BlockResponse { ok: true }));
-    }
     let signature = decode_signature_hex(&req.signature_hex)?;
     verify_identity_message(&wire, &account_block_bytes(req.at_ms, &wire), &signature)?;
-    if !state.block_limits.lock().await.allow(&caller_address(&headers)) {
-        return Err(ServerError::RateLimited("too many blocks from this address".into()));
+    match state.app.presence.refuse_blocked(&wire) {
+        Err(ServerError::Forbidden(_)) => return Ok(axum::Json(BlockResponse { ok: true })),
+        other => other?,
     }
     let store = Arc::clone(&state.app.presence);
     let (saved, signature_hex) = (wire.clone(), hex::encode(signature));
     tokio::task::spawn_blocking(move || store.save_block(&saved, req.at_ms, &signature_hex))
         .await
         .map_err(|_| ServerError::Internal("internal error".into()))??;
-    state.app.blocks.add(wire.clone());
     // After the list, so that no new call slips in behind it.
     state.app.bridge.end_all_of(&wire).await;
     tracing::info!("an account was blocked by its holder");
     Ok(axum::Json(BlockResponse { ok: true }))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn one_household_has_one_budget() {
-        let of = |ip: &str| {
-            let mut headers = HeaderMap::new();
-            headers.insert("x-real-ip", ip.parse().unwrap());
-            caller_address(&headers)
-        };
-        assert_eq!(of("2001:db8:1:2::1"), of("2001:db8:1:2:ffff::9"));
-        assert_ne!(of("2001:db8:1:2::1"), of("2001:db8:1:3::1"));
-        assert_ne!(of("203.0.113.1"), of("203.0.113.2"));
-    }
 }

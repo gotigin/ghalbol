@@ -129,24 +129,26 @@ impl App {
     /// The rows of the ⋮ menu that are only for a contact: rename, share, remove, and "Hide my address".
     /// "Add" is only for the others.
     /// People outside the contacts never see the address, so there is nothing to switch for them.
-    /// Where nothing would arrive there is no call, and nobody to ask for old messages.
+    /// Where nothing would arrive there is no call, nobody to ask for old messages and nothing to mute or hide.
     pub(crate) fn sync_contact_rows(&mut self, cx: &mut Cx) {
         let contact = self.roster_entry_of(&self.open_peer).filter(|r| r.is_known);
         for id in [
             ids!(menu_rename_button),
             ids!(menu_remove_button),
-            ids!(menu_share_button),
             ids!(menu_categories_button),
-            ids!(menu_hide_address),
-            ids!(menu_mute_button),
         ] {
             self.ui.widget(cx, id).set_visible(cx, contact.is_some());
         }
+        // A stolen account is nobody to recommend.
+        let share = contact.as_ref().is_some_and(|c| !c.account_blocked);
+        self.ui.widget(cx, ids!(menu_share_button)).set_visible(cx, share);
         let reached = !self.writes_to_nobody();
+        for id in [ids!(menu_old_button), ids!(menu_hide_address), ids!(menu_mute_button)] {
+            self.ui.widget(cx, id).set_visible(cx, reached && contact.is_some());
+        }
         for id in [ids!(menu_call_button), ids!(menu_video_button)] {
             self.ui.widget(cx, id).set_visible(cx, reached);
         }
-        self.ui.widget(cx, ids!(menu_old_button)).set_visible(cx, reached && contact.is_some());
         let live = contact.as_ref().is_some_and(|c| reached && !c.is_blocked)
             && host::live_view(&self.open_peer).standing == host::LiveStanding::Off;
         self.ui.widget(cx, ids!(menu_live_button)).set_visible(cx, live);
@@ -176,7 +178,10 @@ impl App {
         let rows: Vec<_> = people
             .into_iter()
             .filter(|r| chosen.is_none_or(|id| r.categories.contains(&id)))
-            .map(|r| (r.title, r.public_key_hex))
+            .map(|r| {
+                let mark = chat_mark(&r);
+                [r.title, r.public_key_hex, mark]
+            })
             .collect();
         let now = ([title, i18n::tr("none")], rows);
         if self.contact_rows.as_ref() == Some(&now) {
@@ -188,9 +193,9 @@ impl App {
             ui.contacts_title_lbl.set_text(#(now.0[0].clone()))
             true
         });
-        for (name, pk) in now.1.iter().take(self.lists.contacts.of(now.1.len())) {
+        for [name, pk, mark] in now.1.iter().take(self.lists.contacts.of(now.1.len())) {
             script_eval!(cx, {
-                mod.state.contacts.push({ name: #(name.clone()) pk: #(pk.clone()) })
+                mod.state.contacts.push({ name: #(name.clone()) pk: #(pk.clone()) mark: #(mark.clone()) })
                 true
             });
         }

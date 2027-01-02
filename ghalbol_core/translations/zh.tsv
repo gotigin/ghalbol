@@ -98,7 +98,7 @@ locked_hint	输入密码以显示聊天。网络仍保持连接。
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	还没有聊天
-no_chats_body	扫描二维码或粘贴邀请，即可开始 1:1 聊天。
+no_chats_body	扫描二维码或粘贴邀请，即可开始聊天。
 no_matches	没有匹配结果
 try_different_search	请换个关键词搜索。
 select_a_chat	选择一个聊天

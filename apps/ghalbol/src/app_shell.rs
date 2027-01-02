@@ -1180,7 +1180,7 @@ impl App {
         self.empty_sheet_fields(cx);
     }
 
-    fn empty_sheet_fields(&mut self, cx: &mut Cx) {
+    pub(crate) fn empty_sheet_fields(&mut self, cx: &mut Cx) {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
@@ -1682,6 +1682,10 @@ impl App {
     pub(crate) fn start_sheet_page(&mut self, cx: &mut Cx, page: &str) {
         if self.page != page {
             self.ui.view(cx, ids!(sheet_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+            // Words marked on the last page would mark words of this one.
+            for text in [ids!(sheet_title), ids!(sheet_body)] {
+                self.ui.text_input(cx, text).set_selection(cx, Default::default());
+            }
             self.lists.people = Default::default();
             // They share their fields too: "Paste invitation link" must not open with the own link
             // that "Show QR invitation" left there.
@@ -1904,7 +1908,7 @@ impl App {
             "delivery" => {
                 // The number of waiting messages comes a moment later: `take_job_results`.
                 crate::bg_jobs::start_delivery_state(self.namespace.clone());
-                let body = delivery_text(host::delivery_connected(), None);
+                let body = self.own_block_text().unwrap_or_else(|| delivery_text(host::delivery_connected(), None));
                 self.show_sheet(cx, page, &i18n::tr("delivery_short"), body, &i18n::tr("refresh"));
             }
             "log" => {

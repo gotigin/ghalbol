@@ -98,7 +98,7 @@ locked_hint	Saisissez votre mot de passe pour afficher les discussions. Le rése
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Aucune discussion pour l’instant
-no_chats_body	Scannez un QR ou collez une invitation pour démarrer une discussion 1:1.
+no_chats_body	Scannez un QR ou collez une invitation pour démarrer une discussion.
 no_matches	Aucun résultat
 try_different_search	Essayez une autre recherche.
 select_a_chat	Sélectionnez une discussion

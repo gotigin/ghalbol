@@ -98,7 +98,7 @@ locked_hint	채팅을 보려면 비밀번호를 입력하세요. 네트워크 �
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	아직 채팅이 없습니다
-no_chats_body	QR을 스캔하거나 초대를 붙여넣어 1:1 채팅을 시작하세요.
+no_chats_body	QR을 스캔하거나 초대를 붙여넣어 채팅을 시작하세요.
 no_matches	일치하는 항목 없음
 try_different_search	다른 검색어를 입력해 보세요.
 select_a_chat	채팅 선택

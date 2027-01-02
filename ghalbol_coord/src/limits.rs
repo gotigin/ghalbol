@@ -6,6 +6,8 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
+const CLEAR_EVERY: Duration = Duration::from_secs(1);
+
 #[derive(Clone, Copy)]
 struct Window {
     start: Instant,
@@ -17,6 +19,8 @@ pub struct KeyedRateLimit {
     max_hits: u32,
     per: Duration,
     max_keys: usize,
+    /// When a full map was last gone through.
+    cleared: Option<Instant>,
 }
 
 impl KeyedRateLimit {
@@ -26,6 +30,7 @@ impl KeyedRateLimit {
             max_hits: max_hits.max(1),
             per,
             max_keys: max_keys.max(1),
+            cleared: None,
         }
     }
 
@@ -44,12 +49,18 @@ impl KeyedRateLimit {
             window.hits += 1;
             return true;
         }
-        if self.windows.len() >= self.max_keys {
+        // At most once in a while: with many people at once, every new one comes by here.
+        let pause = CLEAR_EVERY.min(self.per);
+        if self.windows.len() >= self.max_keys
+            && self.cleared.is_none_or(|at| now.duration_since(at) >= pause)
+        {
+            self.cleared = Some(now);
             self.windows
                 .retain(|_, window| now.duration_since(window.start) < self.per);
         }
+        // Full: whoever comes now isn't counted. Many people must never keep each other out.
         if self.windows.len() >= self.max_keys {
-            return false;
+            return true;
         }
         self.windows.insert(
             key.to_string(),
@@ -95,12 +106,15 @@ mod tests {
     }
 
     #[test]
-    fn full_map_rejects_new_keys() {
-        let mut lim = KeyedRateLimit::new(5, Duration::from_secs(60), 2);
+    fn a_full_map_lets_everybody_through_and_does_not_grow() {
+        let mut lim = KeyedRateLimit::new(1, Duration::from_secs(60), 2);
         assert!(lim.allow("a"));
         assert!(lim.allow("b"));
-        assert!(!lim.allow("c"));
-        assert!(lim.allow("a"));
+        for n in 0..10 {
+            assert!(lim.allow(&format!("c{n}")));
+        }
+        assert!(!lim.allow("a"), "those in it are still counted");
+        assert_eq!(lim.windows.len(), 2);
     }
 
     #[test]
@@ -108,9 +122,8 @@ mod tests {
         let mut lim = KeyedRateLimit::new(5, Duration::from_millis(40), 2);
         assert!(lim.allow("scan-0"));
         assert!(lim.allow("scan-1"));
-        assert!(!lim.allow("scan-2"));
         std::thread::sleep(Duration::from_millis(45));
         assert!(lim.allow("scan-2"));
-        assert!(lim.allow("scan-3"));
+        assert_eq!(lim.windows.len(), 1);
     }
 }

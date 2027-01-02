@@ -94,7 +94,7 @@ The first submission cannot be automated, and only a person may accept the agree
 
 **Description**
 
-> GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads.
+> GhalBol is a private messenger: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads.
 >
 > Private from the start
 > - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
@@ -119,7 +119,7 @@ The first submission cannot be automated, and only a person may accept the agree
 > - In more than 100 languages
 >
 > Good to know
-> - One-to-one chats only, no groups
+> - Chats and calls with one person at a time
 > - GhalBol starts when you sign in to Windows. Unlock it once, so that messages and calls reach you, or choose in Settings that this computer doesn't ask for the password. You can turn the start off in Windows Settings, Apps, Startup
 > - We can't reset your password, because we don't have it. Keep it safe
 

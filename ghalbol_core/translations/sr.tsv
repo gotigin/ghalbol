@@ -98,7 +98,7 @@ locked_hint	Унесите лозинку за приказ разговора. 
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Још нема разговора
-no_chats_body	Скенирајте QR или налепите позивницу за почетак разговора 1:1.
+no_chats_body	Скенирајте QR или налепите позивницу за почетак разговора.
 no_matches	Нема резултата
 try_different_search	Покушајте са другим појмом.
 select_a_chat	Изаберите разговор

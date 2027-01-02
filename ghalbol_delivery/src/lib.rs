@@ -76,7 +76,6 @@ pub struct AppState {
     pub shutdown: ShutdownHandle,
     pub ops: Arc<OpsCounters>,
     wake: Option<Arc<wake::Wake>>,
-    block_limits: Arc<blocks::BlockLimits>,
 }
 
 impl AppState {
@@ -113,7 +112,6 @@ fn assemble(mut config: DeliveryConfig, conn: rusqlite::Connection) -> Result<Ar
         shutdown: ShutdownHandle::new(),
         ops: Arc::new(OpsCounters::default()),
         wake,
-        block_limits: Arc::default(),
     }))
 }
 

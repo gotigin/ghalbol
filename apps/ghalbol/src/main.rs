@@ -471,9 +471,9 @@ pub struct App {
     #[cfg(target_os = "android")]
     #[rust]
     call_when_left: Option<String>,
-    /// The Contacts tab as drawn: its title, what it says without contacts, then names and keys.
+    /// The Contacts tab as drawn: its title, what it says without contacts, then name, key and mark of each.
     #[rust]
-    contact_rows: Option<([String; 2], Vec<(String, String)>)>,
+    contact_rows: Option<([String; 2], Vec<[String; 3]>)>,
     #[rust]
     seen_algo: f64,
     #[rust]
@@ -642,7 +642,7 @@ impl AppMain for App {
                     self_line: ""
                     roster: []
                     roster_empty_title: "No chats yet"
-                    roster_empty_body: "Scan a QR or paste an invitation to start a 1:1 chat."
+                    roster_empty_body: "Scan a QR or paste an invitation to start a chat."
                     roster_empty_gen: 0
                     transcript: ""
                     lines: []
@@ -704,7 +704,6 @@ impl AppMain for App {
                     t_download: "Download"
                     t_open: "Open"
                     t_save: "Save"
-                    t_unknown: "Unknown"
                 }
                 true
             });

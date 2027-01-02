@@ -27,7 +27,7 @@ load_ghalbol_env production
 VER="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$GHALBOL_APP_DIR/Cargo.toml" | head -1)"
 VENDOR='GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED'
 SUMMARY='Private messages, voice and video calls'
-ABOUT='Encrypted one-to-one messenger. No phone number or email address needed.'
+ABOUT='Encrypted messenger. No phone number or email address needed.'
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT

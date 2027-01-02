@@ -106,7 +106,6 @@ pub mod endpoint_policy;
 #[cfg(not(target_arch = "wasm32"))]
 mod endpoint_guard;
 #[cfg(not(target_arch = "wasm32"))]
-mod dm_transport;
 mod drafts;
 mod file_transfer;
 mod flow_log;
@@ -161,7 +160,6 @@ mod session_key_common;
 #[cfg(not(target_arch = "wasm32"))]
 mod text_transport;
 #[cfg(not(target_arch = "wasm32"))]
-mod wan_coord;
 #[cfg(target_os = "linux")]
 #[cfg(target_os = "linux")]
 mod linux_network;
@@ -175,7 +173,6 @@ mod account_copy;
 pub mod message_proof;
 pub mod receipt;
 mod msg_v1;
-mod multiaddr_local;
 #[cfg(not(target_arch = "wasm32"))]
 mod p2p_runtime;
 mod peer_id_util;
@@ -248,7 +245,6 @@ pub mod p2p;
 #[cfg(not(target_arch = "wasm32"))]
 pub use dm_event_handler::set_p2p_handler_context;
 #[cfg(not(target_arch = "wasm32"))]
-pub use dm_transport::DmDialAddr;
 #[cfg(not(target_arch = "wasm32"))]
 pub use session_runtime::session_unlocked;
 #[cfg(not(target_arch = "wasm32"))]

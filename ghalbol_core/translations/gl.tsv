@@ -98,7 +98,7 @@ locked_hint	Escribe o contrasinal para mostrar as conversas. A rede segue conect
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Aínda non hai conversas
-no_chats_body	Escanea un QR ou pega un convite para comezar unha conversa 1:1.
+no_chats_body	Escanea un QR ou pega un convite para comezar unha conversa.
 no_matches	Sen resultados
 try_different_search	Proba cunha busca diferente.
 select_a_chat	Selecciona unha conversa

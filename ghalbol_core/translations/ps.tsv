@@ -98,7 +98,7 @@ locked_hint	د چیټونو د لیدو لپاره خپل پټنوم ولیکئ.
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	تر اوسه هېڅ چیټ نشته
-no_chats_body	د 1:1 چیټ د پیلولو لپاره QR سکین کړئ یا بلنه پېست کړئ.
+no_chats_body	د چیټ د پیلولو لپاره QR سکین کړئ یا بلنه پېست کړئ.
 no_matches	هېڅ ونه موندل شو
 try_different_search	بله لټون وازمویئ.
 select_a_chat	یو چیټ وټاکئ

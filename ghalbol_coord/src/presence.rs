@@ -32,6 +32,8 @@ pub struct PeerRecord {
 #[derive(Clone)]
 pub struct PresenceStore {
     conn: Arc<Mutex<Connection>>,
+    /// For the question on every request whether an account is blocked: nobody waits for a write.
+    blocks: Arc<Mutex<Connection>>,
 }
 
 impl PresenceStore {
@@ -39,18 +41,18 @@ impl PresenceStore {
         let conn = db::open_and_migrate(path)?;
         Ok(Self {
             conn: Arc::new(Mutex::new(conn)),
+            blocks: Arc::new(Mutex::new(db::open_reader(path)?)),
         })
     }
 
     pub fn open_in_memory() -> Result<Self, ServerError> {
-        let conn = db::open_memory()?;
-        Ok(Self {
-            conn: Arc::new(Mutex::new(conn)),
-        })
+        let conn = Arc::new(Mutex::new(db::open_memory()?));
+        Ok(Self { blocks: Arc::clone(&conn), conn })
     }
 
-    pub(crate) fn blocks(&self) -> Result<crate::blocks::Blocks, ServerError> {
-        crate::blocks::Blocks::load(&*self.conn.lock().map_err(lock_err)?)
+    /// Fails for an account that its holder has blocked.
+    pub(crate) fn refuse_blocked(&self, wire: &str) -> ApiResult<()> {
+        crate::blocks::refuse(&*self.blocks.lock().map_err(lock_err)?, wire)
     }
 
     pub(crate) fn save_block(&self, wire: &str, at_ms: i64, signature_hex: &str) -> Result<(), ServerError> {

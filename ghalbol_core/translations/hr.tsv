@@ -98,7 +98,7 @@ locked_hint	Unesite lozinku za prikaz razgovora. Mreža ostaje povezana.
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Još nema razgovora
-no_chats_body	Skenirajte QR ili zalijepite pozivnicu za početak razgovora 1:1.
+no_chats_body	Skenirajte QR ili zalijepite pozivnicu za početak razgovora.
 no_matches	Nema rezultata
 try_different_search	Pokušajte s drugim pojmom.
 select_a_chat	Odaberite razgovor

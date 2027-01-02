@@ -616,7 +616,7 @@ script_mod! {
                                         width: Fill
                                         height: Fit
                                         label_align: Center
-                                        text: "Scan a QR or paste an invitation to start a 1:1 chat."
+                                        text: "Scan a QR or paste an invitation to start a chat."
                                         draw_text.color: look.soft
                                         draw_text.text_style.font_size: 13
                                         draw_text.max_lines: 4
@@ -655,8 +655,8 @@ script_mod! {
                                                     body.last.missed.visible: row.missed == "1"
                                                     body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
-                                                    side.chip.visible: row.unknown == "1"
-                                                    side.chip.label.text: state.t_unknown
+                                                    side.chip.visible: row.mark != ""
+                                                    side.chip.label.text: row.mark
                                                     side.badge.visible: row.unread != "0"
                                                     side.badge.count.text: row.unread
                                                 }
@@ -690,8 +690,8 @@ script_mod! {
                                                     body.last.missed.visible: row.missed == "1"
                                                     body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
-                                                    side.chip.visible: row.unknown == "1"
-                                                    side.chip.label.text: state.t_unknown
+                                                    side.chip.visible: row.mark != ""
+                                                    side.chip.label.text: row.mark
                                                     side.badge.visible: row.unread != "0"
                                                     side.badge.count.text: row.unread
                                                 }
@@ -709,8 +709,8 @@ script_mod! {
                                                     body.last.words.preview.text: row.preview
                                                     body.last.words.preview.draw_text.color: look.ink
                                                     side.muted.visible: row.muted == "1"
-                                                    side.chip.visible: row.unknown == "1"
-                                                    side.chip.label.text: state.t_unknown
+                                                    side.chip.visible: row.mark != ""
+                                                    side.chip.label.text: row.mark
                                                     side.badge.visible: true
                                                     side.badge.count.text: row.unread
                                                 }
@@ -723,8 +723,8 @@ script_mod! {
                                                     body.last.missed.visible: row.missed == "1"
                                                     body.last.words.preview.text: row.preview
                                                     side.muted.visible: row.muted == "1"
-                                                    side.chip.visible: row.unknown == "1"
-                                                    side.chip.label.text: state.t_unknown
+                                                    side.chip.visible: row.mark != ""
+                                                    side.chip.label.text: row.mark
                                                     side.badge.visible: false
                                                 }
                                         }
@@ -1897,11 +1897,22 @@ script_mod! {
                                             }
                                         }
                                         for i, row in state.contacts {
-                                            PersonBtn{
-                                                text: row.name
-                                                on_click: ||{
-                                                    mod.state.person = row.pk
-                                                    mod.state.person_gen = mod.state.person_gen + 1
+                                            View{
+                                                width: Fill
+                                                height: Fit
+                                                flow: Right
+                                                spacing: 8
+                                                align: Align{y: 0.5}
+                                                PersonBtn{
+                                                    text: row.name
+                                                    on_click: ||{
+                                                        mod.state.person = row.pk
+                                                        mod.state.person_gen = mod.state.person_gen + 1
+                                                    }
+                                                }
+                                                MarkChip{
+                                                    visible: row.mark != ""
+                                                    label.text: row.mark
                                                 }
                                             }
                                         }

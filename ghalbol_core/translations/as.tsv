@@ -90,7 +90,7 @@ still_unlocking	এতিয়াও আনলক হৈ আছে…
 unlocking	আনলক হৈ আছে…
 locked_hint	চেট চাবলৈ পাছৱৰ্ড দিয়ক। নেটৱৰ্ক সংযুক্ত হৈ থাকে।
 no_chats_yet	এতিয়ালৈকে কোনো চেট নাই
-no_chats_body	1:1 চেট আৰম্ভ কৰিবলৈ QR স্কেন কৰক বা আমন্ত্ৰণ পেষ্ট কৰক।
+no_chats_body	চেট আৰম্ভ কৰিবলৈ QR স্কেন কৰক বা আমন্ত্ৰণ পেষ্ট কৰক।
 no_matches	একো মিল পোৱা নগ'ল
 try_different_search	বেলেগ ধৰণে বিচাৰি চাওক।
 select_a_chat	এটা চেট বাছক

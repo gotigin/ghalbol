@@ -1,6 +1,6 @@
 //! WebSocket session handler.
 
-use crate::blocks::{AccountBlock, BlockLimits};
+use crate::blocks::AccountBlock;
 use crate::auth::{
     ChallengeStore, extend_challenge_bytes, parse_nonce_hex, parse_signature_hex,
     session_challenge_bytes, upload_challenge_bytes, verify_signature,
@@ -50,6 +50,8 @@ enum Push {
     Frame(HeldFrame),
     /// Something was left in the mailbox (`SocketLoad::left_behind`): send it from there.
     CheckMailbox,
+    /// The account was blocked: the connection ends.
+    Blocked,
 }
 
 /// Frames on their way to all devices, and what clients have sent. Above `max` bytes, sockets are closed, first the ones that have gone longest
@@ -634,6 +636,21 @@ impl SessionRegistry {
         self.push_frame(identity_wire, frame, None).await;
     }
 
+    /// Every connection of an account that was blocked just now hears `frame` and ends.
+    async fn end_blocked(&self, identity_wire: &str, frame: Value) {
+        let senders = {
+            let mut g = self.inner.write().await;
+            let senders = g.remove(identity_wire).unwrap_or_default();
+            Self::refresh_connected_count(&self.connected_count, &g);
+            senders
+        };
+        let msg = frame.to_string();
+        for tx in senders {
+            tx.send(&msg, None);
+            let _ = tx.tx.send(Push::Blocked);
+        }
+    }
+
     /// `stored_at_ms`: see [`WsSender::send`].
     async fn push_frame(&self, identity_wire: &str, frame: Value, stored_at_ms: Option<i64>) {
         let msg = frame.to_string();
@@ -670,9 +687,6 @@ pub struct WsState {
     pub ops: Arc<OpsCounters>,
     pub(crate) wake: Option<Arc<Wake>>,
     pub limits: ConnLimits,
-    pub(crate) block_limits: Arc<BlockLimits>,
-    /// Of this connection, see [`crate::blocks::caller_address`].
-    pub(crate) address: String,
 }
 
 /// Releases a `try_admit` slot even if the socket task panics.
@@ -774,6 +788,10 @@ async fn handle_socket_inner(
                             Some(r) => r.look_again(at_ms),
                             None => replay = authenticated.clone().map(|id| Replay::from(id, at_ms)),
                         }
+                    }
+                    Push::Blocked => {
+                        writer.close(1008, "account blocked").await;
+                        break;
                     }
                 }
             }
@@ -956,7 +974,7 @@ async fn process_frame(
             handle_extend(frame, state, authenticated, op_nonce_hex, challenges).await
         }
         "wake.set" | "wake.call" => handle_wake(&frame_type, &frame, state, authenticated),
-        "account.block" => handle_block(&frame, state, authenticated).await,
+        "account.block" => handle_block(&frame, state).await,
         "account.find" if authenticated.is_some() => crate::blocks::find(&state.store, &frame).map(Some),
         "quota.status" => handle_quota(state, authenticated).await,
         "ping" => Ok(Some(json!({ "type": "pong" }))),
@@ -1041,11 +1059,16 @@ async fn handle_session_auth(
     challenges.take_session_valid(identity_wire, &nonce)?;
 
     let norm = crate::identity::normalize_identity_wire(identity_wire)?;
-    *authenticated = Some(norm.clone());
-    push_tx.load.signed_in.store(true, Ordering::Relaxed);
     // What arrives from now on comes after the messages that are waiting already.
     push_tx.load.replaying.store(true, Ordering::SeqCst);
+    // After this, a block that comes meanwhile ends the connection (`end_blocked`).
     state.registry.register(&norm, push_tx.clone()).await;
+    if let Some(block) = state.store.account_block(&norm)? {
+        state.registry.unregister(&norm, push_tx).await;
+        return Err(DeliveryError::AccountBlocked(Box::new(block)));
+    }
+    *authenticated = Some(norm.clone());
+    push_tx.load.signed_in.store(true, Ordering::Relaxed);
 
     let op_nonce = challenges.issue_op_nonce(&norm, Duration::from_secs(60))?;
     let op_nonce_hex_val = hex::encode(op_nonce);
@@ -1072,10 +1095,6 @@ async fn handle_session_auth(
             "pending_count": quota.pending_count,
         }
     });
-    if let Some(block) = state.store.account_block(&norm)? {
-        // It may still collect what waits for it, and nothing else.
-        ready["blocked"] = json!(block);
-    }
     if let Some(wake) = &state.wake {
         ready["wake_key"] = json!(wake.public_key);
     }
@@ -1095,22 +1114,25 @@ fn envelope_for_pending_replay(blob: &str) -> Option<Value> {
 async fn handle_block(
     frame: &Value,
     state: &Arc<WsState>,
-    authenticated: &Option<String>,
 ) -> Result<Option<Value>, DeliveryError> {
     let block = AccountBlock::signed_in(frame)?;
     let wire = &block.identity_wire;
-    if state.store.account_block(wire)?.is_none() {
-        if !state.block_limits.allow(&state.address) {
-            return Err(DeliveryError::QuotaExceeded("too many blocks from this address".into()));
-        }
-        // Only the account itself says which of its messages stay.
-        let keep = if authenticated.as_ref() == Some(wire) { crate::blocks::kept(frame)? } else { Vec::new() };
-        if state.store.block_account(&block, &keep)? {
-            tracing::info!("an account was blocked by its holder");
-            state.registry.push(wire, json!({ "type": "account.blocked", "block": block })).await;
-        }
+    if state.store.block_account(&block)? {
+        tracing::info!("an account was blocked by its holder");
+        state.registry.end_blocked(wire, json!({ "type": "account.blocked", "block": block })).await;
+        // The sweeper does the rest if this is interrupted.
+        forget_blocked_later(&state.store);
     }
     Ok(Some(json!({ "type": "account.block.ok" })))
+}
+
+fn forget_blocked_later(store: &Arc<MailboxStore>) {
+    let store = Arc::clone(store);
+    tokio::task::spawn_blocking(move || {
+        if let Err(e) = store.forget_all_blocked() {
+            tracing::warn!(error = %e, "deleting what blocked accounts left failed");
+        }
+    });
 }
 
 async fn handle_upload(
@@ -1252,9 +1274,7 @@ fn handle_inbox_drop(
     authenticated: &Option<String>,
 ) -> Result<Option<Value>, DeliveryError> {
     let (session, message_id, sender) = inbox_message(&frame, authenticated)?;
-    if state.store.account_block(session)?.is_none() {
-        state.store.drop_contents(session, &message_id, &sender)?;
-    }
+    state.store.drop_contents(session, &message_id, &sender)?;
     Ok(Some(json!({ "type": "inbox.drop.ok", "message_id": message_id })))
 }
 
@@ -1274,11 +1294,6 @@ async fn handle_inbox_receipt(
         _ => ("played", "message.played_to_sender", "played_at_ms", "inbox.played.ok"),
     };
     let receipt = signed_receipt(&frame, reached)?;
-    if store.account_block(session)?.is_some() {
-        // Owner and thief may both collect what waits, so it stays for the other one, and the
-        // sender isn't told that the right person has it.
-        return Ok(Some(json!({ "type": ok_type, "message_id": message_id })));
-    }
     let (_sender, newly) = match reached {
         "delivered" => store.ack_deliver(session, &message_id, &sender)?,
         "read" => store.ack_read(session, &message_id, &sender)?,
@@ -1368,9 +1383,6 @@ async fn handle_extend(
             .and_then(|v| v.as_str())
             .ok_or_else(|| DeliveryError::BadRequest("missing message_id".into()))?,
     )?;
-    if let Some(block) = state.store.account_block(session)? {
-        return Err(DeliveryError::AccountBlocked(Box::new(block)));
-    }
     let extend_secs = frame
         .get("extend_secs")
         .and_then(|v| v.as_u64())
@@ -1440,8 +1452,6 @@ fn handle_wake(
         return Ok(None);
     };
     match frame_type {
-        // Nothing new comes for a blocked account, and it calls nobody.
-        _ if state.store.account_block(session)?.is_some() => {}
         "wake.set" => state.store.keep_wake_address(session, check_address(field("address")?)?)?,
         _ => {
             let callee = crate::identity::normalize_identity_wire(field("recipient_wire")?)?;
@@ -1526,6 +1536,7 @@ pub fn spawn_ttl_sweeper(
                     if let Err(e) = store.purge_finished(FINISHED_RETENTION) {
                         tracing::warn!(error = %e, "purge of finished messages failed");
                     }
+                    forget_blocked_later(&store);
                     if let Err(e) = store.purge_wake_addresses(WAKE_ADDRESS_RETENTION) {
                         tracing::warn!(error = %e, "purge of old wake-up addresses failed");
                     }

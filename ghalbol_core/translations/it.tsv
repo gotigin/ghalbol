@@ -90,7 +90,7 @@ still_unlocking	Sblocco ancora in corso…
 unlocking	Sblocco in corso…
 locked_hint	Inserisci la password per vedere le chat. La connessione di rete resta attiva.
 no_chats_yet	Ancora nessuna chat
-no_chats_body	Scansiona un QR o incolla un invito per iniziare una chat 1:1.
+no_chats_body	Scansiona un QR o incolla un invito per iniziare una chat.
 no_matches	Nessun risultato
 try_different_search	Prova una ricerca diversa.
 select_a_chat	Seleziona una chat

@@ -98,7 +98,7 @@ locked_hint	チャットを表示するにはパスワードを入力してく�
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	チャットはまだありません
-no_chats_body	QRをスキャンするか招待を貼り付けて、1:1 のチャットを始めましょう。
+no_chats_body	QRをスキャンするか招待を貼り付けて、チャットを始めましょう。
 no_matches	一致するものはありません
 try_different_search	別の言葉で検索してください。
 select_a_chat	チャットを選択
