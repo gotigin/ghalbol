@@ -41,7 +41,7 @@ pub(crate) fn raise() {
 
 /// Copy a text for this Mac alone: not for the person's other devices, and marked so that programs
 /// which keep a history of copies leave it out (nspasteboard.org).
-pub fn copy_secret(text: &str) -> Result<(), String> {
+pub(crate) fn copy_secret(text: &str) -> Result<(), String> {
     let board = NSPasteboard::generalPasteboard();
     board.prepareForNewContentsWithOptions(NSPasteboardContentsOptions::CurrentHostOnly);
     // SAFETY: a constant of the system.
