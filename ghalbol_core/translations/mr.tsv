@@ -482,6 +482,11 @@ first_start_note	ॲप तयार होत आहे. हे फक्त �
 # ——— A newer version of the Linux package ———
 update_ready	नवीन आवृत्ती तयार आहे: {version}
 update_there	नवीन आवृत्ती तयार आहे
+update_now	अपडेट करा
+update_restart	पुन्हा सुरू करा
+update_after_call	कॉलनंतर अपडेट इंस्टॉल होईल.
+update_failed	अपडेट होऊ शकले नाही.
+update_by_itself	नवीन आवृत्त्या आपोआप डाउनलोड करा
 
 # ——— Call without a microphone ———
 call_not_heard	समोरच्या व्यक्तीला तुमचा आवाज ऐकू येत नाही. मायक्रोफोनला परवानगी देण्यासाठी टॅप करा.
@@ -540,6 +545,9 @@ mute_always	नेहमी
 forward	पुढे पाठवा
 forwarded	पुढे पाठवले
 send_to	कोणाला पाठवायचे…
+share_contact	संपर्क शेअर करा
+share_contact_body	ज्याच्याकडे ही लिंक आहे तो {name} यांना लिहू शकतो.
+other_app	दुसरे ॲप…
 go_on	पुढे
 text_sent	पाठवले
 sound_ringtone	रिंगटोन

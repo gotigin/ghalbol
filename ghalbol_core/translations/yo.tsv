@@ -482,6 +482,11 @@ first_start_note	A ń pèsè áàpù náà sílẹ̀. Èyí pọn dandan lẹ́y
 # ——— A newer version of the Linux package ———
 update_ready	Ẹ̀yà tuntun ti ṣetán: {version}
 update_there	Ẹ̀yà tuntun ti ṣetán
+update_now	Ṣe ìmúdójúìwọ̀n
+update_restart	Tún bẹ̀rẹ̀
+update_after_call	A óò fi ìmúdójúìwọ̀n náà sílẹ̀ lẹ́yìn ìpè.
+update_failed	Ìmúdójúìwọ̀n náà kò ṣiṣẹ́.
+update_by_itself	Gba àwọn ẹ̀yà tuntun sílẹ̀ fúnra rẹ̀
 
 # ——— Call without a microphone ———
 call_not_heard	Ẹni kejì kò gbọ́ ọ. Tẹ̀ láti gba máíkì láyè.
@@ -540,6 +545,9 @@ mute_always	Nígbà gbogbo
 forward	Fi ṣọwọ́ sí ẹlòmíràn
 forwarded	A ti fi ṣọwọ́ sí ẹlòmíràn
 send_to	Fi ránṣẹ́ sí…
+share_contact	Pín olùbásọ̀rọ̀
+share_contact_body	Ẹnikẹ́ni tí ó ní ìlujá yìí lè kọ̀wé sí {name}.
+other_app	Áàpù mìíràn…
 go_on	Tókàn
 text_sent	A ti fi ránṣẹ́
 sound_ringtone	Ohùn ìpè

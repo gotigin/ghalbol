@@ -482,6 +482,11 @@ first_start_note	აპი მზადდება. ეს საჭირო�
 # ——— A newer version of the Linux package ———
 update_ready	ახალი ვერსია მზადაა: {version}
 update_there	ახალი ვერსია მზადაა
+update_now	განახლება
+update_restart	თავიდან გაშვება
+update_after_call	განახლება ზარის შემდეგ დაინსტალირდება.
+update_failed	განახლება ვერ მოხერხდა.
+update_by_itself	ახალი ვერსიების ავტომატურად ჩამოტვირთვა
 
 # ——— Call without a microphone ———
 call_not_heard	მეორე ადამიანს თქვენი არ ესმის. შეეხეთ მიკროფონის დასაშვებად.
@@ -540,6 +545,9 @@ mute_always	ყოველთვის
 forward	გადაგზავნა
 forwarded	გადაიგზავნა
 send_to	ვის გაეგზავნოს…
+share_contact	კონტაქტის გაზიარება
+share_contact_body	ვისაც ეს ბმული აქვს, შეუძლია მისწეროს მომხმარებელს {name}.
+other_app	სხვა აპი…
 go_on	შემდეგი
 text_sent	გაიგზავნა
 sound_ringtone	ზარის მელოდია

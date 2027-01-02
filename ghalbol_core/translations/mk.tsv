@@ -482,6 +482,11 @@ first_start_note	Апликацијата се подготвува. Ова е �
 # ——— A newer version of the Linux package ———
 update_ready	Подготвена е нова верзија: {version}
 update_there	Подготвена е нова верзија
+update_now	Ажурирај
+update_restart	Рестартирај
+update_after_call	Ажурирањето ќе се инсталира по повикот.
+update_failed	Ажурирањето не успеа.
+update_by_itself	Автоматски преземај нови верзии
 
 # ——— Call without a microphone ———
 call_not_heard	Другото лице не ве слуша. Допрете за да го дозволите микрофонот.
@@ -540,6 +545,9 @@ mute_always	Секогаш
 forward	Препрати
 forwarded	Препратено
 send_to	Испрати до…
+share_contact	Сподели контакт
+share_contact_body	Секој што ја има оваа врска може да му пише на корисникот {name}.
+other_app	Друга апликација…
 go_on	Следно
 text_sent	Испратено
 sound_ringtone	Мелодија на ѕвонење

@@ -482,6 +482,11 @@ first_start_note	App-ka waa la diyaarinayaa. Tani waxay lagama maarmaan tahay oo
 # ——— A newer version of the Linux package ———
 update_ready	Nooc cusub ayaa diyaar ah: {version}
 update_there	Nooc cusub ayaa diyaar ah
+update_now	Cusboonaysii
+update_restart	Dib u bilow
+update_after_call	Cusboonaysiinta waxaa la rakibayaa wicitaanka ka dib.
+update_failed	Cusboonaysiintu ma shaqayn.
+update_by_itself	Si toos ah u soo deji noocyada cusub
 
 # ——— Call without a microphone ———
 call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka.
@@ -540,6 +545,9 @@ mute_always	Had iyo jeer
 forward	Gudbi
 forwarded	Waa la gudbiyay
 send_to	U dir…
+share_contact	Wadaag xiriirka
+share_contact_body	Qof kasta oo haysta xiriiriyahan wuu u qori karaa {name}.
+other_app	App kale…
 go_on	Xiga
 text_sent	Waa la diray
 sound_ringtone	Codka wicitaanka

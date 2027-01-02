@@ -482,6 +482,11 @@ first_start_note	App-ko tariaienga. Iako install ba update dakani ja·mano-san n
 # ——— A newer version of the Linux package ———
 update_ready	Gital version tariaha: {version}
 update_there	Gital version tariaha
+update_now	Update ka·bo
+update_restart	A·bachengatbo
+update_after_call	Call-ni ja·mano update-ko install ka·gen.
+update_failed	Update ong·jajok.
+update_by_itself	Gital version-rangko an·tangtangan download ka·bo
 
 # ——— Call without a microphone ———
 call_not_heard	Gipin mande nang·ko knana man·ja. Mic-ko on·na gita tipbo.
@@ -540,6 +545,9 @@ mute_always	Pangnan
 forward	Gipinna watatbo
 forwarded	Gipinna watataha
 send_to	Sana watatgen…
+share_contact	Contact-ko ra·rimbo
+share_contact_body	Je mande ia link-ko donga, ua {name}-na sena man·a.
+other_app	Gipin app…
 go_on	Ja·mano
 text_sent	Watataha
 sound_ringtone	Ringtone

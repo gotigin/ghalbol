@@ -482,6 +482,11 @@ first_start_note	កំពុង​រៀបចំ​កម្មវិធី។
 # ——— A newer version of the Linux package ———
 update_ready	កំណែថ្មីរួចរាល់ហើយ៖ {version}
 update_there	កំណែថ្មីរួចរាល់ហើយ
+update_now	ធ្វើបច្ចុប្បន្នភាព
+update_restart	ចាប់ផ្ដើមឡើងវិញ
+update_after_call	បច្ចុប្បន្នភាព​នឹងត្រូវ​ដំឡើង​ក្រោយ​ការហៅ។
+update_failed	បច្ចុប្បន្នភាព​មិនបាន​សម្រេចទេ។
+update_by_itself	ទាញយក​កំណែថ្មី​ដោយ​ស្វ័យប្រវត្តិ
 
 # ——— Call without a microphone ———
 call_not_heard	អ្នក​ម្ខាង​ទៀត​មិន​អាច​ឮ​អ្នក​ទេ។ ចុច​ដើម្បី​អនុញ្ញាត​មីក្រូហ្វូន។
@@ -540,6 +545,9 @@ mute_always	ជានិច្ច
 forward	បញ្ជូន​បន្ត
 forwarded	បាន​បញ្ជូន​បន្ត
 send_to	ផ្ញើ​ទៅ…
+share_contact	ចែករំលែក​ទំនាក់ទំនង
+share_contact_body	អ្នកណាដែលមាន​តំណនេះ អាចសរសេរ​ទៅ {name} បាន។
+other_app	កម្មវិធី​ផ្សេង…
 go_on	បន្ទាប់
 text_sent	បាន​ផ្ញើ​ហើយ
 sound_ringtone	សំឡេង​រោទ៍

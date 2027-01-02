@@ -482,6 +482,11 @@ first_start_note	Ruwana wakichikuchkan. Kayqa churasqa utaq musuqchasqa qhepalla
 # ——— A newer version of the Linux package ———
 update_ready	Musuq versionmi listo: {version}
 update_there	Musuq versionmi listo
+update_now	Musuqyachiy
+update_restart	Musuqmanta qallariy
+update_after_call	Musuqyachiyqa waqyay tukukuptinmi churakunqa.
+update_failed	Manam musuqyachiyta atikurqachu.
+update_by_itself	Musuq versionkunata kikinmanta uraykachiy
 
 # ——— Call without a microphone ———
 call_not_heard	Huk runaqa manam uyarisunkichu. Micrófonota saqinaykipaq ñitiy.
@@ -540,6 +545,9 @@ mute_always	Wiñaypaq
 forward	Hukman apachiy
 forwarded	Hukman apachisqaña
 send_to	Pimantaq apachiy…
+share_contact	Kontaktota rakiy
+share_contact_body	Pipas kay t'inkiyuq kaqqa {name}man qillqayta atin.
+other_app	Huk app…
 go_on	Qatiq
 text_sent	Apachisqaña
 sound_ringtone	Waqyana takiy

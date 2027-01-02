@@ -460,6 +460,11 @@ first_start_note	Die App wird vorbereitet. Das ist nur nach dem Installieren ode
 # ——— A newer version of the Linux package ———
 update_ready	Eine neue Version ist bereit: {version}
 update_there	Eine neue Version ist bereit
+update_now	Aktualisieren
+update_restart	Neu starten
+update_after_call	Das Update wird nach dem Anruf installiert.
+update_failed	Das Update hat nicht geklappt.
+update_by_itself	Neue Versionen automatisch herunterladen
 
 # ——— Call without a microphone ———
 call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erlauben.
@@ -518,6 +523,9 @@ mute_always	Immer
 forward	Weiterleiten
 forwarded	Weitergeleitet
 send_to	Senden an …
+share_contact	Kontakt teilen
+share_contact_body	Wer diesen Link hat, kann {name} schreiben.
+other_app	Andere App …
 go_on	Weiter
 text_sent	Gesendet
 sound_ringtone	Klingelton

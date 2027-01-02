@@ -482,6 +482,11 @@ first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemoh
 # ——— A newer version of the Linux package ———
 update_ready	Oĩma versión pyahu: {version}
 update_there	Oĩma versión pyahu
+update_now	Mbopyahu
+update_restart	Ñepyrũ jey
+update_after_call	Pe mbopyahu oñemohendáta pe ñehenói rire.
+update_failed	Ndaikatúi oñembopyahu.
+update_by_itself	Emboguejy versión pyahu ijeheguiete
 
 # ——— Call without a microphone ———
 call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.
@@ -540,6 +545,9 @@ mute_always	Akói
 forward	Mbohasa ambuépe
 forwarded	Oñembohasáma ambuépe
 send_to	Mondo ko’ãvape…
+share_contact	Moherakuã kontakto
+share_contact_body	Oimeraẽ oguerekóva ko juajuha ikatu ohai {name}-pe.
+other_app	Ambue app…
 go_on	Upeigua
 text_sent	Oñemondóma
 sound_ringtone	Jehenói ñe'ẽpu

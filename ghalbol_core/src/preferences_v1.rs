@@ -80,6 +80,9 @@ pub struct PreferencesV1 {
     /// The version that the person put aside ([`crate::update_check`]).
     #[serde(skip)]
     update_aside: String,
+    /// New versions are not downloaded before a tap ([`crate::self_update`]).
+    #[serde(skip)]
+    updates_by_hand: bool,
     /// Sealed from the start, so there is never a readable one.
     #[serde(skip)]
     copies: CopySettings,
@@ -113,6 +116,8 @@ struct PrivatePreferences {
     calls_without_voice: bool,
     #[serde(default)]
     update_aside: String,
+    #[serde(default)]
+    updates_by_hand: bool,
 }
 
 /// Which copies of the account the person keeps ([`crate::account_copy`]).
@@ -195,6 +200,7 @@ impl PreferencesV1 {
         self.background_told = self.background_told.max(private.background_told);
         self.invite_without_name |= private.invite_without_name;
         self.calls_without_voice |= private.calls_without_voice;
+        self.updates_by_hand |= private.updates_by_hand;
         if self.update_aside.is_empty() {
             self.update_aside = private.update_aside;
         }
@@ -211,6 +217,7 @@ impl PreferencesV1 {
             background_told: self.background_told,
             invite_without_name: self.invite_without_name,
             calls_without_voice: self.calls_without_voice,
+            updates_by_hand: self.updates_by_hand,
             update_aside: self.update_aside.clone(),
         }
     }
@@ -271,6 +278,7 @@ impl Default for PreferencesV1 {
             background_told: 0,
             invite_without_name: false,
             calls_without_voice: false,
+            updates_by_hand: false,
             update_aside: String::new(),
             copies: CopySettings::default(),
             unreadable: false,
@@ -690,6 +698,18 @@ pub(crate) fn call_voice_set(cfg: &StorageConfig, on: bool) -> Result<(), Keysto
     with_prefs_io(|| {
         let mut prefs = load_preferences_v1(cfg)?;
         prefs.calls_without_voice = !on;
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
+pub(crate) fn updates_by_themselves_get(cfg: &StorageConfig) -> Result<bool, KeystoreStorageError> {
+    with_prefs_io(|| Ok(!load_preferences_v1(cfg)?.updates_by_hand))
+}
+
+pub(crate) fn updates_by_themselves_set(cfg: &StorageConfig, on: bool) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        prefs.updates_by_hand = !on;
         save_preferences_v1(cfg, &prefs)
     })
 }

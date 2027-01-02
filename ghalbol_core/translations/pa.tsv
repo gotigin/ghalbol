@@ -460,6 +460,11 @@ first_start_note	ਐਪ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ। ਇਹ ਸਿਰ
 # ——— A newer version of the Linux package ———
 update_ready	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ: {version}
 update_there	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ
+update_now	ਅੱਪਡੇਟ ਕਰੋ
+update_restart	ਮੁੜ ਚਾਲੂ ਕਰੋ
+update_after_call	ਕਾਲ ਤੋਂ ਬਾਅਦ ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਹੋਵੇਗਾ।
+update_failed	ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ।
+update_by_itself	ਨਵੇਂ ਵਰਜਨ ਆਪਣੇ ਆਪ ਡਾਊਨਲੋਡ ਕਰੋ
 
 # ——— Call without a microphone ———
 call_not_heard	ਦੂਜਾ ਵਿਅਕਤੀ ਤੁਹਾਨੂੰ ਨਹੀਂ ਸੁਣ ਸਕਦਾ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ।
@@ -518,6 +523,9 @@ mute_always	ਹਮੇਸ਼ਾ
 forward	ਅੱਗੇ ਭੇਜੋ
 forwarded	ਅੱਗੇ ਭੇਜਿਆ ਗਿਆ
 send_to	ਕਿਸ ਨੂੰ ਭੇਜਣਾ ਹੈ…
+share_contact	ਸੰਪਰਕ ਸਾਂਝਾ ਕਰੋ
+share_contact_body	ਜਿਸ ਕੋਲ ਇਹ ਲਿੰਕ ਹੈ, ਉਹ {name} ਨੂੰ ਲਿਖ ਸਕਦਾ ਹੈ।
+other_app	ਹੋਰ ਐਪ…
 go_on	ਅੱਗੇ
 text_sent	ਭੇਜ ਦਿੱਤਾ
 sound_ringtone	ਰਿੰਗਟੋਨ

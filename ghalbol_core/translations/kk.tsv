@@ -482,6 +482,11 @@ first_start_note	Қолданба дайындалып жатыр. Бұл тек
 # ——— A newer version of the Linux package ———
 update_ready	Жаңа нұсқа дайын: {version}
 update_there	Жаңа нұсқа дайын
+update_now	Жаңарту
+update_restart	Қайта іске қосу
+update_after_call	Жаңарту қоңыраудан кейін орнатылады.
+update_failed	Жаңарту сәтсіз аяқталды.
+update_by_itself	Жаңа нұсқаларды автоматты түрде жүктеп алу
 
 # ——— Call without a microphone ———
 call_not_heard	Екінші адам сізді естімейді. Микрофонға рұқсат беру үшін түртіңіз.
@@ -540,6 +545,9 @@ mute_always	Әрқашан
 forward	Қайта бағыттау
 forwarded	Қайта бағытталды
 send_to	Кімге жіберу…
+share_contact	Контактімен бөлісу
+share_contact_body	Осы сілтемесі бар кез келген адам {name} атты адамға жаза алады.
+other_app	Басқа қолданба…
 go_on	Келесі
 text_sent	Жіберілді
 sound_ringtone	Қоңырау әуені

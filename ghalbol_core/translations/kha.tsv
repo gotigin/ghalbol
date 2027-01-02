@@ -482,6 +482,11 @@ first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la insta
 # ——— A newer version of the Linux package ———
 update_ready	Ka version thymmai ka la biang: {version}
 update_there	Ka version thymmai ka la biang
+update_now	Pynthymmai
+update_restart	Sdang biang
+update_after_call	Yn install ia ka update hadien ka call.
+update_failed	Ka update kam shym treikam.
+update_by_itself	Download hi dalade ia ki version thymmai
 
 # ——— Call without a microphone ———
 call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.
@@ -540,6 +545,9 @@ mute_always	Man ka por
 forward	Phah shakhmat
 forwarded	La phah shakhmat
 send_to	Phah sha…
+share_contact	Iasam ia ka kontak
+share_contact_body	Uno-uno uba don ia kane ka link u lah ban thoh sha {name}.
+other_app	Kawei pat ka app…
 go_on	Bud
 text_sent	La phah
 sound_ringtone	Ringtone

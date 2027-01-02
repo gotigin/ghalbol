@@ -168,6 +168,7 @@ unsafe extern "C" {
         plane: c_int,
         stride: *mut c_int,
     ) -> c_int;
+    pub(crate) fn AImage_getTimestamp(image: *const AImage, timestamp_ns: *mut i64) -> c_int;
     pub(crate) fn AImage_delete(image: *mut AImage);
 }
 #[link(name = "nativewindow")]

@@ -482,6 +482,11 @@ first_start_note	Η εφαρμογή ετοιμάζεται. Αυτό χρειά
 # ——— A newer version of the Linux package ———
 update_ready	Μια νέα έκδοση είναι έτοιμη: {version}
 update_there	Μια νέα έκδοση είναι έτοιμη
+update_now	Ενημέρωση
+update_restart	Επανεκκίνηση
+update_after_call	Η ενημέρωση θα εγκατασταθεί μετά την κλήση.
+update_failed	Η ενημέρωση δεν πέτυχε.
+update_by_itself	Αυτόματη λήψη νέων εκδόσεων
 
 # ——— Call without a microphone ———
 call_not_heard	Ο άλλος δεν σας ακούει. Πατήστε για να επιτρέψετε το μικρόφωνο.
@@ -540,6 +545,9 @@ mute_always	Πάντα
 forward	Προώθηση
 forwarded	Προωθήθηκε
 send_to	Αποστολή σε…
+share_contact	Κοινοποίηση επαφής
+share_contact_body	Όποιος έχει αυτόν τον σύνδεσμο μπορεί να γράψει στον χρήστη {name}.
+other_app	Άλλη εφαρμογή…
 go_on	Επόμενο
 text_sent	Στάλθηκε
 sound_ringtone	Ήχος κλήσης

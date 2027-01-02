@@ -460,6 +460,11 @@ first_start_note	ऐप तैयार होआ दा ऐ। एह् सि
 # ——— A newer version of the Linux package ———
 update_ready	नमां वर्जन त्यार ऐ: {version}
 update_there	नमां वर्जन त्यार ऐ
+update_now	अपडेट करो
+update_restart	परतियै चालू करो
+update_after_call	कॉल दे बाद अपडेट लग्गी जाग।
+update_failed	अपडेट नेईं होई सकेआ।
+update_by_itself	नमें वर्जन अपने आप डाउनलोड करो
 
 # ——— Call without a microphone ———
 call_not_heard	दूआ माह्नू तुंदी गल्ल नेईं सुनी सकदा। माइक्रोफोन दी इजाजत देने आस्तै दबाओ।
@@ -518,6 +523,9 @@ mute_always	म्हेशां
 forward	अग्गें भेजो
 forwarded	अग्गें भेजी दित्ता
 send_to	कुसी भेजो…
+share_contact	संपर्क शेयर करो
+share_contact_body	जिस कोल एह् लिंक ऐ, ओह् {name} गी लिखी सकदा ऐ।
+other_app	दूई ऐप…
 go_on	अग्गें
 text_sent	भेजी दित्ता
 sound_ringtone	रिंगटोन

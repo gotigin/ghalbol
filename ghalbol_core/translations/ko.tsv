@@ -482,6 +482,11 @@ first_start_note	앱을 준비하고 있습니다. 설치하거나 업데이트�
 # ——— A newer version of the Linux package ———
 update_ready	새 버전이 준비되었습니다: {version}
 update_there	새 버전이 준비되었습니다
+update_now	업데이트
+update_restart	다시 시작
+update_after_call	통화가 끝나면 업데이트가 설치됩니다.
+update_failed	업데이트하지 못했습니다.
+update_by_itself	새 버전 자동 다운로드
 
 # ——— Call without a microphone ———
 call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하여 마이크를 허용하세요.
@@ -540,6 +545,9 @@ mute_always	항상
 forward	전달
 forwarded	전달했습니다
 send_to	받는 사람…
+share_contact	연락처 공유
+share_contact_body	이 링크를 가진 사람은 누구나 {name} 님에게 메시지를 보낼 수 있습니다.
+other_app	다른 앱…
 go_on	다음
 text_sent	보냈습니다
 sound_ringtone	벨소리

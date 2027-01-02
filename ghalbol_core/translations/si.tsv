@@ -482,6 +482,11 @@ first_start_note	යෙදුම සූදානම් වෙමින් පව
 # ——— A newer version of the Linux package ———
 update_ready	නව අනුවාදයක් සූදානම්: {version}
 update_there	නව අනුවාදයක් සූදානම්
+update_now	යාවත්කාලීන කරන්න
+update_restart	නැවත අරඹන්න
+update_after_call	ඇමතුමෙන් පසු යාවත්කාලීනය ස්ථාපනය වේ.
+update_failed	යාවත්කාලීන කිරීම සාර්ථක වුණේ නැත.
+update_by_itself	නව අනුවාද ස්වයංක්‍රීයව බාගන්න
 
 # ——— Call without a microphone ———
 call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙන්නේ නැත. මයික්‍රොෆෝනයට ඉඩ දීමට තට්ටු කරන්න.
@@ -540,6 +545,9 @@ mute_always	සැමවිටම
 forward	ඉදිරියට යවන්න
 forwarded	ඉදිරියට යැව්වා
 send_to	යවන්නේ කාටද…
+share_contact	සම්බන්ධතාව බෙදාගන්න
+share_contact_body	මෙම සබැඳිය ඇති ඕනෑම කෙනෙකුට {name} වෙත ලිවිය හැක.
+other_app	වෙනත් යෙදුමක්…
 go_on	ඊළඟ
 text_sent	යැව්වා
 sound_ringtone	නාද රටාව

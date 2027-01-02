@@ -460,6 +460,11 @@ first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo
 # ——— A newer version of the Linux package ———
 update_ready	Paruošta nauja versija: {version}
 update_there	Paruošta nauja versija
+update_now	Atnaujinti
+update_restart	Paleisti iš naujo
+update_after_call	Naujinimas bus įdiegtas po skambučio.
+update_failed	Atnaujinti nepavyko.
+update_by_itself	Automatiškai atsisiųsti naujas versijas
 
 # ——— Call without a microphone ———
 call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.
@@ -518,6 +523,9 @@ mute_always	Visada
 forward	Persiųsti
 forwarded	Persiųsta
 send_to	Siųsti kam…
+share_contact	Bendrinti kontaktą
+share_contact_body	Kiekvienas, kas turi šią nuorodą, gali parašyti: {name}.
+other_app	Kita programa…
 go_on	Toliau
 text_sent	Išsiųsta
 sound_ringtone	Skambėjimo melodija

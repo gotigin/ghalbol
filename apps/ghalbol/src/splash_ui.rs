@@ -365,7 +365,8 @@ script_mod! {
                             flow: Down
                             spacing: 8
                             padding: Inset{top: 0. bottom: 14. left: 12. right: 12.}
-                            HeadRow{
+                            // In a low window: gone when the peers need its room (`low_window.rs`).
+                            rail_name := HeadRow{
                                 padding: Inset{left: 12. right: 0. top: 0. bottom: 0.}
                                 Label{
                                     text: "GhalBol"
@@ -378,6 +379,10 @@ script_mod! {
                                 }
                             }
                             // Peers are roots (go_peer). Idle+active Overlay — paint from hub_tab.
+                            // They scroll where the height is too small for them; Lock stays below.
+                            rail_tabs := VScroll{
+                            spacing: 8
+                            padding: 0
                             rail_chats_slot := View{
                                 width: Fill height: Fit flow: Overlay
                                 tab_chats := RailTab{ text: "Chats" }
@@ -402,7 +407,7 @@ script_mod! {
                                 tab_settings_on := RailTabOn{ text: "Settings" visible: false }
                                 NavMarkSlot{ mark_settings := NavMark{ text: "\u{f013}" } }
                             }
-                            Filler{}
+                            }
                             rail_lock_slot := View{
                                 width: Fill height: Fit flow: Overlay
                                 lock_button := RailTab{ text: "Lock" }
@@ -458,7 +463,7 @@ script_mod! {
                                         hub_lock_button := BarChip{ text: "Lock" }
                                     }
                                 }
-                                SolidView{
+                                roster_head := SolidView{
                                     show_bg: true
                                     draw_bg.color: look.card
                                     width: Fill
@@ -474,17 +479,20 @@ script_mod! {
                                         flow: Right
                                         spacing: 4
                                         align: Align{y: 0.5}
-                                        // Coloured, or it looks like one more field over the search.
-                                        update_button := HubDestBtn{
+                                        update_lbl := Selectable{
+                                            width: Fill
                                             text: ""
-                                            draw_bg.color: look.mine
-                                            draw_bg.color_hover: look.mine_hover
-                                            draw_bg.color_down: look.mine_down
-                                            draw_bg.color_focus: look.mine
                                         }
+                                        update_button := Go{ text: "" }
                                         update_aside_button := ClearBtn{}
                                     }
-                                    View{
+                                    // On one line in a low, wide window (`low_window.rs`).
+                                    roster_tools := View{
+                                    width: Fill
+                                    height: Fit
+                                    flow: Down
+                                    spacing: 10
+                                    search_box := View{
                                         width: Fill
                                         height: Fit
                                         flow: Overlay
@@ -503,9 +511,26 @@ script_mod! {
                                         height: 44
                                         padding: 0
                                         spacing: 8
+                                        // In a low window: opens the search field in place of the strip.
+                                        low_search := IconBtn{ visible: false text: "\u{f002}" draw_text.text_style.font_size: 15 }
                                         filter_all := BarChip{ text: "" }
                                         filter_unread := BarChip{ text: "" }
                                         filter_turn := BarChip{ text: "" }
+                                        // In a low window the shortcuts of `roster_actions` stand here.
+                                        low_line := SolidView{
+                                            visible: false
+                                            show_bg: true
+                                            draw_bg.color: look.line
+                                            width: 1
+                                            height: 24
+                                        }
+                                        low_new_chat := BarChip{ visible: false text: "New chat" }
+                                        low_invite := BarChip{ visible: false text: "Invite" }
+                                        low_join := BarChip{ visible: false text: "Join" }
+                                        low_scan := BarChip{ visible: false text: "Scan" }
+                                        low_delivery := BarChip{ visible: false text: "Delivery" }
+                                        low_lock := BarChip{ visible: false text: "Lock" }
+                                    }
                                     }
                                 }
                                 // Stable ids — Splash on_render empty branch kept the first
@@ -769,6 +794,8 @@ script_mod! {
                                     menu_live_button := MenuRow{ sign: "\u{f519}" visible: false text: "" }
                                     menu_add_button := MenuRow{ sign: "\u{f234}" text: "Add contact" }
                                     menu_rename_button := MenuRow{ sign: "\u{f304}" visible: false text: "" }
+                                    menu_share_button := MenuRow{ sign: "\u{f1e0}" visible: false text: "" }
+                                    menu_key_button := MenuRow{ sign: "\u{f084}" text: "" }
                                     // This contact only; the switch in Settings covers everyone.
                                     menu_hide_address := View{
                                         visible: false
@@ -1737,9 +1764,15 @@ script_mod! {
                                     draw_text.color: look.ink
                                     draw_text.text_style.font_size: 24
                                 }
-                                add_contact_button := HubDestBtn{ text: "Add contact" }
-                                // Above the names: that list can be long.
-                                blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
+                                // Above the names: that list can be long. Side by side in a low window.
+                                contacts_ways := View{
+                                    width: Fill
+                                    height: Fit
+                                    flow: Down
+                                    spacing: 10
+                                    add_contact_button := HubDestBtn{ text: "Add contact" }
+                                    blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
+                                }
                                 contacts_list := View{
                                     width: Fill
                                     height: Fit
@@ -1854,6 +1887,7 @@ script_mod! {
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
                                 call_voice_switch := Switch{ text: "" }
+                                update_switch := Switch{ text: "" visible: false }
                                 ringtone_button := HubDestBtn{ text: "" }
                                 message_sound_button := HubDestBtn{ text: "" }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
@@ -1923,6 +1957,33 @@ script_mod! {
                         align: Center
                         // Clamped to ≤360 in apply_shell_layout (same as identity_column)
                         // so Save backup / Invite QR / language sheets stay centered on desk.
+                        // In a low window the QR picture of an invitation stands here, beside the
+                        // page instead of on it (`fit_sheet`).
+                        invite_beside := SolidView{
+                            visible: false
+                            show_bg: true
+                            draw_bg.color: #FFFFFF
+                            width: Fit
+                            height: Fit
+                            padding: 18
+                            invite_qr_beside := Image{
+                                width: 280
+                                height: 280
+                            }
+                        }
+                        // The camera's picture of "Scan QR", for the same reason.
+                        scan_beside := SolidView{
+                            visible: false
+                            show_bg: true
+                            draw_bg.color: #0B1220
+                            width: Fit
+                            height: Fit
+                            padding: 12
+                            scan_preview_beside := Image{
+                                width: 320
+                                height: 240
+                            }
+                        }
                         sheet_column := View{
                             width: Fill
                             height: Fill
@@ -2247,7 +2308,18 @@ script_mod! {
                                 height: Fit
                                 flow: Down
                                 spacing: 12
-                                SolidView{
+                                // Above the picture, which holds the name. Only for a contact.
+                                contact_name_box := View{
+                                    visible: false
+                                    width: Fill
+                                    height: Fit
+                                    contact_name_input := Field{
+                                        empty_text: "Display name"
+                                        width: Fill
+                                        height: Fit
+                                    }
+                                }
+                                invite_card := SolidView{
                                     show_bg: true
                                     draw_bg.color: #FFFFFF
                                     width: Fill
@@ -2267,6 +2339,7 @@ script_mod! {
                                     invite_name_switch := Switch{ text: "" }
                                 }
                                 ActionStack{
+                                    other_app_button := StackSecondaryBtn{ text: "" visible: false }
                                     qr_link_button := StackSecondaryBtn{ text: "Copy link" visible: false }
                                     qr_copy_button := StackSecondaryBtn{ text: "Copy QR picture" visible: false }
                                     qr_save_button := StackSecondaryBtn{ text: "Save QR picture" visible: false }

@@ -460,6 +460,11 @@ first_start_note	Rakendust valmistatakse ette. See on vajalik ainult pärast pai
 # ——— A newer version of the Linux package ———
 update_ready	Uus versioon on valmis: {version}
 update_there	Uus versioon on valmis
+update_now	Uuenda
+update_restart	Taaskäivita
+update_after_call	Uuendus paigaldatakse pärast kõnet.
+update_failed	Uuendamine ei õnnestunud.
+update_by_itself	Laadi uued versioonid alla automaatselt
 
 # ——— Call without a microphone ———
 call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.
@@ -518,6 +523,9 @@ mute_always	Alati
 forward	Edasta
 forwarded	Edastatud
 send_to	Saada kellele…
+share_contact	Jaga kontakti
+share_contact_body	Igaüks, kellel see link on, saab kasutajale {name} kirjutada.
+other_app	Muu rakendus…
 go_on	Edasi
 text_sent	Saadetud
 sound_ringtone	Helin

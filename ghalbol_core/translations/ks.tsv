@@ -460,6 +460,11 @@ first_start_note	ایپ چھِ تیار گژھان۔ یہِ چھُ صرف انس
 # ——— A newer version of the Linux package ———
 update_ready	نٔو ورژن چھُ تیار: {version}
 update_there	نٔو ورژن چھُ تیار
+update_now	اَپڈیٹ کٔرِو
+update_restart	دُبارٕ شروٗع کٔرِو
+update_after_call	کالہٕ پَتہٕ گژھہِ اَپڈیٹ اِنسٹال۔
+update_failed	اَپڈیٹ ہیوٚک نہٕ گٔژھِتھ۔
+update_by_itself	نٔوؠ ورژن پانَے ڈاؤن لوڈ کٔرِو
 
 # ——— Call without a microphone ———
 call_not_heard	دۄیِم نفر ہیٚکہِ نہٕ تُہنٛز آواز بوٗزِتھ۔ مائیکروفونس اجازت دِنہٕ خٲطرٕ دَبٲوِو۔
@@ -518,6 +523,9 @@ mute_always	ہمیشہ
 forward	برونٛہہ سوزِو
 forwarded	برونٛہہ سوزنہٕ آو
 send_to	کَمِس سوزِو…
+share_contact	رابطہٕ شیئر کٔرِو
+share_contact_body	یَس نِش یہِ لِنک آسہِ، سُہ ہیٚکہِ {name} لیٖکھِتھ۔
+other_app	بیٛاکھ ایپ…
 go_on	برونٛہہ
 text_sent	سوزنہٕ آو
 sound_ringtone	رِنگ ٹون

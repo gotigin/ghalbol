@@ -460,6 +460,11 @@ first_start_note	De app wordt klaargemaakt. Dit is alleen nodig na het installer
 # ——— A newer version of the Linux package ———
 update_ready	Er is een nieuwe versie klaar: {version}
 update_there	Er is een nieuwe versie klaar
+update_now	Bijwerken
+update_restart	Opnieuw starten
+update_after_call	De update wordt na het gesprek geïnstalleerd.
+update_failed	Het bijwerken is niet gelukt.
+update_by_itself	Nieuwe versies automatisch downloaden
 
 # ——— Call without a microphone ———
 call_not_heard	De ander hoort je niet. Tik om de microfoon toe te staan.
@@ -518,6 +523,9 @@ mute_always	Altijd
 forward	Doorsturen
 forwarded	Doorgestuurd
 send_to	Versturen naar…
+share_contact	Contact delen
+share_contact_body	Iedereen die deze link heeft, kan {name} schrijven.
+other_app	Andere app…
 go_on	Volgende
 text_sent	Verstuurd
 sound_ringtone	Beltoon

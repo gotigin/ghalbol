@@ -482,6 +482,11 @@ first_start_note	アプリを準備しています。これが必要なのは、
 # ——— A newer version of the Linux package ———
 update_ready	新しいバージョンがあります: {version}
 update_there	新しいバージョンがあります
+update_now	更新
+update_restart	再起動
+update_after_call	更新は通話が終わってからインストールされます。
+update_failed	更新できませんでした。
+update_by_itself	新しいバージョンを自動でダウンロード
 
 # ——— Call without a microphone ———
 call_not_heard	相手にあなたの声が聞こえていません。タップしてマイクを許可してください。
@@ -540,6 +545,9 @@ mute_always	常に
 forward	転送
 forwarded	転送しました
 send_to	送信先…
+share_contact	連絡先を共有
+share_contact_body	このリンクを持っている人は誰でも、{name}さんにメッセージを送ることができます。
+other_app	ほかのアプリ…
 go_on	次へ
 text_sent	送信しました
 sound_ringtone	着信音

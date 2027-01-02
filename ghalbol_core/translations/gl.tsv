@@ -482,6 +482,11 @@ first_start_note	Preparando a aplicación. Isto só fai falta despois de instala
 # ——— A newer version of the Linux package ———
 update_ready	Hai unha versión nova lista: {version}
 update_there	Hai unha versión nova lista
+update_now	Actualizar
+update_restart	Reiniciar
+update_after_call	A actualización instalarase despois da chamada.
+update_failed	A actualización non funcionou.
+update_by_itself	Descargar versións novas automaticamente
 
 # ——— Call without a microphone ———
 call_not_heard	A outra persoa non te oe. Toca para permitir o micrófono.
@@ -540,6 +545,9 @@ mute_always	Sempre
 forward	Reenviar
 forwarded	Mensaxe reenviada
 send_to	Enviar a…
+share_contact	Compartir contacto
+share_contact_body	Calquera que teña esta ligazón pode escribir a {name}.
+other_app	Outra aplicación…
 go_on	Seguinte
 text_sent	Enviada
 sound_ringtone	Ton de chamada

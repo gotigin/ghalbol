@@ -53,6 +53,11 @@ pub(crate) struct StripTouch {
     panning: bool,
 }
 
+/// Sheets (backup, invite QR, language, …) and the unlock page share this width.
+pub(crate) fn form_width(window_w: f64) -> f64 {
+    (window_w - 48.0).clamp(240.0, 360.0)
+}
+
 fn is_sideways_drag(travel: DVec2) -> bool {
     travel.x.abs() >= STRIP_DRAG_START && travel.x.abs() > travel.y.abs()
 }
@@ -760,7 +765,7 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
-                            // Android's own gesture ends a touch without a word.
+                            // A finger that was lost without a word.
                             if o.is_some_and(|(uid, ..)| uid == t.uid) {
                                 *o = None;
                             }
@@ -862,7 +867,7 @@ impl App {
         let show_bottom = on_hub && !split && !only && !(chats && self.narrow_show_room);
         let show_roster = chats && !only && (split || !self.narrow_show_room);
         let show_chat = chats && room_open;
-        let form_w = (window_w - 48.0).clamp(240.0, 360.0);
+        let form_w = form_width(window_w);
         let rail = crate::rail::width(window_w);
         let roster_w = if split && show_chat && show_roster {
             crate::pane_divider::list_width(window_w, rail, self.chosen_list_w)
@@ -870,6 +875,7 @@ impl App {
             0.0
         };
         self.list_w = roster_w;
+        self.fit_sheet(cx);
         self.rail_w = rail;
         // Cheap fingerprint — geom spam / no-op tab presses must not repaint hub+identity.
         let sig = (window_w as u64)
@@ -885,7 +891,9 @@ impl App {
             ^ ((only as u64) << 52)
             ^ ((form_w as u64) << 8)
             ^ ((rail as u64) << 20)
-            ^ ((roster_w as u64) << 28);
+            ^ ((roster_w as u64) << 28)
+            // Only a low window is laid out by its height.
+            ^ (if self.low_window() { self.window_height as u64 + 1 } else { 0 }) << 53;
         if sig == self.shell_layout_sig {
             return;
         }
@@ -896,15 +904,6 @@ impl App {
             Walk {
                 width: Size::Fixed(form_w),
                 height: Size::fit(),
-                ..Default::default()
-            },
-        );
-        // Sheets (backup, invite QR, language, …) share the same ≤360 form width.
-        self.ui.view(cx, ids!(sheet_column)).set_walk(
-            cx,
-            Walk {
-                width: Size::Fixed(form_w),
-                height: Size::fill(),
                 ..Default::default()
             },
         );
@@ -944,6 +943,8 @@ impl App {
             .widget(cx, ids!(hub_lock_button))
             .set_visible(cx, on_hub && !show_rail);
 
+        let list_w = if roster_w > 0.0 { roster_w } else if show_rail { window_w - rail } else { window_w };
+        self.fit_window_height(cx, list_w, show_rail);
         if show_rail {
             // Never use a skinny icon-only rail: peer labels ("Contacts", "Settings")
             // must fit with padding + nav marks. Wide windows get a roomier rail.
@@ -1170,7 +1171,7 @@ impl App {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
-        for id in [ids!(paste_input), ids!(pk_input), ids!(alias_input)] {
+        for id in [ids!(paste_input), ids!(pk_input), ids!(alias_input), ids!(contact_name_input)] {
             self.ui.text_input(cx, id).set_text(cx, "");
         }
     }
@@ -1526,6 +1527,7 @@ impl App {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
+        self.shared_name = None;
         self.contact_rows = None;
         self.lists = Default::default();
         self.contacts_file = Default::default();
@@ -1550,6 +1552,7 @@ impl App {
             ids!(paste_input),
             ids!(pk_input),
             ids!(alias_input),
+            ids!(contact_name_input),
             ids!(search_input),
             ids!(people_search),
             ids!(contact_hide_address_warning_lbl),
@@ -1669,6 +1672,7 @@ impl App {
             self.empty_sheet_fields(cx);
         }
         self.page = page.to_string();
+        self.fit_sheet(cx);
         // Here and not in show_sheet: the language page opens without that, and must not keep the
         // buttons of the fingerprint offer.
         for id in [ids!(keep_password_button), ids!(ask_here_button)] {
@@ -1696,8 +1700,7 @@ impl App {
         let body = i18n::shown(&body);
         let action = action.to_string();
         let stop = action.clone();
-        let show_invite = page == crate::app_invite::PAGE;
-        let show_scan = page == "scan";
+        let show_invite = crate::app_invite::is_page(page);
         let show_paste = matches!(
             page,
             "join" | "key" | "password" | "invite" | "biometric" | crate::app_contacts_file::OPEN
@@ -1719,7 +1722,6 @@ impl App {
             ui.sheet_stop.set_text(#(stop))
             ui.status_row.set_visible(false)
             ui.invite_box.set_visible(#(show_invite))
-            ui.scan_frame.set_visible(#(show_scan))
             ui.paste_row.set_visible(#(show_paste))
             ui.pk_row.set_visible(#(show_pk))
             ui.alias_row.set_visible(#(show_alias))
@@ -1733,7 +1735,8 @@ impl App {
         self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_box)).set_visible(cx, show_invite);
-        self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, show_scan);
+        // Here or beside the page.
+        self.fit_sheet(cx);
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, show_paste);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, show_pk);
         self.ui.widget(cx, ids!(alias_row)).set_visible(cx, show_alias);
@@ -1802,6 +1805,7 @@ impl App {
         for id in [
             ids!(hide_address_switch),
             ids!(call_voice_switch),
+            ids!(update_switch),
             ids!(contact_hide_address_switch),
             ids!(google_switch),
             ids!(file_switch),
@@ -1850,6 +1854,8 @@ impl App {
         let lang = self.lang.clone();
         match page {
             crate::app_invite::PAGE => self.open_invite_page(cx),
+            crate::app_invite::CONTACT_PAGE => self.open_share_contact(cx),
+            crate::app_contact::KEY_PAGE => self.show_contact_key(cx),
             "join" => self.show_sheet(
                 cx,
                 page,
@@ -1866,10 +1872,9 @@ impl App {
                     &i18n::tr("scan_again"),
                 );
                 if let Some(png) = scan_placeholder_png() {
-                    let _ = self
-                        .ui
-                        .image(cx, ids!(scan_preview))
-                        .load_png_from_data(cx, &png);
+                    for picture in [ids!(scan_preview), ids!(scan_preview_beside)] {
+                        let _ = self.ui.image(cx, picture).load_png_from_data(cx, &png);
+                    }
                 }
                 let started = self.start_qr_scan();
                 self.show_scan(cx, started);

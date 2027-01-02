@@ -482,6 +482,11 @@ first_start_note	އެޕް ތައްޔާރުކުރަނީ. މިކަން ބޭނުނ�
 # ——— A newer version of the Linux package ———
 update_ready	އައު ވާޝަންއެއް ތައްޔާރު: {version}
 update_there	އައު ވާޝަންއެއް ތައްޔާރު
+update_now	އަޕްޑޭޓްކުރޭ
+update_restart	އަލުން ފަށާ
+update_after_call	ކޯލަށްފަހު އަޕްޑޭޓް އިންސްޓޯލްކުރެވޭނެ.
+update_failed	އަޕްޑޭޓެއް ނުކުރެވުނު.
+update_by_itself	އައު ވާޝަންތައް އަމިއްލައަށް ޑައުންލޯޑްކުރޭ
 
 # ——— Call without a microphone ———
 call_not_heard	އަނެއް މީހާއަކަށް ތިޔަ އަޑެއް ނީވޭ. މައިކްރޮފޯނަށް ހުއްދަދިނުމަށް ފިއްތާ.
@@ -540,6 +545,9 @@ mute_always	އަބަދުވެސް
 forward	ފޯވަޑްކުރޭ
 forwarded	ފޯވަޑްކޮށްފި
 send_to	ފޮނުވާނީ ކާކަށް…
+share_contact	ކޮންޓެކްޓް ޙިއްސާކުރޭ
+share_contact_body	މި ލިންކު އޮތް ކޮންމެ މީހަކަށްވެސް {name} އަށް ލިޔެވޭނެ.
+other_app	އެހެން އެޕެއް…
 go_on	ކުރިއަށް
 text_sent	ފޮނުވިއްޖެ
 sound_ringtone	ރިންގްޓޯން

@@ -460,6 +460,11 @@ first_start_note	Барнома омода мешавад. Ин танҳо па�
 # ——— A newer version of the Linux package ———
 update_ready	Версияи нав омода аст: {version}
 update_there	Версияи нав омода аст
+update_now	Навсозӣ
+update_restart	Аз нав оғоз кардан
+update_after_call	Навсозӣ пас аз занг насб мешавад.
+update_failed	Навсозӣ нашуд.
+update_by_itself	Версияҳои навро худкор боргирӣ кардан
 
 # ——— Call without a microphone ———
 call_not_heard	Шахси дигар шуморо намешунавад. Барои иҷозат додани микрофон ламс кунед.
@@ -518,6 +523,9 @@ mute_always	Ҳамеша
 forward	Ба дигарон фиристодан
 forwarded	Ба дигарон фиристода шуд
 send_to	Ба кӣ фиристодан…
+share_contact	Фиристодани тамос
+share_contact_body	Ҳар касе, ки ин пайвандро дорад, метавонад ба {name} нависад.
+other_app	Барномаи дигар…
 go_on	Оянда
 text_sent	Фиристода шуд
 sound_ringtone	Оҳанги занг

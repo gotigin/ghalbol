@@ -460,6 +460,11 @@ first_start_note	Sovellusta valmistellaan. Tämä on tarpeen vain asennuksen tai
 # ——— A newer version of the Linux package ———
 update_ready	Uusi versio on valmis: {version}
 update_there	Uusi versio on valmis
+update_now	Päivitä
+update_restart	Käynnistä uudelleen
+update_after_call	Päivitys asennetaan puhelun jälkeen.
+update_failed	Päivitys ei onnistunut.
+update_by_itself	Lataa uudet versiot automaattisesti
 
 # ——— Call without a microphone ———
 call_not_heard	Toinen henkilö ei kuule sinua. Salli mikrofoni napauttamalla.
@@ -518,6 +523,9 @@ mute_always	Aina
 forward	Välitä
 forwarded	Välitetty
 send_to	Lähetä vastaanottajalle…
+share_contact	Jaa yhteystieto
+share_contact_body	Kuka tahansa, jolla on tämä linkki, voi kirjoittaa käyttäjälle {name}.
+other_app	Toinen sovellus…
 go_on	Seuraava
 text_sent	Lähetetty
 sound_ringtone	Soittoääni

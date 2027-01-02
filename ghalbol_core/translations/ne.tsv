@@ -482,6 +482,11 @@ first_start_note	एप तयार हुँदै छ। यो इन्स�
 # ——— A newer version of the Linux package ———
 update_ready	नयाँ संस्करण तयार छ: {version}
 update_there	नयाँ संस्करण तयार छ
+update_now	अपडेट गर्नुहोस्
+update_restart	फेरि सुरु गर्नुहोस्
+update_after_call	कलपछि अपडेट इन्स्टल हुनेछ।
+update_failed	अपडेट हुन सकेन।
+update_by_itself	नयाँ संस्करण आफैँ डाउनलोड गर्नुहोस्
 
 # ——— Call without a microphone ———
 call_not_heard	अर्को व्यक्तिले तपाईंलाई सुन्न सक्दैन। माइक्रोफोनलाई अनुमति दिन थिच्नुहोस्।
@@ -540,6 +545,9 @@ mute_always	सधैँ
 forward	अगाडि पठाउनुहोस्
 forwarded	अगाडि पठाइयो
 send_to	कसलाई पठाउने…
+share_contact	सम्पर्क सेयर गर्नुहोस्
+share_contact_body	यो लिंक भएको जोसुकैले {name} लाई लेख्न सक्छ।
+other_app	अर्को एप…
 go_on	अर्को
 text_sent	पठाइयो
 sound_ringtone	रिङटोन

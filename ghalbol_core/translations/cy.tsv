@@ -460,6 +460,11 @@ first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddar
 # ——— A newer version of the Linux package ———
 update_ready	Mae fersiwn newydd yn barod: {version}
 update_there	Mae fersiwn newydd yn barod
+update_now	Diweddaru
+update_restart	Ailgychwyn
+update_after_call	Bydd y diweddariad yn cael ei osod ar ôl yr alwad.
+update_failed	Ni weithiodd y diweddariad.
+update_by_itself	Llwytho fersiynau newydd i lawr yn awtomatig
 
 # ——— Call without a microphone ———
 call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r meicroffon.
@@ -518,6 +523,9 @@ mute_always	Bob amser
 forward	Anfon ymlaen
 forwarded	Wedi’i anfon ymlaen
 send_to	Anfon at…
+share_contact	Rhannu cyswllt
+share_contact_body	Gall unrhyw un sydd â'r ddolen hon ysgrifennu at {name}.
+other_app	Ap arall…
 go_on	Nesaf
 text_sent	Wedi’i anfon
 sound_ringtone	Tôn ffôn

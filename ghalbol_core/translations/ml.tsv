@@ -460,6 +460,11 @@ first_start_note	ആപ്പ് തയ്യാറാക്കുന്നു. 
 # ——— A newer version of the Linux package ———
 update_ready	പുതിയ പതിപ്പ് തയ്യാറാണ്: {version}
 update_there	പുതിയ പതിപ്പ് തയ്യാറാണ്
+update_now	അപ്‌ഡേറ്റ് ചെയ്യുക
+update_restart	വീണ്ടും തുടങ്ങുക
+update_after_call	കോളിന് ശേഷം അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യും.
+update_failed	അപ്‌ഡേറ്റ് നടന്നില്ല.
+update_by_itself	പുതിയ പതിപ്പുകൾ തനിയെ ഡൗൺലോഡ് ചെയ്യുക
 
 # ——— Call without a microphone ———
 call_not_heard	മറ്റേയാൾക്ക് നിങ്ങളെ കേൾക്കാനാകുന്നില്ല. മൈക്രോഫോൺ അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക.
@@ -518,6 +523,9 @@ mute_always	എപ്പോഴും
 forward	കൈമാറുക
 forwarded	കൈമാറി
 send_to	ആർക്ക് അയയ്ക്കണം…
+share_contact	കോൺടാക്റ്റ് പങ്കിടുക
+share_contact_body	ഈ ലിങ്ക് കൈവശമുള്ള ആർക്കും {name} എന്നയാൾക്ക് എഴുതാം.
+other_app	മറ്റൊരു ആപ്പ്…
 go_on	അടുത്തത്
 text_sent	അയച്ചു
 sound_ringtone	റിംഗ്‌ടോൺ

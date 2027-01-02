@@ -146,11 +146,18 @@ fn option_sign(action: &str) -> &'static str {
         "forward" => "\u{f064}",
         "copy" | "copy_link" => "\u{f0c5}",
         "open_link" => "\u{f35d}",
+        "join_link" => "\u{f234}",
         "edit" => "\u{f304}",
         "pin" | "unpin" => "\u{f08d}",
         "remove" | "delete_for_me" | "delete_for_everyone" => "\u{f1f8}",
         _ => "",
     }
+}
+
+/// What a tapped link offers. An invitation or a contact is added here, without a way through the browser.
+fn link_options(link: &str) -> Vec<(&'static str, &'static str)> {
+    let open = if host::invite_preview(link).is_ok() { ("join_link", "add_go") } else { ("open_link", "open") };
+    vec![open, ("copy_link", "copy")]
 }
 
 /// What a transcript holds that was not painted before.
@@ -470,6 +477,10 @@ impl App {
                 self.edit_row(cx, row);
                 return;
             }
+            "join_link" => {
+                self.ask_to_join(cx, &link);
+                return;
+            }
             "open_link" => web_links::open(&link),
             "copy_link" => copy_to_clipboard(cx, &link),
             "copy" => copy_to_clipboard(cx, &self.chat_rows[row].text),
@@ -716,7 +727,7 @@ impl App {
         self.ui.widget(cx, ids!(message_unsigned)).set_visible(cx, false);
         self.ui.label(cx, ids!(message_told)).set_text(cx, &link);
         self.ui.widget(cx, ids!(message_told)).set_visible(cx, true);
-        self.show_message_options(cx, vec![("open_link", "open"), ("copy_link", "copy")]);
+        self.show_message_options(cx, link_options(&link));
         self.tapped_link = link;
     }
 
@@ -885,6 +896,19 @@ mod tests {
     #[test]
     fn a_deleted_message_can_only_be_removed() {
         assert_eq!(row("deleted", false, false, false).options(false), [("remove", "remove")]);
+    }
+
+    #[test]
+    fn an_invitation_in_a_message_is_added_here() {
+        let key = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        let first = |link: &str| link_options(link)[0].0;
+        let (link, _) = host::invite_links(key, Some("Ada L")).unwrap();
+        // As it comes out of the words of a message.
+        let found = web_links::find(&format!("Ada L\n{link}"));
+        assert_eq!(first(&found[0].url), "join_link");
+        assert_eq!(first("https://ghalbol.com/privacy"), "open_link");
+        assert_eq!(first(&format!("https://example.com/connect/{key}")), "open_link");
+        assert!(["join_link", "open_link", "copy_link"].iter().all(|a| !option_sign(a).is_empty()));
     }
 
     #[test]

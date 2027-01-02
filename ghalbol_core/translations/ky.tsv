@@ -460,6 +460,11 @@ first_start_note	Колдонмо даярдалууда. Бул орнотко�
 # ——— A newer version of the Linux package ———
 update_ready	Жаңы версия даяр: {version}
 update_there	Жаңы версия даяр
+update_now	Жаңыртуу
+update_restart	Кайра иштетүү
+update_after_call	Жаңыртуу чалуудан кийин орнотулат.
+update_failed	Жаңыртуу ишке ашкан жок.
+update_by_itself	Жаңы версияларды автоматтык түрдө жүктөө
 
 # ——— Call without a microphone ———
 call_not_heard	Экинчи адам сизди укпай жатат. Микрофонго уруксат берүү үчүн басыңыз.
@@ -518,6 +523,9 @@ mute_always	Дайыма
 forward	Башкага жөнөтүү
 forwarded	Башкага жөнөтүлдү
 send_to	Кимге жөнөтүү…
+share_contact	Байланышты бөлүшүү
+share_contact_body	Бул шилтемеси бар ар бир адам {name} аттуу адамга жаза алат.
+other_app	Башка колдонмо…
 go_on	Кийинки
 text_sent	Жөнөтүлдү
 sound_ringtone	Чалуу обону

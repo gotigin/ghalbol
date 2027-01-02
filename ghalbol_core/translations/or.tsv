@@ -460,6 +460,11 @@ first_start_note	ଆପ୍ ପ୍ରସ୍ତୁତ ହେଉଛି। ଏହା
 # ——— A newer version of the Linux package ———
 update_ready	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ: {version}
 update_there	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ
+update_now	ଅପଡେଟ୍ କରନ୍ତୁ
+update_restart	ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ
+update_after_call	କଲ୍ ପରେ ଅପଡେଟ୍ ଇନଷ୍ଟଲ୍ ହେବ।
+update_failed	ଅପଡେଟ୍ ହୋଇପାରିଲା ନାହିଁ।
+update_by_itself	ନୂଆ ସଂସ୍କରଣ ଆପେ ଆପେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ
 
 # ——— Call without a microphone ———
 call_not_heard	ଅନ୍ୟ ବ୍ୟକ୍ତି ଆପଣଙ୍କୁ ଶୁଣିପାରୁନାହାଁନ୍ତି। ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦେବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।
@@ -518,6 +523,9 @@ mute_always	ସବୁବେଳେ
 forward	ଆଗକୁ ପଠାନ୍ତୁ
 forwarded	ଆଗକୁ ପଠାଗଲା
 send_to	କାହାକୁ ପଠାଇବେ…
+share_contact	ଯୋଗାଯୋଗ ସେୟାର କରନ୍ତୁ
+share_contact_body	ଯାହା ପାଖରେ ଏହି ଲିଙ୍କ୍ ଅଛି, ସେ {name}ଙ୍କୁ ଲେଖିପାରିବେ।
+other_app	ଅନ୍ୟ ଆପ୍…
 go_on	ପରବର୍ତ୍ତୀ
 text_sent	ପଠାଗଲା
 sound_ringtone	ରିଂଟୋନ୍

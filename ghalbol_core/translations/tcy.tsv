@@ -460,6 +460,11 @@ first_start_note	ಆ್ಯಪ್ ತಯಾರಾವೊಂದುಂಡು. ಉಂ
 # ——— A newer version of the Linux package ———
 update_ready	ಪೊಸ ಆವೃತ್ತಿ ತಯಾರ್ ಉಂಡು: {version}
 update_there	ಪೊಸ ಆವೃತ್ತಿ ತಯಾರ್ ಉಂಡು
+update_now	ಅಪ್‌ಡೇಟ್ ಮಲ್ಪುಲೆ
+update_restart	ಕುಡ ಸುರು ಮಲ್ಪುಲೆ
+update_after_call	ಕಾಲ್ ಆಯಿಬೊಕ್ಕ ಅಪ್‌ಡೇಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಪುಂಡು.
+update_failed	ಅಪ್‌ಡೇಟ್ ಆಯಿಜಿ.
+update_by_itself	ಪೊಸ ಆವೃತ್ತಿಲೆನ್ ತನ್ನಾತೆಗ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ
 
 # ——— Call without a microphone ———
 call_not_heard	ಬೊಕೊರಿ ಜನಕ್ಕ್ ಈರೆನ ಪಾತೆರ ಕೇನುಜಿ. ಮೈಕ್ರೊಫೋನ್‌ಗ್ ಅನುಮತಿ ಕೊರ್ಯೆರೆ ಒತ್ತುಲೆ.
@@ -518,6 +523,9 @@ mute_always	ಏಪಲಾ
 forward	ದುಂಬು ಕಡಪುಡುಲೆ
 forwarded	ದುಂಬು ಕಡಪುಡ್ದುಂಡು
 send_to	ಏರೆಗ್ ಕಡಪುಡೊಡು…
+share_contact	ಸಂಪರ್ಕ ಶೇರ್ ಮಲ್ಪುಲೆ
+share_contact_body	ಈ ಲಿಂಕ್ ಇತ್ತಿನ ಏರ್‌ಲಾ {name} ಮೇರೆಗ್ ಬರೆವೊಲಿ.
+other_app	ಬೇತೆ ಆ್ಯಪ್…
 go_on	ದುಂಬು
 text_sent	ಕಡಪುಡ್ದುಂಡು
 sound_ringtone	ರಿಂಗ್‌ಟೋನ್

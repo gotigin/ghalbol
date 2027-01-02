@@ -133,8 +133,12 @@ pub async fn run_media_session(
     let mut out = Vec::with_capacity(FRAME_SAMPLES);
     let silence = vec![0i16; FRAME_SAMPLES];
     let mut small = false;
-    let mut aec = super::aec::CallAec::new();
     let mut loudness = cfg!(target_os = "android").then(Loudness::new);
+    let mut aec = if loudness.is_some() {
+        super::aec::CallAec::for_loud_speaker()
+    } else {
+        super::aec::CallAec::new()
+    };
     let mut link = None;
     let frame_time = Duration::from_millis(super::FRAME_MS as u64);
     // When the next frame of each is due, and when we stop waiting for it.
@@ -184,6 +188,9 @@ pub async fn run_media_session(
                                 loudness.on_mic(src);
                             }
                             let cleaned = aec.clean_capture(src);
+                            if let Some(loudness) = &mut loudness {
+                                loudness.on_sent(&cleaned);
+                            }
                             send(&mut engine, if waiting() { &silence } else { &cleaned });
                             mic_due = Instant::now() + frame_time;
                             mic_limit = mic_due + MIC_LATE;

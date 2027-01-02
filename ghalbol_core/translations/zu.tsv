@@ -482,6 +482,11 @@ first_start_note	Uhlelo lokusebenza luyalungiswa. Lokhu kudingeka kuphela ngemva
 # ——— A newer version of the Linux package ———
 update_ready	Inguqulo entsha isilungile: {version}
 update_there	Inguqulo entsha isilungile
+update_now	Buyekeza
+update_restart	Qala kabusha
+update_after_call	Isibuyekezo sizofakwa ngemva kocingo.
+update_failed	Isibuyekezo asiphumelelanga.
+update_by_itself	Landa izinguqulo ezintsha ngokuzenzakalelayo
 
 # ——— Call without a microphone ———
 call_not_heard	Omunye umuntu akakuzwa. Thepha ukuze uvumele imakrofoni.
@@ -540,6 +545,9 @@ mute_always	Njalo
 forward	Dlulisela
 forwarded	Kudlulisiwe
 send_to	Thumela ku…
+share_contact	Yabelana ngoxhumana naye
+share_contact_body	Noma ubani onale linki angabhalela u-{name}.
+other_app	Olunye uhlelo lokusebenza…
 go_on	Okulandelayo
 text_sent	Kuthunyelwe
 sound_ringtone	Ithoni yokukhala

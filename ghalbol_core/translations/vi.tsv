@@ -482,6 +482,11 @@ first_start_note	Đang chuẩn bị ứng dụng. Việc này chỉ cần sau kh
 # ——— A newer version of the Linux package ———
 update_ready	Đã có phiên bản mới: {version}
 update_there	Đã có phiên bản mới
+update_now	Cập nhật
+update_restart	Khởi động lại
+update_after_call	Bản cập nhật sẽ được cài sau cuộc gọi.
+update_failed	Cập nhật không thành công.
+update_by_itself	Tự động tải phiên bản mới
 
 # ——— Call without a microphone ———
 call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép micrô.
@@ -540,6 +545,9 @@ mute_always	Luôn luôn
 forward	Chuyển tiếp
 forwarded	Đã chuyển tiếp
 send_to	Gửi đến…
+share_contact	Chia sẻ liên hệ
+share_contact_body	Bất kỳ ai có liên kết này đều nhắn tin được cho {name}.
+other_app	Ứng dụng khác…
 go_on	Tiếp
 text_sent	Đã gửi
 sound_ringtone	Nhạc chuông

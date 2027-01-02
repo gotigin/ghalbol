@@ -482,6 +482,11 @@ first_start_note	ऐप तैयार हो रहा है। यह के
 # ——— A newer version of the Linux package ———
 update_ready	नया संस्करण तैयार है: {version}
 update_there	नया संस्करण तैयार है
+update_now	अपडेट करें
+update_restart	फिर से शुरू करें
+update_after_call	कॉल के बाद अपडेट इंस्टॉल होगा।
+update_failed	अपडेट नहीं हो पाया।
+update_by_itself	नए संस्करण अपने आप डाउनलोड करें
 
 # ——— Call without a microphone ———
 call_not_heard	दूसरा व्यक्ति आपको नहीं सुन सकता। माइक्रोफ़ोन की अनुमति देने के लिए टैप करें।
@@ -540,6 +545,9 @@ mute_always	हमेशा
 forward	आगे भेजें
 forwarded	आगे भेजा गया
 send_to	किसे भेजें…
+share_contact	संपर्क साझा करें
+share_contact_body	जिसके पास यह लिंक है, वह {name} को लिख सकता है।
+other_app	दूसरा ऐप…
 go_on	आगे
 text_sent	भेज दिया गया
 sound_ringtone	रिंगटोन

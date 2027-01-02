@@ -482,6 +482,11 @@ first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjon
 # ——— A newer version of the Linux package ———
 update_ready	Hemm verżjoni ġdida lesta: {version}
 update_there	Hemm verżjoni ġdida lesta
+update_now	Aġġorna
+update_restart	Erġa' ibda
+update_after_call	L-aġġornament jiġi installat wara t-telefonata.
+update_failed	L-aġġornament ma ħadimx.
+update_by_itself	Niżżel verżjonijiet ġodda awtomatikament
 
 # ——— Call without a microphone ———
 call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.
@@ -540,6 +545,9 @@ mute_always	Dejjem
 forward	Għaddi
 forwarded	Mgħoddi
 send_to	Ibgħat lil…
+share_contact	Aqsam il-kuntatt
+share_contact_body	Kull min għandu din il-link jista' jikteb lil {name}.
+other_app	App oħra…
 go_on	Li jmiss
 text_sent	Intbagħat
 sound_ringtone	Ton taċ-ċempil

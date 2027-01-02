@@ -9,6 +9,10 @@
 //! raised while [`NearnessCheck`] finds them near, or while it does not know yet and the call goes
 //! directly inside one network. Sound that stays equally loud for longer than any word, as a whistle
 //! does, takes the extra loudness away too.
+//!
+//! A louder loudspeaker also makes more echo, and a small one distorts, which the canceller cannot
+//! remove. It then has to silence the person who talks at the same time. So the extra loudness is
+//! gone at once while anything but silence leaves this device: the own voice, or echo.
 
 use std::collections::VecDeque;
 
@@ -16,7 +20,7 @@ use super::nearness::{Nearness, NearnessCheck};
 use super::spectrum::Spectrum;
 use super::{FRAME_SAMPLES, SAMPLE_RATE_HZ};
 
-const MOST_GAIN_DB: f32 = 9.0;
+const MOST_GAIN_DB: f32 = 6.0;
 /// Sound below the first is not raised, sound above the second fully. Speech comes at -30 to -15.
 const QUIET_DB: f32 = -50.0;
 const SPEECH_DB: f32 = -38.0;
@@ -29,6 +33,15 @@ const BACK_DB: f32 = 40.0 / 200.0;
 const LEAVE_DB: f32 = 60.0 / 200.0;
 /// How fast the extra loudness is allowed again, for each frame: 3 dB a second.
 const MORE_DB: f32 = 3.0 / 50.0;
+/// After our own side has been heard: how long nothing is raised, in frames (0.8 s), and how fast the
+/// extra loudness comes back then, for each frame: 12 dB a second.
+const AFTER_OWN: u32 = 40;
+const AFTER_OWN_DB: f32 = 12.0 / 50.0;
+/// Our own side is heard when it is this loud, and this far above the noise of the room.
+const OWN_DB: f32 = -40.0;
+const ABOVE_ROOM_DB: f32 = 10.0;
+/// How fast the noise of the room is taken to rise, for each frame: 2 dB a second.
+const ROOM_RISES_DB: f32 = 2.0 / 50.0;
 /// How long the last speech counts, in pieces: 300 ms.
 const HOLD: u32 = 60;
 
@@ -52,6 +65,10 @@ pub(super) struct Loudness {
     steady: Steady,
     /// How much is allowed now. It comes back slowly, and nobody hears a step.
     most: f32,
+    /// The same for the time after our own side was heard.
+    most_after_own: f32,
+    own_side: u32,
+    room_db: f32,
     nearness: NearnessCheck,
     mic: Spectrum,
     received: Spectrum,
@@ -67,6 +84,9 @@ impl Loudness {
             hold: 0,
             steady: Steady::new(),
             most: MOST_GAIN_DB,
+            most_after_own: MOST_GAIN_DB,
+            own_side: 0,
+            room_db: OWN_DB,
             nearness: NearnessCheck::new(),
             mic: Spectrum::new(),
             received: Spectrum::new(),
@@ -80,6 +100,17 @@ impl Loudness {
             self.mic.push(pcm);
             self.nearness.on_mic(self.mic.ranges());
         }
+    }
+
+    /// What leaves this device after the echo canceller, 20 ms of it.
+    pub fn on_sent(&mut self, pcm: &[i16]) {
+        let db = level_db(pcm.iter().map(|&s| f32::from(s) / 32768.0));
+        self.room_db = db.min(self.room_db + ROOM_RISES_DB);
+        self.own_side = if db > OWN_DB.max(self.room_db + ABOVE_ROOM_DB) {
+            AFTER_OWN
+        } else {
+            self.own_side.saturating_sub(1)
+        };
     }
 
     /// The call goes directly to a device in our own network.
@@ -113,7 +144,12 @@ impl Loudness {
         } else {
             (self.most + MORE_DB).min(MOST_GAIN_DB)
         };
-        let allowed = if loud { self.most } else { 0.0 };
+        self.most_after_own = if self.own_side > 0 {
+            0.0
+        } else {
+            (self.most_after_own + AFTER_OWN_DB).min(MOST_GAIN_DB)
+        };
+        let allowed = if loud { self.most.min(self.most_after_own) } else { 0.0 };
         for piece in pcm.chunks_exact_mut(PIECE) {
             let mut next = [0.0; PIECE];
             for (n, s) in next.iter_mut().zip(piece.iter()) {
@@ -229,7 +265,7 @@ mod tests {
 
     #[test]
     fn a_voice_gets_louder_and_never_crackles() {
-        for (height, least) in [(6_000.0, 8.0), (18_000.0, 3.0), (32_000.0, 0.0)] {
+        for (height, least) in [(6_000.0, 5.5), (18_000.0, 3.0), (32_000.0, 0.0)] {
             let voice = words(4, height, 140.0);
             let out = play(&mut Loudness::new(), &voice, true);
             let more = db(&out) - db(&voice);
@@ -291,7 +327,7 @@ mod tests {
             let from = SAMPLE_RATE_HZ as usize;
             assert_eq!(out[from + PIECE..], voice[from..voice.len() - PIECE], "near {near}");
             let out = play(&mut loudness, &words(12, 6_000.0, 140.0), true);
-            assert!(db(&out[9 * from..]) > db(&voice) + 5.0, "near {near}: and then it comes back");
+            assert!(db(&out[9 * from..]) > db(&voice) + 4.0, "near {near}: and then it comes back");
         }
     }
 
@@ -304,6 +340,32 @@ mod tests {
         assert_eq!(out[PIECE..], voice[..voice.len() - PIECE], "not known yet, one network");
         loudness.set_same_network(false);
         let out = play(&mut loudness, &voice, true);
-        assert!(db(&out[voice.len() / 2..]) > db(&voice) + 5.0, "different networks");
+        assert!(db(&out[voice.len() / 2..]) > db(&voice) + 4.0, "different networks");
+    }
+
+    #[test]
+    fn nothing_is_raised_while_our_own_side_is_heard() {
+        let voice = words(4, 6_000.0, 140.0);
+        let mut loudness = Loudness::new();
+        // The noise of the room is not our voice, however long it lasts.
+        let mut call = |own: &dyn Fn(usize) -> i16| {
+            let mut out = voice.clone();
+            for (i, frame) in out.chunks_exact_mut(FRAME_SAMPLES).enumerate() {
+                let sent: Vec<i16> =
+                    (0..FRAME_SAMPLES).map(|k| if k % 2 == 0 { own(i) } else { -own(i) }).collect();
+                loudness.on_sent(&sent);
+                loudness.run(frame, true);
+            }
+            db(&out[voice.len() / 2..]) - db(&voice[voice.len() / 2..])
+        };
+        assert!(call(&|_| 30) > 4.0, "quiet room");
+        assert!(call(&|i| if i % 25 < 15 { 3_000 } else { 30 }).abs() < 0.2, "we talk, too");
+        assert!(call(&|_| 30) > 4.0, "we listen again");
+        assert!(call(&|_| 200) > 4.0, "fan");
+        // Loud noise counts as our voice only until it is known.
+        for _ in 0..5 {
+            call(&|_| 700);
+        }
+        assert!(call(&|_| 700) > 4.0, "street");
     }
 }

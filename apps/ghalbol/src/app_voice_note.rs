@@ -27,6 +27,8 @@ pub(crate) struct VoiceNotes {
     held: bool,
     /// It has been on the lock: letting go does not end the recording.
     locked: bool,
+    /// See [`host::touches_lost`].
+    lost: i32,
     /// The bar as it is on screen.
     bar: Bar,
     /// Recorded and not sent, by chat.
@@ -72,7 +74,8 @@ impl App {
         if microphone.clicked(actions) {
             self.let_go(cx, true);
         }
-        if microphone.released(actions) {
+        // Not when Android took the finger away: `back_while_held` or the next touch decides then.
+        if microphone.released(actions) && self.voice.lost == host::touches_lost() {
             self.let_go(cx, false);
         }
         if self.ui.button(cx, ids!(record_discard_button)).clicked(actions) {
@@ -112,6 +115,7 @@ impl App {
         match host::voice_note_toggle() {
             Ok(_) => {
                 self.voice.held = true;
+                self.voice.lost = host::touches_lost();
                 self.voice.locked = false;
             }
             Err(e) => self.show_chat_error(cx, e),
@@ -149,7 +153,7 @@ impl App {
     }
 
     /// Android's own Back gesture begins at the same edge. It takes the finger away from the app,
-    /// which only hears of Back: that is the slide away from the microphone, and the chat stays.
+    /// and Back follows: that is the slide away from the microphone, and the chat stays.
     pub(crate) fn back_while_held(&mut self, cx: &mut Cx) -> bool {
         let held = self.voice.held;
         self.let_go(cx, false);
@@ -162,8 +166,8 @@ impl App {
         if !self.voice.held || self.voice.locked {
             return;
         }
-        // A gesture of Android that was broken off takes the finger away without a word. The next
-        // one finds the recording going on without a finger, with its buttons.
+        // After a gesture of Android that was broken off no Back follows. The next finger finds the
+        // recording going on without one, with its buttons.
         if let Event::TouchUpdate(e) = event
             && e.touches.len() == 1
             && e.touches[0].state == TouchState::Start

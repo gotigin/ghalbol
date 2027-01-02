@@ -482,6 +482,11 @@ first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinye
 # ——— A newer version of the Linux package ———
 update_ready	Ụdị ọhụrụ adịla njikere: {version}
 update_there	Ụdị ọhụrụ adịla njikere
+update_now	Melite
+update_restart	Malitegharịa
+update_after_call	A ga-etinye mmelite ahụ ma oku gwụchaa.
+update_failed	Mmelite ahụ arụghị ọrụ.
+update_by_itself	Budata ụdị ọhụrụ na-akpaghị aka
 
 # ——— Call without a microphone ———
 call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.
@@ -540,6 +545,9 @@ mute_always	Mgbe niile
 forward	Zigaharịa
 forwarded	Ezigaharịala
 send_to	Zigara…
+share_contact	Kesaa kọntaktị
+share_contact_body	Onye ọ bụla nwere njikọ a nwere ike idegara {name} ozi.
+other_app	Ngwa ọzọ…
 go_on	Osote
 text_sent	Ezipụla
 sound_ringtone	Ụda oku

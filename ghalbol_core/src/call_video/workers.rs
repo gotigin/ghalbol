@@ -11,7 +11,9 @@ use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc;
 
+use super::i420_downscale_max_edge;
 use super::codec::{EncodedVideoFrame, RawVideoFrame, VideoDecoder, VideoEncoder};
+use super::even::Decoded;
 
 /// Pictures waiting for the encoder. More would only add delay.
 const ENCODE_QUEUE: usize = 1;
@@ -54,6 +56,8 @@ impl Watch {
 
 struct EncodeJob {
     frame: RawVideoFrame,
+    /// Largest side to encode.
+    max_edge: u32,
     force_keyframe: bool,
     captured: u32,
 }
@@ -66,6 +70,8 @@ pub struct Encoded {
 
 pub struct EncodeWorker {
     jobs: SyncSender<EncodeJob>,
+    /// Pictures the encoder has not begun yet.
+    waiting: Arc<AtomicUsize>,
     /// New bitrate (upper half) and pictures per second for the encoder, 0 = unchanged.
     rate: Arc<AtomicU64>,
     watch: Arc<Watch>,
@@ -77,7 +83,25 @@ impl EncodeWorker {
     pub fn spawn(
         mut encoder: Box<dyn VideoEncoder>,
     ) -> Result<(Self, mpsc::Receiver<Result<Encoded, String>>), String> {
-        let (jobs, rx): (_, Receiver<EncodeJob>) = sync_channel(ENCODE_QUEUE);
+        // Making a picture smaller takes a while. On a thread of its own it holds up neither the session
+        // nor the encoder, which would then pass for too slow.
+        let (jobs, unscaled): (_, Receiver<EncodeJob>) = sync_channel(ENCODE_QUEUE);
+        let (scaled, rx) = sync_channel::<EncodeJob>(ENCODE_QUEUE);
+        std::thread::Builder::new()
+            .name("call-video-scale".into())
+            .spawn(move || {
+                while let Ok(mut job) = unscaled.recv() {
+                    if job.frame.width.max(job.frame.height) > job.max_edge {
+                        job.frame = i420_downscale_max_edge(&job.frame, job.max_edge);
+                    }
+                    if scaled.send(job).is_err() {
+                        return;
+                    }
+                }
+            })
+            .map_err(|e| format!("video scale thread: {e}"))?;
+        let waiting = Arc::new(AtomicUsize::new(0));
+        let begun = Arc::clone(&waiting);
         let (tx, out) = mpsc::channel(8);
         let rate = Arc::new(AtomicU64::new(0));
         let new_rate = Arc::clone(&rate);
@@ -87,6 +111,7 @@ impl EncodeWorker {
             .name("call-video-enc".into())
             .spawn(move || {
                 while let Ok(job) = rx.recv() {
+                    begun.fetch_sub(1, Ordering::AcqRel);
                     let coded = watched.during(|| {
                         let rate = new_rate.swap(0, Ordering::AcqRel);
                         if rate > 0 {
@@ -111,7 +136,7 @@ impl EncodeWorker {
                 }
             })
             .map_err(|e| format!("video encoder thread: {e}"))?;
-        Ok((Self { jobs, rate, watch, thread }, out))
+        Ok((Self { jobs, waiting, rate, watch, thread }, out))
     }
 
     /// The thread will not take another picture.
@@ -120,13 +145,33 @@ impl EncodeWorker {
     }
 
     /// False when the encoder is still busy with earlier pictures: this one is skipped.
-    pub fn encode(&self, frame: RawVideoFrame, force_keyframe: bool, captured: u32) -> bool {
+    pub fn encode(
+        &self,
+        frame: RawVideoFrame,
+        max_edge: u32,
+        force_keyframe: bool,
+        captured: u32,
+    ) -> bool {
         let job = EncodeJob {
             frame,
+            max_edge,
             force_keyframe,
             captured,
         };
-        !matches!(self.jobs.try_send(job), Err(TrySendError::Full(_)))
+        // One more may be on its way through the thread that makes it smaller. Two camera pictures often
+        // come close together, and the encoder is not too slow because of that.
+        let scaled = job.frame.width.max(job.frame.height) > max_edge;
+        if self.waiting.load(Ordering::Acquire) >= ENCODE_QUEUE + usize::from(scaled) {
+            return false;
+        }
+        self.waiting.fetch_add(1, Ordering::AcqRel);
+        match self.jobs.try_send(job) {
+            Err(TrySendError::Full(_)) => {
+                self.waiting.fetch_sub(1, Ordering::AcqRel);
+                false
+            }
+            _ => true,
+        }
     }
 
     pub fn set_rate(&self, bps: u32, fps: u32) {
@@ -134,8 +179,14 @@ impl EncodeWorker {
     }
 }
 
+struct DecodeJob {
+    frame: EncodedVideoFrame,
+    /// When its turn on the screen is.
+    due: Option<Instant>,
+}
+
 pub struct DecodeWorker {
-    jobs: SyncSender<EncodedVideoFrame>,
+    jobs: SyncSender<DecodeJob>,
     waiting: Arc<AtomicUsize>,
     failed: Arc<AtomicBool>,
     watch: Arc<Watch>,
@@ -147,9 +198,9 @@ impl DecodeWorker {
     /// since the last one.
     pub fn spawn(
         mut decoder: Box<dyn VideoDecoder>,
-        mut show: impl FnMut(RawVideoFrame, Duration) + Send + 'static,
+        mut show: impl FnMut(Decoded, Duration) + Send + 'static,
     ) -> Result<Self, String> {
-        let (jobs, rx) = sync_channel::<EncodedVideoFrame>(DECODE_QUEUE);
+        let (jobs, rx) = sync_channel::<DecodeJob>(DECODE_QUEUE);
         let waiting = Arc::new(AtomicUsize::new(0));
         let failed = Arc::new(AtomicBool::new(false));
         let (left, error) = (Arc::clone(&waiting), Arc::clone(&failed));
@@ -160,6 +211,8 @@ impl DecodeWorker {
             .spawn(move || {
                 let mut busy = Duration::ZERO;
                 let mut poll_until = Instant::now();
+                // Of the newest frame. A decoder that holds one back does so each time.
+                let mut turn = None;
                 loop {
                     let next = if Instant::now() < poll_until {
                         rx.recv_timeout(POLL_EVERY)
@@ -168,9 +221,10 @@ impl DecodeWorker {
                     };
                     let began = Instant::now();
                     let picture = match next {
-                        Ok(frame) => {
+                        Ok(job) => {
                             poll_until = began + POLL_FOR;
-                            let picture = watched.during(|| decoder.decode(&frame));
+                            turn = job.due.map(|due| (due, began));
+                            let picture = watched.during(|| decoder.decode(&job.frame));
                             left.fetch_sub(1, Ordering::AcqRel);
                             picture
                         }
@@ -179,7 +233,10 @@ impl DecodeWorker {
                     };
                     busy += began.elapsed();
                     match picture {
-                        Ok(Some(picture)) => show(picture, std::mem::take(&mut busy)),
+                        Ok(Some(picture)) => {
+                            let decoded = Decoded { picture, turn, ready: Instant::now() };
+                            show(decoded, std::mem::take(&mut busy));
+                        }
                         Ok(None) => {}
                         Err(e) => {
                             crate::p2p::native_log::warn("call_video", format!("decode: {e}"));
@@ -208,9 +265,9 @@ impl DecodeWorker {
     }
 
     /// Call only while [`Self::has_room`]: a frame lost here would break those after it.
-    pub fn decode(&self, frame: EncodedVideoFrame) {
+    pub fn decode(&self, frame: EncodedVideoFrame, due: Option<Instant>) {
         self.waiting.fetch_add(1, Ordering::AcqRel);
-        if self.jobs.try_send(frame).is_err() {
+        if self.jobs.try_send(DecodeJob { frame, due }).is_err() {
             self.waiting.fetch_sub(1, Ordering::AcqRel);
             self.failed.store(true, Ordering::Release);
         }

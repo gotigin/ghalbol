@@ -482,6 +482,11 @@ first_start_note	يجري تجهيز التطبيق. هذا لازم فقط بع
 # ——— A newer version of the Linux package ———
 update_ready	يتوفر إصدار جديد: {version}
 update_there	يتوفر إصدار جديد
+update_now	تحديث
+update_restart	إعادة التشغيل
+update_after_call	سيُثبَّت التحديث بعد المكالمة.
+update_failed	لم ينجح التحديث.
+update_by_itself	تنزيل الإصدارات الجديدة تلقائيًا
 
 # ——— Call without a microphone ———
 call_not_heard	لا يستطيع الطرف الآخر سماعك. اضغط للسماح باستخدام الميكروفون.
@@ -540,6 +545,9 @@ mute_always	دائمًا
 forward	إعادة توجيه
 forwarded	تمت إعادة التوجيه
 send_to	إرسال إلى…
+share_contact	مشاركة جهة الاتصال
+share_contact_body	يمكن لأي شخص لديه هذا الرابط أن يكتب إلى {name}.
+other_app	تطبيق آخر…
 go_on	التالي
 text_sent	تم الإرسال
 sound_ringtone	نغمة الرنين

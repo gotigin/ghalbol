@@ -482,6 +482,11 @@ first_start_note	Հավելվածը պատրաստվում է։ Սա անհրա�
 # ——— A newer version of the Linux package ———
 update_ready	Նոր տարբերակը պատրաստ է՝ {version}
 update_there	Նոր տարբերակը պատրաստ է
+update_now	Թարմացնել
+update_restart	Վերագործարկել
+update_after_call	Թարմացումը կտեղադրվի զանգից հետո։
+update_failed	Թարմացումը չհաջողվեց։
+update_by_itself	Նոր տարբերակներն ինքնաշխատ ներբեռնել
 
 # ——— Call without a microphone ———
 call_not_heard	Մյուս անձը ձեզ չի լսում։ Հպեք՝ խոսափողը թույլատրելու համար։
@@ -540,6 +545,9 @@ mute_always	Միշտ
 forward	Փոխանցել
 forwarded	Փոխանցված է
 send_to	Ուղարկել…
+share_contact	Կիսվել կոնտակտով
+share_contact_body	Ով ունի այս հղումը, կարող է գրել {name}-ին։
+other_app	Այլ հավելված…
 go_on	Հաջորդը
 text_sent	Ուղարկվեց
 sound_ringtone	Զանգի մեղեդի

@@ -460,6 +460,11 @@ first_start_note	Aplikasi sedang disiapkan. Ini hanya diperlukan setelah pemasan
 # ——— A newer version of the Linux package ———
 update_ready	Versi baru sudah siap: {version}
 update_there	Versi baru sudah siap
+update_now	Perbarui
+update_restart	Mulai ulang
+update_after_call	Pembaruan dipasang setelah panggilan.
+update_failed	Pembaruan tidak berhasil.
+update_by_itself	Unduh versi baru secara otomatis
 
 # ——— Call without a microphone ———
 call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.
@@ -518,6 +523,9 @@ mute_always	Selalu
 forward	Teruskan
 forwarded	Diteruskan
 send_to	Kirim ke…
+share_contact	Bagikan kontak
+share_contact_body	Siapa pun yang memiliki tautan ini dapat menulis kepada {name}.
+other_app	Aplikasi lain…
 go_on	Lanjut
 text_sent	Terkirim
 sound_ringtone	Nada dering

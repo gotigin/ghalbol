@@ -460,6 +460,11 @@ first_start_note	Застосунок готується до роботи. Це
 # ——— A newer version of the Linux package ———
 update_ready	Готова нова версія: {version}
 update_there	Готова нова версія
+update_now	Оновити
+update_restart	Перезапустити
+update_after_call	Оновлення встановиться після дзвінка.
+update_failed	Оновити не вдалося.
+update_by_itself	Завантажувати нові версії автоматично
 
 # ——— Call without a microphone ———
 call_not_heard	Співрозмовник вас не чує. Натисніть, щоб дозволити мікрофон.
@@ -518,6 +523,9 @@ mute_always	Завжди
 forward	Переслати
 forwarded	Переслано
 send_to	Надіслати кому…
+share_contact	Поділитися контактом
+share_contact_body	Кожен, хто має це посилання, може написати користувачу {name}.
+other_app	Інший застосунок…
 go_on	Далі
 text_sent	Надіслано
 sound_ringtone	Мелодія дзвінка

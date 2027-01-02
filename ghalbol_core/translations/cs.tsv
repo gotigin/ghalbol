@@ -482,6 +482,11 @@ first_start_note	Aplikace se připravuje. Je to potřeba jen po instalaci nebo a
 # ——— A newer version of the Linux package ———
 update_ready	Je připravena nová verze: {version}
 update_there	Je připravena nová verze
+update_now	Aktualizovat
+update_restart	Restartovat
+update_after_call	Aktualizace se nainstaluje po hovoru.
+update_failed	Aktualizace se nezdařila.
+update_by_itself	Stahovat nové verze automaticky
 
 # ——— Call without a microphone ———
 call_not_heard	Druhá osoba vás neslyší. Klepnutím povolíte mikrofon.
@@ -540,6 +545,9 @@ mute_always	Vždy
 forward	Přeposlat
 forwarded	Přeposláno
 send_to	Odeslat komu…
+share_contact	Sdílet kontakt
+share_contact_body	Kdo má tento odkaz, může uživateli {name} psát.
+other_app	Jiná aplikace…
 go_on	Další
 text_sent	Odesláno
 sound_ringtone	Vyzvánění

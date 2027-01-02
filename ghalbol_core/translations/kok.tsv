@@ -460,6 +460,11 @@ first_start_note	ऍप तयार जाता. हें फकत इन्
 # ——— A newer version of the Linux package ———
 update_ready	नवी आवृत्ती तयार आसा: {version}
 update_there	नवी आवृत्ती तयार आसा
+update_now	अपडेट करात
+update_restart	परत सुरू करात
+update_after_call	कॉला उपरांत अपडेट इन्स्टॉल जातलें.
+update_failed	अपडेट जावंक शकलें ना.
+update_by_itself	नव्यो आवृत्त्यो आपसूक डाउनलोड करात
 
 # ——— Call without a microphone ———
 call_not_heard	दुसऱ्या मनशाक तुमचें आयकूंक येना. मायक्रोफोनाक परवानगी दिवपाक दाबात.
@@ -518,6 +523,9 @@ mute_always	सदांच
 forward	फुडें धाडात
 forwarded	फुडें धाडलें
 send_to	कोणाक धाडात…
+share_contact	संपर्क शेअर करात
+share_contact_body	जाचे कडेन ही लिंक आसा, तो {name} हांकां बरोवंक शकता.
+other_app	दुसरें ॲप…
 go_on	फुडें
 text_sent	धाडलें
 sound_ringtone	रिंगटोन

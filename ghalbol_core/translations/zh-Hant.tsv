@@ -482,6 +482,11 @@ first_start_note	正在準備應用程式。只有在安裝或更新後才需要
 # ——— A newer version of the Linux package ———
 update_ready	新版本已就緒：{version}
 update_there	新版本已就緒
+update_now	更新
+update_restart	重新啟動
+update_after_call	通話結束後會安裝更新。
+update_failed	更新失敗。
+update_by_itself	自動下載新版本
 
 # ——— Call without a microphone ———
 call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。
@@ -540,6 +545,9 @@ mute_always	永久
 forward	轉寄
 forwarded	已轉寄
 send_to	傳送給…
+share_contact	分享聯絡人
+share_contact_body	擁有這個連結的任何人都能傳訊息給 {name}。
+other_app	其他應用程式…
 go_on	下一步
 text_sent	已傳送
 sound_ringtone	鈴聲

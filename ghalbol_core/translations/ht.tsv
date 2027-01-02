@@ -482,6 +482,11 @@ first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon o
 # ——— A newer version of the Linux package ———
 update_ready	Yon nouvo vèsyon pare: {version}
 update_there	Yon nouvo vèsyon pare
+update_now	Mete ajou
+update_restart	Relanse
+update_after_call	Mizajou a ap enstale apre apèl la.
+update_failed	Mizajou a pa mache.
+update_by_itself	Telechaje nouvo vèsyon yo otomatikman
 
 # ——— Call without a microphone ———
 call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.
@@ -540,6 +545,9 @@ mute_always	Toujou
 forward	Transfere
 forwarded	Transfere deja
 send_to	Voye bay…
+share_contact	Pataje kontak
+share_contact_body	Nenpòt moun ki gen lyen sa a ka ekri {name}.
+other_app	Yon lòt aplikasyon…
 go_on	Swivan
 text_sent	Voye deja
 sound_ringtone	Sonnri

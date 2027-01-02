@@ -482,6 +482,11 @@ first_start_note	Aplikacija se priprema. To je potrebno samo nakon instalacije i
 # ——— A newer version of the Linux package ———
 update_ready	Nova verzija je spremna: {version}
 update_there	Nova verzija je spremna
+update_now	Ažuriraj
+update_restart	Ponovno pokreni
+update_after_call	Ažuriranje će se instalirati nakon poziva.
+update_failed	Ažuriranje nije uspjelo.
+update_by_itself	Automatski preuzimaj nove verzije
 
 # ——— Call without a microphone ———
 call_not_heard	Druga osoba vas ne čuje. Dodirnite da dopustite mikrofon.
@@ -540,6 +545,9 @@ mute_always	Uvijek
 forward	Proslijedi
 forwarded	Proslijeđeno
 send_to	Pošalji osobi…
+share_contact	Podijeli kontakt
+share_contact_body	Svatko tko ima ovu poveznicu može pisati osobi {name}.
+other_app	Druga aplikacija…
 go_on	Dalje
 text_sent	Poslano
 sound_ringtone	Melodija zvona

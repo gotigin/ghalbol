@@ -482,6 +482,11 @@ first_start_note	กำลัง​เตรียม​แอป จำเป�
 # ——— A newer version of the Linux package ———
 update_ready	เวอร์ชันใหม่พร้อมแล้ว: {version}
 update_there	เวอร์ชันใหม่พร้อมแล้ว
+update_now	อัปเดต
+update_restart	เริ่มใหม่
+update_after_call	จะติดตั้ง​อัปเดต​หลังวางสาย
+update_failed	อัปเดตไม่สำเร็จ
+update_by_itself	ดาวน์โหลด​เวอร์ชันใหม่​โดยอัตโนมัติ
 
 # ——— Call without a microphone ———
 call_not_heard	อีกฝ่าย​ไม่ได้ยิน​เสียง​คุณ แตะ​เพื่อ​อนุญาต​ไมโครโฟน
@@ -540,6 +545,9 @@ mute_always	ตลอดไป
 forward	ส่ง​ต่อ
 forwarded	ส่ง​ต่อ​แล้ว
 send_to	ส่ง​ถึง…
+share_contact	แชร์​รายชื่อ​ติดต่อ
+share_contact_body	ใครก็ตามที่มี​ลิงก์นี้ จะเขียนถึง {name} ได้
+other_app	แอป​อื่น…
 go_on	ถัดไป
 text_sent	ส่ง​แล้ว
 sound_ringtone	เสียงเรียกเข้า

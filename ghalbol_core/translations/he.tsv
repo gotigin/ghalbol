@@ -482,6 +482,11 @@ first_start_note	האפליקציה מתכוננת. זה נדרש רק אחרי 
 # ——— A newer version of the Linux package ———
 update_ready	גרסה חדשה מוכנה: {version}
 update_there	גרסה חדשה מוכנה
+update_now	עדכון
+update_restart	הפעלה מחדש
+update_after_call	העדכון יותקן אחרי השיחה.
+update_failed	העדכון לא הצליח.
+update_by_itself	הורדת גרסאות חדשות באופן אוטומטי
 
 # ——— Call without a microphone ———
 call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי לאפשר את המיקרופון.
@@ -540,6 +545,9 @@ mute_always	תמיד
 forward	העברה
 forwarded	הועבר
 send_to	שליחה אל…
+share_contact	שיתוף איש קשר
+share_contact_body	כל מי שיש לו את הקישור הזה יכול לכתוב אל {name}.
+other_app	אפליקציה אחרת…
 go_on	הבא
 text_sent	נשלח
 sound_ringtone	רינגטון

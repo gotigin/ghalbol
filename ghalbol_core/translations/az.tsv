@@ -482,6 +482,11 @@ first_start_note	Tətbiq hazırlanır. Bu, yalnız quraşdırmadan və ya yenil�
 # ——— A newer version of the Linux package ———
 update_ready	Yeni versiya hazırdır: {version}
 update_there	Yeni versiya hazırdır
+update_now	Yenilə
+update_restart	Yenidən başlat
+update_after_call	Yeniləmə zəngdən sonra quraşdırılacaq.
+update_failed	Yeniləmə alınmadı.
+update_by_itself	Yeni versiyaları avtomatik endir
 
 # ——— Call without a microphone ———
 call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün toxunun.
@@ -540,6 +545,9 @@ mute_always	Həmişə
 forward	Yönləndir
 forwarded	Yönləndirildi
 send_to	Kimə göndərilsin…
+share_contact	Kontaktı paylaş
+share_contact_body	Bu linki olan hər kəs {name} adlı şəxsə yaza bilər.
+other_app	Başqa tətbiq…
 go_on	Növbəti
 text_sent	Göndərildi
 sound_ringtone	Zəng melodiyası

@@ -460,6 +460,11 @@ first_start_note	Приложението се подготвя. Това е н�
 # ——— A newer version of the Linux package ———
 update_ready	Готова е нова версия: {version}
 update_there	Готова е нова версия
+update_now	Обнови
+update_restart	Рестартирай
+update_after_call	Обновлението ще се инсталира след разговора.
+update_failed	Обновлението не успя.
+update_by_itself	Автоматично изтегляне на нови версии
 
 # ——— Call without a microphone ———
 call_not_heard	Другият човек не ви чува. Докоснете, за да разрешите микрофона.
@@ -518,6 +523,9 @@ mute_always	Винаги
 forward	Препрати
 forwarded	Препратено
 send_to	Изпрати до…
+share_contact	Сподели контакта
+share_contact_body	Всеки, който има този линк, може да пише на {name}.
+other_app	Друго приложение…
 go_on	Напред
 text_sent	Изпратено
 sound_ringtone	Мелодия за звънене

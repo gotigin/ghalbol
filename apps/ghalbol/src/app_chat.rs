@@ -3,8 +3,10 @@ use crate::nav_bar::NavBarWidgetRefExt;
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, FileStanding, RosterEntry};
+use ghalbol_core::self_update;
 use crate::app_call::AfterQuestion;
 use crate::app_chat_list::ListFilter;
+use crate::app_invite::shape_within;
 use crate::App;
 use crate::app_message::Fresh;
 use crate::chat_helpers::*;
@@ -126,6 +128,14 @@ impl App {
             "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
             crate::app_invite::PAGE => {
                 self.invite_sheet_go(cx);
+                return;
+            }
+            crate::app_invite::CONTACT_PAGE => {
+                self.send_contact(cx);
+                return;
+            }
+            crate::app_contact::KEY_PAGE => {
+                self.copy_contact_key(cx);
                 return;
             }
             "scan" => {
@@ -651,7 +661,6 @@ impl App {
         // Short ActionBar label (same word as the Invite hub peer) — not "My invitation".
         let invite_chip = invite_tab.clone();
         let settings = i18n::text(lang, i18n::Key::Settings).to_string();
-        let contacts_menu = contacts.clone();
         let voice_call = i18n::text(lang, i18n::Key::VoiceCall).to_string();
         let video_call = i18n::text(lang, i18n::Key::VideoCall).to_string();
         let add_menu = i18n::phrase(lang, "add_short");
@@ -690,8 +699,8 @@ impl App {
         let (t_download, t_open, t_save, t_unknown) =
             (tx("download"), tx("open"), tx("save_short"), tx("unknown"));
         let scan_chip = tx("scan");
-        let contacts_title = contacts_menu.clone();
-        let nav_blocked = tx("nav_blocked");
+        // Two buttons share a line in a low window.
+        let nav_blocked = tx(if self.low_window() { "blocked" } else { "nav_blocked" });
         let (invite_title, show_qr_full) = (tx("invite"), tx("show_qr_invitation"));
         let (copy_invite, copy_key, join_title) =
             (tx("copy_invitation_link"), tx("copy_public_key"), tx("join_someone"));
@@ -755,7 +764,6 @@ impl App {
             ui.trust_text_lbl.set_text(#(trust_text))
             ui.trust_add_button.set_text(#(trust_add))
             ui.trust_block_button.set_text(#(trust_block))
-            ui.contacts_title_lbl.set_text(#(contacts_title))
             ui.invite_title_lbl.set_text(#(invite_title))
             ui.invite_copy_button.set_text(#(copy_invite))
             ui.key_copy_button.set_text(#(copy_key))
@@ -786,6 +794,7 @@ impl App {
             self.ui.check_box(cx, id).set_text(&tx("hide_address"));
         }
         self.ui.check_box(cx, ids!(call_voice_switch)).set_text(&tx("call_voice"));
+        self.ui.check_box(cx, ids!(update_switch)).set_text(&tx("update_by_itself"));
         self.ui
             .text_input(cx, ids!(hide_address_warning_lbl))
             .set_text(cx, &tx("hide_address_warning"));
@@ -829,8 +838,9 @@ impl App {
             ui.delivery_nav_button.set_text(#(nav_delivery))
             ui.invite_button_id.set_text(#(show_qr_full))
         });
+        self.name_twins(cx);
         let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, password);
-        let _ = (about, language, scan_file, contacts_menu);
+        let _ = (about, language, scan_file);
         // Composer/mic/attach stay FA IconBtn glyphs — keep Key variants constructed
         // so catalogs stay complete without translating onto icon faces.
         let _chrome_icon_keys = (
@@ -1287,7 +1297,7 @@ impl App {
         let searching = !self.search.trim().is_empty();
         let mut shown = 0usize;
         let most = self.lists.chats.drawn;
-        self.show_filters(cx, roster.iter().filter(|r| r.your_turn && !r.is_blocked).count());
+        self.show_filters(cx, &roster);
         let filter = self.list_filter();
         let ask = if filter == ListFilter::YourTurn { "1" } else { "0" };
         script_eval!(cx, {
@@ -1389,6 +1399,10 @@ impl App {
         self.ui
             .check_box(cx, ids!(call_voice_switch))
             .set_active(cx, host::call_voice(&session.app_namespace), Animate::No);
+        self.ui.widget(cx, ids!(update_switch)).set_visible(cx, self_update::has_switch());
+        self.ui
+            .check_box(cx, ids!(update_switch))
+            .set_active(cx, host::updates_by_themselves(&session.app_namespace), Animate::No);
         self.ui
             .widget(cx, ids!(biometric_enable_button))
             .set_visible(cx, !bio_on && bio_can);
@@ -1549,6 +1563,7 @@ impl App {
             self.ask_for_shared(cx);
         }
         self.draw_more_rows(cx);
+        self.show_chosen_filter(cx);
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
             self.refresh_roster(cx);
@@ -1579,7 +1594,9 @@ impl App {
         if let Some(newer) = crate::bg_jobs::take_update() {
             self.newer = newer;
             self.show_update(cx);
+            self.download_update_by_itself();
         }
+        self.go_on_with_update(cx);
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));
         }
@@ -1702,17 +1719,21 @@ impl App {
         // Linux builds a mip chain per frame and skips redraw outside draw events —
         // that is why the camera log showed ~30fps while the UI looked frozen.
         let texture = rgba_to_bgra_texture(cx, w, h, &rgba);
-        let image = self.ui.image(cx, ids!(scan_preview));
-        image.set_texture(cx, Some(texture));
-        // The shape of the camera's picture, upright on a phone, within the width of the page.
-        let page = self.ui.widget(cx, ids!(scan_frame)).area().rect(cx).size.x - 24.0;
-        let room = dvec2(if page > 0.0 { page.min(320.0) } else { 240.0 }, 320.0);
-        let scale = (room.x / f64::from(w)).min(room.y / f64::from(h));
-        let (width, height) = (f64::from(w) * scale, f64::from(h) * scale);
-        let mut preview = self.ui.widget(cx, ids!(scan_preview));
+        // Beside the page in a low window (`fit_sheet`), else within the width of the page.
+        let (id, room) = match self.scan_room_beside(cx) {
+            Some(room) => (ids!(scan_preview_beside), room),
+            None => {
+                let page = self.ui.widget(cx, ids!(scan_frame)).area().rect(cx).size.x - 24.0;
+                (ids!(scan_preview), dvec2(if page > 0.0 { page.min(320.0) } else { 240.0 }, 320.0))
+            }
+        };
+        self.ui.image(cx, id).set_texture(cx, Some(texture));
+        // The shape of the camera's picture, upright on a phone.
+        let DVec2 { x: width, y: height } = shape_within(room, dvec2(f64::from(w), f64::from(h)));
+        let mut preview = self.ui.widget(cx, id);
         script_apply_eval!(cx, preview, { width: #(width) height: #(height) });
         // set_texture only auto-redraws inside a draw event; Signal polls need this.
-        self.ui.widget(cx, ids!(scan_preview)).redraw(cx);
+        self.ui.widget(cx, id).redraw(cx);
     }
 
     /// The chat whose notice was tapped, whatever stands on the screen now.
