@@ -40,6 +40,17 @@ done
 source "$ROOT/scripts/require-deploy-lock.sh"
 require_deploy_lock "$DRY" "$PROJECT" "$ROOT"
 
+# The button "Write to me on GhalBol" needs the sharing link of the account that answers there.
+# The same form as static/connect/index.html accepts.
+if ! grep -qiE '^https://ghalbol\.com/connect/([a-z0-9-]+(:|%3A))?[0-9a-f]{64,66}(\?[a-z0-9=&%._~+-]*)?$' "$SITE/write-to-me.txt"; then
+  if [[ "$DRY" -eq 1 ]]; then
+    echo "note: write-to-me.txt has no sharing link yet; a real deploy stops here" >&2
+  else
+    echo "error: sites/ghalbol/write-to-me.txt has no sharing link (https://ghalbol.com/connect/…)" >&2
+    exit 1
+  fi
+fi
+
 export PATH="${HOME}/.local/bin:${PATH}"
 
 if ! command -v firebase >/dev/null 2>&1; then

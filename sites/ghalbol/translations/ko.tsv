@@ -15,38 +15,67 @@ cancellation	취소
 about	소개
 back_home	홈으로
 home_title	GhalBol — 암호화된 메신저
-hero_title	두 사람 사이에 국경은 없습니다.
-hero_lede	1:1 문자와 음성·영상 통화 — 전화번호 없이, 키와 기록은 내 기기에.
-cta_see	메신저 보기
-cta_play	Play에서 받기
+hero_title	사람과 사람 사이에 국경은 없습니다.
+hero_lede	나와 대화 상대만 열 수 있는 메시지와 통화. 전화번호도 이메일 주소도 필요 없습니다.
+nav_how	작동 방식
+nav_see	우리가 보는 것
+encryption	암호화
+get_app	GhalBol 받기
+cta_how	나를 지켜 주는 방식
+story_title	메시지 하나를 따라가 보세요.
+story_lede	“도착했어요.”라고 씁니다. 그다음에는 이런 일이 일어납니다.
+story_msg	도착했어요.
+step1_title	내 기기가 메시지를 잠급니다.
+step1_body	메시지는 상대방의 기기만 열 수 있는 상자에 들어갑니다. 내 기기가 서명하므로 상대방은 내가 보낸 것임을 압니다.
+step2_title	우리는 나르기만 할 뿐 열 수 없습니다.
+step2_body	우리 서버에서 내 말은 이렇게 보입니다. 되돌릴 열쇠가 우리에게는 없습니다.
+step3_title	상대방의 기기만 엽니다.
+step3_body	기기가 메시지가 도착했다고 알려 주면 우리는 상자를 바로 지웁니다.
+story_last	아무도 받지 않으면 30일 뒤에 지웁니다.
+see_title	우리 서버가 보는 것.
+see_lede	아무것도 보지 않는다고 약속하기보다 무엇을 보는지 정확히 알려 드리겠습니다.
+cant_title	볼 수 없는 것
+cant_write	내가 쓴 내용
+cant_photos	내 사진과 음성 메시지
+cant_calls	통화에서 말하고 보여 준 것
+cant_key	내 개인 키와 비밀번호
+do_title	볼 수 있는 것
+do_record	어느 키가 어느 키에 언제 썼는지, 메시지 크기가 얼마인지. 이 기록은 메시지가 전달되거나 만료된 지 30일 뒤에 지웁니다.
+do_calls	통화가 언제 우리 서버를 거치고 얼마나 이어지는지. 이 기록에는 키, 이름, 주소가 없습니다.
+do_address	연결되어 있는 동안의 인터넷 주소. 모든 웹사이트가 그렇습니다. 목록은 만들지 않습니다. 무언가 실패했을 때만 오류 기록에 남을 수 있습니다.
+see_more	전체 목록 보기
+calls_title	통화는 상대방에게 바로 갑니다.
+calls_body	연락처와의 음성과 영상은 네트워크가 허용할 때마다 기기에서 기기로 갑니다. 허용하지 않으면 우리 서버가 통화를 전달합니다. 잠긴 그대로이므로 우리는 듣거나 볼 수 없습니다.
+calls_hide	상대방이 내 인터넷 주소를 보지 않기를 바라나요? “내 주소 숨기기”를 켜세요.
+own_title	내 것은 계속 내 것입니다.
+own_lede	원할 때 언제든 가져가세요. 앱이 선택지를 하나하나 설명하고, 결정은 내가 합니다.
+own_contacts_title	내 연락처
+own_contacts_body	파일로 저장하세요. 비밀번호로 잠그거나, 직접 읽을 수 있게 열어 둘 수 있습니다.
+own_account_title	내 계정
+own_account_body	내 기기에서 만들어진 키입니다. 보고, 저장하고, 새 기기에서 계정을 여세요.
+own_chats_title	내 대화
+own_chats_body	우리 서버가 아니라 내 기기에 잠긴 채 저장됩니다. 원하면 잠긴 사본을 보관하세요.
+check_title	직접 확인하고 싶은 분께.
+check_lede	잘 알려진 기술과 공개된 소스 코드. 우리 말만 믿지 마세요.
+check_messages	메시지
+check_link	두 기기 사이의 연결
+check_calls	통화
+check_device	내 기기에서
+check_promise	약속하지 않는 것
+check_promise_body	아직 외부 회사가 GhalBol의 보안을 검사한 적은 없습니다. 한계도 숨김없이 적어 둡니다.
+check_read	작동 방식 읽기
+check_source	GitHub의 소스 코드
+get_lede	설치하고, 초대를 링크나 QR 이미지로 보내고, 이야기하세요.
+download	다운로드
+mac_soon	Mac 버전이 곧 나옵니다.
+reach_title	GhalBol을 만드는 사람에게 쓰세요.
+reach_body	누구인지 밝히지 않아도 됩니다. 전화번호도 이메일 주소도 필요 없습니다. 메시지는 다른 모든 메시지처럼 잠겨 있습니다.
+reach_cta	GhalBol에서 나에게 쓰기
 hero_alt	GhalBol: 실시간, 비공개, 기기 사이의 직접 메시지와 통화
-product_eyebrow	제품
-product_title	GhalBol 메신저
-feat_e2e_title	끝에서 끝까지 채팅
-feat_e2e_body	메시지는 내 기기에서 봉인됩니다. 전달함에는 받는 사람이 확인할 때까지 불투명한 암호문만 있습니다.
-feat_call_title	음성 및 영상 통화
-feat_call_body	통화는 가능할 때 직접 연결되고, 그렇지 않으면 미디어를 결코 풀지 않는 가벼운 조정 다리를 탑니다.
-feat_id_title	기기가 가진 신원
-feat_id_body	설치할 때마다 로컬 암호 신원이 생깁니다. QR 또는 링크로 초대 — 전화번호나 소셜 로그인 없이.
 cta_google_play	Google Play
 cta_linux_dl	Linux 다운로드
-invite_eyebrow	GhalBol · 초대
-invite_band_title	한 번 스캔. 온라인일 때 연결.
-invite_step1	GhalBol의 초대에서 https://ghalbol.com/connect/… 링크나 QR을 공유하세요.
-invite_step2	상대는 GhalBol에서 엽니다(또는 먼저 Play나 Windows/Linux에서 설치합니다).
-invite_step3	둘 다 닿으면 채팅과 통화가 연결됩니다.
-plat_eyebrow	GhalBol · 플랫폼
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Play에서 GhalBol을 설치하세요. 확인된 App Links는 가능할 때 초대를 앱으로 바로 엽니다.
-cta_open_play	Play 스토어 열기
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	릴리스 압축을 푼 다음 ./install.sh(사용자별) 또는 ./run.sh로 그 자리에서 시험하세요.
-names_eyebrow	이름
-names_title	상표, 회사, 브랜드
-names_body	Gotigin은 상표입니다(기술이 발견과 만나는 곳). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED가 회사입니다. GhalBol은 통신 제품의 브랜드이고, 이 사이트는 ghalbol.com입니다. 메신저가 오늘 나오는 것입니다. 패키지 이름과 도메인은 ghalbol로 남습니다 — 한 단어.
 linux_eyebrow	데스크톱
 linux_title	Linux용 GhalBol
 linux_lead	x86_64 제품 묶음. 압축을 푼 다음 ./install.sh(사용자별, ~/.local로) 또는 ./run.sh로 그 자리에서 시험하세요.

@@ -15,38 +15,67 @@ cancellation	বাতিল নি নিয়ম
 about	চুংনি বাগৈ
 back_home	নোক থাং উল্টা
 home_title	GhalBol — গোপন বার্তাবাহক
-hero_title	বরক খরকনৈনি বিসিংগ' সীমা কুরুই.
-hero_lede	1:1 লেখা বই কণ্ঠ/ভিডিও কল — ফোন নম্বর নংগা, চাবি বই কপি প্রতি নংনি ডিভাইসও.
-cta_see	বার্তাবাহক নুং
-cta_play	Play ও লা
+hero_title	বরকরগনি বিসিংগ' সীমা কুরুই.
+hero_lede	Messages and calls that only you and the people you talk to can open. No phone number, no email address.
+nav_how	How it works
+nav_see	What we see
+encryption	এনক্রিপশন
+get_app	Get GhalBol
+cta_how	How it protects you
+story_title	Follow one message.
+story_lede	You write “I have arrived.” This is what happens next.
+story_msg	I have arrived.
+step1_title	Your device locks it.
+step1_body	It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.
+step2_title	We carry it, and we can’t open it.
+step2_body	This is how your words look on our server. We have no key that turns them back.
+step3_title	Only their device opens it.
+step3_body	It tells us that the message has arrived. We erase the box at once.
+story_last	Nobody picks it up? Then we erase it after 30 days.
+see_title	What our server sees.
+see_lede	We would rather tell you exactly what we see than promise that we see nothing.
+cant_title	We can’t see
+cant_write	What you write
+cant_photos	Your photos and voice notes
+cant_calls	What you say and show in a call
+cant_key	Your private key and your password
+do_title	We do see
+do_record	Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.
+do_calls	When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.
+do_address	Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.
+see_more	See the whole list
+calls_title	Calls go straight to the other person.
+calls_body	Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.
+calls_hide	You don’t want the other person to see your internet address? Switch on “Hide my address”.
+own_title	What is yours stays yours.
+own_lede	Take it with you whenever you like. The app explains each choice, and you decide.
+own_contacts_title	নংনি কনট্যাক্ট
+own_contacts_body	Save them in a file: locked with a password, or open, so that you can read it yourself.
+own_account_title	নংনি একাউন্ট
+own_account_body	It is a key, made on your own device. See it, save it, and open your account on a new device.
+own_chats_title	নংনি চ্যাট
+own_chats_body	They are stored locked on your own device, not on our server. Keep a locked copy if you want one.
+check_title	For those who want to check.
+check_lede	Well-known building blocks, and open source code. Don’t take our word for it.
+check_messages	মেসেজ
+check_link	Connection between two devices
+check_calls	কল
+check_device	নংনি ডিভাইসও
+check_promise	What we don’t promise
+check_promise_body	No outside company has examined GhalBol’s security yet. We write the limits down too, openly.
+check_read	Read how it works
+check_source	GitHub অ সোর্স কোড
+get_lede	Install it, share your invitation as a link or QR picture, and talk.
+download	ডাউনলোড
+mac_soon	Mac coming soon.
+reach_title	Write to the person who makes GhalBol.
+reach_body	You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other.
+reach_cta	আনো GhalBol অ সাইদি
 hero_alt	GhalBol: আসল সময়ে, ব্যক্তিগত, ডিভাইস থাং ডিভাইস থাং বার্তা বই কল
-product_eyebrow	উৎপাদন
-product_title	GhalBol বার্তাবাহক
-feat_e2e_title	দুই প্রান্ত থাং কথা
-feat_e2e_body	বার্তা নংনি ডিভাইসও সীল হয়. ডেলিভারি বাক্স পাওয়াকারী রাজি হওয়া থাং অস্পষ্ট গোপন লেখা রাখে.
-feat_call_title	কণ্ঠ বই ভিডিও কল
-feat_call_body	কল সম্ভব হলে ডিভাইস থাং ডিভাইস থাং জোড়ে, নংগা মাধ্যম কখনো ডিক্রিপ্ট নংগা হালকা সমন্বয় সেতুও.
-feat_id_title	ডিভাইসনি নিজের পরিচয়
-feat_id_body	প্রতি ইনস্টল জাগানি ক্রিপ্টোগ্রাফিক পরিচয় গড়ে. QR নংগা লিঙ্কনি আমন্ত্রণ — ফোন নম্বর নংগা সামাজিক লগইন নংগা.
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
-invite_eyebrow	GhalBol · আমন্ত্রণ
-invite_band_title	একবার স্ক্যান খা. অনলাইন হলে জোড়.
-invite_step1	GhalBol নি আমন্ত্রণ থাং https://ghalbol.com/connect/… লিঙ্ক নংগা QR ভাগ খা.
-invite_step2	বোরো উহা GhalBol ও খুলে (নংগা আগে Play / Windows/Linux থাং ইনস্টল খা).
-invite_step3	দুই জন পৌঁছালে কথা বই কল জোড়ে.
-plat_eyebrow	GhalBol · মঞ্চ
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Play থাং GhalBol ইনস্টল খা. যাচাই App Links আমন্ত্রণ সম্ভব হলে সরাসরি অ্যাপও খুলে.
-cta_open_play	Play Store খুল
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	রিলিজ আর্কাইভ খুল, উত্তরে ./install.sh (প্রতি ব্যবহারকারী) নংগা জাগাও চেষ্টা লাগি ./run.sh.
-names_eyebrow	নাম
-names_title	ট্রেডমার্ক, কোম্পানি, ব্র্যান্ড
-names_body	Gotigin ট্রেডমার্ক (তেকনোলজি আবিষ্কার বাহাইনা জাগা). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED কোম্পানি. GhalBol যোগাযোগ উৎপাদননি ব্র্যান্ড; ই সাইট ghalbol.com. বার্তাবাহক আজ বাইরো ইনা. প্যাকেজ নাম বই ডোমেন ghalbol হিসাবে থাং — এক কথা.
 linux_eyebrow	ডেস্কটপ
 linux_title	Linux লাগি GhalBol
 linux_lead	x86_64 উৎপাদন বান্ডিল. আর্কাইভ খুল ./install.sh (প্রতি ব্যবহারকারী, ~/.local ভিতরে) নংগা জাগাও চেষ্টা লাগি ./run.sh চালা.

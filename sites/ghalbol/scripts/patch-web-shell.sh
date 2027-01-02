@@ -125,7 +125,13 @@ awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v home="$SHELL_SRC/home.ht
   { print }
   END { if (!styled || !booted || !langjs || !sharp) exit 3 }
 ' "$INDEX" > "$INDEX.tmp"
-mv "$INDEX.tmp" "$INDEX"
+# The one place for this link is write-to-me.txt; src/main.rs reads it too.
+WRITE_TO_ME="$(tr -d '[:space:]' < "$SHELL_SRC/../write-to-me.txt" | sed 's/&/\\&amp;/g')"
+sed "s|\"WRITE_TO_ME_URL\"|\"$WRITE_TO_ME\"|" "$INDEX.tmp" > "$INDEX"
+if ! grep -qF 'href="https://ghalbol.com/connect/' "$INDEX"; then
+  echo "error: write-to-me.txt was not placed in $INDEX" >&2
+  exit 1
+fi
 
 if ! grep -q 'id="boot"' "$INDEX" || grep -q 'Loading\.\.$' "$INDEX"; then
   echo "error: start-up screen was not placed in $INDEX" >&2

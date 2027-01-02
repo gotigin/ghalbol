@@ -15,38 +15,67 @@ cancellation	Zrušenie
 about	O nás
 back_home	Späť domov
 home_title	GhalBol — šifrovaný komunikátor
-hero_title	Medzi dvoma ľuďmi niet hranice.
-hero_lede	Text 1:1 a hlasové a video hovory — bez telefónneho čísla; kľúče a prepisy na vašom zariadení.
-cta_see	Zobraziť komunikátor
-cta_play	Získať na Play
+hero_title	Medzi ľuďmi niet hranice.
+hero_lede	Správy a hovory, ktoré môžete otvoriť iba vy a ľudia, s ktorými hovoríte. Žiadne telefónne číslo, žiadny e-mail.
+nav_how	Ako to funguje
+nav_see	Čo vidíme
+encryption	Šifrovanie
+get_app	Získať GhalBol
+cta_how	Ako vás chráni
+story_title	Sledujte jednu správu.
+story_lede	Napíšete: „Už som na mieste.” Toto sa deje potom.
+story_msg	Už som na mieste.
+step1_title	Vaše zariadenie ju zamkne.
+step1_body	Putuje do schránky, ktorú môže otvoriť iba zariadenie druhého človeka. Vaše zariadenie ju podpíše, aby bolo jasné, že je od vás.
+step2_title	Nesieme ju a nemôžeme ju otvoriť.
+step2_body	Takto vyzerajú vaše slová na našom serveri. Nemáme kľúč, ktorý by ich vrátil späť.
+step3_title	Otvorí ju iba zariadenie druhého človeka.
+step3_body	Oznámi nám, že správa dorazila. Schránku hneď vymažeme.
+story_last	Nikto si ju nevyzdvihne? Potom ju po 30 dňoch vymažeme.
+see_title	Čo vidí náš server.
+see_lede	Radšej vám presne povieme, čo vidíme, než by sme sľubovali, že nevidíme nič.
+cant_title	Nevidíme
+cant_write	Čo píšete
+cant_photos	Vaše fotky a hlasové správy
+cant_calls	Čo hovoríte a ukazujete počas hovoru
+cant_key	Váš súkromný kľúč a heslo
+do_title	Vidíme
+do_record	Ktorý kľúč píše ktorému kľúču, kedy a aká veľká je správa. Tento záznam vymažeme 30 dní po tom, čo bola správa vyzdvihnutá alebo vypršala.
+do_calls	Kedy ide hovor cez náš server a ako dlho trvá. Tento záznam neobsahuje kľúče, mená ani adresy.
+do_address	Vašu internetovú adresu, kým ste pripojení, ako každý web. Žiadny zoznam nevedieme. Iba keď sa niečo nepodarí, môže zostať v zázname chýb.
+see_more	Zobraziť celý zoznam
+calls_title	Hovory idú priamo k druhému človeku.
+calls_body	Hlas a video s vašimi kontaktmi idú zo zariadenia do zariadenia, kedykoľvek to siete dovolia. Keď nie, hovor odovzdá náš server. Zostáva zamknutý, takže nemôžeme počúvať ani sa pozerať.
+calls_hide	Nechcete, aby druhý videl vašu internetovú adresu? Zapnite „Skryť moju adresu”.
+own_title	Čo je vaše, zostáva vaše.
+own_lede	Vezmite si to so sebou, kedykoľvek chcete. Aplikácia vysvetlí každú možnosť a rozhodnete vy.
+own_contacts_title	Vaše kontakty
+own_contacts_body	Uložte ich do súboru: zamknutého heslom, alebo otvoreného, aby ste si ho mohli sami prečítať.
+own_account_title	Váš účet
+own_account_body	Je to kľúč vytvorený vo vašom zariadení. Pozrite si ho, uložte ho a otvorte svoj účet v novom zariadení.
+own_chats_title	Vaše čety
+own_chats_body	Sú uložené zamknuté vo vašom zariadení, nie na našom serveri. Ak chcete, nechajte si zamknutú kópiu.
+check_title	Pre tých, ktorí si to chcú overiť.
+check_lede	Známe stavebné prvky a otvorený zdrojový kód. Neverte nám len na slovo.
+check_messages	Správy
+check_link	Spojenie medzi dvoma zariadeniami
+check_calls	Hovory
+check_device	Vo vašom zariadení
+check_promise	Čo nesľubujeme
+check_promise_body	Žiadna cudzia firma zatiaľ bezpečnosť GhalBolu neskúmala. Aj obmedzenia otvorene opisujeme.
+check_read	Prečítať si, ako to funguje
+check_source	Zdrojový kód na GitHube
+get_lede	Nainštalujte ho, pošlite pozvánku ako odkaz alebo QR obrázok a rozprávajte sa.
+download	Stiahnuť
+mac_soon	Mac už čoskoro.
+reach_title	Napíšte človeku, ktorý robí GhalBol.
+reach_body	Nemusíte hovoriť, kto ste. Žiadne telefónne číslo, žiadny e-mail. Vaša správa je zamknutá ako každá iná.
+reach_cta	Napíšte mi na GhalBole
 hero_alt	GhalBol: naživo, súkromne, správy a hovory priamo medzi zariadeniami
-product_eyebrow	Produkt
-product_title	Komunikátor GhalBol
-feat_e2e_title	Chat od konca ku koncu
-feat_e2e_body	Správy sa pečatia na vašom zariadení. Schránka doručenia drží len nepriehľadný šifrovaný text, kým príjemca nepotvrdí.
-feat_call_title	Hlasové a video hovory
-feat_call_body	Hovory sa spoja priamo, keď sa dá, inak cez ľahký koordinačný most, ktorý médiá nikdy nedešifruje.
-feat_id_title	Totožnosť zariadenia
-feat_id_body	Každá inštalácia vytvorí miestnu kryptografickú totožnosť. Pozvánka cez QR alebo odkaz — bez telefónneho čísla a bez prihlásenia cez sociálnu sieť.
 cta_google_play	Google Play
 cta_linux_dl	Stiahnutie pre Linux
-invite_eyebrow	GhalBol · Pozvánky
-invite_band_title	Jedno skenovanie. Spojenie, keď budete online.
-invite_step1	Zdieľajte odkaz https://ghalbol.com/connect/… alebo QR z Pozvať v GhalBol.
-invite_step2	Druhá strana ho otvorí v GhalBol (alebo najprv nainštaluje z Play či Windows/Linux).
-invite_step3	Keď sú obaja dostupní, chat a hovory sa spoja.
-plat_eyebrow	GhalBol · Platformy
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Nainštalujte GhalBol z Play. Overené App Links otvárajú pozvánky rovno v aplikácii, keď sa dá.
-cta_open_play	Otvoriť Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Rozbaľte archív vydania, potom ./install.sh (pre používateľa) alebo ./run.sh, aby ste to vyskúšali na mieste.
-names_eyebrow	Názvy
-names_title	Ochranná známka, spoločnosť, značka
-names_body	Gotigin je ochranná známka (Tam, kde sa technológia stretáva s objavom). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je spoločnosť. GhalBol je značka produktov na komunikáciu; tento web je ghalbol.com. Komunikátor je to, čo vychádza dnes. Názvy balíkov a doména ostávajú ghalbol — jedno slovo.
 linux_eyebrow	Plocha
 linux_title	GhalBol pre Linux
 linux_lead	Produkčný balík x86_64. Rozbaľte archív a spustite ./install.sh (pre používateľa do ~/.local) alebo ./run.sh, aby ste to vyskúšali na mieste.

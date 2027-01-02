@@ -15,38 +15,67 @@ cancellation	Ukukhansela
 about	Mayelana
 back_home	Buyela ekhaya
 home_title	I-GhalBol — isithunywa esifihliwe
-hero_title	Awukho umngcele phakathi kwabantu ababili.
-hero_lede	Umbhalo nezincingo zezwi/ividiyo eziyi-1:1 — ngaphandle kwenombolo yefoni, okhiye nemibhalo kudivayisi yakho.
-cta_see	Bona isithunywa
-cta_play	Yithole ku-Play
+hero_title	Awukho umngcele phakathi kwabantu.
+hero_lede	Imilayezo nezingcingo ezingavulwa kuphela nguwe nabantu okhuluma nabo. Ayikho inombolo yocingo, alikho ikheli le-imeyili.
+nav_how	Indlela okusebenza ngayo
+nav_see	Esikubonayo
+encryption	Ukubethela
+get_app	Thola i-GhalBol
+cta_how	Indlela ekuvikela ngayo
+story_title	Landela umlayezo owodwa.
+story_lede	Ubhala: “Sengifikile.” Yilokhu okwenzeka ngemva kwalokho.
+story_msg	Sengifikile.
+step1_title	Idivayisi yakho iyawukhiya.
+step1_body	Ungena ebhokisini elingavulwa kuphela yidivayisi yomunye umuntu. Idivayisi yakho iyawusayina, ukuze azi ukuthi uvela kuwe.
+step2_title	Siyawuthwala, futhi asikwazi ukuwuvula.
+step2_body	Abukeka kanje amazwi akho kuseva yethu. Asinawo ukhiye ongawabuyisela.
+step3_title	Idivayisi yakhe kuphela ewuvulayo.
+step3_body	Isitshela ukuthi umlayezo ufikile. Siyalisula ibhokisi ngaso leso sikhathi.
+story_last	Akekho owuthathayo? Siwusula ngemva kwezinsuku ezingu-30.
+see_title	Okubonwa yiseva yethu.
+see_lede	Sincamela ukukutshela ngqo ukuthi sibonani kunokuthembisa ukuthi asiboni lutho.
+cant_title	Asikwazi ukubona
+cant_write	Okubhalayo
+cant_photos	Izithombe zakho nemilayezo yezwi
+cant_calls	Okushoyo nokukhombisayo ocingweni
+cant_key	Ukhiye wakho oyimfihlo nephasiwedi yakho
+do_title	Siyabona
+do_record	Ukuthi yimuphi ukhiye obhalela muphi ukhiye, nini, nokuthi umlayezo mkhulu kangakanani. Sisula leli nothi ezinsukwini ezingu-30 ngemva kokuthathwa komlayezo noma kokuphelelwa kwawo yisikhathi.
+do_calls	Uma ucingo ludlula kuseva yethu, nokuthi luthatha isikhathi esingakanani. Leli nothi alinabo okhiye, amagama noma amakheli.
+do_address	Ikheli lakho le-inthanethi ngenkathi uxhunyiwe, njengawo wonke amawebhusayithi. Asigcini uhlu. Kuphela uma okuthile kwehluleka lapho lingase lisale khona kulogi yamaphutha.
+see_more	Bona uhlu lonke
+calls_title	Izingcingo ziya ngqo komunye umuntu.
+calls_body	Izwi nevidiyo noxhumana nabo kuhamba kusuka kudivayisi kuya kudivayisi noma nini lapho amanethiwekhi evuma. Uma engavumi, iseva yethu idlulisa ucingo. Luhlala lukhiyiwe, ngakho asikwazi ukulalela noma ukubuka.
+calls_hide	Awufuni omunye umuntu abone ikheli lakho le-inthanethi? Vula “Fihla ikheli lami”.
+own_title	Okungokwakho kuhlala kungokwakho.
+own_lede	Hamba nakho noma nini lapho ufuna. Uhlelo lokusebenza luchaza konke ongakukhetha, futhi unquma wena.
+own_contacts_title	Oxhumana nabo
+own_contacts_body	Balondoloze efayeleni: elikhiywe ngephasiwedi, noma elivulekile ukuze uzifundele.
+own_account_title	I-akhawunti yakho
+own_account_body	Iwukhiye owenziwe kudivayisi yakho. Wubone, uwulondoloze, bese uvula i-akhawunti yakho kudivayisi entsha.
+own_chats_title	Izingxoxo zakho
+own_chats_body	Zigcinwa zikhiyiwe kudivayisi yakho, hhayi kuseva yethu. Gcina ikhophi ekhiyiwe uma ufuna.
+check_title	Okwabafuna ukuhlola.
+check_lede	Izingxenye ezaziwa kahle nekhodi yomthombo evulekile. Ungathembi izwi lethu nje kuphela.
+check_messages	Imilayezo
+check_link	Uxhumano phakathi kwamadivayisi amabili
+check_calls	Izingcingo
+check_device	Kudivayisi yakho
+check_promise	Esingakuthembisi
+check_promise_body	Ayikabikho inkampani yangaphandle ehlole ukuphepha kwe-GhalBol. Nemikhawulo siyibhala obala.
+check_read	Funda indlela okusebenza ngayo
+check_source	Ikhodi yomthombo ku-GitHub
+get_lede	Yifake, yabelana ngesimemo sakho njengesixhumanisi noma isithombe se-QR, bese ukhuluma.
+download	Landa
+mac_soon	I-Mac iza maduze.
+reach_title	Bhalela umuntu owenza i-GhalBol.
+reach_body	Akudingekile usho ukuthi ungubani. Ayikho inombolo yocingo, alikho ikheli le-imeyili. Umlayezo wakho ukhiyiwe, njengayo yonke eminye.
+reach_cta	Ngibhalele ku-GhalBol
 hero_alt	I-GhalBol: ngesikhathi sangempela, ngasese, imilayezo nezincingo kusuka kudivayisi iye kweyinye
-product_eyebrow	Umkhiqizo
-product_title	Isithunywa se-GhalBol
-feat_e2e_title	Ingxoxo kusukela esithendeni kuya kwesinye
-feat_e2e_body	Imilayezo ivalwa kudivayisi yakho. Ibhokisi lokulethwa ligcina umbhalo ofihliwe ongacacile kuze kube umamukeli uyaqinisekisa.
-feat_call_title	Izincingo zezwi nevidiyo
-feat_call_body	Izincingo zixhuma kusuka kudivayisi ziye kweyinye uma kungenzeka, kungenjalo ngebhruji elula yokuxhumanisa engakaze ikhiphe imfihlo kwemidiya.
-feat_id_title	Ubunikazi bedivayisi
-feat_id_body	Ukufakwa ngakunye kwenza ubunikazi bendawo bokufihla. Mema nge-QR noma isixhumanisi — ngaphandle kwenombolo yefoni nangaphandle kokungena komphakathi.
 cta_google_play	Google Play
 cta_linux_dl	Landa i-Linux
-invite_eyebrow	I-GhalBol · Izimemo
-invite_band_title	Skena kanye. Xhuma uma usu-inthanethi.
-invite_step1	Yabelana ngesixhumanisi sakho esithi https://ghalbol.com/connect/… noma i-QR evela ku-Mema ku-GhalBol.
-invite_step2	Bayivula ku-GhalBol (noma bayifaka kuqala ku-Play / Windows/Linux).
-invite_step3	Uma bobabili befinyeleleka, ingxoxo nezincingo zixhuma.
-plat_eyebrow	I-GhalBol · Izinkundla
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Faka i-GhalBol ku-Play. Ama-App Links aqinisekisiwe avula izimemo ngqo ku-app uma kungenzeka.
-cta_open_play	Vula i-Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Khipha ingobo yomlando yokukhishwa, bese ./install.sh (ngomsebenzisi ngamunye) noma ./run.sh ukuze uzame lapho.
-names_eyebrow	Amagama
-names_title	Uphawu lokuhweba, inkampani, uphawu
-names_body	I-Gotigin iwuphawu lokuhweba (Lapho ubuchwepheshe buhlangana nokutholwa). I-GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED iyinkampani. I-GhalBol iwuphawu lwemikhiqizo yezokuxhumana; le sayithi ngu-ghalbol.com. Isithunywa yilokho okuphuma namuhla. Amagama amaphakheji nedomeyini ahlala e-ghalbol — igama elilodwa.
 linux_eyebrow	Ideskithophu
 linux_title	I-GhalBol ye-Linux
 linux_lead	Iphakheji yokukhiqiza ye-x86_64. Khipha ingobo bese uqalisa i-./install.sh (ngomsebenzisi ngamunye, ku-~/.local) noma i-./run.sh ukuze uzame lapho.

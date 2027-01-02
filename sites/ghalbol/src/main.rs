@@ -59,9 +59,13 @@ const PUBLIC_HOST: &str = "https://ghalbol.com";
 const PLAY_URL: &str = "https://play.google.com/store/apps/details?id=com.ghalbol";
 const MICROSOFT_URL: &str = "https://apps.microsoft.com/detail/9NQPZD5HTJP9";
 const GITHUB_URL: &str = "https://github.com/gotigin/ghalbol";
+/// The sharing link of the account that answers letters from the website. A publish stops while it
+/// is not set (scripts/deploy-firebase.sh).
+const WRITE_TO_ME_URL: &str = include_str!("../write-to-me.txt");
 const GOTIGIN_URL: &str = "https://gotigin.com/";
 
 const HOME_PATH: &str = "/";
+const ENCRYPTION_PATH: &str = "/encryption";
 const PRIVACY_PATH: &str = "/privacy";
 const TERMS_PATH: &str = "/terms";
 const SUPPORT_PATH: &str = "/support";
@@ -75,6 +79,11 @@ const MIN_WIDTH: f64 = 320.0;
 const MAX_CONTENT: f64 = 1080.0;
 const MAX_CONTENT_WIDE: f64 = 1200.0;
 const NAV_INLINE_FROM: f64 = 960.0;
+/// From here the hero's words stand beside its picture, below it they are above.
+const HERO_BESIDE_FROM: f64 = 1080.0;
+/// hero-wide.webp: width / height, and where the two bubbles are in it
+/// (left and right edge, middle; parts of the width and the height).
+const HERO_WIDE: (f64, f64, f64, f64) = (1.92, 0.42, 0.86, 0.58);
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Tier {
@@ -132,6 +141,11 @@ pub struct App {
     ui: WidgetRef,
     #[rust]
     laid_out: Option<(Tier, i64, i64)>,
+    /// Height of the hero and of each row of cards as last set (see `settle`).
+    #[rust]
+    settled: [f64; 4],
+    #[rust]
+    settle_frame: NextFrame,
     #[rust]
     nav_open: bool,
     #[rust]
@@ -411,30 +425,50 @@ impl App {
         let md: &[(&[LiveId], &str, bool)] = &[
             (ids!(hero_title), "hero_title", true),
             (ids!(hero_lede), "hero_lede", false),
-            (ids!(product_eyebrow), "product_eyebrow", true),
-            (ids!(product_title), "product_title", true),
-            (ids!(feat_e2e_title), "feat_e2e_title", true),
-            (ids!(feat_e2e_body), "feat_e2e_body", false),
-            (ids!(feat_call_title), "feat_call_title", true),
-            (ids!(feat_call_body), "feat_call_body", false),
-            (ids!(feat_id_title), "feat_id_title", true),
-            (ids!(feat_id_body), "feat_id_body", false),
-            (ids!(invite_eyebrow), "invite_eyebrow", true),
-            (ids!(invite_title), "invite_band_title", true),
-            (ids!(invite_step1), "invite_step1", false),
-            (ids!(invite_step2), "invite_step2", false),
-            (ids!(invite_step3), "invite_step3", false),
-            (ids!(plat_eyebrow), "plat_eyebrow", true),
-            (ids!(plat_title), "plat_title", true),
-            (ids!(plat_android_title), "plat_android", true),
-            (ids!(plat_android_body), "plat_android_body", false),
-            (ids!(plat_windows_title), "plat_windows", true),
-            (ids!(plat_windows_body), "invite_install", false),
-            (ids!(plat_linux_title), "plat_linux", true),
-            (ids!(plat_linux_body), "plat_linux_body", false),
-            (ids!(names_eyebrow), "names_eyebrow", true),
-            (ids!(names_title), "names_title", true),
-            (ids!(names_body), "names_body", false),
+            (ids!(story_title), "story_title", true),
+            (ids!(story_lede), "story_lede", false),
+            (ids!(step1_title), "step1_title", true),
+            (ids!(step1_body), "step1_body", false),
+            (ids!(step2_title), "step2_title", true),
+            (ids!(step2_body), "step2_body", false),
+            (ids!(step3_title), "step3_title", true),
+            (ids!(step3_body), "step3_body", false),
+            (ids!(story_last), "story_last", true),
+            (ids!(see_title), "see_title", true),
+            (ids!(see_lede), "see_lede", false),
+            (ids!(cant_title), "cant_title", true),
+            (ids!(cant_write), "cant_write", false),
+            (ids!(cant_photos), "cant_photos", false),
+            (ids!(cant_calls), "cant_calls", false),
+            (ids!(cant_key), "cant_key", false),
+            (ids!(do_title), "do_title", true),
+            (ids!(do_record), "do_record", false),
+            (ids!(do_calls), "do_calls", false),
+            (ids!(do_address), "do_address", false),
+            (ids!(calls_title), "calls_title", true),
+            (ids!(calls_body), "calls_body", false),
+            (ids!(calls_hide), "calls_hide", false),
+            (ids!(own_title), "own_title", true),
+            (ids!(own_lede), "own_lede", false),
+            (ids!(own_contacts_title), "own_contacts_title", true),
+            (ids!(own_contacts_body), "own_contacts_body", false),
+            (ids!(own_account_title), "own_account_title", true),
+            (ids!(own_account_body), "own_account_body", false),
+            (ids!(own_chats_title), "own_chats_title", true),
+            (ids!(own_chats_body), "own_chats_body", false),
+            (ids!(check_title), "check_title", true),
+            (ids!(check_lede), "check_lede", false),
+            (ids!(check_messages), "check_messages", true),
+            (ids!(check_link), "check_link", true),
+            (ids!(check_calls), "check_calls", true),
+            (ids!(check_device), "check_device", true),
+            (ids!(check_promise), "check_promise", true),
+            (ids!(check_promise_body), "check_promise_body", false),
+            (ids!(get_title), "get_app", true),
+            (ids!(get_lede), "get_lede", false),
+            (ids!(mac_soon), "mac_soon", false),
+            (ids!(reach_title), "reach_title", true),
+            (ids!(reach_body), "reach_body", false),
         ];
         // Right-to-left copy starts at the right edge. paragraph_align_x comes
         // from the text_flow_paragraph_align site patch (patches/makepad),
@@ -454,28 +488,26 @@ impl App {
             self.ui.markdown(cx, path).set_text(cx, &text);
         }
         let btns: &[(&[LiveId], &str)] = &[
-            (ids!(nav_messenger), "nav_messenger"),
-            (ids!(nav_windows), "plat_windows"),
-            (ids!(nav_linux), "nav_linux"),
-            (ids!(nav_privacy), "privacy"),
-            (ids!(nav_play), "nav_play"),
-            (ids!(cta_see), "cta_see"),
-            (ids!(cta_play), "cta_play"),
+            (ids!(nav_how), "nav_how"),
+            (ids!(nav_see), "nav_see"),
+            (ids!(nav_encryption), "encryption"),
+            (ids!(nav_get), "get_app"),
+            (ids!(cta_get), "get_app"),
+            (ids!(cta_how), "cta_how"),
+            (ids!(cta_see_more), "see_more"),
+            (ids!(cta_read), "check_read"),
+            (ids!(cta_source), "check_source"),
             (ids!(cta_google_play), "cta_google_play"),
-            (ids!(cta_microsoft_top), "cta_microsoft_store"),
-            (ids!(cta_linux_dl), "cta_linux_dl"),
-            (ids!(cta_open_play), "cta_open_play"),
             (ids!(cta_microsoft_store), "cta_microsoft_store"),
-            (ids!(cta_linux_plat), "cta_linux_dl"),
+            (ids!(cta_linux), "download"),
+            (ids!(cta_reach), "reach_cta"),
+            (ids!(foot_encryption), "encryption"),
             (ids!(foot_privacy), "privacy"),
             (ids!(foot_terms), "terms"),
             (ids!(foot_support), "support"),
             (ids!(foot_deletion), "data_deletion"),
             (ids!(foot_cancellation), "cancellation"),
             (ids!(foot_about), "about"),
-            (ids!(foot_play), "play"),
-            (ids!(foot_windows), "plat_windows"),
-            (ids!(foot_linux), "nav_linux"),
         ];
         // Buttons start on Plex (Latin); eval only when the face changes.
         let face = if fonts.is_some() { group } else { ScriptGroup::Latin };
@@ -490,6 +522,19 @@ impl App {
         for (path, key) in btns {
             let text = self.tr(key);
             self.ui.button(cx, path).set_text(cx, &text);
+        }
+        // The message in the two bubbles: plain labels, they hug their words.
+        let bubbles: &[(&[LiveId], &str)] = &[
+            (ids!(story_sent), "story_msg"),
+            (ids!(story_got), "story_msg"),
+        ];
+        for (path, key) in bubbles {
+            let text = self.tr(key);
+            let label = self.ui.label(cx, path);
+            if let (Some(mut label), Some(fonts)) = (label.borrow_mut(), fonts.as_ref()) {
+                label.draw_text.text_style.font_family = fonts.regular.clone();
+            }
+            label.set_text(cx, &text);
         }
 
         self.paint_nav_toggle(cx);
@@ -507,12 +552,12 @@ impl App {
         }
     }
 
-    fn scroll_to_product(&mut self, cx: &mut Cx) {
+    fn scroll_to(&mut self, cx: &mut Cx, band: &[LiveId]) {
         let page = self.ui.view(cx, ids!(page));
         if page.area().rect(cx).size.y <= 0.0 {
             return;
         }
-        let band = self.ui.view(cx, ids!(product));
+        let band = self.ui.view(cx, band);
         if !band.area().is_valid(cx) {
             return;
         }
@@ -521,6 +566,127 @@ impl App {
         page.set_scroll_pos(cx, dvec2(0.0, y));
         self.ui.redraw(cx);
         let _ = cx.new_next_frame();
+    }
+
+    fn close_nav(&mut self, cx: &mut Cx) {
+        if self.nav_open {
+            self.nav_open = false;
+            self.laid_out = None;
+            self.apply_responsive(cx);
+        }
+    }
+
+    /// The parts whose height depends on how long the words are, measured
+    /// after a draw: the hero (its picture needs a fixed height) and the cards
+    /// of a row (equally high side by side).
+    fn settle(&mut self, cx: &mut Cx) {
+        let size = self.ui.window(cx, ids!(main_window)).get_inner_size(cx);
+        let w = size.x.max(MIN_WIDTH);
+        let copy = self.ui.view(cx, ids!(hero_copy)).area().rect(cx).size.y;
+        if self.laid_out.is_none() || size.x < 1.0 || copy < 1.0 {
+            return;
+        }
+        let mut changed = false;
+
+        let hero_h = if w >= HERO_BESIDE_FROM {
+            (size.y - 72.0).clamp(620.0, 900.0).max(copy + 120.0)
+        } else {
+            copy + Self::hero_copy_top(w) + Self::hero_strip(w) - 24.0
+        };
+        if (hero_h + copy - self.settled[0]).abs() > 0.5 {
+            self.settled[0] = hero_h + copy;
+            changed = true;
+            if let Some(mut hero) = self.ui.view(cx, ids!(hero)).borrow_mut() {
+                hero.walk.height = Size::Fixed(hero_h);
+            }
+            let (aspect, _, right, middle) = HERO_WIDE;
+            if w >= HERO_BESIDE_FROM {
+                let (pic_w, pic_h) = (w.max(hero_h * aspect), hero_h.max(w / aspect));
+                let x = (right * pic_w - (w - 24.0)).clamp(0.0, pic_w - w);
+                let y = (middle * pic_h - 0.55 * hero_h).clamp(0.0, pic_h - hero_h);
+                Self::pan(cx, &self.ui, ids!(hero_wide), x / pic_w - (1.0 - w / pic_w) / 2.0, y / pic_h - (1.0 - hero_h / pic_h) / 2.0);
+                if let Some(mut view) = self.ui.view(cx, ids!(hero_copy)).borrow_mut() {
+                    view.walk.margin.top = ((hero_h - copy) / 2.0 - 16.0).max(40.0);
+                }
+            } else {
+                // Its top fades into the band: what has no room goes at the bottom.
+                let strip = Self::hero_strip(w);
+                Self::pan(cx, &self.ui, ids!(hero_tall), 0.0, -(1.0 - strip / w) / 2.0);
+                if let Some(mut image) = self.ui.image(cx, ids!(hero_tall)).borrow_mut() {
+                    image.walk.margin.top = hero_h - strip;
+                    image.walk.height = Size::Fixed(strip);
+                }
+            }
+        }
+
+        let side_by_side = w >= CARDS_SIDE_BY_SIDE_FROM;
+        let rows: [(&[(&[LiveId], &[LiveId])], f64); 3] = [
+            (
+                &[
+                    (ids!(step1), ids!(step1_in)),
+                    (ids!(step2), ids!(step2_in)),
+                    (ids!(step3), ids!(step3_in)),
+                ],
+                24.0,
+            ),
+            (&[(ids!(cant), ids!(cant_in)), (ids!(do_see), ids!(do_in))], 48.0),
+            (
+                &[
+                    (ids!(own_contacts), ids!(own_contacts_in)),
+                    (ids!(own_account), ids!(own_account_in)),
+                    (ids!(own_chats), ids!(own_chats_in)),
+                ],
+                48.0,
+            ),
+        ];
+        for (i, (cards, pad)) in rows.iter().enumerate() {
+            let want = if side_by_side {
+                let tallest = cards
+                    .iter()
+                    .map(|(_, inner)| self.ui.view(cx, inner).area().rect(cx).size.y)
+                    .fold(0.0, f64::max);
+                if tallest < 1.0 {
+                    continue;
+                }
+                tallest + pad
+            } else {
+                -1.0
+            };
+            if (want - self.settled[i + 1]).abs() <= 0.5 {
+                continue;
+            }
+            self.settled[i + 1] = want;
+            changed = true;
+            for (card, _) in *cards {
+                if let Some(mut card) = self.ui.view(cx, card).borrow_mut() {
+                    card.walk.height = if side_by_side {
+                        Size::Fixed(want)
+                    } else {
+                        Size::fit()
+                    };
+                }
+            }
+        }
+        if changed {
+            // Asked for during a draw, a redraw would be lost.
+            self.settle_frame = cx.new_next_frame();
+        }
+    }
+
+    fn pan(cx: &mut Cx, ui: &WidgetRef, id: &[LiveId], x: f64, y: f64) {
+        if let Some(mut image) = ui.image(cx, id).borrow_mut() {
+            image.draw_bg.image_pan = vec2(x as f32, y as f32);
+        }
+    }
+
+    /// Room above the hero's words when they stand above the picture.
+    fn hero_copy_top(w: f64) -> f64 {
+        if w < 480.0 { 28.0 } else { 48.0 }
+    }
+
+    /// Height of the (square) picture below the hero's words.
+    fn hero_strip(w: f64) -> f64 {
+        w.min(560.0_f64.max(0.7 * w))
     }
 
     fn apply_responsive(&mut self, cx: &mut Cx) {
@@ -547,16 +713,49 @@ impl App {
         };
 
         for path in [
-            ids!(hero),
-            ids!(product),
-            ids!(invite),
-            ids!(platforms),
-            ids!(names),
-            ids!(closing),
+            ids!(story),
+            ids!(see),
+            ids!(calls),
+            ids!(own),
+            ids!(check),
+            ids!(get),
+            ids!(reach),
         ] {
             if let Some(mut view) = self.ui.view(cx, path).borrow_mut() {
                 view.layout.padding = band_pad;
             }
+        }
+        if let Some(mut foot) = self.ui.view(cx, ids!(closing)).borrow_mut() {
+            foot.layout.padding = Inset {
+                top: 28.0,
+                bottom: 32.0,
+                ..band_pad
+            };
+        }
+
+        // The hero: words beside the picture, or above it.
+        self.settled = [0.0; 4];
+        let beside = layout_w >= HERO_BESIDE_FROM;
+        self.ui.image(cx, ids!(hero_wide)).set_visible(cx, beside);
+        self.ui.image(cx, ids!(hero_tall)).set_visible(cx, !beside);
+        if let Some(mut copy) = self.ui.view(cx, ids!(hero_copy)).borrow_mut() {
+            let width = if beside {
+                // Up to the blue bubble, wherever the picture's crop puts it.
+                let hero_h = (size.y - 72.0).clamp(620.0, 900.0);
+                let (aspect, left, right, _) = HERO_WIDE;
+                let pic_w = layout_w.max(hero_h * aspect);
+                let x = (right * pic_w - (layout_w - 24.0)).clamp(0.0, pic_w - layout_w);
+                (left * pic_w - x - side - 12.0).clamp(300.0, 520.0)
+            } else {
+                (layout_w - 2.0 * side).min(620.0)
+            };
+            copy.walk.width = Size::Fixed(width);
+            copy.walk.margin = Inset {
+                left: side,
+                right: 0.0,
+                top: Self::hero_copy_top(layout_w),
+                bottom: 0.0,
+            };
         }
 
         let nav_inline = layout_w >= NAV_INLINE_FROM;
@@ -602,7 +801,13 @@ impl App {
         }
 
         let stack = layout_w < CARDS_SIDE_BY_SIDE_FROM;
-        for path in [ids!(feature_grid), ids!(plat_cards), ids!(hero_row)] {
+        for path in [
+            ids!(story_cards),
+            ids!(see_cards),
+            ids!(own_cards),
+            ids!(get_cards),
+            ids!(calls_row),
+        ] {
             if let Some(mut view) = self.ui.view(cx, path).borrow_mut() {
                 view.layout.flow = if stack {
                     Flow::Down
@@ -612,23 +817,41 @@ impl App {
             }
         }
 
-        let (title_px, lede_px) = match tier {
-            Tier::Phone => (28.0, 16.0),
-            Tier::Narrow => (34.0, 17.0),
-            Tier::Tablet => (38.0, 18.0),
-            Tier::Desk | Tier::Wide => (42.0, 18.0),
+        // The table's left column stands above the right one on a phone.
+        let narrow = layout_w < 720.0;
+        for (row, name) in [
+            (ids!(check_messages_row), ids!(check_messages_name)),
+            (ids!(check_link_row), ids!(check_link_name)),
+            (ids!(check_calls_row), ids!(check_calls_name)),
+            (ids!(check_device_row), ids!(check_device_name)),
+            (ids!(check_promise_row), ids!(check_promise_name)),
+        ] {
+            if let Some(mut view) = self.ui.view(cx, row).borrow_mut() {
+                view.layout.flow = if narrow { Flow::Down } else { Flow::right() };
+                view.layout.spacing = if narrow { 2.0 } else { 24.0 };
+            }
+            if let Some(mut view) = self.ui.view(cx, name).borrow_mut() {
+                view.walk.width = if narrow { Size::fill() } else { Size::Fixed(260.0) };
+            }
+        }
+
+        let (hero_px, title_px) = match tier {
+            Tier::Phone => (31.0, 25.0),
+            Tier::Narrow => (38.0, 28.0),
+            Tier::Tablet => (42.0, 31.0),
+            Tier::Desk if layout_w < 1280.0 => (38.0, 33.0),
+            Tier::Desk | Tier::Wide => (46.0, 33.0),
         };
+        Self::set_md_size(cx, &self.ui, ids!(hero_title), hero_px);
         for id in [
-            ids!(hero_title),
-            ids!(product_title),
-            ids!(invite_title),
-            ids!(plat_title),
-            ids!(names_title),
+            ids!(story_title),
+            ids!(see_title),
+            ids!(calls_title),
+            ids!(own_title),
+            ids!(check_title),
+            ids!(get_title),
         ] {
             Self::set_md_size(cx, &self.ui, id, title_px);
-        }
-        for id in [ids!(hero_lede)] {
-            Self::set_md_size(cx, &self.ui, id, lede_px);
         }
     }
 
@@ -670,87 +893,57 @@ impl MatchEvent for App {
             open_site(cx, &Self::site_url(cx, HOME_PATH));
         }
 
-        let mut close_nav = false;
-
-        if self.ui.button(cx, ids!(nav_messenger)).clicked(actions)
-            || self.ui.button(cx, ids!(cta_see)).clicked(actions)
-        {
-            close_nav = true;
-            self.scroll_to_product(cx);
+        for (button, band) in [
+            (ids!(nav_how), ids!(story)),
+            (ids!(cta_how), ids!(story)),
+            (ids!(nav_see), ids!(see)),
+            (ids!(nav_get), ids!(get)),
+            (ids!(cta_get), ids!(get)),
+        ] {
+            if self.ui.button(cx, button).clicked(actions) {
+                self.close_nav(cx);
+                self.scroll_to(cx, band);
+            }
         }
 
-        if self.ui.button(cx, ids!(nav_linux)).clicked(actions)
-            || self.ui.button(cx, ids!(cta_linux_dl)).clicked(actions)
-            || self.ui.button(cx, ids!(cta_linux_plat)).clicked(actions)
-            || self.ui.button(cx, ids!(foot_linux)).clicked(actions)
-        {
-            close_nav = true;
-            open_site(cx, &Self::site_url(cx, LINUX_PATH));
+        for (button, path) in [
+            (ids!(nav_encryption), ENCRYPTION_PATH),
+            (ids!(cta_see_more), ENCRYPTION_PATH),
+            (ids!(cta_read), ENCRYPTION_PATH),
+            (ids!(cta_linux), LINUX_PATH),
+            (ids!(foot_encryption), ENCRYPTION_PATH),
+            (ids!(foot_privacy), PRIVACY_PATH),
+            (ids!(foot_terms), TERMS_PATH),
+            (ids!(foot_support), SUPPORT_PATH),
+            (ids!(foot_deletion), DELETION_PATH),
+            (ids!(foot_cancellation), CANCELLATION_PATH),
+            (ids!(foot_about), ABOUT_PATH),
+        ] {
+            if self.ui.button(cx, button).clicked(actions) {
+                self.close_nav(cx);
+                open_site(cx, &Self::site_url(cx, path));
+            }
         }
 
-        if self.ui.button(cx, ids!(nav_privacy)).clicked(actions)
-            || self.ui.button(cx, ids!(foot_privacy)).clicked(actions)
-        {
-            close_nav = true;
-            open_site(cx, &Self::site_url(cx, PRIVACY_PATH));
-        }
-        if self.ui.button(cx, ids!(foot_terms)).clicked(actions) {
-            close_nav = true;
-            open_site(cx, &Self::site_url(cx, TERMS_PATH));
-        }
-        if self.ui.button(cx, ids!(foot_support)).clicked(actions) {
-            close_nav = true;
-            open_site(cx, &Self::site_url(cx, SUPPORT_PATH));
-        }
-        if self.ui.button(cx, ids!(foot_deletion)).clicked(actions) {
-            close_nav = true;
-            open_site(cx, &Self::site_url(cx, DELETION_PATH));
-        }
-        if self.ui.button(cx, ids!(foot_cancellation)).clicked(actions) {
-            close_nav = true;
-            open_site(cx, &Self::site_url(cx, CANCELLATION_PATH));
-        }
-        if self.ui.button(cx, ids!(foot_about)).clicked(actions) {
-            close_nav = true;
-            open_site(cx, &Self::site_url(cx, ABOUT_PATH));
+        if self.ui.button(cx, ids!(cta_reach)).clicked(actions) {
+            self.close_nav(cx);
+            open_site(cx, WRITE_TO_ME_URL.trim());
         }
 
-        if self.ui.button(cx, ids!(nav_play)).clicked(actions)
-            || self.ui.button(cx, ids!(cta_play)).clicked(actions)
-            || self.ui.button(cx, ids!(cta_google_play)).clicked(actions)
-            || self.ui.button(cx, ids!(cta_open_play)).clicked(actions)
-            || self.ui.button(cx, ids!(foot_play)).clicked(actions)
-        {
-            close_nav = true;
-            open_external(cx, PLAY_URL);
-        }
-        if self.ui.button(cx, ids!(nav_windows)).clicked(actions)
-            || self.ui.button(cx, ids!(cta_microsoft_top)).clicked(actions)
-            || self.ui.button(cx, ids!(cta_microsoft_store)).clicked(actions)
-            || self.ui.button(cx, ids!(foot_windows)).clicked(actions)
-        {
-            close_nav = true;
-            open_external(cx, MICROSOFT_URL);
-        }
-
-        if self.ui.button(cx, ids!(open_nav_github)).clicked(actions) {
-            close_nav = true;
-            open_external(cx, GITHUB_URL);
-        }
-        if self.ui.button(cx, ids!(foot_gotigin)).clicked(actions) {
-            close_nav = true;
-            open_external(cx, GOTIGIN_URL);
+        for (button, url) in [
+            (ids!(cta_google_play), PLAY_URL),
+            (ids!(cta_microsoft_store), MICROSOFT_URL),
+            (ids!(cta_source), GITHUB_URL),
+            (ids!(foot_gotigin), GOTIGIN_URL),
+        ] {
+            if self.ui.button(cx, button).clicked(actions) {
+                open_external(cx, url);
+            }
         }
 
         if self.ui.button(cx, ids!(nav_lang)).clicked(actions) {
-            close_nav = true;
+            self.close_nav(cx);
             open_lang_picker(cx);
-        }
-
-        if close_nav && self.nav_open {
-            self.nav_open = false;
-            self.laid_out = None;
-            self.apply_responsive(cx);
         }
     }
 }
@@ -768,11 +961,17 @@ impl AppMain for App {
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
+        if let Event::Draw(_) = event {
+            self.settle(cx);
+        }
         match event {
             Event::Startup => {
                 self.apply_responsive(cx);
             }
             Event::WindowGeomChange(_) => self.apply_responsive(cx),
+            Event::NextFrame(frame) if frame.set.contains(&self.settle_frame) => {
+                self.ui.redraw(cx);
+            }
             Event::Signal => {
                 self.sync_lang(cx);
             }

@@ -15,38 +15,67 @@ cancellation	Odpoved
 about	O nas
 back_home	Nazaj na domov
 home_title	GhalBol — šifrirani glasnik
-hero_title	Med dvema človekoma ni meje.
-hero_lede	1:1 besedilo ter glasovni/video klici — brez telefonske številke, ključi in prepisi na vaši napravi.
-cta_see	Poglejte glasnik
-cta_play	Prenesite na Play
+hero_title	Med ljudmi ni meje.
+hero_lede	Sporočila in klici, ki jih lahko odprete samo vi in ljudje, s katerimi se pogovarjate. Brez telefonske številke in brez e-poštnega naslova.
+nav_how	Kako deluje
+nav_see	Kaj vidimo
+encryption	Šifriranje
+get_app	Prenesite GhalBol
+cta_how	Kako vas varuje
+story_title	Spremljajte eno sporočilo.
+story_lede	Napišete: »Sem že na cilju.« Potem se zgodi tole.
+story_msg	Sem že na cilju.
+step1_title	Vaša naprava ga zaklene.
+step1_body	Gre v škatlo, ki jo lahko odpre samo naprava druge osebe. Vaša naprava ga podpiše, da je jasno, da je od vas.
+step2_title	Mi ga nesemo in ga ne moremo odpreti.
+step2_body	Tako so videti vaše besede na našem strežniku. Nimamo ključa, ki bi jih spremenil nazaj.
+step3_title	Odpre ga samo naprava druge osebe.
+step3_body	Sporoči nam, da je sporočilo prispelo. Škatlo takoj izbrišemo.
+story_last	Nihče ga ne prevzame? Potem ga po 30 dneh izbrišemo.
+see_title	Kaj vidi naš strežnik.
+see_lede	Raje vam natančno povemo, kaj vidimo, kot da bi obljubljali, da ne vidimo ničesar.
+cant_title	Ne vidimo
+cant_write	Kaj pišete
+cant_photos	Vaših fotografij in glasovnih sporočil
+cant_calls	Kaj govorite in kažete med klicem
+cant_key	Vašega zasebnega ključa in gesla
+do_title	Vidimo
+do_record	Kateri ključ piše kateremu ključu, kdaj in kako veliko je sporočilo. Ta zapis izbrišemo 30 dni po tem, ko je bilo sporočilo prevzeto ali je poteklo.
+do_calls	Kdaj gre klic čez naš strežnik in kako dolgo traja. Ta zapis ne vsebuje ključev, imen ali naslovov.
+do_address	Vaš internetni naslov, dokler ste povezani, kot vsako spletno mesto. Seznama ne vodimo. Samo če kaj spodleti, lahko ostane v dnevniku napak.
+see_more	Oglejte si ves seznam
+calls_title	Klici gredo naravnost k drugi osebi.
+calls_body	Glas in slika z vašimi stiki gresta od naprave do naprave, kadar omrežja to dopuščajo. Kadar ne, klic posreduje naš strežnik. Ostane zaklenjen, zato ne moremo poslušati ali gledati.
+calls_hide	Ne želite, da druga oseba vidi vaš internetni naslov? Vklopite »Skrij moj naslov«.
+own_title	Kar je vaše, ostane vaše.
+own_lede	Vzemite to s seboj, kadar želite. Aplikacija razloži vsako izbiro, odločite pa vi.
+own_contacts_title	Vaši stiki
+own_contacts_body	Shranite jih v datoteko: zaklenjeno z geslom ali odprto, da jo lahko sami preberete.
+own_account_title	Vaš račun
+own_account_body	To je ključ, narejen v vaši napravi. Oglejte si ga, shranite ga in odprite svoj račun v novi napravi.
+own_chats_title	Vaši klepeti
+own_chats_body	Shranjeni so zaklenjeni v vaši napravi, ne na našem strežniku. Če želite, obdržite zaklenjeno kopijo.
+check_title	Za tiste, ki želijo preveriti.
+check_lede	Dobro znani gradniki in odprta izvorna koda. Ne verjemite nam le na besedo.
+check_messages	Sporočila
+check_link	Povezava med dvema napravama
+check_calls	Klici
+check_device	V vaši napravi
+check_promise	Česa ne obljubljamo
+check_promise_body	Nobeno zunanje podjetje še ni pregledalo varnosti GhalBola. Tudi omejitve odkrito zapišemo.
+check_read	Preberite, kako deluje
+check_source	Izvorna koda na GitHubu
+get_lede	Namestite ga, pošljite vabilo kot povezavo ali sliko QR in se pogovarjajte.
+download	Prenos
+mac_soon	Mac kmalu.
+reach_title	Pišite osebi, ki dela GhalBol.
+reach_body	Ni vam treba povedati, kdo ste. Brez telefonske številke in brez e-poštnega naslova. Vaše sporočilo je zaklenjeno, kot vsako drugo.
+reach_cta	Pišite mi na GhalBolu
 hero_alt	GhalBol: v realnem času, zasebno, sporočila in klici od naprave do naprave
-product_eyebrow	Izdelek
-product_title	Glasnik GhalBol
-feat_e2e_title	Pogovor od konca do konca
-feat_e2e_body	Sporočila se zapečatijo na vaši napravi. Predal za dostavo hrani le neprozorno šifro, dokler prejemnik ne potrdi.
-feat_call_title	Glasovni in video klici
-feat_call_body	Klici se povežejo od naprave do naprave, ko je mogoče, sicer prek lahkega usklajevalnega mostu, ki medija nikoli ne dešifrira.
-feat_id_title	Identiteta na napravi
-feat_id_body	Vsaka namestitev ustvari lokalno kriptografsko identiteto. Povabite z QR ali povezavo — brez telefonske številke in brez družabne prijave.
 cta_google_play	Google Play
 cta_linux_dl	Prenos za Linux
-invite_eyebrow	GhalBol · Vabila
-invite_band_title	Skenirajte enkrat. Povežite se, ko ste na spletu.
-invite_step1	Delite povezavo https://ghalbol.com/connect/… ali QR iz Vabila v GhalBol.
-invite_step2	Odprejo jo v GhalBol (ali jo najprej namestijo iz Play / Windows/Linux).
-invite_step3	Ko sta oba dosegljiva, se pogovor in klici povežejo.
-plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Namestite GhalBol iz Play. Preverjene App Links odprejo vabila naravnost v aplikaciji, ko je mogoče.
-cta_open_play	Odpri Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Razširite arhiv izdaje, nato ./install.sh (na uporabnika) ali ./run.sh, da preizkusite na mestu.
-names_eyebrow	Imena
-names_title	Blagovna znamka, podjetje, znamka
-names_body	Gotigin je blagovna znamka (Kjer se tehnologija sreča z odkritjem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je podjetje. GhalBol je znamka za izdelke sporazumevanja; to mesto je ghalbol.com. Glasnik je tisto, kar danes izide. Imena paketov in domena ostanejo ghalbol — ena beseda.
 linux_eyebrow	Namizje
 linux_title	GhalBol za Linux
 linux_lead	Proizvodni paket x86_64. Razširite arhiv, nato zaženite ./install.sh (na uporabnika, v ~/.local) ali ./run.sh, da preizkusite na mestu.

@@ -15,38 +15,67 @@ cancellation	Peruutus
 about	Tietoa
 back_home	Takaisin etusivulle
 home_title	GhalBol — salattu viestiohjelma
-hero_title	Ei rajaa kahden ihmisen välillä.
-hero_lede	1:1-teksti sekä ääni- ja videopuhelut — ei puhelinnumeroa; avaimet ja litteroinnit laitteellasi.
-cta_see	Katso viestiohjelma
-cta_play	Hae Playsta
+hero_title	Ei rajaa ihmisten välillä.
+hero_lede	Viestejä ja puheluja, jotka vain sinä ja keskustelukumppanisi voitte avata. Ei puhelinnumeroa, ei sähköpostiosoitetta.
+nav_how	Näin se toimii
+nav_see	Mitä näemme
+encryption	Salaus
+get_app	Hanki GhalBol
+cta_how	Näin se suojaa sinua
+story_title	Seuraa yhtä viestiä.
+story_lede	Kirjoitat: ”Olen perillä.” Näin tapahtuu sen jälkeen.
+story_msg	Olen perillä.
+step1_title	Laitteesi lukitsee sen.
+step1_body	Se menee laatikkoon, jonka vain toisen laite voi avata. Laitteesi allekirjoittaa sen, jotta toinen tietää sen tulevan sinulta.
+step2_title	Me kuljetamme sen emmekä voi avata sitä.
+step2_body	Tältä sanasi näyttävät palvelimellamme. Meillä ei ole avainta, joka palauttaisi ne.
+step3_title	Vain toisen laite avaa sen.
+step3_body	Se kertoo meille, että viesti on perillä. Poistamme laatikon heti.
+story_last	Eikö kukaan nouda sitä? Silloin poistamme sen 30 päivän kuluttua.
+see_title	Mitä palvelimemme näkee.
+see_lede	Kerromme mieluummin tarkasti, mitä näemme, kuin lupaamme, ettemme näe mitään.
+cant_title	Emme näe
+cant_write	Mitä kirjoitat
+cant_photos	Kuviasi ja ääniviestejäsi
+cant_calls	Mitä sanot ja näytät puhelussa
+cant_key	Yksityistä avaintasi ja salasanaasi
+do_title	Näemme
+do_record	Mikä avain kirjoittaa millekin avaimelle, milloin, ja kuinka suuri viesti on. Poistamme tämän merkinnän 30 päivää sen jälkeen, kun viesti on noudettu tai vanhentunut.
+do_calls	Milloin puhelu kulkee palvelimemme kautta ja kauanko se kestää. Merkinnässä ei ole avaimia, nimiä eikä osoitteita.
+do_address	Internetosoitteesi yhteyden aikana, kuten jokainen verkkosivusto. Emme pidä luetteloa. Vain jos jokin epäonnistuu, se voi jäädä virhelokiin.
+see_more	Katso koko luettelo
+calls_title	Puhelut menevät suoraan toiselle.
+calls_body	Ääni ja video yhteystietojesi kanssa kulkevat laitteesta laitteeseen aina, kun verkot sen sallivat. Kun ne eivät salli, palvelimemme välittää puhelun. Se pysyy lukittuna, joten emme voi kuunnella tai katsoa.
+calls_hide	Etkö halua toisen näkevän internetosoitettasi? Ota käyttöön ”Piilota osoitteeni”.
+own_title	Se, mikä on sinun, pysyy sinun.
+own_lede	Ota se mukaasi milloin haluat. Sovellus selittää jokaisen vaihtoehdon, ja sinä päätät.
+own_contacts_title	Yhteystietosi
+own_contacts_body	Tallenna ne tiedostoon: salasanalla lukittuun tai avoimeen, jotta voit lukea sen itse.
+own_account_title	Tilisi
+own_account_body	Se on avain, joka on luotu omalla laitteellasi. Katso sitä, tallenna se ja avaa tilisi uudella laitteella.
+own_chats_title	Keskustelusi
+own_chats_body	Ne säilytetään lukittuina omalla laitteellasi, eivät palvelimellamme. Pidä lukittu kopio, jos haluat.
+check_title	Niille, jotka haluavat tarkistaa.
+check_lede	Tunnettuja rakennuspalikoita ja avoin lähdekoodi. Älä usko pelkkää sanaamme.
+check_messages	Viestit
+check_link	Kahden laitteen välinen yhteys
+check_calls	Puhelut
+check_device	Laitteellasi
+check_promise	Mitä emme lupaa
+check_promise_body	Yksikään ulkopuolinen yritys ei ole vielä tutkinut GhalBolin turvallisuutta. Kirjoitamme myös rajoitukset avoimesti.
+check_read	Lue, miten se toimii
+check_source	Lähdekoodi GitHubissa
+get_lede	Asenna se, jaa kutsusi linkkinä tai QR-kuvana ja juttele.
+download	Lataa
+mac_soon	Mac tulossa pian.
+reach_title	Kirjoita ihmiselle, joka tekee GhalBolia.
+reach_body	Sinun ei tarvitse kertoa, kuka olet. Ei puhelinnumeroa, ei sähköpostiosoitetta. Viestisi on lukittu kuten kaikki muutkin.
+reach_cta	Kirjoita minulle GhalBolissa
 hero_alt	GhalBol: reaaliaikainen, yksityinen, viestit ja puhelut suoraan laitteiden välillä
-product_eyebrow	Tuote
-product_title	GhalBol -viestiohjelma
-feat_e2e_title	Päästä päähän -keskustelu
-feat_e2e_body	Viestit sinetöidään laitteellasi. Toimituslaatikko säilyttää vain läpinäkymätöntä salatekstiä, kunnes vastaanottaja vahvistaa.
-feat_call_title	Ääni- ja videopuhelut
-feat_call_body	Puhelut yhdistyvät suoraan kun se on mahdollista, muuten kevyen yhteensovitussillan kautta, joka ei koskaan pura mediaa.
-feat_id_title	Laitteen oma henkilöllisyys
-feat_id_body	Jokainen asennus luo paikallisen salaushenkilöllisyyden. Kutsu QR:llä tai linkillä — ei puhelinnumeroa eikä sosiaalista kirjautumista.
 cta_google_play	Google Play
 cta_linux_dl	Linux-lataus
-invite_eyebrow	GhalBol · Kutsut
-invite_band_title	Skannaa kerran. Yhdistä kun olet verkossa.
-invite_step1	Jaa linkkisi https://ghalbol.com/connect/… tai QR kutsusta GhalBolissa.
-invite_step2	Toinen avaa sen GhalBolissa (tai asentaa ensin Playsta tai Windows/Linuxista).
-invite_step3	Kun molemmat ovat tavoitettavissa, keskustelu ja puhelut yhdistyvät.
-plat_eyebrow	GhalBol · Alustat
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Asenna GhalBol Playsta. Vahvistetut App Links avaavat kutsut suoraan sovellukseen kun se on mahdollista.
-cta_open_play	Avaa Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Pura julkaisuarkisto, sitten ./install.sh (käyttäjää kohti) tai ./run.sh kokeillaksesi paikallaan.
-names_eyebrow	Nimet
-names_title	Tavaramerkki, yhtiö, tuotemerkki
-names_body	Gotigin on tavaramerkki (Siellä missä teknologia kohtaa löytämisen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on yhtiö. GhalBol on viestintätuotteiden tuotemerkki; tämä sivusto on ghalbol.com. Viestiohjelma on se, mikä julkaistaan tänään. Pakettien nimet ja verkkotunnus pysyvät ghalbol — yksi sana.
 linux_eyebrow	Työpöytä
 linux_title	GhalBol Linuxille
 linux_lead	x86_64-tuotantopaketti. Pura arkisto ja aja sitten ./install.sh (käyttäjää kohti, hakemistoon ~/.local) tai ./run.sh kokeillaksesi paikallaan.

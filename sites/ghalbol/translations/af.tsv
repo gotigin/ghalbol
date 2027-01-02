@@ -15,38 +15,67 @@ cancellation	Kansellasie
 about	Oor ons
 back_home	Terug na tuis
 home_title	GhalBol — geënkripteerde boodskapper
-hero_title	Geen grens tussen twee mense nie.
-hero_lede	1:1-teks en stem-/video-oproepe — geen telefoonnommer nie, sleutels en transkripsies op jou toestel.
-cta_see	Sien die boodskapper
-cta_play	Kry dit op Play
+hero_title	Geen grens tussen mense nie.
+hero_lede	Boodskappe en oproepe wat net jy en die mense met wie jy praat kan oopmaak. Geen telefoonnommer, geen e-posadres nie.
+nav_how	Hoe dit werk
+nav_see	Wat ons sien
+encryption	Enkripsie
+get_app	Kry GhalBol
+cta_how	Hoe dit jou beskerm
+story_title	Volg een boodskap.
+story_lede	Jy skryf: “Ek het aangekom.” Dit is wat daarna gebeur.
+story_msg	Ek het aangekom.
+step1_title	Jou toestel sluit dit.
+step1_body	Dit gaan in ’n kis wat net die ander persoon se toestel kan oopmaak. Jou toestel onderteken dit, sodat hulle weet dit kom van jou af.
+step2_title	Ons dra dit, en ons kan dit nie oopmaak nie.
+step2_body	So lyk jou woorde op ons bediener. Ons het geen sleutel wat hulle terugverander nie.
+step3_title	Net hulle toestel maak dit oop.
+step3_body	Dit laat ons weet dat die boodskap aangekom het. Ons vee die kis dadelik uit.
+story_last	Niemand haal dit nie? Dan vee ons dit ná 30 dae uit.
+see_title	Wat ons bediener sien.
+see_lede	Ons sê liewer presies wat ons sien as om te belowe dat ons niks sien nie.
+cant_title	Ons kan nie sien nie
+cant_write	Wat jy skryf
+cant_photos	Jou foto’s en stemboodskappe
+cant_calls	Wat jy in ’n oproep sê en wys
+cant_key	Jou private sleutel en jou wagwoord
+do_title	Ons sien wel
+do_record	Watter sleutel aan watter sleutel skryf, wanneer, en hoe groot die boodskap is. Ons vee hierdie nota uit 30 dae nadat die boodskap gehaal is of verval het.
+do_calls	Wanneer ’n oproep deur ons bediener gaan, en hoe lank dit duur. Hierdie nota bevat geen sleutels, name of adresse nie.
+do_address	Jou internetadres terwyl jy verbind is, soos elke webwerf. Ons hou geen lys nie. Net as iets misluk, kan dit in ’n foutlogboek bly.
+see_more	Sien die hele lys
+calls_title	Oproepe gaan reguit na die ander persoon.
+calls_body	Stem en video met jou kontakte loop van toestel tot toestel wanneer die netwerke dit toelaat. Wanneer dit nie kan nie, gee ons bediener die oproep aan. Dit bly gesluit, so ons kan nie luister of kyk nie.
+calls_hide	Wil jy nie hê die ander persoon moet jou internetadres sien nie? Skakel “Versteek my adres” aan.
+own_title	Wat joune is, bly joune.
+own_lede	Neem dit saam wanneer jy wil. Die app verduidelik elke keuse, en jy besluit.
+own_contacts_title	Jou kontakte
+own_contacts_body	Stoor hulle in ’n lêer: gesluit met ’n wagwoord, of oop, sodat jy dit self kan lees.
+own_account_title	Jou rekening
+own_account_body	Dit is ’n sleutel wat op jou eie toestel gemaak is. Sien dit, stoor dit, en maak jou rekening op ’n nuwe toestel oop.
+own_chats_title	Jou kletse
+own_chats_body	Hulle word gesluit op jou eie toestel bewaar, nie op ons bediener nie. Hou ’n geslote kopie as jy wil.
+check_title	Vir dié wat wil nagaan.
+check_lede	Bekende boustene en oop bronkode. Moenie ons net op ons woord glo nie.
+check_messages	Boodskappe
+check_link	Verbinding tussen twee toestelle
+check_calls	Oproepe
+check_device	Op jou toestel
+check_promise	Wat ons nie belowe nie
+check_promise_body	Geen ander maatskappy het GhalBol se sekuriteit al ondersoek nie. Ons skryf die perke ook openlik neer.
+check_read	Lees hoe dit werk
+check_source	Bronkode op GitHub
+get_lede	Installeer dit, deel jou uitnodiging as ’n skakel of QR-prent, en gesels.
+download	Laai af
+mac_soon	Mac kom binnekort.
+reach_title	Skryf aan die persoon wat GhalBol maak.
+reach_body	Jy hoef nie te sê wie jy is nie. Geen telefoonnommer, geen e-posadres nie. Jou boodskap is gesluit, soos elke ander.
+reach_cta	Skryf aan my op GhalBol
 hero_alt	GhalBol: intyds, privaat, eweknie-boodskappe en oproepe
-product_eyebrow	Produk
-product_title	GhalBol-boodskapper
-feat_e2e_title	End-tot-end-klets
-feat_e2e_body	Boodskappe word op jou toestel verseël. Die afleweringsbus hou net ondeursigtige syferteks totdat die ontvanger dit bevestig.
-feat_call_title	Stem- en video-oproepe
-feat_call_body	Oproepe verbind waar moontlik eweknie-tot-eweknie, anders deur ’n ligte koördinasiebrug wat media nooit ontsyfer nie.
-feat_id_title	Identiteit op die toestel
-feat_id_body	Elke installasie skep ’n plaaslike kriptografiese identiteit. Nooi met QR of ’n skakel — geen telefoonnommer of sosiale aanmelding nie.
 cta_google_play	Google Play
 cta_linux_dl	Linux-aflaai
-invite_eyebrow	GhalBol · Uitnodigings
-invite_band_title	Skandeer een keer. Koppel wanneer julle aanlyn is.
-invite_step1	Deel jou skakel https://ghalbol.com/connect/… of QR vanuit Nooi in GhalBol.
-invite_step2	Hulle maak dit in GhalBol oop (of installeer eers vanaf Play / Windows/Linux).
-invite_step3	Wanneer albei bereikbaar is, koppel klets en oproepe.
-plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Installeer GhalBol vanaf Play. Geverifieerde App Links maak uitnodigings reguit in die toepassing oop wanneer dit kan.
-cta_open_play	Maak Play Store oop
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Pak die vrystellingsargief uit, dan ./install.sh (per gebruiker) of ./run.sh om dit daar te probeer.
-names_eyebrow	Name
-names_title	Handelsmerk, maatskappy, merk
-names_body	Gotigin is die handelsmerk (Waar tegnologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is die maatskappy. GhalBol is die merk vir kommunikasieprodukte; hierdie werf is ghalbol.com. Die boodskapper is wat vandag uitkom. Pakketname en die domein bly ghalbol — een woord.
 linux_eyebrow	Werkskerm
 linux_title	GhalBol vir Linux
 linux_lead	x86_64-produksiebondel. Pak die argief uit en laat loop ./install.sh (per gebruiker, na ~/.local) of ./run.sh om dit daar te probeer.

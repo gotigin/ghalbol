@@ -15,38 +15,67 @@ cancellation	Anulare
 about	Despre
 back_home	Înapoi acasă
 home_title	GhalBol — mesager cifrat
-hero_title	Nicio graniță între doi oameni.
-hero_lede	Text 1:1 și apeluri voce/video — fără număr de telefon; cheile și transcrierile pe dispozitivul tău.
-cta_see	Vezi mesagerul
-cta_play	Ia-l de pe Play
+hero_title	Nicio graniță între oameni.
+hero_lede	Mesaje și apeluri pe care numai dumneavoastră și oamenii cu care vorbiți le puteți deschide. Fără număr de telefon, fără adresă de e-mail.
+nav_how	Cum funcționează
+nav_see	Ce vedem noi
+encryption	Criptare
+get_app	Obțineți GhalBol
+cta_how	Cum vă protejează
+story_title	Urmăriți un mesaj.
+story_lede	Scrieți: „Am ajuns.” Iată ce se întâmplă apoi.
+story_msg	Am ajuns.
+step1_title	Dispozitivul dumneavoastră îl încuie.
+step1_body	Ajunge într-o cutie pe care numai dispozitivul celeilalte persoane o poate deschide. Dispozitivul dumneavoastră îl semnează, ca să se știe că vine de la dumneavoastră.
+step2_title	Noi îl ducem și nu îl putem deschide.
+step2_body	Așa arată cuvintele dumneavoastră pe serverul nostru. Nu avem nicio cheie care să le refacă.
+step3_title	Numai dispozitivul celuilalt îl deschide.
+step3_body	Ne anunță că mesajul a ajuns. Ștergem cutia imediat.
+story_last	Nu îl ridică nimeni? Atunci îl ștergem după 30 de zile.
+see_title	Ce vede serverul nostru.
+see_lede	Preferăm să vă spunem exact ce vedem decât să promitem că nu vedem nimic.
+cant_title	Nu putem vedea
+cant_write	Ce scrieți
+cant_photos	Fotografiile și mesajele vocale
+cant_calls	Ce spuneți și arătați într-un apel
+cant_key	Cheia privată și parola
+do_title	Vedem
+do_record	Ce cheie îi scrie cărei chei, când și cât de mare este mesajul. Ștergem această notă la 30 de zile după ce mesajul a fost ridicat sau a expirat.
+do_calls	Când trece un apel prin serverul nostru și cât durează. Nota nu conține chei, nume sau adrese.
+do_address	Adresa dumneavoastră de internet cât timp sunteți conectat, ca orice site web. Nu ținem nicio listă. Numai când ceva eșuează poate rămâne într-un jurnal de erori.
+see_more	Vedeți lista întreagă
+calls_title	Apelurile merg direct la cealaltă persoană.
+calls_body	Vocea și imaginea cu persoanele de contact merg de la dispozitiv la dispozitiv ori de câte ori rețelele permit. Când nu, serverul nostru transmite apelul mai departe. Rămâne încuiat, deci nu putem asculta sau privi.
+calls_hide	Nu vreți ca cealaltă persoană să vă vadă adresa de internet? Activați „Ascunde adresa mea”.
+own_title	Ce este al dumneavoastră rămâne al dumneavoastră.
+own_lede	Luați totul cu dumneavoastră oricând doriți. Aplicația explică fiecare opțiune, iar dumneavoastră decideți.
+own_contacts_title	Persoanele de contact
+own_contacts_body	Salvați-le într-un fișier: încuiat cu o parolă sau deschis, ca să îl puteți citi chiar dumneavoastră.
+own_account_title	Contul dumneavoastră
+own_account_body	Este o cheie creată pe propriul dispozitiv. Vedeți-o, salvați-o și deschideți contul pe un dispozitiv nou.
+own_chats_title	Conversațiile dumneavoastră
+own_chats_body	Sunt păstrate încuiate pe propriul dispozitiv, nu pe serverul nostru. Păstrați o copie încuiată, dacă doriți.
+check_title	Pentru cei care vor să verifice.
+check_lede	Componente bine cunoscute și cod sursă deschis. Nu ne credeți doar pe cuvânt.
+check_messages	Mesaje
+check_link	Conexiunea dintre două dispozitive
+check_calls	Apeluri
+check_device	Pe dispozitivul dumneavoastră
+check_promise	Ce nu promitem
+check_promise_body	Nicio firmă din afară nu a examinat încă securitatea GhalBol. Scriem și limitele, în mod deschis.
+check_read	Citiți cum funcționează
+check_source	Codul sursă pe GitHub
+get_lede	Instalați-l, trimiteți invitația ca link sau imagine QR și vorbiți.
+download	Descărcați
+mac_soon	Mac, în curând.
+reach_title	Scrieți persoanei care face GhalBol.
+reach_body	Nu trebuie să spuneți cine sunteți. Fără număr de telefon, fără adresă de e-mail. Mesajul este încuiat, ca oricare altul.
+reach_cta	Scrieți-mi pe GhalBol
 hero_alt	GhalBol: în timp real, privat, mesaje și apeluri direct între dispozitive
-product_eyebrow	Produs
-product_title	Mesagerul GhalBol
-feat_e2e_title	Chat de la un capăt la altul
-feat_e2e_body	Mesajele sunt sigilate pe dispozitivul tău. Cutia de livrare ține doar text cifrat opac până când destinatarul confirmă.
-feat_call_title	Apeluri voce și video
-feat_call_body	Apelurile se leagă direct când se poate, altfel printr-un pod ușor de coordonare care nu decriptează niciodată media.
-feat_id_title	Identitatea deținută de dispozitiv
-feat_id_body	Fiecare instalare creează o identitate criptografică locală. Invitație cu QR sau link — fără număr de telefon și fără autentificare socială.
 cta_google_play	Google Play
 cta_linux_dl	Descărcare Linux
-invite_eyebrow	GhalBol · Invitații
-invite_band_title	O scanare. Conectare când ești online.
-invite_step1	Împarte linkul https://ghalbol.com/connect/… sau QR-ul din Invită în GhalBol.
-invite_step2	Celălalt îl deschide în GhalBol (sau instalează mai întâi din Play sau Windows/Linux).
-invite_step3	Când amândoi sunt accesibili, chatul și apelurile se conectează.
-plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Instalează GhalBol din Play. App Links verificate deschid invitațiile direct în aplicație când se poate.
-cta_open_play	Deschide Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Extrage arhiva ediției, apoi ./install.sh (per utilizator) sau ./run.sh ca să încerci pe loc.
-names_eyebrow	Nume
-names_title	Marcă înregistrată, societate, marcă
-names_body	Gotigin este marca înregistrată (Acolo unde tehnologia întâlnește descoperirea). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED este societatea. GhalBol este marca produselor de comunicare; acest site este ghalbol.com. Mesagerul este ce apare azi. Numele pachetelor și domeniul rămân ghalbol — un singur cuvânt.
 linux_eyebrow	Desktop
 linux_title	GhalBol pentru Linux
 linux_lead	Pachet de producție x86_64. Extrage arhiva, apoi rulează ./install.sh (per utilizator, în ~/.local) sau ./run.sh ca să încerci pe loc.

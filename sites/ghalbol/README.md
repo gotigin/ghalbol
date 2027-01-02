@@ -8,7 +8,8 @@ handoff, Linux download, legal text, and App Links.
 static/                 ← source tree (edit here)
   404.html              ← not-found page; Hosting serves it with status 404 for paths no file or route matches
   robots.txt / sitemap.xml
-  media/                ← what the page loads: icon.webp, feature.webp; link-preview.jpg
+  media/                ← what the page loads: icon.webp, hero-wide.webp, hero-tall.webp,
+                          server.webp, call.webp; link-preview.jpg
                           (icon.png, feature.png, app_icon.png are the full-size art, kept for links)
   favicon.png
   .well-known/assetlinks.json
@@ -26,12 +27,12 @@ Chat runs in **`ghalbol_app`** / Android — not in the browser.
 ## Pictures and link previews
 
 - The page draws `media/icon.webp` (192 px, transparent corners) and
-  `media/feature.webp` (1072 px wide). Keep new page art at the size it is drawn.
+  `media/hero-wide.webp` (1920 px wide), `hero-tall.webp` for narrow windows. Keep new page art at the size it is drawn.
 - `media/link-preview.jpg` is the picture chat apps and social sites show
   for a pasted ghalbol.com link: a 1200×630 JPEG, named by the Open Graph and
   Twitter tags of every page. Its words are few and large, and it names no
   company; the legal details are on the pages.
-- Both are drawn from `pictures/` (HTML and two screens of the app) by
+- It is drawn from `pictures/` (HTML, with the hero picture) by
   `./sites/ghalbol/scripts/make-pictures.sh`. `stage-public.sh` adds a hash of the file to
   its address, because those apps keep a preview for days.
 
