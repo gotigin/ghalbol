@@ -15,38 +15,67 @@ cancellation	Ýatyrmak
 about	Biz barada
 back_home	Baş sahypa gaýtmak
 home_title	GhalBol — şifrlenen habarçy
-hero_title	Iki adamyň arasynda serhet ýok.
-hero_lede	1:1 tekst we ses/wideo jaňlar — telefon belgisisiz, açarlar we transkriptler siziň enjamyňyzda.
-cta_see	Habarçyny görmek
-cta_play	Play arkaly almak
+hero_title	Adamlaryň arasynda serhet ýok.
+hero_lede	Diňe siziň we gürleşýän adamlaryňyzyň açyp bilýän habarlary we jaňlary. Telefon belgisi ýok, e-poçta salgysy ýok.
+nav_how	Bu nähili işleýär
+nav_see	Biz nämäni görýäris
+encryption	Şifrleme
+get_app	GhalBol al
+cta_how	Ol sizi nähili goraýar
+story_title	Bir habary yzarlaň.
+story_lede	Siz ýazýarsyňyz: “Men geldim.” Soňra şeýle bolýar.
+story_msg	Men geldim.
+step1_title	Enjamyňyz ony gulplaýar.
+step1_body	Ol diňe beýleki adamyň enjamy açyp bilýän gutusyna düşýär. Enjamyňyz oňa gol çekýär, şonuň üçin onuň sizden gelendigi bilinýär.
+step2_title	Biz ony eltýäris, ýöne açyp bilmeýäris.
+step2_body	Sözleriňiz serwerimizde şeýle görünýär. Olary yzyna öwürjek açarymyz ýok.
+step3_title	Ony diňe şol adamyň enjamy açýar.
+step3_body	Ol bize habaryň gelip ýetendigini aýdýar. Gutyny derrew pozýarys.
+story_last	Hiç kim almadymy? Onda 30 günden soň pozýarys.
+see_title	Serwerimiz nämäni görýär.
+see_lede	Hiç zat görmeýäris diýip söz bermekden, takyk nämäni görýändigimizi aýdanymyz gowy.
+cant_title	Biz görüp bilmeýäris
+cant_write	Näme ýazýandygyňyzy
+cant_photos	Suratlaryňyzy we ses habarlaryňyzy
+cant_calls	Jaňda näme aýdyp, näme görkezýändigiňizi
+cant_key	Şahsy açaryňyzy we parolyňyzy
+do_title	Biz görýäris
+do_record	Haýsy açaryň haýsy açara, haçan ýazýandygyny we habaryň ululygyny. Bu belligi habar alnandan ýa-da möhleti gutarandan 30 gün soň pozýarys.
+do_calls	Jaňyň haçan serwerimizden geçýändigini we näçe dowam edýändigini. Bu bellikde açar, at ýa-da salgy ýok.
+do_address	Birikdirilen wagtyňyz internet salgyňyzy, her web sahypasy ýaly. Sanaw ýöretmeýäris. Diňe bir zat şowsuz bolanda, ol ýalňyşlyk ýazgysynda galyp biler.
+see_more	Doly sanawy görüň
+calls_title	Jaňlar göni beýleki adama barýar.
+calls_body	Kontaktlaryňyz bilen ses we wideo, torlar mümkinçilik berende, enjamdan enjama barýar. Mümkin bolmasa, jaňy serwerimiz geçirýär. Ol gulply galýar, şonuň üçin diňläp ýa-da görüp bilmeýäris.
+calls_hide	Beýleki adamyň internet salgyňyzy görmegini islemeýärsiňizmi? “Salgymy gizle” açyň.
+own_title	Siziňki siziňki bolup galýar.
+own_lede	Islän wagtyňyz ýanyňyz bilen alyň. Programma her saýlawy düşündirýär, karary siz berýärsiňiz.
+own_contacts_title	Kontaktlaryňyz
+own_contacts_body	Olary faýla ýazdyryň: parol bilen gulplanan ýa-da özüňiz okap biler ýaly açyk.
+own_account_title	Hasabyňyz
+own_account_body	Bu öz enjamyňyzda döredilen açar. Oňa serediň, ony saklaň we hasabyňyzy täze enjamda açyň.
+own_chats_title	Söhbetleriňiz
+own_chats_body	Olar serwerimizde däl-de, öz enjamyňyzda gulplanan görnüşde saklanýar. Isleseňiz, gulplanan göçürmesini saklaň.
+check_title	Barlamak isleýänler üçin.
+check_lede	Gowy tanalýan bölekler we açyk çeşme kody. Diňe sözümize ynanmaň.
+check_messages	Habarlar
+check_link	Iki enjamyň arasyndaky birikme
+check_calls	Jaňlar
+check_device	Enjamyňyzda
+check_promise	Nämä söz bermeýäris
+check_promise_body	Heniz hiç bir daşary kompaniýa GhalBol howpsuzlygyny barlamady. Çäklendirmeleri-de açyk ýazýarys.
+check_read	Nähili işleýändigini okaň
+check_source	GitHub-daky çeşme kody
+get_lede	Guruň, çakylygyňyzy baglanyşyk ýa-da QR surat hökmünde iberiň we gürleşiň.
+download	Ýükle
+mac_soon	Mac ýakynda.
+reach_title	GhalBol döredýän adama ýazyň.
+reach_body	Kimdigiňizi aýtmak hökman däl. Telefon belgisi ýok, e-poçta salgysy ýok. Habaryňyz beýlekiler ýaly gulplanan.
+reach_cta	Maňa GhalBol-da ýazyň
 hero_alt	GhalBol: hakyky wagtda, şahsy, enjamdan enjama habar we jaň
-product_eyebrow	Önüm
-product_title	GhalBol habarçysy
-feat_e2e_title	Ujyndan ujuna söhbet
-feat_e2e_body	Habarlar siziň enjamyňyzda möhürlenýär. Eltip bermek gutusy kabul ediji tassyklanýança diňe dury däl şifr tekstini saklaýar.
-feat_call_title	Ses we wideo jaňlar
-feat_call_body	Jaňlar mümkin bolsa enjamdan enjama birleşýär, ýogsam mediýany hiç haçan şifrden çykarmaýan ýeňil utgaşdyrma köprüsi arkaly.
-feat_id_title	Enjama degişli şahsyýet
-feat_id_body	Her gurnama ýerli kriptografik şahsyýet döredýär. QR ýa-da baglanyşyk bilen çagyryň — telefon belgisisiz we jemgyýetçilik girişi bolmazdan.
 cta_google_play	Google Play
 cta_linux_dl	Linux göçürip almak
-invite_eyebrow	GhalBol · Çakylyklar
-invite_band_title	Bir gezek skanerläň. Onlaýn bolanyňyzda birleşiň.
-invite_step1	GhalBol daky Çakylykdan https://ghalbol.com/connect/… baglanyşygyňyzy ýa-da QR kodyňyzy paýlaşyň.
-invite_step2	Olar ony GhalBol da açýarlar (ýa-da ilki Play / Windows/Linux dan gurnaýarlar).
-invite_step3	Ikisi hem ýetişende söhbet we jaňlar birleşýär.
-plat_eyebrow	GhalBol · Platformalar
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	GhalBol programmasyny Play dan gurnaň. Tassyklanan App Links çakylyklary mümkin bolsa gönüden-göni programmada açýar.
-cta_open_play	Play Store açmak
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Çykarylyş arhiwini açyň, soň ./install.sh (ulanyjy üçin) ýa-da ýerinde synamak üçin ./run.sh.
-names_eyebrow	Atlar
-names_title	Söwda belgisi, kompaniýa, brend
-names_body	Gotigin söwda belgisidir (Tehnologiýa açyş bilen duşýan ýer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniýadyr. GhalBol aragatnaşyk önümleriniň brendidir; bu sahypa ghalbol.com. Habarçy şu gün çykýanydyr. Paket atlary we domen ghalbol bolup galýar — bir söz.
 linux_eyebrow	Iş stoly
 linux_title	Linux üçin GhalBol
 linux_lead	x86_64 önümçilik toplumy. Arhiwi açyp, ./install.sh (ulanyjy üçin, ~/.local içine) ýa-da ýerinde synamak üçin ./run.sh işlediň.

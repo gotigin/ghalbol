@@ -15,38 +15,67 @@ cancellation	ስረዛ
 about	ስለ እኛ
 back_home	ወደ መነሻ ተመለስ
 home_title	GhalBol — የተመሠጠረ መልእክተኛ
-hero_title	በሁለት ሰዎች መካከል ድንበር የለም።
-hero_lede	1:1 ጽሑፍ እና የድምፅ/ቪዲዮ ጥሪዎች — የስልክ ቁጥር የለም፣ ቁልፎች እና ግልባጮች በመሣሪያዎ ላይ።
-cta_see	መልእክተኛውን ይመልከቱ
-cta_play	በ Play ላይ ያግኙት
+hero_title	በሰዎች መካከል ድንበር የለም።
+hero_lede	እርስዎ እና የሚያነጋግሯቸው ሰዎች ብቻ መክፈት የምትችሏቸው መልዕክቶች እና ጥሪዎች። የስልክ ቁጥር የለም፣ የኢሜይል አድራሻ የለም።
+nav_how	እንዴት እንደሚሠራ
+nav_see	የምናየው
+encryption	ምስጠራ
+get_app	GhalBol ያግኙ
+cta_how	እንዴት እንደሚጠብቅዎ
+story_title	አንድ መልዕክት ይከተሉ።
+story_lede	“ደርሻለሁ።” ብለው ይጽፋሉ። ቀጥሎ የሚሆነው ይህ ነው።
+story_msg	ደርሻለሁ።
+step1_title	መሣሪያዎ ይቆልፈዋል።
+step1_body	የሌላው ሰው መሣሪያ ብቻ ሊከፍተው ወደሚችል ሣጥን ይገባል። ከእርስዎ መሆኑን እንዲያውቁ መሣሪያዎ ይፈርምበታል።
+step2_title	እኛ እናደርሰዋለን፣ መክፈት ግን አንችልም።
+step2_body	ቃላትዎ በአገልጋያችን ላይ እንዲህ ይታያሉ። ወደነበሩበት የሚመልስ ቁልፍ የለንም።
+step3_title	የእነሱ መሣሪያ ብቻ ይከፍተዋል።
+step3_body	መልዕክቱ እንደደረሰ ይነግረናል። ሣጥኑን ወዲያውኑ እንሰርዛለን።
+story_last	ማንም አልወሰደውም? ከ30 ቀናት በኋላ እንሰርዘዋለን።
+see_title	አገልጋያችን የሚያየው።
+see_lede	ምንም አናይም ብለን ቃል ከመግባት ይልቅ የምናየውን በትክክል ልንነግርዎ እንመርጣለን።
+cant_title	ማየት አንችልም
+cant_write	የሚጽፉትን
+cant_photos	ፎቶዎችዎን እና የድምፅ መልዕክቶችዎን
+cant_calls	በጥሪ የሚናገሩትን እና የሚያሳዩትን
+cant_key	የግል ቁልፍዎን እና የይለፍ ቃልዎን
+do_title	እናያለን
+do_record	የትኛው ቁልፍ ለየትኛው ቁልፍ፣ መቼ እንደሚጽፍ እና የመልዕክቱን መጠን። መልዕክቱ ከተወሰደ ወይም ጊዜው ካለፈ ከ30 ቀናት በኋላ ይህን ማስታወሻ እንሰርዛለን።
+do_calls	ጥሪ በአገልጋያችን መቼ እንደሚያልፍ እና ምን ያህል እንደሚቆይ። ይህ ማስታወሻ ቁልፎች፣ ስሞች ወይም አድራሻዎች የሉትም።
+do_address	ተገናኝተው ሳለ የኢንተርኔት አድራሻዎን፣ እንደ ማንኛውም ድረ-ገጽ። ዝርዝር አንይዝም። የሆነ ነገር ሲከሽፍ ብቻ በስህተት መዝገብ ሊቀር ይችላል።
+see_more	ሙሉውን ዝርዝር ይመልከቱ
+calls_title	ጥሪዎች በቀጥታ ወደ ሌላው ሰው ይሄዳሉ።
+calls_body	ከእውቂያዎችዎ ጋር ያለው ድምፅ እና ቪዲዮ አውታረ መረቦች በፈቀዱ ቁጥር ከመሣሪያ ወደ መሣሪያ ይሄዳል። ካልፈቀዱ አገልጋያችን ጥሪውን ያስተላልፋል። እንደተቆለፈ ስለሚቆይ ማዳመጥ ወይም ማየት አንችልም።
+calls_hide	ሌላው ሰው የኢንተርኔት አድራሻዎን እንዲያይ አይፈልጉም? “አድራሻዬን ደብቅ”ን ያብሩ።
+own_title	የእርስዎ የሆነው የእርስዎ ሆኖ ይቀራል።
+own_lede	በፈለጉ ጊዜ ይዘውት ይሂዱ። መተግበሪያው እያንዳንዱን ምርጫ ያብራራል፣ እርስዎም ይወስናሉ።
+own_contacts_title	እውቂያዎችዎ
+own_contacts_body	በፋይል ያስቀምጧቸው፦ በይለፍ ቃል የተቆለፈ፣ ወይም ራስዎ እንዲያነቡት ክፍት።
+own_account_title	መለያዎ
+own_account_body	በራስዎ መሣሪያ ላይ የተሠራ ቁልፍ ነው። ይመልከቱት፣ ያስቀምጡት፣ እና በአዲስ መሣሪያ ላይ መለያዎን ይክፈቱ።
+own_chats_title	ውይይቶችዎ
+own_chats_body	በአገልጋያችን ሳይሆን በራስዎ መሣሪያ ላይ ተቆልፈው ይቀመጣሉ። ከፈለጉ የተቆለፈ ቅጂ ያስቀምጡ።
+check_title	ማረጋገጥ ለሚፈልጉ።
+check_lede	በደንብ የታወቁ ክፍሎች እና ክፍት የምንጭ ኮድ። የእኛን ቃል ብቻ አይመኑ።
+check_messages	መልዕክቶች
+check_link	በሁለት መሣሪያዎች መካከል ያለው ግንኙነት
+check_calls	ጥሪዎች
+check_device	በመሣሪያዎ ላይ
+check_promise	ቃል የማንገባው
+check_promise_body	እስካሁን ምንም የውጭ ድርጅት የGhalBolን ደህንነት አልመረመረም። ገደቦቹንም በግልጽ እንጽፋለን።
+check_read	እንዴት እንደሚሠራ ያንብቡ
+check_source	የምንጭ ኮድ በGitHub
+get_lede	ይጫኑት፣ ግብዣዎን እንደ አገናኝ ወይም የQR ምስል ያጋሩ፣ ከዚያ ይነጋገሩ።
+download	አውርድ
+mac_soon	Mac በቅርቡ።
+reach_title	GhalBolን ለሚሠራው ሰው ይጻፉ።
+reach_body	ማን እንደሆኑ መናገር የለብዎትም። የስልክ ቁጥር የለም፣ የኢሜይል አድራሻ የለም። መልዕክትዎ እንደሌሎቹ ሁሉ የተቆለፈ ነው።
+reach_cta	በGhalBol ይጻፉልኝ
 hero_alt	GhalBol፦ በእውነተኛ ጊዜ፣ የግል፣ ከመሣሪያ ወደ መሣሪያ መልእክቶች እና ጥሪዎች
-product_eyebrow	ምርት
-product_title	የ GhalBol መልእክተኛ
-feat_e2e_title	ከጫፍ እስከ ጫፍ ውይይት
-feat_e2e_body	መልእክቶች በመሣሪያዎ ላይ ይታተማሉ። የመድረሻ ሳጥኑ ተቀባዩ እስኪያረጋግጥ ድረስ ግልጽ ያልሆነ ምስጢራዊ ጽሑፍ ብቻ ይይዛል።
-feat_call_title	የድምፅ እና የቪዲዮ ጥሪዎች
-feat_call_body	ጥሪዎች በሚቻልበት ጊዜ ከመሣሪያ ወደ መሣሪያ ይገናኛሉ፣ ካልሆነ ደግሞ ሚዲያን ፈጽሞ የማይፈታ ቀላል የማስተባበሪያ ድልድይ በኩል።
-feat_id_title	የመሣሪያው የራሱ ማንነት
-feat_id_body	እያንዳንዱ ጭነት የአካባቢ ምስጠራዊ ማንነት ይፈጥራል። በ QR ወይም በአገናኝ ይጋብዙ — የስልክ ቁጥር ወይም ማህበራዊ መግቢያ የለም።
 cta_google_play	Google Play
 cta_linux_dl	የ Linux ማውረድ
-invite_eyebrow	GhalBol · ግብዣዎች
-invite_band_title	አንድ ጊዜ ይቃኙ። በመስመር ላይ ሲሆኑ ይገናኙ።
-invite_step1	የእርስዎን https://ghalbol.com/connect/… አገናኝ ወይም QR ከ GhalBol ግብዣ ያጋሩ።
-invite_step2	በ GhalBol ውስጥ ይከፍቱታል (ወይም መጀመሪያ ከ Play / Windows/Linux ይጭናሉ)።
-invite_step3	ሁለቱም ሲደርሱ ውይይት እና ጥሪዎች ይገናኛሉ።
-plat_eyebrow	GhalBol · መድረኮች
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	GhalBolን ከ Play ይጫኑ። የተረጋገጡ App Links ግብዣዎችን በሚቻልበት ጊዜ ቀጥታ ወደ መተግበሪያው ይከፍታሉ።
-cta_open_play	Play Store ክፈት
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	የልቀት ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ) ወይም በቦታው ለመሞከር ./run.sh።
-names_eyebrow	ስሞች
-names_title	የንግድ ምልክት፣ ኩባንያ፣ ብራንድ
-names_body	Gotigin የንግድ ምልክት ነው (ቴክኖሎጂ ግኝትን የሚገናኝበት ቦታ)። GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ኩባንያው ነው። GhalBol የመገናኛ ምርቶች ብራንድ ነው። ይህ ጣቢያ ghalbol.com ነው። መልእክተኛው ዛሬ የሚወጣው ነው። የጥቅል ስሞች እና ጎራው ghalbol ሆነው ይቀራሉ — አንድ ቃል።
 linux_eyebrow	ዴስክቶፕ
 linux_title	ለ Linux GhalBol
 linux_lead	የ x86_64 ምርት ጥቅል። ማህደሩን ያውጡ፣ ከዚያ ./install.sh (ለእያንዳንዱ ተጠቃሚ፣ በ ~/.local ውስጥ) ወይም በቦታው ለመሞከር ./run.sh ያሂዱ።

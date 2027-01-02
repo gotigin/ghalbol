@@ -15,38 +15,67 @@ cancellation	Ughairi
 about	Kuhusu
 back_home	Rudi mwanzo
 home_title	GhalBol — mjumbe aliyewekwa siri
-hero_title	Hakuna mpaka kati ya watu wawili.
-hero_lede	Maandishi 1:1 na simu za sauti/video — bila namba ya simu; funguo na nakala kwenye kifaa chako.
-cta_see	Tazama mjumbe
-cta_play	Ipate kwenye Play
+hero_title	Hakuna mpaka kati ya watu.
+hero_lede	Ujumbe na simu ambazo ni wewe tu na unaozungumza nao mnaweza kuzifungua. Hakuna nambari ya simu, hakuna barua pepe.
+nav_how	Jinsi inavyofanya kazi
+nav_see	Tunachoona
+encryption	Usimbaji fiche
+get_app	Pata GhalBol
+cta_how	Jinsi inavyokulinda
+story_title	Fuata ujumbe mmoja.
+story_lede	Unaandika: “Nimefika.” Hiki ndicho kinachofuata.
+story_msg	Nimefika.
+step1_title	Kifaa chako kinaufunga.
+step1_body	Unaingia kwenye kisanduku ambacho kifaa cha mtu mwingine tu kinaweza kufungua. Kifaa chako kinautia sahihi, ili ajue umetoka kwako.
+step2_title	Tunaubeba, na hatuwezi kuufungua.
+step2_body	Hivi ndivyo maneno yako yanavyoonekana kwenye seva yetu. Hatuna ufunguo wa kuyarudisha.
+step3_title	Kifaa chake tu ndicho kinachoufungua.
+step3_body	Kinatuambia kwamba ujumbe umefika. Tunafuta kisanduku mara moja.
+story_last	Hakuna anayeuchukua? Basi tunaufuta baada ya siku 30.
+see_title	Seva yetu inaona nini.
+see_lede	Tunapendelea kukuambia hasa tunachoona kuliko kuahidi kwamba hatuoni chochote.
+cant_title	Hatuwezi kuona
+cant_write	Unachoandika
+cant_photos	Picha na ujumbe wako wa sauti
+cant_calls	Unachosema na kuonyesha kwenye simu
+cant_key	Ufunguo wako wa siri na nenosiri lako
+do_title	Tunaona
+do_record	Ufunguo upi unaandikia ufunguo upi, lini, na ukubwa wa ujumbe. Tunafuta maelezo haya siku 30 baada ya ujumbe kuchukuliwa au muda wake kuisha.
+do_calls	Simu inapopitia seva yetu, na inachukua muda gani. Maelezo haya hayana funguo, majina wala anwani.
+do_address	Anwani yako ya intaneti ukiwa umeunganishwa, kama kila tovuti. Hatuweki orodha. Ni kitu kikishindikana tu ndipo inaweza kubaki kwenye kumbukumbu ya hitilafu.
+see_more	Tazama orodha nzima
+calls_title	Simu huenda moja kwa moja kwa mtu mwingine.
+calls_body	Sauti na video na anwani zako huenda kutoka kifaa hadi kifaa kila mitandao inaporuhusu. Isiporuhusu, seva yetu hupitisha simu. Hubaki imefungwa, kwa hivyo hatuwezi kusikiliza wala kutazama.
+calls_hide	Hutaki mtu mwingine aone anwani yako ya intaneti? Washa “Ficha anwani yangu”.
+own_title	Kilicho chako hubaki chako.
+own_lede	Kichukue wakati wowote unapotaka. Programu inaeleza kila chaguo, na wewe unaamua.
+own_contacts_title	Anwani zako
+own_contacts_body	Zihifadhi kwenye faili: iliyofungwa kwa nenosiri, au wazi ili uweze kuisoma mwenyewe.
+own_account_title	Akaunti yako
+own_account_body	Ni ufunguo uliotengenezwa kwenye kifaa chako mwenyewe. Uone, uhifadhi, na ufungue akaunti yako kwenye kifaa kipya.
+own_chats_title	Gumzo zako
+own_chats_body	Zinahifadhiwa zikiwa zimefungwa kwenye kifaa chako mwenyewe, si kwenye seva yetu. Weka nakala iliyofungwa ukitaka.
+check_title	Kwa wanaotaka kuhakikisha.
+check_lede	Vipengele vinavyojulikana vizuri na msimbo chanzo wazi. Usiamini maneno yetu tu.
+check_messages	Ujumbe
+check_link	Muunganisho kati ya vifaa viwili
+check_calls	Simu
+check_device	Kwenye kifaa chako
+check_promise	Tusichoahidi
+check_promise_body	Hakuna kampuni ya nje iliyochunguza usalama wa GhalBol bado. Tunaandika mipaka pia, kwa uwazi.
+check_read	Soma jinsi inavyofanya kazi
+check_source	Msimbo chanzo kwenye GitHub
+get_lede	Isakinishe, shiriki mwaliko wako kama kiungo au picha ya QR, na mzungumze.
+download	Pakua
+mac_soon	Mac inakuja hivi karibuni.
+reach_title	Mwandikie mtu anayetengeneza GhalBol.
+reach_body	Huhitaji kusema wewe ni nani. Hakuna nambari ya simu, hakuna barua pepe. Ujumbe wako umefungwa, kama mwingine wowote.
+reach_cta	Niandikie kwenye GhalBol
 hero_alt	GhalBol: papo hapo, binafsi, ujumbe na simu moja kwa moja kati ya vifaa
-product_eyebrow	Bidhaa
-product_title	Mjumbe wa GhalBol
-feat_e2e_title	Soga kutoka mwisho hadi mwisho
-feat_e2e_body	Ujumbe hutiwa muhuri kwenye kifaa chako. Sanduku la uwasilishaji hushika maandishi fiche yasiyo wazi tu mpaka mpokeaji athibitishe.
-feat_call_title	Simu za sauti na video
-feat_call_body	Simu huungana moja kwa moja inapowezekana, vinginevyo kupitia daraja jepesi la uratibu ambalo halifungui media kamwe.
-feat_id_title	Utambulisho wa kifaa chenyewe
-feat_id_body	Kila usakinishaji huunda utambulisho wa siri wa karibu. Alika kwa QR au kiungo — bila namba ya simu wala kuingia kwa mtandao wa kijamii.
 cta_google_play	Google Play
 cta_linux_dl	Upakuaji wa Linux
-invite_eyebrow	GhalBol · Mialiko
-invite_band_title	Changanua mara moja. Ungana ukiwa mtandaoni.
-invite_step1	Shiriki kiungo chako https://ghalbol.com/connect/… au QR kutoka Alika ndani ya GhalBol.
-invite_step2	Wao hukifungua ndani ya GhalBol (au kusakinisha kwanza kutoka Play au Windows/Linux).
-invite_step3	Wote wawili wanapofikika, soga na simu huungana.
-plat_eyebrow	GhalBol · Majukwaa
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Sakinisha GhalBol kutoka Play. App Links zilizothibitishwa hufungua mialiko moja kwa moja kwenye programu inapowezekana.
-cta_open_play	Fungua Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Fungua kumbukumbu ya toleo, kisha ./install.sh (kwa kila mtumiaji) au ./run.sh ili kujaribu papo hapo.
-names_eyebrow	Majina
-names_title	Alama ya biashara, kampuni, chapa
-names_body	Gotigin ni alama ya biashara (Pale teknolojia inapokutana na ugunduzi). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni kampuni. GhalBol ni chapa ya bidhaa za mawasiliano; tovuti hii ni ghalbol.com. Mjumbe ndiye anayetoka leo. Majina ya vifurushi na kikoa hubaki ghalbol — neno moja.
 linux_eyebrow	Kompyuta ya mezani
 linux_title	GhalBol kwa Linux
 linux_lead	Fungu la uzalishaji la x86_64. Fungua kumbukumbu, kisha endesha ./install.sh (kwa kila mtumiaji, kwenye ~/.local) au ./run.sh ili kujaribu papo hapo.

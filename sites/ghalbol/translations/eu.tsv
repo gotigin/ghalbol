@@ -15,38 +15,67 @@ cancellation	Ezeztapena
 about	Guri buruz
 back_home	Itzuli hasierara
 home_title	GhalBol — mezularia zifratua
-hero_title	Mugarik ez bi pertsonaren artean.
-hero_lede	1:1 testua eta ahots/bideo deiak — telefono-zenbakirik gabe, gakoak eta transkripzioak zure gailuan.
-cta_see	Ikusi mezularia
-cta_play	Eskuratu Playen
+hero_title	Ez dago mugarik pertsonen artean.
+hero_lede	Zuk eta zurekin hitz egiten dutenek bakarrik ireki ditzakezuen mezuak eta deiak. Telefono-zenbakirik gabe, helbide elektronikorik gabe.
+nav_how	Nola dabilen
+nav_see	Zer ikusten dugun
+encryption	Enkriptatzea
+get_app	Lortu GhalBol
+cta_how	Nola babesten zaituen
+story_title	Jarraitu mezu bati.
+story_lede	Zuk idatzi: “Iritsi naiz.” Hau da gero gertatzen dena.
+story_msg	Iritsi naiz.
+step1_title	Zure gailuak giltzapetzen du.
+step1_body	Beste pertsonaren gailuak bakarrik ireki dezakeen kutxa batean sartzen da. Zure gailuak sinatu egiten du, zurea dela jakin dezan.
+step2_title	Guk eramaten dugu, eta ezin dugu ireki.
+step2_body	Horrela ikusten dira zure hitzak gure zerbitzarian. Ez dugu lehengoratuko dituen giltzarik.
+step3_title	Haren gailuak bakarrik irekitzen du.
+step3_body	Mezua iritsi dela esaten digu. Berehala ezabatzen dugu kutxa.
+story_last	Inork ez du jasotzen? Orduan 30 egunen buruan ezabatzen dugu.
+see_title	Gure zerbitzariak ikusten duena.
+see_lede	Nahiago dugu zehazki zer ikusten dugun esan, ezer ikusten ez dugula agindu baino.
+cant_title	Ezin dugu ikusi
+cant_write	Zer idazten duzun
+cant_photos	Zure argazkiak eta ahots-mezuak
+cant_calls	Dei batean esaten eta erakusten duzuna
+cant_key	Zure gako pribatua eta pasahitza
+do_title	Ikusten dugu
+do_record	Zein gakok zein gakori idazten dion, noiz, eta mezuaren tamaina. Ohar hau mezua jaso edo iraungi eta 30 egunera ezabatzen dugu.
+do_calls	Dei bat noiz igarotzen den gure zerbitzaritik, eta zenbat irauten duen. Ohar honek ez du gakorik, izenik edo helbiderik.
+do_address	Zure interneteko helbidea konektatuta zauden bitartean, edozein webgunek bezala. Ez dugu zerrendarik gordetzen. Zerbaitek huts egiten duenean bakarrik gera daiteke errore-erregistro batean.
+see_more	Ikusi zerrenda osoa
+calls_title	Deiak zuzenean doaz beste pertsonarengana.
+calls_body	Zure kontaktuekiko ahotsa eta bideoa gailutik gailura doaz sareek uzten duten guztietan. Uzten ez dutenean, gure zerbitzariak pasatzen du deia. Giltzapetuta jarraitzen du, eta ezin dugu entzun edo ikusi.
+calls_hide	Ez duzu nahi beste pertsonak zure interneteko helbidea ikustea? Aktibatu “Ezkutatu nire helbidea”.
+own_title	Zurea dena zurea da beti.
+own_lede	Eraman zurekin nahi duzunean. Aplikazioak aukera bakoitza azaltzen du, eta zuk erabakitzen duzu.
+own_contacts_title	Zure kontaktuak
+own_contacts_body	Gorde fitxategi batean: pasahitzez giltzapetuta, edo irekita, zuk zeuk irakurtzeko.
+own_account_title	Zure kontua
+own_account_body	Zure gailuan bertan sortutako gako bat da. Ikusi, gorde, eta ireki zure kontua gailu berri batean.
+own_chats_title	Zure txatak
+own_chats_body	Giltzapetuta gordetzen dira zure gailuan, ez gure zerbitzarian. Gorde kopia giltzapetu bat nahi baduzu.
+check_title	Egiaztatu nahi dutenentzat.
+check_lede	Osagai ezagunak eta iturburu-kode irekia. Ez fidatu gure hitzaz soilik.
+check_messages	Mezuak
+check_link	Bi gailuren arteko konexioa
+check_calls	Deiak
+check_device	Zure gailuan
+check_promise	Zer ez dugun agintzen
+check_promise_body	Kanpoko enpresa batek ere ez du oraindik GhalBol-en segurtasuna aztertu. Mugak ere argi idazten ditugu.
+check_read	Irakurri nola dabilen
+check_source	Iturburu-kodea GitHub-en
+get_lede	Instalatu, partekatu gonbidapena esteka edo QR irudi gisa, eta hitz egin.
+download	Deskargatu
+mac_soon	Mac laster.
+reach_title	Idatzi GhalBol egiten duenari.
+reach_body	Ez duzu nor zaren esan beharrik. Telefono-zenbakirik gabe, helbide elektronikorik gabe. Zure mezua giltzapetuta dago, beste guztiak bezala.
+reach_cta	Idatzi niri GhalBol-en
 hero_alt	GhalBol: denbora errealean, pribatua, mezuak eta deiak gailutik gailura
-product_eyebrow	Produktua
-product_title	GhalBol mezularia
-feat_e2e_title	Muturretik muturrerako txata
-feat_e2e_body	Mezuak zure gailuan zigilatzen dira. Entrega-postontziak testu zifratu opakua bakarrik gordetzen du hartzaileak baieztatu arte.
-feat_call_title	Ahots- eta bideo-deiak
-feat_call_body	Deiak gailutik gailura konektatzen dira ahal denean, bestela koordinazio-zubi arin baten bidez, mediak inoiz deszifratzen ez dituena.
-feat_id_title	Gailuaren identitatea
-feat_id_body	Instalazio bakoitzak identitate kriptografiko lokal bat sortzen du. Gonbidatu QR edo esteka bidez — telefono-zenbakirik eta saio sozialik gabe.
 cta_google_play	Google Play
 cta_linux_dl	Linux deskarga
-invite_eyebrow	GhalBol · Gonbidapenak
-invite_band_title	Eskaneatu behin. Konektatu linean zaudenean.
-invite_step1	Partekatu https://ghalbol.com/connect/… esteka edo QR GhalBoleko Gonbidapenetik.
-invite_step2	GhalBolen irekitzen dute (edo lehenik Play / Windows/Linux bidez instalatzen dute).
-invite_step3	Biak eskuragarri daudenean, txata eta deiak konektatzen dira.
-plat_eyebrow	GhalBol · Plataformak
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Instalatu GhalBol Playtik. Egiaztatutako App Links gonbidapenak aplikazioan zuzenean irekitzen dituzte ahal denean.
-cta_open_play	Ireki Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Atera argitalpen-artxiboa, gero ./install.sh (erabiltzaileko) edo ./run.sh bertan probatzeko.
-names_eyebrow	Izenak
-names_title	Marka erregistratua, enpresa, marka
-names_body	Gotigin marka erregistratua da (Teknologia aurkikuntzarekin elkartzen den tokia). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED enpresa da. GhalBol komunikazio-produktuen marka da; gune hau ghalbol.com da. Mezularia da gaur ateratzen dena. Pakete-izenak eta domeinua ghalbol geratzen dira — hitz bat.
 linux_eyebrow	Mahaigaina
 linux_title	GhalBol Linuxerako
 linux_lead	x86_64 ekoizpen-paketea. Atera artxiboa eta exekutatu ./install.sh (erabiltzaileko, ~/.local barruan) edo ./run.sh bertan probatzeko.

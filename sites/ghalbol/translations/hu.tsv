@@ -15,38 +15,67 @@ cancellation	Lemondás
 about	Rólunk
 back_home	Vissza a kezdőlapra
 home_title	GhalBol — titkosított üzenetküldő
-hero_title	Nincs határ két ember között.
-hero_lede	1:1 szöveg és hang-/videóhívások — telefonszám nélkül; a kulcsok és a leiratok az Ön eszközén.
-cta_see	Az üzenetküldő megtekintése
-cta_play	Letöltés a Playről
+hero_title	Nincs határ az emberek között.
+hero_lede	Üzenetek és hívások, amelyeket csak Ön és a beszélgetőpartnerei nyithatnak meg. Nincs telefonszám, nincs e-mail-cím.
+nav_how	Hogyan működik
+nav_see	Mit látunk
+encryption	Titkosítás
+get_app	GhalBol letöltése
+cta_how	Hogyan védi Önt
+story_title	Kövessen végig egy üzenetet.
+story_lede	Ön ezt írja: „Megérkeztem.” Ezután ez történik.
+story_msg	Megérkeztem.
+step1_title	Az Ön készüléke lezárja.
+step1_body	Egy dobozba kerül, amelyet csak a másik ember készüléke nyithat ki. Az Ön készüléke aláírja, így tudják, hogy Öntől jött.
+step2_title	Mi visszük, és nem tudjuk kinyitni.
+step2_body	Így néznek ki a szavai a szerverünkön. Nincs olyan kulcsunk, amely visszaalakítaná őket.
+step3_title	Csak a másik készülék nyitja ki.
+step3_body	Jelzi nekünk, hogy az üzenet megérkezett. A dobozt azonnal töröljük.
+story_last	Senki sem veszi át? Akkor 30 nap után töröljük.
+see_title	Mit lát a szerverünk.
+see_lede	Inkább pontosan elmondjuk, mit látunk, mint hogy megígérjük, hogy semmit sem látunk.
+cant_title	Nem látjuk
+cant_write	Amit ír
+cant_photos	A fényképeit és hangüzeneteit
+cant_calls	Amit egy hívásban mond és mutat
+cant_key	A privát kulcsát és a jelszavát
+do_title	Látjuk
+do_record	Melyik kulcs melyik kulcsnak ír, mikor, és mekkora az üzenet. Ezt a bejegyzést 30 nappal az üzenet átvétele vagy lejárta után töröljük.
+do_calls	Mikor megy egy hívás a szerverünkön át, és meddig tart. Ebben a bejegyzésben nincsenek kulcsok, nevek vagy címek.
+do_address	Az internetcímét, amíg kapcsolódik, mint minden webhely. Listát nem vezetünk. Csak akkor maradhat meg egy hibanaplóban, ha valami nem sikerül.
+see_more	A teljes lista megtekintése
+calls_title	A hívások egyenesen a másik emberhez mennek.
+calls_body	A hang és a kép a névjegyeivel készüléktől készülékig megy, valahányszor a hálózatok engedik. Ha nem, a szerverünk továbbítja a hívást. Zárva marad, így nem tudunk belehallgatni vagy belenézni.
+calls_hide	Nem szeretné, hogy a másik lássa az internetcímét? Kapcsolja be ezt: „Címem elrejtése”.
+own_title	Ami az Öné, az Öné marad.
+own_lede	Vigye magával, amikor csak szeretné. Az alkalmazás minden lehetőséget elmagyaráz, és Ön dönt.
+own_contacts_title	Az Ön névjegyei
+own_contacts_body	Mentse őket fájlba: jelszóval lezárva vagy nyitva, hogy maga is elolvashassa.
+own_account_title	Az Ön fiókja
+own_account_body	Ez egy kulcs, amely a saját készülékén jött létre. Nézze meg, mentse el, és nyissa meg a fiókját egy új készüléken.
+own_chats_title	Az Ön csevegései
+own_chats_body	Lezárva a saját készülékén tárolódnak, nem a szerverünkön. Ha szeretné, tartson meg egy lezárt másolatot.
+check_title	Azoknak, akik ellenőrizni szeretnék.
+check_lede	Jól ismert építőelemek és nyílt forráskód. Ne csak a szavunknak higgyen.
+check_messages	Üzenetek
+check_link	Kapcsolat két készülék között
+check_calls	Hívások
+check_device	Az Ön készülékén
+check_promise	Amit nem ígérünk
+check_promise_body	A GhalBol biztonságát még nem vizsgálta meg külső cég. A korlátokat is nyíltan leírjuk.
+check_read	Olvassa el, hogyan működik
+check_source	Forráskód a GitHubon
+get_lede	Telepítse, ossza meg a meghívóját linkként vagy QR-képként, és beszélgessenek.
+download	Letöltés
+mac_soon	Mac hamarosan.
+reach_title	Írjon annak, aki a GhalBolt készíti.
+reach_body	Nem kell megmondania, ki Ön. Nincs telefonszám, nincs e-mail-cím. Az üzenete zárva van, mint minden más.
+reach_cta	Írjon nekem a GhalBolban
 hero_alt	GhalBol: azonnal, magánjellegű, üzenetek és hívások közvetlenül az eszközök között
-product_eyebrow	Termék
-product_title	GhalBol üzenetküldő
-feat_e2e_title	Végpontok közötti csevegés
-feat_e2e_body	Az üzenetek az Ön eszközén pecsételődnek le. A kézbesítő láda csak átlátszatlan titkosított szöveget tart, amíg a címzett nem igazolja.
-feat_call_title	Hang- és videóhívások
-feat_call_body	A hívások közvetlenül kapcsolódnak, ha lehet, különben egy könnyű egyeztetőhídon, amely a médiát soha nem fejti vissza.
-feat_id_title	Az eszköz saját személyazonossága
-feat_id_body	Minden telepítés helyi kriptográfiai személyazonosságot hoz létre. Meghívás QR-rel vagy hivatkozással — telefonszám és közösségi belépés nélkül.
 cta_google_play	Google Play
 cta_linux_dl	Linux-letöltés
-invite_eyebrow	GhalBol · Meghívók
-invite_band_title	Egy beolvasás. Kapcsolódás, amikor online van.
-invite_step1	Ossza meg a https://ghalbol.com/connect/… hivatkozását vagy a QR-t a Meghívásból a GhalBolban.
-invite_step2	A másik fél a GhalBolban nyitja meg (vagy előbb telepíti a Playről vagy a Windows/Linuxról).
-invite_step3	Amikor mindketten elérhetők, a csevegés és a hívások összekapcsolódnak.
-plat_eyebrow	GhalBol · Platformok
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Telepítse a GhalBolt a Playről. Az ellenőrzött App Links a meghívókat egyenesen az alkalmazásba nyitja, ha lehet.
-cta_open_play	A Play Store megnyitása
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Csomagolja ki a kiadás archívumát, majd ./install.sh (felhasználónként) vagy ./run.sh a helybeni próbához.
-names_eyebrow	Nevek
-names_title	Védjegy, társaság, márka
-names_body	A Gotigin a védjegy (Ahol a technológia találkozik a felfedezéssel). A GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED a társaság. A GhalBol a kommunikációs termékek márkája; ez az oldal a ghalbol.com. Az üzenetküldő az, ami ma megjelenik. A csomagnevek és a tartomány ghalbol marad — egy szó.
 linux_eyebrow	Asztal
 linux_title	GhalBol Linuxra
 linux_lead	x86_64 gyártási csomag. Csomagolja ki az archívumot, majd futtassa a ./install.sh fájlt (felhasználónként, a ~/.local könyvtárba) vagy a ./run.sh fájlt a helybeni próbához.

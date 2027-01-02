@@ -15,38 +15,67 @@ cancellation	Atšaukimas
 about	Apie
 back_home	Atgal į pradžią
 home_title	GhalBol — šifruota žinučių programa
-hero_title	Jokios sienos tarp dviejų žmonių.
-hero_lede	1:1 tekstas ir balso/vaizdo skambučiai — be telefono numerio, raktai ir nuorašai jūsų įrenginyje.
-cta_see	Žiūrėti žinučių programą
-cta_play	Gaukite per Play
+hero_title	Jokios sienos tarp žmonių.
+hero_lede	Žinutės ir skambučiai, kuriuos galite atverti tik jūs ir jūsų pašnekovai. Jokio telefono numerio, jokio el. pašto adreso.
+nav_how	Kaip tai veikia
+nav_see	Ką matome
+encryption	Šifravimas
+get_app	Gauti GhalBol
+cta_how	Kaip tai jus saugo
+story_title	Pasekite vieną žinutę.
+story_lede	Jūs rašote: „Aš jau vietoje.“ Štai kas vyksta toliau.
+story_msg	Aš jau vietoje.
+step1_title	Jūsų įrenginys ją užrakina.
+step1_body	Ji patenka į dėžutę, kurią gali atverti tik kito žmogaus įrenginys. Jūsų įrenginys ją pasirašo, kad būtų aišku, jog ji nuo jūsų.
+step2_title	Mes ją nešame ir negalime atverti.
+step2_body	Taip jūsų žodžiai atrodo mūsų serveryje. Neturime rakto, kuris juos sugrąžintų.
+step3_title	Ją atveria tik kito žmogaus įrenginys.
+step3_body	Jis praneša mums, kad žinutė atėjo. Dėžutę iškart ištriname.
+story_last	Niekas jos nepasiima? Tada po 30 dienų ją ištriname.
+see_title	Ką mato mūsų serveris.
+see_lede	Verčiau tiksliai pasakysime, ką matome, nei žadėsime, kad nematome nieko.
+cant_title	Nematome
+cant_write	Ką rašote
+cant_photos	Jūsų nuotraukų ir balso žinučių
+cant_calls	Ką sakote ir rodote per skambutį
+cant_key	Jūsų privačiojo rakto ir slaptažodžio
+do_title	Matome
+do_record	Kuris raktas kuriam raktui rašo, kada ir kokio dydžio žinutė. Šį įrašą ištriname praėjus 30 dienų po to, kai žinutė buvo paimta arba baigėsi jos laikas.
+do_calls	Kada skambutis eina per mūsų serverį ir kiek jis trunka. Šiame įraše nėra raktų, vardų ar adresų.
+do_address	Jūsų interneto adresą, kol esate prisijungę, kaip ir kiekviena svetainė. Sąrašo nevedame. Tik kai kas nors nepavyksta, jis gali likti klaidų žurnale.
+see_more	Žiūrėti visą sąrašą
+calls_title	Skambučiai eina tiesiai kitam žmogui.
+calls_body	Balsas ir vaizdas su jūsų adresatais eina iš įrenginio į įrenginį, kai tik tinklai tai leidžia. Kai ne, skambutį perduoda mūsų serveris. Jis lieka užrakintas, todėl negalime klausytis ar žiūrėti.
+calls_hide	Nenorite, kad kitas žmogus matytų jūsų interneto adresą? Įjunkite „Slėpti mano adresą“.
+own_title	Kas jūsų, lieka jūsų.
+own_lede	Pasiimkite tai su savimi kada tik norite. Programa paaiškina kiekvieną pasirinkimą, o sprendžiate jūs.
+own_contacts_title	Jūsų adresatai
+own_contacts_body	Išsaugokite juos faile: užrakintame slaptažodžiu arba atvirame, kad galėtumėte patys jį perskaityti.
+own_account_title	Jūsų paskyra
+own_account_body	Tai raktas, sukurtas jūsų įrenginyje. Pažiūrėkite jį, išsaugokite ir atverkite paskyrą naujame įrenginyje.
+own_chats_title	Jūsų pokalbiai
+own_chats_body	Jie laikomi užrakinti jūsų įrenginyje, o ne mūsų serveryje. Jei norite, turėkite užrakintą kopiją.
+check_title	Norintiems patikrinti.
+check_lede	Gerai žinomos sudedamosios dalys ir atviras pirminis kodas. Netikėkite vien mūsų žodžiu.
+check_messages	Žinutės
+check_link	Ryšys tarp dviejų įrenginių
+check_calls	Skambučiai
+check_device	Jūsų įrenginyje
+check_promise	Ko nežadame
+check_promise_body	Jokia išorinė įmonė dar netikrino GhalBol saugumo. Apribojimus taip pat aprašome atvirai.
+check_read	Skaityti, kaip tai veikia
+check_source	Pirminis kodas GitHub
+get_lede	Įdiekite, pasidalykite kvietimu kaip nuoroda ar QR paveikslėliu ir kalbėkitės.
+download	Atsisiųsti
+mac_soon	Mac jau greitai.
+reach_title	Parašykite žmogui, kuris kuria GhalBol.
+reach_body	Jums nereikia sakyti, kas esate. Jokio telefono numerio, jokio el. pašto adreso. Jūsų žinutė užrakinta, kaip ir visos kitos.
+reach_cta	Parašykite man per GhalBol
 hero_alt	GhalBol: realiu laiku, privatu, žinutės ir skambučiai tarp įrenginių
-product_eyebrow	Produktas
-product_title	GhalBol žinučių programa
-feat_e2e_title	Pokalbiai nuo galo iki galo
-feat_e2e_body	Žinutės užantspauduojamos jūsų įrenginyje. Pristatymo dėžutė laiko tik neskaidrų šifrą, kol gavėjas patvirtina.
-feat_call_title	Balso ir vaizdo skambučiai
-feat_call_body	Skambučiai jungiasi tarp įrenginių, kai galima, kitaip per lengvą koordinavimo tiltą, kuris niekada neiššifruoja medijos.
-feat_id_title	Įrenginiui priklausanti tapatybė
-feat_id_body	Kiekvienas diegimas sukuria vietinę kriptografinę tapatybę. Kvieskite per QR arba nuorodą — be telefono numerio ir be socialinio prisijungimo.
 cta_google_play	Google Play
 cta_linux_dl	Linux atsisiuntimas
-invite_eyebrow	GhalBol · Kvietimai
-invite_band_title	Nuskaitykite kartą. Prisijunkite, kai esate tinkle.
-invite_step1	Pasidalykite nuoroda https://ghalbol.com/connect/… arba QR iš Kvietimo programoje GhalBol.
-invite_step2	Jie atidaro ją GhalBol (arba pirmiausia įdiegia iš Play / Windows/Linux).
-invite_step3	Kai abu pasiekiami, pokalbis ir skambučiai susijungia.
-plat_eyebrow	GhalBol · Platformos
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Įdiekite GhalBol iš Play. Patvirtintos App Links atidaro kvietimus tiesiai programoje, kai galima.
-cta_open_play	Atidaryti Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Išpakuokite laidos archyvą, tada ./install.sh (vienam naudotojui) arba ./run.sh, kad išbandytumėte vietoje.
-names_eyebrow	Pavadinimai
-names_title	Prekės ženklas, įmonė, ženklas
-names_body	Gotigin yra prekės ženklas (Kur technologija susitinka su atradimu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED yra įmonė. GhalBol yra ryšio produktų ženklas; ši svetainė yra ghalbol.com. Žinučių programa yra tai, kas išeina šiandien. Paketų vardai ir domenas lieka ghalbol — vienas žodis.
 linux_eyebrow	Darbalaukis
 linux_title	GhalBol skirtas Linux
 linux_lead	x86_64 gamybos paketas. Išpakuokite archyvą ir paleiskite ./install.sh (vienam naudotojui, į ~/.local) arba ./run.sh, kad išbandytumėte vietoje.

@@ -15,38 +15,67 @@ cancellation	रद्द करने दी नीति
 about	साडे बारे
 back_home	घर वापस
 home_title	GhalBol — गुप्त संदेशवाहक
-hero_title	दऊं लोकें बश्कार कोई सरहद नेईं.
-hero_lede	1:1 पाठ ते आवाज/वीडियो कॉल — फोन नंबर नेईं, चाभी ते प्रतिलिपि तुहाडे उपकरण उप्पर.
-cta_see	संदेशवाहक दिक्खो
-cta_play	Play उप्पर पाओ
+hero_title	लोकें बश्कार कोई सरहद नेईं.
+hero_lede	ऐसे सनेहे ते कॉल जिनेंगी सिर्फ तुस ते जिंदे कन्नै तुस गल्ल करदे ओ, ओह् गै खोह्ल्ली सकदे न. फोन नंबर नेईं, ईमेल पता नेईं.
+nav_how	एह् किʼयां कम्म करदा ऐ
+nav_see	अस केह् दिक्खने आं
+encryption	एन्क्रिप्शन
+get_app	GhalBol लैओ
+cta_how	एह् तुंदी राखी किʼयां करदा ऐ
+story_title	इक सनेहे कन्नै चलो.
+story_lede	तुस लिखदे ओ: “में पुज्जी गेआ.” उसदे बाद एह् होंदा ऐ.
+story_msg	में पुज्जी गेआ.
+step1_title	तुंदा डिवाइस उसी जंदरा लांदा ऐ.
+step1_body	It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.
+step2_title	अस उसी पजान्ने आं, पर खोह्ल्ली नेईं सकदे.
+step2_body	This is how your words look on our server. We have no key that turns them back.
+step3_title	सिर्फ उंदा डिवाइस उसी खोह्लदा ऐ.
+step3_body	It tells us that the message has arrived. We erase the box at once.
+story_last	कोई नेईं लैंदा? तां 30 दिनें बाद अस उसी मटाई ओड़ने आं.
+see_title	साढ़ा सर्वर केह् दिखदा ऐ.
+see_lede	We would rather tell you exactly what we see than promise that we see nothing.
+cant_title	अस नेईं दिक्खी सकदे
+cant_write	तुस केह् लिखदे ओ
+cant_photos	तुंदे फोटो ते अवाज आह्ले सनेहे
+cant_calls	कॉल च तुस केह् आखदे ते दसदे ओ
+cant_key	तुंदी निजी चाबी ते पासवर्ड
+do_title	अस दिक्खने आं
+do_record	Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.
+do_calls	When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.
+do_address	Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.
+see_more	पूरी सूची दिक्खो
+calls_title	कॉल सिद्धी दूए माह्नू कोल जंदी ऐ.
+calls_body	Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.
+calls_hide	You don’t want the other person to see your internet address? Switch on “Hide my address”.
+own_title	जो तुंदा ऐ, ओह् तुंदा गै रौंह्दा ऐ.
+own_lede	Take it with you whenever you like. The app explains each choice, and you decide.
+own_contacts_title	तुंदे संपर्क
+own_contacts_body	Save them in a file: locked with a password, or open, so that you can read it yourself.
+own_account_title	तुंदा खाता
+own_account_body	It is a key, made on your own device. See it, save it, and open your account on a new device.
+own_chats_title	तुंदियां चैटां
+own_chats_body	They are stored locked on your own device, not on our server. Keep a locked copy if you want one.
+check_title	जेह्ड़े जांचना चांह्दे न, उंदे आस्तै.
+check_lede	Well-known building blocks, and open source code. Don’t take our word for it.
+check_messages	सनेहे
+check_link	दऊं डिवाइसें बश्कार जोड़
+check_calls	कॉल
+check_device	तुंदे डिवाइस उप्पर
+check_promise	अस जेह्ड़ा वादा नेईं करदे
+check_promise_body	No outside company has examined GhalBol’s security yet. We write the limits down too, openly.
+check_read	पढ़ो जे एह् किʼयां कम्म करदा ऐ
+check_source	GitHub उप्पर सोर्स कोड
+get_lede	Install it, share your invitation as a link or QR picture, and talk.
+download	डाउनलोड
+mac_soon	Mac तौले औने आह्ला ऐ.
+reach_title	GhalBol बनाने आह्ले माह्नू गी लिखो.
+reach_body	You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other.
+reach_cta	मिगी GhalBol उप्पर लिखो
 hero_alt	GhalBol: असली समें, निजी, उपकरण थमां उपकरण तगर संदेश ते कॉल
-product_eyebrow	उत्पाद
-product_title	GhalBol संदेशवाहक
-feat_e2e_title	दोनें छोरें थमां गल्ल
-feat_e2e_body	संदेश तुहाडे उपकरण उप्पर मोहर लगदी ऐ. डिलीवरी पेटी च प्राप्तकर्ता मंजूर नेईं करदा तां तगर सिर्फ अपारदर्शी गुप्त पाठ रौंह्‌दा ऐ.
-feat_call_title	आवाज ते वीडियो कॉल
-feat_call_body	कॉल मुमकिन होण उप्पर उपकरण थमां उपकरण जुड़दे न, नेईं तां मीडिया गी कदें डिक्रिप्ट नेईं करने आली हल्की समन्वय पुल थमां.
-feat_id_title	उपकरण दी अपनी पहचान
-feat_id_body	हर इंस्टॉल स्थानीय क्रिप्टोग्राफिक पहचान बनांदा ऐ. QR जां लिंक कन्नै नेउता — फोन नंबर जां सामाजिक लॉगिन नेईं.
 cta_google_play	Google Play
 cta_linux_dl	Linux डाउनलोड
-invite_eyebrow	GhalBol · नेउता
-invite_band_title	इक बरी स्कैन करो. ऑनलाइन होण उप्पर जुड़ो.
-invite_step1	GhalBol दे नेउते थमां https://ghalbol.com/connect/… लिंक जां QR वंडो.
-invite_step2	ओह् GhalBol च खोलदे न (जां पैह्‌लें Play / Windows/Linux थमां इंस्टॉल करदे न).
-invite_step3	दोनें पहुँच च होण उप्पर गल्ल ते कॉल जुड़दे न.
-plat_eyebrow	GhalBol · मंच
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Play थमां GhalBol इंस्टॉल करो. जांचे गे App Links नेउते गी मुमकिन होण उप्पर सीधे ऐप च खोलदे न.
-cta_open_play	Play Store खोलो
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	रिलीज अभिलेख कड्ढो, फ्ही ./install.sh (हर प्रयोक्ता आस्तै) जां जगह उप्पर कोशिश आस्तै ./run.sh.
-names_eyebrow	नां
-names_title	ट्रेडमार्क, कंपनी, ब्रांड
-names_body	Gotigin ट्रेडमार्क ऐ (जित्थें तकनीक खोज कन्नै मिलदी ऐ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कंपनी ऐ. GhalBol संचार उत्पाद दा ब्रांड ऐ; एह् साइट ghalbol.com ऐ. संदेशवाहक अज्ज निकळदा ऐ. पैकेज नां ते डोमेन ghalbol रौंह्‌दे न — इक शब्द.
 linux_eyebrow	डेस्कटॉप
 linux_title	Linux आस्तै GhalBol
 linux_lead	x86_64 उत्पादन बंडल. अभिलेख कड्ढियै ./install.sh (हर प्रयोक्ता आस्तै, ~/.local च) जां जगह उप्पर कोशिश आस्तै ./run.sh चलाओ.

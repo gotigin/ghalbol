@@ -15,38 +15,67 @@ cancellation	Bekor qilish
 about	Biz haqimizda
 back_home	Bosh sahifaga qaytish
 home_title	GhalBol — shifrlangan xabarchi
-hero_title	Ikki inson orasida chegara yoʻq.
-hero_lede	1:1 matn va ovoz/video qo'ng'iroqlar — telefon raqamisiz, kalitlar va transkriptlar qurilmangizda.
-cta_see	Xabarchini ko'ring
-cta_play	Play orqali oling
+hero_title	Insonlar orasida chegara yoʻq.
+hero_lede	Faqat siz va siz gaplashadigan odamlar ocha oladigan xabarlar va qoʻngʻiroqlar. Telefon raqami yoʻq, e-pochta manzili yoʻq.
+nav_how	Bu qanday ishlaydi
+nav_see	Biz nimani koʻramiz
+encryption	Shifrlash
+get_app	GhalBol olish
+cta_how	U sizni qanday himoya qiladi
+story_title	Bitta xabarni kuzating.
+story_lede	Siz yozasiz: “Yetib keldim.” Keyin shunday boʻladi.
+story_msg	Yetib keldim.
+step1_title	Qurilmangiz uni qulflaydi.
+step1_body	U faqat boshqa odamning qurilmasi ocha oladigan qutiga tushadi. Qurilmangiz uni imzolaydi, shunda u sizdan ekani bilinadi.
+step2_title	Biz uni yetkazamiz, lekin ocha olmaymiz.
+step2_body	Soʻzlaringiz serverimizda shunday koʻrinadi. Ularni qaytaradigan kalitimiz yoʻq.
+step3_title	Uni faqat oʻsha odamning qurilmasi ochadi.
+step3_body	U bizga xabar yetib kelganini bildiradi. Qutini darhol oʻchiramiz.
+story_last	Hech kim olmadimi? Unda 30 kundan keyin oʻchiramiz.
+see_title	Serverimiz nimani koʻradi.
+see_lede	Hech narsa koʻrmaymiz deb vaʼda berishdan koʻra, aynan nimani koʻrishimizni aytganimiz yaxshi.
+cant_title	Biz koʻra olmaymiz
+cant_write	Nima yozishingizni
+cant_photos	Suratlaringiz va ovozli xabarlaringizni
+cant_calls	Qoʻngʻiroqda nima deyishingiz va koʻrsatishingizni
+cant_key	Shaxsiy kalitingiz va parolingizni
+do_title	Biz koʻramiz
+do_record	Qaysi kalit qaysi kalitga yozishini, qachon va xabar qanchalik kattaligini. Bu qaydni xabar olingandan yoki muddati tugagandan 30 kun keyin oʻchiramiz.
+do_calls	Qoʻngʻiroq qachon serverimiz orqali oʻtishini va qancha davom etishini. Bu qaydda kalit, ism yoki manzil yoʻq.
+do_address	Ulangan paytingizda internet manzilingizni, har bir veb-sayt kabi. Roʻyxat yuritmaymiz. Faqat biror narsa muvaffaqiyatsiz boʻlsa, u xatolar jurnalida qolishi mumkin.
+see_more	Toʻliq roʻyxatni koʻring
+calls_title	Qoʻngʻiroqlar toʻgʻridan-toʻgʻri boshqa odamga boradi.
+calls_body	Kontaktlaringiz bilan ovoz va video, tarmoqlar ruxsat berganda, qurilmadan qurilmaga boradi. Ruxsat bermasa, qoʻngʻiroqni serverimiz uzatadi. U qulfli qoladi, shuning uchun tinglay yoki koʻra olmaymiz.
+calls_hide	Boshqa odam internet manzilingizni koʻrishini istamaysizmi? “Manzilimni yashirish”ni yoqing.
+own_title	Sizniki sizniki boʻlib qoladi.
+own_lede	Istagan vaqtda oʻzingiz bilan oling. Ilova har bir tanlovni tushuntiradi, qarorni siz qilasiz.
+own_contacts_title	Kontaktlaringiz
+own_contacts_body	Ularni faylga saqlang: parol bilan qulflangan yoki oʻzingiz oʻqiy olishingiz uchun ochiq.
+own_account_title	Hisobingiz
+own_account_body	Bu oʻz qurilmangizda yaratilgan kalit. Uni koʻring, saqlang va hisobingizni yangi qurilmada oching.
+own_chats_title	Suhbatlaringiz
+own_chats_body	Ular serverimizda emas, oʻz qurilmangizda qulflangan holda saqlanadi. Istasangiz, qulflangan nusxasini saqlang.
+check_title	Tekshirmoqchi boʻlganlar uchun.
+check_lede	Yaxshi maʼlum qismlar va ochiq manba kodi. Faqat soʻzimizga ishonmang.
+check_messages	Xabarlar
+check_link	Ikki qurilma orasidagi ulanish
+check_calls	Qoʻngʻiroqlar
+check_device	Qurilmangizda
+check_promise	Biz nimani vaʼda qilmaymiz
+check_promise_body	Hali hech bir tashqi kompaniya GhalBol xavfsizligini tekshirmagan. Cheklovlarni ham ochiq yozamiz.
+check_read	Qanday ishlashini oʻqing
+check_source	GitHub’dagi manba kodi
+get_lede	Oʻrnating, taklifingizni havola yoki QR rasm sifatida yuboring va gaplashing.
+download	Yuklab olish
+mac_soon	Mac tez orada.
+reach_title	GhalBol’ni yaratayotgan odamga yozing.
+reach_body	Kimligingizni aytishingiz shart emas. Telefon raqami yoʻq, e-pochta manzili yoʻq. Xabaringiz boshqa har biri kabi qulflangan.
+reach_cta	Menga GhalBol’da yozing
 hero_alt	GhalBol: haqiqiy vaqtda, shaxsiy, qurilmadan qurilmaga xabar va qo'ng'iroq
-product_eyebrow	Mahsulot
-product_title	GhalBol xabarchisi
-feat_e2e_title	Chetidan chetigacha chat
-feat_e2e_body	Xabarlar qurilmangizda muhrlanadi. Yetkazish qutisi qabul qiluvchi tasdiqlaguncha faqat shaffof bo'lmagan shifr matnni saqlaydi.
-feat_call_title	Ovoz va video qo'ng'iroqlar
-feat_call_body	Qo'ng'iroqlar mumkin bo'lsa qurilmadan qurilmaga ulanadi, aks holda mediani hech qachon shifrdan chiqarmaydigan yengil muvofiqlashtirish ko'prigi orqali.
-feat_id_title	Qurilmaga tegishli shaxs
-feat_id_body	Har bir o'rnatish mahalliy kriptografik shaxs yaratadi. QR yoki havola bilan taklif qiling — telefon raqamisiz va ijtimoiy kirishsiz.
 cta_google_play	Google Play
 cta_linux_dl	Linux yuklab olish
-invite_eyebrow	GhalBol · Takliflar
-invite_band_title	Bir marta skanerlang. Onlayn bo'lganda ulaning.
-invite_step1	GhalBol dagi Taklifdan https://ghalbol.com/connect/… havolangizni yoki QR ni ulashing.
-invite_step2	Ular uni GhalBol da ochadilar (yoki avval Play / Windows/Linux dan o'rnatadilar).
-invite_step3	Ikkisi ham yetarli bo'lganda chat va qo'ng'iroqlar ulanadi.
-plat_eyebrow	GhalBol · Platformalar
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	GhalBol ni Play dan o'rnating. Tasdiqlangan App Links takliflarni mumkin bo'lsa to'g'ridan-to'g'ri ilovada ochadi.
-cta_open_play	Play Store ni ochish
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Chiqarish arxivini oching, so'ng ./install.sh (foydalanuvchi uchun) yoki joyida sinash uchun ./run.sh.
-names_eyebrow	Nomlar
-names_title	Savdo belgisi, kompaniya, brend
-names_body	Gotigin savdo belgisidir (Texnologiya kashfiyot bilan uchrashadigan joy). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniyadir. GhalBol aloqa mahsulotlari brendidir; bu sayt ghalbol.com. Xabarchi bugun chiqayotganidir. Paket nomlari va domen ghalbol bo'lib qoladi — bitta so'z.
 linux_eyebrow	Ish stoli
 linux_title	Linux uchun GhalBol
 linux_lead	x86_64 ishlab chiqarish to'plami. Arxivni ochib, ./install.sh (foydalanuvchi uchun, ~/.local ichiga) yoki joyida sinash uchun ./run.sh ni ishga tushiring.

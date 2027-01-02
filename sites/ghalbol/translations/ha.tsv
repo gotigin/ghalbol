@@ -15,38 +15,67 @@ cancellation	Sokewa
 about	Game da mu
 back_home	Koma gida
 home_title	GhalBol — manzo mai ɓoye saƙo
-hero_title	Babu iyaka tsakanin mutane biyu.
-hero_lede	Rubutu 1:1 da kiraye-kirayen murya/bidiyo — ba tare da lambar waya ba; makullai da rubuce-rubuce a na'urarka.
-cta_see	Duba manzo
-cta_play	Samu a Play
+hero_title	Babu iyaka tsakanin mutane.
+hero_lede	Saƙonni da kira da kai da waɗanda kake magana da su kaɗai za ku iya buɗewa. Babu lambar waya, babu adireshin imel.
+nav_how	Yadda yake aiki
+nav_see	Abin da muke gani
+encryption	Ɓoyayyen rubutu
+get_app	Samu GhalBol
+cta_how	Yadda yake kare ka
+story_title	Bi saƙo ɗaya.
+story_lede	Ka rubuta: “Na iso.” Ga abin da ke faruwa bayan haka.
+story_msg	Na iso.
+step1_title	Na'urarka tana kulle shi.
+step1_body	Yana shiga akwatin da na'urar ɗayan kaɗai za ta iya buɗewa. Na'urarka tana sa hannu a kansa, domin a san daga gare ka ya fito.
+step2_title	Muna ɗaukar shi, amma ba za mu iya buɗe shi ba.
+step2_body	Haka kalmominka suke bayyana a sabarmu. Ba mu da mabuɗin da zai mayar da su.
+step3_title	Na'urarsa kaɗai ke buɗe shi.
+step3_body	Tana gaya mana cewa saƙon ya isa. Nan take muna goge akwatin.
+story_last	Babu wanda ya ɗauka? To muna goge shi bayan kwanaki 30.
+see_title	Abin da sabarmu ke gani.
+see_lede	Mun fi son gaya maka ainihin abin da muke gani da mu yi alkawarin cewa ba ma ganin komai.
+cant_title	Ba za mu iya gani ba
+cant_write	Abin da kake rubutawa
+cant_photos	Hotunanka da saƙonnin muryarka
+cant_calls	Abin da kake faɗa da nunawa a kira
+cant_key	Mabuɗinka na sirri da kalmar sirrinka
+do_title	Muna gani
+do_record	Wane mabuɗi ke rubuta wa wane mabuɗi, yaushe, da girman saƙon. Muna goge wannan bayanin kwanaki 30 bayan an ɗauki saƙon ko lokacinsa ya ƙare.
+do_calls	Lokacin da kira ya bi ta sabarmu, da tsawonsa. Babu mabuɗai, sunaye ko adireshi a wannan bayanin.
+do_address	Adireshin intanet ɗinka yayin da kake a haɗe, kamar kowane gidan yanar gizo. Ba ma ajiye jeri. Sai idan wani abu ya gaza ne zai iya kasancewa a rajistar kurakurai.
+see_more	Duba cikakken jeri
+calls_title	Kira yana tafiya kai tsaye wurin ɗayan.
+calls_body	Murya da bidiyo da abokan hulɗarka suna tafiya daga na'ura zuwa na'ura duk lokacin da hanyoyin sadarwa suka yarda. Idan ba su yarda ba, sabarmu tana isar da kiran. Yana nan a kulle, don haka ba za mu iya saurare ko kallo ba.
+calls_hide	Ba ka son ɗayan ya ga adireshin intanet ɗinka? Kunna “Ɓoye adireshina”.
+own_title	Abin da yake naka yana nan naka.
+own_lede	Tafi da shi duk lokacin da kake so. Manhajar tana bayyana kowane zaɓi, kai kuma ka yanke shawara.
+own_contacts_title	Abokan hulɗarka
+own_contacts_body	Ajiye su a fayil: a kulle da kalmar sirri, ko a buɗe domin ka karanta da kanka.
+own_account_title	Asusunka
+own_account_body	Mabuɗi ne da aka yi a na'urarka. Duba shi, ajiye shi, ka buɗe asusunka a sabuwar na'ura.
+own_chats_title	Hirarrakinka
+own_chats_body	Ana ajiye su a kulle a na'urarka, ba a sabarmu ba. Ajiye kwafi a kulle idan kana so.
+check_title	Ga masu son tantancewa.
+check_lede	Sanannun sassa da buɗaɗɗen lambar tushe. Kada ka yarda da maganarmu kaɗai.
+check_messages	Saƙonni
+check_link	Haɗi tsakanin na'urori biyu
+check_calls	Kira
+check_device	A na'urarka
+check_promise	Abin da ba mu yi alkawari ba
+check_promise_body	Har yanzu babu wani kamfani na waje da ya bincika tsaron GhalBol. Muna rubuta iyakokin ma a fili.
+check_read	Karanta yadda yake aiki
+check_source	Lambar tushe a GitHub
+get_lede	Shigar da shi, raba gayyatarka a matsayin hanyar haɗi ko hoton QR, ka yi magana.
+download	Sauke
+mac_soon	Mac na zuwa nan ba da daɗewa ba.
+reach_title	Rubuta wa mutumin da ke yin GhalBol.
+reach_body	Ba sai ka faɗi ko kai wane ne ba. Babu lambar waya, babu adireshin imel. Saƙonka a kulle yake, kamar kowane.
+reach_cta	Rubuto mini a GhalBol
 hero_alt	GhalBol: nan take, na sirri, saƙonni da kiraye-kiraye kai tsaye tsakanin na'urori
-product_eyebrow	Kaya
-product_title	Manzon GhalBol
-feat_e2e_title	Tattaunawa daga ƙarshe zuwa ƙarshe
-feat_e2e_body	Ana rufe saƙonni a na'urarka. Akwatin isarwa yana riƙe da rubutun ɓoye mara haske kawai har sai mai karɓa ya yarda.
-feat_call_title	Kiraye-kirayen murya da bidiyo
-feat_call_body	Kiraye-kiraye suna haɗuwa kai tsaye idan ya yiwu, in ba haka ba ta hanyar gada mai sauƙi ta daidaitawa wadda ba ta buɗe midiya ba.
-feat_id_title	Shaidar da na'ura ke da ita
-feat_id_body	Kowane shigarwa yana ƙirƙirar shaidar ɓoye ta gida. Gayyata da QR ko mahaɗi — ba tare da lambar waya ko shiga ta hanyar zamantakewa ba.
 cta_google_play	Google Play
 cta_linux_dl	Zazzage Linux
-invite_eyebrow	GhalBol · Gayyatoci
-invite_band_title	Duba sau ɗaya. Haɗa idan kana kan layi.
-invite_step1	Raba mahaɗinka https://ghalbol.com/connect/… ko QR daga Gayyata a cikin GhalBol.
-invite_step2	Suna buɗe shi a cikin GhalBol (ko su shigar da farko daga Play ko Windows/Linux).
-invite_step3	Idan duka biyu ana iya isa gare su, tattaunawa da kiraye-kiraye suna haɗuwa.
-plat_eyebrow	GhalBol · Dandamali
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Shigar da GhalBol daga Play. App Links da aka tabbatar suna buɗe gayyatoci kai tsaye cikin manhaja idan ya yiwu.
-cta_open_play	Buɗe Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Buɗe ajiyar fitowa, sai ./install.sh (ga kowane mai amfani) ko ./run.sh don gwada a wurin.
-names_eyebrow	Sunaye
-names_title	Alamar kasuwanci, kamfani, alama
-names_body	Gotigin alamar kasuwanci ce (Inda fasaha ta haɗu da gano). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kamfani ne. GhalBol alamar kayayyakin sadarwa ce; wannan shafi ghalbol.com ne. Manzo shi ne abin da ke fitowa yau. Sunayen fakiti da yanki suna kasancewa ghalbol — kalma ɗaya.
 linux_eyebrow	Tebur
 linux_title	GhalBol don Linux
 linux_lead	Damfarin samarwa na x86_64. Buɗe ajiya, sai ka gudanar da ./install.sh (ga kowane mai amfani, zuwa ~/.local) ko ./run.sh don gwada a wurin.

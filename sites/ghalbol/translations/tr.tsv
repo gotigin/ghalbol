@@ -15,38 +15,67 @@ cancellation	İptal
 about	Hakkında
 back_home	Ana sayfaya dön
 home_title	GhalBol — şifreli ileti uygulaması
-hero_title	İki insan arasında sınır yok.
-hero_lede	1:1 yazı ve ses/görüntü aramaları — telefon numarası yok; anahtarlar ve kayıtlar sizin aygıtınızda.
-cta_see	İleti uygulamasını görün
-cta_play	Play’den alın
+hero_title	İnsanlar arasında sınır yok.
+hero_lede	Yalnızca sizin ve konuştuğunuz kişilerin açabildiği mesajlar ve aramalar. Telefon numarası yok, e-posta adresi yok.
+nav_how	Nasıl çalışır
+nav_see	Ne görüyoruz
+encryption	Şifreleme
+get_app	GhalBol’u edinin
+cta_how	Sizi nasıl korur
+story_title	Bir mesajı izleyin.
+story_lede	“Ben vardım.” yazıyorsunuz. Sonra şunlar oluyor.
+story_msg	Ben vardım.
+step1_title	Cihazınız onu kilitler.
+step1_body	Yalnızca karşıdaki kişinin cihazının açabileceği bir kutuya girer. Cihazınız onu imzalar, böylece sizden geldiği bilinir.
+step2_title	Biz taşırız ve açamayız.
+step2_body	Sözleriniz sunucumuzda böyle görünür. Onları geri çevirecek bir anahtarımız yok.
+step3_title	Yalnızca onun cihazı açar.
+step3_body	Bize mesajın ulaştığını bildirir. Kutuyu hemen sileriz.
+story_last	Kimse almıyor mu? O zaman 30 gün sonra sileriz.
+see_title	Sunucumuz ne görür.
+see_lede	Hiçbir şey görmediğimize söz vermektense tam olarak ne gördüğümüzü söylemeyi yeğleriz.
+cant_title	Göremediklerimiz
+cant_write	Ne yazdığınız
+cant_photos	Fotoğraflarınız ve sesli mesajlarınız
+cant_calls	Bir aramada ne söyleyip gösterdiğiniz
+cant_key	Özel anahtarınız ve parolanız
+do_title	Gördüklerimiz
+do_record	Hangi anahtarın hangi anahtara, ne zaman yazdığı ve mesajın ne kadar büyük olduğu. Bu notu, mesaj alındıktan veya süresi dolduktan 30 gün sonra sileriz.
+do_calls	Bir aramanın ne zaman sunucumuzdan geçtiği ve ne kadar sürdüğü. Bu notta anahtar, ad veya adres yoktur.
+do_address	Bağlıyken internet adresiniz; her web sitesi gibi. Liste tutmayız. Yalnızca bir şey başarısız olursa bir hata günlüğünde kalabilir.
+see_more	Tüm listeyi görün
+calls_title	Aramalar doğrudan karşıdaki kişiye gider.
+calls_body	Kişilerinizle ses ve görüntü, ağlar izin verdiği her zaman cihazdan cihaza gider. İzin vermediğinde aramayı sunucumuz iletir. Kilitli kalır, bu yüzden dinleyemeyiz ve izleyemeyiz.
+calls_hide	Karşıdaki kişinin internet adresinizi görmesini istemiyor musunuz? “Adresimi gizle” seçeneğini açın.
+own_title	Sizin olan sizin kalır.
+own_lede	İstediğiniz zaman yanınıza alın. Uygulama her seçeneği açıklar, kararı siz verirsiniz.
+own_contacts_title	Kişileriniz
+own_contacts_body	Onları bir dosyaya kaydedin: parolayla kilitli ya da kendiniz okuyabilesiniz diye açık.
+own_account_title	Hesabınız
+own_account_body	Kendi cihazınızda oluşturulan bir anahtardır. Onu görün, kaydedin ve hesabınızı yeni bir cihazda açın.
+own_chats_title	Sohbetleriniz
+own_chats_body	Sunucumuzda değil, kendi cihazınızda kilitli olarak saklanır. İsterseniz kilitli bir kopya tutun.
+check_title	Denetlemek isteyenler için.
+check_lede	İyi bilinen yapı taşları ve açık kaynak kodu. Yalnızca sözümüze güvenmeyin.
+check_messages	Mesajlar
+check_link	İki cihaz arasındaki bağlantı
+check_calls	Aramalar
+check_device	Cihazınızda
+check_promise	Söz vermediklerimiz
+check_promise_body	Henüz hiçbir dış şirket GhalBol’un güvenliğini incelemedi. Sınırları da açıkça yazıyoruz.
+check_read	Nasıl çalıştığını okuyun
+check_source	GitHub’da kaynak kodu
+get_lede	Kurun, davetinizi bağlantı veya QR resmi olarak paylaşın ve konuşun.
+download	İndir
+mac_soon	Mac yakında.
+reach_title	GhalBol’u yapan kişiye yazın.
+reach_body	Kim olduğunuzu söylemeniz gerekmez. Telefon numarası yok, e-posta adresi yok. Mesajınız diğer hepsi gibi kilitlidir.
+reach_cta	Bana GhalBol’da yazın
 hero_alt	GhalBol: anlık, özel, aygıtlar arasında doğrudan iletiler ve aramalar
-product_eyebrow	Ürün
-product_title	GhalBol ileti uygulaması
-feat_e2e_title	Uçtan uca sohbet
-feat_e2e_body	İletiler aygıtınızda mühürlenir. Teslim kutusu, alıcı onaylayana dek yalnızca opak şifreli metin tutar.
-feat_call_title	Ses ve görüntü aramaları
-feat_call_body	Aramalar mümkünse doğrudan bağlanır, yoksa medyayı asla çözmeyen hafif bir eşgüdüm köprüsünden.
-feat_id_title	Aygıtın kendi kimliği
-feat_id_body	Her kurulum yerel bir şifreleme kimliği oluşturur. QR veya bağlantıyla davet — telefon numarası ya da sosyal oturum yok.
 cta_google_play	Google Play
 cta_linux_dl	Linux indirmesi
-invite_eyebrow	GhalBol · Davetler
-invite_band_title	Bir kez tarayın. Çevrimiçi olunca bağlanın.
-invite_step1	GhalBol içindeki Davet’ten https://ghalbol.com/connect/… bağlantınızı veya QR kodunu paylaşın.
-invite_step2	Karşı taraf onu GhalBol’da açar (ya da önce Play veya Windows/Linux’tan kurar).
-invite_step3	İkisi de erişilebilir olunca sohbet ve aramalar bağlanır.
-plat_eyebrow	GhalBol · Platformlar
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	GhalBol’u Play’den kurun. Doğrulanmış App Links, mümkün olduğunda davetleri doğrudan uygulamada açar.
-cta_open_play	Play Store’u aç
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Yayın arşivini açın, sonra ./install.sh (kullanıcı başına) veya yerinde denemek için ./run.sh.
-names_eyebrow	Adlar
-names_title	Ticari marka, şirket, marka
-names_body	Gotigin ticari markadır (Teknolojinin keşifle buluştuğu yer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED şirkettir. GhalBol iletişim ürünlerinin markasıdır; bu site ghalbol.com’dur. İleti uygulaması bugün çıkan şeydir. Paket adları ve alan adı ghalbol kalır — tek sözcük.
 linux_eyebrow	Masaüstü
 linux_title	Linux için GhalBol
 linux_lead	x86_64 üretim paketi. Arşivi açın, sonra ./install.sh çalıştırın (kullanıcı başına, ~/.local içine) veya yerinde denemek için ./run.sh.

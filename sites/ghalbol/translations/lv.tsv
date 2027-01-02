@@ -15,38 +15,67 @@ cancellation	Atcelšana
 about	Par mums
 back_home	Atpakaļ uz sākumu
 home_title	GhalBol — šifrēts ziņotājs
-hero_title	Nav robežu starp diviem cilvēkiem.
-hero_lede	1:1 teksts un balss/video zvani — bez tālruņa numura, atslēgas un transkripti jūsu ierīcē.
-cta_see	Skatīt ziņotāju
-cta_play	Iegūstiet Play veikalā
+hero_title	Nav robežu starp cilvēkiem.
+hero_lede	Ziņas un zvani, ko varat atvērt tikai jūs un cilvēki, ar kuriem runājat. Bez tālruņa numura un bez e-pasta adreses.
+nav_how	Kā tas darbojas
+nav_see	Ko mēs redzam
+encryption	Šifrēšana
+get_app	Iegūt GhalBol
+cta_how	Kā tas jūs sargā
+story_title	Izsekojiet vienai ziņai.
+story_lede	Jūs rakstāt: “Es jau esmu galā.” Lūk, kas notiek tālāk.
+story_msg	Es jau esmu galā.
+step1_title	Jūsu ierīce to aizslēdz.
+step1_body	Tā nonāk kastē, ko var atvērt tikai otra cilvēka ierīce. Jūsu ierīce to paraksta, lai būtu skaidrs, ka tā ir no jums.
+step2_title	Mēs to nesam un nevaram atvērt.
+step2_body	Šādi jūsu vārdi izskatās mūsu serverī. Mums nav atslēgas, kas tos pārvērstu atpakaļ.
+step3_title	To atver tikai otra cilvēka ierīce.
+step3_body	Tā mums paziņo, ka ziņa ir pienākusi. Mēs kasti uzreiz izdzēšam.
+story_last	Neviens to nesaņem? Tad pēc 30 dienām to izdzēšam.
+see_title	Ko redz mūsu serveris.
+see_lede	Mēs labāk precīzi pateiksim, ko redzam, nekā solīsim, ka neredzam neko.
+cant_title	Mēs neredzam
+cant_write	Ko jūs rakstāt
+cant_photos	Jūsu fotoattēlus un balss ziņas
+cant_calls	Ko jūs sakāt un rādāt zvanā
+cant_key	Jūsu privāto atslēgu un paroli
+do_title	Mēs redzam
+do_record	Kura atslēga raksta kurai atslēgai, kad un cik liela ir ziņa. Šo ierakstu izdzēšam 30 dienas pēc tam, kad ziņa ir saņemta vai tās termiņš beidzies.
+do_calls	Kad zvans iet caur mūsu serveri un cik ilgi tas notiek. Šajā ierakstā nav atslēgu, vārdu vai adrešu.
+do_address	Jūsu interneta adresi, kamēr esat savienojumā, tāpat kā jebkura vietne. Sarakstu mēs neveidojam. Tikai tad, ja kaut kas neizdodas, tā var palikt kļūdu žurnālā.
+see_more	Skatīt visu sarakstu
+calls_title	Zvani iet tieši pie otra cilvēka.
+calls_body	Balss un video ar jūsu kontaktpersonām iet no ierīces uz ierīci, kad vien tīkli to ļauj. Ja ne, zvanu nodod tālāk mūsu serveris. Tas paliek aizslēgts, tāpēc mēs nevaram klausīties vai skatīties.
+calls_hide	Nevēlaties, lai otrs cilvēks redz jūsu interneta adresi? Ieslēdziet “Slēpt manu adresi”.
+own_title	Kas ir jūsu, paliek jūsu.
+own_lede	Ņemiet to līdzi, kad vien vēlaties. Lietotne izskaidro katru izvēli, un jūs izlemjat.
+own_contacts_title	Jūsu kontaktpersonas
+own_contacts_body	Saglabājiet tās failā: aizslēgtā ar paroli vai atvērtā, lai varat to izlasīt paši.
+own_account_title	Jūsu konts
+own_account_body	Tā ir atslēga, kas izveidota jūsu ierīcē. Apskatiet to, saglabājiet un atveriet savu kontu jaunā ierīcē.
+own_chats_title	Jūsu tērzēšanas
+own_chats_body	Tās glabājas aizslēgtas jūsu ierīcē, nevis mūsu serverī. Ja vēlaties, paturiet aizslēgtu kopiju.
+check_title	Tiem, kas vēlas pārbaudīt.
+check_lede	Labi zināmas sastāvdaļas un atvērts pirmkods. Neticiet mums tikai uz vārda.
+check_messages	Ziņas
+check_link	Savienojums starp divām ierīcēm
+check_calls	Zvani
+check_device	Jūsu ierīcē
+check_promise	Ko mēs nesolām
+check_promise_body	Neviens ārējs uzņēmums vēl nav pārbaudījis GhalBol drošību. Arī ierobežojumus aprakstām atklāti.
+check_read	Lasīt, kā tas darbojas
+check_source	Pirmkods vietnē GitHub
+get_lede	Instalējiet, nosūtiet uzaicinājumu kā saiti vai QR attēlu un sarunājieties.
+download	Lejupielādēt
+mac_soon	Mac drīzumā.
+reach_title	Rakstiet cilvēkam, kurš veido GhalBol.
+reach_body	Jums nav jāsaka, kas esat. Bez tālruņa numura un bez e-pasta adreses. Jūsu ziņa ir aizslēgta, tāpat kā visas citas.
+reach_cta	Rakstiet man GhalBol
 hero_alt	GhalBol: reāllaikā, privāti, ziņas un zvani no ierīces uz ierīci
-product_eyebrow	Produkts
-product_title	GhalBol ziņotājs
-feat_e2e_title	Saruna no gala līdz galam
-feat_e2e_body	Ziņas tiek aizzīmogotas jūsu ierīcē. Piegādes pastkaste glabā tikai necaurspīdīgu šifru, līdz saņēmējs apstiprina.
-feat_call_title	Balss un video zvani
-feat_call_body	Zvani savienojas no ierīces uz ierīci, kad iespējams, citādi caur vieglu koordinācijas tiltu, kas mediju nekad neatšifrē.
-feat_id_title	Identitāte, kas pieder ierīcei
-feat_id_body	Katra instalācija izveido vietējo kriptogrāfisko identitāti. Uzaiciniet ar QR vai saiti — bez tālruņa numura un bez sociālās pieteikšanās.
 cta_google_play	Google Play
 cta_linux_dl	Linux lejupielāde
-invite_eyebrow	GhalBol · Uzaicinājumi
-invite_band_title	Skenējiet vienreiz. Savienojieties, kad esat tiešsaistē.
-invite_step1	Dalieties ar saiti https://ghalbol.com/connect/… vai QR no Uzaicinājuma lietotnē GhalBol.
-invite_step2	Viņi to atver GhalBol (vai vispirms instalē no Play / Windows/Linux).
-invite_step3	Kad abi ir sasniedzami, saruna un zvani savienojas.
-plat_eyebrow	GhalBol · Platformas
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Instalējiet GhalBol no Play. Pārbaudītās App Links atver uzaicinājumus tieši lietotnē, kad iespējams.
-cta_open_play	Atvērt Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Atpakojiet laidiena arhīvu, tad ./install.sh (katram lietotājam) vai ./run.sh, lai izmēģinātu uz vietas.
-names_eyebrow	Nosaukumi
-names_title	Preču zīme, uzņēmums, zīmols
-names_body	Gotigin ir preču zīme (Kur tehnoloģija satiek atklājumu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ir uzņēmums. GhalBol ir zīmols saziņas produktiem; šī vietne ir ghalbol.com. Ziņotājs ir tas, kas iznāk šodien. Pakotņu nosaukumi un domēns paliek ghalbol — viens vārds.
 linux_eyebrow	Darbvirsma
 linux_title	GhalBol Linux ierīcēm
 linux_lead	x86_64 ražošanas pakotne. Atpakojiet arhīvu un palaidiet ./install.sh (katram lietotājam, mapē ~/.local) vai ./run.sh, lai izmēģinātu uz vietas.

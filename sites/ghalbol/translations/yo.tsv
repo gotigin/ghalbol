@@ -15,38 +15,67 @@ cancellation	Ìfagilé
 about	Nípa wa
 back_home	Padà sí ilé
 home_title	GhalBol — oníṣẹ́ ìránṣẹ́ tí a pa mọ́
-hero_title	Kò sí ààlà láàárín ènìyàn méjì.
-hero_lede	Ọ̀rọ̀ àti ìpè ohùn/fídíò 1:1 — láìsí nọ́mbà fóònù, àwọn kọ́kọ́rọ́ àti àkọsílẹ̀ wà lórí ẹ̀rọ rẹ.
-cta_see	Wo oníṣẹ́ ìránṣẹ́
-cta_play	Gbà á lórí Play
+hero_title	Kò sí ààlà láàárín àwọn ènìyàn.
+hero_lede	Àwọn ìránṣẹ́ àti ìpè tí ìwọ àti àwọn tí o ń bá sọ̀rọ̀ nìkan lè ṣí. Kò sí nọ́mbà fóònù, kò sí àdírẹ́sì ímeèlì.
+nav_how	Bí ó ṣe ń ṣiṣẹ́
+nav_see	Ohun tí a ń rí
+encryption	Ìfọ̀rọ̀pamọ́
+get_app	Gba GhalBol
+cta_how	Bí ó ṣe ń dáàbò bò ọ́
+story_title	Tẹ̀lé ìránṣẹ́ kan.
+story_lede	O kọ: “Mo ti dé.” Èyí ni ohun tó tẹ̀ lé e.
+story_msg	Mo ti dé.
+step1_title	Ẹ̀rọ rẹ tì í pa.
+step1_body	Ó wọ inú àpótí tí ẹ̀rọ ẹnì kejì nìkan lè ṣí. Ẹ̀rọ rẹ fọwọ́ sí i, kí wọ́n lè mọ̀ pé ọ̀dọ̀ rẹ ló ti wá.
+step2_title	A ń gbé e, a kò sì lè ṣí i.
+step2_body	Báyìí ni ọ̀rọ̀ rẹ ṣe rí lórí sáfà wa. A kò ní kọ́kọ́rọ́ tó lè dá wọn padà.
+step3_title	Ẹ̀rọ wọn nìkan ló ń ṣí i.
+step3_body	Ó sọ fún wa pé ìránṣẹ́ náà ti dé. A pa àpótí náà rẹ́ lẹ́sẹ̀kẹsẹ̀.
+story_last	Kò sẹ́ni tó gbà á? A ó pa á rẹ́ lẹ́yìn ọjọ́ 30.
+see_title	Ohun tí sáfà wa ń rí.
+see_lede	Ó wù wá láti sọ ohun tí a ń rí gan-an fún ọ ju kí a ṣèlérí pé a kò rí nǹkan kan.
+cant_title	A kò lè rí
+cant_write	Ohun tí o ń kọ
+cant_photos	Àwọn fọ́tò àti ìránṣẹ́ ohùn rẹ
+cant_calls	Ohun tí o sọ àti ohun tí o fi hàn nínú ìpè
+cant_key	Kọ́kọ́rọ́ àdáni àti ọ̀rọ̀ aṣínà rẹ
+do_title	A ń rí
+do_record	Kọ́kọ́rọ́ wo ló ń kọ sí èwo, ìgbà wo, àti bí ìránṣẹ́ náà ṣe tóbi tó. A ń pa àkọsílẹ̀ yìí rẹ́ ní ọjọ́ 30 lẹ́yìn tí a gba ìránṣẹ́ náà tàbí tí àkókò rẹ̀ parí.
+do_calls	Ìgbà tí ìpè gba sáfà wa kọjá, àti bí ó ṣe pẹ́ tó. Kò sí kọ́kọ́rọ́, orúkọ tàbí àdírẹ́sì nínú àkọsílẹ̀ yìí.
+do_address	Àdírẹ́sì íńtánẹ́ẹ̀tì rẹ nígbà tí o bá wà lórí ìsopọ̀, bíi gbogbo ìkànnì. A kì í tọ́jú àkójọ. Kìkì nígbà tí nǹkan bá kùnà ló lè kù sínú àkọsílẹ̀ àṣìṣe.
+see_more	Wo gbogbo àkójọ náà
+calls_title	Ìpè ń lọ tààrà sọ́dọ̀ ẹnì kejì.
+calls_body	Ohùn àti fídíò pẹ̀lú àwọn olùbásọ̀rọ̀ rẹ ń lọ láti ẹ̀rọ sí ẹ̀rọ nígbàkígbà tí nẹ́tíwọ́ọ̀kì bá gbà á. Tí kò bá gbà á, sáfà wa ń gbé ìpè náà lọ. Ó ṣì wà ní títì, nítorí náà a kò lè gbọ́ tàbí wò ó.
+calls_hide	O kò fẹ́ kí ẹnì kejì rí àdírẹ́sì íńtánẹ́ẹ̀tì rẹ? Tan “Fi àdírẹ́sì mi pamọ́”.
+own_title	Ohun tó jẹ́ tìrẹ ṣì jẹ́ tìrẹ.
+own_lede	Mú un lọ nígbàkígbà tí o bá fẹ́. Áàpù náà ń ṣàlàyé yíyàn kọ̀ọ̀kan, ìwọ ló sì ń pinnu.
+own_contacts_title	Àwọn olùbásọ̀rọ̀ rẹ
+own_contacts_body	Tọ́jú wọn sínú fáìlì: ní títì pẹ̀lú ọ̀rọ̀ aṣínà, tàbí ní ṣíṣí kí o lè kà á fúnra rẹ.
+own_account_title	Àkáǹtì rẹ
+own_account_body	Kọ́kọ́rọ́ ni, tí a ṣe lórí ẹ̀rọ tìrẹ. Wò ó, tọ́jú rẹ̀, kí o sì ṣí àkáǹtì rẹ lórí ẹ̀rọ tuntun.
+own_chats_title	Àwọn ìjíròrò rẹ
+own_chats_body	Wọ́n wà ní títì lórí ẹ̀rọ tìrẹ, kì í ṣe lórí sáfà wa. Tọ́jú ẹ̀dà tí a tì pa tí o bá fẹ́.
+check_title	Fún àwọn tó fẹ́ yẹ̀ ẹ́ wò.
+check_lede	Àwọn ẹ̀yà tí gbogbo ènìyàn mọ̀ àti kóòdù orísun ṣíṣí. Má ṣe gba ọ̀rọ̀ wa nìkan gbọ́.
+check_messages	Àwọn ìránṣẹ́
+check_link	Ìsopọ̀ láàárín ẹ̀rọ méjì
+check_calls	Àwọn ìpè
+check_device	Lórí ẹ̀rọ rẹ
+check_promise	Ohun tí a kò ṣèlérí
+check_promise_body	Kò tíì sí ilé-iṣẹ́ ìta tó ṣàyẹ̀wò ààbò GhalBol. A tún ń kọ àwọn ààlà rẹ̀ sílẹ̀ ní gbangba.
+check_read	Ka bí ó ṣe ń ṣiṣẹ́
+check_source	Kóòdù orísun lórí GitHub
+get_lede	Fi í sórí ẹ̀rọ rẹ, pín ìpè ìkésíni rẹ gẹ́gẹ́ bí líǹkì tàbí àwòrán QR, kí o sì sọ̀rọ̀.
+download	Gbà á wọlé
+mac_soon	Mac ń bọ̀ láìpẹ́.
+reach_title	Kọ̀wé sí ẹni tó ń ṣe GhalBol.
+reach_body	Kò pọn dandan kí o sọ ẹni tí o jẹ́. Kò sí nọ́mbà fóònù, kò sí àdírẹ́sì ímeèlì. Ìránṣẹ́ rẹ wà ní títì, bíi gbogbo àwọn yòókù.
+reach_cta	Kọ̀wé sí mi lórí GhalBol
 hero_alt	GhalBol: ní àkókò gidi, ní ìkọ̀kọ̀, àwọn ìránṣẹ́ àti ìpè láti ẹ̀rọ dé ẹ̀rọ
-product_eyebrow	Ọja
-product_title	Oníṣẹ́ ìránṣẹ́ GhalBol
-feat_e2e_title	Ìjíròrò láti òpin dé òpin
-feat_e2e_body	A ń di àwọn ìránṣẹ́ lórí ẹ̀rọ rẹ. Àpótí ìfisí ń pa ọ̀rọ̀ tí a pa mọ́ tí kò ṣe é rí mọ́ títí olùgbà yóò fi jẹ́rìí.
-feat_call_title	Ìpè ohùn àti fídíò
-feat_call_body	Àwọn ìpè ń sopọ̀ láti ẹ̀rọ dé ẹ̀rọ nígbà tí ó bá ṣeé ṣe, bí kò ṣe bẹ́ẹ̀ nípasẹ̀ afárá ìṣètò fẹ́ẹ́rẹ́ tí kì í tú ìmọ̀ lórí mídíà.
-feat_id_title	Ìdánimọ̀ tí ẹ̀rọ ní
-feat_id_body	Gbogbo ìfisí ń dá ìdánimọ̀ ìkọ̀kọ̀ agbègbè. Pe pẹ̀lú QR tàbí ìtọ́kasí — láìsí nọ́mbà fóònù àti láìsí wíwọlé àwùjọ.
 cta_google_play	Google Play
 cta_linux_dl	Ìgbàsílẹ̀ Linux
-invite_eyebrow	GhalBol · Àwọn ìpè
-invite_band_title	Ṣàwárí lẹ́ẹ̀kan. Sopọ̀ nígbà tí o bá wà lórí ayélujára.
-invite_step1	Pín ìtọ́kasí rẹ https://ghalbol.com/connect/… tàbí QR láti inú Ìpè nínú GhalBol.
-invite_step2	Wọ́n ń ṣí i nínú GhalBol (tàbí wọ́n kọ́kọ́ fi sórí ẹ̀rọ láti Play / Windows/Linux).
-invite_step3	Nígbà tí àwọn méjèèjì bá ṣe é dé, ìjíròrò àti ìpè ń sopọ̀.
-plat_eyebrow	GhalBol · Àwọn pẹpẹ
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Fi GhalBol sórí ẹ̀rọ láti Play. Àwọn App Links tí a jẹ́rìí ń ṣí àwọn ìpè tààrà nínú áàpù nígbà tí ó bá ṣeé ṣe.
-cta_open_play	Ṣí Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Yọ àkójọpọ̀ ìtẹ̀jáde, lẹ́yìn náà ./install.sh (fún olùlò kọ̀ọ̀kan) tàbí ./run.sh láti gbìyànjú ní ibẹ̀.
-names_eyebrow	Àwọn orúkọ
-names_title	Àmì ìṣòwò, ilé iṣẹ́, àmì
-names_body	Gotigin ni àmì ìṣòwò (Ibí ìmọ̀ ẹ̀rọ tí pàdé ìwárí). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni ilé iṣẹ́. GhalBol ni àmì fún àwọn ọjà ìbánisọ̀rọ̀; ojú òpó yìí ni ghalbol.com. Oníṣẹ́ ìránṣẹ́ ni ohun tó ń jáde lónìí. Àwọn orúkọ pákéèjì àti ibùgbé ń wà gẹ́gẹ́ bí ghalbol — ọ̀rọ̀ kan.
 linux_eyebrow	Tábìlì iṣẹ́
 linux_title	GhalBol fún Linux
 linux_lead	Pákéèjì iṣelọ́pọ̀ x86_64. Yọ àkójọpọ̀ kí o sì ṣe ./install.sh (fún olùlò kọ̀ọ̀kan, sínú ~/.local) tàbí ./run.sh láti gbìyànjú ní ibẹ̀.

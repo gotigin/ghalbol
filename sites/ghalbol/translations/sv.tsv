@@ -15,38 +15,67 @@ cancellation	Uppsägning
 about	Om oss
 back_home	Tillbaka till hem
 home_title	GhalBol — krypterad meddelandetjänst
-hero_title	Ingen gräns mellan två människor.
-hero_lede	Text 1:1 och röst-/videosamtal — inget telefonnummer; nycklar och avskrifter på din enhet.
-cta_see	Se meddelandetjänsten
-cta_play	Hämta på Play
+hero_title	Ingen gräns mellan människor.
+hero_lede	Meddelanden och samtal som bara du och de du pratar med kan öppna. Inget telefonnummer, ingen e-postadress.
+nav_how	Så fungerar det
+nav_see	Vad vi ser
+encryption	Kryptering
+get_app	Skaffa GhalBol
+cta_how	Så skyddar det dig
+story_title	Följ ett meddelande.
+story_lede	Du skriver: ”Jag är framme.” Det här händer sedan.
+story_msg	Jag är framme.
+step1_title	Din enhet låser det.
+step1_body	Det läggs i en låda som bara den andra personens enhet kan öppna. Din enhet signerar det, så att de vet att det kommer från dig.
+step2_title	Vi bär det och kan inte öppna det.
+step2_body	Så här ser dina ord ut på vår server. Vi har ingen nyckel som förvandlar dem tillbaka.
+step3_title	Bara deras enhet öppnar det.
+step3_body	Den meddelar oss att meddelandet har kommit fram. Vi raderar lådan genast.
+story_last	Ingen hämtar det? Då raderar vi det efter 30 dagar.
+see_title	Vad vår server ser.
+see_lede	Vi berättar hellre exakt vad vi ser än lovar att vi inte ser något.
+cant_title	Det här ser vi inte
+cant_write	Vad du skriver
+cant_photos	Dina foton och röstmeddelanden
+cant_calls	Vad du säger och visar i ett samtal
+cant_key	Din privata nyckel och ditt lösenord
+do_title	Det här ser vi
+do_record	Vilken nyckel som skriver till vilken nyckel, när, och hur stort meddelandet är. Vi raderar den anteckningen 30 dagar efter att meddelandet hämtades eller gick ut.
+do_calls	När ett samtal går via vår server och hur länge det varar. Anteckningen innehåller inga nycklar, namn eller adresser.
+do_address	Din internetadress medan du är ansluten, som varje webbplats gör. Vi för ingen lista. Bara när något misslyckas kan den bli kvar i en fellogg.
+see_more	Se hela listan
+calls_title	Samtal går direkt till den andra personen.
+calls_body	Röst och video med dina kontakter går från enhet till enhet när nätverken tillåter det. När de inte gör det skickar vår server samtalet vidare. Det förblir låst, så vi kan inte lyssna eller titta.
+calls_hide	Vill du inte att den andra ska se din internetadress? Slå på ”Dölj min adress”.
+own_title	Det som är ditt förblir ditt.
+own_lede	Ta det med dig när du vill. Appen förklarar varje val, och du bestämmer.
+own_contacts_title	Dina kontakter
+own_contacts_body	Spara dem i en fil: låst med ett lösenord, eller öppen så att du kan läsa den själv.
+own_account_title	Ditt konto
+own_account_body	Det är en nyckel som skapas på din egen enhet. Se den, spara den och öppna ditt konto på en ny enhet.
+own_chats_title	Dina chattar
+own_chats_body	De lagras låsta på din egen enhet, inte på vår server. Behåll en låst kopia om du vill.
+check_title	För dig som vill kontrollera.
+check_lede	Välkända byggstenar och öppen källkod. Du behöver inte lita på vårt ord.
+check_messages	Meddelanden
+check_link	Anslutning mellan två enheter
+check_calls	Samtal
+check_device	På din enhet
+check_promise	Vad vi inte lovar
+check_promise_body	Inget utomstående företag har granskat GhalBols säkerhet än. Vi skriver öppet ner begränsningarna också.
+check_read	Läs hur det fungerar
+check_source	Källkod på GitHub
+get_lede	Installera, dela din inbjudan som länk eller QR-bild och börja prata.
+download	Ladda ner
+mac_soon	Mac kommer snart.
+reach_title	Skriv till personen som gör GhalBol.
+reach_body	Du behöver inte säga vem du är. Inget telefonnummer, ingen e-postadress. Ditt meddelande är låst, som alla andra.
+reach_cta	Skriv till mig på GhalBol
 hero_alt	GhalBol: i realtid, privat, meddelanden och samtal direkt mellan enheter
-product_eyebrow	Produkt
-product_title	GhalBols meddelandetjänst
-feat_e2e_title	Chatt från ände till ände
-feat_e2e_body	Meddelanden förseglas på din enhet. Leveranslådan håller bara ogenomskinlig chiffertext tills mottagaren bekräftar.
-feat_call_title	Röst- och videosamtal
-feat_call_body	Samtal kopplas direkt när det går, annars via en lätt samordningsbrygga som aldrig dekrypterar media.
-feat_id_title	Identitet som enheten äger
-feat_id_body	Varje installation skapar en lokal kryptografisk identitet. Bjud in med QR eller länk — inget telefonnummer och ingen inloggning via sociala nätverk.
 cta_google_play	Google Play
 cta_linux_dl	Linux-hämtning
-invite_eyebrow	GhalBol · Inbjudningar
-invite_band_title	Skanna en gång. Koppla upp när du är online.
-invite_step1	Dela din länk https://ghalbol.com/connect/… eller QR från Bjud in i GhalBol.
-invite_step2	Den andra öppnar den i GhalBol (eller installerar först från Play eller Windows/Linux).
-invite_step3	När båda går att nå kopplas chatt och samtal.
-plat_eyebrow	GhalBol · Plattformar
-plat_title	Android, Windows, Linux
-plat_android	Android
-plat_android_body	Installera GhalBol från Play. Verifierade App Links öppnar inbjudningar direkt i appen när det går.
-cta_open_play	Öppna Play Store
 plat_windows	Windows
 cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Packa upp utgåvans arkiv, sedan ./install.sh (per användare) eller ./run.sh för att prova på plats.
-names_eyebrow	Namn
-names_title	Varumärke, företag, märke
-names_body	Gotigin är varumärket (Där tekniken möter upptäckten). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED är företaget. GhalBol är märket för kommunikationsprodukter; den här webbplatsen är ghalbol.com. Meddelandetjänsten är det som ges ut i dag. Paketnamn och domän förblir ghalbol — ett ord.
 linux_eyebrow	Skrivbord
 linux_title	GhalBol för Linux
 linux_lead	Produktionspaket för x86_64. Packa upp arkivet och kör sedan ./install.sh (per användare, till ~/.local) eller ./run.sh för att prova på plats.
