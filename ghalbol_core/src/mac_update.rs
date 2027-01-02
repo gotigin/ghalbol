@@ -79,7 +79,7 @@ pub fn download(newer: &Newer) -> Result<Stage, String> {
 }
 
 pub fn install() -> Result<Stage, String> {
-    change_places(&waiting_place()?, &app().ok_or("not for this copy")?)?;
+    install_whole(&waiting_place()?, &app().ok_or("not for this copy")?)?;
     Ok(Stage::Restart)
 }
 
@@ -97,7 +97,7 @@ pub(crate) fn finish_at_start(mine: &str) {
     if !signed_release::waits(&place, mine) {
         return;
     }
-    match change_places(&place, &app) {
+    match install_whole(&place, &app) {
         Ok(()) => {
             let e = Command::new(app.join(PROGRAM)).args(std::env::args_os().skip(1)).exec();
             crate::flow_log::warn("update", format!("the new version does not start: {e}"));
@@ -168,6 +168,17 @@ fn signed_as(app: &Path, signature: &str) -> Result<(), String> {
         .arg(format!("={signature}"))
         .arg(app))
     .map(|_| ())
+}
+
+/// The download can wait for days, and macOS may clear files out of a cache folder meanwhile, so the
+/// signature is checked once more. What is no longer whole is fetched again.
+fn install_whole(place: &Path, app: &Path) -> Result<(), String> {
+    let whole = signature_of(app).and_then(|signature| signed_as(&place.join(NEW), &signature));
+    if whole.is_err() {
+        let _ = fs::remove_dir_all(place);
+    }
+    whole?;
+    change_places(place, app)
 }
 
 /// The new app takes the place of this one, and the old one stays in `place`.
