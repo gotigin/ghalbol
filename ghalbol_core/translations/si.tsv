@@ -483,6 +483,11 @@ first_start_note	යෙදුම සූදානම් වෙමින් පව
 # ——— A newer version of the Linux package ———
 update_ready	නව අනුවාදයක් සූදානම්: {version}
 update_there	නව අනුවාදයක් සූදානම්
+update_now	යාවත්කාලීන කරන්න
+update_restart	නැවත අරඹන්න
+update_after_call	ඇමතුමෙන් පසු යාවත්කාලීනය ස්ථාපනය වේ.
+update_failed	යාවත්කාලීන කිරීම සාර්ථක වුණේ නැත.
+update_by_itself	නව අනුවාද ස්වයංක්‍රීයව බාගන්න
 
 # ——— Call without a microphone ———
 call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙන්නේ නැත. මයික්‍රොෆෝනයට ඉඩ දීමට තට්ටු කරන්න.
@@ -559,3 +564,8 @@ write_log_about	යෙදුම මෑතකදී කළ දේ එය පෙ�
 write_show	යවන දේ බලන්න
 write_sent	ස්තූතියි. එය අපට ලැබුණා.
 write_waits	ස්තූතියි. ඔබ මාර්ගගත වූ වහාම එය යවනු ලැබේ.
+categories	කාණ්ඩ
+categories_body	ඔබේ සම්බන්ධතා ඔබ කැමති ලෙස සකසන්න. එක් සම්බන්ධතාවක් කාණ්ඩ කිහිපයක තිබිය හැක. මෙය පෙනෙන්නේ ඔබට පමණි.
+new_category	නව කාණ්ඩය
+category_remove_body	කාණ්ඩය ඉවත් වේ. එහි සම්බන්ධතා පවතී.
+category_exists	මේ නමින් කාණ්ඩයක් ඔබට දැනටමත් ඇත.

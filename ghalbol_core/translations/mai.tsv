@@ -483,6 +483,11 @@ first_start_note	ऐप तैयार भऽ रहल अछि। ई के
 # ——— A newer version of the Linux package ———
 update_ready	नव संस्करण तैयार अछि: {version}
 update_there	नव संस्करण तैयार अछि
+update_now	अपडेट करू
+update_restart	फेर सँ शुरू करू
+update_after_call	कॉलक बाद अपडेट इंस्टॉल होयत।
+update_failed	अपडेट नहि भऽ सकल।
+update_by_itself	नव संस्करण अपने आप डाउनलोड करू
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर व्यक्ति अहाँकेँ नहि सुनि सकैत छथि। माइक्रोफोनक अनुमति देबाक लेल दबाउ।
@@ -559,3 +564,8 @@ write_log_about	ई देखबैत अछि जे ऐप हालमे �
 write_show	देखू की पठाओल जायत
 write_sent	धन्यवाद। हमरा सभकेँ भेटि गेल।
 write_waits	धन्यवाद। अहाँ ऑनलाइन होइते ई पठाओल जायत।
+categories	श्रेणी सभ
+categories_body	अपन संपर्ककेँ जेना चाही तेना सजाउ। एकटा संपर्क कतेको श्रेणीमे भऽ सकैत अछि। ई केवल अहाँ देखि सकैत छी।
+new_category	नव श्रेणी
+category_remove_body	श्रेणी हटि जायत। ओकर संपर्क रहत।
+category_exists	एहि नामक श्रेणी अहाँ लग पहिनेसँ अछि।

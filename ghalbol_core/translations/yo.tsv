@@ -483,6 +483,11 @@ first_start_note	A ń pèsè áàpù náà sílẹ̀. Èyí pọn dandan lẹ́y
 # ——— A newer version of the Linux package ———
 update_ready	Ẹ̀yà tuntun ti ṣetán: {version}
 update_there	Ẹ̀yà tuntun ti ṣetán
+update_now	Ṣe ìmúdójúìwọ̀n
+update_restart	Tún bẹ̀rẹ̀
+update_after_call	A óò fi ìmúdójúìwọ̀n náà sílẹ̀ lẹ́yìn ìpè.
+update_failed	Ìmúdójúìwọ̀n náà kò ṣiṣẹ́.
+update_by_itself	Gba àwọn ẹ̀yà tuntun sílẹ̀ fúnra rẹ̀
 
 # ——— Call without a microphone ———
 call_not_heard	Ẹni kejì kò gbọ́ ọ. Tẹ̀ láti gba máíkì láyè.
@@ -559,3 +564,8 @@ write_log_about	Ó ń fi ohun tí áàpù náà ṣe láìpẹ́ hàn. Kò sí �
 write_show	Wo ohun tí a ń fi ránṣẹ́
 write_sent	O ṣeun. Ó ti dé ọ̀dọ̀ wa.
 write_waits	O ṣeun. A ó fi ránṣẹ́ ní kété tí o bá wà lórí ayélujára.
+categories	Àwọn ẹ̀ka
+categories_body	To àwọn olùbásọ̀rọ̀ rẹ bí o ṣe fẹ́. Olùbásọ̀rọ̀ kan lè wà nínú ẹ̀ka púpọ̀. Ìwọ nìkan ló ń rí èyí.
+new_category	Ẹ̀ka tuntun
+category_remove_body	Ẹ̀ka náà yóò lọ. Àwọn olùbásọ̀rọ̀ inú rẹ̀ yóò wà.
+category_exists	O ti ní ẹ̀ka tó ní orúkọ yìí tẹ́lẹ̀.

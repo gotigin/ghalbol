@@ -461,6 +461,11 @@ first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddar
 # ——— A newer version of the Linux package ———
 update_ready	Mae fersiwn newydd yn barod: {version}
 update_there	Mae fersiwn newydd yn barod
+update_now	Diweddaru
+update_restart	Ailgychwyn
+update_after_call	Bydd y diweddariad yn cael ei osod ar ôl yr alwad.
+update_failed	Ni weithiodd y diweddariad.
+update_by_itself	Llwytho fersiynau newydd i lawr yn awtomatig
 
 # ——— Call without a microphone ———
 call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r meicroffon.
@@ -537,3 +542,8 @@ write_log_about	Mae'n dangos beth wnaeth yr ap yn ddiweddar. Nid yw'n cynnwys ne
 write_show	Gweld beth sy'n cael ei anfon
 write_sent	Diolch. Mae wedi ein cyrraedd.
 write_waits	Diolch. Caiff ei anfon cyn gynted ag y byddwch ar-lein.
+categories	Categorïau
+categories_body	Trefnwch eich cysylltiadau fel y mynnwch. Gall cyswllt fod mewn sawl categori. Dim ond chi sy'n gweld hyn.
+new_category	Categori newydd
+category_remove_body	Bydd y categori'n diflannu. Bydd ei gysylltiadau'n aros.
+category_exists	Mae gennych gategori â'r enw hwn yn barod.

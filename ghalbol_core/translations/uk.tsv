@@ -461,6 +461,11 @@ first_start_note	Застосунок готується до роботи. Це
 # ——— A newer version of the Linux package ———
 update_ready	Готова нова версія: {version}
 update_there	Готова нова версія
+update_now	Оновити
+update_restart	Перезапустити
+update_after_call	Оновлення встановиться після дзвінка.
+update_failed	Оновити не вдалося.
+update_by_itself	Завантажувати нові версії автоматично
 
 # ——— Call without a microphone ———
 call_not_heard	Співрозмовник вас не чує. Натисніть, щоб дозволити мікрофон.
@@ -537,3 +542,8 @@ write_log_about	Показує, що застосунок робив остан�
 write_show	Переглянути, що надсилається
 write_sent	Дякуємо. Ми це отримали.
 write_waits	Дякуємо. Надішлеться, щойно ви будете онлайн.
+categories	Категорії
+categories_body	Упорядкуйте контакти так, як вам зручно. Контакт може бути в кількох категоріях. Це бачите лише ви.
+new_category	Нова категорія
+category_remove_body	Категорія зникне. Її контакти залишаться.
+category_exists	У вас уже є категорія з такою назвою.

@@ -483,6 +483,11 @@ first_start_note	Aplikacioni po përgatitet. Kjo nevojitet vetëm pas instalimit
 # ——— A newer version of the Linux package ———
 update_ready	Një version i ri është gati: {version}
 update_there	Një version i ri është gati
+update_now	Përditëso
+update_restart	Rinis
+update_after_call	Përditësimi do të instalohet pas telefonatës.
+update_failed	Përditësimi nuk funksionoi.
+update_by_itself	Shkarko automatikisht versionet e reja
 
 # ——— Call without a microphone ———
 call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin.
@@ -559,3 +564,8 @@ write_log_about	Tregon çfarë ka bërë aplikacioni së fundi. Nuk përmban mes
 write_show	Shihni çfarë dërgohet
 write_sent	Faleminderit. Na mbërriti.
 write_waits	Faleminderit. Do të dërgohet sapo të jeni në linjë.
+categories	Kategoritë
+categories_body	Renditi kontaktet si të duash. Një kontakt mund të jetë në disa kategori. Këtë e sheh vetëm ti.
+new_category	Kategori e re
+category_remove_body	Kategoria zhduket. Kontaktet e saj mbeten.
+category_exists	Ke tashmë një kategori me këtë emër.

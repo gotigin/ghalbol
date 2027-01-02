@@ -483,6 +483,11 @@ first_start_note	앱을 준비하고 있습니다. 설치하거나 업데이트�
 # ——— A newer version of the Linux package ———
 update_ready	새 버전이 준비되었습니다: {version}
 update_there	새 버전이 준비되었습니다
+update_now	업데이트
+update_restart	다시 시작
+update_after_call	통화가 끝나면 업데이트가 설치됩니다.
+update_failed	업데이트하지 못했습니다.
+update_by_itself	새 버전 자동 다운로드
 
 # ——— Call without a microphone ———
 call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하여 마이크를 허용하세요.
@@ -559,3 +564,8 @@ write_log_about	앱이 최근에 한 일을 보여 줍니다. 메시지, 이름,
 write_show	보내는 내용 보기
 write_sent	감사합니다. 잘 받았습니다.
 write_waits	감사합니다. 온라인이 되면 바로 전송됩니다.
+categories	카테고리
+categories_body	연락처를 원하는 대로 정리하세요. 한 연락처가 여러 카테고리에 있을 수 있습니다. 나만 볼 수 있습니다.
+new_category	새 카테고리
+category_remove_body	카테고리가 사라집니다. 안에 있던 연락처는 남습니다.
+category_exists	이 이름의 카테고리가 이미 있습니다.

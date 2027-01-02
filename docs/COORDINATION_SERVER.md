@@ -299,7 +299,7 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 
 "Session" in the table means the header `Authorization: Bearer <token>`. A device gets the token by signing `ghalbol:session:v1\n<nonce_hex>\n<identity_wire>` with its identity key. It lasts one hour. The server stores no sessions: the token carries the identity, the expiry and an HMAC with a key that is new at every server start ([`session.rs`](../ghalbol_coord/src/session.rs)). After a restart apps get **401** once and sign in again. `GHALBOL_COORD_REQUIRE_SESSION=0` also accepts requests without a token, for apps from before sessions. The app works with servers from before sessions too ([`coord.rs`](../ghalbol_core/src/coord.rs)).
 
-The server log and the nginx log do not name identities or addresses of users.
+The server log does not name identities or addresses of users. For a bridged call it holds the random bridge id, the time and the length. nginx keeps no access log; its error log can name the IP address of a connection that failed, for example in the TLS handshake. Neither log has a fixed date of deletion.
 
 ### Identity wire
 

@@ -484,6 +484,11 @@ first_start_note	Getting the app ready. This is only needed after installing or 
 # ——— A newer version of the Linux package ———
 update_ready	A new version is ready: {version}
 update_there	A new version is ready
+update_now	Update
+update_restart	Restart
+update_after_call	The update is installed after the call.
+update_failed	The update did not work.
+update_by_itself	Download new versions automatically
 
 # ——— Call without a microphone ———
 call_not_heard	The other person can't hear you. Tap to allow the microphone.
@@ -562,3 +567,8 @@ write_log_about	It shows what the app did lately. It holds no messages, names, k
 write_show	See what is sent
 write_sent	Thank you. It has reached us.
 write_waits	Thank you. It goes out as soon as you are online.
+categories	Categories
+categories_body	Sort your contacts as you like. A contact can be in several categories. Only you can see this.
+new_category	New category
+category_remove_body	The category goes away. Its contacts stay.
+category_exists	You already have a category with this name.

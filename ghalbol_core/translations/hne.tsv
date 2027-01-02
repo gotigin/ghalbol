@@ -461,6 +461,11 @@ first_start_note	ऐप तियार होवत हे। ए ह सिर
 # ——— A newer version of the Linux package ———
 update_ready	नवा संस्करण तियार हे: {version}
 update_there	नवा संस्करण तियार हे
+update_now	अपडेट करव
+update_restart	फेर चालू करव
+update_after_call	कॉल के बाद अपडेट इंस्टॉल होही।
+update_failed	अपडेट नइ हो पाइस।
+update_by_itself	नवा संस्करण अपन आप डाउनलोड करव
 
 # ——— Call without a microphone ———
 call_not_heard	दूसर मनखे तुंहर बात नइ सुन सकय। माइक के अनुमति देय बर दबावव।
@@ -537,3 +542,8 @@ write_log_about	ए देखाथे कि ऐप हाल म का कर
 write_show	देखव का भेजे जाही
 write_sent	धन्यवाद। हमन ला मिल गे।
 write_waits	धन्यवाद। तुमन ऑनलाइन होतेच भेजे जाही।
+categories	श्रेणी मन
+categories_body	अपन संपर्क मन ला जइसे चाहव वइसे सजावव। एक संपर्क कई श्रेणी म हो सकथे। एला सिरिफ तुमन देख सकथव।
+new_category	नवा श्रेणी
+category_remove_body	श्रेणी हट जाही। ओकर संपर्क मन रइही।
+category_exists	ए नाव के श्रेणी तुंहर करा पहिली ले हे।

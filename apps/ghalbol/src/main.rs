@@ -29,6 +29,7 @@ mod app_camera;
 mod app_chat;
 mod app_chat_list;
 mod app_key_file;
+mod app_categories;
 mod app_contacts_file;
 mod app_copies;
 mod app_contact;
@@ -66,9 +67,11 @@ use std::collections::HashMap;
 use makepad_widgets::*;
 
 use ghalbol_core::host::{self, MissingPermissions, UnlockedSession};
+use ghalbol_core::self_update::Stage;
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
 use list_parts::Lists;
+use app_categories::Categories;
 use app_contacts_file::ContactsFile;
 use app_voice_note::VoiceNotes;
 use app_live::LiveChat;
@@ -134,9 +137,15 @@ mod start {
 
 #[cfg(not(target_os = "android"))]
 fn main() {
+    // An update asks a new copy this before it lets it take the place of the old one.
+    if std::env::args().nth(1).as_deref() == Some("--version") {
+        println!("GhalBol {}", app_help::VERSION);
+        return;
+    }
     load_env_once();
     // The copy that runs already has come to the front and has the link.
     if host::is_first_copy(&host::default_app_namespace(), link_argument().as_deref()) {
+        ghalbol_core::self_update::finish_at_start(app_help::VERSION);
         start::MAKEPAD();
     }
 }
@@ -349,6 +358,15 @@ pub struct App {
     /// A newer version of the app that can be had now.
     #[rust]
     newer: Option<ghalbol_core::update_check::Newer>,
+    /// How far it is, as shown.
+    #[rust]
+    update_stage: Stage,
+    /// The person tapped "Restart", which waits for the end of a call.
+    #[rust]
+    update_wanted: bool,
+    /// The new version was started already, or could not be.
+    #[rust]
+    update_left: bool,
     /// Android's question about notices is open.
     #[rust]
     asking_notices: bool,
@@ -448,6 +466,8 @@ pub struct App {
     roster_ver: u64,
     #[rust]
     roster_query: String,
+    #[rust]
+    categories: Categories,
     #[rust]
     filter: ListFilter,
     /// The chosen filter as last brought into sight: it, the width of the strip, its own width.
@@ -656,6 +676,11 @@ impl AppMain for App {
                     answered: ""
                     answered_gen: 0
                     your_turn: "0"
+                    // The person's own categories above the chats and above the contacts, and the tapped one.
+                    chat_categories: []
+                    contact_categories: []
+                    category: ""
+                    category_gen: 0
                     t_no_reply: ""
                     // "Show only this chat".
                     read_only: ""
@@ -726,6 +751,7 @@ impl App {
             }
             self.show_sheet_button(cx, self.keyboard_free);
             self.contact_rows = None;
+            self.forget_category_chips(cx);
             self.roster_ver = u64::MAX;
             self.refresh_roster(cx);
         }
@@ -811,6 +837,7 @@ impl App {
             // one by itself when Android reports the screen's edges, Android 8 has no such report.
             Event::Startup => {
                 self.first_frames = 4;
+                crate::bg_jobs::follow_update();
                 let _ = cx.new_next_frame();
                 // A fresh start brings no `Resume`.
                 #[cfg(target_os = "android")]
@@ -1006,6 +1033,7 @@ impl App {
         self.sync_person(cx);
         self.sync_file_to_send(cx);
         self.sync_no_reply(cx);
+        self.sync_category_chip(cx);
         self.sync_play(cx);
         self.sync_language(cx);
         self.sync_ask_password(cx);

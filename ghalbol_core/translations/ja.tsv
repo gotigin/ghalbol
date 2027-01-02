@@ -483,6 +483,11 @@ first_start_note	アプリを準備しています。これが必要なのは、
 # ——— A newer version of the Linux package ———
 update_ready	新しいバージョンがあります: {version}
 update_there	新しいバージョンがあります
+update_now	更新
+update_restart	再起動
+update_after_call	更新は通話が終わってからインストールされます。
+update_failed	更新できませんでした。
+update_by_itself	新しいバージョンを自動でダウンロード
 
 # ——— Call without a microphone ———
 call_not_heard	相手にあなたの声が聞こえていません。タップしてマイクを許可してください。
@@ -559,3 +564,8 @@ write_log_about	アプリの最近の動作を示します。メッセージ、�
 write_show	送信内容を見る
 write_sent	ありがとうございます。届きました。
 write_waits	ありがとうございます。オンラインになり次第送信されます。
+categories	カテゴリ
+categories_body	連絡先を自由に整理できます。1つの連絡先を複数のカテゴリに入れられます。これはあなただけに見えます。
+new_category	新しいカテゴリ
+category_remove_body	カテゴリは削除されます。中の連絡先は残ります。
+category_exists	この名前のカテゴリはすでにあります。

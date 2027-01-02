@@ -483,6 +483,11 @@ first_start_note	Ana shirya manhajar. Ana bukatar wannan ne kawai bayan shigarwa
 # ——— A newer version of the Linux package ———
 update_ready	Sabon siga ya shirya: {version}
 update_there	Sabon siga ya shirya
+update_now	Sabunta
+update_restart	Sake farawa
+update_after_call	Za a shigar da sabuntawar bayan kiran.
+update_failed	Sabuntawar ba ta yi aiki ba.
+update_by_itself	Sauke sababbin sigogi da kansu
 
 # ——— Call without a microphone ———
 call_not_heard	Ɗayan mutumin ba ya jin ka. Taɓa don ba da izinin makirufo.
@@ -559,3 +564,8 @@ write_log_about	Yana nuna abin da manhajar ta yi kwanan nan. Babu saƙonni, suna
 write_show	Duba abin da za a aika
 write_sent	Mun gode. Ya iso gare mu.
 write_waits	Mun gode. Za a aika da zarar ka shiga yanar gizo.
+categories	Rukunoni
+categories_body	Tsara lambobin sadarwarka yadda kake so. Lamba ɗaya za ta iya kasancewa cikin rukunoni da yawa. Kai kaɗai kake ganin wannan.
+new_category	Sabon rukuni
+category_remove_body	Rukunin zai ɓace. Lambobin da ke cikinsa za su kasance.
+category_exists	Kana da rukuni mai wannan suna tun da.

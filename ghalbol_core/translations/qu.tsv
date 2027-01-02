@@ -483,6 +483,11 @@ first_start_note	Ruwana wakichikuchkan. Kayqa churasqa utaq musuqchasqa qhepalla
 # ——— A newer version of the Linux package ———
 update_ready	Musuq versionmi listo: {version}
 update_there	Musuq versionmi listo
+update_now	Musuqyachiy
+update_restart	Musuqmanta qallariy
+update_after_call	Musuqyachiyqa waqyay tukukuptinmi churakunqa.
+update_failed	Manam musuqyachiyta atikurqachu.
+update_by_itself	Musuq versionkunata kikinmanta uraykachiy
 
 # ——— Call without a microphone ———
 call_not_heard	Huk runaqa manam uyarisunkichu. Micrófonota saqinaykipaq ñitiy.
@@ -559,3 +564,8 @@ write_log_about	App qayna p'unchawkuna ima ruwasqanta rikuchin. Manam willakuyku
 write_show	Ima apachikusqanta qhaway
 write_sent	Añay. Ñuqaykuman chayamun.
 write_waits	Añay. Internetpi kaptiykim apachikunqa.
+categories	T'aqakuna
+categories_body	Kontaktoykikunata munasqaykiman hina allichay. Huk kontaktoqa achka t'aqakunapi kanman. Qamlla kayta rikunki.
+new_category	Musuq t'aqa
+category_remove_body	T'aqaqa chinkanqa. Kontaktonkunaqa qhipanqa.
+category_exists	Kay sutiyuq t'aqayki kanñam.

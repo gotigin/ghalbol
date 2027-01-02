@@ -461,6 +461,11 @@ first_start_note	Rakendust valmistatakse ette. See on vajalik ainult pärast pai
 # ——— A newer version of the Linux package ———
 update_ready	Uus versioon on valmis: {version}
 update_there	Uus versioon on valmis
+update_now	Uuenda
+update_restart	Taaskäivita
+update_after_call	Uuendus paigaldatakse pärast kõnet.
+update_failed	Uuendamine ei õnnestunud.
+update_by_itself	Laadi uued versioonid alla automaatselt
 
 # ——— Call without a microphone ———
 call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.
@@ -537,3 +542,8 @@ write_log_about	See näitab, mida rakendus viimati tegi. Selles pole sõnumeid, 
 write_show	Vaadake, mis saadetakse
 write_sent	Aitäh. See jõudis meieni.
 write_waits	Aitäh. See saadetakse kohe, kui olete võrgus.
+categories	Kategooriad
+categories_body	Korrasta kontakte nii, nagu soovid. Kontakt võib olla mitmes kategoorias. Seda näed ainult sina.
+new_category	Uus kategooria
+category_remove_body	Kategooria kaob. Selle kontaktid jäävad alles.
+category_exists	Sul on juba sellise nimega kategooria.

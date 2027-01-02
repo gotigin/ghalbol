@@ -483,6 +483,11 @@ first_start_note	एप तयार हुँदै छ। यो इन्स�
 # ——— A newer version of the Linux package ———
 update_ready	नयाँ संस्करण तयार छ: {version}
 update_there	नयाँ संस्करण तयार छ
+update_now	अपडेट गर्नुहोस्
+update_restart	फेरि सुरु गर्नुहोस्
+update_after_call	कलपछि अपडेट इन्स्टल हुनेछ।
+update_failed	अपडेट हुन सकेन।
+update_by_itself	नयाँ संस्करण आफैँ डाउनलोड गर्नुहोस्
 
 # ——— Call without a microphone ———
 call_not_heard	अर्को व्यक्तिले तपाईंलाई सुन्न सक्दैन। माइक्रोफोनलाई अनुमति दिन थिच्नुहोस्।
@@ -559,3 +564,8 @@ write_log_about	यसले एपले हालै के गर्‍यो
 write_show	के पठाइन्छ हेर्नुहोस्
 write_sent	धन्यवाद। हामीले पायौं।
 write_waits	धन्यवाद। तपाईं अनलाइन हुनेबित्तिकै पठाइनेछ।
+categories	वर्गहरू
+categories_body	आफ्ना सम्पर्कहरू चाहेजस्तो मिलाउनुहोस्। एउटा सम्पर्क धेरै वर्गमा हुन सक्छ। यो तपाईंले मात्र देख्नुहुन्छ।
+new_category	नयाँ वर्ग
+category_remove_body	वर्ग हट्नेछ। त्यसका सम्पर्कहरू रहन्छन्।
+category_exists	यो नामको वर्ग तपाईंसँग पहिले नै छ।

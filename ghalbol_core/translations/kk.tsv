@@ -483,6 +483,11 @@ first_start_note	Қолданба дайындалып жатыр. Бұл тек
 # ——— A newer version of the Linux package ———
 update_ready	Жаңа нұсқа дайын: {version}
 update_there	Жаңа нұсқа дайын
+update_now	Жаңарту
+update_restart	Қайта іске қосу
+update_after_call	Жаңарту қоңыраудан кейін орнатылады.
+update_failed	Жаңарту сәтсіз аяқталды.
+update_by_itself	Жаңа нұсқаларды автоматты түрде жүктеп алу
 
 # ——— Call without a microphone ———
 call_not_heard	Екінші адам сізді естімейді. Микрофонға рұқсат беру үшін түртіңіз.
@@ -559,3 +564,8 @@ write_log_about	Қолданбаның соңғы кезде не істеген
 write_show	Не жіберілетінін көру
 write_sent	Рақмет. Бізге жетті.
 write_waits	Рақмет. Желіге қосылған бойда жіберіледі.
+categories	Санаттар
+categories_body	Контактілерді қалағаныңызша реттеңіз. Бір контакт бірнеше санатта бола алады. Мұны тек сіз көресіз.
+new_category	Жаңа санат
+category_remove_body	Санат жойылады. Ондағы контактілер қалады.
+category_exists	Мұндай атауы бар санатыңыз бұрыннан бар.

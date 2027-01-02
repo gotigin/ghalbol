@@ -461,6 +461,11 @@ first_start_note	Die App wird vorbereitet. Das ist nur nach dem Installieren ode
 # ——— A newer version of the Linux package ———
 update_ready	Eine neue Version ist bereit: {version}
 update_there	Eine neue Version ist bereit
+update_now	Aktualisieren
+update_restart	Neu starten
+update_after_call	Das Update wird nach dem Anruf installiert.
+update_failed	Das Update hat nicht geklappt.
+update_by_itself	Neue Versionen automatisch herunterladen
 
 # ——— Call without a microphone ———
 call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erlauben.
@@ -537,3 +542,8 @@ write_log_about	Es zeigt, was die App zuletzt getan hat. Es enthält keine Nachr
 write_show	Ansehen, was gesendet wird
 write_sent	Danke. Es ist bei uns angekommen.
 write_waits	Danke. Es wird gesendet, sobald Sie online sind.
+categories	Kategorien
+categories_body	Ordnen Sie Ihre Kontakte, wie Sie möchten. Ein Kontakt kann in mehreren Kategorien sein. Nur Sie sehen das.
+new_category	Neue Kategorie
+category_remove_body	Die Kategorie verschwindet. Ihre Kontakte bleiben.
+category_exists	Sie haben schon eine Kategorie mit diesem Namen.

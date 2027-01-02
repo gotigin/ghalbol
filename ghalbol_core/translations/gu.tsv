@@ -461,6 +461,11 @@ first_start_note	ઍપ તૈયાર થઈ રહી છે. આની જ�
 # ——— A newer version of the Linux package ———
 update_ready	નવું વર્ઝન તૈયાર છે: {version}
 update_there	નવું વર્ઝન તૈયાર છે
+update_now	અપડેટ કરો
+update_restart	ફરી શરૂ કરો
+update_after_call	કૉલ પછી અપડેટ ઇન્સ્ટોલ થશે.
+update_failed	અપડેટ થઈ શક્યું નહીં.
+update_by_itself	નવાં વર્ઝન આપમેળે ડાઉનલોડ કરો
 
 # ——— Call without a microphone ———
 call_not_heard	સામેની વ્યક્તિ તમને સાંભળી શકતી નથી. માઇક્રોફોનની મંજૂરી આપવા ટૅપ કરો.
@@ -537,3 +542,8 @@ write_log_about	ઍપે તાજેતરમાં શું કર્યુ�
 write_show	શું મોકલાશે તે જુઓ
 write_sent	આભાર. અમને મળી ગયું.
 write_waits	આભાર. તમે ઑનલાઇન થશો એટલે મોકલાશે.
+categories	શ્રેણીઓ
+categories_body	તમારા સંપર્કોને તમારી ઇચ્છા મુજબ ગોઠવો. એક સંપર્ક ઘણી શ્રેણીઓમાં હોઈ શકે છે. આ ફક્ત તમે જ જોઈ શકો છો.
+new_category	નવી શ્રેણી
+category_remove_body	શ્રેણી દૂર થશે. તેના સંપર્કો રહેશે.
+category_exists	આ નામની શ્રેણી તમારી પાસે પહેલેથી છે.

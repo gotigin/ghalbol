@@ -483,6 +483,11 @@ first_start_note	يجري تجهيز التطبيق. هذا لازم فقط بع
 # ——— A newer version of the Linux package ———
 update_ready	يتوفر إصدار جديد: {version}
 update_there	يتوفر إصدار جديد
+update_now	تحديث
+update_restart	إعادة التشغيل
+update_after_call	سيُثبَّت التحديث بعد المكالمة.
+update_failed	لم ينجح التحديث.
+update_by_itself	تنزيل الإصدارات الجديدة تلقائيًا
 
 # ——— Call without a microphone ———
 call_not_heard	لا يستطيع الطرف الآخر سماعك. اضغط للسماح باستخدام الميكروفون.
@@ -559,3 +564,8 @@ write_log_about	يُظهر ما فعله التطبيق مؤخرًا. لا يح�
 write_show	اعرض ما سيُرسل
 write_sent	شكرًا لك. لقد وصلتنا رسالتك.
 write_waits	شكرًا لك. ستُرسل فور اتصالك بالإنترنت.
+categories	الفئات
+categories_body	رتّب جهات اتصالك كما تشاء. يمكن أن تكون جهة الاتصال في عدة فئات. أنت وحدك ترى ذلك.
+new_category	فئة جديدة
+category_remove_body	ستُزال الفئة، وتبقى جهات الاتصال التي فيها.
+category_exists	لديك فئة بهذا الاسم من قبل.

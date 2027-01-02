@@ -483,6 +483,11 @@ first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinye
 # ——— A newer version of the Linux package ———
 update_ready	Ụdị ọhụrụ adịla njikere: {version}
 update_there	Ụdị ọhụrụ adịla njikere
+update_now	Melite
+update_restart	Malitegharịa
+update_after_call	A ga-etinye mmelite ahụ ma oku gwụchaa.
+update_failed	Mmelite ahụ arụghị ọrụ.
+update_by_itself	Budata ụdị ọhụrụ na-akpaghị aka
 
 # ——— Call without a microphone ———
 call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.
@@ -559,3 +564,8 @@ write_log_about	Ọ na-egosi ihe ngwa ahụ mere n'oge na-adịbeghị anya. O n
 write_show	Lee ihe a na-eziga
 write_sent	Daalụ. O ruru anyị aka.
 write_waits	Daalụ. A ga-eziga ya ozugbo ị nọ n'ịntanetị.
+categories	Ụdị dị iche iche
+categories_body	Hazie kọntaktị gị otú ịchọrọ. Otu kọntaktị nwere ike ịdị n'ọtụtụ ụdị. Naanị gị na-ahụ nke a.
+new_category	Ụdị ọhụrụ
+category_remove_body	Ụdị a ga-apụ. Kọntaktị ndị dị n'ime ya ga-anọgide.
+category_exists	Ị nweelarị ụdị nwere aha a.

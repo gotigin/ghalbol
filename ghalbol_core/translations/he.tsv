@@ -483,6 +483,11 @@ first_start_note	האפליקציה מתכוננת. זה נדרש רק אחרי 
 # ——— A newer version of the Linux package ———
 update_ready	גרסה חדשה מוכנה: {version}
 update_there	גרסה חדשה מוכנה
+update_now	עדכון
+update_restart	הפעלה מחדש
+update_after_call	העדכון יותקן אחרי השיחה.
+update_failed	העדכון לא הצליח.
+update_by_itself	הורדת גרסאות חדשות באופן אוטומטי
 
 # ——— Call without a microphone ———
 call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי לאפשר את המיקרופון.
@@ -559,3 +564,8 @@ write_log_about	מראה מה האפליקציה עשתה לאחרונה. אין
 write_show	הצגת מה שנשלח
 write_sent	תודה. זה הגיע אלינו.
 write_waits	תודה. זה יישלח ברגע שתהיו מחוברים.
+categories	קטגוריות
+categories_body	אפשר לסדר את אנשי הקשר כרצונך. איש קשר יכול להיות בכמה קטגוריות. רק לך זה מוצג.
+new_category	קטגוריה חדשה
+category_remove_body	הקטגוריה תיעלם. אנשי הקשר שבה יישארו.
+category_exists	כבר יש לך קטגוריה בשם הזה.

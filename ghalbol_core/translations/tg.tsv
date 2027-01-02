@@ -461,6 +461,11 @@ first_start_note	Барнома омода мешавад. Ин танҳо па�
 # ——— A newer version of the Linux package ———
 update_ready	Версияи нав омода аст: {version}
 update_there	Версияи нав омода аст
+update_now	Навсозӣ
+update_restart	Аз нав оғоз кардан
+update_after_call	Навсозӣ пас аз занг насб мешавад.
+update_failed	Навсозӣ нашуд.
+update_by_itself	Версияҳои навро худкор боргирӣ кардан
 
 # ——— Call without a microphone ———
 call_not_heard	Шахси дигар шуморо намешунавад. Барои иҷозат додани микрофон ламс кунед.
@@ -537,3 +542,8 @@ write_log_about	Нишон медиҳад, ки барнома вақтҳои о
 write_show	Дидани он чи фиристода мешавад
 write_sent	Ташаккур. Ба мо расид.
 write_waits	Ташаккур. Ҳамин ки онлайн шавед, фиристода мешавад.
+categories	Гурӯҳбандӣ
+categories_body	Тамосҳоро тавре ки мехоҳед, ба тартиб оред. Як тамос метавонад дар якчанд гурӯҳбандӣ бошад. Инро танҳо шумо мебинед.
+new_category	Гурӯҳбандии нав
+category_remove_body	Гурӯҳбандӣ нест мешавад. Тамосҳои он мемонанд.
+category_exists	Шумо аллакай гурӯҳбандӣ бо ин ном доред.

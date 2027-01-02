@@ -461,6 +461,11 @@ first_start_note	ऐप तैयार होआ दा ऐ। एह् सि
 # ——— A newer version of the Linux package ———
 update_ready	नमां वर्जन त्यार ऐ: {version}
 update_there	नमां वर्जन त्यार ऐ
+update_now	अपडेट करो
+update_restart	परतियै चालू करो
+update_after_call	कॉल दे बाद अपडेट लग्गी जाग।
+update_failed	अपडेट नेईं होई सकेआ।
+update_by_itself	नमें वर्जन अपने आप डाउनलोड करो
 
 # ——— Call without a microphone ———
 call_not_heard	दूआ माह्नू तुंदी गल्ल नेईं सुनी सकदा। माइक्रोफोन दी इजाजत देने आस्तै दबाओ।
@@ -537,3 +542,8 @@ write_log_about	एह् दसदा ऐ जे ऐप ने हाल च �
 write_show	दिक्खो केह् भेजेआ जाह्ग
 write_sent	धन्नवाद। असेंगी मिली गेआ।
 write_waits	धन्नवाद। तुंदे ऑनलाइन होंदे गै भेजेआ जाह्ग।
+categories	श्रेणियां
+categories_body	अपने संपर्कें गी अपनी मर्जी कन्नै सजाओ। इक संपर्क केईं श्रेणियें च होई सकदा ऐ। एह् सिर्फ तुस दिक्खी सकदे ओ।
+new_category	नमीं श्रेणी
+category_remove_body	श्रेणी हटी जाह्ग। उसदे संपर्क बने रौह्ङन।
+category_exists	इस नां दी श्रेणी तुंदे कोल पैह्लें थमां ऐ।

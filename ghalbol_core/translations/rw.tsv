@@ -483,6 +483,11 @@ first_start_note	Porogaramu iri gutegurwa. Ibi bikenerwa gusa nyuma yo kuyishyir
 # ——— A newer version of the Linux package ———
 update_ready	Verisiyo nshya iriteguye: {version}
 update_there	Verisiyo nshya iriteguye
+update_now	Vugurura
+update_restart	Ongera utangize
+update_after_call	Ivugurura rizashyirwamo nyuma yo guhamagara.
+update_failed	Ivugurura ntiryakunze.
+update_by_itself	Kurura verisiyo nshya mu buryo bwikora
 
 # ——— Call without a microphone ———
 call_not_heard	Undi muntu ntakumva. Kanda kugira ngo wemere mikoro.
@@ -559,3 +564,8 @@ write_log_about	Yerekana ibyo porogaramu iherutse gukora. Nta butumwa, amazina, 
 write_show	Reba ibyoherezwa
 write_sent	Murakoze. Byatugezeho.
 write_waits	Murakoze. Bizoherezwa ukimara kujya kuri interineti.
+categories	Ibyiciro
+categories_body	Tondeka abo muvugana uko ubishaka. Umuntu umwe ashobora kuba mu byiciro byinshi. Ni wowe wenyine ubibona.
+new_category	Icyiciro gishya
+category_remove_body	Icyiciro kizavaho. Abo muvugana bakirimo bazagumaho.
+category_exists	Usanzwe ufite icyiciro gifite iri zina.

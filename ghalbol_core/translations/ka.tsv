@@ -483,6 +483,11 @@ first_start_note	აპი მზადდება. ეს საჭირო�
 # ——— A newer version of the Linux package ———
 update_ready	ახალი ვერსია მზადაა: {version}
 update_there	ახალი ვერსია მზადაა
+update_now	განახლება
+update_restart	თავიდან გაშვება
+update_after_call	განახლება ზარის შემდეგ დაინსტალირდება.
+update_failed	განახლება ვერ მოხერხდა.
+update_by_itself	ახალი ვერსიების ავტომატურად ჩამოტვირთვა
 
 # ——— Call without a microphone ———
 call_not_heard	მეორე ადამიანს თქვენი არ ესმის. შეეხეთ მიკროფონის დასაშვებად.
@@ -559,3 +564,8 @@ write_log_about	აჩვენებს, რას აკეთებდა ა
 write_show	ნახეთ, რა იგზავნება
 write_sent	გმადლობთ. მივიღეთ.
 write_waits	გმადლობთ. გაიგზავნება, როგორც კი ონლაინ იქნებით.
+categories	კატეგორიები
+categories_body	დაალაგეთ კონტაქტები ისე, როგორც გსურთ. კონტაქტი შეიძლება რამდენიმე კატეგორიაში იყოს. ამას მხოლოდ თქვენ ხედავთ.
+new_category	ახალი კატეგორია
+category_remove_body	კატეგორია გაქრება. მისი კონტაქტები დარჩება.
+category_exists	ამ სახელის კატეგორია უკვე გაქვთ.

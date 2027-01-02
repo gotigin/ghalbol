@@ -483,6 +483,11 @@ first_start_note	ऐप त्यार हुय रैयो है। ओ स
 # ——— A newer version of the Linux package ———
 update_ready	नुवो वर्जन त्यार है: {version}
 update_there	नुवो वर्जन त्यार है
+update_now	अपडेट करो
+update_restart	पाछो चालू करो
+update_after_call	कॉल रै पछै अपडेट इंस्टॉल हुसी।
+update_failed	अपडेट कोनी हुयो।
+update_by_itself	नुवा वर्जन आपोआप डाउनलोड करो
 
 # ——— Call without a microphone ———
 call_not_heard	दूजो मिनख थांनै कोनी सुण सकै। माइक री इजाजत देवण सारू दबाओ।
@@ -559,3 +564,8 @@ write_log_about	ओ दिखावै कै ऐप हाल में का�
 write_show	देखो कांई भेज्यो जासी
 write_sent	धन्यवाद। म्हानै मिलग्यो।
 write_waits	धन्यवाद। थे ऑनलाइन हुवतां ई भेज दियो जासी।
+categories	श्रेणियां
+categories_body	आपरै संपर्कां नै मरजी मुजब सजाओ। एक संपर्क घणी श्रेणियां में हो सकै है। ओ सिरफ थे ई देख सको हो।
+new_category	नवी श्रेणी
+category_remove_body	श्रेणी हट जावैला। उणरा संपर्क रैवैला।
+category_exists	इण नांव री श्रेणी थांरै कनै पैली सूं है।

@@ -461,6 +461,11 @@ first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir up
 # ——— A newer version of the Linux package ———
 update_ready	Ný útgáfa er tilbúin: {version}
 update_there	Ný útgáfa er tilbúin
+update_now	Uppfæra
+update_restart	Endurræsa
+update_after_call	Uppfærslan verður sett upp eftir símtalið.
+update_failed	Uppfærslan tókst ekki.
+update_by_itself	Sækja nýjar útgáfur sjálfkrafa
 
 # ——— Call without a microphone ———
 call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðnemann.
@@ -537,3 +542,8 @@ write_log_about	Það sýnir hvað forritið gerði nýlega. Það inniheldur en
 write_show	Sjá hvað er sent
 write_sent	Takk. Þetta barst okkur.
 write_waits	Takk. Þetta verður sent um leið og þú ert á netinu.
+categories	Flokkar
+categories_body	Raðaðu tengiliðunum eins og þú vilt. Tengiliður getur verið í mörgum flokkum. Aðeins þú sérð þetta.
+new_category	Nýr flokkur
+category_remove_body	Flokkurinn hverfur. Tengiliðirnir í honum verða áfram.
+category_exists	Þú ert nú þegar með flokk með þessu nafni.

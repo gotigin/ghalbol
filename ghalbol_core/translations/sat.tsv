@@ -483,6 +483,11 @@ first_start_note	ᱮᱯ ᱥᱟᱯᱲᱟᱣᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫ�
 # ——— A newer version of the Linux package ———
 update_ready	ᱱᱟᱶᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱥᱟᱯᱲᱟᱣ ᱟᱠᱟᱱᱟ: {version}
 update_there	ᱱᱟᱶᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱥᱟᱯᱲᱟᱣ ᱟᱠᱟᱱᱟ
+update_now	ᱟᱯᱰᱮᱴ ᱢᱮ
+update_restart	ᱟᱨᱦᱚᱸ ᱮᱦᱚᱵ ᱢᱮ
+update_after_call	ᱠᱚᱞ ᱛᱟᱭᱚᱢ ᱟᱯᱰᱮᱴ ᱤᱱᱥᱴᱚᱞ ᱦᱩᱭᱩᱜᱼᱟ᱾
+update_failed	ᱟᱯᱰᱮᱴ ᱵᱟᱝ ᱦᱩᱭ ᱞᱮᱱᱟ᱾
+update_by_itself	ᱱᱟᱶᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱟᱡ ᱛᱮᱜᱮ ᱰᱟᱣᱩᱱᱞᱚᱰ ᱢᱮ
 
 # ——— Call without a microphone ———
 call_not_heard	ᱮᱴᱟᱜ ᱦᱚᱲ ᱟᱢᱟᱜ ᱟᱲᱟᱝ ᱵᱟᱭ ᱟᱧᱡᱚᱢ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾ ᱢᱟᱭᱤᱠ ᱮᱢ ᱪᱷᱟᱹᱲ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾
@@ -559,3 +564,8 @@ write_log_about	ᱱᱚᱶᱟ ᱩᱫᱩᱜᱼᱟ ᱮᱯ ᱱᱤᱛᱚᱜ ᱪᱮᱫ
 write_show	ᱪᱮᱫ ᱠᱩᱞᱚᱜᱼᱟ ᱧᱮᱞ ᱢᱮ
 write_sent	ᱥᱟᱨᱦᱟᱣ᱾ ᱟᱞᱮ ᱞᱮ ᱧᱟᱢ ᱠᱮᱫᱟ᱾
 write_waits	ᱥᱟᱨᱦᱟᱣ᱾ ᱟᱢ ᱚᱱᱞᱟᱭᱤᱱ ᱦᱩᱭᱩᱜ ᱥᱟᱶᱛᱮ ᱱᱚᱶᱟ ᱠᱩᱞᱚᱜᱼᱟ᱾
+categories	ᱛᱷᱚᱠ ᱠᱚ
+categories_body	ᱟᱢᱟᱜ ᱡᱚᱜᱟᱡᱚᱜ ᱠᱚ ᱟᱢᱟᱜ ᱢᱚᱱᱮ ᱞᱮᱠᱟ ᱥᱟᱡᱟᱣ ᱢᱮ᱾ ᱢᱤᱫ ᱡᱚᱜᱟᱡᱚᱜ ᱟᱹᱰᱤ ᱛᱷᱚᱠ ᱨᱮ ᱛᱟᱦᱮᱸ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ ᱱᱚᱶᱟ ᱟᱢ ᱮᱥᱠᱟᱨ ᱮᱢ ᱧᱮᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+new_category	ᱱᱟᱶᱟ ᱛᱷᱚᱠ
+category_remove_body	ᱛᱷᱚᱠ ᱫᱚ ᱚᱪᱚᱜᱚᱜᱼᱟ᱾ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱡᱚᱜᱟᱡᱚᱜ ᱠᱚ ᱛᱟᱦᱮᱸᱱᱟ᱾
+category_exists	ᱱᱚᱶᱟ ᱧᱩᱛᱩᱢ ᱛᱮ ᱛᱷᱚᱠ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱜᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾

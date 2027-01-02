@@ -483,6 +483,11 @@ first_start_note	एपखौ थियारि खालामगासिन�
 # ——— A newer version of the Linux package ———
 update_ready	गोदान भार्सन थियारि जाबाय: {version}
 update_there	गोदान भार्सन थियारि जाबाय
+update_now	आपडेट खालाम
+update_restart	फिन जागाय
+update_after_call	कलनि उनाव आपडेटखौ इनस्टल खालामनाय जागोन।
+update_failed	आपडेट जायाखिसै।
+update_by_itself	गोदान भार्सनखौ गावनो गाव डाउनल'ड खालाम
 
 # ——— Call without a microphone ———
 call_not_heard	गुबुन सुबुंआ नोंथांखौ खोनानो हाया। माइक्रफननि गनायथि होनो थाखाय नारसिन।
@@ -559,3 +564,8 @@ write_log_about	बेयो एपआ दासान मा खालामद
 write_show	मा दैथाय हरो नाय
 write_sent	साबायखर। जों मोनबाय।
 write_waits	साबायखर। नों अनलाइन जायोब्ला दैथाय हरगोन।
+categories	थाखोफोर
+categories_body	नोंथांनि कन्टेक्टफोरखौ गावनि गोसो बादियै साजाय। मोनसे कन्टेक्टआ गोबां थाखोआव थानो हायो। बेखौ नोंथाङल' नुनो हायो।
+new_category	गोदान थाखो
+category_remove_body	थाखोआ गोमारगोन। बेनि कन्टेक्टफोरा थागोन।
+category_exists	बे मुंनि थाखोआ नोंथांहा सिगांनिफ्राय दं।

@@ -461,6 +461,11 @@ first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála n
 # ——— A newer version of the Linux package ———
 update_ready	Tá leagan nua réidh: {version}
 update_there	Tá leagan nua réidh
+update_now	Nuashonraigh
+update_restart	Atosaigh
+update_after_call	Suiteálfar an nuashonrú tar éis an ghlao.
+update_failed	Níor éirigh leis an nuashonrú.
+update_by_itself	Íoslódáil leaganacha nua go huathoibríoch
 
 # ——— Call without a microphone ———
 call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a cheadú.
@@ -537,3 +542,8 @@ write_log_about	Taispeánann sé cad a rinne an aip le déanaí. Níl teachtaire
 write_show	Féach cad a sheoltar
 write_sent	Go raibh maith agat. Fuaireamar é.
 write_waits	Go raibh maith agat. Seolfar é chomh luath agus a bheidh tú ar líne.
+categories	Catagóirí
+categories_body	Eagraigh do theagmhálaithe mar is mian leat. Is féidir le teagmhálaí a bheith i roinnt catagóirí. Is tusa amháin a fheiceann é seo.
+new_category	Catagóir nua
+category_remove_body	Imíonn an chatagóir. Fanann na teagmhálaithe atá inti.
+category_exists	Tá catagóir leis an ainm seo agat cheana.

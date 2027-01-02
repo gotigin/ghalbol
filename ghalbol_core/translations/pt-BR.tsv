@@ -483,6 +483,11 @@ first_start_note	Preparando o aplicativo. Isso só é necessário depois de inst
 # ——— A newer version of the Linux package ———
 update_ready	Uma nova versão está pronta: {version}
 update_there	Uma nova versão está pronta
+update_now	Atualizar
+update_restart	Reiniciar
+update_after_call	A atualização será instalada depois da chamada.
+update_failed	A atualização não funcionou.
+update_by_itself	Baixar novas versões automaticamente
 
 # ——— Call without a microphone ———
 call_not_heard	A outra pessoa não ouve você. Toque para permitir o microfone.
@@ -559,3 +564,8 @@ write_log_about	Mostra o que o app fez recentemente. Não contém mensagens, nom
 write_show	Ver o que será enviado
 write_sent	Obrigado. Chegou até nós.
 write_waits	Obrigado. Será enviado assim que você estiver online.
+categories	Categorias
+categories_body	Organize seus contatos como quiser. Um contato pode estar em várias categorias. Só você vê isso.
+new_category	Nova categoria
+category_remove_body	A categoria desaparece. Os contatos dela ficam.
+category_exists	Você já tem uma categoria com esse nome.

@@ -483,6 +483,11 @@ first_start_note	Omanina ny fampiharana. Ilaina izany rehefa avy nametraka na na
 # ——— A newer version of the Linux package ———
 update_ready	Vonona ny kinova vaovao: {version}
 update_there	Vonona ny kinova vaovao
+update_now	Havaozy
+update_restart	Avereno alefa
+update_after_call	Hapetraka aorian'ny antso ny fanavaozana.
+update_failed	Tsy nety ny fanavaozana.
+update_by_itself	Alaina ho azy ny kinova vaovao
 
 # ——— Call without a microphone ———
 call_not_heard	Tsy mandre anao ilay olona iray. Tsindrio raha hamela ny mikrô.
@@ -559,3 +564,8 @@ write_log_about	Asehony izay nataon'ny app vao haingana. Tsy misy hafatra, anara
 write_show	Jereo izay alefa
 write_sent	Misaotra. Tonga aminay izany.
 write_waits	Misaotra. Halefa izany raha vao tafiditra an-tserasera ianao.
+categories	Sokajy
+categories_body	Alamino araka izay tianao ny mpifandray aminao. Mety ho ao anaty sokajy maromaro ny mpifandray iray. Ianao irery no mahita izany.
+new_category	Sokajy vaovao
+category_remove_body	Ho foana ny sokajy. Mijanona ny mpifandray tao anatiny.
+category_exists	Efa manana sokajy mitondra io anarana io ianao.

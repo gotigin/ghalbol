@@ -29,7 +29,11 @@ struct Strip {
 const SHOW_SIGN: &str = "\u{f06e}";
 const HIDE_SIGN: &str = "\u{f070}";
 
-const STRIPS: [Strip; 3] = [
+const STRIPS: [Strip; 4] = [
+    Strip {
+        path: &[ids!(hub_view), ids!(contacts_pane), ids!(contacts_filters)],
+        bar_band: 0.0,
+    },
     Strip {
         path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_filters)],
         bar_band: 0.0,
@@ -1529,6 +1533,7 @@ impl App {
         self.add_alias.clear();
         self.shared_name = None;
         self.contact_rows = None;
+        self.forget_category_chips(cx);
         self.lists = Default::default();
         self.contacts_file = Default::default();
         self.search.clear();
@@ -1618,6 +1623,8 @@ impl App {
         self.drafts_saved.clear();
         self.filter = Default::default();
         self.contact_rows = None;
+        self.categories.contacts = None;
+        self.forget_category_chips(cx);
         self.search.clear();
         self.forget_search();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
@@ -1706,7 +1713,7 @@ impl App {
             "join" | "key" | "password" | "invite" | "biometric" | crate::app_contacts_file::OPEN
         );
         let show_pk = matches!(page, "password" | crate::app_contacts_file::LOCK);
-        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::LOCK);
+        let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::LOCK | crate::app_categories::NAME);
         let [paste_secret, pk_secret, _] = secret_fields(page);
         let title_sync = title.clone();
         let body_sync = body.clone();
@@ -1740,9 +1747,11 @@ impl App {
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, show_paste);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, show_pk);
         self.ui.widget(cx, ids!(alias_row)).set_visible(cx, show_alias);
-        for id in [ids!(people_search_row), ids!(people_title)] {
-            self.ui.widget(cx, id).set_visible(cx, page == crate::app_forward::PAGE);
-        }
+        let list = page == crate::app_forward::PAGE || crate::app_categories::is_list(page);
+        self.ui.widget(cx, ids!(people_search_row)).set_visible(cx, list);
+        self.ui.widget(cx, ids!(people_title)).set_visible(cx, list);
+        self.show_list_field_hint(cx, page);
+        self.ui.widget(cx, ids!(category_box)).set_visible(cx, page == crate::app_categories::ONE);
         self.mask_page_fields(cx);
         if paste_secret {
             self.ui
@@ -1805,6 +1814,7 @@ impl App {
         for id in [
             ids!(hide_address_switch),
             ids!(call_voice_switch),
+            ids!(update_switch),
             ids!(contact_hide_address_switch),
             ids!(google_switch),
             ids!(file_switch),
@@ -1879,6 +1889,7 @@ impl App {
                 self.show_scan(cx, started);
             }
             "blocked" => self.show_blocked(cx),
+            page if crate::app_categories::is_page(page) => self.open_category_page(cx, page),
             "delivery" => {
                 // The number of waiting messages comes a moment later: `take_job_results`.
                 crate::bg_jobs::start_delivery_state(self.namespace.clone());

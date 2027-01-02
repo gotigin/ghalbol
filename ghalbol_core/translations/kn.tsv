@@ -461,6 +461,11 @@ first_start_note	ಆ್ಯಪ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. 
 # ——— A newer version of the Linux package ———
 update_ready	ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ: {version}
 update_there	ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ
+update_now	ಅಪ್‌ಡೇಟ್ ಮಾಡಿ
+update_restart	ಮರುಪ್ರಾರಂಭಿಸಿ
+update_after_call	ಕರೆಯ ನಂತರ ಅಪ್‌ಡೇಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತದೆ.
+update_failed	ಅಪ್‌ಡೇಟ್ ಆಗಲಿಲ್ಲ.
+update_by_itself	ಹೊಸ ಆವೃತ್ತಿಗಳನ್ನು ತಾನಾಗಿಯೇ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
 
 # ——— Call without a microphone ———
 call_not_heard	ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿಗೆ ನಿಮ್ಮ ಮಾತು ಕೇಳಿಸುತ್ತಿಲ್ಲ. ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.
@@ -537,3 +542,8 @@ write_log_about	ಆ್ಯಪ್ ಇತ್ತೀಚೆಗೆ ಏನು ಮಾಡ�
 write_show	ಏನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ ನೋಡಿ
 write_sent	ಧನ್ಯವಾದಗಳು. ನಮಗೆ ತಲುಪಿದೆ.
 write_waits	ಧನ್ಯವಾದಗಳು. ನೀವು ಆನ್‌ಲೈನ್ ಆದ ತಕ್ಷಣ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.
+categories	ವರ್ಗಗಳು
+categories_body	ನಿಮ್ಮ ಸಂಪರ್ಕಗಳನ್ನು ನಿಮಗೆ ಬೇಕಾದಂತೆ ಜೋಡಿಸಿ. ಒಂದು ಸಂಪರ್ಕ ಹಲವು ವರ್ಗಗಳಲ್ಲಿ ಇರಬಹುದು. ಇದನ್ನು ನೀವು ಮಾತ್ರ ನೋಡಬಹುದು.
+new_category	ಹೊಸ ವರ್ಗ
+category_remove_body	ವರ್ಗ ಹೋಗುತ್ತದೆ. ಅದರ ಸಂಪರ್ಕಗಳು ಉಳಿಯುತ್ತವೆ.
+category_exists	ಈ ಹೆಸರಿನ ವರ್ಗ ನಿಮ್ಮಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ.

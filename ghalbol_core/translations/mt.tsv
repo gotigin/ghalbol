@@ -483,6 +483,11 @@ first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjon
 # ——— A newer version of the Linux package ———
 update_ready	Hemm verżjoni ġdida lesta: {version}
 update_there	Hemm verżjoni ġdida lesta
+update_now	Aġġorna
+update_restart	Erġa' ibda
+update_after_call	L-aġġornament jiġi installat wara t-telefonata.
+update_failed	L-aġġornament ma ħadimx.
+update_by_itself	Niżżel verżjonijiet ġodda awtomatikament
 
 # ——— Call without a microphone ———
 call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.
@@ -559,3 +564,8 @@ write_log_about	Juri x'għamlet l-app dan l-aħħar. Ma fihx messaġġi, ismijie
 write_show	Ara x'jintbagħat
 write_sent	Grazzi. Wasalna.
 write_waits	Grazzi. Jintbagħat malli tkun online.
+categories	Kategoriji
+categories_body	Irranġa l-kuntatti tiegħek kif trid. Kuntatt jista' jkun f'diversi kategoriji. Inti biss tara dan.
+new_category	Kategorija ġdida
+category_remove_body	Il-kategorija tisparixxi. Il-kuntatti tagħha jibqgħu.
+category_exists	Diġà għandek kategorija b'dan l-isem.

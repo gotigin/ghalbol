@@ -46,6 +46,8 @@ impl App {
             (ids!(menu_remove_button), "remove_contact"),
             (ids!(menu_key_button), "public_key"),
             (ids!(menu_share_button), "share_contact"),
+            (ids!(menu_categories_button), "categories"),
+            (ids!(categories_button), "categories"),
             (ids!(mute_hours_button), "mute_hours"),
             (ids!(mute_week_button), "mute_week"),
             (ids!(mute_always_button), "mute_always"),
@@ -133,6 +135,7 @@ impl App {
             ids!(menu_rename_button),
             ids!(menu_remove_button),
             ids!(menu_share_button),
+            ids!(menu_categories_button),
             ids!(menu_hide_address),
             ids!(menu_old_button),
             ids!(menu_mute_button),
@@ -147,6 +150,7 @@ impl App {
             .set_visible(cx, contact.is_none());
         self.ui.widget(cx, ids!(menu_mute_times)).set_visible(cx, false);
         if let Some(c) = contact {
+            self.show_categories_in_menu(cx, &c);
             let mute = if c.muted { "unmute_messages" } else { "mute_messages" };
             self.ui.button(cx, ids!(menu_mute_button)).set_text(cx, &i18n::tr(mute));
             self.ui
@@ -161,11 +165,14 @@ impl App {
 
     /// The Contacts tab: how many there are, and everybody by name. A tap opens the chat.
     pub(crate) fn show_contacts(&mut self, cx: &mut Cx, roster: &[RosterEntry]) {
-        let rows: Vec<_> = people_of(roster.to_vec(), false)
+        let people = people_of(roster.to_vec(), false);
+        let title = with_count(&i18n::tr("contacts"), people.len());
+        let chosen = self.categories.contacts;
+        let rows: Vec<_> = people
             .into_iter()
+            .filter(|r| chosen.is_none_or(|id| r.categories.contains(&id)))
             .map(|r| (r.title, r.public_key_hex))
             .collect();
-        let title = with_count(&i18n::tr("contacts"), rows.len());
         let now = ([title, i18n::tr("none")], rows);
         if self.contact_rows.as_ref() == Some(&now) {
             return;
@@ -199,6 +206,7 @@ impl App {
         match self.page.as_str() {
             "blocked" => self.paint_blocked(cx),
             crate::app_forward::PAGE => self.paint_who_gets(cx),
+            page if crate::app_categories::is_list(page) => self.paint_category_page(cx),
             _ => {}
         }
     }
@@ -240,6 +248,8 @@ impl App {
             }
         } else if self.page == crate::app_forward::PAGE {
             self.toggle_who_gets(cx, &peer);
+        } else if crate::app_categories::is_list(&self.page) {
+            self.tap_category_row(cx, &peer);
         }
     }
 
@@ -285,7 +295,7 @@ impl App {
         self.name_focus_in -= 1;
         if self.name_focus_in > 0 {
             let _ = cx.new_next_frame();
-        } else if self.page == "rename" {
+        } else if self.page == "rename" || self.page == crate::app_categories::NAME {
             let field = self.ui.text_input(cx, ids!(alias_input));
             let end = Cursor { index: field.text().len(), prefer_next_row: false };
             field.set_cursor(cx, end, false);
@@ -345,6 +355,7 @@ mod tests {
             hide_address: false,
             your_turn: false,
             muted: false,
+            categories: Vec::new(),
         }
     }
 

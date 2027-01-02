@@ -461,6 +461,11 @@ first_start_note	ایپ چھِ تیار گژھان۔ یہِ چھُ صرف انس
 # ——— A newer version of the Linux package ———
 update_ready	نٔو ورژن چھُ تیار: {version}
 update_there	نٔو ورژن چھُ تیار
+update_now	اَپڈیٹ کٔرِو
+update_restart	دُبارٕ شروٗع کٔرِو
+update_after_call	کالہٕ پَتہٕ گژھہِ اَپڈیٹ اِنسٹال۔
+update_failed	اَپڈیٹ ہیوٚک نہٕ گٔژھِتھ۔
+update_by_itself	نٔوؠ ورژن پانَے ڈاؤن لوڈ کٔرِو
 
 # ——— Call without a microphone ———
 call_not_heard	دۄیِم نفر ہیٚکہِ نہٕ تُہنٛز آواز بوٗزِتھ۔ مائیکروفونس اجازت دِنہٕ خٲطرٕ دَبٲوِو۔
@@ -537,3 +542,8 @@ write_log_about	یہِ چھُ ہاوان زِ ایپن کیاہ کوٚر حال�
 write_show	وُچھِو کیاہ یِیہِ سوزنہٕ
 write_sent	شُکریہ۔ اَسہِ ووت۔
 write_waits	شُکریہ۔ تُہۍ آنلاین گژھنَے یِیہِ سوزنہٕ۔
+categories	زٲژ
+categories_body	پننؠ رابطہٕ تھٔوِو یِتھہٕ پٲٹھؠ تۄہہِ خۄش کرِ۔ اکھ رابطہٕ ہیکہِ واریاہن زٲژن منٛز ٲسِتھ۔ یہِ ہیکِو صرف تۄہؠ وُچھِتھ۔
+new_category	نٔو زٲژ
+category_remove_body	زٲژ گژھہِ ختم۔ تمیُک رابطہٕ روزن۔
+category_exists	یَتھ ناوس سٟتؠ چھے تۄہہِ گۄڈے زٲژ۔

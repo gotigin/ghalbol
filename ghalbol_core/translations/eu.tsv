@@ -483,6 +483,11 @@ first_start_note	Aplikazioa prestatzen ari da. Instalatu edo eguneratu ondoren b
 # ——— A newer version of the Linux package ———
 update_ready	Bertsio berri bat prest dago: {version}
 update_there	Bertsio berri bat prest dago
+update_now	Eguneratu
+update_restart	Berrabiarazi
+update_after_call	Eguneratzea deiaren ondoren instalatuko da.
+update_failed	Eguneratzeak ez du funtzionatu.
+update_by_itself	Deskargatu bertsio berriak automatikoki
 
 # ——— Call without a microphone ———
 call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.
@@ -559,3 +564,8 @@ write_log_about	Aplikazioak azkenaldian egin duena erakusten du. Ez du mezurik, 
 write_show	Ikusi zer bidaltzen den
 write_sent	Eskerrik asko. Iritsi zaigu.
 write_waits	Eskerrik asko. Konexioa duzun bezain laster bidaliko da.
+categories	Kategoriak
+categories_body	Antolatu kontaktuak nahi duzun bezala. Kontaktu bat hainbat kategoriatan egon daiteke. Zuk bakarrik ikusten duzu hau.
+new_category	Kategoria berria
+category_remove_body	Kategoria desagertuko da. Bertako kontaktuak geratzen dira.
+category_exists	Baduzu lehendik izen hau duen kategoria bat.

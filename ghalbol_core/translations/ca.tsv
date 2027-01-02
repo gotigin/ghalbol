@@ -461,6 +461,11 @@ first_start_note	S'està preparant l'aplicació. Això només cal després d'ins
 # ——— A newer version of the Linux package ———
 update_ready	Hi ha una versió nova a punt: {version}
 update_there	Hi ha una versió nova a punt
+update_now	Actualitza
+update_restart	Reinicia
+update_after_call	L'actualització s'instal·larà després de la trucada.
+update_failed	L'actualització no ha funcionat.
+update_by_itself	Baixa les versions noves automàticament
 
 # ——— Call without a microphone ———
 call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.
@@ -537,3 +542,8 @@ write_log_about	Mostra què ha fet l'aplicació últimament. No conté missatges
 write_show	Mira què s'envia
 write_sent	Gràcies. Ens ha arribat.
 write_waits	Gràcies. S'enviarà quan tinguis connexió.
+categories	Categories
+categories_body	Ordena els contactes com vulguis. Un contacte pot ser en diverses categories. Només tu ho veus.
+new_category	Categoria nova
+category_remove_body	La categoria desapareix. Els seus contactes es queden.
+category_exists	Ja tens una categoria amb aquest nom.

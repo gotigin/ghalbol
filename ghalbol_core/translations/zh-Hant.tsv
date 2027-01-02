@@ -483,6 +483,11 @@ first_start_note	正在準備應用程式。只有在安裝或更新後才需要
 # ——— A newer version of the Linux package ———
 update_ready	新版本已就緒：{version}
 update_there	新版本已就緒
+update_now	更新
+update_restart	重新啟動
+update_after_call	通話結束後會安裝更新。
+update_failed	更新失敗。
+update_by_itself	自動下載新版本
 
 # ——— Call without a microphone ———
 call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。
@@ -559,3 +564,8 @@ write_log_about	它顯示應用程式最近做了什麼。不含訊息、姓名�
 write_show	查看傳送的內容
 write_sent	謝謝。我們已收到。
 write_waits	謝謝。你一上線就會傳送。
+categories	分類
+categories_body	隨你喜好整理聯絡人。一位聯絡人可以屬於多個分類。只有你看得到。
+new_category	新分類
+category_remove_body	分類會消失，其中的聯絡人會保留。
+category_exists	你已經有同名的分類。

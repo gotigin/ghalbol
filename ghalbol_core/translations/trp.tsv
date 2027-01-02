@@ -461,6 +461,11 @@ first_start_note	এপ তিয়ার অংগই তংগো। আব �
 # ——— A newer version of the Linux package ———
 update_ready	কতাল ভার্সন তৈয়ার: {version}
 update_there	কতাল ভার্সন তৈয়ার
+update_now	আপডেট খালাইদি
+update_restart	তাকিসা চেংদি
+update_after_call	কল পাইখে আপডেট ইনস্টল আংনাই।
+update_failed	আপডেট আংলিয়া।
+update_by_itself	কতাল ভার্সন সাকসাক ডাউনলোড খালাইদি
 
 # ——— Call without a microphone ———
 call_not_heard	উব' বরকন' নিনি কক খনা মানয়া। মাইক্রোফোন ন অনুমতি রনা বাগই তিপদি।
@@ -537,3 +542,8 @@ write_log_about	অ্যাপ তাবুক তাম' খালাইখা
 write_show	তাম' রহরনাই নাইদি
 write_sent	হাম্বাই। চৗং মানখা।
 write_waits	হাম্বাই। নৗং অনলাইন অংখে রহরনাই।
+categories	বিভাগরগ
+categories_body	নিনি কনট্যাক্টরগ মুচুংমা বাই সাজকদি। কনট্যাক্ট কাইসা বিভাগ কবাংঅ তংমানু। অব' নুং ছে নুকমানু।
+new_category	বিভাগ কাতাল
+category_remove_body	বিভাগ কমানু। আবনি কনট্যাক্টরগ তংনাই।
+category_exists	অ মুংনি বিভাগ নিনি সকাংনি তংখা।

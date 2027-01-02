@@ -1,6 +1,6 @@
 # GhalBol — Privacy Policy
 
-**Last updated:** 31 December 2026
+**Last updated:** 2 January 2027
 
 | | |
 | --- | --- |
@@ -48,7 +48,7 @@ GhalBol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **deli
 The app keeps data **locally** under your control, including:
 
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
-- **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
+- **Contacts** — names, public keys, chat previews, unread counts, trust/block flags, and the categories you sort them into, encrypted on the device.
 - **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device**, encrypted, and in a copy only if you keep one (next section). They open with your app password. Text you wrote but did not send yet is kept the same way, on this device only, never in a copy. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
 - **Preferences** — such as your language and whether to hide your address.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory. It leaves the app **only if you choose** so, for example when you add it to what you write to us.
@@ -123,6 +123,8 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 **Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
 
+**Server logs:** Our servers keep no log of ordinary visits. If something fails, such as a secure connection, the web server can write down the time, the error and the IP address the connection came from. In rare cases such an entry can also hold the web address that was asked for, which can contain a public key. When a call goes through our bridge, the coordination server writes down a random number, the time and the length of the connection, without public keys, names or IP addresses. No log holds messages or what is said or shown in a call. These logs have no fixed date of deletion: old entries go as new ones come in, which can take months.
+
 **Nearest server:** Where we run more than one server for calls, versions of the app that support this measure how many milliseconds away each one is. When a call or a large file with one of your contacts goes through our servers, your app may tell the coordination server these times, so that the one nearest to both of you can be used. It does so only for contacts who may see your IP address, and not when you hide it. The server uses the times for that one connection and does not store them.
 
 **Who can ask:** Only a device that has signed in with its own identity can ask whether a given public key is online. There is no list of people who are online.
@@ -188,8 +190,9 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com`, or `cp.cloudflare.com` if that does not answer, when a GhalBol host failed | Whether general HTTPS works; not used for ads |
-| **Google Play** or the **Microsoft Store** (if the app came from there) | At most every four hours while you use the app: is there a newer version for you? | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
-| **ghalbol.com** (Linux package, and an Android app that Google Play did not install) | At most every four hours while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
+| **Google Play** or the **Microsoft Store** (if the app came from there) | At most once an hour while you use the app: is there a newer version for you? After you tap **Update**, the store gets and installs it | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
+| **ghalbol.com** (Linux package, and an Android app that Google Play did not install) | At most once an hour while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
+| **GitHub** (Linux package) | Downloads the newer version: after you tap **Update**, or by itself while **Download new versions automatically** is on in Settings | Your internet address and which file is fetched; nothing about you or your chats |
 | **Tor network** and the **Tor Project's** list of entrances (only while a network blocks our servers) | Another way to the **same** coord/delivery | The entrance sees your internet address and encrypted Tor traffic, not chat plaintext or where it goes |
 | **Cloudflare** or **Google** name service (only while a network blocks our servers) | The address of our servers, and whether connections that name them get through | Your internet address and the name of our servers |
 

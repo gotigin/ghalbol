@@ -461,6 +461,11 @@ first_start_note	Aplikasi sedang disiapkan. Ini hanya diperlukan setelah pemasan
 # ——— A newer version of the Linux package ———
 update_ready	Versi baru sudah siap: {version}
 update_there	Versi baru sudah siap
+update_now	Perbarui
+update_restart	Mulai ulang
+update_after_call	Pembaruan dipasang setelah panggilan.
+update_failed	Pembaruan tidak berhasil.
+update_by_itself	Unduh versi baru secara otomatis
 
 # ——— Call without a microphone ———
 call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.
@@ -537,3 +542,8 @@ write_log_about	Ini menunjukkan apa yang dilakukan aplikasi belakangan ini. Tida
 write_show	Lihat apa yang dikirim
 write_sent	Terima kasih. Sudah kami terima.
 write_waits	Terima kasih. Akan dikirim begitu Anda online.
+categories	Kategori
+categories_body	Atur kontak Anda sesuka Anda. Satu kontak bisa ada di beberapa kategori. Hanya Anda yang melihatnya.
+new_category	Kategori baru
+category_remove_body	Kategori ini akan hilang. Kontak di dalamnya tetap ada.
+category_exists	Anda sudah punya kategori dengan nama ini.

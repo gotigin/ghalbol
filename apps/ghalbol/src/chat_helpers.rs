@@ -743,6 +743,7 @@ pub(crate) mod bubble_tests {
             hide_address: false,
             your_turn: false,
             muted: false,
+            categories: Vec::new(),
         }
     }
 

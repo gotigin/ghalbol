@@ -483,6 +483,11 @@ first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii a
 # ——— A newer version of the Linux package ———
 update_ready	Je pripravená nová verzia: {version}
 update_there	Je pripravená nová verzia
+update_now	Aktualizovať
+update_restart	Reštartovať
+update_after_call	Aktualizácia sa nainštaluje po hovore.
+update_failed	Aktualizácia sa nepodarila.
+update_by_itself	Sťahovať nové verzie automaticky
 
 # ——— Call without a microphone ———
 call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.
@@ -559,3 +564,8 @@ write_log_about	Ukazuje, čo aplikácia nedávno robila. Neobsahuje správy, men
 write_show	Pozrieť, čo sa odošle
 write_sent	Ďakujeme. Dostali sme to.
 write_waits	Ďakujeme. Odošle sa, hneď ako budete online.
+categories	Kategórie
+categories_body	Usporiadajte si kontakty, ako chcete. Kontakt môže byť vo viacerých kategóriách. Vidíte to iba vy.
+new_category	Nová kategória
+category_remove_body	Kategória zmizne. Jej kontakty zostanú.
+category_exists	Kategóriu s týmto názvom už máte.

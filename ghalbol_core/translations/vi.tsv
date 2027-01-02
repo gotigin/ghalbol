@@ -483,6 +483,11 @@ first_start_note	Đang chuẩn bị ứng dụng. Việc này chỉ cần sau kh
 # ——— A newer version of the Linux package ———
 update_ready	Đã có phiên bản mới: {version}
 update_there	Đã có phiên bản mới
+update_now	Cập nhật
+update_restart	Khởi động lại
+update_after_call	Bản cập nhật sẽ được cài sau cuộc gọi.
+update_failed	Cập nhật không thành công.
+update_by_itself	Tự động tải phiên bản mới
 
 # ——— Call without a microphone ———
 call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép micrô.
@@ -559,3 +564,8 @@ write_log_about	Cho thấy ứng dụng đã làm gì gần đây. Không có ti
 write_show	Xem nội dung được gửi
 write_sent	Cảm ơn bạn. Chúng tôi đã nhận được.
 write_waits	Cảm ơn bạn. Sẽ được gửi ngay khi bạn trực tuyến.
+categories	Danh mục
+categories_body	Sắp xếp danh bạ theo ý bạn. Một liên hệ có thể nằm trong nhiều danh mục. Chỉ bạn nhìn thấy điều này.
+new_category	Danh mục mới
+category_remove_body	Danh mục sẽ mất đi. Các liên hệ trong đó vẫn còn.
+category_exists	Bạn đã có danh mục mang tên này.

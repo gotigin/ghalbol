@@ -461,6 +461,11 @@ first_start_note	ऍप तयार जाता. हें फकत इन्
 # ——— A newer version of the Linux package ———
 update_ready	नवी आवृत्ती तयार आसा: {version}
 update_there	नवी आवृत्ती तयार आसा
+update_now	अपडेट करात
+update_restart	परत सुरू करात
+update_after_call	कॉला उपरांत अपडेट इन्स्टॉल जातलें.
+update_failed	अपडेट जावंक शकलें ना.
+update_by_itself	नव्यो आवृत्त्यो आपसूक डाउनलोड करात
 
 # ——— Call without a microphone ———
 call_not_heard	दुसऱ्या मनशाक तुमचें आयकूंक येना. मायक्रोफोनाक परवानगी दिवपाक दाबात.
@@ -537,3 +542,8 @@ write_log_about	ॲपान हालींच कितें केलें 
 write_show	कितें धाडटले तें पळयात
 write_sent	देव बरें करूं. आमकां मेळ्ळें.
 write_waits	देव बरें करूं. तुमी ऑनलाइन जातकच तें धाडटले.
+categories	वर्ग
+categories_body	तुमचे संपर्क तुमकां जाय तशे मांडात. एक संपर्क जायत्या वर्गांनी आसूं येता. हें फकत तुमकांच दिसता.
+new_category	नवो वर्ग
+category_remove_body	वर्ग वतलो. ताचे संपर्क उरतले.
+category_exists	ह्या नांवाचो वर्ग तुमचेकडेन पयलींच आसा.

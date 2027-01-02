@@ -461,6 +461,11 @@ first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo
 # ——— A newer version of the Linux package ———
 update_ready	Paruošta nauja versija: {version}
 update_there	Paruošta nauja versija
+update_now	Atnaujinti
+update_restart	Paleisti iš naujo
+update_after_call	Naujinimas bus įdiegtas po skambučio.
+update_failed	Atnaujinti nepavyko.
+update_by_itself	Automatiškai atsisiųsti naujas versijas
 
 # ——— Call without a microphone ———
 call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.
@@ -537,3 +542,8 @@ write_log_about	Rodo, ką programėlė pastaruoju metu darė. Joje nėra žinuč
 write_show	Žiūrėti, kas siunčiama
 write_sent	Ačiū. Mes tai gavome.
 write_waits	Ačiū. Bus išsiųsta, kai tik prisijungsite.
+categories	Kategorijos
+categories_body	Tvarkykite kontaktus taip, kaip norite. Kontaktas gali būti keliose kategorijose. Tai matote tik jūs.
+new_category	Nauja kategorija
+category_remove_body	Kategorija dings. Jos kontaktai liks.
+category_exists	Jau turite kategoriją šiuo pavadinimu.

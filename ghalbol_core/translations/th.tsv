@@ -483,6 +483,11 @@ first_start_note	กำลัง​เตรียม​แอป จำเป�
 # ——— A newer version of the Linux package ———
 update_ready	เวอร์ชันใหม่พร้อมแล้ว: {version}
 update_there	เวอร์ชันใหม่พร้อมแล้ว
+update_now	อัปเดต
+update_restart	เริ่มใหม่
+update_after_call	จะติดตั้ง​อัปเดต​หลังวางสาย
+update_failed	อัปเดตไม่สำเร็จ
+update_by_itself	ดาวน์โหลด​เวอร์ชันใหม่​โดยอัตโนมัติ
 
 # ——— Call without a microphone ———
 call_not_heard	อีกฝ่าย​ไม่ได้ยิน​เสียง​คุณ แตะ​เพื่อ​อนุญาต​ไมโครโฟน
@@ -559,3 +564,8 @@ write_log_about	แสดงสิ่งที่แอปทำเมื่อ�
 write_show	ดูสิ่งที่จะส่ง
 write_sent	ขอบคุณ เราได้รับแล้ว
 write_waits	ขอบคุณ จะส่งทันทีที่คุณออนไลน์
+categories	หมวดหมู่
+categories_body	จัด​รายชื่อ​ติดต่อ​ได้​ตาม​ที่​คุณ​ต้องการ รายชื่อ​หนึ่ง​อยู่​ได้​หลาย​หมวดหมู่ มี​เพียง​คุณ​เท่านั้น​ที่​เห็น
+new_category	หมวดหมู่​ใหม่
+category_remove_body	หมวดหมู่​จะ​หายไป รายชื่อ​ติดต่อ​ใน​นั้น​ยัง​อยู่
+category_exists	คุณ​มี​หมวดหมู่​ชื่อ​นี้​อยู่​แล้ว

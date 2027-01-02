@@ -483,6 +483,11 @@ first_start_note	اپلیکېشن چمتو کېږي. دا یوازې له نصب
 # ——— A newer version of the Linux package ———
 update_ready	نوې نسخه چمتو ده: {version}
 update_there	نوې نسخه چمتو ده
+update_now	تازه کړئ
+update_restart	بیا پیل کړئ
+update_after_call	تازه کول به له زنګ وروسته نصب شي.
+update_failed	تازه کول ونه شول.
+update_by_itself	نوې نسخې په خپله ډاونلوډ کړئ
 
 # ——— Call without a microphone ———
 call_not_heard	بل کس ستاسو غږ نه اوري. د مایکروفون د اجازې لپاره یې کېکاږئ.
@@ -559,3 +564,8 @@ write_log_about	دا ښیي چې اپلیکیشن وروستیو کې څه کړ�
 write_show	وګورئ چې څه لېږل کېږي
 write_sent	مننه. موږ ته راورسېد.
 write_waits	مننه. څنګه چې آنلاین شئ، ولېږل شي.
+categories	کټګورۍ
+categories_body	خپلې اړیکې د خپلې خوښې سره سمې ترتیب کړئ. یوه اړیکه په څو کټګوریو کې کېدای شي. دا یوازې تاسو لیدلی شئ.
+new_category	نوې کټګوري
+category_remove_body	کټګوري به لرې شي. اړیکې یې پاتې کېږي.
+category_exists	په دې نوم کټګوري له مخکې لرئ.

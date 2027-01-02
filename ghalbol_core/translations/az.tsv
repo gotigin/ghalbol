@@ -483,6 +483,11 @@ first_start_note	Tətbiq hazırlanır. Bu, yalnız quraşdırmadan və ya yenil�
 # ——— A newer version of the Linux package ———
 update_ready	Yeni versiya hazırdır: {version}
 update_there	Yeni versiya hazırdır
+update_now	Yenilə
+update_restart	Yenidən başlat
+update_after_call	Yeniləmə zəngdən sonra quraşdırılacaq.
+update_failed	Yeniləmə alınmadı.
+update_by_itself	Yeni versiyaları avtomatik endir
 
 # ——— Call without a microphone ———
 call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün toxunun.
@@ -559,3 +564,8 @@ write_log_about	Tətbiqin son vaxtlar nə etdiyini göstərir. Mesaj, ad, açar 
 write_show	Nə göndərildiyinə baxın
 write_sent	Təşəkkür edirik. Bizə çatdı.
 write_waits	Təşəkkür edirik. Onlayn olan kimi göndəriləcək.
+categories	Kateqoriyalar
+categories_body	Kontaktlarınızı istədiyiniz kimi sıralayın. Bir kontakt bir neçə kateqoriyada ola bilər. Bunu yalnız siz görürsünüz.
+new_category	Yeni kateqoriya
+category_remove_body	Kateqoriya silinir. İçindəki kontaktlar qalır.
+category_exists	Bu adda kateqoriyanız artıq var.

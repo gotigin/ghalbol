@@ -483,6 +483,11 @@ first_start_note	App-ka waa la diyaarinayaa. Tani waxay lagama maarmaan tahay oo
 # ——— A newer version of the Linux package ———
 update_ready	Nooc cusub ayaa diyaar ah: {version}
 update_there	Nooc cusub ayaa diyaar ah
+update_now	Cusboonaysii
+update_restart	Dib u bilow
+update_after_call	Cusboonaysiinta waxaa la rakibayaa wicitaanka ka dib.
+update_failed	Cusboonaysiintu ma shaqayn.
+update_by_itself	Si toos ah u soo deji noocyada cusub
 
 # ——— Call without a microphone ———
 call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka.
@@ -559,3 +564,8 @@ write_log_about	Waxay muujinaysaa waxa app-ku dhawaan sameeyay. Kuma jiraan farr
 write_show	Arag waxa la dirayo
 write_sent	Mahadsanid. Way na soo gaartay.
 write_waits	Mahadsanid. Waa la dirayaa marka aad online noqoto.
+categories	Qaybo
+categories_body	U habee xiriirradaada sidaad rabto. Xiriir wuxuu ku jiri karaa dhowr qaybood. Adiga oo keliya ayaa arki kara.
+new_category	Qayb cusub
+category_remove_body	Qaybtu way baxaysaa. Xiriirradeedu way sii jirayaan.
+category_exists	Waxaad hore u lahayd qayb magacan leh.

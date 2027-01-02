@@ -461,6 +461,11 @@ first_start_note	ଆପ୍ ପ୍ରସ୍ତୁତ ହେଉଛି। ଏହା
 # ——— A newer version of the Linux package ———
 update_ready	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ: {version}
 update_there	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ
+update_now	ଅପଡେଟ୍ କରନ୍ତୁ
+update_restart	ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ
+update_after_call	କଲ୍ ପରେ ଅପଡେଟ୍ ଇନଷ୍ଟଲ୍ ହେବ।
+update_failed	ଅପଡେଟ୍ ହୋଇପାରିଲା ନାହିଁ।
+update_by_itself	ନୂଆ ସଂସ୍କରଣ ଆପେ ଆପେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ
 
 # ——— Call without a microphone ———
 call_not_heard	ଅନ୍ୟ ବ୍ୟକ୍ତି ଆପଣଙ୍କୁ ଶୁଣିପାରୁନାହାଁନ୍ତି। ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦେବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।
@@ -537,3 +542,8 @@ write_log_about	ଆପ୍ ନିକଟରେ କ'ଣ କଲା ତାହା ଏ�
 write_show	କ'ଣ ପଠାଯିବ ଦେଖନ୍ତୁ
 write_sent	ଧନ୍ୟବାଦ। ଆମେ ପାଇଲୁ।
 write_waits	ଧନ୍ୟବାଦ। ଆପଣ ଅନଲାଇନ୍ ହେବା ମାତ୍ରେ ଏହା ପଠାଯିବ।
+categories	ବର୍ଗଗୁଡ଼ିକ
+categories_body	ଆପଣଙ୍କ ଯୋଗାଯୋଗକୁ ଇଚ୍ଛା ମୁତାବକ ସଜାନ୍ତୁ। ଗୋଟିଏ ଯୋଗାଯୋଗ ଅନେକ ବର୍ଗରେ ରହିପାରେ। ଏହା କେବଳ ଆପଣ ଦେଖିପାରନ୍ତି।
+new_category	ନୂଆ ବର୍ଗ
+category_remove_body	ବର୍ଗଟି ହଟିଯିବ। ଏହାର ଯୋଗାଯୋଗ ରହିବ।
+category_exists	ଏହି ନାମର ବର୍ଗ ଆପଣଙ୍କ ପାଖରେ ପୂର୍ବରୁ ଅଛି।

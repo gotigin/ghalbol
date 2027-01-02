@@ -461,6 +461,11 @@ first_start_note	Приложението се подготвя. Това е н�
 # ——— A newer version of the Linux package ———
 update_ready	Готова е нова версия: {version}
 update_there	Готова е нова версия
+update_now	Обнови
+update_restart	Рестартирай
+update_after_call	Обновлението ще се инсталира след разговора.
+update_failed	Обновлението не успя.
+update_by_itself	Автоматично изтегляне на нови версии
 
 # ——— Call without a microphone ———
 call_not_heard	Другият човек не ви чува. Докоснете, за да разрешите микрофона.
@@ -537,3 +542,8 @@ write_log_about	Показва какво е правило приложение
 write_show	Вижте какво се изпраща
 write_sent	Благодарим. Получихме го.
 write_waits	Благодарим. Ще се изпрати, щом сте онлайн.
+categories	Категории
+categories_body	Подредете контактите си, както желаете. Един контакт може да е в няколко категории. Само вие виждате това.
+new_category	Нова категория
+category_remove_body	Категорията изчезва. Контактите в нея остават.
+category_exists	Вече имате категория с това име.

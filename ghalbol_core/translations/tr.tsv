@@ -483,6 +483,11 @@ first_start_note	Uygulama hazırlanıyor. Bu yalnızca yükleme veya güncelleme
 # ——— A newer version of the Linux package ———
 update_ready	Yeni bir sürüm hazır: {version}
 update_there	Yeni bir sürüm hazır
+update_now	Güncelle
+update_restart	Yeniden başlat
+update_after_call	Güncelleme, aramadan sonra yüklenecek.
+update_failed	Güncelleme başarısız oldu.
+update_by_itself	Yeni sürümleri otomatik indir
 
 # ——— Call without a microphone ———
 call_not_heard	Karşıdaki kişi sizi duyamıyor. Mikrofona izin vermek için dokunun.
@@ -559,3 +564,8 @@ write_log_about	Uygulamanın son zamanlarda ne yaptığını gösterir. İçinde
 write_show	Ne gönderildiğini görün
 write_sent	Teşekkürler. Bize ulaştı.
 write_waits	Teşekkürler. Çevrimiçi olduğunuzda gönderilecek.
+categories	Kategoriler
+categories_body	Kişilerinizi istediğiniz gibi düzenleyin. Bir kişi birden çok kategoride olabilir. Bunu yalnızca siz görürsünüz.
+new_category	Yeni kategori
+category_remove_body	Kategori silinir. İçindeki kişiler kalır.
+category_exists	Bu adda bir kategoriniz zaten var.

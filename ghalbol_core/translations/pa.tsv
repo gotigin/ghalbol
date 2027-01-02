@@ -461,6 +461,11 @@ first_start_note	ਐਪ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ। ਇਹ ਸਿਰ
 # ——— A newer version of the Linux package ———
 update_ready	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ: {version}
 update_there	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ
+update_now	ਅੱਪਡੇਟ ਕਰੋ
+update_restart	ਮੁੜ ਚਾਲੂ ਕਰੋ
+update_after_call	ਕਾਲ ਤੋਂ ਬਾਅਦ ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਹੋਵੇਗਾ।
+update_failed	ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ।
+update_by_itself	ਨਵੇਂ ਵਰਜਨ ਆਪਣੇ ਆਪ ਡਾਊਨਲੋਡ ਕਰੋ
 
 # ——— Call without a microphone ———
 call_not_heard	ਦੂਜਾ ਵਿਅਕਤੀ ਤੁਹਾਨੂੰ ਨਹੀਂ ਸੁਣ ਸਕਦਾ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ।
@@ -537,3 +542,8 @@ write_log_about	ਇਹ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਐਪ ਨੇ ਹ�
 write_show	ਦੇਖੋ ਕੀ ਭੇਜਿਆ ਜਾਵੇਗਾ
 write_sent	ਧੰਨਵਾਦ। ਸਾਨੂੰ ਮਿਲ ਗਿਆ।
 write_waits	ਧੰਨਵਾਦ। ਤੁਹਾਡੇ ਔਨਲਾਈਨ ਹੁੰਦੇ ਹੀ ਇਹ ਭੇਜਿਆ ਜਾਵੇਗਾ।
+categories	ਸ਼੍ਰੇਣੀਆਂ
+categories_body	ਆਪਣੇ ਸੰਪਰਕਾਂ ਨੂੰ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਸਜਾਓ। ਇੱਕ ਸੰਪਰਕ ਕਈ ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚ ਹੋ ਸਕਦਾ ਹੈ। ਇਹ ਸਿਰਫ਼ ਤੁਸੀਂ ਦੇਖ ਸਕਦੇ ਹੋ।
+new_category	ਨਵੀਂ ਸ਼੍ਰੇਣੀ
+category_remove_body	ਸ਼੍ਰੇਣੀ ਹਟ ਜਾਵੇਗੀ। ਉਸ ਦੇ ਸੰਪਰਕ ਰਹਿਣਗੇ।
+category_exists	ਇਸ ਨਾਮ ਦੀ ਸ਼੍ਰੇਣੀ ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਹੈ।

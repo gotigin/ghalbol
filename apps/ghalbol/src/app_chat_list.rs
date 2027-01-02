@@ -13,6 +13,8 @@ pub(crate) enum ListFilter {
     All,
     Unread,
     YourTurn,
+    /// One of the person's own categories ([`crate::app_categories`]).
+    Category(u32),
 }
 
 impl ListFilter {
@@ -22,6 +24,7 @@ impl ListFilter {
             Self::All => true,
             Self::Unread => row.unread > 0 || open,
             Self::YourTurn => row.your_turn,
+            Self::Category(id) => crate::app_categories::is_in(row, id),
         }
     }
 
@@ -36,6 +39,7 @@ impl ListFilter {
             Self::All => (i18n::tr("no_chats_yet"), i18n::tr("no_chats_body")),
             Self::Unread => (i18n::tr("unread_empty"), String::new()),
             Self::YourTurn => (i18n::tr("your_turn_empty"), i18n::tr("your_turn_empty_body")),
+            Self::Category(_) => (i18n::tr("none"), String::new()),
         }
     }
 }
@@ -62,14 +66,21 @@ impl App {
             (ids!(filter_unread), ListFilter::Unread),
             (ids!(filter_turn), ListFilter::YourTurn),
         ] {
-            if self.ui.button(cx, id).clicked(actions) && self.filter != filter {
-                self.filter = filter;
-                self.lists.chats = Default::default();
-                self.ui.view(cx, ids!(roster_list)).set_scroll_pos(cx, dvec2(0.0, 0.0));
-                self.roster_ver = u64::MAX;
-                self.refresh_roster(cx);
+            if self.ui.button(cx, id).clicked(actions) {
+                self.choose_filter(cx, filter);
             }
         }
+    }
+
+    pub(crate) fn choose_filter(&mut self, cx: &mut Cx, filter: ListFilter) {
+        if self.filter == filter {
+            return;
+        }
+        self.filter = filter;
+        self.lists.chats = Default::default();
+        self.ui.view(cx, ids!(roster_list)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+        self.roster_ver = u64::MAX;
+        self.refresh_roster(cx);
     }
 
     /// The buttons above the list, each with the number of its chats.
@@ -89,17 +100,15 @@ impl App {
     /// Scroll the strip so that the chosen filter shows whole, with its number, when it was chosen
     /// or when the room for it changed. In between the strip stays where a finger put it.
     pub(crate) fn show_chosen_filter(&mut self, cx: &mut Cx) {
-        let chosen = match self.filter {
-            ListFilter::All => ids!(filter_all),
-            ListFilter::Unread => ids!(filter_unread),
-            ListFilter::YourTurn => ids!(filter_turn),
+        let button = |cx: &mut Cx, id: &[LiveId]| self.ui.button(cx, id).area().rect(cx);
+        let chip = match self.filter {
+            ListFilter::All => button(cx, ids!(filter_all)),
+            ListFilter::Unread => button(cx, ids!(filter_unread)),
+            ListFilter::YourTurn => button(cx, ids!(filter_turn)),
+            ListFilter::Category(id) => self.category_chip(cx, id).unwrap_or_default(),
         };
         let strip = self.ui.view(cx, ids!(roster_filters));
-        let (seen, first, chip) = (
-            strip.area().rect(cx),
-            self.ui.button(cx, ids!(filter_all)).area().rect(cx),
-            self.ui.button(cx, chosen).area().rect(cx),
-        );
+        let (seen, first) = (strip.area().rect(cx), button(cx, ids!(filter_all)));
         let now = (self.filter, seen.size.x, chip.size.x);
         if seen.size.x <= 0.0 || chip.size.x <= 0.0 || now == self.filter_in_sight {
             return;

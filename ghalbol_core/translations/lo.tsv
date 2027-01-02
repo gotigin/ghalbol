@@ -483,6 +483,11 @@ first_start_note	ກຳລັງ​ກຽມ​ແອັບ ຈຳເປັນ�
 # ——— A newer version of the Linux package ———
 update_ready	ເວີຊັນໃໝ່ພ້ອມແລ້ວ: {version}
 update_there	ເວີຊັນໃໝ່ພ້ອມແລ້ວ
+update_now	ອັບເດດ
+update_restart	ເປີດໃໝ່
+update_after_call	ອັບເດດ​ຈະຖືກ​ຕິດຕັ້ງ​ຫຼັງການໂທ.
+update_failed	ອັບເດດບໍ່ສຳເລັດ.
+update_by_itself	ດາວໂຫຼດ​ເວີຊັນໃໝ່​ໂດຍ​ອັດຕະໂນມັດ
 
 # ——— Call without a microphone ———
 call_not_heard	ອີກ​ຝ່າຍ​ບໍ່​ໄດ້​ຍິນ​ສຽງ​ທ່ານ. ແຕະ​ເພື່ອ​ອະນຸຍາດ​ໄມໂຄຣໂຟນ.
@@ -559,3 +564,8 @@ write_log_about	ມັນ​ສະແດງ​ວ່າ​ແອັບ​ໄດ�
 write_show	ເບິ່ງສິ່ງທີ່ຈະສົ່ງ
 write_sent	ຂອບໃຈ. ພວກເຮົາໄດ້ຮັບແລ້ວ.
 write_waits	ຂອບໃຈ. ມັນຈະຖືກສົ່ງທັນທີທີ່ທ່ານອອນລາຍ.
+categories	ໝວດໝູ່
+categories_body	ຈັດ​ລາຍຊື່​ຕິດຕໍ່​ຕາມ​ທີ່​ທ່ານ​ຕ້ອງການ ຜູ້​ຕິດຕໍ່​ໜຶ່ງ​ຄົນ​ຢູ່​ໄດ້​ຫຼາຍ​ໝວດໝູ່ ມີ​ແຕ່​ທ່ານ​ເທົ່ານັ້ນ​ທີ່​ເຫັນ
+new_category	ໝວດໝູ່​ໃໝ່
+category_remove_body	ໝວດໝູ່​ຈະ​ຫາຍໄປ ລາຍຊື່​ຕິດຕໍ່​ໃນ​ນັ້ນ​ຍັງ​ຢູ່
+category_exists	ທ່ານ​ມີ​ໝວດໝູ່​ຊື່​ນີ້​ຢູ່​ແລ້ວ

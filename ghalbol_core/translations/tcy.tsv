@@ -461,6 +461,11 @@ first_start_note	ಆ್ಯಪ್ ತಯಾರಾವೊಂದುಂಡು. ಉಂ
 # ——— A newer version of the Linux package ———
 update_ready	ಪೊಸ ಆವೃತ್ತಿ ತಯಾರ್ ಉಂಡು: {version}
 update_there	ಪೊಸ ಆವೃತ್ತಿ ತಯಾರ್ ಉಂಡು
+update_now	ಅಪ್‌ಡೇಟ್ ಮಲ್ಪುಲೆ
+update_restart	ಕುಡ ಸುರು ಮಲ್ಪುಲೆ
+update_after_call	ಕಾಲ್ ಆಯಿಬೊಕ್ಕ ಅಪ್‌ಡೇಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಪುಂಡು.
+update_failed	ಅಪ್‌ಡೇಟ್ ಆಯಿಜಿ.
+update_by_itself	ಪೊಸ ಆವೃತ್ತಿಲೆನ್ ತನ್ನಾತೆಗ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ
 
 # ——— Call without a microphone ———
 call_not_heard	ಬೊಕೊರಿ ಜನಕ್ಕ್ ಈರೆನ ಪಾತೆರ ಕೇನುಜಿ. ಮೈಕ್ರೊಫೋನ್‌ಗ್ ಅನುಮತಿ ಕೊರ್ಯೆರೆ ಒತ್ತುಲೆ.
@@ -537,3 +542,8 @@ write_log_about	ಆ್ಯಪ್ ಇಂಚಿಪ ದಾನೆ ಮಲ್ತ್‌�
 write_show	ದಾನೆ ಕಡಪುಡ್ಪುಂಡು ತೂಲೆ
 write_sent	ಸೊಲ್ಮೆಲು. ಎಂಕ್ಲೆಗ್ ತಿಕ್ಕ್ಂಡ್.
 write_waits	ಸೊಲ್ಮೆಲು. ನಿಕುಲು ಆನ್‌ಲೈನ್ ಆಯಿನ ಕೂಡ್ಲೆ ಕಡಪುಡ್ಪುಂಡು.
+categories	ವರ್ಗೊಲು
+categories_body	ಇರೆನ ಸಂಪರ್ಕೊಲೆನ್ ಇರೆಗ್ ಬೋಡಾಯಿಲೆಕ್ಕ ಜೋಡಾಲೆ. ಒಂಜಿ ಸಂಪರ್ಕ ಮಸ್ತ್ ವರ್ಗೊಲೆಡ್ ಉಪ್ಪೊಲಿ. ಉಂದೆನ್ ಈರ್ ಮಾತ್ರ ತೂವೊಲಿ.
+new_category	ಪೊಸ ವರ್ಗ
+category_remove_body	ವರ್ಗ ಪೋಪುಂಡು. ಅಯಿತ ಸಂಪರ್ಕೊಲು ಒರಿಪುಂಡು.
+category_exists	ಈ ಪುದರ್‌ದ ವರ್ಗ ಇರೆಡ ದುಂಬೇ ಉಂಡು.

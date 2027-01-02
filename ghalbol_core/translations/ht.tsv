@@ -483,6 +483,11 @@ first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon o
 # ——— A newer version of the Linux package ———
 update_ready	Yon nouvo vèsyon pare: {version}
 update_there	Yon nouvo vèsyon pare
+update_now	Mete ajou
+update_restart	Relanse
+update_after_call	Mizajou a ap enstale apre apèl la.
+update_failed	Mizajou a pa mache.
+update_by_itself	Telechaje nouvo vèsyon yo otomatikman
 
 # ——— Call without a microphone ———
 call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.
@@ -559,3 +564,8 @@ write_log_about	Li montre sa aplikasyon an te fè dènyèman. Pa gen mesaj, non,
 write_show	Gade sa k ap voye
 write_sent	Mèsi. Nou resevwa l.
 write_waits	Mèsi. L ap ale depi ou gen koneksyon.
+categories	Kategori yo
+categories_body	Ranje kontak ou yo jan ou vle. Yon kontak ka nan plizyè kategori. Se ou menm sèl ki wè sa.
+new_category	Nouvo kategori
+category_remove_body	Kategori a ap disparèt. Kontak ki ladan l yo ap rete.
+category_exists	Ou gen yon kategori ki gen non sa a deja.
