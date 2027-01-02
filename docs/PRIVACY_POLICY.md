@@ -48,7 +48,7 @@ GhalBol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **deli
 The app keeps data **locally** under your control, including:
 
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
-- **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
+- **Contacts** — names, public keys, chat previews, unread counts, trust/block flags, and the categories you sort them into, encrypted on the device.
 - **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device**, encrypted, and in a copy only if you keep one (next section). They open with your app password. Text you wrote but did not send yet is kept the same way, on this device only, never in a copy. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
 - **Preferences** — such as your language and whether to hide your address.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory. It leaves the app **only if you choose** so, for example when you add it to what you write to us.

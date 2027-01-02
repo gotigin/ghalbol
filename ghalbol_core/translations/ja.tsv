@@ -556,3 +556,8 @@ write_log_about	アプリの最近の動作を示します。メッセージ、�
 write_show	送信内容を見る
 write_sent	ありがとうございます。届きました。
 write_waits	ありがとうございます。オンラインになり次第送信されます。
+categories	カテゴリ
+categories_body	連絡先を自由に整理できます。1つの連絡先を複数のカテゴリに入れられます。これはあなただけに見えます。
+new_category	新しいカテゴリ
+category_remove_body	カテゴリは削除されます。中の連絡先は残ります。
+category_exists	この名前のカテゴリはすでにあります。

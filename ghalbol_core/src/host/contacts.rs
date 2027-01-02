@@ -22,6 +22,8 @@ pub struct RosterEntry {
     pub your_turn: bool,
     /// New messages from them show no notice.
     pub muted: bool,
+    /// Numbers of the person's own categories it is in ([`categories`](super::categories)).
+    pub categories: Vec<u32>,
 }
 
 /// What someone reads who opens, scans or pastes the invitation they made themselves.
@@ -78,6 +80,7 @@ pub fn add_contact(
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        categories: Vec::new(),
         imported: false,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
@@ -118,6 +121,7 @@ pub fn rename_contact(
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        categories: Vec::new(),
         imported: false,
     };
     let _ = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
@@ -160,6 +164,7 @@ pub fn remove_contact(app_namespace: &str, public_key_hex: &str) -> Result<(), S
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        categories: Vec::new(),
         imported: false,
     };
     contacts_v1::remove_contact(app_namespace, &contact).map_err(|e| e.to_string())
@@ -394,6 +399,7 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
         hide_address: c.hide_address,
         your_turn: c.your_turn,
         muted,
+        categories: c.categories,
     }
 }
 

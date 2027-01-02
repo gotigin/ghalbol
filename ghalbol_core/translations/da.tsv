@@ -556,3 +556,8 @@ write_log_about	Den viser, hvad appen har gjort for nylig. Den indeholder ingen 
 write_show	Se, hvad der sendes
 write_sent	Tak. Vi har modtaget det.
 write_waits	Tak. Det sendes, så snart du er online.
+categories	Kategorier
+categories_body	Sortér dine kontakter, som du vil. En kontakt kan være i flere kategorier. Kun du kan se det.
+new_category	Ny kategori
+category_remove_body	Kategorien forsvinder. Dens kontakter bliver.
+category_exists	Du har allerede en kategori med dette navn.

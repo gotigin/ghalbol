@@ -556,3 +556,8 @@ write_log_about	App-nun áre thá sá zuk-bo dun. Áre ká message, bríyáng, c
 write_show	Shú sát-shang ngún
 write_sent	Ay thúkchí. Káyú thób.
 write_waits	Ay thúkchí. Ho online ngún-lá sát-shang.
+categories	Category-pang
+categories_body	Hó-sá contact-pang hó gát-bo zón tho. Contact kát category gun-ná-ló nyi khu. Áre hó-tsá ma shi khu.
+new_category	Category ál
+category_remove_body	Category phyung-sho. Áre-sá contact-pang bam-sho.
+category_exists	Áre ábryáng-sá category hó-lóm nyi-bam.

@@ -556,3 +556,8 @@ write_log_about	Megmutatja, mit csinált az alkalmazás mostanában. Nincsenek b
 write_show	Nézze meg, mi kerül elküldésre
 write_sent	Köszönjük. Megérkezett hozzánk.
 write_waits	Köszönjük. Elküldjük, amint online lesz.
+categories	Kategóriák
+categories_body	Rendezze a névjegyeit tetszés szerint. Egy névjegy több kategóriában is lehet. Ezt csak Ön látja.
+new_category	Új kategória
+category_remove_body	A kategória eltűnik. A benne lévő névjegyek megmaradnak.
+category_exists	Már van ilyen nevű kategóriája.

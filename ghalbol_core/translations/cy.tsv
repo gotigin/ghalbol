@@ -534,3 +534,8 @@ write_log_about	Mae'n dangos beth wnaeth yr ap yn ddiweddar. Nid yw'n cynnwys ne
 write_show	Gweld beth sy'n cael ei anfon
 write_sent	Diolch. Mae wedi ein cyrraedd.
 write_waits	Diolch. Caiff ei anfon cyn gynted ag y byddwch ar-lein.
+categories	Categorïau
+categories_body	Trefnwch eich cysylltiadau fel y mynnwch. Gall cyswllt fod mewn sawl categori. Dim ond chi sy'n gweld hyn.
+new_category	Categori newydd
+category_remove_body	Bydd y categori'n diflannu. Bydd ei gysylltiadau'n aros.
+category_exists	Mae gennych gategori â'r enw hwn yn barod.

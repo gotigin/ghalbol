@@ -556,3 +556,8 @@ write_log_about	Pokazuje, co aplikacja ostatnio robiła. Nie zawiera wiadomości
 write_show	Zobacz, co zostanie wysłane
 write_sent	Dziękujemy. Dotarło do nas.
 write_waits	Dziękujemy. Zostanie wysłane, gdy tylko będziesz online.
+categories	Kategorie
+categories_body	Uporządkuj kontakty tak, jak chcesz. Kontakt może być w kilku kategoriach. Tylko Ty to widzisz.
+new_category	Nowa kategoria
+category_remove_body	Kategoria zniknie. Jej kontakty zostaną.
+category_exists	Masz już kategorię o tej nazwie.

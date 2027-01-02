@@ -556,3 +556,8 @@ write_log_about	Juri x'għamlet l-app dan l-aħħar. Ma fihx messaġġi, ismijie
 write_show	Ara x'jintbagħat
 write_sent	Grazzi. Wasalna.
 write_waits	Grazzi. Jintbagħat malli tkun online.
+categories	Kategoriji
+categories_body	Irranġa l-kuntatti tiegħek kif trid. Kuntatt jista' jkun f'diversi kategoriji. Inti biss tara dan.
+new_category	Kategorija ġdida
+category_remove_body	Il-kategorija tisparixxi. Il-kuntatti tagħha jibqgħu.
+category_exists	Diġà għandek kategorija b'dan l-isem.

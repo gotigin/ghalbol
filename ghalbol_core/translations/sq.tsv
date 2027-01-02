@@ -556,3 +556,8 @@ write_log_about	Tregon çfarë ka bërë aplikacioni së fundi. Nuk përmban mes
 write_show	Shihni çfarë dërgohet
 write_sent	Faleminderit. Na mbërriti.
 write_waits	Faleminderit. Do të dërgohet sapo të jeni në linjë.
+categories	Kategoritë
+categories_body	Renditi kontaktet si të duash. Një kontakt mund të jetë në disa kategori. Këtë e sheh vetëm ti.
+new_category	Kategori e re
+category_remove_body	Kategoria zhduket. Kontaktet e saj mbeten.
+category_exists	Ke tashmë një kategori me këtë emër.

@@ -556,3 +556,8 @@ write_log_about	መተግበሪያው በቅርቡ ያደረገውን ያሳያ�
 write_show	የሚላከውን ይመልከቱ
 write_sent	እናመሰግናለን። ደርሶናል።
 write_waits	እናመሰግናለን። መስመር ላይ እንደሆኑ ይላካል።
+categories	ምድቦች
+categories_body	እውቂያዎችዎን እንደፈለጉ ያደራጁ። አንድ እውቂያ በብዙ ምድቦች ውስጥ ሊሆን ይችላል። ይህን ማየት የሚችሉት እርስዎ ብቻ ነዎት።
+new_category	አዲስ ምድብ
+category_remove_body	ምድቡ ይጠፋል። በውስጡ ያሉት እውቂያዎች ይቆያሉ።
+category_exists	በዚህ ስም ምድብ አስቀድሞ አለዎት።

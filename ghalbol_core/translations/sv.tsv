@@ -556,3 +556,8 @@ write_log_about	Den visar vad appen gjort på sistone. Den innehåller inga medd
 write_show	Se vad som skickas
 write_sent	Tack. Vi har fått det.
 write_waits	Tack. Det skickas så snart du är online.
+categories	Kategorier
+categories_body	Ordna dina kontakter som du vill. En kontakt kan vara i flera kategorier. Bara du ser detta.
+new_category	Ny kategori
+category_remove_body	Kategorin försvinner. Dess kontakter finns kvar.
+category_exists	Du har redan en kategori med det här namnet.

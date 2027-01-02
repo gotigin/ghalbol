@@ -556,3 +556,8 @@ write_log_about	Pokaže, kaj je aplikacija nedavno počela. Ne vsebuje sporočil
 write_show	Oglejte si, kaj se pošlje
 write_sent	Hvala. Prispelo je do nas.
 write_waits	Hvala. Poslano bo, takoj ko boste na spletu.
+categories	Kategorije
+categories_body	Uredite stike, kakor želite. Stik je lahko v več kategorijah. To vidite samo vi.
+new_category	Nova kategorija
+category_remove_body	Kategorija izgine. Njeni stiki ostanejo.
+category_exists	Kategorijo s tem imenom že imate.

@@ -534,3 +534,8 @@ write_log_about	See näitab, mida rakendus viimati tegi. Selles pole sõnumeid, 
 write_show	Vaadake, mis saadetakse
 write_sent	Aitäh. See jõudis meieni.
 write_waits	Aitäh. See saadetakse kohe, kui olete võrgus.
+categories	Kategooriad
+categories_body	Korrasta kontakte nii, nagu soovid. Kontakt võib olla mitmes kategoorias. Seda näed ainult sina.
+new_category	Uus kategooria
+category_remove_body	Kategooria kaob. Selle kontaktid jäävad alles.
+category_exists	Sul on juba sellise nimega kategooria.

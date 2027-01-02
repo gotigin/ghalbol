@@ -534,3 +534,8 @@ write_log_about	Ia menunjukkan apa yang dilakukan aplikasi baru-baru ini. Tiada 
 write_show	Lihat apa yang dihantar
 write_sent	Terima kasih. Kami telah menerimanya.
 write_waits	Terima kasih. Ia akan dihantar sebaik sahaja anda dalam talian.
+categories	Kategori
+categories_body	Susun kenalan anda mengikut kemahuan anda. Seorang kenalan boleh berada dalam beberapa kategori. Hanya anda yang melihatnya.
+new_category	Kategori baharu
+category_remove_body	Kategori ini akan hilang. Kenalan di dalamnya kekal.
+category_exists	Anda sudah ada kategori dengan nama ini.

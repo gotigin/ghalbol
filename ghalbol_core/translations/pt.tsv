@@ -556,3 +556,8 @@ write_log_about	Mostra o que a aplicação fez recentemente. Não contém mensag
 write_show	Ver o que é enviado
 write_sent	Obrigado. Chegou até nós.
 write_waits	Obrigado. Será enviado assim que estiver online.
+categories	Categorias
+categories_body	Organize os seus contactos como quiser. Um contacto pode estar em várias categorias. Só você vê isto.
+new_category	Nova categoria
+category_remove_body	A categoria desaparece. Os contactos dela ficam.
+category_exists	Já tem uma categoria com este nome.

@@ -556,3 +556,8 @@ write_log_about	Aplikazioak azkenaldian egin duena erakusten du. Ez du mezurik, 
 write_show	Ikusi zer bidaltzen den
 write_sent	Eskerrik asko. Iritsi zaigu.
 write_waits	Eskerrik asko. Konexioa duzun bezain laster bidaliko da.
+categories	Kategoriak
+categories_body	Antolatu kontaktuak nahi duzun bezala. Kontaktu bat hainbat kategoriatan egon daiteke. Zuk bakarrik ikusten duzu hau.
+new_category	Kategoria berria
+category_remove_body	Kategoria desagertuko da. Bertako kontaktuak geratzen dira.
+category_exists	Baduzu lehendik izen hau duen kategoria bat.

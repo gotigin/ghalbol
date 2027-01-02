@@ -556,3 +556,8 @@ write_log_about	Tətbiqin son vaxtlar nə etdiyini göstərir. Mesaj, ad, açar 
 write_show	Nə göndərildiyinə baxın
 write_sent	Təşəkkür edirik. Bizə çatdı.
 write_waits	Təşəkkür edirik. Onlayn olan kimi göndəriləcək.
+categories	Kateqoriyalar
+categories_body	Kontaktlarınızı istədiyiniz kimi sıralayın. Bir kontakt bir neçə kateqoriyada ola bilər. Bunu yalnız siz görürsünüz.
+new_category	Yeni kateqoriya
+category_remove_body	Kateqoriya silinir. İçindəki kontaktlar qalır.
+category_exists	Bu adda kateqoriyanız artıq var.

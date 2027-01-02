@@ -556,3 +556,8 @@ write_log_about	Ukazuje, co aplikace v poslední době dělala. Neobsahuje zprá
 write_show	Zobrazit, co se odešle
 write_sent	Děkujeme. Dorazilo to k nám.
 write_waits	Děkujeme. Odešle se, jakmile budete online.
+categories	Kategorie
+categories_body	Uspořádejte si kontakty, jak chcete. Kontakt může být ve více kategoriích. Vidíte to jen vy.
+new_category	Nová kategorie
+category_remove_body	Kategorie zmizí. Její kontakty zůstanou.
+category_exists	Kategorii s tímto názvem už máte.
