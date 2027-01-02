@@ -109,6 +109,12 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - Open for GhalBol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.
+- 2027-01-02: the website's new home page (`sites/ghalbol/translations/`, 56 texts from `hero_title` to
+  `reach_cta`) written by Claude in all 110 packs. Not read by native speakers. In `bo`, `brx`, `dv`, `gn`,
+  `kha`, `ks`, `lus`, `mni`, `qu`, `sat`, `tcy`, `trp` and `doi` the longer sentences, above all the exact
+  statements about what the server sees, stay in English on purpose: a wrong word there would be a wrong promise.
+  Least sure of the translated ones: `bho`, `awa`, `mag`, `hne`, `raj`, `mai`, `kok`, `sa`, `xh`, `yo`, `so`.
+  Check `do_record`, `do_calls` and `do_address` first.
 
 ### zh, zh-Hant, ja, ko
 - IP and QR left in Latin (zh uses 二维码). zh: 屏蔽 (block), 投递 (delivery), 身份. zh-Hant: 遞送, 擴音, 輕觸 — check; Taiwan wording also read by Cantonese.

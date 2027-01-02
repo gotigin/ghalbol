@@ -15,50 +15,76 @@ cancellation	रद्द करण रो नियम
 about	म्हारा बारे
 back_home	घर वापस
 home_title	GhalBol — गुप्त संदेशवाहक
-hero_title	दो जणां रै बीच कोई सीमा कोनी.
-hero_lede	1:1 पाठ अर आवाज/वीडियो कॉल — फोन नंबर कोनी, चाभी अर प्रतिलिपि थारा उपकरण पर.
-cta_see	संदेशवाहक देखो
-cta_play	Play पर पाओ
+hero_title	लोगां रै बीच कोई सीमा कोनी.
+hero_lede	इसा संदेस अर कॉल जिका फगत थे अर जिणसूं थे बात करो हो वै ई खोल सकै. फोन नंबर कोनी, ईमेल पतो कोनी.
+nav_how	ओ किंयां काम करै
+nav_see	म्हे कांई देखां
+encryption	एन्क्रिप्शन
+get_app	GhalBol लेवो
+cta_how	ओ थांरी रिछ्या किंयां करै
+story_title	एक संदेस रै साथै चालो.
+story_lede	थे लिखो हो: “म्हैं पूगग्यो.” उणरै पछै ओ हुवै.
+story_msg	म्हैं पूगग्यो.
+step1_title	थांरो डिवाइस उणनै ताळो लगावै.
+step1_body	वो इसै बक्सै में जावै जिणनै फगत दूजै मिनख रो डिवाइस खोल सकै. थांरो डिवाइस उण माथै दसखत करै, जिणसूं वांनै ठा रैवै कै ओ थांरै कानी सूं है.
+step2_title	म्हे उणनै पूगावां, पण खोल कोनी सकां.
+step2_body	म्हारै सर्वर माथै थांरा सबद इयां दीसै. वांनै पाछा बदळण री कोई चाबी म्हारै कनै कोनी.
+step3_title	फगत वांरो डिवाइस उणनै खोलै.
+step3_body	वो म्हांनै बतावै कै संदेस पूगग्यो. म्हे बक्सो तुरत मिटा देवां.
+story_last	कोई कोनी लियो? तो 30 दिनां पछै म्हे उणनै मिटा देवां.
+see_title	म्हारो सर्वर कांई देखै.
+see_lede	कीं कोनी देखण रो वादो करण सूं चोखो है कै म्हे ठीक-ठीक बतावां कै कांई देखां.
+cant_title	म्हे कोनी देख सकां
+cant_write	थे कांई लिखो
+cant_photos	थांरा फोटू अर आवाज रा संदेस
+cant_calls	कॉल में थे कांई कैवो अर दिखावो
+cant_key	थांरी निजी चाबी अर पासवर्ड
+do_title	म्हे देखां
+do_record	कुणसी चाबी कुणसी चाबी नै कद लिखै, अर संदेस कित्तो बडो है. संदेस लियां पछै का बगत पूरो हुयां रै 30 दिनां पछै म्हे ओ नोट मिटा देवां.
+do_calls	कोई कॉल कद म्हारै सर्वर सूं जावै अर कित्ती देर चालै. इण नोट में कोई चाबी, नांव का पतो कोनी हुवै.
+do_address	जद तांई थे जुड़्योड़ा हो, थांरो इंटरनेट पतो, जिंयां हर वेबसाइट देखै. म्हे कोई सूची कोनी राखां. फगत कीं गड़बड़ हुयां वो गळती रै लॉग में रह सकै.
+see_more	पूरी सूची देखो
+calls_title	कॉल सीधी दूजै मिनख कनै जावै.
+calls_body	नेटवर्क इजाजत देवै तो थांरै संपर्कां सूं आवाज अर वीडियो डिवाइस सूं डिवाइस तांई जावै. कोनी देवै तो म्हारो सर्वर कॉल नै आगै भेजै. उणमें ताळो लाग्योड़ो रैवै, इण वास्तै म्हे न सुण सकां, न देख सकां.
+calls_hide	कोनी चावो कै दूजो मिनख थांरो इंटरनेट पतो देखै? “म्हारो पतो लुकाओ” चालू करो.
+own_title	जिको थांरो है, वो थांरो ई रैवै.
+own_lede	जद मन करै साथै ले जावो. ऐप हर विकल्प समझावै, अर फैसलो थे करो.
+own_contacts_title	थांरा संपर्क
+own_contacts_body	वांनै फाइल में राखो: पासवर्ड सूं ताळो लगा'र, का खुल्ला, जिणसूं थे खुद पढ़ सको.
+own_account_title	थांरो खातो
+own_account_body	आ एक चाबी है, जिकी थांरै आपरै डिवाइस माथै बणी है. इणनै देखो, सेव करो, अर नूवै डिवाइस माथै आपरो खातो खोलो.
+own_chats_title	थांरी चैट
+own_chats_body	वै म्हारै सर्वर माथै नीं, थांरै आपरै डिवाइस माथै ताळै में रैवै. चावो तो ताळो लाग्योड़ी एक नकल राखो.
+check_title	जिका जांचणो चावै वांरै वास्तै.
+check_lede	जाण्या-पिछाण्या हिस्सा अर खुल्लो सोर्स कोड. फगत म्हारी बात माथै भरोसो मत करो.
+check_messages	संदेस
+check_link	दो डिवाइसां रै बीच जुड़ाव
+check_calls	कॉल
+check_device	थांरै डिवाइस माथै
+check_promise	म्हे जिको वादो कोनी करां
+check_promise_body	हाल तांई कोई बारली कंपनी GhalBol री सुरक्षा कोनी जांची. सीमावां भी म्हे खुल'र लिखां.
+check_read	पढ़ो कै ओ किंयां काम करै
+check_source	GitHub माथै सोर्स कोड
+get_lede	इंस्टॉल करो, आपरो नूंतो लिंक का QR फोटू रै रूप में भेजो, अर बात करो.
+download	डाउनलोड
+reach_title	GhalBol बणावण वाळै मिनख नै लिखो.
+reach_body	थे कुण हो ओ बतावण री जरूरत कोनी. फोन नंबर कोनी, ईमेल पतो कोनी. थांरो संदेस भी दूजां दांई ताळै में है.
+reach_cta	म्हनै GhalBol माथै लिखो
 hero_alt	GhalBol: असली समय, निजी, उपकरण सूं उपकरण तांई संदेश अर कॉल
-product_eyebrow	उत्पाद
-product_title	GhalBol संदेशवाहक
-feat_e2e_title	दोनों छोर सूं गप्प
-feat_e2e_body	संदेश थारा उपकरण पर मोहर लागै है. डिलीवरी पेटी में प्राप्तकर्ता स्वीकार कोनी करै तब तांई खाली अपारदर्शी गुप्त पाठ रहै है.
-feat_call_title	आवाज अर वीडियो कॉल
-feat_call_body	कॉल संभव होवै पर उपकरण सूं उपकरण जुड़ै है, कोनी तो मीडिया ने कदे डिक्रिप्ट कोनी करण आळो हल्लो समन्वय पुल सूं.
-feat_id_title	उपकरण री आपरी पहचान
-feat_id_body	हर इंस्टॉल स्थानीय क्रिप्टोग्राफिक पहचान बणावै है. QR वा लिंक सूं न्योतो — फोन नंबर वा सामाजिक लॉगिन कोनी.
 cta_google_play	Google Play
 cta_linux_dl	Linux डाउनलोड
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android डाउनलोड
 cta_mac_dl	Mac डाउनलोड
 cta_app_store	App Store
-invite_eyebrow	GhalBol · न्योता
-invite_band_title	एक बार स्कैन करो. ऑनलाइन होवै पर जुड़ो.
-invite_step1	GhalBol रा न्योता सूं https://ghalbol.com/connect/… लिंक वा QR बांटो.
-invite_step2	वे GhalBol में खोलै है (वा पैलां Play / Windows/Linux सूं इंस्टॉल करै है).
-invite_step3	दोनों पहुँच में होवै पर गप्प अर कॉल जुड़ै है.
-plat_eyebrow	GhalBol · मंच
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Play सूं GhalBol इंस्टॉल करो. जाँच्योड़ा App Links न्योता ने संभव होवै पर सीधे ऐप में खोलै है.
-cta_open_play	Play Store खोलो
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	रिलीज अभिलेख निकालो, फेर ./install.sh (हर प्रयोक्ता खातिर) वा जगह पर कोशिश खातिर ./run.sh.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	नाम
-names_title	ट्रेडमार्क, कंपनी, ब्रांड
-names_body	Gotigin ट्रेडमार्क है (जठै तकनीक खोज सूं मिले है). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कंपनी है. GhalBol संचार उत्पाद रो ब्रांड है; ई साइट ghalbol.com है. संदेशवाहक आज निकळै है. पैकेज नाम अर डोमेन ghalbol रहै है — एक शब्द.
 linux_eyebrow	डेस्कटॉप
 linux_title	Linux खातिर GhalBol
 linux_lead	x86_64 उत्पादन बंडल. अभिलेख निकाल अर ./install.sh (हर प्रयोक्ता खातिर, ~/.local में) वा जगह पर कोशिश खातिर ./run.sh चलाओ.
+linux_download	Linux बंडल डाउनलोड करो
 android_title	Android खातिर GhalBol
 android_lead	जिण फोन में Google Play कोनी, उण सारू। डाउनलोड करियोड़ी फाइल खोलो अर Android पूछै तो इंस्टॉल करण दो। अठै सूं कै Google Play सूं अपडेट करियां थांरो खातो अर चैट बणिया रैवै।
 mac_title	Mac खातिर GhalBol
-linux_download	Linux बंडल डाउनलोड करो
 invite_kicker	न्योतो
 invite_h1	GhalBol में जुड़ो
 invite_plain	ओ न्योतो Google Play नै दिखायां बिना इंस्टॉल करो

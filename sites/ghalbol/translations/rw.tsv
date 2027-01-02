@@ -15,50 +15,76 @@ cancellation	Guhagarika
 about	Ibyerekeye
 back_home	Subira ahabanza
 home_title	GhalBol — umbutumwa w'ibanga
-hero_title	Nta mupaka uri hagati y'abantu babiri.
-hero_lede	Inyandiko n'amamaza y'ijwi/video 1:1 — nta nimero ya telefone, imfunguzo n'inyandiko kuri mudasobwa yawe.
-cta_see	Reba umbutumwa
-cta_play	Ububone kuri Play
+hero_title	Nta mupaka uri hagati y'abantu.
+hero_lede	Ubutumwa n'amatelefone ushobora gufungura wowe n'abo muvugana gusa. Nta nimero ya telefoni, nta aderesi ya imeyili.
+nav_how	Uko ikora
+nav_see	Ibyo tubona
+encryption	Guhisha ubutumwa
+get_app	Fata GhalBol
+cta_how	Uko ikurinda
+story_title	Kurikira ubutumwa bumwe.
+story_lede	Urandika: “Nagezeyo.” Dore ibikurikiraho.
+story_msg	Nagezeyo.
+step1_title	Igikoresho cyawe kirabufunga.
+step1_body	Bujya mu gasanduku gashobora gufungurwa n'igikoresho cy'undi muntu gusa. Igikoresho cyawe kirabusinya, kugira ngo amenye ko buturutse kuri wowe.
+step2_title	Turabutwara, kandi ntidushobora kubufungura.
+step2_body	Uku ni ko amagambo yawe agaragara kuri seriveri yacu. Nta rufunguzo dufite rwayasubiza uko yari ari.
+step3_title	Igikoresho cye ni cyo cyonyine kibufungura.
+step3_body	Kitubwira ko ubutumwa bwageze. Duhita dusiba agasanduku.
+story_last	Nta wubufashe? Tubusiba nyuma y'iminsi 30.
+see_title	Ibyo seriveri yacu ibona.
+see_lede	Duhitamo kukubwira neza ibyo tubona aho gusezeranya ko nta cyo tubona.
+cant_title	Ntidushobora kubona
+cant_write	Ibyo wandika
+cant_photos	Amafoto yawe n'ubutumwa bw'ijwi
+cant_calls	Ibyo uvuga n'ibyo werekana mu guhamagara
+cant_key	Urufunguzo rwawe bwite n'ijambobanga ryawe
+do_title	Turabona
+do_record	Urufunguzo rwandikira urundi, igihe, n'ubunini bw'ubutumwa. Dusiba iyi nyandiko nyuma y'iminsi 30 ubutumwa bufashwe cyangwa burangije igihe.
+do_calls	Igihe ihamagara rinyuze kuri seriveri yacu, n'igihe rimara. Iyi nyandiko nta mfunguzo, amazina cyangwa aderesi biyirimo.
+do_address	Aderesi yawe ya interineti igihe uri ku murongo, nk'uko urubuga rwose rubibona. Nta rutonde tubika. Iyo hari ikinaniranye ni bwo gusa ishobora gusigara mu nyandiko y'amakosa.
+see_more	Reba urutonde rwose
+calls_title	Amatelefone agera ku wundi muntu nta handi anyuze.
+calls_body	Ijwi na videwo n'abo muvugana biva ku gikoresho bijya ku kindi igihe cyose imiyoboro ibyemera. Iyo bitemewe, seriveri yacu igeza ihamagara aho rijya. Riguma rifunze, bityo ntidushobora kumva cyangwa kureba.
+calls_hide	Ntushaka ko undi muntu abona aderesi yawe ya interineti? Fungura “Hisha aderesi yanjye”.
+own_title	Ibyawe biguma ari ibyawe.
+own_lede	Bijyane igihe cyose ushakiye. Porogaramu isobanura buri hitamo, maze ukihitiramo.
+own_contacts_title	Abo muvugana
+own_contacts_body	Babike mu idosiye: ifungishije ijambobanga, cyangwa ifunguye kugira ngo uyisomere.
+own_account_title	Konti yawe
+own_account_body	Ni urufunguzo rwakorewe ku gikoresho cyawe. Rurebe, urubike, kandi ufungure konti yawe ku gikoresho gishya.
+own_chats_title	Ibiganiro byawe
+own_chats_body	Bibikwa bifunze ku gikoresho cyawe, si kuri seriveri yacu. Bika kopi ifunze niba ubishaka.
+check_title	Ku bashaka kugenzura.
+check_lede	Ibice bizwi neza na kode y'inkomoko ifunguye. Ntiwizere ijambo ryacu gusa.
+check_messages	Ubutumwa
+check_link	Ihuzwa ry'ibikoresho bibiri
+check_calls	Amatelefone
+check_device	Ku gikoresho cyawe
+check_promise	Ibyo tudasezeranya
+check_promise_body	Nta sosiyete yo hanze irasuzuma umutekano wa GhalBol. N'imbibi zayo tuzandika ku mugaragaro.
+check_read	Soma uko ikora
+check_source	Kode y'inkomoko kuri GitHub
+get_lede	Yishyiremo, usangize ubutumire bwawe nk'umurongo cyangwa ishusho ya QR, maze muvugane.
+download	Manura
+reach_title	Andikira umuntu ukora GhalBol.
+reach_body	Si ngombwa kuvuga uwo uri we. Nta nimero ya telefoni, nta aderesi ya imeyili. Ubutumwa bwawe burafunze, kimwe n'ubundi bwose.
+reach_cta	Nyandikira kuri GhalBol
 hero_alt	GhalBol: mu gihe nyacyo, mu bwihisho, ubutumwa n'amamaza kuva kuri mudasobwa ujya kundi
-product_eyebrow	Igicuruzwa
-product_title	Umbutumwa GhalBol
-feat_e2e_title	Ikiganiro kuva ku mpera kugeza ku yindi
-feat_e2e_body	Ubutumwa burashyirwa ikimenyetso kuri mudasobwa yawe. Agasanduku ko gutanga gafata gusa inyandiko y'ibanga idasobanutse kugeza uwakira ayemeza.
-feat_call_title	Amamaza y'ijwi na video
-feat_call_body	Amamaza ahurira kuva kuri mudasobwa ujya kundi iyo bishoboka, bitabaye ibyo binyura ku kiraro cyoroshye cyo guhuza kitigeza gikura ibanga kuri media.
-feat_id_title	Indangamuntu ya mudasobwa
-feat_id_body	Buri gushyiraho gukora indangamuntu y'ibanga y'ahantu. Tumira ukoresheje QR cyangwa umurongo — nta nimero ya telefone no kwinjira muri mbuga nkoranyambaga.
 cta_google_play	Google Play
 cta_linux_dl	Gukurura Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Gukurura Android
 cta_mac_dl	Gukurura Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Ubutumire
-invite_band_title	Sikanisha rimwe. Huza iyo uri kuri murandasi.
-invite_step1	Sangiza umurongo wawe https://ghalbol.com/connect/… cyangwa QR biva mu Butumire muri GhalBol.
-invite_step2	Babifungura muri GhalBol (cyangwa babanza gushyiraho bava kuri Play / Windows/Linux).
-invite_step3	Iyo bombi bashobora kugerwaho, ikiganiro n'amamaza bihurira.
-plat_eyebrow	GhalBol · Imbuga
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Shiraho GhalBol biva kuri Play. App Links zemejwe zifungura ubutumire mu porogaramu iyo bishoboka.
-cta_open_play	Fungura Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Fungura ububiko bw'isosiyo, hanyuma ./install.sh (ku mukoresha) cyangwa ./run.sh kugira ngo ugerageze aho uri.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Amazina
-names_title	Ikirango, ikigo, ikirango
-names_body	Gotigin ni ikirango (Aho ikoranabuhanga rihurira n'ubuvumbuzi). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ni ikigo. GhalBol ni ikirango cy'ibicuruzwa by'itumanaho; uru rubuga ni ghalbol.com. Umbutumwa ni icyo gisohoka uyu munsi. Amazina ya pake n'urubuga biguma ghalbol — ijambo rimwe.
 linux_eyebrow	Ibiro
 linux_title	GhalBol ya Linux
 linux_lead	Pake y'umusaruro x86_64. Fungura ububiko hanyuma ukore ./install.sh (ku mukoresha, muri ~/.local) cyangwa ./run.sh kugira ngo ugerageze aho uri.
+linux_download	Kurura pake ya Linux
 android_title	GhalBol ya Android
 android_lead	Kuri telefone zidafite Google Play. Fungura dosiye yamanuwe kandi wemere ko ishyirwamo nimba Android ibibajije. Ivugurura riva hano cyangwa kuri Google Play rigumana konti yawe n'ibiganiro byawe.
 mac_title	GhalBol ya Mac
-linux_download	Kurura pake ya Linux
 invite_kicker	Ubutumire
 invite_h1	Jya muri GhalBol
 invite_plain	Shyiramo utagaragarije Google Play ubu butumire

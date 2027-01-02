@@ -15,50 +15,76 @@ cancellation	Chinkachiy
 about	Ñuqaykumanta
 back_home	Wasiman kutiy
 home_title	GhalBol — pakasqa willaq
-hero_title	Iskay runapa chawpinpi mana saywa kanchu.
-hero_lede	Qillqa wan kunka/widiyu waqyaykuna 1:1 — mana teléfono yupay, llawikuna wan qillqakuna qampa llamk'anaykipi.
-cta_see	Willaqta qhaway
-cta_play	Playpi hap'iy
+hero_title	Runakunap chawpinpiqa manam saywa kanchu.
+hero_lede	Willakuykuna, waqyaykuna: qamlla, rimasqayki runakunallam kichayta atinkichik. Mana telefono yupaywan, mana correowan.
+nav_how	Imaynatam llamkan
+nav_see	Imatam rikuniku
+encryption	Pakasqa qillqay
+get_app	GhalBol hapiy
+cta_how	Imaynatam amachasunki
+story_title	Huk willakuyta qatiy.
+story_lede	Qillqanki: “Chayarqaniña.” Chaymanta kaymi kan.
+story_msg	Chayarqaniña.
+step1_title	Dispositivoykim wichqan.
+step1_body	It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.
+step2_title	Ñuqaykum apaniku, manam kichayta atinikuchu.
+step2_body	This is how your words look on our server. We have no key that turns them back.
+step3_title	Paypa dispositivollanmi kichan.
+step3_body	It tells us that the message has arrived. We erase the box at once.
+story_last	Manachu pipas hapin? Chaymi 30 punchaw qipaman pichaniku.
+see_title	Servidorniyku imatam rikun.
+see_lede	We would rather tell you exactly what we see than promise that we see nothing.
+cant_title	Manam rikuyta atinikuchu
+cant_write	Imatam qillqanki
+cant_photos	Fotoykikuna, kunka willakuyniykikuna
+cant_calls	Waqyaypi imatam ninki, imatam rikuchinki
+cant_key	Sapaq llaveyki, pakasqa rimayniyki
+do_title	Rikunikum
+do_record	Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.
+do_calls	When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.
+do_address	Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.
+see_more	Llapan listata qaway
+calls_title	Waqyaykunaqa huk runamanmi chiqalla rin.
+calls_body	Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.
+calls_hide	You don’t want the other person to see your internet address? Switch on “Hide my address”.
+own_title	Qampaqa qampam.
+own_lede	Take it with you whenever you like. The app explains each choice, and you decide.
+own_contacts_title	Riqsisqaykikuna
+own_contacts_body	Save them in a file: locked with a password, or open, so that you can read it yourself.
+own_account_title	Cuentayki
+own_account_body	It is a key, made on your own device. See it, save it, and open your account on a new device.
+own_chats_title	Rimanakuyniykikuna
+own_chats_body	They are stored locked on your own device, not on our server. Keep a locked copy if you want one.
+check_title	Qawayta munaqkunapaq.
+check_lede	Well-known building blocks, and open source code. Don’t take our word for it.
+check_messages	Willakuykuna
+check_link	Iskay dispositivopa tinkuynin
+check_calls	Waqyaykuna
+check_device	Dispositivoykipi
+check_promise	Mana prometesqayku
+check_promise_body	No outside company has examined GhalBol’s security yet. We write the limits down too, openly.
+check_read	Imayna llamkasqanta ñawinchay
+check_source	GitHubpi código fuente
+get_lede	Install it, share your invitation as a link or QR picture, and talk.
+download	Uraykachiy
+reach_title	GhalBol ruwaq runaman qillqay.
+reach_body	You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other.
+reach_cta	GhalBolpi ñuqaman qillqamuway
 hero_alt	GhalBol: chiqap pachapi, pakasqa, willaykuna wan waqyaykuna llamk'anamanta llamk'anaman
-product_eyebrow	Ruru
-product_title	Willaq GhalBol
-feat_e2e_title	Rimanakuy manyamanta manyakama
-feat_e2e_body	Willaykuna qampa llamk'anaykipi sellakun. Apachiy qillqa chaskiq chiqaqchaykama mana sut'i pakasqa qillqata waqaychan.
-feat_call_title	Kunka wan widi yu waqyaykuna
-feat_call_body	Waqyaykuna llamk'anamanta llamk'anaman tinkukunku atikuptin, manchayqa llamp'u tinkuchiy chaka rupaypi, chayqa manam media pakayta kichanchu.
-feat_id_title	Llamk'anapaq kikin sut'i
-feat_id_body	Sapa churay kaylla pakasqa sut'ita paqarichin. QR icha t'inkiywan waqyay — mana teléfono yupay, mana ayllu yaykuy.
 cta_google_play	Google Play
 cta_linux_dl	Linux uraykachiy
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android uraykachiy
 cta_mac_dl	Mac uraykachiy
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Waqyaykuna
-invite_band_title	Huk kuti qhaway. Intirnitpi kaspa tinkukuy.
-invite_step1	https://ghalbol.com/connect/… t'inkiykita icha QR ta Waqyaymanta GhalBol ukhupi rakinakuy.
-invite_step2	Paykuna GhalBol ukhupi kichanku (icha ñawpaqta Play / Windows/Linuxmanta churanku).
-invite_step3	Iskaynin chayanakuptin, rimanakuy wan waqyaykuna tinkukunku.
-plat_eyebrow	GhalBol · Pata
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	GhalBol ta Playmanta churay. Chiqaqchasqa App Links waqyaykunata app ukhupi kichan atikuptin.
-cta_open_play	Play Store kichay
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Lluqsiy waqaychata kichay, chaymanta ./install.sh (sapa llamk'aqpaq) icha ./run.sh chaypi mallinaykipaq.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Sutikuna
-names_title	Rikch'a, ayllu, rikch'a
-names_body	Gotigin rikch'am (Maypi llamk'ana tariywan tinkun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ayllum. GhalBol rimay rurukunapaq rikch'am; kay tiyanaqa ghalbol.com. Willaqqa kunan lluqsiqmi. Q'ipi sutikuna wan tiyana ghalbol kakunku — huk simi.
 linux_eyebrow	Mesa
 linux_title	Linuxpaq GhalBol
 linux_lead	x86_64 ruway q'ipi. Waqaychata kichay chaymanta ./install.sh (sapa llamk'aqpaq, ~/.local ukhupi) icha ./run.sh chaypi mallinaykipaq purichiy.
+linux_download	Linux q'ipita uraykachiy
 android_title	Androidpaq GhalBol
 android_lead	Mana Google Play kaqniyuq telefonokunapaq. Uraykachisqa archivota kichay, Android tapuptinqa churayta saqiy. Kaymanta utaq Google Playmanta musuqyachiyqa cuentaykita rimanakuynikikunatapas waqaychan.
 mac_title	Macpaq GhalBol
-linux_download	Linux q'ipita uraykachiy
 invite_kicker	Waqyay
 invite_h1	GhalBolman yaykuy
 invite_plain	Kay waqyayta Google Playman mana rikuchispa churay

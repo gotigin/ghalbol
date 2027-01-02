@@ -15,50 +15,76 @@ cancellation	منسوخی
 about	متعلق
 back_home	گھر واپس
 home_title	GhalBol — خُفیہ پٲغام رساوُن والہِ
-hero_title	دۄن انسانَن درمیان چھُ نہٕ کانٛہہ سرحد.
-hero_lede	1:1 لؠکھُن تہٕ آواز/ویڈیو کال — فون نمبر چھُنہٕ، چابی تہٕ نقل تُہنٛدِس ڈیوائس پؠٹھ.
-cta_see	پٲغام رساوُن والہِ وُچھِو
-cta_play	Play پؠٹھ نِیِو
+hero_title	لوٗکَن درمیان چھُ نہٕ کانٛہہ سرحد.
+hero_lede	Messages and calls that only you and the people you talk to can open. No phone number, no email address.
+nav_how	یہِ کِتھٕ پٲٹھۍ چھُ کٲم کران
+nav_see	أسۍ کیا چھِ وُچھان
+encryption	اِنکرپشن
+get_app	GhalBol حٲصل کٔرِو
+cta_how	یہِ کِتھٕ پٲٹھۍ چھُ تُہٕنٛز رٲچھ کران
+story_title	Follow one message.
+story_lede	You write “I have arrived.” This is what happens next.
+story_msg	I have arrived.
+step1_title	Your device locks it.
+step1_body	It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.
+step2_title	We carry it, and we can’t open it.
+step2_body	This is how your words look on our server. We have no key that turns them back.
+step3_title	Only their device opens it.
+step3_body	It tells us that the message has arrived. We erase the box at once.
+story_last	Nobody picks it up? Then we erase it after 30 days.
+see_title	سون سرور کیا چھُ وُچھان.
+see_lede	We would rather tell you exactly what we see than promise that we see nothing.
+cant_title	أسۍ ہؠکَو نہٕ وُچھِتھ
+cant_write	What you write
+cant_photos	Your photos and voice notes
+cant_calls	What you say and show in a call
+cant_key	Your private key and your password
+do_title	أسۍ چھِ وُچھان
+do_record	Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.
+do_calls	When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.
+do_address	Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.
+see_more	See the whole list
+calls_title	Calls go straight to the other person.
+calls_body	Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.
+calls_hide	You don’t want the other person to see your internet address? Switch on “Hide my address”.
+own_title	What is yours stays yours.
+own_lede	Take it with you whenever you like. The app explains each choice, and you decide.
+own_contacts_title	تُہٕنٛدۍ رابطہٕ
+own_contacts_body	Save them in a file: locked with a password, or open, so that you can read it yourself.
+own_account_title	تُہٕنٛد اکاونٹ
+own_account_body	It is a key, made on your own device. See it, save it, and open your account on a new device.
+own_chats_title	تُہٕنٛز چیٹ
+own_chats_body	They are stored locked on your own device, not on our server. Keep a locked copy if you want one.
+check_title	For those who want to check.
+check_lede	Well-known building blocks, and open source code. Don’t take our word for it.
+check_messages	پیغام
+check_link	Connection between two devices
+check_calls	کال
+check_device	تُہٕنٛدِس ڈیوائسَس پؠٹھ
+check_promise	What we don’t promise
+check_promise_body	No outside company has examined GhalBol’s security yet. We write the limits down too, openly.
+check_read	Read how it works
+check_source	GitHub پؠٹھ سورس کوڈ
+get_lede	Install it, share your invitation as a link or QR picture, and talk.
+download	ڈاؤن لوڈ
+reach_title	Write to the person who makes GhalBol.
+reach_body	You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other.
+reach_cta	مےٚ لیٖکھِو GhalBol پؠٹھ
 hero_alt	GhalBol: اصل وقت، نجی، ڈیوائس پؠٹھ ڈیوائس پٲغام تہٕ کال
-product_eyebrow	پروڈکٹ
-product_title	GhalBol پٲغام رساوُن والہِ
-feat_e2e_title	سرٕ پؠٹھ سرٕ گَل
-feat_e2e_body	پٲغام چھِ تُہنٛدِس ڈیوائس پؠٹھ مُہر لگاون. پۄہنٛچ صندوق چھُ صرف اَنٛدَر خُفیہ لؠکھُن تھاوان یتام رَٹن والہِ ماننہٕ.
-feat_call_title	آواز تہٕ ویڈیو کال
-feat_call_body	کال چھِ ییلہِ ممکن آسہِ ڈیوائس پؠٹھ ڈیوائس جوڑان، ورنہِ اکہِ ہلکہِ ہم آہنگی پل ذٔریعہٕ یُس میڈیا کُنہِ تہِ ڈِکرِپٹ چھُنہٕ کران.
-feat_id_title	ڈیوائس ہُند پنُن پہچان
-feat_id_body	پرؠتھ انسٹال چھُ مقٲمی کرپٹوگرافک پہچان بناوان. QR یا لنک سٟتۍ دعوت — فون نمبر یا سماجی لاگ اِن چھُنہٕ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ڈاؤن لوڈ
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android ڈاؤن لوڈ
 cta_mac_dl	Mac ڈاؤن لوڈ
 cta_app_store	App Store
-invite_eyebrow	GhalBol · دعوت
-invite_band_title	اکہِ لٹہِ سکین کٔرِو. آن لائن آسہِ تیلہِ جوڑِو.
-invite_step1	GhalBol ہٕنزِ دعوت پؠٹھ پنُن https://ghalbol.com/connect/… لنک یا QR شیئر کٔرِو.
-invite_step2	تِم چھِ یہِ GhalBol منٛز کھولان (یا گوڈٕ Play / Windows/Linux پؠٹھ انسٹال کران).
-invite_step3	ییلہِ دۄشوے پۄہنٛچِتھ ہٮ۪کن، گَل تہٕ کال چھِ جوڑان.
-plat_eyebrow	GhalBol · پلیٹ فارم
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Play پؠٹھ GhalBol انسٹال کٔرِو. تصدیق شُدہ App Links چھِ دعوت ییلہِ ممکن آسہِ سیدھے ایپ منٛز کھولان.
-cta_open_play	Play Store کھولِو
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	ریلیز آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	ناو
-names_title	تجارتی نشان، کمپنی، برانڈ
-names_body	Gotigin چھُ تجارتی نشان (یتہِ ٹیکنالوجی دریافتَس سٟتۍ مِلان چھِ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED چھُ کمپنی. GhalBol چھُ رابطٕہٕ پروڈکٹ ہُند برانڈ؛ یہِ سائٹ چھُ ghalbol.com. پٲغام رساوُن والہِ چھُ از نِران. پیکج ناو تہٕ ڈومین چھِ ghalbol روزان — اکھ لفظ.
 linux_eyebrow	ڈیسک ٹاپ
 linux_title	Linux خٲطرٕ GhalBol
 linux_lead	x86_64 پیداوار بنڈل. آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف، ~/.local اندر) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh چلاوِو.
+linux_download	Linux بنڈل ڈاؤن لوڈ کٔرِو
 android_title	Android خٲطرٕ GhalBol
 android_lead	یِمن فونن منٛز Google Play چھُ نہٕ، تِہنٛدِ خٲطرٕ۔ ڈاؤنلوڈ کٔرمٕژ فایل کھولِو تہٕ Android پرٛژھِ تہٕ انسٹال کرنٕچ اجازت دِیو۔ یَتہِ پؠٹھہٕ یا Google Play پؠٹھہٕ اپڈیٹ کرنہٕ سٟتؠ چھِ تُہنٛد اکاؤنٹ تہٕ چیٹ روزان۔
 mac_title	Mac خٲطرٕ GhalBol
-linux_download	Linux بنڈل ڈاؤن لوڈ کٔرِو
 invite_kicker	دعوت
 invite_h1	GhalBol پؠٹھ رَلِو
 invite_plain	یہِ دعوت Google Play ہاونہٕ ورٲے اِنسٹال کٔرِو

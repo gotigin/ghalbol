@@ -15,50 +15,76 @@ cancellation	Jeheja rei
 about	Ore rehegua
 back_home	Ejevy ñepyrũme
 home_title	GhalBol — ñe'ẽmondoha ñemi
-hero_title	Ndaipóri tembe'y mokõi tapicha pa'ũme.
-hero_lede	Jehaipy ha ñehenói ayvu/ta'ãngamýi 1:1 — ndaipóri papapy pumbyry, ñe'ẽñemi ha jehaipy oĩ nde mba'e'okápe.
-cta_see	Ehecha ñe'ẽmondoha
-cta_play	Egueru Play-pe
+hero_title	Ndaipóri tetã rembe’y yvypóra apytépe.
+hero_lede	Marandu ha ñehenói nde ha umi reñe’ẽva hendive añoite ikatúva oipe’a. Ndaipóri pumbyry papapy, ndaipóri ñanduti veve.
+nav_how	Mba’éichapa omba’apo
+nav_see	Mba’épa rohecha
+encryption	Ñemoñemi
+get_app	Eguereko GhalBol
+cta_how	Mba’éichapa nemo’ã
+story_title	Ehapykueho peteĩ marandu.
+story_lede	Rehai: “Aguahẽma.” Upéi kóva oiko.
+story_msg	Aguahẽma.
+step1_title	Ne mba’e’oka omboty.
+step1_body	It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.
+step2_title	Ore rogueraha, ha ndaikatúi roipe’a.
+step2_body	This is how your words look on our server. We have no key that turns them back.
+step3_title	Imba’e’oka añoite oipe’a.
+step3_body	It tells us that the message has arrived. We erase the box at once.
+story_last	Avave ndohupytýi? Upéicharõ rombogue 30 ára rire.
+see_title	Mba’épa ohecha ore servidor.
+see_lede	We would rather tell you exactly what we see than promise that we see nothing.
+cant_title	Ndaikatúi rohecha
+cant_write	Mba’épa rehai
+cant_photos	Ne ra’ãnga ha ne ñe’ẽ marandu
+cant_calls	Mba’épa ere ha rehechauka ñehenóime
+cant_key	Nde llave ñemigua ha ne ñe’ẽñemi
+do_title	Rohecha
+do_record	Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.
+do_calls	When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.
+do_address	Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.
+see_more	Ehecha opaite lista
+calls_title	Ñehenói oho hekopete ambuévape.
+calls_body	Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.
+calls_hide	You don’t want the other person to see your internet address? Switch on “Hide my address”.
+own_title	Ne mba’éva opyta ne mba’éramo.
+own_lede	Take it with you whenever you like. The app explains each choice, and you decide.
+own_contacts_title	Ne kontáktokuéra
+own_contacts_body	Save them in a file: locked with a password, or open, so that you can read it yourself.
+own_account_title	Ne kuénta
+own_account_body	It is a key, made on your own device. See it, save it, and open your account on a new device.
+own_chats_title	Ne ñemongeta
+own_chats_body	They are stored locked on your own device, not on our server. Keep a locked copy if you want one.
+check_title	Umi ohechasévape g̃uarã.
+check_lede	Well-known building blocks, and open source code. Don’t take our word for it.
+check_messages	Marandukuéra
+check_link	Joaju mokõi mba’e’oka apytépe
+check_calls	Ñehenói
+check_device	Ne mba’e’okápe
+check_promise	Mba’épa norome’ẽi ñe’ẽme
+check_promise_body	No outside company has examined GhalBol’s security yet. We write the limits down too, openly.
+check_read	Emoñe’ẽ mba’éichapa omba’apo
+check_source	Código fuente GitHub-pe
+get_lede	Install it, share your invitation as a link or QR picture, and talk.
+download	Emboguejy
+reach_title	Ehai GhalBol apohárape.
+reach_body	You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other.
+reach_cta	Ehai chéve GhalBol-pe
 hero_alt	GhalBol: ára pukukue, ñemi, marandu ha ñehenói mba'e'oka guive mba'e'okápe
-product_eyebrow	Mba'e
-product_title	Ñe'ẽmondoha GhalBol
-feat_e2e_title	Ñemongeta tembe'ýgui tembe'ýpe
-feat_e2e_body	Marandu oñemohenda nde mba'e'okápe. Kasilla ñeme'ẽ oguereko jehaipy ñemi ndojehechái peve ohupytyva omoneĩ.
-feat_call_title	Ñehenói ayvu ha ta'ãngamýi
-feat_call_body	Ñehenói ojoaju mba'e'oka guive mba'e'okápe ikatúramo, térã jepokuaa mbarete'ỹ rupive nomoĩri marandu.
-feat_id_title	Téra mba'e'oka mba'éva
-feat_id_body	Peteĩteĩ ñemoĩ omoheñói téra ñemi tendagua. Ehenói QR térã joaju rupive — ndaipóri papapy pumbyry térã jeike atyguasu.
 cta_google_play	Google Play
 cta_linux_dl	Linux ñemboguejy
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android ñemboguejy
 cta_mac_dl	Mac ñemboguejy
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Ñehenói
-invite_band_title	Ema'ẽ peteĩ jey. Ejuaju reime jave ñandutípe.
-invite_step1	Emoherakuã nde joaju https://ghalbol.com/connect/… térã QR Ñehenóigui GhalBol-pe.
-invite_step2	Ha'ekuéra oipe'a GhalBol-pe (térã oñepyrũ omoĩ Play / Windows/Linux guive).
-invite_step3	Mokõive ojehupyty jave, ñemongeta ha ñehenói ojoaju.
-plat_eyebrow	GhalBol · Tenda
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Emoĩ GhalBol Play guive. App Links ojehechapyréva oipe'a ñehenói pya'e tembipuru'ípe ikatúramo.
-cta_open_play	Eipe'a Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Eipe'a ñeñongatu ñemosẽ, upéi ./install.sh (peteĩteĩ puruhárape) térã ./run.sh eha'ã hag̃ua upépe.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Téra
-names_title	Terañemi, atýra, terañemi
-names_body	Gotigin ha'e terañemi (Moõpa tembiporu ojuajú ojejuhúvare). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ha'e atýra. GhalBol ha'e terañemi mba'e ñe'ẽmondo; ko tenda ha'e ghalbol.com. Ñe'ẽmondoha ha'e ojehecháva ko árape. Téra mbyaty ha tenda opyta ghalbol — ñe'ẽ peteĩ.
 linux_eyebrow	Mesa mba'apo
 linux_title	GhalBol Linux peg̃uarã
 linux_lead	Mbyaty apo x86_64. Eipe'a ñeñongatu ha ejapo ./install.sh (peteĩteĩ puruhárape, ~/.local ryepýpe) térã ./run.sh eha'ã hag̃ua upépe.
+linux_download	Emboguejy Linux mbyaty
 android_title	GhalBol Android peg̃uarã
 android_lead	Umi telefono ndorekóiva Google Play-pe g̃uarã. Eipe'a pe marandurenda reguejyva'ekue ha emoneĩ ñemohenda Android oporandúrõ. Ñembopyahu ko'águi térã Google Play-gui oñongatu ne kuenta ha ne ñemongeta.
 mac_title	GhalBol Mac peg̃uarã
-linux_download	Emboguejy Linux mbyaty
 invite_kicker	Ñehenói
 invite_h1	Eike GhalBol-pe
 invite_plain	Emohenda ehechauka'ỹre ko ñehenói Google Play-pe

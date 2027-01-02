@@ -15,50 +15,76 @@ cancellation	Joojinta
 about	Nagu saabsan
 back_home	Ku noqo guriga
 home_title	GhalBol — wariye qarsoon
-hero_title	Xuduud ma dhexmarto laba qof.
-hero_lede	Qoraal iyo wicitaanno cod/muuqaal 1:1 — lambarka taleefan la'aan, furayaasha iyo qoraalada qalabkaaga.
-cta_see	Eeg wariyaha
-cta_play	Ka hel Play
+hero_title	Xuduud ma dhex taal dadka.
+hero_lede	Farriimo iyo wicitaanno aad adiga iyo dadka aad la hadasho oo keliya furi kartaan. Lambar taleefan ma jiro, cinwaan iimayl ma jiro.
+nav_how	Sida uu u shaqeeyo
+nav_see	Waxa aan aragno
+encryption	Sirayn
+get_app	Hel GhalBol
+cta_how	Sida uu kuu ilaaliyo
+story_title	Raac hal farriin.
+story_lede	Waxaad qortaa: “Waan soo gaadhay.” Waxan ayaa xiga.
+story_msg	Waan soo gaadhay.
+step1_title	Qalabkaaga ayaa quful ku xira.
+step1_body	Waxay gashaa sanduuq uu furi karo oo keliya qalabka qofka kale. Qalabkaaga ayaa saxiixa, si ay u ogaadaan inay adiga kaa timid.
+step2_title	Annagaa qaadna, mana furi karno.
+step2_body	Sidan ayay ereyadaadu uga muuqdaan server-keenna. Ma hayno fure dib u soo celiya.
+step3_title	Qalabkooda oo keliya ayaa fura.
+step3_body	Waxay noo sheegtaa in farriintu gaadhay. Isla markiiba sanduuqa waan tirtirnaa.
+story_last	Cidna ma qaadan? Markaas 30 maalmood kaddib waan tirtirnaa.
+see_title	Waxa server-keennu arko.
+see_lede	Waxaan ka doorbidnaa inaan si sax ah kuugu sheegno waxa aan aragno intii aan ballanqaadi lahayn inaanan waxba arkin.
+cant_title	Ma arki karno
+cant_write	Waxa aad qorto
+cant_photos	Sawirradaada iyo farriimaha codka
+cant_calls	Waxa aad wicitaan ku tidhaahdo oo ku tusto
+cant_key	Furahaaga gaarka ah iyo eraygaaga sirta ah
+do_title	Waan aragnaa
+do_record	Furaha u qora furaha kale, goorta, iyo inta farriintu le'eg tahay. Qoraalkan waxaan tirtirnaa 30 maalmood kaddib marka farriinta la qaado ama ay dhacdo.
+do_calls	Goorta wicitaan maro server-keenna, iyo inta uu socdo. Qoraalkan kuma jiraan furayaal, magacyo ama cinwaanno.
+do_address	Cinwaankaaga internet-ka inta aad ku xiran tahay, sida degel kasta. Liis ma hayno. Kaliya marka wax fashilmaan ayuu ku hadhi karaa diiwaanka khaladaadka.
+see_more	Arag liiska oo dhan
+calls_title	Wicitaannadu si toos ah ayay ugu tagaan qofka kale.
+calls_body	Codka iyo fiidiyowga aad la yeelato xiriirradaada waxay ka tagaan qalab ilaa qalab mar kasta oo shabakaduhu oggolaadaan. Haddii kale, server-keenna ayaa gudbiya wicitaanka. Quful ayuu ku sii xiran yahay, markaa ma dhegeysan karno mana daawan karno.
+calls_hide	Ma doonaysaa in qofka kale uusan arkin cinwaankaaga internet-ka? Daar “Qari cinwaankayga”.
+own_title	Waxaaga waxaaga ayay ahaanayaan.
+own_lede	Qaado mar kasta oo aad rabto. App-ku wuxuu sharraxaa doorasho kasta, adiguna waad go'aansataa.
+own_contacts_title	Xiriirradaada
+own_contacts_body	Ku kaydi fayl: mid eray sir ah lagu xiray, ama mid furan si aad adigu u akhrido.
+own_account_title	Akoonkaaga
+own_account_body	Waa fure lagu sameeyay qalabkaaga. Arag, kaydi, oo akoonkaaga ku fur qalab cusub.
+own_chats_title	Wada sheekaysigaaga
+own_chats_body	Waxay ku kaydsan yihiin quful qalabkaaga, ee kuma jiraan server-keenna. Hayso nuqul qufulan haddii aad rabto.
+check_title	Kuwa doonaya inay hubiyaan.
+check_lede	Qaybo si fiican loo yaqaan iyo kood il furan. Ha ku kalsoonaan hadalkeenna oo keliya.
+check_messages	Farriimo
+check_link	Xiriirka laba qalab
+check_calls	Wicitaanno
+check_device	Qalabkaaga
+check_promise	Waxa aanan ballanqaadin
+check_promise_body	Weli shirkad dibadeed ma baarin amniga GhalBol. Xaddidaadaha sidoo kale si furan ayaan u qornaa.
+check_read	Akhri sida uu u shaqeeyo
+check_source	Koodhka isha ee GitHub
+get_lede	Ku rakib, la wadaag casuumaddaada link ahaan ama sawir QR ah, oo hadal.
+download	Soo deji
+reach_title	U qor qofka sameeya GhalBol.
+reach_body	Uma baahnid inaad sheegto cidda aad tahay. Lambar taleefan ma jiro, cinwaan iimayl ma jiro. Farriintaadu way xiran tahay, sida mid kasta oo kale.
+reach_cta	Iigu soo qor GhalBol
 hero_alt	GhalBol: waqti dhab ah, gaar ah, farriimo iyo wicitaanno qalab ilaa qalab
-product_eyebrow	Alaab
-product_title	Wariyaha GhalBol
-feat_e2e_title	Sheeko dhammaad ilaa dhammaad
-feat_e2e_body	Farriimaha waxaa lagu shaabadeeyaa qalabkaaga. Sanduuqa gudbinta wuxuu hayaa oo keliya qoraal qarsoon oo aan la arki karin ilaa qaataha uu xaqiijiyo.
-feat_call_title	Wicitaanno cod iyo muuqaal
-feat_call_body	Wicitaannadu waxay isku xiraan qalab ilaa qalab marka ay suurtagal tahay, haddii kale buundo isku-duwid fudud oo aan waligeed furin warbaahinta.
-feat_id_title	Aqoonsiga qalabka
-feat_id_body	Rakibid kasta waxay abuurtaa aqoonsi qarsoodi ah oo maxalli ah. Ku casuun QR ama xiriir — lambarka taleefan la'aan iyo gelitaan bulsho la'aan.
 cta_google_play	Google Play
 cta_linux_dl	Soo dejinta Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Soo dejinta Android
 cta_mac_dl	Soo dejinta Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Casuumado
-invite_band_title	Hal mar iskaanka. Ku xir markaad khadka ku jirto.
-invite_step1	La wadaag xiriirkaaga https://ghalbol.com/connect/… ama QR Casuumaadda GhalBol.
-invite_step2	Waxay ku furayaan GhalBol (ama marka hore waxay ka rakibaan Play / Windows/Linux).
-invite_step3	Marka labaduba la gaari karo, sheekada iyo wicitaannadu way isku xiraan.
-plat_eyebrow	GhalBol · Madallo
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Ka rakib GhalBol Play. App Links la xaqiijiyay waxay casuumadaha si toos ah ugu furtaa app-ka marka ay suurtagal tahay.
-cta_open_play	Fur Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Ka fur kaydka sii-deynta, ka dib ./install.sh (isticmaale kasta) ama ./run.sh si aad meesha ugu tijaabiso.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Magacyo
-names_title	Summad ganacsi, shirkad, summad
-names_body	Gotigin waa summadda ganacsiga (Meesha tignoolajiyadu ay la kulanto daahfurka). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED waa shirkadda. GhalBol waa summadda alaabada isgaarsiinta; goobtani waa ghalbol.com. Wariyaha ayaa maanta soo baxaya. Magacyada xirmada iyo bogga way sii ahaanayaan ghalbol — hal eray.
 linux_eyebrow	Miiska
 linux_title	GhalBol ee Linux
 linux_lead	Xirmo wax-soo-saar x86_64. Ka fur kaydka ka dibna socodsii ./install.sh (isticmaale kasta, gudaha ~/.local) ama ./run.sh si aad meesha ugu tijaabiso.
+linux_download	Soo deji xirmada Linux
 android_title	GhalBol ee Android
 android_lead	Taleefannada aan lahayn Google Play. Fur faylka la soo dejiyey oo oggolow rakibidda haddii Android ku weydiiyo. Cusboonaysiinta halkan ama Google Play waxay hayaan akoonkaaga iyo sheekooyinkaaga.
 mac_title	GhalBol ee Mac
-linux_download	Soo deji xirmada Linux
 invite_kicker	Casuumaad
 invite_h1	Ku biir GhalBol
 invite_plain	Ku rakib adigoon Google Play tusin casuumaaddan

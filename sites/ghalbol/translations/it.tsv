@@ -15,50 +15,76 @@ cancellation	Disdetta
 about	Informazioni
 back_home	Torna all'inizio
 home_title	GhalBol — messenger cifrato
-hero_title	Nessun confine tra due persone.
-hero_lede	Testo 1:1 e chiamate voce/video — senza numero di telefono; chiavi e trascrizioni sul tuo dispositivo.
-cta_see	Vedi il messenger
-cta_play	Scaricalo su Play
+hero_title	Nessun confine tra le persone.
+hero_lede	Messaggi e chiamate che solo tu e le persone con cui parli potete aprire. Nessun numero di telefono, nessun indirizzo e-mail.
+nav_how	Come funziona
+nav_see	Cosa vediamo
+encryption	Crittografia
+get_app	Scarica GhalBol
+cta_how	Come ti protegge
+story_title	Segui un messaggio.
+story_lede	Scrivi: «Sono a casa.» Ecco cosa succede dopo.
+story_msg	Sono a casa.
+step1_title	Il tuo dispositivo lo chiude a chiave.
+step1_body	Finisce in una scatola che solo il dispositivo dell’altra persona può aprire. Il tuo dispositivo lo firma, così l’altra persona sa che viene da te.
+step2_title	Noi lo trasportiamo e non possiamo aprirlo.
+step2_body	Ecco come appaiono le tue parole sul nostro server. Non abbiamo nessuna chiave per farle tornare com’erano.
+step3_title	Solo il suo dispositivo lo apre.
+step3_body	Ci comunica che il messaggio è arrivato. Cancelliamo subito la scatola.
+story_last	Nessuno lo ritira? Allora lo cancelliamo dopo 30 giorni.
+see_title	Cosa vede il nostro server.
+see_lede	Preferiamo dirti esattamente cosa vediamo piuttosto che promettere di non vedere nulla.
+cant_title	Non possiamo vedere
+cant_write	Quello che scrivi
+cant_photos	Le tue foto e i messaggi vocali
+cant_calls	Quello che dici e mostri in una chiamata
+cant_key	La tua chiave privata e la tua password
+do_title	Vediamo
+do_record	Quale chiave scrive a quale chiave, quando, e quanto è grande il messaggio. Cancelliamo questa nota 30 giorni dopo che il messaggio è stato ritirato o è scaduto.
+do_calls	Quando una chiamata passa dal nostro server e quanto dura. Questa nota non contiene chiavi, nomi o indirizzi.
+do_address	Il tuo indirizzo internet mentre sei connesso, come fa ogni sito web. Non teniamo nessun elenco. Solo se qualcosa non riesce può restare in un registro degli errori.
+see_more	Vedi l’elenco completo
+calls_title	Le chiamate vanno dritte all’altra persona.
+calls_body	Voce e video con i tuoi contatti vanno da dispositivo a dispositivo ogni volta che le reti lo permettono. Altrimenti il nostro server inoltra la chiamata. Resta chiusa a chiave, quindi non possiamo ascoltare né guardare.
+calls_hide	Non vuoi che l’altra persona veda il tuo indirizzo internet? Attiva «Nascondi il mio indirizzo».
+own_title	Ciò che è tuo resta tuo.
+own_lede	Portalo con te quando vuoi. L’app spiega ogni scelta e tu decidi.
+own_contacts_title	I tuoi contatti
+own_contacts_body	Salvali in un file: chiuso con una password, oppure aperto, per poterlo leggere tu.
+own_account_title	Il tuo account
+own_account_body	È una chiave creata sul tuo dispositivo. Guardala, salvala e apri il tuo account su un nuovo dispositivo.
+own_chats_title	Le tue chat
+own_chats_body	Sono conservate chiuse a chiave sul tuo dispositivo, non sul nostro server. Tieni una copia chiusa, se vuoi.
+check_title	Per chi vuole verificare.
+check_lede	Componenti ben noti e codice sorgente aperto. Non fidarti solo della nostra parola.
+check_messages	Messaggi
+check_link	Connessione tra due dispositivi
+check_calls	Chiamate
+check_device	Sul tuo dispositivo
+check_promise	Cosa non promettiamo
+check_promise_body	Nessuna azienda esterna ha ancora esaminato la sicurezza di GhalBol. Scriviamo anche i limiti, apertamente.
+check_read	Leggi come funziona
+check_source	Codice sorgente su GitHub
+get_lede	Installalo, condividi il tuo invito come link o immagine QR, e parla.
+download	Scarica
+reach_title	Scrivi alla persona che fa GhalBol.
+reach_body	Non devi dire chi sei. Nessun numero di telefono, nessun indirizzo e-mail. Il tuo messaggio è chiuso a chiave, come tutti gli altri.
+reach_cta	Scrivimi su GhalBol
 hero_alt	GhalBol: in tempo reale, privato, messaggi e chiamate tra pari
-product_eyebrow	Prodotto
-product_title	Messenger GhalBol
-feat_e2e_title	Chat da estremo a estremo
-feat_e2e_body	I messaggi sono sigillati sul tuo dispositivo. La casella di consegna tiene solo testo cifrato opaco finché il destinatario non lo conferma.
-feat_call_title	Chiamate voce e video
-feat_call_body	Le chiamate si collegano tra pari quando si può, altrimenti tramite un ponte di coordinamento leggero che non decifra mai i media.
-feat_id_title	Identità del dispositivo
-feat_id_body	Ogni installazione crea un'identità crittografica locale. Invito con QR o link — senza numero di telefono né accesso social.
 cta_google_play	Google Play
 cta_linux_dl	Download Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Download Android
 cta_mac_dl	Download Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Inviti
-invite_band_title	Una scansione. Connessione quando sei online.
-invite_step1	Condividi il link https://ghalbol.com/connect/… o il QR da Invita in GhalBol.
-invite_step2	L'altra persona lo apre in GhalBol (o installa prima da Play o da Windows/Linux).
-invite_step3	Quando entrambi sono raggiungibili, chat e chiamate si collegano.
-plat_eyebrow	GhalBol · Piattaforme
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Installa GhalBol da Play. Gli App Links verificati aprono gli inviti direttamente nell'app quando è possibile.
-cta_open_play	Apri Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Estrai l'archivio della versione, poi ./install.sh (per utente) o ./run.sh per provarlo sul posto.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Nomi
-names_title	Marchio, società, marca
-names_body	Gotigin è il marchio (Dove la tecnologia incontra la scoperta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED è la società. GhalBol è la marca dei prodotti di comunicazione; questo sito è ghalbol.com. Il messenger è ciò che esce oggi. I nomi dei pacchetti e il dominio restano ghalbol — una sola parola.
 linux_eyebrow	Desktop
 linux_title	GhalBol per Linux
 linux_lead	Pacchetto di produzione x86_64. Estrai l'archivio, poi esegui ./install.sh (per utente, in ~/.local) o ./run.sh per provarlo sul posto.
+linux_download	Scarica il pacchetto Linux
 android_title	GhalBol per Android
 android_lead	Per telefoni senza Google Play. Apri il file scaricato e consenti l'installazione se Android lo chiede. Gli aggiornamenti da qui o da Google Play mantengono il tuo account e le tue chat.
 mac_title	GhalBol per Mac
-linux_download	Scarica il pacchetto Linux
 invite_kicker	Invito
 invite_h1	Entra su GhalBol
 invite_plain	Installa senza mostrare questo invito a Google Play

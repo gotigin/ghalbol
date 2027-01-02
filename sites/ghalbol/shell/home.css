@@ -32,53 +32,93 @@ html:not(.site-starting) .ht { font-family: "Home Plex", system-ui, -apple-syste
 /* While the canvas starts: under the start-up screen, taking part in nothing. */
 html.site-starting .ht { position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; }
 
-.ht { background: #eef2f8; color: #0b1220; line-height: 1.45; }
+.ht { background: #f1f0f7; color: #14132b; line-height: 1.45; }
 .ht[hidden] { display: none !important; }
 .ht * { box-sizing: border-box; }
 .ht a { text-decoration: none; }
 .ht img { display: block; }
 .ht img[data-src] { display: none; }
-.ht h1, .ht h2, .ht h3, .ht p { margin: 0; overflow-wrap: break-word; }
-.ht h1, .ht h2 { font-size: 37px; line-height: 1.15; font-weight: 700; }
-.ht h3 { font-size: 24px; line-height: 1.25; font-weight: 700; color: #10236d; }
-.ht p { font-size: 19px; color: #5a6b7d; }
-.ht p.ht-lede { font-size: 21px; }
-.ht p.ht-eyebrow { font-size: 17px; font-weight: 700; color: #0183fb; }
+.ht h1, .ht h2, .ht h3, .ht p, .ht dl, .ht dd { margin: 0; overflow-wrap: break-word; }
+.ht h1 { font-size: 41px; line-height: 1.08; font-weight: 700; }
+.ht h2 { font-size: 33px; line-height: 1.15; font-weight: 700; }
+.ht h3 { font-size: 23px; line-height: 1.25; font-weight: 700; }
+.ht p { font-size: 18px; color: #55536f; }
+.ht p.ht-lede { font-size: 20px; max-width: 46em; color: #14132b; }
+.ht p.ht-tech { font-size: 14px; font-weight: 700; margin-top: auto; }
 
-.ht-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px; background: #fff; }
-.ht .ht-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #10236d; font-size: 21px; font-weight: 700; }
+.ht-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 12px; background: #0d0e22; }
+.ht .ht-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; font-size: 20px; font-weight: 700; }
 .ht-nav { display: flex; flex-wrap: wrap; gap: 4px; }
 .ht-nav a, .ht-nav button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px;
-  border: 0; border-radius: 6px; background: #fff; color: #0b1220;
+  border: 0; border-radius: 10px; background: none; color: #fff;
   font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
 }
-.ht-nav a:hover, .ht-nav button:hover { background: #e4eaf3; }
+.ht-nav a:hover, .ht-nav button:hover { background: #2b2a4a; }
 .ht-nav button[hidden] { display: none; }
 
-.ht-band { display: flex; flex-direction: column; gap: 18px; padding: 56px max(16px, calc((100% - 1080px) / 2)); }
-.ht-alt { background: #e4eaf3; }
-.ht-hero, .ht-cards { display: flex; flex-direction: column; gap: 16px; }
-.ht-hero > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.ht-feature { width: 100%; height: auto; border-radius: 16px; }
-.ht-card { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px 24px; background: #fff; border: 1px solid #c5d0de; border-radius: 24px; }
-.ht p.ht-btns { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.ht-hero { position: relative; overflow: hidden; background: #0d0e22; }
+.ht-copy { position: relative; z-index: 1; max-width: 652px; display: flex; flex-direction: column; gap: 18px; padding: 28px 16px 0; }
+.ht .ht-copy h1, .ht .ht-copy p { color: #fff; }
+.ht-hero .ht-tall { width: 100%; height: min(100vw, max(560px, 70vw)); object-fit: cover; object-position: 50% 0; margin-top: -24px; }
+.ht-hero .ht-wide, .ht-hero .ht-wide[data-src] { display: none; }
+
+.ht-band { display: flex; flex-direction: column; gap: 14px; padding: 72px max(16px, calc((100% - 1080px) / 2)); }
+.ht-calls { background: #dfe6fb; }
+.ht-night { background: #0d0e22; color: #fff; }
+.ht .ht-night p, .ht .ht-night dd { color: #b9b5d2; }
+.ht .ht-night p.ht-tech { color: #ffb983; }
+.ht .ht-night p.ht-last { margin-top: 12px; font-size: 20px; font-weight: 700; color: #ffb983; }
+.ht-cards, .ht-two { display: flex; flex-direction: column; gap: 16px; }
+.ht-cards { margin-top: 22px; }
+.ht-card, .ht-step { flex: 1 1 0; min-width: 0; border-radius: 18px; }
+.ht-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; background: #fff; }
+.ht-card ul { list-style: none; width: 100%; margin: 0; padding: 0; font-size: 18px; }
+.ht-card li { padding: 13px 0; border-top: 1px solid #cfcce0; }
+.ht-cant { background: #17162f; color: #fff; }
+.ht-cant li { border-color: #3a3860; font-size: 19px; }
+.ht-step { display: flex; flex-direction: column; padding: 12px; background: #17162f; }
+.ht-step > div:last-child { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px 12px 14px; }
+.ht-pic { position: relative; height: 250px; display: flex; align-items: center; justify-content: center; border-radius: 16px; overflow: hidden; background: #211f41; }
+.ht-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ht-sent, .ht-got { max-width: 86%; padding: 14px 20px; border-radius: 18px; background: #1668f0; font-size: 21px; }
+.ht-got { background: #138a58; }
+.ht-cipher { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 12px; border-radius: 12px; background: #0d0e22dd; color: #ffd9b8; font-size: 14px; direction: ltr; }
+.ht-two > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.ht-phone { align-items: center; }
+.ht-phone img { width: 290px; height: auto; border: 8px solid #0b0b18; border-radius: 32px; }
+.ht dl { margin: 20px 0 8px; border-bottom: 1px solid #3a3860; font-size: 18px; }
+.ht dl > div { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-top: 1px solid #3a3860; }
+.ht dt { font-weight: 700; }
+.ht p.ht-btns { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 10px; }
 .ht .ht-go, .ht .ht-btn {
-  display: inline-flex; align-items: center; min-height: 48px; padding: 10px 18px;
-  border: 1px solid #c5d0de; border-radius: 16px; background: #fff; color: #0b1220;
-  font-size: 17px; line-height: 1.3; font-weight: 700;
+  display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px;
+  border-radius: 10px; font-size: 17px; line-height: 1.3; font-weight: 700;
 }
-.ht .ht-btn:hover { background: #e4eaf3; }
-.ht .ht-go { border-color: #0183fb; border-radius: 6px; background: #0183fb; color: #fff; }
-.ht .ht-go:hover { background: #0170d8; }
-.ht a:focus-visible, .ht button:focus-visible { outline: 3px solid #10236d; outline-offset: 2px; }
+.ht .ht-btn { background: #fff; color: #14132b; box-shadow: inset 0 0 0 1px #cfcce0; }
+.ht .ht-btn:hover { background: #e4e2ef; }
+.ht .ht-hero .ht-btn, .ht .ht-night .ht-btn { background: #2b2a4a; color: #fff; box-shadow: none; }
+.ht .ht-hero .ht-btn:hover, .ht .ht-night .ht-btn:hover { background: #3a3860; }
+.ht .ht-go { background: #1668f0; color: #fff; }
+.ht .ht-go:hover { background: #0f55cc; }
+.ht-foot { display: flex; flex-direction: column; gap: 12px; padding: 28px max(16px, calc((100% - 1080px) / 2)) 32px; background: #e4e2ef; }
+.ht p.ht-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.ht-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: #14132b; }
+.ht-links a:hover { text-decoration: underline; }
+.ht a:focus-visible, .ht button:focus-visible { outline: 3px solid #ff9a4d; outline-offset: 2px; }
 
-@media (min-width: 480px) { .ht-band { padding-inline: max(24px, calc((100% - 1080px) / 2)); } .ht h1, .ht h2 { font-size: 45px; } }
-@media (min-width: 720px) { .ht-band { padding-block: 64px; padding-inline: max(40px, calc((100% - 1080px) / 2)); } .ht h1, .ht h2 { font-size: 51px; } .ht p.ht-lede { font-size: 24px; } }
-@media (min-width: 900px) { .ht-hero, .ht-cards { flex-direction: row; align-items: flex-start; } .ht-hero { gap: 32px; align-items: center; } }
-@media (min-width: 1024px) { .ht-top { padding: 12px 24px; } .ht-band { padding-inline: max(64px, calc((100% - 1080px) / 2)); } .ht h1, .ht h2 { font-size: 56px; } }
-@media (min-width: 1600px) and (min-height: 900px) { .ht-band { padding-inline: calc((100% - 1200px) / 2); } }
-
+@media (min-width: 480px) { .ht-band, .ht-foot { padding-inline: max(24px, calc((100% - 1080px) / 2)); } .ht-copy { padding: 48px 24px 0; } .ht h1 { font-size: 51px; } .ht h2 { font-size: 37px; } }
+@media (min-width: 720px) { .ht-band, .ht-foot { padding-inline: max(40px, calc((100% - 1080px) / 2)); } .ht-copy { padding-inline: 40px; } .ht h1 { font-size: 56px; } .ht h2 { font-size: 41px; } .ht dl > div { flex-direction: row; gap: 24px; } .ht dt { flex: 0 0 260px; } }
+@media (min-width: 900px) { .ht-cards { flex-direction: row; } .ht-two { flex-direction: row; align-items: center; gap: 56px; } }
+@media (min-width: 1024px) { .ht-top { padding: 12px 24px; } .ht-band, .ht-foot { padding-inline: max(64px, calc((100% - 1080px) / 2)); } .ht-copy { padding-inline: 64px; } .ht h2 { font-size: 44px; } }
+@media (min-width: 1080px) {
+  .ht-hero { display: flex; align-items: center; min-height: clamp(620px, calc(100vh - 72px), 900px); padding-inline: max(64px, calc((100% - 1080px) / 2)); }
+  .ht-copy { width: 400px; padding: 60px 0; }
+  .ht-hero .ht-tall, .ht-hero .ht-tall[data-src] { display: none; }
+  .ht-hero .ht-wide:not([data-src]) { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; }
+}
+@media (min-width: 1280px) { .ht h1 { font-size: 61px; } .ht-copy { width: 460px; } }
+@media (min-width: 1600px) and (min-height: 900px) { .ht-band, .ht-foot, .ht-hero { padding-inline: calc((100% - 1200px) / 2); } }
 /* The start-up screen after a failed start: one line at the end of the page. */
 html:not(.site-starting) #boot { display: none; }
 html:not(.site-starting) .ht #boot.boot--failed {
