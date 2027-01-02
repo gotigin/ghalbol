@@ -827,6 +827,12 @@ pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, Stri
     Ok(crate::key_text::write(&hex, algo))
 }
 
+/// A private key for the clipboard, marked so that Android shows it nowhere.
+#[cfg(target_os = "android")]
+pub fn copy_secret(text: &str) -> Result<(), String> {
+    crate::android_clipboard::copy_secret(text)
+}
+
 /// Block the open account for good, everywhere. Takes effect here at once; [`own_account_block`]
 /// says when the servers have it.
 pub fn block_open_account(app_namespace: &str, password: &str) -> Result<(), String> {
