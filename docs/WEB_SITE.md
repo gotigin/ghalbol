@@ -317,6 +317,11 @@ cd sites/ghalbol && npm install
 ./sites/ghalbol/scripts/deploy-firebase.sh --dry-run
 ```
 
+**“Write to me on GhalBol”** on the home page opens the sharing link in
+`sites/ghalbol/write-to-me.txt`, the only place for it (`src/main.rs` and the text page read it).
+Visitors without the app get the usual invitation page. While the file has no real link, a dry run
+says so and a real deploy stops.
+
 (Wrapper still works: `./scripts/deploy_web_firebase.sh`.)
 
 ### Pre-deploy checklist

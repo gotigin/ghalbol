@@ -59,6 +59,9 @@ const PUBLIC_HOST: &str = "https://ghalbol.com";
 const PLAY_URL: &str = "https://play.google.com/store/apps/details?id=com.ghalbol";
 const MICROSOFT_URL: &str = "https://apps.microsoft.com/detail/9NQPZD5HTJP9";
 const GITHUB_URL: &str = "https://github.com/gotigin/ghalbol";
+/// The sharing link of the account that answers letters from the website. A publish stops while it
+/// is not set (scripts/deploy-firebase.sh).
+const WRITE_TO_ME_URL: &str = include_str!("../write-to-me.txt");
 const GOTIGIN_URL: &str = "https://gotigin.com/";
 
 const HOME_PATH: &str = "/";
@@ -464,6 +467,8 @@ impl App {
             (ids!(get_title), "get_app", true),
             (ids!(get_lede), "get_lede", false),
             (ids!(mac_soon), "mac_soon", false),
+            (ids!(reach_title), "reach_title", true),
+            (ids!(reach_body), "reach_body", false),
         ];
         // Right-to-left copy starts at the right edge. paragraph_align_x comes
         // from the text_flow_paragraph_align site patch (patches/makepad),
@@ -495,6 +500,7 @@ impl App {
             (ids!(cta_google_play), "cta_google_play"),
             (ids!(cta_microsoft_store), "cta_microsoft_store"),
             (ids!(cta_linux), "download"),
+            (ids!(cta_reach), "reach_cta"),
             (ids!(foot_encryption), "encryption"),
             (ids!(foot_privacy), "privacy"),
             (ids!(foot_terms), "terms"),
@@ -713,6 +719,7 @@ impl App {
             ids!(own),
             ids!(check),
             ids!(get),
+            ids!(reach),
         ] {
             if let Some(mut view) = self.ui.view(cx, path).borrow_mut() {
                 view.layout.padding = band_pad;
@@ -916,6 +923,11 @@ impl MatchEvent for App {
                 self.close_nav(cx);
                 open_site(cx, &Self::site_url(cx, path));
             }
+        }
+
+        if self.ui.button(cx, ids!(cta_reach)).clicked(actions) {
+            self.close_nav(cx);
+            open_site(cx, WRITE_TO_ME_URL.trim());
         }
 
         for (button, url) in [

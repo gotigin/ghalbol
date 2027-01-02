@@ -1144,6 +1144,14 @@ script_mod! {
                                 mac_soon := Body{ body: "Mac coming soon." }
                             }
 
+                            reach := CallsBand{
+                                reach_title := Subhead{ body: "Write to the person who makes GhalBol." }
+                                reach_body := Lede{ body: "You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other." }
+                                Buttons{
+                                    cta_reach := PrimaryBtn{ text: "Write to me on GhalBol" }
+                                }
+                            }
+
                             closing := SolidView{
                                 width: Fill height: Fit
                                 draw_bg +: { color: Foot }
