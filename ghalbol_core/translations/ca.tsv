@@ -534,3 +534,8 @@ write_log_about	Mostra què ha fet l'aplicació últimament. No conté missatges
 write_show	Mira què s'envia
 write_sent	Gràcies. Ens ha arribat.
 write_waits	Gràcies. S'enviarà quan tinguis connexió.
+
+account_block	Bloqueja un compte robat
+account_block_body	Si una altra persona té la teva clau privada, bloqueja aquest compte. Mai més no podrà escriure ni trucar, des de cap dispositiu, i s'avisarà els teus contactes. Això no es pot desfer.
+msg_account_blocked	Aquest compte està bloquejat per sempre.
+account_blocked_contact	Aquest compte està bloquejat perquè una altra persona podria tenir-ne la clau privada. No et refiïs dels seus missatges. Demana una invitació nova a aquesta persona per un altre mitjà.

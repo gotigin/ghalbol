@@ -556,3 +556,8 @@ write_log_about	Tun hnaia app-in a thil tih a tilang. Thuchah, hming, key emaw a
 write_show	Thawn tur en rawh
 write_sent	Kan lawm e. Kan dawng ta.
 write_waits	Kan lawm e. Online i nih veleh thawn a ni ang.
+
+account_block	Account ruk bo tawh khap rawh
+account_block_body	Mi dangin i private key a neih chuan he account hi khap rawh. Chumi hnuah chuan eng device atang pawhin a ziak thei tawh lo ang a, a call thei tawh hek lo ang, i contact te pawh hrilh an ni ang. Hei hi siam let theih a ni lo.
+msg_account_blocked	He account hi khap hlen a ni.
+account_blocked_contact	He account hi khap a ni, mi dangin a private key a nei thei a ni. A message te chu ring suh. He mi hi kawng dangin sawmna thar dil rawh.

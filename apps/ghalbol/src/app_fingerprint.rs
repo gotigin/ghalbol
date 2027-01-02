@@ -18,6 +18,7 @@ impl App {
             && self.key_file.is_none()
             && !self.confirm_delete
             && !self.forgot
+            && !self.confirm_block
             && !self.other_account
             && self.accounts.is_empty()
             && !host::names_only_one()
@@ -152,7 +153,7 @@ impl App {
 }
 
 fn asks_password(page: &str) -> bool {
-    matches!(page, "password" | "key")
+    matches!(page, "password" | "key" | crate::app_account_block::PAGE)
 }
 
 /// What to tell the person; nothing when they closed the question themselves.

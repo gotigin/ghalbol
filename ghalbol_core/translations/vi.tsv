@@ -556,3 +556,8 @@ write_log_about	Cho thấy ứng dụng đã làm gì gần đây. Không có ti
 write_show	Xem nội dung được gửi
 write_sent	Cảm ơn bạn. Chúng tôi đã nhận được.
 write_waits	Cảm ơn bạn. Sẽ được gửi ngay khi bạn trực tuyến.
+
+account_block	Chặn tài khoản bị đánh cắp
+account_block_body	Nếu người khác có khóa riêng tư của bạn, hãy chặn tài khoản này. Sau đó, tài khoản sẽ không bao giờ nhắn tin hay gọi được nữa, trên mọi thiết bị, và các liên hệ của bạn sẽ được báo. Không thể hoàn tác việc này.
+msg_account_blocked	Tài khoản này đã bị chặn vĩnh viễn.
+account_blocked_contact	Tài khoản này bị chặn vì người khác có thể có khóa riêng tư của nó. Đừng tin các tin nhắn từ tài khoản này. Hãy xin người này lời mời mới bằng cách khác.

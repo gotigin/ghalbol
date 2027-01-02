@@ -285,6 +285,12 @@ pub async fn connect_and_auth(
     )
     .await?;
     native_log::info("delivery", "ws session.ready");
+    if let Some(block) = ready.get("blocked") {
+        crate::account_block::learned_meanwhile(block);
+    }
+    let knows = |feature: &str| {
+        ready.get("features").and_then(Value::as_array).is_some_and(|f| f.iter().any(|name| name == feature))
+    };
     let op_nonce_hex = match ready.get("op_nonce_hex").and_then(|v| v.as_str()) {
         Some(s) => {
             parse_nonce32(s)?;
@@ -301,10 +307,8 @@ pub async fn connect_and_auth(
         op_nonce_hex,
         policy: ready.get("policy").cloned().unwrap_or(Value::Null),
         quota: ready.get("quota").cloned().unwrap_or(Value::Null),
-        can_drop: ready
-            .get("features")
-            .and_then(Value::as_array)
-            .is_some_and(|f| f.iter().any(|name| name == "inbox.drop")),
+        can_drop: knows("inbox.drop"),
+        can_block: knows("account.block"),
         wake_key: ready.get("wake_key").and_then(Value::as_str).map(String::from),
         way,
         cancel,
@@ -341,6 +345,8 @@ pub struct DeliverySession {
     pub quota: Value,
     /// The server knows `inbox.drop`.
     pub can_drop: bool,
+    /// The server knows blocked accounts ([`crate::account_block`]).
+    pub(crate) can_block: bool,
     /// The server can wake a paused phone, with this key ([`crate::wake`]).
     pub(crate) wake_key: Option<String>,
     /// Since when something waits in the mailbox because it could not be saved here.
@@ -652,6 +658,31 @@ impl DeliverySession {
         Ok(())
     }
 
+    /// Which of these people have a blocked account. The server says only who begins like them.
+    pub(crate) async fn find_blocked(&mut self, look: &crate::account_block::Look) -> Result<Vec<Value>, String> {
+        const AT_ONCE: usize = 256;
+        let (mut found, mut starts) = (Vec::new(), look.starts(2, None));
+        for len in 3..=64 {
+            let mut more: Vec<String> = Vec::new();
+            for some in starts.chunks(AT_ONCE) {
+                self.tell(&json!({ "type": "account.find", "starts": some })).await?;
+                let answer = self.answer("account.find.ok").await?;
+                let list = |name: &str| answer.get(name).and_then(Value::as_array).cloned().unwrap_or_default();
+                found.extend(list("blocks"));
+                more.extend(list("more").iter().filter_map(Value::as_str).map(String::from));
+            }
+            if more.is_empty() {
+                break;
+            }
+            starts = look.starts(len, Some(&more));
+        }
+        Ok(found)
+    }
+
+    async fn answer(&mut self, want: &str) -> Result<Value, String> {
+        recv_until_type(&mut self.read, &mut self.write, want, &mut self.prefetched, self.cancel).await
+    }
+
     pub async fn mailbox_list(&mut self, include_expired: bool) -> Result<Value, String> {
         self.write
             .send(Message::Text(
@@ -890,6 +921,9 @@ async fn recv_until_type(
         let v = parse_ws_json_text(&text)?;
         let ty = ws_json_type_str(&v)?.unwrap_or("");
         if ty == "error" {
+            if let Some(block) = v.get("block") {
+                crate::account_block::learned_meanwhile(block);
+            }
             return Err(v
                 .get("message")
                 .and_then(|x| x.as_str())
@@ -1184,6 +1218,81 @@ pub(crate) fn blocking_upload_missed_call(
     })
 }
 
+fn block_frame(block: &crate::account_block::Statement) -> Result<Value, String> {
+    let mut frame = serde_json::to_value(block).map_err(|e| e.to_string())?;
+    frame["type"] = json!("account.block");
+    Ok(frame)
+}
+
+/// Block an account without signing in to it. What waits for its contacts is erased.
+pub(crate) fn blocking_send_block(url: &str, block: &crate::account_block::Statement) -> Result<(), String> {
+    let (ws_url, frame) = (ws_url_from_base(url), block_frame(block)?);
+    on_delivery_io_thread(move || {
+        crate::rustls_init::ensure_rustls_crypto_provider();
+        let rt = tokio::runtime::Builder::new_multi_thread().enable_all().build().map_err(|e| format!("tokio: {e}"))?;
+        rt.block_on(send_block(&ws_url, &frame))
+    })
+}
+
+async fn send_block(ws_url: &str, frame: &Value) -> Result<(), String> {
+    let arrived = Arc::default();
+    let (ws, way) = open_ws(ws_url, &arrived).await.map_err(|e| format!("ws connect: {e}"))?;
+    let (mut write, mut read) = ws.split();
+    let silent_for = if way.socks().is_some() { SILENT_FOR_TOR } else { SILENT_FOR };
+    let mut meanwhile = Meanwhile { arrived, silent_for, ..Default::default() };
+    write.send(Message::Text(frame.to_string().into())).await.map_err(|e| format!("ws send: {e}"))?;
+    recv_until_type(&mut read, &mut write, "account.block.ok", &mut meanwhile, None).await.map(drop)
+}
+
+/// Tell the contacts, for at most `telling`, and then block the account. Their messages stay in the
+/// mailbox, everything else of the account goes.
+pub(crate) fn blocking_block(
+    url: &str,
+    ident: &crate::DecryptedIdentity,
+    block: &crate::account_block::Statement,
+    notices: Vec<crate::account_block::Notice>,
+    telling: Duration,
+) -> Result<(), String> {
+    /// The mailbox takes no longer list.
+    const MOST_KEPT: usize = 5_000;
+    let (ws_url, ident, frame) = (ws_url_from_base(url), ident.clone(), block_frame(block)?);
+    on_delivery_io_thread(move || {
+        crate::rustls_init::ensure_rustls_crypto_provider();
+        let rt = tokio::runtime::Builder::new_multi_thread().enable_all().build().map_err(|e| format!("tokio: {e}"))?;
+        rt.block_on(async {
+            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
+            if !session.can_block {
+                // Nobody is told of a block that the server can't do yet.
+                return Err("the mailbox doesn't know blocked accounts".into());
+            }
+            let (until, mut keep) = (std::time::Instant::now() + telling, Vec::new());
+            for n in notices.iter().take(MOST_KEPT) {
+                if std::time::Instant::now() >= until {
+                    break;
+                }
+                let sent = session
+                    .upload_text(&ident, &n.message_id, &n.recipient_wire, &n.text, Some(&n.about), now_ms(), None)
+                    .await;
+                match sent {
+                    Ok(_) => keep.push(n.message_id.clone()),
+                    Err(e) => native_log::debug("delivery", format!("a contact was not told: {e}")),
+                }
+            }
+            let mut with_kept = frame.clone();
+            with_kept["keep"] = json!(keep);
+            let blocked = match session.tell(&with_kept).await {
+                Ok(()) => session.answer("account.block.ok").await.map(drop),
+                Err(e) => Err(e),
+            };
+            if let Err(e) = blocked {
+                native_log::warn("delivery", format!("blocking on a new connection: {e}"));
+                send_block(&ws_url, &frame).await?;
+            }
+            Ok(())
+        })
+    })
+}
+
 /// The mailbox keeps 8,192 waiting messages of one person and refuses every further one, chats too.
 /// So a status never takes more than part of it.
 const MOST_TOLD_A_STATUS: usize = 5_000;
@@ -1266,6 +1375,48 @@ pub(crate) async fn upload_availability_to_all(
 
 #[cfg(test)]
 mod tests {
+    /// Contacts are told first and can still fetch it, whoever asks finds the block, and the account
+    /// itself may come in but not write.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_blocked_account_is_known_to_its_contacts_and_writes_to_nobody() {
+        use crate::account_block::{Look, Notice, Statement};
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let server = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", server.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(server, ghalbol_delivery::app(state)).await });
+        let person = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (stolen, contact, other) = (person(), person(), person());
+
+        let block = Statement::sign(&stolen, super::now_ms()).unwrap();
+        let notice = Notice {
+            message_id: "blocked-contact".into(),
+            recipient_wire: contact.identity_wire(),
+            text: "told".into(),
+            about: block.about().unwrap(),
+        };
+        let (at, ident, signed) = (url.clone(), stolen.clone(), block.clone());
+        let long = std::time::Duration::from_secs(20);
+        tokio::task::spawn_blocking(move || super::blocking_block(&at, &ident, &signed, vec![notice], long))
+            .await
+            .unwrap()
+            .expect("blocked");
+
+        let mut hers = super::connect_and_auth(&url, &contact, None).await.unwrap();
+        let waiting = hers.recv_push().await.unwrap().expect("the notice");
+        assert_eq!(waiting["message_id"], "blocked-contact", "{waiting}");
+        let look = Look::about(&[stolen.identity_wire(), other.identity_wire()]);
+        let found = hers.find_blocked(&look).await.unwrap();
+        assert_eq!(found.iter().filter_map(Statement::checked).collect::<Vec<_>>(), [block.clone()]);
+
+        let mut theirs = super::connect_and_auth(&url, &stolen, None).await.expect("may still fetch");
+        let (to, now) = (contact.identity_wire(), super::now_ms());
+        let refused = theirs.upload_text(&stolen, "late", &to, "hello", None, now, None).await;
+        assert_eq!(refused.unwrap_err(), "account blocked");
+
+        // Once more, from someone who has only the key.
+        tokio::task::spawn_blocking(move || super::blocking_send_block(&url, &block)).await.unwrap().expect("again");
+    }
+
     /// The way taken earlier swallows everything, the usual one is free, and calls use it.
     #[tokio::test(flavor = "multi_thread")]
     async fn a_dead_other_way_does_not_hold_up_texts_while_calls_get_through() {

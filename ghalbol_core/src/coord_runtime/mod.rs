@@ -13,6 +13,7 @@ mod state;
 mod tests;
 
 pub(crate) use config::way_to_coord;
+pub(crate) use register::post_block;
 pub use config::{
     coord_base_urls, coord_http_degraded, coord_insecure_tls, coord_is_configured,
     coord_is_registered, coord_link_recently_ok, coord_note_relay_reservation,

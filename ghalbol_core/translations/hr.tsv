@@ -556,3 +556,8 @@ write_log_about	Pokazuje što je aplikacija nedavno radila. Ne sadrži poruke, i
 write_show	Pogledajte što se šalje
 write_sent	Hvala. Stiglo nam je.
 write_waits	Hvala. Šalje se čim budete na mreži.
+
+account_block	Blokiraj ukradeni račun
+account_block_body	Ako netko drugi ima vaš privatni ključ, blokirajte ovaj račun. Nakon toga više nikada neće moći pisati ni zvati, ni na jednom uređaju, a vaši će kontakti biti obaviješteni. To se ne može poništiti.
+msg_account_blocked	Ovaj je račun zauvijek blokiran.
+account_blocked_contact	Ovaj je račun blokiran jer netko drugi možda ima njegov privatni ključ. Ne vjerujte njegovim porukama. Zatražite od te osobe novu pozivnicu na drugi način.

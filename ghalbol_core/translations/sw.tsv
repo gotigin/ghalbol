@@ -556,3 +556,8 @@ write_log_about	Inaonyesha programu ilifanya nini hivi karibuni. Haina ujumbe, m
 write_show	Ona kinachotumwa
 write_sent	Asante. Imetufikia.
 write_waits	Asante. Itatumwa mara tu utakapokuwa mtandaoni.
+
+account_block	Zuia akaunti iliyoibwa
+account_block_body	Ikiwa mtu mwingine ana ufunguo wako wa faragha, zuia akaunti hii. Baada ya hapo haitaweza kuandika wala kupiga simu tena kamwe, kwenye kifaa chochote, na anwani zako wataarifiwa. Hili haliwezi kutenduliwa.
+msg_account_blocked	Akaunti hii imezuiwa milele.
+account_blocked_contact	Akaunti hii imezuiwa kwa sababu huenda mtu mwingine ana ufunguo wake wa faragha. Usiamini ujumbe wake. Mwombe mtu huyu mwaliko mpya kwa njia nyingine.

@@ -251,6 +251,7 @@ script_mod! {
                             advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             own_key_button := StackSecondaryBtn{ text: "" visible: false }
                             new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
+                            block_by_key_button := StackStopBtn{ margin: Inset{top: 40.} text: "" visible: false }
                             // Full-width HScroll — never stack these as Fill-width Down rows
                             // (that removes horizontal pan on Android).
                             algo_row := HScroll{
@@ -461,6 +462,21 @@ script_mod! {
                                         scan_button := BarChip{ text: "Scan" }
                                         delivery_button := BarChip{ text: "Delivery" }
                                         hub_lock_button := BarChip{ text: "Lock" }
+                                    }
+                                }
+                                own_block_line := SolidView{
+                                    visible: false
+                                    show_bg: true
+                                    draw_bg.color: look.told
+                                    width: Fill
+                                    height: Fit
+                                    padding: Inset{left: 14. right: 14. top: 10. bottom: 10.}
+                                    own_block_lbl := Label{
+                                        width: Fill
+                                        flow: Right{wrap: true}
+                                        text: ""
+                                        draw_text.color: look.stop
+                                        draw_text.text_style.font_size: 13
                                     }
                                 }
                                 roster_head := SolidView{
@@ -713,6 +729,22 @@ script_mod! {
                                         call_button := IconBtn{ text: "\u{f095}" }
                                         video_button := IconBtn{ text: "\u{f03d}" }
                                         chat_menu_button := IconBtn{ text: "\u{f142}" }
+                                    }
+                                    // The account of this chat, or the own one, is blocked for good.
+                                    chat_block_line := SolidView{
+                                        visible: false
+                                        show_bg: true
+                                        draw_bg.color: look.told
+                                        width: Fill
+                                        height: Fit
+                                        padding: Inset{left: 14. right: 14. top: 10. bottom: 10.}
+                                        chat_block_lbl := Label{
+                                            width: Fill
+                                            flow: Right{wrap: true}
+                                            text: ""
+                                            draw_text.color: look.stop
+                                            draw_text.text_style.font_size: 13
+                                        }
                                     }
                                     // Contact-trust banner (DESIGN.md § Contact trust): shown only
                                     // while the open peer is `is_known: false`. Add / Block here;
@@ -1897,6 +1929,7 @@ script_mod! {
                                 export_button := HubDestBtn{ text: "" }
                                 import_button := HubDestBtn{ text: "" }
                                 password_button := HubDestBtn{ text: "Change password" }
+                                account_block_button := HubDestBtn{ text: "" }
                                 biometric_enable_button := HubDestBtn{ text: "Unlock with fingerprint" visible: false }
                                 biometric_disable_button := StackSecondaryBtn{ text: "Turn off fingerprint" visible: false }
                                 ask_button := HubDestBtn{ text: "" }

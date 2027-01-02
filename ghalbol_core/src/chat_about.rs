@@ -37,9 +37,11 @@ pub enum AboutKind {
     Unpin,
     /// Asks for the messages of this chat, which the sender lost. An answer names the question.
     AskHistory,
+    /// The sender's account is blocked for good; the id is the proof ([`crate::account_block`]).
+    AccountBlocked,
 }
 
-const KINDS: [(AboutKind, &str); 7] = [
+const KINDS: [(AboutKind, &str); 8] = [
     (AboutKind::Reply, "reply"),
     (AboutKind::React, "react"),
     (AboutKind::Edit, "edit"),
@@ -47,6 +49,7 @@ const KINDS: [(AboutKind, &str); 7] = [
     (AboutKind::Pin, "pin"),
     (AboutKind::Unpin, "unpin"),
     (AboutKind::AskHistory, "ask_history"),
+    (AboutKind::AccountBlocked, "account_blocked"),
 ];
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -80,7 +83,7 @@ impl About {
 
 /// True for a row that is itself a message to show, not a change to another one.
 pub(crate) fn is_message(about: Option<&About>) -> bool {
-    about.is_none_or(|a| matches!(a.kind, AboutKind::Reply | AboutKind::AskHistory))
+    about.is_none_or(|a| matches!(a.kind, AboutKind::Reply | AboutKind::AskHistory | AboutKind::AccountBlocked))
 }
 
 /// What stands in the place of a message taken back before it arrived: a text that changes nothing,
@@ -233,7 +236,9 @@ fn with_edits(
             resend_id = edit.message_id.unwrap_or_default();
         }
     }
-    let unsigned = line.msg_kind != DELETED && unsigned.contains(&shown_id);
+    // The proof of a blocked account is its own.
+    let proven = !line.outgoing && line.about.as_ref().is_some_and(|a| a.kind == AboutKind::AccountBlocked);
+    let unsigned = line.msg_kind != DELETED && !proven && unsigned.contains(&shown_id);
     ShownLine {
         line,
         earlier,

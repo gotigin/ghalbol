@@ -138,6 +138,25 @@ pub fn start_ask_change(namespace: String, ask: host::AskPassword) {
     });
 }
 
+static BLOCKED_BY_KEY: Mutex<(bool, Option<Result<(), String>>)> = Mutex::new((false, None));
+
+/// Block an account of which only the private key is here; waits for the servers. False while one runs.
+pub fn start_block_by_key(namespace: String, secret: String, algorithm: String) -> bool {
+    if std::mem::replace(&mut lock_slot(&BLOCKED_BY_KEY).0, true) {
+        return false;
+    }
+    let _ = std::thread::Builder::new().name("ghalbol-block".into()).spawn(move || {
+        let done = host::block_account_with_key(&namespace, secret.trim(), &algorithm);
+        *lock_slot(&BLOCKED_BY_KEY) = (false, Some(done));
+        wake_ui();
+    });
+    true
+}
+
+pub fn take_block_by_key() -> Option<Result<(), String>> {
+    lock_slot(&BLOCKED_BY_KEY).1.take()
+}
+
 pub fn take_ask_change() -> Option<Result<(), String>> {
     lock_slot(&ASK_CHANGED).take()
 }

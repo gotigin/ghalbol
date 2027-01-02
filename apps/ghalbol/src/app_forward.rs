@@ -60,7 +60,7 @@ impl Forward {
         let search = self.search.trim().to_lowercase();
         roster
             .into_iter()
-            .filter(|r| r.is_known && !r.is_blocked && !peer_public_key_eq(&r.public_key_hex, &self.about))
+            .filter(|r| r.is_known && !r.is_blocked && !r.account_blocked && !peer_public_key_eq(&r.public_key_hex, &self.about))
             .map(|r| {
                 let on = self.chosen.iter().any(|p| peer_public_key_eq(p, &r.public_key_hex));
                 (r, on)

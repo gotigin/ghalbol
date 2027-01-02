@@ -220,11 +220,18 @@ We use industry-standard cryptography for identity and message sealing on the wi
 
 ---
 
+## Blocking a stolen account
+
+In versions of the app that offer it, whoever has the private key of an account can block it for good. Both of our servers then keep its **public key**, the **time** and the **signature** that proves it, **without an end date**, because the block would otherwise stop working. Nothing else is kept with it, and it can't be undone. Your app tells your contacts, and the apps of other people can ask our delivery server whether an account is blocked. They send only the first characters of a checksum of each contact's public key, so the question does not tell us who your contacts are. To prevent misuse, the servers count for about an hour how many blocks come from one internet address, in memory only.
+
+---
+
 ## Your choices
 
 - **Keep a copy of your account, or none**, with or without messages (Settings, **Getting your account back**).
 - **Export or delete** local identity and data as described above.
 - **Block contacts** locally (`is_blocked`); this affects your device’s behavior, not a global account system.
+- **Block your own account for good**, in versions of the app that offer it, if somebody else may have your private key. See “Blocking a stolen account”.
 - **Uninstall** the app to remove local data from your device (coordination presence will expire on its own; a copy you chose to keep stays, see “Copies of your account”).
 
 Because there is no central chat account, **“delete my messages from the cloud”** does not apply to us — we do not host them. Peers may retain their own copy of conversations on their devices.

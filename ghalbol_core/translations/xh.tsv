@@ -556,3 +556,8 @@ write_log_about	Ibonisa into eyenziwe lusetyenziso kutshanje. Akukho miyalezo, m
 write_show	Jonga into ethunyelwayo
 write_sent	Enkosi. Ifikile kuthi.
 write_waits	Enkosi. Iza kuthunyelwa nje ukuba ube kwi-intanethi.
+
+account_block	Bhloka i-akhawunti ebiweyo
+account_block_body	Ukuba omnye umntu unesitshixo sakho sabucala, bhloka le akhawunti. Emva koko ayisayi kuphinda ikwazi ukubhala okanye ukufowuna, nakweyiphi na isixhobo, yaye abafowunelwa bakho baya kwaziswa. Oku akunakubuyiselwa umva.
+msg_account_blocked	Le akhawunti ibhlokwe ngonaphakade.
+account_blocked_contact	Le akhawunti ibhlokwe kuba omnye umntu usenokuba nesitshixo sayo sabucala. Musa ukuyithemba imiyalezo yayo. Cela isimemo esitsha kulo mntu ngenye indlela.

@@ -21,6 +21,7 @@ mod field_room;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
+mod app_account_block;
 mod app_accounts;
 mod app_actions;
 mod app_ask_password;
@@ -221,6 +222,12 @@ pub struct App {
     /// Unlock screen: "Delete identity" was tapped. Asks first, and offers to show the private key.
     #[rust]
     confirm_delete: bool,
+    /// Unlock screen: "Block a stolen account" was tapped once.
+    #[rust]
+    confirm_block: bool,
+    /// The lines about a blocked account: the open one, and the one of the open chat.
+    #[rust]
+    account_block: (Option<String>, Option<String>),
     /// The private key is on the screen (delete question or Settings).
     #[rust]
     key_shown: bool,
@@ -713,6 +720,7 @@ impl App {
                 self.sync_only_chat(cx);
             }
             self.show_voice_bar_again(cx);
+            self.show_account_block_lines(cx);
             self.show_chat_title(cx);
             self.stop_live_talk(cx);
             self.show_live_bar(cx);

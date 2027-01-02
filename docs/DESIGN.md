@@ -100,6 +100,7 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 - Blocking ends a call with that person, ringing or running, and closes an open session with them within two seconds.
 - What a blocked person sends is taken from the mailbox and dropped before anything is saved. The app uses `inbox.drop` for that: the sender sees "sent", and "failed" once the message expires. An earlier server doesn't offer it and gets the usual confirmation, so there it reads as delivered. What was dropped does not come back with Unblock; what the device had not fetched yet does come. They get no read or played marks and not our availability, and theirs is ignored. Availability never adds a contact.
 - If the contacts can't be read, the last known list of blocked people counts. If there is none since the unlock, nothing is taken in: mail stays in the mailbox and direct messages stay unconfirmed, so both come again.
+- An account that its own holder [blocked for good](ACCOUNT_BLOCK.md) counts as blocked too, whatever `is_blocked` says. Unblock doesn't change that, and the chat stays in the list with the reason.
 - Trust does not change foreground order or ack policy.
 
 ## Calls

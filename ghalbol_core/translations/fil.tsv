@@ -534,3 +534,8 @@ write_log_about	Ipinapakita nito ang ginawa ng app kamakailan. Wala itong mensah
 write_show	Tingnan ang ipapadala
 write_sent	Salamat. Natanggap na namin.
 write_waits	Salamat. Ipapadala ito kapag online ka na.
+
+account_block	I-block ang ninakaw na account
+account_block_body	Kung nasa iba ang private key mo, i-block ang account na ito. Hindi na ito kailanman makakasulat o makakatawag, sa anumang device, at ipapaalam ito sa mga contact mo. Hindi na ito mababawi.
+msg_account_blocked	Naka-block na ang account na ito habambuhay.
+account_blocked_contact	Naka-block ang account na ito dahil maaaring nasa iba ang private key nito. Huwag magtiwala sa mga mensahe nito. Humingi sa taong ito ng bagong imbitasyon sa ibang paraan.

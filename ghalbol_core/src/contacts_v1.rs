@@ -64,7 +64,7 @@ impl ContactsIoGuard {
     }
 }
 
-fn bump_change() {
+pub(crate) fn bump_change() {
     CHANGE_VERSION.fetch_add(1, Ordering::SeqCst);
 }
 
@@ -770,12 +770,13 @@ fn with_block_list<T>(app_namespace: &str, f: impl FnOnce(&HashSet<Identity>) ->
     last.as_ref().filter(|l| l.path == path).map(|l| f(&l.blocked))
 }
 
-/// Whether the person blocked this contact.
+/// Whether the person blocked this contact, or the contact's account was blocked for good.
 pub fn is_blocked(app_namespace: &str, public_key_hex: &str) -> bool {
     let Ok(id) = Identity::parse(public_key_hex.trim()) else {
         return false;
     };
     with_block_list(app_namespace, |blocked| blocked.contains(&id)).unwrap_or(false)
+        || crate::account_block::blocked_since(app_namespace, public_key_hex).is_some()
 }
 
 /// Whether nothing from this contact may come in: blocked, or nobody can tell.

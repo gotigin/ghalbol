@@ -54,6 +54,8 @@ Version 1.3.0 changes no answer:
 - To tell a block from a fault of our servers it may ask Google or Cloudflare whether a connection that names our servers gets through. They see an internet address and that name, nothing about the person or the chats.
 - No new Android permission.
 
+**Blocking a stolen account** (from 1.4.0) changes no answer: the servers keep the public key, the time and a signature, which is the **User ID** above. The data deletion page says that this entry stays.
+
 Version 1.4.0 **changes answers**: "Write to us" sends feedback, complaints and, if the person adds it, the app log from inside the app. We can read these letters, so they count as collected. Save the form with the three types above, and publish the privacy policy, before the version goes out.
 
 Device or other IDs: the identity is a local key pair. The public key is registered for presence. We do not use the Android advertising ID.

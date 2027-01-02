@@ -38,7 +38,7 @@ Sign with the device identity key (algorithm-specific, same rules as `POST /v1/r
 1. `session.open` — `{ "type": "session.open", "identity_wire": "…" }`
 2. Server → `session.challenge` — `{ "type": "session.challenge", "nonce_hex": "…" }`
 3. `session.auth` — `{ "type": "session.auth", "signature_hex": "…" }`
-4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`). `wake_key` (base64url, P-256) is there if the server can wake a paused phone
+4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`, `account.block`). `blocked` is there if this account was [blocked](ACCOUNT_BLOCK.md): the signed text. It can still fetch what waits for it. `wake_key` (base64url, P-256) is there if the server can wake a paused phone
 
 After `session.ready`, the connection is bound to `identity_wire`. All mailbox operations on this socket are scoped to that identity.
 
@@ -225,7 +225,30 @@ Rules:
 
 Only if `session.ready` has a `wake_key`. `wake.set` gives the push address of this phone, made for that key; a client sends it once per connection. An address belongs to the identity that sent it last. `wake.call`: the client is calling `recipient_wire`, whose phone may need an empty signal. Neither has an answer, except `error` if the frame is wrong: a caller does not learn whether there is an address. See [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) § Waking a paused phone.
 
+### `account.block`, `account.find`
+
+```json
+{ "type": "account.block", "identity_wire": "…", "at_ms": 1798875000000, "signature_hex": "…", "keep": ["message id"] }
+```
+
+Blocks the account for good; see [ACCOUNT_BLOCK.md](ACCOUNT_BLOCK.md) for the signed text. Needs **no** session, because the signature says it all. Answer `account.block.ok`, also if it was blocked before; the first block stays. Everything of the account that waits for others expires at once, except the messages in `keep`, which counts only in a session of that account. At most 10 new blocks an hour from one internet address (`rate_limited`).
+
+```json
+{ "type": "account.find", "starts": ["ab", "c41"] }
+{ "type": "account.find.ok", "blocks": [ { "identity_wire": "…", "at_ms": 0, "signature_hex": "…" } ], "more": ["ab"] }
+```
+
+Which accounts are blocked, among those whose SHA-256 of the `identity_wire` begins like this (2 to 64 hex characters, at most 256 starts). `more` lists the starts with over 20 blocked accounts: ask again with one more character. The client compares the keys and checks the signatures itself. Both frames only if `session.ready` lists `account.block`.
+
 ## Server → client frames
+
+### `account.blocked`
+
+```json
+{ "type": "account.blocked", "block": { "identity_wire": "…", "at_ms": 0, "signature_hex": "…" } }
+```
+
+To every open connection of an account, when it was blocked.
 
 ### `message.inbound`
 
@@ -390,7 +413,7 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 |------|---------|
 | `unauthorized` | Auth failed |
 | `rate_limited` | Socket exceeded the per-second frame budget |
-| `forbidden` | Cross-peer access |
+| `forbidden` | Cross-peer access; or `account blocked` with the signed text in `block`, when the sender or the recipient is [blocked](ACCOUNT_BLOCK.md) |
 | `quota_exceeded` | Upload would exceed byte allocation or per-peer pending message count |
 | `invalid_envelope` | Parse/sig/cipher failure |
 | `not_found` | Unknown message_id |
@@ -409,6 +432,8 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 | `inbox.read` | Same scope as `inbox.ack`; replay after `read` does not re-notify |
 | `inbox.played` | Same scope as `inbox.ack`; replay after `played` does not re-notify |
 | `inbox.drop` | Same scope as `inbox.ack`, `state=queued`; never notifies |
+| `account.block` | Whoever has the account's signature |
+| `account.find` | Any signed-in identity |
 | `wake.set` | Own identity only |
 | `wake.call` | Any signed-in identity; at most one signal per callee every 4 seconds |
 

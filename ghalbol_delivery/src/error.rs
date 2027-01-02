@@ -10,6 +10,8 @@ pub enum DeliveryError {
     Unauthorized(String),
     #[error("{0}")]
     Forbidden(String),
+    #[error("account blocked")]
+    AccountBlocked(Box<crate::blocks::AccountBlock>),
     #[error("{0}")]
     NotFound(String),
     #[error("{0}")]
@@ -32,7 +34,8 @@ impl DeliveryError {
     pub fn ws_code(&self) -> &'static str {
         match self {
             Self::Unauthorized(_) => "unauthorized",
-            Self::Forbidden(_) => "forbidden",
+            // Earlier apps know this code: the message failed for good.
+            Self::Forbidden(_) | Self::AccountBlocked(_) => "forbidden",
             Self::QuotaExceeded(_) => "quota_exceeded",
             Self::InvalidEnvelope(_) => "invalid_envelope",
             Self::NotFound(_) => "not_found",

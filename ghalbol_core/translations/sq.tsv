@@ -556,3 +556,8 @@ write_log_about	Tregon çfarë ka bërë aplikacioni së fundi. Nuk përmban mes
 write_show	Shihni çfarë dërgohet
 write_sent	Faleminderit. Na mbërriti.
 write_waits	Faleminderit. Do të dërgohet sapo të jeni në linjë.
+
+account_block	Blloko një llogari të vjedhur
+account_block_body	Nëse dikush tjetër ka çelësin tuaj privat, bllokojeni këtë llogari. Pas kësaj ajo nuk mund të shkruajë a të telefonojë më kurrë, në asnjë pajisje, dhe kontaktet tuaja njoftohen. Kjo nuk mund të zhbëhet.
+msg_account_blocked	Kjo llogari është bllokuar përgjithmonë.
+account_blocked_contact	Kjo llogari është bllokuar sepse dikush tjetër mund të ketë çelësin e saj privat. Mos u besoni mesazheve të saj. Kërkojini këtij personi një ftesë të re në një mënyrë tjetër.

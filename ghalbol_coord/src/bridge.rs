@@ -272,6 +272,19 @@ impl BridgeRegistry {
         }
     }
 
+    /// End every call and offer of an account that was just blocked.
+    pub(crate) async fn end_all_of(&self, wire: &str) {
+        let mut g = self.inner.lock().await;
+        g.pending.retain(|_, b| !same_party(&b.caller_wire, wire) && !same_party(&b.callee_wire, wire));
+        g.active.retain(|_, b| {
+            let stays = !same_party(&b.caller_wire, wire) && !same_party(&b.callee_wire, wire);
+            if !stays {
+                b.notify.notify_waiters();
+            }
+            stays
+        });
+    }
+
     pub fn relay(&self) -> &Arc<Relay> {
         &self.relay
     }
@@ -719,6 +732,8 @@ pub async fn post_bridge_request(
         ch.peek_valid(ChallengePurpose::Bridge, &caller, &nonce)?;
         verify_bridge_request_signature(&caller, &nonce, &callee, call_id, &sig)?;
     }
+    state.app.blocks.refuse(&caller)?;
+    state.app.blocks.refuse(&callee)?;
 
     let registry = state.app.bridge.clone();
     // One lock: replace, cap check, insert. Split locks raced past max_per_peer.
@@ -732,6 +747,11 @@ pub async fn post_bridge_request(
             registry.revoke_admitted(&bridge_id).await;
             return Err(e);
         }
+    }
+    // Blocked while this request was on its way.
+    if let Err(e) = state.app.blocks.refuse(&caller).and_then(|()| state.app.blocks.refuse(&callee)) {
+        registry.revoke_admitted(&bridge_id).await;
+        return Err(e);
     }
     registry.tell_waiting(&callee);
     Ok(axum::Json(BridgeRequestResponse { bridge_id, token: caller_token, meeting }))
@@ -761,7 +781,9 @@ pub async fn get_bridge_pending(
         (Some(caller), _) => caller,
         (None, Some(raw)) => {
             check_identity_param_len(&raw)?;
-            normalize_identity_wire(&raw)?
+            let wire = normalize_identity_wire(&raw)?;
+            state.app.blocks.refuse(&wire)?;
+            wire
         }
         (None, None) => return Err(ServerError::BadRequest("identity_wire required".into())),
     };

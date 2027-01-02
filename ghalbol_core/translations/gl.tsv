@@ -556,3 +556,8 @@ write_log_about	Mostra o que fixo a aplicación ultimamente. Non contén mensaxe
 write_show	Ver o que se envía
 write_sent	Grazas. Chegounos.
 write_waits	Grazas. Enviarase en canto teñas conexión.
+
+account_block	Bloquear unha conta roubada
+account_block_body	Se outra persoa ten a túa clave privada, bloquea esta conta. Nunca máis poderá escribir nin chamar, en ningún dispositivo, e avisarase os teus contactos. Isto non se pode desfacer.
+msg_account_blocked	Esta conta está bloqueada para sempre.
+account_blocked_contact	Esta conta está bloqueada porque outra persoa podería ter a súa clave privada. Non te fíes das súas mensaxes. Pídelle a esta persoa un novo convite por outro medio.

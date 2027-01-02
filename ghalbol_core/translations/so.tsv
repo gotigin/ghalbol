@@ -556,3 +556,8 @@ write_log_about	Waxay muujinaysaa waxa app-ku dhawaan sameeyay. Kuma jiraan farr
 write_show	Arag waxa la dirayo
 write_sent	Mahadsanid. Way na soo gaartay.
 write_waits	Mahadsanid. Waa la dirayaa marka aad online noqoto.
+
+account_block	Xannib akoon la xaday
+account_block_body	Haddii qof kale haysto furahaaga gaarka ah, xannib akoonkan. Kadib weligiis ma qori karo mana wici karo mar dambe, qalab kasta, xiriirradaadana waa la ogeysiin doonaa. Tan lagama noqon karo.
+msg_account_blocked	Akoonkan waa la xannibay weligiis.
+account_blocked_contact	Akoonkan waa la xannibay sababtoo ah qof kale ayaa laga yaabaa inuu haysto furihiisa gaarka ah. Ha aaminin fariimihiisa. Qofkan si kale uga codso casuumad cusub.

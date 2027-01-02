@@ -302,3 +302,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   `msg_call_no_sound` uses its `sound_none`. Put together by a program, not read by a native speaker.
 ### Share contact — all packs
 - 2026-12-31: `share_contact`, `share_contact_body` and `other_app` were added to every pack by Claude. No native review. Check first `share_contact_body`: whoever has the link can write to the CONTACT, not to the sender. Then that `share_contact` means passing somebody's contact on, and that `other_app` reads well as a button ("Another app…"). Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo.
+### Blocking a stolen account — all packs
+- 2027-01-02: `account_block`, `account_block_body`, `msg_account_blocked` and `account_blocked_contact` were added to every pack by Claude. No native review. Check first `account_block_body`: it must say plainly that this can't be undone and that it blocks one's OWN account. Then `account_blocked_contact`, which is sent to other people: "ask this person in another way" means not in this chat. Least sure: lep, grt, trp, brx, sat, mni, gn, qu, kha, lus, tcy, dv, ks, bo, sa.
