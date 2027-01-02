@@ -74,6 +74,11 @@ impl App {
         self.show_account_block_lines(cx);
         // With or without the buttons for a call.
         self.apply_shell_layout(cx);
+        self.sync_contact_rows(cx);
+        if self.writes_to_nobody() && self.page.is_empty() {
+            // The field it was open for is gone.
+            Self::close_keyboard(cx);
+        }
         self.ui.widget(cx, ids!(chat_menu_button)).redraw(cx);
         if self.page == PAGE {
             self.show_account_block(cx);

@@ -608,6 +608,15 @@ pub(crate) fn copy_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// Like [`copy_to_clipboard`], for a private key: Android shows no preview of it.
+pub(crate) fn copy_secret(cx: &mut Cx, text: &str) -> Result<(), String> {
+    #[cfg(target_os = "android")]
+    if ghalbol_core::host::copy_secret(text).is_ok() {
+        return Ok(());
+    }
+    copy_to_clipboard(cx, text)
+}
+
 /// Like [`copy_to_clipboard`]; Makepad's clipboard holds no pictures.
 #[cfg(not(target_os = "android"))]
 pub(crate) fn copy_picture_to_clipboard(picture: &::image::GrayImage) -> Result<(), String> {
