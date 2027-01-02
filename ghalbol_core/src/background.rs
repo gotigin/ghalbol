@@ -102,6 +102,7 @@ pub(crate) fn woken() {
         DEAD.fetch_add(1, Ordering::SeqCst);
     }
     look_at_connections();
+    crate::connect::notify_woken();
 }
 
 pub(crate) fn mail_came(stored_ms: i64) {
