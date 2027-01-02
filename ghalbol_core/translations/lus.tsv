@@ -482,6 +482,11 @@ first_start_note	App buatsaih mek a ni. Hei hi install emaw update zawh chauhin 
 # ——— A newer version of the Linux package ———
 update_ready	Version thar a inpeih: {version}
 update_there	Version thar a inpeih
+update_now	Tithar rawh
+update_restart	Tan nawn rawh
+update_after_call	Call zawhah update chu install a ni ang.
+update_failed	Update a hlawhtling lo.
+update_by_itself	Version thar amahin download rawh
 
 # ——— Call without a microphone ———
 call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet rawh.

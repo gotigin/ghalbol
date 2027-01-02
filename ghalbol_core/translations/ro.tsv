@@ -460,6 +460,11 @@ first_start_note	Aplicația se pregătește. Acest lucru este necesar doar după
 # ——— A newer version of the Linux package ———
 update_ready	O versiune nouă este gata: {version}
 update_there	O versiune nouă este gata
+update_now	Actualizează
+update_restart	Repornește
+update_after_call	Actualizarea se va instala după apel.
+update_failed	Actualizarea nu a reușit.
+update_by_itself	Descarcă automat versiunile noi
 
 # ——— Call without a microphone ———
 call_not_heard	Cealaltă persoană nu te aude. Atinge pentru a permite microfonul.

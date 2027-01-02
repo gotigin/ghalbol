@@ -460,6 +460,11 @@ first_start_note	অ্যাপটি প্রস্তুত হচ্ছে�
 # ——— A newer version of the Linux package ———
 update_ready	নতুন সংস্করণ তৈরি: {version}
 update_there	নতুন সংস্করণ তৈরি
+update_now	আপডেট করুন
+update_restart	আবার চালু করুন
+update_after_call	কলের পরে আপডেট ইনস্টল হবে।
+update_failed	আপডেট সফল হয়নি।
+update_by_itself	নতুন সংস্করণ নিজে থেকে ডাউনলোড করুন
 
 # ——— Call without a microphone ———
 call_not_heard	অন্য ব্যক্তি আপনাকে শুনতে পাচ্ছেন না। মাইক্রোফোনের অনুমতি দিতে ট্যাপ করুন।

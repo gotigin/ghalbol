@@ -482,6 +482,11 @@ first_start_note	ກຳລັງ​ກຽມ​ແອັບ ຈຳເປັນ�
 # ——— A newer version of the Linux package ———
 update_ready	ເວີຊັນໃໝ່ພ້ອມແລ້ວ: {version}
 update_there	ເວີຊັນໃໝ່ພ້ອມແລ້ວ
+update_now	ອັບເດດ
+update_restart	ເປີດໃໝ່
+update_after_call	ອັບເດດ​ຈະຖືກ​ຕິດຕັ້ງ​ຫຼັງການໂທ.
+update_failed	ອັບເດດບໍ່ສຳເລັດ.
+update_by_itself	ດາວໂຫຼດ​ເວີຊັນໃໝ່​ໂດຍ​ອັດຕະໂນມັດ
 
 # ——— Call without a microphone ———
 call_not_heard	ອີກ​ຝ່າຍ​ບໍ່​ໄດ້​ຍິນ​ສຽງ​ທ່ານ. ແຕະ​ເພື່ອ​ອະນຸຍາດ​ໄມໂຄຣໂຟນ.

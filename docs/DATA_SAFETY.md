@@ -56,6 +56,8 @@ Version 1.3.0 changes no answer:
 
 Version 1.4.0 **changes answers**: "Write to us" sends feedback, complaints and, if the person adds it, the app log from inside the app. We can read these letters, so they count as collected. Save the form with the three types above, and publish the privacy policy, before the version goes out.
 
+The **Update** button of 1.4.0 changes no answer: Google Play asks, downloads and installs, started from the app. The question about a newer version goes to the Play Store app at most once an hour.
+
 Device or other IDs: the identity is a local key pair. The public key is registered for presence. We do not use the Android advertising ID.
 
 ## Copies of the account in the form

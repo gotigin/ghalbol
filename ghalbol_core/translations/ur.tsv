@@ -460,6 +460,11 @@ first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال ی�
 # ——— A newer version of the Linux package ———
 update_ready	نیا ورژن تیار ہے: {version}
 update_there	نیا ورژن تیار ہے
+update_now	اپ ڈیٹ کریں
+update_restart	دوبارہ شروع کریں
+update_after_call	کال کے بعد اپ ڈیٹ انسٹال ہوگا۔
+update_failed	اپ ڈیٹ نہیں ہو سکا۔
+update_by_itself	نئے ورژن خود بخود ڈاؤن لوڈ کریں
 
 # ——— Call without a microphone ———
 call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکروفون کی اجازت دینے کے لیے دبائیں۔

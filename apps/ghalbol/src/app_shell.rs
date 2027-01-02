@@ -1805,6 +1805,7 @@ impl App {
         for id in [
             ids!(hide_address_switch),
             ids!(call_voice_switch),
+            ids!(update_switch),
             ids!(contact_hide_address_switch),
             ids!(google_switch),
             ids!(file_switch),
