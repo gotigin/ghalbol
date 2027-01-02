@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc;
 
-use super::RawVideoFrame;
+use super::{Captured, RawVideoFrame};
 use super::quality::{CAP_HEIGHT, CAP_WIDTH};
 use super::session::VideoControls;
 use crate::endpoint_policy::BuildProfile;
@@ -87,13 +87,13 @@ pub(super) fn frame(index: u64, seed: u8) -> RawVideoFrame {
 
 /// Produce the pattern at [`FPS`] on its own thread until `controls.stop` is set or the
 /// receiver is dropped.
-pub(super) fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
+pub(super) fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<Captured>, String> {
     let seed = (std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.subsec_nanos())
         .unwrap_or(0)
         % BARS.len() as u32) as u8;
-    let (tx, rx) = mpsc::channel::<RawVideoFrame>(4);
+    let (tx, rx) = mpsc::channel::<Captured>(4);
     std::thread::Builder::new()
         .name("ghalbol-test-pattern".into())
         .spawn(move || {
@@ -107,7 +107,7 @@ pub(super) fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<RawVideoFr
             let mut index = 0u64;
             while !controls.stop.load(Ordering::Relaxed) && !tx.is_closed() {
                 // A full queue drops the frame, as a busy encoder drops camera frames.
-                let _ = tx.try_send(frame(index, seed));
+                let _ = tx.try_send(frame(index, seed).into());
                 index += 1;
                 let due = start + Duration::from_millis(index * 1000 / FPS);
                 if let Some(wait) = due.checked_duration_since(Instant::now()) {
@@ -184,7 +184,7 @@ mod tests {
                 .await
                 .expect("a second frame within 2 s")
                 .expect("frame");
-            assert_ne!(first, second);
+            assert_ne!(first.frame, second.frame);
             controls.request_stop();
             let closed = tokio::time::timeout(Duration::from_secs(2), async {
                 while rx.recv().await.is_some() {}

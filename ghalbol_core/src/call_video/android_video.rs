@@ -9,14 +9,14 @@ use std::sync::{Mutex, OnceLock};
 use tokio::sync::mpsc;
 
 #[cfg(target_os = "android")]
-use super::RawVideoFrame;
+use super::{Captured, RawVideoFrame};
 #[cfg(target_os = "android")]
 use super::quality::{CAP_HEIGHT, CAP_WIDTH};
 #[cfg(target_os = "android")]
 use super::session::VideoControls;
 
 #[cfg(target_os = "android")]
-static FRAME_TX: OnceLock<Mutex<Option<mpsc::Sender<RawVideoFrame>>>> = OnceLock::new();
+static FRAME_TX: OnceLock<Mutex<Option<mpsc::Sender<Captured>>>> = OnceLock::new();
 #[cfg(target_os = "android")]
 static CAPTURE_ACTIVE: AtomicBool = AtomicBool::new(false);
 /// Counts openings. What watches an earlier one must not close a later one. Locked while the camera
@@ -28,6 +28,9 @@ static FRAMES_RX: AtomicU64 = AtomicU64::new(0);
 /// Clockwise degrees that make the current camera's frames upright on this screen.
 #[cfg(target_os = "android")]
 static FRAME_ROTATION: AtomicI32 = AtomicI32::new(0);
+/// Of the camera that is open now.
+#[cfg(target_os = "android")]
+static CAMERA_CLOCK: Mutex<CameraClock> = Mutex::new(CameraClock { ahead: None });
 /// A camera that gives no picture for this long has stopped. It may take a second to start.
 #[cfg(target_os = "android")]
 const NO_PICTURE: std::time::Duration = std::time::Duration::from_secs(3);
@@ -36,8 +39,33 @@ const NO_PICTURE: std::time::Duration = std::time::Duration::from_secs(3);
 static PREFER_BACK: AtomicBool = AtomicBool::new(false);
 
 #[cfg(target_os = "android")]
-fn frame_tx() -> &'static Mutex<Option<mpsc::Sender<RawVideoFrame>>> {
+fn frame_tx() -> &'static Mutex<Option<mpsc::Sender<Captured>>> {
     FRAME_TX.get_or_init(|| Mutex::new(None))
+}
+
+/// Tells on our clock when the camera took a picture. Its own clock can count from anywhere, and the
+/// pictures reach us after a different time each.
+#[cfg(any(target_os = "android", test))]
+struct CameraClock {
+    /// Our clock minus the camera's, in nanoseconds, by the picture that reached us fastest.
+    ahead: Option<i64>,
+}
+
+#[cfg(any(target_os = "android", test))]
+impl CameraClock {
+    /// A picture never takes this much longer than another: the clock was set.
+    const TOO_LATE: i64 = 500_000_000;
+
+    /// `taken`: on the camera's clock. Returns how long ago that is.
+    fn age(&mut self, taken: i64, now: i64) -> std::time::Duration {
+        let ahead = now.saturating_sub(taken);
+        let late = self.ahead.map_or(0, |best| ahead.saturating_sub(best));
+        if !(0..=Self::TOO_LATE).contains(&late) || self.ahead.is_none() {
+            self.ahead = Some(ahead);
+            return std::time::Duration::ZERO;
+        }
+        std::time::Duration::from_nanos(late as u64)
+    }
 }
 
 /// Pack Android `YUV_420_888` planes into I420 (`Y` then `U` then `V`).
@@ -159,6 +187,22 @@ mod tests {
     }
 
     #[test]
+    fn camera_clock_ignores_how_late_a_picture_reached_us() {
+        let mut clock = CameraClock { ahead: None };
+        let ms = 1_000_000;
+        let start = 7_000_000 * ms;
+        for i in 0..50 {
+            let taken = start + 33 * ms * i;
+            let late = (i * 7 % 20) * ms;
+            let age = clock.age(taken, 1_000 * ms + 33 * ms * i + late);
+            assert_eq!(age.as_nanos() as i64, late);
+        }
+        // Another camera, or the clock was set.
+        assert!(clock.age(5, 9_000 * ms).is_zero());
+        assert!(clock.age(start * 2, 9_033 * ms).is_zero());
+    }
+
+    #[test]
     fn planar_yuv_packs_to_i420() {
         let y = [1u8, 2, 3, 4];
         let u = [5u8];
@@ -186,7 +230,7 @@ mod ndk_camera {
 
     use crate::android_camera::{
         AImage, AImage_delete, AImage_getPlaneData, AImage_getPlanePixelStride,
-        AImage_getPlaneRowStride, AImageReader, AImageReader_acquireLatestImage, Camera, Facing,
+        AImage_getPlaneRowStride, AImage_getTimestamp, AImageReader, AImageReader_acquireLatestImage, Camera, Facing,
     };
 
     use super::*;
@@ -206,6 +250,14 @@ mod ndk_camera {
         if AImageReader_acquireLatestImage(reader, &mut image) != 0 || image.is_null() {
             return;
         }
+        let arrived = std::time::Instant::now();
+        let mut taken = 0i64;
+        let age = if AImage_getTimestamp(image, &mut taken) == 0 && taken > 0 {
+            let now = arrived.saturating_duration_since(crate::call_video::playout::app_clock_start());
+            CAMERA_CLOCK.lock().unwrap_or_else(|e| e.into_inner()).age(taken, now.as_nanos() as i64)
+        } else {
+            std::time::Duration::ZERO
+        };
         let frame = read_i420(image);
         AImage_delete(image);
         let Some(frame) = frame else {
@@ -213,7 +265,7 @@ mod ndk_camera {
         };
         if let Ok(guard) = frame_tx().lock() {
             if let Some(tx) = guard.as_ref() {
-                let _ = tx.try_send(frame);
+                let _ = tx.try_send(Captured { frame, at: arrived.checked_sub(age).unwrap_or(arrived) });
                 let n = FRAMES_RX.fetch_add(1, Ordering::Relaxed) + 1;
                 if n == 1 {
                     crate::p2p::native_log::info("call_video", "android camera first frame");
@@ -281,6 +333,7 @@ mod ndk_camera {
 
     pub fn start() -> Result<(), String> {
         stop();
+        CAMERA_CLOCK.lock().unwrap_or_else(|e| e.into_inner()).ahead = None;
         let facing = if PREFER_BACK.load(Ordering::Relaxed) {
             Facing::Back
         } else {
@@ -346,8 +399,8 @@ pub fn flip_camera() -> Result<(), String> {
 
 /// Start camera capture. Desktop uses nokhwa; Android uses the NDK camera.
 #[cfg(target_os = "android")]
-pub fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
-    let (tx, rx) = mpsc::channel::<RawVideoFrame>(4);
+pub fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<Captured>, String> {
+    let (tx, rx) = mpsc::channel::<Captured>(4);
     let mut opening = OPENING.lock().unwrap_or_else(|e| e.into_inner());
     *opening += 1;
     let mine = *opening;

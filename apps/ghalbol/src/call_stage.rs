@@ -21,8 +21,21 @@ script_mod! {
         tex_soft: texture_2d(float)
 
         // BT.601 full range, as the cameras deliver it.
-        picture_at: fn(at: vec2) {
+        // A picture that is enlarged looks soft. Its edges get some of their contrast back, never more
+        // than the neighbours have, so nothing glows.
+        light_at: fn(at: vec2) {
             let y = self.tex_y.sample(at).x
+            let a = self.tex_y.sample(at + vec2(self.dot.x, 0.0)).x
+            let b = self.tex_y.sample(at - vec2(self.dot.x, 0.0)).x
+            let c = self.tex_y.sample(at + vec2(0.0, self.dot.y)).x
+            let d = self.tex_y.sample(at - vec2(0.0, self.dot.y)).x
+            let least = min(y, min(min(a, b), min(c, d)))
+            let most = max(y, max(max(a, b), max(c, d)))
+            return clamp(y + (y - (a + b + c + d) * 0.25) * self.crisp, least, most)
+        }
+
+        picture_at: fn(at: vec2) {
+            let y = self.light_at(at)
             let u = self.tex_u.sample(at).x - 0.5
             let v = self.tex_v.sample(at).x - 0.5
             return vec3(
@@ -102,6 +115,12 @@ struct DrawPerson {
     /// 1 turns the picture left to right.
     #[live]
     mirror: f32,
+    /// How much contrast the edges get back (see [`crispness`]).
+    #[live]
+    crisp: f32,
+    /// One point of the picture, in pictures.
+    #[live]
+    dot: Vec2f,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -266,6 +285,13 @@ fn zoomed(tile: Vec2d, aspect: f64) -> (Vec2d, Vec2d) {
     } else {
         (dvec2(1.0, 1.0 / ratio), dvec2(ratio, 1.0))
     }
+}
+
+/// Contrast that edges get back. `enlarged`: pixels on the screen for one of the picture. A picture that
+/// is made smaller is sharp already and would only flicker.
+fn crispness(enlarged: f64) -> f32 {
+    const MOST: f64 = 0.5;
+    ((enlarged - 1.0) * 2.0 * MOST).clamp(0.0, MOST) as f32
 }
 
 impl Arrange {
@@ -723,7 +749,11 @@ impl CallStage {
             draw.draw_vars.set_texture(slot, texture);
         }
         let (whole, cover) = zoomed(pose.rect.size, aspect);
-        draw.fit = (whole + (cover - whole) * pose.zoom).into();
+        let fit = whole + (cover - whole) * pose.zoom;
+        draw.fit = fit.into();
+        let (w, h) = (planes.width as f64, planes.height as f64);
+        draw.dot = dvec2(1.0 / w, 1.0 / h).into();
+        draw.crisp = crispness(pose.rect.size.x * cx.current_dpi_factor() / (fit.x * w).max(1.0));
         draw.cover = cover.into();
         draw.radius = pose.radius as f32;
         draw.mirror = if mirror { 1.0 } else { 0.0 };
@@ -945,6 +975,14 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn only_enlarged_pictures_are_sharpened() {
+        assert_eq!(crispness(0.3), 0.0);
+        assert_eq!(crispness(1.0), 0.0);
+        assert!(crispness(1.2) > 0.0);
+        assert_eq!(crispness(3.0), 0.5);
     }
 
     #[test]
