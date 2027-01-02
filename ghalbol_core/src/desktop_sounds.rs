@@ -159,10 +159,16 @@ fn look(folder: &Path, depth: usize, found: &mut Vec<PathBuf>) {
             if depth < 3 {
                 look(&path, depth + 1, found);
             }
-        } else if is_sound(&path) && !path.to_string_lossy().contains(['\t', '\n']) {
+        } else if is_sound(&path) && !is_for_notices(&path) && !path.to_string_lossy().contains(['\t', '\n']) {
             found.push(path);
         }
     }
+}
+
+/// Kept by `mac_message_sound`.
+fn is_for_notices(path: &Path) -> bool {
+    cfg!(target_os = "macos")
+        && path.file_name().is_some_and(|n| n.to_string_lossy().starts_with(&crate::host::default_app_namespace()))
 }
 
 /// Linux desktops play only these with a notice.
@@ -333,6 +339,36 @@ fn message_file_in(folder: &Path, one: &One) -> Option<PathBuf> {
     Some(file)
 }
 
+/// The chosen message sound, by the name under which macOS plays it with a notice. macOS looks in
+/// this one folder. The app does not play it itself, because macOS does not tell it about Focus.
+#[cfg(target_os = "macos")]
+pub(crate) fn mac_message_sound() -> Option<String> {
+    let folder = folder()?;
+    let library = directories::BaseDirs::new()?.home_dir().join("Library/Sounds");
+    named_in(&library, &crate::host::default_app_namespace(), load(Some(&folder), false, &chosen_in(&folder, false).id)?)
+}
+
+/// Another sound has another name, so that none is played from what macOS remembers.
+#[cfg(any(target_os = "macos", test))]
+fn named_in(library: &Path, app: &str, samples: Samples) -> Option<String> {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let mut hasher = DefaultHasher::new();
+    samples.hash(&mut hasher);
+    let before = format!("{app}.message-");
+    let name = format!("{before}{:016x}.wav", hasher.finish());
+    if library.join(&name).is_file() {
+        return Some(name);
+    }
+    fs::create_dir_all(library).ok()?;
+    for old in fs::read_dir(library).ok()?.flatten() {
+        if old.file_name().to_string_lossy().starts_with(&before) {
+            let _ = fs::remove_file(old.path());
+        }
+    }
+    fs::write(library.join(&name), wav(&samples)).ok()?;
+    Some(name)
+}
+
 // ---- Playing ----
 
 /// Plays to the end, or until `stop`.
@@ -377,6 +413,11 @@ pub(crate) fn play_sound(call: bool, id: &str) -> Result<(), String> {
     if id == DEVICE {
         return stop_sound().map(|()| crate::windows_notice::play_usual());
     }
+    // macOS plays the usual sound of a notice only with one. This is its sound for the rest.
+    #[cfg(target_os = "macos")]
+    if id == DEVICE {
+        return stop_sound().map(|()| objc2_app_kit::NSBeep());
+    }
     #[cfg(target_os = "linux")]
     let id = if id == DEVICE { usual().unwrap_or_else(|| id.into()) } else { id.to_string() };
     #[cfg(not(target_os = "linux"))]
@@ -396,6 +437,7 @@ fn usual() -> Option<String> {
 }
 
 /// The desktop shows the notice but plays nothing.
+#[cfg(any(target_os = "linux", target_os = "windows"))]
 pub(crate) fn play_message() {
     start(|| {
         let folder = folder();
@@ -461,6 +503,19 @@ mod tests {
             let given = message_file_in(&folder, &chosen_in(&folder, false)).unwrap();
             assert_eq!(given, if own_copy { copy(&folder, false) } else { file });
         }
+    }
+
+    #[test]
+    fn a_mac_keeps_one_file_for_its_notices() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("Bell.wav"), b"not ours").unwrap();
+        let named = |v: i16| named_in(dir.path(), "app", Arc::new(vec![v; 480])).unwrap();
+        let first = named(1);
+        assert_eq!(first, named(1));
+        let second = named(2);
+        assert_ne!(first, second);
+        assert!(!dir.path().join(&first).exists() && dir.path().join(&second).exists());
+        assert!(dir.path().join("Bell.wav").exists());
     }
 
     #[test]

@@ -155,6 +155,11 @@ fn main() {
 /// Room above the keyboard, in layout points, from which a chat keeps its call buttons.
 const MIN_HEIGHT_FOR_CHAT_ACTIONS: f64 = 320.0;
 
+/// Seconds after the start at which a Mac draws everything once more. Now and then the first page
+/// came without its fields and buttons, and stayed so until something was drawn anew.
+#[cfg(target_os = "macos")]
+const DRAWN_AGAIN: [f64; 4] = [1.5, 4.0, 10.0, 25.0];
+
 #[derive(Script, ScriptHook)]
 pub struct App {
     #[live]
@@ -166,6 +171,10 @@ pub struct App {
     /// Frames still to draw after the app's start, see `on_event`.
     #[rust]
     first_frames: u8,
+    /// Runs out when everything is drawn once more after the app's start, see `DRAWN_AGAIN`.
+    #[cfg(target_os = "macos")]
+    #[rust]
+    drawn_again: Vec<Timer>,
     /// Text typed but not sent, for each chat that is not open.
     #[rust]
     drafts: HashMap<String, String>,
@@ -795,7 +804,7 @@ impl App {
             // Before unlock: a copy opened in another app may be left from the last run.
             host::remove_opened_copies();
             // Started at login, the window can stay behind others: the first focus says it is not.
-            #[cfg(any(target_os = "linux", target_os = "windows"))]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
             host::set_window_focused(false);
             host::desktop_session_start(&self.namespace);
             if let Some(link) = link_argument() {
@@ -836,12 +845,12 @@ impl App {
                     host::close_notices();
                 }
             }
-            #[cfg(any(target_os = "linux", target_os = "windows"))]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
             Event::WindowGotFocus(_) => {
                 host::set_window_focused(true);
                 self.look_for_update();
             }
-            #[cfg(any(target_os = "linux", target_os = "windows"))]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
             Event::WindowLostFocus(_) => host::set_window_focused(false),
             // What the first two frames show can be the bare background: a new device draws a third
             // one by itself when Android reports the screen's edges, Android 8 has no such report.
@@ -849,10 +858,18 @@ impl App {
                 self.first_frames = 4;
                 crate::bg_jobs::follow_update();
                 let _ = cx.new_next_frame();
+                #[cfg(target_os = "macos")]
+                {
+                    self.drawn_again = DRAWN_AGAIN.map(|after| cx.start_timeout(after)).to_vec();
+                }
                 // A fresh start brings no `Resume`.
                 #[cfg(target_os = "android")]
                 self.look_at_background_again(cx);
                 self.ask_fingerprint = true;
+            }
+            #[cfg(target_os = "macos")]
+            Event::Timer(timer) if self.drawn_again.iter().any(|again| again.is_timer(timer).is_some()) => {
+                cx.redraw_all();
             }
             Event::WindowGeomChange(change) => {
                 self.window_height = change.new_geom.inner_size.y;

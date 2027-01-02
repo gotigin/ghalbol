@@ -88,6 +88,26 @@ test-minimal-swarm = []
 libc = "0.2"
 zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
 
+# One family with one version for everything of Apple's: raise them together.
+[target.'cfg(target_vendor = "apple")'.dependencies]
+block2 = "0.6"
+libc = "0.2"
+objc2 = "0.6"
+objc2-audio-toolbox = "0.3"
+objc2-core-audio-types = "0.3"
+objc2-avf-audio = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-media = "0.3"
+objc2-core-video = "0.3"
+objc2-foundation = "0.3"
+objc2-user-notifications = "0.3"
+objc2-video-toolbox = "0.3"
+security-framework = "3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+dispatch2 = "0.3"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSGraphics", "NSPasteboard", "NSResponder", "NSRunningApplication", "NSWindow", "NSWorkspace"] }
+
 # The version nokhwa pulls in.
 [target.'cfg(target_os = "windows")'.dependencies]
 windows = { version = "0.62", features = [

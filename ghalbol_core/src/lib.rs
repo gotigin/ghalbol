@@ -132,16 +132,22 @@ mod linux_desktop_launch;
 mod linux_update;
 #[cfg(target_os = "linux")]
 mod linux_notice;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod one_copy;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod call_tones;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod desktop_sounds;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 pub mod sounds;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod desktop_notice;
+#[cfg(target_vendor = "apple")]
+mod apple_speech;
+#[cfg(target_os = "macos")]
+mod apple_notice;
+#[cfg(target_os = "macos")]
+mod mac_app;
 #[cfg(target_os = "windows")]
 mod windows_notice;
 #[cfg(target_os = "windows")]
@@ -157,6 +163,8 @@ mod text_transport;
 #[cfg(target_os = "linux")]
 #[cfg(target_os = "linux")]
 mod linux_network;
+#[cfg(target_vendor = "apple")]
+mod apple_network;
 // Built for tests everywhere so its classifier is covered on Linux CI.
 #[cfg(any(target_os = "windows", test))]
 mod windows_network;
@@ -175,7 +183,11 @@ mod piece_file;
 pub mod links;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod web_links;
+#[cfg(target_os = "macos")]
+mod mac_update;
 pub mod self_update;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+mod signed_release;
 pub mod update_check;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod problem_note;

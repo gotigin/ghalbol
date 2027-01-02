@@ -272,7 +272,12 @@ fn speak(text: &str, lang: &str) -> Result<Vec<u8>, String> {
     spoken().map_err(|e| e.to_string())?.ok_or_else(|| "no voice for it".to_string())
 }
 
-#[cfg(not(any(target_os = "android", target_os = "linux", target_os = "windows")))]
+#[cfg(target_vendor = "apple")]
+fn speak(text: &str, lang: &str) -> Result<Vec<u8>, String> {
+    crate::apple_speech::speak(text, lang)
+}
+
+#[cfg(not(any(target_os = "android", target_os = "linux", target_os = "windows", target_vendor = "apple")))]
 fn speak(_text: &str, _lang: &str) -> Result<Vec<u8>, String> {
     Err("not on this system".into())
 }

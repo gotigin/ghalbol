@@ -45,6 +45,9 @@ pub fn ask_for_notices() -> bool {
         static ASKED: AtomicBool = AtomicBool::new(false);
         !ASKED.swap(true, Ordering::SeqCst) && crate::incoming_call_android::ask_notices()
     }
+    // macOS asks in its own way, and the app does not wait for the answer.
+    #[cfg(target_os = "macos")]
+    crate::apple_notice::ask();
     #[cfg(not(target_os = "android"))]
     {
         false
@@ -745,11 +748,11 @@ pub fn take_view_invite() -> Option<String> {
         *seen = url.clone();
         return Some(url);
     }
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     {
         crate::one_copy::take_link()
     }
-    #[cfg(not(any(target_os = "android", target_os = "linux", target_os = "windows")))]
+    #[cfg(not(any(target_os = "android", target_os = "linux", target_os = "macos", target_os = "windows")))]
     {
         None
     }
@@ -785,11 +788,11 @@ pub fn take_install_invite() -> Option<String> {
 /// Desktop, before anything else: false when this account is open in a running copy already.
 /// That copy came to the front and has `link`, so this one must end.
 pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     {
         crate::one_copy::is_first(app_namespace, link)
     }
-    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
+    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
     {
         let _ = (app_namespace, link);
         true
@@ -798,7 +801,7 @@ pub fn is_first_copy(app_namespace: &str, link: Option<&str>) -> bool {
 
 /// The app is ending: a copy started now waits for that and then opens itself.
 pub fn leave_to_next_copy() {
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     crate::one_copy::closing();
 }
 
@@ -828,9 +831,12 @@ pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, Stri
 }
 
 /// A private key for the clipboard, marked so that Android shows it nowhere.
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "macos"))]
 pub fn copy_secret(text: &str) -> Result<(), String> {
-    crate::android_clipboard::copy_secret(text)
+    #[cfg(target_os = "android")]
+    return crate::android_clipboard::copy_secret(text);
+    #[cfg(target_os = "macos")]
+    return crate::mac_app::copy_secret(text);
 }
 
 /// Block the open account for good, everywhere. Takes effect here at once; [`own_account_block`]

@@ -3,6 +3,7 @@
 //! * Desktop (Linux/macOS/Windows): [`DeviceAudioBackend`] uses `cpal`, at the engine's 48 kHz
 //!   when the device can, else resampled. Down-mixed to mono.
 //! * Android: [`DeviceAudioBackend`] uses Oboe, opened as a voice call.
+//! * iPhone: [`DeviceAudioBackend`] uses Apple's voice call unit (`apple_audio.rs`).
 //! * Android before audio init, and headless builds: [`SilenceAudioBackend`] keeps the 20 ms clock
 //!   alive (silent capture, discarded playout).
 //!
@@ -27,7 +28,12 @@ const ENGINE_RATE: u32 = super::SAMPLE_RATE_HZ;
 
 /// Pick the cpal backend where audio I/O is wired up, else the silent fallback.
 pub fn default_audio_backend() -> Box<dyn AudioBackend> {
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+    #[cfg(any(
+        target_os = "linux",
+        target_os = "macos",
+        target_os = "windows",
+        target_os = "ios"
+    ))]
     {
         Box::new(DeviceAudioBackend::new())
     }
@@ -48,6 +54,7 @@ pub fn default_audio_backend() -> Box<dyn AudioBackend> {
         target_os = "linux",
         target_os = "macos",
         target_os = "windows",
+        target_os = "ios",
         target_os = "android"
     )))]
     {
@@ -134,7 +141,12 @@ fn f32_to_i16(v: f32) -> i16 {
 /// platform without a cpal host (desktop always uses [`DeviceAudioBackend`]).
 #[cfg(any(
     test,
-    not(any(target_os = "linux", target_os = "macos", target_os = "windows"))
+    not(any(
+        target_os = "linux",
+        target_os = "macos",
+        target_os = "windows",
+        target_os = "ios"
+    ))
 ))]
 pub struct SilenceAudioBackend {
     stop: Arc<AtomicBool>,
@@ -142,7 +154,12 @@ pub struct SilenceAudioBackend {
 
 #[cfg(any(
     test,
-    not(any(target_os = "linux", target_os = "macos", target_os = "windows"))
+    not(any(
+        target_os = "linux",
+        target_os = "macos",
+        target_os = "windows",
+        target_os = "ios"
+    ))
 ))]
 impl Default for SilenceAudioBackend {
     fn default() -> Self {
@@ -152,7 +169,12 @@ impl Default for SilenceAudioBackend {
 
 #[cfg(any(
     test,
-    not(any(target_os = "linux", target_os = "macos", target_os = "windows"))
+    not(any(
+        target_os = "linux",
+        target_os = "macos",
+        target_os = "windows",
+        target_os = "ios"
+    ))
 ))]
 impl SilenceAudioBackend {
     pub fn new() -> Self {
@@ -164,7 +186,12 @@ impl SilenceAudioBackend {
 
 #[cfg(any(
     test,
-    not(any(target_os = "linux", target_os = "macos", target_os = "windows"))
+    not(any(
+        target_os = "linux",
+        target_os = "macos",
+        target_os = "windows",
+        target_os = "ios"
+    ))
 ))]
 impl AudioBackend for SilenceAudioBackend {
     fn start(&mut self) -> Result<AudioStreams, String> {
@@ -213,6 +240,7 @@ impl AudioBackend for SilenceAudioBackend {
     target_os = "linux",
     target_os = "macos",
     target_os = "windows",
+    target_os = "ios",
     target_os = "android"
 ))]
 pub use device_backend::DeviceAudioBackend;
@@ -221,6 +249,7 @@ pub use device_backend::DeviceAudioBackend;
     target_os = "linux",
     target_os = "macos",
     target_os = "windows",
+    target_os = "ios",
     target_os = "android"
 ))]
 mod device_backend {
@@ -234,7 +263,7 @@ mod device_backend {
     #[derive(Default)]
     pub(super) struct SpeakerState {
         /// Most samples (per channel) one callback asked for.
-        largest_read: AtomicUsize,
+        pub(super) largest_read: AtomicUsize,
         /// How often the speaker asked for sound.
         reads: AtomicUsize,
         /// Callbacks that found too little sound waiting.
@@ -421,6 +450,15 @@ mod device_backend {
         heard: Arc<AtomicBool>,
     }
 
+    impl MicOut {
+        pub(super) fn new(frames: mpsc::Sender<Vec<i16>>) -> Self {
+            Self {
+                frames,
+                heard: Arc::new(AtomicBool::new(false)),
+            }
+        }
+    }
+
     impl MicFeed {
         pub(super) fn new(rate: u32, out: MicOut) -> Self {
             Self {
@@ -468,7 +506,9 @@ mod device_backend {
         (speaker, feed, state)
     }
 
-    #[cfg(not(target_os = "android"))]
+    #[cfg(target_os = "ios")]
+    use super::apple_device::{open_mic, open_speaker};
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     use super::cpal_device::{open_mic, open_speaker};
     #[cfg(target_os = "android")]
     use super::oboe_device::{open_mic, open_speaker};
@@ -593,10 +633,7 @@ mod device_backend {
     ) {
         const POLL: Duration = Duration::from_millis(10);
         let gone = Arc::new(AtomicBool::new(false));
-        let out = MicOut {
-            frames: cap_tx.clone(),
-            heard: Arc::new(AtomicBool::new(false)),
-        };
+        let out = MicOut::new(cap_tx.clone());
         let mut warned = false;
         let mut heard_last = Instant::now();
         let mut follow_route = true;
@@ -724,6 +761,10 @@ mod device_backend {
         false
     }
 }
+
+#[cfg(any(target_os = "ios", all(test, target_os = "macos")))]
+#[path = "apple_audio.rs"]
+mod apple_device;
 
 /// Desktop streams.
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]

@@ -13,7 +13,7 @@ use crate::p2p_runtime::{self, p2p_poll_event, p2p_start, p2p_sync_ui_session};
 use crate::preferences_v1;
 
 use super::contacts::note_outbound_trust;
-#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 use super::identity::{keystore_exists, session_unlocked};
 use super::{
     cfg, json_error, require_app_namespace, require_contact_pk, require_delivery_message_id,
@@ -328,9 +328,14 @@ fn ui_visible_for_open_room_sync(opening_room: bool) -> bool {
 pub fn desktop_session_start(app_namespace: &str) {
     #[cfg(target_os = "linux")]
     crate::linux_desktop_launch::install_user_autostart();
-    #[cfg(target_os = "windows")]
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
     crate::desktop_notice::listen();
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(target_os = "macos")]
+    {
+        crate::mac_app::hear_links();
+        crate::mac_app::run_while_hidden();
+    }
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     if keystore_exists(app_namespace) && !session_unlocked() {
         crate::desktop_notice::notify_unlock_needed();
     }
@@ -837,7 +842,8 @@ pub fn file_can_run(path: &str) -> bool {
         // Linux and macOS
         "desktop", "appimage", "sh", "bash", "run", "bin", "deb", "rpm", "flatpakref", "command",
         "app", "pkg", "dmg", "workflow", "terminal", "scpt", "applescript", "webloc", "inetloc",
-        "fileloc",
+        "fileloc", "ftploc", "afploc", "tool", "mpkg", "mobileconfig", "action", "shortcut", "zsh",
+        "csh", "ksh",
         // Any
         "jar", "jnlp", "py", "pyw", "pyz", "pl", "rb",
     ];
@@ -861,15 +867,18 @@ pub fn open_local_file(path: &str) -> Result<(), String> {
     }
     let path = crate::local_media::copy_for_viewer(&crate::local_media::active_config(), path)
         .map_err(|_| "That file is not on this device yet.".to_string())?;
-    #[cfg(target_os = "windows")]
-    // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
-    let mut opener = std::process::Command::new("explorer.exe");
     #[cfg(target_os = "macos")]
-    let mut opener = std::process::Command::new("open");
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
-    let mut opener = std::process::Command::new("xdg-open");
-    opener.arg(path).spawn().map_err(|e| e.to_string())?;
-    Ok(())
+    return crate::mac_app::open(&path.to_string_lossy());
+    #[cfg(not(target_os = "macos"))]
+    {
+        #[cfg(target_os = "windows")]
+        // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
+        let mut opener = std::process::Command::new("explorer.exe");
+        #[cfg(not(target_os = "windows"))]
+        let mut opener = std::process::Command::new("xdg-open");
+        opener.arg(path).spawn().map_err(|e| e.to_string())?;
+        Ok(())
+    }
 }
 
 /// Soft UI/API ceiling — sealed delivery blobs stay well under the 4 MiB ciphertext cap.
@@ -1021,7 +1030,7 @@ fn send_about(peer: &str, text: &str, about: Option<&About>) -> Result<(), Strin
 /// Desktop: the window came to the front or went behind another one. It decides about notices only.
 pub fn set_window_focused(focused: bool) {
     crate::connect::ui_session::set_window_behind(!focused);
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     if focused {
         crate::desktop_notice::close_unlock_notice();
     }
@@ -1034,7 +1043,7 @@ pub fn take_window_raise() -> Option<String> {
 
 /// The app exits: nobody would answer its notices.
 pub fn close_notices() {
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     crate::desktop_notice::close_all();
 }
 

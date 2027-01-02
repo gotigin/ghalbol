@@ -78,7 +78,7 @@ pub fn accept_incoming_call() -> Result<(), String> {
     if call_id.is_empty() || peer.is_empty() {
         return Err("No incoming call".into());
     }
-    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
     crate::incoming_call_notify::dismiss_incoming_call();
     let video = call_state::peer_call_video_enabled(&peer);
     json_error(&send_answer(&peer, &call_id), "could not accept call")?;
@@ -111,7 +111,7 @@ pub fn set_app_locked(locked: bool) {
     }
 }
 
-#[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
+#[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 pub(crate) fn app_locked() -> bool {
     APP_LOCKED.load(Ordering::SeqCst)
 }
@@ -147,14 +147,17 @@ fn camera_comes_back(call_id: &str) -> bool {
     call_is_live(call_id) && !APP_LOCKED.load(Ordering::SeqCst)
 }
 
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "macos"))]
 static SCREEN_KEPT_ON: AtomicBool = AtomicBool::new(false);
 
-/// A phone must not go dark while someone looks at a video call. Call it as often as you like.
-#[cfg(target_os = "android")]
+/// A phone or a Mac must not go dark while someone looks at a video call. Call it as often as you like.
+#[cfg(any(target_os = "android", target_os = "macos"))]
 pub fn keep_screen_on(on: bool) {
     if SCREEN_KEPT_ON.swap(on, Ordering::SeqCst) != on {
+        #[cfg(target_os = "android")]
         crate::incoming_call_android::keep_screen_on(on);
+        #[cfg(target_os = "macos")]
+        crate::mac_app::keep_screen_on(on);
     }
 }
 
@@ -338,7 +341,7 @@ fn start_call_media() -> Result<(), String> {
 pub fn end_call() -> Result<(), String> {
     let declining = call_is_incoming_ringing();
     let Some((call_id, peer)) = resolve_end_call_target() else {
-        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+        #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
         crate::incoming_call_notify::dismiss_incoming_call();
         let _ = p2p_runtime::p2p_force_end_active_call("ui_hangup");
         if let Ok(mut g) = active_call().lock() {
@@ -346,7 +349,7 @@ pub fn end_call() -> Result<(), String> {
         }
         return Err("No active call".into());
     };
-    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
     crate::incoming_call_notify::dismiss_incoming_call();
     let signal = if declining { "reject" } else { "hangup" };
     let reason = if declining { "rejected" } else { "ui_hangup" };
@@ -881,7 +884,7 @@ mod call_end_tests {
 /// The call line as it is on screen: a computer rings for an incoming call, and drops the notice of
 /// one that is over. A phone rings by itself, and what a caller hears is part of the call's sound.
 pub fn note_call_banner(line: &str) {
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     {
         use std::sync::atomic::{AtomicBool, Ordering};
         static RANG: AtomicBool = AtomicBool::new(false);

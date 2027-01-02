@@ -19,7 +19,7 @@ The .deb, the .rpm and the archive need glibc 2.35: Ubuntu 22.04, Debian 12, Fed
 | .deb, .rpm | downloaded in the background; **Restart** asks for the administrator's password (`pkexec`), and apt, dnf or zypper installs it |
 | Arch package, AUR, archive started with `./run.sh` | only told; pacman or the AUR helper brings it, as Arch expects |
 
-Before anything is installed, the app checks `ghalbol-update.txt` of the release: version and SHA-256 of each file, signed (Ed25519). The private key is only on the release computer, `local/keys/update/ghalbol-update.pem`; the public half is in `linux_update.rs`. Without the signed file, or with a wrong one, the app says that the update did not work and opens the download page. If the key is lost, people have to download one version by hand, with a new key in it. Chats and contacts stay (`~/.local/share/com.ghalbol`), also after removing the package.
+Before anything is installed, the app checks `ghalbol-update.txt` of the release: version and SHA-256 of each file, signed (Ed25519). The private key is only on the release computer, `local/keys/update/ghalbol-update.pem`; the public half is in `signed_release.rs`. The same list names the Mac's `.dmg` ([MAC_PLAN.md](MAC_PLAN.md)), so sign after it is in the release; without it the script says so, and Macs open the download page. Without the signed file, or with a wrong one, the app says that the update did not work and opens the download page. If the key is lost, people have to download one version by hand, with a new key in it. Chats and contacts stay (`~/.local/share/com.ghalbol`), also after removing the package.
 
 ## How the files are made
 

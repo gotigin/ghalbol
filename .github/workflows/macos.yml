@@ -1,0 +1,140 @@
+# GhalBol on a Mac: tested, built for Apple's and for Intel's processors, started and used.
+# Nothing is published, and nothing here is signed for other people's Macs (docs/MAC_PLAN.md).
+name: macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-ps842k]
+    paths:
+      - .github/workflows/macos.yml
+      - Cargo.lock
+      - "ghalbol_core/**"
+      - "apps/ghalbol/**"
+      - "patches/makepad/**"
+      - "scripts/package_macos.sh"
+      - "scripts/macos/**"
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  RUSTFLAGS: -D warnings
+  MACOSX_DEPLOYMENT_TARGET: "12.0"
+
+jobs:
+  # GitHub has few Macs, so only on request while the pull request is a draft (docs/MAC_PLAN.md).
+  core:
+    name: Core tests, and Intel's processors
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]')
+    runs-on: macos-26
+    env:
+      GHALBOL_COORD_URLS: ""
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-core
+          cache-on-failure: true
+      - run: cargo test -p ghalbol_core --lib --test encrypted_storage --no-run
+      # A Mac has only 127.0.0.1 by itself, and one test (delivery_client) uses this one too.
+      - run: sudo ifconfig lo0 alias 127.0.0.77
+      - run: cargo test -p ghalbol_core --lib --test encrypted_storage
+      # Here and not in a job of its own: GitHub has few Macs, and a job can wait for one in vain.
+      - name: Check for Intel's processors
+        run: cargo check -p ghalbol_app --target x86_64-apple-darwin
+
+  start:
+    name: Build and use (Apple processor)
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac')
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-start
+          cache-on-failure: true
+      - name: Certificates that only this Mac trusts
+        run: ./scripts/macos/test-certificate.sh
+      - name: Build
+        run: |
+          ./scripts/package_macos.sh --dev --target aarch64-apple-darwin
+          ./scripts/package_macos.sh --dev --store --target aarch64-apple-darwin
+      - name: Local servers
+        run: cargo build -p ghalbol_coord -p ghalbol_delivery
+      - name: Start and use
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]')
+        timeout-minutes: 15
+        run: ./scripts/macos/check-app.sh "dist/macos/GhalBol Dev.app" out
+      - name: Start and use, in the sandbox of the store
+        if: "!cancelled() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]'))"
+        timeout-minutes: 10
+        run: ./scripts/macos/check-app.sh "dist/macos-store/GhalBol Dev.app" out/store alone
+      - name: Pictures for the store
+        if: "!cancelled() && contains(github.event.head_commit.message, '[mac pictures]')"
+        timeout-minutes: 25
+        run: ./scripts/macos/store-pictures.sh "dist/macos/GhalBol Dev.app" out/for-the-store
+      - name: First start, many times
+        if: "!cancelled() && contains(github.event.head_commit.message, '[mac starts]')"
+        timeout-minutes: 20
+        run: ./scripts/macos/check-first-start.sh "dist/macos/GhalBol Dev.app" out
+      # For whoever can read the log but not download the artifact below.
+      - name: Pictures as text (base64 of JPEG)
+        if: always()
+        run: |
+          for picture in out/store/*.png; do mv "$picture" "out/store-$(basename "$picture")"; done || true
+          ./scripts/macos/pictures-as-text.sh out || true
+          [[ ! -d out/for-the-store ]] || ./scripts/macos/pictures-as-text.sh out/for-the-store
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-pictures
+          path: |
+            out/*.png
+            out/*.log
+            ~/Library/Logs/DiagnosticReports/*
+
+  # As users would get it, but not signed by Apple: for our own look at it on a real Mac
+  # (docs/MAC_TRY.md), and gone after two weeks. It takes long, so
+  # only by hand or with "[mac package]" in the commit message.
+  package:
+    name: Package for both processors
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac package]')
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: macos-package
+          cache-on-failure: true
+      # In the order of the release run (packages.yml).
+      - run: ./scripts/package_macos.sh --build-only
+      - run: ./scripts/macos/test-certificate.sh
+      - run: ./scripts/package_macos.sh --built
+      - name: Start it from the .dmg
+        run: ./scripts/macos/check-dmg.sh dist/ghalbol-macos.dmg out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-to-try
+          path: dist/ghalbol-macos.dmg
+          retention-days: 14
+      - name: Package for the store
+        run: |
+          ./scripts/package_macos.sh --store --built
+          pkgutil --check-signature dist/ghalbol-macos.pkg
+          pkgutil --payload-files dist/ghalbol-macos.pkg | head -5
+      - name: Pictures as text (base64 of JPEG)
+        if: always()
+        run: ./scripts/macos/pictures-as-text.sh out

@@ -326,7 +326,12 @@ async fn play_end_tone(tone: &mut DialTone, audio: &mut AudioStreams, call_id: &
 /// Asks for a frame every 20 ms, for backends without a real speaker.
 #[cfg(any(
     test,
-    not(any(target_os = "linux", target_os = "macos", target_os = "windows"))
+    not(any(
+        target_os = "linux",
+        target_os = "macos",
+        target_os = "windows",
+        target_os = "ios"
+    ))
 ))]
 pub(super) fn frame_clock(stop: Arc<AtomicBool>) -> mpsc::Receiver<PlayoutWant> {
     let (want_tx, want_rx) = mpsc::channel(1);

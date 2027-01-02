@@ -2,8 +2,9 @@
 //! says whether there is one).
 //!
 //! Google Play and the Microsoft Store allow no other way than their own, so there the store
-//! downloads and installs, started from here. The Linux downloads have no store: [`crate::linux_update`]
-//! gets the file, makes sure that it is ours, and installs it.
+//! downloads and installs, started from here. The downloads for Linux and the Mac have no store:
+//! [`crate::linux_update`] and [`crate::mac_update`] get the file, make sure that it is ours, and
+//! install it. Apple's App Store cannot be started from an app, so there its page opens.
 //!
 //! The download runs beside everything else. Installing ends the app, so the app asks for it
 //! ([`install`], [`restart`]) only after a tap and never during a call.
@@ -79,7 +80,7 @@ pub fn is_possible() -> bool {
 /// Whether the app may download without a tap, which the person can switch off. The stores have
 /// their own switch for that.
 pub fn has_switch() -> bool {
-    cfg!(target_os = "linux") && is_possible()
+    cfg!(any(target_os = "linux", target_os = "macos")) && is_possible()
 }
 
 /// Gets the newer version. The way goes on in [`stage`].
@@ -130,9 +131,9 @@ pub fn restart() -> Result<(), String> {
 /// Desktop, before the first window: puts a version in place that was downloaded earlier, and goes
 /// on as that one.
 pub fn finish_at_start(mine: &str) {
-    #[cfg(target_os = "linux")]
-    crate::linux_update::finish_at_start(mine);
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
+    imp::finish_at_start(mine);
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     let _ = mine;
 }
 
@@ -157,6 +158,8 @@ fn the_store_ends_the_app() -> Result<Stage, String> {
 
 #[cfg(target_os = "linux")]
 use crate::linux_update as imp;
+#[cfg(target_os = "macos")]
+use crate::mac_update as imp;
 
 #[cfg(target_os = "windows")]
 mod imp {
@@ -236,7 +239,7 @@ mod imp {
     }
 }
 
-#[cfg(not(any(target_os = "android", target_os = "windows", target_os = "linux")))]
+#[cfg(not(any(target_os = "android", target_os = "windows", target_os = "linux", target_os = "macos")))]
 mod imp {
     use super::Stage;
     use crate::update_check::Newer;

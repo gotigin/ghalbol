@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Signs the files of a release, so that installed copies can update themselves
-# (ghalbol_core/src/linux_update.rs). Writes ghalbol-update.txt into the folder with the files.
+# (ghalbol_core/src/signed_release.rs). Writes ghalbol-update.txt into the folder with the files.
 #
-#   scripts/linux/sign_update.sh <version> <folder with ghalbol-linux-x64.*>
+#   scripts/linux/sign_update.sh <version> <folder with ghalbol-linux-x64.* and ghalbol-macos.dmg>
+#
+# Without the .dmg, copies for the Mac send people to the download page.
 #
 # The key lies only on the release computer: GHALBOL_UPDATE_KEY, or
 # local/keys/update/ghalbol-update.pem in the repository's folder (git ignores it).
@@ -15,7 +17,7 @@ KEY="${GHALBOL_UPDATE_KEY:-$ROOT/local/keys/update/ghalbol-update.pem}"
 [[ -f "$KEY" ]] || { echo "no key: $KEY" >&2; exit 1; }
 
 public="$(openssl pkey -in "$KEY" -pubout -outform DER | tail -c 32 | od -An -tx1 | tr -d ' \n')"
-if ! grep -qF "const SIGNED_BY: &str = \"$public\";" "$ROOT/ghalbol_core/src/linux_update.rs"; then
+if ! grep -qF "const SIGNED_BY: &str = \"$public\";" "$ROOT/ghalbol_core/src/signed_release.rs"; then
   echo "the app knows another key than $KEY" >&2
   exit 1
 fi
@@ -32,6 +34,8 @@ trap 'rm -rf "$work"' EXIT
   [[ "$inside" == "$VERSION" ]] || { echo "the archive holds version $inside, not $VERSION" >&2; exit 1; }
   printf 'ghalbol-update 1\nversion %s\n' "$VERSION"
   sha256sum ghalbol-linux-x64.{tar.gz,deb,rpm}
+  if [[ -f ghalbol-macos.dmg ]]; then sha256sum ghalbol-macos.dmg
+  else echo "WITHOUT the Mac: no $FOLDER/ghalbol-macos.dmg" >&2; fi
 ) >"$work/list"
 openssl pkeyutl -sign -rawin -inkey "$KEY" -in "$work/list" -out "$work/signature"
 openssl pkey -in "$KEY" -pubout -out "$work/public.pem"

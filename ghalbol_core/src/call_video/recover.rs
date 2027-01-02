@@ -8,7 +8,7 @@
 //! keyframe. So hardware decodes on the side first, while OpenH264 shows the pictures, and it has
 //! to prove itself before it takes over. What went wrong is remembered for the calls after this.
 
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_vendor = "apple"))]
 use std::sync::LazyLock;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -45,7 +45,7 @@ struct Past {
 }
 
 /// The decoder's past is kept while the app runs.
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_vendor = "apple"))]
 static DECODER_PAST: LazyLock<Arc<Mutex<Past>>> = LazyLock::new(Arc::default);
 
 struct Hardware<T: ?Sized> {
@@ -189,7 +189,7 @@ pub struct RecoveringDecoder {
 }
 
 impl RecoveringDecoder {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_vendor = "apple"))]
     pub fn new(make: Make<dyn VideoDecoder>, software: Box<dyn VideoDecoder>) -> Self {
         Self::with_past(make, software, Arc::clone(&DECODER_PAST))
     }
