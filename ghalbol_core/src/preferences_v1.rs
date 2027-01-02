@@ -665,32 +665,6 @@ pub fn coord_settings_get(
     })
 }
 
-pub fn coord_settings_set(
-    cfg: &StorageConfig,
-    base_url: &str,
-    insecure_tls: bool,
-) -> Result<(), KeystoreStorageError> {
-    let t = base_url.trim().trim_end_matches('/').to_string();
-    if t.is_empty() {
-        return Err(KeystoreStorageError::Io(io::Error::new(
-            io::ErrorKind::InvalidInput,
-            "coord base url empty",
-        )));
-    }
-    if t.chars().count() > MAX_COORD_BASE_URL_CHARS {
-        return Err(KeystoreStorageError::Io(io::Error::new(
-            io::ErrorKind::InvalidInput,
-            "coord base url too long",
-        )));
-    }
-    with_prefs_io(|| {
-        let mut prefs = load_preferences_v1(cfg)?;
-        prefs.coord_base_url = Some(t);
-        prefs.coord_insecure_tls = insecure_tls;
-        save_preferences_v1(cfg, &prefs)
-    })
-}
-
 pub fn ui_locale_get(cfg: &StorageConfig) -> Result<Option<String>, KeystoreStorageError> {
     with_prefs_io(|| Ok(load_preferences_v1(cfg)?.ui_locale))
 }
@@ -1018,14 +992,6 @@ mod tests {
     fn a_long_name_is_cut_between_letters() {
         let name = sanitize_peer_display_alias(&"नदी ".repeat(20)).unwrap();
         assert!(name.len() <= 64 && name.starts_with("नदी नदी"));
-    }
-
-    #[test]
-    fn coord_settings_rejects_oversized_url() {
-        let td = TempDir::new().unwrap();
-        let cfg = StorageConfig::new("dev.prefs.url").with_override_data_dir(td.path());
-        let long = format!("https://x/{}", "a".repeat(MAX_COORD_BASE_URL_CHARS));
-        assert!(coord_settings_set(&cfg, &long, false).is_err());
     }
 
     #[test]

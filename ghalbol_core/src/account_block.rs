@@ -166,11 +166,6 @@ pub(crate) fn mailbox_is_closed() -> bool {
     crate::dm_event_handler::active_app_namespace().and_then(|ns| own(&ns)).is_some_and(|own| own.mailbox)
 }
 
-/// For the parts that only run with an open account.
-pub(crate) fn is_own_blocked() -> bool {
-    crate::dm_event_handler::active_app_namespace().is_some_and(|ns| own(&ns).is_some())
-}
-
 /// Write the signed text down before anything goes out, so that it goes out also after a restart.
 fn keep_own(app_namespace: &str, statement: Statement, mailbox: bool, calls: bool) -> Result<(), String> {
     with_known(app_namespace, |known| {
