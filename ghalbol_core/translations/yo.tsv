@@ -561,6 +561,12 @@ write_log_about	Ó ń fi ohun tí áàpù náà ṣe láìpẹ́ hàn. Kò sí �
 write_show	Wo ohun tí a ń fi ránṣẹ́
 write_sent	O ṣeun. Ó ti dé ọ̀dọ̀ wa.
 write_waits	O ṣeun. A ó fi ránṣẹ́ ní kété tí o bá wà lórí ayélujára.
+
+account_block	Dènà àkáǹtì tí wọ́n jí
+account_block_body	Bí ẹlòmíràn bá ní kọ́kọ́rọ́ àdáni rẹ, dènà àkáǹtì yìí. Lẹ́yìn náà kò ní lè kọ̀wé tàbí pe ìpè mọ́ láéláé, lórí ẹ̀rọ èyíkéyìí, a ó sì sọ fún àwọn olùbásọ̀rọ̀ rẹ. A kò lè yí èyí padà.
+msg_account_blocked	A ti dènà àkáǹtì yìí títí láé.
+account_blocked_contact	A ti dènà àkáǹtì yìí nítorí ẹlòmíràn lè ní kọ́kọ́rọ́ àdáni rẹ̀. Má ṣe gbẹ́kẹ̀ lé àwọn ìfiránṣẹ́ rẹ̀. Béèrè ìpè tuntun lọ́wọ́ ẹni yìí ní ọ̀nà mìíràn.
+
 categories	Àwọn ẹ̀ka
 categories_body	To àwọn olùbásọ̀rọ̀ rẹ bí o ṣe fẹ́. Olùbásọ̀rọ̀ kan lè wà nínú ẹ̀ka púpọ̀. Ìwọ nìkan ló ń rí èyí.
 new_category	Ẹ̀ka tuntun

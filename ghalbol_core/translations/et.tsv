@@ -539,6 +539,12 @@ write_log_about	See näitab, mida rakendus viimati tegi. Selles pole sõnumeid, 
 write_show	Vaadake, mis saadetakse
 write_sent	Aitäh. See jõudis meieni.
 write_waits	Aitäh. See saadetakse kohe, kui olete võrgus.
+
+account_block	Blokeeri varastatud konto
+account_block_body	Kui teie privaatvõti on kellegi teise käes, blokeerige see konto. Seejärel ei saa see enam kunagi kirjutada ega helistada, üheski seadmes, ja teie kontaktidele antakse teada. Seda ei saa tagasi võtta.
+msg_account_blocked	See konto on jäädavalt blokeeritud.
+account_blocked_contact	See konto on blokeeritud, sest selle privaatvõti võib olla kellegi teise käes. Ärge usaldage selle sõnumeid. Küsige sellelt inimeselt muul viisil uus kutse.
+
 categories	Kategooriad
 categories_body	Korrasta kontakte nii, nagu soovid. Kontakt võib olla mitmes kategoorias. Seda näed ainult sina.
 new_category	Uus kategooria

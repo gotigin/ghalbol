@@ -468,7 +468,16 @@ pub(super) fn try_register_on_server(
     Ok(())
 }
 
+/// Tell a call server that an account is blocked ([`crate::account_block`]).
+pub(crate) fn post_block(base: &str, block: &serde_json::Value) -> Result<(), String> {
+    let url = format!("{}/v1/blocks", base.trim_end_matches('/'));
+    client_for(base)?.post_json(&url, block).map(drop).map_err(|e| e.to_string())
+}
+
 pub(super) fn try_register_presence() -> Result<(), String> {
+    if crate::account_block::is_own_blocked() {
+        return Err(crate::host::OWN_ACCOUNT_BLOCKED.into());
+    }
     let _http = coord_reg_http_lock()
         .lock()
         .map_err(|_| "coord register http mutex poisoned")?;

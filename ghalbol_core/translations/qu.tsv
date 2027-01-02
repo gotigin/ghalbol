@@ -561,6 +561,12 @@ write_log_about	App qayna p'unchawkuna ima ruwasqanta rikuchin. Manam willakuyku
 write_show	Ima apachikusqanta qhaway
 write_sent	Añay. Ñuqaykuman chayamun.
 write_waits	Añay. Internetpi kaptiykim apachikunqa.
+
+account_block	Suwasqa cuentata hark'ay
+account_block_body	Huk runa pakasqa kichanaykiyuq kaqtinqa, kay cuentata hark'ay. Chaymanta manañam hayk'aqpas qillqayta nitaq waqyayta atinqachu, mayqin aparatomantapas, kontaktoykikunamantaq willasqa kanqa. Kayqa manam kutichiy atikunchu.
+msg_account_blocked	Kay cuentaqa wiñaypaq hark'asqa.
+account_blocked_contact	Kay cuentaqa hark'asqa, huk runa pakasqa kichanayuq kayta atisqanrayku. Ama willakuyninkunapi iñiychu. Kay runamanta huk ñanninta musuq invitacionta mañakuy.
+
 categories	T'aqakuna
 categories_body	Kontaktoykikunata munasqaykiman hina allichay. Huk kontaktoqa achka t'aqakunapi kanman. Qamlla kayta rikunki.
 new_category	Musuq t'aqa

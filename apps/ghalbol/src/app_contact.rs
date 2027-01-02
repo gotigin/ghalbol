@@ -142,7 +142,7 @@ impl App {
         ] {
             self.ui.widget(cx, id).set_visible(cx, contact.is_some());
         }
-        let live = contact.as_ref().is_some_and(|c| !c.is_blocked)
+        let live = contact.as_ref().is_some_and(|c| !c.is_blocked && !c.account_blocked)
             && host::live_view(&self.open_peer).standing == host::LiveStanding::Off;
         self.ui.widget(cx, ids!(menu_live_button)).set_visible(cx, live);
         self.ui
@@ -355,6 +355,7 @@ mod tests {
             hide_address: false,
             your_turn: false,
             muted: false,
+            account_blocked: false,
             categories: Vec::new(),
         }
     }

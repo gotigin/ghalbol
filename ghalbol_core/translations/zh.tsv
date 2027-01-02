@@ -561,6 +561,12 @@ write_log_about	它显示应用最近做了什么。不含消息、姓名、密�
 write_show	查看发送的内容
 write_sent	谢谢。我们已收到。
 write_waits	谢谢。你一上线就会发送。
+
+account_block	屏蔽被盗的账号
+account_block_body	如果别人持有你的私钥，请屏蔽此账号。之后它在任何设备上都永远无法再发消息或通话，并会告知你的联系人。此操作无法撤销。
+msg_account_blocked	此账号已被永久屏蔽。
+account_blocked_contact	此账号已被屏蔽，因为别人可能持有它的私钥。不要相信它发来的消息。请通过其他方式向此人索取新的邀请。
+
 categories	分类
 categories_body	按你的喜好整理联系人。一个联系人可以属于多个分类。只有你能看到。
 new_category	新分类

@@ -100,6 +100,7 @@ more field, so no server and no one on the network can see what they are:
 | `pin` | `📌` | `id` is the pinned message of the chat; the latest pin wins. |
 | `unpin` | empty | Takes the pin of `id` away. |
 | `ask_history` | the question | Asks for the messages of this chat (`id` is `chat`); see [Old messages again](#old-messages-again). |
+| `account_blocked` | the notice | The sender [blocked this account for good](ACCOUNT_BLOCK.md). `id` is the proof, `{at_ms}.{signature}`; without a valid one the message is dropped. The receiver's app shows its own words. |
 
 - They are queued, resent, acknowledged and deduplicated exactly like any text.
 - `edit` counts only for a **text of the same sender**. The versions are ordered by the sender's time, the

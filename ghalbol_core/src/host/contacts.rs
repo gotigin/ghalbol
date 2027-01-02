@@ -22,6 +22,8 @@ pub struct RosterEntry {
     pub your_turn: bool,
     /// New messages from them show no notice.
     pub muted: bool,
+    /// Their account was blocked for good, by whoever holds its key ([`crate::account_block`]).
+    pub account_blocked: bool,
     /// Numbers of the person's own categories it is in ([`categories`](super::categories)).
     pub categories: Vec<u32>,
 }
@@ -29,6 +31,9 @@ pub struct RosterEntry {
 /// What someone reads who opens, scans or pastes the invitation they made themselves.
 pub const OWN_INVITATION: &str =
     "This is your own invitation. Send it to the person you want to talk to.";
+
+/// English of `account_blocked_own`.
+pub const OWN_ACCOUNT_BLOCKED: &str = "This account is blocked for good.";
 
 fn own_key() -> Option<String> {
     crate::session_runtime::unlocked_identity_clone().ok().map(|me| me.identity_wire())
@@ -51,7 +56,7 @@ pub fn list_roster(app_namespace: &str) -> Result<Vec<RosterEntry>, String> {
             c.last_message_at_ms.is_some()
                 || !me.as_ref().is_some_and(|me| same_contact_pk(me, &c.public_key_hex))
         })
-        .map(roster_entry)
+        .map(|c| roster_entry(app_namespace, c))
         .collect())
 }
 
@@ -185,7 +190,7 @@ pub fn set_blocked(app_namespace: &str, public_key_hex: &str, blocked: bool) -> 
 }
 
 /// End what is under way with somebody who was just blocked.
-pub(super) fn end_with_blocked(public_key_hex: &str) {
+pub(crate) fn end_with_blocked(public_key_hex: &str) {
     crate::file_transfer::blocked(public_key_hex, true);
     super::calls::end_call_with(public_key_hex);
 }
@@ -374,7 +379,7 @@ pub(crate) fn peer_display_name(peer_pk_hex: &str) -> String {
     short_key(pk)
 }
 
-fn roster_entry(c: SavedContact) -> RosterEntry {
+fn roster_entry(app_namespace: &str, c: SavedContact) -> RosterEntry {
     let title = c
         .display_alias
         .as_deref()
@@ -383,6 +388,7 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
         .map(str::to_string)
         .unwrap_or_else(|| short_key(&c.public_key_hex));
     let muted = c.is_muted();
+    let account_blocked = crate::account_block::blocked_since(app_namespace, &c.public_key_hex).is_some();
     let preview = c
         .last_message_preview
         .unwrap_or_default()
@@ -397,15 +403,17 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
         is_blocked: c.is_blocked,
         availability: c.availability_status.unwrap_or_default(),
         hide_address: c.hide_address,
-        your_turn: c.your_turn,
+        your_turn: c.your_turn && !account_blocked,
         muted,
+        account_blocked,
         categories: c.categories,
     }
 }
 
-/// Before we call somebody. Fails if they are blocked.
+/// Before we call somebody. Fails if they are blocked, or the open account is.
 pub(crate) fn may_reach(peer_public_key_hex: &str) -> Result<(), String> {
     match crate::dm_event_handler::active_app_namespace() {
+        Some(ns) if crate::account_block::own_block(&ns).is_some() => Err(OWN_ACCOUNT_BLOCKED.into()),
         Some(ns) => refuse_blocked(&ns, peer_public_key_hex),
         None => Ok(()),
     }

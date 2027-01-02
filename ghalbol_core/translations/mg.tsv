@@ -561,6 +561,12 @@ write_log_about	Asehony izay nataon'ny app vao haingana. Tsy misy hafatra, anara
 write_show	Jereo izay alefa
 write_sent	Misaotra. Tonga aminay izany.
 write_waits	Misaotra. Halefa izany raha vao tafiditra an-tserasera ianao.
+
+account_block	Sakano ny kaonty nangalarina
+account_block_body	Raha misy olon-kafa manana ny lakilenao manokana, sakano ity kaonty ity. Tsy ho afaka hanoratra na hiantso intsony mandrakizay izy, na amin'ny fitaovana inona na inona, ary hampahafantarina ny olona ifandraisanao. Tsy azo averina izany.
+msg_account_blocked	Voasakana mandrakizay ity kaonty ity.
+account_blocked_contact	Voasakana ity kaonty ity satria mety ho an-tanan'olon-kafa ny lakileny manokana. Aza matoky ny hafatra avy aminy. Angataho amin'ny fomba hafa amin'io olona io ny fanasana vaovao.
+
 categories	Sokajy
 categories_body	Alamino araka izay tianao ny mpifandray aminao. Mety ho ao anaty sokajy maromaro ny mpifandray iray. Ianao irery no mahita izany.
 new_category	Sokajy vaovao

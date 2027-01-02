@@ -561,6 +561,12 @@ write_log_about	앱이 최근에 한 일을 보여 줍니다. 메시지, 이름,
 write_show	보내는 내용 보기
 write_sent	감사합니다. 잘 받았습니다.
 write_waits	감사합니다. 온라인이 되면 바로 전송됩니다.
+
+account_block	도난당한 계정 차단
+account_block_body	다른 사람이 내 개인 키를 가지고 있다면 이 계정을 차단하세요. 그러면 어떤 기기에서도 다시는 메시지를 보내거나 전화할 수 없고, 연락처에 알립니다. 되돌릴 수 없습니다.
+msg_account_blocked	이 계정은 영구적으로 차단되었습니다.
+account_blocked_contact	다른 사람이 개인 키를 가지고 있을 수 있어 이 계정이 차단되었습니다. 이 계정의 메시지를 믿지 마세요. 이 사람에게 다른 방법으로 새 초대를 요청하세요.
+
 categories	카테고리
 categories_body	연락처를 원하는 대로 정리하세요. 한 연락처가 여러 카테고리에 있을 수 있습니다. 나만 볼 수 있습니다.
 new_category	새 카테고리

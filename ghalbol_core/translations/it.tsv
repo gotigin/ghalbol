@@ -539,6 +539,12 @@ write_log_about	Mostra che cosa ha fatto l'app di recente. Non contiene messaggi
 write_show	Vedi che cosa viene inviato
 write_sent	Grazie. Ci è arrivato.
 write_waits	Grazie. Verrà inviato appena sarai online.
+
+account_block	Blocca un account rubato
+account_block_body	Se qualcun altro ha la tua chiave privata, blocca questo account. Non potrà mai più scrivere né chiamare, su nessun dispositivo, e i tuoi contatti saranno avvisati. Non si può annullare.
+msg_account_blocked	Questo account è bloccato per sempre.
+account_blocked_contact	Questo account è bloccato perché qualcun altro potrebbe avere la sua chiave privata. Non fidarti dei suoi messaggi. Chiedi a questa persona un nuovo invito in un altro modo.
+
 categories	Categorie
 categories_body	Ordina i tuoi contatti come vuoi. Un contatto può essere in più categorie. Solo tu puoi vederlo.
 new_category	Nuova categoria

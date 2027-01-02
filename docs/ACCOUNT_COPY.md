@@ -73,6 +73,8 @@ The person chooses between two files, and neither is suggested as the right one:
 
 Importing adds and never takes away. A name that somebody has here stays. Whoever is blocked here or in the file is blocked afterwards. The own key is skipped. Importing the same file again changes nothing. In the chat list the new people stand below all others until the first message or call.
 
+This is also the way on after [blocking a stolen account](ACCOUNT_BLOCK.md): the blocked one can still save its contacts.
+
 The new account is a new person for everybody else, because nothing proves that it belongs to the old one. The app says so after the import (a plain file doesn't tell where it comes from, so there it says so when somebody was added): old contacts see the first message as one from an unknown person, whom they can add. Whoever blocked the old account has not blocked the new one.
 
 The plain file is JSON:

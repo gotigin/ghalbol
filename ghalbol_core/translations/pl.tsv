@@ -561,6 +561,12 @@ write_log_about	Pokazuje, co aplikacja ostatnio robiła. Nie zawiera wiadomości
 write_show	Zobacz, co zostanie wysłane
 write_sent	Dziękujemy. Dotarło do nas.
 write_waits	Dziękujemy. Zostanie wysłane, gdy tylko będziesz online.
+
+account_block	Zablokuj skradzione konto
+account_block_body	Jeśli ktoś inny ma Twój klucz prywatny, zablokuj to konto. Nigdy więcej nie będzie można z niego pisać ani dzwonić, na żadnym urządzeniu, a Twoje kontakty zostaną powiadomione. Nie można tego cofnąć.
+msg_account_blocked	To konto jest zablokowane na zawsze.
+account_blocked_contact	To konto jest zablokowane, bo ktoś inny może mieć jego klucz prywatny. Nie ufaj jego wiadomościom. Poproś tę osobę o nowe zaproszenie w inny sposób.
+
 categories	Kategorie
 categories_body	Uporządkuj kontakty tak, jak chcesz. Kontakt może być w kilku kategoriach. Tylko Ty to widzisz.
 new_category	Nowa kategoria

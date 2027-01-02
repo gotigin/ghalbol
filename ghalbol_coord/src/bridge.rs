@@ -272,6 +272,19 @@ impl BridgeRegistry {
         }
     }
 
+    /// End every call and offer of an account that was just blocked.
+    pub(crate) async fn end_all_of(&self, wire: &str) {
+        let mut g = self.inner.lock().await;
+        g.pending.retain(|_, b| !same_party(&b.caller_wire, wire) && !same_party(&b.callee_wire, wire));
+        g.active.retain(|_, b| {
+            let stays = !same_party(&b.caller_wire, wire) && !same_party(&b.callee_wire, wire);
+            if !stays {
+                b.notify.notify_waiters();
+            }
+            stays
+        });
+    }
+
     pub fn relay(&self) -> &Arc<Relay> {
         &self.relay
     }
@@ -719,6 +732,8 @@ pub async fn post_bridge_request(
         ch.peek_valid(ChallengePurpose::Bridge, &caller, &nonce)?;
         verify_bridge_request_signature(&caller, &nonce, &callee, call_id, &sig)?;
     }
+    state.app.blocks.refuse(&caller)?;
+    state.app.blocks.refuse(&callee)?;
 
     let registry = state.app.bridge.clone();
     // One lock: replace, cap check, insert. Split locks raced past max_per_peer.
@@ -732,6 +747,11 @@ pub async fn post_bridge_request(
             registry.revoke_admitted(&bridge_id).await;
             return Err(e);
         }
+    }
+    // Blocked while this request was on its way.
+    if let Err(e) = state.app.blocks.refuse(&caller).and_then(|()| state.app.blocks.refuse(&callee)) {
+        registry.revoke_admitted(&bridge_id).await;
+        return Err(e);
     }
     registry.tell_waiting(&callee);
     Ok(axum::Json(BridgeRequestResponse { bridge_id, token: caller_token, meeting }))
@@ -761,7 +781,9 @@ pub async fn get_bridge_pending(
         (Some(caller), _) => caller,
         (None, Some(raw)) => {
             check_identity_param_len(&raw)?;
-            normalize_identity_wire(&raw)?
+            let wire = normalize_identity_wire(&raw)?;
+            state.app.blocks.refuse(&wire)?;
+            wire
         }
         (None, None) => return Err(ServerError::BadRequest("identity_wire required".into())),
     };
@@ -1333,6 +1355,38 @@ mod tests {
         let half = vec![2u8; MAX_UNPAIRED_BUFFER_BYTES / 2 + 1];
         assert!(push_unpaired(&mut buf, &half));
         assert!(!push_unpaired(&mut buf, &half));
+    }
+
+    #[tokio::test]
+    async fn a_blocked_account_loses_its_offers_and_its_running_call() {
+        let reg = registry_for_test(4, 90);
+        reg.admit("friend", "stolen", "ringing").await.unwrap();
+        reg.admit("friend", "other", "stays").await.unwrap();
+        let running = |callee: &str| ActiveBridge {
+            caller_wire: "friend".into(),
+            callee_wire: callee.into(),
+            call_id: "running".into(),
+            caller_tx: None,
+            callee_tx: None,
+            caller_near: None,
+            callee_near: None,
+            to_caller: Vec::new(),
+            to_callee: Vec::new(),
+            bytes_relayed: 0,
+            was_paired: true,
+            notify: Arc::new(Notify::new()),
+            relay: None,
+        };
+        let (ends, goes_on) = (running("stolen"), running("other"));
+        let notify = Arc::clone(&ends.notify);
+        reg.inner.lock().await.active.extend([("a".to_string(), ends), ("b".to_string(), goes_on)]);
+
+        let wait = notify.notified();
+        reg.end_all_of("stolen").await;
+        tokio::time::timeout(Duration::from_millis(500), wait).await.expect("both sides hear that it is over");
+        let g = reg.inner.lock().await;
+        assert_eq!(g.active.keys().collect::<Vec<_>>(), ["b"]);
+        assert_eq!(g.pending.values().map(|b| b.call_id.as_str()).collect::<Vec<_>>(), ["stays"]);
     }
 
     #[tokio::test]

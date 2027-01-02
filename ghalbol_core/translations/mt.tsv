@@ -561,6 +561,12 @@ write_log_about	Juri x'għamlet l-app dan l-aħħar. Ma fihx messaġġi, ismijie
 write_show	Ara x'jintbagħat
 write_sent	Grazzi. Wasalna.
 write_waits	Grazzi. Jintbagħat malli tkun online.
+
+account_block	Imblokka kont misruq
+account_block_body	Jekk xi ħadd ieħor għandu ċ-ċavetta privata tiegħek, imblokka dan il-kont. Wara dan ma jkun jista' qatt iktar jikteb jew iċempel, fuq ebda apparat, u l-kuntatti tiegħek ikunu mgħarrfa. Dan ma jistax jitreġġa' lura.
+msg_account_blocked	Dan il-kont hu mblukkat għal dejjem.
+account_blocked_contact	Dan il-kont hu mblukkat għax xi ħadd ieħor jista' jkollu ċ-ċavetta privata tiegħu. Tafdax il-messaġġi tiegħu. Itlob stedina ġdida lil din il-persuna b'mod ieħor.
+
 categories	Kategoriji
 categories_body	Irranġa l-kuntatti tiegħek kif trid. Kuntatt jista' jkun f'diversi kategoriji. Inti biss tara dan.
 new_category	Kategorija ġdida

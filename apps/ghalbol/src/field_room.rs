@@ -33,7 +33,11 @@ const FIELDS: [(&[LiveId], &[LiveId]); 9] = [
 
 /// Pages whose button takes something away; it is red.
 fn takes_away(page: &str) -> bool {
-    matches!(page, "remove_contact" | "block" | "log_out" | crate::app_categories::REMOVE)
+    use crate::{app_account_block, app_categories};
+    matches!(
+        page,
+        "remove_contact" | "block" | "log_out" | app_account_block::PAGE | app_categories::REMOVE
+    )
 }
 
 impl App {
@@ -84,7 +88,8 @@ impl App {
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
         let key_is_there = self.page == "key" && self.key_shown;
         let no_files = crate::app_sounds::of_page(&self.page).is_some_and(|what| !ghalbol_core::sounds::takes_files(what));
-        let shown = room && !no_files && !is_list && !nobody && !key_is_there && !self.letter_is_sent();
+        let blocked = self.page == crate::app_account_block::PAGE && self.account_block.0.is_some();
+        let shown = room && !blocked && !no_files && !is_list && !nobody && !key_is_there && !self.letter_is_sent();
         let stop = takes_away(&self.page);
         self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, shown && !stop);
         self.ui.widget(cx, ids!(sheet_stop)).set_visible(cx, shown && stop);

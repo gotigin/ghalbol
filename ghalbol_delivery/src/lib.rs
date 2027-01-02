@@ -3,6 +3,7 @@
 //! See `docs/GHALBOL_DELIVERY.md` and `docs/GHALBOL_DELIVERY_WIRE_V1.md`.
 
 mod auth;
+mod blocks;
 mod config;
 mod db;
 mod envelope;
@@ -17,6 +18,7 @@ mod store;
 mod wake;
 mod ws;
 
+pub use blocks::{AccountBlock, account_block_bytes};
 pub use config::{DeliveryConfig, DELIVERY_DATA_DIR, DATA_NAMESPACE, default_data_dir};
 pub use error::{DeliveryError, Result};
 pub use envelope::{parse_wire_message_id, ValidatedEnvelope, validate_envelope};
@@ -74,6 +76,7 @@ pub struct AppState {
     pub shutdown: ShutdownHandle,
     pub ops: Arc<OpsCounters>,
     wake: Option<Arc<wake::Wake>>,
+    block_limits: Arc<blocks::BlockLimits>,
 }
 
 impl AppState {
@@ -110,6 +113,7 @@ fn assemble(mut config: DeliveryConfig, conn: rusqlite::Connection) -> Result<Ar
         shutdown: ShutdownHandle::new(),
         ops: Arc::new(OpsCounters::default()),
         wake,
+        block_limits: Arc::default(),
     }))
 }
 

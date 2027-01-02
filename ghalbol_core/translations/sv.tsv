@@ -561,6 +561,12 @@ write_log_about	Den visar vad appen gjort på sistone. Den innehåller inga medd
 write_show	Se vad som skickas
 write_sent	Tack. Vi har fått det.
 write_waits	Tack. Det skickas så snart du är online.
+
+account_block	Blockera ett stulet konto
+account_block_body	Om någon annan har din privata nyckel, blockera det här kontot. Det kan då aldrig mer skriva eller ringa, på någon enhet, och dina kontakter får veta det. Detta kan inte ångras.
+msg_account_blocked	Det här kontot är blockerat för alltid.
+account_blocked_contact	Det här kontot är blockerat eftersom någon annan kan ha dess privata nyckel. Lita inte på dess meddelanden. Be den här personen om en ny inbjudan på annat sätt.
+
 categories	Kategorier
 categories_body	Ordna dina kontakter som du vill. En kontakt kan vara i flera kategorier. Bara du ser detta.
 new_category	Ny kategori
