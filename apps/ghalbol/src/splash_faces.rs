@@ -715,6 +715,21 @@ script_mod! {
     // availability, preview, right-side "Unknown" chip + unread count badge.
     // No cursor / Button children — `roster_list.on_item_tap` owns the press so a
     // vertical drag scrolls the list and a plain tap opens the room (native feel).
+    // Unknown, or an account that was blocked for good.
+    let MarkChip = RoundedView{
+        width: Fit
+        height: Fit
+        padding: Inset{left: 8. right: 8. top: 3. bottom: 3.}
+        draw_bg.border_radius: 8.0
+        draw_bg.border_size: 1.0
+        draw_bg.border_color: look.warn_line
+        draw_bg.color: look.warn
+        label := Label{
+            text: "Unknown"
+            draw_text.color: look.warn_ink
+            draw_text.text_style.font_size: 11
+        }
+    }
     let RosterRow = RoundedView{
         width: Fill
         height: Fit
@@ -803,20 +818,7 @@ script_mod! {
                 draw_text.text_style.font_size: 12
                 draw_text.text_style.font_family: WorldFonts
             }
-            chip := RoundedView{
-                width: Fit
-                height: Fit
-                padding: Inset{left: 8. right: 8. top: 3. bottom: 3.}
-                draw_bg.border_radius: 8.0
-                draw_bg.border_size: 1.0
-                draw_bg.border_color: look.warn_line
-                draw_bg.color: look.warn
-                label := Label{
-                    text: "Unknown"
-                    draw_text.color: look.warn_ink
-                    draw_text.text_style.font_size: 11
-                }
-            }
+            chip := MarkChip{}
             badge := RoundedView{
                 width: Fit
                 height: Fit
@@ -1115,6 +1117,7 @@ script_mod! {
     mod.widgets.RailTabOn = RailTabOn
     mod.widgets.NavMark = NavMark
     mod.widgets.NavMarkSlot = NavMarkSlot
+    mod.widgets.MarkChip = MarkChip
     mod.widgets.RosterRow = RosterRow
     mod.widgets.FoundRow = FoundRow
     mod.widgets.MenuRow = MenuRow

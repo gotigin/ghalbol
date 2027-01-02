@@ -77,6 +77,8 @@ const MAX_WAKE_ADDRESSES: i64 = 4;
 
 pub struct MailboxStore {
     conn: Mutex<Connection>,
+    /// Held while what blocked accounts left is deleted.
+    pub(crate) forgetting: Mutex<()>,
     quota_per_peer: i64,
     max_pending_messages: i64,
     max_terminal_rows: i64,
@@ -86,6 +88,7 @@ impl MailboxStore {
     pub fn new(conn: Connection, config: &DeliveryConfig) -> Self {
         Self {
             conn: Mutex::new(conn),
+            forgetting: Mutex::new(()),
             quota_per_peer: config.quota_bytes_per_peer as i64,
             max_pending_messages: config.max_pending_messages_per_peer as i64,
             max_terminal_rows: config.max_terminal_rows_per_peer as i64,
@@ -734,6 +737,7 @@ impl MailboxStore {
             DeliveryError::Internal("store mutex poisoned".into())
         })?;
         let tx = conn.transaction()?;
+        crate::blocks::refuse(&tx, identity_wire)?;
         tx.execute(
             "INSERT INTO wake_addresses (address, identity_wire, set_at_ms) VALUES (?1, ?2, ?3)
              ON CONFLICT(address) DO UPDATE SET identity_wire = ?2, set_at_ms = ?3",

@@ -191,7 +191,7 @@ allowance, and the last one begins when both ways together have used it up:
 | Session max duration | 4 h | `GHALBOL_BRIDGE_MAX_SECS` |
 | Unpaired pending TTL | 90 s | `GHALBOL_BRIDGE_PENDING_SECS` |
 | Max relayed bytes | unlimited (`0`) | `GHALBOL_BRIDGE_MAX_BYTES` |
-| Max concurrent bridges per identity | 4 | `GHALBOL_BRIDGE_MAX_PER_PEER` |
+| Max concurrent bridges per identity | 4 (8 on the live server) | `GHALBOL_BRIDGE_MAX_PER_PEER` |
 | Idle timeout | 120 s | `GHALBOL_BRIDGE_IDLE_SECS` |
 | Unpaired pre-pair buffer | 256 KiB / 64 frames | fixed |
 | WebSocket message | 8 MiB | fixed |
@@ -283,7 +283,7 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 | GET | `/health` | — | `ok`, `service`, `database`, `bridge` |
 | POST | `/v1/register/challenge` | `{ "public_key_hex" }` | Nonce for register signature |
 | POST | `/v1/register` | `public_key_hex`, `nonce_hex`, `signature_hex`, `endpoints[]`, optional `ipv4` / `ipv6` / `transport_capabilities` | Upsert presence |
-| POST | `/v1/blocks` | `identity_wire`, `at_ms`, `signature_hex` | [Blocks the account for good](ACCOUNT_BLOCK.md); no session. Afterwards **403** `account blocked` for it everywhere, and for calls to it. At most 10 new ones an hour from one address (**429**) |
+| POST | `/v1/blocks` | `identity_wire`, `at_ms`, `signature_hex` | [Blocks the account for good](ACCOUNT_BLOCK.md); no session. Afterwards **403** `account blocked` for it everywhere, and for calls to it. |
 | POST | `/v1/session/challenge` | `{ "identity_wire" }` | Nonce for signing in |
 | POST | `/v1/session` | `identity_wire`, `nonce_hex`, `signature_hex` | Sign in; returns `token`, `expires_in_secs` |
 | POST | `/v1/heartbeat` | `{ "public_key_hex" }` + session | Refresh own `last_heartbeat` |

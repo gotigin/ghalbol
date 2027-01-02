@@ -225,7 +225,7 @@ We use industry-standard cryptography for identity and message sealing on the wi
 
 ## Blocking a stolen account
 
-In versions of the app that offer it, whoever has the private key of an account can block it for good. Both of our servers then keep its **public key**, the **time** and the **signature** that proves it, **without an end date**, because the block would otherwise stop working. Nothing else is kept with it, and it can't be undone. Your app tells your contacts, and the apps of other people can ask our delivery server whether an account is blocked. They send only the first characters of a checksum of each contact's public key, so the question does not tell us who your contacts are. To prevent misuse, the servers count for about an hour how many blocks come from one internet address, in memory only.
+From version 1.4.0 on, if somebody else has your private key, you can block the account for good. Anyone who holds the key can do that, and it can't be undone. Our servers then keep only what the block needs, **without an end date**: the account's **public key**, the **time** of the block and its **signature**. **Everything else they hold for the account is deleted:** messages from it and for it that are still waiting, the records of delivered ones, and the addresses for wake-up signals. Only the notice to each contact that the account is blocked stays until it is fetched, for at most 30 days. Chats on your own devices and on those of your contacts are not deleted. The apps of other people can ask our delivery server whether an account is blocked. They send only the first characters of a checksum of each contact's public key, so the question does not tell us who your contacts are.
 
 ---
 

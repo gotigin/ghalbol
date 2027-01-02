@@ -710,8 +710,7 @@ impl App {
         self.fit_rail_words(cx);
         let _ = unlock; // push_identity_copy owns the identity button's words.
         let tx = |k: &str| i18n::phrase(lang, k);
-        let (t_download, t_open, t_save, t_unknown) =
-            (tx("download"), tx("open"), tx("save_short"), tx("unknown"));
+        let (t_download, t_open, t_save) = (tx("download"), tx("open"), tx("save_short"));
         let scan_chip = tx("scan");
         // Two buttons share a line in a low window.
         let nav_blocked = tx(if self.low_window() { "blocked" } else { "nav_blocked" });
@@ -770,7 +769,6 @@ impl App {
             mod.state.t_download = #(t_download)
             mod.state.t_open = #(t_open)
             mod.state.t_save = #(t_save)
-            mod.state.t_unknown = #(t_unknown)
             ui.biometric_button.set_text(#(bio_button))
             ui.back_button.set_text(#(back_label))
             ui.status_available.set_text(#(st_available))
@@ -1347,7 +1345,7 @@ impl App {
             } else {
                 i18n::shown_preview(&row.preview)
             };
-            let unknown = if row.is_known { "0" } else { "1" };
+            let mark = chat_mark(row);
             let unread = row.unread.to_string();
             let muted = if row.muted { "1" } else { "0" };
             script_eval!(cx, {
@@ -1357,7 +1355,7 @@ impl App {
                     status: #(status)
                     preview: #(preview)
                     missed: #(missed)
-                    unknown: #(unknown)
+                    mark: #(mark)
                     pk: #(pk)
                     unread: #(unread)
                     muted: #(muted)
@@ -1670,7 +1668,7 @@ impl App {
         if let Some(state) = crate::bg_jobs::take_delivery_state()
             && self.page == "delivery"
         {
-            let body = delivery_text(state.connected, Some(state.waiting));
+            let body = self.own_block_text().unwrap_or_else(|| delivery_text(state.connected, Some(state.waiting)));
             script_eval!(cx, {
                 mod.state.sheet_body = #(body.clone())
                 ui.sheet_copy.render()

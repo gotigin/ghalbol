@@ -118,7 +118,7 @@ impl App {
             let Some(chat) = roster.iter().find(|r| peer_public_key_eq(&r.public_key_hex, &hit.public_key_hex)) else {
                 continue;
             };
-            let title = chat.title.clone();
+            let title = marked_title(chat);
             let text = if hit.outgoing { format!("{}: {}", i18n::tr("you"), hit.text) } else { hit.text.clone() };
             script_eval!(cx, {
                 mod.state.roster.push({

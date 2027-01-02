@@ -265,6 +265,7 @@ pub fn import_mailbox(config: &DeliveryConfig, in_path: &Path, replace: bool) ->
         tx.execute(insert, [])?;
         // A block is never lifted, so both lists count.
         tx.execute("INSERT OR IGNORE INTO blocked_accounts SELECT * FROM imported.blocked_accounts", [])?;
+        tx.execute("INSERT OR IGNORE INTO blocked_leftovers SELECT identity_wire, 0 FROM blocked_accounts", [])?;
         tx.commit()?;
         existing.execute_batch("DETACH DATABASE imported;")?;
     } else {

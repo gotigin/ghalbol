@@ -18,6 +18,7 @@ Environment=GHALBOL_DELIVERY_WAKE_URL=https://fcm.googleapis.com/fcm/send/
 # Large messages go back to the system at once, not into a reserve of the process.
 Environment=MALLOC_ARENA_MAX=2
 Environment=MALLOC_MMAP_THRESHOLD_=262144
+Environment=GHALBOL_DELIVERY_MAX_CONNECTIONS=16384
 Environment=RUST_LOG=info
 UMask=0077
 NoNewPrivileges=yes
@@ -28,8 +29,8 @@ PrivateTmp=yes
 Restart=always
 RestartSec=5
 TimeoutStopSec=20
-# One open file for each connected device (GHALBOL_DELIVERY_MAX_CONNECTIONS, 4096), and some more.
-LimitNOFILE=8192
+# One open file for each connected device (GHALBOL_DELIVERY_MAX_CONNECTIONS), and some more.
+LimitNOFILE=20000
 # Last safety net on a server with 1 GB that also runs coord. Measured with 4,000 devices, 320 of
 # them stuck with a full mailbox: under 400 MB. Raise it with the memory of the server.
 MemoryMax=400M

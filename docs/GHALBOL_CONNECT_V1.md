@@ -348,7 +348,7 @@ The coord server pairs two **outbound** client connections and pipes opaque byte
 | Session max duration | 4 h | `GHALBOL_BRIDGE_MAX_SECS` |
 | Unpaired pending TTL | 90 s | `GHALBOL_BRIDGE_PENDING_SECS` |
 | Max relayed bytes | unlimited (`0`) | `GHALBOL_BRIDGE_MAX_BYTES` |
-| Max concurrent bridges per identity | 4 | `GHALBOL_BRIDGE_MAX_PER_PEER` |
+| Max concurrent bridges per identity | 4 (8 on the live server) | `GHALBOL_BRIDGE_MAX_PER_PEER` |
 | Idle timeout | 120 s (keepalive above) | `GHALBOL_BRIDGE_IDLE_SECS` |
 
 A new `POST /v1/bridge/request` for the same caller→callee (or same `call_id`) **replaces**
