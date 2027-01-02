@@ -382,7 +382,7 @@ mod nokhwa_capture {
                 let index = dev.index().clone();
                 crate::p2p::native_log::info(
                     "call_video",
-                    format!("camera device[{i}] index={index}: {}", dev.human_name()),
+                    format!("camera device[{i}] index={index}"),
                 );
                 indices.push(index);
             }

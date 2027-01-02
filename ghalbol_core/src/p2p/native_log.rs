@@ -1,6 +1,6 @@
 //! In-process diagnostic log for the DM node (forwarded to Makepad via `GossipChatEvent::NativeLog`).
 //!
-//! - **stderr / adb logcat:** all levels (grep `ghalbol_core/`).
+//! - **stderr / adb logcat:** all levels (grep `ghalbol`); cleaned in a released app.
 //! - **Makepad App log:** `info`/`warn`/`error` for connectivity tags; `debug` only when
 //!   `GHALBOL_VERBOSE_LOG=1` (avoids UI stalls from kad/mDNS tick noise).
 
@@ -50,7 +50,14 @@ pub fn set_sink(sink: Option<LogSink>) {
     }
 }
 
+/// What the system keeps of it stays longer than the app runs, so a released app writes there only
+/// what may be handed on too. Every line has a cleaner of its own: one for all would remember every id.
+fn for_the_system(message: &str, released: bool) -> std::borrow::Cow<'_, str> {
+    if released { crate::log_clean::Cleaner::default().line(message).into() } else { message.into() }
+}
+
 fn stderr_line(level: &str, tag: &str, message: &str) {
+    let message = &*for_the_system(message, crate::endpoint_guard::is_production());
     eprintln!("[ghalbol/{level}] [{tag}] {message}");
     #[cfg(target_os = "android")]
     {
@@ -232,6 +239,13 @@ mod tests {
         assert_eq!(hide_addresses("dial 2001:db8:1:2:3:4:5:6:4433 peer"), "dial <address> peer");
         let kept = "at 12:30:45 v1.2.3 on 127.0.0.1:8765, 3 éa";
         assert_eq!(hide_addresses(kept), kept);
+    }
+
+    #[test]
+    fn a_released_app_tells_the_system_nothing_private() {
+        let line = "dial 02f229f1… at 203.0.113.7:4433, not read: /home/anna/x.txt";
+        assert_eq!(for_the_system(line, true), "dial #1 at <address>, not read: <path>");
+        assert_eq!(for_the_system(line, false), line);
     }
 
     #[test]

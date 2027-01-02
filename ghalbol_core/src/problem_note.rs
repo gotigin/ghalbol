@@ -31,10 +31,16 @@ pub fn install(app_namespace: &str, version: &str) {
     }
     let before = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
+        let place = place(info.location(), std::thread::current().name());
         if let Some((path, head)) = NOTE.get() {
-            add_line(path, head, &place(info.location(), std::thread::current().name()));
+            add_line(path, head, &place);
         }
-        before(info);
+        // The system keeps what it is told, so a released app does not tell the message either.
+        if crate::endpoint_guard::is_production() {
+            eprintln!("GhalBol failed at {place}");
+        } else {
+            before(info);
+        }
     }));
 }
 
