@@ -349,8 +349,8 @@ pub fn desktop_session_start(app_namespace: &str) {
 pub fn set_open_room(public_key_hex: Option<&str>) {
     crate::voice_note::chat_opened(public_key_hex);
     if let Some(peer) = public_key_hex {
-        // A call that ends opens its chat again, also behind another app: its notice must stay.
-        if ui_visible_for_open_room_sync(true) {
+        // A call that ends opens its chat again, also behind another app or window: its notice must stay.
+        if ui_visible_for_open_room_sync(true) && !crate::connect::ui_session::window_behind() {
             crate::message_notify::clear_for_peer(peer);
         }
         // Hub unread suppression keys off foreground pk even when the read gate is off

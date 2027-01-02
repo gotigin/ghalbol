@@ -150,10 +150,13 @@ pub fn set_app_ui_visible(visible: bool) {
     let was = app_ui_visible_mx().swap(visible, Ordering::SeqCst);
     if visible {
         // The call screen takes over from the notice. On a phone it rings on until the answer.
+        // Behind another window nobody sees that screen.
         #[cfg(target_os = "android")]
         crate::incoming_call_android::hide_notice();
         #[cfg(not(target_os = "android"))]
-        platform_incoming_call_dismiss();
+        if !window_behind() {
+            platform_incoming_call_dismiss();
+        }
         if !was {
             notify_dm_presence_wake();
             crate::background::doubt_connections();

@@ -163,7 +163,8 @@ impl App {
             self.ui
                 .check_box(cx, ids!(contact_hide_address_switch))
                 .set_active(cx, c.hide_address, Animate::No);
-            let warning = format!("{}: {}", c.title, i18n::tr("hide_address_warning"));
+            // On a line of its own: a Latin name in front would turn an Arabic sentence around.
+            let warning = format!("{}\n{}", c.title, i18n::tr("hide_address_warning"));
             self.ui
                 .text_input(cx, ids!(contact_hide_address_warning_lbl))
                 .set_text(cx, &warning);

@@ -614,6 +614,9 @@ impl App {
     }
 
     fn show_new_language(&mut self, cx: &mut Cx) {
+        if !self.chat_rows.is_empty() {
+            self.keep_chat_while_resizing(cx);
+        }
         self.apply_language(cx);
         // Texts painted from Rust (not chrome labels) pick up the new words.
         self.push_identity_copy(cx);
