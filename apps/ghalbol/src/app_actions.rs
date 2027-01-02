@@ -136,6 +136,7 @@ impl MatchEvent for App {
                 } else {
                     self.begin_new_account();
                 }
+                self.scroll_unlock_to_top(cx);
                 self.show_identity_status(cx, "");
                 self.push_identity_copy(cx);
             }
