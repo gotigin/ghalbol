@@ -1358,6 +1358,38 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn a_blocked_account_loses_its_offers_and_its_running_call() {
+        let reg = registry_for_test(4, 90);
+        reg.admit("friend", "stolen", "ringing").await.unwrap();
+        reg.admit("friend", "other", "stays").await.unwrap();
+        let running = |callee: &str| ActiveBridge {
+            caller_wire: "friend".into(),
+            callee_wire: callee.into(),
+            call_id: "running".into(),
+            caller_tx: None,
+            callee_tx: None,
+            caller_near: None,
+            callee_near: None,
+            to_caller: Vec::new(),
+            to_callee: Vec::new(),
+            bytes_relayed: 0,
+            was_paired: true,
+            notify: Arc::new(Notify::new()),
+            relay: None,
+        };
+        let (ends, goes_on) = (running("stolen"), running("other"));
+        let notify = Arc::clone(&ends.notify);
+        reg.inner.lock().await.active.extend([("a".to_string(), ends), ("b".to_string(), goes_on)]);
+
+        let wait = notify.notified();
+        reg.end_all_of("stolen").await;
+        tokio::time::timeout(Duration::from_millis(500), wait).await.expect("both sides hear that it is over");
+        let g = reg.inner.lock().await;
+        assert_eq!(g.active.keys().collect::<Vec<_>>(), ["b"]);
+        assert_eq!(g.pending.values().map(|b| b.call_id.as_str()).collect::<Vec<_>>(), ["stays"]);
+    }
+
+    #[tokio::test]
     async fn paired_bridge_frees_slots_when_first_leg_detaches() {
         let reg = registry_for_test(4, 90);
         let (bridge_id, _caller_tok) = reg.admit("caller", "callee", "c-pair").await.unwrap();
