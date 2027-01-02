@@ -34,6 +34,8 @@ mod wake;
 #[cfg(not(target_arch = "wasm32"))]
 mod device_look;
 #[cfg(not(target_arch = "wasm32"))]
+mod categories;
+
 mod chat_about;
 mod chat_resync;
 mod call_addr;

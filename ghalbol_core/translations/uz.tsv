@@ -561,3 +561,8 @@ write_log_about	Ilova yaqinda nima qilganini ko‘rsatadi. Unda xabarlar, ismlar
 write_show	Nima yuborilishini ko‘rish
 write_sent	Rahmat. Bizga yetib keldi.
 write_waits	Rahmat. Onlayn bo‘lishingiz bilan yuboriladi.
+categories	Turkumlar
+categories_body	Kontaktlaringizni xohlaganingizcha tartiblang. Bitta kontakt bir nechta turkumda boʻlishi mumkin. Buni faqat siz koʻrasiz.
+new_category	Yangi turkum
+category_remove_body	Turkum oʻchadi. Undagi kontaktlar qoladi.
+category_exists	Bunday nomli turkumingiz allaqachon bor.

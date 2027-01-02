@@ -539,3 +539,8 @@ write_log_about	Tas parāda, ko lietotne nesen darījusi. Tajā nav ziņu, vārd
 write_show	Skatīt, kas tiek sūtīts
 write_sent	Paldies. Mēs to saņēmām.
 write_waits	Paldies. Tiks nosūtīts, tiklīdz būsiet tiešsaistē.
+categories	Kategorijas
+categories_body	Sakārtojiet kontaktus, kā vēlaties. Kontakts var būt vairākās kategorijās. To redzat tikai jūs.
+new_category	Jauna kategorija
+category_remove_body	Kategorija pazudīs. Tās kontakti paliks.
+category_exists	Jums jau ir kategorija ar šādu nosaukumu.

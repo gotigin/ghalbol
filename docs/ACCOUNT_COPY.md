@@ -17,7 +17,7 @@ The rest of this page is about the first two.
 ## What is in it
 
 - The identity, locked with the app password (the keystore), without its public key: whoever finds a copy can't see whose it is. They can see when it was made.
-- Contacts, and the settings that belong to a person rather than a device.
+- Contacts with the categories they are in, and the settings that belong to a person rather than a device.
 - Messages, when **Include your messages** is on (it is unless switched off). Texts, edits, reactions, and the entries of voice notes and files, but not the sound or the file itself. A large file that was still on its way does not go on after the copy is put back: its sender sees that it is no longer available and can send it again.
 
 Contacts, settings and messages are sealed with the key that also seals the files on the device ([DESIGN.md](DESIGN.md)). It comes from the private key and its algorithm, so those two alone open a copy, without its password: **Forgot password?** on the same screen asks for them, typed, pasted or as the file without a password, and for a new password. The key alone brings back no contacts and no messages, so on a new device the file with a password or the Google copy is opened first; the page says so.
@@ -62,7 +62,7 @@ Code: `account_copy.rs` (format), `host/account_copy.rs` (what the app calls), `
 
 Whoever starts with a new account can take the contacts of the old one with them: **Export contacts** and **Import contacts** in Settings, on every platform. **Export contacts** also stands on the page that deletes the account from the device, and it asks for the app password there first. When the old account is not open, **Start with a new account** says how to get at them; Back leads there, and going on takes one tap.
 
-The file holds the people who were added or blocked: public key, name, known, blocked, and "Hide my address". People who only wrote are not in it, nor messages, settings, or any key of the account. The app itself is open then, so the export asks for no app password.
+The file holds the people who were added or blocked: public key, name, known, blocked, and "Hide my address". People who only wrote are not in it, nor messages, settings, the categories of the contacts, or any key of the account. The app itself is open then, so the export asks for no app password.
 
 The person chooses between two files, and neither is suggested as the right one:
 

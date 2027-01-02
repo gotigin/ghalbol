@@ -539,3 +539,8 @@ write_log_about	Programmanyň soňky wagtda näme edendigini görkezýär. Onda 
 write_show	Näme iberilýändigini görüň
 write_sent	Sag boluň. Bize gowuşdy.
 write_waits	Sag boluň. Onlaýn bolan badyňyza iberiler.
+categories	Kategoriýalar
+categories_body	Kontaktlaryňyzy islän ýaly tertipläň. Bir kontakt birnäçe kategoriýada bolup biler. Muny diňe siz görýärsiňiz.
+new_category	Täze kategoriýa
+category_remove_body	Kategoriýa aýrylýar. Içindäki kontaktlar galýar.
+category_exists	Bu atly kategoriýaňyz eýýäm bar.

@@ -561,3 +561,8 @@ write_log_about	Ọ na-egosi ihe ngwa ahụ mere n'oge na-adịbeghị anya. O n
 write_show	Lee ihe a na-eziga
 write_sent	Daalụ. O ruru anyị aka.
 write_waits	Daalụ. A ga-eziga ya ozugbo ị nọ n'ịntanetị.
+categories	Ụdị dị iche iche
+categories_body	Hazie kọntaktị gị otú ịchọrọ. Otu kọntaktị nwere ike ịdị n'ọtụtụ ụdị. Naanị gị na-ahụ nke a.
+new_category	Ụdị ọhụrụ
+category_remove_body	Ụdị a ga-apụ. Kọntaktị ndị dị n'ime ya ga-anọgide.
+category_exists	Ị nweelarị ụdị nwere aha a.

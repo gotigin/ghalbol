@@ -539,3 +539,8 @@ write_log_about	Mostra què ha fet l'aplicació últimament. No conté missatges
 write_show	Mira què s'envia
 write_sent	Gràcies. Ens ha arribat.
 write_waits	Gràcies. S'enviarà quan tinguis connexió.
+categories	Categories
+categories_body	Ordena els contactes com vulguis. Un contacte pot ser en diverses categories. Només tu ho veus.
+new_category	Categoria nova
+category_remove_body	La categoria desapareix. Els seus contactes es queden.
+category_exists	Ja tens una categoria amb aquest nom.

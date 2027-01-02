@@ -561,3 +561,8 @@ write_log_about	Uygulamanın son zamanlarda ne yaptığını gösterir. İçinde
 write_show	Ne gönderildiğini görün
 write_sent	Teşekkürler. Bize ulaştı.
 write_waits	Teşekkürler. Çevrimiçi olduğunuzda gönderilecek.
+categories	Kategoriler
+categories_body	Kişilerinizi istediğiniz gibi düzenleyin. Bir kişi birden çok kategoride olabilir. Bunu yalnızca siz görürsünüz.
+new_category	Yeni kategori
+category_remove_body	Kategori silinir. İçindeki kişiler kalır.
+category_exists	Bu adda bir kategoriniz zaten var.

@@ -561,3 +561,8 @@ write_log_about	Tun hnaia app-in a thil tih a tilang. Thuchah, hming, key emaw a
 write_show	Thawn tur en rawh
 write_sent	Kan lawm e. Kan dawng ta.
 write_waits	Kan lawm e. Online i nih veleh thawn a ni ang.
+categories	Hlawmte
+categories_body	I contact-te i duh dan angin rem rawh. Contact pakhat chu hlawm tam takah a awm thei. Nangmah chauhin hei hi i hmu thei.
+new_category	Hlawm thar
+category_remove_body	Hlawm chu a bo ang. A chhunga contact-te chu an awm reng ang.
+category_exists	He hming pu hlawm hi i nei tawh.

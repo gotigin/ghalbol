@@ -561,3 +561,8 @@ write_log_about	App qayna p'unchawkuna ima ruwasqanta rikuchin. Manam willakuyku
 write_show	Ima apachikusqanta qhaway
 write_sent	Añay. Ñuqaykuman chayamun.
 write_waits	Añay. Internetpi kaptiykim apachikunqa.
+categories	T'aqakuna
+categories_body	Kontaktoykikunata munasqaykiman hina allichay. Huk kontaktoqa achka t'aqakunapi kanman. Qamlla kayta rikunki.
+new_category	Musuq t'aqa
+category_remove_body	T'aqaqa chinkanqa. Kontaktonkunaqa qhipanqa.
+category_exists	Kay sutiyuq t'aqayki kanñam.

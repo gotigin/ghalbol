@@ -33,7 +33,7 @@ const FIELDS: [(&[LiveId], &[LiveId]); 9] = [
 
 /// Pages whose button takes something away; it is red.
 fn takes_away(page: &str) -> bool {
-    matches!(page, "remove_contact" | "block" | "log_out")
+    matches!(page, "remove_contact" | "block" | "log_out" | crate::app_categories::REMOVE)
 }
 
 impl App {
@@ -78,7 +78,7 @@ impl App {
     pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
         let is_list = matches!(
             self.page.as_str(),
-            "blocked" | "lang" | "copies_kept" | crate::app_contacts_file::EXPORT | crate::app_contacts_file::SAVED | crate::app_contacts_file::DONE | crate::app_ask_password::PAGE
+            "blocked" | "lang" | "copies_kept" | crate::app_contacts_file::EXPORT | crate::app_contacts_file::SAVED | crate::app_contacts_file::DONE | crate::app_ask_password::PAGE | crate::app_categories::ONE
         );
         let nobody = self.page == crate::app_forward::PAGE && !self.forward.as_ref().is_some_and(|f| f.has_people());
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;

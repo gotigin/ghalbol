@@ -561,3 +561,8 @@ write_log_about	Waxay muujinaysaa waxa app-ku dhawaan sameeyay. Kuma jiraan farr
 write_show	Arag waxa la dirayo
 write_sent	Mahadsanid. Way na soo gaartay.
 write_waits	Mahadsanid. Waa la dirayaa marka aad online noqoto.
+categories	Qaybo
+categories_body	U habee xiriirradaada sidaad rabto. Xiriir wuxuu ku jiri karaa dhowr qaybood. Adiga oo keliya ayaa arki kara.
+new_category	Qayb cusub
+category_remove_body	Qaybtu way baxaysaa. Xiriirradeedu way sii jirayaan.
+category_exists	Waxaad hore u lahayd qayb magacan leh.

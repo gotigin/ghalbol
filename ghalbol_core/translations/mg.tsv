@@ -561,3 +561,8 @@ write_log_about	Asehony izay nataon'ny app vao haingana. Tsy misy hafatra, anara
 write_show	Jereo izay alefa
 write_sent	Misaotra. Tonga aminay izany.
 write_waits	Misaotra. Halefa izany raha vao tafiditra an-tserasera ianao.
+categories	Sokajy
+categories_body	Alamino araka izay tianao ny mpifandray aminao. Mety ho ao anaty sokajy maromaro ny mpifandray iray. Ianao irery no mahita izany.
+new_category	Sokajy vaovao
+category_remove_body	Ho foana ny sokajy. Mijanona ny mpifandray tao anatiny.
+category_exists	Efa manana sokajy mitondra io anarana io ianao.

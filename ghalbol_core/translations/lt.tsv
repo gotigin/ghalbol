@@ -539,3 +539,8 @@ write_log_about	Rodo, ką programėlė pastaruoju metu darė. Joje nėra žinuč
 write_show	Žiūrėti, kas siunčiama
 write_sent	Ačiū. Mes tai gavome.
 write_waits	Ačiū. Bus išsiųsta, kai tik prisijungsite.
+categories	Kategorijos
+categories_body	Tvarkykite kontaktus taip, kaip norite. Kontaktas gali būti keliose kategorijose. Tai matote tik jūs.
+new_category	Nauja kategorija
+category_remove_body	Kategorija dings. Jos kontaktai liks.
+category_exists	Jau turite kategoriją šiuo pavadinimu.

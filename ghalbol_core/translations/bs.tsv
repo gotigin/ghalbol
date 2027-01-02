@@ -561,3 +561,8 @@ write_log_about	Pokazuje šta je aplikacija nedavno radila. Ne sadrži poruke, i
 write_show	Pogledajte šta se šalje
 write_sent	Hvala. Stiglo je do nas.
 write_waits	Hvala. Šalje se čim budete na mreži.
+categories	Kategorije
+categories_body	Rasporedite kontakte kako želite. Kontakt može biti u više kategorija. Samo vi to vidite.
+new_category	Nova kategorija
+category_remove_body	Kategorija nestaje. Njeni kontakti ostaju.
+category_exists	Već imate kategoriju s ovim imenom.

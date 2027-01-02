@@ -326,12 +326,14 @@ pub(crate) fn open_and_keep_identity(
 pub(crate) fn put_back(cfg: &StorageConfig, account: Option<Value>, messages: Option<Value>) -> Result<(), String> {
     let ns = &cfg.app_namespace;
     if let Some(account) = account {
-        let contacts: Vec<SavedContact> = account["contacts"]
+        let mut contacts: Vec<SavedContact> = account["contacts"]
             .as_array()
             .into_iter()
             .flatten()
             .filter_map(SavedContact::from_json)
             .collect();
+        let here = preferences_v1::categories_get(cfg).map_err(|e| e.to_string())?;
+        crate::categories::use_numbers_of(&here, &preferences_v1::categories_in_copy(&account["settings"]), &mut contacts);
         contacts_v1::merge_contacts(ns, contacts).map_err(|e| e.to_string())?;
         preferences_v1::import_from_copy(cfg, &account["settings"]).map_err(|e| e.to_string())?;
     }

@@ -561,3 +561,8 @@ write_log_about	Ó ń fi ohun tí áàpù náà ṣe láìpẹ́ hàn. Kò sí �
 write_show	Wo ohun tí a ń fi ránṣẹ́
 write_sent	O ṣeun. Ó ti dé ọ̀dọ̀ wa.
 write_waits	O ṣeun. A ó fi ránṣẹ́ ní kété tí o bá wà lórí ayélujára.
+categories	Àwọn ẹ̀ka
+categories_body	To àwọn olùbásọ̀rọ̀ rẹ bí o ṣe fẹ́. Olùbásọ̀rọ̀ kan lè wà nínú ẹ̀ka púpọ̀. Ìwọ nìkan ló ń rí èyí.
+new_category	Ẹ̀ka tuntun
+category_remove_body	Ẹ̀ka náà yóò lọ. Àwọn olùbásọ̀rọ̀ inú rẹ̀ yóò wà.
+category_exists	O ti ní ẹ̀ka tó ní orúkọ yìí tẹ́lẹ̀.

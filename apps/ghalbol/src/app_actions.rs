@@ -36,6 +36,7 @@ impl MatchEvent for App {
         self.on_invite_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.on_forward_actions(cx, actions);
+        self.on_category_actions(cx, actions);
         self.on_language_actions(cx, actions);
         self.on_chat_list_actions(cx, actions);
         self.sync_algorithm(cx);

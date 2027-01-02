@@ -539,3 +539,8 @@ write_log_about	Það sýnir hvað forritið gerði nýlega. Það inniheldur en
 write_show	Sjá hvað er sent
 write_sent	Takk. Þetta barst okkur.
 write_waits	Takk. Þetta verður sent um leið og þú ert á netinu.
+categories	Flokkar
+categories_body	Raðaðu tengiliðunum eins og þú vilt. Tengiliður getur verið í mörgum flokkum. Aðeins þú sérð þetta.
+new_category	Nýr flokkur
+category_remove_body	Flokkurinn hverfur. Tengiliðirnir í honum verða áfram.
+category_exists	Þú ert nú þegar með flokk með þessu nafni.

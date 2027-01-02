@@ -561,3 +561,8 @@ write_log_about	Iade app da·ororo maiko dakaha uko mesoka. Iano katta, bimung, 
 write_show	Maiko watata uko nibo
 write_sent	Mitela. Chinga man·aha.
 write_waits	Mitela. Na·a online ong·on watatgen.
+categories	Category-rang
+categories_body	Nang·ni contact-rangko namnikgipa gita tarisobo. Mingsa contact bang·a category-rango donga man·a. Iako na·an sa nika.
+new_category	Category gital
+category_remove_body	Category-ko galgen. Uni contact-rang dongskagen.
+category_exists	Ia bimungni category nang·o skangoni donga.

@@ -561,3 +561,8 @@ write_log_about	Ka pyni aiu ka app ka la leh hadien kine. Ym don jingthoh, kyrte
 write_show	Peit aiu ban phah
 write_sent	Khublei. La poi sha ngi.
 write_waits	Khublei. Yn phah mar shu don internet phi.
+categories	Ki kynhun jait
+categories_body	Pynbeit ia ki kontak jong phi kumba phi mon. Ka kontak ka lah ban don ha bun ki kynhun jait. Tang ma phi kiba lah ban iohi ia kane.
+new_category	Ka kynhun jait thymmai
+category_remove_body	Ka kynhun jait kan jah noh. Ki kontak jong ka kin sah.
+category_exists	Phi la don lypa ka kynhun jait ka ba kyrteng kumne.
