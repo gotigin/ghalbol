@@ -22,6 +22,8 @@ Settings → **Write to us** takes problems, ideas and complaints inside the app
 
 The app keeps its newest 3,000 lines in memory only; they are gone when it stops. The lines are written without texts, names and keys. Before anybody sees or sends them, `log_clean` also takes out whatever an error message could carry along: internet addresses, web addresses and invitations, file paths, mail addresses, names of devices on the network, quoted words, words in any script but the Latin one, lengths of texts, and every id or key. An id becomes a number that is good for this one report, so that one message can be followed through it: `enqueue msg_id=#4 … upload ok message_id=#4`. Times are how long ago something was, not the time of day. **App log** in Settings shows the same cleaned lines.
 
+A released app cleans its raw output in the same way, because Linux (journal) and Android (logcat) keep it after the app has stopped. There the ids are numbered line by line, so nothing connects two lines. After a failure it names only the place in the program. Development builds write everything.
+
 A new log line must still not name anybody. The cleaner is the second lock, and it can't know that a plain word is a name.
 
 ## The way

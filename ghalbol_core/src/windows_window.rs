@@ -1,6 +1,7 @@
 //! The app's window on Windows, from outside the user interface.
 
 use windows::Win32::Foundation::{HWND, LPARAM};
+use windows::Win32::System::Console::GetConsoleWindow;
 use windows::Win32::System::Threading::GetCurrentProcessId;
 use windows::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GW_OWNER, GetWindow, GetWindowThreadProcessId, IsIconic, IsWindowVisible,
@@ -27,8 +28,10 @@ pub(crate) fn main_window() -> Option<HWND> {
         // SAFETY: `found` is the `HWND` below, alive during the enumeration.
         unsafe {
             GetWindowThreadProcessId(window, Some(&mut process));
-            // Menus and question boxes belong to the main window.
+            // Menus and question boxes belong to the main window. A development build has a
+            // console too.
             let main = process == GetCurrentProcessId()
+                && window != GetConsoleWindow()
                 && IsWindowVisible(window).as_bool()
                 && GetWindow(window, GW_OWNER).is_err();
             if main {
