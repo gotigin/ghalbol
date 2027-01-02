@@ -15,50 +15,76 @@ cancellation	Hủy
 about	Giới thiệu
 back_home	Về trang chủ
 home_title	GhalBol — trình nhắn tin mã hóa
-hero_title	Không có biên giới giữa hai người.
-hero_lede	Chữ 1:1 và cuộc gọi thoại/video — không số điện thoại; khóa và bản ghi trên thiết bị của bạn.
-cta_see	Xem trình nhắn tin
-cta_play	Lấy trên Play
+hero_title	Không có biên giới giữa người với người.
+hero_lede	Tin nhắn và cuộc gọi mà chỉ bạn và người bạn trò chuyện mở được. Không cần số điện thoại, không cần địa chỉ email.
+nav_how	Cách hoạt động
+nav_see	Chúng tôi thấy gì
+encryption	Mã hóa
+get_app	Tải GhalBol
+cta_how	Ứng dụng bảo vệ bạn ra sao
+story_title	Theo dõi một tin nhắn.
+story_lede	Bạn viết: “Mình đến nơi rồi.” Sau đó, mọi việc diễn ra như sau.
+story_msg	Mình đến nơi rồi.
+step1_title	Thiết bị của bạn khóa tin lại.
+step1_body	Tin được đặt vào chiếc hộp mà chỉ thiết bị của người kia mở được. Thiết bị của bạn ký lên đó để họ biết tin là của bạn.
+step2_title	Chúng tôi chuyển đi và không thể mở.
+step2_body	Lời của bạn trông như thế này trên máy chủ của chúng tôi. Chúng tôi không có chìa khóa nào để đổi lại.
+step3_title	Chỉ thiết bị của họ mở được.
+step3_body	Thiết bị báo cho chúng tôi rằng tin đã đến. Chúng tôi xóa chiếc hộp ngay.
+story_last	Không ai nhận ư? Khi đó chúng tôi xóa sau 30 ngày.
+see_title	Máy chủ của chúng tôi thấy gì.
+see_lede	Chúng tôi muốn nói chính xác mình thấy gì hơn là hứa rằng không thấy gì.
+cant_title	Chúng tôi không thể thấy
+cant_write	Nội dung bạn viết
+cant_photos	Ảnh và tin nhắn thoại của bạn
+cant_calls	Điều bạn nói và cho xem trong cuộc gọi
+cant_key	Khóa riêng tư và mật khẩu của bạn
+do_title	Chúng tôi thấy
+do_record	Khóa nào viết cho khóa nào, khi nào, và tin nhắn lớn bao nhiêu. Chúng tôi xóa ghi chú này 30 ngày sau khi tin được nhận hoặc hết hạn.
+do_calls	Khi nào một cuộc gọi đi qua máy chủ của chúng tôi và kéo dài bao lâu. Ghi chú này không có khóa, tên hay địa chỉ.
+do_address	Địa chỉ internet của bạn khi đang kết nối, như mọi trang web. Chúng tôi không lưu danh sách. Chỉ khi có lỗi, địa chỉ mới có thể còn lại trong nhật ký lỗi.
+see_more	Xem toàn bộ danh sách
+calls_title	Cuộc gọi đi thẳng đến người kia.
+calls_body	Âm thanh và hình ảnh với các liên hệ của bạn đi từ thiết bị đến thiết bị mỗi khi mạng cho phép. Khi không, máy chủ của chúng tôi chuyển tiếp cuộc gọi. Cuộc gọi vẫn được khóa, nên chúng tôi không thể nghe hay xem.
+calls_hide	Không muốn người kia thấy địa chỉ internet của bạn? Hãy bật “Ẩn địa chỉ của tôi”.
+own_title	Của bạn vẫn là của bạn.
+own_lede	Mang theo bất cứ khi nào bạn muốn. Ứng dụng giải thích từng lựa chọn, và bạn quyết định.
+own_contacts_title	Danh bạ của bạn
+own_contacts_body	Lưu vào một tệp: khóa bằng mật khẩu, hoặc để mở cho bạn tự đọc.
+own_account_title	Tài khoản của bạn
+own_account_body	Đó là một chiếc khóa được tạo trên chính thiết bị của bạn. Hãy xem, lưu lại và mở tài khoản trên thiết bị mới.
+own_chats_title	Cuộc trò chuyện của bạn
+own_chats_body	Chúng được khóa và lưu trên chính thiết bị của bạn, không phải trên máy chủ của chúng tôi. Hãy giữ một bản sao đã khóa nếu muốn.
+check_title	Dành cho ai muốn kiểm tra.
+check_lede	Các thành phần quen thuộc và mã nguồn mở. Đừng chỉ tin lời chúng tôi.
+check_messages	Tin nhắn
+check_link	Kết nối giữa hai thiết bị
+check_calls	Cuộc gọi
+check_device	Trên thiết bị của bạn
+check_promise	Điều chúng tôi không hứa
+check_promise_body	Chưa có công ty bên ngoài nào kiểm tra độ an toàn của GhalBol. Chúng tôi cũng viết rõ những giới hạn.
+check_read	Đọc cách hoạt động
+check_source	Mã nguồn trên GitHub
+get_lede	Cài đặt, chia sẻ lời mời bằng liên kết hoặc ảnh QR, rồi trò chuyện.
+download	Tải xuống
+reach_title	Viết cho người làm ra GhalBol.
+reach_body	Bạn không cần nói mình là ai. Không cần số điện thoại, không cần địa chỉ email. Tin nhắn của bạn được khóa như mọi tin khác.
+reach_cta	Viết cho tôi trên GhalBol
 hero_alt	GhalBol: tức thì, riêng tư, tin nhắn và cuộc gọi trực tiếp giữa các thiết bị
-product_eyebrow	Sản phẩm
-product_title	Trình nhắn tin GhalBol
-feat_e2e_title	Trò chuyện đầu cuối
-feat_e2e_body	Tin nhắn được niêm trên thiết bị của bạn. Hộp chuyển chỉ giữ mật mã mờ cho đến khi người nhận xác nhận.
-feat_call_title	Cuộc gọi thoại và video
-feat_call_body	Cuộc gọi nối trực tiếp khi có thể, nếu không thì qua một cầu phối hợp nhẹ, không bao giờ giải mã phương tiện.
-feat_id_title	Danh tính của chính thiết bị
-feat_id_body	Mỗi lần cài tạo một danh tính mật mã tại chỗ. Mời bằng QR hoặc liên kết — không số điện thoại, không đăng nhập mạng xã hội.
 cta_google_play	Google Play
 cta_linux_dl	Tải Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Tải Android
 cta_mac_dl	Tải Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Lời mời
-invite_band_title	Quét một lần. Nối khi đang trực tuyến.
-invite_step1	Chia sẻ liên kết https://ghalbol.com/connect/… hoặc QR từ Lời mời trong GhalBol.
-invite_step2	Người kia mở trong GhalBol (hoặc cài trước từ Play hoặc Windows/Linux).
-invite_step3	Khi cả hai tới được, trò chuyện và cuộc gọi nối.
-plat_eyebrow	GhalBol · Nền tảng
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Cài GhalBol từ Play. App Links đã xác minh mở lời mời thẳng vào ứng dụng khi có thể.
-cta_open_play	Mở Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Giải nén kho phát hành, rồi ./install.sh (theo người dùng) hoặc ./run.sh để thử tại chỗ.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Tên
-names_title	Nhãn hiệu, công ty, thương hiệu
-names_body	Gotigin là nhãn hiệu (Nơi công nghệ gặp sự khám phá). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED là công ty. GhalBol là thương hiệu sản phẩm truyền thông; trang này là ghalbol.com. Trình nhắn tin là thứ phát hành hôm nay. Tên gói và tên miền vẫn là ghalbol — một từ.
 linux_eyebrow	Máy bàn
 linux_title	GhalBol cho Linux
 linux_lead	Gói sản xuất x86_64. Giải nén kho, rồi chạy ./install.sh (theo người dùng, vào ~/.local) hoặc ./run.sh để thử tại chỗ.
+linux_download	Tải gói Linux
 android_title	GhalBol cho Android
 android_lead	Dành cho điện thoại không có Google Play. Mở tệp đã tải xuống và cho phép cài đặt nếu Android hỏi. Cập nhật từ đây hoặc từ Google Play vẫn giữ tài khoản và các cuộc trò chuyện của bạn.
 mac_title	GhalBol cho Mac
-linux_download	Tải gói Linux
 invite_kicker	Lời mời
 invite_h1	Tham gia trên GhalBol
 invite_plain	Cài đặt mà không cho Google Play thấy lời mời này

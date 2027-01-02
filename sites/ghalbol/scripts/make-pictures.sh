@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Draw the site's two large pictures from sites/ghalbol/pictures/:
+# Draw the site's link picture from sites/ghalbol/pictures/:
 #
 #   ./sites/ghalbol/scripts/make-pictures.sh
 #
@@ -7,10 +7,10 @@
 #     sites show when someone pastes a ghalbol.com link: 1200x630 (the size all of
 #     them accept for a large preview), a JPEG under 300 KB (some drop bigger
 #     pictures, some cannot read WebP).
-#   feature.html → the home page's picture: feature.webp in static/media and
-#     resources/media, and feature.png for old links to it.
+# The home page's own pictures (hero-wide, hero-tall, server: 3D; call: the app) are
+# ready files in static/media and resources/media, the same in both.
 #
-# Needs google-chrome-stable (or $CHROME), ImageMagick and the font Inter.
+# Needs google-chrome-stable (or $CHROME) and ImageMagick.
 set -euo pipefail
 
 SITE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,7 +23,6 @@ done
 [[ -n "$BROWSER" ]] || { echo "error: google-chrome-stable required (or set CHROME)" >&2; exit 1; }
 MAGICK="$(command -v magick || command -v convert || true)"
 [[ -n "$MAGICK" ]] || { echo "error: ImageMagick required" >&2; exit 1; }
-[[ "$(fc-match -f '%{family}' Inter)" == *Inter* ]] || { echo "error: the font Inter is required" >&2; exit 1; }
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -43,7 +42,6 @@ draw() {
 }
 
 draw link-preview 1200 630
-draw feature 1072 714
 
 "$MAGICK" "$WORK/link-preview.png" -background white -alpha remove -strip \
   -interlace Plane -sampling-factor 4:4:4 -quality 90 "$WORK/link-preview.jpg"
@@ -51,8 +49,6 @@ if (( $(stat -c %s "$WORK/link-preview.jpg") > MAX_BYTES )); then
   echo "error: link-preview.jpg is over $MAX_BYTES bytes" >&2
   exit 1
 fi
-"$MAGICK" "$WORK/feature.png" -strip -quality 88 "$WORK/feature.webp"
 
-cp "$WORK/link-preview.jpg" "$WORK/feature.webp" "$WORK/feature.png" "$SITE/static/media/"
-cp "$WORK/feature.webp" "$SITE/resources/media/"
-ls -l "$SITE/static/media/link-preview.jpg" "$SITE/static/media/feature.webp" "$SITE/static/media/feature.png"
+cp "$WORK/link-preview.jpg" "$SITE/static/media/"
+ls -l "$SITE/static/media/link-preview.jpg"

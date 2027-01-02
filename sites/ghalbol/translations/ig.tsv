@@ -15,50 +15,76 @@ cancellation	Nkagbu
 about	Gbasara anyị
 back_home	Laghachi n'ụlọ
 home_title	GhalBol — onye ozi ezoro ezo
-hero_title	Enweghị ókè n'etiti mmadụ abụọ.
-hero_lede	Ederede na oku olu/vidiyo 1:1 — enweghị nọmba ekwentị, igodo na ederede dị na ngwaọrụ gị.
-cta_see	Hụ onye ozi
-cta_play	Nweta ya na Play
+hero_title	Enweghị oke n'etiti mmadụ.
+hero_lede	Ozi na oku nke naanị gị na ndị gị na ha na-akparịta ụka nwere ike imeghe. Enweghị nọmba ekwentị, enweghị adreesị email.
+nav_how	Otu o si arụ ọrụ
+nav_see	Ihe anyị na-ahụ
+encryption	Nzuzo ozi
+get_app	Nweta GhalBol
+cta_how	Otu o si echebe gị
+story_title	Soro otu ozi.
+story_lede	Ị na-ede: “Eruola m.” Nke a bụ ihe na-eme mgbe ahụ.
+story_msg	Eruola m.
+step1_title	Ngwaọrụ gị na-akpọchi ya.
+step1_body	Ọ na-abanye n'igbe nke naanị ngwaọrụ onye nke ọzọ nwere ike imeghe. Ngwaọrụ gị na-abịanye ya aka, ka ha mara na o si n'aka gị.
+step2_title	Anyị na-ebu ya, ma anyị enweghị ike imeghe ya.
+step2_body	Otu a ka okwu gị dị na sava anyị. Anyị enweghị igodo ga-eweghachi ha.
+step3_title	Naanị ngwaọrụ ha na-emeghe ya.
+step3_body	Ọ na-agwa anyị na ozi ahụ erutela. Anyị na-ehichapụ igbe ahụ ozugbo.
+story_last	Ọ dịghị onye weere ya? Mgbe ahụ anyị na-ehichapụ ya mgbe ụbọchị 30 gasịrị.
+see_title	Ihe sava anyị na-ahụ.
+see_lede	Ọ kaara anyị mma ịgwa gị kpọmkwem ihe anyị na-ahụ karịa ikwe nkwa na anyị anaghị ahụ ihe ọ bụla.
+cant_title	Anyị enweghị ike ịhụ
+cant_write	Ihe ị na-ede
+cant_photos	Foto gị na ozi olu gị
+cant_calls	Ihe ị na-ekwu na ihe ị na-egosi n'oku
+cant_key	Igodo nzuzo gị na paswọọdụ gị
+do_title	Anyị na-ahụ
+do_record	Igodo nke na-edegara igodo nke, mgbe, na otu ozi ahụ hà. Anyị na-ehichapụ ndetu a ụbọchị 30 mgbe ewerechara ozi ahụ ma ọ bụ oge ya gwụchara.
+do_calls	Mgbe oku na-agafe na sava anyị, na ogologo oge ọ na-ewe. Ndetu a enweghị igodo, aha ma ọ bụ adreesị.
+do_address	Adreesị ịntanetị gị mgbe ejikọrọ gị, dị ka webụsaịtị ọ bụla. Anyị anaghị edebe ndepụta. Naanị mgbe ihe dara ka ọ nwere ike ịfọdụ n'akwụkwọ njehie.
+see_more	Hụ ndepụta ahụ dum
+calls_title	Oku na-aga ozugbo n'ebe onye nke ọzọ nọ.
+calls_body	Olu na vidiyo gị na kọntaktị gị na-esi na ngwaọrụ gaa na ngwaọrụ mgbe ọ bụla netwọk kwere. Mgbe o kweghị, sava anyị na-ebufe oku ahụ. Ọ na-anọgide na-akpọchi, ya mere anyị enweghị ike ige ntị ma ọ bụ kirie.
+calls_hide	Ị chọghị ka onye nke ọzọ hụ adreesị ịntanetị gị? Gbanye “Zoo adreesị m”.
+own_title	Ihe bụ nke gị na-abụ nke gị.
+own_lede	Were ya mgbe ọ bụla ịchọrọ. Ngwa ahụ na-akọwa nhọrọ ọ bụla, ị na-ekpebikwa.
+own_contacts_title	Kọntaktị gị
+own_contacts_body	Chekwaa ha na faịlụ: ejiri paswọọdụ kpọchie, ma ọ bụ mepere emepe ka i nwee ike ịgụ ya n'onwe gị.
+own_account_title	Akaụntụ gị
+own_account_body	Ọ bụ igodo e mere na ngwaọrụ gị. Hụ ya, chekwaa ya, ma mepee akaụntụ gị na ngwaọrụ ọhụrụ.
+own_chats_title	Nkata gị
+own_chats_body	A na-echekwa ha n'akpọchiri akpọchi na ngwaọrụ gị, ọ bụghị na sava anyị. Debe otu oyiri akpọchiri akpọchi ma ọ bụrụ na ịchọrọ.
+check_title	Maka ndị chọrọ ịlele.
+check_lede	Akụkụ a ma ama na koodu isi mmalite mepere emepe. Ekwetala naanị okwu anyị.
+check_messages	Ozi
+check_link	Njikọ n'etiti ngwaọrụ abụọ
+check_calls	Oku
+check_device	Na ngwaọrụ gị
+check_promise	Ihe anyị anaghị ekwe nkwa
+check_promise_body	Ọ nweghị ụlọ ọrụ dị n'èzí nyochala nchekwa GhalBol. Anyị na-ede oke ya n'ihu ọha kwa.
+check_read	Gụọ otu o si arụ ọrụ
+check_source	Koodu isi mmalite na GitHub
+get_lede	Wụnye ya, kesaa ọkpụkpọ òkù gị dị ka njikọ ma ọ bụ foto QR, ma kparịta ụka.
+download	Budata
+reach_title	Degara onye na-eme GhalBol.
+reach_body	Ị gaghị ekwu onye ị bụ. Enweghị nọmba ekwentị, enweghị adreesị email. A kpọchiri ozi gị, dị ka ndị ọzọ niile.
+reach_cta	Degara m na GhalBol
 hero_alt	GhalBol: n'oge n'ezie, nzuzo, ozi na oku site na ngwaọrụ gaa na ngwaọrụ
-product_eyebrow	Ngwaahịa
-product_title	Onye ozi GhalBol
-feat_e2e_title	Mkparịta ụka site n'ọnụ ruo n'ọnụ
-feat_e2e_body	A na-emechi ozi na ngwaọrụ gị. Igbe nnyefe na-ejide naanị ederede ezoro ezo na-adịghị doo anya ruo mgbe onye nnata kwadoro.
-feat_call_title	Oku olu na vidiyo
-feat_call_body	Oku na-ejikọ site na ngwaọrụ gaa na ngwaọrụ mgbe o kwere omume, ma ọ bụghị ya site na àkwà mmiri nhazi dị mfe nke na-adịghị edozi mgbasa ozi.
-feat_id_title	Njirimara nke ngwaọrụ
-feat_id_body	Ntinye ọ bụla na-emepụta njirimara nzuzo mpaghara. Kpọọ site na QR ma ọ bụ njikọ — enweghị nọmba ekwentị na enweghị nbanye mmekọrịta.
 cta_google_play	Google Play
 cta_linux_dl	Nbudata Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Nbudata Android
 cta_mac_dl	Nbudata Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Ịkpọ
-invite_band_title	Nyochaa otu ugboro. Jikọọ mgbe ị nọ n'ịntanetị.
-invite_step1	Kekọrịta njikọ gị https://ghalbol.com/connect/… ma ọ bụ QR site na Ịkpọ na GhalBol.
-invite_step2	Ha na-emepe ya na GhalBol (ma ọ bụ ha buru ụzọ tinye site na Play / Windows/Linux).
-invite_step3	Mgbe ha abụọ nwere ike iru, mkparịta ụka na oku na-ejikọ.
-plat_eyebrow	GhalBol · Ikpo okwu
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Tinye GhalBol site na Play. App Links e kwadoro na-emepe ịkpọ ozugbo na ngwa mgbe o kwere omume.
-cta_open_play	Mepee Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Wepụta ebe nchekwa mwepụta, wee ./install.sh (maka onye ọrụ) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Aha
-names_title	Akara ahịa, ụlọ ọrụ, akara
-names_body	Gotigin bụ akara ahịa (Ebe teknụzụ na nchọpụta na-ezute). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED bụ ụlọ ọrụ. GhalBol bụ akara maka ngwaahịa nkwukọrịta; saịtị a bụ ghalbol.com. Onye ozi bụ ihe na-apụta taa. Aha ngwugwu na ngalaba na-anọgide ghalbol — otu okwu.
 linux_eyebrow	Desktọpụ
 linux_title	GhalBol maka Linux
 linux_lead	Ngwugwu mmepụta x86_64. Wepụta ebe nchekwa wee mee ./install.sh (maka onye ọrụ, n'ime ~/.local) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.
+linux_download	Budata ngwugwu Linux
 android_title	GhalBol maka Android
 android_lead	Maka ekwentị na-enweghị Google Play. Mepee faịlụ ebudatara ma kwe ka etinye ya ma Android jụọ. Mmelite sitere ebe a ma ọ bụ Google Play na-edebe akaụntụ gị na nkata gị.
 mac_title	GhalBol maka Mac
-linux_download	Budata ngwugwu Linux
 invite_kicker	Ịkpọ
 invite_h1	Sonye na GhalBol
 invite_plain	Wụnye n'egosighị Google Play ịkpọ a

@@ -15,50 +15,76 @@ cancellation	Tühistamine
 about	Meist
 back_home	Tagasi avalehele
 home_title	GhalBol — krüpteeritud sõnumitooja
-hero_title	Kahe inimese vahel pole piiri.
-hero_lede	1:1 tekst ning hääl-/videokõned — ilma telefoninumbrita, võtmed ja transkriptsioonid teie seadmes.
-cta_see	Vaata sõnumitoojat
-cta_play	Hangi see Play kaudu
+hero_title	Inimeste vahel pole piiri.
+hero_lede	Sõnumid ja kõned, mida saad avada ainult sina ja inimesed, kellega räägid. Ei telefoninumbrit ega e-posti aadressi.
+nav_how	Kuidas see töötab
+nav_see	Mida me näeme
+encryption	Krüpteerimine
+get_app	Hangi GhalBol
+cta_how	Kuidas see sind kaitseb
+story_title	Jälgi üht sõnumit.
+story_lede	Sa kirjutad: „Olen kohal.” Edasi juhtub see.
+story_msg	Olen kohal.
+step1_title	Sinu seade lukustab selle.
+step1_body	See läheb kasti, mille saab avada ainult teise inimese seade. Sinu seade allkirjastab selle, et oleks teada, et see on sinult.
+step2_title	Meie kanname seda ega saa seda avada.
+step2_body	Sellised näevad su sõnad välja meie serveris. Meil pole võtit, mis need tagasi muudaks.
+step3_title	Selle avab ainult teise inimese seade.
+step3_body	See teatab meile, et sõnum on kohal. Kustutame kasti kohe.
+story_last	Keegi ei võta seda vastu? Siis kustutame selle 30 päeva pärast.
+see_title	Mida meie server näeb.
+see_lede	Pigem ütleme sulle täpselt, mida me näeme, kui lubame, et me ei näe midagi.
+cant_title	Me ei näe
+cant_write	Mida sa kirjutad
+cant_photos	Sinu fotosid ja häälsõnumeid
+cant_calls	Mida sa kõnes räägid ja näitad
+cant_key	Sinu privaatvõtit ja parooli
+do_title	Me näeme
+do_record	Milline võti kirjutab millisele võtmele, millal ja kui suur on sõnum. Kustutame selle märkme 30 päeva pärast sõnumi kättesaamist või aegumist.
+do_calls	Millal kõne käib läbi meie serveri ja kui kaua see kestab. Selles märkmes pole võtmeid, nimesid ega aadresse.
+do_address	Sinu internetiaadressi, kuni oled ühendatud, nagu iga veebileht. Me ei pea nimekirja. Ainult siis, kui midagi ebaõnnestub, võib see jääda vealogisse.
+see_more	Vaata kogu nimekirja
+calls_title	Kõned lähevad otse teise inimeseni.
+calls_body	Hääl ja video sinu kontaktidega käivad seadmest seadmesse alati, kui võrgud seda lubavad. Kui mitte, annab kõne edasi meie server. See jääb lukku, nii et me ei saa kuulata ega vaadata.
+calls_hide	Kas sa ei taha, et teine inimene näeks su internetiaadressi? Lülita sisse „Peida minu aadress”.
+own_title	Mis on sinu oma, jääb sinu omaks.
+own_lede	Võta see kaasa, millal tahad. Rakendus selgitab iga valikut ja sina otsustad.
+own_contacts_title	Sinu kontaktid
+own_contacts_body	Salvesta need faili: parooliga lukustatud või avatud, et saaksid seda ise lugeda.
+own_account_title	Sinu konto
+own_account_body	See on võti, mis on loodud sinu oma seadmes. Vaata seda, salvesta see ja ava oma konto uues seadmes.
+own_chats_title	Sinu vestlused
+own_chats_body	Need on lukustatuna sinu oma seadmes, mitte meie serveris. Kui soovid, hoia alles lukustatud koopia.
+check_title	Neile, kes tahavad kontrollida.
+check_lede	Tuntud koostisosad ja avatud lähtekood. Ära usu meid ainult sõna peale.
+check_messages	Sõnumid
+check_link	Ühendus kahe seadme vahel
+check_calls	Kõned
+check_device	Sinu seadmes
+check_promise	Mida me ei luba
+check_promise_body	Ükski väline ettevõte pole GhalBoli turvalisust veel uurinud. Kirjutame avalikult üles ka piirangud.
+check_read	Loe, kuidas see töötab
+check_source	Lähtekood GitHubis
+get_lede	Paigalda see, jaga kutset lingi või QR-pildina ja räägi.
+download	Laadi alla
+reach_title	Kirjuta inimesele, kes teeb GhalBoli.
+reach_body	Sa ei pea ütlema, kes sa oled. Ei telefoninumbrit ega e-posti aadressi. Sinu sõnum on lukus nagu iga teine.
+reach_cta	Kirjuta mulle GhalBolis
 hero_alt	GhalBol: reaalajas, privaatne, sõnumid ja kõned seadmelt seadmele
-product_eyebrow	Toode
-product_title	GhalBol sõnumitooja
-feat_e2e_title	Otsast otsani vestlus
-feat_e2e_body	Sõnumid pitseeritakse teie seadmes. Kohaletoimetuse postkast hoiab ainult läbipaistmatut šifrit, kuni saaja kinnitab.
-feat_call_title	Hääl- ja videokõned
-feat_call_body	Kõned ühenduvad võimalusel seadmelt seadmele, muidu kerge koordineerimissilla kaudu, mis meediat kunagi ei dekrüpteeri.
-feat_id_title	Seadmele kuuluv identiteet
-feat_id_body	Iga paigaldus loob kohaliku krüptograafilise identiteedi. Kutsu QR või lingiga — ilma telefoninumbri ja sotsiaalse sisselogimiseta.
 cta_google_play	Google Play
 cta_linux_dl	Linuxi allalaadimine
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Androidi allalaadimine
 cta_mac_dl	Maci allalaadimine
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Kutsed
-invite_band_title	Skanni üks kord. Ühendu, kui oled võrgus.
-invite_step1	Jaga linki https://ghalbol.com/connect/… või QR-i GhalBoli Kutsest.
-invite_step2	Nad avavad selle GhalBolis (või paigaldavad esmalt Play / Windows/Linux kaudu).
-invite_step3	Kui mõlemad on kättesaadavad, ühenduvad vestlus ja kõned.
-plat_eyebrow	GhalBol · Platvormid
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Paigalda GhalBol Play kaudu. Kinnitatud App Links avavad kutsed võimalusel otse rakendusse.
-cta_open_play	Ava Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Paki lahti väljalaskearhiiv, siis ./install.sh (kasutaja kohta) või ./run.sh, et proovida kohapeal.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Nimed
-names_title	Kaubamärk, ettevõte, bränd
-names_body	Gotigin on kaubamärk (Kus tehnoloogia kohtub avastusega). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on ettevõte. GhalBol on bränd suhtlustoodetele; see sait on ghalbol.com. Sõnumitooja on see, mis täna ilmub. Paketinimed ja domeen jäävad ghalbol — üks sõna.
 linux_eyebrow	Töölaud
 linux_title	GhalBol Linuxile
 linux_lead	x86_64 tootmispakett. Paki arhiiv lahti ja käivita ./install.sh (kasutaja kohta, kausta ~/.local) või ./run.sh, et proovida kohapeal.
+linux_download	Laadi alla Linuxi pakett
 android_title	GhalBol Androidile
 android_lead	Telefonidele, millel pole Google Playd. Avage allalaaditud fail ja lubage paigaldamine, kui Android küsib. Uuendused siit või Google Playst säilitavad teie konto ja vestlused.
 mac_title	GhalBol Macile
-linux_download	Laadi alla Linuxi pakett
 invite_kicker	Kutse
 invite_h1	Liitu GhalBoliga
 invite_plain	Installi nii, et Google Play seda kutset ei näe

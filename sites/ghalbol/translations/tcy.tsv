@@ -15,50 +15,76 @@ cancellation	ರದ್ದತಿ ನೀತಿ
 about	ಎಂಕುಲೆನ ಬಗ್ಗೆ
 back_home	ಇಲ್ಲ್‌ಗ್ ಪಿರ ಬನ್ನಗ
 home_title	GhalBol — ರಹಸ್ಯ ಸಂದೇಶಕಾರ
-hero_title	ಇರ್ವೆರೆನ ನಡುಟ್ಟು ಒವ್ವೇ ಗಡಿ ಇಜ್ಜಿ.
-hero_lede	1:1 ಪಠ್ಯ ಬೊಕ್ಕ ಧ್ವನಿ/ವೀಡಿಯೊ ಕಾಲ್ — ಫೋನ್ ನಂಬರ್ ಇಜ್ಜಿ, ಕೀಲಿ ಬೊಕ್ಕ ಪ್ರತಿ ಈರೆನ ಸಾಧನಡ್.
-cta_see	ಸಂದೇಶಕಾರನ್ ತೂಲೆ
-cta_play	Play ಡ್ ದೆತೊನುಲೆ
+hero_title	ಜನಕುಲೆನ ನಡುಟ್ಟು ಒವ್ವೇ ಗಡಿ ಇಜ್ಜಿ.
+hero_lede	Messages and calls that only you and the people you talk to can open. No phone number, no email address.
+nav_how	ಉಂದು ಎಂಚ ಬೇಲೆ ಮಲ್ಪುಂಡು
+nav_see	ಎಂಕ್ಲೆಗ್ ದಾದ ತೋಜುಂಡು
+encryption	ಎನ್‌ಕ್ರಿಪ್ಶನ್
+get_app	GhalBol ಪಡೆಲೆ
+cta_how	ಉಂದು ಈರೆನ್ ಎಂಚ ಕಾಪುಂಡು
+story_title	Follow one message.
+story_lede	You write “I have arrived.” This is what happens next.
+story_msg	ಯಾನ್ ಎತ್ತಿಯೆ.
+step1_title	ಈರೆನ ಸಾಧನ ಅಯಿಕ್ ಬೀಗ ಪಾಡುಂಡು.
+step1_body	It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.
+step2_title	We carry it, and we can’t open it.
+step2_body	This is how your words look on our server. We have no key that turns them back.
+step3_title	Only their device opens it.
+step3_body	It tells us that the message has arrived. We erase the box at once.
+story_last	Nobody picks it up? Then we erase it after 30 days.
+see_title	ಎಂಕ್ಲೆನ ಸರ್ವರ್‌ಗ್ ದಾದ ತೋಜುಂಡು.
+see_lede	We would rather tell you exactly what we see than promise that we see nothing.
+cant_title	ಎಂಕ್ಲೆಗ್ ತೋಜುಜಿ
+cant_write	ಈರ್ ಬರೆಪಿನವು
+cant_photos	ಈರೆನ ಫೋಟೋ ಬೊಕ್ಕ ಧ್ವನಿ ಸಂದೇಶೊಲು
+cant_calls	What you say and show in a call
+cant_key	ಈರೆನ ಖಾಸಗಿ ಕೀ ಬೊಕ್ಕ ಪಾಸ್‌ವರ್ಡ್
+do_title	ಎಂಕ್ಲೆಗ್ ತೋಜುಂಡು
+do_record	Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.
+do_calls	When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.
+do_address	Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.
+see_more	ಪೂರಾ ಪಟ್ಟಿ ತೂಲೆ
+calls_title	Calls go straight to the other person.
+calls_body	Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.
+calls_hide	You don’t want the other person to see your internet address? Switch on “Hide my address”.
+own_title	ಈರೆನವು ಈರೆನವೇ ಆದ್ ಒರಿಪುಂಡು.
+own_lede	Take it with you whenever you like. The app explains each choice, and you decide.
+own_contacts_title	ಈರೆನ ಸಂಪರ್ಕೊಲು
+own_contacts_body	Save them in a file: locked with a password, or open, so that you can read it yourself.
+own_account_title	ಈರೆನ ಖಾತೆ
+own_account_body	It is a key, made on your own device. See it, save it, and open your account on a new device.
+own_chats_title	ಈರೆನ ಚಾಟ್‌ಲು
+own_chats_body	They are stored locked on your own device, not on our server. Keep a locked copy if you want one.
+check_title	For those who want to check.
+check_lede	Well-known building blocks, and open source code. Don’t take our word for it.
+check_messages	ಸಂದೇಶೊಲು
+check_link	ರಡ್ಡ್ ಸಾಧನೊಲೆನ ನಡುತ ಸಂಪರ್ಕ
+check_calls	ಕಾಲ್‌ಲು
+check_device	ಈರೆನ ಸಾಧನಡ್
+check_promise	What we don’t promise
+check_promise_body	No outside company has examined GhalBol’s security yet. We write the limits down too, openly.
+check_read	ಉಂದು ಎಂಚ ಬೇಲೆ ಮಲ್ಪುಂಡು ಓದುಲೆ
+check_source	GitHub ಡ್ ಸೋರ್ಸ್ ಕೋಡ್
+get_lede	Install it, share your invitation as a link or QR picture, and talk.
+download	ಡೌನ್‌ಲೋಡ್
+reach_title	GhalBol ಮಲ್ಪುನಾರೆಗ್ ಬರೆಲೆ.
+reach_body	You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other.
+reach_cta	ಎಂಕ್ GhalBol ಡ್ ಬರೆಲೆ
 hero_alt	GhalBol: ನಿಜ ಸಮಯಡ್, ಖಾಸಗಿ, ಸಾಧನಡ್ದ್ ಸಾಧನಗ್ ಸಂದೇಶ ಬೊಕ್ಕ ಕಾಲ್
-product_eyebrow	ಉತ್ಪನ್ನ
-product_title	GhalBol ಸಂದೇಶಕಾರ
-feat_e2e_title	ರಡ್ಡ್ ಕೊನೆಡ್ದ್ ಪಾತೆರ
-feat_e2e_body	ಸಂದೇಶ ಈರೆನ ಸಾಧನಡ್ ಮುದ್ರೆ ಆಪುಂಡು. ಡೆಲಿವರಿ ಪೆಟ್ಟಿಗೆಡ್ ಪಡೆಯುನಕುಲು ಒಪ್ಪುನವರ ಮುಟ್ಟ ಅಪಾರದರ್ಶಕ ರಹಸ್ಯ ಪಠ್ಯ ಉಪ್ಪುಂಡು.
-feat_call_title	ಧ್ವನಿ ಬೊಕ್ಕ ವೀಡಿಯೊ ಕಾಲ್
-feat_call_body	ಕಾಲ್ ಸಾಧ್ಯ ಆಂಡ ಸಾಧನಡ್ದ್ ಸಾಧನ ಸೇರುಂಡು, ಇಜ್ಜಂಡ ಮಾಧ್ಯಮನ್ ಎಪೊಲ ಡಿಕ್ರಿಪ್ಟ್ ಮಲ್ಪಂದಿನ ಹಗುರ ಸಮನ್ವಯ ಸೇತುವೆಡ್.
-feat_id_title	ಸಾಧನದ ಸ್ವಂತ ಗುರುತು
-feat_id_body	ಪ್ರತಿ ಇನ್‌ಸ್ಟಾಲ್ ಜಾಗೆದ ಕ್ರಿಪ್ಟೋಗ್ರಾಫಿಕ್ ಗುರುತು ಮಲ್ಪುಂಡು. QR ಅತ್ತ್ಂಡ ಲಿಂಕ್ ಡ್ ಆಹ್ವಾನ — ಫೋನ್ ನಂಬರ್ ಅತ್ತ್ಂಡ ಸಾಮಾಜಿಕ ಲಾಗಿನ್ ಇಜ್ಜಿ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ಡೌನ್‌ಲೋಡ್
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android ಡೌನ್‌ಲೋಡ್
 cta_mac_dl	Mac ಡೌನ್‌ಲೋಡ್
 cta_app_store	App Store
-invite_eyebrow	GhalBol · ಆಹ್ವಾನ
-invite_band_title	ಒರ ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ. ಆನ್‌ಲೈನ್ ಆನಗ ಸೇರುಲೆ.
-invite_step1	GhalBol ದ ಆಹ್ವಾನಡ್ದ್ https://ghalbol.com/connect/… ಲಿಂಕ್ ಅತ್ತ್ಂಡ QR ಪಟ್ಟುಲೆ.
-invite_step2	ಆರ್ GhalBol ಡ್ ತೆರೆಯುವೆರ್ (ಅತ್ತ್ಂಡ ಸುರುಕು Play / Windows/Linux ಡ್ದ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುವೆರ್).
-invite_step3	ರಡ್ಡ್ ಜನಲ ತಿಕ್ಕುನಗ ಪಾತೆರ ಬೊಕ್ಕ ಕಾಲ್ ಸೇರುಂಡು.
-plat_eyebrow	GhalBol · ವೇದಿಕೆ
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Play ಡ್ದ್ GhalBol ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ. ಪರೀಕ್ಷಿತ App Links ಆಹ್ವಾನನ್ ಸಾಧ್ಯ ಆನಗ ನೇರ ಆ್ಯಪ್‌ಡ್ ತೆರೆಯುಂಡು.
-cta_open_play	Play Store ತೆರೆಯಲೆ
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	ರಿಲೀಸ್ ಆರ್ಕೈವ್ ದೆತ್ತ್, ಅವೆರ್ದ್ ಬೊಕ್ಕ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	ಪುದರ್
-names_title	ಟ್ರೇಡ್‌ಮಾರ್ಕ್, ಕಂಪನಿ, ಬ್ರಾಂಡ್
-names_body	Gotigin ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (ತಾಂತ್ರಿಕತೆ ಶೋಧನೆನ್ ಸೇರುನ ಜಾಗೆ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ಕಂಪನಿ. GhalBol ಸಂವಹನ ಉತ್ಪನ್ನದ ಬ್ರಾಂಡ್; ಈ ಸೈಟ್ ghalbol.com. ಸಂದೇಶಕಾರ ಇನಿ ಪಿದಯಿ ಬರ್ಪುನವು. ಪ್ಯಾಕೇಜ್ ಪುದರ್ ಬೊಕ್ಕ ಡೊಮೇನ್ ghalbol ಆದ್ ಉಪ್ಪುಂಡು — ಒಂಜಿ ಪದ.
 linux_eyebrow	ಡೆಸ್ಕ್‌ಟಾಪ್
 linux_title	Linux ಗ್ GhalBol
 linux_lead	x86_64 ಉತ್ಪಾದನೆ ಬಂಡಲ್. ಆರ್ಕೈವ್ ದೆತ್ತ್ ./install.sh (ಪ್ರತಿ ಬಳಕೆದಕ್ಲೆಗ್, ~/.local ಉಳಯಿ) ಅತ್ತ್ಂಡ ಜಾಗೆಡ್ ಪ್ರಯತ್ನಗ್ ./run.sh ನಡಪಾಲೆ.
+linux_download	Linux ಬಂಡಲ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ
 android_title	Android ಗ್ GhalBol
 android_lead	Google Play ಇಜ್ಜಂದಿ ಫೋನ್‌ಲೆಗ್. ಡೌನ್‌ಲೋಡ್ ಆಯಿನ ಫೈಲ್ ತೆರೆಲೆ, Android ಕೇಂಡ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪೆರೆ ಬುಡ್ಲೆ. ಮುಲ್ತುಡ್ದ್ ಅತ್ತಂಡ Google Play ಡ್ದ್ ಅಪ್‌ಡೇಟ್ ಮಲ್ತ್ಂಡಲಾ ಈರೆನ ಖಾತೆ ಬೊಕ್ಕ ಚಾಟ್ ಒರಿಪುಂಡು.
 mac_title	Mac ಗ್ GhalBol
-linux_download	Linux ಬಂಡಲ್ ಡೌನ್‌ಲೋಡ್ ಮಲ್ಪುಲೆ
 invite_kicker	ಆಹ್ವಾನ
 invite_h1	GhalBol ಗ್ ಸೇರುಲೆ
 invite_plain	ಈ ಆಹ್ವಾನೊನು Google Play ಗ್ ತೋಜಾವಂದೆ ಸ್ಥಾಪನೆ ಮಲ್ಪುಲೆ

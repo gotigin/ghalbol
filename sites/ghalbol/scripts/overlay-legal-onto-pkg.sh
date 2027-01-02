@@ -47,16 +47,16 @@ if [[ ! -f "$PREVIEW" ]]; then
 fi
 PREVIEW_URL="https://ghalbol.com/media/link-preview.jpg?v=$(sha256sum "$PREVIEW" | cut -c1-10)"
 if ! grep -q 'og:site_name' "$PKG/index.html"; then
-  HEAD_INJECT='        <title>GhalBol: No border between two people</title>
-        <meta name="description" content="Private messages, voice and video calls for two people. Encrypted on your device, no phone number, no ads." />
+  HEAD_INJECT='        <title>GhalBol: No border between people</title>
+        <meta name="description" content="Private messages, voice and video calls. Encrypted on your device, no phone number, no ads." />
         <link rel="canonical" href="https://ghalbol.com/" />
-        <meta name="theme-color" content="#eef2f8" />
+        <meta name="theme-color" content="#0d0e22" />
         <meta name="robots" content="max-image-preview:large" />
         <link rel="icon" href="./favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="./media/apple-touch-icon.png" />
         <meta property="og:site_name" content="GhalBol" />
-        <meta property="og:title" content="GhalBol: No border between two people" />
-        <meta property="og:description" content="Private messages, voice and video calls for two people. Encrypted on your device, no phone number, no ads." />
+        <meta property="og:title" content="GhalBol: No border between people" />
+        <meta property="og:description" content="Private messages, voice and video calls. Encrypted on your device, no phone number, no ads." />
         <meta property="og:url" content="https://ghalbol.com/" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="en_IN" />
@@ -64,13 +64,13 @@ if ! grep -q 'og:site_name' "$PKG/index.html"; then
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="GhalBol: No border between two people. A chat in the app." />
+        <meta property="og:image:alt" content="GhalBol: No border between people. Two speech bubbles and a message in a glass box between them." />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="GhalBol: No border between two people" />
-        <meta name="twitter:description" content="Private messages, voice and video calls for two people. Encrypted on your device, no phone number, no ads." />
+        <meta name="twitter:title" content="GhalBol: No border between people" />
+        <meta name="twitter:description" content="Private messages, voice and video calls. Encrypted on your device, no phone number, no ads." />
         <meta name="twitter:image" content="'"$PREVIEW_URL"'" />
-        <meta name="twitter:image:alt" content="GhalBol: No border between two people. A chat in the app." />
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GhalBol","applicationCategory":"CommunicationApplication","operatingSystem":"Android, Windows, Linux, macOS, iOS","url":"https://ghalbol.com/","image":"https://ghalbol.com/media/link-preview.jpg","description":"Private messages, voice and video calls for two people. Encrypted on your device, no phone number, no ads.","author":{"@type":"Organization","name":"Gotigin","legalName":"GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED","url":"https://gotigin.com/"},"downloadUrl":"https://ghalbol.com/downloads/ghalbol-linux-x64.tar.gz","installUrl":"https://play.google.com/store/apps/details?id=com.ghalbol"}</script>'
+        <meta name="twitter:image:alt" content="GhalBol: No border between people. Two speech bubbles and a message in a glass box between them." />
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GhalBol","applicationCategory":"CommunicationApplication","operatingSystem":"Android, Windows, Linux, macOS, iOS","url":"https://ghalbol.com/","image":"https://ghalbol.com/media/link-preview.jpg","description":"Private messages, voice and video calls. Encrypted on your device, no phone number, no ads.","author":{"@type":"Organization","name":"Gotigin","legalName":"GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED","url":"https://gotigin.com/"},"downloadUrl":"https://ghalbol.com/downloads/ghalbol-linux-x64.tar.gz","installUrl":"https://play.google.com/store/apps/details?id=com.ghalbol"}</script>'
   awk -v head="$HEAD_INJECT" '
     /<title>/ && !titled {
       print head

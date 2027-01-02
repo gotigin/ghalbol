@@ -61,7 +61,7 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 | Home `/` | `sites/ghalbol/src/` (`main.rs`, `ui.rs`, `locale.rs`) → Makepad wasm, built single-threaded (`cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`) |
 | Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`) and the home page as text (`home.html`, `home.css`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
 | HTML pages | `sites/ghalbol/static/` (`privacy/`, `encryption/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `download/android/`, `download/mac/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
-| Media | `sites/ghalbol/static/media/` — app icon, home page picture and `link-preview.jpg` (drawn from `sites/ghalbol/pictures/` by `make-pictures.sh`) |
+| Media | `sites/ghalbol/static/media/` — app icon, the home page's pictures (`hero-wide`, `hero-tall`, `server`, `call`; the same files in `resources/media/`) and `link-preview.jpg` (drawn from `sites/ghalbol/pictures/` by `make-pictures.sh`) |
 | Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home and the invite page do not |
 | Hosting config | `sites/ghalbol/firebase.json` → staged `public/` |
 | Project | `sites/ghalbol/.firebaserc` → **`ghalbol`** |
@@ -160,8 +160,9 @@ Desktop-site / pinch-zoom guard made it into the staged `public/index.html`.
   `./sites/ghalbol/scripts/site-cjk-font.sh`. Fonts are never copied from the
   machine's own font folders. Rerun the script whenever one of those packs
   changes: a character the face lacks draws as an empty box.
-- **HTML pages:** `static/fonts/` through `static/css/site-fonts.css`: Outfit,
-  Source Sans 3 (OFL, `OFL-*.txt` beside them), Noto Sans Devanagari and Arabic.
+- **HTML pages:** `static/fonts/` through `static/css/site-fonts.css`: IBM Plex
+  Sans like the home page, cut to Latin, Greek and Cyrillic (OFL,
+  `OFL-ibm-plex-sans.txt` beside it), Noto Sans Devanagari and Arabic.
   Never from Google Fonts: until its style sheet answered, a page stayed empty.
   The invite page uses the device's own font.
 
@@ -337,6 +338,11 @@ cd sites/ghalbol && npm install
 ./sites/ghalbol/scripts/deploy-firebase.sh
 ./sites/ghalbol/scripts/deploy-firebase.sh --dry-run
 ```
+
+**“Write to me on GhalBol”** on the home page opens the sharing link in
+`sites/ghalbol/write-to-me.txt`, the only place for it (`src/main.rs` and the text page read it).
+Visitors without the app get the usual invitation page. While the file has no real link, a dry run
+says so and a real deploy stops.
 
 (Wrapper still works: `./scripts/deploy_web_firebase.sh`.)
 
