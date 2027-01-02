@@ -1,6 +1,6 @@
 # GhalBol — Privacy Policy
 
-**Last updated:** 31 December 2026
+**Last updated:** 2 January 2027
 
 | | |
 | --- | --- |
@@ -122,6 +122,8 @@ When your app is online and registered, the server may store:
 Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register that public key. The current app no longer registers your IP address, so nobody can look it up there. It signs in with your public key to make and receive calls.
 
 **Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
+
+**Server logs:** Our servers keep no log of ordinary visits. If something fails, such as a secure connection, the web server can write down the time, the error and the IP address the connection came from. In rare cases such an entry can also hold the web address that was asked for, which can contain a public key. When a call goes through our bridge, the coordination server writes down a random number, the time and the length of the connection, without public keys, names or IP addresses. No log holds messages or what is said or shown in a call. These logs have no fixed date of deletion: old entries go as new ones come in, which can take months.
 
 **Nearest server:** Where we run more than one server for calls, versions of the app that support this measure how many milliseconds away each one is. When a call or a large file with one of your contacts goes through our servers, your app may tell the coordination server these times, so that the one nearest to both of you can be used. It does so only for contacts who may see your IP address, and not when you hide it. The server uses the times for that one connection and does not store them.
 
