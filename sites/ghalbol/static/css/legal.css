@@ -1,28 +1,27 @@
+/* Colours and type of the home page (src/ui.rs, shell/home.css). */
 :root {
   color-scheme: light;
-  --surface: #eef2f8;
-  --hub: #e4eaf3;
+  --night: #0d0e22;
+  --night-hover: #2b2a4a;
+  --surface: #f1f0f7;
+  --hub: #e4e2ef;
   --panel: #ffffff;
-  --ink: #0b1220;
-  --muted: #5a6b7d;
-  --border: #c5d0de;
-  --primary: #0183fb;
-  --primary-hover: #0170d8;
-  --navy: #10236d;
-  --display: "Outfit", system-ui, sans-serif;
-  --text: "Source Sans 3", system-ui, sans-serif;
+  --ink: #14132b;
+  --muted: #55536f;
+  --border: #cfcce0;
+  --primary: #1668f0;
+  --primary-hover: #0f55cc;
+  --text: "IBM Plex Sans", system-ui, sans-serif;
+  --display: var(--text);
   --max: 1080px;
-  --narrow: 640px;
+  --narrow: 680px;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
   font-family: var(--text);
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(1, 131, 251, 0.16), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(16, 35, 109, 0.10), transparent 50%),
-    linear-gradient(180deg, var(--surface) 0%, var(--hub) 100%);
+  background: var(--surface);
   color: var(--ink);
   min-height: 100vh;
 }
@@ -33,20 +32,23 @@ a:hover { color: var(--primary-hover); }
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1rem;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 14px 20px;
+  padding: 12px max(20px, calc((100% - var(--max)) / 2));
+  background: var(--night);
+  color: #fff;
+  --panel: transparent;
+  --amber: #fff;
+  --ink: #fff;
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--navy);
-  font-family: var(--display);
+  color: #fff;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.25rem;
 }
+.brand:hover { color: #fff; }
 .brand img {
   width: 40px;
   height: 40px;
@@ -59,10 +61,10 @@ a:hover { color: var(--primary-hover); }
   min-height: 44px;
   min-width: 44px;
   padding: 12px 14px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--border);
-  color: var(--ink);
+  border-radius: 10px;
+  background: none;
+  border: 0;
+  color: #fff;
   font: inherit;
   font-weight: 700;
   font-size: 0.92rem;
@@ -86,44 +88,41 @@ a:hover { color: var(--primary-hover); }
   min-height: 44px;
   box-sizing: border-box;
   padding: 12px 14px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--border);
-  color: var(--ink);
+  border-radius: 10px;
+  background: none;
+  border: 0;
+  color: #fff;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.92rem;
 }
-.ghost:hover { background: var(--panel); color: var(--navy); }
+.ghost:hover, .topbar .site-github:hover { background: var(--night-hover); color: #fff; }
 .page-narrow {
   max-width: var(--narrow);
   margin: 0 auto;
-  padding: 12px 20px 72px;
+  padding: 48px 20px 72px;
 }
 .eyebrow {
   margin: 0 0 10px;
   font-family: var(--display);
-  font-size: 0.78rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--primary);
-  text-align: center;
 }
 .page-narrow h1 {
   margin: 0 0 14px;
   font-family: var(--display);
   font-size: clamp(1.8rem, 4vw, 2.4rem);
   line-height: 1.15;
-  color: var(--navy);
+  color: var(--ink);
 }
 .page-narrow h1.second { margin-top: 2rem; font-size: clamp(1.5rem, 3.4vw, 1.9rem); }
 .page-narrow hr { margin: 2.5rem 0 0; border: 0; border-top: 1px solid var(--border); }
 .page-narrow h2 {
   margin: 1.6rem 0 0.5rem;
   font-family: var(--display);
-  font-size: 1.15rem;
-  color: var(--navy);
+  font-size: 1.3rem;
+  color: var(--ink);
 }
 .page-narrow p, .page-narrow li {
   line-height: 1.55;
@@ -147,7 +146,7 @@ a:hover { color: var(--primary-hover); }
   min-height: 44px;
   box-sizing: border-box;
   padding: 12px 16px;
-  border-radius: 8px;
+  border-radius: 10px;
   text-decoration: none;
   font-weight: 600;
   text-align: center;
@@ -177,7 +176,6 @@ a:hover { color: var(--primary-hover); }
 }
 .warn p { margin: 0.5rem 0 0; color: inherit; }
 .page-narrow .center { text-align: center; }
-.page-narrow .eyebrow.center { text-align: center; }
 .footer {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
@@ -199,12 +197,11 @@ a:hover { color: var(--primary-hover); }
   }
   .topbar.nav-open .topnav { display: flex; }
   .topbar.nav-open .nav-toggle {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
+    background: var(--night-hover);
   }
   .topnav .ghost {
     width: 100%;
     justify-content: flex-start;
   }
+  .topnav .site-github { align-self: flex-start; }
 }

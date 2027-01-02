@@ -15,50 +15,76 @@ cancellation	Anulimi
 about	Rreth nesh
 back_home	Kthehu te kreu
 home_title	GhalBol — lajmëtar i shifruar
-hero_title	Asnjë kufi mes dy njerëzve.
-hero_lede	Tekst 1:1 dhe thirrje zëri/video — pa numër telefoni, çelësat dhe transkriptet në pajisjen tuaj.
-cta_see	Shihni lajmëtarin
-cta_play	Merreni në Play
+hero_title	Asnjë kufi mes njerëzve.
+hero_lede	Mesazhe dhe thirrje që mund t’i hapni vetëm ju dhe njerëzit me të cilët flisni. Pa numër telefoni, pa adresë e-maili.
+nav_how	Si funksionon
+nav_see	Çfarë shohim
+encryption	Enkriptimi
+get_app	Merrni GhalBol
+cta_how	Si ju mbron
+story_title	Ndiqni një mesazh.
+story_lede	Ju shkruani: “Mbërrita.” Ja çfarë ndodh më pas.
+story_msg	Mbërrita.
+step1_title	Pajisja juaj e kyç.
+step1_body	Ai futet në një kuti që mund ta hapë vetëm pajisja e personit tjetër. Pajisja juaj e nënshkruan, që ta dinë se vjen nga ju.
+step2_title	Ne e mbartim dhe nuk mund ta hapim.
+step2_body	Kështu duken fjalët tuaja në serverin tonë. Nuk kemi asnjë çelës që t’i kthejë.
+step3_title	Vetëm pajisja e tyre e hap.
+step3_body	Ajo na njofton se mesazhi ka mbërritur. Ne e fshijmë kutinë menjëherë.
+story_last	Askush nuk e merr? Atëherë e fshijmë pas 30 ditësh.
+see_title	Çfarë sheh serveri ynë.
+see_lede	Parapëlqejmë t’ju themi saktësisht çfarë shohim sesa të premtojmë se nuk shohim asgjë.
+cant_title	Nuk mund të shohim
+cant_write	Çfarë shkruani
+cant_photos	Fotot dhe mesazhet tuaja zanore
+cant_calls	Çfarë thoni dhe tregoni në një thirrje
+cant_key	Çelësin tuaj privat dhe fjalëkalimin
+do_title	Shohim
+do_record	Cili çelës i shkruan cilit çelës, kur, dhe sa i madh është mesazhi. E fshijmë këtë shënim 30 ditë pasi mesazhi është marrë ose ka skaduar.
+do_calls	Kur një thirrje kalon nga serveri ynë dhe sa zgjat. Ky shënim nuk përmban çelësa, emra apo adresa.
+do_address	Adresën tuaj të internetit sa jeni të lidhur, si çdo faqe interneti. Nuk mbajmë listë. Vetëm kur diçka dështon mund të mbetet në një regjistër gabimesh.
+see_more	Shihni gjithë listën
+calls_title	Thirrjet shkojnë drejt te personi tjetër.
+calls_body	Zëri dhe videoja me kontaktet tuaja shkojnë nga pajisja në pajisje sa herë që rrjetet e lejojnë. Kur jo, thirrjen e përcjell serveri ynë. Ajo mbetet e kyçur, kështu që nuk mund të dëgjojmë apo të shohim.
+calls_hide	Nuk doni që personi tjetër të shohë adresën tuaj të internetit? Ndizni “Fshih adresën time”.
+own_title	Ajo që është juaja mbetet juaja.
+own_lede	Merreni me vete kur të doni. Aplikacioni shpjegon çdo zgjedhje dhe ju vendosni.
+own_contacts_title	Kontaktet tuaja
+own_contacts_body	Ruajini në një skedar: të kyçur me fjalëkalim ose të hapur, që ta lexoni vetë.
+own_account_title	Llogaria juaj
+own_account_body	Është një çelës i krijuar në pajisjen tuaj. Shiheni, ruajeni dhe hapni llogarinë në një pajisje të re.
+own_chats_title	Bisedat tuaja
+own_chats_body	Ruhen të kyçura në pajisjen tuaj, jo në serverin tonë. Mbani një kopje të kyçur nëse doni.
+check_title	Për ata që duan ta kontrollojnë.
+check_lede	Pjesë ndërtuese të njohura mirë dhe kod burimor i hapur. Mos na besoni vetëm në fjalë.
+check_messages	Mesazhet
+check_link	Lidhja mes dy pajisjeve
+check_calls	Thirrjet
+check_device	Në pajisjen tuaj
+check_promise	Çfarë nuk premtojmë
+check_promise_body	Asnjë kompani e jashtme nuk e ka shqyrtuar ende sigurinë e GhalBol. Edhe kufizimet i shkruajmë hapur.
+check_read	Lexoni si funksionon
+check_source	Kodi burimor në GitHub
+get_lede	Instalojeni, ndani ftesën tuaj si lidhje ose figurë QR dhe bisedoni.
+download	Shkarko
+reach_title	Shkruajini personit që bën GhalBol.
+reach_body	Nuk keni pse të thoni kush jeni. Pa numër telefoni, pa adresë e-maili. Mesazhi juaj është i kyçur, si çdo tjetër.
+reach_cta	Më shkruani në GhalBol
 hero_alt	GhalBol: në kohë reale, privat, mesazhe dhe thirrje nga pajisja te pajisja
-product_eyebrow	Produkti
-product_title	Lajmëtari GhalBol
-feat_e2e_title	Bisedë nga skaji në skaj
-feat_e2e_body	Mesazhet vulosen në pajisjen tuaj. Kutia e dorëzimit mban vetëm tekst të shifruar të errët derisa marrësi ta konfirmojë.
-feat_call_title	Thirrje zëri dhe video
-feat_call_body	Thirrjet lidhen nga pajisja te pajisja kur është e mundur, përndryshe përmes një ure të lehtë koordinimi që nuk i deshifron kurrë mediat.
-feat_id_title	Identitet që i përket pajisjes
-feat_id_body	Çdo instalim krijon një identitet kriptografik lokal. Ftoni me QR ose lidhje — pa numër telefoni dhe pa hyrje shoqërore.
 cta_google_play	Google Play
 cta_linux_dl	Shkarkim Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Shkarkim Android
 cta_mac_dl	Shkarkim Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Ftesa
-invite_band_title	Skanoni një herë. Lidhuni kur jeni në linjë.
-invite_step1	Ndani lidhjen https://ghalbol.com/connect/… ose QR nga Ftesa në GhalBol.
-invite_step2	E hapin në GhalBol (ose e instalojnë së pari nga Play / Windows/Linux).
-invite_step3	Kur të dy janë të arritshëm, biseda dhe thirrjet lidhen.
-plat_eyebrow	GhalBol · Platformat
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Instaloni GhalBol nga Play. App Links të verifikuara i hapin ftesat drejt në aplikacion kur është e mundur.
-cta_open_play	Hap Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Çpaketoni arkivin e lëshimit, pastaj ./install.sh (për përdorues) ose ./run.sh për ta provuar në vend.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Emrat
-names_title	Markë tregtare, kompani, markë
-names_body	Gotigin është marka tregtare (Ku teknologjia takon zbulimin). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED është kompania. GhalBol është marka për produktet e komunikimit; ky sajt është ghalbol.com. Lajmëtari është ajo që del sot. Emrat e paketave dhe domeni mbeten ghalbol — një fjalë.
 linux_eyebrow	Desktopi
 linux_title	GhalBol për Linux
 linux_lead	Paketë prodhimi x86_64. Çpaketoni arkivin dhe nisni ./install.sh (për përdorues, në ~/.local) ose ./run.sh për ta provuar në vend.
+linux_download	Shkarkoni paketën Linux
 android_title	GhalBol për Android
 android_lead	Për telefona pa Google Play. Hapni skedarin e shkarkuar dhe lejoni instalimin nëse pyet Android-i. Përditësimet nga këtu ose nga Google Play e ruajnë llogarinë dhe bisedat tuaja.
 mac_title	GhalBol për Mac
-linux_download	Shkarkoni paketën Linux
 invite_kicker	Ftesë
 invite_h1	Bashkohuni në GhalBol
 invite_plain	Instalo pa ia treguar këtë ftesë Google Play-t

@@ -234,6 +234,8 @@ fn note_person(ns: &str, me: &str, statement: Statement) -> Result<(), String> {
         crate::delivery_runtime::take_block_notice(&wire, &notice_id(me), &statement)?;
     }
     with_known(ns, |known| (known.people.insert(wire.clone(), statement), true))?;
+    // Its notice came before the block was known here and may offer to answer.
+    crate::message_notify::take_replies();
     // Not here: ending a call waits for other threads.
     let _ = std::thread::Builder::new().name("account_block".into()).spawn(move || crate::host::end_with_blocked(&wire));
     Ok(())

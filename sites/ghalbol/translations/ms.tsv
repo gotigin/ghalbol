@@ -15,50 +15,76 @@ cancellation	Pembatalan
 about	Perihal
 back_home	Kembali ke laman
 home_title	GhalBol — utusan disulitkan
-hero_title	Tiada sempadan antara dua insan.
-hero_lede	Teks 1:1 serta panggilan suara/video — tanpa nombor telefon; kunci dan transkrip pada peranti anda.
-cta_see	Lihat utusan
-cta_play	Dapatkan di Play
+hero_title	Tiada sempadan antara manusia.
+hero_lede	Mesej dan panggilan yang hanya boleh dibuka oleh anda dan orang yang anda hubungi. Tiada nombor telefon, tiada alamat e-mel.
+nav_how	Cara ia berfungsi
+nav_see	Apa yang kami lihat
+encryption	Penyulitan
+get_app	Dapatkan GhalBol
+cta_how	Cara ia melindungi anda
+story_title	Ikuti satu mesej.
+story_lede	Anda menulis: “Saya sudah sampai.” Inilah yang berlaku seterusnya.
+story_msg	Saya sudah sampai.
+step1_title	Peranti anda menguncinya.
+step1_body	Mesej masuk ke dalam kotak yang hanya boleh dibuka oleh peranti orang itu. Peranti anda menandatanganinya, supaya dia tahu mesej itu daripada anda.
+step2_title	Kami membawanya, dan tidak boleh membukanya.
+step2_body	Beginilah rupa kata-kata anda di pelayan kami. Kami tiada kunci untuk mengembalikannya.
+step3_title	Hanya perantinya yang membukanya.
+step3_body	Peranti itu memberitahu kami bahawa mesej sudah sampai. Kami memadam kotak itu serta-merta.
+story_last	Tiada sesiapa mengambilnya? Maka kami memadamnya selepas 30 hari.
+see_title	Apa yang dilihat pelayan kami.
+see_lede	Kami lebih suka memberitahu dengan tepat apa yang kami lihat daripada berjanji bahawa kami tidak melihat apa-apa.
+cant_title	Kami tidak boleh melihat
+cant_write	Apa yang anda tulis
+cant_photos	Foto dan mesej suara anda
+cant_calls	Apa yang anda katakan dan tunjukkan dalam panggilan
+cant_key	Kunci peribadi dan kata laluan anda
+do_title	Kami melihat
+do_record	Kunci mana menulis kepada kunci mana, bila, dan berapa besar mesej itu. Kami memadam nota ini 30 hari selepas mesej diambil atau tamat tempoh.
+do_calls	Bila panggilan melalui pelayan kami dan berapa lama. Nota ini tidak mengandungi kunci, nama atau alamat.
+do_address	Alamat internet anda semasa bersambung, seperti setiap laman web. Kami tidak menyimpan senarai. Hanya apabila sesuatu gagal, alamat itu mungkin kekal dalam log ralat.
+see_more	Lihat seluruh senarai
+calls_title	Panggilan terus kepada orang itu.
+calls_body	Suara dan video dengan kenalan anda bergerak dari peranti ke peranti setiap kali rangkaian membenarkan. Jika tidak, pelayan kami menghantar panggilan itu. Ia kekal berkunci, jadi kami tidak boleh mendengar atau menonton.
+calls_hide	Tidak mahu orang itu melihat alamat internet anda? Hidupkan “Sembunyikan alamat saya”.
+own_title	Milik anda kekal milik anda.
+own_lede	Bawa bersama bila-bila masa anda mahu. Aplikasi menerangkan setiap pilihan, dan anda yang memutuskan.
+own_contacts_title	Kenalan anda
+own_contacts_body	Simpan dalam fail: dikunci dengan kata laluan, atau terbuka supaya anda boleh membacanya sendiri.
+own_account_title	Akaun anda
+own_account_body	Ia ialah kunci yang dibuat pada peranti anda sendiri. Lihat, simpan, dan buka akaun anda pada peranti baharu.
+own_chats_title	Sembang anda
+own_chats_body	Sembang disimpan berkunci pada peranti anda sendiri, bukan di pelayan kami. Simpan salinan berkunci jika mahu.
+check_title	Bagi yang ingin memeriksa.
+check_lede	Komponen yang terkenal dan kod sumber terbuka. Jangan percaya kata-kata kami sahaja.
+check_messages	Mesej
+check_link	Sambungan antara dua peranti
+check_calls	Panggilan
+check_device	Pada peranti anda
+check_promise	Apa yang kami tidak janjikan
+check_promise_body	Belum ada syarikat luar yang memeriksa keselamatan GhalBol. Hadnya juga kami tulis secara terbuka.
+check_read	Baca cara ia berfungsi
+check_source	Kod sumber di GitHub
+get_lede	Pasang, kongsi jemputan anda sebagai pautan atau gambar QR, dan berbual.
+download	Muat turun
+reach_title	Tulis kepada orang yang membuat GhalBol.
+reach_body	Anda tidak perlu memberitahu siapa anda. Tiada nombor telefon, tiada alamat e-mel. Mesej anda berkunci, seperti semua mesej lain.
+reach_cta	Tulis kepada saya di GhalBol
 hero_alt	GhalBol: serta-merta, peribadi, mesej dan panggilan terus antara peranti
-product_eyebrow	Produk
-product_title	Utusan GhalBol
-feat_e2e_title	Sembang hujung ke hujung
-feat_e2e_body	Mesej dimeterai pada peranti anda. Peti penghantaran hanya menyimpan teks sifer legap sehingga penerima mengakuinya.
-feat_call_title	Panggilan suara dan video
-feat_call_body	Panggilan bersambung terus apabila boleh, jika tidak melalui jambatan penyelarasan ringan yang tidak pernah menyahsulit media.
-feat_id_title	Identiti milik peranti
-feat_id_body	Setiap pemasangan mencipta identiti kriptografi tempatan. Jemput dengan QR atau pautan — tanpa nombor telefon atau log masuk sosial.
 cta_google_play	Google Play
 cta_linux_dl	Muat turun Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Muat turun Android
 cta_mac_dl	Muat turun Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Jemputan
-invite_band_title	Imbas sekali. Sambung apabila dalam talian.
-invite_step1	Kongsi pautan https://ghalbol.com/connect/… atau QR daripada Jemput dalam GhalBol.
-invite_step2	Mereka membukanya dalam GhalBol (atau memasang dahulu daripada Play atau Windows/Linux).
-invite_step3	Apabila kedua-duanya boleh dihubungi, sembang dan panggilan bersambung.
-plat_eyebrow	GhalBol · Platform
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Pasang GhalBol daripada Play. App Links yang disahkan membuka jemputan terus ke dalam aplikasi apabila boleh.
-cta_open_play	Buka Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Ekstrak arkib keluaran, kemudian ./install.sh (setiap pengguna) atau ./run.sh untuk mencuba di tempat.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Nama
-names_title	Cap dagangan, syarikat, jenama
-names_body	Gotigin ialah cap dagangan (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ialah syarikat. GhalBol ialah jenama produk komunikasi; tapak ini ghalbol.com. Utusan ialah apa yang keluar hari ini. Nama pakej dan domain kekal ghalbol — satu perkataan.
 linux_eyebrow	Desktop
 linux_title	GhalBol untuk Linux
 linux_lead	Berkas pengeluaran x86_64. Ekstrak arkib, kemudian jalankan ./install.sh (setiap pengguna, ke ~/.local) atau ./run.sh untuk mencuba di tempat.
+linux_download	Muat turun berkas Linux
 android_title	GhalBol untuk Android
 android_lead	Untuk telefon tanpa Google Play. Buka fail yang dimuat turun dan benarkan pemasangan jika Android bertanya. Kemas kini dari sini atau dari Google Play mengekalkan akaun dan sembang anda.
 mac_title	GhalBol untuk Mac
-linux_download	Muat turun berkas Linux
 invite_kicker	Jemputan
 invite_h1	Sertai di GhalBol
 invite_plain	Pasang tanpa menunjukkan jemputan ini kepada Google Play

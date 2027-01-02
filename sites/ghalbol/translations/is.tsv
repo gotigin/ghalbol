@@ -15,50 +15,76 @@ cancellation	Afpöntun
 about	Um okkur
 back_home	Til baka heim
 home_title	GhalBol — dulritað skilaboðaforrit
-hero_title	Engin landamæri milli tveggja manneskja.
-hero_lede	1:1 texti og tal-/myndsímtöl — ekkert símanúmer, lyklar og afrit á tækinu þínu.
-cta_see	Sjá skilaboðaforritið
-cta_play	Fáðu það á Play
+hero_title	Engin landamæri milli fólks.
+hero_lede	Skilaboð og símtöl sem aðeins þú og fólkið sem þú talar við getur opnað. Ekkert símanúmer, ekkert netfang.
+nav_how	Svona virkar það
+nav_see	Hvað við sjáum
+encryption	Dulkóðun
+get_app	Sækja GhalBol
+cta_how	Svona verndar það þig
+story_title	Fylgdu einum skilaboðum.
+story_lede	Þú skrifar: „Ferðin gekk vel.” Þetta gerist næst.
+story_msg	Ferðin gekk vel.
+step1_title	Tækið þitt læsir þeim.
+step1_body	Þau fara í kassa sem aðeins tæki hins aðilans getur opnað. Tækið þitt undirritar þau svo viðtakandinn viti að þau eru frá þér.
+step2_title	Við berum þau og getum ekki opnað þau.
+step2_body	Svona líta orðin þín út á þjóninum okkar. Við höfum engan lykil sem breytir þeim til baka.
+step3_title	Aðeins tæki viðtakandans opnar þau.
+step3_body	Það segir okkur að skilaboðin séu komin. Við eyðum kassanum strax.
+story_last	Sækir þau enginn? Þá eyðum við þeim eftir 30 daga.
+see_title	Hvað þjónninn okkar sér.
+see_lede	Við viljum heldur segja þér nákvæmlega hvað við sjáum en lofa að við sjáum ekkert.
+cant_title	Þetta sjáum við ekki
+cant_write	Það sem þú skrifar
+cant_photos	Myndirnar þínar og raddskilaboð
+cant_calls	Það sem þú segir og sýnir í símtali
+cant_key	Einkalykilinn þinn og lykilorðið
+do_title	Þetta sjáum við
+do_record	Hvaða lykill skrifar hvaða lykli, hvenær og hve stór skilaboðin eru. Við eyðum þessari færslu 30 dögum eftir að skilaboðin voru sótt eða runnu út.
+do_calls	Hvenær símtal fer í gegnum þjóninn okkar og hve lengi það varir. Í færslunni eru engir lyklar, nöfn eða vistföng.
+do_address	Netvistfangið þitt á meðan þú ert í sambandi, eins og allar vefsíður. Við höldum engan lista. Aðeins ef eitthvað bregst getur það setið eftir í villuskrá.
+see_more	Sjá allan listann
+calls_title	Símtöl fara beint til hins aðilans.
+calls_body	Tal og mynd við tengiliðina þína fara frá tæki til tækis þegar netin leyfa. Þegar þau gera það ekki ber þjónninn okkar símtalið áfram. Það helst læst, svo við getum hvorki hlustað né horft.
+calls_hide	Viltu ekki að hinn aðilinn sjái netvistfangið þitt? Kveiktu á „Fela vistfangið mitt”.
+own_title	Það sem er þitt er áfram þitt.
+own_lede	Taktu það með þér þegar þú vilt. Forritið útskýrir hvern kost og þú ákveður.
+own_contacts_title	Tengiliðirnir þínir
+own_contacts_body	Vistaðu þá í skrá: læsta með lykilorði eða opna svo þú getir lesið hana.
+own_account_title	Aðgangurinn þinn
+own_account_body	Hann er lykill sem verður til á þínu eigin tæki. Skoðaðu hann, vistaðu hann og opnaðu aðganginn á nýju tæki.
+own_chats_title	Spjöllin þín
+own_chats_body	Þau eru geymd læst á þínu eigin tæki, ekki á þjóninum okkar. Haltu læstu afriti ef þú vilt.
+check_title	Fyrir þau sem vilja sannreyna.
+check_lede	Þekktir byggingarkubbar og opinn frumkóði. Ekki taka bara orð okkar trúanleg.
+check_messages	Skilaboð
+check_link	Tenging milli tveggja tækja
+check_calls	Símtöl
+check_device	Á tækinu þínu
+check_promise	Hverju við lofum ekki
+check_promise_body	Ekkert utanaðkomandi fyrirtæki hefur enn rannsakað öryggi GhalBol. Við skrifum takmarkanirnar líka niður fyrir opnum tjöldum.
+check_read	Lestu hvernig það virkar
+check_source	Frumkóði á GitHub
+get_lede	Settu það upp, deildu boðinu sem tengli eða QR-mynd og talið saman.
+download	Sækja
+reach_title	Skrifaðu þeim sem býr til GhalBol.
+reach_body	Þú þarft ekki að segja hver þú ert. Ekkert símanúmer, ekkert netfang. Skilaboðin þín eru læst eins og öll önnur.
+reach_cta	Skrifaðu mér á GhalBol
 hero_alt	GhalBol: í rauntíma, einkamál, skilaboð og símtöl milli jafningja
-product_eyebrow	Vara
-product_title	Skilaboðaforritið GhalBol
-feat_e2e_title	Spjall enda á milli
-feat_e2e_body	Skilaboð eru innsigluð á tækinu þínu. Afhendingarpósthólfið heldur aðeins ógegnsæjum dulrituðum texta þar til viðtakandi staðfestir.
-feat_call_title	Tal- og myndsímtöl
-feat_call_body	Símtöl tengjast milli jafningja þegar hægt er, annars um létt samhæfingarbrú sem afkóðar aldrei miðla.
-feat_id_title	Auðkenni sem tækið á
-feat_id_body	Hver uppsetning býr til staðbundið dulritað auðkenni. Bjóddu með QR eða tengli — ekkert símanúmer og engin samfélagsinnskráning.
 cta_google_play	Google Play
 cta_linux_dl	Linux niðurhal
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android niðurhal
 cta_mac_dl	Mac niðurhal
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Boð
-invite_band_title	Skannaðu einu sinni. Tengstu þegar þú ert á netinu.
-invite_step1	Deildu tenglinum https://ghalbol.com/connect/… eða QR úr Boði í GhalBol.
-invite_step2	Þau opna hann í GhalBol (eða setja fyrst upp úr Play / Windows/Linux).
-invite_step3	Þegar bæði eru aðgengileg tengjast spjall og símtöl.
-plat_eyebrow	GhalBol · Vettvangar
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Settu upp GhalBol úr Play. Staðfest App Links opna boð beint í forritinu þegar hægt er.
-cta_open_play	Opna Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Afþjappaðu útgáfusafninu, svo ./install.sh (á hvern notanda) eða ./run.sh til að prófa á staðnum.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Nöfn
-names_title	Vörumerki, fyrirtæki, merki
-names_body	Gotigin er vörumerkið (Þar sem tækni mætir uppgötvun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er fyrirtækið. GhalBol er merkið fyrir samskiptavörur; þessi síða er ghalbol.com. Skilaboðaforritið er það sem kemur út í dag. Pakkanöfn og lénið haldast ghalbol — eitt orð.
 linux_eyebrow	Skjáborð
 linux_title	GhalBol fyrir Linux
 linux_lead	x86_64 framleiðslupakki. Afþjappaðu safninu og keyrðu ./install.sh (á hvern notanda, í ~/.local) eða ./run.sh til að prófa á staðnum.
+linux_download	Sækja Linux pakkann
 android_title	GhalBol fyrir Android
 android_lead	Fyrir síma án Google Play. Opnaðu skrána sem þú sóttir og leyfðu uppsetninguna ef Android spyr. Uppfærslur héðan eða frá Google Play halda reikningnum þínum og spjallinu.
 mac_title	GhalBol fyrir Mac
-linux_download	Sækja Linux pakkann
 invite_kicker	Boð
 invite_h1	Taktu þátt í GhalBol
 invite_plain	Setja upp án þess að sýna Google Play þetta boð

@@ -15,50 +15,76 @@ cancellation	Tihbo dan
 about	Kan chungchang
 back_home	In ah kir rawh
 home_title	GhalBol — thuchah thup
-hero_title	Mi pahnih inkarah ramri a awm lo.
-hero_lede	Thuziak leh aw/video call 1:1 — phone number awm lo, key leh transcript te i device-ah.
-cta_see	Thuchah en rawh
-cta_play	Play ah la rawh
+hero_title	Mihringte inkarah ramri a awm lo.
+hero_lede	Messages and calls that only you and the people you talk to can open. No phone number, no email address.
+nav_how	A thawh dan
+nav_see	Kan hmuh te
+encryption	Encryption
+get_app	GhalBol la rawh
+cta_how	A venhim dan che
+story_title	Message pakhat zui rawh.
+story_lede	“Ka thleng tawh.” tiin i ziak a. Chumi hnuah hetiang hi a thleng thin.
+story_msg	Ka thleng tawh.
+step1_title	I device-in a tala.
+step1_body	It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.
+step2_title	Kan phur a, kan hawng thei lo.
+step2_body	This is how your words look on our server. We have no key that turns them back.
+step3_title	Mi dang device chauhvin a hawng.
+step3_body	It tells us that the message has arrived. We erase the box at once.
+story_last	Tuman an la lo em? Ni 30 hnuah kan thai bo ang.
+see_title	Kan server-in a hmuh te.
+see_lede	We would rather tell you exactly what we see than promise that we see nothing.
+cant_title	Kan hmuh theih loh
+cant_write	I thu ziak
+cant_photos	I thlalak leh aw message-te
+cant_calls	Call-a i sawi leh i entir
+cant_key	I private key leh password
+do_title	Kan hmuh
+do_record	Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.
+do_calls	When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.
+do_address	Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.
+see_more	A list pum en rawh
+calls_title	Call chu mi dang hnenah a kal nghal.
+calls_body	Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.
+calls_hide	You don’t want the other person to see your internet address? Switch on “Hide my address”.
+own_title	I ta chu i ta a ni reng.
+own_lede	Take it with you whenever you like. The app explains each choice, and you decide.
+own_contacts_title	I contact-te
+own_contacts_body	Save them in a file: locked with a password, or open, so that you can read it yourself.
+own_account_title	I account
+own_account_body	It is a key, made on your own device. See it, save it, and open your account on a new device.
+own_chats_title	I chat-te
+own_chats_body	They are stored locked on your own device, not on our server. Keep a locked copy if you want one.
+check_title	Enfiah duh tan.
+check_lede	Well-known building blocks, and open source code. Don’t take our word for it.
+check_messages	Message-te
+check_link	Device pahnih inkara inzawmna
+check_calls	Call-te
+check_device	I device-ah
+check_promise	Kan tiam loh
+check_promise_body	No outside company has examined GhalBol’s security yet. We write the limits down too, openly.
+check_read	A thawh dan chhiar rawh
+check_source	GitHub-a source code
+get_lede	Install it, share your invitation as a link or QR picture, and talk.
+download	Download
+reach_title	GhalBol siamtu hnenah ziak rawh.
+reach_body	You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other.
+reach_cta	GhalBol-ah min ziak rawh
 hero_alt	GhalBol: hun tak tak ah, thup, device atanga device thuchah leh call
-product_eyebrow	Thil siam
-product_title	GhalBol thuchah
-feat_e2e_title	Chat a tawp atanga a tawp
-feat_e2e_body	Thuchah te i device-ah a seal a. Thawn bawm chuan a dawn tu a finfiah hma a thuziak thup a vawng.
-feat_call_title	Aw leh video call
-feat_call_body	Call te a theih hunah device atanga device an inhawng, a ni loh chuan media a decrypt ngai lo coordination bridge tlem zawk hmangin.
-feat_id_title	Device ta identity
-feat_id_body	Install tin a local cryptographic identity a siam. QR emaw link hmangin sawm rawh — phone number awm lo, social login awm lo.
 cta_google_play	Google Play
 cta_linux_dl	Linux la rawh
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android la rawh
 cta_mac_dl	Mac la rawh
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Sawmna te
-invite_band_title	Vawi khat scan rawh. Online i nih hunah inhawng rawh.
-invite_step1	https://ghalbol.com/connect/… link emaw QR chu GhalBol Invite atangin sem rawh.
-invite_step2	An GhalBol-ah an hawng (emaw Play / Windows/Linux atangin an install hmasa).
-invite_step3	An pahnih an thlen theih hunah chat leh call an inhawng.
-plat_eyebrow	GhalBol · Platform te
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	GhalBol chu Play atangin install rawh. App Links finfiah te chuan invite te a theih hunah app-ah an hawng nghal.
-cta_open_play	Play Store hawng rawh
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Release archive chu chhuah rawh, chuan ./install.sh (user tin tan) emaw ./run.sh hmunah hman turin.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Hming te
-names_title	Thil neih, company, mar
-names_body	Gotigin chu thil neih a ni (Technology leh hmuhchhuah inhmuhna). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED chu company a ni. GhalBol chu thuchah thil siam mar a ni; he site hi ghalbol.com a ni. Thuchah chu vawiin a chhuak a ni. Package hming leh domain te ghalbol an la ni — thu pakhat.
 linux_eyebrow	Computer bung
 linux_title	Linux tan GhalBol
 linux_lead	x86_64 production bundle. Archive chu chhuah la, ./install.sh (user tin tan, ~/.local-ah) emaw ./run.sh hmunah hman turin.
+linux_download	Linux bundle download rawh
 android_title	Android tan GhalBol
 android_lead	Google Play nei lo phone-te tan. File download kha hawng la, Android-in a zawh chuan install phal rawh. Hetah hian emaw Google Play atangin emaw update la, i account leh chat-te an awm reng ang.
 mac_title	Mac tan GhalBol
-linux_download	Linux bundle download rawh
 invite_kicker	Sawmna
 invite_h1	GhalBol-ah tel rawh
 invite_plain	He sawmna hi Google Play hmuhtir lovin install rawh

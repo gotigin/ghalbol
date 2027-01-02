@@ -15,50 +15,76 @@ cancellation	Kanċellazzjoni
 about	Dwarna
 back_home	Lura għall-bidu
 home_title	GhalBol — messaġġier ikkriptat
-hero_title	L-ebda fruntiera bejn żewġ persuni.
-hero_lede	Test 1:1 u sejħiet vuċi/vidjo — mingħajr numru tat-telefon, ċwievet u traskrizzjonijiet fuq it-tagħmir tiegħek.
-cta_see	Ara l-messaġġier
-cta_play	Ħudu fuq Play
+hero_title	M’hemmx fruntiera bejn in-nies.
+hero_lede	Messaġġi u sejħiet li int u n-nies li titkellem magħhom biss tistgħu tiftħu. L-ebda numru tat-telefon, l-ebda indirizz elettroniku.
+nav_how	Kif jaħdem
+nav_see	X’naraw
+encryption	Kriptaġġ
+get_app	Ikseb GhalBol
+cta_how	Kif jipproteġik
+story_title	Segwi messaġġ wieħed.
+story_lede	Tikteb: “Wasalt.” Dan jiġri wara.
+story_msg	Wasalt.
+step1_title	It-tagħmir tiegħek jissakkru.
+step1_body	Jidħol f’kaxxa li t-tagħmir tal-persuna l-oħra biss jista’ jiftaħ. It-tagħmir tiegħek jiffirmah, biex tkun taf li ġej mingħandek.
+step2_title	Aħna nġorruh, u ma nistgħux niftħuh.
+step2_body	Hekk jidher kliemek fuq is-server tagħna. M’għandniex ċavetta li treġġgħu lura.
+step3_title	It-tagħmir tagħha biss jiftħu.
+step3_body	Jgħidilna li l-messaġġ wasal. Aħna nħassru l-kaxxa minnufih.
+story_last	Ħadd ma jiġbru? Mela nħassruh wara 30 jum.
+see_title	X’jara s-server tagħna.
+see_lede	Nippreferu ngħidulek eżattament x’naraw milli nwegħdu li ma naraw xejn.
+cant_title	Ma nistgħux naraw
+cant_write	X’tikteb
+cant_photos	Ir-ritratti u l-messaġġi vokali tiegħek
+cant_calls	X’tgħid u turi f’sejħa
+cant_key	Iċ-ċavetta privata u l-password tiegħek
+do_title	Naraw
+do_record	Liema ċavetta tikteb lil liema ċavetta, meta, u kemm hu kbir il-messaġġ. Inħassru din in-nota 30 jum wara li l-messaġġ jinġabar jew jiskadi.
+do_calls	Meta sejħa tgħaddi mis-server tagħna, u kemm iddum. F’din in-nota m’hemmx ċwievet, ismijiet jew indirizzi.
+do_address	L-indirizz tal-internet tiegħek waqt li tkun imqabbad, bħal kull sit web. Ma nżommux lista. Biss meta xi ħaġa tfalli jista’ jibqa’ f’reġistru tal-iżbalji.
+see_more	Ara l-lista kollha
+calls_title	Is-sejħiet imorru direttament għand il-persuna l-oħra.
+calls_body	Il-vuċi u l-vidjo mal-kuntatti tiegħek imorru minn tagħmir għal tagħmir kull meta n-networks jippermettu. Meta le, is-server tagħna jgħaddi s-sejħa. Tibqa’ msakkra, u għalhekk ma nistgħux nisimgħu jew naraw.
+calls_hide	Ma tridx li l-persuna l-oħra tara l-indirizz tal-internet tiegħek? Ixgħel “Aħbi l-indirizz tiegħi”.
+own_title	Dak li hu tiegħek jibqa’ tiegħek.
+own_lede	Ħudu miegħek meta trid. L-app tispjega kull għażla, u int tiddeċiedi.
+own_contacts_title	Il-kuntatti tiegħek
+own_contacts_body	Issejvjahom f’fajl: imsakkar b’password, jew miftuħ biex tkun tista’ taqrah int stess.
+own_account_title	Il-kont tiegħek
+own_account_body	Huwa ċavetta magħmula fuq it-tagħmir tiegħek stess. Araha, issejvjaha, u iftaħ il-kont tiegħek fuq tagħmir ġdid.
+own_chats_title	Iċ-chats tiegħek
+own_chats_body	Jinħażnu msakkra fuq it-tagħmir tiegħek stess, mhux fuq is-server tagħna. Żomm kopja msakkra jekk trid.
+check_title	Għal min irid jiċċekkja.
+check_lede	Komponenti magħrufa sew u kodiċi tas-sors miftuħ. Tafdax biss fi kliemna.
+check_messages	Messaġġi
+check_link	Konnessjoni bejn żewġ tagħmiriet
+check_calls	Sejħiet
+check_device	Fuq it-tagħmir tiegħek
+check_promise	X’ma nwegħdux
+check_promise_body	L-ebda kumpanija esterna għadha ma eżaminat is-sigurtà ta’ GhalBol. Niktbu l-limiti wkoll, bil-miftuħ.
+check_read	Aqra kif jaħdem
+check_source	Kodiċi tas-sors fuq GitHub
+get_lede	Installah, aqsam l-istedina tiegħek bħala link jew stampa QR, u tkellem.
+download	Niżżel
+reach_title	Ikteb lill-persuna li tagħmel GhalBol.
+reach_body	M’għandekx bżonn tgħid min int. L-ebda numru tat-telefon, l-ebda indirizz elettroniku. Il-messaġġ tiegħek huwa msakkar, bħal kull ieħor.
+reach_cta	Iktibli fuq GhalBol
 hero_alt	GhalBol: fil-ħin reali, privat, messaġġi u sejħiet minn tagħmir għal tagħmir
-product_eyebrow	Prodott
-product_title	Messaġġier GhalBol
-feat_e2e_title	Chat minn tarf sa tarf
-feat_e2e_body	Il-messaġġi jiġu ssiġillati fuq it-tagħmir tiegħek. Il-kaxxa tal-kunsinna żżomm biss test ċifrat opak sakemm ir-riċevitur jikkonferma.
-feat_call_title	Sejħiet tal-vuċi u l-vidjo
-feat_call_body	Is-sejħiet jikkonnettjaw minn tagħmir għal tagħmir meta jkun possibbli, inkella permezz ta' pont ħafif ta' koordinazzjoni li qatt ma jiddeċifra l-midja.
-feat_id_title	Identità tal-apparat
-feat_id_body	Kull installazzjoni toħloq identità kriptografika lokali. Stieden b'QR jew ħolqa — mingħajr numru tat-telefon u mingħajr dħul soċjali.
 cta_google_play	Google Play
 cta_linux_dl	Tniżżil ta' Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Tniżżil ta' Android
 cta_mac_dl	Tniżżil ta' Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Stediniet
-invite_band_title	Skennja darba. Ikkonnettja meta tkun online.
-invite_step1	Aqsam il-ħolqa https://ghalbol.com/connect/… jew il-QR minn Stedina f'GhalBol.
-invite_step2	Jiftħuha f'GhalBol (jew jinstallaw l-ewwel minn Play / Windows/Linux).
-invite_step3	Meta t-tnejn ikunu jistgħu jintlaħqu, iċ-chat u s-sejħiet jikkonnettjaw.
-plat_eyebrow	GhalBol · Pjattaformi
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Installa GhalBol minn Play. App Links ivverifikati jiftħu l-istediniet dritt fl-app meta jkun possibbli.
-cta_open_play	Iftaħ Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Oħroġ l-arkivju tar-rilaxx, imbagħad ./install.sh (għal kull utent) jew ./run.sh biex tipprovaha fil-post.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Ismijiet
-names_title	Marka, kumpanija, ditta
-names_body	Gotigin hija l-marka (Fejn it-teknoloġija tiltaqa' mal-iskoperta). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED hija l-kumpanija. GhalBol hija l-marka għall-prodotti tal-komunikazzjoni; dan is-sit huwa ghalbol.com. Il-messaġġier huwa dak li joħroġ illum. L-ismijiet tal-pakketti u d-dominju jibqgħu ghalbol — kelma waħda.
 linux_eyebrow	Skrivanija
 linux_title	GhalBol għal Linux
 linux_lead	Pakkett ta' produzzjoni x86_64. Oħroġ l-arkivju u mexxi ./install.sh (għal kull utent, f'~/.local) jew ./run.sh biex tipprovaha fil-post.
+linux_download	Niżżel il-pakkett Linux
 android_title	GhalBol għal Android
 android_lead	Għal telefowns mingħajr Google Play. Iftaħ il-fajl imniżżel u ħalli l-installazzjoni jekk jitlob Android. L-aġġornamenti minn hawn jew minn Google Play iżommu l-kont u ċ-chats tiegħek.
 mac_title	GhalBol għal Mac
-linux_download	Niżżel il-pakkett Linux
 invite_kicker	Stedina
 invite_h1	Ingħaqad ma' GhalBol
 invite_plain	Installa mingħajr ma turi din l-istedina lil Google Play

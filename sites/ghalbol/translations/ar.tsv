@@ -15,50 +15,76 @@ cancellation	الإلغاء
 about	حول
 back_home	العودة إلى الرئيسية
 home_title	GhalBol — مراسل مشفّر
-hero_title	لا حدود بين شخصين.
-hero_lede	نص 1:1 ومكالمات صوت وفيديو — بلا رقم هاتف؛ المفاتيح والنصوص على جهازك.
-cta_see	شاهد المراسل
-cta_play	احصل عليه من Play
+hero_title	لا حدود بين الناس.
+hero_lede	رسائل ومكالمات لا يستطيع فتحها إلا أنت ومن تتحدث معهم. بلا رقم هاتف وبلا بريد إلكتروني.
+nav_how	كيف يعمل
+nav_see	ماذا نرى
+encryption	التشفير
+get_app	احصل على GhalBol
+cta_how	كيف يحميك
+story_title	تابع رسالة واحدة.
+story_lede	تكتب: «لقد وصلت.» وهذا ما يحدث بعد ذلك.
+story_msg	لقد وصلت.
+step1_title	جهازك يقفلها.
+step1_body	توضع في صندوق لا يفتحه إلا جهاز الشخص الآخر. ويوقّعها جهازك ليعرف أنها منك.
+step2_title	نحن ننقلها ولا نستطيع فتحها.
+step2_body	هكذا تبدو كلماتك على خادمنا. ليس لدينا مفتاح يعيدها كما كانت.
+step3_title	جهازه وحده يفتحها.
+step3_body	يخبرنا جهازه أن الرسالة وصلت. فنمحو الصندوق فورًا.
+story_last	لم يستلمها أحد؟ نمحوها إذن بعد 30 يومًا.
+see_title	ماذا يرى خادمنا.
+see_lede	نفضّل أن نقول لك بالضبط ما نراه على أن نعدك بأننا لا نرى شيئًا.
+cant_title	لا نستطيع أن نرى
+cant_write	ما تكتبه
+cant_photos	صورك ورسائلك الصوتية
+cant_calls	ما تقوله وتعرضه في المكالمة
+cant_key	مفتاحك الخاص وكلمة مرورك
+do_title	نحن نرى
+do_record	أي مفتاح يكتب إلى أي مفتاح، ومتى، وحجم الرسالة. نمحو هذه الملاحظة بعد 30 يومًا من استلام الرسالة أو انتهاء مدتها.
+do_calls	متى تمر مكالمة عبر خادمنا وكم تستغرق. لا تحتوي هذه الملاحظة على مفاتيح أو أسماء أو عناوين.
+do_address	عنوانك على الإنترنت أثناء اتصالك، كما يفعل كل موقع. لا نحتفظ بأي قائمة. فقط عند حدوث خلل قد يبقى في سجل الأخطاء.
+see_more	شاهد القائمة كاملة
+calls_title	المكالمات تذهب مباشرة إلى الشخص الآخر.
+calls_body	ينتقل الصوت والفيديو مع جهات اتصالك من جهاز إلى جهاز كلما سمحت الشبكات بذلك. وعندما لا تسمح، يمرر خادمنا المكالمة. وتبقى مقفلة، فلا نستطيع الاستماع أو المشاهدة.
+calls_hide	لا تريد أن يرى الشخص الآخر عنوانك على الإنترنت؟ فعّل «إخفاء عنواني».
+own_title	ما هو لك يبقى لك.
+own_lede	خذه معك متى شئت. يشرح التطبيق كل خيار، والقرار لك.
+own_contacts_title	جهات اتصالك
+own_contacts_body	احفظها في ملف: مقفل بكلمة مرور، أو مفتوح لتقرأه بنفسك.
+own_account_title	حسابك
+own_account_body	إنه مفتاح أُنشئ على جهازك أنت. اعرضه واحفظه وافتح حسابك على جهاز جديد.
+own_chats_title	محادثاتك
+own_chats_body	تُحفظ مقفلة على جهازك أنت، لا على خادمنا. احتفظ بنسخة مقفلة إن أردت.
+check_title	لمن يريد أن يتحقق.
+check_lede	مكوّنات معروفة جيدًا وشيفرة مصدرية مفتوحة. لا تكتفِ بكلامنا.
+check_messages	الرسائل
+check_link	الاتصال بين جهازين
+check_calls	المكالمات
+check_device	على جهازك
+check_promise	ما لا نعد به
+check_promise_body	لم تفحص أي شركة خارجية أمان GhalBol حتى الآن. ونكتب حدوده أيضًا بصراحة.
+check_read	اقرأ كيف يعمل
+check_source	الشيفرة المصدرية على GitHub
+get_lede	ثبّته، وشارك دعوتك كرابط أو صورة QR، وتحدّث.
+download	تنزيل
+reach_title	اكتب إلى الشخص الذي يصنع GhalBol.
+reach_body	لست مضطرًا لأن تقول من أنت. بلا رقم هاتف وبلا بريد إلكتروني. رسالتك مقفلة ككل رسالة أخرى.
+reach_cta	اكتب لي على GhalBol
 hero_alt	GhalBol: آنية، خاصة، رسائل ومكالمات مباشرة بين الأجهزة
-product_eyebrow	المنتج
-product_title	مراسل GhalBol
-feat_e2e_title	دردشة من طرف إلى طرف
-feat_e2e_body	تُختم الرسائل على جهازك. صندوق التسليم لا يحتفظ إلا بنص مشفّر مبهم إلى أن يؤكده المستلم.
-feat_call_title	مكالمات صوت وفيديو
-feat_call_body	تتصل المكالمات مباشرة حين يمكن ذلك، وإلا عبر جسر تنسيق خفيف لا يفك تشفير الوسائط أبدًا.
-feat_id_title	هوية يملكها الجهاز
-feat_id_body	كل تثبيت ينشئ هوية تشفير محلية. الدعوة بـQR أو برابط — بلا رقم هاتف وبلا دخول عبر شبكة اجتماعية.
 cta_google_play	Google Play
 cta_linux_dl	تنزيل Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	تنزيل Android
 cta_mac_dl	تنزيل Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · دعوات
-invite_band_title	مسحة واحدة. اتصال حين تكون متصلاً.
-invite_step1	شارك رابطك https://ghalbol.com/connect/… أو QR من «دعوة» في GhalBol.
-invite_step2	يفتحه الطرف الآخر في GhalBol (أو يثبّت أولاً من Play أو Windows/Linux).
-invite_step3	حين يصل الطرفان، تتصل الدردشة والمكالمات.
-plat_eyebrow	GhalBol · المنصات
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	ثبّت GhalBol من Play. تفتح App Links المتحققة الدعوات مباشرة في التطبيق حين يمكن ذلك.
-cta_open_play	افتح Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	فك أرشيف الإصدار، ثم ./install.sh (لكل مستخدم) أو ./run.sh للتجربة في المكان.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	الأسماء
-names_title	علامة تجارية، شركة، علامة
-names_body	Gotigin هي العلامة التجارية (حيث تلتقي التقنية بالاكتشاف). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED هي الشركة. GhalBol علامة منتجات الاتصال؛ هذا الموقع هو ghalbol.com. المراسل هو ما يصدر اليوم. تبقى أسماء الحزم والنطاق ghalbol — كلمة واحدة.
 linux_eyebrow	سطح المكتب
 linux_title	GhalBol لـLinux
 linux_lead	حزمة إنتاج x86_64. فك الأرشيف، ثم شغّل ./install.sh (لكل مستخدم في ~/.local) أو ./run.sh للتجربة في المكان.
+linux_download	نزّل حزمة Linux
 android_title	GhalBol لـAndroid
 android_lead	للهواتف التي ليس فيها Google Play. افتح الملف بعد تنزيله واسمح بالتثبيت إذا سألك Android. التحديثات من هنا أو من Google Play تُبقي حسابك ومحادثاتك.
 mac_title	GhalBol لـMac
-linux_download	نزّل حزمة Linux
 invite_kicker	دعوة
 invite_h1	انضم على GhalBol
 invite_plain	التثبيت دون إظهار هذه الدعوة لـ Google Play

@@ -15,50 +15,76 @@ cancellation	لغو
 about	درباره
 back_home	بازگشت به خانه
 home_title	GhalBol — پیام‌رسان رمزشده
-hero_title	هیچ مرزی میان دو نفر نیست.
-hero_lede	متن ۱:۱ و تماس صوتی/تصویری — بدون شمارهٔ تلفن؛ کلیدها و رونوشت‌ها روی دستگاه شما.
-cta_see	پیام‌رسان را ببینید
-cta_play	از Play بگیرید
+hero_title	هیچ مرزی میان آدم‌ها نیست.
+hero_lede	پیام‌ها و تماس‌هایی که فقط شما و کسانی که با آن‌ها حرف می‌زنید می‌توانید باز کنید. بدون شماره تلفن، بدون نشانی ایمیل.
+nav_how	چگونه کار می‌کند
+nav_see	چه می‌بینیم
+encryption	رمزنگاری
+get_app	دریافت GhalBol
+cta_how	چگونه از شما محافظت می‌کند
+story_title	یک پیام را دنبال کنید.
+story_lede	می‌نویسید: «رسیدم.» بعد این اتفاق می‌افتد.
+story_msg	رسیدم.
+step1_title	دستگاه شما آن را قفل می‌کند.
+step1_body	پیام در جعبه‌ای می‌رود که فقط دستگاه طرف مقابل می‌تواند باز کند. دستگاه شما آن را امضا می‌کند تا او بداند از شماست.
+step2_title	ما آن را می‌رسانیم و نمی‌توانیم بازش کنیم.
+step2_body	واژه‌های شما روی سرور ما این شکلی است. ما کلیدی نداریم که آن‌ها را برگرداند.
+step3_title	فقط دستگاه او آن را باز می‌کند.
+step3_body	دستگاهش به ما خبر می‌دهد که پیام رسیده است. ما جعبه را فوراً پاک می‌کنیم.
+story_last	کسی آن را برنمی‌دارد؟ پس از 30 روز پاکش می‌کنیم.
+see_title	سرور ما چه می‌بیند.
+see_lede	ترجیح می‌دهیم دقیقاً بگوییم چه می‌بینیم تا اینکه قول بدهیم چیزی نمی‌بینیم.
+cant_title	نمی‌توانیم ببینیم
+cant_write	آنچه می‌نویسید
+cant_photos	عکس‌ها و پیام‌های صوتی شما
+cant_calls	آنچه در تماس می‌گویید و نشان می‌دهید
+cant_key	کلید خصوصی و گذرواژهٔ شما
+do_title	می‌بینیم
+do_record	کدام کلید به کدام کلید می‌نویسد، چه وقت، و پیام چقدر بزرگ است. 30 روز پس از دریافت پیام یا پایان مهلت آن، این یادداشت را پاک می‌کنیم.
+do_calls	چه وقت تماسی از سرور ما می‌گذرد و چقدر طول می‌کشد. در این یادداشت کلید، نام یا نشانی نیست.
+do_address	نشانی اینترنتی شما تا وقتی وصل هستید، مانند هر وب‌سایتی. ما فهرستی نگه نمی‌داریم. فقط اگر چیزی ناموفق شود ممکن است در گزارش خطا بماند.
+see_more	دیدن فهرست کامل
+calls_title	تماس‌ها مستقیم به طرف مقابل می‌روند.
+calls_body	صدا و تصویر با مخاطبان شما، هر وقت شبکه‌ها اجازه دهند، از دستگاه به دستگاه می‌رود. وقتی اجازه ندهند، سرور ما تماس را منتقل می‌کند. تماس قفل می‌ماند، پس نمی‌توانیم بشنویم یا ببینیم.
+calls_hide	نمی‌خواهید طرف مقابل نشانی اینترنتی شما را ببیند؟ «پنهان کردن نشانی من» را روشن کنید.
+own_title	آنچه مال شماست، مال شما می‌ماند.
+own_lede	هر وقت خواستید آن را با خود ببرید. برنامه هر گزینه را توضیح می‌دهد و تصمیم با شماست.
+own_contacts_title	مخاطبان شما
+own_contacts_body	آن‌ها را در فایلی ذخیره کنید: قفل‌شده با گذرواژه، یا باز تا خودتان بتوانید بخوانید.
+own_account_title	حساب شما
+own_account_body	کلیدی است که روی دستگاه خودتان ساخته شده. آن را ببینید، ذخیره کنید و حسابتان را روی دستگاهی تازه باز کنید.
+own_chats_title	گفتگوهای شما
+own_chats_body	قفل‌شده روی دستگاه خودتان می‌مانند، نه روی سرور ما. اگر خواستید یک نسخهٔ قفل‌شده نگه دارید.
+check_title	برای کسانی که می‌خواهند بررسی کنند.
+check_lede	اجزای شناخته‌شده و کد منبع باز. فقط به حرف ما اکتفا نکنید.
+check_messages	پیام‌ها
+check_link	اتصال میان دو دستگاه
+check_calls	تماس‌ها
+check_device	روی دستگاه شما
+check_promise	آنچه قول نمی‌دهیم
+check_promise_body	هنوز هیچ شرکت بیرونی امنیت GhalBol را بررسی نکرده است. محدودیت‌ها را هم آشکارا می‌نویسیم.
+check_read	بخوانید چگونه کار می‌کند
+check_source	کد منبع در GitHub
+get_lede	نصبش کنید، دعوت‌نامه را به شکل پیوند یا تصویر QR بفرستید و حرف بزنید.
+download	دانلود
+reach_title	به کسی که GhalBol را می‌سازد بنویسید.
+reach_body	لازم نیست بگویید چه کسی هستید. بدون شماره تلفن، بدون نشانی ایمیل. پیام شما مانند هر پیام دیگری قفل است.
+reach_cta	در GhalBol به من بنویسید
 hero_alt	GhalBol: بی‌درنگ، خصوصی، پیام و تماس مستقیم میان دستگاه‌ها
-product_eyebrow	محصول
-product_title	پیام‌رسان GhalBol
-feat_e2e_title	گفت‌وگو از سر تا سر
-feat_e2e_body	پیام‌ها روی دستگاه شما مُهر می‌شوند. صندوق تحویل تا وقتی گیرنده تأیید کند فقط متن رمزِ مات نگه می‌دارد.
-feat_call_title	تماس صوتی و تصویری
-feat_call_body	تماس‌ها هرگاه ممکن باشد مستقیم وصل می‌شوند، وگرنه از پل هماهنگی سبکی که هرگز رسانه را رمزگشایی نمی‌کند.
-feat_id_title	هویتِ خودِ دستگاه
-feat_id_body	هر نصب یک هویت رمزنگاری محلی می‌سازد. دعوت با QR یا پیوند — بدون شمارهٔ تلفن یا ورود اجتماعی.
 cta_google_play	Google Play
 cta_linux_dl	بارگیری Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	بارگیری Android
 cta_mac_dl	بارگیری Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · دعوت‌ها
-invite_band_title	یک بار اسکن. وصل شدن وقتی آنلاین هستید.
-invite_step1	پیوند https://ghalbol.com/connect/… یا QR را از دعوت در GhalBol هم‌رسانی کنید.
-invite_step2	طرف دیگر آن را در GhalBol باز می‌کند (یا نخست از Play یا Windows/Linux نصب می‌کند).
-invite_step3	وقتی هر دو در دسترس باشند، گفت‌وگو و تماس وصل می‌شوند.
-plat_eyebrow	GhalBol · سکّوها
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	GhalBol را از Play نصب کنید. App Links تأییدشده در صورت امکان دعوت‌ها را مستقیم در اپ باز می‌کنند.
-cta_open_play	Play Store را باز کنید
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	بایگانی انتشار را باز کنید، سپس ./install.sh (برای هر کاربر) یا ./run.sh برای آزمایش در جا.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	نام‌ها
-names_title	علامت تجاری، شرکت، نشان
-names_body	Gotigin علامت تجاری است (جایی که فناوری به کشف می‌رسد). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED شرکت است. GhalBol نشان محصولات ارتباط است؛ این سایت ghalbol.com است. پیام‌رسان همان است که امروز منتشر می‌شود. نام بسته‌ها و دامنه ghalbol می‌مانند — یک واژه.
 linux_eyebrow	دسکتاپ
 linux_title	GhalBol برای Linux
 linux_lead	بستهٔ تولید x86_64. بایگانی را باز کنید، سپس ./install.sh را اجرا کنید (برای هر کاربر، در ~/.local) یا ./run.sh برای آزمایش در جا.
+linux_download	بارگیری بستهٔ Linux
 android_title	GhalBol برای Android
 android_lead	برای گوشی‌های بدون Google Play. فایل دانلودشده را باز کنید و اگر Android پرسید، اجازهٔ نصب بدهید. با به‌روزرسانی از اینجا یا از Google Play، حساب و گفتگوهایتان می‌مانند.
 mac_title	GhalBol برای Mac
-linux_download	بارگیری بستهٔ Linux
 invite_kicker	دعوت
 invite_h1	در GhalBol بپیوندید
 invite_plain	نصب بدون نشان دادن این دعوت به Google Play

@@ -48,7 +48,8 @@ fn show(pk: &str, title: &str, body: &str) {
     imp::show(pk, title, body);
 }
 
-/// The app was locked or handed to somebody else: notices on the screen no longer offer to answer.
+/// The app was locked or handed to somebody else, or an account was blocked: notices on the screen no longer offer
+/// to answer.
 /// What is typed there would be refused, but look as if it had gone.
 pub(crate) fn take_replies() {
     let _one = SHOWING.lock().unwrap_or_else(|e| e.into_inner());
@@ -66,7 +67,8 @@ fn contact_of(pk: &str) -> Option<crate::contacts_v1::SavedContact> {
 pub(crate) fn may_reply(pk: &str) -> bool {
     !crate::host::app_locked()
         && !crate::host::names_only_one()
-        && contact_of(pk).is_some_and(|c| c.is_known && !c.is_blocked)
+        && contact_of(pk).is_some_and(|c| c.is_known)
+        && crate::dm_event_handler::active_app_namespace().is_some_and(|ns| !crate::contacts_v1::is_blocked(&ns, pk))
 }
 
 /// The person typed `text` into the notice of the chat with `pk`.

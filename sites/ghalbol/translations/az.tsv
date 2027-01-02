@@ -15,50 +15,76 @@ cancellation	Ləğvetmə
 about	Haqqımızda
 back_home	Ana səhifəyə qayıt
 home_title	GhalBol — şifrələnmiş mesencer
-hero_title	İki insan arasında sərhəd yoxdur.
-hero_lede	1:1 mətn və səs/video zəngləri — telefon nömrəsi yoxdur, açarlar və transkriptlər cihazınızdadır.
-cta_see	Mesencerə baxın
-cta_play	Play üzərindən əldə edin
+hero_title	İnsanlar arasında sərhəd yoxdur.
+hero_lede	Yalnız sizin və danışdığınız insanların aça bildiyi mesajlar və zənglər. Telefon nömrəsi yoxdur, e-poçt ünvanı yoxdur.
+nav_how	Necə işləyir
+nav_see	Nə görürük
+encryption	Şifrələmə
+get_app	GhalBol əldə edin
+cta_how	Sizi necə qoruyur
+story_title	Bir mesajı izləyin.
+story_lede	Siz yazırsınız: “Mən çatdım.” Sonra bunlar baş verir.
+story_msg	Mən çatdım.
+step1_title	Cihazınız onu kilidləyir.
+step1_body	O, yalnız digər şəxsin cihazının aça biləcəyi qutuya düşür. Cihazınız onu imzalayır ki, sizdən gəldiyi bilinsin.
+step2_title	Biz onu daşıyırıq və aça bilmirik.
+step2_body	Sözləriniz serverimizdə belə görünür. Onları geri çevirən açarımız yoxdur.
+step3_title	Onu yalnız həmin şəxsin cihazı açır.
+step3_body	O bizə mesajın çatdığını bildirir. Qutunu dərhal silirik.
+story_last	Heç kim götürmür? Onda 30 gündən sonra silirik.
+see_title	Serverimiz nə görür.
+see_lede	Heç nə görmədiyimizə söz verməkdənsə, dəqiq nə gördüyümüzü deməyi üstün tuturuq.
+cant_title	Görə bilmirik
+cant_write	Nə yazdığınızı
+cant_photos	Şəkillərinizi və səsli mesajlarınızı
+cant_calls	Zəngdə nə dediyinizi və göstərdiyinizi
+cant_key	Şəxsi açarınızı və parolunuzu
+do_title	Görürük
+do_record	Hansı açarın hansı açara, nə vaxt yazdığını və mesajın ölçüsünü. Bu qeydi mesaj götürüldükdən və ya vaxtı bitdikdən 30 gün sonra silirik.
+do_calls	Zəngin nə vaxt serverimizdən keçdiyini və nə qədər çəkdiyini. Bu qeyddə açar, ad və ya ünvan yoxdur.
+do_address	Qoşulu olduğunuz müddətdə internet ünvanınızı, hər veb-sayt kimi. Siyahı aparmırıq. Yalnız nəsə alınmayanda o, xəta jurnalında qala bilər.
+see_more	Bütün siyahıya baxın
+calls_title	Zənglər birbaşa digər şəxsə gedir.
+calls_body	Kontaktlarınızla səs və video, şəbəkələr icazə verdikcə, cihazdan cihaza gedir. İcazə vermədikdə zəngi serverimiz ötürür. O, kilidli qalır, ona görə dinləyə və ya baxa bilmirik.
+calls_hide	Digər şəxsin internet ünvanınızı görməsini istəmirsiniz? “Ünvanımı gizlət” seçimini açın.
+own_title	Sizin olan sizin qalır.
+own_lede	İstədiyiniz vaxt özünüzlə aparın. Tətbiq hər seçimi izah edir, qərarı siz verirsiniz.
+own_contacts_title	Kontaktlarınız
+own_contacts_body	Onları fayla saxlayın: parolla kilidli və ya özünüz oxuya biləsiniz deyə açıq.
+own_account_title	Hesabınız
+own_account_body	Bu, öz cihazınızda yaradılmış açardır. Ona baxın, saxlayın və hesabınızı yeni cihazda açın.
+own_chats_title	Söhbətləriniz
+own_chats_body	Onlar serverimizdə deyil, öz cihazınızda kilidli saxlanılır. İstəsəniz, kilidli bir nüsxə saxlayın.
+check_title	Yoxlamaq istəyənlər üçün.
+check_lede	Yaxşı tanınan hissələr və açıq mənbə kodu. Yalnız sözümüzə inanmayın.
+check_messages	Mesajlar
+check_link	İki cihaz arasında bağlantı
+check_calls	Zənglər
+check_device	Cihazınızda
+check_promise	Nəyə söz vermirik
+check_promise_body	Hələ heç bir kənar şirkət GhalBol-un təhlükəsizliyini yoxlamayıb. Məhdudiyyətləri də açıq yazırıq.
+check_read	Necə işlədiyini oxuyun
+check_source	GitHub-da mənbə kodu
+get_lede	Quraşdırın, dəvətinizi keçid və ya QR şəkil kimi göndərin və danışın.
+download	Endir
+reach_title	GhalBol-u yaradan şəxsə yazın.
+reach_body	Kim olduğunuzu demək lazım deyil. Telefon nömrəsi yoxdur, e-poçt ünvanı yoxdur. Mesajınız hər biri kimi kilidlidir.
+reach_cta	Mənə GhalBol-da yazın
 hero_alt	GhalBol: real vaxtda, özəl, cihazdan cihaza mesaj və zənglər
-product_eyebrow	Məhsul
-product_title	GhalBol mesenceri
-feat_e2e_title	Ucdan uca söhbət
-feat_e2e_body	Mesajlar cihazınızda möhürlənir. Çatdırılma qutusu alıcı təsdiqləyənədək yalnız qeyri-şəffaf şifrəli mətn saxlayır.
-feat_call_title	Səs və video zənglər
-feat_call_body	Zənglər mümkün olanda birbaşa bağlanır, əks halda medianı heç vaxt deşifrə etməyən yüngül koordinasiya körpüsü ilə.
-feat_id_title	Cihaza məxsus kimlik
-feat_id_body	Hər quraşdırma yerli kriptoqrafik kimlik yaradır. QR və ya keçidlə dəvət — telefon nömrəsi və sosial giriş yoxdur.
 cta_google_play	Google Play
 cta_linux_dl	Linux endirməsi
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android endirməsi
 cta_mac_dl	Mac endirməsi
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Dəvətlər
-invite_band_title	Bir dəfə skan edin. Onlayn olanda qoşulun.
-invite_step1	GhalBol-da Dəvətdən https://ghalbol.com/connect/… keçidinizi və ya QR kodunu paylaşın.
-invite_step2	Onu GhalBol-da açırlar (və ya əvvəl Play / Windows/Linux üzərindən quraşdırırlar).
-invite_step3	Hər ikisi əlçatan olanda söhbət və zənglər qoşulur.
-plat_eyebrow	GhalBol · Platformalar
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	GhalBol-u Play üzərindən quraşdırın. Təsdiqlənmiş App Links dəvətləri mümkün olanda birbaşa tətbiqdə açır.
-cta_open_play	Play Store açın
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Buraxılış arxivini açın, sonra ./install.sh (istifadəçi üzrə) və ya yerində sınamaq üçün ./run.sh.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Adlar
-names_title	Əmtəə nişanı, şirkət, brend
-names_body	Gotigin əmtəə nişanıdır (Texnologiyanın kəşflə qovuşduğu yer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED şirkətdir. GhalBol ünsiyyət məhsullarının brendidir; bu sayt ghalbol.com-dur. Bu gün çıxan mesencerdir. Paket adları və domen ghalbol qalır — bir söz.
 linux_eyebrow	İş masası
 linux_title	Linux üçün GhalBol
 linux_lead	x86_64 istehsal paketi. Arxivi açın, sonra ./install.sh (istifadəçi üzrə, ~/.local qovluğuna) və ya yerində sınamaq üçün ./run.sh işə salın.
+linux_download	Linux paketini endirin
 android_title	Android üçün GhalBol
 android_lead	Google Play olmayan telefonlar üçün. Endirilən faylı açın və Android soruşsa, quraşdırmaya icazə verin. Buradan və ya Google Play-dən gələn yeniləmələr hesabınızı və söhbətlərinizi saxlayır.
 mac_title	Mac üçün GhalBol
-linux_download	Linux paketini endirin
 invite_kicker	Dəvət
 invite_h1	GhalBol-a qoşulun
 invite_plain	Bu dəvəti Google Play-ə göstərmədən quraşdırın
