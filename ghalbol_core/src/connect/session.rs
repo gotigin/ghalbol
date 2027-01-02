@@ -192,11 +192,12 @@ impl SessionState {
         crate::address_privacy::may_show_to(self.app_namespace.as_deref(), peer)
     }
 
-    /// No session with them, on any path, and nothing they send gets in.
+    /// No session with them, on any path, and nothing they send gets in. Nobody, once our own account
+    /// is blocked for good: an app that is older than the block still calls us directly.
     pub(crate) fn is_blocked(&self, peer: &str) -> bool {
-        self.app_namespace
-            .as_deref()
-            .is_some_and(|ns| crate::contacts_v1::is_shut_out(ns, peer))
+        self.app_namespace.as_deref().is_some_and(|ns| {
+            crate::account_block::own_block(ns).is_some() || crate::contacts_v1::is_shut_out(ns, peer)
+        })
     }
 
     pub fn resolve_send_peer(&self, pk: &str) -> Option<SessionPeer> {

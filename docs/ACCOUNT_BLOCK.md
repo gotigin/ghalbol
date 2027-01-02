@@ -31,7 +31,7 @@ can't block anybody on its own.
 | --- | --- |
 | Mailbox | Doesn't let the account in and takes nothing from or for it (`forbidden`). Deletes everything else of it, see below. |
 | Call server | No presence, no sign-in, no calls (403 `account blocked`). Running calls through the bridge end. |
-| Devices with the account | Say so over the chats, and can't write or call. Chats, contacts and the private key stay readable: the key always opens what belongs to its owner. |
+| Devices with the account | Say so over the chats, and can't write or call. They refuse calls too, also from an old app on the same network, and end the one that is running. Chats, contacts and the private key stay readable: the key always opens what belongs to its owner. |
 | Contacts | **Blocked** beside the name in Chats and Contacts, and one line in the chat, in their own language. They can't write or call any more, and nothing from the account gets in, also directly between two devices. |
 
 **What the servers keep** is the signed text: public key, time, signature. Without it the block would end.
@@ -59,7 +59,8 @@ notice says to ask in another way for a new invitation. Otherwise a thief could 
 
 - **Settings → Block a stolen account:** what it does, the app password, a red button.
 - **A chat that reaches nobody** (own or other account blocked) has no field, no call buttons and no rows for calls,
-  Go live or "Get old messages back" in its menu. It stays readable.
+  Go live, "Get old messages back", muting or "Hide my address" in its menu. It stays readable. Another blocked
+  account can't be shared as a contact either.
 - **First page → I have a private key:** the same button beside the key, for a device that doesn't have the account.
   The first tap says what it does, the second does it. Only the servers are told from there; the contacts' apps
   learn it from the mailbox.
