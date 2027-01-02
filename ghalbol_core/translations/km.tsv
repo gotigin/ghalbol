@@ -484,9 +484,9 @@ update_ready	កំណែថ្មីរួចរាល់ហើយ៖ {version}
 update_there	កំណែថ្មីរួចរាល់ហើយ
 update_now	ធ្វើបច្ចុប្បន្នភាព
 update_restart	ចាប់ផ្ដើមឡើងវិញ
-update_after_call	បច្ចុប្បន្នភាពនឹងត្រូវដំឡើងក្រោយការហៅ។
-update_failed	បច្ចុប្បន្នភាពមិនបានសម្រេចទេ។
-update_by_itself	ទាញយកកំណែថ្មីដោយស្វ័យប្រវត្តិ
+update_after_call	បច្ចុប្បន្នភាព​នឹងត្រូវ​ដំឡើង​ក្រោយ​ការហៅ។
+update_failed	បច្ចុប្បន្នភាព​មិនបាន​សម្រេចទេ។
+update_by_itself	ទាញយក​កំណែថ្មី​ដោយ​ស្វ័យប្រវត្តិ
 
 # ——— Call without a microphone ———
 call_not_heard	អ្នក​ម្ខាង​ទៀត​មិន​អាច​ឮ​អ្នក​ទេ។ ចុច​ដើម្បី​អនុញ្ញាត​មីក្រូហ្វូន។

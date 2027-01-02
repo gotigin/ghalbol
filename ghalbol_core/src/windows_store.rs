@@ -1,7 +1,6 @@
 //! What the Microsoft Store knows about this copy of the app, and its updates.
 
 use windows::ApplicationModel::Package;
-use windows::Foundation::Collections::IVectorView;
 use windows::Services::Store::{StoreContext, StorePackageUpdate, StorePackageUpdateState};
 use windows::Win32::Foundation::E_FAIL;
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx};
@@ -10,6 +9,7 @@ use windows::Win32::System::Recovery::{
 };
 use windows::Win32::UI::Shell::IInitializeWithWindow;
 use windows::core::{Error, Interface, Result};
+use windows_collections::IVectorView;
 
 /// The version the Store has ready for this person, if it is newer than this copy. Waits for the
 /// Store. A copy that did not come as a Store package has none.

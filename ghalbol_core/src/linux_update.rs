@@ -358,7 +358,7 @@ fn unpack(archive: &Path, place: &Path, version: &str) -> Result<(), String> {
     let tar = Command::new("tar").arg("-xzf").arg(archive).arg("-C").arg(place).output();
     let tar = tar.map_err(|e| format!("tar: {e}"))?;
     if !tar.status.success() {
-        return Err(format!("tar: {}", String::from_utf8_lossy(&tar.stderr).trim()));
+        return Err(format!("unpacking failed: {}", String::from_utf8_lossy(&tar.stderr).trim()));
     }
     // A system that is too old for it, or a missing library, shows here and not after the change.
     let said = Command::new(folder.join(PROGRAM)).arg("--version").output().map_err(|e| e.to_string())?;
@@ -436,7 +436,7 @@ fn install_package(kind: Kind, file: &Path, sha256: &str) -> Result<Stage, Strin
             Ok(Stage::Restart)
         }
         Some(SAID_NO) => Ok(Stage::Ready),
-        _ => Err(format!("installing: {}", String::from_utf8_lossy(&done.stderr).trim())),
+        _ => Err(format!("installing failed: {}", String::from_utf8_lossy(&done.stderr).trim())),
     }
 }
 
@@ -532,8 +532,9 @@ mod tests {
         app(&dir.path().join("new/ghalbol"), "GhalBol 1.5.0");
         fs::create_dir_all(&place).unwrap();
         let archive = place.join("a.tar.gz");
-        let packed = Command::new("tar").arg("-czf").arg(&archive).arg("-C").arg(dir.path().join("new"));
-        assert!(packed.arg("ghalbol").status().unwrap().success());
+        let mut pack = Command::new("tar");
+        pack.arg("-czf").arg(&archive).arg("-C").arg(dir.path().join("new")).arg("ghalbol");
+        assert!(pack.status().unwrap().success());
 
         assert!(unpack(&archive, &place, "1.6.0").is_err());
         assert_eq!(fs::read_to_string(place.join(REFUSED)).unwrap(), "1.6.0");

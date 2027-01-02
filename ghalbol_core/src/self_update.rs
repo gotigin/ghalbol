@@ -9,6 +9,7 @@
 //! ([`install`], [`restart`]) only after a tap and never during a call.
 
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crate::update_check::Newer;
 
@@ -90,11 +91,28 @@ pub fn download(newer: &Newer) {
     in_background(move || imp::download(&newer));
 }
 
-/// As [`download`], but without a tap: quietly, and not where it would take long or cost much.
+/// A file that never comes whole is not fetched again every hour.
+const TRIES_BY_ITSELF: usize = 3;
+static FAILED_BY_ITSELF: AtomicUsize = AtomicUsize::new(0);
+
+/// As [`download`], but without a tap: not where it would take long or cost much, and a failure
+/// is no news to someone who did not ask: the button stays.
 pub fn download_by_itself(newer: &Newer) {
-    if has_switch() && stage() == Stage::Offered && crate::reachability::tor_in_use().is_none() {
-        download(newer);
+    if !has_switch()
+        || crate::reachability::tor_in_use().is_some()
+        || FAILED_BY_ITSELF.load(Ordering::Relaxed) >= TRIES_BY_ITSELF
+        || !step_to(Stage::Downloading(None), &[Stage::Offered])
+    {
+        return;
     }
+    let newer = newer.clone();
+    in_background(move || {
+        imp::download(&newer).or_else(|e| {
+            crate::flow_log::warn("update", e);
+            FAILED_BY_ITSELF.fetch_add(1, Ordering::Relaxed);
+            Ok(Stage::Offered)
+        })
+    });
 }
 
 /// Installs what was downloaded. May end the app, so not during a call.
