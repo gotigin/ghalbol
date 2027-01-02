@@ -1057,14 +1057,18 @@ impl App {
         }
     }
 
+    /// What comes next is another page, and begins at its top.
+    pub(crate) fn scroll_unlock_to_top(&self, cx: &mut Cx) {
+        self.ui.view(cx, ids!(unlock_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+    }
+
     /// Forget the typed password and private key, on screen and in memory.
     pub(crate) fn clear_unlock_fields(&mut self, cx: &mut Cx) {
         self.accounts.clear();
         self.other_account = false;
         self.old_is_back = false;
         self.confirm_block = false;
-        // What comes next is another page, and begins at its top.
-        self.ui.view(cx, ids!(unlock_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+        self.scroll_unlock_to_top(cx);
         self.password.clear();
         self.secret.clear();
         self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
