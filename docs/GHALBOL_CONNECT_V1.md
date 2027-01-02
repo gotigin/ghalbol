@@ -93,8 +93,7 @@ show that it is a contact who may see this address (`lan_knock.rs`):
 
 Anything else closes the connection. The handshake below then runs as
 `Noise_XXpsk0_25519_ChaChaPoly_BLAKE2s` with `key` as the PSK, so that only the two of them can
-take part in it. Bridge sessions, and dials to an address that an older app registered with coord,
-have no knock and use the plain pattern.
+take part in it. Bridge sessions have no knock and use the plain pattern.
 
 ---
 

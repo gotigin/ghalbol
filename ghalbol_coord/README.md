@@ -51,7 +51,7 @@ cargo test -p ghalbol_coord --test http_api
 cargo test -p ghalbol_coord
 ```
 
-## Presence model (WAN directory)
+## Address book (unused by the app, kept for very old builds)
 
 | Source | What may appear in SQLite | When removed |
 |--------|---------------------------|--------------|

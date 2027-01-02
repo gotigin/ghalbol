@@ -11,7 +11,7 @@ use super::frames::{
 use super::outbox_acks::{
     flush_pending_call_signals, handle_run_read_ack_catchup, handle_send_ack_cmd,
 };
-use super::peer_session::{PeerSessionRegistry, dial_peer_tcp, prune_closed_writers, writer_open_for_peer};
+use super::peer_session::{PeerSessionRegistry, prune_closed_writers, writer_open_for_peer};
 use super::prelude::*;
 use super::session::{SessionState, chrono_now_ms};
 use super::types::{
@@ -19,7 +19,7 @@ use super::types::{
     session_peer_from_identity_wire,
 };
 use super::ui_session::{emit_call_media, on_local_call_signal_sent};
-use super::worker::{ConnectWorkerState, DIAL_ADDR_ATTEMPT_WAIT_ITERS};
+use super::worker::ConnectWorkerState;
 
 pub(crate) async fn process_outbound_cmds(
     worker: Arc<ConnectWorkerState>,
@@ -65,10 +65,7 @@ async fn process_one(
             if let Some(ref p) = peer {
                 begin_chat_room_session(session.as_ref(), p);
             }
-            session.set_foreground_peer(peer.clone());
-            if let Some(ref pk) = peer {
-                crate::coord_runtime::note_peer_lookup_intent(pk);
-            }
+            session.set_foreground_peer(peer);
         }
         OutboundCmd::RunReadAckCatchup { identity_wire } => {
             handle_run_read_ack_catchup(Arc::clone(&session), writers, identity_wire).await;
@@ -364,7 +361,7 @@ async fn process_one(
                     let cid = call_id.clone();
                     native_log::info(
                         "connect",
-                        format!("wan call path: public TCP dial then bridge call_id={cid}"),
+                        format!("wan call path: bridge call_id={cid}"),
                     );
                     tokio::spawn(open_wan_session(reg, sess, id, ev, pw, peer_hex, cid));
                 }
@@ -489,7 +486,7 @@ pub(crate) fn network_changes() -> u32 {
 /// How long a bridge that was coming up when the network changed may still take.
 const AFTER_NETWORK_CHANGE: std::time::Duration = std::time::Duration::from_millis(1500);
 
-/// Reach the peer of a call over the internet: public TCP first, then the coord bridge.
+/// Reach the peer of a call over the internet, through the coord bridge.
 /// Returns when a session is up or nothing worked, and at once while another task already opens
 /// one: what waits for the peer goes out on that.
 pub(crate) async fn open_wan_session(
@@ -505,15 +502,7 @@ pub(crate) async fn open_wan_session(
         native_log::info("connect", format!("already connecting, call_id={cid} waits for it"));
         return;
     };
-    // Call intent beats 404 backoff (TRANSPORT.md scale invariant).
-    crate::coord_runtime::clear_coord_lookup_backoff_for_pk(&peer_hex);
-
-    // A running call wants its bridge back at once, and apps don't register addresses any more.
     let running = crate::p2p::call_active::peer_of(&cid).is_some();
-    if !running && sess.may_show_address_to(&pw) {
-        dial_published_addrs(&reg, &sess, &id, &ev, &pw, &peer_hex).await;
-    }
-
     if writer_open_for_peer(&reg.writers, &pw) {
         flush_pending_call_signals(
             Arc::clone(&sess),
@@ -522,10 +511,7 @@ pub(crate) async fn open_wan_session(
             Some(ev.clone()),
         )
         .await;
-        native_log::info(
-            "connect",
-            format!("wan public TCP up for call_id={cid}; skip bridge"),
-        );
+        native_log::info("connect", format!("already connected for call_id={cid}; skip bridge"));
         return;
     }
 
@@ -563,77 +549,6 @@ pub(crate) async fn open_wan_session(
         () = stuck => {
             native_log::info("bridge", "wan call bridge given up, the network changed".to_string());
             super::notify::notify_relay_refresh();
-        }
-    }
-}
-
-/// Dial the public TCP addresses the peer registered, if any.
-async fn dial_published_addrs(
-    reg: &Arc<PeerSessionRegistry>,
-    sess: &Arc<SessionState>,
-    id: &crate::DecryptedIdentity,
-    ev: &std::sync::mpsc::Sender<GossipChatEvent>,
-    pw: &SessionPeer,
-    peer_hex: &str,
-) {
-    match crate::coord_runtime::lookup_dial_addrs_for_public_key_async(
-        peer_hex,
-    )
-    .await
-    {
-        Ok(addrs) if !addrs.is_empty() => {
-            for addr in addrs.into_iter().take(3) {
-                prune_closed_writers(&reg.writers);
-                if writer_open_for_peer(&reg.writers, pw) {
-                    break;
-                }
-                native_log::info(
-                    "connect",
-                    format!(
-                        "wan public TCP dial {}:{} peer={}",
-                        addr.host,
-                        addr.port,
-                        &pw[..pw.len().min(16)]
-                    ),
-                );
-                let reg_d = Arc::clone(reg);
-                let sess_d = Arc::clone(sess);
-                let id_d = id.clone();
-                let ev_d = ev.clone();
-                let pw_d = pw.clone();
-                tokio::spawn(dial_peer_tcp(
-                    reg_d,
-                    sess_d,
-                    id_d,
-                    ev_d,
-                    pw_d,
-                    addr.host,
-                    addr.port,
-                    false,
-                ));
-                for _ in 0..DIAL_ADDR_ATTEMPT_WAIT_ITERS {
-                    if writer_open_for_peer(&reg.writers, pw) {
-                        break;
-                    }
-                    tokio::time::sleep(std::time::Duration::from_millis(100))
-                        .await;
-                }
-                if writer_open_for_peer(&reg.writers, pw) {
-                    break;
-                }
-            }
-        }
-        Ok(_) => {
-            native_log::debug(
-                "connect",
-                "coord lookup ok but no dialable public TCP; bridge next",
-            );
-        }
-        Err(e) => {
-            native_log::debug(
-                "connect",
-                format!("coord public TCP lookup: {e}; bridge next"),
-            );
         }
     }
 }

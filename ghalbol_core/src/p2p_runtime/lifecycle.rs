@@ -417,7 +417,6 @@ pub fn p2p_stop() {
     crate::delivery_runtime::delivery_stop();
     clear_ui_session_snapshot();
     crate::connect::reset_live_session_ui_after_stop();
-    crate::coord_runtime::stop_coord_presence();
     crate::p2p::set_app_ack_read_enabled(false);
     if let Ok(mut m) = register_dm_peer_throttle_mx().write() {
         m.clear();

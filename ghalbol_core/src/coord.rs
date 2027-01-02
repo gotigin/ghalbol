@@ -282,7 +282,6 @@ fn build_http_client(
 
 impl CoordHttpClient {
     pub fn new(base_url: &str, insecure_tls: bool) -> Result<Self, String> {
-        retain_wan_relay_listen_setter_for_linker();
         let base = base_url.trim().trim_end_matches('/').to_string();
         if base.is_empty() {
             return Err("coord base url empty".into());
@@ -873,14 +872,6 @@ fn parse_coord_nonce32(hex_s: &str) -> Result<[u8; 32], String> {
         .map_err(|_| "nonce must be 32 bytes hex".to_string())
 }
 
-/// Swarm / relay worker should call [`crate::wan_coord::set_local_relay_circuit_listening`].
-fn retain_wan_relay_listen_setter_for_linker() {
-    static ONCE: std::sync::Once = std::sync::Once::new();
-    ONCE.call_once(|| {
-        let _api: fn(bool) = crate::wan_coord::set_local_relay_circuit_listening;
-    });
-}
-
 fn truncate_body(body: &str) -> String {
     let t = body.trim();
     if t.chars().count() <= 120 {
@@ -933,7 +924,7 @@ mod tests {
     #[test]
     fn a_refusing_server_is_told_from_a_silent_one() {
         // Else the port just closed may become that of a counting server, which counts the visit.
-        let _no_counting_server = crate::coord_runtime::lookup_backoff_test_lock();
+        let _no_counting_server = crate::coord_runtime::network_test_lock();
         let closed = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap();
         let http = build_http_client("localhost", false, None, true).unwrap();
         let err = http.get(format!("https://{closed}/health")).send().unwrap_err();
@@ -942,7 +933,7 @@ mod tests {
 
     #[test]
     fn requests_share_a_connection_until_it_is_dead() {
-        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let _no_network_change = crate::coord_runtime::network_test_lock();
         let (base, connections, old_are_silent) = counting_server();
         let ask = || CoordHttpClient::new(&base, false).unwrap().health();
         assert_eq!(ask(), Ok(true));
@@ -963,7 +954,7 @@ mod tests {
 
     #[test]
     fn an_error_knows_what_coord_answered() {
-        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let _no_network_change = crate::coord_runtime::network_test_lock();
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let base = format!("http://{}", listener.local_addr().unwrap());
         let server = std::thread::spawn(move || {
@@ -1000,7 +991,7 @@ mod tests {
 
     #[test]
     fn a_request_of_a_call_does_not_wait_for_a_silent_connection() {
-        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let _no_network_change = crate::coord_runtime::network_test_lock();
         let (base, connections, old_are_silent) = counting_server();
         let client = CoordHttpClient::new(&base, false).unwrap();
         let url = format!("{base}/health");
@@ -1020,7 +1011,7 @@ mod tests {
 
     #[test]
     fn a_kept_connection_that_fell_silent_holds_up_a_call_only_briefly() {
-        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let _no_network_change = crate::coord_runtime::network_test_lock();
         let (base, connections, old_are_silent) = counting_server();
         let client = CoordHttpClient::new(&base, false).unwrap();
         let url = format!("{base}/health");
