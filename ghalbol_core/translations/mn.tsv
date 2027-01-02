@@ -460,6 +460,11 @@ first_start_note	Аппыг бэлтгэж байна. Энэ нь зөвхөн 
 # ——— A newer version of the Linux package ———
 update_ready	Шинэ хувилбар бэлэн боллоо: {version}
 update_there	Шинэ хувилбар бэлэн боллоо
+update_now	Шинэчлэх
+update_restart	Дахин эхлүүлэх
+update_after_call	Шинэчлэлт дуудлагын дараа суулгагдана.
+update_failed	Шинэчилж чадсангүй.
+update_by_itself	Шинэ хувилбарыг автоматаар татах
 
 # ——— Call without a microphone ———
 call_not_heard	Нөгөө хүн таныг сонсохгүй байна. Микрофоныг зөвшөөрөхийн тулд дарна уу.

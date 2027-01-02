@@ -460,6 +460,11 @@ first_start_note	ايپ تيار ٿي رهي آهي. اهو صرف انسٽال 
 # ——— A newer version of the Linux package ———
 update_ready	نئون ورزن تيار آهي: {version}
 update_there	نئون ورزن تيار آهي
+update_now	اپڊيٽ ڪريو
+update_restart	ٻيهر شروع ڪريو
+update_after_call	ڪال کان پوءِ اپڊيٽ انسٽال ٿيندي.
+update_failed	اپڊيٽ نه ٿي سگهي.
+update_by_itself	نوان ورزن پاڻمرادو ڊائونلوڊ ڪريو
 
 # ——— Call without a microphone ———
 call_not_heard	ٻيو ماڻهو توهان کي ٻڌي نٿو سگهي. مائڪروفون جي اجازت ڏيڻ لاءِ دٻايو.

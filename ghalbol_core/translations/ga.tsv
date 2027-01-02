@@ -460,6 +460,11 @@ first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála n
 # ——— A newer version of the Linux package ———
 update_ready	Tá leagan nua réidh: {version}
 update_there	Tá leagan nua réidh
+update_now	Nuashonraigh
+update_restart	Atosaigh
+update_after_call	Suiteálfar an nuashonrú tar éis an ghlao.
+update_failed	Níor éirigh leis an nuashonrú.
+update_by_itself	Íoslódáil leaganacha nua go huathoibríoch
 
 # ——— Call without a microphone ———
 call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a cheadú.

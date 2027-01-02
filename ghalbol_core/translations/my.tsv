@@ -460,6 +460,11 @@ first_start_note	အက်ပ်​ကို​ပြင်ဆင်​နေ​
 # ——— A newer version of the Linux package ———
 update_ready	ဗားရှင်းအသစ် အသင့်ဖြစ်ပါပြီ- {version}
 update_there	ဗားရှင်းအသစ် အသင့်ဖြစ်ပါပြီ
+update_now	အပ်ဒိတ်လုပ်ပါ
+update_restart	ပြန်စပါ
+update_after_call	ခေါ်ဆိုမှုပြီးလျှင် အပ်ဒိတ်ကို ထည့်သွင်းပါမည်။
+update_failed	အပ်ဒိတ်မအောင်မြင်ပါ။
+update_by_itself	ဗားရှင်းအသစ်များကို အလိုအလျောက် ဒေါင်းလုဒ်လုပ်ပါ
 
 # ——— Call without a microphone ———
 call_not_heard	တစ်ဖက်လူက​သင့်အသံကို​မကြားရပါ။ မိုက်ခရိုဖုန်းကို​ခွင့်ပြုရန်​နှိပ်ပါ။

@@ -482,6 +482,11 @@ first_start_note	Aplikacija se pripravlja. To je potrebno le po namestitvi ali p
 # ——— A newer version of the Linux package ———
 update_ready	Nova različica je pripravljena: {version}
 update_there	Nova različica je pripravljena
+update_now	Posodobi
+update_restart	Znova zaženi
+update_after_call	Posodobitev se bo namestila po klicu.
+update_failed	Posodobitev ni uspela.
+update_by_itself	Samodejno prenašaj nove različice
 
 # ——— Call without a microphone ———
 call_not_heard	Druga oseba vas ne sliši. Tapnite, da dovolite mikrofon.

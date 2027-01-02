@@ -4,7 +4,8 @@
 //!
 //! The stores answer for this person, so nobody is told of a version that they cannot get yet. The
 //! question to the website carries nothing about the person or the app, and takes the way through Tor
-//! when the network blocks GhalBol. The app never downloads or installs anything by itself.
+//! when the network blocks GhalBol. Getting the version is the next step,
+//! [`crate::self_update`].
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Newer {
@@ -43,7 +44,8 @@ pub fn is_aside(app_namespace: &str, newer: &Newer) -> bool {
 #[cfg(target_os = "android")]
 mod imp {
     use super::Newer;
-    use crate::incoming_call_android::{from_play, newer_code, open_store};
+    use crate::incoming_call_android::{from_play, newer_code, open_store, play_update};
+    use crate::self_update::{self, Stage};
 
     const VERSION_URL: &str = "https://ghalbol.com/downloads/android-version.txt";
 
@@ -53,7 +55,13 @@ mod imp {
         }
         match newer_code()? {
             0 => Ok(None),
-            code @ 1.. => Ok(Some(Newer { version: None, mark: code.to_string() })),
+            code @ 1.. => {
+                // Downloaded before the app was closed.
+                if let Some(ready @ Stage::Ready) = play_update()? {
+                    self_update::set(ready);
+                }
+                Ok(Some(Newer { version: None, mark: code.to_string() }))
+            }
             error => Err(format!("Google Play: {error}")),
         }
     }
@@ -131,7 +139,7 @@ mod imp {
 }
 
 #[cfg(any(test, target_os = "android", target_os = "linux"))]
-fn newer_of(mine: &str, theirs: &str) -> Option<String> {
+pub(crate) fn newer_of(mine: &str, theirs: &str) -> Option<String> {
     let theirs = theirs.trim();
     (parts(theirs)? > parts(mine)?).then(|| theirs.to_owned())
 }

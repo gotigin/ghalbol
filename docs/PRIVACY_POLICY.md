@@ -1,6 +1,6 @@
 # GhalBol — Privacy Policy
 
-**Last updated:** 31 December 2026
+**Last updated:** 2 January 2027
 
 | | |
 | --- | --- |
@@ -188,8 +188,9 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com`, or `cp.cloudflare.com` if that does not answer, when a GhalBol host failed | Whether general HTTPS works; not used for ads |
-| **Google Play** or the **Microsoft Store** (if the app came from there) | At most every four hours while you use the app: is there a newer version for you? | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
-| **ghalbol.com** (Linux package, and an Android app that Google Play did not install) | At most every four hours while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
+| **Google Play** or the **Microsoft Store** (if the app came from there) | At most once an hour while you use the app: is there a newer version for you? After you tap **Update**, the store gets and installs it | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
+| **ghalbol.com** (Linux package, and an Android app that Google Play did not install) | At most once an hour while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
+| **GitHub** (Linux package) | Downloads the newer version: after you tap **Update**, or by itself while **Download new versions automatically** is on in Settings | Your internet address and which file is fetched; nothing about you or your chats |
 | **Tor network** and the **Tor Project's** list of entrances (only while a network blocks our servers) | Another way to the **same** coord/delivery | The entrance sees your internet address and encrypted Tor traffic, not chat plaintext or where it goes |
 | **Cloudflare** or **Google** name service (only while a network blocks our servers) | The address of our servers, and whether connections that name them get through | Your internet address and the name of our servers |
 

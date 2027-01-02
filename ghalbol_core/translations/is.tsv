@@ -460,6 +460,11 @@ first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir up
 # ——— A newer version of the Linux package ———
 update_ready	Ný útgáfa er tilbúin: {version}
 update_there	Ný útgáfa er tilbúin
+update_now	Uppfæra
+update_restart	Endurræsa
+update_after_call	Uppfærslan verður sett upp eftir símtalið.
+update_failed	Uppfærslan tókst ekki.
+update_by_itself	Sækja nýjar útgáfur sjálfkrafa
 
 # ——— Call without a microphone ———
 call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðnemann.

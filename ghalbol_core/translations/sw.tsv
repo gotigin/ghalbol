@@ -482,6 +482,11 @@ first_start_note	Programu inaandaliwa. Hii inahitajika tu baada ya kusakinisha a
 # ——— A newer version of the Linux package ———
 update_ready	Toleo jipya liko tayari: {version}
 update_there	Toleo jipya liko tayari
+update_now	Sasisha
+update_restart	Anzisha upya
+update_after_call	Sasisho litasakinishwa baada ya simu.
+update_failed	Sasisho halikufaulu.
+update_by_itself	Pakua matoleo mapya kiotomatiki
 
 # ——— Call without a microphone ———
 call_not_heard	Mtu mwingine hawezi kukusikia. Gusa ili kuruhusu maikrofoni.

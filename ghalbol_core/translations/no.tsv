@@ -482,6 +482,11 @@ first_start_note	Appen gjøres klar. Dette trengs bare etter installering eller 
 # ——— A newer version of the Linux package ———
 update_ready	En ny versjon er klar: {version}
 update_there	En ny versjon er klar
+update_now	Oppdater
+update_restart	Start på nytt
+update_after_call	Oppdateringen installeres etter samtalen.
+update_failed	Oppdateringen mislyktes.
+update_by_itself	Last ned nye versjoner automatisk
 
 # ——— Call without a microphone ———
 call_not_heard	Den andre personen hører deg ikke. Trykk for å tillate mikrofonen.

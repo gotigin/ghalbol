@@ -482,6 +482,11 @@ first_start_note	செயலி தயாராகிறது. நிறுவ
 # ——— A newer version of the Linux package ———
 update_ready	புதிய பதிப்பு தயார்: {version}
 update_there	புதிய பதிப்பு தயார்
+update_now	புதுப்பி
+update_restart	மீண்டும் தொடங்கு
+update_after_call	அழைப்புக்குப் பிறகு புதுப்பிப்பு நிறுவப்படும்.
+update_failed	புதுப்பிக்க முடியவில்லை.
+update_by_itself	புதிய பதிப்புகளைத் தானாகப் பதிவிறக்கு
 
 # ——— Call without a microphone ———
 call_not_heard	மறுமுனையில் இருப்பவருக்கு நீங்கள் பேசுவது கேட்கவில்லை. மைக்ரோஃபோனை அனுமதிக்கத் தட்டவும்.

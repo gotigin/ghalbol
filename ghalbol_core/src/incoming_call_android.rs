@@ -573,20 +573,50 @@ mod imp {
     }
 
     pub fn newer_code() -> Result<i32, String> {
-        let mut code = 0;
+        ask_play(jni_str!("newerCode"))
+    }
+
+    /// A method of `GhalbolUpdate` that asks Google Play and answers with a number.
+    fn ask_play(method: &jni::strings::JNIStr) -> Result<i32, String> {
+        let mut answer = 0;
         with_context(|env, context| {
             let update = app_class(env, context, UPDATE)?;
-            code = env
+            answer = env
                 .call_static_method(
                     &update,
-                    jni_str!("newerCode"),
+                    method,
                     jni_sig!("(Landroid/content/Context;)I"),
                     &[JValue::Object(context)],
                 )?
                 .i()?;
             Ok(())
         })?;
-        Ok(code)
+        Ok(answer)
+    }
+
+    pub fn play_progress() -> Result<i32, String> {
+        ask_play(jni_str!("progress"))
+    }
+
+    pub fn finish_play_update() -> Result<i32, String> {
+        ask_play(jni_str!("finish"))
+    }
+
+    pub fn start_play_update() -> Result<bool, String> {
+        let mut yes = false;
+        with_context(|env, context| {
+            let update = app_class(env, context, UPDATE)?;
+            yes = env
+                .call_static_method(
+                    &update,
+                    jni_str!("start"),
+                    jni_sig!("(Landroid/content/Context;)Z"),
+                    &[JValue::Object(context)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(yes)
     }
 
     pub fn open_store() -> Result<(), String> {
@@ -1740,6 +1770,34 @@ pub(crate) fn from_play() -> Result<bool, String> {
 #[cfg(target_os = "android")]
 pub(crate) fn newer_code() -> Result<i32, String> {
     imp::newer_code()
+}
+
+/// Google Play's question whether to update, over the app. False: Play does not offer it now.
+#[cfg(target_os = "android")]
+pub(crate) fn start_play_update() -> Result<bool, String> {
+    imp::start_play_update()
+}
+
+/// How far Google Play is with it. `None`: it has not begun.
+#[cfg(target_os = "android")]
+pub(crate) fn play_update() -> Result<Option<crate::self_update::Stage>, String> {
+    use crate::self_update::Stage;
+    // The numbers of `GhalbolUpdate.java`.
+    Ok(match imp::play_progress()? {
+        percent @ 0..=100 => Some(Stage::Downloading(Some(percent as u8))),
+        101 => Some(Stage::Ready),
+        -1 => Some(Stage::Downloading(None)),
+        -3 => Some(Stage::Failed),
+        _ => None,
+    })
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn finish_play_update() -> Result<(), String> {
+    match imp::finish_play_update()? {
+        0 => Ok(()),
+        error => Err(format!("Google Play: {error}")),
+    }
 }
 
 #[cfg(target_os = "android")]

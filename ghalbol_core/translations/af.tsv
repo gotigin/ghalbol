@@ -482,6 +482,11 @@ first_start_note	Die app word gereed gemaak. Dit is net nodig ná installering o
 # ——— A newer version of the Linux package ———
 update_ready	'n Nuwe weergawe is gereed: {version}
 update_there	'n Nuwe weergawe is gereed
+update_now	Dateer op
+update_restart	Herbegin
+update_after_call	Die opdatering word ná die oproep geïnstalleer.
+update_failed	Die opdatering het nie gewerk nie.
+update_by_itself	Laai nuwe weergawes outomaties af
 
 # ——— Call without a microphone ———
 call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe te laat.

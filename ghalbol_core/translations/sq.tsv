@@ -482,6 +482,11 @@ first_start_note	Aplikacioni po përgatitet. Kjo nevojitet vetëm pas instalimit
 # ——— A newer version of the Linux package ———
 update_ready	Një version i ri është gati: {version}
 update_there	Një version i ri është gati
+update_now	Përditëso
+update_restart	Rinis
+update_after_call	Përditësimi do të instalohet pas telefonatës.
+update_failed	Përditësimi nuk funksionoi.
+update_by_itself	Shkarko automatikisht versionet e reja
 
 # ——— Call without a microphone ———
 call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin.

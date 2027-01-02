@@ -241,7 +241,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/download/iphone` | Redirect to the App Store. The app's number there is known once its entry exists: put it in place of `APP_STORE_ID` in `firebase.json`; until then a real deploy stops |
 | `/download/mac` | `ghalbol-macos.dmg` from the newest GitHub release, and the App Store |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
-| `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed Linux copies compare it with their own, at most every four hours while they are used; the others ask their store (`update_check.rs`) |
+| `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed Linux copies compare it with their own, at most once an hour while they are used; the others ask their store (`update_check.rs`) |
 | `/downloads/android-version.txt` | Version of `ghalbol-android.apk` on GitHub, one line. Android copies that Google Play did not install compare it with their own in the same way |
 | `/connect/<public-key-hex>` | Invite handoff: get the app, then open the invitation ([behaviour](#invite-link-behaviour)) |
 | `/licences` | Open-source licences |

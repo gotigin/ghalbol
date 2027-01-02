@@ -460,6 +460,11 @@ first_start_note	Приложение готовится к работе. Это
 # ——— A newer version of the Linux package ———
 update_ready	Готова новая версия: {version}
 update_there	Готова новая версия
+update_now	Обновить
+update_restart	Перезапустить
+update_after_call	Обновление установится после звонка.
+update_failed	Обновить не удалось.
+update_by_itself	Скачивать новые версии автоматически
 
 # ——— Call without a microphone ———
 call_not_heard	Собеседник вас не слышит. Нажмите, чтобы разрешить микрофон.
