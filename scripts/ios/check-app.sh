@@ -285,7 +285,7 @@ if page "Block a stolen account" block; then
   leave
   front A
   phone A click 10 "Are you still there" >/dev/null 2>&1
-  may "A: is told in the chat" phone A wait 90 "Do not trust"
+  may "A: is told in the chat" phone A wait 90 "This account is"
   picture A 14-told
   front B
   tab Settings

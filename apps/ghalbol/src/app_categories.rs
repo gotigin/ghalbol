@@ -166,7 +166,7 @@ impl App {
                 let drawn = self.lists.people.of(people.len());
                 let row = |r: RosterEntry| {
                     let on = is_in(&r, open);
-                    (chosen(on), r.title, r.public_key_hex, on)
+                    (chosen(on), marked_title(&r), r.public_key_hex, on)
                 };
                 people.into_iter().take(drawn).map(row).collect()
             }

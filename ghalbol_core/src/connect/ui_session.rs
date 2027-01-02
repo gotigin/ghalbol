@@ -2,7 +2,9 @@ use super::chat_room_session::freeze_open_chat_room_session;
 use super::notify::{drop_pending_call_invite, notify_dm_presence_wake};
 use super::session::SessionState;
 use super::types::{GossipChatEvent, OutboundCmd, READ_ACK_CATCHUP_THROTTLE_MS, SessionPeer};
-use crate::dm_transport::ContactPk;
+
+/// `[algorithm:]public_key_hex`, as stored on contacts.
+type ContactPk = String;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{OnceLock, RwLock};

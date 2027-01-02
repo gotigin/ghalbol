@@ -1,8 +1,6 @@
 //! Network profile detection, relay/coord dial helpers, and listen-address utilities (no Kademlia).
 
-use std::collections::HashSet;
 
-use crate::multiaddr_local::Multiaddr;
 
 /// Session peer id — normalized identity wire (legacy name in dial helpers).
 pub type PeerId = String;
@@ -188,21 +186,6 @@ pub(crate) struct LocalNetworkProfile {
     pub os: OsNetworkSnapshot,
 }
 
-/// Detects Wi‑Fi ↔ mobile, CGNAT/LAN IP changes, and direct public IPv4 churn.
-
-/// Relay circuit listen addr we register on coord and fingerprint (IPv4/dns4 only).
-/// libp2p may also open a `/dns6/.../p2p-circuit` listener; treating that as a WAN
-/// path change clears bootstrap HOP state and invalidates the live reservation.
-pub(crate) fn is_coord_ipv4_relay_listen(ma: &Multiaddr) -> bool {
-    if !is_coord_relay_tcp_circuit_multiaddr(ma) {
-        return false;
-    }
-    let s = ma.to_string();
-    s.contains("/ip4/") || s.contains("/dns4/")
-}
-
-/// Sorted WAN-relevant listen addrs (relay circuit + public TCP) for drift detection.
-
 impl LocalNetworkProfile {
     /// OS default network is cellular with no Wi‑Fi/Ethernet default — truth for mobile-data path.
     pub(crate) fn os_on_cellular_default(&self) -> bool {
@@ -366,11 +349,6 @@ pub(crate) fn prefer_lan_dial_ipv4(
     })
 }
 
-/// Reject DM dials to shared / tailscale / carrier NAT space (not home RFC1918 LAN).
-fn is_non_dm_lan_ipv4(ip: std::net::Ipv4Addr) -> bool {
-    ip.is_loopback() || is_docker_or_link_local_ipv4(ip) || is_cgnat_ipv4(ip)
-}
-
 /// Public routable IPv4 only — skip loopback, RFC1918, link-local, CGNAT, and docker0 (172.17.x).
 pub(crate) fn is_public_bootstrap_ipv4(ip: std::net::Ipv4Addr) -> bool {
     !ip.is_loopback()
@@ -380,238 +358,11 @@ pub(crate) fn is_public_bootstrap_ipv4(ip: std::net::Ipv4Addr) -> bool {
         && !is_cgnat_ipv4(ip)
 }
 
-pub(crate) fn ipv4_from_ma_str(s: &str) -> Option<std::net::Ipv4Addr> {
-    let host = s.split("/ip4/").nth(1)?.split('/').next()?;
-    host.parse().ok()
-}
-
-/// True when this address is worth publishing to the DHT (WAN + LAN; not loopback/docker/link-local).
-pub(crate) fn is_publishable_listen_addr(ma: &Multiaddr) -> bool {
-    let s = ma.to_string();
-    if s.contains("/ip4/0.0.0.0/") || s.contains("/ip4/127.0.0.1/") || s.contains("/ip6/::1/") {
-        return false;
-    }
-    if let Some(ip) = ipv4_from_ma_str(&s) {
-        if ip.is_loopback() || is_docker_or_link_local_ipv4(ip) {
-            return false;
-        }
-    }
-    if s.contains("/ip6/fe80:") {
-        return false;
-    }
-    if s.contains("/p2p-circuit") {
-        return false;
-    }
-    s.contains("/tcp/") || s.contains("/quic")
-}
-
-/// libp2p relay circuit listen/dial address (NAT traversal for phones).
-pub(crate) fn is_relay_circuit_multiaddr(ma: &Multiaddr) -> bool {
-    ma.to_string().contains("/p2p-circuit")
-}
-
-/// Relay circuit reachable via DM TCP transport (not QUIC/WebRTC/WSS relay hops).
-pub(crate) fn is_coord_relay_tcp_circuit_multiaddr(ma: &Multiaddr) -> bool {
-    if !is_relay_circuit_multiaddr(ma) {
-        return false;
-    }
-    let s = ma.to_string();
-    s.contains("/tcp/") && !s.contains("/quic") && !s.contains("/webrtc") && !s.contains("/wss")
-}
-
-/// Addresses we will put in the peerstore / dial for DM (TCP only — matches Android transport).
-pub(crate) fn is_dm_dial_multiaddr(ma: &Multiaddr) -> bool {
-    if is_relay_circuit_multiaddr(ma) {
-        return true;
-    }
-    let s = ma.to_string();
-    if !s.contains("/tcp/") {
-        return false;
-    }
-    if s.contains("/quic") || s.contains("/webrtc") || s.contains("/wss") {
-        return false;
-    }
-    if s.contains("/ip6/::1/") || s.contains("/ip6/fe80:") {
-        return false;
-    }
-    if let Some(ip) = ipv4_from_ma_str(&s) {
-        if is_non_dm_lan_ipv4(ip) {
-            return false;
-        }
-        // Plain TCP to libp2p bootstrap port 4001 is a relay hop, not the DM peer.
-        if let Some(port) = s
-            .split("/tcp/")
-            .nth(1)
-            .and_then(|p| p.split('/').next())
-            .and_then(|p| p.parse::<u16>().ok())
-        {
-            if port == 4001 {
-                return false;
-            }
-        }
-        return true;
-    }
-    false
-}
-
-/// TCP multiaddrs for DHT publish + DM dial (LAN + relay `/tcp/.../p2p-circuit`, no QUIC/WebRTC/WSS).
-pub(crate) fn is_dm_listen_tcp_multiaddr(ma: &Multiaddr) -> bool {
-    if is_relay_circuit_multiaddr(ma) {
-        return true;
-    }
-    let s = ma.to_string();
-    if !s.contains("/tcp/") {
-        return false;
-    }
-    if s.contains("/quic") || s.contains("/webrtc") || s.contains("/wss") {
-        return false;
-    }
-    is_publishable_listen_addr(ma)
-}
-
-/// Inbound coord lookup addrs to dial when coord is primary (WAN paths only).
-/// WAN = `/p2p-circuit` only — bare public TCP from coord is often relay bootstrap, not the peer.
-
-/// Sort order for DM dials: LAN TCP first, then relay, then public WAN.
-
-/// LAN-first when [peer_on_local_lan] (mDNS); WAN-first (relay, then public) otherwise.
-
-/// Host:port keys (`159.223.110.159:28048`) from `GET /v1/relay` base multiaddrs.
-pub(crate) fn relay_bootstrap_tcp_keys(addrs: &[String]) -> HashSet<String> {
-    let mut out = HashSet::new();
-    for addr in addrs {
-        if let Some((host, port)) = relay_base_tcp_host_port(addr) {
-            out.insert(format!("{host}:{port}"));
-        }
-    }
-    out
-}
-
-/// Parse `/ip4/<host>/tcp/<port>` from a relay bootstrap base multiaddr.
-pub(crate) fn relay_base_tcp_host_port(addr: &str) -> Option<(String, u16)> {
-    let s = addr.trim();
-    let host = s.split("/ip4/").nth(1)?.split('/').next()?.to_string();
-    let port = s.split("/tcp/").nth(1)?.split('/').next()?.parse().ok()?;
-    Some((host, port))
-}
-
-pub(crate) fn is_relay_bootstrap_tcp(host: &str, port: u16, bootstraps: &HashSet<String>) -> bool {
-    bootstraps.contains(&format!("{}:{port}", host.trim()))
-}
-
-/// Last `/p2p/<id>` on a multiaddr (local peer on DM listen, client peer on relay circuit).
-pub(crate) fn terminal_p2p_peer_id(ma: &Multiaddr) -> Option<PeerId> {
-    let s = ma.to_string();
-    s.rsplit("/p2p/")
-        .next()
-        .and_then(|tail| tail.split('/').next())
-        .map(|id| id.to_string())
-        .filter(|id| !id.is_empty())
-}
-
-/// Coord registration: public routable TCP only (not RFC1918 — mDNS covers LAN per DESIGN.md).
-/// Must include `/p2p/<local_peer>` — bare `/ip4/relay-host/tcp/port` bootstrap hops are not DM listens.
-pub(crate) fn is_coord_register_tcp_multiaddr(ma: &Multiaddr) -> bool {
-    if !is_dm_listen_tcp_multiaddr(ma) || is_relay_circuit_multiaddr(ma) {
-        return false;
-    }
-    let s = ma.to_string();
-    if !s.contains("/p2p/") {
-        return false;
-    }
-    ipv4_from_ma_str(&s)
-        .map(is_public_bootstrap_ipv4)
-        .unwrap_or(false)
-}
-
-/// POST /v1/register TCP: peer's own public DM listen — not relay bootstrap or relay hop.
-pub(crate) fn is_peer_own_coord_register_tcp(
-    ma: &Multiaddr,
-    local_peer_id: &str,
-    relay_bootstraps: &HashSet<String>,
-    preferred_relay_peer_id: Option<&str>,
-) -> bool {
-    if !is_coord_register_tcp_multiaddr(ma) {
-        return false;
-    }
-    let terminal = terminal_p2p_peer_id(ma)
-        .map(|p| p.to_string())
-        .unwrap_or_default();
-    if terminal != local_peer_id {
-        return false;
-    }
-    let s = ma.to_string();
-    if let Some(relay) = preferred_relay_peer_id {
-        if s.contains(&format!("/p2p/{relay}")) {
-            return false;
-        }
-    }
-    if let Some(ip) = ipv4_from_ma_str(&s) {
-        if let Some(port) = s
-            .split("/tcp/")
-            .nth(1)
-            .and_then(|p| p.split('/').next())
-            .and_then(|p| p.parse::<u16>().ok())
-        {
-            if is_relay_bootstrap_tcp(&ip.to_string(), port, relay_bootstraps) {
-                return false;
-            }
-        }
-    }
-    true
-}
-
-/// WAN coord dial filter: `/p2p-circuit` only (bare public TCP is often relay bootstrap, not peer DM).
-pub(crate) fn filter_coord_dial_addrs(addrs: Vec<Multiaddr>) -> Vec<Multiaddr> {
-    sort_coord_dial_multiaddrs(
-        addrs
-            .into_iter()
-            .filter(|ma| is_relay_circuit_multiaddr(ma))
-            .collect(),
-    )
-}
-
-/// Prefer IPv4 TCP relay circuits (Android DM transport is TCP-only).
-pub(crate) fn sort_coord_dial_multiaddrs(mut addrs: Vec<Multiaddr>) -> Vec<Multiaddr> {
-    addrs.sort_by_key(|ma| {
-        let s = ma.to_string();
-        if is_relay_circuit_multiaddr(ma) {
-            if s.contains("/ip4/") && s.contains("/tcp/") {
-                0u8
-            } else if s.contains("/ip6/") && s.contains("/tcp/") {
-                1
-            } else {
-                2
-            }
-        } else {
-            3
-        }
-    });
-    addrs
-}
-
-/// WAN coord dials: IPv4/dns4 TCP relay circuits only (DM transport is TCP; IPv6 relay often fails).
-pub(crate) fn filter_coord_relay_dial_platform(mut addrs: Vec<Multiaddr>) -> Vec<Multiaddr> {
-    addrs.retain(|ma| !is_relay_circuit_multiaddr(ma) || is_coord_relay_tcp_circuit_multiaddr(ma));
-    addrs.retain(|ma| {
-        if !is_relay_circuit_multiaddr(ma) {
-            return true;
-        }
-        let s = ma.to_string();
-        s.contains("/ip4/") || s.contains("/dns4/")
-    });
-    addrs
-}
-
 /// docker0 / podman / common CNI bridges — not reachable for DM dial (see user logs: 172.17–172.20).
 pub(crate) fn is_docker_or_link_local_ipv4(ip: std::net::Ipv4Addr) -> bool {
     let o = ip.octets();
     (o[0] == 169 && o[1] == 254) || (o[0] == 172 && (17..=20).contains(&o[1]))
 }
-
-/// Dial only well-known bootstrap hosts at their resolved public IPs (or relay circuit).
-
-/// Expand `0.0.0.0` / `::` listeners into concrete LAN addresses for coord/mDNS peerstore.
 
 #[cfg(test)]
 static OS_SNAPSHOT_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -633,8 +384,7 @@ pub(crate) fn set_os_network_snapshot_for_tests(snap: OsNetworkSnapshot) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::multiaddr_local::Multiaddr;
-
+    
     fn snap_cell_default_wifi_stale_in_ifaddrs() -> LocalNetworkProfile {
         let _guard = os_network_snapshot_test_lock();
         set_os_network_snapshot_for_tests(OsNetworkSnapshot {
@@ -708,68 +458,6 @@ mod tests {
     }
 
     #[test]
-    fn peer_own_coord_register_rejects_relay_bootstrap_hop() {
-        let local = "16Uiu2HAm5zdGNzac9hYfCNQZTnANbxWytcMty9twy7u942fT7MCk";
-        let relay = "12D3KooWKUiRKKzspUQShSLWVwxgp1HnSAs3EgDLCQbXn5iGHGhF";
-        let bootstraps = relay_bootstrap_tcp_keys(&["/ip4/159.223.110.159/tcp/28048".to_string()]);
-        // Bootstrap hop accidentally ending with local peer id must still be rejected.
-        let hop: Multiaddr = format!("/ip4/159.223.110.159/tcp/28048/p2p/{relay}/p2p/{local}")
-            .parse()
-            .unwrap();
-        assert!(!is_peer_own_coord_register_tcp(
-            &hop,
-            local,
-            &bootstraps,
-            Some(relay),
-        ));
-        let own_public: Multiaddr = format!("/ip4/203.0.113.50/tcp/41234/p2p/{local}")
-            .parse()
-            .unwrap();
-        assert!(is_peer_own_coord_register_tcp(
-            &own_public,
-            local,
-            &bootstraps,
-            Some(relay),
-        ));
-        let bootstrap_as_own: Multiaddr = format!("/ip4/159.223.110.159/tcp/28048/p2p/{local}")
-            .parse()
-            .unwrap();
-        assert!(!is_peer_own_coord_register_tcp(
-            &bootstrap_as_own,
-            local,
-            &bootstraps,
-            Some(relay),
-        ));
-    }
-
-    #[test]
-    fn relay_bootstrap_tcp_keys_parses_ip4_base() {
-        let keys = relay_bootstrap_tcp_keys(&["/ip4/159.223.110.159/tcp/28048".to_string()]);
-        assert!(keys.contains("159.223.110.159:28048"));
-    }
-
-    #[test]
-    fn publishable_rejects_docker_bridge_listen() {
-        for ip in ["172.17.0.1", "172.18.0.1", "172.19.0.1", "172.20.0.1"] {
-            let ma: Multiaddr = format!("/ip4/{ip}/tcp/41295").parse().unwrap();
-            assert!(!is_publishable_listen_addr(&ma), "must reject {ip}");
-        }
-    }
-
-    #[test]
-    fn coord_dial_ipv4_relay_before_ipv6() {
-        let v6: Multiaddr = "/ip6/2001:41d0:203:2ca6::/tcp/4001/p2p/QmbLHAnMoJPWSCR5Zhtx6BHJX9KiKNN6tpvbUcqanj75Nb/p2p-circuit/p2p/16Uiu2HAm5KP74oCyKi9sfYYA9P2FtpdjZCE2WQwxH1w2FTV1Kp3P"
-            .parse()
-            .unwrap();
-        let v4: Multiaddr = "/ip4/54.38.47.166/tcp/4001/p2p/QmbLHAnMoJPWSCR5Zhtx6BHJX9KiKNN6tpvbUcqanj75Nb/p2p-circuit/p2p/16Uiu2HAm5KP74oCyKi9sfYYA9P2FtpdjZCE2WQwxH1w2FTV1Kp3P"
-            .parse()
-            .unwrap();
-        let out = sort_coord_dial_multiaddrs(vec![v6.clone(), v4.clone()]);
-        assert_eq!(out[0], v4);
-        assert_eq!(out[1], v6);
-    }
-
-    #[test]
     fn prefer_lan_dial_ipv4_skips_loopback_docker_cgnat() {
         let cgnat: std::net::Ipv4Addr = "100.64.0.2".parse().unwrap();
         let docker: std::net::Ipv4Addr = "172.17.0.1".parse().unwrap();
@@ -780,14 +468,6 @@ mod tests {
             Some(lan)
         );
         assert!(prefer_lan_dial_ipv4([loopback, docker, cgnat]).is_none());
-    }
-
-    #[test]
-    fn dm_dial_rejects_cgnat_tcp() {
-        let cgnat: Multiaddr = "/ip4/100.64.0.2/tcp/41234".parse().unwrap();
-        assert!(!is_dm_dial_multiaddr(&cgnat));
-        let lan: Multiaddr = "/ip4/192.168.0.5/tcp/41234".parse().unwrap();
-        assert!(is_dm_dial_multiaddr(&lan));
     }
 
     #[test]

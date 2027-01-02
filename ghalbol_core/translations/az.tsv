@@ -98,7 +98,7 @@ locked_hint	Söhbətləri göstərmək üçün parolunuzu daxil edin. Şəbəkə
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Hələ söhbət yoxdur
-no_chats_body	1:1 söhbətə başlamaq üçün QR skan edin və ya dəvət yapışdırın.
+no_chats_body	Söhbətə başlamaq üçün QR skan edin və ya dəvət yapışdırın.
 no_matches	Uyğunluq yoxdur
 try_different_search	Başqa axtarış sınayın.
 select_a_chat	Söhbət seçin

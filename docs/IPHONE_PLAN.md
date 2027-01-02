@@ -17,7 +17,8 @@ Written on 2026-12-30 so that anybody can go on from here. Everything is in pull
 - Two copies of the app on a simulated iPhone rang and talked: GhalBol's own page, way "Direct", sound in both directions for half an hour with 26 and 29 short gaps (run 53014904376).
 - That call was also ended, and the message about it stands in the chat. Every page of Settings, "Write to us" up to its arrival, the private key, the password, the language, the App log and the question before Delete account work (run 53037793045).
 - A long press in a field offers Copy, Cut and Paste also when another field had the focus (`patches/makepad/menu_of_the_field_in_focus.rs.patch`), and the whole test passed for the first time, with all five pictures for the App Store (run 53072739053).
-- The account opens by itself when Apple's signal starts the app, while the window still asks for the password, as on Android (`kept_open.rs`). Written, not yet tried.
+- The account opens by itself when Apple's signal starts the app, while the window still asks for the password, as on Android (`kept_open.rs`). In run 53311237072 a message arrived after such a start before the password was typed. For that a simulated iPhone needs `application-identifier` in the program, or the Keychain refuses every key (`scripts/build_ios_app.sh`).
+- Categories, and the pages on an iPhone held sideways, work (the same run).
 - The package for the store is built, checked and signed with a test certificate (run 53003647861). Only Apple's own check is left.
 - Some parts are written but have not run; see [What is written](#what-is-written).
 

@@ -271,7 +271,7 @@ Storage is only consumed by actual pending messages.
 Delete immediately after:
 
 - Recipient has received the message.
-- The sender's account was [blocked for good](ACCOUNT_BLOCK.md), except the notices to its contacts.
+- The sender's or the recipient's account was [blocked for good](ACCOUNT_BLOCK.md), with its records of delivered messages and its wake-up addresses. Only the notices to its contacts stay until they are fetched.
 - Recipient doesn't want the message (a blocked sender). Only its contents go; the sender still sees it as waiting until it expires.
 
 Delete after TTL:

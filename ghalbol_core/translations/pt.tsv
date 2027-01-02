@@ -98,7 +98,7 @@ locked_hint	Introduza a palavra-passe para ver as conversas. A rede continua lig
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Ainda sem conversas
-no_chats_body	Leia um QR ou cole um convite para iniciar uma conversa 1:1.
+no_chats_body	Leia um QR ou cole um convite para iniciar uma conversa.
 no_matches	Sem resultados
 try_different_search	Experimente outra pesquisa.
 select_a_chat	Selecione uma conversa

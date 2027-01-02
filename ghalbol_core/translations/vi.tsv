@@ -98,7 +98,7 @@ locked_hint	Nhập mật khẩu để xem các cuộc trò chuyện. Mạng vẫ
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Chưa có cuộc trò chuyện
-no_chats_body	Quét mã QR hoặc dán lời mời để bắt đầu trò chuyện 1:1.
+no_chats_body	Quét mã QR hoặc dán lời mời để bắt đầu trò chuyện.
 no_matches	Không có kết quả
 try_different_search	Thử tìm kiếm khác.
 select_a_chat	Chọn một cuộc trò chuyện

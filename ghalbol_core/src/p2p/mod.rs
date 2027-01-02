@@ -1,7 +1,6 @@
 //! In-process native DM worker (shared by FFI and the Unix-socket daemon).
 
 pub mod call_active;
-pub mod connectivity_diag;
 pub mod native_log;
 pub mod network_transport;
 

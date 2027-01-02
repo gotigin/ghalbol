@@ -98,7 +98,7 @@ locked_hint	Shkruaj fjalëkalimin për të parë bisedat. Rrjeti mbetet i lidhur
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Ende pa biseda
-no_chats_body	Skano një QR ose ngjit një ftesë për të nisur një bisedë 1:1.
+no_chats_body	Skano një QR ose ngjit një ftesë për të nisur një bisedë.
 no_matches	Asnjë rezultat
 try_different_search	Provo një kërkim tjetër.
 select_a_chat	Zgjidh një bisedë

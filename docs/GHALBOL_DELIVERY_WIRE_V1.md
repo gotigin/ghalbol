@@ -38,7 +38,7 @@ Sign with the device identity key (algorithm-specific, same rules as `POST /v1/r
 1. `session.open` — `{ "type": "session.open", "identity_wire": "…" }`
 2. Server → `session.challenge` — `{ "type": "session.challenge", "nonce_hex": "…" }`
 3. `session.auth` — `{ "type": "session.auth", "signature_hex": "…" }`
-4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`, `account.block`). `blocked` is there if this account was [blocked](ACCOUNT_BLOCK.md): the signed text. It can still fetch what waits for it. `wake_key` (base64url, P-256) is there if the server can wake a paused Android phone, `wake_apple: true` if it can wake an iPhone
+4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`, `account.block`). A [blocked](ACCOUNT_BLOCK.md) account gets `forbidden` with the signed text in `block` instead. `wake_key` (base64url, P-256) is there if the server can wake a paused Android phone, `wake_apple: true` if it can wake an iPhone
 
 After `session.ready`, the connection is bound to `identity_wire`. All mailbox operations on this socket are scoped to that identity.
 
@@ -231,10 +231,10 @@ Only if `session.ready` has a `wake_key` or `wake_apple`. `wake.set` gives the p
 ### `account.block`, `account.find`
 
 ```json
-{ "type": "account.block", "identity_wire": "…", "at_ms": 1798875000000, "signature_hex": "…", "keep": ["message id"] }
+{ "type": "account.block", "identity_wire": "…", "at_ms": 1798875000000, "signature_hex": "…" }
 ```
 
-Blocks the account for good; see [ACCOUNT_BLOCK.md](ACCOUNT_BLOCK.md) for the signed text. Needs **no** session, because the signature says it all. Answer `account.block.ok`, also if it was blocked before; the first block stays. Everything of the account that waits for others expires at once, except the messages in `keep`, which counts only in a session of that account. At most 10 new blocks an hour from one internet address (`rate_limited`).
+Blocks the account for good; see [ACCOUNT_BLOCK.md](ACCOUNT_BLOCK.md) for the signed text. Needs **no** session, because the signature says it all. Answer `account.block.ok`, also if it was blocked before; the first block stays. Everything from and for the account is deleted, queued or finished, and its wake-up addresses. Only its notices stay until they are fetched: one queued message for each recipient, up to 16 KB, with the `message_id` `blocked-` and the last 24 characters of the recipient's `identity_wire`. Other people's outbox lists lose the rows that went to it.
 
 ```json
 { "type": "account.find", "starts": ["ab", "c41"] }
@@ -251,7 +251,7 @@ Which accounts are blocked, among those whose SHA-256 of the `identity_wire` beg
 { "type": "account.blocked", "block": { "identity_wire": "…", "at_ms": 0, "signature_hex": "…" } }
 ```
 
-To every open connection of an account, when it was blocked.
+To every open connection of an account, when it was blocked. Then the server closes it (1008).
 
 ### `message.inbound`
 
@@ -416,7 +416,7 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 |------|---------|
 | `unauthorized` | Auth failed |
 | `rate_limited` | Socket exceeded the per-second frame budget |
-| `forbidden` | Cross-peer access; or message `forbidden: account blocked` (earlier versions give up sending because of the first word) with the signed text in `block`, when the sender or the recipient is [blocked](ACCOUNT_BLOCK.md) |
+| `forbidden` | Cross-peer access; or message `forbidden: account blocked` (earlier versions give up sending because of the first word) with the signed text in `block`, when the sender or the recipient is [blocked](ACCOUNT_BLOCK.md), or a blocked account signs in |
 | `quota_exceeded` | Upload would exceed byte allocation or per-peer pending message count |
 | `invalid_envelope` | Parse/sig/cipher failure |
 | `not_found` | Unknown message_id |

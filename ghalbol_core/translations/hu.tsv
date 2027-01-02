@@ -98,7 +98,7 @@ locked_hint	A csevegések megjelenítéséhez adja meg a jelszavát. A hálózat
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Még nincsenek csevegések
-no_chats_body	1:1 csevegés indításához olvasson be egy QR-kódot, vagy illesszen be egy meghívót.
+no_chats_body	Csevegés indításához olvasson be egy QR-kódot, vagy illesszen be egy meghívót.
 no_matches	Nincs találat
 try_different_search	Próbáljon más keresést.
 select_a_chat	Válasszon csevegést

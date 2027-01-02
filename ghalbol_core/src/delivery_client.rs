@@ -285,9 +285,6 @@ pub async fn connect_and_auth(
     )
     .await?;
     native_log::info("delivery", "ws session.ready");
-    if let Some(block) = ready.get("blocked") {
-        crate::account_block::learned_meanwhile(block);
-    }
     let knows = |feature: &str| {
         ready.get("features").and_then(Value::as_array).is_some_and(|f| f.iter().any(|name| name == feature))
     };
@@ -1252,8 +1249,8 @@ async fn send_block(ws_url: &str, frame: &Value) -> Result<(), String> {
     recv_until_type(&mut read, &mut write, "account.block.ok", &mut meanwhile, None).await.map(drop)
 }
 
-/// Tell the contacts, for at most `telling`, and then block the account. Their messages stay in the
-/// mailbox, everything else of the account goes.
+/// Tell the contacts, for at most `telling`, and then block the account. These notices stay in the
+/// mailbox until they are fetched, everything else of the account is deleted there.
 pub(crate) fn blocking_block(
     url: &str,
     ident: &crate::DecryptedIdentity,
@@ -1261,8 +1258,8 @@ pub(crate) fn blocking_block(
     notices: Vec<crate::account_block::Notice>,
     telling: Duration,
 ) -> Result<(), String> {
-    /// The mailbox takes no longer list.
-    const MOST_KEPT: usize = 5_000;
+    /// The mailbox takes 8,192 waiting messages from one account.
+    const MOST_TOLD: usize = 5_000;
     let (ws_url, ident, frame) = (ws_url_from_base(url), ident.clone(), block_frame(block)?);
     on_delivery_io_thread(move || {
         crate::rustls_init::ensure_rustls_crypto_provider();
@@ -1273,22 +1270,19 @@ pub(crate) fn blocking_block(
                 // Nobody is told of a block that the server can't do yet.
                 return Err("the mailbox doesn't know blocked accounts".into());
             }
-            let (until, mut keep) = (std::time::Instant::now() + telling, Vec::new());
-            for n in notices.iter().take(MOST_KEPT) {
+            let until = std::time::Instant::now() + telling;
+            for n in notices.iter().take(MOST_TOLD) {
                 if std::time::Instant::now() >= until {
                     break;
                 }
                 let sent = session
                     .upload_text(&ident, &n.message_id, &n.recipient_wire, &n.text, Some(&n.about), now_ms(), None)
                     .await;
-                match sent {
-                    Ok(_) => keep.push(n.message_id.clone()),
-                    Err(e) => native_log::debug("delivery", format!("a contact was not told: {e}")),
+                if let Err(e) = sent {
+                    native_log::debug("delivery", format!("a contact was not told: {e}"));
                 }
             }
-            let mut with_kept = frame.clone();
-            with_kept["keep"] = json!(keep);
-            let blocked = match session.tell(&with_kept).await {
+            let blocked = match session.tell(&frame).await {
                 Ok(()) => session.answer("account.block.ok").await.map(drop),
                 Err(e) => Err(e),
             };
@@ -1384,7 +1378,7 @@ pub(crate) async fn upload_availability_to_all(
 #[cfg(test)]
 mod tests {
     /// Contacts are told first and can still fetch it, whoever asks finds the block, and the account
-    /// itself may come in but not write.
+    /// itself doesn't get in any more.
     #[tokio::test(flavor = "multi_thread")]
     async fn a_blocked_account_is_known_to_its_contacts_and_writes_to_nobody() {
         use crate::account_block::{Look, Notice, Statement};
@@ -1397,7 +1391,7 @@ mod tests {
 
         let block = Statement::sign(&stolen, super::now_ms()).unwrap();
         let notice = Notice {
-            message_id: "blocked-contact".into(),
+            message_id: crate::account_block::notice_id(&contact.identity_wire()),
             recipient_wire: contact.identity_wire(),
             text: "told".into(),
             about: block.about().unwrap(),
@@ -1411,14 +1405,15 @@ mod tests {
 
         let mut hers = super::connect_and_auth(&url, &contact, None).await.unwrap();
         let waiting = hers.recv_push().await.unwrap().expect("the notice");
-        assert_eq!(waiting["message_id"], "blocked-contact", "{waiting}");
+        assert_eq!(waiting["message_id"], crate::account_block::notice_id(&contact.identity_wire()), "{waiting}");
         let look = Look::about(&[stolen.identity_wire(), other.identity_wire()]);
         let found = hers.find_blocked(&look).await.unwrap();
         assert_eq!(found.iter().filter_map(Statement::checked).collect::<Vec<_>>(), [block.clone()]);
 
-        let mut theirs = super::connect_and_auth(&url, &stolen, None).await.expect("may still fetch");
-        let (to, now) = (contact.identity_wire(), super::now_ms());
-        let refused = theirs.upload_text(&stolen, "late", &to, "hello", None, now, None).await;
+        let refused = super::connect_and_auth(&url, &stolen, None).await;
+        assert_eq!(refused.err().as_deref(), Some("forbidden: account blocked"));
+        let (to, now) = (stolen.identity_wire(), super::now_ms());
+        let refused = hers.upload_text(&contact, "late", &to, "hello", None, now, None).await;
         assert_eq!(refused.unwrap_err(), "forbidden: account blocked");
 
         // Once more, from someone who has only the key.

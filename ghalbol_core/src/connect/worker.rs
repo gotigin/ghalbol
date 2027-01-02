@@ -1,6 +1,6 @@
 //! Main connect worker loop — mDNS + TCP + Noise + mux.
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, VecDeque};
 use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex};
 
@@ -113,8 +113,6 @@ const CALL_SESSION_SILENT_LIMIT: std::time::Duration = std::time::Duration::from
 /// A new session has this long, handshake included, to bring the voice back. The silence it was
 /// opened for says nothing about it.
 const CALL_SESSION_START_LIMIT: std::time::Duration = std::time::Duration::from_secs(6);
-static LAST_COORD_DIAL_SWEEP_MS: std::sync::atomic::AtomicI64 =
-    std::sync::atomic::AtomicI64::new(0);
 /// Last observed OS default transport discriminant for handover detection.
 static LAST_OS_DEFAULT_TRANSPORT: std::sync::atomic::AtomicU8 =
     std::sync::atomic::AtomicU8::new(0xff);
@@ -128,10 +126,6 @@ static LAST_NETWORK_LOOK_MS: std::sync::atomic::AtomicI64 = std::sync::atomic::A
 static SEEN_DOUBTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 /// The same for [`crate::background::dead`].
 static SEEN_DEAD: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-/// Storm throttle for coord public-TCP sweep (urgent/priority still win inside the pass).
-const COORD_DIAL_SWEEP_MS: i64 = 5_000;
-/// Outbound dial task uses a 4s connect timeout — wait before trying the next coord address.
-pub(crate) const DIAL_ADDR_ATTEMPT_WAIT_ITERS: u32 = 50;
 /// Before a contact on the local network is dialed again. Doubles with every failure.
 const LAN_DIAL_PAUSE_MS: i64 = 3_000;
 const LAN_DIAL_MAX_PAUSE_MS: i64 = 120_000;
@@ -363,7 +357,6 @@ pub fn mark_peer_disconnected(
     session.set_peer_connected(peer, false);
     session.set_stream_ready(peer, false);
     session.clear_transport_hello_for_peer(peer);
-    crate::coord_runtime::note_peer_disconnect_urgent(peer);
     let _ = events_tx.send(GossipChatEvent::PeerDisconnected(peer.clone()));
 }
 
@@ -509,7 +502,7 @@ fn look_at_network() {
         );
         NETWORK_CHANGED_MS.store(chrono_now_ms(), Ordering::Relaxed);
         crate::reachability::network_changed();
-        crate::coord_runtime::coord_invalidate_presence_on_network_change();
+        crate::coord_runtime::network_changed();
         crate::background::doubt_connections();
         BridgeQuestion::with(BridgeQuestion::give_up);
         super::outbound::note_network_change();
@@ -542,23 +535,7 @@ fn run_connect_upkeep(
             super::peer_session::ask_still_there(&registry.writers, &peer, in_call);
         }
     }
-    crate::coord_runtime::coord_register_tick(&[]);
     crate::call_servers::tick(identity);
-
-    // TRANSPORT.md scale invariant: urgent → priority → capped background public-TCP dials.
-    let sweep_now = chrono_now_ms();
-    let last_sweep = LAST_COORD_DIAL_SWEEP_MS.load(std::sync::atomic::Ordering::Relaxed);
-    if crate::coord_runtime::coord_is_configured()
-        && sweep_now.saturating_sub(last_sweep) >= COORD_DIAL_SWEEP_MS
-    {
-        LAST_COORD_DIAL_SWEEP_MS.store(sweep_now, std::sync::atomic::Ordering::Relaxed);
-        spawn_scheduled_coord_dials(
-            Arc::clone(&registry),
-            Arc::clone(&session),
-            identity.clone(),
-            events_tx.clone(),
-        );
-    }
 
     resend_lost_call_signal(&registry, &session, &events_tx);
     retry_waiting_call_signals(identity, &registry, &session, &events_tx);
@@ -869,76 +846,6 @@ fn call_session_is_dead(
 ) -> bool {
     silence.is_some_and(|s| s >= patience(CALL_SESSION_SILENT_LIMIT))
         && age.is_none_or(|a| a >= patience(CALL_SESSION_START_LIMIT))
-}
-
-fn spawn_scheduled_coord_dials(
-    registry: Arc<PeerSessionRegistry>,
-    session: Arc<SessionState>,
-    identity: crate::DecryptedIdentity,
-    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
-) {
-    let mut priority = session.peers_with_pending_outbox();
-    if let Some(fg) = session.foreground_peer() {
-        if !priority.iter().any(|p| p == &fg) {
-            priority.push(fg);
-        }
-    }
-    let mut all = session.list_dm_peer_wires();
-    if let Some(ns) = session.app_namespace.as_deref() {
-        if let Ok(contacts) = crate::contacts_v1::list_contacts(ns) {
-            let known: HashSet<String> = all.iter().map(|p| p.to_ascii_lowercase()).collect();
-            all.extend(
-                contacts
-                    .into_iter()
-                    .filter(|c| c.has_public_key() && !known.contains(&c.public_key_hex.to_ascii_lowercase()))
-                    .map(|c| c.public_key_hex),
-            );
-        }
-    }
-    let connected: Vec<String> = all
-        .iter()
-        .filter(|p| super::peer_session::writer_open_for_peer(&registry.writers, p))
-        .cloned()
-        .collect();
-    let targets =
-        crate::coord_runtime::peers_for_lookup_tick(&[], &priority, &all, &connected);
-    if targets.is_empty() {
-        return;
-    }
-    tokio::spawn(async move {
-        for pk in targets {
-            if super::peer_session::writer_open_for_peer(&registry.writers, &pk)
-                || !session.may_show_address_to(&pk)
-            {
-                continue;
-            }
-            let addrs =
-                match crate::coord_runtime::lookup_dial_addrs_for_public_key_async(&pk).await {
-                    Ok(a) if !a.is_empty() => a,
-                    Ok(_) => continue,
-                    Err(_) => continue,
-                };
-            for addr in addrs.into_iter().take(2) {
-                if super::peer_session::writer_open_for_peer(&registry.writers, &pk) {
-                    break;
-                }
-                let reg = Arc::clone(&registry);
-                let sess = Arc::clone(&session);
-                let id = identity.clone();
-                let ev = events_tx.clone();
-                let peer = pk.clone();
-                tokio::spawn(dial_peer_tcp(
-                    reg, sess, id, ev, peer, addr.host, addr.port, false,
-                ));
-                for _ in 0..DIAL_ADDR_ATTEMPT_WAIT_ITERS {
-                    if super::peer_session::writer_open_for_peer(&registry.writers, &pk) {
-                        break;
-                    }
-                    tokio::time::sleep(std::time::Duration::from_millis(100)).await;
-                }
-            }
-        }
-    });
 }
 
 /// When to dial a contact on the local network next. Being found is one event, but the dial may

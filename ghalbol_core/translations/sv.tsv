@@ -98,7 +98,7 @@ locked_hint	Ange ditt lösenord för att visa chattar. Nätverket förblir anslu
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Inga chattar än
-no_chats_body	Skanna en QR-kod eller klistra in en inbjudan för att starta en 1:1-chatt.
+no_chats_body	Skanna en QR-kod eller klistra in en inbjudan för att starta en chatt.
 no_matches	Inga träffar
 try_different_search	Prova en annan sökning.
 select_a_chat	Välj en chatt

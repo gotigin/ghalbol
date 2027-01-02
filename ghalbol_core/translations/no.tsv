@@ -98,7 +98,7 @@ locked_hint	Skriv inn passordet for å vise chattene. Nettverket forblir tilkobl
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Ingen chatter ennå
-no_chats_body	Skann en QR-kode eller lim inn en invitasjon for å starte en 1:1-chat.
+no_chats_body	Skann en QR-kode eller lim inn en invitasjon for å starte en chat.
 no_matches	Ingen treff
 try_different_search	Prøv et annet søk.
 select_a_chat	Velg en chat

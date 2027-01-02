@@ -2,11 +2,11 @@
 
 **Status:** **Text messaging** uses [`ghalbol_delivery`](GHALBOL_DELIVERY.md) (mailbox). **Voice/video calls** use **native connect** (`ghalbol_core/src/connect/`) — LAN direct when possible, otherwise the coord byte bridge. Native connect is **not** the product path for chat text.
 
-**Scope:** Coord register/heartbeat and mDNS upkeep serve **presence** and **call reachability**. When `GHALBOL_DELIVERY_URL` is set, **all** product text uses the delivery mailbox — see `ghalbol_core/src/text_transport.rs` and [DESIGN.md](DESIGN.md) § Goals.
+**Scope:** The coord session, the bridge and mDNS serve **call reachability**. When `GHALBOL_DELIVERY_URL` is set, **all** product text uses the delivery mailbox — see `ghalbol_core/src/text_transport.rs` and [DESIGN.md](DESIGN.md) § Goals.
 
 **For AI / new sessions:** Read [AGENTS.md](../AGENTS.md) and [DESIGN.md](DESIGN.md) first. Transport changes must **not** move ack policy, outbox, or transcript merge into Makepad. **Start here:** § **Connectivity lifecycle** → § **Network truth** → § **Parallel LAN + WAN** → § **LAN ↔ WAN handover**. Transport reachability is **live-only** — see § **Caching policy**.
 
-**Shipping coord (`ghalbol_coord`):** signed presence (`POST /v1/register`, heartbeat), `GET /v1/peers/{identity}`, and **WAN call bridge** (`/v1/bridge/*` + WSS). See [COORDINATION_SERVER.md](COORDINATION_SERVER.md) and [ghalbol_coord/README.md](../ghalbol_coord/README.md).
+**Shipping coord (`ghalbol_coord`):** the **WAN call bridge** (`/v1/bridge/*` + WSS). Its address book (`/v1/register`, `/v1/peers/…`) is unused: the app neither publishes an address nor asks for one. See [COORDINATION_SERVER.md](COORDINATION_SERVER.md) and [ghalbol_coord/README.md](../ghalbol_coord/README.md).
 
 ---
 
@@ -19,55 +19,53 @@ GhalBol separates **chat protocol** from **transport**:
 | **Text messaging** | `ghalbol_delivery` WebSocket mailbox — E2E `delivery_msg_v1` ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)) |
 | **Calls (LAN + WAN)** | Noise + channel mux on native connect; **WAN** uses coord **byte bridge** ([GHALBOL_CONNECT_V1.md](GHALBOL_CONNECT_V1.md)) |
 | **Call transport** | **native connect** in `ghalbol_core/src/connect/` (tokio TCP + Noise + mux; mDNS LAN) |
-| **Discovery / presence** | `ghalbol_coord` register/lookup + mDNS (`_ghalbol._tcp.local`) for call dial |
+| **Discovery** | mDNS (`_ghalbol._tcp.local`) on the local network; the coord bridge everywhere else |
 | **Policy** | Text: `delivery_runtime`; calls: `connect/` + `dm_event_handler` |
 
 ---
 
 ## The prime directive — instant connect at any roster size (canonical)
 
-> Whenever two peers have *any* technically reachable path for a **call** — same LAN (mDNS/direct TCP), coord **public TCP** (when registered), or coord **bridge** — they should **connect within a few seconds**. **Text** uses delivery independently of native connect. Throttles and backoff exist to prevent **storms**, not to delay a peer with **active intent**.
+> Whenever two peers have *any* technically reachable path for a **call** — same LAN (mDNS/direct TCP) or coord **bridge** — they should **connect within a few seconds**. **Text** uses delivery independently of native connect. Throttles and backoff exist to prevent **storms**, not to delay a peer with **active intent**.
 
 ### Scale invariant (non-negotiable)
 
-A user may have **thousands of contacts**, most **stale** (offline, never registered, or coord lookup `404`). **Stale peers must not block a reachable peer.** Coord lookup passes split **urgent** (recent disconnect), **priority** (outbox or foreground chat), and **background** (LRU-capped sweep, `LOOKUP_BACKGROUND_CAP` = 4 per tick). Urgent and priority are **uncapped** and run first (`coord_runtime/lookup_schedule.rs` + connect upkeep public-TCP dial).
+A user may have **thousands of contacts**, most offline. **They cost nothing:** the app asks no server about its contacts. It holds one question open at coord (`GET /v1/bridge/pending?wait=…`), which is answered when somebody calls, and a call asks for its bridge at once. What an app asks of coord while nobody calls must not grow with the number of contacts: every request counts once per person online on the server.
 
 ### Instant-connect acceptance criteria (testable)
 
 1. **Reachable ⇒ connected within a few seconds** for a **call** (LAN session or call bridge) — independent of roster size. Text delivery polls separately.
-2. **Intent beats backoff** — open chat, queued message, or dropped call session skips 404 backoff for the urgent window.
-3. **No assumed-timer stalls** — see § **Event-driven async**.
-4. **Bounded coord HTTP** — background lookup cap per tick; no full-roster sequential storms.
+2. **No assumed-timer stalls** — see § **Event-driven async**.
+3. **Quiet coord HTTP** — one open question, no requests per contact.
 
 ### What violates the directive (forbidden)
 
-- Unbounded sequential coord lookups over the full roster.
-- Capping **urgent / priority** peers to “reduce coord load.”
-- Throttles that delay a peer with active intent because other peers are stale.
+- Asking coord about contacts, one by one or in rounds.
+- Throttles that delay a peer with active intent because other peers are offline.
 
 ---
 
 ## Parallel LAN + WAN transport (canonical)
 
-**Policy:** On Wi‑Fi, **LAN discovery** (mDNS + ephemeral TCP listen) and **coord presence** (register/heartbeat when publishable endpoints exist) **run together** so **calls** can dial. They are not mutually exclusive. **Text messaging** always uses `delivery_runtime` when the delivery URL is set — never gated on native connect.
+**Policy:** On Wi‑Fi, **LAN discovery** (mDNS + ephemeral TCP listen) and the **coord session** (the open question for calls) **run together** so **calls** can dial. They are not mutually exclusive. **Text messaging** always uses `delivery_runtime` when the delivery URL is set — never gated on native connect.
 
 ### Both stacks active (product requirement)
 
 | Path | Job while online |
 |------|------------------|
 | **LAN** (mDNS → direct TCP) | Call sessions when both peers share Wi‑Fi |
-| **Coord HTTP** | Presence phone book (public routable TCP when any), heartbeat, bridge signaling for WAN calls |
+| **Coord HTTP** | Bridge signaling for WAN calls |
 | **Delivery** (when configured) | **Authoritative text mailbox** — product chat path |
 
 **Required behaviour:**
 
-- **Do not stop coord register/heartbeat** because mDNS found a contact on LAN.
-- **Do not stop mDNS browse/listen** because coord registered or a WAN call used the bridge. Only "Hide my address" for everyone stops it: the app then neither announces itself nor searches the local network (`LanDiscovery::disappear`).
+- **Do not stop asking coord for calls** because mDNS found a contact on LAN.
+- **Do not stop mDNS browse/listen** because coord answers or a WAN call used the bridge. Only "Hide my address" for everyone stops it: the app then neither announces itself nor searches the local network (`LanDiscovery::disappear`).
 - **LAN connect is mDNS event-driven** — a contact is dialed only while announced, never from cached ports (§ **Ephemeral LAN TCP ports**).
 - **Calls:** prefer live LAN writer; if none, `POST /v1/bridge/request` + outbound WSS (`connect/bridge_ws.rs`, `outbound.rs`).
 - **Text:** never gated on native connect `chat_ready`; delivery worker owns send/recv.
 
-**Wrong docs/code:** treating text as a LAN/native-connect product path; treating coord as “idle backup” on Wi‑Fi; skipping register while on LAN; UI-owned dial/ack policy.
+**Wrong docs/code:** treating text as a LAN/native-connect product path; treating coord as “idle backup” on Wi‑Fi; UI-owned dial/ack policy.
 
 | Layer | LAN | WAN (calls) | Text |
 |-------|-----|-------------|------|
@@ -75,7 +73,7 @@ A user may have **thousands of contacts**, most **stale** (offline, never regist
 | **Per-peer** | Direct TCP session when discovered | Bridge-paired TCP (Noise+mux inside tunnel) | Mailbox only |
 | **Dial / discovery** | `Discovered` → dial **that** host:port | Bridge request + pending poll | Delivery register/poll |
 
-**Independence rule:** LAN health must **not** suppress coord heartbeat/register (and vice versa). Delivery ticks are independent of mDNS.
+**Independence rule:** LAN health must **not** suppress the question to coord (and vice versa). Delivery ticks are independent of mDNS.
 
 **Handover:** Peer leaves LAN → mDNS `Expired` drops LAN call session; **calls** fall back to bridge when placing/receiving; **text** continues on delivery.
 
@@ -143,12 +141,12 @@ Everything else: [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
 ┌────────────────────────────▼────────────────────────────────────┐
 │  delivery_runtime — text messaging                                    │
 │  connect/ — calls + bridge                                            │
-│  coord_runtime — register / heartbeat / lookup                    │
+│  coord_runtime — the configured call servers                      │
 │  dm_event_handler, transcripts, outbox policy                     │
 └────────────────────────────┬────────────────────────────────────┘
                              │ HTTPS + WSS
 ┌────────────────────────────▼────────────────────────────────────┐
-│  ghalbol_coord — presence + bridge (no DM bodies)               │
+│  ghalbol_coord — call bridge (no DM bodies)                     │
 │  ghalbol_delivery — text mailbox                                    │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -163,27 +161,27 @@ Binding rules — if another doc disagrees, update it to match this section.
 
 1. **Start on unlock, run until log out.** `host::start_network` starts connect + delivery workers. **Lock** leaves the node running. **Log out** stops it.
 2. **Watch the network continuously.** `refresh_os_network_truth` on each connect upkeep tick (~1s). `notify_network_change` may wake upkeep early when a platform hook wires it; shipping desktop/Android rely on the ~1s upkeep probe today. See § **Network truth**.
-3. **Publish coord endpoints when they change.** Public routable **TCP** listen (from ephemeral port + public IP when available) → `POST /v1/register`. **Re-register** on endpoint change, failed register, handover, or stale presence — **throttle** when unchanged (`should_throttle_register`, heartbeat every ~25s). Details: [COORDINATION_SERVER.md](COORDINATION_SERVER.md).
-4. **CGNAT / mobile-only peers** often have **no** public TCP to register. They still **heartbeat** when registered empty/minimal; **WAN calls** use `/v1/bridge/*`; **text** uses delivery only.
+3. **No address is published.** The app signs in to coord and asks there for calls; coord never learns where it listens.
+4. **With or without a public address the way is the same:** **WAN calls** use `/v1/bridge/*`; **text** uses delivery only.
 5. **LAN is per-peer and additive.** mDNS `Discovered` → dial that contact on LAN. mDNS `Expired` → drop LAN session; do not block delivery or bridge.
-6. **Coord unreachable ≠ app offline.** LAN mDNS may still work. Retry **all** `GHALBOL_COORD_URLS` on the regular coord tick. Do not invent a second WAN discovery path when coord is down.
-7. **Internet/coord recovery is event-driven** — resume register/lookup/bridge poll when HTTP works again; no full-process restart required.
-8. **Network switch readiness.** Path change → re-register if publishable endpoints changed, clear coord lookup backoff where applicable, reopen native sessions for **calls**.
-9. **Process restart.** On `host::start_network`, re-register when listen endpoints are known; do not trust in-memory presence from a prior process.
+6. **Coord unreachable ≠ app offline.** LAN mDNS may still work. Keep asking coord. Do not invent a second WAN discovery path when coord is down.
+7. **Internet/coord recovery is event-driven** — resume the bridge poll when HTTP works again; no full-process restart required.
+8. **Network switch readiness.** Path change → new connections to coord and new DNS answers (`coord_runtime::network_changed`), reopen native sessions for **calls**.
+9. **Process restart.** `host::start_network` signs in again; nothing from a prior process is trusted.
 
 **UI vs native:** `ghalbol_core` owns ack policy, outbox, delivery/read ticks, dial, and coord. Makepad uses **`host::set_app_visible`** and **`host::set_open_room`** only. Poll is **display** — never gate sends or acks in the UI.
 
 ---
 
-## Hybrid coord presence (WAN directory)
+## What coord knows about a device
 
-**Problem:** CGNAT/mobile peers cannot publish a dialable public inbound TCP port. They still need coord for **bridge call signaling** and optional **lookup of peers who do have public TCP**.
+**Problem:** most devices have no public inbound TCP port, and one that has should not tell it to everybody. Calls need a meeting point: the **bridge**.
 
 **Model (shipping):**
 
 | What | Who | How |
 |------|-----|-----|
-| **Public routable TCP** (`tcp://host:port`) | **Older apps only** | The app no longer registers its address, so nobody can look it up. It signs in and uses the bridge, as devices without a public address always did. |
+| **Public routable TCP** (`tcp://host:port`) | **Nobody** | No published version of the app registers its address or can look one up. The server still has the routes for very old builds. |
 | **LAN TCP** | **Never on coord** | Same-subnet peers use mDNS only. |
 | **WAN call reachability (CGNAT)** | **Bridge** | `POST /v1/bridge/request` + both sides dial `GET /v1/bridge/connect` (WSS). No server-side circuit row. |
 | **Text (CGNAT / all)** | **Delivery** | Mailbox — not coord. |
@@ -246,12 +244,11 @@ mDNS Expired → remove_session; set_peer_on_local_lan false
   → text: unchanged (delivery)
 
 Device left LAN (mobile-data) → refresh_os_network_truth
-  → OS default-route change → `coord_invalidate_presence_on_network_change`
-    (clear published TCP endpoints + lookup backoff; force relay presence /
-     re-register — does **not** tear down a live local relay circuit listen)
+  → OS default-route change → `coord_runtime::network_changed`
+    (connections to coord and DNS answers of the old network are dropped)
   → mDNS state purged on LAN loss paths in network_transport / connect upkeep
 
-Wi‑Fi return → connect upkeep detects `os=` flip → coord invalidate + register when endpoints change
+Wi‑Fi return → connect upkeep detects `os=` flip → the same
   → mDNS browse on the existing ephemeral listen → `Discovered` → LAN session again (calls)
   → same OS-route invalidate path when `os=` flips wifi↔cell/ethernet
 ```
@@ -323,7 +320,7 @@ Typical flow ([GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md)):
 4. WAN calls: bridge when no LAN writer.
 5. text: delivery when configured.
 
-**Coord lookup** (`GET /v1/peers/{public_key_hex}`) returns online peers with routable TCP endpoints — only older apps still register one; dialed only if the address may be shown to that peer. It does **not** replace mDNS on LAN.
+Coord does **not** tell where a contact is: no address is registered there, and the app does not ask.
 
 ---
 
@@ -347,7 +344,7 @@ Typical flow ([GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md)):
 
 **LAN re-discovery:** mDNS query interval must stay **short** (seconds) via project mDNS config. Fast LAN recovery must work when coord/delivery WAN paths are down.
 
-**Wi‑Fi toggle recovery (summary):** connectivity notify → fresh ephemeral listen + mDNS republish + purge stale candidates; coord `schedule_register_presence_force` when listen/public IP changes. Do not destructive-restart mDNS every tick (port churn storm).
+**Wi‑Fi toggle recovery (summary):** connectivity notify → fresh ephemeral listen + mDNS republish + purge stale candidates. Do not destructive-restart mDNS every tick (port churn storm).
 
 See [DESIGN.md](DESIGN.md) § dial strategy. No UI dial policy or RFC1918 guessing from coord rows.
 
@@ -355,18 +352,17 @@ See [DESIGN.md](DESIGN.md) § dial strategy. No UI dial policy or RFC1918 guessi
 
 ## Event-driven async — avoid assumed timers (canonical)
 
-Whenever policy waits on work with **unknown duration** (TCP connect, bridge WSS, HTTP register, mDNS discovery), use **workers + events**, not “sleep N then retry.”
+Whenever policy waits on work with **unknown duration** (TCP connect, bridge WSS, mDNS discovery), use **workers + events**, not “sleep N then retry.”
 
 1. **Worker** — owns the operation until success/failure (dial task, bridge accept, delivery poll).
-2. **Policy** — reacts to events (session up → drain outbox; expired → clear LAN; HTTP ok → set registered).
-3. **Timers** — guardrails only: storm throttles, heartbeat/register dedupe (`should_throttle_register`: ~10s when registered, ~2s when not), delivery WSS reconnect backoff (1s doubling, cap 60s; cut short after a pause of the app, on a new network and when the app comes to the front), bridge accept backoff, in-flight dial observation.
+2. **Policy** — reacts to events (session up → drain outbox; expired → clear LAN).
+3. **Timers** — guardrails only: storm throttles, delivery WSS reconnect backoff (1s doubling, cap 60s; cut short after a pause of the app, on a new network and when the app comes to the front), bridge accept backoff, in-flight dial observation.
 
 | Area | Worker | Policy reacts to |
 |------|--------|------------------|
 | LAN connect | `dial_peer_tcp`, mDNS forwarder | `Discovered`, connect result, `Expired` |
 | WAN call | bridge request + WSS | pending poll, WSS open, mux ready |
 | text | delivery_runtime | mailbox push + upkeep; ping after 4 min of silence or a pause (`background::doubts`), nothing arrives in 8 s → new connection; reconnect backoff on WSS drop (not connect poll) |
-| Register | `coord_register_tick` | endpoint diff, failure, stale presence |
 | Makepad | — | Poll **display only** |
 
 **Anti-pattern:** upkeep loops that re-kick the same recovery without a new event.
@@ -379,12 +375,10 @@ Configure **`GHALBOL_COORD_URLS`** in `apps/ghalbol/env/development.env` / `prod
 
 | Action | Policy |
 |--------|--------|
-| **Register / heartbeat** | Every reachable coord URL in the list |
-| **Lookup** | Try URLs **in order**; stop on first success for that attempt |
-| **Reconnect** | After drop, repeat lookup from the first server |
-| **Unreachable** | Keep retrying all entries; LAN mDNS unaffected |
+| **Ask for calls** | The first URL in the list |
+| **Unreachable** | Keep retrying; LAN mDNS unaffected |
 
-Each URL is **HTTP(S) presence + bridge WSS on the same host**. Coord may name another of our call servers for a bridge, `relay-<name>.ghalbol.com`: [COORDINATION_SERVER.md](COORDINATION_SERVER.md#several-call-servers).
+Each URL is **HTTP(S) + bridge WSS on the same host**. Coord may name another of our call servers for a bridge, `relay-<name>.ghalbol.com`: [COORDINATION_SERVER.md](COORDINATION_SERVER.md#several-call-servers).
 
 ---
 
@@ -394,12 +388,10 @@ Each URL is **HTTP(S) presence + bridge WSS on the same host**. Coord may name a
 
 | Data | Source |
 |------|--------|
-| Peer WAN mux dial targets (relay `/p2p-circuit`) | `GET /v1/peers/{public_key}` — filter live; no disk |
-| Peer public TCP on coord row | Same live lookup (public TCP dial before bridge on call path) |
 | LAN TCP port | mDNS events only |
 | Bridge tokens | Short-lived; from bridge API responses only |
 
-**In-memory OK:** storm throttles, bridge accept backoff, coord lookup backoff, mDNS candidate set for **expire/failover** — not timer re-dial.
+**In-memory OK:** storm throttles, bridge accept backoff, mDNS candidate set for **expire/failover** — not timer re-dial.
 
 **Resource ceilings (DoS / dial storms):** `coord_dial` expands `GHALBOL_COORD_DIAL` + DNS to at most **16** TCP targets; bridge accept keeps at most **32** concurrent `accept_bridge_pending` tasks; the call screen rejects pictures with a side over 4096 before allocating textures.
 
@@ -422,9 +414,8 @@ Each URL is **HTTP(S) presence + bridge WSS on the same host**. Coord may name a
 | `connect/lan_discovery.rs` | mDNS publish/browse |
 | `connect/bridge_*.rs` | WAN call bridge client |
 | `delivery_runtime.rs` | text |
-| `coord_runtime/` | Register, heartbeat, lookup JSON (`register.rs`, `presence.rs`, `lookup.rs`) |
+| `coord_runtime.rs` | The configured call servers, network change |
 | `p2p/network_transport.rs` | OS network truth |
-| `dm_transport/` | Dial-address parsing helpers |
 
 ---
 
@@ -437,7 +428,6 @@ The UI calls `ghalbol_core::host`. Do not rename without a version bump:
 - `host::send_text` (WAN → delivery when configured)
 - `host::poll_event` — UI refresh only
 - Contact APIs → `register_dm_peer` / `sync_contacts`
-- Coord: register, heartbeat, lookup ([COORDINATION_SERVER.md](COORDINATION_SERVER.md))
 
 ---
 
@@ -451,7 +441,6 @@ The UI calls `ghalbol_core::host`. Do not rename without a version bump:
 | Guest scans host QR | `connect_invite_v1.rs` |
 | No full connect stop on contact upsert | `register_dm_peer` |
 | OS default route drives `profile=` | `network_transport.rs`, `android_network.rs`, `linux_network.rs`, `windows_network.rs` |
-| Register when publishable endpoints **change** | `coord_runtime/register.rs` |
 | mDNS LAN dials from **events** only | `connect/worker.rs`, `lan_discovery.rs` |
 
 ---
@@ -462,7 +451,7 @@ The UI calls `ghalbol_core::host`. Do not rename without a version bump:
 2. **Mutual QR requirement** — guest-only host key is intentional.
 3. **Inventing a second WAN discovery path when coord fails** — forbidden; retry coord + use delivery for text.
 4. **Blocking text on native connect `chat_ready`** — text is delivery.
-5. **Skipping coord register on Wi‑Fi because LAN works** — parallel stacks.
+5. **Not asking coord for calls on Wi‑Fi because LAN works** — parallel stacks.
 6. **`if_addrs`-only network mode** — use § **Network truth**.
 7. **Caching coord or LAN dial targets on disk** — § **Caching policy**.
 8. **Stable LAN port assumptions** — § **Ephemeral LAN TCP ports**.
@@ -479,7 +468,7 @@ Use App log `Native/flow` (~30s) plus tagged `connect`, `coord`, `bridge`, `deli
 | # | Milestone | Typical tag |
 |---|-----------|-------------|
 | 1 | Node up | `connect: TCP listen …` |
-| 2 | Coord registered | `coord: registered …` |
+| 2 | Coord session | `bridge: …` |
 | 3 | LAN peer found | `connect: mdns discovered …` |
 | 4 | Session up | `chat_ready` / `PeerConnected` |
 | 5 | WAN call bridge | `bridge: bridge request ok` → `wss connecting` |

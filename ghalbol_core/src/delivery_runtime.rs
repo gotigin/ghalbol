@@ -397,6 +397,12 @@ fn delivery_worker_loop(ws_url: String) {
                 sleep_secs_interruptible(2, stop).await;
                 continue;
             }
+            if crate::account_block::mailbox_is_closed() {
+                // The call servers may not have it yet.
+                crate::account_block::upkeep();
+                sleep_secs_interruptible(2, stop).await;
+                continue;
+            }
             let mut pulse = Pulse::new(Instant::now(), crate::background::doubts());
             let dead = crate::background::dead();
             match connect_and_auth(&ws_url, &ident, Some(stop_flag())).await {

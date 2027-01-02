@@ -1904,7 +1904,7 @@ impl App {
             "delivery" => {
                 // The number of waiting messages comes a moment later: `take_job_results`.
                 crate::bg_jobs::start_delivery_state(self.namespace.clone());
-                let body = delivery_text(host::delivery_connected(), None);
+                let body = self.own_block_text().unwrap_or_else(|| delivery_text(host::delivery_connected(), None));
                 self.show_sheet(cx, page, &i18n::tr("delivery_short"), body, &i18n::tr("refresh"));
             }
             "log" => {

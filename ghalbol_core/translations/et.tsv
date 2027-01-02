@@ -90,7 +90,7 @@ still_unlocking	Avamine kestab…
 unlocking	Avamine…
 locked_hint	Vestluste nägemiseks sisesta parool. Võrguühendus jääb alles.
 no_chats_yet	Vestlusi veel pole
-no_chats_body	1:1 vestluse alustamiseks skanni QR või kleebi kutse.
+no_chats_body	Vestluse alustamiseks skanni QR või kleebi kutse.
 no_matches	Vasteid pole
 try_different_search	Proovi teist otsingut.
 select_a_chat	Vali vestlus
