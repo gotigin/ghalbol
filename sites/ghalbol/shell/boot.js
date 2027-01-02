@@ -296,7 +296,9 @@
     window.addEventListener('gotigin:lang', function (event) {
       langButton.textContent = event.detail.lang.toUpperCase();
     });
-    if (location.hash === '#product') document.getElementById('product').scrollIntoView();
+    // The buttons of the text page point at its own sections; #product is the old name of the last one.
+    var section = { '#story': 'story', '#see': 'see', '#get': 'get', '#product': 'get' }[location.hash];
+    if (section) document.getElementById(section).scrollIntoView();
   }
   var reload = document.getElementById('boot-reload');
   if (reload) reload.addEventListener('click', function () { location.reload(); });

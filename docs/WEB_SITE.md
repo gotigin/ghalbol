@@ -61,7 +61,7 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 | Home `/` | `sites/ghalbol/src/` (`main.rs`, `ui.rs`, `locale.rs`) → Makepad wasm, built single-threaded (`cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`) |
 | Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`) and the home page as text (`home.html`, `home.css`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
 | HTML pages | `sites/ghalbol/static/` (`privacy/`, `encryption/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
-| Media | `sites/ghalbol/static/media/` — app icon, home page picture and `link-preview.jpg` (drawn from `sites/ghalbol/pictures/` by `make-pictures.sh`) |
+| Media | `sites/ghalbol/static/media/` — app icon, the home page's pictures (`hero-wide`, `hero-tall`, `server`, `call`; the same files in `resources/media/`) and `link-preview.jpg` (drawn from `sites/ghalbol/pictures/` by `make-pictures.sh`) |
 | Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home and the invite page do not |
 | Hosting config | `sites/ghalbol/firebase.json` → staged `public/` |
 | Project | `sites/ghalbol/.firebaserc` → **`ghalbol`** |

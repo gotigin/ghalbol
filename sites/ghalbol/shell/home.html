@@ -5,106 +5,159 @@
             <header class="ht-top">
                 <a class="ht-brand" href="/"><img data-src="/media/icon.webp" width="40" height="40" alt=""><noscript><img src="/media/icon.webp" width="40" height="40" alt=""></noscript><span>GhalBol</span></a>
                 <nav class="ht-nav" aria-label="Site" data-i18n-aria-label="nav_site">
-                    <a href="#product" data-i18n="nav_messenger">Messenger</a>
-                    <a href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" target="_blank" rel="noopener" data-i18n="plat_windows">Windows</a>
-                    <a href="/download/linux" data-i18n="nav_linux">Linux</a>
-                    <a href="/privacy" data-i18n="privacy">Privacy</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="nav_play">Play Store</a>
-                    <a href="https://github.com/gotigin/ghalbol" target="_blank" rel="noopener">GitHub</a>
+                    <a href="#story" data-i18n="nav_how">How it works</a>
+                    <a href="#see" data-i18n="nav_see">What we see</a>
+                    <a href="/encryption" data-i18n="encryption">Encryption</a>
+                    <a href="#get" data-i18n="get_app">Get GhalBol</a>
                     <button type="button" id="home-text-lang" hidden>EN</button>
                 </nav>
             </header>
             <main>
-                <section class="ht-band">
-                    <div class="ht-hero">
-                        <div>
-                            <p class="ht-eyebrow">GhalBol</p>
-                            <h1 data-i18n="hero_title">No border between two people.</h1>
-                            <p class="ht-lede" data-i18n="hero_lede">1:1 text and voice/video calls — no phone number, keys and transcripts on your device.</p>
-                            <p class="ht-btns">
-                                <a class="ht-go" href="#product" data-i18n="cta_see">See the messenger</a>
-                                <a class="ht-btn" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="cta_play">Get it on Play</a>
-                            </p>
+                <section class="ht-hero">
+                    <div class="ht-copy">
+                        <h1 data-i18n="hero_title">No border between people.</h1>
+                        <p class="ht-lede" data-i18n="hero_lede">Messages and calls that only you and the people you talk to can open. No phone number, no email address.</p>
+                        <p class="ht-btns">
+                            <a class="ht-go" href="#get" data-i18n="get_app">Get GhalBol</a>
+                            <a class="ht-btn" href="#story" data-i18n="cta_how">How it protects you</a>
+                        </p>
+                    </div>
+                    <img class="ht-wide" data-src="/media/hero-wide.webp" width="1920" height="1000" alt=""><noscript><img class="ht-wide" src="/media/hero-wide.webp" width="1920" height="1000" alt=""></noscript>
+                    <img class="ht-tall" data-src="/media/hero-tall.webp" width="780" height="780" alt=""><noscript><img class="ht-tall" src="/media/hero-tall.webp" width="780" height="780" alt=""></noscript>
+                </section>
+                <section class="ht-band ht-night" id="story">
+                    <h2 data-i18n="story_title">Follow one message.</h2>
+                    <p class="ht-lede" data-i18n="story_lede">You write “I have arrived.” This is what happens next.</p>
+                    <div class="ht-cards">
+                        <div class="ht-step">
+                            <div class="ht-pic"><span class="ht-sent" data-i18n="story_msg">I have arrived.</span></div>
+                            <div>
+                                <h3 data-i18n="step1_title">Your device locks it.</h3>
+                                <p data-i18n="step1_body">It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.</p>
+                                <p class="ht-tech">ECDH · AES-256-GCM</p>
+                            </div>
                         </div>
+                        <div class="ht-step">
+                            <div class="ht-pic"><img data-src="/media/server.webp" width="660" height="548" alt=""><noscript><img src="/media/server.webp" width="660" height="548" alt=""></noscript><span class="ht-cipher" aria-hidden="true">riNzzcnPkDkj p4Wa8uvY4ZbQ d9tiFYw8sjrm vx6fW3E4pyTU 4sKEIc/VmMqc VIX9/zfK7XOW pxKRrpfPuKBC</span></div>
+                            <div>
+                                <h3 data-i18n="step2_title">We carry it, and we can’t open it.</h3>
+                                <p data-i18n="step2_body">This is how your words look on our server. We have no key that turns them back.</p>
+                                <p class="ht-tech">End-to-end</p>
+                            </div>
+                        </div>
+                        <div class="ht-step">
+                            <div class="ht-pic"><span class="ht-got" data-i18n="story_msg">I have arrived.</span></div>
+                            <div>
+                                <h3 data-i18n="step3_title">Only their device opens it.</h3>
+                                <p data-i18n="step3_body">It tells us that the message has arrived. We erase the box at once.</p>
+                                <p class="ht-tech">SQLite secure_delete</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="ht-last" data-i18n="story_last">Nobody picks it up? Then we erase it after 30 days.</p>
+                </section>
+                <section class="ht-band" id="see">
+                    <h2 data-i18n="see_title">What our server sees.</h2>
+                    <p class="ht-lede" data-i18n="see_lede">We would rather tell you exactly what we see than promise that we see nothing.</p>
+                    <div class="ht-cards">
+                        <div class="ht-card ht-cant">
+                            <h3 data-i18n="cant_title">We can’t see</h3>
+                            <ul>
+                                <li data-i18n="cant_write">What you write</li>
+                                <li data-i18n="cant_photos">Your photos and voice notes</li>
+                                <li data-i18n="cant_calls">What you say and show in a call</li>
+                                <li data-i18n="cant_key">Your private key and your password</li>
+                            </ul>
+                        </div>
+                        <div class="ht-card">
+                            <h3 data-i18n="do_title">We do see</h3>
+                            <ul>
+                                <li data-i18n="do_record">Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.</li>
+                                <li data-i18n="do_calls">When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.</li>
+                                <li data-i18n="do_address">Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="ht-btns"><a class="ht-btn" href="/encryption" data-i18n="see_more">See the whole list</a></p>
+                </section>
+                <section class="ht-band ht-calls">
+                    <div class="ht-two">
                         <div>
-                            <img class="ht-feature" data-src="/media/feature.webp" width="1072" height="714" alt="GhalBol: private encrypted messaging and calls" aria-label="GhalBol: private encrypted messaging and calls" data-i18n-aria-label="hero_alt">
-                            <noscript><img class="ht-feature" src="/media/feature.webp" width="1072" height="714" alt="GhalBol: private encrypted messaging and calls"></noscript>
+                            <h2 data-i18n="calls_title">Calls go straight to the other person.</h2>
+                            <p class="ht-lede" data-i18n="calls_body">Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.</p>
+                            <p class="ht-lede" data-i18n="calls_hide">You don’t want the other person to see your internet address? Switch on “Hide my address”.</p>
+                            <p class="ht-tech">AES-256-GCM · QUIC</p>
+                        </div>
+                        <div class="ht-phone"><img data-src="/media/call.webp" width="620" height="1102" alt=""><noscript><img src="/media/call.webp" width="620" height="1102" alt=""></noscript></div>
+                    </div>
+                </section>
+                <section class="ht-band">
+                    <h2 data-i18n="own_title">What is yours stays yours.</h2>
+                    <p class="ht-lede" data-i18n="own_lede">Take it with you whenever you like. The app explains each choice, and you decide.</p>
+                    <div class="ht-cards">
+                        <div class="ht-card">
+                            <h3 data-i18n="own_contacts_title">Your contacts</h3>
+                            <p data-i18n="own_contacts_body">Save them in a file: locked with a password, or open, so that you can read it yourself.</p>
+                            <p class="ht-tech">JSON</p>
+                        </div>
+                        <div class="ht-card">
+                            <h3 data-i18n="own_account_title">Your account</h3>
+                            <p data-i18n="own_account_body">It is a key, made on your own device. See it, save it, and open your account on a new device.</p>
+                            <p class="ht-tech">secp256k1 · Ed25519 · P-256</p>
+                        </div>
+                        <div class="ht-card">
+                            <h3 data-i18n="own_chats_title">Your chats</h3>
+                            <p data-i18n="own_chats_body">They are stored locked on your own device, not on our server. Keep a locked copy if you want one.</p>
+                            <p class="ht-tech">XChaCha20-Poly1305 · Argon2id</p>
                         </div>
                     </div>
                 </section>
-                <section class="ht-band ht-alt" id="product">
-                    <p class="ht-eyebrow" data-i18n="product_eyebrow">Product</p>
-                    <h2 data-i18n="product_title">GhalBol messenger</h2>
-                    <div class="ht-cards">
-                        <div class="ht-card">
-                            <h3 data-i18n="feat_e2e_title">End-to-end chat</h3>
-                            <p data-i18n="feat_e2e_body">Messages are sealed on your device. The delivery mailbox holds only opaque ciphertext until the recipient acknowledges it.</p>
-                        </div>
-                        <div class="ht-card">
-                            <h3 data-i18n="feat_call_title">Voice &amp; video calls</h3>
-                            <p data-i18n="feat_call_body">Calls connect directly between the devices when possible, otherwise through a light bridge that never decrypts media.</p>
-                        </div>
-                        <div class="ht-card">
-                            <h3 data-i18n="feat_id_title">Device-owned identity</h3>
-                            <p data-i18n="feat_id_body">Each install creates a local cryptographic identity. Invite with QR or link — no phone number or social login.</p>
-                        </div>
-                    </div>
+                <section class="ht-band ht-night">
+                    <h2 data-i18n="check_title">For those who want to check.</h2>
+                    <p class="ht-lede" data-i18n="check_lede">Well-known building blocks, and open source code. Don’t take our word for it.</p>
+                    <dl>
+                        <div><dt data-i18n="check_messages">Messages</dt><dd>ECDH · AES-256-GCM · ECDSA / Ed25519</dd></div>
+                        <div><dt data-i18n="check_link">Connection between two devices</dt><dd>Noise XX · X25519 · ChaCha20-Poly1305 · BLAKE2s</dd></div>
+                        <div><dt data-i18n="check_calls">Calls</dt><dd>X25519 · HKDF · AES-256-GCM · QUIC</dd></div>
+                        <div><dt data-i18n="check_device">On your device</dt><dd>Argon2id · XChaCha20-Poly1305</dd></div>
+                        <div><dt data-i18n="check_promise">What we don’t promise</dt><dd data-i18n="check_promise_body">No outside company has examined GhalBol’s security yet. We write the limits down too, openly.</dd></div>
+                    </dl>
                     <p class="ht-btns">
-                        <a class="ht-go" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="cta_google_play">Google Play</a>
-                        <a class="ht-go" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" target="_blank" rel="noopener" data-i18n="cta_microsoft_store">Microsoft Store</a>
-                        <a class="ht-btn" href="/download/linux" data-i18n="cta_linux_dl">Linux download</a>
+                        <a class="ht-go" href="/encryption" data-i18n="check_read">Read how it works</a>
+                        <a class="ht-btn" href="https://github.com/gotigin/ghalbol" target="_blank" rel="noopener" data-i18n="check_source">Source code on GitHub</a>
                     </p>
                 </section>
-                <section class="ht-band">
-                    <p class="ht-eyebrow" data-i18n="invite_eyebrow">GhalBol · Invites</p>
-                    <h2 data-i18n="invite_band_title">Scan once. Connect when online.</h2>
-                    <p data-i18n="invite_step1">Share your https://ghalbol.com/connect/… link or QR from Invite in GhalBol.</p>
-                    <p data-i18n="invite_step2">They open it in GhalBol (or install from Play / Microsoft Store / Linux first).</p>
-                    <p data-i18n="invite_step3">When both are reachable, chat and calls connect.</p>
-                </section>
-                <section class="ht-band ht-alt">
-                    <p class="ht-eyebrow" data-i18n="plat_eyebrow">GhalBol · Platforms</p>
-                    <h2 data-i18n="plat_title">Android, Windows, Linux</h2>
+                <section class="ht-band" id="get">
+                    <h2 data-i18n="get_app">Get GhalBol</h2>
+                    <p class="ht-lede" data-i18n="get_lede">Install it, share your invitation as a link or QR picture, and talk.</p>
                     <div class="ht-cards">
                         <div class="ht-card">
-                            <h3 data-i18n="plat_android">Android</h3>
-                            <p data-i18n="plat_android_body">Install GhalBol from Play. Verified App Links open invites straight into the app when possible.</p>
-                            <a class="ht-go" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="cta_open_play">Open Play Store</a>
+                            <h3>Android</h3>
+                            <a class="ht-go" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="cta_google_play">Google Play</a>
                         </div>
                         <div class="ht-card">
-                            <h3 data-i18n="plat_windows">Windows</h3>
-                            <p data-i18n="invite_install">Install the app</p>
+                            <h3>Windows</h3>
                             <a class="ht-go" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" target="_blank" rel="noopener" data-i18n="cta_microsoft_store">Microsoft Store</a>
                         </div>
                         <div class="ht-card">
-                            <h3 data-i18n="plat_linux">Linux x86_64</h3>
-                            <p data-i18n="plat_linux_body">Extract the release archive, then ./install.sh (per-user) or ./run.sh to try in place.</p>
-                            <a class="ht-btn" href="/download/linux" data-i18n="cta_linux_dl">Linux download</a>
+                            <h3>Linux</h3>
+                            <a class="ht-btn" href="/download/linux" data-i18n="download">Download</a>
                         </div>
                     </div>
-                </section>
-                <section class="ht-band">
-                    <p class="ht-eyebrow" data-i18n="names_eyebrow">Names</p>
-                    <h2 data-i18n="names_title">Trademark, company, brand</h2>
-                    <p data-i18n="names_body">Gotigin is the trademark (Where Technology Meets Discovery). GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED is the company. GhalBol is the brand for communication products; this site is ghalbol.com. The messenger is what ships today. Package names and the domain stay ghalbol — one word.</p>
+                    <p data-i18n="mac_soon">Mac coming soon.</p>
                 </section>
             </main>
-            <footer class="ht-band ht-alt" id="home-text-foot">
-                <p class="ht-btns">
-                    <a class="ht-btn" href="/privacy" data-i18n="privacy">Privacy</a>
-                    <a class="ht-btn" href="/terms" data-i18n="terms">Terms</a>
-                    <a class="ht-btn" href="/support" data-i18n="support">Support</a>
-                    <a class="ht-btn" href="/data-deletion" data-i18n="data_deletion">Data deletion</a>
-                    <a class="ht-btn" href="/cancellation" data-i18n="cancellation">Cancellation</a>
-                    <a class="ht-btn" href="/about" data-i18n="about">About</a>
+            <footer class="ht-foot" id="home-text-foot">
+                <p class="ht-links">
+                    <a href="/encryption" data-i18n="encryption">Encryption</a>
+                    <a href="/privacy" data-i18n="privacy">Privacy</a>
+                    <a href="/terms" data-i18n="terms">Terms</a>
+                    <a href="/support" data-i18n="support">Support</a>
+                    <a href="/data-deletion" data-i18n="data_deletion">Data deletion</a>
+                    <a href="/cancellation" data-i18n="cancellation">Cancellation</a>
+                    <a href="/about" data-i18n="about">About</a>
+                    <a href="https://gotigin.com/" target="_blank" rel="noopener">gotigin.com</a>
                 </p>
-                <p class="ht-btns">
-                    <a class="ht-btn" href="https://play.google.com/store/apps/details?id=com.ghalbol" target="_blank" rel="noopener" data-i18n="play">Play</a>
-                    <a class="ht-btn" href="https://apps.microsoft.com/detail/9NQPZD5HTJP9" target="_blank" rel="noopener" data-i18n="plat_windows">Windows</a>
-                    <a class="ht-btn" href="/download/linux" data-i18n="nav_linux">Linux</a>
-                    <a class="ht-btn" href="https://gotigin.com/" target="_blank" rel="noopener">gotigin.com</a>
-                </p>
-                <p><bdi>Gotigin · GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · GhalBol</bdi></p>
-                <p><bdi>© 2026 GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</bdi></p>
+                <p><bdi>GhalBol · GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED · © 2027</bdi></p>
             </footer>
         </div>
