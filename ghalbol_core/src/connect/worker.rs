@@ -542,7 +542,10 @@ fn run_connect_upkeep(
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let in_call = lost || running_call(&session).is_some();
     let poll_every = if in_call { BRIDGE_PENDING_POLL_CALL_MS } else { BRIDGE_PENDING_POLL_MS };
-    if !crate::coord_runtime::coord_is_configured() {
+    // The call server lets a blocked account ask nothing.
+    let blocked =
+        session.app_namespace.as_deref().is_some_and(|ns| crate::account_block::own_block(ns).is_some());
+    if blocked || !crate::coord_runtime::coord_is_configured() {
         return;
     }
     let Some(number) = BridgeQuestion::with(|q| q.next(chrono_now_ms(), poll_every)) else {

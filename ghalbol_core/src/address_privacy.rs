@@ -177,6 +177,10 @@ mod tests {
                 crate::connect::worker::close_blocked_sessions(&state, &registry, &mut blocked);
                 assert_eq!(registry.session_peers().len(), open);
             }
+            crate::account_block::block_own_in_test(NS, &ours);
+            for direct in [true, false] {
+                assert!(!connects(&ours, &new_identity(), direct, false).await, "own account blocked");
+            }
         })
         .await
         .unwrap();
@@ -184,7 +188,7 @@ mod tests {
 
     /// The connection may be older than the block.
     #[tokio::test]
-    async fn a_blocked_contact_does_not_ring_on_an_open_session() {
+    async fn neither_a_blocked_contact_nor_a_call_to_a_blocked_account_rings_on_an_open_session() {
         use crate::call_state::{CallPhase, clear_peer, peer_call_phase};
         use crate::connect::types::PendingCallSignal;
         use crate::connect::util::chrono_now_ms;
@@ -208,8 +212,13 @@ mod tests {
             writers: PeerSessionRegistry::new(our_wire.clone()).writers.clone(),
         };
         host::add_contact(NS, &their_wire, None).unwrap();
-        for (blocked, call_id) in [(false, "before-block"), (true, "after-block")] {
+        for (blocked, own, call_id) in
+            [(false, false, "before-block"), (true, false, "after-block"), (false, true, "own-account-blocked")]
+        {
             host::set_blocked(NS, &their_wire, blocked).unwrap();
+            if own {
+                crate::account_block::block_own_in_test(NS, &ours);
+            }
             let frame = build_call_signal_frame(
                 &their_session,
                 &PendingCallSignal {
@@ -225,7 +234,7 @@ mod tests {
             .unwrap();
             dispatch_mux_payload(CHANNEL_MSG, &frame, &ctx).await;
             let rings = peer_call_phase(&their_wire) == CallPhase::IncomingRinging;
-            assert_eq!(rings, !blocked, "blocked={blocked}");
+            assert_eq!(rings, !blocked && !own, "{call_id}");
             clear_peer(&their_wire);
         }
         crate::p2p::set_app_ui_visible(false);
