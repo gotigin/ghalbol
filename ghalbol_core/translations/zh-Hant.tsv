@@ -188,6 +188,7 @@ ask_password_title	何時詢問密碼
 ask_away	離開 5 分鐘後
 ask_start	GhalBol 啟動時
 ask_start_body	更新後或這部裝置重新開機後也會詢問。
+ask_arrives	即使尚未輸入密碼，訊息和來電也會送達。
 ask_never	在這部裝置上不詢問
 ask_never_body	任何人只要能在解鎖狀態下使用這部裝置，就能開啟你的聊天。
 ask_password_note	「鎖定」、「登出」和「只顯示這個聊天」一律會詢問。你的密碼和私鑰仍可使用。
@@ -509,6 +510,8 @@ allow_lock_screen	鎖定畫面上的來電
 allow_microphone	麥克風
 allow_camera	相機
 background_switch	即使該頁面上的開關已經打開，仍然不夠：請點按旁邊的文字，然後選擇無限制使用。\n\n“允許在背景使用” → “無限制”
+was_off	GhalBol 曾關閉：{from} – {to}
+was_off_body	這段時間內，訊息和來電無法送達。等待中的訊息正在送達。你可能有未接來電。
 
 # ——— Your turn ———
 filter_all	全部

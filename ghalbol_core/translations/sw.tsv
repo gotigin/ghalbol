@@ -188,6 +188,7 @@ ask_password_title	Wakati wa kuomba nenosiri
 ask_away	Baada ya kuwa mbali dakika 5
 ask_start	GhalBol inapoanza
 ask_start_body	Pia baada ya sasisho, au baada ya kifaa hiki kuwashwa upya.
+ask_arrives	Ujumbe na simu huingia hata kabla hujaweka nenosiri.
 ask_never	Usiombe kwenye kifaa hiki
 ask_never_body	Yeyote anayeweza kutumia kifaa hiki kikiwa kimefunguliwa anaweza kufungua gumzo zako.
 ask_password_note	"Funga", "Ondoka" na "Onyesha gumzo hili tu" huomba kila wakati. Nenosiri lako na ufunguo wako binafsi vinaendelea kufanya kazi.
@@ -509,6 +510,8 @@ allow_lock_screen	Simu kwenye skrini iliyofungwa
 allow_microphone	Maikrofoni
 allow_camera	Kamera
 background_switch	Ikiwa swichi kwenye ukurasa huo tayari imewashwa, hiyo haitoshi: gusa maneno yaliyo kando yake na uchague matumizi bila kikomo.\n\n“Ruhusu matumizi ya chinichini” → “Yasiyodhibitiwa”
+was_off	GhalBol ilikuwa imezimwa: {from} – {to}
+was_off_body	Wakati huu ujumbe na simu hazikuweza kukufikia. Ujumbe uliokuwa ukisubiri unaingia sasa. Huenda kuna simu ambazo hukupokea.
 
 # ——— Your turn ———
 filter_all	Zote

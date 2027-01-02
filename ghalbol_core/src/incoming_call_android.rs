@@ -20,6 +20,7 @@ mod imp {
 
     const CALL_PAGE: &str = "GhalbolCallActivity";
     const BATTERY: &str = "GhalbolBattery";
+    const OFF: &str = "GhalbolOff";
     const REPLY: &str = "GhalbolReply";
     /// What a tap opens, in `GhalbolChatNotices.java`.
     const CHAT_NOTICES: &str = "GhalbolChatNotices";
@@ -662,6 +663,58 @@ mod imp {
         with_context(|env, context| {
             let service = app_class(env, context, ONLINE_SERVICE)?;
             env.call_static_method(&service, jni_str!("stop"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn online_service_connected(connected: bool) -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(&service, jni_str!("setConnected"), jni_sig!("(Z)V"), &[JValue::Bool(connected)])?;
+            Ok(())
+        })
+    }
+
+    pub fn account_opened() -> Result<String, String> {
+        let mut answer = String::new();
+        with_context(|env, context| {
+            let off = app_class(env, context, OFF)?;
+            let text = env
+                .call_static_method(
+                    &off,
+                    jni_str!("opened"),
+                    jni_sig!("(Landroid/content/Context;)Ljava/lang/String;"),
+                    &[JValue::Object(context)],
+                )?
+                .l()?;
+            answer = jni::objects::JString::cast_local(env, text)?.try_to_string(env)?;
+            Ok(())
+        })?;
+        Ok(answer)
+    }
+
+    pub fn logged_out() -> Result<(), String> {
+        with_context(|env, context| {
+            let off = app_class(env, context, OFF)?;
+            env.call_static_method(
+                &off,
+                jni_str!("forget"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn left_closed() -> Result<(), String> {
+        with_context(|env, context| {
+            let off = app_class(env, context, OFF)?;
+            env.call_static_method(
+                &off,
+                jni_str!("leftClosed"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
             Ok(())
         })
     }
@@ -1667,6 +1720,37 @@ pub fn stay_online(on: bool) {
     }
 }
 
+/// Whether the lasting notice may say that messages and calls can come.
+#[cfg(target_os = "android")]
+pub(crate) fn show_connected(connected: bool) {
+    if let Err(e) = imp::online_service_connected(connected) {
+        crate::flow_log::warn("app", format!("background service: {e}"));
+    }
+}
+
+/// See `GhalbolOff.java`.
+#[cfg(target_os = "android")]
+pub(crate) fn account_opened() -> String {
+    imp::account_opened().unwrap_or_else(|e| {
+        crate::flow_log::warn("app", format!("time without the app: {e}"));
+        String::new()
+    })
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn logged_out() {
+    if let Err(e) = imp::logged_out() {
+        crate::flow_log::warn("app", format!("time without the app: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn left_closed() {
+    if let Err(e) = imp::left_closed() {
+        crate::flow_log::warn("app", format!("notice that the app is off: {e}"));
+    }
+}
+
 #[cfg(target_os = "android")]
 pub(crate) use imp::device_key;
 
@@ -2107,6 +2191,7 @@ pub fn write_notice_texts() {
         "notify_update_title",
         "notify_update_body",
         "notify_on",
+        "err_network",
         "first_start_note",
         "notify_unlock_to_receive",
         "notify_incoming_call",

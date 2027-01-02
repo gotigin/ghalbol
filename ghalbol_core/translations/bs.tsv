@@ -188,6 +188,7 @@ ask_password_title	Kada tražiti lozinku
 ask_away	Nakon 5 minuta odsutnosti
 ask_start	Kada se GhalBol pokrene
 ask_start_body	Također nakon ažuriranja ili ponovnog pokretanja ovog uređaja.
+ask_arrives	Poruke i pozivi stižu i prije nego što unesete lozinku.
 ask_never	Ne pitaj na ovom uređaju
 ask_never_body	Ko god može koristiti ovaj uređaj dok je otključan, može otvoriti vaše razgovore.
 ask_password_note	„Zaključaj“, „Odjava“ i „Prikaži samo ovaj razgovor“ uvijek traže lozinku. Vaša lozinka i privatni ključ i dalje rade.
@@ -509,6 +510,8 @@ allow_lock_screen	Pozivi na zaključanom ekranu
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	Ako je prekidač na toj stranici već uključen, to nije dovoljno: dodirnite riječi pored njega i izaberite korištenje bez ograničenja.\n\n“Omogućavanje korištenja u pozadini” → “Neograničeno”
+was_off	GhalBol je bio isključen: {from} – {to}
+was_off_body	U ovom periodu poruke i pozivi nisu mogli stići do vas. Poruke na čekanju stižu sada. Možda ste propustili pozive.
 
 # ——— Your turn ———
 filter_all	Sve

@@ -188,6 +188,7 @@ ask_password_title	Mgbe a ga-ajụ okwuntughe
 ask_away	Mgbe nkeji 5 gachara ị nọghị
 ask_start	Mgbe GhalBol malitere
 ask_start_body	Nakwa mgbe emelitechara ya, ma ọ bụ mgbe ngwaọrụ a malitechara ọzọ.
+ask_arrives	Ozi na oku na-abata ọbụna tupu i tinye okwuntughe.
 ask_never	Ajụla na ngwaọrụ a
 ask_never_body	Onye ọ bụla nwere ike iji ngwaọrụ a mgbe ọ na-emeghe nwere ike imepe nkata gị.
 ask_password_note	"Kpọchie", "Pụọ" na "Gosi naanị nkata a" na-ajụ mgbe niile. Okwuntughe gị na igodo nzuzo gị ka na-arụ ọrụ.
@@ -509,6 +510,8 @@ allow_lock_screen	Oku na ihuenyo mkpọchi
 allow_microphone	Maikrofon
 allow_camera	Kamera
 background_switch	Ọ bụrụ na agbanyelarị bọtịnụ dị na ibe ahụ, nke ahụ ezughị: pịa okwu ndị dị n'akụkụ ya wee họrọ iji ya na-enweghị oke.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol anọghị: {from} – {to}
+was_off_body	N'oge a, ozi na oku enweghị ike iru gị aka. Ozi ndị na-eche na-abata ugbu a. O nwere ike ịbụ na oku ụfọdụ zaghị.
 
 # ——— Your turn ———
 filter_all	Ha niile

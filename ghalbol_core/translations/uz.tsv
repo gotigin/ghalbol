@@ -188,6 +188,7 @@ ask_password_title	Parol qachon soʻralsin
 ask_away	5 daqiqa yoʻq boʻlgandan keyin
 ask_start	GhalBol ishga tushganda
 ask_start_body	Yangilanishdan yoki bu qurilma qayta yongandan keyin ham.
+ask_arrives	Xabarlar va qoʻngʻiroqlar parolni kiritishdan oldin ham keladi.
 ask_never	Bu qurilmada soʻralmasin
 ask_never_body	Bu qurilmadan qulfi ochiq paytda foydalana oladigan har kim suhbatlaringizni ocha oladi.
 ask_password_note	"Qulflash", "Chiqish" va "Faqat shu chatni koʻrsatish" doim soʻraydi. Parolingiz va shaxsiy kalitingiz ishlashda davom etadi.
@@ -509,6 +510,8 @@ allow_lock_screen	Qulflangan ekrandagi qo‘ng‘iroqlar
 allow_microphone	Mikrofon
 allow_camera	Kamera
 background_switch	O‘sha sahifadagi tugma allaqachon yoqilgan bo‘lsa ham, bu yetarli emas: yonidagi so‘zlarga bosing va cheklovsiz foydalanishni tanlang.\n\n“Fonda ishlashiga ruxsat berish” → “Cheklanmagan”
+was_off	GhalBol oʻchiq edi: {from} – {to}
+was_off_body	Bu vaqtda xabarlar va qoʻngʻiroqlar sizga yetib kela olmadi. Kutayotgan xabarlar hozir kelmoqda. Javobsiz qoʻngʻiroqlar boʻlishi mumkin.
 
 # ——— Your turn ———
 filter_all	Hammasi

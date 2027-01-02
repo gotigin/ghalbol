@@ -188,6 +188,7 @@ ask_password_title	Kur të kërkohet fjalëkalimi
 ask_away	Pas 5 minutash larg
 ask_start	Kur niset GhalBol
 ask_start_body	Edhe pas një përditësimi ose rinisjeje të kësaj pajisjeje.
+ask_arrives	Mesazhet dhe thirrjet vijnë edhe para se të shkruash fjalëkalimin.
 ask_never	Mos kërko në këtë pajisje
 ask_never_body	Kushdo që mund ta përdorë këtë pajisje kur është e zhbllokuar, mund t'i hapë bisedat e tua.
 ask_password_note	"Kyç", "Dil" dhe "Shfaq vetëm këtë bisedë" e kërkojnë gjithmonë. Fjalëkalimi dhe çelësi yt privat vazhdojnë të funksionojnë.
@@ -509,6 +510,8 @@ allow_lock_screen	Thirrjet në ekranin e kyçjes
 allow_microphone	Mikrofoni
 allow_camera	Kamera
 background_switch	Nëse çelësi në atë faqe është tashmë i ndezur, kjo nuk mjafton: prekni fjalët pranë tij dhe zgjidhni përdorimin pa kufizime.\n\n“Lejo përdorimin në sfond” → “Pa kufizim”
+was_off	GhalBol ishte i fikur: {from} – {to}
+was_off_body	Gjatë kësaj kohe mesazhet dhe thirrjet nuk mund të të arrinin. Mesazhet në pritje po vijnë tani. Mund të kesh thirrje të humbura.
 
 # ——— Your turn ———
 filter_all	Të gjitha

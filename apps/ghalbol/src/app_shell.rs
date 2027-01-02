@@ -1929,6 +1929,7 @@ impl App {
             page if crate::app_sounds::of_page(page).is_some() => self.show_sounds(cx, page),
             page if page.starts_with("contacts_") => self.open_contacts_file_page(cx, page),
             "background" => self.show_background_sheet(cx),
+            crate::app_help::OFF_PAGE => self.show_off_sheet(cx),
             "allow" => self.show_allow_sheet(cx),
             "password" => self.show_sheet(
                 cx,

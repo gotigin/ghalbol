@@ -115,6 +115,10 @@
             android:name="dev.makepad.android.GhalbolBattery"
             android:process=":alarm"
             android:exported="false" />
+        <!-- The app has stopped although nobody logged out: say so. -->
+        <receiver
+            android:name="dev.makepad.android.GhalbolOff"
+            android:exported="false" />
         <!-- What was typed under "Reply" on a notice. -->
         <receiver
             android:name="dev.makepad.android.GhalbolReply"

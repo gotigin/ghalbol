@@ -188,6 +188,7 @@ ask_password_title	Engtikah nge password zawh tur
 ask_away	Minute 5 awm loh hnuah
 ask_start	GhalBol a intan hian
 ask_start_body	Update hnuah emaw, he device hi restart hnuah pawh.
+ask_arrives	Password i chhut hma pawhin thuchah leh call a lo thleng thin.
 ask_never	He device-ah hian zawt suh
 ask_never_body	He device hi a inhawn laia hmang thei apiangin i chat-te an hawng thei.
 ask_password_note	"Khar", "Chhuak" leh "He chat chauh hi entir rawh" chuan an zawt fo. I password leh i private key a la hman theih reng.
@@ -509,6 +510,8 @@ allow_lock_screen	Lock screen-a call
 allow_microphone	Microphone
 allow_camera	Camera
 background_switch	Chu page-a switch chu on tawh mah se, a tawk lo: a bula thu awmte chu hmet la, khap bithliah awm lova hman kha thlang rawh.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol a thi: {from} – {to}
+was_off_body	He hun chhung hian thuchah leh call in a thleng thei lo che. Thuchah nghak mekte chu tunah an lo thleng mek. Call chhan loh i nei thei.
 
 # ——— Your turn ———
 filter_all	Zawng zawng

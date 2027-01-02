@@ -25,6 +25,7 @@ pub(crate) use chat_room_session::chat_room_session_at_ms;
 #[cfg(test)]
 pub(crate) use chat_room_session::{clear_chat_room_session, set_chat_room_session_at_ms};
 
+pub(crate) use notify::notify_woken;
 pub use notify::{
     notify_dm_presence_wake, notify_network_change, notify_relay_refresh,
     set_drop_pending_call_invite_hook,

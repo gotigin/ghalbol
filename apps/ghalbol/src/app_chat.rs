@@ -113,6 +113,10 @@ impl App {
                 self.save_availability(&status)
             }
             "delivery" | "log" => Ok(String::new()),
+            crate::app_help::OFF_PAGE => {
+                self.off_sheet_go(cx);
+                return;
+            }
             "background" => {
                 host::open_background_settings();
                 return;
@@ -1602,6 +1606,7 @@ impl App {
         self.take_qr(cx);
         self.offer_fingerprint(cx);
         self.tell_about_permissions(cx);
+        self.look_for_off_time(cx);
         self.tell_about_background(cx);
     }
 

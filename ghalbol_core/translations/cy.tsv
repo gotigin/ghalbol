@@ -176,6 +176,7 @@ ask_password_title	Pryd i ofyn am y cyfrinair
 ask_away	Ar ôl 5 munud i ffwrdd
 ask_start	Pan fydd GhalBol yn cychwyn
 ask_start_body	Hefyd ar ôl diweddariad, neu ar ôl ailgychwyn y ddyfais hon.
+ask_arrives	Mae negeseuon a galwadau'n cyrraedd hyd yn oed cyn i chi roi'r cyfrinair.
 ask_never	Peidio â gofyn ar y ddyfais hon
 ask_never_body	Gall pwy bynnag sy'n gallu defnyddio'r ddyfais hon tra bydd wedi'i datgloi agor eich sgyrsiau.
 ask_password_note	Mae "Cloi", "Allgofnodi" a "Dangos y sgwrs hon yn unig" yn gofyn bob tro. Mae'ch cyfrinair a'ch allwedd breifat yn dal i weithio.
@@ -487,6 +488,8 @@ allow_lock_screen	Galwadau ar y sgrin glo
 allow_microphone	Meicroffon
 allow_camera	Camera
 background_switch	Os yw'r switsh ar y dudalen honno ymlaen yn barod, nid yw hynny'n ddigon: tapiwch y geiriau wrth ei ymyl a dewiswch ddefnydd heb gyfyngiadau.\n\n“Allow background usage” → “Unrestricted”
+was_off	Roedd GhalBol wedi diffodd: {from} – {to}
+was_off_body	Yn ystod yr amser hwn, doedd negeseuon a galwadau ddim yn gallu eich cyrraedd. Mae'r negeseuon oedd yn aros yn cyrraedd nawr. Efallai eich bod wedi colli galwadau.
 
 # ——— Your turn ———
 filter_all	Pob un

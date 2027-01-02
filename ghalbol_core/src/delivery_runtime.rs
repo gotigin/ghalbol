@@ -314,11 +314,16 @@ struct Pulse {
     /// The question is open, and something arrived last at this time or later.
     asked: Option<Instant>,
     doubts: u64,
+    /// [`Self::next`] is called every second, unless the app stands still.
+    looked: Instant,
 }
+
+/// Longer between two looks, and the app stood still.
+const PULSE_STOOD_STILL: Duration = Duration::from_secs(4);
 
 impl Pulse {
     fn new(now: Instant, doubts: u64) -> Self {
-        Self { heard: now, arrived: 0, asked: None, doubts }
+        Self { heard: now, arrived: 0, asked: None, doubts, looked: now }
     }
 
     fn answered(&mut self) {
@@ -334,9 +339,12 @@ impl Pulse {
             self.asked = self.asked.map(|_| now);
         }
         let doubted = std::mem::replace(&mut self.doubts, doubts) != doubts;
+        let stood_still = now.duration_since(std::mem::replace(&mut self.looked, now)) > PULSE_STOOD_STILL;
         match self.asked {
-            // A question from before a pause had no fair chance.
-            _ if doubted => {}
+            // A question from before a pause had no fair chance. But while somebody calls, a signal comes
+            // every few seconds, and with a new chance for each a dead connection would stay.
+            Some(_) if doubted && stood_still => {}
+            None if doubted => {}
             Some(asked) if now.duration_since(asked) >= PULSE_WAIT => return Beat::Lost,
             Some(_) => return Beat::Fine,
             None if now.duration_since(self.heard) < PULSE_EVERY => return Beat::Fine,
@@ -390,6 +398,7 @@ fn delivery_worker_loop(ws_url: String) {
                 continue;
             }
             let mut pulse = Pulse::new(Instant::now(), crate::background::doubts());
+            let dead = crate::background::dead();
             match connect_and_auth(&ws_url, &ident, Some(stop_flag())).await {
                 Ok(mut session) => {
                     reconnect_backoff_secs = 1;
@@ -415,6 +424,7 @@ fn delivery_worker_loop(ws_url: String) {
                         }
                         let (arrived, doubts) = (session.arrived(), crate::background::doubts());
                         let doubted = match pulse.next(Instant::now(), arrived, doubts) {
+                            _ if crate::background::dead() != dead => Err("no answer from the mailbox expected after a stop".to_string()),
                             Beat::Fine => Ok(()),
                             Beat::Ask => session.ping().await,
                             Beat::Lost => Err("no answer from the mailbox".to_string()),
@@ -622,6 +632,13 @@ async fn refuse_message(
     }
 }
 
+/// When the mailbox got the message. All apps leave the time that it is kept to the mailbox.
+fn stored_at(frame: &Value, policy: &Value) -> Option<i64> {
+    let expires = frame.get("expires_at_ms")?.as_i64()?;
+    let kept = policy.get("default_ttl_secs")?.as_i64()?;
+    Some(expires - kept.checked_mul(1000)?)
+}
+
 async fn handle_push_frame(
     ident: &crate::DecryptedIdentity,
     session: &mut DeliverySession,
@@ -643,6 +660,9 @@ async fn handle_push_frame(
                 .or_else(|| envelope.get("message_id").and_then(|v| v.as_str()))
                 .unwrap_or("")
                 .trim();
+            if let Some(stored_ms) = stored_at(frame, &session.policy) {
+                crate::background::mail_came(stored_ms);
+            }
             if is_inbound_poison(frame_mid) {
                 native_log::debug(
                     "delivery",
@@ -2212,6 +2232,13 @@ mod tests {
         assert_eq!(pulse.next(at(407), 700, 2), Beat::Fine);
         assert_eq!(pulse.next(at(414), 900, 2), Beat::Fine);
         assert_eq!(pulse.next(at(422), 900, 2), Beat::Lost);
+
+        // Somebody calls: a doubt every five seconds does not keep a dead connection.
+        let mut pulse = Pulse::new(start, 0);
+        let beats: Vec<_> = (1..10).map(|s| pulse.next(at(s), 0, 1 + s / 5)).collect();
+        assert_eq!(beats[0], Beat::Ask);
+        assert!(beats[1..8].iter().all(|b| *b == Beat::Fine));
+        assert_eq!(beats[8], Beat::Lost);
     }
 
     #[tokio::test]

@@ -188,6 +188,7 @@ ask_password_title	Meta tintalab il-password
 ask_away	Wara 5 minuti 'l bogħod
 ask_start	Meta jibda GhalBol
 ask_start_body	Ukoll wara aġġornament, jew wara li dan l-apparat jerġa' jibda.
+ask_arrives	Il-messaġġi u s-sejħiet jaslu anke qabel ma ddaħħal il-password.
 ask_never	Titlobx fuq dan l-apparat
 ask_never_body	Kull min jista' juża dan l-apparat waqt li jkun miftuħ jista' jiftaħ iċ-chats tiegħek.
 ask_password_note	"Sakkar", "Oħroġ" u "Uri dan iċ-chat biss" dejjem jitolbuha. Il-password u ċ-ċavetta privata tiegħek jibqgħu jaħdmu.
@@ -509,6 +510,8 @@ allow_lock_screen	Telefonati fuq l-iskrin imsakkar
 allow_microphone	Mikrofonu
 allow_camera	Kamera
 background_switch	Jekk l-iswiċċ f'dik il-paġna diġà mixgħul, dan mhux biżżejjed: taptap il-kliem ta' ħdejh u agħżel l-użu bla limiti.\n\n“Allow background usage” → “Unrestricted”
+was_off	GhalBol kien mitfi: {from} – {to}
+was_off_body	F'dan il-ħin il-messaġġi u s-sejħiet ma setgħux jaslulek. Il-messaġġi li kienu qed jistennew qed jaslu issa. Jista' jkun li tlift xi sejħiet.
 
 # ——— Your turn ———
 filter_all	Kollha
