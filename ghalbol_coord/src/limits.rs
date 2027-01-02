@@ -6,6 +6,8 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
+const CLEAR_EVERY: Duration = Duration::from_secs(1);
+
 #[derive(Clone, Copy)]
 struct Window {
     start: Instant,
@@ -17,6 +19,8 @@ pub struct KeyedRateLimit {
     max_hits: u32,
     per: Duration,
     max_keys: usize,
+    /// When a full map was last gone through.
+    cleared: Option<Instant>,
 }
 
 impl KeyedRateLimit {
@@ -26,6 +30,7 @@ impl KeyedRateLimit {
             max_hits: max_hits.max(1),
             per,
             max_keys: max_keys.max(1),
+            cleared: None,
         }
     }
 
@@ -44,7 +49,12 @@ impl KeyedRateLimit {
             window.hits += 1;
             return true;
         }
-        if self.windows.len() >= self.max_keys {
+        // At most once in a while: with many people at once, every new one comes by here.
+        let pause = CLEAR_EVERY.min(self.per);
+        if self.windows.len() >= self.max_keys
+            && self.cleared.is_none_or(|at| now.duration_since(at) >= pause)
+        {
+            self.cleared = Some(now);
             self.windows
                 .retain(|_, window| now.duration_since(window.start) < self.per);
         }
