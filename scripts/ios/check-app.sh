@@ -268,10 +268,11 @@ may "A: the message is there" phone A wait 60 "Are you still there"
 picture A 13-open
 # B's account is blocked for good, and A is told.
 front B
-phone B click 20 "Back" >/dev/null 2>&1
-tab Settings
-reach "Getting your account back" >/dev/null 2>&1
+across B "$KEY" 10
 sleep 2
+tab Settings
+# The page is still where it was, at its end.
+for _ in 1 2 3 4 5 6; do phone B drag 35 75; done
 if page "Block a stolen account" block; then
   phone B click 20 "Password" >/dev/null 2>&1
   sleep 3
