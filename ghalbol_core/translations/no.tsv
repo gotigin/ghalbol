@@ -566,3 +566,9 @@ account_block	Blokker en stjålet konto
 account_block_body	Hvis noen andre har den private nøkkelen din, blokker denne kontoen. Den kan da aldri mer skrive eller ringe, på noen enhet, og kontaktene dine får beskjed. Dette kan ikke angres.
 msg_account_blocked	Denne kontoen er blokkert for alltid.
 account_blocked_contact	Denne kontoen er blokkert fordi noen andre kan ha den private nøkkelen. Ikke stol på meldingene fra den. Be denne personen om en ny invitasjon på en annen måte.
+
+categories	Kategorier
+categories_body	Sorter kontaktene dine slik du vil. En kontakt kan være i flere kategorier. Bare du ser dette.
+new_category	Ny kategori
+category_remove_body	Kategorien forsvinner. Kontaktene i den blir.
+category_exists	Du har allerede en kategori med dette navnet.

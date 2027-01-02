@@ -566,3 +566,9 @@ account_block	Blokeatu lapurtutako kontu bat
 account_block_body	Beste norbaitek zure gako pribatua badu, blokeatu kontu hau. Ezingo du inoiz gehiago idatzi edo deitu, inongo gailutan, eta zure kontaktuei jakinaraziko zaie. Hau ezin da desegin.
 msg_account_blocked	Kontu hau betiko blokeatuta dago.
 account_blocked_contact	Kontu hau blokeatuta dago, beste norbaitek haren gako pribatua izan dezakeelako. Ez fidatu haren mezuez. Eskatu pertsona honi gonbidapen berri bat beste bide batetik.
+
+categories	Kategoriak
+categories_body	Antolatu kontaktuak nahi duzun bezala. Kontaktu bat hainbat kategoriatan egon daiteke. Zuk bakarrik ikusten duzu hau.
+new_category	Kategoria berria
+category_remove_body	Kategoria desagertuko da. Bertako kontaktuak geratzen dira.
+category_exists	Baduzu lehendik izen hau duen kategoria bat.

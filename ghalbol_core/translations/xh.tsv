@@ -566,3 +566,9 @@ account_block	Bhloka i-akhawunti ebiweyo
 account_block_body	Ukuba omnye umntu unesitshixo sakho sabucala, bhloka le akhawunti. Emva koko ayisayi kuphinda ikwazi ukubhala okanye ukufowuna, nakweyiphi na isixhobo, yaye abafowunelwa bakho baya kwaziswa. Oku akunakubuyiselwa umva.
 msg_account_blocked	Le akhawunti ibhlokwe ngonaphakade.
 account_blocked_contact	Le akhawunti ibhlokwe kuba omnye umntu usenokuba nesitshixo sayo sabucala. Musa ukuyithemba imiyalezo yayo. Cela isimemo esitsha kulo mntu ngenye indlela.
+
+categories	Iindidi
+categories_body	Hlela abaqhagamshelwano ngendlela othanda ngayo. Umqhagamshelwano angaba kwiindidi ezininzi. Nguwe wedwa obona oku.
+new_category	Udidi olutsha
+category_remove_body	Udidi luyasuka. Abaqhagamshelwano balo bahlala.
+category_exists	Sele unodidi olunele gama.

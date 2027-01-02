@@ -544,3 +544,9 @@ account_block	Een gestolen account blokkeren
 account_block_body	Als iemand anders je privésleutel heeft, blokkeer dan dit account. Het kan daarna nooit meer schrijven of bellen, op geen enkel apparaat, en je contacten krijgen bericht. Dit kan niet ongedaan worden gemaakt.
 msg_account_blocked	Dit account is voorgoed geblokkeerd.
 account_blocked_contact	Dit account is geblokkeerd omdat iemand anders de privésleutel ervan kan hebben. Vertrouw de berichten niet. Vraag deze persoon op een andere manier om een nieuwe uitnodiging.
+
+categories	Categorieën
+categories_body	Orden je contacten zoals je wilt. Een contact kan in meerdere categorieën staan. Alleen jij ziet dit.
+new_category	Nieuwe categorie
+category_remove_body	De categorie verdwijnt. De contacten erin blijven.
+category_exists	Je hebt al een categorie met deze naam.

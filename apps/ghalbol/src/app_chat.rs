@@ -134,6 +134,10 @@ impl App {
                 self.send_contact(cx);
                 return;
             }
+            page if crate::app_categories::is_page(page) => {
+                self.category_sheet_go(cx);
+                return;
+            }
             crate::app_contact::KEY_PAGE => {
                 self.copy_contact_key(cx);
                 return;
@@ -320,6 +324,8 @@ impl App {
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(people_title)).set_visible(cx, false);
         self.ui.widget(cx, ids!(people_search_row)).set_visible(cx, true);
+        self.show_list_field_hint(cx, "lang");
+        self.ui.widget(cx, ids!(category_box)).set_visible(cx, false);
         self.set_screen(cx, "sheet");
         self.record_hub_nav();
     }
@@ -1291,6 +1297,7 @@ impl App {
             mod.state.roster = []
             true
         });
+        self.show_category_chips(cx, &roster);
         self.show_contacts(cx, &roster);
         self.push_roster_rows(cx, roster);
         script_eval!(cx, { ui.roster_list.render() });

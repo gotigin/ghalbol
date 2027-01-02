@@ -103,6 +103,10 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 - An account that its own holder [blocked for good](ACCOUNT_BLOCK.md) counts as blocked too, whatever `is_blocked` says. Unblock doesn't change that, and the chat stays in the list with the reason.
 - Trust does not change foreground order or ack policy.
 
+### Categories
+
+A person can sort contacts into categories of their own, such as Family or Work. They are for that person's overview only: nothing about them is sent to anyone, and no rule (trust, acks, notices, calls) depends on them. The names with their numbers are in the sealed part of the preferences, and each contact holds the numbers of its categories (`categories.rs`), so a new name changes no contact. Both go into the copies of the account ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)) and not into a contacts file, which can be readable and passed on.
+
 ## Calls
 
 `host::start_voice_call`, `host::start_video_call`, `host::accept_incoming_call`, `host::set_mic_muted`, `host::end_call`. While video is connected, `host::call_pictures` is the local and remote picture. Ending a call stops media. Log out stops the node, which ends an active call.

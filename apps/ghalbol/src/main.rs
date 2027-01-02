@@ -30,6 +30,7 @@ mod app_camera;
 mod app_chat;
 mod app_chat_list;
 mod app_key_file;
+mod app_categories;
 mod app_contacts_file;
 mod app_copies;
 mod app_contact;
@@ -71,6 +72,7 @@ use ghalbol_core::self_update::Stage;
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
 use list_parts::Lists;
+use app_categories::Categories;
 use app_contacts_file::ContactsFile;
 use app_voice_note::VoiceNotes;
 use app_live::LiveChat;
@@ -469,6 +471,8 @@ pub struct App {
     #[rust]
     roster_query: String,
     #[rust]
+    categories: Categories,
+    #[rust]
     filter: ListFilter,
     /// The chosen filter as last brought into sight: it, the width of the strip, its own width.
     #[rust]
@@ -676,6 +680,11 @@ impl AppMain for App {
                     answered: ""
                     answered_gen: 0
                     your_turn: "0"
+                    // The person's own categories above the chats and above the contacts, and the tapped one.
+                    chat_categories: []
+                    contact_categories: []
+                    category: ""
+                    category_gen: 0
                     t_no_reply: ""
                     // "Show only this chat".
                     read_only: ""
@@ -747,6 +756,7 @@ impl App {
             }
             self.show_sheet_button(cx, self.keyboard_free);
             self.contact_rows = None;
+            self.forget_category_chips(cx);
             self.roster_ver = u64::MAX;
             self.refresh_roster(cx);
         }
@@ -1028,6 +1038,7 @@ impl App {
         self.sync_person(cx);
         self.sync_file_to_send(cx);
         self.sync_no_reply(cx);
+        self.sync_category_chip(cx);
         self.sync_play(cx);
         self.sync_language(cx);
         self.sync_ask_password(cx);

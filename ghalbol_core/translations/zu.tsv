@@ -566,3 +566,9 @@ account_block	Vimba i-akhawunti eyebiwe
 account_block_body	Uma omunye umuntu enokhiye wakho oyimfihlo, vimba le akhawunti. Ngemva kwalokho ayisoze yaphinde ibhale noma ishaye ucingo, kunoma iyiphi idivayisi, futhi oxhumana nabo bazokwaziswa. Lokhu akunakuhlehliswa.
 msg_account_blocked	Le akhawunti ivinjwe unomphela.
 account_blocked_contact	Le akhawunti ivinjwe ngoba omunye umuntu angase abe nokhiye wayo oyimfihlo. Ungayethembi imilayezo yayo. Cela isimemo esisha kulo muntu ngenye indlela.
+
+categories	Izigaba
+categories_body	Hlela oxhumana nabo ngendlela othanda ngayo. Oxhumana naye angaba sezigabeni eziningi. Nguwe wedwa obona lokhu.
+new_category	Isigaba esisha
+category_remove_body	Isigaba siyasuka. Oxhumana nabo abakuso bayasala.
+category_exists	Usunaso isigaba esinaleli gama.

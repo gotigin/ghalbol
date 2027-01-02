@@ -566,3 +566,9 @@ account_block	Toshe asusun da aka sace
 account_block_body	Idan wani yana da maɓallin sirrinka, toshe wannan asusun. Daga nan ba zai sake iya rubutu ko kira ba har abada, a kowace na'ura, kuma za a sanar da abokan hulɗarka. Ba za a iya mayar da wannan ba.
 msg_account_blocked	An toshe wannan asusun har abada.
 account_blocked_contact	An toshe wannan asusun saboda wataƙila wani yana da maɓallin sirrinsa. Kada ka yarda da saƙonninsa. Nemi sabuwar gayyata daga wannan mutum ta wata hanya.
+
+categories	Rukunoni
+categories_body	Tsara lambobin sadarwarka yadda kake so. Lamba ɗaya za ta iya kasancewa cikin rukunoni da yawa. Kai kaɗai kake ganin wannan.
+new_category	Sabon rukuni
+category_remove_body	Rukunin zai ɓace. Lambobin da ke cikinsa za su kasance.
+category_exists	Kana da rukuni mai wannan suna tun da.

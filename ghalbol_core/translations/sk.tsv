@@ -566,3 +566,9 @@ account_block	Zablokovať ukradnutý účet
 account_block_body	Ak má váš súkromný kľúč niekto iný, zablokujte tento účet. Potom už nikdy nebude môcť písať ani volať, na žiadnom zariadení, a vaše kontakty sa to dozvedia. Nedá sa to vrátiť späť.
 msg_account_blocked	Tento účet je natrvalo zablokovaný.
 account_blocked_contact	Tento účet je zablokovaný, pretože jeho súkromný kľúč môže mať niekto iný. Neverte jeho správam. Požiadajte túto osobu iným spôsobom o novú pozvánku.
+
+categories	Kategórie
+categories_body	Usporiadajte si kontakty, ako chcete. Kontakt môže byť vo viacerých kategóriách. Vidíte to iba vy.
+new_category	Nová kategória
+category_remove_body	Kategória zmizne. Jej kontakty zostanú.
+category_exists	Kategóriu s týmto názvom už máte.

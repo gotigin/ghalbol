@@ -566,3 +566,9 @@ account_block	Blloko një llogari të vjedhur
 account_block_body	Nëse dikush tjetër ka çelësin tuaj privat, bllokojeni këtë llogari. Pas kësaj ajo nuk mund të shkruajë a të telefonojë më kurrë, në asnjë pajisje, dhe kontaktet tuaja njoftohen. Kjo nuk mund të zhbëhet.
 msg_account_blocked	Kjo llogari është bllokuar përgjithmonë.
 account_blocked_contact	Kjo llogari është bllokuar sepse dikush tjetër mund të ketë çelësin e saj privat. Mos u besoni mesazheve të saj. Kërkojini këtij personi një ftesë të re në një mënyrë tjetër.
+
+categories	Kategoritë
+categories_body	Renditi kontaktet si të duash. Një kontakt mund të jetë në disa kategori. Këtë e sheh vetëm ti.
+new_category	Kategori e re
+category_remove_body	Kategoria zhduket. Kontaktet e saj mbeten.
+category_exists	Ke tashmë një kategori me këtë emër.

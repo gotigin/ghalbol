@@ -5,6 +5,7 @@
 mod account_copy;
 mod ask_password;
 mod calls;
+mod categories;
 mod contacts;
 mod contacts_file;
 mod forward;
@@ -22,6 +23,7 @@ pub use account_copy::*;
 pub use crate::background::{Background, at_rest, background, open_background_settings, take_background_notice};
 pub use ask_password::*;
 pub use calls::*;
+pub use categories::*;
 pub use crate::device_look::dark_look;
 pub use contacts::*;
 pub use contacts_file::*;

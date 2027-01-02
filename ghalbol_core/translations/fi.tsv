@@ -544,3 +544,9 @@ account_block	Estä varastettu tili
 account_block_body	Jos yksityinen avaimesi on jollakulla muulla, estä tämä tili. Sillä ei voi sen jälkeen enää koskaan kirjoittaa tai soittaa millään laitteella, ja yhteystiedoillesi kerrotaan asiasta. Tätä ei voi perua.
 msg_account_blocked	Tämä tili on estetty pysyvästi.
 account_blocked_contact	Tämä tili on estetty, koska sen yksityinen avain voi olla jollakulla muulla. Älä luota sen viesteihin. Pyydä tältä henkilöltä uusi kutsu muulla tavalla.
+
+categories	Luokat
+categories_body	Järjestä yhteystietosi haluamallasi tavalla. Yhteystieto voi olla useassa luokassa. Vain sinä näet tämän.
+new_category	Uusi luokka
+category_remove_body	Luokka poistuu. Sen yhteystiedot säilyvät.
+category_exists	Sinulla on jo tämänniminen luokka.

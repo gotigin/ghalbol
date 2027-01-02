@@ -566,3 +566,9 @@ account_block	Chặn tài khoản bị đánh cắp
 account_block_body	Nếu người khác có khóa riêng tư của bạn, hãy chặn tài khoản này. Sau đó, tài khoản sẽ không bao giờ nhắn tin hay gọi được nữa, trên mọi thiết bị, và các liên hệ của bạn sẽ được báo. Không thể hoàn tác việc này.
 msg_account_blocked	Tài khoản này đã bị chặn vĩnh viễn.
 account_blocked_contact	Tài khoản này bị chặn vì người khác có thể có khóa riêng tư của nó. Đừng tin các tin nhắn từ tài khoản này. Hãy xin người này lời mời mới bằng cách khác.
+
+categories	Danh mục
+categories_body	Sắp xếp danh bạ theo ý bạn. Một liên hệ có thể nằm trong nhiều danh mục. Chỉ bạn nhìn thấy điều này.
+new_category	Danh mục mới
+category_remove_body	Danh mục sẽ mất đi. Các liên hệ trong đó vẫn còn.
+category_exists	Bạn đã có danh mục mang tên này.

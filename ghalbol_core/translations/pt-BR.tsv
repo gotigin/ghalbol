@@ -566,3 +566,9 @@ account_block	Bloquear uma conta roubada
 account_block_body	Se outra pessoa tiver sua chave privada, bloqueie esta conta. Ela nunca mais poderá escrever nem ligar, em nenhum dispositivo, e seus contatos serão avisados. Isso não pode ser desfeito.
 msg_account_blocked	Esta conta está bloqueada para sempre.
 account_blocked_contact	Esta conta está bloqueada porque outra pessoa pode ter a chave privada dela. Não confie nas mensagens dela. Peça a esta pessoa um novo convite por outro meio.
+
+categories	Categorias
+categories_body	Organize seus contatos como quiser. Um contato pode estar em várias categorias. Só você vê isso.
+new_category	Nova categoria
+category_remove_body	A categoria desaparece. Os contatos dela ficam.
+category_exists	Você já tem uma categoria com esse nome.

@@ -566,3 +566,9 @@ account_block	Gbochie akaụntụ e zuru ezu
 account_block_body	Ọ bụrụ na onye ọzọ nwere igodo nzuzo gị, gbochie akaụntụ a. Ọ gaghị enwe ike ide ihe ma ọ bụ kpọọ oku ọzọ ma ọlị, na ngwaọrụ ọ bụla, a ga-agwakwa ndị kọntaktị gị. Enweghị ike ịgbanwe nke a azụ.
 msg_account_blocked	E gbochiri akaụntụ a ruo mgbe ebighị ebi.
 account_blocked_contact	E gbochiri akaụntụ a n'ihi na onye ọzọ nwere ike inwe igodo nzuzo ya. Atụkwasịla ozi ya obi. Jụọ onye a n'ụzọ ọzọ ka o nye gị ọkpụkpọ ọhụrụ.
+
+categories	Ụdị dị iche iche
+categories_body	Hazie kọntaktị gị otú ịchọrọ. Otu kọntaktị nwere ike ịdị n'ọtụtụ ụdị. Naanị gị na-ahụ nke a.
+new_category	Ụdị ọhụrụ
+category_remove_body	Ụdị a ga-apụ. Kọntaktị ndị dị n'ime ya ga-anọgide.
+category_exists	Ị nweelarị ụdị nwere aha a.

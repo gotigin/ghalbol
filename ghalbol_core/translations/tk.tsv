@@ -544,3 +544,9 @@ account_block	Ogurlanan hasaby petiklemek
 account_block_body	Gizlin açaryňyz başga birinde bolsa, bu hasaby petikläň. Şondan soň ol hiç bir enjamdan hiç haçan ýazyp ýa-da jaň edip bilmez, aragatnaşyklaryňyza bolsa habar berler. Muny yzyna gaýtaryp bolmaýar.
 msg_account_blocked	Bu hasap hemişelik petiklendi.
 account_blocked_contact	Bu hasap petiklendi, sebäbi onuň gizlin açary başga birinde bolup biler. Onuň habarlaryna ynanmaň. Bu adamdan başga ýol bilen täze çakylyk soraň.
+
+categories	Kategoriýalar
+categories_body	Kontaktlaryňyzy islän ýaly tertipläň. Bir kontakt birnäçe kategoriýada bolup biler. Muny diňe siz görýärsiňiz.
+new_category	Täze kategoriýa
+category_remove_body	Kategoriýa aýrylýar. Içindäki kontaktlar galýar.
+category_exists	Bu atly kategoriýaňyz eýýäm bar.

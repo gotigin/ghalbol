@@ -550,6 +550,7 @@ fn sender_not_added(public_key_hex: &str) -> SavedContact {
         hide_address: false,
         your_turn: false,
         muted_until_ms: None,
+        categories: Vec::new(),
         imported: false,
     }
 }
@@ -1627,6 +1628,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         );
@@ -1702,6 +1704,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         );
@@ -1774,6 +1777,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         );
@@ -1929,6 +1933,7 @@ pub(crate) mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         );

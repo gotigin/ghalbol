@@ -544,3 +544,9 @@ account_block	Rhwystro cyfrif sydd wedi'i ddwyn
 account_block_body	Os oes gan rywun arall eich allwedd breifat, rhwystrwch y cyfrif hwn. Ni all ysgrifennu na galw byth eto, ar unrhyw ddyfais, a bydd eich cysylltiadau'n cael gwybod. Ni ellir dadwneud hyn.
 msg_account_blocked	Mae'r cyfrif hwn wedi'i rwystro am byth.
 account_blocked_contact	Mae'r cyfrif hwn wedi'i rwystro oherwydd efallai fod ei allwedd breifat gan rywun arall. Peidiwch ag ymddiried yn ei negeseuon. Gofynnwch i'r person hwn am wahoddiad newydd mewn ffordd arall.
+
+categories	Categorïau
+categories_body	Trefnwch eich cysylltiadau fel y mynnwch. Gall cyswllt fod mewn sawl categori. Dim ond chi sy'n gweld hyn.
+new_category	Categori newydd
+category_remove_body	Bydd y categori'n diflannu. Bydd ei gysylltiadau'n aros.
+category_exists	Mae gennych gategori â'r enw hwn yn barod.

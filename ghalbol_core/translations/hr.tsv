@@ -566,3 +566,9 @@ account_block	Blokiraj ukradeni račun
 account_block_body	Ako netko drugi ima vaš privatni ključ, blokirajte ovaj račun. Nakon toga više nikada neće moći pisati ni zvati, ni na jednom uređaju, a vaši će kontakti biti obaviješteni. To se ne može poništiti.
 msg_account_blocked	Ovaj je račun zauvijek blokiran.
 account_blocked_contact	Ovaj je račun blokiran jer netko drugi možda ima njegov privatni ključ. Ne vjerujte njegovim porukama. Zatražite od te osobe novu pozivnicu na drugi način.
+
+categories	Kategorije
+categories_body	Rasporedite kontakte kako želite. Kontakt može biti u više kategorija. Samo vi to vidite.
+new_category	Nova kategorija
+category_remove_body	Kategorija nestaje. Njezini kontakti ostaju.
+category_exists	Već imate kategoriju s ovim nazivom.

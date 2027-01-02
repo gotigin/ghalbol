@@ -566,3 +566,9 @@ account_block	Oğurlanmış hesabı blokla
 account_block_body	Şəxsi açarınız başqasındadırsa, bu hesabı bloklayın. Bundan sonra o, heç bir cihazdan bir daha yaza və ya zəng edə bilməz, kontaktlarınıza isə xəbər verilir. Bunu geri qaytarmaq olmaz.
 msg_account_blocked	Bu hesab həmişəlik bloklanıb.
 account_blocked_contact	Bu hesab bloklanıb, çünki şəxsi açarı başqasında ola bilər. Ondan gələn mesajlara inanmayın. Bu şəxsdən başqa yolla yeni dəvət istəyin.
+
+categories	Kateqoriyalar
+categories_body	Kontaktlarınızı istədiyiniz kimi sıralayın. Bir kontakt bir neçə kateqoriyada ola bilər. Bunu yalnız siz görürsünüz.
+new_category	Yeni kateqoriya
+category_remove_body	Kateqoriya silinir. İçindəki kontaktlar qalır.
+category_exists	Bu adda kateqoriyanız artıq var.

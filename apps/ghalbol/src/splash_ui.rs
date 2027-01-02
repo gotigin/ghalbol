@@ -523,6 +523,8 @@ script_mod! {
                                     }
                                     // Which chats the list shows (`app_chat_list.rs`).
                                     roster_filters := HScroll{
+                                        // As tall as its buttons: a bar would lie on them.
+                                        scroll_bars.scroll_bar_x.bar_size: 0.0
                                         width: Fill
                                         height: 44
                                         padding: 0
@@ -532,6 +534,30 @@ script_mod! {
                                         filter_all := BarChip{ text: "" }
                                         filter_unread := BarChip{ text: "" }
                                         filter_turn := BarChip{ text: "" }
+                                        // The person's own categories (`app_categories.rs`).
+                                        filter_own := View{
+                                            width: Fit
+                                            height: Fit
+                                            flow: Right
+                                            spacing: 8
+                                            on_render: ||{
+                                                // Without any child the buttons drawn before would stay.
+                                                if state.chat_categories.len() == 0 { View{ width: 0 height: 0 } }
+                                                for i, row in state.chat_categories {
+                                                    BarChip{
+                                                        text: row.name
+                                                        draw_bg.color: if row.on { look.mine } else { look.card }
+                                                        draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
+                                                        draw_bg.color_down: if row.on { look.mine_down } else { look.down }
+                                                        draw_bg.color_focus: if row.on { look.mine } else { look.card }
+                                                        on_click: ||{
+                                                            mod.state.category = row.id
+                                                            mod.state.category_gen = mod.state.category_gen + 1
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
                                         // In a low window the shortcuts of `roster_actions` stand here.
                                         low_line := SolidView{
                                             visible: false
@@ -827,6 +853,7 @@ script_mod! {
                                     menu_add_button := MenuRow{ sign: "\u{f234}" text: "Add contact" }
                                     menu_rename_button := MenuRow{ sign: "\u{f304}" visible: false text: "" }
                                     menu_share_button := MenuRow{ sign: "\u{f1e0}" visible: false text: "" }
+                                    menu_categories_button := MenuRow{ sign: "\u{f02b}" visible: false text: "" }
                                     menu_key_button := MenuRow{ sign: "\u{f084}" text: "" }
                                     // This contact only; the switch in Settings covers everyone.
                                     menu_hide_address := View{
@@ -1803,7 +1830,40 @@ script_mod! {
                                     flow: Down
                                     spacing: 10
                                     add_contact_button := HubDestBtn{ text: "Add contact" }
+                                    categories_button := HubDestBtn{ text: "Categories" }
                                     blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
+                                }
+                                // Only when there are any.
+                                contacts_filters := HScroll{
+                                    visible: false
+                                    // As tall as its buttons: a bar would lie on them.
+                                    scroll_bars.scroll_bar_x.bar_size: 0.0
+                                    width: Fill
+                                    height: 44
+                                    padding: 0
+                                    contacts_own := View{
+                                        width: Fit
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 8
+                                        on_render: ||{
+                                            // Without any child the buttons drawn before would stay.
+                                            if state.contact_categories.len() == 0 { View{ width: 0 height: 0 } }
+                                            for i, row in state.contact_categories {
+                                                BarChip{
+                                                    text: row.name
+                                                    draw_bg.color: if row.on { look.mine } else { look.card }
+                                                    draw_bg.color_hover: if row.on { look.mine_hover } else { look.hover }
+                                                    draw_bg.color_down: if row.on { look.mine_down } else { look.down }
+                                                    draw_bg.color_focus: if row.on { look.mine } else { look.card }
+                                                    on_click: ||{
+                                                        mod.state.category = row.id
+                                                        mod.state.category_gen = mod.state.category_gen + 1
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                                 contacts_list := View{
                                     width: Fill
@@ -2056,6 +2116,22 @@ script_mod! {
                         sheet_scroll := VScroll{
                             spacing: 14
                             padding: Inset{left: 0. right: 0. top: 4. bottom: 12.}
+                            // Over the contacts of one category.
+                            category_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Right
+                                spacing: 8
+                                category_name_button := Quiet{ text: "" }
+                                category_remove_button := Quiet{
+                                    text: ""
+                                    draw_text.color: look.stop
+                                    draw_text.color_hover: look.stop
+                                    draw_text.color_down: look.stop
+                                    draw_text.color_focus: look.stop
+                                }
+                            }
                             sheet_copy := View{
                                 width: Fill
                                 height: Fit
