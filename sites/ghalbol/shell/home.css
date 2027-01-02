@@ -119,3 +119,12 @@ html.site-starting .ht { position: fixed; top: 0; left: 0; width: 100%; height: 
 }
 @media (min-width: 1280px) { .ht h1 { font-size: 61px; } .ht-copy { width: 460px; } }
 @media (min-width: 1600px) and (min-height: 900px) { .ht-band, .ht-foot, .ht-hero { padding-inline: calc((100% - 1200px) / 2); } }
+/* The start-up screen after a failed start: one line at the end of the page. */
+html:not(.site-starting) #boot { display: none; }
+html:not(.site-starting) .ht #boot.boot--failed {
+  position: static; display: flex; flex-flow: row wrap; justify-content: flex-start; align-items: center; gap: 0 10px;
+  padding: 0; background: none; text-align: start; font-family: inherit;
+}
+.boot--failed .boot-mark, .boot--failed .boot-name, .boot--failed .boot-tag { display: none; }
+.ht .boot--failed .boot-status, .ht .boot--failed .boot-help { margin: 0; font-size: 15px; }
+.ht .boot--failed .boot-help button { min-height: 44px; }

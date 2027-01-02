@@ -23,7 +23,7 @@ encryption	Šifrování
 get_app	Získat GhalBol
 cta_how	Jak vás chrání
 story_title	Sledujte jednu zprávu.
-story_lede	Napíšete: „Už jsem na místě.“ Tohle se děje potom.
+story_lede	Napíšete: „Už jsem na místě.” Tohle se děje potom.
 story_msg	Už jsem na místě.
 step1_title	Vaše zařízení ji zamkne.
 step1_body	Putuje do schránky, kterou může otevřít jen zařízení druhého člověka. Vaše zařízení ji podepíše, aby bylo jasné, že je od vás.
@@ -46,7 +46,7 @@ do_address	Vaši internetovou adresu, dokud jste připojeni, jako každý web. �
 see_more	Zobrazit celý seznam
 calls_title	Hovory jdou přímo k druhému člověku.
 calls_body	Hlas a video s vašimi kontakty jdou ze zařízení do zařízení, kdykoli to sítě dovolí. Když ne, hovor předá náš server. Zůstává zamčený, takže nemůžeme poslouchat ani se dívat.
-calls_hide	Nechcete, aby druhý viděl vaši internetovou adresu? Zapněte „Skrýt moji adresu“.
+calls_hide	Nechcete, aby druhý viděl vaši internetovou adresu? Zapněte „Skrýt moji adresu”.
 own_title	Co je vaše, zůstává vaše.
 own_lede	Vezměte si to s sebou, kdykoli chcete. Aplikace vysvětlí každou možnost a rozhodnete vy.
 own_contacts_title	Vaše kontakty

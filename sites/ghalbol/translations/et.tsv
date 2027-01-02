@@ -23,7 +23,7 @@ encryption	Krüpteerimine
 get_app	Hangi GhalBol
 cta_how	Kuidas see sind kaitseb
 story_title	Jälgi üht sõnumit.
-story_lede	Sa kirjutad: „Olen kohal.“ Edasi juhtub see.
+story_lede	Sa kirjutad: „Olen kohal.” Edasi juhtub see.
 story_msg	Olen kohal.
 step1_title	Sinu seade lukustab selle.
 step1_body	See läheb kasti, mille saab avada ainult teise inimese seade. Sinu seade allkirjastab selle, et oleks teada, et see on sinult.
@@ -46,7 +46,7 @@ do_address	Sinu internetiaadressi, kuni oled ühendatud, nagu iga veebileht. Me 
 see_more	Vaata kogu nimekirja
 calls_title	Kõned lähevad otse teise inimeseni.
 calls_body	Hääl ja video sinu kontaktidega käivad seadmest seadmesse alati, kui võrgud seda lubavad. Kui mitte, annab kõne edasi meie server. See jääb lukku, nii et me ei saa kuulata ega vaadata.
-calls_hide	Kas sa ei taha, et teine inimene näeks su internetiaadressi? Lülita sisse „Peida minu aadress“.
+calls_hide	Kas sa ei taha, et teine inimene näeks su internetiaadressi? Lülita sisse „Peida minu aadress”.
 own_title	Mis on sinu oma, jääb sinu omaks.
 own_lede	Võta see kaasa, millal tahad. Rakendus selgitab iga valikut ja sina otsustad.
 own_contacts_title	Sinu kontaktid

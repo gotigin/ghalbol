@@ -23,7 +23,7 @@ encryption	Šifravimas
 get_app	Gauti GhalBol
 cta_how	Kaip tai jus saugo
 story_title	Pasekite vieną žinutę.
-story_lede	Jūs rašote: „Aš jau vietoje.“ Štai kas vyksta toliau.
+story_lede	Jūs rašote: „Aš jau vietoje.” Štai kas vyksta toliau.
 story_msg	Aš jau vietoje.
 step1_title	Jūsų įrenginys ją užrakina.
 step1_body	Ji patenka į dėžutę, kurią gali atverti tik kito žmogaus įrenginys. Jūsų įrenginys ją pasirašo, kad būtų aišku, jog ji nuo jūsų.
@@ -46,7 +46,7 @@ do_address	Jūsų interneto adresą, kol esate prisijungę, kaip ir kiekviena sv
 see_more	Žiūrėti visą sąrašą
 calls_title	Skambučiai eina tiesiai kitam žmogui.
 calls_body	Balsas ir vaizdas su jūsų adresatais eina iš įrenginio į įrenginį, kai tik tinklai tai leidžia. Kai ne, skambutį perduoda mūsų serveris. Jis lieka užrakintas, todėl negalime klausytis ar žiūrėti.
-calls_hide	Nenorite, kad kitas žmogus matytų jūsų interneto adresą? Įjunkite „Slėpti mano adresą“.
+calls_hide	Nenorite, kad kitas žmogus matytų jūsų interneto adresą? Įjunkite „Slėpti mano adresą”.
 own_title	Kas jūsų, lieka jūsų.
 own_lede	Pasiimkite tai su savimi kada tik norite. Programa paaiškina kiekvieną pasirinkimą, o sprendžiate jūs.
 own_contacts_title	Jūsų adresatai
@@ -82,9 +82,9 @@ linux_lead	x86_64 gamybos paketas. Išpakuokite archyvą ir paleiskite ./install
 linux_download	Atsisiųsti Linux paketą
 invite_kicker	Kvietimas
 invite_h1	Prisijunkite prie GhalBol
-invite_plain	Įdiegti nerodant šio kvietimo „Google Play“
+invite_plain	Įdiegti nerodant šio kvietimo „Google Play”
 invite_come_back	Grįžkite į šį puslapį ir atidarykite kvietimą.
-invite_again	Grįžkite į pokalbį ir vėl palieskite kvietimą arba nukopijuokite nuorodą ir įklijuokite ją „GhalBol“ skiltyje “Prisijungti”.
+invite_again	Grįžkite į pokalbį ir vėl palieskite kvietimą arba nukopijuokite nuorodą ir įklijuokite ją „GhalBol” skiltyje “Prisijungti”.
 invite_not_here	GhalBol šiame įrenginyje dar neveikia. Atidarykite šį kvietimą Android telefone arba Windows/Linux kompiuteryje.
 invite_open	Atidaryti GhalBol
 copy_web	Kopijuoti žiniatinklio nuorodą

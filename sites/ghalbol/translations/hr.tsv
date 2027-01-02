@@ -23,7 +23,7 @@ encryption	Šifriranje
 get_app	Preuzmite GhalBol
 cta_how	Kako vas štiti
 story_title	Pratite jednu poruku.
-story_lede	Pišete: „Na cilju sam.“ Evo što se događa dalje.
+story_lede	Pišete: „Na cilju sam.” Evo što se događa dalje.
 story_msg	Na cilju sam.
 step1_title	Vaš je uređaj zaključa.
 step1_body	Ide u kutiju koju može otvoriti samo uređaj druge osobe. Vaš je uređaj potpiše, pa se zna da je od vas.
@@ -46,7 +46,7 @@ do_address	Vašu internetsku adresu dok ste povezani, kao i svaka web-stranica. 
 see_more	Pogledajte cijeli popis
 calls_title	Pozivi idu ravno drugoj osobi.
 calls_body	Glas i video s vašim kontaktima idu s uređaja na uređaj kad god mreže to dopuštaju. Kad ne dopuštaju, poziv prosljeđuje naš poslužitelj. Ostaje zaključan, pa ne možemo slušati ni gledati.
-calls_hide	Ne želite da druga osoba vidi vašu internetsku adresu? Uključite „Sakrij moju adresu“.
+calls_hide	Ne želite da druga osoba vidi vašu internetsku adresu? Uključite „Sakrij moju adresu”.
 own_title	Što je vaše, ostaje vaše.
 own_lede	Ponesite to sa sobom kad god želite. Aplikacija objašnjava svaki izbor, a vi odlučujete.
 own_contacts_title	Vaši kontakti

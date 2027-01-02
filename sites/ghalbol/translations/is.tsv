@@ -23,7 +23,7 @@ encryption	Dulkóðun
 get_app	Sækja GhalBol
 cta_how	Svona verndar það þig
 story_title	Fylgdu einum skilaboðum.
-story_lede	Þú skrifar: „Ferðin gekk vel.“ Þetta gerist næst.
+story_lede	Þú skrifar: „Ferðin gekk vel.” Þetta gerist næst.
 story_msg	Ferðin gekk vel.
 step1_title	Tækið þitt læsir þeim.
 step1_body	Þau fara í kassa sem aðeins tæki hins aðilans getur opnað. Tækið þitt undirritar þau svo viðtakandinn viti að þau eru frá þér.
@@ -46,7 +46,7 @@ do_address	Netvistfangið þitt á meðan þú ert í sambandi, eins og allar ve
 see_more	Sjá allan listann
 calls_title	Símtöl fara beint til hins aðilans.
 calls_body	Tal og mynd við tengiliðina þína fara frá tæki til tækis þegar netin leyfa. Þegar þau gera það ekki ber þjónninn okkar símtalið áfram. Það helst læst, svo við getum hvorki hlustað né horft.
-calls_hide	Viltu ekki að hinn aðilinn sjái netvistfangið þitt? Kveiktu á „Fela vistfangið mitt“.
+calls_hide	Viltu ekki að hinn aðilinn sjái netvistfangið þitt? Kveiktu á „Fela vistfangið mitt”.
 own_title	Það sem er þitt er áfram þitt.
 own_lede	Taktu það með þér þegar þú vilt. Forritið útskýrir hvern kost og þú ákveður.
 own_contacts_title	Tengiliðirnir þínir

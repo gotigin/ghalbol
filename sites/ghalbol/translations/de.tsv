@@ -23,7 +23,7 @@ encryption	Verschlüsselung
 get_app	GhalBol holen
 cta_how	So schützt es Sie
 story_title	Folgen Sie einer Nachricht.
-story_lede	Sie schreiben: „Ich bin angekommen.“ Das passiert danach.
+story_lede	Sie schreiben: „Ich bin angekommen.” Das passiert danach.
 story_msg	Ich bin angekommen.
 step1_title	Ihr Gerät verschließt sie.
 step1_body	Sie kommt in eine Kiste, die nur das Gerät der anderen Person öffnen kann. Ihr Gerät unterschreibt sie, damit klar ist, dass sie von Ihnen kommt.
@@ -46,7 +46,7 @@ do_address	Ihre Internetadresse, solange Sie verbunden sind, wie bei jeder Websi
 see_more	Die ganze Liste ansehen
 calls_title	Anrufe gehen direkt zur anderen Person.
 calls_body	Sprach- und Videoanrufe mit Ihren Kontakten laufen von Gerät zu Gerät, wann immer die Netze es erlauben. Wenn nicht, gibt unser Server den Anruf weiter. Er bleibt verschlossen, wir können also nicht mithören oder zusehen.
-calls_hide	Die andere Person soll Ihre Internetadresse nicht sehen? Schalten Sie „Meine Adresse verbergen“ ein.
+calls_hide	Die andere Person soll Ihre Internetadresse nicht sehen? Schalten Sie „Meine Adresse verbergen” ein.
 own_title	Was Ihnen gehört, bleibt Ihres.
 own_lede	Nehmen Sie es mit, wann immer Sie möchten. Die App erklärt jede Möglichkeit, und Sie entscheiden.
 own_contacts_title	Ihre Kontakte
