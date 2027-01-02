@@ -1579,7 +1579,7 @@ impl App {
             self.ask_for_shared(cx);
         }
         self.draw_more_rows(cx);
-        self.show_chosen_filter(cx);
+        self.show_chosen_filters(cx);
         self.follow_account_block(cx);
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).

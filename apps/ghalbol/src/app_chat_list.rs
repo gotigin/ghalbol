@@ -97,9 +97,15 @@ impl App {
         self.show_list_tools(cx);
     }
 
+    /// The same for the strip above the chats and the one above the contacts.
+    pub(crate) fn show_chosen_filters(&mut self, cx: &mut Cx) {
+        self.show_chosen_filter(cx);
+        self.show_chosen_category(cx);
+    }
+
     /// Scroll the strip so that the chosen filter shows whole, with its number, when it was chosen
     /// or when the room for it changed. In between the strip stays where a finger put it.
-    pub(crate) fn show_chosen_filter(&mut self, cx: &mut Cx) {
+    fn show_chosen_filter(&mut self, cx: &mut Cx) {
         let button = |cx: &mut Cx, id: &[LiveId]| self.ui.button(cx, id).area().rect(cx);
         let chip = match self.filter {
             ListFilter::All => button(cx, ids!(filter_all)),
@@ -107,17 +113,11 @@ impl App {
             ListFilter::YourTurn => button(cx, ids!(filter_turn)),
             ListFilter::Category(id) => self.category_chip(cx, id).unwrap_or_default(),
         };
+        let first = button(cx, ids!(filter_all));
         let strip = self.ui.view(cx, ids!(roster_filters));
-        let (seen, first) = (strip.area().rect(cx), button(cx, ids!(filter_all)));
-        let now = (self.filter, seen.size.x, chip.size.x);
-        if seen.size.x <= 0.0 || chip.size.x <= 0.0 || now == self.filter_in_sight {
-            return;
-        }
-        self.filter_in_sight = now;
-        let at = seen.pos.x - first.pos.x;
-        let to = scroll_to_see(at, seen.size.x, chip.pos.x - first.pos.x, chip.size.x);
-        if to != at {
-            strip.set_scroll_pos(cx, dvec2(to, 0.0));
+        let now = (self.filter, strip.area().rect(cx).size.x, chip.size.x);
+        if now != self.filter_in_sight && bring_into_sight(cx, &strip, first, chip) {
+            self.filter_in_sight = now;
         }
     }
 
@@ -136,6 +136,21 @@ impl App {
         }
         self.refresh_roster(cx);
     }
+}
+
+/// Scroll `strip`, which begins with the button `first`, until `chip` shows whole. False while they
+/// are not drawn.
+pub(crate) fn bring_into_sight(cx: &mut Cx, strip: &ViewRef, first: Rect, chip: Rect) -> bool {
+    let seen = strip.area().rect(cx);
+    if seen.size.x <= 0.0 || chip.size.x <= 0.0 {
+        return false;
+    }
+    let at = seen.pos.x - first.pos.x;
+    let to = scroll_to_see(at, seen.size.x, chip.pos.x - first.pos.x, chip.size.x);
+    if to != at {
+        strip.set_scroll_pos(cx, dvec2(to, 0.0));
+    }
+    true
 }
 
 #[cfg(test)]
