@@ -479,14 +479,11 @@ script_mod! {
                                         flow: Right
                                         spacing: 4
                                         align: Align{y: 0.5}
-                                        // Coloured, or it looks like one more field over the search.
-                                        update_button := HubDestBtn{
+                                        update_lbl := Selectable{
+                                            width: Fill
                                             text: ""
-                                            draw_bg.color: look.mine
-                                            draw_bg.color_hover: look.mine_hover
-                                            draw_bg.color_down: look.mine_down
-                                            draw_bg.color_focus: look.mine
                                         }
+                                        update_button := Go{ text: "" }
                                         update_aside_button := ClearBtn{}
                                     }
                                     // On one line in a low, wide window (`low_window.rs`).
@@ -1890,6 +1887,7 @@ script_mod! {
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
                                 call_voice_switch := Switch{ text: "" }
+                                update_switch := Switch{ text: "" visible: false }
                                 ringtone_button := HubDestBtn{ text: "" }
                                 message_sound_button := HubDestBtn{ text: "" }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }

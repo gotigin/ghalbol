@@ -460,6 +460,11 @@ first_start_note	యాప్ సిద్ధమవుతోంది. ఇన్
 # ——— A newer version of the Linux package ———
 update_ready	కొత్త వెర్షన్ సిద్ధంగా ఉంది: {version}
 update_there	కొత్త వెర్షన్ సిద్ధంగా ఉంది
+update_now	అప్‌డేట్ చేయండి
+update_restart	మళ్ళీ ప్రారంభించండి
+update_after_call	కాల్ తర్వాత అప్‌డేట్ ఇన్‌స్టాల్ అవుతుంది.
+update_failed	అప్‌డేట్ కాలేదు.
+update_by_itself	కొత్త వెర్షన్‌లను దానంతటదే డౌన్‌లోడ్ చేయండి
 
 # ——— Call without a microphone ———
 call_not_heard	అవతలి వ్యక్తికి మీ మాట వినిపించడం లేదు. మైక్రోఫోన్‌ను అనుమతించడానికి నొక్కండి.

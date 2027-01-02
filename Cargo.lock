@@ -2749,6 +2749,7 @@ dependencies = [
  "if-addrs 0.14.0",
  "image",
  "jni 0.22.4",
+ "libc",
  "mdns-sd",
  "ndk-context",
  "neteq",

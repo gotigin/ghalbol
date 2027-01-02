@@ -460,6 +460,11 @@ first_start_note	ઍપ તૈયાર થઈ રહી છે. આની જ�
 # ——— A newer version of the Linux package ———
 update_ready	નવું વર્ઝન તૈયાર છે: {version}
 update_there	નવું વર્ઝન તૈયાર છે
+update_now	અપડેટ કરો
+update_restart	ફરી શરૂ કરો
+update_after_call	કૉલ પછી અપડેટ ઇન્સ્ટોલ થશે.
+update_failed	અપડેટ થઈ શક્યું નહીં.
+update_by_itself	નવાં વર્ઝન આપમેળે ડાઉનલોડ કરો
 
 # ——— Call without a microphone ———
 call_not_heard	સામેની વ્યક્તિ તમને સાંભળી શકતી નથી. માઇક્રોફોનની મંજૂરી આપવા ટૅપ કરો.

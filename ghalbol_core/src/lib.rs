@@ -126,6 +126,8 @@ mod message_notify;
 #[cfg(target_os = "linux")]
 mod linux_desktop_launch;
 #[cfg(target_os = "linux")]
+mod linux_update;
+#[cfg(target_os = "linux")]
 mod linux_notice;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 mod one_copy;
@@ -171,6 +173,7 @@ mod piece_file;
 pub mod links;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod web_links;
+pub mod self_update;
 pub mod update_check;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod problem_note;

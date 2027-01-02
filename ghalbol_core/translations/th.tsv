@@ -482,6 +482,11 @@ first_start_note	กำลัง​เตรียม​แอป จำเป�
 # ——— A newer version of the Linux package ———
 update_ready	เวอร์ชันใหม่พร้อมแล้ว: {version}
 update_there	เวอร์ชันใหม่พร้อมแล้ว
+update_now	อัปเดต
+update_restart	เริ่มใหม่
+update_after_call	จะติดตั้งอัปเดตหลังวางสาย
+update_failed	อัปเดตไม่สำเร็จ
+update_by_itself	ดาวน์โหลดเวอร์ชันใหม่โดยอัตโนมัติ
 
 # ——— Call without a microphone ———
 call_not_heard	อีกฝ่าย​ไม่ได้ยิน​เสียง​คุณ แตะ​เพื่อ​อนุญาต​ไมโครโฟน

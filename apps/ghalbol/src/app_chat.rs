@@ -3,6 +3,7 @@ use crate::nav_bar::NavBarWidgetRefExt;
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, FileStanding, RosterEntry};
+use ghalbol_core::self_update;
 use crate::app_call::AfterQuestion;
 use crate::app_chat_list::ListFilter;
 use crate::app_invite::shape_within;
@@ -793,6 +794,7 @@ impl App {
             self.ui.check_box(cx, id).set_text(&tx("hide_address"));
         }
         self.ui.check_box(cx, ids!(call_voice_switch)).set_text(&tx("call_voice"));
+        self.ui.check_box(cx, ids!(update_switch)).set_text(&tx("update_by_itself"));
         self.ui
             .text_input(cx, ids!(hide_address_warning_lbl))
             .set_text(cx, &tx("hide_address_warning"));
@@ -1397,6 +1399,10 @@ impl App {
         self.ui
             .check_box(cx, ids!(call_voice_switch))
             .set_active(cx, host::call_voice(&session.app_namespace), Animate::No);
+        self.ui.widget(cx, ids!(update_switch)).set_visible(cx, self_update::has_switch());
+        self.ui
+            .check_box(cx, ids!(update_switch))
+            .set_active(cx, host::updates_by_themselves(&session.app_namespace), Animate::No);
         self.ui
             .widget(cx, ids!(biometric_enable_button))
             .set_visible(cx, !bio_on && bio_can);
@@ -1588,7 +1594,9 @@ impl App {
         if let Some(newer) = crate::bg_jobs::take_update() {
             self.newer = newer;
             self.show_update(cx);
+            self.download_update_by_itself();
         }
+        self.go_on_with_update(cx);
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));
         }

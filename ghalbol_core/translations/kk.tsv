@@ -482,6 +482,11 @@ first_start_note	Қолданба дайындалып жатыр. Бұл тек
 # ——— A newer version of the Linux package ———
 update_ready	Жаңа нұсқа дайын: {version}
 update_there	Жаңа нұсқа дайын
+update_now	Жаңарту
+update_restart	Қайта іске қосу
+update_after_call	Жаңарту қоңыраудан кейін орнатылады.
+update_failed	Жаңарту сәтсіз аяқталды.
+update_by_itself	Жаңа нұсқаларды автоматты түрде жүктеп алу
 
 # ——— Call without a microphone ———
 call_not_heard	Екінші адам сізді естімейді. Микрофонға рұқсат беру үшін түртіңіз.

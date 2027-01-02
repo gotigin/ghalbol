@@ -460,6 +460,11 @@ first_start_note	Праграма рыхтуецца. Гэта патрэбна 
 # ——— A newer version of the Linux package ———
 update_ready	Гатовая новая версія: {version}
 update_there	Гатовая новая версія
+update_now	Абнавіць
+update_restart	Перазапусціць
+update_after_call	Абнаўленне ўсталюецца пасля званка.
+update_failed	Абнавіць не ўдалося.
+update_by_itself	Спампоўваць новыя версіі аўтаматычна
 
 # ——— Call without a microphone ———
 call_not_heard	Суразмоўца вас не чуе. Націсніце, каб дазволіць мікрафон.

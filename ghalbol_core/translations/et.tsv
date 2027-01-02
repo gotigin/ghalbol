@@ -460,6 +460,11 @@ first_start_note	Rakendust valmistatakse ette. See on vajalik ainult pärast pai
 # ——— A newer version of the Linux package ———
 update_ready	Uus versioon on valmis: {version}
 update_there	Uus versioon on valmis
+update_now	Uuenda
+update_restart	Taaskäivita
+update_after_call	Uuendus paigaldatakse pärast kõnet.
+update_failed	Uuendamine ei õnnestunud.
+update_by_itself	Laadi uued versioonid alla automaatselt
 
 # ——— Call without a microphone ———
 call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.
