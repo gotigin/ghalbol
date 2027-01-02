@@ -98,7 +98,7 @@ locked_hint	चैट देखने के लिए पासवर्ड ड
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	अभी कोई चैट नहीं
-no_chats_body	1:1 चैट शुरू करने के लिए QR स्कैन करें या आमंत्रण चिपकाएँ।
+no_chats_body	चैट शुरू करने के लिए QR स्कैन करें या आमंत्रण चिपकाएँ।
 no_matches	कुछ नहीं मिला
 try_different_search	कुछ और खोजकर देखें।
 select_a_chat	कोई चैट चुनें

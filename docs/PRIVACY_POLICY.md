@@ -39,7 +39,7 @@ This policy applies to anyone who installs or uses GhalBol and, where relevant, 
 
 ## What GhalBol is (and is not)
 
-GhalBol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **delivery/read receipts**, and **voice/video calls** between people who connect via **QR code or invite link**. It is **not** a traditional cloud messenger: there is **no central chat archive** operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The app uses GhalBol-operated coordination and delivery.
+GhalBol provides **encrypted text chat**, **voice notes**, **files**, **delivery/read receipts**, and **voice/video calls** between people who connect via **QR code or invite link**. It is **not** a traditional cloud messenger: there is **no central chat archive** operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The app uses GhalBol-operated coordination and delivery.
 
 ---
 

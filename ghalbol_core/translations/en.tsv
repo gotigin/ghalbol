@@ -99,7 +99,7 @@ locked_hint	Enter your password to show chats. The network stays connected.
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	No chats yet
-no_chats_body	Scan a QR or paste an invitation to start a 1:1 chat.
+no_chats_body	Scan a QR or paste an invitation to start a chat.
 no_matches	No matches
 try_different_search	Try a different search.
 select_a_chat	Select a chat

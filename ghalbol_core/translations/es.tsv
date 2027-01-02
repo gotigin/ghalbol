@@ -98,7 +98,7 @@ locked_hint	Escribe tu contraseña para ver los chats. La red sigue conectada.
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Aún no hay chats
-no_chats_body	Escanea un QR o pega una invitación para empezar un chat 1:1.
+no_chats_body	Escanea un QR o pega una invitación para empezar un chat.
 no_matches	Sin resultados
 try_different_search	Prueba con otra búsqueda.
 select_a_chat	Selecciona un chat

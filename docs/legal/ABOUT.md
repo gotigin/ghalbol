@@ -17,7 +17,7 @@ The name is one word, **GhalBol**. Package names and the domain are `ghalbol`.
 
 ## What it is
 
-GhalBol is encrypted 1:1 chat and voice/video calls. Identity and transcripts stay on the device. People connect with a QR or an invite link. No phone number.
+GhalBol is encrypted chat and voice/video calls. Identity and transcripts stay on the device. People connect with a QR or an invite link. No phone number.
 
 ## Company
 

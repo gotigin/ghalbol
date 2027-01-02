@@ -98,7 +98,7 @@ locked_hint	Digite sua senha para ver as conversas. A rede continua conectada.
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Nenhuma conversa ainda
-no_chats_body	Leia um QR ou cole um convite para começar uma conversa 1:1.
+no_chats_body	Leia um QR ou cole um convite para começar uma conversa.
 no_matches	Nenhum resultado
 try_different_search	Tente outra busca.
 select_a_chat	Selecione uma conversa

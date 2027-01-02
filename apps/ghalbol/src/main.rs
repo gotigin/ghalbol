@@ -633,7 +633,7 @@ impl AppMain for App {
                     self_line: ""
                     roster: []
                     roster_empty_title: "No chats yet"
-                    roster_empty_body: "Scan a QR or paste an invitation to start a 1:1 chat."
+                    roster_empty_body: "Scan a QR or paste an invitation to start a chat."
                     roster_empty_gen: 0
                     transcript: ""
                     lines: []

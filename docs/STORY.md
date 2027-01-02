@@ -2,13 +2,13 @@
 
 **Gotigin** is the trademark. **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED** is the company. **GhalBol** is the communication brand. The product that ships is the **GhalBol messenger** (public name GhalBol, `com.ghalbol`).
 
-The name means communication. The product is for two people who want to talk without handing a phone number to a cloud archive.
+The name means communication. The product is for people who want to talk without handing a phone number to a cloud archive.
 
 ## What a person can do today
 
 - Create a device identity (no phone number, no social login)
 - Invite someone with a QR or `https://ghalbol.com/connect/…`
-- Send 1:1 text, hold-to-record voice notes, and files. The delivery mailbox holds only ciphertext until the other device acknowledges it
+- Send text, hold-to-record voice notes, and files. The delivery mailbox holds only ciphertext until the other device acknowledges it
 - See delivery and read receipts when the other device actually sends them. A voice note also gets a played receipt when the other person hears it through
 - Place a voice or video call. The call prefers a direct path and can use the coordination bridge when NAT requires it. The bridge does not decrypt media
 - Keep the transcript on this device. The other person’s device has its own copy

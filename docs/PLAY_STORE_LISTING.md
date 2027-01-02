@@ -14,7 +14,7 @@ Private messages, voice and video calls, encrypted. No phone number needed.
 
 At most 4,000 characters. Play shows no bold; leave the stars out.
 
-GhalBol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads.
+GhalBol is a private messenger: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads.
 
 **Private from the start**
 - Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
@@ -43,7 +43,7 @@ GhalBol is a private messenger for two people: messages, voice notes, files, and
 - In more than 100 languages
 
 **Good to know**
-- One-to-one chats only, no groups
+- Chats and calls with one person at a time
 - Messages and calls reach you after a restart of your phone too, even before you open GhalBol
 - We can't reset your password, because we don't have it. Keep it safe
 

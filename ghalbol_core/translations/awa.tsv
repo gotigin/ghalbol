@@ -90,7 +90,7 @@ still_unlocking	अबहिन अनलॉक होत है…
 unlocking	अनलॉक होत है…
 locked_hint	चैट देखै खातिर आपन पासवर्ड लिखौ। नेटवर्क जुड़ा रहत है।
 no_chats_yet	अबहिन कौनो चैट नाहीं
-no_chats_body	1:1 चैट सुरू करै खातिर QR स्कैन करौ या न्योता चिपकावौ।
+no_chats_body	चैट सुरू करै खातिर QR स्कैन करौ या न्योता चिपकावौ।
 no_matches	कुछ नाहीं मिला
 try_different_search	कौनो दूसर खोज आजमावौ।
 select_a_chat	कौनो चैट चुनौ

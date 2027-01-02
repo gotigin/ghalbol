@@ -98,7 +98,7 @@ locked_hint	Vnesite geslo za prikaz klepetov. Omrežje ostane povezano.
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Še ni klepetov
-no_chats_body	Skenirajte QR ali prilepite povabilo za začetek klepeta 1:1.
+no_chats_body	Skenirajte QR ali prilepite povabilo za začetek klepeta.
 no_matches	Ni zadetkov
 try_different_search	Poskusite z drugim iskalnim nizom.
 select_a_chat	Izberite klepet

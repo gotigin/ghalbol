@@ -98,7 +98,7 @@ locked_hint	Wpisz hasło, aby zobaczyć czaty. Sieć pozostaje połączona.
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Brak czatów
-no_chats_body	Zeskanuj kod QR lub wklej zaproszenie, aby zacząć czat 1:1.
+no_chats_body	Zeskanuj kod QR lub wklej zaproszenie, aby zacząć czat.
 no_matches	Brak wyników
 try_different_search	Spróbuj wyszukać coś innego.
 select_a_chat	Wybierz czat

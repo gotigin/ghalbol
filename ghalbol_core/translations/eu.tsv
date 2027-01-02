@@ -98,7 +98,7 @@ locked_hint	Idatzi pasahitza txatak erakusteko. Sarea konektatuta geratzen da.
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Oraindik ez dago txatik
-no_chats_body	Eskaneatu QR bat edo itsatsi gonbidapen bat 1:1 txat bat hasteko.
+no_chats_body	Eskaneatu QR bat edo itsatsi gonbidapen bat txat bat hasteko.
 no_matches	Ez dago emaitzarik
 try_different_search	Saiatu beste bilaketa batekin.
 select_a_chat	Hautatu txat bat

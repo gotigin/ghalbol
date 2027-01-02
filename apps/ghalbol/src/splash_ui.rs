@@ -616,7 +616,7 @@ script_mod! {
                                         width: Fill
                                         height: Fit
                                         label_align: Center
-                                        text: "Scan a QR or paste an invitation to start a 1:1 chat."
+                                        text: "Scan a QR or paste an invitation to start a chat."
                                         draw_text.color: look.soft
                                         draw_text.text_style.font_size: 13
                                         draw_text.max_lines: 4

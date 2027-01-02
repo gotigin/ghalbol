@@ -98,7 +98,7 @@ locked_hint	Chatlarni koʻrsatish uchun parolingizni kiriting. Tarmoq ulangan ho
 
 # ——— Hub, chats and contacts ———
 no_chats_yet	Hali chatlar yoʻq
-no_chats_body	1:1 chatni boshlash uchun QR skanerlang yoki taklifni qoʻying.
+no_chats_body	Chatni boshlash uchun QR skanerlang yoki taklifni qoʻying.
 no_matches	Mos kelmadi
 try_different_search	Boshqacha qidirib koʻring.
 select_a_chat	Chatni tanlang
