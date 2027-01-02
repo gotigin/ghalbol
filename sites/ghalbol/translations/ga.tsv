@@ -15,50 +15,76 @@ cancellation	Cealú
 about	Fúinn
 back_home	Ar ais abhaile
 home_title	GhalBol — teachtaire criptithe
-hero_title	Gan teorainn idir beirt.
-hero_lede	Téacs agus glaonna gutha/físe 1:1 — gan uimhir fóin, eochracha agus tras-scríbhinní ar do ghléas.
-cta_see	Féach ar an teachtaire
-cta_play	Faigh é ar Play
+hero_title	Níl aon teorainn idir daoine.
+hero_lede	Teachtaireachtaí agus glaonna nach féidir ach leatsa agus leis na daoine a mbíonn tú ag caint leo a oscailt. Gan uimhir ghutháin, gan seoladh ríomhphoist.
+nav_how	Conas a oibríonn sé
+nav_see	An méid a fheicimid
+encryption	Criptiú
+get_app	Faigh GhalBol
+cta_how	Conas a chosnaíonn sé thú
+story_title	Lean teachtaireacht amháin.
+story_lede	Scríobhann tú: “Táim tagtha.” Seo a tharlaíonn ina dhiaidh sin.
+story_msg	Táim tagtha.
+step1_title	Cuireann do ghléas faoi ghlas í.
+step1_body	Téann sí isteach i mbosca nach féidir ach le gléas an duine eile a oscailt. Síníonn do ghléas í, ionas go mbeidh a fhios acu gur uaitse í.
+step2_title	Iompraímid í, agus ní féidir linn í a oscailt.
+step2_body	Seo mar a bhreathnaíonn do chuid focal ar ár bhfreastalaí. Níl aon eochair againn a chuirfeadh ar ais iad.
+step3_title	Ní osclaíonn ach a ngléas siúd í.
+step3_body	Insíonn sé dúinn gur tháinig an teachtaireacht. Scriosaimid an bosca láithreach.
+story_last	Nach bhfuil aon duine á bailiú? Scriosaimid í tar éis 30 lá.
+see_title	An méid a fheiceann ár bhfreastalaí.
+see_lede	B’fhearr linn a insint duit go beacht cad a fheicimid ná a ghealladh nach bhfeicimid aon rud.
+cant_title	Ní féidir linn a fheiceáil
+cant_write	An méid a scríobhann tú
+cant_photos	Do ghrianghraif agus do theachtaireachtaí gutha
+cant_calls	An méid a deir tú agus a thaispeánann tú i nglao
+cant_key	D’eochair phríobháideach agus do phasfhocal
+do_title	Feicimid
+do_record	Cén eochair a scríobhann chuig cén eochair, cathain, agus cé chomh mór is atá an teachtaireacht. Scriosaimid an nóta seo 30 lá tar éis an teachtaireacht a bhailiú nó dul in éag.
+do_calls	Cathain a théann glao trínár bhfreastalaí, agus cá fhad a mhaireann sé. Níl eochracha, ainmneacha ná seoltaí sa nóta seo.
+do_address	Do sheoladh idirlín fad is atá tú ceangailte, mar a dhéanann gach suíomh gréasáin. Ní choimeádaimid liosta. Ní féidir leis fanacht i loga earráidí ach amháin nuair a theipeann ar rud éigin.
+see_more	Féach an liosta iomlán
+calls_title	Téann glaonna díreach chuig an duine eile.
+calls_body	Téann guth agus físeán le do theagmhálaithe ó ghléas go gléas aon uair a cheadaíonn na líonraí é. Nuair nach gceadaíonn, cuireann ár bhfreastalaí an glao ar aghaidh. Fanann sé faoi ghlas, mar sin ní féidir linn éisteacht ná féachaint.
+calls_hide	Nach mian leat go bhfeicfeadh an duine eile do sheoladh idirlín? Cuir “Folaigh mo sheoladh” ar siúl.
+own_title	Is leatsa i gcónaí an rud is leatsa.
+own_lede	Tabhair leat é aon uair is mian leat. Míníonn an aip gach rogha, agus is tusa a shocraíonn.
+own_contacts_title	Do theagmhálaithe
+own_contacts_body	Sábháil i gcomhad iad: faoi ghlas le pasfhocal, nó oscailte ionas gur féidir leat féin é a léamh.
+own_account_title	Do chuntas
+own_account_body	Is eochair é a rinneadh ar do ghléas féin. Féach air, sábháil é, agus oscail do chuntas ar ghléas nua.
+own_chats_title	Do chomhráite
+own_chats_body	Stóráiltear faoi ghlas iad ar do ghléas féin, ní ar ár bhfreastalaí. Coinnigh cóip faoi ghlas más mian leat.
+check_title	Dóibh siúd ar mian leo seiceáil.
+check_lede	Comhpháirteanna aitheanta agus cód foinse oscailte. Ná glac lenár bhfocal amháin.
+check_messages	Teachtaireachtaí
+check_link	Ceangal idir dhá ghléas
+check_calls	Glaonna
+check_device	Ar do ghléas
+check_promise	An méid nach ngeallaimid
+check_promise_body	Níl slándáil GhalBol scrúdaithe ag aon chomhlacht seachtrach fós. Scríobhaimid na teorainneacha freisin, go hoscailte.
+check_read	Léigh conas a oibríonn sé
+check_source	Cód foinse ar GitHub
+get_lede	Suiteáil é, roinn do chuireadh mar nasc nó mar phictiúr QR, agus labhair.
+download	Íoslódáil
+reach_title	Scríobh chuig an duine a dhéanann GhalBol.
+reach_body	Ní gá duit a rá cé thú féin. Gan uimhir ghutháin, gan seoladh ríomhphoist. Tá do theachtaireacht faoi ghlas, ar nós gach ceann eile.
+reach_cta	Scríobh chugam ar GhalBol
 hero_alt	GhalBol: fíor-ama, príobháideach, teachtaireachtaí agus glaonna ó ghléas go gléas
-product_eyebrow	Táirge
-product_title	Teachtaire GhalBol
-feat_e2e_title	Comhrá ó cheann ceann
-feat_e2e_body	Séalaítear teachtaireachtaí ar do ghléas. Ní choinníonn an bosca seachadta ach téacs criptithe teimhneach go dtí go ndeimhníonn an faighteoir é.
-feat_call_title	Glaonna gutha agus físe
-feat_call_body	Nascann glaonna ó ghléas go gléas nuair is féidir, nó trí dhroichead comhordaithe éadrom nach ndíchriptíonn na meáin choíche.
-feat_id_title	Aitheantas ar leis an ngléas é
-feat_id_body	Cruthaíonn gach suiteáil aitheantas cripteagrafach áitiúil. Tabhair cuireadh le QR nó nasc — gan uimhir fóin agus gan síniú isteach sóisialta.
 cta_google_play	Google Play
 cta_linux_dl	Íoslódáil Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Íoslódáil Android
 cta_mac_dl	Íoslódáil Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Cuirí
-invite_band_title	Scanáil uair amháin. Ceangail nuair a bhíonn tú ar líne.
-invite_step1	Roinn do nasc https://ghalbol.com/connect/… nó QR ó Chuireadh in GhalBol.
-invite_step2	Osclaíonn siad é in GhalBol (nó suiteálann siad ó Play / Windows/Linux ar dtús).
-invite_step3	Nuair a bhíonn an bheirt inrochtana, nascann comhrá agus glaonna.
-plat_eyebrow	GhalBol · Ardáin
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Suiteáil GhalBol ó Play. Osclaíonn App Links fíoraithe cuirí díreach san aip nuair is féidir.
-cta_open_play	Oscail Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Bain an chartlann eisiúna, ansin ./install.sh (in aghaidh an úsáideora) nó ./run.sh chun triail a bhaint as san áit.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Ainmneacha
-names_title	Trádmharc, cuideachta, branda
-names_body	Is é Gotigin an trádmharc (Áit a mbuaileann an teicneolaíocht leis an bhfionnachtain). Is í GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED an chuideachta. Is é GhalBol an branda do tháirgí cumarsáide; is é an suíomh seo ghalbol.com. Is é an teachtaire an rud a thagann amach inniu. Fanann ainmneacha pacáiste agus an fearann ghalbol — focal amháin.
 linux_eyebrow	Deasc
 linux_title	GhalBol do Linux
 linux_lead	Pacáiste táirgeachta x86_64. Bain an chartlann agus rith ./install.sh (in aghaidh an úsáideora, isteach i ~/.local) nó ./run.sh chun triail a bhaint as san áit.
+linux_download	Íoslódáil pacáiste Linux
 android_title	GhalBol do Android
 android_lead	Do ghutháin gan Google Play. Oscail an comhad íoslódáilte agus ceadaigh an tsuiteáil má iarrann Android é. Coinníonn nuashonruithe uaidh seo nó ó Google Play do chuntas agus do chomhráite.
 mac_title	GhalBol do Mac
-linux_download	Íoslódáil pacáiste Linux
 invite_kicker	Cuireadh
 invite_h1	Bí páirteach ar GhalBol
 invite_plain	Suiteáil gan an cuireadh seo a thaispeáint do Google Play

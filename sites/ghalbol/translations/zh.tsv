@@ -15,50 +15,76 @@ cancellation	取消政策
 about	关于
 back_home	返回首页
 home_title	GhalBol — 加密通讯
-hero_title	两个人之间，没有边界。
-hero_lede	1:1 文字以及语音和视频通话——无需手机号；密钥和记录留在你的设备上。
-cta_see	查看通讯软件
-cta_play	在 Play 获取
+hero_title	人与人之间，没有边界。
+hero_lede	只有你和与你交谈的人才能打开的消息和通话。不需要手机号，也不需要邮箱。
+nav_how	工作原理
+nav_see	我们能看到什么
+encryption	加密
+get_app	获取 GhalBol
+cta_how	它如何保护你
+story_title	跟随一条消息。
+story_lede	你写下：“我到了。”接下来会发生这些事。
+story_msg	我到了。
+step1_title	你的设备把它锁上。
+step1_body	它被放进一个只有对方设备才能打开的盒子。你的设备为它签名，让对方知道它来自你。
+step2_title	我们负责传送，却无法打开。
+step2_body	你的话在我们的服务器上就是这个样子。我们没有能把它还原的密钥。
+step3_title	只有对方的设备能打开它。
+step3_body	它告诉我们消息已送达。我们立即删除这个盒子。
+story_last	没有人来取？那么 30 天后我们会删除它。
+see_title	我们的服务器能看到什么。
+see_lede	与其承诺什么都看不到，我们更愿意准确地告诉你我们看到了什么。
+cant_title	我们看不到
+cant_write	你写的内容
+cant_photos	你的照片和语音消息
+cant_calls	你在通话中说的和展示的
+cant_key	你的私钥和密码
+do_title	我们能看到
+do_record	哪个密钥在什么时候写给哪个密钥，以及消息有多大。消息被取走或过期 30 天后，我们会删除这条记录。
+do_calls	通话何时经过我们的服务器，以及持续多久。这条记录不含密钥、名字或地址。
+do_address	你连接时的网络地址，和任何网站一样。我们不保存列表。只有在出错时，它才可能留在错误日志里。
+see_more	查看完整列表
+calls_title	通话直达对方。
+calls_body	只要网络允许，你与联系人的语音和视频就在设备之间直接传送。不允许时，由我们的服务器转送。通话始终是锁上的，所以我们听不到，也看不到。
+calls_hide	不想让对方看到你的网络地址？打开“隐藏我的地址”。
+own_title	你的东西始终属于你。
+own_lede	想带走时随时带走。应用会解释每个选项，由你来决定。
+own_contacts_title	你的联系人
+own_contacts_body	把它们保存到文件里：用密码锁上，或者不锁，方便自己阅读。
+own_account_title	你的账户
+own_account_body	它是在你自己的设备上生成的密钥。你可以查看、保存它，并在新设备上打开你的账户。
+own_chats_title	你的聊天
+own_chats_body	它们锁在你自己的设备上，而不是我们的服务器上。需要的话，可以保留一份上锁的副本。
+check_title	写给想要核实的人。
+check_lede	广为人知的技术和开放的源代码。不必只听我们说。
+check_messages	消息
+check_link	两台设备之间的连接
+check_calls	通话
+check_device	在你的设备上
+check_promise	我们不承诺的事
+check_promise_body	目前还没有外部公司检查过 GhalBol 的安全性。我们也公开写明它的局限。
+check_read	阅读工作原理
+check_source	GitHub 上的源代码
+get_lede	安装它，用链接或二维码图片分享你的邀请，然后开始交谈。
+download	下载
+reach_title	写信给制作 GhalBol 的人。
+reach_body	你不必说明自己是谁。不需要手机号，也不需要邮箱。你的消息和其他消息一样是锁上的。
+reach_cta	在 GhalBol 上给我写信
 hero_alt	GhalBol：实时、私密、设备之间直接传送的消息和通话
-product_eyebrow	产品
-product_title	GhalBol 通讯
-feat_e2e_title	端到端聊天
-feat_e2e_body	消息在你的设备上封存。投递信箱只保存不透明的密文，直到接收方确认。
-feat_call_title	语音和视频通话
-feat_call_body	通话尽可能直接相连，否则经过一座从不解密媒体的轻量协调桥。
-feat_id_title	设备自有身份
-feat_id_body	每次安装都会建立本地加密身份。用 QR 或链接邀请——无需手机号，也无需社交账号登录。
 cta_google_play	Google Play
 cta_linux_dl	Linux 下载
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android 下载
 cta_mac_dl	Mac 下载
 cta_app_store	App Store
-invite_eyebrow	GhalBol · 邀请
-invite_band_title	扫一次。上线后再连接。
-invite_step1	从 GhalBol 的邀请里分享你的 https://ghalbol.com/connect/… 链接或 QR。
-invite_step2	对方在 GhalBol 中打开（或先从 Play 或 Windows/Linux 安装）。
-invite_step3	双方都可达时，聊天和通话就会连上。
-plat_eyebrow	GhalBol · 平台
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	从 Play 安装 GhalBol。经核验的 App Links 会在可以时把邀请直接打开到应用里。
-cta_open_play	打开 Play 商店
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	解压发布归档，然后用 ./install.sh（按用户）或 ./run.sh 就地试用。
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	名称
-names_title	商标、公司、品牌
-names_body	Gotigin 是商标（技术与发现相遇之处）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED 是公司。GhalBol 是通信产品的品牌；本站是 ghalbol.com。通讯软件是今天交付的产品。包名和域名保持 ghalbol——一个词。
 linux_eyebrow	桌面
 linux_title	适用于 Linux 的 GhalBol
 linux_lead	x86_64 生产套件。解压归档，然后运行 ./install.sh（按用户装到 ~/.local）或 ./run.sh 就地试用。
+linux_download	下载 Linux 套件
 android_title	适用于 Android 的 GhalBol
 android_lead	适用于没有 Google Play 的手机。打开下载的文件，如果 Android 询问，请允许安装。无论从这里还是从 Google Play 更新，您的账号和聊天都会保留。
 mac_title	适用于 Mac 的 GhalBol
-linux_download	下载 Linux 套件
 invite_kicker	邀请
 invite_h1	在 GhalBol 上加入
 invite_plain	安装，但不让 Google Play 看到此邀请

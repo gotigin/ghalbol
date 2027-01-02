@@ -15,50 +15,76 @@ cancellation	Anilasyon
 about	Sou nou
 back_home	Retounen lakay
 home_title	GhalBol — mesaje chifre
-hero_title	Pa gen fwontyè ant de moun.
-hero_lede	Tèks ak apèl vwa/videyo 1:1 — san nimewo telefòn, kle ak transkripsyon sou aparèy ou.
-cta_see	Gade mesaje a
-cta_play	Jwenn li sou Play
+hero_title	Pa gen fwontyè ant moun.
+hero_lede	Mesaj ak apèl sèlman ou menm ak moun w ap pale avèk yo ka louvri. Pa gen nimewo telefòn, pa gen adrès imel.
+nav_how	Kijan li mache
+nav_see	Sa nou wè
+encryption	Chifreman
+get_app	Pran GhalBol
+cta_how	Kijan li pwoteje w
+story_title	Swiv yon mesaj.
+story_lede	Ou ekri: “Mwen rive.” Men sa ki pase apre sa.
+story_msg	Mwen rive.
+step1_title	Aparèy ou fèmen l ak kle.
+step1_body	Li antre nan yon bwat sèlman aparèy lòt moun nan ka louvri. Aparèy ou siyen l, pou yo konnen se nan men w li soti.
+step2_title	Nou pote l, epi nou pa ka louvri l.
+step2_body	Men kijan pawòl ou yo sanble sou sèvè nou an. Nou pa gen okenn kle ki ka fè yo tounen jan yo te ye.
+step3_title	Se aparèy pa yo sèlman ki louvri l.
+step3_body	Li di nou mesaj la rive. Nou efase bwat la touswit.
+story_last	Pèsonn pa pran l? Nou efase l apre 30 jou.
+see_title	Sa sèvè nou an wè.
+see_lede	Nou pito di w egzakteman sa nou wè pase pou nou pwomèt nou pa wè anyen.
+cant_title	Nou pa ka wè
+cant_write	Sa ou ekri
+cant_photos	Foto ou ak mesaj vokal ou
+cant_calls	Sa ou di ak sa ou montre nan yon apèl
+cant_key	Kle prive w ak modpas ou
+do_title	Nou wè
+do_record	Ki kle ki ekri ki kle, kilè, ak gwosè mesaj la. Nou efase nòt sa a 30 jou apre yo pran mesaj la oswa apre li ekspire.
+do_calls	Kilè yon apèl pase nan sèvè nou an, ak konbyen tan li dire. Pa gen kle, non oswa adrès nan nòt sa a.
+do_address	Adrès entènèt ou pandan ou konekte, menm jan ak tout sitwèb. Nou pa kenbe lis. Se sèlman lè yon bagay echwe li ka rete nan yon jounal erè.
+see_more	Gade tout lis la
+calls_title	Apèl yo ale dirèkteman jwenn lòt moun nan.
+calls_body	Vwa ak videyo ak kontak ou yo ale soti nan yon aparèy pou rive nan yon lòt chak fwa rezo yo pèmèt sa. Lè yo pa pèmèt li, sèvè nou an pase apèl la. Li rete fèmen ak kle, donk nou pa ka koute ni gade.
+calls_hide	Ou pa vle lòt moun nan wè adrès entènèt ou? Aktive “Kache adrès mwen”.
+own_title	Sa ki pou ou rete pou ou.
+own_lede	Pran l avèk ou lè ou vle. Aplikasyon an eksplike chak chwa, epi se ou ki deside.
+own_contacts_title	Kontak ou yo
+own_contacts_body	Anrejistre yo nan yon fichye: fèmen ak yon modpas, oswa louvri pou w ka li l ou menm.
+own_account_title	Kont ou
+own_account_body	Se yon kle ki fèt sou pwòp aparèy ou. Gade l, anrejistre l, epi louvri kont ou sou yon nouvo aparèy.
+own_chats_title	Konvèsasyon ou yo
+own_chats_body	Yo rete fèmen ak kle sou pwòp aparèy ou, pa sou sèvè nou an. Kenbe yon kopi fèmen si ou vle.
+check_title	Pou moun ki vle verifye.
+check_lede	Pati tout moun konnen ak kòd sous louvri. Pa kwè pawòl nou sèlman.
+check_messages	Mesaj
+check_link	Koneksyon ant de aparèy
+check_calls	Apèl
+check_device	Sou aparèy ou
+check_promise	Sa nou pa pwomèt
+check_promise_body	Poko gen okenn konpayi deyò ki egzamine sekirite GhalBol. Nou ekri limit yo tou, aklè.
+check_read	Li kijan li mache
+check_source	Kòd sous sou GitHub
+get_lede	Enstale l, pataje envitasyon w kòm lyen oswa imaj QR, epi pale.
+download	Telechaje
+reach_title	Ekri moun ki fè GhalBol la.
+reach_body	Ou pa bezwen di kiyès ou ye. Pa gen nimewo telefòn, pa gen adrès imel. Mesaj ou fèmen ak kle, menm jan ak tout lòt yo.
+reach_cta	Ekri m sou GhalBol
 hero_alt	GhalBol: an tan reyèl, prive, mesaj ak apèl ant aparèy
-product_eyebrow	Pwodwi
-product_title	Mesaje GhalBol
-feat_e2e_title	Chat bout-a-bout
-feat_e2e_body	Mesaj yo sele sou aparèy ou. Bwat livrezon an kenbe sèlman tèks chifre ki pa klè jiskaske moun k ap resevwa a konfime.
-feat_call_title	Apèl vwa ak videyo
-feat_call_body	Apèl yo konekte ant aparèy lè sa posib, sinon atravè yon pon kowòdinasyon lejè ki pa janm dechifre medya.
-feat_id_title	Idantite ki pou aparèy la
-feat_id_body	Chak enstalasyon kreye yon idantite kriptografik lokal. Envite ak QR oswa lyen — san nimewo telefòn epi san koneksyon sosyal.
 cta_google_play	Google Play
 cta_linux_dl	Telechajman Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Telechajman Android
 cta_mac_dl	Telechajman Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Envitasyon
-invite_band_title	Eskane yon fwa. Konekte lè w sou entènèt.
-invite_step1	Pataje lyen https://ghalbol.com/connect/… ou QR nan Envite nan GhalBol.
-invite_step2	Yo louvri li nan GhalBol (oswa yo enstale l an premye depi Play / Windows/Linux).
-invite_step3	Lè toude ka jwenn youn lòt, chat ak apèl yo konekte.
-plat_eyebrow	GhalBol · Platfòm
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Enstale GhalBol depi Play. App Links verifye yo louvri envitasyon yo dwat nan aplikasyon an lè sa posib.
-cta_open_play	Louvri Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Dekonprese achiv lansman an, apre ./install.sh (pa itilizatè) oswa ./run.sh pou eseye sou plas.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Non
-names_title	Mak komèsyal, konpayi, mak
-names_body	Gotigin se mak komèsyal la (Kote teknoloji rankontre dekouvèt). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED se konpayi an. GhalBol se mak pou pwodwi kominikasyon; sit sa a se ghalbol.com. Mesaje a se sa ki soti jodi a. Non pake yo ak domèn nan rete ghalbol — yon mo.
 linux_eyebrow	Biwo
 linux_title	GhalBol pou Linux
 linux_lead	Pake pwodiksyon x86_64. Dekonprese achiv la, epi kouri ./install.sh (pa itilizatè, nan ~/.local) oswa ./run.sh pou eseye sou plas.
+linux_download	Telechaje pake Linux la
 android_title	GhalBol pou Android
 android_lead	Pou telefòn ki pa gen Google Play. Louvri fichye ou telechaje a epi pèmèt enstalasyon an si Android mande. Mizajou ki soti isit la oswa nan Google Play kenbe kont ou ak chat ou yo.
 mac_title	GhalBol pou Mac
-linux_download	Telechaje pake Linux la
 invite_kicker	Envitasyon
 invite_h1	Antre nan GhalBol
 invite_plain	Enstale san w pa montre Google Play envitasyon sa a

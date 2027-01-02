@@ -15,50 +15,76 @@ cancellation	Kündigung
 about	Über uns
 back_home	Zurück zur Startseite
 home_title	GhalBol — verschlüsselter Messenger
-hero_title	Keine Grenze zwischen zwei Menschen.
-hero_lede	1:1-Text sowie Sprach- und Videoanrufe — ohne Telefonnummer, Schlüssel und Mitschriften auf Ihrem Gerät.
-cta_see	Messenger ansehen
-cta_play	Bei Play holen
+hero_title	Keine Grenze zwischen Menschen.
+hero_lede	Nachrichten und Anrufe, die nur Sie und Ihre Gesprächspartner öffnen können. Keine Telefonnummer, keine E-Mail-Adresse.
+nav_how	So funktioniert es
+nav_see	Was wir sehen
+encryption	Verschlüsselung
+get_app	GhalBol holen
+cta_how	So schützt es Sie
+story_title	Folgen Sie einer Nachricht.
+story_lede	Sie schreiben: „Ich bin angekommen.” Das passiert danach.
+story_msg	Ich bin angekommen.
+step1_title	Ihr Gerät verschließt sie.
+step1_body	Sie kommt in eine Kiste, die nur das Gerät der anderen Person öffnen kann. Ihr Gerät unterschreibt sie, damit klar ist, dass sie von Ihnen kommt.
+step2_title	Wir tragen sie und können sie nicht öffnen.
+step2_body	So sehen Ihre Worte auf unserem Server aus. Wir haben keinen Schlüssel, der sie zurückverwandelt.
+step3_title	Nur das andere Gerät öffnet sie.
+step3_body	Es meldet uns, dass die Nachricht angekommen ist. Wir löschen die Kiste sofort.
+story_last	Niemand holt sie ab? Dann löschen wir sie nach 30 Tagen.
+see_title	Was unser Server sieht.
+see_lede	Wir sagen Ihnen lieber genau, was wir sehen, als zu versprechen, dass wir nichts sehen.
+cant_title	Das sehen wir nicht
+cant_write	Was Sie schreiben
+cant_photos	Ihre Fotos und Sprachnachrichten
+cant_calls	Was Sie in einem Anruf sagen und zeigen
+cant_key	Ihren privaten Schlüssel und Ihr Passwort
+do_title	Das sehen wir
+do_record	Welcher Schlüssel welchem Schlüssel schreibt, wann, und wie groß die Nachricht ist. Diese Notiz löschen wir 30 Tage, nachdem die Nachricht abgeholt wurde oder abgelaufen ist.
+do_calls	Wann ein Anruf über unseren Server läuft und wie lange er dauert. Diese Notiz enthält keine Schlüssel, Namen oder Adressen.
+do_address	Ihre Internetadresse, solange Sie verbunden sind, wie bei jeder Website. Wir führen keine Liste. Nur wenn etwas fehlschlägt, kann sie in einem Fehlerprotokoll stehen bleiben.
+see_more	Die ganze Liste ansehen
+calls_title	Anrufe gehen direkt zur anderen Person.
+calls_body	Sprach- und Videoanrufe mit Ihren Kontakten laufen von Gerät zu Gerät, wann immer die Netze es erlauben. Wenn nicht, gibt unser Server den Anruf weiter. Er bleibt verschlossen, wir können also nicht mithören oder zusehen.
+calls_hide	Die andere Person soll Ihre Internetadresse nicht sehen? Schalten Sie „Meine Adresse verbergen” ein.
+own_title	Was Ihnen gehört, bleibt Ihres.
+own_lede	Nehmen Sie es mit, wann immer Sie möchten. Die App erklärt jede Möglichkeit, und Sie entscheiden.
+own_contacts_title	Ihre Kontakte
+own_contacts_body	Speichern Sie sie in einer Datei: mit einem Passwort verschlossen oder offen, damit Sie sie selbst lesen können.
+own_account_title	Ihr Konto
+own_account_body	Es ist ein Schlüssel, der auf Ihrem Gerät entsteht. Sie können ihn ansehen, sichern und Ihr Konto auf einem neuen Gerät öffnen.
+own_chats_title	Ihre Chats
+own_chats_body	Sie liegen verschlossen auf Ihrem eigenen Gerät, nicht auf unserem Server. Wenn Sie möchten, behalten Sie eine verschlossene Kopie.
+check_title	Für alle, die es prüfen wollen.
+check_lede	Bekannte Bausteine und offener Quellcode. Sie müssen uns nicht einfach glauben.
+check_messages	Nachrichten
+check_link	Verbindung zwischen zwei Geräten
+check_calls	Anrufe
+check_device	Auf Ihrem Gerät
+check_promise	Was wir nicht versprechen
+check_promise_body	Noch hat keine fremde Firma die Sicherheit von GhalBol geprüft. Auch die Grenzen schreiben wir offen auf.
+check_read	Lesen, wie es funktioniert
+check_source	Quellcode auf GitHub
+get_lede	Installieren, die Einladung als Link oder QR-Bild teilen und loslegen.
+download	Herunterladen
+reach_title	Schreiben Sie der Person, die GhalBol macht.
+reach_body	Sie müssen nicht sagen, wer Sie sind. Keine Telefonnummer, keine E-Mail-Adresse. Ihre Nachricht ist verschlossen wie jede andere.
+reach_cta	Schreiben Sie mir auf GhalBol
 hero_alt	GhalBol: Echtzeit, privat, Peer-to-Peer-Nachrichten und Anrufe
-product_eyebrow	Produkt
-product_title	Messenger GhalBol
-feat_e2e_title	Ende-zu-Ende-Chat
-feat_e2e_body	Nachrichten werden auf Ihrem Gerät versiegelt. Im Zustellpostfach liegt nur undurchsichtiger Geheimtext, bis der Empfänger ihn bestätigt.
-feat_call_title	Sprach- und Videoanrufe
-feat_call_body	Anrufe verbinden sich nach Möglichkeit direkt, sonst über eine leichte Koordinationsbrücke, die Medien nie entschlüsselt.
-feat_id_title	Identität auf dem Gerät
-feat_id_body	Jede Installation erzeugt eine lokale kryptografische Identität. Einladung per QR oder Link — ohne Telefonnummer und ohne Anmeldung über ein soziales Netz.
 cta_google_play	Google Play
 cta_linux_dl	Linux-Download
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android-Download
 cta_mac_dl	Mac-Download
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Einladungen
-invite_band_title	Einmal scannen. Verbinden, sobald Sie online sind.
-invite_step1	Teilen Sie Ihren Link https://ghalbol.com/connect/… oder den QR über Einladen in GhalBol.
-invite_step2	Die andere Person öffnet ihn in GhalBol (oder installiert die App zuerst über Play oder Windows/Linux).
-invite_step3	Sind beide erreichbar, verbinden sich Chat und Anrufe.
-plat_eyebrow	GhalBol · Plattformen
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Installieren Sie GhalBol über Play. Verifizierte App Links öffnen Einladungen direkt in der App, wenn das möglich ist.
-cta_open_play	Play Store öffnen
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Entpacken Sie das Veröffentlichungsarchiv, dann ./install.sh (pro Benutzer) oder ./run.sh, um es an Ort und Stelle zu starten.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Namen
-names_title	Markenzeichen, Unternehmen, Marke
-names_body	Gotigin ist das Markenzeichen (Wo Technologie auf Entdeckung trifft). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ist das Unternehmen. GhalBol ist die Marke für Kommunikationsprodukte; diese Seite ist ghalbol.com. Der Messenger ist das, was heute ausgeliefert wird. Paketnamen und die Domain bleiben ghalbol — ein Wort.
 linux_eyebrow	Desktop
 linux_title	GhalBol für Linux
 linux_lead	Produktionspaket für x86_64. Entpacken Sie das Archiv, dann führen Sie ./install.sh aus (pro Benutzer nach ~/.local) oder ./run.sh, um es an Ort und Stelle zu starten.
+linux_download	Linux-Paket herunterladen
 android_title	GhalBol für Android
 android_lead	Für Handys ohne Google Play. Öffnen Sie die heruntergeladene Datei und erlauben Sie die Installation, wenn Android fragt. Bei Updates von hier oder von Google Play bleiben Ihr Konto und Ihre Chats erhalten.
 mac_title	GhalBol für Mac
-linux_download	Linux-Paket herunterladen
 invite_kicker	Einladung
 invite_h1	Bei GhalBol mitmachen
 invite_plain	Installieren, ohne Google Play diese Einladung zu zeigen

@@ -15,50 +15,76 @@ cancellation	ཆ་མེད་གཏོང་བ།
 about	ང་ཚོའི་སྐོར།
 back_home	ཁྱིམ་ལ་ཕྱིར་ལོག
 home_title	GhalBol — གསང་བའི་འཕྲིན་སྐྱེལ།
-hero_title	མི་གཉིས་དབར་ལ་ས་མཚམས་མེད།
-hero_lede	1:1 ཡི་གེ་དང་སྐད་/བརྙན་འབོད་ — ཁ་པར་ཨང་གྲངས་མེད། ལྡེ་མིག་དང་ཟིན་ཐོ་ཁྱེད་ཀྱི་སྒྲིག་ཆས་སྟེང་།
-cta_see	འཕྲིན་སྐྱེལ་ལ་ལྟ།
-cta_play	Play སྟེང་ནས་ལོངས།
+hero_title	མི་རྣམས་ཀྱི་དབར་ལ་ས་མཚམས་མེད།
+hero_lede	Messages and calls that only you and the people you talk to can open. No phone number, no email address.
+nav_how	བྱེད་སྟངས།
+nav_see	ང་ཚོས་མཐོང་བ་གང་ཡིན།
+encryption	གསང་སྡོམ།
+get_app	GhalBol ལེན་པ།
+cta_how	ཁྱེད་ལ་སྲུང་སྐྱོབ་བྱེད་སྟངས།
+story_title	Follow one message.
+story_lede	You write “I have arrived.” This is what happens next.
+story_msg	I have arrived.
+step1_title	Your device locks it.
+step1_body	It goes into a box that only the other person’s device can open. Your device signs it, so they know it is from you.
+step2_title	We carry it, and we can’t open it.
+step2_body	This is how your words look on our server. We have no key that turns them back.
+step3_title	Only their device opens it.
+step3_body	It tells us that the message has arrived. We erase the box at once.
+story_last	Nobody picks it up? Then we erase it after 30 days.
+see_title	ང་ཚོའི་ཞབས་ཞུ་ཆས་ཀྱིས་མཐོང་བ།
+see_lede	We would rather tell you exactly what we see than promise that we see nothing.
+cant_title	ང་ཚོས་མཐོང་མི་ཐུབ།
+cant_write	ཁྱེད་ཀྱིས་བྲིས་པ།
+cant_photos	Your photos and voice notes
+cant_calls	What you say and show in a call
+cant_key	Your private key and your password
+do_title	ང་ཚོས་མཐོང་བ།
+do_record	Which key writes to which key, when, and how large the message is. We erase this note 30 days after the message was picked up or ran out.
+do_calls	When a call goes through our server, and how long it takes. This note holds no keys, names or addresses.
+do_address	Your internet address while you are connected, as every website does. We keep no list. Only when something fails can it stay in an error log.
+see_more	ཐོ་གཞུང་ཆ་ཚང་ལ་ལྟ་བ།
+calls_title	Calls go straight to the other person.
+calls_body	Voice and video with your contacts run from device to device whenever the networks allow it. When they don’t, our server passes the call on. It stays locked, so we can’t listen or watch.
+calls_hide	You don’t want the other person to see your internet address? Switch on “Hide my address”.
+own_title	What is yours stays yours.
+own_lede	Take it with you whenever you like. The app explains each choice, and you decide.
+own_contacts_title	ཁྱེད་ཀྱི་འབྲེལ་མི།
+own_contacts_body	Save them in a file: locked with a password, or open, so that you can read it yourself.
+own_account_title	ཁྱེད་ཀྱི་རྩིས་ཐོ།
+own_account_body	It is a key, made on your own device. See it, save it, and open your account on a new device.
+own_chats_title	ཁྱེད་ཀྱི་ཁ་བརྡ།
+own_chats_body	They are stored locked on your own device, not on our server. Keep a locked copy if you want one.
+check_title	For those who want to check.
+check_lede	Well-known building blocks, and open source code. Don’t take our word for it.
+check_messages	འཕྲིན།
+check_link	Connection between two devices
+check_calls	འབོད་པ།
+check_device	ཁྱེད་ཀྱི་སྒྲིག་ཆས་སྟེང་།
+check_promise	What we don’t promise
+check_promise_body	No outside company has examined GhalBol’s security yet. We write the limits down too, openly.
+check_read	བྱེད་སྟངས་ཀློག་པ།
+check_source	GitHub སྟེང་གི་མ་ཡིག
+get_lede	Install it, share your invitation as a link or QR picture, and talk.
+download	ཕབ་ལེན།
+reach_title	Write to the person who makes GhalBol.
+reach_body	You don’t have to say who you are. No phone number, no email address. Your message is locked, like every other.
+reach_cta	GhalBol ནང་ང་ལ་འབྲི་རོགས།
 hero_alt	GhalBol: དུས་ཐོག སྒེར་གྱི། སྒྲིག་ཆས་ནས་སྒྲིག་ཆས་སུ་འཕྲིན་དང་འབོད།
-product_eyebrow	ཐོན་རྫས།
-product_title	GhalBol འཕྲིན་སྐྱེལ།
-feat_e2e_title	མགོ་ནས་མཇུག་གི་གླེང་མོལ།
-feat_e2e_body	འཕྲིན་ཁྱེད་ཀྱི་སྒྲིག་ཆས་སྟེང་དམ་འབྱར་བྱེད། སླེབས་སྒམ་གྱིས་ལེན་མཁན་གྱིས་ཁས་ལེན་བར་དུ་མི་གསལ་བའི་གསང་ཡིག་ཁོ་ན་འཛིན།
-feat_call_title	སྐད་དང་བརྙན་འབོད།
-feat_call_body	འབོད་ཐུབ་སྐབས་སྒྲིག་ཆས་ནས་སྒྲིག་ཆས་སུ་འབྲེལ། མིན་ན་བརྙན་སྐད་ནམ་ཡང་གསང་འགྲོལ་མི་བྱེད་པའི་ཡང་བའི་མཉམ་སྒྲིག་ཟམ་པ་བརྒྱུད།
-feat_id_title	སྒྲིག་ཆས་རང་གི་ངོ་བོ།
-feat_id_body	སྒྲིག་འཇུག་རེ་རེས་ས་གནས་ཀྱི་གསང་རྟགས་ངོ་བོ་བཟོ། QR ཡང་ན་སྦྲེལ་ཐག་གིས་མགྲོན་འབོད་ — ཁ་པར་ཨང་གྲངས་སམ་སྤྱི་ཚོགས་ནང་འཛུལ་མེད།
 cta_google_play	Google Play
 cta_linux_dl	Linux ཕབ་ལེན།
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android ཕབ་ལེན།
 cta_mac_dl	Mac ཕབ་ལེན།
 cta_app_store	App Store
-invite_eyebrow	GhalBol · མགྲོན་འབོད།
-invite_band_title	ཐེངས་གཅིག་བཤར། དྲ་ཐོག་ཏུ་ཡོད་སྐབས་འབྲེལ།
-invite_step1	GhalBol གི་མགྲོན་འབོད་ནས་ཁྱེད་ཀྱི་ https://ghalbol.com/connect/… སྦྲེལ་ཐག་ཡང་ན་ QR མཉམ་སྤྱོད།
-invite_step2	ཁོང་ཚོས་ GhalBol ནང་ཁ་ཕྱེ (ཡང་ན་སྔོན་ལ་ Play / Windows/Linux ནས་སྒྲིག་འཇུག)།
-invite_step3	གཉིས་ཀ་འབྱོར་ཐུབ་སྐབས་གླེང་མོལ་དང་འབོད་འབྲེལ་།
-plat_eyebrow	GhalBol · སྟེགས་བུ།
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Play ནས་ GhalBol སྒྲིག་འཇུག App Links བདེན་པ་ཡིན་ན་མགྲོན་འབོད་ཐུབ་སྐབས་ཉེར་སྤྱོད་ནང་ཐད་ཀར་ཁ་ཕྱེ།
-cta_open_play	Play Store ཁ་ཕྱེ།
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	ཐོན་སྐབས་ཡིག་ཚགས་ཕྱིར་འདོན། དེ་ནས་ ./install.sh (སྤྱོད་མཁན་རེར) ཡང་ན་ས་གནས་སུ་ཚོད་ལྟར་ ./run.sh.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	མིང་།
-names_title	ཚོང་རྟགས། ཀུང་སི། རྟགས།
-names_body	Gotigin ནི་ཚོང་རྟགས་ཡིན (ལག་རྩལ་དང་རྙེད་པ་འཕྲད་ས)། GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ནི་ཀུང་སི་ཡིན། GhalBol ནི་འབྲེལ་འདྲིས་ཐོན་རྫས་ཀྱི་རྟགས་ཡིན། དྲ་ཚིགས་འདི་ ghalbol.com ཡིན། འཕྲིན་སྐྱེལ་ནི་དེ་རིང་ཐོན་པ་ཡིན། ཐུམ་སྒྲིལ་མིང་དང་ཁྱབ་ཁོངས་ ghalbol ལ་གནས་ — ཚིག་གཅིག།
 linux_eyebrow	ཅོག་ངོས།
 linux_title	Linux ལ་ GhalBol
 linux_lead	x86_64 ཐོན་སྐྱེད་ཐུམ་སྒྲིལ། ཡིག་ཚགས་ཕྱིར་འདོན། དེ་ནས་ ./install.sh (སྤྱོད་མཁན་རེར། ~/.local ནང་) ཡང་ན་ས་གནས་སུ་ཚོད་ལྟར་ ./run.sh འཁོར།
+linux_download	Linux ཐུམ་སྒྲིལ་ཕབ་ལེན།
 android_title	Android ལ་ GhalBol
 android_lead	Google Play མེད་པའི་ཁ་པར་གྱི་ཆེད། ཕབ་ལེན་བྱས་པའི་ཡིག་ཆ་ཁ་ཕྱེ་ནས་ Android གྱིས་དྲིས་ན་སྒྲིག་འཇུག་བྱེད་དུ་ཆུག འདི་ནས་སམ་ Google Play ནས་གསར་བསྒྱུར་བྱས་ན་ཁྱེད་ཀྱི་རྩིས་ཐོ་དང་ཁ་བརྡ་རྣམས་གནས་ཡོང་།
 mac_title	Mac ལ་ GhalBol
-linux_download	Linux ཐུམ་སྒྲིལ་ཕབ་ལེན།
 invite_kicker	མགྲོན་འབོད།
 invite_h1	GhalBol ལ་ཞུགས།
 invite_plain	མགྲོན་འབོད་འདི་ Google Play ལ་མ་བསྟན་པར་སྒྲིག་འཇུག་བྱེད།

@@ -553,11 +553,34 @@ impl App {
         self.ui.widget(cx, ids!(message_told)).set_visible(cx, shared);
     }
 
+    /// Put the cursor into the message box. Behind the open menu the box is not drawn, and a field that
+    /// is not drawn never hears that it has the cursor: the keyboard would keep what was typed last
+    /// in another field, and put it into the message.
+    fn focus_message_box(&mut self, cx: &mut Cx) {
+        self.box_focus_in = 10;
+        self.focus_drawn_message_box(cx);
+    }
+
+    /// Each frame, until the box is drawn again. Never for longer: the person may have gone on.
+    pub(crate) fn focus_drawn_message_box(&mut self, cx: &mut Cx) {
+        if self.box_focus_in == 0 {
+            return;
+        }
+        self.box_focus_in -= 1;
+        let composer = self.ui.text_input(cx, ids!(composer));
+        if composer.area().is_valid(cx) {
+            self.box_focus_in = 0;
+            composer.set_key_focus(cx);
+        } else if self.box_focus_in > 0 {
+            let _ = cx.new_next_frame();
+        }
+    }
+
     fn reply_to_row(&mut self, cx: &mut Cx, row: usize) {
         let row = &self.chat_rows[row];
         let quote = Quote { id: row.id.clone(), text: row.text.replace('\n', " "), outgoing: row.outgoing };
         self.set_reply(cx, Some(quote));
-        self.ui.text_input(cx, ids!(composer)).set_key_focus(cx);
+        self.focus_message_box(cx);
     }
 
     fn edit_row(&mut self, cx: &mut Cx, row: usize) {
@@ -568,7 +591,7 @@ impl App {
         self.ui.widget(cx, ids!(reply_bar)).set_visible(cx, true);
         self.editing = Some(Editing { id, draft: self.ui.text_input(cx, ids!(composer)).text() });
         self.fill_composer(cx, text);
-        self.ui.text_input(cx, ids!(composer)).set_key_focus(cx);
+        self.focus_message_box(cx);
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
     }
 

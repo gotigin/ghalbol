@@ -2,9 +2,9 @@
    Makepad canvas has painted. Inlined into index.html by
    scripts/patch-web-shell.sh, so it needs no request of its own.
    After a failed start the page is home.html (home.css has that state).
-   Colours are the site's own (src/ui.rs: Surface, Ink, Muted, Primary, Navy). */
+   Colours are the site's own (src/ui.rs: Night, Snow, Dim, Primary). */
 html, body {
-  background-color: #eef2f8;
+  background-color: #0d0e22;
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: manipulation;
@@ -16,11 +16,11 @@ canvas.full_canvas, canvas {
   display: block;
 }
 #boot {
-  --boot-bg: #eef2f8;
-  --boot-ink: #0b1220;
-  --boot-muted: #5a6b7d;
-  --boot-accent: #0183fb;
-  --boot-track: #c5d0de;
+  --boot-bg: #0d0e22;
+  --boot-ink: #ffffff;
+  --boot-muted: #b9b5d2;
+  --boot-accent: #1668f0;
+  --boot-track: #2b2a4a;
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -57,7 +57,7 @@ canvas.full_canvas, canvas {
 /* A short bright stroke that travels round the ring while anything is pending. */
 .boot-orbit {
   fill: none;
-  stroke: #10236d;
+  stroke: #ffb983;
   stroke-width: 4;
   stroke-linecap: round;
   stroke-dasharray: 26 351;

@@ -15,50 +15,76 @@ cancellation	Cancel·lació
 about	Quant a nosaltres
 back_home	Torna a l'inici
 home_title	GhalBol — missatger xifrat
-hero_title	Cap frontera entre dues persones.
-hero_lede	Trucades de text i de veu/vídeo 1:1 — sense número de telèfon, claus i transcripcions al vostre dispositiu.
-cta_see	Vegeu el missatger
-cta_play	Aconseguiu-lo a Play
+hero_title	Cap frontera entre les persones.
+hero_lede	Missatges i trucades que només vós i les persones amb qui parleu podeu obrir. Sense número de telèfon ni adreça electrònica.
+nav_how	Com funciona
+nav_see	Què veiem
+encryption	Xifratge
+get_app	Obteniu GhalBol
+cta_how	Com us protegeix
+story_title	Seguiu un missatge.
+story_lede	Escriviu: «Ja he arribat». Això és el que passa després.
+story_msg	Ja he arribat.
+step1_title	El vostre dispositiu el tanca amb clau.
+step1_body	Va dins d’una caixa que només el dispositiu de l’altra persona pot obrir. El vostre dispositiu el signa, perquè sàpiga que és vostre.
+step2_title	El portem i no el podem obrir.
+step2_body	Així es veuen les vostres paraules al nostre servidor. No tenim cap clau que les recuperi.
+step3_title	Només el seu dispositiu l’obre.
+step3_body	Ens avisa que el missatge ha arribat. Esborrem la caixa a l’instant.
+story_last	No el recull ningú? Llavors l’esborrem al cap de 30 dies.
+see_title	Què veu el nostre servidor.
+see_lede	Preferim dir-vos exactament què veiem abans que prometre que no veiem res.
+cant_title	No podem veure
+cant_write	El que escriviu
+cant_photos	Les vostres fotos i notes de veu
+cant_calls	El que dieu i mostreu en una trucada
+cant_key	La vostra clau privada i la contrasenya
+do_title	Sí que veiem
+do_record	Quina clau escriu a quina clau, quan, i la mida del missatge. Esborrem aquesta nota 30 dies després que el missatge es reculli o caduqui.
+do_calls	Quan passa una trucada pel nostre servidor i quant dura. Aquesta nota no conté claus, noms ni adreces.
+do_address	La vostra adreça d’internet mentre esteu connectat, com qualsevol lloc web. No en guardem cap llista. Només si alguna cosa falla pot quedar en un registre d’errors.
+see_more	Veure la llista completa
+calls_title	Les trucades van directes a l’altra persona.
+calls_body	La veu i el vídeo amb els vostres contactes van de dispositiu a dispositiu sempre que les xarxes ho permeten. Quan no, el nostre servidor transmet la trucada. Continua tancada amb clau, de manera que no podem escoltar ni mirar.
+calls_hide	No voleu que l’altra persona vegi la vostra adreça d’internet? Activeu «Amaga la meva adreça».
+own_title	El que és vostre continua sent vostre.
+own_lede	Emporteu-vos-ho quan vulgueu. L’aplicació explica cada opció i vós decidiu.
+own_contacts_title	Els vostres contactes
+own_contacts_body	Deseu-los en un fitxer: tancat amb contrasenya o obert, per poder-lo llegir vós mateix.
+own_account_title	El vostre compte
+own_account_body	És una clau creada al vostre propi dispositiu. Mireu-la, deseu-la i obriu el compte en un dispositiu nou.
+own_chats_title	Els vostres xats
+own_chats_body	Es desen tancats amb clau al vostre propi dispositiu, no al nostre servidor. Conserveu-ne una còpia tancada si voleu.
+check_title	Per a qui ho vulgui comprovar.
+check_lede	Peces ben conegudes i codi font obert. No us refieu només de la nostra paraula.
+check_messages	Missatges
+check_link	Connexió entre dos dispositius
+check_calls	Trucades
+check_device	Al vostre dispositiu
+check_promise	El que no prometem
+check_promise_body	Cap empresa externa ha examinat encara la seguretat de GhalBol. També n’escrivim els límits, obertament.
+check_read	Llegiu com funciona
+check_source	Codi font a GitHub
+get_lede	Instal·leu-lo, compartiu la invitació com a enllaç o imatge QR, i parleu.
+download	Baixa
+reach_title	Escriviu a la persona que fa GhalBol.
+reach_body	No cal que digueu qui sou. Sense número de telèfon ni adreça electrònica. El vostre missatge va tancat amb clau, com tots els altres.
+reach_cta	Escriviu-me a GhalBol
 hero_alt	GhalBol: en temps real, privat, missatges i trucades d'igual a igual
-product_eyebrow	Producte
-product_title	Missatger GhalBol
-feat_e2e_title	Xat d'extrem a extrem
-feat_e2e_body	Els missatges es segellen al vostre dispositiu. La bústia de lliurament només guarda text xifrat opac fins que el destinatari el confirma.
-feat_call_title	Trucades de veu i vídeo
-feat_call_body	Les trucades es connecten d'igual a igual quan és possible; si no, a través d'un pont lleuger de coordinació que no desxifra mai els mitjans.
-feat_id_title	Identitat de l'aparell
-feat_id_body	Cada instal·lació crea una identitat criptogràfica local. Convideu amb QR o enllaç — sense número de telèfon ni inici de sessió social.
 cta_google_play	Google Play
 cta_linux_dl	Baixada de Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Baixada de Android
 cta_mac_dl	Baixada de Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Invitacions
-invite_band_title	Escanegeu una vegada. Connecteu-vos quan sigueu en línia.
-invite_step1	Compartiu l'enllaç https://ghalbol.com/connect/… o el QR des d'Invitació a GhalBol.
-invite_step2	L'obren a GhalBol (o l'instal·len primer des de Play / Windows/Linux).
-invite_step3	Quan tots dos són accessibles, el xat i les trucades es connecten.
-plat_eyebrow	GhalBol · Plataformes
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Instal·leu GhalBol des de Play. Els App Links verificats obren les invitacions directament a l'aplicació quan és possible.
-cta_open_play	Obre Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Extraieu l'arxiu de la versió i després ./install.sh (per usuari) o ./run.sh per provar-ho al lloc.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Noms
-names_title	Marca registrada, empresa, marca
-names_body	Gotigin és la marca registrada (On la tecnologia es troba amb el descobriment). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED és l'empresa. GhalBol és la marca dels productes de comunicació; aquest lloc és ghalbol.com. El missatger és el que surt avui. Els noms dels paquets i el domini es queden en ghalbol — una paraula.
 linux_eyebrow	Escriptori
 linux_title	GhalBol per a Linux
 linux_lead	Paquet de producció x86_64. Extraieu l'arxiu i executeu ./install.sh (per usuari, a ~/.local) o ./run.sh per provar-ho al lloc.
+linux_download	Baixeu el paquet Linux
 android_title	GhalBol per a Android
 android_lead	Per a telèfons sense Google Play. Obre el fitxer baixat i permet la instal·lació si Android ho demana. Les actualitzacions d'aquí o de Google Play conserven el compte i els xats.
 mac_title	GhalBol per a Mac
-linux_download	Baixeu el paquet Linux
 invite_kicker	Invitació
 invite_h1	Uniu-vos a GhalBol
 invite_plain	Instal·la sense mostrar aquesta invitació a Google Play

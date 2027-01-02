@@ -15,50 +15,76 @@ cancellation	Otkazivanje
 about	O nama
 back_home	Natrag na početnu
 home_title	GhalBol — šifrirani glasnik
-hero_title	Nema granice između dvoje ljudi.
-hero_lede	1:1 tekst i glasovni/video pozivi — bez broja telefona, ključevi i transkripti na vašem uređaju.
-cta_see	Pogledajte glasnik
-cta_play	Preuzmite na Play
+hero_title	Nema granice među ljudima.
+hero_lede	Poruke i pozivi koje možete otvoriti samo vi i ljudi s kojima razgovarate. Bez broja telefona i bez adrese e-pošte.
+nav_how	Kako radi
+nav_see	Što vidimo
+encryption	Šifriranje
+get_app	Preuzmite GhalBol
+cta_how	Kako vas štiti
+story_title	Pratite jednu poruku.
+story_lede	Pišete: „Na cilju sam.” Evo što se događa dalje.
+story_msg	Na cilju sam.
+step1_title	Vaš je uređaj zaključa.
+step1_body	Ide u kutiju koju može otvoriti samo uređaj druge osobe. Vaš je uređaj potpiše, pa se zna da je od vas.
+step2_title	Mi je nosimo i ne možemo je otvoriti.
+step2_body	Ovako vaše riječi izgledaju na našem poslužitelju. Nemamo ključ koji bi ih vratio.
+step3_title	Otvara je samo uređaj druge osobe.
+step3_body	Javlja nam da je poruka stigla. Kutiju odmah brišemo.
+story_last	Nitko je ne preuzme? Tada je brišemo nakon 30 dana.
+see_title	Što vidi naš poslužitelj.
+see_lede	Radije ćemo vam točno reći što vidimo nego obećati da ne vidimo ništa.
+cant_title	Ne vidimo
+cant_write	Što pišete
+cant_photos	Vaše fotografije i glasovne poruke
+cant_calls	Što govorite i pokazujete u pozivu
+cant_key	Vaš privatni ključ i lozinku
+do_title	Vidimo
+do_record	Koji ključ piše kojem ključu, kada i kolika je poruka. Taj zapis brišemo 30 dana nakon što je poruka preuzeta ili je istekla.
+do_calls	Kada poziv ide preko našeg poslužitelja i koliko traje. Taj zapis ne sadrži ključeve, imena ni adrese.
+do_address	Vašu internetsku adresu dok ste povezani, kao i svaka web-stranica. Ne vodimo popis. Samo kad nešto ne uspije, može ostati u zapisniku pogrešaka.
+see_more	Pogledajte cijeli popis
+calls_title	Pozivi idu ravno drugoj osobi.
+calls_body	Glas i video s vašim kontaktima idu s uređaja na uređaj kad god mreže to dopuštaju. Kad ne dopuštaju, poziv prosljeđuje naš poslužitelj. Ostaje zaključan, pa ne možemo slušati ni gledati.
+calls_hide	Ne želite da druga osoba vidi vašu internetsku adresu? Uključite „Sakrij moju adresu”.
+own_title	Što je vaše, ostaje vaše.
+own_lede	Ponesite to sa sobom kad god želite. Aplikacija objašnjava svaki izbor, a vi odlučujete.
+own_contacts_title	Vaši kontakti
+own_contacts_body	Spremite ih u datoteku: zaključanu lozinkom ili otvorenu, da je možete sami pročitati.
+own_account_title	Vaš račun
+own_account_body	To je ključ napravljen na vašem uređaju. Pogledajte ga, spremite ga i otvorite svoj račun na novom uređaju.
+own_chats_title	Vaši razgovori
+own_chats_body	Pohranjeni su zaključani na vašem uređaju, a ne na našem poslužitelju. Ako želite, zadržite zaključanu kopiju.
+check_title	Za one koji žele provjeriti.
+check_lede	Dobro poznati dijelovi i otvoreni izvorni kod. Ne vjerujte nam samo na riječ.
+check_messages	Poruke
+check_link	Veza između dvaju uređaja
+check_calls	Pozivi
+check_device	Na vašem uređaju
+check_promise	Što ne obećavamo
+check_promise_body	Nijedna vanjska tvrtka još nije ispitala sigurnost GhalBola. I ograničenja otvoreno zapisujemo.
+check_read	Pročitajte kako radi
+check_source	Izvorni kod na GitHubu
+get_lede	Instalirajte ga, pošaljite pozivnicu kao poveznicu ili QR sliku i razgovarajte.
+download	Preuzimanje
+reach_title	Pišite osobi koja radi GhalBol.
+reach_body	Ne morate reći tko ste. Bez broja telefona i bez adrese e-pošte. Vaša je poruka zaključana, kao i svaka druga.
+reach_cta	Pišite mi na GhalBolu
 hero_alt	GhalBol: u stvarnom vremenu, privatno, poruke i pozivi od uređaja do uređaja
-product_eyebrow	Proizvod
-product_title	Glasnik GhalBol
-feat_e2e_title	Razgovor od kraja do kraja
-feat_e2e_body	Poruke se zapečate na vašem uređaju. Sandučić dostave drži samo neproziran šifrat dok primatelj ne potvrdi.
-feat_call_title	Glasovni i video pozivi
-feat_call_body	Pozivi se povezuju od uređaja do uređaja kad je moguće, inače preko laganog koordinacijskog mosta koji medij nikad ne dešifrira.
-feat_id_title	Identitet na uređaju
-feat_id_body	Svaka instalacija stvara lokalni kriptografski identitet. Pozovite pomoću QR ili poveznice — bez broja telefona i bez društvene prijave.
 cta_google_play	Google Play
 cta_linux_dl	Preuzimanje za Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Preuzimanje za Android
 cta_mac_dl	Preuzimanje za Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Pozivnice
-invite_band_title	Skenirajte jednom. Povežite se kad ste na mreži.
-invite_step1	Podijelite poveznicu https://ghalbol.com/connect/… ili QR iz Pozivnice u GhalBol.
-invite_step2	Oni je otvaraju u GhalBol (ili je prvo instaliraju s Play / Windows/Linux).
-invite_step3	Kad su oboje dostupni, razgovor i pozivi se povezuju.
-plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Instalirajte GhalBol s Play. Provjerene App Links otvaraju pozivnice ravno u aplikaciji kad je moguće.
-cta_open_play	Otvori Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Raspakirajte arhivu izdanja, zatim ./install.sh (po korisniku) ili ./run.sh da isprobate na licu mjesta.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Imena
-names_title	Žig, tvrtka, brend
-names_body	Gotigin je žig (Gdje se tehnologija susreće s otkrićem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je tvrtka. GhalBol je brend za komunikacijske proizvode; ovo web-mjesto je ghalbol.com. Glasnik je ono što danas izlazi. Imena paketa i domena ostaju ghalbol — jedna riječ.
 linux_eyebrow	Radna površina
 linux_title	GhalBol za Linux
 linux_lead	Proizvodni paket x86_64. Raspakirajte arhivu, zatim pokrenite ./install.sh (po korisniku, u ~/.local) ili ./run.sh da isprobate na licu mjesta.
+linux_download	Preuzmite Linux paket
 android_title	GhalBol za Android
 android_lead	Za telefone bez Google Playa. Otvorite preuzetu datoteku i dopustite instalaciju ako Android pita. Ažuriranja odavde ili s Google Playa čuvaju vaš račun i razgovore.
 mac_title	GhalBol za Mac
-linux_download	Preuzmite Linux paket
 invite_kicker	Pozivnica
 invite_h1	Pridružite se na GhalBol
 invite_plain	Instaliraj bez prikazivanja ove pozivnice Google Playu

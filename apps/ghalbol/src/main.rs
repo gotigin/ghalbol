@@ -354,6 +354,9 @@ pub struct App {
     /// Frames until the opened search field gets the cursor: it has to be drawn first.
     #[rust]
     search_focus_in: u8,
+    /// Frames left in which the message box may still be drawn and then gets the cursor.
+    #[rust]
+    box_focus_in: u8,
     #[rust]
     ui_locked: bool,
     /// "Show only this chat": only the open chat can be read until the password is given.
@@ -917,6 +920,7 @@ impl App {
                 self.apply_reveal(cx);
                 self.focus_name_field(cx);
                 self.focus_opened_search(cx);
+                self.focus_drawn_message_box(cx);
                 self.slide_call_bars(cx, event);
                 self.follow_camera(cx);
                 self.fit_invite_picture(cx);
@@ -976,12 +980,13 @@ impl App {
         let event = panned.as_ref().unwrap_or(event);
         let held = self.page_drag(cx, event);
         let event = held.as_ref().unwrap_or(event);
-        let released = self.send_release(cx, event);
-        let event = released.as_ref().unwrap_or(event);
-        // Edge swipe: left → back, right → forward (Android + desktop).
+        // Edge swipe: left → back, right → forward (Android + desktop). Before `send_release`, which
+        // moves the end of a tap on the send button: that would read as a swipe from the right edge.
         if self.edge_swipe_pointer(cx, event) {
             return;
         }
+        let released = self.send_release(cx, event);
+        let event = released.as_ref().unwrap_or(event);
         if self.message_pointer(cx, event) {
             return;
         }

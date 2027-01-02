@@ -15,50 +15,76 @@ cancellation	Opsigelse
 about	Om os
 back_home	Tilbage til hjem
 home_title	GhalBol — krypteret beskedtjeneste
-hero_title	Ingen grænse mellem to mennesker.
-hero_lede	Tekst 1:1 og tale-/videoopkald — intet telefonnummer; nøgler og udskrifter på din enhed.
-cta_see	Se beskedtjenesten
-cta_play	Hent den på Play
+hero_title	Ingen grænse mellem mennesker.
+hero_lede	Beskeder og opkald, som kun du og dem, du taler med, kan åbne. Intet telefonnummer, ingen e-mailadresse.
+nav_how	Sådan virker det
+nav_see	Det ser vi
+encryption	Kryptering
+get_app	Hent GhalBol
+cta_how	Sådan beskytter det dig
+story_title	Følg én besked.
+story_lede	Du skriver: “Jeg er kommet frem.” Her er, hvad der så sker.
+story_msg	Jeg er kommet frem.
+step1_title	Din enhed låser den.
+step1_body	Den lægges i en kasse, som kun den anden persons enhed kan åbne. Din enhed underskriver den, så de ved, at den er fra dig.
+step2_title	Vi bærer den og kan ikke åbne den.
+step2_body	Sådan ser dine ord ud på vores server. Vi har ingen nøgle, der forvandler dem tilbage.
+step3_title	Kun deres enhed åbner den.
+step3_body	Den fortæller os, at beskeden er kommet frem. Vi sletter kassen med det samme.
+story_last	Er der ingen, der henter den? Så sletter vi den efter 30 dage.
+see_title	Hvad vores server ser.
+see_lede	Vi fortæller hellere præcist, hvad vi ser, end lover, at vi intet ser.
+cant_title	Det kan vi ikke se
+cant_write	Hvad du skriver
+cant_photos	Dine fotos og talebeskeder
+cant_calls	Hvad du siger og viser i et opkald
+cant_key	Din private nøgle og din adgangskode
+do_title	Det ser vi
+do_record	Hvilken nøgle der skriver til hvilken nøgle, hvornår, og hvor stor beskeden er. Vi sletter notatet 30 dage efter, at beskeden blev hentet eller udløb.
+do_calls	Hvornår et opkald går gennem vores server, og hvor længe det varer. Notatet indeholder ingen nøgler, navne eller adresser.
+do_address	Din internetadresse, mens du er forbundet, som alle websteder gør. Vi fører ingen liste. Kun når noget fejler, kan den blive stående i en fejllog.
+see_more	Se hele listen
+calls_title	Opkald går direkte til den anden person.
+calls_body	Tale og video med dine kontakter går fra enhed til enhed, når netværkene tillader det. Når de ikke gør, sender vores server opkaldet videre. Det forbliver låst, så vi kan ikke lytte eller se med.
+calls_hide	Vil du ikke have, at den anden ser din internetadresse? Slå “Skjul min adresse” til.
+own_title	Det, der er dit, forbliver dit.
+own_lede	Tag det med dig, når du vil. Appen forklarer hvert valg, og du bestemmer.
+own_contacts_title	Dine kontakter
+own_contacts_body	Gem dem i en fil: låst med en adgangskode eller åben, så du selv kan læse den.
+own_account_title	Din konto
+own_account_body	Den er en nøgle, lavet på din egen enhed. Se den, gem den, og åbn din konto på en ny enhed.
+own_chats_title	Dine chats
+own_chats_body	De gemmes låst på din egen enhed, ikke på vores server. Behold en låst kopi, hvis du vil.
+check_title	For dem, der vil kontrollere.
+check_lede	Velkendte byggesten og åben kildekode. Du skal ikke bare tage vores ord for det.
+check_messages	Beskeder
+check_link	Forbindelse mellem to enheder
+check_calls	Opkald
+check_device	På din enhed
+check_promise	Hvad vi ikke lover
+check_promise_body	Intet udefrakommende firma har undersøgt GhalBols sikkerhed endnu. Vi skriver også begrænsningerne åbent ned.
+check_read	Læs, hvordan det virker
+check_source	Kildekode på GitHub
+get_lede	Installer det, del din invitation som link eller QR-billede, og tal sammen.
+download	Hent
+reach_title	Skriv til personen, der laver GhalBol.
+reach_body	Du behøver ikke sige, hvem du er. Intet telefonnummer, ingen e-mailadresse. Din besked er låst som alle andre.
+reach_cta	Skriv til mig på GhalBol
 hero_alt	GhalBol: i realtid, privat, beskeder og opkald direkte mellem enheder
-product_eyebrow	Produkt
-product_title	GhalBols beskedtjeneste
-feat_e2e_title	Chat fra ende til ende
-feat_e2e_body	Beskeder forsegles på din enhed. Leveringspostkassen holder kun uigennemsigtig chiffertekst, indtil modtageren bekræfter.
-feat_call_title	Tale- og videoopkald
-feat_call_body	Opkald forbindes direkte, når det kan lade sig gøre, ellers via en let koordinationsbro, der aldrig dekrypterer medier.
-feat_id_title	Identitet, enheden ejer
-feat_id_body	Hver installation skaber en lokal kryptografisk identitet. Inviter med QR eller link — intet telefonnummer og intet login via sociale netværk.
 cta_google_play	Google Play
 cta_linux_dl	Linux-hentning
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android-hentning
 cta_mac_dl	Mac-hentning
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Invitationer
-invite_band_title	Skan én gang. Forbind, når du er online.
-invite_step1	Del dit link https://ghalbol.com/connect/… eller QR fra Inviter i GhalBol.
-invite_step2	Den anden åbner det i GhalBol (eller installerer først fra Play eller Windows/Linux).
-invite_step3	Når begge kan nås, forbindes chat og opkald.
-plat_eyebrow	GhalBol · Platforme
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Installer GhalBol fra Play. Bekræftede App Links åbner invitationer direkte i appen, når det kan lade sig gøre.
-cta_open_play	Åbn Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	Pak udgivelsesarkivet ud, derefter ./install.sh (pr. bruger) eller ./run.sh for at prøve på stedet.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Navne
-names_title	Varemærke, virksomhed, mærke
-names_body	Gotigin er varemærket (Der hvor teknologien møder opdagelsen). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er virksomheden. GhalBol er mærket for kommunikationsprodukter; dette websted er ghalbol.com. Beskedtjenesten er det, der udgives i dag. Pakkenavne og domæne forbliver ghalbol — ét ord.
 linux_eyebrow	Skrivebord
 linux_title	GhalBol til Linux
 linux_lead	Produktionspakke til x86_64. Pak arkivet ud, og kør derefter ./install.sh (pr. bruger, til ~/.local) eller ./run.sh for at prøve på stedet.
+linux_download	Hent Linux-pakken
 android_title	GhalBol til Android
 android_lead	Til telefoner uden Google Play. Åbn den hentede fil, og tillad installationen, hvis Android spørger. Opdateringer herfra eller fra Google Play bevarer din konto og dine chats.
 mac_title	GhalBol til Mac
-linux_download	Hent Linux-pakken
 invite_kicker	Invitation
 invite_h1	Deltag på GhalBol
 invite_plain	Installer uden at vise denne invitation til Google Play

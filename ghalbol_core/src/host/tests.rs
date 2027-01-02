@@ -439,6 +439,13 @@
         name_only(Some(PEER));
         assert!(!may_reply(PEER));
         name_only(None);
+        let stolen = crate::create_keystore_v1("pw", None).unwrap().1;
+        let wire = stolen.identity_wire();
+        add_contact(ns, &wire, None).unwrap();
+        assert!(may_reply(&wire));
+        let block = crate::account_block::Statement::sign(&stolen, 1_798_875_000_000).unwrap();
+        crate::account_block::note(ns, block).unwrap();
+        assert!(!may_reply(&wire), "its account was blocked for good");
         set_app_locked(true);
         crate::dm_event_handler::clear_p2p_handler_context();
     }

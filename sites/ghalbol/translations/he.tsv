@@ -15,50 +15,76 @@ cancellation	ביטול
 about	אודות
 back_home	חזרה הביתה
 home_title	GhalBol — מסר מוצפן
-hero_title	אין גבול בין שני אנשים.
-hero_lede	טקסט 1:1 ושיחות קול ווידאו — בלי מספר טלפון; מפתחות ותמלילים על המכשיר שלכם.
-cta_see	ראו את המסר
-cta_play	קבלו אותו ב-Play
+hero_title	אין גבול בין אנשים.
+hero_lede	הודעות ושיחות שרק אתם והאנשים שאתם מדברים איתם יכולים לפתוח. בלי מספר טלפון ובלי כתובת דוא״ל.
+nav_how	איך זה עובד
+nav_see	מה אנחנו רואים
+encryption	הצפנה
+get_app	להורדת GhalBol
+cta_how	איך זה מגן עליכם
+story_title	עקבו אחרי הודעה אחת.
+story_lede	אתם כותבים: ״הגעתי.״ וזה מה שקורה אחר כך.
+story_msg	הגעתי.
+step1_title	המכשיר שלכם נועל אותה.
+step1_body	היא נכנסת לקופסה שרק המכשיר של האדם השני יכול לפתוח. המכשיר שלכם חותם עליה, כדי שיֵדעו שהיא מכם.
+step2_title	אנחנו נושאים אותה ולא יכולים לפתוח אותה.
+step2_body	כך המילים שלכם נראות בשרת שלנו. אין לנו מפתח שיחזיר אותן לקדמותן.
+step3_title	רק המכשיר שלהם פותח אותה.
+step3_body	הוא מודיע לנו שההודעה הגיעה. אנחנו מוחקים את הקופסה מיד.
+story_last	אף אחד לא אוסף אותה? אז אנחנו מוחקים אותה אחרי 30 יום.
+see_title	מה השרת שלנו רואה.
+see_lede	אנחנו מעדיפים לומר לכם בדיוק מה אנחנו רואים מאשר להבטיח שאיננו רואים דבר.
+cant_title	איננו יכולים לראות
+cant_write	מה אתם כותבים
+cant_photos	את התמונות וההודעות הקוליות שלכם
+cant_calls	מה אתם אומרים ומראים בשיחה
+cant_key	את המפתח הפרטי והסיסמה שלכם
+do_title	אנחנו כן רואים
+do_record	איזה מפתח כותב לאיזה מפתח, מתי, ומה גודל ההודעה. אנחנו מוחקים את הרישום הזה 30 יום אחרי שההודעה נאספה או פגה.
+do_calls	מתי שיחה עוברת דרך השרת שלנו וכמה זמן היא נמשכת. ברישום הזה אין מפתחות, שמות או כתובות.
+do_address	את כתובת האינטרנט שלכם כל עוד אתם מחוברים, כמו כל אתר. איננו מנהלים רשימה. רק אם משהו נכשל היא עלולה להישאר ביומן שגיאות.
+see_more	לרשימה המלאה
+calls_title	שיחות מגיעות ישר לאדם השני.
+calls_body	קול ווידאו עם אנשי הקשר שלכם עוברים ממכשיר למכשיר בכל פעם שהרשתות מאפשרות זאת. כשלא, השרת שלנו מעביר את השיחה הלאה. היא נשארת נעולה, ולכן איננו יכולים להאזין או לצפות.
+calls_hide	לא רוצים שהאדם השני יראה את כתובת האינטרנט שלכם? הפעילו את ״הסתר את הכתובת שלי״.
+own_title	מה ששלכם נשאר שלכם.
+own_lede	קחו אותו איתכם מתי שתרצו. האפליקציה מסבירה כל אפשרות, ואתם מחליטים.
+own_contacts_title	אנשי הקשר שלכם
+own_contacts_body	שמרו אותם בקובץ: נעול בסיסמה, או פתוח כדי שתוכלו לקרוא אותו בעצמכם.
+own_account_title	החשבון שלכם
+own_account_body	זהו מפתח שנוצר במכשיר שלכם. הציגו אותו, שמרו אותו ופתחו את החשבון במכשיר חדש.
+own_chats_title	הצ׳אטים שלכם
+own_chats_body	הם שמורים נעולים במכשיר שלכם, לא בשרת שלנו. שמרו עותק נעול אם תרצו.
+check_title	למי שרוצה לבדוק.
+check_lede	אבני בניין מוכרות וקוד מקור פתוח. אל תסתפקו במילה שלנו.
+check_messages	הודעות
+check_link	חיבור בין שני מכשירים
+check_calls	שיחות
+check_device	במכשיר שלכם
+check_promise	מה איננו מבטיחים
+check_promise_body	אף חברה חיצונית עדיין לא בדקה את האבטחה של GhalBol. גם את המגבלות אנחנו כותבים בגלוי.
+check_read	קראו איך זה עובד
+check_source	קוד המקור ב-GitHub
+get_lede	התקינו, שתפו את ההזמנה כקישור או כתמונת QR, ודברו.
+download	הורדה
+reach_title	כתבו לאדם שיוצר את GhalBol.
+reach_body	אינכם צריכים לומר מי אתם. בלי מספר טלפון ובלי כתובת דוא״ל. ההודעה שלכם נעולה, כמו כל הודעה אחרת.
+reach_cta	כתבו לי ב-GhalBol
 hero_alt	GhalBol: בזמן אמת, פרטי, הודעות ושיחות ישירות בין מכשירים
-product_eyebrow	מוצר
-product_title	המסר GhalBol
-feat_e2e_title	צ׳אט מקצה לקצה
-feat_e2e_body	ההודעות נחתמות על המכשיר שלכם. תיבת המסירה מחזיקה רק צופן אטום עד שהנמען מאשר.
-feat_call_title	שיחות קול ווידאו
-feat_call_body	השיחות מתחברות ישירות כשאפשר, ואחרת דרך גשר תיאום קל שלעולם לא מפענח מדיה.
-feat_id_title	זהות שבבעלות המכשיר
-feat_id_body	כל התקנה יוצרת זהות הצפנה מקומית. הזמנה ב-QR או בקישור — בלי מספר טלפון ובלי כניסה חברתית.
 cta_google_play	Google Play
 cta_linux_dl	הורדה ל-Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	הורדה ל-Android
 cta_mac_dl	הורדה ל-Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · הזמנות
-invite_band_title	סריקה אחת. חיבור כשאתם מקוונים.
-invite_step1	שתפו את הקישור https://ghalbol.com/connect/… או את ה-QR מתוך הזמנה ב-GhalBol.
-invite_step2	הצד השני פותח אותו ב-GhalBol (או מתקין קודם מ-Play או מ-Windows/Linux).
-invite_step3	כששני הצדדים ניתנים להשגה, הצ׳אט והשיחות מתחברים.
-plat_eyebrow	GhalBol · פלטפורמות
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	התקינו את GhalBol מ-Play. App Links מאומתים פותחים הזמנות ישר ביישום כשאפשר.
-cta_open_play	פתיחת Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	חלצו את ארכיון המהדורה, ואז ./install.sh (למשתמש) או ./run.sh כדי לנסות במקום.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	שמות
-names_title	סימן מסחר, חברה, מותג
-names_body	Gotigin הוא סימן המסחר (המקום שבו הטכנולוגיה פוגשת את הגילוי). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED היא החברה. GhalBol הוא המותג למוצרי תקשורת; האתר הזה הוא ghalbol.com. המסר הוא מה שיוצא היום. שמות החבילות והדומיין נשארים ghalbol — מילה אחת.
 linux_eyebrow	שולחן עבודה
 linux_title	GhalBol ל-Linux
 linux_lead	חבילת ייצור ל-x86_64. חלצו את הארכיון, ואז הריצו ./install.sh (למשתמש, אל ~/.local) או ./run.sh כדי לנסות במקום.
+linux_download	הורדת חבילת Linux
 android_title	GhalBol ל-Android
 android_lead	לטלפונים בלי Google Play. פתחו את הקובץ שהורד ואשרו את ההתקנה אם Android שואל. עדכונים מכאן או מ-Google Play שומרים על החשבון והצ'אטים שלכם.
 mac_title	GhalBol ל-Mac
-linux_download	הורדת חבילת Linux
 invite_kicker	הזמנה
 invite_h1	הצטרפות ב-GhalBol
 invite_plain	התקנה בלי להראות את ההזמנה הזאת ל-Google Play

@@ -15,50 +15,76 @@ cancellation	キャンセル
 about	概要
 back_home	ホームに戻る
 home_title	GhalBol — 暗号化メッセンジャー
-hero_title	ふたりの間に、国境はない。
-hero_lede	1:1 のテキストと音声・ビデオ通話 — 電話番号は不要。鍵と記録は自分の機器にあります。
-cta_see	メッセンジャーを見る
-cta_play	Play で入手
+hero_title	人と人の間に、国境はない。
+hero_lede	開けるのは、あなたと話し相手だけ。そんなメッセージと通話です。電話番号もメールアドレスもいりません。
+nav_how	しくみ
+nav_see	私たちに見えるもの
+encryption	暗号化
+get_app	GhalBol を入手
+cta_how	あなたを守るしくみ
+story_title	ひとつのメッセージを追ってみましょう。
+story_lede	あなたが「着きました。」と書くと、次のことが起こります。
+story_msg	着きました。
+step1_title	あなたの端末が鍵をかけます。
+step1_body	メッセージは、相手の端末だけが開けられる箱に入ります。あなたの端末が署名するので、相手にはあなたからだとわかります。
+step2_title	私たちは運ぶだけで、開けられません。
+step2_body	私たちのサーバーでは、あなたの言葉はこう見えます。元に戻す鍵は持っていません。
+step3_title	開けるのは相手の端末だけです。
+step3_body	端末がメッセージの到着を知らせると、私たちは箱をすぐに消します。
+story_last	だれも受け取らないときは、30 日後に消します。
+see_title	私たちのサーバーに見えるもの。
+see_lede	「何も見えない」と約束するより、何が見えるかを正確にお伝えします。
+cant_title	見えないもの
+cant_write	あなたが書いた内容
+cant_photos	写真とボイスメッセージ
+cant_calls	通話で話したことや見せたもの
+cant_key	秘密鍵とパスワード
+do_title	見えるもの
+do_record	どの鍵がどの鍵にいつ書いたか、そしてメッセージの大きさ。この記録は、受け取りまたは期限切れから 30 日後に消します。
+do_calls	通話がいつ私たちのサーバーを通り、どのくらい続いたか。この記録に鍵、名前、アドレスは含まれません。
+do_address	接続中のインターネットアドレス。どのウェブサイトでも同じです。一覧は作りません。何かが失敗したときだけ、エラー記録に残ることがあります。
+see_more	すべての一覧を見る
+calls_title	通話は相手へまっすぐ届きます。
+calls_body	連絡先との音声とビデオは、ネットワークが許すかぎり、端末から端末へ直接届きます。できないときは私たちのサーバーが中継します。鍵はかかったままなので、聞くことも見ることもできません。
+calls_hide	相手にインターネットアドレスを見せたくないときは、「自分のアドレスを隠す」をオンにします。
+own_title	あなたのものは、あなたのもの。
+own_lede	いつでも持ち出せます。アプリがそれぞれの選択肢を説明し、決めるのはあなたです。
+own_contacts_title	連絡先
+own_contacts_body	ファイルに保存できます。パスワードで鍵をかけても、自分で読めるように開いたままでもかまいません。
+own_account_title	アカウント
+own_account_body	あなたの端末で作られた鍵です。見て、保存して、新しい端末でアカウントを開けます。
+own_chats_title	チャット
+own_chats_body	私たちのサーバーではなく、あなたの端末に鍵をかけて保存されます。必要なら、鍵をかけたコピーを残せます。
+check_title	自分で確かめたい方へ。
+check_lede	よく知られた技術と、公開されたソースコード。私たちの言葉だけで信じないでください。
+check_messages	メッセージ
+check_link	2 台の端末の接続
+check_calls	通話
+check_device	あなたの端末で
+check_promise	約束しないこと
+check_promise_body	GhalBol の安全性を調べた外部の会社は、まだありません。限界も隠さず書いています。
+check_read	しくみを読む
+check_source	GitHub のソースコード
+get_lede	インストールして、招待をリンクか QR 画像で送り、話しましょう。
+download	ダウンロード
+reach_title	GhalBol を作っている人に書く。
+reach_body	名乗る必要はありません。電話番号もメールアドレスもいりません。あなたのメッセージにも、ほかと同じように鍵がかかります。
+reach_cta	GhalBol で私に書く
 hero_alt	GhalBol: リアルタイム、非公開、機器どうしが直接やりとりするメッセージと通話
-product_eyebrow	製品
-product_title	GhalBol メッセンジャー
-feat_e2e_title	エンドツーエンドのチャット
-feat_e2e_body	メッセージは自分の機器で封をされます。配送メールボックスには、受信者が確認するまで不透明な暗号文だけが入ります。
-feat_call_title	音声とビデオの通話
-feat_call_body	通話は可能なとき 直接つながり、そうでなければメディアを決して復号しない軽い調整橋を通ります。
-feat_id_title	機器が持つ身元
-feat_id_body	インストールごとにローカルな暗号の身元が作られます。QR またはリンクで招待 — 電話番号もソーシャルログインも不要です。
 cta_google_play	Google Play
 cta_linux_dl	Linux のダウンロード
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Android のダウンロード
 cta_mac_dl	Mac のダウンロード
 cta_app_store	App Store
-invite_eyebrow	GhalBol · 招待
-invite_band_title	一度スキャン。オンラインになったらつながる。
-invite_step1	GhalBol の招待から、https://ghalbol.com/connect/… のリンクまたは QR を共有します。
-invite_step2	相手はそれを GhalBol で開きます（または先に Play か Windows/Linux からインストールします）。
-invite_step3	双方が届く状態になると、チャットと通話がつながります。
-plat_eyebrow	GhalBol · プラットフォーム
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	Play から GhalBol をインストールします。確認済みの App Links は、可能なとき招待をアプリへ直接開きます。
-cta_open_play	Play ストアを開く
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	リリースの書庫を展開し、./install.sh（ユーザーごと）または ./run.sh でその場で試します。
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	名称
-names_title	商標、会社、ブランド
-names_body	Gotigin は商標です（技術が発見と出会う場所）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED が会社です。GhalBol はコミュニケーション製品のブランドで、このサイトは ghalbol.com です。メッセンジャーが、いま出しているものです。パッケージ名とドメインは ghalbol のまま — 一語です。
 linux_eyebrow	デスクトップ
 linux_title	Linux 向け GhalBol
 linux_lead	x86_64 の製品版一式。書庫を展開し、./install.sh（ユーザーごと、~/.local へ）または ./run.sh でその場で試します。
+linux_download	Linux 一式をダウンロード
 android_title	Android 向け GhalBol
 android_lead	Google Play のないスマートフォン向けです。ダウンロードしたファイルを開き、Android に確認されたらインストールを許可してください。ここからでも Google Play からでも、更新後もアカウントとチャットは残ります。
 mac_title	Mac 向け GhalBol
-linux_download	Linux 一式をダウンロード
 invite_kicker	招待
 invite_h1	GhalBol に参加
 invite_plain	この招待を Google Play に見せずにインストール

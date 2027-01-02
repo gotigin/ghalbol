@@ -110,6 +110,8 @@ impl App {
     pub(crate) fn tap_block_by_key(&mut self, cx: &mut Cx) {
         if !self.confirm_block {
             self.confirm_block = true;
+            // Its text says that nothing brings the account back.
+            self.scroll_unlock_to_top(cx);
             self.show_identity_status(cx, "");
             self.push_identity_copy(cx);
             return;

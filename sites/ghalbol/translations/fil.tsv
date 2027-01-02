@@ -15,50 +15,76 @@ cancellation	Pagkansela
 about	Tungkol
 back_home	Bumalik sa tahanan
 home_title	GhalBol — naka-encrypt na mensahero
-hero_title	Walang hangganan sa pagitan ng dalawang tao.
-hero_lede	Teksto at tawag na boses/video na 1:1 — walang numero ng telepono, mga susi at transcript sa iyong device.
-cta_see	Tingnan ang mensahero
-cta_play	Kunin ito sa Play
+hero_title	Walang hangganan sa pagitan ng mga tao.
+hero_lede	Mga mensahe at tawag na ikaw lang at ang mga kausap mo ang makakabukas. Walang numero ng telepono, walang email address.
+nav_how	Paano ito gumagana
+nav_see	Ano ang nakikita namin
+encryption	Encryption
+get_app	Kunin ang GhalBol
+cta_how	Paano ka nito pinoprotektahan
+story_title	Sundan ang isang mensahe.
+story_lede	Isinulat mo: “Nakarating na ako.” Ito ang susunod na mangyayari.
+story_msg	Nakarating na ako.
+step1_title	Ikinakandado ito ng iyong device.
+step1_body	Papasok ito sa kahong device lang ng kausap mo ang makakabukas. Pinipirmahan ito ng iyong device, para alam nilang galing ito sa iyo.
+step2_title	Dinadala namin ito, at hindi namin ito mabubuksan.
+step2_body	Ganito ang hitsura ng mga salita mo sa aming server. Wala kaming susi na makakapagbalik sa mga ito.
+step3_title	Device lang nila ang nagbubukas nito.
+step3_body	Sinasabi nito sa amin na dumating na ang mensahe. Binubura namin agad ang kahon.
+story_last	Walang kumukuha? Buburahin namin ito pagkaraan ng 30 araw.
+see_title	Ano ang nakikita ng aming server.
+see_lede	Mas gusto naming sabihin nang eksakto kung ano ang nakikita namin kaysa mangakong wala kaming nakikita.
+cant_title	Hindi namin nakikita
+cant_write	Ang isinusulat mo
+cant_photos	Ang mga larawan at voice note mo
+cant_calls	Ang sinasabi at ipinapakita mo sa tawag
+cant_key	Ang pribadong susi at password mo
+do_title	Nakikita namin
+do_record	Kung aling susi ang sumusulat sa aling susi, kailan, at gaano kalaki ang mensahe. Binubura namin ang talang ito 30 araw matapos makuha o mag-expire ang mensahe.
+do_calls	Kung kailan dumadaan ang tawag sa aming server, at gaano ito katagal. Walang susi, pangalan, o address sa talang ito.
+do_address	Ang internet address mo habang nakakonekta ka, gaya ng bawat website. Wala kaming iniingatang listahan. Kapag may pumalya lang ito maaaring maiwan sa talaan ng error.
+see_more	Tingnan ang buong listahan
+calls_title	Diretso sa kausap mo ang mga tawag.
+calls_body	Ang boses at video kasama ang mga contact mo ay mula device papunta sa device tuwing pinapayagan ng mga network. Kapag hindi, ipinapasa ng aming server ang tawag. Nananatili itong nakakandado, kaya hindi kami makakapakinig o makakapanood.
+calls_hide	Ayaw mong makita ng kausap mo ang internet address mo? I-on ang “Itago ang address ko”.
+own_title	Ang sa iyo ay nananatiling sa iyo.
+own_lede	Dalhin ito kahit kailan mo gusto. Ipinapaliwanag ng app ang bawat pagpipilian, at ikaw ang magpapasya.
+own_contacts_title	Ang mga contact mo
+own_contacts_body	I-save sila sa isang file: nakakandado ng password, o bukas para mabasa mo mismo.
+own_account_title	Ang account mo
+own_account_body	Isa itong susi na ginawa sa sarili mong device. Tingnan ito, i-save ito, at buksan ang account mo sa bagong device.
+own_chats_title	Ang mga chat mo
+own_chats_body	Nakatago ang mga ito nang nakakandado sa sarili mong device, hindi sa aming server. Magtabi ng nakakandadong kopya kung gusto mo.
+check_title	Para sa gustong magsuri.
+check_lede	Mga kilalang bahagi at bukas na source code. Huwag basta maniwala sa salita namin.
+check_messages	Mga mensahe
+check_link	Koneksyon ng dalawang device
+check_calls	Mga tawag
+check_device	Sa iyong device
+check_promise	Ang hindi namin ipinapangako
+check_promise_body	Wala pang kompanya sa labas ang nagsuri sa seguridad ng GhalBol. Isinusulat din namin nang hayagan ang mga limitasyon.
+check_read	Basahin kung paano ito gumagana
+check_source	Source code sa GitHub
+get_lede	I-install ito, ibahagi ang imbitasyon mo bilang link o larawang QR, at makipag-usap.
+download	I-download
+reach_title	Sumulat sa taong gumagawa ng GhalBol.
+reach_body	Hindi mo kailangang sabihin kung sino ka. Walang numero ng telepono, walang email address. Nakakandado ang mensahe mo, gaya ng lahat.
+reach_cta	Sumulat sa akin sa GhalBol
 hero_alt	GhalBol: sa tunay na oras, pribado, mga mensahe at tawag mula device patungo sa device
-product_eyebrow	Produkto
-product_title	Mensaherong GhalBol
-feat_e2e_title	Chat mula dulo hanggang dulo
-feat_e2e_body	Sinaselyuhan ang mga mensahe sa iyong device. Tanging tekstong sikreto at malabo ang hawak ng mailbox ng paghahatid hanggang kumpirmahin ng tatanggap.
-feat_call_title	Mga tawag na boses at video
-feat_call_body	Kumokonekta ang mga tawag mula device patungo sa device kung maaari, kung hindi ay sa magaan na tulay ng koordinasyon na hindi kailanman nagde-decrypt ng media.
-feat_id_title	Pagkakakilanlang pag-aari ng device
-feat_id_body	Bawat install ay lumilikha ng lokal na pagkakakilanlang kriptograpiko. Mag-imbita gamit ang QR o link — walang numero ng telepono at walang social na pag-login.
 cta_google_play	Google Play
 cta_linux_dl	Download ng Linux
+plat_windows	Windows
+cta_microsoft_store	Microsoft Store
 cta_android_dl	Download ng Android
 cta_mac_dl	Download ng Mac
 cta_app_store	App Store
-invite_eyebrow	GhalBol · Mga imbitasyon
-invite_band_title	I-scan nang isang beses. Kumonekta kapag online.
-invite_step1	Ibahagi ang link na https://ghalbol.com/connect/… o ang QR mula sa Imbitasyon sa GhalBol.
-invite_step2	Binubuksan nila ito sa GhalBol (o ini-install muna mula sa Play / Windows/Linux).
-invite_step3	Kapag parehong abot, kumokonekta ang chat at ang mga tawag.
-plat_eyebrow	GhalBol · Mga plataporma
-plat_title	Android, Windows, Linux, Mac, iPhone
-plat_android	Android
-plat_android_body	I-install ang GhalBol mula sa Play. Binubuksan ng napatunayang App Links ang mga imbitasyon diretso sa app kung maaari.
-cta_open_play	Buksan ang Play Store
-plat_windows	Windows
-cta_microsoft_store	Microsoft Store
-plat_linux	Linux x86_64
-plat_linux_body	I-extract ang archive ng release, saka ./install.sh (bawat user) o ./run.sh para subukan sa lugar.
-plat_mac	Mac
-plat_iphone	iPhone
-names_eyebrow	Mga pangalan
-names_title	Tatar, kumpanya, tatak
-names_body	Ang Gotigin ang tatar (Kung saan nagtatagpo ang teknolohiya at ang pagtuklas). Ang GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ang kumpanya. Ang GhalBol ang tatak para sa mga produkto ng komunikasyon; ang site na ito ay ghalbol.com. Ang mensahero ang lumalabas ngayon. Ang mga pangalan ng package at ang domain ay nananatiling ghalbol — isang salita.
 linux_eyebrow	Mesa
 linux_title	GhalBol para sa Linux
 linux_lead	Bundle ng produksyon na x86_64. I-extract ang archive, saka patakbuhin ang ./install.sh (bawat user, sa ~/.local) o ./run.sh para subukan sa lugar.
+linux_download	I-download ang bundle ng Linux
 android_title	GhalBol para sa Android
 android_lead	Para sa mga teleponong walang Google Play. Buksan ang na-download na file at payagan ang pag-install kung magtanong ang Android. Nananatili ang iyong account at mga chat sa mga update mula rito o sa Google Play.
 mac_title	GhalBol para sa Mac
-linux_download	I-download ang bundle ng Linux
 invite_kicker	Imbitasyon
 invite_h1	Sumali sa GhalBol
 invite_plain	I-install nang hindi ipinapakita ang imbitasyong ito sa Google Play
