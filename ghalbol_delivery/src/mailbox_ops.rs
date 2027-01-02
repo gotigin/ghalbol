@@ -229,6 +229,7 @@ pub fn import_mailbox(config: &DeliveryConfig, in_path: &Path, replace: bool) ->
             )));
         }
         db::add_receipt_column(&existing, "imported")?;
+        crate::blocks::create_table(&existing, "imported")?;
 
         let conflicts: i64 = existing.query_row(
             "SELECT COUNT(*) FROM pending_messages e
@@ -262,6 +263,8 @@ pub fn import_mailbox(config: &DeliveryConfig, in_path: &Path, replace: bool) ->
         };
         let tx = existing.transaction()?;
         tx.execute(insert, [])?;
+        // A block is never lifted, so both lists count.
+        tx.execute("INSERT OR IGNORE INTO blocked_accounts SELECT * FROM imported.blocked_accounts", [])?;
         tx.commit()?;
         existing.execute_batch("DETACH DATABASE imported;")?;
     } else {

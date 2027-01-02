@@ -564,6 +564,12 @@ write_log_about	它顯示應用程式最近做了什麼。不含訊息、姓名�
 write_show	查看傳送的內容
 write_sent	謝謝。我們已收到。
 write_waits	謝謝。你一上線就會傳送。
+
+account_block	封鎖被盜的帳號
+account_block_body	如果別人持有你的私密金鑰，請封鎖此帳號。之後它在任何裝置上都永遠無法再傳訊息或通話，並會告知你的聯絡人。此操作無法復原。
+msg_account_blocked	此帳號已被永久封鎖。
+account_blocked_contact	此帳號已被封鎖，因為別人可能持有它的私密金鑰。請勿相信它傳來的訊息。請透過其他方式向此人索取新的邀請。
+
 categories	分類
 categories_body	隨你喜好整理聯絡人。一位聯絡人可以屬於多個分類。只有你看得到。
 new_category	新分類

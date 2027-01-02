@@ -564,6 +564,12 @@ write_log_about	App-nun áre thá sá zuk-bo dun. Áre ká message, bríyáng, c
 write_show	Shú sát-shang ngún
 write_sent	Ay thúkchí. Káyú thób.
 write_waits	Ay thúkchí. Ho online ngún-lá sát-shang.
+
+account_block	Nó-bo account chót
+account_block_body	Māró ná-sá nyi ho-sá private chabi nyí gang, áre account chót. Óba áre device gun-nun sátet-lá mang message klóng sá call mat ma-khune, ho-sá contact-pang dun-sho. Áre lóng-ná ma-khin.
+msg_account_blocked	Áre account sátet-lá chót-á.
+account_blocked_contact	Áre account chót-á, māró ná-sá nyi ore private chabi nyí khu. Ore message-pang ma-thóm-ne. Áre māró-nun lóm ná-sá invitation áthóm-bo vet.
+
 categories	Category-pang
 categories_body	Hó-sá contact-pang hó gát-bo zón tho. Contact kát category gun-ná-ló nyi khu. Áre hó-tsá ma shi khu.
 new_category	Category ál

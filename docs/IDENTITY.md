@@ -202,7 +202,7 @@ GhalBol identities are:
 - cryptographic
 - infrastructure-independent for direct P2P coordination (see [TRANSPORT.md](TRANSPORT.md))
 
-Servers assist presence and endpoint discovery; they do not issue or own messaging identities.
+Servers assist presence and endpoint discovery; they do not issue or own messaging identities. Whoever holds the private key can also end the identity for good, if somebody else may have the key: [ACCOUNT_BLOCK.md](ACCOUNT_BLOCK.md).
 
 ---
 

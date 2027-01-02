@@ -416,7 +416,7 @@ impl App {
         }
         self.ui.widget(cx, ids!(message_menu)).set_visible(cx, false);
         self.ui.widget(cx, ids!(emoji_panel)).set_visible(cx, false);
-        self.ui.widget(cx, ids!(composer_bar)).set_visible(cx, true);
+        self.ui.widget(cx, ids!(composer_bar)).set_visible(cx, !self.writes_to_nobody());
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
         true
     }

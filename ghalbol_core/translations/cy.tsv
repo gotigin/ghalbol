@@ -542,6 +542,12 @@ write_log_about	Mae'n dangos beth wnaeth yr ap yn ddiweddar. Nid yw'n cynnwys ne
 write_show	Gweld beth sy'n cael ei anfon
 write_sent	Diolch. Mae wedi ein cyrraedd.
 write_waits	Diolch. Caiff ei anfon cyn gynted ag y byddwch ar-lein.
+
+account_block	Rhwystro cyfrif sydd wedi'i ddwyn
+account_block_body	Os oes gan rywun arall eich allwedd breifat, rhwystrwch y cyfrif hwn. Ni all ysgrifennu na galw byth eto, ar unrhyw ddyfais, a bydd eich cysylltiadau'n cael gwybod. Ni ellir dadwneud hyn.
+msg_account_blocked	Mae'r cyfrif hwn wedi'i rwystro am byth.
+account_blocked_contact	Mae'r cyfrif hwn wedi'i rwystro oherwydd efallai fod ei allwedd breifat gan rywun arall. Peidiwch ag ymddiried yn ei negeseuon. Gofynnwch i'r person hwn am wahoddiad newydd mewn ffordd arall.
+
 categories	Categorïau
 categories_body	Trefnwch eich cysylltiadau fel y mynnwch. Gall cyswllt fod mewn sawl categori. Dim ond chi sy'n gweld hyn.
 new_category	Categori newydd

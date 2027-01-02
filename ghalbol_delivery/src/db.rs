@@ -84,7 +84,8 @@ fn add_wake_table(conn: &Connection) -> Result<()> {
          );
          CREATE INDEX IF NOT EXISTS idx_wake_identity ON wake_addresses(identity_wire);",
     )?;
-    Ok(())
+    // Here for the same reason, but part of an exported mailbox.
+    crate::blocks::create_table(conn, "main")
 }
 
 /// `receipt` came without a new schema version, so that the previous server still opens this

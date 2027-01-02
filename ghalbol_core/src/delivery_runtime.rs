@@ -469,6 +469,8 @@ fn delivery_worker_loop(ws_url: String) {
                                 delivery_read_ack_upkeep(&ident, &mut session).await;
                                 delivery_played_ack_upkeep(&ident, &mut session).await;
                                 delivery_outbox_upkeep();
+                                crate::account_block::upkeep();
+                                look_for_blocked(&ident, &mut session).await;
                                 // Once per connection, after the waiting messages came in.
                                 if receipt_tries > 0 {
                                     receipt_tries -= 1;
@@ -577,6 +579,34 @@ fn apply_receipt_push(ident: &crate::DecryptedIdentity, frame: &Value) {
     }
 }
 
+/// Is the account of somebody we know blocked? Their own message may not have come.
+async fn look_for_blocked(ident: &crate::DecryptedIdentity, session: &mut DeliverySession) {
+    let Some(look) = session.can_block.then(|| crate::account_block::Look::due(ident)).flatten() else {
+        return;
+    };
+    match session.find_blocked(&look).await {
+        Ok(found) => found.iter().for_each(crate::account_block::learned),
+        Err(e) => native_log::warn("delivery", format!("blocked accounts not asked for: {e}")),
+    }
+    look.done();
+}
+
+/// `sender` blocked their account: a line in the chat says so, in the language of this device.
+pub(crate) fn take_block_notice(
+    sender: &str,
+    message_id: &str,
+    statement: &crate::account_block::Statement,
+) -> Result<(), String> {
+    let text = crate::i18n::tc(crate::account_block::NOTICE_KEY);
+    let now = now_ms();
+    // The time of the block is the word of whoever blocked; it does not sort the line into the past.
+    let about = statement.about();
+    if persist_inbound_text_on_wire("", message_id, &text, about.as_ref(), None, sender, now, now)? {
+        enqueue_dm_poll(sender, message_id, "text", Some(text), None, now, Some(now));
+    }
+    Ok(())
+}
+
 /// While the contacts can't be read, messages wait in the mailbox: a blocked sender could not be
 /// told from the others.
 fn may_take_messages() -> bool {
@@ -646,6 +676,23 @@ async fn handle_push_frame(
                     let (message_id, sender_wire) = opened.ids();
                     if let Err(e) = refuse_message(ident, session, message_id, sender_wire).await {
                         native_log::warn("delivery", format!("not taken off mid={message_id}: {e}"));
+                    }
+                }
+                Ok(DeliveryOpenedMessage::Text { message_id, sender_wire, about: Some(about), .. })
+                    if about.kind == crate::chat_about::AboutKind::AccountBlocked =>
+                {
+                    let noted = match (active_app_namespace(), crate::account_block::Statement::of_message(&sender_wire, &about)) {
+                        (Some(ns), Some(statement)) => crate::account_block::note(&ns, statement),
+                        // Not signed by the account: nothing to show.
+                        _ => Ok(()),
+                    };
+                    if let Err(e) = noted {
+                        native_log::warn("delivery", format!("block not kept message_id={message_id}: {e}"));
+                        session.not_kept.get_or_insert_with(Instant::now);
+                        return;
+                    }
+                    if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
+                        native_log::warn("delivery", format!("inbox.ack failed message_id={message_id}: {e}"));
                     }
                 }
                 Ok(DeliveryOpenedMessage::Text {
@@ -900,6 +947,11 @@ async fn handle_push_frame(
         }
         "message.ack_to_sender" | "message.read_to_sender" | "message.played_to_sender" => {
             apply_receipt_push(ident, frame);
+        }
+        "account.blocked" => {
+            if let Some(block) = frame.get("block") {
+                crate::account_block::learned(block);
+            }
         }
         "message.expired" => {
             let message_id = frame
@@ -1990,7 +2042,7 @@ pub fn delivery_broadcast_availability(status: &str, updated_at_ms: i64) -> usiz
     // The latest chats come first, also here.
     let to: Vec<String> = contacts
         .into_iter()
-        .filter(|c| c.has_public_key() && !c.is_blocked)
+        .filter(|c| c.has_public_key() && !crate::contacts_v1::is_blocked(&ns, &c.public_key_hex))
         .map(|c| c.public_key_hex)
         .collect();
     let sent = to.len();
@@ -2238,6 +2290,7 @@ mod tests {
         assert!(is_hard_upload_error("payload too large"));
         assert!(is_hard_upload_error("HTTP 401 unauthorized"));
         assert!(is_hard_upload_error("quota exceeded"));
+        assert!(is_hard_upload_error("forbidden: account blocked"));
         assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40379: Connection refused (os error 111)"));
         assert!(!is_hard_upload_error("ws connect: tcp [2401:db8::1]:443: Network is unreachable"));
         assert!(!is_hard_upload_error("connection reset"));

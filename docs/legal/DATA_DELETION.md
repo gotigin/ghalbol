@@ -25,6 +25,7 @@ We never have either of them.
 ## Servers we operate
 
 - **Coordination** (`coord.ghalbol.com`): public key and endpoints, short TTL. No deletion request is required for presence; it expires.
+- **Both:** if an account was [blocked for good](../ACCOUNT_BLOCK.md) because its private key was stolen, its public key and the signed block stay without an end date. Otherwise the block would stop working.
 - **Delivery** (`delivery.ghalbol.com`): opaque ciphertext until ack or expiry. We cannot decrypt it and we do not keep a transcript.
 
 If you pointed the app at a coordination server you run yourself, that operator’s practices apply.

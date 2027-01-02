@@ -564,6 +564,12 @@ write_log_about	Uygulamanın son zamanlarda ne yaptığını gösterir. İçinde
 write_show	Ne gönderildiğini görün
 write_sent	Teşekkürler. Bize ulaştı.
 write_waits	Teşekkürler. Çevrimiçi olduğunuzda gönderilecek.
+
+account_block	Çalınan hesabı engelle
+account_block_body	Özel anahtarınız başkasındaysa bu hesabı engelleyin. Bundan sonra hiçbir cihazdan bir daha asla yazamaz veya arayamaz ve kişilerinize haber verilir. Bu geri alınamaz.
+msg_account_blocked	Bu hesap kalıcı olarak engellendi.
+account_blocked_contact	Bu hesap engellendi, çünkü özel anahtarı başkasında olabilir. Mesajlarına güvenmeyin. Bu kişiden başka bir yolla yeni bir davet isteyin.
+
 categories	Kategoriler
 categories_body	Kişilerinizi istediğiniz gibi düzenleyin. Bir kişi birden çok kategoride olabilir. Bunu yalnızca siz görürsünüz.
 new_category	Yeni kategori
