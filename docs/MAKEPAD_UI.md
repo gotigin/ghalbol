@@ -75,7 +75,7 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 | Two-halves button | Both people the same size; tap one to make it big |
 | Full-screen button | Desktop: the window fills the monitor, and again to go back. Android: the same as a double tap; the system bars go away with the call buttons |
 
-- `call_stage.rs` (`CallStage`) draws both people, one quad each, straight from the I420 planes on the GPU. The space around a whole picture is a soft copy of that picture. `Arrange` is the pure layout and has the tests; moves last 0.24 s. A new picture repaints the pass, it does not lay out the window again.
+- `call_stage.rs` (`CallStage`) draws both people, one quad each, straight from the I420 planes on the GPU. The space around a whole picture is a soft copy of that picture. `Arrange` is the pure layout and has the tests; moves last 0.24 s. A new picture repaints the pass, it does not lay out the window again. A picture that is shown larger than it is gets some contrast back at its edges (`crispness`), never beyond what the points next to it have; one that is shown smaller stays as it is.
 - `app_call.rs` holds the state (`CallScreen`), the buttons and the small window. It reads `host::call_view()`. `call_button.rs` is the round button with its word.
 - `call_view` lies over the other screens (`body` is an `Overlay`). Shrunk, only the stage is shown, and it takes touches only on the small window.
 - The own picture is mirrored for the person themselves (front or desktop camera). The other person gets it unmirrored.
