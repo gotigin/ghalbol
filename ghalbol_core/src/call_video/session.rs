@@ -21,12 +21,13 @@ use tokio::sync::mpsc;
 use super::loss::Pictures;
 use super::quality::AdaptiveQuality;
 use super::workers::{DecodeWorker, EncodeWorker};
-use super::{Codecs, RawVideoFrame, VideoEngine, i420_downscale_max_edge};
+use super::even::{Decoded, show_evenly};
+use super::{Captured, Codecs, RawVideoFrame, VideoEngine, i420_downscale_max_edge};
 
 /// Channels between capture, engine, and render for one video session.
 pub struct VideoStreams {
     /// Raw camera frames (I420) from the capture device.
-    pub capture_rx: mpsc::Receiver<RawVideoFrame>,
+    pub capture_rx: mpsc::Receiver<Captured>,
     /// Decoded frames to hand to the display/render surface.
     pub render_tx: mpsc::Sender<RawVideoFrame>,
 }
@@ -106,6 +107,8 @@ impl VideoControls {
 /// Poll interval for the render/decode clock (~60 Hz). Video is event-driven by
 /// arriving frames; this just drains the jitter buffer steadily.
 const RENDER_TICK_MS: u64 = 16;
+/// Decoded pictures that wait for their moment.
+const DECODED_QUEUE: usize = 8;
 /// New pictures wait while an older packet has not left this device after this long: the path is
 /// full, and more would only come later.
 const MAX_BACKLOG: Duration = Duration::from_millis(100);
@@ -137,7 +140,11 @@ const KEY_OWED: Duration = Duration::from_millis(500);
 struct PictureStats {
     since: std::time::Instant,
     last_shown: Option<std::time::Instant>,
+    /// The last shown picture's turn.
+    last_turn: Option<std::time::Instant>,
     shown: u32,
+    /// Pictures shown too soon or too late after the one before: motion trembles.
+    uneven: u32,
     sent: u32,
     decoded: u32,
     decode_time: Duration,
@@ -148,12 +155,15 @@ struct PictureStats {
 
 impl PictureStats {
     const PERIOD: Duration = Duration::from_secs(10);
+    const UNEVEN: Duration = Duration::from_millis(8);
 
     fn new() -> Self {
         Self {
             since: std::time::Instant::now(),
             last_shown: None,
+            last_turn: None,
             shown: 0,
+            uneven: 0,
             sent: 0,
             decoded: 0,
             decode_time: Duration::ZERO,
@@ -162,9 +172,14 @@ impl PictureStats {
         }
     }
 
-    fn note_shown(&mut self) {
+    fn note_shown(&mut self, turn: Option<std::time::Instant>) {
         let now = std::time::Instant::now();
+        let last_turn = std::mem::replace(&mut self.last_turn, turn);
         if let Some(last) = self.last_shown.replace(now) {
+            if let (Some(turn), Some(before)) = (turn, last_turn) {
+                let wanted = turn.saturating_duration_since(before);
+                self.uneven += u32::from((now - last).abs_diff(wanted) > Self::UNEVEN);
+            }
             self.longest_freeze_ms = self.longest_freeze_ms.max((now - last).as_millis());
         }
         self.shown += 1;
@@ -179,9 +194,10 @@ impl PictureStats {
         crate::p2p::native_log::info(
             "call_video",
             format!(
-                "picture call_id={call_id} last {}s: shown={} longest_freeze_ms={} longest_lag_ms={} sent={} decoded={} decode_ms={}",
+                "picture call_id={call_id} last {}s: shown={} uneven={} longest_freeze_ms={} longest_lag_ms={} sent={} decoded={} decode_ms={}",
                 Self::PERIOD.as_secs(),
                 self.shown,
+                self.uneven,
                 self.longest_freeze_ms.max(open_freeze),
                 self.longest_lag_ms,
                 self.sent,
@@ -191,6 +207,7 @@ impl PictureStats {
         );
         *self = Self {
             last_shown: self.last_shown,
+            last_turn: self.last_turn,
             ..Self::new()
         };
     }
@@ -249,19 +266,24 @@ pub async fn run_video_session(
         Arc::clone(&controls.frames_received),
         video.render_tx,
     );
-    let show = move |picture, took| {
-        let sent = render_tx.try_send(picture).is_ok();
-        if sent {
-            received.fetch_add(1, Ordering::Relaxed);
-        }
-        if let Ok(mut s) = shown.lock() {
+    let (decoded_tx, decoded_rx) = mpsc::channel::<Decoded>(DECODED_QUEUE);
+    let decoded_stats = Arc::clone(&stats);
+    let show = move |decoded, took| {
+        // Full only when the app is paused: the pictures after it will do.
+        let _ = decoded_tx.try_send(decoded);
+        if let Ok(mut s) = decoded_stats.lock() {
             s.decoded += 1;
             s.decode_time += took;
-            if sent {
-                s.note_shown();
-            }
         }
     };
+    tokio::spawn(show_evenly(decoded_rx, move |picture, turn| {
+        if render_tx.try_send(picture).is_ok() {
+            received.fetch_add(1, Ordering::Relaxed);
+            if let Ok(mut s) = shown.lock() {
+                s.note_shown(turn);
+            }
+        }
+    }));
     let workers = EncodeWorker::spawn(encoder)
         .and_then(|encode| Ok((encode, DecodeWorker::spawn(decoder, show.clone())?)));
     let ((mut encode, mut encoded_rx), mut decode) = match workers {
@@ -284,6 +306,18 @@ pub async fn run_video_session(
     let mut ack = tokio::time::interval(super::flow::ACK_INTERVAL);
     ack.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
 
+    // Hands the decoder what it should work on now.
+    let feed = |engine: &mut VideoEngine, decode: &DecodeWorker| {
+        while decode.has_room() {
+            let Some(coded) = engine.next_due() else {
+                break;
+            };
+            decode.decode(coded, engine.turn());
+            let lag = engine.lag_ms();
+            note(&|s| s.longest_lag_ms = s.longest_lag_ms.max(lag));
+        }
+    };
+
     loop {
         if controls.stop.load(Ordering::Relaxed) {
             break;
@@ -293,7 +327,7 @@ pub async fn run_video_session(
             // Camera → encode/seal → transport (each frame may be several chunks).
             cap = video.capture_rx.recv() => {
                 match cap {
-                    Some(frame) => {
+                    Some(Captured { frame, at }) => {
                         if controls.camera_off.load(Ordering::Relaxed) {
                             continue;
                         }
@@ -316,21 +350,19 @@ pub async fn run_video_session(
                         {
                             continue;
                         }
-                        let encode_frame = adaptive.frame_for_encode(&frame);
+                        let max_edge = adaptive.tier().max_edge;
                         if !std::mem::replace(&mut logged_first, true) {
                             crate::p2p::native_log::info(
                                 "call_video",
                                 format!(
-                                    "first_local_frame call_id={call_id} cap={}x{} encode={}x{}",
+                                    "first_local_frame call_id={call_id} cap={}x{} max_edge={max_edge}",
                                     frame.width,
                                     frame.height,
-                                    encode_frame.width,
-                                    encode_frame.height
                                 ),
                             );
                         }
                         let force = controls.force_keyframe.swap(false, Ordering::Relaxed);
-                        if !encode.encode(encode_frame, force, engine.capture_time()) {
+                        if !encode.encode(frame, max_edge, force, engine.capture_time(at)) {
                             encoder_busy = true;
                             if force {
                                 controls.force_keyframe.store(true, Ordering::Relaxed);
@@ -384,20 +416,17 @@ pub async fn run_video_session(
             // Transport → open/unseal → reassemble → jitter.
             w = wire_in.recv() => {
                 match w {
-                    Some(bytes) => { let _ = engine.on_wire(&bytes); }
+                    Some(bytes) => {
+                        let _ = engine.on_wire(&bytes);
+                        // Not at the next tick only: that would be a different wait each time.
+                        feed(&mut engine, &decode);
+                    }
                     None => break, // transport closed
                 }
             }
             // Render clock: jitter → decode → display.
             _ = render.tick() => {
-                while decode.has_room() {
-                    let Some(coded) = engine.next_due() else {
-                        break;
-                    };
-                    decode.decode(coded);
-                    let lag = engine.lag_ms();
-                    note(&|s| s.longest_lag_ms = s.longest_lag_ms.max(lag));
-                }
+                feed(&mut engine, &decode);
                 engine.note_decoder(decode.has_room());
                 // Ask the peer for a keyframe when the picture cannot recover without one.
                 let failed = decode.take_failure();
@@ -600,13 +629,13 @@ impl MockVideoBackend {
 #[cfg(test)]
 impl VideoCaptureBackend for MockVideoBackend {
     fn start(&mut self) -> Result<VideoStreams, String> {
-        let (cap_tx, capture_rx) = mpsc::channel::<RawVideoFrame>(8);
+        let (cap_tx, capture_rx) = mpsc::channel::<Captured>(8);
         let (render_tx, mut render_rx) = mpsc::channel::<RawVideoFrame>(16);
         let frames = std::mem::take(&mut self.capture_frames);
         tokio::spawn(async move {
             let last = frames.last().cloned();
             for f in frames.into_iter().chain(std::iter::from_fn(|| last.clone())) {
-                if cap_tx.send(f).await.is_err() {
+                if cap_tx.send(f.into()).await.is_err() {
                     return;
                 }
                 tokio::time::sleep(Duration::from_millis(33)).await;

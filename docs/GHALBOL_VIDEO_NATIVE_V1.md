@@ -179,6 +179,18 @@ The quality is measured during each call. Nothing is chosen by device model.
   given up with them. Otherwise a slow way out would also stop the picture that comes in.
 - **The playout delay grows gently**, by at most a fifth of the time that passes. All at once, the
   picture would stand still for as long.
+- **Pictures are shown at even moments.** A picture that comes 15 ms early or late makes motion
+  tremble, although none is missing. So nothing on the way may decide when it is shown:
+  - The capture time is the camera's (Android: the picture's own timestamp, `CameraClock`; elsewhere
+    the moment the camera delivers it), not the moment the session gets around to it.
+  - The receiver evens the capture times out to the camera's rhythm (`playout.rs`, `Rhythm`), by at
+    most 15 ms. That also helps with older versions on the other side.
+  - 98 % of the pictures should be in time. They go to the decoder up to 16 ms before their turn, on
+    arrival as well as at the 16 ms clock.
+  - A decoded picture waits until its turn plus the time in which 98 % are decoded (`even.rs`), at
+    most 40 ms more than the fastest. A decoder that slows down lengthens that wait gently too.
+  - The `picture` line in the log counts pictures that came more than 8 ms too early or too late after
+    the one before (`uneven=`).
 - **Losses** (`loss.rs`): some paths lose packets however little is sent, others because they are
   full, without any queue that would show it. Against the first only copies help, against the
   second only a smaller picture. Each change is a test: more that brings more losses is taken back,
@@ -191,6 +203,8 @@ The quality is measured during each call. Nothing is chosen by device model.
 - **Decoder:** each acknowledgement says whether the receiver's decoder was full while a frame
   was due. The sender skips captures then, for as long as the receiver keeps repeating it. If it keeps happening, the picture gets smaller and
   stays so for 30 seconds before a larger one is tried again (doubling to 4 minutes).
+  For half a second after the network has delivered many pictures at once, a full decoder does not
+  count: it is not slow, and a smaller picture would not help.
 - **Encoder:** captures skipped because our own encoder is busy count the same way.
 - **Late pictures are never played out.** More than 900 ms behind, the receiver drops the
   backlog and continues from a keyframe.
@@ -346,7 +360,7 @@ tests.
 | **V0 engine core** | **Done.** `ghalbol_core/src/call_video/` — `RawVideoFrame`/`EncodedVideoFrame`, `VideoEncoder`/`VideoDecoder` traits + `NullVideoCodec`, frame **fragmentation/reassembly** (`packet.rs`, `Reassembler`), **keyframe-aware jitter** (`jitter.rs`, `VideoJitter` — waits for a keyframe, jumps to the next keyframe on a gap, raises a throttled `key_request` call signal), and per-chunk **AES-256-GCM seal** reusing `call_media::MediaCrypto` with a distinct video key. `VideoEngine` drives `on_capture → wires`, `on_wire → reassemble+jitter`, `on_render → decoded frame`. Wired into shipping `/ghalbol/call-video` via `start_call_video_for_peer`; inbound `key_request` forces a local IDR. |
 | **V1 codec** | **Done (desktop + Android SW).** `call_video/codec_h264.rs` — `H264Encoder`/`H264Decoder` over **OpenH264** (`openh264` 0.9, bundled source built via `cc`; realtime config: 2 Mbps / 30 fps, accurate keyframe flag via Annex-B NAL scan). I420 in/out. `VideoEngine::new_h264()`. Pipeline tests cover encode → fragment → seal → wire → reassemble → keyframe-aware jitter → decode. The decoder first marks a Main or High stream as scalable Baseline (`h264_nal::without_reordering`): otherwise OpenH264 waits for B-frames, and asked for the picture anyway it runs out of memory after a few pictures with the numbering that phone encoders write. |
 | **V1 transport + capture/render** | **Done (Linux desktop + Android).** `/ghalbol/call-video/1.0.0` substream and `host::start_video_call`. **Desktop:** `nokhwa` camera → I420. **Android:** NDK Camera2 in this process → I420. Invite/accept advertise `video_engine: native_v1`; local camera start emits `video_on` with `{w,h,fps,codec}` caps; stop/camera-off emit `video_off`. Inbound `CallStreamHeader` / `video_on` opens a receive-side session (`camera_enabled: false`). Adaptive quality: see § Congestion. The call screen paints live textures from `host::call_pictures`. Camera on/off is `host::set_call_camera_enabled`. If the camera cannot be opened, the video call reports that capture is unavailable — except in a **development** build (compile-time `GHALBOL_ENV`, via `host::install_build_profile`), which sends a moving test pattern instead (`call_video/test_pattern.rs`: colour bars + a moving square, 640x480 at 15 fps, no text), so two dev apps can hold a video call without a camera (`scripts/dev-two-window-proof.sh --call video`). Production builds never send it. |
-| **V2 Android HW codec** | **Done, the default.** `call_video/codec_mediacodec.rs` — NDK `AMediaCodec` H.264: I420 or NV12 in, Annex-B out and in, SPS/PPS with every IDR, low-latency mode where offered. Decoder output size comes from the SPS. When the hardware encoder cannot be configured, OpenH264 encodes at up to 640. Encoder and decoder have their own threads (`call_video/workers.rs`). Zero bytes between NAL units (padding of constant-bitrate encoders, often most of the data) are removed before sending and before decoding: some hardware decoders stop at them. A hardware decoder first works on the side while OpenH264 shows the pictures, and takes over after 30 of its own. A decoder that keeps 8 pictures back for half a second is replaced by OpenH264 from the next keyframe, and that is remembered for later calls (`call_video/recover.rs`). |
+| **V2 Android HW codec** | **Done, the default.** `call_video/codec_mediacodec.rs` — NDK `AMediaCodec` H.264: I420 or NV12 in, Annex-B out and in, SPS/PPS with every IDR, low-latency mode where offered. Decoder output size comes from the SPS. When the hardware encoder cannot be configured, OpenH264 encodes at up to 640. Encoder and decoder have their own threads, and so has making a picture smaller before it is encoded (`call_video/workers.rs`). Zero bytes between NAL units (padding of constant-bitrate encoders, often most of the data) are removed before sending and before decoding: some hardware decoders stop at them. A hardware decoder first works on the side while OpenH264 shows the pictures, and takes over after 30 of its own. A decoder that keeps 8 pictures back for half a second is replaced by OpenH264 from the next keyframe, and that is remembered for later calls (`call_video/recover.rs`). |
 | **V2 Linux wiring** | **Done.** Native video when both peers advertise `native_v1` (Linux↔Linux, Linux↔Android, Android↔Android). |
 | **V5 QUIC** | **Done.** `call_direct.rs`: a direct `quinn` connection, one stream per frame, voice as datagrams; the same connection runs through the server where no direct path is possible or allowed; `/ghalbol/call-video` on the bridge is the last fallback. |
 | **V4 iOS** | Not started: [IPHONE_PLAN.md](IPHONE_PLAN.md). |

@@ -5,7 +5,6 @@
 use std::time::{Duration, Instant};
 
 use super::loss::{LossJudge, MOST_WITH_COPIES_BPS};
-use super::{RawVideoFrame, i420_downscale_max_edge};
 
 /// Target camera capture (even dimensions). HW/backends may deliver closest size (desktop nokhwa).
 pub const CAP_WIDTH: u32 = 1280;
@@ -205,11 +204,6 @@ impl AdaptiveQuality {
             t.bitrate_bps = (scale as u32).max(250_000).min(t.bitrate_bps);
         }
         t
-    }
-
-    /// Prepare a frame for the encoder at the current tier.
-    pub fn frame_for_encode(&self, frame: &RawVideoFrame) -> RawVideoFrame {
-        i420_downscale_max_edge(frame, self.tier().max_edge)
     }
 
     /// Call once per captured frame with wire chunk send stats.

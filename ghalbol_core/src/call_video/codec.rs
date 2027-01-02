@@ -15,6 +15,20 @@ pub struct RawVideoFrame {
     pub data: Vec<u8>,
 }
 
+/// A camera picture and when it was taken. Everything that happens to it afterwards takes a different
+/// time for each one, and would make the motion uneven on the other side.
+#[derive(Clone, Debug)]
+pub struct Captured {
+    pub frame: RawVideoFrame,
+    pub at: std::time::Instant,
+}
+
+impl From<RawVideoFrame> for Captured {
+    fn from(frame: RawVideoFrame) -> Self {
+        Self { frame, at: std::time::Instant::now() }
+    }
+}
+
 /// One encoded video frame (a single coded picture). `keyframe` marks an
 /// intra-coded frame that can be decoded without any prior frame.
 #[derive(Clone, Debug, PartialEq, Eq)]
