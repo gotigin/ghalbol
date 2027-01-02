@@ -1411,7 +1411,7 @@ mod tests {
         let mut theirs = super::connect_and_auth(&url, &stolen, None).await.expect("may still fetch");
         let (to, now) = (contact.identity_wire(), super::now_ms());
         let refused = theirs.upload_text(&stolen, "late", &to, "hello", None, now, None).await;
-        assert_eq!(refused.unwrap_err(), "account blocked");
+        assert_eq!(refused.unwrap_err(), "forbidden: account blocked");
 
         // Once more, from someone who has only the key.
         tokio::task::spawn_blocking(move || super::blocking_send_block(&url, &block)).await.unwrap().expect("again");

@@ -173,7 +173,6 @@ fn is_hard_upload_error(err: &str) -> bool {
         || e.split(|c: char| !c.is_ascii_alphanumeric()).any(|word| word == "401" || word == "403")
         || e.contains("unauthorized")
         || e.contains("forbidden")
-        || e.contains("account blocked")
         || e.contains("unsupported")
         || e.contains("secp256k1")
         || e.contains("seal")
@@ -2264,6 +2263,7 @@ mod tests {
         assert!(is_hard_upload_error("payload too large"));
         assert!(is_hard_upload_error("HTTP 401 unauthorized"));
         assert!(is_hard_upload_error("quota exceeded"));
+        assert!(is_hard_upload_error("forbidden: account blocked"));
         assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40379: Connection refused (os error 111)"));
         assert!(!is_hard_upload_error("ws connect: tcp [2401:db8::1]:443: Network is unreachable"));
         assert!(!is_hard_upload_error("connection reset"));

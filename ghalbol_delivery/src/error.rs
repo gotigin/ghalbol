@@ -10,7 +10,8 @@ pub enum DeliveryError {
     Unauthorized(String),
     #[error("{0}")]
     Forbidden(String),
-    #[error("account blocked")]
+    /// "forbidden": versions before 1.4.0 give a message up when they read it, and otherwise send it again every second.
+    #[error("forbidden: account blocked")]
     AccountBlocked(Box<crate::blocks::AccountBlock>),
     #[error("{0}")]
     NotFound(String),

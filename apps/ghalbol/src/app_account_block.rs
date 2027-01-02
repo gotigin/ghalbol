@@ -30,14 +30,6 @@ impl App {
             None => i18n::tr("account_block_body"),
         };
         self.show_sheet(cx, PAGE, &title, body, &title);
-        self.fit_account_block(cx);
-    }
-
-    /// Nothing is left to type or to tap once the account is blocked.
-    fn fit_account_block(&mut self, cx: &mut Cx) {
-        let open = host::own_account_block(&self.namespace).is_none();
-        self.ui.widget(cx, ids!(paste_row)).set_visible(cx, open);
-        self.show_sheet_button(cx, self.keyboard_free);
         self.ui.redraw(cx);
     }
 
@@ -82,6 +74,7 @@ impl App {
         self.show_account_block_lines(cx);
         // With or without the buttons for a call.
         self.apply_shell_layout(cx);
+        self.ui.widget(cx, ids!(chat_menu_button)).redraw(cx);
         if self.page == PAGE {
             self.show_account_block(cx);
         }

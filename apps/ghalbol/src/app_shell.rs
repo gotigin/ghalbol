@@ -896,6 +896,7 @@ impl App {
             ^ ((self.ui_locked as u64) << 50)
             ^ ((self.cramped as u64) << 51)
             ^ ((only as u64) << 52)
+            ^ ((self.writes_to_nobody() as u64) << 63)
             ^ ((form_w as u64) << 8)
             ^ ((rail as u64) << 20)
             ^ ((roster_w as u64) << 28)
@@ -1713,6 +1714,8 @@ impl App {
             page,
             "join" | "key" | "password" | "invite" | "biometric" | crate::app_contacts_file::OPEN | crate::app_account_block::PAGE
         );
+        // Nothing is left to type once the account is blocked.
+        let show_paste = show_paste && !(page == crate::app_account_block::PAGE && host::own_account_block(&self.namespace).is_some());
         let show_pk = matches!(page, "password" | crate::app_contacts_file::LOCK);
         let show_alias = matches!(page, "about" | "password" | "rename" | crate::app_contacts_file::LOCK);
         let [paste_secret, pk_secret, _] = secret_fields(page);

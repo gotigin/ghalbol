@@ -29,7 +29,7 @@ can't block anybody on its own.
 
 | | |
 | --- | --- |
-| Mailbox | Takes nothing from or for the account (`forbidden`, `account blocked`). What the account had waiting for others is erased, except the notices to its contacts. Its wake-up addresses are deleted. |
+| Mailbox | Takes nothing from or for the account (`forbidden`). What the account had waiting for others is erased, except the notices to its contacts. Its wake-up addresses are deleted. |
 | Call server | No presence, no sign-in, no calls (403 `account blocked`). Running calls through the bridge end. |
 | Devices with the account | Say so over the chats, and can't write or call. Chats, contacts and the private key stay readable: the key always opens what belongs to its owner. |
 | Contacts | One line in the chat, in their own language. They can't write or call any more, and nothing from the account gets in, also directly between two devices. |

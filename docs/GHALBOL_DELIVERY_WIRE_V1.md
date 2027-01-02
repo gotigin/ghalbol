@@ -413,7 +413,7 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 |------|---------|
 | `unauthorized` | Auth failed |
 | `rate_limited` | Socket exceeded the per-second frame budget |
-| `forbidden` | Cross-peer access; or `account blocked` with the signed text in `block`, when the sender or the recipient is [blocked](ACCOUNT_BLOCK.md) |
+| `forbidden` | Cross-peer access; or message `forbidden: account blocked` (earlier versions give up sending because of the first word) with the signed text in `block`, when the sender or the recipient is [blocked](ACCOUNT_BLOCK.md) |
 | `quota_exceeded` | Upload would exceed byte allocation or per-peer pending message count |
 | `invalid_envelope` | Parse/sig/cipher failure |
 | `not_found` | Unknown message_id |
