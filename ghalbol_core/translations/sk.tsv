@@ -482,6 +482,11 @@ first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii a
 # ——— A newer version of the Linux package ———
 update_ready	Je pripravená nová verzia: {version}
 update_there	Je pripravená nová verzia
+update_now	Aktualizovať
+update_restart	Reštartovať
+update_after_call	Aktualizácia sa nainštaluje po hovore.
+update_failed	Aktualizácia sa nepodarila.
+update_by_itself	Sťahovať nové verzie automaticky
 
 # ——— Call without a microphone ———
 call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.

@@ -460,6 +460,11 @@ first_start_note	Programma taýýarlanýar. Bu diňe gurnalandan ýa-da täzelen
 # ——— A newer version of the Linux package ———
 update_ready	Täze wersiýa taýýar: {version}
 update_there	Täze wersiýa taýýar
+update_now	Täzele
+update_restart	Täzeden başlat
+update_after_call	Täzelenme jaňdan soň gurnalar.
+update_failed	Täzelenme başartmady.
+update_by_itself	Täze wersiýalary awtomatik ýükle
 
 # ——— Call without a microphone ———
 call_not_heard	Beýleki adam sizi eşitmeýär. Mikrofona rugsat bermek üçin basyň.

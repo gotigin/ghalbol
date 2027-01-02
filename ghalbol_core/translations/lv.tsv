@@ -460,6 +460,11 @@ first_start_note	Lietotne tiek sagatavota. Tas ir vajadzīgs tikai pēc instalē
 # ——— A newer version of the Linux package ———
 update_ready	Ir gatava jauna versija: {version}
 update_there	Ir gatava jauna versija
+update_now	Atjaunināt
+update_restart	Restartēt
+update_after_call	Atjauninājums tiks instalēts pēc zvana.
+update_failed	Atjaunināšana neizdevās.
+update_by_itself	Automātiski lejupielādēt jaunās versijas
 
 # ——— Call without a microphone ———
 call_not_heard	Otra persona jūs nedzird. Pieskarieties, lai atļautu mikrofonu.

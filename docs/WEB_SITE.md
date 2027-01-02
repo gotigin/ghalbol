@@ -60,7 +60,7 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 |-------|----------|
 | Home `/` | `sites/ghalbol/src/` (`main.rs`, `ui.rs`, `locale.rs`) → Makepad wasm, built single-threaded (`cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`) |
 | Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`) and the home page as text (`home.html`, `home.css`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
-| HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `download/android/`, `download/mac/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
+| HTML pages | `sites/ghalbol/static/` (`privacy/`, `encryption/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `download/android/`, `download/mac/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
 | Media | `sites/ghalbol/static/media/` — app icon, home page picture and `link-preview.jpg` (drawn from `sites/ghalbol/pictures/` by `make-pictures.sh`) |
 | Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home and the invite page do not |
 | Hosting config | `sites/ghalbol/firebase.json` → staged `public/` |
@@ -241,7 +241,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/download/iphone` | Redirect to the App Store. The app's number there is known once its entry exists: put it in place of `APP_STORE_ID` in `firebase.json`; until then a real deploy stops |
 | `/download/mac` | `ghalbol-macos.dmg` from the newest GitHub release, and the App Store |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
-| `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed Linux copies compare it with their own, at most every four hours while they are used; the others ask their store (`update_check.rs`) |
+| `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed Linux copies compare it with their own, at most once an hour while they are used; the others ask their store (`update_check.rs`) |
 | `/downloads/android-version.txt` | Version of `ghalbol-android.apk` on GitHub, one line. Android copies that Google Play did not install compare it with their own in the same way |
 | `/connect/<public-key-hex>` | Invite handoff: get the app, then open the invitation ([behaviour](#invite-link-behaviour)) |
 | `/licences` | Open-source licences |
@@ -250,6 +250,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/support` | Support URL for Play and Microsoft Store |
 | `/data-deletion` | Data deletion instructions |
 | `/cancellation` | No website subscription; store / local uninstall paths |
+| `/encryption` | How GhalBol protects what people say, in plain words and for technical readers (English; the text lives only in the page) |
 | `/about` | Trademark, company, brand |
 | `/robots.txt` | Crawl rules + sitemap pointer |
 | `/sitemap.xml` | Home, download/linux, download/android, legal pages |
@@ -347,7 +348,7 @@ cd sites/ghalbol && npm install
 | `assetlinks.json` | Play app-signing SHA-256 in `sites/ghalbol/static/.well-known/assetlinks.json` |
 | Linux tarball | Present under `static/downloads/`; a real deploy stops without it |
 | Way back | Copy what is online first: `firebase hosting:channel:create before --expires 30d --project ghalbol`, then `firebase hosting:clone ghalbol:live ghalbol:before --project ghalbol`. To go back: `firebase hosting:clone ghalbol:before ghalbol:live --project ghalbol`, or **Roll back** in the console's release history |
-| Verify live | `/build-id.txt`, `/`, `/download/linux`, `/privacy`, `/terms`, `/licences`, `/support`, `/data-deletion`, `/cancellation`, `/about`, `/robots.txt`, `/sitemap.xml`, the tarball URL, `/.well-known/assetlinks.json` |
+| Verify live | `/build-id.txt`, `/`, `/download/linux`, `/privacy`, `/encryption`, `/terms`, `/licences`, `/support`, `/data-deletion`, `/cancellation`, `/about`, `/robots.txt`, `/sitemap.xml`, the tarball URL, `/.well-known/assetlinks.json` |
 
 ## Analytics
 

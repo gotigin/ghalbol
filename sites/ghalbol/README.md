@@ -137,6 +137,7 @@ with an error; it never stops another program.
 | Home | http://127.0.0.1:8080/ |
 | Linux | http://127.0.0.1:8080/download/linux |
 | Privacy | http://127.0.0.1:8080/privacy |
+| Encryption | http://127.0.0.1:8080/encryption |
 | Terms | http://127.0.0.1:8080/terms |
 | Support | http://127.0.0.1:8080/support |
 | Data deletion | http://127.0.0.1:8080/data-deletion |
@@ -168,6 +169,7 @@ One-time: `npm i -g firebase-tools && firebase login`.
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file when present |
 | `/connect/<public-key-hex>` | Invite handoff: get the app (Google Play, Microsoft Store or Linux, by the device), then open the invitation |
 | `/privacy` | Privacy (mirrors `docs/PRIVACY_POLICY.md`) |
+| `/encryption` | How GhalBol protects what people say: plain words, then the details. English; the text lives only here. Check it against the code when encryption, storage times or the way of calls change |
 | `/terms` | Terms (`docs/legal/TERMS.md`) |
 | `/licences` | Open-source licences; the text file is copied from the app's resources |
 | `/support` | Support (`docs/legal/SUPPORT.md`) |

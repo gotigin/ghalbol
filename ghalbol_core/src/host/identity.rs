@@ -1083,6 +1083,15 @@ pub fn set_call_voice(app_namespace: &str, on: bool) -> Result<(), String> {
     Ok(())
 }
 
+/// "Download new versions by itself" in settings, where [`crate::self_update::has_switch`].
+pub fn updates_by_themselves(app_namespace: &str) -> bool {
+    preferences_v1::updates_by_themselves_get(&cfg(app_namespace)).unwrap_or(true)
+}
+
+pub fn set_updates_by_themselves(app_namespace: &str, on: bool) -> Result<(), String> {
+    preferences_v1::updates_by_themselves_set(&cfg(app_namespace), on).map_err(|e| e.to_string())
+}
+
 /// Width of the chat list beside an open room, if the person has set one.
 pub fn chat_list_width(app_namespace: &str) -> Option<f64> {
     preferences_v1::chat_list_width_get(&cfg(app_namespace)).ok().flatten()

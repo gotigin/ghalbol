@@ -460,6 +460,11 @@ first_start_note	अनुप्रयोगः सज्जीक्रिय�
 # ——— A newer version of the Linux package ———
 update_ready	नूतनं संस्करणं सज्जम्: {version}
 update_there	नूतनं संस्करणं सज्जम्
+update_now	नवीकरोतु
+update_restart	पुनः आरभताम्
+update_after_call	आह्वानस्य अनन्तरं नवीकरणं स्थाप्यते।
+update_failed	नवीकरणं न सिद्धम्।
+update_by_itself	नूतनानि संस्करणानि स्वयमेव अवारोपयतु
 
 # ——— Call without a microphone ———
 call_not_heard	अन्यः जनः भवन्तं श्रोतुं न शक्नोति। माइक्रोफोनम् अनुमन्तुं स्पृशतु।

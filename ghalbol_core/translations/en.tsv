@@ -483,6 +483,11 @@ first_start_note	Getting the app ready. This is only needed after installing or 
 # ——— A newer version of the Linux package ———
 update_ready	A new version is ready: {version}
 update_there	A new version is ready
+update_now	Update
+update_restart	Restart
+update_after_call	The update is installed after the call.
+update_failed	The update did not work.
+update_by_itself	Download new versions automatically
 
 # ——— Call without a microphone ———
 call_not_heard	The other person can't hear you. Tap to allow the microphone.

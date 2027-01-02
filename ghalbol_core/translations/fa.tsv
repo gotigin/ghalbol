@@ -482,6 +482,11 @@ first_start_note	برنامه در حال آماده شدن است. این کا�
 # ——— A newer version of the Linux package ———
 update_ready	نسخهٔ تازه آماده است: {version}
 update_there	نسخهٔ تازه آماده است
+update_now	به‌روزرسانی
+update_restart	راه‌اندازی دوباره
+update_after_call	به‌روزرسانی پس از تماس نصب می‌شود.
+update_failed	به‌روزرسانی انجام نشد.
+update_by_itself	دریافت خودکار نسخه‌های تازه
 
 # ——— Call without a microphone ———
 call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برای اجازه دادن به میکروفون بزنید.

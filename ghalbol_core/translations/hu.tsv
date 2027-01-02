@@ -482,6 +482,11 @@ first_start_note	Az alkalmazás előkészítése folyik. Erre csak telepítés v
 # ——— A newer version of the Linux package ———
 update_ready	Elkészült egy új verzió: {version}
 update_there	Elkészült egy új verzió
+update_now	Frissítés
+update_restart	Újraindítás
+update_after_call	A frissítés a hívás után települ.
+update_failed	A frissítés nem sikerült.
+update_by_itself	Új verziók automatikus letöltése
 
 # ——— Call without a microphone ———
 call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.

@@ -460,6 +460,11 @@ first_start_note	Sovellusta valmistellaan. Tämä on tarpeen vain asennuksen tai
 # ——— A newer version of the Linux package ———
 update_ready	Uusi versio on valmis: {version}
 update_there	Uusi versio on valmis
+update_now	Päivitä
+update_restart	Käynnistä uudelleen
+update_after_call	Päivitys asennetaan puhelun jälkeen.
+update_failed	Päivitys ei onnistunut.
+update_by_itself	Lataa uudet versiot automaattisesti
 
 # ——— Call without a microphone ———
 call_not_heard	Toinen henkilö ei kuule sinua. Salli mikrofoni napauttamalla.

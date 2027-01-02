@@ -482,6 +482,11 @@ first_start_note	མཉེན་ཆས་གྲ་སྒྲིག་བྱེད
 # ——— A newer version of the Linux package ———
 update_ready	པར་གཞི་གསར་པ་གྲ་སྒྲིག་ཡོད། {version}
 update_there	པར་གཞི་གསར་པ་གྲ་སྒྲིག་ཡོད།
+update_now	གསར་སྒྱུར།
+update_restart	བསྐྱར་འགོ་འཛུགས།
+update_after_call	ཁ་པར་རྫོགས་རྗེས་གསར་སྒྱུར་སྒྲིག་འཇུག་བྱེད།
+update_failed	གསར་སྒྱུར་བྱེད་མ་ཐུབ།
+update_by_itself	པར་གཞི་གསར་པ་རང་འགུལ་གྱིས་ཕབ་ལེན་བྱེད།
 
 # ——— Call without a microphone ———
 call_not_heard	ཕ་རོལ་པོས་ཁྱེད་ཀྱི་སྐད་གོ་མི་ཐུབ། སྐད་སྒྲ་ལེན་ཆས་ཆོག་མཆན་སྤྲོད་པར་མནན་རོགས།
