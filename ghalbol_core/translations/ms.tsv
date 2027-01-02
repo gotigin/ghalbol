@@ -539,3 +539,14 @@ write_log_about	Ia menunjukkan apa yang dilakukan aplikasi baru-baru ini. Tiada 
 write_show	Lihat apa yang dihantar
 write_sent	Terima kasih. Kami telah menerimanya.
 write_waits	Terima kasih. Ia akan dihantar sebaik sahaja anda dalam talian.
+
+account_block	Sekat akaun yang dicuri
+account_block_body	Jika orang lain mempunyai kunci peribadi anda, sekat akaun ini. Selepas itu akaun ini tidak akan dapat menulis atau memanggil lagi, pada mana-mana peranti, dan kenalan anda akan dimaklumkan. Ini tidak boleh dibatalkan.
+msg_account_blocked	Akaun ini disekat selama-lamanya.
+account_blocked_contact	Akaun ini disekat kerana kunci peribadinya mungkin ada pada orang lain. Jangan percaya mesejnya. Minta jemputan baharu daripada orang ini dengan cara lain.
+
+categories	Kategori
+categories_body	Susun kenalan anda mengikut kemahuan anda. Seorang kenalan boleh berada dalam beberapa kategori. Hanya anda yang melihatnya.
+new_category	Kategori baharu
+category_remove_body	Kategori ini akan hilang. Kenalan di dalamnya kekal.
+category_exists	Anda sudah ada kategori dengan nama ini.

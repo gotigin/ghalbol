@@ -561,3 +561,14 @@ write_log_about	Il montre ce que l'application a fait récemment. Il ne contient
 write_show	Voir ce qui est envoyé
 write_sent	Merci. Nous l'avons bien reçu.
 write_waits	Merci. L'envoi se fera dès que vous serez en ligne.
+
+account_block	Bloquer un compte volé
+account_block_body	Si quelqu’un d’autre a votre clé privée, bloquez ce compte. Il ne pourra plus jamais écrire ni appeler, sur aucun appareil, et vos contacts seront prévenus. C’est irréversible.
+msg_account_blocked	Ce compte est bloqué définitivement.
+account_blocked_contact	Ce compte est bloqué, car quelqu’un d’autre a peut-être sa clé privée. Ne vous fiez pas à ses messages. Demandez une nouvelle invitation à cette personne par un autre moyen.
+
+categories	Catégories
+categories_body	Classez vos contacts comme vous le souhaitez. Un contact peut être dans plusieurs catégories. Vous seul pouvez le voir.
+new_category	Nouvelle catégorie
+category_remove_body	La catégorie disparaît. Ses contacts restent.
+category_exists	Vous avez déjà une catégorie de ce nom.

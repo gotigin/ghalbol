@@ -1072,6 +1072,13 @@ pub fn poll_event() -> Option<Value> {
     p2p_poll_event()
 }
 
+/// Where our servers are, for what runs before an account is open.
+pub(crate) fn set_servers(app_namespace: &str) {
+    let (urls, insecure) = coord_for_namespace(app_namespace);
+    crate::coord_runtime::set_coord_base_urls(&urls, insecure);
+    crate::delivery_runtime::set_delivery_url(delivery_url_from_env().as_deref());
+}
+
 /// Delivery mailbox URL for `start_network`. `GHALBOL_DELIVERY_URL_LOCAL` is a development-only
 /// override; whichever URL is picked must pass the build profile's endpoint policy.
 fn delivery_url_from_env() -> Option<String> {

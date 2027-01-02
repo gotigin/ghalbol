@@ -134,6 +134,10 @@ impl App {
                 self.send_contact(cx);
                 return;
             }
+            page if crate::app_categories::is_page(page) => {
+                self.category_sheet_go(cx);
+                return;
+            }
             crate::app_contact::KEY_PAGE => {
                 self.copy_contact_key(cx);
                 return;
@@ -146,6 +150,10 @@ impl App {
             }
             "key" => {
                 self.show_key_here(cx);
+                return;
+            }
+            crate::app_account_block::PAGE => {
+                self.block_this_account(cx);
                 return;
             }
             "biometric" => {
@@ -316,6 +324,8 @@ impl App {
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(people_title)).set_visible(cx, false);
         self.ui.widget(cx, ids!(people_search_row)).set_visible(cx, true);
+        self.show_list_field_hint(cx, "lang");
+        self.ui.widget(cx, ids!(category_box)).set_visible(cx, false);
         self.set_screen(cx, "sheet");
         self.record_hub_nav();
     }
@@ -742,6 +752,9 @@ impl App {
         self.push_write_texts(cx);
         self.push_copies_texts(cx);
         self.push_key_file_texts(cx);
+        for id in [ids!(account_block_button), ids!(block_by_key_button)] {
+            self.ui.button(cx, id).set_text(cx, &tx("account_block"));
+        }
         self.push_contacts_file_texts(cx);
         self.push_sound_texts(cx);
         self.ui.button(cx, ids!(keep_password_button)).set_text(cx, &tx("biometric_use_password"));
@@ -1022,12 +1035,13 @@ impl App {
     /// Contact-trust banner (Add / Block) for the open peer — visible only while
     /// `is_known` is false. Chrome only; ack policy lives in `ghalbol_core`.
     pub(crate) fn sync_trust_banner(&mut self, cx: &mut Cx, roster: &[RosterEntry]) {
+        self.sync_account_block(cx, roster);
         let unknown = !self.only_chat
             && !self.open_peer.is_empty()
             && roster
                 .iter()
                 .find(|r| peer_public_key_eq(&r.public_key_hex, &self.open_peer))
-                .map(|r| !r.is_known && !r.is_blocked)
+                .map(|r| !r.is_known && !r.is_blocked && !r.account_blocked)
                 .unwrap_or(false);
         self.stranger = unknown;
         // It would push the message box under the keyboard.
@@ -1289,6 +1303,7 @@ impl App {
             mod.state.roster = []
             true
         });
+        self.show_category_chips(cx, &roster);
         self.show_contacts(cx, &roster);
         self.push_roster_rows(cx, roster);
         script_eval!(cx, { ui.roster_list.render() });
@@ -1503,6 +1518,7 @@ impl App {
         self.take_fingerprint_on(cx);
         self.take_found_password(cx);
         self.take_ask_password(cx);
+        self.take_block_by_key(cx);
         self.stop_hiding_password_page(cx);
         self.ask_fingerprint_when_due(cx);
         #[cfg(target_os = "ios")]
@@ -1576,7 +1592,8 @@ impl App {
             self.ask_for_shared(cx);
         }
         self.draw_more_rows(cx);
-        self.show_chosen_filter(cx);
+        self.show_chosen_filters(cx);
+        self.follow_account_block(cx);
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
             self.refresh_roster(cx);

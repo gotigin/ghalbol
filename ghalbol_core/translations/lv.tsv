@@ -539,3 +539,14 @@ write_log_about	Tas parāda, ko lietotne nesen darījusi. Tajā nav ziņu, vārd
 write_show	Skatīt, kas tiek sūtīts
 write_sent	Paldies. Mēs to saņēmām.
 write_waits	Paldies. Tiks nosūtīts, tiklīdz būsiet tiešsaistē.
+
+account_block	Bloķēt nozagtu kontu
+account_block_body	Ja jūsu privātā atslēga ir kādam citam, bloķējiet šo kontu. Pēc tam no tā vairs nekad nevarēs rakstīt vai zvanīt nevienā ierīcē, un jūsu kontakti tiks informēti. To nevar atsaukt.
+msg_account_blocked	Šis konts ir bloķēts uz visiem laikiem.
+account_blocked_contact	Šis konts ir bloķēts, jo tā privātā atslēga var būt kādam citam. Neuzticieties tā ziņām. Palūdziet šai personai jaunu ielūgumu citā veidā.
+
+categories	Kategorijas
+categories_body	Sakārtojiet kontaktus, kā vēlaties. Kontakts var būt vairākās kategorijās. To redzat tikai jūs.
+new_category	Jauna kategorija
+category_remove_body	Kategorija pazudīs. Tās kontakti paliks.
+category_exists	Jums jau ir kategorija ar šādu nosaukumu.

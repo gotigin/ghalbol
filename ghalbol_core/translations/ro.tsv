@@ -539,3 +539,14 @@ write_log_about	Arată ce a făcut aplicația în ultimul timp. Nu conține mesa
 write_show	Vedeți ce se trimite
 write_sent	Mulțumim. A ajuns la noi.
 write_waits	Mulțumim. Se trimite imediat ce sunteți online.
+
+account_block	Blochează un cont furat
+account_block_body	Dacă altcineva are cheia ta privată, blochează acest cont. Nu va mai putea scrie sau suna niciodată, de pe niciun dispozitiv, iar contactele tale vor fi anunțate. Acest lucru nu poate fi anulat.
+msg_account_blocked	Acest cont este blocat definitiv.
+account_blocked_contact	Acest cont este blocat deoarece altcineva ar putea avea cheia lui privată. Nu te încrede în mesajele lui. Cere-i acestei persoane o invitație nouă pe altă cale.
+
+categories	Categorii
+categories_body	Aranjează-ți contactele cum vrei. Un contact poate fi în mai multe categorii. Doar tu vezi asta.
+new_category	Categorie nouă
+category_remove_body	Categoria dispare. Contactele din ea rămân.
+category_exists	Ai deja o categorie cu acest nume.

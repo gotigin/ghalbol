@@ -561,3 +561,14 @@ write_log_about	Ohechauka mba'épa ojapo app ko'ã ára. Ndoguerekói marandu, t
 write_show	Ehecha mba'épa oñemondo
 write_sent	Aguyje. Oguahẽma oréve.
 write_waits	Aguyje. Oñemondóta reikevévo ñandutípe.
+
+account_block	Ejoko peteĩ mba'ete oñemondava'ekue
+account_block_body	Ambue tapicha oguerekóramo ne yave ñemi, ejoko ko mba'ete. Upéi ndaikatumo'ãvéima ohai térã ohenói mba'eveichagua mba'e'oka guive, ha oñemomarandúta ne kontaktokuérape. Kóva ndaikatúi oñembojevy.
+msg_account_blocked	Ko mba'ete ojejoko opa árape g̃uarã.
+account_blocked_contact	Ko mba'ete ojejoko, ikatúgui ambue tapicha oguereko iyave ñemi. Ani rejerovia imarandukuérare. Ejerure ko tapichápe ambue tape rupive peteĩ ñepepirũ pyahu.
+
+categories	Ñemohenda
+categories_body	Emohenda ne kontaktokuéra reipotaháicha. Peteĩ kontakto ikatu oĩ heta ñemohendápe. Nde añoite rehecha ko'ã mba'e.
+new_category	Ñemohenda pyahu
+category_remove_body	Ko ñemohenda oñemboguéta. Umi kontakto ipypegua opyta.
+category_exists	Reguerekóma peteĩ ñemohenda ko térape.

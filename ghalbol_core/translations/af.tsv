@@ -561,3 +561,14 @@ write_log_about	Dit wys wat die app onlangs gedoen het. Dit bevat geen boodskapp
 write_show	Sien wat gestuur word
 write_sent	Dankie. Dit het ons bereik.
 write_waits	Dankie. Dit word gestuur sodra jy aanlyn is.
+
+account_block	Blokkeer 'n gesteelde rekening
+account_block_body	As iemand anders jou private sleutel het, blokkeer hierdie rekening. Dit kan dan nooit weer op enige toestel skryf of bel nie, en jou kontakte word ingelig. Dit kan nie ongedaan gemaak word nie.
+msg_account_blocked	Hierdie rekening is vir altyd geblokkeer.
+account_blocked_contact	Hierdie rekening is geblokkeer omdat iemand anders dalk sy private sleutel het. Moenie sy boodskappe vertrou nie. Vra hierdie persoon op 'n ander manier vir 'n nuwe uitnodiging.
+
+categories	Kategorieë
+categories_body	Rangskik jou kontakte soos jy wil. 'n Kontak kan in verskeie kategorieë wees. Net jy kan dit sien.
+new_category	Nuwe kategorie
+category_remove_body	Die kategorie verdwyn. Die kontakte daarin bly.
+category_exists	Jy het reeds 'n kategorie met hierdie naam.

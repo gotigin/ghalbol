@@ -561,3 +561,14 @@ write_log_about	Pokaže, kaj je aplikacija nedavno počela. Ne vsebuje sporočil
 write_show	Oglejte si, kaj se pošlje
 write_sent	Hvala. Prispelo je do nas.
 write_waits	Hvala. Poslano bo, takoj ko boste na spletu.
+
+account_block	Blokiraj ukraden račun
+account_block_body	Če ima vaš zasebni ključ nekdo drug, blokirajte ta račun. Potem nikoli več ne bo mogel pisati ali klicati, v nobeni napravi, vaši stiki pa bodo obveščeni. Tega ni mogoče razveljaviti.
+msg_account_blocked	Ta račun je za vedno blokiran.
+account_blocked_contact	Ta račun je blokiran, ker ima njegov zasebni ključ morda nekdo drug. Ne zaupajte njegovim sporočilom. To osebo na drug način prosite za novo vabilo.
+
+categories	Kategorije
+categories_body	Uredite stike, kakor želite. Stik je lahko v več kategorijah. To vidite samo vi.
+new_category	Nova kategorija
+category_remove_body	Kategorija izgine. Njeni stiki ostanejo.
+category_exists	Kategorijo s tem imenom že imate.

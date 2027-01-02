@@ -48,7 +48,7 @@ GhalBol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **deli
 The app keeps data **locally** under your control, including:
 
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
-- **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
+- **Contacts** — names, public keys, chat previews, unread counts, trust/block flags, and the categories you sort them into, encrypted on the device.
 - **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device**, encrypted, and in a copy only if you keep one (next section). They open with your app password. Text you wrote but did not send yet is kept the same way, on this device only, never in a copy. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
 - **Preferences** — such as your language and whether to hide your address.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory. It leaves the app **only if you choose** so, for example when you add it to what you write to us.
@@ -122,6 +122,8 @@ When your app is online and registered, the server may store:
 Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register that public key. The current app no longer registers your IP address, so nobody can look it up there. It signs in with your public key to make and receive calls.
 
 **Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
+
+**Server logs:** Our servers keep no log of ordinary visits. If something fails, such as a secure connection, the web server can write down the time, the error and the IP address the connection came from. In rare cases such an entry can also hold the web address that was asked for, which can contain a public key. When a call goes through our bridge, the coordination server writes down a random number, the time and the length of the connection, without public keys, names or IP addresses. No log holds messages or what is said or shown in a call. These logs have no fixed date of deletion: old entries go as new ones come in, which can take months.
 
 **Nearest server:** Where we run more than one server for calls, versions of the app that support this measure how many milliseconds away each one is. When a call or a large file with one of your contacts goes through our servers, your app may tell the coordination server these times, so that the one nearest to both of you can be used. It does so only for contacts who may see your IP address, and not when you hide it. The server uses the times for that one connection and does not store them.
 
@@ -230,11 +232,18 @@ We use industry-standard cryptography for identity and message sealing on the wi
 
 ---
 
+## Blocking a stolen account
+
+In versions of the app that offer it, whoever has the private key of an account can block it for good. Both of our servers then keep its **public key**, the **time** and the **signature** that proves it, **without an end date**, because the block would otherwise stop working. Nothing else is kept with it, and it can't be undone. Your app tells your contacts, and the apps of other people can ask our delivery server whether an account is blocked. They send only the first characters of a checksum of each contact's public key, so the question does not tell us who your contacts are. To prevent misuse, the servers count for about an hour how many blocks come from one internet address, in memory only.
+
+---
+
 ## Your choices
 
 - **Keep a copy of your account, or none**, with or without messages (Settings, **Getting your account back**).
 - **Export or delete** local identity and data as described above.
 - **Block contacts** locally (`is_blocked`; for iPhones see [above](#iphone)); this affects your device’s behavior, not a global account system.
+- **Block your own account for good**, in versions of the app that offer it, if somebody else may have your private key. See “Blocking a stolen account”.
 - **Uninstall** the app to remove local data from your device (coordination presence will expire on its own; a copy you chose to keep stays, see “Copies of your account”).
 
 Because there is no central chat account, **“delete my messages from the cloud”** does not apply to us — we do not host them. Peers may retain their own copy of conversations on their devices.

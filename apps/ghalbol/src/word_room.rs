@@ -134,7 +134,7 @@ fn hints_fit_their_fields_in_every_language() {
     // A page leaves 24 free at each side, a field 16; beside a password is a sign of 44 with a gap of 8.
     let field = NARROWEST - 2.0 * 24.0 - 2.0 * 16.0;
     check_hints(
-        &["invitation_link", "display_name", "custom_status", "search_chats", "your_name_optional"],
+        &["invitation_link", "display_name", "custom_status", "search_chats", "your_name_optional", "new_category"],
         // Settings leaves 32.
         field - 16.0,
         2,

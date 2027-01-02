@@ -16,6 +16,7 @@ use serde::{Deserialize, Serialize};
 
 #[cfg(test)]
 use crate::DecryptedIdentity;
+use crate::categories::Category;
 use crate::local_store::{self, StoreKey};
 use crate::storage::{KeystoreStorageError, StorageConfig};
 
@@ -80,6 +81,9 @@ pub struct PreferencesV1 {
     /// The version that the person put aside ([`crate::update_check`]).
     #[serde(skip)]
     update_aside: String,
+    /// The person's own categories of contacts ([`crate::categories`]).
+    #[serde(skip)]
+    categories: Vec<Category>,
     /// New versions are not downloaded before a tap ([`crate::self_update`]).
     #[serde(skip)]
     updates_by_hand: bool,
@@ -116,6 +120,8 @@ struct PrivatePreferences {
     calls_without_voice: bool,
     #[serde(default)]
     update_aside: String,
+    #[serde(default)]
+    categories: Vec<Category>,
     #[serde(default)]
     updates_by_hand: bool,
 }
@@ -204,6 +210,11 @@ impl PreferencesV1 {
         if self.update_aside.is_empty() {
             self.update_aside = private.update_aside;
         }
+        for category in private.categories {
+            if !self.categories.iter().any(|c| c.id == category.id || c.is_called(&category.name)) {
+                self.categories.push(category);
+            }
+        }
     }
 
     fn private(&self) -> PrivatePreferences {
@@ -219,6 +230,7 @@ impl PreferencesV1 {
             calls_without_voice: self.calls_without_voice,
             updates_by_hand: self.updates_by_hand,
             update_aside: self.update_aside.clone(),
+            categories: self.categories.clone(),
         }
     }
 
@@ -280,6 +292,7 @@ impl Default for PreferencesV1 {
             calls_without_voice: false,
             updates_by_hand: false,
             update_aside: String::new(),
+            categories: Vec::new(),
             copies: CopySettings::default(),
             unreadable: false,
         }
@@ -524,6 +537,28 @@ pub(crate) fn copies_update(
         change(&mut prefs.copies);
         save_preferences_v1(cfg, &prefs)
     })
+}
+
+pub(crate) fn categories_get(cfg: &StorageConfig) -> Result<Vec<Category>, KeystoreStorageError> {
+    with_prefs_io(|| Ok(load_preferences_v1(cfg)?.categories))
+}
+
+pub(crate) fn categories_update<T>(
+    cfg: &StorageConfig,
+    change: impl FnOnce(&mut Vec<Category>) -> T,
+) -> Result<T, KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        local_store::current_key()?;
+        let out = change(&mut prefs.categories);
+        save_preferences_v1(cfg, &prefs)?;
+        Ok(out)
+    })
+}
+
+/// The categories in the settings of a copy ([`export_for_copy`]).
+pub(crate) fn categories_in_copy(copied: &serde_json::Value) -> Vec<Category> {
+    CopiedPreferences::deserialize(copied).unwrap_or_default().private.categories
 }
 
 /// What a copy of the account takes along. Server addresses stay behind: they belong to the install.

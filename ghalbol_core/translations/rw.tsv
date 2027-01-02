@@ -561,3 +561,14 @@ write_log_about	Yerekana ibyo porogaramu iherutse gukora. Nta butumwa, amazina, 
 write_show	Reba ibyoherezwa
 write_sent	Murakoze. Byatugezeho.
 write_waits	Murakoze. Bizoherezwa ukimara kujya kuri interineti.
+
+account_block	Hagarika konti yibwe
+account_block_body	Niba hari undi muntu ufite urufunguzo rwawe bwite, hagarika iyi konti. Nyuma yaho ntizongera na rimwe kwandika cyangwa guhamagara, ku gikoresho icyo ari cyo cyose, kandi abo muvugana bazabimenyeshwa. Ibi ntibishobora gusubizwa inyuma.
+msg_account_blocked	Iyi konti yahagaritswe burundu.
+account_blocked_contact	Iyi konti yahagaritswe kuko undi muntu ashobora kuba afite urufunguzo rwayo bwite. Ntiwizere ubutumwa bwayo. Saba uyu muntu ubutumire bushya mu bundi buryo.
+
+categories	Ibyiciro
+categories_body	Tondeka abo muvugana uko ubishaka. Umuntu umwe ashobora kuba mu byiciro byinshi. Ni wowe wenyine ubibona.
+new_category	Icyiciro gishya
+category_remove_body	Icyiciro kizavaho. Abo muvugana bakirimo bazagumaho.
+category_exists	Usanzwe ufite icyiciro gifite iri zina.

@@ -6,7 +6,7 @@ Settings → **Write to us** takes problems, ideas and complaints inside the app
 
 - **Nothing goes out without a tap on Send.** The log is off until the person switches it on for this one letter. There is no automatic report and no setting for one.
 - **The person can read all of it first.** "See what is sent" shows the letter word for word (`write_to_us::compose`). The log in it is a copy from the moment it was added, so what goes out is what was shown.
-- **We don't learn who wrote.** The letter is sent with a key made for this one letter. Two letters of one person can't be told to belong together. The mailbox server sees the internet address of the connection, as for every connection, and does not log it. For an answer the person writes how to reach them.
+- **We don't learn who wrote.** The letter is sent with a key made for this one letter. Two letters of one person can't be told to belong together. The mailbox server sees the internet address of the connection, as for every connection, and does not log it, except that nginx can note the address of a connection that failed in its error log. For an answer the person writes how to reach them.
 
 ## What is in a letter
 

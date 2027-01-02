@@ -41,6 +41,7 @@ fn install_session(ident: crate::DecryptedIdentity) -> Result<(), &'static str> 
             let _prev = g.replace(ident);
             drop(_prev);
             crate::contacts_v1::forget_read_contacts();
+            crate::account_block::forget_read();
         })
 }
 

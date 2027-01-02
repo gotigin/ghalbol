@@ -1,5 +1,6 @@
 //! WebSocket session handler.
 
+use crate::blocks::{AccountBlock, BlockLimits};
 use crate::auth::{
     ChallengeStore, extend_challenge_bytes, parse_nonce_hex, parse_signature_hex,
     session_challenge_bytes, upload_challenge_bytes, verify_signature,
@@ -669,6 +670,9 @@ pub struct WsState {
     pub ops: Arc<OpsCounters>,
     pub(crate) wake: Option<Arc<Wake>>,
     pub limits: ConnLimits,
+    pub(crate) block_limits: Arc<BlockLimits>,
+    /// Of this connection, see [`crate::blocks::caller_address`].
+    pub(crate) address: String,
 }
 
 /// Releases a `try_admit` slot even if the socket task panics.
@@ -952,6 +956,8 @@ async fn process_frame(
             handle_extend(frame, state, authenticated, op_nonce_hex, challenges).await
         }
         "wake.set" | "wake.refuse" | "wake.call" => handle_wake(&frame_type, &frame, state, authenticated),
+        "account.block" => handle_block(&frame, state, authenticated).await,
+        "account.find" if authenticated.is_some() => crate::blocks::find(&state.store, &frame).map(Some),
         "quota.status" => handle_quota(state, authenticated).await,
         "ping" => Ok(Some(json!({ "type": "pong" }))),
         _ => Err(DeliveryError::BadRequest(format!(
@@ -973,7 +979,11 @@ async fn process_frame(
                 reject_reason = %e,
                 "ws frame rejected"
             );
-            Some(error_frame(e.ws_code(), &e.client_message(), request_id))
+            let mut answer = error_frame(e.ws_code(), &e.client_message(), request_id);
+            if let DeliveryError::AccountBlocked(block) = &e {
+                answer["block"] = json!(block);
+            }
+            Some(answer)
         }
     }
 }
@@ -1048,7 +1058,7 @@ async fn handle_session_auth(
         "type": "session.ready",
         "identity_wire": norm,
         "op_nonce_hex": op_nonce_hex_val,
-        "features": ["inbox.drop"],
+        "features": ["inbox.drop", "account.block"],
         "policy": {
             "type": "policy.limits",
             "min_ttl_secs": state.policy.min_ttl_secs,
@@ -1062,6 +1072,10 @@ async fn handle_session_auth(
             "pending_count": quota.pending_count,
         }
     });
+    if let Some(block) = state.store.account_block(&norm)? {
+        // It may still collect what waits for it, and nothing else.
+        ready["blocked"] = json!(block);
+    }
     if let Some(wake) = &state.wake {
         if let Some(key) = wake.web_key() {
             ready["wake_key"] = json!(key);
@@ -1079,6 +1093,29 @@ fn envelope_for_pending_replay(blob: &str) -> Option<Value> {
     let sender_wire = envelope.get("sender_wire")?.as_str()?;
     validate_envelope(&envelope, sender_wire).ok()?;
     Some(envelope)
+}
+
+/// `account.block`: whoever holds the key of an account blocks it. Needs no session, so the key alone
+/// is enough, on any device.
+async fn handle_block(
+    frame: &Value,
+    state: &Arc<WsState>,
+    authenticated: &Option<String>,
+) -> Result<Option<Value>, DeliveryError> {
+    let block = AccountBlock::signed_in(frame)?;
+    let wire = &block.identity_wire;
+    if state.store.account_block(wire)?.is_none() {
+        if !state.block_limits.allow(&state.address) {
+            return Err(DeliveryError::QuotaExceeded("too many blocks from this address".into()));
+        }
+        // Only the account itself says which of its messages stay.
+        let keep = if authenticated.as_ref() == Some(wire) { crate::blocks::kept(frame)? } else { Vec::new() };
+        if state.store.block_account(&block, &keep)? {
+            tracing::info!("an account was blocked by its holder");
+            state.registry.push(wire, json!({ "type": "account.blocked", "block": block })).await;
+        }
+    }
+    Ok(Some(json!({ "type": "account.block.ok" })))
 }
 
 async fn handle_upload(
@@ -1222,7 +1259,9 @@ fn handle_inbox_drop(
     authenticated: &Option<String>,
 ) -> Result<Option<Value>, DeliveryError> {
     let (session, message_id, sender) = inbox_message(&frame, authenticated)?;
-    state.store.drop_contents(session, &message_id, &sender)?;
+    if state.store.account_block(session)?.is_none() {
+        state.store.drop_contents(session, &message_id, &sender)?;
+    }
     Ok(Some(json!({ "type": "inbox.drop.ok", "message_id": message_id })))
 }
 
@@ -1242,6 +1281,11 @@ async fn handle_inbox_receipt(
         _ => ("played", "message.played_to_sender", "played_at_ms", "inbox.played.ok"),
     };
     let receipt = signed_receipt(&frame, reached)?;
+    if store.account_block(session)?.is_some() {
+        // Owner and thief may both collect what waits, so it stays for the other one, and the
+        // sender isn't told that the right person has it.
+        return Ok(Some(json!({ "type": ok_type, "message_id": message_id })));
+    }
     let (_sender, newly) = match reached {
         "delivered" => store.ack_deliver(session, &message_id, &sender)?,
         "read" => store.ack_read(session, &message_id, &sender)?,
@@ -1331,6 +1375,9 @@ async fn handle_extend(
             .and_then(|v| v.as_str())
             .ok_or_else(|| DeliveryError::BadRequest("missing message_id".into()))?,
     )?;
+    if let Some(block) = state.store.account_block(session)? {
+        return Err(DeliveryError::AccountBlocked(Box::new(block)));
+    }
     let extend_secs = frame
         .get("extend_secs")
         .and_then(|v| v.as_u64())
@@ -1400,6 +1447,8 @@ fn handle_wake(
         return Ok(None);
     };
     match frame_type {
+        // Nothing new comes for a blocked account, and it calls nobody.
+        _ if state.store.account_block(session)?.is_some() => {}
         "wake.set" => state.store.keep_wake_address(session, check_address(field("address")?)?)?,
         "wake.refuse" => {
             let senders = frame["senders"].as_array().filter(|s| s.len() <= MAX_WAKE_REFUSED);

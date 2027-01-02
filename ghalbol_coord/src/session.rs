@@ -97,8 +97,8 @@ impl RouteState {
             .ok()
             .and_then(|v| v.strip_prefix("Bearer "))
             .and_then(|token| self.sessions.check(token.trim()))
-            .map(Some)
             .ok_or_else(|| ServerError::Unauthorized("session invalid or expired".into()))
+            .and_then(|wire| self.app.blocks.refuse(&wire).map(|()| Some(wire)))
     }
 
     /// The caller, who has to have a session.
@@ -173,6 +173,7 @@ pub async fn open_session(
         verify_identity_message(&wire, &session_challenge_bytes(&nonce, &wire), &sig)?;
         ch.take_valid(ChallengePurpose::Session, &wire, &nonce)?;
     }
+    state.app.blocks.refuse(&wire)?;
     Ok(axum::Json(SessionResponse {
         token: state.sessions.issue(&wire, SESSION_TTL),
         expires_in_secs: SESSION_TTL.as_secs(),

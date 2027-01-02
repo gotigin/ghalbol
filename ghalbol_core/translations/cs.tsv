@@ -561,3 +561,14 @@ write_log_about	Ukazuje, co aplikace v poslední době dělala. Neobsahuje zprá
 write_show	Zobrazit, co se odešle
 write_sent	Děkujeme. Dorazilo to k nám.
 write_waits	Děkujeme. Odešle se, jakmile budete online.
+
+account_block	Zablokovat odcizený účet
+account_block_body	Pokud má váš soukromý klíč někdo jiný, zablokujte tento účet. Už nikdy pak nebude moci psát ani volat, na žádném zařízení, a vaše kontakty se to dozvědí. Nelze to vrátit zpět.
+msg_account_blocked	Tento účet je natrvalo zablokovaný.
+account_blocked_contact	Tento účet je zablokovaný, protože jeho soukromý klíč může mít někdo jiný. Nevěřte jeho zprávám. Požádejte tuto osobu jinou cestou o novou pozvánku.
+
+categories	Kategorie
+categories_body	Uspořádejte si kontakty, jak chcete. Kontakt může být ve více kategoriích. Vidíte to jen vy.
+new_category	Nová kategorie
+category_remove_body	Kategorie zmizí. Její kontakty zůstanou.
+category_exists	Kategorii s tímto názvem už máte.

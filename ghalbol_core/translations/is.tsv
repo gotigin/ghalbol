@@ -539,3 +539,14 @@ write_log_about	Það sýnir hvað forritið gerði nýlega. Það inniheldur en
 write_show	Sjá hvað er sent
 write_sent	Takk. Þetta barst okkur.
 write_waits	Takk. Þetta verður sent um leið og þú ert á netinu.
+
+account_block	Loka stolnum reikningi
+account_block_body	Ef einhver annar hefur einkalykilinn þinn skaltu loka þessum reikningi. Hann getur þá aldrei framar skrifað eða hringt, í neinu tæki, og tengiliðir þínir fá að vita það. Þetta er ekki hægt að afturkalla.
+msg_account_blocked	Þessum reikningi hefur verið lokað fyrir fullt og allt.
+account_blocked_contact	Þessum reikningi hefur verið lokað því einhver annar gæti haft einkalykil hans. Ekki treysta skilaboðum hans. Biddu þessa manneskju um nýtt boð á annan hátt.
+
+categories	Flokkar
+categories_body	Raðaðu tengiliðunum eins og þú vilt. Tengiliður getur verið í mörgum flokkum. Aðeins þú sérð þetta.
+new_category	Nýr flokkur
+category_remove_body	Flokkurinn hverfur. Tengiliðirnir í honum verða áfram.
+category_exists	Þú ert nú þegar með flokk með þessu nafni.

@@ -98,7 +98,11 @@ impl MailboxStore {
         Arc::new(Self::new(conn, config))
     }
 
-    fn now_ms() -> i64 {
+    pub(crate) fn conn(&self) -> Result<std::sync::MutexGuard<'_, Connection>> {
+        self.conn.lock().map_err(|_| DeliveryError::Internal("store mutex poisoned".into()))
+    }
+
+    pub(crate) fn now_ms() -> i64 {
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_millis() as i64)
@@ -201,6 +205,8 @@ impl MailboxStore {
             DeliveryError::Internal("store mutex poisoned".into())
         })?;
         let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        crate::blocks::refuse(&tx, &env.sender_wire)?;
+        crate::blocks::refuse(&tx, &env.recipient_wire)?;
         let now = Self::now_ms();
         let expires_at = now + (ttl_secs as i64) * 1000;
         let max_exp = policy.max_expires_at_ms(now);

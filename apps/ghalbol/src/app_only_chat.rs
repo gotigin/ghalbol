@@ -85,7 +85,7 @@ impl App {
         for (id, shown) in [
             (ids!(only_unlock_button), only),
             (ids!(only_bar), only),
-            (ids!(composer_bar), !only),
+            (ids!(composer_bar), !only && !self.writes_to_nobody()),
             (ids!(photo_save_button), !only),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);

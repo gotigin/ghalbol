@@ -561,3 +561,14 @@ write_log_about	Li montre sa aplikasyon an te fè dènyèman. Pa gen mesaj, non,
 write_show	Gade sa k ap voye
 write_sent	Mèsi. Nou resevwa l.
 write_waits	Mèsi. L ap ale depi ou gen koneksyon.
+
+account_block	Bloke yon kont yo vòlè
+account_block_body	Si yon lòt moun gen kle prive ou a, bloke kont sa a. Li p ap janm ka ekri ni rele ankò, sou okenn aparèy, epi kontak ou yo ap konnen sa. Sa pa ka defèt.
+msg_account_blocked	Kont sa a bloke pou tout tan.
+account_blocked_contact	Kont sa a bloke paske yon lòt moun ka gen kle prive li a. Pa fè mesaj li yo konfyans. Mande moun sa a yon nouvo envitasyon yon lòt jan.
+
+categories	Kategori yo
+categories_body	Ranje kontak ou yo jan ou vle. Yon kontak ka nan plizyè kategori. Se ou menm sèl ki wè sa.
+new_category	Nouvo kategori
+category_remove_body	Kategori a ap disparèt. Kontak ki ladan l yo ap rete.
+category_exists	Ou gen yon kategori ki gen non sa a deja.

@@ -64,7 +64,7 @@ impl ContactsIoGuard {
     }
 }
 
-fn bump_change() {
+pub(crate) fn bump_change() {
     CHANGE_VERSION.fetch_add(1, Ordering::SeqCst);
 }
 
@@ -96,6 +96,9 @@ pub struct SavedContact {
     pub your_turn: bool,
     /// No notices of new messages before this time ([`set_contact_muted`]); `i64::MAX` is for good.
     pub muted_until_ms: Option<i64>,
+    /// The person's own categories this contact is in ([`crate::categories`]), by number. Never sent
+    /// to anyone.
+    pub categories: Vec<u32>,
     /// Came with a contacts file, so without a message they stand below everybody else.
     pub imported: bool,
 }
@@ -118,6 +121,7 @@ impl SavedContact {
             hide_address: false,
             your_turn: false,
             muted_until_ms: None,
+            categories: Vec::new(),
             imported: false,
         }
     }
@@ -181,6 +185,9 @@ impl SavedContact {
         }
         if let Some(t) = self.chat_room_exit_at_ms {
             m["chat_room_exit_at_ms"] = Value::Number(t.into());
+        }
+        if !self.categories.is_empty() {
+            m["categories"] = serde_json::json!(self.categories);
         }
         if self.imported {
             m["imported"] = Value::Bool(true);
@@ -250,6 +257,13 @@ impl SavedContact {
                 obj.get("unread_count").and_then(|v| v.as_u64()).is_some_and(|n| n > 0)
             }),
             muted_until_ms: obj.get("muted_until_ms").and_then(|v| v.as_i64()),
+            categories: obj
+                .get("categories")
+                .and_then(|v| v.as_array())
+                .into_iter()
+                .flatten()
+                .filter_map(|v| u32::try_from(v.as_u64()?).ok())
+                .collect(),
             imported: obj.get("imported").and_then(|v| v.as_bool()).unwrap_or(false),
         })
     }
@@ -403,6 +417,10 @@ fn merge_loaded_contacts(a: &SavedContact, b: &SavedContact) -> SavedContact {
         hide_address: a.hide_address || b.hide_address,
         your_turn: newer.your_turn,
         muted_until_ms: a.muted_until_ms.max(b.muted_until_ms),
+        categories: {
+            let more = b.categories.iter().filter(|id| !a.categories.contains(id));
+            a.categories.iter().chain(more).copied().collect()
+        },
         imported: a.imported && b.imported,
     }
 }
@@ -770,12 +788,13 @@ fn with_block_list<T>(app_namespace: &str, f: impl FnOnce(&HashSet<Identity>) ->
     last.as_ref().filter(|l| l.path == path).map(|l| f(&l.blocked))
 }
 
-/// Whether the person blocked this contact.
+/// Whether the person blocked this contact, or the contact's account was blocked for good.
 pub fn is_blocked(app_namespace: &str, public_key_hex: &str) -> bool {
     let Ok(id) = Identity::parse(public_key_hex.trim()) else {
         return false;
     };
     with_block_list(app_namespace, |blocked| blocked.contains(&id)).unwrap_or(false)
+        || crate::account_block::blocked_since(app_namespace, public_key_hex).is_some()
 }
 
 /// The blocked people as the servers write them, in a fixed order. `None` if nobody can tell.
@@ -893,6 +912,7 @@ pub fn upsert_contact(
             hide_address: base.hide_address,
             your_turn: base.your_turn,
             muted_until_ms: base.muted_until_ms,
+            categories: base.categories,
             imported: base.imported,
         };
         if let Some(i) = idx {
@@ -959,6 +979,7 @@ pub fn merge_discovered_peer_id(
             hide_address: false,
             your_turn: false,
             muted_until_ms: None,
+            categories: Vec::new(),
             imported: false,
         },
     )?;
@@ -1083,6 +1104,41 @@ pub fn set_contact_muted(
         };
         list[i].muted_until_ms = until_ms;
         list[i].updated_at_ms = Some(now_ms());
+        Ok(((), all))
+    })
+}
+
+/// Put a contact into a category, or take it out.
+pub(crate) fn set_contact_category(
+    app_namespace: &str,
+    public_key_hex: &str,
+    category: u32,
+    is_in: bool,
+) -> Result<(), ContactsError> {
+    with_store(app_namespace, |_path, mut all| {
+        let list = all.entry(app_namespace.to_string()).or_default();
+        let Some(i) = index_of_public_key_hex(list, public_key_hex) else {
+            return Err(ContactsError::Io(std::io::Error::new(
+                std::io::ErrorKind::NotFound,
+                "contact not found",
+            )));
+        };
+        let c = &mut list[i];
+        c.categories.retain(|id| *id != category);
+        if is_in {
+            c.categories.push(category);
+        }
+        c.updated_at_ms = Some(now_ms());
+        Ok(((), all))
+    })
+}
+
+/// Nobody is in this category any more.
+pub(crate) fn empty_category(app_namespace: &str, category: u32) -> Result<(), ContactsError> {
+    with_store(app_namespace, |_path, mut all| {
+        for c in all.entry(app_namespace.to_string()).or_default() {
+            c.categories.retain(|id| *id != category);
+        }
         Ok(((), all))
     })
 }
@@ -1262,6 +1318,7 @@ fn record_preview(
             hide_address: c.hide_address,
             your_turn,
             muted_until_ms: c.muted_until_ms,
+            categories: c.categories.clone(),
             imported: c.imported,
         };
         Ok(((), all))
@@ -1387,6 +1444,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1409,6 +1467,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1433,6 +1492,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1465,6 +1525,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1547,6 +1608,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1584,6 +1646,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1608,6 +1671,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1634,6 +1698,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1723,6 +1788,7 @@ mod tests {
                             hide_address: false,
                             your_turn: false,
                             muted_until_ms: None,
+                            categories: Vec::new(),
                             imported: false,
                         },
                     )
@@ -1762,6 +1828,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1786,6 +1853,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1911,6 +1979,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )
@@ -1963,6 +2032,7 @@ mod tests {
                 hide_address: false,
                 your_turn: false,
                 muted_until_ms: None,
+                categories: Vec::new(),
                 imported: false,
             },
         )

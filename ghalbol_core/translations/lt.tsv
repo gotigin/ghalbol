@@ -539,3 +539,14 @@ write_log_about	Rodo, ką programėlė pastaruoju metu darė. Joje nėra žinuč
 write_show	Žiūrėti, kas siunčiama
 write_sent	Ačiū. Mes tai gavome.
 write_waits	Ačiū. Bus išsiųsta, kai tik prisijungsite.
+
+account_block	Blokuoti pavogtą paskyrą
+account_block_body	Jei jūsų privatųjį raktą turi kas nors kitas, užblokuokite šią paskyrą. Tada iš jos niekada nebebus galima rašyti ar skambinti jokiame įrenginyje, o jūsų kontaktams bus pranešta. To atšaukti negalima.
+msg_account_blocked	Ši paskyra užblokuota visam laikui.
+account_blocked_contact	Ši paskyra užblokuota, nes jos privatųjį raktą gali turėti kas nors kitas. Nepasitikėkite jos žinutėmis. Paprašykite šio žmogaus naujo kvietimo kitu būdu.
+
+categories	Kategorijos
+categories_body	Tvarkykite kontaktus taip, kaip norite. Kontaktas gali būti keliose kategorijose. Tai matote tik jūs.
+new_category	Nauja kategorija
+category_remove_body	Kategorija dings. Jos kontaktai liks.
+category_exists	Jau turite kategoriją šiuo pavadinimu.

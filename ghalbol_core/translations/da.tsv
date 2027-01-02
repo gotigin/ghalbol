@@ -561,3 +561,14 @@ write_log_about	Den viser, hvad appen har gjort for nylig. Den indeholder ingen 
 write_show	Se, hvad der sendes
 write_sent	Tak. Vi har modtaget det.
 write_waits	Tak. Det sendes, så snart du er online.
+
+account_block	Bloker en stjålet konto
+account_block_body	Hvis en anden har din private nøgle, så bloker denne konto. Den kan derefter aldrig mere skrive eller ringe, på nogen enhed, og dine kontakter får besked. Det kan ikke fortrydes.
+msg_account_blocked	Denne konto er blokeret for altid.
+account_blocked_contact	Denne konto er blokeret, fordi en anden måske har dens private nøgle. Stol ikke på dens beskeder. Bed personen om en ny invitation på en anden måde.
+
+categories	Kategorier
+categories_body	Sortér dine kontakter, som du vil. En kontakt kan være i flere kategorier. Kun du kan se det.
+new_category	Ny kategori
+category_remove_body	Kategorien forsvinder. Dens kontakter bliver.
+category_exists	Du har allerede en kategori med dette navn.

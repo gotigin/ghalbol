@@ -41,6 +41,7 @@ async fn health(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Json<
             "rejected_connections": state.ops.rejected_connections.load(Ordering::Relaxed),
             "held_bytes": state.registry.held_bytes(),
             "closed_slow_sockets": state.registry.closed_slow_sockets(),
+            "blocked_accounts": state.store.blocked_accounts().unwrap_or(-1),
             "auth_failures": state.ops.auth_failures.load(Ordering::Relaxed),
             "uploads_total": state.ops.uploads_total.load(Ordering::Relaxed),
             "messages_expired": state.ops.messages_expired.load(Ordering::Relaxed),
@@ -69,6 +70,8 @@ async fn ws_upgrade(
         ops: state.ops.clone(),
         wake: state.wake.clone(),
         limits: ConnLimits::from_config(&state.config),
+        block_limits: state.block_limits.clone(),
+        address: crate::blocks::caller_address(request.headers()),
     });
     accept(request, ws_state)
 }

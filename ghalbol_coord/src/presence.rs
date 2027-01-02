@@ -49,6 +49,14 @@ impl PresenceStore {
         })
     }
 
+    pub(crate) fn blocks(&self) -> Result<crate::blocks::Blocks, ServerError> {
+        crate::blocks::Blocks::load(&*self.conn.lock().map_err(lock_err)?)
+    }
+
+    pub(crate) fn save_block(&self, wire: &str, at_ms: i64, signature_hex: &str) -> Result<(), ServerError> {
+        crate::blocks::save(&mut *self.conn.lock().map_err(lock_err)?, wire, at_ms, signature_hex)
+    }
+
     fn filter_wan_presence_endpoints(&self, endpoints: Vec<PeerEndpoint>) -> Vec<PeerEndpoint> {
         endpoints
             .into_iter()

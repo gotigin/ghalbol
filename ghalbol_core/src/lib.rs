@@ -42,6 +42,8 @@ mod wake;
 #[cfg(not(target_arch = "wasm32"))]
 mod device_look;
 #[cfg(not(target_arch = "wasm32"))]
+mod categories;
+
 mod chat_about;
 mod chat_resync;
 mod call_addr;
@@ -182,6 +184,7 @@ mod apple_network;
 // Built for tests everywhere so its classifier is covered on Linux CI.
 #[cfg(any(target_os = "windows", test))]
 mod windows_network;
+pub mod account_block;
 mod account_copy;
 pub mod message_proof;
 pub mod receipt;

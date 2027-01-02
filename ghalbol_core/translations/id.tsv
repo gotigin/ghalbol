@@ -539,3 +539,14 @@ write_log_about	Ini menunjukkan apa yang dilakukan aplikasi belakangan ini. Tida
 write_show	Lihat apa yang dikirim
 write_sent	Terima kasih. Sudah kami terima.
 write_waits	Terima kasih. Akan dikirim begitu Anda online.
+
+account_block	Blokir akun yang dicuri
+account_block_body	Jika orang lain memiliki kunci pribadi Anda, blokir akun ini. Setelah itu akun ini tidak akan pernah bisa menulis atau menelepon lagi, di perangkat mana pun, dan kontak Anda diberi tahu. Ini tidak dapat dibatalkan.
+msg_account_blocked	Akun ini diblokir selamanya.
+account_blocked_contact	Akun ini diblokir karena kunci pribadinya mungkin dimiliki orang lain. Jangan percaya pesannya. Mintalah undangan baru kepada orang ini dengan cara lain.
+
+categories	Kategori
+categories_body	Atur kontak Anda sesuka Anda. Satu kontak bisa ada di beberapa kategori. Hanya Anda yang melihatnya.
+new_category	Kategori baru
+category_remove_body	Kategori ini akan hilang. Kontak di dalamnya tetap ada.
+category_exists	Anda sudah punya kategori dengan nama ini.

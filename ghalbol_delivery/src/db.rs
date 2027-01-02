@@ -90,7 +90,8 @@ fn add_wake_table(conn: &Connection) -> Result<()> {
             PRIMARY KEY (identity_wire, sender_wire)
          ) WITHOUT ROWID;",
     )?;
-    Ok(())
+    // Here for the same reason, but part of an exported mailbox.
+    crate::blocks::create_table(conn, "main")
 }
 
 /// `receipt` came without a new schema version, so that the previous server still opens this

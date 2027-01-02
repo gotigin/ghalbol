@@ -351,7 +351,7 @@ pub(super) fn drop_google_copy(app_namespace: &str) {
 const MESSAGES_EVERY: Duration = Duration::from_secs(60 * 60);
 const LOOK_EVERY: Duration = Duration::from_secs(60);
 
-/// A person in the contact list as its owner made them: added, named, blocked, address hidden.
+/// A person in the contact list as its owner made them: added, named, blocked, address hidden, sorted.
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Person {
     key: String,
@@ -359,6 +359,7 @@ struct Person {
     known: bool,
     blocked: bool,
     hide_address: bool,
+    categories: Vec<u32>,
 }
 
 /// Whoever only wrote to us is left out: strangers must not be able to cause a copy every minute.
@@ -373,6 +374,7 @@ fn chosen_people(app_namespace: &str) -> Result<Vec<Person>, String> {
             known: c.is_known,
             blocked: c.is_blocked,
             hide_address: c.hide_address,
+            categories: c.categories,
         })
         .collect();
     // The list itself is in the order of the last messages.
@@ -502,6 +504,10 @@ mod tests {
             host::set_blocked(NS, FRIEND, block).unwrap();
             assert!(renews(), "blocked: {block}");
         }
+        let family = host::add_category(NS, "Family").unwrap();
+        assert!(renews(), "a category");
+        host::set_in_category(NS, FRIEND, family, true).unwrap();
+        assert!(renews(), "in the category");
         contacts_v1::replace_preview(NS, FRIEND, "hello").unwrap();
         contacts_v1::upsert_contact(NS, contacts_v1::SavedContact::unknown(STRANGER.into())).unwrap();
         assert!(!renews(), "a message, and a stranger");

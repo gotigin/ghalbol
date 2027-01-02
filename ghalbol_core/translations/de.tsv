@@ -539,3 +539,14 @@ write_log_about	Es zeigt, was die App zuletzt getan hat. Es enthält keine Nachr
 write_show	Ansehen, was gesendet wird
 write_sent	Danke. Es ist bei uns angekommen.
 write_waits	Danke. Es wird gesendet, sobald Sie online sind.
+
+account_block	Gestohlenes Konto blockieren
+account_block_body	Wenn jemand anders Ihren privaten Schlüssel hat, blockieren Sie dieses Konto. Es kann dann nie wieder schreiben oder anrufen, auf keinem Gerät, und Ihre Kontakte erfahren davon. Das lässt sich nicht rückgängig machen.
+msg_account_blocked	Dieses Konto ist für immer blockiert.
+account_blocked_contact	Dieses Konto ist blockiert, weil vielleicht jemand anders seinen privaten Schlüssel hat. Trauen Sie seinen Nachrichten nicht. Bitten Sie diese Person auf anderem Weg um eine neue Einladung.
+
+categories	Kategorien
+categories_body	Ordnen Sie Ihre Kontakte, wie Sie möchten. Ein Kontakt kann in mehreren Kategorien sein. Nur Sie sehen das.
+new_category	Neue Kategorie
+category_remove_body	Die Kategorie verschwindet. Ihre Kontakte bleiben.
+category_exists	Sie haben schon eine Kategorie mit diesem Namen.
