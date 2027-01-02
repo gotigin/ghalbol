@@ -7,7 +7,7 @@ use ghalbol_core::host::{self, Category, RosterEntry};
 use makepad_widgets::*;
 
 use crate::App;
-use crate::app_chat_list::{ListFilter, with_count};
+use crate::app_chat_list::{ListFilter, bring_into_sight, with_count};
 use crate::chat_helpers::*;
 use crate::menu_row::{self, MenuRowWidgetRefExt};
 use crate::{i18n, splash_f64, splash_string};
@@ -51,6 +51,9 @@ pub(crate) struct Categories {
     pub contacts: Option<u32>,
     /// The buttons as drawn, above the chats and above the contacts: number, words, chosen.
     drawn: [Vec<(String, String, bool)>; 2],
+    /// The one chosen above the contacts as last brought into sight: it, the width of the strip,
+    /// its own width.
+    in_sight: (Option<u32>, f64, f64),
     seen: f64,
 }
 
@@ -353,7 +356,27 @@ impl App {
     /// The button of a category among the filters, once it is drawn.
     pub(crate) fn category_chip(&self, cx: &mut Cx, id: u32) -> Option<Rect> {
         let at = self.categories.drawn[0].iter().position(|(c, ..)| *c == id.to_string())?;
-        Some(self.ui.view(cx, ids!(filter_own)).borrow()?.children.get(at)?.1.area().rect(cx))
+        self.chip_at(cx, ids!(filter_own), at)
+    }
+
+    fn chip_at(&self, cx: &mut Cx, buttons: &[LiveId], at: usize) -> Option<Rect> {
+        Some(self.ui.view(cx, buttons).borrow()?.children.get(at)?.1.area().rect(cx))
+    }
+
+    /// The chosen button above the contacts shows whole, like the one above the chats
+    /// (`show_chosen_filter`).
+    pub(crate) fn show_chosen_category(&mut self, cx: &mut Cx) {
+        let Some(at) = self.categories.drawn[1].iter().position(|(.., on)| *on).filter(|_| self.hub_tab == 1) else {
+            return;
+        };
+        let (Some(first), Some(chip)) = (self.chip_at(cx, ids!(contacts_own), 0), self.chip_at(cx, ids!(contacts_own), at)) else {
+            return;
+        };
+        let strip = self.ui.view(cx, ids!(contacts_filters));
+        let now = (self.categories.contacts, strip.area().rect(cx).size.x, chip.size.x);
+        if now != self.categories.in_sight && bring_into_sight(cx, &strip, first, chip) {
+            self.categories.in_sight = now;
+        }
     }
 
     /// One of these buttons was tapped.
