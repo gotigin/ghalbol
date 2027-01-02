@@ -236,7 +236,7 @@ tab Chats
 phone B turn left
 sleep 5
 picture B 12-sideways-chats
-across B "$KEY" 40
+across B "$KEY" here
 sleep 4
 picture B 12-sideways-chat
 phone B turn right
@@ -270,6 +270,8 @@ picture A 13-open
 front B
 phone B click 20 "Back" >/dev/null 2>&1
 tab Settings
+reach "Getting your account back" >/dev/null 2>&1
+sleep 2
 if page "Block a stolen account" block; then
   phone B click 20 "Password" >/dev/null 2>&1
   sleep 3

@@ -609,14 +609,13 @@ pub(crate) fn copy_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Copy the private key.
-pub(crate) fn copy_secret_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
-    #[cfg(target_vendor = "apple")]
-    {
-        let _ = cx;
-        ghalbol_core::copy_secret(text)
+/// Like [`copy_to_clipboard`], for a private key: Android shows no preview of it, and a Mac or
+/// an iPhone does not hand it on to the person's other devices.
+pub(crate) fn copy_secret(cx: &mut Cx, text: &str) -> Result<(), String> {
+    #[cfg(any(phone, target_os = "macos"))]
+    if ghalbol_core::host::copy_secret(text).is_ok() {
+        return Ok(());
     }
-    #[cfg(not(target_vendor = "apple"))]
     copy_to_clipboard(cx, text)
 }
 

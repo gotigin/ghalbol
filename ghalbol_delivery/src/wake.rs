@@ -26,14 +26,6 @@ const TIME_TO_TAKE: Duration = Duration::from_secs(3);
 const MESSAGE_GAP: Duration = Duration::from_secs(15);
 /// Between two signals for calls: a caller may ask for several connections for the same call.
 const CALL_GAP: Duration = Duration::from_secs(4);
-/// The signals for one call. The caller's app asks for them for half a minute.
-const CALL_LASTS: Duration = Duration::from_secs(60);
-/// Calls that ring an iPhone within [`CALLS_WITHIN`]: of one person to another, of one person to
-/// everybody, and to one person from all together whom they have not written to.
-const CALLS_TO_ONE: usize = 10;
-const CALLS_TO_ALL: usize = 40;
-const CALLS_OF_UNKNOWN: usize = 3;
-const CALLS_WITHIN: Duration = Duration::from_secs(600);
 /// How long the push service keeps a signal for a device that is off. A call is over by then.
 pub(crate) const MESSAGE_TTL_SECS: u64 = 24 * 3600;
 pub(crate) const CALL_TTL_SECS: u64 = 30;
@@ -55,45 +47,6 @@ pub(crate) struct Wake {
     web: Option<WebPush>,
     apple: Option<Apple>,
     due: Mutex<HashMap<String, Due>>,
-    calls: Mutex<Calls>,
-}
-
-/// The calls to iPhones, which ring for each signal. An Android phone finds out in silence.
-#[derive(Default)]
-struct Calls {
-    /// By caller: whom they called lately, and when each call began.
-    of: HashMap<String, Vec<(String, Instant)>>,
-    /// By the person called: when calls of unknown people began.
-    unknown: HashMap<String, Vec<Instant>>,
-}
-
-impl Calls {
-    /// Whether this request of `caller` may give a signal.
-    fn allow(&mut self, caller: &str, callee: &str, known: impl FnOnce() -> bool, now: Instant) -> bool {
-        if self.of.len() + self.unknown.len() > 1024 {
-            self.of.retain(|_, calls| calls.iter().any(|(_, at)| now - *at < CALLS_WITHIN));
-            self.unknown.retain(|_, calls| calls.iter().any(|at| now - *at < CALLS_WITHIN));
-        }
-        let calls = self.of.entry(caller.to_string()).or_default();
-        calls.retain(|(_, at)| now - *at < CALLS_WITHIN);
-        let to_one = || calls.iter().filter(|(who, _)| who == callee);
-        if to_one().any(|(_, at)| now - *at < CALL_LASTS) {
-            return true;
-        }
-        if to_one().count() >= CALLS_TO_ONE || calls.len() >= CALLS_TO_ALL {
-            return false;
-        }
-        if !known() {
-            let unknown = self.unknown.entry(callee.to_string()).or_default();
-            unknown.retain(|at| now - *at < CALLS_WITHIN);
-            if unknown.len() >= CALLS_OF_UNKNOWN {
-                return false;
-            }
-            unknown.push(now);
-        }
-        calls.push((callee.to_string(), now));
-        true
-    }
 }
 
 /// The push service of Android phones.
@@ -124,7 +77,7 @@ impl Wake {
         let web = config.wake_url.as_deref().map(|url| WebPush::new(url, &config.data_dir)).transpose()?;
         let apple = config.wake_apple.as_ref().map(Apple::new).transpose()?;
         let any = web.is_some() || apple.is_some();
-        Ok(any.then(|| Self { web, apple, due: Mutex::default(), calls: Mutex::default() }))
+        Ok(any.then(|| Self { web, apple, due: Mutex::default() }))
     }
 
     /// The key an Android phone needs to get an address.
@@ -180,11 +133,7 @@ impl Wake {
         }
         let Ok(addresses) = store.wake_addresses(callee) else { return };
         let (apple, web): (Vec<_>, Vec<_>) = addresses.into_iter().partition(|a| a.starts_with(APPLE));
-        let known = || store.has_written_to(callee, caller).unwrap_or(true);
-        if !apple.is_empty()
-            && self.calls.lock().unwrap_or_else(|e| e.into_inner()).allow(caller, callee, known, Instant::now())
-            && is_due(&mut self.due().entry(callee.to_string()).or_default().call_apple)
-        {
+        if !apple.is_empty() && is_due(&mut self.due().entry(callee.to_string()).or_default().call_apple) {
             self.signal_call(store, apple);
         }
         if !web.is_empty() && is_due(&mut self.due().entry(callee.to_string()).or_default().call) {
@@ -387,36 +336,6 @@ mod tests {
         for bad in ["", "../x", "a/b", "a?b", "a#b", "a b", "a%2f", "ä", &"a".repeat(513)] {
             assert!(check_address(bad).is_err(), "{bad}");
         }
-    }
-
-    #[test]
-    fn a_call_rings_an_iphone_for_a_minute_and_not_every_call_does() {
-        let start = Instant::now();
-        let at = |s: u64| start + Duration::from_secs(s);
-        let mut calls = Calls::default();
-        let rung: Vec<u64> = (0..60).step_by(5).filter(|s| calls.allow("me", "them", || true, at(*s))).collect();
-        assert_eq!(rung.len(), 12, "one call");
-        assert_eq!(calls.of["me"].len(), 1);
-        let mut soon = Calls::default();
-        soon.of.insert("me".into(), vec![("them".into(), start); CALLS_TO_ONE]);
-        assert!(!soon.allow("me", "them", || true, at(61)));
-        assert!(soon.allow("another", "them", || true, at(61)), "others still ring");
-        assert!(soon.allow("me", "them", || true, at(601)), "long ago");
-        let reached = (0..100).filter(|n| calls.allow("dialer", &n.to_string(), || true, at(0))).count();
-        assert_eq!(reached, CALLS_TO_ALL);
-    }
-
-    #[test]
-    fn all_unknown_callers_share_a_few_calls() {
-        let start = Instant::now();
-        let at = |s: u64| start + Duration::from_secs(s);
-        let mut calls = Calls::default();
-        let rung = (0..50).filter(|n| calls.allow(&format!("new{n}"), "them", || false, at(*n))).count();
-        assert_eq!(rung, CALLS_OF_UNKNOWN);
-        assert!(calls.allow("new0", "them", || false, at(50)), "the same call goes on");
-        assert!(calls.allow("friend", "them", || true, at(50)));
-        assert!(calls.allow("new9", "others", || false, at(50)));
-        assert!(calls.allow("new9", "them", || false, at(603)), "long ago");
     }
 
     #[test]

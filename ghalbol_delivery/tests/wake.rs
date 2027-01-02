@@ -310,25 +310,16 @@ async fn nobody_wakes_a_phone_that_refuses_them() {
 }
 
 #[tokio::test]
-async fn strangers_together_ring_an_iphone_only_a_few_times() {
+async fn everybody_rings_an_iphone_also_people_it_does_not_know() {
     let (push, mut signals) = push_service().await;
     let (url, _dir) = apple_mailbox(push).await;
     let mut phone = Device::sign_in(&url, person()).await;
     phone.send(json!({ "type": "wake.set", "address": "apple:call:bb22" })).await;
     phone.settle().await;
-    let mut friend = Device::sign_in(&url, person()).await;
-    phone.write_to(&friend.wire(), "hello").await;
-    assert_eq!(friend.read().await["type"], "message.inbound");
-
-    let call = json!({ "type": "wake.call", "recipient_wire": phone.wire() });
-    let mut rung = 0;
-    for _ in 0..4 {
+    for n in 0..4 {
         let mut stranger = Device::sign_in(&url, person()).await;
-        stranger.send(call.clone()).await;
-        rung += u32::from(next(&mut signals, 2).await.is_some());
+        stranger.send(json!({ "type": "wake.call", "recipient_wire": phone.wire() })).await;
+        assert!(next(&mut signals, 2).await.is_some(), "stranger {n}");
         tokio::time::sleep(Duration::from_millis(4100)).await;
     }
-    assert_eq!(rung, 3);
-    friend.send(call).await;
-    assert!(next(&mut signals, 2).await.is_some(), "somebody they have written to");
 }

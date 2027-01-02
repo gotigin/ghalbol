@@ -807,17 +807,6 @@ impl MailboxStore {
         Ok(stmt.query_row([identity_wire, sender_wire], |r| r.get(0))?)
     }
 
-    /// Whether a message from one to the other is among those of the last weeks.
-    pub(crate) fn has_written_to(&self, sender_wire: &str, recipient_wire: &str) -> Result<bool> {
-        let conn = self.conn.lock().map_err(|_| {
-            DeliveryError::Internal("store mutex poisoned".into())
-        })?;
-        let mut stmt = conn.prepare_cached(
-            "SELECT EXISTS (SELECT 1 FROM pending_messages WHERE sender_wire = ?1 AND recipient_wire = ?2)",
-        )?;
-        Ok(stmt.query_row([sender_wire, recipient_wire], |r| r.get(0))?)
-    }
-
     /// Addresses, and with them who is not to wake that device.
     pub(crate) fn purge_wake_addresses(&self, older_than: std::time::Duration) -> Result<usize> {
         let conn = self.conn.lock().map_err(|_| {

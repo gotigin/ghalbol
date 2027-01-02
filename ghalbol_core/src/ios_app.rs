@@ -196,7 +196,7 @@ pub(crate) fn open_file(file: PathBuf) {
 const COPY_LASTS_SECS: f64 = 120.0;
 
 /// Copy a text for this iPhone alone, not for the person's other devices, and only for a while.
-pub fn copy_secret(text: &str) -> Result<(), String> {
+pub(crate) fn copy_secret(text: &str) -> Result<(), String> {
     let item: Retained<NSDictionary<NSString, AnyObject>> =
         NSDictionary::from_retained_objects(&[ns_string!("public.utf8-plain-text")], &[NSString::from_str(text).into()]);
     let until = NSDate::dateWithTimeIntervalSinceNow(COPY_LASTS_SECS);

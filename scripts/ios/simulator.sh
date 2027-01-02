@@ -188,11 +188,16 @@ measure() {
 # across <A|B> <words, as an expression> <hundredths of the width> [<how far above, the same>]: a button
 # without words, in the line of the highest words of the page that match, or above it
 across() {
-  local y
+  local x y
   mac_question
   # The Mac sometimes takes a letter or number for a Cyrillic one that looks the same.
-  y="$(phone "$1" read | perl -CSD -Mutf8 -pe 'tr/ОЗСАВЕасеоб/03CABEaceo6/' | grep -E "$2" | sort -n -k2 | head -1 | cut -d' ' -f2)"
-  [[ -n "$y" ]] && phone "$1" at "$((LEFT + WIDE * $3 / 100))" "$((y - WIDE * ${4:-0} / 100))"
+  read -r x y < <(phone "$1" read | perl -CSD -Mutf8 -pe 'tr/ОЗСАВЕасеоб/03CABEaceo6/' | grep -E "$2" | sort -n -k2 | head -1 | cut -d' ' -f1,2)
+  [[ -n "$y" ]] || return 1
+  if [[ "$3" == here ]]; then
+    phone "$1" at "$x" "$y"
+  else
+    phone "$1" at "$((LEFT + WIDE * $3 / 100))" "$((y - WIDE * ${4:-0} / 100))"
+  fi
 }
 # The short key on top of a chat with somebody who has no name.
 KEY='[0-9a-fOoSl]{8}\.*…?\.*[0-9a-fOoSl]{4}$'

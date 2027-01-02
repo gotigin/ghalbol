@@ -438,7 +438,7 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 | `account.block` | Whoever has the account's signature |
 | `account.find` | Any signed-in identity |
 | `wake.set`, `wake.refuse` | Own identity only |
-| `wake.call` | Any signed-in identity; at most one signal per callee every 4 seconds; none if the callee refuses the caller. iPhones: a minute per call, and within 10 minutes 10 calls to one person, 40 to everybody, 3 of all people together to whom the callee has not written |
+| `wake.call` | Any signed-in identity; at most one signal per callee every 4 seconds; none if the callee refuses the caller |
 
 **Never** return another peer's quota, mailbox rows, or ciphertext to the wrong session.
 

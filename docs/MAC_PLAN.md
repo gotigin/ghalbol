@@ -83,7 +83,7 @@ The steps for a person with a Mac are in [MAC_TRY.md](MAC_TRY.md).
 | Limits | The app has to tell about new versions itself | The app runs in a sandbox: it reaches only files that the person picks. A few countries have rules of their own, such as [France's declaration about encryption](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/) |
 | Ready | `scripts/package_macos.sh` signs and has it checked when the certificate is there (`GHALBOL_MAC_SIGN`, `GHALBOL_MAC_NOTARY`) | `--store` signs with the sandbox and makes the `.pkg` for the upload |
 
-**Recommended: the `.dmg` first, the App Store after it.** The first way needs no review by people, works without the sandbox, and keeps GhalBol independent of one store. Both need the same membership (99 US dollars a year), which also covers the iPhone.
+**Decided by the owner on 2027-01-02: the App Store is the main way, for the Mac as for the iPhone.** The `.dmg` is an addition for those who want it, and does not come out alone before the store. Both need the same membership (99 US dollars a year), which the owner takes as soon as they have a Mac or an iPhone at hand. A person at Apple reviews each version, so the store's copy is sent in as early as possible, and the `.dmg` and the website's page go public on the same day as the store.
 
 An app without Apple's check is not offered to users: macOS stops it with a warning, and going around that is a bad habit to teach.
 

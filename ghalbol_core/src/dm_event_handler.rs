@@ -453,6 +453,15 @@ pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
     }
 }
 
+/// The newest message in the chat list, `unread` if the chat is not in sight. It may come into sight
+/// right now: opening clears the count after the room is set, so looking again afterwards leaves none.
+fn count_inbound(ns: &str, sender_pk: &str, from_key: &str, text: &str, unread: bool, at: i64) {
+    let _ = record_inbound_preview(ns, sender_pk, text, unread, Some(at));
+    if unread && crate::connect::ui_session::inbound_suppresses_hub_unread(sender_pk, from_key) {
+        let _ = crate::contacts_v1::clear_unread(ns, sender_pk);
+    }
+}
+
 /// The chat list shows the newest line this device has: after a call, or when a contact is added again.
 /// `unread` counts it as news, as a missed call is.
 pub(crate) fn restore_preview(ns: &str, public_key_hex: &str, unread: bool) {
@@ -726,7 +735,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> Result<bool, String> {
         let show = is_message && !deleted;
         if !poll_replay && show {
             let bump_unread = !skip_unread;
-            let _ = record_inbound_preview(ns, &sender_pk, text, bump_unread, Some(at));
+            count_inbound(ns, &sender_pk, &from_key, text, bump_unread, at);
             if bump_unread || crate::connect::ui_session::window_behind() {
                 crate::message_notify::notify_inbound(
                     &sender_pk,
@@ -910,7 +919,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> Result<bool, String> {
             .unwrap_or_else(now_ms);
         if !poll_replay && !deleted {
             let bump_unread = !skip_unread;
-            let _ = record_inbound_preview(ns, &sender_pk, &preview, bump_unread, Some(at));
+            count_inbound(ns, &sender_pk, &from_key, &preview, bump_unread, at);
             if bump_unread || crate::connect::ui_session::window_behind() {
                 crate::message_notify::notify_inbound(
                     &sender_pk,
@@ -1069,7 +1078,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> Result<bool, String> 
             .filter(|&t| t > 0)
             .unwrap_or_else(now_ms);
         if !poll_replay && !deleted {
-            let _ = record_inbound_preview(ns, &sender_pk, &preview, !skip_unread, Some(at));
+            count_inbound(ns, &sender_pk, &from_key, &preview, !skip_unread, at);
             if !skip_unread || crate::connect::ui_session::window_behind() {
                 crate::message_notify::notify_inbound(
                     &sender_pk,
@@ -1581,6 +1590,32 @@ pub(crate) mod tests {
         assert_eq!(c.unread_count, 3);
         assert_eq!(c.last_message_preview.as_deref(), Some("third"));
         clear_p2p_handler_context();
+    }
+
+    /// Whether the chat is in sight is asked first and counted last: it may come into sight between them.
+    #[test]
+    fn a_chat_that_comes_into_sight_while_a_message_arrives_has_no_unread_message() {
+        const NS: &str = "test.unread.opened_meanwhile";
+        let _store = isolated_store(NS);
+        crate::p2p::set_app_ui_visible(true);
+        crate::p2p::set_app_ack_read_enabled(true);
+        crate::p2p::sync_foreground_peer_now(None);
+        let ev = json!({
+            "kind": "dm_message",
+            "msg_kind": "text",
+            "id": "before",
+            "text": "hi",
+            "sender_public_key_hex": PK_A,
+            "created_at_ms": 1000
+        });
+        assert!(apply_p2p_event_json(&ev));
+        let unread = || find_by_public_key(NS, PK_A).unwrap().unwrap().unread_count;
+        assert_eq!(unread(), 1);
+        crate::p2p::sync_foreground_peer_now(Some(PK_A.to_string()));
+        count_inbound(NS, PK_A, PK_A, "hi again", true, 2000);
+        assert_eq!(unread(), 0);
+        clear_p2p_handler_context();
+        crate::p2p::sync_foreground_peer_now(None);
     }
 
     #[test]

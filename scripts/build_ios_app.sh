@@ -41,7 +41,9 @@ if [[ "$PLATFORM" == iPhoneSimulator ]]; then
   export GHALBOL_SIMULATOR_ENTITLEMENTS="$(cargo_target_dir)/simulator-entitlements"
   mkdir -p "$GHALBOL_SIMULATOR_ENTITLEMENTS"
   cp "$ROOT/scripts/ios/entitlements.plist" "$GHALBOL_SIMULATOR_ENTITLEMENTS/plain.plist"
-  xcrun derq query -f xml -i "$ROOT/scripts/ios/entitlements.plist" \
+  # On a real iPhone the profile brings it. Without it the Keychain refuses every key.
+  plutil -insert application-identifier -string TEST.com.ghalbol "$GHALBOL_SIMULATOR_ENTITLEMENTS/plain.plist"
+  xcrun derq query -f xml -i "$GHALBOL_SIMULATOR_ENTITLEMENTS/plain.plist" \
     -o "$GHALBOL_SIMULATOR_ENTITLEMENTS/der" --raw || echo "no derq: only the plain entitlements"
 fi
 
