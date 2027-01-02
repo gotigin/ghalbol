@@ -57,6 +57,8 @@ notice says to ask in another way for a new invitation. Otherwise a thief could 
 ## In the app
 
 - **Settings → Block a stolen account:** what it does, the app password, a red button.
+- **A chat that reaches nobody** (own or other account blocked) has no field, no call buttons and no rows for calls,
+  Go live or "Get old messages back" in its menu. It stays readable.
 - **First page → I have a private key:** the same button beside the key, for a device that doesn't have the account.
   The first tap says what it does, the second does it. Only the servers are told from there; the contacts' apps
   learn it from the mailbox.
