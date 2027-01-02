@@ -45,7 +45,7 @@ macOS 12 or newer, Apple's or Intel's processor.
 15. Drag the window to a second screen, if there is one, and make it small and large.
 16. Settings → **When to ask for the password** → **Don't ask on this device**. Quit with Command and Q, and start
     again: the chats open without the password.
-17. Put a contact into a category: ⋮ → **Categories**. Its button stands above the chats.
+17. Put a contact into a category: ⋮ → **Categories**. Its button stands above the chats, maybe further right: push the row aside.
 18. At the end, with this test account only: Settings → **Block a stolen account**. The phone says so in the chat.
     **Never with your own account: it can't be taken back.** It needs the new programs on our servers; until then
     the page says that it is waiting.

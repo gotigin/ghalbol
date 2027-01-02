@@ -189,12 +189,12 @@ two_people() {
     hand "$PID_A" shot "$OUT/call-$1-3-A.png"
     hand "$PID_B" shot "$OUT/call-$1-4-B.png"
     # A video call keeps the screen on, and its end lets go of it.
-    pmset -g assertions | grep "($PID_A)" | tee "$OUT/awake-$1.txt"
+    pmset -g assertions | grep "pid $PID_A(" | tee "$OUT/awake-$1.txt"
     [[ "$1" == voice ]] || should "video call: the screen stays on" grep -q 'UserIdleDisplaySleep.*Video call' "$OUT/awake-$1.txt"
     should "$1 call: A hangs up" hang_up
     sleep 4
     hand "$PID_A" shot "$OUT/call-$1-5-after.png"
-    pmset -g assertions | grep "($PID_A)" | grep -q "Video call" && bad "$1 call: the screen stays on after it"
+    pmset -g assertions | grep "pid $PID_A(" | grep -q "Video call" && bad "$1 call: the screen stays on after it"
   }
   call voice "Voice call"
   call video "Video call"
@@ -219,10 +219,12 @@ two_people() {
   hand "$PID_A" shot "$OUT/category-1-page.png"
   hand "$PID_A" escape
   sleep 1
-  hand "$PID_A" wait 2 "Your turn" >/dev/null 2>&1 || hand "$PID_A" click 5 "Chats" >/dev/null 2>&1
-  should "A: the category is above the chats" hand "$PID_A" click 10 "Family"
+  # Above the chats its button is the last one, out of sight in so narrow a list.
+  hand "$PID_A" click 10 "Contacts" >/dev/null 2>&1
+  should "A: the category is above the contacts" hand "$PID_A" click 10 "Family"
   sleep 1
-  hand "$PID_A" shot "$OUT/category-2-chats.png"
+  hand "$PID_A" shot "$OUT/category-2-contacts.png"
+  hand "$PID_A" click 10 "Chats" >/dev/null 2>&1
 
   # B blocks their own account for good, as after a theft. It is an account of this test only.
   hand "$PID_B" escape
