@@ -150,9 +150,10 @@ fn camera_face(view: &CallView) -> (&'static str, &'static str) {
     }
 }
 
-/// The buttons may slide away only when there is a live picture to look at.
+/// The buttons may slide away only when there is a live picture to look at, and no
+/// warning that one of the two can't hear the other.
 fn buttons_may_hide(view: &CallView) -> bool {
-    view.phase == CallPhase::Connected && view.video && !view.quiet
+    view.phase == CallPhase::Connected && view.video && !view.quiet && !view.no_mic && !view.no_speaker
 }
 
 impl App {
@@ -469,7 +470,9 @@ impl App {
         }
         if !self.call.small {
             self.call.explained.take_if(|since| since.elapsed() >= EXPLAINED_FOR);
-            let reading = self.call.error.is_some() || self.call.explained.is_some();
+            let reading = self.call.error.is_some()
+                || self.call.explained.is_some()
+                || self.call.mic_refused;
             if !buttons_may_hide(&self.call.view) || reading {
                 self.show_call_buttons(cx);
             } else if self.call.hide_at.is_some_and(|at| now >= at) {
@@ -927,6 +930,9 @@ mod tests {
         view.quiet = true;
         assert!(!buttons_may_hide(&view), "the line that says it is reconnecting stays in sight");
         view.quiet = false;
+        view.no_mic = true;
+        assert!(!buttons_may_hide(&view), "a warning stays in sight");
+        view.no_mic = false;
         view.video = false;
         assert!(!buttons_may_hide(&view));
     }

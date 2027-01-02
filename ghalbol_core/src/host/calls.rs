@@ -174,6 +174,12 @@ fn camera_off_command() -> Option<Value> {
     (!voice_only).then(|| json!({ "action": "set_camera_enabled", "call_id": call_id, "enabled": false }))
 }
 
+/// A call doesn't say "Camera on" when Android keeps the camera from us. The button asks for it.
+fn camera_allowed() -> bool {
+    let missing = super::MissingPermissions::now();
+    !missing.has(super::MissingPermissions::CAMERA)
+}
+
 /// Answering a video call turns our camera on, as dialing one does. In a locked app it stays off
 /// until the person turns it on.
 fn answer_with_video(call_id: &str, peer: &str) -> Value {
@@ -181,7 +187,7 @@ fn answer_with_video(call_id: &str, peer: &str) -> Value {
         "action": "start",
         "call_id": call_id,
         "recipient_public_key_hex": peer,
-        "camera_enabled": !APP_LOCKED.load(Ordering::SeqCst),
+        "camera_enabled": !APP_LOCKED.load(Ordering::SeqCst) && camera_allowed(),
     })
 }
 
@@ -232,7 +238,7 @@ pub fn start_video_call(peer_public_key_hex: &str) -> Result<String, String> {
         "action": "start",
         "call_id": call_id,
         "recipient_public_key_hex": dial_peer,
-        "camera_enabled": true,
+        "camera_enabled": camera_allowed(),
     });
     json_error(&p2p_runtime::p2p_call_video(&cfg), "could not start video")?;
     Ok(call_id)

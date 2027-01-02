@@ -202,6 +202,7 @@ Linux debug data: `~/.local/share/com.ghalbol.debug/` (release: `~/.local/share/
 | Linux: click on a notice does not raise the window | `linux_notice.rs`; Makepad built without `patches/makepad/linux_raise_window.rs.patch` (`cargo ghalbol-dev` and the package scripts apply it) |
 | Windows: the app does not start, or asks for `libstdc++-6.dll` | Built without `windows_ensure_toolchain` (`scripts/windows-env.sh`), which puts the C++ library into the program. `wack-precheck.sh` finds it |
 | Windows: the app closes at the start on a virtual or remote computer | Makepad built without `patches/makepad/windows_start_without_graphics_card.rs.patch`: without a card with Direct3D 11 it draws with the processor |
+| Windows: notices although GhalBol is in front | Makepad built without `patches/makepad/windows_front_by_click.rs.patch`: a click into the window counted as leaving it |
 
 ## Doc index
 

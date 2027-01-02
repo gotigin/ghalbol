@@ -69,7 +69,7 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 |---|---|
 | Tap the small picture | It and the big one change places |
 | Drag the small picture | It follows the finger and settles in the nearest corner |
-| Tap the big picture | Buttons hide or come back; they also hide by themselves after 5 s in a connected video call |
+| Tap the big picture | Buttons hide or come back; they also hide by themselves after 5 s in a connected video call, unless a warning stands there, such as "The other person can't hear you". Without the permission for the camera a call starts with "Camera off", and the button asks for it |
 | Double tap the big picture | It fills the screen, or shows whole again. Each side keeps its own choice during the call. Every picture starts whole: nothing is cut unless the person asks for it |
 | Chevron, system back, or pull the big picture down | The call shrinks to a small window over the app, which stays in use |
 | Tap / drag the small window | Back to the call / move it to another corner |

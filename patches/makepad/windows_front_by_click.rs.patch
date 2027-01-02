@@ -1,0 +1,13 @@
+diff --git a/platform/src/os/windows/win32_window.rs b/platform/src/os/windows/win32_window.rs
+--- a/platform/src/os/windows/win32_window.rs
++++ b/platform/src/os/windows/win32_window.rs
+@@ -800,7 +800,8 @@
+         let window = &mut (*(user_data as *mut Win32Window));
+         match msg {
+             WM_ACTIVATE => {
+-                if wparam.0 & 0xffff == WA_ACTIVE as usize {
++                // A click brings the window to the front as well: WA_CLICKACTIVE, one more.
++                if wparam.0 & 0xffff >= WA_ACTIVE as usize {
+                     window.do_callback(Win32Event::WindowGotFocus(window.window_id));
+                 } else {
+                     if window.is_popup {

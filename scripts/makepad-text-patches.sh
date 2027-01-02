@@ -41,6 +41,8 @@ MAKEPAD_TEXT_PATCHES=(
   linux_raise_window
   # Not text: the app opens on a computer without a graphics card that fits (virtual, remote).
   windows_start_without_graphics_card
+  # Not text: a click that brings the window to the front counts as "in front", so no notices then.
+  windows_front_by_click
 )
 
 # has_all_lines <checkout> <patch>: every line the patch adds is in its file. True for a patch that
