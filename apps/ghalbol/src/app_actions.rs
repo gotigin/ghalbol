@@ -422,6 +422,16 @@ impl MatchEvent for App {
                 self.pane_note(cx, ids!(settings_note_lbl), &msg);
             }
         }
+        if let Some(on) = self.ui.check_box(cx, ids!(update_switch)).changed(actions) {
+            match host::set_updates_by_themselves(&self.namespace, on) {
+                Ok(()) => self.download_update_by_itself(),
+                Err(e) => {
+                    let msg = i18n::shown_error(&e);
+                    self.push_settings_pane(cx);
+                    self.pane_note(cx, ids!(settings_note_lbl), &msg);
+                }
+            }
+        }
         if let Some(hide) = self.ui.check_box(cx, ids!(contact_hide_address_switch)).changed(actions) {
             if let Err(e) =
                 host::set_contact_hide_address(&self.namespace, &self.open_peer, hide)

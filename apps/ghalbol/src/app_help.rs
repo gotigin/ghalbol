@@ -7,6 +7,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, MissingPermissions};
 use ghalbol_core::links::{self, Page};
 use ghalbol_core::problem_note;
+use ghalbol_core::self_update::{self, Stage};
 use ghalbol_core::update_check::{self, Newer};
 use crate::App;
 use crate::i18n;
@@ -60,21 +61,91 @@ impl App {
 
     /// The newer version: above the chats until the person puts it aside, and in Settings always.
     pub(crate) fn show_update(&self, cx: &mut Cx) {
-        let text = match &self.newer {
+        let there = match &self.newer {
             Some(Newer { version: Some(version), .. }) => {
                 i18n::trf("update_ready", &[("version", version)])
             }
             Some(_) => i18n::tr("update_there"),
             None => String::new(),
         };
-        self.ui.button(cx, ids!(update_button)).set_text(cx, &text);
-        self.ui.button(cx, ids!(settings_update_button)).set_text(cx, &text);
+        let (text, button) = match self.update_stage {
+            Stage::Downloading(Some(percent)) => (format!("{} {percent} %", i18n::tr("downloading")), None),
+            Stage::Downloading(None) => (i18n::tr("downloading"), None),
+            Stage::Ready if self.update_wanted => (i18n::tr("update_after_call"), None),
+            Stage::Restart => (i18n::tr("update_after_call"), None),
+            Stage::Ready => (there, Some("update_restart")),
+            Stage::Installing => (there, None),
+            Stage::Failed => (i18n::tr("update_failed"), Some("update_now")),
+            Stage::Offered => (there, Some("update_now")),
+        };
+        let button = button.map(i18n::tr);
+        self.ui.text_input(cx, ids!(update_lbl)).set_text(cx, &text);
+        self.ui.button(cx, ids!(update_button)).set_text(cx, button.as_deref().unwrap_or_default());
+        self.ui.widget(cx, ids!(update_button)).set_visible(cx, button.is_some());
+        let line = button.map_or(text.clone(), |button| format!("{text} — {button}"));
+        self.ui.button(cx, ids!(settings_update_button)).set_text(cx, &line);
         self.ui.widget(cx, ids!(settings_update_button)).set_visible(cx, self.newer.is_some());
         let offered = self
             .newer
             .as_ref()
             .is_some_and(|newer| !update_check::is_aside(&self.namespace, newer));
         self.ui.widget(cx, ids!(update_row)).set_visible(cx, offered);
+    }
+
+    /// Not for a version that the person put aside.
+    pub(crate) fn download_update_by_itself(&self) {
+        if let Some(newer) = &self.newer
+            && host::updates_by_themselves(&self.namespace)
+            && !update_check::is_aside(&self.namespace, newer)
+        {
+            self_update::download_by_itself(newer);
+        }
+    }
+
+    /// The button beside the newer version.
+    fn tap_update(&mut self, cx: &mut Cx) {
+        let Some(newer) = &self.newer else { return };
+        match self_update::stage() {
+            Stage::Offered if self_update::is_possible() => self_update::download(newer),
+            Stage::Offered | Stage::Failed => {
+                if let Err(e) = update_check::open_update() {
+                    host::log_warning("update", &e);
+                }
+            }
+            Stage::Ready => {
+                self.update_wanted = true;
+                self.show_update(cx);
+                self.go_on_with_update(cx);
+            }
+            Stage::Downloading(_) | Stage::Installing | Stage::Restart => {}
+        }
+    }
+
+    /// Shows the next step, and takes it when it ends the app: never during a call.
+    pub(crate) fn go_on_with_update(&mut self, cx: &mut Cx) {
+        #[cfg(not(target_os = "android"))]
+        self.look_for_update();
+        let stage = self_update::stage();
+        if self.update_stage != stage {
+            self.update_stage = stage;
+            self.show_update(cx);
+        }
+        let installs = self.update_wanted && stage == Stage::Ready;
+        let restarts = stage == Stage::Restart && !self.update_left;
+        if !(installs || restarts) || host::call_view().phase != host::CallPhase::None {
+            return;
+        }
+        self.save_drafts(cx);
+        if installs {
+            self.update_wanted = false;
+            self_update::install();
+            return;
+        }
+        self.update_left = true;
+        match self_update::restart() {
+            Ok(()) => cx.quit(),
+            Err(e) => host::log_warning("update", &e),
+        }
     }
 
     /// In Settings only while something is missing.
@@ -108,8 +179,8 @@ impl App {
         }
         let update = self.ui.button(cx, ids!(update_button)).clicked(actions)
             || self.ui.button(cx, ids!(settings_update_button)).clicked(actions);
-        if update && let Err(e) = update_check::open_update() {
-            host::log_warning("update", &e);
+        if update {
+            self.tap_update(cx);
         }
         if self.ui.button(cx, ids!(update_aside_button)).clicked(actions)
             && let Some(newer) = &self.newer

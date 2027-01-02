@@ -27,6 +27,7 @@ mod codec_mediacodec;
 #[cfg(target_vendor = "apple")]
 mod codec_videotoolbox;
 mod backlog;
+mod even;
 mod flow;
 mod h264_nal;
 mod jitter;
@@ -47,7 +48,7 @@ pub use capture::{desktop_capture_backend, spawn_gated_camera};
 pub(crate) use capture::spawn_camera_capture;
 #[cfg(test)]
 pub use codec::NullVideoCodec;
-pub use codec::{RawVideoFrame, VideoDecoder, VideoEncoder};
+pub use codec::{Captured, RawVideoFrame, VideoDecoder, VideoEncoder};
 #[cfg(target_os = "android")]
 use codec_mediacodec::{MediaCodecH264Decoder as HardwareDecoder, MediaCodecH264Encoder as HardwareEncoder};
 #[cfg(target_vendor = "apple")]
@@ -257,6 +258,16 @@ pub fn i420_downscale_max_edge(frame: &RawVideoFrame, max_edge: u32) -> RawVideo
         };
         let columns = spans(sw, dw);
         let mut sums = vec![0u32; sw];
+        if sw == 2 * dw && sh == 2 * dh {
+            // Half the size, the most common step: simple enough for the compiler to do many at once.
+            for (line, rows) in dst.chunks_exact_mut(dw).zip(src.chunks_exact(2 * sw)) {
+                let (top, bottom) = rows.split_at(sw);
+                for ((out, t), b) in line.iter_mut().zip(top.chunks_exact(2)).zip(bottom.chunks_exact(2)) {
+                    *out = ((u16::from(t[0]) + u16::from(t[1]) + u16::from(b[0]) + u16::from(b[1]) + 2) / 4) as u8;
+                }
+            }
+            return;
+        }
         for (line, (top, bottom)) in dst.chunks_exact_mut(dw).zip(spans(sh, dh)) {
             sums.fill(0);
             for row in src[top * sw..bottom * sw].chunks_exact(sw) {
@@ -367,8 +378,9 @@ pub struct VideoEngine {
     peer_behind_at: Option<std::time::Instant>,
     /// Newest acknowledgement seen. They travel separately, so an older one can come later.
     peer_ack_seq: Option<u64>,
-    /// How late the newest decoded frame was.
+    /// How late the newest decoded frame was, and when its turn is.
     rx_lag_ms: i64,
+    rx_turn: Option<std::time::Instant>,
     /// We need a keyframe, and when that was last said.
     rx_needs_keyframe: bool,
     rx_asked_keyframe: Option<std::time::Instant>,
@@ -413,6 +425,7 @@ impl VideoEngine {
             peer_behind_at: None,
             peer_ack_seq: None,
             rx_lag_ms: 0,
+            rx_turn: None,
             rx_needs_keyframe: false,
             rx_asked_keyframe: None,
             peer_needs_keyframe: false,
@@ -423,9 +436,9 @@ impl VideoEngine {
     }
 
     /// Capture time to pass with a frame to [`Self::seal_frame`].
-    pub fn capture_time(&self) -> u32 {
+    pub fn capture_time(&self, taken: std::time::Instant) -> u32 {
         self.playout
-            .capture_time(std::time::Instant::now())
+            .capture_time(taken)
             .wrapping_add(self.capture_offset)
     }
 
@@ -626,15 +639,22 @@ impl VideoEngine {
     /// Next coded picture whose turn has come, for the decoder. `None` when nothing is due, or
     /// a frame is missing, or a keyframe is needed first.
     pub fn next_due(&mut self) -> Option<EncodedVideoFrame> {
+        self.rx_turn = None;
         if let Some(seq) = self.jitter.next_ready() {
-            if !self.playout.is_due(seq, std::time::Instant::now()) {
+            if !self.playout.should_decode(seq, std::time::Instant::now()) {
                 return None;
             }
+            self.rx_turn = self.playout.turn(seq);
             let now = std::time::Instant::now();
             self.rx_lag_ms = self.playout.lag_ms(seq, now);
             self.playout.on_shown(seq);
         }
         self.jitter.pop()
+    }
+
+    /// When the picture from [`Self::next_due`] should be seen.
+    pub fn turn(&self) -> Option<std::time::Instant> {
+        self.rx_turn
     }
 
     /// A new decoder starts empty: go on from a keyframe.
@@ -654,7 +674,8 @@ impl VideoEngine {
     }
 
     /// Call once per render tick with whether the decoder has room for another frame. A decoder
-    /// that is full while the next frame is due is behind. Once that is visible lag, the backlog
+    /// that is full while the next frame is due is behind, unless the network has just delivered many
+    /// at once: a smaller picture would not help against that. Once that is visible lag, the backlog
     /// is dropped and the picture goes on from a keyframe: a call shows what happens now, not
     /// everything that happened.
     pub fn note_decoder(&mut self, has_room: bool) {
@@ -663,7 +684,7 @@ impl VideoEngine {
             .jitter
             .next_ready()
             .filter(|&seq| !has_room && self.playout.is_due(seq, now));
-        self.decoder_full.0 += u32::from(waiting.is_some());
+        self.decoder_full.0 += u32::from(waiting.is_some() && !self.playout.catches_up(now));
         self.decoder_full.1 += 1;
         if waiting.is_some_and(|seq| self.playout.lag_ms(seq, now) > MAX_LAG_MS) {
             self.jitter.skip_to_newest_keyframe();
@@ -754,7 +775,7 @@ mod tests {
 
         fn on_capture(&mut self, f: &RawVideoFrame, key: bool) -> Result<Vec<Vec<u8>>, String> {
             let mut wires = Vec::new();
-            for (captured, coded) in self.encoder.encode(f, key, self.engine.capture_time())? {
+            for (captured, coded) in self.encoder.encode(f, key, self.engine.capture_time(std::time::Instant::now()))? {
                 wires.extend(self.engine.seal_frame(&coded, captured)?);
             }
             Ok(wires)
@@ -773,7 +794,7 @@ mod tests {
         /// arrive unevenly, and one may wait a little.
         fn on_next_render(&mut self) -> Option<RawVideoFrame> {
             while let Some(seq) = self.engine.jitter.next_ready()
-                && !self.engine.playout.is_due(seq, std::time::Instant::now())
+                && !self.engine.playout.should_decode(seq, std::time::Instant::now())
             {
                 std::thread::sleep(std::time::Duration::from_millis(1));
             }

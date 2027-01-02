@@ -354,7 +354,7 @@ mod device {
                 .name("ghalbol-photo-frames".into())
                 .spawn(move || {
                     while let Some(frame) = frames.blocking_recv() {
-                        super::arrived(round, &planes(&frame), 0, 0, true);
+                        super::arrived(round, &planes(&frame.frame), 0, 0, true);
                     }
                 })
                 .map_err(|e| format!("camera thread: {e}"))?;

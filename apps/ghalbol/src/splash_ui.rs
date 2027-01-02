@@ -479,14 +479,11 @@ script_mod! {
                                         flow: Right
                                         spacing: 4
                                         align: Align{y: 0.5}
-                                        // Coloured, or it looks like one more field over the search.
-                                        update_button := HubDestBtn{
+                                        update_lbl := Selectable{
+                                            width: Fill
                                             text: ""
-                                            draw_bg.color: look.mine
-                                            draw_bg.color_hover: look.mine_hover
-                                            draw_bg.color_down: look.mine_down
-                                            draw_bg.color_focus: look.mine
                                         }
+                                        update_button := Go{ text: "" }
                                         update_aside_button := ClearBtn{}
                                     }
                                     // On one line in a low, wide window (`low_window.rs`).
@@ -1890,6 +1887,7 @@ script_mod! {
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
                                 call_voice_switch := Switch{ text: "" }
+                                update_switch := Switch{ text: "" visible: false }
                                 ringtone_button := HubDestBtn{ text: "" }
                                 message_sound_button := HubDestBtn{ text: "" }
                                 copies_button := HubDestBtn{ text: "Getting your account back" }
@@ -1960,6 +1958,33 @@ script_mod! {
                         align: Center
                         // Clamped to ≤360 in apply_shell_layout (same as identity_column)
                         // so Save backup / Invite QR / language sheets stay centered on desk.
+                        // In a low window the QR picture of an invitation stands here, beside the
+                        // page instead of on it (`fit_sheet`).
+                        invite_beside := SolidView{
+                            visible: false
+                            show_bg: true
+                            draw_bg.color: #FFFFFF
+                            width: Fit
+                            height: Fit
+                            padding: 18
+                            invite_qr_beside := Image{
+                                width: 280
+                                height: 280
+                            }
+                        }
+                        // The camera's picture of "Scan QR", for the same reason.
+                        scan_beside := SolidView{
+                            visible: false
+                            show_bg: true
+                            draw_bg.color: #0B1220
+                            width: Fit
+                            height: Fit
+                            padding: 12
+                            scan_preview_beside := Image{
+                                width: 320
+                                height: 240
+                            }
+                        }
                         sheet_column := View{
                             width: Fill
                             height: Fill
@@ -2295,7 +2320,7 @@ script_mod! {
                                         height: Fit
                                     }
                                 }
-                                SolidView{
+                                invite_card := SolidView{
                                     show_bg: true
                                     draw_bg.color: #FFFFFF
                                     width: Fill

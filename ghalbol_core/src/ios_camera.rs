@@ -19,7 +19,7 @@ use objc2_av_foundation::{
     AVCaptureSessionPreset1280x720, AVCaptureSessionPresetInputPriority, AVCaptureVideoDataOutput,
     AVCaptureVideoDataOutputSampleBufferDelegate, AVCaptureVideoOrientation, AVMediaTypeVideo,
 };
-use objc2_core_media::{CMSampleBuffer, CMTime, CMVideoFormatDescriptionGetDimensions};
+use objc2_core_media::{CMClock, CMSampleBuffer, CMTime, CMVideoFormatDescriptionGetDimensions};
 use objc2_core_video::{
     CVPixelBufferGetBaseAddressOfPlane, CVPixelBufferGetBytesPerRowOfPlane, CVPixelBufferGetHeight,
     CVPixelBufferGetHeightOfPlane, CVPixelBufferGetWidth, CVPixelBufferLockBaseAddress,
@@ -37,6 +37,8 @@ pub(crate) struct Picture<'a> {
     pub y_row: usize,
     pub color: &'a [u8],
     pub color_row: usize,
+    /// When it was taken.
+    pub at: Instant,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -87,6 +89,7 @@ define_class!(
                         y_row,
                         color,
                         color_row,
+                        at: taken_at(sample),
                     });
                 }
                 CVPixelBufferUnlockBaseAddress(&buffer, CVPixelBufferLockFlags::ReadOnly);
@@ -94,6 +97,21 @@ define_class!(
         }
     }
 );
+
+/// The camera's own time of the picture. iOS hands the pictures over at uneven distances.
+fn taken_at(sample: &CMSampleBuffer) -> Instant {
+    /// More than this is no delay but another clock.
+    const LATEST: f64 = 1.0;
+    let now = Instant::now();
+    // SAFETY: a whole sample, and the clock that every iPhone has.
+    let age = unsafe {
+        let taken = sample.presentation_time_stamp();
+        CMClock::host_time_clock().time().subtract(taken).seconds()
+    };
+    // A time that is none gives NaN, which is in no range.
+    let age = if (0.0..=LATEST).contains(&age) { Duration::from_secs_f64(age) } else { Duration::ZERO };
+    now.checked_sub(age).unwrap_or(now)
+}
 
 /// A running camera. Dropping it closes it, after the last picture has gone to the sink: not from
 /// inside the sink.
@@ -252,11 +270,11 @@ static BACK: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(
 static LAST_PICTURE: Mutex<Option<Instant>> = Mutex::new(None);
 const NO_PICTURE: Duration = Duration::from_secs(3);
 
-use crate::call_video::{RawVideoFrame, VideoControls};
+use crate::call_video::{Captured, RawVideoFrame, VideoControls};
 use tokio::sync::mpsc;
 
 /// Where the pictures of the call go, also after a change of cameras.
-static CALL_PICTURES: Mutex<Option<mpsc::Sender<RawVideoFrame>>> = Mutex::new(None);
+static CALL_PICTURES: Mutex<Option<mpsc::Sender<Captured>>> = Mutex::new(None);
 
 fn lock<T>(slot: &'static Mutex<T>) -> std::sync::MutexGuard<'static, T> {
     slot.lock().unwrap_or_else(|e| e.into_inner())
@@ -277,7 +295,8 @@ fn picture_of_call(picture: &Picture) {
     );
     *lock(&LAST_PICTURE) = Some(Instant::now());
     if let (Some(data), Some(to)) = (frame, &*lock(&CALL_PICTURES)) {
-        let _ = to.try_send(RawVideoFrame { width: picture.width as u32, height: picture.height as u32, data });
+        let frame = RawVideoFrame { width: picture.width as u32, height: picture.height as u32, data };
+        let _ = to.try_send(Captured { frame, at: picture.at });
     }
 }
 
@@ -289,7 +308,7 @@ fn open_for_call(live: &mut Option<Camera>) -> Result<(), String> {
     Ok(())
 }
 
-pub(crate) fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
+pub(crate) fn spawn(controls: VideoControls) -> Result<mpsc::Receiver<Captured>, String> {
     let (to, pictures) = mpsc::channel(4);
     *lock(&CALL_PICTURES) = Some(to.clone());
     open_for_call(&mut lock(&CALL)).inspect_err(|_| *lock(&CALL_PICTURES) = None)?;

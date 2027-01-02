@@ -548,25 +548,25 @@ struct UpdateSlot {
 static UPDATE: Mutex<UpdateSlot> =
     Mutex::new(UpdateSlot { busy: false, ask_again: None, result: None });
 
-/// Ask for a newer version, every four hours while the app is used; an hour after a
+/// Ask for a newer version, every hour while the app is used; ten minutes after a
 /// question without an answer.
 pub fn look_for_update() {
-    const FOUR_HOURS: Duration = Duration::from_secs(4 * 60 * 60);
     const HOUR: Duration = Duration::from_secs(60 * 60);
+    const TEN_MINUTES: Duration = Duration::from_secs(10 * 60);
     {
         let mut s = lock_slot(&UPDATE);
         // The time of day, because the other clock stands still while a phone sleeps. More than
-        // four hours to go: somebody set the clock back.
+        // an hour to go: somebody set the clock back.
         let now = SystemTime::now();
         let wait = s.ask_again.and_then(|at| at.duration_since(now).ok());
-        if s.busy || wait.is_some_and(|w| w > Duration::ZERO && w <= FOUR_HOURS) {
+        if s.busy || wait.is_some_and(|w| w > Duration::ZERO && w <= HOUR) {
             return;
         }
         s.busy = true;
     }
     let started = std::thread::Builder::new().name("ghalbol-update".into()).spawn(|| {
         let answer = newer_version(crate::app_help::VERSION);
-        let pause = if answer.is_ok() { FOUR_HOURS } else { HOUR };
+        let pause = if answer.is_ok() { HOUR } else { TEN_MINUTES };
         {
             let mut s = lock_slot(&UPDATE);
             s.busy = false;
@@ -581,6 +581,11 @@ pub fn look_for_update() {
     if started.is_err() {
         lock_slot(&UPDATE).busy = false;
     }
+}
+
+/// Show every step of getting the newer version at once.
+pub fn follow_update() {
+    ghalbol_core::self_update::when_changed(wake_ui);
 }
 
 pub fn take_update() -> Option<Option<Newer>> {

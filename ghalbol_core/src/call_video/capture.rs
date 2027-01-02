@@ -7,6 +7,8 @@ use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc;
 
+use super::Captured;
+#[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "windows"))]
 use super::RawVideoFrame;
 use super::session::VideoControls;
 
@@ -48,7 +50,7 @@ pub fn reset_desktop_capture_backend() {
 #[cfg(target_os = "android")]
 pub fn spawn_camera_capture(
     controls: VideoControls,
-) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
+) -> Result<mpsc::Receiver<Captured>, String> {
     super::android_video::spawn(controls)
 }
 
@@ -56,7 +58,7 @@ pub fn spawn_camera_capture(
 #[cfg(target_os = "ios")]
 pub fn spawn_camera_capture(
     controls: VideoControls,
-) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
+) -> Result<mpsc::Receiver<Captured>, String> {
     crate::ios_camera::spawn(controls.clone()).or_else(|e| {
         if cfg!(target_abi = "sim") && super::test_pattern::allowed(crate::endpoint_guard::current()) {
             super::test_pattern::spawn(controls)
@@ -69,7 +71,7 @@ pub fn spawn_camera_capture(
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 pub fn spawn_camera_capture(
     controls: VideoControls,
-) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
+) -> Result<mpsc::Receiver<Captured>, String> {
     reset_desktop_capture_backend();
     if let Some(rx) = nokhwa_capture::try_spawn(controls.clone()) {
         DESKTOP_CAPTURE_BACKEND.store(BACKEND_NOKHWA, Ordering::Relaxed);
@@ -101,7 +103,7 @@ pub fn spawn_camera_capture(
 )))]
 pub fn spawn_camera_capture(
     _controls: VideoControls,
-) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
+) -> Result<mpsc::Receiver<Captured>, String> {
     Err("camera capture not available on this platform".to_string())
 }
 
@@ -118,8 +120,8 @@ const RAN_WELL: Duration = Duration::from_secs(5);
 ///
 /// A receive-only session (an unanswered ring, or the peer's video in a voice call) must never
 /// open the camera. The receiver stays open across camera off/on and ends with the call.
-pub fn spawn_gated_camera(controls: VideoControls) -> mpsc::Receiver<RawVideoFrame> {
-    let (tx, rx) = mpsc::channel::<RawVideoFrame>(4);
+pub fn spawn_gated_camera(controls: VideoControls) -> mpsc::Receiver<Captured> {
+    let (tx, rx) = mpsc::channel::<Captured>(4);
     #[cfg(not(test))]
     tokio::spawn(run_camera_gate(controls, tx, spawn_camera_capture));
     // Tests never open a real camera.
@@ -128,9 +130,9 @@ pub fn spawn_gated_camera(controls: VideoControls) -> mpsc::Receiver<RawVideoFra
     rx
 }
 
-async fn run_camera_gate<F>(controls: VideoControls, tx: mpsc::Sender<RawVideoFrame>, mut open: F)
+async fn run_camera_gate<F>(controls: VideoControls, tx: mpsc::Sender<Captured>, mut open: F)
 where
-    F: FnMut(VideoControls) -> Result<mpsc::Receiver<RawVideoFrame>, String>,
+    F: FnMut(VideoControls) -> Result<mpsc::Receiver<Captured>, String>,
 {
     let poll = || tokio::time::sleep(Duration::from_millis(CAMERA_GATE_POLL_MS));
     let mut reopen = REOPEN_FIRST;
@@ -192,7 +194,7 @@ mod gate_tests {
     fn fake_camera(
         opened: Arc<AtomicUsize>,
         live: Arc<AtomicUsize>,
-    ) -> impl FnMut(VideoControls) -> Result<mpsc::Receiver<RawVideoFrame>, String> {
+    ) -> impl FnMut(VideoControls) -> Result<mpsc::Receiver<Captured>, String> {
         move |capture| {
             opened.fetch_add(1, Ordering::SeqCst);
             live.fetch_add(1, Ordering::SeqCst);
@@ -200,7 +202,7 @@ mod gate_tests {
             let (tx, rx) = mpsc::channel(4);
             tokio::spawn(async move {
                 while !capture.is_stopped() {
-                    let _ = tx.try_send(RawVideoFrame { width: 2, height: 2, data: vec![0; 6] });
+                    let _ = tx.try_send(RawVideoFrame { width: 2, height: 2, data: vec![0; 6] }.into());
                     tokio::time::sleep(Duration::from_millis(5)).await;
                 }
                 live.fetch_sub(1, Ordering::SeqCst);
@@ -256,7 +258,7 @@ mod gate_tests {
             let (tx, rx) = mpsc::channel(4);
             tokio::spawn(async move {
                 while !capture.is_stopped() {
-                    let _ = tx.try_send(RawVideoFrame { width: 2, height: 2, data: vec![0; 6] });
+                    let _ = tx.try_send(RawVideoFrame { width: 2, height: 2, data: vec![0; 6] }.into());
                     if opening == 1 {
                         return;
                     }
@@ -400,9 +402,9 @@ mod nokhwa_capture {
     }
 
     /// Probe-open the camera on a worker thread; returns `None` when nokhwa cannot access a device.
-    pub fn try_spawn(controls: VideoControls) -> Option<mpsc::Receiver<RawVideoFrame>> {
+    pub fn try_spawn(controls: VideoControls) -> Option<mpsc::Receiver<Captured>> {
         let (ready_tx, ready_rx) = std::sync::mpsc::channel::<Result<(), String>>();
-        let (tx, rx) = mpsc::channel::<RawVideoFrame>(4);
+        let (tx, rx) = mpsc::channel::<Captured>(4);
         std::thread::Builder::new()
             .name("ghalbol-camera".to_string())
             .spawn(move || {
@@ -434,6 +436,7 @@ mod nokhwa_capture {
                             break;
                         }
                     };
+                    let at = Instant::now();
                     let decoded = match frame.decode_image::<RgbFormat>() {
                         Ok(img) => img,
                         Err(e) => {
@@ -455,11 +458,8 @@ mod nokhwa_capture {
                         w as usize,
                         h as usize,
                     );
-                    let _ = tx.try_send(RawVideoFrame {
-                        width: w,
-                        height: h,
-                        data: i420,
-                    });
+                    let frame = RawVideoFrame { width: w, height: h, data: i420 };
+                    let _ = tx.try_send(Captured { frame, at });
                 }
                 let _ = camera.stop_stream();
                 crate::p2p::native_log::info(

@@ -3,8 +3,10 @@ use crate::nav_bar::NavBarWidgetRefExt;
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, FileStanding, RosterEntry};
+use ghalbol_core::self_update;
 use crate::app_call::AfterQuestion;
 use crate::app_chat_list::ListFilter;
+use crate::app_invite::shape_within;
 use crate::App;
 use crate::app_message::Fresh;
 use crate::chat_helpers::*;
@@ -797,6 +799,7 @@ impl App {
             self.ui.check_box(cx, id).set_text(&tx("hide_address"));
         }
         self.ui.check_box(cx, ids!(call_voice_switch)).set_text(&tx("call_voice"));
+        self.ui.check_box(cx, ids!(update_switch)).set_text(&tx("update_by_itself"));
         self.ui
             .text_input(cx, ids!(hide_address_warning_lbl))
             .set_text(cx, &tx("hide_address_warning"));
@@ -1402,6 +1405,10 @@ impl App {
         self.ui
             .check_box(cx, ids!(call_voice_switch))
             .set_active(cx, host::call_voice(&session.app_namespace), Animate::No);
+        self.ui.widget(cx, ids!(update_switch)).set_visible(cx, self_update::has_switch());
+        self.ui
+            .check_box(cx, ids!(update_switch))
+            .set_active(cx, host::updates_by_themselves(&session.app_namespace), Animate::No);
         self.ui
             .widget(cx, ids!(biometric_enable_button))
             .set_visible(cx, !bio_on && bio_can);
@@ -1600,7 +1607,9 @@ impl App {
         if let Some(newer) = crate::bg_jobs::take_update() {
             self.newer = newer;
             self.show_update(cx);
+            self.download_update_by_itself();
         }
+        self.go_on_with_update(cx);
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));
         }
@@ -1723,17 +1732,21 @@ impl App {
         // Linux builds a mip chain per frame and skips redraw outside draw events —
         // that is why the camera log showed ~30fps while the UI looked frozen.
         let texture = rgba_to_bgra_texture(cx, w, h, &rgba);
-        let image = self.ui.image(cx, ids!(scan_preview));
-        image.set_texture(cx, Some(texture));
-        // The shape of the camera's picture, upright on a phone, within the width of the page.
-        let page = self.ui.widget(cx, ids!(scan_frame)).area().rect(cx).size.x - 24.0;
-        let room = dvec2(if page > 0.0 { page.min(320.0) } else { 240.0 }, 320.0);
-        let scale = (room.x / f64::from(w)).min(room.y / f64::from(h));
-        let (width, height) = (f64::from(w) * scale, f64::from(h) * scale);
-        let mut preview = self.ui.widget(cx, ids!(scan_preview));
+        // Beside the page in a low window (`fit_sheet`), else within the width of the page.
+        let (id, room) = match self.scan_room_beside(cx) {
+            Some(room) => (ids!(scan_preview_beside), room),
+            None => {
+                let page = self.ui.widget(cx, ids!(scan_frame)).area().rect(cx).size.x - 24.0;
+                (ids!(scan_preview), dvec2(if page > 0.0 { page.min(320.0) } else { 240.0 }, 320.0))
+            }
+        };
+        self.ui.image(cx, id).set_texture(cx, Some(texture));
+        // The shape of the camera's picture, upright on a phone.
+        let DVec2 { x: width, y: height } = shape_within(room, dvec2(f64::from(w), f64::from(h)));
+        let mut preview = self.ui.widget(cx, id);
         script_apply_eval!(cx, preview, { width: #(width) height: #(height) });
         // set_texture only auto-redraws inside a draw event; Signal polls need this.
-        self.ui.widget(cx, ids!(scan_preview)).redraw(cx);
+        self.ui.widget(cx, id).redraw(cx);
     }
 
     /// The chat whose notice was tapped, whatever stands on the screen now.

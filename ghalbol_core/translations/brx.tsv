@@ -482,6 +482,11 @@ first_start_note	एपखौ थियारि खालामगासिन�
 # ——— A newer version of the Linux package ———
 update_ready	गोदान भार्सन थियारि जाबाय: {version}
 update_there	गोदान भार्सन थियारि जाबाय
+update_now	आपडेट खालाम
+update_restart	फिन जागाय
+update_after_call	कलनि उनाव आपडेटखौ इनस्टल खालामनाय जागोन।
+update_failed	आपडेट जायाखिसै।
+update_by_itself	गोदान भार्सनखौ गावनो गाव डाउनल'ड खालाम
 
 # ——— Call without a microphone ———
 call_not_heard	गुबुन सुबुंआ नोंथांखौ खोनानो हाया। माइक्रफननि गनायथि होनो थाखाय नारसिन।

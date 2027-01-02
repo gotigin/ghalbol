@@ -482,6 +482,11 @@ first_start_note	Porogaramu iri gutegurwa. Ibi bikenerwa gusa nyuma yo kuyishyir
 # ——— A newer version of the Linux package ———
 update_ready	Verisiyo nshya iriteguye: {version}
 update_there	Verisiyo nshya iriteguye
+update_now	Vugurura
+update_restart	Ongera utangize
+update_after_call	Ivugurura rizashyirwamo nyuma yo guhamagara.
+update_failed	Ivugurura ntiryakunze.
+update_by_itself	Kurura verisiyo nshya mu buryo bwikora
 
 # ——— Call without a microphone ———
 call_not_heard	Undi muntu ntakumva. Kanda kugira ngo wemere mikoro.

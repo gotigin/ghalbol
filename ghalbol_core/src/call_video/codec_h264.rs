@@ -116,7 +116,9 @@ impl H264Encoder {
         let config = EncoderConfig::new()
             .bitrate(BitRate::from_bps(bps.max(100_000)))
             .max_frame_rate(FrameRate::from_hz(fps.max(1) as f32))
-            .intra_frame_period(IntraFramePeriod::from_num_frames(INTRA_PERIOD_FRAMES));
+            .intra_frame_period(IntraFramePeriod::from_num_frames(INTRA_PERIOD_FRAMES))
+            // It leaves parts of a quiet picture as they are, and those stay blurred.
+            .background_detection(false);
         let enc = Encoder::with_api_config(OpenH264API::from_source(), config)
             .map_err(|e| format!("openh264 encoder init: {e}"))?;
         Ok(Self { enc })

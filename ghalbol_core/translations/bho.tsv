@@ -460,6 +460,11 @@ first_start_note	ऐप तैयार हो रहल बा। ई खाल
 # ——— A newer version of the Linux package ———
 update_ready	नया संस्करण तैयार बा: {version}
 update_there	नया संस्करण तैयार बा
+update_now	अपडेट करीं
+update_restart	फेर से चालू करीं
+update_after_call	कॉल के बाद अपडेट लाग जाई।
+update_failed	अपडेट ना हो पावल।
+update_by_itself	नया संस्करण अपने आप डाउनलोड करीं
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर आदमी रउआ के नइखे सुन पावत। माइक के अनुमति देवे खातिर दबाईं।

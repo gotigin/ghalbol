@@ -460,6 +460,11 @@ first_start_note	এপটো সাজু কৰা হৈছে। ইনষ�
 # ——— A newer version of the Linux package ———
 update_ready	নতুন সংস্কৰণ সাজু: {version}
 update_there	নতুন সংস্কৰণ সাজু
+update_now	আপডেট কৰক
+update_restart	পুনৰ আৰম্ভ কৰক
+update_after_call	কলৰ পিছত আপডেট ইনষ্টল হ'ব।
+update_failed	আপডেট সফল নহ'ল।
+update_by_itself	নতুন সংস্কৰণ নিজে নিজে ডাউনলোড কৰক
 
 # ——— Call without a microphone ———
 call_not_heard	আনজন ব্যক্তিয়ে আপোনাক শুনা নাই। মাইক্ৰ'ফোনৰ অনুমতি দিবলৈ টিপক।

@@ -31,6 +31,9 @@ fn contact_words(name: &str, link: &str) -> String {
     }
 }
 
+/// The page where the camera reads somebody's picture.
+const SCAN_PAGE: &str = "scan";
+
 /// Pixels on the page itself.
 const ON_PAGE: u32 = 280;
 /// A picture for others gets smaller on the way through other apps, or is printed.
@@ -87,7 +90,9 @@ impl App {
 
     fn show_picture_of(&mut self, cx: &mut Cx, link: &str) {
         if let Some(png) = qr_png(link, ON_PAGE) {
-            let _ = self.ui.image(cx, ids!(invite_qr)).load_png_from_data(cx, &png);
+            for picture in [ids!(invite_qr), ids!(invite_qr_beside)] {
+                let _ = self.ui.image(cx, picture).load_png_from_data(cx, &png);
+            }
         }
     }
 
@@ -120,6 +125,61 @@ impl App {
         self.paste = link.clone();
         self.ui.text_input(cx, ids!(paste_input)).set_text(cx, &link);
         self.show_picture_of(cx, &link);
+    }
+
+    /// The width of the page, and where the picture stands. In a low window it is beside the page,
+    /// as high as the window allows; on the page there would be room for a strip of it.
+    /// The same for the camera's picture of "Scan QR".
+    pub(crate) fn fit_sheet(&mut self, cx: &mut Cx) {
+        let window_w = self.sheet_window_w();
+        let DVec2 { x: wide, y: high } = self.sheet_room(cx);
+        let side = if is_page(&self.page) && self.low_window() { side_beside_page(wide, high) } else { None };
+        let scan = self.scan_room_beside(cx);
+        self.ui.widget(cx, ids!(scan_beside)).set_visible(cx, scan.is_some());
+        self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, self.page == SCAN_PAGE && scan.is_none());
+        // What stands beside the page, with its edge.
+        let beside = side.map(|side| side + 2.0 * WHITE).or(scan.map(|room| room.x + 2.0 * SCAN_EDGE));
+        self.ui.widget(cx, ids!(invite_beside)).set_visible(cx, side.is_some());
+        self.ui.widget(cx, ids!(invite_card)).set_visible(cx, side.is_none());
+        if let Some(mut sheet) = self.ui.view(cx, ids!(sheet_view)).borrow_mut() {
+            sheet.layout.flow = if beside.is_some() { Flow::right() } else { Flow::Down };
+            sheet.layout.spacing = if beside.is_some() { SHEET_SIDE } else { 0.0 };
+        }
+        let form = crate::app_shell::form_width(window_w);
+        let form = beside.map_or(form, |beside| form.min(wide - beside - SHEET_SIDE));
+        self.ui.view(cx, ids!(sheet_column)).set_walk(cx, Walk::new(Size::Fixed(form), Size::fill()));
+        if let Some(side) = side
+            && let Some(mut picture) = self.ui.image(cx, ids!(invite_qr_beside)).borrow_mut()
+        {
+            picture.walk.width = Size::Fixed(side);
+            picture.walk.height = Size::Fixed(side);
+        }
+        // Until the camera's next picture brings its own shape.
+        if let Some(room) = scan
+            && let Some(mut picture) = self.ui.image(cx, ids!(scan_preview_beside)).borrow_mut()
+        {
+            let size = shape_within(room, dvec2(320.0, 240.0));
+            picture.walk.width = Size::Fixed(size.x);
+            picture.walk.height = Size::Fixed(size.y);
+        }
+    }
+
+    fn sheet_window_w(&self) -> f64 {
+        if self.window_w >= 1.0 { self.window_w } else { 1180.0 }
+    }
+
+    /// What a sheet has of the window, for itself and what stands beside it.
+    fn sheet_room(&self, cx: &Cx) -> DVec2 {
+        let edges = cx.display_context.safe_area_insets;
+        dvec2(
+            self.sheet_window_w() - edges.left - edges.right - 2.0 * SHEET_SIDE,
+            self.window_height - edges.top - edges.bottom.max(self.keyboard_height) - SHEET_ENDS,
+        )
+    }
+
+    /// The room for the camera's picture beside the page, in a low window.
+    pub(crate) fn scan_room_beside(&self, cx: &Cx) -> Option<DVec2> {
+        (self.page == SCAN_PAGE && self.low_window()).then(|| camera_beside_page(self.sheet_room(cx))).flatten()
     }
 
     /// The size that the picture should have and has not: nobody can scan one that is higher than
@@ -309,12 +369,41 @@ impl App {
     }
 }
 
-/// The width of the picture on a page this high, with the white around it.
+/// White on each side of the picture, and what a sheet keeps free beside, above and below itself, as
+/// in `splash_ui.rs`.
+const WHITE: f64 = 18.0;
+const SHEET_SIDE: f64 = 24.0;
+const SHEET_ENDS: f64 = 20.0 + 16.0;
+/// The dark edge around the camera's picture.
+const SCAN_EDGE: f64 = 12.0;
+/// A page beside a picture is at least this wide.
+const PAGE_LEAST: f64 = 240.0;
+/// Smaller than this, a camera no longer reads the picture.
+const SMALLEST: f64 = 120.0;
+
+/// The width of the picture beside the page, in a window with this much room. None where the page
+/// or the picture would get too small.
+fn side_beside_page(wide: f64, high: f64) -> Option<f64> {
+    let side = (high - 2.0 * WHITE).min(wide - PAGE_LEAST - SHEET_SIDE - 2.0 * WHITE);
+    (side >= SMALLEST).then(|| side.min(f64::from(ON_PAGE)).floor())
+}
+
+/// The room for the camera's picture beside the page, whichever shape it has. None as above.
+fn camera_beside_page(sheet: DVec2) -> Option<DVec2> {
+    let high = (sheet.y - 2.0 * SCAN_EDGE).min(320.0);
+    let wide = (sheet.x - PAGE_LEAST - SHEET_SIDE - 2.0 * SCAN_EDGE).min(high * 4.0 / 3.0);
+    (high.min(wide) >= SMALLEST).then(|| dvec2(wide.floor(), high.floor()))
+}
+
+/// The largest size of this shape that fits the room.
+pub(crate) fn shape_within(room: DVec2, shape: DVec2) -> DVec2 {
+    shape * (room.x / shape.x).min(room.y / shape.y)
+}
+
+/// The width of the picture on a page this high, with the white around it. Below the smallest, the
+/// page scrolls.
 fn side_on_page(page: f64) -> f64 {
-    const WHITE_AROUND: f64 = 36.0;
-    // Smaller than this, a camera no longer reads it; then the page scrolls.
-    const SMALLEST: f64 = 120.0;
-    (page - WHITE_AROUND).clamp(SMALLEST, f64::from(ON_PAGE)).floor()
+    (page - 2.0 * WHITE).clamp(SMALLEST, f64::from(ON_PAGE)).floor()
 }
 
 const NO_PICTURE: &str = "The picture could not be made.";
@@ -326,7 +415,8 @@ fn qr_for_others(link: &str) -> Result<::image::GrayImage, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{contact_words, side_on_page};
+    use super::{camera_beside_page, contact_words, shape_within, side_beside_page, side_on_page};
+    use makepad_widgets::dvec2;
     use ghalbol_core::host;
 
     #[test]
@@ -344,5 +434,27 @@ mod tests {
         assert_eq!(side_on_page(700.0), 280.0);
         assert_eq!(side_on_page(190.5), 154.0);
         assert_eq!(side_on_page(40.0), 120.0);
+    }
+
+    #[test]
+    fn the_whole_camera_picture_fits_beside_the_page() {
+        for sheet in [dvec2(803.0, 301.0), dvec2(592.0, 276.0)] {
+            let room = camera_beside_page(sheet).unwrap();
+            for shape in [dvec2(480.0, 640.0), dvec2(640.0, 480.0), dvec2(1280.0, 720.0)] {
+                let size = shape_within(room, shape);
+                assert!(size.y + 24.0 <= sheet.y && size.x + 24.0 + 24.0 + 240.0 <= sheet.x, "{shape:?}");
+                assert!((size.x / size.y - shape.x / shape.y).abs() < 0.001, "never stretched");
+            }
+        }
+        assert!(camera_beside_page(dvec2(345.0, 500.0)).is_none(), "a narrow, low window");
+    }
+
+    #[test]
+    fn a_phone_held_sideways_shows_a_large_picture_beside_the_page() {
+        assert_eq!(side_beside_page(800.0, 301.0), Some(265.0));
+        assert_eq!(side_beside_page(592.0, 276.0), Some(240.0));
+        assert_eq!(side_beside_page(800.0, 500.0), Some(280.0), "never larger than usual");
+        assert_eq!(side_beside_page(800.0, 100.0), None, "above the keyboard");
+        assert_eq!(side_beside_page(345.0, 500.0), None, "a narrow, low window");
     }
 }
