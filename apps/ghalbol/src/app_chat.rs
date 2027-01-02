@@ -1692,6 +1692,8 @@ impl App {
             if result.is_ok() && self.page == "password" {
                 host::password_change_told(&self.namespace);
                 self.keep_new_password_for_offer();
+                // Done: a second tap would say that the old password is wrong.
+                self.empty_sheet_fields(cx);
             }
             // The switch in Settings, and "Forgot password?" here: a new password ended the fingerprint.
             self.push_settings_pane(cx);

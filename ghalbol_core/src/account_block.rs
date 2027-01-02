@@ -206,7 +206,21 @@ pub(crate) fn learned_meanwhile(raw: &Value) {
 pub(crate) fn note(ns: &str, statement: Statement) -> Result<(), String> {
     let me = crate::session_runtime::unlocked_identity_clone()?.identity_wire();
     let me = normalize_contact_identity_wire(&me)?;
-    if me == statement.identity_wire { keep_own(ns, statement, true, false) } else { note_person(ns, &me, statement) }
+    if me != statement.identity_wire {
+        return note_person(ns, &me, statement);
+    }
+    let first = own(ns).is_none();
+    keep_own(ns, statement, true, false)?;
+    if first {
+        // A call that runs directly between two devices. Not here: ending it waits for other threads.
+        let _ = std::thread::Builder::new().name("account_block".into()).spawn(crate::host::end_call);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+pub(crate) fn block_own_in_test(ns: &str, ident: &DecryptedIdentity) {
+    keep_own(ns, Statement::sign(ident, now_ms()).unwrap(), true, true).unwrap();
 }
 
 fn note_person(ns: &str, me: &str, statement: Statement) -> Result<(), String> {
