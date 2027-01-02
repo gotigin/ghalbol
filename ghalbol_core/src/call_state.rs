@@ -282,7 +282,7 @@ pub fn phase_for_peer(peer_pk_hex: &str) -> CallPhase {
     snapshot_for_peer(peer_pk_hex).phase
 }
 
-#[cfg(test)]
+#[cfg(any(target_os = "ios", test))]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CallSnapshot {
     pub phase: CallPhase,
@@ -290,7 +290,7 @@ pub struct CallSnapshot {
     pub video_enabled: bool,
 }
 
-#[cfg(test)]
+#[cfg(any(target_os = "ios", test))]
 pub fn snapshot_for_peer(peer_pk_hex: &str) -> CallSnapshot {
     let key = peer_pk_hex.trim().to_ascii_lowercase();
     store()

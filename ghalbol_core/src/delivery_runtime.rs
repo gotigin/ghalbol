@@ -414,9 +414,7 @@ fn delivery_worker_loop(ws_url: String) {
                     let mut receipt_tries = MISSED_RECEIPT_TRIES;
                     let mut session_drop_err: Option<String> = None;
                     let mut told = crate::wake::Told::default();
-                    if let Some(key) = &session.wake_key {
-                        crate::wake::ask_for_address(key);
-                    }
+                    crate::wake::ask_for_address(&session.wakes_by);
                     loop {
                         if stop.load(Ordering::SeqCst) {
                             break;
@@ -442,10 +440,14 @@ fn delivery_worker_loop(ws_url: String) {
                             set_mirror_error(&e);
                             break;
                         }
+                        let refused = (cfg!(target_os = "ios") && session.wakes_by.apple)
+                            .then(|| active_app_namespace().and_then(|ns| told.refused(&ns)))
+                            .flatten();
+                        let wakes = session.wakes_by.any();
                         // Also with an open question: a call cannot wait for its answer.
-                        while session.wake_key.is_some()
-                            && let Some(frame) = told.next()
-                        {
+                        for frame in refused.into_iter().chain(std::iter::from_fn(|| {
+                            wakes.then(|| told.next()).flatten()
+                        })) {
                             if let Err(e) = session.tell(&frame).await {
                                 native_log::warn("delivery", format!("wake-up signal: {e}"));
                                 break;

@@ -1,9 +1,11 @@
 //! An empty signal through the push service of a phone's system, for an app that the phone paused.
 //!
 //! The connection of such an app looks alive, but nobody reads it. What the push service learns is
-//! that a device got a signal, and when: no contents, no sender, no kind. The message or the call
+//! that a device got a signal, and when: no contents, no sender, and only Apple the kind. The message or the call
 //! itself goes the usual way as soon as the app runs again. See `docs/GHALBOL_DELIVERY.md`.
 
+use crate::apple::{APPLE, Apple};
+use crate::config::DeliveryConfig;
 use crate::error::{DeliveryError, Result};
 use crate::store::MailboxStore;
 use base64::Engine;
@@ -25,21 +27,36 @@ const MESSAGE_GAP: Duration = Duration::from_secs(15);
 /// Between two signals for calls: a caller may ask for several connections for the same call.
 const CALL_GAP: Duration = Duration::from_secs(4);
 /// How long the push service keeps a signal for a device that is off. A call is over by then.
-const MESSAGE_TTL_SECS: u64 = 24 * 3600;
-const CALL_TTL_SECS: u64 = 30;
+pub(crate) const MESSAGE_TTL_SECS: u64 = 24 * 3600;
+pub(crate) const CALL_TTL_SECS: u64 = 30;
 /// The push service allows a day at most.
 const PASS_LASTS: Duration = Duration::from_secs(12 * 3600);
-const TRIES: u32 = 3;
+pub(crate) const TRIES: u32 = 3;
 const MAX_ADDRESS_BYTES: usize = 512;
 
+/// What a signal is for. Only Apple is told: an iPhone must show a call page or a notice at once.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum What {
+    Message,
+    /// Something waits that is no new message, such as an edit: nothing to show.
+    Quiet,
+    Call,
+}
+
 pub(crate) struct Wake {
+    web: Option<WebPush>,
+    apple: Option<Apple>,
+    due: Mutex<HashMap<String, Due>>,
+}
+
+/// The push service of Android phones.
+struct WebPush {
     key: SigningKey,
     /// What the app hands to the push service: only the owner of this key may use its address.
-    pub public_key: String,
+    public_key: String,
     url: reqwest::Url,
     http: reqwest::Client,
     pass: Mutex<Option<(String, Instant)>>,
-    due: Mutex<HashMap<String, Due>>,
 }
 
 /// The signals of one identity.
@@ -47,32 +64,42 @@ pub(crate) struct Wake {
 struct Due {
     /// A look at the mailbox is on its way.
     looking: bool,
+    /// A new message is among what waits.
+    to_show: bool,
     message: Option<Instant>,
     call: Option<Instant>,
+    call_apple: Option<Instant>,
 }
 
 impl Wake {
-    /// `url`: where the address of a device is appended, `https://fcm.googleapis.com/fcm/send/`.
-    pub fn new(url: &str, data_dir: &Path) -> Result<Self> {
-        let url = push_url(url)?;
-        let key = read_or_make_key(&data_dir.join(KEY_FILE))?;
-        let http = reqwest::Client::builder()
-            .timeout(Duration::from_secs(10))
-            .redirect(reqwest::redirect::Policy::none())
-            .build()
-            .map_err(|e| DeliveryError::Internal(format!("wake-up signal: {e}")))?;
-        let public_key = URL_SAFE_NO_PAD.encode(key.verifying_key().to_encoded_point(false));
-        Ok(Self { key, public_key, url, http, pass: Mutex::default(), due: Mutex::default() })
+    /// `None` when no push service is set.
+    pub fn from_config(config: &DeliveryConfig) -> Result<Option<Self>> {
+        let web = config.wake_url.as_deref().map(|url| WebPush::new(url, &config.data_dir)).transpose()?;
+        let apple = config.wake_apple.as_ref().map(Apple::new).transpose()?;
+        let any = web.is_some() || apple.is_some();
+        Ok(any.then(|| Self { web, apple, due: Mutex::default() }))
     }
 
-    /// A message was stored for `recipient`. If nobody has taken it soon, wake the app.
-    pub fn message_waits(self: &Arc<Self>, store: &Arc<MailboxStore>, recipient: &str, since_ms: i64) {
-        if !matches!(store.wake_addresses(recipient), Ok(a) if !a.is_empty()) {
+    /// The key an Android phone needs to get an address.
+    pub fn web_key(&self) -> Option<&str> {
+        self.web.as_ref().map(|web| web.public_key.as_str())
+    }
+
+    pub fn wakes_apple(&self) -> bool {
+        self.apple.is_some()
+    }
+
+    /// A message of `sender` was stored for `recipient`. If nobody has taken it soon, wake the app.
+    pub fn message_waits(
+        self: &Arc<Self>, store: &Arc<MailboxStore>, sender: &str, recipient: &str, since_ms: i64, quiet: bool,
+    ) {
+        if !may_wake(store, sender, recipient) {
             return;
         }
         let wait = {
             let mut due = self.due();
             let mine = due.entry(recipient.to_string()).or_default();
+            mine.to_show |= !quiet;
             if std::mem::replace(&mut mine.looking, true) {
                 return;
             }
@@ -83,51 +110,71 @@ impl Wake {
         tokio::spawn(async move {
             tokio::time::sleep(wait).await;
             // From here on a new message starts a look of its own.
-            wake.due().entry(recipient.clone()).or_default().looking = false;
+            let to_show = {
+                let mut due = wake.due();
+                let mine = due.entry(recipient.clone()).or_default();
+                mine.looking = false;
+                std::mem::take(&mut mine.to_show)
+            };
             match store.waits_since(&recipient, since_ms) {
                 Ok(true) => {}
                 Ok(false) => return,
                 Err(e) => return tracing::warn!(error = %e, "wake-up signal: mailbox not read"),
             }
             wake.due().entry(recipient.clone()).or_default().message = Some(Instant::now());
-            // The topic makes a later signal replace one that a switched-off device has not got yet.
-            wake.signal(&store, &recipient, MESSAGE_TTL_SECS, Some("m")).await;
+            wake.signal(&store, &recipient, if to_show { What::Message } else { What::Quiet }).await;
         });
     }
 
-    /// Somebody calls `callee`. There is no time to find out first whether the app runs.
-    pub fn call(self: &Arc<Self>, store: &Arc<MailboxStore>, callee: &str) {
-        if !matches!(store.wake_addresses(callee), Ok(a) if !a.is_empty()) {
+    /// `caller` calls `callee`. There is no time to find out first whether the app runs.
+    pub fn call(self: &Arc<Self>, store: &Arc<MailboxStore>, caller: &str, callee: &str) {
+        if !may_wake(store, caller, callee) {
             return;
         }
-        {
-            let mut due = self.due();
-            let mine = due.entry(callee.to_string()).or_default();
-            if mine.call.is_some_and(|at| at.elapsed() < CALL_GAP) {
-                return;
-            }
-            mine.call = Some(Instant::now());
+        let Ok(addresses) = store.wake_addresses(callee) else { return };
+        let (apple, web): (Vec<_>, Vec<_>) = addresses.into_iter().partition(|a| a.starts_with(APPLE));
+        if !apple.is_empty() && is_due(&mut self.due().entry(callee.to_string()).or_default().call_apple) {
+            self.signal_call(store, apple);
         }
-        let (wake, store, callee) = (Arc::clone(self), Arc::clone(store), callee.to_string());
-        tokio::spawn(async move { wake.signal(&store, &callee, CALL_TTL_SECS, None).await });
+        if !web.is_empty() && is_due(&mut self.due().entry(callee.to_string()).or_default().call) {
+            self.signal_call(store, web);
+        }
+    }
+
+    fn signal_call(self: &Arc<Self>, store: &Arc<MailboxStore>, addresses: Vec<String>) {
+        let (wake, store) = (Arc::clone(self), Arc::clone(store));
+        tokio::spawn(async move { wake.signal_to(&store, addresses, What::Call).await });
     }
 
     fn due(&self) -> std::sync::MutexGuard<'_, HashMap<String, Due>> {
         let mut due = self.due.lock().unwrap_or_else(|e| e.into_inner());
         if due.len() > 1024 {
             let old = |at: Option<Instant>| at.is_none_or(|at| at.elapsed() > MESSAGE_GAP);
-            due.retain(|_, d| d.looking || !old(d.message) || !old(d.call));
+            due.retain(|_, d| d.looking || !old(d.message) || !old(d.call) || !old(d.call_apple));
         }
         due
     }
 
-    async fn signal(&self, store: &MailboxStore, identity: &str, ttl_secs: u64, topic: Option<&str>) {
+    async fn signal(&self, store: &MailboxStore, identity: &str, what: What) {
         let addresses = match store.wake_addresses(identity) {
             Ok(addresses) => addresses,
             Err(e) => return tracing::warn!(error = %e, "wake-up signal: addresses not read"),
         };
+        self.signal_to(store, addresses, what).await;
+    }
+
+    async fn signal_to(&self, store: &MailboxStore, addresses: Vec<String>, what: What) {
         for address in addresses {
-            match self.send(&address, ttl_secs, topic).await {
+            let answer = match (address.strip_prefix(APPLE), &self.apple, &self.web) {
+                (Some(address), Some(apple), _) => match apple.send(address, what).await {
+                    Some(answer) => answer,
+                    None => continue,
+                },
+                (None, _, Some(web)) => web.send(&address, what).await,
+                // That push service was switched off.
+                _ => continue,
+            };
+            match answer {
                 Ok(StatusCode::NOT_FOUND | StatusCode::GONE) => {
                     if let Err(e) = store.forget_wake_address(&address) {
                         tracing::warn!(error = %e, "wake-up signal: old address stays");
@@ -140,8 +187,46 @@ impl Wake {
             }
         }
     }
+}
 
-    async fn send(&self, address: &str, ttl_secs: u64, topic: Option<&str>) -> reqwest::Result<StatusCode> {
+/// Whether the last signal for a call is long enough ago. This one counts then.
+fn is_due(last: &mut Option<Instant>) -> bool {
+    let due = last.is_none_or(|at| at.elapsed() >= CALL_GAP);
+    if due {
+        *last = Some(Instant::now());
+    }
+    due
+}
+
+/// There is a device to wake, and its owner wants signals from `from`.
+fn may_wake(store: &MailboxStore, from: &str, to: &str) -> bool {
+    matches!(store.wake_addresses(to), Ok(a) if !a.is_empty())
+        && !store.wakes_not_for(to, from).unwrap_or_else(|e| {
+            tracing::warn!(error = %e, "wake-up signal: refused senders not read");
+            false
+        })
+}
+
+impl WebPush {
+    /// `url`: where the address of a device is appended, `https://fcm.googleapis.com/fcm/send/`.
+    fn new(url: &str, data_dir: &Path) -> Result<Self> {
+        let url = push_url(url)?;
+        let key = read_or_make_key(&data_dir.join(KEY_FILE))?;
+        let http = reqwest::Client::builder()
+            .timeout(Duration::from_secs(10))
+            .redirect(reqwest::redirect::Policy::none())
+            .build()
+            .map_err(|e| DeliveryError::Internal(format!("wake-up signal: {e}")))?;
+        let public_key = URL_SAFE_NO_PAD.encode(key.verifying_key().to_encoded_point(false));
+        Ok(Self { key, public_key, url, http, pass: Mutex::default() })
+    }
+
+    async fn send(&self, address: &str, what: What) -> reqwest::Result<StatusCode> {
+        // The topic makes a later signal replace one that a switched-off device has not got yet.
+        let (ttl_secs, topic) = match what {
+            What::Call => (CALL_TTL_SECS, None),
+            What::Message | What::Quiet => (MESSAGE_TTL_SECS, Some("m")),
+        };
         let mut url = self.url.clone();
         url.set_path(&format!("{}{address}", self.url.path()));
         let mut tries = 0;
@@ -201,8 +286,8 @@ pub(crate) fn check_address(address: &str) -> Result<&str> {
     Ok(address)
 }
 
-fn push_url(url: &str) -> Result<reqwest::Url> {
-    let bad = |why: &str| DeliveryError::Internal(format!("GHALBOL_DELIVERY_WAKE_URL: {why}"));
+pub(crate) fn push_url(url: &str) -> Result<reqwest::Url> {
+    let bad = |why: &str| DeliveryError::Internal(format!("address of the push service: {why}"));
     let url = reqwest::Url::parse(url).map_err(|e| bad(&e.to_string()))?;
     let here = matches!(url.host_str(), Some("127.0.0.1" | "localhost"));
     if url.scheme() != "https" && !(url.scheme() == "http" && here) {
@@ -264,8 +349,8 @@ mod tests {
     #[test]
     fn the_key_stays_and_signs_the_pass() {
         let dir = tempfile::tempdir().unwrap();
-        let wake = Wake::new("https://push.example/send/", dir.path()).unwrap();
-        let again = Wake::new("https://push.example/send/", dir.path()).unwrap();
+        let wake = WebPush::new("https://push.example/send/", dir.path()).unwrap();
+        let again = WebPush::new("https://push.example/send/", dir.path()).unwrap();
         assert_eq!(wake.public_key, again.public_key);
 
         let pass = wake.pass();
@@ -277,6 +362,6 @@ mod tests {
         assert_eq!(claims["aud"], "https://push.example");
 
         std::fs::write(dir.path().join(KEY_FILE), "broken").unwrap();
-        assert!(Wake::new("https://push.example/send/", dir.path()).is_err(), "never replaced");
+        assert!(WebPush::new("https://push.example/send/", dir.path()).is_err(), "never replaced");
     }
 }

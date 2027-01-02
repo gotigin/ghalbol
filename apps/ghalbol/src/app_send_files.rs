@@ -37,7 +37,7 @@ pub(crate) struct FilesToSend {
     /// Android: picked files that are not kept yet.
     waiting: usize,
     /// Tells the answers for this page from those for an earlier one.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     round: u64,
 }
 
@@ -96,7 +96,7 @@ fn caption_that_fits(text: &str) -> &str {
 }
 
 /// The page of a window that Android closed, and the account it belongs to.
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 fn left_page() -> std::sync::MutexGuard<'static, Option<(String, FilesToSend)>> {
     static LEFT: std::sync::Mutex<Option<(String, FilesToSend)>> = std::sync::Mutex::new(None);
     LEFT.lock().unwrap_or_else(|p| p.into_inner())
@@ -110,9 +110,9 @@ impl App {
 
     /// Ask for photos and files for `to`: the open chat, or everybody the page before sending is for.
     pub(crate) fn pick_files_to_send(&mut self, cx: &mut Cx, to: Vec<String>) {
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         android_pick::pick_attachment(cx, self.account_key(), to);
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         if let Some(paths) = rfd::FileDialog::new().pick_files() {
             let paths = paths.iter().map(|p| p.display().to_string()).collect();
             self.open_files_to_send(cx, to);
@@ -138,7 +138,7 @@ impl App {
         self.add_files_to_send(cx, files);
     }
 
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(phone))]
     fn add_files_to_send(&mut self, cx: &mut Cx, paths: Vec<String>) {
         let Some(files) = &mut self.files_to_send else {
             return;
@@ -183,7 +183,7 @@ impl App {
         let names: Vec<_> = to.iter().map(|peer| chat_title(&self.roster_rows, peer)).collect();
         self.files_to_send = Some(FilesToSend {
             to,
-            #[cfg(target_os = "android")]
+            #[cfg(phone)]
             round: crate::bg_jobs::next_round(),
             ..Default::default()
         });
@@ -203,14 +203,14 @@ impl App {
         }
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     fn account_key(&self) -> String {
         self.session.as_ref().map(|s| s.public_key_hex.clone()).unwrap_or_default()
     }
 
     /// Android: keep what the system's dialog gave access to, and show it in the chat it was chosen
     /// for. It waits while something else has to be done first, such as the password. Nothing is sent.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn take_picked_files(&mut self, cx: &mut Cx) {
         let mut waiting = android_pick::files_for();
         if waiting.as_ref().is_none_or(|f| f.picked.is_empty()) || self.must_choose_copies || self.call_open {
@@ -235,7 +235,7 @@ impl App {
     }
 
     /// The page before sending stands in front of its chat.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     fn go_to_chat_of(&mut self, cx: &mut Cx, to: &[String]) {
         if !self.page.is_empty() {
             self.close_sheet(cx);
@@ -248,14 +248,14 @@ impl App {
     }
 
     /// Android closes this window and makes a new one: the page goes on there, with its captions.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn leave_page_to_next_window(&mut self) {
         if let Some(files) = self.files_to_send.take() {
             *left_page() = Some((self.account_key(), files));
         }
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn show_page_of_window_before(&mut self, cx: &mut Cx) {
         let Some((account, files)) = left_page().take() else {
             return;
@@ -270,7 +270,7 @@ impl App {
     }
 
     /// The page does not outlive a lock.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn forget_page_of_window_before(&mut self) {
         let Some((_, files)) = left_page().take() else {
             return;
@@ -280,7 +280,7 @@ impl App {
         }
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     fn add_files_to_send(&mut self, cx: &mut Cx, picked: Vec<String>) {
         if let Some(files) = &mut self.files_to_send {
             files.waiting += picked.len();
@@ -290,7 +290,7 @@ impl App {
     }
 
     /// Android: files that are kept by now.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn take_kept_files(&mut self, cx: &mut Cx) {
         for (round, kept) in crate::bg_jobs::take_kept_files() {
             let Some(files) = self.files_to_send.as_mut().filter(|f| f.round == round) else {

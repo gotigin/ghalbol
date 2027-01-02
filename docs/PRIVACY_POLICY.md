@@ -54,7 +54,7 @@ The app keeps data **locally** under your control, including:
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory. It leaves the app **only if you choose** so, for example when you add it to what you write to us.
 - **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to send it to us, and it is deleted once you have done so.
 
-Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to GhalBol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers. On Android, and on a computer if you choose that the app does not ask for the password, your private key is also kept on the device, encrypted with a key held by the system’s own key store (Android Keystore, the Linux desktop’s key store, or Windows data protection); it never leaves the device that way.
+Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to GhalBol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers. On Android and on an iPhone, and on a computer if you choose that the app does not ask for the password, your private key is also kept on the device, encrypted with a key held by the system’s own key store (Android Keystore, the Linux desktop’s key store, Windows data protection, or Apple’s Keychain); it never leaves the device that way.
 
 You may keep a **copy of your account** (next section) or (after re-entering your password) view/copy your private key. You may **delete** the local identity from the app or remove all app data by **uninstalling**.
 
@@ -157,6 +157,14 @@ On Android, a background service keeps the app connected from unlock until you l
 
 ---
 
+## iPhone
+
+**Waking a paused app:** An iPhone pauses every app shortly after you leave it. If a message is not picked up within a few seconds, or somebody calls you, our delivery server sends a **signal** through Apple's push service. For a message it makes the iPhone show the words "New message", and for a call it makes the iPhone ring; the app then connects and gets the rest itself. Apple learns that your device got a signal from GhalBol, when, and whether it was for a call or for a message. It gets no message, no name, no public key, and not who wrote or called. For this Apple gives the app addresses for your device, which the delivery server keeps with your public key until you log out and Apple reports them as cancelled, or until 60 days after your app was last connected. So that the iPhone stays quiet for a read mark or a reaction, the app of the person who writes tells the delivery server that such a delivery needs no notice; it does not say what it is. An iPhone has to show something for each signal before the app can know from whom it is. So the app tells the delivery server **whom you blocked**: their messages and calls give no signal for you. The server keeps the public keys of these people until you unblock them, or until 60 days after your app was last connected.
+
+Face ID, Touch ID and the key that opens your account without a password stay with the iPhone (Apple's Keychain); we never get them. When you save a file, the share sheet of the iPhone opens and you choose the place. The app keeps its folder out of the iPhone's own backups, in iCloud and on a computer: a copy of your account exists only where you make one. A copied private key stays on this iPhone and can be pasted for two minutes.
+
+---
+
 ## When you write to us
 
 Settings → **Write to us**, **Report** (in a chat's menu) and the problem report send what you wrote from inside the app, in versions that have it (older ones open your own mail app). Nothing goes out until you tap **Send**, and you can read all of it before. It holds your words, the version of the app, your system and its processor type. A report about a person also names their public key, never your messages. A problem report names the place in the program that failed. The **app log** goes with it only if you switch it on for that letter: it says what the app did lately, without messages, names, keys or addresses.
@@ -188,11 +196,12 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **GhalBol coordination server** | Presence, endpoint lookup, WAN call byte bridge | Public key, endpoints, heartbeats; opaque bridged call bytes (not decrypted) |
 | **GhalBol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery, at most 30 days; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
+| **Apple's push service** (iPhone only) | Signals that wake the app for a message or a call | An address of your device, the time, and whether it is a call or a message; no content, no names, no keys |
 | **Google backup** (Android, only if you choose it) | Stores the copy of your account in your own Google account | Encrypted copy, its time and size; Google cannot read it |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com`, or `cp.cloudflare.com` if that does not answer, when a GhalBol host failed | Whether general HTTPS works; not used for ads |
-| **Google Play** or the **Microsoft Store** (if the app came from there) | At most once an hour while you use the app: is there a newer version for you? After you tap **Update**, the store gets and installs it | The store app on your device learns that GhalBol asks, and which version it is; nothing about you or your chats from us |
-| **ghalbol.com** (Linux package, and an Android app that Google Play did not install) | At most once an hour while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
-| **GitHub** (Linux package) | Downloads the newer version: after you tap **Update**, or by itself while **Download new versions automatically** is on in Settings | Your internet address and which file is fetched; nothing about you or your chats |
+| **Google Play**, the **Microsoft Store** or Apple’s **App Store** (if the app came from there) | At most once an hour while you use the app: is there a newer version for you? After you tap **Update**, the store gets and installs it, or its page opens | The store app on your device learns that GhalBol asks, and which version it is; Apple’s App Store learns your internet address and that somebody there asks about GhalBol; nothing about you or your chats from us |
+| **ghalbol.com** (Linux package, the Mac’s download, and an Android app that Google Play did not install) | At most once an hour while you use the app: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
+| **GitHub** (Linux package and the Mac’s download) | Downloads the newer version: after you tap **Update**, or by itself while **Download new versions automatically** is on in Settings | Your internet address and which file is fetched; nothing about you or your chats |
 | **Tor network** and the **Tor Project's** list of entrances (only while a network blocks our servers) | Another way to the **same** coord/delivery | The entrance sees your internet address and encrypted Tor traffic, not chat plaintext or where it goes |
 | **Cloudflare** or **Google** name service (only while a network blocks our servers) | The address of our servers, and whether connections that name them get through | Your internet address and the name of our servers |
 
@@ -233,7 +242,7 @@ From version 1.4.0 on, if somebody else has your private key, you can block the 
 
 - **Keep a copy of your account, or none**, with or without messages (Settings, **Getting your account back**).
 - **Export or delete** local identity and data as described above.
-- **Block contacts** locally (`is_blocked`); this affects your device’s behavior, not a global account system.
+- **Block contacts** locally (`is_blocked`; for iPhones see [above](#iphone)); this affects your device’s behavior, not a global account system.
 - **Block your own account for good**, in versions of the app that offer it, if somebody else may have your private key. See “Blocking a stolen account”.
 - **Uninstall** the app to remove local data from your device (coordination presence will expire on its own; a copy you chose to keep stays, see “Copies of your account”).
 

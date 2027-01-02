@@ -84,6 +84,12 @@ pub(crate) fn take_link() -> Option<String> {
     LINK.lock().unwrap_or_else(|e| e.into_inner()).take()
 }
 
+/// macOS gives a link to the running copy itself, or starts the app and then does.
+#[cfg(target_os = "macos")]
+pub(crate) fn link_opened(link: String) {
+    taken_over(Handover { token: String::new(), link: link.trim().to_string() });
+}
+
 /// Reads one handover and says whether it was taken.
 fn answer(mut client: impl std::io::Read + std::io::Write, taken: fn(Handover) -> bool) {
     let mut bytes = Vec::new();
@@ -123,7 +129,7 @@ fn place_name(app_namespace: &str) -> Option<String> {
     Some(format!("ghalbol-{}", hex::encode(&hash[..12])))
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 mod imp {
     use super::{Handover, answer};
     use fs4::fs_std::FileExt;
@@ -136,6 +142,7 @@ mod imp {
     const CLIENT_LIMIT: Duration = Duration::from_secs(2);
 
     /// Private to this person, and emptied when they log out.
+    #[cfg(target_os = "linux")]
     fn file(place: &str, ending: &str) -> io::Result<PathBuf> {
         let dir = std::env::var_os("XDG_RUNTIME_DIR")
             .filter(|dir| !dir.is_empty())
@@ -143,6 +150,14 @@ mod imp {
         let dir = PathBuf::from(dir).join("ghalbol");
         std::fs::create_dir_all(&dir)?;
         Ok(dir.join(format!("{place}.{ending}")))
+    }
+
+    /// Private to this person, in the app's own container too. The path of a socket has room for
+    /// 103 bytes, and that folder takes about 50.
+    #[cfg(target_os = "macos")]
+    fn file(place: &str, ending: &str) -> io::Result<PathBuf> {
+        let name = place.get(..20).unwrap_or(place);
+        Ok(std::env::temp_dir().join(format!("{name}.{ending}")))
     }
 
     /// The lock decides, because the system frees it however the app ends. A socket stays behind.
@@ -348,7 +363,7 @@ mod tests {
             GOT.lock().unwrap().push(handover);
             !closing
         }
-        let place = format!("ghalbol-test-{}", std::process::id());
+        let place = format!("test-{}", std::process::id());
         // A machine without a login session has no private place for it.
         let Ok(first) = imp::take_place(&place, take) else { return };
         assert!(first);

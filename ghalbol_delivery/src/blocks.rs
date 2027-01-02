@@ -147,6 +147,7 @@ impl MailboxStore {
             return Ok(false);
         };
         tx.execute("DELETE FROM wake_addresses WHERE identity_wire = ?1", [&wire])?;
+        tx.execute("DELETE FROM wake_refused WHERE identity_wire = ?1", [&wire])?;
         let deleted = tx
             .prepare_cached(
                 "DELETE FROM pending_messages WHERE rowid IN (

@@ -63,7 +63,7 @@ fn contact_of(pk: &str) -> Option<crate::contacts_v1::SavedContact> {
 
 /// Whether the notice of a message from `pk` offers to answer it: not while the app is locked or
 /// somebody else holds the device.
-#[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
+#[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 pub(crate) fn may_reply(pk: &str) -> bool {
     !crate::host::app_locked()
         && !crate::host::names_only_one()
@@ -72,7 +72,7 @@ pub(crate) fn may_reply(pk: &str) -> bool {
 }
 
 /// The person typed `text` into the notice of the chat with `pk`.
-#[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
+#[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 pub(crate) fn reply_from_notice(pk: &str, text: &str) {
     if text.trim().is_empty() {
         return;
@@ -108,7 +108,7 @@ pub(crate) fn notify_missed_call(caller_pk: &str, video: bool, at_ms: i64) {
 }
 
 /// A missed call and a new message from the same person stand side by side.
-#[cfg(any(test, target_os = "linux", target_os = "windows"))]
+#[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
 fn missed_call_key(pk: &str) -> String {
     format!("call:{pk}")
 }
@@ -117,7 +117,7 @@ fn missed_call_key(pk: &str) -> String {
 /// Empty: a bundle with notifications of several chats.
 static TAPPED: Mutex<Option<String>> = Mutex::new(None);
 
-#[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
+#[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 pub(crate) fn chat_tapped(peer_pk: &str) {
     *TAPPED.lock().unwrap_or_else(|e| e.into_inner()) = Some(peer_pk.trim().to_string());
 }
@@ -229,7 +229,7 @@ mod tests {
     }
 }
 
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
 mod imp {
     use crate::desktop_notice::{self, Click, Kind, Notice};
 
@@ -294,7 +294,7 @@ mod imp {
     }
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "windows", all(target_os = "android", not(test)))))]
+#[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", all(target_os = "android", not(test)))))]
 mod imp {
     pub fn show(_pk: &str, _title: &str, _body: &str) {}
 

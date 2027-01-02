@@ -203,7 +203,7 @@ fn upload(path: &Path, ws_url: &str) -> Result<(), String> {
     let sent = runtime.block_on(async {
         tokio::time::timeout(LONGEST, async {
             let mut session = connect_and_auth(ws_url, &sender, None).await?;
-            session.upload_envelope(&sender, envelope, None).await.map(|_| ())
+            session.upload_envelope(&sender, envelope, false, None).await.map(|_| ())
         })
         .await
         .unwrap_or_else(|_| Err("no answer in time".into()))

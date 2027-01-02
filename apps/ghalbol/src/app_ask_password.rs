@@ -47,7 +47,7 @@ impl App {
         });
         for choice in CHOICES {
             // A window on a computer is not "away": people leave it open beside others.
-            if choice.ask == AskPassword::Away && !cfg!(target_os = "android") {
+            if choice.ask == AskPassword::Away && !cfg!(phone) {
                 continue;
             }
             let on = choice.ask == chosen;
@@ -55,7 +55,7 @@ impl App {
             let name = i18n::tr(choice.name);
             // On a phone the account is open by then: only the screen asks.
             let about = match choice.ask {
-                AskPassword::Away | AskPassword::Start if cfg!(target_os = "android") => "ask_arrives",
+                AskPassword::Away | AskPassword::Start if cfg!(phone) => "ask_arrives",
                 _ => choice.about,
             };
             let about = if about.is_empty() { String::new() } else { i18n::tr(about) };
@@ -134,14 +134,14 @@ impl App {
         }
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn note_away(&mut self) {
         host::note_away();
         self.call_when_left = self.call_open.then(|| self.call.view.call_id.clone());
     }
 
     /// Whoever was talking all the time was not away.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn lock_after_long_away(&mut self, cx: &mut Cx) {
         let talked = self.call_when_left.take();
         let still_talks = self.call_open && talked.is_some_and(|id| id == self.call.view.call_id);
@@ -149,6 +149,15 @@ impl App {
             self.submit_lock(cx);
         }
     }
+}
+
+/// iOS started the app for a call or a message, and there may be no window. True once the account is
+/// open.
+#[cfg(target_os = "ios")]
+pub(crate) fn open_account_when_woken() -> bool {
+    let namespace = host::default_app_namespace();
+    i18n::set_lang(&host::ui_locale(&namespace).unwrap_or_else(i18n::system_code));
+    bg_jobs::open_kept_account(&namespace).is_some()
 }
 
 /// `GhalbolStart.java`: the phone was restarted, the app updated or ended by Android, and there is no

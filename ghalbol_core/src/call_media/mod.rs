@@ -16,6 +16,8 @@ mod audio_device;
 mod catch_up;
 mod codec;
 mod crypto;
+#[cfg(target_os = "ios")]
+mod ios_audio;
 mod jitter;
 mod loudness;
 mod loudspeaker;
@@ -44,6 +46,8 @@ pub use android_audio::{CallAudioRoute, reroute_call};
 pub(crate) use android_audio::{app_in_front, note_way};
 #[cfg(target_os = "android")]
 pub(crate) use note_track::NoteTrack;
+#[cfg(target_os = "ios")]
+pub use ios_audio::{CallAudioRoute, reopen_call_sound, reroute_call};
 pub(crate) use aec::CallAec;
 pub use loudspeaker::{
     begin_call, call_has_video, choose_loudspeaker, loudspeaker_is_a_choice, loudspeaker_on,

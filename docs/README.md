@@ -12,7 +12,10 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md) | Play AAB, upload key, version code 11 |
 | [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md) | Windows MSI sideload and Microsoft Store MSIX |
 | [PUBLISH_LINUX.md](PUBLISH_LINUX.md) | Linux packages, where they are published, and which stores are closed to us |
-| [IPHONE_PLAN.md](IPHONE_PLAN.md) | GhalBol for iPhone: the plan, what is missing, what nobody has tried. Not started |
+| [MAC_PLAN.md](MAC_PLAN.md) | GhalBol for the Mac: state, how to build and test it, ways to publish it, what is left. Not published |
+| [MAC_TRY.md](MAC_TRY.md) | Steps for trying GhalBol on a real Mac |
+| [MAC_STORE_LISTING.md](MAC_STORE_LISTING.md) | Texts for the page in the Mac App Store. Draft |
+| [IPHONE_PLAN.md](IPHONE_PLAN.md) | GhalBol for iPhone: what is written, what is different and why, what is missing, the tests on a real iPhone. Not published |
 | [DATA_SAFETY.md](DATA_SAFETY.md) | Play Data safety answers |
 | [DESIGN.md](DESIGN.md) | **Canonical** layers, truthful ticks, room open/close, transcripts, trust, process |
 | [MAKEPAD_UI.md](MAKEPAD_UI.md) | Makepad 2 shell (`ghalbol_app`); palette, intent→face, hub peers, scrolling, `host` |
@@ -42,6 +45,8 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [WEB_SITE.md](WEB_SITE.md) | ghalbol.com hosting |
 | [ANDROID_APP_LINKS.md](ANDROID_APP_LINKS.md) | App Links verification |
 | [PLAY_STORE_LISTING.md](PLAY_STORE_LISTING.md) | Store copy |
+| [APP_STORE_LISTING.md](APP_STORE_LISTING.md) | Store copy for the iPhone (draft), privacy answers, notes for the review |
+| [APPLE_STEPS.md](APPLE_STEPS.md) | iPhone and Mac: what the owner does after Apple has accepted the company, in order |
 | [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | Privacy policy |
 | [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) | Dropped: paid backup, payments and file storage on our servers |
 | [env/README.md](../env/README.md) | Coord/delivery env files |

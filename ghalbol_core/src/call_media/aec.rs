@@ -34,6 +34,7 @@ impl CallAec {
     }
 
     /// For a phone, whose loudspeaker gets the sound of `loudness.rs`.
+    #[cfg(not(target_os = "ios"))]
     pub fn for_loud_speaker() -> Self {
         Self::with(true)
     }
@@ -100,6 +101,8 @@ impl CallAec {
     }
 
     /// Tell the canceller what the speaker just played.
+    // Apple's voice unit cancels the echo of a call; only voice notes are cleaned here on an iPhone.
+    #[cfg(any(not(target_os = "ios"), test))]
     pub fn observe_playout(&mut self, pcm: &[i16]) {
         self.chunks(pcm, true);
     }

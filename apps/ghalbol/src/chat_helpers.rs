@@ -390,6 +390,7 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
 }
 
 /// Where a file went, and that the app no longer protects that copy.
+#[cfg(not(target_os = "ios"))]
 pub(crate) fn saved_note(done: &str) -> String {
     format!("{}\n{}", crate::i18n::shown(done), crate::i18n::tr("saved_not_encrypted"))
 }
@@ -486,7 +487,7 @@ pub(crate) fn scan_placeholder_png() -> Option<Vec<u8>> {
 
 /// Android document picker (Storage Access Framework). Answers arrive later as a
 /// `FileDialogAction` carrying a `content://` URI, which `host` reads for us.
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 pub(crate) mod android_pick {
     use makepad_widgets::makepad_platform::file_dialogs::{FileDialog, FileDialogAction};
     use makepad_widgets::*;
@@ -624,9 +625,10 @@ pub(crate) fn copy_to_clipboard(cx: &mut Cx, text: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Like [`copy_to_clipboard`], for a private key: Android shows no preview of it.
+/// Like [`copy_to_clipboard`], for a private key: Android shows no preview of it, and a Mac or
+/// an iPhone does not hand it on to the person's other devices.
 pub(crate) fn copy_secret(cx: &mut Cx, text: &str) -> Result<(), String> {
-    #[cfg(target_os = "android")]
+    #[cfg(any(phone, target_os = "macos"))]
     if ghalbol_core::host::copy_secret(text).is_ok() {
         return Ok(());
     }
@@ -634,7 +636,7 @@ pub(crate) fn copy_secret(cx: &mut Cx, text: &str) -> Result<(), String> {
 }
 
 /// Like [`copy_to_clipboard`]; Makepad's clipboard holds no pictures.
-#[cfg(not(target_os = "android"))]
+#[cfg(not(phone))]
 pub(crate) fn copy_picture_to_clipboard(picture: &::image::GrayImage) -> Result<(), String> {
     #[cfg(target_os = "linux")]
     if let Some(png) = png_of(picture)

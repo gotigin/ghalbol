@@ -31,6 +31,8 @@ MAKEPAD_TEXT_PATCHES=(
   read_only_text_whole
   # A long press on text that is only read offers Copy and Select all, not Cut and Paste.
   read_only_text_menu
+  # A long press in one field while another has the focus: the menu of the new field stays.
+  menu_of_the_field_in_focus
   # No thin coloured lines around an emoji once many different ones have been shown.
   color_glyph_clean_edge
   # Letters and emoji stay whole when many different ones are on one screen.

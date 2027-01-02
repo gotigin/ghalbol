@@ -54,6 +54,20 @@ pub fn spawn_camera_capture(
     super::android_video::spawn(controls)
 }
 
+/// The simulated iPhone has no camera: a development build sends the test pattern there.
+#[cfg(target_os = "ios")]
+pub fn spawn_camera_capture(
+    controls: VideoControls,
+) -> Result<mpsc::Receiver<Captured>, String> {
+    crate::ios_camera::spawn(controls.clone()).or_else(|e| {
+        if cfg!(target_abi = "sim") && super::test_pattern::allowed(crate::endpoint_guard::current()) {
+            super::test_pattern::spawn(controls)
+        } else {
+            Err(e)
+        }
+    })
+}
+
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 pub fn spawn_camera_capture(
     controls: VideoControls,
@@ -84,7 +98,8 @@ pub fn spawn_camera_capture(
     target_os = "linux",
     target_os = "macos",
     target_os = "windows",
-    target_os = "android"
+    target_os = "android",
+    target_os = "ios"
 )))]
 pub fn spawn_camera_capture(
     _controls: VideoControls,

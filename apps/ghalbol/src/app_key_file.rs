@@ -77,14 +77,14 @@ impl App {
     fn ask_where_key_goes(&mut self, cx: &mut Cx, text: String) {
         // The save dialog takes the key off the screen.
         let bytes = format!("GhalBol\n\n{text}\n").into_bytes();
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         {
             self.asked_where = true;
             self.leave_offer_to_next_window(cx);
             android_pick::keep_to_save(bytes);
             android_pick::ask_where_to_save(cx, android_pick::KEY_FILE, host::key_file_name());
         }
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         if let Some(path) = rfd::FileDialog::new().set_file_name(host::key_file_name()).save_file() {
             self.write_key_file(cx, &path.display().to_string(), &bytes);
         }
@@ -92,7 +92,7 @@ impl App {
 
     pub(crate) fn write_key_file(&mut self, cx: &mut Cx, place: &str, bytes: &[u8]) {
         let saved = host::write_picked_file(place, bytes);
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         if saved.is_ok() {
             // Other users of this computer can't read it, where the disk knows users.
             use std::os::unix::fs::PermissionsExt;

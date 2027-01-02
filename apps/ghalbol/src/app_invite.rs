@@ -109,7 +109,7 @@ impl App {
     }
 
     pub(crate) fn open_invite_page(&mut self, cx: &mut Cx) {
-        let action = i18n::tr(if cfg!(target_os = "android") { "share" } else { "copy_link" });
+        let action = i18n::tr(if cfg!(phone) { "share" } else { "copy_link" });
         self.show_sheet(cx, PAGE, &i18n::tr("your_qr_invitation"), String::new(), &action);
         self.show_invite_buttons(cx);
         self.show_own_invitation(cx);
@@ -210,20 +210,20 @@ impl App {
         self.ui.widget(cx, ids!(sheet_scroll)).redraw(cx);
     }
 
-    /// Android has a share menu, a computer has not.
+    /// A phone has a share menu, a computer has not.
     pub(crate) fn show_invite_buttons(&self, cx: &mut Cx) {
-        let android = cfg!(target_os = "android");
+        let phone = cfg!(phone);
         let contact = self.page == CONTACT_PAGE;
         let has_name = !contact && self.session.is_some() && !host::local_display_name(&self.namespace).is_empty();
         for (id, show) in [
             (ids!(invite_name_box), has_name),
             (ids!(contact_name_box), contact),
-            (ids!(invite_share_button), android),
-            (ids!(other_app_button), android && contact),
+            (ids!(invite_share_button), phone),
+            (ids!(other_app_button), phone && contact),
             // On a computer it is the main button of the own invitation.
-            (ids!(qr_link_button), android || contact),
-            (ids!(qr_copy_button), !android),
-            (ids!(qr_save_button), !android),
+            (ids!(qr_link_button), phone || contact),
+            (ids!(qr_copy_button), !phone),
+            (ids!(qr_save_button), !phone),
         ] {
             self.ui.widget(cx, id).set_visible(cx, show);
         }
@@ -270,7 +270,7 @@ impl App {
                 copied => self.show_invite_result(cx, copied),
             }
         }
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         {
             if self.ui.button(cx, ids!(other_app_button)).clicked(actions) {
                 if let Err(e) = self.share_invitation() {
@@ -282,7 +282,7 @@ impl App {
                 self.pane_note(cx, ids!(invite_note_lbl), &note.unwrap_or_default());
             }
         }
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         {
             if self.ui.button(cx, ids!(qr_copy_button)).clicked(actions) {
                 let copied = self
@@ -301,9 +301,9 @@ impl App {
 
     /// The main button of the page.
     pub(crate) fn invite_sheet_go(&mut self, cx: &mut Cx) {
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         let done = self.share_invitation().map(|()| String::new());
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         let done = self.copy_invitation_link(cx);
         self.show_invite_result(cx, done);
     }
@@ -327,7 +327,7 @@ impl App {
         self.sync_sheet_body_text(cx, &note);
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     fn share_invitation(&self) -> Result<(), String> {
         let link = self.invitation()?;
         let picture = qr_png(&link, FOR_OTHERS).ok_or(NO_PICTURE)?;
@@ -341,7 +341,7 @@ impl App {
     }
 
     /// `None`: no place was chosen.
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(phone))]
     fn save_invitation_picture(&self) -> Option<Result<String, String>> {
         let picture = self
             .invitation()
@@ -408,7 +408,7 @@ fn side_on_page(page: f64) -> f64 {
 
 const NO_PICTURE: &str = "The picture could not be made.";
 
-#[cfg(not(target_os = "android"))]
+#[cfg(not(phone))]
 fn qr_for_others(link: &str) -> Result<::image::GrayImage, String> {
     qr_picture(link, FOR_OTHERS).ok_or(NO_PICTURE.into())
 }

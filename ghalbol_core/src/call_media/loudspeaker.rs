@@ -14,7 +14,7 @@ struct Loudspeaker {
     /// The button was pressed while this headset was connected.
     over_headset: bool,
     earpiece: bool,
-    /// Android's type of the connected headset.
+    /// Android's type of the connected headset, or a number for the iPhone's.
     headset: Option<i32>,
 }
 
@@ -44,7 +44,7 @@ impl Loudspeaker {
         self.chosen = (on || self.headset.is_none()).then_some(on);
     }
 
-    #[cfg(any(test, target_os = "android"))]
+    #[cfg(any(test, target_os = "android", target_os = "ios"))]
     fn devices(&mut self, earpiece: bool, headset: Option<i32>) {
         self.earpiece = earpiece;
         if self.headset != headset {
@@ -55,7 +55,7 @@ impl Loudspeaker {
     }
 }
 
-static NOW: Mutex<Loudspeaker> = Mutex::new(Loudspeaker::new(cfg!(target_os = "android")));
+static NOW: Mutex<Loudspeaker> = Mutex::new(Loudspeaker::new(cfg!(any(target_os = "android", target_os = "ios"))));
 
 fn now() -> MutexGuard<'static, Loudspeaker> {
     NOW.lock().unwrap_or_else(|e| e.into_inner())
@@ -88,17 +88,17 @@ pub fn loudspeaker_on() -> bool {
 /// choice, because the button silences the call there.
 pub fn loudspeaker_is_a_choice() -> bool {
     let now = now();
-    cfg!(not(target_os = "android")) || now.earpiece || now.headset.is_some()
+    cfg!(not(any(target_os = "android", target_os = "ios"))) || now.earpiece || now.headset.is_some()
 }
 
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "ios"))]
 pub(super) fn found_devices(earpiece: bool, headset: Option<i32>) -> bool {
     let mut now = now();
     now.devices(earpiece, headset);
     now.on()
 }
 
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "ios"))]
 pub(super) fn known_headset() -> Option<i32> {
     now().headset
 }

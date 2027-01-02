@@ -78,7 +78,7 @@ pub fn accept_incoming_call() -> Result<(), String> {
     if call_id.is_empty() || peer.is_empty() {
         return Err("No incoming call".into());
     }
-    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
     crate::incoming_call_notify::dismiss_incoming_call();
     let video = call_state::peer_call_video_enabled(&peer);
     json_error(&send_answer(&peer, &call_id), "could not accept call")?;
@@ -111,7 +111,7 @@ pub fn set_app_locked(locked: bool) {
     }
 }
 
-#[cfg(any(test, target_os = "linux", target_os = "windows", target_os = "android"))]
+#[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 pub(crate) fn app_locked() -> bool {
     APP_LOCKED.load(Ordering::SeqCst)
 }
@@ -124,7 +124,7 @@ static CAMERA_RESTS: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(No
 /// it on again with the app. A lock in between leaves it off, see [`set_app_locked`].
 pub(crate) fn rest_call_camera(rest: bool) {
     // The app may come back with a new window.
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     SCREEN_KEPT_ON.store(false, Ordering::SeqCst);
     let mut resting = CAMERA_RESTS.lock().unwrap_or_else(|e| e.into_inner());
     if rest {
@@ -147,14 +147,19 @@ fn camera_comes_back(call_id: &str) -> bool {
     call_is_live(call_id) && !APP_LOCKED.load(Ordering::SeqCst)
 }
 
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "ios", target_os = "macos"))]
 static SCREEN_KEPT_ON: AtomicBool = AtomicBool::new(false);
 
-/// A phone must not go dark while someone looks at a video call. Call it as often as you like.
-#[cfg(target_os = "android")]
+/// A phone or a Mac must not go dark while someone looks at a video call. Call it as often as you like.
+#[cfg(any(target_os = "android", target_os = "ios", target_os = "macos"))]
 pub fn keep_screen_on(on: bool) {
     if SCREEN_KEPT_ON.swap(on, Ordering::SeqCst) != on {
+        #[cfg(target_os = "ios")]
+        crate::ios_app::keep_screen_on(on);
+        #[cfg(target_os = "android")]
         crate::incoming_call_android::keep_screen_on(on);
+        #[cfg(target_os = "macos")]
+        crate::mac_app::keep_screen_on(on);
     }
 }
 
@@ -261,9 +266,9 @@ fn loud_for_video() {
     }
 }
 
-/// Asks Android, which takes a moment: not on the thread that draws.
+/// Asks the phone, which takes a moment: not on the thread that draws.
 fn route_call_sound() {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     std::thread::spawn(crate::call_media::reroute_call);
 }
 
@@ -338,7 +343,7 @@ fn start_call_media() -> Result<(), String> {
 pub fn end_call() -> Result<(), String> {
     let declining = call_is_incoming_ringing();
     let Some((call_id, peer)) = resolve_end_call_target() else {
-        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+        #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
         crate::incoming_call_notify::dismiss_incoming_call();
         let _ = p2p_runtime::p2p_force_end_active_call("ui_hangup");
         if let Ok(mut g) = active_call().lock() {
@@ -346,7 +351,7 @@ pub fn end_call() -> Result<(), String> {
         }
         return Err("No active call".into());
     };
-    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
     crate::incoming_call_notify::dismiss_incoming_call();
     let signal = if declining { "reject" } else { "hangup" };
     let reason = if declining { "rejected" } else { "ui_hangup" };
@@ -372,7 +377,7 @@ pub fn end_call() -> Result<(), String> {
     if let Ok(mut g) = active_call().lock() {
         *g = None;
     }
-    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
     crate::call_pictures::clear_call_pictures();
     Ok(())
 }
@@ -408,7 +413,7 @@ pub(crate) fn end_call_with(peer_public_key_hex: &str) {
             let _ = p2p_runtime::p2p_call_media(&json!({ "action": "stop", "call_id": call_id }));
             let _ = p2p_runtime::p2p_call_video(&json!({ "action": "stop", "call_id": call_id }));
             let _ = crate::p2p::call_active::take_if_call(&call_id);
-            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
             crate::call_pictures::clear_call_pictures();
         } else {
             let reason = if ringing { "rejected" } else { "ui_hangup" };
@@ -422,7 +427,7 @@ pub(crate) fn end_call_with(peer_public_key_hex: &str) {
     }
 }
 
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 pub use crate::call_state::incoming_title as incoming_call_title;
 pub use crate::call_dial::{DialEnd, DialStage};
 pub use crate::call_way::CallWay;
@@ -430,7 +435,7 @@ pub use crate::call_history::is_missed_call;
 pub use crate::call_pictures::{CallPictureFrame, on_call_picture};
 
 /// Local / remote camera pictures of the current call that are newer than the last ones taken.
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 pub fn call_pictures() -> (Option<CallPictureFrame>, Option<CallPictureFrame>) {
     match current_call() {
         Ok((call_id, _)) => crate::call_pictures::call_pictures(&call_id),
@@ -629,9 +634,9 @@ pub fn call_view() -> CallView {
         camera_on: flag("camera_on"),
         remote_video_on: flag("remote_video_on"),
         way: media.as_ref().map(|s| crate::call_way::of(&call_id, &s.peer_public_key_hex)).unwrap_or_default(),
-        #[cfg(target_os = "android")]
+        #[cfg(any(target_os = "android", target_os = "ios"))]
         mirror_own: crate::call_video::front_camera(),
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(any(target_os = "android", target_os = "ios")))]
         mirror_own: true,
         dial: crate::call_dial::stage(&call_id),
         answered_at_ms: call_state::call_facts(&call_id).and_then(|f| f.answered_at_ms),
@@ -646,7 +651,7 @@ pub fn add_call_video() -> Result<(), String> {
 }
 
 /// The voice call that is to become a video call as soon as the app's call screen is there.
-#[cfg(any(test, target_os = "android"))]
+#[cfg(any(test, target_os = "android", target_os = "ios"))]
 static VIDEO_WANTED: Mutex<Option<String>> = Mutex::new(None);
 
 /// "Video call" on Android's call page over the lock screen, once the phone is unlocked. The app
@@ -656,13 +661,13 @@ pub(crate) fn want_call_video() {
     *VIDEO_WANTED.lock().unwrap_or_else(|e| e.into_inner()) = Some(call_view().call_id);
 }
 
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "ios"))]
 pub fn app_on_screen() -> bool {
     crate::p2p::app_ui_visible()
 }
 
 /// True once for each such wish, and only for the call it was meant for.
-#[cfg(any(test, target_os = "android"))]
+#[cfg(any(test, target_os = "android", target_os = "ios"))]
 pub fn take_call_video_wanted(call: &CallView) -> bool {
     if call.phase != CallPhase::Connected {
         return false;
@@ -671,15 +676,15 @@ pub fn take_call_video_wanted(call: &CallView) -> bool {
     !call.video && wanted.is_some_and(|id| id == call.call_id)
 }
 
-/// Flip the in-call camera (front ↔ back on Android; no-op elsewhere when unsupported).
+/// Flip the in-call camera (front ↔ back on a phone; no-op elsewhere when unsupported).
 pub fn flip_call_camera() -> Result<(), String> {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     {
         return crate::call_video::flip_camera();
     }
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
-        Err("Camera flip is only available on Android during a video call".into())
+        Err("Camera flip is only available on a phone during a video call".into())
     }
 }
 
@@ -881,11 +886,20 @@ mod call_end_tests {
 /// The call line as it is on screen: a computer rings for an incoming call, and drops the notice of
 /// one that is over. A phone rings by itself, and what a caller hears is part of the call's sound.
 pub fn note_call_banner(line: &str) {
-    #[cfg(any(target_os = "linux", target_os = "windows"))]
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
     {
         use std::sync::atomic::{AtomicBool, Ordering};
         static RANG: AtomicBool = AtomicBool::new(false);
         let rings = line.starts_with("Incoming");
+        #[cfg(target_os = "ios")]
+        {
+            if rings && !RANG.load(Ordering::Relaxed) {
+                crate::ios_calls::ring_in_front();
+            }
+            // While Apple's page is up, it rings.
+            crate::call_tones::ring(rings && !crate::ios_calls::is_up());
+        }
+        #[cfg(not(target_os = "ios"))]
         crate::call_tones::ring(rings);
         if RANG.swap(rings, Ordering::Relaxed) && !rings {
             crate::incoming_call_notify::dismiss_incoming_call();

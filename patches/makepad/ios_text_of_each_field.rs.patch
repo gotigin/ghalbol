@@ -1,0 +1,102 @@
+On the iPhone all text fields share one native view, which reports its whole text after each letter.
+When the focus moved to another field and a letter came before the view had the text of that field,
+the view kept the text of the field before, and it went into the new one: a password typed twice
+came out as twenty dots instead of ten. Now what was typed before a tap goes to the field it was
+meant for, and the view gets the text of the new field at once, whatever it holds.
+
+--- a/platform/src/event/keyboard.rs
++++ b/platform/src/event/keyboard.rs
+@@ -16,6 +16,9 @@
+     #[allow(dead_code)]
+     pub(crate) keys_down: Vec<KeyEvent>,
+     pub(crate) text_ime_dismissed: bool,
++    /// Another area has the focus since iOS was last given a text.
++    #[allow(dead_code)]
++    pub(crate) focus_moved: bool,
+     pub(crate) has_physical_keyboard: bool,
+ }
+ 
+@@ -73,6 +76,7 @@
+         if self.next_key_focus != self.key_focus {
+             self.prev_key_focus = self.key_focus;
+             self.key_focus = self.next_key_focus;
++            self.focus_moved = true;
+             return Some((self.prev_key_focus, self.key_focus));
+         }
+         None
+--- a/platform/src/os/apple/ios/ios.rs
++++ b/platform/src/os/apple/ios/ios.rs
+@@ -513,7 +513,13 @@
+                     // goes on with the next event; `Cx` is put back in
+                     // order first, so that next event finds it consistent.
+                     let event_flow = match catch_unwind(AssertUnwindSafe(|| {
+-                        cx_ref.ios_event_callback(event, &mut metal_cx)
++                        let flow = cx_ref.ios_event_callback(event, &mut metal_cx);
++                        // The view shared by all fields gets the text of the new one before iOS
++                        // hands it the next letter.
++                        if cx_ref.keyboard.focus_moved {
++                            cx_ref.handle_platform_ops(&metal_cx);
++                        }
++                        flow
+                     })) {
+                         Ok(event_flow) => event_flow,
+                         Err(payload) => {
+@@ -673,6 +679,8 @@
+ 
+         let mut paint_dirty = false;
+         match &event {
++            // What was typed so far belongs to the field that has the focus before the tap.
++            IosEvent::TouchUpdate(_) | IosEvent::MouseDown(_) => self.drain_ios_text_events(),
+             IosEvent::KeyDown(_) | IosEvent::KeyUp(_) | IosEvent::TextInput(_) => {}
+             IosEvent::Timer(te) => {
+                 if te.timer_id == 0 {
+@@ -1181,6 +1189,7 @@
+                     composition,
+                 } => {
+                     IosApp::set_ime_text(
++                        std::mem::take(&mut self.keyboard.focus_moved),
+                         text,
+                         selection.start.0,
+                         selection.end.0,
+--- a/platform/src/os/apple/ios/ios_app.rs
++++ b/platform/src/os/apple/ios/ios_app.rs
+@@ -1027,7 +1027,10 @@
+         }
+     }
+ 
++    /// `other_field`: all fields share one view, and it still holds the text of another one. That
++    /// must not reach the field that has the focus now, so nothing keeps the view from being set.
+     pub fn set_ime_text(
++        other_field: bool,
+         text: String,
+         selection_start: usize,
+         selection_end: usize,
+@@ -1073,7 +1076,9 @@
+         // Inbound edits are still queued: a newer user edit is in flight, so pushing now
+         // would be a stale clobber. Drop it before the (allocating) live-text read; the
+         // queued drain reconciles makepad.
+-        if queue_nonempty {
++        if other_field {
++            with_ios_app(|app| app.queued_text_events.clear());
++        } else if queue_nonempty {
+             return;
+         }
+ 
+@@ -1090,7 +1095,7 @@
+ 
+             // Don't clobber the view (the typing authority) back to a stale snapshot if its
+             // live text differs from what makepad last received from it.
+-            let view_moved = last_forwarded.map_or(false, |t| t != live_text);
++            let view_moved = !other_field && last_forwarded.map_or(false, |t| t != live_text);
+             if view_moved {
+                 return;
+             }
+@@ -1125,7 +1130,7 @@
+         }
+         // Keep the freshness baseline in step with the text just written, so an
+         // immediate follow-up push isn't dropped as a stale clobber.
+-        if wrote_text {
++        if wrote_text || other_field {
+             let _ = IOS_APP.try_with(|app| {
+                 if let Ok(mut app_ref) = app.try_borrow_mut() {
+                     if let Some(app) = app_ref.as_mut() {

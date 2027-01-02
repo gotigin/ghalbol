@@ -45,3 +45,4 @@ long = [(part * 2.24 + at, key, 105, .9) for part in (0, 1) for at, key in ((.28
 finish("ring", 5.0, [play(MARIMBA, ring, 1), play(VIBRAPHONE, long, .5)], fades=.12)
 for name in ("message", "ring"):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/{name}.wav", "-c:a", "libvorbis", "-q:a", "6", f"{RESULTS}/ghalbol_{name}.ogg"], check=True)
+# For Apple's call page: ffmpeg -i ghalbol_ring.ogg -c:a adpcm_ima_qt apps/ghalbol/resources/ios/ghalbol_ring.caf

@@ -54,7 +54,7 @@ struct DeviceLock {
 
 /// Phones end apps whenever they like, and nobody notices that calls no longer come. A computer's key
 /// store may ask the person something, so there only who chose [`AskPassword::Never`] uses it.
-const ON_A_PHONE: bool = cfg!(any(target_os = "android", test));
+const ON_A_PHONE: bool = cfg!(any(target_os = "android", target_os = "ios", test));
 
 /// Whether the account opens without the password. Its window may still ask for it.
 pub(crate) fn opens_by_itself(ask: AskPassword) -> bool {

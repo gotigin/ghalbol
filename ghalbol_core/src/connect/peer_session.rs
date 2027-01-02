@@ -124,12 +124,12 @@ impl Outbox {
 
 /// Unsent bytes the system may hold for one connection. What it holds cannot be overtaken by
 /// voice any more, and hides from us that the path is full.
-#[cfg(any(target_os = "linux", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "android", target_vendor = "apple"))]
 const MAX_UNSENT_BYTES: u32 = 4 * 1024;
 
 /// A connection on which the peer's system confirms nothing for this long is closed. When a peer
 /// changes networks its old connection stays open here, and a call sent into it would be lost.
-#[cfg(any(target_os = "linux", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "android", target_vendor = "apple"))]
 const UNCONFIRMED_LIMIT: Duration = Duration::from_secs(4);
 
 /// While pictures go out, ask this often how long the way takes. Every version answers.
@@ -165,6 +165,30 @@ fn call_gives_up(path: &PathTime, pace: Pace, waits: Option<Instant>, stuck: Dur
     waits.is_some_and(|since| stuck >= limit && path.silence(since, now) >= limit)
 }
 
+/// The same two limits. `socket2` does not know Apple's names for them.
+#[cfg(target_vendor = "apple")]
+fn apple_tune(stream: &TcpStream) {
+    use std::os::fd::AsRawFd;
+    /// `TCP_NOTSENT_LOWAT` in `netinet/tcp.h`, in bytes.
+    const NOTSENT_LOWAT: libc::c_int = 0x201;
+    /// `TCP_RXT_CONNDROPTIME`, in seconds.
+    const CONFIRM_LIMIT: libc::c_int = 0x80;
+    for (option, value) in
+        [(NOTSENT_LOWAT, MAX_UNSENT_BYTES), (CONFIRM_LIMIT, UNCONFIRMED_LIMIT.as_secs() as u32)]
+    {
+        // SAFETY: the socket is open as long as `stream`, and the value is a C int of this size.
+        unsafe {
+            libc::setsockopt(
+                stream.as_raw_fd(),
+                libc::IPPROTO_TCP,
+                option,
+                (&raw const value).cast(),
+                size_of::<u32>() as libc::socklen_t,
+            );
+        }
+    }
+}
+
 /// For connections that carry calls: send small packets at once, and keep little in the system.
 pub(crate) fn tune_for_calls(stream: &TcpStream) {
     let _ = stream.set_nodelay(true);
@@ -174,6 +198,8 @@ pub(crate) fn tune_for_calls(stream: &TcpStream) {
         let _ = socket.set_tcp_notsent_lowat(MAX_UNSENT_BYTES);
         let _ = socket.set_tcp_user_timeout(Some(UNCONFIRMED_LIMIT));
     }
+    #[cfg(target_vendor = "apple")]
+    apple_tune(stream);
 }
 
 /// Direct connections that come up within this time are taken for dialed at the same moment. An

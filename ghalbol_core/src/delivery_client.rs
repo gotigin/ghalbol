@@ -306,7 +306,7 @@ pub async fn connect_and_auth(
         quota: ready.get("quota").cloned().unwrap_or(Value::Null),
         can_drop: knows("inbox.drop"),
         can_block: knows("account.block"),
-        wake_key: ready.get("wake_key").and_then(Value::as_str).map(String::from),
+        wakes_by: crate::wake::WakesBy::of(&ready),
         way,
         cancel,
     })
@@ -344,8 +344,8 @@ pub struct DeliverySession {
     pub can_drop: bool,
     /// The server knows blocked accounts ([`crate::account_block`]).
     pub(crate) can_block: bool,
-    /// The server can wake a paused phone, with this key ([`crate::wake`]).
-    pub(crate) wake_key: Option<String>,
+    /// The server can wake paused phones ([`crate::wake`]).
+    pub(crate) wakes_by: crate::wake::WakesBy,
     /// Since when something waits in the mailbox because it could not be saved here.
     pub(crate) not_kept: Option<std::time::Instant>,
     way: Way,
@@ -384,7 +384,9 @@ impl DeliverySession {
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, written_at_ms, now_ms())?;
-        self.upload_envelope(ident, envelope, ttl_secs).await
+        // The mailbox gets to know this much, so that an iPhone shows no "New message" for it.
+        let quiet = !crate::chat_about::is_message(about);
+        self.upload_envelope(ident, envelope, quiet, ttl_secs).await
     }
 
     /// Upload what `ident` has locked and signed before.
@@ -392,6 +394,7 @@ impl DeliverySession {
         &mut self,
         ident: &crate::DecryptedIdentity,
         envelope: Value,
+        quiet: bool,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
@@ -406,6 +409,9 @@ impl DeliverySession {
             "op_nonce_hex": op_nonce_hex,
             "signature_hex": hex::encode(sig),
         });
+        if quiet {
+            frame["quiet"] = json!(true);
+        }
         if let Some(ttl) = ttl_secs {
             frame["ttl_secs"] = json!(ttl);
         }
@@ -520,6 +526,7 @@ impl DeliverySession {
             "envelope": envelope,
             "op_nonce_hex": op_nonce_hex,
             "signature_hex": hex::encode(sig),
+            "quiet": true,
         });
         let resp = self.upload(&frame).await?;
         update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
@@ -560,6 +567,7 @@ impl DeliverySession {
             "envelope": envelope,
             "op_nonce_hex": op_nonce_hex,
             "signature_hex": hex::encode(sig),
+            "quiet": true,
         });
         if let Some(ttl) = ttl_secs {
             frame["ttl_secs"] = json!(ttl);
@@ -1210,7 +1218,7 @@ pub(crate) fn blocking_upload_missed_call(
             let envelope = crate::delivery_msg_v1::build_missed_call_envelope(
                 &ident, &message_id, &recipient_wire, &call, now_ms(),
             )?;
-            session.upload_envelope(&ident, envelope, Some(ttl_secs)).await
+            session.upload_envelope(&ident, envelope, false, Some(ttl_secs)).await
         })
     })
 }

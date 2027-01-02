@@ -134,6 +134,7 @@ pub async fn run_media_session(
     let silence = vec![0i16; FRAME_SAMPLES];
     let mut small = false;
     let mut loudness = cfg!(target_os = "android").then(Loudness::new);
+    #[cfg(not(target_os = "ios"))]
     let mut aec = if loudness.is_some() {
         super::aec::CallAec::for_loud_speaker()
     } else {
@@ -187,11 +188,13 @@ pub async fn run_media_session(
                             if let Some(loudness) = &mut loudness {
                                 loudness.on_mic(src);
                             }
-                            let cleaned = aec.clean_capture(src);
+                            // Apple's voice unit has taken the echo out already.
+                            #[cfg(not(target_os = "ios"))]
+                            let src = &aec.clean_capture(src);
                             if let Some(loudness) = &mut loudness {
-                                loudness.on_sent(&cleaned);
+                                loudness.on_sent(src);
                             }
-                            send(&mut engine, if waiting() { &silence } else { &cleaned });
+                            send(&mut engine, if waiting() { &silence } else { src });
                             mic_due = Instant::now() + frame_time;
                             mic_limit = mic_due + MIC_LATE;
                         }
@@ -244,10 +247,11 @@ pub async fn run_media_session(
                 } else if let Some(loudness) = &mut loudness {
                     loudness.run(&mut out, crate::call_media::loudspeaker_on());
                 }
-                #[cfg(not(target_os = "android"))]
+                #[cfg(not(any(target_os = "android", target_os = "ios")))]
                 if !crate::call_media::loudspeaker_on() {
                     out.fill(0);
                 }
+                #[cfg(not(target_os = "ios"))]
                 aec.observe_playout(&out);
                 let _ = audio.playout_tx.try_send(out.clone());
             }
@@ -313,7 +317,7 @@ async fn play_end_tone(tone: &mut DialTone, audio: &mut AudioStreams, call_id: &
                 tokio::time::sleep(Duration::from_millis(100)).await;
                 return;
             }
-            #[cfg(not(target_os = "android"))]
+            #[cfg(not(any(target_os = "android", target_os = "ios")))]
             if !crate::call_media::loudspeaker_on() {
                 out.fill(0);
             }
@@ -326,7 +330,12 @@ async fn play_end_tone(tone: &mut DialTone, audio: &mut AudioStreams, call_id: &
 /// Asks for a frame every 20 ms, for backends without a real speaker.
 #[cfg(any(
     test,
-    not(any(target_os = "linux", target_os = "macos", target_os = "windows"))
+    not(any(
+        target_os = "linux",
+        target_os = "macos",
+        target_os = "windows",
+        target_os = "ios"
+    ))
 ))]
 pub(super) fn frame_clock(stop: Arc<AtomicBool>) -> mpsc::Receiver<PlayoutWant> {
     let (want_tx, want_rx) = mpsc::channel(1);

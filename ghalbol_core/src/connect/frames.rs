@@ -1372,6 +1372,7 @@ fn end_call_without_signal(
     #[cfg(any(
         target_os = "linux",
         target_os = "macos",
+                target_os = "ios",
         target_os = "windows",
         target_os = "android"
     ))]
@@ -1489,7 +1490,9 @@ pub(crate) async fn start_call_media_for_peer(
                 crate::call_media::CallAudioRoute::start(),
                 crate::android_network::Awake::for_call(),
             );
-            #[cfg(not(target_os = "android"))]
+            #[cfg(target_os = "ios")]
+            let route = crate::call_media::CallAudioRoute::start();
+            #[cfg(not(any(target_os = "android", target_os = "ios")))]
             let route = ();
             let mut backend = crate::call_media::default_audio_backend();
             let missing = backend.missing().unwrap_or_default();

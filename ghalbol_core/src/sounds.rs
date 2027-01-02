@@ -1,5 +1,6 @@
 //! The ringtone and the sound of a new message, as the person chose them. A phone keeps and plays
-//! them itself (`GhalbolSounds.java`), a computer does it in `desktop_sounds`.
+//! them itself (`GhalbolSounds.java`), a
+//! computer and an iPhone do it in `desktop_sounds`.
 
 #[cfg(target_os = "android")]
 use crate::incoming_call_android as device;
@@ -58,7 +59,12 @@ pub fn of_device(what: For) -> Vec<Sound> {
 
 /// A computer has no ringtone of its own.
 pub fn device_has_one(what: For) -> bool {
-    cfg!(target_os = "android") || what == For::Messages
+    cfg!(any(target_os = "android", target_os = "ios")) || what == For::Messages
+}
+
+/// Silence can't, and an iPhone doesn't let an app play the phone's own sounds.
+pub fn can_be_heard(id: &str) -> bool {
+    id != NONE && !(cfg!(target_os = "ios") && id == DEVICE)
 }
 
 /// An iPhone rings only with sounds that are inside the app.

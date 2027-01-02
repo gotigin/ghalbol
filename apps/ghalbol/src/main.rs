@@ -146,6 +146,8 @@ fn main() {
     load_env_once();
     // The copy that runs already has come to the front and has the link.
     if host::is_first_copy(&host::default_app_namespace(), link_argument().as_deref()) {
+        #[cfg(target_os = "ios")]
+        host::when_woken(app_ask_password::open_account_when_woken);
         ghalbol_core::self_update::finish_at_start(app_help::VERSION);
         start::MAKEPAD();
     }
@@ -154,6 +156,11 @@ fn main() {
 
 /// Room above the keyboard, in layout points, from which a chat keeps its call buttons.
 const MIN_HEIGHT_FOR_CHAT_ACTIONS: f64 = 320.0;
+
+/// Seconds after the start at which a Mac draws everything once more. Now and then the first page
+/// came without its fields and buttons, and stayed so until something was drawn anew.
+#[cfg(target_os = "macos")]
+const DRAWN_AGAIN: [f64; 4] = [1.5, 4.0, 10.0, 25.0];
 
 #[derive(Script, ScriptHook)]
 pub struct App {
@@ -166,6 +173,10 @@ pub struct App {
     /// Frames still to draw after the app's start, see `on_event`.
     #[rust]
     first_frames: u8,
+    /// Runs out when everything is drawn once more after the app's start, see `DRAWN_AGAIN`.
+    #[cfg(target_os = "macos")]
+    #[rust]
+    drawn_again: Vec<Timer>,
     /// Text typed but not sent, for each chat that is not open.
     #[rust]
     drafts: HashMap<String, String>,
@@ -406,7 +417,7 @@ pub struct App {
     #[rust]
     asks_new_password: bool,
     /// This window asked where a file goes. After Android has made a new window it is false.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     #[rust]
     asked_where: bool,
     /// Unlock screen: an account was just deleted, and this is the one that was put aside for it.
@@ -424,7 +435,7 @@ pub struct App {
     #[rust]
     other_key: bool,
     /// Attachment that waits for the place chosen in Android's save dialog.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     #[rust]
     attachment_to_save: String,
     #[rust]
@@ -462,7 +473,7 @@ pub struct App {
     #[rust]
     password_page_hidden: Option<std::time::Instant>,
     /// The call that was on when the app left the screen.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     #[rust]
     call_when_left: Option<String>,
     /// The Contacts tab as drawn: its title, what it says without contacts, then name, key and mark of each.
@@ -730,8 +741,45 @@ fn link_argument() -> Option<String> {
     Some(strip_surrounding_quotes(&link))
 }
 
+/// For the test in the simulator: what happens to the keyboard and the focus. Never what is typed.
+#[cfg(all(target_os = "ios", debug_assertions))]
+fn tell_of_typing(cx: &Cx, event: &Event) {
+    use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+    static FRAMES: AtomicU32 = AtomicU32::new(0);
+    static DRAWS: AtomicU32 = AtomicU32::new(0);
+    let what = match event {
+        Event::NextFrame(_) => {
+            FRAMES.fetch_add(1, Relaxed);
+            return;
+        }
+        Event::Draw(_) => {
+            DRAWS.fetch_add(1, Relaxed);
+            return;
+        }
+        Event::VirtualKeyboard(change) => format!("{change:?}"),
+        Event::PhysicalKeyboard(change) => format!("{change:?}"),
+        Event::KeyFocus(change) => format!("focus {:?} to {:?}", change.prev, change.focus),
+        Event::TextInput(_) => "letters".to_string(),
+        Event::KeyDown(_) => "key".to_string(),
+        Event::TouchUpdate(touch) => {
+            let states: Vec<_> = touch.touches.iter().map(|one| (one.state, one.abs)).collect();
+            format!("touch at {:.3}: {states:?}", touch.time)
+        }
+        _ => return,
+    };
+    eprintln!(
+        "typing: after {} frames and {} pictures: {what}, other keyboard {}, a field has the focus {}",
+        FRAMES.swap(0, Relaxed),
+        DRAWS.swap(0, Relaxed),
+        cx.keyboard.has_physical_keyboard(),
+        !cx.has_key_focus(Area::Empty),
+    );
+}
+
 impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
+        #[cfg(all(target_os = "ios", debug_assertions))]
+        tell_of_typing(cx, event);
         if self.keyboard_already_left(cx, event) {
             return;
         }
@@ -795,7 +843,7 @@ impl App {
             // Before unlock: a copy opened in another app may be left from the last run.
             host::remove_opened_copies();
             // Started at login, the window can stay behind others: the first focus says it is not.
-            #[cfg(any(target_os = "linux", target_os = "windows"))]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
             host::set_window_focused(false);
             host::desktop_session_start(&self.namespace);
             if let Some(link) = link_argument() {
@@ -807,7 +855,7 @@ impl App {
             self.join_running_session();
             // Its `Resume` came before this window listened, and the last one left as hidden. First
             // whether it is open: only then does the camera of a call come back with it.
-            #[cfg(target_os = "android")]
+            #[cfg(phone)]
             {
                 host::set_app_locked(asks_for_password(self.session.is_some(), self.ui_locked));
                 host::set_app_visible(true);
@@ -827,7 +875,7 @@ impl App {
                 self.call_open = false;
                 if matches!(event, Event::Shutdown) {
                     host::leave_to_next_copy();
-                    #[cfg(target_os = "android")]
+                    #[cfg(phone)]
                     if !host::window_ends_call() {
                         self.leave_page_to_next_window();
                     }
@@ -836,12 +884,12 @@ impl App {
                     host::close_notices();
                 }
             }
-            #[cfg(any(target_os = "linux", target_os = "windows"))]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
             Event::WindowGotFocus(_) => {
                 host::set_window_focused(true);
                 self.look_for_update();
             }
-            #[cfg(any(target_os = "linux", target_os = "windows"))]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
             Event::WindowLostFocus(_) => host::set_window_focused(false),
             // What the first two frames show can be the bare background: a new device draws a third
             // one by itself when Android reports the screen's edges, Android 8 has no such report.
@@ -849,10 +897,18 @@ impl App {
                 self.first_frames = 4;
                 crate::bg_jobs::follow_update();
                 let _ = cx.new_next_frame();
+                #[cfg(target_os = "macos")]
+                {
+                    self.drawn_again = DRAWN_AGAIN.map(|after| cx.start_timeout(after)).to_vec();
+                }
                 // A fresh start brings no `Resume`.
-                #[cfg(target_os = "android")]
+                #[cfg(phone)]
                 self.look_at_background_again(cx);
                 self.ask_fingerprint = true;
+            }
+            #[cfg(target_os = "macos")]
+            Event::Timer(timer) if self.drawn_again.iter().any(|again| again.is_timer(timer).is_some()) => {
+                cx.redraw_all();
             }
             Event::WindowGeomChange(change) => {
                 self.window_height = change.new_geom.inner_size.y;
@@ -888,7 +944,11 @@ impl App {
                 self.show_chat_rows(cx);
                 self.make_room_for_field(cx, self.window_height);
                 let typing = self.key_pressed.is_some_and(|at| at.elapsed().as_secs() < 1);
-                if !(typing && cx.keyboard.has_physical_keyboard()) {
+                // On iPhone the field stays the one that gets the letters: iOS also hides the
+                // soft keyboard when another one is connected, and Makepad doesn't bring it back
+                // before the next tap.
+                let stays = cfg!(target_os = "ios") || (typing && cx.keyboard.has_physical_keyboard());
+                if !stays {
                     self.release_composer_key_focus(cx);
                     self.release_caption(cx);
                     self.release_field(cx);
@@ -925,7 +985,7 @@ impl App {
             }
             Event::KeyDown(key)
                 if key.key_code == KeyCode::Escape
-                    || (key.key_code == KeyCode::Back && !cfg!(target_os = "android"))
+                    || (key.key_code == KeyCode::Back && !cfg!(phone))
                     || (key.key_code == KeyCode::ArrowLeft && key.modifiers.alt) =>
             {
                 // Android KEYCODE_BACK is Event::BackPressed only — KeyCode::Back
@@ -973,7 +1033,7 @@ impl App {
         if self.message_pointer(cx, event) {
             return;
         }
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         match event {
             Event::Background => {
                 host::set_app_visible(false);

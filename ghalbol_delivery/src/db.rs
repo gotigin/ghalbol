@@ -82,7 +82,13 @@ fn add_wake_table(conn: &Connection) -> Result<()> {
             identity_wire TEXT NOT NULL,
             set_at_ms INTEGER NOT NULL
          );
-         CREATE INDEX IF NOT EXISTS idx_wake_identity ON wake_addresses(identity_wire);",
+         CREATE INDEX IF NOT EXISTS idx_wake_identity ON wake_addresses(identity_wire);
+         CREATE TABLE IF NOT EXISTS wake_refused (
+            identity_wire TEXT NOT NULL,
+            sender_wire TEXT NOT NULL,
+            set_at_ms INTEGER NOT NULL,
+            PRIMARY KEY (identity_wire, sender_wire)
+         ) WITHOUT ROWID;",
     )?;
     // Here for the same reason, but part of an exported mailbox.
     crate::blocks::create_table(conn, "main")

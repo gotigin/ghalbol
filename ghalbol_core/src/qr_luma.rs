@@ -29,7 +29,7 @@ pub fn decode_luma(width: usize, height: usize, gray: &[u8]) -> Result<String, S
 }
 
 /// Decode the first QR in an encoded PNG / JPEG picture.
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "ios"))]
 pub fn decode_image_bytes(bytes: &[u8]) -> Result<String, String> {
     // Picker already bounds file size; still reject absurd decoded dimensions.
     const MAX_QR_DECODE_PIXELS: u64 = 16 * 1024 * 1024;

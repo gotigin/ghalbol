@@ -510,16 +510,20 @@ impl App {
     /// `save_file_to` goes on with the answer.
     fn save_file(&mut self, cx: &mut Cx, path: &str) -> Option<Result<String, String>> {
         self.say_over_photo(cx, "");
+        // The share sheet says by itself what became of it.
+        #[cfg(target_os = "ios")]
+        return host::share_attachment(path).err().map(Err);
         #[cfg(target_os = "android")]
         if let Some(name) = host::name_for_save_dialog(path) {
             self.attachment_to_save = path.to_string();
             android_pick::ask_where_to_save(cx, android_pick::SAVED_FILE, name);
             return None;
         }
+        #[cfg(not(target_os = "ios"))]
         Some(host::save_attachment(path).map(|done| saved_note(&done)))
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn save_file_to(&mut self, cx: &mut Cx, document: &str) {
         let path = std::mem::take(&mut self.attachment_to_save);
         let saved = host::save_attachment_to(&path, document).map(|()| i18n::tr("saved_not_encrypted"));
@@ -631,7 +635,7 @@ impl App {
 
     /// Whoever chose no language in the app has the one of the device, also when that changes while the
     /// app is open.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn follow_device_language(&mut self, cx: &mut Cx) {
         let code = i18n::system_code();
         if self.namespace.is_empty() || code == self.lang || host::ui_locale(&self.namespace).is_some() {
@@ -670,6 +674,7 @@ impl App {
         let lock = i18n::text(lang, i18n::Key::Lock).to_string();
         let lock_hub = lock.clone();
         let logout = i18n::text(lang, i18n::Key::Logout).to_string();
+        let delete_identity = i18n::tr("delete_identity");
         let older = i18n::text(lang, i18n::Key::Older).to_string();
         let scan = i18n::text(lang, i18n::Key::ScanQr).to_string();
         let scan_file = i18n::text(lang, i18n::Key::QrPicture).to_string();
@@ -834,6 +839,7 @@ impl App {
             ui.lock_button.set_text(#(lock))
             ui.hub_lock_button.set_text(#(lock_hub))
             ui.logout_button.set_text(#(logout))
+            ui.settings_delete_button.set_text(#(delete_identity))
             ui.older_button.set_text(#(older))
             // Hub peers — idle + active faces share the same label.
             ui.tab_chats.set_text(#(tab_chats_l))
@@ -1401,11 +1407,11 @@ impl App {
         self.sync_problem_row(cx);
         let self_line = i18n::trf("you_key", &[("key", &short_key(&session.public_key_hex))]);
         let display = host::local_display_name(&session.app_namespace);
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         let bio_on = host::biometric_unlock_available(&session.app_namespace);
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         let bio_can = host::biometric_unlock_supported();
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         let (bio_on, bio_can) = (false, false);
         script_eval!(cx, {
             mod.state.self_line = #(self_line)
@@ -1520,6 +1526,10 @@ impl App {
         self.take_block_by_key(cx);
         self.stop_hiding_password_page(cx);
         self.ask_fingerprint_when_due(cx);
+        #[cfg(target_os = "ios")]
+        if host::take_media_answer() {
+            self.question_answered(cx);
+        }
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {
                 self.show_chat_error(cx, format!("Network: {e}"));
@@ -1529,6 +1539,9 @@ impl App {
         if !self.ui_locked && !self.only_chat {
             self.take_job_results(cx);
         }
+        // iOS tells of an opened link when the app is in front already, after `Resume`.
+        #[cfg(target_os = "ios")]
+        self.open_new_link(cx);
         if let Some(token) = host::take_window_raise() {
             // Read by patches/makepad/linux_raise_window.rs.patch. Without the patch nothing happens.
             *cx.global::<Option<std::ffi::OsString>>() = Some(token.into());
@@ -1579,7 +1592,7 @@ impl App {
         // A reopened app asks for the password before it is marked as locked.
         if self.session.is_some() {
             self.open_tapped_chat(cx);
-            #[cfg(target_os = "android")]
+            #[cfg(phone)]
             self.take_picked_files(cx);
             self.ask_for_shared(cx);
         }
@@ -1648,7 +1661,7 @@ impl App {
                 }
             }
         }
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         self.take_kept_files(cx);
         if let Some(sent) = crate::bg_jobs::take_sent() {
             self.show_send_result(cx, sent);

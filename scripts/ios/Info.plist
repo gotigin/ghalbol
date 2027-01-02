@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- scripts/build_ios_app.sh fills in the names between @ signs. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>@APP_ID@</string>
+	<key>CFBundleName</key>
+	<string>@LABEL@</string>
+	<key>CFBundleDisplayName</key>
+	<string>@LABEL@</string>
+	<key>CFBundleExecutable</key>
+	<string>ghalbol-app</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@BUILD@</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleAllowMixedLocalizations</key>
+	<true/>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>@PLATFORM@</string>
+	</array>
+	<key>MinimumOSVersion</key>
+	<string>@OLDEST@</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- 1: iPhone. An iPad shows the app in the size of a phone. -->
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+	</array>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+		<string>metal</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<!-- Empty, but without it iOS runs the app in the size of an old iPhone. -->
+	<key>UILaunchScreen</key>
+	<dict/>
+	<!-- 120 pictures a second where the screen can. -->
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<!-- The delegate is in patches/makepad/ios_scene_and_links.rs.patch. -->
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Main</string>
+					<key>UISceneDelegateClassName</key>
+					<string>MakepadSceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<!-- A call goes on behind other apps and with a dark screen. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>voip</string>
+		<string>remote-notification</string>
+	</array>
+	<key>NSFaceIDUsageDescription</key>
+	<string>GhalBol opens your account with Face ID instead of the password, if you want that.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>GhalBol uses the microphone for calls and voice messages.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>GhalBol uses the camera for video calls, photos and scanning invitations.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>GhalBol looks for your contacts in the same network, so that calls go directly between your devices.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ghalbol._tcp</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>@APP_ID@.invitation</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>ghalbol</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

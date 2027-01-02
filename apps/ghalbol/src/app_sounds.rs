@@ -3,7 +3,7 @@ use ghalbol_core::sounds::{self, APP, DEVICE, For, NONE, Sound};
 use makepad_widgets::*;
 
 use crate::App;
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 use crate::chat_helpers::android_pick;
 use crate::env_load::{splash_f64, splash_string};
 use crate::i18n;
@@ -61,8 +61,7 @@ impl App {
         for Sound { id, name } in rows {
             let on = id == now.id;
             let sign = if on { menu_row::CHOSEN } else { menu_row::NOT_CHOSEN };
-            // Silence can't be heard.
-            let plays = if id == NONE { "" } else { "\u{f04b}" };
+            let plays = if sounds::can_be_heard(&id) { "\u{f04b}" } else { "" };
             script_eval!(cx, {
                 mod.state.sounds.push({ id: #(id) name: #(name) sign: #(sign) on: #(on) plays: #(plays) })
                 true
@@ -103,12 +102,12 @@ impl App {
     /// The button at the bottom.
     pub(crate) fn pick_sound_file(&mut self, cx: &mut Cx) {
         sounds::stop();
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         {
             let id = if self.page == RINGTONE { android_pick::RINGTONE } else { android_pick::MESSAGE_SOUND };
             android_pick::open(cx, id, &i18n::tr(&self.page), None);
         }
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         if let Some(path) = rfd::FileDialog::new().pick_file() {
             let page = self.page.clone();
             self.use_sound_file(cx, &page, &path.display().to_string());

@@ -233,6 +233,7 @@ pub(crate) fn end_unanswered_calls(now_ms: i64) {
             #[cfg(any(
                 target_os = "linux",
                 target_os = "macos",
+                target_os = "ios",
                 target_os = "windows",
                 target_os = "android"
             ))]

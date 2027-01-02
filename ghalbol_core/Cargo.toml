@@ -77,8 +77,6 @@ openh264 = "0.9"
 nokhwa = { version = "0.10", default-features = false, features = ["input-native", "decoding"] }
 rqrr = "0.9"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
-# Ringtones and message sounds from the person's own files. A phone plays them by itself.
-symphonia = { version = "0.5", default-features = false, features = ["aac", "aiff", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
 
 [features]
 default = []
@@ -87,6 +85,30 @@ test-minimal-swarm = []
 [target.'cfg(target_os = "linux")'.dependencies]
 libc = "0.2"
 zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
+# One family with one version for everything of Apple's: raise them together.
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))'.dependencies]
+# Ringtones and message sounds from the person's own files. Android plays them by itself.
+symphonia = { version = "0.5", default-features = false, features = ["aac", "aiff", "flac", "isomp4", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+block2 = "0.6"
+libc = "0.2"
+objc2 = "0.6"
+objc2-audio-toolbox = "0.3"
+objc2-core-audio-types = "0.3"
+objc2-avf-audio = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-media = "0.3"
+objc2-core-video = "0.3"
+objc2-foundation = "0.3"
+objc2-user-notifications = "0.3"
+objc2-video-toolbox = "0.3"
+security-framework = "3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+dispatch2 = "0.3"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSGraphics", "NSPasteboard", "NSResponder", "NSRunningApplication", "NSWindow", "NSWorkspace"] }
 
 # The version nokhwa pulls in.
 [target.'cfg(target_os = "windows")'.dependencies]
@@ -129,6 +151,21 @@ cpal = { version = "0.15", features = ["oboe-shared-stdcxx"] }
 ndk-context = "0.1"
 # Call sound: cpal cannot ask Android for a voice call stream. Same version cpal uses.
 oboe = { version = "0.6", features = ["java-interface", "shared-stdcxx"] }
+openh264 = "0.9"
+rqrr = "0.9"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+# The versions that security-framework uses.
+core-foundation = "0.10"
+security-framework-sys = "2"
+cpal = "0.15"
+dispatch2 = "0.3"
+objc2-av-foundation = { version = "0.3", features = ["objc2-core-media"] }
+objc2-call-kit = "0.3"
+objc2-local-authentication = "0.3"
+objc2-push-kit = "0.3"
+objc2-ui-kit = "0.3"
 openh264 = "0.9"
 rqrr = "0.9"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }

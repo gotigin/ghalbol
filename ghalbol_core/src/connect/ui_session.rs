@@ -153,6 +153,8 @@ pub fn set_app_ui_visible(visible: bool) {
         // Behind another window nobody sees that screen.
         #[cfg(target_os = "android")]
         crate::incoming_call_android::hide_notice();
+        #[cfg(target_os = "ios")]
+        crate::ios_wake::take_plain_notice_away();
         #[cfg(not(target_os = "android"))]
         if !window_behind() {
             platform_incoming_call_dismiss();
@@ -164,7 +166,7 @@ pub fn set_app_ui_visible(visible: bool) {
     } else if was {
         freeze_open_chat_room_session();
         // A call that rings in the open app rings on behind another one: there it needs its notice.
-        #[cfg(target_os = "android")]
+        #[cfg(any(target_os = "android", target_os = "ios"))]
         if let Some((peer, call_id)) = crate::call_state::first_incoming_ringing() {
             crate::incoming_call_notify::show_incoming_call(&peer, &call_id);
         }

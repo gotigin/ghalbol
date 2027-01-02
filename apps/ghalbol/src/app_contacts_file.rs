@@ -3,7 +3,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, ImportedContacts};
 use crate::App;
 use crate::bg_jobs::{self, ContactsJob};
-#[cfg(target_os = "android")]
+#[cfg(phone)]
 use crate::chat_helpers::android_pick;
 use crate::i18n;
 
@@ -123,9 +123,9 @@ impl App {
                 }
             }
             IMPORT => {
-                #[cfg(target_os = "android")]
+                #[cfg(phone)]
                 android_pick::open(cx, android_pick::CONTACTS_FILE, &i18n::tr("contacts_import"), None);
-                #[cfg(not(target_os = "android"))]
+                #[cfg(not(phone))]
                 if let Some(path) = rfd::FileDialog::new().pick_file() {
                     self.use_contacts_file(cx, &path.display().to_string());
                 }
@@ -204,13 +204,13 @@ impl App {
 
     fn ask_where_contacts_go(&mut self, cx: &mut Cx) {
         let name = host::contacts_file_name(self.page == LOCK);
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         {
             self.asked_where = true;
             android_pick::keep_to_save(self.contacts_file.to_save.0.clone());
             android_pick::ask_where_to_save(cx, android_pick::CONTACTS_FILE, name);
         }
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         if let Some(path) = rfd::FileDialog::new().set_file_name(name).save_file() {
             self.write_contacts_file(cx, &path.display().to_string());
         }

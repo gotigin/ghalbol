@@ -91,12 +91,12 @@ fn note_exit_back_press(cx: &mut Cx) -> Result<bool, ()> {
     {
         *armed = None;
         drop(armed);
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         {
             let _ = cx;
             return Ok(false);
         }
-        #[cfg(not(target_os = "android"))]
+        #[cfg(not(phone))]
         {
             cx.quit();
             return Err(());
@@ -1473,7 +1473,7 @@ impl App {
     /// The first screen of a window that joined an open account.
     pub(crate) fn show_joined_session(&mut self, cx: &mut Cx) {
         if self.ui_locked {
-            #[cfg(target_os = "android")]
+            #[cfg(phone)]
             {
                 self.forget_page_of_window_before();
                 *android_pick::offer_left() = None;
@@ -1482,11 +1482,11 @@ impl App {
         }
         if let Some(key) = self.session.as_ref().map(|s| s.public_key_hex.clone()) {
             if self.offer_for_new_account(cx, false) {
-                #[cfg(target_os = "android")]
+                #[cfg(phone)]
                 self.go_on_with_offer(cx);
             } else {
                 self.show_hub(cx, &key, "");
-                #[cfg(target_os = "android")]
+                #[cfg(phone)]
                 self.show_page_of_window_before(cx);
             }
         }
@@ -1504,7 +1504,7 @@ impl App {
         self.must_choose_copies = false;
         self.owner_here = false;
         self.key_file_due = false;
-        #[cfg(target_os = "android")]
+        #[cfg(phone)]
         {
             drop(android_pick::take_to_save());
             *android_pick::offer_left() = None;
@@ -2161,7 +2161,7 @@ impl App {
 
     /// Android closed the window that asked where the file goes. This one saves it all the same, says
     /// which file it was, and goes on to the next one if there was another to save.
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     fn save_for_window_before(&mut self, cx: &mut Cx, id: LiveId, uri: &str, bytes: &[u8]) {
         let account = id == android_pick::ACCOUNT_FILE;
         let saved = host::write_picked_file(uri, bytes).and_then(|()| {
@@ -2183,7 +2183,7 @@ impl App {
         self.say_on_new_page(cx, &text);
     }
 
-    #[cfg(target_os = "android")]
+    #[cfg(phone)]
     pub(crate) fn on_android_pick(&mut self, cx: &mut Cx, answer: android_pick::Answer) {
         use android_pick::Answer;
         if let Answer::SaveTo(id, uri) = &answer {

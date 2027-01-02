@@ -20,6 +20,14 @@ mod android_clipboard;
 #[cfg(any(target_os = "android", test))]
 mod android_held;
 mod android_biometric;
+#[cfg(target_os = "ios")]
+mod ios_biometric;
+#[cfg(target_os = "ios")]
+mod ios_calls;
+#[cfg(target_os = "ios")]
+mod ios_camera;
+#[cfg(target_os = "ios")]
+mod ios_wake;
 #[cfg(target_os = "android")]
 mod android_app;
 #[cfg(target_os = "android")]
@@ -59,7 +67,7 @@ mod call_history;
 mod call_media;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_media_key;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 mod call_pictures;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_sig_v1;
@@ -132,16 +140,26 @@ mod linux_desktop_launch;
 mod linux_update;
 #[cfg(target_os = "linux")]
 mod linux_notice;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
-mod one_copy;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
-mod call_tones;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+mod one_copy;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
+mod call_tones;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
 mod desktop_sounds;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(not(target_arch = "wasm32"))]
 pub mod sounds;
-#[cfg(any(target_os = "linux", target_os = "windows"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows"))]
 mod desktop_notice;
+#[cfg(target_vendor = "apple")]
+mod apple_speech;
+#[cfg(target_vendor = "apple")]
+mod apple_notice;
+#[cfg(target_os = "ios")]
+mod ios_app;
+#[cfg(target_os = "ios")]
+mod ios_sounds;
+#[cfg(target_os = "macos")]
+mod mac_app;
 #[cfg(target_os = "windows")]
 mod windows_notice;
 #[cfg(target_os = "windows")]
@@ -157,6 +175,8 @@ mod text_transport;
 #[cfg(target_os = "linux")]
 #[cfg(target_os = "linux")]
 mod linux_network;
+#[cfg(target_vendor = "apple")]
+mod apple_network;
 // Built for tests everywhere so its classifier is covered on Linux CI.
 #[cfg(any(target_os = "windows", test))]
 mod windows_network;
@@ -175,7 +195,11 @@ mod piece_file;
 pub mod links;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod web_links;
+#[cfg(target_os = "macos")]
+mod mac_update;
 pub mod self_update;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+mod signed_release;
 pub mod update_check;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod problem_note;
@@ -194,21 +218,21 @@ mod symmetric_seal;
 #[cfg(not(target_arch = "wasm32"))]
 mod transport_kem_v1;
 mod voice_msg_v1;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 mod qr_luma;
 #[cfg(target_os = "android")]
 mod android_qr;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod desktop_media;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 mod voice_note;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 mod voice_level;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 mod voice_output;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 mod voice_player;
-#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "ios", target_os = "windows", target_os = "android"))]
 mod live_voice;
 
 pub use identity::{Identity, IdentityAlgorithm, normalize_identity_wire, same_contact_identity};

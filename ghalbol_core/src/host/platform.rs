@@ -12,7 +12,11 @@ pub fn start_qr_scan() -> Result<(), String> {
     {
         return crate::android_qr::start_qr_scan();
     }
-    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android")))]
+    #[cfg(target_os = "ios")]
+    {
+        return crate::ios_camera::scan::start();
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios")))]
     Err("QR camera scan is not available on this device".into())
 }
 
@@ -25,7 +29,11 @@ pub fn take_qr_scan() -> Option<Result<String, String>> {
     {
         return crate::android_qr::take_qr_scan();
     }
-    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android")))]
+    #[cfg(target_os = "ios")]
+    {
+        return crate::ios_camera::scan::result();
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios")))]
     None
 }
 
@@ -39,7 +47,11 @@ pub fn take_qr_preview_rgba() -> Option<(u32, u32, Vec<u8>)> {
     {
         return crate::android_qr::take_qr_preview_rgba();
     }
-    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android")))]
+    #[cfg(target_os = "ios")]
+    {
+        return crate::ios_camera::scan::preview();
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios")))]
     None
 }
 
@@ -52,6 +64,10 @@ pub fn stop_qr_scan() {
     #[cfg(target_os = "android")]
     {
         crate::android_qr::stop_qr_scan();
+    }
+    #[cfg(target_os = "ios")]
+    {
+        crate::ios_camera::scan::stop();
     }
 }
 
@@ -76,12 +92,12 @@ pub fn decode_qr_file(path: &str) -> Result<String, String> {
     {
         return crate::desktop_media::decode_qr_file(path);
     }
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     {
         let (_, bytes) = read_picked_file(path, MAX_PICKED_PICTURE_BYTES)?;
         return crate::qr_luma::decode_image_bytes(&bytes);
     }
-    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android")))]
+    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android", target_os = "ios")))]
     {
         let _ = path;
         Err("QR picture decode is not available on this device".into())
@@ -89,7 +105,7 @@ pub fn decode_qr_file(path: &str) -> Result<String, String> {
 }
 
 /// Largest picture accepted for QR decode from the picker.
-#[cfg(target_os = "android")]
+#[cfg(any(target_os = "android", target_os = "ios"))]
 const MAX_PICKED_PICTURE_BYTES: usize = 32 * 1024 * 1024;
 
 /// A file chosen in the system picker, as (display name, bytes). Desktop pickers return a
@@ -148,12 +164,28 @@ pub fn remove_document(document: &str) {
     }
 }
 
-/// While the private key is on the screen, Android's list of recent apps does not show it.
+/// While the private key is on the screen, a phone's list of open apps does not show it.
 pub fn secret_shown(shown: bool) {
     #[cfg(target_os = "android")]
     let _ = crate::android_biometric::secret_shown(shown);
-    #[cfg(not(target_os = "android"))]
+    #[cfg(target_os = "ios")]
+    crate::ios_app::secret_shown(shown);
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     let _ = shown;
+}
+
+/// The save dialog made nothing yet on an iPhone.
+#[cfg(target_os = "ios")]
+pub fn remove_document(_document: &str) {}
+
+/// Offer a PNG and the words that go with it in the iPhone's share sheet.
+#[cfg(target_os = "ios")]
+pub fn share_picture(_title: &str, words: &str, name: &str, png: Vec<u8>) -> Result<(), String> {
+    // An invitation is no secret, and iOS empties this folder.
+    let file = std::env::temp_dir().join(name);
+    std::fs::write(&file, png).map_err(|e| e.to_string())?;
+    crate::ios_app::share(Some(words.to_string()), vec![file]);
+    Ok(())
 }
 
 /// Offer a PNG and the words that go with it in Android's share menu.

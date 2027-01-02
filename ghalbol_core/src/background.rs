@@ -94,7 +94,7 @@ fn looks() -> std::sync::MutexGuard<'static, Looks> {
 }
 
 /// The wake-up signal: a message or a call waits for us.
-#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+#[cfg_attr(not(any(target_os = "android", target_os = "ios")), allow(dead_code))]
 pub(crate) fn woken() {
     if looks().give_up_connections(crate::call_state::now_ms()) {
         crate::flow_log::info("app", "connections from before the stop given up");
@@ -402,6 +402,10 @@ pub fn background() -> Background {
 
 /// Whether to show that page now by itself. True once: then it counts as shown.
 pub fn take_background_notice(app_namespace: &str) -> bool {
+    // iOS pauses every app, no setting changes that, and a signal wakes this one (`ios_wake`).
+    if cfg!(target_os = "ios") {
+        return false;
+    }
     let paused = PAUSED.load(Ordering::SeqCst);
     let state = phone_state();
     let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
