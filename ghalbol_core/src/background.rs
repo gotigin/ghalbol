@@ -94,7 +94,7 @@ fn looks() -> std::sync::MutexGuard<'static, Looks> {
 }
 
 /// The wake-up signal: a message or a call waits for us.
-#[cfg(any(target_os = "android", target_os = "ios"))]
+#[cfg_attr(not(any(target_os = "android", target_os = "ios")), allow(dead_code))]
 pub(crate) fn woken() {
     if looks().give_up_connections(crate::call_state::now_ms()) {
         crate::flow_log::info("app", "connections from before the stop given up");
