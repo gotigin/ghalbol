@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://ghalbol.com/connect">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
-  <meta name="theme-color" content="#eef2f8">
+  <meta name="theme-color" content="#0d0e22">
   <meta name="robots" content="noindex, max-image-preview:large">
   <meta property="og:site_name" content="GhalBol">
   <meta property="og:title" content="Join on GhalBol">
@@ -30,15 +30,15 @@
        font that answers slowly would keep the screen empty, and without the script the page still
        says how to join. Nothing here comes from another host. -->
   <style>
-    :root { color-scheme: light; --surface: #eef2f8; --ink: #0b1220; --muted: #5a6b7d; --border: #c5d0de; --primary: #0183fb; --navy: #10236d; }
+    :root { color-scheme: light; --surface: #f1f0f7; --ink: #14132b; --muted: #55536f; --border: #cfcce0; --primary: #1668f0; --navy: #14132b; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body { margin: 0; min-height: 100vh; background: var(--surface); color: var(--ink); font: 1.05rem/1.5 system-ui, sans-serif; }
     a { color: var(--primary); }
-    .topbar { display: flex; align-items: center; justify-content: space-between; max-width: 480px; margin: 0 auto; padding: 14px 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 700; text-decoration: none; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px max(20px, calc((100% - 480px) / 2)); background: #0d0e22; color: #fff; --panel: transparent; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; text-decoration: none; }
     .brand img { display: block; border-radius: 10px; }
-    main { max-width: 480px; margin: 0 auto; padding: 12px 20px 48px; }
+    main { max-width: 480px; margin: 0 auto; padding: 36px 20px 48px; }
     .eyebrow { margin: 0; color: var(--muted); font-weight: 600; }
     .who { margin: 0; font-size: 1.3rem; font-weight: 700; overflow-wrap: anywhere; }
     h1 { margin: 4px 0 8px; color: var(--navy); font-size: 1.8rem; line-height: 1.2; }
@@ -46,7 +46,7 @@
     li { position: relative; margin-bottom: 28px; padding-inline-start: 44px; counter-increment: step; }
     li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; line-height: 30px; text-align: center; }
     li p { margin: 0; padding-top: 2px; }
-    .btn { display: block; width: 100%; min-height: 48px; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+    .btn { display: block; width: 100%; min-height: 48px; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
     .btn.primary { border-color: var(--primary); background: var(--primary); color: #fff; }
     .plain { display: block; padding: 12px 0; font-size: 0.9rem; text-align: center; }
     .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
@@ -85,7 +85,7 @@
     <button class="btn" id="copy" type="button" hidden data-i18n="copy_web">Copy web link</button>
     <footer class="footer">
       <a href="/privacy" data-i18n="privacy">Privacy</a> · <a href="/terms" data-i18n="terms">Terms</a> · <a href="/support" data-i18n="support">Support</a> · <a href="/about" data-i18n="about">About</a>
-      <p>© 2026 GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</p>
+      <p>© 2027 GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</p>
     </footer>
   </main>
   <!-- Old phones run this too: no syntax newer than 2009. -->

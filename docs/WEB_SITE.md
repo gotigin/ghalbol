@@ -159,8 +159,9 @@ Desktop-site / pinch-zoom guard made it into the staged `public/index.html`.
   `./sites/ghalbol/scripts/site-cjk-font.sh`. Fonts are never copied from the
   machine's own font folders. Rerun the script whenever one of those packs
   changes: a character the face lacks draws as an empty box.
-- **HTML pages:** `static/fonts/` through `static/css/site-fonts.css`: Outfit,
-  Source Sans 3 (OFL, `OFL-*.txt` beside them), Noto Sans Devanagari and Arabic.
+- **HTML pages:** `static/fonts/` through `static/css/site-fonts.css`: IBM Plex
+  Sans like the home page, cut to Latin, Greek and Cyrillic (OFL,
+  `OFL-ibm-plex-sans.txt` beside it), Noto Sans Devanagari and Arabic.
   Never from Google Fonts: until its style sheet answered, a page stayed empty.
   The invite page uses the device's own font.
 
