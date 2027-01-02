@@ -123,7 +123,7 @@ pub(super) fn offered(hub: &Arc<Hub>, peer: &Arc<Peer>, key: Key, size: u64, hea
     hub.start_small(peer, key, size, |mut way| async move {
         let work = receive(&receiver, &from, key, size, head, &mut way);
         let got = in_time(&receiver, &from, work).await;
-        native_log::info("files", format!("small file of {size} bytes received directly: {got:?}"));
+        native_log::info("files", format!("small file received directly: {got:?}"));
         let answer = if got.is_ok() { Say::Done } else { Say::Gone };
         let _ = way.out.send(answer.pack(key)).await;
     });
